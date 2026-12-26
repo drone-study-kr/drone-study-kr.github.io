@@ -306,10 +306,11 @@ i{font-style:normal}
   border-top:1px solid var(--line);padding:5px 10px calc(5px + env(safe-area-inset-bottom));
   transition:transform .26s ease, opacity .2s ease}
 .dock.is-hidden{transform:translateY(115%);opacity:0;pointer-events:none}
-.prog{position:absolute;left:0;top:-1px;height:2.5px;width:100%;transform-origin:left center;transform:scaleX(0);
-  background:linear-gradient(90deg,var(--baekje),var(--silla));opacity:0;pointer-events:none}
-.prog.run{opacity:1;animation:progbar linear forwards}
-@keyframes progbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* 상단 3px 진행 게이지: 트랙 + 채움(현재 장면 번호 + 오디오 위치) */
+.dock::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:rgba(255,255,255,.12);pointer-events:none}
+.prog{position:absolute;left:0;top:-1px;height:3px;width:100%;transform-origin:left center;transform:scaleX(0);
+  background:linear-gradient(90deg,#fde047,#fbbf24);border-radius:0 2px 2px 0;box-shadow:0 0 8px rgba(253,224,71,.55);
+  opacity:1;pointer-events:none;transition:transform .14s linear;will-change:transform}
 .dock-in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 10px;border-radius:12px;
   border:1px solid var(--line2);background:rgba(255,255,255,.055);font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap;
@@ -323,14 +324,21 @@ i{font-style:normal}
 .btn.dmute{flex:0 0 44px;width:44px;padding:0;font-size:16px;line-height:1}
 .btn.dmute[data-on="false"]{color:var(--dim2);border-style:dashed;background:rgba(255,255,255,.025)}
 .btn.drate{flex:0 0 54px;width:54px;padding:0;font-size:12px;font-variant-numeric:tabular-nums}
-.btn.dockhide{flex:0 0 32px;width:32px;min-height:42px;padding:0;border-color:transparent;background:transparent;color:var(--dim2);font-size:17px;line-height:1}
-.btn.dockhide:hover,.btn.dockhide:focus-visible{color:var(--ink);border-color:var(--line2);outline:none}
+.btn.dockhide{flex:0 0 44px;width:44px;min-height:42px;padding:0;flex-direction:column;gap:0;border-radius:13px;
+  border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.11);color:var(--ink);
+  font-size:9.5px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.btn.dockhide .dh-ic{display:block;font-size:14px;line-height:.95}
+.btn.dockhide .dh-lb{display:block;font-size:9.5px;line-height:1;margin-top:1px}
+.btn.dockhide:hover,.btn.dockhide:focus-visible{color:#fff;border-color:#fde047;background:rgba(253,224,71,.16);outline:none}
 .btn:focus-visible,.fsopen:focus-visible,.fs-close:focus-visible,.fs-nav:focus-visible,.fs-tools button:focus-visible,.her-card:focus-visible,.her-close:focus-visible{outline:2px solid #fde047;outline-offset:2px}
 .dockopen{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:41}
 .dockopen[hidden]{display:none}
-.dockopen button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(9,18,31,.82);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font-size:18px;font-weight:900;
-  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.dockopen button{min-height:42px;padding:0 12px 0 10px;border-radius:13px;border:1px solid rgba(255,255,255,.5);
+  background:rgba(30,48,74,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#eef5fd;
+  font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.dockopen button .dh-ic{font-size:15px;line-height:1;font-weight:900}
+.dockopen button:hover,.dockopen button:focus-visible{border-color:#fde047;color:#fde047;outline:none}
 .dockopen button:active{transform:scale(.94)}
 .dock-hidden .app{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
 
@@ -440,7 +448,7 @@ body.fs-lock, body.her-lock{overflow:hidden}
   .btn.play{max-width:280px}
   .btn.dmute{flex:0 0 48px;width:48px}
   .btn.drate{flex:0 0 62px;width:62px}
-  .btn.dockhide{flex:0 0 36px;width:36px}
+  .btn.dockhide{flex:0 0 46px;width:46px}
 }
 @media (prefers-reduced-motion:reduce){
   .arw,.albl,.uline,.card.pop{animation:none !important;opacity:1 !important;stroke-dashoffset:0 !important}
@@ -479,7 +487,7 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
   transition:opacity .26s ease,transform .34s cubic-bezier(.2,.8,.25,1),visibility 0s linear .34s}
 .qbar.on{opacity:1;visibility:visible;transform:none;
   transition:opacity .26s ease,transform .34s cubic-bezier(.2,.8,.25,1),visibility 0s}
-.dock-hidden .qbar{bottom:calc(10px + env(safe-area-inset-bottom));padding-right:60px}
+.dock-hidden .qbar{bottom:calc(10px + env(safe-area-inset-bottom));padding-right:96px}
 .qbar-in{position:relative;pointer-events:auto;max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px;
   padding:8px 32px 8px 9px;border-radius:16px;
   background:linear-gradient(100deg,color-mix(in srgb,var(--qc,#f3d18a) 22%,#0b1726) 0%,rgba(10,21,36,.97) 44%,rgba(8,17,30,.97) 100%);
@@ -584,18 +592,18 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
 </div>
 
 <div class="dockopen" id="dockOpen" hidden>
-  <button type="button" id="dockOpenBtn" aria-label="하단 재생 바 열기" title="하단 바 열기">⌃</button>
+  <button type="button" id="dockOpenBtn" aria-label="하단 재생 바 펼치기" title="하단 바 펼치기"><span class="dh-ic" aria-hidden="true">⌃</span><span aria-hidden="true">펼치기</span></button>
 </div>
 
 <nav class="dock" id="dock" aria-label="재생 및 장면 이동">
-  <div class="prog" id="prog"></div>
+  <div class="prog" id="prog" role="progressbar" aria-label="재생 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
   <div class="dock-in">
     <button class="btn nav" id="prev" type="button" aria-label="이전 장면">◀</button>
     <button class="btn play" id="play" type="button" data-on="false" aria-label="재생 시작 — 음성으로 듣고 다음 장면으로"><span id="playIcon" aria-hidden="true">▶</span><span id="playTxt">재생</span></button>
     <button class="btn dmute" id="docentBtn" type="button" data-on="true" aria-pressed="true" aria-label="음성 켜짐 — 누르면 무음 자동 슬라이드로 전환" title="음성 ON/OFF"><span class="di" aria-hidden="true">🔊</span></button>
     <button class="btn drate" id="docentRateBtn" type="button" aria-label="재생 속도 1.0× — 누르면 다음 배속" title="재생 속도">1.0×</button>
     <button class="btn nav" id="next" type="button" aria-label="다음 장면">▶</button>
-    <button class="btn dockhide" id="dockHide" type="button" aria-label="하단 바 숨기기" title="하단 바 숨기기">⌄</button>
+    <button class="btn dockhide" id="dockHide" type="button" aria-label="하단 바 축소" title="하단 바 축소"><span class="dh-ic" aria-hidden="true">⌄</span><span class="dh-lb" aria-hidden="true">축소</span></button>
   </div>
 </nav>
 
@@ -872,7 +880,7 @@ function setEra(i, opts){
   opts = opts || {};
   i = Math.max(0, Math.min(ERAS.length - 1, i));
   if (i === cur){ if (opts.reveal) revealCard(); return; }
-  cur = i; selPin = null;
+  cur = i; selPin = null; pgFrac = 0; progDraw();
   qResetForEra();
   var E = ERAS[i];
   $('#headline').textContent = E.headline;
@@ -921,27 +929,49 @@ function setPlayUI(){
   if (ic) ic.textContent = playing ? '⏸' : '▶';
   if (t) t.textContent = playing ? '정지' : '재생';
 }
-function hideProg(){ var pr = $('#prog'); if (pr) pr.classList.remove('run'); }
+/* ── 하단 독 상단 3px 진행 게이지: (현재 장면 + 이 장면 안에서의 재생 위치) / 전체 장면 ── */
+var pgFrac = 0, pgRaf = 0, pgStart = 0;
+function progDraw(){
+  var pr = $('#prog'); if (!pr) return;
+  var v = (cur + Math.max(0, Math.min(1, pgFrac))) / Math.max(1, N_ERA);
+  if (v < 0) v = 0; if (v > 1) v = 1;
+  pr.style.transform = 'scaleX(' + v.toFixed(4) + ')';
+  pr.setAttribute('aria-valuenow', String(Math.round(v * 100)));
+}
+function progTick(){
+  pgRaf = 0;
+  if (!playing) return;
+  var dur = dAudio && dAudio.duration;
+  if (dSoundOn && !dErr && dPlayingEra === cur && dAudio && !dAudio.paused && dur && isFinite(dur)){
+    pgFrac = Math.max(0, Math.min(1, (dAudio.currentTime || 0) / dur));
+  } else if (timer){
+    pgFrac = Math.max(0, Math.min(1, (performance.now() - pgStart) / PLAY_MS));
+  }
+  progDraw();
+  pgRaf = requestAnimationFrame(progTick);
+}
+function progRun(){ if (!pgRaf && playing) pgRaf = requestAnimationFrame(progTick); }
+function progStop(){ if (pgRaf){ cancelAnimationFrame(pgRaf); pgRaf = 0; } }
 function clearPlayTimer(){ clearTimeout(timer); timer = 0; playId++; }
 function scheduleSilent(){
   clearPlayTimer(); if (!playing) return;
   var my = playId;
+  pgStart = performance.now(); pgFrac = 0; progDraw(); progRun();
   timer = setTimeout(function(){
     if (!playing || my !== playId) return;
-    if (cur >= ERAS.length - 1){ stopPlayback(); return; }
+    if (cur >= ERAS.length - 1){ stopPlayback(true); return; }
     setEra(cur + 1, { auto: true });
   }, PLAY_MS);
-  var pr = $('#prog');
-  if (pr){ pr.style.animationDuration = PLAY_MS + 'ms'; pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run'); }
 }
 function playbackForScene(){
   if (!playing) return;
-  clearPlayTimer(); hideProg();
+  clearPlayTimer(); progStop();
   if (dSoundOn){ dPlayScene(cur); }
   else { dHalt(); scheduleSilent(); }
 }
-function stopPlayback(){
-  playing = false; clearPlayTimer(); hideProg(); dHalt(); setPlayUI(); dRenderBtn();
+function stopPlayback(done){
+  playing = false; clearPlayTimer(); progStop(); pgFrac = done ? 1 : 0; progDraw();
+  dHalt(); setPlayUI(); dRenderBtn();
 }
 function togglePlay(){
   if (playing){ stopPlayback(); return; }
@@ -1050,6 +1080,7 @@ function dPlayScene(i){
   dAudio.src = (dAlt ? DOC_ALT : DOC_BASE) + dIdOf(i) + '.mp3';
   dAudio.defaultPlaybackRate = dRate; dAudio.playbackRate = dRate;
   var p = dAudio.play();
+  progRun();
   dRenderBtn();
   if (p && p.catch) p.catch(function(){
     if (my === dSeq){
@@ -1076,7 +1107,7 @@ if (dAudio){
     var e = dPlayingEra; if (e >= 0) dDone[e] = true;
     dPlayingEra = -1; qAutoEra = -1; qSync(); dGlowOff(); dRenderBtn();
     if (playing && dSoundOn){
-      if (cur >= ERAS.length - 1){ stopPlayback(); }
+      if (cur >= ERAS.length - 1){ stopPlayback(true); }
       else { setEra(cur + 1, { auto: true }); }
     }
   });

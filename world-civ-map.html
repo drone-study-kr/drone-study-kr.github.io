@@ -259,11 +259,12 @@ body.lb-land .lb-cap{margin-top:5px;font-size:12.5px;line-height:1.4}
 /* ── 하단 초슬림 독 (1줄 · 약 52px) ── */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(9,18,31,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
   border-top:1px solid var(--line);padding:4px 10px calc(4px + env(safe-area-inset-bottom))}
-.prog{position:absolute;left:0;top:-1px;height:2.5px;width:100%;transform-origin:left center;transform:scaleX(0);
-  background:linear-gradient(90deg,var(--meso),var(--indus));opacity:0;pointer-events:none}
-.prog.run{opacity:1;animation:progbar linear forwards}
-@keyframes progbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.dock-in{max-width:1244px;margin:0 auto;display:grid;grid-template-columns:44px minmax(0,1fr) 44px 52px 44px 30px;gap:5px;align-items:center}
+/* 상단 3px 진행 게이지: 트랙 + 채움(현재 장면 번호 + 오디오 위치) */
+.dock::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:rgba(255,255,255,.12);pointer-events:none}
+.prog{position:absolute;left:0;top:-1px;height:3px;width:100%;transform-origin:left center;transform:scaleX(0);
+  background:linear-gradient(90deg,#fde047,#fbbf24);border-radius:0 2px 2px 0;box-shadow:0 0 8px rgba(253,224,71,.55);
+  opacity:1;pointer-events:none;transition:transform .14s linear;will-change:transform}
+.dock-in{max-width:1244px;margin:0 auto;display:grid;grid-template-columns:44px minmax(0,1fr) 44px 52px 44px 42px;gap:5px;align-items:center}
 .dbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;
   border:1px solid var(--line2);background:rgba(255,255,255,.055);color:var(--ink);font-size:13.5px;font-weight:800;white-space:nowrap;line-height:1;
   transition:background .15s,color .15s,border-color .15s,transform .1s;font-variant-numeric:tabular-nums}
@@ -281,10 +282,14 @@ body.lb-land .lb-cap{margin-top:5px;font-size:12.5px;line-height:1.4}
 .dbtn.dvoice:hover,.dbtn.dvoice:focus-visible{color:#fde047}
 .dbtn.dvoice[data-on="true"]:hover,.dbtn.dvoice[data-on="true"]:focus-visible{color:#231700}
 .dbtn.drate{font-size:12.5px;padding:0 4px}
-.dbtn.dhide{font-size:14px;padding:0;border-color:var(--line);background:rgba(255,255,255,.035);color:var(--dim)}
-.dbtn.dhide span{line-height:1}
-.dockopen{display:none;position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:41;width:40px;height:30px;align-items:center;justify-content:center;border-radius:10px;
-  background:rgba(9,18,31,.94);border:1px solid var(--line2);color:var(--ink);font-size:15px;font-weight:800;line-height:1;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.dbtn.dhide{flex-direction:column;gap:0;padding:0;border-radius:12px;border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.11);color:var(--ink);font-size:9.5px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.dbtn.dhide .dh-ic{display:block;font-size:14px;line-height:.95}
+.dbtn.dhide .dh-lb{display:block;font-size:9.5px;line-height:1;margin-top:1px}
+.dbtn.dhide:hover,.dbtn.dhide:focus-visible{border-color:#fde047;color:#fde047;background:rgba(253,224,71,.16)}
+.dockopen{display:none;position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:41;min-height:36px;padding:0 12px 0 9px;align-items:center;justify-content:center;gap:3px;border-radius:12px;
+  background:rgba(30,48,74,.92);border:1px solid rgba(255,255,255,.5);color:#eef5fd;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.dockopen .dh-ic{font-size:14px;font-weight:900;line-height:1}
 .dockopen:hover,.dockopen:focus-visible{border-color:#fde047;color:#fde047}
 body.dock-hidden .dock{display:none}
 body.dock-hidden .dockopen{display:inline-flex}
@@ -400,6 +405,7 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
   .side{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding-right:2px}
   .dock{position:relative;flex:0 0 auto;background:none;border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0 18px 10px}
   .dock-in{max-width:560px}
+  .dock::before{left:18px;right:18px}
   .prog{left:18px;right:18px;width:auto}
   .chips .step{flex:1 1 0;min-width:84px}
   .toast{bottom:76px}
@@ -442,17 +448,17 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
 </div>
 
 <nav class="dock" id="dock" aria-label="재생 조작">
-  <div class="prog" id="prog"></div>
+  <div class="prog" id="prog" role="progressbar" aria-label="재생 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
   <div class="dock-in">
     <button class="dbtn dnav" id="prev" type="button" aria-label="이전 장면"><span aria-hidden="true">◀</span></button>
     <button class="dbtn dplay" id="tourBtn" type="button" data-state="idle" aria-pressed="false"><span class="ti" aria-hidden="true">▶</span><span class="tl" id="tourTxt">재생</span></button>
     <button class="dbtn dvoice" id="voiceBtn" type="button" data-on="true" aria-pressed="true" aria-label="음성 도슨트 켜짐 — 누르면 끄기"><span aria-hidden="true" id="voiceIcon">🔊</span></button>
     <button class="dbtn drate" id="rateBtn" type="button" aria-label="재생 속도 1.0× — 누르면 다음 배속">1.0×</button>
     <button class="dbtn dnav" id="next" type="button" aria-label="다음 장면"><span aria-hidden="true">▶</span></button>
-    <button class="dbtn dhide" id="dockHide" type="button" aria-label="하단 재생 바 숨기기"><span aria-hidden="true">⌄</span></button>
+    <button class="dbtn dhide" id="dockHide" type="button" aria-label="하단 재생 바 축소" title="하단 바 축소"><span class="dh-ic" aria-hidden="true">⌄</span><span class="dh-lb" aria-hidden="true">축소</span></button>
   </div>
 </nav>
-<button class="dockopen" id="dockOpen" type="button" aria-label="하단 재생 바 열기" aria-hidden="true"><span aria-hidden="true">⌃</span></button>
+<button class="dockopen" id="dockOpen" type="button" aria-label="하단 재생 바 펼치기" title="하단 바 펼치기" aria-hidden="true"><span class="dh-ic" aria-hidden="true">⌃</span><span aria-hidden="true">펼치기</span></button>
 
 <div class="fs" id="fs" aria-hidden="true">
   <div class="fs-ctl" id="fsCtl">
@@ -1032,6 +1038,7 @@ function setEra(i, opts){
   try { sessionStorage.setItem('civ.era', String(i)); } catch (e) {}
   if (fsOpen) resetFsView();
   if (!opts.auto) tourStop();
+  progReset();
   dRenderTour();
   fitLayout();
   if (!opts.auto && window.innerWidth < 960 && window.scrollY > 60) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1071,18 +1078,39 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 3400);
 }
+/* ── 하단 독 상단 3px 진행 게이지: (현재 장면 + 이 장면 안에서의 재생 위치) / 전체 장면 ── */
+var pgFrac = 0, pgRaf = 0, pgStart = 0;
+function progDraw(){
+  var pr = $('#prog'); if (!pr) return;
+  var v = (cur + Math.max(0, Math.min(1, pgFrac))) / Math.max(1, N_ERA);
+  if (v < 0) v = 0; if (v > 1) v = 1;
+  pr.style.transform = 'scaleX(' + v.toFixed(4) + ')';
+  pr.setAttribute('aria-valuenow', String(Math.round(v * 100)));
+}
+function progTick(){
+  pgRaf = 0;
+  if (tourState !== 'play') return;
+  var dur = dAudio && dAudio.duration;
+  if (dOn && !dErr && dPlayingEra === cur && dAudio && !dAudio.paused && dur && isFinite(dur)){
+    pgFrac = Math.max(0, Math.min(1, (dAudio.currentTime || 0) / dur));
+  } else if (timer){
+    pgFrac = Math.max(0, Math.min(1, (performance.now() - pgStart) / PLAY_MS));
+  }
+  progDraw();
+  pgRaf = requestAnimationFrame(progTick);
+}
+function progRun(){ if (!pgRaf && tourState === 'play') pgRaf = requestAnimationFrame(progTick); }
 function progAudio(){
-  var pr = $('#prog'), dur = dAudio && dAudio.duration;
-  if (!dur || !isFinite(dur)){ pr.style.animationDuration = PLAY_MS + 'ms'; }
-  else pr.style.animationDuration = Math.max(300, (dur - (dAudio.currentTime || 0)) * 1000 / dRate) + 'ms';
-  pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run');
+  var dur = dAudio && dAudio.duration;
+  pgFrac = (dur && isFinite(dur)) ? Math.max(0, Math.min(1, (dAudio.currentTime || 0) / dur)) : 0;
+  progDraw(); progRun();
 }
 function progSilent(){
-  var pr = $('#prog');
-  pr.style.animationDuration = PLAY_MS + 'ms';
-  pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run');
+  pgStart = performance.now(); pgFrac = 0; progDraw(); progRun();
 }
-function progOff(){ $('#prog').classList.remove('run'); }
+function progOff(){ if (pgRaf){ cancelAnimationFrame(pgRaf); pgRaf = 0; } }
+function progDone(){ progOff(); pgFrac = 1; progDraw(); }
+function progReset(){ progOff(); pgFrac = 0; progDraw(); }
 
 function dGlowOn(){
   var card = $('#card'); if (card) card.classList.add('is-speaking');
@@ -1137,7 +1165,7 @@ function silentTick(){
   timer = setTimeout(function(){
     if (tourState !== 'play' || my !== tSeq) return;
     if (cur < N_ERA - 1){ setEra(cur + 1, { auto: true }); silentTick(); }
-    else { tourState = 'idle'; progOff(); dRenderTour(); }
+    else { tourState = 'idle'; progDone(); dRenderTour(); }
   }, PLAY_MS);
 }
 function tourStart(){
@@ -1174,7 +1202,7 @@ function tourStop(){
   tourState = 'idle';
   clearTimeout(timer); tSeq++; dSeq++;
   if (dAudio && !dAudio.paused) try { dAudio.pause(); } catch (e) {}
-  dPlayingEra = -1; dGlowOff(); progOff();
+  dPlayingEra = -1; dGlowOff(); progReset();
   dRenderTour();
 }
 function tourToggle(){
@@ -1208,7 +1236,7 @@ if (dAudio){
     dGlowOff(); dPlayingEra = -1;
     if (tourState === 'play'){
       if (cur < N_ERA - 1){ setEra(cur + 1, { auto: true }); dPlayScene(cur); }
-      else { tourState = 'idle'; progOff(); dRenderTour(); }
+      else { tourState = 'idle'; progDone(); dRenderTour(); }
     } else { progOff(); dRenderTour(); }
   });
   dAudio.addEventListener('error', function(){
