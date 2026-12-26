@@ -726,7 +726,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.cat[data-panel]'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  function pauseAllMedia(){
+    /* 탭 전환 시 재생 중인 모든 영상·오디오 즉시 일시정지 (재생 위치는 유지 → 돌아오면 이어보기) */
+    Array.prototype.forEach.call(document.querySelectorAll('video, audio'), function(m){
+      if (!m.paused && !m.ended){ try { m.pause(); } catch(e){} }
+    });
+  }
+  function activePanelId(){
+    var cur = tabs.filter(function(t){ return t.getAttribute('aria-selected') === 'true'; })[0];
+    return cur ? cur.dataset.panel : '';
+  }
   function activate(id, push){
+    var prev = activePanelId();
     var found = false;
     tabs.forEach(function(t){
       var on = t.dataset.panel === id;
@@ -734,6 +745,7 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
       if (on) found = true;
     });
     if (!found) { id = 'panel-drone'; tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.panel === id ? 'true' : 'false'); }); }
+    if (prev !== id) pauseAllMedia();
     panels.forEach(function(p){ p.hidden = p.id !== id; });
     if (push && history.replaceState) history.replaceState(null, '', '#' + id.replace('panel-', ''));
     try { t_scroll(); } catch(e){}
