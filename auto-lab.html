@@ -330,6 +330,21 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
   .panel.active{animation:none}
   *{scroll-behavior:auto}
 }
+
+/* ── AI 음성 도슨트 바 ── */
+.docentwrap{position:sticky;top:0;z-index:30;padding:0 14px 8px;margin:0 0 2px}
+.docentbar{display:flex;align-items:center;gap:6px;padding:5px 6px 5px 8px;border:1px solid var(--line2);border-radius:13px;
+  background:rgba(9,17,30,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:0 11px;border-radius:10px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--dim);font-size:12.5px;font-weight:800;
+  white-space:nowrap;flex:0 0 auto;transition:background .15s,color .15s,border-color .15s,transform .1s}
+.dbtn:active{transform:scale(.97)}
+.dbtn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.dbtn b{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em}
+#docentToggle[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--yellow-ink)}
+.dnow{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:700;color:var(--dim2);padding-right:4px}
+.dnow.on{color:var(--yellow)}
+@media (max-width:380px){ .dbtn{padding:0 8px;font-size:11.5px} }
 </style>
 </head>
 <body>
@@ -347,6 +362,15 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
     </div>
   </header>
 
+  <div class="docentwrap" id="docentWrap">
+    <div class="docentbar" id="docentBar" role="region" aria-label="AI 음성 도슨트">
+      <button type="button" class="dbtn" id="docentToggle" aria-pressed="true" aria-label="음성 설명 켜기 또는 끄기"><span aria-hidden="true">🔊</span> 음성 설명 <b id="docentOnTxt">ON</b></button>
+      <button type="button" class="dbtn" id="docentReplay" aria-label="현재 장면 음성 다시 듣기"><span aria-hidden="true">▶</span> 다시 듣기</button>
+      <span class="dnow" id="docentNow" aria-live="polite">탭하면 장면 설명을 들려드려요</span>
+    </div>
+  </div>
+  <audio id="docentAudio" preload="none" controlslist="nodownload" playsinline aria-hidden="true"></audio>
+
   <main>
     <!-- ═══════════ 1. 엔진·과급 ═══════════ -->
     <section class="panel active" id="panel-engine" data-panel="engine" role="tabpanel" aria-labelledby="tab-engine">
@@ -355,7 +379,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         <p>피스톤을 뜯어 보고 4행정·2행정이 어떻게 도는지 따라간 뒤, 터보차저가 배기가스로 공기를 밀어 넣는 과급까지 봅니다.</p>
       </div>
 
-      <section class="card">
+      <section class="card" data-docent="auto-01" data-docent-title="피스톤 어셈블리">
         <div class="chead">
           <h3>피스톤 어셈블리 <small>7개 부품</small></h3>
           <button class="btn primary sm" id="explodeBtn" aria-pressed="false">분해하기</button>
@@ -391,7 +415,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card">
+      <section class="card" data-docent="auto-02" data-docent-title="4행정 · 2행정 사이클">
         <div class="chead">
           <h3>4행정 · 2행정 사이클 <small>크랭크 회전</small></h3>
         </div>
@@ -427,7 +451,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card">
+      <section class="card" data-docent="auto-03" data-docent-title="터보차저 + 인터쿨러">
         <div class="chead">
           <h3>터보차저 + 인터쿨러 <small>배기가스 → 터빈 → 컴프레서</small></h3>
         </div>
@@ -463,7 +487,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         <p>셀모터(스타터)가 어떻게 엔진을 돌리고, 클러치가 엔진 동력을 어떻게 붙였다 떼는지 봅니다.</p>
       </div>
 
-      <section class="card">
+      <section class="card" data-docent="auto-04,auto-05" data-docent-title="시동 & 클러치" data-docent-parts="시동·플라이휠,클러치">
         <div class="chead">
           <h3>시동 &amp; 클러치 <small>셀모터 → 플라이휠 → 변속기</small></h3>
         </div>
@@ -503,7 +527,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         <p>작은 기어가 큰 기어를 돌리면 왜 느려지고 힘이 세질까, 좌우 바퀴는 어떻게 다르게 도는가.</p>
       </div>
 
-      <section class="card">
+      <section class="card" data-docent="auto-06" data-docent-title="변속기">
         <div class="chead">
           <h3>변속기 <small>기어비 = 회전수와 토크의 교환</small></h3>
         </div>
@@ -536,7 +560,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card">
+      <section class="card" data-docent="auto-07" data-docent-title="디퍼런셜(차동장치)">
         <div class="chead">
           <h3>디퍼런셜 (차동장치) <small>좌우 바퀴 속도 차</small></h3>
         </div>
@@ -588,7 +612,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
       <div class="grp" id="grp-elec">
         <div class="grphead"><h3>⚡ 전기 · 전자</h3><span>옴의 법칙 · 다이오드 · 트랜지스터 · 발전기</span></div>
 
-      <section class="card">
+      <section class="card" data-docent="auto-08" data-docent-title="옴의 법칙 V = I × R">
         <div class="chead">
           <h3>V = I × R <small>전자 흐름 · 접촉저항</small></h3>
         </div>
@@ -625,7 +649,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card">
+      <section class="card" data-docent="auto-09" data-docent-title="다이오드">
         <div class="chead">
           <h3>다이오드 <small>한쪽으로만 통과</small></h3>
         </div>
@@ -652,7 +676,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card">
+      <section class="card" data-docent="auto-10" data-docent-title="트랜지스터 NPN · PNP">
         <div class="chead">
           <h3>트랜지스터 NPN · PNP <small>베이스 전압 스위치</small></h3>
         </div>
@@ -683,7 +707,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card">
+      <section class="card" data-docent="auto-11" data-docent-title="발전기(알터네이터)">
         <div class="chead">
           <h3>발전기(알터네이터) <small>교류 → 정류 → 직류</small></h3>
         </div>
@@ -714,7 +738,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
       <div class="grp" id="grp-ac">
         <div class="grphead"><h3>❄️ 에어컨 · 냉동사이클</h3><span>압축 → 응축 → 건조 → 팽창 → 증발 · 분자 간격 확대경</span></div>
 
-      <section class="card">
+      <section class="card" data-docent="auto-12" data-docent-title="에어컨 냉동사이클">
         <div class="chead">
           <h3>냉매 순환 5단계 루프 <small>압축 → 응축 → 건조 → 팽창 → 증발</small></h3>
           <button class="btn mint sm" id="acPower" aria-pressed="true" data-on="true">A/C ON</button>
@@ -929,6 +953,7 @@ function showTab(name){
   try{ sessionStorage.setItem('av_tab',name); }catch(e){}
   window.scrollTo({top:0,behavior:'auto'});
   if(typeof window.__elecSubSpy==='function') window.__elecSubSpy();
+  if(typeof window.__docentTab==='function') window.__docentTab(name);
 }
 $$('.tab').forEach(function(b){
   b.addEventListener('click',function(){ showTab(b.getAttribute('data-tab')); });
@@ -2968,6 +2993,120 @@ setTimeout(function(){
   sim({panel:'elec',tick:tick});
   setStep(1);
   tick(0.016);
+})();
+
+/* ══════════════ AI 음성 도슨트 (장면별 내장 성우 · audio/docent/auto-XX.mp3) ══════════════ */
+(function(){
+  var bar=$('#docentBar'); if(!bar) return;
+  var audio=$('#docentAudio'), btnT=$('#docentToggle'), btnR=$('#docentReplay'), nowEl=$('#docentNow'), onEl=$('#docentOnTxt');
+  if(!audio) return;
+  var HOST=location.hostname||'';
+  var LOCAL=(HOST==='usannote.com'||HOST==='www.usannote.com'||HOST==='drone-study-kr.github.io');
+  var BASE = LOCAL ? 'audio/docent/' : 'https://usannote.com/audio/docent/';
+  var D={on:true,armed:false,card:null,queue:[],part:0};
+  var cards=$$('.card[data-docent]');
+  try{ D.on = localStorage.getItem('umbrella.docent.auto.on') !== '0'; }catch(e){}
+  function saveOn(){ try{ localStorage.setItem('umbrella.docent.auto.on', D.on ? '1':'0'); }catch(e){} }
+  function setToggle(){
+    btnT.setAttribute('aria-pressed', D.on ? 'true':'false');
+    onEl.textContent = D.on ? 'ON' : 'OFF';
+  }
+  function titleOf(card){ return card ? (card.getAttribute('data-docent-title')||'이 장면') : '이 장면'; }
+  function setNow(txt, live){ nowEl.textContent=txt; nowEl.classList.toggle('on', !!live); }
+  function idleText(card){ return D.on ? (titleOf(card)+' · 탭하면 재생') : (titleOf(card)+' · 음성 OFF'); }
+  function sceneLabel(){
+    var lbl=titleOf(D.card);
+    if(D.queue.length>1){
+      var names=(D.card.getAttribute('data-docent-parts')||'').split(',');
+      return lbl+' '+(D.part+1)+'/'+D.queue.length+' · '+(names[D.part]||('파트 '+(D.part+1)));
+    }
+    return lbl;
+  }
+  var seq=0;
+  function stop(){ seq++; try{ audio.pause(); }catch(e){} }
+  function setCard(card){
+    if(!card) return;
+    D.card=card; D.queue=(card.getAttribute('data-docent')||'').split(','); D.part=0;
+  }
+  function playPart(){
+    if(!D.card||!D.queue.length) return;
+    var my=++seq;
+    audio.src = BASE + D.queue[D.part] + '.mp3';
+    setNow('▶ '+sceneLabel()+' · 재생 중', true);
+    var p = audio.play();
+    if(p&&p.catch){ p.catch(function(){ if(my===seq) setNow(idleText(D.card), false); }); }
+  }
+  function playCard(card, force){
+    if(!card) return;
+    if(!force && card===D.card) return;
+    setCard(card);
+    if(!D.on || !D.armed){ setNow(idleText(card), false); return; }
+    stop();
+    playPart();
+  }
+  function pickCard(){
+    var line=150, first=null, last=null;
+    for(var i=0;i<cards.length;i++){
+      var c=cards[i];
+      if(c.offsetParent===null) continue;
+      if(first===null) first=c;
+      if(c.getBoundingClientRect().top<=line) last=c; else break;
+    }
+    return last||first;
+  }
+  audio.addEventListener('ended', function(){
+    if(D.part+1<D.queue.length){ D.part++; playPart(); }
+    else { setNow(titleOf(D.card)+' · 설명 끝', false); }
+  });
+  audio.addEventListener('error', function(){
+    if(!audio.getAttribute('src')) return;
+    setNow(LOCAL ? '음성 파일을 불러오지 못했어요' : '음성은 usannote.com에서 들려요', false);
+  });
+  btnT.addEventListener('click', function(){
+    D.on=!D.on; setToggle(); saveOn();
+    if(D.on){
+      D.armed=true;
+      var c=pickCard()||D.card;
+      if(c){ setCard(c); stop(); playPart(); }
+    } else { stop(); setNow('음성 설명을 껐어요', false); }
+  });
+  btnR.addEventListener('click', function(){
+    D.armed=true;
+    if(!D.on){ D.on=true; setToggle(); saveOn(); }
+    var c=pickCard()||D.card;
+    if(c){ setCard(c); stop(); playPart(); }
+  });
+  function arm(ev){
+    if(ev && ev.target && ev.target.closest && ev.target.closest('#docentBar')) return;
+    D.armed=true;
+    document.removeEventListener('pointerdown', arm);
+    document.removeEventListener('touchstart', arm);
+    document.removeEventListener('keydown', arm);
+    if(D.on){ var c=pickCard()||D.card; if(c && !audio.getAttribute('src')) playCard(c,true); }
+  }
+  document.addEventListener('pointerdown', arm, {passive:true});
+  document.addEventListener('touchstart', arm, {passive:true});
+  document.addEventListener('keydown', arm);
+  var scrollT=0;
+  window.addEventListener('scroll', function(){
+    if(!D.on||!D.armed) return;
+    clearTimeout(scrollT);
+    scrollT=setTimeout(function(){
+      var c=pickCard();
+      if(c && c!==D.card) playCard(c,false);
+    }, 280);
+  }, {passive:true});
+  window.__docentTab=function(){
+    setTimeout(function(){
+      var c=pickCard();
+      if(!c) return;
+      if(D.on && D.armed){ if(c!==D.card) playCard(c,false); }
+      else if(c!==D.card){ setCard(c); setNow(idleText(c), false); }
+    }, 30);
+  };
+  setToggle();
+  var c0=pickCard();
+  if(c0){ setCard(c0); setNow(idleText(c0), false); }
 })();
 })();
 </script>
