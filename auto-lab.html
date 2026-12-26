@@ -240,6 +240,13 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
 
 /* ── 에어컨(냉동사이클) ── */
 .seg button.acauto[aria-pressed="true"]{background:var(--mint);color:#04231a}
+.acwind{display:grid;gap:6px;margin:10px 0 8px}
+.acwind p{border-radius:11px;padding:8px 11px;font-size:13px;line-height:1.55;word-break:keep-all;border:1px solid var(--line)}
+.acwind p b{font-weight:800;margin-right:4px}
+.acwind p.hot{border-color:rgba(255,127,95,.36);background:rgba(255,127,95,.10);color:#ffd0c0}
+.acwind p.hot b{color:#ff9d81}
+.acwind p.cool{border-color:rgba(92,201,255,.36);background:rgba(92,201,255,.10);color:#c6e9ff}
+.acwind p.cool b{color:#7fd8ff}
 .lensStage{display:flex;justify-content:center;width:100%;max-width:420px;margin:0 auto}
 .lensStage svg{width:100%;max-height:440px}
 .overlay.bot{top:auto;bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap}
@@ -678,7 +685,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
         <div class="sim">
           <div class="stage">
-            <svg id="acLoopSvg" viewBox="0 -24 400 398" role="img" aria-label="자동차 에어컨 냉동사이클: 컴프레서·콘덴서·리시버 드라이어·팽창밸브·에바포레이터를 도는 냉매 흐름"></svg>
+            <svg id="acLoopSvg" viewBox="0 -24 440 500" role="img" aria-label="자동차 에어컨 냉동사이클: 차량 앞 그릴 뒤 콘덴서와 전동 냉각팬(뜨거운 바람), 컴프레서·리시버 드라이어·팽창밸브·에바포레이터와 실내 송풍팬(찬 바람)을 도는 냉매 흐름"></svg>
             <div class="overlay"><b id="acStepName">1 압축</b><span id="acZone">고압측</span></div>
           </div>
           <div class="ops">
@@ -705,6 +712,10 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
               <div><span>분자 간격</span><b id="acGap" class="y">좁아짐</b></div>
             </div>
           </div>
+        </div>
+        <div class="acwind" aria-label="바람 흐름 한 줄 요약">
+          <p class="hot"><b>🔥 응축(방열)</b> 그릴 뒤 냉각팬이 바람을 불어 뜨거운 열을 밖으로 날려 → 기체가 액체로 식음(응축)</p>
+          <p class="cool"><b>❄️ 증발(찬바람)</b> 송풍팬이 찬 코일로 바람을 불어 → 차 안으로 시원한 바람!</p>
         </div>
         <div class="key">
           고압측 = <b>압축 → 응축 → 리시버(15 bar 안팎)</b> / 저압측 = <b>팽창 → 증발(2 bar 안팎)</b>.
@@ -2418,6 +2429,7 @@ setTimeout(function(){
 })();
 /* ════════════════════════════════════════════════
    5. 자동차 에어컨(냉동사이클) — 5단계 순환 루프 + 분자 간격 확대경
+      + 차량 앞 그릴 뒤 전동 냉각팬(뜨거운 바람) · 실내 송풍팬(찬 바람)
    ════════════════════════════════════════════════ */
 (function(){
   var svg=$('#acLoopSvg'); if(!svg) return;
@@ -2425,108 +2437,172 @@ setTimeout(function(){
   var g=E('g',null,svg);
   var mHeat=arrowDefs(svg,'#ff7f5f','acHot');
   var mCool=arrowDefs(svg,'#5cc9ff','acCool');
+  var mSteel=arrowDefs(svg,'#9db0cc','acSteel');
 
   var C={coral:'#ff7f5f', amber:'#ffb15c', mist:'#bfe6ff', sky:'#5cc9ff', yel:'#ffdf5e', line:'#3b5878', panel:'#0d1a2b', bore:'#16263c'};
 
-  function L(x,y,s,anchor,color,bold){
+  function L(x,y,s,anchor,color,bold,size){
     var t=T(x,y,s,bold?'lbl-b':'lbl',g,anchor);
     if(color) t.style.fill=color;
+    if(size) t.style.fontSize=size;
     return t;
   }
 
-  /* ══════ ① 배관(바탕) ══════ */
-  E('path',{d:'M62,228 L62,91 L118,91',fill:'none',stroke:'rgba(255,127,95,.16)','stroke-width':11,'stroke-linejoin':'round','stroke-linecap':'round'},g);
-  E('path',{d:'M300,91 L338,91 L338,126',fill:'none',stroke:'rgba(255,177,92,.16)','stroke-width':11,'stroke-linejoin':'round'},g);
-  E('path',{d:'M338,186 L338,208',fill:'none',stroke:'rgba(255,177,92,.16)','stroke-width':9},g);
-  E('path',{d:'M339,262 L339,277 Q339,283 333,283 L318,283',fill:'none',stroke:'rgba(92,201,255,.16)','stroke-width':13,'stroke-linejoin':'round'},g);
-  E('path',{d:'M130,283 L102,283 Q94,283 94,274 L94,262',fill:'none',stroke:'rgba(92,201,255,.16)','stroke-width':11,'stroke-linejoin':'round'},g);
+  /* ══════ ⓪ 경로 정의 ══════ */
+  /* 고압 배관: 컴프레서(위) → 콘덴서 입구 */
+  var D_P1='M56,238 L56,190 Q56,180 66,180 L94,180 Q104,180 104,170 L104,152';
+  /* 콘덴서 속 뱀 모양 코일 (폭 전체를 지그재그로 통과 → 오른쪽으로 배출) */
+  var D_COIL1='M104,152 L104,140 Q104,132 112,132 L236,132 Q246,132 246,122 L246,116 Q246,106 236,106 L124,106 Q114,106 114,96 L114,90 Q114,80 124,80 L252,80 Q262,80 262,90 L262,120 Q262,132 270,132';
+  /* 콘덴서 출구 → 리시버 드라이어 */
+  var D_P2='M270,132 L282,132 Q290,132 290,140 L290,180 Q290,190 300,190 L362,190 Q372,190 372,200 L372,214';
+  /* 리시버 → 팽창밸브 */
+  var D_P3='M372,274 L372,294';
+  /* 팽창밸브 → 에바포레이터 입구 */
+  var D_TXV='M372,322 L372,352';
+  /* 에바포레이터 속 코일 (입구 → 지그재그 → 왼쪽 위 출구) */
+  var D_COIL2='M372,352 L372,406 Q372,414 364,414 L204,414 Q196,414 196,406 L196,400 Q196,392 204,392 L360,392 Q368,392 368,384 L368,376 Q368,368 360,368 L198,368 Q190,368 190,360 L190,352';
+  /* 흡입(저압) 배관: 에바포레이터 → 컴프레서 */
+  var D_P5='M190,352 L190,336 Q190,328 182,328 L96,328 Q84,328 84,316 L84,286';
+  function cont(d){ return d.replace(/^M[\s\d.,]+/,''); }
 
-  /* ══════ ② 부품 5개 ══════ */
-  /* 1 컴프레서 */
-  var PX=62, PY=262, PR=34;
-  var gComp=E('g',null,g);
-  var pulley=E('circle',{cx:PX,cy:PY,r:PR,fill:'#0d1a2b',stroke:'#46628a','stroke-width':5,'stroke-dasharray':'5 6'},gComp);
-  E('circle',{cx:PX,cy:PY,r:PR-5,fill:'#0a1524',stroke:'#2b405e','stroke-width':1.2},gComp);
-  E('rect',{x:PX-13,y:PY-26,width:26,height:47,rx:5,fill:C.bore,stroke:'#5a7396','stroke-width':1.4},gComp);
-  var compGas=E('rect',{x:PX-10,y:PY-24,width:20,height:5,rx:2,fill:C.coral,opacity:'.55'},gComp);
-  var compPiston=E('rect',{x:PX-11,y:PY-9,width:22,height:9,rx:2.5,fill:C.amber,stroke:C.yel,'stroke-width':.9},gComp);
-  var compRod=E('line',{x1:PX,y1:PY+8,x2:PX,y2:PY,stroke:'#8fa6c4','stroke-width':2.6,'stroke-linecap':'round'},gComp);
-  var crankPin=E('circle',{cx:PX,cy:PY+8,r:3,fill:C.yel},gComp);
+  /* ══════ ① 바깥 배관(바탕) ══════ */
+  function pipeBg(d,w,col){ return E('path',{d:d,fill:'none',stroke:col,'stroke-width':w,'stroke-linejoin':'round','stroke-linecap':'round'},g); }
+  pipeBg(D_P1,9,'rgba(255,127,95,.18)');
+  pipeBg(D_P2,8,'rgba(255,177,92,.18)');
+  pipeBg(D_P3,8,'rgba(255,177,92,.22)');
+  pipeBg(D_P5,10,'rgba(92,201,255,.18)');
 
-  /* 2 콘덴서(응축기) */
-  var gCond=E('g',null,g);
-  E('rect',{x:118,y:64,width:182,height:54,rx:8,fill:'#0d1a2b',stroke:'#3b5878','stroke-width':1.8},gCond);
-  for(var fx=127; fx<=236; fx+=7.6){
-    E('line',{x1:fx.toFixed(1),y1:70,x2:fx.toFixed(1),y2:112,stroke:'#243a58','stroke-width':2.2},gCond);
-  }
-  E('circle',{cx:270,cy:91,r:22,fill:'#0a1524',stroke:'#46628a','stroke-width':1.6},gCond);
-  var condFan=E('g',{transform:'translate(270,91)'},gCond);
-  for(var b=0;b<5;b++){
-    E('path',{d:'M0,-4 Q13,-6 19,0 Q10,3 0,0 Z',fill:'#7fd8ff',opacity:'.8'},condFan)
-      .setAttribute('transform','rotate('+(b*72)+')');
-  }
-  E('circle',{cx:270,cy:91,r:4,fill:'#46628a'},gCond);
-  var heatArrows=[];
-  [246,270,294].forEach(function(hx){
-    heatArrows.push(E('path',{d:'M'+hx+',58 L'+hx+',33',stroke:C.coral,'stroke-width':2.6,'stroke-linecap':'round','marker-end':mHeat,opacity:'.5'},gCond));
+  /* ══════ ② 부품 ══════ */
+
+  /* ── 차량 앞 그릴 (공기가 들어오는 앞면) ── */
+  var gGrille=E('g',null,g);
+  E('rect',{x:24,y:60,width:58,height:88,rx:9,fill:'#0b1626',stroke:'#46628a','stroke-width':1.8},gGrille);
+  [34,44,54,64,74].forEach(function(gx){
+    E('line',{x1:gx,y1:68,x2:gx,y2:140,stroke:'#2f4868','stroke-width':4.5,'stroke-linecap':'round'},gGrille);
+  });
+  /* 외기 유입 화살표 (왼쪽 → 그릴) */
+  var inArrows=[];
+  [84,104,124].forEach(function(ay){
+    inArrows.push(E('path',{d:'M2,'+ay+' L17,'+ay,stroke:'#9db0cc','stroke-width':2.4,'stroke-linecap':'round','marker-end':mSteel,opacity:'.5'},gGrille));
   });
 
-  /* 3 리시버 드라이어 */
-  var gRec=E('g',null,g);
-  E('rect',{x:321,y:126,width:34,height:60,rx:11,fill:'#0d1a2b',stroke:'#3b5878','stroke-width':1.8},gRec);
-  E('line',{x1:322,y1:136,x2:354,y2:136,stroke:'#46628a','stroke-width':1.3},gRec);
-  E('line',{x1:322,y1:176,x2:354,y2:176,stroke:'#46628a','stroke-width':1.3},gRec);
-  E('circle',{cx:333,cy:144,r:2.2,fill:C.sky,opacity:'.9'},gRec);
-  E('circle',{cx:342,cy:143,r:2.8,fill:C.sky,opacity:'.9'},gRec);
-  E('rect',{x:326,y:150,width:24,height:9,rx:2,fill:'none',stroke:C.sky,'stroke-width':1.2,'stroke-dasharray':'2 2.6'},gRec);
-  E('rect',{x:326,y:162,width:24,height:11,rx:3,fill:C.amber,opacity:'.75'},gRec);
+  /* ── 콘덴서(응축기): 차량 앞 그릴 바로 뒤 ── */
+  var gCond=E('g',null,g);
+  E('rect',{x:96,y:56,width:174,height:96,rx:10,fill:'#0d1a2b',stroke:'#3b5878','stroke-width':1.8},gCond);
+  for(var fx=106; fx<=260; fx+=7){
+    E('line',{x1:fx,y1:64,x2:fx,y2:144,stroke:'#243a58','stroke-width':2},gCond);
+  }
+  E('path',{d:D_COIL1,fill:'none',stroke:'rgba(255,170,120,.42)','stroke-width':6,'stroke-linejoin':'round','stroke-linecap':'round'},gCond);
 
-  /* 4 팽창밸브(TXV) + 좁은 오리피스 → 넓은 관 */
+  /* ── 바람 알갱이 층: 그릴·콘덴서 위, 팬 뒤 (공기가 팬 속을 지나가며 뜨거워짐) ── */
+  var gAir=E('g',{id:'acAir'},g);
+  var airPath=E('path',{d:'M0,93 L440,93',fill:'none',stroke:'none'},gAir);
+  var airFlow=new Flow(airPath,6,'#9db0cc',1.7,gAir);
+
+  /* ── 전동 냉각팬 (그릴 뒤 · 콘덴서 옆) ── */
+  var FAN={x:326,y:104,r:42};
+  var gFan=E('g',null,g);
+  E('circle',{cx:FAN.x,cy:FAN.y,r:FAN.r,fill:'#0a1524',stroke:'#46628a','stroke-width':2.2},gFan);
+  E('circle',{cx:FAN.x,cy:FAN.y,r:FAN.r-4,fill:'none',stroke:'#22344e','stroke-width':1.2,'stroke-dasharray':'3 5'},gFan);
+  var condFan=E('g',{transform:'translate('+FAN.x+','+FAN.y+')'},gFan);
+  for(var b=0;b<7;b++){
+    var bl=E('path',{d:'M0,-4 C7,-16 19,-21 29,-17 C34,-8 30,3 21,7 C13,10 5,6 0,2 Z',fill:'#7fd8ff',opacity:'.82'},condFan);
+    bl.setAttribute('transform','rotate('+(b*360/7).toFixed(1)+')');
+  }
+  E('circle',{cx:FAN.x,cy:FAN.y,r:8,fill:'#46628a',stroke:'#8fa6c4','stroke-width':1.2},gFan);
+  E('circle',{cx:FAN.x,cy:FAN.y,r:3,fill:'#0a1524'},gFan);
+
+  /* ── 뜨거운 바람: 팬 → 밖으로 (물결 화살표) ── */
+  var gHeat=E('g',null,g);
+  var heatArrows=[];
+  [84,104,124].forEach(function(hy){
+    var d='M370,'+hy+' q7,-8 14,0 t14,0 t14,0 t14,0';
+    heatArrows.push(E('path',{d:d,fill:'none',stroke:C.coral,'stroke-width':2.8,'stroke-linecap':'round','marker-end':mHeat,'opacity':'.5'},gHeat));
+  });
+
+  /* ── 컴프레서(압축기): 엔진룸 쪽(그릴·콘덴서와 떨어진 왼쪽 아래) ── */
+  var PX=56, PY=270, PR=32;
+  var gComp=E('g',null,g);
+  var pulley=E('circle',{cx:PX,cy:PY,r:PR,fill:'#0d1a2b',stroke:'#46628a','stroke-width':4.5,'stroke-dasharray':'5 6'},gComp);
+  E('circle',{cx:PX,cy:PY,r:PR-5,fill:'#0a1524',stroke:'#2b405e','stroke-width':1.2},gComp);
+  E('rect',{x:PX-12,y:PY-24,width:24,height:44,rx:5,fill:C.bore,stroke:'#5a7396','stroke-width':1.4},gComp);
+  var compGas=E('rect',{x:PX-9,y:PY-22,width:18,height:5,rx:2,fill:C.coral,opacity:'.55'},gComp);
+  var compPiston=E('rect',{x:PX-10,y:PY-8,width:20,height:8.5,rx:2.5,fill:C.amber,stroke:C.yel,'stroke-width':.9},gComp);
+  var compRod=E('line',{x1:PX,y1:PY+7,x2:PX,y2:PY,stroke:'#8fa6c4','stroke-width':2.4,'stroke-linecap':'round'},gComp);
+  var crankPin=E('circle',{cx:PX,cy:PY+7,r:3,fill:C.yel},gComp);
+
+  /* ── 리시버 드라이어 ── */
+  var gRec=E('g',null,g);
+  E('rect',{x:355,y:214,width:34,height:60,rx:11,fill:'#0d1a2b',stroke:'#3b5878','stroke-width':1.8},gRec);
+  E('line',{x1:356,y1:224,x2:388,y2:224,stroke:'#46628a','stroke-width':1.3},gRec);
+  E('line',{x1:356,y1:264,x2:388,y2:264,stroke:'#46628a','stroke-width':1.3},gRec);
+  E('circle',{cx:367,cy:232,r:2.2,fill:C.sky,opacity:'.9'},gRec);
+  E('circle',{cx:376,cy:231,r:2.8,fill:C.sky,opacity:'.9'},gRec);
+  E('rect',{x:360,y:238,width:24,height:9,rx:2,fill:'none',stroke:C.sky,'stroke-width':1.2,'stroke-dasharray':'2 2.6'},gRec);
+  E('rect',{x:360,y:250,width:24,height:11,rx:3,fill:C.amber,opacity:'.75'},gRec);
+
+  /* ── 팽창밸브(TXV) + 좁은 오리피스 → 넓은 관 ── */
   var gTxv=E('g',null,g);
-  E('path',{d:'M327,208 L351,208 L339,222 Z',fill:'#22374f',stroke:'#9ab0cc','stroke-width':1.5,'stroke-linejoin':'round'},gTxv);
-  E('path',{d:'M327,236 L351,236 L339,222 Z',fill:'#22374f',stroke:'#9ab0cc','stroke-width':1.5,'stroke-linejoin':'round'},gTxv);
+  E('path',{d:'M360,294 L384,294 L372,308 Z',fill:'#22374f',stroke:'#9ab0cc','stroke-width':1.5,'stroke-linejoin':'round'},gTxv);
+  E('path',{d:'M360,322 L384,322 L372,308 Z',fill:'#22374f',stroke:'#9ab0cc','stroke-width':1.5,'stroke-linejoin':'round'},gTxv);
   var defs=svg.querySelector('defs');
-  var grad=E('linearGradient',{id:'acFlare',x1:'0',y1:'236',x2:'0',y2:'264',gradientUnits:'userSpaceOnUse'},defs);
+  var grad=E('linearGradient',{id:'acFlare',x1:'0',y1:'322',x2:'0',y2:'350',gradientUnits:'userSpaceOnUse'},defs);
   E('stop',{offset:'0','stop-color':'#ffb15c'},grad);
   E('stop',{offset:'1','stop-color':'#7fd8ff'},grad);
-  var flare=E('path',{d:'M336,236 L342,236 L349,264 L329,264 Z',fill:'url(#acFlare)',opacity:'.85'},gTxv);
-  E('path',{d:'M336,236 L329,264 M342,236 L349,264',stroke:C.mist,'stroke-width':1.2,fill:'none',opacity:'.55'},gTxv);
+  var flare=E('path',{d:'M369,322 L375,322 L382,350 L362,350 Z',fill:'url(#acFlare)',opacity:'.85'},gTxv);
+  E('path',{d:'M369,322 L362,350 M375,322 L382,350',stroke:C.mist,'stroke-width':1.2,fill:'none',opacity:'.55'},gTxv);
 
-  /* 5 에바포레이터(증발기) */
+  /* ── 에바포레이터(증발기): 차 안 대시보드 속 ── */
   var gEvap=E('g',null,g);
-  E('rect',{x:130,y:256,width:188,height:54,rx:8,fill:'#0d1a2b',stroke:'#3b5878','stroke-width':1.8},gEvap);
-  for(var ex=180; ex<=310; ex+=7.8){
-    E('line',{x1:ex.toFixed(1),y1:262,x2:ex.toFixed(1),y2:304,stroke:'#243a58','stroke-width':2.2},gEvap);
+  E('rect',{x:178,y:352,width:220,height:78,rx:10,fill:'#0d1a2b',stroke:'#3b5878','stroke-width':1.8},gEvap);
+  for(var ex=190; ex<=388; ex+=7.5){
+    E('line',{x1:ex,y1:360,x2:ex,y2:422,stroke:'#243a58','stroke-width':2},gEvap);
   }
-  E('circle',{cx:153,cy:283,r:18,fill:'#0a1524',stroke:'#46628a','stroke-width':1.6},gEvap);
-  var blFan=E('g',{transform:'translate(153,283)'},gEvap);
-  for(var e2=0;e2<5;e2++){
-    E('path',{d:'M0,-3.4 Q10,-5 15.5,0 Q8,2.6 0,0 Z',fill:'#7fd8ff',opacity:'.8'},blFan)
-      .setAttribute('transform','rotate('+(e2*72)+')');
+  E('path',{d:D_COIL2,fill:'none',stroke:'rgba(127,216,255,.42)','stroke-width':6,'stroke-linejoin':'round','stroke-linecap':'round'},gEvap);
+
+  /* ── 실내 송풍팬(블로어): 에바포레이터 왼쪽에서 코일로 바람을 보냄 ── */
+  var BLW={x:120,y:388,r:34};
+  var gBlower=E('g',null,g);
+  E('circle',{cx:BLW.x,cy:BLW.y,r:BLW.r,fill:'#0a1524',stroke:'#46628a','stroke-width':2.2},gBlower);
+  E('circle',{cx:BLW.x,cy:BLW.y,r:BLW.r-3.5,fill:'none',stroke:'#22344e','stroke-width':1.2,'stroke-dasharray':'3 5'},gBlower);
+  var blFan=E('g',{transform:'translate('+BLW.x+','+BLW.y+')'},gBlower);
+  for(var e2=0;e2<7;e2++){
+    var eb=E('path',{d:'M0,-3.5 C6,-13 16,-17 24,-14 C28,-7 25,2 17,5.5 C10,8 4,5 0,1.5 Z',fill:'#7fd8ff',opacity:'.82'},blFan);
+    eb.setAttribute('transform','rotate('+(e2*360/7).toFixed(1)+') scale(0.82)');
   }
-  E('circle',{cx:153,cy:283,r:3.4,fill:'#46628a'},gEvap);
+  E('circle',{cx:BLW.x,cy:BLW.y,r:7,fill:'#46628a',stroke:'#8fa6c4','stroke-width':1.2},gBlower);
+  E('circle',{cx:BLW.x,cy:BLW.y,r:2.6,fill:'#0a1524'},gBlower);
+  /* 차 안 공기 → 송풍팬 */
+  var inArrows2=[];
+  [372,388,404].forEach(function(ay){
+    inArrows2.push(E('path',{d:'M46,'+ay+' L80,'+ay,stroke:'#9db0cc','stroke-width':2.2,'stroke-linecap':'round','marker-end':mSteel,opacity:'.5'},gBlower));
+  });
+
+  /* ── 찬 바람: 에바포레이터 → 실내(승객) ── */
+  var gCold=E('g',null,g);
   var coldArrows=[];
-  [196,228,260].forEach(function(cx2){
-    coldArrows.push(E('path',{d:'M'+cx2+',316 L'+cx2+',342',stroke:C.sky,'stroke-width':2.6,'stroke-linecap':'round','marker-end':mCool,opacity:'.5'},gEvap));
+  [370,390,410].forEach(function(cy){
+    coldArrows.push(E('path',{d:'M402,'+cy+' q5,-7 10,0 t10,0 t10,0',fill:'none',stroke:C.sky,'stroke-width':2.8,'stroke-linecap':'round','marker-end':mCool,'opacity':'.5'},gCold));
   });
 
   /* ══════ ③ 흐르는 냉매 점 ══════ */
   var gFlow=E('g',{id:'acFlows'},g);
   function hiddenPath(d){ return E('path',{d:d,fill:'none',stroke:'none'},gFlow); }
-  var f1=new Flow(hiddenPath('M62,228 L62,91 L118,91'),5,C.coral,2.7,gFlow);
-  var f2=new Flow(hiddenPath('M300,91 L338,91 L338,126'),3,C.amber,2.7,gFlow);
-  var f2b=new Flow(hiddenPath('M338,186 L338,208'),2,C.amber,2.5,gFlow);
-  var f3=new Flow(hiddenPath('M339,236 L339,278 Q339,283 333,283 L318,283'),4,C.mist,2.3,gFlow);
-  var f4=new Flow(hiddenPath('M130,283 L102,283 Q94,283 94,274 L94,262'),5,C.sky,2.6,gFlow);
+  var f1=new Flow(hiddenPath(D_P1+' '+cont(D_COIL1)),5,C.coral,2.6,gFlow);
+  var f2=new Flow(hiddenPath(D_P2),3,C.amber,2.6,gFlow);
+  var f2b=new Flow(hiddenPath(D_P3),2,C.amber,2.4,gFlow);
+  var f3=new Flow(hiddenPath(D_TXV),2,C.mist,2.2,gFlow);
+  var f4=new Flow(hiddenPath(D_COIL2),5,C.mist,2.2,gFlow);
+  var f5=new Flow(hiddenPath(D_P5),5,C.sky,2.5,gFlow);
 
   /* ══════ ④ 강조 링 · 번호 배지 · 이름표 ══════ */
   var gRing=E('g',null,g);
   var rings=[
-    E('circle',{cx:PX,cy:PY,r:41,fill:'none',stroke:C.yel,'stroke-width':2.2,opacity:'0'},gRing),
-    E('rect',{x:112,y:58,width:194,height:66,rx:14,fill:'none',stroke:C.yel,'stroke-width':2.2,opacity:'0'},gRing),
-    E('rect',{x:315,y:120,width:46,height:72,rx:15,fill:'none',stroke:C.yel,'stroke-width':2.2,opacity:'0'},gRing),
-    E('rect',{x:318,y:202,width:44,height:70,rx:13,fill:'none',stroke:C.yel,'stroke-width':2.2,opacity:'0'},gRing),
-    E('rect',{x:124,y:250,width:200,height:66,rx:13,fill:'none',stroke:C.yel,'stroke-width':2.2,opacity:'0'},gRing)
+    E('circle',{cx:PX,cy:PY,r:40,fill:'none',stroke:C.yel,'stroke-width':2.2,opacity:'0'},gRing),
+    E('rect',{x:90,y:50,width:186,height:108,rx:14,fill:'none',stroke:C.yel,'stroke-width':2.2,opacity:'0'},gRing),
+    E('rect',{x:349,y:210,width:46,height:70,rx:15,fill:'none',stroke:C.yel,'stroke-width':2.2,opacity:'0'},gRing),
+    E('rect',{x:352,y:288,width:44,height:70,rx:13,fill:'none',stroke:C.yel,'stroke-width':2.2,opacity:'0'},gRing),
+    E('rect',{x:172,y:346,width:228,height:90,rx:13,fill:'none',stroke:C.yel,'stroke-width':2.2,opacity:'0'},gRing)
   ];
   rings.forEach(function(r,i){ r.setAttribute('class','acring'); r.setAttribute('data-step',String(i+1)); });
   var gTop=E('g',null,g);
@@ -2537,23 +2613,29 @@ setTimeout(function(){
     t.style.fontFamily='var(--mono)'; t.style.fontSize='10.5px'; t.style.fontWeight='700'; t.style.fill='#9db0cc';
     return {c:c,t:t};
   }
-  var badges=[badge(1,24,230),badge(2,104,46),badge(3,309,131),badge(4,366,223),badge(5,118,250)];
+  var badges=[badge(1,23,238),badge(2,86,43),badge(3,402,226),badge(4,398,301),badge(5,168,340)];
 
   /* 이름표 */
-  L(PX,316,'컴프레서(압축기)','middle');
-  L(PX,330,'벨트 구동 · 압축','middle');
-  L(118,36,'차량 앞 · 열 방출','start',C.coral);
-  L(118,52,'콘덴서(응축기)','start',null,true);
-  L(312,150,'리시버 드라이어','end');
-  E('line',{x1:315,y1:147,x2:325,y2:143,stroke:'#5a7396','stroke-width':1,'stroke-dasharray':'2 2'},g);
-  L(312,226,'팽창밸브(TXV)','end');
-  E('line',{x1:315,y1:223,x2:326,y2:222,stroke:'#5a7396','stroke-width':1,'stroke-dasharray':'2 2'},g);
-  L(130,248,'에바포레이터(증발기)','start',null,true);
-  L(280,336,'찬바람 → 실내','start',C.sky);
-  L(168,136,'고압측','middle',C.coral,true);
-  L(168,151,'고온 · 고압','middle');
-  L(168,194,'저압측','middle',C.sky,true);
-  L(168,209,'저온 · 저압','middle');
+  L(60,344,'컴프레서','middle',null,true,'12px');
+  L(60,358,'(엔진 벨트 구동 · 압력↑)','middle',null,false,'9.5px');
+  L(4,44,'차량 앞 그릴','start',null,true,'12px');
+  L(110,44,'콘덴서(응축기)','start',null,true,'12px');
+  L(326,44,'전동 냉각팬(선풍기)','middle',null,true,'12px');
+  L(14,162,'외기','middle',null,false,'9.5px');
+  L(436,166,'뜨거운 바람 → 밖으로','end',C.coral,true,'12px');
+  L(348,246,'리시버 드라이어','end',null,true,'11px');
+  E('line',{x1:351,y1:245,x2:356,y2:243,stroke:'#5a7396','stroke-width':1,'stroke-dasharray':'2 2'},g);
+  L(346,302,'팽창밸브(TXV)','end',null,true,'11px');
+  E('line',{x1:349,y1:301,x2:360,y2:303,stroke:'#5a7396','stroke-width':1,'stroke-dasharray':'2 2'},g);
+  L(200,330,'에바포레이터(증발기)','start',null,true,'12px');
+  L(200,344,'차 안 대시보드 속','start',null,false,'9.5px');
+  L(120,440,'실내 송풍팬(블로어)','middle',null,true,'11px');
+  L(436,450,'찬 바람 → 실내','end',C.sky,true,'12px');
+  L(40,420,'차 안 공기','start',null,false,'9.5px');
+  L(128,200,'고압측','start',C.coral,true,'11.5px');
+  L(128,216,'고온 · 고압','start',null,false,'10.5px');
+  L(128,282,'저압측','start',C.sky,true,'11.5px');
+  L(128,298,'저온 · 저압','start',null,false,'10.5px');
 
   /* ══════ ⑤ 분자 간격 확대경 ══════ */
   var LC={x:120,y:112}, LR=92, MOLN=44;
@@ -2603,7 +2685,7 @@ setTimeout(function(){
        p:'hi', t:'dis', hi:true},
     2:{n:'2 응축', zone:'고압측', phase:'고압 액체', gap:'아주 빽빽',
        title:'2 응축 — 콘덴서(응축기)',
-       d:'차량 앞 콘덴서에서 팬 바람으로 <b>열을 밖으로 버립니다(방열)</b>. 기체가 열을 잃고 <b>고압 액체</b>로 응축됩니다.',
+       d:'차량 앞 <b>그릴 뒤 냉각팬</b>이 바람을 불어 콘덴서의 <b>열을 밖으로 날립니다(방열)</b>. 뜨거운 열풍이 빠져나가며 기체가 열을 잃고 <b>고압 액체</b>로 응축됩니다.',
        mol:'액체가 되어 알갱이가 서로 닿을 만큼 빽빽하게 붙어, 제자리에서 작게 떱니다.',
        p:'hi', t:'cond', hi:true},
     3:{n:'3 건조', zone:'고압측', phase:'고압 액체', gap:'아주 빽빽',
@@ -2618,7 +2700,7 @@ setTimeout(function(){
        p:'lo', t:'exp', hi:false},
     5:{n:'5 증발', zone:'저압측', phase:'저압 기체', gap:'넓음(저압)',
        title:'5 증발 — 에바포레이터(증발기)',
-       d:'실내에서 들어온 공기의 <b>열을 빼앗아</b> 액체가 기체로 기화합니다(<b>기화열 흡수 = 찬바람!</b>). 저온·저압 기체가 다시 컴프레서로 돌아갑니다.',
+       d:'<b>실내 송풍팬</b>이 찬 코일로 바람을 불어, 코일을 지난 공기의 <b>열을 빼앗아</b> 액체가 기체로 기화합니다(<b>기화열 흡수 = 찬바람!</b>). 저온·저압 기체가 다시 컴프레서로 돌아갑니다.',
        mol:'기체가 되어 알갱이가 창 안에 드문드문, 넓은 간격으로 활발하게 돌아다닙니다.',
        p:'lo', t:'evap', hi:false}
   };
@@ -2714,7 +2796,7 @@ setTimeout(function(){
         badges.forEach(function(bd){ bd.c.setAttribute('fill','#0b1524'); bd.c.setAttribute('stroke','#46628a'); bd.t.style.fill='#9db0cc'; });
         setText('#acStepName','정지'); setText('#acZone','균압');
         setText('#lensStep','정지'); setText('#lensPhase','균압');
-        $('#acInfo').innerHTML='<b>A/C OFF — 정지</b><p>컴프레서 클러치가 떨어져 냉매 순환이 멈춥니다. 양쪽 압력이 같아지고(약 6.7 bar) 온도도 외기와 같아집니다.</p>';
+        $('#acInfo').innerHTML='<b>A/C OFF — 정지</b><p>컴프레서 클러치가 떨어져 냉매 순환이 멈추고, 냉각팬·송풍팬과 바람도 함께 멈춥니다. 양쪽 압력이 같아지고(약 6.7 bar) 온도도 외기와 같아집니다.</p>';
         $('#lensInfo').innerHTML='<b>정지 · 균압</b><p>압축도 팽창도 없으니 알갱이가 창 안에 고르게 흩어져 느리게 움직입니다.</p>';
         applyLens('off');
         refresh();
@@ -2748,39 +2830,58 @@ setTimeout(function(){
       if(st.autoT>=3.2){ setStep(st.step%5+1); }
     }
     runNow += ((st.power?1:0)-runNow)*(1-Math.exp(-3.5*dt));
+    if(!st.power && runNow<0.012) runNow=0;
     tA += dt*runNow;
     burst *= Math.exp(-2.6*dt);
 
     /* 회전 · 피스톤 */
     pulley.setAttribute('transform','rotate('+((tA*260)%360).toFixed(1)+' '+PX+' '+PY+')');
-    condFan.setAttribute('transform','translate(270,91) rotate('+((tA*880)%360).toFixed(1)+')');
-    blFan.setAttribute('transform','translate(153,283) rotate('+((tA*1050)%360).toFixed(1)+')');
+    condFan.setAttribute('transform','translate('+FAN.x+','+FAN.y+') rotate('+((tA*780)%360).toFixed(1)+')');
+    blFan.setAttribute('transform','translate('+BLW.x+','+BLW.y+') rotate('+((tA*980)%360).toFixed(1)+')');
     var ang=tA*2*Math.PI*1.15;
     var py=PY-21+12*(0.5-0.5*Math.sin(ang));
     compPiston.setAttribute('y',py.toFixed(2));
     compGas.setAttribute('y',(PY-24).toFixed(1));
     compGas.setAttribute('height',Math.max(0.5,(py-PY+24)).toFixed(2));
     compGas.setAttribute('opacity',(0.18+0.42*runNow).toFixed(2));
-    var kx=PX+5*Math.cos(ang), ky=PY+8+5*Math.sin(ang);
+    var kx=PX+5*Math.cos(ang), ky=PY+7+5*Math.sin(ang);
     crankPin.setAttribute('cx',kx.toFixed(2)); crankPin.setAttribute('cy',ky.toFixed(2));
     compRod.setAttribute('x1',kx.toFixed(2)); compRod.setAttribute('y1',ky.toFixed(2));
-    compRod.setAttribute('x2',PX); compRod.setAttribute('y2',(py+9).toFixed(2));
+    compRod.setAttribute('x2',PX); compRod.setAttribute('y2',(py+8.5).toFixed(2));
 
-    /* 열 방출 · 찬바람 화살표 */
+    /* 뜨거운 바람(물결 화살표): 흐르는 점선 + 깜빡임 */
     for(var h=0;h<heatArrows.length;h++){
-      heatArrows[h].setAttribute('opacity',(runNow*(0.35+0.4*(0.5+0.5*Math.sin(tA*5-h*1.1)))).toFixed(2));
+      heatArrows[h].setAttribute('opacity',(runNow*(0.55+0.35*(0.5+0.5*Math.sin(tA*5-h*1.1)))).toFixed(2));
     }
+    /* 찬 바람(물결 화살표) */
     for(var k=0;k<coldArrows.length;k++){
-      coldArrows[k].setAttribute('opacity',(runNow*(0.35+0.4*(0.5+0.5*Math.sin(tA*5+k*1.1)))).toFixed(2));
+      coldArrows[k].setAttribute('opacity',(runNow*(0.55+0.35*(0.5+0.5*Math.sin(tA*5+k*1.1)))).toFixed(2));
+    }
+    /* 외기 · 차 안 공기 유입 화살표 */
+    for(var a1=0;a1<inArrows.length;a1++){
+      inArrows[a1].setAttribute('opacity',(runNow*(0.35+0.45*(0.5+0.5*Math.sin(tA*4.2-a1*1.0)))).toFixed(2));
+    }
+    for(var a2=0;a2<inArrows2.length;a2++){
+      inArrows2[a2].setAttribute('opacity',(runNow*(0.35+0.45*(0.5+0.5*Math.sin(tA*4.6-a2*1.0)))).toFixed(2));
+    }
+    /* 공기 알갱이: 그릴·콘덴서 앞은 회색(외기) → 콘덴서를 지나면 주황 → 팬을 지나면 빨강(뜨거움) */
+    airFlow.tick(dt, 72*runNow, 0.72*runNow);
+    if(runNow>0.01){
+      for(var ad=0; ad<airFlow.dots.length; ad++){
+        var ax=parseFloat(airFlow.dots[ad].getAttribute('cx'));
+        if(isNaN(ax)) continue;
+        airFlow.dots[ad].setAttribute('fill', ax<96 ? '#9db0cc' : (ax<290 ? '#ffb15c' : '#ff7f5f'));
+      }
     }
     flare.setAttribute('opacity',(0.55+0.35*runNow*(0.6+0.4*Math.sin(tA*6))).toFixed(2));
 
     /* 냉매 흐름 */
-    f1.tick(dt, 110*runNow, 0.95*runNow);
-    f2.tick(dt, 95*runNow, 0.95*runNow);
+    f1.tick(dt, 135*runNow, 0.95*runNow);
+    f2.tick(dt, 92*runNow, 0.95*runNow);
     f2b.tick(dt, 80*runNow, 0.95*runNow);
-    f3.tick(dt, 100*runNow, 0.95*runNow);
-    f4.tick(dt, 115*runNow, 0.95*runNow);
+    f3.tick(dt, 90*runNow, 0.95*runNow);
+    f4.tick(dt, 130*runNow, 0.95*runNow);
+    f5.tick(dt, 112*runNow, 0.95*runNow);
 
     /* 확대경 분자 */
     if(lens){
