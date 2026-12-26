@@ -291,26 +291,37 @@ html[data-theme="dark"] .round.is-live{border-color:#8a6a1c}
   .btn{font-size:14px;padding:0 10px}
 }
 
-/* ── 🎨 4색 테마 스위치 ── */
+/* ── ⚙ 설정 팝오버 · 4색 테마 스위치 ── */
 .brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
-.themes{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto}
-.themes-lbl{font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;margin-right:2px}
-.thm{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 10px 0 8px;border-radius:999px;
-  border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;
-  transition:border-color .15s, box-shadow .15s, transform .1s, background .15s}
-.thm i{display:block;width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(15,23,42,.12);flex:0 0 auto}
-.thm[data-theme="light"] i{background:linear-gradient(135deg,#ffffff 45%,#dbe8ff 100%);border:1px solid #b8c6da}
-.thm[data-theme="dark"] i{background:linear-gradient(135deg,#27466b,#0b1420)}
-.thm[data-theme="pink"] i{background:linear-gradient(135deg,#ffd0e0,#f0629b)}
-.thm[data-theme="mint"] i{background:linear-gradient(135deg,#c9f3e0,#2fb588)}
-.thm:hover{border-color:var(--navy2)}
-.thm:active{transform:scale(.95)}
-.thm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.thm[aria-pressed="true"]{border-color:var(--ink);background:var(--soft);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ink)}
-@media (max-width:600px){
-  .themes-lbl,.thm .tlbl{display:none}
-  .thm{width:32px;padding:0}
-}
+.theme-gear{position:relative;flex:0 0 auto;margin-left:auto}
+.gear-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;
+  border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;
+  transition:border-color .15s, background .15s, transform .1s}
+.gear-btn svg{display:block;width:21px;height:21px}
+.gear-btn:hover{border-color:var(--navy2);background:var(--soft)}
+.gear-btn:active{transform:scale(.94)}
+.gear-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gear-btn[aria-expanded="true"]{border-color:var(--navy);background:var(--soft)}
+.theme-pop{position:absolute;top:calc(100% + 8px);right:0;z-index:80;width:196px;padding:8px;
+  border-radius:16px;border:1px solid var(--line);background:var(--card);
+  box-shadow:0 14px 34px rgba(15,42,74,.18), var(--shadow)}
+html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.theme-pop[hidden]{display:none}
+.tp-title{padding:2px 10px 8px;margin-bottom:6px;border-bottom:1px solid var(--line);
+  font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--muted);white-space:nowrap}
+.theme-pop .thm{display:flex;align-items:center;justify-content:flex-start;gap:9px;width:100%;height:42px;padding:0 10px;
+  border-radius:11px;border:1.5px solid transparent;background:transparent;color:var(--ink);
+  font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;text-align:left;
+  transition:background .15s, border-color .15s}
+.theme-pop .thm + .thm{margin-top:3px}
+.theme-pop .thm:hover{background:var(--soft)}
+.theme-pop .thm:active{transform:scale(.98)}
+.theme-pop .thm:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.theme-pop .thm[aria-pressed="true"]{background:var(--soft);border-color:var(--ink)}
+.thm .tp-ico{flex:0 0 auto;width:18px;text-align:center;font-size:15px;line-height:1}
+.thm .tp-lbl{flex:1 1 auto}
+.thm .tp-check{flex:0 0 auto;font-size:14px;font-weight:900;color:var(--accent);visibility:hidden}
+.thm[aria-pressed="true"] .tp-check{visibility:visible}
 /* ── 🎬 5분 컷 애니메이션 강의 ── */
 .plainbar + .sech{margin-top:18px}
 .vwrap{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a1420;box-shadow:var(--shadow)}
@@ -338,12 +349,17 @@ html[data-theme="dark"] .round.is-live{border-color:#8a6a1c}
           <div class="brand-sub">쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산</div>
         </div>
       </div>
-      <div class="themes" role="group" aria-label="화면 테마 선택">
-        <span class="themes-lbl" aria-hidden="true">🎨 테마</span>
-        <button type="button" class="thm" data-theme="light" aria-label="화이트 테마" title="화이트" aria-pressed="true"><i></i><span class="tlbl">화이트</span></button>
-        <button type="button" class="thm" data-theme="dark" aria-label="다크 테마" title="다크" aria-pressed="false"><i></i><span class="tlbl">다크</span></button>
-        <button type="button" class="thm" data-theme="pink" aria-label="핑크 테마" title="핑크" aria-pressed="false"><i></i><span class="tlbl">핑크</span></button>
-        <button type="button" class="thm" data-theme="mint" aria-label="민트 테마" title="민트" aria-pressed="false"><i></i><span class="tlbl">민트</span></button>
+      <div class="theme-gear">
+        <button type="button" class="gear-btn" id="themeGear" aria-label="설정" title="설정" aria-haspopup="true" aria-expanded="false" aria-controls="themePop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+        <div class="theme-pop" id="themePop" role="dialog" aria-label="설정" hidden>
+          <div class="tp-title">테마 선택</div>
+          <button type="button" class="thm" data-theme="light" aria-pressed="true"><span class="tp-ico" aria-hidden="true">⬜</span><span class="tp-lbl">화이트</span><span class="tp-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="thm" data-theme="dark" aria-pressed="false"><span class="tp-ico" aria-hidden="true">⬛</span><span class="tp-lbl">다크</span><span class="tp-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="thm" data-theme="pink" aria-pressed="false"><span class="tp-ico" aria-hidden="true">🌸</span><span class="tp-lbl">핑크</span><span class="tp-check" aria-hidden="true">✓</span></button>
+          <button type="button" class="thm" data-theme="mint" aria-pressed="false"><span class="tp-ico" aria-hidden="true">🌿</span><span class="tp-lbl">민트</span><span class="tp-check" aria-hidden="true">✓</span></button>
+        </div>
       </div>
     </div>
   </div>
@@ -682,6 +698,31 @@ html[data-theme="dark"] .round.is-live{border-color:#8a6a1c}
   var bootTheme = 'light';
   try { var ts = localStorage.getItem('usan_theme'); if (THEMES.indexOf(ts) >= 0) bootTheme = ts; } catch(e){}
   applyTheme(bootTheme, false);
+
+  /* ── ⚙ 설정 팝오버 (⚙ 클릭 → 테마 선택 / 바깥 탭·ESC·항목 선택 시 닫힘) ── */
+  var gearBtn = document.getElementById('themeGear');
+  var themePop = document.getElementById('themePop');
+  function setPop(open){
+    if (!gearBtn || !themePop) return;
+    themePop.hidden = !open;
+    gearBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open){
+      var cur = themePop.querySelector('.thm[aria-pressed="true"]') || themePop.querySelector('.thm');
+      if (cur) try { cur.focus(); } catch(e){}
+    }
+  }
+  if (gearBtn && themePop){
+    gearBtn.addEventListener('click', function(){ setPop(themePop.hidden); });
+    Array.prototype.forEach.call(themePop.querySelectorAll('.thm'), function(b){
+      b.addEventListener('click', function(){ setPop(false); try { gearBtn.focus(); } catch(e){} });
+    });
+    document.addEventListener('click', function(e){
+      if (!themePop.hidden && !gearBtn.contains(e.target) && !themePop.contains(e.target)) setPop(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if ((e.key === 'Escape' || e.key === 'Esc') && !themePop.hidden){ setPop(false); try { gearBtn.focus(); } catch(e){} }
+    });
+  }
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.cat[data-panel]'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
