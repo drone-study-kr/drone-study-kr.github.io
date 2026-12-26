@@ -64,12 +64,13 @@ button{font:inherit}
 
 /* ── 헤더: 브랜드 ── */
 .top{padding:20px 0 6px}
-.brand{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;flex:1 1 auto;min-width:0}
+.brand > div{min-width:0}
 .brand-mark{flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:var(--navy);color:#fff;
   display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;overflow:hidden}
 .brand-mark img{display:block;width:100%;height:100%;border-radius:inherit}
-.brand-name{font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
-.brand-sub{font-size:13px;color:var(--muted);font-weight:600;margin-top:1px}
+.brand-name{font-size:26px;font-weight:900;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+.brand-sub{font-size:13px;color:var(--muted);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ── 자격증 분류 칩/메뉴 바 ── */
 .catbar{position:sticky;top:0;z-index:30;margin-top:12px;
@@ -310,8 +311,8 @@ html[data-theme="dark"] .round.is-live{border-color:#8a6a1c}
 }
 
 /* ── ⚙ 설정 팝오버 · 4색 테마 스위치 ── */
-.brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
-.theme-gear{position:relative;flex:0 0 auto;margin-left:auto}
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:nowrap}
+.theme-gear{position:relative;flex:0 0 auto;margin-left:auto;flex-shrink:0}
 .gear-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;
   border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;
   transition:border-color .15s, background .15s, transform .1s}
@@ -350,8 +351,63 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .video-card .desc{margin-top:8px}
 .card h3{text-wrap:balance}
 @media (max-width:560px){
-  .sech{font-size:19px;flex-wrap:wrap;gap:2px 8px}
-  .sech small{flex-basis:100%;font-size:12px}
+  .top{padding:10px 0 4px}
+  .brand{gap:9px}
+  .brand-mark{width:42px;height:42px;border-radius:12px;font-size:20px}
+  .brand-name{font-size:20px}
+  .brand-sub{font-size:11.5px}
+  .gear-btn{width:34px;height:34px}
+  .gear-btn svg{width:18px;height:18px}
+  .subtabs{margin-top:10px}
+  .plainbar{margin-top:8px;padding:8px 4px 7px}
+  .plainbar h1{font-size:clamp(20px,5.4vw,27px)}
+  .sech{font-size:18px;flex-wrap:wrap;gap:0 6px;margin:10px 0 6px;line-height:1.3}
+  .sech small{flex:0 1 auto;font-size:12px}
+}
+
+/* ── 🗂 1줄 컴팩트 아코디언 카드 — 전 탭 학습 자료 공통 ── */
+.sech-t{flex:0 0 auto;min-width:0}
+.cards.acc{grid-template-columns:minmax(0,1fr);gap:8px;max-width:760px;margin:0 auto}
+.card.acc{padding:11px 13px;border-radius:16px}
+.acc-head{display:flex;align-items:center;gap:8px;min-width:0}
+.acc-head .ico{flex:0 0 auto;font-size:19px;width:23px;text-align:center;line-height:1}
+.acc-head .card-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-width:0}
+.acc-head h3{font-size:15.5px;line-height:1.32;letter-spacing:-.02em}
+.acc-head .meta{margin:0;font-size:12.5px;font-weight:800;color:var(--accent);line-height:1.32;white-space:nowrap;letter-spacing:-.01em}
+.acc-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.acc-acts .btn{min-height:40px;padding:0 8px;font-size:13.5px;border-radius:12px;letter-spacing:-.01em}
+.acc-more[aria-expanded="true"]{background:var(--soft);border-color:var(--navy2);color:var(--ink)}
+.card-detail{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);animation:accIn .22s ease}
+.card-detail[hidden]{display:none}
+@keyframes accIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card-detail{animation:none}}
+.d-tags{margin:0 0 8px}
+.d-tags .tag{display:inline-block}
+.d-sum{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
+.d-k{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:var(--navy);color:#fff;
+  font-size:10.5px;font-weight:900;letter-spacing:.01em;line-height:1.6;vertical-align:1px;white-space:nowrap}
+.d-scope{margin:0;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55}
+.d-flow{margin:5px 0 0;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.55}
+.d-points{list-style:none;margin:7px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.d-points li{position:relative;padding-left:18px;font-size:12.8px;font-weight:600;color:var(--ink);line-height:1.5}
+.d-points li::before{content:"✓";position:absolute;left:0;top:0;color:var(--check);font-weight:900}
+.card-detail .thumbs{margin:11px 0 0}
+.card-detail .thumb-wide{margin:11px 0 0}
+.card-detail .wip-line{margin:0 0 10px}
+.card-detail .vwrap{margin:0}
+.d-dl{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.d-dl .btn{flex:1 1 190px;min-height:40px;padding:0 12px;font-size:13px;border-radius:12px}
+@media (min-width:640px){
+  #panel-history > .subtabs{display:flex;width:100%;max-width:760px;margin:16px auto 0}
+}
+@media (min-width:700px){
+  .panel > .plainbar, .panel > .sech, .subpanel > .plainbar, .subpanel > .sech{max-width:760px;margin-left:auto;margin-right:auto}
+}
+@media (max-width:560px){
+  .card.acc{padding:8px 12px}
+  .acc-head h3{font-size:15px}
+  .acc-acts{margin-top:7px}
+  .cards.acc{gap:6px}
 }
 </style>
 </head>
@@ -393,237 +449,343 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
 
 <main class="wrap">
 
-  <!-- ══════════ 항공·드론 : 드론 지도조종자 4카드 허브 ══════════ -->
+  <!-- ══════════ 항공·드론 : 드론 지도조종자 학습 자료 4카드 ══════════ -->
   <section class="panel" id="panel-drone" role="tabpanel" aria-labelledby="tab-drone">
     <div class="plainbar">
       <h1>드론 지도조종자 시험 자료</h1>
       <span class="plainmeta">핵심 요약 12p · CBT 200제 · PDF 32p · MP3 8편</span>
     </div>
 
-    <h2 class="sech">학습 자료 <small>드론 지도조종자 · 카드를 눌러 바로 시작</small></h2>
-    <div class="cards">
+    <h2 class="sech"><span class="sech-t">학습 자료</span> <small>드론 지도조종자 · 카드를 눌러 바로 시작</small></h2>
+    <div class="cards acc">
 
       <!-- ① 핵심 요약본 -->
-      <article class="card" id="card-summary">
-        <div class="card-top">
+      <article class="card acc" id="card-summary">
+        <div class="acc-head">
           <span class="ico" aria-hidden="true">📘</span>
           <div class="card-title">
             <h3>핵심 요약본</h3>
-            <p class="meta">12p · 형광펜판</p>
+            <span class="meta">12p · 형광펜판</span>
           </div>
-          <span class="tag">3중 교차검증</span>
         </div>
-        <p class="desc">2026 공식 교재 × 요약본 × 현행 법령을 3중 대조한 12페이지. <b>시험 직전 3분 퀵카드</b> · <b>헷갈리는 18쌍</b> · <b>숫자만 암기표</b> 포함.</p>
-        <div class="thumbs">
-          <img src="./img/preview-p1.webp" alt="표지·목차 1페이지 미리보기" loading="lazy" width="720" height="1017">
-          <img src="./img/preview-p2.webp" alt="시험 직전 3분 퀵카드 2페이지 미리보기" loading="lazy" width="720" height="1017">
+        <div class="acc-acts">
+          <a class="btn go" href="./drone-study-guide-12p.pdf" target="_blank" rel="noopener">바로 보기</a>
+          <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-summary">자세히 ▾</button>
         </div>
-        <div class="acts">
-          <a class="btn primary" href="./drone-study-guide-12p.pdf" target="_blank" rel="noopener">바로 보기</a>
-          <a class="btn ghost" href="./drone-study-guide-12p.pdf" download="드론 지도조종자 시험핵심 요약 (12p · 형광펜판).pdf">⬇ PDF 다운로드</a>
+        <div class="card-detail" id="detail-summary" hidden>
+          <div class="d-tags"><span class="tag">3중 교차검증</span></div>
+          <div class="d-sum">
+            <p class="d-scope"><span class="d-k">범위</span>드론 지도조종자 필기 8장 전체 · 12p · 2026 공식 교재 × 요약본 × 현행 법령 3중 대조</p>
+            <p class="d-flow"><span class="d-k">요약</span>인적 요인 → 비행 공역 → 안전관리 → 기체운용 → 항공안전법 → 항공사업법 → 비행교수법 → 산업·기술동향</p>
+            <ul class="d-points">
+              <li>시험 직전 3분 퀵카드 — 조종자 의무 2kg·25kg·150kg 비교표 + 벌칙(제161조)·과태료(제166조) 한눈표</li>
+              <li>자주 헷갈리는 구분 18쌍 — CTR vs ATZ, 관제권 vs 관제구, HOLD vs 페일세이프</li>
+              <li>숫자만 암기표 — 250g·2kg·7kg·25kg·150kg부터 3년/3천만원까지</li>
+            </ul>
+          </div>
+          <div class="thumbs">
+            <img src="./img/preview-p1.webp" alt="표지·목차 1페이지 미리보기" loading="lazy" width="720" height="1017">
+            <img src="./img/preview-p2.webp" alt="시험 직전 3분 퀵카드 2페이지 미리보기" loading="lazy" width="720" height="1017">
+          </div>
+          <div class="d-dl">
+            <a class="btn ghost" href="./drone-study-guide-12p.pdf" download="드론 지도조종자 시험핵심 요약 (12p · 형광펜판).pdf">⬇ PDF 다운로드</a>
+          </div>
         </div>
       </article>
 
       <!-- ② 실전 모의고사 CBT -->
-      <article class="card" id="card-cbt">
-        <div class="card-top">
+      <article class="card acc" id="card-cbt">
+        <div class="acc-head">
           <span class="ico" aria-hidden="true">🎯</span>
           <div class="card-title">
             <h3>실전 모의고사 CBT</h3>
-            <p class="meta">200제 · 5회분</p>
+            <span class="meta">200제 · 5회분</span>
           </div>
-          <span class="tag">로그인 없음 · 설치 없음</span>
         </div>
-        <p class="desc">40문항 × 5회분(실전 50분 타이머). <b>시험일/목표/진도 플래너</b> · <b>문제별 맞힘/틀림/정답률</b> · <b>오답만 출력</b>까지. 1~8장 핵심 요약도 앱 안에 들어 있어요.</p>
-        <ul class="feat">
-          <li>1~2회차 핵심 1회전 · 3~4회차 함정 변형 · 5회차 실전 파이널</li>
-          <li>시험일·목표 점수 설정 → D-day·권장 진도 자동 계산</li>
-          <li>틀린 문제만 모은 오답노트 + 최종 오답 정리·출력(HTML/인쇄)</li>
-        </ul>
-        <div class="acts">
-          <a class="btn go wide" href="./cbt.html">바로 풀기 →</a>
+        <div class="acc-acts">
+          <a class="btn go" href="./cbt.html">바로 풀기 →</a>
+          <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-cbt">자세히 ▾</button>
+        </div>
+        <div class="card-detail" id="detail-cbt" hidden>
+          <div class="d-tags"><span class="tag">로그인 없음 · 설치 없음</span></div>
+          <div class="d-sum">
+            <p class="d-scope"><span class="d-k">범위</span>40문항 × 5회분 · 실전 50분 타이머 · 1문항 2.5점</p>
+            <p class="d-flow"><span class="d-k">요약</span>1~2회차 핵심 1회전 → 3~4회차 함정 변형 → 5회차 실전 파이널</p>
+            <ul class="d-points">
+              <li>시험일·목표 점수 설정 → D-day·권장 진도 자동 계산</li>
+              <li>문제별 맞힘/틀림/정답률 + 틀린 문제만 모은 오답노트</li>
+              <li>오답만 출력(HTML/인쇄) · 1~8장 핵심 요약도 앱 안에</li>
+            </ul>
+          </div>
         </div>
       </article>
 
       <!-- ③ 인쇄용 모의고사 문제지 + 해설집 -->
-      <article class="card" id="card-mock">
-        <div class="card-top">
+      <article class="card acc" id="card-mock">
+        <div class="acc-head">
           <span class="ico" aria-hidden="true">📝</span>
           <div class="card-title">
-            <h3>인쇄용 모의고사 문제지 + 해설집</h3>
-            <p class="meta">PDF · 32p</p>
+            <h3>인쇄용 모의고사 문제지+해설집</h3>
+            <span class="meta">PDF 32p · 5회분</span>
           </div>
-          <span class="tag">OMR 제거 깔끔판</span>
         </div>
-        <p class="desc">실전 모의고사 5회분 200제와 문항별 해설집을 인쇄하기 좋게 정리했습니다. <b>OMR 제거 깔끔판 · 32p</b>.</p>
-        <ul class="feat">
-          <li>문제지 5회분(40문항 × 5) + 문항별 정답·해설</li>
-          <li>OMR 답안지 제거로 종이 인쇄·필기 풀이에 최적</li>
-          <li>A4 · 32페이지 · 흑백 인쇄 OK</li>
-        </ul>
-        <div class="acts">
-          <a class="btn primary" href="./mock-exam-200.pdf" target="_blank" rel="noopener">바로 보기</a>
-          <a class="btn ghost" href="./mock-exam-200.pdf" download="드론 지도조종자 실전모의고사 5회분 200제.pdf">⬇ PDF 다운로드</a>
+        <div class="acc-acts">
+          <a class="btn go" href="./mock-exam-200.pdf" target="_blank" rel="noopener">바로 보기</a>
+          <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-mock">자세히 ▾</button>
+        </div>
+        <div class="card-detail" id="detail-mock" hidden>
+          <div class="d-tags"><span class="tag">OMR 제거 깔끔판</span></div>
+          <div class="d-sum">
+            <p class="d-scope"><span class="d-k">범위</span>A4 32p · 40문항 × 5회분 200제 + 문항별 해설집</p>
+            <p class="d-flow"><span class="d-k">요약</span>문제지 5회분 → 정답 한눈표 → 형광펜 해설집</p>
+            <ul class="d-points">
+              <li>합격선 70점(28문항) · 1문항 2.5점 · 40문항 50분</li>
+              <li>모든 문항에 정답·오답 이유·근거 조문 수록</li>
+              <li>OMR 답안지 제거 — 종이 인쇄·필기 풀이에 최적</li>
+            </ul>
+          </div>
+          <div class="d-dl">
+            <a class="btn ghost" href="./mock-exam-200.pdf" download="드론 지도조종자 실전모의고사 5회분 200제.pdf">⬇ PDF 다운로드</a>
+          </div>
         </div>
       </article>
 
       <!-- ④ 오디오 · 영상 강의 (1~8장 MP3 바로 듣기 + 다운로드, 영상은 유튜브 채널 오픈 후 연결) -->
-      <article class="card" id="card-lectures">
-        <div class="card-top">
+      <article class="card acc" id="card-lectures">
+        <div class="acc-head">
           <span class="ico" aria-hidden="true">🎧</span>
           <div class="card-title">
-            <h3>오디오 · 🎬 영상 강의</h3>
-            <p class="meta">1~8장 핵심 강의 · MP3 8편 · 총 41분</p>
+            <h3>오디오·영상 강의</h3>
+            <span class="meta">1~8장 · MP3 8편 · 41분</span>
           </div>
-          <span class="tag live">MP3 8편 바로 듣기</span>
         </div>
-        <div class="wip-line"><span class="dot">🎬</span><span class="wip-tx">영상 강의(1~8장 + 41분 합본)는 유튜브 채널 오픈 후 바로 연결됩니다.</span></div>
-        <!-- lectures:start -->
-        <ol class="lectures" id="lectures" aria-label="1~8장 MP3 오디오 강의">
-          <li class="lec done" data-ch="1"><span class="lch">1장</span><span class="lmain"><span class="lt">인적 요인</span><span class="lst">05:04</span></span><span class="llinks"><button type="button" class="llink play" data-play="1" aria-expanded="false" aria-controls="laudio-1">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch01.mp3" download="드론지도조종자_01장_인적요인_핵심강의.mp3" aria-label="1장 인적 요인 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-1" hidden></div></li>
-          <li class="lec done" data-ch="2"><span class="lch">2장</span><span class="lmain"><span class="lt">비행 공역</span><span class="lst">06:05</span></span><span class="llinks"><button type="button" class="llink play" data-play="2" aria-expanded="false" aria-controls="laudio-2">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch02.mp3" download="드론지도조종자_02장_비행공역_핵심강의.mp3" aria-label="2장 비행 공역 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-2" hidden></div></li>
-          <li class="lec done" data-ch="3"><span class="lch">3장</span><span class="lmain"><span class="lt">안전관리 및 사고사례</span><span class="lst">04:24</span></span><span class="llinks"><button type="button" class="llink play" data-play="3" aria-expanded="false" aria-controls="laudio-3">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch03.mp3" download="드론지도조종자_03장_안전관리_핵심강의.mp3" aria-label="3장 안전관리 및 사고사례 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-3" hidden></div></li>
-          <li class="lec done" data-ch="4"><span class="lch">4장</span><span class="lmain"><span class="lt">무인비행장치 시스템 및 기체운용</span><span class="lst">04:42</span></span><span class="llinks"><button type="button" class="llink play" data-play="4" aria-expanded="false" aria-controls="laudio-4">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch04.mp3" download="드론지도조종자_04장_시스템기체운용_핵심강의.mp3" aria-label="4장 무인비행장치 시스템 및 기체운용 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-4" hidden></div></li>
-          <li class="lec done" data-ch="5"><span class="lch">5장</span><span class="lmain"><span class="lt">항공안전법 및 운영세칙</span><span class="lst">06:22</span></span><span class="llinks"><button type="button" class="llink play" data-play="5" aria-expanded="false" aria-controls="laudio-5">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch05.mp3" download="드론지도조종자_05장_항공안전법_핵심강의.mp3" aria-label="5장 항공안전법 및 운영세칙 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-5" hidden></div></li>
-          <li class="lec done" data-ch="6"><span class="lch">6장</span><span class="lmain"><span class="lt">항공사업법</span><span class="lst">05:24</span></span><span class="llinks"><button type="button" class="llink play" data-play="6" aria-expanded="false" aria-controls="laudio-6">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch06.mp3" download="드론지도조종자_06장_항공사업법_핵심강의.mp3" aria-label="6장 항공사업법 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-6" hidden></div></li>
-          <li class="lec done" data-ch="7"><span class="lch">7장</span><span class="lmain"><span class="lt">비행교수법</span><span class="lst">04:12</span></span><span class="llinks"><button type="button" class="llink play" data-play="7" aria-expanded="false" aria-controls="laudio-7">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch07.mp3" download="드론지도조종자_07장_비행교수법_핵심강의.mp3" aria-label="7장 비행교수법 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-7" hidden></div></li>
-          <li class="lec done" data-ch="8"><span class="lch">8장</span><span class="lmain"><span class="lt">드론 산업 및 기술동향</span><span class="lst">04:47</span></span><span class="llinks"><button type="button" class="llink play" data-play="8" aria-expanded="false" aria-controls="laudio-8">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch08.mp3" download="드론지도조종자_08장_산업기술동향_핵심강의.mp3" aria-label="8장 드론 산업 및 기술동향 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-8" hidden></div></li>
-        </ol>
-        <!-- lectures:end -->
+        <div class="acc-acts">
+          <button type="button" class="btn go acc-play" aria-controls="detail-lectures">바로 듣기 ▶</button>
+          <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-lectures">자세히 ▾</button>
+        </div>
+        <div class="card-detail" id="detail-lectures" hidden>
+          <div class="d-tags"><span class="tag live">MP3 8편 바로 듣기</span></div>
+          <div class="d-sum">
+            <p class="d-scope"><span class="d-k">범위</span>1~8장 핵심 강의 MP3 8편 · 총 41분</p>
+            <p class="d-flow"><span class="d-k">요약</span>1장 인적 요인 → 2장 비행 공역 → 3장 안전관리 → 4장 기체운용 → 5장 항공안전법 → 6장 항공사업법 → 7장 비행교수법 → 8장 산업·기술동향</p>
+            <ul class="d-points">
+              <li>1~4장 인적 요인·공역·안전관리·기체운용 — 기본 개념과 수치</li>
+              <li>5~6장 항공안전법·항공사업법 — 모의고사 200제 중 75문항(37.5%)으로 최중요</li>
+              <li>7~8장 비행교수법·산업 동향 — 구술 5문제·기술 통계</li>
+            </ul>
+          </div>
+          <div class="wip-line"><span class="dot">🎬</span><span class="wip-tx">영상 강의(1~8장 + 41분 합본)는 유튜브 채널 오픈 후 바로 연결됩니다.</span></div>
+          <!-- lectures:start -->
+          <ol class="lectures" id="lectures" aria-label="1~8장 MP3 오디오 강의">
+            <li class="lec done" data-ch="1"><span class="lch">1장</span><span class="lmain"><span class="lt">인적 요인</span><span class="lst">05:04</span></span><span class="llinks"><button type="button" class="llink play" data-play="1" aria-expanded="false" aria-controls="laudio-1">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch01.mp3" download="드론지도조종자_01장_인적요인_핵심강의.mp3" aria-label="1장 인적 요인 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-1" hidden></div></li>
+            <li class="lec done" data-ch="2"><span class="lch">2장</span><span class="lmain"><span class="lt">비행 공역</span><span class="lst">06:05</span></span><span class="llinks"><button type="button" class="llink play" data-play="2" aria-expanded="false" aria-controls="laudio-2">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch02.mp3" download="드론지도조종자_02장_비행공역_핵심강의.mp3" aria-label="2장 비행 공역 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-2" hidden></div></li>
+            <li class="lec done" data-ch="3"><span class="lch">3장</span><span class="lmain"><span class="lt">안전관리 및 사고사례</span><span class="lst">04:24</span></span><span class="llinks"><button type="button" class="llink play" data-play="3" aria-expanded="false" aria-controls="laudio-3">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch03.mp3" download="드론지도조종자_03장_안전관리_핵심강의.mp3" aria-label="3장 안전관리 및 사고사례 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-3" hidden></div></li>
+            <li class="lec done" data-ch="4"><span class="lch">4장</span><span class="lmain"><span class="lt">무인비행장치 시스템 및 기체운용</span><span class="lst">04:42</span></span><span class="llinks"><button type="button" class="llink play" data-play="4" aria-expanded="false" aria-controls="laudio-4">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch04.mp3" download="드론지도조종자_04장_시스템기체운용_핵심강의.mp3" aria-label="4장 무인비행장치 시스템 및 기체운용 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-4" hidden></div></li>
+            <li class="lec done" data-ch="5"><span class="lch">5장</span><span class="lmain"><span class="lt">항공안전법 및 운영세칙</span><span class="lst">06:22</span></span><span class="llinks"><button type="button" class="llink play" data-play="5" aria-expanded="false" aria-controls="laudio-5">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch05.mp3" download="드론지도조종자_05장_항공안전법_핵심강의.mp3" aria-label="5장 항공안전법 및 운영세칙 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-5" hidden></div></li>
+            <li class="lec done" data-ch="6"><span class="lch">6장</span><span class="lmain"><span class="lt">항공사업법</span><span class="lst">05:24</span></span><span class="llinks"><button type="button" class="llink play" data-play="6" aria-expanded="false" aria-controls="laudio-6">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch06.mp3" download="드론지도조종자_06장_항공사업법_핵심강의.mp3" aria-label="6장 항공사업법 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-6" hidden></div></li>
+            <li class="lec done" data-ch="7"><span class="lch">7장</span><span class="lmain"><span class="lt">비행교수법</span><span class="lst">04:12</span></span><span class="llinks"><button type="button" class="llink play" data-play="7" aria-expanded="false" aria-controls="laudio-7">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch07.mp3" download="드론지도조종자_07장_비행교수법_핵심강의.mp3" aria-label="7장 비행교수법 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-7" hidden></div></li>
+            <li class="lec done" data-ch="8"><span class="lch">8장</span><span class="lmain"><span class="lt">드론 산업 및 기술동향</span><span class="lst">04:47</span></span><span class="llinks"><button type="button" class="llink play" data-play="8" aria-expanded="false" aria-controls="laudio-8">▶ 바로 듣기</button><a class="llink dl" href="./audio/ch08.mp3" download="드론지도조종자_08장_산업기술동향_핵심강의.mp3" aria-label="8장 드론 산업 및 기술동향 MP3 다운로드">⬇ MP3</a></span><div class="laudio" id="laudio-8" hidden></div></li>
+          </ol>
+          <!-- lectures:end -->
+        </div>
       </article>
 
     </div>
   </section>
 
-  <!-- ══════════ 자동차정비 : 공통 시뮬레이터 + 기능사 + 산업기사 3카드 ══════════ -->
+  <!-- ══════════ 자동차정비 : 공통 시뮬레이터 + 기능사 + 산업기사 ══════════ -->
   <section class="panel" id="panel-auto" role="tabpanel" aria-labelledby="tab-auto" hidden>
     <div class="plainbar">
       <h1>자동차정비 눈으로 보기</h1>
       <span class="plainmeta">공통 시뮬레이터 12개 · 점화순서 원판 · 일반기계공학 7p</span>
     </div>
 
-    <h2 class="sech">🎬 5분 컷 애니메이션 강의 <small>5분이면 끝내는 빈출 핵심</small></h2>
-    <article class="card video-card" id="card-video-auto">
-      <div class="card-top">
-        <span class="ico" aria-hidden="true">🎬</span>
-        <div class="card-title">
-          <h3>엔진·에어컨 빈출 5분 컷</h3>
-          <p class="meta">5분 03초 · 애니메이션 강의 1편 · 자동차정비산업기사 1과목</p>
+    <h2 class="sech"><span class="sech-t">🎬 5분 컷 애니메이션 강의</span> <small>5분이면 끝내는 빈출 핵심</small></h2>
+    <div class="cards acc">
+      <article class="card video-card acc" id="card-video-auto">
+        <div class="acc-head">
+          <span class="ico" aria-hidden="true">🎬</span>
+          <div class="card-title">
+            <h3>엔진·에어컨 빈출 5분 컷</h3>
+            <span class="meta">5분 03초 · 산업기사 1과목</span>
+          </div>
         </div>
-        <span class="tag live">바로 재생</span>
-      </div>
-      <p class="desc">2인 티키타카로 <b>4행정·밸브 타이밍·점화 순간·오버랩</b>부터 <b>센서 파형 3대장(CKP·O2·TPS)</b>, 점화 파형 4단계, <b>디퍼런셜 공식</b>, 에어컨 5단계 루프·팽창밸브까지 5분에 정리합니다.</p>
-      <div class="vwrap">
-        <video controls playsinline preload="metadata" poster="./img/video-auto-v2.webp" width="1280" height="720" aria-label="자동차정비산업기사 1과목 엔진·에어컨 빈출 5분 컷 애니메이션 강의">
-          <source src="./video/auto-ep01-v2.mp4" type="video/mp4">
-          이 브라우저는 HTML5 영상을 지원하지 않습니다. <a href="./video/auto-ep01-v2.mp4">영상 보기</a>
-        </video>
-      </div>
-      <div class="vfoot"><a class="vdl" href="./video/auto-ep01-v2.mp4" download="우산노트_자동차정비_01_엔진·에어컨_5분컷.mp4">⬇ 영상 다운로드 (15.2MB)</a></div>
-    </article>
+        <div class="acc-acts">
+          <button type="button" class="btn go acc-play" aria-controls="detail-video-auto">재생 ▶</button>
+          <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-video-auto">자세히 ▾</button>
+        </div>
+        <div class="card-detail" id="detail-video-auto" hidden>
+          <div class="d-tags"><span class="tag live">바로 재생</span></div>
+          <div class="d-sum">
+            <p class="d-scope"><span class="d-k">범위</span>5분 03초 · 자동차정비산업기사 1과목(엔진정비) 빈출</p>
+            <p class="d-flow"><span class="d-k">요약</span>4행정·밸브 타이밍 → 점화 순간·오버랩 → 센서 파형 3대장(CKP·O2·TPS) → 점화 파형 4단계 → 디퍼런셜 공식 → 에어컨 5단계 루프·팽창밸브</p>
+            <ul class="d-points">
+              <li>4행정 1사이클 = 크랭크 720° · 캠 360° / 점화간격 4기통 180° · 6기통 120°</li>
+              <li>점화 2차(고압) 파형 — 드웰 → 요구 전압 → 연소 라인 → 감쇠 진동</li>
+              <li>에어컨 냉동사이클 5단계 — 압축 → 응축 → 건조 → 팽창 → 증발</li>
+            </ul>
+          </div>
+          <div class="vwrap">
+            <video controls playsinline preload="metadata" poster="./img/video-auto-v2.webp" width="1280" height="720" aria-label="자동차정비산업기사 1과목 엔진·에어컨 빈출 5분 컷 애니메이션 강의">
+              <source src="./video/auto-ep01-v2.mp4" type="video/mp4">
+              이 브라우저는 HTML5 영상을 지원하지 않습니다. <a href="./video/auto-ep01-v2.mp4">영상 보기</a>
+            </video>
+          </div>
+          <div class="d-dl"><a class="btn ghost" href="./video/auto-ep01-v2.mp4" download="우산노트_자동차정비_01_엔진·에어컨_5분컷.mp4">⬇ 영상 다운로드 (15.2MB)</a></div>
+        </div>
+      </article>
+    </div>
 
-    <h2 class="sech">자동차정비 학습 자료 <small>공통 시뮬레이터 · 점화순서 원판 · 일반기계공학 · 기능사·산업기사</small></h2>
-    <div class="cards three">
+    <h2 class="sech"><span class="sech-t">자동차정비 학습 자료</span> <small>공통 시뮬레이터 · 점화순서 원판 · 일반기계공학 · 기능사·산업기사</small></h2>
+    <div class="cards acc">
 
       <!-- A. 자동차정비 눈으로 보기 (공통 시뮬레이터) -->
-      <article class="card" id="card-auto-lab">
-        <div class="card-top">
+      <article class="card acc" id="card-auto-lab">
+        <div class="acc-head">
           <span class="ico" aria-hidden="true">🚗</span>
           <div class="card-title">
             <h3>자동차정비 눈으로 보기</h3>
-            <p class="meta">공통 시뮬레이터 · 4탭 · 11개 · AI 음성 도슨트 12개</p>
+            <span class="meta">시뮬레이터 11 · 도슨트 12</span>
           </div>
-          <span class="tag live">직접 조작</span>
         </div>
-        <p class="desc">누르면 움직이는 정비 원리 실험실. <b>피스톤 7부품 분해·조립</b> · 4/2행정 · 터보 · 시동/클러치 · 변속기 · <b>디퍼런셜(한쪽 헛돎!)</b> · V=IR · 다이오드 · NPN/PNP · 발전기 파형 · <b>에어컨 냉동사이클</b>까지 11개 시뮬레이터를 손으로 만지며 익혀요.</p>
-        <ul class="feat">
-          <li>엔진·과급 — 피스톤 어셈블리 분해·조립, 4행정·2행정 사이클, 터보차저 + 인터쿨러</li>
-          <li>시동·변속 — 시동 &amp; 클러치, 기어비, 디퍼런셜(한쪽 헛돎에서 LSD가 필요한 이유)</li>
-          <li>전기·에어컨 — V=IR, 다이오드, NPN·PNP, 발전기 파형 + 냉동사이클 5단계</li>
-          <li>AI 음성 도슨트 12개 — 눈으로 보면서 귀로도 듣기</li>
-        </ul>
-        <div class="acts">
-          <a class="btn go wide" href="./auto-lab.html">직접 만져보기 →</a>
+        <div class="acc-acts">
+          <a class="btn go" href="./auto-lab.html">열기 →</a>
+          <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-auto-lab">자세히 ▾</button>
+        </div>
+        <div class="card-detail" id="detail-auto-lab" hidden>
+          <div class="d-tags"><span class="tag live">직접 조작</span></div>
+          <div class="d-sum">
+            <p class="d-scope"><span class="d-k">범위</span>공통 시뮬레이터 4탭 · 11개 · AI 음성 도슨트 12개</p>
+            <p class="d-flow"><span class="d-k">요약</span>엔진·과급 → 시동·변속 → 전기 → 에어컨 냉동사이클</p>
+            <ul class="d-points">
+              <li>엔진·과급 — 피스톤 7부품 분해·조립, 4행정·2행정 사이클, 터보차저 + 인터쿨러</li>
+              <li>시동·변속 — 시동 &amp; 클러치, 기어비, 디퍼런셜(한쪽 헛돎에서 LSD가 필요한 이유)</li>
+              <li>전기·에어컨 — V=IR, 다이오드, NPN·PNP, 발전기 파형 + 냉동사이클 5단계</li>
+            </ul>
+          </div>
         </div>
       </article>
 
       <!-- A2. 점화순서 원판 시뮬레이터 -->
-      <article class="card" id="card-firing-dial">
-        <div class="card-top">
+      <article class="card acc" id="card-firing-dial">
+        <div class="acc-head">
           <span class="ico" aria-hidden="true">🎯</span>
           <div class="card-title">
             <h3>점화순서 원판 시뮬레이터</h3>
-            <p class="meta">4·6기통 · 크랭크 720° 회전</p>
+            <span class="meta">4·6기통 · 크랭크 720°</span>
           </div>
-          <span class="tag live">인터랙티브</span>
         </div>
-        <p class="desc">12시에 1번을 놓고 시계 반대방향으로 <b>1–3–4–2</b>(4기통)·<b>1–5–3–6–2–4</b>(6기통)를 적은 원판. 크랭크 각을 돌리며 <b>폭발 → 배기 → 흡입 → 압축</b> 행정과 <b>짝 실린더(정반대 = 360°)</b>를 눈으로 확인해요.</p>
-        <ul class="feat">
-          <li>4기통 180° · 6기통 120° 간격 자동 계산</li>
-          <li>폭발 시작 순간 점프 · 회전 재생 · 짝 실린더 표시</li>
-          <li>3초에 그리는 법 · 시험 함정 정리</li>
-        </ul>
-        <div class="acts">
-          <a class="btn go wide" href="./firing-dial.html">원판 돌려보기 →</a>
+        <div class="acc-acts">
+          <a class="btn go" href="./firing-dial.html">열기 →</a>
+          <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-firing-dial">자세히 ▾</button>
+        </div>
+        <div class="card-detail" id="detail-firing-dial" hidden>
+          <div class="d-tags"><span class="tag live">인터랙티브</span></div>
+          <div class="d-sum">
+            <p class="d-scope"><span class="d-k">범위</span>4기통 1–3–4–2 · 6기통 1–5–3–6–2–4 · 크랭크 720° 회전</p>
+            <p class="d-flow"><span class="d-k">요약</span>12시에 1번을 놓은 원판 → 시계 반대방향 → 폭발 → 배기 → 흡입 → 압축</p>
+            <ul class="d-points">
+              <li>4기통 180° · 6기통 120° 간격 자동 계산</li>
+              <li>폭발 시작 순간 점프 · 회전 재생 · 짝 실린더(정반대 = 360°) 표시</li>
+              <li>3초에 그리는 법 · 시험 함정 정리</li>
+            </ul>
+          </div>
         </div>
       </article>
 
       <!-- A3. 일반기계공학 공통 핵심 7p -->
-      <article class="card" id="card-mech-core">
-        <div class="card-top">
+      <article class="card acc" id="card-mech-core">
+        <div class="acc-head">
           <span class="ico" aria-hidden="true">📐</span>
           <div class="card-title">
             <h3>일반기계공학 공통 핵심 7p</h3>
-            <p class="meta">7쪽 · 공식 치트시트 + OX</p>
+            <span class="meta">7쪽 · 치트시트+OX</span>
           </div>
-          <span class="tag live">SVG 도해</span>
         </div>
-        <p class="desc">기계 계열 자격증 공통 모듈. <b>재료역학 공식·보(SFD/BMD)·비틀림</b>부터 <b>기계요소·용접기호(KS B ISO 2553)·측정</b>, 열역학·유체까지 그림과 표로 압축했어요.</p>
-        <div class="thumbs">
-          <img src="./img/mech-p1.webp" alt="일반기계공학 공통 핵심 1페이지 재료역학 공식 미리보기" loading="lazy" width="720" height="1018">
-          <img src="./img/mech-p7.webp" alt="일반기계공학 공통 핵심 7페이지 치트시트·OX 미리보기" loading="lazy" width="720" height="1018">
+        <div class="acc-acts">
+          <a class="btn go" href="./mech-core-7p.pdf" target="_blank" rel="noopener">바로 보기</a>
+          <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-mech-core">자세히 ▾</button>
         </div>
-        <div class="acts">
-          <a class="btn primary" href="./mech-core-7p.pdf" target="_blank" rel="noopener">바로 보기</a>
-          <a class="btn ghost" href="./mech-core-7p.pdf" download="우산노트_일반기계공학_공통핵심_7p.pdf">⬇ PDF 다운로드</a>
+        <div class="card-detail" id="detail-mech-core" hidden>
+          <div class="d-tags"><span class="tag live">SVG 도해</span></div>
+          <div class="d-sum">
+            <p class="d-scope"><span class="d-k">범위</span>A4 7쪽 · 기계 계열 자격증 공통 모듈 · 외부 이미지 0(SVG 도해)</p>
+            <p class="d-flow"><span class="d-k">요약</span>재료역학(σ=P/A) → 보·비틀림 → 기계재료 → 기계요소 → 용접·측정 → 열역학·유체 → 치트시트+OX</p>
+            <ul class="d-points">
+              <li>P1~P2 재료역학 — σ=P/A · ε=ΔL/L · 훅의 법칙 σ=Eε, 응력-변형률 선도 5점(P·E·Y·U·F)</li>
+              <li>P3~P5 기계재료·기계요소·용접 — 탄소강·주철 비교, KS B ISO 2553 용접기호, 버니어·마이크로미터</li>
+              <li>P6~P7 열역학·유체 + 시험 직전 3분 공식 치트시트 · 빈출 OX 8</li>
+            </ul>
+          </div>
+          <div class="thumbs">
+            <img src="./img/mech-p1.webp" alt="일반기계공학 공통 핵심 1페이지 재료역학 공식 미리보기" loading="lazy" width="720" height="1018">
+            <img src="./img/mech-p7.webp" alt="일반기계공학 공통 핵심 7페이지 치트시트·OX 미리보기" loading="lazy" width="720" height="1018">
+          </div>
+          <div class="d-dl">
+            <a class="btn ghost" href="./mech-core-7p.pdf" download="우산노트_일반기계공학_공통핵심_7p.pdf">⬇ PDF 다운로드</a>
+          </div>
         </div>
       </article>
 
       <!-- B. 자동차정비기능사 -->
-      <article class="card" id="card-auto-craftsman">
-        <div class="card-top">
+      <article class="card acc" id="card-auto-craftsman">
+        <div class="acc-head">
           <span class="ico" aria-hidden="true">🛠️</span>
           <div class="card-title">
             <h3>자동차정비기능사</h3>
-            <p class="meta">기초 정비 · 공통 시뮬레이터</p>
+            <span class="meta">기초 정비 · 준비 중</span>
           </div>
-          <span class="tag wip">요약집 준비 중</span>
         </div>
-        <p class="desc">기능사 기초 정비는 <b>공통 시뮬레이터</b>로 먼저 눈으로 익혀요. 피스톤·4행정·변속기·전기·에어컨까지 11개 시뮬레이터를 직접 돌려 보며 정비 원리를 잡습니다.</p>
-        <div class="wip-line"><span class="dot">📘</span><span class="wip-tx">자동차정비기능사 요약집은 준비 중이에요. 완성되면 이 카드에 바로 연결됩니다.</span></div>
-        <div class="acts">
-          <a class="btn ghost wide" href="./auto-lab.html">공통 시뮬레이터 보기 →</a>
+        <div class="acc-acts">
+          <a class="btn go" href="./auto-lab.html">열기 →</a>
+          <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-auto-craftsman">자세히 ▾</button>
+        </div>
+        <div class="card-detail" id="detail-auto-craftsman" hidden>
+          <div class="d-tags"><span class="tag wip">요약집 준비 중</span></div>
+          <div class="d-sum">
+            <p class="d-scope"><span class="d-k">범위</span>기능사 기초 정비 · 요약집은 준비 중</p>
+            <p class="d-flow"><span class="d-k">요약</span>기초 정비는 공통 시뮬레이터로 눈으로 먼저</p>
+            <ul class="d-points">
+              <li>피스톤·4행정·변속기·전기·에어컨까지 11개 시뮬레이터를 직접 돌려 보며 정비 원리 잡기</li>
+              <li>요약집은 준비 중 — 완성되면 이 카드에 바로 연결</li>
+              <li>엔진정비 요약이 먼저 필요하면 산업기사 1과목 10쪽 PDF로 시작</li>
+            </ul>
+          </div>
+          <div class="wip-line"><span class="dot">📘</span><span class="wip-tx">자동차정비기능사 요약집은 준비 중이에요. 완성되면 이 카드에 바로 연결됩니다.</span></div>
         </div>
       </article>
 
       <!-- C. 자동차정비산업기사 (1과목 엔진정비 · 파형 10쪽 PDF) -->
-      <article class="card" id="card-auto-engineer">
-        <div class="card-top">
+      <article class="card acc" id="card-auto-engineer">
+        <div class="acc-head">
           <span class="ico" aria-hidden="true">📘</span>
           <div class="card-title">
             <h3>자동차정비산업기사</h3>
-            <p class="meta">1과목 엔진정비 · 10쪽 · SVG 파형 10개</p>
+            <span class="meta">1과목 엔진정비 · 10쪽</span>
           </div>
-          <span class="tag live">파형 도해</span>
         </div>
-        <p class="desc">2025~2027 출제기준과 현행 대기환경보전법 시행규칙을 대조한 1과목 핵심 압축 요약. v2에서 <b>P9 센서 6종 파형·진단법</b>(CMP·O2·TPS·AFS/MAP·노크), <b>P10 점화 1·2차·인젝터/TR 듀티 파형</b>이 추가됐어요.</p>
-        <div class="thumbs">
-          <img src="./img/auto-p9.webp" alt="P9 센서 6종 파형 미리보기" loading="lazy" width="720" height="1018">
-          <img src="./img/auto-p10.webp" alt="P10 점화 1·2차·인젝터 TR 듀티 파형 미리보기" loading="lazy" width="720" height="1018">
+        <div class="acc-acts">
+          <a class="btn go" href="./auto-engine-v2.pdf" target="_blank" rel="noopener">바로 보기</a>
+          <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-auto-engineer">자세히 ▾</button>
         </div>
-        <div class="acts">
-          <a class="btn primary" href="./auto-engine-v2.pdf" target="_blank" rel="noopener">바로 보기</a>
-          <a class="btn ghost" href="./auto-engine-v2.pdf" download="자동차정비산업기사 1과목 엔진정비 핵심 요약 v2 (파형 추가).pdf">⬇ PDF 다운로드</a>
+        <div class="card-detail" id="detail-auto-engineer" hidden>
+          <div class="d-tags"><span class="tag live">파형 도해</span></div>
+          <div class="d-sum">
+            <p class="d-scope"><span class="d-k">범위</span>필기 1과목 엔진정비 · 20문항 · 10쪽(v2, 2025~2027 출제기준)</p>
+            <p class="d-flow"><span class="d-k">요약</span>과급 → 가솔린 전자제어 → 디젤 전자제어 → 엔진 본체 → 배출가스</p>
+            <ul class="d-points">
+              <li>v2 추가 — P9 센서 6종 파형(CKP·CMP·O2·TPS·AFS/MAP·노크) + P10 점화 1·2차·인젝터/TR 듀티 파형</li>
+              <li>숫자만 암기표 — 공연비 14.7:1 · 4행정 크랭크 720°/캠 360° · 점화간격 4기통 180°·6기통 120°</li>
+              <li>P8 시험 직전 3분 감수 체크리스트 + 실전 OX 8</li>
+            </ul>
+          </div>
+          <div class="thumbs">
+            <img src="./img/auto-p9.webp" alt="P9 센서 6종 파형 미리보기" loading="lazy" width="720" height="1018">
+            <img src="./img/auto-p10.webp" alt="P10 점화 1·2차·인젝터 TR 듀티 파형 미리보기" loading="lazy" width="720" height="1018">
+          </div>
+          <div class="d-dl">
+            <a class="btn ghost" href="./auto-engine-v2.pdf" download="자동차정비산업기사 1과목 엔진정비 핵심 요약 v2 (파형 추가).pdf">⬇ PDF 다운로드</a>
+          </div>
         </div>
       </article>
 
@@ -645,66 +807,101 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
         <span class="plainmeta">고조선~현대 · 25장면 · 한 장 통합 연표</span>
       </div>
 
-      <h2 class="sech">🎬 5분 컷 애니메이션 강의 <small>삼국시대를 지도로 5분에</small></h2>
-  <article class="card video-card" id="card-video-history">
-        <div class="card-top">
-          <span class="ico" aria-hidden="true">🎬</span>
-          <div class="card-title">
-            <h3>삼국시대 5분 컷</h3>
-            <p class="meta">한강·전투 핵심 · 4분 55초 · 애니메이션 강의 1편</p>
+      <h2 class="sech"><span class="sech-t">🎬 5분 컷 애니메이션 강의</span> <small>삼국시대를 지도로 5분에</small></h2>
+      <div class="cards acc">
+        <article class="card video-card acc" id="card-video-history">
+          <div class="acc-head">
+            <span class="ico" aria-hidden="true">🎬</span>
+            <div class="card-title">
+              <h3>삼국시대 5분 컷</h3>
+              <span class="meta">4분 55초 · 애니메이션 강의</span>
+            </div>
           </div>
-          <span class="tag live">바로 재생</span>
-        </div>
-        <p class="desc">4세기 백제 근초고왕부터 676 삼국통일까지. 한강 유역의 주인이 <b>백제 → 고구려 → 신라</b>로 넘어가는 흐름과 <b>살수대첩·안시성·황산벌·고구려 멸망</b>을 지도 애니메이션으로 5분 만에 정리합니다.</p>
-        <div class="vwrap">
-          <video controls playsinline preload="metadata" poster="./img/video-history-v2.webp" width="1280" height="720" aria-label="한국사능력검정 삼국시대 한강·전투 5분 컷 애니메이션 강의">
-            <source src="./video/history-ep01-v2.mp4" type="video/mp4">
-            이 브라우저는 HTML5 영상을 지원하지 않습니다. <a href="./video/history-ep01-v2.mp4">영상 보기</a>
-          </video>
-        </div>
-        <div class="vfoot"><a class="vdl" href="./video/history-ep01-v2.mp4" download="우산노트_한국사_01_삼국시대_한강전투_5분컷.mp4">⬇ 영상 다운로드 (16.1MB)</a></div>
-      </article>
+          <div class="acc-acts">
+            <button type="button" class="btn go acc-play" aria-controls="detail-video-history">재생 ▶</button>
+            <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-video-history">자세히 ▾</button>
+          </div>
+          <div class="card-detail" id="detail-video-history" hidden>
+            <div class="d-tags"><span class="tag live">바로 재생</span></div>
+            <div class="d-sum">
+              <p class="d-scope"><span class="d-k">범위</span>4세기 근초고왕 ~ 676 삼국통일 · 4분 55초</p>
+              <p class="d-flow"><span class="d-k">요약</span>한강의 주인: 백제(4세기) → 고구려(5세기) → 신라(6세기) → 676 삼국통일</p>
+              <ul class="d-points">
+                <li>살수대첩(612, 을지문덕) · 안시성(645, 88일 항전) · 황산벌(660, 계백)</li>
+                <li>고구려 멸망(668) → 675 매소성·676 기벌포 → 삼국통일, 당 안동도호부 철수</li>
+                <li>한강 유역 쟁탈전이 삼국 관계의 핵심 — 551~562 신라의 한강 장악</li>
+              </ul>
+            </div>
+            <div class="vwrap">
+              <video controls playsinline preload="metadata" poster="./img/video-history-v2.webp" width="1280" height="720" aria-label="한국사능력검정 삼국시대 한강·전투 5분 컷 애니메이션 강의">
+                <source src="./video/history-ep01-v2.mp4" type="video/mp4">
+                이 브라우저는 HTML5 영상을 지원하지 않습니다. <a href="./video/history-ep01-v2.mp4">영상 보기</a>
+              </video>
+            </div>
+            <div class="d-dl"><a class="btn ghost" href="./video/history-ep01-v2.mp4" download="우산노트_한국사_01_삼국시대_한강전투_5분컷.mp4">⬇ 영상 다운로드 (16.1MB)</a></div>
+          </div>
+        </article>
+      </div>
 
-      <h2 class="sech">한국사 학습 자료 <small>장면을 넘겨 보며 영토 변화를 눈으로</small></h2>
-      <div class="cards">
+      <h2 class="sech"><span class="sech-t">한국사 학습 자료</span> <small>장면을 넘겨 보며 영토 변화를 눈으로</small></h2>
+      <div class="cards acc">
 
-  <article class="card" id="card-history-map">
-          <div class="card-top">
+        <article class="card acc" id="card-history-map">
+          <div class="acc-head">
             <span class="ico" aria-hidden="true">🗺️</span>
             <div class="card-title">
-              <h3>한국사 통합 영토·전투 지도</h3>
-              <p class="meta">5챕터 · 25장면 · 핀 77곳</p>
+              <h3>한국사 통합 지도 (25장면)</h3>
+              <span class="meta">5챕터 · 핀 77곳</span>
             </div>
-            <span class="tag live">인터랙티브</span>
           </div>
-          <p class="desc">고조선·초기국가, 삼국시대, 남북국·고려, 조선, 근현대(만주 독립군·6·25 전쟁·정전)의 영토 변화와 전투를 한 장의 지도에서 이어 봅니다. 장면을 바꾸면 국경이 <b>모프(Morph)</b>로 밀고 당겨지고, <b>핀을 누르면</b> 그 전투의 승패와 한국사능력검정시험 포인트가 카드로 정리돼요.</p>
-          <ul class="feat">
-            <li>0부 고조선·초기국가(3) → 1부 삼국시대(8) → 2부 남북국·고려(6) → 3부 조선(4) → 4부 근현대(4)</li>
-            <li>전투·사건 핀 77곳 — 누르면 핵심 요약 카드</li>
-            <li>자동 재생 · 음성 도슨트로 25장면을 순서대로 이어 듣기</li>
-          </ul>
-          <div class="acts">
-            <a class="btn go wide" href="./history-map.html">지도 열기 →</a>
+          <div class="acc-acts">
+            <a class="btn go" href="./history-map.html">지도 열기 →</a>
+            <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-history-map">자세히 ▾</button>
+          </div>
+          <div class="card-detail" id="detail-history-map" hidden>
+            <div class="d-tags"><span class="tag live">인터랙티브</span></div>
+            <div class="d-sum">
+              <p class="d-scope"><span class="d-k">범위</span>고조선(BC 2333) ~ 1953 정전 · 5챕터 25장면 · 핀 77곳</p>
+              <p class="d-flow"><span class="d-k">요약</span>고조선·초기국가(3) → 삼국시대(8) → 남북국·고려(6) → 조선(4) → 근현대(4)</p>
+              <ul class="d-points">
+                <li>장면을 바꾸면 국경이 모프(Morph)로 밀고 당겨지고, 핀을 누르면 전투 승패·한능검 포인트 카드</li>
+                <li>살수대첩(612) → 귀주대첩(1019) → 임진왜란(1592~98) → 봉오동·청산리(1920) → 정전(1953)</li>
+                <li>자동 재생 + 음성 도슨트로 25장면 순서대로 이어 듣기</li>
+              </ul>
+            </div>
           </div>
         </article>
 
         <!-- 한국사 한 장 통합 연표 (A3 가로 PDF) -->
-        <article class="card" id="card-history-timeline">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true">📜</span>
+        <article class="card acc" id="card-history-timeline">
+          <div class="acc-head">
+            <span class="ico" aria-hidden="true">📅</span>
             <div class="card-title">
-              <h3>한국사 한 장 통합 연표</h3>
-              <p class="meta">A3 가로 · 6시대 × 4행 · 25장면</p>
+              <h3>한국사 한 장 연표 (A3)</h3>
+              <span class="meta">A3 가로 · 6시대×4행</span>
             </div>
-            <span class="tag live">인쇄용 PDF</span>
           </div>
-          <p class="desc">BC 2333 고조선부터 1953년까지 한국사 25개 장면을 <b>6시대 × 4행</b>으로 나란히 놓은 A3 가로 한 장 연표. <b>정치·왕조 / 전쟁·외교 / 문화·유산·인물 / 같은 시기 세계사</b>를 같은 줄에서 비교하며 흐름을 통째로 잡아요.</p>
-          <div class="thumb-wide">
-            <img src="./img/kr-history-timeline-a3.webp" alt="한국사 한 장 통합 연표 A3 가로 미리보기 — 6시대 4행 동시 비교" loading="lazy" width="1280" height="906">
+          <div class="acc-acts">
+            <a class="btn go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener">바로 보기</a>
+            <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-history-timeline">자세히 ▾</button>
           </div>
-          <div class="acts">
-            <a class="btn primary" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener">바로 보기</a>
-            <a class="btn ghost" href="./pdf/kr-history-timeline-a3.pdf" download="우산노트_한국사_한장_통합연표_A3가로.pdf">⬇ PDF 다운로드</a>
+          <div class="card-detail" id="detail-history-timeline" hidden>
+            <div class="d-tags"><span class="tag live">인쇄용 PDF</span></div>
+            <div class="d-sum">
+              <p class="d-scope"><span class="d-k">범위</span>BC 2333 ~ 1953 · 6시대 × 4행 · 25장면 · A3 가로(420×297mm)</p>
+              <p class="d-flow"><span class="d-k">요약</span>고조선·초기국가 → 삼국시대 → 남북국시대 → 고려 → 조선 → 근현대</p>
+              <ul class="d-points">
+                <li>4행 동시 비교 — ① 정치·왕조 ② 전쟁·외교 ③ 문화·유산·인물 ④ 같은 시기 세계사</li>
+                <li>25개 장면을 한 장에 나란히 — BC 2333 고조선부터 1953 정전협정까지</li>
+                <li>A3 가로 1장 인쇄용 PDF — 벽에 붙여 두고 흐름 통째로 잡기</li>
+              </ul>
+            </div>
+            <div class="thumb-wide">
+              <img src="./img/kr-history-timeline-a3.webp" alt="한국사 한 장 통합 연표 A3 가로 미리보기 — 6시대 4행 동시 비교" loading="lazy" width="1280" height="906">
+            </div>
+            <div class="d-dl">
+              <a class="btn ghost" href="./pdf/kr-history-timeline-a3.pdf" download="우산노트_한국사_한장_통합연표_A3가로.pdf">⬇ PDF 다운로드</a>
+            </div>
           </div>
         </article>
 
@@ -718,48 +915,60 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
         <span class="plainmeta">세계 4대 문명 2.0 · 1차 세계대전 · AI 음성 도슨트 16개</span>
       </div>
 
-      <h2 class="sech">🌍 세계사 학습 자료 <small>문명의 시작부터 1차 세계대전까지, 지도를 넘기며</small></h2>
-      <div class="cards">
+      <h2 class="sech"><span class="sech-t">🌍 세계사 학습 자료</span> <small>문명의 시작부터 1차 세계대전까지, 지도를 넘기며</small></h2>
+      <div class="cards acc">
 
         <!-- 세계 4대 문명 2.0 -->
-        <article class="card" id="card-world-civ">
-          <div class="card-top">
+        <article class="card acc" id="card-world-civ">
+          <div class="acc-head">
             <span class="ico" aria-hidden="true">🏛️</span>
             <div class="card-title">
               <h3>세계 4대 문명 2.0</h3>
-              <p class="meta">8장면 · 핀 17개 · AI 음성 도슨트 8개</p>
+              <span class="meta">8장면 · 핀 17 · 도슨트 8</span>
             </div>
-            <span class="tag live">인터랙티브</span>
           </div>
-          <p class="desc">메소포타미아·이집트·인더스·황하 — 큰 강에서 태어난 네 문명을 한 장의 지도에서 8장면으로. <b>쐐기문자·함무라비 법전·파피루스·인더스 인장·갑골문·페니키아 알파벳</b> 유물 도해는 눌러서 크게 볼 수 있어요.</p>
-          <ul class="feat">
-            <li>4대 문명 시작 → 수메르 → 바빌로니아 → 이집트 → 인더스 → 황하 → 철기 전파 → 4대 문명 정리</li>
-            <li>영토·교역로·유물 도식 — 핀을 누르면 핵심 요약 카드</li>
-            <li>4인 AI 음성 도슨트로 8장면 이어 듣기 · 배속 조절</li>
-          </ul>
-          <div class="acts">
-            <a class="btn go wide" href="./world-civ-map.html">지도 열기 →</a>
+          <div class="acc-acts">
+            <a class="btn go" href="./world-civ-map.html">지도 열기 →</a>
+            <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-world-civ">자세히 ▾</button>
+          </div>
+          <div class="card-detail" id="detail-world-civ" hidden>
+            <div class="d-tags"><span class="tag live">인터랙티브</span></div>
+            <div class="d-sum">
+              <p class="d-scope"><span class="d-k">범위</span>BC 3500 ~ 철기 전파 · 8장면 · 핀 17개 · AI 음성 도슨트 8개</p>
+              <p class="d-flow"><span class="d-k">요약</span>4대 문명 시작 → 수메르 → 바빌로니아 → 이집트 → 인더스 → 황하 → 철기 전파 → 정리</p>
+              <ul class="d-points">
+                <li>메소포타미아 — 쐐기문자·함무라비 법전 / 이집트 — 나일강·파피루스·태양력·10진법</li>
+                <li>인더스 — 격자 도로·하수도 계획도시 / 황하 — 은(상)의 갑골문·청동기</li>
+                <li>쐐기문자·함무라비 법전·파피루스·인더스 인장·갑골문·페니키아 알파벳 유물 도해는 눌러서 크게</li>
+              </ul>
+            </div>
           </div>
         </article>
 
         <!-- 1차 세계대전 영토·전투 지도 -->
-        <article class="card" id="card-ww1">
-          <div class="card-top">
-            <span class="ico" aria-hidden="true">⚔️</span>
+        <article class="card acc" id="card-ww1">
+          <div class="acc-head">
+            <span class="ico" aria-hidden="true">🌍</span>
             <div class="card-title">
-              <h3>1차 세계대전 영토·전투 지도</h3>
-              <p class="meta">8장면 · 핀 33개 · AI 음성 도슨트 8개</p>
+              <h3>1차 세계대전</h3>
+              <span class="meta">8장면 · 핀 33 · 도슨트 8</span>
             </div>
-            <span class="tag live">인터랙티브</span>
           </div>
-          <p class="desc">사라예보 사건부터 콩피에뉴 휴전·베르사유 체제까지. 1914~1918년 유럽의 <b>협상국·동맹국</b> 영토 변화와 전선을 8장면으로 따라갑니다. <b>슐리펜 계획·마른강·베르됭·솜·유틀란트·러시아 혁명·미국 참전</b>을 지도 위에서.</p>
-          <ul class="feat">
-            <li>사라예보 → 슐리펜·마른강 → 갈리폴리 → 베르됭·솜 → 유틀란트 → 러시아 혁명 → 미국 참전 → 베르사유</li>
-            <li>전투 핀을 누르면 승패·핵심 정리 · 장면별 시험 포인트</li>
-            <li>AI 음성 도슨트로 8장면 이어 듣기 · 배속 조절</li>
-          </ul>
-          <div class="acts">
-            <a class="btn go wide" href="./ww1-map.html">지도 열기 →</a>
+          <div class="acc-acts">
+            <a class="btn go" href="./ww1-map.html">지도 열기 →</a>
+            <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-ww1">자세히 ▾</button>
+          </div>
+          <div class="card-detail" id="detail-ww1" hidden>
+            <div class="d-tags"><span class="tag live">인터랙티브</span></div>
+            <div class="d-sum">
+              <p class="d-scope"><span class="d-k">범위</span>1914~1918 · 8장면 · 핀 33개 · AI 음성 도슨트 8개</p>
+              <p class="d-flow"><span class="d-k">요약</span>사라예보(1914.6) → 슐리펜·마른강 → 갈리폴리 → 베르됭·솜 → 유틀란트 → 러시아 혁명 → 미국 참전 → 콩피에뉴(1918.11)</p>
+              <ul class="d-points">
+                <li>협상국(영·프·러 + 이탈리아·미국) vs 동맹국(독일·오스트리아-헝가리·오스만·불가리아)</li>
+                <li>베르됭·솜(1916) 소모전 → 1917 무제한 잠수함전·러시아 혁명·미국 참전 → 1918 100일 공세</li>
+                <li>1919 베르사유 조약 — 독일 영토 축소·군비 제한·배상, 전후 질서 재편</li>
+              </ul>
+            </div>
           </div>
         </article>
 
@@ -773,27 +982,33 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
         <span class="plainmeta">성경 지도 8장면 · 아브라함~사도 바울 · AI 음성 도슨트 8개</span>
       </div>
 
-      <h2 class="sech">✝️ 종교·문명 학습 자료 <small>아브라함의 부르심에서 복음이 로마에 닿기까지</small></h2>
-      <div class="cards one">
+      <h2 class="sech"><span class="sech-t">✝️ 종교·문명 학습 자료</span> <small>아브라함의 부르심에서 복음이 로마에 닿기까지</small></h2>
+      <div class="cards acc">
 
         <!-- 성경 지도 8장면 -->
-        <article class="card" id="card-bible-map">
-          <div class="card-top">
+        <article class="card acc" id="card-bible-map">
+          <div class="acc-head">
             <span class="ico" aria-hidden="true">✝️</span>
             <div class="card-title">
               <h3>성경 지도 8장면</h3>
-              <p class="meta">8장면 · 핀 30개 · BC 2000~AD 60</p>
+              <span class="meta">8장면 · BC 2000~AD 60</span>
             </div>
-            <span class="tag live">인터랙티브</span>
           </div>
-          <p class="desc">아브라함의 부르심(우르)부터 출애굽·가나안 정착·남북 분열·바빌론 유수, 예수님의 생애와 바울의 1~3차 선교여행·로마 압송까지 — 성경의 흐름을 <b>한 장의 지도</b>에서 8장면으로 이어 봅니다.</p>
-          <ul class="feat">
-            <li>아브라함 → 출애굽 → 가나안 정착 → 남북 분열 → 바빌론 유수 → 예수님 생애 → 바울 1·2차 → 3차·로마 압송</li>
-            <li>지명 핀을 누르면 그 장소의 사건·의미를 요약 카드로</li>
-            <li>4인 AI 음성 도슨트로 8장면 이어 듣기 · 배속 조절</li>
-          </ul>
-          <div class="acts">
-            <a class="btn go wide" href="./bible-map.html">지도 열기 →</a>
+          <div class="acc-acts">
+            <a class="btn go" href="./bible-map.html">지도 열기 →</a>
+            <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-bible-map">자세히 ▾</button>
+          </div>
+          <div class="card-detail" id="detail-bible-map" hidden>
+            <div class="d-tags"><span class="tag live">인터랙티브</span></div>
+            <div class="d-sum">
+              <p class="d-scope"><span class="d-k">범위</span>BC 2000 ~ AD 60 · 8장면 · 핀 30개 · AI 음성 도슨트 8개</p>
+              <p class="d-flow"><span class="d-k">요약</span>아브라함(우르) → 출애굽·광야 40년 → 다윗 왕국·남북 분열 → 바빌론 유수 → 예수님 생애 → 바울 1~3차·로마 압송</p>
+              <ul class="d-points">
+                <li>아브라함: 우르 → 하란 → 가나안(BC 2000년경) · 출애굽·광야 40년 → 가나안 정착 → 다윗 통일 왕국</li>
+                <li>BC 930 남북 분열 → BC 586 바빌론 유수 → 예루살렘 귀환 · 예수님 생애(BC 4~AD 30)</li>
+                <li>바울 1·2차(AD 47~52) → 3차·로마 압송(AD 53~60) — 복음이 로마에 닿다</li>
+              </ul>
+            </div>
           </div>
         </article>
 
@@ -974,6 +1189,40 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
       btn.textContent = '▲ 접기';
       try { var p = au.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
     });
+  });
+
+  /* ── 🗂 1줄 컴팩트 아코디언 카드: 자세히 ▾ ↔ 접기 ▴ / 재생·듣기 CTA ── */
+  Array.prototype.forEach.call(document.querySelectorAll('.card.acc'), function(card){
+    var more = card.querySelector('.acc-more');
+    var detail = card.querySelector('.card-detail');
+    if (!more || !detail) return;
+    function setOpen(open){
+      detail.hidden = !open;
+      more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      more.textContent = open ? '접기 ▴' : '자세히 ▾';
+      if (!open){
+        /* 접힐 때 재생 중인 영상·오디오 일시정지 + 열린 강의 플레이어 닫기(재생 위치 유지) */
+        Array.prototype.forEach.call(detail.querySelectorAll('video, audio'), function(m){
+          if (!m.paused && !m.ended){ try { m.pause(); } catch(e){} }
+        });
+        Array.prototype.forEach.call(detail.querySelectorAll('.lec .llink.play[aria-expanded="true"]'), function(b){ closeLec(b); });
+      }
+    }
+    more.addEventListener('click', function(){ setOpen(detail.hidden); });
+    var play = card.querySelector('.acc-play');
+    if (play){
+      play.addEventListener('click', function(){
+        setOpen(true);
+        var v = detail.querySelector('video');
+        if (v){
+          if (v.paused){ try { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){} }
+          try { v.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){}
+          return;
+        }
+        var first = detail.querySelector('.lec .llink.play');
+        if (first){ first.click(); try { first.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){} }
+      });
+    }
   });
 })();
 </script>
