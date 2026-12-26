@@ -489,6 +489,22 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
 #map .pin .leader{stroke-width:calc(1.8px * var(--kk));stroke-dasharray:calc(4px * var(--kk)) calc(4px * var(--kk))}
 #map.zoomed .sealab{opacity:0}
 #map.zoomed .riverlab:not(.on){opacity:0}
+/* ── ⤢ 가로로 전체화면: [재생·정지 | 배속] 바 — 진입 시 표시 → 3초 무조작 시 접힘 → 화면 터치 시 즉시 복귀 ── */
+.fs-playbar{display:none;position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:76;align-items:center;gap:8px;padding:6px 7px;border-radius:999px;
+  background:rgba(9,18,31,.9);border:1px solid var(--line2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(0,0,0,.5);
+  transition:opacity .28s ease,transform .28s ease;pointer-events:auto}
+body.fs-open.fs-land .fs-playbar{display:flex}
+body.fs-open.fs-land .fs-playbar.off{opacity:0;transform:translateX(-50%) translateY(14px);pointer-events:none}
+body.fs-open.fs-land .fs-hint{display:none}
+.fs-pb-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:800;white-space:nowrap;line-height:1;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.38);color:var(--ink)}
+.fs-pb-btn .ti{font-size:14px;line-height:1}
+.fs-pb-btn.fs-pb-play{background:#eef5fd;border-color:#eef5fd;color:#0a1420;min-width:104px}
+.fs-pb-btn.fs-pb-play[data-state="play"]{background:#fde047;border-color:#fde047;color:#231700}
+.fs-pb-btn.fs-pb-rate{font-family:var(--num);font-size:15px;letter-spacing:.02em;min-width:64px}
+.fs-pb-btn:active{transform:scale(.97)}
+.fs-pb-btn:hover,.fs-pb-btn:focus-visible{border-color:#fde047;color:#fde047}
+.fs-pb-btn.fs-pb-play:hover,.fs-pb-btn.fs-pb-play:focus-visible{color:#0a1420;border-color:#fff}
 </style>
 </head>
 <body>
@@ -554,6 +570,10 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
       <button type="button" class="fs-btn" id="fsZoomOut" aria-label="지도 축소">−</button>
     </div>
     <div class="fs-hint" id="fsHint">끌어서 이동 · +/− 확대</div>
+    <div class="fs-playbar off" id="fsPlaybar" aria-hidden="true">
+      <button type="button" class="fs-pb-btn fs-pb-play" id="fsPlayBtn" data-state="idle" aria-label="재생"><span class="ti" id="fsPlayIc" aria-hidden="true">▶</span><span id="fsPlayTxt">재생</span></button>
+      <button type="button" class="fs-pb-btn fs-pb-rate" id="fsRateBtn" aria-label="재생 속도 1.0× — 누르면 다음 배속">1.0×</button>
+    </div>
   </div>
 </div>
 
@@ -1783,6 +1803,7 @@ function applyRate(){
   var b = $('#rateBtn');
   b.textContent = rateLabel(dRate);
   b.setAttribute('aria-label', '재생 속도 ' + rateLabel(dRate) + ' — 누르면 다음 배속');
+  fsBarSync();
 }
 function cycleRate(){
   var i = RATES.indexOf(dRate); dRate = RATES[(i + 1) % RATES.length];
@@ -1847,6 +1868,7 @@ function dGlowOff(){
 }
 function dRenderTour(){
   var b = $('#tourBtn'), ic = b.querySelector('.ti'), tx = $('#tourTxt');
+  fsBarSync();
   if (tourState === 'play'){
     ic.textContent = '⏸'; tx.textContent = '일시정지';
     b.setAttribute('data-state', 'play'); b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', '재생 일시정지');
@@ -2005,6 +2027,29 @@ function applyDockHidden(){
   dRenderTour();
 })();
 
+/* ── ⤢ 가로로 전체화면 재생·배속 바: 진입 시 표시 → 3초 무조작 시 접힘 → 화면 터치 시 즉시 복귀 ── */
+var fsBarTimer = 0;
+function fsBarPoke(){
+  var b = $('#fsPlaybar'); if (!b) return;
+  b.classList.remove('off'); b.setAttribute('aria-hidden', 'false');
+  clearTimeout(fsBarTimer);
+  fsBarTimer = setTimeout(function(){ b.classList.add('off'); b.setAttribute('aria-hidden', 'true'); }, 3000);
+}
+function fsBarOff(){
+  clearTimeout(fsBarTimer);
+  var b = $('#fsPlaybar'); if (b){ b.classList.add('off'); b.setAttribute('aria-hidden', 'true'); }
+}
+function fsBarSync(){
+  var b = $('#fsPlayBtn'); if (!b) return;
+  var ic = $('#fsPlayIc'), tx = $('#fsPlayTxt');
+  if (tourState === 'play'){ ic.textContent = '⏸'; tx.textContent = '정지'; b.setAttribute('data-state', 'play'); b.setAttribute('aria-label', '재생 일시정지'); }
+  else if (tourState === 'pause'){ ic.textContent = '▶'; tx.textContent = '계속'; b.setAttribute('data-state', 'pause'); b.setAttribute('aria-label', '이어서 재생'); }
+  else { ic.textContent = '▶'; tx.textContent = '재생'; b.setAttribute('data-state', 'idle'); b.setAttribute('aria-label', '재생'); }
+  var rb = $('#fsRateBtn'); if (rb){ rb.textContent = rateLabel(dRate); rb.setAttribute('aria-label', '재생 속도 ' + rateLabel(dRate) + ' — 누르면 다음 배속'); }
+}
+$('#fsPlayBtn').addEventListener('click', function(){ tourToggle(); fsBarSync(); fsBarPoke(); });
+$('#fsRateBtn').addEventListener('click', function(){ cycleRate(); fsBarSync(); fsBarPoke(); });
+
 /* ── 2D 유물 그래픽 라이트박스 (카드를 누르면 가볍게 크게) ── */
 var lbOpen = false, lbPrevFocus = null, lbLand = false;
 function applyLbLand(){
@@ -2083,9 +2128,8 @@ function fsApply(){
   mapEl.style.setProperty('--k', (vw / VB_W).toFixed(4)); mapEl.style.setProperty('--kk', Math.max(vw / VB_W, 0.5).toFixed(4));
   mapEl.setAttribute('viewBox', (fsCx - vw / 2).toFixed(1) + ' ' + (fsCy - vh / 2).toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1));
   var hint = $('#fsHint');
-  if (z > 1.05) hint.textContent = '끌어서 이동 · +/− 확대';
-  else if (fsLand) hint.textContent = '휴대폰을 옆으로 눕히면 가로로 꽉 차요 · + 확대';
-  else hint.textContent = '지도 전체 · + 를 눌러 확대';
+  /* 가로 회전 안내 문구 없음 — 조작 힌트만 */
+  hint.textContent = (z > 1.05) ? '끌어서 이동 · +/− 확대' : '지도 전체 · + 를 눌러 확대';
 }
 function fsFit(){
   if (!fsOpen) return;
@@ -2115,6 +2159,7 @@ function setFsLand(on){
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
   if (fsOpen){ fsResetView(); fsFit(); }
+  if (fsOpen && fsLand) fsBarPoke(); else fsBarOff();
 }
 function openFs(){
   if (fsOpen) return;
@@ -2123,6 +2168,7 @@ function openFs(){
   fsEl.setAttribute('aria-hidden', 'false');
   fsResetView();
   fsFit();
+  if (fsLand) fsBarPoke();
   $('#fsClose').focus({ preventScroll: true });
 }
 function closeFs(){
@@ -2131,6 +2177,7 @@ function closeFs(){
   if (fsLand) setFsLand(false);
   document.body.classList.remove('fs-open');
   fsEl.setAttribute('aria-hidden', 'true');
+  fsBarOff();
   mapbox.classList.remove('dragging');
   camCancel(); camApply(camTarget(cur < 0 ? 0 : cur));
   mapbox.style.width = ''; mapbox.style.height = ''; mapbox.style.transform = ''; mapbox.style.transformOrigin = '';
@@ -2179,6 +2226,7 @@ function fsDragEnd(ev){
   try { mapbox.releasePointerCapture(ev.pointerId); } catch (e) {}
 }
 mapbox.addEventListener('pointerup', fsDragEnd);
+mapbox.addEventListener('pointerup', function(){ if (fsOpen && fsLand && !fsMoved) fsBarPoke(); });
 mapbox.addEventListener('pointercancel', fsDragEnd);
 mapbox.addEventListener('wheel', function(ev){
   if (!fsOpen) return;
