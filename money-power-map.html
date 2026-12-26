@@ -281,19 +281,22 @@ body.fs-open .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:
   padding:4px 10px calc(4px + env(safe-area-inset-bottom));
   background:rgba(9,18,31,.94);border-top:1px solid var(--line);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  opacity:0;visibility:hidden;pointer-events:none;transform-origin:100% 100%;
-  transform:translate(18%,34%) scale(.55);
-  transition:opacity .26s ease,transform .34s cubic-bezier(.2,.8,.25,1),visibility 0s linear .34s}
-body.fs-open.fs-ui .dock{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0%,0%) scale(1);
-  transition:opacity .2s ease,transform .3s cubic-bezier(.2,.8,.25,1),visibility 0s}
+  opacity:1;visibility:visible;pointer-events:auto;transform-origin:100% 100%}
 body.fs-open .dock::before{left:0;right:0}
 body.fs-open .prog{left:0;width:100%}
 body.fs-open .dock-in{max-width:560px}
 body.fs-open.fs-land .dock{left:0;right:auto;top:0;bottom:auto;width:var(--fsw, 100vh);transform-origin:0 0;
-  transform:translateX(var(--fsh, 100vw)) rotate(90deg) translateY(calc(var(--fsh, 100vw) - 100%)) translate(18%,34%) scale(.55)}
-body.fs-open.fs-land.fs-ui .dock{transform:translateX(var(--fsh, 100vw)) rotate(90deg) translateY(calc(var(--fsh, 100vw) - 100%)) translate(0%,0%) scale(1)}
+  transform:translateX(var(--fsh, 100vw)) rotate(90deg) translateY(calc(var(--fsh, 100vw) - 100%))}
 body.fs-open.fs-land .dock-in{max-width:560px}
-body.fs-open.fs-ui .fs-zoom{opacity:0;pointer-events:none}
+/* ── 시네마 HUD 한 세트 자동 숨김: 3초 무터치 시 재생 바 + 테두리 버튼(× 닫기 · ⤢ 가로로/세로로 · + − · ‹ ›) + 상단 장면 표찰까지 body.fs-hud-hidden 하나로 함께 숨김 ── */
+body.fs-open .dock,
+body.fs-open .fs-ctl,
+body.fs-open .stagebar{transition:opacity .25s ease}
+body.fs-open.fs-hud-hidden .dock,
+body.fs-open.fs-hud-hidden .fs-ctl,
+body.fs-open.fs-hud-hidden .stagebar{opacity:0;pointer-events:none}
+body.fs-open.fs-hud-hidden .fs-ctl .fs-btn,
+body.fs-open.fs-hud-hidden .dock .dbtn{pointer-events:none}
 body.fs-open .dockopen{display:none !important}
 .fs-ctl{position:fixed;inset:0;z-index:70;pointer-events:none}
 .fs-btn{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;border-radius:999px;
@@ -308,7 +311,7 @@ body.fs-open .dockopen{display:none !important}
 .fs-nav:active{transform:translateY(-50%) scale(.94)}
 .fs-prev{left:calc(8px + env(safe-area-inset-left))}
 .fs-next{right:calc(8px + env(safe-area-inset-right))}
-.fs-zoom{position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;transition:opacity .2s ease}
+.fs-zoom{position:absolute;right:calc(12px + env(safe-area-inset-right));bottom:calc(16px + var(--fsdock, 0px) + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;transition:opacity .2s ease}
 .fs-zoom .fs-btn{width:46px;height:46px;padding:0;font-size:24px;line-height:1;font-weight:600}
 
 /* ── 토스트 ── */
@@ -402,7 +405,7 @@ body.fs-open .wm{right:calc(70px + env(safe-area-inset-right));bottom:calc(40px 
 @media (orientation:landscape) and (max-height:520px){
   .fs-close,.fs-landbtn{min-height:38px;height:38px;font-size:12px;padding:0 12px}
   .fs-nav{width:42px;height:42px;min-height:42px;font-size:22px}
-  .fs-zoom{gap:6px;bottom:calc(8px + env(safe-area-inset-bottom))}
+  .fs-zoom{gap:6px;bottom:calc(8px + var(--fsdock, 0px) + env(safe-area-inset-bottom))}
   .fs-zoom .fs-btn{width:40px;height:40px;font-size:21px}
   body.fs-open .eraTag{padding:5px 9px 6px}
   body.fs-open .eraTag .enm{font-size:13px}
@@ -1037,8 +1040,9 @@ function applyDockHidden(){
 /* ── 전체 화면 차트 모달 (차트 탭 / ⛶ 크게 / ⤢ 가로로) ── */
 var fsOpen = false, fsZ = 1, fsCx = 500, fsCy = 312, fsDrag = null, fsMoved = false, fsDragRaf = 0, fsLand = false;
 var mapbox = $('#mapbox'), stageEl = $('#stage'), fsEl = $('#fs'), fsCtl = $('#fsCtl');
-/* 3초 시네마 조작 바: 전체 화면·가로 뷰에서 터치하면 나타났다가 3초 무조작 시 우측 하단으로 접혀 숨김 */
-var fsUiOn = false, fsUiTimer = 0;
+/* 3초 시네마 HUD 한 세트: 전체 화면·가로 뷰에서 재생 바 + 테두리 버튼(× 닫기 · ⤢ 가로로/세로로 · + − · ‹ ›) + 상단 장면 표찰을
+   body.fs-hud-hidden 클래스 하나로 함께 숨기고, 화면 1회 탭(지도 드래그 제외) 시 전부 한 번에 복원 + 3초 타이머 재시작 */
+var fsUiOn = false, fsUiTimer = 0, FS_HUD_MS = 3000;
 function fsUiVars(){
   var d = $('#dock');
   document.documentElement.style.setProperty('--fsdock', (fsUiOn && d ? d.offsetHeight : 0) + 'px');
@@ -1046,17 +1050,52 @@ function fsUiVars(){
 function fsUiShow(){
   if (!fsOpen) return;
   fsUiOn = true;
-  document.body.classList.add('fs-ui');
+  document.body.classList.remove('fs-hud-hidden');
   fsUiVars();
   clearTimeout(fsUiTimer);
-  fsUiTimer = setTimeout(fsUiHide, 3000);
+  fsUiTimer = setTimeout(fsUiHide, FS_HUD_MS);
 }
 function fsUiHide(){
   clearTimeout(fsUiTimer); fsUiTimer = 0;
-  if (!fsUiOn) return;
+  if (!fsOpen || (!fsUiOn && document.body.classList.contains('fs-hud-hidden'))) return;
   fsUiOn = false;
-  document.body.classList.remove('fs-ui');
+  document.body.classList.add('fs-hud-hidden');
   fsUiVars();
+}
+function fsUiReset(){
+  clearTimeout(fsUiTimer); fsUiTimer = 0;
+  fsUiOn = false;
+  document.body.classList.remove('fs-ui', 'fs-hud-hidden');
+  document.documentElement.style.setProperty('--fsdock', '0px');
+}
+/* ── 진짜 휴대폰 전체화면(Fullscreen API + 가로 잠금): ⛶ 크게 · ⤢ 가로로 진입 시 사용자 제스처 안에서 주소창·내비 바까지 숨긴다.
+      미지원(iOS Safari 등)이면 조용히 실패하고 기존 CSS 전체화면으로 매끄럽게 폴백 ── */
+function fsNativeEnter(land){
+  try {
+    var root = document.documentElement;
+    if (!root || typeof root.requestFullscreen !== 'function') return;
+    var p = root.requestFullscreen();
+    if (!p || typeof p.then !== 'function') return;
+    p.then(function(){
+      if (!land) return;
+      try {
+        var o = (screen.orientation || screen.mozOrientation || screen.msOrientation);
+        if (o && typeof o.lock === 'function'){
+          var lp = o.lock('landscape');
+          if (lp && typeof lp.catch === 'function') lp.catch(function(){});
+        }
+      } catch (e) {}
+    })['catch'](function(){});
+  } catch (e) {}
+}
+function fsNativeExit(){
+  try { if (screen.orientation && typeof screen.orientation.unlock === 'function') screen.orientation.unlock(); } catch (e) {}
+  try {
+    if (typeof document.exitFullscreen === 'function'){
+      var p = document.exitFullscreen();
+      if (p && typeof p.catch === 'function') p.catch(function(){});
+    }
+  } catch (e) {}
 }
 function fsResetView(){
   if (fsLand){ fsZ = 1; fsCx = 500; fsCy = 312; return; }
@@ -1118,13 +1157,15 @@ function openFs(){
   fsResetView();
   fsFit();
   fsUiShow();
+  fsNativeEnter(false);
   $('#fsClose').focus({ preventScroll: true });
 }
 function closeFs(){
   if (!fsOpen) return;
   fsOpen = false;
   if (fsLand) setFsLand(false);
-  fsUiHide();
+  fsUiReset();
+  fsNativeExit();
   document.body.classList.remove('fs-open');
   fsEl.setAttribute('aria-hidden', 'true');
   mapbox.classList.remove('dragging');
@@ -1187,7 +1228,24 @@ $('#fsPrev').addEventListener('click', function(){ setEra(cur - 1); });
 $('#fsNext').addEventListener('click', function(){ setEra(cur + 1); });
 $('#fsZoomIn').addEventListener('click', function(){ fsZoom(1); });
 $('#fsZoomOut').addEventListener('click', function(){ fsZoom(-1); });
-$('#fsLand').addEventListener('click', function(){ setFsLand(!fsLand); });
+$('#fsLand').addEventListener('click', function(){
+  if (fsLand){
+    /* ⤢ 세로로: 회전 해제 + 진짜 전체화면 종료·가로 잠금 해제 */
+    setFsLand(false);
+    fsNativeExit();
+  } else {
+    /* ⤢ 가로로: CSS 90° 회전(폴백) + Fullscreen API 요청 → 성공 시 가로 잠금 */
+    setFsLand(true);
+    fsNativeEnter(true);
+  }
+  fsUiShow();
+});
+/* 전체 화면 HUD·자막 바 등 지도 밖 1회 터치도 전부 한 번에 복원 + 3초 타이머 재시작 (지도 탭/드래그는 mapbox 핸들러가 판별) */
+document.addEventListener('click', function(ev){
+  if (!fsOpen) return;
+  if (ev.target && ev.target.closest && ev.target.closest('#mapbox')) return;
+  fsUiShow();
+});
 
 /* ── 이벤트 ── */
 $$('.step').forEach(function(b){
