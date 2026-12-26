@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>자동차정비 눈으로 보기 · 등정</title>
+<style>
+/* 이 화면이 될 수 있었던 세 가지: ① 공구가 걸린 정비소 공구판 ② 흰 도면 위 형광펜 요약 ③ 작업등 켜진 야간 정비실의 엔진 단면
+   고른 것: ③ — 남색 어둠 위에 부품이 선으로 빛나고, 시험에 나오는 것만 노랑·코랄·민트 형광펜으로 그은 화면.
+   바탕: #060b14 (작업등 꺼진 정비실), 바닥에 희미한 격자, 카드는 강철판, 숫자는 계기판 글꼴. */
+
+:root{
+  --bg:#060b14; --bg2:#0a1322;
+  --panel-top:#0d1828; --panel-bot:#0a1220; --panel-solid:#0c1626; --panel-2:#101d30;
+  --line:#1d2d45; --line2:#2b405e;
+  --ink:#eaf1fb; --dim:#9db0cc; --dim2:#7489a8;
+  --yellow:#ffdf5e; --yellow-soft:rgba(255,223,94,.13); --yellow-ink:#1b1400;
+  --coral:#ff7f5f; --coral-soft:rgba(255,127,95,.14);
+  --mint:#49e3b1; --mint-soft:rgba(73,227,177,.13);
+  --sky:#5cc9ff; --sky-soft:rgba(92,201,255,.14);
+  --steel:#9ab0cc; --danger:#ff5d5d; --violet:#b39bff;
+  --shadow:0 12px 34px rgba(0,0,0,.5);
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo,'Noto Sans KR','Malgun Gothic',sans-serif;
+  --mono:'JetBrains Mono','SF Mono',ui-monospace,Menlo,monospace;
+  --disp:'Black Han Sans','Pretendard',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  font-family:var(--sans); color:var(--ink); line-height:1.5; font-size:15.5px;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, rgba(73,227,177,.07), transparent 62%),
+    radial-gradient(900px 500px at 92% 12%, rgba(92,201,255,.05), transparent 60%),
+    var(--bg);
+  min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(rgba(154,176,204,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(154,176,204,.055) 1px, transparent 1px);
+  background-size:30px 30px;
+  -webkit-mask-image:radial-gradient(120% 80% at 50% 0%, #000 30%, transparent 78%);
+  mask-image:radial-gradient(120% 80% at 50% 0%, #000 30%, transparent 78%);
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+svg{display:block}
+mark{background:none;color:inherit;padding:0}
+mark.y{background:var(--yellow);color:var(--yellow-ink);font-weight:700;padding:0 .22em;border-radius:3px}
+mark.c{background:var(--coral);color:#2a0d05;font-weight:700;padding:0 .22em;border-radius:3px}
+mark.m{background:var(--mint);color:#04231a;font-weight:700;padding:0 .22em;border-radius:3px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ── shell ── */
+.app{position:relative;z-index:1;max-width:1180px;margin:0 auto}
+.top{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:calc(16px + env(safe-area-inset-top)) 16px 12px;
+}
+.logo{flex:0 0 auto;width:42px;height:42px;border-radius:13px;border:1px solid var(--line2);background:linear-gradient(160deg,#16273d,#0b1524);display:grid;place-items:center}
+.logo svg{width:24px;height:24px;stroke:var(--mint);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.brand h1{font-family:var(--disp);font-size:23px;line-height:1.2;letter-spacing:-.01em;font-weight:400}
+.brand p{font-size:12.5px;color:var(--dim);margin-top:3px}
+main{padding:0 14px calc(112px + env(safe-area-inset-bottom))}
+
+.panel{display:none}
+.panel.active{display:block;animation:fade .28s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.phead{padding:4px 2px 12px}
+.phead h2{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.phead p{font-size:13px;color:var(--dim);margin-top:3px;word-break:keep-all}
+
+/* ── card ── */
+.card{
+  background:linear-gradient(180deg,var(--panel-top),var(--panel-bot));
+  border:1px solid var(--line); border-radius:18px; padding:13px;
+  box-shadow:var(--shadow); margin-bottom:12px;
+}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.chead h3{font-size:16px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.chead h3 small{font-size:11.5px;font-weight:600;color:var(--dim2);letter-spacing:0}
+.sim{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:840px){
+  .sim{grid-template-columns:minmax(0,1fr) minmax(300px,352px);gap:16px;align-items:start}
+}
+
+/* ── stage ── */
+.stage{
+  position:relative; border:1px solid var(--line); border-radius:15px; overflow:hidden;
+  background:radial-gradient(120% 85% at 50% 4%, #13223a 0%, #0a1424 62%, #070e19 100%);
+  padding:4px;
+}
+.stage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(154,176,204,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(154,176,204,.06) 1px,transparent 1px);
+  background-size:22px 22px;opacity:.8;
+  -webkit-mask-image:radial-gradient(90% 70% at 50% 40%,#000 20%,transparent 92%);
+  mask-image:radial-gradient(90% 70% at 50% 40%,#000 20%,transparent 92%);
+}
+.stage svg{position:relative;width:100%;height:auto;max-height:64vh}
+@media (min-width:840px){ .stage svg{max-height:520px} }
+.stage text{font-family:var(--sans);font-size:11px;fill:var(--steel)}
+.stage .lbl{font-size:10.5px;fill:var(--dim)}
+.stage .lbl-b{font-size:11px;font-weight:700;fill:var(--ink)}
+.stage .num{font-family:var(--mono);font-size:11px;fill:var(--yellow)}
+.overlay{
+  position:absolute;top:9px;left:9px;display:flex;align-items:center;gap:8px;
+  background:rgba(6,12,22,.82);border:1px solid var(--line2);border-radius:10px;padding:5px 9px;
+  backdrop-filter:blur(6px);pointer-events:none;
+}
+.overlay b{font-size:13px;font-weight:800;color:var(--yellow)}
+.overlay span{font-family:var(--mono);font-size:11px;color:var(--dim)}
+.tapHint{
+  position:absolute;right:9px;bottom:8px;font-size:10.5px;color:var(--dim2);
+  background:rgba(6,12,22,.7);border-radius:8px;padding:2px 7px;pointer-events:none;
+}
+
+/* ── ops ── */
+.ops{display:flex;flex-direction:column;gap:10px;min-width:0}
+.field{display:flex;flex-direction:column;gap:6px}
+.field-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.field-top label{font-size:12px;font-weight:700;color:var(--dim)}
+.field-top output{font-family:var(--mono);font-size:12.5px;color:var(--yellow);font-weight:600}
+
+.seg{display:flex;gap:4px;background:#081120;border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{
+  flex:1 1 0;min-width:0;height:38px;border-radius:9px;font-size:13px;font-weight:700;color:var(--dim);
+  transition:background .18s,color .18s;white-space:nowrap;padding:0 4px;
+}
+.seg button[aria-pressed="true"]{background:var(--yellow);color:var(--yellow-ink)}
+.seg.mint button[aria-pressed="true"]{background:var(--mint);color:#04231a}
+.seg.wrap{flex-wrap:wrap}
+.seg.wrap button{flex:1 1 44%;height:40px}
+
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:44px;padding:0 16px;border-radius:12px;font-size:13.5px;font-weight:800;
+  border:1px solid var(--line2);background:#0e1a2b;color:var(--ink);transition:transform .12s,background .18s,border-color .18s;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--yellow);border-color:var(--yellow);color:var(--yellow-ink)}
+.btn.primary[data-on="true"]{background:var(--mint);border-color:var(--mint);color:#04231a}
+.btn.coral{background:transparent;border-color:rgba(255,127,95,.5);color:#ffb6a2}
+.btn.coral[data-on="true"]{background:var(--coral);border-color:var(--coral);color:#2a0d05}
+.btn.mint[data-on="true"]{background:var(--mint);border-color:var(--mint);color:#04231a}
+.btn.sm{min-height:38px;padding:0 12px;font-size:12.5px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:default}
+
+input[type=range]{
+  -webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;margin:0;
+}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,#2a3f5c,#1a2b42)}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
+  background:var(--yellow);border:3px solid #0a1220;margin-top:-8px;box-shadow:0 0 0 1px var(--yellow),0 2px 8px rgba(0,0,0,.5);
+}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#24374f}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--yellow);border:3px solid #0a1220}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(255,223,94,.35)}
+
+.reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.reads>div{background:#081120;border:1px solid var(--line);border-radius:11px;padding:7px 9px;min-width:0}
+.reads span{display:block;font-size:10.5px;color:var(--dim2);letter-spacing:.01em}
+.reads b{display:block;font-family:var(--mono);font-size:17px;font-weight:600;color:var(--ink);line-height:1.25;margin-top:1px;white-space:nowrap}
+.reads b em{font-style:normal;font-size:10.5px;color:var(--dim);font-family:var(--sans);margin-left:2px}
+.reads b.y{color:var(--yellow)} .reads b.m{color:var(--mint)} .reads b.c{color:var(--coral)} .reads b.s{color:var(--sky)}
+
+.key{
+  margin-top:2px;border:1px solid rgba(255,223,94,.32);background:var(--yellow-soft);
+  border-radius:13px;padding:10px 12px;color:#ffeaa8;font-size:13.5px;line-height:1.62;word-break:keep-all;
+}
+.key b{color:#fff6cf}
+.key .k2{display:block;margin-top:4px;color:#ffcf8a;font-size:12.5px}
+.key.coral{border-color:rgba(255,127,95,.34);background:var(--coral-soft);color:#ffc9ba}
+.key.coral b{color:#ffd9cc}
+.key.mint{border-color:rgba(73,227,177,.32);background:var(--mint-soft);color:#b6f4de}
+.key.mint b{color:#dcfff2}
+
+.partinfo{background:#081120;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:86px}
+.partinfo b{display:block;font-size:13.5px;font-weight:800;color:var(--yellow);margin-bottom:3px}
+.partinfo p{font-size:12.5px;color:var(--dim);line-height:1.6;word-break:keep-all}
+
+.steps{display:flex;flex-direction:column;gap:5px}
+.steps li{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim2);list-style:none}
+.steps li i{
+  flex:0 0 auto;width:18px;height:18px;border-radius:50%;border:1px solid var(--line2);
+  display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:700;color:var(--dim2)
+}
+.steps li.on{color:var(--mint)} .steps li.on i{background:var(--mint);color:#04231a;border-color:var(--mint)}
+.steps{padding:0;margin:0}
+
+.bars{display:flex;flex-direction:column;gap:6px}
+.bar-row{display:grid;grid-template-columns:44px 1fr 62px;align-items:center;gap:8px;font-size:11px;color:var(--dim)}
+.bar-row .track{height:8px;border-radius:99px;background:#101d30;border:1px solid var(--line);overflow:hidden}
+.bar-row .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),#7cf0cd);width:20%;transition:width .4s}
+.bar-row .fill.y{background:linear-gradient(90deg,var(--yellow),#fff0a0)}
+.bar-row output{text-align:right;font-family:var(--mono);color:var(--ink);font-size:11.5px}
+
+/* ── part chips ── */
+.partchips{display:flex;flex-wrap:wrap;gap:5px}
+.partchips button{
+  min-height:34px;padding:0 10px;border-radius:9px;font-size:11.5px;font-weight:700;
+  background:#081120;border:1px solid var(--line);color:var(--dim);white-space:nowrap;
+}
+.partchips button[aria-pressed="true"]{background:rgba(255,223,94,.14);border-color:rgba(255,223,94,.55);color:#ffe9a6}
+
+/* ── stroke phases ── */
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.phases span{
+  display:flex;align-items:center;justify-content:center;height:30px;border-radius:8px;
+  background:#081120;border:1px solid var(--line);font-size:11px;font-weight:700;color:var(--dim2);
+  white-space:nowrap;overflow:hidden;transition:border-color .2s,color .2s,background .2s;
+}
+.phases span.on{border-width:1.5px}
+
+/* ── differential equation strip ── */
+.eq{
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  background:#081120;border:1px solid rgba(73,227,177,.26);border-radius:12px;padding:9px 6px;
+}
+.eq-l{font-size:11px;color:var(--dim);font-weight:700;margin-right:1px}
+.eq b{font-family:var(--mono);font-size:19px;font-weight:600;line-height:1;min-width:32px;text-align:center;transition:color .3s}
+.eq b#eqL{color:var(--sky)}
+.eq b#eqR{color:var(--mint)}
+.eq b#eqRing{color:var(--yellow);font-size:17px}
+.eq-op{color:var(--dim2);font-size:13px;padding:0 1px}
+.eq-tot{display:flex;flex-direction:column;align-items:center;gap:2px}
+.eq-tot span{font-size:9.5px;color:var(--dim2);white-space:nowrap}
+.eq.alarm{border-color:rgba(255,127,95,.55);background:rgba(255,127,95,.08)}
+.eq.alarm b#eqL{color:var(--coral)}
+
+/* ── tabs ── */
+.tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  background:rgba(7,12,20,.94);border-top:1px solid var(--line);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+  backdrop-filter:blur(14px);
+}
+.tab{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:52px;border-radius:12px;color:var(--dim2);font-size:10.5px;font-weight:700;letter-spacing:-.01em;
+  transition:color .18s,background .18s;
+}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected="true"]{color:var(--yellow);background:rgba(255,223,94,.09)}
+@media (min-width:840px){
+  .tabs{
+    left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:auto;
+    grid-template-columns:auto auto auto auto;border:1px solid var(--line2);border-radius:16px;
+    padding:5px;box-shadow:0 14px 40px rgba(0,0,0,.55);
+  }
+  .tab{flex-direction:row;gap:7px;padding:0 16px;height:44px;min-height:0;font-size:12.5px}
+  .tab svg{width:18px;height:18px}
+}
+
+/* ── 등정 허브 복귀 링크 ── */
+.hubbar{padding:calc(10px + env(safe-area-inset-top)) 16px 0}
+.hubback{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:10px;
+  border:1px solid var(--line2);background:rgba(13,24,40,.8);color:var(--dim);font-size:12.5px;font-weight:700;
+  text-decoration:none;white-space:nowrap;transition:color .15s,border-color .15s}
+.hubback:hover,.hubback:focus-visible{color:var(--yellow);border-color:var(--yellow);outline:none}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  .panel.active{animation:none}
+  *{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="hubbar" aria-label="등정 허브로 돌아가기">
+    <a class="hubback" href="./">← 등정 허브</a>
+  </nav>
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.6v2.6M12 18.8v2.6M2.6 12h2.6M18.8 12h2.6M5.1 5.1l1.9 1.9M17 17l1.9 1.9M18.9 5.1 17 7M7 17l-1.9 1.9"/></svg>
+    </div>
+    <div class="brand">
+      <h1>자동차정비 눈으로 보기</h1>
+      <p>누르면 움직이는 4탭 정비 원리 실험실</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══════════ 1. 엔진 ═══════════ -->
+    <section class="panel active" id="panel-engine" data-panel="engine" role="tabpanel" aria-labelledby="tab-engine">
+      <div class="phead">
+        <h2>엔진</h2>
+        <p>피스톤을 뜯어 보고, 4행정·2행정이 어떻게 도는지 따라갑니다.</p>
+      </div>
+
+      <section class="card">
+        <div class="chead">
+          <h3>피스톤 어셈블리 <small>7개 부품</small></h3>
+          <button class="btn primary sm" id="explodeBtn" aria-pressed="false">분해하기</button>
+        </div>
+        <div class="sim">
+          <div class="stage">
+            <svg id="pistonSvg" viewBox="0 0 300 400" role="img" aria-label="피스톤·압축링·오일링·피스톤 핀·커넥팅로드·크랭크축 분해도"></svg>
+            <div class="tapHint" id="pistonHint">부품을 눌러 보세요</div>
+          </div>
+          <div class="ops">
+            <div class="partinfo" id="partInfo" aria-live="polite">
+              <b>부품을 눌러 보세요</b>
+              <p>피스톤·압축링·오일링·피스톤 핀·커넥팅로드·크랭크축을 하나씩 누르면 역할이 나옵니다.</p>
+            </div>
+            <div class="partchips" id="partChips">
+              <button data-part="piston">피스톤</button>
+              <button data-part="ring1">1번 압축링</button>
+              <button data-part="ring2">2번 압축링</button>
+              <button data-part="oil">오일링</button>
+              <button data-part="pin">피스톤 핀</button>
+              <button data-part="rod">커넥팅로드</button>
+              <button data-part="crank">크랭크축</button>
+            </div>
+            <div class="reads">
+              <div><span>링 구성</span><b>2 + 1</b></div>
+              <div><span>스트로크</span><b>R × 2</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="key">
+          1번 압축링 = <b>기밀(압축가스 누설 차단) + 방열</b>, 2번 = 기밀 보조, <b>오일링 = 실린더 벽 윤활유를 긁어내는 부품</b>.
+          <span class="k2">스트로크(행정거리) = 크랭크 반지름 × 2, 배기량 = 실린더 단면적 × 스트로크 × 실린더 수.</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="chead">
+          <h3>4행정 · 2행정 사이클 <small>크랭크 회전</small></h3>
+        </div>
+        <div class="sim">
+          <div class="stage">
+            <svg id="cycleSvg" viewBox="0 0 340 300" role="img" aria-label="4행정·2행정 엔진 사이클 애니메이션"></svg>
+            <div class="overlay"><b id="strokeName">흡입</b><span id="crankAngle">0°</span></div>
+          </div>
+          <div class="ops">
+            <div class="seg" id="modeSeg" role="group" aria-label="행정 방식">
+              <button data-mode="4" aria-pressed="true">4행정</button>
+              <button data-mode="2" aria-pressed="false">2행정</button>
+            </div>
+            <div class="row">
+              <button class="btn primary" id="playBtn" style="flex:1 1 auto" aria-pressed="true">일시정지</button>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="speedRange">속도</label><output id="speedVal">1.0×</output></div>
+              <input type="range" id="speedRange" min="0.3" max="2" step="0.1" value="1">
+            </div>
+            <div class="phases" id="phaseList"></div>
+            <div class="reads">
+              <div><span>크랭크 각도</span><b id="rAngle">0°</b></div>
+              <div><span>현재 행정</span><b id="rStroke" class="y">흡입</b></div>
+              <div><span>한 사이클</span><b id="rCycle">720°</b></div>
+              <div><span>1회전당 폭발</span><b id="rFire">0.5회</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="key">
+          4행정 = <b>흡입–압축–폭발–배기, 크랭크 2회전(720°)에 폭발 1회</b> / 2행정 = <b>1회전(360°)마다 폭발 1회</b>.
+          <span class="k2">2행정은 밸브 대신 <b>피스톤이 포트를 열고 닫고</b>, 소기(새 혼합기로 배기가스를 밀어내기)를 겸합니다. 같은 배기량이면 이론상 출력이 약 2배지만 소기 손실·배기가스 혼입이 생깁니다.</span>
+        </div>
+      </section>
+    </section>
+
+    <!-- ═══════════ 2. 과급·시동·클러치 ═══════════ -->
+    <section class="panel" id="panel-boost" data-panel="boost" role="tabpanel" aria-labelledby="tab-boost">
+      <div class="phead">
+        <h2>과급 · 시동 · 클러치</h2>
+        <p>배기가스가 어떻게 공기를 밀어 넣고, 셀모터가 어떻게 엔진을 돌리는지.</p>
+      </div>
+
+      <section class="card">
+        <div class="chead">
+          <h3>터보차저 + 인터쿨러 <small>배기가스 → 터빈 → 컴프레서</small></h3>
+        </div>
+        <div class="sim">
+          <div class="stage">
+            <svg id="turboSvg" viewBox="0 0 380 368" role="img" aria-label="터보차저와 인터쿨러 공기 흐름 애니메이션"></svg>
+          </div>
+          <div class="ops">
+            <div class="field">
+              <div class="field-top"><label for="boostRange">스로틀 · 부스트</label><output id="boostVal">40%</output></div>
+              <input type="range" id="boostRange" min="0" max="100" step="1" value="40">
+            </div>
+            <button class="btn coral" id="wgBtn" aria-pressed="false">웨이스트게이트 열기</button>
+            <div class="reads">
+              <div><span>부스트 압력</span><b id="rBoost" class="y">0.55<em>bar</em></b></div>
+              <div><span>터보 회전</span><b id="rTurbo">58,000<em>rpm</em></b></div>
+              <div><span>인터쿨러 후</span><b id="rIcl" class="s">42<em>°C</em></b></div>
+              <div><span>배기가스</span><b id="rEgt" class="c">720<em>°C</em></b></div>
+            </div>
+          </div>
+        </div>
+        <div class="key">
+          <b>배기가스가 터빈을 돌리고 → 같은 축의 컴프레서가 흡기를 압축</b>합니다. 압축하면 공기가 뜨거워지므로 <b>인터쿨러로 식혀 밀도를 높인 뒤</b> 실린더로 보냅니다.
+          <span class="k2">과부스트를 막는 것이 <b>웨이스트게이트</b> — 배기가스를 터빈 옆으로 우회시켜 터보 회전을 낮춥니다. (터빈과 컴프레서는 같은 축, 서로 다른 쪽에 붙어 있습니다.)</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="chead">
+          <h3>시동 &amp; 클러치 <small>셀모터 → 플라이휠 → 변속기</small></h3>
+        </div>
+        <div class="sim">
+          <div class="stage">
+            <svg id="startSvg" viewBox="0 0 400 340" role="img" aria-label="스타터 모터의 피니언과 링기어, 클러치 연결 단면"></svg>
+          </div>
+          <div class="ops">
+            <div class="row">
+              <button class="btn primary" id="startBtn" style="flex:1 1 100%">시동 걸기 (START)</button>
+              <button class="btn mint" id="clutchBtn" aria-pressed="false" style="flex:1 1 100%">클러치 밟기 (차단)</button>
+            </div>
+            <div class="reads">
+              <div><span>플라이휠</span><b id="rFly" class="y">0<em>rpm</em></b></div>
+              <div><span>변속기 입력축</span><b id="rInput">0<em>rpm</em></b></div>
+            </div>
+            <ol class="steps" id="startSteps">
+              <li data-s="1"><i>1</i>배터리 → 솔레노이드</li>
+              <li data-s="2"><i>2</i>피니언 전진</li>
+              <li data-s="3"><i>3</i>링기어에 물림</li>
+              <li data-s="4"><i>4</i>크랭킹(엔진 돌기 시작)</li>
+              <li data-s="5"><i>5</i>폭발 → 피니언 복귀</li>
+            </ol>
+          </div>
+        </div>
+        <div class="key">
+          시동은 <b>배터리 → 솔레노이드 → 피니언 전진·링기어 물림 → 셀모터 회전 → 엔진 자력 회전 → 피니언 복귀</b> 순서입니다. 시동이 걸린 뒤 피니언을 떼지 않으면 셀모터가 엔진에 끌려가 망가집니다.
+          <span class="k2">클러치는 <b>플라이휠 – 클러치 디스크 – 압력판</b>을 밀착시켜 힘을 전달하고, 페달을 밟으면 디스크가 떨어져 <b>엔진은 도는데 변속기 입력축은 멈추는</b> 상태가 됩니다.</span>
+        </div>
+      </section>
+    </section>
+
+    <!-- ═══════════ 3. 변속기·디퍼런셜 ═══════════ -->
+    <section class="panel" id="panel-trans" data-panel="trans" role="tabpanel" aria-labelledby="tab-trans">
+      <div class="phead">
+        <h2>변속기 · 디퍼런셜</h2>
+        <p>작은 기어가 큰 기어를 돌리면 왜 느려지고 힘이 세질까, 좌우 바퀴는 어떻게 다르게 도는가.</p>
+      </div>
+
+      <section class="card">
+        <div class="chead">
+          <h3>변속기 <small>기어비 = 회전수와 토크의 교환</small></h3>
+        </div>
+        <div class="sim">
+          <div class="stage">
+            <svg id="gearSvg" viewBox="0 0 380 320" role="img" aria-label="입력축과 출력축 기어 맞물림 애니메이션"></svg>
+          </div>
+          <div class="ops">
+            <div class="seg wrap" id="gearSeg" role="group" aria-label="기어 단수">
+              <button data-gear="N" aria-pressed="false">N (중립)</button>
+              <button data-gear="1" aria-pressed="true">1단</button>
+              <button data-gear="2" aria-pressed="false">2단</button>
+              <button data-gear="3" aria-pressed="false">3단</button>
+              <button data-gear="4" aria-pressed="false">4단</button>
+              <button data-gear="R" aria-pressed="false">R (후진)</button>
+            </div>
+            <div class="reads">
+              <div><span>입력축</span><b id="rGin">2,000<em>rpm</em></b></div>
+              <div><span>출력축</span><b id="rGout" class="y">571<em>rpm</em></b></div>
+            </div>
+            <div class="bars">
+              <div class="bar-row"><span>속도</span><div class="track"><div class="fill y" id="barSpeed"></div></div><output id="outSpeed">571</output></div>
+              <div class="bar-row"><span>토크</span><div class="track"><div class="fill" id="barTorque"></div></div><output id="outTorque">×3.5</output></div>
+            </div>
+          </div>
+        </div>
+        <div class="key">
+          작은 기어(구동)가 큰 기어(피동)를 돌리면 <b>회전수↓ · 토크↑</b>(1단 = 출발·오르막), 기어비가 1에 가까우면 <b>회전수↑ · 토크↓</b>(고속).
+          <span class="k2">N(중립)은 입력축이 돌아도 출력축이 멈춘 상태. R(후진)은 <b>아이들러 기어 1개가 사이에 끼어 회전 방향이 반대로</b> 바뀝니다. (실제 변속기는 기어가 두 번 물려 전진에서는 입력과 같은 방향으로 돌아갑니다.)</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="chead">
+          <h3>디퍼런셜 (차동장치) <small>좌우 바퀴 속도 차</small></h3>
+        </div>
+        <div class="sim">
+          <div class="stage">
+            <svg id="diffSvg" viewBox="0 0 380 460" role="img" aria-label="차동장치 기어와 좌우 바퀴 회전 애니메이션"></svg>
+          </div>
+          <div class="ops">
+            <div class="seg wrap" id="diffSeg" role="group" aria-label="주행 상황">
+              <button data-diff="straight" aria-pressed="true">직진</button>
+              <button data-diff="left" aria-pressed="false">좌회전</button>
+              <button data-diff="right" aria-pressed="false">우회전</button>
+              <button data-diff="slip" aria-pressed="false">한쪽 헛돎</button>
+            </div>
+            <div class="eq" id="eqLine">
+              <span class="eq-l">좌</span><b id="eqL">100</b>
+              <span class="eq-op">+</span>
+              <span class="eq-l">우</span><b id="eqR">100</b>
+              <span class="eq-op">=</span>
+              <span class="eq-tot"><span>2 × 링기어</span><b id="eqRing">200</b></span>
+            </div>
+            <div class="reads">
+              <div><span>좌 바퀴</span><b id="rDL" class="s">100<em>rpm</em></b></div>
+              <div><span>우 바퀴</span><b id="rDR" class="m">100<em>rpm</em></b></div>
+              <div><span>링기어(케이스)</span><b id="rDRing">100<em>rpm</em></b></div>
+              <div><span>피니언 기어</span><b id="rSpider" class="y">자전 0</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="key coral">
+          <b>좌 바퀴 회전수 + 우 바퀴 회전수 = 링기어 회전수 × 2</b> — 두 바퀴의 ‘합’만 정해지고, <b>차이는 디퍼런셜이 알아서 흡수</b>합니다. 직진할 때는 피니언(스파이더) 기어가 자전하지 않고 케이스와 함께 통째로 돌고, 회전할 때만 자전해 속도 차를 만듭니다.
+          <span class="k2">토크는 <b>양쪽 바퀴에 똑같이</b> 나뉩니다. 그래서 한쪽이 빙판에서 헛돌면 그쪽은 0의 저항으로 폭발적으로 돌고(0 + 2N), 반대쪽은 힘을 못 받아 <b>차가 나아가지 못합니다 → LSD(차동제한장치)</b>가 필요한 이유.</span>
+        </div>
+      </section>
+    </section>
+
+    <!-- ═══════════ 4. 전기·전자 ═══════════ -->
+    <section class="panel" id="panel-elec" data-panel="elec" role="tabpanel" aria-labelledby="tab-elec">
+      <div class="phead">
+        <h2>전기 · 전자</h2>
+        <p>눈에 안 보이는 전자를 점으로 만들어 흐르게 하고, 저항·단선·단락을 직접 만들어 봅니다.</p>
+      </div>
+
+      <section class="card">
+        <div class="chead">
+          <h3>V = I × R <small>전자 흐름 · 접촉저항</small></h3>
+        </div>
+        <div class="sim">
+          <div class="stage">
+            <svg id="circuitSvg" viewBox="0 0 380 300" role="img" aria-label="전지·퓨즈·전구·접촉저항 회로와 전자 흐름"></svg>
+          </div>
+          <div class="ops">
+            <div class="seg wrap" id="stateSeg" role="group" aria-label="회로 상태">
+              <button data-state="normal" aria-pressed="true">정상</button>
+              <button data-state="contact" aria-pressed="false">접촉저항</button>
+              <button data-state="open" aria-pressed="false">단선</button>
+              <button data-state="short" aria-pressed="false">단락</button>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="voltRange">전압</label><output id="voltVal">12.0 V</output></div>
+              <input type="range" id="voltRange" min="6" max="14" step="0.1" value="12">
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="resRange">접촉·배선 저항</label><output id="resVal">0.0 Ω</output></div>
+              <input type="range" id="resRange" min="0" max="5" step="0.1" value="0">
+            </div>
+            <div class="reads">
+              <div><span>전류 I</span><b id="rCur" class="y">4.0<em>A</em></b></div>
+              <div><span>전체 저항</span><b id="rRtot">3.0<em>Ω</em></b></div>
+              <div><span>접촉부 강하</span><b id="rDrop" class="c">0.0<em>V</em></b></div>
+              <div><span>전구 밝기</span><b id="rBright">100<em>%</em></b></div>
+            </div>
+          </div>
+        </div>
+        <div class="key">
+          <b>I = V ÷ R</b> — 전압이 일정한데 접촉저항이 생기면 전류가 줄고, 그 저항에서 <b>전압강하(I×R)와 열</b>이 생깁니다. 배선을 꾹 누르거나 부식되면 생기는 현상이 이것입니다.
+          <span class="k2"><b>단선</b> = 길이 끊김 → I = 0, 전구 꺼짐. <b>단락</b> = 부하를 건너뛰고 선이 붙음 → 저항이 거의 0이라 전류 폭발 → <b>퓨즈가 먼저 끊어져</b> 회로를 지킵니다.</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="chead">
+          <h3>다이오드 <small>한쪽으로만 통과</small></h3>
+        </div>
+        <div class="sim">
+          <div class="stage">
+            <svg id="diodeSvg" viewBox="0 0 380 200" role="img" aria-label="다이오드 순방향·역방향 회로"></svg>
+          </div>
+          <div class="ops">
+            <div class="seg" id="diodeSeg" role="group" aria-label="다이오드 방향">
+              <button data-dir="fwd" aria-pressed="true">순방향</button>
+              <button data-dir="rev" aria-pressed="false">역방향</button>
+            </div>
+            <div class="reads">
+              <div><span>상태</span><b id="rDiode" class="y">통과</b></div>
+              <div><span>다이오드 강하</span><b id="rDv">0.7<em>V</em></b></div>
+              <div><span>전류</span><b id="rDi">0.42<em>A</em></b></div>
+              <div><span>전구</span><b id="rDlamp">켜짐</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="key">
+          다이오드는 <b>순방향(애노드 + / 캐소드 −)에서만 전류를 통과</b>시키고 역방향은 막습니다. 실리콘 다이오드는 통과할 때 약 <b>0.6~0.7V</b>를 떨어뜨립니다.
+          <span class="k2">역방향에서도 한계를 넘는 전압을 걸면 역방향으로 무너져 흐릅니다(항복) — 정류·역류 방지에 쓰는 이유입니다.</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="chead">
+          <h3>트랜지스터 NPN · PNP <small>베이스 전압 스위치</small></h3>
+        </div>
+        <div class="sim">
+          <div class="stage">
+            <svg id="trSvg" viewBox="0 0 380 320" role="img" aria-label="NPN·PNP 트랜지스터 스위치 동작"></svg>
+          </div>
+          <div class="ops">
+            <div class="seg" id="trSeg" role="group" aria-label="트랜지스터 종류">
+              <button data-tr="npn" aria-pressed="true">NPN</button>
+              <button data-tr="pnp" aria-pressed="false">PNP</button>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="vbeRange" id="vbeLabel">베이스 전압 (B–E)</label><output id="vbeVal">0.00 V</output></div>
+              <input type="range" id="vbeRange" min="0" max="1" step="0.01" value="0">
+            </div>
+            <div class="reads">
+              <div><span>V(BE)</span><b id="rVbe">0.00<em>V</em></b></div>
+              <div><span>베이스 전류</span><b id="rIb">0.0<em>mA</em></b></div>
+              <div><span>컬렉터 전류</span><b id="rIc" class="y">0<em>mA</em></b></div>
+              <div><span>램프</span><b id="rLamp">꺼짐</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="key mint">
+          실리콘 트랜지스터는 <b>V(BE) ≈ 0.6~0.7V를 넘는 순간</b> 베이스에 전류가 흐르며 컬렉터→이미터 스위치가 켜집니다(게르마늄은 약 0.2~0.3V). 0.5V 정도로는 아직 충분히 열리지 않습니다.
+          <span class="k2"><b>NPN</b>은 베이스에 +를 걸어 켜고(화살표 바깥), <b>PNP</b>는 베이스를 이미터보다 낮게 당겨 켭니다(화살표 안쪽).</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="chead">
+          <h3>발전기(알터네이터) <small>교류 → 정류 → 직류</small></h3>
+        </div>
+        <div class="sim">
+          <div class="stage">
+            <svg id="altSvg" viewBox="0 0 380 330" role="img" aria-label="발전기 로터 회전, 교류 파형, 다이오드 정류"></svg>
+          </div>
+          <div class="ops">
+            <div class="field">
+              <div class="field-top"><label for="altRange">로터 회전수</label><output id="altVal">900 rpm</output></div>
+              <input type="range" id="altRange" min="200" max="2000" step="20" value="900">
+            </div>
+            <div class="reads">
+              <div><span>교류 주파수</span><b id="rHz" class="s">120<em>Hz</em></b></div>
+              <div><span>정류 후 전압</span><b id="rDcv" class="y">13.8<em>V</em></b></div>
+              <div><span>배터리</span><b id="rBat" class="m">충전</b></div>
+              <div><span>리플</span><b id="rRipple">작음</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="key">
+          로터(자석)가 코일 안에서 돌면 코일에 <b>교류(AC)</b>가 유도됩니다. 파형이 +/−를 오가므로 <b>다이오드 정류 브리지</b>로 음(−) 쪽을 뒤집어 <b>맥류 → 직류</b>로 만들고 배터리를 충전합니다.
+          <span class="k2">회전수가 높을수록 주파수와 전압이 올라가므로, <b>레귤레이터가 여자전류를 조절</b>해 13~14V로 일정하게 유지합니다.</span>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <nav class="tabs" role="tablist" aria-label="주제 선택">
+    <button class="tab active" id="tab-engine" data-tab="engine" role="tab" aria-selected="true" aria-controls="panel-engine">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3.2" width="10" height="8" rx="2"/><path d="M12 11.2v3.4"/><circle cx="12" cy="18.6" r="3.4"/></svg>
+      <span>엔진</span>
+    </button>
+    <button class="tab" id="tab-boost" data-tab="boost" role="tab" aria-selected="false" aria-controls="panel-boost">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 12V3.6M12 12l7.3 3.6M12 12 4.7 15.6"/></svg>
+      <span>과급·시동</span>
+    </button>
+    <button class="tab" id="tab-trans" data-tab="trans" role="tab" aria-selected="false" aria-controls="panel-trans">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.4v2.6M12 19v2.6M2.4 12h2.6M19 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg>
+      <span>변속기</span>
+    </button>
+    <button class="tab" id="tab-elec" data-tab="elec" role="tab" aria-selected="false" aria-controls="panel-elec">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.4 4.6 13.6h6.2l-1 8 8.8-11.2h-6.2z"/></svg>
+      <span>전기·전자</span>
+    </button>
+  </nav>
+</div>
+<script>
+(function(){
+'use strict';
+
+/* ══════════════ 공통 도구 ══════════════ */
+var NS='http://www.w3.org/2000/svg';
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function E(tag,attrs,parent){
+  var e=document.createElementNS(NS,tag);
+  if(attrs){ for(var k in attrs){ if(attrs[k]!==null&&attrs[k]!==undefined) e.setAttribute(k,attrs[k]); } }
+  if(parent) parent.appendChild(e);
+  return e;
+}
+function T(x,y,str,cls,parent,anchor){
+  var t=E('text',{x:x,y:y,'class':cls||'lbl'},parent);
+  if(anchor) t.setAttribute('text-anchor',anchor);
+  t.textContent=str;
+  return t;
+}
+function clamp(v,a,b){ return Math.min(b,Math.max(a,v)); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+function rad(d){ return d*Math.PI/180; }
+function fmtN(v,d){
+  d=(d===undefined)?0:d;
+  var s=(Math.abs(v)>=10000)?Math.round(v).toLocaleString('ko-KR'):v.toFixed(d);
+  return s;
+}
+function commas(v){ return Math.round(v).toLocaleString('ko-KR'); }
+function setText(id,html){ var n=$(id); if(n) n.innerHTML=html; }
+
+/* 부드럽게 목표값으로 따라가는 값 */
+function Smooth(v,k){
+  this.v=v; this.t=v; this.k=k||8;
+}
+Smooth.prototype.to=function(t){ this.t=t; return this; };
+Smooth.prototype.tick=function(dt){
+  this.v += (this.t-this.v)*(1-Math.exp(-this.k*dt));
+  if(Math.abs(this.t-this.v)<0.001) this.v=this.t;
+  return this.v;
+};
+
+/* 경로를 따라 흐르는 점(전자·공기·배기가스) */
+function Flow(pathEl,count,color,r,layer){
+  this.path=pathEl;
+  this.dots=[]; this.pos=[];
+  try{ this.len=pathEl.getTotalLength(); }catch(e){ this.len=0; }
+  var host=layer||pathEl.parentNode;
+  for(var i=0;i<count;i++){
+    var c=E('circle',{r:(r||2.2),fill:color,opacity:'.85'},host);
+    this.dots.push(c);
+    this.pos.push(i/count);
+  }
+  this.hide();
+}
+Flow.prototype.hide=function(){ for(var i=0;i<this.dots.length;i++) this.dots[i].setAttribute('opacity','0'); };
+Flow.prototype.tick=function(dt,speed,opacity,color){
+  if(!this.len){ return; }
+  var op=(opacity===undefined)?0.85:opacity;
+  for(var i=0;i<this.dots.length;i++){
+    var d=this.dots[i];
+    if(op<=0.01){ d.setAttribute('opacity','0'); continue; }
+    this.pos[i]=(this.pos[i]+speed*dt/this.len)%1;
+    if(this.pos[i]<0) this.pos[i]+=1;
+    var p=this.path.getPointAtLength(this.pos[i]*this.len);
+    d.setAttribute('cx',p.x.toFixed(1)); d.setAttribute('cy',p.y.toFixed(1));
+    d.setAttribute('opacity',op.toFixed(2));
+    if(color) d.setAttribute('fill',color);
+  }
+};
+
+/* 화살표 마커 */
+function arrowDefs(svg,color,id){
+  var defs=svg.querySelector('defs')||E('defs',null,svg);
+  var m=E('marker',{id:id,viewBox:'0 0 10 10',refX:'8',refY:'5',markerWidth:'6',markerHeight:'6',orient:'auto-start-reverse'},defs);
+  E('path',{d:'M0,0 L10,5 L0,10 z',fill:color},m);
+  return 'url(#'+id+')';
+}
+
+/* 애니메이션 목록: 화면에 보이는 것만 tick */
+var SIMS=[];
+function sim(o){ o.active=false; SIMS.push(o); return o; }
+
+/* ══════════════ 탭 ══════════════ */
+var TABS=['engine','boost','trans','elec'];
+function showTab(name){
+  if(TABS.indexOf(name)<0) name='engine';
+  TABS.forEach(function(t){
+    var p=$('#panel-'+t), b=$('#tab-'+t);
+    var on=(t===name);
+    if(p) p.classList.toggle('active',on);
+    if(b){ b.setAttribute('aria-selected',on?'true':'false'); b.classList.toggle('active',on); }
+  });
+  SIMS.forEach(function(s){ s.active=(s.panel===name); });
+  try{ sessionStorage.setItem('av_tab',name); }catch(e){}
+  window.scrollTo({top:0,behavior:'auto'});
+}
+$$('.tab').forEach(function(b){
+  b.addEventListener('click',function(){ showTab(b.getAttribute('data-tab')); });
+});
+
+/* ══════════════ 프레임 루프 ══════════════ */
+var lastT=0;
+function frame(t){
+  if(!lastT) lastT=t;
+  var dt=Math.min(0.05,(t-lastT)/1000);
+  lastT=t;
+  for(var i=0;i<SIMS.length;i++){
+    if(SIMS[i].active) SIMS[i].tick(dt);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* 시작 */
+var start='engine';
+try{ start=sessionStorage.getItem('av_tab')||'engine'; }catch(e){}
+showTab(start);
+requestAnimationFrame(frame);
+/* 모든 시뮬레이터가 등록된 뒤 현재 탭을 다시 활성화한다 */
+setTimeout(function(){
+  var p=document.querySelector('.panel.active');
+  showTab(p? p.getAttribute('data-panel') : 'engine');
+  /* CSS(.stage text{fill})가 표현 속성(fill)을 이기므로, 지정한 색을 인라인 스타일로 옮긴다 */
+  var texts=document.querySelectorAll('svg text[fill]');
+  for(var i=0;i<texts.length;i++){
+    if(!texts[i].style.fill) texts[i].style.fill=texts[i].getAttribute('fill');
+  }
+},0);
+/* ════════════════════════════════════════════════
+   1-A. 피스톤 어셈블리 (분해·조립 + 부품 설명)
+   ════════════════════════════════════════════════ */
+(function(){
+  var svg=$('#pistonSvg'); if(!svg) return;
+  var AX=100;
+  var asm={ ring1:126, ring2:135, oil:144, pinY:158, crankY:282 };
+  var exp={ ring1:46,  ring2:64,  oil:82,  pinY:194, crankY:348 };
+
+  var gRoot=E('g',null,svg);
+
+  /* ── 실린더(배경) ── */
+  var gCyl=E('g',{opacity:'1'},gRoot);
+  E('line',{x1:AX,y1:50,x2:AX,y2:396,stroke:'#9ab0cc','stroke-opacity':'.14','stroke-dasharray':'5 7'},gCyl);
+  E('rect',{x:38,y:68,width:124,height:14,rx:4,fill:'#16263c',stroke:'#33507a'},gCyl);
+  for(var f=0;f<5;f++){ E('line',{x1:48+f*23,y1:60,x2:48+f*23,y2:68,stroke:'#33507a','stroke-width':2.4},gCyl); }
+  E('rect',{x:46,y:82,width:6,height:114,fill:'#13233a',stroke:'#2b405e'},gCyl);
+  E('rect',{x:148,y:82,width:6,height:114,fill:'#13233a',stroke:'#2b405e'},gCyl);
+
+  var P={};
+  function partG(key){
+    var g=E('g',{'class':'part','data-part':key},gRoot);
+    g.style.cursor='pointer';
+    P[key]=g; return g;
+  }
+
+  /* ── 피스톤 ── */
+  var gPis=partG('piston');
+  E('path',{d:'M58,120 L142,120 Q146,120 146,124 L146,164 Q146,168 142,168 L58,168 Q54,168 54,164 L54,124 Q54,120 58,120 Z',
+            fill:'#2b4463',stroke:'#d5e2f2','stroke-width':1.6,'class':'shape'},gPis);
+  E('line',{x1:56,y1:128,x2:144,y2:128,stroke:'#0c1726','stroke-width':2.6},gPis);
+  E('ellipse',{cx:AX,cy:158,rx:14,ry:11,fill:'#16263c',stroke:'#8fa6c4','stroke-width':1.2},gPis);
+
+  /* ── 링 3개 ── */
+  var ringData=[
+    {key:'ring1', color:'#ff7f5f'},
+    {key:'ring2', color:'#5cc9ff'},
+    {key:'oil',   color:'#49e3b1'}
+  ];
+  ringData.forEach(function(r){
+    var g=partG(r.key);
+    E('rect',{x:56,y:asm[r.key],width:88,height:6,rx:3,fill:r.color,stroke:r.color,'stroke-width':1},g);
+    E('rect',{x:56,y:asm[r.key]-5,width:88,height:16,fill:'transparent'},g);
+    r.g=g;
+  });
+
+  /* ── 피스톤 핀 ── */
+  var gPin=partG('pin');
+  E('circle',{cx:AX,cy:asm.pinY,r:9,fill:'#ffdf5e',stroke:'#7a5c00','stroke-width':1.4,'class':'shape'},gPin);
+
+  /* ── 커넥팅로드 ── */
+  var gRod=partG('rod');
+  var rod=E('line',{x1:AX,y1:asm.pinY,x2:118,y2:269,stroke:'#7f97b8','stroke-width':12,'stroke-linecap':'round','class':'shape'},gRod);
+  var rodSmall=E('circle',{cx:AX,cy:asm.pinY,r:13,fill:'none',stroke:'#7f97b8','stroke-width':2.2},gRod);
+  var rodBig=E('circle',{cx:118,cy:269,r:15,fill:'#1b2c43',stroke:'#7f97b8','stroke-width':2.8},gRod);
+
+  /* ── 크랭크축 ── */
+  var gCrk=partG('crank');
+  var crkG=E('g',null,gCrk);
+  E('circle',{cx:AX,cy:asm.crankY,r:44,fill:'#16263c',stroke:'#46628a','stroke-width':2,'class':'shape'},crkG);
+  E('circle',{cx:AX,cy:asm.crankY,r:29,fill:'#1c3049',stroke:'#46628a','stroke-width':1.2},crkG);
+  E('circle',{cx:AX,cy:asm.crankY,r:15,fill:'#0e1a2b',stroke:'#46628a','stroke-width':1},crkG);
+  E('line',{x1:AX,y1:asm.crankY,x2:118,y2:269,stroke:'#46628a','stroke-width':14,'stroke-linecap':'round'},crkG);
+  E('circle',{cx:118,cy:269,r:9,fill:'#ffdf5e',stroke:'#7a5c00','stroke-width':1.2},crkG);
+  E('circle',{cx:AX,cy:asm.crankY,r:11,fill:'#0b1524',stroke:'#9ab0cc','stroke-width':1.6},crkG);
+
+  /* ── 이름표(분해 시) ── */
+  var gLabels=E('g',{opacity:'0'},gRoot);
+  var labelRows=[
+    {y:exp.ring1, txt:'1번 압축링', color:'#ff7f5f'},
+    {y:exp.ring2, txt:'2번 압축링', color:'#5cc9ff'},
+    {y:exp.oil,   txt:'오일링',     color:'#49e3b1'},
+    {y:124,       txt:'피스톤',     color:'#b9cbe4'},
+    {y:exp.pinY,  txt:'피스톤 핀',  color:'#ffdf5e'},
+    {y:246,       txt:'커넥팅로드', color:'#9ab0cc'},
+    {y:exp.crankY,txt:'크랭크축',   color:'#7f97b8'}
+  ];
+  labelRows.forEach(function(r){
+    var lg=E('g',null,gLabels);
+    E('line',{x1:146,y1:r.y,x2:162,y2:r.y,stroke:'#5a7396','stroke-width':1,'stroke-dasharray':'3 3'},lg);
+    E('circle',{cx:146,cy:r.y,r:2.4,fill:r.color},lg);
+    T(166,r.y+4,r.txt,'',lg).setAttribute('fill',r.color);
+  });
+
+  /* ── 상태 ── */
+  var exploded=false, eNow=new Smooth(0,6.5);
+
+  var PARTS={
+    piston:{n:'피스톤', d:'연소가스 압력을 받아 왕복운동으로 바꿉니다. 지름이 실린더 내경과 거의 같고, 압축비·배기량 계산의 기준이 됩니다.'},
+    ring1:{n:'1번 압축링', d:'연소가스가 크랭크케이스로 새지 않게 막는 기밀의 핵심. 피스톤이 받은 열을 실린더 벽으로 넘겨 냉각시키는 방열 역할도 겸합니다.'},
+    ring2:{n:'2번 압축링', d:'1번 압축링을 보조해 기밀을 유지하고 오일 제어를 돕습니다. 1번보다 열·마모 부담이 적습니다.'},
+    oil:{n:'오일링', d:'실린더 벽에 묻은 윤활유를 긁어내 크랭크케이스로 되돌립니다. 이게 막히면 오일 소모 증가·카본 퇴적·블로바이가 생깁니다.'},
+    pin:{n:'피스톤 핀', d:'피스톤과 커넥팅로드를 연결합니다. 왕복운동이 회전운동으로 바뀌는 첫 연결점입니다.'},
+    rod:{n:'커넥팅로드', d:'피스톤의 왕복운동을 크랭크축의 회전운동으로 바꿔 전달합니다. 작은 끝은 피스톤 핀, 큰 끝은 크랭크 핀에 붙습니다.'},
+    crank:{n:'크랭크축', d:'회전운동을 플라이휠·변속기로 내보냅니다. 평형추(카운터웨이트)로 왕복운동에서 생기는 진동을 상쇄합니다.'}
+  };
+
+  function select(key){
+    $$('.part',svg).forEach(function(g){ g.classList.toggle('sel',g.getAttribute('data-part')===key); });
+    $$('#partChips button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-part')===key?'true':'false'); });
+    var p=PARTS[key]; if(!p) return;
+    $('#partInfo').innerHTML='<b>'+p.n+'</b><p>'+p.d+'</p>';
+  }
+  $$('.part',svg).forEach(function(g){
+    g.addEventListener('click',function(){ select(g.getAttribute('data-part')); });
+  });
+  $$('#partChips button').forEach(function(b){
+    b.addEventListener('click',function(){ select(b.getAttribute('data-part')); });
+  });
+
+  var btn=$('#explodeBtn');
+  btn.addEventListener('click',function(){
+    exploded=!exploded;
+    eNow.to(exploded?1:0);
+    btn.textContent=exploded?'조립하기':'분해하기';
+    btn.setAttribute('aria-pressed',exploded?'true':'false');
+    $('#pistonHint').textContent=exploded?'부품을 눌러 설명 보기':'부품을 눌러 보세요';
+  });
+
+  function apply(e){
+    gCyl.setAttribute('opacity',(1-0.86*e).toFixed(3));
+    ringData.forEach(function(r){
+      var y=lerp(asm[r.key],exp[r.key],e);
+      r.g.setAttribute('transform','translate(0,'+(y-asm[r.key]).toFixed(2)+')');
+    });
+    var pinY=lerp(asm.pinY,exp.pinY,e);
+    gPin.setAttribute('transform','translate(0,'+(pinY-asm.pinY).toFixed(2)+')');
+    var y2=lerp(269,300,e), x2=lerp(118,AX,e);
+    rod.setAttribute('x1',AX); rod.setAttribute('y1',pinY.toFixed(2));
+    rod.setAttribute('x2',x2.toFixed(2)); rod.setAttribute('y2',y2.toFixed(2));
+    rodSmall.setAttribute('cx',AX); rodSmall.setAttribute('cy',pinY.toFixed(2));
+    rodBig.setAttribute('cx',x2.toFixed(2)); rodBig.setAttribute('cy',y2.toFixed(2));
+    var cy=lerp(asm.crankY,exp.crankY,e);
+    crkG.setAttribute('transform','translate(0,'+(cy-asm.crankY).toFixed(2)+')');
+    gLabels.setAttribute('opacity',clamp((e-0.38)/0.45,0,1).toFixed(3));
+  }
+
+  sim({panel:'engine',tick:function(dt){ apply(eNow.tick(dt)); }});
+  apply(0);
+})();
+
+
+/* ════════════════════════════════════════════════
+   1-B. 4행정 · 2행정 사이클
+   ════════════════════════════════════════════════ */
+(function(){
+  var svg=$('#cycleSvg'); if(!svg) return;
+  var AX=170, HEAD_Y=66, BORE_L=104, BORE_R=236;
+  var C={x:AX,y:250}, R=30, L=126;
+
+  var g=E('g',null,svg);
+
+  /* ── 크랭크케이스 ── */
+  var caseFill=E('rect',{x:104,y:196,width:132,height:66,rx:6,fill:'#49e3b1',opacity:'0'},g);
+  var caseLbl=T(AX,206,'','lbl',g,'middle');
+  E('path',{d:'M92,192 L248,192 L248,252 Q248,278 226,278 L114,278 Q92,278 92,252 Z',fill:'#0b1524',stroke:'#22344e','stroke-width':1.4},g);
+
+  /* ── 포트(4행정 흡·배기 통로) ── */
+  var gDuct=E('g',null,g);
+  E('path',{d:'M24,50 L132,50',stroke:'rgba(92,201,255,.30)','stroke-width':11,'stroke-linecap':'round'},gDuct);
+  E('path',{d:'M208,50 L316,50',stroke:'rgba(255,127,95,.28)','stroke-width':11,'stroke-linecap':'round'},gDuct);
+  var inLbl=T(24,76,'흡기','lbl',gDuct,'start'); inLbl.setAttribute('fill','#7fd8ff');
+  var exLbl=T(316,76,'배기','lbl',gDuct,'end'); exLbl.setAttribute('fill','#ff9d80');
+
+  /* ── 실린더 벽 ── */
+  E('rect',{x:96,y:HEAD_Y,width:10,height:130,fill:'#15263c',stroke:'#33507a','stroke-width':1.4},g);
+  E('rect',{x:234,y:HEAD_Y,width:10,height:130,fill:'#15263c',stroke:'#33507a','stroke-width':1.4},g);
+  for(var f=0;f<5;f++){
+    E('line',{x1:92,y1:82+f*22,x2:80,y2:82+f*22,stroke:'#2b405e','stroke-width':2.6},g);
+    E('line',{x1:248,y1:82+f*22,x2:260,y2:82+f*22,stroke:'#2b405e','stroke-width':2.6},g);
+  }
+
+  /* ── 헤드 ── */
+  E('rect',{x:92,y:36,width:156,height:30,rx:5,fill:'#16263c',stroke:'#33507a','stroke-width':1.4},g);
+
+  /* ── 점화 플러그 ── */
+  E('rect',{x:AX-7,y:8,width:14,height:22,rx:3,fill:'#22374f',stroke:'#5a7396','stroke-width':1.2},g);
+  E('line',{x1:AX,y1:30,x2:AX,y2:64,stroke:'#c9d6e6','stroke-width':2.6},g);
+  E('circle',{cx:AX,cy:64,r:3,fill:'#ffdf5e'},g);
+
+  /* ── 밸브(4행정) ── */
+  function valve(x,color){
+    var vg=E('g',null,g);
+    E('path',{d:'M'+(x-17)+',66 L'+(x-11)+',60 L'+(x-11)+',66 Z',fill:'#33507a'},vg);
+    E('path',{d:'M'+(x+17)+',66 L'+(x+11)+',60 L'+(x+11)+',66 Z',fill:'#33507a'},vg);
+    var stem=E('line',{x1:x,y1:14,x2:x,y2:62,stroke:'#c9d6e6','stroke-width':3.4,'stroke-linecap':'round'},vg);
+    var disc=E('ellipse',{cx:x,cy:66,rx:11,ry:4,fill:color,stroke:'#eef5ff','stroke-width':1},vg);
+    return {stem:stem,disc:disc};
+  }
+  var vIn=valve(132,'#7fd8ff'), vEx=valve(208,'#ff9d80');
+
+  /* ── 포트(2행정) ── */
+  var gPorts=E('g',{opacity:'0'},g);
+  E('path',{d:'M244,112 L306,112 L306,138 L244,138 Z',fill:'rgba(255,127,95,.18)',stroke:'#ff7f5f','stroke-width':1.5},gPorts);
+  T(250,104,'배기 포트','lbl',gPorts,'start').setAttribute('fill','#ff7f5f');
+  E('path',{d:'M96,124 L34,124 L34,152 L96,152 Z',fill:'rgba(73,227,177,.16)',stroke:'#49e3b1','stroke-width':1.5},gPorts);
+  T(36,116,'소기 포트','lbl',gPorts,'start').setAttribute('fill','#49e3b1');
+  E('path',{d:'M96,168 Q70,178 70,214 L70,232 L96,232 Z',fill:'rgba(73,227,177,.10)',stroke:'#49e3b1','stroke-width':1.3,'stroke-dasharray':'3 2'},gPorts);
+  T(38,222,'흡기(혼합기)','lbl',gPorts,'start').setAttribute('fill','#49e3b1');
+
+  /* ── 가스 ── */
+  var gas=E('rect',{x:BORE_L,y:HEAD_Y,width:BORE_R-BORE_L,height:40,fill:'#5cc9ff',opacity:'.18'},g);
+  var flame=E('g',{opacity:'0'},g);
+  E('circle',{cx:AX,cy:0,r:30,fill:'#ffb15c',opacity:'.75'},flame);
+  E('circle',{cx:AX,cy:0,r:16,fill:'#fff3b0'},flame);
+
+  /* ── 크랭크 ── */
+  var gCrk=E('g',null,g);
+  E('circle',{cx:C.x,cy:C.y,r:36,fill:'#16263c',stroke:'#46628a','stroke-width':2},gCrk);
+  E('line',{x1:C.x,y1:C.y-32,x2:C.x,y2:C.y+32,stroke:'#2b405e','stroke-width':1,'stroke-dasharray':'3 4'},gCrk);
+  E('line',{x1:C.x-32,y1:C.y,x2:C.x+32,y2:C.y,stroke:'#2b405e','stroke-width':1,'stroke-dasharray':'3 4'},gCrk);
+  var crankWeb=E('line',{x1:C.x,y1:C.y,x2:C.x,y2:C.y-R,stroke:'#7f97b8','stroke-width':10,'stroke-linecap':'round'},gCrk);
+  var crankPin=E('circle',{cx:C.x,cy:C.y-R,r:7,fill:'#ffdf5e',stroke:'#7a5c00','stroke-width':1.2},gCrk);
+  E('circle',{cx:C.x,cy:C.y,r:8,fill:'#0b1524',stroke:'#9ab0cc','stroke-width':1.5},gCrk);
+
+  /* ── 로드 ── */
+  var rod=E('line',{x1:AX,y1:94,x2:C.x,y2:C.y-R,stroke:'#7f97b8','stroke-width':10,'stroke-linecap':'round'},g);
+
+  /* ── 피스톤 ── */
+  var gPis=E('g',null,g);
+  E('path',{d:'M0,0 L124,0 Q128,0 128,4 L128,44 L0,44 Z',fill:'#2b4463',stroke:'#d5e2f2','stroke-width':1.6},gPis);
+  for(var i=0;i<3;i++){ E('rect',{x:2,y:6+i*6,width:120,height:3,fill:'#0c1726'},gPis); }
+  E('circle',{cx:62,cy:26,r:7,fill:'#16263c',stroke:'#a9bdd6','stroke-width':1.2},gPis);
+
+  /* ── 상태 ── */
+  var st={mode:'4',playing:true,speed:1,angle:0,flash:0};
+  var PH4=[{n:'흡입',c:'#5cc9ff'},{n:'압축',c:'#ffdf5e'},{n:'폭발',c:'#ff7f5f'},{n:'배기',c:'#9ab0cc'}];
+  var PH2=[{n:'폭발·팽창',c:'#ff7f5f'},{n:'배기',c:'#9ab0cc'},{n:'소기',c:'#49e3b1'},{n:'압축',c:'#ffdf5e'}];
+  var phaseList=$('#phaseList');
+
+  function phases(){ return st.mode==='4'?PH4:PH2; }
+  function cycleLen(){ return st.mode==='4'?720:360; }
+  function phaseIndex(){
+    if(st.mode==='4') return Math.min(3,Math.floor(st.angle/180));
+    return Math.min(3,Math.floor(st.angle/90));
+  }
+  function pistonY(theta){
+    var s=Math.sin(rad(theta)), c=Math.cos(rad(theta));
+    return C.y-(R*c+Math.sqrt(L*L-R*R*s*s));
+  }
+  function buildPhaseList(){
+    if(!phaseList) return;
+    phaseList.innerHTML=phases().map(function(p,i){ return '<span data-p="'+i+'">'+p.n+'</span>'; }).join('');
+  }
+
+  function tick(dt){
+    if(st.playing) st.angle=(st.angle+120*st.speed*dt)%cycleLen();
+    if(st.flash>0) st.flash=Math.max(0,st.flash-dt*2.4);
+
+    var theta=st.angle%360;
+    var pinY=pistonY(theta), crown=pinY-18;
+    var ph=phaseIndex();
+    var col=phases()[ph].c;
+
+    var px=C.x+R*Math.sin(rad(theta)), py=C.y-R*Math.cos(rad(theta));
+    crankPin.setAttribute('cx',px.toFixed(2)); crankPin.setAttribute('cy',py.toFixed(2));
+    crankWeb.setAttribute('x2',px.toFixed(2)); crankWeb.setAttribute('y2',py.toFixed(2));
+    rod.setAttribute('x1',AX); rod.setAttribute('y1',(pinY-20).toFixed(2));
+    rod.setAttribute('x2',px.toFixed(2)); rod.setAttribute('y2',py.toFixed(2));
+    gPis.setAttribute('transform','translate('+(BORE_L+2)+','+crown.toFixed(2)+')');
+
+    if(st.mode==='4'){
+      gPorts.setAttribute('opacity','0');
+      gDuct.setAttribute('opacity','1');
+      caseFill.setAttribute('opacity','0'); caseLbl.textContent='';
+      vIn.stem.setAttribute('opacity','1'); vEx.stem.setAttribute('opacity','1');
+      vIn.disc.setAttribute('opacity','1'); vEx.disc.setAttribute('opacity','1');
+      var inOpen=(st.angle<185)||(st.angle>=715);
+      var inT=inOpen? (st.angle<185? st.angle/185 : (st.angle-715)/5) : 0;
+      var exOpen=(st.angle>535&&st.angle<720);
+      var exT=exOpen? (st.angle-535)/185 : 0;
+      var inLift=inOpen? Math.sin(Math.PI*clamp(inT,0,1))*12 : 0;
+      var exLift=exOpen? Math.sin(Math.PI*clamp(exT,0,1))*12 : 0;
+      vIn.stem.setAttribute('y1','14'); vIn.stem.setAttribute('y2',(62+inLift).toFixed(1));
+      vIn.disc.setAttribute('cy',(66+inLift).toFixed(1));
+      vEx.stem.setAttribute('y1','14'); vEx.stem.setAttribute('y2',(62+exLift).toFixed(1));
+      vEx.disc.setAttribute('cy',(66+exLift).toFixed(1));
+    }else{
+      gPorts.setAttribute('opacity','1');
+      gDuct.setAttribute('opacity','0');
+      vIn.stem.setAttribute('opacity','0'); vEx.stem.setAttribute('opacity','0');
+      vIn.disc.setAttribute('opacity','0'); vEx.disc.setAttribute('opacity','0');
+      caseFill.setAttribute('opacity',((ph===2||ph===3)?0.16:0.06).toFixed(2));
+      caseLbl.textContent='크랭크케이스';
+    }
+
+    var gh=Math.max(2,crown-HEAD_Y);
+    gas.setAttribute('y',HEAD_Y);
+    gas.setAttribute('height',gh.toFixed(1));
+    gas.setAttribute('fill',col);
+    var op;
+    if(st.mode==='4'){
+      op = ph===0? 0.14+0.14*(theta/180)
+         : ph===1? 0.22+0.26*(1-gh/60)
+         : ph===2? 0.42
+         : 0.24;
+    }else{
+      op = ph===0? 0.40 : ph===1? 0.24 : ph===2? 0.22 : 0.18;
+    }
+    gas.setAttribute('opacity',clamp(op,0,1).toFixed(2));
+
+    flame.setAttribute('opacity', st.flash>0.02? st.flash.toFixed(2):'0');
+    flame.setAttribute('transform','translate(0,'+(HEAD_Y+10).toFixed(1)+') scale('+(0.75+0.35*st.flash).toFixed(2)+')');
+    flame.setAttribute('transform-origin',AX+' '+(HEAD_Y+10));
+
+    var prev=st._prevPhase;
+    if(prev!==undefined && ph===2 && prev!==2) st.flash=1;
+    st._prevPhase=ph;
+
+    var degTxt=Math.round(st.angle)+'°';
+    setText('#crankAngle',degTxt);
+    setText('#rAngle',degTxt);
+    setText('#rStroke',phases()[ph].n);
+    setText('#rCycle',st.mode==='4'?'720°':'360°');
+    setText('#rFire',st.mode==='4'?'0.5회':'1회');
+    var nm=$('#strokeName'); if(nm){ nm.textContent=phases()[ph].n; nm.style.color=col; }
+    if(phaseList){
+      $$('span',phaseList).forEach(function(s,i){ s.classList.toggle('on',i===ph); });
+      var onS=phaseList.querySelector('span.on');
+      if(onS){ onS.style.borderColor=col; onS.style.color=col; onS.style.background='rgba(0,0,0,.3)'; }
+    }
+  }
+
+  $$('#modeSeg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      st.mode=b.getAttribute('data-mode');
+      st.angle=0; st.flash=0; st._prevPhase=undefined;
+      $$('#modeSeg button').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+      buildPhaseList(); tick(0);
+    });
+  });
+  var play=$('#playBtn');
+  play.addEventListener('click',function(){
+    st.playing=!st.playing;
+    play.textContent=st.playing?'일시정지':'재생';
+    play.setAttribute('aria-pressed',st.playing?'true':'false');
+  });
+  var sp=$('#speedRange');
+  sp.addEventListener('input',function(){
+    st.speed=parseFloat(sp.value);
+    setText('#speedVal',st.speed.toFixed(1)+'×');
+  });
+
+  buildPhaseList();
+  sim({panel:'engine',tick:tick});
+  tick(0);
+})();
+/* ════════════════════════════════════════════════
+   2-A. 터보차저 + 인터쿨러
+   ════════════════════════════════════════════════ */
+(function(){
+  var svg=$('#turboSvg'); if(!svg) return;
+  var g=E('g',null,svg);
+  var mHot=arrowDefs(svg,'#ff7f5f','arHot');
+  var mCool=arrowDefs(svg,'#5cc9ff','arCool');
+  var mWarm=arrowDefs(svg,'#ffb15c','arWarm');
+
+  /* ── 배기 흐름: 엔진 → 터빈 ── */
+  var exPath=E('path',{d:'M152,268 L120,268',stroke:'rgba(255,127,95,.22)','stroke-width':12,'stroke-linecap':'round',fill:'none'},g);
+  E('path',{d:'M152,268 L124,268',stroke:'#ff7f5f','stroke-width':2,'fill':'none','marker-end':mHot},g);
+  T(152,240,'배기가스','lbl',g,'end').setAttribute('fill','#ff7f5f');
+
+  /* ── 터빈 하우징 ── */
+  E('circle',{cx:75,cy:290,r:38,fill:'#0d1a2b',stroke:'#3b5878','stroke-width':2},g);
+  var turbine=E('g',null,g);
+  for(var i=0;i<11;i++){
+    E('path',{d:'M75,282 Q99,286 104,290',stroke:'#ff9d80','stroke-width':3.2,fill:'none','stroke-linecap':'round'},turbine)
+      .setAttribute('transform','rotate('+(i*360/11)+' 75 290)');
+  }
+  E('circle',{cx:75,cy:290,r:9,fill:'#1b2c43',stroke:'#ff7f5f','stroke-width':1.6},turbine);
+  T(75,352,'터빈(배기측)','lbl',g,'middle').setAttribute('fill','#ff9d80');
+
+  /* ── 축 ── */
+  E('rect',{x:112,y:286,width:156,height:8,rx:4,fill:'#ff5d5d',opacity:'.85'},g);
+
+  /* ── 컴프레서 하우징 ── */
+  E('circle',{cx:305,cy:290,r:38,fill:'#0d1a2b',stroke:'#3b5878','stroke-width':2},g);
+  var comp=E('g',null,g);
+  for(var j=0;j<11;j++){
+    E('path',{d:'M305,282 Q329,286 334,290',stroke:'#7fd8ff','stroke-width':3.2,fill:'none','stroke-linecap':'round'},comp)
+      .setAttribute('transform','rotate('+(j*360/11)+' 305 290)');
+  }
+  E('circle',{cx:305,cy:290,r:9,fill:'#1b2c43',stroke:'#5cc9ff','stroke-width':1.6},comp);
+  T(305,352,'컴프레서(흡기측)','lbl',g,'middle').setAttribute('fill','#7fd8ff');
+
+  /* ── 엔진 블록 ── */
+  E('rect',{x:150,y:258,width:104,height:70,rx:8,fill:'#101d30',stroke:'#3b5878','stroke-width':1.6},g);
+  T(202,294,'엔진','lbl-b',g,'middle');
+  T(202,310,'실린더','lbl',g,'middle');
+
+  /* ── 흡입 공기 ── */
+  var airIn=E('path',{d:'M378,232 C362,244 352,256 342,272',stroke:'rgba(92,201,255,.16)','stroke-width':9,fill:'none','stroke-linecap':'round'},g);
+  E('path',{d:'M378,232 C362,244 352,256 344,270',stroke:'#5cc9ff','stroke-width':1.8,fill:'none','marker-end':mCool},g);
+  T(372,224,'대기','lbl',g,'end').setAttribute('fill','#7fd8ff');
+
+  /* ── 압축 공기 → 인터쿨러 ── */
+  var compOut=E('path',{d:'M305,252 L305,200',stroke:'rgba(255,177,92,.18)','stroke-width':9,fill:'none','stroke-linecap':'round'},g);
+  E('path',{d:'M305,252 L305,204',stroke:'#ffb15c','stroke-width':1.8,fill:'none','marker-end':mWarm},g);
+
+  /* ── 인터쿨러 ── */
+  E('rect',{x:254,y:118,width:102,height:82,rx:7,fill:'#0d1a2b',stroke:'#3b5878','stroke-width':1.8},g);
+  for(var y2=126;y2<196;y2+=9){
+    E('line',{x1:260,y1:y2,x2:350,y2:y2,stroke:'#2b405e','stroke-width':2},g);
+  }
+  T(305,112,'인터쿨러','lbl-b',g,'middle').setAttribute('fill','#7fd8ff');
+  var iclHeat=T(305,152,'','',g,'middle');
+  iclHeat.setAttribute('font-family','var(--mono)');
+  iclHeat.setAttribute('font-size','11');
+  iclHeat.setAttribute('fill','#ffd08a');
+
+  /* ── 냉각된 공기 → 엔진 ── */
+  var coolPath=E('path',{d:'M254,159 L176,159 L176,254',stroke:'rgba(92,201,255,.16)','stroke-width':9,fill:'none','stroke-linejoin':'round'},g);
+  E('path',{d:'M254,159 L176,159 L176,250',stroke:'#5cc9ff','stroke-width':1.8,fill:'none','marker-end':mCool,'stroke-linejoin':'round'},g);
+
+  /* ── 웨이스트게이트 우회로 ── */
+  var wgPath=E('path',{d:'M132,266 C118,220 48,232 52,318',stroke:'#2b405e','stroke-width':7,fill:'none','stroke-linecap':'round'},g);
+  var wgFlowPath=E('path',{d:'M132,266 C118,220 48,232 52,318',stroke:'none',fill:'none'},g);
+  var wgFlap=E('rect',{x:96,y:226,width:16,height:4.5,rx:2,fill:'#8fa6c4'},g);
+  var wgLbl=T(14,204,'웨이스트게이트','lbl',g,'start');
+
+  /* ── 부스트 게이지 ── */
+  E('path',{d:'M42.1,59 A38,38 0 0 1 107.9,59',fill:'none',stroke:'#2b405e','stroke-width':8,'stroke-linecap':'round'},g);
+  for(var b0=0;b0<=3;b0++){
+    var a=rad(210+40*b0);
+    E('line',{x1:75+32*Math.cos(a),y1:78+32*Math.sin(a),x2:75+38*Math.cos(a),y2:78+38*Math.sin(a),stroke:'#5a7396','stroke-width':2},g);
+  }
+  T(31,104,'0','lbl',g,'middle'); T(75,28,'0.75','lbl',g,'middle'); T(119,104,'1.5','lbl',g,'middle');
+  var needle=E('line',{x1:75,y1:78,x2:75,y2:48,stroke:'#ffdf5e','stroke-width':3,'stroke-linecap':'round'},g);
+  E('circle',{cx:75,cy:78,r:4,fill:'#ffdf5e'},g);
+  var boostTxt=T(75,130,'','',g,'middle');
+  boostTxt.setAttribute('font-family','var(--mono)');
+  boostTxt.setAttribute('font-size','12');
+  boostTxt.setAttribute('fill','#ffdf5e');
+  T(75,16,'부스트(bar)','lbl',g,'middle');
+
+  /* ── 흐르는 점 ── */
+  var fEx=new Flow(exPath,5,'#ffb15c',2.4,g);
+  var fWg=new Flow(wgFlowPath,3,'#ff7f5f',2.2,g);
+  var fIn=new Flow(airIn,4,'#7fd8ff',2.2,g);
+  var fComp=new Flow(compOut,4,'#ffb15c',2.4,g);
+  var fCool=new Flow(coolPath,6,'#7fd8ff',2.4,g);
+
+  /* ── 상태 ── */
+  var st={throttle:0.4, wg:false};
+  var boostNow=new Smooth(0.6,5), tempNow=new Smooth(118,4);
+  var tA=0, cA=0, acc=0;
+
+  function tick(dt){
+    var wgFactor=st.wg?0.22:1;
+    boostNow.to(st.throttle*1.5*wgFactor);
+    var b=boostNow.tick(dt);
+    var rpm=2000+b*100000;
+
+    /* 휠 회전 */
+    var spin=rpm*0.0022*dt;
+    tA=(tA+spin)%360; cA=(cA-spin)%360;
+    turbine.setAttribute('transform','rotate('+tA.toFixed(1)+' 75 290)');
+    comp.setAttribute('transform','rotate('+cA.toFixed(1)+' 305 290)');
+
+    /* 흐름 */
+    var exSpeed=80+b*420;
+    fEx.tick(dt, exSpeed*(st.wg?0.45:1), st.throttle>0.02?0.9:0.15);
+    fWg.tick(dt, st.wg? 260:0, st.wg?0.95:0);
+    fIn.tick(dt, 90+b*300, 0.9);
+    fComp.tick(dt, 90+b*420, 0.95);
+    fCool.tick(dt, 90+b*320, 0.95);
+    wgPath.setAttribute('stroke', st.wg? '#ff7f5f':'#2b405e');
+    wgFlap.setAttribute('transform','translate('+(st.wg?8:0)+',0) rotate('+(st.wg?-35:0)+' 104 228)');
+    wgLbl.setAttribute('fill', st.wg? '#ff7f5f':'#7489a8');
+
+    /* 게이지 */
+    var na=210+120*clamp(b/1.5,0,1);
+    needle.setAttribute('x2',(75+31*Math.cos(rad(na))).toFixed(1));
+    needle.setAttribute('y2',(78+31*Math.sin(rad(na))).toFixed(1));
+
+    /* 온도 */
+    tempNow.to(30+b*160);
+    var pre=tempNow.tick(dt);
+    var post=30+b*24;
+    iclHeat.textContent=Math.round(pre)+'°→'+Math.round(post)+'°C';
+
+    acc+=dt;
+    if(acc>0.09){
+      acc=0;
+      boostTxt.textContent=b.toFixed(2)+' bar';
+      setText('#rBoost', b.toFixed(2)+'<em>bar</em>');
+      setText('#rTurbo', commas(rpm)+'<em>rpm</em>');
+      setText('#rIcl', Math.round(post)+'<em>°C</em>');
+      setText('#rEgt', commas(480+b*320)+'<em>°C</em>');
+    }
+  }
+
+  var rng=$('#boostRange');
+  rng.addEventListener('input',function(){
+    st.throttle=parseInt(rng.value,10)/100;
+    setText('#boostVal', rng.value+'%');
+  });
+  var wgb=$('#wgBtn');
+  wgb.addEventListener('click',function(){
+    st.wg=!st.wg;
+    wgb.setAttribute('aria-pressed',st.wg?'true':'false');
+    wgb.textContent=st.wg?'웨이스트게이트 닫기':'웨이스트게이트 열기';
+  });
+
+  sim({panel:'boost',tick:tick});
+  tick(0.016);
+})();
+/* ════════════════════════════════════════════════
+   2-B. 시동(셀모터 → 링기어) & 클러치 (정면도)
+   ════════════════════════════════════════════════ */
+(function(){
+  var svg=$('#startSvg'); if(!svg) return;
+  var g=E('g',null,svg);
+  var mMint=arrowDefs(svg,'#49e3b1','arMint2');
+  var mGold=arrowDefs(svg,'#ffdf5e','arGold2');
+  var C={x:182,y:150};
+  var R_RING=104, R_FLY=98, R_DISC=76, R_DISC_IN=58, R_PLATE=55, R_HUB=20;
+
+  /* ── 엔진 → (크랭크축) ── */
+  E('path',{d:'M36,150 L74,150',stroke:'#9ab0cc','stroke-width':2.4,'marker-end':mGold},g);
+  T(36,132,'엔진','lbl-b',g,'start');
+  T(36,146,'크랭크축','lbl',g,'start');
+
+  /* ── 플라이휠(링기어) ── */
+  var flyG=E('g',null,g);
+  E('circle',{cx:C.x,cy:C.y,r:R_FLY,fill:'#16263c',stroke:'#b9cbe4','stroke-width':2},flyG);
+  E('circle',{cx:C.x,cy:C.y,r:R_RING-2,fill:'none',stroke:'#7f97b8','stroke-width':7,'stroke-dasharray':'4 5'},flyG);
+  var flyRot=E('g',null,flyG);
+  E('line',{x1:C.x,y1:C.y-30,x2:C.x,y2:C.y-R_FLY+10,stroke:'#ffdf5e','stroke-width':2.4,'stroke-dasharray':'7 7'},flyRot);
+
+  /* ── 클러치 디스크 ── */
+  var discG=E('g',null,g);
+  E('circle',{cx:C.x,cy:C.y,r:R_DISC,fill:'#c9583f',stroke:'#ff7f5f','stroke-width':1.6},discG);
+  E('circle',{cx:C.x,cy:C.y,r:R_DISC_IN,fill:'#3a1d16',stroke:'#ff7f5f','stroke-width':1.4},discG);
+  var discRot=E('g',null,discG);
+  for(var s=0;s<6;s++){
+    E('circle',{cx:C.x,cy:C.y-(R_DISC+R_DISC_IN)/2,r:5.5,fill:'#2a0d05',stroke:'#ffb6a2','stroke-width':1.2},discRot)
+      .setAttribute('transform','rotate('+(s*60+30)+' '+C.x+' '+C.y+')');
+  }
+  var discRing=E('circle',{cx:C.x,cy:C.y,r:R_DISC+2,fill:'none',stroke:'#49e3b1','stroke-width':2.4},discG);
+
+  /* ── 압력판 ── */
+  var plateG=E('g',null,g);
+  E('circle',{cx:C.x,cy:C.y,r:R_PLATE,fill:'#28405e',stroke:'#9ab0cc','stroke-width':1.6},plateG);
+  var plateRot=E('g',null,plateG);
+  for(var p=0;p<6;p++){
+    E('line',{x1:C.x,y1:C.y-18,x2:C.x,y2:C.y-R_PLATE+4,stroke:'#8fa6c4','stroke-width':7},plateRot)
+      .setAttribute('transform','rotate('+(p*60)+' '+C.x+' '+C.y+')');
+  }
+  E('circle',{cx:C.x,cy:C.y,r:26,fill:'#16263c',stroke:'#9ab0cc','stroke-width':1.2},plateG);
+
+  /* ── 허브(입력축) ── */
+  E('circle',{cx:C.x,cy:C.y,r:R_HUB,fill:'#0b1524',stroke:'#9ab0cc','stroke-width':1.6},g);
+  E('circle',{cx:C.x,cy:C.y,r:6,fill:'#46628a',stroke:'#c9d6e6','stroke-width':1.2},g);
+
+  /* ── 이름표 ── */
+  function label(px,py,tx,ty,txt,anchor,color){
+    E('line',{x1:px,y1:py,x2:tx+(anchor==='end'?6:-6),y2:ty-4,stroke:'#5a7396','stroke-width':1,'stroke-dasharray':'3 3'},g);
+    E('circle',{cx:px,cy:py,r:2.6,fill:color},g);
+    var t=T(tx,ty,txt,'',g,anchor); t.setAttribute('fill',color);
+  }
+  label(C.x+58,C.y-50, C.x+86,C.y-84, '클러치 디스크','start','#ffb6a2');
+  label(C.x-70,C.y-72, 108,34, '플라이휠·링기어','start','#c9d6e6');
+  label(C.x+40,C.y+44, 300,238, '압력판','start','#c9d6e6');
+
+  /* ── 스타터 ── */
+  var ang=118;
+  var ux=Math.cos(rad(ang)), uy=Math.sin(rad(ang));
+  E('rect',{x:94,y:270,width:106,height:40,rx:8,fill:'#101d30',stroke:'#3b5878','stroke-width':1.6},g);
+  T(147,294,'셀모터','lbl-b',g,'middle');
+  E('rect',{x:100,y:250,width:46,height:15,rx:4,fill:'#1b2c43',stroke:'#46628a','stroke-width':1.4},g);
+  var plunger=E('rect',{x:146,y:254,width:12,height:7,rx:3,fill:'#ffdf5e'},g);
+  T(88,252,'솔레노이드','lbl',g,'end');
+
+  var pinG=E('g',null,g);
+  var pinBody=E('g',null,pinG);
+  E('circle',{cx:0,cy:0,r:15,fill:'#1b2c43',stroke:'#ffdf5e','stroke-width':1.8},pinBody);
+  for(var t2=0;t2<12;t2++){
+    E('line',{x1:0,y1:-15,x2:0,y2:-20,stroke:'#ffdf5e','stroke-width':2.6},pinBody)
+      .setAttribute('transform','rotate('+(t2*30)+')');
+  }
+  E('circle',{cx:0,cy:0,r:4,fill:'#ffdf5e'},pinBody);
+  var pinLbl=T(186,242,'피니언 기어','lbl',g,'start');
+  pinLbl.setAttribute('fill','#ffc94d');
+
+  /* ── 변속기 ── */
+  E('rect',{x:300,y:112,width:84,height:78,rx:7,fill:'#101d30',stroke:'#3b5878','stroke-width':1.6},g);
+  T(342,146,'변속기','lbl-b',g,'middle');
+  T(342,162,'입력축','lbl',g,'middle');
+  E('path',{d:'M286,150 L298,150',stroke:'#49e3b1','stroke-width':2.4,'marker-end':mMint},g);
+  E('path',{d:'M384,150 L396,150',stroke:'#49e3b1','stroke-width':2.4,'marker-end':mMint},g);
+  T(342,204,'→ 바퀴','lbl',g,'middle').setAttribute('fill','#49e3b1');
+
+  /* ── 클러치 페달 ── */
+  var pedal=E('g',null,g);
+  E('line',{x1:0,y1:0,x2:-14,y2:44,stroke:'#8fa6c4','stroke-width':6,'stroke-linecap':'round'},pedal);
+  E('rect',{x:-26,y:42,width:24,height:9,rx:4,fill:'#ffdf5e'},pedal);
+  pedal.setAttribute('transform','translate(330,236)');
+  T(330,300,'클러치 페달','lbl',g,'middle');
+
+  /* ── 상태 ── */
+  var st={running:false,crankT:-1,clutch:false};
+  var flyRpm=new Smooth(0,6), inRpm=new Smooth(0,6), engRpm=new Smooth(0,5);
+  var pinD=new Smooth(R_RING+42,10), cGrip=1, fA=0, dA=0, acc=0;
+
+  function setStep(n){
+    $$('#startSteps li').forEach(function(li){
+      li.classList.toggle('on', parseInt(li.getAttribute('data-s'),10)===n);
+    });
+  }
+
+  var startBtn=$('#startBtn');
+  startBtn.addEventListener('click',function(){
+    if(st.crankT>=0) return;
+    st.crankT=0; st.running=false; engRpm.v=0; engRpm.t=0;
+    startBtn.disabled=true;
+    startBtn.textContent='시동 거는 중…';
+  });
+
+  var cb=$('#clutchBtn');
+  cb.addEventListener('click',function(){
+    st.clutch=!st.clutch;
+    cb.setAttribute('aria-pressed',st.clutch?'true':'false');
+    cb.textContent=st.clutch?'클러치 떼기 (연결)':'클러치 밟기 (차단)';
+  });
+
+  function tick(dt){
+    if(st.crankT>=0){
+      st.crankT+=dt;
+      var t=st.crankT;
+      setStep(t<0.55?1 : t<1.05?2 : t<1.4?3 : t<2.7?4 : 5);
+      if(t>=3.4){
+        st.running=true; st.crankT=-1;
+        setStep(0);
+        startBtn.disabled=false;
+        startBtn.textContent='다시 시동 걸기';
+      }
+    }
+    var tc=st.crankT;
+    var cranking=(tc>=0 && tc>=1.05 && tc<2.7);
+    var fire=(tc>=0 && tc>=2.7);
+
+    /* 피니언 전진/복귀 */
+    var pinTarget=R_RING+42;
+    if(tc>=0){
+      if(tc<0.55) pinTarget=R_RING+42;
+      else if(tc<1.05) pinTarget=lerp(R_RING+42,R_RING+16,(tc-0.55)/0.5);
+      else if(tc<3.05) pinTarget=R_RING+16;
+      else pinTarget=R_RING+42;
+    }
+    pinD.to(pinTarget);
+    var pd=pinD.tick(dt);
+    var push=clamp(((R_RING+42)-pd)/26,0,1);
+    pinG.setAttribute('transform','translate('+(C.x+pd*ux).toFixed(1)+','+(C.y+pd*uy).toFixed(1)+')');
+    plunger.setAttribute('transform','translate('+(10*push).toFixed(1)+',0)');
+
+    /* 회전수 */
+    var flyTarget = cranking? lerp(0,240,(tc-1.05)/1.65) : (fire||st.running? 820:0);
+    flyRpm.to(flyTarget);
+    var fr=flyRpm.tick(dt);
+    inRpm.to(st.clutch?0:fr);
+    var ir=inRpm.tick(dt);
+    engRpm.to(st.running?820:0); engRpm.tick(dt);
+
+    /* 회전 표시 */
+    fA=(fA+fr*0.5*dt)%360;
+    dA=(dA+ir*0.62*dt)%360;
+    flyRot.setAttribute('transform','rotate('+fA.toFixed(1)+' '+C.x+' '+C.y+')');
+    plateRot.setAttribute('transform','rotate('+fA.toFixed(1)+' '+C.x+' '+C.y+')');
+    discRot.setAttribute('transform','rotate('+dA.toFixed(1)+' '+C.x+' '+C.y+')');
+    pinBody._a=((pinBody._a||0)+(push>0.5? fr*1.2*dt:0))%360;
+    pinBody.setAttribute('transform','rotate('+pinBody._a.toFixed(1)+')');
+
+    /* 클러치 */
+    cGrip += ((st.clutch?0:1)-cGrip)*(1-Math.exp(-9*dt));
+    var c=cGrip;
+    grip2(c);
+    discG.setAttribute('transform','translate('+(5*(1-c)).toFixed(1)+',0)');
+    discG.setAttribute('opacity', c<0.4? '0.6':'1');
+    pedal.setAttribute('transform','translate(330,236) rotate('+(14*(1-c)).toFixed(1)+')');
+
+    acc+=dt;
+    if(acc>0.08){
+      acc=0;
+      setText('#rFly', commas(fr)+'<em>rpm</em>');
+      setText('#rInput', commas(ir)+'<em>rpm</em>');
+      $('#rFly').className = fr>1?'y':'';
+      $('#rInput').className = ir>1?'m':'';
+    }
+  }
+
+  function grip2(c){
+    discRing.setAttribute('stroke', c>0.5? '#49e3b1':'#ff7f5f');
+    discRing.setAttribute('stroke-dasharray', c>0.5? '0':'6 8');
+    discRing.setAttribute('opacity', (0.35+0.65*c).toFixed(2));
+  }
+
+  sim({panel:'boost',tick:tick});
+  tick(0.016);
+})();
+/* ════════════════════════════════════════════════
+   3-A. 변속기 (기어비 = 회전수와 토크의 교환)
+   ════════════════════════════════════════════════ */
+(function(){
+  var svg=$('#gearSvg'); if(!svg) return;
+  var g=E('g',null,svg);
+
+  /* 축 */
+  E('line',{x1:16,y1:92,x2:322,y2:92,stroke:'#46628a','stroke-width':7,'stroke-linecap':'round'},g);
+  E('line',{x1:16,y1:196,x2:356,y2:196,stroke:'#46628a','stroke-width':7,'stroke-linecap':'round'},g);
+  T(16,78,'입력축 (엔진)','lbl',g,'start');
+  T(356,182,'출력축 (바퀴)','lbl',g,'end');
+
+  /* 기어(반지름 50 기준) */
+  function makeGear(fill,stroke,teeth,hub){
+    var gg=E('g',null,g);
+    var rRoot=44, rTip=53, d='';
+    for(var i=0;i<teeth;i++){
+      var pitch=Math.PI*2/teeth, a=i*pitch;
+      var pts=[[a-pitch*0.30,rRoot],[a-pitch*0.13,rTip],[a+pitch*0.13,rTip],[a+pitch*0.30,rRoot],[a+pitch*0.68,rRoot]];
+      for(var k=0;k<pts.length;k++){
+        var x=pts[k][1]*Math.cos(pts[k][0]), y=pts[k][1]*Math.sin(pts[k][0]);
+        d+=((i===0&&k===0)?'M':'L')+x.toFixed(2)+','+y.toFixed(2);
+      }
+    }
+    d+='Z';
+    E('path',{d:d,fill:fill,stroke:stroke,'stroke-width':2.2,'stroke-linejoin':'round','vector-effect':'non-scaling-stroke'},gg);
+    E('circle',{cx:0,cy:0,r:rRoot-2,fill:'none',stroke:stroke,'stroke-width':1.2,opacity:'.45','vector-effect':'non-scaling-stroke'},gg);
+    for(var h=0;h<4;h++){
+      var ha=h*Math.PI/2+Math.PI/4;
+      E('circle',{cx:(22*Math.cos(ha)).toFixed(2),cy:(22*Math.sin(ha)).toFixed(2),r:5.4,fill:'#081120',stroke:stroke,'stroke-width':1.2,opacity:'.9','vector-effect':'non-scaling-stroke'},gg);
+    }
+    E('circle',{cx:0,cy:0,r:hub||10,fill:'#081120',stroke:stroke,'stroke-width':2.2,'vector-effect':'non-scaling-stroke'},gg);
+    E('circle',{cx:0,cy:-36,r:3.2,fill:stroke},gg);   /* 회전 표시 점 */
+    return gg;
+  }
+
+  var gearIn=makeGear('#22374f','#ffdf5e',18,10);
+  var gearOut=makeGear('#1b3348','#7fd8ff',18,10);
+  var gearIdle=makeGear('#3a2a12','#ffb15c',12,7);
+
+  /* 맞물림 표시 */
+  var meshDot=E('circle',{cx:160,cy:117,r:4.5,fill:'#49e3b1'},g);
+  var meshLbl=T(232,0,'맞물림','lbl',g,'start');
+  meshLbl.setAttribute('fill','#49e3b1');
+  var meshLine=E('line',{x1:0,y1:0,x2:0,y2:0,stroke:'#49e3b1','stroke-width':1,'stroke-dasharray':'3 3'},g);
+
+  /* 회전 방향 화살표 */
+  var dirCW=E('path',{d:'M236,214 A40,40 0 0 1 300,214',fill:'none',stroke:'#49e3b1','stroke-width':2.6,'opacity':'0'},g);
+  var dirCCW=E('path',{d:'M300,214 A40,40 0 0 0 236,214',fill:'none',stroke:'#49e3b1','stroke-width':2.6,'opacity':'0'},g);
+
+  var neutralTxt=T(190,300,'','',g,'middle');
+  neutralTxt.setAttribute('fill','#ff7f5f');
+  var ratioTxt=T(190,300,'','',g,'middle');
+  ratioTxt.setAttribute('font-family','var(--mono)');
+  ratioTxt.setAttribute('font-size','12.5');
+  ratioTxt.setAttribute('fill','#ffdf5e');
+
+  /* ── 상태 ── */
+  var GEARS={
+    'N':{ratio:0,   rIn:50, rOut:50, idler:false, inMesh:false},
+    '1':{ratio:3.5, rIn:22.2,rOut:77.8,idler:false, inMesh:true},
+    '2':{ratio:2.1, rIn:32.3,rOut:67.7,idler:false, inMesh:true},
+    '3':{ratio:1.45,rIn:40.8,rOut:59.2,idler:false, inMesh:true},
+    '4':{ratio:1.0, rIn:50, rOut:50, idler:false, inMesh:true},
+    'R':{ratio:3.0, rIn:20, rOut:60, idler:true,  inMesh:true}
+  };
+  var cur='1';
+  var rIn=new Smooth(22.2,8), rOut=new Smooth(77.8,8), dyOut=new Smooth(0,8), iOp=new Smooth(0,9);
+  var angIn=0, angOut=0, angIdle=0, acc=0, idlerY=122;
+  var IN_RPM=2000;
+
+  function setGear(k){
+    cur=k;
+    var d=GEARS[k];
+    rIn.to(d.rIn); rOut.to(d.rOut); dyOut.to(d.inMesh?0:28); iOp.to(d.idler?1:0);
+    $$('#gearSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-gear')===k?'true':'false'); });
+    neutralTxt.textContent = d.inMesh? '' : 'N — 입력축은 돌지만 출력축은 멈춤';
+  }
+  $$('#gearSeg button').forEach(function(b){
+    b.addEventListener('click',function(){ setGear(b.getAttribute('data-gear')); });
+  });
+
+  function tick(dt){
+    var ri=rIn.tick(dt), ro=rOut.tick(dt), dy=dyOut.tick(dt), io=iOp.tick(dt);
+    var d=GEARS[cur];
+    var inMesh=d.inMesh && dy<1;
+
+    var inSpeed=IN_RPM*0.06;
+    angIn=(angIn+inSpeed*dt)%360;
+    var ratioNow=ri/ro;
+    var outSpeed=inSpeed*ratioNow;
+    var dir=(cur==='R')?1:-1;
+    if(inMesh) angOut=(angOut+dir*outSpeed*dt)%360;
+    angIdle=(angIdle-outSpeed*dt)%360;
+
+    gearIn.setAttribute('transform','translate(160,92) rotate('+angIn.toFixed(1)+') scale('+(ri/50).toFixed(3)+')');
+    gearOut.setAttribute('transform','translate(160,'+(196+dy).toFixed(1)+') rotate('+angOut.toFixed(1)+') scale('+(ro/50).toFixed(3)+')');
+    idlerY=92+ri+10;
+    gearIdle.setAttribute('transform','translate(160,'+idlerY.toFixed(1)+') rotate('+angIdle.toFixed(1)+') scale(0.2)');
+    gearIdle.setAttribute('opacity',io.toFixed(2));
+
+    var meshY=92+ri;
+    meshDot.setAttribute('cy',meshY.toFixed(1));
+    meshDot.setAttribute('opacity', inMesh? '1':'0');
+    meshLbl.setAttribute('x','232');
+    meshLbl.setAttribute('y',(meshY-22).toFixed(1));
+    meshLine.setAttribute('x1',(168+ri*0.2).toFixed(1));
+    meshLine.setAttribute('y1',meshY.toFixed(1));
+    meshLine.setAttribute('x2','228');
+    meshLine.setAttribute('y2',(meshY-26).toFixed(1));
+    meshLine.setAttribute('opacity', inMesh? '0.7':'0');
+    meshLbl.setAttribute('opacity', inMesh? '1':'0');
+
+    var showDir=inMesh && Math.abs(outSpeed)>1;
+    dirCW.setAttribute('opacity', (showDir&&dir<0)?'0.8':'0');
+    dirCCW.setAttribute('opacity',(showDir&&dir>0)?'0.8':'0');
+
+    var tRatio=GEARS[cur].ratio;
+    if(cur==='N'){ ratioTxt.textContent=''; }
+    else{ ratioTxt.textContent='기어비 '+tRatio.toFixed(2)+' : 1'; }
+
+    acc+=dt;
+    if(acc>0.09){
+      acc=0;
+      var outRpm = inMesh? IN_RPM/tRatio : 0;
+      setText('#rGin', commas(IN_RPM)+'<em>rpm</em>');
+      setText('#rGout', commas(outRpm)+'<em>rpm</em>');
+      $('#rGout').className = outRpm>1? 'y':'';
+      $('#barSpeed').style.width=Math.max(2,clamp(outRpm/IN_RPM*100,0,100))+'%';
+      $('#outSpeed').textContent=commas(outRpm);
+      $('#barTorque').style.width=Math.max(2,inMesh? clamp(tRatio/3.5*100,4,100):0)+'%';
+      $('#outTorque').textContent=inMesh? '×'+tRatio.toFixed(1):'×0';
+    }
+  }
+
+  sim({panel:'trans',tick:tick});
+  setGear('1');
+  tick(0.016);
+})();
+
+
+/* ════════════════════════════════════════════════
+   3-B. 디퍼런셜 (좌우 바퀴 속도 차)
+   ════════════════════════════════════════════════ */
+(function(){
+  var svg=$('#diffSvg'); if(!svg) return;
+  var g=E('g',null,svg);
+
+  var CX=190, CY=330;
+  var RS=40, RP=30, D=49.5;
+
+  /* ── 위: 주행 궤적 ── */
+  var pathG=E('g',null,g);
+  var carG=E('g',null,g);
+
+  /* ── 링기어 ── */
+  E('circle',{cx:CX,cy:CY,r:97,fill:'none',stroke:'#46628a','stroke-width':11},g);
+  E('circle',{cx:CX,cy:CY,r:97,fill:'none',stroke:'#7f97b8','stroke-width':11,'stroke-dasharray':'4 5'},g);
+  E('circle',{cx:CX,cy:CY,r:86,fill:'#0d1a2b',stroke:'#33507a','stroke-width':1.6},g);
+
+  /* 액슬 */
+  E('rect',{x:60,y:CY-5,width:110,height:10,fill:'#3b5878'},g);
+  E('rect',{x:CX+30,y:CY-5,width:110,height:10,fill:'#3b5878'},g);
+
+  /* 바퀴 */
+  function makeWheel(x,color){
+    var wg=E('g',null,g);
+    E('circle',{cx:x,cy:CY,r:34,fill:'#0b1524',stroke:color,'stroke-width':3},wg);
+    for(var i=0;i<6;i++){
+      E('line',{x1:x,y1:CY-9,x2:x,y2:CY-31,stroke:color,'stroke-width':3,'stroke-linecap':'round',opacity:'.55'},wg)
+        .setAttribute('transform','rotate('+(i*60)+' '+x+' '+CY+')');
+    }
+    var rot=E('g',null,wg);
+    E('line',{x1:x,y1:CY-10,x2:x,y2:CY-31,stroke:'#fff','stroke-width':3.4,'stroke-linecap':'round'},rot);
+    E('circle',{cx:x,cy:CY,r:6,fill:'#16263c',stroke:color,'stroke-width':2},wg);
+    return rot;
+  }
+  var rotL=makeWheel(54,'#5cc9ff');
+  var rotR=makeWheel(326,'#49e3b1');
+  T(54,CY-44,'좌','lbl-b',g,'middle').setAttribute('fill','#5cc9ff');
+  T(326,CY-44,'우','lbl-b',g,'middle').setAttribute('fill','#49e3b1');
+
+  /* 사이드 기어 */
+  function makeSideGear(x,color){
+    var sg=E('g',null,g);
+    E('circle',{cx:x,cy:CY,r:RS,fill:'#16263c',stroke:color,'stroke-width':2.4},sg);
+    for(var i=0;i<16;i++){
+      E('line',{x1:x,y1:CY-RS,x2:x,y2:CY-RS-4,stroke:color,'stroke-width':2.6},sg)
+        .setAttribute('transform','rotate('+(i*360/16)+' '+x+' '+CY+')');
+    }
+    for(var s=0;s<4;s++){
+      E('line',{x1:x,y1:CY-9,x2:x,y2:CY-RS+5,stroke:color,'stroke-width':2.6,opacity:'.6'},sg)
+        .setAttribute('transform','rotate('+(s*90+45)+' '+x+' '+CY+')');
+    }
+    E('circle',{cx:x,cy:CY,r:9,fill:'#0b1524',stroke:color,'stroke-width':2},sg);
+    return sg;
+  }
+  var sideL=makeSideGear(CX-D,'#5cc9ff');
+  var sideR=makeSideGear(CX+D,'#49e3b1');
+
+  /* 크로스핀 + 피니언 */
+  var carrier=E('g',null,g);
+  E('rect',{x:CX-4.5,y:CY-D-RP,width:9,height:2*(D+RP),fill:'#8fa6c4',rx:4},carrier);
+  function makeSpider(y){
+    var sg=E('g',null,g);
+    var inner=E('g',null,sg);
+    E('circle',{cx:CX,cy:y,r:RP,fill:'#3a2a12',stroke:'#ffdf5e','stroke-width':2.2},inner);
+    for(var i=0;i<12;i++){
+      E('line',{x1:CX,y1:y-RP,x2:CX,y2:y-RP-4,stroke:'#ffdf5e','stroke-width':2.4},inner)
+        .setAttribute('transform','rotate('+(i*30)+' '+CX+' '+y+')');
+    }
+    E('line',{x1:CX-6,y1:y,x2:CX+6,y2:y,stroke:'#ffdf5e','stroke-width':1.6,opacity:'.8'},inner);
+    E('circle',{cx:CX,cy:y,r:8,fill:'#0b1524',stroke:'#ffdf5e','stroke-width':1.8},inner);
+    return {g:sg,inner:inner,y:y};
+  }
+  var spT=makeSpider(CY-D), spB=makeSpider(CY+D);
+
+  /* 자전 표시 */
+  var spinArrow=E('path',{d:'M'+(CX+42)+','+(CY-D-30)+' A36,36 0 0 1 '+(CX+42)+','+(CY-D+30),
+    fill:'none',stroke:'#ffdf5e','stroke-width':2.4,'opacity':'0'},g);
+
+  /* 이름표 */
+  T(CX,196,'링기어(케이스) — 통째로 회전','lbl',g,'middle');
+  T(CX,216,'피니언(스파이더) 기어 ×2','lbl',g,'middle').setAttribute('fill','#ffdf5e');
+  T(CX,450,'사이드 기어 ×2 — 좌·우 바퀴와 연결','lbl',g,'middle').setAttribute('fill','#9ab0cc');
+
+  /* ── 상태 ── */
+  var SC={
+    straight:{L:100,R:100,kind:'straight'},
+    left:{L:60,R:140,kind:'left'},
+    right:{L:140,R:60,kind:'right'},
+    slip:{L:0,R:200,kind:'slip'}
+  };
+  var cur='straight';
+  var sL=new Smooth(100,4.5), sR=new Smooth(100,4.5);
+  var ringRpm=100;
+  var aRing=0, aL=0, aR=0, spT_a=0, spB_a=0, acc=0;
+
+  function drawPath(kind){
+    pathG.innerHTML=''; carG.innerHTML='';
+    var carX=190, carY=96, carRot=0;
+    if(kind==='straight'){
+      E('path',{d:'M46,84 L330,84',stroke:'#5cc9ff','stroke-width':2,'stroke-dasharray':'8 7'},pathG);
+      E('path',{d:'M46,108 L330,108',stroke:'#49e3b1','stroke-width':2,'stroke-dasharray':'8 7'},pathG);
+      T(190,40,'직진 — 두 바퀴가 같은 거리를 같은 속도로','lbl',pathG,'middle');
+    }else if(kind==='slip'){
+      E('path',{d:'M46,84 L132,84',stroke:'#5cc9ff','stroke-width':2,'stroke-dasharray':'8 7'},pathG);
+      E('path',{d:'M46,108 L132,108',stroke:'#49e3b1','stroke-width':2,'stroke-dasharray':'8 7',opacity:'.5'},pathG);
+      E('rect',{x:250,y:96,width:96,height:10,rx:3,fill:'#1c3a52',stroke:'#5cc9ff','stroke-width':1,'stroke-dasharray':'4 3'},pathG);
+      T(298,122,'빙판·진흙 (저항 0)','lbl',pathG,'middle').setAttribute('fill','#5cc9ff');
+      T(190,40,'한쪽만 헛돎 — 차는 제자리','lbl',pathG,'middle').setAttribute('fill','#ff7f5f');
+      carX=150; carY=96;
+    }else{
+      var flip=(kind==='right');
+      var ccx=flip? 330 : 50, ccy=150;
+      E('path',{d:'M'+ccx+','+(ccy-62)+' A62,62 0 0 '+(flip?0:1)+' '+(ccx+(flip?-62:62))+','+ccy,
+        fill:'none',stroke:'#5cc9ff','stroke-width':2,'stroke-dasharray':'8 7'},pathG);
+      E('path',{d:'M'+ccx+','+(ccy-116)+' A116,116 0 0 '+(flip?0:1)+' '+(ccx+(flip?-116:116))+','+ccy,
+        fill:'none',stroke:'#49e3b1','stroke-width':2,'stroke-dasharray':'8 7'},pathG);
+      T(190,26,(kind==='left'?'좌회전':'우회전')+' — 안쪽은 작은 원(느림), 바깥쪽은 큰 원(빠름)','lbl',pathG,'middle');
+      carX=flip? 246 : 134; carY=74; carRot=flip? 42 : -42;
+    }
+    var body=E('g',null,carG);
+    E('rect',{x:-24,y:-11,width:48,height:22,rx:6,fill:'#1b2c43',stroke:'#c9d6e6','stroke-width':1.5},body);
+    E('rect',{x:-9,y:-7,width:18,height:14,rx:2,fill:'#0b1524',stroke:'#5a7396','stroke-width':1},body);
+    E('circle',{cx:-15,cy:-11,r:4,fill:'#0b1524',stroke:'#8fa6c4','stroke-width':1.3},body);
+    E('circle',{cx:15,cy:-11,r:4,fill:'#0b1524',stroke:'#8fa6c4','stroke-width':1.3},body);
+    E('circle',{cx:-15,cy:11,r:4,fill:'#0b1524',stroke:'#8fa6c4','stroke-width':1.3},body);
+    E('circle',{cx:15,cy:11,r:4,fill:'#0b1524',stroke:'#8fa6c4','stroke-width':1.3},body);
+    carG.setAttribute('transform','translate('+carX+','+carY+') rotate('+carRot+')');
+  }
+
+  function setSituation(k){
+    cur=k;
+    var d=SC[k];
+    sL.to(d.L); sR.to(d.R);
+    $$('#diffSeg button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-diff')===k?'true':'false'); });
+    drawPath(d.kind);
+  }
+  $$('#diffSeg button').forEach(function(b){
+    b.addEventListener('click',function(){ setSituation(b.getAttribute('data-diff')); });
+  });
+
+  function tick(dt){
+    var L=sL.tick(dt), R=sR.tick(dt);
+    var vis=1.15;
+
+    aRing=(aRing+ringRpm*vis*dt)%360;
+    aL=(aL+L*vis*dt)%360;
+    aR=(aR+R*vis*dt)%360;
+
+    var selfSpin=(L-R)/2;
+    spT_a=(spT_a+selfSpin*vis*dt)%360;
+    spB_a=(spB_a-selfSpin*vis*dt)%360;
+
+    spT.g.setAttribute('transform','rotate('+aRing.toFixed(1)+' '+CX+' '+CY+')');
+    spB.g.setAttribute('transform','rotate('+aRing.toFixed(1)+' '+CX+' '+CY+')');
+    spT.inner.setAttribute('transform','rotate('+spT_a.toFixed(1)+' '+CX+' '+spT.y+')');
+    spB.inner.setAttribute('transform','rotate('+spB_a.toFixed(1)+' '+CX+' '+spB.y+')');
+    carrier.setAttribute('transform','rotate('+aRing.toFixed(1)+' '+CX+' '+CY+')');
+
+    sideL.setAttribute('transform','rotate('+aL.toFixed(1)+' '+(CX-D)+' '+CY+')');
+    sideR.setAttribute('transform','rotate('+aR.toFixed(1)+' '+(CX+D)+' '+CY+')');
+    rotL.setAttribute('transform','rotate('+aL.toFixed(1)+' 54 '+CY+')');
+    rotR.setAttribute('transform','rotate('+aR.toFixed(1)+' 326 '+CY+')');
+
+    var spinning=Math.abs(selfSpin)>2;
+    spinArrow.setAttribute('opacity', spinning? '0.85':'0');
+
+    acc+=dt;
+    if(acc>0.08){
+      acc=0;
+      setText('#eqL', Math.round(L));
+      setText('#eqR', Math.round(R));
+      setText('#eqRing', Math.round(L+R));
+      setText('#rDL', Math.round(L)+'<em>rpm</em>');
+      setText('#rDR', Math.round(R)+'<em>rpm</em>');
+      setText('#rDRing', ringRpm+'<em>rpm</em>');
+      setText('#rSpider', spinning? '자전 '+Math.round(Math.abs(selfSpin)):'자전 0');
+      $('#rSpider').className= spinning? 'y':'';
+      var e=$('#eqLine');
+      if(e) e.classList.toggle('alarm', cur==='slip');
+    }
+  }
+
+  sim({panel:'trans',tick:tick});
+  setSituation('straight');
+  tick(0.016);
+})();
+/* ════════════════════════════════════════════════
+   4-A. V = I × R 회로 (접촉저항 · 단선 · 단락)
+   ════════════════════════════════════════════════ */
+(function(){
+  var svg=$('#circuitSvg'); if(!svg) return;
+  var g=E('g',null,svg);
+  var mHot=arrowDefs(svg,'#ff7f5f','arC1');
+  var mCool=arrowDefs(svg,'#5cc9ff','arC2');
+
+  var LX=70,RX=310,TY=66,BY=244;
+
+  /* 전선 */
+  var wire=E('path',{d:'M70,140 L70,66 L310,66 L310,244 L70,244 L70,158',
+    fill:'none',stroke:'#46628a','stroke-width':5,'stroke-linejoin':'round','stroke-linecap':'round'},g);
+
+  /* 배터리 */
+  E('rect',{x:56,y:140,width:28,height:6,rx:2,fill:'#ff7f5f'},g);          /* + */
+  E('rect',{x:62,y:155,width:16,height:5,rx:2,fill:'#5cc9ff'},g);          /* − */
+  T(94,140,'＋','',g,'start').setAttribute('fill','#ff7f5f');
+  T(94,162,'－','',g,'start').setAttribute('fill','#5cc9ff');
+  T(88,196,'전지','lbl',g,'start');
+
+  /* 퓨즈 */
+  var fuseG=E('g',null,g);
+  E('rect',{x:118,y:56,width:32,height:20,rx:4,fill:'#0d1a2b',stroke:'#8fa6c4','stroke-width':1.6},fuseG);
+  var fuseWire=E('line',{x1:122,y1:66,x2:146,y2:66,stroke:'#ffdf5e','stroke-width':2.4},fuseG);
+  T(134,44,'퓨즈','lbl',g,'middle');
+
+  /* 스위치 */
+  var swG=E('g',null,g);
+  E('circle',{cx:186,cy:66,r:4,fill:'#c9d6e6'},swG);
+  E('circle',{cx:214,cy:66,r:4,fill:'#c9d6e6'},swG);
+  var lever=E('line',{x1:186,y1:66,x2:214,y2:66,stroke:'#c9d6e6','stroke-width':3.4,'stroke-linecap':'round'},swG);
+  T(200,44,'스위치','lbl',g,'middle');
+
+  /* 접촉부(접촉저항) */
+  var contactG=E('g',null,g);
+  E('circle',{cx:262,cy:66,r:5,fill:'#ffb15c'},contactG);
+  E('circle',{cx:276,cy:66,r:5,fill:'#ffb15c'},contactG);
+  var contactGlow=E('circle',{cx:269,cy:66,r:22,fill:'#ff7f5f',opacity:'0'},contactG);
+  var heat=E('g',{opacity:'0'},contactG);
+  E('path',{d:'M258,44 q5,-8 0,-14 q-5,-6 0,-12',fill:'none',stroke:'#ff7f5f','stroke-width':2,'stroke-linecap':'round'},heat);
+  E('path',{d:'M268,44 q5,-8 0,-14 q-5,-6 0,-12',fill:'none',stroke:'#ff7f5f','stroke-width':2,'stroke-linecap':'round'},heat);
+  E('path',{d:'M278,44 q5,-8 0,-14 q-5,-6 0,-12',fill:'none',stroke:'#ff7f5f','stroke-width':2,'stroke-linecap':'round'},heat);
+  T(269,26,'접촉저항','lbl',contactG,'middle').setAttribute('fill','#ffb15c');
+
+  /* 전구 */
+  var bulbG=E('g',null,g);
+  var glow=E('circle',{cx:RX,cy:155,r:46,fill:'#ffdf5e',opacity:'0'},bulbG);
+  E('circle',{cx:RX,cy:155,r:24,fill:'#0d1a2b',stroke:'#8fa6c4','stroke-width':2},bulbG);
+  E('path',{d:'M'+RX+',141 L'+(RX-7)+',152 L'+(RX+7)+',158 L'+RX+',169',fill:'none',stroke:'#ffdf5e','stroke-width':2.2},bulbG);
+  var bulbFill=E('circle',{cx:RX,cy:155,r:22,fill:'#ffdf5e',opacity:'0'},bulbG);
+  T(RX,196,'전구(3Ω)','lbl',g,'middle');
+
+  /* 단락 선 */
+  var shortWire=E('path',{d:'M310,110 L348,110 L348,200 L310,200',fill:'none',stroke:'#ff5d5d','stroke-width':4,
+    'stroke-linejoin':'round',opacity:'0','stroke-dasharray':'6 5'},g);
+  var shortLbl=T(354,158,'단락','lbl',g,'start');
+  shortLbl.setAttribute('fill','#ff5d5d');
+  shortLbl.setAttribute('opacity','0');
+
+  /* 흐름 경로 */
+  var loopNormal=E('path',{d:'M70,158 L70,244 L310,244 L310,66 L70,66 L70,140',fill:'none',stroke:'none'},g);
+  var loopShort=E('path',{d:'M70,158 L70,244 L310,244 L310,200 L348,200 L348,110 L310,110 L310,66 L70,66 L70,140',fill:'none',stroke:'none'},g);
+  var fN=new Flow(loopNormal,14,'#5cc9ff',2.6,g);
+  var fS=new Flow(loopShort,16,'#ff9d80',2.8,g);
+
+  /* 방향 안내 */
+  T(190,264,'전자(－→＋)','lbl',g,'middle').setAttribute('fill','#5cc9ff');
+  E('path',{d:'M150,250 L182,250',stroke:'#5cc9ff','stroke-width':1.8,'marker-end':mCool},g);
+  T(190,286,'전류(＋→－)는 반대 방향','lbl',g,'middle').setAttribute('fill','#7489a8');
+
+  /* ── 상태 ── */
+  var st={mode:'normal',V:12,Rc:0,fuse:false,fuseT:0};
+  var cur=new Smooth(0,6), bright=new Smooth(0,6), acc=0;
+
+  function applyModeBtn(){
+    $$('#stateSeg button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-state')===st.mode?'true':'false');
+    });
+  }
+  $$('#stateSeg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      st.mode=b.getAttribute('data-state');
+      st.fuse=false; st.fuseT=0;
+      fuseWire.setAttribute('opacity','1');
+      fuseWire.setAttribute('stroke','#ffdf5e');
+      if(st.mode==='contact'){ st.Rc=2.5; $('#resRange').value='2.5'; setText('#resVal','2.5 Ω'); }
+      if(st.mode==='normal'){ st.Rc=0; $('#resRange').value='0'; setText('#resVal','0.0 Ω'); }
+      applyModeBtn();
+    });
+  });
+
+  var vr=$('#voltRange');
+  vr.addEventListener('input',function(){
+    st.V=parseFloat(vr.value);
+    setText('#voltVal', st.V.toFixed(1)+' V');
+  });
+  var rr=$('#resRange');
+  rr.addEventListener('input',function(){
+    st.Rc=parseFloat(rr.value);
+    setText('#resVal', st.Rc.toFixed(1)+' Ω');
+    if(st.mode==='normal'||st.mode==='contact'){ st.mode=st.Rc>0.05?'contact':'normal'; applyModeBtn(); }
+  });
+
+  function tick(dt){
+    var RL=3, I=0, drop=0, br=0;
+    if(st.mode==='open'){
+      I=0;
+    }else if(st.mode==='short'){
+      if(!st.fuse){
+        st.fuseT+=dt;
+        I=st.V/0.06;
+        if(st.fuseT>0.9){ st.fuse=true; fuseWire.setAttribute('stroke','#ff5d5d'); }
+      }else{
+        I=0;
+      }
+    }else{
+      I=st.V/(RL+st.Rc);
+      drop=I*st.Rc;
+      br=clamp(I/4,0,1.15);
+    }
+    cur.to(I); var iNow=cur.tick(dt);
+    bright.to(br); var bNow=bright.tick(dt);
+
+    /* 흐름 */
+    var fast=clamp(iNow/4,0,4);
+    var shorting=(st.mode==='short'&&!st.fuse);
+    fN.tick(dt, shorting?0:(st.mode==='open'?0:70+iNow*55), st.mode==='open'?0.12:(shorting?0:1), '#5cc9ff');
+    fS.tick(dt, shorting?1200:0, shorting?0.95:0);
+    shortWire.setAttribute('opacity', st.mode==='short'?'0.9':'0');
+    shortLbl.setAttribute('opacity', st.mode==='short'?'1':'0');
+
+    /* 전구 */
+    var glowOp=clamp(bNow,0,1);
+    glow.setAttribute('opacity',(glowOp*0.18).toFixed(2));
+    glow.setAttribute('r',(26+18*glowOp).toFixed(1));
+    bulbFill.setAttribute('opacity',(glowOp*0.55).toFixed(2));
+    bulbG.setAttribute('opacity', st.mode==='short'? '0.5':'1');
+
+    /* 접촉부 열 */
+    var heatOp=clamp(st.Rc/2.5,0,1)*(st.mode==='open'?0:1);
+    heat.setAttribute('opacity',(heatOp*0.9).toFixed(2));
+    contactGlow.setAttribute('opacity',(heatOp*0.16).toFixed(2));
+    contactGlow.setAttribute('r',(16+10*heatOp).toFixed(1));
+
+    /* 스위치 */
+    lever.setAttribute('transform', st.mode==='open'? 'rotate(-30 186 66)':'rotate(0 186 66)');
+    lever.setAttribute('stroke', st.mode==='open'? '#ff7f5f':'#c9d6e6');
+
+    acc+=dt;
+    if(acc>0.08){
+      acc=0;
+      setText('#rCur', (iNow>=100? commas(iNow): iNow.toFixed(1))+'<em>A</em>');
+      setText('#rRtot', (st.mode==='open'? '∞':(st.mode==='short'?'0.06':(RL+st.Rc).toFixed(1)))+'<em>Ω</em>');
+      setText('#rDrop', drop.toFixed(1)+'<em>V</em>');
+      var pct = st.mode==='short'? 0 : Math.round(clamp(iNow/4,0,1)*100);
+      setText('#rBright', pct+'<em>%</em>');
+      if(st.mode==='short'&&st.fuse){ setText('#rBright','퓨즈 끊김'); }
+    }
+  }
+
+  sim({panel:'elec',tick:tick});
+  applyModeBtn();
+  tick(0.016);
+})();
+
+
+/* ════════════════════════════════════════════════
+   4-B. 다이오드 (순방향 / 역방향)
+   ════════════════════════════════════════════════ */
+(function(){
+  var svg=$('#diodeSvg'); if(!svg) return;
+  var g=E('g',null,svg);
+  var LX=64,RX=316,TY=54,BY=152;
+
+  E('path',{d:'M64,112 L64,54 L316,54 L316,152 L64,152 L64,128',fill:'none',stroke:'#46628a','stroke-width':4.5,'stroke-linejoin':'round'},g);
+  /* 배터리 */
+  E('rect',{x:50,y:112,width:28,height:6,rx:2,fill:'#ff7f5f'},g);
+  E('rect',{x:56,y:127,width:16,height:5,rx:2,fill:'#5cc9ff'},g);
+  T(88,112,'＋','',g,'start').setAttribute('fill','#ff7f5f');
+  T(88,134,'－','',g,'start').setAttribute('fill','#5cc9ff');
+
+  /* 다이오드 */
+  var dioG=E('g',null,g);
+  var tri=E('path',{d:'M172,36 L172,72 L204,54 Z',fill:'#1b2c43',stroke:'#c9d6e6','stroke-width':2},dioG);
+  var bar=E('line',{x1:204,y1:34,x2:204,y2:74,stroke:'#c9d6e6','stroke-width':3.4},dioG);
+  T(160,30,'애노드(+)','lbl',g,'middle').setAttribute('fill','#ff9d80');
+  T(220,30,'캐소드(−)','lbl',g,'middle').setAttribute('fill','#7fd8ff');
+  var dioName=T(188,180,'다이오드','lbl-b',g,'middle');
+
+  /* 역방향 차단 표시 */
+  var blockG=E('g',{opacity:'0'},g);
+  E('line',{x1:188,y1:30,x2:188,y2:78,stroke:'#ff5d5d','stroke-width':3,'stroke-dasharray':'5 5'},blockG);
+  T(188,164,'역방향 — 차단','lbl',g,'middle').setAttribute('fill','#ff7f5f');
+
+  /* 전구 */
+  E('circle',{cx:RX,cy:103,r:20,fill:'#0d1a2b',stroke:'#8fa6c4','stroke-width':2},g);
+  var dGlow=E('circle',{cx:RX,cy:103,r:36,fill:'#ffdf5e',opacity:'0'},g);
+  var dFill=E('circle',{cx:RX,cy:103,r:18,fill:'#ffdf5e',opacity:'0'},g);
+
+  var pathF=E('path',{d:'M64,128 L64,152 L316,152 L316,54 L64,54 L64,112',fill:'none',stroke:'none'},g);
+  var fD=new Flow(pathF,10,'#5cc9ff',2.4,g);
+
+  var st={fwd:true};
+  var on=new Smooth(1,7), acc=0;
+
+  $$('#diodeSeg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      st.fwd=b.getAttribute('data-dir')==='fwd';
+      $$('#diodeSeg button').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+      tri.setAttribute('transform', st.fwd? 'translate(0,0)':'translate(376,0) scale(-1,1)');
+      bar.setAttribute('transform', st.fwd? '':'translate(376,0) scale(-1,1)');
+      blockG.setAttribute('opacity', st.fwd? '0':'1');
+      dioName.textContent = st.fwd? '순방향 (통과)':'역방향 (차단)';
+      dioName.setAttribute('fill', st.fwd? '#49e3b1':'#ff7f5f');
+    });
+  });
+
+  function tick(dt){
+    on.to(st.fwd?1:0);
+    var v=on.tick(dt);
+    fD.tick(dt, 120*v, v*0.95, st.fwd?'#5cc9ff':'#7489a8');
+    dGlow.setAttribute('opacity',(v*0.22).toFixed(2));
+    dGlow.setAttribute('r',(22+10*v).toFixed(1));
+    dFill.setAttribute('opacity',(v*0.6).toFixed(2));
+    acc+=dt;
+    if(acc>0.08){
+      acc=0;
+      setText('#rDiode', st.fwd? '통과':'차단');
+      $('#rDiode').className = st.fwd? 'y':'c';
+      setText('#rDv', st.fwd? '0.7<em>V</em>':'－');
+      setText('#rDi', st.fwd? (11.3/28).toFixed(2)+'<em>A</em>':'0<em>A</em>');
+      setText('#rDlamp', st.fwd? '켜짐':'꺼짐');
+      $('#rDlamp').className = st.fwd? 'y':'';
+    }
+  }
+  sim({panel:'elec',tick:tick});
+  tick(0.016);
+})();
+
+
+/* ════════════════════════════════════════════════
+   4-C. 트랜지스터 NPN · PNP
+   ════════════════════════════════════════════════ */
+(function(){
+  var svg=$('#trSvg'); if(!svg) return;
+  var g=E('g',null,svg);
+  var mCool=arrowDefs(svg,'#5cc9ff','arT1');
+  var mMint=arrowDefs(svg,'#49e3b1','arT2');
+
+  /* 레일 */
+  E('line',{x1:40,y1:44,x2:250,y2:44,stroke:'#46628a','stroke-width':4.5,'stroke-linecap':'round'},g);
+  E('line',{x1:40,y1:272,x2:250,y2:272,stroke:'#46628a','stroke-width':4.5,'stroke-linecap':'round'},g);
+  T(34,38,'＋V','lbl',g,'start').setAttribute('fill','#ff7f5f');
+  T(34,290,'GND','lbl',g,'start').setAttribute('fill','#5cc9ff');
+
+  /* 전구(콜렉터 쪽) */
+  E('circle',{cx:126,cy:44,r:17,fill:'#0d1a2b',stroke:'#8fa6c4','stroke-width':2},g);
+  var tGlow=E('circle',{cx:126,cy:44,r:34,fill:'#ffdf5e',opacity:'0'},g);
+  var tFill=E('circle',{cx:126,cy:44,r:15,fill:'#ffdf5e',opacity:'0'},g);
+  T(126,14,'램프','lbl',g,'middle');
+
+  /* 트랜지스터 기호 */
+  var sym=E('g',null,g);
+  E('line',{x1:200,y1:112,x2:200,y2:188,stroke:'#c9d6e6','stroke-width':5,'stroke-linecap':'round'},sym);
+  E('line',{x1:200,y1:130,x2:250,y2:96,stroke:'#c9d6e6','stroke-width':3.6},sym);
+  E('line',{x1:200,y1:170,x2:250,y2:204,stroke:'#c9d6e6','stroke-width':3.6},sym);
+  E('line',{x1:200,y1:150,x2:156,y2:150,stroke:'#c9d6e6','stroke-width':3.6},sym);
+  var arrowOut=E('path',{d:'M0,0 L17,6.5 L3,13 Z',fill:'#ffdf5e',opacity:'1'},sym);
+  arrowOut.setAttribute('transform','translate(218,181) rotate(34.2)');
+  var arrowIn=E('path',{d:'M0,0 L17,6.5 L3,13 Z',fill:'#ffdf5e',opacity:'0'},sym);
+  arrowIn.setAttribute('transform','translate(232,193) rotate(214.2)');
+  /* 콜렉터·이미터 리드 */
+  E('line',{x1:250,y1:96,x2:250,y2:44,stroke:'#46628a','stroke-width':4.5},g);
+  E('line',{x1:250,y1:204,x2:250,y2:272,stroke:'#46628a','stroke-width':4.5},g);
+  /* 베이스 회로 */
+  E('line',{x1:156,y1:150,x2:120,y2:150,stroke:'#46628a','stroke-width':4},g);
+  E('path',{d:'M120,150 L112,142 L104,158 L96,142 L88,158 L80,142 L72,150',fill:'none',stroke:'#8fa6c4','stroke-width':3},g);
+  E('line',{x1:72,y1:150,x2:56,y2:150,stroke:'#46628a','stroke-width':4},g);
+  E('line',{x1:56,y1:150,x2:56,y2:272,stroke:'#46628a','stroke-width':4},g);
+  /* 베이스 전원 */
+  E('rect',{x:44,y:158,width:24,height:5,rx:2,fill:'#ff7f5f'},g);
+  E('rect',{x:50,y:170,width:12,height:4,rx:2,fill:'#5cc9ff'},g);
+  T(74,184,'베이스 전원','lbl',g,'start');
+
+  var cLabel=T(258,86,'C','lbl-b',g,'start');
+  var eLabel=T(258,214,'E','lbl-b',g,'start');
+  var bLabel=T(166,140,'B','lbl-b',g,'start');
+
+  /* Vbe 세로 게이지 */
+  E('rect',{x:302,y:70,width:18,height:180,rx:9,fill:'#0d1a2b',stroke:'#2b405e'},g);
+  var vbeFill=E('rect',{x:302,y:250,width:18,height:0,rx:9,fill:'#49e3b1'},g);
+  E('line',{x1:294,y1:133,x2:328,y2:133,stroke:'#ffdf5e','stroke-width':2,'stroke-dasharray':'4 3'},g);
+  T(332,137,'0.65V','lbl',g,'start').setAttribute('fill','#ffdf5e');
+  T(311,266,'V(BE)','lbl',g,'middle');
+
+  /* 흐름 경로 */
+  var pC=E('path',{d:'M40,44 L250,44 L250,96 L200,130 L200,170 L250,204 L250,272 L40,272',fill:'none',stroke:'none'},g);
+  var pB=E('path',{d:'M56,272 L56,150 L156,150',fill:'none',stroke:'none'},g);
+  var fC=new Flow(pC,14,'#5cc9ff',2.6,g);
+  var fB=new Flow(pB,5,'#49e3b1',2.4,g);
+
+  var st={type:'npn',vbe:0};
+  var on=new Smooth(0,9), acc=0;
+  var TH=0.65;
+
+  $$('#trSeg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      st.type=b.getAttribute('data-tr');
+      $$('#trSeg button').forEach(function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+      if(st.type==='pnp'){
+        sym.setAttribute('transform','translate(0,300) scale(1,-1)');
+        arrowOut.setAttribute('opacity','0'); arrowIn.setAttribute('opacity','1');
+        cLabel.textContent='E'; eLabel.textContent='C';
+        $('#vbeLabel').textContent='베이스 전압 (이미터보다 낮게)';
+        T(0,0,'','',g);
+      }else{
+        sym.setAttribute('transform','');
+        arrowOut.setAttribute('opacity','1'); arrowIn.setAttribute('opacity','0');
+        cLabel.textContent='C'; eLabel.textContent='E';
+        $('#vbeLabel').textContent='베이스 전압 (B–E)';
+      }
+    });
+  });
+
+  var vr=$('#vbeRange');
+  vr.addEventListener('input',function(){
+    st.vbe=parseFloat(vr.value);
+    setText('#vbeVal', (st.type==='pnp'?'−':'')+st.vbe.toFixed(2)+' V');
+  });
+
+  function tick(dt){
+    var mag=st.vbe;
+    var t=clamp((mag-0.55)/0.12,0,1);
+    var ib=t*t*6;                  /* mA */
+    var ic=t*t*380;                /* mA */
+    if(mag<0.5){ ib=0; ic=0; }
+    on.to(ic>30?1:0);
+    var o=on.tick(dt);
+    var lampeff=clamp(ic/300,0,1);
+
+    fC.tick(dt, ic>1? 90+ic*0.7:0, ic>1?0.95:0.1);
+    fB.tick(dt, ib>0.1? 60+ib*8:0, ib>0.1?0.95:0.1);
+    tGlow.setAttribute('opacity',(lampeff*0.24).toFixed(2));
+    tGlow.setAttribute('r',(22+10*lampeff).toFixed(1));
+    tFill.setAttribute('opacity',(lampeff*0.6).toFixed(2));
+
+    var h=clamp(mag/1.0,0,1)*180;
+    vbeFill.setAttribute('height',h.toFixed(1));
+    vbeFill.setAttribute('y',(250-h).toFixed(1));
+    vbeFill.setAttribute('fill', mag>=TH? '#49e3b1':'#ffb15c');
+
+    acc+=dt;
+    if(acc>0.07){
+      acc=0;
+      var sign=(st.type==='pnp'?'−':'+');
+      setText('#rVbe', sign+mag.toFixed(2)+'<em>V</em>');
+      setText('#rIb', ib.toFixed(1)+'<em>mA</em>');
+      setText('#rIc', (ic<10? ic.toFixed(0): commas(ic))+'<em>mA</em>');
+      setText('#rLamp', ic>30? '켜짐':'꺼짐');
+      $('#rLamp').className = ic>30? 'y':'';
+      $('#rIc').className = ic>30? 'y':'';
+    }
+  }
+  sim({panel:'elec',tick:tick});
+  tick(0.016);
+})();
+
+
+/* ════════════════════════════════════════════════
+   4-D. 발전기 (교류 → 정류 → 직류)
+   ════════════════════════════════════════════════ */
+(function(){
+  var svg=$('#altSvg'); if(!svg) return;
+  var g=E('g',null,svg);
+  var mY=arrowDefs(svg,'#ffdf5e','arA1');
+  var mS=arrowDefs(svg,'#5cc9ff','arA2');
+
+  var CX=84, CY=92;
+
+  /* 스테이터 */
+  E('circle',{cx:CX,cy:CY,r:58,fill:'none',stroke:'#3b5878','stroke-width':15},g);
+  for(var i=0;i<6;i++){
+    E('rect',{x:CX-8,y:CY-58,width:16,height:15,rx:3,fill:'#22374f',stroke:'#8fa6c4','stroke-width':1.3},g)
+      .setAttribute('transform','rotate('+(i*60)+' '+CX+' '+CY+')');
+  }
+  T(CX,170,'스테이터 코일','lbl',g,'middle');
+
+  /* 로터 */
+  var rotor=E('g',null,g);
+  E('circle',{cx:CX,cy:CY,r:34,fill:'#0d1a2b',stroke:'#46628a','stroke-width':2},rotor);
+  E('path',{d:'M'+CX+','+(CY-30)+' A30,30 0 0 1 '+CX+','+(CY+30)+' Z',fill:'#c9583f',stroke:'#ff7f5f'},rotor);
+  E('path',{d:'M'+CX+','+(CY-30)+' A30,30 0 0 0 '+CX+','+(CY+30)+' Z',fill:'#2f6f9e',stroke:'#5cc9ff'},rotor);
+  T(CX-14,CY+4,'N','',rotor,'middle').setAttribute('fill','#ffd8ce');
+  T(CX+14,CY+4,'S','',rotor,'middle').setAttribute('fill','#cfe9ff');
+  T(CX,22,'로터(자석)','lbl',g,'middle');
+
+  /* 교류 출력 */
+  E('path',{d:'M140,72 L182,72',stroke:'#5cc9ff','stroke-width':2.4,'marker-end':mS},g);
+  E('path',{d:'M140,106 L182,106',stroke:'#5cc9ff','stroke-width':2.4,'marker-end':mS},g);
+  T(146,58,'교류','lbl',g,'end').setAttribute('fill','#5cc9ff');
+
+  /* 정류 브리지 */
+  E('rect',{x:184,y:44,width:122,height:86,rx:8,fill:'#0d1a2b',stroke:'#3b5878','stroke-width':1.8},g);
+  T(245,34,'다이오드 정류 브리지','lbl',g,'middle');
+  function diode(x,y){
+    var dg=E('g',null,g);
+    E('path',{d:'M'+(x-8)+','+(y-8)+' L'+(x-8)+','+(y+8)+' L'+(x+8)+','+y+' Z',fill:'none',stroke:'#ffdf5e','stroke-width':2},dg);
+    E('line',{x1:x+8,y1:y-8,x2:x+8,y2:y+8,stroke:'#ffdf5e','stroke-width':2.4},dg);
+  }
+  diode(212,66); diode(262,66);
+  diode(212,110); diode(262,110);
+  E('line',{x1:204,y1:66,x2:204,y2:110,stroke:'#2b405e','stroke-width':2},g);
+  E('line',{x1:270,y1:66,x2:270,y2:110,stroke:'#2b405e','stroke-width':2},g);
+  E('line',{x1:270,y1:88,x2:318,y2:88,stroke:'#ffdf5e','stroke-width':2.2},g);
+
+  /* 파형 */
+  var gx=20, gy=196, gw=272, gh=52;
+  E('rect',{x:gx,y:gy,width:gw,height:gh,rx:6,fill:'#081120',stroke:'#22344e'},g);
+  E('line',{x1:gx,y1:gy+gh/2,x2:gx+gw,y2:gy+gh/2,stroke:'#2b405e','stroke-width':1,'stroke-dasharray':'4 4'},g);
+  var acPath=E('path',{d:'',fill:'none',stroke:'#5cc9ff','stroke-width':1.8,opacity:'.9'},g);
+  var dcPath=E('path',{d:'',fill:'none',stroke:'#ffdf5e','stroke-width':2.4},g);
+  T(gx+2,gy-7,'교류 파형(파랑) / 정류 후(노랑)','lbl',g,'start');
+
+  /* 배터리 */
+  E('rect',{x:252,y:258,width:86,height:34,rx:6,fill:'#101d30',stroke:'#3b5878','stroke-width':1.6},g);
+  T(295,280,'배터리','lbl-b',g,'middle');
+  E('path',{d:'M318,88 L318,252 L296,252 L296,256',stroke:'#ffdf5e','stroke-width':2.2,fill:'none','marker-end':mY},g);
+  T(322,150,'충전','lbl',g,'start').setAttribute('fill','#ffdf5e');
+
+  var st={rpm:900};
+  var rotA=0, phase=0, acc=0;
+
+  var ar=$('#altRange');
+  ar.addEventListener('input',function(){
+    st.rpm=parseInt(ar.value,10);
+    setText('#altVal', commas(st.rpm)+' rpm');
+  });
+
+  function tick(dt){
+    var hz=st.rpm/60*8;
+    rotA=(rotA+st.rpm*0.06*dt)%360;
+    rotor.setAttribute('transform','rotate('+rotA.toFixed(1)+' '+CX+' '+CY+')');
+    phase+=hz*2*Math.PI*dt;
+
+    var ac='',dc='';
+    for(var i=0;i<=100;i++){
+      var x=gx+gw*i/100;
+      var ph=phase+(1-i/100)*Math.PI*4;
+      var y1=gy+gh/2-Math.sin(ph)*16;
+      var y2=gy+gh/2-Math.abs(Math.sin(ph))*16;
+      ac+=(i?' L':'M')+x.toFixed(1)+','+y1.toFixed(1);
+      dc+=(i?' L':'M')+x.toFixed(1)+','+y2.toFixed(1);
+    }
+    acPath.setAttribute('d',ac);
+    dcPath.setAttribute('d',dc);
+
+    acc+=dt;
+    if(acc>0.1){
+      acc=0;
+      setText('#rHz', hz.toFixed(0)+'<em>Hz</em>');
+      var v=clamp(12.2+st.rpm/2000*2.2,11.5,14.6);
+      setText('#rDcv', v.toFixed(1)+'<em>V</em>');
+      setText('#rBat', v>13? '충전':'약함');
+      $('#rBat').className = v>13? 'm':'c';
+      setText('#rRipple', hz>250? '작음':'보통');
+    }
+  }
+  sim({panel:'elec',tick:tick});
+  tick(0.016);
+})();
+})();
+</script>
+</body>
+</html>
