@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우산노트 | 자격증 요약집 · 인터랙티브 지도</title>
 <meta name="description" content="쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산노트. 드론·자동차·한국사 핵심 요약, CBT 모의고사, 인터랙티브 시뮬레이터·영토 지도.">
-<meta name="theme-color" content="#0f2942">
+<meta name="theme-color" content="#f4f7fb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="우산노트">
 <meta property="og:title" content="우산노트 | 자격증 요약집 · 인터랙티브 지도">
@@ -19,18 +19,39 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
+<script>
+(function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark','pink','mint'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
 <style>
-:root{
+/* ── 🎨 4색 테마 (화이트·다크·핑크·민트) — WCAG AA 대비 ── */
+:root, html[data-theme="light"]{
   --ink:#0f172a; --muted:#5b6b82; --line:#dfe6ef; --bg:#f4f7fb; --card:#ffffff;
   --navy:#0f2a4a; --navy2:#1b4a7a; --accent:#2563eb; --amber:#fde047; --amber-ink:#3a2c00;
   --radius:20px; --shadow:0 10px 30px rgba(15,42,74,.08);
   --soft:#eef3f9;
+  --check:#14653c; --done-bg:#eef9f2; --done-bd:#9fd0b4; --done-ink:#14653c;
   --dd-ink:#1b4a7a; --dd-hot:#c2410c;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --ink:#e8eef7; --muted:#9fb0c6; --line:#243549; --bg:#0b1420; --card:#111e2e;
-    --navy:#0b2138; --navy2:#123a60; --shadow:0 10px 30px rgba(0,0,0,.35); --soft:#16263a;
-    --dd-ink:#8cc4f5; --dd-hot:#fdba74; }
+html[data-theme="dark"]{
+  --ink:#e8eef7; --muted:#a8bcd4; --line:#2a3f57; --bg:#0b1420; --card:#111e2e;
+  --navy:#1f5288; --navy2:#5da8ea; --accent:#7cc4ff; --amber:#fde047; --amber-ink:#3a2c00;
+  --shadow:0 10px 30px rgba(0,0,0,.35); --soft:#16263a;
+  --check:#62d69a; --done-bg:#143224; --done-bd:#2c6b4a; --done-ink:#62d69a;
+  --dd-ink:#8cc4f5; --dd-hot:#fdba74;
+}
+html[data-theme="pink"]{
+  --ink:#3a1729; --muted:#7a4a61; --line:#f4cfdc; --bg:#fff3f7; --card:#ffffff;
+  --navy:#9d174d; --navy2:#be185d; --accent:#c2185b; --amber:#fde047; --amber-ink:#3a2c00;
+  --shadow:0 10px 30px rgba(157,23,77,.10); --soft:#fde7ef;
+  --check:#14653c; --done-bg:#eef9f2; --done-bd:#9fd0b4; --done-ink:#14653c;
+  --dd-ink:#9d174d; --dd-hot:#c2410c;
+}
+html[data-theme="mint"]{
+  --ink:#0c2a22; --muted:#3f6b5c; --line:#c7ead9; --bg:#effaf5; --card:#ffffff;
+  --navy:#0f5c48; --navy2:#177a5f; --accent:#0b7a5c; --amber:#fde047; --amber-ink:#3a2c00;
+  --shadow:0 10px 30px rgba(15,92,72,.10); --soft:#def5ea;
+  --check:#0f5c48; --done-bg:#e2f7ec; --done-bd:#9fd0b4; --done-ink:#0f5c48;
+  --dd-ink:#0f5c48; --dd-hot:#c2410c;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -70,27 +91,13 @@ button{font:inherit}
   .cat{flex:1 1 0;justify-content:center;min-width:0;padding:0 6px;gap:4px;font-size:13px;letter-spacing:-.03em}
 }
 
-/* ── 히어로 ── */
-.hero{position:relative;overflow:hidden;border-radius:26px;padding:32px 28px 26px;color:#fff;margin-top:18px;
-  background:radial-gradient(120% 140% at 100% 0%, #2c6ea8 0%, var(--navy) 46%, #071a30 100%);box-shadow:var(--shadow)}
-.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;
-  background:radial-gradient(circle, rgba(253,224,71,.28), rgba(253,224,71,0) 70%)}
-.eyebrow{margin:0 0 6px;font-size:13.5px;color:#bcd6f2;font-weight:700}
-.hero h1{margin:0;font-size:clamp(28px,6.4vw,42px);line-height:1.2;letter-spacing:-.02em;font-weight:900}
-.lede{margin:12px 0 0;max-width:640px;color:#dce9f7;font-size:15.5px}
-.facts{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.facts li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 12px}
-.facts span{display:block;font-size:12px;color:#a9c6e4}
-.facts strong{display:block;font-size:15px;margin-top:2px;letter-spacing:-.01em}
-
+/* ── 히어로 대그라데이션 박스 제거 — 담백한 1줄 .plainbar 사용 ── */
 /* ── 카드 그리드 ── */
 .sech{display:flex;align-items:baseline;gap:10px;margin:30px 0 12px;font-size:22px;font-weight:900;letter-spacing:-.02em}
 .sech small{font-size:13px;font-weight:700;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cards.one{grid-template-columns:minmax(0,1fr);max-width:600px;margin:0 auto}
 .cards.three{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.thumb3d{margin:14px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
-.thumb3d img{display:block;width:100%;height:auto;aspect-ratio:687/631;object-fit:cover}
 /* ── 담백한 1줄 머리말 (히어로 대체) ── */
 .plainbar{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:14px;padding:14px 4px 12px;border-bottom:1px solid var(--line)}
 .plainbar h1{margin:0;font-size:clamp(21px,5vw,27px);font-weight:900;letter-spacing:-.03em;line-height:1.25}
@@ -109,8 +116,7 @@ button{font:inherit}
 .desc b{color:var(--ink)}
 .feat{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .feat li{position:relative;padding-left:22px;font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.5}
-.feat li::before{content:"✓";position:absolute;left:0;top:0;color:#14653c;font-weight:900}
-@media (prefers-color-scheme: dark){ .feat li::before{color:#62d69a} }
+.feat li::before{content:"✓";position:absolute;left:0;top:0;color:var(--check);font-weight:900}
 .thumbs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
 .thumbs img{display:block;width:100%;height:auto;aspect-ratio:911/1288;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:16px}
@@ -119,16 +125,12 @@ button{font:inherit}
   text-align:center;line-height:1.2;transition:transform .08s ease, background .15s ease}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:var(--navy);color:#fff}
-.btn.primary:hover{background:var(--navy2)}
+.btn.primary:hover{filter:brightness(1.12)}
 .btn.go{background:var(--amber);color:var(--amber-ink);box-shadow:0 6px 18px rgba(253,224,71,.25)}
-.btn.go:hover{background:#ffe75c}
+.btn.go:hover{filter:brightness(.96)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--navy2)}
 .btn.wide{grid-column:1 / -1}
-@media (prefers-color-scheme: dark){
-  .btn.primary{background:#1b4a7a}
-  .btn.ghost{color:var(--ink)}
-}
 
 /* ── 강의(lectures) 구획 ── */
 .wip-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;font-size:13.5px;font-weight:800;color:var(--ink);
@@ -142,9 +144,9 @@ button{font:inherit}
 .lec .lmain{flex:1 1 170px;min-width:0;display:flex;flex-direction:column;line-height:1.35}
 .lec .lt{font-weight:700;color:var(--ink);font-size:14px}
 .lec .lst{font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-.lec.done{border-color:#9fd0b4;background:#eef9f2}
+.lec.done{border-color:var(--done-bd);background:var(--done-bg)}
 .lec.done .lch{background:#14653c;color:#fff}
-.lec.done .lst{color:#14653c}
+.lec.done .lst{color:var(--done-ink)}
 .lec .llinks{display:flex;gap:6px;flex:0 0 auto;margin-left:auto}
 .lec .llink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:10px;
   background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;text-decoration:none;cursor:pointer;
@@ -159,11 +161,7 @@ button{font:inherit}
   .lec .llinks{width:100%;margin-left:0}
   .lec .llink{flex:1}
 }
-@media (prefers-color-scheme: dark){
-  .lec.done{border-color:#2c6b4a;background:#143224}
-  .lec.done .lst{color:#62d69a}
-  .lec .llink.dl{color:var(--ink)}
-}
+
 
 /* ── 준비 중·예정 패널 ── */
 .soon-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 26px;margin-top:18px;text-align:center}
@@ -184,7 +182,6 @@ footer p{margin:4px 0}
   font-size:13.5px;font-weight:700;line-height:1.5;text-decoration:none;box-shadow:var(--shadow);transition:border-color .15s}
 .cross:hover{border-color:var(--navy2)}
 .cross b{font-weight:900;color:var(--navy2);word-break:keep-all}
-@media (prefers-color-scheme: dark){ .cross b{color:#8cc4f5} }
 
 /* ── 2027 시험일정 · 실시간 D-day ── */
 .dday-strip{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;
@@ -267,11 +264,9 @@ footer p{margin:4px 0}
 .exam-notes li b{color:var(--ink)}
 .exam-notes a{color:var(--accent);font-weight:800;overflow-wrap:anywhere}
 .exam-notes .exam-src{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
-@media (prefers-color-scheme: dark){
-  .ddb.up{background:#16304d;color:#8cc4f5}
-  .ddb.up.hot{background:#3b1820;color:#fda4af}
-  .round.is-live{border-color:#8a6a1c}
-}
+html[data-theme="dark"] .ddb.up{background:#16304d;color:#8cc4f5}
+html[data-theme="dark"] .ddb.up.hot{background:#3b1820;color:#fda4af}
+html[data-theme="dark"] .round.is-live{border-color:#8a6a1c}
 @media (max-width:760px){
   .dd-cards{grid-template-columns:1fr}
   .exam-head{padding:22px 18px 18px}
@@ -287,8 +282,6 @@ footer p{margin:4px 0}
 
 @media (max-width:760px){
   .cards{grid-template-columns:1fr}
-  .facts{grid-template-columns:1fr 1fr}
-  .hero{padding:24px 18px 20px}
   .brand-name{font-size:23px}
   .brand-sub{font-size:12px}
   .card{padding:16px 16px 14px}
@@ -297,17 +290,60 @@ footer p{margin:4px 0}
   .acts{grid-template-columns:1fr 1fr}
   .btn{font-size:14px;padding:0 10px}
 }
+
+/* ── 🎨 4색 테마 스위치 ── */
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap}
+.themes{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin-left:auto}
+.themes-lbl{font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;margin-right:2px}
+.thm{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:32px;padding:0 10px 0 8px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;
+  transition:border-color .15s, box-shadow .15s, transform .1s, background .15s}
+.thm i{display:block;width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(15,23,42,.12);flex:0 0 auto}
+.thm[data-theme="light"] i{background:linear-gradient(135deg,#ffffff 45%,#dbe8ff 100%);border:1px solid #b8c6da}
+.thm[data-theme="dark"] i{background:linear-gradient(135deg,#27466b,#0b1420)}
+.thm[data-theme="pink"] i{background:linear-gradient(135deg,#ffd0e0,#f0629b)}
+.thm[data-theme="mint"] i{background:linear-gradient(135deg,#c9f3e0,#2fb588)}
+.thm:hover{border-color:var(--navy2)}
+.thm:active{transform:scale(.95)}
+.thm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.thm[aria-pressed="true"]{border-color:var(--ink);background:var(--soft);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--ink)}
+@media (max-width:600px){
+  .themes-lbl,.thm .tlbl{display:none}
+  .thm{width:32px;padding:0}
+}
+/* ── 🎬 5분 컷 애니메이션 강의 ── */
+.plainbar + .sech{margin-top:18px}
+.vwrap{margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#0a1420;box-shadow:var(--shadow)}
+.vwrap video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0a1420}
+.vfoot{display:flex;justify-content:flex-end;margin-top:8px}
+.vdl{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--muted);font-size:12px;font-weight:800;text-decoration:none;transition:border-color .15s,color .15s}
+.vdl:hover{border-color:var(--navy2);color:var(--ink)}
+.video-card .desc{margin-top:8px}
+.card h3{text-wrap:balance}
+@media (max-width:560px){
+  .sech{font-size:19px;flex-wrap:wrap;gap:2px 8px}
+  .sech small{flex-basis:100%;font-size:12px}
+}
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <div class="brand">
-      <a class="brand-mark" href="./" aria-label="우산노트 홈"><img src="./icons/icon.svg" alt="" width="48" height="48"></a>
-      <div>
-        <div class="brand-name">우산노트</div>
-        <div class="brand-sub">쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산</div>
+    <div class="brandrow">
+      <div class="brand">
+        <a class="brand-mark" href="./" aria-label="우산노트 홈"><img src="./icons/icon.svg" alt="" width="48" height="48"></a>
+        <div>
+          <div class="brand-name">우산노트</div>
+          <div class="brand-sub">쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산</div>
+        </div>
+      </div>
+      <div class="themes" role="group" aria-label="화면 테마 선택">
+        <span class="themes-lbl" aria-hidden="true">🎨 테마</span>
+        <button type="button" class="thm" data-theme="light" aria-label="화이트 테마" title="화이트" aria-pressed="true"><i></i><span class="tlbl">화이트</span></button>
+        <button type="button" class="thm" data-theme="dark" aria-label="다크 테마" title="다크" aria-pressed="false"><i></i><span class="tlbl">다크</span></button>
+        <button type="button" class="thm" data-theme="pink" aria-label="핑크 테마" title="핑크" aria-pressed="false"><i></i><span class="tlbl">핑크</span></button>
+        <button type="button" class="thm" data-theme="mint" aria-label="민트 테마" title="민트" aria-pressed="false"><i></i><span class="tlbl">민트</span></button>
       </div>
     </div>
   </div>
@@ -325,16 +361,9 @@ footer p{margin:4px 0}
 
   <!-- ══════════ 항공·드론 : 드론 지도조종자 4카드 허브 ══════════ -->
   <section class="panel" id="panel-drone" role="tabpanel" aria-labelledby="tab-drone">
-    <div class="hero">
-      <p class="eyebrow">초경량비행장치 조종교육교관과정 · 드론 지도조종자</p>
-      <h1>드론 지도조종자<br>시험 학습 자료 4종</h1>
-      <p class="lede">핵심 요약 12p · 실전 모의고사 CBT 200제 · 인쇄용 문제지 PDF · MP3 오디오 강의 8편을 한곳에서. 로그인 없이 바로 보는 학습용 참고자료예요.</p>
-      <ul class="facts">
-        <li><span>시험일</span><strong>2027-01-26 (화)</strong></li>
-        <li><span>학과시험</span><strong>40문항 · 50분 · 70점</strong></li>
-        <li><span>목표 점수</span><strong>80점+</strong></li>
-        <li><span>검증 기준일</span><strong>2026-12-26</strong></li>
-      </ul>
+    <div class="plainbar">
+      <h1>드론 지도조종자 시험 자료</h1>
+      <span class="plainmeta">핵심 요약 12p · CBT 200제 · PDF 32p · MP3 8편</span>
     </div>
 
     <h2 class="sech">학습 자료 <small>드론 지도조종자 · 카드를 눌러 바로 시작</small></h2>
@@ -434,19 +463,32 @@ footer p{margin:4px 0}
 
   <!-- ══════════ 자동차정비 : 공통 시뮬레이터 + 기능사 + 산업기사 3카드 ══════════ -->
   <section class="panel" id="panel-auto" role="tabpanel" aria-labelledby="tab-auto" hidden>
-    <div class="hero">
-      <p class="eyebrow">자동차정비기능사 · 자동차정비산업기사</p>
-      <h1>자동차정비<br>눈으로 보기</h1>
-      <p class="lede">피스톤을 직접 분해하고 4·2행정·터보·변속기·디퍼런셜·전기회로·에어컨 냉동사이클을 손으로 돌려 보는 공통 시뮬레이터 11개(4탭 · AI 음성 도슨트 12개). 기능사는 요약집을 준비 중이고, 산업기사는 센서·점화 파형 도해를 더한 1과목 엔진정비 요약 v2를 바로 볼 수 있습니다.</p>
-      <ul class="facts">
-        <li><span>공통 시뮬레이터</span><strong>4탭 · 11개</strong></li>
-        <li><span>AI 음성 도슨트</span><strong>12개</strong></li>
-        <li><span>산업기사 1과목</span><strong>엔진정비 · 10쪽</strong></li>
-        <li><span>검증 기준일</span><strong>2026-12-26</strong></li>
-      </ul>
+    <div class="plainbar">
+      <h1>자동차정비 눈으로 보기</h1>
+      <span class="plainmeta">공통 시뮬레이터 12개 · 점화순서 원판 · 일반기계공학 7p</span>
     </div>
 
-    <h2 class="sech">자동차정비 학습 자료 <small>공통 시뮬레이터 · 기능사 · 산업기사</small></h2>
+    <h2 class="sech">🎬 5분 컷 애니메이션 강의 <small>5분이면 끝내는 빈출 핵심</small></h2>
+    <article class="card video-card" id="card-video-auto">
+      <div class="card-top">
+        <span class="ico" aria-hidden="true">🎬</span>
+        <div class="card-title">
+          <h3>엔진·에어컨 빈출 5분 컷</h3>
+          <p class="meta">5분 03초 · 애니메이션 강의 1편 · 자동차정비산업기사 1과목</p>
+        </div>
+        <span class="tag live">바로 재생</span>
+      </div>
+      <p class="desc">2인 티키타카로 <b>4행정·밸브 타이밍·점화 순간·오버랩</b>부터 <b>센서 파형 3대장(CKP·O2·TPS)</b>, 점화 파형 4단계, <b>디퍼런셜 공식</b>, 에어컨 5단계 루프·팽창밸브까지 5분에 정리합니다.</p>
+      <div class="vwrap">
+        <video controls playsinline preload="metadata" poster="./img/video-auto-v2.webp" width="1280" height="720" aria-label="자동차정비산업기사 1과목 엔진·에어컨 빈출 5분 컷 애니메이션 강의">
+          <source src="./video/auto-ep01-v2.mp4" type="video/mp4">
+          이 브라우저는 HTML5 영상을 지원하지 않습니다. <a href="./video/auto-ep01-v2.mp4">영상 보기</a>
+        </video>
+      </div>
+      <div class="vfoot"><a class="vdl" href="./video/auto-ep01-v2.mp4" download="우산노트_자동차정비_01_엔진·에어컨_5분컷.mp4">⬇ 영상 다운로드 (15.2MB)</a></div>
+    </article>
+
+    <h2 class="sech">자동차정비 학습 자료 <small>공통 시뮬레이터 · 점화순서 원판 · 일반기계공학 · 기능사·산업기사</small></h2>
     <div class="cards three">
 
       <!-- A. 자동차정비 눈으로 보기 (공통 시뮬레이터) -->
@@ -468,6 +510,48 @@ footer p{margin:4px 0}
         </ul>
         <div class="acts">
           <a class="btn go wide" href="./auto-lab.html">직접 만져보기 →</a>
+        </div>
+      </article>
+
+      <!-- A2. 점화순서 원판 시뮬레이터 -->
+      <article class="card" id="card-firing-dial">
+        <div class="card-top">
+          <span class="ico" aria-hidden="true">🎯</span>
+          <div class="card-title">
+            <h3>점화순서 원판 시뮬레이터</h3>
+            <p class="meta">4·6기통 · 크랭크 720° 회전</p>
+          </div>
+          <span class="tag live">인터랙티브</span>
+        </div>
+        <p class="desc">12시에 1번을 놓고 시계 반대방향으로 <b>1–3–4–2</b>(4기통)·<b>1–5–3–6–2–4</b>(6기통)를 적은 원판. 크랭크 각을 돌리며 <b>폭발 → 배기 → 흡입 → 압축</b> 행정과 <b>짝 실린더(정반대 = 360°)</b>를 눈으로 확인해요.</p>
+        <ul class="feat">
+          <li>4기통 180° · 6기통 120° 간격 자동 계산</li>
+          <li>폭발 시작 순간 점프 · 회전 재생 · 짝 실린더 표시</li>
+          <li>3초에 그리는 법 · 시험 함정 정리</li>
+        </ul>
+        <div class="acts">
+          <a class="btn go wide" href="./firing-dial.html">원판 돌려보기 →</a>
+        </div>
+      </article>
+
+      <!-- A3. 일반기계공학 공통 핵심 7p -->
+      <article class="card" id="card-mech-core">
+        <div class="card-top">
+          <span class="ico" aria-hidden="true">📐</span>
+          <div class="card-title">
+            <h3>일반기계공학 공통 핵심 7p</h3>
+            <p class="meta">7쪽 · 공식 치트시트 + OX</p>
+          </div>
+          <span class="tag live">SVG 도해</span>
+        </div>
+        <p class="desc">기계 계열 자격증 공통 모듈. <b>재료역학 공식·보(SFD/BMD)·비틀림</b>부터 <b>기계요소·용접기호(KS B ISO 2553)·측정</b>, 열역학·유체까지 그림과 표로 압축했어요.</p>
+        <div class="thumbs">
+          <img src="./img/mech-p1.webp" alt="일반기계공학 공통 핵심 1페이지 재료역학 공식 미리보기" loading="lazy" width="720" height="1018">
+          <img src="./img/mech-p7.webp" alt="일반기계공학 공통 핵심 7페이지 치트시트·OX 미리보기" loading="lazy" width="720" height="1018">
+        </div>
+        <div class="acts">
+          <a class="btn primary" href="./mech-core-7p.pdf" target="_blank" rel="noopener">바로 보기</a>
+          <a class="btn ghost" href="./mech-core-7p.pdf" download="우산노트_일반기계공학_공통핵심_7p.pdf">⬇ PDF 다운로드</a>
         </div>
       </article>
 
@@ -512,12 +596,32 @@ footer p{margin:4px 0}
     </div>
   </section>
 
-  <!-- ══════════ 한국사·교양 : 한국사 영토·전투 지도 + 3D 문화재 도감 ══════════ -->
+  <!-- ══════════ 한국사·교양 : 5분 컷 영상 강의 + 한국사 영토·전투 지도 (3D 도감은 장면 카드 안 2D 그래픽으로 이동) ══════════ -->
   <section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
     <div class="plainbar">
       <h1>한국사 영토·전투 지도</h1>
       <span class="plainmeta">고조선~현대 · 25장면</span>
     </div>
+
+    <h2 class="sech">🎬 5분 컷 애니메이션 강의 <small>삼국시대를 지도로 5분에</small></h2>
+    <article class="card video-card" id="card-video-history">
+      <div class="card-top">
+        <span class="ico" aria-hidden="true">🎬</span>
+        <div class="card-title">
+          <h3>삼국시대 5분 컷</h3>
+          <p class="meta">한강·전투 핵심 · 4분 55초 · 애니메이션 강의 1편</p>
+        </div>
+        <span class="tag live">바로 재생</span>
+      </div>
+      <p class="desc">4세기 백제 근초고왕부터 676 삼국통일까지. 한강 유역의 주인이 <b>백제 → 고구려 → 신라</b>로 넘어가는 흐름과 <b>살수대첩·안시성·황산벌·고구려 멸망</b>을 지도 애니메이션으로 5분 만에 정리합니다.</p>
+      <div class="vwrap">
+        <video controls playsinline preload="metadata" poster="./img/video-history-v2.webp" width="1280" height="720" aria-label="한국사능력검정 삼국시대 한강·전투 5분 컷 애니메이션 강의">
+          <source src="./video/history-ep01-v2.mp4" type="video/mp4">
+          이 브라우저는 HTML5 영상을 지원하지 않습니다. <a href="./video/history-ep01-v2.mp4">영상 보기</a>
+        </video>
+      </div>
+      <div class="vfoot"><a class="vdl" href="./video/history-ep01-v2.mp4" download="우산노트_한국사_01_삼국시대_한강전투_5분컷.mp4">⬇ 영상 다운로드 (16.1MB)</a></div>
+    </article>
 
     <h2 class="sech">한국사 학습 자료 <small>장면을 넘겨 보며 영토 변화를 눈으로</small></h2>
     <div class="cards one">
@@ -545,61 +649,6 @@ footer p{margin:4px 0}
 
     </div>
 
-    <h2 class="sech" id="heritage-3d">3D 문화재 도감 <small>(저작권 0% · 직접 돌려보기)</small></h2>
-    <div class="cards three">
-
-      <!-- 3D ① 불국사 다보탑 -->
-      <article class="card" id="card-3d-dabotap">
-        <div class="card-top">
-          <span class="ico" aria-hidden="true">🛕</span>
-          <div class="card-title">
-            <h3>불국사 다보탑 3D</h3>
-            <p class="meta">국보 제20호 · 통일신라 · 높이 약 10.4m</p>
-          </div>
-          <span class="tag live">3D</span>
-        </div>
-        <p class="desc">사진 없이 코드로 그린 3D 문화재 도감. 손가락으로 돌리고 확대하며 <b>4면 계단·돌사자상·8각 난간·보개 상륜부</b> 핀을 눌러 구조를 하나씩 확인하고 OX 퀴즈로 마무리해요.</p>
-        <div class="thumb3d"><img src="./img/3d-dabotap.webp" alt="불국사 다보탑 3D 모델을 위에서 내려다본 모습" loading="lazy" width="687" height="631"></div>
-        <div class="acts">
-          <a class="btn go wide" href="./dabotap-3d.html">다보탑 3D로 돌려보기 →</a>
-        </div>
-      </article>
-
-      <!-- 3D ② 불국사 석가탑 -->
-      <article class="card" id="card-3d-seokgatap">
-        <div class="card-top">
-          <span class="ico" aria-hidden="true">🗼</span>
-          <div class="card-title">
-            <h3>불국사 석가탑 3D</h3>
-            <p class="meta">국보 제21호 · 통일신라 · 높이 약 10.7m</p>
-          </div>
-          <span class="tag live">3D</span>
-        </div>
-        <p class="desc">사진 없이 코드로 그린 3D 문화재 도감. <b>2단 기단·3층 탑신·무구정광대다라니경</b> 핀과 층별 분해로 구조를 익히고 OX 퀴즈로 마무리해요.</p>
-        <div class="thumb3d"><img src="./img/3d-seokgatap.webp" alt="불국사 석가탑 3D 모델을 위에서 내려다본 모습" loading="lazy" width="687" height="631"></div>
-        <div class="acts">
-          <a class="btn go wide" href="./seokgatap-3d.html">석가탑 3D로 돌려보기 →</a>
-        </div>
-      </article>
-
-      <!-- 3D ③ 경주 첨성대 -->
-      <article class="card" id="card-3d-cheomseongdae">
-        <div class="card-top">
-          <span class="ico" aria-hidden="true">🔭</span>
-          <div class="card-title">
-            <h3>경주 첨성대 3D</h3>
-            <p class="meta">국보 제31호 · 신라 선덕여왕 · 높이 약 9.2m</p>
-          </div>
-          <span class="tag live">3D</span>
-        </div>
-        <p class="desc">사진 없이 코드로 그린 3D 문화재 도감. <b>술병 모양 27단·우물 정(井)자 정자석·남쪽 창문</b> 핀과 층별 분해로 구조를 익히고 OX 퀴즈로 마무리해요.</p>
-        <div class="thumb3d"><img src="./img/3d-cheomseongdae.webp" alt="경주 첨성대 3D 모델을 위에서 내려다본 모습" loading="lazy" width="687" height="631"></div>
-        <div class="acts">
-          <a class="btn go wide" href="./cheomseongdae-3d.html">첨성대 3D로 돌려보기 →</a>
-        </div>
-      </article>
-
-    </div>
   </section>
 
 </main>
@@ -614,6 +663,26 @@ footer p{margin:4px 0}
 
 <script>
 (function(){
+  /* ── 🎨 4색 테마 (화이트 · 다크 · 핑크 · 민트) · localStorage['usan_theme'] ── */
+  var THEMES = ['light', 'dark', 'pink', 'mint'];
+  var THEME_BG = { light: '#f4f7fb', dark: '#0b1420', pink: '#fff3f7', mint: '#effaf5' };
+  function applyTheme(t, save){
+    if (THEMES.indexOf(t) < 0) t = 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    Array.prototype.forEach.call(document.querySelectorAll('.thm'), function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme') === t ? 'true' : 'false');
+    });
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEME_BG[t]);
+    if (save){ try { localStorage.setItem('usan_theme', t); } catch(e){} }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.thm'), function(b){
+    b.addEventListener('click', function(){ applyTheme(b.getAttribute('data-theme'), true); });
+  });
+  window.addEventListener('storage', function(ev){ if (ev.key === 'usan_theme') applyTheme(ev.newValue || 'light', false); });
+  var bootTheme = 'light';
+  try { var ts = localStorage.getItem('usan_theme'); if (THEMES.indexOf(ts) >= 0) bootTheme = ts; } catch(e){}
+  applyTheme(bootTheme, false);
+
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.cat[data-panel]'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
   function activate(id, push){

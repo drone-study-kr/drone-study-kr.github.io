@@ -83,7 +83,7 @@ i{font-style:normal}
 
 /* ── 뼈대 ── */
 .app{position:relative;z-index:1;width:100%;max-width:1280px;margin:0 auto;display:flex;flex-direction:column;
-  min-height:100vh;min-height:100dvh;padding:0 10px calc(var(--dockh, 178px) + env(safe-area-inset-bottom) + 12px)}
+  min-height:100vh;min-height:100dvh;padding:0 10px calc(var(--dockh, 56px) + env(safe-area-inset-bottom) + 12px)}
 .top{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:calc(8px + env(safe-area-inset-top)) 2px 6px}
 .brand{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--dim);letter-spacing:.01em}
 .brand .mark{width:21px;height:21px;border-radius:6px}
@@ -124,9 +124,9 @@ i{font-style:normal}
 
 /* ── 무대 ── */
 .board{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-.stage-col{position:relative;display:flex;justify-content:center;min-width:0}
+.stage-col{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0}
 .mapbox{position:relative;width:100%;max-width:540px;aspect-ratio:800/1060;border-radius:18px;overflow:hidden;
-  border:1px solid var(--line);background:#0b1829;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  border:1px solid var(--line);background:#0b1829;box-shadow:0 18px 50px rgba(0,0,0,.45);cursor:zoom-in;touch-action:manipulation}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%}
 
 /* ── 지도 레이어 ── */
@@ -240,7 +240,7 @@ i{font-style:normal}
 /* ── 지도 위 표찰 · 범례 ── */
 .eraTag{position:absolute;left:9px;top:9px;display:flex;flex-direction:column;gap:1px;padding:5px 10px 6px;border-radius:11px;
   background:rgba(8,17,29,.8);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  pointer-events:none;max-width:calc(100% - 18px)}
+  pointer-events:none;max-width:calc(100% - 92px)}
 .eraTag .eno{font-size:11px;font-weight:800;color:var(--dim2);letter-spacing:.03em}
 .eraTag .enm{font-family:var(--disp);font-size:15.5px;font-weight:700;color:#fff;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .legend{position:absolute;left:9px;bottom:9px;display:grid;grid-template-columns:auto auto;column-gap:11px;row-gap:3px;padding:6px 9px;border-radius:10px;
@@ -286,44 +286,137 @@ i{font-style:normal}
 .pchip.on b{color:#0a1420}
 .pchip:active{transform:scale(.97)}
 
-/* ── 하단 독 (모바일: 고정) ── */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(9,18,31,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+/* ── 장면 칩: 하단 고정 해제 → 지도 바로 아래 일반 스크롤 영역 ── */
+.stage-col{width:100%}
+.steps-wrap{width:100%;max-width:540px;margin:2px auto 0;min-width:0}
+.steps{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.steps::-webkit-scrollbar{display:none}
+.step{flex:0 0 auto;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:80px;height:52px;padding:3px 11px 2px;
+  border-radius:12px;background:rgba(255,255,255,.045);border:1px solid transparent;border-top:3px solid var(--fc);color:var(--dim);text-align:left;
+  transition:background .16s ease,color .16s ease,transform .12s ease}
+.step.ch-off{display:none}
+.step b{font-family:var(--num);font-size:17.5px;font-weight:600;line-height:1.05;letter-spacing:.01em;color:var(--ink)}
+.step span{font-size:11px;font-weight:800;white-space:nowrap}
+.step:active{transform:scale(.97)}
+.step[aria-current="true"]{background:color-mix(in srgb,var(--fc) 24%,#0d1a2b);border-color:var(--fc);border-top-color:var(--fc);color:#fff}
+.step[aria-current="true"] b{color:#fff}
+
+/* ── 슬림 1줄 하단 고정 바 (~52px) ── */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(9,18,31,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);padding:5px 10px calc(5px + env(safe-area-inset-bottom));
+  transition:transform .26s ease, opacity .2s ease}
+.dock.is-hidden{transform:translateY(115%);opacity:0;pointer-events:none}
 .prog{position:absolute;left:0;top:-1px;height:2.5px;width:100%;transform-origin:left center;transform:scaleX(0);
   background:linear-gradient(90deg,var(--baekje),var(--silla));opacity:0;pointer-events:none}
 .prog.run{opacity:1;animation:progbar linear forwards}
 @keyframes progbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.dock-in{max-width:1244px;margin:0 auto;display:flex;flex-direction:column-reverse;gap:7px}
-.ctrls{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:7px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 12px;border-radius:12px;
+.dock-in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 10px;border-radius:12px;
   border:1px solid var(--line2);background:rgba(255,255,255,.055);font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap;
-  transition:transform .12s ease,background .15s ease,opacity .15s ease}
+  transition:transform .12s ease,background .15s ease,opacity .15s ease,border-color .15s ease}
 .btn svg{width:13px;height:13px;fill:currentColor}
-.btn:active{transform:scale(.97)}
-.btn:disabled{opacity:.32}
-.btn.play{background:#eef5fd;border-color:#eef5fd;color:#0a1420}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.3}
+.btn.nav{flex:0 0 46px;width:46px;padding:0;font-size:12px}
+.btn.play{flex:1 1 auto;min-width:92px;max-width:190px;background:#eef5fd;border-color:#eef5fd;color:#0a1420;font-size:14px}
 .btn.play[data-on="true"]{background:var(--baekje);border-color:var(--baekje);color:#231700}
-.steps{display:flex;gap:6px;overflow-x:auto;padding:2px 1px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
-.steps::-webkit-scrollbar{display:none}
-.step{flex:0 0 auto;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:80px;height:54px;padding:3px 11px 2px;
-  border-radius:12px;background:rgba(255,255,255,.045);border:1px solid transparent;border-top:3px solid var(--fc);color:var(--dim);text-align:left;
-  transition:background .16s ease,color .16s ease,transform .12s ease}
-.step.ch-off{display:none}
-.step b{font-family:var(--num);font-size:18px;font-weight:600;line-height:1.05;letter-spacing:.01em;color:var(--ink)}
-.step span{font-size:11.5px;font-weight:800;white-space:nowrap}
-.step:active{transform:scale(.97)}
-.step[aria-current="true"]{background:color-mix(in srgb,var(--fc) 24%,#0d1a2b);border-color:var(--fc);border-top-color:var(--fc);color:#fff}
-.step[aria-current="true"] b{color:#fff}
+.btn.dmute{flex:0 0 44px;width:44px;padding:0;font-size:16px;line-height:1}
+.btn.dmute[data-on="false"]{color:var(--dim2);border-style:dashed;background:rgba(255,255,255,.025)}
+.btn.drate{flex:0 0 54px;width:54px;padding:0;font-size:12px;font-variant-numeric:tabular-nums}
+.btn.dockhide{flex:0 0 32px;width:32px;min-height:42px;padding:0;border-color:transparent;background:transparent;color:var(--dim2);font-size:17px;line-height:1}
+.btn.dockhide:hover,.btn.dockhide:focus-visible{color:var(--ink);border-color:var(--line2);outline:none}
+.btn:focus-visible,.fsopen:focus-visible,.fs-close:focus-visible,.fs-nav:focus-visible,.fs-tools button:focus-visible,.her-card:focus-visible,.her-close:focus-visible{outline:2px solid #fde047;outline-offset:2px}
+.dockopen{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:41}
+.dockopen[hidden]{display:none}
+.dockopen button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:rgba(9,18,31,.82);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font-size:18px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.dockopen button:active{transform:scale(.94)}
+.dock-hidden .app{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+
+/* ── 지도 전체 화면 모달 (100vw × 100vh) ── */
+.fsopen{position:absolute;right:9px;top:9px;z-index:5;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:999px;
+  background:rgba(8,17,29,.76);border:1px solid var(--line2);color:#eef5fd;font-size:11.5px;font-weight:800;letter-spacing:.01em;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.fsopen:hover{border-color:#fde047;color:#fde047}
+.fsmodal{position:fixed;inset:0;z-index:100;background:#050c16;display:flex;flex-direction:column;overscroll-behavior:contain}
+.fsmodal[hidden]{display:none}
+body.fs-lock, body.her-lock{overflow:hidden}
+.fs-top{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background:rgba(5,12,22,.94);border-bottom:1px solid var(--line)}
+.fs-title{flex:1 1 auto;min-width:0;font-family:var(--disp);font-size:14.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fs-close{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 13px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.06);color:var(--ink);font-size:12.5px;font-weight:800}
+.fs-close:hover{border-color:#fde047;color:#fde047}
+.fs-view{position:relative;flex:1 1 auto;min-height:0;overflow:auto;display:flex;padding:6px;touch-action:none;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+.fs-inner{margin:auto;flex:0 0 auto;position:relative}
+.fs-inner .mapbox{width:100% !important;height:100% !important;max-width:100% !important;max-height:none !important;border-radius:14px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);cursor:grab}
+.fs-inner .mapbox:active{cursor:grabbing}
+.fs-inner .mapbox.in-full .fsopen{display:none}
+.fs-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:56px;border-radius:14px;border:1px solid var(--line2);
+  background:rgba(8,17,29,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:17px;
+  display:flex;align-items:center;justify-content:center;transition:transform .12s ease,border-color .15s}
+.fs-nav:hover{border-color:#fde047;color:#fde047}
+.fs-nav:active{transform:translateY(-50%) scale(.95)}
+.fs-nav:disabled{opacity:.25}
+.fs-nav.prev{left:8px}
+.fs-nav.next{right:8px}
+.fs-tools{position:absolute;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:3px;padding:4px;
+  border-radius:999px;background:rgba(8,17,29,.8);border:1px solid var(--line2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.fs-tools button{width:38px;height:38px;border-radius:50%;color:#fff;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.fs-tools button:hover{color:#fde047}
+.fs-tools button:disabled{opacity:.3}
+.fs-tools span{min-width:44px;text-align:center;font-size:11.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.fs-hint{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;
+  font-size:11px;font-weight:700;color:var(--dim2);white-space:nowrap;pointer-events:none;background:rgba(8,17,29,.66);padding:4px 9px;border-radius:999px}
+@media (max-width:480px){ .fs-nav{width:40px;height:50px}.fs-nav.prev{left:4px}.fs-nav.next{right:4px}.fs-tools{right:8px}.fs-hint{display:none} }
+
+/* ── 장면 설명 안 문화재 2D 그래픽 카드 + 라이트박스 ── */
+.hergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:1px}
+.hergrid.one{grid-template-columns:minmax(0,1fr)}
+.her-card{position:relative;display:flex;flex-direction:column;overflow:hidden;padding:0;border-radius:14px;border:1px solid rgba(255,255,255,.11);
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.025));text-align:left;cursor:zoom-in;
+  box-shadow:0 8px 22px rgba(0,0,0,.22);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;isolation:isolate}
+.her-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(135deg,rgba(253,224,71,.55),rgba(140,200,255,.16) 48%,rgba(253,224,71,.35));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7;z-index:2}
+.her-card::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:55%;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.16) 50%,transparent 100%);transform:skewX(-14deg);
+  animation:herShine 4.8s ease-in-out infinite;pointer-events:none;z-index:1}
+@keyframes herShine{0%,62%{left:-70%}82%,100%{left:130%}}
+.her-card:active{transform:scale(.985)}
+.her-card:hover,.her-card:focus-visible{border-color:rgba(253,224,71,.6);outline:none;box-shadow:0 10px 26px rgba(0,0,0,.32)}
+.her-thumb{display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:#0b1829}
+.her-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 47%;transition:transform .25s ease}
+.her-card:hover .her-thumb img{transform:scale(1.04)}
+.her-tx{display:flex;flex-direction:column;gap:2px;padding:8px 10px 9px}
+.her-tx b{font-family:var(--disp);font-size:14.5px;font-weight:700;color:#fff;letter-spacing:-.01em;line-height:1.25}
+.her-tx small{font-size:11px;font-weight:700;color:var(--dim);line-height:1.4;word-break:keep-all}
+.herlight{position:fixed;inset:0;z-index:120;background:rgba(4,10,19,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:20px}
+.herlight[hidden]{display:none}
+.herlight figure{margin:0;display:flex;flex-direction:column;gap:10px;max-width:min(680px,94vw);max-height:92dvh}
+.herlight img{display:block;width:100%;height:auto;max-height:74dvh;object-fit:contain;border-radius:16px;border:1px solid rgba(253,224,71,.35);
+  box-shadow:0 24px 70px rgba(0,0,0,.6);background:#0b1829}
+.herlight figcaption{display:flex;flex-direction:column;gap:2px;text-align:center;color:var(--ink)}
+.herlight figcaption b{font-family:var(--disp);font-size:19px;color:#fff}
+.herlight figcaption span{font-size:13px;font-weight:700;color:var(--dim)}
+.her-close{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line2);background:rgba(8,17,29,.82);color:#fff;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.her-close:hover{border-color:#fde047;color:#fde047}
+@media (prefers-reduced-motion:reduce){ .her-card::after{animation:none;display:none} .her-thumb img,.her-card{transition:none} }
 
 @media (max-width:959px){
   .eraTag .eno{font-size:10.5px}
   .eraTag .enm{font-size:13.5px}
 }
-/* ── 데스크톱: 전시실 한 화면에 다 ── */
+/* ── 데스크톱: 전시실 한 화면에 다 + 슬림 하단 바 ── */
 @media (min-width:960px){
   html,body{height:100%}
   body{overflow:hidden;display:flex;flex-direction:column}
-  .app{padding:0 18px 4px;min-height:0;flex:1 1 auto;height:100%}
+  .app{padding:0 18px 4px;min-height:0;flex:1 1 auto;height:100%;padding-bottom:calc(var(--dockh, 56px) + 10px)}
+  .dock-hidden .app{padding-bottom:10px}
   .top{padding:10px 2px 8px;flex-wrap:nowrap;gap:12px}
   .top h1{font-size:20px}
   .chapters{gap:6px;padding:0 2px;margin:0 0 8px;overflow:visible}
@@ -335,46 +428,26 @@ i{font-style:normal}
   .owner .lbl{line-height:1.2}
   .headline{font-size:14.5px}
   .board{grid-template-columns:minmax(0,1fr) minmax(350px,410px);gap:16px;flex:1 1 auto;min-height:0}
-  .stage-col{align-items:center;min-height:0}
-  .mapbox{height:100%;width:auto;max-width:100%;max-height:100%}
+  .stage-col{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;min-width:0}
+  .mapbox{flex:1 1 0;min-height:0;height:auto;width:auto;max-width:100%;max-height:100%}
+  .steps-wrap{flex:0 0 auto;max-width:100%;margin-top:8px}
+  .steps{gap:6px}
+  .step{flex:1 1 0;min-width:84px;height:50px}
   .side{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding-right:2px}
-  .dock{position:relative;flex:0 0 auto;background:none;border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:8px 18px 12px}
-  .prog{left:18px;right:18px;width:auto}
-  .dock-in{flex-direction:row;align-items:center;gap:14px}
-  .ctrls{display:flex;gap:7px;flex:0 0 auto}
-  .btn{padding:0 15px}
-  .steps{flex:1 1 auto;min-width:0}
-  .step{flex:1 1 0;min-width:84px}
+  .dock{padding:5px 18px calc(5px + env(safe-area-inset-bottom))}
+  .dock-in{max-width:560px}
+  .btn.nav{flex:0 0 52px;width:52px}
+  .btn.play{max-width:280px}
+  .btn.dmute{flex:0 0 48px;width:48px}
+  .btn.drate{flex:0 0 62px;width:62px}
+  .btn.dockhide{flex:0 0 36px;width:36px}
 }
 @media (prefers-reduced-motion:reduce){
   .arw,.albl,.uline,.card.pop{animation:none !important;opacity:1 !important;stroke-dashoffset:0 !important}
   .pin.on .pulse{animation:none !important}
   .tlab{transition:opacity .2s ease}
 }
-/* ── AI 음성 도슨트: 장면 카드마다 작은 듣기 버튼 + 형광 하이라이트 펄스 ── */
-.docentbar{max-width:1244px;margin:0 auto 7px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap}
-.dlabel{display:none;font-size:11.5px;font-weight:800;color:var(--dim2);white-space:nowrap;margin-right:2px}
-.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 12px;border-radius:999px;
-  border:1px solid var(--line2);background:rgba(255,255,255,.055);color:var(--dim);font-size:12.5px;font-weight:800;
-  white-space:nowrap;flex:0 0 auto;line-height:1;font-variant-numeric:tabular-nums;
-  transition:background .15s,color .15s,border-color .15s,transform .1s}
-.dbtn:hover,.dbtn:focus-visible{border-color:#fde047;color:#fde047}
-.dbtn:focus-visible{outline:2px solid #fde047;outline-offset:2px}
-.dbtn:active{transform:scale(.97)}
-.dbtn .di{font-size:13px;line-height:1}
-.dlisten[data-state="playing"]{background:#fde047;border-color:#fde047;color:#231700}
-.dlisten[data-state="done"]{color:#fde047;border-color:rgba(253,224,71,.6)}
-.dlisten[data-state="error"]{color:var(--dim2);border-style:dashed}
-.dicon{min-width:42px;padding:0 9px;font-size:16px;line-height:1}
-.dall[data-on="true"]{background:#fde047;border-color:#fde047;color:#231700}
-.drate{min-width:54px;padding:0 10px;font-size:12px}
-@media (min-width:720px){ .dlabel{display:inline} }
-@media (max-width:719px){
-  .docentbar{gap:5px}
-  .dbtn{flex:1 1 0;min-width:0;padding:0 5px;font-size:12px}
-  .dicon{flex:0 0 42px}
-  .drate{flex:0 0 50px;min-width:50px}
-}
+/* ── AI 음성 도슨트: 재생 중 형광 하이라이트 펄스 ── */
 @keyframes docentPulse{
   0%,100%{ box-shadow:0 0 0 1px rgba(253,224,71,.28), 0 0 0 0 rgba(253,224,71,0); }
   50%{ box-shadow:0 0 0 1.5px rgba(253,224,71,.9), 0 0 16px 0 rgba(253,224,71,.34); }
@@ -393,6 +466,9 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
   50%{ filter:drop-shadow(0 0 7px rgba(253,224,71,.9)); }
 }
 @media (prefers-reduced-motion:reduce){
+  .arw,.albl,.uline,.card.pop{animation:none !important;opacity:1 !important;stroke-dashoffset:0 !important}
+  .pin.on .pulse{animation:none !important}
+  .tlab{transition:opacity .2s ease}
   #card.is-speaking .ctitle, .part-glow, svg .part-glow{ animation:none; }
   #card.is-speaking .ctitle{ box-shadow:inset 0 -2px 0 rgba(253,224,71,.9); }
   .part-glow{ box-shadow:0 0 0 1.5px rgba(253,224,71,.8); }
@@ -431,7 +507,11 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
 <g class="riverlabs"><text class="riverlab" data-river="yalu" x="346.5" y="448.7" text-anchor="start">압록강</text><text class="riverlab" data-river="tumen" x="620.5" y="321.6" text-anchor="middle">두만강</text><text class="riverlab" data-river="taedong" x="447.4" y="551.5" text-anchor="start">대동강</text><text class="riverlab" data-river="cheongcheon" x="387.6" y="486.1" text-anchor="start">청천강(살수)</text><text class="riverlab" data-river="han" x="530.3" y="736.6" text-anchor="middle">한강</text><text class="riverlab" data-river="geum" x="540.4" y="850.6" text-anchor="start">금강</text><text class="riverlab" data-river="nakdong" x="609.7" y="914.1" text-anchor="start">낙동강</text><text class="riverlab" data-river="liao" x="185.7" y="282.3" text-anchor="start">요하</text></g><g class="arrowses"><g class="arrows" data-era="0"><g class="arwgrp" style="--c:var(--gojoseon);--ct:var(--gojoseon-t)"><path class="arw" d="M191.4 245 Q324.726 373.958 371.7 553.4" pathLength="1" marker-end="url(#ah-gojoseon)" style="--i:0"/><text class="albl" x="284.1" y="397.7" text-anchor="middle" style="--i:0">고조선 세력권 확대</text></g></g><g class="arrows" data-era="1"><g class="arwgrp" style="--c:var(--gojoseon);--ct:var(--gojoseon-t)"><path class="arw" d="M169.8 357.1 Q293.622 436.104 368.1 562.7" pathLength="1" marker-end="url(#ah-gojoseon)" style="--i:0"/><text class="albl" x="265.5" y="463.3" text-anchor="middle" style="--i:0">위만 집권 (BC 194)</text></g><g class="arwgrp" style="--c:var(--gojoseon);--ct:var(--gojoseon-t)"><path class="arw dash" d="M364.5 595.4 Q352.222 740.63 451 847.8" pathLength="1" marker-end="url(#ah-gojoseon)" style="--i:1"/><text class="albl" x="401.3" y="737.1" text-anchor="middle" style="--i:1">준왕 → 마한</text></g></g><g class="arrows" data-era="2"><g class="arwgrp" style="--c:var(--han);--ct:var(--han-t)"><path class="arw" d="M104.9 497.3 Q245.78 508.02 371.7 572.1" pathLength="1" marker-end="url(#ah-han)" style="--i:0"/><text class="albl" x="234.2" y="496.5" text-anchor="middle" style="--i:0">한 무제 침입 (BC 108)</text></g></g><g class="arrows" data-era="3"><g class="arwgrp" style="--c:var(--baekje);--ct:var(--baekje-t)"><path class="arw" d="M479.1 721.6 Q462.288 639.8 399.1 585.2" pathLength="1" marker-end="url(#ah-baekje)" style="--i:0"/><text class="albl" x="432.0" y="654.2" text-anchor="middle" style="--i:0">근초고왕 3만</text></g><g class="arwgrp" style="--c:var(--baekje);--ct:var(--baekje-t)"><path class="arw" d="M474.8 740.3 Q407.82 790.79 451 862.7" pathLength="1" marker-end="url(#ah-baekje)" style="--i:1"/><text class="albl" x="443.8" y="813.2" text-anchor="end" style="--i:1">마한 정복</text></g></g><g class="arrows" data-era="4"><g class="arwgrp" style="--c:var(--goguryeo);--ct:var(--goguryeo-t)"><path class="arw dash" d="M422.2 387 Q433.132 481.696 393.3 568.3" pathLength="1" marker-end="url(#ah-goguryeo)" style="--i:0"/><text class="albl" x="438.7" y="518.7" text-anchor="middle" style="--i:0">평양 천도 427</text></g><g class="arwgrp" style="--c:var(--goguryeo);--ct:var(--goguryeo-t)"><path class="arw" d="M396.2 592.6 Q458.68 634.83 474.8 708.5" pathLength="1" marker-end="url(#ah-goguryeo)" style="--i:1"/><text class="albl" x="435.8" y="662.3" text-anchor="end" style="--i:1">한성 함락 475</text></g><g class="arwgrp" style="--c:var(--baekje);--ct:var(--baekje-t)"><path class="arw dash" d="M481.3 727.2 Q500.38 768.904 488.5 813.2" pathLength="1" marker-end="url(#ah-baekje)" style="--i:2"/><text class="albl" x="509.1" y="780.0" text-anchor="start" style="--i:2">웅진 천도</text></g></g><g class="arrows" data-era="5"><g class="arwgrp" style="--c:var(--silla);--ct:var(--silla-t)"><path class="arw" d="M627.7 865.5 Q525.842 810.564 474.8 706.7" pathLength="1" marker-end="url(#ah-silla)" style="--i:0"/><text class="albl" x="454.6" y="676.7" text-anchor="middle" style="--i:0">한강 장악</text></g><g class="arwgrp" style="--c:var(--baekje);--ct:var(--baekje-t)"><path class="arw" d="M469.1 847.8 Q491.818 829.986 520.3 834.7" pathLength="1" marker-end="url(#ah-baekje)" style="--i:1"/></g><g class="arwgrp" style="--c:var(--silla);--ct:var(--silla-t)"><path class="arw dash" d="M647.2 852.4 Q615.92 879.115 575.1 884.2" pathLength="1" marker-end="url(#ah-silla)" style="--i:2"/><text class="albl" x="613.0" y="858.5" text-anchor="start" style="--i:2">대가야 병합</text></g></g><g class="arrows" data-era="6"><g class="arwgrp" style="--c:var(--tang);--ct:var(--tang-t)"><path class="arw" d="M274.4 315.1 Q338.28 405 354.4 514.1" pathLength="1" marker-end="url(#ah-tang)" style="--i:0"/><text class="albl" x="346.1" y="389.6" text-anchor="end" style="--i:0">수 별동대 30만</text></g><g class="arwgrp" style="--c:var(--tang);--ct:var(--tang-t)"><path class="arw dash" d="M177 616.9 Q280.182 623.896 375.3 583.3" pathLength="1" marker-end="url(#ah-tang)" style="--i:1"/><text class="albl" x="292.6" y="633.8" text-anchor="middle" style="--i:1">수 양제 본대</text></g><g class="arwgrp" style="--c:var(--goguryeo);--ct:var(--goguryeo-t)"><path class="arw" d="M360.2 508.5 Q313.83 474.56 293.8 420.7" pathLength="1" marker-end="url(#ah-goguryeo)" style="--i:2"/><text class="albl" x="301.3" y="484.1" text-anchor="middle" style="--i:2">을지문덕 반격</text></g></g><g class="arrows" data-era="7"><g class="arwgrp" style="--c:var(--tang);--ct:var(--tang-t)"><path class="arw" d="M65.2 439.4 Q119.452 441.488 166.9 415.1" pathLength="1" marker-end="url(#ah-tang)" style="--i:0"/><text class="albl" x="112.1" y="462.1" text-anchor="middle" style="--i:0">당 태종 10만</text></g><g class="arwgrp" style="--c:var(--silla);--ct:var(--silla-t)"><path class="arw" d="M647.2 729.1 Q604.34 687.144 593.8 628.1" pathLength="1" marker-end="url(#ah-silla)" style="--i:1"/><text class="albl" x="582.4" y="698.8" text-anchor="middle" style="--i:1">신라 동해안 공격</text></g></g><g class="arrows" data-era="8"><g class="arwgrp" style="--c:var(--silla);--ct:var(--silla-t)"><path class="arw" d="M631.3 863.7 Q550.34 881.99 479.1 839.4" pathLength="1" marker-end="url(#ah-silla)" style="--i:0"/><text class="albl" x="540.9" y="887.0" text-anchor="middle" style="--i:0">김유신 5만</text></g><g class="arwgrp" style="--c:var(--tang);--ct:var(--tang-t)"><path class="arw" d="M252.7 859.9 Q366.284 883.9 472.7 837.5" pathLength="1" marker-end="url(#ah-tang)" style="--i:1"/><text class="albl" x="341.7" y="847.9" text-anchor="middle" style="--i:1">소정방 13만</text></g></g><g class="arrows" data-era="9"><g class="arwgrp" style="--c:var(--tang);--ct:var(--tang-t)"><path class="arw" d="M231.1 347.8 Q339.302 438.446 384.7 572.1" pathLength="1" marker-end="url(#ah-tang)" style="--i:0"/><text class="albl" x="319.3" y="400.1" text-anchor="middle" style="--i:0">당 이적 남하</text></g><g class="arwgrp" style="--c:var(--tang);--ct:var(--tang-t)"><path class="arw dash" d="M234.7 607.6 Q297.96 590.06 363.1 598.2" pathLength="1" marker-end="url(#ah-tang)" style="--i:1"/><text class="albl" x="297.0" y="576.5" text-anchor="middle" style="--i:1">당 수군</text></g><g class="arwgrp" style="--c:var(--silla);--ct:var(--silla-t)"><path class="arw" d="M481.3 710.4 Q461.37 634.602 397.7 588.9" pathLength="1" marker-end="url(#ah-silla)" style="--i:2"/><text class="albl" x="468.6" y="629.7" text-anchor="middle" style="--i:2">신라군 북진</text></g></g><g class="arrows" data-era="10"><g class="arwgrp" style="--c:var(--tang);--ct:var(--tang-t)"><path class="arw" d="M459.7 607.6 Q478.576 630.726 484.9 659.9" pathLength="1" marker-end="url(#ah-tang)" style="--i:0"/><text class="albl" x="489.9" y="625.3" text-anchor="end" style="--i:0">당 이근행 675</text></g><g class="arwgrp" style="--c:var(--tang);--ct:var(--tang-t)"><path class="arw dash" d="M259.9 831.9 Q353.452 818.808 440.2 856.2" pathLength="1" marker-end="url(#ah-tang)" style="--i:1"/><text class="albl" x="345.3" y="806.5" text-anchor="middle" style="--i:1">설인귀 수군 676</text></g><g class="arwgrp" style="--c:var(--silla);--ct:var(--silla-t)"><path class="arw" d="M364.5 895.4 Q408.35 892.35 438 859.9" pathLength="1" marker-end="url(#ah-silla)" style="--i:2"/><text class="albl" x="413.5" y="903.0" text-anchor="middle" style="--i:2">신라 수군 시득</text></g><path class="uline" d="M355.8 607.6C363.9 605.4 389.5 598.1 404.2 594.5C418.9 590.9 431.2 589.2 443.8 586.1C456.4 583.0 468.2 579.4 479.9 575.8C491.6 572.2 508.1 566.5 513.8 564.6"/></g><g class="arrows" data-era="11"><g class="arwgrp" style="--c:var(--balhae);--ct:var(--balhae-t)"><path class="arw dash" d="M198.6 371.1 Q347.196 220.53 555.6 184.2" pathLength="1" marker-end="url(#ah-balhae)" style="--i:0"/><text class="albl" x="351.0" y="227.8" text-anchor="middle" style="--i:0">대조영 이동 → 동모산</text></g></g><g class="arrows" data-era="12"><g class="arwgrp" style="--c:var(--goryeo);--ct:var(--goryeo-t)"><path class="arw" d="M451 684.2 Q491.432 777.93 570 843.1" pathLength="1" marker-end="url(#ah-goryeo)" style="--i:0"/><text class="albl" x="518.6" y="757.6" text-anchor="middle" style="--i:0">왕건 진격 (936)</text></g></g><g class="arrows" data-era="13"><g class="arwgrp" style="--c:var(--khitan);--ct:var(--khitan-t)"><path class="arw" d="M169.8 207.6 Q305.588 310.688 368.1 469.3" pathLength="1" marker-end="url(#ah-khitan)" style="--i:0"/><text class="albl" x="267.1" y="343.1" text-anchor="middle" style="--i:0">소손녕 80만 (993)</text></g><g class="arwgrp" style="--c:var(--goryeo);--ct:var(--goryeo-t)"><path class="arw" d="M447.4 670.2 Q421.814 567.274 346.5 492.6" pathLength="1" marker-end="url(#ah-goryeo)" style="--i:1"/><text class="albl" x="404.2" y="590.8" text-anchor="middle" style="--i:1">서희 담판 → 강동 6주</text></g></g><g class="arrows" data-era="14"><g class="arwgrp" style="--c:var(--khitan);--ct:var(--khitan-t)"><path class="arw" d="M184.2 235.6 Q301.709 324.779 360.9 459.9" pathLength="1" marker-end="url(#ah-khitan)" style="--i:0"/><text class="albl" x="296.6" y="309.8" text-anchor="middle" style="--i:0">소배압 10만 (1018)</text></g><g class="arwgrp" style="--c:var(--goryeo);--ct:var(--goryeo-t)"><path class="arw" d="M443.8 665.5 Q421.825 565.037 353.7 488" pathLength="1" marker-end="url(#ah-goryeo)" style="--i:1"/><text class="albl" x="404.2" y="595.4" text-anchor="middle" style="--i:1">강감찬 반격 → 귀주대첩</text></g></g><g class="arrows" data-era="15"><g class="arwgrp" style="--c:var(--jurchen);--ct:var(--jurchen-t)"><path class="arw" d="M645.7 338.4 Q603.4 417.32 534 473.9" pathLength="1" marker-end="url(#ah-jurchen)" style="--i:0"/><text class="albl" x="584.9" y="391.3" text-anchor="middle" style="--i:0">여진 남하 (1104)</text></g><g class="arwgrp" style="--c:var(--goryeo);--ct:var(--goryeo-t)"><path class="arw" d="M447.4 660.9 Q536.212 575.938 559.2 455.2" pathLength="1" marker-end="url(#ah-goryeo)" style="--i:1"/><text class="albl" x="539.1" y="577.5" text-anchor="middle" style="--i:1">윤관 별무반 정벌 (1107)</text></g></g><g class="arrows" data-era="16"><g class="arwgrp" style="--c:var(--mongol);--ct:var(--mongol-t)"><path class="arw" d="M234.7 216.9 Q326.96 323.256 360.9 459.9" pathLength="1" marker-end="url(#ah-mongol)" style="--i:0"/><text class="albl" x="327.0" y="307.2" text-anchor="middle" style="--i:0">몽골 1차 침입 (1231)</text></g><g class="arwgrp" style="--c:var(--goryeo);--ct:var(--goryeo-t)"><path class="arw dash" d="M438 710.4 Q387.386 848.76 426.5 990.8" pathLength="1" marker-end="url(#ah-goryeo)" style="--i:1"/><text class="albl" x="429.8" y="850.5" text-anchor="middle" style="--i:1">삼별초 → 진도 (1270)</text></g><g class="arwgrp" style="--c:var(--goryeo);--ct:var(--goryeo-t)"><path class="arw dash" d="M443.8 1016.9 Q461.994 1026.45 476.3 1041.2" pathLength="1" marker-end="url(#ah-goryeo)" style="--i:2"/><text class="albl" x="519.5" y="1037.5" text-anchor="middle" style="--i:2">→ 제주 (1272)</text></g></g><g class="arrows" data-era="17"></g><g class="arrows" data-era="18"><g class="arwgrp" style="--c:var(--japan);--ct:var(--japan-t)"><path class="arw" d="M645.7 927.2 Q508.847 757.222 393.3 572.1" pathLength="1" marker-end="url(#ah-japan)" style="--i:0"/><text class="albl" x="484.4" y="668.4" text-anchor="middle" style="--i:0">왜군 북진 (1592.4~6)</text></g></g><g class="arrows" data-era="19"><g class="arwgrp" style="--c:var(--qing);--ct:var(--qing-t)"><path class="arw" d="M256.3 366.5 Q318.95 417.15 357.3 488" pathLength="1" marker-end="url(#ah-qing)" style="--i:0"/><text class="albl" x="216.7" y="333.7" text-anchor="middle" style="--i:0">후금 침입 (1627)</text></g><g class="arwgrp" style="--c:var(--qing);--ct:var(--qing-t)"><path class="arw" d="M205.9 263.6 Q373.198 428.57 447.4 651.5" pathLength="1" marker-end="url(#ah-qing)" style="--i:1"/><text class="albl" x="278.0" y="375.8" text-anchor="middle" style="--i:1">청 태종 12만 (1636)</text></g></g><g class="arrows" data-era="20"><g class="arwgrp" style="--c:var(--west);--ct:var(--west-t)"><path class="arw" d="M148.2 684.2 Q288.2 669.492 425.8 699.2" pathLength="1" marker-end="url(#ah-west)" style="--i:0"/><text class="albl" x="223.9" y="623.5" text-anchor="middle" style="--i:0">프랑스 함대 (1866)</text></g><g class="arwgrp" style="--c:var(--west);--ct:var(--west-t)"><path class="arw" d="M133.7 777.7 Q285.582 764.618 425.8 704.8" pathLength="1" marker-end="url(#ah-west)" style="--i:1"/><text class="albl" x="249.1" y="833.8" text-anchor="middle" style="--i:1">미국 함대 (1871)</text></g></g><g class="arrows" data-era="21"><g class="arwgrp" style="--c:var(--army);--ct:var(--army-t)"><path class="arw dash" d="M541.2 618.8 Q638.306 444.44 645.7 245" pathLength="1" marker-end="url(#ah-army)" style="--i:0"/><text class="albl" x="634.9" y="417.9" text-anchor="end" style="--i:0">독립군 기지로 이동 (1910년대)</text></g><g class="arwgrp" style="--c:var(--army);--ct:var(--army-t)"><path class="arw" d="M627.7 156.2 Q655.774 166.754 676 188.9" pathLength="1" marker-end="url(#ah-army)" style="--i:1"/><text class="albl" x="577.2" y="184.2" text-anchor="end" style="--i:1">홍범도 → 봉오동 (1920.6)</text></g><g class="arwgrp" style="--c:var(--army);--ct:var(--army-t)"><path class="arw" d="M642.1 160.8 Q621.08 200.38 616.9 245" pathLength="1" marker-end="url(#ah-army)" style="--i:2"/><text class="albl" x="479.9" y="149.6" text-anchor="middle" style="--i:2">김좌진 → 청산리 (1920.10)</text></g></g><g class="arrows" data-era="22"><path class="uline" d="M371.7 674.9 L620.5 674.9"/></g><g class="arrows" data-era="23"><g class="arwgrp" style="--c:var(--dprk);--ct:var(--dprk-t)"><path class="arw" d="M523.1 645 Q565.24 752.288 580.8 866.5" pathLength="1" marker-end="url(#ah-dprk)" style="--i:0"/><text class="albl" x="620.5" y="530.0" text-anchor="middle" style="--i:0">북한군 남침 (1950.6.25)</text></g><g class="arwgrp" style="--c:var(--rok);--ct:var(--rok-t)"><path class="arw dash" d="M364.5 768.3 Q406.502 753.458 443.8 729.1" pathLength="1" marker-end="url(#ah-rok)" style="--i:1"/></g><g class="arwgrp" style="--c:var(--rok);--ct:var(--rok-t)"><path class="arw" d="M469.1 701 Q443.072 564.958 342.9 469.3" pathLength="1" marker-end="url(#ah-rok)" style="--i:2"/><text class="albl" x="324.8" y="600.1" text-anchor="end" style="--i:2">서울 수복 → 압록강 (10월)</text></g><g class="arwgrp" style="--c:var(--dprk);--ct:var(--dprk-t)"><path class="arw dash" d="M375.3 478.6 Q465.54 599.456 479.9 749.6" pathLength="1" marker-end="url(#ah-dprk)" style="--i:3"/></g><path class="uline warn" d="M620.5 947.8C619.6 945.6 618.2 939.7 615.4 934.7C612.6 929.7 608.9 922.6 603.9 917.9C598.9 913.2 590.0 911.4 585.2 906.7C580.4 902.0 574.6 895.7 575.1 889.8C575.6 883.9 587.5 877.6 588.0 871.1C588.5 864.6 581.5 858.4 577.9 850.6C574.3 842.8 564.1 830.3 566.4 824.4C568.7 818.5 583.7 819.8 591.6 815.1C599.5 810.4 610.3 799.5 614.0 796.4"/></g><g class="arrows" data-era="24"><path class="uline" d="M440.9 698.2C443.8 696.5 452.3 691.3 458.2 688.0C464.1 684.7 470.3 681.4 476.3 678.6C482.3 675.8 488.3 673.9 494.3 671.1C500.3 668.3 506.3 665.8 512.3 661.8C518.3 657.8 523.9 652.4 530.3 646.8C536.7 641.2 544.5 633.1 550.5 628.1C556.5 623.1 561.8 618.0 566.4 616.9C571.0 615.8 576.0 620.8 577.9 621.6"/></g></g><g class="pins"><g class="pin" data-era="0" data-id="j1a" role="button" tabindex="0" aria-label="비파형 동검 (청동기 문화) (청동기) — 눌러서 설명 보기" style="--fc:var(--gojoseon)"><circle class="pulse" cx="220.3" cy="343.1" r="25"/><circle class="hit" cx="220.3" cy="343.1" r="48"/><circle class="dot" cx="220.3" cy="343.1" r="23"/><text class="pnum" x="220.3" y="351.6">1</text><text class="plbl" x="190.3" y="351.1" text-anchor="end">비파형 동검</text></g><g class="pin" data-era="0" data-id="j1b" role="button" tabindex="0" aria-label="8조법과 왕검성 (청동기) — 눌러서 설명 보기" style="--fc:var(--gojoseon)"><circle class="pulse" cx="389.7" cy="578.6" r="25"/><circle class="hit" cx="389.7" cy="578.6" r="48"/><circle class="dot" cx="389.7" cy="578.6" r="23"/><text class="pnum" x="389.7" y="587.1">2</text><text class="plbl" x="419.7" y="585.6" text-anchor="start">8조법</text></g><g class="pin" data-era="0" data-id="j1c" role="button" tabindex="0" aria-label="세형 동검 (한반도 전파) (청동기 후기) — 눌러서 설명 보기" style="--fc:var(--gojoseon)"><circle class="pulse" cx="523.1" cy="777.7" r="25"/><circle class="hit" cx="523.1" cy="777.7" r="48"/><circle class="dot" cx="523.1" cy="777.7" r="23"/><text class="pnum" x="523.1" y="786.2">3</text><text class="plbl" x="553.1" y="784.7" text-anchor="start">세형 동검</text></g><g class="pin" data-era="1" data-id="j2a" role="button" tabindex="0" aria-label="기원전 194 · 위만 집권 (BC 194) — 눌러서 설명 보기" style="--fc:var(--gojoseon)"><circle class="pulse" cx="389.7" cy="578.6" r="25"/><circle class="hit" cx="389.7" cy="578.6" r="48"/><circle class="dot" cx="389.7" cy="578.6" r="23"/><text class="pnum" x="389.7" y="587.1">1</text><text class="plbl" x="419.7" y="585.6" text-anchor="start">위만 집권</text></g><g class="pin" data-era="1" data-id="j2b" role="button" tabindex="0" aria-label="철기 문화 본격 수용 (BC 2세기) — 눌러서 설명 보기" style="--fc:var(--gojoseon)"><circle class="pulse" cx="263.5" cy="249.6" r="25"/><circle class="hit" cx="263.5" cy="249.6" r="48"/><circle class="dot" cx="263.5" cy="249.6" r="23"/><text class="pnum" x="263.5" y="258.1">2</text><text class="plbl" x="293.5" y="256.6" text-anchor="start">철기 수용</text></g><g class="pin" data-era="1" data-id="j2c" role="button" tabindex="0" aria-label="중계무역 번성 (BC 2세기) — 눌러서 설명 보기" style="--fc:var(--gojoseon)"><circle class="pulse" cx="303.2" cy="511.3" r="25"/><circle class="hit" cx="303.2" cy="511.3" r="48"/><circle class="dot" cx="303.2" cy="511.3" r="23"/><text class="pnum" x="303.2" y="519.8">3</text><text class="plbl" x="273.2" y="519.3" text-anchor="end">중계무역</text></g><g class="pin" data-era="2" data-id="j3a" role="button" tabindex="0" aria-label="기원전 108 · 고조선 멸망 (BC 108) — 눌러서 설명 보기" style="--fc:var(--han)"><circle class="pulse" cx="389.7" cy="578.6" r="25"/><circle class="hit" cx="389.7" cy="578.6" r="48"/><circle class="dot" cx="389.7" cy="578.6" r="23"/><text class="pnum" x="389.7" y="587.1">1</text><text class="plbl" x="419.7" y="585.6" text-anchor="start">고조선 멸망</text></g><g class="pin" data-era="2" data-id="j3b" role="button" tabindex="0" aria-label="한사군 설치 (BC 108) — 눌러서 설명 보기" style="--fc:var(--han)"><circle class="pulse" cx="303.2" cy="427.2" r="25"/><circle class="hit" cx="303.2" cy="427.2" r="48"/><circle class="dot" cx="303.2" cy="427.2" r="23"/><text class="pnum" x="303.2" y="435.7">2</text><text class="plbl" x="273.2" y="435.2" text-anchor="end">한사군 설치</text></g><g class="pin" data-era="2" data-id="j3c" role="button" tabindex="0" aria-label="삼한 (마한·진한·변한) (BC 1세기) — 눌러서 설명 보기" style="--fc:var(--mahan)"><circle class="pulse" cx="479.9" cy="922.5" r="25"/><circle class="hit" cx="479.9" cy="922.5" r="48"/><circle class="dot" cx="479.9" cy="922.5" r="23"/><text class="pnum" x="479.9" y="931">3</text><text class="plbl" x="479.9" y="966.5" text-anchor="middle">삼한</text></g><g class="pin" data-era="3" data-id="e1a" role="button" tabindex="0" aria-label="평양성 공격 (371년) — 눌러서 설명 보기" style="--fc:var(--goguryeo)"><circle class="pulse" cx="389.7" cy="578.6" r="25"/><circle class="hit" cx="389.7" cy="578.6" r="48"/><circle class="dot" cx="389.7" cy="578.6" r="23"/><text class="pnum" x="389.7" y="587.1">1</text><text class="plbl" x="419.7" y="585.6" text-anchor="start">평양성</text></g><g class="pin" data-era="3" data-id="e1b" role="button" tabindex="0" aria-label="마한 정복 (4세기 후반) — 눌러서 설명 보기" style="--fc:var(--baekje)"><circle class="pulse" cx="447.4" cy="876.7" r="25"/><circle class="hit" cx="447.4" cy="876.7" r="48"/><circle class="dot" cx="447.4" cy="876.7" r="23"/><text class="pnum" x="447.4" y="885.2">2</text><text class="plbl" x="447.4" y="926.7" text-anchor="middle">마한</text></g><g class="pin" data-era="3" data-id="e1c" role="button" tabindex="0" aria-label="동진과 외교 · 《서기》 (372·375년) — 눌러서 설명 보기" style="--fc:var(--baekje)"><circle class="pulse" cx="478.4" cy="716.9" r="25"/><circle class="hit" cx="478.4" cy="716.9" r="48"/><circle class="dot" cx="478.4" cy="716.9" r="23"/><text class="pnum" x="478.4" y="725.4">3</text><text class="plbl" x="478.4" y="684.9" text-anchor="middle">한성</text></g><g class="pin" data-era="4" data-id="e2a" role="button" tabindex="0" aria-label="평양 천도 (427년) — 눌러서 설명 보기" style="--fc:var(--goguryeo)"><circle class="pulse" cx="389.7" cy="578.6" r="25"/><circle class="hit" cx="389.7" cy="578.6" r="48"/><circle class="dot" cx="389.7" cy="578.6" r="23"/><text class="pnum" x="389.7" y="587.1">1</text><text class="plbl" x="419.7" y="585.6" text-anchor="start">평양 천도</text></g><g class="pin" data-era="4" data-id="e2b" role="button" tabindex="0" aria-label="한성 함락 (475년) — 눌러서 설명 보기" style="--fc:var(--goguryeo)"><circle class="pulse" cx="478.4" cy="716.9" r="25"/><circle class="hit" cx="478.4" cy="716.9" r="48"/><circle class="dot" cx="478.4" cy="716.9" r="23"/><text class="pnum" x="478.4" y="725.4">2</text><text class="plbl" x="478.4" y="684.9" text-anchor="middle">한성 함락</text></g><g class="pin" data-era="4" data-id="e2c" role="button" tabindex="0" aria-label="광개토대왕릉비 (414년) — 눌러서 설명 보기" style="--fc:var(--goguryeo)"><circle class="pulse" cx="421.5" cy="380.5" r="25"/><circle class="hit" cx="421.5" cy="380.5" r="48"/><circle class="dot" cx="421.5" cy="380.5" r="23"/><text class="pnum" x="421.5" y="389">3</text><text class="plbl" x="451.5" y="387.5" text-anchor="start">광개토대왕릉비</text></g><g class="pin" data-era="5" data-id="e3a" role="button" tabindex="0" aria-label="관산성 전투 (554년) — 눌러서 설명 보기" style="--fc:var(--silla)"><circle class="pulse" cx="523.1" cy="833.8" r="25"/><circle class="hit" cx="523.1" cy="833.8" r="48"/><circle class="dot" cx="523.1" cy="833.8" r="23"/><text class="pnum" x="523.1" y="842.3">1</text><text class="plbl" x="493.1" y="815.8" text-anchor="end">관산성</text></g><g class="pin" data-era="5" data-id="e3b" role="button" tabindex="0" aria-label="대가야 병합 (562년) — 눌러서 설명 보기" style="--fc:var(--gaya)"><circle class="pulse" cx="570" cy="888" r="25"/><circle class="hit" cx="570" cy="888" r="48"/><circle class="dot" cx="570" cy="888" r="23"/><text class="pnum" x="570" y="896.5">2</text><text class="plbl" x="544" y="936" text-anchor="end">대가야</text></g><g class="pin" data-era="5" data-id="e3c" role="button" tabindex="0" aria-label="당항성 확보 (6세기 중엽) — 눌러서 설명 보기" style="--fc:var(--silla)"><circle class="pulse" cx="459.7" cy="763.7" r="25"/><circle class="hit" cx="459.7" cy="763.7" r="48"/><circle class="dot" cx="459.7" cy="763.7" r="23"/><text class="pnum" x="459.7" y="772.2">3</text><text class="plbl" x="429.7" y="771.7" text-anchor="end">당항성</text></g><g class="pin" data-era="6" data-id="e4a" role="button" tabindex="0" aria-label="살수대첩 (612년) — 눌러서 설명 보기" style="--fc:var(--goguryeo)"><circle class="pulse" cx="357.3" cy="520.7" r="25"/><circle class="hit" cx="357.3" cy="520.7" r="48"/><circle class="dot" cx="357.3" cy="520.7" r="23"/><text class="pnum" x="357.3" y="529.2">1</text><text class="plbl" x="327.3" y="514.7" text-anchor="end">살수</text></g><g class="pin" data-era="6" data-id="e4b" role="button" tabindex="0" aria-label="수 양제의 평양성 공방 (612년) — 눌러서 설명 보기" style="--fc:var(--goguryeo)"><circle class="pulse" cx="389.7" cy="578.6" r="25"/><circle class="hit" cx="389.7" cy="578.6" r="48"/><circle class="dot" cx="389.7" cy="578.6" r="23"/><text class="pnum" x="389.7" y="587.1">2</text><text class="plbl" x="419.7" y="585.6" text-anchor="start">평양성</text></g><g class="pin" data-era="7" data-id="e5a" role="button" tabindex="0" aria-label="안시성 전투 (645년) — 눌러서 설명 보기" style="--fc:var(--goguryeo)"><circle class="pulse" cx="175.6" cy="415.1" r="25"/><circle class="hit" cx="175.6" cy="415.1" r="48"/><circle class="dot" cx="175.6" cy="415.1" r="23"/><text class="pnum" x="175.6" y="423.6">1</text><text class="plbl" x="205.6" y="422.1" text-anchor="start">안시성</text></g><g class="pin" data-era="7" data-id="e5b" role="button" tabindex="0" aria-label="요동성 함락 (645년) — 눌러서 설명 보기" style="--fc:var(--goguryeo)"><line class="leader" x1="203.7" y1="375.8" x2="240.5" y2="346.6"/><circle class="anchor" cx="203.7" cy="375.8" r="4.5"/><circle class="pulse" cx="261.7" cy="329.8" r="25"/><circle class="hit" cx="261.7" cy="329.8" r="48"/><circle class="dot" cx="261.7" cy="329.8" r="23"/><text class="pnum" x="261.7" y="338.3">2</text><text class="plbl" x="291.7" y="336.8" text-anchor="start">요동성</text></g><g class="pin" data-era="8" data-id="e6a" role="button" tabindex="0" aria-label="황산벌 전투 (660년) — 눌러서 설명 보기" style="--fc:var(--baekje)"><line class="leader" x1="494.3" y1="848.7" x2="441.3" y2="913.8"/><circle class="anchor" cx="494.3" cy="848.7" r="4.5"/><circle class="pulse" cx="424.3" cy="934.7" r="25"/><circle class="hit" cx="424.3" cy="934.7" r="48"/><circle class="dot" cx="424.3" cy="934.7" r="23"/><text class="pnum" x="424.3" y="943.2">1</text><text class="plbl" x="394.3" y="942.7" text-anchor="end">황산벌</text></g><g class="pin" data-era="8" data-id="e6b" role="button" tabindex="0" aria-label="기벌포 상륙 (660년) — 눌러서 설명 보기" style="--fc:var(--baekje)"><line class="leader" x1="445.3" y1="856.2" x2="502.2" y2="913.1"/><circle class="anchor" cx="445.3" cy="856.2" r="4.5"/><circle class="pulse" cx="521.3" cy="932.2" r="25"/><circle class="hit" cx="521.3" cy="932.2" r="48"/><circle class="dot" cx="521.3" cy="932.2" r="23"/><text class="pnum" x="521.3" y="940.7">2</text><text class="plbl" x="521.3" y="980.2" text-anchor="middle">기벌포</text></g><g class="pin" data-era="8" data-id="e6c" role="button" tabindex="0" aria-label="사비성 함락 (660년) — 눌러서 설명 보기" style="--fc:var(--baekje)"><line class="leader" x1="473.4" y1="835.6" x2="406.5" y2="809.4"/><circle class="anchor" cx="473.4" cy="835.6" r="4.5"/><circle class="pulse" cx="381.4" cy="799.6" r="25"/><circle class="hit" cx="381.4" cy="799.6" r="48"/><circle class="dot" cx="381.4" cy="799.6" r="23"/><text class="pnum" x="381.4" y="808.1">3</text><text class="plbl" x="351.4" y="807.6" text-anchor="end">사비성</text></g><g class="pin" data-era="9" data-id="e7a" role="button" tabindex="0" aria-label="평양성 함락 (668년) — 눌러서 설명 보기" style="--fc:var(--goguryeo)"><circle class="pulse" cx="389.7" cy="578.6" r="25"/><circle class="hit" cx="389.7" cy="578.6" r="48"/><circle class="dot" cx="389.7" cy="578.6" r="23"/><text class="pnum" x="389.7" y="587.1">1</text><text class="plbl" x="419.7" y="585.6" text-anchor="start">평양성</text></g><g class="pin" data-era="9" data-id="e7b" role="button" tabindex="0" aria-label="연개소문 사후 내분 (666년) — 눌러서 설명 보기" style="--fc:var(--goguryeo)"><line class="leader" x1="364.5" y1="570.2" x2="334.9" y2="523.1"/><circle class="anchor" cx="364.5" cy="570.2" r="4.5"/><circle class="pulse" cx="320.5" cy="500.2" r="25"/><circle class="hit" cx="320.5" cy="500.2" r="48"/><circle class="dot" cx="320.5" cy="500.2" r="23"/><text class="pnum" x="320.5" y="508.7">2</text><text class="plbl" x="294.5" y="490.2" text-anchor="end">내분</text></g><g class="pin" data-era="10" data-id="e8a" role="button" tabindex="0" aria-label="매소성 전투 (675년) — 눌러서 설명 보기" style="--fc:var(--silla)"><circle class="pulse" cx="486.4" cy="663.7" r="25"/><circle class="hit" cx="486.4" cy="663.7" r="48"/><circle class="dot" cx="486.4" cy="663.7" r="23"/><text class="pnum" x="486.4" y="672.2">1</text><text class="plbl" x="456.4" y="657.7" text-anchor="end">매소성</text></g><g class="pin" data-era="10" data-id="e8b" role="button" tabindex="0" aria-label="기벌포 해전 (676년) — 눌러서 설명 보기" style="--fc:var(--silla)"><circle class="pulse" cx="445.3" cy="856.2" r="25"/><circle class="hit" cx="445.3" cy="856.2" r="48"/><circle class="dot" cx="445.3" cy="856.2" r="23"/><text class="pnum" x="445.3" y="864.7">2</text><text class="plbl" x="415.3" y="864.2" text-anchor="end">기벌포</text></g><g class="pin" data-era="10" data-id="e8c" role="button" tabindex="0" aria-label="삼국통일 완성 (676년) — 눌러서 설명 보기" style="--fc:var(--silla)"><circle class="pulse" cx="472.7" cy="576.7" r="25"/><circle class="hit" cx="472.7" cy="576.7" r="48"/><circle class="dot" cx="472.7" cy="576.7" r="23"/><text class="pnum" x="472.7" y="585.2">3</text><text class="plbl" x="502.7" y="584.7" text-anchor="start">통일 국경</text></g><g class="pin" data-era="11" data-id="n1a" role="button" tabindex="0" aria-label="698 · 대조영, 발해 건국 (698) — 눌러서 설명 보기" style="--fc:var(--balhae)"><circle class="pulse" cx="568.6" cy="173" r="25"/><circle class="hit" cx="568.6" cy="173" r="48"/><circle class="dot" cx="568.6" cy="173" r="23"/><text class="pnum" x="568.6" y="181.5">1</text><text class="plbl" x="598.6" y="180" text-anchor="start">발해 건국</text></g><g class="pin" data-era="11" data-id="n1b" role="button" tabindex="0" aria-label="통일신라 9주 5소경 (신문왕) — 눌러서 설명 보기" style="--fc:var(--silla)"><circle class="pulse" cx="580.8" cy="810.4" r="25"/><circle class="hit" cx="580.8" cy="810.4" r="48"/><circle class="dot" cx="580.8" cy="810.4" r="23"/><text class="pnum" x="580.8" y="818.9">2</text><text class="plbl" x="610.8" y="817.4" text-anchor="start">9주 5소경</text></g><g class="pin" data-era="11" data-id="n1c" role="button" tabindex="0" aria-label="발해 전성기 · 해동성국 (선왕) — 눌러서 설명 보기" style="--fc:var(--balhae)"><circle class="pulse" cx="636.3" cy="108.5" r="25"/><circle class="hit" cx="636.3" cy="108.5" r="48"/><circle class="dot" cx="636.3" cy="108.5" r="23"/><text class="pnum" x="636.3" y="117">3</text><text class="plbl" x="606.3" y="116.5" text-anchor="end">해동성국</text></g><g class="pin" data-era="12" data-id="n2a" role="button" tabindex="0" aria-label="918 · 왕건, 고려 건국 (918) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><circle class="pulse" cx="447.4" cy="677.7" r="25"/><circle class="hit" cx="447.4" cy="677.7" r="48"/><circle class="dot" cx="447.4" cy="677.7" r="23"/><text class="pnum" x="447.4" y="686.2">1</text><text class="plbl" x="417.4" y="685.7" text-anchor="end">고려 건국</text></g><g class="pin" data-era="12" data-id="n2b" role="button" tabindex="0" aria-label="900 후백제 건국 → 935 견훤 항복 (900·935) — 눌러서 설명 보기" style="--fc:var(--hubaekje)"><circle class="pulse" cx="490.7" cy="878.6" r="25"/><circle class="hit" cx="490.7" cy="878.6" r="48"/><circle class="dot" cx="490.7" cy="878.6" r="23"/><text class="pnum" x="490.7" y="887.1">2</text><text class="plbl" x="460.7" y="886.6" text-anchor="end">견훤 항복</text></g><g class="pin" data-era="12" data-id="n2c" role="button" tabindex="0" aria-label="936 · 일리천 전투 — 후삼국 통일 (936) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><circle class="pulse" cx="577.2" cy="850.6" r="25"/><circle class="hit" cx="577.2" cy="850.6" r="48"/><circle class="dot" cx="577.2" cy="850.6" r="23"/><text class="pnum" x="577.2" y="859.1">3</text><text class="plbl" x="577.2" y="896.6" text-anchor="middle">일리천</text></g><g class="pin" data-era="13" data-id="n3a" role="button" tabindex="0" aria-label="993 · 봉산 전투 — 선봉 패배 (993) — 눌러서 설명 보기" style="--fc:var(--khitan)"><line class="leader" x1="360.9" y1="488" x2="415.1" y2="458.8"/><circle class="anchor" cx="360.9" cy="488" r="4.5"/><circle class="pulse" cx="438.9" cy="446" r="25"/><circle class="hit" cx="438.9" cy="446" r="48"/><circle class="dot" cx="438.9" cy="446" r="23"/><text class="pnum" x="438.9" y="454.5">1</text><text class="plbl" x="468.9" y="453" text-anchor="start">봉산</text></g><g class="pin" data-era="13" data-id="n3b" role="button" tabindex="0" aria-label="993 · 안융진 전투 — 격퇴 (993) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><line class="leader" x1="351.5" y1="530" x2="290.6" y2="554.1"/><circle class="anchor" cx="351.5" cy="530" r="4.5"/><circle class="pulse" cx="265.5" cy="564" r="25"/><circle class="hit" cx="265.5" cy="564" r="48"/><circle class="dot" cx="265.5" cy="564" r="23"/><text class="pnum" x="265.5" y="572.5">2</text><text class="plbl" x="235.5" y="572" text-anchor="end">안융진</text></g><g class="pin" data-era="13" data-id="n3c" role="button" tabindex="0" aria-label="993 · 서희의 외교 담판 → 강동 6주 (993) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><circle class="pulse" cx="332" cy="483.3" r="25"/><circle class="hit" cx="332" cy="483.3" r="48"/><circle class="dot" cx="332" cy="483.3" r="23"/><text class="pnum" x="332" y="491.8">3</text><text class="plbl" x="332" y="527.3" text-anchor="middle">강동 6주</text></g><g class="pin" data-era="14" data-id="n4a" role="button" tabindex="0" aria-label="1019 · 귀주대첩 (1019) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><circle class="pulse" cx="346.5" cy="482.3" r="25"/><circle class="hit" cx="346.5" cy="482.3" r="48"/><circle class="dot" cx="346.5" cy="482.3" r="23"/><text class="pnum" x="346.5" y="490.8">1</text><text class="plbl" x="346.5" y="528.3" text-anchor="middle">귀주대첩</text></g><g class="pin" data-era="14" data-id="n4b" role="button" tabindex="0" aria-label="1018 · 흥화진 전투 (1018) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><line class="leader" x1="303.2" y1="483.3" x2="237.9" y2="473.4"/><circle class="anchor" cx="303.2" cy="483.3" r="4.5"/><circle class="pulse" cx="211.2" cy="469.3" r="25"/><circle class="hit" cx="211.2" cy="469.3" r="48"/><circle class="dot" cx="211.2" cy="469.3" r="23"/><text class="pnum" x="211.2" y="477.8">2</text><text class="plbl" x="181.2" y="477.3" text-anchor="end">흥화진</text></g><g class="pin" data-era="14" data-id="n4c" role="button" tabindex="0" aria-label="1010·1018 · 개경 위기 (1010·1018) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><circle class="pulse" cx="447.4" cy="677.7" r="25"/><circle class="hit" cx="447.4" cy="677.7" r="48"/><circle class="dot" cx="447.4" cy="677.7" r="23"/><text class="pnum" x="447.4" y="686.2">3</text><text class="plbl" x="417.4" y="685.7" text-anchor="end">개경 위기</text></g><g class="pin" data-era="15" data-id="n5a" role="button" tabindex="0" aria-label="1107 · 윤관의 별무반 정벌 (1107) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><circle class="pulse" cx="447.4" cy="677.7" r="25"/><circle class="hit" cx="447.4" cy="677.7" r="48"/><circle class="dot" cx="447.4" cy="677.7" r="23"/><text class="pnum" x="447.4" y="686.2">1</text><text class="plbl" x="417.4" y="685.7" text-anchor="end">별무반</text></g><g class="pin" data-era="15" data-id="n5b" role="button" tabindex="0" aria-label="1108 · 동북 9성 축조 (1108) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><circle class="pulse" cx="577.2" cy="427.2" r="25"/><circle class="hit" cx="577.2" cy="427.2" r="48"/><circle class="dot" cx="577.2" cy="427.2" r="23"/><text class="pnum" x="577.2" y="435.7">2</text><text class="plbl" x="607.2" y="434.2" text-anchor="start">동북 9성</text></g><g class="pin" data-era="15" data-id="n5c" role="button" tabindex="0" aria-label="1104 · 여진 남하 — 정주 침범 (1104) — 눌러서 설명 보기" style="--fc:var(--jurchen)"><circle class="pulse" cx="508.7" cy="520.7" r="25"/><circle class="hit" cx="508.7" cy="520.7" r="48"/><circle class="dot" cx="508.7" cy="520.7" r="23"/><text class="pnum" x="508.7" y="529.2">3</text><text class="plbl" x="538.7" y="527.7" text-anchor="start">정주 침범</text></g><g class="pin" data-era="16" data-id="n6a" role="button" tabindex="0" aria-label="1232 · 강화도 천도 (1232) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><circle class="pulse" cx="438" cy="701" r="25"/><circle class="hit" cx="438" cy="701" r="48"/><circle class="dot" cx="438" cy="701" r="23"/><text class="pnum" x="438" y="709.5">1</text><text class="plbl" x="408" y="709" text-anchor="end">강화 천도</text></g><g class="pin" data-era="16" data-id="n6b" role="button" tabindex="0" aria-label="1231~1232 · 귀주성 항전 (1231–32) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><circle class="pulse" cx="346.5" cy="482.3" r="25"/><circle class="hit" cx="346.5" cy="482.3" r="48"/><circle class="dot" cx="346.5" cy="482.3" r="23"/><text class="pnum" x="346.5" y="490.8">2</text><text class="plbl" x="316.5" y="490.3" text-anchor="end">귀주성</text></g><g class="pin" data-era="16" data-id="n6c" role="button" tabindex="0" aria-label="1232 · 처인성 전투 — 김윤후 (1232) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><line class="leader" x1="494.3" y1="745.9" x2="474.0" y2="757.0"/><circle class="anchor" cx="494.3" cy="745.9" r="4.5"/><circle class="pulse" cx="450.3" cy="769.9" r="25"/><circle class="hit" cx="450.3" cy="769.9" r="48"/><circle class="dot" cx="450.3" cy="769.9" r="23"/><text class="pnum" x="450.3" y="778.4">3</text><text class="plbl" x="480.3" y="776.9" text-anchor="start">처인성</text></g><g class="pin" data-era="16" data-id="n6d" role="button" tabindex="0" aria-label="1270~1273 · 삼별초 항쟁 (1270–73) — 눌러서 설명 보기" style="--fc:var(--goryeo)"><circle class="pulse" cx="426.5" cy="1003.9" r="25"/><circle class="hit" cx="426.5" cy="1003.9" r="48"/><circle class="dot" cx="426.5" cy="1003.9" r="23"/><text class="pnum" x="426.5" y="1012.4">4</text><text class="plbl" x="396.5" y="1010.9" text-anchor="end">삼별초</text></g><g class="pin" data-era="17" data-id="c1a" role="button" tabindex="0" aria-label="조선 건국 · 한양 천도 (1392·1394) — 눌러서 설명 보기" style="--fc:var(--joseon)"><circle class="pulse" cx="478.4" cy="716.9" r="25"/><circle class="hit" cx="478.4" cy="716.9" r="48"/><circle class="dot" cx="478.4" cy="716.9" r="23"/><text class="pnum" x="478.4" y="725.4">1</text><text class="plbl" x="478.4" y="682.9" text-anchor="middle">한양 천도</text></g><g class="pin" data-era="17" data-id="c1b" role="button" tabindex="0" aria-label="4군 — 최윤덕, 압록강 상류 개척 (1433) — 눌러서 설명 보기" style="--fc:var(--joseon)"><circle class="pulse" cx="422.2" cy="408.5" r="25"/><circle class="hit" cx="422.2" cy="408.5" r="48"/><circle class="dot" cx="422.2" cy="408.5" r="23"/><text class="pnum" x="422.2" y="417">2</text><text class="plbl" x="392.2" y="416.5" text-anchor="end">4군</text></g><g class="pin" data-era="17" data-id="c1c" role="button" tabindex="0" aria-label="6진 — 김종서, 두만강 개척 (1433~) — 눌러서 설명 보기" style="--fc:var(--joseon)"><circle class="pulse" cx="699.8" cy="230.9" r="25"/><circle class="hit" cx="699.8" cy="230.9" r="48"/><circle class="dot" cx="699.8" cy="230.9" r="23"/><text class="pnum" x="699.8" y="239.4">3</text><text class="plbl" x="729.8" y="238.9" text-anchor="start">6진</text></g><g class="pin" data-era="18" data-id="c2a" role="button" tabindex="0" aria-label="부산진성 함락 — 왜군 상륙 (1592) — 눌러서 설명 보기" style="--fc:var(--japan)"><circle class="pulse" cx="627" cy="943.1" r="25"/><circle class="hit" cx="627" cy="943.1" r="48"/><circle class="dot" cx="627" cy="943.1" r="23"/><text class="pnum" x="627" y="951.6">1</text><text class="plbl" x="657" y="950.1" text-anchor="start">부산진</text></g><g class="pin" data-era="18" data-id="c2b" role="button" tabindex="0" aria-label="한산도 대첩 (1592) — 눌러서 설명 보기" style="--fc:var(--joseon)"><line class="leader" x1="591.6" y1="975.8" x2="600.0" y2="987.7"/><circle class="anchor" cx="591.6" cy="975.8" r="4.5"/><circle class="pulse" cx="615.6" cy="1009.8" r="25"/><circle class="hit" cx="615.6" cy="1009.8" r="48"/><circle class="dot" cx="615.6" cy="1009.8" r="23"/><text class="pnum" x="615.6" y="1018.3">2</text><text class="plbl" x="645.6" y="1017.8" text-anchor="start">한산도</text></g><g class="pin" data-era="18" data-id="c2c" role="button" tabindex="0" aria-label="행주 대첩 (1593) — 눌러서 설명 보기" style="--fc:var(--joseon)"><line class="leader" x1="467.6" y1="709.5" x2="414.8" y2="729.8"/><circle class="anchor" cx="467.6" cy="709.5" r="4.5"/><circle class="pulse" cx="389.6" cy="739.5" r="25"/><circle class="hit" cx="389.6" cy="739.5" r="48"/><circle class="dot" cx="389.6" cy="739.5" r="23"/><text class="pnum" x="389.6" y="748">3</text><text class="plbl" x="355.6" y="747.5" text-anchor="end">행주</text></g><g class="pin" data-era="18" data-id="c2d" role="button" tabindex="0" aria-label="명량 대첩 (1597) — 눌러서 설명 보기" style="--fc:var(--joseon)"><circle class="pulse" cx="438" cy="997.3" r="25"/><circle class="hit" cx="438" cy="997.3" r="48"/><circle class="dot" cx="438" cy="997.3" r="23"/><text class="pnum" x="438" y="1005.8">4</text><text class="plbl" x="410" y="1005.3" text-anchor="end">명량</text></g><g class="pin" data-era="18" data-id="c2e" role="button" tabindex="0" aria-label="노량 해전 — 이순신 전사 (1598) — 눌러서 설명 보기" style="--fc:var(--joseon)"><circle class="pulse" cx="548.4" cy="969.3" r="25"/><circle class="hit" cx="548.4" cy="969.3" r="48"/><circle class="dot" cx="548.4" cy="969.3" r="23"/><text class="pnum" x="548.4" y="977.8">5</text><text class="plbl" x="548.4" y="937.3" text-anchor="middle">노량</text></g><g class="pin" data-era="19" data-id="c3a" role="button" tabindex="0" aria-label="정묘호란 — 후금의 침입 (1627) — 눌러서 설명 보기" style="--fc:var(--qing)"><circle class="pulse" cx="303.2" cy="480.5" r="25"/><circle class="hit" cx="303.2" cy="480.5" r="48"/><circle class="dot" cx="303.2" cy="480.5" r="23"/><text class="pnum" x="303.2" y="489">1</text><text class="plbl" x="273.2" y="488.5" text-anchor="end">정묘호란</text></g><g class="pin" data-era="19" data-id="c3b" role="button" tabindex="0" aria-label="병자호란 — 남한산성 45일 (1636–37) — 눌러서 설명 보기" style="--fc:var(--joseon)"><line class="leader" x1="491.4" y1="725.3" x2="544.7" y2="717.3"/><circle class="anchor" cx="491.4" cy="725.3" r="4.5"/><circle class="pulse" cx="571.4" cy="713.3" r="25"/><circle class="hit" cx="571.4" cy="713.3" r="48"/><circle class="dot" cx="571.4" cy="713.3" r="23"/><text class="pnum" x="571.4" y="721.8">2</text><text class="plbl" x="601.4" y="721.3" text-anchor="start">남한산성</text></g><g class="pin" data-era="19" data-id="c3c" role="button" tabindex="0" aria-label="삼전도 항복 (1637) — 눌러서 설명 보기" style="--fc:var(--qing)"><line class="leader" x1="484.2" y1="719.7" x2="413.7" y2="744.7"/><circle class="anchor" cx="484.2" cy="719.7" r="4.5"/><circle class="pulse" cx="388.2" cy="753.7" r="25"/><circle class="hit" cx="388.2" cy="753.7" r="48"/><circle class="dot" cx="388.2" cy="753.7" r="23"/><text class="pnum" x="388.2" y="762.2">3</text><text class="plbl" x="358.2" y="761.7" text-anchor="end">삼전도</text></g><g class="pin" data-era="20" data-id="c4a" role="button" tabindex="0" aria-label="병인양요 — 프랑스 함대 격퇴 (1866) — 눌러서 설명 보기" style="--fc:var(--west)"><line class="leader" x1="438" y1="701" x2="380.3" y2="672.8"/><circle class="anchor" cx="438" cy="701" r="4.5"/><circle class="pulse" cx="356" cy="661" r="25"/><circle class="hit" cx="356" cy="661" r="48"/><circle class="dot" cx="356" cy="661" r="23"/><text class="pnum" x="356" y="669.5">1</text><text class="plbl" x="326" y="669" text-anchor="end">병인양요</text></g><g class="pin" data-era="20" data-id="c4b" role="button" tabindex="0" aria-label="신미양요 — 미국 함대 격퇴 (1871) — 눌러서 설명 보기" style="--fc:var(--west)"><line class="leader" x1="438" y1="702.9" x2="358.7" y2="738.0"/><circle class="anchor" cx="438" cy="702.9" r="4.5"/><circle class="pulse" cx="334" cy="748.9" r="25"/><circle class="hit" cx="334" cy="748.9" r="48"/><circle class="dot" cx="334" cy="748.9" r="23"/><text class="pnum" x="334" y="757.4">2</text><text class="plbl" x="334" y="794.9" text-anchor="middle">신미양요</text></g><g class="pin" data-era="20" data-id="c4c" role="button" tabindex="0" aria-label="강화도조약 — 1876 개항 (1876) — 눌러서 설명 보기" style="--fc:var(--japan)"><line class="leader" x1="445.3" y1="706.7" x2="515.8" y2="653.0"/><circle class="anchor" cx="445.3" cy="706.7" r="4.5"/><circle class="pulse" cx="537.3" cy="636.7" r="25"/><circle class="hit" cx="537.3" cy="636.7" r="48"/><circle class="dot" cx="537.3" cy="636.7" r="23"/><text class="pnum" x="537.3" y="645.2">3</text><text class="plbl" x="567.3" y="644.7" text-anchor="start">강화도조약</text></g><g class="pin" data-era="21" data-id="c5a" role="button" tabindex="0" aria-label="1910 국권 피탈 — 한일 병합 (1910) — 눌러서 설명 보기" style="--fc:var(--japan)"><circle class="pulse" cx="478.4" cy="716.9" r="25"/><circle class="hit" cx="478.4" cy="716.9" r="48"/><circle class="dot" cx="478.4" cy="716.9" r="23"/><text class="pnum" x="478.4" y="725.4">1</text><text class="plbl" x="478.4" y="682.9" text-anchor="middle">국권 피탈</text></g><g class="pin" data-era="21" data-id="c5b" role="button" tabindex="0" aria-label="독립군 기지 — 간도·연해주 (1910년대) — 눌러서 설명 보기" style="--fc:var(--army)"><line class="leader" x1="655.1" y1="229.1" x2="668.8" y2="286.8"/><circle class="anchor" cx="655.1" cy="229.1" r="4.5"/><circle class="pulse" cx="675.1" cy="313.1" r="25"/><circle class="hit" cx="675.1" cy="313.1" r="48"/><circle class="dot" cx="675.1" cy="313.1" r="23"/><text class="pnum" x="675.1" y="321.6">2</text><text class="plbl" x="675.1" y="359.1" text-anchor="middle">간도·연해주 기지</text></g><g class="pin" data-era="21" data-id="c5c" role="button" tabindex="0" aria-label="봉오동 전투 — 홍범도 (1920) — 눌러서 설명 보기" style="--fc:var(--army)"><circle class="pulse" cx="678.6" cy="195.4" r="25"/><circle class="hit" cx="678.6" cy="195.4" r="48"/><circle class="dot" cx="678.6" cy="195.4" r="23"/><text class="pnum" x="678.6" y="203.9">3</text><text class="plbl" x="678.6" y="161.4" text-anchor="middle">봉오동</text></g><g class="pin" data-era="21" data-id="c5d" role="button" tabindex="0" aria-label="청산리 대첩 — 김좌진 (1920) — 눌러서 설명 보기" style="--fc:var(--army)"><circle class="pulse" cx="612" cy="260.8" r="25"/><circle class="hit" cx="612" cy="260.8" r="48"/><circle class="dot" cx="612" cy="260.8" r="23"/><text class="pnum" x="612" y="269.3">4</text><text class="plbl" x="582" y="268.8" text-anchor="end">청산리</text></g><g class="pin" data-era="22" data-id="c6a" role="button" tabindex="0" aria-label="8·15 광복 (1945) — 눌러서 설명 보기" style="--fc:var(--rok)"><line class="leader" x1="478.4" y1="716.9" x2="390.4" y2="671.3"/><circle class="anchor" cx="478.4" cy="716.9" r="4.5"/><circle class="pulse" cx="366.4" cy="658.9" r="25"/><circle class="hit" cx="366.4" cy="658.9" r="48"/><circle class="dot" cx="366.4" cy="658.9" r="23"/><text class="pnum" x="366.4" y="667.4">1</text><text class="plbl" x="336.4" y="666.9" text-anchor="end">8·15 광복</text></g><g class="pin" data-era="22" data-id="c6b" role="button" tabindex="0" aria-label="38선 분할 (1945) — 눌러서 설명 보기" style="--fc:var(--rok)"><circle class="pulse" cx="508.7" cy="674.9" r="25"/><circle class="hit" cx="508.7" cy="674.9" r="48"/><circle class="dot" cx="508.7" cy="674.9" r="23"/><text class="pnum" x="508.7" y="683.4">2</text><text class="plbl" x="508.7" y="644.9" text-anchor="middle">38선</text></g><g class="pin" data-era="22" data-id="c6c" role="button" tabindex="0" aria-label="대한민국 정부 수립 (1948) — 눌러서 설명 보기" style="--fc:var(--rok)"><line class="leader" x1="478.4" y1="716.9" x2="539.4" y2="679.1"/><circle class="anchor" cx="478.4" cy="716.9" r="4.5"/><circle class="pulse" cx="562.4" cy="664.9" r="25"/><circle class="hit" cx="562.4" cy="664.9" r="48"/><circle class="dot" cx="562.4" cy="664.9" r="23"/><text class="pnum" x="562.4" y="673.4">3</text><text class="plbl" x="592.4" y="672.9" text-anchor="start">정부 수립</text></g><g class="pin" data-era="23" data-id="c7a" role="button" tabindex="0" aria-label="6·25 남침 (1950) — 눌러서 설명 보기" style="--fc:var(--dprk)"><circle class="pulse" cx="505.1" cy="665.5" r="25"/><circle class="hit" cx="505.1" cy="665.5" r="48"/><circle class="dot" cx="505.1" cy="665.5" r="23"/><text class="pnum" x="505.1" y="674">1</text><text class="plbl" x="505.1" y="631.5" text-anchor="middle">6·25 남침</text></g><g class="pin" data-era="23" data-id="c7b" role="button" tabindex="0" aria-label="낙동강 방어선 (1950) — 눌러서 설명 보기" style="--fc:var(--rok)"><circle class="pulse" cx="584.4" cy="897.3" r="25"/><circle class="hit" cx="584.4" cy="897.3" r="48"/><circle class="dot" cx="584.4" cy="897.3" r="23"/><text class="pnum" x="584.4" y="905.8">2</text><text class="plbl" x="584.4" y="943.3" text-anchor="middle">낙동강 방어선</text></g><g class="pin" data-era="23" data-id="c7c" role="button" tabindex="0" aria-label="인천상륙작전 (1950) — 눌러서 설명 보기" style="--fc:var(--rok)"><line class="leader" x1="452.5" y1="726.3" x2="372.8" y2="764.6"/><circle class="anchor" cx="452.5" cy="726.3" r="4.5"/><circle class="pulse" cx="348.5" cy="776.3" r="25"/><circle class="hit" cx="348.5" cy="776.3" r="48"/><circle class="dot" cx="348.5" cy="776.3" r="23"/><text class="pnum" x="348.5" y="784.8">3</text><text class="plbl" x="318.5" y="784.3" text-anchor="end">인천상륙</text></g><g class="pin" data-era="23" data-id="c7d" role="button" tabindex="0" aria-label="서울 수복 · 압록강 진격 (1950) — 눌러서 설명 보기" style="--fc:var(--rok)"><circle class="pulse" cx="389.7" cy="579.5" r="25"/><circle class="hit" cx="389.7" cy="579.5" r="48"/><circle class="dot" cx="389.7" cy="579.5" r="23"/><text class="pnum" x="389.7" y="588">4</text><text class="plbl" x="389.7" y="545.5" text-anchor="middle">압록강 진격</text></g><g class="pin" data-era="23" data-id="c7e" role="button" tabindex="0" aria-label="1·4 후퇴 (1951) — 눌러서 설명 보기" style="--fc:var(--dprk)"><circle class="pulse" cx="478.4" cy="716.9" r="25"/><circle class="hit" cx="478.4" cy="716.9" r="48"/><circle class="dot" cx="478.4" cy="716.9" r="23"/><text class="pnum" x="478.4" y="725.4">5</text><text class="plbl" x="448.4" y="724.9" text-anchor="end">1·4 후퇴</text></g><g class="pin" data-era="24" data-id="c8a" role="button" tabindex="0" aria-label="1953 정전협정 (판문점) (1953) — 눌러서 설명 보기" style="--fc:var(--rok)"><line class="leader" x1="456.8" y1="679.5" x2="395.9" y2="655.4"/><circle class="anchor" cx="456.8" cy="679.5" r="4.5"/><circle class="pulse" cx="370.8" cy="645.5" r="25"/><circle class="hit" cx="370.8" cy="645.5" r="48"/><circle class="dot" cx="370.8" cy="645.5" r="23"/><text class="pnum" x="370.8" y="654">1</text><text class="plbl" x="340.8" y="653.5" text-anchor="end">정전협정</text></g><g class="pin" data-era="24" data-id="c8b" role="button" tabindex="0" aria-label="휴전선 · 비무장지대(DMZ) (1953) — 눌러서 설명 보기" style="--fc:var(--rok)"><circle class="pulse" cx="570" cy="623.5" r="25"/><circle class="hit" cx="570" cy="623.5" r="48"/><circle class="dot" cx="570" cy="623.5" r="23"/><text class="pnum" x="570" y="632">2</text><text class="plbl" x="600" y="631.5" text-anchor="start">휴전선·DMZ</text></g></g><defs><marker id="ah-goguryeo" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--goguryeo)"/></marker><marker id="ah-baekje" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--baekje)"/></marker><marker id="ah-silla" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--silla)"/></marker><marker id="ah-gaya" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--gaya)"/></marker><marker id="ah-tang" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--tang)"/></marker><marker id="ah-gojoseon" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--gojoseon)"/></marker><marker id="ah-han" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--han)"/></marker><marker id="ah-buyeo" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--buyeo)"/></marker><marker id="ah-okjeo" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--okjeo)"/></marker><marker id="ah-dongye" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--dongye)"/></marker><marker id="ah-mahan" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--mahan)"/></marker><marker id="ah-jinhan" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--jinhan)"/></marker><marker id="ah-byeonhan" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--byeonhan)"/></marker><marker id="ah-balhae" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--balhae)"/></marker><marker id="ah-goryeo" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--goryeo)"/></marker><marker id="ah-hubaekje" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--hubaekje)"/></marker><marker id="ah-khitan" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--khitan)"/></marker><marker id="ah-jurchen" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--jurchen)"/></marker><marker id="ah-mongol" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--mongol)"/></marker><marker id="ah-gangdong" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--gangdong)"/></marker><marker id="ah-dongbuk9" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--dongbuk9)"/></marker><marker id="ah-joseon" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--joseon)"/></marker><marker id="ah-sagun" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--sagun)"/></marker><marker id="ah-yukjin" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--yukjin)"/></marker><marker id="ah-qing" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--qing)"/></marker><marker id="ah-japan" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--japan)"/></marker><marker id="ah-west" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--west)"/></marker><marker id="ah-army" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--army)"/></marker><marker id="ah-rok" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--rok)"/></marker><marker id="ah-dprk" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="27" markerHeight="27" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0.4 L10,5 L0,9.6 L2.6,5 Z" fill="var(--dprk)"/></marker></defs></svg>
         <div class="eraTag"><span class="eno" id="tagNo"></span><span class="enm" id="tagNm"></span></div>
         <div class="legend" id="legend" aria-label="영토 범례"></div>
+        <button type="button" class="fsopen" id="fsOpen" aria-label="지도 전체 화면으로 크게 보기"><span aria-hidden="true">⛶</span> 크게</button>
       </div>
+      <nav class="steps-wrap" aria-label="장면 연표">
+        <div class="steps" id="steps" role="tablist" aria-label="장면 연표"><button class="step" type="button" data-era="0" data-ch="0" style="--fc:var(--gojoseon)" aria-current="false"><b>BC 2333~</b><span>고조선 성장</span></button><button class="step" type="button" data-era="1" data-ch="0" style="--fc:var(--gojoseon)" aria-current="false"><b>BC 194</b><span>위만조선</span></button><button class="step" type="button" data-era="2" data-ch="0" style="--fc:var(--han)" aria-current="false"><b>BC 108~</b><span>한사군·여러 나라</span></button><button class="step" type="button" data-era="3" data-ch="1" style="--fc:var(--baekje)" aria-current="false"><b>371</b><span>백제 전성기</span></button><button class="step" type="button" data-era="4" data-ch="1" style="--fc:var(--goguryeo)" aria-current="false"><b>427–475</b><span>고구려 전성기</span></button><button class="step" type="button" data-era="5" data-ch="1" style="--fc:var(--silla)" aria-current="false"><b>551–562</b><span>신라 한강</span></button><button class="step" type="button" data-era="6" data-ch="1" style="--fc:var(--goguryeo)" aria-current="false"><b>612</b><span>살수대첩</span></button><button class="step" type="button" data-era="7" data-ch="1" style="--fc:var(--goguryeo)" aria-current="false"><b>645</b><span>안시성</span></button><button class="step" type="button" data-era="8" data-ch="1" style="--fc:var(--baekje)" aria-current="false"><b>660</b><span>백제 멸망</span></button><button class="step" type="button" data-era="9" data-ch="1" style="--fc:var(--goguryeo)" aria-current="false"><b>668</b><span>고구려 멸망</span></button><button class="step" type="button" data-era="10" data-ch="1" style="--fc:var(--silla)" aria-current="false"><b>676</b><span>삼국통일</span></button><button class="step" type="button" data-era="11" data-ch="2" style="--fc:var(--balhae)" aria-current="false"><b>698</b><span>남북국시대</span></button><button class="step" type="button" data-era="12" data-ch="2" style="--fc:var(--goryeo)" aria-current="false"><b>918–936</b><span>후삼국 통일</span></button><button class="step" type="button" data-era="13" data-ch="2" style="--fc:var(--goryeo)" aria-current="false"><b>993</b><span>거란 1차</span></button><button class="step" type="button" data-era="14" data-ch="2" style="--fc:var(--goryeo)" aria-current="false"><b>1019</b><span>귀주대첩</span></button><button class="step" type="button" data-era="15" data-ch="2" style="--fc:var(--goryeo)" aria-current="false"><b>1107</b><span>여진 정벌</span></button><button class="step" type="button" data-era="16" data-ch="2" style="--fc:var(--goryeo)" aria-current="false"><b>1232–70</b><span>대몽항쟁</span></button><button class="step" type="button" data-era="17" data-ch="3" style="--fc:var(--joseon)" aria-current="false"><b>1392–1443</b><span>4군 6진</span></button><button class="step" type="button" data-era="18" data-ch="3" style="--fc:var(--joseon)" aria-current="false"><b>1592–1598</b><span>임진왜란</span></button><button class="step" type="button" data-era="19" data-ch="3" style="--fc:var(--joseon)" aria-current="false"><b>1627·1636</b><span>정묘·병자호란</span></button><button class="step" type="button" data-era="20" data-ch="3" style="--fc:var(--joseon)" aria-current="false"><b>1866–1876</b><span>강화도조약</span></button><button class="step" type="button" data-era="21" data-ch="4" style="--fc:var(--army)" aria-current="false"><b>1910–1920</b><span>만주 독립군</span></button><button class="step" type="button" data-era="22" data-ch="4" style="--fc:var(--rok)" aria-current="false"><b>1945–1948</b><span>광복·정부 수립</span></button><button class="step" type="button" data-era="23" data-ch="4" style="--fc:var(--rok)" aria-current="false"><b>1950–1951</b><span>6·25 전쟁</span></button><button class="step" type="button" data-era="24" data-ch="4" style="--fc:var(--rok)" aria-current="false"><b>1953~</b><span>정전·오늘</span></button></div>
+      </nav>
     </section>
     <aside class="side">
       <article class="card" id="card" aria-live="polite"></article>
@@ -439,24 +519,47 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
   </main>
 </div>
 
-<nav class="dock" id="dock" aria-label="연표 조작">
+<div class="dockopen" id="dockOpen" hidden>
+  <button type="button" id="dockOpenBtn" aria-label="하단 재생 바 열기" title="하단 바 열기">⌃</button>
+</div>
+
+<nav class="dock" id="dock" aria-label="재생 및 장면 이동">
   <div class="prog" id="prog"></div>
-  <div class="docentbar" id="docentbar" role="group" aria-label="AI 음성 도슨트">
-    <span class="dlabel" aria-hidden="true">🎙 음성 도슨트</span>
-    <button type="button" class="dbtn dlisten" id="docentBtn" data-state="idle" aria-pressed="false" aria-label="현재 장면 음성 설명 듣기"><span class="di" aria-hidden="true">🔊</span><span class="dlbl">듣기</span></button>
-    <button type="button" class="dbtn dicon" id="docentReplayBtn" aria-label="현재 장면 음성 처음부터 다시 듣기">↻</button>
-    <button type="button" class="dbtn dall" id="docentAllBtn" data-on="false" aria-pressed="false" aria-label="전체 재생 — 현재 장면부터 25장면까지 음성으로 이어 듣기"><span class="ai" aria-hidden="true">▶</span><span class="albl">전체+음성</span></button>
-    <button type="button" class="dbtn drate" id="docentRateBtn" aria-label="재생 속도 1.0× — 누르면 다음 배속">1.0×</button>
-  </div>
   <div class="dock-in">
-    <div class="ctrls">
-      <button class="btn" id="prev" type="button" aria-label="이전 장면"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M9.8 2 4.2 7l5.6 5z"/></svg>이전</button>
-      <button class="btn play" id="play" type="button" data-on="false" aria-label="자동 재생 시작"><svg id="playIcon" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.2 1.6v10.8L12.4 7z"/></svg><span id="playTxt">자동 재생</span></button>
-      <button class="btn" id="next" type="button" aria-label="다음 장면">다음<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4.2 2 9.8 7l-5.6 5z"/></svg></button>
-    </div>
-    <div class="steps" id="steps" role="tablist" aria-label="장면 연표"><button class="step" type="button" data-era="0" data-ch="0" style="--fc:var(--gojoseon)" aria-current="false"><b>BC 2333~</b><span>고조선 성장</span></button><button class="step" type="button" data-era="1" data-ch="0" style="--fc:var(--gojoseon)" aria-current="false"><b>BC 194</b><span>위만조선</span></button><button class="step" type="button" data-era="2" data-ch="0" style="--fc:var(--han)" aria-current="false"><b>BC 108~</b><span>한사군·여러 나라</span></button><button class="step" type="button" data-era="3" data-ch="1" style="--fc:var(--baekje)" aria-current="false"><b>371</b><span>백제 전성기</span></button><button class="step" type="button" data-era="4" data-ch="1" style="--fc:var(--goguryeo)" aria-current="false"><b>427–475</b><span>고구려 전성기</span></button><button class="step" type="button" data-era="5" data-ch="1" style="--fc:var(--silla)" aria-current="false"><b>551–562</b><span>신라 한강</span></button><button class="step" type="button" data-era="6" data-ch="1" style="--fc:var(--goguryeo)" aria-current="false"><b>612</b><span>살수대첩</span></button><button class="step" type="button" data-era="7" data-ch="1" style="--fc:var(--goguryeo)" aria-current="false"><b>645</b><span>안시성</span></button><button class="step" type="button" data-era="8" data-ch="1" style="--fc:var(--baekje)" aria-current="false"><b>660</b><span>백제 멸망</span></button><button class="step" type="button" data-era="9" data-ch="1" style="--fc:var(--goguryeo)" aria-current="false"><b>668</b><span>고구려 멸망</span></button><button class="step" type="button" data-era="10" data-ch="1" style="--fc:var(--silla)" aria-current="false"><b>676</b><span>삼국통일</span></button><button class="step" type="button" data-era="11" data-ch="2" style="--fc:var(--balhae)" aria-current="false"><b>698</b><span>남북국시대</span></button><button class="step" type="button" data-era="12" data-ch="2" style="--fc:var(--goryeo)" aria-current="false"><b>918–936</b><span>후삼국 통일</span></button><button class="step" type="button" data-era="13" data-ch="2" style="--fc:var(--goryeo)" aria-current="false"><b>993</b><span>거란 1차</span></button><button class="step" type="button" data-era="14" data-ch="2" style="--fc:var(--goryeo)" aria-current="false"><b>1019</b><span>귀주대첩</span></button><button class="step" type="button" data-era="15" data-ch="2" style="--fc:var(--goryeo)" aria-current="false"><b>1107</b><span>여진 정벌</span></button><button class="step" type="button" data-era="16" data-ch="2" style="--fc:var(--goryeo)" aria-current="false"><b>1232–70</b><span>대몽항쟁</span></button><button class="step" type="button" data-era="17" data-ch="3" style="--fc:var(--joseon)" aria-current="false"><b>1392–1443</b><span>4군 6진</span></button><button class="step" type="button" data-era="18" data-ch="3" style="--fc:var(--joseon)" aria-current="false"><b>1592–1598</b><span>임진왜란</span></button><button class="step" type="button" data-era="19" data-ch="3" style="--fc:var(--joseon)" aria-current="false"><b>1627·1636</b><span>정묘·병자호란</span></button><button class="step" type="button" data-era="20" data-ch="3" style="--fc:var(--joseon)" aria-current="false"><b>1866–1876</b><span>강화도조약</span></button><button class="step" type="button" data-era="21" data-ch="4" style="--fc:var(--army)" aria-current="false"><b>1910–1920</b><span>만주 독립군</span></button><button class="step" type="button" data-era="22" data-ch="4" style="--fc:var(--rok)" aria-current="false"><b>1945–1948</b><span>광복·정부 수립</span></button><button class="step" type="button" data-era="23" data-ch="4" style="--fc:var(--rok)" aria-current="false"><b>1950–1951</b><span>6·25 전쟁</span></button><button class="step" type="button" data-era="24" data-ch="4" style="--fc:var(--rok)" aria-current="false"><b>1953~</b><span>정전·오늘</span></button></div>
+    <button class="btn nav" id="prev" type="button" aria-label="이전 장면">◀</button>
+    <button class="btn play" id="play" type="button" data-on="false" aria-label="재생 시작 — 음성으로 듣고 다음 장면으로"><span id="playIcon" aria-hidden="true">▶</span><span id="playTxt">재생</span></button>
+    <button class="btn dmute" id="docentBtn" type="button" data-on="true" aria-pressed="true" aria-label="음성 켜짐 — 누르면 무음 자동 슬라이드로 전환" title="음성 ON/OFF"><span class="di" aria-hidden="true">🔊</span></button>
+    <button class="btn drate" id="docentRateBtn" type="button" aria-label="재생 속도 1.0× — 누르면 다음 배속" title="재생 속도">1.0×</button>
+    <button class="btn nav" id="next" type="button" aria-label="다음 장면">▶</button>
+    <button class="btn dockhide" id="dockHide" type="button" aria-label="하단 바 숨기기" title="하단 바 숨기기">⌄</button>
   </div>
 </nav>
+
+<div class="fsmodal" id="fsModal" role="dialog" aria-modal="true" aria-label="지도 전체 화면" hidden>
+  <div class="fs-top">
+    <div class="fs-title" id="fsTitle"></div>
+    <button class="fs-close" id="fsClose" type="button" aria-label="전체 화면 닫기">✕ 닫기</button>
+  </div>
+  <div class="fs-view" id="fsView">
+    <div class="fs-inner" id="fsInner"></div>
+  </div>
+  <button class="fs-nav prev" id="fsPrev" type="button" aria-label="이전 장면">◀</button>
+  <button class="fs-nav next" id="fsNext" type="button" aria-label="다음 장면">▶</button>
+  <div class="fs-tools" role="group" aria-label="지도 확대·축소">
+    <button type="button" id="fsZoomOut" aria-label="지도 축소">−</button>
+    <span id="fsZoomVal">100%</span>
+    <button type="button" id="fsZoomIn" aria-label="지도 확대">+</button>
+  </div>
+  <div class="fs-hint">핀치 또는 +/− 로 확대 · 드래그로 이동</div>
+</div>
+
+<div class="herlight" id="herLight" role="dialog" aria-modal="true" aria-label="문화재 2D 그래픽 크게 보기" hidden>
+  <button type="button" class="her-close" id="herClose" aria-label="크게 보기 닫기">✕</button>
+  <figure>
+    <img id="herLightImg" src="" alt="">
+    <figcaption><b id="herLightName"></b><span id="herLightCap"></span></figcaption>
+  </figure>
+</div>
 
 <script>
 (function(){
@@ -465,6 +568,19 @@ var DATA = {"factions":{"goguryeo":{"name":"고구려","v":"var(--goguryeo)","t"
 var FAC = DATA.factions, ERAS = DATA.eras, CHS = DATA.chapters;
 var FKEYS = Object.keys(FAC);
 var ORDER = {baekje:0, goguryeo:1, silla:2};
+/* ── 장면 설명 카드 안 문화재 2D 그래픽 (이미지는 빌드 시 data URI, 허브는 ./img 경로로 치환) ── */
+var HER_IMG = {
+  cheomseongdae: './img/3d-cheomseongdae.webp',
+  dabotap: './img/3d-dabotap.webp',
+  seokgatap: './img/3d-seokgatap.webp'
+};
+var HERT = {
+  6: [{ k: 'cheomseongdae', name: '경주 첨성대', cap: '동양 최고(最古) 천문대 · 선덕여왕' }],
+  12: [
+    { k: 'dabotap', name: '불국사 다보탑', cap: '국보 제20호 · 화려한 이형석탑' },
+    { k: 'seokgatap', name: '불국사 석가탑', cap: '국보 제21호 · 무구정광대다라니경' }
+  ]
+};
 var PLAY_MS = 5400, MORPH_MS = 760, N_ERA = ERAS.length;
 
 /* 숨겨진 국가는 [cx, cy] 두 값만 저장 → 24점으로 펼침(모프 꼭짓점 수 맞춤) */
@@ -577,6 +693,17 @@ function pinbar(E, sel){
   }
   return h + '</div>';
 }
+function herBox(E){
+  var list = HERT[E.no]; if (!list || !list.length) return '';
+  var h = '<div class="hergrid' + (list.length === 1 ? ' one' : '') + '" role="group" aria-label="이 장면의 문화재 2D 그래픽">';
+  for (var i = 0; i < list.length; i++){
+    var x = list[i], src = HER_IMG[x.k] || '';
+    h += '<button type="button" class="her-card" data-her="' + x.k + '" aria-label="' + x.name + ' 그래픽 크게 보기">'
+       + '<span class="her-thumb"><img src="' + src + '" alt="' + x.name + ' 2D 그래픽" width="687" height="631" loading="lazy" decoding="async"></span>'
+       + '<span class="her-tx"><b>' + x.name + '</b><small>' + x.cap + '</small></span></button>';
+  }
+  return h + '</div>';
+}
 function renderCard(){
   var E = ERAS[cur], h = '';
   if (!selPin){
@@ -585,6 +712,7 @@ function renderCard(){
     h += '<h2 class="ctitle">' + E.title + '</h2>';
     h += '<p class="lede">' + E.lede + '</p>';
     h += '<ul class="pts"><li>' + E.points.join('</li><li>') + '</li></ul>';
+    h += herBox(E);
     h += examBox(E.exam);
     h += '<p class="link"><b>다음으로</b>' + E.link + '</p>';
     h += '<div class="taphint">지도의 번호 핀을 누르면 ' + (E.ch >= 3 ? '핵심 설명' : '전투 설명') + '이 열려요</div>';
@@ -618,6 +746,9 @@ function renderCard(){
   Array.prototype.forEach.call(card.querySelectorAll('.pchip'), function(b){
     b.addEventListener('click', function(){ selectPin(b.getAttribute('data-id') || null, false); });
   });
+  Array.prototype.forEach.call(card.querySelectorAll('.her-card'), function(b){
+    b.addEventListener('click', function(){ openHer(b.getAttribute('data-her')); });
+  });
 }
 
 /* ── 핀 선택 ── */
@@ -629,7 +760,7 @@ function syncPinSel(){
 function revealCard(){
   if (window.innerWidth >= 960) return;
   var c = $('#card').getBoundingClientRect();
-  var dockH = $('#dock').offsetHeight;
+  var dockH = document.body.classList.contains('dock-hidden') ? 0 : $('#dock').offsetHeight;
   var limit = window.innerHeight - dockH - 20;
   if (c.top < 64 || c.top > limit - 130){
     var y = window.scrollY + c.top - Math.max(64, (window.innerHeight - dockH - c.height) / 2);
@@ -689,47 +820,64 @@ function setEra(i, opts){
   try { sessionStorage.setItem('sbj.era2', String(i)); } catch (e) {}
   docentEraChange(i);
   fitLayout();
-  if (playing) schedule();
-  if (!opts.auto && window.innerWidth < 960 && window.scrollY > 60) window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (fsOpen) fsUpdateTitle();
+  if (playing) playbackForScene();
+  if (!opts.auto && !fsOpen && window.innerWidth < 960 && window.scrollY > 60) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ── 자동 재생 ── */
-function schedule(){
-  clearTimeout(timer);
-  if (!playing) return;
-  var my = ++playId;
+/* ── ▶ 재생 (음성 연동 · 스피커 OFF면 무음 자동 슬라이드) ── */
+function setPlayUI(){
+  var btn = $('#play'); if (!btn) return;
+  btn.setAttribute('data-on', playing ? 'true' : 'false');
+  btn.setAttribute('aria-label', playing ? '재생 정지' : '재생 시작 — 음성으로 듣고 다음 장면으로');
+  var ic = $('#playIcon'), t = $('#playTxt');
+  if (ic) ic.textContent = playing ? '⏸' : '▶';
+  if (t) t.textContent = playing ? '정지' : '재생';
+}
+function hideProg(){ var pr = $('#prog'); if (pr) pr.classList.remove('run'); }
+function clearPlayTimer(){ clearTimeout(timer); timer = 0; playId++; }
+function scheduleSilent(){
+  clearPlayTimer(); if (!playing) return;
+  var my = playId;
   timer = setTimeout(function(){
     if (!playing || my !== playId) return;
-    setEra((cur + 1) % ERAS.length, { auto: true });
+    if (cur >= ERAS.length - 1){ stopPlayback(); return; }
+    setEra(cur + 1, { auto: true });
   }, PLAY_MS);
   var pr = $('#prog');
-  pr.style.animationDuration = PLAY_MS + 'ms';
-  pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run');
+  if (pr){ pr.style.animationDuration = PLAY_MS + 'ms'; pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run'); }
+}
+function playbackForScene(){
+  if (!playing) return;
+  clearPlayTimer(); hideProg();
+  if (dSoundOn){ dPlayScene(cur); }
+  else { dHalt(); scheduleSilent(); }
+}
+function stopPlayback(){
+  playing = false; clearPlayTimer(); hideProg(); dHalt(); setPlayUI(); dRenderBtn();
 }
 function togglePlay(){
-  if (!playing && dAll) dStop();
-  playing = !playing;
-  var btn = $('#play');
-  btn.setAttribute('data-on', playing ? 'true' : 'false');
-  btn.setAttribute('aria-label', playing ? '자동 재생 일시정지' : '자동 재생 시작');
-  $('#playTxt').textContent = playing ? '일시정지' : '자동 재생';
-  $('#playIcon').innerHTML = playing
-    ? '<rect x="2.8" y="1.8" width="3.3" height="10.4" rx="1"/><rect x="7.9" y="1.8" width="3.3" height="10.4" rx="1"/>'
-    : '<path d="M3.2 1.6v10.8L12.4 7z"/>';
-  if (playing){
-    if (cur === ERAS.length - 1) setEra(0, { auto: true });
-    schedule();
+  if (playing){ stopPlayback(); return; }
+  playing = true; setPlayUI();
+  if (cur === ERAS.length - 1 && dDone[cur]){
+    setEra(0, { auto: true }); /* 마지막 장면까지 다 들었으면 처음부터 다시 */
   } else {
-    clearTimeout(timer); playId++;
-    $('#prog').classList.remove('run');
+    playbackForScene();
   }
 }
 
 /* ── 이벤트 ── */
+function pinTap(id){
+  if (fsOpen){ closeFullscreen(); setTimeout(function(){ selectPin(id, true); }, 0); }
+  else { selectPin(id, true); }
+}
 $$('.pin').forEach(function(p){
-  p.addEventListener('click', function(){ selectPin(p.getAttribute('data-id'), true); });
+  p.addEventListener('click', function(ev){
+    ev.stopPropagation();
+    pinTap(p.getAttribute('data-id'));
+  });
   p.addEventListener('keydown', function(ev){
-    if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); selectPin(p.getAttribute('data-id'), true); }
+    if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); ev.stopPropagation(); pinTap(p.getAttribute('data-id')); }
   });
 });
 $$('.step').forEach(function(b){
@@ -742,59 +890,50 @@ $('#prev').addEventListener('click', function(){ setEra(cur - 1); });
 $('#next').addEventListener('click', function(){ setEra(cur + 1); });
 $('#play').addEventListener('click', togglePlay);
 document.addEventListener('keydown', function(ev){
+  if (ev.key === 'Escape'){
+    if (herLight && !herLight.hidden){ closeHer(); return; }
+    if (fsOpen){ closeFullscreen(); return; }
+    return;
+  }
+  if (herLight && !herLight.hidden) return;
   var tag = (document.activeElement && document.activeElement.tagName) || '';
   if (ev.key === 'ArrowRight' && tag !== 'INPUT'){ setEra(cur + 1); }
   else if (ev.key === 'ArrowLeft' && tag !== 'INPUT'){ setEra(cur - 1); }
   else if (ev.key === ' ' && tag !== 'BUTTON'){ ev.preventDefault(); togglePlay(); }
 });
 
-/* ── AI 음성 도슨트 (하단 통합 바 · audio/docent/hist-XX.mp3) ── */
+/* ── AI 음성 도슨트 (audio/docent/hist-XX.mp3) + 🔊 ON/OFF 토글 ── */
 var dAudio = $('#docentAudio');
 var HOSTN = location.hostname || '';
-var DLOCAL = (HOSTN === 'usannote.com' || HOSTN === 'www.usannote.com' || HOSTN === 'drone-study-kr.github.io');
+var DLOCAL = (HOSTN === 'usannote.com' || HOSTN === 'www.usannote.com' || HOSTN === 'drone-study-kr.github.io' || HOSTN === 'localhost' || HOSTN === '127.0.0.1');
 var DOC_BASE = DLOCAL ? 'audio/docent/' : 'https://usannote.com/audio/docent/';
-var dPlayingEra = -1, dDone = {}, dSeq = 0, dAll = false, dAllAdv = false, dErr = false;
-function dIdOf(i){ var n = i + 1; return 'hist-' + (n < 10 ? '0' : '') + n; }
+var dPlayingEra = -1, dDone = {}, dSeq = 0, dErr = false;
+var dSoundOn = true;
+try { if (localStorage.getItem('docent_mute') === '1') dSoundOn = false; } catch (e) {}
 /* 배속: 1.0× → 1.25× → 1.5× → 2.0× 순환, localStorage(docent_rate) 유지 */
 var RATES = [1, 1.25, 1.5, 2], dRate = 1;
 try { var rr = parseFloat(localStorage.getItem('docent_rate')); if (RATES.indexOf(rr) >= 0) dRate = rr; } catch (e) {}
+function dIdOf(i){ var n = i + 1; return 'hist-' + (n < 10 ? '0' : '') + n; }
 function rateLabel(r){ return (r === 1 ? '1.0' : (r === 2 ? '2.0' : String(r))) + '×'; }
 function applyRate(){
-  try { localStorage.setItem('docent_rate', String(dRate)); } catch (e) {}
   if (dAudio){ dAudio.defaultPlaybackRate = dRate; dAudio.playbackRate = dRate; }
   $$('.drate').forEach(function(b){
     b.textContent = rateLabel(dRate);
     b.setAttribute('aria-label', '재생 속도 ' + rateLabel(dRate) + ' — 누르면 다음 배속');
   });
 }
-function cycleRate(){ var i = RATES.indexOf(dRate); dRate = RATES[(i + 1) % RATES.length]; applyRate(); }
-function dStateFor(i){
-  if (dPlayingEra === i && dAudio && !dAudio.paused) return 'playing';
-  if (dDone[i]) return 'done';
-  return 'idle';
+function cycleRate(){
+  var i = RATES.indexOf(dRate); dRate = RATES[(i + 1) % RATES.length];
+  try { localStorage.setItem('docent_rate', String(dRate)); } catch (e) {}
+  applyRate();
 }
-function dErrorTxt(){ return DLOCAL ? '음성을 불러오지 못했어요' : '음성은 usannote.com에서 들려요'; }
 function dRenderBtn(){
   var b = document.getElementById('docentBtn'); if (!b) return;
-  if (dErr){ b.setAttribute('data-state', 'error'); b.setAttribute('aria-pressed', 'false');
-    var de = b.querySelector('.di'), le = b.querySelector('.dlbl'); if (de) de.textContent = '⚠'; if (le) le.textContent = dErrorTxt(); return; }
-  var st = dStateFor(cur);
-  b.setAttribute('data-state', st);
-  b.setAttribute('aria-pressed', st === 'playing' ? 'true' : 'false');
-  var di = b.querySelector('.di'), lbl = b.querySelector('.dlbl');
-  if (st === 'playing'){ di.textContent = '⏸'; lbl.textContent = '정지'; }
-  else if (st === 'done'){ di.textContent = '🔊'; lbl.textContent = '다시 듣기'; }
-  else { di.textContent = '🔊'; lbl.textContent = '듣기'; }
-  b.setAttribute('aria-label', st === 'playing' ? '현재 장면 음성 설명 정지' : (st === 'done' ? '현재 장면 음성 설명 다시 듣기' : '현재 장면 음성 설명 듣기'));
-}
-function dRenderAll(){
-  var b = document.getElementById('docentAllBtn'); if (!b) return;
-  b.setAttribute('data-on', dAll ? 'true' : 'false');
-  b.setAttribute('aria-pressed', dAll ? 'true' : 'false');
-  var i = b.querySelector('.ai'), l = b.querySelector('.albl');
-  if (i) i.textContent = dAll ? '⏸' : '▶';
-  if (l) l.textContent = dAll ? '일시정지' : '전체+음성';
-  b.setAttribute('aria-label', dAll ? '전체 재생 일시정지' : '전체 재생 — 현재 장면부터 25장면까지 음성으로 이어 듣기');
+  b.setAttribute('data-on', dSoundOn ? 'true' : 'false');
+  b.setAttribute('aria-pressed', dSoundOn ? 'true' : 'false');
+  var di = b.querySelector('.di'); if (di) di.textContent = (dErr && dSoundOn) ? '⚠' : (dSoundOn ? '🔊' : '🔇');
+  b.setAttribute('aria-label', dSoundOn ? '음성 켜짐 — 누르면 무음 자동 슬라이드로 전환' : '음성 꺼짐 — 누르면 음성 켜기');
+  b.title = dSoundOn ? '음성 ON' : '음성 OFF';
 }
 function dGlowOn(){
   var card = $('#card'); if (card) card.classList.add('is-speaking');
@@ -813,83 +952,222 @@ function dHalt(){
   dPlayingEra = -1;
   dGlowOff();
 }
-function dStop(){ dAll = false; dAllAdv = false; dHalt(); dRenderBtn(); dRenderAll(); }
 function dPlayScene(i){
   var my = ++dSeq;
-  if (dAudio && !dAudio.paused){ try { dAudio.pause(); } catch (e) {} }
-  dPlayingEra = i; dErr = false;
-  dGlowOn();
-  if (dAudio){
-    dAudio.src = DOC_BASE + dIdOf(i) + '.mp3';
-    dAudio.defaultPlaybackRate = dRate; dAudio.playbackRate = dRate;
-    var p = dAudio.play();
-    dRenderBtn(); dRenderAll();
-    if (p && p.catch) p.catch(function(){
-      if (my === dSeq){ dPlayingEra = -1; dGlowOff(); dRenderBtn(); if (dAudio && dAudio.error){ dErr = true; dAll = false; dRenderBtn(); dRenderAll(); } }
-    });
-  } else { dPlayingEra = -1; dRenderBtn(); dRenderAll(); }
+  if (!dSoundOn || !dAudio){ dPlayingEra = -1; dRenderBtn(); return; }
+  if (!dAudio.paused){ try { dAudio.pause(); } catch (e) {} }
+  dPlayingEra = i; dErr = false; dGlowOn();
+  dAudio.src = DOC_BASE + dIdOf(i) + '.mp3';
+  dAudio.defaultPlaybackRate = dRate; dAudio.playbackRate = dRate;
+  var p = dAudio.play();
+  dRenderBtn();
+  if (p && p.catch) p.catch(function(){
+    if (my === dSeq){
+      dPlayingEra = -1; dGlowOff();
+      if (dAudio && dAudio.error) dErr = true;
+      dRenderBtn();
+      if (playing && dSoundOn) scheduleSilent();
+    }
+  });
 }
-function toggleDoc(i){
-  if (dAll){ dStop(); return; }
-  if (dPlayingEra === i && dAudio && !dAudio.paused){ dStop(); return; }
-  dPlayScene(i);
-}
-function replayDoc(){ dPlayScene(cur); }
-function toggleAll(){
-  if (dAll){ dStop(); return; }
-  if (playing) togglePlay(); /* 무음 장면 자동 넘김과 겹치지 않게 */
-  dAll = true;
-  dPlayScene(cur);
+function toggleMute(){
+  dSoundOn = !dSoundOn; dErr = false;
+  try { localStorage.setItem('docent_mute', dSoundOn ? '0' : '1'); } catch (e) {}
+  dRenderBtn();
+  if (playing) playbackForScene();
+  else dHalt();
 }
 function docentEraChange(i){
-  if (dAll){
-    if (dAllAdv){ dRenderBtn(); dRenderAll(); return; }
-    dStop(); /* 수동 장면 이동 → 전체 재생 정지 */
-    return;
-  }
-  if (dPlayingEra >= 0 && dPlayingEra !== i) dStop();
-  dRenderBtn(); dRenderAll();
+  if (dPlayingEra >= 0 && dPlayingEra !== i) dHalt();
+  dRenderBtn();
 }
 if (dAudio){
   dAudio.addEventListener('ended', function(){
-    if (dAll){
-      if (dPlayingEra >= 0) dDone[dPlayingEra] = true;
-      if (cur < ERAS.length - 1){
-        dGlowOff();
-        dAllAdv = true;
-        setEra(cur + 1, { auto: true });
-        dAllAdv = false;
-        dPlayScene(cur);
-      } else {
-        dStop(); /* 25/25 끝 → 정지 */
-      }
-      return;
+    var e = dPlayingEra; if (e >= 0) dDone[e] = true;
+    dPlayingEra = -1; dGlowOff(); dRenderBtn();
+    if (playing && dSoundOn){
+      if (cur >= ERAS.length - 1){ stopPlayback(); }
+      else { setEra(cur + 1, { auto: true }); }
     }
-    if (dPlayingEra >= 0) dDone[dPlayingEra] = true;
-    dPlayingEra = -1; dGlowOff(); dRenderBtn(); dRenderAll();
   });
   dAudio.addEventListener('error', function(){
     if (!dAudio.getAttribute('src')) return;
-    dPlayingEra = -1; dAll = false; dGlowOff(); dErr = true; dRenderBtn(); dRenderAll();
+    dPlayingEra = -1; dGlowOff(); dErr = true; dRenderBtn();
+    if (playing) scheduleSilent();
   });
 }
 (function bindDocentBar(){
-  var db = document.getElementById('docentBtn'); if (db) db.addEventListener('click', function(){ toggleDoc(cur); });
-  var rb = document.getElementById('docentReplayBtn'); if (rb) rb.addEventListener('click', replayDoc);
-  var ab = document.getElementById('docentAllBtn'); if (ab) ab.addEventListener('click', toggleAll);
+  var mb = document.getElementById('docentBtn'); if (mb) mb.addEventListener('click', toggleMute);
   var sb = document.getElementById('docentRateBtn'); if (sb) sb.addEventListener('click', cycleRate);
-  applyRate(); dRenderBtn(); dRenderAll();
+  applyRate(); dRenderBtn(); setPlayUI();
 })();
 
-/* ── 모바일: 지도가 첫 화면(하단 독 위)에 겹침 없이 들어오도록 맞춤 ── */
+/* ── 🎨 문화재 2D 그래픽 라이트박스 ── */
+var herLight = $('#herLight');
+function herFind(k){
+  for (var no in HERT){ if (!HERT.hasOwnProperty(no)) continue;
+    for (var i = 0; i < HERT[no].length; i++) if (HERT[no][i].k === k) return HERT[no][i];
+  }
+  return null;
+}
+function openHer(k){
+  var x = herFind(k); if (!x || !herLight) return;
+  var img = $('#herLightImg');
+  img.src = HER_IMG[x.k] || ''; img.alt = x.name + ' 2D 그래픽';
+  $('#herLightName').textContent = x.name; $('#herLightCap').textContent = x.cap;
+  herLight.hidden = false; document.body.classList.add('her-lock');
+  var cb = $('#herClose'); if (cb) cb.focus({preventScroll:true});
+}
+function closeHer(){
+  if (!herLight || herLight.hidden) return;
+  herLight.hidden = true; document.body.classList.remove('her-lock');
+}
+if (herLight){
+  var hcl = $('#herClose'); if (hcl) hcl.addEventListener('click', closeHer);
+  herLight.addEventListener('click', function(ev){ if (ev.target === herLight) closeHer(); });
+}
+
+/* ── ⛶ 지도 전체 화면 모달 ── */
+var fsOpen = false, fsZoom = 1, fsBaseW = 0, fsBaseH = 0;
+var fsModal = $('#fsModal'), fsView = $('#fsView'), fsInner = $('#fsInner'), mapbox = $('#mapbox'), stageCol = $('.stage-col'), stepsWrap = $('.steps-wrap');
+function fsUpdateTitle(){
+  if (!fsTitleEl) return;
+  var E = ERAS[cur];
+  fsTitleEl.textContent = '장면 ' + E.no + ' / ' + N_ERA + ' · ' + E.tagYear + ' · ' + E.title;
+  var pv = $('#fsPrev'), nx = $('#fsNext');
+  if (pv) pv.disabled = (cur === 0);
+  if (nx) nx.disabled = (cur === ERAS.length - 1);
+}
+var fsTitleEl = $('#fsTitle');
+function fsApplyZoom(){
+  if (!fsOpen) return;
+  var w = Math.max(1, Math.round(fsBaseW * fsZoom)), h = Math.max(1, Math.round(fsBaseH * fsZoom));
+  fsInner.style.width = w + 'px'; fsInner.style.height = h + 'px';
+  $('#fsZoomVal').textContent = Math.round(fsZoom * 100) + '%';
+  $('#fsZoomOut').disabled = fsZoom <= 1.001;
+  $('#fsZoomIn').disabled = fsZoom >= 3.499;
+}
+function fsFit(){
+  if (!fsOpen || !fsView) return;
+  var vw = Math.max(120, fsView.clientWidth - 12), vh = Math.max(120, fsView.clientHeight - 12);
+  var sc = Math.min(vw / 800, vh / 1060);
+  fsBaseW = Math.floor(800 * sc); fsBaseH = Math.floor(1060 * sc);
+  fsApplyZoom();
+}
+function setFsZoom(z){ fsZoom = Math.max(1, Math.min(3.5, Math.round(z * 100) / 100)); fsApplyZoom(); }
+function openFullscreen(){
+  if (fsOpen || !fsModal || !fsView || !fsInner) return;
+  if (herLight && !herLight.hidden) closeHer();
+  fsOpen = true; fsZoom = 1;
+  fsModal.hidden = false;
+  document.body.classList.add('fs-lock');
+  if (mapbox) mapbox.classList.add('in-full');
+  fsInner.appendChild(mapbox);
+  fsView.scrollLeft = 0; fsView.scrollTop = 0;
+  fsUpdateTitle(); fsFit();
+  var cb = $('#fsClose'); if (cb) cb.focus({preventScroll:true});
+}
+function closeFullscreen(){
+  if (!fsOpen) return;
+  fsOpen = false;
+  if (mapbox){ mapbox.classList.remove('in-full'); mapbox.style.width = ''; mapbox.style.height = ''; }
+  if (stageCol && stepsWrap && mapbox) stageCol.insertBefore(mapbox, stepsWrap);
+  fsModal.hidden = true;
+  document.body.classList.remove('fs-lock');
+  if (fsInner){ fsInner.style.width = ''; fsInner.style.height = ''; }
+  fitLayout(); setTimeout(fitLayout, 30);
+}
+(function bindFullscreen(){
+  var fo = $('#fsOpen');
+  if (fo) fo.addEventListener('click', function(ev){ ev.stopPropagation(); openFullscreen(); });
+  if (mapbox) mapbox.addEventListener('click', function(ev){
+    if (fsOpen) return;
+    if (ev.target.closest('.pin')) return;
+    if (ev.target.closest('.fsopen')) return;
+    openFullscreen();
+  });
+  var fc = $('#fsClose'); if (fc) fc.addEventListener('click', closeFullscreen);
+  var pv = $('#fsPrev'); if (pv) pv.addEventListener('click', function(){ setEra(cur - 1); });
+  var nx = $('#fsNext'); if (nx) nx.addEventListener('click', function(){ setEra(cur + 1); });
+  var zi = $('#fsZoomIn'); if (zi) zi.addEventListener('click', function(){ setFsZoom(fsZoom + 0.25); });
+  var zo = $('#fsZoomOut'); if (zo) zo.addEventListener('click', function(){ setFsZoom(fsZoom - 0.25); });
+  if (!fsView) return;
+  var ptrs = {}, pinch = null, pan = null;
+  function ids(){ return Object.keys(ptrs); }
+  function dist(a, b){ var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
+  fsView.addEventListener('pointerdown', function(ev){
+    if (!fsOpen) return;
+    ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var ks = ids();
+    if (ks.length === 1){
+      pan = { id: ks[0], sx: ev.clientX, sy: ev.clientY, sl: fsView.scrollLeft, st: fsView.scrollTop };
+      pinch = null;
+    } else if (ks.length === 2){
+      pinch = { dist: dist(ptrs[ks[0]], ptrs[ks[1]]), zoom: fsZoom };
+      pan = null;
+      try { fsView.setPointerCapture(ev.pointerId); } catch (e) {}
+    }
+  });
+  fsView.addEventListener('pointermove', function(ev){
+    if (!fsOpen || !ptrs[ev.pointerId]) return;
+    ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+    var ks = ids();
+    if (pinch && ks.length >= 2){
+      var d = dist(ptrs[ks[0]], ptrs[ks[1]]);
+      if (pinch.dist > 0 && d > 0){ if (ev.cancelable) ev.preventDefault(); setFsZoom(pinch.zoom * d / pinch.dist); }
+    } else if (pan && String(pan.id) === String(ev.pointerId)){
+      fsView.scrollLeft = pan.sl - (ev.clientX - pan.sx);
+      fsView.scrollTop = pan.st - (ev.clientY - pan.sy);
+    }
+  });
+  function endPtr(ev){
+    delete ptrs[ev.pointerId];
+    var ks = ids();
+    if (ks.length < 2) pinch = null;
+    if (ks.length === 1){
+      var id = ks[0];
+      pan = { id: id, sx: ptrs[id].x, sy: ptrs[id].y, sl: fsView.scrollLeft, st: fsView.scrollTop };
+    } else if (ks.length === 0){ pan = null; }
+  }
+  fsView.addEventListener('pointerup', endPtr);
+  fsView.addEventListener('pointercancel', endPtr);
+  fsView.addEventListener('wheel', function(ev){
+    if (!fsOpen || !ev.ctrlKey) return;
+    ev.preventDefault();
+    setFsZoom(fsZoom + (ev.deltaY < 0 ? 0.1 : -0.1));
+  }, { passive: false });
+})();
+
+/* ── ⌄⌃ 하단 바 숨기기/열기 (localStorage['dock_hidden'], 재생 중 숨겨도 음성 계속) ── */
+var dockHidden = false;
+try { dockHidden = (localStorage.getItem('dock_hidden') === '1'); } catch (e) {}
+function applyDockHidden(hidden, save){
+  dockHidden = !!hidden;
+  var dk = $('#dock'), op = $('#dockOpen');
+  if (dk) dk.classList.toggle('is-hidden', dockHidden);
+  if (op) op.hidden = !dockHidden;
+  document.body.classList.toggle('dock-hidden', dockHidden);
+  if (save){ try { localStorage.setItem('dock_hidden', dockHidden ? '1' : '0'); } catch (e) {} }
+  if (dk) document.documentElement.style.setProperty('--dockh', (dockHidden ? 0 : dk.offsetHeight) + 'px');
+  fitLayout();
+}
+(function bindDockToggle(){
+  var hd = $('#dockHide'); if (hd) hd.addEventListener('click', function(){ applyDockHidden(true, true); });
+  var op = $('#dockOpenBtn'); if (op) op.addEventListener('click', function(){ applyDockHidden(false, true); });
+})();
+
+/* ── 모바일: 지도가 첫 화면에 겹침 없이 들어오도록 맞춤 (장면 칩 줄 + 슬림 하단 바 반영) ── */
 function fitLayout(){
+  if (fsOpen){ fsFit(); return; }
   var dock = $('#dock'); if (!dock) return;
-  document.documentElement.style.setProperty('--dockh', dock.offsetHeight + 'px');
+  document.documentElement.style.setProperty('--dockh', (dockHidden ? 0 : dock.offsetHeight) + 'px');
   var mb = $('#mapbox'), sc = $('.stage-col'); if (!mb || !sc) return;
   if (window.innerWidth >= 960){ mb.style.width = ''; mb.style.height = ''; return; }
   var maxW = Math.min(540, sc.clientWidth);
   var top = sc.getBoundingClientRect().top + window.scrollY;
-  var availH = window.innerHeight - top - dock.offsetHeight - 8;
+  var sw = $('.steps-wrap'); var stepsH = sw ? sw.offsetHeight + 8 : 0;
+  var dh = dockHidden ? 0 : dock.offsetHeight;
+  var availH = window.innerHeight - top - dh - stepsH - 10;
   var h = Math.round(maxW * 1060 / 800);
   if (h > availH) h = Math.max(240, Math.floor(availH));
   var w = Math.min(maxW, Math.round(h * 800 / 1060));
@@ -897,13 +1175,14 @@ function fitLayout(){
   mb.style.width = w + 'px';
   mb.style.height = h + 'px';
 }
-window.addEventListener('resize', fitLayout);
-window.addEventListener('orientationchange', function(){ setTimeout(fitLayout, 120); });
+window.addEventListener('resize', function(){ if (fsOpen) fsFit(); else fitLayout(); });
+window.addEventListener('orientationchange', function(){ setTimeout(function(){ if (fsOpen) fsFit(); else fitLayout(); }, 120); });
 
 /* ── 시작 ── */
 var start = 0;
 try { var s = parseInt(sessionStorage.getItem('sbj.era2'), 10); if (!isNaN(s) && s >= 0 && s < ERAS.length) start = s; } catch (e) {}
 setEra(start);
+applyDockHidden(dockHidden, false);
 fitLayout();
 setTimeout(fitLayout, 120);
 })();
