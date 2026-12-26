@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1420">
+<title>대항해시대 지도 — 우산노트</title>
+<style>
+/* ── 우산노트 큰 역사 지도 — 대항해시대 (1453~17세기) v2 ──
+   어두운 전시실(#0a1420) 위에 세계 지도가 떠 있고, 장면마다 권역으로 줌이 옮겨 간다.
+   포르투갈 그린 · 스페인 앰버 · 오스만 코랄 · 아시아 세력 라벤더 · 은 흐름 은백 · 분계선 핑크 점선. */
+:root{
+  --bg:#0a1420; --bg2:#0c1724; --bg3:#112134;
+  --line:rgba(148,188,228,.16); --line2:rgba(148,188,228,.30);
+  --ink:#eef4fb; --dim:#a5b9ce; --dim2:#7d93aa;
+  --por:#2fd6b0; --por-t:#9bf2dd;
+  --spa:#fbbf24; --spa-t:#ffe6a3;
+  --ott:#ff6f61; --ott-t:#ffb0a8;
+  --ott2:#ff9f8f; --ott2-t:#ffc9c0;
+  --asia:#b892ff; --asia-t:#dccbff;
+  --silver:#e8eef7; --silver-t:#ffffff;
+  --demarc:#ff8fc7; --demarc-t:#ffc3e2;
+  --crop:#5fe08a; --crop-t:#b6f5cb;
+  --germ:#e0524f; --germ-t:#ff9d9a;
+  --native:#e0b98f; --native-t:#f3d9bd;
+  --gold:#fde047;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --disp:'Hahmlet',Georgia,'Nanum Myeongjo',serif;
+  --num:'Barlow Condensed','Pretendard',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);line-height:1.5;font-size:15px;
+  background:radial-gradient(1000px 560px at 50% -8%,rgba(96,158,226,.16),transparent 64%),
+             radial-gradient(760px 460px at 100% 108%,rgba(243,184,63,.05),transparent 60%),var(--bg);
+  min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(140,180,220,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,220,.035) 1px,transparent 1px);
+  background-size:34px 34px;-webkit-mask-image:radial-gradient(100% 70% at 50% 0%,#000 20%,transparent 80%);mask-image:radial-gradient(100% 70% at 50% 0%,#000 20%,transparent 80%)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+h1,h2,p,ul,dl,dd,dt{margin:0;padding:0}
+ul{list-style:none}
+svg{display:block}
+i{font-style:normal}
+
+/* ── 뼈대 ── */
+.app{position:relative;z-index:1;width:100%;max-width:1280px;margin:0 auto;display:flex;flex-direction:column;
+  min-height:100vh;min-height:100dvh;padding:0 10px calc(var(--dockh, 186px) + env(safe-area-inset-bottom) + 12px)}
+.top{display:flex;flex-direction:row;align-items:center;gap:8px;height:46px;min-height:46px;padding:calc(4px + env(safe-area-inset-top)) 2px 4px}
+.brandback{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line2);
+  background:rgba(255,255,255,.055);color:var(--dim);font-size:11.5px;font-weight:800;text-decoration:none;white-space:nowrap;flex:0 0 auto}
+.brandback:hover,.brandback:focus-visible{color:#0a1420;background:#eef5fd;border-color:#eef5fd;outline:none}
+.foot{display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 2px 2px;font-size:11px;font-weight:700;color:var(--dim2);letter-spacing:-.01em;white-space:nowrap}
+.foot a{color:var(--dim2);text-decoration:none;border-bottom:1px dotted rgba(148,188,228,.35)}
+.foot a:hover,.foot a:focus-visible{color:var(--ink);border-bottom-color:var(--ink)}
+.top h1{font-family:var(--disp);font-weight:700;font-size:17px;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.topmeta{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--dim2);letter-spacing:-.01em;white-space:nowrap;flex:0 0 auto}
+.topmeta b{font-family:var(--num);font-size:15px;font-weight:600;color:var(--ink);letter-spacing:.02em}
+
+/* ── 요약 바 ── */
+.summary{display:flex;flex-direction:column;gap:6px;padding:7px 10px 8px;border-radius:16px;margin-bottom:8px;
+  background:linear-gradient(180deg,rgba(23,42,65,.8),rgba(13,26,42,.8));border:1px solid var(--line)}
+.owner{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.owner .lbl{font-size:11.5px;font-weight:800;color:var(--dim2);letter-spacing:.02em;white-space:nowrap;line-height:24px}
+.flow{display:flex;align-items:center;gap:3px;flex-wrap:wrap;row-gap:4px;min-width:0}
+.flow .f{display:inline-flex;align-items:baseline;gap:4px;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.035);font-size:11px;font-weight:800;color:var(--dim2);white-space:nowrap;
+  transition:background .25s ease,color .25s ease,border-color .25s ease,opacity .25s ease}
+.flow .f.past{color:var(--fc);border-color:transparent;background:rgba(255,255,255,.03);opacity:.62}
+.flow .f.on{color:#0a1420;background:var(--fc);border-color:var(--fc)}
+.flow .arr{color:var(--dim2);font-size:10px}
+.headline{font-size:13.5px;font-weight:700;line-height:1.42;letter-spacing:-.01em;word-break:keep-all;color:var(--ink)}
+
+/* ── 무대 ── */
+.board{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.stage-col{position:relative;display:flex;justify-content:center;min-width:0}
+.mapbox{position:relative;width:100%;max-width:560px;aspect-ratio:960/360;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line);background:#0b1829;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.watermark{position:absolute;right:8px;bottom:6px;z-index:3;font-size:9.5px;font-weight:800;letter-spacing:.01em;
+  color:#e8eef7;opacity:.4;pointer-events:none;user-select:none;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+
+/* ── 지도 레이어 ── */
+.grat line{stroke:rgba(140,180,220,.07);stroke-width:1;vector-effect:non-scaling-stroke}
+.base{fill:url(#landG);stroke:#2c4d70;stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.sealab{font-weight:700;fill:rgba(140,185,225,.30);letter-spacing:.18em;pointer-events:none;font-family:var(--sans)}
+.terr{fill-opacity:.46;stroke-width:1.2;stroke-opacity:.85;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+  transition:fill .9s ease,stroke .9s ease,fill-opacity .9s ease,opacity .6s ease}
+.terr.por{fill:var(--por);stroke:var(--por)}
+.terr.spa{fill:var(--spa);stroke:var(--spa)}
+.terr.ott{fill:var(--ott);stroke:var(--ott);fill-opacity:.55}
+.terr.ott2{fill:var(--ott2);stroke:var(--ott2);fill-opacity:.24;stroke-dasharray:3 2.4}
+.terr.asia{fill:var(--asia);stroke:var(--asia);fill-opacity:.34;stroke-opacity:.55}
+.terr.native{fill:url(#hatch);stroke:var(--native);stroke-opacity:.55;fill-opacity:1}
+.terr.hidden{opacity:0;fill-opacity:0;stroke-opacity:0}
+.tlab{font-family:var(--sans);font-weight:800;fill:#eaf2fb;letter-spacing:-.01em;pointer-events:none;
+  paint-order:stroke;stroke:#0a1420;stroke-width:3.2;stroke-opacity:.78;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+  transition:opacity .35s ease}
+.tlab.off{opacity:0}
+
+/* ── 분계선 등 정적 선 ── */
+.fronts{display:none}
+.fronts.on{display:inline}
+.front{fill:none;stroke:var(--demarc);stroke-width:2;stroke-linecap:round;opacity:.9;vector-effect:non-scaling-stroke;animation:fadein .6s ease both}
+.front.papal{stroke:rgba(255,255,255,.45);stroke-width:1.4;stroke-dasharray:2 6;opacity:.7}
+.front.tor{stroke:var(--demarc);stroke-dasharray:9 6}
+.front.sar{stroke:var(--demarc);stroke-dasharray:4 6;opacity:.8}
+.flbl{font-weight:800;fill:var(--demarc-t);paint-order:stroke;stroke:#0a1420;stroke-width:4;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+  letter-spacing:-.01em;pointer-events:none;opacity:0;animation:fadein .4s ease forwards;animation-delay:.35s}
+
+/* ── 화살표 ── */
+.arrows{display:none}
+.arrows.on{display:inline}
+.arw{fill:none;stroke:var(--c);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:0;
+  stroke-dasharray:1;stroke-dashoffset:1;animation:draw .85s ease-out forwards;animation-delay:calc(var(--i,0)*.12s + .1s);filter:drop-shadow(0 0 2px rgba(0,0,0,.55))}
+.arw.dash{stroke-dasharray:.035 .026;stroke-dashoffset:0;opacity:0;animation:fadein .55s ease both;animation-delay:calc(var(--i,0)*.12s + .25s)}
+.albl{font-weight:800;fill:var(--ct);paint-order:stroke;stroke:#0a1420;stroke-width:3.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+  letter-spacing:-.01em;opacity:0;animation:fadein .4s ease forwards;animation-delay:calc(var(--i,0)*.12s + .45s);pointer-events:none}
+@keyframes draw{0%{opacity:0}12%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* ── 핀 ── */
+.pin{display:none;cursor:pointer;outline:none}
+.pin.on{display:inline}
+.pin .hit{fill:transparent}
+.pin .leader{stroke:#dce9f7;stroke-width:1.3;stroke-dasharray:3 3;opacity:.6;vector-effect:non-scaling-stroke}
+.pin .dot{fill:#0b1625;stroke:var(--fc);stroke-width:2.2;vector-effect:non-scaling-stroke;transition:fill .16s ease}
+.pin .pnum{font-family:var(--num);font-weight:600;fill:var(--fc);text-anchor:middle;pointer-events:none}
+.pin .plbl{font-family:var(--sans);font-weight:800;fill:#f4f9ff;paint-order:stroke;stroke:#0a1420;stroke-width:3.6;stroke-linejoin:round;vector-effect:non-scaling-stroke;pointer-events:none;letter-spacing:-.01em}
+.pin .pulse{fill:none;stroke:var(--fc);stroke-width:1.8;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;opacity:0;pointer-events:none}
+.pin.on .pulse{animation:pinpulse .62s ease-out 3 both}
+@keyframes pinpulse{0%{transform:scale(.84);opacity:.8}100%{transform:scale(1.62);opacity:.3}}
+.pin.sel .dot{fill:var(--fc);stroke:#fff}
+.pin.sel .pnum{fill:#0b1625}
+.pin.sel .plbl{fill:#fff}
+.pin:focus-visible .dot{stroke:#fff}
+
+/* ── 지도 위 표찰 · 범례 ── */
+.eraTag{position:absolute;left:7px;top:7px;display:flex;flex-direction:column;gap:0;padding:2px 7px 3px;border-radius:9px;
+  background:rgba(8,17,29,.8);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  pointer-events:none;max-width:calc(56% - 9px);z-index:2}
+.eraTag .eno{font-size:8.5px;font-weight:800;color:var(--dim2);letter-spacing:.02em;line-height:1.25}
+.eraTag .enm{font-family:var(--disp);font-size:11px;font-weight:700;color:#fff;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.legend{position:absolute;left:8px;bottom:7px;display:grid;grid-template-columns:repeat(2,auto);column-gap:6px;row-gap:0;padding:3px 6px;border-radius:9px;
+  background:rgba(8,17,29,.74);border:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none;z-index:2}
+.legend .li{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:800;color:var(--ink);white-space:nowrap}
+.legend .lt{font-style:normal}
+@media (max-width:719px){ .legend{grid-template-columns:repeat(5,auto);column-gap:4px} .legend .lt{display:none} }
+.legend .sw{width:8px;height:8px;border-radius:2.5px;background:var(--fc);flex:0 0 auto}
+
+/* ── 카드 ── */
+.side{min-width:0}
+.card{position:relative;display:flex;flex-direction:column;gap:9px;padding:13px 14px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(24,43,66,.92),rgba(13,26,42,.94));border:1px solid var(--line);box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.card.pop{animation:cardpop .22s ease both}
+@keyframes cardpop{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+.krow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kicker{font-size:11.5px;font-weight:800;color:var(--dim2);letter-spacing:.03em}
+.fchip{font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;color:#0a1420;background:var(--fc);white-space:nowrap}
+.ctitle{font-family:var(--disp);font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+.lede{font-size:13.5px;color:var(--dim);line-height:1.55;word-break:keep-all}
+.pts{display:flex;flex-direction:column;gap:5px}
+.pts li{position:relative;padding-left:14px;font-size:13px;line-height:1.5;color:var(--ink);word-break:keep-all}
+.pts li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;border-radius:50%;background:var(--dim2)}
+.facts{display:flex;flex-direction:column;gap:4px}
+.facts div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:baseline}
+.facts dt{font-size:11.5px;font-weight:800;color:var(--dim2);letter-spacing:.02em}
+.facts dd{font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.45;word-break:keep-all}
+.exam{padding:9px 11px 10px;border-radius:12px;background:rgba(243,184,63,.11);border:1px solid rgba(243,184,63,.34)}
+.exam span{display:block;font-size:11px;font-weight:900;color:#ffd780;letter-spacing:.03em;margin-bottom:2px}
+.exam p{font-size:13px;font-weight:700;line-height:1.5;color:#fff8e8;word-break:keep-all}
+.link{font-size:12.5px;line-height:1.5;color:var(--dim);word-break:keep-all}
+.link b{display:inline-block;margin-right:4px;font-size:11px;font-weight:900;color:var(--por-t);letter-spacing:.02em}
+.qbtn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;min-height:38px;padding:0 10px;border-radius:11px;
+  border:1px solid rgba(253,224,71,.42);background:rgba(253,224,71,.11);color:#ffe68a;font-size:12px;font-weight:800;transition:background .15s ease}
+.qbtn:hover,.qbtn:focus-visible{background:rgba(253,224,71,.2)}
+.qbtn:active{transform:scale(.98)}
+.qbtn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231700}
+.taphint{font-size:11.5px;color:var(--dim2);text-align:center}
+.pinbar{display:flex;flex-wrap:wrap;gap:6px;padding-top:1px}
+.pchip{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);
+  font-size:12.5px;font-weight:800;color:var(--dim);transition:transform .12s ease,background .15s,color .15s}
+.pchip b{font-family:var(--num);font-size:15px;font-weight:600;color:var(--ink)}
+.pchip.on{background:#f2f7fd;border-color:#f2f7fd;color:#0a1420}
+.pchip.on b{color:#0a1420}
+.pchip:active{transform:scale(.97)}
+
+/* ── 명대사 자막 바 (코에이 스타일 초상화 + 이름 배지 + 자막) ── */
+.speechbar{position:fixed;left:50%;bottom:calc(var(--dockh, 140px) + 10px + env(safe-area-inset-bottom));z-index:46;
+  width:min(640px,calc(100% - 14px));display:flex;align-items:flex-start;gap:9px;padding:8px 10px 8px 8px;border-radius:14px;
+  background:rgba(8,17,30,.95);border:1px solid rgba(253,224,71,.55);box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 1px rgba(0,0,0,.3);
+  transform:translateX(-50%) translateY(18px);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.2,.9,.25,1),opacity .28s ease}
+.speechbar.on{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+.speechbar .pt{width:44px;height:44px;flex:0 0 44px;border-radius:10px;overflow:hidden;border:2px solid var(--gold);background:#0a1420;box-shadow:0 0 12px rgba(253,224,71,.25)}
+.speechbar .pt svg{width:100%;height:100%}
+.speechbar .sbt{min-width:0;flex:1 1 auto}
+.speechbar .sbname{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11.5px;line-height:1.3}
+.speechbar .sbname b{color:#fde68a;font-weight:900;letter-spacing:-.01em}
+.speechbar .sbname span{color:var(--dim);font-weight:700}
+.speechbar .sbtag{font-style:normal;font-size:10px;font-weight:900;color:#231700;background:var(--gold);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.speechbar .sbl{font-size:13.5px;font-weight:700;color:#fff;line-height:1.42;letter-spacing:-.01em;word-break:keep-all;margin-top:2px}
+.speechbar .sbc{font-size:10.5px;color:var(--dim2);line-height:1.35;margin-top:3px;word-break:keep-all}
+
+/* ── 하단 독 (초슬림 1줄 바 · 3px 진행 게이지) ── */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(9,18,31,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);padding:0 8px calc(6px + env(safe-area-inset-bottom))}
+.prog{position:absolute;left:0;top:0;height:3px;width:100%;background:rgba(148,188,228,.14);overflow:hidden;pointer-events:none}
+.prog i{display:block;height:100%;width:100%;transform-origin:left center;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--por),var(--spa));transition:transform .2s linear}
+.dock-in{max-width:1244px;margin:0 auto;display:flex;flex-direction:column;gap:5px;padding-top:7px}
+.steps{display:flex;gap:5px;overflow-x:auto;padding:1px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.steps::-webkit-scrollbar{display:none}
+.step{flex:0 0 auto;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;gap:0;min-width:72px;height:38px;padding:2px 9px 1px;
+  border-radius:10px;background:rgba(255,255,255,.045);border:1px solid transparent;border-top:3px solid var(--fc);color:var(--dim);text-align:left;
+  transition:background .16s ease,color .16s ease,transform .12s ease}
+.step b{font-family:var(--num);font-size:14px;font-weight:600;line-height:1.05;letter-spacing:.01em;color:var(--ink)}
+.step span{font-size:10.5px;font-weight:800;white-space:nowrap}
+.step:active{transform:scale(.97)}
+.step[aria-current="true"]{background:color-mix(in srgb,var(--fc) 24%,#0d1a2b);border-color:var(--fc);border-top-color:var(--fc);color:#fff}
+.step[aria-current="true"] b{color:#fff}
+.bar{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.bar::-webkit-scrollbar{display:none}
+.db{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:34px;padding:0 9px;border-radius:10px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.06);color:var(--ink);font-size:11.5px;font-weight:800;
+  white-space:nowrap;flex:0 0 auto;line-height:1;font-variant-numeric:tabular-nums;transition:background .15s,color .15s,border-color .15s,transform .1s}
+.db:hover,.db:focus-visible{border-color:var(--gold);color:var(--gold)}
+.db:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.db:active{transform:scale(.97)}
+.db .di{font-size:13px;line-height:1}
+.dlisten[data-state="playing"]{background:var(--gold);border-color:var(--gold);color:#231700}
+.dlisten[data-state="playing"]:hover{color:#231700}
+.dlisten[data-state="done"]{color:var(--gold);border-color:rgba(253,224,71,.6)}
+.dlisten[data-state="error"]{color:var(--dim2);border-style:dashed}
+.dall[data-on="true"]{background:var(--gold);border-color:var(--gold);color:#231700}
+.dall[data-on="true"]:hover{color:#231700}
+.drate{min-width:44px;padding:0 8px;font-size:11.5px}
+.dc,.restore{border:1px solid rgba(148,188,228,.6);background:rgba(255,255,255,.13);border-radius:8px;color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.dbg[aria-pressed="true"],.dwd[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#231700}
+.big .side{display:none}
+body.wide .board{grid-template-columns:minmax(0,1fr)}
+body.wide .side{display:none}
+body.wide .mapbox{max-width:none;width:100%;border-radius:12px}
+.restore{display:none;height:36px;padding:0 12px;font-size:12px}
+body.collapsed .dock{background:transparent;border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none;display:flex;justify-content:flex-end;
+  padding:0 8px calc(8px + env(safe-area-inset-bottom))}
+body.collapsed .dock-in,body.collapsed .prog{display:none}
+body.collapsed #dockRestoreBtn{display:inline-flex;align-items:center}
+@keyframes docentPulse{
+  0%,100%{ box-shadow:0 0 0 1px rgba(253,224,71,.28), 0 0 0 0 rgba(253,224,71,0); }
+  50%{ box-shadow:0 0 0 1.5px rgba(253,224,71,.9), 0 0 16px 0 rgba(253,224,71,.34); }
+}
+#card.is-speaking{border-color:rgba(253,224,71,.6);outline:1px solid rgba(253,224,71,.26);outline-offset:-1px}
+#card.is-speaking .ctitle{color:#fffbe6;border-radius:5px;
+  background-image:linear-gradient(transparent 70%,rgba(253,224,71,.30) 70%,rgba(253,224,71,.52) 100%);
+  animation:docentPulse .6s ease-in-out 3;
+  box-shadow:inset 0 -2px 0 rgba(253,224,71,.55)}
+.part-glow{border-radius:12px;box-shadow:0 0 0 1.5px rgba(253,224,71,.85),0 0 14px rgba(253,224,71,.28);animation:docentPulse .6s ease-in-out 3}
+svg .part-glow{filter:drop-shadow(0 0 6px rgba(253,224,71,.8));animation:docentSvgPulse .6s ease-in-out 3}
+svg .part-glow .dot{stroke:var(--gold);stroke-width:3}
+@keyframes docentSvgPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(253,224,71,0))}50%{filter:drop-shadow(0 0 7px rgba(253,224,71,.9))}}
+@media (prefers-reduced-motion:reduce){
+  .arw,.albl,.front,.card.pop,.flbl{animation:none !important;opacity:1 !important;stroke-dashoffset:0 !important}
+  .pin.on .pulse{animation:none !important;opacity:.3;transform:scale(1.62)}
+  .tlab{transition:opacity .2s ease}
+  #card.is-speaking .ctitle,.part-glow,svg .part-glow{animation:none}
+  #card.is-speaking .ctitle{box-shadow:inset 0 -2px 0 rgba(253,224,71,.9)}
+  .part-glow{box-shadow:0 0 0 1.5px rgba(253,224,71,.8)}
+  svg .part-glow{filter:drop-shadow(0 0 6px rgba(253,224,71,.8))}
+  .speechbar{transition:opacity .2s ease}
+}
+@media (max-width:480px){
+  .speechbar .sbc{display:none}
+  .speechbar .sbl{font-size:12.5px}
+}
+@media (max-width:959px){
+  .eraTag .eno{font-size:9.5px}
+  .eraTag .enm{font-size:11.5px}
+  .top h1{font-size:14.5px}
+  .top{gap:6px}
+  .brandback{padding:0 8px;font-size:11px}
+}
+/* ── 데스크톱: 전시실 한 화면에 ── */
+@media (min-width:960px){
+  html,body{height:100%}
+  body{overflow:hidden;display:flex;flex-direction:column}
+  .app{padding:0 18px 4px;min-height:0;flex:1 1 auto;height:100%}
+  .top{padding:6px 2px 6px;flex-wrap:nowrap;gap:12px;height:48px}
+  .top h1{font-size:19px}
+  .summary{flex-direction:row;align-items:center;gap:18px;padding:9px 16px;margin-bottom:10px}
+  .owner{flex:0 0 auto;align-items:center;max-width:56%}
+  .owner .lbl{line-height:1.2}
+  .headline{font-size:14px}
+  .board{grid-template-columns:minmax(0,1fr) minmax(350px,410px);gap:16px;flex:1 1 auto;min-height:0}
+  .stage-col{align-items:center;min-height:0}
+  .mapbox{align-self:center;max-width:100%;max-height:100%}
+  .side{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding-right:2px}
+  .foot{padding:3px 2px 2px;font-size:10.5px}
+  .dock{position:relative;flex:0 0 auto;background:none;border-top:0;backdrop-filter:none;-webkit-backdrop-filter:none;padding:4px 18px 8px}
+  .prog{left:18px;right:18px;width:auto;top:0}
+  .dock-in{flex-direction:row;align-items:center;gap:12px;padding-top:6px}
+  .steps{flex:1 1 auto;min-width:0}
+  .step{flex:1 1 0;min-width:74px}
+  .bar{flex:0 0 auto}
+  .db{height:36px;padding:0 11px;font-size:12.5px}
+  .speechbar{bottom:calc(var(--dockh, 100px) + 14px)}
+  body.collapsed .dock{padding:4px 18px 8px}
+}
+
+/* ══ [패치] 반복 깜빡임 제거 · ⤢ 가로로 전체화면 재생바 · 짧은 가로 화면 ══ */
+.sealab.seaoff{display:none}
+.wide-stage{display:none;position:fixed;left:0;top:0;z-index:60;background:var(--bg);overflow:hidden}
+body.wide{overflow:hidden}
+body.wide .wide-stage{display:block}
+body.wide .app,body.wide .dock{display:none}
+body.wide .wide-stage .mapbox{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none;background:#0b1829;z-index:1}
+.wide-bar{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:8px;padding:6px 7px;border-radius:999px;background:rgba(9,18,31,.9);border:1px solid var(--line2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(0,0,0,.5);transition:opacity .28s ease,transform .28s ease}
+.wide-bar.off{opacity:0;transform:translateX(-50%) translateY(14px);pointer-events:none}
+.wb-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:800;white-space:nowrap;line-height:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.38);color:var(--ink);font-variant-numeric:tabular-nums}
+.wb-btn.wb-play{background:#eef5fd;border-color:#eef5fd;color:#0a1420;min-width:104px}
+.wb-btn.wb-play[data-state="play"]{background:var(--gold);border-color:var(--gold);color:#231700}
+.wb-btn.wb-rate{font-family:var(--num);font-size:15px;letter-spacing:.02em;min-width:64px}
+.wb-btn:active{transform:scale(.97)}
+.wb-btn:hover,.wb-btn:focus-visible{border-color:var(--gold);color:var(--gold)}
+.wb-btn.wb-play:hover,.wb-btn.wb-play:focus-visible{color:#0a1420;border-color:#fff}
+.wide-exit{position:absolute;right:10px;top:10px;z-index:3;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:800;background:rgba(9,18,31,.84);border:1px solid var(--line2);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.wide-exit:hover,.wide-exit:focus-visible{border-color:var(--gold);color:var(--gold)}
+body.wide .speechbar{z-index:4;bottom:calc(78px + env(safe-area-inset-bottom))}
+@media (orientation:landscape) and (max-height:560px){
+  .top{height:36px;min-height:36px;padding:2px 2px}
+  .top h1{font-size:15px}
+  .summary{display:none}
+  .board{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:10px;align-items:start}
+  .side{max-height:calc(100dvh - 92px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+  .app{padding:0 8px calc(var(--dockh, 110px) + env(safe-area-inset-bottom) + 8px)}
+  .dock-in{padding-top:5px;gap:4px}
+  .step{height:34px}
+  .db{height:32px}
+  .foot{padding-top:4px}
+  .legend{grid-template-columns:repeat(5,auto);column-gap:4px}
+  .legend .lt{display:none}
+  .watermark{font-size:8.5px;right:4px;bottom:3px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="brandback" href="./index.html#history/world" aria-label="우산노트 역사·교양(세계사)으로 이동">← 우산노트</a>
+    <h1>대항해시대 지도</h1>
+    <span class="topmeta" id="topMeta"><b id="topNo">1</b>/8 · <span id="topYear">1453</span></span>
+  </header>
+  <audio id="docentAudio" preload="none" controlslist="nodownload" playsinline aria-hidden="true"></audio>
+
+  <section class="summary" aria-label="현재 장면 요약">
+    <div class="owner">
+      <span class="lbl">항로의 흐름</span>
+      <div class="flow" id="flow"></div>
+    </div>
+    <p class="headline" id="headline"></p>
+  </section>
+
+  <main class="board">
+    <section class="stage-col" aria-label="지도">
+      <div class="mapbox" id="mapbox">
+        <svg id="map" viewBox="0 0 960 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="대항해시대 항로 지도">
+          <defs>
+            <radialGradient id="seaG" cx="50%" cy="42%" r="72%"><stop offset="0" stop-color="#12253b"/><stop offset=".6" stop-color="#0e1d30"/><stop offset="1" stop-color="#0a1523"/></radialGradient>
+            <linearGradient id="landG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2f46"/><stop offset="1" stop-color="#142539"/></linearGradient>
+            <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="5" stroke="#e0b98f" stroke-width="1.3" opacity=".7"/>
+            </pattern>
+<marker id="ah-por" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0.6 1.1 9.4 5 0.6 8.9 2.9 5z" fill="var(--por)"/></marker>
+            <marker id="ah-spa" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0.6 1.1 9.4 5 0.6 8.9 2.9 5z" fill="var(--spa)"/></marker>
+            <marker id="ah-ott" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0.6 1.1 9.4 5 0.6 8.9 2.9 5z" fill="var(--ott)"/></marker>
+            <marker id="ah-asia" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0.6 1.1 9.4 5 0.6 8.9 2.9 5z" fill="var(--asia)"/></marker>
+            <marker id="ah-silver" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0.6 1.1 9.4 5 0.6 8.9 2.9 5z" fill="var(--silver)"/></marker>
+            <marker id="ah-demarc" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0.6 1.1 9.4 5 0.6 8.9 2.9 5z" fill="var(--demarc)"/></marker>
+            <marker id="ah-crop" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0.6 1.1 9.4 5 0.6 8.9 2.9 5z" fill="var(--crop)"/></marker>
+            <marker id="ah-germ" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse"><path d="M0.6 1.1 9.4 5 0.6 8.9 2.9 5z" fill="var(--germ)"/></marker>
+          </defs>
+          <rect x="-200" y="-200" width="1600" height="900" fill="url(#seaG)"/>
+          <g class="grat">
+<line x1="30.0" y1="0" x2="30.0" y2="360"/>
+            <line x1="90.0" y1="0" x2="90.0" y2="360"/>
+            <line x1="150.0" y1="0" x2="150.0" y2="360"/>
+            <line x1="210.0" y1="0" x2="210.0" y2="360"/>
+            <line x1="270.0" y1="0" x2="270.0" y2="360"/>
+            <line x1="330.0" y1="0" x2="330.0" y2="360"/>
+            <line x1="390.0" y1="0" x2="390.0" y2="360"/>
+            <line x1="450.0" y1="0" x2="450.0" y2="360"/>
+            <line x1="510.0" y1="0" x2="510.0" y2="360"/>
+            <line x1="570.0" y1="0" x2="570.0" y2="360"/>
+            <line x1="630.0" y1="0" x2="630.0" y2="360"/>
+            <line x1="690.0" y1="0" x2="690.0" y2="360"/>
+            <line x1="750.0" y1="0" x2="750.0" y2="360"/>
+            <line x1="810.0" y1="0" x2="810.0" y2="360"/>
+            <line x1="870.0" y1="0" x2="870.0" y2="360"/>
+            <line x1="930.0" y1="0" x2="930.0" y2="360"/>
+            <line x1="0" y1="306.0" x2="960" y2="306.0"/>
+            <line x1="0" y1="246.0" x2="960" y2="246.0"/>
+            <line x1="0" y1="186.0" x2="960" y2="186.0"/>
+            <line x1="0" y1="126.0" x2="960" y2="126.0"/>
+            <line x1="0" y1="66.0" x2="960" y2="66.0"/>
+            <line x1="0" y1="6.0" x2="960" y2="6.0"/>
+          </g>
+          <g class="bases" id="bases">
+<path class="base" d="M245.4 345.8L246.6 347.7L255.0 350.1L253.5 351.6L249.0 350.7L245.4 352.8L242.4 352.5L233.1 349.5L225.9 344.4L236.7 348.3L239.1 344.7L242.1 343.5L244.2 343.8Z"/>
+            <path class="base" d="M270.4 340.5L274.5 339.3L276.6 340.5L276.0 341.7L271.8 342.6L270.3 341.7L267.9 342.9L266.4 341.7Z"/>
+            <path class="base" d="M661.2 334.2L660.9 335.1L656.4 335.4L656.7 331.8L661.5 333.3Z"/>
+            <path class="base" d="M885.2 308.2L886.2 308.4L889.2 309.3L894.9 308.7L893.7 315.6L892.8 314.7L890.7 316.8L888.3 316.5L884.1 309.6L884.1 308.1Z"/>
+            <path class="base" d="M962.9 316.8L964.2 318.6L961.8 323.7L957.9 325.8L950.1 324.6L949.5 323.7L954.9 318.3L961.5 315.0Z"/>
+            <path class="base" d="M946.6 249.4L951.3 252.6L950.1 253.2L946.5 251.1L942.0 246.3Z"/>
+            <path class="base" d="M599.0 224.4L600.3 226.8L601.2 233.1L600.6 234.0L599.7 232.2L599.1 233.1L599.4 236.7L591.3 260.7L586.2 262.8L582.0 261.0L579.6 252.3L583.2 246.3L582.0 238.2L583.5 234.6L588.9 233.4L593.1 229.8L593.7 227.1L594.9 227.4L597.6 222.0Z"/>
+            <path class="base" d="M879.1 222.8L880.8 227.4L881.7 229.8L883.8 228.6L886.2 231.0L889.2 243.0L896.4 247.2L899.1 252.9L902.1 253.2L902.7 256.5L908.7 261.9L909.3 264.3L909.3 267.9L910.8 270.3L909.3 278.7L900.9 293.1L900.0 298.2L894.9 299.4L888.9 303.0L884.7 301.2L885.0 299.7L880.8 302.4L871.8 300.0L868.8 294.3L864.3 292.8L865.2 291.3L864.6 289.2L863.1 291.3L860.4 291.9L863.7 286.8L863.4 284.7L858.0 290.7L855.6 289.5L852.9 283.8L843.9 280.5L828.6 282.6L822.6 285.0L821.1 287.7L809.7 288.0L804.0 291.3L799.8 291.0L795.0 288.6L795.0 286.8L797.1 285.9L797.1 280.8L789.9 264.3L791.4 265.8L790.2 262.8L792.6 264.9L790.2 259.2L792.6 251.4L792.6 253.5L794.1 251.4L800.1 248.1L812.7 245.1L816.6 240.6L816.9 237.6L819.0 235.2L820.2 237.9L821.7 237.3L820.5 235.8L821.4 234.3L822.9 234.9L823.2 232.8L827.1 228.6L831.3 227.4L835.2 230.7L838.8 231.0L838.2 229.2L841.8 223.5L847.8 222.3L847.8 220.8L845.4 219.9L847.2 219.3L855.9 222.6L859.5 221.7L860.7 222.9L858.0 225.9L856.5 231.0L870.6 239.1L872.7 238.2L873.9 235.2L875.1 231.0L875.1 223.2L877.5 218.1Z"/>
+            <path class="base" d="M810.9 215.4L812.1 216.6L807.0 214.8L809.7 214.2Z"/>
+            <path class="base" d="M824.2 215.2L823.2 216.3L820.5 216.6L822.0 213.9L825.3 212.1L831.9 211.2L825.3 214.2Z"/>
+            <path class="base" d="M801.9 211.7L803.7 210.3L807.3 212.1L800.1 213.0Z"/>
+            <path class="base" d="M816.3 210.9L818.7 210.3L818.4 212.1L809.7 212.4L809.7 211.2L812.1 210.6L813.9 211.5Z"/>
+            <path class="base" d="M773.8 205.2L775.8 206.4L781.5 206.7L782.4 205.5L797.1 211.2L793.8 212.4L774.9 209.4L766.2 206.4L768.0 203.7L771.9 204.0Z"/>
+            <path class="base" d="M917.9 205.9L917.7 206.4L915.6 205.5L913.5 201.3L918.0 205.5Z"/>
+            <path class="base" d="M906.1 200.6L906.0 202.5L900.6 204.9L894.9 203.4L895.2 202.2L899.4 202.5L900.3 201.0L900.6 202.5L902.4 202.5L905.1 200.4L904.5 198.6L906.3 198.6Z"/>
+            <path class="base" d="M837.9 194.9L841.5 195.3L842.4 197.7L833.7 196.2L834.3 194.4Z"/>
+            <path class="base" d="M908.0 197.6L909.3 199.5L908.4 200.4L907.2 197.4L902.1 194.1L902.7 193.5L906.6 195.6Z"/>
+            <path class="base" d="M849.8 188.2L852.3 189.3L853.2 194.4L856.5 196.2L858.9 192.9L864.9 191.1L883.8 197.7L888.0 202.5L893.1 204.3L893.7 205.8L891.0 206.1L891.6 208.2L896.1 213.3L897.9 213.3L897.9 214.5L902.4 216.9L902.1 217.8L893.7 216.3L888.3 210.3L884.1 208.8L879.9 210.6L880.2 213.0L877.8 213.9L873.0 213.3L870.3 210.9L867.3 210.3L862.8 211.2L866.1 207.9L863.7 202.2L851.1 196.5L849.0 198.3L848.4 195.9L846.0 194.4L851.4 193.5L851.1 192.6L846.6 192.6L841.5 188.7L847.2 187.2Z"/>
+            <path class="base" d="M822.2 182.6L825.6 181.8L823.2 184.8L821.1 185.4L810.6 185.4L810.0 187.5L812.7 190.2L819.9 187.8L819.9 189.3L818.4 188.7L814.5 191.7L819.6 200.1L819.6 201.9L817.8 202.8L816.6 201.9L818.1 199.5L815.1 200.4L814.5 199.8L814.8 198.6L812.7 196.8L813.0 193.8L810.9 194.7L811.2 202.5L808.2 202.2L808.5 196.5L807.3 196.5L806.4 194.4L810.0 184.2L812.7 182.1L818.7 183.3Z"/>
+            <path class="base" d="M834.9 181.1L836.1 182.7L835.8 185.1L834.3 184.8L834.3 188.7L832.2 183.0L833.7 179.4Z"/>
+            <path class="base" d="M767.8 199.4L767.4 203.4L764.1 203.7L757.8 198.6L747.9 185.4L745.8 180.6L735.9 169.5L742.5 170.4L751.8 179.7L755.1 179.7L761.4 185.7L760.2 188.1L763.2 189.3L764.7 192.9L766.8 193.2L768.3 195.3Z"/>
+            <path class="base" d="M803.9 179.8L803.7 180.6L807.0 183.3L803.4 183.6L802.5 188.4L799.8 190.5L798.6 198.0L798.0 197.1L794.7 198.3L793.5 196.5L789.9 195.3L786.3 196.5L785.1 195.0L780.6 194.7L780.3 190.8L777.3 187.5L777.3 182.1L779.1 180.0L783.6 180.3L784.2 177.9L789.0 176.7L800.1 165.3L801.3 165.3L803.1 168.0L807.6 169.8L801.9 176.4L804.0 179.1Z"/>
+            <path class="base" d="M828.9 159.4L829.2 160.8L829.5 164.4L828.6 167.1L827.4 164.1L826.2 165.6L827.1 168.0L826.2 169.2L822.6 167.4L821.7 165.3L822.6 163.8L820.8 162.6L816.3 165.3L815.7 164.4L816.9 162.0L820.5 159.9L821.4 161.4L826.5 159.0L826.2 156.6L828.6 158.1Z"/>
+            <path class="base" d="M694.5 165.4L693.6 167.4L690.9 168.0L689.7 165.6L689.1 161.4L690.6 156.6L695.4 163.5Z"/>
+            <path class="base" d="M267.0 154.5L267.3 155.7L264.0 155.7L264.9 153.6L266.7 153.3Z"/>
+            <path class="base" d="M822.1 153.8L822.0 155.1L819.0 159.0L817.2 156.9L819.0 153.3L820.5 153.3L819.9 155.1L822.3 152.4Z"/>
+            <path class="base" d="M807.3 156.1L805.5 158.1L801.6 160.8L808.5 151.8L809.1 154.2Z"/>
+            <path class="base" d="M815.9 152.6L815.7 150.3L819.3 151.2L816.0 154.8Z"/>
+            <path class="base" d="M824.7 148.8L826.5 149.4L827.4 152.7L825.0 152.1L825.9 154.8L824.4 155.7L822.9 151.5L824.7 151.8L824.7 150.6L822.9 148.2Z"/>
+            <path class="base" d="M812.7 146.1L814.5 146.7L813.9 149.4L810.9 145.5Z"/>
+            <path class="base" d="M813.0 130.5L813.9 130.5L816.6 130.5L817.5 134.7L815.1 138.3L815.1 143.1L822.0 144.6L822.3 148.5L818.7 145.2L818.1 146.4L816.0 144.6L811.8 144.3L813.0 142.5L812.1 141.6L811.8 142.8L810.3 141.0L809.7 136.8L810.9 138.0L812.1 130.5Z"/>
+            <path class="base" d="M250.8 131.1L253.2 131.4L248.4 132.3L248.4 130.8Z"/>
+            <path class="base" d="M220.4 132.3L219.3 132.3L215.1 131.4L219.3 130.8L221.4 132.3Z"/>
+            <path class="base" d="M231.0 126.8L232.2 126.3L240.0 127.2L245.1 130.2L243.9 131.4L237.9 130.8L235.8 133.2L232.8 131.4L226.5 131.1L226.8 129.9L233.1 129.9L231.6 127.5L229.8 127.2Z"/>
+            <path class="base" d="M782.0 128.4L780.9 129.9L778.5 131.4L776.1 130.5L775.8 127.8L782.4 125.7L783.0 126.9Z"/>
+            <path class="base" d="M207.0 117.0L210.9 117.6L212.1 118.8L215.1 118.5L222.9 123.9L227.4 125.1L216.6 126.3L218.7 124.8L215.7 123.9L213.9 121.2L203.4 118.8L204.6 118.2L195.0 120.3L198.6 117.6L203.1 116.4Z"/>
+            <path class="base" d="M216.4 112.5L217.5 114.6L214.8 112.2L215.4 110.4Z"/>
+            <path class="base" d="M814.8 114.3L813.6 117.6L812.4 120.0L810.3 115.2L814.5 110.1L816.0 111.0Z"/>
+            <path class="base" d="M851.2 83.7L853.8 83.7L852.6 86.4L851.4 85.5L849.0 87.9L847.2 87.0L848.7 83.7Z"/>
+            <path class="base" d="M550.3 79.8L553.8 78.9L549.0 82.2L546.9 80.7Z"/>
+            <path class="base" d="M520.8 79.5L521.1 78.9L528.9 80.1L524.1 81.3L520.5 80.1Z"/>
+            <path class="base" d="M492.1 71.6L496.5 71.4L495.3 76.2L487.2 73.2L487.8 71.7Z"/>
+            <path class="base" d="M476.1 62.7L477.6 62.4L479.4 64.5L479.1 68.4L476.4 69.3L475.2 68.4L474.6 63.0Z"/>
+            <path class="base" d="M873.0 73.1L873.0 74.7L870.6 80.7L861.6 82.2L857.4 85.5L855.3 84.3L855.3 82.2L843.0 84.3L846.0 86.7L843.9 91.8L842.1 93.0L840.6 91.8L841.2 89.1L838.2 86.1L847.8 79.8L857.1 79.5L860.1 74.1L862.2 75.6L868.2 71.4L870.3 67.8L869.7 64.2L870.9 62.4L874.2 61.8L875.7 68.4L873.0 71.4Z"/>
+            <path class="base" d="M478.5 58.4L478.8 59.7L477.6 61.8L475.5 59.1L478.2 57.0Z"/>
+            <path class="base" d="M878.9 51.5L881.7 53.4L883.8 54.0L885.9 52.8L886.5 56.1L882.3 57.0L879.6 60.0L874.8 57.9L873.3 61.2L870.0 61.2L869.4 58.2L870.9 56.1L874.2 55.8L876.0 49.5Z"/>
+            <path class="base" d="M258.4 45.8L258.9 46.5L264.0 46.8L261.3 48.0L256.8 45.9L258.0 45.0Z"/>
+            <path class="base" d="M263.0 37.8L264.6 38.7L256.5 36.3L261.3 36.9Z"/>
+            <path class="base" d="M76.0 37.8L79.5 40.5L72.9 39.6L69.0 36.6L65.7 36.0L64.8 33.6L72.6 35.1Z"/>
+            <path class="base" d="M282.8 32.5L281.7 33.9L279.6 36.6L281.7 35.7L283.5 36.3L282.6 37.2L289.5 38.4L288.6 40.5L290.7 39.9L292.2 43.5L290.7 45.9L287.4 45.6L287.4 42.6L283.8 45.3L282.0 45.3L284.1 43.8L281.4 43.2L272.1 43.2L271.8 42.3L273.6 41.4L272.4 40.5L277.8 33.9L283.8 31.2Z"/>
+            <path class="base" d="M51.1 23.7L51.9 24.0L54.6 23.7L53.7 27.0L56.4 29.4L50.7 25.8L50.4 23.4Z"/>
+            <path class="base" d="M879.6 28.2L881.1 33.6L884.1 39.0L879.6 38.1L877.8 42.3L880.5 45.6L880.5 47.7L878.4 45.9L876.3 48.0L876.6 33.0L874.8 30.3L875.1 26.1L877.8 24.6L876.6 23.4L878.1 22.8Z"/>
+            <path class="base" d="M430.8 27.9L429.6 29.1L424.2 30.9L420.0 30.6L422.4 27.3L420.9 24.3L427.2 20.7L429.9 20.4L432.9 22.5L431.4 24.3L432.0 26.7Z"/>
+            <path class="base" d="M487.6 18.4L488.1 19.2L486.3 21.6L482.7 18.6L487.2 17.7Z"/>
+            <path class="base" d="M438.0 10.2L441.0 10.2L437.7 13.5L444.0 12.9L440.7 18.0L443.7 18.3L446.7 22.2L448.8 22.5L451.5 27.3L455.1 27.9L453.3 30.6L454.2 32.1L451.8 33.6L441.0 33.9L434.4 36.0L432.6 35.4L439.8 31.8L435.0 31.2L434.1 30.0L437.4 29.1L435.6 27.6L436.2 25.5L440.7 25.8L441.0 24.0L439.2 22.2L435.6 21.6L435.0 18.6L433.2 20.1L433.2 17.1L431.4 15.6L435.0 10.2Z"/>
+            <path class="base" d="M202.4 -2.4L204.3 -2.1L200.7 -0.6L198.0 -1.5L200.4 -2.7Z"/>
+            <path class="base" d="M193.4 -11.1L194.4 -11.1L195.0 -9.6L196.5 -10.2L209.7 -5.1L207.0 -4.2L200.7 -6.3L193.5 -3.0L192.3 -4.8L188.4 -4.5L191.1 -6.0L192.3 -11.1Z"/>
+            <path class="base" d="M403.9 -13.5L406.5 -13.5L405.9 -11.4L409.2 -9.3L405.3 -7.2L393.9 -4.5L381.6 -6.0L384.6 -7.2L378.0 -8.7L383.4 -9.3L383.4 -10.2L377.1 -10.8L379.2 -12.9L383.7 -13.2L388.2 -11.1L392.7 -12.9L396.6 -12.0L401.4 -13.5Z"/>
+            <path class="base" d="M175.7 -22.8L178.5 -22.5L178.5 -19.5L182.4 -21.9L186.0 -19.8L185.1 -17.7L188.1 -15.6L193.2 -20.4L193.5 -23.7L202.2 -23.1L206.1 -21.6L206.4 -20.1L204.0 -18.3L206.1 -16.8L205.8 -15.3L200.1 -13.2L192.6 -13.8L188.1 -8.4L184.5 -6.3L180.3 -6.0L177.9 -4.8L177.6 -3.0L174.3 -2.4L170.4 0.0L167.4 3.3L165.9 9.0L170.4 9.6L173.1 14.7L177.3 14.1L195.0 20.1L203.1 20.7L203.7 26.1L205.8 29.4L210.3 32.4L212.7 31.5L214.2 28.2L212.7 23.7L210.6 21.9L215.4 20.7L220.5 16.5L218.1 12.0L214.5 9.6L218.1 6.3L215.7 -0.9L228.6 -1.2L235.8 2.7L241.2 2.7L242.1 9.0L246.9 11.4L251.4 9.6L256.2 5.1L265.8 15.0L264.6 17.1L278.1 22.2L279.3 24.6L282.6 26.1L282.9 29.7L270.0 35.4L250.8 35.4L244.5 38.7L236.7 45.6L239.1 45.0L243.9 41.1L254.7 38.4L257.4 39.9L254.7 41.7L256.5 47.4L260.4 48.9L265.5 48.3L268.5 45.0L268.5 47.1L270.6 48.3L253.8 55.5L251.7 55.2L251.4 52.5L256.8 50.1L248.7 50.7L249.0 51.6L239.7 54.9L237.9 57.0L237.6 59.1L240.0 61.2L228.9 63.3L234.0 63.3L228.0 63.6L227.4 66.9L225.3 69.3L223.5 67.5L224.7 70.8L222.3 74.4L222.9 72.3L221.1 68.7L221.1 71.7L219.0 71.4L221.1 72.3L222.9 79.5L220.8 81.6L212.7 85.5L206.1 91.8L206.1 96.0L209.7 105.3L208.8 110.4L206.4 110.4L204.9 108.3L201.3 102.3L201.3 98.7L197.7 95.7L194.7 97.2L190.8 94.8L182.4 95.1L181.2 95.4L182.4 98.1L179.4 98.7L175.2 96.9L168.6 96.9L160.2 101.1L157.8 103.8L158.7 108.3L156.3 118.8L161.1 128.1L166.8 131.7L174.0 129.9L177.6 128.1L179.1 123.0L189.0 121.5L189.6 123.3L187.2 127.2L186.6 131.1L185.1 130.5L184.8 136.5L183.3 138.3L195.0 138.0L199.8 140.1L200.4 143.1L198.6 152.7L203.4 159.0L205.8 159.6L211.2 157.2L219.6 160.2L222.9 157.8L223.5 154.2L225.3 152.7L229.8 152.4L234.6 148.8L236.7 149.7L235.8 151.5L234.0 151.8L235.2 154.8L233.7 156.3L234.9 158.7L236.1 158.7L237.0 156.3L235.8 153.0L239.4 151.8L240.3 149.4L245.4 154.2L251.4 153.9L255.3 155.7L257.1 154.2L264.3 153.9L261.9 154.8L262.8 156.3L267.6 157.8L267.9 160.2L272.7 162.0L274.5 165.6L278.7 168.0L288.0 168.6L296.1 173.4L298.5 180.3L300.0 180.9L300.0 182.7L297.9 185.4L298.8 186.3L304.2 186.6L304.2 189.6L306.6 187.8L315.3 190.8L316.8 192.3L316.2 194.1L319.8 193.2L330.0 194.7L338.4 200.4L343.2 201.6L345.9 207.9L344.7 213.0L333.9 225.3L332.1 239.7L327.3 251.7L324.0 255.0L316.2 256.2L307.2 260.7L304.5 263.7L303.3 272.1L288.6 289.2L285.3 291.0L281.4 290.7L274.8 287.7L274.5 289.2L278.4 291.9L277.8 294.0L279.9 295.2L279.6 296.7L276.6 300.6L272.4 302.1L263.1 302.4L263.7 308.1L261.6 309.0L254.7 309.3L255.0 312.3L257.1 313.2L258.6 312.0L259.5 313.8L254.4 316.5L253.2 321.0L248.1 322.5L247.2 324.9L253.2 327.6L252.0 330.3L248.4 332.1L246.6 335.7L242.7 338.1L245.4 343.2L241.5 342.9L237.6 344.7L237.0 347.4L232.2 346.5L225.0 342.9L223.2 332.1L224.4 329.1L227.7 326.7L223.2 325.8L225.9 323.4L227.1 318.3L230.4 319.5L231.9 313.2L229.8 312.3L228.9 316.2L227.1 315.6L230.4 303.9L229.2 297.6L230.4 297.3L235.8 283.2L235.5 272.7L237.3 268.8L239.4 245.4L238.8 241.2L235.5 238.2L222.0 230.1L210.6 207.6L206.4 204.3L207.3 203.1L205.8 200.1L210.6 194.1L210.0 192.6L208.8 194.1L207.0 192.6L207.3 189.3L209.7 183.6L213.3 181.8L214.8 178.2L216.3 177.9L218.7 174.3L217.5 173.7L217.5 165.9L215.4 163.5L215.4 161.1L211.2 159.3L208.5 161.7L210.0 163.5L207.3 164.4L206.7 162.6L199.5 160.8L199.2 158.7L195.0 155.7L194.7 157.2L192.9 156.3L192.9 152.7L186.9 147.3L188.1 147.0L187.5 146.1L184.5 146.4L176.4 144.3L165.9 137.4L160.2 138.9L139.5 131.1L133.5 126.3L132.9 124.8L134.1 121.8L132.0 117.6L122.1 109.2L122.1 106.8L118.8 104.4L118.2 102.3L113.4 99.3L110.4 92.4L105.6 90.6L105.9 95.4L115.2 105.9L117.9 113.1L121.8 115.8L120.0 117.6L119.1 115.8L113.4 111.9L113.1 108.0L104.7 102.9L106.2 102.9L107.4 100.2L103.5 97.2L98.1 87.0L94.5 84.0L88.2 82.2L76.8 65.1L76.5 57.6L78.3 49.5L75.9 41.4L80.7 42.0L82.2 44.7L83.1 43.8L81.6 39.0L73.2 34.8L67.8 33.6L66.0 30.9L66.6 29.1L62.7 27.6L62.1 25.2L54.0 19.5L53.4 16.8L49.5 14.4L47.7 11.7L40.2 11.4L30.3 7.5L18.0 6.0L8.7 3.3L5.4 3.9L6.0 6.0L-5.1 8.4L-4.2 3.9L-0.9 3.0L-1.8 2.1L-12.0 7.8L-9.9 9.3L-12.6 11.7L-18.9 13.8L-25.2 18.0L-44.4 22.8L-23.1 13.2L-21.0 9.3L-27.3 10.8L-31.2 8.7L-36.0 9.9L-35.7 7.2L-37.5 6.0L-41.4 6.6L-45.9 4.5L-45.9 2.7L-48.3 1.5L-43.8 -3.3L-39.3 -3.3L-32.4 -5.4L-34.5 -7.2L-32.4 -8.4L-38.4 -6.9L-45.0 -7.5L-49.2 -8.1L-54.3 -11.1L-43.5 -13.8L-41.1 -13.8L-41.4 -12.3L-35.1 -12.3L-50.4 -19.2L-48.6 -20.7L-39.6 -22.2L-35.7 -24.9L-19.8 -28.2L-12.9 -26.1L19.2 -24.6L40.5 -20.7L46.8 -22.8L51.3 -22.5L60.6 -24.6L62.7 -23.4L65.7 -25.5L72.6 -22.5L76.8 -24.6L77.1 -22.2L85.5 -23.4L108.3 -19.2L104.1 -17.7L120.0 -18.0L123.3 -16.2L126.6 -17.7L123.6 -18.9L125.4 -20.1L131.4 -20.4L137.1 -18.0L145.5 -17.1L154.8 -17.4L154.2 -19.2L156.9 -19.8L161.7 -18.6L161.7 -15.9L163.5 -18.3L165.9 -18.3L167.4 -21.3L160.5 -24.3L160.8 -27.6L164.4 -29.7L171.3 -27.9L175.5 -24.6L172.8 -23.1Z"/>
+            <path class="base" d="M191.4 -34.5L190.2 -33.6L192.6 -31.5L195.6 -33.9L203.1 -35.4L208.2 -32.1L207.6 -30.3L216.6 -32.4L227.4 -29.4L227.7 -27.9L233.4 -28.8L236.4 -26.7L243.6 -25.5L249.0 -21.6L243.6 -20.1L255.3 -17.4L259.8 -14.7L264.3 -14.7L263.4 -12.6L258.3 -9.0L249.9 -13.2L246.0 -12.9L245.7 -11.1L254.1 -7.2L255.9 -4.2L255.0 -2.1L243.6 -5.4L251.4 0.3L237.0 -2.7L233.4 -4.2L234.3 -5.1L225.6 -8.1L225.6 -7.2L216.9 -6.6L214.2 -7.8L216.3 -9.9L228.0 -10.5L227.1 -11.4L231.9 -15.9L231.3 -17.1L219.3 -20.7L221.4 -21.6L213.0 -24.6L206.1 -23.1L195.3 -24.0L183.9 -25.2L181.5 -26.4L184.5 -27.6L180.3 -27.6L179.4 -30.6L181.8 -33.3L192.6 -35.4Z"/>
+            <path class="base" d="M767.5 -45.1L771.0 -45.0L771.6 -43.5L783.3 -44.1L792.3 -41.4L791.7 -39.9L778.2 -36.6L789.0 -36.0L790.5 -33.9L796.8 -35.4L819.6 -33.0L819.9 -35.1L831.0 -34.8L835.8 -33.0L837.3 -31.2L835.5 -30.0L843.9 -26.4L846.6 -29.4L851.7 -28.2L869.7 -28.5L867.6 -31.2L871.5 -32.4L898.5 -30.6L909.0 -26.4L927.0 -26.7L929.4 -25.5L929.1 -23.1L932.7 -22.2L953.4 -22.8L958.8 -20.1L962.4 -21.0L960.0 -23.1L961.2 -24.3L962.1 5.1L960.9 6.3L956.7 4.2L948.9 6.6L947.4 5.4L944.7 6.9L940.5 6.3L936.0 11.4L936.3 12.6L939.6 13.2L939.3 17.4L936.3 17.7L935.1 20.1L936.3 21.3L931.2 23.1L930.0 26.4L925.5 27.0L924.6 30.3L920.4 33.0L916.2 19.8L917.7 15.6L920.4 12.6L925.2 11.7L941.1 2.7L943.5 -1.5L939.9 -1.5L938.1 1.2L930.3 4.5L927.9 0.6L920.1 1.8L912.6 6.6L915.0 8.7L903.9 9.6L903.9 7.5L899.4 6.9L895.5 8.4L876.6 9.0L855.3 21.9L860.1 22.2L861.6 24.0L864.6 24.6L866.4 23.4L869.7 23.4L873.9 26.7L874.2 29.4L871.8 32.4L870.3 40.5L864.6 47.1L854.7 55.8L850.5 57.6L846.9 56.1L840.0 60.3L839.1 63.3L832.5 66.6L832.2 68.4L834.9 70.2L838.5 75.6L837.3 80.7L829.5 82.8L828.3 75.9L830.7 75.3L828.6 72.6L825.9 72.9L824.1 71.7L825.9 67.5L822.9 66.3L813.0 69.3L816.6 64.8L814.8 63.0L807.0 68.4L804.0 68.4L802.5 69.9L804.3 71.7L806.7 72.3L806.7 73.5L809.1 74.4L812.4 72.3L817.2 73.5L817.5 75.3L813.3 76.2L807.6 81.3L810.6 82.8L815.7 90.9L815.7 93.3L813.9 93.9L816.3 96.6L815.1 101.4L813.3 101.7L806.1 112.2L797.7 117.6L792.6 119.4L791.4 118.2L782.4 121.8L781.2 125.1L779.7 125.1L779.7 121.8L775.5 120.9L767.7 126.6L767.1 128.7L776.7 140.1L777.9 145.8L777.6 150.9L765.6 160.2L764.4 158.4L765.3 156.3L760.5 154.2L757.8 149.4L752.4 148.2L753.0 145.8L750.3 145.8L747.6 158.4L749.7 158.4L751.5 163.8L757.2 167.7L760.2 171.3L760.5 177.6L762.6 182.1L760.5 182.4L754.2 177.6L750.3 166.5L745.5 160.8L744.9 162.6L746.4 151.8L741.6 135.3L736.2 138.9L732.6 138.0L732.9 131.4L731.1 126.9L727.2 123.9L724.2 117.6L721.5 117.6L720.9 120.6L717.0 119.7L716.7 120.9L711.0 121.5L711.0 123.9L709.5 125.7L705.3 127.5L696.6 135.0L696.6 136.2L690.9 138.3L689.7 154.8L687.9 155.1L686.7 157.2L687.6 158.4L684.9 159.3L682.5 162.0L679.8 159.3L673.2 142.2L670.5 138.0L667.8 121.8L661.5 123.3L657.6 119.7L658.8 118.8L657.9 117.6L652.2 114.3L649.2 109.8L634.5 110.7L622.2 108.9L621.0 105.0L614.1 106.5L604.5 102.3L600.3 95.7L594.0 96.0L596.4 102.9L600.3 105.9L602.4 111.6L603.0 108.0L604.8 108.6L604.2 112.2L605.4 114.0L612.0 113.7L619.2 106.8L619.2 111.3L620.7 113.4L626.1 115.2L629.4 119.1L625.5 124.8L623.4 125.4L623.1 129.3L615.9 133.2L615.9 134.4L607.2 136.8L606.6 139.2L596.1 144.0L586.8 146.1L585.0 147.9L580.5 148.2L577.8 140.4L577.8 135.6L572.7 127.5L567.3 122.1L565.5 114.9L562.5 113.1L555.3 101.7L553.8 101.7L554.7 97.5L551.7 103.2L547.2 96.3L552.3 107.7L557.1 114.3L556.5 116.7L560.7 120.0L562.5 130.2L565.2 132.0L567.9 138.3L579.9 148.8L578.1 150.9L583.8 154.8L603.3 150.0L603.0 154.2L598.5 165.6L593.1 173.4L570.9 193.8L567.6 200.1L566.4 205.5L568.2 206.4L567.6 211.5L571.5 218.4L572.4 230.1L568.5 236.1L562.2 238.8L554.4 245.4L554.1 247.5L556.8 252.3L556.8 257.1L555.0 259.5L547.8 263.1L548.7 264.6L546.6 272.4L534.6 284.4L527.4 287.7L517.8 287.7L508.8 290.4L505.2 288.3L503.7 283.8L504.6 281.1L495.6 267.3L492.9 252.3L485.4 240.3L485.4 233.4L487.5 226.8L490.8 222.0L491.1 218.1L488.7 213.6L489.6 211.8L485.7 201.0L476.4 189.3L479.4 176.7L478.2 174.9L475.5 171.6L467.7 173.1L462.9 167.1L455.7 167.7L444.0 171.9L435.9 170.4L427.5 173.1L423.0 171.6L412.8 164.1L405.6 153.3L400.2 149.4L399.9 145.2L397.2 141.9L400.5 137.7L401.7 131.7L401.1 125.7L398.7 123.0L399.0 120.3L404.7 112.5L406.8 107.4L412.2 102.0L414.9 101.7L421.2 96.3L420.6 92.4L422.1 88.2L429.3 83.7L432.3 78.6L443.4 80.4L454.5 76.2L475.2 75.0L478.5 73.8L480.6 74.4L480.6 75.9L483.3 75.3L481.8 76.8L482.7 78.9L482.4 81.6L480.6 83.1L480.9 84.6L484.5 86.7L495.6 89.1L497.1 91.8L507.3 95.1L510.3 93.0L510.3 89.4L514.5 87.6L525.6 91.2L536.7 93.3L543.0 91.2L546.0 93.3L546.6 92.1L551.4 93.0L553.8 91.2L558.0 82.2L558.3 78.6L557.4 77.1L558.6 76.2L554.1 75.6L552.0 77.4L547.5 77.7L545.1 76.2L541.8 75.9L539.1 77.7L536.1 75.9L532.8 75.9L528.9 71.4L530.4 69.0L528.6 67.5L531.9 64.8L536.4 64.5L537.6 62.4L543.3 62.7L550.5 60.0L555.6 60.0L565.2 63.0L571.2 63.0L575.1 60.0L574.5 58.2L560.1 50.4L564.6 47.4L563.1 46.2L567.3 44.1L555.0 47.1L555.0 49.2L559.5 49.5L558.9 50.7L551.7 52.8L549.9 52.2L550.5 51.0L547.5 50.1L550.8 48.3L549.9 47.7L545.1 47.1L545.1 45.9L542.4 46.2L538.8 51.0L536.4 51.3L535.8 54.9L533.1 58.2L534.3 61.2L537.0 62.1L536.4 63.0L532.8 63.0L529.2 65.7L528.3 63.6L524.7 63.0L521.1 63.9L523.2 65.7L521.7 66.0L517.8 65.1L520.2 68.4L519.0 69.0L522.0 71.4L522.0 72.9L519.3 72.3L520.2 73.8L518.4 74.1L519.3 76.8L517.5 76.8L515.1 75.3L513.3 71.1L508.2 65.4L508.5 60.9L498.0 55.5L494.7 50.7L492.9 50.4L491.7 51.6L491.1 50.7L491.7 49.2L489.3 48.9L486.9 49.8L487.8 53.7L495.3 60.0L497.7 60.0L497.7 61.5L505.5 65.4L504.9 66.6L500.7 64.8L499.2 66.6L501.6 67.8L501.3 69.3L498.3 72.0L497.1 72.3L498.3 69.0L496.2 66.0L486.3 60.9L481.5 57.3L480.6 54.3L476.7 52.8L469.5 56.7L463.8 55.8L459.3 56.7L459.0 60.3L452.4 63.0L449.1 68.1L450.3 69.9L443.7 75.9L436.8 75.9L433.8 78.0L430.5 75.3L423.3 75.3L423.6 71.1L421.5 69.9L423.6 63.6L421.8 57.0L426.0 54.6L444.3 55.8L445.8 54.0L446.4 48.0L441.0 43.2L436.5 42.0L436.2 39.9L445.2 40.2L444.3 36.6L447.0 37.8L453.9 35.7L454.8 33.0L461.4 31.2L464.1 26.7L471.3 24.9L474.3 25.5L476.4 24.0L474.3 19.5L474.3 16.5L475.5 14.7L481.8 12.9L480.6 15.3L482.7 16.5L479.1 19.5L479.7 22.2L482.7 22.8L482.7 24.0L487.5 22.5L492.3 24.6L502.8 21.3L509.1 22.8L509.7 21.3L513.9 20.4L513.3 15.6L514.8 13.8L517.5 12.6L519.9 15.0L522.3 15.0L523.2 10.8L520.2 10.2L519.9 8.4L534.0 7.5L537.3 6.0L534.3 4.5L518.7 6.3L513.9 3.9L514.5 0.9L513.3 -1.8L514.5 -3.6L526.2 -9.3L525.9 -10.5L521.7 -12.0L516.6 -11.1L513.6 -9.0L514.2 -7.2L503.7 -2.4L501.3 2.1L506.4 5.7L503.7 9.0L500.4 9.9L497.7 17.7L494.1 17.4L492.3 19.8L488.7 19.8L481.2 7.5L475.2 11.1L471.0 11.7L467.1 10.2L465.0 0.0L481.5 -7.5L494.4 -17.4L507.6 -23.4L519.0 -24.6L523.8 -27.0L534.6 -27.6L543.9 -25.5L540.0 -24.6L543.3 -22.8L546.3 -23.7L551.4 -21.9L559.5 -21.3L573.3 -16.5L573.3 -14.4L565.2 -12.0L549.6 -13.8L554.4 -11.7L554.7 -7.2L561.0 -5.7L561.3 -6.9L559.5 -8.4L561.6 -9.3L568.8 -7.5L571.2 -8.4L569.4 -10.5L576.3 -13.5L582.0 -12.3L583.5 -14.4L581.1 -15.9L582.6 -18.0L580.5 -19.8L588.6 -18.6L590.4 -17.1L586.8 -16.8L586.8 -15.0L589.2 -14.1L593.7 -14.7L594.3 -16.5L611.1 -20.7L613.5 -20.4L610.5 -18.6L626.4 -20.7L629.7 -18.9L633.3 -20.7L630.0 -22.5L631.5 -23.4L640.5 -22.5L655.5 -18.3L657.6 -19.8L654.3 -22.2L650.7 -22.5L651.9 -23.7L650.1 -27.0L655.5 -29.7L657.6 -32.4L667.8 -32.4L668.4 -30.6L665.4 -28.2L668.4 -25.2L667.8 -21.0L671.1 -19.2L663.9 -12.9L667.2 -12.6L675.0 -17.4L673.5 -18.9L674.7 -21.0L671.4 -21.3L670.8 -22.8L673.2 -25.8L669.3 -28.5L674.7 -30.3L674.1 -32.4L677.1 -30.9L675.9 -27.9L679.2 -27.6L677.7 -29.7L682.8 -30.9L689.1 -30.9L694.5 -29.4L691.8 -31.8L691.5 -35.1L710.4 -35.7L708.0 -37.5L711.6 -39.3L729.6 -42.0L740.1 -41.7L752.4 -43.2L756.0 -45.9L762.9 -47.1L768.3 -46.2L764.1 -45.3Z"/>
+            <path class="base" d="M351.4 -64.5L368.7 -64.5L387.3 -62.1L381.9 -60.9L354.3 -60.6L375.6 -59.4L381.3 -60.3L383.7 -59.1L380.4 -57.6L402.6 -59.7L411.6 -59.1L413.4 -57.9L399.3 -54.9L389.7 -54.6L396.9 -54.3L390.9 -50.4L390.9 -46.8L394.5 -45.0L384.9 -43.8L390.6 -42.3L391.2 -39.6L387.9 -39.6L391.8 -36.9L385.2 -36.6L388.8 -35.4L387.6 -34.5L379.2 -33.9L383.1 -31.8L383.1 -30.6L377.1 -31.8L375.6 -30.9L383.7 -28.5L384.6 -26.1L379.5 -25.5L373.5 -28.2L374.4 -26.4L370.8 -24.6L382.8 -24.3L366.6 -19.5L354.6 -18.3L347.4 -14.1L330.6 -10.5L327.9 -8.4L326.4 -4.5L321.6 -2.1L322.8 0.3L319.8 5.7L315.6 6.0L311.1 3.3L305.1 3.3L295.2 -4.8L293.1 -9.6L288.9 -12.3L290.1 -14.4L288.0 -15.6L291.0 -19.2L295.5 -20.1L297.3 -23.7L289.5 -21.9L285.9 -22.8L286.8 -26.4L295.8 -25.8L288.0 -28.5L282.6 -29.1L285.9 -31.8L278.1 -38.1L274.2 -39.3L274.2 -40.5L266.1 -42.3L244.5 -42.3L235.8 -45.0L249.6 -46.2L230.1 -48.0L230.4 -49.2L252.9 -52.2L254.1 -53.4L246.0 -54.3L263.4 -57.9L262.2 -59.4L278.4 -60.6L291.0 -59.7L298.8 -61.2L316.5 -59.1L309.3 -60.6L309.6 -61.8L334.2 -64.5Z"/>
+          </g>
+          <g class="terrs" id="regions">
+<path class="terr hidden" data-region="Albania" d="M512.4 63.2L513.0 63.6L510.3 67.2L508.2 65.4L508.5 60.9L507.9 59.4L509.1 57.9L511.5 59.4L511.8 62.7Z"/>
+            <path class="terr hidden" data-region="Algeria" d="M441.6 115.3L423.9 103.8L423.9 99.6L434.4 96.0L438.9 93.3L439.2 91.2L446.1 89.1L446.7 88.2L443.4 80.4L446.4 78.9L454.5 76.2L475.2 75.0L474.3 81.9L472.5 83.7L472.8 86.1L477.3 89.7L479.4 97.8L479.1 106.5L477.9 107.7L480.9 112.8L482.4 112.2L486.0 115.5L467.1 127.2L459.6 128.7L459.3 126.9Z"/>
+            <path class="terr hidden" data-region="Argentina" d="M244.2 347.2L244.2 343.8L246.6 347.7L255.0 350.1L253.5 351.6L250.5 351.6L244.2 350.7Z"/>
+            <path class="terr hidden" data-region="Argentina" d="M283.2 271.6L277.2 276.6L274.5 289.2L278.4 291.9L277.8 294.0L279.9 295.2L279.6 296.7L276.6 300.6L272.4 302.1L263.1 302.4L263.7 308.1L261.6 309.0L254.7 309.3L255.0 312.3L257.1 313.2L258.6 312.0L259.5 313.8L254.4 316.5L253.2 321.0L248.1 322.5L247.2 324.9L253.2 327.6L252.0 330.3L248.4 332.1L246.6 335.7L242.7 338.1L245.4 343.2L234.3 342.0L233.1 338.1L230.1 337.2L229.8 333.9L233.1 330.6L234.9 321.0L236.4 320.4L234.6 318.6L235.5 317.4L233.4 312.6L234.6 312.0L234.3 308.4L235.8 302.7L237.6 301.5L236.7 296.1L238.8 294.0L240.6 288.6L238.5 280.2L240.9 271.5L245.1 266.7L244.8 259.5L248.1 258.0L248.7 254.1L251.1 251.4L255.0 252.3L256.8 254.4L258.0 252.0L261.3 252.0L267.3 257.7L276.6 261.6L277.2 262.8L274.2 267.3L282.9 268.2L287.7 262.8L289.2 266.7Z"/>
+            <path class="terr hidden" data-region="Bahamas" d="M213.2 106.2L213.0 105.6L216.6 105.6L216.6 106.2L213.3 106.8Z"/>
+            <path class="terr hidden" data-region="Bahamas" d="M217.3 105.8L216.6 105.0L219.0 106.2L218.4 108.3L217.8 108.0L218.1 106.5Z"/>
+            <path class="terr hidden" data-region="Bahamas" d="M215.1 111.3L215.4 110.4L216.3 110.4L217.5 113.1L217.5 114.6L216.6 114.9L216.0 113.1L214.8 112.2Z"/>
+            <path class="terr hidden" data-region="Bangladesh" d="M727.4 117.6L728.1 120.0L728.1 122.1L726.9 121.5L727.2 123.9L724.2 117.6L721.5 117.6L720.9 120.6L717.0 119.7L715.5 115.2L716.1 113.4L714.3 112.5L716.7 110.4L714.6 108.6L715.8 106.8L719.4 108.0L719.7 110.1L727.2 111.0L723.6 115.5L725.1 117.0L725.7 115.2L726.6 115.2Z"/>
+            <path class="terr hidden" data-region="Bolivia" d="M242.7 221.2L241.5 218.7L245.1 219.0L249.9 215.7L254.1 215.4L253.8 220.8L257.1 223.5L268.5 227.4L269.4 234.9L275.4 234.9L275.1 237.9L277.5 240.6L276.3 246.0L275.4 246.6L272.7 244.2L264.6 244.8L261.9 252.6L258.0 252.0L256.8 254.4L255.0 252.3L251.1 251.4L248.7 254.1L246.6 254.7L243.6 247.2L244.8 244.2L241.2 238.8L243.0 235.5L242.1 230.7L243.9 223.8Z"/>
+            <path class="terr hidden" data-region="Bosnia and Herz." d="M506.0 57.3L505.8 58.2L499.5 54.0L497.4 51.6L498.0 50.4L508.2 51.3L507.3 52.8L508.8 54.0L508.2 55.2L506.1 56.4Z"/>
+            <path class="terr hidden" data-region="Brazil" d="M296.6 279.8L289.8 287.4L289.2 285.6L290.4 284.1L288.6 282.0L279.0 276.3L277.2 276.6L289.2 266.7L289.2 264.3L287.7 262.8L286.2 263.1L287.1 258.0L283.8 258.0L282.6 253.2L276.3 252.3L275.4 246.6L277.5 240.6L275.1 237.9L275.4 234.9L269.4 234.9L268.5 227.4L257.1 223.5L253.8 220.8L254.1 215.4L249.9 215.7L245.1 219.0L238.5 219.0L238.5 214.5L236.1 216.3L233.4 216.3L230.4 214.5L231.0 213.0L228.0 208.5L230.7 205.8L231.3 201.9L237.6 198.6L240.3 198.9L241.8 189.3L240.0 184.5L242.4 184.2L242.4 183.0L240.6 182.7L240.6 180.9L247.5 180.0L248.7 182.7L253.5 183.6L259.8 179.4L257.1 178.5L256.8 174.6L255.6 173.7L260.7 174.6L267.0 172.5L267.9 170.4L270.0 171.0L271.5 174.0L270.0 177.6L273.0 182.1L278.1 180.3L282.0 180.6L282.0 178.5L291.3 179.7L296.1 173.4L298.5 180.3L300.0 180.9L300.0 182.7L297.9 185.4L298.8 186.3L304.2 186.6L304.2 189.6L306.6 187.8L315.3 190.8L316.8 192.3L316.2 194.1L319.8 193.2L330.0 194.7L338.4 200.4L343.2 201.6L345.9 207.9L344.7 213.0L333.9 225.3L332.1 239.7L327.3 251.7L324.0 255.0L316.2 256.2L307.2 260.7L304.5 263.7L303.3 272.1Z"/>
+            <path class="terr hidden" data-region="Brunei" d="M794.5 171.0L796.5 169.5L795.9 173.1L794.7 173.1L794.1 174.0L792.6 172.5Z"/>
+            <path class="terr hidden" data-region="Bulgaria" d="M517.8 54.3L518.1 53.4L518.7 54.6L526.8 54.9L531.6 53.4L535.8 54.9L533.1 58.2L534.0 60.0L528.3 60.6L528.3 62.1L525.6 62.4L523.5 61.2L518.7 62.1L518.7 60.0L517.2 59.1L519.0 56.4L517.5 55.2Z"/>
+            <path class="terr hidden" data-region="Cambodia" d="M759.1 151.8L757.8 149.4L756.9 145.8L759.0 143.4L762.9 142.8L768.0 144.3L769.5 142.2L772.2 143.4L772.8 145.5L772.5 149.1L767.4 151.2L768.6 153.0L762.9 154.5L760.5 154.2Z"/>
+            <path class="terr hidden" data-region="Canada" d="M123.0 39.0L81.6 39.0L67.8 33.6L66.6 29.1L62.7 27.6L62.1 25.2L58.5 23.1L60.0 18.3L54.9 16.5L49.8 10.8L43.5 6.6L37.8 9.3L33.0 6.0L27.0 5.1L27.0 -23.1L40.5 -20.7L46.8 -22.8L60.6 -24.6L62.7 -23.4L65.7 -25.5L72.6 -22.5L76.8 -24.6L77.1 -22.2L85.5 -23.4L104.4 -20.7L108.3 -19.2L104.1 -17.7L109.5 -17.1L120.0 -18.0L123.3 -16.2L126.6 -17.7L123.6 -18.9L125.4 -20.1L131.4 -20.4L137.1 -18.0L145.5 -17.1L154.8 -17.4L154.2 -19.2L156.9 -19.8L161.7 -18.6L161.7 -15.9L163.5 -18.3L165.9 -18.3L167.4 -21.3L160.5 -24.3L160.8 -27.6L164.4 -29.7L171.3 -27.9L175.5 -24.6L172.8 -23.1L178.5 -22.5L178.5 -19.5L182.4 -21.9L186.0 -19.8L185.1 -17.7L188.1 -15.6L193.2 -20.4L193.5 -23.7L202.2 -23.1L206.1 -21.6L206.4 -20.1L204.0 -18.3L206.1 -16.8L205.8 -15.3L200.1 -13.2L192.6 -13.8L188.1 -8.4L177.9 -4.8L177.6 -3.0L174.3 -2.4L167.4 3.3L165.9 9.0L170.4 9.6L173.1 14.7L177.3 14.1L195.0 20.1L203.1 20.7L203.7 26.1L205.8 29.4L210.3 32.4L212.7 31.5L214.2 28.2L212.7 23.7L210.6 21.9L215.4 20.7L220.5 16.5L218.1 12.0L214.5 9.6L218.1 6.3L215.7 -0.9L228.6 -1.2L235.8 2.7L241.2 2.7L242.1 9.0L246.9 11.4L251.4 9.6L256.2 5.1L265.8 15.0L264.6 17.1L278.1 22.2L279.3 24.6L282.6 26.1L282.9 29.7L270.0 35.4L250.8 35.4L244.5 38.7L236.7 45.6L243.9 41.1L254.7 38.4L257.4 39.9L254.7 41.7L256.5 47.4L260.4 48.9L265.5 48.3L268.5 45.0L268.5 47.1L270.6 48.3L253.8 55.5L251.7 55.2L251.4 52.5L256.8 50.1L248.7 50.7L246.6 48.9L246.6 44.7L242.4 43.5L237.9 49.5L235.5 51.0L225.3 51.0L219.6 55.2L213.9 55.2L212.4 55.5L213.3 57.3L202.8 60.9L200.7 60.0L203.7 55.2L202.5 49.8L195.3 45.3L184.8 41.1L175.2 41.7L167.1 39.9L165.6 37.8L164.4 39.0Z"/>
+            <path class="terr hidden" data-region="Canada" d="M199.3 -1.1L198.0 -1.5L204.3 -2.7L200.7 -0.6Z"/>
+            <path class="terr hidden" data-region="Canada" d="M210.0 0.4L209.1 -0.3L212.1 -0.6L210.9 1.2Z"/>
+            <path class="terr hidden" data-region="Canada" d="M283.5 31.6L283.2 32.1L279.6 36.6L281.7 35.7L283.5 36.3L282.6 37.2L289.5 38.4L288.6 40.5L290.7 39.9L292.2 43.5L290.7 45.9L287.4 45.6L287.4 42.6L283.8 45.3L282.0 45.3L284.1 43.8L281.4 43.2L272.1 43.2L273.6 41.4L272.4 40.5L277.8 33.9L282.3 31.2L283.8 31.2Z"/>
+            <path class="terr hidden" data-region="Canada" d="M195.3 -10.2L198.3 -9.3L209.7 -5.1L207.0 -4.2L200.7 -6.3L193.5 -3.0L192.3 -4.8L188.4 -4.5L191.1 -6.0L192.3 -11.1Z"/>
+            <path class="terr hidden" data-region="Canada" d="M210.6 -30.6L213.6 -30.9L216.6 -32.4L227.4 -29.4L227.7 -27.9L233.4 -28.8L236.4 -26.7L243.6 -25.5L249.0 -21.6L243.6 -20.1L255.3 -17.4L259.8 -14.7L264.3 -14.7L263.4 -12.6L258.3 -9.0L249.9 -13.2L246.0 -12.9L245.7 -11.1L254.1 -7.2L255.9 -4.2L255.0 -2.1L243.6 -5.4L251.4 0.3L243.3 -0.9L225.6 -8.1L216.9 -6.6L214.2 -7.8L216.3 -9.9L228.0 -10.5L227.1 -11.4L228.3 -12.9L231.9 -15.9L230.1 -18.3L219.3 -20.7L221.4 -21.6L213.0 -24.6L206.1 -23.1L183.9 -25.2L181.5 -26.4L184.5 -27.6L180.3 -27.6L179.4 -30.6L184.8 -34.5L192.6 -35.4L190.2 -33.6L192.6 -31.5L195.6 -33.9L203.1 -35.4L208.2 -32.1L207.6 -30.3Z"/>
+            <path class="terr hidden" data-region="Canada" d="M51.1 23.7L51.9 24.0L54.6 23.7L53.7 27.0L56.4 29.4L50.7 25.8L50.4 23.4Z"/>
+            <path class="terr hidden" data-region="Canada" d="M76.0 37.8L79.5 40.5L72.9 39.6L65.7 36.0L64.8 33.6L72.6 35.1Z"/>
+            <path class="terr hidden" data-region="Canada" d="M257.4 45.5L258.0 45.0L258.9 46.5L264.0 46.8L261.3 48.0L257.7 46.8L256.8 45.9Z"/>
+            <path class="terr hidden" data-region="Chile" d="M241.6 344.2L244.2 343.8L244.2 350.7L249.0 350.7L245.4 352.8L237.0 351.0L225.9 344.4L236.7 348.3L239.1 344.7Z"/>
+            <path class="terr hidden" data-region="Chile" d="M240.0 240.0L241.2 238.8L244.8 244.2L243.6 247.2L246.6 254.7L249.0 255.0L248.1 258.0L244.8 259.5L245.1 266.7L240.9 271.5L240.3 276.9L238.5 280.2L240.6 288.6L238.8 294.0L236.7 296.1L237.6 301.5L235.8 302.7L234.3 308.4L234.6 312.0L233.4 312.6L235.5 317.4L234.6 318.6L236.4 320.4L234.9 321.0L233.1 330.6L229.8 333.9L230.1 337.2L233.1 338.1L234.3 342.0L244.2 342.9L237.6 344.7L237.0 347.4L235.8 347.7L225.0 342.9L223.2 332.1L224.4 329.1L227.7 326.7L223.2 325.8L225.9 323.4L227.1 318.3L230.4 319.5L231.9 313.2L229.8 312.3L228.9 316.2L227.1 315.6L230.4 303.9L229.2 297.6L230.4 297.3L235.8 283.2L235.5 272.7L237.3 268.8L239.7 250.2L238.8 241.2Z"/>
+            <path class="terr hidden" data-region="China" d="M779.7 130.7L778.5 131.4L776.1 130.5L775.8 127.8L782.4 125.7L783.0 126.9L780.9 129.9Z"/>
+            <path class="terr hidden" data-region="China" d="M687.8 60.6L690.9 58.8L690.6 57.3L692.7 56.4L690.0 51.3L697.5 49.5L699.6 44.1L705.6 45.0L707.1 43.5L707.4 40.5L713.4 38.1L714.0 40.2L720.9 42.9L723.0 45.3L721.8 48.9L723.0 50.1L735.9 53.4L738.9 57.9L752.4 57.9L765.0 61.2L777.6 58.5L785.4 54.9L783.9 52.5L785.7 50.7L790.5 51.6L802.2 45.9L809.1 45.9L809.4 45.0L804.3 41.7L797.1 42.9L796.5 41.7L800.1 36.3L803.7 37.5L807.9 35.7L812.1 30.0L812.1 28.5L810.6 27.6L816.6 25.8L828.0 27.6L833.1 36.6L838.2 37.8L841.8 39.9L843.0 42.6L855.0 40.5L849.3 50.7L843.0 51.0L843.3 57.3L841.8 57.3L841.8 58.8L840.0 57.0L838.8 58.8L834.3 60.0L834.6 61.5L830.7 60.6L822.9 66.3L813.0 69.3L816.6 64.8L814.8 63.0L802.5 69.9L809.1 74.4L812.4 72.3L817.2 73.5L817.5 75.3L813.3 76.2L807.6 81.3L810.6 82.8L815.7 90.9L815.7 93.3L813.9 93.9L816.3 96.6L815.1 101.4L813.3 101.7L806.1 112.2L797.7 117.6L792.6 119.4L791.4 118.2L782.4 121.8L781.2 125.1L779.7 125.1L779.7 121.8L771.0 120.6L769.8 119.4L770.1 117.6L765.9 115.8L755.1 119.1L755.4 122.4L753.9 122.4L753.6 120.3L751.2 121.2L747.6 119.7L748.5 117.3L746.7 116.7L746.1 113.7L742.8 114.3L743.1 110.7L746.1 108.3L746.1 103.5L743.7 101.1L738.6 100.8L739.8 99.6L738.3 97.8L736.2 99.0L733.8 98.1L727.5 102.3L720.0 101.1L716.4 104.1L716.1 101.7L707.4 101.4L686.1 91.5L685.5 88.2L687.6 88.5L686.7 83.1L683.4 79.5L678.6 78.3L675.0 73.8L674.7 70.8L671.7 70.5L671.1 67.8L674.4 64.8L679.5 64.8L680.7 62.7L684.6 62.4Z"/>
+            <path class="terr hidden" data-region="Colombia" d="M248.9 180.9L249.3 182.4L247.5 180.0L246.3 180.9L240.6 180.9L240.6 182.7L242.4 183.0L242.4 184.2L240.0 184.5L241.8 189.3L240.3 198.9L237.9 197.1L240.0 194.1L237.6 192.9L230.7 192.9L228.9 189.9L224.7 186.3L217.8 184.8L213.3 181.8L214.8 178.2L216.3 177.9L218.7 174.3L217.5 173.7L218.1 168.6L216.3 164.4L218.4 162.3L217.5 160.5L222.9 157.8L223.5 154.2L225.3 152.7L229.8 152.4L235.8 148.8L236.1 150.6L234.0 151.2L231.3 154.8L230.1 158.4L231.6 158.7L232.8 163.8L234.0 165.0L239.7 165.0L241.8 167.7L248.1 167.7L246.6 172.5L248.1 176.1L246.6 177.6L248.4 179.4Z"/>
+            <path class="terr hidden" data-region="Costa Rica" d="M200.7 155.2L202.5 157.2L201.3 157.5L201.9 159.3L201.0 161.4L199.5 160.8L199.2 158.7L195.0 155.7L194.7 157.2L192.9 156.3L192.9 153.6L192.3 153.3L193.2 152.4L198.3 153.9L198.9 153.3Z"/>
+            <path class="terr hidden" data-region="Cuba" d="M200.8 117.0L203.1 116.4L208.2 116.7L212.1 118.8L215.1 118.5L220.5 122.4L223.2 123.0L222.9 123.9L227.4 125.1L225.0 126.3L216.6 126.3L218.7 124.8L215.7 123.9L213.9 121.2L203.4 118.8L204.6 118.2L201.6 117.9L198.0 120.3L195.0 120.3L198.6 117.6Z"/>
+            <path class="terr hidden" data-region="Dominican Rep." d="M235.4 132.6L234.9 132.0L234.0 130.2L234.9 129.6L235.2 126.3L240.0 127.2L240.6 128.1L242.4 128.1L242.4 129.0L245.1 130.2L243.9 131.4L240.0 130.8L238.5 131.4L237.9 130.8L235.8 133.2Z"/>
+            <path class="terr hidden" data-region="Ecuador" d="M222.4 185.6L223.8 186.3L224.4 188.7L223.5 190.8L220.2 193.8L216.6 195.0L214.2 199.5L212.4 201.0L211.2 199.5L208.8 199.2L209.1 196.2L210.6 194.1L210.0 192.6L208.8 194.1L207.0 192.6L207.3 189.3L208.2 188.7L209.7 183.6L213.3 181.8L217.8 184.8L221.1 184.8Z"/>
+            <path class="terr hidden" data-region="Egypt" d="M558.6 118.3L560.7 120.0L525.0 120.0L525.0 98.4L524.1 96.0L525.6 91.2L529.5 91.2L536.7 93.3L543.0 91.2L545.1 91.8L546.0 93.3L546.6 92.1L551.4 93.0L552.9 92.4L554.7 97.5L552.3 102.6L551.7 103.2L549.3 100.8L546.9 96.6L552.3 107.7L557.1 114.3L556.5 116.7Z"/>
+            <path class="terr hidden" data-region="El Salvador" d="M180.9 143.9L182.1 142.8L184.5 144.6L186.9 144.6L186.3 146.4L179.7 144.9Z"/>
+            <path class="terr hidden" data-region="Greece" d="M525.8 79.9L528.9 80.1L528.6 81.0L524.1 81.3L520.5 80.1L521.1 78.9L522.6 79.8Z"/>
+            <path class="terr hidden" data-region="Greece" d="M515.9 62.9L518.7 62.1L523.5 61.2L525.6 62.4L528.3 62.1L528.3 60.6L529.8 61.2L528.3 63.6L521.1 63.9L523.2 65.7L519.9 66.0L518.4 64.5L517.8 65.1L520.2 68.4L519.0 69.0L522.0 71.4L522.0 72.9L519.3 72.3L520.2 73.8L518.4 74.1L519.3 76.8L517.5 76.8L515.1 75.6L513.3 71.1L510.3 67.2L513.0 63.6Z"/>
+            <path class="terr hidden" data-region="Guatemala" d="M174.9 143.4L173.4 142.5L173.4 140.4L174.6 137.7L178.5 137.7L178.8 136.8L175.5 134.4L177.0 134.4L177.0 132.6L182.7 132.6L182.4 138.3L185.4 138.9L182.4 140.7L182.1 142.8L179.7 144.9L176.4 144.3Z"/>
+            <path class="terr hidden" data-region="Guyana" d="M279.3 178.2L280.5 180.3L278.1 180.3L274.5 182.1L271.2 180.6L270.0 177.6L271.5 174.0L269.7 172.2L270.0 171.0L267.9 170.4L265.8 168.0L266.4 165.9L269.1 165.0L268.2 163.8L268.5 162.6L270.6 160.8L274.5 164.1L274.5 165.6L278.7 168.0L278.1 170.7L276.3 171.6L276.0 173.7L277.2 176.1L278.1 176.1Z"/>
+            <path class="terr hidden" data-region="Haiti" d="M232.7 126.6L234.9 126.9L234.9 129.6L234.0 130.2L234.9 132.0L229.5 131.4L228.3 132.0L226.5 131.1L226.8 129.9L231.9 130.8L233.1 129.9L231.6 128.7L231.6 127.5L229.8 127.2L230.4 126.3Z"/>
+            <path class="terr hidden" data-region="Honduras" d="M197.7 139.5L200.4 141.0L196.5 142.2L195.3 141.6L192.6 144.6L191.7 144.0L189.6 144.6L189.9 146.1L188.1 147.0L186.6 145.8L186.3 144.3L184.5 144.6L182.1 142.8L182.4 140.7L186.3 138.3L195.0 138.0Z"/>
+            <path class="terr hidden" data-region="India" d="M740.2 100.9L741.9 101.1L741.3 104.7L739.2 104.1L735.3 106.2L732.3 114.3L729.9 113.7L729.6 119.1L728.1 120.0L726.6 115.2L725.1 117.0L723.6 115.5L727.2 111.0L719.7 110.1L719.4 108.0L715.8 106.8L714.6 108.6L716.7 110.4L714.3 112.5L716.1 113.4L716.7 120.9L711.0 121.5L711.0 123.9L709.5 125.7L705.3 127.5L696.6 135.0L696.6 136.2L690.9 138.3L689.7 154.8L687.9 155.1L686.7 157.2L687.6 158.4L684.9 159.3L682.5 162.0L679.8 159.3L674.7 147.9L673.2 142.2L670.5 138.0L667.8 121.8L663.6 123.6L661.5 123.3L657.6 119.7L658.8 118.8L657.9 117.6L654.6 114.9L656.4 112.8L663.0 112.8L660.6 106.5L658.5 105.3L661.8 102.0L665.4 102.3L673.2 93.0L673.2 90.9L675.9 89.1L673.5 87.6L671.4 83.1L672.6 81.6L680.7 82.2L683.4 79.5L686.7 83.1L687.6 88.5L685.5 88.2L686.1 91.5L693.3 95.4L690.3 99.6L699.9 103.8L714.3 106.8L714.3 102.3L716.1 101.7L716.4 104.7L719.1 105.9L726.0 105.6L726.3 103.8L725.1 102.6L727.5 102.3L733.8 98.1L736.2 99.0L738.3 97.8L739.8 99.6L738.6 100.8Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M867.6 192.4L873.0 193.8L873.0 213.3L870.3 210.9L867.3 210.3L866.7 211.2L862.8 211.2L864.0 208.8L866.1 207.9L863.7 202.2L855.6 199.5L851.1 196.5L849.0 198.3L848.4 195.9L846.0 194.4L851.4 193.5L851.1 192.6L846.6 192.6L845.4 190.8L842.7 190.2L841.5 188.7L847.2 187.2L852.0 188.4L853.2 194.4L856.5 196.2L858.9 192.9L862.2 191.1Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M823.5 213.3L825.0 212.7L825.3 214.2L823.2 216.3L820.5 216.6L822.0 213.9Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M853.4 205.6L852.6 206.7L852.3 204.3L853.5 202.5L854.1 204.6Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M800.7 173.4L803.7 173.7L801.9 176.4L804.0 179.1L803.7 180.6L807.0 183.3L803.4 183.6L802.5 188.4L799.8 190.5L798.6 198.0L798.0 197.1L794.7 198.3L793.5 196.5L789.9 195.3L786.3 196.5L785.1 195.0L780.6 194.7L780.3 190.8L777.3 187.5L777.0 184.8L777.3 182.1L779.1 180.0L779.4 182.1L781.5 183.6L785.4 183.3L788.7 181.5L791.4 182.4L793.8 181.8L797.7 173.1Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M836.2 194.4L838.2 194.4L841.5 195.3L842.4 197.7L840.0 196.5L833.7 196.2L834.3 194.4Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M831.2 196.9L830.7 197.4L828.6 196.8L828.0 195.6L831.0 195.3L831.6 196.5Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M833.0 181.2L833.7 179.4L834.0 181.2L835.8 181.5L836.1 182.7L835.8 185.1L834.3 184.8L834.0 186.6L835.2 188.4L834.3 188.7L832.2 183.0Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M815.7 182.7L818.7 183.3L822.3 183.3L825.3 181.2L825.6 181.8L823.2 184.8L821.1 185.4L810.6 185.4L810.0 187.5L812.7 190.2L814.5 189.0L819.9 187.8L819.9 189.3L818.4 188.7L814.5 191.7L819.6 200.1L819.6 201.9L817.8 202.8L816.6 201.9L818.1 199.5L815.1 200.4L814.5 199.8L814.8 198.6L812.7 196.8L813.0 193.8L810.9 194.7L811.2 202.5L809.4 203.1L808.2 202.2L808.5 196.5L807.3 196.5L806.4 194.4L809.4 185.7L812.7 182.1Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M811.6 216.4L810.9 216.9L807.0 214.8L809.7 214.2L812.4 216.0Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M813.0 211.1L813.9 211.5L818.7 210.3L818.4 212.1L809.7 212.4L809.7 211.2L812.1 210.6Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M804.3 210.8L804.9 211.2L806.7 210.9L807.3 212.1L800.1 213.0L801.3 211.5L803.7 210.3Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M771.8 204.4L775.5 205.2L775.8 206.4L781.5 206.7L782.4 205.5L787.8 207.0L789.0 208.8L793.5 209.4L797.1 211.2L793.8 212.4L790.5 210.9L774.9 209.4L766.2 206.4L768.0 203.7Z"/>
+            <path class="terr hidden" data-region="Indonesia" d="M761.7 188.7L763.2 189.3L764.7 192.9L766.8 193.2L768.3 195.3L767.4 203.4L764.1 203.7L757.8 198.6L747.9 185.4L745.8 180.6L736.2 171.0L735.9 169.5L742.5 170.4L751.8 179.7L755.1 179.7L757.5 181.8L761.4 185.7L760.2 188.1Z"/>
+            <path class="terr hidden" data-region="Iraq" d="M571.7 90.9L567.6 89.4L566.4 85.8L573.0 82.8L573.9 76.8L578.4 73.8L584.4 74.4L586.2 78.0L588.3 78.9L588.3 80.7L586.2 84.0L588.3 87.0L591.9 88.5L593.7 90.9L593.1 93.0L595.8 96.3L591.9 95.7L589.8 98.7L584.1 98.4L575.7 92.4Z"/>
+            <path class="terr hidden" data-region="Israel" d="M557.2 87.0L557.1 87.9L556.5 88.8L555.6 88.5L555.0 90.3L555.6 90.6L554.7 91.8L556.2 91.5L556.2 92.7L554.7 97.5L552.9 92.4L555.3 86.7L557.4 86.1Z"/>
+            <path class="terr hidden" data-region="Jamaica" d="M216.3 130.7L217.2 130.5L219.3 130.8L220.8 131.4L221.4 132.3L219.3 132.3L218.4 132.9L215.1 131.4L215.4 130.8Z"/>
+            <path class="terr hidden" data-region="Jordan" d="M555.6 93.2L556.5 88.8L557.1 87.9L560.4 89.1L566.4 85.8L567.6 89.4L561.0 91.5L564.0 94.5L558.3 98.4L554.7 97.5Z"/>
+            <path class="terr hidden" data-region="Kosovo" d="M513.3 59.8L511.8 60.3L510.3 58.2L511.8 56.4L515.4 57.9L514.8 59.4Z"/>
+            <path class="terr hidden" data-region="Laos" d="M772.5 141.9L772.2 143.4L769.5 142.2L768.0 144.3L765.6 143.1L766.8 139.2L764.4 136.8L764.1 133.8L762.0 131.4L756.3 131.7L753.3 133.5L753.9 127.5L751.8 127.5L751.5 125.7L750.3 124.8L753.6 121.8L755.4 122.4L755.1 119.1L756.6 118.5L759.6 123.6L763.2 123.6L764.4 126.3L761.7 128.1L765.3 129.9L771.9 138.3L772.8 140.4Z"/>
+            <path class="terr hidden" data-region="Lebanon" d="M557.8 85.3L557.4 86.1L555.3 86.7L558.0 82.2L559.5 82.2L559.8 83.4L558.3 84.6Z"/>
+            <path class="terr hidden" data-region="Libya" d="M524.9 105.2L525.0 120.0L525.0 126.0L521.7 126.0L521.4 127.2L497.7 115.8L492.3 118.5L486.0 115.5L482.4 112.2L480.9 112.8L477.9 107.7L479.1 106.5L479.7 99.0L478.5 95.1L480.0 94.5L479.7 91.8L484.2 88.8L484.5 86.7L495.6 89.1L497.1 91.8L507.3 95.1L510.3 93.0L509.4 90.6L512.7 87.9L518.7 88.2L519.6 89.4L524.7 90.3Z"/>
+            <path class="terr hidden" data-region="Malaysia" d="M750.5 168.3L750.3 166.5L750.9 166.2L753.3 167.4L753.6 168.9L755.4 168.6L756.3 167.4L759.0 169.5L760.2 171.3L760.5 177.6L762.6 182.1L760.5 182.4L754.2 177.6L750.6 170.1Z"/>
+            <path class="terr hidden" data-region="Malaysia" d="M804.8 173.1L803.7 173.7L797.7 173.1L793.8 181.8L791.4 182.4L788.7 181.5L785.4 183.3L781.5 183.6L779.4 182.1L779.1 180.0L781.2 180.9L783.6 180.3L784.2 177.9L789.0 176.7L792.6 172.5L794.1 174.0L794.7 173.1L795.9 173.1L796.5 169.5L800.1 165.3L801.3 165.3L803.1 168.0L807.6 169.8L807.3 171.0L805.2 171.0L805.8 172.5Z"/>
+            <path class="terr hidden" data-region="Mexico" d="M101.1 92.8L98.7 88.5L105.9 87.9L117.0 92.1L130.5 90.6L138.3 98.1L140.7 99.0L142.5 96.6L144.9 96.6L151.5 103.5L153.0 106.8L158.7 108.3L156.3 118.8L162.3 129.6L166.8 131.7L175.8 129.3L177.6 128.1L179.1 123.0L189.0 121.5L189.6 123.3L187.2 127.2L186.6 131.1L184.5 130.5L183.6 132.3L177.0 132.6L177.0 134.4L175.5 134.4L178.5 137.7L174.6 137.7L173.4 142.5L168.3 138.3L165.9 137.4L160.2 138.9L139.5 131.1L133.5 126.3L132.9 124.8L134.1 121.8L132.0 117.6L122.1 109.2L122.1 106.8L118.8 104.4L118.2 102.3L113.4 99.3L110.4 92.4L105.6 90.6L105.3 91.8L105.9 95.4L115.2 105.9L117.9 113.1L121.8 115.8L120.6 117.6L113.4 111.9L113.1 108.0L104.7 102.9L106.2 102.9L107.4 100.2L103.5 97.2Z"/>
+            <path class="terr hidden" data-region="Montenegro" d="M510.6 57.8L510.3 58.2L509.1 57.9L507.9 59.4L508.2 60.3L505.2 58.5L506.1 56.4L507.6 55.5L510.9 57.3Z"/>
+            <path class="terr hidden" data-region="Myanmar" d="M752.0 123.3L750.3 124.8L744.6 126.9L742.2 130.8L746.7 137.4L744.6 140.7L747.3 144.6L748.8 150.3L745.5 156.3L745.5 146.7L741.6 135.3L736.2 138.9L732.6 138.0L733.5 134.1L732.9 131.4L730.5 127.8L731.1 126.9L727.2 123.9L726.9 121.5L728.1 122.1L728.1 120.0L729.6 119.1L729.9 113.7L732.3 114.3L735.3 106.2L739.2 104.1L741.3 104.7L741.9 101.1L743.7 101.1L746.1 103.5L746.1 108.3L743.1 110.7L742.8 114.3L746.1 113.7L746.7 116.7L748.5 117.3L747.6 119.7L751.2 121.2L753.6 120.3L753.6 121.8Z"/>
+            <path class="terr hidden" data-region="Nicaragua" d="M198.6 152.6L198.9 153.3L198.3 153.9L192.9 152.7L186.9 147.3L189.9 146.1L189.6 144.6L191.7 144.0L192.6 144.6L195.3 141.6L196.5 142.2L200.4 141.0L198.3 151.8Z"/>
+            <path class="terr hidden" data-region="North Macedonia" d="M514.8 59.5L517.2 59.1L518.7 60.0L518.7 62.1L513.0 63.6L511.8 62.7L511.5 61.5L512.4 60.0Z"/>
+            <path class="terr hidden" data-region="Palestine" d="M556.4 90.2L556.2 91.5L554.7 91.8L555.6 90.6L555.0 90.3L555.6 88.5L556.5 88.8Z"/>
+            <path class="terr hidden" data-region="Panama" d="M216.9 159.2L218.1 159.9L218.4 162.3L217.8 163.2L216.6 162.9L216.3 164.4L214.8 161.7L215.4 161.1L212.7 159.0L211.2 159.3L210.6 160.2L208.8 161.1L208.5 161.7L210.0 163.5L207.3 164.4L206.7 162.6L205.5 162.9L204.9 161.7L201.6 161.1L201.6 161.7L201.9 159.3L201.3 157.5L202.5 157.2L203.4 159.0L204.9 159.0L205.8 159.6L211.2 157.2L213.0 157.2L215.7 158.4Z"/>
+            <path class="terr hidden" data-region="Paraguay" d="M274.0 245.4L275.4 246.6L276.3 252.3L282.6 253.2L283.8 258.0L287.1 258.0L285.6 265.8L282.9 268.2L274.2 267.3L277.2 262.8L276.6 261.6L267.3 257.7L261.9 252.6L264.6 244.8L272.7 244.2Z"/>
+            <path class="terr hidden" data-region="Peru" d="M239.1 198.0L240.3 198.9L237.6 198.6L231.3 201.9L230.7 205.8L228.0 208.5L231.0 213.0L230.4 214.5L233.4 216.3L236.1 216.3L238.5 214.5L238.5 219.0L241.5 218.7L243.9 223.8L242.1 230.7L243.0 235.5L238.8 241.2L222.0 230.1L210.6 207.6L206.4 204.3L207.3 203.1L205.8 200.1L209.1 196.2L208.8 199.2L211.2 199.5L212.4 201.0L214.2 199.5L216.6 195.0L220.2 193.8L223.5 190.8L224.7 186.3L230.7 192.9L237.6 192.9L240.0 194.1L237.9 197.1Z"/>
+            <path class="terr hidden" data-region="Philippines" d="M813.1 148.7L812.4 147.9L810.9 145.5L813.6 145.8L814.5 146.7L813.9 149.4Z"/>
+            <path class="terr hidden" data-region="Philippines" d="M817.5 156.4L817.8 156.0L819.0 153.3L820.5 153.3L819.9 155.1L822.3 152.4L822.0 155.1L819.0 159.0L817.2 156.9Z"/>
+            <path class="terr hidden" data-region="Philippines" d="M828.9 159.4L829.2 160.8L829.5 164.4L828.6 167.1L827.4 164.1L826.2 165.6L827.1 168.0L826.2 169.2L822.6 167.4L821.7 165.3L822.6 163.8L820.8 162.6L819.9 163.8L818.4 163.5L816.3 165.3L815.7 164.4L816.9 162.0L820.5 159.9L821.4 161.4L823.8 160.5L824.4 159.0L826.5 159.0L826.2 156.6L828.6 158.1Z"/>
+            <path class="terr hidden" data-region="Philippines" d="M807.3 156.1L805.5 158.1L801.6 160.8L807.0 154.8L808.5 151.8L809.1 154.2Z"/>
+            <path class="terr hidden" data-region="Philippines" d="M816.8 130.9L816.9 131.4L816.6 132.6L817.5 134.7L816.6 137.1L815.1 138.3L814.5 140.7L815.1 143.1L818.1 143.1L822.0 144.6L822.3 148.5L818.7 145.2L818.1 146.4L816.0 144.6L813.3 145.2L811.8 144.3L813.0 142.5L812.1 141.6L811.8 142.8L809.7 139.8L809.7 136.8L810.9 138.0L812.1 130.5L815.7 131.4L816.6 130.5Z"/>
+            <path class="terr hidden" data-region="Philippines" d="M816.0 153.3L816.0 151.8L815.7 150.3L819.3 151.2L819.3 152.4L816.0 154.8Z"/>
+            <path class="terr hidden" data-region="Philippines" d="M826.0 148.9L826.5 149.4L827.4 152.7L825.0 152.1L825.9 154.8L824.4 155.7L824.4 153.6L823.5 153.3L822.9 151.5L824.7 151.8L824.7 150.6L822.9 148.2L825.6 148.5Z"/>
+            <path class="terr hidden" data-region="Portugal" d="M423.3 62.0L423.0 60.3L425.1 59.1L426.0 60.6L429.9 60.3L430.8 61.8L429.6 62.7L428.7 66.9L427.5 67.2L428.7 69.0L427.8 70.8L429.0 71.7L427.5 73.8L427.5 74.7L426.3 75.6L423.3 75.3L423.6 71.1L421.5 69.9L423.6 63.6Z"/>
+            <path class="terr hidden" data-region="Puerto Rico" d="M249.9 130.5L251.1 130.5L252.6 130.8L253.2 131.4L252.6 132.0L248.4 132.3L248.4 130.8L248.7 130.5Z"/>
+            <path class="terr hidden" data-region="Serbia" d="M507.3 49.3L506.4 48.3L510.6 47.7L514.5 50.4L514.8 51.6L518.1 52.2L517.2 54.0L519.0 56.4L517.8 58.5L514.8 59.4L515.4 57.9L512.4 56.1L510.9 57.6L507.6 55.5L508.8 54.0L507.3 52.8L508.2 51.3L507.0 51.3L508.2 50.4Z"/>
+            <path class="terr hidden" data-region="Spain" d="M429.0 75.0L427.5 74.7L429.0 71.7L427.8 70.8L428.7 69.0L427.5 67.2L428.7 66.9L429.6 62.7L430.8 61.8L429.9 60.3L426.0 60.6L425.1 59.1L423.0 60.3L423.0 58.2L421.8 57.0L426.0 54.6L444.3 55.8L445.5 57.0L450.9 58.2L452.1 57.6L455.4 59.1L459.0 58.5L459.0 60.3L456.3 62.4L452.4 63.0L449.1 68.1L450.3 69.9L447.9 73.2L445.8 73.8L443.7 75.9L436.8 75.9L433.8 78.0L432.3 78.0L430.5 75.3Z"/>
+            <path class="terr hidden" data-region="Sri Lanka" d="M693.9 160.8L695.4 163.5L694.8 166.5L690.9 168.0L689.7 165.6L689.1 161.4L690.6 156.6L692.4 158.1Z"/>
+            <path class="terr hidden" data-region="Suriname" d="M287.2 177.1L286.5 179.1L282.0 178.5L282.0 180.6L280.5 180.3L278.1 176.1L277.2 176.1L276.0 173.7L276.3 171.6L278.1 170.7L278.7 168.0L288.0 168.6L286.5 171.3L288.0 175.2Z"/>
+            <path class="terr hidden" data-region="Syria" d="M558.8 88.5L557.1 87.9L558.3 84.6L559.8 83.4L559.5 82.2L558.0 82.2L557.7 79.8L560.1 77.1L560.1 75.6L568.5 75.9L577.2 74.4L573.9 76.8L573.0 82.8L560.4 89.1Z"/>
+            <path class="terr hidden" data-region="Thailand" d="M766.2 141.1L765.6 143.1L759.0 143.4L756.9 145.8L757.8 149.4L752.4 148.2L753.0 145.8L750.3 145.8L747.6 158.4L749.7 158.4L751.5 163.8L756.3 167.4L753.6 168.9L753.3 167.4L750.3 166.5L747.0 162.3L745.5 160.8L744.9 162.6L744.6 161.1L748.8 150.3L747.3 144.6L744.6 140.7L746.7 137.4L742.2 130.8L744.6 126.9L750.3 124.8L751.8 127.5L753.9 127.5L753.3 133.5L756.3 131.7L759.0 132.0L759.6 131.1L762.0 131.4L764.1 133.8L764.4 136.8L766.8 139.2Z"/>
+            <path class="terr hidden" data-region="Timor-Leste" d="M825.1 213.4L825.0 212.7L825.3 212.1L828.0 211.2L831.0 210.9L831.9 211.2L825.3 214.2Z"/>
+            <path class="terr hidden" data-region="Tunisia" d="M479.2 94.8L478.5 95.1L477.3 89.7L472.8 86.1L472.5 83.7L474.3 81.9L475.2 75.0L478.5 73.8L480.6 74.4L480.6 75.9L483.0 74.7L481.8 76.8L482.7 78.9L482.4 81.6L480.6 83.1L480.9 84.6L482.7 84.6L484.5 86.7L484.2 88.8L479.7 91.8L480.0 94.5Z"/>
+            <path class="terr hidden" data-region="Turkey" d="M583.5 73.2L584.4 74.4L582.9 75.0L578.4 73.8L568.5 75.9L560.1 75.6L560.1 77.1L558.3 78.6L557.4 77.1L558.6 76.2L554.1 75.6L552.0 77.4L547.5 77.7L545.1 76.2L541.8 75.9L541.2 77.1L539.1 77.7L536.1 75.9L532.8 75.9L528.9 71.4L530.4 69.0L528.6 67.5L531.9 64.8L536.4 64.5L537.6 62.4L543.3 62.7L550.5 60.0L555.6 60.0L565.2 63.0L571.2 63.0L574.5 61.5L577.8 61.2L580.8 62.7L581.1 65.4L584.4 66.9L582.3 67.8L582.6 72.0Z"/>
+            <path class="terr hidden" data-region="Turkey" d="M529.0 60.9L528.3 60.6L534.0 60.0L534.3 61.2L537.0 62.1L532.8 63.0L529.2 65.7L528.3 63.6L529.8 61.2Z"/>
+            <path class="terr hidden" data-region="United States of America" d="M81.9 41.9L81.6 39.0L164.4 39.0L165.6 37.8L167.1 39.9L175.2 41.7L184.8 41.1L195.3 45.3L202.5 49.8L203.7 55.2L200.7 59.7L201.9 60.9L213.3 57.3L212.4 55.5L213.9 55.2L219.6 55.2L225.3 51.0L235.5 51.0L237.9 49.5L242.4 43.5L246.6 44.7L246.6 48.9L249.0 51.6L239.7 54.9L237.6 59.1L240.0 61.2L228.9 63.3L234.3 63.3L228.0 63.6L225.3 69.3L223.5 67.5L224.7 70.8L222.3 74.4L222.9 72.3L221.1 68.7L221.1 71.7L219.0 71.4L221.1 72.3L222.9 79.5L212.7 85.5L206.1 91.8L206.1 96.0L209.7 105.3L208.8 110.4L206.4 110.4L204.9 108.3L201.3 102.3L201.9 100.2L198.9 96.3L194.7 97.2L190.8 94.8L181.2 95.4L181.8 98.4L170.4 96.6L165.9 97.5L158.7 102.6L158.7 108.3L157.5 108.6L153.0 106.8L147.0 97.8L142.5 96.6L140.7 99.0L138.3 98.1L130.5 90.6L117.0 92.1L105.9 87.9L98.7 88.5L94.5 84.0L88.2 82.2L76.8 65.1L76.5 57.6L78.3 49.5L75.9 41.4L80.7 42.0L82.2 44.7Z"/>
+            <path class="terr hidden" data-region="United States of America" d="M7.0 -24.6L27.0 -23.1L27.0 5.1L33.0 6.0L37.8 9.3L43.5 6.6L49.8 10.8L54.9 16.5L60.0 18.3L60.0 20.1L58.5 21.6L54.0 19.5L53.4 16.8L49.5 14.4L47.7 11.7L40.2 11.4L30.3 7.5L8.7 3.3L5.4 3.9L6.0 6.0L-5.1 8.4L-4.2 3.9L-0.9 3.0L-1.8 2.1L-12.0 7.8L-9.9 9.3L-12.6 11.7L-18.9 13.8L-25.2 18.0L-44.7 22.2L-26.1 15.0L-23.1 13.2L-21.0 9.3L-27.3 10.8L-31.2 8.7L-36.0 9.9L-35.7 7.2L-37.5 6.0L-41.4 6.6L-45.9 4.5L-45.9 2.7L-48.3 1.5L-47.1 -0.3L-43.8 -3.3L-39.3 -3.3L-32.4 -5.4L-34.5 -7.2L-32.4 -8.4L-45.0 -7.5L-49.2 -8.1L-54.3 -11.1L-43.5 -13.8L-41.1 -13.8L-41.4 -12.3L-35.1 -12.3L-50.4 -19.2L-48.6 -20.7L-43.2 -20.7L-35.7 -24.9L-19.8 -28.2L-12.9 -26.1Z"/>
+            <path class="terr hidden" data-region="Venezuela" d="M266.9 169.2L267.9 170.4L267.0 172.5L260.7 174.6L255.6 173.7L256.8 174.6L257.1 178.5L259.8 179.4L253.5 183.6L251.1 183.9L246.6 177.6L248.1 176.1L246.6 172.5L248.1 167.7L241.8 167.7L239.7 165.0L234.0 165.0L232.8 163.8L231.6 158.7L230.1 158.4L231.3 154.8L234.0 151.2L236.1 150.6L234.0 151.8L235.2 154.8L233.7 156.3L234.9 158.7L236.1 158.7L237.0 156.3L235.8 153.0L239.4 151.8L239.1 150.6L240.3 149.4L241.2 151.5L243.3 151.8L245.4 154.2L251.4 153.9L255.3 155.7L257.1 154.2L264.3 153.9L261.9 154.8L267.6 157.8L267.9 160.2L270.6 160.8L268.5 162.6L269.1 165.0L266.4 165.9L265.8 168.0Z"/>
+            <path class="terr hidden" data-region="Vietnam" d="M764.1 155.4L762.9 154.5L768.6 153.0L767.4 151.2L772.5 149.1L772.8 140.4L765.3 129.9L761.7 128.1L764.4 126.3L763.2 123.6L759.6 123.6L756.6 118.5L763.5 117.6L765.9 115.8L770.1 117.6L769.8 119.4L771.0 120.6L774.0 121.2L770.1 123.9L767.1 128.7L776.7 140.1L777.9 145.8L777.6 150.9L765.6 160.2L764.4 158.4L765.3 156.3Z"/>
+            <path class="terr hidden" data-region="brazil_east" d="M310.4 221.4L310.5 187.8L318.0 192.6L336.0 196.2L345.6 206.4L342.0 219.0L333.6 238.5L315.0 256.5L310.2 255.0Z"/>
+          </g>
+          <g class="sealabs">
+<text class="sealab" x="330.0" y="120.0" data-size="21" font-size="21" text-anchor="middle">대서양</text>
+            <text class="sealab" x="384.0" y="264.0" data-size="15" font-size="15" text-anchor="middle">대서양</text>
+            <text class="sealab" x="114.0" y="210.0" data-size="20" font-size="20" text-anchor="middle">태평양</text>
+            <text class="sealab" x="933.0" y="129.0" data-size="18" font-size="18" text-anchor="middle">태평양</text>
+            <text class="sealab" x="684.0" y="252.0" data-size="19" font-size="19" text-anchor="middle">인도양</text>
+            <text class="sealab" x="502.5" y="80.7" data-size="10" font-size="10" text-anchor="middle">지중해</text>
+            <text class="sealab" x="552.6" y="55.2" data-size="9" font-size="9" text-anchor="middle">흑해</text>
+            <text class="sealab" x="222.0" y="145.2" data-size="9" font-size="9" text-anchor="middle">카리브해</text>
+          </g>
+          <g id="fronts"></g>
+          <g id="labs"></g>
+          <g id="arrows"></g>
+          <g id="pins"></g>
+        </svg>
+        <div class="eraTag"><span class="eno" id="tagNo">장면 1 / 8</span><span class="enm" id="tagNm"></span></div>
+        <div class="legend" id="legend"></div>
+        <div class="watermark" id="watermark" aria-hidden="true">☂️ usannote.com</div>
+      </div>
+    </section>
+    <aside class="side" aria-label="장면 설명">
+      <article class="card" id="card" aria-live="polite"></article>
+    </aside>
+  </main>
+  <footer class="foot" aria-label="우산노트"><span aria-hidden="true">☂️</span> 우산노트 · <a href="https://usannote.com">usannote.com</a></footer>
+</div>
+
+<div class="speechbar" id="speechBar" aria-live="polite" aria-hidden="true"></div>
+
+<nav class="dock" id="dock" aria-label="장면·음성 조작">
+  <div class="prog" id="prog" role="progressbar" aria-label="전체 재생 진행"><i id="progFill"></i></div>
+  <div class="dock-in" id="dockIn">
+    <div class="steps" id="steps" role="tablist" aria-label="장면 연표"></div>
+    <div class="bar" id="bar" role="group" aria-label="AI 음성 도슨트와 화면 조작">
+      <button type="button" class="db dlisten" id="docentBtn" data-state="idle" aria-pressed="false" aria-label="현재 장면 음성 설명 듣기"><span class="di" aria-hidden="true">🔊</span><span class="dlbl">듣기</span></button>
+      <button type="button" class="db dicon" id="docentReplayBtn" aria-label="현재 장면 음성 처음부터 다시 듣기">↻</button>
+      <button type="button" class="db dall" id="docentAllBtn" data-on="false" aria-pressed="false" aria-label="전체 재생 — 현재 장면부터 8장면까지 음성으로 이어 듣기"><span class="ai" aria-hidden="true">▶</span><span class="albl">전체+음성</span></button>
+      <button type="button" class="db drate" id="docentRateBtn" aria-label="재생 속도 1.0× — 누르면 다음 배속">1.0×</button>
+      <button type="button" class="db dc" id="dockCollapseBtn" aria-label="하단 바 접기">⌄ 축소</button>
+      <button type="button" class="db dbg" id="bigBtn" aria-pressed="false" aria-label="전체 화면으로 크게 보기">⛶ 크게</button>
+      <button type="button" class="db dwd" id="wideBtn" aria-pressed="false" aria-label="가로로 넓게 보기">⤢ 가로로</button>
+    </div>
+  </div>
+  <button type="button" class="restore" id="dockRestoreBtn" aria-label="하단 바 펼치기">⌃ 펼치기</button>
+</nav>
+
+<div class="wide-stage" id="wideStage" aria-hidden="true">
+  <div class="wide-bar off" id="wideBar" role="group" aria-label="가로 모드 재생 조작" aria-hidden="true">
+    <button type="button" class="wb-btn wb-play" id="wPlayBtn" data-state="idle" aria-label="현재 장면 음성 재생"><span class="wi" id="wPlayIc" aria-hidden="true">▶</span><span id="wPlayTxt">재생</span></button>
+    <button type="button" class="wb-btn wb-rate" id="wRateBtn" aria-label="재생 속도 1.0× — 누르면 다음 배속">1.0×</button>
+  </div>
+  <button type="button" class="wide-exit" id="wideExitBtn" aria-label="세로 화면으로 되돌리기">⤢ 세로로</button>
+</div>
+
+<script>
+(function(){
+'use strict';
+var DATA = {"labels":{"portugal":["포르투갈",-8.2,39.3,14],"spain":["스페인",-3.9,40.4,19],"france":["프랑스",2.4,46.8,18],"england":["잉글랜드",-1.8,53.0,14],"hre":["신성로마",10.4,50.9,14],"ottoman":["오스만 제국",36.0,38.6,21],"egypt":["이집트",29.2,27.6,14],"hungary":["헝가리",19.4,47.0,14],"poland":["폴란드",19.6,52.2,14],"persia":["페르시아",55.0,32.5,15],"india":["인도",78.4,22.6,19],"china":["중국(명)",106.0,33.0,20],"japan":["일본",138.5,37.0,14],"molucca":["몰루카",128.8,-2.6,12],"africa":["아프리카",21.0,3.0,24],"n_america":["북아메리카",-76.0,41.0,20],"s_america":["남아메리카",-62.0,-28.0,22],"caribbean":["카리브해",-75.0,15.2,12],"brazil":["브라질",-50.0,-12.0,16],"andes":["안데스",-73.5,-10.0,13],"mexico":["멕시코",-103.0,25.0,14],"europe":["유럽",14.0,53.5,18],"asia":["아시아",88.0,46.0,22],"philippines":["필리핀",123.0,15.0,11],"cape":["희망봉",24.0,-36.2,12],"westafrica":["서아프리카",-8.0,9.5,12],"atlantic":["대서양",-38.0,24.0,22]},"scenes":[{"no":1,"year":"1453","step":"콘스탄티노폴리스","stepYear":"1453","tint":"ott","vb":[384,0,216,120],"tagYear":"1453~1517","chip":"오스만의 등장","title":"1453 콘스탄티노폴리스 함락 — 오스만의 등장과 교역로의 재편","headline":"1453.4.6 포위 → 5.29 함락(53일) → 오스만, 보스포루스·흑해·이집트(1517) 관문 장악 — 교역로는 계속 열려 있었다","lede":"오스만의 메흐메트 2세가 53일 포위 끝에 콘스탄티노폴리스를 함락하며 천 년 제국 동로마가 무너졌다. 그러나 오스만은 교역로를 막지 않고 세금을 매겨 계속 열어 두었고, 포르투갈의 대서양 진출은 1453년 이전부터 시작되어 있었다.","points":["1453.4.6~5.29 53일 포위 — 우르반 대포로 성벽을 무너뜨리고 총공격, 동로마 멸망","1452 루멜리히사리 요새로 보스포루스 통행 통제 · 4.22 함선 70여 척을 육로로 금각만에 투입","교역은 계속 — 베네치아와 1454 협약·1479 조약, 1475 카파, 1517 맘루크 정복(이집트)","통념 정리 — 1453~1498 향신료 가격은 뚜렷이 오르지 않았다(Lybyer 1915)"],"facts":[["포위","1453.4.6 ~ 5.29 (53일) · 수비 약 7,000~8,000 / 공격 약 6만~10만(추정)"],["대포","우르반 대포 — 길이 약 9m, 포탄 약 500kg, 사거리 약 1.5km"],["통념","대서양 탐사는 1415년 세우타 점령부터 — 1453년이 시작점이 아니다"]],"exam":"1453년 오스만이 콘스탄티노폴리스를 함락하고 보스포루스·흑해·이집트의 관문을 쥐었지만, 교역은 계속됐고 대서양 탐사는 그전부터 진행 중이었다.","link":"다음 장면: 포르투갈의 대서양 진출 — 엔히크와 디아스 → 희망봉","regions":{"Portugal":"por","Spain":"spa","Turkey":"ott","Greece":"ott","Bulgaria":"ott","North Macedonia":"ott","Serbia":"ott","Bosnia and Herz.":"ott","Montenegro":"ott","Albania":"ott","Kosovo":"ott","Syria":"ott2","Lebanon":"ott2","Israel":"ott2","Palestine":"ott2","Jordan":"ott2","Iraq":"ott2","Egypt":"ott2","Libya":"ott2","Tunisia":"ott2","Algeria":"ott2","China":"asia","India":"asia","Indonesia":"asia","Malaysia":"asia","Sri Lanka":"asia","Bangladesh":"asia","Thailand":"asia","Vietnam":"asia","Myanmar":"asia","Cambodia":"asia","Laos":"asia","Philippines":"asia","Brunei":"asia","Timor-Leste":"asia"},"labpos":{"england":[-3.5,54.5],"france":[2.4,49.5],"hre":[12.5,54.8],"ottoman":[36.5,38.4]},"labels":["england","france","hre","ottoman"],"legend":[["ott","오스만 제국 (1453)"],["ott2","오스만 1517 편입"],["por","포르투갈"],["spa","스페인(카스티야)"],["asia","아시아 교역 세력"]],"pins":[{"id":"s1a","n":1,"name":"콘스탄티노폴리스 — 53일 포위와 함락","short":"콘스탄티노폴리스 1453","year":"1453","color":"ott","yearTxt":"1453년 4월 6일 ~ 5월 29일 (53일)","place":"콘스탄티노폴리스 (현 이스탄불) · 보스포루스 해협","people":"메흐메트 2세 ↔ 콘스탄티노스 11세","exam":"1453년 4월 6일 시작된 53일 포위 끝에 5월 29일 콘스탄티노폴리스가 함락되며 동로마 제국이 멸망했다.","link":"1452년 루멜리히사리 요새로 해협을 막고, 4월 22일 함선 70여 척을 육로로 금각만에 들여보냈다.","ll":[28.98,41.01],"ldx":-20,"ldy":26,"la":"end"},{"id":"s1b","n":2,"name":"베네치아 — 1454 교역 협약·1479 조약","short":"베네치아 1454","year":"1454","color":"spa","yearTxt":"1454년 · 1479년","place":"베네치아 공화국","people":"오스만 제국 · 베네치아","exam":"오스만은 1454년 베네치아와 교역 협약을 맺고 관세를 매겨 교역을 계속 허용했으며, 1479년 조약으로 특권을 회복시켰다.","link":"교역로가 끊겼다는 통념과 달리 지중해 향신료 거래는 계속됐다.","ll":[12.33,45.44],"ldx":-6,"ldy":30,"la":"end"},{"id":"s1c","n":3,"name":"카파 — 흑해 관문 (1475)","short":"카파 1475","year":"1475","color":"ott","yearTxt":"1475년","place":"카파 (크림반도)","people":"오스만 제국 · 제노바 식민지","exam":"1475년 오스만이 크림반도의 카파를 점령하며 흑해 교역로의 관문을 장악했다.","link":"이어 1517년 맘루크 술탄국을 정복하고 시리아·이집트의 홍해 관문까지 손에 넣는다.","ll":[35.38,45.03],"ldx":6,"ldy":-28,"la":"start"},{"id":"s1d","n":4,"name":"이집트 — 맘루크 정복 (1517)","short":"이집트 1517","year":"1517","color":"ott","yearTxt":"1516~1517년","place":"알렉산드리아 · 카이로 (맘루크 술탄국)","people":"셀림 1세 ↔ 맘루크 술탄국","exam":"1516~1517년 오스만이 맘루크 술탄국을 정복해 시리아·이집트와 홍해 교역로를 장악했다.","link":"향신료 육상 교역의 관문은 오스만이 쥐었지만, 교역 자체는 관세를 매겨 계속됐다.","ll":[29.92,31.2],"ldx":-26,"ldy":26,"la":"end"},{"id":"s1e","n":5,"name":"리스본 — 1415 세우타, 대서양 진출의 시작","short":"리스본·세우타 1415","year":"1415","color":"por","yearTxt":"1415년 8월","place":"세우타 (북아프리카) · 포르투갈","people":"주앙 1세 · 엔히크(엔리케)","exam":"포르투갈은 1415년 세우타를 점령하며 1453년 오스만의 등장 이전부터 대서양 진출을 시작했다.","link":"다음 장면에서 포르투갈은 아프리카 서해안을 한 단계씩 내려간다.","ll":[-8.9,38.7],"ldx":6,"ldy":44,"la":"start"}],"arrows":[{"ll":[[27.5,41.6],[25.0,43.6],[22.0,46.0]],"color":"ott","label":"","lx":0,"ly":0,"la":"middle","dash":false},{"ll":[[29.5,42.0],[33.0,44.2],[35.2,45.0]],"color":"ott","label":"","lx":0,"ly":0,"la":"start","dash":false},{"ll":[[28.0,40.2],[28.5,35.5],[29.6,31.9]],"color":"ott","label":"","lx":0,"ly":0,"la":"start","dash":false},{"ll":[[-9.4,39.6],[-12.0,42.5],[-16.0,45.5]],"color":"por","label":"","lx":0,"ly":0,"la":"start","dash":true}],"fronts":[]},{"no":2,"year":"1415~1488","step":"포르투갈 대서양","stepYear":"1415~1488","tint":"por","vb":[264,18,330,288],"tagYear":"1415~1488년","chip":"엔히크와 디아스","title":"포르투갈의 대서양 진출 — 엔히크(엔리케)와 디아스","headline":"1415 세우타 → 1434 보자도르곶 → 1444 라고스 노예시장 → 1482 엘미나·콩고강 → 1488 희망봉 도달","lede":"대항해시대는 대서양 끝의 작은 나라 포르투갈에서 열렸다. 엔히크 왕자가 항해사와 조선공을 후원하며 아프리카 서해안을 한 단계씩 내려갔고, 1488년 디아스가 아프리카 남단 희망봉에 닿았다. 이 항해는 처음부터 노예무역과 함께 갔다.","points":["1415 세우타 점령 · 1434 질 이아네스, 보자도르곶 통과 · 1444 라고스에서 아프리카인 235명 경매(엔히크 몫 1/5)","1482 엘미나 성(디오구 드 아잠부자) · 콩고강 도달(디오구 캉) — 금·상아·노예","1487.8 디아스 출항 → 1488.2 아프리카 남단 모셀베이 → 3.12 콰이호크 표주 → 1488.12 귀환(약 16개월)","카라벨(캐러벨) — 역풍에도 항해하는 삼각돛 돛배 · 아스트롤라베·천체력으로 항로 축적"],"facts":[["엔히크","1394~1460 · 세우타 참전 후 탐사 후원 — \"항해왕자\" 별칭은 19세기 보급"],["라고스","1444.08 아프리카인 235명 경매 — 엔히크가 이득의 1/5"],["디아스","1487.8~1488.12 · 카라벨 2척+보급선 1척 · 약 16개월"]],"exam":"포르투갈은 1415년 세우타에서 시작해 아프리카 서해안 거점을 한 단계씩 내려가 1488년 디아스가 희망봉에 닿았고, 그 과정에서 노예무역이 함께 시작됐다.","link":"다음 장면: 희망봉을 넘은 배는 인도로 가는 사이, 스페인이 서쪽에서 아메리카에 닿는다","regions":{"Portugal":"por","Spain":"spa","Turkey":"ott","Greece":"ott","Bulgaria":"ott","North Macedonia":"ott","Serbia":"ott","Bosnia and Herz.":"ott","Montenegro":"ott","Albania":"ott","Kosovo":"ott","Syria":"ott2","Lebanon":"ott2","Israel":"ott2","Palestine":"ott2","Jordan":"ott2","Iraq":"ott2","Egypt":"ott2","Libya":"ott2","Tunisia":"ott2","Algeria":"ott2","China":"asia","India":"asia","Indonesia":"asia","Malaysia":"asia","Sri Lanka":"asia","Bangladesh":"asia","Thailand":"asia","Vietnam":"asia","Myanmar":"asia","Cambodia":"asia","Laos":"asia","Philippines":"asia","Brunei":"asia","Timor-Leste":"asia"},"labpos":{"ottoman":[32,36]},"labels":["spain","france","england","hre","ottoman","africa","westafrica"],"legend":[["por","포르투갈"],["spa","스페인(카스티야)"],["ott","오스만 제국"],["asia","아시아 교역 세력"]],"pins":[{"id":"s2a","n":1,"name":"세우타 점령 — 아프리카 진출의 시작","short":"세우타 1415","year":"1415","color":"por","yearTxt":"1415년 8월","place":"세우타 (북아프리카)","people":"주앙 1세 · 21세의 엔히크(엔리케)","exam":"1415년 포르투갈이 세우타를 점령하며 아프리카 진출의 발판을 만들었다.","link":"엔히크는 이후 아프리카 서해안 탐사의 후원자가 된다.","ll":[-5.32,35.89],"ldx":-24,"ldy":26,"la":"end"},{"id":"s2b","n":2,"name":"보자도르곶 — \"죽음의 곶\" 돌파","short":"보자도르곶 1434","year":"1434","color":"por","yearTxt":"1434년","place":"보자도르곶 (서사하라 연안)","people":"질 이아네스","exam":"1434년 질 이아네스가 여러 차례 시도 끝에 보자도르곶을 처음 통과했다.","link":"이후 탐사대는 아프리카 서해안을 점점 남쪽으로 내려간다.","ll":[-14.5,26.1],"ldx":22,"ldy":-26,"la":"start"},{"id":"s2c","n":3,"name":"라고스 노예시장 — 아프리카인 235명","short":"라고스 1444","year":"1444","color":"por","yearTxt":"1444년 8월","place":"라고스 (포르투갈 남부)","people":"란사로트 데 프레이타 원정대 · 엔히크","exam":"1444년 라고스에서 아프리카인 235명이 경매로 팔려 나갔고, 엔히크는 이득의 1/5을 받았다.","link":"1455년 교황 니콜라우스 5세의 칙서 로마누스 폰티펙스가 서아프리카 정복·노예화를 사실상 허락한다.","ll":[-8.67,37.1],"ldx":-26,"ldy":-30,"la":"end"},{"id":"s2d","n":4,"name":"엘미나 성 · 콩고강 — 금·상아·노예","short":"엘미나·콩고 1482","year":"1482","color":"por","yearTxt":"1482년","place":"엘미나 (가나) · 콩고강 입구","people":"디오구 드 아잠부자 · 디오구 캉","exam":"1482년 디오구 드 아잠부자가 엘미나 성을 세우고, 디오구 캉이 콩고강에 도달했다.","link":"금·상아·노예가 포르투갈로 실려 갔고, 1485년 케이프 크로스 표주로 이어진다.","ll":[-1.35,5.1],"ldx":-26,"ldy":24,"la":"end"},{"id":"s2e","n":5,"name":"희망봉 · 모셀베이 — 아프리카 남단 도달","short":"희망봉 1488","year":"1488","color":"por","yearTxt":"1488년 2월 ~ 3월 12일","place":"모셀베이 · 콰이호크 (남아프리카)","people":"바르톨로메우 디아스","exam":"1488년 디아스의 함대가 아프리카 남단 모셀베이에 닿고 콰이호크에 최동단 표주를 세운 뒤 귀환했다.","link":"다음 장면: 희망봉을 넘은 배는 인도로, 스페인은 서쪽 대서양으로 향한다.","ll":[20.0,-34.3],"ldx":18,"ldy":-28,"la":"start"}],"arrows":[{"ll":[[-9.1,38.7],[-6.0,35.9],[-14.0,28.0],[-18.0,20.0],[-22.0,12.0],[-14.0,2.0],[-4.0,-2.0],[8.0,-4.5],[10.5,-15.0],[12.0,-26.0],[17.5,-33.8]],"color":"por","label":"디아스 항로 1487~88","lx":-22.0,"ly":-18.0,"la":"middle","dash":false}],"fronts":[]},{"no":3,"year":"1492","step":"콜럼버스","stepYear":"1492","tint":"spa","vb":[150,18,300,204],"tagYear":"1492~1493년","chip":"서쪽 항로","title":"1492 콜럼버스의 서쪽 항해 — 대서양을 건넌 첫 항로","headline":"1492.8.3 팔로스 출항 → 9.6 라 고메라 → 10.12 과나하니 상륙 → 12.25 라 나비다드 → 1493.3.15 귀환","lede":"콜럼버스는 지구가 작고 아시아가 가깝다고 믿어 서쪽으로 향했다. 카나리아 라 고메라를 떠난 지 36일 뒤인 1492년 10월 12일 새벽 핀타호가 육지를 외쳤다. 그는 죽을 때까지 이곳을 인도라고 믿었고, 이듬해 두 번째 항해부터 식민지 경영이 시작됐다.","points":["1492.4.17 산타페 협약 → 8.3 팔로스 출항: 산타 마리아호·핀타호·니냐호, 약 90명 → 9.6 라 고메라 출항","10.12 새벽 2시경 핀타호가 육지 발견 — 과나하니 상륙, \"산살바도르\" 명명 (루카야·타이노 문화권)","10.28 쿠바 · 12.5 히스파니올라 · 12.25 산타 마리아호 좌초 → 라 나비다드 요새에 39명 잔류","1493.3.15 팔로스 귀환 → 9.25 2차 항해(17척·약 1,200~1,500명)부터 식민지 경영, 질병·강제노동으로 원주민 사회 붕괴"],"facts":[["1차 항해","3척 · 약 90명 · 1492.8.3 ~ 1493.3.15 (카나리아 출항 후 36일)"],["상륙","1492.10.12 과나하니 — 유럽인 첫 도달 (정확한 섬은 논쟁)"],["각주","라스 카사스 초록은 10.11 목요일 항목에 기록 — 같은 항목에 \"금요일\" 상륙"]],"exam":"콜럼버스는 1492년 10월 12일 카리브해 과나하니에 도달했고, 죽을 때까지 인도라고 믿었다. 두 번째 항해부터 식민지와 강제노동이 시작됐다.","link":"다음 장면: 콜럼버스의 귀환 소식이 스페인·포르투갈의 영토 다툼을 부른다 → 토르데시야스","regions":{"Portugal":"por","Spain":"spa","Turkey":"ott","Greece":"ott","Bulgaria":"ott","North Macedonia":"ott","Serbia":"ott","Bosnia and Herz.":"ott","Montenegro":"ott","Albania":"ott","Kosovo":"ott","Syria":"ott2","Lebanon":"ott2","Israel":"ott2","Palestine":"ott2","Jordan":"ott2","Iraq":"ott2","Egypt":"ott2","Libya":"ott2","Tunisia":"ott2","Algeria":"ott2","China":"asia","India":"asia","Indonesia":"asia","Malaysia":"asia","Sri Lanka":"asia","Bangladesh":"asia","Thailand":"asia","Vietnam":"asia","Myanmar":"asia","Cambodia":"asia","Laos":"asia","Philippines":"asia","Brunei":"asia","Timor-Leste":"asia","Cuba":"spa","Haiti":"spa","Dominican Rep.":"spa","Bahamas":"spa","Jamaica":"spa","Puerto Rico":"spa"},"labpos":{"europe":[-8,52]},"labels":["europe","westafrica"],"legend":[["spa","스페인(카스티야)"],["por","포르투갈"],["ott","오스만 제국"],["asia","아시아 교역 세력"]],"pins":[{"id":"s3a","n":1,"name":"팔로스 출항 — 산타페 협약","short":"팔로스 1492.8.3","year":"1492","color":"spa","yearTxt":"1492년 4월 17일 협약 · 8월 3일 출항","place":"산타페(그라나다) → 팔로스 데 라 프론테라","people":"크리스토퍼 콜럼버스 · 이사벨 1세 · 페르난도 2세","exam":"산타페 협약으로 총독·부왕 직함과 수입의 10분의 1을 약속받고, 1492년 8월 3일 팔로스에서 3척·약 90명으로 출항했다.","link":"9월 6일 카나리아의 라 고메라를 떠나 서쪽으로 향한다.","ll":[-6.9,37.24],"ldx":-26,"ldy":26,"la":"end"},{"id":"s3b","n":2,"name":"라 고메라 — 카나리아 출항","short":"라 고메라 9.6","year":"1492","color":"spa","yearTxt":"1492년 9월 6일","place":"라 고메라 (카나리아 제도)","people":"콜럼버스 원정대","exam":"라 고메라를 떠난 지 36일 뒤인 10월 12일 새벽 육지에 닿았다(팔로스 출항부터는 70일).","link":"10월 10일 승무원들이 돌아가자고 하자 콜럼버스가 사흘만 더 가보자고 설득했다.","ll":[-17.1,28.1],"ldx":-24,"ldy":26,"la":"end"},{"id":"s3c","n":3,"name":"과나하니 상륙 — 산살바도르","short":"과나하니 1492.10.12","year":"1492","color":"spa","yearTxt":"1492년 10월 12일","place":"과나하니 (바하마 제도)","people":"핀타호 · 로드리고 데 트리아나 · 루카야(타이노 문화권) 원주민","exam":"1492년 10월 12일 새벽 핀타호가 육지를 발견하고, 같은 날 과나하니에 상륙해 산살바도르라 이름 지었다.","link":"콜럼버스는 이곳을 인도라고 믿고 원주민을 \"인디언\"이라 불렀다. 일지에는 원주민 6명을 데려가겠다고 적었다.","ll":[-74.5,24.05],"ldx":6,"ldy":-30,"la":"start"},{"id":"s3d","n":4,"name":"히스파니올라 · 라 나비다드","short":"라 나비다드 1492.12","year":"1492","color":"spa","yearTxt":"1492년 10월 28일 · 12월 5일 · 12월 25일","place":"쿠바 · 히스파니올라","people":"콜럼버스 원정대 · 타이노 원주민","exam":"쿠바(10.28)와 히스파니올라(12.5)에 이어, 12월 25일 산타 마리아호가 좌초해 잔해로 라 나비다드 요새를 짓고 39명을 남겼다.","link":"1493년 1월 16일 귀항길에 올라 3월 4일 리스본에 들른 뒤 3월 15일 팔로스로 돌아온다.","ll":[-72.6,19.4],"ldx":14,"ldy":52,"la":"start"},{"id":"s3e","n":5,"name":"아조레스 경유 귀환","short":"귀환 1493.3.15","year":"1493","color":"spa","yearTxt":"1493년 1월 16일 출항 ~ 3월 15일","place":"아조레스 → 리스본 → 팔로스","people":"콜럼버스 · 핀타호(마르틴 알론소 핀손)","exam":"폭풍을 뚫고 아조레스와 리스본을 거쳐 1493년 3월 15일 팔로스로 귀환했다.","link":"귀환 소식이 포르투갈과 스페인의 영토 분쟁을 불러 4장면의 분계선으로 이어진다.","ll":[-28.0,38.5],"ldx":20,"ldy":-26,"la":"start"}],"arrows":[{"ll":[[-6.9,37.2],[-12.0,34.0],[-17.1,28.6],[-32.0,26.5],[-52.0,25.5],[-68.0,25.0],[-74.5,24.1]],"color":"spa","label":"1492.8.3 출항","lx":-48.0,"ly":-2.0,"la":"middle","dash":false},{"ll":[[-74.5,23.6],[-80.0,21.8],[-79.0,18.0],[-72.6,19.0]],"color":"spa","label":"","lx":0,"ly":0,"la":"middle","dash":false},{"ll":[[-72.6,19.9],[-60.0,25.0],[-42.0,32.0],[-28.0,37.9],[-12.0,38.0],[-7.4,37.4]],"color":"spa","label":"1493.3.15 귀환","lx":-60.0,"ly":35.0,"la":"middle","dash":true}],"fronts":[],"quote":{"sheet":"columbus","who":"크리스토퍼 콜럼버스","role":"카스티야 왕실 총독","date":"1492.10.12","tag":"1492 항해일지","lines":["저들은 우리에게 매우 호의적이었습니다. 폭력보다 온화한 방법으로 신앙에 이끌기","쉬워 보여, 붉은 모자와 구슬을 주었습니다. …… 좋은 종이 될 것입니다."],"cap":"1492.10.12 항해일지 첫 상륙 기록(라스 카사스 초록 10.11 항목) · 앞뒤 대목을 ……로 이은 발췌","t0":26.78,"t1":38.49,"dur":38.54}},{"no":4,"year":"1494","step":"토르데시야스","stepYear":"1494","tint":"spa","vb":[0,-84,960,528],"tagYear":"1493~1529년","chip":"세계를 가르는 선","title":"1494 토르데시야스 조약 — 스페인·포르투갈의 세계 분할","headline":"1493 교황 칙서 Inter caetera → 1494.6.7 토르데시야스(카보베르데 서쪽 370리그) → 1500 브라질 동부 → 1529 사라고사","lede":"콜럼버스의 귀환 뒤 포르투갈이 반발하자, 교황 알렉산데르 6세는 1493년 아조레스·카보베르데 서쪽 100리그에 선을 그어 스페인 쪽으로 기울였다. 포르투갈은 이를 받아들이지 않고 스페인과 직접 협상해 1494년 카보베르데 서쪽 370리그를 남북으로 그었다. 동쪽은 포르투갈, 서쪽은 스페인이다.","points":["1493.5.4 교황 알렉산데르 6세 칙서 Inter caetera — 아조레스·카보베르데 서쪽 100리그","1494.6.7 토르데시야스 조약 — 카보베르데 서쪽 370리그(약 1,800~2,100km, 서경 46° 부근) 남북 분계선","1500.4.22 카브랄의 인도행 함대가 브라질 동부(몬테 파스코알) 도달 — 선 동쪽이라 포르투갈령","1529.4.22 사라고사 조약 — 몰루카 동쪽 297.5리그에 반대 자오선, 포르투갈이 35만 두카트 지급"],"facts":[["비준","서명 1494.6.7 · 스페인 7.2 · 포르투갈 9.5 · 교황 율리오 2세 승인 1506.1.24"],["370리그","약 1,800~2,100km · 서경 46° 부근 (리그 길이·기준 섬은 조약에 없음)"],["한계","영국·프랑스·네덜란드는 불인정 — 원주민은 협상 당사자가 아니었다"]],"exam":"1494년 토르데시야스 조약은 카보베르데 서쪽 370리그를 남북으로 그어 동쪽을 포르투갈, 서쪽을 스페인으로 나눴고, 1529년 사라고사 조약이 몰루카 동쪽에 반대 자오선을 그었다.","link":"다음 장면: 포르투갈은 \"동쪽 절반\"을 근거로 아프리카 남단을 돌아 인도로 간다 → 다 가마","regions":{"Portugal":"por","brazil_east":"por","Spain":"spa","Turkey":"ott","Greece":"ott","Bulgaria":"ott","North Macedonia":"ott","Serbia":"ott","Bosnia and Herz.":"ott","Montenegro":"ott","Albania":"ott","Kosovo":"ott","Syria":"ott2","Lebanon":"ott2","Israel":"ott2","Palestine":"ott2","Jordan":"ott2","Iraq":"ott2","Egypt":"ott2","Libya":"ott2","Tunisia":"ott2","Algeria":"ott2","China":"asia","India":"asia","Indonesia":"asia","Malaysia":"asia","Sri Lanka":"asia","Bangladesh":"asia","Thailand":"asia","Vietnam":"asia","Myanmar":"asia","Cambodia":"asia","Laos":"asia","Philippines":"asia","Brunei":"asia","Timor-Leste":"asia"},"labpos":{"s_america":[-70,-48],"n_america":[-76,36]},"labels":["europe","africa","asia","india","china","n_america","s_america"],"legend":[["por","포르투갈"],["spa","스페인"],["ott","오스만 제국"],["asia","아시아 교역 세력"],["demarc","분계선(1494·1529)"]],"pins":[{"id":"s4a","n":1,"name":"바티칸 — 칙서 Inter caetera (1493)","short":"바티칸 1493","year":"1493","color":"spa","yearTxt":"1493년 5월 4일","place":"로마 (교황청)","people":"교황 알렉산데르 6세","exam":"교황 알렉산데르 6세는 1493년 칙서로 아조레스·카보베르데 서쪽 100리그 서쪽과 남쪽의 땅을 스페인에 배정했다.","link":"포르투갈은 칙서를 받아들이지 않고 스페인과 직접 협상에 나선다.","ll":[12.45,41.9],"ldx":24,"ldy":14,"la":"start"},{"id":"s4b","n":2,"name":"토르데시야스 조약 — 370리그 분계선","short":"토르데시야스 1494","year":"1494","color":"spa","yearTxt":"1494년 6월 7일","place":"토르데시야스 (스페인)","people":"스페인 · 포르투갈 양국 대표","exam":"1494년 양국이 직접 협상해 카보베르데 서쪽 370리그(약 1,800~2,100km, 서경 46° 부근)를 남북으로 그어 동쪽은 포르투갈, 서쪽은 스페인으로 나눴다.","link":"선은 아메리카 동쪽 해안과 브라질 돌출부를 가르는 결과가 됐다.","ll":[-5.0,41.5],"ldx":-26,"ldy":-24,"la":"end"},{"id":"s4c","n":3,"name":"브라질 동부 — 몬테 파스코알 (1500)","short":"브라질 1500","year":"1500","color":"por","yearTxt":"1500년 4월 22일","place":"몬테 파스코알 (브라질 동부 해안)","people":"페드루 알바르스 카브랄","exam":"1500년 카브랄의 인도행 함대가 브라질 동부에 닿았고, 이 땅이 분계선 동쪽이어서 포르투갈령이 됐다.","link":"우연히 휘어졌다는 설과 미리 알고 있었다는 설이 맞선다.","ll":[-39.0,-16.0],"ldx":24,"ldy":24,"la":"start"},{"id":"s4d","n":4,"name":"카보베르데 — 370리그의 기준점","short":"카보베르데 1494","year":"1494","color":"por","yearTxt":"1494년 6월 7일 기준","place":"카보베르데 제도 (대서양)","people":"스페인 · 포르투갈 양국 대표","exam":"토르데시야스 조약은 카보베르데 제도 서쪽 370리그(약 1,800~2,100km, 서경 46° 부근)를 분계선으로 정했다.","link":"리그 길이와 기준 섬이 정해지지 않아 실제 선의 위치는 계산에 따라 달라진다. 1524년 바다호스-엘바스 회의는 결렬됐다.","ll":[-23.6,15.1],"ldx":-24,"ldy":26,"la":"end"},{"id":"s4e","n":5,"name":"사라고사 조약 — 몰루카 반대 자오선 (1529)","short":"사라고사 조약 1529","year":"1529","color":"por","yearTxt":"1529년 4월 22일","place":"사라고사 (스페인) · 몰루카(말루쿠) 제도","people":"스페인 · 포르투갈","exam":"1529년 사라고사 조약은 몰루카 동쪽 297.5리그에 반대 자오선을 그어 몰루카를 포르투갈에 넘기고, 포르투갈이 스페인에 35만 두카트를 지급했다.","link":"이 선으로 향신료 제도 몰루카는 포르투갈, 태평양 대부분은 스페인의 몫이 됐다.","ll":[127.4,0.7],"ldx":-26,"ldy":-26,"la":"end"}],"arrows":[{"ll":[[-9.0,38.0],[-20.0,30.0],[-33.0,10.0],[-38.5,-10.0],[-39.0,-15.5]],"color":"por","label":"카브랄 1500","lx":-30.0,"ly":-8.0,"la":"end","dash":true}],"fronts":[{"ll":[[-46.6,59],[-46.6,-50]],"kind":"tor","label":"1494 토르데시야스 선","lx":-50.0,"ly":-30.0,"la":"end"},{"ll":[[-31.5,59],[-31.5,-50]],"kind":"papal","label":"교황 칙서 1493","lx":-34.0,"ly":57.0,"la":"end"},{"ll":[[134.4,59],[134.4,-50]],"kind":"sar","label":"1529 사라고사 선","lx":142.0,"ly":-38.0,"la":"end"}]},{"no":5,"year":"1497~1499","step":"다 가마","stepYear":"1497~1499","tint":"por","vb":[306,48,480,270],"tagYear":"1497~1511년","chip":"인도 항로","title":"바스쿠 다 가마의 인도 항로 — 아프리카 남단을 돌아 캘리컷으로","headline":"1497.7.8 리스본 출항(4척·약 170명) → 1497.11.22 희망봉 → 1498.5.20 캘리컷 → 1499 귀환(2척·약 55명)","lede":"바스쿠 다 가마는 대서양 한가운데로 크게 돌아 아프리카 남단을 넘고, 말린디에서 얻은 항해사의 안내로 아라비아해를 건너 1498년 5월 20일 인도 서해안 캘리컷에 닿았다. 인도양은 이미 오래된 교역의 바다였고, 포르투갈은 함포로 향신료 무역을 장악해 나갔다.","points":["1497.7.8 리스본(벨렝) 출항 — 4척·약 170명 → 11.22 희망봉 통과, 12.25 크리스마스에 \"나탈\" 명명","1498.4 말린디 — 몬순을 아는 항해사의 안내로 아라비아해를 건너 5.20 캘리컷 도착, 5.28 잠무린 알현","1499년 귀환 — 베리우호 7.10, 가마 8.29경 · 4척 170명 중 2척·약 55명","1510 고아 점령 · 1511 말라카 점령 — 카르타주 통행증과 함대·요새로 교역을 강제 관리"],"facts":[["출항","1497.7.8 리스본 · 상 그라브리우·상 라파엘·베리우·보급선 4척 · 약 170명"],["도착","1498.5.20 캘리컷(현 코지코드) · 잠무린(사무드리 왕) 면담"],["귀환","2척 · 약 55명 · 1499년 여름~초가을"]],"exam":"다 가마는 1498년 아프리카 남단을 돌아 인도 캘리컷에 닿았고, 4척 170명 중 2척 55명만 돌아왔다. 포르투갈은 이후 고아·말라카를 점령해 향신료 무역을 장악했다.","link":"다음 장면: 포르투갈이 동쪽 길을 잡자, 스페인은 서쪽 길로 나선다 → 마젤란-엘카노","regions":{"Portugal":"por","Spain":"spa","Turkey":"ott","Greece":"ott","Bulgaria":"ott","North Macedonia":"ott","Serbia":"ott","Bosnia and Herz.":"ott","Montenegro":"ott","Albania":"ott","Kosovo":"ott","Syria":"ott2","Lebanon":"ott2","Israel":"ott2","Palestine":"ott2","Jordan":"ott2","Iraq":"ott2","Egypt":"ott2","Libya":"ott2","Tunisia":"ott2","Algeria":"ott2","China":"asia","India":"asia","Indonesia":"asia","Malaysia":"asia","Sri Lanka":"asia","Bangladesh":"asia","Thailand":"asia","Vietnam":"asia","Myanmar":"asia","Cambodia":"asia","Laos":"asia","Philippines":"asia","Brunei":"asia","Timor-Leste":"asia"},"labpos":{},"labels":["ottoman","africa","persia","india"],"legend":[["por","포르투갈 항로·거점"],["ott","오스만 제국"],["asia","아시아 교역 세력"],["spa","스페인"]],"pins":[{"id":"s5a","n":1,"name":"리스본(벨렝) 출항 — 4척·약 170명","short":"리스본 1497.7.8","year":"1497","color":"por","yearTxt":"1497년 7월 8일","place":"리스본 벨렝 (포르투갈)","people":"바스쿠 다 가마 · 바르톨로메우 디아스(카보베르데까지 동행)","exam":"1497년 7월 8일 다 가마가 4척·약 170명으로 리스본을 출항했다.","link":"대서양 한가운데로 크게 돌아 남대서양 항로(볼타 두 마르)를 탔다.","ll":[-9.1,38.7],"ldx":22,"ldy":-24,"la":"start"},{"id":"s5b","n":2,"name":"희망봉 · 나탈 — 아프리카 남단","short":"희망봉·나탈 1497","year":"1497","color":"por","yearTxt":"1497년 11월 22일 · 12월 25일","place":"희망봉 · 나탈 (남아프리카)","people":"바스쿠 다 가마 원정대","exam":"1497년 11월 22일 희망봉을 통과하고, 크리스마스에 닿은 해안을 \"나탈(크리스마스)\"이라 불렀다.","link":"이어 모잠비크와 몸바사를 거쳐 말린디에 닿는다.","ll":[18.5,-34.4],"ldx":22,"ldy":-24,"la":"start"},{"id":"s5c","n":3,"name":"말린디 — 몬순의 항해사","short":"말린디 1498.4","year":"1498","color":"por","yearTxt":"1498년 4월","place":"말린디 (동아프리카)","people":"말린디 술탄 · 구자라트 항해사","exam":"말린디에서 몬순을 아는 항해사의 안내로 아라비아해를 23일 만에 건넜다.","link":"인도양은 아랍·구자라트·말라바르 상인들이 오래전부터 교역하던 바다였다.","ll":[40.1,-3.2],"ldx":-24,"ldy":26,"la":"end"},{"id":"s5d","n":4,"name":"캘리컷 도착 — 잠무린 알현","short":"캘리컷 1498.5.20","year":"1498","color":"por","yearTxt":"1498년 5월 20일 (알현 5.28 · 출항 8.29)","place":"캘리컷 (현 코지코드)","people":"바스쿠 다 가마 ↔ 잠무린(사무드리 왕)","exam":"1498년 5월 20일 캘리컷에 도착해 잠무린을 알현했으나, 초라한 선물과 관세 문제로 마찰 끝에 8월 29일 출항했다.","link":"1502년 2차 원정은 캘리컷을 포격했고, 1510년 고아·1511년 말라카로 이어졌다.","ll":[75.8,11.25],"ldx":-24,"ldy":-24,"la":"end"},{"id":"s5e","n":5,"name":"고아(1510) · 말라카(1511) — 향신료 무역 장악","short":"고아·말라카 1510~11","year":"1510","color":"por","yearTxt":"1510년 · 1511년","place":"고아 (인도) · 말라카 (말레이반도)","people":"아폰수 드 알부케르크","exam":"포르투갈은 1510년 고아, 1511년 말라카를 점령하고 카르타주 통행증과 함대로 향신료 무역을 장악했다.","link":"같은 시기 스페인은 서쪽으로 세계 일주 항해를 시작한다.","ll":[102.25,2.2],"ldx":-26,"ldy":-24,"la":"end"}],"arrows":[{"ll":[[-9.1,38.2],[-20.0,26.0],[-24.5,12.0],[-27.0,-10.0],[-20.0,-28.0],[-12.0,-36.0],[2.0,-36.5],[17.0,-35.0],[26.0,-32.0],[34.0,-24.0],[40.5,-15.0],[40.0,-6.0],[44.0,2.0],[58.0,8.0],[70.0,12.0],[75.4,11.4]],"color":"por","label":"다 가마 항로 1497~98","lx":-2.0,"ly":-22.0,"la":"middle","dash":false},{"ll":[[75.4,10.4],[66.0,0.0],[56.0,-14.0],[40.0,-30.0],[20.0,-37.0],[2.0,-33.0],[-11.0,-20.0],[-22.0,0.0],[-22.0,22.0],[-12.0,36.5]],"color":"por","label":"귀환 1499 (2척·약 55명)","lx":70.0,"ly":-20.0,"la":"middle","dash":true},{"ll":[[74.4,15.8],[76.0,18.0],[79.0,17.0],[80.5,14.0]],"color":"por","label":"","lx":0,"ly":0,"la":"middle","dash":true}],"fronts":[],"quote":{"sheet":"gama","who":"위인(다 가마 원정대)","role":"인도 캘리컷 · 「호토이루」","date":"1498.05~06","tag":"원정대 사절의 대답","lines":["우리는 그리스도인과 향신료를 찾아왔습니다."],"cap":"「호토이루」(1497~99) — 실제 발화자는 원정대가 보낸 사절(주앙 누네스)의 대답","t0":36.03,"t1":39.27,"dur":39.32}},{"no":6,"year":"1519~1522","step":"세계 일주","stepYear":"1519~1522","tint":"spa","vb":[0,-84,960,528],"tagYear":"1519~1522년","chip":"마젤란-엘카노","title":"1519~1522 마젤란-엘카노 함대 — 처음으로 지구를 한 바퀴","headline":"1519.9.20 산루카르 출항 → 1520.11.28 태평양 진출 → 1521.4.27 막탄 → 1522.9.6 빅토리아호 귀환","lede":"마젤란이 스페인 왕실의 후원으로 5척·약 270명을 이끌고 서쪽으로 떠났다. 마젤란 해협을 지나 태평양을 건너다 1521년 필리핀 막탄에서 숨졌고, 부하 엘카노가 빅토리아호 한 척으로 인도양과 희망봉을 돌아 1522년 9월 6일 스페인에 돌아왔다.","points":["1519.8.10 세비야 출항 → 9.20 산루카르 출항 — 5척·약 270명(피가페타 기록 237명·명부 239명)","1520.3.31~ 산줄리안 겨울 정박 — 반란 진압, 산티아고호 난파, 산 안토니오호 이탈","1520.10.21 마젤란 해협 입구 → 11.28 태평양 진출, 98일(3개월 20일) 무보급 항해 — 괴혈병으로 19명 이상 사망","1521.4.27 막탄에서 마젤란 전사 · 11.8 티도르 도착 → 1522.9.6 빅토리아호 1척 귀환"],"facts":[["출항","1519.9.20 산루카르 데 바라메다 · 5척 · 약 270명"],["귀환","1522.9.6 빅토리아호 1척 · 18명(+몰루카인 3명) — 엘카노 지휘"],["뒤 귀환","카보베르데 억류 13명(피가페타 기록)·트리니다드 생존자 4명 — 전체 30여 명"]],"exam":"마젤란-엘카노 함대는 1519년 출항해 1522년 빅토리아호 한 척으로 돌아오며 처음으로 지구를 한 바퀴 돌았다. 마젤란은 막탄에서 전사했고, 270명 중 빅토리아호로 18명만 살아 돌아왔다.","link":"다음 장면: 은과 향신료가 오가는 항로가 세계를 하나로 묶는다 → 포토시와 마닐라 갈레온","regions":{"Portugal":"por","Spain":"spa","Turkey":"ott","Greece":"ott","Bulgaria":"ott","North Macedonia":"ott","Serbia":"ott","Bosnia and Herz.":"ott","Montenegro":"ott","Albania":"ott","Kosovo":"ott","Syria":"ott2","Lebanon":"ott2","Israel":"ott2","Palestine":"ott2","Jordan":"ott2","Iraq":"ott2","Egypt":"ott2","Libya":"ott2","Tunisia":"ott2","Algeria":"ott2","China":"asia","India":"asia","Indonesia":"asia","Malaysia":"asia","Sri Lanka":"asia","Bangladesh":"asia","Thailand":"asia","Vietnam":"asia","Myanmar":"asia","Cambodia":"asia","Laos":"asia","Philippines":"asia","Brunei":"asia","Timor-Leste":"asia"},"labels":["europe","africa","asia","india","china","n_america","s_america","caribbean"],"legend":[["spa","스페인 항로"],["por","포르투갈"],["ott","오스만 제국"],["asia","아시아 교역 세력"]],"pins":[{"id":"s6a","n":1,"name":"산루카르 출항 — 5척·약 270명","short":"산루카르 1519.9.20","year":"1519","color":"spa","yearTxt":"1519년 8월 10일 세비야 · 9월 20일 산루카르","place":"산루카르 데 바라메다 (스페인)","people":"페르디난드 마젤란 (스페인 왕실 카를 1세 후원)","exam":"1519년 9월 20일 마젤란이 5척·약 270명을 이끌고 산루카르를 출항했다.","link":"1520년 3월 산줄리안에서 겨울을 나며 반란을 진압하고, 마젤란 해협을 찾아 남하한다.","ll":[-6.3,36.8],"ldx":-24,"ldy":24,"la":"end"},{"id":"s6b","n":2,"name":"산줄리안 — 겨울 정박과 반란","short":"산줄리안 1520","year":"1520","color":"spa","yearTxt":"1520년 3월 31일 ~ 8월","place":"산줄리안 (아르헨티나)","people":"마젤란 · 멘도사 · 케사다","exam":"산줄리안에서 겨울을 나며 반란을 진압하고, 산티아고호 난파와 산 안토니오호 이탈을 겪었다.","link":"10월 21일 케이프 비르헤네스에서 마젤란 해협 입구에 닿는다.","ll":[-67.5,-48.0],"ldx":22,"ldy":-26,"la":"start"},{"id":"s6c","n":3,"name":"마젤란 해협 — 태평양 진출","short":"마젤란 해협 1520","year":"1520","color":"spa","yearTxt":"1520년 10월 21일 ~ 11월 28일","place":"마젤란 해협 (남아메리카 남단)","people":"페르디난드 마젤란","exam":"1520년 11월 28일 마젤란 해협을 빠져나와 태평양에 들어섰고, 이후 98일 동안 신선한 음식 없이 항해했다.","link":"1521년 3월 6일 괌, 3월 16일 사마르(필리핀)에 닿는다.","ll":[-76.5,-53.5],"ldx":-24,"ldy":-26,"la":"end"},{"id":"s6d","n":4,"name":"막탄 · 세부 — 마젤란 전사","short":"막탄 1521.4.27","year":"1521","color":"spa","yearTxt":"1521년 4월 27일 · 5월 1일","place":"막탄 · 세부 (필리핀)","people":"마젤란 ↔ 라푸라푸 추장","exam":"1521년 4월 27일 막탄 전투에서 마젤란이 전사했고, 5월 1일 세부에서 스페인인 약 27명이 학살됐다.","link":"남은 함대는 11월 8일 몰루카의 티도르에 닿아 정향을 실었다.","ll":[124.0,10.3],"ldx":-24,"ldy":26,"la":"end"},{"id":"s6e","n":5,"name":"티도르 — 빅토리아호 출항","short":"티도르 1521.11.8","year":"1521","color":"spa","yearTxt":"1521년 11월 8일 도착 · 12월 21일 출항","place":"티도르 (몰루카 제도)","people":"후안 세바스티안 엘카노 · 안토니오 피가페타","exam":"1521년 11월 8일 티도르에 닿아 정향을 싣고, 12월 21일 엘카노가 빅토리아호로 출항해 1522년 9월 6일 스페인에 돌아왔다.","link":"트리니다드호는 남았고, 빅토리아호만 인도양과 희망봉을 돌아 귀환했다.","ll":[127.4,0.7],"ldx":-24,"ldy":28,"la":"end"}],"arrows":[{"ll":[[-6.3,36.5],[-18.0,30.0],[-30.0,10.0],[-40.0,-15.0],[-52.0,-32.0],[-64.0,-42.0],[-68.0,-49.5],[-71.0,-54.0],[-84.0,-53.5],[-110.0,-45.0],[-135.0,-32.0],[-149.5,-18.0]],"color":"spa","label":"태평양 횡단 98일","lx":-118.0,"ly":-30.0,"la":"middle","dash":false},{"ll":[[169.5,12.0],[160.0,12.5],[144.8,13.4],[134.0,9.0],[125.2,11.8],[124.0,10.5]],"color":"spa","label":"","lx":0,"ly":0,"la":"middle","dash":false},{"ll":[[127.4,0.2],[127.0,-12.0],[115.0,-26.0],[90.0,-36.0],[60.0,-37.0],[30.0,-36.0],[18.5,-34.0],[8.0,-26.0],[-2.0,-12.0],[-12.0,8.0],[-18.0,26.0],[-12.0,34.5],[-7.0,36.6]],"color":"spa","label":"빅토리아호 귀환 1522.9.6","lx":95.0,"ly":-32.0,"la":"middle","dash":true}],"fronts":[],"quote":{"sheet":"pigafetta","who":"안토니오 피가페타","role":"마젤란 원정대 기록자 · 생존자 18명 중 1명","date":"1520.11.28","tag":"항해일지","lines":["우리는 석 달 하고 스무 날을 신선한 음식 없이 항해했습니다.","비스킷은 벌레가 파먹은 가루였고, 돛대에 감긴 소가죽까지 먹어야 했습니다."],"cap":"1520.11.28 「최초의 세계 일주 항해 보고서」 — 태평양 진출 당일, 발췌","t0":30.51,"t1":40.37,"dur":40.42}},{"no":7,"year":"1545~17C","step":"은의 흐름","stepYear":"1545~17C","tint":"spa","vb":[0,-84,960,528],"tagYear":"1545~17세기","chip":"포토시의 은","title":"신대륙 은(銀)의 흐름 — 포토시에서 세비야·마닐라·중국까지","headline":"1545 포토시 은광 → 1573 미타·수은 아말감법 → 1571 마닐라 → 1573 마닐라 갈레온: 은은 세비야와 중국으로","lede":"1545년 오늘날 볼리비아의 포토시에서 큰 은광 세로 리코가 열렸다. 1570년대 수은 아말감법과 강제노동 미타가 들어오자 생산이 폭발해, 16세기 후반~17세기 초 세계 은의 절반 가까이가 포토시에서 나왔다고 추정된다. 은은 대서양으로 세비야에, 태평양으로 아카풀코→마닐라→중국으로 흘렀다.","points":["1545.4.1 포토시 개광 · 1546 사카테카스 → 1571~73 수은 아말감법, 1573 미타(연 13,000~13,500명 강제동원)","1592년 정점 710만 온스 · 1611년 포토시 인구 약 16만 · 1570~1610년대 세계 은의 절반 가까이(추정)","1565 우르다네타 회항로 → 1571.6.24 마닐라 건설 → 1573 첫 마닐라 갈레온(1815년까지) — 아카풀코의 은이 중국 비단·도자기로","1593년 법령 공식 한도 연 50만 페소(약 12.5t) — 실제는 연 100~130t 추정, 밀수 성행"],"facts":[["포토시","1545.4.1 세로 리코(해발 약 4,000m) · 1592년 정점 710만 온스"],["미타","1573년 톨레도 부왕 시행 · 연 13,000~13,500명 원주민 강제 동원"],["유입","대서양 약 16,900톤(1551~1660) · 태평양 연 100~130t 추정(1600년 전후)"]],"exam":"포토시의 은이 미타와 수은 아말감법으로 대량 생산되어 세비야와 마닐라 갈레온을 거쳐 유럽과 중국으로 흘렀고, 그 은의 유입이 큰 몫을 하며 유럽 물가는 3~4배 올랐다.","link":"다음 장면: 은과 함께 사람·작물·병균이 오간다 → 콜럼버스 교환","regions":{"Portugal":"por","Brazil":"por","Spain":"spa","Mexico":"spa","Peru":"spa","Bolivia":"spa","Colombia":"spa","Venezuela":"spa","Ecuador":"spa","Argentina":"spa","Chile":"spa","Paraguay":"spa","Panama":"spa","Cuba":"spa","Haiti":"spa","Dominican Rep.":"spa","Guatemala":"spa","Honduras":"spa","Nicaragua":"spa","Costa Rica":"spa","El Salvador":"spa","Puerto Rico":"spa","Jamaica":"spa","Turkey":"ott","Greece":"ott","Bulgaria":"ott","North Macedonia":"ott","Serbia":"ott","Bosnia and Herz.":"ott","Montenegro":"ott","Albania":"ott","Kosovo":"ott","Syria":"ott2","Lebanon":"ott2","Israel":"ott2","Palestine":"ott2","Jordan":"ott2","Iraq":"ott2","Egypt":"ott2","Libya":"ott2","Tunisia":"ott2","Algeria":"ott2","China":"asia","India":"asia","Indonesia":"asia","Malaysia":"asia","Sri Lanka":"asia","Bangladesh":"asia","Thailand":"asia","Vietnam":"asia","Myanmar":"asia","Cambodia":"asia","Laos":"asia","Philippines":"asia","Brunei":"asia","Timor-Leste":"asia"},"labpos":{"europe":[24,40],"n_america":[-94,48]},"labels":["europe","africa","asia","india","china","n_america","brazil"],"legend":[["silver","은의 흐름"],["spa","스페인"],["por","포르투갈"],["asia","아시아 교역 세력"],["ott","오스만 제국"]],"pins":[{"id":"s7a","n":1,"name":"포토시 — 세로 리코 은광 (1545)","short":"포토시 1545","year":"1545","color":"spa","yearTxt":"1545년 4월 1일 건설 · 1592년 정점","place":"포토시 (오늘날 볼리비아)","people":"잉카 광부 전승(디에고 우알파) · 프란시스코 데 톨레도","exam":"1545년 포토시 세로 리코 은광이 열리고, 1573년 미타 제도와 수은 아말감법으로 생산이 폭발해 세계 은의 절반 가까이를 냈다.","link":"은은 아리카·리마→파나마→세비야로, 그리고 아카풀코→마닐라→중국으로 흘렀다.","ll":[-65.75,-19.6],"ldx":-24,"ldy":24,"la":"end"},{"id":"s7b","n":2,"name":"사카테카스 은광 (1546)","short":"사카테카스 1546","year":"1546","color":"spa","yearTxt":"1546년","place":"사카테카스 (멕시코)","people":"스페인 광부들","exam":"1546년 열린 사카테카스는 멕시코 은 생산의 중심이 됐다.","link":"파추카에서 퍼진 수은 아말감법이 멕시코 은 생산을 크게 늘렸다.","ll":[-104.0,24.6],"ldx":20,"ldy":-26,"la":"start"},{"id":"s7c","n":3,"name":"아카풀코 — 마닐라 갈레온의 태평양 항구","short":"아카풀코 1571~","year":"1571","color":"spa","yearTxt":"1571년 · 1573년 첫 출항","place":"아카풀코 (멕시코 태평양 연안)","people":"미겔 로페스 데 레가스피 · 안드레스 데 우르다네타","exam":"1565년 우르다네타가 태평양 회항로를 열고, 1573년 첫 마닐라 갈레온이 아카풀코를 출항했다.","link":"아카풀코→마닐라 2~3개월, 마닐라→아카풀코 4~6개월이 걸렸다.","ll":[-100.8,15.8],"ldx":10,"ldy":50,"la":"start"},{"id":"s7d","n":4,"name":"마닐라 — 마닐라 갈레온과 은의 중국행","short":"마닐라 1571","year":"1571","color":"spa","yearTxt":"1571년 6월 24일 건설 · 1573~1815","place":"마닐라 (필리핀)","people":"미겔 로페스 데 레가스피","exam":"1571년 마닐라를 세우고 1573년부터 마닐라 갈레온을 띄워, 아카풀코의 은을 중국의 비단·도자기와 바꿨다.","link":"1593년 법령은 은을 연 50만 페소로 제한했지만 밀수가 성행했다.","ll":[120.98,14.6],"ldx":-24,"ldy":26,"la":"end"},{"id":"s7e","n":5,"name":"세비야 — 은의 공식 창구","short":"세비야 1503~","year":"1503","color":"spa","yearTxt":"1503년 ~ · 1591~95년 정점","place":"세비야 (스페인)","people":"카사 데 콘트라타시온 (인디아스 무역원)","exam":"1503년 세비야에 인디아스 무역원을 두고 아메리카 은의 공식 창구로 삼았다.","link":"그 은의 유입이 큰 몫을 하며 유럽 물가를 3~4배 끌어올렸다(가격혁명).","ll":[-6.0,37.4],"ldx":-24,"ldy":-24,"la":"end"}],"arrows":[{"ll":[[-65.75,-19.0],[-74.0,-13.0],[-79.5,8.0],[-70.0,22.0],[-52.0,34.0],[-30.0,40.0],[-8.0,38.0]],"color":"silver","label":"포토시→세비야","lx":-36.0,"ly":18.0,"la":"middle","dash":false},{"ll":[[-102.6,23.4],[-99.0,20.5],[-95.0,22.5],[-82.0,31.0],[-58.0,38.5],[-32.0,42.0],[-8.5,38.5]],"color":"silver","label":"","lx":0,"ly":0,"la":"middle","dash":false},{"ll":[[-99.9,17.4],[-118.0,16.0],[-149.5,13.0]],"color":"silver","label":"","lx":0,"ly":0,"la":"start","dash":false},{"ll":[[169.5,14.0],[147.0,15.0],[122.5,14.8]],"color":"silver","label":"","lx":0,"ly":0,"la":"middle","dash":false},{"ll":[[120.2,15.0],[116.0,19.5],[113.0,22.5]],"color":"silver","label":"은 → 중국","lx":108.0,"ly":21.0,"la":"start","dash":false},{"ll":[[-7.0,38.2],[-4.0,44.0],[2.0,48.5],[5.0,50.5]],"color":"silver","label":"유럽 물가 3~4배","lx":10.0,"ly":56.0,"la":"start","dash":true}],"fronts":[]},{"no":8,"year":"1492~17C","step":"콜럼버스 교환","stepYear":"1492~17C","tint":"asia","vb":[0,-84,960,528],"tagYear":"1492~17세기","chip":"교환과 대가","title":"콜럼버스 교환 — 감자·옥수수·말, 그리고 천연두","headline":"작물·가축·병균의 양방향 교환 → 원주민 인구 약 90% 감소 → 1518 노예무역 면허 → 1,250만 명 대서양 횡단","lede":"대항해시대는 상품만 바꾸지 않았다. 아메리카에서 감자·옥수수·고추·토마토·카카오가 건너오고, 유럽에서 말·소·밀과 천연두가 건너갔다. 면역이 없던 아메리카 원주민 인구는 100여 년 만에 약 90% 줄었고, 줄어든 노동력을 메우려고 아프리카 노예무역이 열렸다.","points":["아메리카 → 구대륙: 감자·옥수수·고추·토마토·카카오·담배·고구마·카사바·땅콩·칠면조","구대륙 → 아메리카: 말·소·돼지·양·밀·보리·쌀·사탕수수 / 천연두·홍역·인플루엔자","천연두 1518~19 카리브 → 1520 멕시코 → 1524~25 잉카 — 원주민 인구 1492년 5,000~6,000만 → 1650년 500~650만(약 90%↓)","1503 엔코미엔다 → 1518.8.18 카를 5세, 로렌소 데 고레보드에게 노예 4,000명 면허 → 1501~1866 약 1,250만 명 출항·1,070만 명 도착"],"facts":[["원주민","1492년 약 5,000~6,000만 → 1650년 약 500~650만 (약 90% 감소 추정)"],["노예무역","약 1,250만 명 출항 · 1,070만 명 도착 (SlaveVoyages) — 16세기는 약 27.8만 명"],["식탁","감자·옥수수는 18~19세기 유럽·중국 인구 증가를 뒷받침 — 조선에는 고추 17세기 초, 감자 1824년경"]],"exam":"콜럼버스 교환으로 작물·가축·문물이 퍼지며 세계가 가까워졌지만, 천연두와 강제노동으로 원주민 인구가 약 90% 줄고 아프리카 사람 1,250만 명이 노예로 끌려갔다.","link":"대항해시대 편 마무리 — 다음 편은 별도 기획","regions":{"Portugal":"por","Spain":"spa","Turkey":"ott","Greece":"ott","Bulgaria":"ott","North Macedonia":"ott","Serbia":"ott","Bosnia and Herz.":"ott","Montenegro":"ott","Albania":"ott","Kosovo":"ott","Syria":"ott2","Lebanon":"ott2","Israel":"ott2","Palestine":"ott2","Jordan":"ott2","Iraq":"ott2","Egypt":"ott2","Libya":"ott2","Tunisia":"ott2","Algeria":"ott2","China":"asia","India":"asia","Indonesia":"asia","Malaysia":"asia","Sri Lanka":"asia","Bangladesh":"asia","Thailand":"asia","Vietnam":"asia","Myanmar":"asia","Cambodia":"asia","Laos":"asia","Philippines":"asia","Brunei":"asia","Timor-Leste":"asia","Canada":"native","United States of America":"native","Brazil":"native","Guyana":"native","Suriname":"native"},"labpos":{"china":[100,32],"india":[71,7],"n_america":[-88,48],"europe":[2,47],"s_america":[-58,-40]},"labels":["europe","africa","india","china","n_america","s_america"],"legend":[["crop","작물 (아메리카→)"],["germ","병균·노예무역"],["spa","가축·밀"],["asia","아시아 교역 세력"]],"pins":[{"id":"s8a","n":1,"name":"히스파니올라·멕시코 — 천연두 유입","short":"천연두 1518~20","year":"1518","color":"germ","yearTxt":"1518~1519년 카리브 · 1520년 멕시코","place":"히스파니올라 · 멕시코","people":"아메리카 원주민 공동체","exam":"천연두가 1518~19년 카리브 제도에 들어와 1520년 멕시코로 번지며 원주민 인구 격감의 시작이 됐다.","link":"홍역·인플루엔자·티푸스·말라리아가 뒤따랐고, 1524~25년 잉카로 퍼졌다.","ll":[-71.0,18.9],"ldx":-16,"ldy":40,"la":"end"},{"id":"s8b","n":2,"name":"안데스 — 감자·고구마·카사바","short":"안데스 감자","year":"16세기","color":"crop","yearTxt":"16세기","place":"안데스 (페루·볼리비아)","people":"안데스 원주민 공동체","exam":"안데스의 감자·고구마·카사바가 유럽과 아시아로 건너가 18~19세기 인구 증가에 기여했다.","link":"옥수수·고추·토마토·카카오도 멕시코와 중미에서 건너왔다.","ll":[-72.0,-13.0],"ldx":-24,"ldy":44,"la":"end"},{"id":"s8c","n":3,"name":"멕시코·중미 — 옥수수·토마토·카카오","short":"옥수수·카카오","year":"16세기","color":"crop","yearTxt":"16세기","place":"멕시코 · 중미","people":"메소아메리카 원주민 공동체","exam":"옥수수·토마토·고추·카카오·담배·콩·호박·칠면조가 구대륙으로 건너갔다.","link":"구대륙에서는 말·소·밀과 함께 천연두·홍역이 아메리카로 건너갔다.","ll":[-100.0,21.5],"ldx":0,"ldy":-34,"la":"middle"},{"id":"s8d","n":4,"name":"대서양 노예무역 — 1,250만 명","short":"노예무역 1518~","year":"1518","color":"germ","yearTxt":"1518년 면허 ~ 1866년","place":"아프리카 → 아메리카 (대서양)","people":"스페인 왕실 · 카를 5세 · 로렌소 데 고레보드","exam":"1518년 카를 5세가 고레보드에게 노예 4,000명 수입 면허를 주었고, 이후 1,250만 명이 아프리카에서 출항해 1,070만 명이 아메리카에 도착했다.","link":"16세기 한 세기 동안은 약 27.8만 명이었고, 17~19세기에 급증했다.","ll":[-10.0,10.0],"ldx":16,"ldy":-24,"la":"start"},{"id":"s8e","n":5,"name":"유럽·아시아 — 감자·옥수수·고추의 확산","short":"유럽·아시아 전파","year":"16~19세기","color":"asia","yearTxt":"16~19세기","place":"유럽 · 중국 · 조선","people":"유럽·아시아 농민들","exam":"감자·옥수수·고추·담배·토마토가 유럽과 아시아로 퍼져 식생활과 인구를 바꿨다.","link":"조선에는 고추가 17세기 초, 감자가 1824년경 들어왔다.","ll":[15.0,47.0],"ldx":22,"ldy":-30,"la":"start"}],"arrows":[{"ll":[[-72.0,-11.5],[-66.0,5.0],[-50.0,22.0],[-30.0,34.0],[-12.0,42.0],[4.0,47.0]],"color":"crop","label":"","lx":0,"ly":0,"la":"end","dash":false},{"ll":[[-73.0,-14.0],[-90.0,-26.0],[-118.0,-32.0],[-149.5,-30.0]],"color":"crop","label":"","lx":0,"ly":0,"la":"middle","dash":true},{"ll":[[169.5,28.0],[140.0,30.0],[114.0,31.5]],"color":"crop","label":"감자·옥수수 → 아시아","lx":152.0,"ly":14.0,"la":"end","dash":true},{"ll":[[-2.0,45.0],[-18.0,42.0],[-42.0,34.0],[-62.0,27.0],[-72.0,20.0]],"color":"germ","label":"천연두·홍역","lx":-30.0,"ly":52.0,"la":"middle","dash":true},{"ll":[[-6.0,40.0],[-30.0,30.0],[-60.0,24.0],[-86.0,21.0],[-98.0,21.0]],"color":"spa","label":"말·소·밀","lx":-46.0,"ly":30.0,"la":"middle","dash":false},{"ll":[[-4.0,6.0],[-18.0,0.0],[-36.0,-2.0],[-52.0,6.0],[-64.0,14.0],[-71.0,17.5]],"color":"germ","label":"노예무역 1,250만 명","lx":-34.0,"ly":-6.0,"la":"end","dash":true}],"fronts":[]}],"flow":["콘스탄티노폴리스 1453","포르투갈 대서양","콜럼버스 1492","토르데시야스 1494","다 가마 1498","세계 일주 1522","은의 흐름","콜럼버스 교환"]};
+var SCENES = DATA.scenes, LAB = DATA.labels, N = SCENES.length, FLOW = DATA.flow;
+var FA = {por:{v:'var(--por)',n:'포르투갈'}, spa:{v:'var(--spa)',n:'스페인'}, ott:{v:'var(--ott)',n:'오스만 제국'},
+          ott2:{v:'var(--ott2)',n:'오스만 1517 편입'}, asia:{v:'var(--asia)',n:'아시아 교역 세력'},
+          silver:{v:'var(--silver)',n:'은의 흐름'}, demarc:{v:'var(--demarc)',n:'분계선'},
+          crop:{v:'var(--crop)',n:'작물'}, germ:{v:'var(--germ)',n:'병균·노예무역'}, native:{v:'var(--native)',n:'원주민 공동체'}};
+var NS = 'http://www.w3.org/2000/svg';
+var SX = 3.0, SY = 3.0, LON0 = -150, LAT0 = 62, WORLD_W = 960;
+function P(lon, lat){ return [(lon - LON0) * SX, (LAT0 - lat) * SY]; }
+function $(s){ return document.querySelector(s); }
+function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function el(n, a){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+function fc(key){ return key && FA[key] ? FA[key].v : 'var(--dim)'; }
+
+/* ── 열린 곡선(화살표·분계선) ── */
+function smoothOpen(pts){
+  var p = pts.map(function(q){ return P(q[0], q[1]); });
+  if (p.length < 2) return '';
+  var d = 'M' + p[0][0].toFixed(1) + ' ' + p[0][1].toFixed(1);
+  if (p.length === 2) return d + 'L' + p[1][0].toFixed(1) + ' ' + p[1][1].toFixed(1);
+  for (var i = 1; i < p.length - 1; i++){
+    var nx = p[i + 1][0], ny = p[i + 1][1];
+    d += 'Q' + p[i][0].toFixed(1) + ' ' + p[i][1].toFixed(1) + ' ' + ((p[i][0] + nx) / 2).toFixed(1) + ' ' + ((p[i][1] + ny) / 2).toFixed(1);
+  }
+  var l = p[p.length - 1];
+  return d + 'L' + l[0].toFixed(1) + ' ' + l[1].toFixed(1);
+}
+
+/* ── 지도 요소 ── */
+function buildLabels(){
+  var g = $('#labs');
+  Object.keys(LAB).forEach(function(k){
+    var lines = LAB[k][0].split('\n');
+    var t = el('text', {class:'tlab off', 'data-key':k, x:0, y:0, 'text-anchor':'middle', 'font-size':LAB[k][3]});
+    lines.forEach(function(ln, i){
+      var ts = el('tspan', {x:0});
+      if (i === lines.length - 1 && lines.length > 1) ts.setAttribute('font-size', '0.86em');
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+    g.appendChild(t);
+  });
+}
+function buildArrows(){
+  var g = $('#arrows');
+  SCENES.forEach(function(S, si){
+    var ag = el('g', {class:'arrows', 'data-scene':si});
+    (S.arrows || []).forEach(function(a, ai){
+      var grp = el('g', {class:'arwgrp', style:'--c:var(--' + a.color + ');--ct:var(--' + a.color + '-t)'});
+      grp.appendChild(el('path', {class:'arw' + (a.dash ? ' dash' : ''), d:smoothOpen(a.ll), pathLength:'1',
+        'marker-end':'url(#ah-' + a.color + ')', style:'--i:' + ai}));
+      if (a.label){
+        var lp = P(a.lx, a.ly);
+        var t = el('text', {class:'albl', x:lp[0].toFixed(1), y:lp[1].toFixed(1), 'text-anchor':a.la || 'middle', style:'--i:' + ai});
+        t.textContent = a.label;
+        grp.appendChild(t);
+      }
+      ag.appendChild(grp);
+    });
+    g.appendChild(ag);
+  });
+}
+function buildFronts(){
+  var g = $('#fronts');
+  SCENES.forEach(function(S, si){
+    var fg = el('g', {class:'fronts', 'data-scene':si});
+    (S.fronts || []).forEach(function(f, fi){
+      var grp = el('g', {class:'fgrp', style:'--ct:var(--demarc-t)'});
+      grp.appendChild(el('path', {class:'front ' + f.kind, d:smoothOpen(f.ll), style:'--i:' + fi}));
+      if (f.label){
+        var lp = P(f.lx, f.ly);
+        var t = el('text', {class:'flbl', x:lp[0].toFixed(1), y:lp[1].toFixed(1), 'text-anchor':f.la || 'middle', style:'--i:' + fi});
+        t.textContent = f.label;
+        grp.appendChild(t);
+      }
+      fg.appendChild(grp);
+    });
+    g.appendChild(fg);
+  });
+}
+function buildPins(){
+  var g = $('#pins');
+  SCENES.forEach(function(S, si){
+    S.pins.forEach(function(pn){
+      var c = P(pn.ll[0], pn.ll[1]);
+      var pg = el('g', {class:'pin', 'data-scene':si, 'data-id':pn.id, tabindex:'-1', role:'button',
+        'aria-label':pn.n + ' 핀 — ' + pn.short, style:'--fc:var(--' + pn.color + ');--fct:var(--' + pn.color + '-t)'});
+      pg.appendChild(el('circle', {class:'hit', cx:c[0], cy:c[1], r:22}));
+      pg.appendChild(el('line', {class:'leader', x1:c[0], y1:c[1], x2:c[0], y2:c[1]}));
+      pg.appendChild(el('circle', {class:'pulse', cx:c[0], cy:c[1], r:12}));
+      pg.appendChild(el('circle', {class:'dot', cx:c[0], cy:c[1], r:10.5}));
+      var num = el('text', {class:'pnum', x:c[0], y:c[1] + 6.5}); num.textContent = pn.n; pg.appendChild(num);
+      var lbl = el('text', {class:'plbl', x:c[0], y:c[1], 'text-anchor':pn.la === 'start' ? 'start' : (pn.la === 'end' ? 'end' : 'middle')});
+      lbl.textContent = pn.short;
+      pg.appendChild(lbl);
+      pg.addEventListener('click', function(){ selectPin(pn.id, true); });
+      pg.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); selectPin(pn.id, true); } });
+      g.appendChild(pg);
+    });
+  });
+}
+/* 핀 위치·크기를 현재 장면의 줌(k)에 맞춰 다시 계산 */
+function layoutPins(S, k){
+  S.pins.forEach(function(pn){
+    var pg = document.querySelector('.pin[data-scene="' + (S.no - 1) + '"][data-id="' + pn.id + '"]');
+    if (!pg) return;
+    var c = P(pn.ll[0], pn.ll[1]);
+    var lx = c[0] + pn.ldx * k, ly = c[1] + pn.ldy * k;
+    var hit = pg.querySelector('.hit'), lead = pg.querySelector('.leader'), pulse = pg.querySelector('.pulse'),
+        dot = pg.querySelector('.dot'), num = pg.querySelector('.pnum'), lbl = pg.querySelector('.plbl');
+    hit.setAttribute('cx', c[0]); hit.setAttribute('cy', c[1]); hit.setAttribute('r', (22 * k).toFixed(1));
+    lead.setAttribute('x1', c[0]); lead.setAttribute('y1', c[1]); lead.setAttribute('x2', lx.toFixed(1)); lead.setAttribute('y2', ly.toFixed(1));
+    pulse.setAttribute('cx', c[0]); pulse.setAttribute('cy', c[1]); pulse.setAttribute('r', (13 * k).toFixed(1));
+    dot.setAttribute('cx', c[0]); dot.setAttribute('cy', c[1]); dot.setAttribute('r', (12 * k).toFixed(1));
+    num.setAttribute('x', c[0]); num.setAttribute('y', (c[1] + 7.4 * k).toFixed(1)); num.setAttribute('font-size', (26 * k).toFixed(1));
+    lbl.setAttribute('x', lx.toFixed(1)); lbl.setAttribute('y', (ly + 8 * k).toFixed(1)); lbl.setAttribute('font-size', (25 * k).toFixed(1));
+  });
+}
+function layoutText(S, k){
+  $$('#labs .tlab').forEach(function(t){
+    var key = t.getAttribute('data-key'), v = LAB[key];
+    var pos = (S.labpos && S.labpos[key]) || [v[1], v[2]];
+    var p = P(pos[0], pos[1]);
+    t.setAttribute('font-size', (v[3] * 1.35 * k).toFixed(1));
+    var n = t.children.length, i = 0;
+    Array.prototype.forEach.call(t.children, function(ts){
+      ts.setAttribute('x', p[0].toFixed(1));
+      ts.setAttribute('y', (p[1] + v[3] * 1.35 * k * 0.35 + (i - (n - 1) / 2) * v[3] * 1.35 * k * 1.12).toFixed(1));
+      i++;
+    });
+  });
+  $$('.sealab').forEach(function(t){ t.setAttribute('font-size', (parseFloat(t.getAttribute('data-size')) * 1.2 * k).toFixed(1)); });
+  $$('.arrows .albl').forEach(function(t){ t.setAttribute('font-size', (24 * k).toFixed(1)); });
+  $$('.fronts .flbl').forEach(function(t){ t.setAttribute('font-size', (21 * k).toFixed(1)); });
+}
+
+/* ── 흐름 칩 · 장면 버튼 ── */
+(function buildChrome(){
+  var flow = $('#flow'), h = '';
+  FLOW.forEach(function(f, i){
+    if (i) h += '<span class="arr" aria-hidden="true">›</span>';
+    h += '<button type="button" class="f" data-fi="' + i + '" style="--fc:var(--' + SCENES[i].tint + ')">' + f + '</button>';
+  });
+  flow.innerHTML = h;
+  var steps = $('#steps'); h = '';
+  SCENES.forEach(function(S, i){
+    h += '<button class="step" type="button" role="tab" data-era="' + i + '" style="--fc:var(--' + S.tint + ')" aria-current="false">'
+      + '<b>' + S.stepYear + '</b><span>' + S.step + '</span></button>';
+  });
+  steps.innerHTML = h;
+})();
+
+var cur = -1, selPin = null, curVB = [0, 0, 960, 360], vbAnim = 0, curK = 1;
+
+function renderFlow(i){
+  $$('#flow .f').forEach(function(b){
+    var j = +b.getAttribute('data-fi');
+    b.classList.toggle('on', j === i);
+    b.classList.toggle('past', j < i);
+  });
+}
+function renderLegend(S){
+  var h = '';
+  S.legend.forEach(function(l){
+    h += '<span class="li ' + l[0] + '" style="--fc:var(--' + l[0] + ')"><i class="sw"></i><em class="lt">' + l[1] + '</em></span>';
+  });
+  $('#legend').innerHTML = h;
+}
+function examBox(label, t){ return '<div class="exam"><span>' + label + '</span><p>' + t + '</p></div>'; }
+function pinbar(S, sel){
+  var h = '<div class="pinbar" role="group" aria-label="이 장면의 핀">';
+  h += '<button type="button" class="pchip' + (sel ? '' : ' on') + '" data-id="">개요</button>';
+  S.pins.forEach(function(p){
+    h += '<button type="button" class="pchip' + (sel === p.id ? ' on' : '') + '" data-id="' + p.id + '"><b>' + p.n + '</b>' + p.short + '</button>';
+  });
+  return h + '</div>';
+}
+function renderCard(){
+  var S = SCENES[cur], h = '';
+  if (!selPin){
+    h += '<div class="krow"><span class="kicker">장면 ' + S.no + ' / ' + N + ' · ' + S.tagYear + '</span>'
+       + '<span class="fchip" style="--fc:var(--' + S.tint + ')">' + S.chip + '</span></div>';
+    h += '<h2 class="ctitle">' + S.title + '</h2>';
+    h += '<p class="lede">' + S.lede + '</p>';
+    h += '<ul class="pts"><li>' + S.points.join('</li><li>') + '</li></ul>';
+    h += '<dl class="facts">' + S.facts.map(function(f){ return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>';
+    h += examBox('핵심 정리', S.exam);
+    h += '<p class="link"><b>이어서</b>' + S.link + '</p>';
+    if (S.quote){
+      h += '<button type="button" class="qbtn" id="quoteBtn" aria-pressed="false"><span aria-hidden="true">💬</span> 명대사 자막 미리 보기' + (S.quote.tag ? ' · ' + S.quote.tag : '') + '</button>';
+    }
+    h += '<div class="taphint">지도의 번호 핀을 누르면 사건 설명이 열려요</div>';
+    h += pinbar(S, null);
+  } else {
+    var p = null;
+    S.pins.forEach(function(q){ if (q.id === selPin) p = q; });
+    if (!p){ selPin = null; renderCard(); return; }
+    h += '<div class="krow"><span class="kicker">핵심 핀 ' + p.n + ' · ' + p.year + '</span>'
+       + '<span class="fchip" style="--fc:var(--' + S.tint + ')">' + S.title + '</span></div>';
+    h += '<h2 class="ctitle">' + p.name + '</h2>';
+    if (p.vs){
+      var atk = p.vs.atk, def = p.vs['def'];
+      h += '<div class="vs">'
+         + '<div class="vss" style="--fc:' + fc(atk.f) + '"><small>' + (FA[atk.f] ? FA[atk.f].n + ' · ' : '') + atk.role + '</small><b>' + atk.who + '</b></div>'
+         + '<svg class="vsa" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6H22M16 1l7 5-7 5" fill="none" stroke="' + fc(atk.f) + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+         + '<div class="vss" style="--fc:' + fc(def.f) + '"><small>' + (FA[def.f] ? FA[def.f].n + ' · ' : '') + def.role + '</small><b>' + def.who + '</b></div>'
+         + '</div>';
+    }
+    h += '<dl class="facts"><div><dt>연도</dt><dd>' + p.yearTxt + '</dd></div><div><dt>장소</dt><dd>' + p.place + '</dd></div>'
+       + '<div><dt>인물</dt><dd>' + p.people + '</dd></div></dl>';
+    h += examBox('핵심 정리', p.exam);
+    h += '<p class="link"><b>이어서</b>' + p.link + '</p>';
+    h += pinbar(S, p.id);
+  }
+  var card = $('#card');
+  card.innerHTML = h;
+  card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
+  $$('#card .pchip').forEach(function(b){
+    b.addEventListener('click', function(){ selectPin(b.getAttribute('data-id') || null, false); });
+  });
+  var qb = document.getElementById('quoteBtn');
+  if (qb) qb.addEventListener('click', toggleQuotePreview);
+  if (dPlayingEra === cur) dGlowOn(); else dGlowOff();
+  syncSpeechState();
+}
+function syncPinSel(){
+  $$('.pin').forEach(function(p){
+    p.classList.toggle('sel', p.classList.contains('on') && p.getAttribute('data-id') === selPin);
+  });
+}
+function revealCard(){
+  if (window.innerWidth >= 960) return;
+  var c = $('#card').getBoundingClientRect();
+  var dockH = $('#dock').offsetHeight;
+  var limit = window.innerHeight - dockH - 20;
+  if (c.top < 60 || c.top > limit - 130){
+    var y = window.scrollY + c.top - Math.max(60, (window.innerHeight - dockH - c.height) / 2);
+    window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+}
+function selectPin(id, fromMap){
+  selPin = id;
+  syncPinSel();
+  renderCard();
+  if (id && fromMap) revealCard();
+}
+
+/* ── 장면 전환 · viewBox 모프 ── */
+function centerStep(i){
+  var steps = $('#steps'), b = steps.querySelector('.step[data-era="' + i + '"]');
+  if (!b) return;
+  var left = b.offsetLeft - (steps.clientWidth - b.offsetWidth) / 2;
+  steps.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+}
+function setVB(target, animate){
+  cancelAnimationFrame(vbAnim);
+  if (!animate){ curVB = target.slice(); $('#map').setAttribute('viewBox', curVB.join(' ')); return; }
+  var from = curVB.slice(), to = target.slice(), t0 = performance.now(), dur = 640;
+  var fx = from[0] + from[2] / 2, fy = from[1] + from[3] / 2, tx = to[0] + to[2] / 2, ty = to[1] + to[3] / 2;
+  function step(now){
+    var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    var cx = fx + (tx - fx) * e, cy = fy + (ty - fy) * e, w = from[2] + (to[2] - from[2]) * e, h = from[3] + (to[3] - from[3]) * e;
+    curVB = [cx - w / 2, cy - h / 2, w, h];
+    $('#map').setAttribute('viewBox', curVB.map(function(v){ return v.toFixed(1); }).join(' '));
+    if (k < 1) vbAnim = requestAnimationFrame(step); else deconflictSeaLabels();
+  }
+  vbAnim = requestAnimationFrame(step);
+}
+function applyView(S){
+  if (wideActive){ applyWideView(S, true); return; }
+  var V = S.vb;
+  curK = V[2] / WORLD_W;
+  $('#mapbox').style.aspectRatio = V[2] + ' / ' + V[3];
+  setVB(V, cur >= 0);
+  layoutPins(S, curK);
+  layoutText(S, curK);
+}
+function applyRegions(S){
+  $$('#regions .terr').forEach(function(e){
+    var r = e.getAttribute('data-region');
+    e.setAttribute('class', 'terr ' + (S.regions[r] || 'hidden'));
+  });
+}
+function applyLabels(S){
+  $$('#labs .tlab').forEach(function(t){
+    var key = t.getAttribute('data-key');
+    var on = S.labels.indexOf(key) >= 0;
+    t.classList.toggle('off', !on);
+    t.setAttribute('aria-hidden', on ? 'false' : 'true');
+  });
+}
+function setScene(i, opts){
+  opts = opts || {};
+  i = Math.max(0, Math.min(N - 1, i));
+  if (i === cur){ if (opts.reveal) revealCard(); return; }
+  cur = i; selPin = null;
+  var S = SCENES[i];
+  $('#headline').textContent = S.headline;
+  $('#topNo').textContent = S.no;
+  $('#topYear').textContent = S.year;
+  $('#tagNo').textContent = '장면 ' + S.no + ' / ' + N;
+  $('#tagNm').textContent = S.tagYear;
+  renderFlow(i);
+  applyRegions(S);
+  applyLabels(S);
+  applyView(S);
+  renderLegend(S);
+  $$('.arrows').forEach(function(g){ g.classList.toggle('on', +g.getAttribute('data-scene') === i); });
+  $$('.fronts').forEach(function(g){ g.classList.toggle('on', +g.getAttribute('data-scene') === i); });
+  $$('.pin').forEach(function(p){
+    var on = +p.getAttribute('data-scene') === i;
+    p.classList.toggle('on', on);
+    p.classList.remove('sel');
+    p.setAttribute('aria-hidden', on ? 'false' : 'true');
+    if (on) p.removeAttribute('tabindex'); else p.setAttribute('tabindex', '-1');
+  });
+  $$('.step').forEach(function(b){ b.setAttribute('aria-current', +b.getAttribute('data-era') === i ? 'true' : 'false'); });
+  centerStep(i);
+  hideSpeech(true);
+  renderCard();
+  try { sessionStorage.setItem('exp.scene', String(i)); } catch (e) {}
+  docentSceneChange(i);
+  updateProg();
+  fitLayout();
+  if (!opts.auto && window.innerWidth < 960 && window.scrollY > 60) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ── AI 음성 도슨트 ── */
+var dAudio = $('#docentAudio');
+var DOC_BASE = 'audio/exploration/scene-';
+var dPlayingEra = -1, dDone = {}, dSeq = 0, dAll = false, dAllAdv = false, dErr = false;
+function dIdOf(i){ var n = i + 1; return (n < 10 ? '0' : '') + n; }
+var RATES = [1, 1.25, 1.5, 1.75, 2], dRate = 1;
+try { var rr = parseFloat(localStorage.getItem('docent_rate')); if (RATES.indexOf(rr) >= 0) dRate = rr; } catch (e) {}
+function rateLabel(r){ return (Math.round(r * 100) % 100 === 0 ? r.toFixed(1) : String(r)) + '×'; }
+function applyRate(){
+  try { localStorage.setItem('docent_rate', String(dRate)); } catch (e) {}
+  if (dAudio){ dAudio.defaultPlaybackRate = dRate; dAudio.playbackRate = dRate; }
+  $$('.drate').forEach(function(b){
+    b.textContent = rateLabel(dRate);
+    b.setAttribute('aria-label', '재생 속도 ' + rateLabel(dRate) + ' — 누르면 다음 배속');
+  });
+  wideBarSync();
+}
+function cycleRate(){ var i = RATES.indexOf(dRate); dRate = RATES[(i + 1) % RATES.length]; applyRate(); }
+function dStateFor(i){
+  if (dPlayingEra === i && dAudio && !dAudio.paused) return 'playing';
+  if (dDone[i]) return 'done';
+  return 'idle';
+}
+function dRenderBtn(){
+  var b = document.getElementById('docentBtn'); if (!b) return;
+  if (dErr){
+    b.setAttribute('data-state', 'error'); b.setAttribute('aria-pressed', 'false');
+    var de = b.querySelector('.di'), le = b.querySelector('.dlbl');
+    if (de) de.textContent = '⚠'; if (le) le.textContent = '음성 준비 중';
+    return;
+  }
+  var st = dStateFor(cur);
+  b.setAttribute('data-state', st);
+  b.setAttribute('aria-pressed', st === 'playing' ? 'true' : 'false');
+  var di = b.querySelector('.di'), lbl = b.querySelector('.dlbl');
+  if (st === 'playing'){ di.textContent = '⏸'; lbl.textContent = '정지'; }
+  else if (st === 'done'){ di.textContent = '🔊'; lbl.textContent = '다시 듣기'; }
+  else { di.textContent = '🔊'; lbl.textContent = '듣기'; }
+  b.setAttribute('aria-label', st === 'playing' ? '현재 장면 음성 설명 정지' : (st === 'done' ? '현재 장면 음성 설명 다시 듣기' : '현재 장면 음성 설명 듣기'));
+  wideBarSync();
+}
+function dRenderAll(){
+  var b = document.getElementById('docentAllBtn'); if (!b) return;
+  b.setAttribute('data-on', dAll ? 'true' : 'false');
+  b.setAttribute('aria-pressed', dAll ? 'true' : 'false');
+  var i = b.querySelector('.ai'), l = b.querySelector('.albl');
+  if (i) i.textContent = dAll ? '⏸' : '▶';
+  if (l) l.textContent = dAll ? '일시정지' : '전체+음성';
+  b.setAttribute('aria-label', dAll ? '전체 재생 일시정지' : '전체 재생 — 현재 장면부터 8장면까지 음성으로 이어 듣기');
+}
+function dGlowOn(){
+  var card = $('#card'); if (card) card.classList.add('is-speaking');
+  var st = $('#steps .step[aria-current="true"]'); if (st) st.classList.add('part-glow');
+  var et = $('.eraTag'); if (et) et.classList.add('part-glow');
+  $$('.pin.on').forEach(function(p){ p.classList.add('part-glow'); });
+  $$('#flow .f.on').forEach(function(p){ p.classList.add('part-glow'); });
+}
+function dGlowOff(){
+  var card = $('#card'); if (card) card.classList.remove('is-speaking');
+  $$('.step.part-glow, .eraTag.part-glow, .pin.part-glow, #flow .f.part-glow').forEach(function(el){ el.classList.remove('part-glow'); });
+}
+function dHalt(){
+  dSeq++;
+  if (dAudio && !dAudio.paused){ try { dAudio.pause(); } catch (e) {} }
+  dPlayingEra = -1;
+  dGlowOff();
+}
+function dStop(){ dAll = false; dAllAdv = false; dHalt(); dRenderBtn(); dRenderAll(); hideSpeech(true); updateProg(); }
+function dPlayScene(i){
+  var my = ++dSeq;
+  if (dAudio && !dAudio.paused){ try { dAudio.pause(); } catch (e) {} }
+  dPlayingEra = i; dErr = false;
+  dGlowOn();
+  hideSpeech(true);
+  if (dAudio){
+    dAudio.src = DOC_BASE + dIdOf(i) + '.mp3';
+    dAudio.defaultPlaybackRate = dRate; dAudio.playbackRate = dRate;
+    var p = null;
+    try { p = dAudio.play(); } catch (e) { p = null; }
+    dRenderBtn(); dRenderAll();
+    if (p && p.then) p.then(function(){
+      if (my === dSeq) speechTick();
+    }).catch(function(){
+      if (my === dSeq){
+        dPlayingEra = -1; dGlowOff();
+        if (dAudio && dAudio.error){ dErr = true; dAll = false; }
+        dRenderBtn(); dRenderAll();
+      }
+    });
+  } else { dPlayingEra = -1; dRenderBtn(); dRenderAll(); }
+}
+function toggleDoc(i){
+  if (dAll){ dStop(); return; }
+  if (dPlayingEra === i && dAudio && !dAudio.paused){ dStop(); return; }
+  dPlayScene(i);
+}
+function replayDoc(){ dPlayScene(cur); }
+function toggleAll(){
+  if (dAll){ dStop(); return; }
+  dAll = true;
+  dPlayScene(cur);
+}
+function docentSceneChange(i){
+  if (dAll){
+    if (dAllAdv){ dRenderBtn(); dRenderAll(); return; }
+    dStop();
+    return;
+  }
+  if (dPlayingEra >= 0 && dPlayingEra !== i) dStop();
+  dRenderBtn(); dRenderAll();
+}
+function updateProg(){
+  var fill = $('#progFill'); if (!fill) return;
+  var frac = 0;
+  if (dAudio && dPlayingEra === cur && dAudio.duration && isFinite(dAudio.duration)) frac = Math.min(1, dAudio.currentTime / dAudio.duration);
+  var v = Math.max(0, Math.min(1, (cur + frac) / N));
+  fill.style.transform = 'scaleX(' + v.toFixed(4) + ')';
+  var pg = $('#prog'); if (pg) pg.setAttribute('aria-valuenow', Math.round(v * 100));
+}
+if (dAudio){
+  dAudio.addEventListener('ended', function(){
+    if (dAll){
+      if (dPlayingEra >= 0) dDone[dPlayingEra] = true;
+      if (cur < N - 1){
+        dGlowOff();
+        dAllAdv = true;
+        setScene(cur + 1, { auto: true });
+        dAllAdv = false;
+        dPlayScene(cur);
+      } else { dStop(); }
+      return;
+    }
+    if (dPlayingEra >= 0) dDone[dPlayingEra] = true;
+    speechEndedFade();
+    dPlayingEra = -1; dGlowOff(); dRenderBtn(); dRenderAll(); updateProg();
+  });
+  dAudio.addEventListener('timeupdate', function(){
+    speechTick();
+    if (dPlayingEra >= 0 || cur >= 0) updateProg();
+  });
+  dAudio.addEventListener('error', function(){
+    if (!dAudio.getAttribute('src')) return;
+    dPlayingEra = -1; dAll = false; dGlowOff(); dErr = true; dRenderBtn(); dRenderAll();
+  });
+}
+
+/* ── 위인 명대사 초상화 · 자막 바 (코에이 『삼국지』 스타일 44×44 미니 초상화) ── */
+var PORTRAIT = {
+  columbus: '<svg viewBox="0 0 44 44" role="img" aria-label="크리스토퍼 콜럼버스 미니 초상화"><rect width="44" height="44" fill="#0c1a2c"/>'
+    + '<path d="M3 44c1-8 8-11 19-11s18 3 19 11z" fill="#b92b27"/>'
+    + '<path d="M18 32.4l4 4.6 4-4.6-1.6-2h-4.8z" fill="#f2e3c6"/>'
+    + '<path d="M21 34.6l1 4 1-4-1-1.4z" fill="#6b1512"/>'
+    + '<path d="M12.6 21.2c0-6.2 3.6-10.6 9.4-10.6s9.4 4.4 9.4 10.6c0 6-3.6 11.4-9.4 11.4s-9.4-5.4-9.4-11.4z" fill="#e6b691"/>'
+    + '<path d="M11.4 19.4c.2-6.6 4.4-10.4 10.6-10.4 6 0 10.2 3.8 10.6 10.4-2.4-3-5.4-4.4-9-4.2-2.2.1-4.4.6-6.4 1.6-2.2 1.1-4 2.6-5.8 2.6z" fill="#c9ccd1"/>'
+    + '<path d="M11.6 18.6c1.4-5.4 5-8.6 10.4-8.6 4.6 0 8.2 2.4 9.8 6.6-2.6-2.6-5.8-3.8-9.6-3.6-3.8.2-7.4 1.8-10.6 5.6z" fill="#1f2937"/>'
+    + '<path d="M15.4 19.8c1.8-1 3.8-1 5.4-.3M23.2 19.5c1.6-.7 3.6-.7 5.4.3" stroke="#5b4632" stroke-width="1.5" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="18.2" cy="22" r="1.15" fill="#1f2937"/><circle cx="25.8" cy="22" r="1.15" fill="#1f2937"/>'
+    + '<path d="M21.4 23.2l-.4 3.2h2.2" stroke="#b98463" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
+    + '<path d="M18.4 28.8c1.8.9 3.6.9 5.4 0" stroke="#7c4a38" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
+    + '<path d="M13.4 32.6c2.4-1.8 5.2-2.6 8.6-2.6s6.2.8 8.6 2.6" fill="none" stroke="#f2c9a0" stroke-width="1.1" opacity=".45"/></svg>',
+  gama: '<svg viewBox="0 0 44 44" role="img" aria-label="바스쿠 다 가마 원정대 미니 초상화"><rect width="44" height="44" fill="#0c1a2c"/>'
+    + '<path d="M3 44c1-8 8-11 19-11s18 3 19 11z" fill="#2a3441"/>'
+    + '<path d="M18 32.4l4 4.6 4-4.6-1.6-2h-4.8z" fill="#8f2d2a"/>'
+    + '<path d="M21 34.6l1 4 1-4-1-1.4z" fill="#1b1f27"/>'
+    + '<path d="M12.8 21.2c0-6.2 3.6-10.4 9.2-10.4s9.2 4.2 9.2 10.4c0 6-3.4 11.4-9.2 11.4s-9.2-5.4-9.2-11.4z" fill="#d9a77f"/>'
+    + '<path d="M11.6 19.6c0-6 4.2-9.8 10.4-9.8s10.4 3.8 10.4 9.8c0 1.2-.2 2.2-.4 3-1.2-4.2-4.4-6.4-10-6.4s-8.8 2.2-10 6.4c-.2-.8-.4-1.8-.4-3z" fill="#1b1f27"/>'
+    + '<path d="M12.4 13.6c1-4.2 4.4-6.6 9.6-6.6s8.6 2.4 9.6 6.6c-2.8-2.2-6-3.2-9.6-3.2s-6.8 1-9.6 3.2z" fill="#2b313c"/>'
+    + '<path d="M12 18.8c-.8-.4-1.4.2-1.8 1.2M32 18.8c.8-.4 1.4.2 1.8 1.2" stroke="#1b1f27" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
+    + '<path d="M15.4 19.8c1.8-1.1 3.8-1.1 5.4-.3M23.2 19.5c1.6-.8 3.6-.8 5.4.3" stroke="#3a2a1c" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="18.2" cy="22" r="1.15" fill="#141821"/><circle cx="25.8" cy="22" r="1.15" fill="#141821"/>'
+    + '<path d="M21.4 23.4l-.4 3h2.2" stroke="#9c6a4c" stroke-width="1.1" fill="none" stroke-linecap="round"/>'
+    + '<path d="M14.8 25.6c1.2 4.2 3.4 7.2 6.2 8.4 2.8-1.2 5-4.2 6.2-8.4-1.2 2.4-3.4 3.8-6.2 3.8s-5-1.4-6.2-3.8z" fill="#1b1f27"/>'
+    + '<path d="M18.6 28.4c1.6.8 3.2.8 4.8 0" stroke="#e8d8c8" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".6"/></svg>',
+  pigafetta: '<svg viewBox="0 0 44 44" role="img" aria-label="안토니오 피가페타 미니 초상화 — 두루마리 일지"><rect width="44" height="44" fill="#0c1a2c"/>'
+    + '<path d="M3 44c1-8 8-11 19-11s18 3 19 11z" fill="#7c2d3a"/>'
+    + '<path d="M18 32.4l4 4.4 4-4.4-1.4-2h-5.2z" fill="#f5e6c8"/>'
+    + '<path d="M21 34.6l1 4 1-4-1-1.4z" fill="#4a1a23"/>'
+    + '<path d="M13 21.4c0-6 3.6-10.2 9-10.2s9 4.2 9 10.2c0 5.8-3.4 10.8-9 10.8s-9-5-9-10.8z" fill="#e3b08a"/>'
+    + '<path d="M12.2 20.8c-.6-6.4 3.4-10.8 9.8-10.8 5.6 0 9.8 3.8 9.8 10-1-2.2-2.2-3.8-3.8-4.8-2.2-1.4-4.8-1.8-7.6-1.2-2.6.6-4.8 2-6.4 3.8-.8.9-1.4 2-1.8 3z" fill="#6b4a2c"/>'
+    + '<path d="M13.4 15.4c1.8-3.4 4.8-5.2 8.6-5.2 3.6 0 6.4 1.6 8.2 4.6-2.6-1.4-5.4-2-8.4-1.8-3 .1-5.8.9-8.4 2.4z" fill="#7d5836"/>'
+    + '<path d="M15.6 20.2c1.7-1 3.6-1 5.2-.3M23.2 19.9c1.6-.7 3.5-.7 5.2.3" stroke="#5a3d22" stroke-width="1.4" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="18.3" cy="22.2" r="1.1" fill="#231a12"/><circle cx="25.7" cy="22.2" r="1.1" fill="#231a12"/>'
+    + '<path d="M21.4 23.6l-.4 2.8h2.2" stroke="#b98463" stroke-width="1" fill="none" stroke-linecap="round"/>'
+    + '<path d="M18.8 29c1.6.8 3.2.8 4.8 0" stroke="#7c4a38" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+    + '<g transform="rotate(-12 35 33)"><rect x="29.4" y="29.6" width="11.4" height="6.6" rx="1.4" fill="#f5e6c8" stroke="#c9b28a" stroke-width=".8"/>'
+    + '<path d="M31.6 31.6h7M31.6 33.4h6" stroke="#9c7b4d" stroke-width=".9" stroke-linecap="round"/></g></svg>'
+};
+var sPreview = false, sHideT = 0, sFadeT = 0;
+function hideSpeech(now){
+  clearTimeout(sHideT); sHideT = 0; clearTimeout(sFadeT); sFadeT = 0;
+  var sb = $('#speechBar'); if (!sb) return;
+  sb.classList.remove('on'); sb.setAttribute('aria-hidden', 'true');
+  var qb = document.getElementById('quoteBtn'); if (qb) qb.setAttribute('aria-pressed', 'false');
+  sPreview = false;
+}
+function renderSpeech(S){
+  var sb = $('#speechBar'), q = S && S.quote;
+  if (!q){ sb.innerHTML = ''; return; }
+  sb.innerHTML = '<div class="pt" data-sheet="' + q.sheet + '">' + PORTRAIT[q.sheet] + '</div>'
+    + '<div class="sbt"><div class="sbname"><b>' + q.who + '</b><span>' + q.role + ' · ' + q.date + '</span>'
+    + (q.tag ? '<em class="sbtag">' + q.tag + '</em>' : '') + '</div>'
+    + '<div class="sbl">' + q.lines.join('<br>') + '</div>'
+    + '<div class="sbc">' + q.cap + '</div></div>';
+}
+function showSpeech(on){
+  var sb = $('#speechBar');
+  sb.classList.toggle('on', !!on);
+  sb.setAttribute('aria-hidden', on ? 'false' : 'true');
+}
+function toggleQuotePreview(){
+  var S = SCENES[cur]; if (!S.quote) return;
+  if (sPreview){ hideSpeech(true); return; }
+  renderSpeech(S);
+  sPreview = true; showSpeech(true);
+  var qb = document.getElementById('quoteBtn'); if (qb) qb.setAttribute('aria-pressed', 'true');
+  clearTimeout(sHideT);
+  sHideT = setTimeout(function(){ if (sPreview){ hideSpeech(true); } }, 6500);
+}
+function speechEndedFade(){
+  var S = SCENES[cur];
+  if (!S || !S.quote) return;
+  var sb = $('#speechBar');
+  if (sb.classList.contains('on') && !sPreview){
+    clearTimeout(sFadeT);
+    sFadeT = setTimeout(function(){ showSpeech(false); }, 1200);
+  }
+}
+function speechTick(){
+  var S = SCENES[cur];
+  if (!S || !S.quote || sPreview) return;
+  var q = S.quote, sb = $('#speechBar');
+  var playingThis = (dPlayingEra === cur && dAudio && !dAudio.paused && !dAudio.ended);
+  if (!playingThis) return;
+  var t = dAudio.currentTime;
+  if (t >= q.t0 - 0.05 && t <= q.t1 + 0.05){
+    clearTimeout(sHideT); sHideT = 0; clearTimeout(sFadeT); sFadeT = 0;
+    if (!sb.classList.contains('on')){ renderSpeech(S); showSpeech(true); }
+  } else if (t > q.t1 + 0.05){
+    if (sb.classList.contains('on') && !sFadeT){ speechEndedFade(); }
+  } else {
+    if (sb.classList.contains('on')) hideSpeech(true);
+  }
+}
+function syncSpeechState(){
+  var S = SCENES[cur];
+  if (!S || !S.quote || sPreview) return;
+  var playingThis = (dPlayingEra === cur && dAudio && !dAudio.paused);
+  if (playingThis) speechTick(); else if ($('#speechBar').classList.contains('on') && !sPreview) showSpeech(false);
+}
+
+(function bindDocentBar(){
+  var db = document.getElementById('docentBtn'); if (db) db.addEventListener('click', function(){ toggleDoc(cur); });
+  var rb = document.getElementById('docentReplayBtn'); if (rb) rb.addEventListener('click', replayDoc);
+  var ab = document.getElementById('docentAllBtn'); if (ab) ab.addEventListener('click', toggleAll);
+  var sb = document.getElementById('docentRateBtn'); if (sb) sb.addEventListener('click', cycleRate);
+  var cb = document.getElementById('dockCollapseBtn'); if (cb) cb.addEventListener('click', function(){
+    document.body.classList.add('collapsed'); fitLayout();
+  });
+  var rs = document.getElementById('dockRestoreBtn'); if (rs) rs.addEventListener('click', function(){
+    document.body.classList.remove('collapsed'); fitLayout();
+  });
+  var bg = document.getElementById('bigBtn'); if (bg) bg.addEventListener('click', toggleBig);
+  var wd = document.getElementById('wideBtn'); if (wd) wd.addEventListener('click', toggleWide);
+  applyRate(); dRenderBtn(); dRenderAll();
+})();
+
+/* ── ⛶ 크게 (전체 화면) · ⤢ 가로로 (와이드) ── */
+function bigPressed(on){
+  var bg = document.getElementById('bigBtn'); if (!bg) return;
+  bg.setAttribute('aria-pressed', on ? 'true' : 'false');
+  bg.textContent = on ? '⛶ 작게' : '⛶ 크게';
+  document.body.classList.toggle('big', on);
+}
+function toggleBig(){
+  var bg = document.getElementById('bigBtn');
+  var on = bg.getAttribute('aria-pressed') !== 'true';
+  bigPressed(on);
+  try {
+    if (on && document.documentElement.requestFullscreen){
+      var p = document.documentElement.requestFullscreen();
+      if (p && p.catch) p.catch(function(){});
+    } else if (!on && document.fullscreenElement && document.exitFullscreen){
+      var q = document.exitFullscreen(); if (q && q.catch) q.catch(function(){});
+    }
+  } catch (e) {}
+  fitLayout();
+}
+document.addEventListener('fullscreenchange', function(){
+  var fs = !!document.fullscreenElement;
+  bigPressed(fs || document.body.classList.contains('big'));
+  fitLayout();
+});
+function toggleWide(){ if (wideActive) exitWide(); else enterWide(); }
+
+/* ── ⤢ 가로로 전체화면: wideStage(세로 화면은 90° 틀어 넓게 표시) · [▶/⏸ 재생·정지 | 1.0× 배속] 바 ── */
+var wideActive = false, wideKey = '', wideBarT = 0;
+function syncWideBtn(on){
+  var wd = document.getElementById('wideBtn'); if (!wd) return;
+  wd.setAttribute('aria-pressed', on ? 'true' : 'false');
+  wd.textContent = on ? '⤢ 세로로' : '⤢ 가로로';
+}
+function wideVB(S){
+  var st = document.getElementById('wideStage');
+  var W = st ? (parseFloat(st.style.width) || window.innerWidth) : window.innerWidth;
+  var H = st ? (parseFloat(st.style.height) || window.innerHeight) : window.innerHeight;
+  var ar = W / H, V = S.vb, cx = V[0] + V[2] / 2, cy = V[1] + V[3] / 2;
+  if (ar > V[2] / V[3]){ var nw = V[3] * ar; return [cx - nw / 2, V[1], nw, V[3]]; }
+  var nh = V[2] / ar; return [V[0], cy - nh / 2, V[2], nh];
+}
+function applyWideView(S, animate){
+  if (!S) return;
+  var vb = wideVB(S), mb = document.getElementById('mapbox'), st = document.getElementById('wideStage');
+  curK = vb[2] / WORLD_W;
+  if (mb){ mb.style.aspectRatio = 'auto'; mb.style.width = '100%'; mb.style.height = '100%'; }
+  setVB(vb, !!animate);
+  layoutPins(S, curK);
+  layoutText(S, curK);
+  wideKey = (st ? (st.style.width || '') : '') + '|' + (st ? (st.style.height || '') : '') + '|' + (S.no || 0);
+  deconflictSeaLabels();
+}
+function fitWide(animate){
+  if (!wideActive) return;
+  var st = document.getElementById('wideStage'); if (!st) return;
+  var W = window.innerWidth, H = window.innerHeight;
+  if (H > W){
+    st.style.width = H + 'px'; st.style.height = W + 'px';
+    st.style.transformOrigin = '0 0';
+    st.style.transform = 'translateX(' + W + 'px) rotate(90deg)';
+  } else {
+    st.style.width = W + 'px'; st.style.height = H + 'px';
+    st.style.transform = ''; st.style.transformOrigin = '';
+  }
+  var key = (st.style.width || '') + '|' + (st.style.height || '') + '|' + ((SCENES[Math.max(0, cur)] || {}).no || 0);
+  if (!animate && key === wideKey) return;
+  applyWideView(SCENES[Math.max(0, cur)], !!animate);
+}
+function enterWide(){
+  if (wideActive) return;
+  var st = document.getElementById('wideStage'), mb = document.getElementById('mapbox'), sb = document.getElementById('speechBar');
+  if (!st || !mb) return;
+  wideActive = true; wideKey = '';
+  document.body.classList.add('wide');
+  syncWideBtn(true);
+  if (sb) st.appendChild(sb);
+  st.appendChild(mb);
+  st.setAttribute('aria-hidden', 'false');
+  fitWide(false);
+  wideBarSync();
+  wideBarPoke();
+}
+function exitWide(){
+  if (!wideActive) return;
+  wideActive = false; wideKey = '';
+  document.body.classList.remove('wide');
+  syncWideBtn(false);
+  var st = document.getElementById('wideStage'), mb = document.getElementById('mapbox'), sb = document.getElementById('speechBar');
+  var col = document.querySelector('.stage-col');
+  if (mb && col && mb.parentElement !== col) col.insertBefore(mb, col.firstChild);
+  if (sb && st && st.contains(sb)){ var dock = document.getElementById('dock'); if (dock && dock.parentNode === document.body) document.body.insertBefore(sb, dock); }
+  if (st){ st.style.width = ''; st.style.height = ''; st.style.transform = ''; st.style.transformOrigin = ''; st.setAttribute('aria-hidden', 'true'); }
+  if (mb){ mb.style.width = ''; mb.style.height = ''; mb.style.aspectRatio = ''; }
+  wideBarOff();
+  applyView(SCENES[Math.max(0, cur)]);
+  fitLayout();
+}
+function wideBarPoke(){
+  var b = document.getElementById('wideBar'); if (!b) return;
+  b.classList.remove('off'); b.setAttribute('aria-hidden', 'false');
+  clearTimeout(wideBarT);
+  wideBarT = setTimeout(function(){ b.classList.add('off'); b.setAttribute('aria-hidden', 'true'); }, 3000);
+}
+function wideBarOff(){
+  clearTimeout(wideBarT);
+  var b = document.getElementById('wideBar'); if (b){ b.classList.add('off'); b.setAttribute('aria-hidden', 'true'); }
+}
+function wideBarSync(){
+  var pb = document.getElementById('wPlayBtn'); if (!pb) return;
+  var playing = (dPlayingEra === cur && dAudio && !dAudio.paused && !dAudio.ended);
+  var ic = document.getElementById('wPlayIc'), tx = document.getElementById('wPlayTxt');
+  if (playing){ ic.textContent = '⏸'; tx.textContent = '정지'; pb.setAttribute('data-state', 'play'); pb.setAttribute('aria-label', '현재 장면 음성 정지'); }
+  else { ic.textContent = '▶'; tx.textContent = '재생'; pb.setAttribute('data-state', 'idle'); pb.setAttribute('aria-label', '현재 장면 음성 재생'); }
+  var rb = document.getElementById('wRateBtn');
+  if (rb){ rb.textContent = rateLabel(dRate); rb.setAttribute('aria-label', '재생 속도 ' + rateLabel(dRate) + ' — 누르면 다음 배속'); }
+}
+(function bindWide(){
+  var pb = document.getElementById('wPlayBtn'); if (pb) pb.addEventListener('click', function(){ toggleDoc(cur); wideBarSync(); wideBarPoke(); });
+  var rb = document.getElementById('wRateBtn'); if (rb) rb.addEventListener('click', function(){ cycleRate(); wideBarSync(); wideBarPoke(); });
+  var ex = document.getElementById('wideExitBtn'); if (ex) ex.addEventListener('click', function(){ exitWide(); });
+  var st = document.getElementById('wideStage');
+  if (st) st.addEventListener('pointerup', function(ev){
+    if (!wideActive) return;
+    var t = ev.target;
+    if (t && t.closest && (t.closest('#wideBar') || t.closest('#wideExitBtn'))) return;
+    wideBarPoke();
+  });
+})();
+
+/* ── 바다 이름표(.sealab)는 활성 라벨·핀·표찰·범례와 겹치면 숨김 ── */
+function deconflictSeaLabels(){
+  var mb = document.getElementById('mapbox'); if (!mb) return;
+  var seas = $$('.sealab');
+  if (!seas.length) return;
+  seas.forEach(function(t){ t.classList.remove('seaoff'); });
+  var prim = [];
+  function add(el){
+    if (!el) return;
+    if (el.getClientRects().length === 0) return;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return;
+    var b = el.getBoundingClientRect();
+    if (b.width > 1 && b.height > 1) prim.push(b);
+  }
+  $$('#labs .tlab').forEach(function(t){ if (!t.classList.contains('off')) add(t); });
+  $$('.arrows.on .albl').forEach(add);
+  $$('.fronts.on .flbl').forEach(add);
+  $$('.pin.on').forEach(function(p){ add(p.querySelector('.plbl')); add(p.querySelector('.dot')); });
+  add(document.querySelector('.eraTag')); add(document.querySelector('.legend'));
+  add(document.getElementById('watermark'));
+  var mbr = mb.getBoundingClientRect();
+  seas.forEach(function(t){
+    var b = t.getBoundingClientRect();
+    if (b.width < 1 || b.height < 1) return;
+    if (b.right < mbr.left || b.left > mbr.right || b.bottom < mbr.top || b.top > mbr.bottom) return;
+    for (var i = 0; i < prim.length; i++){
+      var p = prim[i];
+      var w = Math.min(b.right, p.right) - Math.max(b.left, p.left);
+      var h = Math.min(b.bottom, p.bottom) - Math.max(b.top, p.top);
+      if (w > 1.5 && h > 1.5){ t.classList.add('seaoff'); return; }
+    }
+  });
+}
+
+/* ── 이벤트 ── */
+$$('.step').forEach(function(b){ b.addEventListener('click', function(){ setScene(+b.getAttribute('data-era')); }); });
+$$('#flow .f').forEach(function(b){ b.addEventListener('click', function(){ setScene(+b.getAttribute('data-fi')); }); });
+document.addEventListener('keydown', function(ev){
+  var tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (ev.key === 'Escape' && wideActive){ exitWide(); return; }
+  if (ev.key === 'ArrowRight' && tag !== 'INPUT'){ setScene(cur + 1); }
+  else if (ev.key === 'ArrowLeft' && tag !== 'INPUT'){ setScene(cur - 1); }
+});
+
+/* ── 모바일: 지도가 첫 화면(하단 독 위)에 겹침 없이 들어오도록 맞춤 ── */
+function fitLayout(){
+  if (wideActive){ fitWide(false); return; }
+  var dock = $('#dock'); if (!dock) return;
+  var collapsed = document.body.classList.contains('collapsed');
+  document.documentElement.style.setProperty('--dockh', (collapsed ? 44 : dock.offsetHeight) + 'px');
+  var mb = $('#mapbox'), sc = $('.stage-col'); if (!mb || !sc) return;
+  var S = SCENES[Math.max(0, cur)], V = S ? S.vb : [0, 0, 960, 360];
+  var asp = V[3] / V[2];
+  if (window.innerWidth >= 960){
+    var avW = sc.clientWidth, avH = sc.clientHeight;
+    if (avW >= 10 && avH >= 10){
+      var dw = Math.min(avW, avH / asp), dh = dw * asp;
+      mb.style.width = Math.floor(dw) + 'px'; mb.style.height = Math.floor(dh) + 'px';
+    }
+  } else {
+    var maxW = Math.min(560, sc.clientWidth);
+    var top = sc.getBoundingClientRect().top + window.scrollY;
+    var availH = window.innerHeight - top - dock.offsetHeight - 10;
+    if (availH < 150) availH = 150;
+    var h = Math.round(maxW * asp);
+    if (h > availH) h = Math.floor(availH);
+    var w = Math.min(maxW, Math.round(h / asp));
+    h = Math.round(w * asp);
+    mb.style.width = w + 'px';
+    mb.style.height = h + 'px';
+  }
+  deconflictSeaLabels();
+}
+
+window.addEventListener('resize', fitLayout);
+window.addEventListener('orientationchange', function(){ setTimeout(fitLayout, 120); });
+
+/* ── 시작 ── */
+buildLabels(); buildArrows(); buildFronts(); buildPins();
+var start = 0;
+try { var s = parseInt(sessionStorage.getItem('exp.scene'), 10); if (!isNaN(s) && s >= 0 && s < N) start = s; } catch (e) {}
+setScene(start);
+fitLayout();
+setTimeout(fitLayout, 120);
+})();
+</script>
+</body>
+</html>
