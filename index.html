@@ -57,7 +57,7 @@ html[data-theme="mint"]{
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
-  line-height:1.6;-webkit-text-size-adjust:100%;word-break:keep-all}
+  line-height:1.6;-webkit-text-size-adjust:100%;word-break:keep-all;letter-spacing:-.02em}
 a{color:inherit}
 button{font:inherit}
 .wrap{max-width:980px;margin:0 auto;padding:0 18px}
@@ -141,7 +141,7 @@ button{font:inherit}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 16px;
   border-radius:14px;font-size:15px;font-weight:800;text-decoration:none;cursor:pointer;border:1.5px solid transparent;
-  text-align:center;line-height:1.2;transition:transform .08s ease, background .15s ease}
+  text-align:center;line-height:1.2;letter-spacing:-.02em;transition:transform .08s ease, background .15s ease}
 .btn:active{transform:translateY(1px)}
 .btn.primary{background:var(--navy);color:#fff}
 .btn.primary:hover{filter:brightness(1.12)}
@@ -361,21 +361,22 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
   .subtabs{margin-top:10px}
   .plainbar{margin-top:8px;padding:8px 4px 7px}
   .plainbar h1{font-size:clamp(20px,5.4vw,27px)}
-  .sech{font-size:18px;flex-wrap:wrap;gap:0 6px;margin:10px 0 6px;line-height:1.3}
+  .sech{font-size:18px;flex-wrap:wrap;gap:0 6px;margin:8px 0 6px;line-height:1.3}
   .sech small{flex:0 1 auto;font-size:12px}
 }
 
 /* ── 🗂 1줄 컴팩트 아코디언 카드 — 전 탭 학습 자료 공통 ── */
 .sech-t{flex:0 0 auto;min-width:0}
 .cards.acc{grid-template-columns:minmax(0,1fr);gap:8px;max-width:760px;margin:0 auto}
-.card.acc{padding:11px 13px;border-radius:16px}
-.acc-head{display:flex;align-items:center;gap:8px;min-width:0}
+.card.acc{padding:10px 12px;border-radius:16px}
+.acc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
 .acc-head .ico{flex:0 0 auto;font-size:19px;width:23px;text-align:center;line-height:1}
-.acc-head .card-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;min-width:0}
-.acc-head h3{font-size:15.5px;line-height:1.32;letter-spacing:-.02em}
-.acc-head .meta{margin:0;font-size:12.5px;font-weight:800;color:var(--accent);line-height:1.32;white-space:nowrap;letter-spacing:-.01em}
-.acc-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
-.acc-acts .btn{min-height:40px;padding:0 8px;font-size:13.5px;border-radius:12px;letter-spacing:-.01em}
+.acc-head .card-title{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:8px;overflow:hidden}
+.acc-head h3{flex:0 1 auto;min-width:0;font-size:15.5px;line-height:1.32;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-head .meta{flex:0 0 auto;margin:0 0 0 auto;font-size:12.5px;font-weight:800;color:var(--accent);line-height:1.32;text-align:right;white-space:nowrap;letter-spacing:-.02em}
+.acc-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+.acc-acts .btn{min-height:40px;padding:0 8px;font-size:13.5px;border-radius:12px;letter-spacing:-.02em}
+.acc-acts .acc-more{border-color:var(--muted)}
 .acc-more[aria-expanded="true"]{background:var(--soft);border-color:var(--navy2);color:var(--ink)}
 .card-detail{margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);animation:accIn .22s ease}
 .card-detail[hidden]{display:none}
@@ -384,12 +385,15 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .d-tags{margin:0 0 8px}
 .d-tags .tag{display:inline-block}
 .d-sum{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 11px}
-.d-k{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:var(--navy);color:#fff;
-  font-size:10.5px;font-weight:900;letter-spacing:.01em;line-height:1.6;vertical-align:1px;white-space:nowrap}
-.d-scope{margin:0;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55}
-.d-flow{margin:5px 0 0;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.55}
-.d-points{list-style:none;margin:7px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
-.d-points li{position:relative;padding-left:18px;font-size:12.8px;font-weight:600;color:var(--ink);line-height:1.5}
+.d-row + .d-row{margin-top:8px}
+.d-k{display:inline-block;margin:0 0 3px;padding:1px 7px;border-radius:999px;background:var(--navy);color:#fff;
+  font-size:10.5px;font-weight:900;letter-spacing:.01em;line-height:1.6;white-space:nowrap}
+.d-scope{margin:0;font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.55;letter-spacing:-.02em}
+.d-flow{margin:0;font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.55;letter-spacing:-.02em}
+.d-points{list-style:none;margin:9px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.d-points li{position:relative;padding-left:18px;font-size:12.8px;font-weight:600;color:var(--ink);line-height:1.5;letter-spacing:-.02em}
+.br-m{display:none}
+@media (max-width:560px){.br-m{display:inline}}
 .d-points li::before{content:"✓";position:absolute;left:0;top:0;color:var(--check);font-weight:900}
 .card-detail .thumbs{margin:11px 0 0}
 .card-detail .thumb-wide{margin:11px 0 0}
@@ -404,9 +408,10 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
   .panel > .plainbar, .panel > .sech, .subpanel > .plainbar, .subpanel > .sech{max-width:760px;margin-left:auto;margin-right:auto}
 }
 @media (max-width:560px){
-  .card.acc{padding:8px 12px}
+  .card.acc{padding:10px 12px}
   .acc-head h3{font-size:15px}
-  .acc-acts{margin-top:7px}
+  .acc-acts{margin-top:5px}
+  .acc-acts .btn{min-height:38px}
   .cards.acc{gap:6px}
 }
 </style>
@@ -469,18 +474,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
           </div>
         </div>
         <div class="acc-acts">
-          <a class="btn go" href="./drone-study-guide-12p.pdf" target="_blank" rel="noopener">바로 보기</a>
           <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-summary">자세히 ▾</button>
+          <a class="btn go" href="./drone-study-guide-12p.pdf" target="_blank" rel="noopener">바로 보기</a>
         </div>
         <div class="card-detail" id="detail-summary" hidden>
           <div class="d-tags"><span class="tag">3중 교차검증</span></div>
           <div class="d-sum">
-            <p class="d-scope"><span class="d-k">범위</span>드론 지도조종자 필기 8장 전체 · 12p · 2026 공식 교재 × 요약본 × 현행 법령 3중 대조</p>
-            <p class="d-flow"><span class="d-k">요약</span>인적 요인 → 비행 공역 → 안전관리 → 기체운용 → 항공안전법 → 항공사업법 → 비행교수법 → 산업·기술동향</p>
+            <div class="d-row"><span class="d-k">범위</span><p class="d-scope">드론 지도조종자 필기 8장 전체 · 12p ·<br class="br-m"> 2026 공식 교재 × 요약본 × 현행 법령 3중 대조</p></div>
+            <div class="d-row"><span class="d-k">요약</span><p class="d-flow">인적 요인 → 비행 공역 → 안전관리 → 기체운용 →<br class="br-m"> 항공안전법 → 항공사업법 → 비행교수법 → 산업·기술동향</p></div>
             <ul class="d-points">
-              <li>시험 직전 3분 퀵카드 — 조종자 의무 2kg·25kg·150kg 비교표 + 벌칙(제161조)·과태료(제166조) 한눈표</li>
-              <li>자주 헷갈리는 구분 18쌍 — CTR vs ATZ, 관제권 vs 관제구, HOLD vs 페일세이프</li>
-              <li>숫자만 암기표 — 250g·2kg·7kg·25kg·150kg부터 3년/3천만원까지</li>
+              <li>시험 직전 3분 퀵카드 —<br class="br-m"> 조종자 의무 2kg·25kg·150kg 비교표<br class="br-m"> + 벌칙(제161조)·과태료(제166조) 한눈표</li>
+              <li>자주 헷갈리는 구분 18쌍 —<br class="br-m"> CTR vs ATZ, 관제권 vs 관제구, HOLD vs 페일세이프</li>
+              <li>숫자만 암기표 —<br class="br-m"> 250g·2kg·7kg·25kg·150kg부터 3년/3천만원까지</li>
             </ul>
           </div>
           <div class="thumbs">
@@ -503,14 +508,14 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
           </div>
         </div>
         <div class="acc-acts">
-          <a class="btn go" href="./cbt.html">바로 풀기 →</a>
           <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-cbt">자세히 ▾</button>
+          <a class="btn go" href="./cbt.html">바로 풀기 →</a>
         </div>
         <div class="card-detail" id="detail-cbt" hidden>
           <div class="d-tags"><span class="tag">로그인 없음 · 설치 없음</span></div>
           <div class="d-sum">
-            <p class="d-scope"><span class="d-k">범위</span>40문항 × 5회분 · 실전 50분 타이머 · 1문항 2.5점</p>
-            <p class="d-flow"><span class="d-k">요약</span>1~2회차 핵심 1회전 → 3~4회차 함정 변형 → 5회차 실전 파이널</p>
+            <div class="d-row"><span class="d-k">범위</span><p class="d-scope">40문항 × 5회분 · 실전 50분 타이머 · 1문항 2.5점</p></div>
+            <div class="d-row"><span class="d-k">요약</span><p class="d-flow">1~2회차 핵심 1회전 → 3~4회차 함정 변형 →<br class="br-m"> 5회차 실전 파이널</p></div>
             <ul class="d-points">
               <li>시험일·목표 점수 설정 → D-day·권장 진도 자동 계산</li>
               <li>문제별 맞힘/틀림/정답률 + 틀린 문제만 모은 오답노트</li>
@@ -530,14 +535,14 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
           </div>
         </div>
         <div class="acc-acts">
-          <a class="btn go" href="./mock-exam-200.pdf" target="_blank" rel="noopener">바로 보기</a>
           <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-mock">자세히 ▾</button>
+          <a class="btn go" href="./mock-exam-200.pdf" target="_blank" rel="noopener">바로 보기</a>
         </div>
         <div class="card-detail" id="detail-mock" hidden>
           <div class="d-tags"><span class="tag">OMR 제거 깔끔판</span></div>
           <div class="d-sum">
-            <p class="d-scope"><span class="d-k">범위</span>A4 32p · 40문항 × 5회분 200제 + 문항별 해설집</p>
-            <p class="d-flow"><span class="d-k">요약</span>문제지 5회분 → 정답 한눈표 → 형광펜 해설집</p>
+            <div class="d-row"><span class="d-k">범위</span><p class="d-scope">A4 32p · 40문항 × 5회분 200제 + 문항별 해설집</p></div>
+            <div class="d-row"><span class="d-k">요약</span><p class="d-flow">문제지 5회분 → 정답 한눈표 → 형광펜 해설집</p></div>
             <ul class="d-points">
               <li>합격선 70점(28문항) · 1문항 2.5점 · 40문항 50분</li>
               <li>모든 문항에 정답·오답 이유·근거 조문 수록</li>
@@ -560,17 +565,17 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
           </div>
         </div>
         <div class="acc-acts">
-          <button type="button" class="btn go acc-play" aria-controls="detail-lectures">바로 듣기 ▶</button>
           <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-lectures">자세히 ▾</button>
+          <button type="button" class="btn go acc-play" aria-controls="detail-lectures">바로 듣기 ▶</button>
         </div>
         <div class="card-detail" id="detail-lectures" hidden>
           <div class="d-tags"><span class="tag live">MP3 8편 바로 듣기</span></div>
           <div class="d-sum">
-            <p class="d-scope"><span class="d-k">범위</span>1~8장 핵심 강의 MP3 8편 · 총 41분</p>
-            <p class="d-flow"><span class="d-k">요약</span>1장 인적 요인 → 2장 비행 공역 → 3장 안전관리 → 4장 기체운용 → 5장 항공안전법 → 6장 항공사업법 → 7장 비행교수법 → 8장 산업·기술동향</p>
+            <div class="d-row"><span class="d-k">범위</span><p class="d-scope">1~8장 핵심 강의 MP3 8편 · 총 41분</p></div>
+            <div class="d-row"><span class="d-k">요약</span><p class="d-flow">1장 인적 요인 → 2장 비행 공역 →<br class="br-m"> 3장 안전관리 → 4장 기체운용 →<br class="br-m"> 5장 항공안전법 → 6장 항공사업법 →<br class="br-m"> 7장 비행교수법 → 8장 산업·기술동향</p></div>
             <ul class="d-points">
-              <li>1~4장 인적 요인·공역·안전관리·기체운용 — 기본 개념과 수치</li>
-              <li>5~6장 항공안전법·항공사업법 — 모의고사 200제 중 75문항(37.5%)으로 최중요</li>
+              <li>1~4장 인적 요인·공역·안전관리·기체운용 —<br class="br-m"> 기본 개념과 수치</li>
+              <li>5~6장 항공안전법·항공사업법 —<br class="br-m"> 모의고사 200제 중 75문항(37.5%)으로 최중요</li>
               <li>7~8장 비행교수법·산업 동향 — 구술 5문제·기술 통계</li>
             </ul>
           </div>
@@ -611,18 +616,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
           </div>
         </div>
         <div class="acc-acts">
-          <button type="button" class="btn go acc-play" aria-controls="detail-video-auto">재생 ▶</button>
           <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-video-auto">자세히 ▾</button>
+          <button type="button" class="btn go acc-play" aria-controls="detail-video-auto">재생 ▶</button>
         </div>
         <div class="card-detail" id="detail-video-auto" hidden>
           <div class="d-tags"><span class="tag live">바로 재생</span></div>
           <div class="d-sum">
-            <p class="d-scope"><span class="d-k">범위</span>5분 03초 · 자동차정비산업기사 1과목(엔진정비) 빈출</p>
-            <p class="d-flow"><span class="d-k">요약</span>4행정·밸브 타이밍 → 점화 순간·오버랩 → 센서 파형 3대장(CKP·O2·TPS) → 점화 파형 4단계 → 디퍼런셜 공식 → 에어컨 5단계 루프·팽창밸브</p>
+            <div class="d-row"><span class="d-k">범위</span><p class="d-scope">5분 03초 · 자동차정비산업기사 1과목(엔진정비) 빈출</p></div>
+            <div class="d-row"><span class="d-k">요약</span><p class="d-flow">4행정·밸브 타이밍 → 점화 순간·오버랩 →<br class="br-m"> 센서 파형 3대장(CKP·O2·TPS) → 점화 파형 4단계 →<br class="br-m"> 디퍼런셜 공식 → 에어컨 5단계 루프·팽창밸브</p></div>
             <ul class="d-points">
-              <li>4행정 1사이클 = 크랭크 720° · 캠 360° / 점화간격 4기통 180° · 6기통 120°</li>
-              <li>점화 2차(고압) 파형 — 드웰 → 요구 전압 → 연소 라인 → 감쇠 진동</li>
-              <li>에어컨 냉동사이클 5단계 — 압축 → 응축 → 건조 → 팽창 → 증발</li>
+              <li>4행정 1사이클 = 크랭크 720° · 캠 360° /<br class="br-m"> 점화간격 4기통 180° · 6기통 120°</li>
+              <li>점화 2차(고압) 파형 —<br class="br-m"> 드웰 → 요구 전압 → 연소 라인 → 감쇠 진동</li>
+              <li>에어컨 냉동사이클 5단계 —<br class="br-m"> 압축 → 응축 → 건조 → 팽창 → 증발</li>
             </ul>
           </div>
           <div class="vwrap">
@@ -649,18 +654,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
           </div>
         </div>
         <div class="acc-acts">
-          <a class="btn go" href="./auto-lab.html">열기 →</a>
           <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-auto-lab">자세히 ▾</button>
+          <a class="btn go" href="./auto-lab.html">열기 →</a>
         </div>
         <div class="card-detail" id="detail-auto-lab" hidden>
           <div class="d-tags"><span class="tag live">직접 조작</span></div>
           <div class="d-sum">
-            <p class="d-scope"><span class="d-k">범위</span>공통 시뮬레이터 4탭 · 11개 · AI 음성 도슨트 12개</p>
-            <p class="d-flow"><span class="d-k">요약</span>엔진·과급 → 시동·변속 → 전기 → 에어컨 냉동사이클</p>
+            <div class="d-row"><span class="d-k">범위</span><p class="d-scope">공통 시뮬레이터 4탭 · 11개 · AI 음성 도슨트 12개</p></div>
+            <div class="d-row"><span class="d-k">요약</span><p class="d-flow">엔진·과급 → 시동·변속 → 전기 → 에어컨 냉동사이클</p></div>
             <ul class="d-points">
-              <li>엔진·과급 — 피스톤 7부품 분해·조립, 4행정·2행정 사이클, 터보차저 + 인터쿨러</li>
-              <li>시동·변속 — 시동 &amp; 클러치, 기어비, 디퍼런셜(한쪽 헛돎에서 LSD가 필요한 이유)</li>
-              <li>전기·에어컨 — V=IR, 다이오드, NPN·PNP, 발전기 파형 + 냉동사이클 5단계</li>
+              <li>엔진·과급 — 피스톤 7부품 분해·조립,<br class="br-m"> 4행정·2행정 사이클, 터보차저 + 인터쿨러</li>
+              <li>시동·변속 — 시동 &amp; 클러치, 기어비,<br class="br-m"> 디퍼런셜(한쪽 헛돎에서 LSD가 필요한 이유)</li>
+              <li>전기·에어컨 — V=IR, 다이오드, NPN·PNP,<br class="br-m"> 발전기 파형 + 냉동사이클 5단계</li>
             </ul>
           </div>
         </div>
@@ -676,17 +681,17 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
           </div>
         </div>
         <div class="acc-acts">
-          <a class="btn go" href="./firing-dial.html">열기 →</a>
           <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-firing-dial">자세히 ▾</button>
+          <a class="btn go" href="./firing-dial.html">열기 →</a>
         </div>
         <div class="card-detail" id="detail-firing-dial" hidden>
           <div class="d-tags"><span class="tag live">인터랙티브</span></div>
           <div class="d-sum">
-            <p class="d-scope"><span class="d-k">범위</span>4기통 1–3–4–2 · 6기통 1–5–3–6–2–4 · 크랭크 720° 회전</p>
-            <p class="d-flow"><span class="d-k">요약</span>12시에 1번을 놓은 원판 → 시계 반대방향 → 폭발 → 배기 → 흡입 → 압축</p>
+            <div class="d-row"><span class="d-k">범위</span><p class="d-scope">4기통 1–3–4–2 · 6기통 1–5–3–6–2–4 · 크랭크 720° 회전</p></div>
+            <div class="d-row"><span class="d-k">요약</span><p class="d-flow">12시에 1번을 놓은 원판 → 시계 반대방향 →<br class="br-m"> 폭발 → 배기 → 흡입 → 압축</p></div>
             <ul class="d-points">
               <li>4기통 180° · 6기통 120° 간격 자동 계산</li>
-              <li>폭발 시작 순간 점프 · 회전 재생 · 짝 실린더(정반대 = 360°) 표시</li>
+              <li>폭발 시작 순간 점프 · 회전 재생 ·<br class="br-m"> 짝 실린더(정반대 = 360°) 표시</li>
               <li>3초에 그리는 법 · 시험 함정 정리</li>
             </ul>
           </div>
@@ -703,18 +708,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
           </div>
         </div>
         <div class="acc-acts">
-          <a class="btn go" href="./mech-core-7p.pdf" target="_blank" rel="noopener">바로 보기</a>
           <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-mech-core">자세히 ▾</button>
+          <a class="btn go" href="./mech-core-7p.pdf" target="_blank" rel="noopener">바로 보기</a>
         </div>
         <div class="card-detail" id="detail-mech-core" hidden>
           <div class="d-tags"><span class="tag live">SVG 도해</span></div>
           <div class="d-sum">
-            <p class="d-scope"><span class="d-k">범위</span>A4 7쪽 · 기계 계열 자격증 공통 모듈 · 외부 이미지 0(SVG 도해)</p>
-            <p class="d-flow"><span class="d-k">요약</span>재료역학(σ=P/A) → 보·비틀림 → 기계재료 → 기계요소 → 용접·측정 → 열역학·유체 → 치트시트+OX</p>
+            <div class="d-row"><span class="d-k">범위</span><p class="d-scope">A4 7쪽 · 기계 계열 자격증 공통 모듈 ·<br class="br-m"> 외부 이미지 0(SVG 도해)</p></div>
+            <div class="d-row"><span class="d-k">요약</span><p class="d-flow">재료역학(σ=P/A) → 보·비틀림 → 기계재료 →<br class="br-m"> 기계요소 → 용접·측정 → 열역학·유체 →<br class="br-m"> 치트시트+OX</p></div>
             <ul class="d-points">
-              <li>P1~P2 재료역학 — σ=P/A · ε=ΔL/L · 훅의 법칙 σ=Eε, 응력-변형률 선도 5점(P·E·Y·U·F)</li>
-              <li>P3~P5 기계재료·기계요소·용접 — 탄소강·주철 비교, KS B ISO 2553 용접기호, 버니어·마이크로미터</li>
-              <li>P6~P7 열역학·유체 + 시험 직전 3분 공식 치트시트 · 빈출 OX 8</li>
+              <li>P1~P2 재료역학 — σ=P/A · ε=ΔL/L<br class="br-m"> · 훅의 법칙 σ=Eε,<br class="br-m"> 응력-변형률 선도 5점(P·E·Y·U·F)</li>
+              <li>P3~P5 기계재료·기계요소·용접 — 탄소강·주철 비교,<br class="br-m"> KS B ISO 2553 용접기호, 버니어·마이크로미터</li>
+              <li>P6~P7 열역학·유체 + 시험 직전 3분 공식 치트시트 ·<br class="br-m"> 빈출 OX 8</li>
             </ul>
           </div>
           <div class="thumbs">
@@ -737,18 +742,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
           </div>
         </div>
         <div class="acc-acts">
-          <a class="btn go" href="./auto-lab.html">열기 →</a>
           <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-auto-craftsman">자세히 ▾</button>
+          <a class="btn go" href="./auto-lab.html">열기 →</a>
         </div>
         <div class="card-detail" id="detail-auto-craftsman" hidden>
           <div class="d-tags"><span class="tag wip">요약집 준비 중</span></div>
           <div class="d-sum">
-            <p class="d-scope"><span class="d-k">범위</span>기능사 기초 정비 · 요약집은 준비 중</p>
-            <p class="d-flow"><span class="d-k">요약</span>기초 정비는 공통 시뮬레이터로 눈으로 먼저</p>
+            <div class="d-row"><span class="d-k">범위</span><p class="d-scope">기능사 기초 정비 · 요약집은 준비 중</p></div>
+            <div class="d-row"><span class="d-k">요약</span><p class="d-flow">기초 정비는 공통 시뮬레이터로 눈으로 먼저</p></div>
             <ul class="d-points">
-              <li>피스톤·4행정·변속기·전기·에어컨까지 11개 시뮬레이터를 직접 돌려 보며 정비 원리 잡기</li>
+              <li>피스톤·4행정·변속기·전기·에어컨까지<br class="br-m"> 11개 시뮬레이터를 직접 돌려 보며 정비 원리 잡기</li>
               <li>요약집은 준비 중 — 완성되면 이 카드에 바로 연결</li>
-              <li>엔진정비 요약이 먼저 필요하면 산업기사 1과목 10쪽 PDF로 시작</li>
+              <li>엔진정비 요약이 먼저 필요하면<br class="br-m"> 산업기사 1과목 10쪽 PDF로 시작</li>
             </ul>
           </div>
           <div class="wip-line"><span class="dot">📘</span><span class="wip-tx">자동차정비기능사 요약집은 준비 중이에요. 완성되면 이 카드에 바로 연결됩니다.</span></div>
@@ -765,17 +770,17 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
           </div>
         </div>
         <div class="acc-acts">
-          <a class="btn go" href="./auto-engine-v2.pdf" target="_blank" rel="noopener">바로 보기</a>
           <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-auto-engineer">자세히 ▾</button>
+          <a class="btn go" href="./auto-engine-v2.pdf" target="_blank" rel="noopener">바로 보기</a>
         </div>
         <div class="card-detail" id="detail-auto-engineer" hidden>
           <div class="d-tags"><span class="tag live">파형 도해</span></div>
           <div class="d-sum">
-            <p class="d-scope"><span class="d-k">범위</span>필기 1과목 엔진정비 · 20문항 · 10쪽(v2, 2025~2027 출제기준)</p>
-            <p class="d-flow"><span class="d-k">요약</span>과급 → 가솔린 전자제어 → 디젤 전자제어 → 엔진 본체 → 배출가스</p>
+            <div class="d-row"><span class="d-k">범위</span><p class="d-scope">필기 1과목 엔진정비 · 20문항 ·<br class="br-m"> 10쪽(v2, 2025~2027 출제기준)</p></div>
+            <div class="d-row"><span class="d-k">요약</span><p class="d-flow">과급 → 가솔린 전자제어 → 디젤 전자제어 →<br class="br-m"> 엔진 본체 → 배출가스</p></div>
             <ul class="d-points">
-              <li>v2 추가 — P9 센서 6종 파형(CKP·CMP·O2·TPS·AFS/MAP·노크) + P10 점화 1·2차·인젝터/TR 듀티 파형</li>
-              <li>숫자만 암기표 — 공연비 14.7:1 · 4행정 크랭크 720°/캠 360° · 점화간격 4기통 180°·6기통 120°</li>
+              <li>v2 추가 — P9 센서 6종 파형<br class="br-m"> (CKP·CMP·O2·TPS·AFS/MAP·노크)<br class="br-m"> + P10 점화 1·2차·인젝터/TR 듀티 파형</li>
+              <li>숫자만 암기표 — 공연비 14.7:1<br class="br-m"> · 4행정 크랭크 720°/캠 360° ·<br class="br-m"> 점화간격 4기통 180°·6기통 120°</li>
               <li>P8 시험 직전 3분 감수 체크리스트 + 실전 OX 8</li>
             </ul>
           </div>
@@ -818,18 +823,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
             </div>
           </div>
           <div class="acc-acts">
-            <button type="button" class="btn go acc-play" aria-controls="detail-video-history">재생 ▶</button>
             <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-video-history">자세히 ▾</button>
+            <button type="button" class="btn go acc-play" aria-controls="detail-video-history">재생 ▶</button>
           </div>
           <div class="card-detail" id="detail-video-history" hidden>
             <div class="d-tags"><span class="tag live">바로 재생</span></div>
             <div class="d-sum">
-              <p class="d-scope"><span class="d-k">범위</span>4세기 근초고왕 ~ 676 삼국통일 · 4분 55초</p>
-              <p class="d-flow"><span class="d-k">요약</span>한강의 주인: 백제(4세기) → 고구려(5세기) → 신라(6세기) → 676 삼국통일</p>
+              <div class="d-row"><span class="d-k">범위</span><p class="d-scope">4세기 근초고왕 ~ 676 삼국통일 · 4분 55초</p></div>
+              <div class="d-row"><span class="d-k">요약</span><p class="d-flow">한강의 주인: 백제(4세기) → 고구려(5세기) → 신라(6세기)<br class="br-m"> → 676 삼국통일</p></div>
               <ul class="d-points">
-                <li>살수대첩(612, 을지문덕) · 안시성(645, 88일 항전) · 황산벌(660, 계백)</li>
-                <li>고구려 멸망(668) → 675 매소성·676 기벌포 → 삼국통일, 당 안동도호부 철수</li>
-                <li>한강 유역 쟁탈전이 삼국 관계의 핵심 — 551~562 신라의 한강 장악</li>
+                <li>살수대첩(612, 을지문덕) · 안시성(645, 88일 항전) ·<br class="br-m"> 황산벌(660, 계백)</li>
+                <li>고구려 멸망(668) → 675 매소성·676 기벌포<br class="br-m"> → 삼국통일, 당 안동도호부 철수</li>
+                <li>한강 유역 쟁탈전이 삼국 관계의 핵심<br class="br-m"> — 551~562 신라의 한강 장악</li>
               </ul>
             </div>
             <div class="vwrap">
@@ -855,17 +860,17 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
             </div>
           </div>
           <div class="acc-acts">
-            <a class="btn go" href="./history-map.html">지도 열기 →</a>
             <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-history-map">자세히 ▾</button>
+            <a class="btn go" href="./history-map.html">지도 열기 →</a>
           </div>
           <div class="card-detail" id="detail-history-map" hidden>
             <div class="d-tags"><span class="tag live">인터랙티브</span></div>
             <div class="d-sum">
-              <p class="d-scope"><span class="d-k">범위</span>고조선(BC 2333) ~ 1953 정전 · 5챕터 25장면 · 핀 77곳</p>
-              <p class="d-flow"><span class="d-k">요약</span>고조선·초기국가(3) → 삼국시대(8) → 남북국·고려(6) → 조선(4) → 근현대(4)</p>
+              <div class="d-row"><span class="d-k">범위</span><p class="d-scope">고조선(BC 2333) ~ 1953 정전 · 5챕터 25장면 · 핀 77곳</p></div>
+              <div class="d-row"><span class="d-k">요약</span><p class="d-flow">고조선·초기국가(3) → 삼국시대(8) →<br class="br-m"> 남북국·고려(6) → 조선(4) → 근현대(4)</p></div>
               <ul class="d-points">
-                <li>장면을 바꾸면 국경이 모프(Morph)로 밀고 당겨지고, 핀을 누르면 전투 승패·한능검 포인트 카드</li>
-                <li>살수대첩(612) → 귀주대첩(1019) → 임진왜란(1592~98) → 봉오동·청산리(1920) → 정전(1953)</li>
+                <li>장면을 바꾸면 국경이 모프(Morph)로 밀고 당겨지고,<br class="br-m"> 핀을 누르면 전투 승패·한능검 포인트 카드</li>
+                <li>살수대첩(612) → 귀주대첩(1019)<br class="br-m"> → 임진왜란(1592~98) → 봉오동·청산리(1920)<br class="br-m"> → 정전(1953)</li>
                 <li>자동 재생 + 음성 도슨트로 25장면 순서대로 이어 듣기</li>
               </ul>
             </div>
@@ -882,18 +887,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
             </div>
           </div>
           <div class="acc-acts">
-            <a class="btn go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener">바로 보기</a>
             <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-history-timeline">자세히 ▾</button>
+            <a class="btn go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener">바로 보기</a>
           </div>
           <div class="card-detail" id="detail-history-timeline" hidden>
             <div class="d-tags"><span class="tag live">인쇄용 PDF</span></div>
             <div class="d-sum">
-              <p class="d-scope"><span class="d-k">범위</span>BC 2333 ~ 1953 · 6시대 × 4행 · 25장면 · A3 가로(420×297mm)</p>
-              <p class="d-flow"><span class="d-k">요약</span>고조선·초기국가 → 삼국시대 → 남북국시대 → 고려 → 조선 → 근현대</p>
+              <div class="d-row"><span class="d-k">범위</span><p class="d-scope">BC 2333 ~ 1953 · 6시대 × 4행 · 25장면 ·<br class="br-m"> A3 가로(420×297mm)</p></div>
+              <div class="d-row"><span class="d-k">요약</span><p class="d-flow">고조선·초기국가 → 삼국시대 → 남북국시대 →<br class="br-m"> 고려 → 조선 → 근현대</p></div>
               <ul class="d-points">
-                <li>4행 동시 비교 — ① 정치·왕조 ② 전쟁·외교 ③ 문화·유산·인물 ④ 같은 시기 세계사</li>
-                <li>25개 장면을 한 장에 나란히 — BC 2333 고조선부터 1953 정전협정까지</li>
-                <li>A3 가로 1장 인쇄용 PDF — 벽에 붙여 두고 흐름 통째로 잡기</li>
+                <li>4행 동시 비교 — ① 정치·왕조 ② 전쟁·외교<br class="br-m"> ③ 문화·유산·인물 ④ 같은 시기 세계사</li>
+                <li>25개 장면을 한 장에 나란히 —<br class="br-m"> BC 2333 고조선부터 1953 정전협정까지</li>
+                <li>A3 가로 1장 인쇄용 PDF —<br class="br-m"> 벽에 붙여 두고 흐름 통째로 잡기</li>
               </ul>
             </div>
             <div class="thumb-wide">
@@ -928,18 +933,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
             </div>
           </div>
           <div class="acc-acts">
-            <a class="btn go" href="./world-civ-map.html">지도 열기 →</a>
             <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-world-civ">자세히 ▾</button>
+            <a class="btn go" href="./world-civ-map.html">지도 열기 →</a>
           </div>
           <div class="card-detail" id="detail-world-civ" hidden>
             <div class="d-tags"><span class="tag live">인터랙티브</span></div>
             <div class="d-sum">
-              <p class="d-scope"><span class="d-k">범위</span>BC 3500 ~ 철기 전파 · 8장면 · 핀 17개 · AI 음성 도슨트 8개</p>
-              <p class="d-flow"><span class="d-k">요약</span>4대 문명 시작 → 수메르 → 바빌로니아 → 이집트 → 인더스 → 황하 → 철기 전파 → 정리</p>
+              <div class="d-row"><span class="d-k">범위</span><p class="d-scope">BC 3500 ~ 철기 전파 · 8장면 · 핀 17개 · AI 음성 도슨트 8개</p></div>
+              <div class="d-row"><span class="d-k">요약</span><p class="d-flow">4대 문명 시작 → 수메르 → 바빌로니아 → 이집트 →<br class="br-m"> 인더스 → 황하 → 철기 전파 → 정리</p></div>
               <ul class="d-points">
-                <li>메소포타미아 — 쐐기문자·함무라비 법전 / 이집트 — 나일강·파피루스·태양력·10진법</li>
-                <li>인더스 — 격자 도로·하수도 계획도시 / 황하 — 은(상)의 갑골문·청동기</li>
-                <li>쐐기문자·함무라비 법전·파피루스·인더스 인장·갑골문·페니키아 알파벳 유물 도해는 눌러서 크게</li>
+                <li>메소포타미아 — 쐐기문자·함무라비 법전 /<br class="br-m"> 이집트 — 나일강·파피루스·태양력·10진법</li>
+                <li>인더스 — 격자 도로·하수도 계획도시 /<br class="br-m"> 황하 — 은(상)의 갑골문·청동기</li>
+                <li>쐐기문자·함무라비 법전·파피루스<br class="br-m"> · 인더스 인장·갑골문·페니키아 알파벳<br class="br-m"> · 유물 도해는 눌러서 크게</li>
               </ul>
             </div>
           </div>
@@ -955,18 +960,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
             </div>
           </div>
           <div class="acc-acts">
-            <a class="btn go" href="./ww1-map.html">지도 열기 →</a>
             <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-ww1">자세히 ▾</button>
+            <a class="btn go" href="./ww1-map.html">지도 열기 →</a>
           </div>
           <div class="card-detail" id="detail-ww1" hidden>
             <div class="d-tags"><span class="tag live">인터랙티브</span></div>
             <div class="d-sum">
-              <p class="d-scope"><span class="d-k">범위</span>1914~1918 · 8장면 · 핀 33개 · AI 음성 도슨트 8개</p>
-              <p class="d-flow"><span class="d-k">요약</span>사라예보(1914.6) → 슐리펜·마른강 → 갈리폴리 → 베르됭·솜 → 유틀란트 → 러시아 혁명 → 미국 참전 → 콩피에뉴(1918.11)</p>
+              <div class="d-row"><span class="d-k">범위</span><p class="d-scope">1914~1918 · 8장면 · 핀 33개 · AI 음성 도슨트 8개</p></div>
+              <div class="d-row"><span class="d-k">요약</span><p class="d-flow">사라예보(1914.6) → 슐리펜·마른강 → 갈리폴리 →<br class="br-m"> 베르됭·솜 → 유틀란트 → 러시아 혁명 →<br class="br-m"> 미국 참전 → 콩피에뉴(1918.11)</p></div>
               <ul class="d-points">
-                <li>협상국(영·프·러 + 이탈리아·미국) vs 동맹국(독일·오스트리아-헝가리·오스만·불가리아)</li>
-                <li>베르됭·솜(1916) 소모전 → 1917 무제한 잠수함전·러시아 혁명·미국 참전 → 1918 100일 공세</li>
-                <li>1919 베르사유 조약 — 독일 영토 축소·군비 제한·배상, 전후 질서 재편</li>
+                <li>협상국(영·프·러 + 이탈리아·미국)<br class="br-m"> vs 동맹국<br class="br-m"> (독일·오스트리아-헝가리·오스만·불가리아)</li>
+                <li>베르됭·솜(1916) 소모전<br class="br-m"> → 1917 무제한 잠수함전·러시아 혁명·미국 참전<br class="br-m"> → 1918 100일 공세</li>
+                <li>1919 베르사유 조약 —<br class="br-m"> 독일 영토 축소·군비 제한·배상, 전후 질서 재편</li>
               </ul>
             </div>
           </div>
@@ -995,18 +1000,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
             </div>
           </div>
           <div class="acc-acts">
-            <a class="btn go" href="./bible-map.html">지도 열기 →</a>
             <button type="button" class="btn ghost acc-more" aria-expanded="false" aria-controls="detail-bible-map">자세히 ▾</button>
+            <a class="btn go" href="./bible-map.html">지도 열기 →</a>
           </div>
           <div class="card-detail" id="detail-bible-map" hidden>
             <div class="d-tags"><span class="tag live">인터랙티브</span></div>
             <div class="d-sum">
-              <p class="d-scope"><span class="d-k">범위</span>BC 2000 ~ AD 60 · 8장면 · 핀 30개 · AI 음성 도슨트 8개</p>
-              <p class="d-flow"><span class="d-k">요약</span>아브라함(우르) → 출애굽·광야 40년 → 다윗 왕국·남북 분열 → 바빌론 유수 → 예수님 생애 → 바울 1~3차·로마 압송</p>
+              <div class="d-row"><span class="d-k">범위</span><p class="d-scope">BC 2000 ~ AD 60 · 8장면 · 핀 30개 · AI 음성 도슨트 8개</p></div>
+              <div class="d-row"><span class="d-k">요약</span><p class="d-flow">아브라함(우르) → 출애굽·광야 40년 →<br class="br-m"> 다윗 왕국·남북 분열 → 바빌론 유수 →<br class="br-m"> 예수님 생애 → 바울 1~3차·로마 압송</p></div>
               <ul class="d-points">
-                <li>아브라함: 우르 → 하란 → 가나안(BC 2000년경) · 출애굽·광야 40년 → 가나안 정착 → 다윗 통일 왕국</li>
-                <li>BC 930 남북 분열 → BC 586 바빌론 유수 → 예루살렘 귀환 · 예수님 생애(BC 4~AD 30)</li>
-                <li>바울 1·2차(AD 47~52) → 3차·로마 압송(AD 53~60) — 복음이 로마에 닿다</li>
+                <li>아브라함: 우르 → 하란 → 가나안(BC 2000년경) ·<br class="br-m"> 출애굽·광야 40년 → 가나안 정착 → 다윗 통일 왕국</li>
+                <li>BC 930 남북 분열 → BC 586 바빌론 유수 →<br class="br-m"> 예루살렘 귀환 · 예수님 생애(BC 4~AD 30)</li>
+                <li>바울 1·2차(AD 47~52) → 3차·로마 압송(AD 53~60)<br class="br-m"> — 복음이 로마에 닿다</li>
               </ul>
             </div>
           </div>
