@@ -18,10 +18,12 @@
   --navy:#0f2a4a; --navy2:#1b4a7a; --accent:#2563eb; --amber:#fde047; --amber-ink:#3a2c00;
   --radius:20px; --shadow:0 10px 30px rgba(15,42,74,.08);
   --soft:#eef3f9;
+  --dd-ink:#1b4a7a; --dd-hot:#c2410c;
 }
 @media (prefers-color-scheme: dark){
   :root{ --ink:#e8eef7; --muted:#9fb0c6; --line:#243549; --bg:#0b1420; --card:#111e2e;
-    --navy:#0b2138; --navy2:#123a60; --shadow:0 10px 30px rgba(0,0,0,.35); --soft:#16263a; }
+    --navy:#0b2138; --navy2:#123a60; --shadow:0 10px 30px rgba(0,0,0,.35); --soft:#16263a;
+    --dd-ink:#8cc4f5; --dd-hot:#fdba74; }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -164,6 +166,105 @@ footer p{margin:4px 0}
 .cross b{font-weight:900;color:var(--navy2);word-break:keep-all}
 @media (prefers-color-scheme: dark){ .cross b{color:#8cc4f5} }
 
+/* ── 2027 시험일정 · 실시간 D-day ── */
+.dday-strip{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;
+  border:1.5px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow);
+  text-decoration:none;transition:border-color .15s}
+.dday-strip:hover{border-color:var(--navy2)}
+.dday-strip .ds-ico{flex:0 0 auto;font-size:22px;line-height:1}
+.dday-strip .ds-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.4}
+.dday-strip .ds-tx b{font-size:14.5px;font-weight:900;letter-spacing:-.01em}
+.dday-strip .ds-tx small{font-size:12.5px;color:var(--muted);font-weight:700;overflow-wrap:anywhere}
+.dday-strip .ds-go{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--accent);white-space:nowrap}
+
+.exam-head{margin-top:18px;padding:26px 24px 22px;border-radius:26px;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(120% 140% at 0% 0%, #2c6ea8 0%, var(--navy) 50%, #071a30 100%);box-shadow:var(--shadow)}
+.exam-head .eyebrow{margin:0 0 6px;font-size:13px;color:#bcd6f2;font-weight:700}
+.exam-head h1{margin:0;font-size:clamp(24px,5.6vw,36px);line-height:1.22;letter-spacing:-.02em;font-weight:900}
+.exam-head .exam-lede{margin:10px 0 0;font-size:14.5px;color:#dce9f7;max-width:660px}
+.exam-head .exam-today{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:800}
+
+.dd-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.dd-card{position:relative;display:flex;flex-direction:column;gap:5px;padding:16px 16px 14px 20px;
+  border-radius:18px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.dd-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--navy2)}
+.dd-card.is-hot::before{background:#e07b00}
+.dd-card.is-live::before{background:var(--amber)}
+.dd-card .dc-cat{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--muted)}
+.dd-card .dc-what{margin:0;font-size:15.5px;font-weight:900;letter-spacing:-.01em;line-height:1.35}
+.dd-card .dc-dday{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin-top:2px}
+.dd-card .dc-num{font-size:34px;font-weight:900;letter-spacing:-.03em;line-height:1.08;color:var(--dd-ink);font-variant-numeric:tabular-nums}
+.dd-card.is-hot .dc-num{color:var(--dd-hot)}
+.dd-card .dc-num.is-word{font-size:25px}
+.dd-card .dc-note{font-size:12.5px;font-weight:800;color:var(--muted)}
+.dd-card .dc-date{margin:0;font-size:12.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.45}
+.dd-card .dc-next{margin:auto 0 0;padding-top:9px;border-top:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--muted);line-height:1.45}
+.dd-card .dc-next b{color:var(--ink);font-weight:900}
+
+.grade-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.gt{flex:0 0 auto;min-height:46px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--ink);font-size:14.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.gt:hover{border-color:var(--navy2)}
+.gt[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grade-sub{margin:12px 0 0;font-size:13px;font-weight:700;color:var(--muted)}
+.rounds{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.round{border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.round.is-live{border-color:#e0a52a}
+.round.is-past{opacity:.74}
+.round-head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:12px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+.round-head h3{margin:0;font-size:17px;font-weight:900;letter-spacing:-.02em}
+.round-head .rh-note{font-size:12.5px;font-weight:700;color:var(--muted)}
+.round-head .rh-tag{margin-left:auto;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.round.is-live .rh-tag{background:var(--amber);color:var(--amber-ink);border-color:transparent}
+.round.is-next .rh-tag{background:var(--navy);color:#fff;border-color:transparent}
+.rows{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .rl{font-size:13.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.row .rd{font-size:13.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.5;min-width:0}
+.row .rnote{font-style:normal;font-size:12px;font-weight:700;color:var(--dd-hot)}
+.row.is-next{background:var(--soft)}
+.row.is-live{background:color-mix(in srgb, var(--amber) 16%, var(--card))}
+.row.is-past .rl{color:var(--muted);font-weight:700}
+.ddb{display:inline-flex;align-items:center;justify-content:center;min-width:56px;padding:4px 9px;border-radius:999px;
+  font-size:12.5px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.35;justify-self:end}
+.ddb.up{background:#e3edff;color:#1d4ed8}
+.ddb.up.hot{background:#ffe4e6;color:#be123c}
+.ddb.live{background:var(--amber);color:var(--amber-ink)}
+.ddb.done{background:var(--soft);color:var(--muted);font-weight:800}
+.round-body{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.round-body p{margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.6}
+.round-body p b{color:var(--ink)}
+.round-body .acts{padding-top:0;margin-top:0}
+
+.exam-notes{margin-top:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:16px 16px 12px;box-shadow:var(--shadow)}
+.exam-notes h3{margin:0 0 10px;font-size:15.5px;font-weight:900;letter-spacing:-.01em}
+.exam-notes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.exam-notes li{position:relative;padding-left:15px;font-size:13px;color:var(--muted);line-height:1.6}
+.exam-notes li::before{content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+.exam-notes li b{color:var(--ink)}
+.exam-notes a{color:var(--accent);font-weight:800;overflow-wrap:anywhere}
+.exam-notes .exam-src{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+@media (prefers-color-scheme: dark){
+  .ddb.up{background:#16304d;color:#8cc4f5}
+  .ddb.up.hot{background:#3b1820;color:#fda4af}
+  .round.is-live{border-color:#8a6a1c}
+}
+@media (max-width:760px){
+  .dd-cards{grid-template-columns:1fr}
+  .exam-head{padding:22px 18px 18px}
+}
+@media (max-width:560px){
+  .row{grid-template-columns:minmax(0,1fr) auto;padding:10px 12px}
+  .row .rl{grid-column:1;grid-row:1}
+  .row .ddb{grid-column:2;grid-row:1}
+  .row .rd{grid-column:1 / -1;grid-row:2;font-size:13px}
+  .grade-tabs{gap:6px}
+  .gt{padding:0 13px;font-size:14px}
+}
+
 @media (max-width:760px){
   .cards{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr}
@@ -195,6 +296,7 @@ footer p{margin:4px 0}
 <nav class="catbar" aria-label="자격증 분류">
   <div class="cats" role="tablist">
     <button class="cat" role="tab" id="tab-drone" aria-controls="panel-drone" aria-selected="true" data-panel="panel-drone">✈️ 항공·드론</button>
+    <button class="cat" role="tab" id="tab-exam" aria-controls="panel-exam" aria-selected="false" data-panel="panel-exam">📅 2027 시험일정</button>
     <button class="cat" role="tab" id="tab-safety" aria-controls="panel-safety" aria-selected="false" data-panel="panel-safety">🦺 안전·기술기사 <span class="soon">제작 중</span></button>
     <button class="cat" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" data-panel="panel-history">📚 한국사·교양 <span class="soon">예정</span></button>
     <button class="cat" role="tab" id="tab-realestate" aria-controls="panel-realestate" aria-selected="false" data-panel="panel-realestate">🏠 부동산·법령 <span class="soon">예정</span></button>
@@ -216,6 +318,12 @@ footer p{margin:4px 0}
         <li><span>검증 기준일</span><strong>2026-12-26</strong></li>
       </ul>
     </div>
+
+    <a class="dday-strip" href="#exam" data-goto="panel-exam" aria-label="2027 시험일정 · 실시간 D-day 보기">
+      <span class="ds-ico" aria-hidden="true">📅</span>
+      <span class="ds-tx"><b>2027 시험일정 · 실시간 D-day</b><small id="strip-next">가장 가까운 접수·시험일까지 남은 날짜 계산 중…</small></span>
+      <span class="ds-go">일정 보기 →</span>
+    </a>
 
     <h2 class="sech">학습 자료 <small>드론 지도조종자 · 카드를 눌러 바로 시작</small></h2>
     <div class="cards">
@@ -309,6 +417,36 @@ footer p{margin:4px 0}
         <!-- lectures:end -->
       </article>
 
+    </div>
+  </section>
+
+  <!-- ══════════ 2027 시험일정 · 실시간 D-day ══════════ -->
+  <section class="panel" id="panel-exam" role="tabpanel" aria-labelledby="tab-exam" hidden>
+    <div class="exam-head">
+      <p class="eyebrow">Q-Net 공고 제2026-195호 · 2026.11.27 확정 기준</p>
+      <h1>📅 2027 시험일정<br>실시간 D-day</h1>
+      <p class="exam-lede">기사·산업기사, 기능사 정기검정과 드론 지도조종자 목표 시험일까지 — 원서접수·필기·실기·발표일을 한눈에 보고, 남은 날짜는 오늘 날짜 기준으로 자동 계산됩니다.</p>
+      <span class="exam-today" id="exam-today">오늘 기준일 계산 중…</span>
+    </div>
+
+    <div class="dd-cards" id="dd-cards" aria-label="가장 다가오는 일정 3개"></div>
+
+    <div class="grade-tabs" role="tablist" aria-label="등급 선택">
+      <button type="button" class="gt" role="tab" id="gt-eng" aria-controls="grade-body" aria-selected="true" data-grade="eng">🛠️ 기사·산업기사</button>
+      <button type="button" class="gt" role="tab" id="gt-craft" aria-controls="grade-body" aria-selected="false" data-grade="craft">🧰 기능사</button>
+      <button type="button" class="gt" role="tab" id="gt-drone" aria-controls="grade-body" aria-selected="false" data-grade="drone">🚁 드론</button>
+    </div>
+    <div id="grade-body" role="tabpanel" aria-live="polite"></div>
+
+    <div class="exam-notes">
+      <h3>📌 꼭 확인하세요</h3>
+      <ul>
+        <li><b>원서접수 시간</b> — Q-Net 원서접수는 첫날 10:00부터 마지막 날 18:00까지입니다.</li>
+        <li><b>Q-Net 전산 중단</b> — 차세대 전산 구축 중단 기간: 2027.10.08(금) 18:00 ~ 10.18(월) 09:00.</li>
+        <li><b>드론 지도조종자(한국교통안전공단 TS)</b> — 2027년 상설·전문기관 시험 일정은 수험지역별로 달라 확정된 전국 단일 일정이 아닙니다. 실제 일정은 <a href="https://www.kotsa.or.kr/edrone/" target="_blank" rel="noopener noreferrer">kotsa.or.kr/edrone</a>에서 확인하세요.</li>
+        <li><b>일정 변경 가능</b> — 접수 전 <a href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer">Q-Net</a> 공고에서 최종 일정을 다시 확인하세요.</li>
+      </ul>
+      <p class="exam-src">출처: Q-Net(한국산업인력공단) 공고 제2026-195호 · 2026.11.27 · D-day는 한국시간(KST) 오늘 날짜 기준 자동 계산</p>
     </div>
   </section>
 
@@ -421,6 +559,280 @@ footer p{margin:4px 0}
       try { var p = au.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
     });
   });
+})();
+</script>
+<script>
+/* ── 2027 시험일정 · 실시간 D-day ──────────────────────────────
+   출처: Q-Net(한국산업인력공단) 공고 제2026-195호 (2026.11.27)
+   - 기사·산업기사 정기검정: 제1~3회
+   - 기능사 정기검정: 제1~4회
+   - 드론 지도조종자(TS): 2027-01-26은 기본 목표일(지역별 일정 상이) */
+(function(){
+  var DATA = {
+    eng: {
+      name:'기사·산업기사', icon:'🛠️', cardName:'기사·산업기사 정기검정',
+      sub:'자동차정비산업기사 · 산업안전기사 · 일반기계기사 등',
+      rounds:[
+        { n:1, rows:[
+          {label:'필기 원서접수', kind:'reg', s:'2027-01-18', e:'2027-01-21'},
+          {label:'필기시험', kind:'exam', s:'2027-02-12', e:'2027-03-02'},
+          {label:'필기 발표', kind:'result', d:'2027-03-10'},
+          {label:'실기 원서접수', kind:'reg', s:'2027-03-22', e:'2027-03-25'},
+          {label:'실기시험', kind:'exam', s:'2027-04-17', e:'2027-05-04'},
+          {label:'최종 발표', kind:'result', ds:[['2027-06-04','1차'],['2027-06-11','2차']]}
+        ]},
+        { n:2, rows:[
+          {label:'필기 원서접수', kind:'reg', s:'2027-04-12', e:'2027-04-15'},
+          {label:'필기시험', kind:'exam', s:'2027-05-07', e:'2027-05-26'},
+          {label:'필기 발표', kind:'result', d:'2027-06-02'},
+          {label:'실기 원서접수', kind:'reg', s:'2027-06-15', e:'2027-06-18'},
+          {label:'실기시험', kind:'exam', s:'2027-07-10', e:'2027-07-28'},
+          {label:'최종 발표', kind:'result', ds:[['2027-09-03','1차'],['2027-09-10','2차']]}
+        ]},
+        { n:3, rows:[
+          {label:'필기 원서접수', kind:'reg', s:'2027-07-20', e:'2027-07-23'},
+          {label:'필기시험', kind:'exam', s:'2027-08-13', e:'2027-09-01'},
+          {label:'필기 발표', kind:'result', d:'2027-09-08'},
+          {label:'실기 원서접수', kind:'reg', s:'2027-09-21', e:'2027-09-24'},
+          {label:'실기시험', kind:'exam', s:'2027-10-30', e:'2027-11-19'},
+          {label:'최종 발표', kind:'result', ds:[['2027-12-24','1차'],['2027-12-31','2차']]}
+        ]}
+      ]
+    },
+    craft: {
+      name:'기능사', icon:'🧰', cardName:'기능사 정기검정',
+      sub:'자동차정비기능사 등',
+      rounds:[
+        { n:1, rows:[
+          {label:'필기 원서접수', kind:'reg', s:'2027-01-05', e:'2027-01-08'},
+          {label:'필기시험', kind:'exam', s:'2027-01-19', e:'2027-01-23'},
+          {label:'필기 발표', kind:'result', d:'2027-01-29'},
+          {label:'실기 원서접수', kind:'reg', s:'2027-02-02', e:'2027-02-05'},
+          {label:'실기시험', kind:'exam', s:'2027-03-13', e:'2027-03-31'},
+          {label:'최종 발표', kind:'result', ds:[['2027-04-09','1차'],['2027-04-16','2차']]}
+        ]},
+        { n:2, rows:[
+          {label:'필기 원서접수', kind:'reg', s:'2027-03-15', e:'2027-03-19', note:'3.18 제외'},
+          {label:'필기시험', kind:'exam', s:'2027-04-03', e:'2027-04-08'},
+          {label:'필기 발표', kind:'result', d:'2027-04-21'},
+          {label:'실기 원서접수', kind:'reg', s:'2027-04-26', e:'2027-04-29'},
+          {label:'실기시험', kind:'exam', s:'2027-05-29', e:'2027-06-13'},
+          {label:'최종 발표', kind:'result', ds:[['2027-06-25','1차'],['2027-07-02','2차']]}
+        ]},
+        { n:3, rows:[
+          {label:'필기 원서접수', kind:'reg', s:'2027-06-07', e:'2027-06-10'},
+          {label:'필기시험', kind:'exam', s:'2027-06-26', e:'2027-06-30'},
+          {label:'필기 발표', kind:'result', d:'2027-07-07'},
+          {label:'실기 원서접수', kind:'reg', s:'2027-07-26', e:'2027-07-29'},
+          {label:'실기시험', kind:'exam', s:'2027-08-28', e:'2027-09-17'},
+          {label:'최종 발표', kind:'result', ds:[['2027-09-24','1차'],['2027-09-30','2차']]}
+        ]},
+        { n:4, rows:[
+          {label:'필기 원서접수', kind:'reg', s:'2027-08-23', e:'2027-08-26'},
+          {label:'필기시험', kind:'exam', s:'2027-09-21', e:'2027-09-25'},
+          {label:'필기 발표', kind:'result', d:'2027-09-30'},
+          {label:'실기 원서접수', kind:'reg', s:'2027-10-05', e:'2027-10-08'},
+          {label:'실기시험', kind:'exam', s:'2027-11-27', e:'2027-12-15'},
+          {label:'최종 발표', kind:'result', ds:[['2027-12-24','1차'],['2027-12-31','2차']]}
+        ]}
+      ]
+    },
+    drone: {
+      name:'드론', icon:'🚁', cardName:'드론 지도조종자',
+      sub:'초경량비행장치 조종교육교관과정 · 한국교통안전공단(TS)',
+      goal:'2027-01-26'
+    }
+  };
+
+  function esc(s){ return String(s).replace(/[&<>\"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'})[c]; }); }
+  function parts(s){ return s.split('-').map(Number); }
+  function dayNum(s){ var p = parts(s); return Math.floor(Date.UTC(p[0], p[1]-1, p[2]) / 86400000); }
+  var WD = ['일','월','화','수','목','금','토'];
+  function wd(s){ var p = parts(s); return WD[new Date(Date.UTC(p[0], p[1]-1, p[2])).getUTCDay()]; }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(s){ var p = parts(s); return p[0] + '.' + pad2(p[1]) + '.' + pad2(p[2]) + ' (' + wd(s) + ')'; }
+  function fmtShort(s){ var p = parts(s); return pad2(p[1]) + '.' + pad2(p[2]) + ' (' + wd(s) + ')'; }
+  function kstToday(){
+    try {
+      var f = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit' });
+      var o = {}; f.formatToParts(new Date()).forEach(function(p){ o[p.type] = p.value; });
+      return o.year + '-' + o.month + '-' + o.day;
+    } catch(e){
+      return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    }
+  }
+
+  /* 일정 한 줄의 상태: up(D-n) / live(진행 중·D-DAY) / done(마감·완료) */
+  function rowState(row, T){
+    var i, dn, tag;
+    if (row.ds){
+      for (i = 0; i < row.ds.length; i++){
+        dn = dayNum(row.ds[i][0]); tag = row.ds[i][1];
+        if (dn > T) return { state:'up', diff:dn - T, cls:'up' + (dn - T <= 7 ? ' hot' : ''), text:'D-' + (dn - T) + (tag ? ' ' + tag : '') };
+        if (dn === T) return { state:'live', diff:0, cls:'live', text:'D-DAY' + (tag ? ' ' + tag : '') };
+      }
+      return { state:'done', cls:'done', text:'완료' };
+    }
+    if (row.d){
+      dn = dayNum(row.d);
+      if (dn > T) return { state:'up', diff:dn - T, cls:'up' + (dn - T <= 7 ? ' hot' : ''), text:'D-' + (dn - T) };
+      if (dn === T) return { state:'live', diff:0, cls:'live', text:'D-DAY' };
+      return { state:'done', cls:'done', text:'완료' };
+    }
+    var S = dayNum(row.s), E = dayNum(row.e);
+    if (T < S) return { state:'up', diff:S - T, cls:'up' + (S - T <= 7 ? ' hot' : ''), text:'D-' + (S - T) };
+    if (T <= E) return { state:'live', diff:E - T, cls:'live', text: row.kind === 'reg' ? '접수 중' : (row.kind === 'exam' ? '시험 중' : '진행 중') };
+    return { state:'done', cls:'done', text: row.kind === 'reg' ? '마감' : '완료' };
+  }
+
+  function rowDates(row){
+    if (row.ds) return row.ds.map(function(x){ return fmt(x[0]) + ' ' + x[1]; }).join(' · ');
+    if (row.d) return fmt(row.d);
+    if (row.s === row.e) return fmt(row.s);
+    return fmt(row.s) + ' ~ ' + fmtShort(row.e);
+  }
+  function rowStart(row){ return row.d || (row.ds ? row.ds[0][0] : row.s); }
+
+  function itemsOf(cat){
+    if (cat.goal) return [{ row:{ label:'목표 시험일', kind:'exam', d: cat.goal }, round:0 }];
+    var out = [];
+    cat.rounds.forEach(function(r){ r.rows.forEach(function(row){ out.push({ row:row, round:r.n }); }); });
+    return out;
+  }
+  function upcomingFor(cat, T){
+    var items = itemsOf(cat), first = null, next = null;
+    for (var i = 0; i < items.length; i++){
+      var st = rowState(items[i].row, T);
+      if (st.state !== 'done'){
+        if (!first) first = { item:items[i], st:st };
+        else { next = { item:items[i], st:st }; break; }
+      }
+    }
+    return { first:first, next:next };
+  }
+
+  var todayStr = kstToday();
+  var TODAY = dayNum(todayStr);
+
+  function renderSummary(){
+    var box = document.getElementById('dd-cards');
+    if (!box) return;
+    var html = '', strip = [];
+    ['craft','eng','drone'].forEach(function(id){
+      var cat = DATA[id];
+      var up = upcomingFor(cat, TODAY);
+      var f = up.first;
+      var head = '<div class="dc-cat">' + cat.icon + ' ' + esc(cat.cardName) + '</div>';
+      if (!f){
+        if (id === 'drone'){
+          html += '<article class="dd-card">' + head + '<p class="dc-what">목표 시험일 지남</p>' +
+            '<div class="dc-dday"><span class="dc-num is-word">완료</span></div>' +
+            '<p class="dc-date">' + fmt(cat.goal) + '</p>' +
+            '<p class="dc-next">상설·전문기관 일정은 <b>TS 드론자격시험</b>에서 확인</p></article>';
+          strip.push('드론 목표일 완료');
+        } else {
+          html += '<article class="dd-card">' + head + '<p class="dc-what">2027년 정기검정 종료</p>' +
+            '<div class="dc-dday"><span class="dc-num is-word">완료</span></div></article>';
+          strip.push(cat.name + ' 완료');
+        }
+        return;
+      }
+      var row = f.item.row, st = f.st;
+      var what = id === 'drone' ? '목표 시험일' : ('제' + f.item.round + '회 · ' + row.label);
+      var cls = st.state === 'live' ? ' is-live' : (st.cls.indexOf('hot') >= 0 ? ' is-hot' : '');
+      var num = st.state === 'up' ? ('D-' + st.diff) : st.text;
+      var note;
+      if (st.state === 'up'){
+        note = row.kind === 'reg' ? '원서접수 시작까지' : (row.kind === 'exam' ? (row.d ? '시험일까지' : '시험 시작까지') : '발표일까지');
+      } else {
+        if (st.diff > 0 && row.kind === 'reg') note = '접수 마감까지 ' + st.diff + '일';
+        else if (st.diff > 0 && row.kind === 'exam') note = '종료까지 ' + st.diff + '일';
+        else note = '오늘';
+      }
+      var nextHtml;
+      if (up.next){
+        var nrow = up.next.item.row, nst = up.next.st;
+        var nname = (id === 'drone' ? '' : '제' + up.next.item.round + '회 ') + nrow.label;
+        nextHtml = '다음 일정 · <b>' + esc(nname) + '</b> ' + fmtShort(rowStart(nrow)) + ' <b>D-' + nst.diff + '</b>';
+      } else {
+        nextHtml = id === 'drone' ? '2027년 일정은 수험지역별 상이 · TS 공식 확인' : '이번이 2027년 마지막 일정';
+      }
+      html += '<article class="dd-card' + cls + '">' + head +
+        '<p class="dc-what">' + esc(what) + '</p>' +
+        '<div class="dc-dday"><span class="dc-num' + (st.state === 'up' ? '' : ' is-word') + '">' + esc(num) + '</span><span class="dc-note">' + esc(note) + '</span></div>' +
+        '<p class="dc-date">' + rowDates(row) + '</p>' +
+        '<p class="dc-next">' + nextHtml + '</p>' +
+        '</article>';
+      var slabel = id === 'drone' ? '드론 목표일' : (cat.name + ' ' + f.item.round + '회 ' + row.label.replace(' 원서', ''));
+      var sval = st.state === 'up' ? ('D-' + st.diff) : (st.state === 'live' ? '진행 중' : '완료');
+      strip.push(slabel + ' ' + sval);
+    });
+    box.innerHTML = html;
+    var stripEl = document.getElementById('strip-next');
+    if (stripEl) stripEl.textContent = strip.join(' · ');
+  }
+
+  function renderGrade(id){
+    var body = document.getElementById('grade-body');
+    if (!body) return;
+    var html = '';
+    if (id === 'drone'){
+      var goal = DATA.drone.goal;
+      var gs = rowState({ kind:'exam', d: goal }, TODAY);
+      var gcls = gs.state === 'done' ? 'is-past' : (gs.state === 'live' ? 'is-live' : 'is-next');
+      var grow = gs.state === 'done' ? 'is-past' : (gs.state === 'live' ? 'is-live' : 'is-next');
+      html = '<p class="grade-sub">' + esc(DATA.drone.sub) + ' · 2027년 상설·전문기관 일정은 수험지역별로 다릅니다.</p>' +
+        '<div class="rounds"><div class="round ' + gcls + '">' +
+        '<div class="round-head"><h3>드론 지도조종자</h3><span class="rh-note">초경량비행장치 조종교육교관과정</span><span class="rh-tag">기본 목표 시험일</span></div>' +
+        '<ol class="rows"><li class="row ' + grow + '"><span class="rl">목표 시험일</span><span class="rd">' + fmt(goal) + '</span><span class="ddb ' + gs.cls + '">' + gs.text + '</span></li></ol>' +
+        '<div class="round-body"><p>2027년 상설·전문기관 시험 일정은 <b>수험지역별로 달라</b> 2027-01-26은 확정된 전국 단일 일정이 아닌 <b>기본 목표 시험일</b>입니다. 실제 원서접수·시험일은 한국교통안전공단 드론자격시험 홈페이지에서 확인하세요.</p>' +
+        '<div class="acts"><a class="btn primary wide" href="https://www.kotsa.or.kr/edrone/" target="_blank" rel="noopener noreferrer">한국교통안전공단 드론자격시험 일정 확인 →</a></div></div>' +
+        '</div></div>';
+      body.innerHTML = html;
+      return;
+    }
+    var cat = DATA[id];
+    var firstRow = null, found = false;
+    cat.rounds.forEach(function(r){
+      r._st = r.rows.map(function(row){
+        var s = rowState(row, TODAY);
+        if (!found && s.state !== 'done'){ found = true; firstRow = row; }
+        return s;
+      });
+      r._live = r._st.some(function(s){ return s.state === 'live'; });
+      r._past = r._st.every(function(s){ return s.state === 'done'; });
+    });
+    html = '<p class="grade-sub">' + esc(cat.sub) + '</p><div class="rounds">';
+    cat.rounds.forEach(function(r){
+      var hasFirst = r.rows.indexOf(firstRow) >= 0;
+      var rcls = r._past ? ' is-past' : (r._live ? ' is-live' : (hasFirst ? ' is-next' : ''));
+      var rtag = r._past ? '완료' : (r._live ? '진행 중' : (hasFirst ? '다음 일정' : '예정'));
+      html += '<section class="round' + rcls + '" aria-label="제' + r.n + '회">' +
+        '<div class="round-head"><h3>제' + r.n + '회</h3><span class="rh-note">' + esc(cat.name) + ' 정기검정</span><span class="rh-tag">' + rtag + '</span></div><ol class="rows">';
+      r.rows.forEach(function(row, j){
+        var st = r._st[j];
+        var cls = st.state === 'done' ? 'is-past' : (st.state === 'live' ? 'is-live' : (row === firstRow ? 'is-next' : ''));
+        html += '<li class="row ' + cls + '"><span class="rl">' + esc(row.label) + '</span>' +
+          '<span class="rd">' + rowDates(row) + (row.note ? ' <em class="rnote">(' + esc(row.note) + ')</em>' : '') + '</span>' +
+          '<span class="ddb ' + st.cls + '">' + st.text + '</span></li>';
+      });
+      html += '</ol></section>';
+    });
+    html += '</div>';
+    body.innerHTML = html;
+  }
+
+  var gtabs = Array.prototype.slice.call(document.querySelectorAll('.gt[data-grade]'));
+  function showGrade(id){
+    gtabs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.grade === id ? 'true' : 'false'); });
+    renderGrade(id);
+  }
+  gtabs.forEach(function(b){ b.addEventListener('click', function(){ showGrade(b.dataset.grade); }); });
+
+  var elToday = document.getElementById('exam-today');
+  if (elToday) elToday.textContent = '오늘 ' + fmt(todayStr) + ' (KST) 기준 · 남은 날짜 자동 계산';
+  renderSummary();
+  showGrade('eng');
 })();
 </script>
 </body>
