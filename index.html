@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우산노트 | 자격증 요약집 · 인터랙티브 지도</title>
-<meta name="description" content="쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산노트. 드론·자동차·한국사 핵심 요약, CBT 모의고사, 인터랙티브 시뮬레이터·영토 지도.">
+<meta name="description" content="쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산노트. 드론·자동차·한국사·세계사·종교 핵심 요약, CBT 모의고사, 인터랙티브 시뮬레이터·영토 지도.">
 <meta name="theme-color" content="#f4f7fb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="우산노트">
 <meta property="og:title" content="우산노트 | 자격증 요약집 · 인터랙티브 지도">
-<meta property="og:description" content="쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산노트. 드론·자동차·한국사 핵심 요약 · CBT 모의고사 · 인터랙티브 시뮬레이터·영토 지도. 자격증 학습 참고자료.">
+<meta property="og:description" content="쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산노트. 드론·자동차·한국사·세계사·종교 핵심 요약 · CBT 모의고사 · 인터랙티브 시뮬레이터·영토 지도. 자격증 학습 참고자료.">
 <meta property="og:image" content="https://usannote.com/img/preview-p1.webp">
 <meta property="og:url" content="https://usannote.com/">
 <meta name="application-name" content="우산노트">
@@ -91,6 +91,24 @@ button{font:inherit}
   .cat{flex:1 1 0;justify-content:center;min-width:0;padding:0 6px;gap:4px;font-size:13px;letter-spacing:-.03em}
 }
 
+/* ── 📚 역사·교양 3소탭 (🇰🇷 한국사 · 🌍 세계사 · ✝️ 종교·문명) ── */
+.subtabs{display:flex;gap:6px;margin-top:14px;padding:5px;border-radius:999px;
+  border:1px solid var(--line);background:var(--soft)}
+.subtab{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:40px;
+  padding:0 10px;border-radius:999px;border:1.5px solid transparent;background:transparent;color:var(--muted);
+  font-size:13.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;
+  transition:background .15s, color .15s, border-color .15s}
+.subtab:hover{color:var(--ink)}
+.subtab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.subtab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.subpanel[hidden]{display:none}
+.thumbs-wide{margin:14px 0 0}
+.thumb-wide{margin:14px 0 0;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.thumb-wide img{display:block;width:100%;height:auto}
+@media (min-width:640px){
+  .subtabs{display:inline-flex;margin-top:16px}
+  .subtab{flex:0 0 auto;padding:0 20px;font-size:14px}
+}
 /* ── 히어로 대그라데이션 박스 제거 — 담백한 1줄 .plainbar 사용 ── */
 /* ── 카드 그리드 ── */
 .sech{display:flex;align-items:baseline;gap:10px;margin:30px 0 12px;font-size:22px;font-weight:900;letter-spacing:-.02em}
@@ -369,7 +387,7 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
   <div class="cats" role="tablist">
     <button class="cat" role="tab" id="tab-drone" aria-controls="panel-drone" aria-selected="true" data-panel="panel-drone">✈️ 항공·드론</button>
     <button class="cat" role="tab" id="tab-auto" aria-controls="panel-auto" aria-selected="false" data-panel="panel-auto">🚗 자동차정비</button>
-    <button class="cat" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" data-panel="panel-history">📚 한국사·교양</button>
+    <button class="cat" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" data-panel="panel-history">📚 역사·교양</button>
   </div>
 </nav>
 
@@ -612,57 +630,174 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
     </div>
   </section>
 
-  <!-- ══════════ 한국사·교양 : 5분 컷 영상 강의 + 한국사 영토·전투 지도 (3D 도감은 장면 카드 안 2D 그래픽으로 이동) ══════════ -->
+  <!-- ══════════ 역사·교양 : 3소탭 (🇰🇷 한국사 · 🌍 세계사 · ✝️ 종교·문명) ══════════ -->
   <section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
-    <div class="plainbar">
-      <h1>한국사 영토·전투 지도</h1>
-      <span class="plainmeta">고조선~현대 · 25장면</span>
+    <div class="subtabs" role="tablist" aria-label="역사·교양 소탭">
+      <button type="button" class="subtab" role="tab" id="subtab-kr" aria-controls="subpanel-kr" aria-selected="true" data-sub="kr">🇰🇷 한국사</button>
+      <button type="button" class="subtab" role="tab" id="subtab-world" aria-controls="subpanel-world" aria-selected="false" data-sub="world">🌍 세계사</button>
+      <button type="button" class="subtab" role="tab" id="subtab-religion" aria-controls="subpanel-religion" aria-selected="false" data-sub="religion">✝️ 종교·문명</button>
     </div>
 
-    <h2 class="sech">🎬 5분 컷 애니메이션 강의 <small>삼국시대를 지도로 5분에</small></h2>
-    <article class="card video-card" id="card-video-history">
-      <div class="card-top">
-        <span class="ico" aria-hidden="true">🎬</span>
-        <div class="card-title">
-          <h3>삼국시대 5분 컷</h3>
-          <p class="meta">한강·전투 핵심 · 4분 55초 · 애니메이션 강의 1편</p>
-        </div>
-        <span class="tag live">바로 재생</span>
+    <!-- ── 🇰🇷 한국사 소탭 ── -->
+    <div class="subpanel" id="subpanel-kr" role="tabpanel" aria-labelledby="subtab-kr">
+      <div class="plainbar">
+        <h1>한국사 영토·전투 지도</h1>
+        <span class="plainmeta">고조선~현대 · 25장면 · 한 장 통합 연표</span>
       </div>
-      <p class="desc">4세기 백제 근초고왕부터 676 삼국통일까지. 한강 유역의 주인이 <b>백제 → 고구려 → 신라</b>로 넘어가는 흐름과 <b>살수대첩·안시성·황산벌·고구려 멸망</b>을 지도 애니메이션으로 5분 만에 정리합니다.</p>
-      <div class="vwrap">
-        <video controls playsinline preload="metadata" poster="./img/video-history-v2.webp" width="1280" height="720" aria-label="한국사능력검정 삼국시대 한강·전투 5분 컷 애니메이션 강의">
-          <source src="./video/history-ep01-v2.mp4" type="video/mp4">
-          이 브라우저는 HTML5 영상을 지원하지 않습니다. <a href="./video/history-ep01-v2.mp4">영상 보기</a>
-        </video>
-      </div>
-      <div class="vfoot"><a class="vdl" href="./video/history-ep01-v2.mp4" download="우산노트_한국사_01_삼국시대_한강전투_5분컷.mp4">⬇ 영상 다운로드 (16.1MB)</a></div>
-    </article>
 
-    <h2 class="sech">한국사 학습 자료 <small>장면을 넘겨 보며 영토 변화를 눈으로</small></h2>
-    <div class="cards one">
-
-      <!-- 한국사 통합 영토·전투 지도 -->
-      <article class="card" id="card-history-map">
+      <h2 class="sech">🎬 5분 컷 애니메이션 강의 <small>삼국시대를 지도로 5분에</small></h2>
+  <article class="card video-card" id="card-video-history">
         <div class="card-top">
-          <span class="ico" aria-hidden="true">🗺️</span>
+          <span class="ico" aria-hidden="true">🎬</span>
           <div class="card-title">
-            <h3>한국사 통합 영토·전투 지도</h3>
-            <p class="meta">5챕터 · 25장면 · 핀 77곳</p>
+            <h3>삼국시대 5분 컷</h3>
+            <p class="meta">한강·전투 핵심 · 4분 55초 · 애니메이션 강의 1편</p>
           </div>
-          <span class="tag live">인터랙티브</span>
+          <span class="tag live">바로 재생</span>
         </div>
-        <p class="desc">고조선·초기국가, 삼국시대, 남북국·고려, 조선, 근현대(만주 독립군·6·25 전쟁·정전)의 영토 변화와 전투를 한 장의 지도에서 이어 봅니다. 장면을 바꾸면 국경이 <b>모프(Morph)</b>로 밀고 당겨지고, <b>핀을 누르면</b> 그 전투의 승패와 한국사능력검정시험 포인트가 카드로 정리돼요.</p>
-        <ul class="feat">
-          <li>0부 고조선·초기국가(3) → 1부 삼국시대(8) → 2부 남북국·고려(6) → 3부 조선(4) → 4부 근현대(4)</li>
-          <li>전투·사건 핀 77곳 — 누르면 핵심 요약 카드</li>
-          <li>자동 재생 · 음성 도슨트로 25장면을 순서대로 이어 듣기</li>
-        </ul>
-        <div class="acts">
-          <a class="btn go wide" href="./history-map.html">지도 열기 →</a>
+        <p class="desc">4세기 백제 근초고왕부터 676 삼국통일까지. 한강 유역의 주인이 <b>백제 → 고구려 → 신라</b>로 넘어가는 흐름과 <b>살수대첩·안시성·황산벌·고구려 멸망</b>을 지도 애니메이션으로 5분 만에 정리합니다.</p>
+        <div class="vwrap">
+          <video controls playsinline preload="metadata" poster="./img/video-history-v2.webp" width="1280" height="720" aria-label="한국사능력검정 삼국시대 한강·전투 5분 컷 애니메이션 강의">
+            <source src="./video/history-ep01-v2.mp4" type="video/mp4">
+            이 브라우저는 HTML5 영상을 지원하지 않습니다. <a href="./video/history-ep01-v2.mp4">영상 보기</a>
+          </video>
         </div>
+        <div class="vfoot"><a class="vdl" href="./video/history-ep01-v2.mp4" download="우산노트_한국사_01_삼국시대_한강전투_5분컷.mp4">⬇ 영상 다운로드 (16.1MB)</a></div>
       </article>
 
+      <h2 class="sech">한국사 학습 자료 <small>장면을 넘겨 보며 영토 변화를 눈으로</small></h2>
+      <div class="cards">
+
+  <article class="card" id="card-history-map">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">🗺️</span>
+            <div class="card-title">
+              <h3>한국사 통합 영토·전투 지도</h3>
+              <p class="meta">5챕터 · 25장면 · 핀 77곳</p>
+            </div>
+            <span class="tag live">인터랙티브</span>
+          </div>
+          <p class="desc">고조선·초기국가, 삼국시대, 남북국·고려, 조선, 근현대(만주 독립군·6·25 전쟁·정전)의 영토 변화와 전투를 한 장의 지도에서 이어 봅니다. 장면을 바꾸면 국경이 <b>모프(Morph)</b>로 밀고 당겨지고, <b>핀을 누르면</b> 그 전투의 승패와 한국사능력검정시험 포인트가 카드로 정리돼요.</p>
+          <ul class="feat">
+            <li>0부 고조선·초기국가(3) → 1부 삼국시대(8) → 2부 남북국·고려(6) → 3부 조선(4) → 4부 근현대(4)</li>
+            <li>전투·사건 핀 77곳 — 누르면 핵심 요약 카드</li>
+            <li>자동 재생 · 음성 도슨트로 25장면을 순서대로 이어 듣기</li>
+          </ul>
+          <div class="acts">
+            <a class="btn go wide" href="./history-map.html">지도 열기 →</a>
+          </div>
+        </article>
+
+        <!-- 한국사 한 장 통합 연표 (A3 가로 PDF) -->
+        <article class="card" id="card-history-timeline">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">📜</span>
+            <div class="card-title">
+              <h3>한국사 한 장 통합 연표</h3>
+              <p class="meta">A3 가로 · 6시대 × 4행 · 25장면</p>
+            </div>
+            <span class="tag live">인쇄용 PDF</span>
+          </div>
+          <p class="desc">BC 2333 고조선부터 1953년까지 한국사 25개 장면을 <b>6시대 × 4행</b>으로 나란히 놓은 A3 가로 한 장 연표. <b>정치·왕조 / 전쟁·외교 / 문화·유산·인물 / 같은 시기 세계사</b>를 같은 줄에서 비교하며 흐름을 통째로 잡아요.</p>
+          <div class="thumb-wide">
+            <img src="./img/kr-history-timeline-a3.webp" alt="한국사 한 장 통합 연표 A3 가로 미리보기 — 6시대 4행 동시 비교" loading="lazy" width="1280" height="906">
+          </div>
+          <div class="acts">
+            <a class="btn primary" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener">바로 보기</a>
+            <a class="btn ghost" href="./pdf/kr-history-timeline-a3.pdf" download="우산노트_한국사_한장_통합연표_A3가로.pdf">⬇ PDF 다운로드</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── 🌍 세계사 소탭 ── -->
+    <div class="subpanel" id="subpanel-world" role="tabpanel" aria-labelledby="subtab-world" hidden>
+      <div class="plainbar">
+        <h1>세계사 영토·문명 지도</h1>
+        <span class="plainmeta">세계 4대 문명 2.0 · 1차 세계대전 · AI 음성 도슨트 16개</span>
+      </div>
+
+      <h2 class="sech">🌍 세계사 학습 자료 <small>문명의 시작부터 1차 세계대전까지, 지도를 넘기며</small></h2>
+      <div class="cards">
+
+        <!-- 세계 4대 문명 2.0 -->
+        <article class="card" id="card-world-civ">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">🏛️</span>
+            <div class="card-title">
+              <h3>세계 4대 문명 2.0</h3>
+              <p class="meta">8장면 · 핀 17개 · AI 음성 도슨트 8개</p>
+            </div>
+            <span class="tag live">인터랙티브</span>
+          </div>
+          <p class="desc">메소포타미아·이집트·인더스·황하 — 큰 강에서 태어난 네 문명을 한 장의 지도에서 8장면으로. <b>쐐기문자·함무라비 법전·파피루스·인더스 인장·갑골문·페니키아 알파벳</b> 유물 도해는 눌러서 크게 볼 수 있어요.</p>
+          <ul class="feat">
+            <li>4대 문명 시작 → 수메르 → 바빌로니아 → 이집트 → 인더스 → 황하 → 철기 전파 → 4대 문명 정리</li>
+            <li>영토·교역로·유물 도식 — 핀을 누르면 핵심 요약 카드</li>
+            <li>4인 AI 음성 도슨트로 8장면 이어 듣기 · 배속 조절</li>
+          </ul>
+          <div class="acts">
+            <a class="btn go wide" href="./world-civ-map.html">지도 열기 →</a>
+          </div>
+        </article>
+
+        <!-- 1차 세계대전 영토·전투 지도 -->
+        <article class="card" id="card-ww1">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">⚔️</span>
+            <div class="card-title">
+              <h3>1차 세계대전 영토·전투 지도</h3>
+              <p class="meta">8장면 · 핀 33개 · AI 음성 도슨트 8개</p>
+            </div>
+            <span class="tag live">인터랙티브</span>
+          </div>
+          <p class="desc">사라예보 사건부터 콩피에뉴 휴전·베르사유 체제까지. 1914~1918년 유럽의 <b>협상국·동맹국</b> 영토 변화와 전선을 8장면으로 따라갑니다. <b>슐리펜 계획·마른강·베르됭·솜·유틀란트·러시아 혁명·미국 참전</b>을 지도 위에서.</p>
+          <ul class="feat">
+            <li>사라예보 → 슐리펜·마른강 → 갈리폴리 → 베르됭·솜 → 유틀란트 → 러시아 혁명 → 미국 참전 → 베르사유</li>
+            <li>전투 핀을 누르면 승패·핵심 정리 · 장면별 시험 포인트</li>
+            <li>AI 음성 도슨트로 8장면 이어 듣기 · 배속 조절</li>
+          </ul>
+          <div class="acts">
+            <a class="btn go wide" href="./ww1-map.html">지도 열기 →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ── ✝️ 종교·문명 소탭 ── -->
+    <div class="subpanel" id="subpanel-religion" role="tabpanel" aria-labelledby="subtab-religion" hidden>
+      <div class="plainbar">
+        <h1>종교·문명 지도</h1>
+        <span class="plainmeta">성경 지도 8장면 · 아브라함~사도 바울 · AI 음성 도슨트 8개</span>
+      </div>
+
+      <h2 class="sech">✝️ 종교·문명 학습 자료 <small>아브라함의 부르심에서 복음이 로마에 닿기까지</small></h2>
+      <div class="cards one">
+
+        <!-- 성경 지도 8장면 -->
+        <article class="card" id="card-bible-map">
+          <div class="card-top">
+            <span class="ico" aria-hidden="true">✝️</span>
+            <div class="card-title">
+              <h3>성경 지도 8장면</h3>
+              <p class="meta">8장면 · 핀 30개 · BC 2000~AD 60</p>
+            </div>
+            <span class="tag live">인터랙티브</span>
+          </div>
+          <p class="desc">아브라함의 부르심(우르)부터 출애굽·가나안 정착·남북 분열·바빌론 유수, 예수님의 생애와 바울의 1~3차 선교여행·로마 압송까지 — 성경의 흐름을 <b>한 장의 지도</b>에서 8장면으로 이어 봅니다.</p>
+          <ul class="feat">
+            <li>아브라함 → 출애굽 → 가나안 정착 → 남북 분열 → 바빌론 유수 → 예수님 생애 → 바울 1·2차 → 3차·로마 압송</li>
+            <li>지명 핀을 누르면 그 장소의 사건·의미를 요약 카드로</li>
+            <li>4인 AI 음성 도슨트로 8장면 이어 듣기 · 배속 조절</li>
+          </ul>
+          <div class="acts">
+            <a class="btn go wide" href="./bible-map.html">지도 열기 →</a>
+          </div>
+        </article>
+
+      </div>
     </div>
 
   </section>
@@ -726,8 +861,10 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
 
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.cat[data-panel]'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var subtabs = Array.prototype.slice.call(document.querySelectorAll('.subtab[data-sub]'));
+  var subpanels = Array.prototype.slice.call(document.querySelectorAll('.subpanel'));
   function pauseAllMedia(){
-    /* 탭 전환 시 재생 중인 모든 영상·오디오 즉시 일시정지 (재생 위치는 유지 → 돌아오면 이어보기) */
+    /* 탭·소탭 전환 시 재생 중인 모든 영상·오디오 즉시 일시정지 (재생 위치는 유지 → 돌아오면 이어보기) */
     Array.prototype.forEach.call(document.querySelectorAll('video, audio'), function(m){
       if (!m.paused && !m.ended){ try { m.pause(); } catch(e){} }
     });
@@ -735,6 +872,18 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
   function activePanelId(){
     var cur = tabs.filter(function(t){ return t.getAttribute('aria-selected') === 'true'; })[0];
     return cur ? cur.dataset.panel : '';
+  }
+  function activeSubId(){
+    var cur = subtabs.filter(function(t){ return t.getAttribute('aria-selected') === 'true'; })[0];
+    return cur ? cur.dataset.sub : '';
+  }
+  function hashFor(panelId, subId){
+    var base = panelId.replace('panel-', '');
+    if (panelId === 'panel-history' && subId && subId !== 'kr') return '#' + base + '/' + subId;
+    return '#' + base;
+  }
+  function writeHash(){
+    if (history.replaceState && activePanelId()) history.replaceState(null, '', hashFor(activePanelId(), activeSubId()));
   }
   function activate(id, push){
     var prev = activePanelId();
@@ -747,8 +896,22 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
     if (!found) { id = 'panel-drone'; tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.panel === id ? 'true' : 'false'); }); }
     if (prev !== id) pauseAllMedia();
     panels.forEach(function(p){ p.hidden = p.id !== id; });
-    if (push && history.replaceState) history.replaceState(null, '', '#' + id.replace('panel-', ''));
+    if (push) writeHash();
     try { t_scroll(); } catch(e){}
+  }
+  function activateSub(sub, push){
+    if (!subtabs.length) return;
+    var prev = activeSubId();
+    var found = false;
+    subtabs.forEach(function(t){
+      var on = t.dataset.sub === sub;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) found = true;
+    });
+    if (!found) { sub = 'kr'; subtabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.sub === sub ? 'true' : 'false'); }); }
+    if (prev !== sub) pauseAllMedia();
+    subpanels.forEach(function(p){ p.hidden = p.id !== 'subpanel-' + sub; });
+    if (push) writeHash();
   }
   function t_scroll(){
     var active = document.querySelector('.cat[aria-selected="true"]');
@@ -757,6 +920,9 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
   tabs.forEach(function(t){
     t.addEventListener('click', function(){ activate(t.dataset.panel, true); window.scrollTo({top:0, behavior:'smooth'}); });
   });
+  subtabs.forEach(function(t){
+    t.addEventListener('click', function(){ activateSub(t.dataset.sub, true); window.scrollTo({top:0, behavior:'smooth'}); });
+  });
   document.addEventListener('click', function(e){
     var a = e.target.closest('[data-goto]');
     if (!a) return;
@@ -764,12 +930,17 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
     activate(a.dataset.goto, true);
     window.scrollTo({top:0, behavior:'smooth'});
   });
-  var h = (location.hash || '').replace('#', '');
-  if (h && h !== 'drone') activate('panel-' + h, false);
-  window.addEventListener('hashchange', function(){
-    var hh = (location.hash || '').replace('#', '');
-    if (hh) activate('panel-' + hh, false);
-  });
+  function applyHash(){
+    var raw = (location.hash || '').replace(/^#/, '');
+    if (!raw) return;
+    var parts = raw.split('/');
+    var p = parts[0], sub = parts[1] || '';
+    if (['drone', 'auto', 'history'].indexOf(p) < 0) return;
+    if (subtabs.length && p === 'history') activateSub(sub || 'kr', false);
+    activate('panel-' + p, false);
+  }
+  applyHash();
+  window.addEventListener('hashchange', applyHash);
 
   /* ── MP3 강의: ▶ 바로 듣기 → 클릭할 때만 인라인 오디오 재생기(preload none) 생성 ── */
   function closeLec(btn){
