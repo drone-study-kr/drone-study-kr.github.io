@@ -88,6 +88,13 @@ button{font:inherit}
 .sech small{font-size:13px;font-weight:700;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cards.one{grid-template-columns:minmax(0,1fr);max-width:600px;margin:0 auto}
+.cards.three{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.thumb3d{margin:14px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.thumb3d img{display:block;width:100%;height:auto;aspect-ratio:687/631;object-fit:cover}
+/* ── 담백한 1줄 머리말 (히어로 대체) ── */
+.plainbar{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:14px;padding:14px 4px 12px;border-bottom:1px solid var(--line)}
+.plainbar h1{margin:0;font-size:clamp(21px,5vw,27px);font-weight:900;letter-spacing:-.03em;line-height:1.25}
+.plainbar .plainmeta{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:-.01em}
 .card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:20px 20px 18px;box-shadow:var(--shadow)}
 .card-top{display:flex;align-items:flex-start;gap:12px}
@@ -309,7 +316,7 @@ footer p{margin:4px 0}
 <nav class="catbar" aria-label="자격증 분류">
   <div class="cats" role="tablist">
     <button class="cat" role="tab" id="tab-drone" aria-controls="panel-drone" aria-selected="true" data-panel="panel-drone">✈️ 항공·드론</button>
-    <button class="cat" role="tab" id="tab-auto" aria-controls="panel-auto" aria-selected="false" data-panel="panel-auto">🚗 자동차·기계</button>
+    <button class="cat" role="tab" id="tab-auto" aria-controls="panel-auto" aria-selected="false" data-panel="panel-auto">🚗 자동차정비</button>
     <button class="cat" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" data-panel="panel-history">📚 한국사·교양</button>
   </div>
 </nav>
@@ -425,54 +432,71 @@ footer p{margin:4px 0}
     </div>
   </section>
 
-  <!-- ══════════ 자동차·기계 : 자동차정비산업기사 (시뮬레이터 + 1과목 요약 v2) ══════════ -->
+  <!-- ══════════ 자동차정비 : 공통 시뮬레이터 + 기능사 + 산업기사 3카드 ══════════ -->
   <section class="panel" id="panel-auto" role="tabpanel" aria-labelledby="tab-auto" hidden>
     <div class="hero">
-      <p class="eyebrow">자동차정비산업기사 필기 1과목 · 자동차 엔진정비</p>
-      <h1>자동차정비<br>눈으로 보기 · 핵심 요약 v2</h1>
-      <p class="lede">피스톤을 직접 분해하고 4·2행정·터보·변속기·디퍼런셜·전기회로·에어컨 냉동사이클을 손으로 돌려 보는 시뮬레이터 11개와, 센서·점화 파형 도해를 더한 10쪽 핵심 압축 요약 v2를 한곳에 모았습니다.</p>
+      <p class="eyebrow">자동차정비기능사 · 자동차정비산업기사</p>
+      <h1>자동차정비<br>눈으로 보기</h1>
+      <p class="lede">피스톤을 직접 분해하고 4·2행정·터보·변속기·디퍼런셜·전기회로·에어컨 냉동사이클을 손으로 돌려 보는 공통 시뮬레이터 11개(4탭 · AI 음성 도슨트 12개). 기능사는 요약집을 준비 중이고, 산업기사는 센서·점화 파형 도해를 더한 1과목 엔진정비 요약 v2를 바로 볼 수 있습니다.</p>
       <ul class="facts">
-        <li><span>필기</span><strong>4과목 · 80문항 · 120분</strong></li>
-        <li><span>1과목</span><strong>20문항 · 주요항목 5개</strong></li>
-        <li><span>합격 기준</span><strong>평균 60점 · 과락 40점</strong></li>
+        <li><span>공통 시뮬레이터</span><strong>4탭 · 11개</strong></li>
+        <li><span>AI 음성 도슨트</span><strong>12개</strong></li>
+        <li><span>산업기사 1과목</span><strong>엔진정비 · 10쪽</strong></li>
         <li><span>검증 기준일</span><strong>2026-12-26</strong></li>
       </ul>
     </div>
 
-    <h2 class="sech">자동차정비 학습 자료 <small>시뮬레이터로 만져 보고 · 요약으로 정리</small></h2>
-    <div class="cards">
+    <h2 class="sech">자동차정비 학습 자료 <small>공통 시뮬레이터 · 기능사 · 산업기사</small></h2>
+    <div class="cards three">
 
-      <!-- A. 자동차정비 눈으로 보기 · 시뮬레이터 -->
+      <!-- A. 자동차정비 눈으로 보기 (공통 시뮬레이터) -->
       <article class="card" id="card-auto-lab">
         <div class="card-top">
           <span class="ico" aria-hidden="true">🚗</span>
           <div class="card-title">
-            <h3>자동차정비 눈으로 보기 · 시뮬레이터</h3>
-            <p class="meta">4탭 · 11개 시뮬레이터</p>
+            <h3>자동차정비 눈으로 보기</h3>
+            <p class="meta">공통 시뮬레이터 · 4탭 · 11개 · AI 음성 도슨트 12개</p>
           </div>
           <span class="tag live">직접 조작</span>
         </div>
-        <p class="desc">누르면 움직이는 정비 원리 실험실. <b>피스톤 7부품 분해·조립</b> · 4/2행정 · 터보 · 시동/클러치 · 변속기 · <b>디퍼런셜(한쪽 헛돎!)</b> · V=IR · 다이오드 · NPN/PNP · 발전기 파형 · <b>에어컨 냉동사이클(분자 간격 확대경!)</b>까지 11개 시뮬레이터를 손으로 만지며 익혀요.</p>
+        <p class="desc">누르면 움직이는 정비 원리 실험실. <b>피스톤 7부품 분해·조립</b> · 4/2행정 · 터보 · 시동/클러치 · 변속기 · <b>디퍼런셜(한쪽 헛돎!)</b> · V=IR · 다이오드 · NPN/PNP · 발전기 파형 · <b>에어컨 냉동사이클</b>까지 11개 시뮬레이터를 손으로 만지며 익혀요.</p>
         <ul class="feat">
           <li>엔진·과급 — 피스톤 어셈블리 분해·조립, 4행정·2행정 사이클, 터보차저 + 인터쿨러</li>
-          <li>시동·클러치 — 시동 &amp; 클러치(셀모터 → 플라이휠 → 변속기)</li>
-          <li>변속기·디퍼런셜 — 기어비, 디퍼런셜(한쪽 헛돎에서 LSD가 필요한 이유)</li>
-          <li>전기·에어컨 — V=IR, 다이오드, NPN·PNP, 발전기 파형 + 냉동사이클 5단계(압축·응축·건조·팽창·증발), 분자 간격 확대경</li>
+          <li>시동·변속 — 시동 &amp; 클러치, 기어비, 디퍼런셜(한쪽 헛돎에서 LSD가 필요한 이유)</li>
+          <li>전기·에어컨 — V=IR, 다이오드, NPN·PNP, 발전기 파형 + 냉동사이클 5단계</li>
+          <li>AI 음성 도슨트 12개 — 눈으로 보면서 귀로도 듣기</li>
         </ul>
         <div class="acts">
           <a class="btn go wide" href="./auto-lab.html">직접 만져보기 →</a>
         </div>
       </article>
 
-      <!-- B. 자동차정비 1과목 · 엔진정비 핵심 요약 v2 -->
-      <article class="card" id="card-auto-pdf">
+      <!-- B. 자동차정비기능사 -->
+      <article class="card" id="card-auto-craftsman">
+        <div class="card-top">
+          <span class="ico" aria-hidden="true">🛠️</span>
+          <div class="card-title">
+            <h3>자동차정비기능사</h3>
+            <p class="meta">기초 정비 · 공통 시뮬레이터</p>
+          </div>
+          <span class="tag wip">요약집 준비 중</span>
+        </div>
+        <p class="desc">기능사 기초 정비는 <b>공통 시뮬레이터</b>로 먼저 눈으로 익혀요. 피스톤·4행정·변속기·전기·에어컨까지 11개 시뮬레이터를 직접 돌려 보며 정비 원리를 잡습니다.</p>
+        <div class="wip-line"><span class="dot">📘</span><span class="wip-tx">자동차정비기능사 요약집은 준비 중이에요. 완성되면 이 카드에 바로 연결됩니다.</span></div>
+        <div class="acts">
+          <a class="btn ghost wide" href="./auto-lab.html">공통 시뮬레이터 보기 →</a>
+        </div>
+      </article>
+
+      <!-- C. 자동차정비산업기사 (1과목 엔진정비 · 파형 10쪽 PDF) -->
+      <article class="card" id="card-auto-engineer">
         <div class="card-top">
           <span class="ico" aria-hidden="true">📘</span>
           <div class="card-title">
-            <h3>자동차정비 1과목 · 엔진정비 핵심 요약 v2</h3>
-            <p class="meta">10쪽 · SVG 파형 10개</p>
+            <h3>자동차정비산업기사</h3>
+            <p class="meta">1과목 엔진정비 · 10쪽 · SVG 파형 10개</p>
           </div>
-          <span class="tag live">파형 도해 추가</span>
+          <span class="tag live">파형 도해</span>
         </div>
         <p class="desc">2025~2027 출제기준과 현행 대기환경보전법 시행규칙을 대조한 1과목 핵심 압축 요약. v2에서 <b>P9 센서 6종 파형·진단법</b>(CMP·O2·TPS·AFS/MAP·노크), <b>P10 점화 1·2차·인젝터/TR 듀티 파형</b>이 추가됐어요.</p>
         <div class="thumbs">
@@ -488,18 +512,11 @@ footer p{margin:4px 0}
     </div>
   </section>
 
-  <!-- ══════════ 한국사·교양 : 한국사 통합 영토·전투 지도 (5챕터 · 25장면) ══════════ -->
+  <!-- ══════════ 한국사·교양 : 한국사 영토·전투 지도 + 3D 문화재 도감 ══════════ -->
   <section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history" hidden>
-    <div class="hero">
-      <p class="eyebrow">한국사 시각화 · 한국사능력검정시험 대비</p>
-      <h1>한국사 통합<br>영토·전투 지도</h1>
-      <p class="lede">고조선부터 조선, 만주 독립군, 6·25 전쟁, 오늘의 한반도까지 5개 챕터 · 25개 장면을 한 장의 지도로 이어 봅니다. 장면을 넘기면 국경이 밀고 당겨지고, 지도 위 핀을 누르면 그 전투와 사건의 핵심이 카드로 정리돼요.</p>
-      <ul class="facts">
-        <li><span>구성</span><strong>5챕터 · 25장면</strong></li>
-        <li><span>범위</span><strong>고조선 ~ 오늘의 한반도</strong></li>
-        <li><span>전투·사건 핀</span><strong>77곳</strong></li>
-        <li><span>검증 기준일</span><strong>2026-12-26</strong></li>
-      </ul>
+    <div class="plainbar">
+      <h1>한국사 영토·전투 지도</h1>
+      <span class="plainmeta">고조선~현대 · 25장면</span>
     </div>
 
     <h2 class="sech">한국사 학습 자료 <small>장면을 넘겨 보며 영토 변화를 눈으로</small></h2>
@@ -519,10 +536,66 @@ footer p{margin:4px 0}
         <ul class="feat">
           <li>0부 고조선·초기국가(3) → 1부 삼국시대(8) → 2부 남북국·고려(6) → 3부 조선(4) → 4부 근현대(4)</li>
           <li>전투·사건 핀 77곳 — 누르면 핵심 요약 카드</li>
-          <li>자동 재생으로 25장면을 순서대로 훑어 보기</li>
+          <li>자동 재생 · 음성 도슨트로 25장면을 순서대로 이어 듣기</li>
         </ul>
         <div class="acts">
           <a class="btn go wide" href="./history-map.html">지도 열기 →</a>
+        </div>
+      </article>
+
+    </div>
+
+    <h2 class="sech" id="heritage-3d">3D 문화재 도감 <small>(저작권 0% · 직접 돌려보기)</small></h2>
+    <div class="cards three">
+
+      <!-- 3D ① 불국사 다보탑 -->
+      <article class="card" id="card-3d-dabotap">
+        <div class="card-top">
+          <span class="ico" aria-hidden="true">🛕</span>
+          <div class="card-title">
+            <h3>불국사 다보탑 3D</h3>
+            <p class="meta">국보 제20호 · 통일신라 · 높이 약 10.4m</p>
+          </div>
+          <span class="tag live">3D</span>
+        </div>
+        <p class="desc">사진 없이 코드로 그린 3D 문화재 도감. 손가락으로 돌리고 확대하며 <b>4면 계단·돌사자상·8각 난간·보개 상륜부</b> 핀을 눌러 구조를 하나씩 확인하고 OX 퀴즈로 마무리해요.</p>
+        <div class="thumb3d"><img src="./img/3d-dabotap.webp" alt="불국사 다보탑 3D 모델을 위에서 내려다본 모습" loading="lazy" width="687" height="631"></div>
+        <div class="acts">
+          <a class="btn go wide" href="./dabotap-3d.html">다보탑 3D로 돌려보기 →</a>
+        </div>
+      </article>
+
+      <!-- 3D ② 불국사 석가탑 -->
+      <article class="card" id="card-3d-seokgatap">
+        <div class="card-top">
+          <span class="ico" aria-hidden="true">🗼</span>
+          <div class="card-title">
+            <h3>불국사 석가탑 3D</h3>
+            <p class="meta">국보 제21호 · 통일신라 · 높이 약 10.7m</p>
+          </div>
+          <span class="tag live">3D</span>
+        </div>
+        <p class="desc">사진 없이 코드로 그린 3D 문화재 도감. <b>2단 기단·3층 탑신·무구정광대다라니경</b> 핀과 층별 분해로 구조를 익히고 OX 퀴즈로 마무리해요.</p>
+        <div class="thumb3d"><img src="./img/3d-seokgatap.webp" alt="불국사 석가탑 3D 모델을 위에서 내려다본 모습" loading="lazy" width="687" height="631"></div>
+        <div class="acts">
+          <a class="btn go wide" href="./seokgatap-3d.html">석가탑 3D로 돌려보기 →</a>
+        </div>
+      </article>
+
+      <!-- 3D ③ 경주 첨성대 -->
+      <article class="card" id="card-3d-cheomseongdae">
+        <div class="card-top">
+          <span class="ico" aria-hidden="true">🔭</span>
+          <div class="card-title">
+            <h3>경주 첨성대 3D</h3>
+            <p class="meta">국보 제31호 · 신라 선덕여왕 · 높이 약 9.2m</p>
+          </div>
+          <span class="tag live">3D</span>
+        </div>
+        <p class="desc">사진 없이 코드로 그린 3D 문화재 도감. <b>술병 모양 27단·우물 정(井)자 정자석·남쪽 창문</b> 핀과 층별 분해로 구조를 익히고 OX 퀴즈로 마무리해요.</p>
+        <div class="thumb3d"><img src="./img/3d-cheomseongdae.webp" alt="경주 첨성대 3D 모델을 위에서 내려다본 모습" loading="lazy" width="687" height="631"></div>
+        <div class="acts">
+          <a class="btn go wide" href="./cheomseongdae-3d.html">첨성대 3D로 돌려보기 →</a>
         </div>
       </article>
 

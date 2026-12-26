@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1420">
+<meta name="description" content="국보 제31호 경주 첨성대 — 사진 없이 코드로 그린 3D 인터랙티브 문화재 도감 (우산노트)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314395c'/%3E%3Crect x='14' y='52' width='36' height='6' fill='%23cfd7df'/%3E%3Cpath d='M21 52 C21 38 25 26 27 16 L37 16 C39 26 43 38 43 52 Z' fill='%23eef7ff'/%3E%3Crect x='27' y='36' width='5' height='6' fill='%2314395c'/%3E%3Cpath d='M24 16 H40 M27 11 H37 M31 6 H33' stroke='%23f7c948' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<title>경주 첨성대 3D — 우산노트 문화재 도감</title>
+<style>
+/* ── 우산노트 3D 문화재 도감 ③ — 경주 첨성대 ──
+   박물관 전시실의 어두운 남색 벽(#0a1420) 위, 스포트라이트 아래 놓인
+   화강암 석탑 한 기. 글자는 전시 캡션(하흐멜렛 + 프리텐다드),
+   숫자는 라벨 활자(발로우 콘덴스드). */
+:root{
+  --bg:#0a1420; --bg2:#0d1927; --panel:#101e2f; --panel2:#13243a;
+  --line:rgba(148,188,228,.16); --line2:rgba(148,188,228,.30);
+  --ink:#eef4fb; --dim:#a5b9ce; --dim2:#8096ad;
+  --gold:#f3b83f; --gold-t:#ffd780; --stone:#e6dcc6;
+  --ok:#5fe3a1; --bad:#ff8b8b;
+  --sans:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --disp:'Hahmlet',Georgia,'Nanum Myeongjo',serif;
+  --num:'Barlow Condensed','Pretendard',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg);color-scheme:dark}
+body{
+  font-family:var(--sans); color:var(--ink); line-height:1.5; font-size:15px;
+  background:
+    radial-gradient(1000px 560px at 50% -10%, rgba(96,158,226,.14), transparent 64%),
+    radial-gradient(820px 480px at 100% 105%, rgba(243,184,63,.05), transparent 60%),
+    var(--bg);
+  min-height:100vh; min-height:100dvh; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:2px solid #fff; outline-offset:2px}
+h1,h2,p,ol,ul{margin:0; padding:0}
+ol,ul{list-style:none}
+
+.app{position:relative; width:100%; max-width:1180px; margin:0 auto;
+  display:flex; flex-direction:column; gap:12px;
+  padding:calc(8px + env(safe-area-inset-top)) 12px calc(36px + env(safe-area-inset-bottom) + 8px)}
+
+/* ── 머리말 ── */
+.top{display:flex; flex-direction:column; gap:4px; padding:4px 2px 2px}
+.toprow{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.homeback{flex:0 0 auto; display:inline-flex; align-items:center; min-height:30px; padding:0 10px; border-radius:999px; border:1px solid var(--line2); background:rgba(148,188,228,.08); color:var(--dim); font-size:11.5px; font-weight:800; text-decoration:none; letter-spacing:.01em; white-space:nowrap}
+.homeback:hover, .homeback:focus-visible{color:var(--ink); border-color:var(--gold); outline:none}
+.brand{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--dim); letter-spacing:.01em}
+.brand .mark{width:21px; height:21px; border-radius:6px}
+.brand i{font-style:normal; font-weight:700; color:var(--gold-t); font-size:11.5px}
+.titlerow{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.top h1{font-family:var(--disp); font-weight:700; font-size:24px; letter-spacing:-.02em; line-height:1.2}
+.nbadge{display:inline-flex; align-items:center; min-height:24px; padding:0 9px; border-radius:999px;
+  background:rgba(243,184,63,.14); border:1px solid rgba(243,184,63,.45); color:var(--gold-t); font-size:12px; font-weight:800; white-space:nowrap}
+.sub{font-size:12.5px; color:var(--dim); line-height:1.45}
+
+/* ── 본문 배치 ── */
+.main{display:grid; grid-template-columns:minmax(0,1fr); gap:12px}
+.colL,.colR{display:flex; flex-direction:column; gap:12px; min-width:0}
+@media(min-width:980px){
+  .main{grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr); align-items:start}
+  .colR{position:sticky; top:12px}
+  .top h1{font-size:28px}
+}
+
+/* ── 3D 무대 ── */
+.stagewrap{display:flex; flex-direction:column; min-width:0}
+.stage{position:relative; height:clamp(350px, 58vh, 590px); border-radius:22px; overflow:hidden;
+  border:1px solid var(--line); touch-action:none; user-select:none; -webkit-user-select:none;
+  background:
+    radial-gradient(64% 56% at 50% 42%, rgba(243,196,110,.17), rgba(243,196,110,.055) 44%, transparent 70%),
+    radial-gradient(130% 82% at 50% 112%, rgba(22,40,62,.95), transparent 62%),
+    linear-gradient(180deg,#0c1826 0%, #0a1420 58%, #07101a 100%);
+  box-shadow:inset 0 0 90px rgba(0,0,0,.45), 0 24px 50px -32px rgba(0,0,0,.95);
+}
+@media(min-width:980px){ .stage{height:min(70vh, 640px)} }
+.stage canvas{position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab}
+.stage canvas:active{cursor:grabbing}
+
+.hud{position:absolute; left:12px; top:12px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; pointer-events:none}
+.chip{display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px;
+  background:rgba(8,17,28,.66); border:1px solid var(--line); font-size:11.5px; font-weight:700; color:var(--dim); white-space:nowrap}
+.chip b{color:var(--gold-t); font-weight:800}
+.chip[hidden]{display:none}
+.stagebadge{position:absolute; right:12px; top:12px; padding:4px 10px; border-radius:999px; pointer-events:none;
+  background:rgba(8,17,28,.66); border:1px solid var(--line); font-size:11.5px; font-weight:800; color:var(--dim); white-space:nowrap}
+.zoomers{position:absolute; right:12px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:8px}
+.zbtn{width:44px; height:44px; border-radius:14px; display:grid; place-items:center;
+  background:rgba(8,17,28,.74); border:1px solid var(--line2); color:var(--ink); font-size:25px; font-weight:500; line-height:1;
+  backdrop-filter:blur(6px); transition:transform .12s ease, background .15s ease}
+.zbtn:active{transform:scale(.93); background:rgba(238,245,253,.18)}
+.hint{position:absolute; left:50%; bottom:10px; transform:translateX(-50%); font-size:11px; color:var(--dim2);
+  background:rgba(8,17,28,.55); padding:3px 11px; border-radius:999px; white-space:nowrap; pointer-events:none}
+
+/* 핀 (3D 위에 떠 있는 번호 단추) */
+.pins{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+.pin{position:absolute; left:0; top:0; width:44px; height:44px; margin:-22px 0 0 -22px; display:grid; place-items:center;
+  pointer-events:auto; transition:opacity .2s ease; will-change:transform}
+.pin .pdot{width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+  background:var(--gold); color:#1a1305; font-family:var(--num); font-size:17px; font-weight:700; line-height:1;
+  box-shadow:0 2px 10px rgba(0,0,0,.5), 0 0 0 3px rgba(243,184,63,.25); transition:transform .14s ease, background .14s ease}
+.pin .plbl{position:absolute; left:36px; top:50%; transform:translateY(-50%); white-space:nowrap; pointer-events:none;
+  font-size:11px; font-weight:800; color:#0a1420; background:rgba(238,245,253,.94); padding:3px 7px; border-radius:8px;
+  box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.pin.left .plbl{left:auto; right:36px}
+.pin.behind{opacity:.3}
+.pin.behind .plbl{display:none}
+.pin.on .pdot{background:#fff; color:#0a1420; transform:scale(1.12); box-shadow:0 0 0 4px rgba(243,184,63,.6), 0 2px 12px rgba(0,0,0,.5)}
+.pin.on .plbl{background:var(--gold-t)}
+@media(max-width:679px){
+  .pin .plbl{display:none}
+  .pin.on .plbl{display:block}
+}
+@media(min-width:980px){
+  .pinchips{flex-wrap:wrap; overflow:visible}
+}
+
+/* 층별 분해 라벨 */
+.layers .lname{position:absolute; left:0; top:0; transform:translate(-50%,-50%); white-space:nowrap; pointer-events:none;
+  font-size:11px; font-weight:800; color:var(--gold-t); background:rgba(8,17,28,.78);
+  border:1px solid rgba(243,184,63,.36); padding:3px 8px; border-radius:8px; opacity:0; transition:opacity .25s ease}
+.layers .lname.show{opacity:1}
+
+/* ── 조작 단추 ── */
+.presets{display:flex; gap:6px; overflow-x:auto; padding:10px 2px 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.presets::-webkit-scrollbar{display:none}
+.pbtn{flex:0 0 auto; min-height:44px; padding:0 14px; border-radius:12px; white-space:nowrap;
+  background:rgba(255,255,255,.05); border:1px solid var(--line); color:var(--dim); font-size:13px; font-weight:800;
+  transition:background .15s ease, color .15s ease, border-color .15s ease, transform .1s ease}
+.pbtn:active{transform:scale(.97)}
+.pbtn.on{background:#eef5fd; border-color:#eef5fd; color:#0a1420}
+.pbtn[aria-pressed="true"]{background:rgba(243,184,63,.18); border-color:rgba(243,184,63,.62); color:var(--gold-t)}
+
+/* 핀 선택 칩 */
+.pinchips{display:flex; gap:6px; overflow-x:auto; padding:1px 2px 2px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+.pinchips::-webkit-scrollbar{display:none}
+.pchip{flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 13px 0 6px; border-radius:999px;
+  background:rgba(255,255,255,.04); border:1px solid var(--line); color:var(--dim); font-size:12.5px; font-weight:800; white-space:nowrap;
+  transition:background .15s ease, color .15s ease, border-color .15s ease}
+.pchip b{display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:rgba(243,184,63,.18);
+  color:var(--gold-t); font-family:var(--num); font-size:16px; font-weight:700}
+.pchip.on{background:#eef5fd; border-color:#eef5fd; color:#0a1420}
+.pchip.on b{background:var(--gold); color:#1a1305}
+
+/* ── 핀 설명 카드 ── */
+.pincard{display:flex; flex-direction:column; gap:10px; padding:15px 15px 16px; border-radius:18px;
+  background:linear-gradient(180deg, var(--panel2), var(--panel)); border:1px solid var(--line2)}
+.pc-head{display:flex; align-items:flex-start; gap:10px}
+.pc-num{flex:0 0 auto; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+  background:var(--gold); color:#1a1305; font-family:var(--num); font-size:20px; font-weight:700; line-height:1}
+.pc-t{flex:1; min-width:0}
+.pc-tag{display:block; font-size:11px; font-weight:800; color:var(--gold-t); letter-spacing:.02em; margin-bottom:2px}
+.pc-t h2{font-family:var(--disp); font-size:18px; line-height:1.32; letter-spacing:-.01em; font-weight:700; overflow-wrap:anywhere}
+.pc-x{flex:0 0 auto; width:44px; height:44px; margin:-9px -9px 0 0; border-radius:12px; color:var(--dim2); font-size:23px; line-height:1}
+.pc-x:hover{color:var(--ink)}
+.pc-body{font-size:14.5px; line-height:1.72; color:#d6e2ee; overflow-wrap:anywhere}
+.pc-one{display:flex; gap:8px; align-items:baseline; padding:9px 11px; border-radius:12px;
+  background:rgba(243,184,63,.09); border:1px solid rgba(243,184,63,.26); font-size:13px; line-height:1.5; color:var(--gold-t)}
+.pc-one b{flex:0 0 auto; font-size:11px; font-weight:800; color:var(--gold); letter-spacing:.02em}
+.pincard.empty .pc-num, .pincard.empty .pc-body, .pincard.empty .pc-one, .pincard.empty .pc-x, .pincard.empty .pc-tag{display:none}
+.pincard.empty .pc-t h2{font-family:var(--sans); font-size:13.5px; font-weight:600; color:var(--dim); line-height:1.5}
+
+/* ── 비교 표 ── */
+.sec-h{display:flex; align-items:baseline; gap:8px; margin:2px 2px 0; font-family:var(--disp); font-size:17px; font-weight:700; letter-spacing:-.01em}
+.sec-h span{font-family:var(--sans); font-size:11.5px; font-weight:700; color:var(--dim2); letter-spacing:0}
+.compare{display:flex; flex-direction:column; gap:9px}
+.cmp{width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border:1px solid var(--line2); border-radius:16px;
+  background:rgba(255,255,255,.02); font-size:12.5px; line-height:1.45}
+.cmp th, .cmp td{padding:9px 9px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); overflow-wrap:anywhere}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{background:rgba(243,184,63,.08); font-size:12.5px; font-weight:800; padding-top:10px; padding-bottom:10px}
+.cmp thead th.dab{color:var(--gold-t)}
+.cmp thead th.seok{color:#9bd8ff}
+.cmp thead th small{display:block; font-size:10.5px; font-weight:700; color:var(--dim2); margin-top:1px}
+.cmp tbody th{width:46px; color:var(--dim2); font-size:11px; font-weight:800; letter-spacing:.02em; padding-top:11px}
+.cmp td b{color:var(--ink); font-weight:800}
+.cmp td em{font-style:normal; color:var(--dim)}
+.cmp-sum{margin:0 2px; font-size:13px; line-height:1.6; color:var(--dim)}
+.cmp-sum b{color:var(--gold-t); font-weight:800}
+.cmp-sum i{font-style:normal; color:#9bd8ff; font-weight:800}
+
+/* ── OX 퀴즈 ── */
+.quiz{display:flex; flex-direction:column; gap:9px}
+.q-list{display:flex; flex-direction:column; gap:8px}
+.q{display:flex; flex-direction:column; gap:10px; padding:12px 13px; border-radius:16px;
+  background:rgba(255,255,255,.025); border:1px solid var(--line)}
+.qt{font-size:14px; line-height:1.58; color:#dbe6f1; overflow-wrap:anywhere}
+.qt b{font-family:var(--num); font-size:16px; font-weight:700; color:var(--gold); margin-right:6px; letter-spacing:.02em}
+.oxbtns{display:flex; gap:8px}
+.ob{flex:1; min-height:46px; border-radius:12px; border:1px solid var(--line2); background:rgba(255,255,255,.04);
+  color:var(--dim); font-family:var(--num); font-size:22px; font-weight:700; letter-spacing:.05em;
+  transition:transform .1s ease, background .15s ease, border-color .15s ease, color .15s ease}
+.ob:active{transform:scale(.98)}
+.q.done .ob{cursor:default}
+.ob.correct{background:rgba(95,227,161,.16); border-color:rgba(95,227,161,.7); color:#a6f5cb}
+.ob.wrong{background:rgba(255,139,139,.14); border-color:rgba(255,139,139,.62); color:#ffbcbc}
+.ob.fade{opacity:.38}
+.qfb{font-size:13px; line-height:1.62; padding:9px 11px; border-radius:11px; border:1px solid var(--line); overflow-wrap:anywhere}
+.qfb.ok{background:rgba(95,227,161,.08); border-color:rgba(95,227,161,.3); color:#c4f5dd}
+.qfb.no{background:rgba(255,139,139,.07); border-color:rgba(255,139,139,.28); color:#ffd3d3}
+.qfb b{font-weight:800}
+.qfb[hidden]{display:none}
+.oxrow{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
+.oxscore{font-size:12.5px; color:var(--dim)}
+.oxreset{min-height:36px; padding:0 11px; border-radius:10px; border:1px solid var(--line); color:var(--dim2); font-size:12px; font-weight:700}
+.oxreset:hover{color:var(--ink)}
+
+/* ── 꼬리말 ── */
+.foot{padding:6px 4px 0; font-size:11.5px; line-height:1.65; color:var(--dim2)}
+.foot b{color:var(--dim); font-weight:700}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="toprow">
+    <span class="brand">
+      <svg class="mark" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#14395c"/><path d="M256 282 V396 Q256 440 212 440 Q168 440 168 396" fill="none" stroke="#f7c948" stroke-width="26" stroke-linecap="round"/><rect x="243" y="58" width="26" height="66" rx="13" fill="#f7c948"/><path d="M256 116 C158 116 80 190 76 282 Q136 330 196 282 Q256 330 316 282 Q376 330 436 282 C432 190 354 116 256 116 Z" fill="#eef7ff"/></svg>
+      우산노트 <i>3D 문화재 도감 ③</i>
+    </span>
+    <a class="homeback" href="./" aria-label="우산노트 홈으로">← 우산노트 홈</a>
+    </div>
+    <div class="titlerow">
+      <h1>경주 첨성대</h1>
+      <span class="nbadge">국보 제31호</span>
+    </div>
+    <p class="sub">신라 선덕여왕 · 술병 모양 27단 · 높이 약 9.2m — 사진 없이 코드로 그린 인터랙티브 3D 도감</p>
+  </header>
+
+  <main class="main">
+    <div class="colL">
+      <section class="stagewrap" aria-label="3D 무대">
+        <div class="stage" id="stage">
+          <canvas id="cv" role="img" aria-label="국보 제31호 경주 첨성대를 코드로 입체 조형한 3D 모델. 드래그하면 회전합니다."></canvas>
+          <div class="pins" id="pins"></div>
+          <div class="pins layers" id="layers" aria-hidden="true"></div>
+          <div class="hud">
+            <span class="chip" id="hudView"><b>대각선</b> 시점 · 360°</span>
+            <span class="chip" id="hudExplode" hidden><b>층별 분해</b> 4개 부분</span>
+          </div>
+          <span class="stagebadge">국보 제31호 · 신라</span>
+          <div class="zoomers">
+            <button class="zbtn" id="zin" type="button" aria-label="확대">+</button>
+            <button class="zbtn" id="zout" type="button" aria-label="축소">−</button>
+          </div>
+          <span class="hint">드래그 회전 · 휠/두 손가락 확대</span>
+        </div>
+        <div class="presets" role="group" aria-label="시점 프리셋">
+          <button class="pbtn" type="button" data-preset="front">정면</button>
+          <button class="pbtn on" type="button" data-preset="iso" aria-current="true">대각선</button>
+          <button class="pbtn" type="button" data-preset="top">위에서</button>
+          <button class="pbtn" type="button" data-preset="base">창문</button>
+          <button class="pbtn" type="button" id="btnExplode" aria-pressed="false">층별 분해</button>
+          <button class="pbtn" type="button" id="btnAuto" aria-pressed="false">자동 회전</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="colR">
+      <nav class="pinchips" id="pinchips" aria-label="시험 포인트 핀"></nav>
+
+      <section class="pincard" id="pincard" aria-live="polite">
+        <div class="pc-head">
+          <span class="pc-num" id="pcNum">1</span>
+          <div class="pc-t">
+            <span class="pc-tag" id="pcTag">출제 1순위</span>
+            <h2 id="pcTitle">선덕여왕 때 세운 현존 동양 최고의 천문대</h2>
+          </div>
+          <button class="pc-x" id="pcClose" type="button" aria-label="핀 설명 닫기">×</button>
+        </div>
+        <p class="pc-body" id="pcBody"></p>
+        <p class="pc-one"><b>암기 한 줄</b><span id="pcOne"></span></p>
+      </section>
+
+      <section class="compare" aria-label="첨성대 한눈에">
+        <h2 class="sec-h">첨성대 한눈에 <span>시험 핵심 3줄</span></h2>
+        <table class="cmp">
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr">구분</span></th>
+              <th scope="col" class="dab">경주 첨성대<small>국보 제31호 · 신라 선덕여왕</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">시대</th><td><b>신라 선덕여왕</b> <em>(재위 632~647)</em></td></tr>
+            <tr><th scope="row">모양</th><td><b>사각 기단 + 술병형 27단</b><br><em>+ 우물 정(井)자 정자석 2단</em></td></tr>
+            <tr><th scope="row">암기</th><td>현존 동양 최고(最古) 천문대<br><em>남쪽 창문 · 아래 12단 흙·자갈</em></td></tr>
+          </tbody>
+        </table>
+        <p class="cmp-sum"><b>네모난 기단(땅)</b> 위에 <i>둥근 몸체(하늘)</i> — 천원지방(天圓地方)을 담은 27단.</p>
+      </section>
+
+      <section class="quiz" aria-label="기억 체크 OX 3문제">
+        <h2 class="sec-h">기억 체크 <span>OX 3문제</span></h2>
+        <ol class="q-list" id="oxList">
+          <li class="q" data-q="0">
+            <p class="qt"><b>Q1</b>첨성대는 신라 선덕여왕 때 세운 것으로, 현존하는 동양에서 가장 오래된 천문대이다.</p>
+            <div class="oxbtns">
+              <button class="ob" type="button" data-a="o" aria-label="맞음">O</button>
+              <button class="ob" type="button" data-a="x" aria-label="틀림">X</button>
+            </div>
+            <p class="qfb" hidden></p>
+          </li>
+          <li class="q" data-q="1">
+            <p class="qt"><b>Q2</b>첨성대는 사각 기단 위에 원통형 몸체를 올렸으며, 몸체는 아래가 좁고 위로 갈수록 넓어진다.</p>
+            <div class="oxbtns">
+              <button class="ob" type="button" data-a="o" aria-label="맞음">O</button>
+              <button class="ob" type="button" data-a="x" aria-label="틀림">X</button>
+            </div>
+            <p class="qfb" hidden></p>
+          </li>
+          <li class="q" data-q="2">
+            <p class="qt"><b>Q3</b>첨성대는 남쪽 13~15단 사이에 창문이 있고, 그 아래쪽은 흙과 자갈로 채워져 있다.</p>
+            <div class="oxbtns">
+              <button class="ob" type="button" data-a="o" aria-label="맞음">O</button>
+              <button class="ob" type="button" data-a="x" aria-label="틀림">X</button>
+            </div>
+            <p class="qfb" hidden></p>
+          </li>
+        </ol>
+        <div class="oxrow">
+          <button class="oxreset" type="button" id="oxReset">답 다시 고르기</button>
+          <p class="oxscore" id="oxScore">3문제 중 0개 정답</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <b>참고</b> 국가유산청 · 한국민족문화대백과(경주 첨성대) 자료를 바탕으로 정리했습니다.
+    도판과 사진은 한 장도 쓰지 않았고, 모든 면은 브라우저 안에서 코드로 계산해 그렸습니다.
+  </footer>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   경주 첨성대(국보 제31호) — 절차적 3D 모델 (사진·외부 에셋 0건, 순수 코드)
+   좌표: 단위 m · y 위쪽 · +z 정면(남쪽) · +x 동쪽(오른쪽)
+   비율 참고: 전체 약 9.17m · 사각 2단 기단(0.79m) + 술병형 원통부 27단(8.08m)
+   + 우물 정(井)자 정자석 2단(0.63m). 밑 둘레 16m · 14단 11.7m · 27단 9.2m.
+   1~27단 석재 362매(홍사준 실측 분포) · 남쪽 13~15단 창문 · 아래 12단까지 흙·자갈 채움.
+   ───────────────────────────────────────────────────────────── */
+window.CHEOMSEONGDAE = (function () {
+  'use strict';
+  const MATH = Math;
+
+  /* 층별 분해(explode) 때 위로 밀어 올릴 높이(m) — 4개 부분 */
+  const OFF = { base: 0, low: 0.95, win: 1.75, up: 2.60 };
+
+  /* 화강암 팔레트 — 따뜻한 베이지·회색 (+ 안쪽 벽·창구·흙) */
+  const PAL = {
+    main: [204, 197, 181],
+    light: [230, 224, 211],
+    mid: [187, 179, 164],
+    dark: [160, 152, 136],
+    shade: [132, 124, 110],
+    hole: [18, 21, 26],
+    soil: [124, 105, 82]
+  };
+
+  /* 고정 조명: 잔잔한 햇빛(서남쪽 위) + 하늘·바닥 반사광 */
+  const SUN = norm([-0.52, 0.74, 0.42]);
+  const FILL = norm([0.62, 0.22, -0.48]);
+
+  const faces = [];
+  let seed = 23;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function norm(v) { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+
+  const ID = function (x, y, z) { return [x, y, z]; };
+  function mapper(ox, oy, oz, rotY) {
+    const c = Math.cos(rotY), s = Math.sin(rotY);
+    return function (x, y, z) { return [ox + x * c + z * s, oy + y, oz - x * s + z * c]; };
+  }
+
+  /* 면 하나 추가 — Newell 법선 + 바깥쪽 기준점(hint)으로 법선 방향 보정 */
+  function addRaw(pts, colKey, grp, hint, jitScale) {
+    let nx = 0, ny = 0, nz = 0;
+    const m = pts.length;
+    for (let i = 0; i < m; i++) {
+      const a = pts[i], b = pts[(i + 1) % m];
+      nx += (a[1] - b[1]) * (a[2] + b[2]);
+      ny += (a[2] - b[2]) * (a[0] + b[0]);
+      nz += (a[0] - b[0]) * (a[1] + b[1]);
+    }
+    const L = Math.hypot(nx, ny, nz);
+    if (L < 1e-8) return;
+    nx /= L; ny /= L; nz /= L;
+    let cx = 0, cy = 0, cz = 0;
+    for (let i = 0; i < m; i++) { cx += pts[i][0]; cy += pts[i][1]; cz += pts[i][2]; }
+    cx /= m; cy /= m; cz /= m;
+    if (hint) {
+      if (nx * (cx - hint[0]) + ny * (cy - hint[1]) + nz * (cz - hint[2]) < 0) { nx = -nx; ny = -ny; nz = -nz; }
+    }
+    const js = jitScale === undefined ? 1 : jitScale;
+    faces.push({
+      pts: pts, n: [nx, ny, nz], c: [cx, cy, cz],
+      col: PAL[colKey] || colKey, g: grp,
+      jit: (rnd() * 2 - 1) * 0.032 * js
+    });
+  }
+
+  /* 직육면체: cy = 밑면 y */
+  function box(M, cx, cy, cz, w, h, d, col, grp, opt) {
+    const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy, y1 = cy + h, z0 = cz - d / 2, z1 = cz + d / 2;
+    const v = [M(x0, y0, z0), M(x1, y0, z0), M(x1, y1, z0), M(x0, y1, z0),
+               M(x0, y0, z1), M(x1, y0, z1), M(x1, y1, z1), M(x0, y1, z1)];
+    const ctr = M(cx, cy + h / 2, cz);
+    addRaw([v[0], v[1], v[2], v[3]], col, grp, ctr);          // 뒤(-z)
+    addRaw([v[5], v[4], v[7], v[6]], col, grp, ctr);          // 앞(+z)
+    addRaw([v[4], v[0], v[3], v[7]], col, grp, ctr);          // 왼(-x)
+    addRaw([v[1], v[5], v[6], v[2]], col, grp, ctr);          // 오른(+x)
+    addRaw([v[3], v[2], v[6], v[7]], col, grp, ctr);          // 위
+    if (opt && opt.bottom) addRaw([v[4], v[5], v[1], v[0]], col, grp, ctr); // 아래
+  }
+
+  /* ══════════════ 치수 ══════════════ */
+  const HL = 7.75 / 27;          // 층단 한 단 높이 (약 0.287m)
+  const Y0 = 0.79;               // 기단 위 = 원통부 시작
+  const WIN_HALF = 0.475;        // 창문 반폭 (≈95cm 정방형)
+
+  /* 1~27단 반지름 — 밑 둘레 16m → 14단 11.7m → 27단 9.2m, 꼭대기에서 살짝 벌어짐 */
+  function rAt(t) {
+    let r = 1.464 + 0.00978 * Math.pow(Math.max(0, 27 - t), 1.443);
+    if (t > 23) r *= 1 + 0.040 * Math.pow((t - 23) / 4, 2);   // 꼭대기에서 살짝 벌어지는 곡선
+    return r;
+  }
+
+  /* 1~27단 석재 수 (홍사준 실측 분포 · 합계 362매) */
+  const STONES = [16, 15, 15, 16, 16, 15, 18, 15, 15, 14, 14, 13, 11, 10, 11, 11, 11, 11, 9, 10, 13, 12, 14, 14, 14, 14, 15];
+
+  /* ══════════════ 사각 2단 기단 (base) ══════════════ */
+  box(ID, 0, 0.00, 0, 5.46, 0.10, 5.46, 'dark', 'base');     // 지대석 밑단
+  box(ID, 0, 0.10, 0, 5.36, 0.30, 5.36, 'mid', 'base');      // 지대석 (위 0.40)
+  box(ID, 0, 0.40, 0, 4.92, 0.39, 4.92, 'dark', 'base');     // 상단 기단석 안쪽 몸체
+  for (let k = 0; k < 4; k++) {                              // 상단 기단석 — 면마다 판석 3장 (12장)
+    const M = mapper(0, 0, 0, k * Math.PI / 2);
+    for (let i = -1; i <= 1; i++) {
+      box(M, i * 1.725, 0.40, 2.515, 1.70, 0.39, 0.13, 'light', 'base');
+    }
+  }
+
+  /* ══════════════ 원통부 — 부채꼴 화강암 27단 ══════════════ */
+  function grpOf(k) { return k <= 12 ? 'low' : (k <= 15 ? 'win' : 'up'); }
+
+  for (let k = 1; k <= 27; k++) {
+    const grp = grpOf(k);
+    const y0 = Y0 + (k - 1) * HL, y1 = y0 + HL;
+    const rb = rAt(k - 1), rt = rAt(k);
+    const n = STONES[k - 1];
+    const inWin = (k >= 13 && k <= 15);
+    const gap = inWin ? Math.asin((WIN_HALF + 0.105) / ((rb + rt) / 2)) : 0;
+    const ph = inWin ? 0 : (k % 2 ? 0.5 : 0) * (2 * Math.PI / n) + (rnd() - 0.5) * 0.10;
+    const a0 = ph + gap, span = 2 * Math.PI - 2 * gap;
+    for (let j = 0; j < n; j++) {
+      const ta = a0 + j * span / n, tb = a0 + (j + 1) * span / n;
+      const rj = (rnd() * 2 - 1) * 0.014;
+      const q = [
+        [Math.sin(ta) * (rb + rj), y0, Math.cos(ta) * (rb + rj)],
+        [Math.sin(tb) * (rb + rj), y0, Math.cos(tb) * (rb + rj)],
+        [Math.sin(tb) * (rt + rj), y1, Math.cos(tb) * (rt + rj)],
+        [Math.sin(ta) * (rt + rj), y1, Math.cos(ta) * (rt + rj)]
+      ];
+      const col = rnd() < 0.16 ? 'light' : 'main';
+      addRaw(q, col, grp, [0, (y0 + y1) / 2, 0], 1.05);
+    }
+  }
+
+  /* 13~27단 안쪽 벽면(속이 빈 위쪽) + 12단 위 흙·자갈 채움 면 */
+  for (let k = 13; k <= 27; k++) {
+    const grp = grpOf(k);
+    const y0 = Y0 + (k - 1) * HL, y1 = y0 + HL;
+    const rb = rAt(k - 1) - 0.30, rt = rAt(k) - 0.30;
+    const inWin = (k <= 15);
+    const gap = inWin ? Math.asin(WIN_HALF / ((rb + rt) / 2)) : 0;
+    const n = 12;
+    const a0 = gap, span = 2 * Math.PI - 2 * gap;
+    for (let j = 0; j < n; j++) {
+      const ta = a0 + j * span / n, tb = a0 + (j + 1) * span / n;
+      const q = [
+        [Math.sin(ta) * rb, y0, Math.cos(ta) * rb],
+        [Math.sin(tb) * rb, y0, Math.cos(tb) * rb],
+        [Math.sin(tb) * rt, y1, Math.cos(tb) * rt],
+        [Math.sin(ta) * rt, y1, Math.cos(ta) * rt]
+      ];
+      const tm = (ta + tb) / 2;
+      addRaw(q, 'shade', grp, [Math.sin(tm) * (rt + 1.2), (y0 + y1) / 2, Math.cos(tm) * (rt + 1.2)], 0.5);
+    }
+  }
+  (function fillTop() {
+    const yf = Y0 + 12 * HL, rf = rAt(12) - 0.29, poly = [];
+    for (let i = 0; i < 16; i++) { const a = i / 16 * 2 * Math.PI; poly.push([Math.sin(a) * rf, yf, Math.cos(a) * rf]); }
+    addRaw(poly, 'soil', 'low', [0, yf - 1, 0], 0.8);
+  })();
+
+  /* ══════════════ 남쪽 창문 (13~15단 · win) ══════════════ */
+  const wy0 = Y0 + 12 * HL, wy1 = wy0 + 3 * HL;
+  const rWin = rAt(13.5);
+  (function windowSouth() {
+    box(ID, 0, wy0, rWin - 0.19, 1.34, 0.14, 0.62, 'light', 'win');            // 창 아래 평판석(문지방)
+    for (const sx of [-1, 1]) {
+      box(ID, sx * 0.54, wy0, rWin - 0.16, 0.13, 3 * HL, 0.36, 'light', 'win'); // 문설주
+    }
+    box(ID, 0, wy0 + 0.02, rWin - 0.58, 1.10, 3 * HL + 0.06, 0.05, 'hole', 'win'); // 어두운 창 속
+    box(ID, 0, wy0 + 0.02, rWin - 0.34, 0.96, 0.05, 0.50, 'soil', 'win');       // 문턱 안쪽 흙
+  })();
+
+  /* 19~20단 · 25~26단 — 장대석(井자) 끝이 원통 밖으로 뚫고 나온 부분 */
+  function beamEnds(k0, k1) {
+    const y0 = Y0 + (k0 - 1) * HL, y1 = Y0 + k1 * HL;
+    const r = rAt((k0 - 1 + k1) / 2);
+    for (const th of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+      const M = mapper(0, 0, 0, th);
+      box(M, 0, y0 + 0.02, r + 0.035, 0.30, (y1 - y0) - 0.04, 0.16, 'light', 'up');
+    }
+  }
+  beamEnds(19, 20);
+  beamEnds(25, 26);
+
+  /* ══════════════ 정상부 — 우물 정(井)자 정자석 2단 (up) ══════════════ */
+  const y27 = Y0 + 27 * HL;      // 8.54
+  box(ID, 0.66, y27 - 0.07, 0, 1.30, 0.07, 2.10, 'mid', 'up');                 // 27단 동쪽 절반 판석
+  const ZH = 0.315, ZL = 3.06, ZW = 0.32, ZI = 1.26;
+  /* 아래 단 — 동서(긴 돌) × 남북(가로 돌) */
+  for (const sz of [-1, 1]) box(ID, 0, y27, sz * ZI, ZL, ZH, ZW, 'main', 'up');
+  for (const sx of [-1, 1]) box(ID, sx * ZI, y27, 0, ZW, ZH, ZL - 2 * ZW, 'main', 'up');
+  /* 위 단 — 남북(긴 돌) × 동서(가로 돌) */
+  for (const sx of [-1, 1]) box(ID, sx * ZI, y27 + ZH, 0, ZW, ZH, ZL, 'light', 'up');
+  for (const sz of [-1, 1]) box(ID, 0, y27 + ZH, sz * ZI, ZL - 2 * ZW, ZH, ZW, 'light', 'up');
+  const TOP_Y = y27 + 2 * ZH;    // 9.17
+
+  /* ══════════════ 면 색(고정 조명 셰이딩) 계산 ══════════════ */
+  for (let i = 0; i < faces.length; i++) {
+    const f = faces[i], n = f.n;
+    const d = Math.max(0, n[0] * SUN[0] + n[1] * SUN[1] + n[2] * SUN[2]);
+    const fl = Math.max(0, n[0] * FILL[0] + n[1] * FILL[1] + n[2] * FILL[2]);
+    const hemi = 0.5 + 0.5 * n[1];
+    const amb = 0.40 + 0.05 * hemi + f.jit;
+    const sun = 0.62 * d + 0.10 * fl;
+    const c = f.col;
+    let r = Math.round(c[0] * (amb * 0.90 + sun * 1.08) + 4);
+    let g = Math.round(c[1] * (amb * 0.98 + sun * 1.00) + 3);
+    let b = Math.round(c[2] * (amb * 1.08 + sun * 0.88) + 2);
+    r = Math.min(255, r); g = Math.min(255, g); b = Math.min(255, b);
+    f.fill = 'rgb(' + r + ',' + g + ',' + b + ')';
+    f.stroke = 'rgb(' + Math.round(r * 0.86) + ',' + Math.round(g * 0.86) + ',' + Math.round(b * 0.86) + ')';
+    f.col = null; f.jit = 0;
+  }
+
+  /* ══════════════ 핵심 시험 포인트 핀 3개 ══════════════ */
+  const pins = [
+    {
+      id: 1, short: '선덕여왕', side: 'left', a: [-1.50, 3.25, 1.50], g: 'low', n: [-0.707, 0.06, 0.707],
+      tag: '출제 1순위', title: '선덕여왕 때 세운 현존 동양 최고의 천문대',
+      body: '『삼국유사』에 신라 선덕여왕(재위 632~647) 때 쌓았다는 기록이 있다. 현존하는 동양에서 가장 오래된 천문대다.',
+      one: '선덕여왕 · 국보 제31호 · 현존 동양 최고(最古) 천문대'
+    },
+    {
+      id: 2, short: '27단·정자석', side: 'right', a: [0.10, 8.86, 1.40], g: 'up', n: [0, 0.15, 1],
+      tag: '출제 1순위', title: '술병 모양 27단 + 우물 정(井)자 정자석',
+      body: '부채꼴 화강암을 27단으로 쌓아 아래가 넓고 위로 좁아지는 병 모양을 만들었고, 꼭대기에는 긴 돌을 엇걸어 우물 정(井)자 모양 정자석을 두 단 얹었다.',
+      one: '27단 병 모양 + 井자 정자석 — 사각 기단·원형 몸체(천원지방)'
+    },
+    {
+      id: 3, short: '남쪽 창문', side: 'left', a: [-0.58, wy0 + 0.36, rWin + 0.02], g: 'win', n: [0, 0, 1],
+      tag: '구조·암기', title: '남쪽 13~15단 창문 — 아래는 흙·자갈로 채움',
+      body: '남쪽 13~15단 사이에 네모난 창문이 있고, 그 아래 12단까지는 흙과 자갈로 단단히 채워져 있다. 사람은 창문으로 들어가 사다리를 타고 올라가 하늘을 관측했다.',
+      one: '남쪽 13~15단 창문 · 하부 12단은 흙·자갈 채움'
+    }
+  ];
+
+  /* 층별 분해 라벨 (짧은 키워드 4개) */
+  const layers = [
+    { g: 'base', y: 0.40, name: '기단' },
+    { g: 'low', y: 2.45, name: '하부 12단' },
+    { g: 'win', y: 4.66, name: '창문부' },
+    { g: 'up', y: 7.35, name: '상부·정자석' }
+  ];
+
+  const fit = {
+    ty: 4.65, dist: 26, topDist: 26,
+    explodeTy: 6.05, explodeDist: 37,
+    minDist: 8, maxDist: 46,
+    baseLabel: '창문',
+    base: { yaw: -0.30, pitch: 0.10, dist: 13.5, ty: 4.55 }
+  };
+  const ground = { ring: 6.6, shW: 2.9 };
+
+  return { faces: faces, pins: pins, layers: layers, off: OFF, height: Math.round(TOP_Y * 100) / 100, fit: fit, ground: ground };
+})();
+
+</script>
+<script>
+/* ── 첨성대 3D 뷰어: 자체 원근 투영 + 깊이 정렬(Painter's) + 고정 조명 셰이딩 ── */
+(function () {
+  'use strict';
+  const D = window.CHEOMSEONGDAE;
+  const FIT = D.fit, GRD = D.ground || { ring: 5.6, shW: 2.1 };
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const tc = document.createElement('canvas');
+  const tctx = tc.getContext('2d');
+  const stage = document.getElementById('stage');
+  const pinsEl = document.getElementById('pins');
+  const layersEl = document.getElementById('layers');
+  const hudView = document.getElementById('hudView');
+  const hudExplode = document.getElementById('hudExplode');
+
+  let W = 0, H = 0, DPR = 1;
+  let focal = 1, cx0 = 0, cy0 = 0;
+  let eye = [0, 0, 0], fwd = [0, 0, -1], rgt = [1, 0, 0], upv = [0, 1, 0];
+
+  const VIEWS = {
+    front: { yaw: 0, pitch: 0.085, dist: FIT.dist, tx: 0, ty: FIT.ty, tz: 0, label: '정면' },
+    iso: { yaw: -0.62, pitch: 0.20, dist: FIT.dist, tx: 0, ty: FIT.ty, tz: 0, label: '대각선' },
+    top: { yaw: -0.45, pitch: 1.02, dist: FIT.topDist, tx: 0, ty: FIT.ty, tz: 0, label: '위에서' },
+    base: { yaw: FIT.base.yaw, pitch: FIT.base.pitch, dist: FIT.base.dist, tx: 0, ty: FIT.base.ty, tz: 0, label: FIT.baseLabel }
+  };
+  const view = { yaw: VIEWS.iso.yaw, pitch: VIEWS.iso.pitch, dist: VIEWS.iso.dist, tx: 0, ty: VIEWS.iso.ty, tz: 0, explode: 0 };
+
+  /* ── 화강암 알갱이 텍스처(런타임 생성, 외부 이미지 0) ── */
+  function makeGrain() {
+    const c = document.createElement('canvas'); c.width = 180; c.height = 180;
+    const g = c.getContext('2d');
+    let s = 12345;
+    const r = function () { s = (s * 16807) % 2147483647; return s / 2147483647; };
+    for (let i = 0; i < 3600; i++) {
+      const x = r() * 180, y = r() * 180, rad = r() * 1.15 + 0.25;
+      const light = r() < 0.45;
+      g.fillStyle = light ? 'rgba(255,250,238,' + (0.05 + r() * 0.10).toFixed(3) + ')'
+                          : 'rgba(46,36,24,' + (0.05 + r() * 0.11).toFixed(3) + ')';
+      g.beginPath(); g.arc(x, y, rad, 0, 6.2832); g.fill();
+    }
+    for (let i = 0; i < 30; i++) {
+      g.strokeStyle = 'rgba(58,46,30,' + (0.03 + r() * 0.04).toFixed(3) + ')';
+      g.lineWidth = r() * 1.2 + 0.4;
+      const x = r() * 180, y0 = r() * 180, len = 12 + r() * 40;
+      g.beginPath(); g.moveTo(x, y0); g.lineTo(x + (r() * 6 - 3), y0 + len); g.stroke();
+    }
+    return c;
+  }
+  const grainCanvas = makeGrain();
+  let grainPattern = null;
+
+  /* ── 크기 ── */
+  function resize() {
+    const r = stage.getBoundingClientRect();
+    W = Math.max(260, Math.round(r.width));
+    H = Math.max(260, Math.round(r.height));
+    DPR = Math.min(window.devicePixelRatio || 1, 2.5);
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    tc.width = cv.width; tc.height = cv.height;
+    grainPattern = tctx.createPattern(grainCanvas, 'repeat');
+    render();
+  }
+
+  function projPoint(x, y, z) {
+    const dx = x - eye[0], dy = y - eye[1], dz = z - eye[2];
+    const zc = dx * fwd[0] + dy * fwd[1] + dz * fwd[2];
+    if (zc < 0.2) return null;
+    const xc = dx * rgt[0] + dz * rgt[2];
+    const yc = dx * upv[0] + dy * upv[1] + dz * upv[2];
+    return [cx0 + focal * xc / zc, cy0 - focal * yc / zc, zc];
+  }
+
+  /* ── 바닥: 햇빛 웅덩이 · 그림자 · 돌 받침 원 ── */
+  function drawFloor() {
+    const P = projPoint(0, 0, 0);
+    if (!P) return;
+    const sc = focal / view.dist;
+    const flat = Math.max(0.16, Math.sin(Math.max(0.05, view.pitch)));
+    ctx.save();
+    ctx.translate(P[0], P[1]); ctx.scale(1, flat);
+    let rg = ctx.createRadialGradient(0, 0, 0, 0, 0, sc * 6.4);
+    rg.addColorStop(0, 'rgba(236,214,170,0.16)');
+    rg.addColorStop(0.55, 'rgba(236,214,170,0.06)');
+    rg.addColorStop(1, 'rgba(236,214,170,0)');
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, sc * 6.4, 0, 6.2832); ctx.fill();
+    ctx.restore();
+
+    const S1 = projPoint(4.4, 0, -2.8);
+    if (S1) {
+      const mx = (P[0] + S1[0]) / 2, my = (P[1] + S1[1]) / 2;
+      const ang = Math.atan2(S1[1] - P[1], S1[0] - P[0]);
+      const len = Math.hypot(S1[0] - P[0], S1[1] - P[1]) / 2 + sc * 1.3;
+      const wid = sc * GRD.shW;
+      ctx.save();
+      ctx.translate(mx, my); ctx.rotate(ang); ctx.scale(len, wid);
+      rg = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+      rg.addColorStop(0, 'rgba(0,0,0,0.50)');
+      rg.addColorStop(0.55, 'rgba(0,0,0,0.24)');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, 1, 0, 6.2832); ctx.fill();
+      ctx.restore();
+    }
+    ctx.save();
+    ctx.translate(P[0], P[1]); ctx.scale(1, flat);
+    rg = ctx.createRadialGradient(0, 0, 0, 0, 0, sc * 3.4);
+    rg.addColorStop(0, 'rgba(0,0,0,0.52)');
+    rg.addColorStop(0.62, 'rgba(0,0,0,0.22)');
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, sc * 3.4, 0, 6.2832); ctx.fill();
+    ctx.restore();
+
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i <= 56; i++) {
+      const a = i / 56 * 6.2832;
+      const q = projPoint(Math.sin(a) * GRD.ring, 0, Math.cos(a) * GRD.ring);
+      if (!q) continue;
+      if (!started) { ctx.moveTo(q[0], q[1]); started = true; } else ctx.lineTo(q[0], q[1]);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(226,214,190,0.13)'; ctx.lineWidth = 1.2; ctx.stroke();
+  }
+
+  /* ── 본 렌더 ── */
+  function render() {
+    if (!W || !H) return;
+    const cps = Math.cos(view.pitch), sps = Math.sin(view.pitch);
+    const cys = Math.cos(view.yaw), sys = Math.sin(view.yaw);
+    const d = view.dist;
+    eye = [view.tx + d * cps * sys, view.ty + d * sps, view.tz + d * cps * cys];
+    let fx = view.tx - eye[0], fy = view.ty - eye[1], fz = view.tz - eye[2];
+    const fl = Math.hypot(fx, fy, fz) || 1;
+    fx /= fl; fy /= fl; fz /= fl;
+    fwd = [fx, fy, fz];
+    let rx = -fz, rz = fx;
+    const rl = Math.hypot(rx, rz) || 1;
+    rx /= rl; rz /= rl;
+    rgt = [rx, 0, rz];
+    upv = [0 * fz - rz * fy, rz * fx - rx * fz, rx * fy - 0 * fx];
+
+    focal = 1.98 * H;
+    cx0 = W / 2; cy0 = H / 2;
+
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    drawFloor();
+
+    tctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    tctx.clearRect(0, 0, W, H);
+
+    const faces = D.faces;
+    const list = [];
+    for (let i = 0; i < faces.length; i++) {
+      const f = faces[i];
+      const off = view.explode * D.off[f.g];
+      const ccx = f.c[0], ccy = f.c[1] + off, ccz = f.c[2];
+      const n = f.n;
+      if (n[0] * (eye[0] - ccx) + n[1] * (eye[1] - ccy) + n[2] * (eye[2] - ccz) <= 0) continue;
+      const dvx = ccx - eye[0], dvy = ccy - eye[1], dvz = ccz - eye[2];
+      const depth = dvx * fx + dvy * fy + dvz * fz;
+      if (depth < 0.5) continue;
+      const pts = f.pts, m = pts.length;
+      const sx = new Array(m), sy = new Array(m);
+      let ok = true;
+      for (let k = 0; k < m; k++) {
+        const p = pts[k];
+        const dx = p[0] - eye[0], dy = p[1] + off - eye[1], dz = p[2] - eye[2];
+        const zc = dx * fx + dy * fy + dz * fz;
+        if (zc < 0.25) { ok = false; break; }
+        const xc = dx * rx + dz * rz;
+        const yc = dx * upv[0] + dy * upv[1] + dz * upv[2];
+        sx[k] = cx0 + focal * xc / zc;
+        sy[k] = cy0 - focal * yc / zc;
+      }
+      if (!ok) continue;
+      list.push({ sx: sx, sy: sy, depth: depth, fill: f.fill, stroke: f.stroke });
+    }
+    list.sort(function (a, b) { return b.depth - a.depth; });
+    for (let i = 0; i < list.length; i++) {
+      const q = list[i];
+      tctx.beginPath();
+      tctx.moveTo(q.sx[0], q.sy[0]);
+      for (let k = 1; k < q.sx.length; k++) tctx.lineTo(q.sx[k], q.sy[k]);
+      tctx.closePath();
+      tctx.fillStyle = q.fill; tctx.fill();
+      tctx.strokeStyle = q.stroke; tctx.lineWidth = 0.65; tctx.lineJoin = 'round'; tctx.stroke();
+    }
+    if (grainPattern) {
+      tctx.save();
+      tctx.setTransform(1, 0, 0, 1, 0, 0);
+      tctx.globalCompositeOperation = 'source-atop';
+      tctx.fillStyle = grainPattern;
+      tctx.fillRect(0, 0, tc.width, tc.height);
+      tctx.restore();
+    }
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(tc, 0, 0);
+    ctx.restore();
+
+    updateOverlay();
+  }
+
+  /* ── 핀·층 라벨 DOM ── */
+  const pinEls = [];
+  const chipEls = [];
+  D.pins.forEach(function (p) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pin'; b.dataset.pin = String(p.id);
+    b.setAttribute('aria-label', '시험 포인트 ' + p.id + ': ' + p.title);
+    b.innerHTML = '<span class="pdot">' + p.id + '</span><span class="plbl">' + p.short + '</span>';
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); selectPin(p.id, false); });
+    pinsEl.appendChild(b); pinEls.push(b);
+
+    const c = document.createElement('button');
+    c.type = 'button'; c.className = 'pchip'; c.dataset.pin = String(p.id);
+    c.setAttribute('aria-label', '시험 포인트 ' + p.id + ': ' + p.short);
+    c.innerHTML = '<b>' + p.id + '</b>' + p.short;
+    c.addEventListener('click', function () { selectPin(p.id, true); });
+    document.getElementById('pinchips').appendChild(c); chipEls.push(c);
+  });
+  const layerEls = D.layers.map(function (L) {
+    const s = document.createElement('span'); s.className = 'lname'; s.textContent = L.name;
+    layersEl.appendChild(s); return s;
+  });
+
+  function updateOverlay() {
+    for (let i = 0; i < D.pins.length; i++) {
+      const p = D.pins[i], el = pinEls[i];
+      const off = view.explode * D.off[p.g];
+      const ax = p.a[0], ay = p.a[1] + off, az = p.a[2];
+      const facing = (p.n[0] * (eye[0] - ax) + p.n[1] * (eye[1] - ay) + p.n[2] * (eye[2] - az)) > 0;
+      const pr = projPoint(ax, ay, az);
+      if (!pr || pr[2] < 0.5) { el.style.display = 'none'; continue; }
+      el.style.display = '';
+      el.style.transform = 'translate(' + pr[0].toFixed(1) + 'px,' + pr[1].toFixed(1) + 'px)';
+      el.classList.toggle('behind', !facing);
+      let flip = (p.side || (pr[0] > W * 0.5 ? 'left' : 'right')) === 'left';
+      const lw = (p.short ? p.short.length : 5) * 12 + 24;
+      if (flip && pr[0] - 36 - lw < 4) flip = false;
+      else if (!flip && pr[0] + 36 + lw > W - 4) flip = true;
+      el.classList.toggle('left', flip);
+    }
+    const showL = view.explode > 0.42;
+    for (let i = 0; i < D.layers.length; i++) {
+      const L = D.layers[i], el = layerEls[i];
+      const off = view.explode * D.off[L.g];
+      const pr = projPoint(0, L.y + off, 0);
+      if (!pr) { el.classList.remove('show'); continue; }
+      const pxOff = focal * 4.4 / pr[2];
+      el.style.transform = 'translate(' + (pr[0] - pxOff).toFixed(1) + 'px,' + pr[1].toFixed(1) + 'px) translate(-100%,-50%)';
+      el.classList.toggle('show', showL);
+    }
+  }
+
+  /* ── 애니메이션·자동 회전 ── */
+  let rafId = 0;
+  let anim = null;
+  let autoRotate = false, autoLast = 0;
+  function requestRender() { if (!rafId) rafId = requestAnimationFrame(tick); }
+
+  function tick(now) {
+    rafId = 0;
+    let again = false;
+    if (anim) {
+      const t = Math.min(1, (now - anim.t0) / anim.dur);
+      const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const ks = ['yaw', 'pitch', 'dist', 'tx', 'ty', 'tz', 'explode'];
+      for (let i = 0; i < ks.length; i++) { const k = ks[i]; view[k] = anim.from[k] + (anim.to[k] - anim.from[k]) * e; }
+      if (t < 1) again = true; else anim = null;
+    }
+    if (autoRotate && !anim) {
+      const dt = autoLast ? Math.min(0.06, (now - autoLast) / 1000) : 0.016;
+      view.yaw -= dt * 0.42;
+      again = true;
+    }
+    autoLast = now;
+    render();
+    if (again) requestRender(); else autoLast = 0;
+  }
+
+  function animateTo(target, dur, label) {
+    const to = Object.assign({}, view, target);
+    let dyaw = to.yaw - view.yaw;
+    while (dyaw > Math.PI) dyaw -= 2 * Math.PI;
+    while (dyaw < -Math.PI) dyaw += 2 * Math.PI;
+    to.yaw = view.yaw + dyaw;
+    anim = { from: Object.assign({}, view), to: to, t0: performance.now(), dur: dur || 620 };
+    if (label) hudView.innerHTML = '<b>' + label + '</b> 시점 · 360°';
+    requestRender();
+  }
+
+  /* ── 시점 프리셋 ── */
+  const viewBtns = Array.prototype.slice.call(document.querySelectorAll('[data-preset]'));
+  function setViewBtn(name) {
+    viewBtns.forEach(function (b) {
+      const on = b.dataset.preset === name;
+      b.classList.toggle('on', on);
+      if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    });
+  }
+  viewBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      const name = b.dataset.preset;
+      const v = VIEWS[name];
+      if (!v) return;
+      stopAuto();
+      animateTo({ yaw: v.yaw, pitch: v.pitch, dist: v.dist, tx: v.tx, ty: v.ty, tz: v.tz }, 620, v.label);
+      setViewBtn(name);
+    });
+  });
+
+  /* ── 층별 분해 / 자동 회전 ── */
+  const btnExplode = document.getElementById('btnExplode');
+  const btnAuto = document.getElementById('btnAuto');
+  let explodeOn = false;
+  btnExplode.addEventListener('click', function () {
+    explodeOn = !explodeOn;
+    btnExplode.setAttribute('aria-pressed', String(explodeOn));
+    hudExplode.hidden = !explodeOn;
+    if (explodeOn) {
+      animateTo({ explode: 1, tx: 0, tz: 0, ty: FIT.explodeTy, dist: Math.max(view.dist, FIT.explodeDist),
+        pitch: Math.min(Math.max(view.pitch, 0.14), 0.62) }, 700, null);
+    } else {
+      animateTo({ explode: 0, tx: 0, tz: 0, ty: FIT.ty, dist: Math.min(view.dist, FIT.dist),
+        pitch: Math.min(Math.max(view.pitch, 0.10), 1.1) }, 700, null);
+    }
+  });
+  function stopAuto() {
+    if (autoRotate) { autoRotate = false; btnAuto.setAttribute('aria-pressed', 'false'); }
+  }
+  btnAuto.addEventListener('click', function () {
+    autoRotate = !autoRotate;
+    btnAuto.setAttribute('aria-pressed', String(autoRotate));
+    autoLast = 0;
+    if (autoRotate) requestRender();
+  });
+
+  /* ── 확대/축소 ── */
+  function zoomBy(f) {
+    anim = null;
+    view.dist = Math.min(FIT.maxDist, Math.max(FIT.minDist, view.dist * f));
+    requestRender();
+  }
+  document.getElementById('zin').addEventListener('click', function () { zoomBy(0.84); });
+  document.getElementById('zout').addEventListener('click', function () { zoomBy(1 / 0.84); });
+
+  /* ── 드래그 회전 · 핀치 확대 · 휠 ── */
+  const ptrs = new Map();
+  let drag = null, pinchDist = 0;
+  cv.addEventListener('pointerdown', function (e) {
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 1) {
+      drag = { x: e.clientX, y: e.clientY, moved: 0, custom: false };
+      anim = null;
+      stopAuto();
+    } else if (ptrs.size === 2) {
+      const a = Array.from(ptrs.values());
+      pinchDist = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      drag = null;
+    }
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!ptrs.has(e.pointerId)) return;
+    const prev = ptrs.get(e.pointerId);
+    const cur = { x: e.clientX, y: e.clientY };
+    ptrs.set(e.pointerId, cur);
+    if (ptrs.size === 1 && drag) {
+      const dx = cur.x - prev.x, dy = cur.y - prev.y;
+      drag.moved += Math.abs(dx) + Math.abs(dy);
+      if (drag.moved > 4) {
+        view.yaw -= dx * 0.0082;
+        view.pitch = Math.min(1.32, Math.max(-0.05, view.pitch + dy * 0.0052));
+        if (!drag.custom) { drag.custom = true; setViewBtn('custom'); }
+        requestRender();
+      }
+    } else if (ptrs.size === 2) {
+      const a = Array.from(ptrs.values());
+      const nd = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y);
+      if (pinchDist > 0 && nd > 0) {
+        view.dist = Math.min(FIT.maxDist, Math.max(FIT.minDist, view.dist * pinchDist / nd));
+        requestRender();
+      }
+      pinchDist = nd;
+    }
+  });
+  function endPtr(e) {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.delete(e.pointerId);
+    if (ptrs.size === 0) { drag = null; pinchDist = 0; }
+    else if (ptrs.size === 1) {
+      const a = Array.from(ptrs.values())[0];
+      drag = { x: a.x, y: a.y, moved: 99, custom: true };
+      pinchDist = 0;
+    }
+  }
+  cv.addEventListener('pointerup', endPtr);
+  cv.addEventListener('pointercancel', endPtr);
+  stage.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    anim = null;
+    view.dist = Math.min(FIT.maxDist, Math.max(FIT.minDist, view.dist * Math.exp(e.deltaY * 0.0011)));
+    requestRender();
+  }, { passive: false });
+  cv.addEventListener('dblclick', function () {
+    stopAuto();
+    animateTo({ yaw: VIEWS.iso.yaw, pitch: VIEWS.iso.pitch, dist: VIEWS.iso.dist, tx: 0, ty: VIEWS.iso.ty, tz: 0 }, 620, VIEWS.iso.label);
+    setViewBtn('iso');
+  });
+
+  /* ── 핀 설명 카드 ── */
+  const pcEl = document.getElementById('pincard');
+  const pcNum = document.getElementById('pcNum');
+  const pcTag = document.getElementById('pcTag');
+  const pcTitle = document.getElementById('pcTitle');
+  const pcBody = document.getElementById('pcBody');
+  const pcOne = document.getElementById('pcOne');
+  let activePin = null;
+
+  function selectPin(id, fromChip) {
+    const p = D.pins.find(function (x) { return x.id === id; });
+    if (!p) return;
+    if (activePin === id) { closePin(); return; }
+    activePin = id;
+    pcEl.classList.remove('empty');
+    pcNum.textContent = String(p.id);
+    pcTag.textContent = p.tag;
+    pcTitle.textContent = p.title;
+    pcBody.textContent = p.body;
+    pcOne.textContent = p.one;
+    pinEls.forEach(function (el) { el.classList.toggle('on', el.dataset.pin === String(id)); });
+    chipEls.forEach(function (el) { el.classList.toggle('on', el.dataset.pin === String(id)); });
+    if (fromChip && window.matchMedia('(max-width: 979px)').matches) {
+      try { pcEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (err) {}
+    }
+  }
+  function closePin() {
+    activePin = null;
+    pcEl.classList.add('empty');
+    pcNum.textContent = '';
+    pcTag.textContent = '';
+    pcTitle.textContent = '핀이나 이름 단추를 누르면 시험 포인트 설명이 여기에 표시됩니다.';
+    pcBody.textContent = '';
+    pcOne.textContent = '';
+    pinEls.forEach(function (el) { el.classList.remove('on'); });
+    chipEls.forEach(function (el) { el.classList.remove('on'); });
+  }
+  document.getElementById('pcClose').addEventListener('click', closePin);
+
+  /* ── OX 3문제 (localStorage에 선택 저장) ── */
+  const OX = [
+    { a: 'o', exp: '첨성대는 《삼국유사》에 선덕여왕 때 쌓았다는 기록이 있는 국보 제31호로, 현존하는 동양 최고(最古)의 천문대입니다.' },
+    { a: 'x', exp: '사각 기단 + 원통형 몸체는 맞지만, 몸체는 아래가 넓고 위로 갈수록 좁아집니다(술병 모양). 사각 기단과 원형 몸체로 천원지방(天圓地方)을 상징합니다.' },
+    { a: 'o', exp: '남쪽 13~15단 사이에 정방형 창문이 있고, 그 아래 12단까지는 흙과 자갈로 채워져 있습니다. 사람은 창문으로 들어가 사다리로 올라가 관측했습니다.' }
+  ];
+  const OXKEY = 'cheomseongdae.ox.';
+  const qEls = Array.prototype.slice.call(document.querySelectorAll('#oxList .q'));
+
+  function applyAnswer(li, ans) {
+    const qi = +li.dataset.q, q = OX[qi];
+    li.classList.add('done');
+    li.querySelectorAll('.ob').forEach(function (b) {
+      const a = b.dataset.a;
+      b.disabled = true;
+      b.classList.toggle('correct', a === q.a);
+      b.classList.toggle('wrong', a === ans && a !== q.a);
+      b.classList.toggle('fade', a !== q.a && a !== ans);
+    });
+    const fb = li.querySelector('.qfb');
+    const ok = ans === q.a;
+    fb.hidden = false;
+    fb.className = 'qfb ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = '<b>' + (ok ? '정답!' : '오답 — 정답은 ' + q.a.toUpperCase()) + '</b> ' + q.exp;
+  }
+  function score() {
+    let n = 0;
+    qEls.forEach(function (li) { if (li.dataset.ok === '1') n++; });
+    document.getElementById('oxScore').textContent = '3문제 중 ' + n + '개 정답';
+  }
+  qEls.forEach(function (li) {
+    const qi = +li.dataset.q;
+    li.querySelectorAll('.ob').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (li.classList.contains('done')) return;
+        const ans = b.dataset.a;
+        li.dataset.ok = (ans === OX[qi].a) ? '1' : '0';
+        applyAnswer(li, ans);
+        try { localStorage.setItem(OXKEY + qi, ans); } catch (err) {}
+        score();
+      });
+    });
+    let saved = null;
+    try { saved = localStorage.getItem(OXKEY + qi); } catch (err) {}
+    if (saved === 'o' || saved === 'x') {
+      li.dataset.ok = (saved === OX[qi].a) ? '1' : '0';
+      applyAnswer(li, saved);
+    }
+  });
+  score();
+  document.getElementById('oxReset').addEventListener('click', function () {
+    qEls.forEach(function (li) {
+      li.classList.remove('done'); li.dataset.ok = '';
+      li.querySelectorAll('.ob').forEach(function (b) { b.disabled = false; b.className = 'ob'; });
+      const fb = li.querySelector('.qfb'); fb.hidden = true; fb.textContent = '';
+      try { localStorage.removeItem(OXKEY + li.dataset.q); } catch (err) {}
+    });
+    score();
+  });
+
+  /* ── 키보드 ── */
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+    if (e.key === 'ArrowLeft') { stopAuto(); view.yaw += 0.12; setViewBtn('custom'); requestRender(); }
+    else if (e.key === 'ArrowRight') { stopAuto(); view.yaw -= 0.12; setViewBtn('custom'); requestRender(); }
+    else if (e.key === 'ArrowUp') { stopAuto(); view.pitch = Math.min(1.3, view.pitch + 0.08); requestRender(); }
+    else if (e.key === 'ArrowDown') { stopAuto(); view.pitch = Math.max(-0.05, view.pitch - 0.08); requestRender(); }
+    else if (e.key === '+' || e.key === '=') zoomBy(0.86);
+    else if (e.key === '-') zoomBy(1 / 0.86);
+  });
+
+  /* ── 시작 ── */
+  if (window.ResizeObserver) new ResizeObserver(function () { resize(); }).observe(stage);
+  window.addEventListener('resize', function () { resize(); });
+  resize();
+  selectPin(1, false);
+
+  window.__lab = { view: view, render: render, pins: D.pins, faces: D.faces, selectPin: selectPin, name: 'cheomseongdae',
+    get anim() { return anim; } };
+})();
+
+</script>
+</body>
+</html>

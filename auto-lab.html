@@ -965,6 +965,8 @@ var LEGACY_TAB={boost:'engine',ac:'elec'};
 function showTab(name){
   if(LEGACY_TAB[name]) name=LEGACY_TAB[name];
   if(TABS.indexOf(name)<0) name='engine';
+  /* 탭을 바꾸면 재생 중인 AI 음성 도슨트를 즉시 정지 */
+  if(typeof window.__docentStop==='function') window.__docentStop();
   TABS.forEach(function(t){
     var p=$('#panel-'+t), b=$('#tab-'+t);
     var on=(t===name);
@@ -3078,13 +3080,15 @@ setTimeout(function(){
     else if(st==='error'){ di.textContent='⚠'; lbl.textContent=(LOCAL ? '음성을 불러오지 못했어요' : '음성은 usannote.com에서 들려요'); }
     else { di.textContent='🔊'; lbl.textContent=b.getAttribute('data-idle'); }
   }
-  function stop(){
+  function stop(resetTime){
     seq++;
-    if(!audio.paused){ try{ audio.pause(); }catch(e){} }
+    try{ audio.pause(); if(resetTime) audio.currentTime=0; }catch(e){}
     clearGlow();
     if(curBtn && curBtn.getAttribute('data-state')==='playing') setBtn(curBtn,'idle');
-    curId=null;
+    curId=null; curCard=null; curBtn=null;
   }
+  /* 탭 전환 등 화면 밖으로 나갈 때 재생 중인 도슨트를 즉시 멈춘다 */
+  window.__docentStop = function(){ stop(true); };
   function play(btn){
     var id=btn.getAttribute('data-docent-btn');
     var card=btn.closest ? btn.closest('.card') : null;
@@ -3116,7 +3120,7 @@ setTimeout(function(){
           b.querySelector('.dlbl').textContent=lbl;
           setBtn(b,'idle');
           b.addEventListener('click', function(){
-            if(curBtn===b && curId===id && !audio.paused){ stop(); return; }
+            if(curBtn===b && curId===id && !audio.paused){ stop(true); return; }
             play(b);
           });
           box.appendChild(b);
