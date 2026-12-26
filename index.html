@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우산노트 | 자격증 요약집 · 인터랙티브 지도</title>
-<meta name="description" content="쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산노트. 드론·자동차·산업안전·한국사 핵심 요약, CBT 모의고사, 인터랙티브 시뮬레이터·영토 지도.">
+<meta name="description" content="쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산노트. 드론·자동차·한국사 핵심 요약, CBT 모의고사, 인터랙티브 시뮬레이터·영토 지도.">
 <meta name="theme-color" content="#0f2942">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="우산노트">
 <meta property="og:title" content="우산노트 | 자격증 요약집 · 인터랙티브 지도">
-<meta property="og:description" content="쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산노트. 드론·자동차·산업안전·한국사 핵심 요약 · CBT 모의고사 · 인터랙티브 시뮬레이터·영토 지도 · 2027 시험일정 실시간 D-day. 자격증 학습 참고자료.">
+<meta property="og:description" content="쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산노트. 드론·자동차·한국사 핵심 요약 · CBT 모의고사 · 인터랙티브 시뮬레이터·영토 지도. 자격증 학습 참고자료.">
 <meta property="og:image" content="https://usannote.com/img/preview-p1.webp">
 <meta property="og:url" content="https://usannote.com/">
 <meta name="application-name" content="우산노트">
@@ -65,6 +65,10 @@ button{font:inherit}
 .cat[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .cat .soon{font-size:10.5px;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--amber);color:var(--amber-ink)}
 .cat[aria-selected="true"] .soon{background:rgba(255,255,255,.18);color:#ffe9a6}
+@media (max-width:520px){
+  .cats{gap:6px;padding:8px 12px}
+  .cat{flex:1 1 0;justify-content:center;min-width:0;padding:0 6px;gap:4px;font-size:13px;letter-spacing:-.03em}
+}
 
 /* ── 히어로 ── */
 .hero{position:relative;overflow:hidden;border-radius:26px;padding:32px 28px 26px;color:#fff;margin-top:18px;
@@ -305,11 +309,8 @@ footer p{margin:4px 0}
 <nav class="catbar" aria-label="자격증 분류">
   <div class="cats" role="tablist">
     <button class="cat" role="tab" id="tab-drone" aria-controls="panel-drone" aria-selected="true" data-panel="panel-drone">✈️ 항공·드론</button>
-    <button class="cat" role="tab" id="tab-exam" aria-controls="panel-exam" aria-selected="false" data-panel="panel-exam">📅 2027 시험일정</button>
     <button class="cat" role="tab" id="tab-auto" aria-controls="panel-auto" aria-selected="false" data-panel="panel-auto">🚗 자동차·기계</button>
-    <button class="cat" role="tab" id="tab-safety" aria-controls="panel-safety" aria-selected="false" data-panel="panel-safety">🦺 안전·기술기사</button>
     <button class="cat" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="false" data-panel="panel-history">📚 한국사·교양</button>
-    <button class="cat" role="tab" id="tab-realestate" aria-controls="panel-realestate" aria-selected="false" data-panel="panel-realestate">🏠 부동산·법령 <span class="soon">예정</span></button>
   </div>
 </nav>
 
@@ -328,12 +329,6 @@ footer p{margin:4px 0}
         <li><span>검증 기준일</span><strong>2026-12-26</strong></li>
       </ul>
     </div>
-
-    <a class="dday-strip" href="#exam" data-goto="panel-exam" aria-label="2027 시험일정 · 실시간 D-day 보기">
-      <span class="ds-ico" aria-hidden="true">📅</span>
-      <span class="ds-tx"><b>2027 시험일정 · 실시간 D-day</b><small id="strip-next">가장 가까운 접수·시험일까지 남은 날짜 계산 중…</small></span>
-      <span class="ds-go">일정 보기 →</span>
-    </a>
 
     <h2 class="sech">학습 자료 <small>드론 지도조종자 · 카드를 눌러 바로 시작</small></h2>
     <div class="cards">
@@ -430,36 +425,6 @@ footer p{margin:4px 0}
     </div>
   </section>
 
-  <!-- ══════════ 2027 시험일정 · 실시간 D-day ══════════ -->
-  <section class="panel" id="panel-exam" role="tabpanel" aria-labelledby="tab-exam" hidden>
-    <div class="exam-head">
-      <p class="eyebrow">Q-Net 공고 제2026-195호 · 2026.11.27 확정 기준</p>
-      <h1>📅 2027 시험일정<br>실시간 D-day</h1>
-      <p class="exam-lede">기사·산업기사, 기능사 정기검정과 드론 지도조종자 목표 시험일까지 — 원서접수·필기·실기·발표일을 한눈에 보고, 남은 날짜는 오늘 날짜 기준으로 자동 계산됩니다.</p>
-      <span class="exam-today" id="exam-today">오늘 기준일 계산 중…</span>
-    </div>
-
-    <div class="dd-cards" id="dd-cards" aria-label="가장 다가오는 일정 3개"></div>
-
-    <div class="grade-tabs" role="tablist" aria-label="등급 선택">
-      <button type="button" class="gt" role="tab" id="gt-eng" aria-controls="grade-body" aria-selected="true" data-grade="eng">🛠️ 기사·산업기사</button>
-      <button type="button" class="gt" role="tab" id="gt-craft" aria-controls="grade-body" aria-selected="false" data-grade="craft">🧰 기능사</button>
-      <button type="button" class="gt" role="tab" id="gt-drone" aria-controls="grade-body" aria-selected="false" data-grade="drone">🚁 드론</button>
-    </div>
-    <div id="grade-body" role="tabpanel" aria-live="polite"></div>
-
-    <div class="exam-notes">
-      <h3>📌 꼭 확인하세요</h3>
-      <ul>
-        <li><b>원서접수 시간</b> — Q-Net 원서접수는 첫날 10:00부터 마지막 날 18:00까지입니다.</li>
-        <li><b>Q-Net 전산 중단</b> — 차세대 전산 구축 중단 기간: 2027.10.08(금) 18:00 ~ 10.18(월) 09:00.</li>
-        <li><b>드론 지도조종자(한국교통안전공단 TS)</b> — 2027년 상설·전문기관 시험 일정은 수험지역별로 달라 확정된 전국 단일 일정이 아닙니다. 실제 일정은 <a href="https://www.kotsa.or.kr/edrone/" target="_blank" rel="noopener noreferrer">kotsa.or.kr/edrone</a>에서 확인하세요.</li>
-        <li><b>일정 변경 가능</b> — 접수 전 <a href="https://www.q-net.or.kr" target="_blank" rel="noopener noreferrer">Q-Net</a> 공고에서 최종 일정을 다시 확인하세요.</li>
-      </ul>
-      <p class="exam-src">출처: Q-Net(한국산업인력공단) 공고 제2026-195호 · 2026.11.27 · D-day는 한국시간(KST) 오늘 날짜 기준 자동 계산</p>
-    </div>
-  </section>
-
   <!-- ══════════ 자동차·기계 : 자동차정비산업기사 (시뮬레이터 + 1과목 요약 v2) ══════════ -->
   <section class="panel" id="panel-auto" role="tabpanel" aria-labelledby="tab-auto" hidden>
     <div class="hero">
@@ -483,17 +448,16 @@ footer p{margin:4px 0}
           <span class="ico" aria-hidden="true">🚗</span>
           <div class="card-title">
             <h3>자동차정비 눈으로 보기 · 시뮬레이터</h3>
-            <p class="meta">5탭 · 11개 시뮬레이터</p>
+            <p class="meta">4탭 · 11개 시뮬레이터</p>
           </div>
           <span class="tag live">직접 조작</span>
         </div>
         <p class="desc">누르면 움직이는 정비 원리 실험실. <b>피스톤 7부품 분해·조립</b> · 4/2행정 · 터보 · 시동/클러치 · 변속기 · <b>디퍼런셜(한쪽 헛돎!)</b> · V=IR · 다이오드 · NPN/PNP · 발전기 파형 · <b>에어컨 냉동사이클(분자 간격 확대경!)</b>까지 11개 시뮬레이터를 손으로 만지며 익혀요.</p>
         <ul class="feat">
-          <li>엔진 — 피스톤 어셈블리 분해·조립, 4행정·2행정 사이클</li>
-          <li>과급·시동 — 터보차저 + 인터쿨러, 시동 &amp; 클러치</li>
-          <li>변속기 — 기어비, 디퍼런셜(한쪽 헛돎에서 LSD가 필요한 이유)</li>
-          <li>전기·전자 — V=IR, 다이오드, NPN·PNP, 발전기 파형</li>
-          <li>에어컨 — 냉동사이클 5단계(압축·응축·건조·팽창·증발), 분자 간격 확대경</li>
+          <li>엔진·과급 — 피스톤 어셈블리 분해·조립, 4행정·2행정 사이클, 터보차저 + 인터쿨러</li>
+          <li>시동·클러치 — 시동 &amp; 클러치(셀모터 → 플라이휠 → 변속기)</li>
+          <li>변속기·디퍼런셜 — 기어비, 디퍼런셜(한쪽 헛돎에서 LSD가 필요한 이유)</li>
+          <li>전기·에어컨 — V=IR, 다이오드, NPN·PNP, 발전기 파형 + 냉동사이클 5단계(압축·응축·건조·팽창·증발), 분자 간격 확대경</li>
         </ul>
         <div class="acts">
           <a class="btn go wide" href="./auto-lab.html">직접 만져보기 →</a>
@@ -518,52 +482,6 @@ footer p{margin:4px 0}
         <div class="acts">
           <a class="btn primary" href="./auto-engine-v2.pdf" target="_blank" rel="noopener">바로 보기</a>
           <a class="btn ghost" href="./auto-engine-v2.pdf" download="자동차정비산업기사 1과목 엔진정비 핵심 요약 v2 (파형 추가).pdf">⬇ PDF 다운로드</a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ══════════ 안전·기술기사 : 산업안전기사 (2027 개정판) ══════════ -->
-  <section class="panel" id="panel-safety" role="tabpanel" aria-labelledby="tab-safety" hidden>
-    <div class="hero">
-      <p class="eyebrow">산업안전기사 · 2027 개정 출제기준 (2027.1.1 ~ 2029.12.31 적용)</p>
-      <h1>산업안전기사<br>2027 개정 핵심 요약</h1>
-      <p class="lede">2027년 1월 1일부터 적용되는 개정 출제기준에 맞춰, 1과목 「산업재해 예방 및 안전보건교육」을 최신 산업안전보건법·안전보건규칙 원문과 조문 단위로 대조해 정리한 6쪽 샘플입니다.</p>
-      <ul class="facts">
-        <li><span>필기</span><strong>5과목 · 100문항 · 2시간 30분</strong></li>
-        <li><span>개정 적용</span><strong>2027-01-01 ~ 2029-12-31</strong></li>
-        <li><span>1과목</span><strong>20문항 · 주요항목 6개</strong></li>
-        <li><span>검증 기준일</span><strong>2026-12-26</strong></li>
-      </ul>
-    </div>
-
-    <h2 class="sech">산업안전기사 학습 자료 <small>2027 개정판 · 1과목 핵심 요약 샘플</small></h2>
-    <div class="cards one">
-
-      <article class="card" id="card-safety-1">
-        <div class="card-top">
-          <span class="ico" aria-hidden="true">🦺</span>
-          <div class="card-title">
-            <h3>산업안전기사 1과목 핵심 요약 (샘플)</h3>
-            <p class="meta">2027 개정 · 6쪽</p>
-          </div>
-          <span class="tag live">2027 개정 반영</span>
-        </div>
-        <p class="desc">2027년부터 <b>필기 5과목 100문항 · 2시간 30분</b>으로 바뀌는 개정 출제기준을 반영한 1과목 핵심 요약. 최신 <b>산업안전보건법·안전보건규칙</b> 원문과 대조하고, 이번 개정으로 바뀐 부분은 ✓로 따로 표시했어요.</p>
-        <ul class="feat">
-          <li>2027 개정 출제기준 한눈에 보기 · 2027 개정 핵심 3줄 (P1~P2)</li>
-          <li>산업재해예방 계획·안전보건관리체제 · 안전보건교육 총정리 (P3~P4)</li>
-          <li>산업안전심리·인간의 행동과학 · 공통 법령 수치 · 벌칙·과태료 한눈표 · 헷갈리는 구분 6쌍 (P5~P6)</li>
-          <li>시험 직전 3분 퀵카드 · 숫자만 암기표 (P6)</li>
-        </ul>
-        <div class="thumbs">
-          <img src="./img/safety-p1.webp" alt="산업안전기사 1과목 핵심 요약 표지·목차 1페이지 미리보기" loading="lazy" width="720" height="1018">
-          <img src="./img/safety-p6.webp" alt="공통 법령 수치·벌칙·과태료·시험 직전 3분 퀵카드 6페이지 미리보기" loading="lazy" width="720" height="1018">
-        </div>
-        <div class="acts">
-          <a class="btn primary" href="./safety-2027-01.pdf" target="_blank" rel="noopener">바로 보기</a>
-          <a class="btn ghost" href="./safety-2027-01.pdf" download="산업안전기사 2027 1과목 핵심 요약 (샘플).pdf">⬇ PDF 다운로드</a>
         </div>
       </article>
 
@@ -608,17 +526,6 @@ footer p{margin:4px 0}
         </div>
       </article>
 
-    </div>
-  </section>
-
-  <!-- ══════════ 부동산·법령 : 예정 ══════════ -->
-  <section class="panel" id="panel-realestate" role="tabpanel" aria-labelledby="tab-realestate" hidden>
-    <div class="soon-card">
-      <div class="big" aria-hidden="true">🏠</div>
-      <span class="tag wip">예정</span>
-      <h2>부동산·법령</h2>
-      <p>공인중개사·주택관리사 등 부동산·법령 자격증의 핵심 요약과 CBT 모의고사를 준비 중입니다.</p>
-      <a class="back-home" href="#" data-goto="panel-drone">← 항공·드론 학습 자료 보기</a>
     </div>
   </section>
 
@@ -702,280 +609,6 @@ footer p{margin:4px 0}
       try { var p = au.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
     });
   });
-})();
-</script>
-<script>
-/* ── 2027 시험일정 · 실시간 D-day ──────────────────────────────
-   출처: Q-Net(한국산업인력공단) 공고 제2026-195호 (2026.11.27)
-   - 기사·산업기사 정기검정: 제1~3회
-   - 기능사 정기검정: 제1~4회
-   - 드론 지도조종자(TS): 2027-01-26은 기본 목표일(지역별 일정 상이) */
-(function(){
-  var DATA = {
-    eng: {
-      name:'기사·산업기사', icon:'🛠️', cardName:'기사·산업기사 정기검정',
-      sub:'자동차정비산업기사 · 산업안전기사 · 일반기계기사 등',
-      rounds:[
-        { n:1, rows:[
-          {label:'필기 원서접수', kind:'reg', s:'2027-01-18', e:'2027-01-21'},
-          {label:'필기시험', kind:'exam', s:'2027-02-12', e:'2027-03-02'},
-          {label:'필기 발표', kind:'result', d:'2027-03-10'},
-          {label:'실기 원서접수', kind:'reg', s:'2027-03-22', e:'2027-03-25'},
-          {label:'실기시험', kind:'exam', s:'2027-04-17', e:'2027-05-04'},
-          {label:'최종 발표', kind:'result', ds:[['2027-06-04','1차'],['2027-06-11','2차']]}
-        ]},
-        { n:2, rows:[
-          {label:'필기 원서접수', kind:'reg', s:'2027-04-12', e:'2027-04-15'},
-          {label:'필기시험', kind:'exam', s:'2027-05-07', e:'2027-05-26'},
-          {label:'필기 발표', kind:'result', d:'2027-06-02'},
-          {label:'실기 원서접수', kind:'reg', s:'2027-06-15', e:'2027-06-18'},
-          {label:'실기시험', kind:'exam', s:'2027-07-10', e:'2027-07-28'},
-          {label:'최종 발표', kind:'result', ds:[['2027-09-03','1차'],['2027-09-10','2차']]}
-        ]},
-        { n:3, rows:[
-          {label:'필기 원서접수', kind:'reg', s:'2027-07-20', e:'2027-07-23'},
-          {label:'필기시험', kind:'exam', s:'2027-08-13', e:'2027-09-01'},
-          {label:'필기 발표', kind:'result', d:'2027-09-08'},
-          {label:'실기 원서접수', kind:'reg', s:'2027-09-21', e:'2027-09-24'},
-          {label:'실기시험', kind:'exam', s:'2027-10-30', e:'2027-11-19'},
-          {label:'최종 발표', kind:'result', ds:[['2027-12-24','1차'],['2027-12-31','2차']]}
-        ]}
-      ]
-    },
-    craft: {
-      name:'기능사', icon:'🧰', cardName:'기능사 정기검정',
-      sub:'자동차정비기능사 등',
-      rounds:[
-        { n:1, rows:[
-          {label:'필기 원서접수', kind:'reg', s:'2027-01-05', e:'2027-01-08'},
-          {label:'필기시험', kind:'exam', s:'2027-01-19', e:'2027-01-23'},
-          {label:'필기 발표', kind:'result', d:'2027-01-29'},
-          {label:'실기 원서접수', kind:'reg', s:'2027-02-02', e:'2027-02-05'},
-          {label:'실기시험', kind:'exam', s:'2027-03-13', e:'2027-03-31'},
-          {label:'최종 발표', kind:'result', ds:[['2027-04-09','1차'],['2027-04-16','2차']]}
-        ]},
-        { n:2, rows:[
-          {label:'필기 원서접수', kind:'reg', s:'2027-03-15', e:'2027-03-19', note:'3.18 제외'},
-          {label:'필기시험', kind:'exam', s:'2027-04-03', e:'2027-04-08'},
-          {label:'필기 발표', kind:'result', d:'2027-04-21'},
-          {label:'실기 원서접수', kind:'reg', s:'2027-04-26', e:'2027-04-29'},
-          {label:'실기시험', kind:'exam', s:'2027-05-29', e:'2027-06-13'},
-          {label:'최종 발표', kind:'result', ds:[['2027-06-25','1차'],['2027-07-02','2차']]}
-        ]},
-        { n:3, rows:[
-          {label:'필기 원서접수', kind:'reg', s:'2027-06-07', e:'2027-06-10'},
-          {label:'필기시험', kind:'exam', s:'2027-06-26', e:'2027-06-30'},
-          {label:'필기 발표', kind:'result', d:'2027-07-07'},
-          {label:'실기 원서접수', kind:'reg', s:'2027-07-26', e:'2027-07-29'},
-          {label:'실기시험', kind:'exam', s:'2027-08-28', e:'2027-09-17'},
-          {label:'최종 발표', kind:'result', ds:[['2027-09-24','1차'],['2027-09-30','2차']]}
-        ]},
-        { n:4, rows:[
-          {label:'필기 원서접수', kind:'reg', s:'2027-08-23', e:'2027-08-26'},
-          {label:'필기시험', kind:'exam', s:'2027-09-21', e:'2027-09-25'},
-          {label:'필기 발표', kind:'result', d:'2027-09-30'},
-          {label:'실기 원서접수', kind:'reg', s:'2027-10-05', e:'2027-10-08'},
-          {label:'실기시험', kind:'exam', s:'2027-11-27', e:'2027-12-15'},
-          {label:'최종 발표', kind:'result', ds:[['2027-12-24','1차'],['2027-12-31','2차']]}
-        ]}
-      ]
-    },
-    drone: {
-      name:'드론', icon:'🚁', cardName:'드론 지도조종자',
-      sub:'초경량비행장치 조종교육교관과정 · 한국교통안전공단(TS)',
-      goal:'2027-01-26'
-    }
-  };
-
-  function esc(s){ return String(s).replace(/[&<>\"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'})[c]; }); }
-  function parts(s){ return s.split('-').map(Number); }
-  function dayNum(s){ var p = parts(s); return Math.floor(Date.UTC(p[0], p[1]-1, p[2]) / 86400000); }
-  var WD = ['일','월','화','수','목','금','토'];
-  function wd(s){ var p = parts(s); return WD[new Date(Date.UTC(p[0], p[1]-1, p[2])).getUTCDay()]; }
-  function pad2(n){ return (n < 10 ? '0' : '') + n; }
-  function fmt(s){ var p = parts(s); return p[0] + '.' + pad2(p[1]) + '.' + pad2(p[2]) + ' (' + wd(s) + ')'; }
-  function fmtShort(s){ var p = parts(s); return pad2(p[1]) + '.' + pad2(p[2]) + ' (' + wd(s) + ')'; }
-  function kstToday(){
-    try {
-      var f = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit' });
-      var o = {}; f.formatToParts(new Date()).forEach(function(p){ o[p.type] = p.value; });
-      return o.year + '-' + o.month + '-' + o.day;
-    } catch(e){
-      return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-    }
-  }
-
-  /* 일정 한 줄의 상태: up(D-n) / live(진행 중·D-DAY) / done(마감·완료) */
-  function rowState(row, T){
-    var i, dn, tag;
-    if (row.ds){
-      for (i = 0; i < row.ds.length; i++){
-        dn = dayNum(row.ds[i][0]); tag = row.ds[i][1];
-        if (dn > T) return { state:'up', diff:dn - T, cls:'up' + (dn - T <= 7 ? ' hot' : ''), text:'D-' + (dn - T) + (tag ? ' ' + tag : '') };
-        if (dn === T) return { state:'live', diff:0, cls:'live', text:'D-DAY' + (tag ? ' ' + tag : '') };
-      }
-      return { state:'done', cls:'done', text:'완료' };
-    }
-    if (row.d){
-      dn = dayNum(row.d);
-      if (dn > T) return { state:'up', diff:dn - T, cls:'up' + (dn - T <= 7 ? ' hot' : ''), text:'D-' + (dn - T) };
-      if (dn === T) return { state:'live', diff:0, cls:'live', text:'D-DAY' };
-      return { state:'done', cls:'done', text:'완료' };
-    }
-    var S = dayNum(row.s), E = dayNum(row.e);
-    if (T < S) return { state:'up', diff:S - T, cls:'up' + (S - T <= 7 ? ' hot' : ''), text:'D-' + (S - T) };
-    if (T <= E) return { state:'live', diff:E - T, cls:'live', text: row.kind === 'reg' ? '접수 중' : (row.kind === 'exam' ? '시험 중' : '진행 중') };
-    return { state:'done', cls:'done', text: row.kind === 'reg' ? '마감' : '완료' };
-  }
-
-  function rowDates(row){
-    if (row.ds) return row.ds.map(function(x){ return fmt(x[0]) + ' ' + x[1]; }).join(' · ');
-    if (row.d) return fmt(row.d);
-    if (row.s === row.e) return fmt(row.s);
-    return fmt(row.s) + ' ~ ' + fmtShort(row.e);
-  }
-  function rowStart(row){ return row.d || (row.ds ? row.ds[0][0] : row.s); }
-
-  function itemsOf(cat){
-    if (cat.goal) return [{ row:{ label:'목표 시험일', kind:'exam', d: cat.goal }, round:0 }];
-    var out = [];
-    cat.rounds.forEach(function(r){ r.rows.forEach(function(row){ out.push({ row:row, round:r.n }); }); });
-    return out;
-  }
-  function upcomingFor(cat, T){
-    var items = itemsOf(cat), first = null, next = null;
-    for (var i = 0; i < items.length; i++){
-      var st = rowState(items[i].row, T);
-      if (st.state !== 'done'){
-        if (!first) first = { item:items[i], st:st };
-        else { next = { item:items[i], st:st }; break; }
-      }
-    }
-    return { first:first, next:next };
-  }
-
-  var todayStr = kstToday();
-  var TODAY = dayNum(todayStr);
-
-  function renderSummary(){
-    var box = document.getElementById('dd-cards');
-    if (!box) return;
-    var html = '', strip = [];
-    ['craft','eng','drone'].forEach(function(id){
-      var cat = DATA[id];
-      var up = upcomingFor(cat, TODAY);
-      var f = up.first;
-      var head = '<div class="dc-cat">' + cat.icon + ' ' + esc(cat.cardName) + '</div>';
-      if (!f){
-        if (id === 'drone'){
-          html += '<article class="dd-card">' + head + '<p class="dc-what">목표 시험일 지남</p>' +
-            '<div class="dc-dday"><span class="dc-num is-word">완료</span></div>' +
-            '<p class="dc-date">' + fmt(cat.goal) + '</p>' +
-            '<p class="dc-next">상설·전문기관 일정은 <b>TS 드론자격시험</b>에서 확인</p></article>';
-          strip.push('드론 목표일 완료');
-        } else {
-          html += '<article class="dd-card">' + head + '<p class="dc-what">2027년 정기검정 종료</p>' +
-            '<div class="dc-dday"><span class="dc-num is-word">완료</span></div></article>';
-          strip.push(cat.name + ' 완료');
-        }
-        return;
-      }
-      var row = f.item.row, st = f.st;
-      var what = id === 'drone' ? '목표 시험일' : ('제' + f.item.round + '회 · ' + row.label);
-      var cls = st.state === 'live' ? ' is-live' : (st.cls.indexOf('hot') >= 0 ? ' is-hot' : '');
-      var num = st.state === 'up' ? ('D-' + st.diff) : st.text;
-      var note;
-      if (st.state === 'up'){
-        note = row.kind === 'reg' ? '원서접수 시작까지' : (row.kind === 'exam' ? (row.d ? '시험일까지' : '시험 시작까지') : '발표일까지');
-      } else {
-        if (st.diff > 0 && row.kind === 'reg') note = '접수 마감까지 ' + st.diff + '일';
-        else if (st.diff > 0 && row.kind === 'exam') note = '종료까지 ' + st.diff + '일';
-        else note = '오늘';
-      }
-      var nextHtml;
-      if (up.next){
-        var nrow = up.next.item.row, nst = up.next.st;
-        var nname = (id === 'drone' ? '' : '제' + up.next.item.round + '회 ') + nrow.label;
-        nextHtml = '다음 일정 · <b>' + esc(nname) + '</b> ' + fmtShort(rowStart(nrow)) + ' <b>D-' + nst.diff + '</b>';
-      } else {
-        nextHtml = id === 'drone' ? '2027년 일정은 수험지역별 상이 · TS 공식 확인' : '이번이 2027년 마지막 일정';
-      }
-      html += '<article class="dd-card' + cls + '">' + head +
-        '<p class="dc-what">' + esc(what) + '</p>' +
-        '<div class="dc-dday"><span class="dc-num' + (st.state === 'up' ? '' : ' is-word') + '">' + esc(num) + '</span><span class="dc-note">' + esc(note) + '</span></div>' +
-        '<p class="dc-date">' + rowDates(row) + '</p>' +
-        '<p class="dc-next">' + nextHtml + '</p>' +
-        '</article>';
-      var slabel = id === 'drone' ? '드론 목표일' : (cat.name + ' ' + f.item.round + '회 ' + row.label.replace(' 원서', ''));
-      var sval = st.state === 'up' ? ('D-' + st.diff) : (st.state === 'live' ? '진행 중' : '완료');
-      strip.push(slabel + ' ' + sval);
-    });
-    box.innerHTML = html;
-    var stripEl = document.getElementById('strip-next');
-    if (stripEl) stripEl.textContent = strip.join(' · ');
-  }
-
-  function renderGrade(id){
-    var body = document.getElementById('grade-body');
-    if (!body) return;
-    var html = '';
-    if (id === 'drone'){
-      var goal = DATA.drone.goal;
-      var gs = rowState({ kind:'exam', d: goal }, TODAY);
-      var gcls = gs.state === 'done' ? 'is-past' : (gs.state === 'live' ? 'is-live' : 'is-next');
-      var grow = gs.state === 'done' ? 'is-past' : (gs.state === 'live' ? 'is-live' : 'is-next');
-      html = '<p class="grade-sub">' + esc(DATA.drone.sub) + ' · 2027년 상설·전문기관 일정은 수험지역별로 다릅니다.</p>' +
-        '<div class="rounds"><div class="round ' + gcls + '">' +
-        '<div class="round-head"><h3>드론 지도조종자</h3><span class="rh-note">초경량비행장치 조종교육교관과정</span><span class="rh-tag">기본 목표 시험일</span></div>' +
-        '<ol class="rows"><li class="row ' + grow + '"><span class="rl">목표 시험일</span><span class="rd">' + fmt(goal) + '</span><span class="ddb ' + gs.cls + '">' + gs.text + '</span></li></ol>' +
-        '<div class="round-body"><p>2027년 상설·전문기관 시험 일정은 <b>수험지역별로 달라</b> 2027-01-26은 확정된 전국 단일 일정이 아닌 <b>기본 목표 시험일</b>입니다. 실제 원서접수·시험일은 한국교통안전공단 드론자격시험 홈페이지에서 확인하세요.</p>' +
-        '<div class="acts"><a class="btn primary wide" href="https://www.kotsa.or.kr/edrone/" target="_blank" rel="noopener noreferrer">한국교통안전공단 드론자격시험 일정 확인 →</a></div></div>' +
-        '</div></div>';
-      body.innerHTML = html;
-      return;
-    }
-    var cat = DATA[id];
-    var firstRow = null, found = false;
-    cat.rounds.forEach(function(r){
-      r._st = r.rows.map(function(row){
-        var s = rowState(row, TODAY);
-        if (!found && s.state !== 'done'){ found = true; firstRow = row; }
-        return s;
-      });
-      r._live = r._st.some(function(s){ return s.state === 'live'; });
-      r._past = r._st.every(function(s){ return s.state === 'done'; });
-    });
-    html = '<p class="grade-sub">' + esc(cat.sub) + '</p><div class="rounds">';
-    cat.rounds.forEach(function(r){
-      var hasFirst = r.rows.indexOf(firstRow) >= 0;
-      var rcls = r._past ? ' is-past' : (r._live ? ' is-live' : (hasFirst ? ' is-next' : ''));
-      var rtag = r._past ? '완료' : (r._live ? '진행 중' : (hasFirst ? '다음 일정' : '예정'));
-      html += '<section class="round' + rcls + '" aria-label="제' + r.n + '회">' +
-        '<div class="round-head"><h3>제' + r.n + '회</h3><span class="rh-note">' + esc(cat.name) + ' 정기검정</span><span class="rh-tag">' + rtag + '</span></div><ol class="rows">';
-      r.rows.forEach(function(row, j){
-        var st = r._st[j];
-        var cls = st.state === 'done' ? 'is-past' : (st.state === 'live' ? 'is-live' : (row === firstRow ? 'is-next' : ''));
-        html += '<li class="row ' + cls + '"><span class="rl">' + esc(row.label) + '</span>' +
-          '<span class="rd">' + rowDates(row) + (row.note ? ' <em class="rnote">(' + esc(row.note) + ')</em>' : '') + '</span>' +
-          '<span class="ddb ' + st.cls + '">' + st.text + '</span></li>';
-      });
-      html += '</ol></section>';
-    });
-    html += '</div>';
-    body.innerHTML = html;
-  }
-
-  var gtabs = Array.prototype.slice.call(document.querySelectorAll('.gt[data-grade]'));
-  function showGrade(id){
-    gtabs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.grade === id ? 'true' : 'false'); });
-    renderGrade(id);
-  }
-  gtabs.forEach(function(b){ b.addEventListener('click', function(){ showGrade(b.dataset.grade); }); });
-
-  var elToday = document.getElementById('exam-today');
-  if (elToday) elToday.textContent = '오늘 ' + fmt(todayStr) + ' (KST) 기준 · 남은 날짜 자동 계산';
-  renderSummary();
-  showGrade('eng');
 })();
 </script>
 </body>

@@ -269,7 +269,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
 /* ── tabs ── */
 .tabs{
   position:fixed;left:0;right:0;bottom:0;z-index:40;
-  display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
   background:rgba(7,12,20,.94);border-top:1px solid var(--line);
   padding:6px 6px calc(6px + env(safe-area-inset-bottom));
   backdrop-filter:blur(14px);
@@ -284,12 +284,39 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
 @media (min-width:840px){
   .tabs{
     left:50%;right:auto;transform:translateX(-50%);bottom:14px;width:auto;
-    grid-template-columns:auto auto auto auto auto;border:1px solid var(--line2);border-radius:16px;
+    grid-template-columns:repeat(4,auto);border:1px solid var(--line2);border-radius:16px;
     padding:5px;box-shadow:0 14px 40px rgba(0,0,0,.55);
   }
   .tab{flex-direction:row;gap:7px;padding:0 16px;height:44px;min-height:0;font-size:12.5px}
   .tab svg{width:18px;height:18px}
 }
+
+/* ── 전기·에어컨 통합 탭: 내부 서브 칩 + 그룹 머리글 ── */
+.subnav{
+  position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:18;
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  margin:0 0 12px;padding:6px;border-radius:16px;
+  border:1px solid var(--line2);background:rgba(7,12,20,.92);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 12px 28px rgba(0,0,0,.42);
+}
+.subchip{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+  border-radius:11px;border:1px solid transparent;
+  font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:var(--dim);
+  transition:color .15s,background .15s,border-color .15s;
+}
+.subchip small{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--dim2);opacity:.9}
+.subchip:hover,.subchip:focus-visible{color:var(--ink);border-color:var(--line2);outline:none}
+.subchip[data-jump="grp-elec"][aria-pressed="true"]{background:var(--yellow);color:var(--yellow-ink);border-color:var(--yellow)}
+.subchip[data-jump="grp-elec"][aria-pressed="true"] small{color:var(--yellow-ink);opacity:.7}
+.subchip[data-jump="grp-ac"][aria-pressed="true"]{background:var(--sky);color:#03202e;border-color:var(--sky)}
+.subchip[data-jump="grp-ac"][aria-pressed="true"] small{color:#03202e;opacity:.7}
+.grp{scroll-margin-top:calc(76px + env(safe-area-inset-top,0px))}
+.grp+.grp{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line2)}
+.grphead{display:flex;align-items:baseline;gap:6px 9px;flex-wrap:wrap;padding:2px 2px 10px}
+.grphead h3{font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+.grphead span{font-size:11.5px;font-weight:700;color:var(--dim2)}
 
 /* ── 우산노트 허브 복귀 링크 ── */
 .hubbar{padding:calc(10px + env(safe-area-inset-top)) 16px 0}
@@ -316,16 +343,16 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
     </div>
     <div class="brand">
       <h1>자동차정비 눈으로 보기</h1>
-      <p>우산노트 · 누르면 움직이는 5탭 정비 원리 실험실</p>
+      <p>우산노트 · 누르면 움직이는 4탭 정비 원리 실험실</p>
     </div>
   </header>
 
   <main>
-    <!-- ═══════════ 1. 엔진 ═══════════ -->
+    <!-- ═══════════ 1. 엔진·과급 ═══════════ -->
     <section class="panel active" id="panel-engine" data-panel="engine" role="tabpanel" aria-labelledby="tab-engine">
       <div class="phead">
-        <h2>엔진</h2>
-        <p>피스톤을 뜯어 보고, 4행정·2행정이 어떻게 도는지 따라갑니다.</p>
+        <h2>엔진 · 과급</h2>
+        <p>피스톤을 뜯어 보고 4행정·2행정이 어떻게 도는지 따라간 뒤, 터보차저가 배기가스로 공기를 밀어 넣는 과급까지 봅니다.</p>
       </div>
 
       <section class="card">
@@ -399,14 +426,6 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
           <span class="k2">2행정은 밸브 대신 <b>피스톤이 포트를 열고 닫고</b>, 소기(새 혼합기로 배기가스를 밀어내기)를 겸합니다. 같은 배기량이면 이론상 출력이 약 2배지만 소기 손실·배기가스 혼입이 생깁니다.</span>
         </div>
       </section>
-    </section>
-
-    <!-- ═══════════ 2. 과급·시동·클러치 ═══════════ -->
-    <section class="panel" id="panel-boost" data-panel="boost" role="tabpanel" aria-labelledby="tab-boost">
-      <div class="phead">
-        <h2>과급 · 시동 · 클러치</h2>
-        <p>배기가스가 어떻게 공기를 밀어 넣고, 셀모터가 어떻게 엔진을 돌리는지.</p>
-      </div>
 
       <section class="card">
         <div class="chead">
@@ -435,6 +454,14 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
           <span class="k2">과부스트를 막는 것이 <b>웨이스트게이트</b> — 배기가스를 터빈 옆으로 우회시켜 터보 회전을 낮춥니다. (터빈과 컴프레서는 같은 축, 서로 다른 쪽에 붙어 있습니다.)</span>
         </div>
       </section>
+    </section>
+
+    <!-- ═══════════ 2. 시동·클러치 ═══════════ -->
+    <section class="panel" id="panel-start" data-panel="start" role="tabpanel" aria-labelledby="tab-start">
+      <div class="phead">
+        <h2>시동 · 클러치</h2>
+        <p>셀모터(스타터)가 어떻게 엔진을 돌리고, 클러치가 엔진 동력을 어떻게 붙였다 떼는지 봅니다.</p>
+      </div>
 
       <section class="card">
         <div class="chead">
@@ -546,12 +573,20 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
       </section>
     </section>
 
-    <!-- ═══════════ 4. 전기·전자 ═══════════ -->
+    <!-- ═══════════ 4. 전기·에어컨 (전기·전자 4 + 에어컨 냉동사이클) ═══════════ -->
     <section class="panel" id="panel-elec" data-panel="elec" role="tabpanel" aria-labelledby="tab-elec">
       <div class="phead">
-        <h2>전기 · 전자</h2>
-        <p>눈에 안 보이는 전자를 점으로 만들어 흐르게 하고, 저항·단선·단락을 직접 만들어 봅니다.</p>
+        <h2>전기 · 에어컨</h2>
+        <p>전기·전자 4종(옴의 법칙·다이오드·트랜지스터·발전기)과 에어컨 냉동사이클을 한 탭에 모았습니다. 아래 칩으로 전기 ↔ 에어컨을 바로 오가요.</p>
       </div>
+
+      <div class="subnav" id="elecSubnav" role="group" aria-label="전기·에어컨 세부 영역 바로가기">
+        <button type="button" class="subchip" data-jump="grp-elec" aria-pressed="true">⚡ 전기·전자 <small>4</small></button>
+        <button type="button" class="subchip" data-jump="grp-ac" aria-pressed="false">❄️ 에어컨 <small>2</small></button>
+      </div>
+
+      <div class="grp" id="grp-elec">
+        <div class="grphead"><h3>⚡ 전기 · 전자</h3><span>옴의 법칙 · 다이오드 · 트랜지스터 · 발전기</span></div>
 
       <section class="card">
         <div class="chead">
@@ -674,14 +709,10 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
           <span class="k2">회전수가 높을수록 주파수와 전압이 올라가므로, <b>레귤레이터가 여자전류를 조절</b>해 13~14V로 일정하게 유지합니다.</span>
         </div>
       </section>
-    </section>
-
-    <!-- ═══════════ 5. 에어컨(냉동사이클) ═══════════ -->
-    <section class="panel" id="panel-ac" data-panel="ac" role="tabpanel" aria-labelledby="tab-ac">
-      <div class="phead">
-        <h2>에어컨 · 냉동사이클</h2>
-        <p>압축 → 응축 → 건조 → 팽창 → 증발. 냉매가 돌면서 열을 실내 밖으로 실어 나르고, 분자 간격으로 그 이유를 봅니다.</p>
       </div>
+
+      <div class="grp" id="grp-ac">
+        <div class="grphead"><h3>❄️ 에어컨 · 냉동사이클</h3><span>압축 → 응축 → 건조 → 팽창 → 증발 · 분자 간격 확대경</span></div>
 
       <section class="card">
         <div class="chead">
@@ -776,29 +807,26 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
           <span class="k2">시험에는 고압측/저압측 구분, 응축기 방열과 증발기 흡열, 팽창밸브의 압력·온도 급강하가 그대로 나옵니다.</span>
         </div>
       </section>
+      </div>
     </section>
   </main>
 
   <nav class="tabs" role="tablist" aria-label="주제 선택">
     <button class="tab active" id="tab-engine" data-tab="engine" role="tab" aria-selected="true" aria-controls="panel-engine">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3.2" width="10" height="8" rx="2"/><path d="M12 11.2v3.4"/><circle cx="12" cy="18.6" r="3.4"/></svg>
-      <span>엔진</span>
+      <span>엔진·과급</span>
     </button>
-    <button class="tab" id="tab-boost" data-tab="boost" role="tab" aria-selected="false" aria-controls="panel-boost">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 12V3.6M12 12l7.3 3.6M12 12 4.7 15.6"/></svg>
-      <span>과급·시동</span>
+    <button class="tab" id="tab-start" data-tab="start" role="tab" aria-selected="false" aria-controls="panel-start">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4v7.4"/><path d="M7.3 6.4a7.3 7.3 0 1 0 9.4 0"/></svg>
+      <span>시동·클러치</span>
     </button>
     <button class="tab" id="tab-trans" data-tab="trans" role="tab" aria-selected="false" aria-controls="panel-trans">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.4v2.6M12 19v2.6M2.4 12h2.6M19 12h2.6M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg>
-      <span>변속기</span>
+      <span>변속기·디퍼런셜</span>
     </button>
     <button class="tab" id="tab-elec" data-tab="elec" role="tab" aria-selected="false" aria-controls="panel-elec">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 2.4 4.6 13.6h6.2l-1 8 8.8-11.2h-6.2z"/></svg>
-      <span>전기·전자</span>
-    </button>
-    <button class="tab" id="tab-ac" data-tab="ac" role="tab" aria-selected="false" aria-controls="panel-ac">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4 4 16.6M12 6.4l2.4-2.4M12 6.4 9.6 4M12 17.6l2.4 2.4M12 17.6l-2.4 2.4M6.8 9.4 4.2 8.8M6.8 14.6 4.2 15.2M17.2 9.4l2.6-.6M17.2 14.6l2.6.6"/></svg>
-      <span>에어컨</span>
+      <span>전기·에어컨</span>
     </button>
   </nav>
 </div>
@@ -886,8 +914,10 @@ var SIMS=[];
 function sim(o){ o.active=false; SIMS.push(o); return o; }
 
 /* ══════════════ 탭 ══════════════ */
-var TABS=['engine','boost','trans','elec','ac'];
+var TABS=['engine','start','trans','elec'];
+var LEGACY_TAB={boost:'engine',ac:'elec'};
 function showTab(name){
+  if(LEGACY_TAB[name]) name=LEGACY_TAB[name];
   if(TABS.indexOf(name)<0) name='engine';
   TABS.forEach(function(t){
     var p=$('#panel-'+t), b=$('#tab-'+t);
@@ -898,10 +928,36 @@ function showTab(name){
   SIMS.forEach(function(s){ s.active=(s.panel===name); });
   try{ sessionStorage.setItem('av_tab',name); }catch(e){}
   window.scrollTo({top:0,behavior:'auto'});
+  if(typeof window.__elecSubSpy==='function') window.__elecSubSpy();
 }
 $$('.tab').forEach(function(b){
   b.addEventListener('click',function(){ showTab(b.getAttribute('data-tab')); });
 });
+
+/* ══════════════ 전기·에어컨 서브 칩 (같은 탭 안에서 바로가기 + 현재 영역 표시) ══════════════ */
+(function(){
+  var nav=$('#elecSubnav'); if(!nav) return;
+  var chips=$$('.subchip',nav), lock=0;
+  function apply(id){ chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-jump')===id?'true':'false'); }); }
+  function spy(){
+    if(Date.now()<lock) return;
+    var panel=$('#panel-elec'); if(!panel||!panel.classList.contains('active')) return;
+    var line=nav.getBoundingClientRect().bottom+16, cur='grp-elec';
+    $$('.grp',panel).forEach(function(g){ if(g.getBoundingClientRect().top<=line) cur=g.id; });
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4) cur='grp-ac';
+    apply(cur);
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      var t=document.getElementById(c.getAttribute('data-jump')); if(!t) return;
+      apply(t.id); lock=Date.now()+800;
+      t.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  window.addEventListener('scroll',spy,{passive:true});
+  window.addEventListener('resize',spy);
+  window.__elecSubSpy=spy;
+})();
 
 /* ══════════════ 프레임 루프 ══════════════ */
 var lastT=0;
@@ -1434,7 +1490,7 @@ setTimeout(function(){
     wgb.textContent=st.wg?'웨이스트게이트 닫기':'웨이스트게이트 열기';
   });
 
-  sim({panel:'boost',tick:tick});
+  sim({panel:'engine',tick:tick});
   tick(0.016);
 })();
 /* ════════════════════════════════════════════════
@@ -1627,7 +1683,7 @@ setTimeout(function(){
     discRing.setAttribute('opacity', (0.35+0.65*c).toFixed(2));
   }
 
-  sim({panel:'boost',tick:tick});
+  sim({panel:'start',tick:tick});
   tick(0.016);
 })();
 /* ════════════════════════════════════════════════
@@ -2909,7 +2965,7 @@ setTimeout(function(){
     }
   }
 
-  sim({panel:'ac',tick:tick});
+  sim({panel:'elec',tick:tick});
   setStep(1);
   tick(0.016);
 })();
