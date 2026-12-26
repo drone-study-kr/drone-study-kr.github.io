@@ -321,20 +321,46 @@ i{font-style:normal}
   .pin.on .pulse{animation:none !important}
   .tlab{transition:opacity .2s ease}
 }
-/* ── AI 음성 도슨트 바 ── */
-.docentbar{display:flex;align-items:center;gap:6px;padding:5px 6px 5px 8px;margin:0 0 8px;border:1px solid var(--line2);border-radius:13px;
-  background:rgba(10,20,34,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:0 11px;border-radius:10px;
+/* ── AI 음성 도슨트: 장면 카드마다 작은 듣기 버튼 + 형광 하이라이트 펄스 ── */
+.dline{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding-top:10px;border-top:1px dashed var(--line)}
+.dlisten{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 13px;border-radius:999px;
   border:1px solid var(--line2);background:rgba(255,255,255,.055);color:var(--dim);font-size:12.5px;font-weight:800;
   white-space:nowrap;flex:0 0 auto;transition:background .15s,color .15s,border-color .15s,transform .1s}
-.dbtn:active{transform:scale(.97)}
-.dbtn:focus-visible{outline:2px solid var(--baekje);outline-offset:2px}
-.dbtn b{font-family:var(--num);font-size:11.5px;letter-spacing:.02em}
-#docentToggle[aria-pressed="true"]{background:var(--baekje);border-color:var(--baekje);color:#231700}
-.dnow{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:700;color:var(--dim2);padding-right:4px}
-.dnow.on{color:var(--baekje-t)}
-@media (max-width:380px){ .dbtn{padding:0 8px;font-size:11.5px} }
-@media (min-width:960px){ .docentbar{margin:0 2px 8px} }
+.dlisten:hover,.dlisten:focus-visible{border-color:#fde047;color:#fde047}
+.dlisten:focus-visible{outline:2px solid #fde047;outline-offset:2px}
+.dlisten:active{transform:scale(.97)}
+.dlisten .di{font-size:13px;line-height:1}
+.dlisten[data-state="playing"]{background:#fde047;border-color:#fde047;color:#231700}
+.dlisten[data-state="done"]{color:#fde047;border-color:rgba(253,224,71,.6)}
+.dlisten[data-state="error"]{color:var(--dim2);border-style:dashed}
+.drate{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:54px;padding:0 10px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.055);color:var(--dim);font-size:12px;font-weight:800;
+  font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto;transition:background .15s,color .15s,border-color .15s,transform .1s}
+.drate:hover,.drate:focus-visible{border-color:#fde047;color:#fde047}
+.drate:focus-visible{outline:2px solid #fde047;outline-offset:2px}
+.drate:active{transform:scale(.97)}
+@keyframes docentPulse{
+  0%,100%{ box-shadow:0 0 0 1px rgba(253,224,71,.28), 0 0 0 0 rgba(253,224,71,0); }
+  50%{ box-shadow:0 0 0 1.5px rgba(253,224,71,.9), 0 0 16px 0 rgba(253,224,71,.34); }
+}
+#card.is-speaking{ border-color:rgba(253,224,71,.6); outline:1px solid rgba(253,224,71,.26); outline-offset:-1px; }
+#card.is-speaking .ctitle{
+  color:#fffbe6; border-radius:5px;
+  background-image:linear-gradient(transparent 70%, rgba(253,224,71,.30) 70%, rgba(253,224,71,.52) 100%);
+  animation:docentPulse 1.2s ease-in-out infinite;
+}
+.part-glow{ border-radius:12px; animation:docentPulse 1.2s ease-in-out infinite; }
+svg .part-glow{ animation:docentSvgPulse 1.2s ease-in-out infinite; }
+svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
+@keyframes docentSvgPulse{
+  0%,100%{ filter:drop-shadow(0 0 0 rgba(253,224,71,0)); }
+  50%{ filter:drop-shadow(0 0 7px rgba(253,224,71,.9)); }
+}
+@media (prefers-reduced-motion:reduce){
+  #card.is-speaking .ctitle, .part-glow, svg .part-glow{ animation:none; }
+  #card.is-speaking .ctitle{ box-shadow:inset 0 -2px 0 rgba(253,224,71,.9); }
+  .part-glow{ box-shadow:0 0 0 1.5px rgba(253,224,71,.8); }
+}
 </style>
 </head>
 <body>
@@ -347,12 +373,6 @@ i{font-style:normal}
     </span>
     <h1>한국사 통합 영토·전투 지도</h1>
   </header>
-
-  <div class="docentbar" id="docentBar" role="region" aria-label="AI 음성 도슨트">
-    <button type="button" class="dbtn" id="docentToggle" aria-pressed="true" aria-label="음성 설명 켜기 또는 끄기"><span aria-hidden="true">🔊</span> 음성 설명 <b id="docentOnTxt">ON</b></button>
-    <button type="button" class="dbtn" id="docentReplay" aria-label="현재 장면 음성 다시 듣기"><span aria-hidden="true">▶</span> 다시 듣기</button>
-    <span class="dnow" id="docentNow" aria-live="polite">탭하면 장면 설명을 들려드려요</span>
-  </div>
   <audio id="docentAudio" preload="none" controlslist="nodownload" playsinline aria-hidden="true"></audio>
 
   <nav class="chapters" id="chapters" role="tablist" aria-label="시대 챕터"><button class="chbtn" type="button" role="tab" data-ch="0" aria-current="false"><b>0부</b>고조선·초기국가<i>3장면</i></button><button class="chbtn" type="button" role="tab" data-ch="1" aria-current="false"><b>1부</b>삼국시대<i>8장면</i></button><button class="chbtn" type="button" role="tab" data-ch="2" aria-current="false"><b>2부</b>남북국·고려<i>6장면</i></button></nav>
@@ -552,12 +572,17 @@ function renderCard(){
     h += '<p class="link"><b>다음으로</b>' + p.link + '</p>';
     h += pinbar(E, p.id);
   }
+  h += docentBtnHTML();
   var card = $('#card');
   card.innerHTML = h;
   card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
   Array.prototype.forEach.call(card.querySelectorAll('.pchip'), function(b){
     b.addEventListener('click', function(){ selectPin(b.getAttribute('data-id') || null, false); });
   });
+  var db = card.querySelector('#docentBtn');
+  if (db) db.addEventListener('click', function(){ toggleDoc(cur); });
+  var rb = card.querySelector('#docentRateBtn');
+  if (rb) rb.addEventListener('click', cycleRate);
 }
 
 /* ── 핀 선택 ── */
@@ -636,14 +661,12 @@ function schedule(){
   clearTimeout(timer);
   if (!playing) return;
   var my = ++playId;
-  var wait = PLAY_MS;
-  if (docentIsPlaying()) wait = Math.max(PLAY_MS, Math.round(docentRemainMs()) + 700);
   timer = setTimeout(function(){
     if (!playing || my !== playId) return;
     setEra((cur + 1) % ERAS.length, { auto: true });
-  }, wait);
+  }, PLAY_MS);
   var pr = $('#prog');
-  pr.style.animationDuration = wait + 'ms';
+  pr.style.animationDuration = PLAY_MS + 'ms';
   pr.classList.remove('run'); void pr.offsetWidth; pr.classList.add('run');
 }
 function togglePlay(){
@@ -687,81 +710,102 @@ document.addEventListener('keydown', function(ev){
   else if (ev.key === ' ' && tag !== 'BUTTON'){ ev.preventDefault(); togglePlay(); }
 });
 
-/* ── AI 음성 도슨트 (장면별 내장 성우 · audio/docent/hist-XX.mp3) ── */
-var dAudio = $('#docentAudio'), dBtnT = $('#docentToggle'), dBtnR = $('#docentReplay'), dNowEl = $('#docentNow'), dOnTxt = $('#docentOnTxt');
+/* ── AI 음성 도슨트 (장면 카드마다 수동 재생 · audio/docent/hist-XX.mp3) ── */
+var dAudio = $('#docentAudio');
 var HOSTN = location.hostname || '';
 var DLOCAL = (HOSTN === 'usannote.com' || HOSTN === 'www.usannote.com' || HOSTN === 'drone-study-kr.github.io');
 var DOC_BASE = DLOCAL ? 'audio/docent/' : 'https://usannote.com/audio/docent/';
-var dOn = true, dArmed = false, dEraIdx = -1;
-try { dOn = localStorage.getItem('umbrella.docent.hist.on') !== '0'; } catch (e) {}
-function dSaveOn(){ try { localStorage.setItem('umbrella.docent.hist.on', dOn ? '1' : '0'); } catch (e) {} }
-function dSetToggle(){
-  if (!dBtnT) return;
-  dBtnT.setAttribute('aria-pressed', dOn ? 'true' : 'false');
-  dOnTxt.textContent = dOn ? 'ON' : 'OFF';
+var dPlayingEra = -1, dDone = {}, dSeq = 0;
+function dIdOf(i){ var n = i + 1; return 'hist-' + (n < 10 ? '0' : '') + n; }
+/* 배속: 1.0× → 1.25× → 1.5× → 2.0× 순환, localStorage(docent_rate) 유지 */
+var RATES = [1, 1.25, 1.5, 2], dRate = 1;
+try { var rr = parseFloat(localStorage.getItem('docent_rate')); if (RATES.indexOf(rr) >= 0) dRate = rr; } catch (e) {}
+function rateLabel(r){ return (r === 1 ? '1.0' : (r === 2 ? '2.0' : String(r))) + '×'; }
+function applyRate(){
+  try { localStorage.setItem('docent_rate', String(dRate)); } catch (e) {}
+  if (dAudio){ dAudio.defaultPlaybackRate = dRate; dAudio.playbackRate = dRate; }
+  $$('.drate').forEach(function(b){
+    b.textContent = rateLabel(dRate);
+    b.setAttribute('aria-label', '재생 속도 ' + rateLabel(dRate) + ' — 누르면 다음 배속');
+  });
 }
-function dLabel(i){ var E = ERAS[i]; return E ? (E.tagYear + ' · ' + E.title) : '이 장면'; }
-function dSetNow(txt, live){ dNowEl.textContent = txt; dNowEl.classList.toggle('on', !!live); }
-function dIdle(i){ return dOn ? (dLabel(i) + ' · 탭하면 재생') : (dLabel(i) + ' · 음성 OFF'); }
-var dSeq = 0;
-function dStop(){ dSeq++; try { dAudio.pause(); } catch (e) {} }
-function docentIsPlaying(){
-  return !!(dOn && dArmed && dAudio && dAudio.getAttribute('src') && !dAudio.paused && !dAudio.ended);
+function cycleRate(){ var i = RATES.indexOf(dRate); dRate = RATES[(i + 1) % RATES.length]; applyRate(); }
+function dStateFor(i){
+  if (dPlayingEra === i && dAudio && !dAudio.paused) return 'playing';
+  if (dDone[i]) return 'done';
+  return 'idle';
 }
-function docentRemainMs(){
-  if (!dAudio) return 0;
-  var d = dAudio.duration;
-  if (!isFinite(d) || d <= 0) return 0;
-  return Math.max(0, (d - dAudio.currentTime) * 1000);
+function docentBtnHTML(){
+  var st = dStateFor(cur);
+  var di = st === 'playing' ? '⏸' : (st === 'done' ? '↻' : '🔊');
+  var lbl = st === 'playing' ? '정지' : (st === 'done' ? '다시 듣기' : '음성 설명 듣기');
+  return '<div class="dline"><button type="button" class="dlisten" id="docentBtn" data-state="' + st + '" aria-pressed="' + (st === 'playing') + '"><span class="di" aria-hidden="true">' + di + '</span><span class="dlbl">' + lbl + '</span></button>'
+       + '<button type="button" class="drate" id="docentRateBtn" aria-label="재생 속도 ' + rateLabel(dRate) + ' — 누르면 다음 배속">' + rateLabel(dRate) + '</button></div>';
 }
-function dPlay(){
-  if (dEraIdx < 0 || !dAudio) return;
+function dErrorTxt(){ return DLOCAL ? '음성을 불러오지 못했어요' : '음성은 usannote.com에서 들려요'; }
+function dRenderBtn(){
+  var b = document.getElementById('docentBtn'); if (!b) return;
+  var st = dStateFor(cur);
+  b.setAttribute('data-state', st);
+  b.setAttribute('aria-pressed', st === 'playing' ? 'true' : 'false');
+  var di = b.querySelector('.di'), lbl = b.querySelector('.dlbl');
+  if (st === 'playing'){ di.textContent = '⏸'; lbl.textContent = '정지'; }
+  else if (st === 'done'){ di.textContent = '↻'; lbl.textContent = '다시 듣기'; }
+  else if (st === 'error'){ di.textContent = '⚠'; lbl.textContent = dErrorTxt(); }
+  else { di.textContent = '🔊'; lbl.textContent = '음성 설명 듣기'; }
+}
+function dGlowOn(){
+  var card = $('#card'); if (card) card.classList.add('is-speaking');
+  var st = $('#steps .step[aria-current="true"]'); if (st) st.classList.add('part-glow');
+  var et = $('.eraTag'); if (et) et.classList.add('part-glow');
+  $$('.pin.on').forEach(function(p){ p.classList.add('part-glow'); });
+  $$('.city:not(.off)').forEach(function(c){ c.classList.add('part-glow'); });
+}
+function dGlowOff(){
+  var card = $('#card'); if (card) card.classList.remove('is-speaking');
+  $$('.step.part-glow, .eraTag.part-glow, .pin.part-glow, .city.part-glow').forEach(function(el){ el.classList.remove('part-glow'); });
+}
+function dStop(){
+  dSeq++;
+  if (dAudio && !dAudio.paused){ try { dAudio.pause(); } catch (e) {} }
+  dPlayingEra = -1;
+  dGlowOff();
+  dRenderBtn();
+}
+function toggleDoc(i){
+  if (dPlayingEra === i && dAudio && !dAudio.paused){ dStop(); return; }
   var my = ++dSeq;
-  var n = dEraIdx + 1, num = (n < 10 ? '0' : '') + n;
-  dAudio.src = DOC_BASE + 'hist-' + num + '.mp3';
-  dSetNow('▶ ' + dLabel(dEraIdx) + ' · 재생 중', true);
-  var p = dAudio.play();
-  if (p && p.catch) p.catch(function(){ if (my === dSeq) dSetNow(dIdle(dEraIdx), false); });
+  if (dAudio && !dAudio.paused){ try { dAudio.pause(); } catch (e) {} }
+  dPlayingEra = i;
+  dGlowOn();
+  if (dAudio){
+    dAudio.src = DOC_BASE + dIdOf(i) + '.mp3';
+    dAudio.defaultPlaybackRate = dRate; dAudio.playbackRate = dRate;
+    var p = dAudio.play();
+    dRenderBtn();
+    if (p && p.catch) p.catch(function(){
+      if (my === dSeq){ dPlayingEra = -1; dGlowOff(); dRenderBtn(); var b = document.getElementById('docentBtn'); if (b && b.getAttribute('data-state') !== 'playing'){ b.setAttribute('data-state','error'); var d = b.querySelector('.di'), l = b.querySelector('.dlbl'); if (d) d.textContent = '⚠'; if (l) l.textContent = dErrorTxt(); } }
+    });
+  }
 }
 function docentEraChange(i){
-  dEraIdx = i;
-  if (!dAudio) return;
-  if (dOn && dArmed) dPlay();
-  else { dSeq++; dSetNow(dIdle(i), false); }
+  if (dPlayingEra >= 0 && dPlayingEra !== i) dStop();
+  dRenderBtn();
 }
 if (dAudio){
   dAudio.addEventListener('ended', function(){
-    dSetNow(dLabel(dEraIdx) + ' · 설명 끝', false);
+    if (dPlayingEra >= 0) dDone[dPlayingEra] = true;
+    dPlayingEra = -1;
+    dGlowOff();
+    dRenderBtn();
   });
   dAudio.addEventListener('error', function(){
     if (!dAudio.getAttribute('src')) return;
-    dSetNow(DLOCAL ? '음성 파일을 불러오지 못했어요' : '음성은 usannote.com에서 들려요', false);
+    dPlayingEra = -1;
+    dGlowOff();
+    var b = document.getElementById('docentBtn');
+    if (b){ b.setAttribute('data-state','error'); var d = b.querySelector('.di'), l = b.querySelector('.dlbl'); if (d) d.textContent = '⚠'; if (l) l.textContent = dErrorTxt(); }
   });
-  dAudio.addEventListener('loadedmetadata', function(){
-    if (playing && dOn && dArmed) schedule();
-  });
-  dBtnT.addEventListener('click', function(){
-    dOn = !dOn; dSetToggle(); dSaveOn();
-    if (dOn){ dArmed = true; dPlay(); }
-    else { dStop(); dSetNow('음성 설명을 껐어요', false); }
-  });
-  dBtnR.addEventListener('click', function(){
-    dArmed = true;
-    if (!dOn){ dOn = true; dSetToggle(); dSaveOn(); }
-    dPlay();
-  });
-  function dArm(ev){
-    if (ev && ev.target && ev.target.closest && ev.target.closest('#docentBar')) return;
-    dArmed = true;
-    document.removeEventListener('pointerdown', dArm);
-    document.removeEventListener('touchstart', dArm);
-    document.removeEventListener('keydown', dArm);
-    if (dOn && dEraIdx >= 0) dPlay();
-  }
-  document.addEventListener('pointerdown', dArm, { passive: true });
-  document.addEventListener('touchstart', dArm, { passive: true });
-  document.addEventListener('keydown', dArm);
-  dSetToggle();
 }
 
 /* ── 시작 ── */

@@ -331,20 +331,49 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
   *{scroll-behavior:auto}
 }
 
-/* ── AI 음성 도슨트 바 ── */
-.docentwrap{position:sticky;top:0;z-index:30;padding:0 14px 8px;margin:0 0 2px}
-.docentbar{display:flex;align-items:center;gap:6px;padding:5px 6px 5px 8px;border:1px solid var(--line2);border-radius:13px;
-  background:rgba(9,17,30,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 22px rgba(0,0,0,.35)}
-.dbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:0 11px;border-radius:10px;
+/* ── AI 음성 도슨트: 카드마다 작은 듣기 버튼 ── */
+.dline{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.dlisten{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;
   border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--dim);font-size:12.5px;font-weight:800;
   white-space:nowrap;flex:0 0 auto;transition:background .15s,color .15s,border-color .15s,transform .1s}
-.dbtn:active{transform:scale(.97)}
-.dbtn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
-.dbtn b{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em}
-#docentToggle[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--yellow-ink)}
-.dnow{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:700;color:var(--dim2);padding-right:4px}
-.dnow.on{color:var(--yellow)}
-@media (max-width:380px){ .dbtn{padding:0 8px;font-size:11.5px} }
+.dlisten:hover,.dlisten:focus-visible{border-color:var(--yellow);color:var(--yellow)}
+.dlisten:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.dlisten:active{transform:scale(.97)}
+.dlisten .di{font-size:13px;line-height:1}
+.dlisten[data-state="playing"]{background:var(--yellow);border-color:var(--yellow);color:var(--yellow-ink)}
+.dlisten[data-state="done"]{color:var(--yellow);border-color:rgba(255,223,94,.6)}
+.dlisten[data-state="error"]{color:var(--dim2);border-style:dashed}
+
+.drate{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:54px;padding:0 10px;border-radius:999px;
+  border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--dim);font-size:12px;font-weight:800;
+  font-variant-numeric:tabular-nums;white-space:nowrap;flex:0 0 auto;transition:background .15s,color .15s,border-color .15s,transform .1s}
+.drate:hover,.drate:focus-visible{border-color:var(--yellow);color:var(--yellow)}
+.drate:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.drate:active{transform:scale(.97)}
+
+/* ── 도슨트 형광 하이라이트 펄스 (말하는 동안 눈이 따라가도록) ── */
+@keyframes docentPulse{
+  0%,100%{ box-shadow:0 0 0 1px rgba(253,224,71,.28), 0 0 0 0 rgba(253,224,71,0); }
+  50%{ box-shadow:0 0 0 1.5px rgba(253,224,71,.9), 0 0 16px 0 rgba(253,224,71,.34); }
+}
+@keyframes docentSvgPulse{
+  0%,100%{ filter:drop-shadow(0 0 0 rgba(253,224,71,0)); }
+  50%{ filter:drop-shadow(0 0 7px rgba(253,224,71,.85)); }
+}
+.card.is-speaking{ border-color:rgba(253,224,71,.6); outline:1px solid rgba(253,224,71,.26); outline-offset:-1px; }
+.card.is-speaking .chead h3{
+  color:#fffbe6; border-radius:5px;
+  background-image:linear-gradient(transparent 70%, rgba(253,224,71,.30) 70%, rgba(253,224,71,.52) 100%);
+  animation:docentPulse 1.2s ease-in-out infinite;
+}
+.card.is-speaking .chead h3 small{ color:#ffe98a; }
+.part-glow{ border-radius:10px; animation:docentPulse 1.2s ease-in-out infinite; }
+svg .part-glow{ animation:docentSvgPulse 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion:reduce){
+  .card.is-speaking .chead h3, .part-glow, svg .part-glow{ animation:none; }
+  .card.is-speaking .chead h3{ box-shadow:inset 0 -2px 0 rgba(253,224,71,.9); }
+  .part-glow{ box-shadow:0 0 0 1.5px rgba(253,224,71,.8); }
+}
 </style>
 </head>
 <body>
@@ -362,13 +391,6 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
     </div>
   </header>
 
-  <div class="docentwrap" id="docentWrap">
-    <div class="docentbar" id="docentBar" role="region" aria-label="AI 음성 도슨트">
-      <button type="button" class="dbtn" id="docentToggle" aria-pressed="true" aria-label="음성 설명 켜기 또는 끄기"><span aria-hidden="true">🔊</span> 음성 설명 <b id="docentOnTxt">ON</b></button>
-      <button type="button" class="dbtn" id="docentReplay" aria-label="현재 장면 음성 다시 듣기"><span aria-hidden="true">▶</span> 다시 듣기</button>
-      <span class="dnow" id="docentNow" aria-live="polite">탭하면 장면 설명을 들려드려요</span>
-    </div>
-  </div>
   <audio id="docentAudio" preload="none" controlslist="nodownload" playsinline aria-hidden="true"></audio>
 
   <main>
@@ -379,7 +401,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         <p>피스톤을 뜯어 보고 4행정·2행정이 어떻게 도는지 따라간 뒤, 터보차저가 배기가스로 공기를 밀어 넣는 과급까지 봅니다.</p>
       </div>
 
-      <section class="card" data-docent="auto-01" data-docent-title="피스톤 어셈블리">
+      <section class="card" data-docent="auto-01" data-docent-label="피스톤" data-docent-title="피스톤 어셈블리">
         <div class="chead">
           <h3>피스톤 어셈블리 <small>7개 부품</small></h3>
           <button class="btn primary sm" id="explodeBtn" aria-pressed="false">분해하기</button>
@@ -415,7 +437,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card" data-docent="auto-02" data-docent-title="4행정 · 2행정 사이클">
+      <section class="card" data-docent="auto-02" data-docent-label="4행정·2행정" data-docent-title="4행정 · 2행정 사이클">
         <div class="chead">
           <h3>4행정 · 2행정 사이클 <small>크랭크 회전</small></h3>
         </div>
@@ -451,7 +473,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card" data-docent="auto-03" data-docent-title="터보차저 + 인터쿨러">
+      <section class="card" data-docent="auto-03" data-docent-label="터보차저" data-docent-title="터보차저 + 인터쿨러">
         <div class="chead">
           <h3>터보차저 + 인터쿨러 <small>배기가스 → 터빈 → 컴프레서</small></h3>
         </div>
@@ -487,7 +509,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         <p>셀모터(스타터)가 어떻게 엔진을 돌리고, 클러치가 엔진 동력을 어떻게 붙였다 떼는지 봅니다.</p>
       </div>
 
-      <section class="card" data-docent="auto-04,auto-05" data-docent-title="시동 & 클러치" data-docent-parts="시동·플라이휠,클러치">
+      <section class="card" data-docent="auto-04,auto-05" data-docent-label="시동,클러치" data-docent-title="시동 & 클러치" data-docent-parts="시동,클러치">
         <div class="chead">
           <h3>시동 &amp; 클러치 <small>셀모터 → 플라이휠 → 변속기</small></h3>
         </div>
@@ -527,7 +549,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         <p>작은 기어가 큰 기어를 돌리면 왜 느려지고 힘이 세질까, 좌우 바퀴는 어떻게 다르게 도는가.</p>
       </div>
 
-      <section class="card" data-docent="auto-06" data-docent-title="변속기">
+      <section class="card" data-docent="auto-06" data-docent-label="변속기" data-docent-title="변속기">
         <div class="chead">
           <h3>변속기 <small>기어비 = 회전수와 토크의 교환</small></h3>
         </div>
@@ -560,7 +582,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card" data-docent="auto-07" data-docent-title="디퍼런셜(차동장치)">
+      <section class="card" data-docent="auto-07" data-docent-label="디퍼런셜" data-docent-title="디퍼런셜(차동장치)">
         <div class="chead">
           <h3>디퍼런셜 (차동장치) <small>좌우 바퀴 속도 차</small></h3>
         </div>
@@ -612,7 +634,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
       <div class="grp" id="grp-elec">
         <div class="grphead"><h3>⚡ 전기 · 전자</h3><span>옴의 법칙 · 다이오드 · 트랜지스터 · 발전기</span></div>
 
-      <section class="card" data-docent="auto-08" data-docent-title="옴의 법칙 V = I × R">
+      <section class="card" data-docent="auto-08" data-docent-label="옴의 법칙" data-docent-title="옴의 법칙 V = I × R">
         <div class="chead">
           <h3>V = I × R <small>전자 흐름 · 접촉저항</small></h3>
         </div>
@@ -649,7 +671,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card" data-docent="auto-09" data-docent-title="다이오드">
+      <section class="card" data-docent="auto-09" data-docent-label="다이오드" data-docent-title="다이오드">
         <div class="chead">
           <h3>다이오드 <small>한쪽으로만 통과</small></h3>
         </div>
@@ -676,7 +698,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card" data-docent="auto-10" data-docent-title="트랜지스터 NPN · PNP">
+      <section class="card" data-docent="auto-10" data-docent-label="트랜지스터" data-docent-title="트랜지스터 NPN · PNP">
         <div class="chead">
           <h3>트랜지스터 NPN · PNP <small>베이스 전압 스위치</small></h3>
         </div>
@@ -707,7 +729,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
         </div>
       </section>
 
-      <section class="card" data-docent="auto-11" data-docent-title="발전기(알터네이터)">
+      <section class="card" data-docent="auto-11" data-docent-label="발전기" data-docent-title="발전기(알터네이터)">
         <div class="chead">
           <h3>발전기(알터네이터) <small>교류 → 정류 → 직류</small></h3>
         </div>
@@ -738,7 +760,7 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
       <div class="grp" id="grp-ac">
         <div class="grphead"><h3>❄️ 에어컨 · 냉동사이클</h3><span>압축 → 응축 → 건조 → 팽창 → 증발 · 분자 간격 확대경</span></div>
 
-      <section class="card" data-docent="auto-12" data-docent-title="에어컨 냉동사이클">
+      <section class="card" data-docent="auto-12" data-docent-label="에어컨" data-docent-title="에어컨 냉동사이클">
         <div class="chead">
           <h3>냉매 순환 5단계 루프 <small>압축 → 응축 → 건조 → 팽창 → 증발</small></h3>
           <button class="btn mint sm" id="acPower" aria-pressed="true" data-on="true">A/C ON</button>
@@ -953,7 +975,6 @@ function showTab(name){
   try{ sessionStorage.setItem('av_tab',name); }catch(e){}
   window.scrollTo({top:0,behavior:'auto'});
   if(typeof window.__elecSubSpy==='function') window.__elecSubSpy();
-  if(typeof window.__docentTab==='function') window.__docentTab(name);
 }
 $$('.tab').forEach(function(b){
   b.addEventListener('click',function(){ showTab(b.getAttribute('data-tab')); });
@@ -2995,118 +3016,133 @@ setTimeout(function(){
   tick(0.016);
 })();
 
-/* ══════════════ AI 음성 도슨트 (장면별 내장 성우 · audio/docent/auto-XX.mp3) ══════════════ */
+/* ══════════════ AI 음성 도슨트 (카드마다 수동 재생 · audio/docent/auto-XX.mp3) ══════════════ */
 (function(){
-  var bar=$('#docentBar'); if(!bar) return;
-  var audio=$('#docentAudio'), btnT=$('#docentToggle'), btnR=$('#docentReplay'), nowEl=$('#docentNow'), onEl=$('#docentOnTxt');
-  if(!audio) return;
+  var audio=$('#docentAudio'); if(!audio) return;
   var HOST=location.hostname||'';
   var LOCAL=(HOST==='usannote.com'||HOST==='www.usannote.com'||HOST==='drone-study-kr.github.io');
   var BASE = LOCAL ? 'audio/docent/' : 'https://usannote.com/audio/docent/';
-  var D={on:true,armed:false,card:null,queue:[],part:0};
   var cards=$$('.card[data-docent]');
-  try{ D.on = localStorage.getItem('umbrella.docent.auto.on') !== '0'; }catch(e){}
-  function saveOn(){ try{ localStorage.setItem('umbrella.docent.auto.on', D.on ? '1':'0'); }catch(e){} }
-  function setToggle(){
-    btnT.setAttribute('aria-pressed', D.on ? 'true':'false');
-    onEl.textContent = D.on ? 'ON' : 'OFF';
-  }
-  function titleOf(card){ return card ? (card.getAttribute('data-docent-title')||'이 장면') : '이 장면'; }
-  function setNow(txt, live){ nowEl.textContent=txt; nowEl.classList.toggle('on', !!live); }
-  function idleText(card){ return D.on ? (titleOf(card)+' · 탭하면 재생') : (titleOf(card)+' · 음성 OFF'); }
-  function sceneLabel(){
-    var lbl=titleOf(D.card);
-    if(D.queue.length>1){
-      var names=(D.card.getAttribute('data-docent-parts')||'').split(',');
-      return lbl+' '+(D.part+1)+'/'+D.queue.length+' · '+(names[D.part]||('파트 '+(D.part+1)));
+  if(!cards.length) return;
+  /* 말하는 동안 카드 제목·핵심 부품/단계 버튼에 형광 하이라이트 펄스 */
+  var GLOW={
+    'auto-01':'#partChips, .part.sel',
+    'auto-02':'#modeSeg, #phaseList .on',
+    'auto-03':'#wgBtn[aria-pressed="true"]',
+    'auto-04':'#startBtn, #startSteps li.on',
+    'auto-05':'#clutchBtn',
+    'auto-06':'#gearSeg',
+    'auto-07':'#diffSeg',
+    'auto-08':'#stateSeg',
+    'auto-09':'#diodeSeg',
+    'auto-10':'#trSeg',
+    'auto-11':'',
+    'auto-12':'#acSteps, #lensSteps'
+  };
+  var glowEls=[], curId=null, curCard=null, curBtn=null, seq=0;
+  /* 배속: 1.0× → 1.25× → 1.5× → 2.0× 순환, localStorage(docent_rate) 유지 */
+  var RATES=[1,1.25,1.5,2], rate=1;
+  try{ var rr=parseFloat(localStorage.getItem('docent_rate')); if(RATES.indexOf(rr)>=0) rate=rr; }catch(e){}
+  function rateLabel(r){ return (r===1?'1.0':(r===2?'2.0':String(r))) + '×'; }
+  function applyRate(){
+    try{ localStorage.setItem('docent_rate', String(rate)); }catch(e){}
+    audio.defaultPlaybackRate=rate; audio.playbackRate=rate;
+    var bs=$$('.drate');
+    for(var i=0;i<bs.length;i++){
+      bs[i].textContent=rateLabel(rate);
+      bs[i].setAttribute('aria-label','재생 속도 '+rateLabel(rate)+' — 누르면 다음 배속');
     }
-    return lbl;
   }
-  var seq=0;
-  function stop(){ seq++; try{ audio.pause(); }catch(e){} }
-  function setCard(card){
+  function cycleRate(){ var i=RATES.indexOf(rate); rate=RATES[(i+1)%RATES.length]; applyRate(); }
+  function clearGlow(){
+    for(var i=0;i<glowEls.length;i++){ glowEls[i].classList.remove('part-glow'); }
+    glowEls=[];
+    if(curCard) curCard.classList.remove('is-speaking');
+  }
+  function applyGlow(card, id){
+    clearGlow();
     if(!card) return;
-    D.card=card; D.queue=(card.getAttribute('data-docent')||'').split(','); D.part=0;
+    card.classList.add('is-speaking');
+    var extra=(GLOW[id]||'') ? GLOW[id]+', ' : '';
+    var els=$$(extra+'[aria-pressed="true"], .part.sel, .phases .on, .steps li.on', card);
+    for(var i=0;i<els.length;i++){ els[i].classList.add('part-glow'); }
+    glowEls=els;
   }
-  function playPart(){
-    if(!D.card||!D.queue.length) return;
+  function setBtn(b, st){
+    if(!b) return;
+    var di=b.querySelector('.di'), lbl=b.querySelector('.dlbl');
+    b.setAttribute('data-state', st);
+    b.setAttribute('aria-pressed', st==='playing' ? 'true' : 'false');
+    if(st==='playing'){ di.textContent='⏸'; lbl.textContent='정지'; }
+    else if(st==='done'){ di.textContent='↻'; lbl.textContent='다시 듣기'; }
+    else if(st==='error'){ di.textContent='⚠'; lbl.textContent=(LOCAL ? '음성을 불러오지 못했어요' : '음성은 usannote.com에서 들려요'); }
+    else { di.textContent='🔊'; lbl.textContent=b.getAttribute('data-idle'); }
+  }
+  function stop(){
+    seq++;
+    if(!audio.paused){ try{ audio.pause(); }catch(e){} }
+    clearGlow();
+    if(curBtn && curBtn.getAttribute('data-state')==='playing') setBtn(curBtn,'idle');
+    curId=null;
+  }
+  function play(btn){
+    var id=btn.getAttribute('data-docent-btn');
+    var card=btn.closest ? btn.closest('.card') : null;
     var my=++seq;
-    audio.src = BASE + D.queue[D.part] + '.mp3';
-    setNow('▶ '+sceneLabel()+' · 재생 중', true);
-    var p = audio.play();
-    if(p&&p.catch){ p.catch(function(){ if(my===seq) setNow(idleText(D.card), false); }); }
+    if(curBtn && curBtn!==btn && curBtn.getAttribute('data-state')==='playing') setBtn(curBtn,'idle');
+    if(!audio.paused){ try{ audio.pause(); }catch(e){} }
+    clearGlow();
+    curId=id; curCard=card; curBtn=btn;
+    applyGlow(card, id);
+    audio.src = BASE + id + '.mp3';
+    audio.defaultPlaybackRate=rate; audio.playbackRate=rate;
+    setBtn(btn,'playing');
+    var p=audio.play();
+    if(p&&p.catch){ p.catch(function(){ if(my===seq){ curId=null; clearGlow(); setBtn(btn,'error'); } }); }
   }
-  function playCard(card, force){
-    if(!card) return;
-    if(!force && card===D.card) return;
-    setCard(card);
-    if(!D.on || !D.armed){ setNow(idleText(card), false); return; }
-    stop();
-    playPart();
+  for(var c=0;c<cards.length;c++){
+    (function(card){
+      var ids=(card.getAttribute('data-docent')||'').split(',');
+      var names=(card.getAttribute('data-docent-label')||'').split(',');
+      var title=card.getAttribute('data-docent-title')||'이 장면';
+      var box=document.createElement('div'); box.className='dline';
+      for(var i=0;i<ids.length;i++){
+        (function(id, idx){
+          var b=document.createElement('button');
+          b.type='button'; b.className='dlisten'; b.setAttribute('data-docent-btn', id); b.setAttribute('aria-pressed','false');
+          var lbl=(ids.length>1 ? (names[idx]||title) : (names[0]||title)) + ' 음성 설명';
+          b.setAttribute('data-idle', lbl);
+          b.innerHTML='<span class="di" aria-hidden="true">🔊</span><span class="dlbl"></span>';
+          b.querySelector('.dlbl').textContent=lbl;
+          setBtn(b,'idle');
+          b.addEventListener('click', function(){
+            if(curBtn===b && curId===id && !audio.paused){ stop(); return; }
+            play(b);
+          });
+          box.appendChild(b);
+        })(ids[i], i);
+      }
+      var rb=document.createElement('button');
+      rb.type='button'; rb.className='drate'; rb.textContent=rateLabel(rate);
+      rb.setAttribute('aria-label','재생 속도 '+rateLabel(rate)+' — 누르면 다음 배속');
+      rb.addEventListener('click', cycleRate);
+      box.appendChild(rb);
+      card.appendChild(box);
+    })(cards[c]);
   }
-  function pickCard(){
-    var line=150, first=null, last=null;
-    for(var i=0;i<cards.length;i++){
-      var c=cards[i];
-      if(c.offsetParent===null) continue;
-      if(first===null) first=c;
-      if(c.getBoundingClientRect().top<=line) last=c; else break;
-    }
-    return last||first;
-  }
+  applyRate();
   audio.addEventListener('ended', function(){
-    if(D.part+1<D.queue.length){ D.part++; playPart(); }
-    else { setNow(titleOf(D.card)+' · 설명 끝', false); }
+    var b=curBtn, id=curId;
+    clearGlow();
+    if(b) setBtn(b,'done');
+    curId=null; curCard=null;
   });
   audio.addEventListener('error', function(){
     if(!audio.getAttribute('src')) return;
-    setNow(LOCAL ? '음성 파일을 불러오지 못했어요' : '음성은 usannote.com에서 들려요', false);
+    clearGlow();
+    if(curBtn) setBtn(curBtn,'error');
+    curId=null;
   });
-  btnT.addEventListener('click', function(){
-    D.on=!D.on; setToggle(); saveOn();
-    if(D.on){
-      D.armed=true;
-      var c=pickCard()||D.card;
-      if(c){ setCard(c); stop(); playPart(); }
-    } else { stop(); setNow('음성 설명을 껐어요', false); }
-  });
-  btnR.addEventListener('click', function(){
-    D.armed=true;
-    if(!D.on){ D.on=true; setToggle(); saveOn(); }
-    var c=pickCard()||D.card;
-    if(c){ setCard(c); stop(); playPart(); }
-  });
-  function arm(ev){
-    if(ev && ev.target && ev.target.closest && ev.target.closest('#docentBar')) return;
-    D.armed=true;
-    document.removeEventListener('pointerdown', arm);
-    document.removeEventListener('touchstart', arm);
-    document.removeEventListener('keydown', arm);
-    if(D.on){ var c=pickCard()||D.card; if(c && !audio.getAttribute('src')) playCard(c,true); }
-  }
-  document.addEventListener('pointerdown', arm, {passive:true});
-  document.addEventListener('touchstart', arm, {passive:true});
-  document.addEventListener('keydown', arm);
-  var scrollT=0;
-  window.addEventListener('scroll', function(){
-    if(!D.on||!D.armed) return;
-    clearTimeout(scrollT);
-    scrollT=setTimeout(function(){
-      var c=pickCard();
-      if(c && c!==D.card) playCard(c,false);
-    }, 280);
-  }, {passive:true});
-  window.__docentTab=function(){
-    setTimeout(function(){
-      var c=pickCard();
-      if(!c) return;
-      if(D.on && D.armed){ if(c!==D.card) playCard(c,false); }
-      else if(c!==D.card){ setCard(c); setNow(idleText(c), false); }
-    }, 30);
-  };
-  setToggle();
-  var c0=pickCard();
-  if(c0){ setCard(c0); setNow(idleText(c0), false); }
 })();
 })();
 </script>
