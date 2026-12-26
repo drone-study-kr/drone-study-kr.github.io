@@ -1,23 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="등정">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="우산노트">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#194a76"/>
+      <stop offset="0" stop-color="#1c4d7d"/>
       <stop offset="0.55" stop-color="#0f2942"/>
       <stop offset="1" stop-color="#08192b"/>
     </linearGradient>
-    <linearGradient id="peak" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#dcecfa"/>
+      <stop offset="1" stop-color="#d6e8f8"/>
     </linearGradient>
   </defs>
   <rect width="512" height="512" fill="url(#bg)"/>
-  <g transform="translate(256 256) scale(0.82) translate(-258 -236)">
-    <path d="M56 400 L158 246 L260 400 Z" fill="#3f86c4"/>
-    <path d="M262 400 L356 232 L462 400 Z" fill="#74bff2"/>
-    <path d="M110 400 L268 128 L426 400 Z" fill="url(#peak)"/>
-    <path d="M268 128 L426 400 L336 400 Z" fill="#bfe1fa"/>
-    <rect x="262" y="52" width="12" height="94" rx="6" fill="#f7c948"/>
-    <path d="M274 60 L362 88 L274 116 Z" fill="#f7c948"/>
-    <rect x="96" y="406" width="320" height="12" rx="6" fill="#0b2035" opacity="0.5"/>
+  <g transform="translate(256 256) scale(0.76) translate(-256 -253)">
+    <path d="M256 282 V396 Q256 440 212 440 Q168 440 168 396" fill="none" stroke="#f7c948" stroke-width="24" stroke-linecap="round"/>
+    <rect x="244" y="58" width="24" height="66" rx="12" fill="#f7c948"/>
+    <path d="M256 116 C158 116 80 190 76 282 Q136 330 196 282 Q256 330 316 282 Q376 330 436 282 C432 190 354 116 256 116 Z" fill="url(#dome)"/>
+    <path d="M256 116 C238 152 210 230 196 282" fill="none" stroke="#0f2942" stroke-width="10" stroke-linecap="round" opacity="0.22"/>
+    <path d="M256 116 C274 152 302 230 316 282" fill="none" stroke="#0f2942" stroke-width="10" stroke-linecap="round" opacity="0.22"/>
   </g>
 </svg>
