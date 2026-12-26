@@ -122,8 +122,8 @@ i{font-style:normal}
 .pin .leader{stroke:#dce9f7;stroke-width:1.8;stroke-dasharray:4 4;opacity:.75}
 .pin .anchor{fill:#fff;opacity:.92}
 .pin .pulse{fill:none;stroke:var(--fc);stroke-width:2.4;transform-box:fill-box;transform-origin:center;opacity:0;pointer-events:none}
-.pin.on .pulse{animation:pinpulse 2.4s ease-out infinite}
-@keyframes pinpulse{0%{transform:scale(.82);opacity:.8}72%{transform:scale(1.85);opacity:0}100%{transform:scale(1.85);opacity:0}}
+.pin.on .pulse{animation:pinpulse .62s ease-out 3 both}
+@keyframes pinpulse{0%{transform:scale(.84);opacity:.8}100%{transform:scale(1.62);opacity:.3}}
 .pin.sel .dot{fill:var(--fc);stroke:#fff}
 .pin.sel .pnum{fill:#0b1625}
 .pin.sel .plbl{fill:#fff}
@@ -343,10 +343,11 @@ body.fs-open .legend{left:calc(10px + env(safe-area-inset-left));bottom:calc(12p
 #card.is-speaking .ctitle{
   color:#fffbe6; border-radius:5px;
   background-image:linear-gradient(transparent 70%, rgba(253,224,71,.30) 70%, rgba(253,224,71,.52) 100%);
-  animation:docentPulse 1.2s ease-in-out infinite;
+  animation:docentPulse .6s ease-in-out 3;
+  box-shadow:inset 0 -2px 0 rgba(253,224,71,.55);
 }
-.part-glow{ border-radius:12px; animation:docentPulse 1.2s ease-in-out infinite; }
-svg .part-glow{ animation:docentSvgPulse 1.2s ease-in-out infinite; }
+.part-glow{ border-radius:12px; box-shadow:0 0 0 1.5px rgba(253,224,71,.85), 0 0 14px rgba(253,224,71,.28); animation:docentPulse .6s ease-in-out 3; }
+svg .part-glow{ filter:drop-shadow(0 0 6px rgba(253,224,71,.8)); animation:docentSvgPulse .6s ease-in-out 3; }
 svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
 @keyframes docentSvgPulse{
   0%,100%{ filter:drop-shadow(0 0 0 rgba(253,224,71,0)); }
@@ -354,7 +355,7 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
 }
 @media (prefers-reduced-motion:reduce){
   .arw,.albl,.card.pop{animation:none !important;opacity:1 !important;stroke-dashoffset:0 !important}
-  .pin.on .pulse{animation:none !important}
+  .pin.on .pulse{animation:none !important;opacity:.3;transform:scale(1.62)}
   .tlab{transition:opacity .2s ease}
   #card.is-speaking .ctitle, .part-glow, svg .part-glow{ animation:none; }
   #card.is-speaking .ctitle{ box-shadow:inset 0 -2px 0 rgba(253,224,71,.9); }
@@ -372,6 +373,7 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
 }
 /* ── 가로 화면(orientation: landscape) 최적화 ── */
 @media (orientation:landscape) and (max-height:560px){
+  .vizbox{display:none}
   .top{min-height:36px;padding:4px 2px 4px}
   .top h1{font-size:15px}
   .topmeta{font-size:10.5px}
@@ -410,6 +412,83 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
   .chips .step{flex:1 1 0;min-width:84px}
   .toast{bottom:76px}
 }
+
+/* ══ v2 하단 차트·도식 패널 (상단 지도 아래 · 이코노미스트형 인라인 SVG) ══ */
+.vizbox{position:relative;width:100%;aspect-ratio:1000/400;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line);background:linear-gradient(180deg,#0d1c30 0%,#0a1524 100%);box-shadow:0 14px 40px rgba(0,0,0,.38)}
+.vizbox svg{position:absolute;inset:0;width:100%;height:100%}
+.vizbox.swap{animation:vzswap .42s ease both}
+@keyframes vzswap{from{opacity:.5}to{opacity:1}}
+#vizSvg text{user-select:none;-webkit-user-select:none}
+.vz-scene{display:none}
+.vz-scene.on{display:inline}
+.vz-title{font-family:var(--disp);font-size:36px;font-weight:700;fill:#fff;letter-spacing:-.01em}
+.vz-unit{font-family:var(--sans);font-size:21px;font-weight:700;fill:var(--dim2);letter-spacing:-.01em}
+.vz-rule{stroke:rgba(148,188,228,.22);stroke-width:1.2}
+.vz-h{font-family:var(--sans);font-size:24px;font-weight:800;fill:#fff;letter-spacing:-.01em}
+.vz-h2{font-family:var(--sans);font-size:21px;font-weight:800;fill:#fff;letter-spacing:-.01em}
+.vz-h3{font-family:var(--sans);font-size:23px;font-weight:800;fill:#fff;letter-spacing:-.01em}
+.vz-hd{font-family:var(--sans);font-size:21px;font-weight:800;fill:var(--dim);letter-spacing:-.01em}
+.vz-lb{font-family:var(--sans);font-size:23px;font-weight:800;fill:var(--ink);letter-spacing:-.01em}
+.vz-riv{font-family:var(--sans);font-size:16px;font-weight:700;fill:var(--dim2);letter-spacing:-.01em}
+.vz-ax{font-family:var(--sans);font-size:19px;font-weight:700;fill:var(--dim2);letter-spacing:-.01em}
+.vz-sm{font-family:var(--sans);font-size:18px;font-weight:700;fill:var(--dim);letter-spacing:-.01em}
+.vz-tiny{font-family:var(--sans);font-size:15px;font-weight:700;fill:var(--dim2);letter-spacing:-.01em}
+.vz-desc{font-family:var(--sans);font-size:17.5px;font-weight:700;fill:var(--dim);letter-spacing:-.01em}
+.vz-sub{font-family:var(--sans);font-size:19px;font-weight:700;fill:var(--dim);letter-spacing:-.01em}
+.vz-num{font-family:var(--num);font-size:20px;font-weight:600;fill:#fff;letter-spacing:.01em}
+.vz-num2{font-family:var(--num);font-size:23px;font-weight:600;fill:#fff;letter-spacing:.01em}
+.vz-in{font-family:var(--num);font-size:18px;font-weight:600;fill:#081018;letter-spacing:.01em}
+.vz-inko{font-family:var(--sans);font-size:16.5px;font-weight:800;fill:#081018;letter-spacing:-.01em}
+.vz-wh{font-family:var(--sans);font-size:20px;font-weight:800;fill:#fff;letter-spacing:-.01em}
+.vz-anno{font-family:var(--sans);font-size:17.5px;font-weight:800;fill:#ffe9b0;letter-spacing:-.01em}
+.vz-src{font-family:var(--sans);font-size:18px;font-weight:700;fill:var(--dim2);letter-spacing:-.01em}
+.vz-cell{font-family:var(--sans);font-size:18.5px;font-weight:700;fill:var(--ink);letter-spacing:-.01em}
+.vz-card{stroke-width:1.2}
+.vz-gridline{stroke:rgba(148,188,228,.14);stroke-width:1}
+.vz-tick{stroke:rgba(148,188,228,.45);stroke-width:1.3}
+.vz-axis{stroke:rgba(148,188,228,.34);stroke-width:1.2}
+.vz-scene .vz-f{opacity:0}
+.vz-scene.on .vz-f{animation:vzfade .5s ease both;animation-delay:calc(.05s + var(--i,0)*.05s)}
+@keyframes vzfade{from{opacity:0}to{opacity:1}}
+.vz-scene .vz-g{transform-box:fill-box;transform-origin:left center;transform:scaleX(.001)}
+.vz-scene.on .vz-g{animation:vzgrow .8s cubic-bezier(.22,.8,.28,1) both;animation-delay:calc(.08s + var(--i,0)*.08s)}
+@keyframes vzgrow{from{transform:scaleX(.001)}to{transform:scaleX(1)}}
+/* 데스크톱: 보드 행 높이를 고정해 장면이 바뀌어도 지도·차트 크기가 흔들리지 않게 */
+@media (min-width:960px){ .board{grid-template-rows:minmax(0,1fr);flex:1 1 0} .top{flex:0 0 auto} .chips{flex:0 0 auto} }
+.stage-col > .mapbox,.stage-col > .vizbox,.stage-col > .chips{flex:0 0 auto}
+@media (prefers-reduced-motion:reduce){
+  .vizbox.swap{animation:none}
+  .vz-scene .vz-f,.vz-scene.on .vz-f{animation:none !important;opacity:1 !important}
+  .vz-scene .vz-g,.vz-scene.on .vz-g{animation:none !important;transform:none !important}
+}
+
+/* ── 장면별 자동 줌 카메라: 확대해도 핀·라벨·선 굵기가 과대해지지 않게 보정 (--k: 선, --kk: 글자·핀) ── */
+#map{--k:1;--kk:1}
+#map .grat line{stroke-width:calc(1px * var(--k))}
+#map .land{stroke-width:calc(1.1px * var(--k))}
+#map .lakes{stroke-width:calc(.8px * var(--k))}
+#map .rivers .river{stroke-width:calc(1.5px * var(--k))}
+#map .rivers .river.big{stroke-width:calc(2.7px * var(--k))}
+#map .rivers .river.ctx{stroke-width:calc(1.3px * var(--k))}
+#map .rivers .river.big.hl{stroke-width:calc(4.2px * var(--k))}
+#map .riverlab{font-size:calc(21px * var(--kk));stroke-width:calc(5px * var(--kk))}
+#map .sealab{font-size:calc(19px * var(--kk));letter-spacing:calc(7px * var(--kk))}
+#map .sealab.sm{font-size:calc(13.5px * var(--kk));letter-spacing:calc(1.5px * var(--kk))}
+#map .terr{stroke-width:calc(2.4px * var(--k))}
+#map .tlab{font-size:calc(26px * var(--kk));stroke-width:calc(5px * var(--kk))}
+#map .arw{stroke-width:calc(4.6px * var(--k))}
+#map .arw.dash{stroke-width:calc(4px * var(--k))}
+#map .albl{font-size:calc(21px * var(--kk));stroke-width:calc(5.5px * var(--kk))}
+#map .pin .dot{stroke-width:calc(3px * var(--kk));r:calc(15px * var(--kk))}
+#map .pin .hit{r:calc(46px * var(--kk))}
+#map .pin .pulse{r:calc(17px * var(--kk));stroke-width:calc(2.4px * var(--kk))}
+#map .pin .anchor{r:calc(4px * var(--kk))}
+#map .pin .pnum{font-size:calc(25px * var(--kk))}
+#map .pin .plbl{font-size:calc(26px * var(--kk));stroke-width:calc(6px * var(--kk))}
+#map .pin .leader{stroke-width:calc(1.8px * var(--kk));stroke-dasharray:calc(4px * var(--kk)) calc(4px * var(--kk))}
+#map.zoomed .sealab{opacity:0}
+#map.zoomed .riverlab:not(.on){opacity:0}
 </style>
 </head>
 <body>
@@ -435,6 +514,10 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
         <div class="eraTag"><span class="eno" id="tagNo"></span><span class="enm" id="tagNm"></span></div>
         <button type="button" class="expandbtn" id="expandBtn" aria-label="지도 크게 보기 — 전체 화면">⛶ 크게</button>
         <div class="legend" id="legend" aria-label="영토 범례"></div>
+      </div>
+
+      <div class="vizbox" id="vizbox" role="group" aria-label="장면별 차트와 도식">
+        <svg id="vizSvg" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="장면별 차트와 도식"></svg>
       </div>
       <div class="chips" id="steps" role="tablist" aria-label="장면 선택"><button class="step" type="button" data-era="0" style="--fc:#f3b83f" aria-current="false"><b>BC 3500~</b><span>4대 문명 시작</span></button><button class="step" type="button" data-era="1" style="--fc:#f3b83f" aria-current="false"><b>BC 3500~</b><span>수메르</span></button><button class="step" type="button" data-era="2" style="--fc:#f3b83f" aria-current="false"><b>BC 1894~</b><span>바빌로니아</span></button><button class="step" type="button" data-era="3" style="--fc:#2fd6b0" aria-current="false"><b>BC 3100~</b><span>이집트</span></button><button class="step" type="button" data-era="4" style="--fc:#49b6ff" aria-current="false"><b>BC 2500~</b><span>인더스</span></button><button class="step" type="button" data-era="5" style="--fc:#ff6f61" aria-current="false"><b>BC 1600~</b><span>황하 문명</span></button><button class="step" type="button" data-era="6" style="--fc:#b892ff" aria-current="false"><b>BC 1200~</b><span>철기 전파</span></button><button class="step" type="button" data-era="7" style="--fc:#eef5fd" aria-current="false"><b>비교</b><span>4대 문명 정리</span></button></div>
     </section>
@@ -809,6 +892,546 @@ svg .part-glow .dot{ stroke:#fde047; stroke-width:3.2; }
 </svg></span><span class="rcap">소리 하나에 글자 하나 — <b>페니키아 22개 자음</b>이 그리스·라틴 알파벳으로 이어졌다.</span></template>
 
 <script>
+/* ═══════════════════════════════════════════════════════════════════════
+   세계 4대 문명 v2 — 상단 지도 아래 이코노미스트형 인라인 SVG 차트 패널
+   8장면 맞춤 도식: 1 연표 · 2 흥망 연표+쐐기문자 · 3 법전 구조+영토
+   4 이집트 연표+3계절 · 5 인더스 도시+교역 거리 · 6 왕조 계보+한자
+   7 동시대 간트(+한국) · 8 유산 5축 매트릭스
+   ═══════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+var VW = 1000, VH = 400;
+var C = { meso:'#f3b83f', mesoT:'#ffd780', egypt:'#2fd6b0', egyptT:'#8df0d8', indus:'#49b6ff', indusT:'#9bd8ff',
+          china:'#ff6f61', chinaT:'#ffa69c', hittite:'#b892ff', phoen:'#e58fc0',
+          ink:'#eef4fb', dim:'#a5b9ce', dim2:'#7d93aa', gold:'#fde047', dark:'#081018', han:'#e9d5ff' };
+
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function tx(x, y, s, cls, extra){
+  return '<text x="' + x + '" y="' + y + '"' + (cls ? ' class="' + cls + '"' : '') + (extra ? ' ' + extra : '') + '>' + esc(s) + '</text>';
+}
+function txc(x, y, s, cls, extra){ return tx(x, y, s, cls, 'text-anchor="middle"' + (extra ? ' ' + extra : '')); }
+function txr(x, y, s, cls, extra){ return tx(x, y, s, cls, 'text-anchor="end"' + (extra ? ' ' + extra : '')); }
+function ln(x1, y1, x2, y2, cls, extra){ return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"' + (cls ? ' class="' + cls + '"' : '') + (extra ? ' ' + extra : '') + '/>'; }
+function rc(x, y, w, h, fill, rx, extra){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx == null ? 0 : rx) + '" fill="' + fill + '"' + (extra ? ' ' + extra : '') + '/>'; }
+function growBar(x, y, w, h, fill, i, op){
+  return '<rect class="vz-g" style="--i:' + i + '" x="' + x.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="' + h + '" rx="' + Math.min(8, h / 2) + '" fill="' + fill + '" fill-opacity="' + (op == null ? 0.92 : op) + '"/>';
+}
+function arrowR(x1, y, x2, col, w, head){
+  head = head || 9; w = w || 2.2;
+  return '<line x1="' + x1 + '" y1="' + y + '" x2="' + (x2 - head + 1) + '" y2="' + y + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"/>' +
+         '<polygon points="' + x2 + ',' + y + ' ' + (x2 - head - 1) + ',' + (y - head * 0.62) + ' ' + (x2 - head - 1) + ',' + (y + head * 0.62) + '" fill="' + col + '"/>';
+}
+function arrowD(x, y1, y2, col, w, head){
+  head = head || 8; w = w || 2.2;
+  return '<line x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + (y2 - head + 1) + '" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"/>' +
+         '<polygon points="' + x + ',' + y2 + ' ' + (x - head * 0.62) + ',' + (y2 - head - 1) + ' ' + (x + head * 0.62) + ',' + (y2 - head - 1) + '" fill="' + col + '"/>';
+}
+function head(title, unit){
+  var h = tx(24, 40, title, 'vz-title');
+  if (unit) h += txr(976, 40, unit, 'vz-unit');
+  h += ln(24, 52, 976, 52, 'vz-rule');
+  return h;
+}
+function src(s){ return tx(24, 388, s, 'vz-src'); }
+
+/* ── 1장면 · 문명의 조건: 4대 강 발생 시기 연표 + 공통 3요소 ── */
+function s0(){
+  var h = head('네 강에서 문명이 태어난 순서', '기원전(BC) 연도');
+  var X0 = 262, X1 = 618;
+  function x(bc){ return X0 + (3500 - bc) / 1900 * (X1 - X0); }
+  h += ln(x(2500), 94, x(2500), 286, 'vz-gridline');
+  h += ln(x(1600), 94, x(1600), 286, 'vz-gridline');
+  [[3500,'s'],[2500,'m'],[1600,'e']].forEach(function(t){
+    var xx = x(t[0]);
+    h += ln(xx, 88, xx, 96, 'vz-tick');
+    if (t[1] === 's') h += tx(xx, 82, 'BC 3500', 'vz-ax');
+    else if (t[1] === 'e') h += txr(xx, 82, 'BC 1600', 'vz-ax');
+    else h += txc(xx, 82, 'BC ' + t[0], 'vz-ax');
+  });
+  var rows = [
+    {n:'메소포타미아', r:'티그리스·유프라테스', c:C.meso, a:3500, b:1600, lb:'BC 3500'},
+    {n:'이집트', r:'나일강', c:C.egypt, a:3100, b:1600, lb:'BC 3100'},
+    {n:'인더스', r:'인더스강', c:C.indus, a:2600, b:1900, lb:'BC 2600'},
+    {n:'황하', r:'황허(황하강)', c:C.china, a:2000, b:1600, lb:'BC 2000'}
+  ];
+  rows.forEach(function(r, i){
+    var ry = 100 + i * 50, bx = x(r.a), bw = Math.max(6, x(r.b) - bx);
+    h += tx(24, ry + 12, r.n, 'vz-lb');
+    h += tx(24, ry + 35, r.r, 'vz-riv');
+    h += growBar(bx, ry, bw, 32, r.c, i);
+    h += '<text class="vz-in vz-f" style="--i:' + (i + 1) + '" x="' + (bx + 7).toFixed(1) + '" y="' + (ry + 22) + '">' + r.lb + '</text>';
+    if (r.b === 1900) h += tx((bx + bw + 8).toFixed(1), ry + 22, 'BC 1900', 'vz-ax');
+  });
+  h += tx(24, 316, '막대 = 문명이 성립해 번성한 시기 · 숫자 = 시작 연도', 'vz-sm');
+
+  h += tx(656, 84, '문명의 공통 3요소', 'vz-h2');
+  var cards = [
+    {k:'river', t:'강 · 관개 농업', d:'범람이 남긴 비옥한 진흙'},
+    {k:'bronze', t:'청동기 · 금속 도구', d:'농기구·무기·제사 그릇'},
+    {k:'tablet', t:'문자 · 기록과 행정', d:'세금·곡식 장부, 쐐기문자'}
+  ];
+  cards.forEach(function(cd, i){
+    var y0 = 96 + i * 80;
+    h += '<g class="vz-f" style="--i:' + (i + 1) + '">';
+    h += rc(656, y0, 320, 74, 'rgba(255,255,255,.045)', 12, 'class="vz-card"');
+    h += '<g>' + cardIcon(cd.k, 692, y0 + 37) + '</g>';
+    h += tx(730, y0 + 31, cd.t, 'vz-h3');
+    h += tx(730, y0 + 56, cd.d, 'vz-desc');
+    h += '</g>';
+  });
+  h += src('출처: 통설·교과서 연표 기준 — 메소포타미아 도시국가 BC 3500년경 ~ 황하 상(은) 건국 BC 1600년경');
+  return h;
+}
+function cardIcon(kind, cx, cy){
+  if (kind === 'river'){
+    var s = '';
+    for (var k = 0; k < 3; k++){
+      var yy = cy - 12 + k * 11;
+      s += '<path d="M' + (cx - 23) + ' ' + yy + ' q7.7 -8 15.3 0 t15.3 0 t15.3 0" fill="none" stroke="#49b6ff" stroke-width="3.4" stroke-linecap="round"/>';
+    }
+    return s;
+  }
+  if (kind === 'bronze'){
+    return rc(cx - 17, cy - 5, 34, 17, '#d9a24a', 5) +
+      '<path d="M' + (cx - 11) + ' ' + (cy - 5) + ' v-8 q0 -3 3 -3 h3 q3 0 3 3 v8" fill="none" stroke="#d9a24a" stroke-width="3"/>' +
+      '<path d="M' + (cx + 11) + ' ' + (cy - 5) + ' v-8 q0 -3 -3 -3 h-3 q-3 0 -3 3 v8" fill="none" stroke="#d9a24a" stroke-width="3"/>' +
+      '<line x1="' + (cx - 11) + '" y1="' + (cy + 12) + '" x2="' + (cx - 13) + '" y2="' + (cy + 22) + '" stroke="#d9a24a" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<line x1="' + cx + '" y1="' + (cy + 12) + '" x2="' + cx + '" y2="' + (cy + 22) + '" stroke="#d9a24a" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<line x1="' + (cx + 11) + '" y1="' + (cy + 12) + '" x2="' + (cx + 13) + '" y2="' + (cy + 22) + '" stroke="#d9a24a" stroke-width="3.6" stroke-linecap="round"/>';
+  }
+  return rc(cx - 16, cy - 15, 32, 30, '#c89a5e', 5) +
+    '<path d="M' + (cx - 10) + ' ' + (cy - 8) + ' l7 -2.4 v4.8 z M' + (cx - 3) + ' ' + (cy - 8) + ' h9 v1.8 h-9 z" fill="#3a2a1a"/>' +
+    '<path d="M' + (cx - 10) + ' ' + (cy + 1) + ' l7 -2.4 v4.8 z M' + (cx - 3) + ' ' + (cy + 1) + ' h9 v1.8 h-9 z" fill="#3a2a1a"/>' +
+    '<path d="M' + (cx + 1) + ' ' + (cy + 9) + ' l7 -2.2 v4.4 z" fill="#3a2a1a"/>';
+}
+
+/* ── 2장면 · 수메르: 도시국가 → 아카드 → 바빌로니아 흥망 연표 + 쐐기문자 3단계 ── */
+function s1(){
+  var h = head('메소포타미아, 주인이 세 번 바뀌다', '기원전(BC) 연도');
+  var X0 = 200, X1 = 636;
+  function x(bc){ return X0 + (3500 - bc) / 2000 * (X1 - X0); }
+  [2500, 1500].forEach(function(b){ h += ln(x(b), 92, x(b), 284, 'vz-gridline'); });
+  [[3500,'s'],[2500,'m'],[1500,'e']].forEach(function(t){
+    var xx = x(t[0]);
+    h += ln(xx, 86, xx, 94, 'vz-tick');
+    if (t[1] === 's') h += tx(xx, 80, 'BC 3500', 'vz-ax');
+    else if (t[1] === 'e') h += txr(xx, 80, 'BC 1500', 'vz-ax');
+    else h += txc(xx, 80, 'BC ' + t[0], 'vz-ax');
+  });
+  var rows = [
+    {n:'수메르 도시국가', d:'BC 3500~2330', a:3500, b:2330, c:C.meso, inb:'우르·우루크·라가시'},
+    {n:'아카드 제국', d:'BC 2330~2150', a:2330, b:2150, c:C.mesoT, anno:'사르곤 — 최초의 제국'},
+    {n:'고대 바빌로니아', d:'BC 1894~1595', a:1894, b:1595, c:C.meso, anno:'함무라비 BC 1792–1750', annoAt:'end'}
+  ];
+  rows.forEach(function(r, i){
+    var ry = 104 + i * 64, bx = x(r.a), bw = Math.max(5, x(r.b) - bx);
+    h += tx(24, ry + 14, r.n, 'vz-lb');
+    h += tx(24, ry + 35, r.d, 'vz-sm');
+    h += growBar(bx, ry, bw, 34, r.c, i);
+    if (r.inb) h += txr(bx + bw - 9, ry + 23, r.inb, 'vz-inko vz-f', 'style="--i:' + (i + 1) + '"');
+    if (r.anno){
+      if (r.annoAt === 'end') h += txr(X1 + 2, ry - 6, r.anno, 'vz-anno');
+      else h += tx(bx, ry - 6, r.anno, 'vz-anno');
+    }
+  });
+  h += tx(24, 308, 'BC 2150~1894년의 빈칸: 우르 제3왕조 · 이신 · 라르사 시대', 'vz-sm');
+
+  /* 오른쪽: 쐐기문자 점토판 진화 3단계 */
+  h += tx(664, 84, '쐐기문자, 이렇게 변했다', 'vz-h2');
+  var st = [
+    {t:'그림문자', y:'BC 3300경', d:'사물을 닮은 그림 기호', k:1},
+    {t:'쐐기 획', y:'BC 3000경', d:'갈대 펜으로 찍어 단순화', k:2},
+    {t:'음절 기호', y:'BC 2500~', d:'회계·계약·서사시 기록', k:3}
+  ];
+  st.forEach(function(s, i){
+    var y0 = 96 + i * 90;
+    h += '<g class="vz-f" style="--i:' + (i + 1) + '">';
+    h += rc(664, y0, 312, 84, 'rgba(255,255,255,.045)', 12, 'class="vz-card"');
+    h += '<g>' + tabletIcon(672, y0 + 12, s.k) + '</g>';
+    h += tx(734, y0 + 31, s.t, 'vz-h3');
+    h += txr(966, y0 + 30, s.y, 'vz-num2');
+    h += tx(734, y0 + 56, s.d, 'vz-desc');
+    h += '</g>';
+  });
+  h += src('출처: 통설 연표(아카드 BC 2330~2150 · 고대 바빌로니아 BC 1894~1595 · 함무라비 재위 BC 1792~1750)');
+  return h;
+}
+function wedge(x, y, s, rot, col){
+  return '<path d="M0 0 L11 -4 L11 4 Z M11 -1.2 L25 -1.2 L25 1.2 L11 1.2 Z" fill="' + (col || '#3a2a1a') + '" transform="translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ') scale(' + s + ')"/>';
+}
+function tabletIcon(x, y, k){
+  var s = rc(x, y, 52, 60, '#c9975a', 8, 'stroke="#8c6138" stroke-width="1.4"');
+  if (k === 1){
+    s += '<circle cx="' + (x + 15) + '" cy="' + (y + 16) + '" r="5" fill="none" stroke="#3a2a1a" stroke-width="2.4"/>';
+    s += '<path d="M' + (x + 28) + ' ' + (y + 13) + ' q8 -5 15 0 q-7 6 -15 0 z" fill="#3a2a1a"/>';
+    s += '<path d="M' + (x + 28) + ' ' + (y + 13) + ' l-5 -4 v8 z" fill="#3a2a1a"/>';
+    s += '<path d="M' + (x + 9) + ' ' + (y + 30) + ' h10 l4 12 h-18 z" fill="#3a2a1a"/>';
+    s += '<path d="M' + (x + 28) + ' ' + (y + 34) + ' q5 -6 10 0 t10 0" fill="none" stroke="#3a2a1a" stroke-width="2.2"/>';
+    s += '<path d="M' + (x + 28) + ' ' + (y + 45) + ' q5 -6 10 0 t10 0" fill="none" stroke="#3a2a1a" stroke-width="2.2"/>';
+  } else if (k === 2){
+    s += wedge(x + 8, y + 16, 1.15, -28) + wedge(x + 10, y + 30, 1.15, -28) + wedge(x + 8, y + 44, 1.15, -28);
+    s += wedge(x + 28, y + 20, 0.9, 80) + wedge(x + 30, y + 42, 0.9, 70);
+  } else {
+    s += wedge(x + 5, y + 12, 0.7, -30) + wedge(x + 24, y + 13, 0.7, -30);
+    s += wedge(x + 5, y + 25, 0.7, -30) + wedge(x + 24, y + 26, 0.7, -30);
+    s += wedge(x + 5, y + 38, 0.7, -30) + wedge(x + 24, y + 39, 0.7, -30);
+    s += wedge(x + 10, y + 50, 0.7, 0);
+  }
+  return s;
+}
+
+/* ── 3장면 · 바빌로니아: 함무라비 법전 282조 구조 + 신분 차등 + 제국 영토 비교 ── */
+function s2(){
+  var h = head('함무라비 법전 282조, 이렇게 생겼다', '법전 282조 · 영토 비교');
+  h += tx(24, 84, '282조의 구성 — 무엇을 다뤘나', 'vz-h2');
+  var parts = [
+    {t:'제1~126조 · 재산·거래·농업', n:126, c:C.meso},
+    {t:'제127~195조 · 혼인·가족·상속', n:69, c:C.meso},
+    {t:'제196~214조 · 상해·동해보복', n:19, c:C.china},
+    {t:'제215~282조 · 직업·노임·노예', n:68, c:C.meso}
+  ];
+  var k = 400 / 126;
+  parts.forEach(function(p, i){
+    var ry = 98 + i * 42, bw = p.n * k;
+    h += tx(24, ry + 13, p.t, 'vz-wh');
+    h += growBar(24, ry + 19, bw, 15, p.c, i);
+    h += txr(560, ry + 32, p.n + '조', 'vz-num');
+  });
+  h += tx(24, 282, '동해보복 — 같은 피해, 그러나 신분에 따라 다른 벌', 'vz-h2');
+  var dong = [
+    '귀족 → 귀족 : 눈에는 눈, 이에는 이',
+    '귀족 → 평민 : 은 1미나 배상',
+    '귀족 → 노예 : 은 ½세켈 배상'
+  ];
+  dong.forEach(function(s, i){
+    var yy = 313 + i * 23;
+    h += '<circle class="vz-f" style="--i:' + (i + 1) + '" cx="30" cy="' + (yy - 5) + '" r="4" fill="' + (i === 0 ? C.china : C.dim2) + '"/>';
+    h += tx(42, yy, s, 'vz-desc');
+  });
+
+  /* 오른쪽: 제국 최대 영토 비교 바 (Taagepera 추정, 만 km²) */
+  h += tx(588, 84, '제국 최대 영토 비교 (추정)', 'vz-h2');
+  var emp = [
+    {t:'아카드 제국 · BC 2250', v:80, c:C.meso},
+    {t:'고대 바빌로니아 · BC 1690', v:25, c:C.mesoT},
+    {t:'신아시리아 · BC 670', v:140, c:C.hittite},
+    {t:'신바빌로니아 · BC 562', v:50, c:'#7fb4ff'}
+  ];
+  var ke = 250 / 140;
+  emp.forEach(function(e, i){
+    var ry = 98 + i * 46, bw = e.v * ke;
+    h += tx(588, ry + 13, e.t, 'vz-desc');
+    h += growBar(588, ry + 19, bw, 19, e.c, i);
+    h += txr(976, ry + 32, e.v + '만', 'vz-num');
+  });
+  h += tx(588, 300, '단위: 만 km² · Taagepera(1978) 추정치', 'vz-tiny');
+  h += tx(588, 324, '아카드 → 신아시리아: 영토 1.75배', 'vz-tiny');
+  h += src('출처: 함무라비 법전 282조(조문 구분은 통설) · 영토 면적은 Taagepera(1978) 추정');
+  return h;
+}
+function s3(){
+  var h = head('나일강이 만든 왕국, 세 번의 전성기', '기원전(BC) 연도');
+  var X0 = 180, X1 = 976;
+  function x(bc){ return X0 + (3100 - bc) / 2100 * (X1 - X0); }
+  [3000, 2500, 2000, 1500, 1000].forEach(function(b){
+    var xx = x(b);
+    h += ln(xx, 86, xx, 92, 'vz-tick');
+    h += ln(xx, 94, xx, 212, 'vz-gridline');
+    if (b === 1000) h += txr(xx, 80, 'BC 1000', 'vz-ax');
+    else h += txc(xx, 80, 'BC ' + b, 'vz-ax');
+  });
+  var rows = [
+    {n:'고왕국', d:'피라미드', a:2686, b:2181, c:C.egypt, lb:'BC 2686–2181'},
+    {n:'중왕국', d:'테베', a:2055, b:1650, c:C.egypt, lb:'BC 2055–1650'},
+    {n:'신왕국', d:'제국', a:1550, b:1069, c:C.egypt, lb:'BC 1550–1069'}
+  ];
+  rows.forEach(function(r, i){
+    var ry = 96 + i * 42, bx = x(r.a), bw = x(r.b) - bx;
+    h += tx(24, ry + 14, r.n, 'vz-lb');
+    h += tx(102, ry + 15, r.d, 'vz-tiny');
+    h += growBar(bx, ry, bw, 30, r.c, i);
+    h += '<text class="vz-in vz-f" style="--i:' + (i + 1) + '" x="' + (bx + 9).toFixed(1) + '" y="' + (ry + 21) + '">' + r.lb + '</text>';
+  });
+  /* 힉소스 밴드(BC 1650~1550) */
+  var hx = x(1650), he = x(1550);
+  h += rc(hx, 96, he - hx, 114, 'rgba(255,255,255,.07)', 0, 'stroke="rgba(255,255,255,.4)" stroke-width="1.2" stroke-dasharray="4 4"');
+  h += tx(536, 116, '▲ 기자 대피라미드 BC 2560', 'vz-anno');
+  h += tx((he + 8).toFixed(1), 168, '힉소스 침입 BC 1650~1550', 'vz-anno');
+  h += tx(24, 232, '제2중간기(BC 1650~1550, 힉소스)를 지나 신왕국이 이집트 최대 영토를 이뤘다', 'vz-desc');
+
+  /* 나일강의 한 해: 범람 → 파종 → 수확 */
+  h += tx(24, 260, '나일강의 한 해 — 범람 · 파종 · 수확이 해마다 돌았다', 'vz-h2');
+  var sea = [
+    {t:'범람기 · 아케트', m:'7~10월', d:'강이 넘쳐 검은 흙을 남긴다'},
+    {t:'파종기 · 페레트', m:'11~2월', d:'물이 빠진 땅에 씨를 뿌린다'},
+    {t:'수확기 · 셰무', m:'3~6월', d:'곡식을 거둬 세금과 공사로'}
+  ];
+  sea.forEach(function(s, i){
+    var bx = 24 + i * 328, y0 = 270;
+    h += '<g class="vz-f" style="--i:' + (i + 1) + '">';
+    h += rc(bx, y0, 280, 84, 'rgba(47,214,176,.07)', 12, 'class="vz-card" stroke="rgba(47,214,176,.34)"');
+    h += rc(bx, y0, 280, 5, C.egypt, 2);
+    h += tx(bx + 14, y0 + 30, s.t, 'vz-wh');
+    h += txr(bx + 266, y0 + 30, s.m, 'vz-num2');
+    h += tx(bx + 14, y0 + 58, s.d, 'vz-desc');
+    h += '</g>';
+    if (i < 2) h += arrowR(bx + 284, y0 + 44, bx + 322, C.egypt, 2.6, 9);
+  });
+  h += src('출처: 고왕국 BC 2686~2181 · 중왕국 BC 2055~1650 · 신왕국 BC 1550~1069 (통설)');
+  return h;
+}
+function s4(){
+  var h = head('격자 도시와 바다 건너 교역', 'BC 2500년경');
+  h += tx(24, 82, '계획도시 — 도로와 하수도', 'vz-h2');
+  /* 왼쪽: 도시 평면 (성채 + 격자 시가지) */
+  h += rc(24, 88, 276, 102, 'rgba(73,182,255,.05)', 10, 'stroke="rgba(73,182,255,.38)" stroke-width="1.2"');
+  h += rc(32, 93, 144, 21, C.indus, 3, 'fill-opacity=".62"');
+  h += txc(104, 108, '성채 · 대욕장', 'vz-inko');
+  h += tx(184, 108, '← 북쪽 성채', 'vz-tiny');
+  var gx = 32, gy = 120, gw = 61.25, gh = 18, gp = 5;
+  for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++){
+    h += rc((gx + c * (gw + gp)).toFixed(1), (gy + r * (gh + gp)).toFixed(1), gw, gh, C.indus, 2, 'fill-opacity=".30"');
+  }
+  h += tx(24, 208, '성채(북) + 바둑판 시가지(남) — 집집마다 우물·욕실', 'vz-tiny');
+  /* 오른쪽: 단면 (욕실 → 도로 아래 하수관 → 강) */
+  h += tx(360, 94, '욕실 물', 'vz-tiny');
+  h += rc(360, 100, 64, 36, 'rgba(255,255,255,.05)', 4, 'stroke="rgba(148,188,228,.4)" stroke-width="1.2"');
+  h += rc(366, 110, 52, 18, C.indus, 3, 'fill-opacity=".38"');
+  h += tx(392, 124, '욕실', 'vz-inko');
+  h += arrowD(392, 136, 154, C.indusT, 2.2, 7);
+  h += tx(436, 132, '도로(덮개 돌)', 'vz-tiny');
+  h += rc(430, 138, 170, 11, '#3a5570', 2, 'stroke="rgba(148,188,228,.5)" stroke-width="1.1"');
+  h += rc(356, 154, 244, 30, 'rgba(73,182,255,.16)', 4, 'stroke="rgba(73,182,255,.6)" stroke-width="1.3"');
+  h += tx(366, 174, '하수도', 'vz-anno');
+  h += arrowR(436, 170, 592, C.indus, 2.6, 8);
+
+  /* 아래: 해상 교역 거리 바 차트 */
+  h += tx(24, 238, '멜루하(인더스) ↔ 수메르 — 바다 건너 교역 거리 (직선)', 'vz-h2');
+  var bars = [
+    {t:'로탈 ↔ 우르 (직선)', v:2753, c:C.indus},
+    {t:'로탈 ↔ 딜문(바레인)', v:2239, c:C.indus},
+    {t:'하라파 ↔ 로탈 (육로)', v:904, c:C.meso},
+    {t:'딜문 ↔ 우르', v:692, c:C.indus}
+  ];
+  var kb = 540 / 2753;
+  bars.forEach(function(b, i){
+    var ry = 250 + i * 25, bw = b.v * kb;
+    h += tx(24, ry + 12, b.t, 'vz-desc');
+    h += growBar(218, ry, bw, 13, b.c, i, 0.86);
+    h += tx((218 + bw + 8).toFixed(1), ry + 13, b.v.toLocaleString() + ' km', 'vz-num');
+  });
+  h += tx(24, 361, '※ 위·경도 기준 대권(직선) 거리 — 실제 뱃길은 해안을 따라 더 길었다', 'vz-tiny');
+  h += src('출처: 직선거리 계산(좌표 기준) · 로탈–우르 2,753 km · 딜문=바레인, 멜루하=인더스');
+  return h;
+}
+function s5(){
+  var h = head('황하 문명 — 하·상·주로 이어지다', '기원전(BC) 연도');
+  var X0 = 230, X1 = 960;
+  function x(bc){ return X0 + (2000 - bc) / 1300 * (X1 - X0); }
+  [1500, 1000].forEach(function(b){ h += ln(x(b), 92, x(b), 262, 'vz-gridline'); });
+  [[2000,'s'],[1500,'m'],[1000,'m'],[700,'e']].forEach(function(t){
+    var xx = x(t[0]);
+    h += ln(xx, 86, xx, 94, 'vz-tick');
+    if (t[1] === 's') h += tx(xx, 80, 'BC 2000', 'vz-ax');
+    else if (t[1] === 'e') h += txr(xx, 80, 'BC 700', 'vz-ax');
+    else h += txc(xx, 80, 'BC ' + t[0], 'vz-ax');
+  });
+  var rows = [
+    {n:'하나라', a:2000, b:1600, lb:'BC 2000경~1600경'},
+    {n:'상(은)나라', a:1600, b:1046, lb:'BC 1600경~1046'},
+    {n:'서주', a:1046, b:771, lb:'BC 1046~771'},
+    {n:'동주', a:771, b:700, lb:'', d:'BC 771~221'}
+  ];
+  rows.forEach(function(r, i){
+    var ry = 94 + i * 43, bx = x(r.a), bw = Math.max(5, x(r.b) - bx);
+    h += tx(24, ry + (r.d ? 15 : 21), r.n, 'vz-lb');
+    if (r.d) h += tx(24, ry + 32, r.d, 'vz-tiny');
+    h += growBar(bx, ry, bw, 32, C.china, i);
+    if (r.lb){
+      if (i === 2) h += txc(bx + bw / 2, ry + 21, r.lb, 'vz-in');
+      else h += '<text class="vz-in vz-f" style="--i:' + (i + 1) + '" x="' + (bx + 9).toFixed(1) + '" y="' + (ry + 21) + '">' + r.lb + '</text>';
+    }
+  });
+  /* 동주 계속 → 화살표 */
+  h += '<polygon points="960,' + (226 + 16) + ' 972,' + (226 + 16) + ' 972,' + (226 + 8) + ' 982,' + (226 + 20) + ' 972,' + (226 + 32) + ' 972,' + (226 + 24) + ' 960,' + (226 + 24) + '" fill="' + C.china + '"/>';
+  h += tx(24, 279, '동주는 춘추·전국 시대로 이어져 BC 221년 진(秦)에 통일됐다', 'vz-sm');
+
+  /* 아래: 해(日) 자의 변천 3단계 */
+  var g = [
+    {x:24, t:'갑골문', y2:'BC 1300 · 은허', y3:'거북 껍질·소뼈에 새김', k:1},
+    {x:352, t:'금문', y2:'서주 · 청동기 명문', y3:'청동 그릇에 주조', k:2},
+    {x:680, t:'전서', y2:'BC 221 · 진의 문자 통일', y3:'오늘날 한자의 뼈대', k:3}
+  ];
+  g.forEach(function(q, i){
+    var y0 = 287;
+    h += '<g class="vz-f" style="--i:' + (i + 1) + '">';
+    h += rc(q.x, y0, 292, 77, 'rgba(255,111,97,.06)', 12, 'class="vz-card" stroke="rgba(255,111,97,.34)"');
+    h += rc(q.x + 10, y0 + 8, 58, 58, 'rgba(255,255,255,.05)', 8, 'stroke="rgba(148,188,228,.3)" stroke-width="1.2"');
+    var cx = q.x + 39, cy = y0 + 37;
+    if (q.k === 1){
+      h += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="16" ry="21" fill="none" stroke="#f6e3b4" stroke-width="4.4"/>' +
+           '<circle cx="' + cx + '" cy="' + cy + '" r="3.6" fill="#f6e3b4"/>';
+    } else if (q.k === 2){
+      h += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="18" ry="22" fill="none" stroke="#ffe2a6" stroke-width="4.4"/>' +
+           '<line x1="' + (cx - 18) + '" y1="' + cy + '" x2="' + (cx + 18) + '" y2="' + cy + '" stroke="#ffe2a6" stroke-width="4"/>';
+    } else {
+      h += '<rect x="' + (cx - 17) + '" y="' + (cy - 22) + '" width="34" height="44" rx="7" fill="none" stroke="#fff3d6" stroke-width="4.4"/>' +
+           '<line x1="' + (cx - 17) + '" y1="' + cy + '" x2="' + (cx + 17) + '" y2="' + cy + '" stroke="#fff3d6" stroke-width="4"/>';
+    }
+    h += tx(q.x + 78, y0 + 24, q.t, 'vz-h3');
+    h += tx(q.x + 78, y0 + 47.5, q.y2, 'vz-tiny');
+    h += tx(q.x + 78, y0 + 68.5, q.y3, 'vz-tiny');
+    h += '</g>';
+    if (i < 2) h += arrowR(q.x + 296, y0 + 38, q.x + 324, C.chinaT, 2.6, 9);
+  });
+  h += src('출처: 통설 연표(하 BC 2000경~ · 상 BC 1600경~ · 주 BC 1046~) · 아래는 「해(日)」 자의 변천 예시');
+  return h;
+}
+function s6(){
+  var h = head('BC 1200, 네 문명은 나란히 있었다', '기원전(BC) 연도');
+  h += tx(24, 70, '청동기에서 철기로 넘어가던 시기 — 네 문명과 한반도의 청동기·고조선', 'vz-sub');
+  var X0 = 170, X1 = 960;
+  function x(bc){ return X0 + (2000 - bc) * ((X1 - X0) / 1000); }
+  [1750, 1500, 1250].forEach(function(b){ h += ln(x(b), 106, x(b), 334, 'vz-gridline'); });
+  [[2000,'s'],[1750,'m'],[1500,'m'],[1250,'m'],[1000,'e']].forEach(function(t){
+    var xx = x(t[0]);
+    h += ln(xx, 98, xx, 104, 'vz-tick');
+    if (t[1] === 's') h += tx(xx, 94, 'BC 2000', 'vz-ax');
+    else if (t[1] === 'e') h += txr(xx, 94, 'BC 1000', 'vz-ax');
+    else h += txc(xx, 94, 'BC ' + t[0], 'vz-ax');
+  });
+  /* BC 1200 강조 영역 + 선 */
+  var hx = x(1200);
+  h += rc(hx, 106, X1 - hx, 228, 'rgba(253,224,71,.07)', 0);
+  h += ln(hx, 106, hx, 334, '', 'stroke="#fde047" stroke-width="1.8" stroke-dasharray="6 5"');
+  var rows = [
+    {n:'메소포타미아', c:C.meso, bars:[
+      {a:1894, b:1595, t:'고대 바빌로니아'},
+      {a:1365, b:1076, t:'중기 아시리아'}
+    ]},
+    {n:'이집트', c:C.egypt, bars:[
+      {a:2000, b:1650, t:'중왕국'},
+      {a:1550, b:1069, t:'신왕국'}
+    ]},
+    {n:'인더스', c:C.indus, bars:[
+      {a:2000, b:1900, t:'성숙기'},
+      {a:1900, b:1300, t:'쇠퇴기 (후기 하라파)'}
+    ]},
+    {n:'황하', c:C.china, bars:[
+      {a:2000, b:1600, t:'하나라'},
+      {a:1600, b:1046, t:'상(은)나라'}
+    ]},
+    {n:'한국', n2:'청동기·고조선', c:C.han, bars:[
+      {a:2000, b:1000, t:'청동기 문화 · 고조선 (비파형 동검·고인돌)'}
+    ]}
+  ];
+  rows.forEach(function(r, i){
+    var ry = 112 + i * 46;
+    h += rc(24, ry + 7, 14, 14, r.c, 3);
+    h += tx(44, ry + (r.n2 ? 15 : 22), r.n, 'vz-wh');
+    if (r.n2) h += tx(44, ry + 37, r.n2, 'vz-tiny');
+    r.bars.forEach(function(b, j){
+      var bx = Math.max(X0, x(b.a)), ex = Math.min(X1, x(b.b)), bw = ex - bx;
+      h += growBar(bx, ry, bw, 34, r.c, i + j, 0.86);
+      if (bw > 70) h += '<text class="vz-inko vz-f" style="--i:' + (i + 2) + '" x="' + (bx + 8).toFixed(1) + '" y="' + (ry + 22) + '">' + b.t + '</text>';
+    });
+  });
+  h += tx(24, 356, '히타이트가 철기를 본격 사용, 페니키아 표음문자가 교역로를 따라 퍼지다', 'vz-anno');
+  h += txc(hx, 356, '▲ BC 1200 철기 전파', 'vz-anno');
+  h += src('출처: 통설 연표 · 한국 청동기 문화 BC 2000년경~ · 고조선은 청동기 문화를 바탕으로 성장(단군 전승 BC 2333)');
+  return h;
+}
+function s7(){
+  var h = head('네 문명이 오늘날 남긴 다섯 가지 유산', '문명 × 유산');
+  h += tx(24, 72, '우리가 쓰는 문자·법·달력·수학·도시 설계, 그 뿌리를 한눈에', 'vz-sub');
+  var cols = ['문자', '법', '달력', '수학', '도시 설계'];
+  var x0 = 168, cw = (976 - x0) / 5;
+  cols.forEach(function(c, i){
+    h += txc((x0 + cw * (i + 0.5)).toFixed(1), 104, c, 'vz-hd');
+  });
+  h += ln(x0, 113, 976, 113, 'vz-rule');
+  var rows = [
+    {n:'메소포타미아', c:C.meso, cells:[
+      ['쐐기문자'], ['함무라비', '법전'], ['태음력'], ['60진법'], ['지구라트', '성벽 도시']
+    ]},
+    {n:'이집트', c:C.egypt, cells:[
+      ['상형문자', '파피루스'], ['파라오', '신권'], ['태양력', '365일'], ['10진법', '기하학'], ['피라미드', '신전']
+    ]},
+    {n:'인더스', c:C.indus, cells:[
+      ['인더스 문자', '미해독'], null, null, ['표준', '도량형'], ['격자 도시', '하수도']
+    ]},
+    {n:'황하', c:C.china, cells:[
+      ['갑골문자', '→ 한자'], ['봉건제', '종법'], ['음력', '태음태양력'], null, ['성벽 도시', '은허']
+    ]}
+  ];
+  rows.forEach(function(r, ri){
+    var top = 120 + ri * 62;
+    h += tx(24, top + 37, r.n, 'vz-cell', 'style="fill:' + r.c + ';font-weight:800"');
+    r.cells.forEach(function(cell, ci){
+      var cx0 = x0 + cw * ci;
+      var filled = !!cell;
+      h += rc((cx0 + 3).toFixed(1), top + 3, (cw - 6).toFixed(1), 56, filled ? 'rgba(255,255,255,.045)' : 'rgba(255,255,255,.012)', 8,
+        'stroke="' + (filled ? r.c : 'rgba(148,188,228,.16)') + '" stroke-opacity="' + (filled ? '.42' : '.5') + '" stroke-width="1.1"');
+      if (!filled){
+        h += txc((cx0 + cw / 2).toFixed(1), top + 39, '—', 'vz-cell', 'style="fill:' + C.dim2 + '"');
+      } else if (cell.length === 1){
+        h += txc((cx0 + cw / 2).toFixed(1), top + 38, cell[0], 'vz-cell');
+      } else {
+        h += txc((cx0 + cw / 2).toFixed(1), top + 26, cell[0], 'vz-cell');
+        h += txc((cx0 + cw / 2).toFixed(1), top + 51, cell[1], 'vz-cell', 'style="fill:' + C.dim + '"');
+      }
+    });
+  });
+  h += src('출처: 중학교 「역사」 세계사 정리 · — 는 뚜렷한 유산이 확인되지 않은 칸 · 인더스 문자는 아직 미해독');
+  return h;
+}
+var BUILDERS = [s0, s1, s2, s3, s4, s5, s6, s7];
+var NAMES = [
+  '1장면 차트 — 네 강에서 문명이 태어난 순서: 4대 강 발생 시기 연표와 문명의 공통 3요소',
+  '2장면 차트 — 메소포타미아 흥망 연표(도시국가·아카드·바빌로니아)와 쐐기문자 진화 3단계',
+  '3장면 차트 — 함무라비 법전 282조 구성과 신분별 동해보복, 메소포타미아 제국 최대 영토 비교',
+  '4장면 차트 — 고·중·신왕국 연표와 나일강 범람·파종·수확 3계절 사이클',
+  '5장면 차트 — 인더스 계획도시와 하수도 단면, 멜루하↔수메르 해상 교역 거리',
+  '6장면 차트 — 하·상·주 왕조 계보와 갑골문→금문→전서 변화',
+  '7장면 차트 — BC 2000~1000 4대 문명과 한국(청동기·고조선) 동시대 간트',
+  '8장면 차트 — 문자·법·달력·수학·도시설계 5축 문명 기여 매트릭스'
+];
+var cur = -1;
+
+function build(){
+  var svg = document.getElementById('vizSvg');
+  if (!svg || svg.getAttribute('data-built') === '1') return;
+  var html = '';
+  for (var i = 0; i < BUILDERS.length; i++){
+    html += '<g class="vz-scene" data-vz="' + i + '">' + BUILDERS[i]() + '</g>';
+  }
+  svg.innerHTML = html;
+  svg.setAttribute('data-built', '1');
+}
+
+function show(i){
+  build();
+  var svg = document.getElementById('vizSvg'), box = document.getElementById('vizbox');
+  if (!svg) return;
+  if (cur === i){ return; }
+  cur = i;
+  var sc = svg.querySelectorAll('.vz-scene');
+  for (var k = 0; k < sc.length; k++){
+    var on = +sc[k].getAttribute('data-vz') === i;
+    sc[k].classList.toggle('on', on);
+  }
+  svg.setAttribute('aria-label', NAMES[i] || '장면 차트');
+  if (box){
+    box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+  }
+}
+
+window.CIV_VIZ = { show: show, build: build };
+build();
+})();
+
+</script>
+<script>
 (function(){
 'use strict';
 var DATA = {"factions":{"meso":{"name":"메소포타미아","v":"var(--meso)","t":"var(--meso-t)"},"egypt":{"name":"이집트","v":"var(--egypt)","t":"var(--egypt-t)"},"indus":{"name":"인더스","v":"var(--indus)","t":"var(--indus-t)"},"china":{"name":"황하","v":"var(--china)","t":"var(--china-t)"},"hittite":{"name":"히타이트","v":"var(--hittite)","t":"var(--hittite-t)"},"phoenicia":{"name":"페니키아","v":"var(--phoenicia)","t":"var(--phoenicia-t)"}},"eras":[{"no":1,"step":"4대 문명 시작","year":"BC 3500~","tagYear":"BC 3500~1500","span":"기원전 3500~1500년","tagNm":"BC 3500~1500 · 4대 문명의 탄생","title":"네 개의 큰 강에서 문명이 태어나다","chip":"4대 문명 개관","tint":"#f3b83f","lede":"기원전 3500년 무렵부터 큰 강 유역에 관개 농업이 퍼지며, 먹을 것이 남고 도시와 문자를 가진 최초의 문명이 네 곳에서 태어났다.","points":["<b>메소포타미아</b> — 티그리스·유프라테스강, 수메르 도시국가 (BC 3500~)","<b>이집트</b> — 나일강, 파라오의 통일 왕국과 피라미드 (BC 3100~)","<b>인더스·황하</b> — 인더스강의 계획도시(BC 2500~), 황하강의 은(상)과 갑골문자(BC 1600~)"],"summary":"큰 강의 범람이 농사를 낳고, 남은 곡식이 도시·문자·국가를 만들었다.","link":"강마다 다른 문명의 얼굴 — 먼저 메소포타미아로.","table":null,"pins":[{"id":"s1a","n":1,"name":"우르 — 수메르의 도시국가","short":"우르","year":"BC 3500~","color":"meso","yearTxt":"기원전 3500년 무렵~","place":"메소포타미아 남부, 유프라테스강 하류","lede":"메소포타미아 남부에서 가장 번성한 수메르 도시국가로, 지구라트(신전 탑)와 성벽이 도시의 중심이었다.","points":["유프라테스강 하류의 비옥한 농지와 바다 교역을 바탕으로 성장","신이 산 위로 내려온다는 뜻의 지구라트를 중심으로 제사와 정치가 하나로","왕의 무덤에서 금·청금석 유물이 출토돼 멀리 인더스까지 닿은 교역망을 보여 줌"],"summary":"우르는 신전 탑 지구라트와 교역으로 번성한 수메르 도시국가였다.","link":"같은 시기 수메르에는 우루크 같은 도시국가가 여럿 있었다."},{"id":"s1b","n":2,"name":"기자 대피라미드","short":"기자","year":"BC 2560~","color":"egypt","yearTxt":"기원전 2560년 무렵","place":"나일강 서쪽, 오늘날 이집트 카이로 근처","lede":"왕 쿠푸의 무덤인 대피라미드는 왕이 죽은 뒤에도 신으로 남는다는 이집트 신권의 상징이다.","points":["약 230만 개의 돌을 쌓아 만든 거대한 왕릉","나일강의 범람을 기준으로 한 농사력과 대규모 노동력이 있었기에 가능","파라오는 신의 아들로 여겨져 강한 중앙 집권이 유지됨"],"summary":"피라미드는 파라오의 절대 권력과 이집트의 풍부한 농업 생산을 보여 준다.","link":"이집트의 문자와 달력은 이집트 장면에서 자세히 다뤄요."},{"id":"s1c","n":3,"name":"모헨조다로","short":"모헨조다로","year":"BC 2500~","color":"indus","yearTxt":"기원전 2500년 무렵","place":"인더스강 하류, 오늘날 파키스탄 남부","lede":"바둑판처럼 곧은 도로와 도로 아래 하수도를 갖춘 인더스 문명의 대표 계획도시다.","points":["북쪽 성채와 남쪽 시가지로 나뉜 격자형 도시","구운 벽돌로 쌓은 집과 집집마다 연결된 배수 시설","인더스 문자는 아직 해독되지 않아 기록이 수수께끼로 남음"],"summary":"모헨조다로는 도시 계획과 위생 시설에서 청동기 최고 수준을 보여 주었다.","link":"인더스 문명은 메소포타미아와 바다를 건너 교역했다."},{"id":"s1d","n":4,"name":"안양(은허)","short":"안양","year":"BC 1300~","color":"china","yearTxt":"기원전 1300년 무렵","place":"황하강 중류, 오늘날 중국 허난성","lede":"은(상)나라의 마지막 수도로, 갑골문자와 청동기가 처음으로 널리 남아 있는 유적이다.","points":["거북 껍데기와 소뼈에 새긴 갑골문은 한자의 뿌리","제사에 쓰인 청동 그릇(정)은 정교한 주조 기술의 증거","왕은 제사를 주관하는 최고 제사장이자 군사 지휘자"],"summary":"은허의 갑골문과 청동기는 황하 문명의 문자와 국가를 보여 준다.","link":"황하 문명은 은(상)에서 주(周)로 이어진다."}],"legend":["meso","egypt","indus","china"],"legendDim":null,"dim":[],"rivers":["tigris","euphrates","nile","indus","huang"],"hideLab":[],"relics":null,"terr":{"meso":[369.0,221.1,363.6,216.5,358.6,210.5,354.1,202.9,355.3,194.3,359.0,186.6,365.5,181.1,372.8,177.9,380.3,177.0,387.3,176.3,394.0,177.6,400.7,179.6,408.2,181.9,414.8,187.0,421.0,193.8,423.6,202.9,422.1,212.2,416.0,219.5,409.9,225.5,401.1,226.9,393.9,227.8,387.3,227.2,381.1,226.0,374.7,224.7],"egypt":[289.4,248.6,289.5,246.1,289.6,244.3,289.6,242.8,289.7,241.4,289.8,239.7,286.6,234.3,279.0,214.8,286.3,209.9,295.1,208.3,303.3,212.2,304.1,227.2,304.7,233.3,305.0,237.1,305.2,240.1,305.5,242.8,305.7,245.6,306.1,249.1,306.5,254.2,307.1,263.5,304.6,278.2,295.1,282.8,288.0,269.6,289.1,253.2],"indus":[535.4,261.7,531.6,254.6,527.9,247.6,523.7,239.8,518.2,229.3,517.3,216.6,520.3,202.7,533.5,198.5,545.4,195.2,557.3,196.7,568.2,199.1,578.4,203.2,587.4,209.7,595.7,217.6,598.3,228.8,597.3,239.8,590.7,248.7,585.3,255.9,582.5,264.9,578.1,275.8,568.4,281.2,557.3,283.8,546.6,279.7,540.0,269.7],"china":[820.0,197.0,808.3,195.0,795.8,188.3,772.8,176.2,788.7,162.3,801.4,153.5,811.6,147.0,821.6,143.0,831.3,140.8,840.8,138.8,850.3,140.8,859.3,144.2,869.1,148.0,880.2,153.5,895.8,161.5,906.7,176.2,898.7,191.7,884.4,201.4,871.0,206.4,857.3,204.8,848.2,203.7,840.8,202.0,834.3,200.4,827.8,198.8],"hittite":[338.2,155.1],"phoenicia":[323.3,194.3]},"vis":{"meso":true,"egypt":true,"indus":true,"china":true,"hittite":false,"phoenicia":false},"labs":{"meso":[462.6,193.1],"egypt":[285.7,308.3],"indus":[513.6,288.2],"china":[860.5,233.3],"hittite":null,"phoenicia":null},"labTxt":null},{"no":2,"step":"수메르","year":"BC 3500~","tagYear":"BC 3500~","span":"메소포타미아 · 기원전 3500년~","tagNm":"BC 3500~ · 수메르","title":"수메르, 도시국가와 쐐기문자를 만들다","chip":"메소포타미아","tint":"#f3b83f","lede":"티그리스강과 유프라테스강 사이의 비옥한 땅에서 우르·우루크 같은 도시국가가 성장하고, 인류 최초의 문자인 쐐기문자를 남겼다.","points":["<b>도시국가</b> — 우르·우루크·라가시… 성벽과 지구라트를 중심으로 한 도시 국가","<b>쐐기문자</b> — 점토판에 갈대 펜으로 쐐기 모양을 찍어 회계와 기록을 남김","<b>60진법·태음력</b> — 1시간 60분, 1년 12달… 오늘날 시간과 각도에 남은 유산"],"summary":"수메르는 네 강 가운데 가장 먼저 도시국가·쐐기문자·60진법을 만든 문명의 출발점이다.","link":"도시국가를 하나로 묶은 바빌로니아로.","table":null,"pins":[{"id":"s2a","n":1,"name":"우르, 지구라트의 도시","short":"우르","year":"BC 3500~","color":"meso","yearTxt":"기원전 3500년 무렵~","place":"메소포타미아 남부, 유프라테스강 하류","lede":"수메르의 대표 도시국가로, 성벽으로 둘러싸인 도시 한가운데에 거대한 지구라트가 서 있었다.","points":["도시국가는 왕·신관·서기·농민으로 나뉜 계급 사회","지구라트는 신전이자 곡물 창고, 홍수 때 피난처 역할","수메르 사람들은 점토판에 곡식과 노동을 기록"],"summary":"우르는 도시국가의 모습을 가장 잘 보여 주는 수메르 도시다.","link":"수메르의 도시국가들은 서로 다투다가 바빌로니아에 통일된다."},{"id":"s2b","n":2,"name":"우루크, 인류 최초의 도시","short":"우루크","year":"BC 3500~","color":"meso","yearTxt":"기원전 3500년 무렵~","place":"메소포타미아 남부, 유프라테스강 하류","lede":"수메르에서 가장 먼저 큰 도시로 성장한 곳으로, 인류 최초의 도시로 불린다.","points":["성벽으로 둘러싸인 약 6제곱킬로미터의 대도시","쐐기문자의 원형과 초기 기록이 이곳에서 나왔다","길가메시 서사시의 배경이 된 도시이기도 함"],"summary":"우루크는 문자와 도시 생활이 처음 모습을 드러낸 곳이다.","link":"도시국가가 하나로 합쳐지는 이야기가 바빌로니아 장면이다."}],"legend":["meso"],"legendDim":null,"dim":[],"rivers":["tigris","euphrates"],"hideLab":[],"relics":"cuneiform","terr":{"meso":[385.7,219.2,382.6,217.0,378.6,214.2,378.2,209.8,378.2,205.2,379.4,200.6,383.7,198.3,387.4,196.3,391.6,196.5,395.2,196.8,398.5,197.2,402.2,197.6,405.2,199.7,408.3,202.2,412.0,205.2,413.1,209.8,412.3,214.3,410.8,218.8,406.4,221.0,402.8,222.9,398.7,223.0,395.2,222.2,392.0,221.5,388.8,220.8],"egypt":[295.1,242.8],"indus":[557.3,239.8],"china":[840.8,176.2],"hittite":[338.2,155.1],"phoenicia":[323.3,194.3]},"vis":{"meso":true,"egypt":false,"indus":false,"china":false,"hittite":false,"phoenicia":false},"labs":{"meso":[412.2,256.3],"egypt":null,"indus":null,"china":null,"hittite":null,"phoenicia":null},"labTxt":{"meso":"수메르"}},{"no":3,"step":"바빌로니아","year":"BC 1894~","tagYear":"BC 1894~","span":"메소포타미아 · 기원전 1894년~","tagNm":"BC 1894~ · 고대 바빌로니아","title":"바빌로니아, 함무라비 법전으로 하나가 되다","chip":"메소포타미아","tint":"#f3b83f","lede":"함무라비 왕이 메소포타미아를 통일하고, “눈에는 눈, 이에는 이”로 알려진 함무라비 법전을 세웠다.","points":["<b>함무라비 법전</b> — 왕이 신의 이름으로 공포한 성문 법전, 오늘날 남은 약 282조","<b>‘눈에는 눈’</b> — 같은 피해를 되돌려 주는 동해보복, 신분에 따라 벌의 무게가 달랐음","<b>영토 확장</b> — 유프라테스 중류의 바빌론을 중심으로 남북 메소포타미아를 통일"],"summary":"바빌로니아는 성문 법전으로 ‘규칙이 지배하는 국가’의 틀을 처음 보여 주었다.","link":"같은 시기 나일강 유역에는 이집트 문명이 성장했다.","table":null,"pins":[{"id":"s3a","n":1,"name":"바빌론 — 함무라비 법전","short":"바빌론","year":"BC 1750~","color":"meso","yearTxt":"기원전 1750년 무렵","place":"유프라테스강 중류","lede":"함무라비 왕이 수도로 삼은 도시로, 검은 현무암 비석에 법전을 새겨 광장에 세웠다.","points":["법전은 282개 조문으로 죄와 벌을 구체적으로 적음","'눈에는 눈, 이에는 이'는 같은 피해를 되돌려 주는 동해보복","신분에 따라 귀족·평민·노예의 벌이 달랐고, 왕은 신의 대리를 자처"],"summary":"함무라비 법전은 왕권과 사회 질서를 글로 못 박은 최초의 대표적 성문 법전이다.","link":"바빌론은 이후에도 메소포타미아의 중심 도시로 남는다."},{"id":"s3b","n":2,"name":"마리 — 유프라테스 중류의 교역 거점","short":"마리","year":"BC 1800~","color":"meso","yearTxt":"기원전 18세기","place":"유프라테스강 중류, 오늘날 시리아","lede":"함무라비가 정복한 도시로, 왕궁과 점토판 문서가 잘 남아 당시 교역과 외교를 보여 준다.","points":["유프라테스강을 따라 바빌로니아와 시리아를 잇는 교역 거점","왕궁에서 수만 점의 행정·외교 점토판이 출토","함무라비는 마리를 포함해 남북 메소포타미아를 통일"],"summary":"마리는 바빌로니아가 서쪽 교역로까지 손을 뻗었음을 보여 준다.","link":"다음 장면은 나일강 유역의 이집트 문명이다."}],"legend":["meso"],"legendDim":null,"dim":[],"rivers":["tigris","euphrates"],"hideLab":[],"relics":"stele","terr":{"meso":[370.5,220.3,363.5,217.0,358.9,210.7,353.8,202.9,356.0,194.4,359.2,186.4,367.1,182.2,374.6,179.9,381.8,180.2,387.9,180.4,393.6,181.5,399.3,183.2,405.7,185.2,413.2,188.4,418.4,194.8,424.3,202.9,422.2,212.1,418.5,220.6,409.1,224.2,401.5,226.6,394.1,226.3,387.9,226.0,381.8,225.6,376.3,223.0],"egypt":[295.1,242.8],"indus":[557.3,239.8],"china":[840.8,176.2],"hittite":[338.2,155.1],"phoenicia":[323.3,194.3]},"vis":{"meso":true,"egypt":false,"indus":false,"china":false,"hittite":false,"phoenicia":false},"labs":{"meso":[435.4,242.9],"egypt":null,"indus":null,"china":null,"hittite":null,"phoenicia":null},"labTxt":{"meso":"바빌로니아"}},{"no":4,"step":"이집트","year":"BC 3100~","tagYear":"BC 3100~","span":"이집트 · 기원전 3100년~","tagNm":"BC 3100~ · 이집트 문명","title":"이집트, 나일강의 범람 위에 세운 왕국","chip":"이집트","tint":"#2fd6b0","lede":"나일강이 해마다 남기는 검은 진흙이 농사를 가능하게 하자, 상·하 이집트를 통일한 파라오의 왕국이 피라미드를 세웠다.","points":["<b>나일강의 범람</b> — 여름마다 강이 넘쳐 비옥한 진흙을 남기고, 관개 농업이 발달","<b>피라미드</b> — 기자의 대피라미드(쿠푸), 신이자 왕인 파라오의 무덤","<b>파피루스·태양력·10진법</b> — 파피루스 문자(신관문자), 1년 365일 태양력, 10진법"],"summary":"이집트는 나일강의 범람을 다스리며 태양력·10진법·파피루스를 남겼다.","link":"인더스강 유역에도 계획도시가 세워졌다.","table":null,"pins":[{"id":"s4a","n":1,"name":"기자의 피라미드","short":"기자","year":"BC 2560~","color":"egypt","yearTxt":"기원전 2560년 무렵","place":"나일강 서쪽, 오늘날 카이로 근처","lede":"쿠푸·카프레·멘카우레 세 왕의 피라미드가 서 있는 거대한 왕릉 단지다.","points":["대피라미드는 높이 약 146미터, 쿠푸 왕의 무덤","파라오는 신이자 왕으로, 죽어서도 영원히 산다고 믿음","나일강의 범람으로 남은 풍부한 곡식이 공사를 받침"],"summary":"기자의 피라미드는 이집트의 신권 왕권과 농업 생산력을 한눈에 보여 준다.","link":"이집트의 문자는 파피루스에, 달력은 태양에 맞췄다."},{"id":"s4b","n":2,"name":"테베 — 신전과 파피루스의 도시","short":"테베","year":"BC 2000~","color":"egypt","yearTxt":"기원전 2000년 무렵~","place":"나일강 상류, 오늘날 룩소르","lede":"신왕국 시대의 수도로, 카르나크 신전과 왕들의 계곡이 자리한 이집트의 종교 중심지였다.","points":["파피루스는 나일강 연안에서 자라는 풀로, 얇게 엮어 종이처럼 사용","신관문자는 그림 문자에서 발달해 700개가 넘는 부호를 사용","태양력은 나일강 범람 주기에 맞춘 1년 365일 달력"],"summary":"테베의 유적은 이집트 문명이 남긴 문자와 달력, 신앙을 보여 준다.","link":"이집트 남동쪽, 인더스강 유역에도 문명이 번성했다."}],"legend":["egypt"],"legendDim":null,"dim":[],"rivers":["nile"],"hideLab":[],"relics":"papyrus","terr":{"meso":[387.9,202.9],"egypt":[289.4,248.6,289.5,246.1,289.6,244.3,289.6,242.8,289.7,241.4,289.8,239.7,286.6,234.3,279.0,214.8,286.3,209.9,295.1,208.3,303.3,212.2,304.1,227.2,304.7,233.3,305.0,237.1,305.2,240.1,305.5,242.8,305.7,245.6,306.1,249.1,306.5,254.2,307.1,263.5,304.6,278.2,295.1,282.8,288.0,269.6,289.1,253.2],"indus":[557.3,239.8],"china":[840.8,176.2],"hittite":[338.2,155.1],"phoenicia":[323.3,194.3]},"vis":{"meso":false,"egypt":true,"indus":false,"china":false,"hittite":false,"phoenicia":false},"labs":{"meso":null,"egypt":[285.7,308.3],"indus":null,"china":null,"hittite":null,"phoenicia":null},"labTxt":null},{"no":5,"step":"인더스","year":"BC 2500~","tagYear":"BC 2500~","span":"인더스강 · 기원전 2500년~","tagNm":"BC 2500~ · 인더스 문명","title":"인더스, 격자 도로와 하수도가 있는 계획도시","chip":"인더스","tint":"#49b6ff","lede":"인더스강 유역의 하라파와 모헨조다로는 바둑판처럼 곧은 도로와 하수도를 갖춘 계획도시였다.","points":["<b>계획도시</b> — 격자형 도로, 구운 벽돌, 집집마다 우물과 욕실","<b>배수시설</b> — 도로 아래로 하수도를 연결해 도시 전체를 깨끗하게 유지","<b>문자와 교역</b> — 아직 해독되지 않은 인더스 문자, 메소포타미아와 바다를 건너 교역"],"summary":"인더스 문명은 청동기 시대 최고 수준의 도시 계획과 하수도를 갖춘 문명이었다.","link":"동쪽 황하강 유역에서는 청동기 국가가 등장한다.","table":null,"pins":[{"id":"s5a","n":1,"name":"하라파 — 인더스 문명의 북쪽 중심","short":"하라파","year":"BC 2500~","color":"indus","yearTxt":"기원전 2500년 무렵","place":"인더스강 상류, 오늘날 파키스탄 펀자브","lede":"인더스 문명의 대표 도시로, 격자형 도로와 구운 벽돌 건물이 질서 있게 배치되어 있었다.","points":["도시는 북쪽 성채와 남쪽 시가지로 나뉨","곡물 창고와 작업장, 주거 구역이 계획적으로 구분","인더스 문명의 중심 도시로 추정되며, 뒤에 쇠퇴"],"summary":"하라파는 계획된 도시 문명의 모습을 보여 주는 인더스의 핵심 유적이다.","link":"하라파에서 남서쪽으로 가면 모헨조다로가 나온다."},{"id":"s5b","n":2,"name":"모헨조다로 — 하수도가 있는 계획도시","short":"모헨조다로","year":"BC 2500~","color":"indus","yearTxt":"기원전 2500년 무렵","place":"인더스강 하류, 오늘날 파키스탄 신드","lede":"바둑판처럼 곧은 도로와 집집마다 연결된 하수도를 갖춘, 청동기 시대 최고의 도시 계획 유적이다.","points":["도로 아래로 하수도를 깔아 도시의 오물을 밖으로 흘려보냄","집마다 우물과 욕실이 있어 위생 수준이 높았음","성채 안에는 대형 목욕탕으로 보이는 '대욕장'이 있음"],"summary":"모헨조다로의 배수 시설은 청동기 문명의 높은 위생 수준을 보여 준다.","link":"인더스 문명은 서쪽 메소포타미아와 바다 교역을 했다."},{"id":"s5c","n":3,"name":"로탈 — 인더스 문명의 항구","short":"로탈","year":"BC 2400~","color":"indus","yearTxt":"기원전 2400년 무렵","place":"인더스강 하류, 오늘날 인도 구자라트","lede":"배를 대는 인공 항구와 창고가 있던 곳으로, 메소포타미아와 바다 교역을 담당했다.","points":["메소포타미아 문서에 나오는 '멜루하'가 인더스 지역으로 추정","인더스 문명은 바다를 통해 메소포타미아와 물자를 주고받음","아직 해독되지 않은 인더스 문자의 점토판·인장이 출토"],"summary":"로탈은 인더스 문명이 바다를 건너 교역했음을 보여 주는 항구 유적이다.","link":"이제 동쪽, 황하강 유역의 문명으로 간다."}],"legend":["indus"],"legendDim":null,"dim":[],"rivers":["indus"],"hideLab":[],"relics":"seal","terr":{"meso":[387.9,202.9],"egypt":[295.1,242.8],"indus":[535.4,261.7,531.6,254.6,527.9,247.6,523.7,239.8,518.2,229.3,517.3,216.6,520.3,202.7,533.5,198.5,545.4,195.2,557.3,196.7,568.2,199.1,578.4,203.2,587.4,209.7,595.7,217.6,598.3,228.8,597.3,239.8,590.7,248.7,585.3,255.9,582.5,264.9,578.1,275.8,568.4,281.2,557.3,283.8,546.6,279.7,540.0,269.7],"china":[840.8,176.2],"hittite":[338.2,155.1],"phoenicia":[323.3,194.3]},"vis":{"meso":false,"egypt":false,"indus":true,"china":false,"hittite":false,"phoenicia":false},"labs":{"meso":null,"egypt":null,"indus":[513.6,288.2],"china":null,"hittite":null,"phoenicia":null},"labTxt":null},{"no":6,"step":"황하 문명","year":"BC 1600~","tagYear":"BC 1600~","span":"황하강 · 기원전 1600년~","tagNm":"BC 1600~ · 황하 문명","title":"황하 문명, 은(상)의 갑골문과 청동기","chip":"황하(중국)","tint":"#ff6f61","lede":"황하강 중류에 자리 잡은 은(상)나라가 청동기와 갑골문자를 남기고, 뒤를 이은 주나라가 봉건제로 천하를 다스렸다.","points":["<b>은(상)과 갑골문자</b> — 거북 껍데기·소뼈를 불에 구워 점친 기록, 한자의 뿌리","<b>청동기</b> — 제사용 청동 그릇과 무기, 정교한 청동 주조 기술","<b>주나라 봉건제</b> — 혈연이 맺어진 제후에게 땅을 나눠 주며 왕의 질서를 세움"],"summary":"황하 문명은 갑골문자와 청동기, 봉건제로 동아시아 문명의 뿌리가 되었다.","link":"서쪽에서는 철기와 표음문자가 세상을 바꾸기 시작한다.","table":null,"pins":[{"id":"s6a","n":1,"name":"은허 — 갑골문이 처음 발견된 곳","short":"은허","year":"BC 1300~","color":"china","yearTxt":"기원전 1300년 무렵","place":"황하강 중류, 오늘날 중국 허난성 안양","lede":"은(상)나라의 마지막 수도 유적으로, 갑골문자와 청동기가 대량으로 출토됐다.","points":["거북 껍데기와 소뼈를 불에 구워 점친 기록이 갑골문자","갑골문자는 약 4천여 자로, 오늘날 한자의 뿌리","청동 그릇(정)은 제사용으로, 정교한 주조 기술을 보여 줌"],"summary":"은허의 갑골문자와 청동기는 황하 문명의 문자·국가·제사를 증명한다.","link":"은을 이어받은 주나라는 봉건제로 나라를 다스렸다."},{"id":"s6b","n":2,"name":"호경 — 주나라의 수도","short":"호경","year":"BC 1046~","color":"china","yearTxt":"기원전 1046년 무렵","place":"황하강 중류, 오늘날 중국 산시성 시안 근처","lede":"주나라가 은을 정복하고 세운 수도로, 봉건제와 종법 질서가 시작된 곳이다.","points":["주 왕은 친척과 공신에게 땅(제후국)을 나눠 줌 — 봉건제","혈연관계에 따른 종법으로 제후를 왕의 울타리로 삼음","은의 유민을 다스리기 위해 제사와 예법을 정비"],"summary":"호경에서 시작된 봉건제는 주 왕조가 넓은 지역을 다스리는 틀이 되었다.","link":"이제 청동기가 철기로 바뀌는 큰 변화가 시작된다."}],"legend":["china"],"legendDim":null,"dim":[],"rivers":["huang"],"hideLab":[],"relics":"oracle","terr":{"meso":[387.9,202.9],"egypt":[295.1,242.8],"indus":[557.3,239.8],"china":[820.0,197.0,808.3,195.0,795.8,188.3,772.8,176.2,788.7,162.3,801.4,153.5,811.6,147.0,821.6,143.0,831.3,140.8,840.8,138.8,850.3,140.8,859.3,144.2,869.1,148.0,880.2,153.5,895.8,161.5,906.7,176.2,898.7,191.7,884.4,201.4,871.0,206.4,857.3,204.8,848.2,203.7,840.8,202.0,834.3,200.4,827.8,198.8],"hittite":[338.2,155.1],"phoenicia":[323.3,194.3]},"vis":{"meso":false,"egypt":false,"indus":false,"china":true,"hittite":false,"phoenicia":false},"labs":{"meso":null,"egypt":null,"indus":null,"china":[860.5,233.3],"hittite":null,"phoenicia":null},"labTxt":null},{"no":7,"step":"철기 전파","year":"BC 1200~","tagYear":"BC 1200~","span":"서아시아~동아시아 · 기원전 1200년~","tagNm":"BC 1200~ · 청동기 → 철기 전파","title":"청동기에서 철기로, 기술이 대륙을 건너다","chip":"교류와 전파","tint":"#b892ff","lede":"기원전 1200년 무렵 히타이트가 철기를 본격 사용하고, 페니키아가 표음문자를 퍼뜨리며 기술과 문자가 교역로를 타고 이동했다.","points":["<b>히타이트 철기</b> — 소아시아에서 시작된 철기 제련, 값싼 철이 농기구와 무기를 바꾸다","<b>페니키아 표음문자</b> — 22개의 자음 글자, 그리스·로마 알파벳의 조상","<b>교역로</b> — 지중해 바다길과 초원길·오아시스길을 따라 기술과 문자가 동쪽과 서쪽으로"],"summary":"철기와 표음문자는 교역로를 타고 퍼지며 문명 사이의 벽을 허물었다.","link":"이제 네 문명을 나란히 놓고 비교해 보자.","table":null,"pins":[{"id":"s7a","n":1,"name":"하투사 — 히타이트의 수도","short":"하투사","year":"BC 1400~","color":"hittite","yearTxt":"기원전 1400년 무렵","place":"소아시아(아나톨리아) 중부, 오늘날 튀르키예","lede":"히타이트 제국의 수도로, 청동기 말기에 일찍부터 철기를 본격 사용한 나라다.","points":["철은 처음에는 귀했지만 점차 농기구와 무기로 퍼져 나감","히타이트는 이집트와 대등하게 맞설 만큼 강력한 제국을 세움","수도 하투사에는 거대한 성벽과 신전이 남아 있음"],"summary":"히타이트는 철기 기술을 이른 시기에 사용한 제국으로, 철기 시대의 문을 열었다.","link":"히타이트의 철기 기술은 교역로를 따라 서아시아로 퍼져 나갔다."},{"id":"s7b","n":2,"name":"비블로스 — 페니키아의 항구","short":"비블로스","year":"BC 1200~","color":"phoenicia","yearTxt":"기원전 1200년 무렵","place":"지중해 동쪽 해안, 오늘날 레바논","lede":"페니키아의 대표 항구 도시로, 파피루스를 사들여 지중해 곳곳에 팔았다.","points":["페니키아는 동지중해 연안의 여러 항구 도시 국가","22개의 자음 글자로 모든 소리를 적는 표음문자를 발달시킴","그리스인이 이를 받아들여 알파벳의 바탕이 됨"],"summary":"페니키아의 표음문자는 배와 교역을 타고 지중해에 퍼져 알파벳의 조상이 되었다.","link":"이제 네 문명을 나란히 놓고 정리해 보자."}],"legend":["hittite","phoenicia"],"legendDim":null,"dim":["meso","egypt","indus","china"],"rivers":[],"hideLab":["tigris","euphrates","nile","indus"],"relics":"alphabet","terr":{"meso":[369.0,221.1,363.6,216.5,358.6,210.5,354.1,202.9,355.3,194.3,359.0,186.6,365.5,181.1,372.8,177.9,380.3,177.0,387.3,176.3,394.0,177.6,400.7,179.6,408.2,181.9,414.8,187.0,421.0,193.8,423.6,202.9,422.1,212.2,416.0,219.5,409.9,225.5,401.1,226.9,393.9,227.8,387.3,227.2,381.1,226.0,374.7,224.7],"egypt":[289.4,248.6,289.5,246.1,289.6,244.3,289.6,242.8,289.7,241.4,289.8,239.7,286.6,234.3,279.0,214.8,286.3,209.9,295.1,208.3,303.3,212.2,304.1,227.2,304.7,233.3,305.0,237.1,305.2,240.1,305.5,242.8,305.7,245.6,306.1,249.1,306.5,254.2,307.1,263.5,304.6,278.2,295.1,282.8,288.0,269.6,289.1,253.2],"indus":[535.4,261.7,531.6,254.6,527.9,247.6,523.7,239.8,518.2,229.3,517.3,216.6,520.3,202.7,533.5,198.5,545.4,195.2,557.3,196.7,568.2,199.1,578.4,203.2,587.4,209.7,595.7,217.6,598.3,228.8,597.3,239.8,590.7,248.7,585.3,255.9,582.5,264.9,578.1,275.8,568.4,281.2,557.3,283.8,546.6,279.7,540.0,269.7],"china":[820.0,197.0,808.3,195.0,795.8,188.3,772.8,176.2,788.7,162.3,801.4,153.5,811.6,147.0,821.6,143.0,831.3,140.8,840.8,138.8,850.3,140.8,859.3,144.2,869.1,148.0,880.2,153.5,895.8,161.5,906.7,176.2,898.7,191.7,884.4,201.4,871.0,206.4,857.3,204.8,848.2,203.7,840.8,202.0,834.3,200.4,827.8,198.8],"hittite":[321.7,171.6,312.2,170.1,299.6,165.4,289.7,155.1,300.1,144.9,308.3,137.8,318.4,135.2,326.0,134.0,332.3,132.9,338.2,132.5,343.9,133.8,349.8,135.1,356.7,136.6,365.6,139.3,374.8,145.3,382.9,155.1,378.4,165.9,365.6,170.9,356.3,173.2,348.9,173.5,343.1,173.2,338.2,172.9,333.5,172.7,328.2,172.4],"phoenicia":[316.5,201.1,316.3,198.3,316.2,196.2,316.1,194.3,315.9,192.3,315.8,189.9,315.7,186.6,316.4,182.3,319.2,178.7,323.3,178.1,327.8,177.5,330.9,181.2,333.3,184.4,332.0,189.3,331.2,192.2,330.7,194.3,330.3,196.1,329.9,198.1,329.5,200.4,328.8,203.8,327.0,208.0,323.3,213.6,318.9,210.7,316.8,205.7]},"vis":{"meso":true,"egypt":true,"indus":true,"china":true,"hittite":true,"phoenicia":true},"labs":{"meso":null,"egypt":null,"indus":null,"china":null,"hittite":null,"phoenicia":null},"labTxt":null},{"no":8,"step":"4대 문명 정리","year":"비교","tagYear":"BC 3500~1200","span":"정리 · 기원전 3500~1200년","tagNm":"BC 3500~1200 · 4대 문명 비교","title":"네 문명, 무엇이 같고 무엇이 다를까","chip":"한눈에 비교","tint":"#eef5fd","lede":"모두 큰 강과 관개 농업에서 시작했지만, 문자와 법, 달력과 유산은 저마다 다른 얼굴을 남겼다.","points":[],"summary":"문명의 출발은 모두 강이었고, 남긴 문자·법·달력은 오늘날까지 이어졌다.","link":"","table":{"head":["문명","문자","법·정치","달력·유산"],"rows":[{"f":"meso","name":"메소포타미아","c":["쐐기문자","함무라비 법전","60진법·태음력"]},{"f":"egypt","name":"이집트","c":["신관문자·파피루스","파라오의 신권","태양력 365일·10진법"]},{"f":"indus","name":"인더스","c":["인더스 문자(미해독)","도시국가","계획도시·하수도"]},{"f":"china","name":"황하","c":["갑골문자","주 봉건제","청동기·제사"]}]},"pins":[],"legend":["meso","egypt","indus","china"],"legendDim":null,"dim":[],"rivers":["tigris","euphrates","nile","indus","huang"],"hideLab":[],"relics":null,"terr":{"meso":[369.0,221.1,363.6,216.5,358.6,210.5,354.1,202.9,355.3,194.3,359.0,186.6,365.5,181.1,372.8,177.9,380.3,177.0,387.3,176.3,394.0,177.6,400.7,179.6,408.2,181.9,414.8,187.0,421.0,193.8,423.6,202.9,422.1,212.2,416.0,219.5,409.9,225.5,401.1,226.9,393.9,227.8,387.3,227.2,381.1,226.0,374.7,224.7],"egypt":[289.4,248.6,289.5,246.1,289.6,244.3,289.6,242.8,289.7,241.4,289.8,239.7,286.6,234.3,279.0,214.8,286.3,209.9,295.1,208.3,303.3,212.2,304.1,227.2,304.7,233.3,305.0,237.1,305.2,240.1,305.5,242.8,305.7,245.6,306.1,249.1,306.5,254.2,307.1,263.5,304.6,278.2,295.1,282.8,288.0,269.6,289.1,253.2],"indus":[535.4,261.7,531.6,254.6,527.9,247.6,523.7,239.8,518.2,229.3,517.3,216.6,520.3,202.7,533.5,198.5,545.4,195.2,557.3,196.7,568.2,199.1,578.4,203.2,587.4,209.7,595.7,217.6,598.3,228.8,597.3,239.8,590.7,248.7,585.3,255.9,582.5,264.9,578.1,275.8,568.4,281.2,557.3,283.8,546.6,279.7,540.0,269.7],"china":[820.0,197.0,808.3,195.0,795.8,188.3,772.8,176.2,788.7,162.3,801.4,153.5,811.6,147.0,821.6,143.0,831.3,140.8,840.8,138.8,850.3,140.8,859.3,144.2,869.1,148.0,880.2,153.5,895.8,161.5,906.7,176.2,898.7,191.7,884.4,201.4,871.0,206.4,857.3,204.8,848.2,203.7,840.8,202.0,834.3,200.4,827.8,198.8],"hittite":[338.2,155.1],"phoenicia":[323.3,194.3]},"vis":{"meso":true,"egypt":true,"indus":true,"china":true,"hittite":false,"phoenicia":false},"labs":{"meso":[462.6,193.1],"egypt":[285.7,308.3],"indus":[513.6,288.2],"china":[860.5,233.3],"hittite":null,"phoenicia":null},"labTxt":null}]};
@@ -884,6 +1507,105 @@ function morphTo(E){
       lab.textContent = (E.labTxt && E.labTxt[f]) || FAC[f].name;
     }
   }
+}
+
+/* ── 장면별 자동 줌 카메라: 활성 영토·강·핀 바운딩 박스 + 여백(18%) → viewBox 포커스 ── */
+var CAM_PAD = 0.18, CAM_MS = 600;
+var camCur = { x: 0, y: 0, w: 1000, h: 520 }, camRaf = 0, camCache = {};
+var camReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+function camCancel(){ if (camRaf){ cancelAnimationFrame(camRaf); camRaf = 0; } }
+function camAddBox(b, x0, y0, x1, y1){
+  if (x0 < b.x0) b.x0 = x0; if (y0 < b.y0) b.y0 = y0;
+  if (x1 > b.x1) b.x1 = x1; if (y1 > b.y1) b.y1 = y1;
+}
+function camAddEl(el, b){
+  if (!el) return;
+  try {
+    var r = el.getBBox();
+    if (r && (r.width > 0.01 || r.height > 0.01)) camAddBox(b, r.x, r.y, r.x + r.width, r.y + r.height);
+  } catch (e) {}
+}
+function camTarget(i){
+  if (camCache[i]) return camCache[i];
+  var full = { x: 0, y: 0, w: VB_W, h: VB_H };
+  /* 전체 조망: 첫 장면(4대 문명 개관)과 마지막 장면(4대 문명 정리)은 지도 전체를 넓게 */
+  if (i === 0 || i === N_ERA - 1){ camCache[i] = full; return full; }
+  var E = ERAS[i];
+  var b = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 };
+  /* 측정 중에는 글자·핀 보정(--k/--kk)을 1로 되돌려 기준 크기 좌표로 잡는다 */
+  var prevK = mapEl.style.getPropertyValue('--k'), prevKK = mapEl.style.getPropertyValue('--kk');
+  if (prevK || prevKK){ mapEl.style.setProperty('--k', '1'); mapEl.style.setProperty('--kk', '1'); }
+  /* 활성 영토(+ 영토 이름표) — dim 처리된 배경 영토는 제외 */
+  FKEYS.forEach(function(f){
+    if (!E.vis[f] || (E.dim || []).indexOf(f) >= 0) return;
+    var el = document.getElementById('t-' + f);
+    if (el && !el.classList.contains('gone')) camAddEl(el, b);
+    if (E.labs && E.labs[f]) camAddEl(document.getElementById('tl-' + f), b);
+  });
+  /* 활성 핀: 점 + 이름표 */
+  var pins = document.querySelectorAll('.pin.on');
+  for (var p = 0; p < pins.length; p++){
+    var kids = pins[p].querySelectorAll('.dot, .plbl');
+    for (var q = 0; q < kids.length; q++) camAddEl(kids[q], b);
+  }
+  /* 이 장면의 강(하이라이트)과 강 이름표 */
+  (E.rivers || []).forEach(function(rid){
+    var r = document.querySelector('.river[data-river="' + rid + '"]');
+    if (r) camAddEl(r, b);
+  });
+  var rls = document.querySelectorAll('.riverlab.on');
+  for (var k = 0; k < rls.length; k++) camAddEl(rls[k], b);
+  /* 전파 장면: 화살표와 화살표 이름표 */
+  var ar = document.querySelectorAll('.arrows.on .arw, .arrows.on .albl');
+  for (var a = 0; a < ar.length; a++) camAddEl(ar[a], b);
+  if (prevK) mapEl.style.setProperty('--k', prevK);
+  if (prevKK) mapEl.style.setProperty('--kk', prevKK);
+  if (b.x1 <= b.x0 || b.y1 <= b.y0){ camCache[i] = full; return full; }
+  /* 사방 18% 여백 + 상단 표찰·⛶ 버튼(위쪽 19%)·하단 범례(아래쪽 17%)가 덮는 띠를 피해 1000:520 비율로 확장 */
+  var bw = b.x1 - b.x0, bh = b.y1 - b.y0;
+  var AR = VB_W / VB_H, TOP_SAFE = 0.19, BOT_SAFE = 0.17;
+  var h = Math.max(bh / (1 - TOP_SAFE - BOT_SAFE), bw / AR);
+  var w = h * AR;
+  if (w > VB_W){ w = VB_W; h = VB_H; }
+  var x = (b.x0 + b.x1) / 2 - w / 2;
+  var availH = h * (1 - TOP_SAFE - BOT_SAFE);
+  var y = b.y0 - TOP_SAFE * h - Math.max(0, (availH - bh) / 2);
+  /* 지도 밖 빈 바다가 보이지 않게 0..VB 안으로 민다 */
+  if (x < 0) x = 0; if (x + w > VB_W) x = VB_W - w;
+  if (y < 0) y = 0; if (y + h > VB_H) y = VB_H - h;
+  var out = { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, w: Math.round(w * 10) / 10, h: Math.round(h * 10) / 10 };
+  camCache[i] = out;
+  return out;
+}
+function camApply(vb){
+  camCur = { x: vb.x, y: vb.y, w: vb.w, h: vb.h };
+  mapEl.setAttribute('viewBox', vb.x.toFixed(1) + ' ' + vb.y.toFixed(1) + ' ' + vb.w.toFixed(1) + ' ' + vb.h.toFixed(1));
+  var k = vb.w / VB_W;
+  mapEl.style.setProperty('--k', k.toFixed(4));
+  mapEl.style.setProperty('--kk', Math.max(k, 0.5).toFixed(4));
+  mapEl.classList.toggle('zoomed', k < 0.9);
+}
+function camGoto(i, instant){
+  camCancel();
+  var t = camTarget(i);
+  if (instant || camReduce){ camApply(t); return; }
+  var from = { x: camCur.x, y: camCur.y, w: camCur.w, h: camCur.h };
+  if (Math.abs(from.x - t.x) + Math.abs(from.y - t.y) + Math.abs(from.w - t.w) < 0.05){ camApply(t); return; }
+  var t0 = performance.now();
+  function step(now){
+    var p = Math.min(1, (now - t0) / CAM_MS);
+    var e = 1 - Math.pow(1 - p, 3);   /* ease-out cubic */
+    camApply({ x: from.x + (t.x - from.x) * e, y: from.y + (t.y - from.y) * e, w: from.w + (t.w - from.w) * e, h: from.h + (t.h - from.h) * e });
+    if (p < 1) camRaf = requestAnimationFrame(step); else camRaf = 0;
+  }
+  camRaf = requestAnimationFrame(step);
+}
+/* 전체 화면(⛶ 크게)에서 장면이 바뀌면 그 장면의 카메라로 바로 맞춘다 */
+function fsFollowEra(i){
+  camCancel();
+  var ct = camTarget(i);
+  fsZ = VB_W / ct.w; fsCx = ct.x + ct.w / 2; fsCy = ct.y + ct.h / 2;
+  fsApply();
 }
 
 /* ── 범례 (장면별) ── */
@@ -1030,13 +1752,14 @@ function setEra(i, opts){
   });
   renderLegend(E);
   morphTo(E);
+  if (window.CIV_VIZ) window.CIV_VIZ.show(i);
   $$('.step').forEach(function(b){ b.setAttribute('aria-current', +b.getAttribute('data-era') === i ? 'true' : 'false'); });
   centerStep(i);
   renderCard();
   $('#prev').disabled = (i === 0);
   $('#next').disabled = (i === N_ERA - 1);
   try { sessionStorage.setItem('civ.era', String(i)); } catch (e) {}
-  if (fsOpen) resetFsView();
+  if (fsOpen) fsFollowEra(i); else camGoto(i);
   if (!opts.auto) tourStop();
   progReset();
   dRenderTour();
@@ -1337,9 +2060,9 @@ $('#lbArt').addEventListener('click', function(){ $('#lbArt').classList.toggle('
 var fsOpen = false, fsZ = 1, fsCx = 500, fsCy = 260, fsDrag = null, fsMoved = false, fsDragRaf = 0, fsLand = false;
 var mapbox = $('#mapbox'), mapEl = $('#map'), fsEl = $('#fs'), fsCtl = $('#fsCtl');
 function fsResetView(){
-  if (fsLand){ fsZ = 1; fsCx = 500; fsCy = 260; return; }
-  if (window.innerWidth < 700){ fsZ = 1000 / 700; fsCx = 560; fsCy = 260; }
-  else { fsZ = 1; fsCx = 500; fsCy = 260; }
+  /* 전체 화면도 현재 장면의 자동 줌 카메라에서 시작 */
+  var ct = camTarget(cur < 0 ? 0 : cur);
+  fsZ = VB_W / ct.w; fsCx = ct.x + ct.w / 2; fsCy = ct.y + ct.h / 2;
 }
 function resetFsView(){ fsResetView(); fsApply(); }
 function fsApply(){
@@ -1357,6 +2080,7 @@ function fsApply(){
   var minCx = vw / 2, maxCx = VB_W - vw / 2, minCy = vh / 2, maxCy = VB_H - vh / 2;
   fsCx = (minCx > maxCx) ? VB_W / 2 : Math.max(minCx, Math.min(maxCx, fsCx));
   fsCy = (minCy > maxCy) ? VB_H / 2 : Math.max(minCy, Math.min(maxCy, fsCy));
+  mapEl.style.setProperty('--k', (vw / VB_W).toFixed(4)); mapEl.style.setProperty('--kk', Math.max(vw / VB_W, 0.5).toFixed(4));
   mapEl.setAttribute('viewBox', (fsCx - vw / 2).toFixed(1) + ' ' + (fsCy - vh / 2).toFixed(1) + ' ' + vw.toFixed(1) + ' ' + vh.toFixed(1));
   var hint = $('#fsHint');
   if (z > 1.05) hint.textContent = '끌어서 이동 · +/− 확대';
@@ -1408,7 +2132,7 @@ function closeFs(){
   document.body.classList.remove('fs-open');
   fsEl.setAttribute('aria-hidden', 'true');
   mapbox.classList.remove('dragging');
-  mapEl.setAttribute('viewBox', '0 0 ' + VB_W + ' ' + VB_H);
+  camCancel(); camApply(camTarget(cur < 0 ? 0 : cur));
   mapbox.style.width = ''; mapbox.style.height = ''; mapbox.style.transform = ''; mapbox.style.transformOrigin = '';
   if (fsCtl){ fsCtl.style.width = ''; fsCtl.style.height = ''; fsCtl.style.transform = ''; fsCtl.style.transformOrigin = ''; }
   fitLayout();
@@ -1507,23 +2231,35 @@ function fitLayout(){
   document.documentElement.style.setProperty('--dockh', dockH + 'px');
   var mb = $('#mapbox'), sc = $('.stage-col'); if (!mb || !sc) return;
   var chips = $('#steps'), chipH = chips ? chips.offsetHeight : 0;
+  var viz = $('#vizbox'), vizOn = !!(viz && getComputedStyle(viz).display !== 'none');
+  var VZH = 400, VZW = 1000;
   if (lbOpen && lbLand) applyLbLand();
   if (fsOpen){ fsFit(); return; }
   if (window.innerWidth >= 960){
     var scH = sc.clientHeight, scW = sc.clientWidth;
-    var availH = Math.max(200, scH - chipH - 8);
-    var w = Math.min(scW, availH * (VB_W / VB_H));
-    var h = Math.round(w * VB_H / VB_W);
-    if (h > availH){ h = Math.floor(availH); w = Math.round(h * VB_W / VB_H); }
+    var gaps = 8 + (vizOn ? 8 : 0);
+    var availH = Math.max(200, scH - chipH - gaps);
+    var ratio = (VB_H + (vizOn ? VZH : 0)) / VB_W;
+    var w = Math.min(scW, availH / ratio);
+    var h = Math.round(w * VB_H / VB_W), vh = vizOn ? Math.round(w * VZH / VB_W) : 0;
+    while (h + vh > availH && w > 120){ w -= 1; h = Math.round(w * VB_H / VB_W); vh = vizOn ? Math.round(w * VZH / VB_W) : 0; }
     mb.style.width = Math.round(w) + 'px'; mb.style.height = h + 'px';
-    if (chips) chips.style.width = Math.round(w) + 'px';
+    if (viz){ viz.style.width = Math.round(w) + 'px'; viz.style.height = vh + 'px'; }
+    if (chips){
+      var nStep = chips.querySelectorAll('.step').length || 8;
+      var need = nStep * 84 + (nStep - 1) * 6 + 4;
+      chips.style.width = Math.round(Math.min(scW, Math.max(w, need))) + 'px';
+    }
   } else {
     var maxW = Math.min(560, sc.clientWidth);
     var top = sc.getBoundingClientRect().top + window.scrollY;
-    var availH2 = window.innerHeight - top - chipH - dockH - 14;
-    var w2 = maxW, h2 = Math.round(w2 * VB_H / VB_W);
-    if (h2 > availH2 && availH2 > 150){ h2 = Math.floor(availH2); w2 = Math.round(h2 * VB_W / VB_H); }
+    var availH2 = window.innerHeight - top - chipH - dockH - 14 - (vizOn ? 16 : 0);
+    var ratio2 = (VB_H + (vizOn ? VZH : 0)) / VB_W;
+    var w2 = maxW;
+    if (w2 * ratio2 > availH2 && availH2 > 150) w2 = Math.floor(availH2 / ratio2);
+    var h2 = Math.round(w2 * VB_H / VB_W), vh2 = vizOn ? Math.round(w2 * VZH / VB_W) : 0;
     mb.style.width = w2 + 'px'; mb.style.height = h2 + 'px';
+    if (viz){ viz.style.width = w2 + 'px'; viz.style.height = vh2 + 'px'; }
     if (chips) chips.style.width = '';
   }
 }
