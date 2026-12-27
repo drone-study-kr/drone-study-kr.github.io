@@ -1,0 +1,5774 @@
+{
+ "meta": {
+  "title": "World War II Map — UI content translations",
+  "langs": [
+   "en",
+   "ja",
+   "zh-TW",
+   "zh-CN"
+  ],
+  "source": "ww2-map.html DATA (Korean original untouched)",
+  "version": 1,
+  "generated": "2026-12-27"
+ },
+ "en": {
+  "labels": {
+   "uk": "United Kingdom",
+   "ireland": "Ireland",
+   "france": "France",
+   "vichy": "Vichy France",
+   "germany": "Germany",
+   "poland": "Poland",
+   "eastprussia": "East Prussia",
+   "soviet": "Soviet Union",
+   "italy": "Italy",
+   "spain": "Spain",
+   "portugal": "Portugal",
+   "sweden": "Sweden",
+   "norway": "Norway",
+   "finland": "Finland",
+   "denmark": "Denmark",
+   "netherlands": "Netherlands",
+   "belgium": "Belgium",
+   "switzerland": "Switzerland",
+   "austria": "Austria",
+   "czech": "Czech",
+   "slovakia": "Slovakia",
+   "hungary": "Hungary",
+   "romania": "Romania",
+   "bulgaria": "Bulgaria",
+   "yugoslavia": "Yugoslavia",
+   "albania": "Albania",
+   "greece": "Greece",
+   "turkey": "Turkey",
+   "baltic": "Baltic States",
+   "libya": "Libya",
+   "egypt": "Egypt",
+   "algeria": "Algeria",
+   "morocco": "Morocco",
+   "crete": "Crete",
+   "ap_japan": "Japan",
+   "ap_korea": "Korea",
+   "ap_manchukuo": "Manchukuo",
+   "ap_china": "China",
+   "ap_siberia": "Soviet Union",
+   "ap_mongolia": "Mongolia",
+   "ap_indochina": "Indochina",
+   "ap_thailand": "Thailand",
+   "ap_burma": "Burma",
+   "ap_malaya": "Malaya",
+   "ap_sumatra": "Sumatra",
+   "ap_java": "Java",
+   "ap_borneo": "Borneo",
+   "ap_sulawesi": "Sulawesi",
+   "ap_newguinea": "New Guinea",
+   "ap_philippines": "Philippines",
+   "ap_india": "India",
+   "ap_australia": "Australia",
+   "ap_alaska": "Alaska",
+   "ap_hawaii": "Hawaii",
+   "ap_midway": "Midway",
+   "ap_sakhalin": "Sakhalin",
+   "atl_usa": "USA",
+   "atl_atlantic": "Atlantic Ocean",
+   "atl_europe": "Europe",
+   "atl_britain": "United Kingdom",
+   "atl_title": "Atlantic Inset — 1941",
+   "gl_usa": "USA",
+   "gl_ussr": "Soviet Union",
+   "gl_china": "China",
+   "gl_india": "India",
+   "gl_europe": "Europe",
+   "gl_africa": "Africa",
+   "gl_samerica": "South America",
+   "gl_australia": "Australia",
+   "gl_manchuria": "Manchuria"
+  },
+  "sealabs": [
+   "Atlantic Ocean",
+   "North Sea",
+   "Baltic Sea",
+   "Mediterranean Sea",
+   "Black Sea",
+   "Norwegian Sea",
+   "Pacific Ocean",
+   "Philippine Sea",
+   "South China Sea",
+   "Indian Ocean",
+   "Sea of Okhotsk",
+   "Coral Sea",
+   "Pacific Ocean",
+   "Atlantic Ocean",
+   "Indian Ocean",
+   "Arctic Ocean"
+  ],
+  "flow": [
+   "Outbreak",
+   "Western Front",
+   "Battle of Britain",
+   "Operation Barbarossa",
+   "Pacific",
+   "Battle of Midway",
+   "Battle of Stalingrad",
+   "Normandy landings",
+   "German surrender",
+   "End of War"
+  ],
+  "fa": {
+   "entente": "Allies",
+   "axis": "Axis",
+   "neutral": "Neutral",
+   "soviet": "Soviet Union",
+   "vichy": "Vichy France",
+   "occ": "Occupied",
+   "occSov": "Soviet Occupation",
+   "occAllied": "Allied Occupation"
+  },
+  "ui": {
+   "scene": "Scene",
+   "pinWord": "Pin",
+   "overview": "Overview",
+   "pinbarAria": "Pins for this scene",
+   "keyPin": "Key Pin",
+   "keyTakeaways": "Key Takeaways",
+   "next": "Next",
+   "quotePreview": "Quote Preview",
+   "tapHint": "Tap a map pin to open event details",
+   "year": "Year",
+   "place": "Location",
+   "people": "Figures",
+   "legendHide": "Hide Legend",
+   "mapAria": "WWII Map",
+   "widePlay": "Play",
+   "wideStop": "Stop",
+   "wideRate": "Speed",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "Molotov–Ribbentrop Pact",
+     "A secret 1939 pact between Germany and the Soviet Union to partition Poland."
+    ],
+    [
+     "Schleswig-Holstein",
+     "The German battleship that fired on Westerplatte in 1939, marking the start of WWII."
+    ],
+    [
+     "Phoney War",
+     "A period in 1939 when Britain and France declared war on Germany but little ground combat occurred."
+    ],
+    [
+     "Warsaw",
+     "The capital of Poland, which fell after the German and Soviet invasions in 1939."
+    ]
+   ],
+   "2": [
+    [
+     "Fall Gelb",
+     "The 1940 German military plan to attack France through the Netherlands and Belgium."
+    ],
+    [
+     "Maginot Line",
+     "A massive defensive line built by France to block German invasion, which was bypassed."
+    ],
+    [
+     "Dunkirk evacuation",
+     "The 1940 operation that rescued 330,000 Allied troops trapped by German forces."
+    ],
+    [
+     "Vichy France",
+     "The puppet government established in southern France under German influence after the 1940 fall of France."
+    ]
+   ],
+   "3": [
+    [
+     "Luftwaffe",
+     "The German air force that bombed Britain during the Battle of Britain."
+    ],
+    [
+     "Eagle Day (Adlertag)",
+     "The 1940 day when the Luftwaffe began large-scale attacks on British factories and airfields."
+    ],
+    [
+     "Blitz (London Blitz)",
+     "The 1940 German bombing campaign against London during the Battle of Britain."
+    ],
+    [
+     "Operation Sea Lion",
+     "The planned German invasion of Britain, postponed indefinitely after the air battle defeat."
+    ]
+   ],
+   "4": [
+    [
+     "Operation Barbarossa",
+     "The 1941 German invasion of the Soviet Union, marking the start of the massive Eastern Front war."
+    ],
+    [
+     "Leningrad",
+     "A Soviet city that suffered greatly under a 872-day German siege starting in 1941."
+    ],
+    [
+     "Operation Typhoon",
+     "The 1941 German offensive aimed at capturing Moscow, the Soviet capital."
+    ],
+    [
+     "Kiev",
+     "A major Ukrainian city captured by German forces during Operation Barbarossa in 1941."
+    ]
+   ],
+   "5": [
+    [
+     "Pearl Harbor",
+     "The 1941 site of the Japanese surprise attack on the US base, triggering the Pacific War."
+    ],
+    [
+     "Franklin D. Roosevelt",
+     "The US President who declared war on Japan following the Pearl Harbor attack."
+    ],
+    [
+     "Southern Operation",
+     "The Japanese military operation to seize territories in Southeast Asia and the Pacific."
+    ],
+    [
+     "HMS Prince of Wales",
+     "A modern British battleship sunk by Japanese forces in 1941."
+    ]
+   ],
+   "6": [
+    [
+     "Battle of Midway",
+     "The 1942 battle where the US broke Japanese codes and won, turning the tide of the Pacific War."
+    ],
+    [
+     "Doolittle Raid",
+     "The first US air raid on the Japanese mainland, which shocked Japan before the Battle of Midway."
+    ],
+    [
+     "Battle of the Coral Sea",
+     "The first naval battle in the Pacific fought entirely by aircraft carriers with no direct ship-to-ship gunfire."
+    ],
+    [
+     "Nagumo",
+     "The admiral who commanded the Japanese fleet at Midway but lost four carriers to US dive bombers."
+    ]
+   ],
+   "7": [
+    [
+     "Battle of Stalingrad",
+     "The 1942 battle where the German army surrendered to the Soviets, turning the tide on the Eastern Front."
+    ],
+    [
+     "Operation Uranus",
+     "The massive Soviet counter-offensive to completely encircle the German 6th Army at Stalingrad."
+    ],
+    [
+     "Friedrich Paulus",
+     "The German Field Marshal who commanded the 6th Army at Stalingrad and surrendered to the Soviets."
+    ],
+    [
+     "Operation Winter Storm",
+     "The failed rescue attempt by Manstein to save the encircled German 6th Army."
+    ]
+   ],
+   "8": [
+    [
+     "Normandy landings (D-Day)",
+     "The 1944 Allied operation that landed on the French coast, opening the Western Front and liberating Europe."
+    ],
+    [
+     "Omaha Beach",
+     "The site of the fiercest fighting among the five landing beaches during the Normandy landings."
+    ],
+    [
+     "Pointe du Hoc",
+     "The site where US Rangers climbed 30-meter cliffs to neutralize German artillery during the landings."
+    ],
+    [
+     "Operation Cobra",
+     "The Allied operation to break through German lines and advance inland after the Normandy landings."
+    ]
+   ],
+   "9": [
+    [
+     "Yalta Conference",
+     "The 1945 meeting where US, UK, and Soviet leaders discussed post-war Germany and the creation of the UN."
+    ],
+    [
+     "Elbe Day",
+     "The 1945 day when US and Soviet forces first met in Germany, confirming their advance paths."
+    ],
+    [
+     "V-E Day",
+     "May 8, 1945, the day Germany surrendered unconditionally to the Allies, ending the war in Europe."
+    ],
+    [
+     "Potsdam Conference",
+     "The meeting where the Allies determined the terms of Japanese surrender and the post-war world order."
+    ]
+   ],
+   "10": [
+    [
+     "Potsdam Declaration",
+     "The 1945 proclamation by the Allies demanding Japan's unconditional surrender."
+    ],
+    [
+     "Little Boy",
+     "The first atomic bomb used in combat, dropped on Hiroshima on August 6, 1945."
+    ],
+    [
+     "Gyokuon-hōsō",
+     "The August 15, 1945, radio broadcast where the Japanese Emperor announced unconditional surrender."
+    ],
+    [
+     "USS Missouri",
+     "The US battleship where Japan officially signed the surrender documents on September 2, 1945."
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "독일군 9.1": "German Forces 9.1",
+   "슬로바키아 방면": "Slovakia Direction",
+   "소련군 9.17": "Soviet Forces 9.17",
+   "5.10 서부 공세": "May 10 Western Offensive",
+   "기갑부대 5.20": "Panzer Units 5.20",
+   "바다사자 작전": "Operation Sea Lion",
+   "북부": "North",
+   "중부": "Center",
+   "남부": "South",
+   "소련군 12.5 역공": "Soviet Counter-attack 12.5",
+   "진주만 기습 12.7": "Pearl Harbor Attack 12.7",
+   "필리핀 12.8": "Philippines 12.8",
+   "말레이 12.8": "Malaya 12.8",
+   "일본 기동부대": "Japanese Task Force",
+   "미 제16·17기동부대": "US Task Force 16/17",
+   "독일 6군": "German 6th Army",
+   "독일군": "German Forces",
+   "서방 연합군": "Western Allies",
+   "소련군 베를린 공세 4.16": "Soviet Berlin Offensive 4.16",
+   "소련군 만주 침공 8.9": "Soviet Manchuria Invasion 8.9"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "Invasion of Poland",
+    "year": "1939.09",
+    "tagYear": "Sep–Oct 1939",
+    "chip": "WWII Outbreak",
+    "title": "Invasion of Poland and the Outbreak of WWII",
+    "headline": "Sep 1, 1939 04:45 German invasion of Poland → Sep 3 UK/France declare war → Sep 17 Soviet invasion from the east → Oct 6 Polish surrender",
+    "lede": "WWII began as the German battleship Schleswig-Holstein opened fire on Westerplatte in Danzig. Germany and the Soviet Union partitioned Poland as per their August 23 secret protocol, while the Western Front remained quiet.",
+    "points": [
+     "Aug 23, 1939 Molotov–Ribbentrop Pact — Secret protocol agreed to partition Eastern Europe and Poland",
+     "Sep 1 04:45 German battleship Schleswig-Holstein shells Westerplatte — Outbreak",
+     "Sep 3 UK (11:00) and France (17:00) declare war — 'Phoney War' with no ground combat",
+     "Sep 17 Soviet invasion of eastern Poland → Sep 27 Fall of Warsaw (Sep 28 surrender) → Oct 6 Battle of Kock ends organized resistance"
+    ],
+    "facts": [
+     [
+      "Outbreak",
+      "Sep 1, 1939 04:45 — Shelling of Westerplatte, Danzig"
+     ],
+     [
+      "Partition",
+      "Aug 23 secret protocol → Sep 28 German-Soviet Boundary and Friendship Treaty"
+     ],
+     [
+      "End",
+      "Oct 6 Battle of Kock — Polish regular resistance ends, government goes into exile"
+     ]
+    ],
+    "exam": "WWII began on September 1, 1939, with the German invasion of Poland, which was subsequently partitioned between Germany and the Soviet Union.",
+    "link": "Next scene: May 1940 German Western Offensive — Fall of France and Dunkirk evacuation",
+    "legend": [
+     "Allies",
+     "Axis",
+     "German Occupation",
+     "Soviet Occupation",
+     "Soviet Union (1939–41.6)",
+     "Neutral"
+    ],
+    "pins": [
+     {
+      "name": "Molotov–Ribbentrop Pact (Moscow)",
+      "short": "Moscow Aug 23",
+      "year": "1939",
+      "yearTxt": "August 23, 1939",
+      "place": "Moscow — Kremlin",
+      "people": "Ribbentrop (German FM) · Molotov (Soviet FM)",
+      "exam": "Germany and the Soviet Union agreed to a non-aggression pact and a secret protocol to partition Eastern Europe and Poland.",
+      "link": "Following the secret protocol, Germany enters Poland from the west on Sep 1, and the Soviets from the east on Sep 17.",
+      "vs": {
+       "atk": {
+        "who": "Germany",
+        "role": "Non-aggression pact/Secret protocol"
+       },
+       "def": {
+        "who": "Soviet Union",
+        "role": "Agreement to partition Eastern Europe"
+       }
+      }
+     },
+     {
+      "name": "Danzig · Westerplatte — Opening Shelling",
+      "short": "Danzig Sep 1",
+      "year": "1939",
+      "yearTxt": "September 1, 1939 04:45",
+      "place": "Westerplatte, Danzig (now Gdańsk)",
+      "people": "German battleship Schleswig-Holstein → Polish garrison",
+      "exam": "On September 1, 1939, at 04:45, the German battleship Schleswig-Holstein shelled Westerplatte, marking the start of WWII.",
+      "link": "German forces crossed the border and bombed Polish cities.",
+      "vs": {
+       "atk": {
+        "who": "German Forces",
+        "role": "Full-scale invasion (Sep 1)"
+       },
+       "def": {
+        "who": "Polish Army",
+        "role": "Defense"
+       }
+      }
+     },
+     {
+      "name": "Fall of Warsaw",
+      "short": "Warsaw Sep 27",
+      "year": "1939",
+      "yearTxt": "September 1 – September 27, 1939 (Sep 28 surrender)",
+      "place": "Warsaw",
+      "people": "German Army ↔ Polish Army",
+      "exam": "After heavy bombing and siege, Warsaw fell on September 27, 1939, and signed the surrender on September 28.",
+      "link": "The German-Soviet Boundary and Friendship Treaty on Sep 28 finalized the partition."
+     },
+     {
+      "name": "UK/France Declaration of War (London · Paris)",
+      "short": "London/Paris Sep 3",
+      "year": "1939",
+      "yearTxt": "September 3, 1939 (UK 11:00 · France 17:00)",
+      "place": "London · Paris",
+      "people": "UK · France → Germany",
+      "exam": "Britain and France declared war on Germany on September 3, but there was no major ground attack on the Western Front — the 'Phoney War'.",
+      "link": "While the Western Front remained quiet, Germany finished in Poland and turned west."
+     },
+     {
+      "name": "Soviet Invasion of Eastern Poland (Brest · Lviv)",
+      "short": "Soviet Invasion Sep 17",
+      "year": "1939",
+      "yearTxt": "September 17 – October 6, 1939",
+      "place": "Eastern Poland (Brest · Lviv)",
+      "people": "Soviet Army ↔ Polish Army",
+      "exam": "The Soviet Union invaded eastern Poland on September 17 to fulfill the secret protocol; organized Polish resistance ended with the Battle of Kock on October 6.",
+      "link": "Western Poland became German-occupied, and the east became Soviet-occupied.",
+      "vs": {
+       "atk": {
+        "who": "Soviet Army",
+        "role": "Eastern invasion (Sep 17)"
+       },
+       "def": {
+        "who": "Polish Army",
+        "role": "Two-front defense"
+       }
+      }
+     }
+    ],
+    "reg": "Europe"
+   },
+   {
+    "no": 2,
+    "step": "Fall of France",
+    "year": "1940.05",
+    "tagYear": "May–Jun 1940",
+    "chip": "Western Front Collapse",
+    "title": "Fall of France and Dunkirk evacuation",
+    "headline": "May 10, 1940 German Western Offensive → May 20 Reach Abbeville → May 26–Jun 4 Dunkirk evacuation of 338,000 → Jun 22 Compiègne Armistice",
+    "lede": "Dunkirk is a port city in northern France. As German panzer units broke through the Ardennes forest to the English Channel, Allied forces retreated by sea, and France was divided into a northern occupied zone and a southern free zone by the June 22 armistice.",
+    "points": [
+     "May 10, 1940 German Western Offensive (Fall Gelb) — Invasion of Netherlands, Belgium, Luxembourg; Churchill becomes PM",
+     "May 13–14 Ardennes breakthrough → Crossing the Meuse at Sedan, bypassing the Maginot Line · May 20 reach Abbeville, splitting Allied forces",
+     "May 26–Jun 4 Dunkirk evacuation (Operation Dynamo) — 338,226 troops (including ~198,000 British) evacuated using civilian vessels",
+     "Jun 14 Fall of Paris → Jun 22 Compiègne Armistice (effective Jun 25 00:35) — North under German occupation, South as free zone (Vichy government established Jul 10)"
+    ],
+    "facts": [
+     [
+      "Evacuation",
+      "Dunkirk — 338,226 troops (including ~198,000 British, plus French, Belgian, Polish, etc.)"
+     ],
+     [
+      "Armistice",
+      "Jun 22 Compiègne signed → Effective Jun 25 00:35 (France signed an armistice, not a surrender)"
+     ],
+     [
+      "Division",
+      "North/West = German Occupation / South = Free Zone (Vichy France)"
+     ]
+    ],
+    "exam": "In May–June 1940, German forces broke through the Ardennes to Abbeville, splitting the Allies; 338,000 were evacuated from Dunkirk, but France signed an armistice at Compiègne on June 22.",
+    "link": "Next scene: Threat of invasion across the Channel — Battle of Britain",
+    "legend": [
+     "Allies",
+     "Axis",
+     "German Occupation",
+     "Vichy France (Free Zone)",
+     "Neutral"
+    ],
+    "pins": [
+     {
+      "name": "Ardennes Breakthrough · Meuse Crossing at Sedan",
+      "short": "Ardennes/Sedan",
+      "year": "1940",
+      "yearTxt": "May 10 – May 14, 1940",
+      "place": "Ardennes Forest → Sedan (Bypassing Maginot Line)",
+      "people": "German Panzer units ↔ French/British Expeditionary Force",
+      "exam": "Breaking through the Ardennes, which was thought to be 'impassable for tanks', they crossed the Meuse at Sedan on May 13–14, bypassing the Maginot Line.",
+      "link": "Panzer units raced west toward the English Channel.",
+      "vs": {
+       "atk": {
+        "who": "German Panzer units",
+        "role": "Ardennes breakthrough"
+       },
+       "def": {
+        "who": "French/British forces",
+        "role": "Maginot Line defense"
+       }
+      }
+     },
+     {
+      "name": "Reach Abbeville — Splitting the Allies",
+      "short": "Abbeville",
+      "year": "1940",
+      "yearTxt": "May 20, 1940",
+      "place": "Abbeville (English Channel coast)",
+      "people": "German Panzer units ↔ British Expeditionary Force/French Army",
+      "exam": "On May 20, 1940, German panzer units reached Abbeville on the English Channel, splitting the British Expeditionary Force and the French Army.",
+      "link": "The British Expeditionary Force was pushed toward Dunkirk by the sea."
+     },
+     {
+      "name": "Dunkirk evacuation — Operation Dynamo",
+      "short": "Dunkirk",
+      "year": "1940",
+      "yearTxt": "May 26 – June 4, 1940",
+      "place": "Dunkirk beach",
+      "people": "British Expeditionary Force/French/Belgian Army ↔ German Army",
+      "exam": "338,226 Allied troops (including ~198,000 British) trapped at Dunkirk escaped to Britain between May 26 and June 4 using Operation Dynamo, involving warships and civilian fishing boats.",
+      "link": "Churchill delivered his 'We shall fight on the beaches' speech in the House of Commons on June 4.",
+      "vs": {
+       "atk": {
+        "who": "German Army",
+        "role": "Coastal pressure"
+       },
+       "def": {
+        "who": "Allied forces",
+        "role": "Evacuation operation (May 26–Jun 4)"
+       }
+      }
+     },
+     {
+      "name": "Fall of Paris",
+      "short": "Paris",
+      "year": "1940",
+      "yearTxt": "June 14, 1940",
+      "place": "Paris",
+      "people": "German Army ↔ French Government (evacuated)",
+      "exam": "After the French government declared Paris an open city and left, German forces entered unopposed on June 14, 1940.",
+      "link": "France signed the armistice at Compiègne on June 22."
+     },
+     {
+      "name": "Compiègne Armistice — South as Free Zone",
+      "short": "Compiègne",
+      "year": "1940",
+      "yearTxt": "June 22, 1940 (Italy armistice Jun 24 · Effective Jun 25 00:35)",
+      "place": "Compiègne (reused from 1918)",
+      "people": "France ↔ Germany (Italy Jun 24)",
+      "exam": "The June 22, 1940, armistice at Compiègne made the north/west German-occupied and the south a free zone. The Vichy government was established on July 10.",
+      "link": "Next scene: Battle of Britain — Defending against invasion from the sky"
+     }
+    ],
+    "reg": "Europe",
+    "quote": {
+     "who": "Winston Churchill",
+     "role": "British Prime Minister",
+     "date": "1940.6.4",
+     "tag": "",
+     "cap": "Jun 4, 1940 House of Commons 'War Situation' — Day of Dunkirk evacuation completion",
+     "lines": [
+      "We shall fight on the beaches. ...",
+      "We shall never surrender."
+     ]
+    }
+   },
+   {
+    "no": 3,
+    "step": "Battle of Britain",
+    "year": "1940.07",
+    "tagYear": "Jul–Oct 1940",
+    "chip": "Defending from the Sky",
+    "title": "Battle of Britain — Defending from the Sky",
+    "headline": "Jul 10, 1940 Channel battle begins → Aug 13 'Eagle Day' → Sep 7 London Blitz → Sep 15 Repelled → Sep 17 'Sea Lion' postponed indefinitely → Oct 31 Ends",
+    "lede": "Having taken France, Germany prepared to invade Britain (Operation Sea Lion) by attacking southern bases and London with its air force. The Royal Air Force (RAF) defended using radar, Spitfires, and Hurricanes, forcing Hitler to postpone the invasion indefinitely.",
+    "points": [
+     "Jul 10, 1940 Luftwaffe attacks on Channel convoys/ports — Official start of Battle of Britain",
+     "Aug 13 'Eagle Day (Adlertag)' — Large-scale air raids on RAF bases/factories defended by radar and interceptors",
+     "Sep 7 London Blitz begins → Sep 15 Last major daylight raid repelled (Battle of Britain Day)",
+     "Sep 17 Hitler postpones 'Sea Lion' indefinitely → Oct 31 Battle officially ends (night raids continued until May 11, 1941)"
+    ],
+    "facts": [
+     [
+      "Duration",
+      "Jul 10 – Oct 31, 1940 (Official UK standard) · Blitz Sep 7 – May 11, 1941"
+     ],
+     [
+      "'The Few'",
+      "2,945 official RAF personnel (including volunteers from 13 countries) · 2,941 on memorial wall · Over 500 killed"
+     ],
+     [
+      "Result",
+      "Sep 17 'Sea Lion' postponed indefinitely — Invasion of Britain aborted"
+     ]
+    ],
+    "exam": "In July–October 1940, the RAF used radar, Spitfires, and Hurricanes to repel the Luftwaffe, forcing Hitler to postpone the 'Sea Lion' invasion indefinitely.",
+    "link": "Next scene: Germany turns east toward the Soviet Union — Operation Barbarossa",
+    "legend": [
+     "Allies",
+     "Axis",
+     "German Occupation",
+     "Vichy France (Free Zone)",
+     "Neutral"
+    ],
+    "pins": [
+     {
+      "name": "English Channel — Battle Begins",
+      "short": "English Channel",
+      "year": "1940",
+      "yearTxt": "July 10, 1940",
+      "place": "English Channel",
+      "people": "Luftwaffe ↔ RAF",
+      "exam": "On July 10, 1940, the Luftwaffe attacked Channel convoys and ports, officially starting the Battle of Britain.",
+      "link": "The Luftwaffe expanded attacks to air bases and factories in southern England."
+     },
+     {
+      "name": "Southern RAF Bases · Factories — Eagle Day",
+      "short": "Eagle Day",
+      "year": "1940",
+      "yearTxt": "August 13, 1940",
+      "place": "Southern England (RAF Fighter Command bases/aircraft factories)",
+      "people": "Luftwaffe ↔ RAF Fighter Command",
+      "exam": "On August 13, 1940, 'Eagle Day', the Luftwaffe launched large-scale attacks on RAF bases and factories, but were repelled by radar, Spitfires, and Hurricanes.",
+      "link": "Targets shifted to London, starting the Blitz on September 7.",
+      "vs": {
+       "atk": {
+        "who": "Luftwaffe",
+        "role": "Base/factory raids (Aug 13)"
+       },
+       "def": {
+        "who": "RAF Fighter Command",
+        "role": "Radar/interceptor defense"
+       }
+      }
+     },
+     {
+      "name": "London Blitz — Blitz Begins",
+      "short": "London",
+      "year": "1940",
+      "yearTxt": "September 7, 1940 (Blitz Sep 7 – May 11, 1941)",
+      "place": "London",
+      "people": "Luftwaffe ↔ London citizens/RAF",
+      "exam": "On September 7, 1940, the Luftwaffe shifted tactics to bomb London. Pressure on RAF bases eased, but civilian casualties increased.",
+      "link": "The last major daylight raid was repelled on September 15."
+     },
+     {
+      "name": "Battle of Britain Day — Last Daylight Raid Repelled",
+      "short": "Battle of Britain Day",
+      "year": "1940",
+      "yearTxt": "September 15, 1940",
+      "place": "London · Southern England",
+      "people": "RAF ↔ Luftwaffe",
+      "exam": "On September 15, 1940, the RAF repelled the last major daylight raid by the Luftwaffe. This day is known as 'Battle of Britain Day'.",
+      "link": "Two days later, on September 17, Hitler postponed 'Sea Lion' indefinitely."
+     },
+     {
+      "name": "Operation Sea Lion Postponed — Battle Ends",
+      "short": "Sea Lion Postponed",
+      "year": "1940",
+      "yearTxt": "September 17, 1940 (postponed) · October 31 (end)",
+      "place": "Berlin → English Channel",
+      "people": "Hitler (Germany) — 'Operation Sea Lion'",
+      "exam": "On September 17, 1940, Hitler postponed the invasion of Britain, 'Operation Sea Lion', indefinitely, and the Battle of Britain officially ended on October 31.",
+      "link": "Next scene: Operation Barbarossa — Start of the Eastern Front war"
+     }
+    ],
+    "reg": "Europe",
+    "quote": {
+     "who": "Winston Churchill",
+     "role": "British Prime Minister",
+     "date": "1940.8.20",
+     "tag": "The Few",
+     "cap": "Aug 20, 1940 House of Commons 'The Few' — RAF fighter crews who defended Britain",
+     "lines": [
+      "Never in the field of human conflict was so much owed",
+      "by so many to so few."
+     ]
+    }
+   },
+   {
+    "no": 4,
+    "step": "Barbarossa",
+    "year": "1941.06",
+    "tagYear": "Jun–Dec 1941",
+    "chip": "Start of Eastern Front",
+    "title": "Operation Barbarossa — Start of the Eastern Front war",
+    "headline": "Jun 22, 1941 Dawn, ~3.8 million Axis troops cross 2,900km front to invade USSR → Dec 5 Stopped before Moscow/Soviet counter-attack",
+    "lede": "Less than two years after the non-aggression pact, Germany invaded the Soviet Union. The USSR joined the Allies that day, expanding the war into a massive ground conflict across Europe.",
+    "points": [
+     "Jun 22, 1941 03:15 (German time) ~3.8 million Axis troops (Germany, Romania, Finland, Hungary, Italy, Slovakia) invade across a 2,900km front",
+     "Three axes — North (Leningrad) · Center (Minsk–Smolensk–Moscow) · South (Kiev/Ukraine)",
+     "Sep 8 Siege of Leningrad begins (872 days, lifted Jan 27, 1944) · Sep 19 Fall of Kiev",
+     "Oct 2 Operation Typhoon (Moscow offensive) → Dec 5 Soviet counter-attack begins, German advance halted"
+    ],
+    "facts": [
+     [
+      "Scale",
+      "~3.8 million Axis troops · ~2,900km front (Baltic to Black Sea)"
+     ],
+     [
+      "Soviet Alignment",
+      "After Jun 22, 1941, USSR joins the Allies — Map color shifts to Allied blue"
+     ],
+     [
+      "Leningrad",
+      "Sep 8, 1941 siege – Jan 27, 1944 lifted — ~872 days"
+     ]
+    ],
+    "exam": "On June 22, 1941, Germany invaded the Soviet Union in Operation Barbarossa, starting the Eastern Front war and bringing the USSR into the Allied camp.",
+    "link": "Next scene: Dec 1941 Pearl Harbor attack — Start of the Pacific War",
+    "legend": [
+     "Allies",
+     "Axis",
+     "Axis Occupation",
+     "Vichy France (Free Zone)",
+     "Neutral"
+    ],
+    "pins": [
+     {
+      "name": "Soviet Western Border — Three-Axis Invasion",
+      "short": "Border Front Jun 22",
+      "year": "1941",
+      "yearTxt": "June 22, 1941",
+      "place": "2,900km front from Baltic to Black Sea",
+      "people": "~3.8 million Axis troops (Germany, Romania, Finland, Hungary, Italy, Slovakia) ↔ Soviet Army",
+      "exam": "On June 22, 1941, at dawn, ~3.8 million Axis troops crossed the 2,900km front to invade the Soviet Union — Operation Barbarossa.",
+      "link": "The USSR joined the Allies, and German forces advanced toward Leningrad, Kiev, and Moscow.",
+      "vs": {
+       "atk": {
+        "who": "~3.8 million Axis troops",
+        "role": "Operation Barbarossa"
+       },
+       "def": {
+        "who": "Soviet Army",
+        "role": "Border defense"
+       }
+      }
+     },
+     {
+      "name": "Siege of Leningrad Begins",
+      "short": "Leningrad Sep 8",
+      "year": "1941",
+      "yearTxt": "September 8, 1941 (lifted Jan 27, 1944)",
+      "place": "Leningrad (now St. Petersburg)",
+      "people": "German Army Group North ↔ Soviet Army/Citizens",
+      "exam": "On September 8, 1941, land access to Leningrad was cut off, beginning an 872-day siege (lifted Jan 27, 1944).",
+      "link": "In the south, Kiev fell, and the Moscow offensive began in the center."
+     },
+     {
+      "name": "Fall of Kiev",
+      "short": "Kiev Sep 19",
+      "year": "1941",
+      "yearTxt": "September 19, 1941",
+      "place": "Kiev (Ukraine)",
+      "people": "German Army Group South ↔ Soviet Army",
+      "exam": "Kiev fell on September 19, 1941. Ukraine's grain and coal regions fell into German hands.",
+      "link": "By October, they advanced to the gates of Moscow but were stopped by winter and Soviet counter-attacks."
+     },
+     {
+      "name": "Operation Typhoon — Stopped before Moscow",
+      "short": "Moscow",
+      "year": "1941",
+      "yearTxt": "October 2 – December 5, 1941",
+      "place": "Outskirts of Moscow",
+      "people": "German Army Group Center ↔ Soviet Army",
+      "exam": "The Moscow offensive (Operation Typhoon) that began on October 2, 1941, was halted by a Soviet counter-attack on December 5.",
+      "link": "Next scene: Pearl Harbor attack and the Pacific War",
+      "vs": {
+       "atk": {
+        "who": "German Army Group Center",
+        "role": "Operation Typhoon (Oct 2)"
+       },
+       "def": {
+        "who": "Soviet Army",
+        "role": "Dec 5 counter-attack"
+       }
+      }
+     }
+    ],
+    "reg": "Europe"
+   },
+   {
+    "no": 5,
+    "step": "Pearl Harbor",
+    "year": "1941.12",
+    "tagYear": "Dec 1941",
+    "chip": "Start of the Pacific War",
+    "title": "The Attack on Pearl Harbor and the Pacific War",
+    "headline": "Dec 7, 1941 07:48 Japanese surprise attack on Pearl Harbor → Dec 8 Roosevelt's speech and declaration of war on Japan → Japanese Southern Operation → Dec 11 Germany and Italy declare war on the US",
+    "lede": "353 Japanese aircraft launched a surprise attack on Pearl Harbor, Hawaii, inflicting heavy damage on the US Pacific Fleet. The next day, the US declared war on Japan, and on the same day, Japanese forces launched offensives into Malaya, the Philippines, and Hong Kong.",
+    "points": [
+     "Dec 7, 1941 07:48 (Hawaii time) 353 aircraft from 6 carriers (1st wave 183 + 2nd wave 170) attack Pearl Harbor — nearly 2,400 killed in two hours",
+     "US casualties: 2,403 killed (68 civilians), 1,178 wounded; USS Arizona sunk with 1,177 killed; 188 aircraft destroyed",
+     "Dec 8 Roosevelt's address to Congress → Declaration of war on Japan / On the same day, Japanese forces attack Malaya (Kota Bharu), the Philippines, Hong Kong, and Guam",
+     "Dec 10 Sinking of HMS Prince of Wales and Repulse → Dec 11 Germany and Italy declare war on the US"
+    ],
+    "facts": [
+     [
+      "Pearl Harbor",
+      "Dec 7, 1941 07:48 (Hawaii) — 2,403 US killed · 29 Japanese aircraft lost"
+     ],
+     [
+      "Date",
+      "Dec 7 in Hawaii time = Dec 8 in Korea/Japan time"
+     ],
+     [
+      "Escalation",
+      "Dec 11 Germany and Italy declare war on the US — War expands globally"
+     ]
+    ],
+    "exam": "When Japan attacked Pearl Harbor on December 7, 1941, the US entered the war the next day; Germany and Italy also declared war on the US, turning the conflict into a world war.",
+    "link": "Next scene: June 1942 Battle of Midway — Turning point in the Pacific",
+    "legend": [
+     "Allies",
+     "Axis",
+     "Japanese occupation/garrison",
+     "Neutral countries"
+    ],
+    "pins": [
+     {
+      "name": "Attack on Pearl Harbor (Oahu, Hawaii)",
+      "short": "Pearl Harbor 12.7",
+      "year": "1941",
+      "yearTxt": "Dec 7, 1941 07:48 (Hawaii time)",
+      "place": "Pearl Harbor, Oahu, Hawaii",
+      "people": "6 Japanese carriers, 353 aircraft ↔ US Pacific Fleet",
+      "exam": "On Dec 7, 1941, at 07:48, 353 Japanese aircraft launched a surprise attack on Pearl Harbor, killing 2,403 US personnel and sinking the USS Arizona.",
+      "link": "The next day, the US declared war on Japan, and Japanese forces expanded their attacks to the south.",
+      "vs": {
+       "atk": {
+        "who": "353 Japanese aircraft",
+        "role": "Surprise attack (Dec 7 07:48)"
+       },
+       "def": {
+        "who": "US Pacific Fleet",
+        "role": "Base attacked"
+       }
+      }
+     },
+     {
+      "name": "Roosevelt's Address to Congress · Declaration of War on Japan",
+      "short": "Washington 12.8",
+      "year": "1941",
+      "yearTxt": "Dec 8, 1941 12:30 (US Eastern time)",
+      "place": "Washington D.C. (Inset — US mainland)",
+      "people": "Franklin D. Roosevelt ↔ US Congress",
+      "exam": "On Dec 8, 1941, President Roosevelt addressed Congress, after which the US declared war on Japan (votes 82:0 and 388:1).",
+      "link": "With the US entry, the Allied camp is completed alongside the UK and the Soviet Union."
+     },
+     {
+      "name": "Japanese Southern Operation — Malaya · Philippines · Hong Kong · Guam",
+      "short": "Southern Op 12.8",
+      "year": "1941",
+      "yearTxt": "Dec 8, 1941 (Local Asian time)",
+      "place": "Kota Bharu (Malaya) · Philippines · Hong Kong · Guam",
+      "people": "Japanese military ↔ British, US, Dutch colonial forces",
+      "exam": "On Dec 8, 1941, Japanese forces landed on the Malay Peninsula (Kota Bharu) and attacked the Philippines, Hong Kong, and Guam.",
+      "link": "On Dec 10, the British battleships HMS Prince of Wales and Repulse are sunk off the coast of Malaya.",
+      "vs": {
+       "atk": {
+        "who": "Japanese military",
+        "role": "Southern Operation (Dec 8)"
+       },
+       "def": {
+        "who": "British, US, Dutch forces",
+        "role": "Colonial defense"
+       }
+      }
+     },
+     {
+      "name": "Battle of Kuantan — Sinking of HMS Prince of Wales and Repulse",
+      "short": "Kuantan 12.10",
+      "year": "1941",
+      "yearTxt": "Dec 10, 1941",
+      "place": "Off the coast of Malaya (Kuantan)",
+      "people": "Japanese land-based air units ↔ British Eastern Fleet",
+      "exam": "On Dec 10, 1941, the British battleship HMS Prince of Wales and battlecruiser Repulse were sunk by Japanese land-based aircraft, shifting naval supremacy.",
+      "link": "On Dec 11, Germany and Italy declare war on the US."
+     },
+     {
+      "name": "Germany and Italy declare war on the US",
+      "short": "Berlin 12.11",
+      "year": "1941",
+      "yearTxt": "Dec 11, 1941",
+      "place": "Berlin (Inset)",
+      "people": "Germany · Italy ↔ United States",
+      "exam": "On Dec 11, 1941, Germany and Italy declared war on the US, and the US declared war on Germany and Italy on the same day.",
+      "link": "Next scene: Battle of Midway — The tide turns in the Pacific"
+     }
+    ],
+    "reg": "Pacific/East Asia",
+    "quote": {
+     "who": "Franklin D. Roosevelt",
+     "role": "US President",
+     "date": "1941.12.8",
+     "tag": "",
+     "cap": "Dec 8, 1941 Address to a Joint Session of Congress, the 「Day of Infamy」 speech",
+     "lines": [
+      "Yesterday, December 7, 1941 — a date which will live in infamy,",
+      "the United States of America was suddenly and deliberately attacked by the Empire of Japan."
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "Midway",
+    "year": "1942.06",
+    "tagYear": "Jun 1942",
+    "chip": "Pacific turning point",
+    "title": "Battle of Midway — The tide turns in the Pacific",
+    "headline": "Jun 4, 1942 10:20~10:25 US dive bombers set Akagi, Kaga, and Soryu ablaze → Jun 5 Hiryu sunk, Jun 7 Yorktown sunk → Japan loses 4 carriers",
+    "lede": "Japan sent a task force to Midway Atoll in the middle of the Pacific, but the US had broken their codes and was waiting. In just a few minutes of dive-bombing, three Japanese carriers were set on fire, turning the tide of the Pacific War.",
+    "points": [
+     "Jun 4, 1942 04:30 Nagumo launches 1st wave against Midway → 10:20~10:25 US SBD dive bombers deliver fatal blows to Akagi, Kaga, and Soryu",
+     "US Navy codebreakers confirm 'AF = Midway' — verified by a fake message about water shortages on Midway",
+     "Jun 5 Hiryu sunk (scuttled) · Jun 7 Yorktown sunk — Japan loses 4 carriers, 248 aircraft, 3,057 killed / US loses 1 carrier, approx. 150 aircraft, 307 killed",
+     "Date notation — Title Jun 4~7 (NHHC timeline Jun 3~6, varies by source) · Background: Apr 18 Doolittle Raid, May 4~8 Battle of the Coral Sea"
+    ],
+    "facts": [
+     [
+      "Japanese losses",
+      "4 carriers (Akagi, Kaga, Soryu, Hiryu) · 248 aircraft · 3,057 killed"
+     ],
+     [
+      "US losses",
+      "1 carrier (Yorktown) · approx. 150 aircraft · 307 killed"
+     ],
+     [
+      "Command",
+      "Japanese Combined Fleet: Isoroku Yamamoto · US Pacific Fleet: Chester Nimitz"
+     ]
+    ],
+    "exam": "In the Battle of Midway from June 4–7, 1942, Japan lost four carriers, and the tide of the Pacific War turned in favor of the Allies.",
+    "link": "Next scene: Battle of Stalingrad — The tide turns on the Eastern Front",
+    "legend": [
+     "Allies",
+     "Axis",
+     "Japanese occupation",
+     "Neutral countries"
+    ],
+    "pins": [
+     {
+      "name": "Doolittle Raid — First air raid on the Japanese mainland",
+      "short": "Tokyo 4.18",
+      "year": "1942",
+      "yearTxt": "Apr 18, 1942",
+      "place": "Tokyo (16 B-25s launched from USS Hornet)",
+      "people": "US Army Air Forces Lt. Col. Doolittle's squadron",
+      "exam": "On Apr 18, 1942, 16 B-25s launched from the carrier USS Hornet bombed Tokyo and other cities, marking the first attack on the Japanese mainland.",
+      "link": "Japan decides on the Midway operation to eliminate US carriers."
+     },
+     {
+      "name": "Battle of the Coral Sea — First carrier-vs-carrier battle",
+      "short": "Coral Sea 5.4~8",
+      "year": "1942",
+      "yearTxt": "May 4 ~ May 8, 1942",
+      "place": "Coral Sea (Northeast of Australia)",
+      "people": "US Task Force 17 ↔ Japanese 5th Carrier Division",
+      "exam": "From May 4–8, 1942, the world's first carrier-vs-carrier battle took place in the Coral Sea, and the Japanese landing at Port Moresby was thwarted.",
+      "link": "Two months later, four carriers clash at once at Midway."
+     },
+     {
+      "name": "Midway Atoll — 10:20~10:25 fatal blows to 3 carriers",
+      "short": "Midway 6.4",
+      "year": "1942",
+      "yearTxt": "Jun 4, 1942 10:20~10:25",
+      "place": "Midway Atoll (Central Pacific)",
+      "people": "Chuichi Nagumo's 1st Air Fleet ↔ US Task Forces 16 & 17 (Nimitz)",
+      "exam": "On Jun 4, 1942, around 10:20, US dive bombers set Akagi, Kaga, and Soryu ablaze in just a few minutes. The US had confirmed 'AF = Midway' through codebreaking.",
+      "link": "The remaining Hiryu counterattacks but is sunk on June 5.",
+      "vs": {
+       "atk": {
+        "who": "US Task Forces 16 & 17",
+        "role": "Dive bombing (Jun 4 10:20)"
+       },
+       "def": {
+        "who": "Japanese 1st Air Fleet",
+        "role": "3 carriers hit"
+       }
+      }
+     },
+     {
+      "name": "Sinking of Hiryu and Yorktown — Turning point in the Pacific",
+      "short": "Sinking 6.5~7",
+      "year": "1942",
+      "yearTxt": "Jun 5 ~ Jun 7, 1942",
+      "place": "Midway waters",
+      "people": "4 Japanese carriers, 248 aircraft, 3,057 killed / 1 US carrier, approx. 150 aircraft, 307 killed",
+      "exam": "On Jun 5, the Hiryu was sunk, and on Jun 7, the Yorktown was sunk; Japan lost four carriers, and the tide of the Pacific War turned.",
+      "link": "Next scene: Battle of Stalingrad — The tide turns on the Eastern Front"
+     }
+    ],
+    "reg": "Pacific/East Asia"
+   },
+   {
+    "no": 7,
+    "step": "Stalingrad",
+    "year": "1942.07",
+    "tagYear": "Jul 1942 ~ Feb 1943",
+    "chip": "Eastern Front reversal",
+    "title": "Battle of Stalingrad — The tide turns on the Eastern Front",
+    "headline": "Jul 17, 1942 Battle begins → Aug 23 Reaches Volga/Massive air raid (Urban warfare intensifies from Sep 13) → Nov 19~23 Operation Uranus encirclement → Jan 31, 1943 Paulus surrenders → Feb 2 Remaining forces surrender",
+    "lede": "The German 6th Army reached Stalingrad on the Volga, but Soviet forces broke through their weak flanks and encircled the entire 6th Army. On January 31, 1943, Field Marshal Paulus surrendered, and on February 2, the remaining forces surrendered, turning the tide on the Eastern Front.",
+    "points": [
+     "Jul 17, 1942 Battle begins — Aug 23 German 6th Army reaches the Volga and launches a massive air raid; intense urban warfare begins Sep 13 (e.g., Pavlov's House)",
+     "Nov 19~23 Operation Uranus — Soviet forces break through weak Romanian flanks and meet at Kalach/Sovetsky, encircling the 6th Army",
+     "Dec 12~23 Operation Winter Storm — Manstein's relief attack halted at the Myshkova River (approx. 48km from the pocket)",
+     "Jan 31, 1943 Field Marshal Paulus surrenders → Feb 2 Northern pocket surrenders — Approx. 91,000 prisoners (including 22 generals)"
+    ],
+    "facts": [
+     [
+      "Duration",
+      "Jul 1942 ~ Feb 1943 (Battle origin Jul 17, 1942 · Urban warfare/air raid Aug 23)"
+     ],
+     [
+      "Casualties (est.)",
+      "Approx. 91,000 prisoners · Axis casualties approx. 800,000 · Soviet casualties approx. 1.1 million"
+     ],
+     [
+      "Turning point",
+      "After Stalingrad, German forces are pushed westward on the Eastern Front"
+     ]
+    ],
+    "exam": "From July 1942 to February 1943, the Soviet army encircled and destroyed the German 6th Army in the Battle of Stalingrad, turning the tide of the Eastern Front.",
+    "link": "Next scene: June 1944 Normandy landings — Foundation of the Western Front",
+    "legend": [
+     "Allies",
+     "Axis",
+     "Axis occupation",
+     "Vichy France (Free Zone)",
+     "Neutral countries"
+    ],
+    "pins": [
+     {
+      "name": "German 6th Army reaches the Volga · Massive air raid",
+      "short": "Stalingrad 8.23",
+      "year": "1942",
+      "yearTxt": "Aug 23, 1942 (Battle origin Jul 17)",
+      "place": "Stalingrad (now Volgograd) — Urban warfare/air raid Aug 23",
+      "people": "German 6th Army (Paulus) ↔ Soviet 62nd Army (Chuikov)",
+      "exam": "On Aug 23, 1942, the German 6th Army reached the Volga, and a massive air raid turned the city into a sea of fire. The battle began on Jul 17, with intense urban warfare starting Sep 13.",
+      "link": "The battle turns into urban warfare fought over individual houses.",
+      "vs": {
+       "atk": {
+        "who": "German 6th Army",
+        "role": "Reached Volga/Air raid (Aug 23)"
+       },
+       "def": {
+        "who": "Soviet 62nd Army",
+        "role": "Urban defense"
+       }
+      }
+     },
+     {
+      "name": "Pavlov's House — Urban warfare",
+      "short": "Pavlov's House",
+      "year": "1942",
+      "yearTxt": "Sep 13, 1942 ~ (Pavlov's House Sep 27~Nov 25)",
+      "place": "Stalingrad city center · West bank of the Volga",
+      "people": "Soviet 62nd Army (13th Guards Rifle Division, Sgt. Pavlov's unit) ↔ German 6th Army",
+      "exam": "Urban combat in the city center began on Sep 13, 1942; Pavlov's House became a symbol of the urban warfare fought over a single apartment building.",
+      "link": "On Nov 19, Soviet forces break through the flanks and encircle the 6th Army."
+     },
+     {
+      "name": "Operation Uranus — Encirclement of the 6th Army",
+      "short": "Uranus Nov 19~23",
+      "year": "1942",
+      "yearTxt": "Nov 19 ~ Nov 23, 1942",
+      "place": "Kalach · Sovetsky (Southwest/South of Stalingrad)",
+      "people": "Soviet Southwestern, Don, and Stalingrad Fronts ↔ German 6th Army, Romanian 3rd & 4th Armies",
+      "exam": "From Nov 19–23, 1942, Soviet forces broke through the weak Romanian flanks and met at Kalach and Sovetsky, completely encircling the German 6th Army.",
+      "link": "Germany sends relief forces, but they stop 48km from the pocket.",
+      "vs": {
+       "atk": {
+        "who": "Soviet forces",
+        "role": "Flank breakthrough/encirclement (Nov 19~23)"
+       },
+       "def": {
+        "who": "German 6th Army",
+        "role": "Encircled"
+       }
+      }
+     },
+     {
+      "name": "Operation Winter Storm — Relief attack halted",
+      "short": "Winter Storm",
+      "year": "1942",
+      "yearTxt": "Dec 12 ~ Dec 23, 1942",
+      "place": "Myshkova River (approx. 48km from the pocket)",
+      "people": "Manstein's Army Group Don ↔ Soviet forces",
+      "exam": "In Dec 1942, Manstein's relief attack (Operation Winter Storm) reached the Myshkova River on Dec 19 but was halted on Dec 23.",
+      "link": "The encircled 6th Army is cut off from supplies, and Soviet forces shrink the pocket."
+     },
+     {
+      "name": "Field Marshal Paulus surrenders → Remaining forces surrender",
+      "short": "Surrender",
+      "year": "1943",
+      "yearTxt": "Jan 31, 1943 Paulus surrenders · Feb 2 Northern pocket surrenders",
+      "place": "Stalingrad pocket",
+      "people": "Field Marshal Paulus (6th Army) → General Strecker (Northern pocket)",
+      "exam": "On Jan 31, 1943, Field Marshal Paulus surrendered, and on Feb 2, the remaining forces surrendered, ending the battle. There were about 91,000 prisoners.",
+      "link": "Next scene: Normandy landings — Foundation of the Western Front"
+     }
+    ],
+    "reg": "Europe"
+   },
+   {
+    "no": 8,
+    "step": "Normandy",
+    "year": "1944.06",
+    "tagYear": "Jun–Aug 1944",
+    "chip": "Western Front landing",
+    "title": "Normandy landings — Foundation of the Western Front",
+    "headline": "Jun 6, 1944 D-Day landings on 5 Normandy beaches (approx. 156,000 troops) → Jun 26 Cherbourg → Jul 25 Operation Cobra breakthrough → Aug 25 Liberation of Paris",
+    "lede": "The Allies landed on five Normandy beaches in a single day and established a beachhead. Omaha Beach suffered the heaviest casualties, but two months later, Paris was liberated, and Germany began to be squeezed from both the east and west.",
+    "points": [
+     "Jun 6, 1944 dawn — Overnight airborne drop of approx. 23,400 troops (US 82nd/101st, British 6th) → 06:30 Landings on 5 beaches including Omaha (Utah, Omaha, Gold, Juno, Sword)",
+     "First day landings approx. 156,000 troops · approx. 5,000 ships · approx. 11,000 aircraft (Operation Overlord, landing phase Neptune)",
+     "07:11 (41-min delay) Pointe du Hoc — 225 men of the US 2nd Ranger Battalion climb 30m cliffs, approx. 90 survive",
+     "Jun 26 Fall of Cherbourg → Jul 25 Operation Cobra → Aug 25 Liberation of Paris · D-Day Allied deaths approx. 4,400"
+    ],
+    "facts": [
+     [
+      "Command",
+      "Supreme Allied Commander Eisenhower (4-star General, SCAEF) · Ground forces: Montgomery"
+     ],
+     [
+      "Scale",
+      "First day landings approx. 156,000 troops (including 23,400 airborne) · approx. 5,000 ships · approx. 11,000 aircraft"
+     ],
+     [
+      "D-Day deaths",
+      "Approx. 4,400 Allied troops (4,436 counted by the National D-Day Memorial Foundation)"
+     ]
+    ],
+    "exam": "On June 6, 1944, the Allies landed on five Normandy beaches, established a beachhead on the Western Front, and liberated Paris on August 25.",
+    "link": "Next scene: Yalta Conference and German surrender — End of the war in Europe",
+    "legend": [
+     "Allies",
+     "Axis",
+     "German occupation",
+     "Neutral countries"
+    ],
+    "pins": [
+     {
+      "name": "Normandy night airborne drop",
+      "short": "Airborne drop",
+      "year": "1944",
+      "yearTxt": "Jun 6, 1944 00:00~",
+      "place": "Behind Normandy beaches",
+      "people": "US 82nd/101st, British 6th divisions, approx. 23,400 troops",
+      "exam": "In the early hours of Jun 6, 1944, approx. 23,400 troops from the US 82nd/101st and British 6th divisions dropped behind Normandy beaches to secure the flanks.",
+      "link": "At 06:30, simultaneous landings on five beaches begin."
+     },
+     {
+      "name": "Omaha Beach — Simultaneous landings on five beaches",
+      "short": "Omaha",
+      "year": "1944",
+      "yearTxt": "Jun 6, 1944 06:30",
+      "place": "Normandy beaches (Utah, Omaha, Gold, Juno, Sword)",
+      "people": "US, British, Canadian forces ↔ German Army Group B",
+      "exam": "On Jun 6, 1944, at 06:30, landings took place on five Normandy beaches; Omaha Beach suffered the heaviest casualties due to fire from the cliffs (approx. 2,400 US casualties).",
+      "link": "The Allies hold the beachhead and break through with Operation Cobra in July.",
+      "vs": {
+       "atk": {
+        "who": "Approx. 156,000 Allied troops",
+        "role": "Normandy landings (Jun 6)"
+       },
+       "def": {
+        "who": "German Army Group B",
+        "role": "Coastal defense"
+       }
+      }
+     },
+     {
+      "name": "Pointe du Hoc — Climbing 30m cliffs",
+      "short": "Pointe du Hoc",
+      "year": "1944",
+      "yearTxt": "Jun 6, 1944 07:11 (41-min delay)",
+      "place": "Pointe du Hoc (West of Omaha Beach)",
+      "people": "US 2nd Ranger Battalion, 225 men ↔ German battery",
+      "exam": "On Jun 6, 1944, at 07:11, 225 men of the US 2nd Ranger Battalion climbed 30m cliffs. The cannons had been moved inland, and about 90 men survived.",
+      "link": "Cherbourg harbor is secured on June 26."
+     },
+     {
+      "name": "Fall of Cherbourg — Securing the harbor",
+      "short": "Cherbourg",
+      "year": "1944",
+      "yearTxt": "Jun 26, 1944",
+      "place": "Cherbourg (Northern tip of Cotentin Peninsula)",
+      "people": "US forces ↔ German forces",
+      "exam": "Cherbourg was captured on Jun 26, 1944, but German forces had destroyed the facilities, forcing the Allies to rely on artificial harbors (Mulberries).",
+      "link": "Operation Cobra breaks through Normandy on July 25."
+     },
+     {
+      "name": "Operation Cobra breakthrough → Liberation of Paris",
+      "short": "Liberation of Paris",
+      "year": "1944",
+      "yearTxt": "Jul 25, 1944 breakthrough → Aug 25 Liberation of Paris",
+      "place": "Saint-Lô → Paris",
+      "people": "Leclerc's French 2nd Armored Division · US 4th Infantry Division",
+      "exam": "The Allies broke through with Operation Cobra on Jul 25, 1944, and liberated Paris on Aug 25.",
+      "link": "Next scene: Yalta Conference and German surrender"
+     }
+    ],
+    "reg": "Europe",
+    "quote": {
+     "who": "Dwight D. Eisenhower",
+     "role": "Supreme Allied Commander (SCAEF) · 4-star General",
+     "date": "1944.6.6",
+     "tag": "",
+     "cap": "Jun 6, 1944 「Order of the Day」 — Distributed the day before",
+     "lines": [
+      "The eyes of the world are upon you.",
+      "The hopes and prayers of liberty-loving people everywhere march with you."
+     ]
+    }
+   },
+   {
+    "no": 9,
+    "step": "German surrender",
+    "year": "1945.02",
+    "tagYear": "Feb–May 1945",
+    "chip": "End of war in Europe",
+    "title": "Yalta Conference and German surrender — End of the war in Europe",
+    "headline": "Feb 4~11, 1945 Yalta Conference → Apr 25 Elbe Day → Apr 30 Hitler commits suicide → May 2 Berlin surrenders → May 8 German unconditional surrender (V-E Day)",
+    "lede": "Roosevelt, Churchill, and Stalin agreed at Yalta to divide Germany into four occupation zones and create the United Nations. US and Soviet forces met at the Elbe River, Berlin fell, and Germany surrendered unconditionally on May 8.",
+    "points": [
+     "Feb 4~11, 1945 Yalta Conference (Livadia Palace, Crimea) — Agreement on 4 occupation zones for Germany, 4-way division of Berlin, creation of the UN, and Soviet entry into the war against Japan",
+     "Apr 25 US and Soviet forces meet at Torgau on the Elbe → Apr 30 Hitler commits suicide → May 2 Berlin garrison surrenders",
+     "May 7 02:41 Reims signing → May 8 22:43 CET (Soviet official) Karlshorst re-signing — Western records show CEST May 9 approx. 00:45 (around midnight)",
+     "May 8 23:01 CET effective — May 8 V-E Day (US/UK), May 9 Victory Day in Moscow time · Potsdam Conference Jul 17~Aug 2"
+    ],
+    "facts": [
+     [
+      "Surrender signing",
+      "Reims May 7 02:41 → Karlshorst May 8 22:43 CET (Soviet official) / Western records CEST May 9 approx. 00:45"
+     ],
+     [
+      "Effective",
+      "May 8, 1945 23:01 CET — V-E Day (May 9 Moscow time)"
+     ],
+     [
+      "Division",
+      "Agreement on occupation zones/principles at Yalta → Specific division/policies finalized at Potsdam (Jul 17~Aug 2)"
+     ]
+    ],
+    "exam": "Germany surrendered unconditionally on May 8, 1945, ending the war in Europe. The Yalta Conference agreed on the division of Germany into four occupation zones and the creation of the UN.",
+    "link": "Next scene: Hiroshima/Nagasaki atomic bombings, liberation, Japanese surrender, and postwar reorganization",
+    "legend": [
+     "Allies",
+     "Axis (just before surrender)",
+     "German occupation",
+     "Neutral countries"
+    ],
+    "pins": [
+     {
+      "name": "Yalta Conference (Livadia Palace)",
+      "short": "Yalta Feb 4~11",
+      "year": "1945",
+      "yearTxt": "Feb 4 ~ Feb 11, 1945",
+      "place": "Yalta, Crimea — Livadia Palace",
+      "people": "Roosevelt · Churchill · Stalin",
+      "exam": "At the Yalta Conference in Feb 1945, they agreed on the division of Germany into four occupation zones, the 4-way division of Berlin, the creation of the UN, and Soviet entry into the war against Japan (within 2–3 months after German surrender).",
+      "link": "On April 25, US and Soviet forces meet at the Elbe River."
+     },
+     {
+      "name": "Elbe Day — US and Soviet forces meet at Torgau",
+      "short": "Elbe River",
+      "year": "1945",
+      "yearTxt": "Apr 25, 1945",
+      "place": "Torgau, Elbe River",
+      "people": "US forces ↔ Soviet forces",
+      "exam": "On Apr 25, 1945, US and Soviet forces met at Torgau on the Elbe River, splitting the German mainland in two.",
+      "link": "On Apr 30, Hitler commits suicide, and on May 2, Berlin surrenders."
+     },
+     {
+      "name": "Berlin surrender",
+      "short": "Berlin",
+      "year": "1945",
+      "yearTxt": "Apr 30 Hitler suicide · May 2 Berlin surrender",
+      "place": "Berlin",
+      "people": "Soviet forces ↔ German Berlin garrison",
+      "exam": "On Apr 30, 1945, Hitler committed suicide, and on May 2, the Berlin garrison surrendered.",
+      "link": "On May 7–8, Germany signs the surrender documents."
+     },
+     {
+      "name": "German surrender signing — Reims → Karlshorst",
+      "short": "Surrender signing",
+      "year": "1945",
+      "yearTxt": "Reims May 7 02:41 → Karlshorst May 8 22:43 CET (Soviet official) / Western records CEST May 9 approx. 00:45 → May 8 23:01 CET effective",
+      "place": "Reims (Eisenhower's HQ) → Berlin-Karlshorst",
+      "people": "General Jodl (Reims) · Field Marshal Keitel (Karlshorst) ↔ Eisenhower/Soviet forces",
+      "exam": "Germany signed surrender documents in Reims on May 7 and in Berlin-Karlshorst on May 8, effective May 8 at 23:01 CET (Central European Time).",
+      "link": "May 8 is V-E Day in Europe (May 9 in Moscow time)."
+     },
+     {
+      "name": "Potsdam Conference — Finalizing postwar settlement",
+      "short": "Potsdam",
+      "year": "1945",
+      "yearTxt": "Jul 17 ~ Aug 2, 1945 (Potsdam Declaration Jul 26)",
+      "place": "Potsdam (near Berlin)",
+      "people": "Truman · Stalin · Churchill → Attlee",
+      "exam": "The Potsdam Conference finalized the four-power occupation of Germany (demilitarization, denazification, democratization, decentralization) and the Oder-Neisse line, and the Potsdam Declaration against Japan was issued on Jul 26.",
+      "link": "Next scene: Atomic bombs, Japanese surrender, and the postwar map"
+     }
+    ],
+    "reg": "Europe"
+   },
+   {
+    "no": 10,
+    "step": "Atomic bombs/Liberation",
+    "year": "1945.07",
+    "tagYear": "Jul–Sep 1945",
+    "chip": "End of war/Cold War",
+    "title": "Hiroshima/Nagasaki atomic bombings, liberation, Japanese surrender, and postwar reorganization",
+    "headline": "Jul 26, 1945 Potsdam Declaration → Aug 6 Hiroshima/Aug 9 Nagasaki atomic bombings → Aug 8~9 Soviet entry into war → Aug 15 Liberation/Gyokuon-hōsō → Sep 2 Signing in Tokyo Bay → Sep 9 Signing ceremony in Seoul",
+    "lede": "Atomic bombs were dropped on Japan after it ignored the Potsdam Declaration, and the Soviet Union entered Manchuria; on August 15, the Emperor announced the surrender via broadcast. This was the day of Korea's liberation, and the war ended with the signing of surrender documents on the USS Missouri on September 2.",
+    "points": [
+     "Jul 26, 1945 Potsdam Declaration (US/UK/China) — Demanded unconditional surrender from Japan; PM Suzuki stated it would be 'ignored' on Jul 28",
+     "Aug 6 08:15 Hiroshima ('Little Boy') · Aug 9 11:02 Nagasaki ('Fat Man') atomic bombings — By the end of 1945, approx. 140,000 in Hiroshima and approx. 70,000–74,000 in Nagasaki died (est.)",
+     "Aug 8 17:00 (Moscow) Soviet declaration of war on Japan → Aug 9 just after midnight invasion of Manchuria (Kwantung Army) · Aug 15 noon Gyokuon-hōsō — Liberation of Korea",
+     "Sep 2 Signing of surrender documents on USS Missouri in Tokyo Bay → Sep 9 16:00 Signing ceremony for the surrender of Japanese forces south of the 38th parallel at the Government-General Building in Seoul (Gov.-Gen. Nobuyuki Abe, etc.)"
+    ],
+    "facts": [
+     [
+      "Atomic bomb casualties (est.)",
+      "Hiroshima approx. 140,000 (90,000–166,000) · Nagasaki approx. 70,000–74,000 (60,000–80,000)"
+     ],
+     [
+      "Surrender timeline",
+      "Aug 15 broadcast announcement → Sep 2 document signing (USS Missouri) → Sep 9 Seoul Government-General signing ceremony"
+     ],
+     [
+      "Postwar reorganization",
+      "4-power division of Germany/Berlin · UN creation (effective Oct 24) · 38th parallel division of Korea → Start of the Cold War"
+     ]
+    ],
+    "exam": "With the atomic bombings (Aug 6/9) and Soviet entry into the war (Aug 8/9), Japan announced its surrender on August 15, and Korea was liberated. The world was subsequently divided by the Cold War.",
+    "link": "The World War II map ends here — continues in the next series.",
+    "legend": [
+     "Allies",
+     "Allied occupation",
+     "Soviet occupation",
+     "Neutral countries"
+    ],
+    "pins": [
+     {
+      "name": "Potsdam Declaration — Demanding Japan's unconditional surrender",
+      "short": "Potsdam",
+      "year": "1945",
+      "yearTxt": "Jul 26, 1945 (Conference Jul 17~Aug 2)",
+      "place": "Potsdam (near Berlin)",
+      "people": "US, UK, China ↔ Japan",
+      "exam": "On Jul 26, 1945, the Allies issued the Potsdam Declaration, demanding Japan's unconditional surrender and warning of 'prompt and utter destruction' if refused. Japanese PM Suzuki ignored it on Jul 28.",
+      "link": "On August 6 and 9, atomic bombs are dropped on Hiroshima and Nagasaki."
+     },
+     {
+      "name": "Hiroshima · Nagasaki atomic bombings",
+      "short": "Atomic bombs 8.6/8.9",
+      "year": "1945",
+      "yearTxt": "Aug 6, 1945 08:15 · Aug 9, 11:02",
+      "place": "Hiroshima ('Little Boy') · Nagasaki ('Fat Man')",
+      "people": "US B-29 Enola Gay · Bockscar ↔ Japan",
+      "exam": "On Aug 6, 1945, a uranium atomic bomb was dropped on Hiroshima, and on Aug 9, a plutonium bomb on Nagasaki. By the end of 1945, an estimated 140,000 in Hiroshima and 70,000–74,000 in Nagasaki had died.",
+      "link": "At the same time, the Soviet Union declares war on Japan and enters Manchuria.",
+      "vs": {
+       "atk": {
+        "who": "US B-29 bombers",
+        "role": "Atomic bombing (Aug 6/8)"
+       },
+       "def": {
+        "who": "Japan",
+        "role": "Cities bombed"
+       }
+      }
+     },
+     {
+      "name": "Soviet declaration of war on Japan · Invasion of Manchuria",
+      "short": "Soviet entry",
+      "year": "1945",
+      "yearTxt": "Aug 8, 1945 17:00 (Moscow) declaration → Aug 9 just after midnight invasion",
+      "place": "Manchuria (Kwantung Army)",
+      "people": "Approx. 1.5 million Soviet troops ↔ Japanese Kwantung Army",
+      "exam": "The Soviet Union notified Japan of its declaration of war on Aug 8, 1945, at 17:00 (Moscow time) (effective Aug 9), and approx. 1.5 million troops invaded Manchuria just after midnight on Aug 9.",
+      "link": "On Aug 15 at noon, the Emperor announces Japan's surrender via the Gyokuon-hōsō."
+     },
+     {
+      "name": "Liberation of Korea · Seoul Government-General signing ceremony",
+      "short": "Liberation/Seoul 9.9",
+      "year": "1945",
+      "yearTxt": "Aug 15, 1945 noon Gyokuon-hōsō → Sep 9 16:00 Seoul Government-General signing ceremony",
+      "place": "Korea · Seoul Government-General Building (south of 38th parallel)",
+      "people": "Lt. Gen. Hodge, Adm. Kinkaid ↔ Gov.-Gen. Nobuyuki Abe, Yoshio Kozuki, Kisaburo Yamaguchi",
+      "exam": "On Aug 15, 1945, at noon, the Gyokuon-hōsō announced Japan's surrender, and Korea was liberated. On Sep 9 at 16:00, a signing ceremony for the surrender of Japanese forces south of the 38th parallel was held at the Government-General Building in Seoul.",
+      "link": "Korea is divided along the 38th parallel and enters the Cold War map."
+     },
+     {
+      "name": "USS Missouri in Tokyo Bay — Signing of surrender documents",
+      "short": "USS Missouri 9.2",
+      "year": "1945",
+      "yearTxt": "Sep 2, 1945 around 9:00 AM (Japan time)",
+      "place": "Tokyo Bay, USS Missouri",
+      "people": "Mamoru Shigemitsu, Yoshijiro Umezu ↔ General MacArthur",
+      "exam": "On Sep 2, 1945, Japan signed the Instrument of Surrender on the US battleship USS Missouri in Tokyo Bay, ending World War II.",
+      "link": "Postwar reorganization — 4-power division of Germany/Berlin, UN creation, 38th parallel division of Korea."
+     },
+     {
+      "name": "Postwar reorganization — UN creation · 4-way division of Germany · 38th parallel",
+      "short": "Postwar reorganization",
+      "year": "1945",
+      "yearTxt": "1945 — UN Charter signed Jun 26 · effective Oct 24",
+      "place": "New York (UN) · Berlin (4-way division) · 38th parallel (Korea)",
+      "people": "51 founding member states of the UN",
+      "exam": "The postwar world was reorganized with the 4-power division of Germany/Berlin, the creation of the UN (effective Oct 24), and the division of Korea along the 38th parallel, splitting into a Cold War map.",
+      "link": "The World War II map ends here."
+     }
+    ],
+    "reg": "Global"
+   }
+  ]
+ },
+ "ja": {
+  "labels": {
+   "uk": "イギリス",
+   "ireland": "アイルランド",
+   "france": "フランス",
+   "vichy": "自由地帯",
+   "germany": "ドイツ",
+   "poland": "ポーランド",
+   "eastprussia": "東プロイセン",
+   "soviet": "ソ連",
+   "italy": "イタリア",
+   "spain": "スペイン",
+   "portugal": "ポルトガル",
+   "sweden": "スウェーデン",
+   "norway": "ノルウェー",
+   "finland": "フィンランド",
+   "denmark": "デンマーク",
+   "netherlands": "オランダ",
+   "belgium": "ベルギー",
+   "switzerland": "スイス",
+   "austria": "オーストリア",
+   "czech": "チェコ",
+   "slovakia": "スロバキア",
+   "hungary": "ハンガリー",
+   "romania": "ルーマニア",
+   "bulgaria": "ブルガリア",
+   "yugoslavia": "ユーゴスラビア",
+   "albania": "アルバニア",
+   "greece": "ギリシャ",
+   "turkey": "トルコ",
+   "baltic": "バルト三国",
+   "libya": "リビア",
+   "egypt": "エジプト",
+   "algeria": "アルジェリア",
+   "morocco": "モロッコ",
+   "crete": "クレタ島",
+   "ap_japan": "日本",
+   "ap_korea": "朝鮮半島",
+   "ap_manchukuo": "満州国",
+   "ap_china": "中国",
+   "ap_siberia": "ソ連",
+   "ap_mongolia": "モンゴル",
+   "ap_indochina": "インドシナ",
+   "ap_thailand": "タイ",
+   "ap_burma": "ビルマ",
+   "ap_malaya": "マレー半島",
+   "ap_sumatra": "スマトラ",
+   "ap_java": "ジャワ",
+   "ap_borneo": "ボルネオ",
+   "ap_sulawesi": "スラウェシ",
+   "ap_newguinea": "ニューギニア",
+   "ap_philippines": "フィリピン",
+   "ap_india": "インド",
+   "ap_australia": "オーストラリア",
+   "ap_alaska": "アラスカ",
+   "ap_hawaii": "ハワイ",
+   "ap_midway": "ミッドウェー",
+   "ap_sakhalin": "サハリン",
+   "atl_usa": "アメリカ",
+   "atl_atlantic": "大西洋",
+   "atl_europe": "ヨーロッパ",
+   "atl_britain": "イギリス",
+   "atl_title": "大西洋インセット · 1941年",
+   "gl_usa": "アメリカ",
+   "gl_ussr": "ソ連",
+   "gl_china": "中国",
+   "gl_india": "インド",
+   "gl_europe": "ヨーロッパ",
+   "gl_africa": "アフリカ",
+   "gl_samerica": "南アメリカ",
+   "gl_australia": "オーストラリア",
+   "gl_manchuria": "満州"
+  },
+  "sealabs": [
+   "大西洋",
+   "北海",
+   "バルト海",
+   "地中海",
+   "黒海",
+   "ノルウェー海",
+   "太平洋",
+   "フィリピン海",
+   "南シナ海",
+   "インド洋",
+   "オホーツク海",
+   "珊瑚海",
+   "太平洋",
+   "大西洋",
+   "インド洋",
+   "北極海"
+  ],
+  "flow": [
+   "開戦",
+   "西部戦線",
+   "バトル・オブ・ブリテン",
+   "バルバロッサ作戦",
+   "太平洋",
+   "ミッドウェー海戦",
+   "スターリングラード攻防戦",
+   "ノルマンディー上陸作戦",
+   "ドイツの降伏",
+   "終戦"
+  ],
+  "fa": {
+   "entente": "連合国",
+   "axis": "枢軸国",
+   "neutral": "中立国",
+   "soviet": "ソ連",
+   "vichy": "ヴィシー政権",
+   "occ": "占領地区",
+   "occSov": "ソ連占領",
+   "occAllied": "連合国占領"
+  },
+  "ui": {
+   "scene": "シーン",
+   "pinWord": "ピン",
+   "overview": "概要",
+   "pinbarAria": "このシーンのピン",
+   "keyPin": "主要ピン",
+   "keyTakeaways": "要点まとめ",
+   "next": "次へ",
+   "quotePreview": "名言字幕プレビュー",
+   "tapHint": "地図上の番号ピンを押すと事件の説明が開きます",
+   "year": "年",
+   "place": "場所",
+   "people": "人物",
+   "legendHide": "凡例を隠す",
+   "mapAria": "第二次世界大戦地図",
+   "widePlay": "再生",
+   "wideStop": "停止",
+   "wideRate": "倍速",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "モロトフ＝リプペントロップ協定",
+     "1939年、ドイツとソ連が秘密裏にポーランドを分割することで合意した協定です。"
+    ],
+    [
+     "シュレースヴィヒ＝ホルシュタイン",
+     "1939年、ポーランドのヴェステルプラッテを砲撃し、第二次世界大戦の始まりを告げたドイツの戦艦です。"
+    ],
+    [
+     "まやかし戦争",
+     "1939年、イギリスとフランスがドイツに宣戦布告したものの、実際の地上戦はほとんどなかった時期を指します。"
+    ],
+    [
+     "ワルシャワ",
+     "1939年、ドイツとソ連の侵攻を受けて陥落したポーランドの首都です。"
+    ]
+   ],
+   "2": [
+    [
+     "黄色作戦",
+     "1940年、ドイツがオランダ、ベルギーなどを経由してフランスを攻撃するために立てた軍事計画です。"
+    ],
+    [
+     "マジノ線",
+     "フランスがドイツの侵攻を防ぐために国境に築いた巨大な防衛線ですが、ドイツ軍が迂回したため無力化されました。"
+    ],
+    [
+     "ダンケルク撤退",
+     "1940年、ドイツ軍に包囲された連合軍約33万人を、民間船まで動員してイギリスへ脱出させた作戦です。"
+    ],
+    [
+     "ヴィシー政権",
+     "1940年のフランス陥落後、ドイツの影響下で南部地域に樹立されたフランスの傀儡政権です。"
+    ]
+   ],
+   "3": [
+    [
+     "ドイツ空軍（ルフトヴァッフェ）",
+     "バトル・オブ・ブリテン当時、イギリスを空襲したドイツの空軍部隊を指す言葉です。"
+    ],
+    [
+     "鷲の日",
+     "1940年、ドイツ空軍がイギリス本土の工場や飛行場を大規模に攻撃し始めた日です。"
+    ],
+    [
+     "ロンドン大空襲",
+     "1940年、ドイツがバトル・オブ・ブリテンの最中にロンドンを集中爆撃し、大きな被害を与えた事件です。"
+    ],
+    [
+     "アシカ作戦",
+     "ドイツがイギリス本土を占領するために計画しましたが、航空戦での敗北により無期限延期された上陸作戦です。"
+    ]
+   ],
+   "4": [
+    [
+     "バルバロッサ作戦",
+     "1941年、ドイツがソ連を侵攻して始まった巨大な独ソ戦の作戦名です。"
+    ],
+    [
+     "レニングラード",
+     "1941年から約872日間、ドイツ軍に包囲されて大きな苦難を経験したソ連の都市です。"
+    ],
+    [
+     "タイフーン作戦",
+     "1941年、ドイツ軍がソ連の首都モスクワを占領するために敢行した大規模攻勢です。"
+    ],
+    [
+     "キーウ",
+     "1941年、ドイツ軍がバルバロッサ作戦中に陥落させたウクライナの主要都市です。"
+    ]
+   ],
+   "5": [
+    [
+     "真珠湾",
+     "1941年、日本がハワイの米軍基地を奇襲攻撃し、太平洋戦争を引き起こした場所です。"
+    ],
+    [
+     "フランクリン・ルーズベルト",
+     "真珠湾攻撃の直後、議会演説を通じて日本に宣戦布告し、参戦を決定したアメリカ大統領です。"
+    ],
+    [
+     "南方作戦",
+     "日本が太平洋戦争初期、東南アジアと太平洋一帯の領土を占領するために展開した作戦です。"
+    ],
+    [
+     "プリンス・オブ・ウェールズ",
+     "1941年、日本軍の攻撃を受けて沈没したイギリスの最新鋭戦艦です。"
+    ]
+   ],
+   "6": [
+    [
+     "ミッドウェー海戦",
+     "1942年、アメリカが日本の暗号を解読して勝利し、太平洋戦争の戦況を逆転させた戦闘です。"
+    ],
+    [
+     "ドゥーリトル空襲",
+     "ミッドウェー海戦以前、アメリカが日本本土を初めて空襲し、日本に衝撃を与えた事件です。"
+    ],
+    [
+     "珊瑚海海戦",
+     "太平洋戦争中、初めて航空母艦同士のみで交戦し、直接的な艦砲射撃がなかった海戦です。"
+    ],
+    [
+     "南雲忠一",
+     "ミッドウェー海戦当時、日本艦隊を指揮しましたが、米軍の急降下爆撃で空母4隻を失った提督です。"
+    ]
+   ],
+   "7": [
+    [
+     "スターリングラード攻防戦",
+     "1942年、ドイツ軍がソ連軍に包囲されて降伏し、東部戦線の流れが変わった決定的な戦闘です。"
+    ],
+    [
+     "ウラヌス作戦",
+     "スターリングラードでドイツ第6軍を完全に包囲するためにソ連軍が展開した大規模反撃作戦です。"
+    ],
+    [
+     "パウルス",
+     "スターリングラード攻防戦でドイツ第6軍を指揮し、ソ連軍に降伏したドイツの元帥です。"
+    ],
+    [
+     "冬の嵐作戦",
+     "包囲されたドイツ第6軍を救出するためにマンシュタインが試みましたが、失敗した救援作戦です。"
+    ]
+   ],
+   "8": [
+    [
+     "ノルマンディー上陸作戦",
+     "1944年、連合軍がフランス海岸に上陸して西部戦線を開き、ヨーロッパ解放を開始した作戦です。"
+    ],
+    [
+     "オマハ・ビーチ",
+     "ノルマンディー上陸作戦当時、連合軍が上陸した5つの海岸のうち、最も激しい戦闘が繰り広げられた場所です。"
+    ],
+    [
+     "ポアント・デュ・オック",
+     "上陸作戦中、米軍レンジャー部隊が30メートルの断崖をよじ登り、ドイツ軍の砲台を制圧した場所です。"
+    ],
+    [
+     "コブラ作戦",
+     "ノルマンディー上陸後、連合軍がドイツ軍の防衛線を突破して内陸へ進撃するために展開した作戦です。"
+    ]
+   ],
+   "9": [
+    [
+     "ヤルタ会談",
+     "1945年、アメリカ、イギリス、ソ連の指導者が集まり、ドイツの戦後処理と国際連合の創設を議論した会談です。"
+    ],
+    [
+     "エルベの日",
+     "1945年、ドイツ本土で米軍とソ連軍が初めて出会い、互いの進撃路を確認した日です。"
+    ],
+    [
+     "ヨーロッパ戦勝記念日",
+     "1945年5月8日、ドイツが連合軍に無条件降伏し、ヨーロッパでの戦争が終わった日です。"
+    ],
+    [
+     "ポツダム会談",
+     "ドイツ降伏後、連合国が集まり、日本の降伏条件と戦後世界の秩序を確定した会談です。"
+    ]
+   ],
+   "10": [
+    [
+     "ポツダム宣言",
+     "1945年、連合国が日本に無条件降伏を要求して発表した宣言文です。"
+    ],
+    [
+     "リトルボーイ",
+     "1945年8月6日、日本の広島に投下された人類初の実戦用原子爆弾です。"
+    ],
+    [
+     "玉音放送",
+     "1945年8月15日、日本の天皇がラジオを通じて無条件降伏を宣言した放送です。"
+    ],
+    [
+     "ミズーリ号",
+     "1945年9月2日、日本が降伏文書に公式に署名したアメリカの戦艦です。"
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "독일군 9.1": "ドイツ軍 9.1",
+   "슬로바키아 방면": "スロバキア方面",
+   "소련군 9.17": "ソ連軍 9.17",
+   "5.10 서부 공세": "5.10 西部攻勢",
+   "기갑부대 5.20": "機甲部隊 5.20",
+   "바다사자 작전": "アシカ作戦",
+   "북부": "北部",
+   "중부": "中部",
+   "남부": "南部",
+   "소련군 12.5 역공": "ソ連軍 12.5 逆攻",
+   "진주만 기습 12.7": "真珠湾奇襲 12.7",
+   "필리핀 12.8": "フィリピン 12.8",
+   "말레이 12.8": "マレー 12.8",
+   "일본 기동부대": "日本機動部隊",
+   "미 제16·17기동부대": "米第16・17機動部隊",
+   "독일 6군": "ドイツ第6軍",
+   "독일군": "ドイツ軍",
+   "서방 연합군": "西方連合軍",
+   "소련군 베를린 공세 4.16": "ソ連軍ベルリン攻勢 4.16",
+   "소련군 만주 침공 8.9": "ソ連軍満州侵攻 8.9"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "ポーランド侵攻",
+    "year": "1939.09",
+    "tagYear": "1939年9～10月",
+    "chip": "第二次世界大戦開戦",
+    "title": "ポーランド侵攻と第二次世界大戦の開戦",
+    "headline": "1939.9.1 04:45 ドイツのポーランド侵攻 → 9.3 英仏宣戦布告 → 9.17 ソ連の東部侵攻 → 10.6 ポーランド降伏",
+    "lede": "ドイツ戦艦シュレースヴィヒ＝ホルシュタインがダンツィヒのヴェステルプラッテに砲門を開き、第二次世界大戦が始まった。ドイツとソ連は8月23日の秘密議定書通りにポーランドを東西に分割し、西部戦線は動かなかった。",
+    "points": [
+     "1939.8.23 モロトフ＝リプペントロップ協定 — 秘密議定書で東欧・ポーランド分割合意",
+     "9.1 04:45 ドイツ戦艦シュレースヴィヒ＝ホルシュタイン、ヴェステルプラッテ砲撃 — 開戦",
+     "9.3 イギリス(11:00)・フランス(17:00)宣戦布告 — 地上戦のない「まやかし戦争」",
+     "9.17 ソ連の東部ポーランド侵攻 → 9.27 ワルシャワ陥落(9.28降伏文書) → 10.6 コツの戦いで正規抵抗終了"
+    ],
+    "facts": [
+     [
+      "開戦",
+      "1939.9.1 04:45 — ダンツィヒ自由市ヴェステルプラッテ砲撃"
+     ],
+     [
+      "分割",
+      "8.23 秘密議定書 → 9.28 独ソ国境・友好条約で分割線確定"
+     ],
+     [
+      "終了",
+      "10.6 コツの戦い — ポーランド正規軍抵抗終了、政府は亡命"
+     ]
+    ],
+    "exam": "1939年9月1日、ドイツがポーランドを侵攻して第二次世界大戦が始まり、ポーランドはドイツとソ連に東西分割された。",
+    "link": "次のシーン: 1940年5月 ドイツの西部攻勢 — フランス陥落とダンケルク撤退",
+    "legend": [
+     "連合国",
+     "枢軸国",
+     "ドイツ占領",
+     "ソ連占領",
+     "ソ連(1939～41.6)",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "モロトフ＝リプペントロップ協定 (モスクワ)",
+      "short": "モスクワ 8.23",
+      "year": "1939",
+      "yearTxt": "1939年8月23日",
+      "place": "モスクワ — クレムリン",
+      "people": "リッベントロップ(ドイツ外相) · モロトフ(ソ連外相)",
+      "exam": "ドイツとソ連が不可侵条約と秘密議定書で東欧とポーランドを東西に分けることで合意した。",
+      "link": "8月23日の秘密議定書通り、9月1日にドイツが西から、9月17日にソ連が東からポーランドに入る。",
+      "vs": {
+       "atk": {
+        "who": "ドイツ",
+        "role": "不可侵条約・秘密議定書"
+       },
+       "def": {
+        "who": "ソ連",
+        "role": "東欧勢力圏分割合意"
+       }
+      }
+     },
+     {
+      "name": "ダンツィヒ · ヴェステルプラッテ — 開戦砲撃",
+      "short": "ダンツィヒ 9.1",
+      "year": "1939",
+      "yearTxt": "1939年9月1日 04:45",
+      "place": "ダンツィヒ自由市ヴェステルプラッテ (現グダニスク)",
+      "people": "ドイツ戦艦シュレースヴィヒ＝ホルシュタイン → ポーランド守備隊",
+      "exam": "1939年9月1日 04:45、ドイツ戦艦シュレースヴィヒ＝ホルシュタインがヴェステルプラッテを砲撃し、第二次世界大戦が始まった。",
+      "link": "ドイツ軍は国境を越え、空軍でポーランドの都市を空襲した。",
+      "vs": {
+       "atk": {
+        "who": "ドイツ軍",
+        "role": "全面侵攻 (9.1)"
+       },
+       "def": {
+        "who": "ポーランド軍",
+        "role": "防御"
+       }
+      }
+     },
+     {
+      "name": "ワルシャワ陥落",
+      "short": "ワルシャワ 9.27",
+      "year": "1939",
+      "yearTxt": "1939年9月1日 ～ 9月27日 (9.28降伏文書)",
+      "place": "ワルシャワ",
+      "people": "ドイツ軍 ↔ ポーランド軍",
+      "exam": "大空襲と包囲の末、1939年9月27日にワルシャワが陥落し、9月28日に降伏文書に署名した。",
+      "link": "9月28日の独ソ国境・友好条約でポーランド分割線が確定する。"
+     },
+     {
+      "name": "英仏宣戦布告 (ロンドン · パリ)",
+      "short": "ロンドン・パリ 9.3",
+      "year": "1939",
+      "yearTxt": "1939年9月3日 (イギリス 11:00 · フランス 17:00)",
+      "place": "ロンドン · パリ",
+      "people": "イギリス · フランス → ドイツ",
+      "exam": "イギリスとフランスは9月3日にドイツへ宣戦布告したが、西部戦線には大規模な地上攻撃がなかった — 「まやかし戦争」。",
+      "link": "西部戦線が空いている間にドイツは東のポーランドを終わらせ、西へ目を向ける。"
+     },
+     {
+      "name": "ソ連の東部ポーランド侵攻 (ブレスト · リヴィウ)",
+      "short": "ソ連侵攻 9.17",
+      "year": "1939",
+      "yearTxt": "1939年9月17日 ～ 10月6日",
+      "place": "東部ポーランド (ブレスト · リヴィウ)",
+      "people": "ソ連軍 ↔ ポーランド軍",
+      "exam": "ソ連は9月17日にポーランド東部を侵攻して秘密議定書を履行し、10月6日のコツの戦いでポーランド正規軍の抵抗が終わった。",
+      "link": "ポーランド西部はドイツ、東部はソ連の占領地となる。",
+      "vs": {
+       "atk": {
+        "who": "ソ連軍",
+        "role": "東部侵攻 (9.17)"
+       },
+       "def": {
+        "who": "ポーランド軍",
+        "role": "両面防御"
+       }
+      }
+     }
+    ],
+    "reg": "ヨーロッパ"
+   },
+   {
+    "no": 2,
+    "step": "フランス陥落",
+    "year": "1940.05",
+    "tagYear": "1940年5～6月",
+    "chip": "西部戦線崩壊",
+    "title": "フランス陥落とダンケルク撤退",
+    "headline": "1940.5.10 ドイツの西部攻勢 → 5.20 アブヴィル到達 → 5.26～6.4 ダンケルク撤退33万8千人 → 6.22 コンピエーニュ休戦",
+    "lede": "ダンケルクはフランス北部の港町だ。ドイツ機甲部隊がアルデンヌの森を突き抜けてイギリス海峡に達すると、連合軍は海へ後退し、フランスは6月22日の休戦協定で北部占領地と南部自由地帯に分かれた。",
+    "points": [
+     "1940.5.10 ドイツの西部攻勢(黄色作戦) — オランダ・ベルギー・ルクセンブルク侵攻、同日チャーチル英首相就任",
+     "5.13～14 アルデンヌの森突破 → スダン・ムーズ川渡河でマジノ線を迂回 · 5.20 アブヴィル到達で連合軍分断",
+     "5.26～6.4 ダンケルク撤退(ダイナモ作戦) — 338,226人(英軍約19.8万人含む)を民間船まで動員して撤退",
+     "6.14 パリ無防備入城 → 6.22 コンピエーニュ休戦(6.25 00:35発効) — 北部はドイツ占領地、南部は自由地帯(ヴィシー政権、7.10樹立)"
+    ],
+    "facts": [
+     [
+      "撤退",
+      "ダンケルク — 338,226人 (英軍約19.8万人、フランス・ベルギー・ポーランド等連合軍含む)"
+     ],
+     [
+      "休戦",
+      "6.22 コンピエーニュ調印 → 6.25 00:35発効 (フランスは「降伏文書」ではなく休戦協定)"
+     ],
+     [
+      "区分",
+      "北部・西部 = ドイツ占領地 / 南部 = 自由地帯(ヴィシー政権)"
+     ]
+    ],
+    "exam": "1940年5～6月、ドイツ軍がアルデンヌの森を突破してアブヴィルに到達し連合軍を分断、ダンケルクから33万8千人が撤退したが、フランスは6月22日にコンピエーニュで休戦した。",
+    "link": "次のシーン: イギリス本土へ向かう侵攻の脅威 — バトル・オブ・ブリテン",
+    "legend": [
+     "連合国",
+     "枢軸国",
+     "ドイツ占領",
+     "ヴィシー政権(自由地帯)",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "アルデンヌの森突破 · スダン・ムーズ川渡河",
+      "short": "アルデンヌ・スダン",
+      "year": "1940",
+      "yearTxt": "1940年5月10日 ～ 5月14日",
+      "place": "アルデンヌの森 → スダン (マジノ線迂回)",
+      "people": "ドイツ機甲部隊 ↔ フランス軍・イギリス海外派遣軍",
+      "exam": "「戦車は通れない」と言われたアルデンヌの森を突破し、5月13～14日にスダンでムーズ川を渡り、マジノ線を迂回した。",
+      "link": "機甲部隊はそのまま西のイギリス海峡を目指して走る。",
+      "vs": {
+       "atk": {
+        "who": "ドイツ機甲部隊",
+        "role": "アルデンヌ突破"
+       },
+       "def": {
+        "who": "フランス・イギリス軍",
+        "role": "マジノ線防御"
+       }
+      }
+     },
+     {
+      "name": "アブヴィル到達 — 連合軍分断",
+      "short": "アブヴィル",
+      "year": "1940",
+      "yearTxt": "1940年5月20日",
+      "place": "アブヴィル (イギリス海峡沿岸)",
+      "people": "ドイツ機甲部隊 ↔ イギリス海外派遣軍・フランス軍",
+      "exam": "1940年5月20日、ドイツ機甲部隊がイギリス海峡のアブヴィルに達し、イギリス海外派遣軍とフランス軍を分断した。",
+      "link": "イギリス海外派遣軍は海側のダンケルクへ追い詰められる。"
+     },
+     {
+      "name": "ダンケルク撤退 — ダイナモ作戦",
+      "short": "ダンケルク",
+      "year": "1940",
+      "yearTxt": "1940年5月26日 ～ 6月4日",
+      "place": "ダンケルク海岸",
+      "people": "イギリス海外派遣軍・フランス・ベルギー軍 ↔ ドイツ軍",
+      "exam": "ダンケルクに追い詰められた連合軍338,226人(英軍約19.8万人含む)が、軍艦と民間漁船まで動員したダイナモ作戦で5月26日～6月4日にイギリスへ脱出した。",
+      "link": "チャーチル首相は6月4日、下院で「海岸で戦う」という演説を行う。",
+      "vs": {
+       "atk": {
+        "who": "ドイツ軍",
+        "role": "海岸圧迫"
+       },
+       "def": {
+        "who": "連合軍",
+        "role": "撤退作戦 (5.26～6.4)"
+       }
+      }
+     },
+     {
+      "name": "パリ無防備入城",
+      "short": "パリ",
+      "year": "1940",
+      "yearTxt": "1940年6月14日",
+      "place": "パリ",
+      "people": "ドイツ軍 ↔ フランス政府(パリ撤退)",
+      "exam": "フランス政府がパリを無防備都市と宣言して去った後、1940年6月14日にドイツ軍が無血入城した。",
+      "link": "フランスは6月22日、コンピエーニュで休戦協定を結ぶ。"
+     },
+     {
+      "name": "コンピエーニュ休戦 — 南部は自由地帯",
+      "short": "コンピエーニュ",
+      "year": "1940",
+      "yearTxt": "1940年6月22日 (6.24イタリア休戦 · 6.25 00:35発効)",
+      "place": "コンピエーニュ (1918年休戦時再使用)",
+      "people": "フランス ↔ ドイツ (イタリア 6.24)",
+      "exam": "1940年6月22日、コンピエーニュで休戦協定を結び、北部・西部はドイツ占領地、南部は自由地帯となった。ヴィシー政権は7月10日に樹立された。",
+      "link": "次のシーン: バトル・オブ・ブリテン — 空で防いだ侵攻"
+     }
+    ],
+    "reg": "ヨーロッパ",
+    "quote": {
+     "who": "ウィンストン・チャーチル",
+     "role": "イギリス首相",
+     "date": "1940.6.4",
+     "tag": "",
+     "cap": "1940.6.4 イギリス下院 「War Situation」 — ダンケルク撤退完了当日",
+     "lines": [
+      "我々は海岸で戦う。 …",
+      "我々は決して降伏しない。"
+     ]
+    }
+   },
+   {
+    "no": 3,
+    "step": "バトル・オブ・ブリテン",
+    "year": "1940.07",
+    "tagYear": "1940年7～10月",
+    "chip": "空で防いだ侵攻",
+    "title": "バトル・オブ・ブリテン — 空で防いだ侵攻",
+    "headline": "1940.7.10 英仏海峡航空戦開始 → 8.13 「鷲の日」 → 9.7 ロンドン大空襲 → 9.15 撃退 → 9.17 「アシカ」無期限延期 → 10.31 終了",
+    "lede": "フランスを接収したドイツはイギリス侵攻(アシカ作戦)を控え、空軍で南部基地とロンドンを攻撃した。イギリス空軍(RAF)はレーダーとスピットファイア・ハリケーンで防ぎ、ヒトラーは侵攻を無期限に延期した。",
+    "points": [
+     "1940.7.10 ドイツ空軍の海峡輸送船・港湾攻撃 — バトル・オブ・ブリテン公式開始",
+     "8.13 「鷲の日(Adlertag)」 — RAF基地・工場の大規模空襲をレーダーと迎撃機で防御",
+     "9.7 ロンドン大空襲(ブリッツ)開始 → 9.15 最後の昼間大規模空襲を撃退(バトル・オブ・ブリテンの日)",
+     "9.17 ヒトラー、「アシカ」作戦無期限延期 → 10.31 航空戦公式終了 (夜間空襲は1941.5.11まで)"
+    ],
+    "facts": [
+     [
+      "期間",
+      "1940.7.10 ～ 10.31 (イギリス公式基準) · ブリッツ 9.7～1941.5.11"
+     ],
+     [
+      "「The Few」",
+      "RAF公式2,945人(13カ国の志願パイロット含む) · 記念館追悼壁2,941人 · 戦死500人以上"
+     ],
+     [
+      "結果",
+      "9.17 「アシカ」作戦無期限延期 — イギリス侵攻頓挫"
+     ]
+    ],
+    "exam": "1940年7～10月、イギリス空軍はレーダーとスピットファイア・ハリケーンでドイツ空軍の攻勢を防ぎ、ヒトラーはイギリス侵攻「アシカ」作戦を無期限延期した。",
+    "link": "次のシーン: 西欧を接収したドイツが目を東のソ連に向ける — バルバロッサ作戦",
+    "legend": [
+     "連合国",
+     "枢軸国",
+     "ドイツ占領",
+     "ヴィシー政権(自由地帯)",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "イギリス海峡 — 航空戦開始",
+      "short": "イギリス海峡",
+      "year": "1940",
+      "yearTxt": "1940年7月10日",
+      "place": "イギリス海峡",
+      "people": "ドイツ空軍 ↔ イギリス空軍(RAF)",
+      "exam": "1940年7月10日、ドイツ空軍が海峡の輸送船と港湾を攻撃し、バトル・オブ・ブリテンが公式に始まった。",
+      "link": "ドイツ空軍はイギリス南部の空軍基地と工場へ攻撃を広げる。"
+     },
+     {
+      "name": "イギリス南部RAF基地 · 工場 — 鷲の日",
+      "short": "鷲の日",
+      "year": "1940",
+      "yearTxt": "1940年8月13日",
+      "place": "イギリス南部 (RAF戦闘機軍団基地・航空機工場)",
+      "people": "ドイツ空軍 ↔ RAF戦闘機軍団",
+      "exam": "1940年8月13日「鷲の日」にドイツ空軍がRAF基地と航空機工場を大規模に攻撃したが、レーダーとスピットファイア・ハリケーンが防いだ。",
+      "link": "攻撃目標がロンドンに変わり、9月7日に大空襲が始まる。",
+      "vs": {
+       "atk": {
+        "who": "ドイツ空軍",
+        "role": "基地・工場空襲 (8.13)"
+       },
+       "def": {
+        "who": "RAF戦闘機軍団",
+        "role": "レーダー・迎撃防御"
+       }
+      }
+     },
+     {
+      "name": "ロンドン大空襲 — ブリッツ開始",
+      "short": "ロンドン",
+      "year": "1940",
+      "yearTxt": "1940年9月7日 (ブリッツ 9.7～1941.5.11)",
+      "place": "ロンドン",
+      "people": "ドイツ空軍 ↔ ロンドン市民・RAF",
+      "exam": "1940年9月7日、ドイツ空軍がロンドン爆撃へと戦術を変えた。RAF基地への圧迫は一時的に減ったが、市民の被害が大きくなった。",
+      "link": "9月15日、ドイツの最後の昼間大規模空襲が撃退される。"
+     },
+     {
+      "name": "バトル・オブ・ブリテンの日 — 最後の昼間空襲撃退",
+      "short": "航空戦の日",
+      "year": "1940",
+      "yearTxt": "1940年9月15日",
+      "place": "ロンドン · イギリス南部",
+      "people": "RAF ↔ ドイツ空軍",
+      "exam": "1940年9月15日、RAFがドイツの最後の昼間大規模空襲を撃退した。この日は「バトル・オブ・ブリテンの日」と呼ばれる。",
+      "link": "2日後の9月17日、ヒトラーは「アシカ」作戦を無期限延期する。"
+     },
+     {
+      "name": "アシカ作戦無期限延期 — 航空戦終了",
+      "short": "アシカ延期",
+      "year": "1940",
+      "yearTxt": "1940年9月17日延期 · 10月31日終了",
+      "place": "ベルリン → イギリス海峡",
+      "people": "ヒトラー(ドイツ) — 「アシカ(Operation Sea Lion)」",
+      "exam": "1940年9月17日、ヒトラーはイギリス侵攻作戦「アシカ」を無期限延期し、10月31日にバトル・オブ・ブリテンが公式終了した。",
+      "link": "次のシーン: バルバロッサ作戦 — 独ソ戦の始まり"
+     }
+    ],
+    "reg": "ヨーロッパ",
+    "quote": {
+     "who": "ウィンストン・チャーチル",
+     "role": "イギリス首相",
+     "date": "1940.8.20",
+     "tag": "The Few",
+     "cap": "1940.8.20 イギリス下院 「The Few」 — バトル・オブ・ブリテンを守ったRAF戦闘機乗組員たち",
+     "lines": [
+      "人類の戦争の歴史において、これほど多くの人がこれほど少ない人に",
+      "これほど大きな恩義を受けたことはなかった。"
+     ]
+    }
+   },
+   {
+    "no": 4,
+    "step": "バルバロッサ",
+    "year": "1941.06",
+    "tagYear": "1941年6～12月",
+    "chip": "独ソ戦開始",
+    "title": "バルバロッサ作戦 — 独ソ戦の始まり",
+    "headline": "1941.6.22 未明、枢軸軍約380万人が2,900kmの戦線を越えてソ連侵攻 → 12.5 モスクワ前で停止・ソ連軍逆攻",
+    "lede": "ドイツは独ソ不可侵条約を破って2年も経たないうちにソ連を侵攻した。ソ連はこの日から連合国陣営に合流し、戦争はヨーロッパ全域を網羅する大規模な地上戦へと拡大した。",
+    "points": [
+     "1941.6.22 03:15(ドイツ時間) ドイツ・ルーマニア・フィンランド・ハンガリー・イタリア・スロバキアなど枢軸軍約380万人、2,900km戦線侵攻",
+     "3つの軸線 — 北部(レニングラード) · 中部(ミンスク～スモレンスク～モスクワ) · 南部(キーウ・ウクライナ)",
+     "9.8 レニングラード封鎖開始(872日間、1944.1.27解除) · 9.19 キーウ陥落",
+     "10.2 タイフーン作戦(モスクワ攻勢) → 12.5 ソ連軍逆攻開始、ドイツ進撃停止"
+    ],
+    "facts": [
+     [
+      "規模",
+      "枢軸軍約380万人 · 戦線約2,900km (バルト海～黒海)"
+     ],
+     [
+      "ソ連編入",
+      "1941.6.22以降、ソ連は連合国陣営 — 地図の色が連合国ブルーへ転換"
+     ],
+     [
+      "レニングラード",
+      "1941.9.8封鎖 ～ 1944.1.27解除 — 約872日間"
+     ]
+    ],
+    "exam": "1941年6月22日、ドイツがバルバロッサ作戦でソ連を侵攻して独ソ戦が始まり、ソ連は連合国陣営に合流した。",
+    "link": "次のシーン: 1941年12月 真珠湾攻撃 — 太平洋戦争の始まり",
+    "legend": [
+     "連合国",
+     "枢軸国",
+     "枢軸占領",
+     "ヴィシー政権(自由地帯)",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "ソ連西部国境 — 3つの軸線侵攻",
+      "short": "国境戦線 6.22",
+      "year": "1941",
+      "yearTxt": "1941年6月22日",
+      "place": "バルト海～黒海 約2,900km戦線",
+      "people": "枢軸軍約380万人(ドイツ・ルーマニア・フィンランド・ハンガリー・イタリア・スロバキア) ↔ ソ連軍",
+      "exam": "1941年6月22日未明、枢軸軍約380万人が2,900kmの戦線を越えてソ連を侵攻した — バルバロッサ作戦。",
+      "link": "ソ連は連合国陣営に合流し、ドイツ軍はレニングラード・キーウ・モスクワを目指して進撃する。",
+      "vs": {
+       "atk": {
+        "who": "枢軸軍約380万人",
+        "role": "バルバロッサ作戦"
+       },
+       "def": {
+        "who": "ソ連軍",
+        "role": "国境防御"
+       }
+      }
+     },
+     {
+      "name": "レニングラード封鎖開始",
+      "short": "レニングラード 9.8",
+      "year": "1941",
+      "yearTxt": "1941年9月8日 (1944.1.27解除)",
+      "place": "レニングラード (現サンクトペテルブルク)",
+      "people": "ドイツ北方軍集団 ↔ ソ連軍・市民",
+      "exam": "1941年9月8日、レニングラードの陸路が封鎖され、872日間包囲が続いた(1944.1.27解除)。",
+      "link": "南ではキーウが陥落し、中部ではモスクワ攻勢が始まる。"
+     },
+     {
+      "name": "キーウ陥落",
+      "short": "キーウ 9.19",
+      "year": "1941",
+      "yearTxt": "1941年9月19日",
+      "place": "キーウ (ウクライナ)",
+      "people": "ドイツ南方軍集団 ↔ ソ連軍",
+      "exam": "1941年9月19日、キーウが陥落した。ウクライナの穀倉・炭田地帯がドイツの手に渡った。",
+      "link": "10月にはモスクワ前まで進撃するが、冬とソ連軍の逆攻で止まる。"
+     },
+     {
+      "name": "タイフーン作戦 — モスクワ前で停止",
+      "short": "モスクワ",
+      "year": "1941",
+      "yearTxt": "1941年10月2日 ～ 12月5日",
+      "place": "モスクワ郊外",
+      "people": "ドイツ中央軍集団 ↔ ソ連軍",
+      "exam": "1941年10月2日に始まったモスクワ攻勢(タイフーン作戦)は、12月5日のソ連軍の逆攻で止まった。",
+      "link": "次のシーン: 真珠湾攻撃と太平洋戦争",
+      "vs": {
+       "atk": {
+        "who": "ドイツ中央軍集団",
+        "role": "タイフーン作戦 (10.2)"
+       },
+       "def": {
+        "who": "ソ連軍",
+        "role": "12.5 逆攻"
+       }
+      }
+     }
+    ],
+    "reg": "ヨーロッパ"
+   },
+   {
+    "no": 5,
+    "step": "真珠湾",
+    "year": "1941.12",
+    "tagYear": "1941年12月",
+    "chip": "太平洋戦争開戦",
+    "title": "真珠湾攻撃と太平洋戦争",
+    "headline": "1941年12月7日 07:48 日本の真珠湾奇襲 → 12月8日 ルーズベルト演説・対日宣戦布告 → 日本軍の南方作戦 → 12月11日 独伊の対米宣戦布告",
+    "lede": "日本軍の航空機353機がハワイの真珠湾を奇襲し、米太平洋艦隊に甚大な被害を与えた。翌日、米国は日本に宣戦布告し、日本軍は同日、アジア現地時間でマレー、フィリピン、香港へ侵攻した。",
+    "points": [
+     "1941年12月7日 07:48（ハワイ時間）空母6隻の航空機353機（第1次183機＋第2次170機）が真珠湾を奇襲 — 2時間で2,400人近くが死亡",
+     "米側の死者2,403人（民間人68人）・負傷者1,178人・USSアリゾナが沈没し1,177人死亡・航空機188機が破壊",
+     "12月8日 ルーズベルトが議会で演説 → 対日宣戦布告 / 同日、日本軍がマレー（コタバル）・フィリピン・香港・グアムを攻撃",
+     "12月10日 プリンス・オブ・ウェールズとレパルスが沈没 → 12月11日 ドイツ・イタリアが対米宣戦布告"
+    ],
+    "facts": [
+     [
+      "真珠湾",
+      "1941年12月7日 07:48（ハワイ） — 米側の死者2,403人・日本軍の損失29機"
+     ],
+     [
+      "日付",
+      "ハワイ時間12月7日 ＝ 韓国・日本時間12月8日"
+     ],
+     [
+      "戦線拡大",
+      "12月11日 ドイツ・イタリアが対米宣戦布告 — 戦争が世界規模に拡大"
+     ]
+    ],
+    "exam": "1941年12月7日、日本が真珠湾を奇襲すると米国は翌日参戦し、ドイツ・イタリアも米国に宣戦布告して世界大戦となった。",
+    "link": "次のシーン：1942年6月 ミッドウェー海戦 — 太平洋の戦況逆転",
+    "legend": [
+     "連合国",
+     "枢軸国",
+     "日本占領・駐留地",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "真珠湾奇襲（オアフ島、ハワイ）",
+      "short": "真珠湾 12.7",
+      "year": "1941",
+      "yearTxt": "1941年12月7日 07:48（ハワイ時間）",
+      "place": "ハワイ オアフ島 真珠湾",
+      "people": "日本軍空母6隻・航空機353機 ↔ 米太平洋艦隊",
+      "exam": "1941年12月7日 07:48、日本軍の航空機353機が真珠湾を奇襲し、米軍2,403人が死亡、USSアリゾナが沈没した。",
+      "link": "翌日、米国は日本に宣戦布告し、日本軍は南方へも攻撃を拡大する。",
+      "vs": {
+       "atk": {
+        "who": "日本軍航空機353機",
+        "role": "奇襲（12月7日 07:48）"
+       },
+       "def": {
+        "who": "米太平洋艦隊",
+        "role": "基地被襲"
+       }
+      }
+     },
+     {
+      "name": "ルーズベルト議会演説・対日宣戦布告",
+      "short": "ワシントン 12.8",
+      "year": "1941",
+      "yearTxt": "1941年12月8日 12:30（米東部時間）",
+      "place": "ワシントンD.C.（インセット — 米国本土）",
+      "people": "フランクリン・ルーズベルト ↔ 米議会",
+      "exam": "1941年12月8日、ルーズベルト大統領が議会で演説を行い、米国は日本に宣戦布告した（賛成82:0、388:1）。",
+      "link": "米国の参戦により、英国・ソ連と共に連合国陣営が完成する。"
+     },
+     {
+      "name": "日本の南方作戦 — マレー・フィリピン・香港・グアム",
+      "short": "南方作戦 12.8",
+      "year": "1941",
+      "yearTxt": "1941年12月8日（アジア現地時間）",
+      "place": "コタバル（マレー）・フィリピン・香港・グアム",
+      "people": "日本軍 ↔ 英・米・蘭の植民地軍",
+      "exam": "日本軍は1941年12月8日、アジア現地時間でマレー半島（コタバル）に上陸し、フィリピン・香港・グアムを攻撃した。",
+      "link": "12月10日、マレー沖で英国戦艦プリンス・オブ・ウェールズとレパルスが沈没する。",
+      "vs": {
+       "atk": {
+        "who": "日本軍",
+        "role": "南方作戦（12月8日）"
+       },
+       "def": {
+        "who": "英・米・蘭軍",
+        "role": "植民地防衛"
+       }
+      }
+     },
+     {
+      "name": "マレー沖海戦 — プリンス・オブ・ウェールズ・レパルス沈没",
+      "short": "マレー沖 12.10",
+      "year": "1941",
+      "yearTxt": "1941年12月10日",
+      "place": "マレー沖（クアンタン）",
+      "people": "日本海軍航空隊 ↔ 英国東洋艦隊",
+      "exam": "1941年12月10日、英国戦艦プリンス・オブ・ウェールズと巡洋戦艦レパルスが日本軍の陸上攻撃機の攻撃を受けて沈没し、制海権が変化した。",
+      "link": "12月11日、ドイツとイタリアも米国に宣戦布告する。"
+     },
+     {
+      "name": "ドイツ・イタリアの対米宣戦布告",
+      "short": "ベルリン 12.11",
+      "year": "1941",
+      "yearTxt": "1941年12月11日",
+      "place": "ベルリン（インセット）",
+      "people": "ドイツ・イタリア ↔ 米国",
+      "exam": "1941年12月11日、ドイツとイタリアが米国に宣戦布告し、同日米国もドイツ・イタリアに宣戦布告した。",
+      "link": "次のシーン：ミッドウェー海戦 — 太平洋の戦況逆転"
+     }
+    ],
+    "reg": "太平洋・東アジア",
+    "quote": {
+     "who": "フランクリン・ルーズベルト",
+     "role": "米国大統領",
+     "date": "1941.12.8",
+     "tag": "",
+     "cap": "1941年12月8日 米議会上下両院合同会議での「Day of Infamy（屈辱の日）」演説",
+     "lines": [
+      "昨日、1941年12月7日。永遠に屈辱の日として記憶されるであろうこの日、",
+      "アメリカ合衆国は日本帝国の突然かつ計画的な攻撃を受けました。"
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "ミッドウェー",
+    "year": "1942.06",
+    "tagYear": "1942年6月",
+    "chip": "太平洋の戦況逆転",
+    "title": "ミッドウェー海戦 — 太平洋の戦況逆転",
+    "headline": "1942年6月4日 10:20～10:25 米急降下爆撃機が赤城・加賀・蒼龍を炎上 → 6月5日 飛龍・6月7日 ヨークタウン沈没 → 日本軍空母4隻喪失",
+    "lede": "日本は太平洋の真ん中にあるミッドウェー環礁へ機動部隊を送ったが、米国は暗号を解読して待ち構えていた。わずか数分の急降下爆撃で日本軍の空母3隻が炎上し、太平洋の戦況が逆転した。",
+    "points": [
+     "1942年6月4日 04:30 南雲機動部隊のミッドウェー第1次攻撃隊発進 → 10:20～10:25 米軍SBD急降下爆撃機が赤城・加賀・蒼龍に致命打",
+     "米海軍通信解読局が「AF＝ミッドウェー」を確認 — ミッドウェーの淡水不足を装った偽電で検証",
+     "6月5日 飛龍沈没（自沈）・6月7日 ヨークタウン沈没 — 日本軍空母4隻・航空機248機・死者3,057人 / 米軍空母1隻・航空機約150機・死者307人",
+     "期間表記 — タイトル6月4日～6月7日（NHHCタイムライン6月3日～6日、機関により6月3日～6月7日） · 背景：4月18日 ドゥーリトル空襲、5月4日～8日 珊瑚海海戦"
+    ],
+    "facts": [
+     [
+      "日本軍の損失",
+      "空母4隻（赤城・加賀・蒼龍・飛龍）・航空機248機・死者3,057人"
+     ],
+     [
+      "米軍の損失",
+      "空母1隻（ヨークタウン）・航空機約150機・死者307人"
+     ],
+     [
+      "指揮",
+      "日本連合艦隊 山本五十六 ↔ 米太平洋艦隊 チェスター・ニミッツ"
+     ]
+    ],
+    "exam": "1942年6月4日～7日のミッドウェー海戦で日本は空母4隻を失い、太平洋の戦況は連合国側に逆転した。",
+    "link": "次のシーン：スターリングラード攻防戦 — 東部戦線の流れが逆転",
+    "legend": [
+     "連合国",
+     "枢軸国",
+     "日本占領地",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "ドゥーリトル空襲 — 日本本土初空襲",
+      "short": "東京 4.18",
+      "year": "1942",
+      "yearTxt": "1942年4月18日",
+      "place": "東京（空母ホーネットからB-25 16機が出撃）",
+      "people": "米陸軍航空隊 ドゥーリトル中佐編隊",
+      "exam": "1942年4月18日、空母ホーネットから出撃したB-25 16機が東京などを空襲し、日本本土が初めて攻撃を受けた。",
+      "link": "日本は米空母を撃滅するためミッドウェー作戦を決意する。"
+     },
+     {
+      "name": "珊瑚海海戦 — 初の空母対空母の海戦",
+      "short": "珊瑚海 5.4～8",
+      "year": "1942",
+      "yearTxt": "1942年5月4日～5月8日",
+      "place": "珊瑚海（オーストラリア北東）",
+      "people": "米第17機動部隊 ↔ 日本第5航空戦隊",
+      "exam": "1942年5月4日～8日、珊瑚海で世界初の空母同士の海戦が行われ、日本軍のポートモレスビー上陸が阻止された。",
+      "link": "2ヶ月後、ミッドウェーで空母4隻が一度に激突する。"
+     },
+     {
+      "name": "ミッドウェー環礁 — 10:20～10:25 3隻に致命打",
+      "short": "ミッドウェー 6.4",
+      "year": "1942",
+      "yearTxt": "1942年6月4日 10:20～10:25",
+      "place": "ミッドウェー環礁（中太平洋）",
+      "people": "南雲忠一 第1航空艦隊 ↔ 米第16・17機動部隊（ニミッツ）",
+      "exam": "1942年6月4日10時20分頃、米軍の急降下爆撃機がわずか数分で赤城・加賀・蒼龍を炎上させた。米国は暗号解読で「AF＝ミッドウェー」を確認していた。",
+      "link": "残った飛龍が反撃するが、6月5日に沈没する。",
+      "vs": {
+       "atk": {
+        "who": "米第16・17機動部隊",
+        "role": "急降下爆撃（6月4日 10:20）"
+       },
+       "def": {
+        "who": "日本第1航空艦隊",
+        "role": "空母3隻被弾"
+       }
+      }
+     },
+     {
+      "name": "飛龍・ヨークタウン沈没 — 太平洋の戦況逆転",
+      "short": "6.5～7 沈没",
+      "year": "1942",
+      "yearTxt": "1942年6月5日～6月7日",
+      "place": "ミッドウェー海域",
+      "people": "日本空母4隻・航空機248機・死者3,057人 / 米空母1隻・航空機約150機・死者307人",
+      "exam": "1942年6月5日に飛龍、6月7日にヨークタウンが沈没し、日本は空母4隻を失って太平洋の戦況が逆転した。",
+      "link": "次のシーン：スターリングラード攻防戦 — 東部戦線の流れが逆転"
+     }
+    ],
+    "reg": "太平洋・東アジア"
+   },
+   {
+    "no": 7,
+    "step": "スターリングラード",
+    "year": "1942.07",
+    "tagYear": "1942年7月～1943年2月",
+    "chip": "東部戦線の逆転",
+    "title": "スターリングラード攻防戦 — 東部戦線の流れが逆転",
+    "headline": "1942年7月17日 戦闘開始 → 8月23日 ヴォルガ川到達・大空襲（本格的な市街戦は9月13日～） → 11月19日～23日 ウラヌス作戦による包囲 → 1943年1月31日 パウルス降伏 → 2月2日 残存部隊降伏",
+    "lede": "ドイツ第6軍がヴォルガ川のスターリングラードに到達したが、ソ連軍は脆弱な側面を突破して第6軍を丸ごと包囲した。1943年1月31日、パウルス元帥が降伏し、2月2日には残存部隊も降伏して東部戦線の流れが逆転した。",
+    "points": [
+     "1942年7月17日 戦闘開始 — 8月23日 ドイツ第6軍がヴォルガ川到達・大空襲、9月13日から本格的な市街戦（パブロフの家など）",
+     "11月19日～23日 ウラヌス作戦 — 脆弱なルーマニア軍の側面を突破し、カラチ・ソヴェツキーで合流して第6軍を包囲",
+     "12月12日～23日 冬の嵐作戦 — マンシュタインによる救援攻撃がミシュコヴァ川（包囲網から約48km）で停止",
+     "1943年1月31日 パウルス元帥降伏 → 2月2日 北部ポケット降伏 — 捕虜約91,000人（将官22人を含む）"
+    ],
+    "facts": [
+     [
+      "期間",
+      "1942年7月～1943年2月（戦闘開始は1942年7月17日、本格的な市街戦・大空襲は8月23日）"
+     ],
+     [
+      "被害（推定）",
+      "捕虜約91,000人・枢軸軍死傷約80万人・ソ連軍死傷約110万人"
+     ],
+     [
+      "転換点",
+      "スターリングラード以降、ドイツ軍は東部戦線で西へ押し戻され続ける"
+     ]
+    ],
+    "exam": "1942年7月～1943年2月のスターリングラード攻防戦で、ソ連軍がドイツ第6軍を包囲・殲滅し、東部戦線の戦況が逆転した。",
+    "link": "次のシーン：1944年6月 ノルマンディー上陸作戦 — 西部戦線の礎",
+    "legend": [
+     "連合国",
+     "枢軸国",
+     "枢軸占領地",
+     "ヴィシー政権（自由地帯）",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "ドイツ第6軍、ヴォルガ川到達・大空襲",
+      "short": "スターリングラード 8.23",
+      "year": "1942",
+      "yearTxt": "1942年8月23日（戦闘開始は7月17日）",
+      "place": "スターリングラード（現ヴォルゴグラード） — 本格的な市街戦・大空襲は8月23日",
+      "people": "ドイツ第6軍（パウルス） ↔ ソ連第62軍（チュイコフ）",
+      "exam": "1942年8月23日、ドイツ第6軍がヴォルガ川に到達し、大空襲で都市が火の海となった。戦闘開始は7月17日、本格的な市街戦は9月13日からだった。",
+      "link": "戦闘は一軒の家を巡る市街戦へと発展する。",
+      "vs": {
+       "atk": {
+        "who": "ドイツ第6軍",
+        "role": "ヴォルガ川到達・大空襲（8月23日）"
+       },
+       "def": {
+        "who": "ソ連第62軍",
+        "role": "市街防衛"
+       }
+      }
+     },
+     {
+      "name": "パブロフの家 — 市街戦",
+      "short": "パブロフの家",
+      "year": "1942",
+      "yearTxt": "1942年9月13日～（パブロフの家は9月27日～11月25日）",
+      "place": "スターリングラード市中心部・ヴォルガ川西岸",
+      "people": "ソ連第62軍（第13親衛狙撃師団パブロフ軍曹部隊） ↔ ドイツ第6軍",
+      "exam": "1942年9月13日から市中心部の攻防が始まり、パブロフの家はアパート一棟を巡る市街戦の象徴となった。",
+      "link": "11月19日、ソ連軍が側面を突破して第6軍を包囲する。"
+     },
+     {
+      "name": "ウラヌス作戦 — 第6軍包囲",
+      "short": "ウラヌス 11.19～23",
+      "year": "1942",
+      "yearTxt": "1942年11月19日～11月23日",
+      "place": "カラチ・ソヴェツキー（スターリングラード南西・南部）",
+      "people": "ソ連南西方面軍・ドン方面軍・スターリングラード方面軍 ↔ ドイツ第6軍・ルーマニア第3・第4軍",
+      "exam": "1942年11月19日～23日、ソ連軍が脆弱なルーマニア軍の側面を突破してカラチ・ソヴェツキーで合流し、ドイツ第6軍を丸ごと包囲した。",
+      "link": "ドイツ軍は救援軍を送るが、包囲網の48km手前で停止する。",
+      "vs": {
+       "atk": {
+        "who": "ソ連軍",
+        "role": "側面突破・包囲（11月19日～23日）"
+       },
+       "def": {
+        "who": "ドイツ第6軍",
+        "role": "包囲される"
+       }
+      }
+     },
+     {
+      "name": "冬の嵐作戦 — 救援攻撃停止",
+      "short": "冬の嵐",
+      "year": "1942",
+      "yearTxt": "1942年12月12日～12月23日",
+      "place": "ミシュコヴァ川（包囲網から約48km）",
+      "people": "マンシュタイン ドン軍集団 ↔ ソ連軍",
+      "exam": "1942年12月、マンシュタインによる救援攻撃（冬の嵐作戦）は12月19日にミシュコヴァ川まで到達したが、12月23日に中断された。",
+      "link": "包囲された第6軍は補給が途絶え、ソ連軍が包囲網を縮めてくる。"
+     },
+     {
+      "name": "パウルス元帥降伏 → 残存部隊降伏",
+      "short": "降伏",
+      "year": "1943",
+      "yearTxt": "1943年1月31日 パウルス降伏・2月2日 北部ポケット降伏",
+      "place": "スターリングラード包囲網",
+      "people": "パウルス元帥（第6軍） → シュトレッカー将軍（北部ポケット）",
+      "exam": "1943年1月31日、パウルス元帥が降伏し、2月2日には残存部隊も降伏して戦闘が終結した。捕虜は約91,000人だった。",
+      "link": "次のシーン：ノルマンディー上陸作戦 — 西部戦線の礎"
+     }
+    ],
+    "reg": "ヨーロッパ"
+   },
+   {
+    "no": 8,
+    "step": "ノルマンディー",
+    "year": "1944.06",
+    "tagYear": "1944年6～8月",
+    "chip": "西部戦線上陸",
+    "title": "ノルマンディー上陸作戦 — 西部戦線の礎",
+    "headline": "1944年6月6日 D-Day ノルマンディー5つの海岸に上陸（約15万6千人） → 6月26日 シェルブール → 7月25日 コブラ作戦による突破 → 8月25日 パリ解放",
+    "lede": "連合軍は1日でノルマンディーの5つの海岸に上陸し、橋頭堡を築いた。オマハ・ビーチで最大の被害を出したが、2ヶ月後にパリを解放し、ドイツは東西両面から追い詰められ始めた。",
+    "points": [
+     "1944年6月6日 未明 — 夜間に空挺部隊約23,400人（米第82・第101師団、英第6師団）が降下 → 06:30 オマハを含む5つの海岸に上陸（ユタ・オマハ・ゴールド・ジュノー・ソード）",
+     "初日の上陸兵力約156,000人・艦船約5,000隻・航空機約11,000機（作戦名オーバーロード、上陸段階はネプチューン）",
+     "07:11（41分遅延） ポアント・デュ・オック — 米第2レンジャー大隊225人が30mの断崖を登攀、約90人が生存",
+     "6月26日 シェルブール陥落 → 7月25日 コブラ作戦 → 8月25日 パリ解放 · D-Dayの連合軍死者約4,400人"
+    ],
+    "facts": [
+     [
+      "指揮",
+      "連合国遠征軍最高司令官アイゼンハワー（4つ星大将、SCAEF） · 地上軍司令官モントゴメリー"
+     ],
+     [
+      "規模",
+      "初日の上陸兵力約156,000人（空挺23,400人を含む） · 艦船約5,000隻 · 航空機約11,000機"
+     ],
+     [
+      "D-Dayの死者",
+      "連合軍約4,400人（国立D-Day記念財団による集計4,436人）"
+     ]
+    ],
+    "exam": "1944年6月6日、連合軍がノルマンディーの5つの海岸に上陸して西部戦線の橋頭堡を築き、8月25日にパリを解放した。",
+    "link": "次のシーン：ヤルタ会談とドイツ降伏 — ヨーロッパ戦争の終結",
+    "legend": [
+     "連合国",
+     "枢軸国",
+     "ドイツ占領地",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "ノルマンディー夜間空挺降下",
+      "short": "空挺降下",
+      "year": "1944",
+      "yearTxt": "1944年6月6日 00:00～",
+      "place": "ノルマンディー海岸背後",
+      "people": "米第82・第101師団、英第6師団 約23,400人",
+      "exam": "1944年6月6日未明、米第82・第101師団と英第6師団の約23,400人がノルマンディー海岸背後に夜間降下し、海岸の両翼を確保した。",
+      "link": "06:30、5つの海岸への同時上陸が始まる。"
+     },
+     {
+      "name": "オマハ・ビーチ — 5つの海岸同時上陸",
+      "short": "オマハ",
+      "year": "1944",
+      "yearTxt": "1944年6月6日 06:30",
+      "place": "ノルマンディー海岸（ユタ・オマハ・ゴールド・ジュノー・ソード）",
+      "people": "米・英・カナダ軍 ↔ ドイツB軍集団",
+      "exam": "1944年6月6日 06:30、ノルマンディーの5つの海岸に上陸し、オマハ・ビーチは断崖上の射撃により最大の被害を出した（米軍死傷約2,400人）。",
+      "link": "連合軍は橋頭堡を死守し、7月のコブラ作戦で突破する。",
+      "vs": {
+       "atk": {
+        "who": "連合軍約156,000人",
+        "role": "ノルマンディー上陸（6月6日）"
+       },
+       "def": {
+        "who": "ドイツB軍集団",
+        "role": "海岸防衛"
+       }
+      }
+     },
+     {
+      "name": "ポアント・デュ・オック — 30m断崖登攀",
+      "short": "ポアント・デュ・オック",
+      "year": "1944",
+      "yearTxt": "1944年6月6日 07:11（予定より41分遅延）",
+      "place": "ポアント・デュ・オック（オマハ・ビーチ西側）",
+      "people": "米第2レンジャー大隊225人 ↔ ドイツ砲台",
+      "exam": "1944年6月6日 07:11、米第2レンジャー大隊225人が30mの断崖を登った。大砲は内陸へ移動されており、約90人が生存した。",
+      "link": "6月26日、シェルブール港を確保する。"
+     },
+     {
+      "name": "シェルブール陥落 — 港湾確保",
+      "short": "シェルブール",
+      "year": "1944",
+      "yearTxt": "1944年6月26日",
+      "place": "シェルブール（コタンタン半島北端）",
+      "people": "米軍 ↔ ドイツ軍",
+      "exam": "1944年6月26日、シェルブールを占領して港を確保したが、ドイツ軍が施設を破壊したため、連合軍は人工港（マルベリー）に頼らざるを得なかった。",
+      "link": "7月25日、コブラ作戦でノルマンディーを突破する。"
+     },
+     {
+      "name": "コブラ作戦による突破 → パリ解放",
+      "short": "パリ解放",
+      "year": "1944",
+      "yearTxt": "1944年7月25日突破 → 8月25日パリ解放",
+      "place": "サン＝ロー → パリ",
+      "people": "ルクレール率いるフランス第2機甲師団・米第4歩兵師団",
+      "exam": "1944年7月25日、コブラ作戦で突破した連合軍は8月25日にパリを解放した。",
+      "link": "次のシーン：ヤルタ会談とドイツ降伏"
+     }
+    ],
+    "reg": "ヨーロッパ",
+    "quote": {
+     "who": "ドワイト・D・アイゼンハワー",
+     "role": "連合国遠征軍最高司令官（SCAEF） · 4つ星大将",
+     "date": "1944.6.6",
+     "tag": "",
+     "cap": "1944年6月6日 「Order of the Day（本日の命令）」 — 前日に配布された連合国遠征軍への命令",
+     "lines": [
+      "全世界の目が、あなたがたを見守っています。",
+      "自由を愛するすべての人々の希望と祈りが、あなたがたと共に進軍します。"
+     ]
+    }
+   },
+   {
+    "no": 9,
+    "step": "ドイツ降伏",
+    "year": "1945.02",
+    "tagYear": "1945年2～5月",
+    "chip": "ヨーロッパ戦争終結",
+    "title": "ヤルタ会談とドイツ降伏 — ヨーロッパ戦争の終結",
+    "headline": "1945年2月4日～11日 ヤルタ会談 → 4月25日 エルベの日 → 4月30日 ヒトラー自殺 → 5月2日 ベルリン降伏 → 5月8日 ドイツ無条件降伏（VEデー）",
+    "lede": "ルーズベルト、チャーチル、スターリンはヤルタで、ドイツの4分割占領と国際連合の創設に合意した。米軍とソ連軍がエルベ川で出会い、ベルリンが陥落し、5月8日にドイツが無条件降伏した。",
+    "points": [
+     "1945年2月4日～11日 ヤルタ会談（クリミア半島リヴァディア宮殿） — ドイツの4分割占領・ベルリンの4分割、国際連合創設、ソ連の対日参戦に合意",
+     "4月25日 米軍とソ連軍がエルベ川のトルガウで遭遇 → 4月30日 ヒトラー自殺 → 5月2日 ベルリン守備隊降伏",
+     "5月7日 02:41 ランスで署名 → 5月8日 22:43 CET（ソ連公式） カールスホルストで再署名 — 西側の記録はCEST 5月9日 00:45頃（深夜）",
+     "5月8日 23:01 CET発効 — 5月8日 VEデー（米・英）、モスクワ時間で5月9日が戦勝記念日 · ポツダム会談は7月17日～8月2日"
+    ],
+    "facts": [
+     [
+      "降伏署名",
+      "ランス 5月7日 02:41 → カールスホルスト 5月8日 22:43 CET（ソ連公式） / 西側記録 CEST 5月9日 00:45頃"
+     ],
+     [
+      "発効",
+      "1945年5月8日 23:01 CET — VEデー（モスクワ時間5月9日）"
+     ],
+     [
+      "分割",
+      "ヤルタで占領地・占領原則に合意 → 具体的な分割統治・政策はポツダム（7月17日～8月2日）で確定"
+     ]
+    ],
+    "exam": "1945年5月8日、ドイツが無条件降伏してヨーロッパの戦争が終結した。ヤルタ会談ではドイツの4分割占領と国際連合の創設が合意された。",
+    "link": "次のシーン：広島・長崎への原爆投下、朝鮮半島の解放、日本の降伏と戦後再編",
+    "legend": [
+     "連合国",
+     "枢軸国（降伏直前）",
+     "ドイツ占領地",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "ヤルタ会談（リヴァディア宮殿）",
+      "short": "ヤルタ 2.4～11",
+      "year": "1945",
+      "yearTxt": "1945年2月4日～2月11日",
+      "place": "クリミア半島ヤルタ — リヴァディア宮殿",
+      "people": "ルーズベルト・チャーチル・スターリン",
+      "exam": "1945年2月のヤルタ会談で、ドイツの4分割占領・ベルリンの4分割、国際連合創設、ソ連の対日参戦（ドイツ降伏後2～3ヶ月以内）に合意した。",
+      "link": "4月25日、米軍とソ連軍がエルベ川で出会う。"
+     },
+     {
+      "name": "エルベの日 — トルガウで米ソ軍遭遇",
+      "short": "エルベ川",
+      "year": "1945",
+      "yearTxt": "1945年4月25日",
+      "place": "エルベ川 トルガウ",
+      "people": "米軍 ↔ ソ連軍",
+      "exam": "1945年4月25日、米軍とソ連軍がエルベ川のトルガウで遭遇し、ドイツ本土が東西に分断された。",
+      "link": "4月30日、ヒトラーが自決し、5月2日にベルリンが降伏する。"
+     },
+     {
+      "name": "ベルリン降伏",
+      "short": "ベルリン",
+      "year": "1945",
+      "yearTxt": "1945年4月30日ヒトラー自殺・5月2日ベルリン降伏",
+      "place": "ベルリン",
+      "people": "ソ連軍 ↔ ドイツ・ベルリン守備隊",
+      "exam": "1945年4月30日、ヒトラーが自殺し、5月2日にベルリン守備隊が降伏した。",
+      "link": "5月7日～8日、ドイツが降伏文書に署名する。"
+     },
+     {
+      "name": "ドイツ降伏署名 — ランス → カールスホルスト",
+      "short": "降伏署名",
+      "year": "1945",
+      "yearTxt": "ランス 5.7 02:41 → カールスホルスト 5.8 22:43 CET(ソ連公式) / 西側記録 CEST 5.9 00:45頃 → 5.8 23:01 CET発効",
+      "place": "ランス（アイゼンハワー司令部） → ベルリン・カールスホルスト",
+      "people": "ヨードル大将（ランス） · カイテル元帥（カールスホルスト） ↔ アイゼンハワー・ソ連軍",
+      "exam": "ドイツは5月7日にランスで、5月8日にベルリンのカールスホルストで降伏文書に署名し、5月8日 23:01 CET（中央ヨーロッパ標準時）に発効した。",
+      "link": "5月8日がヨーロッパのVEデー（モスクワ時間5月9日）である。"
+     },
+     {
+      "name": "ポツダム会談 — 戦後処理の確定",
+      "short": "ポツダム",
+      "year": "1945",
+      "yearTxt": "1945年7月17日～8月2日（ポツダム宣言 7.26）",
+      "place": "ポツダム（ベルリン近郊）",
+      "people": "トルーマン・スターリン・チャーチル → アトリー",
+      "exam": "ポツダム会談でドイツの4ヶ国分割統治（非武装化・非ナチ化・民主化・分権化）とオーデル・ナイセ線が確定し、7月26日にポツダム宣言が発表された。",
+      "link": "次のシーン：原爆と日本の降伏、そして戦後の地図"
+     }
+    ],
+    "reg": "ヨーロッパ"
+   },
+   {
+    "no": 10,
+    "step": "原爆・解放",
+    "year": "1945.07",
+    "tagYear": "1945年7～9月",
+    "chip": "戦争の終結・冷戦",
+    "title": "広島・長崎への原爆投下、解放、日本の降伏と戦後再編",
+    "headline": "1945年7月26日 ポツダム宣言 → 8月6日 広島・8月9日 長崎への原爆投下 → 8月8日～9日 ソ連参戦 → 8月15日 解放・玉音放送 → 9月2日 東京湾で調印 → 9月9日 ソウルで調印式",
+    "lede": "ポツダム宣言を黙殺した日本に原子爆弾が投下され、ソ連が満州へ侵攻すると、8月15日に天皇が放送で降伏を伝えた。朝鮮半島が解放された日であり、9月2日にミズーリ号で降伏文書に署名して戦争が終結した。",
+    "points": [
+     "1945年7月26日 ポツダム宣言（米・英・中） — 日本に無条件降伏を要求、鈴木首相は7月28日に「黙殺」と発言",
+     "8月6日 08:15 広島（「リトルボーイ」） · 8月9日 11:02 長崎（「ファットマン」）への原爆投下 — 1945年末までに広島で約14万人、長崎で約7万～7万4千人が死亡（推定）",
+     "8月8日 17:00（モスクワ） ソ連が対日宣戦布告 → 8月9日 0時直後 満州侵攻（関東軍） · 8月15日 正午 玉音放送 — 朝鮮半島の解放",
+     "9月2日 東京湾のUSSミズーリ号で降伏文書に調印 → 9月9日 16:00 ソウルの朝鮮総督府で38度線以南の日本軍降伏調印式（阿部信行総督ら）"
+    ],
+    "facts": [
+     [
+      "原爆被害（推定）",
+      "広島 約14万人（9万～16.6万人） · 長崎 約7万～7万4千人（6万～8万人）"
+     ],
+     [
+      "降伏時点",
+      "8月15日 放送発表 → 9月2日 文書調印（ミズーリ号） → 9月9日 ソウル朝鮮総督府調印式"
+     ],
+     [
+      "戦後再編",
+      "ドイツ・ベルリンの4ヶ国分割 · 国際連合創設（10月24日発効） · 朝鮮半島の38度線分割 → 冷戦の始まり"
+     ]
+    ],
+    "exam": "原爆（8月6日・9日）とソ連参戦（8月8日・9日）が重なり、日本は8月15日に降伏を発表し、朝鮮半島が解放された。その後、世界は冷戦の地図へと分断された。",
+    "link": "ここで第二次世界大戦の地図は終了です — 次のシリーズへ続きます。",
+    "legend": [
+     "連合国",
+     "連合国占領地",
+     "ソ連占領地",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "ポツダム宣言 — 日本に無条件降伏を要求",
+      "short": "ポツダム",
+      "year": "1945",
+      "yearTxt": "1945年7月26日（会談 7.17～8.2）",
+      "place": "ポツダム（ベルリン近郊）",
+      "people": "米国・英国・中国 ↔ 日本",
+      "exam": "1945年7月26日のポツダム宣言で、連合国は日本に無条件降伏を要求し、拒否すれば「即時かつ完全な壊滅」を警告した。日本の鈴木首相は7月28日にこれを黙殺した。",
+      "link": "8月6日と9日、広島と長崎に原子爆弾が投下される。"
+     },
+     {
+      "name": "広島・長崎への原子爆弾",
+      "short": "原爆 8.6・8.9",
+      "year": "1945",
+      "yearTxt": "1945年8月6日 08:15 · 8月9日 11:02",
+      "place": "広島（「リトルボーイ」） · 長崎（「ファットマン」）",
+      "people": "米B-29 エノラ・ゲイ · ボックスカー ↔ 日本",
+      "exam": "1945年8月6日に広島へウラン型原爆、8月9日に長崎へプルトニウム型原爆が投下された。1945年末までに広島で約14万人、長崎で約7万～7万4千人が死亡したと推定される。",
+      "link": "同時期、ソ連が対日宣戦布告を行い、満州へ侵攻する。",
+      "vs": {
+       "atk": {
+        "who": "米B-29爆撃機",
+        "role": "原子爆弾投下（8月6日・9日）"
+       },
+       "def": {
+        "who": "日本",
+        "role": "都市被爆"
+       }
+      }
+     },
+     {
+      "name": "ソ連の対日宣戦布告・満州侵攻",
+      "short": "ソ連参戦",
+      "year": "1945",
+      "yearTxt": "1945年8月8日 17:00（モスクワ）宣戦布告 → 8月9日 0時直後侵攻",
+      "place": "満州（関東軍）",
+      "people": "ソ連軍約150万人 ↔ 日本関東軍",
+      "exam": "ソ連は1945年8月8日17時（モスクワ時間）に対日宣戦布告を通告し（発効は8月9日）、8月9日0時直後に約150万人が満州へ侵攻した。",
+      "link": "8月15日正午、天皇の玉音放送により日本が降伏を伝える。"
+     },
+     {
+      "name": "朝鮮半島の解放・ソウル朝鮮総督府調印式",
+      "short": "解放・ソウル 9.9",
+      "year": "1945",
+      "yearTxt": "1945年8月15日正午 玉音放送 → 9月9日 16:00 ソウル朝鮮総督府調印式",
+      "place": "朝鮮半島 · ソウル朝鮮総督府（38度線以南）",
+      "people": "ホッジ中将・キンケイド大将 ↔ 阿部信行総督・上月良夫・山口喜三郎",
+      "exam": "1945年8月15日正午の玉音放送で日本が降伏を伝え、朝鮮半島が解放された。9月9日16時、ソウルの朝鮮総督府で38度線以南の日本軍降伏調印式が行われた。",
+      "link": "朝鮮半島は38度線を境界に分断され、冷戦の地図へと入る。"
+     },
+     {
+      "name": "東京湾のUSSミズーリ号 — 降伏文書調印",
+      "short": "ミズーリ号 9.2",
+      "year": "1945",
+      "yearTxt": "1945年9月2日 午前9時頃（日本時間）",
+      "place": "東京湾 USSミズーリ号",
+      "people": "重光葵・梅津美治郎 ↔ マッカーサー元帥",
+      "exam": "1945年9月2日、東京湾の米戦艦USSミズーリ号で日本が降伏文書（Instrument of Surrender）に調印し、第二次世界大戦が終結した。",
+      "link": "戦後再編 — ドイツ・ベルリンの4ヶ国分割、国際連合創設、朝鮮半島の38度線分割。"
+     },
+     {
+      "name": "戦後再編 — 国際連合創設・ドイツ4分割・38度線",
+      "short": "戦後再編",
+      "year": "1945",
+      "yearTxt": "1945年 — 国際連合憲章 6月26日署名 · 10月24日発効",
+      "place": "ニューヨーク（国際連合） · ベルリン（4ヶ国分割） · 朝鮮半島38度線",
+      "people": "連合国51ヶ国の創設加盟国",
+      "exam": "戦後の世界は、ドイツ・ベルリンの4ヶ国分割統治、国際連合創設（10月24日発効）、朝鮮半島の38度線分割により再編され、冷戦の地図へと分断された。",
+      "link": "ここで第二次世界大戦の地図は終了です。"
+     }
+    ],
+    "reg": "グローバル"
+   }
+  ]
+ },
+ "zh-TW": {
+  "labels": {
+   "uk": "英國",
+   "ireland": "愛爾蘭",
+   "france": "法國",
+   "vichy": "自由區",
+   "germany": "德國",
+   "poland": "波蘭",
+   "eastprussia": "東普魯士",
+   "soviet": "蘇聯",
+   "italy": "義大利",
+   "spain": "西班牙",
+   "portugal": "葡萄牙",
+   "sweden": "瑞典",
+   "norway": "挪威",
+   "finland": "芬蘭",
+   "denmark": "丹麥",
+   "netherlands": "荷蘭",
+   "belgium": "比利時",
+   "switzerland": "瑞士",
+   "austria": "奧地利",
+   "czech": "捷克",
+   "slovakia": "斯洛伐克",
+   "hungary": "匈牙利",
+   "romania": "羅馬尼亞",
+   "bulgaria": "保加利亞",
+   "yugoslavia": "南斯拉夫",
+   "albania": "阿爾巴尼亞",
+   "greece": "希臘",
+   "turkey": "土耳其",
+   "baltic": "波羅的海三小國",
+   "libya": "利比亞",
+   "egypt": "埃及",
+   "algeria": "阿爾及利亞",
+   "morocco": "摩洛哥",
+   "crete": "克里特島",
+   "ap_japan": "日本",
+   "ap_korea": "朝鮮半島",
+   "ap_manchukuo": "滿洲國",
+   "ap_china": "中國",
+   "ap_siberia": "蘇聯",
+   "ap_mongolia": "蒙古",
+   "ap_indochina": "印度支那",
+   "ap_thailand": "泰國",
+   "ap_burma": "緬甸",
+   "ap_malaya": "馬來半島",
+   "ap_sumatra": "蘇門答臘",
+   "ap_java": "爪哇",
+   "ap_borneo": "婆羅洲",
+   "ap_sulawesi": "蘇拉威西",
+   "ap_newguinea": "紐幾內亞",
+   "ap_philippines": "菲律賓",
+   "ap_india": "印度",
+   "ap_australia": "澳大利亞",
+   "ap_alaska": "阿拉斯加",
+   "ap_hawaii": "夏威夷",
+   "ap_midway": "中途島",
+   "ap_sakhalin": "庫頁島",
+   "atl_usa": "美國",
+   "atl_atlantic": "大西洋",
+   "atl_europe": "歐洲",
+   "atl_britain": "英國",
+   "atl_title": "大西洋插圖 · 1941年",
+   "gl_usa": "美國",
+   "gl_ussr": "蘇聯",
+   "gl_china": "中國",
+   "gl_india": "印度",
+   "gl_europe": "歐洲",
+   "gl_africa": "非洲",
+   "gl_samerica": "南美洲",
+   "gl_australia": "澳大利亞",
+   "gl_manchuria": "滿洲"
+  },
+  "sealabs": [
+   "大西洋",
+   "北海",
+   "波羅的海",
+   "地中海",
+   "黑海",
+   "挪威海",
+   "太平洋",
+   "菲律賓海",
+   "南海",
+   "印度洋",
+   "鄂霍次克海",
+   "珊瑚海",
+   "太平洋",
+   "大西洋",
+   "印度洋",
+   "北極海"
+  ],
+  "flow": [
+   "開戰",
+   "西線",
+   "不列顛空戰",
+   "巴巴羅薩計畫",
+   "太平洋",
+   "中途島海戰",
+   "史達林格勒戰役",
+   "諾曼第登陸",
+   "德國投降",
+   "終戰"
+  ],
+  "fa": {
+   "entente": "同盟國",
+   "axis": "軸心國",
+   "neutral": "中立國",
+   "soviet": "蘇聯",
+   "vichy": "維希法國",
+   "occ": "佔領區",
+   "occSov": "蘇聯佔領",
+   "occAllied": "同盟國佔領"
+  },
+  "ui": {
+   "scene": "場景",
+   "pinWord": "圖釘",
+   "overview": "概覽",
+   "pinbarAria": "此場景的圖釘",
+   "keyPin": "核心圖釘",
+   "keyTakeaways": "重點整理",
+   "next": "繼續",
+   "quotePreview": "名言字幕預覽",
+   "tapHint": "點擊地圖上的數字圖釘即可查看事件說明",
+   "year": "年份",
+   "place": "地點",
+   "people": "人物",
+   "legendHide": "隱藏圖例",
+   "mapAria": "第二次世界大戰地圖",
+   "widePlay": "播放",
+   "wideStop": "停止",
+   "wideRate": "倍速",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "莫洛托夫-里賓特洛甫條約",
+     "1939年德國與蘇聯秘密簽署，約定瓜分波蘭的條約。"
+    ],
+    [
+     "石勒蘇益格-荷爾斯泰因號",
+     "1939年砲擊西盤半島（維斯特普拉特），揭開第二次世界大戰序幕的德國戰艦。"
+    ],
+    [
+     "假戰",
+     "1939年英法對德宣戰後，實際地面戰鬥極少的時期。"
+    ],
+    [
+     "華沙",
+     "1939年遭德蘇入侵並陷落的波蘭首都。"
+    ]
+   ],
+   "2": [
+    [
+     "黃色方案",
+     "1940年德國經由荷蘭、比利時等地進攻法國的軍事計畫。"
+    ],
+    [
+     "馬奇諾防線",
+     "法國為防禦德國入侵而建立的巨大防線，後遭德軍繞過而失效。"
+    ],
+    [
+     "敦克爾克撤退",
+     "1940年將被德軍包圍的33萬聯軍，動用民間船隻撤往英國的行動。"
+    ],
+    [
+     "維希法國",
+     "1940年法國陷落後，在德國影響下於南部建立的傀儡政府。"
+    ]
+   ],
+   "3": [
+    [
+     "德國空軍（納粹空軍）",
+     "不列顛空戰期間空襲英國的德國空軍部隊。"
+    ],
+    [
+     "鷹日",
+     "1940年德國空軍開始大規模攻擊英國本土工廠與機場的日子。"
+    ],
+    [
+     "倫敦大轟炸",
+     "1940年德國在不列顛空戰中集中轟炸倫敦，造成重大損害的事件。"
+    ],
+    [
+     "海獅計畫",
+     "德國為佔領英國本土而計畫的登陸行動，因空戰失敗而無限期推遲。"
+    ]
+   ],
+   "4": [
+    [
+     "巴巴羅薩計畫",
+     "1941年德國入侵蘇聯，開啟蘇德戰爭的作戰代號。"
+    ],
+    [
+     "列寧格勒",
+     "1941年起遭德軍包圍約872天，飽受苦難的蘇聯城市。"
+    ],
+    [
+     "颱風計畫",
+     "1941年德軍為佔領蘇聯首都莫斯科而發動的大規模攻勢。"
+    ],
+    [
+     "基輔",
+     "1941年德軍在巴巴羅薩計畫中攻陷的烏克蘭主要城市。"
+    ]
+   ],
+   "5": [
+    [
+     "珍珠港",
+     "1941年日本偷襲夏威夷美軍基地，引發太平洋戰爭的地點。"
+    ],
+    [
+     "富蘭克林·羅斯福",
+     "珍珠港事件後透過國會演說對日宣戰，決定參戰的美國總統。"
+    ],
+    [
+     "南方作戰",
+     "日本在太平洋戰爭初期為佔領東南亞與太平洋領土所發動的作戰。"
+    ],
+    [
+     "威爾斯親王號",
+     "1941年遭日軍攻擊而沉沒的英國最新銳戰艦。"
+    ]
+   ],
+   "6": [
+    [
+     "中途島海戰",
+     "1942年美國破譯日本密碼並獲勝，扭轉太平洋戰爭局勢的戰役。"
+    ],
+    [
+     "杜立德空襲",
+     "中途島海戰前，美國首次空襲日本本土，對日本造成震撼的事件。"
+    ],
+    [
+     "珊瑚海海戰",
+     "太平洋戰爭中首次僅由航空母艦交戰，無直接艦砲射擊的海戰。"
+    ],
+    [
+     "南雲忠一",
+     "中途島海戰時指揮日本艦隊，因美軍俯衝轟炸損失4艘航母的將領。"
+    ]
+   ],
+   "7": [
+    [
+     "史達林格勒戰役",
+     "1942年德軍遭蘇軍包圍並投降，東線戰局發生轉折的決定性戰役。"
+    ],
+    [
+     "天王星行動",
+     "蘇軍為在史達林格勒徹底包圍德國第6軍團而發動的大規模反攻行動。"
+    ],
+    [
+     "保盧斯",
+     "在史達林格勒戰役中指揮德國第6軍團，後向蘇軍投降的德國元帥。"
+    ],
+    [
+     "冬季風暴行動",
+     "曼斯坦為營救被圍的德國第6軍團而嘗試但失敗的救援行動。"
+    ]
+   ],
+   "8": [
+    [
+     "諾曼第登陸",
+     "1944年聯軍在法國海岸登陸，開闢西線並開始解放歐洲的作戰。"
+    ],
+    [
+     "奧馬哈海灘",
+     "諾曼第登陸時聯軍登陸的5個海灘中，戰鬥最激烈的地點。"
+    ],
+    [
+     "奧克角",
+     "登陸作戰中，美軍遊騎兵部隊攀爬30公尺懸崖並制伏德軍砲台的地點。"
+    ],
+    [
+     "眼鏡蛇行動",
+     "諾曼第登陸後，聯軍為突破德軍防線並向內陸進軍而發動的作戰。"
+    ]
+   ],
+   "9": [
+    [
+     "雅爾達會議",
+     "1945年美、英、蘇領袖會面，討論德國戰後處理與聯合國創立的會議。"
+    ],
+    [
+     "易北河會師",
+     "1945年美軍與蘇軍在德國本土首次會面，確認彼此進軍路線的日子。"
+    ],
+    [
+     "歐戰勝利紀念日",
+     "1945年5月8日，德國向聯軍無條件投降，歐洲戰事結束的日子。"
+    ],
+    [
+     "波茨坦會議",
+     "德國投降後，同盟國會面確定日本投降條件與戰後世界秩序的會議。"
+    ]
+   ],
+   "10": [
+    [
+     "波茨坦宣言",
+     "1945年同盟國要求日本無條件投降所發表的宣言。"
+    ],
+    [
+     "小男孩",
+     "1945年8月6日投下於日本廣島，人類史上首枚實戰原子彈。"
+    ],
+    [
+     "玉音放送",
+     "1945年8月15日日本天皇透過廣播宣布無條件投降的放送。"
+    ],
+    [
+     "密蘇里號",
+     "1945年9月2日日本正式簽署投降文件的美國戰艦。"
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "독일군 9.1": "德軍 9.1",
+   "슬로바키아 방면": "斯洛伐克方向",
+   "소련군 9.17": "蘇軍 9.17",
+   "5.10 서부 공세": "5.10 西線攻勢",
+   "기갑부대 5.20": "裝甲部隊 5.20",
+   "바다사자 작전": "海獅計畫",
+   "북부": "北部",
+   "중부": "中部",
+   "남부": "南部",
+   "소련군 12.5 역공": "蘇軍 12.5 反攻",
+   "진주만 기습 12.7": "珍珠港奇襲 12.7",
+   "필리핀 12.8": "菲律賓 12.8",
+   "말레이 12.8": "馬來 12.8",
+   "일본 기동부대": "日本機動部隊",
+   "미 제16·17기동부대": "美第16·17機動部隊",
+   "독일 6군": "德國第6軍團",
+   "독일군": "德軍",
+   "서방 연합군": "西方聯軍",
+   "소련군 베를린 공세 4.16": "蘇軍柏林攻勢 4.16",
+   "소련군 만주 침공 8.9": "蘇軍入侵滿洲 8.9"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "入侵波蘭",
+    "year": "1939.09",
+    "tagYear": "1939年9～10月",
+    "chip": "第二次世界大戰開戰",
+    "title": "入侵波蘭與第二次世界大戰開戰",
+    "headline": "1939.9.1 04:45 德國入侵波蘭 → 9.3 英法宣戰 → 9.17 蘇聯入侵東部 → 10.6 波蘭投降",
+    "lede": "德國戰艦石勒蘇益格-荷爾斯泰因號對但澤的西盤半島（維斯特普拉特）開火，第二次世界大戰爆發。德蘇兩國依據8月23日的秘密議定書瓜分波蘭，而西線則陷入靜止。",
+    "points": [
+     "1939.8.23 莫洛托夫-里賓特洛甫條約 — 透過秘密議定書協議瓜分東歐與波蘭",
+     "9.1 04:45 德國戰艦石勒蘇益格-荷爾斯泰因號砲擊西盤半島 — 開戰",
+     "9.3 英國(11:00)·法國(17:00)宣戰 — 無地面戰的「假戰」",
+     "9.17 蘇聯入侵波蘭東部 → 9.27 華沙陷落(9.28 投降文件) → 10.6 科茨戰役結束正規抵抗"
+    ],
+    "facts": [
+     [
+      "開戰",
+      "1939.9.1 04:45 — 砲擊但澤自由市西盤半島"
+     ],
+     [
+      "瓜分",
+      "8.23 秘密議定書 → 9.28 德蘇邊界與友好條約確立瓜分線"
+     ],
+     [
+      "結束",
+      "10.6 科茨戰役 — 波蘭正規軍抵抗結束，政府流亡"
+     ]
+    ],
+    "exam": "1939年9月1日德國入侵波蘭，第二次世界大戰爆發，波蘭遭德蘇兩國瓜分。",
+    "link": "下一場景：1940年5月德國西線攻勢 — 法國陷落與敦克爾克撤退",
+    "legend": [
+     "同盟國",
+     "軸心國",
+     "德國佔領",
+     "蘇聯佔領",
+     "蘇聯(1939~41.6)",
+     "中立國"
+    ],
+    "pins": [
+     {
+      "name": "莫洛托夫-里賓特洛甫條約 (莫斯科)",
+      "short": "莫斯科 8.23",
+      "year": "1939",
+      "yearTxt": "1939年8月23日",
+      "place": "莫斯科 — 克里姆林宮",
+      "people": "里賓特洛甫（德國外交部長） · 莫洛托夫（蘇聯外交人民委員）",
+      "exam": "德國與蘇聯透過互不侵犯條約與秘密議定書，協議瓜分東歐與波蘭。",
+      "link": "依據8月23日的秘密議定書，9月1日德國從西側、9月17日蘇聯從東側進入波蘭。",
+      "vs": {
+       "atk": {
+        "who": "德國",
+        "role": "互不侵犯條約·秘密議定書"
+       },
+       "def": {
+        "who": "蘇聯",
+        "role": "東歐勢力範圍瓜分協議"
+       }
+      }
+     },
+     {
+      "name": "但澤 · 西盤半島 — 開戰砲擊",
+      "short": "但澤 9.1",
+      "year": "1939",
+      "yearTxt": "1939年9月1日 04:45",
+      "place": "但澤自由市西盤半島（現格但斯克）",
+      "people": "德國戰艦石勒蘇益格-荷爾斯泰因號 → 波蘭守軍",
+      "exam": "1939年9月1日 04:45，德國戰艦石勒蘇益格-荷爾斯泰因號砲擊西盤半島，第二次世界大戰爆發。",
+      "link": "德軍越過國境，並以空軍轟炸波蘭城市。",
+      "vs": {
+       "atk": {
+        "who": "德軍",
+        "role": "全面入侵 (9.1)"
+       },
+       "def": {
+        "who": "波蘭軍",
+        "role": "防禦"
+       }
+      }
+     },
+     {
+      "name": "華沙陷落",
+      "short": "華沙 9.27",
+      "year": "1939",
+      "yearTxt": "1939年9月1日 ~ 9月27日 (9.28 投降文件)",
+      "place": "華沙",
+      "people": "德軍 ↔ 波蘭軍",
+      "exam": "經過大轟炸與包圍，1939年9月27日華沙陷落，9月28日簽署投降文件。",
+      "link": "9月28日德蘇邊界與友好條約確立了波蘭瓜分線。"
+     },
+     {
+      "name": "英法宣戰 (倫敦 · 巴黎)",
+      "short": "倫敦·巴黎 9.3",
+      "year": "1939",
+      "yearTxt": "1939年9月3日 (英國 11:00 · 法國 17:00)",
+      "place": "倫敦 · 巴黎",
+      "people": "英國 · 法國 → 德國",
+      "exam": "英法於9月3日對德宣戰，但西線並無大規模地面攻擊 — 「假戰」。",
+      "link": "在西線空虛之際，德國結束東線波蘭戰事後轉向西線。"
+     },
+     {
+      "name": "蘇聯入侵波蘭東部 (布列斯特 · 利沃夫)",
+      "short": "蘇聯入侵 9.17",
+      "year": "1939",
+      "yearTxt": "1939年9月17日 ~ 10月6日",
+      "place": "波蘭東部 (布列斯特 · 利沃夫)",
+      "people": "蘇軍 ↔ 波蘭軍",
+      "exam": "蘇聯於9月17日入侵波蘭東部以履行秘密議定書，10月6日科茨戰役後波蘭正規軍抵抗結束。",
+      "link": "波蘭西部成為德國佔領區，東部成為蘇聯佔領區。",
+      "vs": {
+       "atk": {
+        "who": "蘇軍",
+        "role": "東部入侵 (9.17)"
+       },
+       "def": {
+        "who": "波蘭軍",
+        "role": "兩面防禦"
+       }
+      }
+     }
+    ],
+    "reg": "歐洲"
+   },
+   {
+    "no": 2,
+    "step": "法國陷落",
+    "year": "1940.05",
+    "tagYear": "1940年5～6月",
+    "chip": "西線崩潰",
+    "title": "法國陷落與敦克爾克撤退",
+    "headline": "1940.5.10 德國西線攻勢 → 5.20 抵達阿布維爾 → 5.26~6.4 敦克爾克撤退33.8萬人 → 6.22 貢比涅停戰",
+    "lede": "敦克爾克是法國北部的港口城市。德軍裝甲部隊穿過阿登森林抵達英吉利海峽，聯軍撤往海上，法國於6月22日簽署停戰協定，分為北部佔領區與南部自由區。",
+    "points": [
+     "1940.5.10 德國西線攻勢（黃色方案） — 入侵荷蘭、比利時、盧森堡，同日邱吉爾就任英國首相",
+     "5.13~14 突破阿登森林 → 色當默茲河渡河繞過馬奇諾防線 · 5.20 抵達阿布維爾分割聯軍",
+     "5.26~6.4 敦克爾克撤退（發電機行動） — 動員民間船隻撤出338,226人（含約19.8萬名英軍）",
+     "6.14 不設防進入巴黎 → 6.22 貢比涅停戰（6.25 00:35生效） — 北部為德國佔領區，南部為自由區（7.10建立維希法國）"
+    ],
+    "facts": [
+     [
+      "撤退",
+      "敦克爾克 — 338,226人 (含約19.8萬名英軍，以及法、比、波等聯軍)"
+     ],
+     [
+      "停戰",
+      "6.22 簽署貢比涅停戰協定 → 6.25 00:35生效 (法國並非簽署「投降文件」而是停戰協定)"
+     ],
+     [
+      "區分",
+      "北部·西部 = 德國佔領區 / 南部 = 自由區(維希法國)"
+     ]
+    ],
+    "exam": "1940年5～6月德軍突破阿登森林抵達阿布維爾分割聯軍，敦克爾克撤出33.8萬人，但法國於6月22日在貢比涅停戰。",
+    "link": "下一場景：邁向英國本土的入侵威脅 — 不列顛空戰",
+    "legend": [
+     "同盟國",
+     "軸心國",
+     "德國佔領",
+     "維希法國(自由區)",
+     "中立國"
+    ],
+    "pins": [
+     {
+      "name": "突破阿登森林 · 色當默茲河渡河",
+      "short": "阿登·色當",
+      "year": "1940",
+      "yearTxt": "1940年5月10日 ~ 5月14日",
+      "place": "阿登森林 → 色當 (繞過馬奇諾防線)",
+      "people": "德國裝甲部隊 ↔ 法軍·英國遠征軍",
+      "exam": "突破被認為「坦克無法通過」的阿登森林，於5月13～14日在色當渡過默茲河，繞過了馬奇諾防線。",
+      "link": "裝甲部隊隨即向西方的英吉利海峽推進。",
+      "vs": {
+       "atk": {
+        "who": "德國裝甲部隊",
+        "role": "突破阿登"
+       },
+       "def": {
+        "who": "法軍·英軍",
+        "role": "防禦馬奇諾防線"
+       }
+      }
+     },
+     {
+      "name": "抵達阿布維爾 — 分割聯軍",
+      "short": "阿布維爾",
+      "year": "1940",
+      "yearTxt": "1940年5月20日",
+      "place": "阿布維爾 (英吉利海峽沿岸)",
+      "people": "德國裝甲部隊 ↔ 英國遠征軍·法軍",
+      "exam": "1940年5月20日德國裝甲部隊抵達英吉利海峽的阿布維爾，將英國遠征軍與法軍分割。",
+      "link": "英國遠征軍被逼向海邊的敦克爾克。"
+     },
+     {
+      "name": "敦克爾克撤退 — 發電機行動",
+      "short": "敦克爾克",
+      "year": "1940",
+      "yearTxt": "1940年5月26日 ~ 6月4日",
+      "place": "敦克爾克海灘",
+      "people": "英國遠征軍·法軍·比軍 ↔ 德軍",
+      "exam": "受困於敦克爾克的聯軍338,226人（含約19.8萬名英軍）透過動員軍艦與民間漁船的發電機行動，於5月26日至6月4日間撤往英國。",
+      "link": "邱吉爾首相於6月4日在下議院發表「我們將在海灘作戰」的演說。",
+      "vs": {
+       "atk": {
+        "who": "德軍",
+        "role": "海岸壓迫"
+       },
+       "def": {
+        "who": "聯軍",
+        "role": "撤退行動 (5.26~6.4)"
+       }
+      }
+     },
+     {
+      "name": "不設防進入巴黎",
+      "short": "巴黎",
+      "year": "1940",
+      "yearTxt": "1940年6月14日",
+      "place": "巴黎",
+      "people": "德軍 ↔ 法國政府(撤離巴黎)",
+      "exam": "法國政府宣布巴黎為不設防城市並撤離後，1940年6月14日德軍無血進入巴黎。",
+      "link": "法國於6月22日在貢比涅簽署停戰協定。"
+     },
+     {
+      "name": "貢比涅停戰 — 南部為自由區",
+      "short": "貢比涅",
+      "year": "1940",
+      "yearTxt": "1940年6月22日 (6.24 義大利停戰 · 6.25 00:35生效)",
+      "place": "貢比涅 (1918年停戰車廂再次使用)",
+      "people": "法國 ↔ 德國 (義大利 6.24)",
+      "exam": "1940年6月22日於貢比涅簽署停戰協定，北部與西部成為德國佔領區，南部成為自由區。維希法國於7月10日成立。",
+      "link": "下一場景：不列顛空戰 — 從空中阻擋入侵"
+     }
+    ],
+    "reg": "歐洲",
+    "quote": {
+     "who": "溫斯頓·邱吉爾",
+     "role": "英國首相",
+     "date": "1940.6.4",
+     "tag": "",
+     "cap": "1940.6.4 英國下議院 「戰爭局勢」 — 敦克爾克撤退完成當日",
+     "lines": [
+      "我們將在海灘作戰。 …",
+      "我們絕不投降。"
+     ]
+    }
+   },
+   {
+    "no": 3,
+    "step": "不列顛空戰",
+    "year": "1940.07",
+    "tagYear": "1940年7～10月",
+    "chip": "從空中阻擋入侵",
+    "title": "不列顛空戰 — 從空中阻擋入侵",
+    "headline": "1940.7.10 英吉利海峽空戰開始 → 8.13 「鷹日」 → 9.7 倫敦大轟炸 → 9.15 擊退 → 9.17 「海獅」無限期推遲 → 10.31 結束",
+    "lede": "佔領法國後，德國計畫入侵英國（海獅計畫），並以空軍攻擊南部基地與倫敦。英國皇家空軍（RAF）利用雷達與噴火、颶風戰鬥機成功防禦，希特勒被迫無限期推遲入侵。",
+    "points": [
+     "1940.7.10 德國空軍攻擊海峽運輸船與港口 — 不列顛空戰正式開始",
+     "8.13 「鷹日（Adlertag）」 — 利用雷達與攔截機防禦對RAF基地與工廠的大規模轟炸",
+     "9.7 倫敦大轟炸（閃電戰）開始 → 9.15 擊退最後一次大規模日間轟炸（不列顛空戰紀念日）",
+     "9.17 希特勒無限期推遲「海獅」計畫 → 10.31 空戰正式結束（夜間轟炸持續至1941.5.11）"
+    ],
+    "facts": [
+     [
+      "期間",
+      "1940.7.10 ~ 10.31 (英國官方標準) · 閃電戰 9.7~1941.5.11"
+     ],
+     [
+      "「少數人」",
+      "RAF官方2,945人（含13國志願飛行員） · 紀念館追悼牆2,941人 · 陣亡500人以上"
+     ],
+     [
+      "結果",
+      "9.17 「海獅」計畫無限期推遲 — 入侵英國計畫落空"
+     ]
+    ],
+    "exam": "1940年7～10月英國皇家空軍利用雷達與噴火、颶風戰鬥機阻擋了德國空軍的攻勢，希特勒無限期推遲了入侵英國的「海獅」計畫。",
+    "link": "下一場景：佔領西歐的德國將目光轉向東方的蘇聯 — 巴巴羅薩計畫",
+    "legend": [
+     "同盟國",
+     "軸心國",
+     "德國佔領",
+     "維希法國(自由區)",
+     "中立國"
+    ],
+    "pins": [
+     {
+      "name": "英吉利海峽 — 空戰開始",
+      "short": "英吉利海峽",
+      "year": "1940",
+      "yearTxt": "1940年7月10日",
+      "place": "英吉利海峽",
+      "people": "德國空軍 ↔ 英國皇家空軍(RAF)",
+      "exam": "1940年7月10日德國空軍攻擊海峽運輸船與港口，不列顛空戰正式開始。",
+      "link": "德國空軍將攻擊範圍擴大至英國南部的空軍基地與工廠。"
+     },
+     {
+      "name": "英國南部RAF基地 · 工廠 — 鷹日",
+      "short": "鷹日",
+      "year": "1940",
+      "yearTxt": "1940年8月13日",
+      "place": "英國南部 (RAF戰鬥機司令部基地·飛機工廠)",
+      "people": "德國空軍 ↔ RAF戰鬥機司令部",
+      "exam": "1940年8月13日「鷹日」，德國空軍大規模攻擊RAF基地與飛機工廠，但遭雷達與噴火、颶風戰鬥機阻擋。",
+      "link": "攻擊目標轉向倫敦，9月7日開始大轟炸。",
+      "vs": {
+       "atk": {
+        "who": "德國空軍",
+        "role": "基地·工廠轟炸 (8.13)"
+       },
+       "def": {
+        "who": "RAF戰鬥機司令部",
+        "role": "雷達·攔截防禦"
+       }
+      }
+     },
+     {
+      "name": "倫敦大轟炸 — 閃電戰開始",
+      "short": "倫敦",
+      "year": "1940",
+      "yearTxt": "1940年9月7日 (閃電戰 9.7~1941.5.11)",
+      "place": "倫敦",
+      "people": "德國空軍 ↔ 倫敦市民·RAF",
+      "exam": "1940年9月7日德國空軍將戰術改為轟炸倫敦。RAF基地的壓力暫時減輕，但市民傷亡增加。",
+      "link": "9月15日擊退德國最後一次大規模日間轟炸。"
+     },
+     {
+      "name": "不列顛空戰紀念日 — 擊退最後日間轟炸",
+      "short": "空戰紀念日",
+      "year": "1940",
+      "yearTxt": "1940年9月15日",
+      "place": "倫敦 · 英國南部",
+      "people": "RAF ↔ 德國空軍",
+      "exam": "1940年9月15日RAF擊退德國最後一次大規模日間轟炸。此日被稱為「不列顛空戰紀念日」。",
+      "link": "兩天後的9月17日，希特勒無限期推遲「海獅」計畫。"
+     },
+     {
+      "name": "海獅計畫無限期推遲 — 空戰結束",
+      "short": "推遲海獅",
+      "year": "1940",
+      "yearTxt": "1940年9月17日推遲 · 10月31日結束",
+      "place": "柏林 → 英吉利海峽",
+      "people": "希特勒(德國) — 「海獅(Operation Sea Lion)」",
+      "exam": "1940年9月17日希特勒無限期推遲入侵英國的「海獅」計畫，10月31日不列顛空戰正式結束。",
+      "link": "下一場景：巴巴羅薩計畫 — 蘇德戰爭的開始"
+     }
+    ],
+    "reg": "歐洲",
+    "quote": {
+     "who": "溫斯頓·邱吉爾",
+     "role": "英國首相",
+     "date": "1940.8.20",
+     "tag": "The Few",
+     "cap": "1940.8.20 英國下議院 「少數人」 — 守護不列顛空戰的RAF戰鬥機機組人員",
+     "lines": [
+      "在人類戰爭史上，從未有如此多的人",
+      "對如此少的人虧欠如此多。"
+     ]
+    }
+   },
+   {
+    "no": 4,
+    "step": "巴巴羅薩",
+    "year": "1941.06",
+    "tagYear": "1941年6～12月",
+    "chip": "蘇德戰爭開戰",
+    "title": "巴巴羅薩計畫 — 蘇德戰爭的開始",
+    "headline": "1941.6.22 凌晨約380萬軸心軍跨越2,900公里戰線入侵蘇聯 → 12.5 在莫斯科前停滯·蘇軍反攻",
+    "lede": "德國在撕毀德蘇互不侵犯條約不到兩年後入侵蘇聯。蘇聯自當日起加入同盟國陣營，戰爭擴大為涵蓋全歐洲的大規模地面戰。",
+    "points": [
+     "1941.6.22 03:15(德國時間) 德國、羅馬尼亞、芬蘭、匈牙利、義大利、斯洛伐克等軸心軍約380萬人，跨越2,900公里戰線入侵",
+     "3條軸線 — 北部(列寧格勒) · 中部(明斯克~斯摩棱斯克~莫斯科) · 南部(基輔·烏克蘭)",
+     "9.8 列寧格勒封鎖開始(872天，1944.1.27解除) · 9.19 基輔陷落",
+     "10.2 颱風計畫(莫斯科攻勢) → 12.5 蘇軍反攻開始，德軍進攻停滯"
+    ],
+    "facts": [
+     [
+      "規模",
+      "軸心軍約380萬人 · 戰線約2,900公里 (波羅的海~黑海)"
+     ],
+     [
+      "蘇聯加入",
+      "1941.6.22後蘇聯加入同盟國陣營 — 地圖色塊轉為同盟國藍色"
+     ],
+     [
+      "列寧格勒",
+      "1941.9.8封鎖 ~ 1944.1.27解除 — 約872天"
+     ]
+    ],
+    "exam": "1941年6月22日德國發動巴巴羅薩計畫入侵蘇聯，蘇德戰爭爆發，蘇聯加入同盟國陣營。",
+    "link": "下一場景：1941年12月珍珠港事件 — 太平洋戰爭的開始",
+    "legend": [
+     "同盟國",
+     "軸心國",
+     "軸心佔領",
+     "維希法國(自由區)",
+     "中立國"
+    ],
+    "pins": [
+     {
+      "name": "蘇聯西部國境 — 3條軸線入侵",
+      "short": "國境戰線 6.22",
+      "year": "1941",
+      "yearTxt": "1941年6月22日",
+      "place": "波羅的海~黑海約2,900公里戰線",
+      "people": "軸心軍約380萬人(德、羅、芬、匈、義、斯) ↔ 蘇軍",
+      "exam": "1941年6月22日凌晨，軸心軍約380萬人跨越2,900公里戰線入侵蘇聯 — 巴巴羅薩計畫。",
+      "link": "蘇聯加入同盟國陣營，德軍向列寧格勒、基輔、莫斯科推進。",
+      "vs": {
+       "atk": {
+        "who": "軸心軍約380萬人",
+        "role": "巴巴羅薩計畫"
+       },
+       "def": {
+        "who": "蘇軍",
+        "role": "國境防禦"
+       }
+      }
+     },
+     {
+      "name": "列寧格勒封鎖開始",
+      "short": "列寧格勒 9.8",
+      "year": "1941",
+      "yearTxt": "1941年9月8日 (1944.1.27解除)",
+      "place": "列寧格勒 (現聖彼得堡)",
+      "people": "德國北方集團軍 ↔ 蘇軍·市民",
+      "exam": "1941年9月8日列寧格勒陸路被封鎖，持續了872天的包圍（1944.1.27解除）。",
+      "link": "南部基輔陷落，中部開始莫斯科攻勢。"
+     },
+     {
+      "name": "基輔陷落",
+      "short": "基輔 9.19",
+      "year": "1941",
+      "yearTxt": "1941年9月19日",
+      "place": "基輔 (烏克蘭)",
+      "people": "德國南方集團軍 ↔ 蘇軍",
+      "exam": "1941年9月19日基輔陷落。烏克蘭糧倉與煤田落入德國手中。",
+      "link": "10月進軍至莫斯科前，但因冬季與蘇軍反攻而停滯。"
+     },
+     {
+      "name": "颱風計畫 — 在莫斯科前停滯",
+      "short": "莫斯科",
+      "year": "1941",
+      "yearTxt": "1941年10月2日 ~ 12月5日",
+      "place": "莫斯科郊外",
+      "people": "德國中央集團軍 ↔ 蘇軍",
+      "exam": "1941年10月2日開始的莫斯科攻勢（颱風計畫），於12月5日因蘇軍反攻而停滯。",
+      "link": "下一場景：珍珠港事件與太平洋戰爭",
+      "vs": {
+       "atk": {
+        "who": "德國中央集團軍",
+        "role": "颱風計畫 (10.2)"
+       },
+       "def": {
+        "who": "蘇軍",
+        "role": "12.5 反攻"
+       }
+      }
+     }
+    ],
+    "reg": "歐洲"
+   },
+   {
+    "no": 5,
+    "step": "珍珠港",
+    "year": "1941.12",
+    "tagYear": "1941年12月",
+    "chip": "太平洋戰爭爆發",
+    "title": "珍珠港事變與太平洋戰爭",
+    "headline": "1941年12月7日 07:48 日本偷襲珍珠港 → 12月8日 羅斯福演說與對日宣戰 → 日軍南方作戰 → 12月11日 德義對美宣戰",
+    "lede": "353架日本飛機偷襲夏威夷珍珠港，對美國太平洋艦隊造成重創。次日美國對日宣戰，同日日軍在亞洲當地時間進攻馬來亞、菲律賓與香港。",
+    "points": [
+     "1941年12月7日 07:48（夏威夷時間）6艘航母的353架飛機（第一波183架、第二波170架）偷襲珍珠港 — 兩小時內近2,400人死亡",
+     "美軍死亡2,403人（平民68人）、受傷1,178人、亞利桑那號戰艦沉沒（1,177人死亡）、188架飛機被毀",
+     "12月8日 羅斯福國會演說 → 對日宣戰 / 同日日軍進攻馬來亞（哥打巴魯）、菲律賓、香港與關島",
+     "12月10日 威爾斯親王號與反擊號沉沒 → 12月11日 德國與義大利對美宣戰"
+    ],
+    "facts": [
+     [
+      "珍珠港",
+      "1941年12月7日 07:48（夏威夷） — 美軍死亡2,403人 · 日本損失29架飛機"
+     ],
+     [
+      "日期",
+      "夏威夷時間12月7日 = 韓國與日本時間12月8日"
+     ],
+     [
+      "戰事擴大",
+      "12月11日 德國與義大利對美宣戰 — 戰爭擴大至全球"
+     ]
+    ],
+    "exam": "1941年12月7日日本偷襲珍珠港，美國於次日參戰，德國與義大利亦對美宣戰，戰爭演變為世界大戰。",
+    "link": "下一場景：1942年6月中途島海戰 — 太平洋戰局逆轉",
+    "legend": [
+     "同盟國",
+     "軸心國",
+     "日本佔領與駐軍",
+     "中立國"
+    ],
+    "pins": [
+     {
+      "name": "珍珠港事變（歐胡島，夏威夷）",
+      "short": "珍珠港 12.7",
+      "year": "1941",
+      "yearTxt": "1941年12月7日 07:48（夏威夷時間）",
+      "place": "夏威夷歐胡島珍珠港",
+      "people": "日本6艘航母353架飛機 ↔ 美國太平洋艦隊",
+      "exam": "1941年12月7日 07:48，353架日本飛機偷襲珍珠港，造成2,403名美軍死亡，亞利桑那號沉沒。",
+      "link": "次日美國對日宣戰，日軍同時向南方擴大攻勢。",
+      "vs": {
+       "atk": {
+        "who": "日本飛機353架",
+        "role": "偷襲（12.7 07:48）"
+       },
+       "def": {
+        "who": "美國太平洋艦隊",
+        "role": "基地遇襲"
+       }
+      }
+     },
+     {
+      "name": "羅斯福國會演說 · 對日宣戰",
+      "short": "華盛頓 12.8",
+      "year": "1941",
+      "yearTxt": "1941年12月8日 12:30（美東時間）",
+      "place": "華盛頓特區（插圖 — 美國本土）",
+      "people": "富蘭克林·羅斯福 ↔ 美國國會",
+      "exam": "1941年12月8日，羅斯福總統在國會發表演說後，美國對日宣戰（贊成票82:0與388:1）。",
+      "link": "隨著美國參戰，與英國、蘇聯組成的同盟國陣營正式成形。"
+     },
+     {
+      "name": "日本南方作戰 — 馬來亞 · 菲律賓 · 香港 · 關島",
+      "short": "南方作戰 12.8",
+      "year": "1941",
+      "yearTxt": "1941年12月8日（亞洲當地時間）",
+      "place": "哥打巴魯（馬來亞） · 菲律賓 · 香港 · 關島",
+      "people": "日軍 ↔ 英、美、荷殖民地軍",
+      "exam": "1941年12月8日亞洲當地時間，日軍登陸馬來半島（哥打巴魯）並進攻菲律賓、香港與關島。",
+      "link": "12月10日，英國戰艦威爾斯親王號與反擊號在馬來亞外海沉沒。",
+      "vs": {
+       "atk": {
+        "who": "日軍",
+        "role": "南方作戰（12.8）"
+       },
+       "def": {
+        "who": "英美荷軍",
+        "role": "殖民地防禦"
+       }
+      }
+     },
+     {
+      "name": "關丹海戰 — 威爾斯親王號與反擊號沉沒",
+      "short": "關丹 12.10",
+      "year": "1941",
+      "yearTxt": "1941年12月10日",
+      "place": "馬來亞外海（關丹）",
+      "people": "日本陸基航空隊 ↔ 英國遠東艦隊",
+      "exam": "1941年12月10日，英國戰艦威爾斯親王號與戰鬥巡洋艦反擊號遭日本陸基航空隊攻擊沉沒，海上霸權易手。",
+      "link": "12月11日，德國與義大利對美宣戰。"
+     },
+     {
+      "name": "德國與義大利對美宣戰",
+      "short": "柏林 12.11",
+      "year": "1941",
+      "yearTxt": "1941年12月11日",
+      "place": "柏林（插圖）",
+      "people": "德國 · 義大利 ↔ 美國",
+      "exam": "1941年12月11日，德國與義大利對美宣戰，同日美國亦對德義宣戰。",
+      "link": "下一場景：中途島海戰 — 太平洋戰局逆轉"
+     }
+    ],
+    "reg": "太平洋與東亞",
+    "quote": {
+     "who": "富蘭克林·羅斯福",
+     "role": "美國總統",
+     "date": "1941.12.8",
+     "tag": "",
+     "cap": "1941年12月8日 美國國會參眾兩院聯席會議「國恥日」演說",
+     "lines": [
+      "昨天，1941年12月7日，這一天將永遠成為國恥日，",
+      "美利堅合眾國遭到了日本帝國蓄意且突然的攻擊。"
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "中途島",
+    "year": "1942.06",
+    "tagYear": "1942年6月",
+    "chip": "太平洋戰局逆轉",
+    "title": "中途島海戰 — 太平洋戰局逆轉",
+    "headline": "1942年6月4日 10:20~10:25 美軍俯衝轟炸機重創赤城、加賀、蒼龍 → 6月5日飛龍沉沒、6月7日約克鎮號沉沒 → 日本損失4艘航母",
+    "lede": "日本派遣機動部隊前往太平洋中央的中途島環礁，但美國早已破解密碼並嚴陣以待。僅僅幾分鐘的俯衝轟炸，日本3艘航母陷入火海，太平洋戰局從此逆轉。",
+    "points": [
+     "1942年6月4日 04:30 南雲忠一發動中途島第一波攻擊 → 10:20~10:25 美軍SBD俯衝轟炸機對赤城、加賀、蒼龍發動致命一擊",
+     "美國海軍通訊情報處確認「AF = 中途島」 — 透過中途島淡水不足的偽裝電文驗證",
+     "6月5日飛龍號沉沒（自沉） · 6月7日約克鎮號沉沒 — 日本損失4艘航母、248架飛機、3,057人死亡 / 美軍損失1艘航母、約150架飛機、307人死亡",
+     "日期標註 — 標題6月4~7日（NHHC時間軸6月3~6日，各機構為6月3~7日） · 背景：4月18日杜立德空襲、5月4~8日珊瑚海海戰"
+    ],
+    "facts": [
+     [
+      "日本損失",
+      "4艘航母（赤城、加賀、蒼龍、飛龍） · 248架飛機 · 3,057人死亡"
+     ],
+     [
+      "美國損失",
+      "1艘航母（約克鎮號） · 約150架飛機 · 307人死亡"
+     ],
+     [
+      "指揮",
+      "日本聯合艦隊山本五十六 · 美國太平洋艦隊切斯特·尼米茲"
+     ]
+    ],
+    "exam": "1942年6月4日至7日的中途島海戰中，日本損失4艘航母，太平洋戰局轉向同盟國。",
+    "link": "下一場景：史達林格勒戰役 — 東線戰局逆轉",
+    "legend": [
+     "同盟國",
+     "軸心國",
+     "日本佔領",
+     "中立國"
+    ],
+    "pins": [
+     {
+      "name": "杜立德空襲 — 首次空襲日本本土",
+      "short": "東京 4.18",
+      "year": "1942",
+      "yearTxt": "1942年4月18日",
+      "place": "東京（從大黃蜂號航母起飛16架B-25）",
+      "people": "美國陸軍航空隊杜立德中校編隊",
+      "exam": "1942年4月18日，從大黃蜂號航母起飛的16架B-25轟炸機空襲東京等地，日本本土首次遇襲。",
+      "link": "日本為消滅美軍航母，決心發動中途島作戰。"
+     },
+     {
+      "name": "珊瑚海海戰 — 史上首次航母對決",
+      "short": "珊瑚海 5.4~8",
+      "year": "1942",
+      "yearTxt": "1942年5月4日 ~ 5月8日",
+      "place": "珊瑚海（澳洲東北方）",
+      "people": "美國第17特遣艦隊 ↔ 日本第5航空戰隊",
+      "exam": "1942年5月4日至8日，珊瑚海發生史上首次航母對決，日本進攻莫爾茲比港的計畫受阻。",
+      "link": "兩個月後，雙方在中途島投入4艘航母進行決戰。"
+     },
+     {
+      "name": "中途島環礁 — 10:20~10:25 3艘航母受重創",
+      "short": "中途島 6.4",
+      "year": "1942",
+      "yearTxt": "1942年6月4日 10:20~10:25",
+      "place": "中途島環礁（中太平洋）",
+      "people": "南雲忠一第1航空艦隊 ↔ 美國第16、17特遣艦隊（尼米茲）",
+      "exam": "1942年6月4日10時20分左右，美軍俯衝轟炸機在幾分鐘內重創赤城、加賀、蒼龍。美國透過密碼破解確認「AF = 中途島」。",
+      "link": "殘存的飛龍號發動反擊，但於6月5日沉沒。",
+      "vs": {
+       "atk": {
+        "who": "美國第16、17特遣艦隊",
+        "role": "俯衝轟炸（6.4 10:20）"
+       },
+       "def": {
+        "who": "日本第1航空艦隊",
+        "role": "3艘航母受創"
+       }
+      }
+     },
+     {
+      "name": "飛龍號與約克鎮號沉沒 — 太平洋戰局逆轉",
+      "short": "6.5~7 沉沒",
+      "year": "1942",
+      "yearTxt": "1942年6月5日 ~ 6月7日",
+      "place": "中途島海域",
+      "people": "日本4艘航母、248架飛機、3,057人死亡 / 美軍1艘航母、約150架飛機、307人死亡",
+      "exam": "1942年6月5日飛龍號、6月7日約克鎮號沉沒，日本損失4艘航母，太平洋戰局逆轉。",
+      "link": "下一場景：史達林格勒戰役 — 東線戰局逆轉"
+     }
+    ],
+    "reg": "太平洋與東亞"
+   },
+   {
+    "no": 7,
+    "step": "史達林格勒",
+    "year": "1942.07",
+    "tagYear": "1942年7月 ~ 1943年2月",
+    "chip": "東線戰局逆轉",
+    "title": "史達林格勒戰役 — 東線戰局逆轉",
+    "headline": "1942年7月17日戰役開始 → 8月23日抵達伏爾加河與大轟炸（9月13日展開巷戰） → 11月19~23日天王星行動包圍 → 1943年1月31日保盧斯投降 → 2月2日殘部投降",
+    "lede": "德國第6軍團抵達伏爾加河畔的史達林格勒，但蘇聯軍隊突破其薄弱側翼，將第6軍團徹底包圍。1943年1月31日保盧斯元帥投降，2月2日殘部投降，東線戰局從此逆轉。",
+    "points": [
+     "1942年7月17日戰役開始 — 8月23日德軍第6軍團抵達伏爾加河並發動大轟炸，9月13日起展開激烈巷戰（如巴甫洛夫大樓之戰）",
+     "11月19~23日天王星行動 — 突破薄弱的羅馬尼亞軍側翼，於卡拉奇與蘇維埃茨基會師，包圍第6軍團",
+     "12月12~23日冬季風暴行動 — 曼斯坦的救援攻勢在米什科瓦河（距包圍圈約48公里）受阻",
+     "1943年1月31日保盧斯元帥投降 → 2月2日北部包圍圈投降 — 俘虜約91,000人（含22名將領）"
+    ],
+    "facts": [
+     [
+      "期間",
+      "1942年7月 ~ 1943年2月（戰役起源1942年7月17日 · 巷戰與大轟炸始於8月23日）"
+     ],
+     [
+      "傷亡（估計）",
+      "俘虜約91,000人 · 軸心國傷亡約80萬人 · 蘇聯傷亡約110萬人"
+     ],
+     [
+      "轉捩點",
+      "史達林格勒戰役後，德軍在東線不斷向西撤退"
+     ]
+    ],
+    "exam": "1942年7月至1943年2月的史達林格勒戰役中，蘇軍包圍並殲滅德軍第6軍團，東線戰局逆轉。",
+    "link": "下一場景：1944年6月諾曼第登陸 — 西線戰局的基石",
+    "legend": [
+     "同盟國",
+     "軸心國",
+     "軸心國佔領區",
+     "維希法國（自由區）",
+     "中立國"
+    ],
+    "pins": [
+     {
+      "name": "德軍第6軍團抵達伏爾加河 · 大轟炸",
+      "short": "史達林格勒 8.23",
+      "year": "1942",
+      "yearTxt": "1942年8月23日（戰役起源7月17日）",
+      "place": "史達林格勒（現伏爾加格勒） — 8月23日展開巷戰與大轟炸",
+      "people": "德國第6軍團（保盧斯） ↔ 蘇聯第62軍團（崔可夫）",
+      "exam": "1942年8月23日，德軍第6軍團抵達伏爾加河並發動大轟炸，城市化為火海。戰役起源於7月17日，9月13日起展開巷戰。",
+      "link": "戰鬥演變為爭奪單棟建築的巷戰。",
+      "vs": {
+       "atk": {
+        "who": "德國第6軍團",
+        "role": "抵達伏爾加河與大轟炸（8.23）"
+       },
+       "def": {
+        "who": "蘇聯第62軍團",
+        "role": "巷戰防禦"
+       }
+      }
+     },
+     {
+      "name": "巴甫洛夫大樓 — 巷戰",
+      "short": "巴甫洛夫大樓",
+      "year": "1942",
+      "yearTxt": "1942年9月13日 ~ （巴甫洛夫大樓 9.27~11.25）",
+      "place": "史達林格勒市中心 · 伏爾加河西岸",
+      "people": "蘇聯第62軍團（第13近衛步兵師巴甫洛夫中士部隊） ↔ 德國第6軍團",
+      "exam": "1942年9月13日起市中心攻防戰開始，巴甫洛夫大樓成為爭奪單棟公寓巷戰的象徵。",
+      "link": "11月19日蘇軍突破側翼並包圍第6軍團。"
+     },
+     {
+      "name": "天王星行動 — 包圍第6軍團",
+      "short": "天王星 11.19~23",
+      "year": "1942",
+      "yearTxt": "1942年11月19日 ~ 11月23日",
+      "place": "卡拉奇 · 蘇維埃茨基（史達林格勒西南與南方）",
+      "people": "蘇聯西南、頓河、史達林格勒方面軍 ↔ 德國第6軍團、羅馬尼亞第3、4軍團",
+      "exam": "1942年11月19日至23日，蘇軍突破薄弱的羅馬尼亞軍側翼，於卡拉奇與蘇維埃茨基會師，徹底包圍德軍第6軍團。",
+      "link": "德軍發動救援，但在距包圍圈48公里處停滯。",
+      "vs": {
+       "atk": {
+        "who": "蘇軍",
+        "role": "側翼突破與包圍（11.19~23）"
+       },
+       "def": {
+        "who": "德國第6軍團",
+        "role": "被包圍"
+       }
+      }
+     },
+     {
+      "name": "冬季風暴行動 — 救援攻勢受阻",
+      "short": "冬季風暴",
+      "year": "1942",
+      "yearTxt": "1942年12月12日 ~ 12月23日",
+      "place": "米什科瓦河（距包圍圈約48公里）",
+      "people": "曼斯坦頓河集團軍 ↔ 蘇軍",
+      "exam": "1942年12月，曼斯坦發動的救援攻勢（冬季風暴行動）於12月19日抵達米什科瓦河，但於12月23日中斷。",
+      "link": "被包圍的第6軍團補給中斷，蘇軍不斷縮小包圍圈。"
+     },
+     {
+      "name": "保盧斯元帥投降 → 殘部投降",
+      "short": "投降",
+      "year": "1943",
+      "yearTxt": "1943年1月31日保盧斯投降 · 2月2日北部包圍圈投降",
+      "place": "史達林格勒包圍圈",
+      "people": "保盧斯元帥（第6軍團） → 施特雷克將軍（北部包圍圈）",
+      "exam": "1943年1月31日保盧斯元帥投降，2月2日殘部投降，戰役結束。俘虜約91,000人。",
+      "link": "下一場景：諾曼第登陸 — 西線戰局的基石"
+     }
+    ],
+    "reg": "歐洲"
+   },
+   {
+    "no": 8,
+    "step": "諾曼第",
+    "year": "1944.06",
+    "tagYear": "1944年6~8月",
+    "chip": "西線登陸",
+    "title": "諾曼第登陸 — 西線戰局的基石",
+    "headline": "1944年6月6日 D-Day 諾曼第5處海灘登陸（約15.6萬人） → 6月26日瑟堡 → 7月25日眼鏡蛇行動突破 → 8月25日巴黎解放",
+    "lede": "同盟國軍隊在一天內登陸諾曼第五處海灘並建立橋頭堡。儘管奧馬哈海灘傷亡慘重，但兩個月後巴黎獲得解放，德國開始面臨東西兩線夾擊。",
+    "points": [
+     "1944年6月6日凌晨 — 夜間空降約23,400人（美軍第82、101空降師，英軍第6空降師） → 06:30包含奧馬哈在內的5處海灘登陸（猶他、奧馬哈、黃金、朱諾、寶劍）",
+     "首日登陸約156,000人 · 艦艇約5,000艘 · 飛機約11,000架（作戰代號霸王行動，登陸階段為海王星行動）",
+     "07:11（延遲41分鐘）奧克角 — 美軍第2遊騎兵營225人攀登30公尺懸崖，僅約90人倖存",
+     "6月26日瑟堡陷落 → 7月25日眼鏡蛇行動 → 8月25日巴黎解放 · D-Day同盟國死亡約4,400人"
+    ],
+    "facts": [
+     [
+      "指揮",
+      "盟軍遠征軍最高司令艾森豪（四星上將，SCAEF） · 地面部隊蒙哥馬利"
+     ],
+     [
+      "規模",
+      "首日登陸約156,000人（含空降23,400人） · 艦艇約5,000艘 · 飛機約11,000架"
+     ],
+     [
+      "D-Day死亡",
+      "同盟國約4,400人（國家D-Day紀念基金會統計為4,436人）"
+     ]
+    ],
+    "exam": "1944年6月6日同盟國登陸諾曼第五處海灘，建立西線橋頭堡，並於8月25日解放巴黎。",
+    "link": "下一場景：雅爾達會議與德國投降 — 歐洲戰爭的終結",
+    "legend": [
+     "同盟國",
+     "軸心國",
+     "德國佔領區",
+     "中立國"
+    ],
+    "pins": [
+     {
+      "name": "諾曼第夜間空降",
+      "short": "空降",
+      "year": "1944",
+      "yearTxt": "1944年6月6日 00:00~",
+      "place": "諾曼第海灘後方",
+      "people": "美軍第82、101空降師，英軍第6空降師約23,400人",
+      "exam": "1944年6月6日凌晨，美軍第82、101空降師與英軍第6空降師約23,400人空降至諾曼第海灘後方，確保海灘兩翼。",
+      "link": "06:30五處海灘同時展開登陸。"
+     },
+     {
+      "name": "奧馬哈海灘 — 五處海灘同時登陸",
+      "short": "奧馬哈",
+      "year": "1944",
+      "yearTxt": "1944年6月6日 06:30",
+      "place": "諾曼第海灘（猶他、奧馬哈、黃金、朱諾、寶劍）",
+      "people": "美、英、加軍 ↔ 德國B集團軍",
+      "exam": "1944年6月6日06:30登陸諾曼第五處海灘，奧馬哈海灘因懸崖上的火力壓制傷亡最重（美軍傷亡約2,400人）。",
+      "link": "同盟國守住橋頭堡，並於7月透過眼鏡蛇行動突破。",
+      "vs": {
+       "atk": {
+        "who": "同盟國約156,000人",
+        "role": "諾曼第登陸（6.6）"
+       },
+       "def": {
+        "who": "德國B集團軍",
+        "role": "海岸防禦"
+       }
+      }
+     },
+     {
+      "name": "奧克角 — 攀登30公尺懸崖",
+      "short": "奧克角",
+      "year": "1944",
+      "yearTxt": "1944年6月6日 07:11（較預定延遲41分鐘）",
+      "place": "奧克角（奧馬哈海灘西側）",
+      "people": "美軍第2遊騎兵營225人 ↔ 德國砲兵陣地",
+      "exam": "1944年6月6日07:11，美軍第2遊騎兵營225人攀登30公尺懸崖。大砲已被移往內陸，約90人倖存。",
+      "link": "6月26日確保瑟堡港口。"
+     },
+     {
+      "name": "瑟堡陷落 — 確保港口",
+      "short": "瑟堡",
+      "year": "1944",
+      "yearTxt": "1944年6月26日",
+      "place": "瑟堡（科唐坦半島北端）",
+      "people": "美軍 ↔ 德軍",
+      "exam": "1944年6月26日佔領瑟堡並確保港口，但因德軍破壞設施，同盟國依賴人工港（桑樹港）。",
+      "link": "7月25日透過眼鏡蛇行動突破諾曼第。"
+     },
+     {
+      "name": "眼鏡蛇行動突破 → 巴黎解放",
+      "short": "巴黎解放",
+      "year": "1944",
+      "yearTxt": "1944年7月25日突破 → 8月25日巴黎解放",
+      "place": "聖洛 → 巴黎",
+      "people": "勒克萊爾法國第2裝甲師 · 美軍第4步兵師",
+      "exam": "1944年7月25日透過眼鏡蛇行動突破後，同盟國於8月25日解放巴黎。",
+      "link": "下一場景：雅爾達會議與德國投降"
+     }
+    ],
+    "reg": "歐洲",
+    "quote": {
+     "who": "德懷特·艾森豪",
+     "role": "盟軍遠征軍最高司令（SCAEF） · 四星上將",
+     "date": "1944.6.6",
+     "tag": "",
+     "cap": "1944年6月6日「當日命令」 — 前一日發布的盟軍遠征軍命令",
+     "lines": [
+      "全世界的目光都注視著你們。",
+      "所有熱愛自由的人們的希望與祈禱，與你們並肩作戰。"
+     ]
+    }
+   },
+   {
+    "no": 9,
+    "step": "德國投降",
+    "year": "1945.02",
+    "tagYear": "1945年2~5月",
+    "chip": "歐洲戰爭終結",
+    "title": "雅爾達會議與德國投降 — 歐洲戰爭的終結",
+    "headline": "1945年2月4~11日雅爾達會議 → 4月25日易北河會師 → 4月30日希特勒自殺 → 5月2日柏林投降 → 5月8日德國無條件投降（歐戰勝利紀念日）",
+    "lede": "羅斯福、邱吉爾與史達林在雅爾達達成協議，將德國劃分為4個佔領區並創立聯合國。美蘇軍隊在易北河會師，柏林陷落，5月8日德國無條件投降。",
+    "points": [
+     "1945年2月4~11日雅爾達會議（克里米亞利瓦迪亞宮） — 德國與柏林劃分為4個佔領區、創立聯合國、蘇聯對日參戰協議",
+     "4月25日美蘇軍隊在易北河托爾高會師 → 4月30日希特勒自殺 → 5月2日柏林守軍投降",
+     "5月7日 02:41 蘭斯簽署 → 5月8日 22:43 CET（蘇聯官方）卡爾斯霍斯特重新簽署 — 西方紀錄為CEST 5月9日 00:45左右（午夜前後）",
+     "5月8日 23:01 CET生效 — 5月8日歐戰勝利紀念日（美英），莫斯科時間5月9日為勝利紀念日 · 波茨坦會議於7月17日~8月2日舉行"
+    ],
+    "facts": [
+     [
+      "投降簽署",
+      "蘭斯 5月7日 02:41 → 卡爾斯霍斯特 5月8日 22:43 CET（蘇聯官方） / 西方紀錄 CEST 5月9日 00:45左右"
+     ],
+     [
+      "生效",
+      "1945年5月8日 23:01 CET — 歐戰勝利紀念日（莫斯科時間5月9日）"
+     ],
+     [
+      "分割",
+      "雅爾達會議達成佔領區與佔領原則協議 → 具體分割統治與政策於波茨坦會議（7月17日~8月2日）確定"
+     ]
+    ],
+    "exam": "1945年5月8日德國無條件投降，歐洲戰爭結束。雅爾達會議達成德國4個佔領區分割與創立聯合國的協議。",
+    "link": "下一場景：廣島與長崎原子彈、朝鮮半島解放、日本投降與戰後重組",
+    "legend": [
+     "同盟國",
+     "軸心國（投降前夕）",
+     "德國佔領區",
+     "中立國"
+    ],
+    "pins": [
+     {
+      "name": "雅爾達會議（利瓦迪亞宮）",
+      "short": "雅爾達 2.4~11",
+      "year": "1945",
+      "yearTxt": "1945年2月4日 ~ 2月11日",
+      "place": "克里米亞雅爾達 — 利瓦迪亞宮",
+      "people": "羅斯福 · 邱吉爾 · 史達林",
+      "exam": "1945年2月雅爾達會議達成德國與柏林4個佔領區分割、創立聯合國、蘇聯對日參戰（德國投降後2~3個月內）的協議。",
+      "link": "4月25日美蘇軍隊在易北河會師。"
+     },
+     {
+      "name": "易北河會師 — 托爾高美蘇軍會師",
+      "short": "易北河",
+      "year": "1945",
+      "yearTxt": "1945年4月25日",
+      "place": "易北河托爾高",
+      "people": "美軍 ↔ 蘇軍",
+      "exam": "1945年4月25日美蘇軍隊在易北河托爾高會師，德國本土被東西分割。",
+      "link": "4月30日希特勒自殺，5月2日柏林投降。"
+     },
+     {
+      "name": "柏林投降",
+      "short": "柏林",
+      "year": "1945",
+      "yearTxt": "1945年4月30日希特勒自殺 · 5月2日柏林投降",
+      "place": "柏林",
+      "people": "蘇軍 ↔ 德國柏林守軍",
+      "exam": "1945年4月30日希特勒自殺，5月2日柏林守軍投降。",
+      "link": "5月7~8日德國簽署投降文件。"
+     },
+     {
+      "name": "德國投降簽署 — 蘭斯 → 卡爾斯霍斯特",
+      "short": "投降簽署",
+      "year": "1945",
+      "yearTxt": "蘭斯 5.7 02:41 → 卡爾斯霍斯特 5.8 22:43 CET（蘇聯官方） / 西方紀錄 CEST 5.9 00:45左右 → 5.8 23:01 CET生效",
+      "place": "蘭斯（艾森豪司令部） → 柏林卡爾斯霍斯特",
+      "people": "約德爾大將（蘭斯） · 凱特爾元帥（卡爾斯霍斯特） ↔ 艾森豪·蘇軍",
+      "exam": "德國於5月7日在蘭斯、5月8日在柏林卡爾斯霍斯特簽署投降文件，並於5月8日 23:01 CET（中歐標準時間）生效。",
+      "link": "5月8日為歐洲的歐戰勝利紀念日（莫斯科時間5月9日）。"
+     },
+     {
+      "name": "波茨坦會議 — 戰後處理的確定",
+      "short": "波茨坦",
+      "year": "1945",
+      "yearTxt": "1945年7月17日 ~ 8月2日（波茨坦宣言 7.26）",
+      "place": "波茨坦（柏林近郊）",
+      "people": "杜魯門 · 史達林 · 邱吉爾 → 艾德禮",
+      "exam": "波茨坦會議確定德國4國分割統治（非軍事化、去納粹化、民主化、分權化）與奧德河-尼斯河線邊界，7月26日發表對日波茨坦宣言。",
+      "link": "下一場景：原子彈與日本投降，以及戰後地圖"
+     }
+    ],
+    "reg": "歐洲"
+   },
+   {
+    "no": 10,
+    "step": "原子彈與光復",
+    "year": "1945.07",
+    "tagYear": "1945年7~9月",
+    "chip": "戰爭終結與冷戰",
+    "title": "廣島與長崎原子彈、光復、日本投降與戰後重組",
+    "headline": "1945年7月26日波茨坦宣言 → 8月6日廣島、8月9日長崎原子彈 → 8月8~9日蘇聯參戰 → 8月15日光復與玉音放送 → 9月2日東京灣簽署 → 9月9日首爾簽署儀式",
+    "lede": "日本無視波茨坦宣言，隨後遭原子彈轟炸且蘇聯進軍滿洲，8月15日天皇透過廣播宣布投降。這也是朝鮮半島光復之日，9月2日在密蘇里號上簽署投降文件，戰爭結束。",
+    "points": [
+     "1945年7月26日波茨坦宣言（美英中） — 要求日本無條件投降，鈴木首相於7月28日發表「默殺」言論",
+     "8月6日 08:15 廣島（「小男孩」） · 8月9日 11:02 長崎（「胖子」）原子彈 — 截至1945年底，廣島約14萬人、長崎約7萬至7.4萬人死亡（估計）",
+     "8月8日 17:00（莫斯科）蘇聯對日宣戰 → 8月9日0時過後入侵滿洲（關東軍） · 8月15日正午玉音放送 — 朝鮮半島光復",
+     "9月2日東京灣密蘇里號簽署投降文件 → 9月9日 16:00於首爾朝鮮總督府舉行38度線以南日軍投降簽署儀式（阿部信行總督等）"
+    ],
+    "facts": [
+     [
+      "原子彈傷亡（估計）",
+      "廣島約14萬人（9萬~16.6萬） · 長崎約7萬~7.4萬人（6萬~8萬）"
+     ],
+     [
+      "投降時點",
+      "8月15日廣播宣布 → 9月2日文件簽署（密蘇里號） → 9月9日首爾朝鮮總督府簽署儀式"
+     ],
+     [
+      "戰後重組",
+      "德國與柏林4國分割 · 創立聯合國（10月24日生效） · 朝鮮半島38線分割 → 冷戰開始"
+     ]
+    ],
+    "exam": "原子彈（8月6日、8月9日）與蘇聯參戰（8月8日、8月9日）重疊，日本於8月15日宣布投降，朝鮮半島迎來光復。此後世界分裂為冷戰地圖。",
+    "link": "第二次世界大戰地圖到此結束 — 系列續作即將推出。",
+    "legend": [
+     "同盟國",
+     "同盟國佔領區",
+     "蘇聯佔領區",
+     "中立國"
+    ],
+    "pins": [
+     {
+      "name": "波茨坦宣言 — 要求日本無條件投降",
+      "short": "波茨坦",
+      "year": "1945",
+      "yearTxt": "1945年7月26日（會議 7.17~8.2）",
+      "place": "波茨坦（柏林近郊）",
+      "people": "美國、英國、中國 ↔ 日本",
+      "exam": "1945年7月26日波茨坦宣言中，同盟國要求日本無條件投降，並警告若拒絕將面臨「迅速而徹底的毀滅」。日本鈴木首相於7月28日表示默殺。",
+      "link": "8月6日與9日，廣島與長崎遭原子彈轟炸。"
+     },
+     {
+      "name": "廣島 · 長崎原子彈",
+      "short": "原子彈 8.6·8.9",
+      "year": "1945",
+      "yearTxt": "1945年8月6日 08:15 · 8月9日 11:02",
+      "place": "廣島（「小男孩」） · 長崎（「胖子」）",
+      "people": "美軍B-29艾諾拉·蓋號 · 博克斯卡號 ↔ 日本",
+      "exam": "1945年8月6日廣島遭鈾原子彈轟炸，8月9日長崎遭鈽原子彈轟炸。截至1945年底，廣島約14萬人、長崎約7萬至7.4萬人死亡。",
+      "link": "同時期蘇聯對日宣戰並進軍滿洲。",
+      "vs": {
+       "atk": {
+        "who": "美軍B-29轟炸機",
+        "role": "投下原子彈（8.6·8.9）"
+       },
+       "def": {
+        "who": "日本",
+        "role": "城市受核轟炸"
+       }
+      }
+     },
+     {
+      "name": "蘇聯對日宣戰 · 入侵滿洲",
+      "short": "蘇聯參戰",
+      "year": "1945",
+      "yearTxt": "1945年8月8日 17:00（莫斯科）宣戰 → 8月9日0時過後入侵",
+      "place": "滿洲（關東軍）",
+      "people": "蘇軍約150萬人 ↔ 日本關東軍",
+      "exam": "蘇聯於1945年8月8日17時（莫斯科時間）通告對日宣戰（8月9日生效），8月9日0時過後約150萬蘇軍入侵滿洲。",
+      "link": "8月15日正午天皇玉音放送宣布日本投降。"
+     },
+     {
+      "name": "朝鮮半島光復 · 首爾朝鮮總督府簽署儀式",
+      "short": "光復·首爾 9.9",
+      "year": "1945",
+      "yearTxt": "1945年8月15日正午玉音放送 → 9月9日 16:00首爾朝鮮總督府簽署儀式",
+      "place": "朝鮮半島 · 首爾朝鮮總督府（38度線以南）",
+      "people": "霍奇中將、金凱德上將 ↔ 阿部信行總督、上月良夫、山口喜三郎",
+      "exam": "1945年8月15日正午玉音放送宣布日本投降，朝鮮半島獲得解放（光復）。9月9日16時在首爾朝鮮總督府舉行38度線以南日軍投降簽署儀式。",
+      "link": "朝鮮半島以38線為界，進入冷戰地圖。"
+     },
+     {
+      "name": "東京灣密蘇里號 — 簽署投降文件",
+      "short": "密蘇里號 9.2",
+      "year": "1945",
+      "yearTxt": "1945年9月2日上午9時左右（日本時間）",
+      "place": "東京灣密蘇里號戰艦",
+      "people": "重光葵、梅津美治郎 ↔ 麥克阿瑟元帥",
+      "exam": "1945年9月2日，日本在東京灣的美國戰艦密蘇里號上簽署投降文件（Instrument of Surrender），第二次世界大戰結束。",
+      "link": "戰後重組 — 德國與柏林4國分割、創立聯合國、朝鮮半島38線分割。"
+     },
+     {
+      "name": "戰後重組 — 創立聯合國 · 德國4分割 · 38線",
+      "short": "戰後重組",
+      "year": "1945",
+      "yearTxt": "1945年 — 聯合國憲章6月26日簽署 · 10月24日生效",
+      "place": "紐約（聯合國） · 柏林（4國分割） · 朝鮮半島38線",
+      "people": "同盟國51個創始會員國",
+      "exam": "戰後世界重組為德國與柏林4國分割、創立聯合國（10月24日生效）、朝鮮半島38線分割，分裂為冷戰地圖。",
+      "link": "第二次世界大戰地圖到此結束。"
+     }
+    ],
+    "reg": "全球"
+   }
+  ]
+ },
+ "zh-CN": {
+  "labels": {
+   "uk": "英国",
+   "ireland": "爱尔兰",
+   "france": "法国",
+   "vichy": "自由区",
+   "germany": "德国",
+   "poland": "波兰",
+   "eastprussia": "东普鲁士",
+   "soviet": "苏联",
+   "italy": "意大利",
+   "spain": "西班牙",
+   "portugal": "葡萄牙",
+   "sweden": "瑞典",
+   "norway": "挪威",
+   "finland": "芬兰",
+   "denmark": "丹麦",
+   "netherlands": "荷兰",
+   "belgium": "比利时",
+   "switzerland": "瑞士",
+   "austria": "奥地利",
+   "czech": "捷克",
+   "slovakia": "斯洛伐克",
+   "hungary": "匈牙利",
+   "romania": "罗马尼亚",
+   "bulgaria": "保加利亚",
+   "yugoslavia": "南斯拉夫",
+   "albania": "阿尔巴尼亚",
+   "greece": "希腊",
+   "turkey": "土耳其",
+   "baltic": "波罗的海三国",
+   "libya": "利比亚",
+   "egypt": "埃及",
+   "algeria": "阿尔及利亚",
+   "morocco": "摩洛哥",
+   "crete": "克里特岛",
+   "ap_japan": "日本",
+   "ap_korea": "朝鲜半岛",
+   "ap_manchukuo": "满洲国",
+   "ap_china": "中国",
+   "ap_siberia": "苏联",
+   "ap_mongolia": "蒙古",
+   "ap_indochina": "印度支那",
+   "ap_thailand": "泰国",
+   "ap_burma": "缅甸",
+   "ap_malaya": "马来半岛",
+   "ap_sumatra": "苏门答腊",
+   "ap_java": "爪哇",
+   "ap_borneo": "婆罗洲",
+   "ap_sulawesi": "苏拉威西",
+   "ap_newguinea": "新几内亚",
+   "ap_philippines": "菲律宾",
+   "ap_india": "印度",
+   "ap_australia": "澳大利亚",
+   "ap_alaska": "阿拉斯加",
+   "ap_hawaii": "夏威夷",
+   "ap_midway": "中途岛",
+   "ap_sakhalin": "萨哈林岛",
+   "atl_usa": "美国",
+   "atl_atlantic": "大西洋",
+   "atl_europe": "欧洲",
+   "atl_britain": "英国",
+   "atl_title": "大西洋插图 · 1941年",
+   "gl_usa": "美国",
+   "gl_ussr": "苏联",
+   "gl_china": "中国",
+   "gl_india": "印度",
+   "gl_europe": "欧洲",
+   "gl_africa": "非洲",
+   "gl_samerica": "南美洲",
+   "gl_australia": "澳大利亚",
+   "gl_manchuria": "满洲"
+  },
+  "sealabs": [
+   "大西洋",
+   "北海",
+   "波罗的海",
+   "地中海",
+   "黑海",
+   "挪威海",
+   "太平洋",
+   "菲律宾海",
+   "南海",
+   "印度洋",
+   "鄂霍次克海",
+   "珊瑚海",
+   "太平洋",
+   "大西洋",
+   "印度洋",
+   "北冰洋"
+  ],
+  "flow": [
+   "开战",
+   "西线",
+   "不列颠空战",
+   "苏德战争",
+   "太平洋",
+   "中途岛海战",
+   "斯大林格勒战役",
+   "诺曼底登陆",
+   "德国投降",
+   "战争结束"
+  ],
+  "fa": {
+   "entente": "同盟国",
+   "axis": "轴心国",
+   "neutral": "中立国",
+   "soviet": "苏联",
+   "vichy": "维希法国",
+   "occ": "占领区",
+   "occSov": "苏联占领",
+   "occAllied": "同盟国占领"
+  },
+  "ui": {
+   "scene": "场景",
+   "pinWord": "图钉",
+   "overview": "概览",
+   "pinbarAria": "此场景的图钉",
+   "keyPin": "核心图钉",
+   "keyTakeaways": "核心总结",
+   "next": "接下来",
+   "quotePreview": "名言字幕预览",
+   "tapHint": "点击地图上的数字图钉即可查看事件说明",
+   "year": "年份",
+   "place": "地点",
+   "people": "人物",
+   "legendHide": "隐藏图例",
+   "mapAria": "第二次世界大战地图",
+   "widePlay": "播放",
+   "wideStop": "停止",
+   "wideRate": "倍速",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "莫洛托夫-里宾特洛甫条约",
+     "1939年德国与苏联秘密签署的瓜分波兰的条约。"
+    ],
+    [
+     "石勒苏益格-荷尔斯泰因号",
+     "1939年炮击西盘半岛（维斯特普拉特），标志着第二次世界大战爆发的德国战舰。"
+    ],
+    [
+     "假战",
+     "1939年英法对德宣战后，实际地面战斗极少的时期。"
+    ],
+    [
+     "华沙",
+     "1939年遭德苏入侵并陷落的波兰首都。"
+    ]
+   ],
+   "2": [
+    [
+     "黄色方案",
+     "1940年德国计划经由荷兰、比利时等国进攻法国的军事计划。"
+    ],
+    [
+     "马奇诺防线",
+     "法国为防御德国入侵而在边境修建的巨大防线，但被德军绕过并失效。"
+    ],
+    [
+     "敦刻尔克撤退",
+     "1940年将33万余名被德军包围的同盟国军队通过民用船只撤往英国的行动。"
+    ],
+    [
+     "维希法国",
+     "1940年法国陷落后，在德国影响下于南部建立的傀儡政府。"
+    ]
+   ],
+   "3": [
+    [
+     "德国空军（纳粹空军）",
+     "不列颠空战期间空袭英国的德国空军部队。"
+    ],
+    [
+     "鹰日",
+     "1940年德国空军开始大规模攻击英国本土工厂和机场的日子。"
+    ],
+    [
+     "伦敦大轰炸",
+     "1940年德国在不列颠空战期间对伦敦进行集中轰炸，造成巨大损失的事件。"
+    ],
+    [
+     "海狮计划",
+     "德国为占领英国本土而制定的计划，后因空战失败而无限期推迟。"
+    ]
+   ],
+   "4": [
+    [
+     "巴巴罗萨计划",
+     "1941年德国入侵苏联，开启苏德战争的作战代号。"
+    ],
+    [
+     "列宁格勒",
+     "1941年起被德军围困约872天，遭受巨大苦难的苏联城市。"
+    ],
+    [
+     "台风计划",
+     "1941年德军为占领苏联首都莫斯科而发动的总攻。"
+    ],
+    [
+     "基辅",
+     "1941年德军在巴巴罗萨计划中攻占的乌克兰主要城市。"
+    ]
+   ],
+   "5": [
+    [
+     "珍珠港",
+     "1941年日本偷袭夏威夷美军基地，引发太平洋战争的地点。"
+    ],
+    [
+     "富兰克林·罗斯福",
+     "珍珠港事件后通过国会演讲宣布对日宣战并决定参战的美国总统。"
+    ],
+    [
+     "南方作战",
+     "日本在太平洋战争初期为占领东南亚及太平洋领土而发动的作战。"
+    ],
+    [
+     "威尔士亲王号",
+     "1941年遭日军攻击而沉没的英国最新锐战舰。"
+    ]
+   ],
+   "6": [
+    [
+     "中途岛海战",
+     "1942年美国破译日本密码并获胜，扭转太平洋战争局势的战役。"
+    ],
+    [
+     "杜立德空袭",
+     "中途岛海战前，美国首次空袭日本本土，对日本造成冲击的事件。"
+    ],
+    [
+     "珊瑚海海战",
+     "太平洋战争中首次仅由航空母舰交战，无直接舰炮射击的海战。"
+    ],
+    [
+     "南云忠一",
+     "中途岛海战时指挥日本舰队，因美军俯冲轰炸导致4艘航母沉没的提督。"
+    ]
+   ],
+   "7": [
+    [
+     "斯大林格勒战役",
+     "1942年德军被苏军包围并投降，东线局势发生逆转的决定性战役。"
+    ],
+    [
+     "天王星行动",
+     "苏军为在斯大林格勒彻底包围德国第6集团军而发动的反攻作战。"
+    ],
+    [
+     "保卢斯",
+     "在斯大林格勒战役中指挥德国第6集团军，后向苏军投降的德国元帅。"
+    ],
+    [
+     "冬季风暴行动",
+     "曼施坦因试图营救被围困的德国第6集团军但失败的救援作战。"
+    ]
+   ],
+   "8": [
+    [
+     "诺曼底登陆",
+     "1944年同盟国在法国海岸登陆，开辟西线并开始解放欧洲的作战。"
+    ],
+    [
+     "奥马哈海滩",
+     "诺曼底登陆时同盟国登陆的5个海滩中战斗最惨烈的地方。"
+    ],
+    [
+     "奥克角",
+     "登陆作战中，美军游骑兵部队攀爬30米悬崖并压制德军炮台的地点。"
+    ],
+    [
+     "眼镜蛇行动",
+     "诺曼底登陆后，同盟国为突破德军防线向内陆进军而发动的作战。"
+    ]
+   ],
+   "9": [
+    [
+     "雅尔塔会议",
+     "1945年美英苏领导人聚首，讨论德国战后处理及联合国创建的会议。"
+    ],
+    [
+     "易北河会师",
+     "1945年美军与苏军在德国本土首次会面并确认彼此进军路线的日子。"
+    ],
+    [
+     "欧战胜利纪念日",
+     "1945年5月8日，德国向同盟国无条件投降，欧洲战争结束的日子。"
+    ],
+    [
+     "波茨坦会议",
+     "德国投降后，同盟国聚首确定日本投降条件及战后世界秩序的会议。"
+    ]
+   ],
+   "10": [
+    [
+     "波茨坦宣言",
+     "1945年同盟国要求日本无条件投降而发表的宣言。"
+    ],
+    [
+     "小男孩",
+     "1945年8月6日投向日本广岛，人类历史上首枚实战原子弹。"
+    ],
+    [
+     "玉音放送",
+     "1945年8月15日日本天皇通过广播宣布无条件投降的广播。"
+    ],
+    [
+     "密苏里号",
+     "1945年9月2日日本正式签署投降书的美国战舰。"
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "독일군 9.1": "德军 9.1",
+   "슬로바키아 방면": "斯洛伐克方向",
+   "소련군 9.17": "苏军 9.17",
+   "5.10 서부 공세": "5.10 西线攻势",
+   "기갑부대 5.20": "装甲部队 5.20",
+   "바다사자 작전": "海狮计划",
+   "북부": "北部",
+   "중부": "中部",
+   "남부": "南部",
+   "소련군 12.5 역공": "苏军 12.5 反攻",
+   "진주만 기습 12.7": "珍珠港偷袭 12.7",
+   "필리핀 12.8": "菲律宾 12.8",
+   "말레이 12.8": "马来 12.8",
+   "일본 기동부대": "日本机动部队",
+   "미 제16·17기동부대": "美第16·17机动部队",
+   "독일 6군": "德国第6集团军",
+   "독일군": "德军",
+   "서방 연합군": "西方同盟国",
+   "소련군 베를린 공세 4.16": "苏军柏林攻势 4.16",
+   "소련군 만주 침공 8.9": "苏军入侵满洲 8.9"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "入侵波兰",
+    "year": "1939.09",
+    "tagYear": "1939年9～10月",
+    "chip": "第二次世界大战开战",
+    "title": "入侵波兰与第二次世界大战开战",
+    "headline": "1939.9.1 04:45 德国入侵波兰 → 9.3 英法宣战 → 9.17 苏联入侵东部 → 10.6 波兰投降",
+    "lede": "德国战舰石勒苏益格-荷尔斯泰因号在但泽的西盘半岛（维斯特普拉特）打响了第一炮，第二次世界大战爆发。德国与苏联按照8月23日的秘密议定书将波兰东西瓜分，西线则处于静止状态。",
+    "points": [
+     "1939.8.23 莫洛托夫-里宾特洛甫条约 — 通过秘密议定书达成瓜分东欧及波兰的协议",
+     "9.1 04:45 德国战舰石勒苏益格-荷尔斯泰因号炮击西盘半岛 — 开战",
+     "9.3 英国(11:00)·法国(17:00)宣战 — 无地面战斗的“假战”",
+     "9.17 苏联入侵波兰东部 → 9.27 华沙陷落(9.28签署投降书) → 10.6 科茨战役后正规抵抗结束"
+    ],
+    "facts": [
+     [
+      "开战",
+      "1939.9.1 04:45 — 但泽自由市西盘半岛炮击"
+     ],
+     [
+      "瓜分",
+      "8.23 秘密议定书 → 9.28 德苏边境友好条约确定瓜分线"
+     ],
+     [
+      "结束",
+      "10.6 科茨战役 — 波兰正规军抵抗结束，政府流亡"
+     ]
+    ],
+    "exam": "1939年9月1日德国入侵波兰，第二次世界大战爆发，波兰被德苏东西瓜分。",
+    "link": "下一场景：1940年5月德国西线攻势 — 法国陷落与敦刻尔克撤退",
+    "legend": [
+     "同盟国",
+     "轴心国",
+     "德国占领",
+     "苏联占领",
+     "苏联(1939~41.6)",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "莫洛托夫-里宾特洛甫条约 (莫斯科)",
+      "short": "莫斯科 8.23",
+      "year": "1939",
+      "yearTxt": "1939年8月23日",
+      "place": "莫斯科 — 克里姆林宫",
+      "people": "里宾特洛甫(德国外交部长) · 莫洛托夫(苏联外交人民委员)",
+      "exam": "德国与苏联通过互不侵犯条约及秘密议定书，达成瓜分东欧与波兰的协议。",
+      "link": "按照8月23日的秘密议定书，9月1日德国从西侧、9月17日苏联从东侧进入波兰。",
+      "vs": {
+       "atk": {
+        "who": "德国",
+        "role": "互不侵犯条约·秘密议定书"
+       },
+       "def": {
+        "who": "苏联",
+        "role": "东欧势力范围瓜分协议"
+       }
+      }
+     },
+     {
+      "name": "但泽 · 西盘半岛 — 开战炮击",
+      "short": "但泽 9.1",
+      "year": "1939",
+      "yearTxt": "1939年9月1日 04:45",
+      "place": "但泽自由市西盘半岛（现格但斯克）",
+      "people": "德国战舰石勒苏益格-荷尔斯泰因号 → 波兰守军",
+      "exam": "1939年9月1日 04:45，德国战舰石勒苏益格-荷尔斯泰因号炮击西盘半岛，第二次世界大战爆发。",
+      "link": "德军越过边境，并出动空军轰炸波兰城市。",
+      "vs": {
+       "atk": {
+        "who": "德军",
+        "role": "全面入侵 (9.1)"
+       },
+       "def": {
+        "who": "波兰军",
+        "role": "防御"
+       }
+      }
+     },
+     {
+      "name": "华沙陷落",
+      "short": "华沙 9.27",
+      "year": "1939",
+      "yearTxt": "1939年9月1日 ~ 9月27日 (9.28 投降书)",
+      "place": "华沙",
+      "people": "德军 ↔ 波兰军",
+      "exam": "经过大轰炸与包围，1939年9月27日华沙陷落，9月28日签署投降书。",
+      "link": "9月28日德苏边境友好条约确定了波兰瓜分线。"
+     },
+     {
+      "name": "英法宣战 (伦敦 · 巴黎)",
+      "short": "伦敦·巴黎 9.3",
+      "year": "1939",
+      "yearTxt": "1939年9月3日 (英国 11:00 · 法国 17:00)",
+      "place": "伦敦 · 巴黎",
+      "people": "英国 · 法国 → 德国",
+      "exam": "英法于9月3日对德宣战，但西线未发生大规模地面攻击 — “假战”。",
+      "link": "在西线空虚之际，德国结束东线波兰战事，转而向西。"
+     },
+     {
+      "name": "苏联入侵波兰东部 (布列斯特 · 利沃夫)",
+      "short": "苏联入侵 9.17",
+      "year": "1939",
+      "yearTxt": "1939年9月17日 ~ 10月6日",
+      "place": "波兰东部 (布列斯特 · 利沃夫)",
+      "people": "苏军 ↔ 波兰军",
+      "exam": "苏联于9月17日入侵波兰东部以履行秘密议定书，10月6日科茨战役后波兰正规军抵抗结束。",
+      "link": "波兰西部成为德国占领区，东部成为苏联占领区。",
+      "vs": {
+       "atk": {
+        "who": "苏军",
+        "role": "东部入侵 (9.17)"
+       },
+       "def": {
+        "who": "波兰军",
+        "role": "双线防御"
+       }
+      }
+     }
+    ],
+    "reg": "欧洲"
+   },
+   {
+    "no": 2,
+    "step": "法国陷落",
+    "year": "1940.05",
+    "tagYear": "1940年5～6月",
+    "chip": "西线崩溃",
+    "title": "法国陷落与敦刻尔克撤退",
+    "headline": "1940.5.10 德国西线攻势 → 5.20 抵达阿布维尔 → 5.26~6.4 敦刻尔克撤退33.8万人 → 6.22 贡比涅停战",
+    "lede": "敦刻尔克是法国北部的港口城市。德军装甲部队穿过阿登森林抵达英吉利海峡，同盟国军队撤向大海，法国于6月22日通过停战协定分为北部占领区和南部自由区。",
+    "points": [
+     "1940.5.10 德国西线攻势(黄色方案) — 入侵荷兰、比利时、卢森堡，同日丘吉尔就任英国首相",
+     "5.13~14 突破阿登森林 → 色当默兹河渡河绕过马奇诺防线 · 5.20 抵达阿布维尔切断同盟国军队",
+     "5.26~6.4 敦刻尔克撤退(发电机行动) — 动员民用船只撤出338,226人(含约19.8万英军)",
+     "6.14 不设防进入巴黎 → 6.22 贡比涅停战(6.25 00:35生效) — 北部为德国占领区，南部为自由区(维希法国，7.10成立)"
+    ],
+    "facts": [
+     [
+      "撤退",
+      "敦刻尔克 — 338,226人 (含约19.8万英军，以及法、比、波等同盟国军队)"
+     ],
+     [
+      "停战",
+      "6.22 贡比涅签署 → 6.25 00:35生效 (法国签署的是停战协定而非“投降书”)"
+     ],
+     [
+      "区分",
+      "北部·西部 = 德国占领区 / 南部 = 自由区(维希法国)"
+     ]
+    ],
+    "exam": "1940年5~6月德军突破阿登森林抵达阿布维尔切断同盟国军队，敦刻尔克撤出33.8万人，但法国于6月22日在贡比涅停战。",
+    "link": "下一场景：威胁英国本土的入侵 — 不列颠空战",
+    "legend": [
+     "同盟国",
+     "轴心国",
+     "德国占领",
+     "维希法国(自由区)",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "突破阿登森林 · 色当默兹河渡河",
+      "short": "阿登·色当",
+      "year": "1940",
+      "yearTxt": "1940年5月10日 ~ 5月14日",
+      "place": "阿登森林 → 色当 (绕过马奇诺防线)",
+      "people": "德国装甲部队 ↔ 法军·英国远征军",
+      "exam": "突破了“坦克无法通过”的阿登森林，5月13~14日在色当渡过默兹河，绕过了马奇诺防线。",
+      "link": "装甲部队随即向西直奔英吉利海峡。",
+      "vs": {
+       "atk": {
+        "who": "德国装甲部队",
+        "role": "突破阿登"
+       },
+       "def": {
+        "who": "法军·英军",
+        "role": "马奇诺防线防御"
+       }
+      }
+     },
+     {
+      "name": "抵达阿布维尔 — 切断同盟国军队",
+      "short": "阿布维尔",
+      "year": "1940",
+      "yearTxt": "1940年5月20日",
+      "place": "阿布维尔 (英吉利海峡沿岸)",
+      "people": "德国装甲部队 ↔ 英国远征军·法军",
+      "exam": "1940年5月20日，德国装甲部队抵达英吉利海峡的阿布维尔，切断了英国远征军与法军的联系。",
+      "link": "英国远征军被挤向海边的敦刻尔克。"
+     },
+     {
+      "name": "敦刻尔克撤退 — 发电机行动",
+      "short": "敦刻尔克",
+      "year": "1940",
+      "yearTxt": "1940年5月26日 ~ 6月4日",
+      "place": "敦刻尔克海滩",
+      "people": "英国远征军·法军·比军 ↔ 德军",
+      "exam": "被困在敦刻尔克的338,226名同盟国军队(含约19.8万英军)通过军舰和民用渔船动员的发电机行动，于5月26日至6月4日撤往英国。",
+      "link": "丘吉尔首相于6月4日在下议院发表“我们将在海滩战斗”的演讲。",
+      "vs": {
+       "atk": {
+        "who": "德军",
+        "role": "海岸压迫"
+       },
+       "def": {
+        "who": "同盟国军队",
+        "role": "撤退行动 (5.26~6.4)"
+       }
+      }
+     },
+     {
+      "name": "不设防进入巴黎",
+      "short": "巴黎",
+      "year": "1940",
+      "yearTxt": "1940年6月14日",
+      "place": "巴黎",
+      "people": "德军 ↔ 法国政府(撤离巴黎)",
+      "exam": "法国政府宣布巴黎为不设防城市并撤离后，1940年6月14日德军不战而入。",
+      "link": "法国于6月22日在贡比涅签署停战协定。"
+     },
+     {
+      "name": "贡比涅停战 — 南部为自由区",
+      "short": "贡比涅",
+      "year": "1940",
+      "yearTxt": "1940年6月22日 (6.24 意大利停战 · 6.25 00:35生效)",
+      "place": "贡比涅 (沿用1918年停战车厢)",
+      "people": "法国 ↔ 德国 (意大利 6.24)",
+      "exam": "1940年6月22日在贡比涅签署停战协定，北部·西部为德国占领区，南部为自由区。维希法国于7月10日成立。",
+      "link": "下一场景：不列颠空战 — 在空中阻挡入侵"
+     }
+    ],
+    "reg": "欧洲",
+    "quote": {
+     "who": "温斯顿·丘吉尔",
+     "role": "英国首相",
+     "date": "1940.6.4",
+     "tag": "",
+     "cap": "1940.6.4 英国下议院 「战争局势」 — 敦刻尔克撤退完成当日",
+     "lines": [
+      "我们将在海滩战斗。……",
+      "我们绝不投降。"
+     ]
+    }
+   },
+   {
+    "no": 3,
+    "step": "不列颠空战",
+    "year": "1940.07",
+    "tagYear": "1940年7～10月",
+    "chip": "在空中阻挡入侵",
+    "title": "不列颠空战 — 在空中阻挡入侵",
+    "headline": "1940.7.10 英吉利海峡空战开始 → 8.13 “鹰日” → 9.7 伦敦大轰炸 → 9.15 击退 → 9.17 “海狮”无限期推迟 → 10.31 结束",
+    "lede": "占领法国后，德国以入侵英国(海狮计划)为目标，出动空军攻击南部基地和伦敦。英国皇家空军(RAF)利用雷达和喷火、飓风战斗机进行防御，希特勒最终无限期推迟了入侵。",
+    "points": [
+     "1940.7.10 德国空军攻击海峡运输船·港口 — 不列颠空战正式开始",
+     "8.13 “鹰日(Adlertag)” — 利用雷达和拦截机防御对RAF基地·工厂的大规模空袭",
+     "9.7 伦敦大轰炸(闪电战)开始 → 9.15 击退最后一次大规模日间空袭(不列颠空战纪念日)",
+     "9.17 希特勒无限期推迟“海狮”计划 → 10.31 空战正式结束 (夜间轰炸持续至1941.5.11)"
+    ],
+    "facts": [
+     [
+      "期间",
+      "1940.7.10 ~ 10.31 (英国官方标准) · 闪电战 9.7~1941.5.11"
+     ],
+     [
+      "“少数人(The Few)”",
+      "RAF官方2,945人(含13国志愿飞行员) · 纪念馆追悼墙2,941人 · 阵亡500人以上"
+     ],
+     [
+      "结果",
+      "9.17 “海狮”计划无限期推迟 — 入侵英国流产"
+     ]
+    ],
+    "exam": "1940年7~10月，英国皇家空军利用雷达和喷火、飓风战斗机阻挡了德国空军的攻势，希特勒无限期推迟了入侵英国的“海狮”计划。",
+    "link": "下一场景：占领西欧的德国将目光转向东方的苏联 — 巴巴罗萨计划",
+    "legend": [
+     "同盟国",
+     "轴心国",
+     "德国占领",
+     "维希法国(自由区)",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "英吉利海峡 — 空战开始",
+      "short": "英吉利海峡",
+      "year": "1940",
+      "yearTxt": "1940年7月10日",
+      "place": "英吉利海峡",
+      "people": "德国空军 ↔ 英国皇家空军(RAF)",
+      "exam": "1940年7月10日，德国空军攻击海峡运输船和港口，不列颠空战正式开始。",
+      "link": "德国空军将攻击范围扩大到英国南部的空军基地和工厂。"
+     },
+     {
+      "name": "英国南部RAF基地 · 工厂 — 鹰日",
+      "short": "鹰日",
+      "year": "1940",
+      "yearTxt": "1940年8月13日",
+      "place": "英国南部 (RAF战斗机司令部基地·飞机工厂)",
+      "people": "德国空军 ↔ RAF战斗机司令部",
+      "exam": "1940年8月13日“鹰日”，德国空军大规模攻击RAF基地和飞机工厂，但被雷达和喷火、飓风战斗机阻挡。",
+      "link": "攻击目标转为伦敦，9月7日大轰炸开始。",
+      "vs": {
+       "atk": {
+        "who": "德国空军",
+        "role": "基地·工厂空袭 (8.13)"
+       },
+       "def": {
+        "who": "RAF战斗机司令部",
+        "role": "雷达·拦截防御"
+       }
+      }
+     },
+     {
+      "name": "伦敦大轰炸 — 闪电战开始",
+      "short": "伦敦",
+      "year": "1940",
+      "yearTxt": "1940年9月7日 (闪电战 9.7~1941.5.11)",
+      "place": "伦敦",
+      "people": "德国空军 ↔ 伦敦市民·RAF",
+      "exam": "1940年9月7日，德国空军将战术改为轰炸伦敦。虽然RAF基地压力暂时减轻，但市民伤亡增加。",
+      "link": "9月15日德国最后一次大规模日间空袭被击退。"
+     },
+     {
+      "name": "不列颠空战纪念日 — 击退最后一次日间空袭",
+      "short": "空战纪念日",
+      "year": "1940",
+      "yearTxt": "1940年9月15日",
+      "place": "伦敦 · 英国南部",
+      "people": "RAF ↔ 德国空军",
+      "exam": "1940年9月15日，RAF击退了德国最后一次大规模日间空袭。这一天被称为“不列颠空战纪念日”。",
+      "link": "两天后的9月17日，希特勒无限期推迟了“海狮”计划。"
+     },
+     {
+      "name": "海狮计划无限期推迟 — 空战结束",
+      "short": "推迟海狮",
+      "year": "1940",
+      "yearTxt": "1940年9月17日推迟 · 10月31日结束",
+      "place": "柏林 → 英吉利海峡",
+      "people": "希特勒(德国) — “海狮(Operation Sea Lion)”",
+      "exam": "1940年9月17日，希特勒无限期推迟了入侵英国的作战“海狮”，10月31日不列颠空战正式结束。",
+      "link": "下一场景：巴巴罗萨计划 — 苏德战争的开始"
+     }
+    ],
+    "reg": "欧洲",
+    "quote": {
+     "who": "温斯顿·丘吉尔",
+     "role": "英国首相",
+     "date": "1940.8.20",
+     "tag": "少数人(The Few)",
+     "cap": "1940.8.20 英国下议院 「少数人」 — 守卫不列颠空战的RAF战斗机机组人员",
+     "lines": [
+      "在人类战争史上，从未有如此多的人",
+      "对如此少的人亏欠如此多。"
+     ]
+    }
+   },
+   {
+    "no": 4,
+    "step": "巴巴罗萨",
+    "year": "1941.06",
+    "tagYear": "1941年6～12月",
+    "chip": "苏德战争开战",
+    "title": "巴巴罗萨计划 — 苏德战争的开始",
+    "headline": "1941.6.22 凌晨约380万轴心国军队跨越2900公里战线入侵苏联 → 12.5 在莫斯科前停滞·苏军反攻",
+    "lede": "德国在撕毁德苏互不侵犯条约不到两年后入侵苏联。苏联自此加入同盟国阵营，战争演变为覆盖整个欧洲的大规模地面战。",
+    "points": [
+     "1941.6.22 03:15(德国时间) 德国、罗马尼亚、芬兰、匈牙利、意大利、斯洛伐克等轴心国约380万军队，跨越2900公里战线入侵",
+     "3条轴线 — 北部(列宁格勒) · 中部(明斯克~斯摩棱斯克~莫斯科) · 南部(基辅·乌克兰)",
+     "9.8 列宁格勒封锁开始(872天，1944.1.27解除) · 9.19 基辅陷落",
+     "10.2 台风计划(莫斯科攻势) → 12.5 苏军反攻开始，德军进军停滞"
+    ],
+    "facts": [
+     [
+      "规模",
+      "轴心国约380万军队 · 战线约2900公里 (波罗的海~黑海)"
+     ],
+     [
+      "苏联加入",
+      "1941.6.22后苏联加入同盟国阵营 — 地图色块转为同盟国蓝色"
+     ],
+     [
+      "列宁格勒",
+      "1941.9.8封锁 ~ 1944.1.27解除 — 约872天"
+     ]
+    ],
+    "exam": "1941年6月22日德国通过巴巴罗萨计划入侵苏联，苏德战争爆发，苏联加入同盟国阵营。",
+    "link": "下一场景：1941年12月珍珠港事件 — 太平洋战争的开始",
+    "legend": [
+     "同盟国",
+     "轴心国",
+     "轴心国占领",
+     "维希法国(自由区)",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "苏联西部边境 — 3条轴线入侵",
+      "short": "边境战线 6.22",
+      "year": "1941",
+      "yearTxt": "1941年6月22日",
+      "place": "波罗的海~黑海约2900公里战线",
+      "people": "轴心国约380万军队(德、罗、芬、匈、意、斯) ↔ 苏军",
+      "exam": "1941年6月22日凌晨，轴心国约380万军队跨越2900公里战线入侵苏联 — 巴巴罗萨计划。",
+      "link": "苏联加入同盟国阵营，德军向列宁格勒、基辅、莫斯科进军。",
+      "vs": {
+       "atk": {
+        "who": "轴心国约380万军队",
+        "role": "巴巴罗萨计划"
+       },
+       "def": {
+        "who": "苏军",
+        "role": "边境防御"
+       }
+      }
+     },
+     {
+      "name": "列宁格勒封锁开始",
+      "short": "列宁格勒 9.8",
+      "year": "1941",
+      "yearTxt": "1941年9月8日 (1944.1.27解除)",
+      "place": "列宁格勒 (现圣彼得堡)",
+      "people": "德国北方集团军 ↔ 苏军·市民",
+      "exam": "1941年9月8日列宁格勒陆路被封锁，872天的围困开始(1944.1.27解除)。",
+      "link": "南部基辅陷落，中部莫斯科攻势开始。"
+     },
+     {
+      "name": "基辅陷落",
+      "short": "基辅 9.19",
+      "year": "1941",
+      "yearTxt": "1941年9月19日",
+      "place": "基辅 (乌克兰)",
+      "people": "德国南方集团军 ↔ 苏军",
+      "exam": "1941年9月19日基辅陷落。乌克兰的粮仓和煤田落入德国手中。",
+      "link": "10月进军至莫斯科前，但因冬季和苏军反攻而停滞。"
+     },
+     {
+      "name": "台风计划 — 在莫斯科前停滞",
+      "short": "莫斯科",
+      "year": "1941",
+      "yearTxt": "1941年10月2日 ~ 12月5日",
+      "place": "莫斯科郊外",
+      "people": "德国中央集团军 ↔ 苏军",
+      "exam": "1941年10月2日开始的莫斯科攻势(台风计划)于12月5日因苏军反攻而停滞。",
+      "link": "下一场景：珍珠港事件与太平洋战争",
+      "vs": {
+       "atk": {
+        "who": "德国中央集团军",
+        "role": "台风计划 (10.2)"
+       },
+       "def": {
+        "who": "苏军",
+        "role": "12.5 反攻"
+       }
+      }
+     }
+    ],
+    "reg": "欧洲"
+   },
+   {
+    "no": 5,
+    "step": "珍珠港",
+    "year": "1941.12",
+    "tagYear": "1941年12月",
+    "chip": "太平洋战争爆发",
+    "title": "珍珠港事件与太平洋战争",
+    "headline": "1941.12.7 07:48 日本偷袭珍珠港 → 12.8 罗斯福演讲·对日宣战 → 日本南方作战 → 12.11 德意对美宣战",
+    "lede": "353架日本飞机偷袭夏威夷珍珠港，重创美国太平洋舰队。次日美国对日宣战，同日日本军队在亚洲当地时间向马来亚、菲律宾、香港发起进攻。",
+    "points": [
+     "1941.12.7 07:48（夏威夷时间）6艘航母的353架飞机（第一波183架+第二波170架）偷袭珍珠港 — 两小时内近2,400人死亡",
+     "美方死亡2,403人（平民68人）·受伤1,178人·亚利桑那号战列舰沉没（1,177人死亡）·188架飞机被毁",
+     "12.8 罗斯福国会演讲 → 对日宣战 / 同日日本军队进攻马来亚（哥打巴鲁）、菲律宾、香港、关岛",
+     "12.10 威尔士亲王号与反击号沉没 → 12.11 德国、意大利对美宣战"
+    ],
+    "facts": [
+     [
+      "珍珠港",
+      "1941.12.7 07:48（夏威夷） — 美方死亡2,403人 · 日本损失29架飞机"
+     ],
+     [
+      "日期",
+      "夏威夷时间12.7 = 韩国·日本时间12.8"
+     ],
+     [
+      "战事扩大",
+      "12.11 德国、意大利对美宣战 — 战争扩大至全球"
+     ]
+    ],
+    "exam": "1941年12月7日日本偷袭珍珠港后，美国于次日参战，德国与意大利也对美宣战，战争演变为世界大战。",
+    "link": "下一场景：1942年6月中途岛海战 — 太平洋战局逆转",
+    "legend": [
+     "同盟国",
+     "轴心国",
+     "日本占领·驻军",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "珍珠港事件（欧胡岛，夏威夷）",
+      "short": "珍珠港 12.7",
+      "year": "1941",
+      "yearTxt": "1941年12月7日 07:48（夏威夷时间）",
+      "place": "夏威夷欧胡岛珍珠港",
+      "people": "日本6艘航母及353架飞机 ↔ 美国太平洋舰队",
+      "exam": "1941年12月7日07:48，353架日本飞机偷袭珍珠港，导致2,403名美军死亡，亚利桑那号战列舰沉没。",
+      "link": "次日美国对日宣战，日本军队向南方扩大进攻。",
+      "vs": {
+       "atk": {
+        "who": "日本353架飞机",
+        "role": "偷袭（12.7 07:48）"
+       },
+       "def": {
+        "who": "美国太平洋舰队",
+        "role": "基地遇袭"
+       }
+      }
+     },
+     {
+      "name": "罗斯福国会演讲 · 对日宣战",
+      "short": "华盛顿 12.8",
+      "year": "1941",
+      "yearTxt": "1941年12月8日 12:30（美国东部时间）",
+      "place": "华盛顿特区（插图 — 美国本土）",
+      "people": "富兰克林·罗斯福 ↔ 美国国会",
+      "exam": "1941年12月8日，罗斯福总统在国会发表演讲后，美国对日宣战（投票结果82:0 · 388:1）。",
+      "link": "随着美国参战，与英国、苏联共同组成了同盟国阵营。"
+     },
+     {
+      "name": "日本南方作战 — 马来亚 · 菲律宾 · 香港 · 关岛",
+      "short": "南方作战 12.8",
+      "year": "1941",
+      "yearTxt": "1941年12月8日（亚洲当地时间）",
+      "place": "哥打巴鲁（马来亚） · 菲律宾 · 香港 · 关岛",
+      "people": "日本军队 ↔ 英、美、荷殖民地军队",
+      "exam": "1941年12月8日亚洲当地时间，日本军队登陆马来半岛（哥打巴鲁）并进攻菲律宾、香港和关岛。",
+      "link": "12月10日，英国战列舰威尔士亲王号与反击号在马来亚海域沉没。",
+      "vs": {
+       "atk": {
+        "who": "日本军队",
+        "role": "南方作战（12.8）"
+       },
+       "def": {
+        "who": "英美荷联军",
+        "role": "殖民地防御"
+       }
+      }
+     },
+     {
+      "name": "关丹海战 — 威尔士亲王号与反击号沉没",
+      "short": "关丹 12.10",
+      "year": "1941",
+      "yearTxt": "1941年12月10日",
+      "place": "马来亚海域（关丹）",
+      "people": "日本陆基航空队 ↔ 英国远东舰队",
+      "exam": "1941年12月10日，英国战列舰威尔士亲王号和战列巡洋舰反击号遭日本陆基航空队攻击沉没，海上霸权易手。",
+      "link": "12月11日，德国与意大利对美宣战。"
+     },
+     {
+      "name": "德国·意大利对美宣战",
+      "short": "柏林 12.11",
+      "year": "1941",
+      "yearTxt": "1941年12月11日",
+      "place": "柏林（插图）",
+      "people": "德国 · 意大利 ↔ 美国",
+      "exam": "1941年12月11日，德国与意大利对美宣战，同日美国也对德、意宣战。",
+      "link": "下一场景：中途岛海战 — 太平洋战局逆转"
+     }
+    ],
+    "reg": "太平洋·东亚",
+    "quote": {
+     "who": "富兰克林·罗斯福",
+     "role": "美国总统",
+     "date": "1941.12.8",
+     "tag": "",
+     "cap": "1941.12.8 美国国会参众两院联席会议「国耻日」演讲",
+     "lines": [
+      "昨天，1941年12月7日，这个日子将永远成为国耻日，",
+      "美利坚合众国遭到了日本帝国蓄谋已久的突然袭击。"
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "中途岛",
+    "year": "1942.06",
+    "tagYear": "1942年6月",
+    "chip": "太平洋战局逆转",
+    "title": "中途岛海战 — 太平洋战局逆转",
+    "headline": "1942.6.4 10:20~10:25 美军俯冲轰炸机重创赤城、加贺、苍龙 → 6.5 飞龙、6.7 约克城号沉没 → 日本损失4艘航母",
+    "lede": "日本派遣机动部队前往太平洋中心的中途岛环礁，但美国已破译密码严阵以待。仅凭几分钟的俯冲轰炸，日本3艘航母起火，太平洋战局由此逆转。",
+    "points": [
+     "1942.6.4 04:30 南云忠一发动中途岛第一波攻击 → 10:20~10:25 美军SBD俯冲轰炸机对赤城、加贺、苍龙实施致命打击",
+     "美国海军通信情报局确认“AF=中途岛” — 通过中途岛淡水不足的伪装电报进行验证",
+     "6.5 飞龙沉没（自沉） · 6.7 约克城号沉没 — 日本损失4艘航母·248架飞机·3,057人死亡 / 美方损失1艘航母·约150架飞机·307人死亡",
+     "时间标注 — 标题6.4~6.7（NHHC时间线6.3~6，各机构为6.3~6.7） · 背景：4.18 杜立德空袭，5.4~8 珊瑚海海战"
+    ],
+    "facts": [
+     [
+      "日本损失",
+      "4艘航母（赤城·加贺·苍龙·飞龙） · 248架飞机 · 3,057人死亡"
+     ],
+     [
+      "美国损失",
+      "1艘航母（约克城号） · 约150架飞机 · 307人死亡"
+     ],
+     [
+      "指挥",
+      "日本联合舰队山本五十六 · 美国太平洋舰队切斯特·尼米兹"
+     ]
+    ],
+    "exam": "1942年6月4日至7日的中途岛海战中，日本损失了4艘航母，太平洋战局向同盟国一方逆转。",
+    "link": "下一场景：斯大林格勒战役 — 东线战局逆转",
+    "legend": [
+     "同盟国",
+     "轴心国",
+     "日本占领",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "杜立德空袭 — 首次空袭日本本土",
+      "short": "东京 4.18",
+      "year": "1942",
+      "yearTxt": "1942年4月18日",
+      "place": "东京（从大黄蜂号航母起飞16架B-25）",
+      "people": "美国陆军航空队杜立德中校编队",
+      "exam": "1942年4月18日，从大黄蜂号航母起飞的16架B-25轰炸机空袭了东京等地，日本本土首次遇袭。",
+      "link": "日本为消灭美国航母，决定实施中途岛作战。"
+     },
+     {
+      "name": "珊瑚海海战 — 首次航母对航母海战",
+      "short": "珊瑚海 5.4~8",
+      "year": "1942",
+      "yearTxt": "1942年5月4日 ~ 5月8日",
+      "place": "珊瑚海（澳大利亚东北部）",
+      "people": "美国第17特混编队 ↔ 日本第5航空战队",
+      "exam": "1942年5月4日至8日，珊瑚海海战是世界上首次航母间对决，日本对莫尔兹比港的登陆企图被阻止。",
+      "link": "两个月后，在中途岛有4艘航母同时交战。"
+     },
+     {
+      "name": "中途岛环礁 — 10:20~10:25 3艘航母受重创",
+      "short": "中途岛 6.4",
+      "year": "1942",
+      "yearTxt": "1942年6月4日 10:20~10:25",
+      "place": "中途岛环礁（中太平洋）",
+      "people": "南云忠一第一航空舰队 ↔ 美国第16·17特混编队（尼米兹）",
+      "exam": "1942年6月4日10时20分左右，美军俯冲轰炸机在几分钟内重创赤城、加贺、苍龙。美国通过密码破译确认“AF=中途岛”。",
+      "link": "剩余的飞龙号进行反击，但于6月5日沉没。",
+      "vs": {
+       "atk": {
+        "who": "美国第16·17特混编队",
+        "role": "俯冲轰炸（6.4 10:20）"
+       },
+       "def": {
+        "who": "日本第一航空舰队",
+        "role": "3艘航母受袭"
+       }
+      }
+     },
+     {
+      "name": "飞龙号·约克城号沉没 — 太平洋战局逆转",
+      "short": "6.5~7 沉没",
+      "year": "1942",
+      "yearTxt": "1942年6月5日 ~ 6月7日",
+      "place": "中途岛海域",
+      "people": "日本4艘航母·248架飞机·3,057人死亡 / 美方1艘航母·约150架飞机·307人死亡",
+      "exam": "1942年6月5日飞龙号、6月7日约克城号沉没，日本损失4艘航母，太平洋战局逆转。",
+      "link": "下一场景：斯大林格勒战役 — 东线战局逆转"
+     }
+    ],
+    "reg": "太平洋·东亚"
+   },
+   {
+    "no": 7,
+    "step": "斯大林格勒",
+    "year": "1942.07",
+    "tagYear": "1942年7月 ~ 1943年2月",
+    "chip": "东线战局逆转",
+    "title": "斯大林格勒战役 — 东线战局逆转",
+    "headline": "1942.7.17 战役开始 → 8.23 抵达伏尔加河·大轰炸（9.13起巷战） → 11.19~23 天王星行动包围 → 1943.1.31 保卢斯投降 → 2.2 残部投降",
+    "lede": "德国第6集团军抵达伏尔加河畔的斯大林格勒，但苏军突破其薄弱侧翼，将第6集团军彻底包围。1943年1月31日保卢斯元帅投降，2月2日残部投降，东线战局由此逆转。",
+    "points": [
+     "1942.7.17 战役开始 — 8.23 德第6集团军抵达伏尔加河并大轰炸，9.13起展开激烈巷战（如巴甫洛夫大楼等）",
+     "11.19~23 天王星行动 — 突破薄弱的罗马尼亚军队侧翼，在卡拉奇·苏维埃茨基会师，包围第6集团军",
+     "12.12~23 冬季风暴行动 — 曼施坦因的救援进攻在米什科瓦河（距包围圈约48公里）受阻",
+     "1943.1.31 保卢斯元帅投降 → 2.2 北部包围圈投降 — 俘虏约91,000人（含22名将军）"
+    ],
+    "facts": [
+     [
+      "期间",
+      "1942.07~1943.02（战役起源1942.7.17 · 巷战与大轰炸始于8.23）"
+     ],
+     [
+      "伤亡（估计）",
+      "俘虏约91,000人 · 轴心国伤亡约80万人 · 苏联伤亡约110万人"
+     ],
+     [
+      "转折点",
+      "斯大林格勒战役后，德军在东线持续向西撤退"
+     ]
+    ],
+    "exam": "1942年7月至1943年2月的斯大林格勒战役中，苏军包围并歼灭了德军第6集团军，东线战局逆转。",
+    "link": "下一场景：1944年6月诺曼底登陆 — 西线战局基石",
+    "legend": [
+     "同盟国",
+     "轴心国",
+     "轴心国占领",
+     "维希法国（自由区）",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "德第6集团军抵达伏尔加河 · 大轰炸",
+      "short": "斯大林格勒 8.23",
+      "year": "1942",
+      "yearTxt": "1942年8月23日（战役起源7.17）",
+      "place": "斯大林格勒（现伏尔加格勒） — 巷战与大轰炸始于8.23",
+      "people": "德第6集团军（保卢斯） ↔ 苏第62集团军（崔可夫）",
+      "exam": "1942年8月23日，德第6集团军抵达伏尔加河，大轰炸使城市化为火海。战役起源于7月17日，9月13日起进入全面巷战。",
+      "link": "战斗演变为争夺每一栋建筑的巷战。",
+      "vs": {
+       "atk": {
+        "who": "德第6集团军",
+        "role": "抵达伏尔加河·大轰炸（8.23）"
+       },
+       "def": {
+        "who": "苏第62集团军",
+        "role": "巷战防御"
+       }
+      }
+     },
+     {
+      "name": "巴甫洛夫大楼 — 巷战",
+      "short": "巴甫洛夫大楼",
+      "year": "1942",
+      "yearTxt": "1942年9月13日 ~（巴甫洛夫大楼 9.27~11.25）",
+      "place": "斯大林格勒市中心 · 伏尔加河西岸",
+      "people": "苏第62集团军（第13近卫步兵师巴甫洛夫中士部队） ↔ 德第6集团军",
+      "exam": "1942年9月13日起市中心攻防战开始，巴甫洛夫大楼成为争夺一栋公寓楼的巷战象征。",
+      "link": "11月19日苏军突破侧翼包围第6集团军。"
+     },
+     {
+      "name": "天王星行动 — 包围第6集团军",
+      "short": "天王星 11.19~23",
+      "year": "1942",
+      "yearTxt": "1942年11月19日 ~ 11月23日",
+      "place": "卡拉奇 · 苏维埃茨基（斯大林格勒西南·南部）",
+      "people": "苏西南、顿河、斯大林格勒方面军 ↔ 德第6集团军·罗马尼亚第3、4集团军",
+      "exam": "1942年11月19日至23日，苏军突破薄弱的罗马尼亚军队侧翼，在卡拉奇与苏维埃茨基会师，将德第6集团军彻底包围。",
+      "link": "德军派遣救援部队，但在距包围圈48公里处停止。",
+      "vs": {
+       "atk": {
+        "who": "苏军",
+        "role": "侧翼突破·包围（11.19~23）"
+       },
+       "def": {
+        "who": "德第6集团军",
+        "role": "被包围"
+       }
+      }
+     },
+     {
+      "name": "冬季风暴行动 — 救援进攻停止",
+      "short": "冬季风暴",
+      "year": "1942",
+      "yearTxt": "1942年12月12日 ~ 12月23日",
+      "place": "米什科瓦河（距包围圈约48公里）",
+      "people": "曼施坦因顿河集团军群 ↔ 苏军",
+      "exam": "1942年12月，曼施坦因的救援进攻（冬季风暴行动）于12月19日抵达米什科瓦河，但于12月23日中止。",
+      "link": "被包围的第6集团军补给断绝，苏军不断缩小包围圈。"
+     },
+     {
+      "name": "保卢斯元帅投降 → 残部投降",
+      "short": "投降",
+      "year": "1943",
+      "yearTxt": "1943年1月31日保卢斯投降 · 2月2日北部包围圈投降",
+      "place": "斯大林格勒包围圈",
+      "people": "保卢斯元帅（第6集团军） → 施特雷克将军（北部包围圈）",
+      "exam": "1943年1月31日保卢斯元帅投降，2月2日残部投降，战役结束。俘虏约91,000人。",
+      "link": "下一场景：诺曼底登陆 — 西线战局基石"
+     }
+    ],
+    "reg": "欧洲"
+   },
+   {
+    "no": 8,
+    "step": "诺曼底",
+    "year": "1944.06",
+    "tagYear": "1944年6~8月",
+    "chip": "西线登陆",
+    "title": "诺曼底登陆 — 西线战局基石",
+    "headline": "1944.6.6 D-Day诺曼底5个海滩登陆（约15.6万人） → 6.26 瑟堡 → 7.25 眼镜蛇行动突破 → 8.25 解放巴黎",
+    "lede": "同盟国军队在一天内登陆诺曼底五个海滩并建立桥头堡。奥马哈海滩伤亡最重，但两个月后巴黎获得解放，德国开始在东西两线陷入被动。",
+    "points": [
+     "1944.6.6 凌晨 — 夜间空降约23,400人（美第82、101空降师，英第6空降师） → 06:30 包括奥马哈在内的5个海滩登陆（犹他、奥马哈、黄金、朱诺、剑）",
+     "首日登陆约156,000人 · 舰船约5,000艘 · 飞机约11,000架（作战代号霸王，登陆阶段海王星）",
+     "07:11（延迟41分钟）奥克角 — 美第2游骑兵营225人攀登30米悬崖，约90人幸存",
+     "6.26 攻占瑟堡 → 7.25 眼镜蛇行动 → 8.25 解放巴黎 · D-Day同盟国死亡约4,400人"
+    ],
+    "facts": [
+     [
+      "指挥",
+      "盟军远征军最高司令艾森豪威尔（四星上将，SCAEF） · 地面部队蒙哥马利"
+     ],
+     [
+      "规模",
+      "首日登陆约156,000人（含空降23,400人） · 舰船约5,000艘 · 飞机约11,000架"
+     ],
+     [
+      "D-Day死亡",
+      "同盟国约4,400人（国家D-Day纪念基金会统计为4,436人）"
+     ]
+    ],
+    "exam": "1944年6月6日，同盟国军队在诺曼底五个海滩登陆，建立了西线桥头堡，并于8月25日解放巴黎。",
+    "link": "下一场景：雅尔塔会议与德国投降 — 欧洲战争的终结",
+    "legend": [
+     "同盟国",
+     "轴心国",
+     "德国占领",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "诺曼底夜间空降",
+      "short": "空降",
+      "year": "1944",
+      "yearTxt": "1944年6月6日 00:00~",
+      "place": "诺曼底海滩后方",
+      "people": "美第82、101空降师，英第6空降师约23,400人",
+      "exam": "1944年6月6日凌晨，美第82、101空降师及英第6空降师约23,400人空降至诺曼底海滩后方，确保了海滩两侧的安全。",
+      "link": "06:30开始五个海滩同时登陆。"
+     },
+     {
+      "name": "奥马哈海滩 — 五个海滩同时登陆",
+      "short": "奥马哈",
+      "year": "1944",
+      "yearTxt": "1944年6月6日 06:30",
+      "place": "诺曼底海滩（犹他、奥马哈、黄金、朱诺、剑）",
+      "people": "美·英·加军队 ↔ 德国B集团军群",
+      "exam": "1944年6月6日06:30在诺曼底五个海滩登陆，奥马哈海滩因悬崖上的火力压制伤亡最重（美军伤亡约2,400人）。",
+      "link": "同盟国守住了桥头堡，并于7月通过眼镜蛇行动实现突破。",
+      "vs": {
+       "atk": {
+        "who": "同盟国约156,000人",
+        "role": "诺曼底登陆（6.6）"
+       },
+       "def": {
+        "who": "德国B集团军群",
+        "role": "海岸防御"
+       }
+      }
+     },
+     {
+      "name": "奥克角 — 攀登30米悬崖",
+      "short": "奥克角",
+      "year": "1944",
+      "yearTxt": "1944年6月6日 07:11（比原定延迟41分钟）",
+      "place": "奥克角（奥马哈海滩西侧）",
+      "people": "美第2游骑兵营225人 ↔ 德国炮兵阵地",
+      "exam": "1944年6月6日07:11，美第2游骑兵营225人攀登30米悬崖。大炮已被移至内陆，约90人幸存。",
+      "link": "6月26日攻占瑟堡港口。"
+     },
+     {
+      "name": "攻占瑟堡 — 确保港口",
+      "short": "瑟堡",
+      "year": "1944",
+      "yearTxt": "1944年6月26日",
+      "place": "瑟堡（科唐坦半岛北端）",
+      "people": "美军 ↔ 德军",
+      "exam": "1944年6月26日占领瑟堡并确保港口，但因德军破坏了设施，同盟国不得不依赖人工港（桑树港）。",
+      "link": "7月25日通过眼镜蛇行动突破诺曼底。"
+     },
+     {
+      "name": "眼镜蛇行动突破 → 解放巴黎",
+      "short": "解放巴黎",
+      "year": "1944",
+      "yearTxt": "1944年7月25日突破 → 8月25日解放巴黎",
+      "place": "圣洛 → 巴黎",
+      "people": "勒克莱尔法国第2装甲师 · 美第4步兵师",
+      "exam": "1944年7月25日通过眼镜蛇行动实现突破后，同盟国于8月25日解放巴黎。",
+      "link": "下一场景：雅尔塔会议与德国投降"
+     }
+    ],
+    "reg": "欧洲",
+    "quote": {
+     "who": "德怀特·D·艾森豪威尔",
+     "role": "盟军远征军最高司令（SCAEF） · 四星上将",
+     "date": "1944.6.6",
+     "tag": "",
+     "cap": "1944.6.6 「当日命令」 — 前一日发布的盟军远征军命令",
+     "lines": [
+      "全世界的目光都注视着你们。",
+      "所有热爱自由的人们的希望和祈祷与你们同行。"
+     ]
+    }
+   },
+   {
+    "no": 9,
+    "step": "德国投降",
+    "year": "1945.02",
+    "tagYear": "1945年2~5月",
+    "chip": "欧洲战争结束",
+    "title": "雅尔塔会议与德国投降 — 欧洲战争的终结",
+    "headline": "1945.2.4~11 雅尔塔会议 → 4.25 易北河会师 → 4.30 希特勒自杀 → 5.2 柏林投降 → 5.8 德国无条件投降（VE日）",
+    "lede": "罗斯福、丘吉尔、斯大林在雅尔塔达成协议，将德国划分为4个占领区并建立联合国。美苏军队在易北河会师，柏林陷落，5月8日德国无条件投降。",
+    "points": [
+     "1945.2.4~11 雅尔塔会议（克里米亚里瓦几亚宫） — 德国4个占领区·柏林4分区、建立联合国、苏联对日参战协议",
+     "4.25 美苏军队在易北河托尔高会师 → 4.30 希特勒自杀 → 5.2 柏林守军投降",
+     "5.7 02:41 兰斯签署 → 5.8 22:43 CET（苏联官方）卡尔斯霍斯特重新签署 — 西方记录为CEST 5.9 00:45左右（午夜前后）",
+     "5.8 23:01 CET生效 — 5.8 VE日（美·英），莫斯科时间5.9为胜利纪念日 · 波茨坦会议于7.17~8.2举行"
+    ],
+    "facts": [
+     [
+      "投降签署",
+      "兰斯 5.7 02:41 → 卡尔斯霍斯特 5.8 22:43 CET（苏联官方） / 西方记录 CEST 5.9 00:45左右"
+     ],
+     [
+      "生效",
+      "1945.5.8 23:01 CET — VE日（莫斯科时间5.9）"
+     ],
+     [
+      "分区",
+      "雅尔塔会议达成占领区·占领原则协议 → 具体分区统治·政策在波茨坦（7.17~8.2）确定"
+     ]
+    ],
+    "exam": "1945年5月8日德国无条件投降，欧洲战争结束。雅尔塔会议达成了德国4个占领区划分及建立联合国的协议。",
+    "link": "下一场景：广岛·长崎原子弹、光复、日本投降与战后重组",
+    "legend": [
+     "同盟国",
+     "轴心国（投降前夕）",
+     "德国占领",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "雅尔塔会议（里瓦几亚宫）",
+      "short": "雅尔塔 2.4~11",
+      "year": "1945",
+      "yearTxt": "1945年2月4日 ~ 2月11日",
+      "place": "克里米亚雅尔塔 — 里瓦几亚宫",
+      "people": "罗斯福 · 丘吉尔 · 斯大林",
+      "exam": "1945年2月雅尔塔会议上，就德国4个占领区划分·柏林4分区、建立联合国、苏联对日参战（德国投降后2~3个月内）达成协议。",
+      "link": "4月25日美苏军队在易北河会师。"
+     },
+     {
+      "name": "易北河会师 — 托尔高美苏军队相遇",
+      "short": "易北河",
+      "year": "1945",
+      "yearTxt": "1945年4月25日",
+      "place": "易北河托尔高",
+      "people": "美军 ↔ 苏军",
+      "exam": "1945年4月25日，美军与苏军在易北河托尔高会师，德国本土被东西分割。",
+      "link": "4月30日希特勒自杀，5月2日柏林投降。"
+     },
+     {
+      "name": "柏林投降",
+      "short": "柏林",
+      "year": "1945",
+      "yearTxt": "1945年4月30日希特勒自杀 · 5月2日柏林投降",
+      "place": "柏林",
+      "people": "苏军 ↔ 德国柏林守军",
+      "exam": "1945年4月30日希特勒自杀，5月2日柏林守军投降。",
+      "link": "5月7~8日德国签署投降书。"
+     },
+     {
+      "name": "德国投降签署 — 兰斯 → 卡尔斯霍斯特",
+      "short": "投降签署",
+      "year": "1945",
+      "yearTxt": "兰斯 5.7 02:41 → 卡尔斯霍斯特 5.8 22:43 CET（苏联官方） / 西方记录 CEST 5.9 00:45左右 → 5.8 23:01 CET生效",
+      "place": "兰斯（艾森豪威尔司令部） → 柏林卡尔斯霍斯特",
+      "people": "约德尔大将（兰斯） · 凯特尔元帅（卡尔斯霍斯特） ↔ 艾森豪威尔·苏军",
+      "exam": "德国于5月7日在兰斯、5月8日在柏林卡尔斯霍斯特签署投降书，并于5月8日23:01 CET（中欧标准时间）生效。",
+      "link": "5月8日为欧洲VE日（莫斯科时间5.9）。"
+     },
+     {
+      "name": "波茨坦会议 — 战后处理的确定",
+      "short": "波茨坦",
+      "year": "1945",
+      "yearTxt": "1945年7月17日 ~ 8月2日（波茨坦公告 7.26）",
+      "place": "波茨坦（柏林近郊）",
+      "people": "杜鲁门 · 斯大林 · 丘吉尔 → 艾德礼",
+      "exam": "波茨坦会议确定了德国4国分区统治（非军事化·去纳粹化·民主化·分权化）及奥德-尼斯线边界，7月26日发表了对日波茨坦公告。",
+      "link": "下一场景：原子弹与日本投降，以及战后的地图"
+     }
+    ],
+    "reg": "欧洲"
+   },
+   {
+    "no": 10,
+    "step": "原子弹·光复",
+    "year": "1945.07",
+    "tagYear": "1945年7~9月",
+    "chip": "战争终结·冷战",
+    "title": "广岛·长崎原子弹、光复、日本投降与战后重组",
+    "headline": "1945.7.26 波茨坦公告 → 8.6 广岛·8.9 长崎原子弹 → 8.8~9 苏联参战 → 8.15 光复·玉音放送 → 9.2 东京湾签署 → 9.9 首尔签署仪式",
+    "lede": "日本无视波茨坦公告，原子弹落下且苏联进入满洲，8月15日天皇通过广播宣布投降。这是朝鲜半岛光复之日，9月2日在密苏里号上签署投降书，战争结束。",
+    "points": [
+     "1945.7.26 波茨坦公告（美·英·中） — 要求日本无条件投降，铃木首相7.28发表“默杀”言论",
+     "8.6 08:15 广岛（“小男孩”） · 8.9 11:02 长崎（“胖子”）原子弹 — 截至1945年底，广岛约14万人、长崎约7万~7.4万人死亡（估计）",
+     "8.8 17:00（莫斯科）苏联对日宣战 → 8.9 0时刚过入侵满洲（关东军） · 8.15 正午玉音放送 — 朝鲜半岛光复",
+     "9.2 东京湾USS密苏里号签署投降书 → 9.9 16:00 在首尔朝鲜总督府举行38度线以南日军投降签署仪式（阿部信行总督等）"
+    ],
+    "facts": [
+     [
+      "原子弹伤亡（估计）",
+      "广岛约14万人（9万~16.6万） · 长崎约7万~7.4万人（6万~8万）"
+     ],
+     [
+      "投降时间点",
+      "8.15 广播发表 → 9.2 签署文件（密苏里号） → 9.9 首尔朝鲜总督府签署仪式"
+     ],
+     [
+      "战后重组",
+      "德国·柏林4国分区 · 建立联合国（10.24生效） · 朝鲜半岛38线分割 → 冷战开始"
+     ]
+    ],
+    "exam": "原子弹（8.6·8.9）与苏联参战（8.8·8.9）重叠，日本于8月15日宣布投降，朝鲜半岛迎来光复。此后世界被冷战地图所分割。",
+    "link": "第二次世界大战地图至此结束 — 系列后续内容即将推出。",
+    "legend": [
+     "同盟国",
+     "同盟国占领",
+     "苏联占领",
+     "中立国"
+    ],
+    "pins": [
+     {
+      "name": "波茨坦公告 — 要求日本无条件投降",
+      "short": "波茨坦",
+      "year": "1945",
+      "yearTxt": "1945年7月26日（会议 7.17~8.2）",
+      "place": "波茨坦（柏林近郊）",
+      "people": "美国·英国·中国 ↔ 日本",
+      "exam": "1945年7月26日波茨坦公告中，同盟国要求日本无条件投降，并警告若拒绝将面临“立即且彻底的毁灭”。日本铃木首相于7月28日对此表示默杀。",
+      "link": "8月6日和9日，原子弹分别投向广岛和长崎。"
+     },
+     {
+      "name": "广岛 · 长崎原子弹",
+      "short": "原子弹 8.6·8.9",
+      "year": "1945",
+      "yearTxt": "1945年8月6日 08:15 · 8月9日 11:02",
+      "place": "广岛（“小男孩”） · 长崎（“胖子”）",
+      "people": "美B-29艾诺拉·盖号 · 博克斯卡号 ↔ 日本",
+      "exam": "1945年8月6日广岛遭铀原子弹轰炸，8月9日长崎遭钚原子弹轰炸。截至1945年底，估计广岛约14万人、长崎约7万~7.4万人死亡。",
+      "link": "同期苏联对日宣战并进入满洲。",
+      "vs": {
+       "atk": {
+        "who": "美B-29轰炸机",
+        "role": "投下原子弹（8.6·8.9）"
+       },
+       "def": {
+        "who": "日本",
+        "role": "城市受袭"
+       }
+      }
+     },
+     {
+      "name": "苏联对日宣战 · 入侵满洲",
+      "short": "苏联参战",
+      "year": "1945",
+      "yearTxt": "1945年8月8日 17:00（莫斯科）宣战 → 8月9日 0时刚过入侵",
+      "place": "满洲（关东军）",
+      "people": "苏联军队约150万人 ↔ 日本关东军",
+      "exam": "苏联于1945年8月8日17时（莫斯科时间）通告对日宣战（8.9生效），8月9日0时刚过，约150万苏军入侵满洲。",
+      "link": "8月15日正午，天皇通过玉音放送宣布日本投降。"
+     },
+     {
+      "name": "朝鲜半岛光复 · 首尔朝鲜总督府签署仪式",
+      "short": "光复·首尔 9.9",
+      "year": "1945",
+      "yearTxt": "1945年8月15日正午玉音放送 → 9月9日 16:00 首尔朝鲜总督府签署仪式",
+      "place": "朝鲜半岛 · 首尔朝鲜总督府（38度线以南）",
+      "people": "霍奇中将·金凯德上将 ↔ 阿部信行总督·上月良夫·山口喜三郎",
+      "exam": "1945年8月15日正午玉音放送宣布日本投降，朝鲜半岛获得解放（光复）。9月9日16时在首尔朝鲜总督府举行了38度线以南日军投降签署仪式。",
+      "link": "朝鲜半岛以38线为界被分割，进入冷战地图。"
+     },
+     {
+      "name": "东京湾USS密苏里号 — 签署投降书",
+      "short": "密苏里号 9.2",
+      "year": "1945",
+      "yearTxt": "1945年9月2日上午9时左右（日本时间）",
+      "place": "东京湾USS密苏里号",
+      "people": "重光葵·梅津美治郎 ↔ 麦克阿瑟元帅",
+      "exam": "1945年9月2日，日本在东京湾的美国战列舰密苏里号上签署投降书（Instrument of Surrender），第二次世界大战结束。",
+      "link": "战后重组 — 德国·柏林4国分区、建立联合国、朝鲜半岛38线分割。"
+     },
+     {
+      "name": "战后重组 — 建立联合国 · 德国4分区 · 38线",
+      "short": "战后重组",
+      "year": "1945",
+      "yearTxt": "1945年 — 联合国宪章6.26签署 · 10.24生效",
+      "place": "纽约（联合国） · 柏林（4国分区） · 朝鲜半岛38线",
+      "people": "联合国51个创始会员国",
+      "exam": "战后世界通过德国·柏林4国分区、建立联合国（10月24日生效）、朝鲜半岛38线分割进行重组，并被冷战地图所分割。",
+      "link": "第二次世界大战地图至此结束。"
+     }
+    ],
+    "reg": "全球"
+   }
+  ]
+ }
+}
