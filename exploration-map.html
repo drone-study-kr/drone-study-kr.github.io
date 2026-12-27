@@ -1441,7 +1441,7 @@ html.gv2 .gold-toast{ bottom: calc(var(--gv-footer-h, 56px) + 76px + env(safe-ar
           <button type="button" class="zg-val" id="zgVal" aria-label="확대 원래대로">100%</button>
           <button type="button" class="zg-btn" id="zgOut" aria-label="지도 축소">−</button>
         </div>
-        <div class="eraTag"><span class="eno" id="tagNo">장면 1 / 10 · 이탈리아</span><span class="enm" id="tagNm"></span></div>
+        <div class="eraTag"><span class="eno" id="tagNo">장면 1 / 8</span><span class="enm" id="tagNm">1453~1517</span></div>
         <div class="wm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="expWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="expWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#expWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#expWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>
       </div>
       <div class="legend" id="legend"></div>
@@ -2440,6 +2440,7 @@ function refreshAllContent(){
   if (cur >= 0){
     var S = mergedScene(cur, I18N.ui);
     $('#headline').textContent = S.headline;
+    $('#topYear').textContent = S.year;
     $('#tagNo').textContent = UU('scene') + ' ' + S.no + ' / ' + N + regTxt(S);
     $('#tagNm').textContent = S.tagYear;
     applyLabels(S); renderLegend(S);
@@ -3511,8 +3512,8 @@ ready(function(){
     setB('gOp', 'op', tlOp + '%'); if (sOp) { var sb = sOp.querySelector('b'); if (sb) sb.textContent = tlOp + '%'; }
     if (mOpVal) mOpVal.textContent = tlOp + '%';
     var fsLblEl = document.getElementById('fsLbl'); if (fsLblEl) fsLblEl.textContent = t.fsLabel;
-    if (fsMinusBtn){ fsMinusBtn.setAttribute('aria-label', t.fsSmaller); fsMinusBtn.title = t.fsSmaller; }
-    if (fsPlusBtn){ fsPlusBtn.setAttribute('aria-label', t.fsLarger); fsPlusBtn.title = t.fsLarger; }
+    if (fsMinusBtn){ fsMinusBtn.textContent = (lang === 'ko' ? '가−' : 'A−'); fsMinusBtn.setAttribute('aria-label', t.fsSmaller); fsMinusBtn.title = t.fsSmaller; }
+    if (fsPlusBtn){ fsPlusBtn.textContent = (lang === 'ko' ? '가+' : 'A+'); fsPlusBtn.setAttribute('aria-label', t.fsLarger); fsPlusBtn.title = t.fsLarger; }
     var fsGroup = document.querySelector('.fs-step'); if (fsGroup) fsGroup.setAttribute('aria-label', t.fsLabel);
     if (dockGrip) dockGrip.setAttribute('aria-label', t.dockPosAria);
     var codes = [['gLang', t.langShort ? '' : ''], ['sLang', ''], ['hLang', ''], ['mLang', '']];

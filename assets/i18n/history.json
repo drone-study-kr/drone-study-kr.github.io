@@ -668,8 +668,8 @@
    {
     "no": 1,
     "step": "Rise of Gojoseon",
-    "year": "2333 BC~",
-    "tagYear": "2333 BC~",
+    "year": "2333 BC~ (traditional)",
+    "tagYear": "2333 BC~ (traditional)",
     "chip": "Bronze Age Culture · Gojoseon",
     "title": "Bronze Age · Rise of Gojoseon",
     "headline": "Gojoseon founded on Bronze Age culture — Sphere of influence from Liaodong to northern Korean Peninsula, Eight-Article Law",
@@ -679,7 +679,7 @@
      "Dangun Wanggeom founding legend, capital Wanggeom-seong (Daedong River basin) · Theocratic society",
      "Eight-Article Law (e.g., death penalty for killing) — 3 articles currently exist"
     ],
-    "exam": "Gojoseon = Bronze Age culture (Bipa-shaped dagger, dolmen) + Dangun Wanggeom + Eight-Article Law, Liaodong~northern Korean Peninsula.",
+    "exam": "Gojoseon = Bronze Age culture (Bipa-shaped dagger, dolmen) + Dangun Wanggeom (traditional) + Eight-Article Law, Liaodong~northern Korean Peninsula.",
     "link": "In 194 BC, Wiman drove out King Jun and seized power, leading to the full-scale introduction of Iron Age culture.",
     "reg": "Part 0: Gojoseon & Early States",
     "legend": [
@@ -1084,7 +1084,7 @@
     "her": [
      {
       "name": "Cheomseongdae in Gyeongju",
-      "cap": "The oldest astronomical observatory in the East · Queen Seondeok"
+      "cap": "One of the oldest extant astronomical observatories in East Asia (debated) · Queen Seondeok"
      }
     ]
    },
@@ -1096,10 +1096,10 @@
     "chip": "Masters of the Han River · Silla",
     "title": "Battle of Salsu",
     "headline": "612 Eulji Mundeok defeats 300,000 Sui elite troops at the Cheongcheon River (Salsu)",
-    "lede": "Sui, which unified China, invaded Goguryeo with a massive army, but Eulji Mundeok won a great victory at Salsu through ambushes and water attacks.",
+    "lede": "Sui, which unified China, invaded Goguryeo with a massive army, but Eulji Mundeok won a great victory at Salsu through an ambush attack. The widely told \"water attack\" is a later tradition.",
     "points": [
      "Emperor Yang of Sui invaded with 1.13 million troops (305,000 elite troops)",
-     "Eulji Mundeok lured them to Pyongyang → Blocked the river at Salsu (Cheongcheon River) for an ambush attack",
+     "Eulji Mundeok lured them to Pyongyang → Ambushed the rear guard at Salsu (Cheongcheon River) as the Sui army crossed (the dam-based water attack is a later tradition)",
      "Sui suffered heavy losses and retreated; the national power was shaken, leading to its collapse (618)"
     ],
     "exam": "Battle of Salsu (612) = Eulji Mundeok vs. Sui Emperor Yang's elite troops (Yu Zhongwen, Lai Hu'er), Cheongcheon River (Salsu).",
@@ -1120,7 +1120,7 @@
       "yearTxt": "612 (23rd year of King Yeongnyang)",
       "place": "Salsu (modern-day Cheongcheon River)",
       "people": "Eulji Mundeok ↔ Yu Zhongwen · Lai Hu'er",
-      "exam": "In 612, Eulji Mundeok defeated the Sui elite troops at Salsu (Cheongcheon River) through ambushes and water attacks.",
+      "exam": "In 612, Eulji Mundeok defeated the Sui elite troops at Salsu (Cheongcheon River) through an ambush (the water attack is a later tradition).",
       "link": "Sui was shaken by this defeat and collapsed in 618, and Tang unified China.",
       "vs": {
        "atk": {
@@ -1176,7 +1176,7 @@
      "Goguryeo's 150,000 reinforcements led by Go Yeon-su and Go Hye-jin were defeated at Mt. Jupil",
      "Ansi-seong held out for 88 days, and Emperor Taizong even built an earthen mound but eventually retreated"
     ],
-    "exam": "Battle of Ansi-seong (645) = Tang Taizong's invasion, Castle Lord (Yang Manchun) held out for 88 days → Goguryeo defended.",
+    "exam": "Battle of Ansi-seong (645) = Tang Taizong's invasion; the castle lord (named Yang Manchun in later tradition) held out for 88 days → Goguryeo defended.",
     "link": "Tang, unable to overcome Goguryeo, joined hands with Silla (Silla-Tang Alliance 648) and destroyed Baekje in the south first.",
     "reg": "Part 1: Three Kingdoms Period",
     "legend": [
@@ -1193,7 +1193,7 @@
       "year": "645",
       "yearTxt": "645 (4th year of King Bojang)",
       "place": "Ansi-seong (modern-day Haicheng, Liaoning)",
-      "people": "Tang Taizong ↔ Castle Lord of Ansi (Traditional: Yang Manchun)",
+      "people": "Tang Taizong ↔ Castle Lord of Ansi (later tradition: Yang Manchun)",
       "exam": "In 645, Ansi-seong blocked Tang Taizong's invasion for 88 days — the Tang army retreated.",
       "link": "Tang, unable to overcome Goguryeo, joined hands with Silla (Silla-Tang Alliance 648) and targeted the south.",
       "vs": {
@@ -1202,7 +1202,7 @@
         "role": "Invasion"
        },
        "def": {
-        "who": "Castle Lord of Ansi (Yang Manchun)",
+        "who": "Castle Lord of Ansi (later tradition: Yang Manchun)",
         "role": "88-day resistance"
        }
       }
@@ -3372,8 +3372,8 @@
    {
     "no": 1,
     "step": "古朝鮮の成長",
-    "year": "BC 2333~",
-    "tagYear": "紀元前2333~",
+    "year": "BC 2333~（伝承）",
+    "tagYear": "紀元前2333~（伝承）",
     "chip": "青銅器文化・古朝鮮",
     "title": "青銅器・古朝鮮の成長",
     "headline": "青銅器文化の上に立つ古朝鮮 — 遼寧〜朝鮮半島北部の勢力圏、八条法",
@@ -3383,7 +3383,7 @@
      "檀君王倹の建国伝承、都は王倹城（大同江流域）・祭政一致社会",
      "八条法（人を殺した者は死刑など） — 現存する条項は3つ"
     ],
-    "exam": "古朝鮮 = 青銅器文化（琵琶形銅剣・支石墓）+ 檀君王倹 + 八条法、遼寧〜朝鮮半島北部。",
+    "exam": "古朝鮮 = 青銅器文化（琵琶形銅剣・支石墓）+ 檀君王倹（伝承）+ 八条法、遼寧〜朝鮮半島北部。",
     "link": "紀元前194年、衛満が準王を追い出し執権し、鉄器文化が本格的に流入する。",
     "reg": "第0部 古朝鮮・初期国家",
     "legend": [
@@ -3794,7 +3794,7 @@
     "her": [
      {
       "name": "慶州瞻星台",
-      "cap": "東洋最古の天文台 · 善徳女王"
+      "cap": "東アジアに現存する最古の天文台の一つ（異論あり） · 善徳女王"
      }
     ]
    },
@@ -3806,10 +3806,10 @@
     "chip": "漢江の主 · 新羅",
     "title": "薩水大捷",
     "headline": "612年 乙支文徳、清川江（薩水）で隋の別働隊30万を撃破",
-    "lede": "中国を統一した隋が大軍で高句麗に侵入したが、乙支文徳が薩水で伏兵と水攻めを用いて大勝する。",
+    "lede": "中国を統一した隋が大軍で高句麗に侵入したが、乙支文徳が薩水で伏兵による攻撃で大勝する。広く語られる「水攻め」は後世の伝承である。",
     "points": [
      "隋の煬帝が113万の大軍（別働隊30万5千）で侵入",
-     "乙支文徳が平壌まで誘い込み → 薩水（清川江）で川をせき止めて伏兵攻撃",
+     "乙支文徳が平壌まで誘い込み → 薩水（清川江）で隋軍が半ば渡ったところを後軍に伏兵攻撃（堤防による水攻めは後世の伝承）",
      "隋は大きな打撃を受けて撤退し、国力が揺らいで滅亡(618)へとつながる"
     ],
     "exam": "薩水大捷(612) = 乙支文徳 vs 隋の煬帝の別働隊（于仲文・内護児）、清川江（薩水）。",
@@ -3830,7 +3830,7 @@
       "yearTxt": "612年（嬰陽王23年）",
       "place": "薩水（現在の清川江）",
       "people": "乙支文徳 ↔ 于仲文・内護児",
-      "exam": "612年、乙支文徳が薩水（清川江）で隋の別働隊を伏兵と水攻めで撃破した。",
+      "exam": "612年、乙支文徳が薩水（清川江）で隋の別働隊を伏兵攻撃で撃破した（水攻めは後世の伝承）。",
       "link": "隋はこの敗北で揺らぎ618年に滅亡、唐が中国を統一する。",
       "vs": {
        "atk": {
@@ -3886,7 +3886,7 @@
      "高延寿・高恵真の15万の援軍は駐蹕山で敗北",
      "安市城は88日間持ちこたえ、唐の太宗は土山まで築いたが撤軍"
     ],
-    "exam": "安市城の戦い(645) = 唐の太宗の侵入、城主（楊万春）が88日間抗戦 → 高句麗を守り抜く。",
+    "exam": "安市城の戦い(645) = 唐の太宗の侵入、安市城主（名前は後世の伝承で楊万春）が88日間抗戦 → 高句麗を守り抜く。",
     "link": "高句麗を越えられなかった唐は新羅と手を組み（羅唐同盟648）、南の百済から崩しにかかる。",
     "reg": "第1部 三国時代",
     "legend": [
@@ -3903,7 +3903,7 @@
       "year": "645年",
       "yearTxt": "645年（宝蔵王4年）",
       "place": "安市城（現在の遼寧省海城）",
-      "people": "唐の太宗 ↔ 安市城主（伝承：楊万春）",
+      "people": "唐の太宗 ↔ 安市城主（後世の伝承：楊万春）",
       "exam": "645年、安市城は唐の太宗の侵入を88日間防ぎきった — 唐軍は撤軍。",
       "link": "高句麗を越えられなかった唐は新羅と手を組み（羅唐同盟648）、南から狙う。",
       "vs": {
@@ -3912,7 +3912,7 @@
         "role": "侵入"
        },
        "def": {
-        "who": "安市城主（楊万春）",
+        "who": "安市城主（後世の伝承：楊万春）",
         "role": "88日間の抗戦"
        }
       }
@@ -6082,8 +6082,8 @@
    {
     "no": 1,
     "step": "古朝鮮成長",
-    "year": "西元前2333~",
-    "tagYear": "西元前2333~",
+    "year": "西元前2333~（傳說）",
+    "tagYear": "西元前2333~（傳說）",
     "chip": "青銅器文化 · 古朝鮮",
     "title": "青銅器 · 古朝鮮成長",
     "headline": "立足於青銅器文化的古朝鮮 — 遼寧~朝鮮半島北部勢力範圍，八條法",
@@ -6093,7 +6093,7 @@
      "檀君王儉建國傳說，都城王險城（大同江流域） · 政教合一社會",
      "八條法（殺死他人者處死刑等） — 現存條款為3條"
     ],
-    "exam": "古朝鮮 = 青銅器文化（琵琶形銅劍·支石墓） + 檀君王儉 + 八條法，遼寧~朝鮮半島北部。",
+    "exam": "古朝鮮 = 青銅器文化（琵琶形銅劍·支石墓） + 檀君王儉（傳說） + 八條法，遼寧~朝鮮半島北部。",
     "link": "西元前194年，衛滿驅逐準王並執政，鐵器文化正式傳入。",
     "reg": "0部 古朝鮮·初期國家",
     "legend": [
@@ -6498,7 +6498,7 @@
     "her": [
      {
       "name": "慶州瞻星臺",
-      "cap": "東方最古老的天文臺 · 善德女王"
+      "cap": "東亞現存最古老的天文臺之一（學界有爭議） · 善德女王"
      }
     ]
    },
@@ -6510,10 +6510,10 @@
     "chip": "漢江主人 · 新羅",
     "title": "薩水大捷",
     "headline": "612年乙支文德於清川江（薩水）擊潰隋朝30萬別動隊",
-    "lede": "統一中國的隋朝大舉入侵高句麗，乙支文德在薩水利用埋伏與水攻大獲全勝。",
+    "lede": "統一中國的隋朝大舉入侵高句麗，乙支文德在薩水以埋伏攻擊大獲全勝。常說的「水攻」屬於後世傳說。",
     "points": [
      "隋煬帝率113萬大軍（別動隊30萬5千）入侵",
-     "乙支文德將敵軍誘至平壤 → 在薩水（清川江）築壩攔水，發動埋伏攻擊",
+     "乙支文德將敵軍誘至平壤 → 在薩水（清川江）趁隋軍渡河一半時以伏兵攻擊後軍（築壩水攻為後世傳說）",
      "隋軍遭受重創撤退，國力動搖導致滅亡（618年）"
     ],
     "exam": "薩水大捷(612) = 乙支文德 vs 隋煬帝別動隊（宇文述·來護兒），清川江（薩水）。",
@@ -6534,7 +6534,7 @@
       "yearTxt": "612年（嬰陽王23年）",
       "place": "薩水（今清川江）",
       "people": "乙支文德 ↔ 宇文述·來護兒",
-      "exam": "612年，乙支文德在薩水（清川江）以埋伏與水攻擊潰隋朝別動隊。",
+      "exam": "612年，乙支文德在薩水（清川江）以埋伏攻擊擊潰隋朝別動隊（水攻為後世傳說）。",
       "link": "隋朝因此次慘敗而動搖，於618年滅亡，唐朝統一中國。",
       "vs": {
        "atk": {
@@ -6590,7 +6590,7 @@
      "高延壽、高惠真的15萬援軍在駐蹕山戰敗",
      "安市城堅守88天，唐太宗雖堆築土山仍無法攻克，最終撤軍"
     ],
-    "exam": "安市城之戰(645) = 唐太宗入侵，城主（楊萬春）堅守88天 → 守護高句麗。",
+    "exam": "安市城之戰(645) = 唐太宗入侵，安市城主（名字為後世傳說中的楊萬春）堅守88天 → 守護高句麗。",
     "link": "無法攻克高句麗的唐朝與新羅結盟（羅唐同盟 648），先滅南方的百濟。",
     "reg": "第1部 三國時代",
     "legend": [
@@ -6607,7 +6607,7 @@
       "year": "645年",
       "yearTxt": "645年（寶藏王4年）",
       "place": "安市城（今遼寧省海城）",
-      "people": "唐太宗 ↔ 安市城主（傳說：楊萬春）",
+      "people": "唐太宗 ↔ 安市城主（後世傳說：楊萬春）",
       "exam": "645年，安市城抵禦唐太宗入侵長達88天 — 唐軍撤退。",
       "link": "無法攻克高句麗的唐朝與新羅結盟（羅唐同盟 648），開始覬覦南方。",
       "vs": {
@@ -6616,7 +6616,7 @@
         "role": "入侵"
        },
        "def": {
-        "who": "安市城主（楊萬春）",
+        "who": "安市城主（後世傳說：楊萬春）",
         "role": "堅守88天"
        }
       }
@@ -8786,8 +8786,8 @@
    {
     "no": 1,
     "step": "古朝鲜成长",
-    "year": "公元前2333~",
-    "tagYear": "公元前2333~",
+    "year": "公元前2333~（传说）",
+    "tagYear": "公元前2333~（传说）",
     "chip": "青铜器文化 · 古朝鲜",
     "title": "青铜器 · 古朝鲜成长",
     "headline": "建立在青铜器文化之上的古朝鲜 — 辽宁~朝鲜半岛北部势力范围，八条法",
@@ -8797,7 +8797,7 @@
      "檀君王俭建国传说，都城王俭城(大同江流域) · 政教合一社会",
      "八条法(杀人者处死等) — 现存条款为3条"
     ],
-    "exam": "古朝鲜 = 青铜器文化(琵琶形铜剑·支石墓) + 檀君王俭 + 八条法，辽宁~朝鲜半岛北部。",
+    "exam": "古朝鲜 = 青铜器文化(琵琶形铜剑·支石墓) + 檀君王俭（传说） + 八条法，辽宁~朝鲜半岛北部。",
     "link": "公元前194年，卫满驱逐准王并执政，铁器文化正式传入。",
     "reg": "0部 古朝鲜·初期国家",
     "legend": [
@@ -9202,7 +9202,7 @@
     "her": [
      {
       "name": "庆州瞻星台",
-      "cap": "东方最古老的天文台 · 善德女王"
+      "cap": "东亚现存最古老的天文台之一（学界有争议） · 善德女王"
      }
     ]
    },
@@ -9214,10 +9214,10 @@
     "chip": "汉江之主 · 新罗",
     "title": "萨水大捷",
     "headline": "612年乙支文德在清川江（萨水）击溃隋朝30万别动队",
-    "lede": "统一中国的隋朝派遣大军入侵高句丽，但乙支文德在萨水利用埋伏与水攻大获全胜。",
+    "lede": "统一中国的隋朝派遣大军入侵高句丽，但乙支文德在萨水以埋伏攻击大获全胜。常说的“水攻”属于后世传说。",
     "points": [
      "隋炀帝以113万大军（别动队30万5千）入侵",
-     "乙支文德将敌军诱至平壤 → 在萨水（清川江）筑坝拦截水流，发动埋伏攻击",
+     "乙支文德将敌军诱至平壤 → 在萨水（清川江）趁隋军渡河一半时以伏兵攻击后军（筑坝水攻为后世传说）",
      "隋军遭受重创撤退，国力动摇导致灭亡（618）"
     ],
     "exam": "萨水大捷(612) = 乙支文德 vs 隋炀帝别动队（宇文述·来护儿），清川江（萨水）。",
@@ -9238,7 +9238,7 @@
       "yearTxt": "612年（婴阳王23年）",
       "place": "萨水（今清川江）",
       "people": "乙支文德 ↔ 宇文述·来护儿",
-      "exam": "612年，乙支文德在萨水（清川江）通过埋伏与水攻击溃隋朝别动队。",
+      "exam": "612年，乙支文德在萨水（清川江）以埋伏攻击击溃隋朝别动队（水攻为后世传说）。",
       "link": "隋朝因这次惨败而动摇，于618年灭亡，唐朝统一中国。",
       "vs": {
        "atk": {
@@ -9294,7 +9294,7 @@
      "高延寿、高惠真的15万援军在驻跸山战败",
      "安市城坚守88天，唐太宗虽堆筑土山仍无法攻克，最终撤军"
     ],
-    "exam": "安市城之战(645) = 唐太宗入侵，城主（杨万春）坚守88天 → 守护高句丽。",
+    "exam": "安市城之战(645) = 唐太宗入侵，安市城主（名字为后世传说中的杨万春）坚守88天 → 守护高句丽。",
     "link": "无法跨越高句丽的唐朝与新罗联手（罗唐同盟 648），先摧毁南方的百济。",
     "reg": "第1部 三国时代",
     "legend": [
@@ -9311,7 +9311,7 @@
       "year": "645年",
       "yearTxt": "645年（宝藏王4年）",
       "place": "安市城（今辽宁省海城）",
-      "people": "唐太宗 ↔ 安市城主（传说：杨万春）",
+      "people": "唐太宗 ↔ 安市城主（后世传说：杨万春）",
       "exam": "645年安市城抵御了唐太宗的入侵88天 — 唐军撤退。",
       "link": "无法跨越高句丽的唐朝与新罗联手（罗唐同盟 648），开始觊觎南方。",
       "vs": {
@@ -9320,7 +9320,7 @@
         "role": "入侵"
        },
        "def": {
-        "who": "安市城主（杨万春）",
+        "who": "安市城主（后世传说：杨万春）",
         "role": "坚守88天"
        }
       }

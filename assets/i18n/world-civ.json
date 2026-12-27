@@ -186,7 +186,7 @@
    "7": [
     [
      "Hittites",
-     "A country in Asia Minor. They began using iron tools in earnest around 1200 BC."
+     "A country in Asia Minor. They used iron tools early around 1200 BC, but did not monopolize iron."
     ],
     [
      "Phonetic alphabet",
@@ -376,7 +376,7 @@
      "<b>Territorial expansion</b> — Unified northern and southern Mesopotamia centered on Babylon in the middle Euphrates"
     ],
     "exam": "Babylonia first showed the framework of a ‘rule-based state’ through its written legal code.",
-    "link": "At the same time, the Egyptian civilization was growing along the Nile.",
+    "link": "On the Nile, Egypt had already established a unified kingdom around 3100 BC — more than a thousand years earlier.",
     "legend": [
      "Mesopotamia"
     ],
@@ -586,9 +586,9 @@
     "chip": "Exchange and Spread",
     "title": "From bronze to iron, technology crosses the continent",
     "headline": "Ironware and phonetic alphabets spread along trade routes, breaking down walls between civilizations.",
-    "lede": "Around 1200 BC, the Hittites began full-scale use of ironware, and the Phoenicians spread the phonetic alphabet, as technology and writing moved along trade routes.",
+    "lede": "Around 1200 BC, ironware — used early on by the Hittites — spread more widely; by around 1050 BC, the Phoenician alphabet was spreading along Mediterranean trade routes.",
     "points": [
-     "<b>Hittite ironware</b> — Iron smelting that started in Asia Minor, cheap iron changes farm tools and weapons",
+     "<b>Hittites and iron</b> — The Hittites used iron early but did not monopolize it · cheap iron gradually spread to farm tools and weapons",
      "<b>Phoenician phonetic alphabet</b> — 22 consonant letters, the ancestor of the Greek and Roman alphabets",
      "<b>Trade routes</b> — Technology and writing moved east and west along Mediterranean sea routes, steppe routes, and oasis routes"
     ],
@@ -604,19 +604,19 @@
       "short": "Hattusa",
       "yearTxt": "Around 1400 BC",
       "place": "Central Asia Minor (Anatolia), modern-day Turkey",
-      "lede": "The capital of the Hittite Empire, a country that began full-scale use of ironware early in the late Bronze Age.",
+      "lede": "The capital of the Hittite Empire, a country that used ironware early in the late Bronze Age (it did not monopolize iron).",
       "points": [
        "Iron was expensive at first but gradually spread to farm tools and weapons",
        "The Hittites built an empire powerful enough to stand on equal footing with Egypt",
        "Huge walls and temples remain in the capital, Hattusa"
       ],
-      "exam": "The Hittites were an empire that used iron technology early on, opening the door to the Iron Age.",
+      "exam": "The Hittites were an empire that used iron technology early on and helped spread iron working.",
       "link": "Hittite iron technology spread to West Asia along trade routes."
      },
      {
       "name": "Byblos — Port of Phoenicia",
       "short": "Byblos",
-      "yearTxt": "Around 1200 BC",
+      "yearTxt": "Around 1050 BC",
       "place": "Eastern Mediterranean coast, modern-day Lebanon",
       "lede": "A representative port city of Phoenicia, which bought papyrus and sold it throughout the Mediterranean.",
       "points": [
@@ -868,7 +868,7 @@
    "7": [
     [
      "ヒッタイト",
-     "小アジアの国。紀元前1200年頃、鉄器を本格的に使用した。"
+     "小アジアの国。紀元前1200年頃に早くから鉄器を使用したが、鉄を独占していたわけではない。"
     ],
     [
      "表音文字",
@@ -1058,7 +1058,7 @@
      "<b>領土拡大</b> — ユーフラテス中流のバビロンを中心に、南北メソポタミアを統一"
     ],
     "exam": "バビロニアは成文法典によって「規則が支配する国家」の枠組みを初めて示した。",
-    "link": "同時期のナイル川流域ではエジプト文明が成長した。",
+    "link": "ナイル川流域のエジプトは、それより1千年以上も前の紀元前3100年頃にすでに統一王国を築いていた。",
     "legend": [
      "メソポタミア"
     ],
@@ -1268,9 +1268,9 @@
     "chip": "交流と伝播",
     "title": "青銅器から鉄器へ、技術が大陸を渡る",
     "headline": "鉄器と表音文字は交易路を伝って広がり、文明間の壁を取り払った。",
-    "lede": "紀元前1200年頃、ヒッタイトが鉄器を本格的に使用し、フェニキアが表音文字を広め、技術と文字が交易路を伝って移動した。",
+    "lede": "紀元前1200年頃、ヒッタイトが早くから用いていた鉄器が広く普及し、紀元前1050年頃にはフェニキアの表音文字が地中海の交易路を伝って広まった。",
     "points": [
-     "<b>ヒッタイトの鉄器</b> — 小アジアで始まった鉄器精錬、安価な鉄が農具と武器を変える",
+     "<b>ヒッタイトと鉄器</b> — ヒッタイトは早くから鉄器を用いたが独占していたわけではない · 安価な鉄が次第に農具や武器へ広がる",
      "<b>フェニキアの表音文字</b> — 22の子音文字、ギリシア・ローマアルファベットの祖先",
      "<b>交易路</b> — 地中海の海路と草原の道・オアシスの道に沿って技術と文字が東西へ"
     ],
@@ -1286,19 +1286,19 @@
       "short": "ハットゥシャ",
       "yearTxt": "紀元前1400年頃",
       "place": "小アジア(アナトリア)中部、現在のトルコ",
-      "lede": "ヒッタイト帝国の首都で、青銅器時代末期にいち早く鉄器を本格的に使用した国である。",
+      "lede": "ヒッタイト帝国の首都で、青銅器時代末期にいち早く鉄器を使用した国である（鉄を独占していたわけではない）。",
       "points": [
        "鉄は当初は貴重だったが、次第に農具や武器として普及",
        "ヒッタイトはエジプトと対等に渡り合うほど強力な帝国を築いた",
        "首都ハットゥシャには巨大な城壁と神殿が残っている"
       ],
-      "exam": "ヒッタイトは鉄器技術を早期に使用した帝国であり、鉄器時代の扉を開いた。",
+      "exam": "ヒッタイトは鉄器技術を早期に使用した帝国であり、鉄器の普及に影響を与えた。",
       "link": "ヒッタイトの鉄器技術は交易路を伝って西アジアへ広がった。"
      },
      {
       "name": "ビブロス — フェニキアの港",
       "short": "ビブロス",
-      "yearTxt": "紀元前1200年頃",
+      "yearTxt": "紀元前1050年頃",
       "place": "地中海東岸、現在のレバノン",
       "lede": "フェニキアの代表的な港町で、パピルスを買い付けて地中海各地に販売した。",
       "points": [
@@ -1550,7 +1550,7 @@
    "7": [
     [
      "西臺",
-     "小亞細亞的國家。西元前1200年左右開始大規模使用鐵器。"
+     "小亞細亞的國家。西元前1200年左右較早使用鐵器，但並未獨占鐵器。"
     ],
     [
      "拼音文字",
@@ -1740,7 +1740,7 @@
      "<b>領土擴張</b> — 以幼發拉底河中游的巴比倫為中心，統一南北美索不達米亞"
     ],
     "exam": "巴比倫透過成文法典，首次展現了「規則治理國家」的框架。",
-    "link": "同一時期尼羅河流域的埃及文明正在成長。",
+    "link": "尼羅河流域的埃及在早於此一千多年的西元前3100年左右，便已建立統一的王國。",
     "legend": [
      "美索不達米亞"
     ],
@@ -1950,9 +1950,9 @@
     "chip": "交流與傳播",
     "title": "從青銅器到鐵器，技術跨越大陸",
     "headline": "鐵器與拼音文字隨著貿易路線傳播，打破了文明之間的隔閡。",
-    "lede": "西元前1200年左右，西臺開始大規模使用鐵器，腓尼基傳播了拼音文字，技術與文字隨著貿易路線移動。",
+    "lede": "西元前1200年左右，西臺早先使用的鐵器逐漸普及；西元前1050年左右，腓尼基的拼音文字沿著地中海貿易路線傳播開來。",
     "points": [
-     "<b>西臺鐵器</b> — 發源於小亞細亞的鐵器冶煉，廉價的鐵改變了農具與武器",
+     "<b>西臺與鐵器</b> — 西臺雖早使用鐵器，但並未獨占 · 廉價的鐵逐漸普及到農具與武器",
      "<b>腓尼基拼音文字</b> — 22個子音字母，希臘與羅馬字母的祖先",
      "<b>貿易路線</b> — 沿著地中海航線、草原之路與綠洲之路，技術與文字向東西傳播"
     ],
@@ -1968,19 +1968,19 @@
       "short": "哈圖沙",
       "yearTxt": "西元前1400年左右",
       "place": "小亞細亞（安納托利亞）中部，今日土耳其",
-      "lede": "西臺帝國的首都，是青銅時代末期較早開始大規模使用鐵器的國家。",
+      "lede": "西臺帝國的首都，是青銅時代末期較早使用鐵器的國家（並未獨占鐵器）。",
       "points": [
        "鐵器初期雖昂貴，但逐漸普及於農具與武器",
        "西臺建立了足以與埃及抗衡的強大帝國",
        "首都哈圖沙留有巨大的城牆與神殿"
       ],
-      "exam": "西臺是早期使用鐵器技術的帝國，開啟了鐵器時代。",
+      "exam": "西臺是早期使用鐵器技術的帝國，對鐵器的擴散有所影響。",
       "link": "西臺的鐵器技術沿著貿易路線傳播至西亞。"
      },
      {
       "name": "比布魯斯 — 腓尼基的港口",
       "short": "比布魯斯",
-      "yearTxt": "西元前1200年左右",
+      "yearTxt": "西元前1050年左右",
       "place": "地中海東岸，今日黎巴嫩",
       "lede": "腓尼基的代表港口城市，採購紙莎草並銷往地中海各地。",
       "points": [
@@ -2232,7 +2232,7 @@
    "7": [
     [
      "赫梯",
-     "小亚细亚的国家。公元前1200年左右开始大规模使用铁器。"
+     "小亚细亚的国家。公元前1200年左右较早使用铁器，但并未垄断铁器。"
     ],
     [
      "表音文字",
@@ -2422,7 +2422,7 @@
      "<b>领土扩张</b> — 以幼发拉底河中游的巴比伦为中心，统一了美索不达米亚南北"
     ],
     "exam": "巴比伦通过成文法典，首次展现了“规则统治国家”的框架。",
-    "link": "同一时期尼罗河流域的埃及文明正在成长。",
+    "link": "尼罗河流域的埃及在早于此一千多年的公元前3100年左右，便已建立统一的王国。",
     "legend": [
      "美索不达米亚"
     ],
@@ -2632,9 +2632,9 @@
     "chip": "交流与传播",
     "title": "从青铜器到铁器，技术跨越大陆",
     "headline": "铁器与表音文字沿着贸易路线传播，打破了文明之间的壁垒。",
-    "lede": "公元前1200年左右，赫梯开始正式使用铁器，腓尼基传播了表音文字，技术与文字沿着贸易路线移动。",
+    "lede": "公元前1200年左右，赫梯早先使用的铁器逐渐普及；公元前1050年左右，腓尼基的表音文字沿着地中海贸易路线传播开来。",
     "points": [
-     "<b>赫梯铁器</b> — 发源于小亚细亚的铁器冶炼，廉价的铁改变了农具与武器",
+     "<b>赫梯与铁器</b> — 赫梯虽较早使用铁器，但并未垄断 · 廉价的铁逐渐普及到农具与武器",
      "<b>腓尼基表音文字</b> — 22个辅音字母，希腊与罗马字母的祖先",
      "<b>贸易路线</b> — 沿着地中海航线、草原之路与绿洲之路，技术与文字向东西方传播"
     ],
@@ -2650,19 +2650,19 @@
       "short": "哈图沙",
       "yearTxt": "公元前1400年左右",
       "place": "小亚细亚(安纳托利亚)中部，今土耳其",
-      "lede": "赫梯帝国的都城，是在青铜时代末期较早开始正式使用铁器的国家。",
+      "lede": "赫梯帝国的都城，是在青铜时代末期较早使用铁器的国家（并未垄断铁器）。",
       "points": [
        "铁最初很珍贵，但逐渐普及到农具与武器中",
        "赫梯建立了足以与埃及抗衡的强大帝国",
        "都城哈图沙留有巨大的城墙与神殿"
       ],
-      "exam": "赫梯是较早使用铁器技术的帝国，开启了铁器时代。",
+      "exam": "赫梯是较早使用铁器技术的帝国，对铁器的扩散产生了一定影响。",
       "link": "赫梯的铁器技术沿着贸易路线传播到了西亚。"
      },
      {
       "name": "比布鲁斯 — 腓尼基的港口",
       "short": "比布鲁斯",
-      "yearTxt": "公元前1200年左右",
+      "yearTxt": "公元前1050年左右",
       "place": "地中海东岸，今黎巴嫩",
       "lede": "腓尼基的代表性港口城市，收购纸莎草并销往地中海各地。",
       "points": [

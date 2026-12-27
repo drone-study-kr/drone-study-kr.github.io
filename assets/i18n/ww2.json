@@ -1250,7 +1250,7 @@
    {
     "no": 9,
     "step": "German surrender",
-    "year": "1945.02",
+    "year": "1945.05",
     "tagYear": "Feb–May 1945",
     "chip": "End of war in Europe",
     "title": "Yalta Conference and German surrender — End of the war in Europe",
@@ -1341,7 +1341,7 @@
    {
     "no": 10,
     "step": "Atomic bombs/Liberation",
-    "year": "1945.07",
+    "year": "1945.08",
     "tagYear": "Jul–Sep 1945",
     "chip": "End of war/Cold War",
     "title": "Hiroshima/Nagasaki atomic bombings, liberation, Japanese surrender, and postwar reorganization",
@@ -2690,7 +2690,7 @@
    {
     "no": 9,
     "step": "ドイツ降伏",
-    "year": "1945.02",
+    "year": "1945.05",
     "tagYear": "1945年2～5月",
     "chip": "ヨーロッパ戦争終結",
     "title": "ヤルタ会談とドイツ降伏 — ヨーロッパ戦争の終結",
@@ -2781,7 +2781,7 @@
    {
     "no": 10,
     "step": "原爆・解放",
-    "year": "1945.07",
+    "year": "1945.08",
     "tagYear": "1945年7～9月",
     "chip": "戦争の終結・冷戦",
     "title": "広島・長崎への原爆投下、解放、日本の降伏と戦後再編",
@@ -4130,7 +4130,7 @@
    {
     "no": 9,
     "step": "德國投降",
-    "year": "1945.02",
+    "year": "1945.05",
     "tagYear": "1945年2~5月",
     "chip": "歐洲戰爭終結",
     "title": "雅爾達會議與德國投降 — 歐洲戰爭的終結",
@@ -4221,7 +4221,7 @@
    {
     "no": 10,
     "step": "原子彈與光復",
-    "year": "1945.07",
+    "year": "1945.08",
     "tagYear": "1945年7~9月",
     "chip": "戰爭終結與冷戰",
     "title": "廣島與長崎原子彈、光復、日本投降與戰後重組",
@@ -5570,7 +5570,7 @@
    {
     "no": 9,
     "step": "德国投降",
-    "year": "1945.02",
+    "year": "1945.05",
     "tagYear": "1945年2~5月",
     "chip": "欧洲战争结束",
     "title": "雅尔塔会议与德国投降 — 欧洲战争的终结",
@@ -5661,7 +5661,7 @@
    {
     "no": 10,
     "step": "原子弹·光复",
-    "year": "1945.07",
+    "year": "1945.08",
     "tagYear": "1945年7~9月",
     "chip": "战争终结·冷战",
     "title": "广岛·长崎原子弹、光复、日本投降与战后重组",
