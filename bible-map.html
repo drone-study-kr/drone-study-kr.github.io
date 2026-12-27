@@ -1178,23 +1178,27 @@ html.gv2 .voc-row.voc-hit{ background:rgba(242,201,76,.22); border-left:3px soli
 html.gv2 .voc-row.voc-hit .vtt b{ color:#fff6cf; }
 html.gv2 .voc-row.voc-hit + .voc-row.voc-hit{ border-top-color:transparent; }
 
-/* ── 8) 자막 = 유튜브식 하단 자막 오버레이 (설명 본문은 그대로 유지 · 자막 OFF 는 이 바만 숨김) ── */
+/* ── 8) 자막 = 지도(영상) 프레임 안쪽 하단에 붙는 유튜브식 자막 바 [#gvCap-in-map] ──
+   · #gvCap 은 #mapbox 안쪽에 살아서 스크롤·블록 순서·가로 회전(#landWrap)·전체 화면에서 지도와 한 몸으로 움직인다
+   · 설명 본문(.side)은 절대 숨기지 않는다 · 자막 OFF 는 이 바만 숨겨 지도 프레임이 100% 열린다
+   · left/right/bottom 은 syncCapFit() 이 모드별로 실측해 --gv-cap-l/r/b/h 로 넘긴다 (기본: 프레임 안쪽 하단, 우측 온도계 게이지 줄은 비움) */
 html.gv2.cap-off .side{ pointer-events:auto !important; }
-html.gv2 .gv-cap{ position:fixed; left:50%; transform:translateX(-50%); z-index:128;
-  bottom:calc(var(--gv-footer-h, 0px) + 10px + env(safe-area-inset-bottom, 0px));
-  width:max-content; max-width:calc(100vw - 20px); padding:6px 14px 7px; border-radius:12px;
-  background:rgba(0,0,0,.72); color:#fff; text-align:center; pointer-events:none; user-select:none; -webkit-user-select:none;
+html.gv2 .gv-cap{ position:absolute; z-index:7;
+  left:var(--gv-cap-l, 8px); right:var(--gv-cap-r, 46px); bottom:var(--gv-cap-b, 8px);
+  margin:0 auto; width:max-content; max-width:calc(100% - var(--gv-cap-l, 8px) - var(--gv-cap-r, 46px));
+  padding:4px 8px 5px; border-radius:12px;
+  background:rgba(0,0,0,.74); color:#fff; text-align:center; pointer-events:none; user-select:none; -webkit-user-select:none;
   box-shadow:0 6px 18px rgba(0,0,0,.35); }
 html.gv2 .gv-cap[hidden]{ display:none !important; }
-html.gv2 .gv-cap-line{ font-weight:800; letter-spacing:-.01em; line-height:1.38; word-break:keep-all;
+html.gv2 .gv-cap-line{ font-weight:800; letter-spacing:-.01em; line-height:1.32; word-break:keep-all;
   display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
-html.gv2 .gv-cap-main{ font-size:13.5px; color:#fff; }
-html.gv2 .gv-cap-sub{ font-size:12px; font-weight:700; color:#f5e6a8; margin-top:2px; }
+html.gv2 .gv-cap-main{ font-size:12px; color:#fff; }
+html.gv2 .gv-cap-sub{ font-size:11px; font-weight:700; color:#f5e6a8; margin-top:2px; }
 html.gv2 .gv-cap-sub[hidden]{ display:none !important; }
-html.ux-fs.gv2 .gv-cap{ z-index:9350; bottom:calc(var(--ux-dockh, 56px) + 18px + env(safe-area-inset-bottom, 0px)); }
+/* 자막 ON: 지도 안쪽 워터마크는 자막 바 바로 위(게이지 왼쪽 줄)로 비켜 앉아 겹치지 않는다 · 자막 OFF: 프레임 안쪽 하단 원위치 */
+html.gv2:not(.cap-off) .mapbox .wm{ right:var(--gv-cap-r, 46px); bottom:calc(var(--gv-cap-b, 8px) + var(--gv-cap-h, 0px) + 5px); }
+html.ux-fs.gv2 .gv-cap{ z-index:9350; }
 html.gv2 .gold-toast{ bottom: calc(var(--gv-footer-h, 56px) + 76px + env(safe-area-inset-bottom, 0px)) !important; }
-html.ux-fs.ux-land.gv2 .gv-cap{ bottom:calc(var(--ux-dockh, 56px) + 14px); }
-@media (min-width:960px){ html.gv2 .gv-cap{ bottom:calc(var(--dockh, 90px) + 16px); } }
 
 </style>
 </head>
@@ -2746,6 +2750,7 @@ ready(function(){
     root.style.setProperty('--side-h', (isFs() && getComputedStyle(goldSide).display !== 'none' ? goldSide.offsetHeight : 0) + 'px');
     updateSpacer();
     syncLandGauge();
+    syncCapFit();
     var topEl = $('.top');
     if (topEl) root.style.setProperty('--dock-top-y', Math.round(stageRect(topEl).bottom + 4) + 'px');
   }
@@ -4337,13 +4342,61 @@ ready(function(){
   }
 
   /* ── 8) 자막: 유튜브식 하단 자막 오버레이 (설명 본문은 항상 유지) ── */
-  var gvCapEl = null, gvCapMain = null, gvCapSub = null, gvCapLast = '';
+  var gvCapEl = null, gvCapMain = null, gvCapSub = null, gvCapLast = '', gvCapHost = null, gvCapFitSig = '';
   function gvInitCapBar(){
     gvCapEl = document.createElement('div');
     gvCapEl.id = 'gvCap'; gvCapEl.className = 'gv-cap'; gvCapEl.setAttribute('aria-live', 'polite'); gvCapEl.setAttribute('aria-hidden', 'true');
     gvCapEl.innerHTML = '<div class="gv-cap-line gv-cap-main" id="gvCapMain"></div><div class="gv-cap-line gv-cap-sub" id="gvCapSub" hidden></div>';
-    document.body.appendChild(gvCapEl);
+    /* #gvCap-in-map: 화면(position:fixed)이 아니라 지도(영상) 프레임(#mapbox) 안쪽 하단에 붙인다 — 스크롤·드래그·블록 순서·가로 회전·전체 화면에서 지도와 한 몸으로 움직인다 */
+    gvCapHost = document.getElementById('mapbox') || document.body;
+    gvCapHost.appendChild(gvCapEl);
     gvCapMain = gvCapEl.querySelector('#gvCapMain'); gvCapSub = gvCapEl.querySelector('#gvCapSub');
+    if (window.ResizeObserver){ try { new ResizeObserver(syncCapFit).observe(gvCapEl); } catch (e) {} }
+    syncCapFit();
+  }
+  /* #gvCap-in-map 여백 실측: 기본(지도 프레임 안쪽 하단)은 CSS 기본값 left 8 / right 46(온도계 게이지 줄 비움) / bottom 8,
+     가로 회전(#landWrap)·전체 화면(#mapbox=화면 전체)에서는 하단 독·범례·워터마크·우측 사이드바를 실측해 그 위로 비켜 앉는다 */
+  function syncCapFit(){
+    if (!gvCapEl || !gvCapHost) return;
+    var l = 8, r = 46, b = 8;
+    try {
+      if (isLand()){
+        var vw = VW(), vh = VH();
+        var dk = stageRect(document.getElementById('dock') || document.body);
+        if (dk && dk.height > 4) b = Math.max(b, Math.round(vh - dk.top + 8));
+        if (goldSide && getComputedStyle(goldSide).display !== 'none'){
+          var gs = stageRect(goldSide);
+          if (gs && gs.height > 4 && gs.left < vw - 8) r = Math.max(r, Math.round(vw - gs.left + 8));
+        }
+        if (legendOn && legendEl && getComputedStyle(legendEl).display !== 'none'){
+          var lg = stageRect(legendEl);
+          if (lg && lg.height > 4 && lg.top < vh) l = Math.max(l, Math.round(lg.right + 8));
+        }
+      } else if (isFs()){
+        var vhF = window.innerHeight;
+        b = Math.max(b, Math.round(dockH()) + 12);
+        r = 48; /* 전체 화면: 게이지 right:10px */
+        if (legendOn && legendEl && getComputedStyle(legendEl).display !== 'none'){
+          var lgF = stageRect(legendEl);
+          if (lgF && lgF.height > 4) b = Math.max(b, Math.round(vhF - lgF.top + 8));
+        }
+        var fw = document.getElementById('fsWm');
+        if (fw && getComputedStyle(fw).display !== 'none'){
+          var fwR = stageRect(fw);
+          if (fwR && fwR.height > 4) b = Math.max(b, Math.round(vhF - fwR.top + 8));
+        }
+      }
+    } catch (e) {}
+    var h = Math.round(gvCapEl.offsetHeight || 0);
+    var sig = l + ',' + r + ',' + b + ',' + h;
+    if (sig === gvCapFitSig) return;
+    gvCapFitSig = sig;
+    try {
+      gvCapHost.style.setProperty('--gv-cap-l', l + 'px');
+      gvCapHost.style.setProperty('--gv-cap-r', r + 'px');
+      gvCapHost.style.setProperty('--gv-cap-b', b + 'px');
+      gvCapHost.style.setProperty('--gv-cap-h', h + 'px');
+    } catch (e) {}
   }
   function gvCapStrip(t){ return String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
   function gvCapSplit(t){
@@ -4397,6 +4450,7 @@ ready(function(){
         gvCapSub.hidden = !sub;
         gvCapSub.textContent = sub;
         gvCapEl.setAttribute('lang', langMain || lang || 'ko');
+        try { syncCapFit(); } catch (e) {}
       }
     } catch (e) {}
   }
