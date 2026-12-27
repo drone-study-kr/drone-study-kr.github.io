@@ -362,12 +362,23 @@ function layoutFs(){
   fit();
 }
 
+var landLockPending = false;
 function setLand(on, keepLock){
   if (st.land === on) return;
   st.land = on;
   root.classList.toggle('ux-land', on);
   /* 세로 화면에서 '가로로' 누른 경우: 기기를 실제로 가로로 돌리면(resize w>h) 자동으로 회전 해제 */
   st.autoUnrotate = !!on && !physLand();
+  /* #5 Android Chrome: 전체화면 안에서 screen.orientation.lock('landscape') 우선 시도
+     → OS 가 실제로 가로 회전하면 상태 바가 위쪽으로 온다. 미지원(데스크톱·구형)이면 CSS #landWrap 회전 fallback. */
+  if (!keepLock){
+    if (on){
+      if (doc.fullscreenElement) lockLandscape(); else landLockPending = true;
+    } else {
+      landLockPending = false;
+      unlockOrientation();
+    }
+  }
   syncLabels();
   layoutFs();
   poke();
@@ -375,7 +386,7 @@ function setLand(on, keepLock){
 
 function enterFs(){
   if (st.fs) return;
-  st.fs = true; st.land = false; st.autoUnrotate = false;
+  st.fs = true; st.land = false; st.autoUnrotate = false; landLockPending = false;
   if (bar.parentNode !== doc.body) doc.body.appendChild(bar);
   root.classList.add('ux-fs'); root.classList.remove('ux-land');
   fsCtl.hidden = false; chip.hidden = false;
@@ -387,7 +398,7 @@ function enterFs(){
 }
 function exitFs(){
   if (!st.fs) return;
-  st.fs = false; st.land = false; st.autoUnrotate = false;
+  st.fs = false; st.land = false; st.autoUnrotate = false; landLockPending = false;
   st.zoom = 1;
   root.classList.remove('ux-fs', 'ux-land');
   attachBarToDock();
@@ -422,7 +433,9 @@ function screenToVb(clientX, clientY){
   var vb = svg.viewBox && svg.viewBox.baseVal;
   if (!vb || !vb.width || !r.width || !r.height) return null;
   var fx, fy;
-  if (st.land){ fx = (clientY - r.top) / r.height; fy = 1 - (clientX - r.left) / r.width; }
+  var ccwL = root.classList.contains('land-ccw');
+  if (st.land && ccwL){ fx = (r.bottom - clientY) / r.height; fy = (clientX - r.left) / r.width; }
+  else if (st.land){ fx = (clientY - r.top) / r.height; fy = 1 - (clientX - r.left) / r.width; }
   else { fx = (clientX - r.left) / r.width; fy = (clientY - r.top) / r.height; }
   fx = clamp(fx, 0, 1); fy = clamp(fy, 0, 1);
   return { x: vb.x + fx * vb.width, y: vb.y + fy * vb.height };
@@ -458,6 +471,7 @@ try {
 } catch (e) {}
 window.addEventListener('orientationchange', function(){ setTimeout(function(){ if (st.fs) layoutFs(); syncLabels(); updateDockh(); }, 140); });
 doc.addEventListener('fullscreenchange', function(){
+  if (doc.fullscreenElement && st.fs && st.land && landLockPending){ landLockPending = false; lockLandscape(); }
   if (!doc.fullscreenElement && st.fs) exitFs();
 });
 doc.addEventListener('keydown', function(ev){
@@ -498,7 +512,8 @@ function onMove(ev){
     if (!moved && Math.hypot(dx, dy) < 6) return;
     moved = true;
     var upp = vpw() / Math.max(1, mapbox.clientWidth);
-    if (st.land){ st.cx = pan0.cx - dy * (vpw() / Math.max(1, mapbox.clientWidth)); st.cy = pan0.cy + dx * (vpw() / Math.max(1, mapbox.clientWidth)); }
+    if (st.land && root.classList.contains('land-ccw')){ st.cx = pan0.cx + dy * (vpw() / Math.max(1, mapbox.clientWidth)); st.cy = pan0.cy - dx * (vpw() / Math.max(1, mapbox.clientWidth)); }
+    else if (st.land){ st.cx = pan0.cx - dy * (vpw() / Math.max(1, mapbox.clientWidth)); st.cy = pan0.cy + dx * (vpw() / Math.max(1, mapbox.clientWidth)); }
     else { st.cx = pan0.cx - dx * upp; st.cy = pan0.cy - dy * upp; }
     fit();
   } else if (ids.length === 2 && pinch0){
