@@ -26,10 +26,11 @@
 <meta property="og:url" content="https://usannote.com/">
 <meta name="application-name" content="우산노트">
 <meta name="apple-mobile-web-app-title" content="우산노트">
-<link rel="icon" type="image/png" sizes="32x32" href="https://usannote.com/assets/brand/favicon-32.png">
-<link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/assets/brand/icon-512.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/assets/brand/apple-touch-icon-180.png">
-<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="https://usannote.com/assets/brand/favicon.svg?v=2">
+<link rel="icon" type="image/png" sizes="32x32" href="https://usannote.com/assets/brand/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/assets/brand/icon-512.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/assets/brand/apple-touch-icon-180.png?v=2">
+<link rel="manifest" href="./manifest.webmanifest?v=2">
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark','pink','orange'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
@@ -1509,6 +1510,62 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
 /* ☆ 좌측 고정 카드: 찜(is-fav) 시 좌측 골드 바가 생겨도 별 X 좌표 0.5px 밀리지 않게 보정 */
 .card.acc.c34.is-fav,.card.acc.c34.is-rome.is-fav{padding-left:10px}
 </style>
+<style id="usan-line-icons-1227">
+/* ── ✨ 2026-12-27: 카드 앞 기본 OS 이모지 → 단색 라인 SVG 아이콘 (24px 둥근 배지 · 14px SVG · stroke 1.8) · [아이콘] → [☆] → 제목 ── */
+:root, html[data-theme="light"]{ --lico-ink:#0E1E36; --lico-bg:rgba(14,30,54,.065); }
+html[data-theme="dark"]{ --lico-ink:#F2D285; --lico-bg:rgba(244,201,93,.13); }
+html[data-theme="pink"]{ --lico-ink:#9D174D; --lico-bg:rgba(194,24,91,.085); }
+html[data-theme="orange"]{ --lico-ink:#B04517; --lico-bg:rgba(194,78,30,.10); }
+html[data-ua-accent="1"]{ --lico-ink:var(--ua-ac-mid); --lico-bg:var(--ua-ac-soft); }
+span.ico.ico-svg{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:24px;height:24px;min-width:24px;font-size:0;line-height:0;border-radius:7px;background:var(--lico-bg);color:var(--lico-ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+span.ico.ico-svg > svg{display:block;width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* c34 카드 머리: [라인 아이콘 24px] [☆ 26px] [제목] — ☆는 제목 바로 왼쪽 · 모든 카드 동일 X */
+.card.acc.c34 .c34-head{gap:6px}
+.card.acc.c34 .c34-head .ico.ico-svg{width:24px;height:24px;min-width:24px;font-size:0}
+.card.acc.c34 .c34-head .bm-btn{margin:0 -2px 0 0}
+/* 찜(is-fav) 좌측 골드 바가 생겨도 아이콘·별 X 좌표 불변: 브라우저가 3.5px 테두리를 3px로 그리므로 390 이하 3+10=13(=1+12) · 401 이상 3+11=14(=1+13) */
+.card.acc.c34.is-fav,.card.acc.c34.is-rome.is-fav{padding-left:10px}
+@media (min-width:401px){ .card.acc.c34.is-fav,.card.acc.c34.is-rome.is-fav{padding-left:11px} }
+/* 구형 acc-head 카드(항공·드론 / 자동차정비): 이모지 자리 → 같은 24px 배지 */
+.card.acc .acc-head .ico.ico-svg{width:24px;height:24px;min-width:24px;font-size:0}
+html:not([data-lang="ko"]) .acc-head .ico.ico-svg{margin-top:0}
+</style>
+<style id="usan-header-ctrl-1227">
+/* ── 🌐⚙ 2026-12-27: 헤더 우측 컨트롤 통합 3안 — 라운드 사각형 1개(지구본 | ⚙) · 슬로건 줄 오른쪽 ── */
+.brandcol{gap:2px}
+.brandtop{display:flex;align-items:center;min-width:0;width:100%}
+.brandbot{display:flex;align-items:center;gap:8px;min-width:0;width:100%}
+.brandbot .brand-sub{flex:1 1 auto;min-width:0;display:block;width:auto;margin:0;text-align:left;font-size:11.5px;line-height:1.35;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-wrap:nowrap;word-break:normal}
+html:not([data-lang="ko"]) .brandbot .brand-sub{font-size:11px;letter-spacing:-.01em;white-space:normal;text-wrap:balance;line-height:1.26;overflow:hidden}
+.brandbot .hdr-tools{flex:0 0 auto;margin-left:auto;display:flex;align-items:center}
+.hdr-ctrl{display:inline-flex;align-items:stretch;height:29px;border-radius:8px;background:rgba(255,255,255,.08);border:1px solid var(--gld-line-hdr);color:#F8FAFC;box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 6px rgba(0,0,0,.16)}
+.hdr-ctrl .lang-wrap,.hdr-ctrl .theme-gear{position:relative;display:flex;align-items:stretch;flex:0 0 auto;margin:0}
+.hdr-ctrl .hdr-ctrl-div{width:1px;height:15px;align-self:center;background:rgba(217,178,95,.45);flex:0 0 auto}
+.brandbot .hdr-ctrl .lang-pill,.brandbot .hdr-ctrl .gear-btn{display:inline-flex;align-items:center;justify-content:center;width:29px;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#F8FAFC;font-size:0;line-height:1;box-shadow:none;cursor:pointer;transition:background .15s,color .15s}
+.brandbot .hdr-ctrl .lang-pill{border-radius:7px 0 0 7px}
+.brandbot .hdr-ctrl .gear-btn{width:28px;border-radius:0 7px 7px 0;color:#F2D285}
+.brandbot .hdr-ctrl .lang-pill svg.lb-globe{display:block;width:15px;height:15px;margin:0;opacity:.95}
+.brandbot .hdr-ctrl .gear-btn svg{display:block;width:15px;height:15px}
+.brandbot .hdr-ctrl .lang-pill:hover{background:rgba(255,255,255,.10);color:#fff}
+.brandbot .hdr-ctrl .gear-btn:hover{background:rgba(255,255,255,.10);color:#FFE9A8}
+.brandbot .hdr-ctrl .lang-pill[aria-expanded="true"],.brandbot .hdr-ctrl .gear-btn[aria-expanded="true"]{background:rgba(244,201,93,.20);color:#FFE9A8}
+.brandbot .hdr-ctrl .lang-pill:focus-visible,.brandbot .hdr-ctrl .gear-btn:focus-visible{outline:2px solid #F4C95D;outline-offset:2px}
+.hdr-ctrl .theme-pop{top:calc(100% + 8px)}
+.hdr-ctrl .lang-pop{right:-29px}
+@media (max-width:420px){
+  .brandbot{gap:5px}
+  .brandbot .brand-sub{font-size:11.2px;letter-spacing:-.02em}
+  html:not([data-lang="ko"]) .brandbot .brand-sub{font-size:10.5px;letter-spacing:-.01em;line-height:1.26}
+}
+@media (max-width:370px){
+  .brandrow{gap:8px}
+  .brandrow .brand-mark{width:64px;height:64px;border-radius:18px}
+  .brandrow .brand-mark svg.bm-svg{border-radius:15px}
+  .brandbot .hdr-ctrl .lang-pill,.brandbot .hdr-ctrl .gear-btn{width:27px}
+  .hdr-ctrl .lang-pop{right:-28px}
+  .brandbot .brand-sub{font-size:11px;letter-spacing:-.03em}
+}
+</style>
 </head>
 <body>
 
@@ -1553,11 +1610,15 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
       <div class="brandcol">
         <div class="brandtop">
           <div class="brand-name">우산노트</div>
+        </div>
+        <div class="brandbot">
+          <div class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</div>
           <div class="hdr-tools">
-        <div class="lang-wrap">
-          <button type="button" class="lang-pill" id="langPill" aria-label="언어 선택" title="언어 선택" aria-haspopup="true" aria-expanded="false" aria-controls="langPop">
-            <svg class="lb-globe" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg><span class="lb-code" id="langCode">KO</span><span class="lp-caret" aria-hidden="true">▾</span>
-          </button>
+            <div class="hdr-ctrl" role="group" aria-label="언어 · 설정">
+              <div class="lang-wrap">
+                <button type="button" class="lang-pill" id="langPill" aria-label="언어 선택" title="언어 선택" aria-haspopup="true" aria-expanded="false" aria-controls="langPop">
+                  <svg class="lb-globe" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+                </button>
           <div class="theme-pop lang-pop" id="langPop" role="dialog" aria-label="언어 선택" hidden>
             <div class="tp-title tp-title-lang">언어</div>
             <div class="lang-grid" role="group" aria-label="언어 선택">
@@ -1568,9 +1629,10 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
               <button type="button" class="lng" data-lang="zh-CN" aria-pressed="false"><span class="lng-lbl">简体中文</span><span class="tp-check" aria-hidden="true">✓</span></button>
             </div>
           </div>
-        </div>
-        <div class="theme-gear">
-          <button type="button" class="gear-btn" id="themeGear" aria-label="테마 설정" title="테마 설정" aria-haspopup="true" aria-expanded="false" aria-controls="themePop">
+              </div>
+              <span class="hdr-ctrl-div" aria-hidden="true"></span>
+              <div class="theme-gear">
+                <button type="button" class="gear-btn" id="themeGear" aria-label="테마 설정" title="테마 설정" aria-haspopup="true" aria-expanded="false" aria-controls="themePop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="3.1"/>
               <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.4a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09A1.7 1.7 0 0 0 10.13 2.5V3a2 2 0 1 1 4 0v.09c0 .68.4 1.29 1.03 1.56.63.27 1.35.14 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09c.27.63.88 1.03 1.56 1.03H21a2 2 0 1 1 0 4h-.09c-.68 0-1.29.4-1.56 1.03Z"/>
@@ -1632,10 +1694,10 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         </svg></span><span class="tp-about-lbl">우산노트 소개</span></a>
             </div>
           </div>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-        </div>
-        <div class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</div>
       </div>
     </div>
   </div>
@@ -1666,7 +1728,7 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
       <!-- ① 핵심 요약본 -->
       <article class="card acc" id="card-summary">
         <div class="acc-head">
-          <span class="ico" aria-hidden="true">📘</span>
+          <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10.2 5 7.8 4.5 4 4.8v13c3.8-.3 6.2.2 8 1.7 1.8-1.5 4.2-2 8-1.7v-13c-3.8-.3-6.2.2-8 1.7z"/><path d="M12 6.5v13"/></svg></span>
           <div class="card-title">
             <h3>핵심 요약본</h3>
             <span class="meta">12p · 형광펜판</span>
@@ -1700,7 +1762,7 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
       <!-- ② 실전 모의고사 CBT -->
       <article class="card acc" id="card-cbt">
         <div class="acc-head">
-          <span class="ico" aria-hidden="true">🎯</span>
+          <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
           <div class="card-title">
             <h3>실전 모의고사 CBT</h3>
             <span class="meta">200제 · 5회분</span>
@@ -1727,7 +1789,7 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
       <!-- ③ 인쇄용 모의고사 문제지 + 해설집 -->
       <article class="card acc" id="card-mock">
         <div class="acc-head">
-          <span class="ico" aria-hidden="true">📝</span>
+          <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 3h7l4.5 4.5V19a2 2 0 01-2 2h-9.5a2 2 0 01-2-2V5a2 2 0 012-2z"/><path d="M13.5 3v4.5H18"/><path d="M9 12.5h6M9 16h6"/></svg></span>
           <div class="card-title">
             <h3>인쇄용 모의고사 문제지+해설집</h3>
             <span class="meta">PDF 32p · 5회분</span>
@@ -1757,7 +1819,7 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
       <!-- ④ 오디오 · 영상 강의 (1~8장 MP3 바로 듣기 + 다운로드, 영상은 유튜브 채널 오픈 후 연결) -->
       <article class="card acc" id="card-lectures">
         <div class="acc-head">
-          <span class="ico" aria-hidden="true">🎧</span>
+          <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 15v-2.5a8 8 0 0116 0V15"/><rect x="3.2" y="14" width="4" height="6" rx="1.6"/><rect x="16.8" y="14" width="4" height="6" rx="1.6"/></svg></span>
           <div class="card-title">
             <h3>오디오·영상 강의</h3>
             <span class="meta">1~8장 · MP3 8편 · 41분</span>
@@ -1808,7 +1870,7 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
     <div class="cards acc">
       <article class="card video-card acc" id="card-video-auto">
         <div class="acc-head">
-          <span class="ico" aria-hidden="true">🎬</span>
+          <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 8.6l5.4 3.4-5.4 3.4z"/></svg></span>
           <div class="card-title">
             <h3>엔진·에어컨 빈출 5분 컷</h3>
             <span class="meta">5분 03초 · 산업기사 1과목</span>
@@ -1846,7 +1908,7 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
       <!-- A. 자동차정비 눈으로 보기 (공통 시뮬레이터) -->
       <article class="card acc" id="card-auto-lab">
         <div class="acc-head">
-          <span class="ico" aria-hidden="true">🚗</span>
+          <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 16.5v-3.4l2-1.1 1.7-4h9.6l1.7 4 2 1.1v3.4h-2.2"/><path d="M8.7 16.5h6.6"/><circle cx="6.5" cy="16.5" r="1.9"/><circle cx="17.5" cy="16.5" r="1.9"/></svg></span>
           <div class="card-title">
             <h3>자동차정비 눈으로 보기</h3>
             <span class="meta">시뮬레이터 11 · 음성 해설 12</span>
@@ -1873,7 +1935,7 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
       <!-- A2. 점화순서 원판 시뮬레이터 -->
       <article class="card acc" id="card-firing-dial">
         <div class="acc-head">
-          <span class="ico" aria-hidden="true">🎯</span>
+          <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 12l3.8-3.8"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><path d="M12 3.5v1.8M20.5 12h-1.8M12 20.5v-1.8M3.5 12h1.8"/></svg></span>
           <div class="card-title">
             <h3>점화순서 원판 시뮬레이터</h3>
             <span class="meta">4·6기통 · 크랭크 720°</span>
@@ -1900,7 +1962,7 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
       <!-- A3. 일반기계공학 공통 핵심 7p -->
       <article class="card acc" id="card-mech-core">
         <div class="acc-head">
-          <span class="ico" aria-hidden="true">📐</span>
+          <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4v16h16L4 4z"/><path d="M8.5 20v-4.5H13"/></svg></span>
           <div class="card-title">
             <h3>일반기계공학 공통 핵심 7p</h3>
             <span class="meta">7쪽 · 치트시트+OX</span>
@@ -1934,7 +1996,7 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
       <!-- B. 자동차정비기능사 -->
       <article class="card acc" id="card-auto-craftsman">
         <div class="acc-head">
-          <span class="ico" aria-hidden="true">🛠️</span>
+          <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></span>
           <div class="card-title">
             <h3>자동차정비기능사</h3>
             <span class="meta">기초 정비 · 준비 중</span>
@@ -1962,7 +2024,7 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
       <!-- C. 자동차정비산업기사 (1과목 엔진정비 · 파형 10쪽 PDF) -->
       <article class="card acc" id="card-auto-engineer">
         <div class="acc-head">
-          <span class="ico" aria-hidden="true">📘</span>
+          <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5"/><path d="M8.6 13.2L7 21l5-2.4L17 21l-1.6-7.8"/></svg></span>
           <div class="card-title">
             <h3>자동차정비산업기사</h3>
             <span class="meta">1과목 엔진정비 · 10쪽</span>
@@ -2026,8 +2088,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ★ 로마 제국 (맨 위 · 형광펜 기준 카드) · BC 509 ~ AD 476 -->
         <article class="card acc c34 is-rome" id="card-roman-empire-all" data-kind="map" data-langs="ko,en,ja,zh-TW,zh-CN" data-href="./roman-empire-map.html" data-tags="world europe" data-bm="roman-empire-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9l9-5 9 5H3z"/><path d="M5 9v10M9 9v10M15 9v10M19 9v10M3 19h18"/></svg></span>
             <button type="button" class="bm-btn" data-bm="roman-empire-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🏛️</span>
             <h3>로마 제국</h3>
             <span class="meta">BC 509 ~ AD 476</span>
           </div>
@@ -2059,8 +2121,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ① 세계 4대 문명 2.0 · BC 3500 ~ BC 1200 -->
         <article class="card acc c34" id="card-world-civ-all" data-langs="ko" data-kind="map" data-href="./world-civ-map.html" data-tags="world civ east-asia me-africa" data-bm="world-civ-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4L3 19h18L12 4z"/><path d="M12 4v15M7.5 11.5h9"/></svg></span>
             <button type="button" class="bm-btn" data-bm="world-civ-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🏛️</span>
             <h3>세계 4대 문명</h3>
             <span class="meta">BC 3500 ~ BC 1200</span>
           </div>
@@ -2092,8 +2154,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ② 한국사 통합 지도 · BC 2333 ~ 2026 -->
         <article class="card acc c34" id="card-history-map-all" data-langs="ko" data-kind="map" data-href="./history-map.html" data-tags="world east-asia" data-bm="history-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6-2V6z"/><path d="M9 4v14M15 6v14"/></svg></span>
             <button type="button" class="bm-btn" data-bm="history-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🗺️</span>
             <h3>한국사</h3>
             <span class="meta">BC 2333 ~ 2026</span>
           </div>
@@ -2133,8 +2195,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
 <!-- ④ 성경 지도 8장면 · BC 2000 ~ AD 60 -->
         <article class="card acc c34" id="card-bible-map-all" data-langs="ko" data-kind="map" data-href="./bible-map.html" data-tags="religion" data-bm="bible-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M7 8h10M4 17c2.5 2 5 2 8 2s5.5 0 8-2"/></svg></span>
             <button type="button" class="bm-btn" data-bm="bible-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🗺️</span>
             <h3>성경의 역사</h3>
             <span class="meta">BC 2000 ~ AD 60</span>
           </div>
@@ -2168,8 +2230,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
 <!-- ⑦ 십자군 전쟁 · 1095 ~ 1291 -->
         <article class="card acc c34" id="card-crusades-all" data-langs="ko" data-kind="map" data-href="./crusades-map.html" data-tags="war europe mideast" data-bm="crusades-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M12 8v8M9 11h6"/></svg></span>
             <button type="button" class="bm-btn" data-bm="crusades-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">⚔️</span>
             <h3>십자군 전쟁</h3>
             <span class="meta">1095 ~ 1291</span>
           </div>
@@ -2206,8 +2268,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ⑧ 대항해시대 · 1453 ~ 17C -->
         <article class="card acc c34" id="card-exploration-all" data-langs="ko" data-kind="map" data-href="./exploration-map.html" data-tags="world global americas" data-bm="exploration-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5L16 8z"/></svg></span>
             <button type="button" class="bm-btn" data-bm="exploration-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">⛵</span>
             <h3>대항해시대</h3>
             <span class="meta">1453 ~ 17C</span>
           </div>
@@ -2239,8 +2301,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ⑨ 1차 세계대전 · 1914 ~ 1919 -->
         <article class="card acc c34" id="card-ww1-all" data-langs="ko" data-kind="map" data-href="./ww1-map.html" data-tags="war global europe mideast" data-bm="ww1-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
             <button type="button" class="bm-btn" data-bm="ww1-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🌍</span>
             <h3>1차 세계대전</h3>
             <span class="meta">1914 ~ 1919</span>
           </div>
@@ -2272,8 +2334,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ⑩ 2차 세계대전 · 1939 ~ 1945 -->
         <article class="card acc c34" id="card-ww2-all" data-langs="ko" data-kind="map" data-href="./ww2-map.html" data-tags="war global europe east-asia" data-bm="ww2-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="13" r="7.4"/><path d="M3.6 13h14.8M11 5.6c-2.6 2.6-2.6 12.2 0 14.8M11 5.6c2.6 2.6 2.6 12.2 0 14.8"/><path d="M18.6 2.6l.85 1.95 1.95.85-1.95.85-.85 1.95-.85-1.95-1.95-.85 1.95-.85z" fill="currentColor" stroke="none"/></svg></span>
             <button type="button" class="bm-btn" data-bm="ww2-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🌏</span>
             <h3>2차 세계대전</h3>
             <span class="meta">1939 ~ 1945</span>
           </div>
@@ -2327,8 +2389,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ★ 로마 제국 (맨 위 · 형광펜 기준 카드 · 대표 카드 · 미니 지도 썸네일) -->
         <article class="card acc c34 is-rome" id="card-roman-empire" data-kind="map" data-langs="ko,en,ja,zh-TW,zh-CN" data-href="./roman-empire-map.html" data-tags="world europe" data-bm="roman-empire-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9l9-5 9 5H3z"/><path d="M5 9v10M9 9v10M15 9v10M19 9v10M3 19h18"/></svg></span>
             <button type="button" class="bm-btn" data-bm="roman-empire-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🏛️</span>
             <h3>로마 제국</h3>
             <span class="meta">BC 509 ~ AD 476</span>
           </div>
@@ -2360,8 +2422,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ① 세계 4대 문명 2.0 -->
         <article class="card acc c34" id="card-world-civ" data-langs="ko" data-kind="map" data-href="./world-civ-map.html" data-tags="world civ east-asia me-africa" data-bm="world-civ-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4L3 19h18L12 4z"/><path d="M12 4v15M7.5 11.5h9"/></svg></span>
             <button type="button" class="bm-btn" data-bm="world-civ-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🏛️</span>
             <h3>세계 4대 문명</h3>
             <span class="meta">BC 3500 ~ BC 1200</span>
           </div>
@@ -2393,8 +2455,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ② 한국사 통합 지도 (한국사 소탭에서 세계사로 흡수 · 동아시아) -->
         <article class="card acc c34" id="card-history-map" data-langs="ko" data-kind="map" data-href="./history-map.html" data-tags="world east-asia" data-bm="history-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6-2V6z"/><path d="M9 4v14M15 6v14"/></svg></span>
             <button type="button" class="bm-btn" data-bm="history-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🗺️</span>
             <h3>한국사</h3>
             <span class="meta">BC 2333 ~ 2026</span>
           </div>
@@ -2434,8 +2496,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ③ 대항해시대 (NEW) -->
         <article class="card acc c34" id="card-exploration" data-langs="ko" data-kind="map" data-href="./exploration-map.html" data-tags="world global americas" data-bm="exploration-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5L16 8z"/></svg></span>
             <button type="button" class="bm-btn" data-bm="exploration-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">⛵</span>
             <h3>대항해시대</h3>
             <span class="meta">1453 ~ 17C</span>
           </div>
@@ -2488,8 +2550,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ① 십자군 전쟁 (NEW) -->
         <article class="card acc c34" id="card-crusades" data-langs="ko" data-kind="map" data-href="./crusades-map.html" data-tags="war europe mideast" data-bm="crusades-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M12 8v8M9 11h6"/></svg></span>
             <button type="button" class="bm-btn" data-bm="crusades-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">⚔️</span>
             <h3>십자군 전쟁</h3>
             <span class="meta">1095 ~ 1291</span>
           </div>
@@ -2521,8 +2583,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ② 1차 세계대전 -->
         <article class="card acc c34" id="card-ww1" data-langs="ko" data-kind="map" data-href="./ww1-map.html" data-tags="war global europe mideast" data-bm="ww1-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
             <button type="button" class="bm-btn" data-bm="ww1-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🌍</span>
             <h3>1차 세계대전</h3>
             <span class="meta">1914 ~ 1919</span>
           </div>
@@ -2554,8 +2616,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- ③ 2차 세계대전 (NEW) -->
         <article class="card acc c34" id="card-ww2" data-langs="ko" data-kind="map" data-href="./ww2-map.html" data-tags="war global europe east-asia" data-bm="ww2-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="13" r="7.4"/><path d="M3.6 13h14.8M11 5.6c-2.6 2.6-2.6 12.2 0 14.8M11 5.6c2.6 2.6 2.6 12.2 0 14.8"/><path d="M18.6 2.6l.85 1.95 1.95.85-1.95.85-.85 1.95-.85-1.95-1.95-.85 1.95-.85z" fill="currentColor" stroke="none"/></svg></span>
             <button type="button" class="bm-btn" data-bm="ww2-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🌏</span>
             <h3>2차 세계대전</h3>
             <span class="meta">1939 ~ 1945</span>
           </div>
@@ -2607,8 +2669,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
 
         <article class="card acc c34" id="card-world-civ-religion" data-langs="ko" data-kind="map" data-href="./world-civ-map.html" data-tags="world civ east-asia me-africa" data-bm="world-civ-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4L3 19h18L12 4z"/><path d="M12 4v15M7.5 11.5h9"/></svg></span>
             <button type="button" class="bm-btn" data-bm="world-civ-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🏛️</span>
             <h3>세계 4대 문명</h3>
             <span class="meta">BC 3500 ~ BC 1200</span>
           </div>
@@ -2640,8 +2702,8 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
         <!-- 성경 지도 8장면 -->
         <article class="card acc c34" id="card-bible-map" data-langs="ko" data-kind="map" data-href="./bible-map.html" data-tags="religion" data-bm="bible-map">
           <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M7 8h10M4 17c2.5 2 5 2 8 2s5.5 0 8-2"/></svg></span>
             <button type="button" class="bm-btn" data-bm="bible-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <span class="ico" aria-hidden="true">🗺️</span>
             <h3>성경의 역사</h3>
             <span class="meta">BC 2000 ~ AD 60</span>
           </div>
@@ -2688,7 +2750,7 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
       <!-- 돈의 권력 이동사 (8장면 · 지도 스트립 + 실측 차트 · 2+1 음성 · 위인 8인 초상화) -->
         <article class="card acc c34" id="card-money-power" data-langs="ko" data-kind="map" data-href="./money-power-map.html">
           <div class="c34-head">
-            <span class="ico" aria-hidden="true">💰</span>
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span>
             <h3>돈의 권력 이동사</h3>
             <span class="meta">BC 600 ~ 2026</span>
           </div>
@@ -2732,9 +2794,9 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
     <p class="foot-ai" id="footAi">역사는 사람의 주관이 들어갈 수 있기에,<br>이를 걸러 내기 위해 다중 AI 교차검증을 거쳐 반영합니다.</p>
     <p class="foot-filter" id="footFilter">욕설·비방 및 근거 없는 편향된 주장은 자동 필터링됩니다.</p>
     <p class="foot-report foot-acts" id="footActs"><button type="button" class="report-link" id="pwaBtn" aria-label="홈 화면에 추가"><span id="pwaBtnTxt">홈 화면에 추가</span></button><button type="button" class="report-link" id="shareBtn" aria-label="이 페이지 공유하기"><span id="shareBtnTxt">공유하기</span></button><button type="button" class="report-link" id="reportBtn" aria-label="지도·페이지 오류 제보"><span id="reportBtnTxt">오류 제보</span></button></p>
-    <p class="foot-ask" id="footAsk">무료로 운영됩니다 · 아래 도구 가입 시 큰 힘이 돼요</p>
+    <p class="foot-ask" id="footAsk">아래 도구 가입 시 큰 도움이 됩니다</p>
     <p class="foot-invite" id="footInvite">
-      <span class="fi-lead" id="fiLead">함께 만든 AI 도구</span><span class="fi-dot" aria-hidden="true">·</span><a class="fi-link" id="fiPickle" href="https://pickle.com/i/XV3BS6QWBLXK" target="_blank" rel="noopener noreferrer"><svg class="fi-ico fi-ico-pickle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="usanPkG" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#3ED96A"/><stop offset="1" stop-color="#0EA23F"/></linearGradient></defs><rect x="1" y="1" width="22" height="22" rx="7" fill="#FFFFFF"/><path fill="url(#usanPkG)" d="M12.2 8.1C11.3 6.4 10 5.5 8.5 5.6 6.3 5.8 4.7 7.7 4.7 10.3 4.7 12.1 5.2 13.5 5.7 14.5 5.2 15.6 5.1 16.9 5.5 18.1 6 19.8 7.7 20.9 10 20.9H14.2C17.2 20.9 19.5 18.8 19.5 15.7V9.5C19.5 6.9 18.2 5.1 16.2 5.1 14.7 5.1 13.4 6.1 12.6 7.9 12.5 8.1 12.3 8.1 12.2 8.1Z"/><ellipse cx="11.35" cy="14.55" rx="1.38" ry="2.72" fill="#0A111C" transform="rotate(-5 11.35 14.55)"/><ellipse cx="16.05" cy="14.4" rx="1.42" ry="2.8" fill="#0A111C" transform="rotate(5 16.05 14.4)"/><circle cx="11.8" cy="12.85" r="0.52" fill="#FFFFFF"/><circle cx="16.0" cy="12.65" r="0.52" fill="#FFFFFF"/></svg><span id="fiPickleTxt">피클 초대 ↗</span></a><span class="fi-dot" aria-hidden="true">·</span><span class="fi-muse-wrap"><button type="button" class="fi-code" id="fiMuse" data-copy-code="C92PDB" data-muse-open="1" aria-label="뮤즈 초대코드 C92PDB 복사"><svg class="fi-ico fi-ico-muse" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24.6257 16.1214C28.2365 16.1214 30.8187 18.9408 30.8187 23.3643C30.8185 27.7868 30.1055 31.7765 28.9225 40.2466C28.0743 46.1813 26.62 55.2418 26.0132 59.0088C27.1782 56.7815 29.9074 51.5757 30.3914 50.5982C36.1081 39.061 42.0657 28.7544 43.7826 26.0254C46.0594 22.382 48.062 20.9229 51.1597 20.9229C52.7685 20.923 54.6826 21.7357 55.6315 22.819C56.9178 24.2895 57.1859 26.6602 57.1411 29.244C57.0738 33.2073 56.5599 39.5264 55.8553 46.5698C55.5416 49.7057 54.9365 56.1066 54.5288 60.4004C58.1883 53.8532 64.9609 41.8109 67.6921 37.6058C70.0727 33.9402 72.466 31.5797 75.6836 31.5796C78.4595 31.5796 81.8809 33.5416 81.6772 38.7573C81.3774 46.4556 80.2673 63.2232 79.7607 70.7479C83.1662 65.7913 87.6377 58.4543 89.3148 55.6966C91.0104 52.908 92.75 50.6542 95.3898 50.5778C98.0987 50.4995 99.913 52.341 99.9959 55.1839C100.078 58.0277 98.3835 61.2256 96.1344 64.856C93.6937 68.7957 90.9621 73.0123 87.6383 76.9491C84.3148 80.8856 81.2604 83.8782 76.5991 83.8786C72.4243 83.8786 69.4869 81.1043 69.283 76.0254C69.1768 73.364 69.6804 67.6405 70.0602 63.1673C70.5 57.9875 71.0315 52.9861 71.403 49.6786C67.7337 56.3979 60.0101 70.4676 56.5348 75.9603C53.1343 81.3339 51.4774 83.2269 47.8882 83.2275C44.2977 83.2275 42.7226 80.6416 42.6717 76.7497C42.6142 72.5285 45.7852 47.1821 46.8587 38.737C45.1183 42.4616 40.839 51.6056 38.1551 57.0435C35.5587 62.3055 31.204 71.3978 28.0436 76.6357C25.7668 80.4094 23.2092 83.2273 19.4173 83.2275C15.6252 83.2275 13.4847 80.6784 13.4847 76.5788C13.4847 72.4794 14.6716 65.6492 15.9465 57.1777C16.5839 53.0781 17.3108 48.6133 18.1315 43.8761C18.7324 40.448 19.7764 34.4169 20.4183 30.7129C17.502 35.2539 12.2536 43.4278 10.6567 45.8903C8.88113 48.6291 7.28747 50.626 4.64681 50.6266C1.7329 50.6266 0.000532901 48.3522 0 45.7113C0 43.0703 1.34323 41.0344 3.52376 37.4512C6.32403 32.8465 11.3578 26.57 14.1154 23.2747C17.3656 19.3912 20.6139 16.1219 24.6257 16.1214Z"/></svg><span id="fiMuseTxt">초대코드</span> <b>C92PDB</b> <svg class="fi-ico fi-ico-copy" id="fiCopyIco" viewBox="0 0 24 24" role="img" aria-label="복사" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M5.5 15V6.2A2.2 2.2 0 0 1 7.7 4H16"/></svg></button><a class="fi-muse-go" id="fiMuseGo" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer" aria-label="Muse 초대 링크 열기 (muse.ai/join)" title="muse.ai/join">↗</a></span>
+      <span class="fi-lead" id="fiLead">함께 만든 AI 도구</span><span class="fi-dot" aria-hidden="true">·</span><a class="fi-link" id="fiPickle" href="https://pickle.com/i/XV3BS6QWBLXK" target="_blank" rel="noopener noreferrer"><svg class="fi-ico fi-ico-pickle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="usanPkG" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#3ED96A"/><stop offset="1" stop-color="#0EA23F"/></linearGradient></defs><path fill="url(#usanPkG)" d="M12.2 8.1C11.3 6.4 10 5.5 8.5 5.6 6.3 5.8 4.7 7.7 4.7 10.3 4.7 12.1 5.2 13.5 5.7 14.5 5.2 15.6 5.1 16.9 5.5 18.1 6 19.8 7.7 20.9 10 20.9H14.2C17.2 20.9 19.5 18.8 19.5 15.7V9.5C19.5 6.9 18.2 5.1 16.2 5.1 14.7 5.1 13.4 6.1 12.6 7.9 12.5 8.1 12.3 8.1 12.2 8.1Z"/><ellipse cx="11.35" cy="14.55" rx="1.38" ry="2.72" fill="#0A111C" transform="rotate(-5 11.35 14.55)"/><ellipse cx="16.05" cy="14.4" rx="1.42" ry="2.8" fill="#0A111C" transform="rotate(5 16.05 14.4)"/><circle cx="11.8" cy="12.85" r="0.52" fill="#FFFFFF"/><circle cx="16.0" cy="12.65" r="0.52" fill="#FFFFFF"/></svg><span id="fiPickleTxt">피클 초대 ↗</span></a><span class="fi-dot" aria-hidden="true">·</span><span class="fi-muse-wrap"><button type="button" class="fi-code" id="fiMuse" data-copy-code="C92PDB" data-muse-open="1" aria-label="뮤즈 초대코드 C92PDB 복사"><svg class="fi-ico fi-ico-muse" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24.6257 16.1214C28.2365 16.1214 30.8187 18.9408 30.8187 23.3643C30.8185 27.7868 30.1055 31.7765 28.9225 40.2466C28.0743 46.1813 26.62 55.2418 26.0132 59.0088C27.1782 56.7815 29.9074 51.5757 30.3914 50.5982C36.1081 39.061 42.0657 28.7544 43.7826 26.0254C46.0594 22.382 48.062 20.9229 51.1597 20.9229C52.7685 20.923 54.6826 21.7357 55.6315 22.819C56.9178 24.2895 57.1859 26.6602 57.1411 29.244C57.0738 33.2073 56.5599 39.5264 55.8553 46.5698C55.5416 49.7057 54.9365 56.1066 54.5288 60.4004C58.1883 53.8532 64.9609 41.8109 67.6921 37.6058C70.0727 33.9402 72.466 31.5797 75.6836 31.5796C78.4595 31.5796 81.8809 33.5416 81.6772 38.7573C81.3774 46.4556 80.2673 63.2232 79.7607 70.7479C83.1662 65.7913 87.6377 58.4543 89.3148 55.6966C91.0104 52.908 92.75 50.6542 95.3898 50.5778C98.0987 50.4995 99.913 52.341 99.9959 55.1839C100.078 58.0277 98.3835 61.2256 96.1344 64.856C93.6937 68.7957 90.9621 73.0123 87.6383 76.9491C84.3148 80.8856 81.2604 83.8782 76.5991 83.8786C72.4243 83.8786 69.4869 81.1043 69.283 76.0254C69.1768 73.364 69.6804 67.6405 70.0602 63.1673C70.5 57.9875 71.0315 52.9861 71.403 49.6786C67.7337 56.3979 60.0101 70.4676 56.5348 75.9603C53.1343 81.3339 51.4774 83.2269 47.8882 83.2275C44.2977 83.2275 42.7226 80.6416 42.6717 76.7497C42.6142 72.5285 45.7852 47.1821 46.8587 38.737C45.1183 42.4616 40.839 51.6056 38.1551 57.0435C35.5587 62.3055 31.204 71.3978 28.0436 76.6357C25.7668 80.4094 23.2092 83.2273 19.4173 83.2275C15.6252 83.2275 13.4847 80.6784 13.4847 76.5788C13.4847 72.4794 14.6716 65.6492 15.9465 57.1777C16.5839 53.0781 17.3108 48.6133 18.1315 43.8761C18.7324 40.448 19.7764 34.4169 20.4183 30.7129C17.502 35.2539 12.2536 43.4278 10.6567 45.8903C8.88113 48.6291 7.28747 50.626 4.64681 50.6266C1.7329 50.6266 0.000532901 48.3522 0 45.7113C0 43.0703 1.34323 41.0344 3.52376 37.4512C6.32403 32.8465 11.3578 26.57 14.1154 23.2747C17.3656 19.3912 20.6139 16.1219 24.6257 16.1214Z"/></svg><span id="fiMuseTxt">초대코드</span> <b>C92PDB</b> <svg class="fi-ico fi-ico-copy" id="fiCopyIco" viewBox="0 0 24 24" role="img" aria-label="복사" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M5.5 15V6.2A2.2 2.2 0 0 1 7.7 4H16"/></svg></button><a class="fi-muse-go" id="fiMuseGo" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer" aria-label="Muse 초대 링크 열기 (muse.ai/join)" title="muse.ai/join">↗</a></span>
     </p>
     <!-- ↑ 맨 위로 (2026-12-27): 푸터 딥 네이비 밴드 · 5개국어 · 터치 40px -->
     <div class="foot-top"><button type="button" class="to-top" id="toTopBtn" aria-label="맨 위로"><svg class="tt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg><span id="toTopTxt">맨 위로</span></button></div>
@@ -3035,11 +3097,11 @@ footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
 
   /* ── 🔗 함께 만든 도구 (피클 초대 링크 · 뮤즈 초대 코드 C92PDB) · 공유 · 공지사항 (5개국어) ── */
   var INVITE_UI = {
-    ko: { lead:'함께 만든 AI 도구', ask:'무료로 운영됩니다 · 아래 도구 가입 시 큰 힘이 돼요', pickle:'피클 초대 ↗', muse:'초대코드', copy:'(복사)', copied:'C92PDB 복사됨! 가입 후 48시간 내 설정에 붙여 넣으세요', copyFail:'코드를 길게 눌러 복사해 주세요', aria:'뮤즈 초대코드 C92PDB 복사', tools:'이 사이트를 함께 만든 도구', pickleK:'피클 초대 링크', museK:'뮤즈 초대 코드', copyBtn:'복사', join:'muse.ai/join ↗', joinAria:'Muse 초대 링크 열기 (muse.ai/join)', museNote:'가입 후 48시간 내 설정에서 이 코드를 입력하면 서로 토큰 10억 개를 받아요', toTop:'맨 위로', usanNote:"'우산노트'의 '우산'은 쏟아지는 정보와 노이즈로부터 내 시간을 지켜 주는 우산이라는 뜻입니다." },
-    en: { lead:'Built with AI', ask:'Free to use · Signing up below helps keep it running', pickle:'Pickle invite ↗', muse:'Invite code', copy:'(copy)', copied:'C92PDB copied! Paste it in Settings within 48 hours of signing up', copyFail:'Press and hold the code to copy it', aria:'Copy Muse invite code C92PDB', tools:'Tools that built this site together', pickleK:'Pickle invite link', museK:'Muse invite code', copyBtn:'Copy', join:'muse.ai/join ↗', joinAria:'Open Muse invite link (muse.ai/join)', museNote:'Enter this code in Settings within 48 hours of signing up — you and we both get 1 billion Muse tokens.', toTop:'Back to top', usanNote:'Usan (우산) means "umbrella" in Korean — sheltering your time from the flood of noisy information.' },
-    ja: { lead:'一緒に作った AI ツール', ask:'無料で運営中 · 下のツール登録が応援になります', pickle:'Pickle 招待 ↗', muse:'招待コード', copy:'（コピー）', copied:'C92PDB をコピーしました！登録後48時間以内に設定に貼り付けてください', copyFail:'コードを長押ししてコピーしてください', aria:'Muse 招待コード C92PDB をコピー', tools:'このサイトを一緒に作ったツール', pickleK:'Pickle 招待リンク', museK:'Muse 招待コード', copyBtn:'コピー', join:'muse.ai/join ↗', joinAria:'Muse 招待リンクを開く（muse.ai/join）', museNote:'登録後48時間以内に設定でこのコードを入力すると、お互いに Muse トークン10億個を受け取れます。', toTop:'トップへ', usanNote:'「Usan（우산）」は韓国語で「傘」。あふれる情報からあなたの時間を守るという意味を込めています。' },
-    'zh-TW': { lead:'一起打造的 AI 工具', ask:'免費營運中 · 透過下方註冊是我們最大的支持', pickle:'Pickle 邀請 ↗', muse:'邀請碼', copy:'（複製）', copied:'已複製 C92PDB！請在註冊後 48 小時內貼到設定中', copyFail:'請長按邀請碼進行複製', aria:'複製 Muse 邀請碼 C92PDB', tools:'一起打造這個網站的工具', pickleK:'Pickle 邀請連結', museK:'Muse 邀請碼', copyBtn:'複製', join:'muse.ai/join ↗', joinAria:'開啟 Muse 邀請連結（muse.ai/join）', museNote:'註冊後 48 小時內在設定輸入此邀請碼，雙方都可獲得 10 億 Muse 代幣。', toTop:'回到頂部', usanNote:'「Usan（우산）」是韓文的「傘」— 象徵在資訊洪流中為你守護時間的傘。' },
-    'zh-CN': { lead:'一起打造的 AI 工具', ask:'免费运营中 · 通过下方注册是我们最大的支持', pickle:'Pickle 邀请 ↗', muse:'邀请码', copy:'（复制）', copied:'已复制 C92PDB！请在注册后 48 小时内粘贴到设置中', copyFail:'请长按邀请码进行复制', aria:'复制 Muse 邀请码 C92PDB', tools:'一起打造这个网站的工具', pickleK:'Pickle 邀请链接', museK:'Muse 邀请码', copyBtn:'复制', join:'muse.ai/join ↗', joinAria:'打开 Muse 邀请链接（muse.ai/join）', museNote:'注册后 48 小时内在设置输入此邀请码，双方都可获得 10 亿 Muse 代币。', toTop:'返回顶部', usanNote:'「Usan（우산）」是韩语的“伞”——象征在信息洪流中为你守护时间的伞。' }
+    ko: { lead:'함께 만든 AI 도구', ask:'아래 도구 가입 시 큰 도움이 됩니다', pickle:'피클 초대 ↗', muse:'초대코드', copy:'(복사)', copied:'C92PDB 복사됨! 가입 후 48시간 내 설정에 붙여 넣으세요', copyFail:'코드를 길게 눌러 복사해 주세요', aria:'뮤즈 초대코드 C92PDB 복사', tools:'이 사이트를 함께 만든 도구', pickleK:'피클 초대 링크', museK:'뮤즈 초대 코드', copyBtn:'복사', join:'muse.ai/join ↗', joinAria:'Muse 초대 링크 열기 (muse.ai/join)', museNote:'가입 후 48시간 내 설정에서 이 코드를 입력하면 서로 토큰 10억 개를 받아요', toTop:'맨 위로', usanNote:"'우산노트'의 '우산'은 쏟아지는 정보와 노이즈로부터 내 시간을 지켜 주는 우산이라는 뜻입니다." },
+    en: { lead:'Built with AI', ask:'Signing up below helps keep this going', pickle:'Pickle invite ↗', muse:'Invite code', copy:'(copy)', copied:'C92PDB copied! Paste it in Settings within 48 hours of signing up', copyFail:'Press and hold the code to copy it', aria:'Copy Muse invite code C92PDB', tools:'Tools that built this site together', pickleK:'Pickle invite link', museK:'Muse invite code', copyBtn:'Copy', join:'muse.ai/join ↗', joinAria:'Open Muse invite link (muse.ai/join)', museNote:'Enter this code in Settings within 48 hours of signing up — you and we both get 1 billion Muse tokens.', toTop:'Back to top', usanNote:'Usan (우산) means "umbrella" in Korean — sheltering your time from the flood of noisy information.' },
+    ja: { lead:'一緒に作った AI ツール', ask:'下のツールから登録いただけると励みになります', pickle:'Pickle 招待 ↗', muse:'招待コード', copy:'（コピー）', copied:'C92PDB をコピーしました！登録後48時間以内に設定に貼り付けてください', copyFail:'コードを長押ししてコピーしてください', aria:'Muse 招待コード C92PDB をコピー', tools:'このサイトを一緒に作ったツール', pickleK:'Pickle 招待リンク', museK:'Muse 招待コード', copyBtn:'コピー', join:'muse.ai/join ↗', joinAria:'Muse 招待リンクを開く（muse.ai/join）', museNote:'登録後48時間以内に設定でこのコードを入力すると、お互いに Muse トークン10億個を受け取れます。', toTop:'トップへ', usanNote:'「Usan（우산）」は韓国語で「傘」。あふれる情報からあなたの時間を守るという意味を込めています。' },
+    'zh-TW': { lead:'一起打造的 AI 工具', ask:'透過下方連結註冊，對我們有很大幫助', pickle:'Pickle 邀請 ↗', muse:'邀請碼', copy:'（複製）', copied:'已複製 C92PDB！請在註冊後 48 小時內貼到設定中', copyFail:'請長按邀請碼進行複製', aria:'複製 Muse 邀請碼 C92PDB', tools:'一起打造這個網站的工具', pickleK:'Pickle 邀請連結', museK:'Muse 邀請碼', copyBtn:'複製', join:'muse.ai/join ↗', joinAria:'開啟 Muse 邀請連結（muse.ai/join）', museNote:'註冊後 48 小時內在設定輸入此邀請碼，雙方都可獲得 10 億 Muse 代幣。', toTop:'回到頂部', usanNote:'「Usan（우산）」是韓文的「傘」— 象徵在資訊洪流中為你守護時間的傘。' },
+    'zh-CN': { lead:'一起打造的 AI 工具', ask:'通过下方链接注册，对我们有很大帮助', pickle:'Pickle 邀请 ↗', muse:'邀请码', copy:'（复制）', copied:'已复制 C92PDB！请在注册后 48 小时内粘贴到设置中', copyFail:'请长按邀请码进行复制', aria:'复制 Muse 邀请码 C92PDB', tools:'一起打造这个网站的工具', pickleK:'Pickle 邀请链接', museK:'Muse 邀请码', copyBtn:'复制', join:'muse.ai/join ↗', joinAria:'打开 Muse 邀请链接（muse.ai/join）', museNote:'注册后 48 小时内在设置输入此邀请码，双方都可获得 10 亿 Muse 代币。', toTop:'返回顶部', usanNote:'「Usan（우산）」是韩语的“伞”——象征在信息洪流中为你守护时间的伞。' }
   };
   var SHARE_UI = {
     ko: { btn:'공유하기', aria:'이 페이지 공유하기', copied:'링크가 복사됐어요', copyFail:'주소창의 링크를 복사해 주세요' },
