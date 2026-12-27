@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1420">
-<title>로마 제국 흥망성쇠 지도 — 우산노트</title>
+<title>로마 제국 지도 — 우산노트</title>
 <style>
 /* ── 우산노트 세계사 지도 — 로마 제국 흥망성쇠 (BC 509 ~ AD 476/1453) ──
    로마 테라코타 · 동맹 살구 · 적대 세력 틸 · 분리 제국 바이올렛 · 동로마 골드 · 게르만 왕국 슬레이트블루 */
@@ -358,23 +358,360 @@ svg .part-glow .dot{stroke:var(--gold);stroke-width:3}
 }
 </style>
 <link rel="stylesheet" href="assets/map-ux.css">
+<style id="rome-gold-css">
+/* ═══════════════════════════════════════════════════════════════════
+   🏛️ 로마 제국 — 황금 틀(Gold Standard) UX · roman-empire-map.html 전용
+   (한 파일 안에서만 동작 · map-ux.css/js 는 그대로 두고 그 위에 얹는다)
+   ═══════════════════════════════════════════════════════════════════ */
+:root{ --gold2:#F4C95D; --ux-tl-op:1; --voc-op:.9; --side-w:96px; }
+html,body{ overflow-x:hidden; }
+html{ --rome-ease:cubic-bezier(.22,1,.36,1); }
+
+/* map-ux 의 기본 도구 UI 는 우리 UI 로 다시 그리므로 숨김 (상태·기능은 숨은 버튼에 위임) */
+#uxBar, #uxFsCtl, #uxChip, #uxToast, #uxPop{ display:none !important; }
+
+/* ── 상단 헤더 ── */
+.top .topmeta{ margin-left:4px; }
+.top .h-lang{ margin-left:auto; display:inline-flex; align-items:center; gap:3px; min-height:30px; padding:0 9px; border-radius:999px;
+  border:1px solid var(--line2); background:rgba(255,255,255,.06); color:var(--ink); font-size:11.5px; font-weight:800; white-space:nowrap; flex:0 0 auto; line-height:1; }
+.top .h-lang:hover,.top .h-lang:focus-visible{ border-color:var(--gold); color:var(--gold); outline:none; }
+.top .h-lang .di{ font-size:12px; }
+.top h1{ font-size:17px; }
+
+/* ── 연표(시대의 흐름) 플로팅 패널 — 기본 1줄 슬림 슬라이더 / 펼치면 전체 ── */
+.summary#timelinePanel{ position:fixed; z-index:120; left:8px; top:52px; width:calc(100vw - 16px); margin:0; gap:4px;
+  padding:6px 8px 7px; border-radius:14px;
+  background:linear-gradient(180deg,rgba(20,38,60,.95),rgba(11,22,38,.95));
+  box-shadow:0 14px 34px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.03);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  user-select:none; -webkit-user-select:none;
+  transition:opacity .28s ease, max-height .28s var(--rome-ease), margin .28s var(--rome-ease), padding .28s var(--rome-ease), border-width .28s, box-shadow .2s; }
+.summary#timelinePanel.dragging{ box-shadow:0 18px 44px rgba(0,0,0,.62), 0 0 0 1.5px rgba(253,224,71,.6); }
+.tl-top{ display:flex; align-items:center; gap:5px; min-height:24px; touch-action:none; cursor:grab; }
+.summary#timelinePanel.dragging .tl-top{ cursor:grabbing; }
+.tl-grip{ color:var(--dim2); font-size:12px; letter-spacing:-.14em; line-height:1; }
+.tl-top .lbl{ font-size:11.5px; font-weight:800; color:var(--dim2); letter-spacing:.02em; line-height:1.2; white-space:nowrap; }
+.tl-top .sp{ flex:1 1 auto; }
+.tl-x{ display:inline-flex; align-items:center; justify-content:center; gap:2px; min-width:34px; height:26px; padding:0 7px; border-radius:999px;
+  border:1px solid var(--line2); background:rgba(255,255,255,.06); color:var(--dim); font-size:11px; font-weight:800; line-height:1; flex:0 0 auto; }
+.tl-x b{ font-size:12px; line-height:1; }
+.tl-x:hover,.tl-x:focus-visible{ color:var(--gold); border-color:var(--gold); outline:none; }
+.tl-reset{ display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:999px; border:1px solid var(--line2);
+  background:rgba(255,255,255,.06); color:var(--dim); font-size:12px; line-height:1; flex:0 0 auto; }
+.tl-reset:hover,.tl-reset:focus-visible{ color:var(--gold); border-color:var(--gold); outline:none; }
+
+/* 1줄 가로 스크롤 칩 슬라이더 (기본 접힘) */
+.summary#timelinePanel .flow{ flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; gap:4px; padding:1px 16px 2px; scrollbar-width:none;
+  -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%); }
+.summary#timelinePanel .flow::-webkit-scrollbar{ display:none; }
+.summary#timelinePanel .flow .f{ flex:0 0 auto; scroll-snap-align:center; }
+.summary#timelinePanel .flow .arr{ display:none; flex:0 0 auto; }
+.summary#timelinePanel .headline{ max-height:0; opacity:0; overflow:hidden; margin:0;
+  transition:max-height .28s var(--rome-ease), opacity .22s ease, margin .28s var(--rome-ease); }
+/* 펼친 상태 (tl-open) */
+.summary#timelinePanel.tl-open .flow{ flex-wrap:wrap; overflow-x:visible; row-gap:4px; padding:1px 0 2px;
+  -webkit-mask-image:none; mask-image:none; }
+.summary#timelinePanel.tl-open .flow .arr{ display:inline; }
+.summary#timelinePanel.tl-open .headline{ max-height:140px; opacity:1; margin-top:3px; }
+html.ux-tl-on .summary#timelinePanel{ opacity:var(--ux-tl-op,1) !important; }
+.tl-spacer{ width:100%; height:0; flex:0 0 auto; }
+
+/* ── 단어집(Glossary) 플로팅 미니 패널 ── */
+.voc-panel{ position:fixed; z-index:130; left:8px; top:200px; width:240px; max-width:calc(100vw - 16px);
+  display:flex; flex-direction:column; border-radius:14px; overflow:hidden;
+  background:linear-gradient(180deg,rgba(17,33,52,.96),rgba(10,21,36,.96));
+  border:1px solid rgba(253,224,71,.34); box-shadow:0 14px 34px rgba(0,0,0,.5);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  transition:opacity .25s ease, transform .25s ease; }
+html.voc-on .voc-panel{ opacity:var(--voc-op,.9); }
+html.voc-off .voc-panel{ opacity:0 !important; pointer-events:none !important; transform:translateY(6px) scale(.98); visibility:hidden;
+  transition:opacity .22s ease, transform .22s ease, visibility 0s linear .22s; }
+.voc-head{ display:flex; align-items:center; gap:5px; padding:7px 8px 6px 10px; background:rgba(253,224,71,.10);
+  border-bottom:1px solid rgba(253,224,71,.22); cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+.voc-panel.dragging .voc-head{ cursor:grabbing; }
+.voc-head .vg{ color:var(--gold2); font-size:12px; letter-spacing:-.14em; line-height:1; }
+.voc-head b.vt{ font-size:12px; font-weight:900; color:#ffe98a; letter-spacing:-.01em; white-space:nowrap; }
+.voc-head .voc-count{ font-size:10px; font-weight:800; color:var(--dim2); white-space:nowrap; }
+.voc-head .tl-reset{ width:24px; height:24px; margin-left:auto; }
+.voc-body{ padding:6px 8px 8px; max-height:min(42vh,330px); overflow-y:auto; touch-action:pan-y; scrollbar-width:thin; scrollbar-color:var(--line2) transparent; }
+.voc-sub{ font-size:10px; font-weight:900; color:var(--dim2); letter-spacing:.04em; margin:2px 2px 4px; display:flex; align-items:center; gap:5px; white-space:nowrap; }
+.voc-sub:not(:first-child){ margin-top:8px; padding-top:7px; border-top:1px dashed rgba(148,188,228,.2); }
+.voc-sub em{ font-style:normal; color:var(--gold2); }
+.voc-row{ display:flex; align-items:flex-start; gap:6px; padding:4px 2px 5px 3px; border-radius:8px; }
+.voc-row + .voc-row{ border-top:1px solid rgba(148,188,228,.08); }
+.voc-row .vtt{ flex:1 1 auto; min-width:0; }
+.voc-row .vtt b{ display:block; font-size:12px; font-weight:900; color:#f3f8ff; letter-spacing:-.01em; line-height:1.3; }
+.voc-row .vtt span{ display:block; font-size:10.8px; font-weight:600; color:var(--dim); line-height:1.42; word-break:keep-all; margin-top:1px; }
+.voc-row.sv .vtt b{ color:#ffe98a; }
+.voc-star{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; margin:-2px -1px 0 0; border-radius:999px;
+  border:1px solid rgba(148,188,228,.3); background:rgba(255,255,255,.05); color:var(--dim2); font-size:14px; line-height:1; }
+.voc-star[aria-pressed="true"]{ color:#231700; background:var(--gold); border-color:var(--gold); }
+.voc-star:hover,.voc-star:focus-visible{ border-color:var(--gold); color:var(--gold); outline:none; }
+.voc-star[aria-pressed="true"]:hover{ color:#231700; }
+.voc-empty{ font-size:10.8px; font-weight:700; color:var(--dim2); line-height:1.45; padding:2px 3px 4px; word-break:keep-all; }
+.voc-note{ font-size:10px; font-weight:700; color:var(--dim2); line-height:1.4; padding:6px 3px 0; border-top:1px dashed rgba(148,188,228,.2); margin-top:6px; word-break:keep-all; }
+.voc-note[hidden]{ display:none; }
+
+/* ── 전용 연표·단어집 토글 알약 (독립 · 드래그 가능 · 15초까지 유지) ── */
+.tg-pill{ position:fixed; z-index:140; display:flex; align-items:center; gap:5px; padding:4px 5px; border-radius:999px;
+  background:rgba(9,20,34,.92); border:1px solid rgba(148,188,228,.34); box-shadow:0 10px 26px rgba(0,0,0,.45);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none;
+  transition:opacity .32s ease, transform .25s ease; }
+.tg-pill.dragging{ cursor:grabbing; }
+.tg-pill .tg-grip{ color:var(--dim2); font-size:11px; letter-spacing:-.14em; padding:0 1px 0 4px; line-height:1; }
+.tg-pill .tgb{ display:inline-flex; align-items:center; gap:4px; min-height:36px; padding:0 11px; border-radius:999px; border:1px solid var(--line2);
+  background:rgba(255,255,255,.07); color:var(--dim); font-size:11.5px; font-weight:800; line-height:1; white-space:nowrap; flex:0 0 auto; letter-spacing:-.01em; }
+.tg-pill .tgb b{ font-weight:800; }
+.tg-pill .tgb[aria-pressed="true"]{ border-color:var(--gold); color:var(--gold); background:rgba(253,224,71,.12); }
+.tg-pill .tgb[aria-pressed="false"]{ color:var(--dim2); background:rgba(255,255,255,.03); }
+html.tgl-idle .tg-pill{ opacity:0 !important; pointer-events:none !important; }
+
+/* ── 전체화면 상단 좌측 제목 박스 (#39952/#39960) ── */
+.gold-chip{ display:none; position:fixed; z-index:9550;
+  left:max(18px, calc(env(safe-area-inset-left, 0px) + 14px));
+  top:max(18px, calc(env(safe-area-inset-top, 0px) + 12px));
+  flex-direction:column; gap:1px; max-width:calc(100vw - 36px); padding:6px 11px 7px; border-radius:11px;
+  border:1px solid rgba(148,188,228,.3); background:rgba(8,17,29,.84); color:#fff;
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); pointer-events:none; transition:opacity .3s ease; }
+html.ux-fs .gold-chip{ display:flex; }
+.gold-chip b{ font-size:12.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gold-chip span{ font-size:11px; font-weight:700; color:#b9cde2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* ── 전체화면 우측 하단(엄지 동선) 선택 버튼 열 (#39960) ── */
+.gold-side{ display:none; position:fixed; z-index:9560;
+  right:max(10px, calc(env(safe-area-inset-right, 0px) + 8px));
+  bottom:calc(var(--ux-dockh, 56px) + 14px + env(safe-area-inset-bottom, 0px));
+  flex-direction:column; align-items:flex-end; gap:6px; transition:opacity .3s ease; }
+html.ux-fs .gold-side{ display:flex; }
+html.ux-fs body:not(.collapsed) .gold-side{ display:none; }
+html.ux-fs .gold-row{ display:none !important; }
+html.ux-fs body:not(.collapsed) .gold-row{ display:flex !important; }
+html.ux-fs #gFs{ display:none !important; }
+#fsClose2{ display:none; }
+html.ux-fs #fsClose2{ display:inline-flex; }
+#gLang{ display:none; }
+html.ux-fs body:not(.collapsed) #gLang{ display:inline-flex; }
+
+/* 공통 버튼 */
+.gold-row{ display:flex; flex-wrap:nowrap; justify-content:center; align-items:center; gap:5px; }
+.gb{ display:inline-flex; align-items:center; justify-content:center; gap:3px; min-height:36px; padding:0 9px; border-radius:999px;
+  border:1px solid var(--line2); background:rgba(255,255,255,.06); color:var(--ink); font-size:11px; font-weight:800;
+  white-space:nowrap; line-height:1; flex:0 0 auto; letter-spacing:-.01em; }
+.gb b{ font-weight:800; }
+.gb[aria-pressed="true"]{ border-color:var(--gold); color:var(--gold); background:rgba(253,224,71,.10); }
+.gb[aria-pressed="false"]{ color:var(--dim2); }
+.gb[hidden]{ display:none !important; }
+.gb:hover,.gb:focus-visible{ border-color:var(--gold); color:var(--gold); outline:none; }
+.gold-side .gb{ min-height:38px; padding:0 12px; font-size:11.5px; background:rgba(8,17,29,.88);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 6px 18px rgba(0,0,0,.32); }
+
+/* 확대·축소 그룹 */
+.zoomrow{ display:flex; align-items:center; justify-content:center; gap:2px; margin:0 auto; padding:2px 5px; border-radius:999px;
+  border:1px solid rgba(148,188,228,.3); background:rgba(8,17,29,.86); }
+.zoomrow .zb{ display:inline-flex; align-items:center; justify-content:center; min-width:36px; min-height:30px; border-radius:10px; border:0;
+  background:transparent; color:var(--ink); font-size:15px; font-weight:800; line-height:1; }
+.zoomrow .zb:hover,.zoomrow .zb:focus-visible{ color:var(--gold); outline:none; }
+.zoomrow .zval{ min-width:44px; text-align:center; font-size:11px; font-weight:800; color:#cfe0f2; letter-spacing:-.01em; }
+
+/* ── 하단 dock: 펼침/접힘 + 영구 미니 바 ── */
+.dock-in{ transition:max-height .28s var(--rome-ease), opacity .24s ease, transform .28s var(--rome-ease), padding .28s var(--rome-ease); max-height:460px; }
+.mini-bar{ display:none; align-items:center; justify-content:center; gap:4px; min-height:48px; padding:4px 0 1px; max-width:1244px; margin:0 auto; }
+body.collapsed .mini-bar{ display:flex; animation:miniIn .28s var(--rome-ease) both; }
+@keyframes miniIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+body.collapsed .dock{ display:block !important; padding:0 6px calc(6px + env(safe-area-inset-bottom)) !important;
+  background:rgba(11,22,39,.95) !important; border-top:1px solid var(--line) !important;
+  backdrop-filter:blur(12px) !important; -webkit-backdrop-filter:blur(12px) !important; box-shadow:0 -8px 24px rgba(0,0,0,.4); }
+body.collapsed .dock-in{ max-height:0 !important; opacity:0 !important; transform:translateY(14px); pointer-events:none !important; padding-top:0 !important; overflow:hidden !important; }
+body.collapsed #dockRestoreBtn{ display:none !important; }
+body.collapsed .dock > .prog{ opacity:0 !important; }
+.mb{ display:inline-flex; align-items:center; justify-content:center; gap:3px; min-height:40px; padding:0 8px; border-radius:11px;
+  border:1px solid var(--line2); background:rgba(255,255,255,.07); color:var(--ink); font-size:11px; font-weight:800; line-height:1;
+  white-space:nowrap; flex:0 0 auto; letter-spacing:-.01em; }
+.mb b{ font-weight:800; }
+.mb.nav{ min-width:34px; padding:0 5px; font-size:12px; }
+.mb[aria-pressed="true"]{ border-color:var(--gold); color:var(--gold); background:rgba(253,224,71,.12); }
+.mb[aria-pressed="false"]{ color:var(--dim2); }
+.mb.expand{ border-color:var(--gold); color:#231700; background:var(--gold); font-weight:900; }
+.mb.fs-close{ display:none; border-color:rgba(148,188,228,.45); color:var(--ink); background:rgba(255,255,255,.10); }
+html.ux-fs .mb.fs-close{ display:inline-flex; }
+body.collapsed #dockRestoreBtn{ display:none !important; }
+@media (max-width:420px){
+  .mini-bar{ gap:3px; }
+  .mb{ padding:0 6px; font-size:10.5px; min-height:38px; }
+  .mb.nav{ min-width:30px; padding:0 4px; }
+  .mb.expand{ padding:0 8px; }
+  .mb.fs-close{ padding:0 7px; }
+  .gb{ padding:0 7px; font-size:10.5px; min-height:34px; }
+}
+
+/* ── 자동 숨김: 일반 UI 10초 / 전용 토글은 15초 (하단 미니 바는 영구 유지) ── */
+html.ux-idle .dock{ opacity:1 !important; pointer-events:auto !important; transition:none !important; }
+html.ux-idle .dock *{ pointer-events:auto !important; }
+html.ux-idle .gold-side, html.ux-idle .gold-chip, html.ux-idle #fsWm{ opacity:0 !important; pointer-events:none !important; }
+
+/* ── 워터마크: B v4 + 골드 림 미니 우산 ── */
+.wm{ display:inline-flex; align-items:center; gap:4px; }
+.wm svg{ width:17px; height:17px; flex:0 0 17px; display:block; }
+#fsWm{ display:none; position:fixed; z-index:9250;
+  right:max(12px, calc(env(safe-area-inset-right, 0px) + 10px));
+  bottom:calc(var(--ux-dockh, 56px) + 14px + env(safe-area-inset-bottom, 0px) + var(--side-h, 0px) + 6px);
+  align-items:center; gap:5px; padding:2px 4px; font-size:11px; font-weight:800; letter-spacing:-.01em; color:#eef4fb; opacity:.58;
+  pointer-events:none; user-select:none; white-space:nowrap; text-shadow:0 1px 2px rgba(0,0,0,.7); transition:opacity .3s ease; }
+#fsWm svg{ width:18px; height:18px; display:block; }
+html.ux-fs #fsWm{ display:inline-flex; }
+html.ux-fs .mapbox .wm{ display:none !important; }
+
+/* ── 팝오버(농도·언어)와 토스트 ── */
+.gold-pop{ position:fixed; z-index:9800; width:236px; max-width:calc(100vw - 16px); padding:10px 12px 12px; border-radius:14px;
+  border:1px solid rgba(148,188,228,.4); background:rgba(8,17,29,.96); color:#e9f2fc; box-shadow:0 16px 40px rgba(0,0,0,.55);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+.gold-pop[hidden]{ display:none !important; }
+.gold-pop h4{ margin:0 0 8px; font-size:11.5px; font-weight:900; color:#ffe98a; letter-spacing:.02em; }
+.op-row{ display:flex; flex-direction:column; gap:3px; padding:5px 0 7px; }
+.op-row + .op-row{ border-top:1px dashed rgba(148,188,228,.2); }
+.op-row label{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:11.5px; font-weight:800; color:#cfe0f2; }
+.op-row output{ font-size:12.5px; font-weight:900; color:var(--gold); }
+.op-row input[type="range"]{ display:block; width:100%; margin:0; accent-color:var(--gold); height:26px; cursor:pointer; }
+.lang-list{ display:flex; flex-direction:column; gap:4px; }
+.lang-opt{ display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:38px; padding:0 10px; border-radius:10px;
+  border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink); font-size:12.5px; font-weight:800; text-align:left; }
+.lang-opt small{ font-size:10px; font-weight:800; color:var(--dim2); }
+.lang-opt[aria-checked="true"]{ border-color:var(--gold); color:var(--gold); background:rgba(253,224,71,.1); }
+.gold-pop .pop-note{ margin-top:8px; padding-top:7px; border-top:1px dashed rgba(148,188,228,.2); font-size:10.5px; font-weight:700; color:var(--dim2); line-height:1.42; word-break:keep-all; }
+.gold-toast{ position:fixed; left:50%; bottom:calc(var(--ux-dockh, 56px) + 66px + env(safe-area-inset-bottom, 0px)); transform:translate(-50%,8px); z-index:9900;
+  max-width:calc(100vw - 24px); padding:10px 16px; border-radius:999px; border:1px solid rgba(148,188,228,.4); background:rgba(8,17,29,.96); color:#fff;
+  font-size:12.5px; font-weight:800; letter-spacing:-.01em; box-shadow:0 12px 30px rgba(0,0,0,.45); opacity:0; pointer-events:none;
+  transition:opacity .25s ease, transform .25s var(--rome-ease); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.gold-toast.on{ opacity:1; transform:translate(-50%,0); }
+
+/* ── 가로로(90° 강제 회전) 모드: 지도 스테이지가 화면 전체를 채운다 (#39976) ── */
+html.ux-fs.ux-land #mapbox{
+  position:fixed !important; inset:auto !important; left:50% !important; top:50% !important;
+  width:var(--ux-vh, 100vh) !important; height:var(--ux-vw, 100vw) !important;
+  width:var(--ux-vh, 100dvh) !important; height:var(--ux-vw, 100dvw) !important;
+  max-width:none !important; max-height:none !important; aspect-ratio:auto !important;
+  align-self:auto !important; justify-self:auto !important; flex:none !important;
+  margin:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  transform-origin:50% 50% !important;
+  transform:translate(-50%, -50%) rotate(90deg) !important;
+}
+html.ux-fs.ux-land #mapbox > svg{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; max-width:none !important; }
+
+@media (prefers-reduced-motion: reduce){
+  .dock-in, .mini-bar, .voc-panel, .tg-pill, .gold-toast, .summary#timelinePanel, .summary#timelinePanel .headline, .summary#timelinePanel .flow{ transition:none !important; animation:none !important; }
+}
+
+/* ═══ #40187: 모든 ON/OFF → iOS 똑딱이 스위치 + 범례 상시 표시 ═══ */
+.sw{ position:relative; display:inline-block; width:34px; height:20px; border-radius:999px; background:rgba(148,188,228,.30); transition:background .2s ease; flex:0 0 auto; }
+.sw i{ position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#e8eef5; box-shadow:0 1px 3px rgba(0,0,0,.45); transition:transform .2s ease, background .2s ease; }
+.sw-btn[aria-checked="true"] .sw{ background:var(--gold); }
+.sw-btn[aria-checked="true"] .sw i{ transform:translateX(14px); background:#231700; }
+.sw-btn[aria-checked="false"] .swl{ color:var(--dim2); }
+.sw-btn{ cursor:pointer; }
+.sw-btn .swl{ display:inline-flex; align-items:center; gap:3px; white-space:nowrap; }
+.gb.sw-btn[aria-pressed], .mb.sw-btn[aria-pressed], .tgb[aria-pressed="true"], .tgb[aria-pressed="false"]{ border-color:var(--line2); color:var(--ink); background:rgba(255,255,255,.06); }
+.gb.sw-btn[aria-checked="true"], .mb.sw-btn[aria-checked="true"]{ border-color:rgba(253,224,71,.55); }
+.gb.sw-btn{ padding:0 8px 0 9px; gap:6px; }
+.mb.sw-btn{ padding:0 6px 0 8px; gap:5px; }
+.tg-pill .tgb{ gap:6px; padding:0 8px 0 10px; }
+.tg-pill .tgb[aria-checked="true"]{ border-color:rgba(253,224,71,.55); }
+.tg-pill .tgb[aria-checked="false"]{ border-color:var(--line); background:rgba(255,255,255,.03); }
+html.ux-fs .mb .mi{ display:none; }
+@media (max-width:420px){ .mb .mi{ display:none; } }
+@media (max-width:420px){
+  .mb.sw-btn{ padding:0 5px 0 6px; gap:4px; }
+  .mb .sw{ width:30px; height:18px; }
+  .mb .sw i{ width:14px; height:14px; }
+  .mb.sw-btn[aria-checked="true"] .sw i{ transform:translateX(12px); }
+  .tg-pill .tgb{ padding:0 6px 0 8px; gap:4px; font-size:10.5px; }
+  .tg-pill .sw{ width:30px; height:18px; }
+  .tg-pill .sw i{ width:14px; height:14px; }
+  .tg-pill .sw-btn[aria-checked="true"] .sw i{ transform:translateX(12px); }
+  .gb.sw-btn{ padding:0 6px 0 7px; gap:4px; }
+  .gb .sw{ width:30px; height:18px; }
+  .gb .sw i{ width:14px; height:14px; }
+  .gb.sw-btn[aria-checked="true"] .sw i{ transform:translateX(12px); }
+}
+
+/* 범례: 10초 자동 숨김·아이들에서도 절대 안 사라짐 + × 끄기 버튼 */
+.legend{ pointer-events:auto; }
+html.ux-idle .legend{ opacity:1 !important; pointer-events:auto !important; }
+html.legend-off .legend{ display:none !important; }
+.legend .lg-x{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; margin:-1px -2px -1px 1px; border-radius:999px;
+  border:1px solid var(--line2); background:rgba(255,255,255,.07); color:var(--dim); font-size:11px; line-height:1; flex:0 0 auto; cursor:pointer; }
+.legend .lg-x:hover,.legend .lg-x:focus-visible{ color:var(--gold); border-color:var(--gold); outline:none; }
+@media (max-width:959px){ .legend{ align-items:center; row-gap:3px; } .legend .li{ line-height:1.25; } }
+/* 전체화면: 범례를 지도 위 좌하단(독 위) 컴팩트 바로 상시 표시 */
+html.ux-fs .legend{ position:fixed !important; z-index:9270; left:max(14px, calc(env(safe-area-inset-left, 0px) + 12px));
+  bottom:calc(var(--ux-dockh, 56px) + 12px + env(safe-area-inset-bottom, 0px)); right:auto; top:auto; margin:0 !important;
+  display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:center; gap:3px 9px; max-width:calc(100vw - 150px);
+  padding:5px 8px; border-radius:10px; background:rgba(8,17,29,.84); border:1px solid var(--line);
+  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+html.ux-fs .legend .li{ font-size:10.5px; }
+html.ux-fs .legend .lg-x{ width:22px; height:22px; }
+.mb.expand{ min-height:40px; }
+@media (max-width:420px){ .mb.expand{ min-height:40px; } }
+
+/* 가로로 짧은 인라인 화면(가로 폰)에서도 범례를 독 위 좌하단에 상시 컴팩트 표시 */
+@media (max-height: 520px) and (orientation: landscape){
+  html:not(.ux-fs) .legend{ position:fixed !important; z-index:9270; left:max(14px, calc(env(safe-area-inset-left, 0px) + 12px));
+    bottom:calc(var(--ux-dockh, 56px) + 12px + env(safe-area-inset-bottom, 0px)); right:auto; top:auto; margin:0 !important;
+    display:flex; flex-wrap:wrap; justify-content:flex-start; align-items:center; gap:3px 9px; max-width:calc(100vw - 150px);
+    padding:5px 8px; border-radius:10px; background:rgba(8,17,29,.84); border:1px solid var(--line);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+  html:not(.ux-fs) .legend .li{ font-size:10.5px; }
+}
+
+/* ── 데스크톱(≥960): 하단 dock 2줄 정리 + 푸터 여백 정상화 ── */
+@media (min-width:960px){
+  .foot, .ux-footline{ margin-bottom:2px !important; }
+  .dock-in{ flex-wrap:wrap; align-items:center; gap:5px 10px; padding-top:6px; }
+  .dock-in .steps{ flex:1 1 calc(100% - 330px); min-width:0; }
+  .dock-in .bar{ flex:0 0 auto; }
+  .dock-in .zoomrow{ flex:0 0 auto; margin:0; }
+  .dock-in .gold-row{ flex:1 1 auto; justify-content:flex-end; }
+  .dock-in .gold-row .gb{ min-height:34px; }
+}
+
+/* ── 타이포: 단어 중간 끊김 0 (#40140) ── */
+body{ word-break:keep-all; overflow-wrap:break-word; }
+.ctitle, .lede, .pts li, .facts dd, .exam p, .link, .kicker, .vtt, .gold-pop, .gold-toast, .gold-chip,
+.tl-top .lbl, .pchip, .ctitle .tseg, .voc-empty, .voc-note{ word-break:keep-all; overflow-wrap:break-word; }
+.ctitle .tseg{ display:inline-block; max-width:100%; }
+.ctitle{ font-size:clamp(17px, 4.9vw, 21px); line-height:1.28; }
+.krow{ row-gap:4px; }
+/* 말하는 중 제목 강조: 둘째 줄에만 깔리던 금색 배경 바 제거 → 제목 블록 아래 1px 구분선 */
+#card.is-speaking .ctitle{ color:#fffbe6 !important; background-image:none !important; animation:none !important; border-radius:0 !important;
+  padding-bottom:7px; border-bottom:1px solid rgba(253,224,71,.55); box-shadow:none !important; }
+.gold-chip b{ font-size:clamp(11.5px, 3.2vw, 12.5px); }
+.gold-pop h4{ font-size:clamp(11px, 3vw, 11.5px); }
+
+/* ── 레이어 순서: 일반 dock > 패널 / 전체화면에선 dock(9300) > 패널(9290~) > 지도(9000) ── */
+.dock{ z-index:160; }
+html.ux-fs .summary#timelinePanel, html.ux-fs .voc-panel{ z-index:9280; }
+html.ux-fs .tg-pill{ z-index:9290; }
+
+</style>
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <a class="brandback" href="./index.html#history/world" aria-label="우산노트 홈으로 이동">← 우산노트</a>
-    <h1>로마 제국 흥망성쇠</h1>
+    <a class="brandback" id="backLink" href="./index.html#history/world" aria-label="우산노트 홈으로 이동"><span id="backLbl">← 우산노트</span></a>
+    <h1 id="pageTitle">로마 제국</h1>
+    <button type="button" class="h-lang" id="hLang" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택"><span aria-hidden="true">🌐</span> <b id="hLangCode">KO</b> ▾</button>
     <span class="topmeta" id="topMeta"><b id="topNo">1</b>/10 · <span id="topYear">BC 509~264</span></span>
   </header>
   <audio id="docentAudio" preload="none" controlslist="nodownload" playsinline aria-hidden="true"></audio>
 
-  <section class="summary" aria-label="현재 장면 요약">
-    <div class="owner">
-      <span class="lbl">시대의 흐름</span>
-      <div class="flow" id="flow"></div>
-    </div>
+  <section class="summary" id="timelinePanel" aria-label="현재 장면 요약">
+    <div class="tl-top"><span class="tl-grip" aria-hidden="true">⠿</span><span class="lbl" id="tlLbl">시대의 흐름</span><span class="sp"></span><button type="button" class="tl-reset" id="tlReset" aria-label="연표를 기본 위치로 되돌리기">↺</button><button type="button" class="tl-x" id="tlFold" aria-expanded="false" aria-label="연표 펼치기"><b>▾</b></button></div>
+    <div class="flow" id="flow"></div>
     <p class="headline" id="headline"></p>
   </section>
+  <div class="tl-spacer" id="tlSpacer" aria-hidden="true"></div>
 
   <main class="board">
     <section class="stage-col" aria-label="지도">
@@ -487,7 +824,7 @@ svg .part-glow .dot{stroke:var(--gold);stroke-width:3}
           <g id="pins"></g>
         </svg>
         <div class="eraTag"><span class="eno" id="tagNo">장면 1 / 10 · 이탈리아</span><span class="enm" id="tagNm"></span></div>
-        <div class="wm" aria-hidden="true">☂️ usannote.com</div>
+        <div class="wm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="romeWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="romeWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#romeWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#romeWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>
       </div>
       <div class="legend" id="legend"></div>
     </section>
@@ -514,13 +851,76 @@ svg .part-glow .dot{stroke:var(--gold);stroke-width:3}
       <button type="button" class="db dicon" id="docentReplayBtn" aria-label="현재 장면 음성 처음부터 다시 듣기">↻</button>
       <button type="button" class="db dall" id="docentAllBtn" data-on="false" aria-pressed="false" aria-label="전체 재생 — 현재 장면부터 10장면까지 음성으로 이어 듣기"><span class="ai" aria-hidden="true">▶</span><span class="albl">전체+음성</span></button>
       <button type="button" class="db drate" id="docentRateBtn" aria-label="재생 속도 1.0× — 누르면 다음 배속">1.0×</button>
-      <button type="button" class="db dc" id="dockCollapseBtn" aria-label="하단 바 접기">⌄ 축소</button>
+      <button type="button" class="db dc" id="dockCollapseBtn" aria-label="하단 바 접기"><span class="di" aria-hidden="true">▾</span><span class="dlbl" data-k="collapse">접기</span></button>
+      <button type="button" class="db dfc" id="fsClose2" aria-label="전체 화면 닫기"><span class="di" aria-hidden="true">✕</span><span class="dlbl" data-k="close">닫기</span></button>
       <button type="button" class="db dbg" id="bigBtn" aria-pressed="false" aria-label="전체 화면으로 크게 보기">⛶ 크게</button>
       <button type="button" class="db dwd" id="wideBtn" aria-pressed="false" aria-label="가로로 넓게 보기">⤢ 가로로</button>
     </div>
+    <div class="zoomrow" id="zoomRow" role="group" aria-label="지도 확대·축소">
+      <button type="button" class="zb" id="gZoomOut" aria-label="지도 축소">−</button>
+      <span class="zval" id="gZoomVal">100%</span>
+      <button type="button" class="zb" id="gZoomIn" aria-label="지도 확대">＋</button>
+      <button type="button" class="zb" id="gZoomReset" aria-label="확대 원래대로">↺</button>
+    </div>
+    <div class="gold-row" id="goldRow" role="group" aria-label="지도 도구">
+      <button type="button" class="gb" id="gFs" aria-label="전체 화면으로 크게 보기"><span aria-hidden="true">⛶</span> <b data-k="full">전체</b></button>
+      <button type="button" class="gb" id="gRot" aria-pressed="false"><span aria-hidden="true">↻</span> <b data-k="rot">가로로</b></button>
+      <button type="button" class="gb sw-btn" id="gTl" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">🕰️</span> <b data-k="tlName">연표</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
+      <button type="button" class="gb sw-btn" id="gVoc" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">📖</span> <b data-k="vocName">단어집</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
+      <button type="button" class="gb" id="gOp" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">◐</span> <b data-k="op">100%</b></button>
+      <button type="button" class="gb" id="gLang" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌐</span> <b id="gLangCode">KO</b> ▾</button>
+    </div>
+  </div>
+  <div class="mini-bar" id="miniBar" role="group" aria-label="빠른 조작">
+    <button type="button" class="mb nav" id="mPrev" aria-label="이전 장면">◀</button>
+    <button type="button" class="mb nav" id="mNext" aria-label="다음 장면">▶</button>
+    <button type="button" class="mb sw-btn" id="mTl" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span class="mi" aria-hidden="true">🕰️</span><b data-k="tlName">연표</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
+    <button type="button" class="mb sw-btn" id="mVoc" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span class="mi" aria-hidden="true">📖</span><b data-k="vocName">단어집</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
+    <button type="button" class="mb" id="mLang" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌐</span><b id="mLangCode">KO</b> ▾</button>
+    <button type="button" class="mb expand" id="mExpand" aria-label="하단 바 펼치기"><span aria-hidden="true">▲</span> <b data-k="expand">펼치기</b></button>
+    <button type="button" class="mb fs-close" id="mClose" aria-label="전체 화면 닫기"><span aria-hidden="true">✕</span> <b data-k="close">닫기</b></button>
   </div>
   <button type="button" class="restore" id="dockRestoreBtn" aria-label="하단 바 펼치기">⌃ 펼치기</button>
 </nav>
+
+<!-- 🏛️ 황금 틀 플로팅 UI -->
+<div class="gold-chip" id="goldChip" aria-hidden="true"><b id="chipTitle">로마 제국</b><span id="chipSub">장면 1 / 10 · BC 509 공화정 출발</span></div>
+
+<div class="gold-side" id="goldSide" role="group" aria-label="전체 화면 지도 도구">
+  <button type="button" class="gb" id="sRot" aria-pressed="false"><span aria-hidden="true">↻</span> <b data-k="rot">가로로</b></button>
+  <button type="button" class="gb sw-btn" id="sTl" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">🕰️</span> <b data-k="tlName">연표</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
+  <button type="button" class="gb sw-btn" id="sVoc" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">📖</span> <b data-k="vocName">단어집</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
+  <button type="button" class="gb" id="sOp" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">◐</span> <b data-k="op">100%</b></button>
+  <button type="button" class="gb" id="sLang" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌐</span> <b id="sLangCode">KO</b> ▾</button>
+</div>
+
+<div class="tg-pill" id="tgPill" role="group" aria-label="연표·단어집 표시 전환">
+  <span class="tg-grip" aria-hidden="true">⠿</span>
+  <button type="button" class="tgb sw-btn" id="tgTl" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">🕰️</span> <b data-k="tlName">연표</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
+  <button type="button" class="tgb sw-btn" id="tgVoc" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">📖</span> <b data-k="vocName">단어집</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
+  <button type="button" class="tgb sw-btn" id="tgLg" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">🗺️</span> <b data-k="lgName">범례</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
+</div>
+
+<aside class="voc-panel" id="vocPanel" aria-label="단어집">
+  <div class="voc-head"><span class="vg" aria-hidden="true">⠿</span><b class="vt" id="vocTitle">단어집</b><span class="voc-count" id="vocCount"></span><button type="button" class="tl-reset" id="vocReset" aria-label="단어집을 기본 위치로 되돌리기">↺</button></div>
+  <div class="voc-body" id="vocBody"></div>
+</aside>
+
+<div class="gold-pop" id="opPop" role="dialog" aria-label="불투명도" hidden>
+  <h4 id="opTitle">불투명도</h4>
+  <div class="op-row"><label id="opTlLbl" for="opTl">연표 농도 <output id="opTlVal">100%</output></label><input type="range" id="opTl" min="25" max="100" step="5" value="100" aria-label="연표 농도 25%에서 100%"></div>
+  <div class="op-row"><label id="opVocLbl" for="opVoc">단어집 농도 <output id="opVocVal">90%</output></label><input type="range" id="opVoc" min="25" max="100" step="5" value="90" aria-label="단어집 농도 25%에서 100%"></div>
+</div>
+
+<div class="gold-pop" id="langPop" role="dialog" aria-label="언어" hidden>
+  <h4 id="langTitle">언어</h4>
+  <div class="lang-list" id="langList" role="radiogroup" aria-label="언어"></div>
+  <div class="pop-note"><div class="audio-line">음성: 한국어 (KO)</div><div class="trans-line">장면 본문과 지도 라벨 번역은 다음 단계예요.</div></div>
+</div>
+
+<div class="gold-toast" id="goldToast" role="status" aria-live="polite"></div>
+
+<div id="fsWm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="romeFsWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="romeFsWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#romeFsWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#romeFsWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>
 
 <script>
 (function(){
@@ -686,9 +1086,12 @@ function renderLegend(S){
   S.legend.forEach(function(l){
     h += '<span class="li ' + l[0] + '" style="--fc:var(--' + l[0] + ')"><i class="sw"></i>' + l[1] + '</span>';
   });
-  $('#legend').innerHTML = h;
+  $('#legend').innerHTML = h + '<button type="button" class="lg-x" id="lgX" aria-label="범례 숨기기" title="범례 숨기기">✕</button>';
+  var lx = document.getElementById('lgX');
+  if (lx) lx.addEventListener('click', function(){ try { document.dispatchEvent(new CustomEvent('rome:legend-x')); } catch (e) {} });
 }
 function examBox(label, t){ return '<div class="exam"><span>' + label + '</span><p>' + t + '</p></div>'; }
+function titleHtml(t){ var p = String(t).split(' — '); if (p.length < 2) return t; return p.map(function(x, i){ return '<span class="tseg">' + x + (i < p.length - 1 ? ' —' : '') + '</span>'; }).join(' '); }
 function pinbar(S, sel){
   var h = '<div class="pinbar" role="group" aria-label="이 장면의 핀">';
   h += '<button type="button" class="pchip' + (sel ? '' : ' on') + '" data-id="">개요</button>';
@@ -702,7 +1105,7 @@ function renderCard(){
   if (!selPin){
     h += '<div class="krow"><span class="kicker">장면 ' + S.no + ' / ' + N + ' · ' + (S.reg || '') + ' · ' + S.tagYear + '</span>'
        + '<span class="fchip" style="--fc:var(--' + S.tint + ')">' + S.chip + '</span></div>';
-    h += '<h2 class="ctitle">' + S.title + '</h2>';
+    h += '<h2 class="ctitle">' + titleHtml(S.title) + '</h2>';
     h += '<p class="lede">' + S.lede + '</p>';
     h += '<ul class="pts"><li>' + S.points.join('</li><li>') + '</li></ul>';
     h += '<dl class="facts">' + S.facts.map(function(f){ return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>';
@@ -719,7 +1122,7 @@ function renderCard(){
     if (!p){ selPin = null; renderCard(); return; }
     h += '<div class="krow"><span class="kicker">핵심 핀 ' + p.n + ' · ' + p.year + '</span>'
        + '<span class="fchip" style="--fc:var(--' + S.tint + ')">' + S.title + '</span></div>';
-    h += '<h2 class="ctitle">' + p.name + '</h2>';
+    h += '<h2 class="ctitle">' + titleHtml(p.name) + '</h2>';
     if (p.vs){
       var atk = p.vs.atk, def = p.vs['def'];
       h += '<div class="vs">'
@@ -777,6 +1180,7 @@ function centerStep(i){
 }
 function setVB(target, animate){
   cancelAnimationFrame(vbAnim);
+  if (document.documentElement.classList.contains('ux-fs')){ curVB = target.slice(); $('#map').setAttribute('viewBox', curVB.join(' ')); return; }
   if (!animate){ curVB = target.slice(); $('#map').setAttribute('viewBox', curVB.join(' ')); return; }
   var from = curVB.slice(), to = target.slice(), t0 = performance.now(), dur = 640;
   var fx = from[0] + from[2] / 2, fy = from[1] + from[3] / 2, tx = to[0] + to[2] / 2, ty = to[1] + to[3] / 2;
@@ -850,6 +1254,7 @@ function setScene(i, opts){
   docentSceneChange(i);
   updateProg();
   fitLayout();
+  try { document.dispatchEvent(new CustomEvent('rome:scene', { detail: { i: i } })); } catch (e) {}
   if (playing) schedule();
   if (!opts.auto && window.innerWidth < 960 && window.scrollY > 60) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1262,8 +1667,719 @@ try { var s = parseInt(sessionStorage.getItem('rome.scene'), 10); if (!isNaN(s) 
 setScene(start);
 fitLayout();
 setTimeout(fitLayout, 120);
+window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; } };
 })();
 </script>
 <script src="assets/map-ux.js" defer></script>
+<script id="rome-gold-js">
+/* ═══════════════════════════════════════════════════════════════════
+   🏛️ 로마 제국 — 황금 틀 UX 스크립트 (roman-empire-map.html 전용)
+   · 접기/펼치기 미니 바 + 연표/단어집 플로팅 패널(드래그·농도·위치 저장)
+   · 전용 연표·단어집 토글 알약(독립 드래그 · 15초까지 유지)
+   · 5개국어 UI (KO·EN·JA·ZH-TW·ZH-CN, localStorage usan_lang)
+   · 2단계 자동 숨김 (일반 10초 → 전용 토글 15초, 하단 미니 바는 영구)
+   ═══════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+function ready(fn){ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+
+ready(function(){
+  var root = document.documentElement, body = document.body;
+  var $ = function(s, el){ return (el || document).querySelector(s); };
+  var $$ = function(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var clamp = function(v, a, b){ return v < a ? a : (v > b ? b : v); };
+  var ROME = window.ROME || { SCENES: [], N: 10, cur: function(){ return 0; } };
+  var SCENES = ROME.SCENES || [], N = ROME.N || SCENES.length || 10;
+  var svg = document.getElementById('map');
+  var mapbox = document.getElementById('mapbox');
+
+  var LS_LANG = 'usan_lang';
+  var LS_POS_TL = 'usannote_pos_timeline_v1';
+  var LS_POS_VOC = 'usannote_pos_vocab_v1';
+  var LS_POS_TG = 'usannote_pos_toggles_v1';
+  var LS_VOC = 'usannote_vocab_v1';
+  var LS_VOC_ON = 'usannote_vocab_on';
+  var LS_VOC_OP = 'usannote_vocab_opacity';
+  var LS_TL_ON = 'usannote_map_timeline_on';
+  var LS_TL_OP = 'usannote_map_timeline_opacity';
+
+  /* ───── 장면별 핵심 용어 (정확한 한국사/세계사 한 줄 뜻풀이) ───── */
+  var GLOSS = {
+    1: [['호민관', 'BC 494 평민을 대표해 설치된 관직. 평민 권익을 지키는 거부권(veto)을 가졌다.'],
+        ['십이표법', 'BC 451~450 로마 최초의 성문법. 귀족과 평민의 갈등을 법으로 제도화했다.'],
+        ['집정관', '공화정 최고 행정관. 두 명이 1년 임기로 선출되어 군사와 행정을 맡았다.'],
+        ['갈리아 약탈', 'BC 390(전통 연대) 알리아 강 패배 후 갈리아 세노네스족이 로마를 약탈했다.']],
+    2: [['포에니 전쟁', 'BC 264~146 로마와 카르타고가 지중해 패권을 다툰 세 차례 전쟁.'],
+        ['속주', '정복한 땅에 총독을 보내 다스린 로마의 해외 영토. 시칠리아(BC 241)가 첫 속주였다.'],
+        ['칸나이 전투', 'BC 216 한니발이 이중 포위로 로마군을 대패시킨 전투.'],
+        ['잔마 전투', 'BC 202 스키피오 아프리카누스가 한니발을 꺾고 제2차 포에니 전쟁을 끝냈다.']],
+    3: [['갈리아 전쟁', 'BC 58~50 카이사르가 갈리아를 정복해 서유럽을 로마에 합병한 전쟁.'],
+        ['알레시아', 'BC 52 베르킹게토릭스가 항복한 갈리아 정복의 결정전.'],
+        ['루비콘 도하', 'BC 49 카이사르가 "주사위는 던져졌다"며 내전을 시작한 사건.'],
+        ['종신 독재관', 'BC 44 카이사르가 받은 임기 제한 없는 독재관 직. 3월 15일 암살됐다.']],
+    4: [['악티움 해전', 'BC 31 옥타비아누스가 안토니우스·클레오파트라를 꺾고 패권을 잡은 해전.'],
+        ['원수정', '공화정 제도를 남긴 채 실권을 한 사람에게 모은 통치 체제(프린키파투스).'],
+        ['팍스 로마나', '아우구스투스 때부터 이어진 지중해 세계의 "로마의 평화".'],
+        ['토이토부르크 숲', 'AD 9 바루스의 군단 3개가 전멸해 라인 강이 국경으로 굳은 전투.']],
+    5: [['트라야누스', '히스파니아 출신으로 이탈리아 밖 출신 첫 황제. 제국 판도를 최대로 넓혔다.'],
+        ['다키아 속주', 'AD 106 두 차례 다키아 전쟁 끝에 합병. 금·은 광산을 확보했다.'],
+        ['크테시폰', '파르티아의 수도. AD 116 트라야누스가 함락하고 페르시아만까지 내려갔다.'],
+        ['일시 점령', '메소포타미아·아르메니아처럼 차지했다가 117년 이후 철수한 땅.']],
+    6: [['3세기의 위기', 'AD 235~284 50년 동안 황제 26명이 오르내리고 제국이 갈라진 혼란기.'],
+        ['안토니누스 칙령', 'AD 212 카라칼라가 제국 모든 자유민에게 로마 시민권을 준 칙령.'],
+        ['갈리아 제국', 'AD 260~274 서방이 따로 황제를 세워 로마에서 떨어져 나간 나라.'],
+        ['사두정치', 'AD 293 디오클레티아누스가 아우구스투스 2명+카이사르 2명으로 나눈 4인 통치.']],
+    7: [['밀비우스 다리', 'AD 312 콘스탄티누스가 "이 표시로 이기리라"며 막센티우스를 꺾은 전투.'],
+        ['밀라노 칙령', 'AD 313 콘스탄티누스와 리키니우스가 모든 종교의 자유를 인정한 칙령.'],
+        ['니케아 공의회', 'AD 325 콘스탄티누스가 소집한 첫 전체 교회 회의. 아리우스 논쟁을 다뤘다.'],
+        ['콘스탄티노폴리스', 'AD 330 옛 비잔티움을 제국 새 수도로 다시 세운 도시.']],
+    8: [['테살로니카 칙령', 'AD 380 기독교(니케아 신앙)를 제국의 공식 국교로 삼은 칙령.'],
+        ['테오도시우스 1세', 'AD 395 제국을 동·서로 나눠 두 아들에게 물려주고 숨진 마지막 단독 황제.'],
+        ['동서 분열', 'AD 395 아르카디우스(동)와 호노리우스(서)가 제국을 나눠 다스린 분립.'],
+        ['서로마·동로마', '서방은 라벤나, 동방은 콘스탄티노폴리스에서 다스린 두 제국.']],
+    9: [['게르만족 대이동', '4~6세기 여러 게르만 부족이 제국 안으로 이동해 정착한 이주 물결.'],
+        ['로마 약탈(AD 410)', '알라리크의 서고트족이 로마를 3일간 약탈. 800년 만에 처음이었다.'],
+        ['카르타고 함락', 'AD 439 반달족이 북아프리카 카르타고를 차지해 곡물 공급을 끊었다.'],
+        ['카탈라우니아 전투', 'AD 451 아에티우스가 훈족 아틸라를 막아선 전투.']],
+    10: [['오도아케르', 'AD 476 로물루스 아우구스툴루스를 폐위하고 이탈리아를 다스린 게르만 장군.'],
+         ['서로마 멸망', 'AD 476 서로마 마지막 황제가 폐위. 동로마는 1453년까지 이어졌다.'],
+         ['비잔티움(동로마)', '콘스탄티노폴리스의 동로마 제국. 1453년 오스만에 함락됐다.'],
+         ['유스티니아누스 1세', 'AD 533~554 이탈리아·북아프리카를 되찾은 동로마 황제.']]
+  };
+
+  /* ───── 5개국어 UI ───── */
+  var LANGS = [
+    { code:'ko', name:'한국어', short:'KO' },
+    { code:'en', name:'English', short:'EN' },
+    { code:'ja', name:'日本語', short:'JA' },
+    { code:'zh-TW', name:'繁體中文', short:'繁中' },
+    { code:'zh-CN', name:'简体中文', short:'简中' }
+  ];
+  var T = {
+    ko: { docTitle:'로마 제국 지도 — 우산노트', title:'로마 제국', back:'← 우산노트', backAria:'우산노트 홈으로 이동',
+      flow:'시대의 흐름', tlResetAria:'연표를 기본 위치로 되돌리기', tlFoldAria:'연표 펼치기', tlUnfoldAria:'연표 접기',
+      scene:'장면', full:'전체', fullAria:'전체 화면으로 크게 보기', rotLand:'가로로', rotPort:'세로로', rotAriaLand:'가로로 크게 보기', rotAriaPort:'세로로 보기',
+      tlName:'연표', vocName:'단어집', collapse:'접기', collapseAria:'하단 바 접기', expand:'펼치기', expandAria:'하단 바 펼치기',
+      prev:'이전 장면', next:'다음 장면', close:'닫기', closeAria:'전체 화면 닫기',
+      listenIdle:'듣기', listenPlaying:'정지', listenDone:'다시 듣기', listenErr:'음성 준비 중', allIdle:'전체+음성', allPlaying:'전체 정지', replayAria:'현재 장면 음성 처음부터 다시 듣기',
+      zoomIn:'지도 확대', zoomOut:'지도 축소', zoomReset:'확대 원래대로',
+      glossSub:'이 장면의 핵심 용어', myVocab:'내 단어장', addVocab:'내 단어장에 추가', removeVocab:'내 단어장에서 빼기', emptySaved:'☆를 눌러 저장한 단어가 여기에 모여요', allSaved:'이 장면의 용어를 모두 저장했어요',
+      savedToast:'내 단어장에 저장했어요', removedToast:'내 단어장에서 뺐어요',
+      opTitle:'불투명도', opTl:'연표 농도', opVoc:'단어집 농도', opAria:'연표·단어집 불투명도 조절',
+      langTitle:'언어', langAria:'언어 선택', audioNote:'음성: 한국어 (KO)', transNote:'장면 본문과 지도 라벨 번역은 다음 단계예요.', langToast:'언어',
+      tlOnToast:'연표 표시 ON', tlOffToast:'연표 표시 OFF', vocOnToast:'단어집 표시 ON', vocOffToast:'단어집 표시 OFF', resetToast:'기본 위치로 되돌렸어요',
+      tgAria:'연표·단어집·범례 표시 전환', tgName:'토글 스위치', dragHint:'', lgName:'범례', lgCloseAria:'범례 숨기기', lgOffToast:'범례를 숨겼어요 — 토글 스위치로 다시 켤 수 있어요', lgOnToast:'범례 표시 ON' },
+    en: { docTitle:'Roman Empire Map — Usan Note', title:'Roman Empire', back:'← Usan Note', backAria:'Go to Usan Note home',
+      flow:'Timeline', tlResetAria:'Reset timeline position', tlFoldAria:'Expand timeline', tlUnfoldAria:'Collapse timeline',
+      scene:'Scene', full:'Full', fullAria:'View fullscreen', rotLand:'Landscape', rotPort:'Portrait', rotAriaLand:'View in landscape', rotAriaPort:'View in portrait',
+      tlName:'Timeline', vocName:'Glossary', collapse:'Collapse', collapseAria:'Collapse bottom bar', expand:'Expand', expandAria:'Expand bottom bar',
+      prev:'Previous scene', next:'Next scene', close:'Close', closeAria:'Exit fullscreen',
+      listenIdle:'Listen', listenPlaying:'Stop', listenDone:'Replay', listenErr:'Audio soon', allIdle:'All + Audio', allPlaying:'Stop all', replayAria:'Replay this scene audio',
+      zoomIn:'Zoom in', zoomOut:'Zoom out', zoomReset:'Reset zoom',
+      glossSub:'Key terms in this scene', myVocab:'My Vocabulary', addVocab:'Add to My Vocabulary', removeVocab:'Remove from My Vocabulary', emptySaved:'Tap ☆ to save words here', allSaved:'All terms in this scene are saved',
+      savedToast:'Saved to My Vocabulary', removedToast:'Removed from My Vocabulary',
+      opTitle:'Opacity', opTl:'Timeline opacity', opVoc:'Glossary opacity', opAria:'Adjust timeline and glossary opacity',
+      langTitle:'Language', langAria:'Select language', audioNote:'Audio: Korean (KO)', transNote:'Scene text and map labels are Korean for now — translation coming next.', langToast:'Language',
+      tlOnToast:'Timeline ON', tlOffToast:'Timeline OFF', vocOnToast:'Glossary ON', vocOffToast:'Glossary OFF', resetToast:'Back to default position',
+      tgAria:'Toggle timeline, glossary and legend', tgName:'Toggle switches', dragHint:'', lgName:'Legend', lgCloseAria:'Hide legend', lgOffToast:'Legend hidden — turn it back on with the toggle switch', lgOnToast:'Legend ON' },
+    ja: { docTitle:'ローマ帝国 地図 — Usan Note', title:'ローマ帝国', back:'← Usan Note', backAria:'Usan Note ホームへ',
+      flow:'時代の流れ', tlResetAria:'年表を初期位置に戻す', tlFoldAria:'年表を開く', tlUnfoldAria:'年表を閉じる',
+      scene:'場面', full:'全画面', fullAria:'全画面で見る', rotLand:'横向き', rotPort:'縦向き', rotAriaLand:'横向きで見る', rotAriaPort:'縦向きで見る',
+      tlName:'年表', vocName:'用語集', collapse:'折りたたむ', collapseAria:'下部バーを閉じる', expand:'開く', expandAria:'下部バーを開く',
+      prev:'前の場面', next:'次の場面', close:'閉じる', closeAria:'全画面を閉じる',
+      listenIdle:'聴く', listenPlaying:'停止', listenDone:'もう一度聴く', listenErr:'音声準備中', allIdle:'全体+音声', allPlaying:'全体停止', replayAria:'この場面の音声を最初から再生',
+      zoomIn:'拡大', zoomOut:'縮小', zoomReset:'拡大リセット',
+      glossSub:'この場面の重要用語', myVocab:'マイ単語帳', addVocab:'マイ単語帳に追加', removeVocab:'マイ単語帳から削除', emptySaved:'☆を押して保存した単語がここに集まります', allSaved:'この場面の用語はすべて保存済みです',
+      savedToast:'マイ単語帳に保存しました', removedToast:'マイ単語帳から削除しました',
+      opTitle:'不透明度', opTl:'年表の濃度', opVoc:'用語集の濃度', opAria:'年表・用語集の不透明度',
+      langTitle:'言語', langAria:'言語を選択', audioNote:'音声：韓国語 (KO)', transNote:'場面本文と地図ラベルの翻訳は次の段階です。', langToast:'言語',
+      tlOnToast:'年表 表示 ON', tlOffToast:'年表 表示 OFF', vocOnToast:'用語集 表示 ON', vocOffToast:'用語集 表示 OFF', resetToast:'初期位置に戻しました',
+      tgAria:'年表・用語集・凡例の表示切替', tgName:'トグルスイッチ', dragHint:'', lgName:'凡例', lgCloseAria:'凡例を隠す', lgOffToast:'凡例を隠しました — トグルで再表示できます', lgOnToast:'凡例 表示 ON' },
+    'zh-TW': { docTitle:'羅馬帝國 地圖 — Usan Note', title:'羅馬帝國', back:'← Usan Note', backAria:'回到 Usan Note 首頁',
+      flow:'時代脈動', tlResetAria:'將時間軸移回預設位置', tlFoldAria:'展開時間軸', tlUnfoldAria:'收合時間軸',
+      scene:'場景', full:'全螢幕', fullAria:'全螢幕檢視', rotLand:'橫向', rotPort:'直向', rotAriaLand:'以橫向檢視', rotAriaPort:'以直向檢視',
+      tlName:'時間軸', vocName:'詞彙表', collapse:'收合', collapseAria:'收合底部列', expand:'展開', expandAria:'展開底部列',
+      prev:'上一場景', next:'下一場景', close:'關閉', closeAria:'關閉全螢幕',
+      listenIdle:'聆聽', listenPlaying:'停止', listenDone:'再聽一次', listenErr:'語音準備中', allIdle:'全部+語音', allPlaying:'全部停止', replayAria:'重播本場景語音',
+      zoomIn:'放大', zoomOut:'縮小', zoomReset:'重設縮放',
+      glossSub:'本場景核心詞彙', myVocab:'我的詞彙本', addVocab:'加入我的詞彙本', removeVocab:'從詞彙本移除', emptySaved:'按 ☆ 儲存的詞彙會集中在這裡', allSaved:'本場景詞彙已全部儲存',
+      savedToast:'已存入我的詞彙本', removedToast:'已從詞彙本移除',
+      opTitle:'不透明度', opTl:'時間軸濃度', opVoc:'詞彙表濃度', opAria:'調整時間軸與詞彙表不透明度',
+      langTitle:'語言', langAria:'選擇語言', audioNote:'語音：韓語 (KO)', transNote:'場景內文與地圖標籤翻譯為下一階段。', langToast:'語言',
+      tlOnToast:'時間軸 顯示 ON', tlOffToast:'時間軸 顯示 OFF', vocOnToast:'詞彙表 顯示 ON', vocOffToast:'詞彙表 顯示 OFF', resetToast:'已回到預設位置',
+      tgAria:'切換時間軸、詞彙表與圖例顯示', tgName:'切換開關', dragHint:'', lgName:'圖例', lgCloseAria:'隱藏圖例', lgOffToast:'已隱藏圖例 — 可用切換開關再次開啟', lgOnToast:'圖例 顯示 ON' },
+    'zh-CN': { docTitle:'罗马帝国 地图 — Usan Note', title:'罗马帝国', back:'← Usan Note', backAria:'返回 Usan Note 首页',
+      flow:'时代脉络', tlResetAria:'将时间轴移回默认位置', tlFoldAria:'展开时间轴', tlUnfoldAria:'收起时间轴',
+      scene:'场景', full:'全屏', fullAria:'全屏查看', rotLand:'横屏', rotPort:'竖屏', rotAriaLand:'横屏查看', rotAriaPort:'竖屏查看',
+      tlName:'时间轴', vocName:'词汇表', collapse:'收起', collapseAria:'收起底部栏', expand:'展开', expandAria:'展开底部栏',
+      prev:'上一场景', next:'下一场景', close:'关闭', closeAria:'关闭全屏',
+      listenIdle:'听', listenPlaying:'停止', listenDone:'再听一遍', listenErr:'语音准备中', allIdle:'全部+语音', allPlaying:'全部停止', replayAria:'重播本场景语音',
+      zoomIn:'放大', zoomOut:'缩小', zoomReset:'重置缩放',
+      glossSub:'本场景核心词汇', myVocab:'我的词汇本', addVocab:'加入我的词汇本', removeVocab:'从词汇本移除', emptySaved:'按 ☆ 收藏的词汇会集中在这里', allSaved:'本场景词汇已全部收藏',
+      savedToast:'已存入我的词汇本', removedToast:'已从词汇本移除',
+      opTitle:'不透明度', opTl:'时间轴浓度', opVoc:'词汇表浓度', opAria:'调整时间轴与词汇表不透明度',
+      langTitle:'语言', langAria:'选择语言', audioNote:'语音：韩语 (KO)', transNote:'场景正文与地图标签翻译为下一阶段。', langToast:'语言',
+      tlOnToast:'时间轴 显示 ON', tlOffToast:'时间轴 显示 OFF', vocOnToast:'词汇表 显示 ON', vocOffToast:'词汇表 显示 OFF', resetToast:'已回到默认位置',
+      tgAria:'切换时间轴、词汇表与图例显示', tgName:'切换开关', dragHint:'', lgName:'图例', lgCloseAria:'隐藏图例', lgOffToast:'已隐藏图例 — 可用切换开关再次开启', lgOnToast:'图例 显示 ON' }
+  };
+  var lang = 'ko';
+  function T_(){ return T[lang] || T.ko; }
+
+  /* ───── 요소 ───── */
+  var timelinePanel = document.getElementById('timelinePanel');
+  var tlSpacer = document.getElementById('tlSpacer');
+  var tlFold = document.getElementById('tlFold');
+  var tlReset = document.getElementById('tlReset');
+  var tlTop = $('.tl-top', timelinePanel);
+  var flowEl = document.getElementById('flow');
+  var vocPanel = document.getElementById('vocPanel');
+  var vocHead = $('.voc-head', vocPanel);
+  var vocBody = document.getElementById('vocBody');
+  var vocReset = document.getElementById('vocReset');
+  var tgPill = document.getElementById('tgPill');
+  var goldenChip = document.getElementById('goldChip');
+  var chipTitle = document.getElementById('chipTitle');
+  var chipSub = document.getElementById('chipSub');
+  var goldSide = document.getElementById('goldSide');
+  var opPop = document.getElementById('opPop');
+  var langPop = document.getElementById('langPop');
+  var langList = document.getElementById('langList');
+  var goldToast = document.getElementById('goldToast');
+  var spacer = tlSpacer;
+  var gTl = document.getElementById('gTl'), sTl = document.getElementById('sTl'), tgTl = document.getElementById('tgTl'), mTl = document.getElementById('mTl');
+  var tgLg = document.getElementById('tgLg');
+  var legendEl = document.getElementById('legend');
+  var gVoc = document.getElementById('gVoc'), sVoc = document.getElementById('sVoc'), tgVoc = document.getElementById('tgVoc'), mVoc = document.getElementById('mVoc');
+  var gRot = document.getElementById('gRot'), sRot = document.getElementById('sRot');
+  var gFs = document.getElementById('gFs');
+  var gOp = document.getElementById('gOp'), sOp = document.getElementById('sOp');
+  var gLang = document.getElementById('gLang'), sLang = document.getElementById('sLang'), hLang = document.getElementById('hLang'), mLang = document.getElementById('mLang');
+  var mPrev = document.getElementById('mPrev'), mNext = document.getElementById('mNext'), mExpand = document.getElementById('mExpand'), mClose = document.getElementById('mClose');
+  var fsClose2 = document.getElementById('fsClose2');
+  var dockCollapseBtn = document.getElementById('dockCollapseBtn');
+  var gZoomIn = document.getElementById('gZoomIn'), gZoomOut = document.getElementById('gZoomOut'), gZoomReset = document.getElementById('gZoomReset'), gZoomVal = document.getElementById('gZoomVal');
+  var opTl = document.getElementById('opTl'), opTlVal = document.getElementById('opTlVal'), opVoc = document.getElementById('opVoc'), opVocVal = document.getElementById('opVocVal');
+
+  /* ───── 상태 ───── */
+  var tlOn = !root.classList.contains('ux-tl-off');
+  var tlOp = 100;
+  try { var so = parseInt(localStorage.getItem(LS_TL_OP), 10); if (!isNaN(so) && so >= 25 && so <= 100) tlOp = so; } catch (e) {}
+  var vocOn = false, vocOp = 90;
+  try { if (localStorage.getItem(LS_VOC_ON) === '1') vocOn = true; var vo = parseInt(localStorage.getItem(LS_VOC_OP), 10); if (!isNaN(vo) && vo >= 25 && vo <= 100) vocOp = vo; } catch (e) {}
+  var tlOpen = false;
+  var legendOn = true;
+  try { if (localStorage.getItem('usannote_legend_on') === '0') legendOn = false; } catch (e) {}
+
+  /* ───── 유틸 ───── */
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  var toastT = 0;
+  function showToast(msg){
+    if (!msg) return;
+    goldToast.textContent = msg;
+    goldToast.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ goldToast.classList.remove('on'); }, 2200);
+  }
+  function getPos(key){
+    try { var s = localStorage.getItem(key); if (!s) return null; var p = JSON.parse(s);
+      if (p && typeof p.left === 'number' && typeof p.top === 'number' && isFinite(p.left) && isFinite(p.top)) return p; } catch (e) {}
+    return null;
+  }
+  function savePos(key, left, top){ try { localStorage.setItem(key, JSON.stringify({ left: Math.round(left), top: Math.round(top) })); } catch (e) {} }
+  function clearPos(key){ try { localStorage.removeItem(key); } catch (e) {} }
+  function physLand(){ try { if (window.matchMedia) return !window.matchMedia('(orientation: portrait)').matches; } catch (e) {} return window.innerWidth > window.innerHeight; }
+  function effLand(){ return root.classList.contains('ux-land') ? !physLand() : physLand(); }
+  function isFs(){ return root.classList.contains('ux-fs'); }
+  function dockH(){ var d = document.getElementById('dock'); return d ? d.offsetHeight : 56; }
+
+  /* ───── 기본 위치 계산 ───── */
+  function timelineDefault(){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    if (isFs()){
+      var cb = goldenChip.getBoundingClientRect();
+      var top = (cb.height > 4 ? cb.bottom : 60) + 10;
+      if (vw < 560){ var tr = tgPill.getBoundingClientRect(); if (tr.height > 4) top = Math.max(top, tr.bottom + 10); }
+      return { left: 18, top: Math.max(70, top), width: Math.min(430, vw - 36) };
+    }
+    var hb = $('.top').getBoundingClientRect().bottom;
+    if (vw >= 960){
+      var b = $('.board').getBoundingClientRect(), s = $('.side').getBoundingClientRect();
+      return { left: b.left, top: hb + 8, width: Math.max(360, Math.min(820, s.left - 16 - b.left)) };
+    }
+    if (vw > vh) return { left: 8, top: hb + 6, width: Math.min(430, vw - 16) };
+    return { left: 8, top: hb + 6, width: vw - 16 };
+  }
+  function vocabDefault(w, h){
+    var vw = window.innerWidth, vh = window.innerHeight, dh = dockH();
+    if (isFs()){
+      var side = goldSide.offsetWidth || 96;
+      if (vw > vh) return { left: Math.max(18, vw - side - 30 - w), top: 74 };
+      var lh = (legendOn && legendEl ? legendEl.getBoundingClientRect().height + 8 : 0);
+      return { left: 18, top: Math.max(80, vh - dh - 14 - lh - h) };
+    }
+    if (vw >= 960) return { left: vw - 24 - w, top: Math.max(70, vh - dh - 16 - h) };
+    var hb = $('.top').getBoundingClientRect().bottom;
+    if (vw > vh) return { left: Math.max(8, vw - 8 - w), top: hb + 6 };
+    var mb = mapbox.getBoundingClientRect();
+    return { left: Math.max(8, vw - 8 - w), top: Math.max(60, mb.bottom + 8) };
+  }
+  function toggleDefault(w, h){
+    var vw = window.innerWidth, vh = window.innerHeight, dh = dockH();
+    if (isFs()){
+      if (vw < 560){
+        var cb = goldenChip.getBoundingClientRect();
+        if (cb.height > 4) return { left: Math.max(8, vw - 12 - w), top: cb.bottom + 10 };
+      }
+      return { left: Math.max(8, vw - 12 - w), top: 18 };
+    }
+    if (vw >= 960) return { left: vw - 18 - w, top: 56 };
+    return { left: Math.max(8, vw - 8 - w), top: Math.max(60, vh - dh - 10 - h) };
+  }
+  function updateSpacer(){
+    var show = tlOn && !isFs();
+    spacer.style.height = show ? (timelinePanel.offsetHeight + 8) + 'px' : '0px';
+  }
+  function layoutPanels(){
+    var vw = window.innerWidth, vh = window.innerHeight;
+    /* 1) 전용 토글 스위치 알약 (세로 전체화면에선 제목 박스 아래 → 연표는 그 아래) */
+    var tgw = tgPill.offsetWidth, tgh = tgPill.offsetHeight;
+    var gd = toggleDefault(tgw, tgh);
+    var gp = getPos(LS_POS_TG), gL, gT;
+    if (gp){ gL = clamp(gp.left, 4, Math.max(4, vw - tgw - 4)); gT = clamp(gp.top, 4, Math.max(4, vh - tgh - 4)); }
+    else { gL = gd.left; gT = gd.top; }
+    tgPill.style.left = Math.round(gL) + 'px'; tgPill.style.top = Math.round(gT) + 'px';
+    /* 2) 연표 */
+    var td = timelineDefault();
+    timelinePanel.style.width = Math.round(td.width) + 'px';
+    var tw = timelinePanel.offsetWidth, th = timelinePanel.offsetHeight;
+    var tp = getPos(LS_POS_TL), tL, tT;
+    if (tp){ tL = clamp(tp.left, 4, Math.max(4, vw - tw - 4)); tT = clamp(tp.top, 4, Math.max(4, vh - th - 4)); }
+    else { tL = td.left; tT = td.top; }
+    timelinePanel.style.left = Math.round(tL) + 'px'; timelinePanel.style.top = Math.round(tT) + 'px';
+    /* 3) 단어집 */
+    var vp = getPos(LS_POS_VOC);
+    if (!isFs() && vw < 960 && vh > vw && !vp){
+      /* 일반 세로 화면: 지도 아래 ~ 토글 위 공간에 맞춰 본문 높이 제한(내부 스크롤) */
+      var mbr = mapbox.getBoundingClientRect();
+      var avail = vh - dockH() - 10 - 46 - 10 - (mbr.bottom + 8);
+      vocBody.style.maxHeight = Math.round(clamp(avail - 56, 92, 320)) + 'px';
+    } else {
+      vocBody.style.maxHeight = '';
+    }
+    var vwPx = vocPanel.offsetWidth, vhPx = vocPanel.offsetHeight;
+    var vd = vocabDefault(vwPx, vhPx);
+    var vL, vT;
+    if (vp){ vL = clamp(vp.left, 4, Math.max(4, vw - vwPx - 4)); vT = clamp(vp.top, 4, Math.max(4, vh - vhPx - 4)); }
+    else { vL = vd.left; vT = vd.top; }
+    vocPanel.style.left = Math.round(vL) + 'px'; vocPanel.style.top = Math.round(vT) + 'px';
+    root.style.setProperty('--side-w', (goldSide.offsetWidth || 96) + 'px');
+    root.style.setProperty('--side-h', (isFs() && getComputedStyle(goldSide).display !== 'none' ? goldSide.offsetHeight : 0) + 'px');
+    updateSpacer();
+  }
+  var layRaf = 0;
+  function scheduleLayout(){
+    if (layRaf) return;
+    layRaf = requestAnimationFrame(function(){ layRaf = 0; layoutPanels(); });
+  }
+
+  /* ───── 드래그 ───── */
+  function makeDrag(panel, handle, key, label){
+    var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, lastTap = 0, lx = 0, ly = 0;
+    handle.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('button, input, a, select, label')) return;
+      dragging = true; pid = e.pointerId; moved = false;
+      var r = panel.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+      try { handle.setPointerCapture(pid); } catch (err) {}
+      panel.classList.add('dragging');
+      e.stopPropagation();
+    });
+    handle.addEventListener('pointermove', function(e){
+      if (!dragging || e.pointerId !== pid) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      moved = true;
+      var pw = panel.offsetWidth, ph = panel.offsetHeight;
+      var nx = clamp(ox + dx, 4, Math.max(4, window.innerWidth - pw - 4));
+      var ny = clamp(oy + dy, 4, Math.max(4, window.innerHeight - ph - 4));
+      panel.style.left = Math.round(nx) + 'px'; panel.style.top = Math.round(ny) + 'px';
+    });
+    function end(e){
+      if (!dragging || (e.pointerId !== undefined && e.pointerId !== pid)) return;
+      dragging = false; pid = null; panel.classList.remove('dragging');
+      try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (moved){ savePos(key, parseFloat(panel.style.left), parseFloat(panel.style.top)); }
+      else {
+        var now = Date.now();
+        if (now - lastTap < 330 && Math.hypot(e.clientX - lx, e.clientY - ly) < 32){
+          lastTap = 0; clearPos(key); layoutPanels(); showToast(T_().resetToast);
+        } else { lastTap = now; lx = e.clientX; ly = e.clientY; }
+      }
+    }
+    handle.addEventListener('pointerup', end);
+    handle.addEventListener('pointercancel', end);
+  }
+  makeDrag(timelinePanel, tlTop, LS_POS_TL, 'timeline');
+  makeDrag(vocPanel, vocHead, LS_POS_VOC, 'vocab');
+  makeDrag(tgPill, tgPill, LS_POS_TG, 'toggles');
+
+  /* ───── 연표 ON/OFF · 농도 ───── */
+  function applyTl(){
+    root.classList.toggle('ux-tl-on', tlOn); root.classList.toggle('ux-tl-off', !tlOn);
+    root.style.setProperty('--ux-tl-op', (tlOp / 100).toFixed(2));
+    try { localStorage.setItem(LS_TL_ON, tlOn ? '1' : '0'); localStorage.setItem(LS_TL_OP, String(tlOp)); } catch (e) {}
+    if (opTl){ opTl.value = String(tlOp); } if (opTlVal) opTlVal.textContent = tlOp + '%';
+    refreshLabels(); updateSpacer(); scheduleLayout();
+  }
+  function applyVoc(){
+    root.classList.toggle('voc-on', vocOn); root.classList.toggle('voc-off', !vocOn);
+    root.style.setProperty('--voc-op', (vocOp / 100).toFixed(2));
+    try { localStorage.setItem(LS_VOC_ON, vocOn ? '1' : '0'); localStorage.setItem(LS_VOC_OP, String(vocOp)); } catch (e) {}
+    if (opVoc){ opVoc.value = String(vocOp); } if (opVocVal) opVocVal.textContent = vocOp + '%';
+    refreshLabels(); scheduleLayout();
+  }
+  function setTl(on, silent){
+    tlOn = !!on; applyTl();
+    if (!silent) showToast(tlOn ? T_().tlOnToast : T_().tlOffToast);
+  }
+  function setVoc(on, silent){
+    vocOn = !!on; applyVoc();
+    if (!silent) showToast(vocOn ? T_().vocOnToast : T_().vocOffToast);
+  }
+  [gTl, sTl, tgTl, mTl].forEach(function(b){ if (b) b.addEventListener('click', function(){ setTl(!tlOn); }); });
+  [gVoc, sVoc, tgVoc, mVoc].forEach(function(b){ if (b) b.addEventListener('click', function(){ setVoc(!vocOn); }); });
+  function setLegend(on, silent){
+    legendOn = !!on;
+    root.classList.toggle('legend-off', !legendOn);
+    try { localStorage.setItem('usannote_legend_on', legendOn ? '1' : '0'); } catch (e) {}
+    refreshLabels(); scheduleLayout();
+    if (!silent) showToast(legendOn ? T_().lgOnToast : T_().lgOffToast);
+  }
+  if (tgLg) tgLg.addEventListener('click', function(){ setLegend(!legendOn); });
+  document.addEventListener('rome:legend-x', function(){ setLegend(false); });
+  if (opTl) opTl.addEventListener('input', function(){ tlOp = clamp(parseInt(opTl.value, 10) || 100, 25, 100); applyTl(); });
+  if (opVoc) opVoc.addEventListener('input', function(){ vocOp = clamp(parseInt(opVoc.value, 10) || 90, 25, 100); applyVoc(); });
+
+  /* ───── 팝오버 ───── */
+  function placePop(pop, anchor){
+    var r = anchor.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var left = clamp(r.right - pw, 8, Math.max(8, window.innerWidth - pw - 8));
+    var top = r.top - ph - 10;
+    if (top < 8) top = Math.min(window.innerHeight - ph - 8, r.bottom + 10);
+    pop.style.left = Math.round(left) + 'px'; pop.style.top = Math.round(top) + 'px';
+  }
+  function closePops(){
+    [opPop, langPop].forEach(function(p){ if (p) p.hidden = true; });
+    [gOp, sOp, gLang, sLang, hLang, mLang].forEach(function(b){ if (b) b.setAttribute('aria-expanded', 'false'); });
+  }
+  function togglePop(pop, anchor){
+    if (!pop.hidden){ closePops(); return; }
+    closePops();
+    pop.hidden = false;
+    placePop(pop, anchor);
+    anchor.setAttribute('aria-expanded', 'true');
+    resetIdle();
+  }
+  [gOp, sOp].forEach(function(b){ if (b) b.addEventListener('click', function(e){ e.stopPropagation(); togglePop(opPop, b); }); });
+  [gLang, sLang, hLang, mLang].forEach(function(b){ if (b) b.addEventListener('click', function(e){ e.stopPropagation(); togglePop(langPop, b); }); });
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.closest && (e.target.closest('.gold-pop') || e.target.closest('#gOp,#sOp,#gLang,#sLang,#hLang,#mLang'))) return;
+    closePops();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePops(); });
+
+  /* ───── 언어 (5개국어) ───── */
+  function langName(code){ for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i].name; return '한국어'; }
+  function langShort(code){ for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i].short; return 'KO'; }
+  function buildLangList(){
+    langList.innerHTML = LANGS.map(function(L){
+      return '<button type="button" class="lang-opt" role="radio" data-code="' + L.code + '" aria-checked="' + (L.code === lang ? 'true' : 'false') + '"><span>' + esc(L.name) + '</span><small>' + L.code + '</small></button>';
+    }).join('');
+    $$('.lang-opt', langList).forEach(function(b){
+      b.addEventListener('click', function(){ var c = b.getAttribute('data-code'); setLang(c, true); closePops(); showToast(T_().langToast + ': ' + langName(c)); });
+    });
+  }
+  function setLang(code, save){
+    if (!T[code]) code = 'ko';
+    lang = code;
+    if (save){ try { localStorage.setItem(LS_LANG, code); } catch (e) {} }
+    root.setAttribute('lang', code);
+    document.title = T_().docTitle;
+    buildLangList();
+    renderVocab(); renderChip(); refreshLabels(); scrollFlowToActive(false);
+    var dn = $('.pop-note .audio-line', langPop); if (dn) dn.textContent = T_().audioNote;
+    layoutPanels();
+  }
+
+  function renderChip(){
+    var i = ROME.cur(); var S = SCENES[i] || {};
+    chipTitle.textContent = T_().title;
+    chipSub.textContent = T_().scene + ' ' + (i + 1) + ' / ' + N + ' · ' + (S.stepYear || '') + ' ' + (S.step || '');
+  }
+
+  /* ───── 라벨 동기화 ───── */
+  function setB(id, key, text){
+    var b = document.getElementById(id); if (!b) return;
+    var el = b.querySelector('b[data-k="' + key + '"]') || b.querySelector('b');
+    if (el && el.textContent !== text) el.textContent = text;
+  }
+  function syncDocent(){
+    var db = document.getElementById('docentBtn');
+    if (db){
+      var st = db.getAttribute('data-state') || 'idle';
+      var lbl = st === 'playing' ? T_().listenPlaying : (st === 'done' ? T_().listenDone : (st === 'error' ? T_().listenErr : T_().listenIdle));
+      var e = db.querySelector('.dlbl'); if (e && e.textContent !== lbl) e.textContent = lbl;
+      db.setAttribute('aria-label', lbl);
+    }
+    var ab = document.getElementById('docentAllBtn');
+    if (ab){
+      var on = ab.getAttribute('data-on') === 'true';
+      var tx = on ? T_().allPlaying : T_().allIdle;
+      var l = ab.querySelector('.albl'); if (l && l.textContent !== tx) l.textContent = tx;
+      ab.setAttribute('aria-label', tx);
+    }
+  }
+  function refreshLabels(){
+    var t = T_();
+    var el;
+    if ((el = document.getElementById('pageTitle'))) el.textContent = t.title;
+    if ((el = document.getElementById('backLbl'))) el.textContent = t.back;
+    if ((el = document.getElementById('backLink'))) el.setAttribute('aria-label', t.backAria);
+    if ((el = document.getElementById('tlLbl'))) el.textContent = t.flow;
+    if (tlReset){ tlReset.setAttribute('aria-label', t.tlResetAria); tlReset.title = t.tlResetAria; }
+    if (tlFold){ tlFold.setAttribute('aria-expanded', tlOpen ? 'true' : 'false'); tlFold.setAttribute('aria-label', tlOpen ? t.tlUnfoldAria : t.tlFoldAria); tlFold.querySelector('b').textContent = tlOpen ? '▴' : '▾'; }
+    ['gTl', 'sTl', 'mTl', 'tgTl'].forEach(function(id){ setB(id, 'tlName', t.tlName); });
+    ['gVoc', 'sVoc', 'mVoc', 'tgVoc'].forEach(function(id){ setB(id, 'vocName', t.vocName); });
+    setB('tgLg', 'lgName', t.lgName);
+    var rotTxt = effLand() ? t.rotPort : t.rotLand;
+    setB('gRot', 'rot', rotTxt); setB('sRot', 'rot', rotTxt);
+    setB('gFs', 'full', t.full);
+    setB('gOp', 'op', tlOp + '%'); if (sOp) { var sb = sOp.querySelector('b'); if (sb) sb.textContent = tlOp + '%'; }
+    var codes = [['gLang', t.langShort ? '' : ''], ['sLang', ''], ['hLang', ''], ['mLang', '']];
+    [['gLangCode', langShort(lang)], ['sLangCode', langShort(lang)], ['hLangCode', langShort(lang)], ['mLangCode', langShort(lang)]].forEach(function(p){ var e2 = document.getElementById(p[0]); if (e2) e2.textContent = p[1]; });
+    setB('dockCollapseBtn', 'collapse', t.collapse);
+    setB('mExpand', 'expand', t.expand);
+    setB('mClose', 'close', t.close);
+    setB('fsClose2', 'close', t.close);
+    /* aria */
+    var aria = {
+      gFs: t.fullAria, gRot: effLand() ? t.rotAriaPort : t.rotAriaLand, sRot: effLand() ? t.rotAriaPort : t.rotAriaLand,
+      gOp: t.opAria, sOp: t.opAria, gLang: t.langAria, sLang: t.langAria, hLang: t.langAria, mLang: t.langAria,
+      mPrev: t.prev, mNext: t.next, mExpand: t.expandAria, mClose: t.closeAria, fsClose2: t.closeAria,
+      gZoomIn: t.zoomIn, gZoomOut: t.zoomOut, gZoomReset: t.zoomReset,
+      docentReplayBtn: t.replayAria, tgPill: t.tgAria,
+      gTl: tlOn ? t.tlOnToast : t.tlOffToast, sTl: tlOn ? t.tlOnToast : t.tlOffToast, tgTl: tlOn ? t.tlOnToast : t.tlOffToast, mTl: tlOn ? t.tlOnToast : t.tlOffToast,
+      gVoc: vocOn ? t.vocOnToast : t.vocOffToast, sVoc: vocOn ? t.vocOnToast : t.vocOffToast, tgVoc: vocOn ? t.vocOnToast : t.vocOffToast, mVoc: vocOn ? t.vocOnToast : t.vocOffToast,
+      dockCollapseBtn: t.collapseAria, tgLg: legendOn ? t.lgOnToast : t.lgOffToast
+    };
+    Object.keys(aria).forEach(function(id){ var e3 = document.getElementById(id); if (e3) e3.setAttribute('aria-label', aria[id]); });
+    [gTl, sTl, tgTl, mTl].forEach(function(b){ if (b){ b.setAttribute('aria-checked', tlOn ? 'true' : 'false'); b.setAttribute('aria-pressed', tlOn ? 'true' : 'false'); } });
+    [gVoc, sVoc, tgVoc, mVoc].forEach(function(b){ if (b){ b.setAttribute('aria-checked', vocOn ? 'true' : 'false'); b.setAttribute('aria-pressed', vocOn ? 'true' : 'false'); } });
+    if (tgLg){ tgLg.setAttribute('aria-checked', legendOn ? 'true' : 'false'); tgLg.setAttribute('aria-pressed', legendOn ? 'true' : 'false'); }
+    var lgx = document.getElementById('lgX'); if (lgx){ lgx.setAttribute('aria-label', t.lgCloseAria); lgx.title = t.lgCloseAria; }
+    if (gRot) gRot.setAttribute('aria-pressed', root.classList.contains('ux-land') ? 'true' : 'false');
+    if (sRot) sRot.setAttribute('aria-pressed', root.classList.contains('ux-land') ? 'true' : 'false');
+    /* 농도 팝오버 */
+    var oh = document.getElementById('opTitle'); if (oh) oh.textContent = t.opTitle;
+    var l1 = document.getElementById('opTlLbl'); if (l1) l1.firstChild.textContent = t.opTl + ' ';
+    var l2 = document.getElementById('opVocLbl'); if (l2) l2.firstChild.textContent = t.opVoc + ' ';
+    var lh = document.getElementById('langTitle'); if (lh) lh.textContent = t.langTitle;
+    var al = $('.audio-line', langPop); if (al) al.textContent = t.audioNote;
+    var tn = $('.trans-line', langPop); if (tn) tn.textContent = t.transNote;
+    syncDocent();
+  }
+  /* roman 이 도슨트 버튼 라벨을 다시 써도 다국어 라벨 유지 */
+  ['docentBtn', 'docentAllBtn'].forEach(function(id){
+    var el4 = document.getElementById(id);
+    if (el4 && window.MutationObserver){
+      new MutationObserver(function(){ syncDocent(); }).observe(el4, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['data-state', 'data-on'] });
+    }
+  });
+
+  /* ───── 연표 접기/펼치기 (1줄 슬라이더 ↔ 전체) ───── */
+  function setTlOpen(open){
+    tlOpen = !!open;
+    timelinePanel.classList.toggle('tl-open', tlOpen);
+    refreshLabels(); updateSpacer(); scheduleLayout();
+    if (tlOpen) scrollFlowToActive(false);
+  }
+  if (tlFold) tlFold.addEventListener('click', function(e){ e.stopPropagation(); setTlOpen(!tlOpen); });
+  function scrollFlowToActive(smooth){
+    var chip = flowEl.querySelector('.f.on'); if (!chip) return;
+    var fr = flowEl.getBoundingClientRect(), cr = chip.getBoundingClientRect();
+    var target = flowEl.scrollLeft + (cr.left - fr.left) - (flowEl.clientWidth - chip.offsetWidth) / 2;
+    target = Math.max(0, Math.min(flowEl.scrollWidth - flowEl.clientWidth, target));
+    try { flowEl.scrollTo({ left: target, behavior: smooth === false ? 'auto' : 'smooth' }); } catch (e) { flowEl.scrollLeft = target; }
+  }
+
+  /* ───── 단어집 ───── */
+  function loadVocab(){
+    try {
+      var a = JSON.parse(localStorage.getItem(LS_VOC) || '[]');
+      if (!Array.isArray(a)) return [];
+      return a.filter(function(x){ return x && typeof x.t === 'string'; }).map(function(x){ return { t: x.t, d: x.d || '', s: x.s || 0 }; });
+    } catch (e) { return []; }
+  }
+  function saveVocab(a){ try { localStorage.setItem(LS_VOC, JSON.stringify(a)); } catch (e) {} }
+  function renderVocab(){
+    var t = T_();
+    var i = ROME.cur(); var sn = (SCENES[i] && SCENES[i].no) || (i + 1);
+    var terms = GLOSS[sn] || [];
+    var saved = loadVocab();
+    var savedMap = {}; saved.forEach(function(w){ savedMap[w.t] = 1; });
+    var h = '';
+    var vc = document.getElementById('vocCount'); if (vc) vc.textContent = '· ' + (saved.length + terms.filter(function(x){ return !savedMap[x[0]]; }).length) + '';
+    h += '<div class="voc-sub"><em>★</em><span>' + esc(t.myVocab) + ' (' + saved.length + ')</span></div>';
+    if (!saved.length) h += '<div class="voc-empty">' + esc(t.emptySaved) + '</div>';
+    saved.forEach(function(w){
+      h += '<div class="voc-row sv"><div class="vtt"><b>' + esc(w.t) + '</b><span>' + esc(w.d) + '</span></div>'
+         + '<button type="button" class="voc-star" data-term="' + esc(w.t) + '" aria-pressed="true" aria-label="' + esc(t.removeVocab) + ': ' + esc(w.t) + '">★</button></div>';
+    });
+    h += '<div class="voc-sub"><span>' + esc(t.glossSub) + '</span></div>';
+    var shown = 0;
+    terms.forEach(function(it){
+      if (savedMap[it[0]]) return;
+      shown++;
+      h += '<div class="voc-row"><div class="vtt"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></div>'
+         + '<button type="button" class="voc-star" data-term="' + esc(it[0]) + '" aria-pressed="false" aria-label="' + esc(t.addVocab) + ': ' + esc(it[0]) + '">☆</button></div>';
+    });
+    if (!shown && terms.length) h += '<div class="voc-empty">' + esc(t.allSaved) + '</div>';
+    if (lang !== 'ko') h += '<div class="voc-note">' + esc(t.transNote) + '</div>';
+    vocBody.innerHTML = h;
+    var vh = document.getElementById('vocTitle'); if (vh) vh.textContent = t.vocName;
+    if (vocReset){ vocReset.setAttribute('aria-label', t.tlResetAria); vocReset.title = t.tlResetAria; }
+  }
+  vocBody.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('.voc-star') : null;
+    if (!b) return;
+    e.stopPropagation();
+    var term = b.getAttribute('data-term');
+    var saved = loadVocab();
+    var i = ROME.cur(); var sn = (SCENES[i] && SCENES[i].no) || (i + 1);
+    var idx = -1; saved.forEach(function(w, k){ if (w.t === term) idx = k; });
+    if (idx >= 0){ saved.splice(idx, 1); saveVocab(saved); showToast(T_().removedToast); }
+    else {
+      var def = ''; (GLOSS[sn] || []).forEach(function(it){ if (it[0] === term) def = it[1]; });
+      if (!def){ for (var s in GLOSS){ GLOSS[s].forEach(function(it){ if (it[0] === term) def = it[1]; }); } }
+      saved.unshift({ t: term, d: def, s: sn }); saveVocab(saved); showToast(T_().savedToast);
+    }
+    renderVocab(); scheduleLayout();
+  });
+  if (vocReset) vocReset.addEventListener('click', function(e){ e.stopPropagation(); clearPos(LS_POS_VOC); layoutPanels(); showToast(T_().resetToast); });
+  if (tlReset) tlReset.addEventListener('click', function(e){ e.stopPropagation(); clearPos(LS_POS_TL); layoutPanels(); showToast(T_().resetToast); });
+
+  /* ───── 컨트롤 위임 (map-ux 숨은 버튼에 위임) ───── */
+  function clickHidden(id){ var b = document.getElementById(id); if (b) b.click(); }
+  if (gFs) gFs.addEventListener('click', function(){ clickHidden('uxFs'); });
+  [gRot, sRot].forEach(function(b){ if (b) b.addEventListener('click', function(){ clickHidden('uxRot'); }); });
+  if (mPrev) mPrev.addEventListener('click', function(){ clickHidden('uxPrev'); });
+  if (mNext) mNext.addEventListener('click', function(){ clickHidden('uxNext'); });
+  [mClose, fsClose2].forEach(function(b){ if (b) b.addEventListener('click', function(){ clickHidden('uxClose'); }); });
+  if (mExpand) mExpand.addEventListener('click', function(){ body.classList.remove('collapsed'); refreshLabels(); triggerResize(); setTimeout(layoutPanels, 300); });
+  if (dockCollapseBtn) dockCollapseBtn.addEventListener('click', function(){ body.classList.add('collapsed'); refreshLabels(); triggerResize(); setTimeout(layoutPanels, 300); });
+  if (gZoomIn) gZoomIn.addEventListener('click', function(){ clickHidden('uxZoomInN'); });
+  if (gZoomOut) gZoomOut.addEventListener('click', function(){ clickHidden('uxZoomOutN'); });
+  if (gZoomReset) gZoomReset.addEventListener('click', function(){ clickHidden('uxZoomResetN'); });
+  function triggerResize(){ try { window.dispatchEvent(new Event('resize')); } catch (e) {} }
+  /* 확대 표시 동기화 */
+  var zvalSrc = document.getElementById('uxZoomVal');
+  if (zvalSrc && window.MutationObserver){
+    new MutationObserver(function(){ if (gZoomVal) gZoomVal.textContent = zvalSrc.textContent; }).observe(zvalSrc, { subtree: true, childList: true, characterData: true });
+  }
+
+  /* ───── 전체화면 · 가로로 상태 전환 ───── */
+  var prevFs = isFs(), prevLand = root.classList.contains('ux-land'), autoCollapsed = false, syncT = 0;
+  function syncFsBase(){
+    if (!isFs()) return;
+    var i = ROME.cur(); var S = SCENES[i]; if (!S) return;
+    var vb = (S.vb || [0, 0, 860, 620]).join(' ');
+    if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
+    /* map-ux fit 이 반응하지 않으면(적용값과 같음) 공백 하나로 재트리거 */
+    setTimeout(function(){
+      if (isFs() && svg.getAttribute('viewBox') === vb){ svg.setAttribute('viewBox', vb + ' '); }
+      setTimeout(function(){ if (gZoomVal && zvalSrc) gZoomVal.textContent = zvalSrc.textContent; }, 30);
+    }, 60);
+  }
+  function syncInlineBase(){
+    var i = ROME.cur(); var S = SCENES[i]; if (!S) return;
+    var vb = (S.vb || [0, 0, 860, 620]).join(' ');
+    if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
+  }
+  function onRootClass(){
+    var fs = isFs(), land = root.classList.contains('ux-land');
+    if (fs && !prevFs){
+      if (window.innerWidth > window.innerHeight || land){ autoCollapsed = true; body.classList.add('collapsed'); }
+      clearTimeout(syncT); syncT = setTimeout(syncFsBase, 30);
+      refreshLabels(); scheduleLayout(); setTimeout(layoutPanels, 320);
+    } else if (fs && land !== prevLand){
+      if (land){ autoCollapsed = true; body.classList.add('collapsed'); }
+      clearTimeout(syncT); syncT = setTimeout(syncFsBase, 30);
+      refreshLabels(); scheduleLayout(); setTimeout(layoutPanels, 320);
+    } else if (!fs && prevFs){
+      if (autoCollapsed){ autoCollapsed = false; body.classList.remove('collapsed'); }
+      clearTimeout(syncT); syncT = setTimeout(function(){ syncInlineBase(); layoutPanels(); refreshLabels(); }, 60);
+      setTimeout(layoutPanels, 350);
+    }
+    prevFs = fs; prevLand = land;
+  }
+
+  /* ───── 2단계 자동 숨김 (10초 → 15초) ───── */
+  var lastAct = Date.now(), IDLE1 = 10000, IDLE2 = 15000;
+  function resetIdle(){
+    lastAct = Date.now();
+    root.classList.remove('ux-idle', 'tgl-idle');
+  }
+  ['pointerdown', 'pointerup', 'mousedown', 'touchstart', 'touchend', 'click', 'keydown', 'wheel', 'scroll', 'input'].forEach(function(ev){
+    document.addEventListener(ev, resetIdle, { capture: true, passive: true });
+  });
+  document.addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse') resetIdle(); }, { capture: true, passive: true });
+  setInterval(function(){
+    var open = false;
+    [opPop, langPop].forEach(function(p){ if (p && !p.hidden) open = true; });
+    if (open){ lastAct = Date.now(); return; }
+    var idle = Date.now() - lastAct;
+    if (idle >= IDLE1 && !root.classList.contains('ux-idle')) root.classList.add('ux-idle');
+    if (idle >= IDLE2 && !root.classList.contains('tgl-idle')) root.classList.add('tgl-idle');
+  }, 400);
+
+  /* ───── 관찰자 ───── */
+  new MutationObserver(function(){ onRootClass(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  /* map-ux 3초 자동 숨김을 10초로 늦춤: 10초 전에 붙는 ux-idle 은 즉시 제거 */
+  new MutationObserver(function(){
+    if (root.classList.contains('ux-idle') && Date.now() - lastAct < IDLE1) root.classList.remove('ux-idle');
+  }).observe(root, { attributes: true, attributeFilter: ['class'] });
+
+  window.addEventListener('resize', function(){ scheduleLayout(); setTimeout(layoutPanels, 260); });
+  window.addEventListener('orientationchange', function(){ setTimeout(layoutPanels, 320); });
+  if (window.ResizeObserver){
+    try { new ResizeObserver(function(){ scheduleLayout(); }).observe(document.getElementById('dock')); } catch (e) {}
+    try { new ResizeObserver(function(){ scheduleLayout(); }).observe(timelinePanel); } catch (e) {}
+    try { new ResizeObserver(function(){ scheduleLayout(); }).observe(vocPanel); } catch (e) {}
+    try { new ResizeObserver(function(){ scheduleLayout(); }).observe(goldSide); } catch (e) {}
+  }
+  document.addEventListener('rome:scene', function(){
+    renderVocab(); renderChip(); refreshLabels();
+    requestAnimationFrame(function(){ scrollFlowToActive(true); scheduleLayout(); });
+    setTimeout(layoutPanels, 120);
+  });
+
+  /* ───── 시작 ───── */
+  var savedLang = 'ko';
+  try { var sl = localStorage.getItem(LS_LANG); if (sl && T[sl]) savedLang = sl; } catch (e) {}
+  setLang(savedLang, false);
+  applyTl(); applyVoc();
+  root.classList.toggle('legend-off', !legendOn);
+  /* 가로로 짧은 화면(가로 폰) 인라인 첫 진입: 지도가 크게 보이도록 접힌 미니 바로 시작 */
+  if (!isFs() && window.innerWidth > window.innerHeight && window.innerHeight < 520){ body.classList.add('collapsed'); }
+  refreshLabels(); renderVocab(); renderChip();
+  layoutPanels();
+  requestAnimationFrame(function(){ layoutPanels(); });
+  setTimeout(function(){ layoutPanels(); scrollFlowToActive(false); }, 240);
+  setTimeout(function(){ layoutPanels(); }, 700);
+  resetIdle();
+});
+})();
+
+</script>
 </body>
 </html>
