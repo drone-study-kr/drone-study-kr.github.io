@@ -5,6 +5,7 @@
      ③ 3초 무조작 시 지도 위 플로팅 컨트롤 자동 숨김 · 탭/클릭/이동/키 입력 시 즉시 복귀
      ④ 축소/펼치기 부드러운 전환 (CSS 0.28s cubic-bezier · reduced-motion 존중)
      ⑤ 조용한 1:1 '오류 제보' — 전용 창구 준비 중. 나중에 아래 USANNOTE_REPORT_URL 한 줄만 채우면 즉시 연결된다.
+     ⑥ 엣지 탭(연표·단어집)·미니 칩 손짓 (2026-12-27 4차) — 1탭 열기 · 안쪽 스와이프(≥28px)로 꺼내기 · 꾹 누르기(300ms) 활성 뒤 자유 이동/지도 위 고정 · 좌우 끝(≤16px)에서만 엣지 도킹 · 모바일 독 그립 겹침 제거
    기존 지도의 고유 기능(음성·wasPlaying 연속 재생·영토/핀/경로 애니메이션·Natural Earth·4개 언어)은 건드리지 않는다. */
 (function(){
 'use strict';
@@ -642,4 +643,533 @@ updateDockh();
 window.addEventListener('load', function(){ updateDockh(); updateChip(); syncLabels(); try { window.dispatchEvent(new Event('resize')); } catch (e) {} });
 setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 250);
 setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
+
+/* ───────────────────────────── ⑥ 엣지 탭 · 미니 칩 손짓 (2026-12-27 4차 · 연표·단어집 공통) ─────────────────────────────
+   · 1탭(이동 < 10px) → 해당 패널 즉시 열기/복원
+   · 엣지 탭을 안쪽으로 스와이프(왼쪽 탭 → 오른쪽 ≥ 28px · 오른쪽 탭 → 왼쪽 ≥ 28px) → 살짝 따라 나오는 피드백 뒤 패널 꺼내기
+   · 꾹 누르기(300ms, 이동 < 10px) → 활성(.gv-edge-active · 골드 글로우 · scale 1.08 · 진동 15ms) → 자유 이동 모드
+       · 위아래(엣지 따라)는 물론 지도 위 아무 좌표로든 끌어 놓기 → 그 자리 미니 칩으로 고정·저장
+       · 화면 좌/우 끝(≤ 16px)에 놓으면 슬림 엣지 탭으로 도킹
+   · 미니 칩은 바로 끌어 옮길 수 있고, 좌/우 끝(≤ 16px)까지 밀면 엣지 탭으로 도킹 · 그 외엔 그 자리 고정(저장)
+   · touch-action:none + user-select:none + preventDefault/stopPropagation 으로 아래 지도 팬·글씨 선택·뒤로가기 제스처 차단
+   · 상태 저장은 지도 인라인 스크립트와 같은 localStorage(usannote_gv2_win_v1) — 인라인 스크립트가 자기 옛 기억으로 다시 칠해도 이 층이 즉시 되돌린다
+   · #2 하단 독 그립(.dock-grip)이 모바일 고정 푸터 위로 삐져나와 설명 본문(호민관…)과 겹치던 문제 → 그 푸터 안에서는 숨김(겹침 0px) */
+(function edgePanelUX(){
+  var LS_WIN = 'usannote_gv2_win_v1';
+  var META = {
+    voc: { edgeId: 'gvVocEdge', chipId: 'gvVocChip' },
+    tl:  { edgeId: 'gvTlEdge',  chipId: 'gvTlChip' }
+  };
+  function byId(id){ return doc.getElementById(id); }
+  /* 지도 인라인 스크립트는 DOMContentLoaded 에서 칩·엣지 탭을 만든다 — 이 파일(defer)이 먼저 돌 수 있으므로 날이 반짓하면 잠시 뒤 다시 시도 */
+  if (!byId('gvVocEdge') && !byId('gvTlEdge')){
+    if (!edgePanelUX._booted && !edgePanelUX._ran){
+      edgePanelUX._booted = true;
+      var bt = 0, tryBoot = function(){
+        if (edgePanelUX._ran) return;
+        if (doc.getElementById('gvVocEdge') || doc.getElementById('gvTlEdge')) edgePanelUX();
+        else if (++bt <= 40) setTimeout(tryBoot, 50);
+      };
+      if (doc.readyState === 'complete') tryBoot();
+      else { doc.addEventListener('DOMContentLoaded', function(){ setTimeout(tryBoot, 0); }); setTimeout(tryBoot, 60); }
+    }
+    return;
+  }
+  if (edgePanelUX._ran) return;
+  edgePanelUX._ran = true;
+  function validMode(m){ return m === 'panel' || m === 'chip' || m === 'edgeL' || m === 'edgeR'; }
+  function numOrNull(v){ return (typeof v === 'number' && isFinite(v)) ? Math.round(v) : null; }
+  function normState(o){
+    o = o || {};
+    return { mode: validMode(o.mode) ? o.mode : 'panel', x: numOrNull(o.x), y: numOrNull(o.y), edgeY: numOrNull(o.edgeY) };
+  }
+  function loadLS(){
+    try {
+      var o = JSON.parse(localStorage.getItem(LS_WIN) || 'null');
+      if (o && typeof o === 'object') return { voc: normState(o.voc), tl: normState(o.tl) };
+    } catch (e) {}
+    return { voc: normState(null), tl: normState(null) };
+  }
+  var S = loadLS();
+  /* 인라인 스크립트의 기억(mem) — 그것이 저장할 때 '어느 쪽이 바뀐 건지' 가려내는 데만 쓴다 */
+  var mem = { voc: normState(S.voc), tl: normState(S.tl) };
+  function merged(){ return { voc: normState(S.voc), tl: normState(S.tl) };
+  }
+  var proto = (window.Storage && Storage.prototype) || null;
+  var origSet = proto ? proto.setItem : null;
+  function writeLS(){ if (!origSet) return; try { origSet.call(window.localStorage, LS_WIN, JSON.stringify(merged())); } catch (e) {} }
+  if (origSet){
+    try {
+      proto.setItem = function(k, v){
+        if (k === LS_WIN && typeof v === 'string'){
+          try {
+            var nv = JSON.parse(v), did = false;
+            if (nv && nv.voc && nv.tl){
+              ['voc', 'tl'].forEach(function(w){
+                var a = mem[w], b = normState(nv[w]);
+                if (a.mode !== b.mode || a.x !== b.x || a.y !== b.y || a.edgeY !== b.edgeY){
+                  S[w] = normState(b); mem[w] = normState(b); did = true;
+                }
+              });
+              v = JSON.stringify(merged());
+              if (did) setTimeout(enforceAll, 0);
+            }
+          } catch (e) {}
+        }
+        return origSet.call(this, k, v);
+      };
+    } catch (e) {}
+  }
+
+  /* ── 스테이지 좌표(가로 90° 회전 #landWrap 포함) ── */
+  function isLandC(){ return root.classList.contains('ux-fs') && root.classList.contains('ux-land'); }
+  function VWc(){ return isLandC() ? window.innerHeight : window.innerWidth; }
+  function VHc(){ return isLandC() ? window.innerWidth : window.innerHeight; }
+  function toStageRect(r){
+    if (!isLandC()) return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+    if (root.classList.contains('land-ccw')){
+      var vh0 = window.innerHeight;
+      return { left: vh0 - r.bottom, top: r.left, right: vh0 - r.top, bottom: r.left + r.width, width: r.height, height: r.width };
+    }
+    var vw0 = window.innerWidth;
+    return { left: r.top, top: vw0 - r.left - r.width, right: r.top + r.height, bottom: vw0 - r.left, width: r.height, height: r.width };
+  }
+  function stageRectOf(el){ return el ? toStageRect(el.getBoundingClientRect()) : null; }
+  function stagePointOf(e){
+    if (!isLandC()) return { x: e.clientX, y: e.clientY };
+    if (root.classList.contains('land-ccw')) return { x: window.innerHeight - e.clientY, y: e.clientX };
+    return { x: e.clientY, y: window.innerWidth - e.clientX };
+  }
+  function clampC(v, a, b){ return v < a ? a : (v > b ? b : v); }
+  function bounds(){
+    var W = VWc(), H = VHc(), t = 0, b = H;
+    var ft = byId('gvFooter');
+    if (ft){
+      var fr = stageRectOf(ft);
+      if (fr && fr.height > 4 && fr.width > 4){
+        if (fr.top + fr.height / 2 < H / 2) t = Math.max(t, fr.bottom + 4);   /* 상단 고정 푸터: 아래부터 사용 */
+        else b = Math.min(b, fr.top - 4);                                     /* 하단 고정 푸터: 그 위까지만 사용 */
+      }
+    }
+    if (dockElRef && dockGBCR){
+      var dr = toStageRect(dockGBCR());
+      if (dr && dr.height > 4 && dr.width > 4){
+        if (dr.top + dr.height / 2 < H / 2) t = Math.max(t, dr.bottom + 4);
+        else b = Math.min(b, dr.top - 4);
+      }
+    }
+    t = Math.max(0, Math.min(t, H - 48));
+    return { l: 0, t: t, r: W, b: Math.max(t + 48, Math.min(H, b)) };
+  }
+  function clampBox(left, top, w, h){
+    var lim = bounds();
+    return { left: clampC(left, lim.l, Math.max(lim.l, lim.r - w)), top: clampC(top, lim.t, Math.max(lim.t, lim.b - h)) };
+  }
+  /* 독 실측은 가상화 전 원본으로 — 위쪽 도킹에서는 인라인 스크립트가 독을 '화면 아래 고정'으로 오해해
+     패널 클램핑을 망가뜨리므로, 위쪽 도킹 중에만 stageLimits 에 '아래 여백 없음'(height 4)을 돌려준다 */
+  var dockElRef = byId('dock');
+  var dockGBCR = (dockElRef && dockElRef.getBoundingClientRect) ? dockElRef.getBoundingClientRect.bind(dockElRef) : null;
+  function dockTopDocked(){ return !root.classList.contains('ux-fs') && root.classList.contains('gv2') && doc.body.classList.contains('dock-top'); }
+  if (dockElRef && dockGBCR){
+    try {
+      dockElRef.getBoundingClientRect = function(){
+        if (dockTopDocked()){
+          var W = window.innerWidth, H = window.innerHeight;
+          return { x: 0, y: H - 4, left: 0, top: H - 4, right: W, bottom: H, width: W, height: 4 };
+        }
+        return dockGBCR();
+      };
+    } catch (e) {}
+  }
+
+  /* ── 주입 CSS: 선택·스크롤·콜아웃 차단 + 활성 글로우 + 위치 변수 + 독 그립 겹침 제거 ── */
+  var CSS = [
+    '.gv-edge,.gv-chip{ touch-action:none !important; -webkit-user-select:none !important; user-select:none !important; -webkit-touch-callout:none !important; }',
+    /* 위쪽 도킹 CSS 가 늦게 적용될 때 스크롤 앵커링이 페이지를 몰래 스크롤하지 않게 */
+    'html.gv2{ overflow-anchor:none; }',
+    '.gv-edge{ cursor:grab; }',
+    '.gv-edge.gv-edge-sliding{ transition:transform .12s cubic-bezier(.22,1,.36,1) !important; }',
+    '.gv-edge.gv-edge-active, .gv-chip.gv-edge-active{ z-index:9600 !important; transform:scale(1.08); background:rgba(34,58,92,.98) !important; border-color:#fde047 !important; color:#fff3bf !important; box-shadow:0 0 0 2px rgba(253,224,71,.85), 0 0 22px rgba(253,224,71,.72), 0 12px 26px rgba(0,0,0,.6) !important; transition:transform .12s ease, box-shadow .12s ease, background .12s ease; }',
+    '.gv-edge.gv-edge-active .gv-edge-tx, .gv-chip.gv-edge-active b{ color:#fff3bf !important; }',
+    '.gv-edge.ux-dragging, .gv-chip.ux-dragging{ transition:none !important; }',
+    '.gv-edge.ux-dock-ready, .gv-chip.ux-dock-ready{ box-shadow:0 0 0 2px rgba(253,224,71,.95), 0 0 20px rgba(253,224,71,.6), 0 10px 24px rgba(0,0,0,.5) !important; }',
+    '#gvVocChip{ left:var(--ux-voc-x, 12px) !important; top:var(--ux-voc-y, 70px) !important; }',
+    '#gvTlChip{ left:var(--ux-tl-x, 12px) !important; top:var(--ux-tl-y, 70px) !important; }',
+    'html.gv-voc-edgeL #gvVocEdge{ left:0 !important; right:auto !important; top:var(--ux-voc-ey, 25vh) !important; }',
+    'html.gv-voc-edgeR #gvVocEdge{ left:auto !important; right:0 !important; top:var(--ux-voc-ey, 25vh) !important; }',
+    'html.gv-tl-edgeL #gvTlEdge{ left:0 !important; right:auto !important; top:var(--ux-tl-ey, 25vh) !important; }',
+    'html.gv-tl-edgeR #gvTlEdge{ left:auto !important; right:0 !important; top:var(--ux-tl-ey, 25vh) !important; }',
+    'html.gv2 #gvVocEdge.ux-moving, html.gv2 #gvTlEdge.ux-moving{ left:var(--ux-mx, 0px) !important; top:var(--ux-my, 0px) !important; right:auto !important; }',
+    /* #2 모바일 고정 푸터: 독 그립이 푸터 위 20px(설명 본문 '호민관'·단어집 '내 단어장' 위)로 삐져나오던 문제 → 그립을 푸터 안쪽 손잡이 바로 다시 배치(돌출 0px)
+       + 열린 패널(연표·단어집)은 푸터·그립보다 항상 위(z 180) */
+    'html.gv2:not(.ux-fs) .voc-panel, html.gv2:not(.ux-fs) .summary#timelinePanel{ z-index:180 !important; }',
+    '@media (max-width:959px){',
+    '  html.gv2:not(.ux-fs) .gold-footer{ padding-top:calc(16px + env(safe-area-inset-top, 0px)); }',
+    '  html.gv2:not(.ux-fs) .gold-footer .dock-grip{ top:0 !important; bottom:auto !important; height:16px; width:96px; align-items:center; }',
+    '  html.gv2:not(.ux-fs) .gold-footer .dock-grip::before{ left:50%; right:auto; top:6px; bottom:auto; width:46px; height:5px; margin-left:-23px; border-radius:999px; background:rgba(148,188,228,.62); }',
+    '  html.gv2:not(.ux-fs) .gold-footer .dock-grip i{ display:none; }',
+    '  html.gv2:not(.ux-fs) .gold-footer .dock-grip.dragging::before, html.gv2:not(.ux-fs) .gold-footer .dock-grip:active::before{ background:rgba(253,224,71,.95); }',
+    '  /* 상단 도킹(#45156): #gvFooter 전체를 화면 위로 — 본문은 푸터 높이만큼 내려 시작, 그립은 푸터 안쪽 아래 모서리로 */',
+    '  html.gv2:not(.ux-fs) body.dock-top .gold-footer{ top:0; bottom:auto; padding-top:calc(5px + env(safe-area-inset-top, 0px)); padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px)); border-top:0; border-bottom:1px solid rgba(148,188,228,.22); box-shadow:0 8px 24px rgba(0,0,0,.42); }',
+    '  html.gv2:not(.ux-fs) body.dock-top .gold-footer .dock-grip{ top:auto !important; bottom:0 !important; }',
+    '  html.gv2:not(.ux-fs) body.dock-top .gold-footer .dock-grip::before{ top:5px; }',
+    '  html.gv2:not(.ux-fs) body.dock-top .app{ padding-top:calc(var(--ux-footer-h, 150px) + 12px + env(safe-area-inset-top, 0px)) !important; padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px)) !important; }',
+    '  html.gv2:not(.ux-fs) body.dock-top #board{ padding-top:6px !important; }',
+    '}'
+  ].join('\n');
+  var stl = doc.createElement('style'); stl.id = 'uxEdgeStyle'; stl.textContent = CSS;
+  (doc.head || root).appendChild(stl);
+
+  /* ── 상태 반영: 루트 클래스(gv-voc-chip/edge/edgeL/edgeR…)와 위치 변수 ── */
+  var enforcing = false;
+  function enforceOne(which){
+    var m = META[which], ws = S[which];
+    var eEdge = byId(m.edgeId), eChip = byId(m.chipId);
+    if (!eEdge && !eChip) return;
+    var pre = 'gv-' + which + '-';
+    var want = [];
+    if (ws.mode === 'chip') want.push('chip');
+    else if (ws.mode === 'edgeL') want.push('edge', 'edgeL');
+    else if (ws.mode === 'edgeR') want.push('edge', 'edgeR');
+    enforcing = true;
+    ['chip', 'edge', 'edgeL', 'edgeR'].forEach(function(k){
+      var has = root.classList.contains(pre + k), need = want.indexOf(k) >= 0;
+      if (has !== need){ if (need) root.classList.add(pre + k); else root.classList.remove(pre + k); }
+    });
+    enforcing = false;
+    var lim = bounds();
+    if (ws.mode === 'chip'){
+      var w = eChip ? (eChip.offsetWidth || 96) : 96, h = eChip ? (eChip.offsetHeight || 36) : 36;
+      var x = (ws.x == null) ? 12 : ws.x, y = (ws.y == null) ? 70 : ws.y;
+      x = clampC(x, lim.l, Math.max(lim.l, lim.r - w));
+      y = clampC(y, lim.t, Math.max(lim.t, lim.b - h));
+      root.style.setProperty('--ux-' + which + '-x', Math.round(x) + 'px');
+      root.style.setProperty('--ux-' + which + '-y', Math.round(y) + 'px');
+    } else if (ws.mode === 'edgeL' || ws.mode === 'edgeR'){
+      var eh = eEdge ? (eEdge.offsetHeight || 78) : 78;
+      var ey = (ws.edgeY == null) ? Math.round(VHc() * 0.32) : ws.edgeY;
+      ey = clampC(ey, lim.t + 4, Math.max(lim.t + 4, lim.b - eh - 4));
+      /* 가로 회전에서 오른쪽(스테이지) 노란 도구 레일(goldSide)이 엣지 탭 자리를 덮는다 → 탭이 가리지 않는 높이로 비켜 앉힘 */
+      var gsEl = byId('goldSide');
+      if (gsEl){
+        var gsD = ''; try { gsD = getComputedStyle(gsEl).display; } catch (e) {}
+        if (gsD && gsD !== 'none'){
+          var gr = stageRectOf(gsEl);
+          if (gr && gr.height > 4 && gr.width > 4){
+            var ew = eEdge ? (eEdge.offsetWidth || 25) : 25;
+            var ex1 = (ws.mode === 'edgeL') ? lim.l : (lim.r - ew), ex2 = ex1 + ew;
+            if (ex1 < gr.right && ex2 > gr.left && !(ey + eh <= gr.top - 2 || ey >= gr.bottom + 2)){
+              var above = gr.top - 4 - eh, below = gr.bottom + 4;
+              var okA = above >= lim.t + 4, okB = below <= lim.b - eh - 4;
+              if (okA && okB) ey = (Math.abs(ey - above) <= Math.abs(ey - below)) ? above : below;
+              else if (okA) ey = above;
+              else if (okB) ey = below;
+            }
+          }
+        }
+      }
+      root.style.setProperty('--ux-' + which + '-ey', Math.round(ey) + 'px');
+    }
+  }
+  function enforceAll(){ enforceOne('voc'); enforceOne('tl'); }
+  function classMode(which){
+    var p = 'gv-' + which + '-';
+    if (root.classList.contains(p + 'chip')) return 'chip';
+    if (root.classList.contains(p + 'edgeL')) return 'edgeL';
+    if (root.classList.contains(p + 'edgeR')) return 'edgeR';
+    return 'panel';
+  }
+  function reconcile(){
+    if (enforcing) return;
+    /* 모드가 어긋났든(인라인 스크립트가 옛 기억으로 다시 칠함) 아니든, 클래스가 바뀔 때마다 좌표·가림 회피까지 다시 맞춘다 */
+    enforceAll();
+    var sig = stageSig();
+    if (sig !== lastStageSig){
+      lastStageSig = sig;
+      /* 전체화면·가로 회전 직후에는 레일(goldSide) 배치가 끝난 뒤라야 가림 회피가 정확하다 */
+      setTimeout(enforceAll, 60); setTimeout(enforceAll, 260); setTimeout(enforceAll, 600);
+    }
+  }
+  function stageSig(){ return (root.classList.contains('ux-fs') ? 'f' : '') + (root.classList.contains('ux-land') ? 'l' : '') + (root.classList.contains('land-ccw') ? 'c' : ''); }
+  var lastStageSig = stageSig();
+  try { new MutationObserver(reconcile).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+
+  /* ── 열린 패널(연표·단어집·범례) 클램핑: 푸터 상·하 이동 뒤에도 화면 밖으로 잘리거나 터치 불가가 되지 않게 ── */
+  function clampPanelEl(el){
+    if (!el) return;
+    var cs; try { cs = getComputedStyle(el); } catch (e) { return; }
+    if (cs.display === 'none' || cs.visibility === 'hidden') return;
+    if (cs.position !== 'fixed') return;
+    var r = stageRectOf(el);
+    if (!r || r.width < 2 || r.height < 2) return;
+    var lim = bounds();
+    var nl = clampC(r.left, lim.l, Math.max(lim.l, lim.r - r.width));
+    var nt = clampC(r.top, lim.t, Math.max(lim.t, lim.b - r.height));
+    if (Math.abs(nl - r.left) > 0.5) el.style.left = Math.round(nl) + 'px';
+    if (Math.abs(nt - r.top) > 0.5){ el.style.top = Math.round(nt) + 'px'; el.style.bottom = 'auto'; }
+  }
+  function clampPanels(){
+    if (root.classList.contains('ux-fs')) return;
+    try { clampPanelEl(byId('vocPanel')); clampPanelEl(byId('timelinePanel')); clampPanelEl(byId('legend')); } catch (e) {}
+  }
+  function watchPanel(el){
+    if (!el) return;
+    try {
+      new MutationObserver(function(){ if (!root.classList.contains('ux-fs')) clampPanelEl(el); }).observe(el, { attributes: true, attributeFilter: ['style'] });
+    } catch (e) {}
+  }
+  watchPanel(byId('vocPanel')); watchPanel(byId('timelinePanel')); watchPanel(byId('legend'));
+  /* 푸터 위/아래 도킹(body.dock-top) 등 body 클래스 변화 → 칩·엣지 좌표와 패널을 다시 맞춤 */
+  try { new MutationObserver(function(){ syncFooterVar(); enforceAll(); clampPanels(); }).observe(doc.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+  /* 도킹 드롭 가이드(인라인 생성)를 실제 #gvFooter 크기·위치에 맞춰 준다 */
+  function adjustDockGuide(){
+    if (root.classList.contains('ux-fs')) return;
+    var gd = doc.querySelector('.dock-drop-guide.on');
+    if (!gd) return;
+    var ft = byId('gvFooter');
+    if (!ft) return;
+    var fr = ft.getBoundingClientRect();
+    if (!(fr.height > 4)) return;
+    var curTop = parseFloat(gd.style.top) || 0;
+    var toTop = curTop < window.innerHeight / 2;
+    gd.style.height = Math.round(fr.height) + 'px';
+    gd.style.top = Math.round(toTop ? 4 : (window.innerHeight - fr.height - 4)) + 'px';
+  }
+  doc.addEventListener('pointermove', function(){
+    if (doc.querySelector('.dock-drop-guide.on')){ adjustDockGuide(); try { requestAnimationFrame(adjustDockGuide); } catch (e) {} }
+  }, true);
+  doc.addEventListener('rome:scene', function(){ setTimeout(syncFooterVar, 60); setTimeout(clampPanels, 80); setTimeout(clampPanels, 320); });
+  try { if (window.ResizeObserver && byId('gvFooter')) new ResizeObserver(function(){ syncFooterVar(); clampPanels(); }).observe(byId('gvFooter')); } catch (e) {}
+
+  function syncFooterVar(){
+    var ft = byId('gvFooter');
+    if (!ft) return;
+    var h = Math.round(ft.offsetHeight || 0);
+    if (h > 0) root.style.setProperty('--ux-footer-h', h + 'px');
+  }
+  function refreshAll(){ syncFooterVar(); enforceAll(); clampPanels(); }
+  window.addEventListener('resize', function(){ refreshAll(); setTimeout(refreshAll, 80); setTimeout(refreshAll, 200); setTimeout(refreshAll, 420); });
+  window.addEventListener('orientationchange', function(){ setTimeout(refreshAll, 160); setTimeout(refreshAll, 420); });
+
+  /* ── 피드백 문구(5개 언어) ── */
+  function toastFor(k){
+    var L = root.getAttribute('lang') || 'ko';
+    var T = {
+      ko: { pin: '지도 위에 고정했어요 — 끌어서 옮기거나 탭하면 열려요', dock: '화면 끝에 도킹했어요 — 탭하면 열려요' },
+      en: { pin: 'Pinned on the map — drag to move, tap to open', dock: 'Docked to the edge — tap to open' },
+      ja: { pin: '地図の上に固定しました — ドラッグで移動、タップで開きます', dock: '画面端にドッキングしました — タップで開きます' },
+      'zh-TW': { pin: '已固定在畫面上 — 拖曳移動、點一下開啟', dock: '已貼合到畫面邊緣 — 點一下即可展開' },
+      'zh-CN': { pin: '已固定在画面上 — 拖动移动、点一下打开', dock: '已贴到屏幕边缘 — 点一下即可展开' }
+    };
+    var T2 = T[L] || T.ko;
+    try { showToast(T2[k] || T.ko[k]); } catch (e) {}
+  }
+  function vibrate(ms){ try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+
+  /* ── 제스처 ── */
+  var G = null, allowClick = false, suppressClickUntil = 0;
+  function whichOf(el){
+    if (!el) return null;
+    if (el.id === 'gvVocEdge' || el.id === 'gvVocChip') return 'voc';
+    if (el.id === 'gvTlEdge' || el.id === 'gvTlChip') return 'tl';
+    return null;
+  }
+  function setVar(which, k, v){ root.style.setProperty('--ux-' + which + '-' + k, Math.round(v) + 'px'); }
+
+  function clearGestureClasses(el){
+    el.classList.remove('ux-dragging', 'ux-moving', 'gv-edge-sliding', 'gv-edge-active', 'ux-dock-ready');
+    try { el.style.removeProperty('--ux-mx'); el.style.removeProperty('--ux-my'); } catch (e) {}
+    if (el.style && el.style.transform) el.style.transform = '';
+  }
+  function endGesture(noSuppress){
+    if (!G) return;
+    var g = G; G = null;
+    clearTimeout(g.timer);
+    try { g.el.releasePointerCapture(g.pid); } catch (e) {}
+    clearGestureClasses(g.el);
+    /* 끌고 놓은 직후 브라우저가 만드는 딸림 click(주로 마우스)만 잠깐 막는다 — 1탭 열기 경로는 막지 않는다 */
+    if (!noSuppress && g.moved) suppressClickUntil = Date.now() + 260;
+  }
+  function openPanel(which){
+    var e = byId(META[which].edgeId);
+    if (!e) return;
+    S[which] = { mode: 'panel', x: S[which].x, y: S[which].y, edgeY: S[which].edgeY };
+    mem[which] = normState(S[which]);
+    allowClick = true;
+    try { e.click(); } catch (err) {}
+    allowClick = false;
+    enforceAll(); writeLS();
+    try { poke(); } catch (er) {}
+  }
+  function armActive(){
+    if (!G || G.moved || G.opened) return;
+    G.active = true;
+    G.dragMode = 'free';
+    G.el.classList.add('gv-edge-active');
+    vibrate(15);
+  }
+  function swipeOpen(g){
+    /* 안쪽 28px 돌파: 탭이 손끝을 따라 48px 미끄러져 나오는 피드백 → 손을 떼는 순간 패널을 꺼낸다.
+       손가락을 뗄 때까지 포인터 캡처를 유지해 아래 새로 열린 패널 헤더 등에 이벤트가 새지 않게 한다 */
+    g.opened = true;
+    clearTimeout(g.timer);
+    g.el.classList.add('gv-edge-sliding');
+    g.el.style.transform = 'translateX(' + (g.side === 'L' ? 48 : -48) + 'px)';
+    suppressClickUntil = Date.now() + 420;
+  }
+  function dropAt(g, left, top){
+    var W = VWc(), lim = bounds();
+    var w = g.sw, h = g.sh, which = g.which;
+    endGesture();
+    if (left <= 16){
+      S[which] = { mode: 'edgeL', x: S[which].x, y: S[which].y, edgeY: Math.round(clampC(top, lim.t + 4, Math.max(lim.t + 4, lim.b - h - 4))) };
+      enforceAll(); writeLS(); toastFor('dock');
+    } else if (left + w >= W - 16){
+      S[which] = { mode: 'edgeR', x: S[which].x, y: S[which].y, edgeY: Math.round(clampC(top, lim.t + 4, Math.max(lim.t + 4, lim.b - h - 4))) };
+      enforceAll(); writeLS(); toastFor('dock');
+    } else {
+      var wasEdge = (g.kind === 'edge');
+      S[which] = { mode: 'chip', x: Math.round(left), y: Math.round(top), edgeY: S[which].edgeY };
+      enforceAll(); writeLS();
+      if (wasEdge) toastFor('pin');
+    }
+    try { poke(); } catch (e) {}
+  }
+
+  function onDown(ev){
+    if (G) return;
+    var t = ev.target && ev.target.closest ? ev.target.closest('.gv-edge, .gv-chip') : null;
+    if (!t) return;
+    var which = whichOf(t); if (!which) return;
+    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+    var r = stageRectOf(t), pt = stagePointOf(ev);
+    if (!r || !pt) return;
+    var kind = t.classList.contains('gv-edge') ? 'edge' : 'chip';
+    G = {
+      el: t, which: which, kind: kind, pid: ev.pointerId, ptype: ev.pointerType || 'mouse',
+      sx: pt.x, sy: pt.y, sl: r.left, st: r.top, sw: r.width, sh: r.height,
+      moved: false, active: false, opened: false, dragMode: '',
+      side: (S[which].mode === 'edgeR' || (kind === 'edge' && r.left > VWc() / 2)) ? 'R' : 'L',
+      curL: r.left, curT: r.top, edgeTop: r.top, timer: 0
+    };
+    if (which === 'voc' && S.voc.mode !== 'edgeL' && S.voc.mode !== 'edgeR') G.side = 'L';
+    try { t.setPointerCapture(ev.pointerId); } catch (e) {}
+    var pid0 = ev.pointerId;
+    if (G.ptype !== 'mouse'){
+      G.timer = setTimeout(function(){ if (G && G.pid === pid0) armActive(); }, 300);
+    }
+    if (ev.cancelable) ev.preventDefault();
+    ev.stopPropagation();
+    try { poke(); } catch (e) {}
+  }
+
+  function onMove(ev){
+    if (!G || ev.pointerId !== G.pid) return;
+    var pt = stagePointOf(ev);
+    var dx = pt.x - G.sx, dy = pt.y - G.sy;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    if (ev.cancelable) ev.preventDefault();
+    ev.stopPropagation();
+    if (G.opened) return;   /* 스와이프로 꺼내는 중 — 손 뗄 때까지 다른 곳으로 새지 않게 여기서 멈춤 */
+    if (!G.active && !G.moved && G.ptype === 'mouse' && dist >= 10){
+      G.moved = true; clearTimeout(G.timer); G.dragMode = 'free';
+      G.el.classList.add('ux-dragging');
+    }
+    if (!G.active && !G.moved && dist >= 10){
+      G.moved = true; clearTimeout(G.timer);
+      if (G.kind === 'chip'){ G.dragMode = 'free'; G.el.classList.add('ux-dragging'); }
+      else {
+        var inward0 = G.side === 'L' ? dx : -dx;
+        if (inward0 >= 28){ swipeOpen(G); return; }
+        G.dragMode = (Math.abs(dy) > Math.abs(inward0)) ? 'edge-slide' : 'edge-pull';
+      }
+    }
+    if (G.active){
+      if (dist >= 1) G.moved = true;
+      G.dragMode = 'free';
+      if (!G.el.classList.contains('ux-dragging')) G.el.classList.add('ux-dragging');
+    }
+    if (G.dragMode === 'free'){
+      var c = clampBox(G.sl + dx, G.st + dy, G.sw, G.sh);
+      G.curL = c.left; G.curT = c.top;
+      var near = (c.left <= 16 || c.left + G.sw >= VWc() - 16);
+      G.el.classList.toggle('ux-dock-ready', near);
+      if (G.kind === 'edge'){
+        G.el.classList.add('ux-moving');
+        G.el.style.setProperty('--ux-mx', Math.round(c.left) + 'px');
+        G.el.style.setProperty('--ux-my', Math.round(c.top) + 'px');
+      } else {
+        S[G.which].x = Math.round(c.left); S[G.which].y = Math.round(c.top);
+        setVar(G.which, 'x', c.left); setVar(G.which, 'y', c.top);
+      }
+      return;
+    }
+    if (G.kind === 'edge'){
+      if (G.dragMode === 'edge-slide'){
+        var lim = bounds(), eh = G.sh;
+        var ny = clampC(G.edgeTop + dy, lim.t + 4, Math.max(lim.t + 4, lim.b - eh - 4));
+        G.curT = ny; S[G.which].edgeY = Math.round(ny);
+        setVar(G.which, 'ey', ny);
+      } else if (G.dragMode === 'edge-pull'){
+        var inward = G.side === 'L' ? dx : -dx;
+        if (inward >= 28){ swipeOpen(G); return; }
+        var pull = inward >= 0 ? Math.min(22, inward * 0.6) : Math.max(-8, inward * 0.25);
+        G.el.style.transform = 'translateX(' + (G.side === 'L' ? pull : -pull) + 'px)';
+      }
+    }
+  }
+
+  function onUp(ev){
+    if (!G || ev.pointerId !== G.pid) return;
+    var g = G;
+    if (ev.cancelable) ev.preventDefault();
+    ev.stopPropagation();
+    clearTimeout(g.timer);
+    if (g.opened){ var ow = g.which; endGesture(true); openPanel(ow); return; }
+    if (!g.moved){
+      var wasActive = g.active;
+      endGesture(true);
+      if (!wasActive) openPanel(g.which);
+      return;
+    }
+    if (g.kind === 'edge' && !g.active && g.dragMode === 'edge-slide'){
+      endGesture(); writeLS(); try { poke(); } catch (e) {}
+      return;
+    }
+    if (g.kind === 'edge' && !g.active && g.dragMode === 'edge-pull'){
+      endGesture(); return;
+    }
+    dropAt(g, g.curL, g.curT);
+  }
+
+  doc.addEventListener('pointerdown', onDown, true);
+  doc.addEventListener('pointermove', onMove, true);
+  doc.addEventListener('pointerup', onUp, true);
+  doc.addEventListener('pointercancel', onUp, true);
+  doc.addEventListener('touchstart', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('.gv-edge, .gv-chip') : null;
+    if (!t) return;
+    if (ev.cancelable) ev.preventDefault();
+    ev.stopPropagation();
+  }, { capture: true, passive: false });
+  doc.addEventListener('contextmenu', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('.gv-edge, .gv-chip') : null;
+    if (t) ev.preventDefault();
+  }, true);
+  doc.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('.gv-edge, .gv-chip') : null;
+    if (!t) return;
+    if (allowClick) return;
+    if (Date.now() < suppressClickUntil){ ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); return; }
+    if (t.classList.contains('gv-chip')){
+      ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+      var w = whichOf(t); if (w) openPanel(w);
+    }
+  }, true);
+
+  /* 시작 */
+  refreshAll();
+  setTimeout(refreshAll, 120); setTimeout(refreshAll, 350); setTimeout(refreshAll, 900);
+  window.addEventListener('load', function(){ setTimeout(refreshAll, 60); });
+})();
 })();
