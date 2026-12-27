@@ -676,6 +676,29 @@ html.ux-fs .legend .lg-x{ width:22px; height:22px; }
   .dock-in .gold-row .gb{ min-height:34px; }
 }
 
+/* ═══ #40427: 하단 컨트롤 1줄 압축 (듣기 · ▶전체 · 1.0× · − 100% + · ▾) ═══ */
+#docentReplayBtn{ display:none !important; }
+.ctl-line{ display:flex; flex-wrap:nowrap; align-items:center; justify-content:center; gap:4px; overflow:visible; padding-bottom:0; }
+.ctl-line .db{ height:34px; padding:0 8px; }
+.ctl-line .zoomrow{ flex:0 0 auto; margin:0; padding:1px 3px; gap:0; }
+.ctl-line .zoomrow .zb{ min-width:28px; min-height:30px; font-size:15px; padding:0; }
+.ctl-line .zoomrow .zval{ min-width:40px; height:30px; padding:0 2px; border:0; background:transparent; color:#cfe0f2; font-size:11px; font-weight:800; cursor:pointer; border-radius:8px; }
+.ctl-line .zoomrow .zval:hover,.ctl-line .zoomrow .zval:focus-visible{ color:var(--gold); outline:none; }
+.ctl-line #dockCollapseBtn{ min-width:34px; padding:0 7px; font-size:13px; }
+.ctl-line #fsClose2{ min-width:34px; padding:0 7px; font-size:13px; }
+@media (max-width:420px){
+  .ctl-line{ gap:3px; }
+  .ctl-line .db{ height:34px; padding:0 7px; font-size:10.8px; }
+  .ctl-line .db .di{ font-size:12px; }
+  .ctl-line .drate{ min-width:0; padding:0 5px; }
+  .ctl-line .zoomrow .zb{ min-width:26px; min-height:28px; }
+  .ctl-line .zoomrow .zval{ min-width:36px; font-size:10.5px; }
+}
+@media (min-width:960px){
+  .dock-in .ctl-line{ flex:0 0 auto; }
+  .dock-in .steps{ flex:1 1 calc(100% - 520px); min-width:0; }
+}
+
 /* ── 타이포: 단어 중간 끊김 0 (#40140) ── */
 body{ word-break:keep-all; overflow-wrap:break-word; }
 .ctitle, .lede, .pts li, .facts dd, .exam p, .link, .kicker, .vtt, .gold-pop, .gold-toast, .gold-chip,
@@ -846,21 +869,20 @@ html.ux-fs .tg-pill{ z-index:9290; }
   <div class="prog" id="prog" role="progressbar" aria-label="전체 재생 진행"><i id="progFill"></i></div>
   <div class="dock-in" id="dockIn">
     <div class="steps" id="steps" role="tablist" aria-label="장면 연표"></div>
-    <div class="bar" id="bar" role="group" aria-label="AI 음성 도슨트와 화면 조작">
+    <div class="bar ctl-line" id="bar" role="group" aria-label="AI 음성 도슨트와 화면 조작">
       <button type="button" class="db dlisten" id="docentBtn" data-state="idle" aria-pressed="false" aria-label="현재 장면 음성 설명 듣기"><span class="di" aria-hidden="true">🔊</span><span class="dlbl">듣기</span></button>
-      <button type="button" class="db dicon" id="docentReplayBtn" aria-label="현재 장면 음성 처음부터 다시 듣기">↻</button>
-      <button type="button" class="db dall" id="docentAllBtn" data-on="false" aria-pressed="false" aria-label="전체 재생 — 현재 장면부터 10장면까지 음성으로 이어 듣기"><span class="ai" aria-hidden="true">▶</span><span class="albl">전체+음성</span></button>
+      <button type="button" class="db dicon" id="docentReplayBtn" hidden aria-label="현재 장면 음성 처음부터 다시 듣기">↻</button>
+      <button type="button" class="db dall" id="docentAllBtn" data-on="false" aria-pressed="false" aria-label="전체 재생 — 현재 장면부터 10장면까지 음성으로 이어 듣기"><span class="ai" aria-hidden="true">▶</span><span class="albl">전체</span></button>
       <button type="button" class="db drate" id="docentRateBtn" aria-label="재생 속도 1.0× — 누르면 다음 배속">1.0×</button>
-      <button type="button" class="db dc" id="dockCollapseBtn" aria-label="하단 바 접기"><span class="di" aria-hidden="true">▾</span><span class="dlbl" data-k="collapse">접기</span></button>
-      <button type="button" class="db dfc" id="fsClose2" aria-label="전체 화면 닫기"><span class="di" aria-hidden="true">✕</span><span class="dlbl" data-k="close">닫기</span></button>
+      <div class="zoomrow" id="zoomRow" role="group" aria-label="지도 확대·축소">
+        <button type="button" class="zb" id="gZoomOut" aria-label="지도 축소">−</button>
+        <button type="button" class="zval" id="gZoomVal" aria-label="확대 원래대로 (100%)">100%</button>
+        <button type="button" class="zb" id="gZoomIn" aria-label="지도 확대">＋</button>
+      </div>
+      <button type="button" class="db dc" id="dockCollapseBtn" aria-label="하단 바 접기"><span class="di" aria-hidden="true">▾</span></button>
+      <button type="button" class="db dfc" id="fsClose2" aria-label="전체 화면 닫기"><span class="di" aria-hidden="true">✕</span></button>
       <button type="button" class="db dbg" id="bigBtn" aria-pressed="false" aria-label="전체 화면으로 크게 보기">⛶ 크게</button>
       <button type="button" class="db dwd" id="wideBtn" aria-pressed="false" aria-label="가로로 넓게 보기">⤢ 가로로</button>
-    </div>
-    <div class="zoomrow" id="zoomRow" role="group" aria-label="지도 확대·축소">
-      <button type="button" class="zb" id="gZoomOut" aria-label="지도 축소">−</button>
-      <span class="zval" id="gZoomVal">100%</span>
-      <button type="button" class="zb" id="gZoomIn" aria-label="지도 확대">＋</button>
-      <button type="button" class="zb" id="gZoomReset" aria-label="확대 원래대로">↺</button>
     </div>
     <div class="gold-row" id="goldRow" role="group" aria-label="지도 도구">
       <button type="button" class="gb" id="gFs" aria-label="전체 화면으로 크게 보기"><span aria-hidden="true">⛶</span> <b data-k="full">전체</b></button>
@@ -1761,7 +1783,7 @@ ready(function(){
       scene:'장면', full:'전체', fullAria:'전체 화면으로 크게 보기', rotLand:'가로로', rotPort:'세로로', rotAriaLand:'가로로 크게 보기', rotAriaPort:'세로로 보기',
       tlName:'연표', vocName:'단어집', collapse:'접기', collapseAria:'하단 바 접기', expand:'펼치기', expandAria:'하단 바 펼치기',
       prev:'이전 장면', next:'다음 장면', close:'닫기', closeAria:'전체 화면 닫기',
-      listenIdle:'듣기', listenPlaying:'정지', listenDone:'다시 듣기', listenErr:'음성 준비 중', allIdle:'전체+음성', allPlaying:'전체 정지', replayAria:'현재 장면 음성 처음부터 다시 듣기',
+      listenIdle:'듣기', listenPlaying:'정지', listenDone:'다시 듣기', listenErr:'음성 준비 중', allIdle:'전체', allPlaying:'전체 정지', replayAria:'현재 장면 음성 처음부터 다시 듣기',
       zoomIn:'지도 확대', zoomOut:'지도 축소', zoomReset:'확대 원래대로',
       glossSub:'이 장면의 핵심 용어', myVocab:'내 단어장', addVocab:'내 단어장에 추가', removeVocab:'내 단어장에서 빼기', emptySaved:'☆를 눌러 저장한 단어가 여기에 모여요', allSaved:'이 장면의 용어를 모두 저장했어요',
       savedToast:'내 단어장에 저장했어요', removedToast:'내 단어장에서 뺐어요',
@@ -1774,7 +1796,7 @@ ready(function(){
       scene:'Scene', full:'Full', fullAria:'View fullscreen', rotLand:'Landscape', rotPort:'Portrait', rotAriaLand:'View in landscape', rotAriaPort:'View in portrait',
       tlName:'Timeline', vocName:'Glossary', collapse:'Collapse', collapseAria:'Collapse bottom bar', expand:'Expand', expandAria:'Expand bottom bar',
       prev:'Previous scene', next:'Next scene', close:'Close', closeAria:'Exit fullscreen',
-      listenIdle:'Listen', listenPlaying:'Stop', listenDone:'Replay', listenErr:'Audio soon', allIdle:'All + Audio', allPlaying:'Stop all', replayAria:'Replay this scene audio',
+      listenIdle:'Listen', listenPlaying:'Stop', listenDone:'Replay', listenErr:'Audio soon', allIdle:'All', allPlaying:'Stop all', replayAria:'Replay this scene audio',
       zoomIn:'Zoom in', zoomOut:'Zoom out', zoomReset:'Reset zoom',
       glossSub:'Key terms in this scene', myVocab:'My Vocabulary', addVocab:'Add to My Vocabulary', removeVocab:'Remove from My Vocabulary', emptySaved:'Tap ☆ to save words here', allSaved:'All terms in this scene are saved',
       savedToast:'Saved to My Vocabulary', removedToast:'Removed from My Vocabulary',
@@ -1787,7 +1809,7 @@ ready(function(){
       scene:'場面', full:'全画面', fullAria:'全画面で見る', rotLand:'横向き', rotPort:'縦向き', rotAriaLand:'横向きで見る', rotAriaPort:'縦向きで見る',
       tlName:'年表', vocName:'用語集', collapse:'折りたたむ', collapseAria:'下部バーを閉じる', expand:'開く', expandAria:'下部バーを開く',
       prev:'前の場面', next:'次の場面', close:'閉じる', closeAria:'全画面を閉じる',
-      listenIdle:'聴く', listenPlaying:'停止', listenDone:'もう一度聴く', listenErr:'音声準備中', allIdle:'全体+音声', allPlaying:'全体停止', replayAria:'この場面の音声を最初から再生',
+      listenIdle:'聴く', listenPlaying:'停止', listenDone:'もう一度聴く', listenErr:'音声準備中', allIdle:'全体', allPlaying:'全体停止', replayAria:'この場面の音声を最初から再生',
       zoomIn:'拡大', zoomOut:'縮小', zoomReset:'拡大リセット',
       glossSub:'この場面の重要用語', myVocab:'マイ単語帳', addVocab:'マイ単語帳に追加', removeVocab:'マイ単語帳から削除', emptySaved:'☆を押して保存した単語がここに集まります', allSaved:'この場面の用語はすべて保存済みです',
       savedToast:'マイ単語帳に保存しました', removedToast:'マイ単語帳から削除しました',
@@ -1800,7 +1822,7 @@ ready(function(){
       scene:'場景', full:'全螢幕', fullAria:'全螢幕檢視', rotLand:'橫向', rotPort:'直向', rotAriaLand:'以橫向檢視', rotAriaPort:'以直向檢視',
       tlName:'時間軸', vocName:'詞彙表', collapse:'收合', collapseAria:'收合底部列', expand:'展開', expandAria:'展開底部列',
       prev:'上一場景', next:'下一場景', close:'關閉', closeAria:'關閉全螢幕',
-      listenIdle:'聆聽', listenPlaying:'停止', listenDone:'再聽一次', listenErr:'語音準備中', allIdle:'全部+語音', allPlaying:'全部停止', replayAria:'重播本場景語音',
+      listenIdle:'聆聽', listenPlaying:'停止', listenDone:'再聽一次', listenErr:'語音準備中', allIdle:'全部', allPlaying:'全部停止', replayAria:'重播本場景語音',
       zoomIn:'放大', zoomOut:'縮小', zoomReset:'重設縮放',
       glossSub:'本場景核心詞彙', myVocab:'我的詞彙本', addVocab:'加入我的詞彙本', removeVocab:'從詞彙本移除', emptySaved:'按 ☆ 儲存的詞彙會集中在這裡', allSaved:'本場景詞彙已全部儲存',
       savedToast:'已存入我的詞彙本', removedToast:'已從詞彙本移除',
@@ -1813,7 +1835,7 @@ ready(function(){
       scene:'场景', full:'全屏', fullAria:'全屏查看', rotLand:'横屏', rotPort:'竖屏', rotAriaLand:'横屏查看', rotAriaPort:'竖屏查看',
       tlName:'时间轴', vocName:'词汇表', collapse:'收起', collapseAria:'收起底部栏', expand:'展开', expandAria:'展开底部栏',
       prev:'上一场景', next:'下一场景', close:'关闭', closeAria:'关闭全屏',
-      listenIdle:'听', listenPlaying:'停止', listenDone:'再听一遍', listenErr:'语音准备中', allIdle:'全部+语音', allPlaying:'全部停止', replayAria:'重播本场景语音',
+      listenIdle:'听', listenPlaying:'停止', listenDone:'再听一遍', listenErr:'语音准备中', allIdle:'全部', allPlaying:'全部停止', replayAria:'重播本场景语音',
       zoomIn:'放大', zoomOut:'缩小', zoomReset:'重置缩放',
       glossSub:'本场景核心词汇', myVocab:'我的词汇本', addVocab:'加入我的词汇本', removeVocab:'从词汇本移除', emptySaved:'按 ☆ 收藏的词汇会集中在这里', allSaved:'本场景词汇已全部收藏',
       savedToast:'已存入我的词汇本', removedToast:'已从词汇本移除',
@@ -2280,6 +2302,7 @@ ready(function(){
   if (gZoomIn) gZoomIn.addEventListener('click', function(){ clickHidden('uxZoomInN'); });
   if (gZoomOut) gZoomOut.addEventListener('click', function(){ clickHidden('uxZoomOutN'); });
   if (gZoomReset) gZoomReset.addEventListener('click', function(){ clickHidden('uxZoomResetN'); });
+  if (gZoomVal) gZoomVal.addEventListener('click', function(){ clickHidden('uxZoomResetN'); });
   function triggerResize(){ try { window.dispatchEvent(new Event('resize')); } catch (e) {} }
   /* 확대 표시 동기화 */
   var zvalSrc = document.getElementById('uxZoomVal');
