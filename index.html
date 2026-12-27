@@ -1605,7 +1605,7 @@ html:not([data-lang="ko"]) .brandbot .brand-sub{font-size:10.6px;letter-spacing:
 }
 </style>
 <style id="usan-map-preview-1227">
-/* ── 🖼 전체 맵 미리보기 팝업 (5개국어 · 어두운 블러 배경 + 딥 네이비/골드 림 액자) ── */
+/* ── 🖼 전체 맵 미리보기 팝업 (5개국어 · 어두운 블러 배경 + 딥 네이비/골드 림 액자 · 2026-12-27 연도 게이지 + 4구간표) ── */
 .mp-ov{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(7,13,24,.68);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:aboutFade .18s ease}
 .mp-ov[hidden]{display:none}
 .mp-card{position:relative;min-width:0;width:100%;max-width:398px;max-height:calc(100dvh - 36px);overflow:auto;box-sizing:border-box;background:linear-gradient(180deg,#112440 0%,#0B182B 100%);color:#eef2f7;border:1.5px solid #D9B154;border-radius:22px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 4px rgba(217,177,84,.14),inset 0 1px 0 rgba(255,255,255,.08);animation:aboutIn .22s cubic-bezier(.2,.8,.25,1)}
@@ -1614,16 +1614,29 @@ html:not([data-lang="ko"]) .brandbot .brand-sub{font-size:10.6px;letter-spacing:
 .mp-era{flex:none;font-size:10.5px;font-weight:800;color:#0E1E36;background:#F2C94C;padding:2px 8px;border-radius:999px;white-space:nowrap;letter-spacing:-.01em}
 .mp-era[hidden]{display:none}
 .mp-title{margin:0;min-width:0;font-size:19px;font-weight:900;line-height:1.25;color:#FFFFFF;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not([data-lang="ko"]) .mp-title{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.22}
 .mp-x{flex:none;width:32px;height:32px;padding:0;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:18px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
 .mp-x:hover{background:rgba(255,255,255,.17)}
 .mp-frame{position:relative;height:218px;border-radius:14px;overflow:hidden;border:1.5px solid rgba(217,177,84,.65);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.45);background:#091729}
 .mp-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%}
 .mp-badge{position:absolute;left:8px;top:8px;font-size:10px;font-weight:800;line-height:1.3;color:#FDE7A2;background:rgba(10,20,36,.82);border:1px solid rgba(217,177,84,.55);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;pointer-events:none}
-.mp-meta{margin-top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;line-height:1.4;color:#c2d2e6;padding:0 2px}
-.mp-meta #mpScope{min-width:0;overflow-wrap:anywhere}
-.mp-meta #mpLang{flex:none;white-space:nowrap}
-.mp-sub{margin:6px 0 0;padding:0 2px;font-size:12.5px;line-height:1.48;color:#e6eef8;font-weight:500;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
-.mp-sub .mp-sig{color:#FFFFFF;font-weight:800}
+.mp-lang{position:absolute;right:8px;top:8px;font-size:10px;font-weight:800;line-height:1.3;color:#0E1E36;background:rgba(244,201,93,.94);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;pointer-events:none;white-space:nowrap}
+/* 📊 연도 게이지 + 4구간표 (2026-12-27 승인 시안) */
+.mp-gauge{margin-top:11px;padding:11px 11px 10px;border-radius:12px;border:1px solid rgba(217,177,84,.28);background:rgba(7,16,31,.55)}
+.mp-gauge[hidden]{display:none}
+.mp-g-head{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:6px;font-size:10px;font-weight:800;letter-spacing:.02em;color:#F4C95D;line-height:1.35}
+.mp-g-start,.mp-g-end{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mp-g-mid{flex:1 1 auto;min-width:0;text-align:center;font-weight:700;color:#F4C95D;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-g-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;gap:2px;background:rgba(255,255,255,.08);margin-bottom:6px}
+.mp-g-seg{height:100%;min-width:4px}
+.mp-g-ticks{display:flex;justify-content:space-between;font-size:9.5px;color:#94A3B8;margin-bottom:8px;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mp-g-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4.5px}
+.mp-g-row{display:flex;align-items:center;gap:6px;font-size:10.5px;line-height:1.28;color:#E2E8F0;letter-spacing:-.01em}
+html:not([data-lang="ko"]) .mp-g-row{letter-spacing:0}
+.mp-g-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%}
+.mp-g-rng{flex:0 0 auto;width:84px;font-size:10px;font-weight:800;color:#FBF7EE;white-space:nowrap;font-variant-numeric:tabular-nums}
+html:not([data-lang="ko"]) .mp-g-rng{width:88px}
+.mp-g-tx{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
 .mp-actions{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:13px}
 .mp-btn-close,.mp-btn-open{height:42px;border-radius:12px;font-family:inherit;display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;cursor:pointer;letter-spacing:-.01em}
 .mp-btn-close{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#dce6f4;font-size:13px;font-weight:700}
@@ -1631,7 +1644,7 @@ html:not([data-lang="ko"]) .brandbot .brand-sub{font-size:10.6px;letter-spacing:
 .mp-btn-open{background:linear-gradient(135deg,#F4CD60 0%,#DCAC3E 100%);border:0;color:#0E1E36;font-size:14px;font-weight:900;box-shadow:0 6px 16px rgba(242,201,76,.28)}
 .mp-btn-open:hover{filter:brightness(1.04)}
 .mp-x:focus-visible,.mp-btn-close:focus-visible,.mp-btn-open:focus-visible{outline:2px solid #F2C94C;outline-offset:2px}
-@media (max-height:560px){.mp-frame{height:170px}}
+@media (max-height:560px){.mp-frame{height:160px}}
 @media (prefers-reduced-motion:reduce){.mp-ov,.mp-card{animation:none}}
 </style>
 <style id="usan-sns-footer-1227">
@@ -3289,8 +3302,8 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
   </div>
 </div>
 
-<!-- 🖼 전체 맵 미리보기 팝업 (5개국어 · 바깥 영역 터치 · × · [닫기] · ESC 로 닫힘) -->
-<div class="mp-ov" id="mapPreviewModal" role="dialog" aria-modal="true" aria-labelledby="mpTitle" aria-describedby="mpSub" hidden>
+<!-- 🖼 전체 맵 미리보기 팝업 (5개국어 · 연도 게이지 + 4구간표 · 바깥 영역 터치 · × · [닫기] · ESC 로 닫힘) -->
+<div class="mp-ov" id="mapPreviewModal" role="dialog" aria-modal="true" aria-labelledby="mpTitle" aria-describedby="mpGauge" hidden>
   <div class="mp-card" id="mpCard">
     <div class="mp-head">
       <div class="mp-left">
@@ -3302,12 +3315,18 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
     <div class="mp-frame">
       <img id="mpImg" alt="" decoding="async">
       <span class="mp-badge" id="mpBadge">전체 영토 미리보기</span>
+      <span class="mp-lang" id="mpLang">🌐 5개국어</span>
     </div>
-    <div class="mp-meta">
-      <span id="mpScope"></span>
-      <span id="mpLang">🌐 5개국어 지원</span>
+    <div class="mp-gauge" id="mpGauge">
+      <div class="mp-g-head">
+        <span class="mp-g-start" id="mpGStart"></span>
+        <span class="mp-g-mid" id="mpGMid">한눈에 보는 흐름</span>
+        <span class="mp-g-end" id="mpGEnd"></span>
+      </div>
+      <div class="mp-g-bar" id="mpGBar" aria-hidden="true"></div>
+      <div class="mp-g-ticks" id="mpGTicks" aria-hidden="true"></div>
+      <ul class="mp-g-rows" id="mpGRows"></ul>
     </div>
-    <p class="mp-sub" id="mpSub"></p>
     <div class="mp-actions">
       <button type="button" class="mp-btn-close" id="mpCloseBtn">닫기</button>
       <a class="mp-btn-open" id="mpOpenBtn" href="./">지도 열기 →</a>
@@ -4235,21 +4254,29 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
 
   /* ── 🖼 전체 맵 미리보기 팝업 (5개국어 · 어두운 블러 배경 · 딥 네이비/골드 림 · × / 닫기 / 바깥 터치 / ESC) ── */
   var MP_UI = {
-    ko: { badge:'전체 영토 미리보기', lang:'🌐 5개국어 지원', close:'닫기', open:'지도 열기 →', alt:' 지도 미리보기' },
-    en: { badge:'Full map preview', lang:'🌐 5 languages', close:'Close', open:'Open map →', alt:' map preview' },
-    ja: { badge:'全体マッププレビュー', lang:'🌐 5言語対応', close:'閉じる', open:'マップを開く →', alt:' マッププレビュー' },
-    'zh-TW': { badge:'完整地圖預覽', lang:'🌐 5種語言', close:'關閉', open:'開啟地圖 →', alt:' 地圖預覽' },
-    'zh-CN': { badge:'完整地图预览', lang:'🌐 5种语言', close:'关闭', open:'打开地图 →', alt:' 地图预览' }
+    ko: { badge:'전체 영토 미리보기', lang:'🌐 5개국어', mid:'한눈에 보는 흐름', close:'닫기', open:'지도 열기 →', alt:' 지도 미리보기' },
+    en: { badge:'Full map preview', lang:'🌐 5 languages', mid:'At a glance', close:'Close', open:'Open map →', alt:' map preview' },
+    ja: { badge:'全体マッププレビュー', lang:'🌐 5言語', mid:'ひと目でわかる流れ', close:'閉じる', open:'マップを開く →', alt:' マッププレビュー' },
+    'zh-TW': { badge:'完整地圖預覽', lang:'🌐 5種語言', mid:'一眼看懂脈絡', close:'關閉', open:'開啟地圖 →', alt:' 地圖預覽' },
+    'zh-CN': { badge:'完整地图预览', lang:'🌐 5种语言', mid:'一眼看懂脉络', close:'关闭', open:'打开地图 →', alt:' 地图预览' }
   };
+  /* ── 📊 연도 게이지 + 4구간표 데이터 (지도 9종 × 5개국어 · 승인 시안) ── */
+  var MP_COLORS = ['#E06D53','#D9A043','#4E90C8','#5BAE7F'];
+  var MP_DATA = {"roman-empire-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": "BC 509", "end": "AD 476", "ticks": ["BC 509", "BC 27", "AD 116", "AD 395", "AD 476"], "segs": [{"w": 26, "r": "BC 509–27", "t": {"ko": "공화정 출발 · 포에니 전쟁 · 카이사르", "en": "Republic begins · Punic Wars · Caesar", "ja": "共和政の始まり・ポエニ戦争・カエサル", "zh-TW": "共和國起步・布匿戰爭・凱撒", "zh-CN": "共和国起步・布匿战争・凯撒"}}, {"w": 24, "r": "BC 27–AD 116", "t": {"ko": "아우구스투스 · 트라야누스 최대 판도", "en": "Augustus · Trajan’s peak", "ja": "アウグストゥス・トラヤヌス最盛期", "zh-TW": "奧古斯都・圖拉真最大版圖", "zh-CN": "奥古斯都・图拉真最大版图"}}, {"w": 22, "r": "AD 235–330", "t": {"ko": "3세기 위기 · 콘스탄티누스", "en": "3rd-century crisis · Constantine", "ja": "3世紀の危機・コンスタンティヌス", "zh-TW": "三世紀危機・君士坦丁", "zh-CN": "三世纪危机・君士坦丁"}}, {"w": 28, "r": "AD 395–476", "t": {"ko": "동서 분열 · 서로마 멸망(476)", "en": "East–West split · Fall of the West (476)", "ja": "東西分裂・西ローマ滅亡(476)", "zh-TW": "東西分裂・西羅馬滅亡(476)", "zh-CN": "东西分裂・西罗马灭亡(476)"}}]}, "world-civ-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": "BC 3500", "end": "BC 1200", "ticks": ["BC 3500", "BC 2600", "BC 2000", "BC 1600", "BC 1200"], "segs": [{"w": 26, "r": "BC 3500–3000", "t": {"ko": "메소포타미아 — 수메르 · 쐐기문자", "en": "Mesopotamia — Sumer · cuneiform", "ja": "メソポタミア — シュメール・楔形文字", "zh-TW": "美索不達米亞 — 蘇美・楔形文字", "zh-CN": "美索不达米亚 — 苏美尔・楔形文字"}}, {"w": 24, "r": "BC 2600–2000", "t": {"ko": "이집트 피라미드 · 인더스 계획도시", "en": "Egypt’s pyramids · Indus planned cities", "ja": "エジプトのピラミッド・インダス計画都市", "zh-TW": "埃及金字塔・印度河計畫城市", "zh-CN": "埃及金字塔・印度河规划城市"}}, {"w": 24, "r": "BC 1900–1500", "t": {"ko": "함무라비 법전 · 은(상) 청동기", "en": "Hammurabi’s code · Shang bronzes", "ja": "ハンムラビ法典・殷（商）の青銅器", "zh-TW": "漢摩拉比法典・商代青銅器", "zh-CN": "汉谟拉比法典・商代青铜器"}}, {"w": 26, "r": "BC 1400–1200", "t": {"ko": "갑골문 · 철기 전파", "en": "Oracle bones · iron spreads", "ja": "甲骨文字・鉄器の伝播", "zh-TW": "甲骨文・鐵器傳播", "zh-CN": "甲骨文・铁器传播"}}]}, "history-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": {"ko": "전승 BC 2333", "en": "trad. 2333 BC", "ja": "伝承 BC 2333", "zh-TW": "傳說 西元前2333", "zh-CN": "传说 公元前2333"}, "end": "1953", "ticks": ["BC 2333", "676", "1392", "1910", "1953"], "segs": [{"w": 30, "r": "BC 2333–676", "t": {"ko": "고조선 · 삼국시대 · 신라 통일(676)", "en": "Gojoseon · Three Kingdoms · Silla unifies (676)", "ja": "古朝鮮・三国時代・新羅統一(676)", "zh-TW": "古朝鮮・三國時代・新羅統一(676)", "zh-CN": "古朝鲜・三国时代・新罗统一(676)"}}, {"w": 24, "r": "676–1392", "t": {"ko": "남북국 · 고려 — 귀주대첩(1019)", "en": "North–South States · Goryeo — Gwiju (1019)", "ja": "南北国・高麗 — 亀州大捷(1019)", "zh-TW": "南北國・高麗 — 龜州大捷(1019)", "zh-CN": "南北国・高丽 — 龟州大捷(1019)"}}, {"w": 24, "r": "1392–1910", "t": {"ko": "조선 — 임진왜란(1592~98) · 한글", "en": "Joseon — Imjin War (1592–98) · Hangul", "ja": "朝鮮 — 壬辰倭乱(1592〜98)・ハングル", "zh-TW": "朝鮮 — 壬辰倭亂(1592～98)・訓民正音", "zh-CN": "朝鲜 — 壬辰倭乱(1592～98)・训民正音"}}, {"w": 22, "r": "1910–1953", "t": {"ko": "봉오동·청산리(1920) · 광복 · 정전(1953)", "en": "Bongo-dong & Cheongsan-ri (1920) · Liberation · Armistice (1953)", "ja": "鳳梧洞・青山里(1920)・光復・休戦(1953)", "zh-TW": "鳳梧洞・青山里(1920)・光復・停戰(1953)", "zh-CN": "凤梧洞・青山里(1920)・光复・停战(1953)"}}]}, "bible-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": "BC 2000", "end": "AD 60", "ticks": ["BC 2000", "BC 930", "BC 586", "BC 4", "AD 60"], "segs": [{"w": 26, "r": "BC 2000–930", "t": {"ko": "아브라함 · 출애굽 · 다윗 통일 왕국", "en": "Abraham · Exodus · David’s united kingdom", "ja": "アブラハム・出エジプト・ダビデ統一王国", "zh-TW": "亞伯拉罕・出埃及・大衛統一王國", "zh-CN": "亚伯拉罕・出埃及・大卫统一王国"}}, {"w": 22, "r": "BC 930–586", "t": {"ko": "남북 분열 · 바빌론 유수(586)", "en": "Kingdom divides · Babylonian exile (586 BC)", "ja": "南北分裂・バビロン捕囚(BC 586)", "zh-TW": "南北分裂・巴比倫被擄(BC 586)", "zh-CN": "南北分裂・巴比伦被掳(BC 586)"}}, {"w": 26, "r": "BC 586–AD 30", "t": {"ko": "예루살렘 귀환 · 예수님 생애", "en": "Return to Jerusalem · life of Jesus", "ja": "エルサレム帰還・イエスの生涯", "zh-TW": "歸回耶路撒冷・耶穌生平", "zh-CN": "归回耶路撒冷・耶稣生平"}}, {"w": 26, "r": "AD 30–60", "t": {"ko": "바울 선교 · 로마 압송(60)", "en": "Paul’s journeys · voyage to Rome (AD 60)", "ja": "パウロの伝道・ローマ護送(AD 60)", "zh-TW": "保羅宣教・押送羅馬(AD 60)", "zh-CN": "保罗宣教・押送罗马(AD 60)"}}]}, "crusades-map": {"mid": {"ko": "한눈에 보는 전쟁 흐름", "en": "The war at a glance", "ja": "ひと目でわかる戦争の流れ", "zh-TW": "一眼看懂戰爭脈絡", "zh-CN": "一眼看懂战争脉络"}, "start": "1095", "end": "1291", "ticks": ["1095", "1099", "1187", "1204", "1291"], "segs": [{"w": 20, "r": "1095–1099", "t": {"ko": "클레르몽 · 1차 예루살렘 입성(1099)", "en": "Clermont · First Crusade takes Jerusalem (1099)", "ja": "クレルモン・第1回十字軍エルサレム入城(1099)", "zh-TW": "克萊蒙・第一次十字軍入耶路撒冷(1099)", "zh-CN": "克莱蒙・第一次十字军入耶路撒冷(1099)"}}, {"w": 26, "r": "1147–1187", "t": {"ko": "2차 십자군 · 하틴 전투(1187) 살라딘 승리", "en": "Second Crusade · Hattin (1187), Saladin wins", "ja": "第2回十字軍・ハッティン(1187)サラディン勝利", "zh-TW": "第二次十字軍・哈丁戰役(1187)薩拉丁勝", "zh-CN": "第二次十字军・哈丁战役(1187)萨拉丁胜"}}, {"w": 22, "r": "1189–1204", "t": {"ko": "3차 십자군 · 1192 휴전 · 콘스탄티노폴리스(1204)", "en": "Third Crusade · truce 1192 · Constantinople (1204)", "ja": "第3回十字軍・1192休戦・コンスタンティノープル(1204)", "zh-TW": "第三次十字軍・1192休戰・君士坦丁堡(1204)", "zh-CN": "第三次十字军・1192休战・君士坦丁堡(1204)"}}, {"w": 32, "r": "1217–1291", "t": {"ko": "5~8차 · 아크레 함락(1291)", "en": "5th–8th · Fall of Acre (1291)", "ja": "第5〜8回・アッコー陥落(1291)", "zh-TW": "第五～八次・阿卡陷落(1291)", "zh-CN": "第五～八次・阿卡陷落(1291)"}}]}, "exploration-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": "1453", "end": {"ko": "17세기", "en": "17th c.", "ja": "17世紀", "zh-TW": "17世紀", "zh-CN": "17世纪"}, "ticks": ["1453", "1492", "1498", "1522", "1600"], "segs": [{"w": 20, "r": "1453–1492", "t": {"ko": "콘스탄티노폴리스 함락 · 콜럼버스(1492)", "en": "Fall of Constantinople · Columbus (1492)", "ja": "コンスタンティノープル陥落・コロンブス(1492)", "zh-TW": "君士坦丁堡陷落・哥倫布(1492)", "zh-CN": "君士坦丁堡陷落・哥伦布(1492)"}}, {"w": 24, "r": "1494–1522", "t": {"ko": "토르데시야스 · 다 가마(1498) · 세계 일주(1522)", "en": "Tordesillas · Da Gama (1498) · circumnavigation (1522)", "ja": "トルデシリャス・ダ・ガマ(1498)・世界一周(1522)", "zh-TW": "托德西利亞斯・達伽馬(1498)・環球航行(1522)", "zh-CN": "托德西利亚斯・达伽马(1498)・环球航行(1522)"}}, {"w": 28, "r": "1521–1545", "t": {"ko": "아즈텍·잉카 정복 · 포토시 은광(1545)", "en": "Aztec & Inca conquests · Potosí silver (1545)", "ja": "アステカ・インカ征服・ポトシ銀山(1545)", "zh-TW": "阿茲特克・印加征服・波托西銀礦(1545)", "zh-CN": "阿兹特克・印加征服・波托西银矿(1545)"}}, {"w": 28, "r": {"ko": "1545–17C", "en": "1545–17C", "ja": "1545–17世紀", "zh-TW": "1545–17世紀", "zh-CN": "1545–17世纪"}, "t": {"ko": "은의 흐름 · 콜럼버스 교환", "en": "Silver flow · Columbian Exchange", "ja": "銀の流れ・コロンブス交換", "zh-TW": "白銀流向・哥倫布大交換", "zh-CN": "白银流向・哥伦布大交换"}}]}, "ww1-map": {"mid": {"ko": "한눈에 보는 전쟁 흐름", "en": "The war at a glance", "ja": "ひと目でわかる戦争の流れ", "zh-TW": "一眼看懂戰爭脈絡", "zh-CN": "一眼看懂战争脉络"}, "start": "1914.06", "end": "1918.11", "ticks": ["1914", "1915", "1916", "1917", "1918"], "segs": [{"w": 18, "r": "14.06–14.09", "t": {"ko": "사라예보 · 슐리펜 · 마른강", "en": "Sarajevo · Schlieffen · the Marne", "ja": "サラエボ・シュリーフェン・マルヌ", "zh-TW": "塞拉耶佛・施里芬・馬恩河", "zh-CN": "塞拉耶佛・施里芬・马恩河"}}, {"w": 30, "r": "14.10–16.12", "t": {"ko": "갈리폴리 · 베르됭 · 솜", "en": "Gallipoli · Verdun · the Somme", "ja": "ガリポリ・ヴェルダン・ソンム", "zh-TW": "加里波利・凡爾登・索姆", "zh-CN": "加里波利・凡尔登・索姆"}}, {"w": 24, "r": "17.01–17.12", "t": {"ko": "유틀란트 · 러시아 혁명 · 미국 참전", "en": "Jutland · Russian Revolution · US entry", "ja": "ユトランド・ロシア革命・アメリカ参戦", "zh-TW": "日德蘭・俄國革命・美國參戰", "zh-CN": "日德兰・俄国革命・美国参战"}}, {"w": 28, "r": "18.01–18.11", "t": {"ko": "100일 공세 · 콩피에뉴(11)", "en": "Hundred Days · Compiègne (Nov)", "ja": "100日攻勢・コンピエーニュ(11)", "zh-TW": "百日攻勢・貢比涅(11)", "zh-CN": "百日攻势・贡比涅(11)"}}]}, "ww2-map": {"mid": {"ko": "한눈에 보는 전쟁 흐름", "en": "The war at a glance", "ja": "ひと目でわかる戦争の流れ", "zh-TW": "一眼看懂戰爭脈絡", "zh-CN": "一眼看懂战争脉络"}, "start": "1939.09", "end": "1945.08", "ticks": ["1939", "1941", "1942", "1944", "1945"], "segs": [{"w": 20, "r": "39.09–40.07", "t": {"ko": "폴란드 침공 · 됭케르크 · 영국 항공전", "en": "Invasion of Poland · Dunkirk · Battle of Britain", "ja": "ポーランド侵攻・ダンケルク・バトル・オブ・ブリテン", "zh-TW": "波蘭入侵・敦克爾克・不列顛空戰", "zh-CN": "波兰入侵・敦克尔克・不列颠空战"}}, {"w": 22, "r": "41.06–42.06", "t": {"ko": "바르바로사 · 진주만 · 미드웨이", "en": "Barbarossa · Pearl Harbor · Midway", "ja": "バルバロッサ・真珠湾・ミッドウェー", "zh-TW": "巴巴羅薩・珍珠港・中途島", "zh-CN": "巴巴罗萨・珍珠港・中途岛"}}, {"w": 28, "r": "42.07–44.06", "t": {"ko": "스탈린그라드 · 노르망디 상륙", "en": "Stalingrad · Normandy landings", "ja": "スターリングラード・ノルマンディー上陸", "zh-TW": "史達林格勒・諾曼第登陸", "zh-CN": "史达林格勒・诺曼第登陆"}}, {"w": 30, "r": "45.02–45.08", "t": {"ko": "얄타 · 독일 항복(05) · 원폭·광복(08)", "en": "Yalta · German surrender (05) · atomic bombs & liberation (08)", "ja": "ヤルタ・ドイツ降伏(05)・原爆・光復(08)", "zh-TW": "雅爾達・德國投降(05)・原爆・光復(08)", "zh-CN": "雅尔达・德国投降(05)・原爆・光复(08)"}}]}, "money-power-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": "BC 600", "end": "2026", "ticks": ["BC 600", "1397", "1694", "1929", "2026"], "segs": [{"w": 24, "r": "BC 600–1200", "t": {"ko": "주화·교자(BC 600) · 이자 금지", "en": "Coins & jiaozi (600 BC) · usury ban", "ja": "鋳貨・交子(BC 600)・利子禁止", "zh-TW": "鑄幣・交子(BC 600)・禁止利息", "zh-CN": "铸币・交子(BC 600)・禁止利息"}}, {"w": 26, "r": "1397–1637", "t": {"ko": "메디치 은행 · VOC(1602) · 튤립(1637)", "en": "Medici Bank · VOC (1602) · tulips (1637)", "ja": "メディチ銀行・VOC(1602)・チューリップ(1637)", "zh-TW": "梅迪奇銀行・VOC(1602)・鬱金香(1637)", "zh-CN": "梅迪奇银行・VOC(1602)・郁金香(1637)"}}, {"w": 24, "r": "1694–1929", "t": {"ko": "영란은행(1694) · 1929 대공황", "en": "Bank of England (1694) · 1929 crash", "ja": "イングランド銀行(1694)・1929大恐慌", "zh-TW": "英格蘭銀行(1694)・1929大蕭條", "zh-CN": "英格兰银行(1694)・1929大萧条"}}, {"w": 26, "r": "1971–2026", "t": {"ko": "닉슨 쇼크(1971) · IMF·리먼 · S&P ×10", "en": "Nixon shock (1971) · IMF & Lehman · S&P ×10", "ja": "ニクソン・ショック(1971)・IMF・リーマン・S&P ×10", "zh-TW": "尼克森衝擊(1971)・IMF・雷曼・S&P ×10", "zh-CN": "尼克森冲击(1971)・IMF・雷曼・S&P ×10"}}]}};
   var mpModal = document.getElementById('mapPreviewModal');
   var mpCardEl = document.getElementById('mpCard');
   var mpEraEl = document.getElementById('mpEra');
   var mpTitleEl = document.getElementById('mpTitle');
   var mpImgEl = document.getElementById('mpImg');
   var mpBadgeEl = document.getElementById('mpBadge');
-  var mpScopeEl = document.getElementById('mpScope');
   var mpLangEl = document.getElementById('mpLang');
-  var mpSubEl = document.getElementById('mpSub');
+  var mpGaugeEl = document.getElementById('mpGauge');
+  var mpGStartEl = document.getElementById('mpGStart');
+  var mpGMidEl = document.getElementById('mpGMid');
+  var mpGEndEl = document.getElementById('mpGEnd');
+  var mpGBarEl = document.getElementById('mpGBar');
+  var mpGTicksEl = document.getElementById('mpGTicks');
+  var mpGRowsEl = document.getElementById('mpGRows');
   var mpOpenEl = document.getElementById('mpOpenBtn');
   var mpCloseXEl = document.getElementById('mpCloseX');
   var mpCloseBtnEl = document.getElementById('mpCloseBtn');
@@ -4262,14 +4289,16 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
     var m = href.match(/([a-z0-9-]+)\.html/i);
     return m ? m[1] : '';
   }
+  function mpVal(v, lang){
+    if (v && typeof v === 'object' && !Array.isArray(v)) return (v[lang] || v.ko || '');
+    return (v == null) ? '' : String(v);
+  }
   function renderMapPreview(card){
     if (!mpModal || !card) return;
-    var u = MP_UI[curLang()] || MP_UI.ko;
+    var lang = curLang();
+    var u = MP_UI[lang] || MP_UI.ko;
     var era = card.querySelector('.c34-head .meta');
     var h3 = card.querySelector('h3');
-    var sig = card.querySelector('.sig');
-    var scope = card.querySelector('.d-scope');
-    var flow = card.querySelector('.d-flow');
     var slug = mpSlug(card);
     var href = card.getAttribute('data-href') || './';
     var titleTx = h3 ? h3.textContent.trim() : '';
@@ -4278,8 +4307,6 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
     mpTitleEl.textContent = titleTx;
     mpBadgeEl.textContent = u.badge;
     mpLangEl.textContent = u.lang;
-    mpScopeEl.textContent = scope ? ('🗺️ ' + scope.textContent.trim()) : '';
-    mpScopeEl.hidden = !scope;
     mpOpenEl.textContent = u.open;
     mpOpenEl.setAttribute('href', href);
     mpCloseXEl.setAttribute('aria-label', u.close);
@@ -4292,13 +4319,34 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
     } else {
       mpImgEl.removeAttribute('src'); mpImgEl.alt = ''; mpImgEl.style.visibility = 'hidden';
     }
-    mpSubEl.textContent = '';
-    if (sig){
-      var b = document.createElement('b'); b.className = 'mp-sig'; b.textContent = sig.textContent.trim(); mpSubEl.appendChild(b);
-    }
-    if (flow){
-      if (sig) mpSubEl.appendChild(document.createTextNode(' — '));
-      var sp = document.createElement('span'); sp.className = 'mp-flow'; sp.innerHTML = flow.innerHTML; mpSubEl.appendChild(sp);
+    /* 📊 연도 게이지 + 4구간표 */
+    var d = MP_DATA[slug];
+    if (mpGaugeEl && d && d.segs && d.segs.length){
+      mpGaugeEl.hidden = false;
+      mpGStartEl.textContent = mpVal(d.start, lang);
+      mpGMidEl.textContent = d.mid ? mpVal(d.mid, lang) : u.mid;
+      mpGEndEl.textContent = mpVal(d.end, lang);
+      mpGBarEl.innerHTML = '';
+      mpGRowsEl.innerHTML = '';
+      var ticks = d.ticks || [];
+      mpGTicksEl.innerHTML = '';
+      for (var ti = 0; ti < ticks.length; ti++){
+        var ts = document.createElement('span'); ts.textContent = mpVal(ticks[ti], lang); mpGTicksEl.appendChild(ts);
+      }
+      mpGTicksEl.hidden = !ticks.length;
+      for (var i = 0; i < d.segs.length; i++){
+        var sg = d.segs[i];
+        var col = MP_COLORS[i % MP_COLORS.length];
+        var seg = document.createElement('span'); seg.className = 'mp-g-seg';
+        seg.style.flex = String(sg.w || 25) + ' 0 0'; seg.style.background = col; mpGBarEl.appendChild(seg);
+        var li = document.createElement('li'); li.className = 'mp-g-row';
+        var dot = document.createElement('span'); dot.className = 'mp-g-dot'; dot.style.background = col; li.appendChild(dot);
+        var rng = document.createElement('span'); rng.className = 'mp-g-rng'; rng.textContent = mpVal(sg.r, lang); li.appendChild(rng);
+        var tx = document.createElement('span'); tx.className = 'mp-g-tx'; tx.textContent = mpVal(sg.t, lang); li.appendChild(tx);
+        mpGRowsEl.appendChild(li);
+      }
+    } else if (mpGaugeEl){
+      mpGaugeEl.hidden = true;
     }
   }
   function openMapPreview(card){
