@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "우산노트",
+  "short_name": "우산노트",
+  "description": "쏟아지는 정보 속에서 꼭 필요한 것만 걸러내는 우산노트. 자격증 핵심 요약 · CBT 모의고사 · 인터랙티브 시뮬레이터·영토 지도",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0E1E36",
+  "theme_color": "#0E1E36",
+  "icons": [
+    {
+      "src": "icons/icon-192-bv5.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-bv5.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512-bv5.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
