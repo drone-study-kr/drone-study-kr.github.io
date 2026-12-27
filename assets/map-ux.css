@@ -34,6 +34,14 @@ body > #fs, body > #lightbox ~ #fs { display:none !important; }
 .ux-btn b{ font-weight:800; }
 .ux-btn[hidden]{ display:none !important; }
 
+/* 줌 그룹 (일반 보기 · 전체화면에서는 하단 fsCtl 로 이동) */
+.ux-zoom{ display:flex; align-items:center; gap:2px; padding:3px 5px; border-radius:999px;
+  border:1px solid rgba(148,188,228,.3); background:rgba(8,17,29,.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); }
+.ux-zoom .ux-zbtn{ min-width:34px; min-height:32px; padding:0 8px; border-color:transparent; background:transparent; box-shadow:none; font-size:15px; }
+.ux-zoom .ux-zbtn:hover,.ux-zoom .ux-zbtn:focus-visible{ border-color:#fde047; color:#fde047; }
+.ux-zval{ min-width:40px; text-align:center; font-size:11px; font-weight:800; color:#cfe0f2; letter-spacing:-.01em; }
+html.ux-fs .ux-zoom{ display:none; }
+
 /* 불투명도 팝오버 */
 .ux-pop{ position:relative; z-index:2; width:212px; padding:10px 12px 11px; border-radius:14px;
   border:1px solid rgba(148,188,228,.34); background:rgba(8,17,29,.94); color:#e9f2fc;

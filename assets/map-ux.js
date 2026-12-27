@@ -48,9 +48,15 @@ bar.innerHTML =
     '<div class="ux-pop-mini"><button type="button" class="ux-mini-btn" id="uxOpMin" aria-label="불투명도 25%로 낮추기">25%</button><button type="button" class="ux-mini-btn" id="uxOpMax" aria-label="불투명도 100%로 되돌리기">100%</button></div>' +
     '<button type="button" class="ux-report" id="uxReportPop"><span aria-hidden="true">⚠️</span> 오류 제보</button>' +
   '</div>' +
+  '<div class="ux-zoom" id="uxZoom" role="group" aria-label="지도 확대·축소">' +
+    '<button type="button" class="ux-btn ux-zbtn" id="uxZoomOutN" aria-label="지도 축소 (−)"><span aria-hidden="true">−</span></button>' +
+    '<span class="ux-zval" id="uxZoomVal">100%</span>' +
+    '<button type="button" class="ux-btn ux-zbtn" id="uxZoomInN" aria-label="지도 확대 (＋)"><span aria-hidden="true">＋</span></button>' +
+    '<button type="button" class="ux-btn ux-zbtn" id="uxZoomResetN" aria-label="확대 원래대로 (↺)"><span aria-hidden="true">↺</span></button>' +
+  '</div>' +
   '<div class="ux-btns">' +
     '<button type="button" class="ux-btn" id="uxFs" aria-label="전체 화면으로 크게 보기"><span class="ux-ic" aria-hidden="true">⛶</span><b>전체</b></button>' +
-    '<button type="button" class="ux-btn" id="uxRot" aria-pressed="false" aria-label="지도를 90도 돌려 가로로 크게 보기"><span class="ux-ic" aria-hidden="true">↻</span><b>가로</b></button>' +
+    '<button type="button" class="ux-btn" id="uxRot" aria-pressed="false" aria-label="지도를 90도 돌려 가로로 크게 보기"><span class="ux-ic" aria-hidden="true">↻</span><b>가로로</b></button>' +
     '<button type="button" class="ux-btn" id="uxTl" aria-pressed="true" aria-label="연표·캡션 표시 켜짐 — 누르면 숨기기"><span class="ux-ic" aria-hidden="true">🕰️</span><b>연표 ON</b></button>' +
     '<button type="button" class="ux-btn" id="uxOpBtn" aria-haspopup="true" aria-expanded="false" aria-controls="uxPop" aria-label="연표·캡션 불투명도 조절"><span class="ux-ic" aria-hidden="true">◐</span><b>100%</b></button>' +
   '</div>';
@@ -66,6 +72,7 @@ fsCtl.innerHTML =
   '<button type="button" class="ux-btn" id="uxPrev" aria-label="이전 장면"><span aria-hidden="true">‹</span></button>' +
   '<button type="button" class="ux-btn" id="uxZoomOut" aria-label="지도 축소"><span aria-hidden="true">−</span></button>' +
   '<button type="button" class="ux-btn" id="uxZoomIn" aria-label="지도 확대"><span aria-hidden="true">＋</span></button>' +
+  '<button type="button" class="ux-btn" id="uxZoomReset" aria-label="확대 원래대로 (↺)"><span aria-hidden="true">↺</span></button>' +
   '<button type="button" class="ux-btn" id="uxNext" aria-label="다음 장면"><span aria-hidden="true">›</span></button>' +
   '<button type="button" class="ux-btn" id="uxClose" aria-label="전체 화면 닫기"><span aria-hidden="true">✕</span><b>닫기</b></button>';
 doc.body.appendChild(fsCtl);
@@ -251,7 +258,13 @@ function applyVB(str){
   svg.setAttribute('viewBox', str);
 }
 function fit(){
-  if (!st.fs || !st.base) return;
+  if (!st.base) return;
+  var active = st.fs || st.zoom > 1.0001;
+  if (!active){
+    /* 일반(인라인) 보기 + 1x: 지도 스크립트가 정한 원래 시야 유지 */
+    if (st.baseStr && svg.getAttribute('viewBox') !== st.baseStr){ st.applied = st.baseStr; svg.setAttribute('viewBox', st.baseStr); }
+    return;
+  }
   var cw = mapbox.clientWidth, ch = mapbox.clientHeight;
   if (!cw || !ch) return;
   var b = st.base, ar = cw / ch, br = b.w / b.h, vw, vh;
@@ -269,7 +282,7 @@ function initCam(){
   st.zoom = 1;
   st.cx = st.base.x + st.base.w / 2;
   st.cy = st.base.y + st.base.h / 2;
-  fit();
+  fit(); updateZoomUI();
 }
 /* 지도 스크립트가 장면마다 viewBox 를 바꾸면(카메라 애니메이션 포함) 기준 시야로 받아 다시 꽉 차게 맞춤 */
 var mo = new MutationObserver(function(){
@@ -278,19 +291,23 @@ var mo = new MutationObserver(function(){
   var nb = parseVB(cur);
   if (!nb) return;
   st.baseStr = cur; st.base = nb;
-  if (st.fs){ st.zoom = 1; st.cx = nb.x + nb.w / 2; st.cy = nb.y + nb.h / 2; fit(); updateChip(); }
+  if (st.fs){ st.zoom = 1; st.cx = nb.x + nb.w / 2; st.cy = nb.y + nb.h / 2; fit(); updateChip(); updateZoomUI(); }
+  else if (st.zoom > 1.0001){ st.cx = nb.x + nb.w / 2; st.cy = nb.y + nb.h / 2; fit(); }
 });
 mo.observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
 
 
-function physLand(){ return window.innerWidth > window.innerHeight; }
+function physLand(){
+  try { if (window.matchMedia) return !window.matchMedia('(orientation: portrait)').matches; } catch (e) {}
+  return window.innerWidth > window.innerHeight;
+}
 function effLand(){ return st.land ? !physLand() : physLand(); }
 function syncLabels(){
   elFs.hidden = !!st.fs;
   elFs.innerHTML = '<span class="ux-ic" aria-hidden="true">⛶</span><b>전체</b>';
   elFs.setAttribute('aria-label', '전체 화면으로 크게 보기');
   elRot.setAttribute('aria-pressed', st.land ? 'true' : 'false');
-  elRot.innerHTML = '<span class="ux-ic" aria-hidden="true">↻</span><b>' + (effLand() ? '세로' : '가로') + '</b>';
+  elRot.innerHTML = '<span class="ux-ic" aria-hidden="true">↻</span><b>' + (effLand() ? '세로로' : '가로로') + '</b>';
   elRot.setAttribute('aria-label', effLand() ? '화면 방향을 세로로 전환' : '화면 방향을 가로로 전환');
 }
 
@@ -300,16 +317,7 @@ function requestNative(){
     var fn = r.requestFullscreen || r.webkitRequestFullscreen;
     if (!fn || doc.fullscreenElement) return;
     var p = fn.call(r);
-    if (p && p.then){
-      p.then(function(){
-        if (st.land && st.fs){
-          try {
-            var o = screen.orientation || screen.mozOrientation || screen.msOrientation;
-            if (o && typeof o.lock === 'function'){ var lp = o.lock('landscape'); if (lp && lp.catch) lp.catch(function(){}); }
-          } catch (e) {}
-        }
-      }).catch(function(){});
-    }
+    if (p && p.catch) p.catch(function(){});
   } catch (e) {}
 }
 function exitNative(){
@@ -349,11 +357,10 @@ function setLand(on, keepLock){
   if (st.land === on) return;
   st.land = on;
   root.classList.toggle('ux-land', on);
-  st.autoUnrotate = !!on && (window.innerHeight > window.innerWidth);
+  /* 세로 화면에서 '가로로' 누른 경우: 기기를 실제로 가로로 돌리면(resize w>h) 자동으로 회전 해제 */
+  st.autoUnrotate = !!on && !physLand();
   syncLabels();
   layoutFs();
-  if (on){ if (!keepLock) lockLandscape(); }
-  else if (!keepLock){ unlockOrientation(); }
   poke();
 }
 
@@ -371,6 +378,7 @@ function enterFs(){
 function exitFs(){
   if (!st.fs) return;
   st.fs = false; st.land = false; st.autoUnrotate = false;
+  st.zoom = 1;
   root.classList.remove('ux-fs', 'ux-land');
   root.style.removeProperty('--ux-vw'); root.style.removeProperty('--ux-vh');
   fsCtl.hidden = true; chip.hidden = true;
@@ -383,7 +391,7 @@ function exitFs(){
   /* B계열 지도(ww2·crusades·roman·exploration)는 fullscreenchange 에서 body.big 를 켜므로 함께 정리 */
   doc.body.classList.remove('big');
   var bb = doc.getElementById('bigBtn'); if (bb){ bb.setAttribute('aria-pressed', 'false'); bb.textContent = '⛶ 크게'; }
-  syncLabels();
+  syncLabels(); updateZoomUI();
   poke();
   setTimeout(function(){ try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 30);
 }
@@ -394,12 +402,46 @@ elRot.addEventListener('click', function(){
   if (!st.fs){ enterFs(); setLand(true); return; }
   setLand(!st.land);
 });
-doc.getElementById('uxZoomIn').addEventListener('click', function(){ if (!st.fs) return; st.zoom = clamp(st.zoom * 1.4, 1, 6); fit(); poke(); });
-doc.getElementById('uxZoomOut').addEventListener('click', function(){ if (!st.fs) return; st.zoom = clamp(st.zoom / 1.4, 1, 6); fit(); poke(); });
+function updateZoomUI(){ var v = doc.getElementById('uxZoomVal'); if (v) v.textContent = Math.round(st.zoom * 100) + '%'; }
+function screenToVb(clientX, clientY){
+  var r = mapbox.getBoundingClientRect();
+  var vb = svg.viewBox && svg.viewBox.baseVal;
+  if (!vb || !vb.width || !r.width || !r.height) return null;
+  var fx, fy;
+  if (st.land){ fx = (clientY - r.top) / r.height; fy = 1 - (clientX - r.left) / r.width; }
+  else { fx = (clientX - r.left) / r.width; fy = (clientY - r.top) / r.height; }
+  fx = clamp(fx, 0, 1); fy = clamp(fy, 0, 1);
+  return { x: vb.x + fx * vb.width, y: vb.y + fy * vb.height };
+}
+function zoomAt(nz, clientX, clientY){
+  nz = clamp(nz, 1, 4); /* 1x ~ 4x */
+  if (!st.base) return;
+  if (Math.abs(nz - st.zoom) < 0.001) return;
+  var old = st.zoom;
+  var p = (typeof clientX === 'number') ? screenToVb(clientX, clientY) : null;
+  var ocx = st.cx, ocy = st.cy;
+  st.zoom = nz;
+  if (nz <= 1.0001){
+    st.zoom = 1; st.cx = st.base.x + st.base.w / 2; st.cy = st.base.y + st.base.h / 2;
+  } else if (p){
+    st.cx = p.x + (ocx - p.x) * (old / nz);
+    st.cy = p.y + (ocy - p.y) * (old / nz);
+  }
+  fit(); updateZoomUI(); poke();
+}
+function zoomStep(dir){ zoomAt(st.zoom * (dir > 0 ? 1.5 : 1 / 1.5)); }
+function zoomReset(){ if (!st.base) return; st.zoom = 1; st.cx = st.base.x + st.base.w / 2; st.cy = st.base.y + st.base.h / 2; fit(); updateZoomUI(); poke(); }
+['uxZoomIn', 'uxZoomInN'].forEach(function(id){ var b = doc.getElementById(id); if (b) b.addEventListener('click', function(){ zoomStep(1); }); });
+['uxZoomOut', 'uxZoomOutN'].forEach(function(id){ var b = doc.getElementById(id); if (b) b.addEventListener('click', function(){ zoomStep(-1); }); });
+['uxZoomReset', 'uxZoomResetN'].forEach(function(id){ var b = doc.getElementById(id); if (b) b.addEventListener('click', function(){ zoomReset(); }); });
 doc.getElementById('uxPrev').addEventListener('click', function(){ goStep(-1); });
 doc.getElementById('uxNext').addEventListener('click', function(){ goStep(1); });
 
-window.addEventListener('resize', function(){ if (st.fs) layoutFs(); syncLabels(); updateDockh(); });
+window.addEventListener('resize', function(){ if (st.fs) layoutFs(); else if (st.zoom > 1.0001) fit(); syncLabels(); updateDockh(); });
+try {
+  var mqOrient = window.matchMedia ? window.matchMedia('(orientation: portrait)') : null;
+  if (mqOrient && mqOrient.addEventListener) mqOrient.addEventListener('change', function(){ syncLabels(); if (st.fs) layoutFs(); });
+} catch (e) {}
 window.addEventListener('orientationchange', function(){ setTimeout(function(){ if (st.fs) layoutFs(); syncLabels(); updateDockh(); }, 140); });
 doc.addEventListener('fullscreenchange', function(){
   if (!doc.fullscreenElement && st.fs) exitFs();
@@ -407,15 +449,16 @@ doc.addEventListener('fullscreenchange', function(){
 doc.addEventListener('keydown', function(ev){
   if (!st.fs) return;
   if (ev.key === 'Escape'){ exitFs(); return; }
-  if (ev.key === '+' || ev.key === '='){ ev.preventDefault(); st.zoom = clamp(st.zoom * 1.4, 1, 6); fit(); poke(); return; }
-  if (ev.key === '-' || ev.key === '_'){ ev.preventDefault(); st.zoom = clamp(st.zoom / 1.4, 1, 6); fit(); poke(); return; }
+  if (ev.key === '+' || ev.key === '='){ ev.preventDefault(); zoomStep(1); return; }
+  if (ev.key === '-' || ev.key === '_'){ ev.preventDefault(); zoomStep(-1); return; }
 });
 
 /* ── 전체화면 드래그 이동 · 핀치 확대 · 휠 확대 ── */
-var ptrs = {}, pinch0 = null, pan0 = null, moved = false;
+var ptrs = {}, pinch0 = null, pan0 = null, moved = false, lastTapT = 0, lastTapX = 0, lastTapY = 0;
 function vpw(){ var vb = svg.viewBox && svg.viewBox.baseVal; return (vb && vb.width) || (st.base ? st.base.w : 1000); }
+function camActive(){ return st.fs || st.zoom > 1.0001; }
 function onDown(ev){
-  if (!st.fs) return;
+  if (!camActive()) return;
   var t = ev.target;
   if (t && t.closest && t.closest('.pin, .hit, .relic, button, a, input, .legend, .ux-bar, .ux-fsctl')) return;
   ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
@@ -433,7 +476,7 @@ function onDown(ev){
   }
 }
 function onMove(ev){
-  if (!st.fs || !ptrs[ev.pointerId]) return;
+  if (!camActive() || !ptrs[ev.pointerId]) return;
   ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
   var ids = Object.keys(ptrs);
   if (ids.length === 1 && pan0){
@@ -448,19 +491,16 @@ function onMove(ev){
     var a = ptrs[ids[0]], b = ptrs[ids[1]];
     var d = Math.hypot(a.x - b.x, a.y - b.y);
     if (pinch0.d > 0){
-      var nz = clamp(pinch0.zoom * (d / pinch0.d), 1, 6);
-      var f = nz / st.zoom || 1;
-      st.zoom = nz;
-      /* 핀치 중심을 유지하도록 시야 중심 보정 */
-      var r = mapbox.getBoundingClientRect();
-      var mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
-      var vb = svg.viewBox.baseVal;
-      var sx = (mx / Math.max(1, r.width) - 0.5) * vb.width;
-      var sy = (my / Math.max(1, r.height) - 0.5) * vb.height;
-      if (st.land){ st.cx = pinch0.cx + sy * 0.35; st.cy = pinch0.cy - sx * 0.35; }
-      else { st.cx = pinch0.cx + sx * 0.35; st.cy = pinch0.cy + sy * 0.35; }
-      moved = true;
-      fit();
+      var nz = clamp(pinch0.zoom * (d / pinch0.d), 1, 4);
+      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      var pp = screenToVb(mx, my);
+      if (pp){
+        st.zoom = nz;
+        st.cx = pp.x + (pinch0.cx - pp.x) * (pinch0.zoom / nz);
+        st.cy = pp.y + (pinch0.cy - pp.y) * (pinch0.zoom / nz);
+        moved = true;
+        fit(); updateZoomUI();
+      }
     }
   }
 }
@@ -469,7 +509,19 @@ function onUp(ev){
   delete ptrs[ev.pointerId];
   try { mapbox.releasePointerCapture(ev.pointerId); } catch (e) {}
   var ids = Object.keys(ptrs);
-  if (ids.length === 0){ pan0 = null; pinch0 = null; mapbox.classList.remove('dragging'); }
+  if (ids.length === 0){
+    pan0 = null; pinch0 = null; mapbox.classList.remove('dragging');
+    /* 더블탭: 탭한 지점 중심으로 1.8배 확대 (이미 3.5배 이상이면 원래대로) */
+    if (!moved && st.fs){
+      var now = Date.now();
+      var tx = ev.clientX, ty = ev.clientY;
+      if (now - lastTapT < 330 && Math.hypot(tx - lastTapX, ty - lastTapY) < 34){
+        lastTapT = 0;
+        if (st.zoom >= 3.4) zoomReset();
+        else zoomAt(clamp(st.zoom * 1.8, 1, 4), tx, ty);
+      } else { lastTapT = now; lastTapX = tx; lastTapY = ty; }
+    }
+  }
   else if (ids.length === 1){ var p = ptrs[ids[0]]; pan0 = { id: ids[0], x: p.x, y: p.y, cx: st.cx, cy: st.cy }; pinch0 = null; }
   poke();
 }
@@ -478,10 +530,9 @@ mapbox.addEventListener('pointermove', onMove);
 mapbox.addEventListener('pointerup', onUp);
 mapbox.addEventListener('pointercancel', onUp);
 mapbox.addEventListener('wheel', function(ev){
-  if (!st.fs) return;
+  if (!st.fs) return; /* 일반 보기에서는 페이지 스크롤을 막지 않는다 */
   ev.preventDefault();
-  st.zoom = clamp(st.zoom * (ev.deltaY < 0 ? 1.2 : 1 / 1.2), 1, 6);
-  fit(); poke();
+  zoomAt(st.zoom * (ev.deltaY < 0 ? 1.2 : 1 / 1.2), ev.clientX, ev.clientY);
 }, { passive: false });
 
 /* 지도 빈 곳 탭 = 공통 전체화면 (기존 지도 자체 전체화면 트리거는 숨겨 두었고, 클릭을 여기서 가로챈다) */
@@ -491,9 +542,9 @@ doc.addEventListener('click', function(ev){
   if (t.closest('.ux-bar, .ux-fsctl, .ux-pop, .ux-toast, .ux-chip, .ux-footline')) return;
   if (!t.closest('#mapbox')) return;
   if (t.closest('.pin, .hit, .relic, .vz-card, button, a, input, [role="button"]')) return;
-  if (st.fs){
+  if (moved){ moved = false; ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); return; }
+  if (st.fs || st.zoom > 1.0001){
     ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
-    if (moved){ moved = false; return; }
     poke();
     return;
   }
@@ -558,10 +609,12 @@ if (window.ResizeObserver){
 new MutationObserver(updateDockh).observe(doc.body, { attributes: true, attributeFilter: ['class'] });
 
 /* ───────────────────────────── 시작 ───────────────────────────── */
+if (!st.base){ st.base = readVB(); st.baseStr = svg.getAttribute('viewBox') || ''; st.cx = st.base.x + st.base.w / 2; st.cy = st.base.y + st.base.h / 2; }
 applyTimeline();
-syncLabels();
+syncLabels(); updateZoomUI();
 updateChip();
 updateDockh();
-window.addEventListener('load', function(){ updateDockh(); updateChip(); });
-setTimeout(function(){ updateDockh(); updateChip(); }, 250);
+window.addEventListener('load', function(){ updateDockh(); updateChip(); syncLabels(); });
+setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 250);
+setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
 })();

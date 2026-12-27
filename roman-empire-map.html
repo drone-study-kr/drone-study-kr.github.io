@@ -922,8 +922,8 @@ function dRenderAll(){
   b.setAttribute('aria-pressed', dAll ? 'true' : 'false');
   var i = b.querySelector('.ai'), l = b.querySelector('.albl');
   if (i) i.textContent = dAll ? '⏸' : '▶';
-  if (l) l.textContent = dAll ? '일시정지' : '전체+음성';
-  b.setAttribute('aria-label', dAll ? '전체 재생 일시정지' : '전체 재생 — 현재 장면부터 10장면까지 음성으로 이어 듣기');
+  if (l) l.textContent = dAll ? '전체 정지' : '전체+음성';
+  b.setAttribute('aria-label', dAll ? '전체 재생 정지' : '전체 재생 — 현재 장면부터 10장면까지 음성으로 이어 듣기');
 }
 function dGlowOn(){
   var card = $('#card'); if (card) card.classList.add('is-speaking');
