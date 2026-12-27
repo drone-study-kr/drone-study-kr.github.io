@@ -1,0 +1,4049 @@
+{
+ "meta": {
+  "title": "Age of Discovery Map — UI content translations",
+  "langs": [
+   "en",
+   "ja",
+   "zh-TW",
+   "zh-CN"
+  ],
+  "source": "expl source DATA (Korean original untouched)",
+  "version": 1,
+  "generated": "2026-12-27"
+ },
+ "en": {
+  "labels": {
+   "portugal": "Portugal",
+   "spain": "Spain",
+   "france": "France",
+   "england": "England",
+   "hre": "Holy Roman Empire",
+   "ottoman": "Ottoman Empire",
+   "egypt": "Egypt",
+   "hungary": "Hungary",
+   "poland": "Poland",
+   "persia": "Persia",
+   "india": "India",
+   "china": "China (Ming)",
+   "japan": "Japan",
+   "molucca": "Moluccas",
+   "africa": "Africa",
+   "n_america": "North America",
+   "s_america": "South America",
+   "caribbean": "Caribbean",
+   "brazil": "Brazil",
+   "andes": "Andes",
+   "mexico": "Mexico",
+   "europe": "Europe",
+   "asia": "Asia",
+   "philippines": "Philippines",
+   "cape": "Cape of Good Hope",
+   "westafrica": "West Africa",
+   "atlantic": "Atlantic Ocean"
+  },
+  "sealabs": [
+   "Atlantic Ocean",
+   "Atlantic Ocean",
+   "Pacific Ocean",
+   "Pacific Ocean",
+   "Indian Ocean",
+   "Mediterranean Sea",
+   "Black Sea",
+   "Caribbean"
+  ],
+  "flow": [
+   "Constantinople 1453",
+   "Portuguese Atlantic",
+   "Columbus 1492",
+   "Tordesillas 1494",
+   "da Gama 1498",
+   "Circumnavigation 1522",
+   "Silver Flow",
+   "Columbian Exchange"
+  ],
+  "fa": {
+   "por": "Portugal",
+   "spa": "Spain",
+   "ott": "Ottoman Empire",
+   "ott2": "Ottoman 1517 Annexation",
+   "asia": "Asian Trading Powers",
+   "silver": "Silver Flow",
+   "demarc": "Line of Demarcation",
+   "crop": "Crops",
+   "germ": "Germs & Slave Trade",
+   "native": "Indigenous Communities"
+  },
+  "ui": {
+   "scene": "Scene",
+   "pinWord": "Pin",
+   "overview": "Overview",
+   "pinbarAria": "Pins for this scene",
+   "keyPin": "Key Pin",
+   "keyTakeaways": "Key Takeaways",
+   "next": "Next",
+   "quotePreview": "Quote Preview",
+   "tapHint": "Tap the numbered pins on the map to open event descriptions",
+   "year": "Year",
+   "place": "Location",
+   "people": "People",
+   "legendHide": "Hide Legend",
+   "mapAria": "Age of Discovery Map",
+   "widePlay": "Play",
+   "wideStop": "Stop",
+   "wideRate": "Speed",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "Constantinople",
+     "Capital of the Byzantine Empire. Conquered by the Ottoman Empire in 1453."
+    ],
+    [
+     "Mehmed II",
+     "Ottoman Sultan who conquered Constantinople in 1453."
+    ],
+    [
+     "Rumelihisarı",
+     "Ottoman fortress built in 1452 to control the Bosphorus Strait."
+    ],
+    [
+     "Orban’s great cannon",
+     "Large cannon that breached the walls during the 1453 siege."
+    ]
+   ],
+   "2": [
+    [
+     "Henry the Navigator",
+     "Portuguese prince who sponsored explorations of the West African coast."
+    ],
+    [
+     "Cape Bojador",
+     "Cape on the West African coast passed by Gil Eanes in 1434."
+    ],
+    [
+     "Cape of Good Hope",
+     "Cape at the southern tip of Africa reached by Dias in 1488."
+    ],
+    [
+     "caravel",
+     "Light sailing ship with lateen sails capable of sailing against the wind."
+    ]
+   ],
+   "3": [
+    [
+     "Santa Fe Capitulations",
+     "Navigation contract signed between Columbus and the Crown of Castile in 1492."
+    ],
+    [
+     "Guanahani",
+     "Island in the Caribbean where Columbus landed on October 12, 1492."
+    ],
+    [
+     "La Navidad",
+     "First Spanish fort built after the Santa Maria ran aground."
+    ],
+    [
+     "Taíno",
+     "Indigenous people of the Caribbean. Their population declined rapidly after Columbus's arrival."
+    ]
+   ],
+   "4": [
+    [
+     "Treaty of Tordesillas",
+     "1494 treaty dividing the world between Spain and Portugal."
+    ],
+    [
+     "Pope Alexander VI",
+     "Pope who mediated the territorial dispute between Spain and Portugal."
+    ],
+    [
+     "line of demarcation",
+     "Boundary line drawn west of Cape Verde by the Treaty of Tordesillas."
+    ],
+    [
+     "Treaty of Zaragoza",
+     "1529 treaty establishing a new demarcation line near the Moluccas between Spain and Portugal."
+    ]
+   ],
+   "5": [
+    [
+     "Vasco da Gama",
+     "Portuguese navigator who rounded the Cape of Good Hope and reached Calicut, India, in 1498."
+    ],
+    [
+     "Calicut",
+     "Spice port on the west coast of India. Where da Gama arrived."
+    ],
+    [
+     "Malindi",
+     "Port city on the East African coast that provided the route to the Indian Ocean."
+    ],
+    [
+     "Elmina",
+     "West African gold trading post established by the Portuguese in 1482."
+    ]
+   ],
+   "6": [
+    [
+     "Magellan",
+     "Navigator who led the Spanish fleet on a circumnavigation in 1519."
+    ],
+    [
+     "Elcano",
+     "Captain who led the fleet back to Spain in 1522 after Magellan's death."
+    ],
+    [
+     "Strait of Magellan",
+     "Strait at the southern tip of South America. Passed by the fleet in 1520."
+    ],
+    [
+     "Philippines",
+     "Archipelago where Magellan died in 1521. Later became a Spanish colony."
+    ]
+   ],
+   "7": [
+    [
+     "Potosí",
+     "Silver mine in the Viceroyalty of Peru (modern-day Bolivia) discovered in 1545."
+    ],
+    [
+     "Seville",
+     "Spanish monopoly port that imported American silver into Europe."
+    ],
+    [
+     "Manila galleon",
+     "Pacific silver transport ship that sailed between Acapulco and Manila."
+    ],
+    [
+     "Acapulco",
+     "Port on the Mexican west coast. Starting point for the Manila silver trade."
+    ]
+   ],
+   "8": [
+    [
+     "Columbian Exchange",
+     "The exchange of crops, livestock, and germs between the two continents."
+    ],
+    [
+     "smallpox",
+     "Disease from Europe that devastated indigenous American societies."
+    ],
+    [
+     "potato",
+     "Crop native to the Andes. Became a staple food that increased the European population."
+    ],
+    [
+     "silver",
+     "Precious metal mined in Potosí and elsewhere. Became the currency connecting global trade."
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "디아스 항로 1487~88": "Dias Route 1487–88",
+   "1492.8.3 출항": "Depart 1492.8.3",
+   "1493.3.15 귀환": "Return 1493.3.15",
+   "카브랄 1500": "Cabral 1500",
+   "1494 토르데시야스 선": "1494 Tordesillas Line",
+   "교황 칙서 1493": "Papal Bull 1493",
+   "1529 사라고사 선": "1529 Zaragoza Line",
+   "다 가마 항로 1497~98": "da Gama Route 1497–98",
+   "귀환 1499 (2척·약 55명)": "Return 1499 (2 ships, ~55 men)",
+   "태평양 횡단 98일": "Pacific Crossing 98 days",
+   "빅토리아호 귀환 1522.9.6": "Victoria Return 1522.9.6",
+   "포토시→세비야": "Potosí → Seville",
+   "은 → 중국": "Silver → China",
+   "유럽 물가 3~4배": "European prices 3–4x",
+   "감자·옥수수 → 아시아": "Potato/Corn → Asia",
+   "천연두·홍역": "Smallpox/Measles",
+   "말·소·밀": "Horse/Cow/Wheat",
+   "노예무역 1,250만 명": "Slave Trade 12.5 million"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "Constantinople",
+    "year": "1453",
+    "tagYear": "1453–1517",
+    "chip": "Rise of the Ottomans",
+    "title": "1453 Fall of Constantinople — Rise of the Ottomans and Reorganization of Trade Routes",
+    "headline": "1453.4.6 Siege → 5.29 Fall (53 days) → Ottomans control Bosphorus, Black Sea, and Egypt (1517) — Trade routes remained open",
+    "lede": "Ottoman Mehmed II conquered Constantinople after a 53-day siege, ending the thousand-year Byzantine Empire. However, the Ottomans did not block trade routes but kept them open through taxation, and Portuguese Atlantic expansion had already begun before 1453.",
+    "points": [
+     "1453.4.6–5.29 53-day siege — Walls breached by Orban’s great cannon, final assault, fall of Byzantium",
+     "1452 Rumelihisarı fortress controls Bosphorus · 4.22 70 ships transported overland into the Golden Horn",
+     "Trade continued — 1454 agreement and 1479 treaty with Venice, 1475 Kaffa, 1517 Mamluk conquest (Egypt)",
+     "Common misconception — Spice prices did not rise significantly between 1453–1498 (Lybyer 1915)"
+    ],
+    "facts": [
+     [
+      "Siege",
+      "1453.4.6–5.29 (53 days) · Defenders ~7,000–8,000 / Attackers ~60,000–100,000 (est.)"
+     ],
+     [
+      "Cannon",
+      "Orban’s great cannon — Length ~9m, projectile ~500kg, range ~1.5km"
+     ],
+     [
+      "Misconception",
+      "Atlantic exploration began with the capture of Ceuta in 1415 — 1453 is not the starting point"
+     ]
+    ],
+    "exam": "Although the Ottomans captured Constantinople in 1453 and controlled the gateways to the Bosphorus, Black Sea, and Egypt, trade continued and Atlantic exploration was already underway.",
+    "link": "Next scene: Portuguese Atlantic expansion — Henry the Navigator and Dias → Cape of Good Hope",
+    "legend": [
+     "Ottoman Empire (1453)",
+     "Ottoman 1517 Annexation",
+     "Portugal",
+     "Spain (Castile)",
+     "Asian Trading Powers"
+    ],
+    "pins": [
+     {
+      "name": "Constantinople — 53-day siege and fall",
+      "short": "Constantinople 1453",
+      "year": "1453",
+      "yearTxt": "April 6 – May 29, 1453 (53 days)",
+      "place": "Constantinople (modern Istanbul) · Bosphorus Strait",
+      "people": "Mehmed II ↔ Constantine XI",
+      "exam": "Constantinople fell on May 29 after a 53-day siege that began on April 6, 1453, ending the Byzantine Empire.",
+      "link": "The Bosphorus was blocked by the Rumelihisarı fortress in 1452, and 70 ships were moved overland into the Golden Horn on April 22."
+     },
+     {
+      "name": "Venice — 1454 Trade Agreement & 1479 Treaty",
+      "short": "Venice 1454",
+      "year": "1454",
+      "yearTxt": "1454 · 1479",
+      "place": "Republic of Venice",
+      "people": "Ottoman Empire · Venice",
+      "exam": "The Ottomans signed a trade agreement with Venice in 1454, allowing trade to continue through tariffs, and restored privileges in the 1479 treaty.",
+      "link": "Contrary to the belief that trade routes were severed, Mediterranean spice trade continued."
+     },
+     {
+      "name": "Kaffa — Black Sea Gateway (1475)",
+      "short": "Kaffa 1475",
+      "year": "1475",
+      "yearTxt": "1475",
+      "place": "Kaffa (Crimean Peninsula)",
+      "people": "Ottoman Empire · Genoese colony",
+      "exam": "In 1475, the Ottomans captured Kaffa in the Crimea, securing the gateway to Black Sea trade routes.",
+      "link": "Later, in 1517, they conquered the Mamluk Sultanate, gaining control of the Red Sea gateways in Syria and Egypt."
+     },
+     {
+      "name": "Egypt — Mamluk Conquest (1517)",
+      "short": "Egypt 1517",
+      "year": "1517",
+      "yearTxt": "1516–1517",
+      "place": "Alexandria · Cairo (Mamluk Sultanate)",
+      "people": "Selim I ↔ Mamluk Sultanate",
+      "exam": "In 1516–1517, the Ottomans conquered the Mamluk Sultanate, gaining control of Syria, Egypt, and the Red Sea trade routes.",
+      "link": "While the Ottomans held the gateways for overland spice trade, trade itself continued through taxation."
+     },
+     {
+      "name": "Lisbon — 1415 Ceuta, Start of Atlantic Expansion",
+      "short": "Lisbon/Ceuta 1415",
+      "year": "1415",
+      "yearTxt": "August 1415",
+      "place": "Ceuta (North Africa) · Portugal",
+      "people": "John I · Henry the Navigator",
+      "exam": "Portugal captured Ceuta in 1415, beginning its Atlantic expansion well before the Ottoman rise in 1453.",
+      "link": "In the next scene, Portugal moves down the West African coast step by step."
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "step": "Portuguese Atlantic",
+    "year": "1415–1488",
+    "tagYear": "1415–1488",
+    "chip": "Henry and Dias",
+    "title": "Portuguese Atlantic Expansion — Henry the Navigator and Dias",
+    "headline": "1415 Ceuta → 1434 Cape Bojador → 1444 Lagos slave market → 1482 Elmina/Congo River → 1488 Cape of Good Hope",
+    "lede": "The Age of Discovery began in Portugal, a small country at the edge of the Atlantic. Prince Henry sponsored navigators and shipbuilders to move down the West African coast, and in 1488, Dias reached the Cape of Good Hope at the southern tip of Africa. This voyage went hand-in-hand with the slave trade from the beginning.",
+    "points": [
+     "1415 Capture of Ceuta · 1434 Gil Eanes passes Cape Bojador · 1444 235 Africans auctioned in Lagos (Henry’s 1/5 share)",
+     "1482 Elmina Castle (Diogo de Azambuja) · Reached Congo River (Diogo Cão) — Gold, ivory, slaves",
+     "1487.8 Dias departs → 1488.2 Mossel Bay, South Africa → 3.12 Kwaaihoek padrão → 1488.12 Returns (~16 months)",
+     "Caravel — Sailing ship with lateen sails for sailing against the wind · Routes accumulated via astrolabe and ephemeris"
+    ],
+    "facts": [
+     [
+      "Henry",
+      "1394–1460 · Sponsored exploration after Ceuta — The title \"Navigator\" was popularized in the 19th century"
+     ],
+     [
+      "Lagos",
+      "1444.08 235 Africans auctioned — Henry received 1/5 of the profits"
+     ],
+     [
+      "Dias",
+      "1487.8–1488.12 · 2 caravels + 1 supply ship · ~16 months"
+     ]
+    ],
+    "exam": "Portugal began at Ceuta in 1415, moved down the West African coast, and reached the Cape of Good Hope in 1488, with the slave trade beginning alongside these explorations.",
+    "link": "Next scene: While ships rounding the Cape head to India, Spain reaches the Americas from the west",
+    "legend": [
+     "Portugal",
+     "Spain (Castile)",
+     "Ottoman Empire",
+     "Asian Trading Powers"
+    ],
+    "pins": [
+     {
+      "name": "Capture of Ceuta — Start of African expansion",
+      "short": "Ceuta 1415",
+      "year": "1415",
+      "yearTxt": "August 1415",
+      "place": "Ceuta (North Africa)",
+      "people": "John I · 21-year-old Henry the Navigator",
+      "exam": "Portugal captured Ceuta in 1415, creating a foothold for expansion into Africa.",
+      "link": "Henry later became the patron of West African coastal exploration."
+     },
+     {
+      "name": "Cape Bojador — Breaking the \"Cape of Fear\"",
+      "short": "Cape Bojador 1434",
+      "year": "1434",
+      "yearTxt": "1434",
+      "place": "Cape Bojador (Western Sahara coast)",
+      "people": "Gil Eanes",
+      "exam": "In 1434, Gil Eanes successfully passed Cape Bojador after several attempts.",
+      "link": "Exploration teams subsequently moved further south along the West African coast."
+     },
+     {
+      "name": "Lagos Slave Market — 235 Africans",
+      "short": "Lagos 1444",
+      "year": "1444",
+      "yearTxt": "August 1444",
+      "place": "Lagos (Southern Portugal)",
+      "people": "Lançarote de Freitas expedition · Henry the Navigator",
+      "exam": "In 1444, 235 Africans were sold at auction in Lagos, and Henry received 1/5 of the proceeds.",
+      "link": "In 1455, Pope Nicholas V’s bull Romanus Pontifex effectively authorized the conquest and enslavement of West Africans."
+     },
+     {
+      "name": "Elmina Castle · Congo River — Gold, ivory, slaves",
+      "short": "Elmina/Congo 1482",
+      "year": "1482",
+      "yearTxt": "1482",
+      "place": "Elmina (Ghana) · Mouth of the Congo River",
+      "people": "Diogo de Azambuja · Diogo Cão",
+      "exam": "In 1482, Diogo de Azambuja built Elmina Castle, and Diogo Cão reached the Congo River.",
+      "link": "Gold, ivory, and slaves were shipped to Portugal, leading to the Cape Cross padrão in 1485."
+     },
+     {
+      "name": "Cape of Good Hope · Mossel Bay — Reaching the southern tip of Africa",
+      "short": "Cape of Good Hope 1488",
+      "year": "1488",
+      "yearTxt": "February – March 12, 1488",
+      "place": "Mossel Bay · Kwaaihoek (South Africa)",
+      "people": "Bartolomeu Dias",
+      "exam": "In 1488, Dias's fleet reached Mossel Bay at the southern tip of Africa and erected the easternmost padrão at Kwaaihoek before returning.",
+      "link": "Next scene: Ships rounding the Cape head to India, while Spain heads west across the Atlantic."
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "step": "Columbus",
+    "year": "1492",
+    "tagYear": "1492–1493",
+    "chip": "Western Route",
+    "title": "1492 Columbus’s Western Voyage — First route across the Atlantic",
+    "headline": "1492.8.3 Depart Palos → 9.6 La Gomera → 10.12 Land at Guanahani → 12.25 La Navidad → 1493.3.15 Return",
+    "lede": "Columbus believed the Earth was small and Asia was close, so he headed west. 36 days after leaving La Gomera in the Canaries, the Pinta sighted land at dawn on October 12, 1492. He believed until his death that this was India, and colonial management began from his second voyage the following year.",
+    "points": [
+     "1492.4.17 Santa Fe Capitulations → 8.3 Depart Palos: Santa Maria, Pinta, Niña, ~90 men → 9.6 Depart La Gomera",
+     "10.12 ~2 AM Pinta sights land — Land at Guanahani, named \"San Salvador\" (Lucayan/Taíno culture)",
+     "10.28 Cuba · 12.5 Hispaniola · 12.25 Santa Maria runs aground → 39 men left at La Navidad fort",
+     "1493.3.15 Return to Palos → 9.25 Second voyage (17 ships, ~1,200–1,500 men) begins colonial rule, indigenous society collapses due to disease and forced labor"
+    ],
+    "facts": [
+     [
+      "1st Voyage",
+      "3 ships · ~90 men · 1492.8.3–1493.3.15 (36 days after leaving Canaries)"
+     ],
+     [
+      "Landing",
+      "1492.10.12 Guanahani — First European arrival (exact island debated)"
+     ],
+     [
+      "Note",
+      "Las Casas’s abstract records the entry on Thursday, Oct 11 — same entry records landing on \"Friday\""
+     ]
+    ],
+    "exam": "Columbus reached Guanahani in the Caribbean on October 12, 1492, and believed until his death that it was India. Colonialism and forced labor began with the second voyage.",
+    "link": "Next scene: News of Columbus’s return triggers territorial disputes between Spain and Portugal → Tordesillas",
+    "legend": [
+     "Spain (Castile)",
+     "Portugal",
+     "Ottoman Empire",
+     "Asian Trading Powers"
+    ],
+    "pins": [
+     {
+      "name": "Departure from Palos — Santa Fe Capitulations",
+      "short": "Palos 1492.8.3",
+      "year": "1492",
+      "yearTxt": "April 17 agreement · August 3 departure",
+      "place": "Santa Fe (Granada) → Palos de la Frontera",
+      "people": "Christopher Columbus · Isabella I · Ferdinand II",
+      "exam": "Under the Santa Fe Capitulations, Columbus was promised the titles of Admiral and Viceroy and 1/10 of the profits, departing Palos on August 3, 1492, with 3 ships and ~90 men.",
+      "link": "He left La Gomera in the Canaries on September 6 and headed west."
+     },
+     {
+      "name": "La Gomera — Departure from the Canaries",
+      "short": "La Gomera 9.6",
+      "year": "1492",
+      "yearTxt": "September 6, 1492",
+      "place": "La Gomera (Canary Islands)",
+      "people": "Columbus expedition",
+      "exam": "36 days after leaving La Gomera, they reached land on October 12 (70 days from Palos).",
+      "link": "On October 10, when the crew wanted to turn back, Columbus persuaded them to continue for three more days."
+     },
+     {
+      "name": "Landing at Guanahani — San Salvador",
+      "short": "Guanahani 1492.10.12",
+      "year": "1492",
+      "yearTxt": "October 12, 1492",
+      "place": "Guanahani (Bahamas)",
+      "people": "Pinta · Rodrigo de Triana · Lucayan (Taíno culture) indigenous people",
+      "exam": "At dawn on October 12, 1492, the Pinta sighted land, and they landed at Guanahani, naming it San Salvador.",
+      "link": "Columbus believed this was India and called the indigenous people \"Indians.\" His log noted he would take 6 indigenous people with him."
+     },
+     {
+      "name": "Hispaniola · La Navidad",
+      "short": "La Navidad 1492.12",
+      "year": "1492",
+      "yearTxt": "October 28 · December 5 · December 25, 1492",
+      "place": "Cuba · Hispaniola",
+      "people": "Columbus expedition · Taíno indigenous people",
+      "exam": "After Cuba (10.28) and Hispaniola (12.5), the Santa Maria ran aground on December 25; the wreckage was used to build La Navidad fort, where 39 men were left behind.",
+      "link": "He began the return journey on January 16, 1493, stopped in Lisbon on March 4, and returned to Palos on March 15."
+     },
+     {
+      "name": "Return via the Azores",
+      "short": "Return 1493.3.15",
+      "year": "1493",
+      "yearTxt": "Jan 16 – March 15, 1493",
+      "place": "Azores → Lisbon → Palos",
+      "people": "Columbus · Pinta (Martín Alonso Pinzón)",
+      "exam": "After surviving storms and stopping in the Azores and Lisbon, he returned to Palos on March 15, 1493.",
+      "link": "News of his return sparked territorial disputes between Portugal and Spain, leading to the demarcation line in scene 4."
+     }
+    ],
+    "quote": {
+     "who": "Christopher Columbus",
+     "role": "Governor for the Spanish Crown",
+     "date": "1492.10.12",
+     "tag": "1492 Logbook",
+     "cap": "1492.10.12 Logbook entry of first landing (Las Casas abstract, Oct 11 entry) · Excerpt connecting surrounding passages with ……",
+     "lines": [
+      "They were very friendly to us. It seemed easy to win them over to our faith with",
+      "gentleness rather than force, so I gave them red caps and beads. …… They will make good servants."
+     ]
+    }
+   },
+   {
+    "no": 4,
+    "step": "Tordesillas",
+    "year": "1494",
+    "tagYear": "1493–1529",
+    "chip": "Dividing the World",
+    "title": "1494 Treaty of Tordesillas — Partition of the World between Spain and Portugal",
+    "headline": "1493 Papal Bull Inter caetera → 1494.6.7 Tordesillas (370 leagues west of Cape Verde) → 1500 Eastern Brazil → 1529 Zaragoza",
+    "lede": "After Columbus returned, Portugal protested, and Pope Alexander VI issued the bull Inter caetera in 1493, drawing a line 100 leagues west of the Azores and Cape Verde, favoring Spain. Portugal rejected this and negotiated directly with Spain, resulting in the 1494 Treaty of Tordesillas, which drew a line 370 leagues west of Cape Verde. East was Portugal, west was Spain.",
+    "points": [
+     "1493.5.4 Papal Bull Inter caetera by Pope Alexander VI — 100 leagues west of Azores/Cape Verde",
+     "1494.6.7 Treaty of Tordesillas — 370 leagues west of Cape Verde (~1,800–2,100km, near 46° W) north-south demarcation line",
+     "1500.4.22 Cabral’s India-bound fleet reaches eastern Brazil (Monte Pascoal) — East of the line, so Portuguese territory",
+     "1529.4.22 Treaty of Zaragoza — Counter-meridian 297.5 leagues east of the Moluccas, Portugal pays 350,000 ducats"
+    ],
+    "facts": [
+     [
+      "Ratification",
+      "Signed 1494.6.7 · Spain 7.2 · Portugal 9.5 · Approved by Pope Julius II 1506.1.24"
+     ],
+     [
+      "370 leagues",
+      "~1,800–2,100km · Near 46° W (League length/reference island not specified in treaty)"
+     ],
+     [
+      "Limitations",
+      "England, France, and the Netherlands did not recognize it — Indigenous people were not parties to the negotiation"
+     ]
+    ],
+    "exam": "The 1494 Treaty of Tordesillas drew a north-south line 370 leagues west of Cape Verde, dividing the world between Portugal (east) and Spain (west), with the 1529 Treaty of Zaragoza drawing a counter-meridian east of the Moluccas.",
+    "link": "Next scene: Portugal uses its \"eastern half\" as a basis to round the southern tip of Africa to India → da Gama",
+    "legend": [
+     "Portugal",
+     "Spain",
+     "Ottoman Empire",
+     "Asian Trading Powers",
+     "Demarcation Line (1494/1529)"
+    ],
+    "pins": [
+     {
+      "name": "Vatican — Bull Inter caetera (1493)",
+      "short": "Vatican 1493",
+      "year": "1493",
+      "yearTxt": "May 4, 1493",
+      "place": "Rome (Vatican)",
+      "people": "Pope Alexander VI",
+      "exam": "In 1493, Pope Alexander VI issued a bull assigning lands west and south of a line 100 leagues west of the Azores and Cape Verde to Spain.",
+      "link": "Portugal rejected the bull and entered direct negotiations with Spain."
+     },
+     {
+      "name": "Treaty of Tordesillas — 370-league demarcation line",
+      "short": "Tordesillas 1494",
+      "year": "1494",
+      "yearTxt": "June 7, 1494",
+      "place": "Tordesillas (Spain)",
+      "people": "Spanish and Portuguese representatives",
+      "exam": "In 1494, the two countries negotiated directly to draw a line 370 leagues west of Cape Verde (~1,800–2,100km, near 46° W), with the east belonging to Portugal and the west to Spain.",
+      "link": "The line resulted in cutting through the eastern coast of the Americas and the bulge of Brazil."
+     },
+     {
+      "name": "Eastern Brazil — Monte Pascoal (1500)",
+      "short": "Brazil 1500",
+      "year": "1500",
+      "yearTxt": "April 22, 1500",
+      "place": "Monte Pascoal (Eastern coast of Brazil)",
+      "people": "Pedro Álvares Cabral",
+      "exam": "In 1500, Cabral’s India-bound fleet reached eastern Brazil, which became Portuguese territory as it lay east of the demarcation line.",
+      "link": "Theories debate whether this was an accidental drift or a planned discovery."
+     },
+     {
+      "name": "Cape Verde — Reference point for 370 leagues",
+      "short": "Cape Verde 1494",
+      "year": "1494",
+      "yearTxt": "June 7, 1494",
+      "place": "Cape Verde Islands (Atlantic)",
+      "people": "Spanish and Portuguese representatives",
+      "exam": "The Treaty of Tordesillas set the demarcation line 370 leagues west of the Cape Verde Islands (~1,800–2,100km, near 46° W).",
+      "link": "Because the length of a league and the reference island were not defined, the actual position of the line varied by calculation. The 1524 Badajoz-Elvas conference failed to resolve this."
+     },
+     {
+      "name": "Treaty of Zaragoza — Counter-meridian of the Moluccas (1529)",
+      "short": "Treaty of Zaragoza 1529",
+      "year": "1529",
+      "yearTxt": "April 22, 1529",
+      "place": "Zaragoza (Spain) · Moluccas (Maluku Islands)",
+      "people": "Spain · Portugal",
+      "exam": "The 1529 Treaty of Zaragoza drew a counter-meridian 297.5 leagues east of the Moluccas, granting the Moluccas to Portugal in exchange for 350,000 ducats paid to Spain.",
+      "link": "This line made the spice-producing Moluccas Portuguese, while most of the Pacific remained Spain’s share."
+     }
+    ]
+   },
+   {
+    "no": 5,
+    "step": "da Gama",
+    "year": "1497~1499",
+    "tagYear": "1497~1511",
+    "chip": "Indian Route",
+    "title": "Vasco da Gama’s Indian Route — Around the Southern Tip of Africa to Calicut",
+    "headline": "1497.7.8 Departed Lisbon (4 ships, ~170 men) → 1497.11.22 Cape of Good Hope → 1498.5.20 Calicut → 1499 Return (2 ships, ~55 men)",
+    "lede": "Vasco da Gama sailed deep into the Atlantic to round the southern tip of Africa, crossed the Arabian Sea with the help of a navigator obtained in Malindi, and reached Calicut on the west coast of India on May 20, 1498. The Indian Ocean was already a sea of ancient trade, and the Portuguese began to dominate the spice trade with naval artillery.",
+    "points": [
+     "1497.7.8 Departed Lisbon (Belém) — 4 ships, ~170 men → 11.22 Passed Cape of Good Hope, named \"Natal\" on Christmas, 12.25",
+     "1498.4 Malindi — Crossed the Arabian Sea with the guidance of a navigator familiar with monsoons, arrived in Calicut on 5.20, audience with the Zamorin on 5.28",
+     "1499 Return — Bérrio arrived 7.10, da Gama around 8.29 · 2 ships and ~55 men out of 4 ships and 170 men",
+     "1510 Captured Goa · 1511 Captured Malacca — Forced management of trade through cartaz passes, fleets, and fortresses"
+    ],
+    "facts": [
+     [
+      "Departure",
+      "1497.7.8 Lisbon · 4 ships: São Gabriel, São Rafael, Bérrio, and a supply ship · ~170 men"
+     ],
+     [
+      "Arrival",
+      "1498.5.20 Calicut (modern Kozhikode) · Audience with the Zamorin (Samudiri Raja)"
+     ],
+     [
+      "Return",
+      "2 ships · ~55 men · Summer to early autumn 1499"
+     ]
+    ],
+    "exam": "Da Gama reached Calicut, India, in 1498 after rounding the southern tip of Africa; only 2 ships and 55 men returned out of the original 4 ships and 170 men. Portugal later captured Goa and Malacca to dominate the spice trade.",
+    "link": "Next scene: As Portugal secures the eastern route, Spain sets out for the western route → Magellan-Elcano",
+    "legend": [
+     "Portuguese route/base",
+     "Ottoman Empire",
+     "Asian trading powers",
+     "Spain"
+    ],
+    "pins": [
+     {
+      "name": "Departed Lisbon (Belém) — 4 ships, ~170 men",
+      "short": "Lisbon 1497.7.8",
+      "year": "1497",
+      "yearTxt": "July 8, 1497",
+      "place": "Lisbon Belém (Portugal)",
+      "people": "Vasco da Gama · Bartolomeu Dias (accompanied to Cape Verde)",
+      "exam": "On July 8, 1497, da Gama departed Lisbon with 4 ships and about 170 men.",
+      "link": "Sailed deep into the Atlantic to catch the South Atlantic route (volta do mar)."
+     },
+     {
+      "name": "Cape of Good Hope · Natal — Southern tip of Africa",
+      "short": "Cape of Good Hope/Natal 1497",
+      "year": "1497",
+      "yearTxt": "November 22, 1497 · December 25",
+      "place": "Cape of Good Hope · Natal (South Africa)",
+      "people": "Vasco da Gama expedition",
+      "exam": "Passed the Cape of Good Hope on November 22, 1497, and named the coast reached on Christmas \"Natal\" (Christmas).",
+      "link": "Continued through Mozambique and Mombasa to reach Malindi."
+     },
+     {
+      "name": "Malindi — Navigator of the monsoons",
+      "short": "Malindi 1498.4",
+      "year": "1498",
+      "yearTxt": "April 1498",
+      "place": "Malindi (East Africa)",
+      "people": "Sultan of Malindi · Gujarati navigator",
+      "exam": "In Malindi, guided by a navigator who understood the monsoons, they crossed the Arabian Sea in 23 days.",
+      "link": "The Indian Ocean was a sea where Arab, Gujarati, and Malabar merchants had traded for a long time."
+     },
+     {
+      "name": "Arrival in Calicut — Audience with the Zamorin",
+      "short": "Calicut 1498.5.20",
+      "year": "1498",
+      "yearTxt": "May 20, 1498 (Audience 5.28 · Departure 8.29)",
+      "place": "Calicut (modern Kozhikode)",
+      "people": "Vasco da Gama ↔ Zamorin (Samudiri Raja)",
+      "exam": "Arrived in Calicut on May 20, 1498, and had an audience with the Zamorin, but departed on August 29 after friction over poor gifts and customs issues.",
+      "link": "The second expedition in 1502 bombarded Calicut, leading to the capture of Goa in 1510 and Malacca in 1511."
+     },
+     {
+      "name": "Goa (1510) · Malacca (1511) — Dominating the spice trade",
+      "short": "Goa/Malacca 1510~11",
+      "year": "1510",
+      "yearTxt": "1510 · 1511",
+      "place": "Goa (India) · Malacca (Malay Peninsula)",
+      "people": "Afonso de Albuquerque",
+      "exam": "Portugal captured Goa in 1510 and Malacca in 1511, dominating the spice trade with cartaz passes and fleets.",
+      "link": "At the same time, Spain begins its circumnavigation voyage to the west."
+     }
+    ],
+    "quote": {
+     "who": "Great figure (da Gama expedition)",
+     "role": "Calicut, India · \"Hotoiru\"",
+     "date": "1498.05~06",
+     "tag": "Reply of the expedition envoy",
+     "cap": "\"Hotoiru\" (1497~99) — The actual speaker was the reply of the envoy (João Nunes) sent by the expedition",
+     "lines": [
+      "We have come in search of Christians and spices."
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "Circumnavigation",
+    "year": "1519~1522",
+    "tagYear": "1519~1522",
+    "chip": "Magellan-Elcano",
+    "title": "1519~1522 Magellan-Elcano Fleet — The first circumnavigation of the Earth",
+    "headline": "1519.9.20 Departed Sanlúcar → 1520.11.28 Entered the Pacific → 1521.4.27 Mactan → 1522.9.6 Victoria returned",
+    "lede": "Magellan set out to the west with 5 ships and about 270 men under the sponsorship of the Spanish royal family. After passing through the Strait of Magellan and crossing the Pacific, Magellan died in Mactan, Philippines, in 1521, and his subordinate Elcano returned to Spain on September 6, 1522, with the single ship Victoria, via the Indian Ocean and the Cape of Good Hope.",
+    "points": [
+     "1519.8.10 Departed Seville → 9.20 Departed Sanlúcar — 5 ships, ~270 men (Pigafetta recorded 237, roster 239)",
+     "1520.3.31~ Wintered in San Julián — Suppressed mutiny, Santiago wrecked, San Antonio deserted",
+     "1520.10.21 Entrance to the Strait of Magellan → 11.28 Entered the Pacific, 98 days (3 months 20 days) of unsupplied sailing — Over 19 deaths from scurvy",
+     "1521.4.27 Magellan killed in Mactan · 11.8 Arrived in Tidore → 1522.9.6 Victoria returned"
+    ],
+    "facts": [
+     [
+      "Departure",
+      "1519.9.20 Sanlúcar de Barrameda · 5 ships · ~270 men"
+     ],
+     [
+      "Return",
+      "1522.9.6 Victoria (1 ship) · 18 men (+3 Moluccans) — Led by Elcano"
+     ],
+     [
+      "Late return",
+      "13 men detained in Cape Verde (Pigafetta record) · 4 Trinidad survivors — Total about 30 people"
+     ]
+    ],
+    "exam": "The Magellan-Elcano fleet departed in 1519 and returned in 1522 with only the Victoria, completing the first circumnavigation of the Earth. Magellan was killed in Mactan, and only 18 out of 270 men survived to return on the Victoria.",
+    "link": "Next scene: Routes where silver and spices flow bind the world together → Potosí and the Manila galleon",
+    "legend": [
+     "Spanish route",
+     "Portugal",
+     "Ottoman Empire",
+     "Asian trading powers"
+    ],
+    "pins": [
+     {
+      "name": "Departed Sanlúcar — 5 ships, ~270 men",
+      "short": "Sanlúcar 1519.9.20",
+      "year": "1519",
+      "yearTxt": "August 10, 1519 Seville · September 20 Sanlúcar",
+      "place": "Sanlúcar de Barrameda (Spain)",
+      "people": "Ferdinand Magellan (sponsored by King Charles I of Spain)",
+      "exam": "On September 20, 1519, Magellan departed Sanlúcar with 5 ships and about 270 men.",
+      "link": "Wintered in San Julián in March 1520, suppressed a mutiny, and headed south to find the Strait of Magellan."
+     },
+     {
+      "name": "San Julián — Wintering and mutiny",
+      "short": "San Julián 1520",
+      "year": "1520",
+      "yearTxt": "March 31 ~ August 1520",
+      "place": "San Julián (Argentina)",
+      "people": "Magellan · Mendoza · Quesada",
+      "exam": "Wintered in San Julián, suppressed a mutiny, and experienced the wreck of the Santiago and the desertion of the San Antonio.",
+      "link": "Reached the entrance of the Strait of Magellan at Cape Virgenes on October 21."
+     },
+     {
+      "name": "Strait of Magellan — Entering the Pacific",
+      "short": "Strait of Magellan 1520",
+      "year": "1520",
+      "yearTxt": "October 21 ~ November 28, 1520",
+      "place": "Strait of Magellan (Southern tip of South America)",
+      "people": "Ferdinand Magellan",
+      "exam": "On November 28, 1520, they exited the Strait of Magellan and entered the Pacific, sailing for 98 days without fresh food.",
+      "link": "Reached Guam on March 6, 1521, and Samar (Philippines) on March 16."
+     },
+     {
+      "name": "Mactan · Cebu — Magellan killed",
+      "short": "Mactan 1521.4.27",
+      "year": "1521",
+      "yearTxt": "April 27 · May 1, 1521",
+      "place": "Mactan · Cebu (Philippines)",
+      "people": "Magellan ↔ Lapu-Lapu",
+      "exam": "Magellan was killed in the Battle of Mactan on April 27, 1521, and about 27 Spaniards were massacred in Cebu on May 1.",
+      "link": "The remaining fleet reached Tidore in the Moluccas on November 8 and loaded cloves."
+     },
+     {
+      "name": "Tidore — Victoria departs",
+      "short": "Tidore 1521.11.8",
+      "year": "1521",
+      "yearTxt": "Arrived November 8, 1521 · Departed December 21",
+      "place": "Tidore (Moluccas)",
+      "people": "Juan Sebastián Elcano · Antonio Pigafetta",
+      "exam": "Reached Tidore on November 8, 1521, loaded cloves, and Elcano departed on the Victoria on December 21, returning to Spain on September 6, 1522.",
+      "link": "The Trinidad remained, and only the Victoria returned via the Indian Ocean and the Cape of Good Hope."
+     }
+    ],
+    "quote": {
+     "who": "Antonio Pigafetta",
+     "role": "Magellan expedition chronicler · 1 of 18 survivors",
+     "date": "1520.11.28",
+     "tag": "Logbook",
+     "cap": "1520.11.28 \"Report of the First Circumnavigation\" — Excerpt from the day of entering the Pacific",
+     "lines": [
+      "We sailed for three months and twenty days without fresh food.",
+      "The biscuit was powder eaten by worms, and we even had to eat the ox hides wrapped around the masts."
+     ]
+    }
+   },
+   {
+    "no": 7,
+    "step": "Silver Flow",
+    "year": "1545~17C",
+    "tagYear": "1545~17th Century",
+    "chip": "Potosí Silver",
+    "title": "Flow of New World Silver — From Potosí to Seville, Manila, and China",
+    "headline": "1545 Potosí silver mine → 1573 Mita/Mercury amalgamation → 1571 Manila → 1573 Manila galleon: Silver to Seville and China",
+    "lede": "In 1545, the great silver mine Cerro Rico was opened in Potosí, in modern-day Bolivia. When the mercury amalgamation process and the forced labor system, the mita, were introduced in the 1570s, production exploded; it is estimated that nearly half of the world's silver came from Potosí in the late 16th to early 17th centuries. Silver flowed across the Atlantic to Seville and across the Pacific to Acapulco, Manila, and China.",
+    "points": [
+     "1545.4.1 Potosí opened · 1546 Zacatecas → 1571~73 Mercury amalgamation, 1573 Mita (13,000~13,500 forced laborers per year)",
+     "1592 Peak 7.1 million ounces · 1611 Potosí population ~160,000 · 1570~1610s nearly half of world silver (estimated)",
+     "1565 Urdaneta's return route → 1571.6.24 Manila founded → 1573 First Manila galleon (until 1815) — Silver from Acapulco for Chinese silk and porcelain",
+     "1593 Decree official limit 500,000 pesos per year (~12.5t) — Actual estimated 100~130t per year, smuggling rampant"
+    ],
+    "facts": [
+     [
+      "Potosí",
+      "1545.4.1 Cerro Rico (approx. 4,000m above sea level) · 1592 Peak 7.1 million ounces"
+     ],
+     [
+      "Mita",
+      "1573 Viceroy Toledo implemented · 13,000~13,500 indigenous people forced annually"
+     ],
+     [
+      "Inflow",
+      "Atlantic ~16,900 tons (1551~1660) · Pacific estimated 100~130t per year (around 1600)"
+     ]
+    ],
+    "exam": "Silver from Potosí was mass-produced through the mita and mercury amalgamation process, flowing to Europe and China via Seville and the Manila galleons; the influx of silver played a major role in raising European prices by 3 to 4 times.",
+    "link": "Next scene: People, crops, and germs travel with silver → Columbian Exchange",
+    "legend": [
+     "Silver flow",
+     "Spain",
+     "Portugal",
+     "Asian trading powers",
+     "Ottoman Empire"
+    ],
+    "pins": [
+     {
+      "name": "Potosí — Cerro Rico silver mine (1545)",
+      "short": "Potosí 1545",
+      "year": "1545",
+      "yearTxt": "Founded April 1, 1545 · Peak 1592",
+      "place": "Potosí (modern-day Bolivia)",
+      "people": "Inca miner legend (Diego Huallpa) · Francisco de Toledo",
+      "exam": "The Potosí Cerro Rico silver mine opened in 1545, and with the mita system and mercury amalgamation in 1573, production exploded, accounting for nearly half of the world's silver.",
+      "link": "Silver flowed to Arica/Lima → Panama → Seville, and to Acapulco → Manila → China."
+     },
+     {
+      "name": "Zacatecas silver mine (1546)",
+      "short": "Zacatecas 1546",
+      "year": "1546",
+      "yearTxt": "1546",
+      "place": "Zacatecas (Mexico)",
+      "people": "Spanish miners",
+      "exam": "Opened in 1546, Zacatecas became the center of Mexican silver production.",
+      "link": "The mercury amalgamation process spread from Pachuca greatly increased Mexican silver production."
+     },
+     {
+      "name": "Acapulco — Pacific port for the Manila galleon",
+      "short": "Acapulco 1571~",
+      "year": "1571",
+      "yearTxt": "1571 · First departure 1573",
+      "place": "Acapulco (Mexican Pacific coast)",
+      "people": "Miguel López de Legazpi · Andrés de Urdaneta",
+      "exam": "In 1565, Urdaneta opened the Pacific return route, and in 1573, the first Manila galleon departed Acapulco.",
+      "link": "Acapulco to Manila took 2~3 months, Manila to Acapulco took 4~6 months."
+     },
+     {
+      "name": "Manila — Manila galleon and silver to China",
+      "short": "Manila 1571",
+      "year": "1571",
+      "yearTxt": "Founded June 24, 1571 · 1573~1815",
+      "place": "Manila (Philippines)",
+      "people": "Miguel López de Legazpi",
+      "exam": "Founded Manila in 1571 and launched the Manila galleon from 1573, exchanging silver from Acapulco for Chinese silk and porcelain.",
+      "link": "The 1593 decree limited silver to 500,000 pesos per year, but smuggling was rampant."
+     },
+     {
+      "name": "Seville — Official gateway for silver",
+      "short": "Seville 1503~",
+      "year": "1503",
+      "yearTxt": "1503~ · Peak 1591~95",
+      "place": "Seville (Spain)",
+      "people": "Casa de Contratación (House of Trade)",
+      "exam": "Established the House of Trade in Seville in 1503, making it the official gateway for American silver.",
+      "link": "The influx of silver played a major role in raising European prices by 3 to 4 times (Price Revolution)."
+     }
+    ]
+   },
+   {
+    "no": 8,
+    "step": "Columbian Exchange",
+    "year": "1492~17C",
+    "tagYear": "1492~17th Century",
+    "chip": "Exchange and Cost",
+    "title": "Columbian Exchange — Potatoes, Corn, Horses, and Smallpox",
+    "headline": "Two-way exchange of crops, livestock, and germs → Indigenous population reduced by ~90% → 1518 Slave trade license → 12.5 million crossed the Atlantic",
+    "lede": "The Age of Discovery did not just exchange goods. Potatoes, corn, chili peppers, tomatoes, and cacao came from the Americas, while horses, cattle, wheat, and smallpox went from Europe. The indigenous population of the Americas, having no immunity, decreased by about 90% in about 100 years, and the African slave trade was opened to fill the labor shortage.",
+    "points": [
+     "Americas → Old World: Potato, corn, chili pepper, tomato, cacao, tobacco, sweet potato, cassava, peanut, turkey",
+     "Old World → Americas: Horse, cattle, pig, sheep, wheat, barley, rice, sugarcane / Smallpox, measles, influenza",
+     "Smallpox 1518~19 Caribbean → 1520 Mexico → 1524~25 Inca — Indigenous population 1492 50~60 million → 1650 5~6.5 million (approx. 90%↓)",
+     "1503 Encomienda → 1518.8.18 Charles V, license for 4,000 slaves to Lorenzo de Gorrevod → 1501~1866 approx. 12.5 million departed, 10.7 million arrived"
+    ],
+    "facts": [
+     [
+      "Indigenous people",
+      "1492 approx. 50~60 million → 1650 approx. 5~6.5 million (estimated ~90% decrease)"
+     ],
+     [
+      "Slave trade",
+      "Approx. 12.5 million departed · 10.7 million arrived (SlaveVoyages) — 16th century approx. 278,000"
+     ],
+     [
+      "Dining table",
+      "Potatoes and corn supported population growth in Europe and China in the 18th~19th centuries — Chili peppers in Joseon early 17th century, potatoes around 1824"
+     ]
+    ],
+    "exam": "The Columbian Exchange spread crops, livestock, and goods, bringing the world closer, but smallpox and forced labor reduced the indigenous population by about 90%, and 12.5 million Africans were taken as slaves.",
+    "link": "Conclusion of the Age of Discovery series — Next series is planned separately",
+    "legend": [
+     "Crops (Americas→)",
+     "Germs/Slave trade",
+     "Livestock/Wheat",
+     "Asian trading powers"
+    ],
+    "pins": [
+     {
+      "name": "Hispaniola · Mexico — Smallpox influx",
+      "short": "Smallpox 1518~20",
+      "year": "1518",
+      "yearTxt": "1518~1519 Caribbean · 1520 Mexico",
+      "place": "Hispaniola · Mexico",
+      "people": "Indigenous American communities",
+      "exam": "Smallpox entered the Caribbean in 1518~19 and spread to Mexico in 1520, marking the beginning of the sharp decline in the indigenous population.",
+      "link": "Measles, influenza, typhus, and malaria followed, spreading to the Inca in 1524~25."
+     },
+     {
+      "name": "Andes — Potato, sweet potato, cassava",
+      "short": "Andes Potato",
+      "year": "16th Century",
+      "yearTxt": "16th Century",
+      "place": "Andes (Peru/Bolivia)",
+      "people": "Andean indigenous communities",
+      "exam": "Andean potatoes, sweet potatoes, and cassava crossed to Europe and Asia, contributing to population growth in the 18th~19th centuries.",
+      "link": "Corn, chili peppers, tomatoes, and cacao also came from Mexico and Central America."
+     },
+     {
+      "name": "Mexico · Central America — Corn, tomato, cacao",
+      "short": "Corn/Cacao",
+      "year": "16th Century",
+      "yearTxt": "16th Century",
+      "place": "Mexico · Central America",
+      "people": "Mesoamerican indigenous communities",
+      "exam": "Corn, tomatoes, chili peppers, cacao, tobacco, beans, squash, and turkeys crossed to the Old World.",
+      "link": "From the Old World, horses, cattle, and wheat, along with smallpox and measles, crossed to the Americas."
+     },
+     {
+      "name": "Atlantic Slave Trade — 12.5 million",
+      "short": "Slave Trade 1518~",
+      "year": "1518",
+      "yearTxt": "1518 license ~ 1866",
+      "place": "Africa → Americas (Atlantic)",
+      "people": "Spanish royal family · Charles V · Lorenzo de Gorrevod",
+      "exam": "In 1518, Charles V granted Gorrevod a license to import 4,000 slaves; subsequently, 12.5 million departed Africa and 10.7 million arrived in the Americas.",
+      "link": "During the 16th century, it was about 278,000, and it surged in the 17th~19th centuries."
+     },
+     {
+      "name": "Europe · Asia — Spread of potato, corn, chili pepper",
+      "short": "Spread to Europe/Asia",
+      "year": "16~19th Century",
+      "yearTxt": "16~19th Century",
+      "place": "Europe · China · Joseon",
+      "people": "European/Asian farmers",
+      "exam": "Potatoes, corn, chili peppers, tobacco, and tomatoes spread to Europe and Asia, changing diets and populations.",
+      "link": "Chili peppers entered Joseon in the early 17th century, and potatoes around 1824."
+     }
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "labels": {
+   "portugal": "ポルトガル",
+   "spain": "スペイン",
+   "france": "フランス",
+   "england": "イングランド",
+   "hre": "神聖ローマ帝国",
+   "ottoman": "オスマン帝国",
+   "egypt": "エジプト",
+   "hungary": "ハンガリー",
+   "poland": "ポーランド",
+   "persia": "ペルシア",
+   "india": "インド",
+   "china": "中国(明)",
+   "japan": "日本",
+   "molucca": "モルッカ諸島",
+   "africa": "アフリカ",
+   "n_america": "北アメリカ",
+   "s_america": "南アメリカ",
+   "caribbean": "カリブ海",
+   "brazil": "ブラジル",
+   "andes": "アンデス",
+   "mexico": "メキシコ",
+   "europe": "ヨーロッパ",
+   "asia": "アジア",
+   "philippines": "フィリピン",
+   "cape": "喜望峰",
+   "westafrica": "西アフリカ",
+   "atlantic": "大西洋"
+  },
+  "sealabs": [
+   "大西洋",
+   "大西洋",
+   "太平洋",
+   "太平洋",
+   "インド洋",
+   "地中海",
+   "黒海",
+   "カリブ海"
+  ],
+  "flow": [
+   "コンスタンティノープル 1453",
+   "ポルトガル大西洋",
+   "コロンブス 1492",
+   "トルデシリャス 1494",
+   "ヴァスコ・ダ・ガマ 1498",
+   "世界一周 1522",
+   "銀の流出",
+   "コロンブスの交換"
+  ],
+  "fa": {
+   "por": "ポルトガル",
+   "spa": "スペイン",
+   "ott": "オスマン帝国",
+   "ott2": "オスマン1517年編入",
+   "asia": "アジア貿易勢力",
+   "silver": "銀の流出",
+   "demarc": "分界線",
+   "crop": "作物",
+   "germ": "病原菌・奴隷貿易",
+   "native": "先住民共同体"
+  },
+  "ui": {
+   "scene": "シーン",
+   "pinWord": "ピン",
+   "overview": "概要",
+   "pinbarAria": "このシーンのピン",
+   "keyPin": "主要ピン",
+   "keyTakeaways": "要点まとめ",
+   "next": "次へ",
+   "quotePreview": "名言字幕プレビュー",
+   "tapHint": "地図の番号ピンを押すと事件の説明が開きます",
+   "year": "年",
+   "place": "場所",
+   "people": "人物",
+   "legendHide": "凡例を隠す",
+   "mapAria": "大航海時代地図",
+   "widePlay": "再生",
+   "wideStop": "停止",
+   "wideRate": "倍速",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "コンスタンティノープル",
+     "東ローマ帝国の首都。1453年にオスマン帝国が陥落させた。"
+    ],
+    [
+     "メフメト2世",
+     "1453年にコンスタンティノープルを陥落させたオスマン帝国のスルタン。"
+    ],
+    [
+     "ルメリヒサル",
+     "ボスポラス海峡を統制するために1452年に建設されたオスマン帝国の要塞。"
+    ],
+    [
+     "ウルバン砲",
+     "1453年の包囲戦で城壁を破壊した巨大な大砲。"
+    ]
+   ],
+   "2": [
+    [
+     "エンリケ航海王子",
+     "ポルトガルの王子。アフリカ西海岸の探検を後援した。"
+    ],
+    [
+     "ボジャドール岬",
+     "1434年にジル・エアネスが通過したアフリカ西海岸の岬。"
+    ],
+    [
+     "喜望峰",
+     "1488年にディアスが到達したアフリカ南端の岬。"
+    ],
+    [
+     "キャラベル船",
+     "逆風でも航行可能な三角帆を備えた軽量の帆船。"
+    ]
+   ],
+   "3": [
+    [
+     "サンタフェ協約",
+     "1492年にコロンブスとカスティーリャ王室が結んだ航海契約。"
+    ],
+    [
+     "グアナハニ島",
+     "1492年10月12日にコロンブスが上陸したカリブ海の島。"
+    ],
+    [
+     "ラ・ナビダード",
+     "サンタ・マリア号が座礁した後に建設された最初のスペインの要塞。"
+    ],
+    [
+     "タイノ族",
+     "カリブ海の先住民。コロンブスの到着後に急激に減少した。"
+    ]
+   ],
+   "4": [
+    [
+     "トルデシリャス条約",
+     "1494年にスペインとポルトガルが世界を二分した条約。"
+    ],
+    [
+     "アレクサンデル6世",
+     "スペインとポルトガルの領土紛争を仲裁した教皇。"
+    ],
+    [
+     "分界線",
+     "トルデシリャス条約によりカーボベルデ諸島の西に引かれた境界線。"
+    ],
+    [
+     "サラゴサ条約",
+     "1529年にモルッカ諸島付近に改めて引かれたスペイン・ポルトガルの分界線。"
+    ]
+   ],
+   "5": [
+    [
+     "ヴァスコ・ダ・ガマ",
+     "1498年に喜望峰を回ってインドのカリカットに到達したポルトガルの航海士。"
+    ],
+    [
+     "カリカット",
+     "インド西海岸の香辛料港。ダ・ガマが到着した場所。"
+    ],
+    [
+     "マリンディ",
+     "インド洋航路を教えたアフリカ東海岸の港町。"
+    ],
+    [
+     "エルミナ",
+     "1482年にポルトガルが建設した西アフリカの金取引拠点。"
+    ]
+   ],
+   "6": [
+    [
+     "マゼラン",
+     "スペイン艦隊を率いて1519年に世界一周に出た航海士。"
+    ],
+    [
+     "エルカノ",
+     "マゼランの死後、艦隊を率いて1522年にスペインへ帰還した船長。"
+    ],
+    [
+     "マゼラン海峡",
+     "南アメリカ南端の海峡。1520年に艦隊が通過した。"
+    ],
+    [
+     "フィリピン",
+     "マゼランが1521年に死亡した群島。後にスペインの植民地となった。"
+    ]
+   ],
+   "7": [
+    [
+     "ポトシ",
+     "1545年に発見されたペルー副王領（現ボリビア）の銀山。"
+    ],
+    [
+     "セビリア",
+     "アメリカの銀をヨーロッパへ搬入したスペインの独占港。"
+    ],
+    [
+     "マニラ・ガレオン",
+     "アカプルコとマニラを往復した太平洋の銀輸送船。"
+    ],
+    [
+     "アカプルコ",
+     "メキシコ西海岸の港。マニラ銀貿易の出発地。"
+    ]
+   ],
+   "8": [
+    [
+     "コロンブスの交換",
+     "二つの大陸間で作物・家畜・病原菌が行き来したこと。"
+    ],
+    [
+     "天然痘",
+     "アメリカ先住民社会を崩壊させたヨーロッパ由来の伝染病。"
+    ],
+    [
+     "ジャガイモ",
+     "アンデスが原産の作物。ヨーロッパの人口を増やした主食となった。"
+    ],
+    [
+     "銀",
+     "ポトシなどで採掘された貴金属。世界貿易をつなぐ通貨となった。"
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "디아스 항로 1487~88": "ディアスの航路 1487~88",
+   "1492.8.3 출항": "1492.8.3 出航",
+   "1493.3.15 귀환": "1493.3.15 帰還",
+   "카브랄 1500": "カブラル 1500",
+   "1494 토르데시야스 선": "1494 トルデシリャス線",
+   "교황 칙서 1493": "教皇勅書 1493",
+   "1529 사라고사 선": "1529 サラゴサ線",
+   "다 가마 항로 1497~98": "ダ・ガマの航路 1497~98",
+   "귀환 1499 (2척·약 55명)": "帰還 1499 (2隻・約55名)",
+   "태평양 횡단 98일": "太平洋横断 98日",
+   "빅토리아호 귀환 1522.9.6": "ビクトリア号帰還 1522.9.6",
+   "포토시→세비야": "ポトシ→セビリア",
+   "은 → 중국": "銀 → 中国",
+   "유럽 물가 3~4배": "ヨーロッパ物価 3~4倍",
+   "감자·옥수수 → 아시아": "ジャガイモ・トウモロコシ → アジア",
+   "천연두·홍역": "天然痘・麻疹",
+   "말·소·밀": "馬・牛・小麦",
+   "노예무역 1,250만 명": "奴隷貿易 1,250万人"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "コンスタンティノープル",
+    "year": "1453",
+    "tagYear": "1453~1517",
+    "chip": "オスマン帝国の台頭",
+    "title": "1453 コンスタンティノープル陥落 — オスマン帝国の台頭と交易路の再編",
+    "headline": "1453.4.6 包囲 → 5.29 陥落(53日間) → オスマン、ボスポラス・黒海・エジプト(1517)の関門を掌握 — 交易路は閉ざされていなかった",
+    "lede": "オスマン帝国のメフメト2世が53日間の包囲の末にコンスタンティノープルを陥落させ、千年の帝国東ローマが滅亡した。しかし、オスマン帝国は交易路を遮断せず、税を課して開放し続けた。ポルトガルの大西洋進出は1453年以前から始まっていた。",
+    "points": [
+     "1453.4.6~5.29 53日間の包囲 — ウルバン砲で城壁を破壊し総攻撃、東ローマ滅亡",
+     "1452年 ルメリヒサル要塞でボスポラス海峡の通行を統制 · 4.22 艦船70余隻を陸路で金角湾に投入",
+     "交易は継続 — ベネチアと1454年協約・1479年条約、1475年カッファ、1517年マムルーク朝征服(エジプト)",
+     "通説の整理 — 1453~1498年の香辛料価格は顕著に上昇していない(Lybyer 1915)"
+    ],
+    "facts": [
+     [
+      "包囲",
+      "1453.4.6 ~ 5.29 (53日間) · 守備隊 約7,000~8,000 / 攻撃軍 約6万~10万(推定)"
+     ],
+     [
+      "大砲",
+      "ウルバン砲 — 長さ約9m、砲弾約500kg、射程約1.5km"
+     ],
+     [
+      "通説",
+      "大西洋探検は1415年のセウタ占領から — 1453年が起点ではない"
+     ]
+    ],
+    "exam": "1453年にオスマン帝国がコンスタンティノープルを陥落させ、ボスポラス・黒海・エジプトの関門を握ったが、交易は継続され、大西洋探検はそれ以前から進行中であった。",
+    "link": "次のシーン: ポルトガルの大西洋進出 — エンリケ航海王子とディアス → 喜望峰",
+    "legend": [
+     "オスマン帝国 (1453)",
+     "オスマン1517年編入",
+     "ポルトガル",
+     "スペイン(カスティーリャ)",
+     "アジア貿易勢力"
+    ],
+    "pins": [
+     {
+      "name": "コンスタンティノープル — 53日間の包囲と陥落",
+      "short": "コンスタンティノープル 1453",
+      "year": "1453",
+      "yearTxt": "1453年4月6日 ~ 5月29日 (53日間)",
+      "place": "コンスタンティノープル (現イスタンブール) · ボスポラス海峡",
+      "people": "メフメト2世 ↔ コンスタンティヌス11世",
+      "exam": "1453年4月6日に始まった53日間の包囲の末、5月29日にコンスタンティノープルが陥落し、東ローマ帝国が滅亡した。",
+      "link": "1452年にルメリヒサル要塞で海峡を封鎖し、4月22日に艦船70余隻を陸路で金角湾に送り込んだ。"
+     },
+     {
+      "name": "ベネチア — 1454年交易協約・1479年条約",
+      "short": "ベネチア 1454",
+      "year": "1454",
+      "yearTxt": "1454年 · 1479年",
+      "place": "ベネチア共和国",
+      "people": "オスマン帝国 · ベネチア",
+      "exam": "オスマン帝国は1454年にベネチアと交易協約を結んで関税を課し、交易を継続許可した。1479年の条約で特権を回復させた。",
+      "link": "交易路が途絶えたという通説とは異なり、地中海の香辛料取引は継続された。"
+     },
+     {
+      "name": "カッファ — 黒海の関門 (1475)",
+      "short": "カッファ 1475",
+      "year": "1475",
+      "yearTxt": "1475年",
+      "place": "カッファ (クリミア半島)",
+      "people": "オスマン帝国 · ジェノヴァ植民地",
+      "exam": "1475年にオスマン帝国がクリミア半島のカッファを占領し、黒海交易路の関門を掌握した。",
+      "link": "続いて1517年にマムルーク朝を征服し、シリア・エジプトの紅海関門まで手中に収める。"
+     },
+     {
+      "name": "エジプト — マムルーク朝征服 (1517)",
+      "short": "エジプト 1517",
+      "year": "1517",
+      "yearTxt": "1516~1517年",
+      "place": "アレクサンドリア · カイロ (マムルーク朝)",
+      "people": "セリム1世 ↔ マムルーク朝",
+      "exam": "1516~1517年にオスマン帝国がマムルーク朝を征服し、シリア・エジプトと紅海交易路を掌握した。",
+      "link": "香辛料の陸上交易の関門はオスマン帝国が握ったが、交易自体は関税を課して継続された。"
+     },
+     {
+      "name": "リスボン — 1415年セウタ、大西洋進出の始まり",
+      "short": "リスボン・セウタ 1415",
+      "year": "1415",
+      "yearTxt": "1415年8月",
+      "place": "セウタ (北アフリカ) · ポルトガル",
+      "people": "ジョアン1世 · エンリケ航海王子",
+      "exam": "ポルトガルは1415年にセウタを占領し、1453年のオスマン帝国の台頭以前から大西洋進出を開始していた。",
+      "link": "次のシーンでポルトガルはアフリカ西海岸を段階的に南下する。"
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "step": "ポルトガル大西洋",
+    "year": "1415~1488",
+    "tagYear": "1415~1488年",
+    "chip": "エンリケとディアス",
+    "title": "ポルトガルの大西洋進出 — エンリケ航海王子とディアス",
+    "headline": "1415 セウタ → 1434 ボジャドール岬 → 1444 ラゴス奴隷市場 → 1482 エルミナ・コンゴ川 → 1488 喜望峰到達",
+    "lede": "大航海時代は大西洋の端にある小さな国ポルトガルから始まった。エンリケ航海王子が航海士や造船工を後援してアフリカ西海岸を段階的に南下し、1488年にディアスがアフリカ南端の喜望峰に到達した。この航海は当初から奴隷貿易と共に行われた。",
+    "points": [
+     "1415 セウタ占領 · 1434 ジル・エアネス、ボジャドール岬通過 · 1444 ラゴスでアフリカ人235人を競売(エンリケの取り分1/5)",
+     "1482 エルミナ城(ディオゴ・デ・アザンブジャ) · コンゴ川到達(ディオゴ・カン) — 金・象牙・奴隷",
+     "1487.8 ディアス出航 → 1488.2 アフリカ南端モッセルベイ → 3.12 クワエホークで標柱 → 1488.12 帰還(約16ヶ月)",
+     "キャラベル船 — 逆風でも航行する三角帆の帆船 · アストロラーベ・天体暦で航路を蓄積"
+    ],
+    "facts": [
+     [
+      "エンリケ",
+      "1394~1460 · セウタ参戦後に探検を後援 — 「航海王子」の呼称は19世紀に普及"
+     ],
+     [
+      "ラゴス",
+      "1444.08 アフリカ人235人を競売 — エンリケが利益の1/5を受け取る"
+     ],
+     [
+      "ディアス",
+      "1487.8~1488.12 · キャラベル船2隻+補給船1隻 · 約16ヶ月"
+     ]
+    ],
+    "exam": "ポルトガルは1415年のセウタから始まり、アフリカ西海岸の拠点を段階的に南下して1488年にディアスが喜望峰に到達し、その過程で奴隷貿易が始まった。",
+    "link": "次のシーン: 喜望峰を越えた船がインドへ向かう間、スペインが西からアメリカに到達する",
+    "legend": [
+     "ポルトガル",
+     "スペイン(カスティーリャ)",
+     "オスマン帝国",
+     "アジア貿易勢力"
+    ],
+    "pins": [
+     {
+      "name": "セウタ占領 — アフリカ進出の始まり",
+      "short": "セウタ 1415",
+      "year": "1415",
+      "yearTxt": "1415年8月",
+      "place": "セウタ (北アフリカ)",
+      "people": "ジョアン1世 · 21歳のエンリケ航海王子",
+      "exam": "1415年にポルトガルがセウタを占領し、アフリカ進出の足がかりを作った。",
+      "link": "エンリケ航海王子はその後、アフリカ西海岸探検の後援者となる。"
+     },
+     {
+      "name": "ボジャドール岬 — 「死の岬」突破",
+      "short": "ボジャドール岬 1434",
+      "year": "1434",
+      "yearTxt": "1434年",
+      "place": "ボジャドール岬 (西サハラ沿岸)",
+      "people": "ジル・エアネス",
+      "exam": "1434年にジル・エアネスが数度の試みの末、ボジャドール岬を初めて通過した。",
+      "link": "その後、探検隊はアフリカ西海岸を次第に南下していく。"
+     },
+     {
+      "name": "ラゴス奴隷市場 — アフリカ人235人",
+      "short": "ラゴス 1444",
+      "year": "1444",
+      "yearTxt": "1444年8月",
+      "place": "ラゴス (ポルトガル南部)",
+      "people": "ランサロテ・デ・フレイタス遠征隊 · エンリケ航海王子",
+      "exam": "1444年にラゴスでアフリカ人235人が競売にかけられ、エンリケ航海王子は利益の1/5を受け取った。",
+      "link": "1455年の教皇ニコラウス5世の勅書「ロマヌス・ポンティフェクス」が西アフリカの征服・奴隷化を事実上許可する。"
+     },
+     {
+      "name": "エルミナ城 · コンゴ川 — 金・象牙・奴隷",
+      "short": "エルミナ・コンゴ 1482",
+      "year": "1482",
+      "yearTxt": "1482年",
+      "place": "エルミナ (ガーナ) · コンゴ川河口",
+      "people": "ディオゴ・デ・アザンブジャ · ディオゴ・カン",
+      "exam": "1482年にディオゴ・デ・アザンブジャがエルミナ城を建設し、ディオゴ・カンがコンゴ川に到達した。",
+      "link": "金・象牙・奴隷がポルトガルへ運ばれ、1485年のケープ・クロス標柱へとつながる。"
+     },
+     {
+      "name": "喜望峰 · モッセルベイ — アフリカ南端到達",
+      "short": "喜望峰 1488",
+      "year": "1488",
+      "yearTxt": "1488年2月 ~ 3月12日",
+      "place": "モッセルベイ · クワエホーク (南アフリカ)",
+      "people": "バルトロメウ・ディアス",
+      "exam": "1488年にディアスの艦隊がアフリカ南端のモッセルベイに到達し、クワエホークに最東端の標柱を立てて帰還した。",
+      "link": "次のシーン: 喜望峰を越えた船はインドへ、スペインは西の大西洋へ向かう。"
+     }
+    ],
+    "quote": {
+     "who": "クリストファー・コロンブス",
+     "role": "カスティーリャ王室総督",
+     "date": "1492.10.12",
+     "tag": "1492年航海日誌",
+     "cap": "1492.10.12 航海日誌の初上陸記録（ラス・カサスによる抄録10.11項目） · 前後の文脈を……でつないだ抜粋",
+     "lines": [
+      "彼らは我々に非常に好意的でした。暴力よりも穏やかな方法で信仰に導くのが",
+      "容易そうに見え、赤い帽子とガラス玉を与えました。……良い奴隷になるでしょう。"
+     ]
+    }
+   },
+   {
+    "no": 3,
+    "step": "コロンブス",
+    "year": "1492",
+    "tagYear": "1492~1493年",
+    "chip": "西回り航路",
+    "title": "1492 コロンブスの西回り航海 — 大西洋を渡った最初の航路",
+    "headline": "1492.8.3 パロス出航 → 9.6 ラ・ゴメラ → 10.12 グアナハニ島上陸 → 12.25 ラ・ナビダード → 1493.3.15 帰還",
+    "lede": "コロンブスは地球が小さく、アジアが近いと信じて西へ向かった。カナリア諸島のラ・ゴメラを離れて36日後の1492年10月12日未明、ピンタ号が陸地を発見した。彼は死ぬまでそこをインドだと信じていたが、翌年の2回目の航海から植民地経営が始まった。",
+    "points": [
+     "1492.4.17 サンタフェ協約 → 8.3 パロス出航: サンタ・マリア号・ピンタ号・ニーニャ号、約90名 → 9.6 ラ・ゴメラ出航",
+     "10.12 未明2時頃、ピンタ号が陸地を発見 — グアナハニ島上陸、「サン・サルバドル」と命名 (ルカヤ・タイノ文化圏)",
+     "10.28 キューバ · 12.5 ヒスパニョーラ島 · 12.25 サンタ・マリア号座礁 → ラ・ナビダード要塞に39名残留",
+     "1493.3.15 パロス帰還 → 9.25 第2次航海(17隻・約1,200~1,500名)から植民地経営、疾病・強制労働で先住民社会が崩壊"
+    ],
+    "facts": [
+     [
+      "第1次航海",
+      "3隻 · 約90名 · 1492.8.3 ~ 1493.3.15 (カナリア出航後36日)"
+     ],
+     [
+      "上陸",
+      "1492.10.12 グアナハニ島 — ヨーロッパ人初到達 (正確な島は論争中)"
+     ],
+     [
+      "脚注",
+      "ラス・カサスの抄録は10.11木曜日の項目に記録 — 同項目に「金曜日」上陸と記載"
+     ]
+    ],
+    "exam": "コロンブスは1492年10月12日にカリブ海のグアナハニ島に到達し、死ぬまでインドだと信じていた。2回目の航海から植民地化と強制労働が始まった。",
+    "link": "次のシーン: コロンブスの帰還の知らせがスペイン・ポルトガルの領土争いを引き起こす → トルデシリャス",
+    "legend": [
+     "スペイン(カスティーリャ)",
+     "ポルトガル",
+     "オスマン帝国",
+     "アジア貿易勢力"
+    ],
+    "pins": [
+     {
+      "name": "パロス出航 — サンタフェ協約",
+      "short": "パロス 1492.8.3",
+      "year": "1492",
+      "yearTxt": "1492年4月17日協約 · 8月3日出航",
+      "place": "サンタフェ(グラナダ) → パロス・デ・ラ・フロンテーラ",
+      "people": "クリストファー・コロンブス · イサベル1世 · フェルナンド2世",
+      "exam": "サンタフェ協約で総督・副王の職位と収益の1/10を約束され、1492年8月3日にパロスから3隻・約90名で出航した。",
+      "link": "9月6日にカナリア諸島のラ・ゴメラを離れ、西へ向かう。"
+     },
+     {
+      "name": "ラ・ゴメラ — カナリア出航",
+      "short": "ラ・ゴメラ 9.6",
+      "year": "1492",
+      "yearTxt": "1492年9月6日",
+      "place": "ラ・ゴメラ (カナリア諸島)",
+      "people": "コロンブス遠征隊",
+      "exam": "ラ・ゴメラを離れて36日後の10月12日未明に陸地に到達した(パロス出航からは70日)。",
+      "link": "10月10日に乗組員が帰還を求めたが、コロンブスが3日だけ待ってほしいと説得した。"
+     },
+     {
+      "name": "グアナハニ島上陸 — サン・サルバドル",
+      "short": "グアナハニ 1492.10.12",
+      "year": "1492",
+      "yearTxt": "1492年10月12日",
+      "place": "グアナハニ島 (バハマ諸島)",
+      "people": "ピンタ号 · ロドリゴ・デ・トリアナ · ルカヤ(タイノ文化圏)先住民",
+      "exam": "1492年10月12日未明にピンタ号が陸地を発見し、同日グアナハニ島に上陸してサン・サルバドルと命名した。",
+      "link": "コロンブスはここをインドだと信じ、先住民を「インディアン」と呼んだ。日誌には先住民6名を連れて帰ると記されている。"
+     },
+     {
+      "name": "ヒスパニョーラ島 · ラ・ナビダード",
+      "short": "ラ・ナビダード 1492.12",
+      "year": "1492",
+      "yearTxt": "1492年10月28日 · 12月5日 · 12月25日",
+      "place": "キューバ · ヒスパニョーラ島",
+      "people": "コロンブス遠征隊 · タイノ族先住民",
+      "exam": "キューバ(10.28)とヒスパニョーラ島(12.5)を経て、12月25日にサンタ・マリア号が座礁し、その残骸でラ・ナビダード要塞を築いて39名を残した。",
+      "link": "1493年1月16日に帰路につき、3月4日にリスボンに立ち寄った後、3月15日にパロスへ帰還する。"
+     },
+     {
+      "name": "アゾレス諸島経由の帰還",
+      "short": "帰還 1493.3.15",
+      "year": "1493",
+      "yearTxt": "1493年1月16日出航 ~ 3月15日",
+      "place": "アゾレス諸島 → リスボン → パロス",
+      "people": "コロンブス · ピンタ号(マルティン・アロンソ・ピンソン)",
+      "exam": "嵐を乗り越え、アゾレス諸島とリスボンを経て1493年3月15日にパロスへ帰還した。",
+      "link": "帰還の知らせがポルトガルとスペインの領土紛争を引き起こし、第4シーンの分界線へとつながる。"
+     }
+    ],
+    "quote": {
+     "who": "クリストファー・コロンブス",
+     "role": "カスティーリャ王室総督",
+     "date": "1492.10.12",
+     "tag": "1492年航海日誌",
+     "cap": "1492.10.12 航海日誌の初上陸記録（ラス・カサスによる抄録10.11項目） · 前後の文脈を……でつないだ抜粋",
+     "lines": [
+      "彼らは我々に非常に好意的でした。暴力よりも穏やかな方法で信仰に導くのが",
+      "容易そうに見え、赤い帽子とガラス玉を与えました。……良い奴隷になるでしょう。"
+     ]
+    }
+   },
+   {
+    "no": 4,
+    "step": "トルデシリャス",
+    "year": "1494",
+    "tagYear": "1493~1529年",
+    "chip": "世界を分かつ線",
+    "title": "1494 トルデシリャス条約 — スペイン・ポルトガルの世界分割",
+    "headline": "1493 教皇勅書 Inter caetera → 1494.6.7 トルデシリャス(カーボベルデ西370リーグ) → 1500 ブラジル東部 → 1529 サラゴサ",
+    "lede": "コロンブスの帰還後にポルトガルが反発すると、教皇アレクサンデル6世は1493年にアゾレス・カーボベルデ諸島の西100リーグに線を引いてスペイン側に有利な裁定を下した。ポルトガルはこれを受け入れず、スペインと直接交渉して1494年にカーボベルデ諸島の西370リーグを南北に引いた。東側はポルトガル、西側はスペインとした。",
+    "points": [
+     "1493.5.4 教皇アレクサンデル6世の勅書「インテル・カエテラ」 — アゾレス・カーボベルデ諸島の西100リーグ",
+     "1494.6.7 トルデシリャス条約 — カーボベルデ諸島の西370リーグ(約1,800~2,100km、西経46度付近)を南北の分界線とする",
+     "1500.4.22 カブラルのインド行き艦隊がブラジル東部(モンテ・パスコアール)に到達 — 線の東側のためポルトガル領",
+     "1529.4.22 サラゴサ条約 — モルッカ諸島の東297.5リーグに反対子午線を設定、ポルトガルが35万ドゥカートを支払う"
+    ],
+    "facts": [
+     [
+      "批准",
+      "署名 1494.6.7 · スペイン 7.2 · ポルトガル 9.5 · 教皇ユリウス2世承認 1506.1.24"
+     ],
+     [
+      "370リーグ",
+      "約1,800~2,100km · 西経46度付近 (リーグの長さ・基準島は条約に記載なし)"
+     ],
+     [
+      "限界",
+      "イギリス・フランス・オランダは認めず — 先住民は交渉の当事者ではなかった"
+     ]
+    ],
+    "exam": "1494年のトルデシリャス条約はカーボベルデ諸島の西370リーグを南北に引いて東をポルトガル、西をスペインとし、1529年のサラゴサ条約がモルッカ諸島の東に反対子午線を引いた。",
+    "link": "次のシーン: ポルトガルは「東側の半分」を根拠にアフリカ南端を回ってインドへ向かう → ダ・ガマ",
+    "legend": [
+     "ポルトガル",
+     "スペイン",
+     "オスマン帝国",
+     "アジア貿易勢力",
+     "分界線(1494・1529)"
+    ],
+    "pins": [
+     {
+      "name": "バチカン — 勅書「インテル・カエテラ」 (1493)",
+      "short": "バチカン 1493",
+      "year": "1493",
+      "yearTxt": "1493年5月4日",
+      "place": "ローマ (教皇庁)",
+      "people": "教皇アレクサンデル6世",
+      "exam": "教皇アレクサンデル6世は1493年の勅書で、アゾレス・カーボベルデ諸島の西100リーグより西と南の土地をスペインに割り当てた。",
+      "link": "ポルトガルは勅書を受け入れず、スペインと直接交渉に乗り出す。"
+     },
+     {
+      "name": "トルデシリャス条約 — 370リーグの分界線",
+      "short": "トルデシリャス 1494",
+      "year": "1494",
+      "yearTxt": "1494年6月7日",
+      "place": "トルデシリャス (スペイン)",
+      "people": "スペイン · ポルトガル両国代表",
+      "exam": "1494年に両国が直接交渉し、カーボベルデ諸島の西370リーグ(約1,800~2,100km、西経46度付近)を南北に引いて、東をポルトガル、西をスペインとした。",
+      "link": "この線はアメリカ東海岸とブラジルの突出部を分ける結果となった。"
+     },
+     {
+      "name": "ブラジル東部 — モンテ・パスコアール (1500)",
+      "short": "ブラジル 1500",
+      "year": "1500",
+      "yearTxt": "1500年4月22日",
+      "place": "モンテ・パスコアール (ブラジル東部沿岸)",
+      "people": "ペドロ・アルヴァレス・カブラル",
+      "exam": "1500年にカブラルのインド行き艦隊がブラジル東部に到達し、この地が分界線の東側であったためポルトガル領となった。",
+      "link": "偶然漂着したという説と、あらかじめ知っていたという説が対立している。"
+     },
+     {
+      "name": "カーボベルデ — 370リーグの基準点",
+      "short": "カーボベルデ 1494",
+      "year": "1494",
+      "yearTxt": "1494年6月7日基準",
+      "place": "カーボベルデ諸島 (大西洋)",
+      "people": "スペイン · ポルトガル両国代表",
+      "exam": "トルデシリャス条約はカーボベルデ諸島の西370リーグ(約1,800~2,100km、西経46度付近)を分界線と定めた。",
+      "link": "リーグの長さと基準となる島が定まっておらず、実際の線の位置は計算によって異なる。1524年のバダホス・エルバス会議は決裂した。"
+     },
+     {
+      "name": "サラゴサ条約 — モルッカ諸島の反対子午線 (1529)",
+      "short": "サラゴサ条約 1529",
+      "year": "1529",
+      "yearTxt": "1529年4月22日",
+      "place": "サラゴサ (スペイン) · モルッカ(マルク)諸島",
+      "people": "スペイン · ポルトガル",
+      "exam": "1529年のサラゴサ条約はモルッカ諸島の東297.5リーグに反対子午線を引いてモルッカ諸島をポルトガルに譲り、ポルトガルがスペインに35万ドゥカートを支払った。",
+      "link": "この線により、香辛料諸島のモルッカはポルトガル、太平洋の大部分はスペインの取り分となった。"
+     }
+    ]
+   },
+   {
+    "no": 5,
+    "step": "ダ・ガマ",
+    "year": "1497~1499",
+    "tagYear": "1497~1511年",
+    "chip": "インド航路",
+    "title": "ヴァスコ・ダ・ガマのインド航路 — アフリカ南端を回りカリカットへ",
+    "headline": "1497.7.8 リスボン出航(4隻・約170名) → 1497.11.22 喜望峰 → 1498.5.20 カリカット → 1499 帰還(2隻・約55名)",
+    "lede": "ヴァスコ・ダ・ガマは大西洋の真ん中を大きく迂回してアフリカ南端を越え、マリンディで得た航海士の案内でアラビア海を渡り、1498年5月20日にインド西海岸のカリカットに到達した。インド洋はすでに古くからの交易の海であり、ポルトガルは艦砲射撃で香辛料貿易を掌握していった。",
+    "points": [
+     "1497.7.8 リスボン(ベレン)出航 — 4隻・約170名 → 11.22 喜望峰通過、12.25 クリスマスに「ナタール」と命名",
+     "1498.4 マリンディ — モンスーンを知る航海士の案内でアラビア海を渡り5.20 カリカット到着、5.28 ザモリンに謁見",
+     "1499年帰還 — ベリオ号 7.10、ダ・ガマ 8.29頃 · 4隻170名中2隻・約55名",
+     "1510 ゴア占領 · 1511 マラッカ占領 — カルタス通行証と艦隊・要塞で交易を強制管理"
+    ],
+    "facts": [
+     [
+      "出航",
+      "1497.7.8 リスボン · サン・ガブリエル号、サン・ラファエル号、ベリオ号、補給船の4隻 · 約170名"
+     ],
+     [
+      "到着",
+      "1498.5.20 カリカット(現コジコデ) · ザモリン(サームドリ王)と面談"
+     ],
+     [
+      "帰還",
+      "2隻 · 約55名 · 1499年夏~初秋"
+     ]
+    ],
+    "exam": "ダ・ガマは1498年にアフリカ南端を回ってインドのカリカットに到達し、4隻170名のうち2隻55名だけが帰還した。ポルトガルはその後、ゴア・マラッカを占領して香辛料貿易を掌握した。",
+    "link": "次の場面: ポルトガルが東の道を押さえると、スペインは西の道へ乗り出す → マゼラン・エルカノ",
+    "legend": [
+     "ポルトガルの航路・拠点",
+     "オスマン帝国",
+     "アジアの交易勢力",
+     "スペイン"
+    ],
+    "pins": [
+     {
+      "name": "リスボン(ベレン)出航 — 4隻・約170名",
+      "short": "リスボン 1497.7.8",
+      "year": "1497",
+      "yearTxt": "1497年7月8日",
+      "place": "リスボン ベレン (ポルトガル)",
+      "people": "ヴァスコ・ダ・ガマ · バルトロメウ・ディアス(カーボベルデまで同行)",
+      "exam": "1497年7月8日、ダ・ガマが4隻・約170名でリスボンを出航した。",
+      "link": "大西洋の真ん中を大きく迂回する南大西洋航路(ヴォルタ・ド・マール)をとった。"
+     },
+     {
+      "name": "喜望峰 · ナタール — アフリカ南端",
+      "short": "喜望峰・ナタール 1497",
+      "year": "1497",
+      "yearTxt": "1497年11月22日 · 12月25日",
+      "place": "喜望峰 · ナタール (南アフリカ)",
+      "people": "ヴァスコ・ダ・ガマ遠征隊",
+      "exam": "1497年11月22日に喜望峰を通過し、クリスマスに到達した海岸を「ナタール(クリスマス)」と呼んだ。",
+      "link": "続いてモザンビークとモンバサを経てマリンディに到達する。"
+     },
+     {
+      "name": "マリンディ — モンスーンの航海士",
+      "short": "マリンディ 1498.4",
+      "year": "1498",
+      "yearTxt": "1498年4月",
+      "place": "マリンディ (東アフリカ)",
+      "people": "マリンディのスルタン · グジャラートの航海士",
+      "exam": "マリンディでモンスーンを知る航海士の案内を受け、アラビア海を23日間で渡った。",
+      "link": "インド洋はアラブ・グジャラート・マラバールの商人が古くから交易していた海だった。"
+     },
+     {
+      "name": "カリカット到着 — ザモリン謁見",
+      "short": "カリカット 1498.5.20",
+      "year": "1498",
+      "yearTxt": "1498年5月20日 (謁見 5.28 · 出航 8.29)",
+      "place": "カリカット (現コジコデ)",
+      "people": "ヴァスコ・ダ・ガマ ↔ ザモリン(サームドリ王)",
+      "exam": "1498年5月20日にカリカットに到着してザモリンに謁見したが、粗末な贈り物と関税問題で摩擦が生じ、8月29日に出航した。",
+      "link": "1502年の第2次遠征ではカリカットを砲撃し、1510年のゴア、1511年のマラッカへとつながる。"
+     },
+     {
+      "name": "ゴア(1510) · マラッカ(1511) — 香辛料貿易の掌握",
+      "short": "ゴア・マラッカ 1510~11",
+      "year": "1510",
+      "yearTxt": "1510年 · 1511年",
+      "place": "ゴア (インド) · マラッカ (マレー半島)",
+      "people": "アフォンソ・デ・アルブケルケ",
+      "exam": "ポルトガルは1510年にゴア、1511年にマラッカを占領し、カルタス通行証と艦隊で香辛料貿易を掌握した。",
+      "link": "同時期、スペインは西回りの世界一周航海を開始する。"
+     }
+    ],
+    "quote": {
+     "who": "偉人(ダ・ガマ遠征隊)",
+     "role": "インド カリカット · 「ホトイル」",
+     "date": "1498.05~06",
+     "tag": "遠征隊使節の回答",
+     "cap": "「ホトイル」(1497~99) — 実際の語り手は遠征隊が送った使節(ジョアン・ヌネス)の回答",
+     "lines": [
+      "私たちはキリスト教徒と香辛料を探しに来ました。"
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "世界一周",
+    "year": "1519~1522",
+    "tagYear": "1519~1522年",
+    "chip": "マゼラン・エルカノ",
+    "title": "1519~1522 マゼラン・エルカノ艦隊 — 初めて地球を一周",
+    "headline": "1519.9.20 サンルカル出航 → 1520.11.28 太平洋進出 → 1521.4.27 マクタン → 1522.9.6 ビクトリア号帰還",
+    "lede": "マゼランがスペイン王室の支援を受けて5隻・約270名を率いて西へ向かった。マゼラン海峡を越えて太平洋を渡る途中の1521年、フィリピンのマクタンで戦死し、部下のエルカノがビクトリア号1隻でインド洋と喜望峰を回り、1522年9月6日にスペインへ帰還した。",
+    "points": [
+     "1519.8.10 セビリア出航 → 9.20 サンルカル出航 — 5隻・約270名(ピガフェッタの記録では237名・名簿では239名)",
+     "1520.3.31~ サン・フリアンで越冬 — 反乱鎮圧、サンティアゴ号難破、サン・アントニオ号離脱",
+     "1520.10.21 マゼラン海峡入口 → 11.28 太平洋進出、98日間(3ヶ月20日)の無補給航海 — 壊血病で19名以上が死亡",
+     "1521.4.27 マクタンでマゼラン戦死 · 11.8 ティドレ到着 → 1522.9.6 ビクトリア号1隻帰還"
+    ],
+    "facts": [
+     [
+      "出航",
+      "1519.9.20 サンルカル・デ・バラメダ · 5隻 · 約270名"
+     ],
+     [
+      "帰還",
+      "1522.9.6 ビクトリア号1隻 · 18名(+モルッカ人3名) — エルカノ指揮"
+     ],
+     [
+      "後の帰還",
+      "カーボベルデで抑留された13名(ピガフェッタの記録)・トリニダード号の生存者4名 — 全体で30名余り"
+     ]
+    ],
+    "exam": "マゼラン・エルカノ艦隊は1519年に出航し、1522年にビクトリア号1隻で帰還して初めて地球を一周した。マゼランはマクタンで戦死し、270名のうちビクトリア号で生還したのは18名のみだった。",
+    "link": "次の場面: 銀と香辛料が行き交う航路が世界を一つに結ぶ → ポトシとマニラ・ガレオン",
+    "legend": [
+     "スペインの航路",
+     "ポルトガル",
+     "オスマン帝国",
+     "アジアの交易勢力"
+    ],
+    "pins": [
+     {
+      "name": "サンルカル出航 — 5隻・約270名",
+      "short": "サンルカル 1519.9.20",
+      "year": "1519",
+      "yearTxt": "1519年8月10日 セビリア · 9月20日 サンルカル",
+      "place": "サンルカル・デ・バラメダ (スペイン)",
+      "people": "フェルディナンド・マゼラン (スペイン王室カルロス1世の支援)",
+      "exam": "1519年9月20日、マゼランが5隻・約270名を率いてサンルカルを出航した。",
+      "link": "1520年3月にサン・フリアンで越冬して反乱を鎮圧し、マゼラン海峡を探して南下する。"
+     },
+     {
+      "name": "サン・フリアン — 越冬と反乱",
+      "short": "サン・フリアン 1520",
+      "year": "1520",
+      "yearTxt": "1520年3月31日 ~ 8月",
+      "place": "サン・フリアン (アルゼンチン)",
+      "people": "マゼラン · メンドーサ · ケサーダ",
+      "exam": "サン・フリアンで越冬中に反乱を鎮圧し、サンティアゴ号の難破とサン・アントニオ号の離脱を経験した。",
+      "link": "10月21日、ビルヘネス岬でマゼラン海峡の入口に到達する。"
+     },
+     {
+      "name": "マゼラン海峡 — 太平洋進出",
+      "short": "マゼラン海峡 1520",
+      "year": "1520",
+      "yearTxt": "1520年10月21日 ~ 11月28日",
+      "place": "マゼラン海峡 (南米南端)",
+      "people": "フェルディナンド・マゼラン",
+      "exam": "1520年11月28日、マゼラン海峡を抜けて太平洋に入り、その後98日間、新鮮な食料なしで航海した。",
+      "link": "1521年3月6日にグアム、3月16日にサマール(フィリピン)に到達する。"
+     },
+     {
+      "name": "マクタン · セブ — マゼラン戦死",
+      "short": "マクタン 1521.4.27",
+      "year": "1521",
+      "yearTxt": "1521年4月27日 · 5月1日",
+      "place": "マクタン · セブ (フィリピン)",
+      "people": "マゼラン ↔ ラプ＝ラプ首長",
+      "exam": "1521年4月27日のマクタンの戦いでマゼランが戦死し、5月1日にセブでスペイン人約27名が虐殺された。",
+      "link": "残った艦隊は11月8日にモルッカ諸島のティドレに到達し、丁子(クローブ)を積み込んだ。"
+     },
+     {
+      "name": "ティドレ — ビクトリア号出航",
+      "short": "ティドレ 1521.11.8",
+      "year": "1521",
+      "yearTxt": "1521年11月8日到着 · 12月21日出航",
+      "place": "ティドレ (モルッカ諸島)",
+      "people": "フアン・セバスティアン・エルカノ · アントニオ・ピガフェッタ",
+      "exam": "1521年11月8日にティドレに到達して丁子を積み、12月21日にエルカノがビクトリア号で出航し、1522年9月6日にスペインへ帰還した。",
+      "link": "トリニダード号は残され、ビクトリア号のみがインド洋と喜望峰を回って帰還した。"
+     }
+    ],
+    "quote": {
+     "who": "アントニオ・ピガフェッタ",
+     "role": "マゼラン遠征隊の記録者 · 生存者18名のうちの1名",
+     "date": "1520.11.28",
+     "tag": "航海日誌",
+     "cap": "1520.11.28 「最初の一周航海報告書」 — 太平洋進出当日、抜粋",
+     "lines": [
+      "私たちは3ヶ月と20日間、新鮮な食料なしで航海しました。",
+      "ビスケットは虫が食い荒らした粉で、帆柱に巻かれた牛革まで食べなければなりませんでした。"
+     ]
+    }
+   },
+   {
+    "no": 7,
+    "step": "銀の流れ",
+    "year": "1545~17C",
+    "tagYear": "1545~17世紀",
+    "chip": "ポトシの銀",
+    "title": "新大陸の銀の流れ — ポトシからセビリア・マニラ・中国まで",
+    "headline": "1545 ポトシ銀山 → 1573 ミタ・水銀アマルガム法 → 1571 マニラ → 1573 マニラ・ガレオン: 銀はセビリアと中国へ",
+    "lede": "1545年、今日のボリビアにあるポトシで巨大な銀山セロ・リコが発見された。1570年代に水銀アマルガム法と強制労働のミタが導入されると生産が爆発し、16世紀後半から17世紀初頭にかけて世界の銀の半分近くがポトシから産出されたと推定される。銀は大西洋を通ってセビリアへ、太平洋を通ってアカプルコ→マニラ→中国へと流れた。",
+    "points": [
+     "1545.4.1 ポトシ開山 · 1546 サカテカス → 1571~73 水銀アマルガム法、1573 ミタ(年13,000~13,500名を強制動員)",
+     "1592年ピーク時710万オンス · 1611年ポトシ人口約16万 · 1570~1610年代に世界の銀の半分近く(推定)",
+     "1565 ウルダネータの帰還航路 → 1571.6.24 マニラ建設 → 1573 初のマニラ・ガレオン(1815年まで) — アカプルコの銀が中国の絹・陶磁器に",
+     "1593年法令で公式限度を年50万ペソ(約12.5t)と規定 — 実際は年100~130tと推定、密輸が横行"
+    ],
+    "facts": [
+     [
+      "ポトシ",
+      "1545.4.1 セロ・リコ(標高約4,000m) · 1592年ピーク時710万オンス"
+     ],
+     [
+      "ミタ",
+      "1573年トレド副王が施行 · 年13,000~13,500人の先住民を強制動員"
+     ],
+     [
+      "流入",
+      "大西洋 約16,900トン(1551~1660) · 太平洋 年100~130tと推定(1600年前後)"
+     ]
+    ],
+    "exam": "ポトシの銀がミタと水銀アマルガム法で大量生産され、セビリアとマニラ・ガレオンを経てヨーロッパと中国へ流れ、その銀の流入が大きな要因となってヨーロッパの物価は3~4倍に上昇した。",
+    "link": "次の場面: 銀とともに人・作物・病原菌が行き交う → コロンブスの交換",
+    "legend": [
+     "銀の流れ",
+     "スペイン",
+     "ポルトガル",
+     "アジアの交易勢力",
+     "オスマン帝国"
+    ],
+    "pins": [
+     {
+      "name": "ポトシ — セロ・リコ銀山 (1545)",
+      "short": "ポトシ 1545",
+      "year": "1545",
+      "yearTxt": "1545年4月1日建設 · 1592年ピーク",
+      "place": "ポトシ (今日のボリビア)",
+      "people": "インカの鉱夫の伝承(ディエゴ・ワルパ) · フランシスコ・デ・トレド",
+      "exam": "1545年にポトシのセロ・リコ銀山が発見され、1573年のミタ制度と水銀アマルガム法で生産が爆発し、世界の銀の半分近くを産出した。",
+      "link": "銀はアリカ・リマ→パナマ→セビリアへ、そしてアカプルコ→マニラ→中国へと流れた。"
+     },
+     {
+      "name": "サカテカス銀山 (1546)",
+      "short": "サカテカス 1546",
+      "year": "1546",
+      "yearTxt": "1546年",
+      "place": "サカテカス (メキシコ)",
+      "people": "スペインの鉱夫たち",
+      "exam": "1546年に発見されたサカテカスは、メキシコの銀生産の中心となった。",
+      "link": "パチューカで広まった水銀アマルガム法がメキシコの銀生産を大幅に増加させた。"
+     },
+     {
+      "name": "アカプルコ — マニラ・ガレオンの太平洋港",
+      "short": "アカプルコ 1571~",
+      "year": "1571",
+      "yearTxt": "1571年 · 1573年初出航",
+      "place": "アカプルコ (メキシコ太平洋沿岸)",
+      "people": "ミゲル・ロペス・デ・レガスピ · アンドレス・デ・ウルダネータ",
+      "exam": "1565年にウルダネータが太平洋の帰還航路を開拓し、1573年に初のマニラ・ガレオンがアカプルコを出航した。",
+      "link": "アカプルコ→マニラは2~3ヶ月、マニラ→アカプルコは4~6ヶ月を要した。"
+     },
+     {
+      "name": "マニラ — マニラ・ガレオンと銀の中国行き",
+      "short": "マニラ 1571",
+      "year": "1571",
+      "yearTxt": "1571年6月24日建設 · 1573~1815",
+      "place": "マニラ (フィリピン)",
+      "people": "ミゲル・ロペス・デ・レガスピ",
+      "exam": "1571年にマニラを建設し、1573年からマニラ・ガレオンを運航して、アカプルコの銀を中国の絹・陶磁器と交換した。",
+      "link": "1593年の法令で銀の輸出を年50万ペソに制限したが、密輸が横行した。"
+     },
+     {
+      "name": "セビリア — 銀の公式窓口",
+      "short": "セビリア 1503~",
+      "year": "1503",
+      "yearTxt": "1503年 ~ · 1591~95年ピーク",
+      "place": "セビリア (スペイン)",
+      "people": "カサ・デ・コントラタシオン (インディアス貿易院)",
+      "exam": "1503年にセビリアにインディアス貿易院を置き、アメリカ銀の公式窓口とした。",
+      "link": "その銀の流入が大きな要因となってヨーロッパの物価を3~4倍に押し上げた(価格革命)。"
+     }
+    ]
+   },
+   {
+    "no": 8,
+    "step": "コロンブスの交換",
+    "year": "1492~17C",
+    "tagYear": "1492~17世紀",
+    "chip": "交換と代償",
+    "title": "コロンブスの交換 — ジャガイモ・トウモロコシ・馬、そして天然痘",
+    "headline": "作物・家畜・病原菌の双方向交換 → 先住民人口約90%減少 → 1518 奴隷貿易免許 → 1,250万人が大西洋を横断",
+    "lede": "大航海時代は商品だけを交換したのではない。アメリカからジャガイモ・トウモロコシ・トウガラシ・トマト・カカオが伝わり、ヨーロッパから馬・牛・小麦と天然痘が伝わった。免疫のなかったアメリカ先住民の人口は100年余りで約90%減少し、減少した労働力を補うためにアフリカの奴隷貿易が始まった。",
+    "points": [
+     "アメリカ → 旧大陸: ジャガイモ・トウモロコシ・トウガラシ・トマト・カカオ・タバコ・サツマイモ・キャッサバ・ピーナッツ・七面鳥",
+     "旧大陸 → アメリカ: 馬・牛・豚・羊・小麦・大麦・米・サトウキビ / 天然痘・麻疹・インフルエンザ",
+     "天然痘 1518~19 カリブ → 1520 メキシコ → 1524~25 インカ — 先住民人口 1492年 5,000~6,000万 → 1650年 500~650万(約90%↓)",
+     "1503 エンコミエンダ → 1518.8.18 カール5世、ロレンソ・デ・ゴレボドに奴隷4,000人の免許 → 1501~1866 約1,250万人が出航・1,070万人が到着"
+    ],
+    "facts": [
+     [
+      "先住民",
+      "1492年 約5,000~6,000万 → 1650年 約500~650万 (約90%減少と推定)"
+     ],
+     [
+      "奴隷貿易",
+      "約1,250万人が出航 · 1,070万人が到着 (SlaveVoyages) — 16世紀は約27.8万人"
+     ],
+     [
+      "食卓",
+      "ジャガイモ・トウモロコシは18~19世紀のヨーロッパ・中国の人口増加を支えた — 朝鮮にはトウガラシが17世紀初頭、ジャガイモが1824年頃"
+     ]
+    ],
+    "exam": "コロンブスの交換により作物・家畜・文物が広まり世界は近くなったが、天然痘と強制労働により先住民人口が約90%減少し、アフリカの人々1,250万人が奴隷として連行された。",
+    "link": "大航海時代編終了 — 次編は別途企画",
+    "legend": [
+     "作物 (アメリカ→)",
+     "病原菌・奴隷貿易",
+     "家畜・小麦",
+     "アジアの交易勢力"
+    ],
+    "pins": [
+     {
+      "name": "ヒスパニョーラ・メキシコ — 天然痘の流入",
+      "short": "天然痘 1518~20",
+      "year": "1518",
+      "yearTxt": "1518~1519年 カリブ · 1520年 メキシコ",
+      "place": "ヒスパニョーラ · メキシコ",
+      "people": "アメリカ先住民コミュニティ",
+      "exam": "天然痘が1518~19年にカリブ諸島に入り、1520年にメキシコへ広がって先住民人口激減の始まりとなった。",
+      "link": "麻疹・インフルエンザ・チフス・マラリアが続き、1524~25年にはインカへ広がった。"
+     },
+     {
+      "name": "アンデス — ジャガイモ・サツマイモ・キャッサバ",
+      "short": "アンデスのジャガイモ",
+      "year": "16世紀",
+      "yearTxt": "16世紀",
+      "place": "アンデス (ペルー・ボリビア)",
+      "people": "アンデス先住民コミュニティ",
+      "exam": "アンデスのジャガイモ・サツマイモ・キャッサバがヨーロッパとアジアへ渡り、18~19世紀の人口増加に寄与した。",
+      "link": "トウモロコシ・トウガラシ・トマト・カカオもメキシコと中米から渡った。"
+     },
+     {
+      "name": "メキシコ・中米 — トウモロコシ・トマト・カカオ",
+      "short": "トウモロコシ・カカオ",
+      "year": "16世紀",
+      "yearTxt": "16世紀",
+      "place": "メキシコ · 中米",
+      "people": "メソアメリカ先住民コミュニティ",
+      "exam": "トウモロコシ・トマト・トウガラシ・カカオ・タバコ・豆・カボチャ・七面鳥が旧大陸へ渡った。",
+      "link": "旧大陸からは馬・牛・小麦とともに天然痘・麻疹がアメリカへ渡った。"
+     },
+     {
+      "name": "大西洋奴隷貿易 — 1,250万人",
+      "short": "奴隷貿易 1518~",
+      "year": "1518",
+      "yearTxt": "1518年免許 ~ 1866年",
+      "place": "アフリカ → アメリカ (大西洋)",
+      "people": "スペイン王室 · カール5世 · ロレンソ・デ・ゴレボド",
+      "exam": "1518年にカール5世がゴレボドに奴隷4,000人の輸入免許を与え、その後1,250万人がアフリカから出航し、1,070万人がアメリカに到着した。",
+      "link": "16世紀の1世紀間は約27.8万人で、17~19世紀に急増した。"
+     },
+     {
+      "name": "ヨーロッパ・アジア — ジャガイモ・トウモロコシ・トウガラシの拡散",
+      "short": "ヨーロッパ・アジア伝播",
+      "year": "16~19世紀",
+      "yearTxt": "16~19世紀",
+      "place": "ヨーロッパ · 中国 · 朝鮮",
+      "people": "ヨーロッパ・アジアの農民たち",
+      "exam": "ジャガイモ・トウモロコシ・トウガラシ・タバコ・トマトがヨーロッパとアジアに広まり、食生活と人口を変えた。",
+      "link": "朝鮮にはトウガラシが17世紀初頭、ジャガイモが1824年頃に入った。"
+     }
+    ]
+   }
+  ]
+ },
+ "zh-TW": {
+  "labels": {
+   "portugal": "葡萄牙",
+   "spain": "西班牙",
+   "france": "法國",
+   "england": "英格蘭",
+   "hre": "神聖羅馬帝國",
+   "ottoman": "奧斯曼帝國",
+   "egypt": "埃及",
+   "hungary": "匈牙利",
+   "poland": "波蘭",
+   "persia": "波斯",
+   "india": "印度",
+   "china": "中國(明)",
+   "japan": "日本",
+   "molucca": "摩鹿加群島",
+   "africa": "非洲",
+   "n_america": "北美洲",
+   "s_america": "南美洲",
+   "caribbean": "加勒比海",
+   "brazil": "巴西",
+   "andes": "安地斯山脈",
+   "mexico": "墨西哥",
+   "europe": "歐洲",
+   "asia": "亞洲",
+   "philippines": "菲律賓",
+   "cape": "好望角",
+   "westafrica": "西非",
+   "atlantic": "大西洋"
+  },
+  "sealabs": [
+   "大西洋",
+   "大西洋",
+   "太平洋",
+   "太平洋",
+   "印度洋",
+   "地中海",
+   "黑海",
+   "加勒比海"
+  ],
+  "flow": [
+   "君士坦丁堡 1453",
+   "葡萄牙大西洋",
+   "哥倫布 1492",
+   "托德西利亞斯 1494",
+   "達伽馬 1498",
+   "環球航行 1522",
+   "白銀流動",
+   "哥倫布交換"
+  ],
+  "fa": {
+   "por": "葡萄牙",
+   "spa": "西班牙",
+   "ott": "奧斯曼帝國",
+   "ott2": "奧斯曼 1517 併入",
+   "asia": "亞洲貿易勢力",
+   "silver": "白銀流動",
+   "demarc": "分界線",
+   "crop": "作物",
+   "germ": "病菌與奴隸貿易",
+   "native": "原住民社群"
+  },
+  "ui": {
+   "scene": "場景",
+   "pinWord": "圖釘",
+   "overview": "概覽",
+   "pinbarAria": "此場景的圖釘",
+   "keyPin": "核心圖釘",
+   "keyTakeaways": "重點整理",
+   "next": "繼續",
+   "quotePreview": "名言字幕預覽",
+   "tapHint": "點擊地圖上的數字圖釘以開啟事件說明",
+   "year": "年份",
+   "place": "地點",
+   "people": "人物",
+   "legendHide": "隱藏圖例",
+   "mapAria": "大航海時代地圖",
+   "widePlay": "播放",
+   "wideStop": "停止",
+   "wideRate": "倍速",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "君士坦丁堡",
+     "東羅馬帝國首都。1453年被奧斯曼帝國攻陷。"
+    ],
+    [
+     "穆罕默德二世",
+     "1453年攻陷君士坦丁堡的奧斯曼蘇丹。"
+    ],
+    [
+     "魯梅利希薩爾",
+     "1452年為控制博斯普魯斯海峽而建立的奧斯曼要塞。"
+    ],
+    [
+     "烏爾班大砲",
+     "1453年圍城戰中摧毀城牆的大型大砲。"
+    ]
+   ],
+   "2": [
+    [
+     "恩里克王子",
+     "葡萄牙的航海王子。資助了非洲西海岸的探險。"
+    ],
+    [
+     "博哈多爾角",
+     "1434年由吉爾·埃阿尼什通過的非洲西海岸海角。"
+    ],
+    [
+     "好望角",
+     "1488年迪亞斯抵達的非洲南端海角。"
+    ],
+    [
+     "卡拉維爾帆船",
+     "裝備三角帆，能在逆風中航行的輕型帆船。"
+    ]
+   ],
+   "3": [
+    [
+     "聖塔菲協定",
+     "1492年哥倫布與卡斯蒂利亞王室簽訂的航海合約。"
+    ],
+    [
+     "瓜納哈尼島",
+     "1492年10月12日哥倫布登陸的加勒比海島嶼。"
+    ],
+    [
+     "拉納維達",
+     "聖塔瑪麗亞號擱淺後建立的第一座西班牙要塞。"
+    ],
+    [
+     "泰諾人",
+     "加勒比海的原住民。哥倫布抵達後人口急劇減少。"
+    ]
+   ],
+   "4": [
+    [
+     "托德西利亞斯條約",
+     "1494年西班牙與葡萄牙瓜分世界的條約。"
+    ],
+    [
+     "亞歷山大六世",
+     "調解西班牙與葡萄牙領土爭端的教宗。"
+    ],
+    [
+     "分界線",
+     "根據托德西利亞斯條約，在維德角群島以西劃定的界線。"
+    ],
+    [
+     "薩拉戈薩條約",
+     "1529年於摩鹿加群島附近重新劃定的西班牙與葡萄牙分界線。"
+    ]
+   ],
+   "5": [
+    [
+     "達伽馬",
+     "1498年繞過好望角抵達印度卡利卡特的葡萄牙航海家。"
+    ],
+    [
+     "卡利卡特",
+     "印度西海岸的香料港口。達伽馬抵達的地方。"
+    ],
+    [
+     "馬林迪",
+     "指引印度洋航線的非洲東海岸港口城市。"
+    ],
+    [
+     "埃爾米納",
+     "1482年葡萄牙建立的西非黃金貿易基地。"
+    ]
+   ],
+   "6": [
+    [
+     "麥哲倫",
+     "率領西班牙艦隊於1519年開始環球航行的航海家。"
+    ],
+    [
+     "埃爾卡諾",
+     "麥哲倫死後率領艦隊於1522年返回西班牙的船長。"
+    ],
+    [
+     "麥哲倫海峽",
+     "南美洲南端的海峽。1520年艦隊通過此處。"
+    ],
+    [
+     "菲律賓",
+     "麥哲倫於1521年喪生的群島。後來成為西班牙殖民地。"
+    ]
+   ],
+   "7": [
+    [
+     "波托西",
+     "1545年發現的秘魯副王區（現玻利維亞）銀礦山。"
+    ],
+    [
+     "塞維亞",
+     "將美洲白銀運往歐洲的西班牙壟斷港口。"
+    ],
+    [
+     "馬尼拉大帆船",
+     "往返於阿卡普爾科與馬尼拉之間的太平洋白銀運輸船。"
+    ],
+    [
+     "阿卡普爾科",
+     "墨西哥西海岸的港口。馬尼拉白銀貿易的起點。"
+    ]
+   ],
+   "8": [
+    [
+     "哥倫布交換",
+     "兩個大陸之間作物、牲畜與病菌的交流現象。"
+    ],
+    [
+     "天花",
+     "從歐洲傳入，摧毀美洲原住民社會的傳染病。"
+    ],
+    [
+     "馬鈴薯",
+     "原產於安地斯山脈的作物。成為增加歐洲人口的主食。"
+    ],
+    [
+     "白銀",
+     "從波托西等地開採的貴金屬。成為連接全球貿易的貨幣。"
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "디아스 항로 1487~88": "迪亞斯航線 1487~88",
+   "1492.8.3 출항": "1492.8.3 出航",
+   "1493.3.15 귀환": "1493.3.15 返航",
+   "카브랄 1500": "卡布拉爾 1500",
+   "1494 토르데시야스 선": "1494 托德西利亞斯線",
+   "교황 칙서 1493": "教宗詔書 1493",
+   "1529 사라고사 선": "1529 薩拉戈薩線",
+   "다 가마 항로 1497~98": "達伽馬航線 1497~98",
+   "귀환 1499 (2척·약 55명)": "返航 1499 (2艘·約 55人)",
+   "태평양 횡단 98일": "橫渡太平洋 98天",
+   "빅토리아호 귀환 1522.9.6": "維多利亞號返航 1522.9.6",
+   "포토시→세비야": "波托西→塞維亞",
+   "은 → 중국": "白銀 → 中國",
+   "유럽 물가 3~4배": "歐洲物價 3~4倍",
+   "감자·옥수수 → 아시아": "馬鈴薯·玉米 → 亞洲",
+   "천연두·홍역": "天花·麻疹",
+   "말·소·밀": "馬·牛·小麥",
+   "노예무역 1,250만 명": "奴隸貿易 1,250萬人"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "君士坦丁堡",
+    "year": "1453",
+    "tagYear": "1453~1517",
+    "chip": "奧斯曼的崛起",
+    "title": "1453 君士坦丁堡陷落 — 奧斯曼的崛起與貿易路線的重組",
+    "headline": "1453.4.6 圍城 → 5.29 陷落(53天) → 奧斯曼掌握博斯普魯斯、黑海、埃及(1517)門戶 — 貿易路線依然開放",
+    "lede": "奧斯曼的穆罕默德二世在53天的圍城後攻陷君士坦丁堡，千年帝國東羅馬滅亡。然而，奧斯曼並未封鎖貿易路線，而是透過徵稅使其保持開放，且葡萄牙對大西洋的探索早在1453年之前就已開始。",
+    "points": [
+     "1453.4.6~5.29 53天圍城 — 以烏爾班大砲摧毀城牆並發動總攻，東羅馬滅亡",
+     "1452 建立魯梅利希薩爾要塞控制博斯普魯斯海峽 · 4.22 將70多艘戰艦經陸路運入金角灣",
+     "貿易持續 — 與威尼斯簽訂1454年協定、1479年條約，1475年佔領卡法，1517年征服馬木留克（埃及）",
+     "通說整理 — 1453~1498年間香料價格並未顯著上漲 (Lybyer 1915)"
+    ],
+    "facts": [
+     [
+      "圍城",
+      "1453.4.6 ~ 5.29 (53天) · 守軍約 7,000~8,000 / 攻軍約 6萬~10萬(估計)"
+     ],
+     [
+      "大砲",
+      "烏爾班大砲 — 長約 9m，砲彈約 500kg，射程約 1.5km"
+     ],
+     [
+      "通說",
+      "大西洋探險始於1415年佔領休達 — 1453年並非起點"
+     ]
+    ],
+    "exam": "1453年奧斯曼攻陷君士坦丁堡並掌握博斯普魯斯、黑海與埃及的門戶，但貿易持續進行，且大西洋探險在此之前就已展開。",
+    "link": "下一場景：葡萄牙的大西洋進軍 — 恩里克與迪亞斯 → 好望角",
+    "legend": [
+     "奧斯曼帝國 (1453)",
+     "奧斯曼 1517 併入",
+     "葡萄牙",
+     "西班牙(卡斯蒂利亞)",
+     "亞洲貿易勢力"
+    ],
+    "pins": [
+     {
+      "name": "君士坦丁堡 — 53天圍城與陷落",
+      "short": "君士坦丁堡 1453",
+      "year": "1453",
+      "yearTxt": "1453年4月6日 ~ 5月29日 (53天)",
+      "place": "君士坦丁堡 (現伊斯坦堡) · 博斯普魯斯海峽",
+      "people": "穆罕默德二世 ↔ 君士坦丁十一世",
+      "exam": "1453年4月6日開始的53天圍城戰，於5月29日君士坦丁堡陷落，東羅馬帝國滅亡。",
+      "link": "1452年以魯梅利希薩爾要塞封鎖海峽，4月22日將70多艘戰艦經陸路運入金角灣。"
+     },
+     {
+      "name": "威尼斯 — 1454 貿易協定·1479 條約",
+      "short": "威尼斯 1454",
+      "year": "1454",
+      "yearTxt": "1454年 · 1479年",
+      "place": "威尼斯共和國",
+      "people": "奧斯曼帝國 · 威尼斯",
+      "exam": "奧斯曼於1454年與威尼斯簽訂貿易協定並徵收關稅，允許貿易繼續，並於1479年透過條約恢復其特權。",
+      "link": "與貿易路線中斷的通說相反，地中海香料貿易持續進行。"
+     },
+     {
+      "name": "卡法 — 黑海門戶 (1475)",
+      "short": "卡法 1475",
+      "year": "1475",
+      "yearTxt": "1475年",
+      "place": "卡法 (克里米亞半島)",
+      "people": "奧斯曼帝國 · 熱那亞殖民地",
+      "exam": "1475年奧斯曼佔領克里米亞半島的卡法，掌握了黑海貿易路線的門戶。",
+      "link": "隨後於1517年征服馬木留克蘇丹國，將敘利亞與埃及的紅海門戶納入手中。"
+     },
+     {
+      "name": "埃及 — 征服馬木留克 (1517)",
+      "short": "埃及 1517",
+      "year": "1517",
+      "yearTxt": "1516~1517年",
+      "place": "亞歷山大港 · 開羅 (馬木留克蘇丹國)",
+      "people": "塞利姆一世 ↔ 馬木留克蘇丹國",
+      "exam": "1516~1517年奧斯曼征服馬木留克蘇丹國，掌握了敘利亞、埃及與紅海貿易路線。",
+      "link": "雖然香料陸路貿易的門戶由奧斯曼掌握，但貿易本身透過徵稅持續進行。"
+     },
+     {
+      "name": "里斯本 — 1415 休達，大西洋進軍的起點",
+      "short": "里斯本·休達 1415",
+      "year": "1415",
+      "yearTxt": "1415年8月",
+      "place": "休達 (北非) · 葡萄牙",
+      "people": "若昂一世 · 恩里克王子",
+      "exam": "葡萄牙於1415年佔領休達，在1453年奧斯曼崛起之前就已開始大西洋進軍。",
+      "link": "下一場景中，葡萄牙將一步步向非洲西海岸推進。"
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "step": "葡萄牙大西洋",
+    "year": "1415~1488",
+    "tagYear": "1415~1488年",
+    "chip": "恩里克與迪亞斯",
+    "title": "葡萄牙的大西洋進軍 — 恩里克與迪亞斯",
+    "headline": "1415 休達 → 1434 博哈多爾角 → 1444 拉各斯奴隸市場 → 1482 埃爾米納·剛果河 → 1488 抵達好望角",
+    "lede": "大航海時代在大西洋邊緣的小國葡萄牙開啟。恩里克王子資助航海家與造船師，一步步向非洲西海岸推進，1488年迪亞斯抵達非洲南端的好望角。這場航海從一開始就伴隨著奴隸貿易。",
+    "points": [
+     "1415 佔領休達 · 1434 吉爾·埃阿尼什通過博哈多爾角 · 1444 拉各斯拍賣235名非洲人（恩里克分得1/5）",
+     "1482 埃爾米納城堡（迪奧戈·德·阿贊布雅） · 抵達剛果河（迪奧戈·康） — 黃金、象牙、奴隸",
+     "1487.8 迪亞斯出航 → 1488.2 非洲南端莫塞爾灣 → 3.12 夸伊霍克立碑 → 1488.12 返航（約16個月）",
+     "卡拉維爾帆船 — 裝備三角帆，能在逆風中航行 · 利用星盤與天文曆累積航線"
+    ],
+    "facts": [
+     [
+      "恩里克",
+      "1394~1460 · 參與休達之戰後資助探險 — 「航海王子」稱號於19世紀普及"
+     ],
+     [
+      "拉各斯",
+      "1444.08 拍賣235名非洲人 — 恩里克分得利益的1/5"
+     ],
+     [
+      "迪亞斯",
+      "1487.8~1488.12 · 2艘卡拉維爾帆船+1艘補給船 · 約16個月"
+     ]
+    ],
+    "exam": "葡萄牙從1415年休達開始，一步步向非洲西海岸推進，1488年迪亞斯抵達好望角，過程中奴隸貿易也隨之開始。",
+    "link": "下一場景：繞過好望角的船隻前往印度，同時西班牙從西側抵達美洲",
+    "legend": [
+     "葡萄牙",
+     "西班牙(卡斯蒂利亞)",
+     "奧斯曼帝國",
+     "亞洲貿易勢力"
+    ],
+    "pins": [
+     {
+      "name": "佔領休達 — 非洲進軍的起點",
+      "short": "休達 1415",
+      "year": "1415",
+      "yearTxt": "1415年8月",
+      "place": "休達 (北非)",
+      "people": "若昂一世 · 21歲的恩里克",
+      "exam": "1415年葡萄牙佔領休達，為進軍非洲奠定了基礎。",
+      "link": "恩里克此後成為非洲西海岸探險的資助者。"
+     },
+     {
+      "name": "博哈多爾角 — 突破「死亡之角」",
+      "short": "博哈多爾角 1434",
+      "year": "1434",
+      "yearTxt": "1434年",
+      "place": "博哈多爾角 (西撒哈拉沿岸)",
+      "people": "吉爾·埃阿尼什",
+      "exam": "1434年吉爾·埃阿尼什在多次嘗試後首次通過博哈多爾角。",
+      "link": "此後探險隊逐漸向非洲西海岸南方推進。"
+     },
+     {
+      "name": "拉各斯奴隸市場 — 235名非洲人",
+      "short": "拉各斯 1444",
+      "year": "1444",
+      "yearTxt": "1444年8月",
+      "place": "拉各斯 (葡萄牙南部)",
+      "people": "蘭薩羅特·德·弗雷塔斯遠征隊 · 恩里克",
+      "exam": "1444年在拉各斯有235名非洲人被拍賣，恩里克分得了利益的1/5。",
+      "link": "1455年教宗尼古拉五世的詔書《羅馬教宗》實質上允許了對西非的征服與奴隸化。"
+     },
+     {
+      "name": "埃爾米納城堡 · 剛果河 — 黃金、象牙、奴隸",
+      "short": "埃爾米納·剛果 1482",
+      "year": "1482",
+      "yearTxt": "1482年",
+      "place": "埃爾米納 (加納) · 剛果河口",
+      "people": "迪奧戈·德·阿贊布雅 · 迪奧戈·康",
+      "exam": "1482年迪奧戈·德·阿贊布雅建立埃爾米納城堡，迪奧戈·康抵達剛果河。",
+      "link": "黃金、象牙與奴隸被運往葡萄牙，並於1485年延伸至十字角立碑。"
+     },
+     {
+      "name": "好望角 · 莫塞爾灣 — 抵達非洲南端",
+      "short": "好望角 1488",
+      "year": "1488",
+      "yearTxt": "1488年2月 ~ 3月12日",
+      "place": "莫塞爾灣 · 夸伊霍克 (南非)",
+      "people": "巴爾托洛梅烏·迪亞斯",
+      "exam": "1488年迪亞斯艦隊抵達非洲南端的莫塞爾灣，並在夸伊霍克立下最東端的石碑後返航。",
+      "link": "下一場景：繞過好望角的船隻前往印度，西班牙則向西前往大西洋。"
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "step": "哥倫布",
+    "year": "1492",
+    "tagYear": "1492~1493年",
+    "chip": "西向航線",
+    "title": "1492 哥倫布的西向航行 — 橫渡大西洋的首條航線",
+    "headline": "1492.8.3 從帕洛斯出航 → 9.6 拉戈梅拉 → 10.12 登陸瓜納哈尼島 → 12.25 拉納維達 → 1493.3.15 返航",
+    "lede": "哥倫布相信地球較小且亞洲很近，因此向西航行。離開加那利群島的拉戈梅拉36天後，1492年10月12日凌晨，平塔號發現了陸地。他直到去世都相信這裡是印度，次年第二次航行開始了殖民經營。",
+    "points": [
+     "1492.4.17 聖塔菲協定 → 8.3 從帕洛斯出航：聖塔瑪麗亞號、平塔號、尼尼亞號，約90人 → 9.6 從拉戈梅拉出航",
+     "10.12 凌晨2點左右平塔號發現陸地 — 登陸瓜納哈尼島，命名為「聖薩爾瓦多」（盧卡亞·泰諾文化圈）",
+     "10.28 古巴 · 12.5 伊斯帕尼奧拉島 · 12.25 聖塔瑪麗亞號擱淺 → 39人留在拉納維達要塞",
+     "1493.3.15 返回帕洛斯 → 9.25 第二次航行（17艘船·約1,200~1,500人）開始殖民經營，疾病與強迫勞動導致原住民社會崩潰"
+    ],
+    "facts": [
+     [
+      "第一次航行",
+      "3艘船 · 約90人 · 1492.8.3 ~ 1493.3.15 (離開加那利後36天)"
+     ],
+     [
+      "登陸",
+      "1492.10.12 瓜納哈尼島 — 歐洲人首次抵達 (確切島嶼尚有爭議)"
+     ],
+     [
+      "註腳",
+      "拉斯·卡薩斯的摘要記錄在10.11週四項目中 — 同一項目中記錄「週五」登陸"
+     ]
+    ],
+    "exam": "哥倫布於1492年10月12日抵達加勒比海的瓜納哈尼島，直到去世都相信這裡是印度。第二次航行開始了殖民與強迫勞動。",
+    "link": "下一場景：哥倫布返航的消息引發西班牙與葡萄牙的領土爭端 → 托德西利亞斯",
+    "legend": [
+     "西班牙(卡斯蒂利亞)",
+     "葡萄牙",
+     "奧斯曼帝國",
+     "亞洲貿易勢力"
+    ],
+    "pins": [
+     {
+      "name": "從帕洛斯出航 — 聖塔菲協定",
+      "short": "帕洛斯 1492.8.3",
+      "year": "1492",
+      "yearTxt": "1492年4月17日協定 · 8月3日出航",
+      "place": "聖塔菲(格拉納達) → 帕洛斯德拉弗龍特拉",
+      "people": "克里斯多福·哥倫布 · 伊莎貝拉一世 · 費爾南多二世",
+      "exam": "透過聖塔菲協定獲得總督與副王頭銜及1/10的收益，1492年8月3日率領3艘船、約90人從帕洛斯出航。",
+      "link": "9月6日離開加那利的拉戈梅拉向西航行。"
+     },
+     {
+      "name": "拉戈梅拉 — 加那利出航",
+      "short": "拉戈梅拉 9.6",
+      "year": "1492",
+      "yearTxt": "1492年9月6日",
+      "place": "拉戈梅拉 (加那利群島)",
+      "people": "哥倫布遠征隊",
+      "exam": "離開拉戈梅拉36天後，於10月12日凌晨抵達陸地（從帕洛斯出航算起為70天）。",
+      "link": "10月10日船員要求返航，哥倫布說服他們再航行三天。"
+     },
+     {
+      "name": "登陸瓜納哈尼島 — 聖薩爾瓦多",
+      "short": "瓜納哈尼 1492.10.12",
+      "year": "1492",
+      "yearTxt": "1492年10月12日",
+      "place": "瓜納哈尼島 (巴哈馬群島)",
+      "people": "平塔號 · 羅德里戈·德·特里亞納 · 盧卡亞(泰諾文化圈)原住民",
+      "exam": "1492年10月12日凌晨平塔號發現陸地，當天登陸瓜納哈尼島並命名為聖薩爾瓦多。",
+      "link": "哥倫布相信這裡是印度，稱原住民為「印第安人」。日記中寫道將帶走6名原住民。"
+     },
+     {
+      "name": "伊斯帕尼奧拉島 · 拉納維達",
+      "short": "拉納維達 1492.12",
+      "year": "1492",
+      "yearTxt": "1492年10月28日 · 12月5日 · 12月25日",
+      "place": "古巴 · 伊斯帕尼奧拉島",
+      "people": "哥倫布遠征隊 · 泰諾原住民",
+      "exam": "繼古巴(10.28)與伊斯帕尼奧拉島(12.5)後，12月25日聖塔瑪麗亞號擱淺，利用殘骸建立拉納維達要塞並留下39人。",
+      "link": "1493年1月16日踏上歸途，3月4日停靠里斯本後，於3月15日回到帕洛斯。"
+     },
+     {
+      "name": "經由亞速群島返航",
+      "short": "返航 1493.3.15",
+      "year": "1493",
+      "yearTxt": "1493年1月16日出航 ~ 3月15日",
+      "place": "亞速群島 → 里斯本 → 帕洛斯",
+      "people": "哥倫布 · 平塔號(馬丁·阿隆索·平松)",
+      "exam": "突破風暴，經由亞速群島與里斯本，於1493年3月15日回到帕洛斯。",
+      "link": "返航消息引發葡萄牙與西班牙的領土爭端，導致第四場景的分界線。"
+     }
+    ],
+    "quote": {
+     "who": "克里斯多福·哥倫布",
+     "role": "卡斯蒂利亞王室總督",
+     "date": "1492.10.12",
+     "tag": "1492 航海日記",
+     "cap": "1492.10.12 航海日記首次登陸記錄（拉斯·卡薩斯摘要10.11項目） · 以……連接前後文的摘錄",
+     "lines": [
+      "他們對我們非常友善。比起暴力，用溫和的方法引導他們信仰",
+      "似乎更容易，我給了他們紅帽子和珠子。……會是很好的僕人。"
+     ]
+    }
+   },
+   {
+    "no": 4,
+    "step": "托德西利亞斯",
+    "year": "1494",
+    "tagYear": "1493~1529年",
+    "chip": "劃分世界的線",
+    "title": "1494 托德西利亞斯條約 — 西班牙與葡萄牙瓜分世界",
+    "headline": "1493 教宗詔書 Inter caetera → 1494.6.7 托德西利亞斯（維德角以西370里格） → 1500 巴西東部 → 1529 薩拉戈薩",
+    "lede": "哥倫布返航後葡萄牙表示反對，教宗亞歷山大六世於1493年劃定亞速群島與維德角以西100里格的界線，傾向西班牙。葡萄牙不接受，與西班牙直接談判，於1494年劃定維德角以西370里格為南北分界線。東側歸葡萄牙，西側歸西班牙。",
+    "points": [
+     "1493.5.4 教宗亞歷山大六世詔書 Inter caetera — 亞速群島與維德角以西100里格",
+     "1494.6.7 托德西利亞斯條約 — 維德角以西370里格（約1,800~2,100km，西經46°附近）南北分界線",
+     "1500.4.22 卡布拉爾的印度艦隊抵達巴西東部（帕斯夸爾山） — 位於界線東側，屬葡萄牙領地",
+     "1529.4.22 薩拉戈薩條約 — 在摩鹿加群島以東297.5里格劃定反子午線，葡萄牙支付35萬杜卡特"
+    ],
+    "facts": [
+     [
+      "批准",
+      "簽署 1494.6.7 · 西班牙 7.2 · 葡萄牙 9.5 · 教宗儒略二世批准 1506.1.24"
+     ],
+     [
+      "370里格",
+      "約1,800~2,100km · 西經46°附近 (條約未定義里格長度與基準島嶼)"
+     ],
+     [
+      "限制",
+      "英國、法國、荷蘭不予承認 — 原住民並非談判當事方"
+     ]
+    ],
+    "exam": "1494年托德西利亞斯條約以維德角以西370里格為界，東側歸葡萄牙，西側歸西班牙；1529年薩拉戈薩條約在摩鹿加群島以東劃定了反子午線。",
+    "link": "下一場景：葡萄牙以「東半部」為根據，繞過非洲南端前往印度 → 達伽馬",
+    "legend": [
+     "葡萄牙",
+     "西班牙",
+     "奧斯曼帝國",
+     "亞洲貿易勢力",
+     "分界線(1494·1529)"
+    ],
+    "pins": [
+     {
+      "name": "梵蒂岡 — 詔書 Inter caetera (1493)",
+      "short": "梵蒂岡 1493",
+      "year": "1493",
+      "yearTxt": "1493年5月4日",
+      "place": "羅馬 (教宗廳)",
+      "people": "教宗亞歷山大六世",
+      "exam": "教宗亞歷山大六世於1493年頒布詔書，將亞速群島與維德角以西100里格以西及以南的土地分配給西班牙。",
+      "link": "葡萄牙不接受該詔書，轉而與西班牙直接談判。"
+     },
+     {
+      "name": "托德西利亞斯條約 — 370里格分界線",
+      "short": "托德西利亞斯 1494",
+      "year": "1494",
+      "yearTxt": "1494年6月7日",
+      "place": "托德西利亞斯 (西班牙)",
+      "people": "西班牙 · 葡萄牙兩國代表",
+      "exam": "1494年兩國直接談判，將維德角以西370里格（約1,800~2,100km，西經46°附近）劃為南北分界線，東側歸葡萄牙，西側歸西班牙。",
+      "link": "該線導致美洲東岸與巴西突出部被劃分。"
+     },
+     {
+      "name": "巴西東部 — 帕斯夸爾山 (1500)",
+      "short": "巴西 1500",
+      "year": "1500",
+      "yearTxt": "1500年4月22日",
+      "place": "帕斯夸爾山 (巴西東部沿岸)",
+      "people": "佩德羅·阿爾瓦雷斯·卡布拉爾",
+      "exam": "1500年卡布拉爾的印度艦隊抵達巴西東部，因該地處於分界線東側，成為葡萄牙領地。",
+      "link": "關於是偶然偏離還是預先知情，學界尚有爭議。"
+     },
+     {
+      "name": "維德角 — 370里格的基準點",
+      "short": "維德角 1494",
+      "year": "1494",
+      "yearTxt": "1494年6月7日基準",
+      "place": "維德角群島 (大西洋)",
+      "people": "西班牙 · 葡萄牙兩國代表",
+      "exam": "托德西利亞斯條約以維德角群島以西370里格（約1,800~2,100km，西經46°附近）為分界線。",
+      "link": "由於未定義里格長度與基準島嶼，實際界線位置因計算方式而異。1524年巴達霍斯-埃爾瓦斯會議談判破裂。"
+     },
+     {
+      "name": "薩拉戈薩條約 — 摩鹿加反子午線 (1529)",
+      "short": "薩拉戈薩條約 1529",
+      "year": "1529",
+      "yearTxt": "1529年4月22日",
+      "place": "薩拉戈薩 (西班牙) · 摩鹿加群島",
+      "people": "西班牙 · 葡萄牙",
+      "exam": "1529年薩拉戈薩條約在摩鹿加群島以東297.5里格劃定反子午線，將摩鹿加群島讓給葡萄牙，葡萄牙支付西班牙35萬杜卡特。",
+      "link": "此線確立了香料群島摩鹿加歸葡萄牙，太平洋大部分歸西班牙。"
+     }
+    ]
+   },
+   {
+    "no": 5,
+    "step": "達伽馬",
+    "year": "1497~1499",
+    "tagYear": "1497~1511年",
+    "chip": "印度航路",
+    "title": "瓦斯科·達伽馬的印度航路 — 繞過非洲南端抵達卡利卡特",
+    "headline": "1497.7.8 從里斯本出航（4艘船、約170人） → 1497.11.22 好望角 → 1498.5.20 卡利卡特 → 1499年歸航（2艘船、約55人）",
+    "lede": "瓦斯科·達伽馬深入大西洋中部繞過非洲南端，在馬林迪獲得領航員的指引後橫渡阿拉伯海，於1498年5月20日抵達印度西海岸的卡利卡特。印度洋早已是繁忙的貿易海域，葡萄牙隨後利用艦砲掌握了香料貿易。",
+    "points": [
+     "1497.7.8 從里斯本（貝倫）出航 — 4艘船、約170人 → 11.22 通過好望角，12.25 聖誕節將該地命名為「納塔爾」",
+     "1498.4 馬林迪 — 在熟悉季風的領航員指引下橫渡阿拉伯海，5.20 抵達卡利卡特，5.28 覲見扎莫林",
+     "1499年歸航 — 貝里烏號 7.10，達伽馬 8.29 左右 · 4艘船170人中僅剩2艘、約55人",
+     "1510 佔領果阿 · 1511 佔領馬六甲 — 透過卡爾塔通行證與艦隊、要塞強制管理貿易"
+    ],
+    "facts": [
+     [
+      "出航",
+      "1497.7.8 里斯本 · 聖加布里埃爾號、聖拉斐爾號、貝里烏號、補給船共4艘 · 約170人"
+     ],
+     [
+      "抵達",
+      "1498.5.20 卡利卡特（現科澤科德） · 覲見扎莫林（薩莫林國王）"
+     ],
+     [
+      "歸航",
+      "2艘船 · 約55人 · 1499年夏至初秋"
+     ]
+    ],
+    "exam": "達伽馬於1498年繞過非洲南端抵達印度卡利卡特，出發時的4艘船170人中，僅有2艘船55人返回。葡萄牙此後佔領果阿與馬六甲，掌握了香料貿易。",
+    "link": "下一場景：葡萄牙掌握東方航路後，西班牙轉向西方航路 → 麥哲倫-埃爾卡諾",
+    "legend": [
+     "葡萄牙航路與據點",
+     "奧斯曼帝國",
+     "亞洲貿易勢力",
+     "西班牙"
+    ],
+    "pins": [
+     {
+      "name": "里斯本（貝倫）出航 — 4艘船、約170人",
+      "short": "里斯本 1497.7.8",
+      "year": "1497",
+      "yearTxt": "1497年7月8日",
+      "place": "里斯本貝倫（葡萄牙）",
+      "people": "瓦斯科·達伽馬 · 巴爾托洛梅烏·迪亞士（隨行至維德角）",
+      "exam": "1497年7月8日，達伽馬率領4艘船、約170人從里斯本出航。",
+      "link": "深入大西洋中部，採取了南大西洋航路（大洋環流）。"
+     },
+     {
+      "name": "好望角 · 納塔爾 — 非洲南端",
+      "short": "好望角·納塔爾 1497",
+      "year": "1497",
+      "yearTxt": "1497年11月22日 · 12月25日",
+      "place": "好望角 · 納塔爾（南非）",
+      "people": "瓦斯科·達伽馬遠征隊",
+      "exam": "1497年11月22日通過好望角，並將聖誕節抵達的海岸命名為「納塔爾（聖誕節）」。",
+      "link": "隨後經由莫三比克與蒙巴薩，抵達馬林迪。"
+     },
+     {
+      "name": "馬林迪 — 季風領航員",
+      "short": "馬林迪 1498.4",
+      "year": "1498",
+      "yearTxt": "1498年4月",
+      "place": "馬林迪（東非）",
+      "people": "馬林迪蘇丹 · 古吉拉特領航員",
+      "exam": "在馬林迪獲得熟悉季風的領航員指引，僅用23天便橫渡了阿拉伯海。",
+      "link": "印度洋早已是阿拉伯、古吉拉特與馬拉巴爾商人長期貿易的海域。"
+     },
+     {
+      "name": "抵達卡利卡特 — 覲見扎莫林",
+      "short": "卡利卡特 1498.5.20",
+      "year": "1498",
+      "yearTxt": "1498年5月20日（覲見 5.28 · 出航 8.29）",
+      "place": "卡利卡特（現科澤科德）",
+      "people": "瓦斯科·達伽馬 ↔ 扎莫林（薩莫林國王）",
+      "exam": "1498年5月20日抵達卡利卡特並覲見扎莫林，但因禮物寒酸與關稅問題產生摩擦，於8月29日出航。",
+      "link": "1502年第二次遠征時砲擊卡利卡特，隨後於1510年佔領果阿、1511年佔領馬六甲。"
+     },
+     {
+      "name": "果阿(1510) · 馬六甲(1511) — 掌握香料貿易",
+      "short": "果阿·馬六甲 1510~11",
+      "year": "1510",
+      "yearTxt": "1510年 · 1511年",
+      "place": "果阿（印度） · 馬六甲（馬來半島）",
+      "people": "阿方索·德·阿爾布克爾克",
+      "exam": "葡萄牙於1510年佔領果阿，1511年佔領馬六甲，透過卡爾塔通行證與艦隊掌握了香料貿易。",
+      "link": "同一時期，西班牙開始了向西的環球航行。"
+     }
+    ],
+    "quote": {
+     "who": "偉人（達伽馬遠征隊）",
+     "role": "印度卡利卡特 · 「霍托伊魯」",
+     "date": "1498.05~06",
+     "tag": "遠征隊使節的回應",
+     "cap": "「霍托伊魯」（1497~99） — 實際發言者為遠征隊派遣的使節（若昂·努內斯）",
+     "lines": [
+      "我們是為了尋找基督徒與香料而來。"
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "環球航行",
+    "year": "1519~1522",
+    "tagYear": "1519~1522年",
+    "chip": "麥哲倫-埃爾卡諾",
+    "title": "1519~1522 麥哲倫-埃爾卡諾艦隊 — 人類首次環繞地球",
+    "headline": "1519.9.20 從桑盧卡爾出航 → 1520.11.28 進入太平洋 → 1521.4.27 馬克坦島 → 1522.9.6 維多利亞號歸航",
+    "lede": "麥哲倫在西班牙王室資助下，率領5艘船、約270人向西出發。穿過麥哲倫海峽橫渡太平洋時，麥哲倫於1521年在菲律賓馬克坦島陣亡，其部下埃爾卡諾駕駛僅存的維多利亞號，經印度洋與好望角，於1522年9月6日回到西班牙。",
+    "points": [
+     "1519.8.10 從塞維亞出航 → 9.20 從桑盧卡爾出航 — 5艘船、約270人（皮加費塔記錄237人、名冊239人）",
+     "1520.3.31~ 在聖胡利安港越冬 — 平定叛亂，聖地牙哥號遇難，聖安東尼奧號脫離",
+     "1520.10.21 麥哲倫海峽入口 → 11.28 進入太平洋，進行98天（3個月20天）無補給航行 — 因壞血病導致19人以上死亡",
+     "1521.4.27 麥哲倫在馬克坦島陣亡 · 11.8 抵達蒂多雷 → 1522.9.6 維多利亞號1艘船歸航"
+    ],
+    "facts": [
+     [
+      "出航",
+      "1519.9.20 桑盧卡爾-德巴拉梅達 · 5艘船 · 約270人"
+     ],
+     [
+      "歸航",
+      "1522.9.6 維多利亞號1艘船 · 18人（+3名摩鹿加人） — 由埃爾卡諾指揮"
+     ],
+     [
+      "後續歸航",
+      "在維德角被扣留13人（皮加費塔記錄）·特立尼達號倖存者4人 — 總計約30餘人"
+     ]
+    ],
+    "exam": "麥哲倫-埃爾卡諾艦隊於1519年出航，1522年僅憑維多利亞號一艘船返回，完成了人類首次環球航行。麥哲倫在馬克坦島陣亡，270人中僅有18人隨維多利亞號生還。",
+    "link": "下一場景：銀與香料往來的航路將世界連結為一體 → 波托西與馬尼拉大帆船",
+    "legend": [
+     "西班牙航路",
+     "葡萄牙",
+     "奧斯曼帝國",
+     "亞洲貿易勢力"
+    ],
+    "pins": [
+     {
+      "name": "桑盧卡爾出航 — 5艘船、約270人",
+      "short": "桑盧卡爾 1519.9.20",
+      "year": "1519",
+      "yearTxt": "1519年8月10日 塞維亞 · 9月20日 桑盧卡爾",
+      "place": "桑盧卡爾-德巴拉梅達（西班牙）",
+      "people": "費爾南·德·麥哲倫（受西班牙王室卡洛斯一世資助）",
+      "exam": "1519年9月20日，麥哲倫率領5艘船、約270人從桑盧卡爾出航。",
+      "link": "1520年3月在聖胡利安港越冬並平定叛亂，隨後尋找麥哲倫海峽並南下。"
+     },
+     {
+      "name": "聖胡利安港 — 越冬與叛亂",
+      "short": "聖胡利安 1520",
+      "year": "1520",
+      "yearTxt": "1520年3月31日 ~ 8月",
+      "place": "聖胡利安港（阿根廷）",
+      "people": "麥哲倫 · 門多薩 · 克薩達",
+      "exam": "在聖胡利安港越冬期間平定叛亂，經歷了聖地牙哥號遇難與聖安東尼奧號脫離。",
+      "link": "10月21日抵達處女角，即麥哲倫海峽入口。"
+     },
+     {
+      "name": "麥哲倫海峽 — 進入太平洋",
+      "short": "麥哲倫海峽 1520",
+      "year": "1520",
+      "yearTxt": "1520年10月21日 ~ 11月28日",
+      "place": "麥哲倫海峽（南美洲南端）",
+      "people": "費爾南·德·麥哲倫",
+      "exam": "1520年11月28日穿過麥哲倫海峽進入太平洋，隨後進行了98天無新鮮食物的航行。",
+      "link": "1521年3月6日抵達關島，3月16日抵達薩馬島（菲律賓）。"
+     },
+     {
+      "name": "馬克坦 · 宿霧 — 麥哲倫陣亡",
+      "short": "馬克坦 1521.4.27",
+      "year": "1521",
+      "yearTxt": "1521年4月27日 · 5月1日",
+      "place": "馬克坦 · 宿霧（菲律賓）",
+      "people": "麥哲倫 ↔ 拉普拉普酋長",
+      "exam": "1521年4月27日在馬克坦戰役中麥哲倫陣亡，5月1日在宿霧約27名西班牙人被殺。",
+      "link": "剩餘艦隊於11月8日抵達摩鹿加群島的蒂多雷，裝載了丁香。"
+     },
+     {
+      "name": "蒂多雷 — 維多利亞號出航",
+      "short": "蒂多雷 1521.11.8",
+      "year": "1521",
+      "yearTxt": "1521年11月8日抵達 · 12月21日出航",
+      "place": "蒂多雷（摩鹿加群島）",
+      "people": "胡安·塞巴斯蒂安·埃爾卡諾 · 安東尼奧·皮加費塔",
+      "exam": "1521年11月8日抵達蒂多雷裝載丁香，12月21日埃爾卡諾駕駛維多利亞號出航，於1522年9月6日回到西班牙。",
+      "link": "特立尼達號留在了當地，僅維多利亞號經印度洋與好望角歸航。"
+     }
+    ],
+    "quote": {
+     "who": "安東尼奧·皮加費塔",
+     "role": "麥哲倫遠征隊記錄者 · 18名倖存者之一",
+     "date": "1520.11.28",
+     "tag": "航海日誌",
+     "cap": "1520.11.28 「首次環球航行報告書」 — 進入太平洋當日，摘錄",
+     "lines": [
+      "我們在沒有新鮮食物的情況下航行了三個月又二十天。",
+      "餅乾已變成被蟲蛀過的粉末，我們甚至不得不吃掉纏在桅杆上的牛皮。"
+     ]
+    }
+   },
+   {
+    "no": 7,
+    "step": "白銀流動",
+    "year": "1545~17C",
+    "tagYear": "1545~17世紀",
+    "chip": "波托西白銀",
+    "title": "新大陸白銀的流動 — 從波托西到塞維亞、馬尼拉與中國",
+    "headline": "1545 波托西銀礦 → 1573 米塔勞役·汞齊法 → 1571 馬尼拉 → 1573 馬尼拉大帆船：白銀流向塞維亞與中國",
+    "lede": "1545年，今日玻利維亞的波托西發現了巨大的塞羅里科銀礦。1570年代引進汞齊法與強制勞役「米塔」後，產量爆發式增長。據估計，16世紀後半葉至17世紀初，全球近一半的白銀產自波托西。白銀經大西洋流向塞維亞，經太平洋流向阿卡普爾科、馬尼拉，最終進入中國。",
+    "points": [
+     "1545.4.1 波托西開礦 · 1546 薩卡特卡斯 → 1571~73 汞齊法，1573 米塔（每年強制徵調13,000~13,500人）",
+     "1592年達到頂峰710萬盎司 · 1611年波托西人口約16萬 · 1570~1610年代全球近一半白銀（估計）",
+     "1565 烏爾達內塔回航航路 → 1571.6.24 建設馬尼拉 → 1573 首艘馬尼拉大帆船（至1815年） — 阿卡普爾科的白銀換取中國絲綢與瓷器",
+     "1593年法令規定官方限額每年50萬比索（約12.5噸） — 實際估計每年100~130噸，走私猖獗"
+    ],
+    "facts": [
+     [
+      "波托西",
+      "1545.4.1 塞羅里科（海拔約4,000公尺） · 1592年頂峰710萬盎司"
+     ],
+     [
+      "米塔",
+      "1573年托萊多總督實施 · 每年強制徵調13,000~13,500名原住民"
+     ],
+     [
+      "流入",
+      "大西洋約16,900噸（1551~1660） · 太平洋估計每年100~130噸（1600年前後）"
+     ]
+    ],
+    "exam": "波托西的白銀透過米塔勞役與汞齊法大量生產，經由塞維亞與馬尼拉大帆船流向歐洲與中國，白銀的流入對歐洲物價上漲3~4倍產生了重大影響。",
+    "link": "下一場景：隨白銀一同流動的人口、作物與病菌 → 哥倫布交換",
+    "legend": [
+     "白銀流動",
+     "西班牙",
+     "葡萄牙",
+     "亞洲貿易勢力",
+     "奧斯曼帝國"
+    ],
+    "pins": [
+     {
+      "name": "波托西 — 塞羅里科銀礦 (1545)",
+      "short": "波托西 1545",
+      "year": "1545",
+      "yearTxt": "1545年4月1日建設 · 1592年頂峰",
+      "place": "波托西（今日玻利維亞）",
+      "people": "印加礦工傳說（迭戈·瓦爾帕） · 法蘭西斯科·德·托萊多",
+      "exam": "1545年波托西塞羅里科銀礦開採，1573年實施米塔制度與汞齊法後產量爆發，產出全球近一半白銀。",
+      "link": "白銀經由阿里卡、利馬→巴拿馬→塞維亞，以及阿卡普爾科→馬尼拉→中國流動。"
+     },
+     {
+      "name": "薩卡特卡斯銀礦 (1546)",
+      "short": "薩卡特卡斯 1546",
+      "year": "1546",
+      "yearTxt": "1546年",
+      "place": "薩卡特卡斯（墨西哥）",
+      "people": "西班牙礦工",
+      "exam": "1546年開採的薩卡特卡斯成為墨西哥白銀生產中心。",
+      "link": "帕丘卡推廣的汞齊法大幅提升了墨西哥的白銀產量。"
+     },
+     {
+      "name": "阿卡普爾科 — 馬尼拉大帆船的太平洋港口",
+      "short": "阿卡普爾科 1571~",
+      "year": "1571",
+      "yearTxt": "1571年 · 1573年首航",
+      "place": "阿卡普爾科（墨西哥太平洋沿岸）",
+      "people": "米格爾·洛佩斯·德·雷加斯皮 · 安德烈斯·德·烏爾達內塔",
+      "exam": "1565年烏爾達內塔開闢太平洋回航航路，1573年首艘馬尼拉大帆船從阿卡普爾科出航。",
+      "link": "阿卡普爾科至馬尼拉需2~3個月，馬尼拉至阿卡普爾科需4~6個月。"
+     },
+     {
+      "name": "馬尼拉 — 馬尼拉大帆船與白銀入華",
+      "short": "馬尼拉 1571",
+      "year": "1571",
+      "yearTxt": "1571年6月24日建設 · 1573~1815",
+      "place": "馬尼拉（菲律賓）",
+      "people": "米格爾·洛佩斯·德·雷加斯皮",
+      "exam": "1571年建立馬尼拉，1573年起開通馬尼拉大帆船，將阿卡普爾科的白銀換取中國絲綢與瓷器。",
+      "link": "1593年法令將白銀貿易限制在每年50萬比索，但走私依然猖獗。"
+     },
+     {
+      "name": "塞維亞 — 白銀的官方窗口",
+      "short": "塞維亞 1503~",
+      "year": "1503",
+      "yearTxt": "1503年 ~ · 1591~95年頂峰",
+      "place": "塞維亞（西班牙）",
+      "people": "西印度貿易院",
+      "exam": "1503年在塞維亞設立西印度貿易院，作為美洲白銀的官方窗口。",
+      "link": "白銀的流入對歐洲物價上漲3~4倍產生了重大影響（價格革命）。"
+     }
+    ]
+   },
+   {
+    "no": 8,
+    "step": "哥倫布交換",
+    "year": "1492~17C",
+    "tagYear": "1492~17世紀",
+    "chip": "交換與代價",
+    "title": "哥倫布交換 — 馬鈴薯、玉米、馬匹與天花",
+    "headline": "作物、牲畜、病菌的雙向交換 → 原住民人口減少約90% → 1518奴隸貿易許可 → 1,250萬人橫渡大西洋",
+    "lede": "大航海時代不僅改變了商品流動。美洲的馬鈴薯、玉米、辣椒、番茄、可可傳入舊大陸，歐洲的馬、牛、小麥與天花傳入美洲。因缺乏免疫力，美洲原住民人口在百年間減少了約90%，為填補勞動力缺口，非洲奴隸貿易隨之興起。",
+    "points": [
+     "美洲 → 舊大陸：馬鈴薯、玉米、辣椒、番茄、可可、菸草、番薯、木薯、花生、火雞",
+     "舊大陸 → 美洲：馬、牛、豬、羊、小麥、大麥、稻米、甘蔗 / 天花、麻疹、流行性感冒",
+     "天花 1518~19 加勒比 → 1520 墨西哥 → 1524~25 印加 — 原住民人口從1492年的5,000~6,000萬 → 1650年的500~650萬（減少約90%）",
+     "1503 委託監護制 → 1518.8.18 卡洛斯五世授予洛倫佐·德·戈雷博德4,000名奴隸許可 → 1501~1866 約1,250萬人出航、1,070萬人抵達"
+    ],
+    "facts": [
+     [
+      "原住民",
+      "1492年約5,000~6,000萬 → 1650年約500~650萬（估計減少約90%）"
+     ],
+     [
+      "奴隸貿易",
+      "約1,250萬人出航 · 1,070萬人抵達（SlaveVoyages） — 16世紀約27.8萬人"
+     ],
+     [
+      "餐桌",
+      "馬鈴薯與玉米支撐了18~19世紀歐洲與中國的人口增長 — 朝鮮於17世紀初引進辣椒，1824年左右引進馬鈴薯"
+     ]
+    ],
+    "exam": "哥倫布交換使作物、牲畜與文明傳播，世界變得緊密，但天花與強制勞役導致原住民人口減少約90%，並有1,250萬非洲人被販賣為奴。",
+    "link": "大航海時代篇結束 — 下一篇另行規劃",
+    "legend": [
+     "作物（美洲→）",
+     "病菌·奴隸貿易",
+     "牲畜·小麥",
+     "亞洲貿易勢力"
+    ],
+    "pins": [
+     {
+      "name": "伊斯帕尼奧拉島·墨西哥 — 天花傳入",
+      "short": "天花 1518~20",
+      "year": "1518",
+      "yearTxt": "1518~1519年 加勒比 · 1520年 墨西哥",
+      "place": "伊斯帕尼奧拉島 · 墨西哥",
+      "people": "美洲原住民社群",
+      "exam": "天花於1518~19年傳入加勒比地區，1520年蔓延至墨西哥，成為原住民人口銳減的開端。",
+      "link": "隨後麻疹、流行性感冒、斑疹傷寒、瘧疾接踵而至，1524~25年傳播至印加。"
+     },
+     {
+      "name": "安地斯 — 馬鈴薯、番薯、木薯",
+      "short": "安地斯馬鈴薯",
+      "year": "16世紀",
+      "yearTxt": "16世紀",
+      "place": "安地斯（秘魯·玻利維亞）",
+      "people": "安地斯原住民社群",
+      "exam": "安地斯的馬鈴薯、番薯、木薯傳入歐洲與亞洲，為18~19世紀的人口增長做出貢獻。",
+      "link": "玉米、辣椒、番茄、可可也從墨西哥與中美洲傳出。"
+     },
+     {
+      "name": "墨西哥·中美洲 — 玉米、番茄、可可",
+      "short": "玉米·可可",
+      "year": "16世紀",
+      "yearTxt": "16世紀",
+      "place": "墨西哥 · 中美洲",
+      "people": "美索亞美利加原住民社群",
+      "exam": "玉米、番茄、辣椒、可可、菸草、豆類、南瓜、火雞傳入舊大陸。",
+      "link": "舊大陸的馬、牛、小麥與天花、麻疹傳入美洲。"
+     },
+     {
+      "name": "大西洋奴隸貿易 — 1,250萬人",
+      "short": "奴隸貿易 1518~",
+      "year": "1518",
+      "yearTxt": "1518年許可 ~ 1866年",
+      "place": "非洲 → 美洲（大西洋）",
+      "people": "西班牙王室 · 卡洛斯五世 · 洛倫佐·德·戈雷博德",
+      "exam": "1518年卡洛斯五世授予戈雷博德4,000名奴隸進口許可，此後1,250萬人從非洲出航，1,070萬人抵達美洲。",
+      "link": "16世紀一個世紀內約27.8萬人，17~19世紀急劇增加。"
+     },
+     {
+      "name": "歐洲·亞洲 — 馬鈴薯、玉米、辣椒的擴散",
+      "short": "歐洲·亞洲傳播",
+      "year": "16~19世紀",
+      "yearTxt": "16~19世紀",
+      "place": "歐洲 · 中國 · 朝鮮",
+      "people": "歐洲·亞洲農民",
+      "exam": "馬鈴薯、玉米、辣椒、菸草、番茄傳入歐洲與亞洲，改變了飲食習慣與人口結構。",
+      "link": "朝鮮於17世紀初引進辣椒，1824年左右引進馬鈴薯。"
+     }
+    ]
+   }
+  ]
+ },
+ "zh-CN": {
+  "labels": {
+   "portugal": "葡萄牙",
+   "spain": "西班牙",
+   "france": "法国",
+   "england": "英格兰",
+   "hre": "神圣罗马帝国",
+   "ottoman": "奥斯曼帝国",
+   "egypt": "埃及",
+   "hungary": "匈牙利",
+   "poland": "波兰",
+   "persia": "波斯",
+   "india": "印度",
+   "china": "中国(明)",
+   "japan": "日本",
+   "molucca": "摩鹿加",
+   "africa": "非洲",
+   "n_america": "北美洲",
+   "s_america": "南美洲",
+   "caribbean": "加勒比海",
+   "brazil": "巴西",
+   "andes": "安第斯",
+   "mexico": "墨西哥",
+   "europe": "欧洲",
+   "asia": "亚洲",
+   "philippines": "菲律宾",
+   "cape": "好望角",
+   "westafrica": "西非",
+   "atlantic": "大西洋"
+  },
+  "sealabs": [
+   "大西洋",
+   "大西洋",
+   "太平洋",
+   "太平洋",
+   "印度洋",
+   "地中海",
+   "黑海",
+   "加勒比海"
+  ],
+  "flow": [
+   "君士坦丁堡 1453",
+   "葡萄牙大西洋",
+   "哥伦布 1492",
+   "托德西利亚斯 1494",
+   "达·伽马 1498",
+   "环球航行 1522",
+   "白银流动",
+   "哥伦布交换"
+  ],
+  "fa": {
+   "por": "葡萄牙",
+   "spa": "西班牙",
+   "ott": "奥斯曼帝国",
+   "ott2": "奥斯曼1517年并入",
+   "asia": "亚洲贸易势力",
+   "silver": "白银流动",
+   "demarc": "分界线",
+   "crop": "作物",
+   "germ": "病菌与奴隶贸易",
+   "native": "原住民社区"
+  },
+  "ui": {
+   "scene": "场景",
+   "pinWord": "图钉",
+   "overview": "概览",
+   "pinbarAria": "此场景的图钉",
+   "keyPin": "核心图钉",
+   "keyTakeaways": "核心总结",
+   "next": "继续",
+   "quotePreview": "名言字幕预览",
+   "tapHint": "点击地图上的数字图钉即可打开事件说明",
+   "year": "年份",
+   "place": "地点",
+   "people": "人物",
+   "legendHide": "隐藏图例",
+   "mapAria": "大航海时代地图",
+   "widePlay": "播放",
+   "wideStop": "停止",
+   "wideRate": "倍速",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "君士坦丁堡",
+     "东罗马帝国的首都。1453年被奥斯曼帝国攻陷。"
+    ],
+    [
+     "穆罕默德二世",
+     "1453年攻陷君士坦丁堡的奥斯曼苏丹。"
+    ],
+    [
+     "鲁梅利希萨尔",
+     "为控制博斯普鲁斯海峡于1452年建立的奥斯曼要塞。"
+    ],
+    [
+     "乌尔班大炮",
+     "1453年围城战中摧毁城墙的大型大炮。"
+    ]
+   ],
+   "2": [
+    [
+     "恩里克王子",
+     "葡萄牙的航海王子。资助了西非沿岸的探险。"
+    ],
+    [
+     "博哈多尔角",
+     "1434年由吉尔·埃阿内斯通过的西非沿岸海角。"
+    ],
+    [
+     "好望角",
+     "1488年迪亚士抵达的非洲南端海角。"
+    ],
+    [
+     "卡拉维尔帆船",
+     "装有三角帆、能在逆风中航行的轻型帆船。"
+    ]
+   ],
+   "3": [
+    [
+     "圣塔菲协定",
+     "1492年哥伦布与卡斯蒂利亚王室签署的航海契约。"
+    ],
+    [
+     "瓜纳哈尼岛",
+     "1492年10月12日哥伦布登陆的加勒比海岛屿。"
+    ],
+    [
+     "拉纳维达",
+     "圣玛利亚号搁浅后建立的首个西班牙要塞。"
+    ],
+    [
+     "泰诺人",
+     "加勒比海的原住民。哥伦布抵达后人口急剧减少。"
+    ]
+   ],
+   "4": [
+    [
+     "托德西利亚斯条约",
+     "1494年西班牙与葡萄牙将世界一分为二的条约。"
+    ],
+    [
+     "亚历山大六世",
+     "调解西班牙与葡萄牙领土争端的教皇。"
+    ],
+    [
+     "分界线",
+     "根据托德西利亚斯条约在佛得角群岛以西划定的界线。"
+    ],
+    [
+     "萨拉戈萨条约",
+     "1529年重新在摩鹿加群岛附近划定的西班牙与葡萄牙分界线。"
+    ]
+   ],
+   "5": [
+    [
+     "达·伽马",
+     "1498年绕过好望角抵达印度卡利卡特的葡萄牙航海家。"
+    ],
+    [
+     "卡利卡特",
+     "印度西海岸的香料港口。达·伽马抵达的地方。"
+    ],
+    [
+     "马林迪",
+     "指引印度洋航线的非洲东海岸港口城市。"
+    ],
+    [
+     "埃尔米纳",
+     "1482年葡萄牙建立的西非黄金贸易基地。"
+    ]
+   ],
+   "6": [
+    [
+     "麦哲伦",
+     "率领西班牙舰队于1519年开启环球航行的航海家。"
+    ],
+    [
+     "埃尔卡诺",
+     "麦哲伦死后率领舰队于1522年返回西班牙的船长。"
+    ],
+    [
+     "麦哲伦海峡",
+     "南美洲南端的海峡。1520年舰队通过此地。"
+    ],
+    [
+     "菲律宾",
+     "麦哲伦于1521年丧生的群岛。后来成为西班牙的殖民地。"
+    ]
+   ],
+   "7": [
+    [
+     "波托西",
+     "1545年发现的秘鲁总督辖区（现玻利维亚）的银矿。"
+    ],
+    [
+     "塞维利亚",
+     "将美洲白银运往欧洲的西班牙垄断港口。"
+    ],
+    [
+     "马尼拉大帆船",
+     "往返于阿卡普尔科与马尼拉之间的太平洋白银运输船。"
+    ],
+    [
+     "阿卡普尔科",
+     "墨西哥西海岸的港口。马尼拉白银贸易的出发点。"
+    ]
+   ],
+   "8": [
+    [
+     "哥伦布交换",
+     "两个大陆之间作物、牲畜、病菌的交流。"
+    ],
+    [
+     "天花",
+     "摧毁美洲原住民社会、来自欧洲的传染病。"
+    ],
+    [
+     "马铃薯",
+     "原产于安第斯的作物。成为增加欧洲人口的主食。"
+    ],
+    [
+     "白银",
+     "从波托西等地开采的贵金属。成为连接世界贸易的货币。"
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "디아스 항로 1487~88": "迪亚士航线 1487~88",
+   "1492.8.3 출항": "1492.8.3 出航",
+   "1493.3.15 귀환": "1493.3.15 返航",
+   "카브랄 1500": "卡布拉尔 1500",
+   "1494 토르데시야스 선": "1494 托德西利亚斯线",
+   "교황 칙서 1493": "教皇敕令 1493",
+   "1529 사라고사 선": "1529 萨拉戈萨线",
+   "다 가마 항로 1497~98": "达·伽马航线 1497~98",
+   "귀환 1499 (2척·약 55명)": "返航 1499 (2艘·约55人)",
+   "태평양 횡단 98일": "横渡太平洋 98天",
+   "빅토리아호 귀환 1522.9.6": "维多利亚号返航 1522.9.6",
+   "포토시→세비야": "波托西→塞维利亚",
+   "은 → 중국": "白银 → 中国",
+   "유럽 물가 3~4배": "欧洲物价 3~4倍",
+   "감자·옥수수 → 아시아": "马铃薯·玉米 → 亚洲",
+   "천연두·홍역": "天花·麻疹",
+   "말·소·밀": "马·牛·小麦",
+   "노예무역 1,250만 명": "奴隶贸易 1250万人"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "君士坦丁堡",
+    "year": "1453",
+    "tagYear": "1453~1517",
+    "chip": "奥斯曼的崛起",
+    "title": "1453 君士坦丁堡陷落 — 奥斯曼的崛起与贸易路线的重组",
+    "headline": "1453.4.6 围城 → 5.29 陷落(53天) → 奥斯曼掌握博斯普鲁斯、黑海、埃及(1517)门户 — 贸易路线依然畅通",
+    "lede": "奥斯曼的穆罕默德二世在53天的围城后攻陷了君士坦丁堡，千年帝国东罗马灭亡。然而，奥斯曼并未封锁贸易路线，而是通过征税保持其开放，且葡萄牙对大西洋的探索早在1453年之前就已经开始。",
+    "points": [
+     "1453.4.6~5.29 53天围城 — 用乌尔班大炮摧毁城墙并总攻，东罗马灭亡",
+     "1452 鲁梅利希萨尔要塞控制博斯普鲁斯海峡 · 4.22 将70余艘舰船经陆路投入金角湾",
+     "贸易持续 — 与威尼斯签署1454年协定·1479年条约，1475年卡法，1517年征服马木留克(埃及)",
+     "通识整理 — 1453~1498年香料价格并未明显上涨(Lybyer 1915)"
+    ],
+    "facts": [
+     [
+      "围城",
+      "1453.4.6 ~ 5.29 (53天) · 防守约7,000~8,000人 / 进攻约6万~10万人(推测)"
+     ],
+     [
+      "大炮",
+      "乌尔班大炮 — 长约9米，炮弹约500公斤，射程约1.5公里"
+     ],
+     [
+      "通识",
+      "大西洋探索始于1415年占领休达 — 1453年并非起点"
+     ]
+    ],
+    "exam": "1453年奥斯曼攻陷君士坦丁堡并掌握了博斯普鲁斯、黑海和埃及的门户，但贸易仍在继续，大西洋探索在此之前就已经在进行。",
+    "link": "下一场景：葡萄牙的大西洋进军 — 恩里克与迪亚士 → 好望角",
+    "legend": [
+     "奥斯曼帝国 (1453)",
+     "奥斯曼1517年并入",
+     "葡萄牙",
+     "西班牙(卡斯蒂利亚)",
+     "亚洲贸易势力"
+    ],
+    "pins": [
+     {
+      "name": "君士坦丁堡 — 53天围城与陷落",
+      "short": "君士坦丁堡 1453",
+      "year": "1453",
+      "yearTxt": "1453年4月6日 ~ 5月29日 (53天)",
+      "place": "君士坦丁堡 (现伊斯坦布尔) · 博斯普鲁斯海峡",
+      "people": "穆罕默德二世 ↔ 君士坦丁十一世",
+      "exam": "1453年4月6日开始的53天围城后，5月29日君士坦丁堡陷落，东罗马帝国灭亡。",
+      "link": "1452年用鲁梅利希萨尔要塞封锁海峡，4月22日将70余艘舰船经陆路送入金角湾。"
+     },
+     {
+      "name": "威尼斯 — 1454贸易协定·1479条约",
+      "short": "威尼斯 1454",
+      "year": "1454",
+      "yearTxt": "1454年 · 1479年",
+      "place": "威尼斯共和国",
+      "people": "奥斯曼帝国 · 威尼斯",
+      "exam": "奥斯曼于1454年与威尼斯签署贸易协定并征收关税，允许贸易继续，1479年的条约恢复了其特权。",
+      "link": "与贸易路线被切断的通识相反，地中海香料贸易仍在继续。"
+     },
+     {
+      "name": "卡法 — 黑海门户 (1475)",
+      "short": "卡法 1475",
+      "year": "1475",
+      "yearTxt": "1475年",
+      "place": "卡法 (克里米亚半岛)",
+      "people": "奥斯曼帝国 · 热那亚殖民地",
+      "exam": "1475年奥斯曼占领克里米亚半岛的卡法，掌握了黑海贸易路线的门户。",
+      "link": "随后在1517年征服马木留克苏丹国，将叙利亚和埃及的红海门户也收入囊中。"
+     },
+     {
+      "name": "埃及 — 征服马木留克 (1517)",
+      "short": "埃及 1517",
+      "year": "1517",
+      "yearTxt": "1516~1517年",
+      "place": "亚历山大港 · 开罗 (马木留克苏丹国)",
+      "people": "塞利姆一世 ↔ 马木留克苏丹国",
+      "exam": "1516~1517年奥斯曼征服马木留克苏丹国，掌握了叙利亚、埃及和红海贸易路线。",
+      "link": "虽然香料陆路贸易的门户被奥斯曼掌握，但贸易本身通过征税得以维持。"
+     },
+     {
+      "name": "里斯本 — 1415休达，大西洋进军的起点",
+      "short": "里斯本·休达 1415",
+      "year": "1415",
+      "yearTxt": "1415年8月",
+      "place": "休达 (北非) · 葡萄牙",
+      "people": "若昂一世 · 恩里克王子",
+      "exam": "葡萄牙于1415年占领休达，在1453年奥斯曼崛起之前就开始了大西洋进军。",
+      "link": "在下一场景中，葡萄牙将一步步向非洲西海岸南下。"
+     }
+    ]
+   },
+   {
+    "no": 2,
+    "step": "葡萄牙大西洋",
+    "year": "1415~1488",
+    "tagYear": "1415~1488年",
+    "chip": "恩里克与迪亚士",
+    "title": "葡萄牙的大西洋进军 — 恩里克与迪亚士",
+    "headline": "1415 休达 → 1434 博哈多尔角 → 1444 拉各斯奴隶市场 → 1482 埃尔米纳·刚果河 → 1488 抵达好望角",
+    "lede": "大航海时代在大西洋尽头的小国葡萄牙开启。恩里克王子资助航海家和造船工，一步步向非洲西海岸南下，1488年迪亚士抵达非洲南端的好望角。这次航行从一开始就伴随着奴隶贸易。",
+    "points": [
+     "1415 占领休达 · 1434 吉尔·埃阿内斯通过博哈多尔角 · 1444 拉各斯拍卖235名非洲人(恩里克占1/5)",
+     "1482 埃尔米纳城堡(迪奥戈·德·阿赞布雅) · 抵达刚果河(迪奥戈·康) — 黄金·象牙·奴隶",
+     "1487.8 迪亚士出航 → 1488.2 非洲南端莫塞尔湾 → 3.12 夸伊胡克立碑 → 1488.12 返航(约16个月)",
+     "卡拉维尔帆船 — 带有能在逆风中航行的三角帆 · 利用星盘和天文历积累航线"
+    ],
+    "facts": [
+     [
+      "恩里克",
+      "1394~1460 · 参加休达战役后资助探险 — “航海王子”称号在19世纪普及"
+     ],
+     [
+      "拉各斯",
+      "1444.08 拍卖235名非洲人 — 恩里克获得收益的1/5"
+     ],
+     [
+      "迪亚士",
+      "1487.8~1488.12 · 2艘卡拉维尔帆船+1艘补给船 · 约16个月"
+     ]
+    ],
+    "exam": "葡萄牙从1415年的休达开始，一步步向非洲西海岸南下，1488年迪亚士抵达好望角，在此过程中奴隶贸易也随之开始。",
+    "link": "下一场景：越过好望角的船只前往印度，同时西班牙从西侧抵达美洲",
+    "legend": [
+     "葡萄牙",
+     "西班牙(卡斯蒂利亚)",
+     "奥斯曼帝国",
+     "亚洲贸易势力"
+    ],
+    "pins": [
+     {
+      "name": "占领休达 — 非洲进军的起点",
+      "short": "休达 1415",
+      "year": "1415",
+      "yearTxt": "1415年8月",
+      "place": "休达 (北非)",
+      "people": "若昂一世 · 21岁的恩里克",
+      "exam": "1415年葡萄牙占领休达，为进军非洲奠定了基础。",
+      "link": "恩里克此后成为非洲西海岸探险的资助者。"
+     },
+     {
+      "name": "博哈多尔角 — 突破“死亡之角”",
+      "short": "博哈多尔角 1434",
+      "year": "1434",
+      "yearTxt": "1434年",
+      "place": "博哈多尔角 (西撒哈拉沿岸)",
+      "people": "吉尔·埃阿内斯",
+      "exam": "1434年吉尔·埃阿内斯在多次尝试后首次通过了博哈多尔角。",
+      "link": "此后探险队逐渐向非洲西海岸南下。"
+     },
+     {
+      "name": "拉各斯奴隶市场 — 235名非洲人",
+      "short": "拉各斯 1444",
+      "year": "1444",
+      "yearTxt": "1444年8月",
+      "place": "拉各斯 (葡萄牙南部)",
+      "people": "兰萨罗特·德·弗雷塔斯远征队 · 恩里克",
+      "exam": "1444年在拉各斯有235名非洲人被拍卖，恩里克获得了收益的1/5。",
+      "link": "1455年教皇尼古拉五世的敕令《罗曼教皇》实际上允许了对西非的征服和奴役。"
+     },
+     {
+      "name": "埃尔米纳城堡 · 刚果河 — 黄金·象牙·奴隶",
+      "short": "埃尔米纳·刚果 1482",
+      "year": "1482",
+      "yearTxt": "1482年",
+      "place": "埃尔米纳 (加纳) · 刚果河口",
+      "people": "迪奥戈·德·阿赞布雅 · 迪奥戈·康",
+      "exam": "1482年迪奥戈·德·阿赞布雅建立了埃尔米纳城堡，迪奥戈·康抵达了刚果河。",
+      "link": "黄金、象牙和奴隶被运往葡萄牙，1485年延伸至十字角立碑。"
+     },
+     {
+      "name": "好望角 · 莫塞尔湾 — 抵达非洲南端",
+      "short": "好望角 1488",
+      "year": "1488",
+      "yearTxt": "1488年2月 ~ 3月12日",
+      "place": "莫塞尔湾 · 夸伊胡克 (南非)",
+      "people": "巴托洛梅乌·迪亚士",
+      "exam": "1488年迪亚士的舰队抵达非洲南端的莫塞尔湾，并在夸伊胡克立下最东端的石碑后返航。",
+      "link": "下一场景：越过好望角的船只前往印度，西班牙则向西前往大西洋。"
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "step": "哥伦布",
+    "year": "1492",
+    "tagYear": "1492~1493年",
+    "chip": "西向航线",
+    "title": "1492 哥伦布的西向航行 — 横渡大西洋的首条航线",
+    "headline": "1492.8.3 从帕洛斯出航 → 9.6 拉戈梅拉 → 10.12 登陆瓜纳哈尼 → 12.25 拉纳维达 → 1493.3.15 返航",
+    "lede": "哥伦布相信地球很小且亚洲很近，因此向西航行。离开加那利群岛的拉戈梅拉36天后，1492年10月12日凌晨，平塔号发现了陆地。他至死都相信这里是印度，从次年的第二次航行开始，殖民经营正式开启。",
+    "points": [
+     "1492.4.17 圣塔菲协定 → 8.3 从帕洛斯出航：圣玛利亚号、平塔号、尼尼亚号，约90人 → 9.6 从拉戈梅拉出航",
+     "10.12凌晨2点左右平塔号发现陆地 — 登陆瓜纳哈尼，命名为“圣萨尔瓦多” (卢卡亚·泰诺文化圈)",
+     "10.28 古巴 · 12.5 伊斯帕尼奥拉岛 · 12.25 圣玛利亚号搁浅 → 39人留在拉纳维达要塞",
+     "1493.3.15 返回帕洛斯 → 从9.25第二次航行(17艘·约1200~1500人)开始殖民经营，疾病与强迫劳动导致原住民社会崩溃"
+    ],
+    "facts": [
+     [
+      "第一次航行",
+      "3艘 · 约90人 · 1492.8.3 ~ 1493.3.15 (离开加那利后36天)"
+     ],
+     [
+      "登陆",
+      "1492.10.12 瓜纳哈尼 — 欧洲人首次抵达 (具体岛屿存在争议)"
+     ],
+     [
+      "脚注",
+      "拉斯·卡萨斯的摘要记录在10.11周四条目中 — 同一条目中记录“周五”登陆"
+     ]
+    ],
+    "exam": "哥伦布于1492年10月12日抵达加勒比海的瓜纳哈尼，至死都相信那是印度。从第二次航行开始，殖民和强迫劳动随之开始。",
+    "link": "下一场景：哥伦布返航的消息引发了西班牙与葡萄牙的领土争端 → 托德西利亚斯",
+    "legend": [
+     "西班牙(卡斯蒂利亚)",
+     "葡萄牙",
+     "奥斯曼帝国",
+     "亚洲贸易势力"
+    ],
+    "pins": [
+     {
+      "name": "从帕洛斯出航 — 圣塔菲协定",
+      "short": "帕洛斯 1492.8.3",
+      "year": "1492",
+      "yearTxt": "1492年4月17日协定 · 8月3日出航",
+      "place": "圣塔菲(格拉纳达) → 帕洛斯德拉弗龙特拉",
+      "people": "克里斯托弗·哥伦布 · 伊莎贝拉一世 · 费尔南多二世",
+      "exam": "通过圣塔菲协定获得总督、副王头衔及十分之一的收益承诺，1492年8月3日率领3艘船、约90人从帕洛斯出航。",
+      "link": "9月6日离开加那利的拉戈梅拉向西航行。"
+     },
+     {
+      "name": "拉戈梅拉 — 加那利出航",
+      "short": "拉戈梅拉 9.6",
+      "year": "1492",
+      "yearTxt": "1492年9月6日",
+      "place": "拉戈梅拉 (加那利群岛)",
+      "people": "哥伦布远征队",
+      "exam": "离开拉戈梅拉36天后，于10月12日凌晨抵达陆地(从帕洛斯出航算起为70天)。",
+      "link": "10月10日船员要求返航，哥伦布劝说再坚持三天。"
+     },
+     {
+      "name": "登陆瓜纳哈尼 — 圣萨尔瓦多",
+      "short": "瓜纳哈尼 1492.10.12",
+      "year": "1492",
+      "yearTxt": "1492年10月12日",
+      "place": "瓜纳哈尼 (巴哈马群岛)",
+      "people": "平塔号 · 罗德里戈·德·特里亚纳 · 卢卡亚(泰诺文化圈)原住民",
+      "exam": "1492年10月12日凌晨平塔号发现陆地，同日登陆瓜纳哈尼并命名为圣萨尔瓦多。",
+      "link": "哥伦布相信这里是印度，称原住民为“印第安人”。他在日志中写道要带走6名原住民。"
+     },
+     {
+      "name": "伊斯帕尼奥拉岛 · 拉纳维达",
+      "short": "拉纳维达 1492.12",
+      "year": "1492",
+      "yearTxt": "1492年10月28日 · 12月5日 · 12月25日",
+      "place": "古巴 · 伊斯帕尼奥拉岛",
+      "people": "哥伦布远征队 · 泰诺原住民",
+      "exam": "继古巴(10.28)和伊斯帕尼奥拉岛(12.5)之后，12月25日圣玛利亚号搁浅，用残骸建造了拉纳维达要塞并留下了39人。",
+      "link": "1493年1月16日踏上返航路，3月4日停靠里斯本，3月15日回到帕洛斯。"
+     },
+     {
+      "name": "经由亚速尔群岛返航",
+      "short": "返航 1493.3.15",
+      "year": "1493",
+      "yearTxt": "1493年1月16日出航 ~ 3月15日",
+      "place": "亚速尔群岛 → 里斯本 → 帕洛斯",
+      "people": "哥伦布 · 平塔号(马丁·阿隆索·平松)",
+      "exam": "冲破风暴，经由亚速尔群岛和里斯本，于1493年3月15日回到帕洛斯。",
+      "link": "返航消息引发了葡萄牙与西班牙的领土争端，引出第4场景的分界线。"
+     }
+    ],
+    "quote": {
+     "who": "克里斯托弗·哥伦布",
+     "role": "卡斯蒂利亚王室总督",
+     "date": "1492.10.12",
+     "tag": "1492航海日志",
+     "cap": "1492.10.12航海日志首次登陆记录(拉斯·卡萨斯摘要10.11条目) · 前后内容以……连接的摘录",
+     "lines": [
+      "他们对我们非常友好。比起暴力，用温和的方法引导他们信仰",
+      "似乎更容易，于是给了他们红帽子和珠子。……会成为很好的仆人。"
+     ]
+    }
+   },
+   {
+    "no": 4,
+    "step": "托德西利亚斯",
+    "year": "1494",
+    "tagYear": "1493~1529年",
+    "chip": "划分世界的线",
+    "title": "1494 托德西利亚斯条约 — 西班牙与葡萄牙的世界划分",
+    "headline": "1493 教皇敕令《在此之后》 → 1494.6.7 托德西利亚斯(佛得角以西370里格) → 1500 巴西东部 → 1529 萨拉戈萨",
+    "lede": "哥伦布返航后葡萄牙表示反对，教皇亚历山大六世于1493年在亚速尔群岛和佛得角以西100里格处划线，向西班牙倾斜。葡萄牙不接受此方案，与西班牙直接谈判，于1494年划定佛得角以西370里格为南北分界线。东侧归葡萄牙，西侧归西班牙。",
+    "points": [
+     "1493.5.4 教皇亚历山大六世敕令《在此之后》 — 亚速尔群岛·佛得角以西100里格",
+     "1494.6.7 托德西利亚斯条约 — 佛得角以西370里格(约1800~2100公里，西经46°附近)南北分界线",
+     "1500.4.22 卡布拉尔的印度航行舰队抵达巴西东部(蒙特帕斯夸尔) — 在线以东，属葡萄牙领地",
+     "1529.4.22 萨拉戈萨条约 — 在摩鹿加群岛以东297.5里格处划定反子午线，葡萄牙支付35万杜卡特"
+    ],
+    "facts": [
+     [
+      "批准",
+      "签署1494.6.7 · 西班牙7.2 · 葡萄牙9.5 · 教皇儒略二世批准1506.1.24"
+     ],
+     [
+      "370里格",
+      "约1800~2100公里 · 西经46°附近 (里格长度·基准岛屿条约中未说明)"
+     ],
+     [
+      "局限",
+      "英国·法国·荷兰不予承认 — 原住民并非谈判当事方"
+     ]
+    ],
+    "exam": "1494年的托德西利亚斯条约以佛得角以西370里格为界，东侧归葡萄牙，西侧归西班牙，1529年的萨拉戈萨条约在摩鹿加群岛以东划定了反子午线。",
+    "link": "下一场景：葡萄牙以“东半部”为根据，绕过非洲南端前往印度 → 达·伽马",
+    "legend": [
+     "葡萄牙",
+     "西班牙",
+     "奥斯曼帝国",
+     "亚洲贸易势力",
+     "分界线(1494·1529)"
+    ],
+    "pins": [
+     {
+      "name": "梵蒂冈 — 敕令《在此之后》 (1493)",
+      "short": "梵蒂冈 1493",
+      "year": "1493",
+      "yearTxt": "1493年5月4日",
+      "place": "罗马 (教皇厅)",
+      "people": "教皇亚历山大六世",
+      "exam": "教皇亚历山大六世于1493年颁布敕令，将亚速尔群岛和佛得角以西100里格以西及以南的土地分配给西班牙。",
+      "link": "葡萄牙不接受该敕令，与西班牙展开直接谈判。"
+     },
+     {
+      "name": "托德西利亚斯条约 — 370里格分界线",
+      "short": "托德西利亚斯 1494",
+      "year": "1494",
+      "yearTxt": "1494年6月7日",
+      "place": "托德西利亚斯 (西班牙)",
+      "people": "西班牙 · 葡萄牙两国代表",
+      "exam": "1494年两国直接谈判，将佛得角以西370里格(约1800~2100公里，西经46°附近)划为南北分界线，东侧归葡萄牙，西侧归西班牙。",
+      "link": "该线最终将美洲东海岸和巴西突出部一分为二。"
+     },
+     {
+      "name": "巴西东部 — 蒙特帕斯夸尔 (1500)",
+      "short": "巴西 1500",
+      "year": "1500",
+      "yearTxt": "1500年4月22日",
+      "place": "蒙特帕斯夸尔 (巴西东海岸)",
+      "people": "佩德罗·阿尔瓦雷斯·卡布拉尔",
+      "exam": "1500年卡布拉尔的印度航行舰队抵达巴西东部，因该地位于分界线以东，成为葡萄牙领地。",
+      "link": "关于是偶然偏航还是预先知晓，存在争议。"
+     },
+     {
+      "name": "佛得角 — 370里格的基准点",
+      "short": "佛得角 1494",
+      "year": "1494",
+      "yearTxt": "1494年6月7日基准",
+      "place": "佛得角群岛 (大西洋)",
+      "people": "西班牙 · 葡萄牙两国代表",
+      "exam": "托德西利亚斯条约将佛得角群岛以西370里格(约1800~2100公里，西经46°附近)定为分界线。",
+      "link": "由于里格长度和基准岛屿未定，实际界线位置随计算而异。1524年巴达霍斯-埃尔瓦斯会议破裂。"
+     },
+     {
+      "name": "萨拉戈萨条约 — 摩鹿加反子午线 (1529)",
+      "short": "萨拉戈萨条约 1529",
+      "year": "1529",
+      "yearTxt": "1529年4月22日",
+      "place": "萨拉戈萨 (西班牙) · 摩鹿加(马鲁古)群岛",
+      "people": "西班牙 · 葡萄牙",
+      "exam": "1529年的萨拉戈萨条约在摩鹿加群岛以东297.5里格处划定反子午线，将摩鹿加群岛转让给葡萄牙，葡萄牙向西班牙支付35万杜卡特。",
+      "link": "以此线为界，香料群岛摩鹿加归葡萄牙，太平洋大部分归西班牙。"
+     }
+    ]
+   },
+   {
+    "no": 5,
+    "step": "达·伽马",
+    "year": "1497~1499",
+    "tagYear": "1497~1511年",
+    "chip": "印度航线",
+    "title": "瓦斯科·达·伽马的印度航线 — 绕过非洲南端抵达卡利卡特",
+    "headline": "1497.7.8 从里斯本出发(4艘船·约170人) → 1497.11.22 好望角 → 1498.5.20 卡利卡特 → 1499年返航(2艘船·约55人)",
+    "lede": "瓦斯科·达·伽马向大西洋深处大幅绕行，越过非洲南端，在马林迪获得航海家的指引后横渡阿拉伯海，于1498年5月20日抵达印度西海岸的卡利卡特。印度洋早已是古老的贸易之海，葡萄牙人凭借舰炮逐渐掌握了香料贸易。",
+    "points": [
+     "1497.7.8 从里斯本(贝伦)出发 — 4艘船·约170人 → 11.22 通过好望角，12.25圣诞节命名“纳塔尔”",
+     "1498.4 马林迪 — 在熟悉季风的航海家指引下横渡阿拉伯海，5.20抵达卡利卡特，5.28觐见扎莫林",
+     "1499年返航 — 贝里奥号7.10，达·伽马8.29左右 · 4艘船170人中仅2艘船·约55人返航",
+     "1510年占领果阿 · 1511年占领马六甲 — 通过卡尔塔兹通行证及舰队·要塞强制管理贸易"
+    ],
+    "facts": [
+     [
+      "出发",
+      "1497.7.8 里斯本 · 圣加布里埃尔号·圣拉斐尔号·贝里奥号·补给船共4艘 · 约170人"
+     ],
+     [
+      "抵达",
+      "1498.5.20 卡利卡特(现科泽科德) · 觐见扎莫林(萨穆德里王)"
+     ],
+     [
+      "返航",
+      "2艘船 · 约55人 · 1499年夏至初秋"
+     ]
+    ],
+    "exam": "达·伽马于1498年绕过非洲南端抵达印度卡利卡特，4艘船170人中仅2艘船55人返回。葡萄牙此后占领果阿和马六甲，掌握了香料贸易。",
+    "link": "下一场景：葡萄牙开辟东方航线后，西班牙转向西方航线 → 麦哲伦-埃尔卡诺",
+    "legend": [
+     "葡萄牙航线·据点",
+     "奥斯曼帝国",
+     "亚洲贸易势力",
+     "西班牙"
+    ],
+    "pins": [
+     {
+      "name": "里斯本(贝伦)出发 — 4艘船·约170人",
+      "short": "里斯本 1497.7.8",
+      "year": "1497",
+      "yearTxt": "1497年7月8日",
+      "place": "里斯本贝伦 (葡萄牙)",
+      "people": "瓦斯科·达·伽马 · 巴尔托洛梅乌·迪亚士(随行至佛得角)",
+      "exam": "1497年7月8日，达·伽马率领4艘船约170人从里斯本出发。",
+      "link": "向大西洋深处大幅绕行，利用了南大西洋航线(沃尔塔·杜·马尔)。"
+     },
+     {
+      "name": "好望角 · 纳塔尔 — 非洲南端",
+      "short": "好望角·纳塔尔 1497",
+      "year": "1497",
+      "yearTxt": "1497年11月22日 · 12月25日",
+      "place": "好望角 · 纳塔尔 (南非)",
+      "people": "瓦斯科·达·伽马远征队",
+      "exam": "1497年11月22日通过好望角，将圣诞节抵达的海岸命名为“纳塔尔(圣诞)”。",
+      "link": "随后经莫桑比克和蒙巴萨抵达马林迪。"
+     },
+     {
+      "name": "马林迪 — 季风航海家",
+      "short": "马林迪 1498.4",
+      "year": "1498",
+      "yearTxt": "1498年4月",
+      "place": "马林迪 (东非)",
+      "people": "马林迪苏丹 · 古吉拉特航海家",
+      "exam": "在马林迪获得熟悉季风的航海家指引，仅用23天横渡了阿拉伯海。",
+      "link": "印度洋早已是阿拉伯、古吉拉特和马拉巴尔商人长期贸易的海域。"
+     },
+     {
+      "name": "抵达卡利卡特 — 觐见扎莫林",
+      "short": "卡利卡特 1498.5.20",
+      "year": "1498",
+      "yearTxt": "1498年5月20日 (觐见5.28 · 出发8.29)",
+      "place": "卡利卡特 (现科泽科德)",
+      "people": "瓦斯科·达·伽马 ↔ 扎莫林(萨穆德里王)",
+      "exam": "1498年5月20日抵达卡利卡特并觐见扎莫林，但因礼物寒酸及关税问题产生摩擦，于8月29日离开。",
+      "link": "1502年第二次远征炮击了卡利卡特，随后于1510年占领果阿，1511年占领马六甲。"
+     },
+     {
+      "name": "果阿(1510) · 马六甲(1511) — 掌握香料贸易",
+      "short": "果阿·马六甲 1510~11",
+      "year": "1510",
+      "yearTxt": "1510年 · 1511年",
+      "place": "果阿 (印度) · 马六甲 (马来半岛)",
+      "people": "阿方索·德·阿尔布克尔克",
+      "exam": "葡萄牙于1510年占领果阿，1511年占领马六甲，通过卡尔塔兹通行证和舰队掌握了香料贸易。",
+      "link": "同期，西班牙开始了向西的环球航行。"
+     }
+    ],
+    "quote": {
+     "who": "伟人(达·伽马远征队)",
+     "role": "印度卡利卡特 · 「霍托伊鲁」",
+     "date": "1498.05~06",
+     "tag": "远征队使节的回答",
+     "cap": "「霍托伊鲁」(1497~99) — 实际发言者为远征队派遣的使节(若昂·努内斯)的回答",
+     "lines": [
+      "我们是为了寻找基督徒和香料而来。"
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "环球航行",
+    "year": "1519~1522",
+    "tagYear": "1519~1522年",
+    "chip": "麦哲伦-埃尔卡诺",
+    "title": "1519~1522 麦哲伦-埃尔卡诺舰队 — 首次环球航行",
+    "headline": "1519.9.20 圣卢卡尔出发 → 1520.11.28 进入太平洋 → 1521.4.27 马克坦 → 1522.9.6 维多利亚号返航",
+    "lede": "麦哲伦在西班牙王室资助下率领5艘船约270人向西出发。穿过麦哲伦海峡横渡太平洋时，于1521年在菲律宾马克坦阵亡，部下埃尔卡诺率领仅存的维多利亚号，经印度洋和好望角，于1522年9月6日回到西班牙。",
+    "points": [
+     "1519.8.10 塞维利亚出发 → 9.20 圣卢卡尔出发 — 5艘船·约270人(皮加费塔记录237人·名册239人)",
+     "1520.3.31~ 圣胡利安越冬 — 镇压叛乱，圣地亚哥号遇难，圣安东尼奥号脱离",
+     "1520.10.21 麦哲伦海峡入口 → 11.28 进入太平洋，98天(3个月20天)无补给航行 — 因坏血病死亡19人以上",
+     "1521.4.27 麦哲伦在马克坦阵亡 · 11.8 抵达蒂多雷 → 1522.9.6 维多利亚号1艘返航"
+    ],
+    "facts": [
+     [
+      "出发",
+      "1519.9.20 圣卢卡尔-德巴拉梅达 · 5艘船 · 约270人"
+     ],
+     [
+      "返航",
+      "1522.9.6 维多利亚号1艘 · 18人(+3名摩鹿加人) — 埃尔卡诺指挥"
+     ],
+     [
+      "后续返航",
+      "在佛得角被扣留13人(皮加费塔记录)·特立尼达号幸存者4人 — 总计30余人"
+     ]
+    ],
+    "exam": "麦哲伦-埃尔卡诺舰队于1519年出发，1522年仅凭维多利亚号一艘船返回，完成了首次环球航行。麦哲伦在马克坦阵亡，270人中仅18人随维多利亚号生还。",
+    "link": "下一场景：白银与香料往来的航线将世界连为一体 → 波托西与马尼拉大帆船",
+    "legend": [
+     "西班牙航线",
+     "葡萄牙",
+     "奥斯曼帝国",
+     "亚洲贸易势力"
+    ],
+    "pins": [
+     {
+      "name": "圣卢卡尔出发 — 5艘船·约270人",
+      "short": "圣卢卡尔 1519.9.20",
+      "year": "1519",
+      "yearTxt": "1519年8月10日塞维利亚 · 9月20日圣卢卡尔",
+      "place": "圣卢卡尔-德巴拉梅达 (西班牙)",
+      "people": "费尔南多·麦哲伦 (西班牙王室卡洛斯一世资助)",
+      "exam": "1519年9月20日，麦哲伦率领5艘船约270人从圣卢卡尔出发。",
+      "link": "1520年3月在圣胡利安越冬并镇压叛乱，随后寻找麦哲伦海峡南下。"
+     },
+     {
+      "name": "圣胡利安 — 越冬与叛乱",
+      "short": "圣胡利安 1520",
+      "year": "1520",
+      "yearTxt": "1520年3月31日 ~ 8月",
+      "place": "圣胡利安 (阿根廷)",
+      "people": "麦哲伦 · 门多萨 · 克萨达",
+      "exam": "在圣胡利安越冬期间镇压了叛乱，经历了圣地亚哥号遇难和圣安东尼奥号脱离。",
+      "link": "10月21日抵达圣维尔赫内斯角，即麦哲伦海峡入口。"
+     },
+     {
+      "name": "麦哲伦海峡 — 进入太平洋",
+      "short": "麦哲伦海峡 1520",
+      "year": "1520",
+      "yearTxt": "1520年10月21日 ~ 11月28日",
+      "place": "麦哲伦海峡 (南美洲南端)",
+      "people": "费尔南多·麦哲伦",
+      "exam": "1520年11月28日穿过麦哲伦海峡进入太平洋，此后在没有新鲜食物的情况下航行了98天。",
+      "link": "1521年3月6日抵达关岛，3月16日抵达萨马岛(菲律宾)。"
+     },
+     {
+      "name": "马克坦 · 宿务 — 麦哲伦阵亡",
+      "short": "马克坦 1521.4.27",
+      "year": "1521",
+      "yearTxt": "1521年4月27日 · 5月1日",
+      "place": "马克坦 · 宿务 (菲律宾)",
+      "people": "麦哲伦 ↔ 拉普拉普酋长",
+      "exam": "1521年4月27日在马克坦战役中麦哲伦阵亡，5月1日在宿务约27名西班牙人被杀。",
+      "link": "剩余舰队于11月8日抵达摩鹿加群岛的蒂多雷，装载了丁香。"
+     },
+     {
+      "name": "蒂多雷 — 维多利亚号出发",
+      "short": "蒂多雷 1521.11.8",
+      "year": "1521",
+      "yearTxt": "1521年11月8日抵达 · 12月21日出发",
+      "place": "蒂多雷 (摩鹿加群岛)",
+      "people": "胡安·塞巴斯蒂安·埃尔卡诺 · 安东尼奥·皮加费塔",
+      "exam": "1521年11月8日抵达蒂多雷装载丁香，12月21日埃尔卡诺率维多利亚号出发，于1522年9月6日回到西班牙。",
+      "link": "特立尼达号留在了当地，仅维多利亚号经印度洋和好望角返航。"
+     }
+    ],
+    "quote": {
+     "who": "安东尼奥·皮加费塔",
+     "role": "麦哲伦远征队记录者 · 18名幸存者之一",
+     "date": "1520.11.28",
+     "tag": "航海日志",
+     "cap": "1520.11.28 「首次环球航行报告」 — 进入太平洋当日，摘录",
+     "lines": [
+      "我们在没有新鲜食物的情况下航行了三个月零二十天。",
+      "饼干已是虫蛀的粉末，甚至不得不吃掉缠在桅杆上的牛皮。"
+     ]
+    }
+   },
+   {
+    "no": 7,
+    "step": "白银流动",
+    "year": "1545~17C",
+    "tagYear": "1545~17世纪",
+    "chip": "波托西白银",
+    "title": "新大陆白银的流动 — 从波托西到塞维利亚、马尼拉及中国",
+    "headline": "1545年波托西银矿 → 1573年米塔劳役·水银汞齐法 → 1571年马尼拉 → 1573年马尼拉大帆船：白银流向塞维利亚与中国",
+    "lede": "1545年，在今日玻利维亚的波托西发现了巨大的塞罗里科银矿。1570年代引入水银汞齐法和强制劳役“米塔”后，产量爆发式增长。据推测，16世纪后半叶至17世纪初，世界白银的近一半产自波托西。白银通过大西洋流向塞维利亚，通过太平洋经阿卡普尔科、马尼拉流向中国。",
+    "points": [
+     "1545.4.1 波托西开矿 · 1546年萨卡特卡斯 → 1571~73年水银汞齐法，1573年米塔(每年强制征调13,000~13,500人)",
+     "1592年达到顶峰710万盎司 · 1611年波托西人口约16万 · 1570~1610年代世界白银近一半(推测)",
+     "1565年乌尔达内塔回航航线 → 1571.6.24 马尼拉建设 → 1573年首艘马尼拉大帆船(至1815年) — 阿卡普尔科的白银换取中国丝绸·瓷器",
+     "1593年法令规定官方限额每年50万比索(约12.5吨) — 实际估计每年100~130吨，走私盛行"
+    ],
+    "facts": [
+     [
+      "波托西",
+      "1545.4.1 塞罗里科(海拔约4,000米) · 1592年顶峰710万盎司"
+     ],
+     [
+      "米塔",
+      "1573年托莱多总督实施 · 每年强制征调13,000~13,500名原住民"
+     ],
+     [
+      "流入",
+      "大西洋约16,900吨(1551~1660) · 太平洋每年估计100~130吨(1600年前后)"
+     ]
+    ],
+    "exam": "波托西的白银通过米塔劳役和水银汞齐法大量生产，经塞维利亚和马尼拉大帆船流向欧洲和中国，白银的流入在很大程度上导致欧洲物价上涨了3~4倍。",
+    "link": "下一场景：随着白银，人口、作物、病菌也在流动 → 哥伦布交换",
+    "legend": [
+     "白银流动",
+     "西班牙",
+     "葡萄牙",
+     "亚洲贸易势力",
+     "奥斯曼帝国"
+    ],
+    "pins": [
+     {
+      "name": "波托西 — 塞罗里科银矿 (1545)",
+      "short": "波托西 1545",
+      "year": "1545",
+      "yearTxt": "1545年4月1日建设 · 1592年顶峰",
+      "place": "波托西 (今日玻利维亚)",
+      "people": "印加矿工传说(迭戈·瓦尔帕) · 弗朗西斯科·德·托莱多",
+      "exam": "1545年波托西塞罗里科银矿开采，1573年通过米塔制度和水银汞齐法产量爆发，产出了世界近一半的白银。",
+      "link": "白银经阿里卡、利马、巴拿马流向塞维利亚，或经阿卡普尔科、马尼拉流向中国。"
+     },
+     {
+      "name": "萨卡特卡斯银矿 (1546)",
+      "short": "萨卡特卡斯 1546",
+      "year": "1546",
+      "yearTxt": "1546年",
+      "place": "萨卡特卡斯 (墨西哥)",
+      "people": "西班牙矿工",
+      "exam": "1546年开采的萨卡特卡斯成为墨西哥白银生产的中心。",
+      "link": "帕丘卡推广的水银汞齐法大幅增加了墨西哥的白银产量。"
+     },
+     {
+      "name": "阿卡普尔科 — 马尼拉大帆船的太平洋港口",
+      "short": "阿卡普尔科 1571~",
+      "year": "1571",
+      "yearTxt": "1571年 · 1573年首航",
+      "place": "阿卡普尔科 (墨西哥太平洋沿岸)",
+      "people": "米格尔·洛佩斯·德·莱加斯皮 · 安德烈斯·德·乌尔达内塔",
+      "exam": "1565年乌尔达内塔开辟了太平洋回航航线，1573年首艘马尼拉大帆船从阿卡普尔科出发。",
+      "link": "阿卡普尔科至马尼拉需2~3个月，马尼拉至阿卡普尔科需4~6个月。"
+     },
+     {
+      "name": "马尼拉 — 马尼拉大帆船与白银的中国行",
+      "short": "马尼拉 1571",
+      "year": "1571",
+      "yearTxt": "1571年6月24日建设 · 1573~1815",
+      "place": "马尼拉 (菲律宾)",
+      "people": "米格尔·洛佩斯·德·莱加斯皮",
+      "exam": "1571年建立马尼拉，1573年起开通马尼拉大帆船，将阿卡普尔科的白银换取中国的丝绸和瓷器。",
+      "link": "1593年的法令将白银限额定为每年50万比索，但走私依然盛行。"
+     },
+     {
+      "name": "塞维利亚 — 白银的官方窗口",
+      "short": "塞维利亚 1503~",
+      "year": "1503",
+      "yearTxt": "1503年 ~ · 1591~95年顶峰",
+      "place": "塞维利亚 (西班牙)",
+      "people": "卡萨·德·孔特拉塔西翁 (印度贸易院)",
+      "exam": "1503年在塞维利亚设立印度贸易院，作为美洲白银的官方窗口。",
+      "link": "白银的流入在很大程度上导致欧洲物价上涨了3~4倍(价格革命)。"
+     }
+    ]
+   },
+   {
+    "no": 8,
+    "step": "哥伦布交换",
+    "year": "1492~17C",
+    "tagYear": "1492~17世纪",
+    "chip": "交换与代价",
+    "title": "哥伦布交换 — 马铃薯、玉米、马，以及天花",
+    "headline": "作物·牲畜·病菌的双向交换 → 原住民人口减少约90% → 1518年奴隶贸易许可 → 1,250万人横渡大西洋",
+    "lede": "大航海时代不仅改变了商品。从美洲传出了马铃薯、玉米、辣椒、番茄、可可，从欧洲传去了马、牛、小麦和天花。缺乏免疫力的美洲原住民人口在100多年间减少了约90%，为了填补劳动力空缺，非洲奴隶贸易随之开启。",
+    "points": [
+     "美洲 → 旧大陆：马铃薯、玉米、辣椒、番茄、可可、烟草、红薯、木薯、花生、火鸡",
+     "旧大陆 → 美洲：马、牛、猪、羊、小麦、大麦、稻米、甘蔗 / 天花、麻疹、流感",
+     "天花 1518~19年加勒比 → 1520年墨西哥 → 1524~25年印加 — 原住民人口从1492年的5,000~6,000万 → 1650年的500~650万(减少约90%)",
+     "1503年恩科米恩达 → 1518.8.18 卡洛斯五世向洛伦佐·德·戈雷沃德发放4,000名奴隶许可 → 1501~1866年约1,250万人出发·1,070万人抵达"
+    ],
+    "facts": [
+     [
+      "原住民",
+      "1492年约5,000~6,000万 → 1650年约500~650万 (推测减少约90%)"
+     ],
+     [
+      "奴隶贸易",
+      "约1,250万人出发 · 1,070万人抵达 (SlaveVoyages) — 16世纪约27.8万人"
+     ],
+     [
+      "餐桌",
+      "马铃薯·玉米支撑了18~19世纪欧洲·中国的人口增长 — 朝鲜在17世纪初引入辣椒，1824年左右引入马铃薯"
+     ]
+    ],
+    "exam": "通过哥伦布交换，作物、牲畜和文明传播开来，世界变得紧密，但天花和强制劳役导致原住民人口减少了约90%，1,250万非洲人被当作奴隶贩卖。",
+    "link": "大航海时代篇结束 — 下一篇另行规划",
+    "legend": [
+     "作物 (美洲→)",
+     "病菌·奴隶贸易",
+     "牲畜·小麦",
+     "亚洲贸易势力"
+    ],
+    "pins": [
+     {
+      "name": "伊斯帕尼奥拉·墨西哥 — 天花传入",
+      "short": "天花 1518~20",
+      "year": "1518",
+      "yearTxt": "1518~1519年加勒比 · 1520年墨西哥",
+      "place": "伊斯帕尼奥拉 · 墨西哥",
+      "people": "美洲原住民社区",
+      "exam": "天花于1518~19年传入加勒比地区，1520年蔓延至墨西哥，成为原住民人口锐减的开端。",
+      "link": "随后麻疹、流感、斑疹伤寒、疟疾接踵而至，1524~25年传播至印加。"
+     },
+     {
+      "name": "安第斯 — 马铃薯·红薯·木薯",
+      "short": "安第斯马铃薯",
+      "year": "16世纪",
+      "yearTxt": "16世纪",
+      "place": "安第斯 (秘鲁·玻利维亚)",
+      "people": "安第斯原住民社区",
+      "exam": "安第斯的马铃薯、红薯、木薯传往欧洲和亚洲，为18~19世纪的人口增长做出了贡献。",
+      "link": "玉米、辣椒、番茄、可可也从墨西哥和中美洲传出。"
+     },
+     {
+      "name": "墨西哥·中美洲 — 玉米·番茄·可可",
+      "short": "玉米·可可",
+      "year": "16世纪",
+      "yearTxt": "16世纪",
+      "place": "墨西哥 · 中美洲",
+      "people": "美洲原住民社区",
+      "exam": "玉米、番茄、辣椒、可可、烟草、豆类、南瓜、火鸡传往旧大陆。",
+      "link": "旧大陆将马、牛、小麦以及天花、麻疹传往美洲。"
+     },
+     {
+      "name": "大西洋奴隶贸易 — 1,250万人",
+      "short": "奴隶贸易 1518~",
+      "year": "1518",
+      "yearTxt": "1518年许可 ~ 1866年",
+      "place": "非洲 → 美洲 (大西洋)",
+      "people": "西班牙王室 · 卡洛斯五世 · 洛伦佐·德·戈雷沃德",
+      "exam": "1518年卡洛斯五世授予戈雷沃德4,000名奴隶进口许可，此后1,250万人从非洲出发，1,070万人抵达美洲。",
+      "link": "16世纪的一个世纪里约为27.8万人，17~19世纪急剧增加。"
+     },
+     {
+      "name": "欧洲·亚洲 — 马铃薯·玉米·辣椒的扩散",
+      "short": "欧洲·亚洲传播",
+      "year": "16~19世纪",
+      "yearTxt": "16~19世纪",
+      "place": "欧洲 · 中国 · 朝鲜",
+      "people": "欧洲·亚洲农民",
+      "exam": "马铃薯、玉米、辣椒、烟草、番茄传往欧洲和亚洲，改变了饮食结构和人口。",
+      "link": "朝鲜在17世纪初引入辣椒，1824年左右引入马铃薯。"
+     }
+    ]
+   }
+  ]
+ }
+}

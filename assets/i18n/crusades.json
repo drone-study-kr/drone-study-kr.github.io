@@ -1,0 +1,4602 @@
+{
+ "meta": {
+  "title": "Crusades Map — UI content translations",
+  "langs": [
+   "en",
+   "ja",
+   "zh-TW",
+   "zh-CN"
+  ],
+  "source": "crus source DATA (Korean original untouched)",
+  "version": 1,
+  "generated": "2026-12-27"
+ },
+ "en": {
+  "labels": {
+   "uk": "England",
+   "scot": "Scotland",
+   "ireland": "Ireland",
+   "france": "France",
+   "hre": "Holy Roman Empire",
+   "bohemia": "Bohemia",
+   "poland": "Poland",
+   "hungary": "Hungary",
+   "croatia": "Croatia",
+   "italy": "Italy",
+   "sicily": "Sicily",
+   "spain": "Al-Andalus",
+   "castile": "Castile",
+   "portugal": "Portugal",
+   "denmark": "Denmark",
+   "norway": "Norway",
+   "sweden": "Sweden",
+   "baltic": "Baltic tribes",
+   "rus": "Kievan Rus",
+   "byz": "Byzantine Empire",
+   "rum": "Sultanate of Rum",
+   "cilicia": "Armenia",
+   "trebizond": "Trebizond",
+   "jer_e": "Kingdom of Jerusalem",
+   "antioch_e": "Principality of Antioch",
+   "edessa_e": "County of Edessa",
+   "tripoli_e": "County of Tripoli",
+   "ayyubid": "Ayyubid dynasty",
+   "fatimid": "Fatimid Caliphate",
+   "aleppo_e": "Aleppo",
+   "damascus_e": "Damascus",
+   "mosul_e": "Mosul",
+   "iraq_e": "Abbasid Caliphate",
+   "egypt_e": "Egypt",
+   "maghreb": "Maghreb",
+   "cyprus_e": "Cyprus",
+   "crete_e": "Crete",
+   "hattin_e": "Hattin",
+   "lev_byz": "Byzantine Empire",
+   "lev_nicaea": "Empire of Nicaea",
+   "lev_rum": "Sultanate of Rum",
+   "lev_antioch": "Principality of Antioch",
+   "lev_edessa": "County of Edessa",
+   "lev_tripoli": "County of Tripoli",
+   "lev_jerusalem": "Kingdom of Jerusalem",
+   "lev_coast": "Kingdom of Jerusalem",
+   "lev_aleppo": "Aleppo",
+   "lev_damascus": "Damascus",
+   "lev_fatimid": "Fatimid Caliphate",
+   "lev_ayyubid": "Ayyubid dynasty",
+   "lev_mamluk": "Mamluks",
+   "lev_cyprus": "Cyprus",
+   "lev_cilicia": "Cilician Armenia",
+   "lev_trebizond": "Trebizond",
+   "lev_mosul": "Mosul",
+   "lev_iraq": "Abbasid Caliphate",
+   "lev_desert": "Syrian Desert",
+   "lev_hattin": "Hattin",
+   "lev_homs": "Homs",
+   "acl_tripoli": "County of Tripoli",
+   "acl_jerusalem": "Kingdom of Jerusalem",
+   "acl_damascus": "Damascus",
+   "acl_cyprus": "Kingdom of Cyprus",
+   "acl_holy": "Jerusalem",
+   "acl_krak": "Krak des Chevaliers"
+  },
+  "sealabs": [
+   "Atlantic Ocean",
+   "North Sea",
+   "Baltic Sea",
+   "Mediterranean Sea",
+   "Black Sea",
+   "Adriatic Sea",
+   "Aegean Sea",
+   "Tyrrhenian Sea",
+   "Levantine Sea",
+   "Mediterranean Sea",
+   "Black Sea",
+   "Aegean Sea",
+   "Levantine Sea",
+   "Red Sea",
+   "Mediterranean Sea"
+  ],
+  "flow": [
+   "1095 Proclamation",
+   "1099 Jerusalem",
+   "1187 Hattin",
+   "1192 Truce",
+   "1204 Sack",
+   "1250 Egypt",
+   "1291 Acre",
+   "14th C Legacy"
+  ],
+  "fa": {
+   "latin": "Latin (Crusader)",
+   "islam": "Islamic forces",
+   "byz": "Byzantine Empire",
+   "other": "Other Christian",
+   "neutral": "Neutral",
+   "alarm": "Massacre/Tragedy",
+   "gold": "Trade route",
+   "occL": "Latin occupation",
+   "occI": "Islamic occupation"
+  },
+  "ui": {
+   "scene": "Scene",
+   "pinWord": "Pin",
+   "overview": "Overview",
+   "pinbarAria": "Pins for this scene",
+   "keyPin": "Key Pin",
+   "keyTakeaways": "Key Takeaways",
+   "next": "Next",
+   "quotePreview": "Quote Preview",
+   "tapHint": "Tap a map pin to open event details",
+   "year": "Year",
+   "place": "Place",
+   "people": "People",
+   "legendHide": "Hide Legend",
+   "mapAria": "Crusades Map",
+   "widePlay": "Play",
+   "wideStop": "Stop",
+   "wideRate": "Speed",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "Council of Clermont",
+     "A council held in Clermont, France, in November 1095. Urban II called for an expedition to the East."
+    ],
+    [
+     "Urban II",
+     "The Pope who called for the First Crusade (reigned 1088–1099)."
+    ],
+    [
+     "Deus vult",
+     "‘God wills it’ — A Latin slogan shouted by the crowd after the proclamation of the Crusade."
+    ],
+    [
+     "People’s Crusade",
+     "A popular expedition that departed before the nobles in 1096. Defeated at Civetot after the Rhineland massacres."
+    ]
+   ],
+   "2": [
+    [
+     "Nicaea",
+     "A city in Asia Minor captured by the Crusaders in June 1097 and handed over to the Byzantines."
+    ],
+    [
+     "Antioch",
+     "A strategic Syrian city captured by the Crusaders in 1098. It became the capital of the Principality of Antioch."
+    ],
+    [
+     "Fall of Jerusalem",
+     "The event on July 15, 1099, when Crusaders breached the walls and took the city."
+    ],
+    [
+     "Crusader states",
+     "Edessa, Antioch, Jerusalem, and Tripoli — the four Latin Christian kingdoms established in the Holy Land."
+    ]
+   ],
+   "3": [
+    [
+     "Edessa",
+     "The first Crusader state, established in 1098. It fell to Zengi in 1144."
+    ],
+    [
+     "Saladin",
+     "The founder of the Ayyubid dynasty who unified Egypt and Syria. He won at Hattin in 1187."
+    ],
+    [
+     "Battle of Hattin",
+     "The battle on July 4, 1187, where Saladin crushed the army of the Kingdom of Jerusalem."
+    ],
+    [
+     "Ayyubid dynasty",
+     "The Islamic dynasty founded by Saladin. It ruled Egypt and Syria in the 12th and 13th centuries."
+    ]
+   ],
+   "4": [
+    [
+     "Richard I",
+     "The King of England who led the Third Crusade. He defeated Saladin at Arsuf in 1191."
+    ],
+    [
+     "Acre",
+     "A Levantine port fortress captured by the Crusaders in July 1191."
+    ],
+    [
+     "Arsuf",
+     "The battle in September 1191 where Richard I defeated Saladin's forces."
+    ],
+    [
+     "3-year truce",
+     "An agreement in September 1192 that left Jerusalem to Saladin but allowed pilgrim visits."
+    ]
+   ],
+   "5": [
+    [
+     "Zara",
+     "A Christian city on the Adriatic coast sacked by the Fourth Crusade in 1202 in lieu of debt payment."
+    ],
+    [
+     "Constantinople",
+     "The capital of the Byzantine Empire, sacked by the Crusaders in 1204."
+    ],
+    [
+     "Latin Empire",
+     "A Crusader state that ruled Constantinople from 1204 to 1261."
+    ],
+    [
+     "Empire of Nicaea",
+     "A Byzantine successor state in exile. It successfully recaptured the capital in 1261."
+    ]
+   ],
+   "6": [
+    [
+     "Damietta",
+     "An Egyptian port captured by the Fifth Crusade in 1219 but returned in 1221."
+    ],
+    [
+     "Frederick II",
+     "The Holy Roman Emperor who led the Sixth Crusade. He regained Jerusalem through a treaty in 1229."
+    ],
+    [
+     "Treaty of Jaffa",
+     "A 10-year truce in 1229 that returned Jerusalem, Bethlehem, and Nazareth to the Crusaders."
+    ],
+    [
+     "Mamluks",
+     "A soldier-caste sultanate that ruled Egypt and Syria. They captured Acre in 1291."
+    ]
+   ],
+   "7": [
+    [
+     "al-Ashraf Khalil",
+     "The Mamluk Sultan who captured Acre in 1291."
+    ],
+    [
+     "Fall of Acre",
+     "On May 18, 1291, Acre fell to the Mamluks, ending the Crusader states in the Holy Land."
+    ],
+    [
+     "Ruad",
+     "The last Crusader stronghold in the Levant. It surrendered in 1302."
+    ],
+    [
+     "Knights Templar",
+     "A military order that defended the Crusader states. They met their end at Acre in 1291."
+    ]
+   ],
+   "8": [
+    [
+     "Fondaco",
+     "Autonomous trading quarters obtained by Italian maritime cities in Levantine ports."
+    ],
+    [
+     "Translation movement",
+     "The flow of translating Arabic and Greek texts into Latin in Toledo and Sicily."
+    ],
+    [
+     "Mediterranean trade route",
+     "Maritime trade routes through which spices, silk, and sugar reached Europe."
+    ],
+    [
+     "Colleganza",
+     "A trading method where Venetian merchants formed alliances to sail in fleets."
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "제후들의 원정로 1096": "Route of the Nobles 1096",
+   "민중 십자군 1096.10": "People’s Crusade 1096.10",
+   "제후들의 진군로 1097~98": "March of the Nobles 1097–98",
+   "보두앵 → 에데사 1098": "Baldwin → Edessa 1098",
+   "예루살렘으로 1099": "To Jerusalem 1099",
+   "제2차 십자군 1147": "Second Crusade 1147",
+   "하틴 1187.7.4": "Hattin 1187.7.4",
+   "독일군 육로 1190": "German land route 1190",
+   "필리프·리처드 해로 1191": "Philip & Richard sea route 1191",
+   "1192.9.2 휴전선": "1192.9.2 Truce line",
+   "제4차 십자군 1203~04": "Fourth Crusade 1203–04",
+   "제5·7차 해로 1219·1249": "Fifth & Seventh sea route 1219/1249",
+   "제6차 1228 프리드리히 2세": "Sixth 1228 Frederick II",
+   "제8차 1270 튀니스": "Eighth 1270 Tunis",
+   "맘루크군 1291.4": "Mamluk army 1291.4",
+   "연쇄 철수 5~8월": "Sequential withdrawal May–Aug",
+   "향신료·비단·설탕": "Spices, Silk, Sugar",
+   "제노바–콘스탄티노폴리스": "Genoa–Constantinople",
+   "샴페인·플랑드르로": "To Champagne & Flanders"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "Proclamation of Clermont",
+    "year": "1095",
+    "tagYear": "Nov 1095",
+    "chip": "Call to Crusade",
+    "title": "Council of Clermont and the Proclamation of the Crusade",
+    "headline": "1095.3 Council of Piacenza → 11.18–28 Council of Clermont → 11.27 Urban II calls for expedition · “Deus vult” → 1096 Rhineland massacres · Civetot defeat",
+    "lede": "In November 1095, at the Council of Clermont in central France, Pope Urban II called for an expedition to the East. According to records, the crowd shouted “Deus vult” (God wills it). The following summer, the nobles began their journey, while the People’s Crusade, having departed earlier, massacred Jews in the Rhineland before suffering a crushing defeat at Civetot.",
+    "points": [
+     "1095.3 Council of Piacenza — Envoys from Byzantine Emperor Alexios I request aid against Turkic forces in Anatolia",
+     "1095.11.18–28 Council of Clermont — Attended by ~300 clergy and laity, proclamation of the ‘Peace of God’. 11.27 Urban II’s speech promises remission of sins",
+     "1096.4–10 People’s Crusade — 4.12 Assembly in Cologne, 5–7 Rhineland massacres (Speyer 5.3, Worms 5.18, Mainz 5.27), 8 arrival in Constantinople, 10.21 defeat at Civetot",
+     "The term ‘Crusade’ dates from the 18th century — contemporaries called it ‘pilgrimage’ or ‘way of God’"
+    ],
+    "facts": [
+     [
+      "Council",
+      "1095.11.18–28 Clermont · Speech 11.27 (some older sources cite 11.26)"
+     ],
+     [
+      "Proclamation",
+      "Departure 1096.8.15 · Leader Adhemar of Le Puy · Promise of indulgence"
+     ],
+     [
+      "Rhineland",
+      "1096.5–7 Massacre of Jewish communities — Estimated victims 2,000–12,000"
+     ],
+     [
+      "Records",
+      "Original speech text not preserved — Robert the Monk version (c. 1106–1120)"
+     ]
+    ],
+    "exam": "On November 27, 1095, Urban II called for an expedition to the East at Clermont. The nobles departed the following year, but the People’s Crusade ended in the Rhineland massacres and defeat at Civetot.",
+    "link": "Next scene: The main force of nobles departing between summer and autumn 1096 — First Crusade",
+    "reg": "Europe/Mediterranean",
+    "legend": [
+     "Latin (Crusader) Christendom",
+     "Byzantine Empire",
+     "Islamic forces",
+     "Other Christian",
+     "Neutral/Nomadic"
+    ],
+    "pins": [
+     {
+      "name": "Council of Piacenza — Byzantine request for aid",
+      "short": "Piacenza 1095.3",
+      "year": "1095",
+      "yearTxt": "March 1095",
+      "place": "Piacenza (Northern Italy)",
+      "people": "Urban II · Envoys of Alexios I",
+      "exam": "Envoys from Byzantine Emperor Alexios I requested aid against Turkic forces in Anatolia, which Urban II received at the council.",
+      "link": "Led to the call for the expedition at the Council of Clermont that November."
+     },
+     {
+      "name": "Council of Clermont — Declaration of the Crusade",
+      "short": "Clermont 1095.11.27",
+      "year": "1095",
+      "yearTxt": "Nov 18–28, 1095 (Speech Nov 27)",
+      "place": "Clermont (Central France)",
+      "people": "Urban II · ~300 clergy",
+      "exam": "On November 27, 1095, Urban II called for aid to Eastern Christians and the recovery of the Holy Land, promising remission of sins. The crowd reportedly shouted “Deus vult”.",
+      "link": "Departure set for August 15, 1096, with Adhemar of Le Puy as leader."
+     },
+     {
+      "name": "Cologne — Assembly of the People’s Crusade",
+      "short": "Cologne 1096.4.12",
+      "year": "1096",
+      "yearTxt": "April 12, 1096",
+      "place": "Cologne (Rhineland)",
+      "people": "Peter the Hermit and the People’s Crusade",
+      "exam": "The People’s Crusade assembled in Cologne on April 12, 1096, and headed East under the leadership of Peter the Hermit.",
+      "link": "Violence against Jewish communities followed throughout the Rhineland."
+     },
+     {
+      "name": "Rhineland Massacres — Speyer, Worms, Mainz",
+      "short": "Rhineland 1096.5–7",
+      "year": "1096",
+      "yearTxt": "May–July 1096 (Speyer 5.3, Worms 5.18, Mainz 5.27)",
+      "place": "Rhineland (Speyer, Worms, Mainz, Cologne)",
+      "people": "People’s Crusade vs. Jewish communities",
+      "exam": "The People’s Crusade attacked and massacred Jewish communities in the Rhineland — the first large-scale anti-Jewish violence in Europe (estimated 2,000–12,000 victims).",
+      "link": "Some survivors left for the East, and this tragedy was repeated throughout the Crusades."
+     },
+     {
+      "name": "Constantinople/Civetot — Defeat of the People’s Crusade",
+      "short": "Constantinople/Civetot 1096.10",
+      "year": "1096",
+      "yearTxt": "August – October 21, 1096",
+      "place": "Constantinople → Civetot (Asia Minor)",
+      "people": "People’s Crusade vs. Seljuk army",
+      "exam": "The People’s Crusade arrived in Constantinople in August 1096, crossed into Asia Minor, and was crushed by the Seljuk army at Civetot on October 21.",
+      "link": "Some survivors joined the main noble force the following year."
+     }
+    ],
+    "quote": {
+     "who": "Urban II",
+     "role": "Pope (1095, recorded by Robert the Monk)",
+     "date": "1095.11.27",
+     "tag": "Deus vult",
+     "cap": "1095.11.27 Council of Clermont speech — Robert the Monk version (c. 1106–1120, reconstructed). The shout immediately after the speech appears only in Robert’s version, though the slogan “Deus le volt” appears in Gesta Francorum.",
+     "lines": [
+      "God wills it! God wills it!",
+      "Let this be your battle cry."
+     ]
+    }
+   },
+   {
+    "no": 2,
+    "step": "First Crusade",
+    "year": "1096",
+    "tagYear": "1096–1099",
+    "chip": "Entry into Jerusalem",
+    "title": "First Crusade — Entry into Jerusalem and the Birth of Crusader States",
+    "headline": "1096 Summer–Autumn Nobles depart → 1097.6.19 Nicaea · 7.1 Dorylaeum → 1097.10.20–1098.6.3 Antioch → 1099.7.15 Jerusalem (5 weeks 3 days) → 7.22 Godfrey elected → 8.12 Ascalon",
+    "lede": "Between the summer and autumn of 1096, nobles from France, Lorraine, and Southern Italy departed for the East. Passing through Nicaea and Dorylaeum, they captured Antioch in 1098. On July 15, 1099, after five weeks and three days, the Crusaders breached the walls of Jerusalem and massacred thousands of citizens. Four Crusader states were established: Edessa, Antioch, Jerusalem, and later Tripoli in 1109.",
+    "points": [
+     "1096 Summer–Autumn departure — Godfrey of Bouillon, Baldwin, Bohemond, Tancred, Raymond IV of Toulouse (approx. 50,000–60,000, modern estimates)",
+     "1097.6.19 Nicaea surrenders → 7.1 Victory at Dorylaeum → 1098.3.10 Baldwin captures Edessa (first Crusader state) → 1098.6.3 Fall of Antioch (6.28 defeat of Kerbogha)",
+     "1099.6.7–7.15 Siege of Jerusalem (38 days) — 7.15 Wall breached, massacre of Muslim/Jewish residents (modern estimates 3,000–10,000 · city population ~30,000)",
+     "1099.7.22 Godfrey elected ‘Defender of the Holy Sepulchre’ → 8.12 Victory at Ascalon → 1109.7.12 Tripoli (siege began 1102, established 1109) completes the four states"
+    ],
+    "facts": [
+     [
+      "Jerusalem",
+      "1099.6.7–7.15 (38 days = 5 weeks 3 days) · 7.15 Breach · 7.22 Godfrey elected"
+     ],
+     [
+      "Massacre scale",
+      "Modern estimates 3,000–10,000 · Contemporary claims of 70,000–100,000 are unrealistic (Fulcher claims 10,000 in the Temple)"
+     ],
+     [
+      "State formation",
+      "Edessa 1098.3.10 · Antioch 1098 · Jerusalem 1099 · Tripoli 1102 siege/1109 established"
+     ],
+     [
+      "Ascalon",
+      "1099.8.12 Defeat of Fatimid army — Secured the foundation of the Kingdom of Jerusalem"
+     ]
+    ],
+    "exam": "The First Crusade captured Jerusalem on July 15, 1099, massacring thousands, and established four Crusader states: Edessa, Antioch, Jerusalem, and Tripoli (1109).",
+    "link": "Next scene: Fall of Edessa in 1144 → Second Crusade and Battle of Hattin",
+    "reg": "Levant/Syria",
+    "legend": [
+     "Latin (Crusader) / Crusader states",
+     "Byzantine Empire",
+     "Islamic forces",
+     "Other Christian",
+     "Neutral"
+    ],
+    "pins": [
+     {
+      "name": "Constantinople — Assembly of nobles and oath of fealty",
+      "short": "Constantinople 1096.12",
+      "year": "1096",
+      "yearTxt": "Dec 1096 – May 1097",
+      "place": "Constantinople",
+      "people": "Nobles vs. Byzantine Emperor Alexios I",
+      "exam": "Nobles gathered in Constantinople from late 1096 and swore oaths of fealty to the Byzantine Emperor, promising to return conquered lands to the Empire.",
+      "link": "They crossed into Asia Minor starting in the spring of 1097."
+     },
+     {
+      "name": "Fall of Nicaea",
+      "short": "Nicaea 1097.6.19",
+      "year": "1097",
+      "yearTxt": "June 19, 1097",
+      "place": "Nicaea (Asia Minor)",
+      "people": "Crusaders/Byzantines vs. Seljuk garrison",
+      "exam": "On June 19, 1097, the Seljuk garrison surrendered to the Byzantine army. The Crusaders were frustrated by the lack of looting opportunities.",
+      "link": "After victory at Dorylaeum on July 1, they crossed Anatolia."
+     },
+     {
+      "name": "Battle of Dorylaeum",
+      "short": "Dorylaeum 1097.7.1",
+      "year": "1097",
+      "yearTxt": "July 1, 1097",
+      "place": "Dorylaeum (Western Asia Minor)",
+      "people": "Crusaders vs. Seljuk cavalry",
+      "exam": "On July 1, 1097, the Crusaders repelled an ambush by Seljuk cavalry at Dorylaeum, opening the way across Asia Minor.",
+      "link": "Siege of Antioch began on October 20, 1097."
+     },
+     {
+      "name": "Capture of Edessa — County of Edessa",
+      "short": "Edessa 1098.3.10",
+      "year": "1098",
+      "yearTxt": "March 10, 1098",
+      "place": "Edessa (Upper Mesopotamia)",
+      "people": "Baldwin of Boulogne",
+      "exam": "On March 10, 1098, Baldwin of Boulogne captured Edessa, establishing the first Crusader state, the County of Edessa.",
+      "link": "Edessa was maintained for 46 years until it fell to Zengi in 1144."
+     },
+     {
+      "name": "Siege of Antioch — Principality of Antioch",
+      "short": "Antioch 1098.6.3",
+      "year": "1098",
+      "yearTxt": "Oct 20, 1097 – June 3, 1098 (6.28 Kerbogha defeated)",
+      "place": "Antioch (Northern Syria)",
+      "people": "Bohemond/Crusaders vs. Garrison/Kerbogha",
+      "exam": "After an 8-month siege, Antioch was taken on June 3, 1098. On June 28, they defeated Kerbogha’s relief army, and Bohemond established the Principality of Antioch.",
+      "link": "They headed south toward Jerusalem via Ma'arrat al-Nu'man in January 1099."
+     },
+     {
+      "name": "Fall of Jerusalem — Election of Defender",
+      "short": "Jerusalem 1099.7.15",
+      "year": "1099",
+      "yearTxt": "June 7 – July 15, 1099 (38 days = 5 weeks 3 days)",
+      "place": "Jerusalem",
+      "people": "Crusaders vs. Fatimid garrison/citizens",
+      "exam": "On July 15, 1099, after 38 days, the Crusaders breached the walls and massacred thousands of Muslim and Jewish residents (modern estimates 3,000–10,000). A week later, Godfrey was elected ‘Defender of the Holy Sepulchre’.",
+      "link": "On August 12, they defeated the Fatimid army at Ascalon, securing the kingdom."
+     },
+     {
+      "name": "Battle of Ascalon",
+      "short": "Ascalon 1099.8.12",
+      "year": "1099",
+      "yearTxt": "August 12, 1099",
+      "place": "Ascalon (Southern Palestinian coast)",
+      "people": "Kingdom of Jerusalem vs. Fatimid army",
+      "exam": "On August 12, 1099, the Crusaders defeated the Fatimid army at Ascalon, securing the foundation of the Kingdom of Jerusalem.",
+      "link": "The four Crusader states were completed with the fall of Tripoli in 1109."
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "step": "Battle of Hattin",
+    "year": "1147",
+    "tagYear": "1144–1187",
+    "chip": "Loss of Jerusalem",
+    "title": "Failure of the Second Crusade and the Battle of Hattin — Saladin Retakes Jerusalem",
+    "headline": "1144.12.24 Fall of Edessa → 1146.3.31 Preaching at Vézelay → 1148.7.24–28 Failure at Damascus → 1169–1171 Saladin rises → 1187.7.4 Hattin → 10.2 Jerusalem",
+    "lede": "After Edessa fell to Zengi in 1144, Louis VII of France and Conrad III of Germany led the Second Crusade in 1147, but they attacked their ally Damascus for four days before retreating. Meanwhile, Saladin, who had unified Egypt and Syria, crushed the army of the Kingdom of Jerusalem at Hattin on July 4, 1187, and retook Jerusalem on October 2. About 15,000 people who could not pay their ransom were enslaved.",
+    "points": [
+     "1144.12.24 Fall of Edessa — Imad ad-Din Zengi, the first Crusader state disappears",
+     "1146.3.31 Preaching at Vézelay (Bernard of Clairvaux) → 1147–1149 Second Crusade (Louis VII, Conrad III) → 1148.7.24–28 Siege of Damascus fails",
+     "1169–1171 Saladin becomes vizier of Egypt, abolishes Fatimid Caliphate → Ayyubid dynasty · 1174 Damascus · 1183 Aleppo · 1186 Mosul",
+     "1187.7.4 Battle of Hattin (Saladin’s army 20k–40k est. · Kingdom army ~20k · ~200 knights executed) → 1187.10.2 Jerusalem surrenders — ~15,000 enslaved (Imad ad-Din record)"
+    ],
+    "facts": [
+     [
+      "Edessa",
+      "1144.12.24 Fall — First Crusader state extinguished"
+     ],
+     [
+      "Damascus",
+      "1148.7.24–28 Siege failure — Strategic error attacking an allied city"
+     ],
+     [
+      "Hattin",
+      "1187.7.4 Saladin’s army 20k–40k (est.) · Kingdom army ~20k · ~200 knights executed"
+     ],
+     [
+      "Jerusalem",
+      "1187.10.2 Surrender — No large-scale massacre like 1099, but ~15,000 enslaved"
+     ]
+    ],
+    "exam": "After losing Edessa in 1144, the Second Crusade failed at Damascus, and Saladin, having unified Egypt and Syria, won at Hattin in 1187 and retook Jerusalem.",
+    "link": "Next scene: Pope Gregory VIII’s appeal in October 1187 → Third Crusade",
+    "reg": "Europe/Mediterranean",
+    "legend": [
+     "Latin (Crusader) forces",
+     "Islamic forces (including Ayyubids)",
+     "Byzantine Empire",
+     "Other Christian",
+     "Neutral"
+    ],
+    "pins": [
+     {
+      "name": "Preaching at Vézelay — Departure of the Second Crusade",
+      "short": "Vézelay 1146.3.31",
+      "year": "1146",
+      "yearTxt": "March 31, 1146",
+      "place": "Vézelay (Burgundy, France)",
+      "people": "Bernard of Clairvaux, Louis VII, Conrad III",
+      "exam": "On Easter 1146, Bernard of Clairvaux preached the Crusade at Vézelay, and Louis VII of France and King Conrad III of Germany decided to depart.",
+      "link": "The Second Crusade departed in 1147 and ended in failure at Damascus in 1148."
+     },
+     {
+      "name": "Fall of Edessa",
+      "short": "Edessa 1144.12.24",
+      "year": "1144",
+      "yearTxt": "December 24, 1144",
+      "place": "Edessa (Upper Mesopotamia)",
+      "people": "Zengi vs. County of Edessa",
+      "exam": "On December 24, 1144, Zengi, the atabeg of Mosul and Aleppo, captured Edessa after a month-long siege. The first Crusader state was gone.",
+      "link": "Pope Eugene III’s bull prepared the Second Crusade."
+     },
+     {
+      "name": "Failure of the Siege of Damascus",
+      "short": "Damascus 1148.7.24–28",
+      "year": "1148",
+      "yearTxt": "July 24–28, 1148",
+      "place": "Damascus (Syria)",
+      "people": "Second Crusade vs. Damascus (originally an ally)",
+      "exam": "The Crusaders attacked Damascus, their ally, and retreated after four days. The Second Crusade failed to recover Edessa.",
+      "link": "Subsequently, Nur ad-Din and his subordinate Saladin unified Egypt and Syria."
+     },
+     {
+      "name": "Unification of Egypt and Syria — Ayyubid dynasty",
+      "short": "Cairo 1169–1171",
+      "year": "1169",
+      "yearTxt": "1169–1171 (1174 Damascus, 1183 Aleppo, 1186 Mosul)",
+      "place": "Cairo, Egypt → Syria",
+      "people": "Saladin (Salah ad-Din)",
+      "exam": "Saladin, who became vizier of Egypt in 1169, ended the Fatimid Caliphate in 1171, established the Ayyubid dynasty, and took Damascus, Aleppo, and Mosul, unifying Syria and Egypt.",
+      "link": "He crushed the Kingdom of Jerusalem at Hattin on July 4, 1187."
+     },
+     {
+      "name": "Battle of Hattin → Fall of Jerusalem",
+      "short": "Hattin/Jerusalem 1187",
+      "year": "1187",
+      "yearTxt": "July 4 (Hattin), Oct 2 (Jerusalem) 1187",
+      "place": "Hattin → Jerusalem",
+      "people": "Saladin vs. Guy of Lusignan, Balian of Ibelin",
+      "exam": "On July 4, 1187, Saladin’s army (20k–40k est.) annihilated the Kingdom of Jerusalem’s army (~20k) at Hattin. Jerusalem surrendered on October 2, and ~15,000 who could not pay ransom were enslaved (Imad ad-Din record).",
+      "link": "Pope Gregory VIII’s bull on October 29 prepared the Third Crusade."
+     }
+    ]
+   },
+   {
+    "no": 4,
+    "step": "Third Crusade",
+    "year": "1189",
+    "tagYear": "1189–1192",
+    "chip": "3-year Truce",
+    "title": "Third Crusade — Saladin and Richard I, and the 3-Year Truce",
+    "headline": "1189.8.28 Siege of Acre → 1190.6.10 Frederick I drowns → 1191.7.12 Fall of Acre → 9.7 Arsuf → 1192.9.2 Ramla (Jaffa) 3-year truce",
+    "lede": "In the Third Crusade, which began in 1189, Holy Roman Emperor Frederick I drowned in the Saleph River, and Philip II returned home after the fall of Acre in July 1191. Richard I won at Arsuf in September but retreated twice before Jerusalem due to lack of supplies. On September 2, 1192, he signed a 3-year truce with Saladin, leaving Jerusalem in Saladin’s hands but allowing free access for pilgrims.",
+    "points": [
+     "1189.8.28 Siege of Acre begins → 1190.6.10 Frederick I drowns in Saleph River → 1191.4.20 Philip II, 6.8 Richard I join",
+     "1191.7.12 Fall of Acre → 8.20 Execution of ~2,700–3,000 Muslim prisoners → 9.7 Victory at Arsuf → 1192.1/6 Retreat from Jerusalem",
+     "1192.9.2 Ramla (Jaffa) truce — 3 years · Coast from Tyre to Jaffa held by Crusaders, Jerusalem held by Saladin, Ascalon walls demolished then returned",
+     "Free access for unarmed pilgrims · Mutual freedom of movement — A ‘truce’, not a peace treaty"
+    ],
+    "facts": [
+     [
+      "Truce",
+      "1192.9.2 Ramla (Jaffa) truce — 3 years (some cite 9.1) · Original document lost, reconstructed from chronicles"
+     ],
+     [
+      "Coast",
+      "Tyre to Jaffa coast (excluding Ascalon, walls demolished) — Held by Crusaders"
+     ],
+     [
+      "Jerusalem",
+      "Held by Saladin · Unarmed Christian pilgrims allowed free access"
+     ],
+     [
+      "Correspondence",
+      "1191.10.17 Richard I letter ↔ 1191.10 Saladin reply — The two never met in person"
+     ]
+    ],
+    "exam": "The Third Crusade won at Acre and Arsuf but failed to retake Jerusalem; the 1192 truce left the coast to the Crusaders and Jerusalem to Saladin.",
+    "link": "Next scene: Pope Innocent III’s new appeal in 1198 → Fourth Crusade",
+    "reg": "Levant/Syria",
+    "legend": [
+     "Latin (Crusader) forces",
+     "Islamic forces (Ayyubids)",
+     "Byzantine Empire",
+     "Other Christian",
+     "Neutral"
+    ],
+    "pins": [
+     {
+      "name": "Saleph River — Frederick I drowns",
+      "short": "Saleph River 1190.6.10",
+      "year": "1190",
+      "yearTxt": "June 10, 1190",
+      "place": "Saleph (Göksu) River (Cilicia)",
+      "people": "Frederick I (Barbarossa) · German army",
+      "exam": "On June 10, 1190, Holy Roman Emperor Frederick I drowned in the Saleph River, halting the German land expedition.",
+      "link": "The remaining German army arrived in Acre in 1191 under his son Frederick, who died that January."
+     },
+     {
+      "name": "Siege of Acre — Fall of Acre",
+      "short": "Acre 1189.8–1191.7",
+      "year": "1191",
+      "yearTxt": "Aug 28, 1189 – July 12, 1191",
+      "place": "Acre (Levantine coast)",
+      "people": "Guy of Lusignan → Philip II/Richard I vs. Saladin",
+      "exam": "The siege of Acre, begun by Guy of Lusignan in 1189, ended on July 12, 1191, after Philip II and Richard I joined. On August 20, Richard executed ~2,700–3,000 Muslim prisoners.",
+      "link": "Philip II returned home on July 31, and Richard won at Arsuf on September 7."
+     },
+     {
+      "name": "Battle of Arsuf",
+      "short": "Arsuf 1191.9.7",
+      "year": "1191",
+      "yearTxt": "September 7, 1191",
+      "place": "Arsuf (coast north of Jaffa)",
+      "people": "Richard I vs. Saladin",
+      "exam": "On September 7, 1191, Richard I repelled Saladin’s cavalry attack during a coastal march at Arsuf and secured Jaffa.",
+      "link": "Richard marched to the gates of Jerusalem twice in 1192 before retreating."
+     },
+     {
+      "name": "Retreat from Jerusalem → Jaffa/Ramla Truce",
+      "short": "Jerusalem/Jaffa 1192",
+      "year": "1192",
+      "yearTxt": "Jan/June 1192 (Jerusalem), July 31–Aug 8 (Jaffa), Sept 2 (Truce)",
+      "place": "Beit Nuba (north of Jerusalem) · Jaffa · Ramla",
+      "people": "Richard I vs. Saladin",
+      "exam": "Richard marched to the gates of Jerusalem twice but retreated due to lack of supplies, signing a 3-year truce at Ramla (Jaffa) on September 2, 1192. Jerusalem remained with Saladin, pilgrims were allowed free access, and Crusaders held the coast from Tyre to Jaffa.",
+      "link": "Richard left Acre on October 9, and Saladin died in Damascus on March 4, 1193."
+     }
+    ],
+    "quote": {
+     "who": "Saladin",
+     "role": "Ayyubid Sultan (1191)",
+     "date": "1191.10",
+     "tag": "Recorded by Baha ad-Din",
+     "cap": "Reply to Richard I’s letter of 1191.10.17 — Baha ad-Din ibn Shaddad, The Rare and Excellent History of Saladin (Richards 2001, p. 186). The two never met in person, negotiating only through letters and envoys.",
+     "lines": [
+      "Jerusalem is ours as it is yours.",
+      "It is greater to us than it is to you."
+     ]
+    }
+   },
+   {
+    "no": 5,
+    "step": "Fourth Crusade",
+    "year": "1202",
+    "tagYear": "1202–1204",
+    "chip": "Sack of Constantinople",
+    "title": "The Fourth Crusade and the Sack of Constantinople",
+    "headline": "1201.4 Treaty of Venice → 1202.11.24 Sack of Zara → 1203.7.17 Entry into Constantinople → 1204.4.12–15 Sack → Latin Empire (1204–1261) · Empire of Nicaea (1261 restoration)",
+    "lede": "In 1202, the Fourth Crusade sacked the Christian city of Zara to pay off debts to Venice. The following year, the crusade diverted to Constantinople, taking the city on July 17, 1203. After a succession dispute, they breached the city on April 12, 1204, and looted it for three days. Residents were massacred, and treasures from churches and palaces were carried away; the Latin Empire lasted until 1261.",
+    "points": [
+     "1201.4 Treaty of Venice — 33,500 men and 85,000 silver marks; actual assembly was about 12,000 men · 1202.11.24 Sack of Zara",
+     "1203.7.17 Entry into Constantinople (Restoration of Alexios IV) → Unpaid promised funds → 1204.1 Coup by Alexios V",
+     "1204.4.12 Fall → 4.13 Control of the city → Three days of looting, arson, and massacre — No reliable casualty statistics (estimated loot value approx. 900,000 silver marks)",
+     "1204.5.16 Baldwin I crowned Emperor of the Latin Empire → Byzantine successor states: Empire of Nicaea, Epirus, Trebizond → 1261.7.25 Restoration by the Empire of Nicaea"
+    ],
+    "facts": [
+     [
+      "Zara",
+      "1202.11.24 Fall and sack — Attack on a Christian city in defiance of the Pope's prohibition"
+     ],
+     [
+      "Sack",
+      "1204.4.12 Fall · 4.13 Control of the city · Three days of looting (estimated 900,000 silver marks) · No casualty statistics"
+     ],
+     [
+      "Latin Empire",
+      "1204.5.16 – 1261.7.25 — Baldwin I; Venice received 3/8 of the territory (including Crete)"
+     ],
+     [
+      "Successor States",
+      "Empire of Nicaea (Michael VIII, 1261 restoration) · Epirus · Trebizond"
+     ]
+    ],
+    "exam": "The Fourth Crusade, entangled in transport debt, imperial succession claims, and Venetian interests, sacked Zara and Constantinople, resulting in the establishment of the Latin Empire and the fragmentation of Byzantium into successor states.",
+    "link": "Next scene: Holy Land expeditions continued after the Latin Empire → Fifth Crusade (1217–)",
+    "reg": "Europe/Mediterranean",
+    "legend": [
+     "Latin Empire/Latin states",
+     "Byzantine successor states",
+     "Islamic powers",
+     "Other Christians (Bulgaria, Serbia, Cyprus)",
+     "Neutral"
+    ],
+    "pins": [
+     {
+      "name": "Venice — Fourth Crusade transport contract",
+      "short": "Venice 1201.4",
+      "year": "1201",
+      "yearTxt": "April 1201 (Assembly in summer 1202)",
+      "place": "Venice (Adriatic Sea)",
+      "people": "Enrico Dandolo (Doge) · Boniface of Montferrat",
+      "exam": "In April 1201, Venice contracted to transport 33,500 men (4,500 knights, 9,000 squires, 20,000 infantry) for 85,000 silver marks. However, only about 12,000 men assembled in the summer of 1202, leaving a transport debt.",
+      "link": "Venice demanded an attack on the Christian city of Zara across the Adriatic in lieu of debt."
+     },
+     {
+      "name": "Sack of Zara",
+      "short": "Zara 1202.11.24",
+      "year": "1202",
+      "yearTxt": "November 24, 1202",
+      "place": "Zara (modern Zadar, Adriatic coast)",
+      "people": "Fourth Crusade/Venice ↔ Zara",
+      "exam": "On November 24, 1202, the Crusaders attacked and sacked the Christian city of Zara as demanded by Venice to cover transport costs, violating the Pope's prohibition.",
+      "link": "The route changed to Constantinople following a proposal by Alexios IV, who sought the throne."
+     },
+     {
+      "name": "Constantinople — 1203 entry → 1204 sack",
+      "short": "Constantinople 1204.4.12",
+      "year": "1204",
+      "yearTxt": "July 17, 1203 (Entry) · April 12–15, 1204 (Sack)",
+      "place": "Constantinople",
+      "people": "Fourth Crusade/Venice ↔ Byzantine Empire",
+      "exam": "After taking the city on July 17, 1203, the Crusaders, failing to receive promised payments, breached the city on April 12, 1204, and committed three days of looting, arson, and massacre. On May 16, Baldwin I was crowned Latin Emperor.",
+      "link": "Byzantium split into successor states: Nicaea, Epirus, and Trebizond; the Empire of Nicaea restored it in 1261."
+     },
+     {
+      "name": "Empire of Nicaea — 1261 restoration of Constantinople",
+      "short": "Nicaea 1261",
+      "year": "1204",
+      "yearTxt": "1204–1261 (Restored July 25, 1261)",
+      "place": "Nicaea (Western Asia Minor)",
+      "people": "Theodore I · Michael VIII Palaiologos",
+      "exam": "The Empire of Nicaea, a Byzantine successor state, was established in 1204 and restored Constantinople on July 25, 1261, rebuilding the Byzantine Empire.",
+      "link": "This marked the weakening of Byzantium and deepened the East-West Church schism."
+     },
+     {
+      "name": "Empire of Trebizond",
+      "short": "Trebizond 1204–1461",
+      "year": "1204",
+      "yearTxt": "1204–1461",
+      "place": "Trebizond (Southeastern Black Sea coast)",
+      "people": "Alexios I Megas Komnenos",
+      "exam": "A Byzantine successor state established by the Komnenos dynasty on the Black Sea coast after the fall of Constantinople in 1204.",
+      "link": "Along with Epirus, it became one of the three Byzantine successor states."
+     }
+    ],
+    "quote": {
+     "who": "Innocent III",
+     "role": "Pope (1205, letter to legate)",
+     "date": "1205.07.12",
+     "tag": "Ep.(Reg.) 126",
+     "cap": "Letter to papal legate Peter (Cardinal of St. Marcellus) on 1205.07.12 — Ep.(Reg.) 126, PL 215 · Brundage 1962, 208–209 (Fordham's Ep 136 is a misnomer). Some studies date it to 1204.",
+     "lines": [
+      "The sword that was meant for the infidels is now stained with the blood of Christians.",
+      "They spared neither the elderly nor women."
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "Later Crusades",
+    "year": "1217",
+    "tagYear": "1217–1270",
+    "chip": "Egypt/North Africa",
+    "title": "Later Crusades — Fifth to Eighth, Egypt and North Africa",
+    "headline": "1219.11.5 Capture of Damietta → 1221.8.28 Surrender → 1229.2.18 Treaty of Jaffa (Return of Jerusalem) → 1244.7.15–8.23 Recapture → 1250.2–4 Defeats at Mansurah/Fariskur → 1270.8.25 Tunis",
+    "lede": "In the 13th century, the Crusades turned toward Egypt and North Africa. The Fifth Crusade took Damietta in 1219 but surrendered in 1221 after being trapped by Nile flooding. In 1229, Frederick II regained Jerusalem through a treaty. However, Jerusalem was lost again in 1244. Louis IX's Seventh Crusade was defeated at Mansurah in 1250, and the King was captured. Louis IX died in Tunis during the Eighth Crusade in 1270.",
+    "points": [
+     "Fifth Crusade (1217–1221) — 1219.11.5 Capture of Damietta → 1221.8.28 Surrender due to Nile flooding (9.8 withdrawal), 8-year truce",
+     "Sixth Crusade (1228–1229) — Excommunicated Frederick II, 1229.2.18 Treaty of Jaffa returned Jerusalem, Bethlehem, and Nazareth (excluding Temple Mount, 10-year truce)",
+     "1244.7.15–8.23 Khwarazmian recapture of Jerusalem → 1250 Establishment of Mamluk Sultanate → 1260.9.3 Battle of Ain Jalut (defeat of Mongols) → 1268.5.18 Fall of Antioch (Baibars)",
+     "Seventh Crusade (1248–1254) — 1250.2 Defeat at Mansurah → 4.6 Defeat at Fariskur, Louis IX captured (400,000 livres ransom) → Eighth Crusade (1270) 7.18 Landing in Tunis, 8.25 Death of Louis IX"
+    ],
+    "facts": [
+     [
+      "Fifth Crusade",
+      "1219.11.5 Capture of Damietta → 1221.8.28 Surrender (9.8 withdrawal) · 8-year truce"
+     ],
+     [
+      "Sixth Crusade",
+      "1229.2.18 Treaty of Jaffa — Return of Jerusalem, Bethlehem, and Nazareth (excluding Temple Mount), 10-year truce"
+     ],
+     [
+      "Seventh Crusade",
+      "1250.2.8–11 Defeat at Mansurah · 4.6 Fariskur · Louis IX captured, 400,000 livres ransom"
+     ],
+     [
+      "Eighth Crusade",
+      "1270.7.18 Landing in Tunis → 8.25 Death of Louis IX, withdrawal due to epidemic"
+     ]
+    ],
+    "exam": "The Fifth Crusade failed at Damietta, the Seventh at Mansurah, and the Eighth at Tunis; Jerusalem, regained by treaty in 1229, was lost again in 1244.",
+    "link": "Next scene: Mamluks pressure remaining coastal strongholds → 1291 Fall of Acre",
+    "reg": "Europe/Mediterranean",
+    "legend": [
+     "Latin (Crusader) · 1229–44 Return",
+     "Islamic powers (Ayyubid)",
+     "Empire of Nicaea",
+     "Other Christians",
+     "Neutral"
+    ],
+    "pins": [
+     {
+      "name": "Damietta — Fifth Crusade",
+      "short": "Damietta 1219",
+      "year": "1219",
+      "yearTxt": "May 1218 Siege – Nov 5, 1219 Capture · Aug 28, 1221 Surrender",
+      "place": "Damietta (Nile Delta)",
+      "people": "Andrew II of Hungary/John of Brienne/Pelagius ↔ Ayyubid dynasty",
+      "exam": "The Fifth Crusade captured Damietta on November 5, 1219, but surrendered and returned it in August 1221 due to Nile flooding and siege (8-year truce).",
+      "link": "They also rejected the return of Jerusalem offered by al-Kamil."
+     },
+     {
+      "name": "Jerusalem — 1229 return, 1244 recapture",
+      "short": "Jerusalem 1229/44",
+      "year": "1229",
+      "yearTxt": "Feb 18, 1229 (Treaty of Jaffa) · July 15–Aug 23, 1244 (Recapture)",
+      "place": "Jerusalem",
+      "people": "Frederick II ↔ al-Kamil/Khwarazmians",
+      "exam": "On February 18, 1229, Frederick II signed the Treaty of Jaffa with al-Kamil, regaining Jerusalem, Bethlehem, and Nazareth (excluding Temple Mount, 10-year truce), but Khwarazmians recaptured Jerusalem in 1244.",
+      "link": "Christian rule over Jerusalem ended in 1244."
+     },
+     {
+      "name": "Cairo/Mansurah — Seventh Crusade defeat and Mamluk Sultanate",
+      "short": "Cairo/Mansurah 1250",
+      "year": "1250",
+      "yearTxt": "Feb 8–11, 1250 (Mansurah) · April 6 (Fariskur) · 1250 (Mamluk Sultanate)",
+      "place": "Mansurah/Fariskur (Nile Delta) → Cairo",
+      "people": "Louis IX ↔ Mamluks",
+      "exam": "Louis IX's Seventh Crusade was defeated at Mansurah in 1250, and the King was captured at Fariskur (400,000 livres ransom). The Mamluk Sultanate was established in Egypt that same year.",
+      "link": "On September 3, 1260, the Mamluks defeated the Mongols at Ain Jalut and captured Antioch in 1268."
+     },
+     {
+      "name": "Fall of Antioch — Mamluk northward expansion",
+      "short": "Antioch 1268",
+      "year": "1268",
+      "yearTxt": "May 18, 1268",
+      "place": "Antioch",
+      "people": "Baibars (Mamluk Sultan) ↔ Principality of Antioch",
+      "exam": "Having defeated the Mongols at Ain Jalut in 1260, the Mamluks under Baibars captured Antioch on May 18, 1268.",
+      "link": "Remaining coastal strongholds were pressured in turn — Tripoli in 1289, Acre in 1291."
+     },
+     {
+      "name": "Tunis — Eighth Crusade",
+      "short": "Tunis 1270.8.25",
+      "year": "1270",
+      "yearTxt": "July 18, 1270 Landing – Aug 25",
+      "place": "Tunis (North Africa)",
+      "people": "Louis IX ↔ Sultan of Tunis",
+      "exam": "Louis IX, who landed in Tunis on July 18, 1270, died of dysentery on August 25, and the expeditionary force withdrew as the epidemic spread.",
+      "link": "This effectively ended the Holy Land expeditions, and the Mamluks pressured the remaining coast."
+     }
+    ]
+   },
+   {
+    "no": 7,
+    "step": "Fall of Acre",
+    "year": "1291",
+    "tagYear": "April–August 1291",
+    "chip": "Fall of Acre",
+    "title": "Fall of Acre — The end of Crusader states in the Holy Land",
+    "headline": "1291.4.6 Siege begins → 5.18 Fall of Acre (5.28 Knights Templar fortress) → 5.19 Tyre → 7.14 Sidon · 7.30 Haifa · 7.31 Beirut → 8.3 Tortosa · 8.14 Atlit → 1302.9.26 Ruad",
+    "lede": "On April 6, 1291, the massive army of Mamluk Sultan al-Ashraf Khalil surrounded Acre. Despite the defense by the Knights Templar and Hospitallers, the walls fell on May 18, and the city became a scene of looting, massacre, and enslavement. With the fall of Acre, Tyre, Sidon, and Beirut were abandoned in succession, and by August, Tortosa and Atlit were also evacuated. The Crusader states in the Holy Land thus ended (the final Levant stronghold, Ruad, was lost in 1302).",
+    "points": [
+     "1291.4.6 Siege begins — Mamluk Sultan al-Ashraf Khalil, 90+ siege engines and sappers (defenders estimated at 15,000, 700 reinforcements and 40 ships from Cyprus)",
+     "5.18 Dawn general assault, city falls ('Cursed Tower') — 5.28 Knights Templar fortress falls, Guillaume de Beaujeu killed · Jean de Villiers withdraws",
+     "5.19 Tyre → 7.14 Sidon → 7.30 Haifa → 7.31 Beirut → 8.3 Tortosa → 8.14 Atlit (Château Pèlerin) evacuated",
+     "1302.9.26 Surrender of Ruad island fortress — Loss of final Levant stronghold (Kingdom of Cyprus retained the title 'King of Jerusalem')"
+    ],
+    "facts": [
+     [
+      "Fall",
+      "1291.5.18 (Templar fortress 5.28) — No exact casualty statistics"
+     ],
+     [
+      "Defense",
+      "Knights and Frankish forces approx. 15,000 (modern estimate) · 700 reinforcements and 40 ships from Cyprus"
+     ],
+     [
+      "Aftermath",
+      "Tyre 5.19 · Sidon 7.14 · Haifa 7.30 · Beirut 7.31 · Tortosa 8.3 · Atlit 8.14"
+     ],
+     [
+      "End",
+      "Ruad 1302.9.26 — Extinction of Crusader states on the Levant mainland"
+     ]
+    ],
+    "exam": "On May 18, 1291, Acre fell to the Mamluk army, and coastal cities were abandoned one after another, ending the Crusader states in the Holy Land. The final stronghold, Ruad, disappeared in 1302.",
+    "link": "Next scene: Legacy of the Crusades — Mediterranean trade, urban growth, and the spread to the Renaissance",
+    "reg": "Acre–Tortosa coast",
+    "legend": [
+     "Latin (Crusader) remaining coast",
+     "Mamluk Sultanate",
+     "Byzantine Empire",
+     "Cyprus/Cilician Armenia",
+     "Neutral"
+    ],
+    "pins": [
+     {
+      "name": "Fall of Acre — Including Templar fortress",
+      "short": "Acre 1291.5.18",
+      "year": "1291",
+      "yearTxt": "1291.04.06 Siege – 05.18 Fall (Fortress 05.28)",
+      "place": "Acre (Levant coast)",
+      "people": "al-Ashraf Khalil (Mamluk Sultan) ↔ Guillaume de Beaujeu (Grand Master of Templars)/Hospitallers",
+      "exam": "Besieged on April 6, 1291, Acre fell to Khalil's general assault on May 18. The city became a scene of looting, massacre, and enslavement, and the Templar fortress surrendered on May 28. Defenders were estimated at 15,000 (modern estimate).",
+      "link": "With the fall of Acre, Tyre was abandoned immediately."
+     },
+     {
+      "name": "Tyre — Evacuation and withdrawal",
+      "short": "Tyre 1291.5.19",
+      "year": "1291",
+      "yearTxt": "May 19, 1291",
+      "place": "Tyre (Levant coast)",
+      "people": "Residents/Garrison ↔ Mamluk army",
+      "exam": "Tyre, a heavily fortified city, was abandoned by its residents the day after the fall of Acre without relief forces.",
+      "link": "Sidon, Haifa, and Beirut fell in succession."
+     },
+     {
+      "name": "Sidon/Haifa",
+      "short": "Sidon 1291.7.14",
+      "year": "1291",
+      "yearTxt": "July 14, 1291 (Sidon) · July 30 (Haifa)",
+      "place": "Sidon · Haifa",
+      "people": "Mamluk army ↔ Residents/Garrison",
+      "exam": "On July 14, 1291, the Sea Castle of Sidon fell, followed by Haifa on July 30.",
+      "link": "Beirut soon fell into Mamluk hands."
+     },
+     {
+      "name": "Beirut",
+      "short": "Beirut 1291.7.31",
+      "year": "1291",
+      "yearTxt": "July 31, 1291",
+      "place": "Beirut (Levant coast)",
+      "people": "Mamluk army ↔ Residents/Garrison",
+      "exam": "Beirut fell on July 31, 1291. The Mamluk army systematically destroyed the harbor and fortifications.",
+      "link": "Tortosa and Atlit to the north were abandoned in August."
+     },
+     {
+      "name": "Tortosa/Ruad",
+      "short": "Tortosa 1291.8.3",
+      "year": "1291",
+      "yearTxt": "August 3, 1291 (Tortosa) · September 26, 1302 (Ruad)",
+      "place": "Tortosa (Tartus) · Ruad Island",
+      "people": "Knights Templar ↔ Mamluk army",
+      "exam": "The Knights Templar evacuated Tortosa on August 3, 1291, and withdrew to Cyprus. The fortress on Ruad Island across the sea also surrendered on September 26, 1302, ending the final Levant stronghold.",
+      "link": "The Kingdom of Cyprus retained the 'King of Jerusalem' title thereafter."
+     },
+     {
+      "name": "Atlit (Château Pèlerin) evacuation",
+      "short": "Atlit 1291.8.14",
+      "year": "1291",
+      "yearTxt": "August 14, 1291",
+      "place": "Atlit (Château Pèlerin, south of Acre)",
+      "people": "Hospitallers ↔ Mamluk army",
+      "exam": "On August 14, 1291, the Hospitallers evacuated Atlit (Château Pèlerin).",
+      "link": "The Crusader states on the Levant mainland thus ended."
+     },
+     {
+      "name": "Kingdom of Cyprus — Refuge",
+      "short": "Cyprus",
+      "year": "1291",
+      "yearTxt": "1192–1489",
+      "place": "Cyprus",
+      "people": "Lusignan dynasty (Henry II)",
+      "exam": "The Kingdom of Cyprus, where survivors fled after the fall of Acre, maintained the 'King of Jerusalem' title until 1489. Henry II sent reinforcements of 700 men and 40 ships on May 4, but could not save Acre.",
+      "link": "The final Levant stronghold also disappeared with the loss of Ruad (1302)."
+     }
+    ]
+   },
+   {
+    "no": 8,
+    "step": "Results and Legacy",
+    "year": "11th–14th Century",
+    "tagYear": "11th–14th Century",
+    "chip": "Trade/Cities/Renaissance",
+    "title": "Results of the Crusades — Mediterranean trade, cities, and the Renaissance",
+    "headline": "Italian maritime city trading posts in the Levant → Mediterranean trade routes (spices, silk, sugar) → 12th-century translation movement (Toledo, Sicily) → 1204 Byzantine weakening · Ayyubid/Mamluk consolidation",
+    "lede": "The Crusades left behind more than just maps of the Holy Land. Venice, Genoa, and Pisa gained footholds in Levant ports, transporting spices, silk, and sugar. However, the Renaissance is seen less as a direct result of the Crusades and more as an indirect consequence of the flow created by the wealth of Italian cities earned through trade and the translation of Arabic and Greek texts that began in the 12th century. Conversely, the 1204 sack of Constantinople significantly weakened Byzantium, while the Islamic world consolidated under the Ayyubids and Mamluks.",
+    "points": [
+     "Trading Posts — Venice, Genoa, and Pisa gained autonomous districts and tariff privileges in Acre, Tyre, Tripoli, and Antioch (Crete and Euboea for Venice after 1204)",
+     "Trade Routes — Spices, silk, sugar, cotton, glass ↔ Grain, timber, silver, wool; connected to Champagne and Flanders markets; bills of exchange, maritime insurance, colleganza",
+     "Translation Movement — Arabic and Greek texts translated into Latin in Toledo, Sicily, and Antioch (medicine, mathematics, astronomy, philosophy)",
+     "Shadows — 1096 Rhineland massacres, 1204 sack of Constantinople weakened Byzantium and deepened the East-West Church schism, Islamic world consolidated under Ayyubids and Mamluks"
+    ],
+    "facts": [
+     [
+      "Precursors",
+      "Amalfi, Venice, Genoa, and Pisa traded with Byzantium and the Islamic world before the 11th century — The Crusades were a catalyst and result"
+     ],
+     [
+      "Cities",
+      "Growth of Italian city-states and Flemish cities — 12th–13th century Champagne fairs connected the North Sea and the Mediterranean"
+     ],
+     [
+      "Knowledge",
+      "12th-century translation movement (Toledo, Sicily, Antioch) — Influx of Arabic medicine, mathematics, astronomy, and philosophy"
+     ],
+     [
+      "Legacy",
+      "Vocabulary like damask (silk) and muslin (fabric), castle architecture (Krak des Chevaliers), military orders"
+     ]
+    ],
+    "exam": "The Crusades contributed indirectly to the foundations of the Renaissance through Mediterranean trade, urban growth, and the translation movement, while weakening Byzantium through the 1204 sack of Constantinople.",
+    "link": "Next series: (Follow-up) Age of Discovery · Ottoman Empire",
+    "reg": "Europe/Mediterranean",
+    "legend": [
+     "Latin (Crusader)/European Christian",
+     "Islamic powers (Ayyubid/Mamluk)",
+     "Byzantine Empire",
+     "Other Christians",
+     "Neutral"
+    ],
+    "pins": [
+     {
+      "name": "Venice — Levant trading posts and trade",
+      "short": "Venice",
+      "year": "13C",
+      "yearTxt": "11th–13th century",
+      "place": "Venice (Adriatic Sea)",
+      "people": "Republic of Venice",
+      "exam": "Venice gained autonomous districts (trading posts) and tariff privileges in Acre, Tyre, Tripoli, and Antioch, and occupied Crete and Euboea after 1204.",
+      "link": "It became a center of Mediterranean trade along with Genoa and Pisa."
+     },
+     {
+      "name": "Genoa — Maritime city reaching the Black Sea",
+      "short": "Genoa",
+      "year": "13C",
+      "yearTxt": "11th–13th century",
+      "place": "Genoa (Ligurian Sea)",
+      "people": "Republic of Genoa",
+      "exam": "Genoa gained Levant trading posts and tariff privileges, and after Byzantium's restoration in 1261, it gained an advantage in Black Sea trade.",
+      "link": "It led the trade network of Italian maritime cities along with Pisa."
+     },
+     {
+      "name": "Pisa — Levant trading posts",
+      "short": "Pisa",
+      "year": "12C",
+      "yearTxt": "11th–13th century",
+      "place": "Pisa (Tuscany)",
+      "people": "Republic of Pisa",
+      "exam": "Pisa also gained trading posts and privileges in Levant ports, transporting spices, silk, and sugar.",
+      "link": "Spices reached as far as the Flanders market in the North Sea."
+     },
+     {
+      "name": "Flanders — Urban growth",
+      "short": "Flanders",
+      "year": "13C",
+      "yearTxt": "12th–13th century",
+      "place": "Flanders (Bruges, Ghent, etc.)",
+      "people": "Champagne fairs ↔ Flanders/North Sea",
+      "exam": "Italian city-states and Flemish cities grew through commerce and handicrafts; 12th–13th century Champagne fairs connected North Sea and Mediterranean trade.",
+      "link": "Commercial techniques like bills of exchange, maritime insurance, and colleganza were refined."
+     },
+     {
+      "name": "Toledo — Translation movement",
+      "short": "Toledo",
+      "year": "12C",
+      "yearTxt": "12th century–",
+      "place": "Toledo (Iberian Peninsula)",
+      "people": "Arabic/Greek texts → Latin",
+      "exam": "Arabic and Greek texts were translated into Latin in Toledo, Sicily, and Antioch, bringing medicine, mathematics, astronomy, and philosophy into the Latin world.",
+      "link": "It became the knowledge foundation for the 12th-century Renaissance."
+     },
+     {
+      "name": "Sicily — Bridge for translation and trade",
+      "short": "Sicily",
+      "year": "12C",
+      "yearTxt": "12th century–",
+      "place": "Sicily (Palermo)",
+      "people": "Norman Kingdom · Multilingual court",
+      "exam": "Translation of Greek and Arabic texts also took place in Sicily, allowing knowledge to flow into the Latin world.",
+      "link": "The translation movement spread throughout the Mediterranean along trade routes."
+     },
+     {
+      "name": "Constantinople — Shadow of the 1204 sack",
+      "short": "Constantinople 1204",
+      "year": "1204",
+      "yearTxt": "1204–1261",
+      "place": "Constantinople",
+      "people": "Fourth Crusade ↔ Byzantine Empire",
+      "exam": "The 1204 sack of Constantinople significantly weakened Byzantium and deepened the East-West Church schism. Byzantium was restored in 1261 but never recovered.",
+      "link": "The Islamic world consolidated under the Ayyubids and Mamluks."
+     }
+    ]
+   }
+  ]
+ },
+ "ja": {
+  "labels": {
+   "uk": "イングランド",
+   "scot": "スコットランド",
+   "ireland": "アイルランド",
+   "france": "フランス",
+   "hre": "神聖ローマ帝国",
+   "bohemia": "ボヘミア",
+   "poland": "ポーランド",
+   "hungary": "ハンガリー",
+   "croatia": "クロアチア",
+   "italy": "イタリア",
+   "sicily": "シチリア",
+   "spain": "アル＝アンダルス",
+   "castile": "カスティーリャ",
+   "portugal": "ポルトガル",
+   "denmark": "デンマーク",
+   "norway": "ノルウェー",
+   "sweden": "スウェーデン",
+   "baltic": "バルト族",
+   "rus": "キエフ・ルーシ",
+   "byz": "ビザンツ帝国",
+   "rum": "ルーム・セルジューク",
+   "cilicia": "アルメニア",
+   "trebizond": "トレビゾンド",
+   "jer_e": "エルサレム王国",
+   "antioch_e": "アンティオキア公国",
+   "edessa_e": "エデッサ伯国",
+   "tripoli_e": "トリポリ伯国",
+   "ayyubid": "アイユーブ朝",
+   "fatimid": "ファーティマ朝",
+   "aleppo_e": "アレッポ",
+   "damascus_e": "ダマスカス",
+   "mosul_e": "モスル",
+   "iraq_e": "アッバース朝",
+   "egypt_e": "エジプト",
+   "maghreb": "マグリブ",
+   "cyprus_e": "キプロス",
+   "crete_e": "クレタ",
+   "hattin_e": "ヒッティーン",
+   "lev_byz": "ビザンツ帝国",
+   "lev_nicaea": "ニカイア帝国",
+   "lev_rum": "ルーム・セルジューク",
+   "lev_antioch": "アンティオキア公国",
+   "lev_edessa": "エデッサ伯国",
+   "lev_tripoli": "トリポリ伯国",
+   "lev_jerusalem": "エルサレム王国",
+   "lev_coast": "エルサレム王国",
+   "lev_aleppo": "アレッポ",
+   "lev_damascus": "ダマスカス",
+   "lev_fatimid": "ファーティマ朝",
+   "lev_ayyubid": "アイユーブ朝",
+   "lev_mamluk": "マムルーク朝",
+   "lev_cyprus": "キプロス",
+   "lev_cilicia": "キリキア・アルメニア",
+   "lev_trebizond": "トレビゾンド",
+   "lev_mosul": "モスル",
+   "lev_iraq": "アッバース朝",
+   "lev_desert": "シリア砂漠",
+   "lev_hattin": "ヒッティーン",
+   "lev_homs": "ホムス",
+   "acl_tripoli": "トリポリ伯国",
+   "acl_jerusalem": "エルサレム王国",
+   "acl_damascus": "ダマスカス",
+   "acl_cyprus": "キプロス王国",
+   "acl_holy": "エルサレム",
+   "acl_krak": "クラク・デ・シュヴァリエ"
+  },
+  "sealabs": [
+   "大西洋",
+   "北海",
+   "バルト海",
+   "地中海",
+   "黒海",
+   "アドリア海",
+   "エーゲ海",
+   "ティレニア海",
+   "レヴァント海",
+   "地中海",
+   "黒海",
+   "エーゲ海",
+   "レヴァント海",
+   "紅海",
+   "地中海"
+  ],
+  "flow": [
+   "1095年 宣言",
+   "1099年 エルサレム",
+   "1187年 ヒッティーン",
+   "1192年 休戦",
+   "1204年 略奪",
+   "1250年 エジプト",
+   "1291年 アッコン",
+   "14世紀 遺産"
+  ],
+  "fa": {
+   "latin": "ラテン（十字軍）",
+   "islam": "イスラム勢力",
+   "byz": "ビザンツ帝国",
+   "other": "その他のキリスト教",
+   "neutral": "中立",
+   "alarm": "虐殺・惨劇",
+   "gold": "交易路",
+   "occL": "ラテン占領",
+   "occI": "イスラム占領"
+  },
+  "ui": {
+   "scene": "シーン",
+   "pinWord": "ピン",
+   "overview": "概要",
+   "pinbarAria": "このシーンのピン",
+   "keyPin": "主要ピン",
+   "keyTakeaways": "要点まとめ",
+   "next": "次へ",
+   "quotePreview": "名言字幕プレビュー",
+   "tapHint": "地図上の番号ピンを押すと事件の説明が開きます",
+   "year": "年",
+   "place": "場所",
+   "people": "人物",
+   "legendHide": "凡例を隠す",
+   "mapAria": "十字軍戦争地図",
+   "widePlay": "再生",
+   "wideStop": "停止",
+   "wideRate": "倍速",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "クレルモン公会議",
+     "1095年11月にフランスのクレルモンで開催された公会議。ウルバヌス2世が東方遠征を呼びかけた。"
+    ],
+    [
+     "ウルバヌス2世",
+     "第1回十字軍を招集した教皇（在位1088〜1099）。"
+    ],
+    [
+     "Deus vult",
+     "「神の御心のままに」 — 十字軍宣言後に群衆が叫んだとされるラテン語の合言葉。"
+    ],
+    [
+     "民衆十字軍",
+     "1096年、諸侯より先に出発した民衆の遠征隊。ラインラントでの虐殺後、シヴィトトで敗北した。"
+    ]
+   ],
+   "2": [
+    [
+     "ニカイア",
+     "1097年6月に十字軍が占領し、ビザンツ帝国に引き渡した小アジアの都市。"
+    ],
+    [
+     "アンティオキア",
+     "1098年に十字軍が占領したシリアの要衝。アンティオキア公国の首都となった。"
+    ],
+    [
+     "エルサレム陥落",
+     "1099年7月15日、十字軍が城壁を越えて都市を占領した出来事。"
+    ],
+    [
+     "十字軍国家",
+     "エデッサ、アンティオキア、エルサレム、トリポリ — 聖地に建設された4つのラテン系キリスト教王国。"
+    ]
+   ],
+   "3": [
+    [
+     "エデッサ",
+     "1098年に建設された最初の十字軍国家。1144年にザンギーによって陥落した。"
+    ],
+    [
+     "サラディン",
+     "エジプトとシリアを統合したアイユーブ朝の創始者。1187年のヒッティーンの戦いで勝利した。"
+    ],
+    [
+     "ヒッティーンの戦い",
+     "1187年7月4日、サラディンがエルサレム王国の軍隊を壊滅させた戦い。"
+    ],
+    [
+     "アイユーブ朝",
+     "サラディンが興したイスラム王朝。12〜13世紀にエジプトとシリアを支配した。"
+    ]
+   ],
+   "4": [
+    [
+     "リチャード1世",
+     "第3回十字軍を率いたイングランド王。1191年にアルスフでサラディンに勝利した。"
+    ],
+    [
+     "アッコン",
+     "1191年7月に十字軍が占領したレヴァントの港湾要塞。"
+    ],
+    [
+     "アルスフ",
+     "1191年9月、リチャード1世がサラディン軍を撃破した戦い。"
+    ],
+    [
+     "3年休戦",
+     "1192年9月、エルサレムはサラディンに委ね、巡礼者の訪問を許可した協定。"
+    ]
+   ],
+   "5": [
+    [
+     "ザラ",
+     "1202年、第4回十字軍が借金の代わりに略奪したアドリア海沿岸のキリスト教都市。"
+    ],
+    [
+     "コンスタンティノープル",
+     "1204年に十字軍が略奪したビザンツ帝国の首都。"
+    ],
+    [
+     "ラテン帝国",
+     "1204〜1261年にコンスタンティノープルを統治した十字軍国家。"
+    ],
+    [
+     "ニカイア帝国",
+     "ビザンツ帝国の亡命継承国。1261年に首都奪還に成功した。"
+    ]
+   ],
+   "6": [
+    [
+     "ダミエッタ",
+     "1219年に第5回十字軍が占領したが、1221年に返還したエジプトの港。"
+    ],
+    [
+     "フリードリヒ2世",
+     "第6回十字軍を率いた神聖ローマ皇帝。1229年の条約でエルサレムを返還させた。"
+    ],
+    [
+     "ヤッファ条約",
+     "1229年、エルサレム、ベツレヘム、ナザレを十字軍に返還した10年間の休戦協定。"
+    ],
+    [
+     "マムルーク",
+     "エジプトとシリアを支配した軍人出身のスルタン王朝。1291年にアッコンを陥落させた。"
+    ]
+   ],
+   "7": [
+    [
+     "アル＝アシュラフ・ハリール",
+     "1291年にアッコンを陥落させたマムルーク朝のスルタン。"
+    ],
+    [
+     "アッコン陥落",
+     "1291年5月18日、アッコンがマムルーク軍に陥落し、聖地の十字軍国家が終焉を迎えた。"
+    ],
+    [
+     "ルアド",
+     "レヴァントにおける最後の十字軍拠点。1302年に降伏した。"
+    ],
+    [
+     "テンプル騎士団",
+     "十字軍国家を守った修道騎士団。1291年のアッコンで最後を迎えた。"
+    ]
+   ],
+   "8": [
+    [
+     "商館区",
+     "イタリアの海事都市がレヴァントの港に獲得した自治貿易区域。"
+    ],
+    [
+     "翻訳運動",
+     "トレドやシチリアでアラビア語・ギリシャ語の文献をラテン語に翻訳した流れ。"
+    ],
+    [
+     "地中海貿易路",
+     "香辛料、絹、砂糖がヨーロッパへ運ばれた海上交易路。"
+    ],
+    [
+     "コレガンツァ",
+     "ヴェネツィアの商人が同盟船団を組んで航海した貿易方式。"
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "제후들의 원정로 1096": "諸侯の遠征路 1096",
+   "민중 십자군 1096.10": "民衆十字軍 1096.10",
+   "제후들의 진군로 1097~98": "諸侯の進軍路 1097〜98",
+   "보두앵 → 에데사 1098": "ボードゥアン → エデッサ 1098",
+   "예루살렘으로 1099": "エルサレムへ 1099",
+   "제2차 십자군 1147": "第2回十字軍 1147",
+   "하틴 1187.7.4": "ヒッティーン 1187.7.4",
+   "독일군 육로 1190": "ドイツ軍陸路 1190",
+   "필리프·리처드 해로 1191": "フィリップ・リチャード海路 1191",
+   "1192.9.2 휴전선": "1192.9.2 休戦線",
+   "제4차 십자군 1203~04": "第4回十字軍 1203〜04",
+   "제5·7차 해로 1219·1249": "第5・7回海路 1219・1249",
+   "제6차 1228 프리드리히 2세": "第6回 1228 フリードリヒ2世",
+   "제8차 1270 튀니스": "第8回 1270 チュニス",
+   "맘루크군 1291.4": "マムルーク軍 1291.4",
+   "연쇄 철수 5~8월": "連鎖撤退 5〜8月",
+   "향신료·비단·설탕": "香辛料・絹・砂糖",
+   "제노바–콘스탄티노폴리스": "ジェノヴァ–コンスタンティノープル",
+   "샴페인·플랑드르로": "シャンパーニュ・フランドルへ"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "クレルモン宣言",
+    "year": "1095",
+    "tagYear": "1095年11月",
+    "chip": "遠征宣言",
+    "title": "クレルモン公会議と十字軍遠征の宣言",
+    "headline": "1095.3 ピアチェンツァ公会議 → 11.18~28 クレルモン公会議 → 11.27 ウルバヌス2世が遠征を呼びかけ · “神の御心のままに(Deus vult)” → 1096年 ラインラント虐殺 · シヴィトトで惨敗",
+    "lede": "1095年11月、フランス中部のクレルモンで教皇ウルバヌス2世が東方遠征を呼びかけると、記録によれば群衆は「神の御心のままに(Deus vult)」と叫んだ。翌年夏から諸侯が東方へ向かい、先に出発した民衆十字軍はラインラントでユダヤ人を虐殺した後、シヴィトトで惨敗した。",
+    "points": [
+     "1095.3 ピアチェンツァ公会議 — ビザンツ皇帝アレクシオス1世の使節がアナトリアのトルコ勢力に対抗する援軍を要請",
+     "1095.11.18~28 クレルモン公会議 — 聖職者約300名と平信徒が参加、「神の休戦」を宣言。11.27 ウルバヌス2世の演説で罪の赦し（免罪）を約束",
+     "1096.4~10 民衆十字軍 — 4.12 ケルン集結、5〜7月 ラインラント虐殺（シュパイアー 5.3、ヴォルムス 5.18、マインツ 5.27）、8月 コンスタンティノープル到着、10.21 シヴィトトで惨敗",
+     "「十字軍」という言葉は18世紀から — 当時は「巡礼」・「神の道」と呼ばれた"
+    ],
+    "facts": [
+     [
+      "公会議",
+      "1095.11.18~28 クレルモン · 演説 11.27 (一部の古い資料では11.26と表記)"
+     ],
+     [
+      "遠征宣言",
+      "出発日 1096.8.15 · 指揮者 ル・ピュイのアデマール司教 · 免罪の約束"
+     ],
+     [
+      "ラインラント",
+      "1096.5~7 ユダヤ人共同体虐殺 — 犠牲者推定 2,000〜12,000名"
+     ],
+     [
+      "記録",
+      "演説の原文は伝わっていない — 修道士ロベールの版（約1106〜1120年頃）"
+     ]
+    ],
+    "exam": "1095年11月27日、クレルモンでウルバヌス2世が東方遠征を呼びかけ、翌年諸侯が出発したが、先に出発した民衆十字軍はラインラントでの虐殺とシヴィトトでの惨敗で終わった。",
+    "link": "次のシーン：1096年夏から秋にかけて出発した諸侯の本隊 — 第1回十字軍",
+    "reg": "ヨーロッパ・地中海",
+    "legend": [
+     "ラテン（十字軍）キリスト教圏",
+     "ビザンツ帝国",
+     "イスラム勢力",
+     "その他のキリスト教",
+     "中立・遊牧"
+    ],
+    "pins": [
+     {
+      "name": "ピアチェンツァ公会議 — ビザンツの援軍要請",
+      "short": "ピアチェンツァ 1095.3",
+      "year": "1095",
+      "yearTxt": "1095年3月",
+      "place": "ピアチェンツァ（イタリア北部）",
+      "people": "ウルバヌス2世 · アレクシオス1世の使節",
+      "exam": "ビザンツ皇帝アレクシオス1世の使節がアナトリアのトルコ勢力に対抗する援軍を要請し、ウルバヌス2世が公会議で受理した。",
+      "link": "同年11月のクレルモン公会議での遠征呼びかけにつながる。"
+     },
+     {
+      "name": "クレルモン公会議 — 十字軍遠征宣言",
+      "short": "クレルモン 1095.11.27",
+      "year": "1095",
+      "yearTxt": "1095年11月18〜28日（演説 11月27日）",
+      "place": "クレルモン（フランス中部）",
+      "people": "ウルバヌス2世 · 聖職者約300名",
+      "exam": "1095年11月27日、ウルバヌス2世が東方キリスト教徒の援助と聖地回復を呼びかけ、参加者に罪の赦し（免罪）を約束した。記録によれば群衆は「神の御心のままに(Deus vult)」と叫んだ。",
+      "link": "出発日は1096年8月15日、指揮者はル・ピュイのアデマール司教に決まった。"
+     },
+     {
+      "name": "ケルン — 民衆十字軍集結",
+      "short": "ケルン 1096.4.12",
+      "year": "1096",
+      "yearTxt": "1096年4月12日",
+      "place": "ケルン（ラインラント）",
+      "people": "隠者ピエールら民衆十字軍",
+      "exam": "1096年4月12日、ケルンに集まった民衆十字軍は隠者ピエールらの指導で東方へ向かった。",
+      "link": "ラインラント各地でユダヤ人共同体に対する暴力が続いた。"
+     },
+     {
+      "name": "ラインラント虐殺 — シュパイアー・ヴォルムス・マインツ",
+      "short": "ラインラント 1096.5~7",
+      "year": "1096",
+      "yearTxt": "1096年5〜7月（シュパイアー 5.3、ヴォルムス 5.18、マインツ 5.27）",
+      "place": "ラインラント（シュパイアー・ヴォルムス・マインツ・ケルン）",
+      "people": "民衆十字軍 ↔ ユダヤ人共同体",
+      "exam": "民衆十字軍がラインラントのユダヤ人共同体を襲撃・虐殺した — ヨーロッパ初の組織的な反ユダヤ暴力（犠牲者推定 2,000〜12,000名）。",
+      "link": "生存者の一部は東方へ向かい、この惨劇は十字軍遠征中繰り返された。"
+     },
+     {
+      "name": "コンスタンティノープル・シヴィトト — 民衆十字軍の惨敗",
+      "short": "コンスタンティノープル・シヴィトト 1096.10",
+      "year": "1096",
+      "yearTxt": "1096年8月〜10月21日",
+      "place": "コンスタンティノープル → シヴィトト（小アジア）",
+      "people": "民衆十字軍 ↔ セルジューク軍",
+      "exam": "民衆十字軍は1096年8月にコンスタンティノープルに到着して小アジアへ渡ったが、10月21日にシヴィトト（キボトス）でセルジューク軍に惨敗した。",
+      "link": "生存者の一部は翌年、諸侯の本隊に合流した。"
+     }
+    ],
+    "quote": {
+     "who": "ウルバヌス2世",
+     "role": "教皇 (1095, 修道士ロベールの記録)",
+     "date": "1095.11.27",
+     "tag": "Deus vult",
+     "cap": "1095.11.27 クレルモン公会議演説 — 修道士ロベール(Robert the Monk, Robert of Reims)版（約1106〜1120年頃、後世の再構成）。演説直後の歓声の場面はロベール版にのみ伝わり、同じ合言葉「Deus le volt」は『ゲスタ・フランコルム』にも登場する。",
+     "lines": [
+      "神の御心のままに！神の御心のままに！",
+      "これを汝らの叫びとせよ。"
+     ]
+    }
+   },
+   {
+    "no": 2,
+    "step": "第1回十字軍",
+    "year": "1096",
+    "tagYear": "1096~1099",
+    "chip": "エルサレム入城",
+    "title": "第1回十字軍 — エルサレム入城と十字軍国家の誕生",
+    "headline": "1096 夏〜秋 諸侯出発 → 1097.6.19 ニカイア · 7.1 ドリュラエウム → 1097.10.20~1098.6.3 アンティオキア → 1099.7.15 エルサレム（5週間と3日） → 7.22 ゴドフロワ推戴 → 8.12 アスカロン",
+    "lede": "1096年の夏から秋にかけて、フランス、ロレーヌ、南イタリアの諸侯がそれぞれ東方へ出発した。ニカイアとドリュラエウムを通過し、1098年にアンティオキアを占領。1099年7月15日、5週間と3日かけて城壁を越えた十字軍は、市民数千人を虐殺した。その後、エデッサ、アンティオキア、エルサレム、そして1109年にはトリポリと、4つの十字軍国家が建設された。",
+    "points": [
+     "1096 夏〜秋 出発 — ゴドフロワ・ド・ブイヨン、ボードゥアン、ボエモン、タンクレーデ、トゥールーズ伯レーモン4世（規模は約5〜6万人、現代の推定）",
+     "1097.6.19 ニカイア降伏 → 7.1 ドリュラエウムの勝利 → 1098.3.10 ボードゥアンによるエデッサ占領（最初の十字軍国家） → 1098.6.3 アンティオキア陥落（6.28 ケルボガ撃退）",
+     "1099.6.7~7.15 エルサレム包囲（38日間） — 7.15 城壁突破、イスラム教徒・ユダヤ人住民を多数虐殺（近代推定 3,000〜10,000名 · 都市人口約3万人）",
+     "1099.7.22 ゴドフロワを「聖墓守護者」に推戴 → 8.12 アスカロンの勝利 → 1109.7.12 トリポリ（1102包囲開始・1109成立）まで4つの十字軍国家"
+    ],
+    "facts": [
+     [
+      "エルサレム",
+      "1099.6.7~7.15 (38日間 = 5週間と3日) · 7.15 城壁突破 · 7.22 ゴドフロワ推戴"
+     ],
+     [
+      "虐殺規模",
+      "近代推定 3,000〜10,000名 · 当時の記録の7万〜10万説は非現実的（フリシェールは聖殿内で1万人）"
+     ],
+     [
+      "国家成立",
+      "エデッサ 1098.3.10 · アンティオキア 1098 · エルサレム 1099 · トリポリ 1102包囲開始・1109成立"
+     ],
+     [
+      "アスカロン",
+      "1099.8.12 ファーティマ朝軍を撃破 — エルサレム王国の基盤確保"
+     ]
+    ],
+    "exam": "第1回十字軍は1099年7月15日にエルサレムを陥落させて市民数千人を虐殺し、この地にエデッサ、アンティオキア、エルサレム、トリポリ（1109）の4つの十字軍国家が建設された。",
+    "link": "次のシーン：1144年 エデッサ陥落 → 第2回十字軍とヒッティーンの戦い",
+    "reg": "レヴァント・シリア",
+    "legend": [
+     "ラテン（十字軍）・十字軍国家",
+     "ビザンツ帝国",
+     "イスラム勢力",
+     "その他のキリスト教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "コンスタンティノープル — 諸侯集結・忠誠誓約",
+      "short": "コンスタンティノープル 1096.12",
+      "year": "1096",
+      "yearTxt": "1096年12月〜1097年5月",
+      "place": "コンスタンティノープル",
+      "people": "諸侯 ↔ ビザンツ皇帝アレクシオス1世",
+      "exam": "諸侯は1096年末からコンスタンティノープルに集まり、征服した土地を帝国に返還するという忠誠誓約をビザンツ皇帝に対して行った。",
+      "link": "1097年春から順次小アジアへ渡る。"
+     },
+     {
+      "name": "ニカイア陥落",
+      "short": "ニカイア 1097.6.19",
+      "year": "1097",
+      "yearTxt": "1097年6月19日",
+      "place": "ニカイア（小アジア）",
+      "people": "十字軍・ビザンツ軍 ↔ セルジューク守備隊",
+      "exam": "1097年6月19日、セルジューク守備隊がビザンツ軍に降伏し、ニカイアが引き渡された。十字軍は略奪の機会を得られず不満を抱いた。",
+      "link": "7月1日、ドリュラエウムでセルジューク騎兵隊を撃退し、アナトリアを横断する。"
+     },
+     {
+      "name": "ドリュラエウムの戦い",
+      "short": "ドリュラエウム 1097.7.1",
+      "year": "1097",
+      "yearTxt": "1097年7月1日",
+      "place": "ドリュラエウム（小アジア西部）",
+      "people": "十字軍 ↔ セルジューク騎兵隊",
+      "exam": "1097年7月1日、十字軍がドリュラエウムでセルジューク騎兵隊の待ち伏せ攻撃を撃退し、小アジア横断の門を開いた。",
+      "link": "1097年10月20日からアンティオキア包囲が始まる。"
+     },
+     {
+      "name": "エデッサ占領 — エデッサ伯国",
+      "short": "エデッサ 1098.3.10",
+      "year": "1098",
+      "yearTxt": "1098年3月10日",
+      "place": "エデッサ（上メソポタミア）",
+      "people": "ボードゥアン・ド・ブローニュ",
+      "exam": "1098年3月10日、ボードゥアン・ド・ブローニュがエデッサを占領し、最初の十字軍国家であるエデッサ伯国を建設した。",
+      "link": "エデッサは1144年にザンギーに陥落するまで46年間維持された。"
+     },
+     {
+      "name": "アンティオキア包囲 — アンティオキア公国",
+      "short": "アンティオキア 1098.6.3",
+      "year": "1098",
+      "yearTxt": "1097年10月20日〜1098年6月3日（6.28 ケルボガ撃退）",
+      "place": "アンティオキア（シリア北部）",
+      "people": "ボエモン・十字軍 ↔ 守備隊・ケルボガ救援軍",
+      "exam": "1097年10月から8ヶ月近く包囲した末、1098年6月3日にアンティオキアを占領し、6月28日にケルボガの救援軍を撃退した後、ボエモンがアンティオキア公国を建設した。",
+      "link": "1099年1月、マアッラトを通り南のエルサレムへ向かう。"
+     },
+     {
+      "name": "エルサレム陥落 — 聖墓守護者推戴",
+      "short": "エルサレム 1099.7.15",
+      "year": "1099",
+      "yearTxt": "1099年6月7日〜7月15日（38日間 = 5週間と3日）",
+      "place": "エルサレム",
+      "people": "十字軍 ↔ ファーティマ守備隊・市民",
+      "exam": "1099年7月15日、5週間と3日かけて城壁を越えた十字軍は、イスラム教徒・ユダヤ人住民数千人を虐殺した（近代推定 3,000〜10,000名）。1週間後、ゴドフロワを「聖墓守護者」に推戴した。",
+      "link": "8月12日、アスカロンでファーティマ朝軍を撃破し、王国の基盤を固める。"
+     },
+     {
+      "name": "アスカロンの戦い",
+      "short": "アスカロン 1099.8.12",
+      "year": "1099",
+      "yearTxt": "1099年8月12日",
+      "place": "アスカロン（パレスチナ南部海岸）",
+      "people": "エルサレム王国 ↔ ファーティマ朝軍",
+      "exam": "1099年8月12日、アスカロンでファーティマ朝軍を撃破し、エルサレム王国の基盤を確保した。",
+      "link": "1109年にトリポリが陥落し、4つの十字軍国家がすべて揃う。"
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "step": "ヒッティーンの戦い",
+    "year": "1147",
+    "tagYear": "1144~1187",
+    "chip": "エルサレム喪失",
+    "title": "第2回十字軍の挫折とヒッティーンの戦い — サラディンがエルサレムを奪還",
+    "headline": "1144.12.24 エデッサ陥落 → 1146.3.31 ヴェズレー説教 → 1148.7.24~28 ダマスカス失敗 → 1169~1171 サラディン政権掌握 → 1187.7.4 ヒッティーン → 10.2 エルサレム",
+    "lede": "1144年にエデッサがザンギーの手に落ちると、1147年にフランス王ルイ7世とドイツ王コンラート3世が第2回十字軍を率いて東方へ向かったが、同盟関係にあったダマスカスを4日で攻撃して撤退した。その間、エジプトとシリアを統合したサラディンが1187年7月4日、ヒッティーンでエルサレム王国の軍隊を壊滅させ、10月2日にエルサレムを奪還した。身代金を払えなかった約1万5千人は奴隷となった。",
+    "points": [
+     "1144.12.24 エデッサ陥落 — ザンギー(Imad ad-Din Zengi)、最初の十字軍国家が消滅",
+     "1146.3.31 ヴェズレー説教（クレルヴォーのベルナルドゥス） → 1147~1149 第2回十字軍（ルイ7世・コンラート3世） → 1148.7.24~28 ダマスカス包囲失敗",
+     "1169~1171 サラディンがエジプト宰相に就任・ファーティマ朝廃止 → アイユーブ朝 · 1174 ダマスカス · 1183 アレッポ · 1186 モスル",
+     "1187.7.4 ヒッティーンの戦い（サラディン軍2万〜4万推定 · 王国軍約2万 · 騎士約200名処刑） → 1187.10.2 エルサレム降伏 — 身代金を払えなかった約1万5千人が奴隷に（イマード・アッディーンの記録）"
+    ],
+    "facts": [
+     [
+      "エデッサ",
+      "1144.12.24 陥落 — 最初の十字軍国家消滅"
+     ],
+     [
+      "ダマスカス",
+      "1148.7.24~28 包囲失敗 — 同盟都市を攻撃した戦略的誤り"
+     ],
+     [
+      "ヒッティーン",
+      "1187.7.4 サラディン軍2万〜4万(推定) · 王国軍約2万 · 騎士約200名処刑"
+     ],
+     [
+      "エルサレム",
+      "1187.10.2 降伏 — 1099年のような大規模虐殺はなかったが、約1万5千人が奴隷化"
+     ]
+    ],
+    "exam": "1144年にエデッサを失った後、第2回十字軍はダマスカスで失敗し、エジプトとシリアを統合したサラディンが1187年のヒッティーンで勝利してエルサレムを奪還した。",
+    "link": "次のシーン：1187年10月 教皇グレゴリウス8世の呼びかけ → 第3回十字軍",
+    "reg": "ヨーロッパ・地中海",
+    "legend": [
+     "ラテン（十字軍）勢力",
+     "イスラム勢力（アイユーブ朝含む）",
+     "ビザンツ帝国",
+     "その他のキリスト教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "ヴェズレー説教 — 第2回十字軍出征",
+      "short": "ヴェズレー 1146.3.31",
+      "year": "1146",
+      "yearTxt": "1146年3月31日",
+      "place": "ヴェズレー（フランス・ブルゴーニュ）",
+      "people": "クレルヴォーのベルナルドゥス · ルイ7世 · コンラート3世",
+      "exam": "1146年の復活祭、ヴェズレーでクレルヴォーのベルナルドゥスが十字軍を説教し、フランス王ルイ7世とドイツ王コンラート3世が出征を決意した。",
+      "link": "1147年に出発した第2回十字軍は1148年にダマスカスで失敗に終わる。"
+     },
+     {
+      "name": "エデッサ陥落",
+      "short": "エデッサ 1144.12.24",
+      "year": "1144",
+      "yearTxt": "1144年12月24日",
+      "place": "エデッサ（上メソポタミア）",
+      "people": "ザンギー(Imad ad-Din Zengi) ↔ エデッサ伯国",
+      "exam": "1144年12月24日、モスル・アレッポのザンギーが約1ヶ月の包囲の末にエデッサを陥落させた。最初の十字軍国家が消滅した。",
+      "link": "教皇エウゲニウス3世の勅書により第2回十字軍が準備される。"
+     },
+     {
+      "name": "ダマスカス包囲失敗",
+      "short": "ダマスカス 1148.7.24~28",
+      "year": "1148",
+      "yearTxt": "1148年7月24〜28日",
+      "place": "ダマスカス（シリア）",
+      "people": "第2回十字軍 ↔ ダマスカス（本来は同盟都市）",
+      "exam": "十字軍は同盟関係にあったダマスカスを攻撃したが、4日で撤退した。第2回十字軍は目標であったエデッサも奪還できなかった。",
+      "link": "その後、ヌール・アッディーンとその部下サラディンがエジプトとシリアを統合する。"
+     },
+     {
+      "name": "エジプト・シリア統合 — アイユーブ朝",
+      "short": "カイロ 1169~1171",
+      "year": "1169",
+      "yearTxt": "1169〜1171年（1174 ダマスカス · 1183 アレッポ · 1186 モスル）",
+      "place": "エジプト・カイロ → シリア",
+      "people": "サラディン(サラーフ・アッディーン)",
+      "exam": "1169年にエジプト宰相となったサラディンが1171年にファーティマ朝を終わらせてアイユーブ朝を興し、ダマスカス、アレッポ、モスルを順次手に入れてシリアとエジプトを統合した。",
+      "link": "1187年7月4日、ヒッティーンでエルサレム王国の軍隊を壊滅させる。"
+     },
+     {
+      "name": "ヒッティーンの戦い → エルサレム陥落",
+      "short": "ヒッティーン→エルサレム 1187",
+      "year": "1187",
+      "yearTxt": "1187年7月4日(ヒッティーン) · 10月2日(エルサレム)",
+      "place": "ヒッティーン → エルサレム",
+      "people": "サラディン ↔ ギー・ド・リュジニャン · バリアン・ディブラン",
+      "exam": "1187年7月4日、ヒッティーンでサラディン軍（2万〜4万推定）がエルサレム王国軍（約2万）を壊滅させた。10月2日にエルサレムが降伏し、身代金を払えなかった約1万5千人が奴隷となった（イマード・アッディーンの記録）。",
+      "link": "10月29日、教皇グレゴリウス8世の勅書により第3回十字軍が準備される。"
+     }
+    ]
+   },
+   {
+    "no": 4,
+    "step": "第3回十字軍",
+    "year": "1189",
+    "tagYear": "1189~1192",
+    "chip": "3年休戦",
+    "title": "第3回十字軍 — サラディンとリチャード1世、そして3年休戦",
+    "headline": "1189.8.28 アッコン包囲 → 1190.6.10 フリードリヒ1世溺死 → 1191.7.12 アッコン陥落 → 9.7 アルスフ → 1192.9.2 ラムラ（ヤッファ）3年休戦",
+    "lede": "1189年に始まった第3回十字軍において、ドイツ皇帝フリードリヒ1世はサレフ川で溺死し、1191年7月にアッコンが陥落するとフィリップ2世は帰国した。リチャード1世は9月にアルスフで勝利したが、エルサレムを前に補給不足で二度も撤退した。1192年9月2日、サラディンと3年間の休戦を結び、エルサレムはサラディンの手に残るが、巡礼者は自由に往来できるようになった。",
+    "points": [
+     "1189.8.28 アッコン包囲開始 → 1190.6.10 フリードリヒ1世サレフ川で溺死 → 1191.4.20 フィリップ2世 · 6.8 リチャード1世合流",
+     "1191.7.12 アッコン陥落 → 8.20 約2,700〜3,000名のイスラム捕虜を処刑 → 9.7 アルスフの勝利 → 1192.1・6 エルサレムを前に撤退",
+     "1192.9.2 ラムラ（ヤッファ）休戦 — 3年間 · ティルス〜ヤッファの海岸は十字軍、エルサレムはサラディンが維持、アスカロンの城壁撤去後に返還",
+     "非武装の巡礼者の自由訪問を許可 · 相互の自由通行 — 「平和条約」ではなく休戦(truce)"
+    ],
+    "facts": [
+     [
+      "休戦",
+      "1192.9.2 ラムラ（ヤッファ）休戦 — 3年間 (一部9.1説) · 原本はなく、史料の記述から再構成"
+     ],
+     [
+      "海岸",
+      "ティルス〜ヤッファの海岸（アスカロンを除く、城壁撤去） — 十字軍が維持"
+     ],
+     [
+      "エルサレム",
+      "サラディンが維持 · 非武装のキリスト教巡礼者の自由訪問"
+     ],
+     [
+      "書簡",
+      "1191.10.17 リチャード1世の書簡 ↔ 1191.10 サラディンの返信 — 二人は直接会ったことはない"
+     ]
+    ],
+    "exam": "第3回十字軍はアッコンとアルスフで勝利したがエルサレムを奪還できず、1192年9月2日の3年休戦により、海岸は十字軍、エルサレムはサラディンが保持することになった。",
+    "link": "次のシーン：1198年 インノケンティウス3世の新たな呼びかけ → 第4回十字軍",
+    "reg": "レヴァント・シリア",
+    "legend": [
+     "ラテン（十字軍）勢力",
+     "イスラム勢力（アイユーブ朝）",
+     "ビザンツ帝国",
+     "その他のキリスト教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "サレフ川 — フリードリヒ1世溺死",
+      "short": "サレフ川 1190.6.10",
+      "year": "1190",
+      "yearTxt": "1190年6月10日",
+      "place": "サレフ（ギョクス）川（キリキア）",
+      "people": "フリードリヒ1世（バルバロッサ） · ドイツ軍",
+      "exam": "1190年6月10日、ドイツ皇帝フリードリヒ1世がサレフ川で溺死し、ドイツ軍の陸路遠征が中断された。",
+      "link": "残ったドイツ軍は息子のフリードリヒの指揮で1191年にアッコンに到着したが、彼も同年1月に死去した。"
+     },
+     {
+      "name": "アッコン攻防 — アッコン陥落",
+      "short": "アッコン 1189.8~1191.7",
+      "year": "1191",
+      "yearTxt": "1189年8月28日〜1191年7月12日",
+      "place": "アッコン（レヴァント海岸）",
+      "people": "ギー・ド・リュジニャン → フィリップ2世・リチャード1世 ↔ サラディン",
+      "exam": "1189年8月28日にギー・ド・リュジニャンが開始したアッコン包囲は、1191年4月にフィリップ2世、6月8日にリチャード1世が合流し、7月12日に陥落した。8月20日、リチャードは約2,700〜3,000名のイスラム捕虜を処刑した。",
+      "link": "フィリップ2世は7月31日に帰国し、リチャードは9月7日にアルスフで勝利する。"
+     },
+     {
+      "name": "アルスフの戦い",
+      "short": "アルスフ 1191.9.7",
+      "year": "1191",
+      "yearTxt": "1191年9月7日",
+      "place": "アルスフ（ヤッファ北方の海岸）",
+      "people": "リチャード1世 ↔ サラディン",
+      "exam": "1191年9月7日、アルスフでリチャード1世が海岸行軍中にサラディンの騎兵隊の攻撃を撃退し、ヤッファを確保した。",
+      "link": "リチャードは1192年1月と6月に二度エルサレムの前まで行ったが撤退した。"
+     },
+     {
+      "name": "エルサレム前撤退 → ヤッファ・ラムラ休戦",
+      "short": "エルサレム前・ヤッファ 1192",
+      "year": "1192",
+      "yearTxt": "1192年1月・6月(エルサレム前) · 7.31~8.8(ヤッファ) · 9月2日(休戦)",
+      "place": "ベイト・ヌバ（エルサレム北方） · ヤッファ · ラムラ",
+      "people": "リチャード1世 ↔ サラディン",
+      "exam": "リチャードは二度エルサレムの前まで行ったが補給不足で撤退し、1192年9月2日にラムラ（ヤッファ）で3年休戦を結んだ。エルサレムはサラディンが維持し、巡礼者は自由に訪問でき、海岸はティルス〜ヤッファまで十字軍が維持した。",
+      "link": "リチャードは10月9日にアッコンを離れ、サラディンは1193年3月4日にダマスカスで死去した。"
+     }
+    ],
+    "quote": {
+     "who": "サラディン",
+     "role": "アイユーブ朝スルタン (1191)",
+     "date": "1191.10",
+     "tag": "バハー・アッディーンの記録",
+     "cap": "1191.10 リチャード1世の1191.10.17の書簡に対する返信 — バハー・アッディーン・イブン・シャッダード『サラディンの卓越した歴史』（Richards 2001, p.186）。二人は直接会ったことはなく、書簡や使節を通じてのみ交渉した。",
+     "lines": [
+      "エルサレムは我々のものでもあり、あなたのものでもある。",
+      "我々にとっては、あなたにとってよりも重要である。"
+     ]
+    }
+   },
+   {
+    "no": 5,
+    "step": "第4回十字軍",
+    "year": "1202",
+    "tagYear": "1202〜1204",
+    "chip": "コンスタンティノープル略奪",
+    "title": "第4回十字軍とコンスタンティノープル略奪",
+    "headline": "1201.4 ヴェネツィア契約 → 1202.11.24 ザラ略奪 → 1203.7.17 コンスタンティノープル入城 → 1204.4.12〜15 略奪 → ラテン帝国(1204〜1261) · ニカイア帝国(1261 奪還)",
+    "lede": "1202年の第4回十字軍は、ヴェネツィアへの負債の代わりにキリスト教都市ザラを略奪した。翌年コンスタンティノープルへ方向を転じ、1203年7月に都市を占領。皇位継承争いの末、1204年4月12日に陥落させ、3日間にわたり略奪した。住民は虐殺され、聖堂や宮殿の宝物が持ち出され、ラテン帝国は1261年まで続いた。",
+    "points": [
+     "1201.4 ヴェネツィア契約 — 33,500人・銀85,000マルク、実際の集結は約1万2千人 · 1202.11.24 ザラ略奪",
+     "1203.7.17 コンスタンティノープル入城(アレクシオス4世復位) → 約束した代金未払い → 1204.1 アレクシオス5世クーデター",
+     "1204.4.12 陥落 → 4.13 市街制圧 → 3日間の略奪・放火・虐殺 — 信頼できる死傷者統計なし(略奪規模の推定は約90万銀マルク)",
+     "1204.5.16 ボードゥアン1世がラテン帝国皇帝に即位 → ビザンツ継承国ニカイア・エピロス・トレビゾンド → 1261.7.25 ニカイア帝国が奪還"
+    ],
+    "facts": [
+     [
+      "ザラ",
+      "1202.11.24 陥落・略奪 — 教皇の禁止令を破ったキリスト教都市への攻撃"
+     ],
+     [
+      "略奪",
+      "1204.4.12 陥落 · 4.13 市街制圧 · 3日間の略奪(約90万銀マルクと推定) · 死傷者統計なし"
+     ],
+     [
+      "ラテン帝国",
+      "1204.5.16 〜 1261.7.25 — ボードゥアン1世、ヴェネツィアは領土の3/8(クレタ島など)を獲得"
+     ],
+     [
+      "継承国",
+      "ニカイア(ミカエル8世、1261奪還) · エピロス · トレビゾンド"
+     ]
+    ],
+    "exam": "第4回十字軍は、輸送費の債務・皇位継承の依頼・ヴェネツィアの利害が絡み合い、ザラとコンスタンティノープルを略奪した。その結果、ラテン帝国が樹立され、ビザンツ帝国は継承国に分裂した。",
+    "link": "次の場面: ラテン帝国以後も聖地遠征は続く → 第5回十字軍(1217〜)",
+    "reg": "ヨーロッパ・地中海",
+    "legend": [
+     "ラテン帝国・ラテン国家",
+     "ビザンツ継承国",
+     "イスラム勢力",
+     "その他のキリスト教国(ブルガリア・セルビア・キプロス)",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "ヴェネツィア — 第4回十字軍輸送契約",
+      "short": "ヴェネツィア 1201.4",
+      "year": "1201",
+      "yearTxt": "1201年4月 (1202年夏集結)",
+      "place": "ヴェネツィア (アドリア海)",
+      "people": "エンリコ・ダンドロ(ドージェ) · ボニファーチョ侯",
+      "exam": "1201年4月、ヴェネツィアは騎士4,500・従者9,000・歩兵20,000、計33,500人を輸送する契約を銀85,000マルクで結んだ。しかし1202年夏、実際に集まったのは約1万2千人に留まり、輸送費が不足した。",
+      "link": "ヴェネツィアは負債の代わりに、アドリア海対岸のキリスト教都市ザラを攻撃するよう要求した。"
+     },
+     {
+      "name": "ザラ略奪",
+      "short": "ザラ 1202.11.24",
+      "year": "1202",
+      "yearTxt": "1202年11月24日",
+      "place": "ザラ (現ザダル、アドリア海沿岸)",
+      "people": "第4回十字軍・ヴェネツィア ↔ ザラ",
+      "exam": "1202年11月24日、十字軍は輸送費の代わりにヴェネツィアが要求したキリスト教都市ザラを攻撃し略奪した。これは教皇の禁止令を破る行為であった。",
+      "link": "皇位を狙うアレクシオス4世の提案により、航路がコンスタンティノープルに変更される。"
+     },
+     {
+      "name": "コンスタンティノープル — 1203年入城 → 1204年略奪",
+      "short": "コンスタンティノープル 1204.4.12",
+      "year": "1204",
+      "yearTxt": "1203年7月17日(入城) · 1204年4月12〜15日(略奪)",
+      "place": "コンスタンティノープル",
+      "people": "第4回十字軍・ヴェネツィア ↔ ビザンツ帝国",
+      "exam": "1203年7月17日に都市を占領した十字軍は、約束された代金が支払われないため、1204年4月12日に陥落させ、3日間にわたり略奪・放火・虐殺を行った。5月16日、ボードゥアン1世がラテン帝国皇帝として即位した。",
+      "link": "ビザンツ帝国はニカイア・エピロス・トレビゾンドの継承国に分裂し、ニカイア帝国が1261年に奪還する。"
+     },
+     {
+      "name": "ニカイア帝国 — 1261年コンスタンティノープル奪還",
+      "short": "ニカイア 1261",
+      "year": "1204",
+      "yearTxt": "1204〜1261年 (1261年7月25日奪還)",
+      "place": "ニカイア (小アジア西部)",
+      "people": "テオドロス1世 · ミカエル8世パレオロゴス",
+      "exam": "ビザンツ継承国であるニカイア帝国が1204年に建国され、1261年7月25日にコンスタンティノープルを奪還してビザンツ帝国を再建した。",
+      "link": "ビザンツ帝国の弱体化と東西教会の分裂が深まる契機となった。"
+     },
+     {
+      "name": "トレビゾンド帝国",
+      "short": "トレビゾンド 1204〜1461",
+      "year": "1204",
+      "yearTxt": "1204〜1461年",
+      "place": "トレビゾンド (黒海南東沿岸)",
+      "people": "アレクシオス1世メガロス・コムネノス",
+      "exam": "1204年のコンスタンティノープル陥落後、コムネノス王朝が黒海沿岸に樹立したビザンツ継承国である。",
+      "link": "エピロスと共に、ビザンツ帝国の3つの継承国の一つとなった。"
+     }
+    ],
+    "quote": {
+     "who": "インノケンティウス3世",
+     "role": "教皇 (1205年、使節への書簡)",
+     "date": "1205.07.12",
+     "tag": "Ep.(Reg.) 126",
+     "cap": "1205.07.12 教皇使節ピーター(聖マルケルス枢機卿)への書簡 — Ep.(Reg.) 126, PL 215 · Brundage 1962, 208–209 (フォーダム大学のEp 136は誤記)。一部の研究では1204年と表記する。",
+     "lines": [
+      "異教徒に向けられるべき剣が、今やキリスト教徒の血に染まった。",
+      "彼らは老人や女性さえも容赦しなかった。"
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "後期十字軍",
+    "year": "1217",
+    "tagYear": "1217〜1270",
+    "chip": "エジプト・北アフリカ",
+    "title": "後期十字軍 — 第5回から第8回まで、エジプトと北アフリカ",
+    "headline": "1219.11.5 ダミエッタ占領 → 1221.8.28 降伏 → 1229.2.18 ヤッファ条約(エルサレム返還) → 1244.7.15〜8.23 再奪還 → 1250.2〜4 マンスーラ・ファリスクールで敗北 → 1270.8.25 チュニス",
+    "lede": "13世紀の十字軍はエジプトと北アフリカに目を向けた。1219年の第5回遠征隊はダミエッタを占領したが、1221年にナイル川の洪水に阻まれて降伏。1229年、フリードリヒ2世は条約によりエルサレムを返還させた。しかし1244年にエルサレムは再び失われ、1248年のルイ9世による第7回遠征隊は1250年にマンスーラで敗北し、王が捕虜となった。1270年の第8回遠征で、ルイ9世はチュニスで没した。",
+    "points": [
+     "第5回(1217〜1221) — 1219.11.5 ダミエッタ占領 → 1221.8.28 ナイル川の洪水で降伏(9.8撤退)、8年間の休戦",
+     "第6回(1228〜1229) — 破門中のフリードリヒ2世、1229.2.18 ヤッファ条約でエルサレム・ベツレヘム・ナザレを返還(神殿の丘を除く、10年間の休戦)",
+     "1244.7.15〜8.23 ホラズム軍がエルサレムを再奪還 → 1250 マムルーク朝成立 → 1260.9.3 アイン・ジャールートの戦いでモンゴルを撃退 → 1268.5.18 アンティオキア陥落(バイバルス)",
+     "第7回(1248〜1254) — 1250.2 マンスーラで敗北 → 4.6 ファリスクールで敗北、ルイ9世が捕虜に(身代金40万リーブル) → 第8回(1270) 7.18 チュニス上陸、8.25 ルイ9世死去"
+    ],
+    "facts": [
+     [
+      "第5回",
+      "1219.11.5 ダミエッタ占領 → 1221.8.28 降伏(9.8撤退) · 8年間の休戦"
+     ],
+     [
+      "第6回",
+      "1229.2.18 ヤッファ条約 — エルサレム・ベツレヘム・ナザレ返還(神殿の丘を除く)、10年間の休戦"
+     ],
+     [
+      "第7回",
+      "1250.2.8〜11 マンスーラで敗北 · 4.6 ファリスクール · ルイ9世が捕虜に、身代金40万リーブル"
+     ],
+     [
+      "第8回",
+      "1270.7.18 チュニス上陸 → 8.25 ルイ9世死去、伝染病により撤退"
+     ]
+    ],
+    "exam": "第5回はダミエッタで、第7回はマンスーラで、第8回はチュニスで失敗し、1229年の条約で取り戻したエルサレムも1244年に再び失われた。",
+    "link": "次の場面: マムルーク朝が残る沿岸拠点を圧迫 → 1291年アッコン陥落",
+    "reg": "ヨーロッパ・地中海",
+    "legend": [
+     "ラテン(十字軍)・1229〜44返還",
+     "イスラム勢力(アイユーブ朝)",
+     "ニカイア帝国",
+     "その他のキリスト教国",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "ダミエッタ — 第5回十字軍",
+      "short": "ダミエッタ 1219",
+      "year": "1219",
+      "yearTxt": "1218年5月包囲〜1219年11月5日占領 · 1221年8月28日降伏",
+      "place": "ダミエッタ (ナイル川デルタ)",
+      "people": "ハンガリー王アンドラーシュ2世・ジャン・ド・ブリエンヌ・ペラギウス ↔ アイユーブ朝",
+      "exam": "第5回十字軍は1219年11月5日にダミエッタを占領したが、1221年8月のナイル川の洪水と包囲により降伏し、ダミエッタを返還した(8年間の休戦)。",
+      "link": "アル＝カーミルが提案したエルサレム返還も拒否した。"
+     },
+     {
+      "name": "エルサレム — 1229年返還、1244年再奪還",
+      "short": "エルサレム 1229・44",
+      "year": "1229",
+      "yearTxt": "1229年2月18日(ヤッファ条約) · 1244年7月15日〜8月23日(再奪還)",
+      "place": "エルサレム",
+      "people": "フリードリヒ2世 ↔ アル＝カーミル · ホラズム軍",
+      "exam": "1229年2月18日、フリードリヒ2世がアル＝カーミルとヤッファ条約を結び、エルサレム・ベツレヘム・ナザレを返還させた(神殿の丘を除く、10年間の休戦)。しかし1244年、ホラズム軍がエルサレムを再占領した。",
+      "link": "エルサレムに対するキリスト教徒の統治は1244年に終焉した。"
+     },
+     {
+      "name": "カイロ・マンスーラ — 第7回敗北とマムルーク朝",
+      "short": "カイロ・マンスーラ 1250",
+      "year": "1250",
+      "yearTxt": "1250年2月8〜11日(マンスーラ) · 4月6日(ファリスクール) · 1250年(マムルーク朝)",
+      "place": "マンスーラ・ファリスクール (ナイル川デルタ) → カイロ",
+      "people": "ルイ9世 ↔ マムルーク",
+      "exam": "ルイ9世の第7回十字軍は1250年にマンスーラで敗北し、ファリスクールで王が捕虜となった(身代金40万リーブル)。同年、エジプトでマムルーク朝が成立した。",
+      "link": "1260年9月3日、アイン・ジャールートでマムルーク軍がモンゴルを撃退し、1268年にアンティオキアを陥落させる。"
+     },
+     {
+      "name": "アンティオキア陥落 — マムルークの北進",
+      "short": "アンティオキア 1268",
+      "year": "1268",
+      "yearTxt": "1268年5月18日",
+      "place": "アンティオキア",
+      "people": "バイバルス(マムルーク朝スルタン) ↔ アンティオキア公国",
+      "exam": "1260年のアイン・ジャールートでモンゴルを破ったマムルーク朝は、バイバルスの代である1268年5月18日にアンティオキアを陥落させた。",
+      "link": "残る沿岸拠点も次々と圧迫される — 1289年トリポリ、1291年アッコン。"
+     },
+     {
+      "name": "チュニス — 第8回十字軍",
+      "short": "チュニス 1270.8.25",
+      "year": "1270",
+      "yearTxt": "1270年7月18日上陸〜8月25日",
+      "place": "チュニス (北アフリカ)",
+      "people": "ルイ9世 ↔ チュニス・スルタン",
+      "exam": "1270年7月18日にチュニスへ上陸したルイ9世は、8月25日に赤痢で死去し、伝染病が蔓延したため遠征隊は撤退した。",
+      "link": "これにより聖地遠征は事実上終了し、マムルーク朝が残る沿岸部を圧迫する。"
+     }
+    ]
+   },
+   {
+    "no": 7,
+    "step": "アッコン陥落",
+    "year": "1291",
+    "tagYear": "1291年4〜8月",
+    "chip": "アッコン陥落",
+    "title": "アッコン陥落 — 聖地の十字軍国家の消滅",
+    "headline": "1291.4.6 包囲開始 → 5.18 アッコン陥落(5.28 テンプル騎士団の城塞) → 5.19 ティルス → 7.14 シドン · 7.30 ハイファ · 7.31 ベイルート → 8.3 トルトーサ · 8.14 アトリット → 1302.9.26 ルアド島",
+    "lede": "1291年4月6日、マムルーク朝のスルタン・ハリールの軍勢がアッコンを包囲した。テンプル騎士団と聖ヨハネ騎士団(ホスピタル騎士団)が抵抗したが、5月18日に城壁が崩壊し、都市は略奪、虐殺、奴隷化の現場となった。アッコンが陥落すると、ティルス、シドン、ベイルートも次々と放棄され、8月にはトルトーサとアトリットも去った。聖地の十字軍国家はこうして終焉を迎えた(レヴァント最後の拠点ルアド島は1302年に喪失)。",
+    "points": [
+     "1291.4.6 包囲開始 — マムルーク朝スルタン・アル＝アシュラフ・ハリール、投石機90基余り・坑道掘削兵 (守備側は約1万5千人と推定、キプロスからの増援700人・40隻)",
+     "5.18 早朝の総攻撃で市街陥落(「呪われた塔」) — 5.28 テンプル騎士団の城塞陥落、ギヨーム・ド・ボージュー戦死 · ジャン・ド・ヴィリエ撤退",
+     "5.19 ティルス → 7.14 シドン → 7.30 ハイファ → 7.31 ベイルート → 8.3 トルトーサ → 8.14 アトリット(シャトー・ペルラン)撤退",
+     "1302.9.26 ルアド島の要塞降伏 — レヴァント最後の拠点を喪失 (キプロス王国は「エルサレム王」の称号を維持)"
+    ],
+    "facts": [
+     [
+      "陥落",
+      "1291.5.18 (テンプル騎士団の城塞は5.28) — 正確な死傷者統計なし"
+     ],
+     [
+      "守備",
+      "騎士団・フランク兵約1万5千人(現代の推定) · キプロスからの増援700人・40隻"
+     ],
+     [
+      "後続",
+      "ティルス 5.19 · シドン 7.14 · ハイファ 7.30 · ベイルート 7.31 · トルトーサ 8.3 · アトリット 8.14"
+     ],
+     [
+      "最後",
+      "ルアド島 1302.9.26 — レヴァント本土の十字軍国家が消滅"
+     ]
+    ],
+    "exam": "1291年5月18日、アッコンがマムルーク軍に陥落し、沿岸都市が次々と放棄されたことで聖地の十字軍国家は終焉した。最後の拠点ルアド島は1302年に失われた。",
+    "link": "次の場面: 十字軍が残したもの — 地中海貿易、都市の成長、ルネサンスへの波及",
+    "reg": "アッコン〜トルトーサ沿岸",
+    "legend": [
+     "ラテン(十字軍)の残存沿岸部",
+     "マムルーク朝",
+     "ビザンツ帝国",
+     "キプロス・キリキア・アルメニア",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "アッコン陥落 — テンプル騎士団の城塞まで",
+      "short": "アッコン 1291.5.18",
+      "year": "1291",
+      "yearTxt": "1291.04.06 包囲〜05.18 陥落 (城塞は05.28)",
+      "place": "アッコン (レヴァント沿岸)",
+      "people": "アル＝アシュラフ・ハリール(マムルーク朝スルタン) ↔ ギヨーム・ド・ボージュー(テンプル騎士団総長)・聖ヨハネ騎士団",
+      "exam": "1291年4月6日に包囲されたアッコンは、5月18日のハリールの総攻撃により陥落した。都市は略奪、虐殺、奴隷化の現場となり、5月28日にはテンプル騎士団の城塞も降伏した。守備側は約1万5千人(現代の推定)であった。",
+      "link": "アッコンが崩壊すると、ティルスも直ちに放棄される。"
+     },
+     {
+      "name": "ティルス — 住民避難・撤退",
+      "short": "ティルス 1291.5.19",
+      "year": "1291",
+      "yearTxt": "1291年5月19日",
+      "place": "ティルス (レヴァント沿岸)",
+      "people": "住民・守備隊 ↔ マムルーク軍",
+      "exam": "強力な要塞都市であったティルスは、救援軍がないままアッコン陥落の翌日に住民が避難し、放棄された。",
+      "link": "続いてシドン・ハイファ・ベイルートが次々と陥落する。"
+     },
+     {
+      "name": "シドン・ハイファ",
+      "short": "シドン 1291.7.14",
+      "year": "1291",
+      "yearTxt": "1291年7月14日(シドン) · 7月30日(ハイファ)",
+      "place": "シドン · ハイファ",
+      "people": "マムルーク軍 ↔ 住民・守備隊",
+      "exam": "1291年7月14日にシドンの海の要塞が陥落し、7月30日にハイファが続いた。",
+      "link": "ベイルートもまもなくマムルーク軍の手に落ちる。"
+     },
+     {
+      "name": "ベイルート",
+      "short": "ベイルート 1291.7.31",
+      "year": "1291",
+      "yearTxt": "1291年7月31日",
+      "place": "ベイルート (レヴァント沿岸)",
+      "people": "マムルーク軍 ↔ 住民・守備隊",
+      "exam": "1291年7月31日にベイルートが陥落した。マムルーク軍は港と要塞を組織的に破壊した。",
+      "link": "8月には北方のトルトーサとアトリットが放棄される。"
+     },
+     {
+      "name": "トルトーサ・ルアド",
+      "short": "トルトーサ 1291.8.3",
+      "year": "1291",
+      "yearTxt": "1291年8月3日(トルトーサ) · 1302年9月26日(ルアド島)",
+      "place": "トルトーサ(タルトゥース) · ルアド島",
+      "people": "テンプル騎士団 ↔ マムルーク軍",
+      "exam": "テンプル騎士団は1291年8月3日にトルトーサを明け渡し、キプロスへ撤退した。海を隔てたルアド島の要塞も1302年9月26日に降伏し、レヴァント最後の拠点が消滅した。",
+      "link": "キプロス王国はその後も「エルサレム王」の称号を保持した。"
+     },
+     {
+      "name": "アトリット(シャトー・ペルラン)撤退",
+      "short": "アトリット 1291.8.14",
+      "year": "1291",
+      "yearTxt": "1291年8月14日",
+      "place": "アトリット (シャトー・ペルラン、アッコン南方)",
+      "people": "聖ヨハネ騎士団(ホスピタル騎士団) ↔ マムルーク軍",
+      "exam": "1291年8月14日、アトリット(シャトー・ペルラン)の聖ヨハネ騎士団が撤退した。",
+      "link": "レヴァント本土の十字軍国家はこうして終焉した。"
+     },
+     {
+      "name": "キプロス王国 — 避難先",
+      "short": "キプロス",
+      "year": "1291",
+      "yearTxt": "1192〜1489年",
+      "place": "キプロス",
+      "people": "リュジニャン家(アンリ2世)",
+      "exam": "アッコン陥落後に生存者が避難したキプロス王国は、1489年まで「エルサレム王」の称号を維持した。アンリ2世は5月4日に700人・40隻の援軍を送ったが、アッコンを救うことはできなかった。",
+      "link": "ルアド島喪失(1302)により、レヴァント最後の拠点も消滅した。"
+     }
+    ]
+   },
+   {
+    "no": 8,
+    "step": "結果と遺産",
+    "year": "11〜14世紀",
+    "tagYear": "11〜14世紀",
+    "chip": "貿易・都市・ルネサンス",
+    "title": "十字軍戦争の結果 — 地中海貿易、都市、そしてルネサンスへ",
+    "headline": "イタリア海商都市のレヴァント商館区 → 地中海貿易路(香辛料・絹・砂糖) → 12世紀翻訳運動(トレド・シチリア) → 1204 ビザンツ弱体化 · アイユーブ・マムルークの結束",
+    "lede": "十字軍が残したものは聖地の地図だけではなかった。ヴェネツィア、ジェノヴァ、ピサはレヴァントの港に拠点を築き、香辛料、絹、砂糖を運んだ。ただし、ルネサンスは十字軍が直接引き起こしたというより、貿易で富を得たイタリアの都市と、12世紀から続くアラビア語・ギリシャ語文献の翻訳が融合した流れの中での間接的な契機と見なされる。逆に1204年のコンスタンティノープル略奪はビザンツ帝国を大きく弱体化させ、イスラム世界はアイユーブ朝とマムルーク朝の下で結束を強めていった。",
+    "points": [
+     "商館区 — ヴェネツィア・ジェノヴァ・ピサがアッコン・ティルス・トリポリ・アンティオキアに自治区域と関税特権を獲得 (1204年以降はヴェネツィアがクレタ・エヴィアを獲得)",
+     "貿易路 — 香辛料・絹・砂糖・綿花・ガラス ↔ 穀物・木材・銀・毛織物、シャンパーニュやフランドルの市場と連結、為替手形・海上保険・コレガンツァ",
+     "翻訳運動 — トレド・シチリア・アンティオキアでアラビア語・ギリシャ語文献をラテン語へ翻訳 (医学・数学・天文学・哲学)",
+     "影 — 1096年ラインラントのユダヤ人虐殺、1204年コンスタンティノープル略奪によるビザンツ弱体化・東西教会の分裂深化、イスラム世界はアイユーブ・マムルークの下で結束"
+    ],
+    "facts": [
+     [
+      "先駆け",
+      "11世紀以前からアマルフィ・ヴェネツィア・ジェノヴァ・ピサはビザンツ・イスラム世界と貿易 — 十字軍は触媒であり結果"
+     ],
+     [
+      "都市",
+      "イタリア都市国家・フランドルの都市が成長 — 12〜13世紀のシャンパーニュ市場が北海と地中海を連結"
+     ],
+     [
+      "知識",
+      "12世紀翻訳運動(トレド・シチリア・アンティオキア) — アラビア語圏の医学・数学・天文学・哲学が流入"
+     ],
+     [
+      "遺産",
+      "ダマスク(絹)・モスリン(織物)などの語彙、城塞建築(クラック・デ・シュヴァリエ)、軍事騎士団"
+     ]
+    ],
+    "exam": "十字軍は地中海貿易と都市の成長、翻訳運動を通じてルネサンスの土台に間接的に寄与し、1204年のコンスタンティノープル略奪でビザンツ帝国を弱体化させた。",
+    "link": "次のシリーズ: (後続) 大航海時代 · オスマン帝国",
+    "reg": "ヨーロッパ・地中海",
+    "legend": [
+     "ラテン(十字軍)・ヨーロッパキリスト教圏",
+     "イスラム勢力(アイユーブ・マムルーク)",
+     "ビザンツ帝国",
+     "その他のキリスト教国",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "ヴェネツィア — レヴァント商館区と貿易",
+      "short": "ヴェネツィア",
+      "year": "13C",
+      "yearTxt": "11〜13世紀",
+      "place": "ヴェネツィア (アドリア海)",
+      "people": "ヴェネツィア共和国",
+      "exam": "ヴェネツィアはアッコン・ティルス・トリポリ・アンティオキアに自治区域(商館区)と関税特権を得て、1204年以降はクレタ島やエヴィア島を占領した。",
+      "link": "ジェノヴァ・ピサと共に地中海貿易の中心となった。"
+     },
+     {
+      "name": "ジェノヴァ — 黒海へ伸びた海商都市",
+      "short": "ジェノヴァ",
+      "year": "13C",
+      "yearTxt": "11〜13世紀",
+      "place": "ジェノヴァ (リグリア海)",
+      "people": "ジェノヴァ共和国",
+      "exam": "ジェノヴァはレヴァント商館区と関税特権を得て、1261年にビザンツ帝国が奪還された後は黒海貿易で優位に立った。",
+      "link": "ピサと共にイタリア海商都市の貿易網を牽引した。"
+     },
+     {
+      "name": "ピサ — レヴァント商館区",
+      "short": "ピサ",
+      "year": "12C",
+      "yearTxt": "11〜13世紀",
+      "place": "ピサ (トスカーナ)",
+      "people": "ピサ共和国",
+      "exam": "ピサもまたレヴァントの港に商館区と特権を得て、香辛料・絹・砂糖を運んだ。",
+      "link": "香辛料は北海のフランドル市場まで運ばれた。"
+     },
+     {
+      "name": "フランドル — 都市の成長",
+      "short": "フランドル",
+      "year": "13C",
+      "yearTxt": "12〜13世紀",
+      "place": "フランドル (ブルージュ・ヘントなど)",
+      "people": "シャンパーニュ市場 ↔ フランドル・北海",
+      "exam": "イタリア都市国家とフランドルの都市が商業・手工業で成長し、12〜13世紀のシャンパーニュ市場が北海と地中海の貿易を繋いだ。",
+      "link": "為替手形・海上保険・コレガンツァといった商業手法が整備された。"
+     },
+     {
+      "name": "トレド — 翻訳運動",
+      "short": "トレド",
+      "year": "12C",
+      "yearTxt": "12世紀〜",
+      "place": "トレド (イベリア半島)",
+      "people": "アラビア語・ギリシャ語文献 → ラテン語",
+      "exam": "トレド・シチリア・アンティオキアでアラビア語やギリシャ語の文献がラテン語に翻訳され、医学・数学・天文学・哲学がラテン世界に流入した。",
+      "link": "12世紀ルネサンスの知識の土台となった。"
+     },
+     {
+      "name": "シチリア — 翻訳・貿易の架け橋",
+      "short": "シチリア",
+      "year": "12C",
+      "yearTxt": "12世紀〜",
+      "place": "シチリア (パレルモ)",
+      "people": "ノルマン王国 · 多言語宮廷",
+      "exam": "シチリアでもギリシャ語・アラビア語文献の翻訳が行われ、知識がラテン世界へ流れ込んだ。",
+      "link": "翻訳運動は貿易路に沿って地中海全域に広がった。"
+     },
+     {
+      "name": "コンスタンティノープル — 1204年略奪の影",
+      "short": "コンスタンティノープル 1204",
+      "year": "1204",
+      "yearTxt": "1204〜1261年",
+      "place": "コンスタンティノープル",
+      "people": "第4回十字軍 ↔ ビザンツ帝国",
+      "exam": "1204年のコンスタンティノープル略奪によりビザンツ帝国は大きく弱体化し、東西教会の分裂が深まった。ビザンツ帝国は1261年に奪還されたが、回復することはなかった。",
+      "link": "イスラム世界はアイユーブ・マムルークの下で結束を強めていった。"
+     }
+    ]
+   }
+  ]
+ },
+ "zh-TW": {
+  "labels": {
+   "uk": "英格蘭",
+   "scot": "蘇格蘭",
+   "ireland": "愛爾蘭",
+   "france": "法國",
+   "hre": "神聖羅馬帝國",
+   "bohemia": "波希米亞",
+   "poland": "波蘭",
+   "hungary": "匈牙利",
+   "croatia": "克羅埃西亞",
+   "italy": "義大利",
+   "sicily": "西西里",
+   "spain": "安達盧斯",
+   "castile": "卡斯提亞",
+   "portugal": "葡萄牙",
+   "denmark": "丹麥",
+   "norway": "挪威",
+   "sweden": "瑞典",
+   "baltic": "波羅的海民族",
+   "rus": "基輔羅斯",
+   "byz": "拜占庭帝國",
+   "rum": "魯姆蘇丹國",
+   "cilicia": "亞美尼亞",
+   "trebizond": "特拉比松",
+   "jer_e": "耶路撒冷王國",
+   "antioch_e": "安條克公國",
+   "edessa_e": "埃德薩伯國",
+   "tripoli_e": "的黎波里伯國",
+   "ayyubid": "阿尤布王朝",
+   "fatimid": "法蒂瑪王朝",
+   "aleppo_e": "阿勒頗",
+   "damascus_e": "大馬士革",
+   "mosul_e": "摩蘇爾",
+   "iraq_e": "阿拔斯王朝",
+   "egypt_e": "埃及",
+   "maghreb": "馬格里布",
+   "cyprus_e": "賽普勒斯",
+   "crete_e": "克里特",
+   "hattin_e": "哈丁",
+   "lev_byz": "拜占庭帝國",
+   "lev_nicaea": "尼西亞帝國",
+   "lev_rum": "魯姆蘇丹國",
+   "lev_antioch": "安條克公國",
+   "lev_edessa": "埃德薩伯國",
+   "lev_tripoli": "的黎波里伯國",
+   "lev_jerusalem": "耶路撒冷王國",
+   "lev_coast": "耶路撒冷王國",
+   "lev_aleppo": "阿勒頗",
+   "lev_damascus": "大馬士革",
+   "lev_fatimid": "法蒂瑪王朝",
+   "lev_ayyubid": "阿尤布王朝",
+   "lev_mamluk": "馬穆魯克蘇丹國",
+   "lev_cyprus": "賽普勒斯",
+   "lev_cilicia": "奇里乞亞亞美尼亞",
+   "lev_trebizond": "特拉比松",
+   "lev_mosul": "摩蘇爾",
+   "lev_iraq": "阿拔斯王朝",
+   "lev_desert": "敘利亞沙漠",
+   "lev_hattin": "哈丁",
+   "lev_homs": "霍姆斯",
+   "acl_tripoli": "的黎波里伯國",
+   "acl_jerusalem": "耶路撒冷王國",
+   "acl_damascus": "大馬士革",
+   "acl_cyprus": "賽普勒斯王國",
+   "acl_holy": "耶路撒冷",
+   "acl_krak": "騎士堡"
+  },
+  "sealabs": [
+   "大西洋",
+   "北海",
+   "波羅的海",
+   "地中海",
+   "黑海",
+   "亞得里亞海",
+   "愛琴海",
+   "第勒尼安海",
+   "黎凡特海",
+   "地中海",
+   "黑海",
+   "愛琴海",
+   "黎凡特海",
+   "紅海",
+   "地中海"
+  ],
+  "flow": [
+   "1095 宣佈",
+   "1099 耶路撒冷",
+   "1187 哈丁",
+   "1192 休戰",
+   "1204 劫掠",
+   "1250 埃及",
+   "1291 阿卡",
+   "14世紀 遺產"
+  ],
+  "fa": {
+   "latin": "拉丁（十字軍）",
+   "islam": "伊斯蘭勢力",
+   "byz": "拜占庭帝國",
+   "other": "其他基督教",
+   "neutral": "中立",
+   "alarm": "屠殺·慘劇",
+   "gold": "貿易路線",
+   "occL": "拉丁佔領",
+   "occI": "伊斯蘭佔領"
+  },
+  "ui": {
+   "scene": "場景",
+   "pinWord": "圖釘",
+   "overview": "概覽",
+   "pinbarAria": "此場景的圖釘",
+   "keyPin": "核心圖釘",
+   "keyTakeaways": "核心總結",
+   "next": "繼續",
+   "quotePreview": "名言字幕預覽",
+   "tapHint": "點擊地圖上的編號圖釘以查看事件說明",
+   "year": "年份",
+   "place": "地點",
+   "people": "人物",
+   "legendHide": "隱藏圖例",
+   "mapAria": "十字軍東征地圖",
+   "widePlay": "播放",
+   "wideStop": "停止",
+   "wideRate": "倍速",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "克萊蒙會議",
+     "1095年11月於法國克萊蒙召開的會議。烏爾班二世在此呼籲發動東征。"
+    ],
+    [
+     "烏爾班二世",
+     "召集第一次十字軍的教宗（在位1088~1099）。"
+    ],
+    [
+     "Deus vult",
+     "「這是上帝的旨意」 — 十字軍宣佈後群眾高呼的拉丁語口號。"
+    ],
+    [
+     "平民十字軍",
+     "1096年比諸侯更早出發的平民遠征隊。在萊茵蘭屠殺後於尼西亞附近慘敗。"
+    ]
+   ],
+   "2": [
+    [
+     "尼西亞",
+     "1097年6月十字軍佔領並移交給拜占庭的小亞細亞城市。"
+    ],
+    [
+     "安條克",
+     "1098年十字軍佔領的敘利亞戰略要地。成為安條克公國的首都。"
+    ],
+    [
+     "耶路撒冷陷落",
+     "1099年7月15日十字軍翻越城牆佔領該城的事件。"
+    ],
+    [
+     "十字軍國家",
+     "埃德薩、安條克、耶路撒冷、的黎波里 — 在聖地建立的四個拉丁基督教王國。"
+    ]
+   ],
+   "3": [
+    [
+     "埃德薩",
+     "1098年建立的第一個十字軍國家。1144年被贊吉攻陷。"
+    ],
+    [
+     "薩拉丁",
+     "統一埃及與敘利亞的阿尤布王朝創始人。1187年在哈丁戰役中獲勝。"
+    ],
+    [
+     "哈丁戰役",
+     "1187年7月4日薩拉丁擊潰耶路撒冷王國軍隊的戰役。"
+    ],
+    [
+     "阿尤布王朝",
+     "薩拉丁建立的伊斯蘭王朝。12~13世紀統治埃及與敘利亞。"
+    ]
+   ],
+   "4": [
+    [
+     "理查一世",
+     "率領第三次十字軍的英格蘭國王。1191年在阿爾蘇夫擊敗薩拉丁。"
+    ],
+    [
+     "阿卡",
+     "1191年7月十字軍佔領的黎凡特港口要塞。"
+    ],
+    [
+     "阿爾蘇夫",
+     "1191年9月理查一世擊敗薩拉丁軍隊的戰役。"
+    ],
+    [
+     "拉姆拉（雅法）休戰",
+     "1192年9月將耶路撒冷留給薩拉丁並允許朝聖者訪問的協定。"
+    ]
+   ],
+   "5": [
+    [
+     "扎拉",
+     "1202年第四次十字軍為抵債而劫掠的亞得里亞海沿岸基督教城市。"
+    ],
+    [
+     "君士坦丁堡",
+     "1204年十字軍劫掠的拜占庭帝國首都。"
+    ],
+    [
+     "拉丁帝國",
+     "1204~1261年統治君士坦丁堡的十字軍國家。"
+    ],
+    [
+     "尼西亞帝國",
+     "拜占庭的流亡繼承國。1261年成功收復首都。"
+    ]
+   ],
+   "6": [
+    [
+     "達米埃塔",
+     "1219年第五次十字軍佔領但於1221年歸還的埃及港口。"
+    ],
+    [
+     "腓特烈二世",
+     "率領第六次十字軍的神聖羅馬皇帝。1229年通過條約收回耶路撒冷。"
+    ],
+    [
+     "雅法條約",
+     "1229年將耶路撒冷、伯利恆、拿撒勒歸還給十字軍的10年休戰協定。"
+    ],
+    [
+     "馬穆魯克",
+     "統治埃及與敘利亞的軍人出身蘇丹王朝。1291年攻陷阿卡。"
+    ]
+   ],
+   "7": [
+    [
+     "阿什拉夫·哈利勒",
+     "1291年攻陷阿卡的馬穆魯克蘇丹。"
+    ],
+    [
+     "阿卡陷落",
+     "1291年5月18日阿卡被馬穆魯克軍隊攻破，聖地的十字軍國家終結。"
+    ],
+    [
+     "魯阿德",
+     "黎凡特最後的十字軍據點。1302年投降。"
+    ],
+    [
+     "聖殿騎士團",
+     "保衛十字軍國家的僧侶騎士團。1291年在阿卡迎來終局。"
+    ]
+   ],
+   "8": [
+    [
+     "商館區",
+     "義大利海洋城市在黎凡特港口獲得的自治貿易區。"
+    ],
+    [
+     "翻譯運動",
+     "在托萊多、西西里將阿拉伯語、希臘語文獻譯為拉丁語的潮流。"
+    ],
+    [
+     "地中海貿易路",
+     "香料、絲綢、糖運往歐洲的海上貿易通道。"
+    ],
+    [
+     "科萊甘扎",
+     "威尼斯商人組成聯盟船隊共同航行的貿易方式。"
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "제후들의 원정로 1096": "諸侯遠征路線 1096",
+   "민중 십자군 1096.10": "平民十字軍 1096.10",
+   "제후들의 진군로 1097~98": "諸侯進軍路線 1097~98",
+   "보두앵 → 에데사 1098": "鮑德溫 → 埃德薩 1098",
+   "예루살렘으로 1099": "前往耶路撒冷 1099",
+   "제2차 십자군 1147": "第二次十字軍 1147",
+   "하틴 1187.7.4": "哈丁 1187.7.4",
+   "독일군 육로 1190": "德軍陸路 1190",
+   "필리프·리처드 해로 1191": "腓力·理查海路 1191",
+   "1192.9.2 휴전선": "1192.9.2 休戰線",
+   "제4차 십자군 1203~04": "第四次十字軍 1203~04",
+   "제5·7차 해로 1219·1249": "第五·七次海路 1219·1249",
+   "제6차 1228 프리드리히 2세": "第六次 1228 腓特烈二世",
+   "제8차 1270 튀니스": "第八次 1270 突尼斯",
+   "맘루크군 1291.4": "馬穆魯克軍 1291.4",
+   "연쇄 철수 5~8월": "連鎖撤離 5~8月",
+   "향신료·비단·설탕": "香料·絲綢·糖",
+   "제노바–콘스탄티노폴리스": "熱那亞–君士坦丁堡",
+   "샴페인·플랑드르로": "前往香檳·佛蘭德"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "克萊蒙宣佈",
+    "year": "1095",
+    "tagYear": "1095年11月",
+    "chip": "遠征宣佈",
+    "title": "克萊蒙會議與十字軍遠征的宣佈",
+    "headline": "1095.3 皮亞琴察會議 → 11.18~28 克萊蒙會議 → 11.27 烏爾班二世呼籲遠征 · “Deus vult” → 1096年萊茵蘭屠殺 · 尼西亞附近慘敗",
+    "lede": "1095年11月，在法國中部克萊蒙，教宗烏爾班二世呼籲發動東征，據記載群眾高呼“Deus vult”。次年夏天諸侯開始東進，而先行出發的平民十字軍在萊茵蘭屠殺猶太人後，在尼西亞附近慘敗。",
+    "points": [
+     "1095.3 皮亞琴察會議 — 拜占庭皇帝阿萊克修斯一世的使節請求援軍以對抗安納托利亞的突厥勢力",
+     "1095.11.18~28 克萊蒙會議 — 約300名神職人員與平信徒出席，宣佈“上帝的休戰”。11.27 烏爾班二世演講承諾赦罪",
+     "1096.4~10 平民十字軍 — 4.12 科隆集結，5~7月萊茵蘭屠殺（施派爾 5.3、沃爾姆斯 5.18、美因茨 5.27），8月抵達君士坦丁堡，10.21 尼西亞附近慘敗",
+     "“十字軍”一詞始於18世紀 — 當代稱為“朝聖”或“上帝之路”"
+    ],
+    "facts": [
+     [
+      "會議",
+      "1095.11.18~28 克萊蒙 · 演講 11.27"
+     ],
+     [
+      "遠征宣佈",
+      "出發日 1096.8.15 · 指揮者勒皮的阿德馬爾主教 · 赦罪承諾"
+     ],
+     [
+      "萊茵蘭",
+      "1096.5~7 猶太社區屠殺 — 估計犧牲者 2,000~12,000人"
+     ],
+     [
+      "記錄",
+      "演講原文未傳 — 羅伯特修士版本（約1106~1120年左右）"
+     ]
+    ],
+    "exam": "1095年11月27日烏爾班二世在克萊蒙呼籲東征，次年諸侯出發，但先行出發的平民十字軍以萊茵蘭屠殺和尼西亞附近慘敗告終。",
+    "link": "下一場景：1096年夏秋之際出發的諸侯主力 — 第一次十字軍",
+    "reg": "歐洲·地中海",
+    "legend": [
+     "拉丁（十字軍）基督教區",
+     "拜占庭帝國",
+     "伊斯蘭勢力",
+     "其他基督教",
+     "中立·遊牧"
+    ],
+    "pins": [
+     {
+      "name": "皮亞琴察會議 — 拜占庭的援軍請求",
+      "short": "皮亞琴察 1095.3",
+      "year": "1095",
+      "yearTxt": "1095年3月",
+      "place": "皮亞琴察（義大利北部）",
+      "people": "烏爾班二世 · 阿萊克修斯一世的使節",
+      "exam": "拜占庭皇帝阿萊克修斯一世的使節請求援軍以對抗安納托利亞的突厥勢力，烏爾班二世在會議上接納了請求。",
+      "link": "引發了同年11月克萊蒙會議的遠征呼籲。"
+     },
+     {
+      "name": "克萊蒙會議 — 十字軍遠征宣言",
+      "short": "克萊蒙 1095.11.27",
+      "year": "1095",
+      "yearTxt": "1095年11月18~28日（演講 11月27日）",
+      "place": "克萊蒙（法國中部）",
+      "people": "烏爾班二世 · 約300名神職人員",
+      "exam": "1095年11月27日烏爾班二世呼籲援助東方基督徒並收復聖地，承諾參加者赦罪。據記載群眾高呼“Deus vult”。",
+      "link": "出發日定為1096年8月15日，指揮者為勒皮的阿德馬爾主教。"
+     },
+     {
+      "name": "科隆 — 平民十字軍集結",
+      "short": "科隆 1096.4.12",
+      "year": "1096",
+      "yearTxt": "1096年4月12日",
+      "place": "科隆（萊茵蘭）",
+      "people": "隱士彼得等平民十字軍",
+      "exam": "1096年4月12日集結於科隆的平民十字軍在隱士彼得等人的帶領下前往東方。",
+      "link": "萊茵蘭各地隨後發生了針對猶太社區的暴力事件。"
+     },
+     {
+      "name": "萊茵蘭屠殺 — 施派爾·沃爾姆斯·美因茨",
+      "short": "萊茵蘭 1096.5~7",
+      "year": "1096",
+      "yearTxt": "1096年5~7月",
+      "place": "萊茵蘭（施派爾·沃爾姆斯·美因茨·科隆）",
+      "people": "平民十字軍 ↔ 猶太社區",
+      "exam": "平民十字軍襲擊並屠殺了萊茵蘭的猶太社區 — 歐洲首次大規模反猶暴力（估計犧牲者 2,000~12,000人）。",
+      "link": "部分倖存者前往東方，此慘劇在十字軍遠征期間反覆發生。"
+     },
+     {
+      "name": "君士坦丁堡·尼西亞附近 — 平民十字軍慘敗",
+      "short": "君士坦丁堡·尼西亞附近 1096.10",
+      "year": "1096",
+      "yearTxt": "1096年8月 ~ 10月21日",
+      "place": "君士坦丁堡 → 尼西亞附近（小亞細亞）",
+      "people": "平民十字軍 ↔ 塞爾柱軍",
+      "exam": "平民十字軍於1096年8月抵達君士坦丁堡並渡過小亞細亞，隨後於10月21日在尼西亞附近被塞爾柱軍隊擊潰。",
+      "link": "部分倖存者於次年加入諸侯主力。"
+     }
+    ],
+    "quote": {
+     "who": "烏爾班二世",
+     "role": "教宗（1095，羅伯特修士記錄）",
+     "date": "1095.11.27",
+     "tag": "Deus vult",
+     "cap": "1095.11.27 克萊蒙會議演講 — 羅伯特修士版本（約1106~1120年左右，後世重構）。演講後的呼喊場景僅見於羅伯特版本，同樣的口號“Deus le volt”也出現在《法蘭克人遠征記》中。",
+     "lines": [
+      "這是上帝的旨意！這是上帝的旨意！",
+      "以此作為你們的呼喊。"
+     ]
+    }
+   },
+   {
+    "no": 2,
+    "step": "第一次十字軍",
+    "year": "1096",
+    "tagYear": "1096~1099",
+    "chip": "進入耶路撒冷",
+    "title": "第一次十字軍 — 進入耶路撒冷與十字軍國家的誕生",
+    "headline": "1096 夏秋諸侯出發 → 1097.6.19 尼西亞 · 7.1 多里萊昂 → 1097.10.20~1098.6.3 安條克 → 1099.7.15 耶路撒冷 → 7.22 推舉戈弗雷 → 8.12 阿斯卡隆",
+    "lede": "1096年夏秋之際，法國、洛林及南義大利的諸侯分別出發。經過尼西亞與多里萊昂，於1098年佔領安條克，1099年7月15日翻越城牆，屠殺了數千名市民。隨後建立了埃德薩、安條克、耶路撒冷，以及1109年建立的的黎波里，共四個十字軍國家。",
+    "points": [
+     "1096 夏秋出發 — 布永的戈弗雷、鮑德溫、博希蒙德、坦克雷德、圖盧茲的雷蒙四世（規模約5~6萬人）",
+     "1097.6.19 尼西亞投降 → 7.1 多里萊昂勝利 → 1098.3.10 鮑德溫佔領埃德薩（首個十字軍國家） → 1098.6.3 安條克陷落（6.28 擊退凱爾布加）",
+     "1099.6.7~7.15 圍攻耶路撒冷 — 7.15 突破城牆，屠殺穆斯林與猶太居民（估計 3,000~10,000人）",
+     "1099.7.22 推舉戈弗雷為“聖墓守護者” → 8.12 阿斯卡隆勝利 → 1109.7.12 的黎波里（1102開始圍攻）"
+    ],
+    "facts": [
+     [
+      "耶路撒冷",
+      "1099.6.7~7.15 · 7.15 突破城牆 · 7.22 推舉戈弗雷"
+     ],
+     [
+      "屠殺規模",
+      "估計 3,000~10,000人"
+     ],
+     [
+      "國家建立",
+      "埃德薩 1098.3.10 · 安條克 1098 · 耶路撒冷 1099 · 的黎波里 1109"
+     ],
+     [
+      "阿斯卡隆",
+      "1099.8.12 擊敗法蒂瑪王朝軍隊 — 確保耶路撒冷王國基礎"
+     ]
+    ],
+    "exam": "第一次十字軍於1099年7月15日攻陷耶路撒冷並屠殺數千市民，隨後建立了埃德薩、安條克、耶路撒冷、的黎波里四個十字軍國家。",
+    "link": "下一場景：1144年埃德薩陷落 → 第二次十字軍與哈丁戰役",
+    "reg": "黎凡特·敘利亞",
+    "legend": [
+     "拉丁（十字軍）·十字軍國家",
+     "拜占庭帝國",
+     "伊斯蘭勢力",
+     "其他基督教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "君士坦丁堡 — 諸侯集結·效忠誓約",
+      "short": "君士坦丁堡 1096.12",
+      "year": "1096",
+      "yearTxt": "1096年12月 ~ 1097年5月",
+      "place": "君士坦丁堡",
+      "people": "諸侯 ↔ 拜占庭皇帝阿萊克修斯一世",
+      "exam": "諸侯於1096年底集結於君士坦丁堡，向拜占庭皇帝宣誓，將征服的土地歸還帝國。",
+      "link": "1097年春季起陸續渡過小亞細亞。"
+     },
+     {
+      "name": "尼西亞陷落",
+      "short": "尼西亞 1097.6.19",
+      "year": "1097",
+      "yearTxt": "1097年6月19日",
+      "place": "尼西亞（小亞細亞）",
+      "people": "十字軍·拜占庭軍 ↔ 塞爾柱守軍",
+      "exam": "1097年6月19日塞爾柱守軍向拜占庭軍投降，尼西亞易手。十字軍因未能劫掠而心生不滿。",
+      "link": "7月1日在多里萊昂擊退塞爾柱騎兵並橫穿安納托利亞。"
+     },
+     {
+      "name": "多里萊昂戰役",
+      "short": "多里萊昂 1097.7.1",
+      "year": "1097",
+      "yearTxt": "1097年7月1日",
+      "place": "多里萊昂（小亞細亞西部）",
+      "people": "十字軍 ↔ 塞爾柱騎兵",
+      "exam": "1097年7月1日十字軍在多里萊昂擊退了塞爾柱騎兵的伏擊，打開了橫穿安納托利亞的通道。",
+      "link": "1097年10月20日起開始圍攻安條克。"
+     },
+     {
+      "name": "佔領埃德薩 — 埃德薩伯國",
+      "short": "埃德薩 1098.3.10",
+      "year": "1098",
+      "yearTxt": "1098年3月10日",
+      "place": "埃德薩（上美索不達米亞）",
+      "people": "布洛涅的鮑德溫",
+      "exam": "1098年3月10日布洛涅的鮑德溫佔領埃德薩，建立了第一個十字軍國家——埃德薩伯國。",
+      "link": "埃德薩維持了46年，直到1144年被贊吉攻陷。"
+     },
+     {
+      "name": "圍攻安條克 — 安條克公國",
+      "short": "安條克 1098.6.3",
+      "year": "1098",
+      "yearTxt": "1097年10月20日 ~ 1098年6月3日",
+      "place": "安條克（敘利亞北部）",
+      "people": "博希蒙德·十字軍 ↔ 守軍·凱爾布加援軍",
+      "exam": "經過近8個月的圍攻，1098年6月3日佔領安條克，6月28日擊退凱爾布加的援軍後，博希蒙德建立了安條克公國。",
+      "link": "1099年1月經由馬阿拉特向南前往耶路撒冷。"
+     },
+     {
+      "name": "耶路撒冷陷落 — 推舉聖墓守護者",
+      "short": "耶路撒冷 1099.7.15",
+      "year": "1099",
+      "yearTxt": "1099年6月7日 ~ 7月15日",
+      "place": "耶路撒冷",
+      "people": "十字軍 ↔ 法蒂瑪守軍·市民",
+      "exam": "1099年7月15日，十字軍翻越城牆，屠殺了數千名穆斯林與猶太居民。一週後推舉戈弗雷為“聖墓守護者”。",
+      "link": "8月12日在阿斯卡隆擊敗法蒂瑪王朝軍隊，鞏固了王國基礎。"
+     },
+     {
+      "name": "阿斯卡隆戰役",
+      "short": "阿斯卡隆 1099.8.12",
+      "year": "1099",
+      "yearTxt": "1099年8月12日",
+      "place": "阿斯卡隆（巴勒斯坦南部海岸）",
+      "people": "耶路撒冷王國 ↔ 法蒂瑪王朝軍隊",
+      "exam": "1099年8月12日在阿斯卡隆擊敗法蒂瑪王朝軍隊，確保了耶路撒冷王國的基礎。",
+      "link": "1109年的黎波里陷落，四個十字軍國家全部建立。"
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "step": "哈丁戰役",
+    "year": "1147",
+    "tagYear": "1144~1187",
+    "chip": "失去耶路撒冷",
+    "title": "第二次十字軍的挫折與哈丁戰役 — 薩拉丁收復耶路撒冷",
+    "headline": "1144.12.24 埃德薩陷落 → 1146.3.31 韋茲萊講道 → 1148.7.24~28 大馬士革失敗 → 1169~1171 薩拉丁掌權 → 1187.7.4 哈丁 → 10.2 耶路撒冷",
+    "lede": "1144年埃德薩被贊吉攻陷，1147年法國路易七世與德國康拉德三世發動第二次十字軍，但因攻擊盟友大馬士革失敗而撤退。期間統一埃及與敘利亞的薩拉丁於1187年7月4日在哈丁擊潰耶路撒冷王國軍隊，並於10月2日收復耶路撒冷。約1.5萬名無法支付贖金者淪為奴隸。",
+    "points": [
+     "1144.12.24 埃德薩陷落 — 贊吉（Imad ad-Din Zengi），第一個十字軍國家消失",
+     "1146.3.31 韋茲萊講道（克萊沃的伯納德） → 1147~1149 第二次十字軍（路易七世·康拉德三世） → 1148.7.24~28 大馬士革圍攻失敗",
+     "1169~1171 薩拉丁成為埃及宰相·廢除法蒂瑪王朝 → 阿尤布王朝 · 1174 大馬士革 · 1183 阿勒頗 · 1186 摩蘇爾",
+     "1187.7.4 哈丁戰役（薩拉丁軍約2~4萬 · 王國軍約2萬 · 處決約200名騎士） → 1187.10.2 耶路撒冷投降 — 約1.5萬人淪為奴隸"
+    ],
+    "facts": [
+     [
+      "埃德薩",
+      "1144.12.24 陷落 — 首個十字軍國家消亡"
+     ],
+     [
+      "大馬士革",
+      "1148.7.24~28 圍攻失敗 — 攻擊盟友城市的戰略錯誤"
+     ],
+     [
+      "哈丁",
+      "1187.7.4 薩拉丁軍2~4萬 · 王國軍約2萬 · 處決約200名騎士"
+     ],
+     [
+      "耶路撒冷",
+      "1187.10.2 投降 — 與1099年不同，未發生大規模屠殺，但約1.5萬人淪為奴隸"
+     ]
+    ],
+    "exam": "1144年失去埃德薩後，第二次十字軍在大馬士革失敗，統一埃及與敘利亞的薩拉丁於1187年在哈丁獲勝並收復耶路撒冷。",
+    "link": "下一場景：1187年10月教宗格列高利八世的呼籲 → 第三次十字軍",
+    "reg": "歐洲·地中海",
+    "legend": [
+     "拉丁（十字軍）勢力",
+     "伊斯蘭勢力（含阿尤布）",
+     "拜占庭帝國",
+     "其他基督教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "韋茲萊講道 — 第二次十字軍出征",
+      "short": "韋茲萊 1146.3.31",
+      "year": "1146",
+      "yearTxt": "1146年3月31日",
+      "place": "韋茲萊（法國勃艮第）",
+      "people": "克萊沃的伯納德 · 路易七世 · 康拉德三世",
+      "exam": "1146年復活節在韋茲萊，克萊沃的伯納德進行了十字軍講道，法國國王路易七世與德國國王康拉德三世決定出征。",
+      "link": "1147年出發的第二次十字軍於1148年在大馬士革以失敗告終。"
+     },
+     {
+      "name": "埃德薩陷落",
+      "short": "埃德薩 1144.12.24",
+      "year": "1144",
+      "yearTxt": "1144年12月24日",
+      "place": "埃德薩（上美索不達米亞）",
+      "people": "贊吉（Imad ad-Din Zengi） ↔ 埃德薩伯國",
+      "exam": "1144年12月24日，摩蘇爾與阿勒頗的阿塔貝格贊吉在圍攻約一個月後攻陷埃德薩。第一個十字軍國家消失。",
+      "link": "教宗尤金三世發佈詔書，籌備第二次十字軍。"
+     },
+     {
+      "name": "大馬士革圍攻失敗",
+      "short": "大馬士革 1148.7.24~28",
+      "year": "1148",
+      "yearTxt": "1148年7月24~28日",
+      "place": "大馬士革（敘利亞）",
+      "people": "第二次十字軍 ↔ 大馬士革（原盟友城市）",
+      "exam": "十字軍攻擊了原本的盟友大馬士革，四天後撤軍。第二次十字軍未能收復目標埃德薩。",
+      "link": "此後努爾丁及其部下薩拉丁統一了埃及與敘利亞。"
+     },
+     {
+      "name": "埃及·敘利亞統一 — 阿尤布王朝",
+      "short": "開羅 1169~1171",
+      "year": "1169",
+      "yearTxt": "1169~1171年",
+      "place": "埃及開羅 → 敘利亞",
+      "people": "薩拉丁（薩拉赫丁）",
+      "exam": "1169年成為埃及宰相的薩拉丁於1171年終結法蒂瑪王朝，建立阿尤布王朝，隨後陸續佔領大馬士革、阿勒頗、摩蘇爾，統一了敘利亞與埃及。",
+      "link": "1187年7月4日在哈丁擊潰耶路撒冷王國軍隊。"
+     },
+     {
+      "name": "哈丁戰役 → 耶路撒冷陷落",
+      "short": "哈丁→耶路撒冷 1187",
+      "year": "1187",
+      "yearTxt": "1187年7月4日（哈丁） · 10月2日（耶路撒冷）",
+      "place": "哈丁 → 耶路撒冷",
+      "people": "薩拉丁 ↔ 居伊·德·呂西尼昂·伊貝林的巴里安",
+      "exam": "1187年7月4日在哈丁，薩拉丁軍（估計2~4萬）擊潰耶路撒冷王國軍（約2萬）。10月2日耶路撒冷投降，約1.5萬名無法支付贖金者淪為奴隸。",
+      "link": "10月29日教宗格列高利八世發佈詔書，籌備第三次十字軍。"
+     }
+    ]
+   },
+   {
+    "no": 4,
+    "step": "第三次十字軍",
+    "year": "1189",
+    "tagYear": "1189~1192",
+    "chip": "3年休戰",
+    "title": "第三次十字軍 — 薩拉丁與理查一世，以及3年休戰",
+    "headline": "1189.8.28 圍攻阿卡 → 1190.6.10 腓特烈一世溺斃 → 1191.7.12 阿卡陷落 → 9.7 阿爾蘇夫 → 1192.9.2 拉姆拉（雅法）3年休戰",
+    "lede": "1189年開始的第三次十字軍中，德國皇帝腓特烈一世在薩列夫河溺斃，1191年7月阿卡陷落後腓力二世回國。理查一世於9月在阿爾蘇夫獲勝，但因補給不足兩次在耶路撒冷城下撤退。1192年9月2日與薩拉丁簽訂3年休戰，耶路撒冷留給薩拉丁，朝聖者可自由往來。",
+    "points": [
+     "1189.8.28 開始圍攻阿卡 → 1190.6.10 腓特烈一世薩列夫河溺斃 → 1191.4.20 腓力二世 · 6.8 理查一世會合",
+     "1191.7.12 阿卡陷落 → 8.20 處決約2,700~3,000名伊斯蘭俘虜 → 9.7 阿爾蘇夫勝利 → 1192.1·6 在耶路撒冷城下撤退",
+     "1192.9.2 拉姆拉（雅法）休戰 — 3年 · 泰爾~雅法海岸由十字軍控制，耶路撒冷由薩拉丁控制，阿斯卡隆拆除城牆後歸還",
+     "允許非武裝朝聖者自由訪問 · 相互自由通行 — 這是“休戰”（truce）而非“和平條約”"
+    ],
+    "facts": [
+     [
+      "休戰",
+      "1192.9.2 拉姆拉（雅法）休戰 — 3年"
+     ],
+     [
+      "海岸",
+      "泰爾~雅法海岸（阿斯卡隆除外，拆除城牆） — 十字軍維持"
+     ],
+     [
+      "耶路撒冷",
+      "薩拉丁維持 · 非武裝基督教朝聖者自由訪問"
+     ],
+     [
+      "書信",
+      "1191.10.17 理查一世書信 ↔ 1191.10 薩拉丁回信 — 兩人從未親自會面"
+     ]
+    ],
+    "exam": "第三次十字軍在阿卡與阿爾蘇夫獲勝但未能收復耶路撒冷，1192年9月2日休戰後，海岸由十字軍控制，耶路撒冷由薩拉丁控制。",
+    "link": "下一場景：1198年英諾森三世的新呼籲 → 第四次十字軍",
+    "reg": "黎凡特·敘利亞",
+    "legend": [
+     "拉丁（十字軍）勢力",
+     "伊斯蘭勢力（阿尤布）",
+     "拜占庭帝國",
+     "其他基督教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "薩列夫河 — 腓特烈一世溺斃",
+      "short": "薩列夫河 1190.6.10",
+      "year": "1190",
+      "yearTxt": "1190年6月10日",
+      "place": "薩列夫（格克蘇）河（奇里乞亞）",
+      "people": "腓特烈一世（紅鬍子） · 德軍",
+      "exam": "1190年6月10日德國皇帝腓特烈一世在薩列夫河溺斃，德軍的陸路遠征中斷。",
+      "link": "剩餘德軍在腓特烈之子指揮下於1191年抵達阿卡，但他也在同年1月去世。"
+     },
+     {
+      "name": "阿卡攻防 — 阿卡陷落",
+      "short": "阿卡 1189.8~1191.7",
+      "year": "1191",
+      "yearTxt": "1189年8月28日 ~ 1191年7月12日",
+      "place": "阿卡（黎凡特海岸）",
+      "people": "居伊·德·呂西尼昂 → 腓力二世·理查一世 ↔ 薩拉丁",
+      "exam": "1189年8月28日居伊·德·呂西尼昂開始圍攻阿卡，1191年4月腓力二世、6月8日理查一世會合，7月12日攻陷。8月20日理查處決了約2,700~3,000名伊斯蘭俘虜。",
+      "link": "腓力二世於7月31日回國，理查於9月7日在阿爾蘇夫獲勝。"
+     },
+     {
+      "name": "阿爾蘇夫戰役",
+      "short": "阿爾蘇夫 1191.9.7",
+      "year": "1191",
+      "yearTxt": "1191年9.7",
+      "place": "阿爾蘇夫（雅法以北海岸）",
+      "people": "理查一世 ↔ 薩拉丁",
+      "exam": "1191年9月7日，理查一世在阿爾蘇夫海岸行軍途中擊退了薩拉丁騎兵的攻擊，確保了雅法。",
+      "link": "理查於1192年1月與6月兩次抵達耶路撒冷城下後撤退。"
+     },
+     {
+      "name": "耶路撒冷城下撤退 → 雅法·拉姆拉休戰",
+      "short": "耶路撒冷城下·雅法 1192",
+      "year": "1192",
+      "yearTxt": "1192年1月·6月（耶路撒冷城下） · 7.31~8.8（雅法） · 9月2日（休戰）",
+      "place": "貝特努巴（耶路撒冷以北） · 雅法 · 拉姆拉",
+      "people": "理查一世 ↔ 薩拉丁",
+      "exam": "理查兩次抵達耶路撒冷城下但因補給不足撤退，1192年9月2日在拉姆拉（雅法）簽訂3年休戰。耶路撒冷由薩拉丁維持，朝聖者可自由訪問，海岸由泰爾至雅法由十字軍維持。",
+      "link": "理查於10月9日離開阿卡，薩拉丁於1193年3月4日在大馬士革去世。"
+     }
+    ],
+    "quote": {
+     "who": "薩拉丁",
+     "role": "阿尤布蘇丹（1191）",
+     "date": "1191.10",
+     "tag": "巴哈丁記錄",
+     "cap": "1191.10 對理查一世1191.10.17書信的回覆 — 巴哈丁·伊本·沙達德《薩拉丁的卓越歷史》（Richards 2001, p.186）。兩人從未親自會面，僅通過書信與使節交涉。",
+     "lines": [
+      "耶路撒冷既是我們的，也是你們的。",
+      "對我們而言，它比對你們而言更重要。"
+     ]
+    }
+   },
+   {
+    "no": 5,
+    "step": "第四次十字軍",
+    "year": "1202",
+    "tagYear": "1202~1204",
+    "chip": "君士坦丁堡劫掠",
+    "title": "第四次十字軍與君士坦丁堡劫掠",
+    "headline": "1201.4 威尼斯合約 → 1202.11.24 扎拉劫掠 → 1203.7.17 進入君士坦丁堡 → 1204.4.12~15 劫掠 → 拉丁帝國(1204~1261) · 尼西亞帝國(1261 收復)",
+    "lede": "1202年的第四次十字軍為了償還威尼斯的債務，劫掠了基督教城市扎拉。次年，他們轉向君士坦丁堡，於1203年7月佔領該城，在皇位爭奪後，於1204年4月12日攻陷並進行了為期三天的劫掠。居民遭到屠殺，教堂與宮殿的寶藏被洗劫一空，拉丁帝國一直持續到1261年。",
+    "points": [
+     "1201.4 威尼斯合約 — 33,500人、85,000馬克白銀，實際集結約1萬2千人 · 1202.11.24 扎拉劫掠",
+     "1203.7.17 進入君士坦丁堡(阿萊克修斯四世復位) → 未支付約定款項 → 1204.1 阿萊克修斯五世政變",
+     "1204.4.12 陷落 → 4.13 控制市區 → 三天劫掠、縱火、屠殺 — 無可靠傷亡統計(估計劫掠規模約90萬馬克白銀)",
+     "1204.5.16 鮑德溫一世即位拉丁帝國皇帝 → 拜占庭繼承國尼西亞、伊庇魯斯、特拉比松 → 1261.7.25 尼西亞帝國收復"
+    ],
+    "facts": [
+     [
+      "扎拉",
+      "1202.11.24 陷落、劫掠 — 攻擊違反教宗禁令的基督教城市"
+     ],
+     [
+      "劫掠",
+      "1204.4.12 陷落 · 4.13 控制市區 · 三天劫掠(估計約90萬馬克白銀) · 無傷亡統計"
+     ],
+     [
+      "拉丁帝國",
+      "1204.5.16 ~ 1261.7.25 — 鮑德溫一世，威尼斯獲得3/8領土(如克里特等)"
+     ],
+     [
+      "繼承國",
+      "尼西亞(米海爾八世，1261收復) · 伊庇魯斯 · 特拉比松"
+     ]
+    ],
+    "exam": "第四次十字軍因運輸債務、皇位請求與威尼斯的利益糾葛，劫掠了扎拉與君士坦丁堡，導致拉丁帝國建立，拜占庭分裂為各繼承國。",
+    "link": "下一場景：拉丁帝國之後聖地遠征持續 → 第五次十字軍(1217~)",
+    "reg": "歐洲·地中海",
+    "legend": [
+     "拉丁帝國·拉丁國家",
+     "拜占庭繼承國",
+     "伊斯蘭勢力",
+     "其他基督教(保加利亞·塞爾維亞·賽普勒斯)",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "威尼斯 — 第四次十字軍運輸合約",
+      "short": "威尼斯 1201.4",
+      "year": "1201",
+      "yearTxt": "1201年4月 (1202年夏季集結)",
+      "place": "威尼斯 (亞得里亞海)",
+      "people": "恩里科·丹多洛(總督) · 博尼法喬侯爵",
+      "exam": "1201年4月，威尼斯同意運送4,500名騎士、9,000名隨從、20,000名步兵，共33,500人，合約金額為85,000馬克白銀。然而1202年夏季實際集結僅約1萬2千人，導致運輸費不足。",
+      "link": "威尼斯要求以攻擊亞得里亞海對岸的基督教城市扎拉來抵債。"
+     },
+     {
+      "name": "扎拉劫掠",
+      "short": "扎拉 1202.11.24",
+      "year": "1202",
+      "yearTxt": "1202年11月24日",
+      "place": "扎拉 (現扎達爾，亞得里亞海沿岸)",
+      "people": "第四次十字軍·威尼斯 ↔ 扎拉",
+      "exam": "1202年11月24日，十字軍為了抵扣運輸費，攻擊並劫掠了威尼斯要求的基督教城市扎拉。此舉違反了教宗的禁令。",
+      "link": "在覬覦皇位的阿萊克修斯四世建議下，航線轉向君士坦丁堡。"
+     },
+     {
+      "name": "君士坦丁堡 — 1203年進入 → 1204年劫掠",
+      "short": "君士坦丁堡 1204.4.12",
+      "year": "1204",
+      "yearTxt": "1203年7月17日(進入) · 1204年4月12~15日(劫掠)",
+      "place": "君士坦丁堡",
+      "people": "第四次十字軍·威尼斯 ↔ 拜占庭帝國",
+      "exam": "1203年7月17日佔領該城的十字軍因未收到約定款項，於1204年4月12日攻陷並進行了三天的劫掠、縱火與屠殺。5月16日鮑德溫一世即位為拉丁帝國皇帝。",
+      "link": "拜占庭分裂為尼西亞、伊庇魯斯、特拉比松等繼承國，尼西亞帝國於1261年收復。"
+     },
+     {
+      "name": "尼西亞帝國 — 1261年收復君士坦丁堡",
+      "short": "尼西亞 1261",
+      "year": "1204",
+      "yearTxt": "1204~1261年 (1261年7月25日收復)",
+      "place": "尼西亞 (小亞細亞西部)",
+      "people": "狄奧多爾一世 · 米海爾八世帕里奧洛格斯",
+      "exam": "作為拜占庭繼承國的尼西亞帝國於1204年建立，1261年7月25日收復君士坦丁堡並重建拜占庭。",
+      "link": "成為拜占庭衰弱與東西教會分裂加劇的契機。"
+     },
+     {
+      "name": "特拉比松帝國",
+      "short": "特拉比松 1204~1461",
+      "year": "1204",
+      "yearTxt": "1204~1461年",
+      "place": "特拉比松 (黑海東南沿岸)",
+      "people": "阿萊克修斯一世·梅加斯·科穆寧",
+      "exam": "1204年君士坦丁堡陷落後，科穆寧王朝在黑海沿岸建立的拜占庭繼承國。",
+      "link": "與伊庇魯斯一同成為拜占庭的三大繼承國之一。"
+     }
+    ],
+    "quote": {
+     "who": "諾森三世",
+     "role": "教宗 (1205年，致使節信函)",
+     "date": "1205.07.12",
+     "tag": "Ep.(Reg.) 126",
+     "cap": "1205.07.12 致教宗使節彼得(聖馬爾切盧斯樞機主教)的信函 — Ep.(Reg.) 126, PL 215 · Brundage 1962, 208–209 (福特漢姆的Ep 136為誤記)。部分研究標記為1204年。",
+     "lines": [
+      "原本指向異教徒的劍，如今沾滿了基督徒的鮮血。",
+      "他們連老人與婦女都不放過。"
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "後期十字軍",
+    "year": "1217",
+    "tagYear": "1217~1270",
+    "chip": "埃及·北非",
+    "title": "後期十字軍 — 從第五次到第八次，埃及與北非",
+    "headline": "1219.11.5 佔領達米埃塔 → 1221.8.28 投降 → 1229.2.18 雅法條約(歸還耶路撒冷) → 1244.7.15~8.23 再度陷落 → 1250.2~4 曼蘇拉·法里斯庫爾戰敗 → 1270.8.25 突尼斯",
+    "lede": "13世紀的十字軍將目光轉向埃及與北非。1219年第五次遠征軍佔領了達米埃塔，但1221年因尼羅河洪水受困而投降；1229年腓特烈二世透過條約收回了耶路撒冷。然而1244年耶路撒冷再次失守，1248年路易九世的第七次遠征軍於1250年在曼蘇拉戰敗，國王被俘。1270年第八次遠征中，路易九世在突尼斯去世。",
+    "points": [
+     "第五次(1217~1221) — 1219.11.5 佔領達米埃塔 → 1221.8.28 因尼羅河洪水投降(9.8撤離)，8年休戰",
+     "第六次(1228~1229) — 處於絕罰狀態的腓特烈二世，1229.2.18 透過雅法條約歸還耶路撒冷·伯利恆·拿撒勒(聖殿山除外，10年休戰)",
+     "1244.7.15~8.23 花剌子模軍隊再度奪回耶路撒冷 → 1250 建立馬木路克蘇丹國 → 1260.9.3 阿音札魯特戰役擊退蒙古 → 1268.5.18 安條克陷落(拜巴爾)",
+     "第七次(1248~1254) — 1250.2 曼蘇拉戰敗 → 4.6 法里斯庫爾戰敗，路易九世被俘(贖金40萬里弗爾) → 第八次(1270) 7.18 登陸突尼斯，8.25 路易九世去世"
+    ],
+    "facts": [
+     [
+      "第五次",
+      "1219.11.5 佔領達米埃塔 → 1221.8.28 投降(9.8撤離) · 8年休戰"
+     ],
+     [
+      "第六次",
+      "1229.2.18 雅法條約 — 歸還耶路撒冷·伯利恆·拿撒勒(聖殿山除外)，10年休戰"
+     ],
+     [
+      "第七次",
+      "1250.2.8~11 曼蘇拉戰敗 · 4.6 法里斯庫爾 · 路易九世被俘，贖金40萬里弗爾"
+     ],
+     [
+      "第八次",
+      "1270.7.18 登陸突尼斯 → 8.25 路易九世去世，因傳染病撤軍"
+     ]
+    ],
+    "exam": "第五次遠征在達米埃塔、第七次在曼蘇拉、第八次在突尼斯均告失敗，1229年透過條約收復的耶路撒冷於1244年再次失守。",
+    "link": "下一場景：馬木路克施壓剩餘沿海據點 → 1291年阿卡陷落",
+    "reg": "歐洲·地中海",
+    "legend": [
+     "拉丁(十字軍)·1229~44歸還",
+     "伊斯蘭勢力(阿尤布)",
+     "尼西亞帝國",
+     "其他基督教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "達米埃塔 — 第五次十字軍",
+      "short": "達米埃塔 1219",
+      "year": "1219",
+      "yearTxt": "1218年5月圍城 ~ 1219年11月5日佔領 · 1221年8月28日投降",
+      "place": "達米埃塔 (尼羅河三角洲)",
+      "people": "匈牙利安德烈二世·讓·德·布里安·佩拉吉烏斯 ↔ 阿尤布王朝",
+      "exam": "第五次十字軍於1219年11月5日佔領達米埃塔，但1221年8月因尼羅河洪水與包圍而投降並歸還達米埃塔(8年休戰)。",
+      "link": "拒絕了阿爾·卡米爾提出的歸還耶路撒冷條件。"
+     },
+     {
+      "name": "耶路撒冷 — 1229年歸還，1244年再度陷落",
+      "short": "耶路撒冷 1229·44",
+      "year": "1229",
+      "yearTxt": "1229年2月18日(雅法條約) · 1244年7月15日~8月23日(再度陷落)",
+      "place": "耶路撒冷",
+      "people": "腓特烈二世 ↔ 阿爾·卡米爾 · 花剌子模軍",
+      "exam": "1229年2月18日腓特烈二世與阿爾·卡米爾簽訂雅法條約，收回耶路撒冷·伯利恆·拿撒勒(聖殿山除外，10年休戰)，但1244年花剌子模軍隊再度佔領耶路撒冷。",
+      "link": "基督教對耶路撒冷的統治於1244年結束。"
+     },
+     {
+      "name": "開羅·曼蘇拉 — 第七次戰敗與馬木路克蘇丹國",
+      "short": "開羅·曼蘇拉 1250",
+      "year": "1250",
+      "yearTxt": "1250年2月8~11日(曼蘇拉) · 4月6日(法里斯庫爾) · 1250年(馬木路克蘇丹國)",
+      "place": "曼蘇拉·法里斯庫爾 (尼羅河三角洲) → 開羅",
+      "people": "路易九世 ↔ 馬木路克",
+      "exam": "路易九世的第七次十字軍於1250年在曼蘇拉戰敗，在法里斯庫爾國王被俘(贖金40萬里弗爾)。同年，埃及建立了馬木路克蘇丹國。",
+      "link": "1260年9月3日馬木路克在阿音札魯特擊退蒙古，並於1268年攻陷安條克。"
+     },
+     {
+      "name": "安條克陷落 — 馬木路克的北進",
+      "short": "安條克 1268",
+      "year": "1268",
+      "yearTxt": "1268年5月18日",
+      "place": "安條克",
+      "people": "拜巴爾(馬木路克蘇丹) ↔ 安條克公國",
+      "exam": "1260年在阿音札魯特擊敗蒙古的馬木路克，於拜巴爾統治時期的1268年5月18日攻陷安條克。",
+      "link": "剩餘的沿海據點也相繼受到壓迫 — 1289年的黎波里，1291年阿卡。"
+     },
+     {
+      "name": "突尼斯 — 第八次十字軍",
+      "short": "突尼斯 1270.8.25",
+      "year": "1270",
+      "yearTxt": "1270年7月18日登陸 ~ 8月25日",
+      "place": "突尼斯 (北非)",
+      "people": "路易九世 ↔ 突尼斯蘇丹",
+      "exam": "1270年7月18日登陸突尼斯的路易九世於8月25日因痢疾去世，遠征軍因傳染病蔓延而撤離。",
+      "link": "至此聖地遠征實質結束，馬木路克開始壓迫剩餘沿海地區。"
+     }
+    ]
+   },
+   {
+    "no": 7,
+    "step": "阿卡陷落",
+    "year": "1291",
+    "tagYear": "1291年4~8月",
+    "chip": "阿卡陷落",
+    "title": "阿卡陷落 — 聖地的十字軍國家消失",
+    "headline": "1291.4.6 開始圍城 → 5.18 阿卡陷落(5.28 聖殿騎士團城堡) → 5.19 泰爾 → 7.14 西頓 · 7.30 海法 · 7.31 貝魯特 → 8.3 托爾托薩 · 8.14 阿特利特 → 1302.9.26 魯阿德",
+    "lede": "1291年4月6日，馬木路克蘇丹哈利勒的大軍包圍了阿卡。聖殿騎士團與醫院騎士團奮力抵抗，但5月18日城牆崩塌，城市淪為劫掠、屠殺與奴役的現場。阿卡陷落後，泰爾、西頓、貝魯特相繼被棄守，8月連托爾托薩與阿特利特也撤離了。聖地的十字軍國家就此終結(黎凡特最後據點魯阿德於1302年喪失)。",
+    "points": [
+     "1291.4.6 開始圍城 — 馬木路克蘇丹阿什拉夫·哈利勒，投石機90餘台、挖掘兵 (守軍估計約1萬5千人，賽普勒斯增援700人·40艘船)",
+     "5.18 黎明總攻陷落市區(「詛咒之塔」) — 5.28 聖殿騎士團城堡陷落，紀堯姆·德·博熱戰死 · 讓·德·維利耶撤離",
+     "5.19 泰爾 → 7.14 西頓 → 7.30 海法 → 7.31 貝魯特 → 8.3 托爾托薩 → 8.14 阿特利特(朝聖者城堡)撤離",
+     "1302.9.26 魯阿德島要塞投降 — 喪失黎凡特最後據點 (賽普勒斯王國保留「耶路撒冷國王」稱號)"
+    ],
+    "facts": [
+     [
+      "陷落",
+      "1291.5.18 (聖殿騎士團城堡 5.28) — 無確切傷亡統計"
+     ],
+     [
+      "防守",
+      "騎士團·法蘭克兵力約1萬5千人(現代估計) · 賽普勒斯增援700人·40艘船"
+     ],
+     [
+      "後續",
+      "泰爾 5.19 · 西頓 7.14 · 海法 7.30 · 貝魯特 7.31 · 托爾托薩 8.3 · 阿特利特 8.14"
+     ],
+     [
+      "最後",
+      "魯阿德 1302.9.26 — 黎凡特本土的十字軍國家消亡"
+     ]
+    ],
+    "exam": "1291年5月18日阿卡被馬木路克軍隊攻陷，沿海城市相繼棄守，聖地的十字軍國家宣告終結。最後據點魯阿德於1302年消失。",
+    "link": "下一場景：十字軍留下的遺產 — 地中海貿易、城市成長、對文藝復興的影響",
+    "reg": "阿卡~托爾托薩海岸",
+    "legend": [
+     "拉丁(十字軍)殘存海岸",
+     "馬木路克蘇丹國",
+     "拜占庭帝國",
+     "賽普勒斯·奇里乞亞亞美尼亞",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "阿卡陷落 — 直至聖殿騎士團城堡",
+      "short": "阿卡 1291.5.18",
+      "year": "1291",
+      "yearTxt": "1291.04.06 圍城 ~ 05.18 陷落 (城堡 05.28)",
+      "place": "阿卡 (黎凡特海岸)",
+      "people": "阿什拉夫·哈利勒(馬木路克蘇丹) ↔ 紀堯姆·德·博熱(聖殿騎士團團長)·醫院騎士團",
+      "exam": "1291年4月6日被圍困的阿卡，於5月18日因哈利勒的總攻而陷落。城市淪為劫掠、屠殺與奴役的現場，5月28日連聖殿騎士團城堡也投降了。守軍估計約1萬5千人(現代估計)。",
+      "link": "阿卡陷落後，泰爾隨即被棄守。"
+     },
+     {
+      "name": "泰爾 — 居民撤離",
+      "short": "泰爾 1291.5.19",
+      "year": "1291",
+      "yearTxt": "1291年5月19日",
+      "place": "泰爾 (黎凡特海岸)",
+      "people": "居民·守軍 ↔ 馬木路克軍",
+      "exam": "作為強大要塞城市的泰爾，在沒有援軍的情況下，於阿卡陷落次日由居民撤離並棄守。",
+      "link": "隨後西頓、海法、貝魯特相繼陷落。"
+     },
+     {
+      "name": "西頓·海法",
+      "short": "西頓 1291.7.14",
+      "year": "1291",
+      "yearTxt": "1291年7月14日(西頓) · 7月30日(海法)",
+      "place": "西頓 · 海法",
+      "people": "馬木路克軍 ↔ 居民·守軍",
+      "exam": "1291年7月14日西頓的海上城堡陷落，7月30日海法隨之陷落。",
+      "link": "貝魯特也即將落入馬木路克手中。"
+     },
+     {
+      "name": "貝魯特",
+      "short": "貝魯特 1291.7.31",
+      "year": "1291",
+      "yearTxt": "1291年7月31日",
+      "place": "貝魯特 (黎凡特海岸)",
+      "people": "馬木路克軍 ↔ 居民·守軍",
+      "exam": "1291年7月31日貝魯特陷落。馬木路克軍隊系統性地摧毀了港口與要塞。",
+      "link": "8月，北方的托爾托薩與阿特利特被棄守。"
+     },
+     {
+      "name": "托爾托薩·魯阿德",
+      "short": "托爾托薩 1291.8.3",
+      "year": "1291",
+      "yearTxt": "1291年8月3日(托爾托薩) · 1302年9月26日(魯阿德)",
+      "place": "托爾托薩(塔爾圖斯) · 魯阿德島",
+      "people": "聖殿騎士團 ↔ 馬木路克軍",
+      "exam": "聖殿騎士團於1291年8月3日撤離托爾托薩前往賽普勒斯。隔海的魯阿德島要塞也於1302年9月26日投降，黎凡特最後據點消失。",
+      "link": "賽普勒斯王國此後仍保留「耶路撒冷國王」稱號。"
+     },
+     {
+      "name": "阿特利特(朝聖者城堡)撤離",
+      "short": "阿特利特 1291.8.14",
+      "year": "1291",
+      "yearTxt": "1291年8月14日",
+      "place": "阿特利特 (朝聖者城堡，阿卡以南)",
+      "people": "醫院騎士團 ↔ 馬木路克軍",
+      "exam": "1291年8月14日，阿特利特(朝聖者城堡)的醫院騎士團撤離。",
+      "link": "黎凡特本土的十字軍國家就此終結。"
+     },
+     {
+      "name": "賽普勒斯王國 — 避難所",
+      "short": "賽普勒斯",
+      "year": "1291",
+      "yearTxt": "1192~1489年",
+      "place": "賽普勒斯",
+      "people": "呂西尼昂王朝(亨利二世)",
+      "exam": "阿卡陷落後倖存者避難的賽普勒斯王國，直到1489年都保留著「耶路撒冷國王」稱號。亨利二世曾於5月4日派遣700人與40艘船增援，但未能挽救阿卡。",
+      "link": "隨著魯阿德喪失(1302)，黎凡特最後據點也消失了。"
+     }
+    ]
+   },
+   {
+    "no": 8,
+    "step": "結果與遺產",
+    "year": "11~14世紀",
+    "tagYear": "11~14世紀",
+    "chip": "貿易·城市·文藝復興",
+    "title": "十字軍戰爭的結果 — 地中海貿易、城市，以及邁向文藝復興",
+    "headline": "義大利海權城市的黎凡特商館區 → 地中海貿易路線(香料·絲綢·糖) → 12世紀翻譯運動(托萊多·西西里) → 1204 拜占庭衰弱 · 阿尤布·馬木路克結盟",
+    "lede": "十字軍留下的不僅僅是聖地的地圖。威尼斯、熱那亞與比薩在黎凡特港口獲得據點，運送香料、絲綢與糖。然而，文藝復興並非十字軍直接引發，而是被視為義大利城市透過貿易積累的財富，以及自12世紀以來阿拉伯語與希臘語文獻翻譯所共同創造的流動中的間接契機。相反地，1204年對君士坦丁堡的劫掠嚴重削弱了拜占庭，而伊斯蘭世界則在阿尤布與馬木路克統治下走向團結。",
+    "points": [
+     "商館區 — 威尼斯·熱那亞·比薩在阿卡·泰爾·的黎波里·安條克獲得自治區與關稅特權 (1204後威尼斯獲得克里特·埃維亞)",
+     "貿易路線 — 香料·絲綢·糖·棉花·玻璃 ↔ 穀物·木材·白銀·毛織品，與香檳·佛蘭德市場連結，匯票·海上保險·科萊甘扎",
+     "翻譯運動 — 在托萊多·西西里·安條克將阿拉伯語·希臘語文獻譯為拉丁語 (醫學·數學·天文學·哲學)",
+     "陰影 — 1096 萊茵蘭猶太人屠殺，1204 君士坦丁堡劫掠導致拜占庭衰弱·東西教會分裂加劇，伊斯蘭世界在阿尤布·馬木路克下結盟"
+    ],
+    "facts": [
+     [
+      "先行",
+      "11世紀以前阿馬爾菲·威尼斯·熱那亞·比薩便與拜占庭·伊斯蘭世界貿易 — 十字軍是催化劑與結果"
+     ],
+     [
+      "城市",
+      "義大利城市國家·佛蘭德城市成長 — 12~13世紀香檳市場連結北海與地中海"
+     ],
+     [
+      "知識",
+      "12世紀翻譯運動(托萊多·西西里·安條克) — 阿拉伯語系醫學·數學·天文學·哲學流入"
+     ],
+     [
+      "遺產",
+      "如大馬士革(絲綢)·平紋細布(織物)等詞彙，城堡建築(騎士堡)，軍事騎士團"
+     ]
+    ],
+    "exam": "十字軍透過地中海貿易、城市成長與翻譯運動，間接為文藝復興奠定了基礎，並因1204年君士坦丁堡劫掠削弱了拜占庭。",
+    "link": "下一系列：(後續) 大航海時代 · 鄂圖曼帝國",
+    "reg": "歐洲·地中海",
+    "legend": [
+     "拉丁(十字軍)·歐洲基督教區",
+     "伊斯蘭勢力(阿尤布·馬木路克)",
+     "拜占庭帝國",
+     "其他基督教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "威尼斯 — 黎凡特商館區與貿易",
+      "short": "威尼斯",
+      "year": "13C",
+      "yearTxt": "11~13世紀",
+      "place": "威尼斯 (亞得里亞海)",
+      "people": "威尼斯共和國",
+      "exam": "威尼斯在阿卡·泰爾·的黎波里·安條克獲得自治區(商館區)與關稅特權，1204年後佔領了克里特與埃維亞。",
+      "link": "與熱那亞·比薩一同成為地中海貿易中心。"
+     },
+     {
+      "name": "熱那亞 — 延伸至黑海的海權城市",
+      "short": "熱那亞",
+      "year": "13C",
+      "yearTxt": "11~13世紀",
+      "place": "熱那亞 (利古里亞海)",
+      "people": "熱那亞共和國",
+      "exam": "熱那亞獲得黎凡特商館區與關稅特權，1261年拜占庭收復後，在黑海貿易中取得優勢。",
+      "link": "與比薩一同引領義大利海權城市的貿易網。"
+     },
+     {
+      "name": "比薩 — 黎凡特商館區",
+      "short": "比薩",
+      "year": "12C",
+      "yearTxt": "11~13世紀",
+      "place": "比薩 (托斯卡納)",
+      "people": "比薩共和國",
+      "exam": "比薩同樣在黎凡特港口獲得商館區與特權，運送香料·絲綢·糖。",
+      "link": "香料貿易延伸至北海的佛蘭德市場。"
+     },
+     {
+      "name": "佛蘭德 — 城市成長",
+      "short": "佛蘭德",
+      "year": "13C",
+      "yearTxt": "12~13世紀",
+      "place": "佛蘭德 (布魯日·根特等)",
+      "people": "香檳市場 ↔ 佛蘭德·北海",
+      "exam": "義大利城市國家與佛蘭德城市因商業·手工業而成長，12~13世紀香檳市場連結了北海與地中海貿易。",
+      "link": "匯票·海上保險·科萊甘扎等商業手法得以完善。"
+     },
+     {
+      "name": "托萊多 — 翻譯運動",
+      "short": "托萊多",
+      "year": "12C",
+      "yearTxt": "12世紀~",
+      "place": "托萊多 (伊比利半島)",
+      "people": "阿拉伯語·希臘語文獻 → 拉丁語",
+      "exam": "在托萊多·西西里·安條克，阿拉伯語與希臘語文獻被譯為拉丁語，醫學·數學·天文學·哲學進入拉丁世界。",
+      "link": "成為12世紀文藝復興的知識基礎。"
+     },
+     {
+      "name": "西西里 — 翻譯·貿易的橋樑",
+      "short": "西西里",
+      "year": "12C",
+      "yearTxt": "12世紀~",
+      "place": "西西里 (巴勒莫)",
+      "people": "諾曼王國 · 多語言宮廷",
+      "exam": "西西里也進行了希臘語·阿拉伯語文獻的翻譯，知識流入拉丁世界。",
+      "link": "翻譯運動沿著貿易路線擴散至整個地中海。"
+     },
+     {
+      "name": "君士坦丁堡 — 1204年劫掠的陰影",
+      "short": "君士坦丁堡 1204",
+      "year": "1204",
+      "yearTxt": "1204~1261年",
+      "place": "君士坦丁堡",
+      "people": "第四次十字軍 ↔ 拜占庭帝國",
+      "exam": "1204年君士坦丁堡劫掠導致拜占庭嚴重衰弱，東西教會分裂加劇。拜占庭雖於1261年收復，但未能恢復元氣。",
+      "link": "伊斯蘭世界在阿尤布·馬木路克下走向團結。"
+     }
+    ]
+   }
+  ]
+ },
+ "zh-CN": {
+  "labels": {
+   "uk": "英格兰",
+   "scot": "苏格兰",
+   "ireland": "爱尔兰",
+   "france": "法国",
+   "hre": "神圣罗马帝国",
+   "bohemia": "波希米亚",
+   "poland": "波兰",
+   "hungary": "匈牙利",
+   "croatia": "克罗地亚",
+   "italy": "意大利",
+   "sicily": "西西里",
+   "spain": "安达卢斯",
+   "castile": "卡斯蒂利亚",
+   "portugal": "葡萄牙",
+   "denmark": "丹麦",
+   "norway": "挪威",
+   "sweden": "瑞典",
+   "baltic": "波罗的海民族",
+   "rus": "基辅罗斯",
+   "byz": "拜占庭帝国",
+   "rum": "罗姆苏丹国",
+   "cilicia": "亚美尼亚",
+   "trebizond": "特拉比松",
+   "jer_e": "耶路撒冷王国",
+   "antioch_e": "安条克",
+   "edessa_e": "埃德萨",
+   "tripoli_e": "的黎波里",
+   "ayyubid": "阿尤布王朝",
+   "fatimid": "法蒂玛哈里发国",
+   "aleppo_e": "阿勒颇",
+   "damascus_e": "大马士革",
+   "mosul_e": "摩苏尔",
+   "iraq_e": "阿拔斯哈里发国",
+   "egypt_e": "埃及",
+   "maghreb": "马格里布",
+   "cyprus_e": "塞浦路斯",
+   "crete_e": "克里特",
+   "hattin_e": "哈丁",
+   "lev_byz": "拜占庭帝国",
+   "lev_nicaea": "尼西亚帝国",
+   "lev_rum": "罗姆苏丹国",
+   "lev_antioch": "安条克公国",
+   "lev_edessa": "埃德萨伯国",
+   "lev_tripoli": "的黎波里伯国",
+   "lev_jerusalem": "耶路撒冷王国",
+   "lev_coast": "耶路撒冷王国",
+   "lev_aleppo": "阿勒颇",
+   "lev_damascus": "大马士革",
+   "lev_fatimid": "法蒂玛哈里发国",
+   "lev_ayyubid": "阿尤布王朝",
+   "lev_mamluk": "马穆鲁克苏丹国",
+   "lev_cyprus": "塞浦路斯",
+   "lev_cilicia": "奇里乞亚亚美尼亚",
+   "lev_trebizond": "特拉比松",
+   "lev_mosul": "摩苏尔",
+   "lev_iraq": "阿拔斯哈里发国",
+   "lev_desert": "叙利亚沙漠",
+   "lev_hattin": "哈丁",
+   "lev_homs": "霍姆斯",
+   "acl_tripoli": "的黎波里伯国",
+   "acl_jerusalem": "耶路撒冷王国",
+   "acl_damascus": "大马士革",
+   "acl_cyprus": "塞浦路斯王国",
+   "acl_holy": "耶路撒冷",
+   "acl_krak": "骑士堡"
+  },
+  "sealabs": [
+   "大西洋",
+   "北海",
+   "波罗的海",
+   "地中海",
+   "黑海",
+   "亚得里亚海",
+   "爱琴海",
+   "第勒尼安海",
+   "黎凡特海",
+   "地中海",
+   "黑海",
+   "爱琴海",
+   "黎凡特海",
+   "红海",
+   "地中海"
+  ],
+  "flow": [
+   "1095 宣战",
+   "1099 耶路撒冷",
+   "1187 哈丁",
+   "1192 休战",
+   "1204 劫掠",
+   "1250 埃及",
+   "1291 阿卡",
+   "14世纪 遗产"
+  ],
+  "fa": {
+   "latin": "拉丁（十字军）",
+   "islam": "伊斯兰势力",
+   "byz": "拜占庭帝国",
+   "other": "其他基督教",
+   "neutral": "中立",
+   "alarm": "屠杀·惨剧",
+   "gold": "贸易路线",
+   "occL": "拉丁占领",
+   "occI": "伊斯兰占领"
+  },
+  "ui": {
+   "scene": "场景",
+   "pinWord": "图钉",
+   "overview": "概览",
+   "pinbarAria": "本场景图钉",
+   "keyPin": "核心图钉",
+   "keyTakeaways": "核心总结",
+   "next": "继续",
+   "quotePreview": "名言字幕预览",
+   "tapHint": "点击地图上的数字图钉查看事件说明",
+   "year": "年份",
+   "place": "地点",
+   "people": "人物",
+   "legendHide": "隐藏图例",
+   "mapAria": "十字军东征地图",
+   "widePlay": "播放",
+   "wideStop": "停止",
+   "wideRate": "倍速",
+   "brand": "Usan Note"
+  },
+  "gloss": {
+   "1": [
+    [
+     "克莱蒙会议",
+     "1095年11月在法国克莱蒙召开的会议。乌尔班二世在此呼吁东征。"
+    ],
+    [
+     "乌尔班二世",
+     "召集第一次十字军的教皇（在位1088~1099）。"
+    ],
+    [
+     "Deus vult",
+     "“Deus vult” — 十字军宣战后群众高呼的拉丁语口号。"
+    ],
+    [
+     "平民十字军",
+     "1096年先于贵族出发的平民远征队。在莱茵兰屠杀后于尼西亚惨败。"
+    ]
+   ],
+   "2": [
+    [
+     "尼西亚",
+     "1097年6月十字军占领并移交给拜占庭的小亚细亚城市。"
+    ],
+    [
+     "安条克",
+     "1098年十字军夺取的叙利亚战略要地。成为安条克公国的首都。"
+    ],
+    [
+     "耶路撒冷陷落",
+     "1099年7月15日十字军翻越城墙占领该城。"
+    ],
+    [
+     "十字军国家",
+     "埃德萨、安条克、耶路撒冷、的黎波里 — 在圣地建立的四个拉丁基督教王国。"
+    ]
+   ],
+   "3": [
+    [
+     "埃德萨",
+     "1098年建立的首个十字军国家。1144年被赞吉攻陷。"
+    ],
+    [
+     "萨拉丁",
+     "统一埃及与叙利亚的阿尤布王朝创始人。1187年在哈丁战役中获胜。"
+    ],
+    [
+     "哈丁战役",
+     "1187年7月4日萨拉丁击溃耶路撒冷王国军队的战役。"
+    ],
+    [
+     "阿尤布王朝",
+     "萨拉丁建立的伊斯兰王朝。12~13世纪统治埃及与叙利亚。"
+    ]
+   ],
+   "4": [
+    [
+     "理查一世",
+     "率领第三次十字军的英格兰国王。1191年在阿尔苏夫击败萨拉丁。"
+    ],
+    [
+     "阿卡",
+     "1191年7月十字军占领的黎凡特港口要塞。"
+    ],
+    [
+     "阿尔苏夫",
+     "1191年9月理查一世击败萨拉丁军队的战役。"
+    ],
+    [
+     "三年休战",
+     "1192年9月达成的协议，耶路撒冷留给萨拉丁，但允许朝圣者访问。"
+    ]
+   ],
+   "5": [
+    [
+     "扎拉",
+     "1202年第四次十字军为抵债而劫掠的亚得里亚海沿岸基督教城市。"
+    ],
+    [
+     "君士坦丁堡",
+     "1204年被十字军劫掠的拜占庭帝国首都。"
+    ],
+    [
+     "拉丁帝国",
+     "1204~1261年统治君士坦丁堡的十字军国家。"
+    ],
+    [
+     "尼西亚帝国",
+     "拜占庭的流亡继承国。1261年成功收复首都。"
+    ]
+   ],
+   "6": [
+    [
+     "达米埃塔",
+     "1219年第五次十字军占领但于1221年归还的埃及港口。"
+    ],
+    [
+     "腓特烈二世",
+     "率领第六次十字军的神圣罗马帝国皇帝。1229年通过条约收回耶路撒冷。"
+    ],
+    [
+     "雅法条约",
+     "1229年将耶路撒冷、伯利恒、拿撒勒归还十字军的十年休战协议。"
+    ],
+    [
+     "马穆鲁克",
+     "统治埃及与叙利亚的军人出身苏丹王朝。1291年攻陷阿卡。"
+    ]
+   ],
+   "7": [
+    [
+     "阿什拉夫·哈利勒",
+     "1291年攻陷阿卡的马穆鲁克苏丹。"
+    ],
+    [
+     "阿卡陷落",
+     "1291年5月18日阿卡被马穆鲁克军队攻破，圣地的十字军国家终结。"
+    ],
+    [
+     "鲁阿德",
+     "黎凡特最后的十字军据点。1302年投降。"
+    ],
+    [
+     "圣殿骑士团",
+     "保卫十字军国家的僧侣骑士团。1291年在阿卡迎来终局。"
+    ]
+   ],
+   "8": [
+    [
+     "商馆区",
+     "意大利海洋城市在黎凡特港口获得的自治贸易区。"
+    ],
+    [
+     "翻译运动",
+     "在托莱多和西西里将阿拉伯语、希腊语文献译为拉丁语的潮流。"
+    ],
+    [
+     "地中海贸易路",
+     "香料、丝绸、糖类运往欧洲的海上贸易航线。"
+    ],
+    [
+     "科莱甘扎",
+     "威尼斯商人组成联盟船队共同航行的贸易方式。"
+    ]
+   ]
+  },
+  "arrowLabels": {
+   "제후들의 원정로 1096": "贵族远征路线 1096",
+   "민중 십자군 1096.10": "平民十字军 1096.10",
+   "제후들의 진군로 1097~98": "贵族进军路线 1097~98",
+   "보두앵 → 에데사 1098": "鲍德温 → 埃德萨 1098",
+   "예루살렘으로 1099": "前往耶路撒冷 1099",
+   "제2차 십자군 1147": "第二次十字军 1147",
+   "하틴 1187.7.4": "哈丁 1187.7.4",
+   "독일군 육로 1190": "德军陆路 1190",
+   "필리프·리처드 해로 1191": "腓力·理查海路 1191",
+   "1192.9.2 휴전선": "1192.9.2 休战线",
+   "제4차 십자군 1203~04": "第四次十字军 1203~04",
+   "제5·7차 해로 1219·1249": "第五·七次海路 1219·1249",
+   "제6차 1228 프리드리히 2세": "第六次 1228 腓特烈二世",
+   "제8차 1270 튀니스": "第八次 1270 突尼斯",
+   "맘루크군 1291.4": "马穆鲁克军 1291.4",
+   "연쇄 철수 5~8월": "连环撤离 5~8月",
+   "향신료·비단·설탕": "香料·丝绸·糖",
+   "제노바–콘스탄티노폴리스": "热那亚–君士坦丁堡",
+   "샴페인·플랑드르로": "前往香槟·佛兰德"
+  },
+  "scenes": [
+   {
+    "no": 1,
+    "step": "克莱蒙宣战",
+    "year": "1095",
+    "tagYear": "1095年11月",
+    "chip": "远征宣战",
+    "title": "克莱蒙会议与十字军远征的宣战",
+    "headline": "1095.3 皮亚琴察会议 → 11.18~28 克莱蒙会议 → 11.27 乌尔班二世呼吁远征 · “Deus vult” → 1096年莱茵兰屠杀 · 尼西亚惨败",
+    "lede": "1095年11月，在法国中部克莱蒙，教皇乌尔班二世呼吁东征，据记载群众高呼“Deus vult”。次年夏天贵族们启程，而先出发的平民十字军在莱茵兰屠杀犹太人后，在尼西亚惨败。",
+    "points": [
+     "1095.3 皮亚琴察会议 — 拜占庭皇帝阿莱克修斯一世的使节请求援军以对抗安纳托利亚的突厥势力",
+     "1095.11.18~28 克莱蒙会议 — 约300名神职人员及平信徒出席，宣布“上帝的休战”。11.27 乌尔班二世演讲承诺赦罪",
+     "1096.4~10 平民十字军 — 4.12科隆集结，5~7月莱茵兰屠杀（施派尔5.3、沃尔姆斯5.18、美因茨5.27），8月抵达君士坦丁堡，10.21尼西亚惨败",
+     "“十字军”一词始于18世纪 — 当时被称为“朝圣”或“上帝之路”"
+    ],
+    "facts": [
+     [
+      "会议",
+      "1095.11.18~28 克莱蒙 · 演讲 11.27"
+     ],
+     [
+      "远征宣战",
+      "出发日 1096.8.15 · 指挥官勒皮的阿德马尔主教 · 承诺赦罪"
+     ],
+     [
+      "莱茵兰",
+      "1096.5~7 犹太社区屠杀 — 估计受害者 2,000~12,000人"
+     ],
+     [
+      "记录",
+      "演讲原文未传世 — 罗伯特修士版本（约1106~1120年间）"
+     ]
+    ],
+    "exam": "1095年11月27日乌尔班二世在克莱蒙呼吁东征，次年贵族出发，但先行的平民十字军以莱茵兰屠杀和尼西亚惨败告终。",
+    "link": "下一场景：1096年夏秋之际出发的贵族主力 — 第一次十字军",
+    "reg": "欧洲·地中海",
+    "legend": [
+     "拉丁（十字军）基督教界",
+     "拜占庭帝国",
+     "伊斯兰势力",
+     "其他基督教",
+     "中立·游牧"
+    ],
+    "pins": [
+     {
+      "name": "皮亚琴察会议 — 拜占庭的援军请求",
+      "short": "皮亚琴察 1095.3",
+      "year": "1095",
+      "yearTxt": "1095年3月",
+      "place": "皮亚琴察（意大利北部）",
+      "people": "乌尔班二世 · 阿莱克修斯一世使节",
+      "exam": "拜占庭皇帝阿莱克修斯一世的使节请求援军以对抗安纳托利亚的突厥势力，乌尔班二世在会议上接受了请求。",
+      "link": "引向同年11月克莱蒙会议的远征呼吁。"
+     },
+     {
+      "name": "克莱蒙会议 — 十字军远征宣言",
+      "short": "克莱蒙 1095.11.27",
+      "year": "1095",
+      "yearTxt": "1095年11月18~28日（演讲11月27日）",
+      "place": "克莱蒙（法国中部）",
+      "people": "乌尔班二世 · 约300名神职人员",
+      "exam": "1095年11月27日乌尔班二世呼吁援助东方基督徒并收复圣地，承诺参加者赦罪。据记载群众高呼“Deus vult”。",
+      "link": "出发日定为1096年8月15日，指挥官为勒皮的阿德马尔主教。"
+     },
+     {
+      "name": "科隆 — 平民十字军集结",
+      "short": "科隆 1096.4.12",
+      "year": "1096",
+      "yearTxt": "1096年4月12日",
+      "place": "科隆（莱茵兰）",
+      "people": "隐士彼得等平民十字军",
+      "exam": "1096年4月12日集结于科隆的平民十字军在隐士彼得等人的带领下前往东方。",
+      "link": "莱茵兰各地接连发生针对犹太社区的暴力事件。"
+     },
+     {
+      "name": "莱茵兰屠杀 — 施派尔·沃尔姆斯·美因茨",
+      "short": "莱茵兰 1096.5~7",
+      "year": "1096",
+      "yearTxt": "1096年5~7月",
+      "place": "莱茵兰（施派尔·沃尔姆斯·美因茨·科隆）",
+      "people": "平民十字军 ↔ 犹太社区",
+      "exam": "平民十字军袭击并屠杀了莱茵兰的犹太社区 — 欧洲首次大规模反犹暴力（估计受害者 2,000~12,000人）。",
+      "link": "部分幸存者前往东方，此惨剧在十字军东征期间反复发生。"
+     },
+     {
+      "name": "君士坦丁堡·尼西亚 — 平民十字军的惨败",
+      "short": "君士坦丁堡·尼西亚 1096.10",
+      "year": "1096",
+      "yearTxt": "1096年8月 ~ 10月21日",
+      "place": "君士坦丁堡 → 尼西亚（小亚细亚）",
+      "people": "平民十字军 ↔ 塞尔柱军",
+      "exam": "平民十字军于1096年8月抵达君士坦丁堡并渡过小亚细亚，10月21日在尼西亚（基博托斯）被塞尔柱军队击溃。",
+      "link": "部分幸存者次年加入了贵族主力军。"
+     }
+    ],
+    "quote": {
+     "who": "乌尔班二世",
+     "role": "教皇（1095，罗伯特修士记录）",
+     "date": "1095.11.27",
+     "tag": "Deus vult",
+     "cap": "1095.11.27 克莱蒙会议演讲 — 罗伯特修士版本（约1106~1120年间，后世重构）。演讲后的呼喊场景仅见于罗伯特版本，同样的口号“Deus le volt”也出现在《法兰克人行纪》中。",
+     "lines": [
+      "这是上帝的旨意！这是上帝的旨意！",
+      "以此作为你们的呐喊。"
+     ]
+    }
+   },
+   {
+    "no": 2,
+    "step": "第一次十字军",
+    "year": "1096",
+    "tagYear": "1096~1099",
+    "chip": "耶路撒冷入城",
+    "title": "第一次十字军 — 耶路撒冷入城与十字军国家的诞生",
+    "headline": "1096 夏秋贵族出发 → 1097.6.19 尼西亚 · 7.1 多里莱乌姆 → 1097.10.20~1098.6.3 安条克 → 1099.7.15 耶路撒冷 → 7.22 戈弗雷被推举 → 8.12 阿斯卡隆",
+    "lede": "1096年夏秋之际，法国、洛林和南意大利的贵族分别启程。经过尼西亚和多里莱乌姆，于1098年占领安条克，1099年7月15日，十字军在围城五周零三天后翻越城墙，屠杀了数千名市民。此后，埃德萨、安条克、耶路撒冷，以及1109年建立的的黎波里，四个十字军国家相继建立。",
+    "points": [
+     "1096 夏秋出发 — 布永的戈弗雷、鲍德温、博希蒙德、坦克雷德、图卢兹的雷蒙四世（规模约5~6万人，现代估计）",
+     "1097.6.19 尼西亚投降 → 7.1 多里莱乌姆胜利 → 1098.3.10 鲍德温占领埃德萨（首个十字军国家） → 1098.6.3 安条克陷落（6.28 击退克尔博加）",
+     "1099.6.7~7.15 耶路撒冷围城（38天） — 7.15 突破城墙，屠杀大量穆斯林及犹太居民（近代估计 3,000~10,000人 · 城内人口约3万）",
+     "1099.7.22 推举戈弗雷为“圣墓守护者” → 8.12 阿斯卡隆胜利 → 1109.7.12 的黎波里（1102开始围城·1109成立）"
+    ],
+    "facts": [
+     [
+      "耶路撒冷",
+      "1099.6.7~7.15（38天） · 7.15 突破城墙 · 7.22 戈弗雷被推举"
+     ],
+     [
+      "屠杀规模",
+      "近代估计 3,000~10,000人 · 当时记录的7万~10万说法不现实"
+     ],
+     [
+      "国家建立",
+      "埃德萨 1098.3.10 · 安条克 1098 · 耶路撒冷 1099 · 的黎波里 1109"
+     ],
+     [
+      "阿斯卡隆",
+      "1099.8.12 击败法蒂玛王朝军队 — 确保耶路撒冷王国的根基"
+     ]
+    ],
+    "exam": "第一次十字军于1099年7月15日攻陷耶路撒冷并屠杀数千市民，随后建立了埃德萨、安条克、耶路撒冷、的黎波里四个十字军国家。",
+    "link": "下一场景：1144年埃德萨陷落 → 第二次十字军与哈丁战役",
+    "reg": "黎凡特·叙利亚",
+    "legend": [
+     "拉丁（十字军）·十字军国家",
+     "拜占庭帝国",
+     "伊斯兰势力",
+     "其他基督教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "君士坦丁堡 — 贵族集结·效忠誓约",
+      "short": "君士坦丁堡 1096.12",
+      "year": "1096",
+      "yearTxt": "1096年12月 ~ 1097年5月",
+      "place": "君士坦丁堡",
+      "people": "贵族 ↔ 拜占庭皇帝阿莱克修斯一世",
+      "exam": "贵族们从1096年底开始集结于君士坦丁堡，并向拜占庭皇帝宣誓，将征服的土地归还给帝国。",
+      "link": "1097年春起陆续渡过小亚细亚。"
+     },
+     {
+      "name": "尼西亚陷落",
+      "short": "尼西亚 1097.6.19",
+      "year": "1097",
+      "yearTxt": "1097年6月19日",
+      "place": "尼西亚（小亚细亚）",
+      "people": "十字军·拜占庭军 ↔ 塞尔柱守军",
+      "exam": "1097年6月19日塞尔柱守军向拜占庭军队投降，尼西亚易手。十字军因未能获得劫掠机会而心生不满。",
+      "link": "7月1日在多里莱乌姆击退塞尔柱骑兵并横穿安纳托利亚。"
+     },
+     {
+      "name": "多里莱乌姆战役",
+      "short": "多里莱乌姆 1097.7.1",
+      "year": "1097",
+      "yearTxt": "1097年7月1日",
+      "place": "多里莱乌姆（小亚细亚西部）",
+      "people": "十字军 ↔ 塞尔柱骑兵",
+      "exam": "1097年7月1日十字军在多里莱乌姆击退了塞尔柱骑兵的伏击，打开了横穿安纳托利亚的通道。",
+      "link": "1097年10月20日起开始围攻安条克。"
+     },
+     {
+      "name": "占领埃德萨 — 埃德萨伯国",
+      "short": "埃德萨 1098.3.10",
+      "year": "1098",
+      "yearTxt": "1098年3月10日",
+      "place": "埃德萨（上美索不达米亚）",
+      "people": "布洛涅的鲍德温",
+      "exam": "1098年3月10日布洛涅的鲍德温占领埃德萨，建立了第一个十字军国家——埃德萨伯国。",
+      "link": "埃德萨维持了46年，直到1144年被赞吉攻陷。"
+     },
+     {
+      "name": "安条克围城 — 安条克公国",
+      "short": "安条克 1098.6.3",
+      "year": "1098",
+      "yearTxt": "1097年10月20日 ~ 1098年6月3日",
+      "place": "安条克（叙利亚北部）",
+      "people": "博希蒙德·十字军 ↔ 守军·克尔博加援军",
+      "exam": "经过近8个月的围城，1098年6月3日占领安条克，6月28日击退克尔博加的援军后，博希蒙德建立了安条克公国。",
+      "link": "1099年1月经由马阿拉特向南前往耶路撒冷。"
+     },
+     {
+      "name": "耶路撒冷陷落 — 推举圣墓守护者",
+      "short": "耶路撒冷 1099.7.15",
+      "year": "1099",
+      "yearTxt": "1099年6月7日 ~ 7月15日",
+      "place": "耶路撒冷",
+      "people": "十字军 ↔ 法蒂玛守军·市民",
+      "exam": "1099年7月15日，在围城五周零三天后突破城墙，十字军屠杀了数千名穆斯林及犹太居民。一周后推举戈弗雷为“圣墓守护者”。",
+      "link": "8月12日在阿斯卡隆击败法蒂玛王朝军队，巩固了王国根基。"
+     },
+     {
+      "name": "阿斯卡隆战役",
+      "short": "阿斯卡隆 1099.8.12",
+      "year": "1099",
+      "yearTxt": "1099年8月12日",
+      "place": "阿斯卡隆（巴勒斯坦南部海岸）",
+      "people": "耶路撒冷王国 ↔ 法蒂玛王朝军队",
+      "exam": "1099年8月12日在阿斯卡隆击败法蒂玛王朝军队，确保了耶路撒冷王国的根基。",
+      "link": "1109年的黎波里陷落，四个十字军国家全部建立。"
+     }
+    ]
+   },
+   {
+    "no": 3,
+    "step": "哈丁战役",
+    "year": "1147",
+    "tagYear": "1144~1187",
+    "chip": "失去耶路撒冷",
+    "title": "第二次十字军的挫败与哈丁战役 — 萨拉丁收复耶路撒冷",
+    "headline": "1144.12.24 埃德萨陷落 → 1146.3.31 韦兹莱讲道 → 1148.7.24~28 大马士革失败 → 1169~1171 萨拉丁掌权 → 1187.7.4 哈丁 → 10.2 耶路撒冷",
+    "lede": "1144年埃德萨被赞吉攻陷，1147年法国路易七世与德国康拉德三世率领第二次十字军东征，但因攻击盟友大马士革仅四天便撤退。在此期间，统一埃及与叙利亚的萨拉丁于1187年7月4日在哈丁击溃耶路撒冷王国军队，并于10月2日收复耶路撒冷。无法支付赎金的约1.5万人沦为奴隶。",
+    "points": [
+     "1144.12.24 埃德萨陷落 — 赞吉（Imad ad-Din Zengi），首个十字军国家消失",
+     "1146.3.31 韦兹莱讲道（克莱沃的伯纳德） → 1147~1149 第二次十字军（路易七世·康拉德三世） → 1148.7.24~28 大马士革围城失败",
+     "1169~1171 萨拉丁任埃及宰相·废除法蒂玛王朝 → 阿尤布王朝 · 1174 大马士革 · 1183 阿勒颇 · 1186 摩苏尔",
+     "1187.7.4 哈丁战役（萨拉丁军估计2万~4万 · 王国军约2万 · 处决约200名骑士） → 1187.10.2 耶路撒冷投降 — 无法支付赎金的约1.5万人沦为奴隶（伊马德·丁记录）"
+    ],
+    "facts": [
+     [
+      "埃德萨",
+      "1144.12.24 陷落 — 首个十字军国家消亡"
+     ],
+     [
+      "大马士革",
+      "1148.7.24~28 围城失败 — 攻击盟友城市的战略失误"
+     ],
+     [
+      "哈丁",
+      "1187.7.4 萨拉丁军2万~4万（估计） · 王国军约2万 · 处决约200名骑士"
+     ],
+     [
+      "耶路撒冷",
+      "1187.10.2 投降 — 与1099年不同，未发生大规模屠杀，但约1.5万人沦为奴隶"
+     ]
+    ],
+    "exam": "1144年失去埃德萨后，第二次十字军在大马士革失败，统一埃及与叙利亚的萨拉丁于1187年在哈丁获胜并收复耶路撒冷。",
+    "link": "下一场景：1187年10月格列高利八世的呼吁 → 第三次十字军",
+    "reg": "欧洲·地中海",
+    "legend": [
+     "拉丁（十字军）势力",
+     "伊斯兰势力（含阿尤布）",
+     "拜占庭帝国",
+     "其他基督教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "韦兹莱讲道 — 第二次十字军出征",
+      "short": "韦兹莱 1146.3.31",
+      "year": "1146",
+      "yearTxt": "1146年3月31日",
+      "place": "韦兹莱（法国勃艮第）",
+      "people": "克莱沃的伯纳德 · 路易七世 · 康拉德三世",
+      "exam": "1146年复活节在韦兹莱，克莱沃的伯纳德进行十字军讲道，法国国王路易七世与德国国王康拉德三世决定出征。",
+      "link": "1147年出发的第二次十字军于1148年在大马士革以失败告终。"
+     },
+     {
+      "name": "埃德萨陷落",
+      "short": "埃德萨 1144.12.24",
+      "year": "1144",
+      "yearTxt": "1144年12月24日",
+      "place": "埃德萨（上美索不达米亚）",
+      "people": "赞吉 ↔ 埃德萨伯国",
+      "exam": "1144年12月24日，摩苏尔与阿勒颇的阿塔贝格赞吉在围城约一个月后攻陷埃德萨。首个十字军国家消失。",
+      "link": "教皇尤金三世发布敕令，筹备第二次十字军。"
+     },
+     {
+      "name": "大马士革围城失败",
+      "short": "大马士革 1148.7.24~28",
+      "year": "1148",
+      "yearTxt": "1148年7月24~28日",
+      "place": "大马士革（叙利亚）",
+      "people": "第二次十字军 ↔ 大马士革（本为盟友）",
+      "exam": "十字军攻击了本为盟友的大马士革，但四天后撤退。第二次十字军未能收复目标埃德萨。",
+      "link": "此后努尔丁及其部下萨拉丁统一了埃及与叙利亚。"
+     },
+     {
+      "name": "埃及·叙利亚统一 — 阿尤布王朝",
+      "short": "开罗 1169~1171",
+      "year": "1169",
+      "yearTxt": "1169~1171年",
+      "place": "埃及开罗 → 叙利亚",
+      "people": "萨拉丁",
+      "exam": "1169年成为埃及宰相的萨拉丁于1171年终结法蒂玛王朝并建立阿尤布王朝，随后陆续夺取大马士革、阿勒颇、摩苏尔，统一了叙利亚与埃及。",
+      "link": "1187年7月4日在哈丁击溃耶路撒冷王国军队。"
+     },
+     {
+      "name": "哈丁战役 → 耶路撒冷陷落",
+      "short": "哈丁→耶路撒冷 1187",
+      "year": "1187",
+      "yearTxt": "1187年7月4日（哈丁） · 10月2日（耶路撒冷）",
+      "place": "哈丁 → 耶路撒冷",
+      "people": "萨拉丁 ↔ 居伊·德·吕西尼昂·伊贝林的巴里安",
+      "exam": "1187年7月4日在哈丁，萨拉丁军（估计2万~4万）击溃了耶路撒冷王国军（约2万）。10月2日耶路撒冷投降，无法支付赎金的约1.5万人沦为奴隶（伊马德·丁记录）。",
+      "link": "10月29日教皇格列高利八世发布敕令，筹备第三次十字军。"
+     }
+    ]
+   },
+   {
+    "no": 4,
+    "step": "第三次十字军",
+    "year": "1189",
+    "tagYear": "1189~1192",
+    "chip": "三年休战",
+    "title": "第三次十字军 — 萨拉丁与理查一世，以及三年休战",
+    "headline": "1189.8.28 阿卡围城 → 1190.6.10 腓特烈一世溺亡 → 1191.7.12 阿卡陷落 → 9.7 阿尔苏夫 → 1192.9.2 拉姆拉（雅法）三年休战",
+    "lede": "1189年开始的第三次十字军中，德国皇帝腓特烈一世在萨列夫河溺亡，1191年7月阿卡陷落后腓力二世回国。理查一世虽于9月在阿尔苏夫获胜，但因补给不足两次在耶路撒冷城下撤退。1192年9月2日与萨拉丁达成三年休战，耶路撒冷留给萨拉丁，但朝圣者可自由往来。",
+    "points": [
+     "1189.8.28 阿卡围城开始 → 1190.6.10 腓特烈一世萨列夫河溺亡 → 1191.4.20 腓力二世 · 6.8 理查一世加入",
+     "1191.7.12 阿卡陷落 → 8.20 处决约2,700~3,000名伊斯兰战俘 → 9.7 阿尔苏夫胜利 → 1192.1·6 在耶路撒冷城下撤退",
+     "1192.9.2 拉姆拉（雅法）休战 — 三年 · 提尔~雅法海岸归十字军，耶路撒冷归萨拉丁，阿斯卡隆拆除城墙后归还",
+     "允许非武装朝圣者自由访问 · 相互自由通行 — 并非“和平条约”而是“休战（truce）”"
+    ],
+    "facts": [
+     [
+      "休战",
+      "1192.9.2 拉姆拉（雅法）休战 — 三年 · 无原件，通过史料叙述重构"
+     ],
+     [
+      "海岸",
+      "提尔~雅法海岸（阿斯卡隆除外，拆除城墙） — 十字军维持"
+     ],
+     [
+      "耶路撒冷",
+      "萨拉丁维持 · 非武装基督教朝圣者自由访问"
+     ],
+     [
+      "书信",
+      "1191.10.17 理查一世书信 ↔ 1191.10 萨拉丁回信 — 两人从未直接见面"
+     ]
+    ],
+    "exam": "第三次十字军在阿卡和阿尔苏夫获胜但未能收复耶路撒冷，1192年9月2日通过三年休战，海岸归十字军，耶路撒冷归萨拉丁。",
+    "link": "下一场景：1198年英诺森三世的新呼吁 → 第四次十字军",
+    "reg": "黎凡特·叙利亚",
+    "legend": [
+     "拉丁（十字军）势力",
+     "伊斯兰势力（阿尤布）",
+     "拜占庭帝国",
+     "其他基督教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "萨列夫河 — 腓特烈一世溺亡",
+      "short": "萨列夫河 1190.6.10",
+      "year": "1190",
+      "yearTxt": "1190年6月10日",
+      "place": "萨列夫（格克苏）河（奇里乞亚）",
+      "people": "腓特烈一世（红胡子） · 德军",
+      "exam": "1190年6月10日德国皇帝腓特烈一世在萨列夫河溺亡，德军陆路远征中断。",
+      "link": "剩余德军在腓特烈之子指挥下于1191年抵达阿卡，但他也在同年1月去世。"
+     },
+     {
+      "name": "阿卡攻防 — 阿卡陷落",
+      "short": "阿卡 1189.8~1191.7",
+      "year": "1191",
+      "yearTxt": "1189年8月28日 ~ 1191年7月12日",
+      "place": "阿卡（黎凡特海岸）",
+      "people": "居伊·德·吕西尼昂 → 腓力二世·理查一世 ↔ 萨拉丁",
+      "exam": "1189年8月28日居伊·德·吕西尼昂开始的阿卡围城，在1191年4月腓力二世、6月8日理查一世加入后，于7月12日陷落。8月20日理查处决了约2,700~3,000名伊斯兰战俘。",
+      "link": "腓力二世于7月31日回国，理查于9月7日在阿尔苏夫获胜。"
+     },
+     {
+      "name": "阿尔苏夫战役",
+      "short": "阿尔苏夫 1191.9.7",
+      "year": "1191",
+      "yearTxt": "1191年9月7日",
+      "place": "阿尔苏夫（雅法以北海岸）",
+      "people": "理查一世 ↔ 萨拉丁",
+      "exam": "1191年9月7日在阿尔苏夫，理查一世在海岸行军中击退了萨拉丁骑兵的攻击，确保了雅法。",
+      "link": "理查于1192年1月和6月两次抵达耶路撒冷城下后撤退。"
+     },
+     {
+      "name": "耶路撒冷城下撤退 → 雅法·拉姆拉休战",
+      "short": "耶路撒冷城下·雅法 1192",
+      "year": "1192",
+      "yearTxt": "1192年1月·6月（城下） · 7.31~8.8（雅法） · 9月2日（休战）",
+      "place": "贝特努巴（耶路撒冷以北） · 雅法 · 拉姆拉",
+      "people": "理查一世 ↔ 萨拉丁",
+      "exam": "理查两次抵达耶路撒冷城下但因补给不足撤退，1192年9月2日在拉姆拉（雅法）达成三年休战。耶路撒冷由萨拉丁维持，朝圣者可自由访问，海岸由提尔至雅法由十字军维持。",
+      "link": "理查于10月9日离开阿卡，萨拉丁于1193年3月4日在大马士革去世。"
+     }
+    ],
+    "quote": {
+     "who": "萨拉丁",
+     "role": "阿尤布苏丹（1191）",
+     "date": "1191.10",
+     "tag": "巴哈·丁记录",
+     "cap": "1191.10 对理查一世1191.10.17书信的回信 — 巴哈·丁·伊本·沙达德《萨拉丁的卓越历史》（Richards 2001, p.186）。两人从未直接见面，仅通过书信与使节交涉。",
+     "lines": [
+      "耶路撒冷既是我们的，也是你们的。",
+      "它对我们而言，比对你们而言更重要。"
+     ]
+    }
+   },
+   {
+    "no": 5,
+    "step": "第四次十字军",
+    "year": "1202",
+    "tagYear": "1202~1204",
+    "chip": "洗劫君士坦丁堡",
+    "title": "第四次十字军与洗劫君士坦丁堡",
+    "headline": "1201.4 威尼斯契约 → 1202.11.24 洗劫扎拉 → 1203.7.17 进入君士坦丁堡 → 1204.4.12~15 洗劫 → 拉丁帝国(1204~1261) · 尼西亚帝国(1261收复)",
+    "lede": "1202年的第四次十字军为了偿还威尼斯的债务，洗劫了基督教城市扎拉。次年，他们转向君士坦丁堡，于1203年7月占领该城。在皇位争夺战后，于1204年4月12日攻陷该城并进行了为期三天的洗劫。居民遭到屠杀，教堂和宫殿的财宝被掠夺一空，拉丁帝国一直持续到1261年。",
+    "points": [
+     "1201.4 威尼斯契约 — 33,500人·85,000马克白银，实际集结约1万2千人 · 1202.11.24 洗劫扎拉",
+     "1203.7.17 进入君士坦丁堡(阿莱克修斯四世复位) → 未支付承诺款项 → 1204.1 阿莱克修斯五世政变",
+     "1204.4.12 陷落 → 4.13 控制市区 → 三天洗劫·纵火·屠杀 — 无可靠伤亡统计(估计掠夺规模约90万马克白银)",
+     "1204.5.16 鲍德温一世即位拉丁帝国皇帝 → 拜占庭继承国尼西亚·伊庇鲁斯·特拉比松 → 1261.7.25 尼西亚帝国收复"
+    ],
+    "facts": [
+     [
+      "扎拉",
+      "1202.11.24 陷落·洗劫 — 攻击违背教皇禁令的基督教城市"
+     ],
+     [
+      "洗劫",
+      "1204.4.12 陷落 · 4.13 控制市区 · 三天洗劫(估计约90万马克白银) · 无伤亡统计"
+     ],
+     [
+      "拉丁帝国",
+      "1204.5.16 ~ 1261.7.25 — 鲍德温一世，威尼斯获得3/8领土(如克里特岛等)"
+     ],
+     [
+      "继承国",
+      "尼西亚(米海尔八世，1261收复) · 伊庇鲁斯 · 特拉比松"
+     ]
+    ],
+    "exam": "第四次十字军因运输债务、皇位请求及威尼斯的利益纠葛，洗劫了扎拉和君士坦丁堡，导致拉丁帝国建立，拜占庭分裂为多个继承国。",
+    "link": "下一场景：拉丁帝国之后圣地远征仍在继续 → 第五次十字军(1217~)",
+    "reg": "欧洲·地中海",
+    "legend": [
+     "拉丁帝国·拉丁国家",
+     "拜占庭继承国",
+     "伊斯兰势力",
+     "其他基督教(保加利亚·塞尔维亚·塞浦路斯)",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "威尼斯 — 第四次十字军运输契约",
+      "short": "威尼斯 1201.4",
+      "year": "1201",
+      "yearTxt": "1201年4月 (1202年夏季集结)",
+      "place": "威尼斯 (亚得里亚海)",
+      "people": "恩里科·丹多洛(总督) · 博尼法乔侯爵",
+      "exam": "1201年4月，威尼斯承诺运送4,500名骑士、9,000名扈从、20,000名步兵，共计33,500人，契约金额为85,000马克白银。但1202年夏季实际集结仅约1万2千人，导致运输费不足。",
+      "link": "威尼斯要求以攻击亚得里亚海对岸的基督教城市扎拉来抵债。"
+     },
+     {
+      "name": "洗劫扎拉",
+      "short": "扎拉 1202.11.24",
+      "year": "1202",
+      "yearTxt": "1202年11月24日",
+      "place": "扎拉 (现扎达尔，亚得里亚海沿岸)",
+      "people": "第四次十字军·威尼斯 ↔ 扎拉",
+      "exam": "1202年11月24日，十字军为了抵扣运输费，攻击并洗劫了威尼斯要求的基督教城市扎拉。此举违背了教皇的禁令。",
+      "link": "在觊觎皇位的阿莱克修斯四世建议下，航线转向君士坦丁堡。"
+     },
+     {
+      "name": "君士坦丁堡 — 1203年进入 → 1204年洗劫",
+      "short": "君士坦丁堡 1204.4.12",
+      "year": "1204",
+      "yearTxt": "1203年7月17日(进入) · 1204年4月12~15日(洗劫)",
+      "place": "君士坦丁堡",
+      "people": "第四次十字军·威尼斯 ↔ 拜占庭帝国",
+      "exam": "1203年7月17日占领该城的十字军因未收到承诺款项，于1204年4月12日攻陷该城，并进行了为期三天的洗劫、纵火和屠杀。5月16日，鲍德温一世即位为拉丁帝国皇帝。",
+      "link": "拜占庭分裂为尼西亚、伊庇鲁斯、特拉比松等继承国，尼西亚帝国于1261年收复。"
+     },
+     {
+      "name": "尼西亚帝国 — 1261年收复君士坦丁堡",
+      "short": "尼西亚 1261",
+      "year": "1204",
+      "yearTxt": "1204~1261年 (1261年7月25日收复)",
+      "place": "尼西亚 (小亚细亚西部)",
+      "people": "狄奥多尔一世 · 米海尔八世帕里奥洛格斯",
+      "exam": "作为拜占庭继承国的尼西亚帝国于1204年建立，1261年7月25日收复君士坦丁堡并重建拜占庭。",
+      "link": "此事件成为拜占庭衰落和东西教会分裂加剧的契机。"
+     },
+     {
+      "name": "特拉比松帝国",
+      "short": "特拉比松 1204~1461",
+      "year": "1204",
+      "yearTxt": "1204~1461年",
+      "place": "特拉比松 (黑海东南沿岸)",
+      "people": "阿莱克修斯一世·梅加斯·科穆宁",
+      "exam": "1204年君士坦丁堡陷落后，科穆宁家族在黑海沿岸建立的拜占庭继承国。",
+      "link": "与伊庇鲁斯一起成为拜占庭的三大继承国之一。"
+     }
+    ],
+    "quote": {
+     "who": "英诺森三世",
+     "role": "教皇 (1205年，致使节信函)",
+     "date": "1205.07.12",
+     "tag": "Ep.(Reg.) 126",
+     "cap": "1205.07.12 致教皇使节彼得(圣马塞勒斯枢机主教)的信函 — Ep.(Reg.) 126, PL 215 · Brundage 1962, 208–209 (福特汉姆的Ep 136为误记)。部分研究标注为1204年。",
+     "lines": [
+      "曾指向异教徒的剑，如今沾满了基督徒的鲜血。",
+      "他们既不放过老人，也不放过妇女。"
+     ]
+    }
+   },
+   {
+    "no": 6,
+    "step": "后期十字军",
+    "year": "1217",
+    "tagYear": "1217~1270",
+    "chip": "埃及·北非",
+    "title": "后期十字军 — 从第五次到第八次，埃及与北非",
+    "headline": "1219.11.5 占领达米埃塔 → 1221.8.28 投降 → 1229.2.18 雅法条约(归还耶路撒冷) → 1244.7.15~8.23 再度失陷 → 1250.2~4 曼苏拉·法里斯库尔战败 → 1270.8.25 突尼斯",
+    "lede": "13世纪，十字军将目光转向埃及和北非。1219年第五次远征军占领了达米埃塔，但1221年因尼罗河洪水被困而投降。1229年，腓特烈二世通过条约收回了耶路撒冷。然而1244年耶路撒冷再次失陷。1248年路易九世的第七次远征军于1250年在曼苏拉战败，国王被俘。1270年第八次远征中，路易九世在突尼斯去世。",
+    "points": [
+     "第五次(1217~1221) — 1219.11.5 占领达米埃塔 → 1221.8.28 因尼罗河洪水投降(9.8撤离)，8年休战",
+     "第六次(1228~1229) — 处于绝罚状态的腓特烈二世，1229.2.18 通过雅法条约归还耶路撒冷·伯利恒·拿撒勒(圣殿山除外，10年休战)",
+     "1244.7.15~8.23 花剌子模军队再度夺回耶路撒冷 → 1250 马穆鲁克苏丹国建立 → 1260.9.3 阿音札鲁特战役击退蒙古 → 1268.5.18 安条克公国陷落(拜巴尔)",
+     "第七次(1248~1254) — 1250.2 曼苏拉战败 → 4.6 法里斯库尔战败，路易九世被俘(赎金40万利弗尔) → 第八次(1270) 7.18 登陆突尼斯，8.25 路易九世去世"
+    ],
+    "facts": [
+     [
+      "第五次",
+      "1219.11.5 占领达米埃塔 → 1221.8.28 投降(9.8撤离) · 8年休战"
+     ],
+     [
+      "第六次",
+      "1229.2.18 雅法条约 — 归还耶路撒冷·伯利恒·拿撒勒(圣殿山除外)，10年休战"
+     ],
+     [
+      "第七次",
+      "1250.2.8~11 曼苏拉战败 · 4.6 法里斯库尔 · 路易九世被俘，赎金40万利弗尔"
+     ],
+     [
+      "第八次",
+      "1270.7.18 登陆突尼斯 → 8.25 路易九世去世，因传染病撤军"
+     ]
+    ],
+    "exam": "第五次远征在达米埃塔、第七次在曼苏拉、第八次在突尼斯均告失败，1229年条约收回的耶路撒冷于1244年再次失陷。",
+    "link": "下一场景：马穆鲁克压迫剩余沿海据点 → 1291年阿卡陷落",
+    "reg": "欧洲·地中海",
+    "legend": [
+     "拉丁(十字军)·1229~44归还",
+     "伊斯兰势力(阿尤布)",
+     "尼西亚帝国",
+     "其他基督教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "达米埃塔 — 第五次十字军",
+      "short": "达米埃塔 1219",
+      "year": "1219",
+      "yearTxt": "1218年5月围城 ~ 1219年11月5日占领 · 1221年8月28日投降",
+      "place": "达米埃塔 (尼罗河三角洲)",
+      "people": "匈牙利安德烈二世·让·德·布里安·佩拉吉乌斯 ↔ 阿尤布王朝",
+      "exam": "第五次十字军于1219年11月5日占领达米埃塔，但1221年8月因尼罗河洪水和包围而投降，并归还了达米埃塔(8年休战)。",
+      "link": "拒绝了阿卡米尔提出的归还耶路撒冷的建议。"
+     },
+     {
+      "name": "耶路撒冷 — 1229年归还，1244年再度失陷",
+      "short": "耶路撒冷 1229·44",
+      "year": "1229",
+      "yearTxt": "1229年2月18日(雅法条约) · 1244年7月15日~8月23日(再度失陷)",
+      "place": "耶路撒冷",
+      "people": "腓特烈二世 ↔ 阿卡米尔 · 花剌子模军队",
+      "exam": "1229年2月18日，腓特烈二世与阿卡米尔签订雅法条约，收回了耶路撒冷、伯利恒和拿撒勒(圣殿山除外，10年休战)，但1244年花剌子模军队再次占领了耶路撒冷。",
+      "link": "对耶路撒冷的基督教统治于1244年结束。"
+     },
+     {
+      "name": "开罗·曼苏拉 — 第七次战败与马穆鲁克苏丹国",
+      "short": "开罗·曼苏拉 1250",
+      "year": "1250",
+      "yearTxt": "1250年2月8~11日(曼苏拉) · 4月6日(法里斯库尔) · 1250年(马穆鲁克苏丹国)",
+      "place": "曼苏拉·法里斯库尔 (尼罗河三角洲) → 开罗",
+      "people": "路易九世 ↔ 马穆鲁克",
+      "exam": "路易九世的第七次十字军于1250年在曼苏拉战败，在法里斯库尔国王被俘(赎金40万利弗尔)。同年，埃及建立了马穆鲁克苏丹国。",
+      "link": "1260年9月3日马穆鲁克在阿音札鲁特击退蒙古，并于1268年攻陷安条克。"
+     },
+     {
+      "name": "安条克陷落 — 马穆鲁克的北进",
+      "short": "安条克 1268",
+      "year": "1268",
+      "yearTxt": "1268年5月18日",
+      "place": "安条克",
+      "people": "拜巴尔(马穆鲁克苏丹) ↔ 安条克公国",
+      "exam": "1260年在阿音札鲁特击败蒙古后，马穆鲁克在拜巴尔统治下的1268年5月18日攻陷了安条克。",
+      "link": "剩余沿海据点也相继受到压迫 — 1289年的黎波里，1291年阿卡。"
+     },
+     {
+      "name": "突尼斯 — 第八次十字军",
+      "short": "突尼斯 1270.8.25",
+      "year": "1270",
+      "yearTxt": "1270年7月18日登陆 ~ 8月25日",
+      "place": "突尼斯 (北非)",
+      "people": "路易九世 ↔ 突尼斯苏丹",
+      "exam": "1270年7月18日登陆突尼斯的路易九世于8月25日因痢疾去世，远征军因传染病蔓延而撤离。",
+      "link": "至此圣地远征实际上结束，马穆鲁克开始压迫剩余沿海地区。"
+     }
+    ]
+   },
+   {
+    "no": 7,
+    "step": "阿卡陷落",
+    "year": "1291",
+    "tagYear": "1291年4~8月",
+    "chip": "阿卡陷落",
+    "title": "阿卡陷落 — 圣地的十字军国家消失",
+    "headline": "1291.4.6 开始围城 → 5.18 阿卡陷落(5.28 圣殿骑士团城堡) → 5.19 泰尔 → 7.14 西顿 · 7.30 海法 · 7.31 贝鲁特 → 8.3 托尔托萨 · 8.14 阿特利特 → 1302.9.26 鲁阿德",
+    "lede": "1291年4月6日，马穆鲁克苏丹哈利勒的大军包围了阿卡。圣殿骑士团和医院骑士团进行了顽强抵抗，但5月18日城墙被攻破，城市沦为洗劫、屠杀和奴役的现场。阿卡陷落后，泰尔、西顿和贝鲁特也相继被放弃，8月连托尔托萨和阿特利特也撤离了。圣地的十字军国家就这样终结了(黎凡特最后的据点鲁阿德于1302年失守)。",
+    "points": [
+     "1291.4.6 开始围城 — 马穆鲁克苏丹阿什拉夫·哈利勒，90多台投石机·工兵(守军估计约1万5千人，塞浦路斯增援700人·40艘船)",
+     "5.18 黎明总攻攻陷市区(‘被诅咒的塔’) — 5.28 圣殿骑士团城堡陷落，纪尧姆·德·博热战死 · 让·德·维利耶撤离",
+     "5.19 泰尔 → 7.14 西顿 → 7.30 海法 → 7.31 贝鲁特 → 8.3 托尔托萨 → 8.14 阿特利特(朝圣者城堡)撤离",
+     "1302.9.26 鲁阿德岛要塞投降 — 黎凡特最后据点失守 (塞浦路斯王国保留‘耶路撒冷国王’称号)"
+    ],
+    "facts": [
+     [
+      "陷落",
+      "1291.5.18 (圣殿骑士团城堡 5.28) — 无准确伤亡统计"
+     ],
+     [
+      "防守",
+      "骑士团·法兰克兵力约1万5千人(现代估计) · 塞浦路斯增援700人·40艘船"
+     ],
+     [
+      "后续",
+      "泰尔 5.19 · 西顿 7.14 · 海法 7.30 · 贝鲁特 7.31 · 托尔托萨 8.3 · 阿特利特 8.14"
+     ],
+     [
+      "最后",
+      "鲁阿德 1302.9.26 — 黎凡特本土的十字军国家消亡"
+     ]
+    ],
+    "exam": "1291年5月18日阿卡被马穆鲁克军队攻陷，沿海城市相继撤离，圣地的十字军国家终结。最后的据点鲁阿德于1302年消失。",
+    "link": "下一场景：十字军留下的遗产 — 地中海贸易、城市成长、对文艺复兴的影响",
+    "reg": "阿卡~托尔托萨海岸",
+    "legend": [
+     "拉丁(十字军)残存海岸",
+     "马穆鲁克苏丹国",
+     "拜占庭帝国",
+     "塞浦路斯·奇里乞亚亚美尼亚",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "阿卡陷落 — 直至圣殿骑士团城堡",
+      "short": "阿卡 1291.5.18",
+      "year": "1291",
+      "yearTxt": "1291.04.06 围城 ~ 05.18 陷落 (城堡 05.28)",
+      "place": "阿卡 (黎凡特海岸)",
+      "people": "阿什拉夫·哈利勒(马穆鲁克苏丹) ↔ 纪尧姆·德·博热(圣殿骑士团大团长)·医院骑士团",
+      "exam": "1291年4月6日被围的阿卡在5月18日哈利勒的总攻下陷落。城市沦为洗劫、屠杀和奴役的现场，5月28日圣殿骑士团城堡也投降了。守军约1万5千人(现代估计)。",
+      "link": "阿卡陷落后，泰尔随即被放弃。"
+     },
+     {
+      "name": "泰尔 — 居民撤离",
+      "short": "泰尔 1291.5.19",
+      "year": "1291",
+      "yearTxt": "1291年5月19日",
+      "place": "泰尔 (黎凡特海岸)",
+      "people": "居民·守军 ↔ 马穆鲁克军队",
+      "exam": "作为坚固要塞城市的泰尔在没有援军的情况下，于阿卡陷落次日由居民撤离并被放弃。",
+      "link": "随后西顿·海法·贝鲁特相继陷落。"
+     },
+     {
+      "name": "西顿·海法",
+      "short": "西顿 1291.7.14",
+      "year": "1291",
+      "yearTxt": "1291年7月14日(西顿) · 7月30日(海法)",
+      "place": "西顿 · 海法",
+      "people": "马穆鲁克军队 ↔ 居民·守军",
+      "exam": "1291年7月14日西顿的海上城堡陷落，7月30日海法紧随其后。",
+      "link": "贝鲁特也很快落入马穆鲁克手中。"
+     },
+     {
+      "name": "贝鲁特",
+      "short": "贝鲁特 1291.7.31",
+      "year": "1291",
+      "yearTxt": "1291年7月31日",
+      "place": "贝鲁特 (黎凡特海岸)",
+      "people": "马穆鲁克军队 ↔ 居民·守军",
+      "exam": "1291年7月31日贝鲁特陷落。马穆鲁克军队系统性地摧毁了港口和要塞。",
+      "link": "8月，北部的托尔托萨和阿特利特被放弃。"
+     },
+     {
+      "name": "托尔托萨·鲁阿德",
+      "short": "托尔托萨 1291.8.3",
+      "year": "1291",
+      "yearTxt": "1291年8月3日(托尔托萨) · 1302年9月26日(鲁阿德)",
+      "place": "托尔托萨(塔尔图斯) · 鲁阿德岛",
+      "people": "圣殿骑士团 ↔ 马穆鲁克军队",
+      "exam": "圣殿骑士团于1291年8月3日撤离托尔托萨前往塞浦路斯。海对岸的鲁阿德岛要塞也于1302年9月26日投降，黎凡特最后的据点消失。",
+      "link": "塞浦路斯王国此后仍保留‘耶路撒冷国王’称号。"
+     },
+     {
+      "name": "阿特利特(朝圣者城堡)撤离",
+      "short": "阿特利特 1291.8.14",
+      "year": "1291",
+      "yearTxt": "1291年8月14日",
+      "place": "阿特利特 (朝圣者城堡，阿卡以南)",
+      "people": "医院骑士团 ↔ 马穆鲁克军队",
+      "exam": "1291年8月14日，阿特利特(朝圣者城堡)的医院骑士团撤离。",
+      "link": "黎凡特本土的十字军国家就这样终结了。"
+     },
+     {
+      "name": "塞浦路斯王国 — 避难所",
+      "short": "塞浦路斯",
+      "year": "1291",
+      "yearTxt": "1192~1489年",
+      "place": "塞浦路斯",
+      "people": "吕西尼昂王朝(亨利二世)",
+      "exam": "阿卡陷落后幸存者避难的塞浦路斯王国一直保留‘耶路撒冷国王’称号至1489年。亨利二世曾于5月4日派遣700人及40艘船增援，但未能挽救阿卡。",
+      "link": "随着1302年鲁阿德失守，黎凡特最后的据点也消失了。"
+     }
+    ]
+   },
+   {
+    "no": 8,
+    "step": "结果与遗产",
+    "year": "11~14世纪",
+    "tagYear": "11~14世纪",
+    "chip": "贸易·城市·文艺复兴",
+    "title": "十字军战争的结果 — 地中海贸易、城市，以及迈向文艺复兴",
+    "headline": "意大利海权城市的黎凡特商馆区 → 地中海贸易路线(香料·丝绸·糖) → 12世纪翻译运动(托莱多·西西里) → 1204 拜占庭衰落 · 阿尤布·马穆鲁克团结",
+    "lede": "十字军留下的不仅仅是圣地的地图。威尼斯、热那亚和比萨在黎凡特港口获得了据点，运送香料、丝绸和糖。不过，文艺复兴并非十字军直接引发，而是被视为意大利城市通过贸易积累的财富，以及12世纪以来阿拉伯语和希腊语文献翻译共同推动的潮流中的间接契机。相反，1204年洗劫君士坦丁堡严重削弱了拜占庭，而伊斯兰世界在阿尤布和马穆鲁克统治下走向团结。",
+    "points": [
+     "商馆区 — 威尼斯·热那亚·比萨在阿卡·泰尔·的黎波里·安条克获得自治区域和关税优惠 (1204年后威尼斯获得克里特·埃维亚)",
+     "贸易路线 — 香料·丝绸·糖·棉花·玻璃 ↔ 谷物·木材·白银·毛织品，与香槟·佛兰德市场连接，汇票·海上保险·科莱甘扎",
+     "翻译运动 — 在托莱多·西西里·安条克将阿拉伯语·希腊语文献译为拉丁语(医学·数学·天文学·哲学)",
+     "阴影 — 1096 莱茵兰犹太人大屠杀，1204 洗劫君士坦丁堡导致拜占庭衰落·东西教会分裂加剧，伊斯兰世界在阿尤布·马穆鲁克下团结"
+    ],
+    "facts": [
+     [
+      "先行",
+      "11世纪前阿马尔菲·威尼斯·热那亚·比萨已与拜占庭·伊斯兰世界贸易 — 十字军是催化剂也是结果"
+     ],
+     [
+      "城市",
+      "意大利城市国家·佛兰德城市成长 — 12~13世纪香槟市场连接了北海与地中海"
+     ],
+     [
+      "知识",
+      "12世纪翻译运动(托莱多·西西里·安条克) — 阿拉伯语系医学·数学·天文学·哲学流入"
+     ],
+     [
+      "遗产",
+      "如大马士革(丝绸)、平纹细布(织物)等词汇，城堡建筑(骑士堡)，军事骑士团"
+     ]
+    ],
+    "exam": "十字军通过地中海贸易、城市成长和翻译运动间接为文艺复兴奠定了基础，并因1204年洗劫君士坦丁堡而削弱了拜占庭。",
+    "link": "下一系列：(后续) 大航海时代 · 奥斯曼帝国",
+    "reg": "欧洲·地中海",
+    "legend": [
+     "拉丁(十字军)·欧洲基督教区",
+     "伊斯兰势力(阿尤布·马穆鲁克)",
+     "拜占庭帝国",
+     "其他基督教",
+     "中立"
+    ],
+    "pins": [
+     {
+      "name": "威尼斯 — 黎凡特商馆区与贸易",
+      "short": "威尼斯",
+      "year": "13C",
+      "yearTxt": "11~13世纪",
+      "place": "威尼斯 (亚得里亚海)",
+      "people": "威尼斯共和国",
+      "exam": "威尼斯在阿卡·泰尔·的黎波里·安条克获得了自治区域(商馆区)和关税优惠，1204年后占领了克里特和埃维亚。",
+      "link": "与热那亚·比萨一起成为地中海贸易的中心。"
+     },
+     {
+      "name": "热那亚 — 延伸至黑海的海权城市",
+      "short": "热那亚",
+      "year": "13C",
+      "yearTxt": "11~13世纪",
+      "place": "热那亚 (利古里亚海)",
+      "people": "热那亚共和国",
+      "exam": "热那亚获得了黎凡特商馆区和关税优惠，1261年拜占庭收复后在黑海贸易中占据优势。",
+      "link": "与比萨一起引领了意大利海权城市的贸易网。"
+     },
+     {
+      "name": "比萨 — 黎凡特商馆区",
+      "short": "比萨",
+      "year": "12C",
+      "yearTxt": "11~13世纪",
+      "place": "比萨 (托斯卡纳)",
+      "people": "比萨共和国",
+      "exam": "比萨也在黎凡特港口获得了商馆区和优惠，运送香料·丝绸·糖。",
+      "link": "香料贸易延伸至北海的佛兰德市场。"
+     },
+     {
+      "name": "佛兰德 — 城市成长",
+      "short": "佛兰德",
+      "year": "13C",
+      "yearTxt": "12~13世纪",
+      "place": "佛兰德 (布鲁日·根特等)",
+      "people": "香槟市场 ↔ 佛兰德·北海",
+      "exam": "意大利城市国家和佛兰德城市通过商业·手工业成长，12~13世纪香槟市场连接了北海与地中海贸易。",
+      "link": "汇票·海上保险·科莱甘扎等商业技巧得到完善。"
+     },
+     {
+      "name": "托莱多 — 翻译运动",
+      "short": "托莱多",
+      "year": "12C",
+      "yearTxt": "12世纪~",
+      "place": "托莱多 (伊比利亚半岛)",
+      "people": "阿拉伯语·希腊语文献 → 拉丁语",
+      "exam": "在托莱多·西西里·安条克，阿拉伯语和希腊语文献被译为拉丁语，医学·数学·天文学·哲学进入拉丁世界。",
+      "link": "成为12世纪文艺复兴的知识基础。"
+     },
+     {
+      "name": "西西里 — 翻译·贸易的桥梁",
+      "short": "西西里",
+      "year": "12C",
+      "yearTxt": "12世纪~",
+      "place": "西西里 (巴勒莫)",
+      "people": "诺曼王国 · 多语言宫廷",
+      "exam": "西西里也进行了希腊语·阿拉伯语文献的翻译，知识流入拉丁世界。",
+      "link": "翻译运动沿着贸易路线传播到整个地中海。"
+     },
+     {
+      "name": "君士坦丁堡 — 1204年洗劫的阴影",
+      "short": "君士坦丁堡 1204",
+      "year": "1204",
+      "yearTxt": "1204~1261年",
+      "place": "君士坦丁堡",
+      "people": "第四次十字军 ↔ 拜占庭帝国",
+      "exam": "1204年洗劫君士坦丁堡导致拜占庭严重衰落，东西教会分裂加剧。拜占庭虽于1261年收复，但未能恢复元气。",
+      "link": "伊斯兰世界在阿尤布·马穆鲁克下走向团结。"
+     }
+    ]
+   }
+  ]
+ }
+}
