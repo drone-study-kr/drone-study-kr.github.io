@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우산노트 — 역사·경제 인터랙티브 지도</title>
 <meta name="description" content="쏟아지는 정보, 꼭 필요한 것만 걸러내는 우산. 한국사·세계사·종교·경제의 흐름을 인터랙티브 지도와 음성 해설로 한눈에.">
-<meta name="theme-color" content="#FAF8F3">
+<meta name="theme-color" content="#FAF7F0">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -497,7 +497,7 @@ html[data-lang="ja"] body, html[data-lang="zh-TW"] body{word-break:normal}
    — 기존 4색 테마(다크·핑크·민트)는 변수만 갈아끼워 그대로 동작
    ═══════════════════════════════════════════════════════════════ */
 :root, html[data-theme="light"]{
-  --ink:#16212f; --muted:#6f6a5f; --line:#EAE4D7; --bg:#FAF8F3; --card:#FFFFFF;
+  --ink:#16212f; --muted:#6f6a5f; --line:#EAE4D7; --bg:#FAF7F0; --card:#FFFFFF;
   --navy:#0F1F33; --navy2:#2b4563; --accent:#3c5a78; --amber:#F5C542; --amber-ink:#3a2c00;
   --radius:22px; --shadow:0 8px 24px rgba(80,66,38,.06);
   --soft:#F2EEE4;
@@ -1159,6 +1159,192 @@ header.top{border-bottom:1px solid var(--hdr-line);padding-bottom:9px}
 .catbar{margin-top:0;background:var(--nav-bg);border-top:0;border-bottom:1px solid var(--nav-bd)}
 .catbar .cats,.catbar .cats.cats-many{border-color:var(--nav-bd)}
 </style>
+<style id="usan-navy-hdr-1227">
+/* ── 🌊 2026-12-27: 홈 3단계 톤 위계 — ① 딥 네이비 브랜드 헤더(#0E1E36) → ② 샌드 대탭(#ECE6D8) → ③ 아이보리 본문(#FAF7F0) ── */
+:root, html[data-theme="light"]{
+  --hdr-bg:#0E1E36; --hdr-ink:#FFFFFF; --hdr-sub:rgba(255,255,255,.78);
+  --hdr-pill-bg:rgba(255,255,255,.12); --hdr-pill-bd:rgba(255,255,255,.28); --hdr-pill-ink:#FFFFFF;
+  --hdr-pill-hbg:rgba(255,255,255,.20); --hdr-pill-hbd:rgba(255,255,255,.48);
+  --hdr-pill-obg:rgba(244,201,93,.20); --hdr-pill-obd:rgba(244,201,93,.74); --hdr-pill-oink:#FFE9A8;
+  --hdr-mark-glow:rgba(244,201,93,.20); --hdr-mark-sh:rgba(0,0,0,.42);
+  --tab-track:#F6F2E9; --tab-idle:#5E584B; --sbt-bd:#D8D0BE; --sbt-active-bd:#D9A726; --sbt-active-bg:#FFF6DC;
+  --fav-star:#E5A817; --fav-star-bd:#C58F0C; --fav-card-bg:#FFF7DF; --fav-card-bd:#E8C055; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.20);
+}
+html[data-theme="dark"]{
+  --hdr-bg:#07111e; --hdr-ink:#F4F8FF; --hdr-sub:rgba(255,255,255,.72);
+  --hdr-pill-bg:rgba(255,255,255,.10); --hdr-pill-bd:rgba(255,255,255,.26); --hdr-pill-ink:#F4F8FF;
+  --hdr-pill-hbg:rgba(255,255,255,.18); --hdr-pill-hbd:rgba(255,255,255,.44);
+  --hdr-pill-obg:rgba(244,201,93,.18); --hdr-pill-obd:rgba(244,201,93,.72); --hdr-pill-oink:#FFE9A8;
+  --hdr-mark-glow:rgba(244,201,93,.18); --hdr-mark-sh:rgba(0,0,0,.55);
+  --tab-track:#0d1929; --tab-idle:#b6c7dc; --sbt-bd:#2f4660; --sbt-active-bd:#F4C95D; --sbt-active-bg:#3a3420;
+  --fav-star:#E5A817; --fav-star-bd:#C58F0C; --fav-card-bg:#2A2514; --fav-card-bd:#8a6a1c; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.14);
+}
+html[data-theme="pink"]{
+  --hdr-bg:#8E1747; --hdr-ink:#FFFFFF; --hdr-sub:rgba(255,255,255,.80);
+  --hdr-pill-bg:rgba(255,255,255,.14); --hdr-pill-bd:rgba(255,255,255,.32); --hdr-pill-ink:#FFFFFF;
+  --hdr-pill-hbg:rgba(255,255,255,.22); --hdr-pill-hbd:rgba(255,255,255,.52);
+  --hdr-pill-obg:rgba(244,201,93,.22); --hdr-pill-obd:rgba(244,201,93,.78); --hdr-pill-oink:#FFE9A8;
+  --hdr-mark-glow:rgba(244,201,93,.22); --hdr-mark-sh:rgba(60,0,20,.45);
+  --tab-track:#fff4f9; --tab-idle:#7a4a61; --sbt-bd:#eabfd2; --sbt-active-bd:#D9A726; --sbt-active-bg:#FFF6DC;
+  --fav-star:#E5A817; --fav-star-bd:#C58F0C; --fav-card-bg:#FFF7E2; --fav-card-bd:#E8C055; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.18);
+}
+html[data-theme="mint"]{
+  --hdr-bg:#0C4C3C; --hdr-ink:#FFFFFF; --hdr-sub:rgba(255,255,255,.80);
+  --hdr-pill-bg:rgba(255,255,255,.14); --hdr-pill-bd:rgba(255,255,255,.32); --hdr-pill-ink:#FFFFFF;
+  --hdr-pill-hbg:rgba(255,255,255,.22); --hdr-pill-hbd:rgba(255,255,255,.52);
+  --hdr-pill-obg:rgba(244,201,93,.22); --hdr-pill-obd:rgba(244,201,93,.78); --hdr-pill-oink:#FFE9A8;
+  --hdr-mark-glow:rgba(244,201,93,.22); --hdr-mark-sh:rgba(0,24,18,.45);
+  --tab-track:#eef9f4; --tab-idle:#3f6b5c; --sbt-bd:#b3dcc8; --sbt-active-bd:#D9A726; --sbt-active-bg:#FFF6DC;
+  --fav-star:#E5A817; --fav-star-bd:#C58F0C; --fav-card-bg:#FFF7E2; --fav-card-bd:#E8C055; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.18);
+}
+
+/* ① 브랜드 헤더 — 딥 네이비 밴드 (좌측 18px 기준선은 .wrap 그대로 유지) */
+header.top{background:var(--hdr-bg);border-bottom:0;padding:12px 0 12px}
+.brandtop .brand-name{color:var(--hdr-ink);text-shadow:0 1px 0 rgba(0,0,0,.20)}
+.brandcol .brand-sub{color:var(--hdr-sub)}
+.brandrow .brand-mark{
+  background:#0E1E36;border-color:#D9A726;
+  box-shadow:0 0 0 1px rgba(244,201,93,.34),0 0 0 4px var(--hdr-mark-glow),0 8px 18px var(--hdr-mark-sh),
+    inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1.5px rgba(244,201,93,.26);
+}
+.brandtop{align-items:flex-start}
+.brandtop .hdr-tools{align-items:flex-start;align-self:flex-start;margin-top:0}
+/* 비한국어(Usan Note 라틴 문자)는 잉크 윗선이 라인박스보다 3~5px 아래 → 도구 버튼도 같은 윗선으로 */
+html:not([data-lang="ko"]) .brandtop .hdr-tools{margin-top:3px}
+.brandtop .hdr-tools .lang-pill,
+.brandtop .hdr-tools .gear-btn{
+  background:var(--hdr-pill-bg);border:1px solid var(--hdr-pill-bd);color:var(--hdr-pill-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 6px rgba(0,0,0,.16);
+}
+.brandtop .hdr-tools .lang-pill .lb-globe{opacity:.95}
+.brandtop .hdr-tools .lang-pill .lp-caret{opacity:.88}
+.brandtop .hdr-tools .lang-pill:hover,
+.brandtop .hdr-tools .gear-btn:hover{background:var(--hdr-pill-hbg);border-color:var(--hdr-pill-hbd);color:var(--hdr-pill-ink)}
+.brandtop .hdr-tools .lang-pill[aria-expanded="true"],
+.brandtop .hdr-tools .gear-btn[aria-expanded="true"]{background:var(--hdr-pill-obg);border-color:var(--hdr-pill-obd);color:var(--hdr-pill-oink)}
+.brandtop .hdr-tools .lang-pill:focus-visible,
+.brandtop .hdr-tools .gear-btn:focus-visible{outline:2px solid #F4C95D;outline-offset:2px}
+/* 드롭다운 팝오버는 기존 밝은 카드(var(--card)) + 어두운 글씨(var(--ink)) 그대로 — 가독성 유지 */
+@media (min-width:640px){
+  header.top{padding:14px 0 14px}
+  html:not([data-lang="ko"]) .brandtop .hdr-tools{margin-top:5px}
+}
+
+/* ② 대탭 바 — 샌드 밴드(#ECE6D8) + 하단 1px(#D8D0BE) · 42px 각진 탭(트랙 12px / 버튼 9px) */
+.catbar{padding:6px 0 7px}
+.catbar .cats,.catbar .cats.cats-many{border-radius:12px;background:var(--tab-track);border-color:var(--nav-bd)}
+.catbar .cat,.catbar .cats.cats-many .cat{
+  min-height:42px;border-radius:9px;font-size:13px;padding:0 3px;gap:2px;letter-spacing:-.04em;
+  color:var(--tab-idle);transition:background .15s,color .15s}
+.catbar .cat:hover,.catbar .cats.cats-many .cat:hover{color:var(--ink);background:rgba(15,31,51,.05)}
+.catbar .cat[aria-selected="true"],.catbar .cat[aria-selected="true"]:hover,
+.catbar .cats.cats-many .cat[aria-selected="true"],.catbar .cats.cats-many .cat[aria-selected="true"]:hover{background:var(--navy);color:#fff}
+.catbar .cat:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:640px){
+  .catbar{padding:7px 0 8px}
+  .catbar .cat,.catbar .cats.cats-many .cat{min-height:42px;font-size:14px;padding:0 14px;gap:4px;letter-spacing:-.02em}
+}
+
+/* ③ 4소탭 — 8px 단정한 탭: 선명한 1px 테두리 + 활성 = 골드 포인트 보더/배경 */
+.subtabs{margin-top:8px;padding:0;gap:6px}
+.subtab,.card .subtab{border-radius:8px;min-height:34px;padding:0 12px;font-size:12.5px;border:1px solid var(--sbt-bd);
+  background:var(--card);color:var(--ink);box-shadow:none;letter-spacing:-.02em}
+.subtab:hover{background:var(--soft);border-color:var(--navy2);color:var(--ink);box-shadow:none}
+.subtab[aria-selected="true"],.subtab[aria-selected="true"]:hover{background:var(--sbt-active-bg);border:1px solid var(--sbt-active-bd);color:var(--ink);box-shadow:0 1px 0 rgba(217,167,38,.22)}
+.subtab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html:not([data-lang="ko"]) .subtab{min-height:34px;padding:0 10px;font-size:12px}
+@media (min-width:640px){
+  .subtabs{margin-top:10px;gap:8px}
+  .subtab,.card .subtab{min-height:36px;padding:0 16px;font-size:13px}
+  html:not([data-lang="ko"]) .subtab{min-height:36px;padding:0 14px;font-size:12.5px}
+}
+
+/* ── ⭐ 즐겨찾기 활성화 시각화 (#40815) — 별 골드 채움 + 팝 · 카드 좌측 골드 바 · 상단 별 필터 힌트 ── */
+.bm-btn[aria-pressed="true"]{background:var(--gold-soft);border-radius:8px}
+.bm-btn[aria-pressed="true"] svg path{fill:var(--fav-star);stroke:var(--fav-star-bd)}
+.bm-btn.bm-pop svg{animation:bmPop .2s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bmPop{0%{transform:scale(.8)}55%{transform:scale(1.38) rotate(-8deg)}100%{transform:scale(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.bm-btn.bm-pop svg{animation:none}}
+.card.acc.c34.is-fav,.card.acc.c34.is-rome.is-fav{
+  border-color:var(--fav-card-bd);border-left:3.5px solid var(--fav-bar);padding-left:10.5px;
+  background:var(--fav-card-bg);box-shadow:0 2px 10px var(--fav-glow)}
+.card.acc.c34.is-fav:hover,.card.acc.c34.is-rome.is-fav:hover{
+  border-color:var(--fav-card-bd);border-left-color:var(--fav-bar);box-shadow:0 4px 14px var(--fav-glow)}
+.fav-btn{position:relative}
+.fav-btn.has-fav{border-color:var(--fav-star);box-shadow:0 0 0 3px rgba(229,168,23,.15)}
+.fav-btn.has-fav::after{content:"";position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;
+  background:var(--fav-star);box-shadow:0 0 0 1.5px var(--card);pointer-events:none}
+.fav-btn[aria-pressed="true"] svg path{fill:var(--fav-star);stroke:var(--fav-star-bd)}
+.fopt-chk[data-fav]:checked ~ .fopt-star path{fill:var(--fav-star);stroke:var(--fav-star-bd)}
+
+/* ── 📝 자세히 ▾ 요약 박스: 의미 단위 nowrap 조각 + keep-all (#40823) ── */
+html[data-lang="ko"] .d-sum,html[data-lang="en"] .d-sum{word-break:keep-all}
+.sum-n{white-space:nowrap}
+
+/* ── ⚙ #40907 · #40917 · #40937: 설정 팝오버 컴팩트(390×844 한 화면) + 테마 색상 버튼(2×2) + 내 테마 색 ── */
+.theme-pop{padding:7px}
+.theme-pop .tp-title{padding:1px 10px 5px;margin-bottom:5px}
+.theme-pop .thm-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.theme-pop .thm-grid .thm{position:relative;justify-content:center;width:100%;height:36px;min-height:36px;margin:0;padding:0 15px;gap:0;border-radius:10px;
+  border:1.5px solid var(--thm-bd);background:var(--thm-bg);color:var(--thm-ink);font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+.theme-pop .thm-grid .thm + .thm{margin-top:0}
+.theme-pop .thm-grid .thm[data-theme="light"]{--thm-bg:#FAF6EE;--thm-ink:#0E1E36;--thm-bd:#D8CEBC}
+.theme-pop .thm-grid .thm[data-theme="dark"]{--thm-bg:#162235;--thm-ink:#F5F7FA;--thm-bd:#2D405C}
+.theme-pop .thm-grid .thm[data-theme="pink"]{--thm-bg:#FCE8EE;--thm-ink:#4A1828;--thm-bd:#E7B7C5}
+.theme-pop .thm-grid .thm[data-theme="mint"]{--thm-bg:#E3F5EE;--thm-ink:#123D32;--thm-bd:#A8D8C6}
+.theme-pop .thm-grid .thm .tp-lbl{flex:0 1 auto;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme-pop .thm-grid .thm .tp-check{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:11.5px;font-weight:900;color:var(--thm-ink)}
+.theme-pop .thm-grid .thm:hover{filter:brightness(.975)}
+.theme-pop .thm-grid .thm[aria-pressed="true"]{border-color:var(--thm-ink);box-shadow:0 0 0 1px var(--thm-ink)}
+.theme-pop .thm-grid .thm:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html[data-lang="ko"] .theme-pop .thm-grid .thm,html[data-lang="en"] .theme-pop .thm-grid .thm{letter-spacing:0}
+
+/* 🎨 내 테마 색 — 얇은 1줄: 라벨 + 컬러 피커 + 기본색 복원 */
+.tp-custom{display:flex;align-items:center;gap:5px;margin-top:6px;padding:3px 4px 3px 9px;min-height:32px;border-radius:10px;border:1px solid var(--line);background:var(--soft)}
+.tp-custom-lbl{flex:1 1 auto;min-width:0;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.tp-custom-ico{flex:0 0 auto;font-size:12.5px;line-height:1}
+.tp-color{flex:0 0 auto;width:28px;height:26px;padding:0;border:1px solid var(--pill-bd);border-radius:7px;background:var(--card);cursor:pointer;-webkit-appearance:none;appearance:none}
+.tp-color::-webkit-color-swatch-wrapper{padding:2px}
+.tp-color::-webkit-color-swatch{border:none;border-radius:4px}
+.tp-color::-moz-color-swatch{border:none;border-radius:4px}
+.tp-color:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tp-color-reset{flex:0 0 auto;min-height:26px;padding:0 8px;border-radius:7px;border:1px solid var(--pill-bd);background:var(--card);color:var(--ink);font:inherit;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:border-color .15s,background .15s}
+.tp-color-reset:hover,.tp-color-reset:focus-visible{border-color:var(--navy2);outline:none}
+.tp-color-reset[disabled]{opacity:.42;cursor:default}
+html:not([data-lang="ko"]) .tp-color-reset,html:not([data-lang="ko"]) .tp-custom-lbl{letter-spacing:0}
+
+/* 소탭 메뉴 순서 · 공지 · 소개 행 간격 살짝 조임 */
+.theme-pop .tp-order{margin-top:6px;padding-top:5px}
+.theme-pop .tp-order .tp-title{padding:0 10px 2px;margin-bottom:0}
+.theme-pop .tp-order-hint{padding:0 10px 4px;font-size:10px;line-height:1.3}
+.theme-pop .order-list{gap:2px}
+.theme-pop .order-item{height:30px;padding:0 3px 0 9px;gap:3px;border-radius:8px}
+.theme-pop .order-item .oi-lbl{font-size:12px}
+.theme-pop .oi-chk{width:15px;height:15px}
+.theme-pop .oi-btn{width:26px;height:26px;min-width:26px;border-radius:7px;font-size:12.5px}
+.theme-pop .order-reset{margin-top:4px;min-height:30px;border-radius:8px;font-size:12px}
+.theme-pop .tp-about{margin-top:5px;padding-top:4px;min-height:32px;font-size:12.5px;border-radius:9px}
+.theme-pop .tp-about.tp-notice{min-height:32px}
+.theme-pop .tp-notice-ico{width:18px;height:18px}
+.theme-pop .tp-about-mark{width:18px;height:18px}
+
+/* 🎨 내 테마 색 적용: html[data-ua-accent="1"]에 JS가 --ua-ac* 값을 계산해 넣음 (명암 4.5:1 자동 확보) */
+html[data-ua-accent="1"]{
+  --accent:var(--ua-ac);
+  --navy2:var(--ua-ac);
+  --sbt-active-bd:var(--ua-ac);
+  --sbt-active-bg:var(--ua-ac-soft);
+  --badge-bg:var(--ua-ac-soft);
+  --badge-ink:var(--ua-ac-soft-ink);
+}
+html[data-ua-accent="1"] .catbar .cat[aria-selected="true"],
+html[data-ua-accent="1"] .catbar .cat[aria-selected="true"]:hover,
+html[data-ua-accent="1"] .catbar .cats.cats-many .cat[aria-selected="true"],
+html[data-ua-accent="1"] .catbar .cats.cats-many .cat[aria-selected="true"]:hover{background:var(--ua-ac-solid);color:var(--ua-ac-ink)}
+html[data-ua-accent="1"] .subtab[aria-selected="true"],
+html[data-ua-accent="1"] .subtab[aria-selected="true"]:hover{background:var(--ua-ac-soft);border-color:var(--ua-ac-solid);color:var(--ink);box-shadow:0 1px 0 var(--ua-ac-soft-bd)}
+html[data-ua-accent="1"] .d-k{background:var(--ua-ac-solid);color:var(--ua-ac-ink)}
+</style>
 </head>
 <body>
 
@@ -1228,10 +1414,17 @@ header.top{border-bottom:1px solid var(--hdr-line);padding-bottom:9px}
           </button>
           <div class="theme-pop" id="themePop" role="dialog" aria-label="테마 설정" hidden>
             <div class="tp-title">테마 선택</div>
-            <button type="button" class="thm" data-theme="light" aria-pressed="true"><span class="tp-ico" aria-hidden="true">📜</span><span class="tp-lbl">아이보리</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="dark" aria-pressed="false"><span class="tp-ico" aria-hidden="true">🌙</span><span class="tp-lbl">다크</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="pink" aria-pressed="false"><span class="tp-ico" aria-hidden="true">🌸</span><span class="tp-lbl">핑크</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="mint" aria-pressed="false"><span class="tp-ico" aria-hidden="true">🌿</span><span class="tp-lbl">민트</span><span class="tp-check" aria-hidden="true">✓</span></button>
+            <div class="thm-grid" role="group" aria-label="테마 선택">
+            <button type="button" class="thm" data-theme="light" aria-pressed="true"><span class="tp-lbl">아이보리</span><span class="tp-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="thm" data-theme="dark" aria-pressed="false"><span class="tp-lbl">다크</span><span class="tp-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="thm" data-theme="pink" aria-pressed="false"><span class="tp-lbl">핑크</span><span class="tp-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="thm" data-theme="mint" aria-pressed="false"><span class="tp-lbl">민트</span><span class="tp-check" aria-hidden="true">✓</span></button>
+            </div>
+            <div class="tp-custom" id="tpCustom">
+              <label class="tp-custom-lbl" for="tpCustomColor"><span class="tp-custom-ico" aria-hidden="true">🎨</span><span id="tpCustomLbl">내 테마 색</span></label>
+              <input type="color" class="tp-color" id="tpCustomColor" value="#0F1F33" aria-label="내 테마 색" title="내 테마 색">
+              <button type="button" class="tp-color-reset" id="tpCustomReset">기본색 복원</button>
+            </div>
             <div class="tp-order" id="tpOrder">
               <div class="tp-title tp-title-order" id="tpOrderTitle">소탭 메뉴 순서</div>
               <div class="tp-order-hint" id="tpOrderHint">↑ ↓ 로 순서를 바꿔요 · 자동 저장</div>
@@ -2560,7 +2753,7 @@ header.top{border-bottom:1px solid var(--hdr-line);padding-bottom:9px}
 (function(){
   /* ── 🎨 4색 테마 (화이트 · 다크 · 핑크 · 민트) · localStorage['usan_theme'] ── */
   var THEMES = ['light', 'dark', 'pink', 'mint'];
-  var THEME_BG = { light: '#FAF8F3', dark: '#0b1420', pink: '#fff3f7', mint: '#effaf5' };
+  var THEME_BG = { light: '#FAF7F0', dark: '#0b1420', pink: '#fff3f7', mint: '#effaf5' };
   function applyTheme(t, save){
     if (THEMES.indexOf(t) < 0) t = 'light';
     document.documentElement.setAttribute('data-theme', t);
@@ -2569,6 +2762,8 @@ header.top{border-bottom:1px solid var(--hdr-line);padding-bottom:9px}
     });
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEME_BG[t]);
     if (save){ try { localStorage.setItem('usan_theme', t); } catch(e){} }
+    /* 🎨 내 테마 색이 켜져 있으면 새 테마 배경 기준으로 명암 자동 재계산 */
+    try { if (typeof customAccent !== 'undefined' && customAccent && typeof applyCustomAccent === 'function') applyCustomAccent(customAccent, false); else if (typeof syncColorInput === 'function') syncColorInput(); } catch(e){}
   }
   Array.prototype.forEach.call(document.querySelectorAll('.thm'), function(b){
     b.addEventListener('click', function(){ applyTheme(b.getAttribute('data-theme'), true); });
@@ -2577,6 +2772,85 @@ header.top{border-bottom:1px solid var(--hdr-line);padding-bottom:9px}
   var bootTheme = 'light';
   try { var ts = localStorage.getItem('usan_theme'); if (THEMES.indexOf(ts) >= 0) bootTheme = ts; } catch(e){}
   applyTheme(bootTheme, false);
+
+  /* ── 🎨 #40917: 내 테마 색 — 메인 전용 커스텀 포인트 컬러 · localStorage['usannote_main_custom_accent_v1'] (지도/PDF와 분리) ── */
+  var CUSTOM_ACCENT_LS = 'usannote_main_custom_accent_v1';
+  var customAccent = null;
+  var CUSTOM_LBL = { ko:['내 테마 색','기본색 복원'], en:['My theme color','Reset'], ja:['テーマ色','既定色に戻す'], 'zh-TW':['我的主題色','還原預設色'], 'zh-CN':['我的主题色','恢复默认色'] };
+  function _cHex2Rgb(h){ h = String(h || '').replace('#',''); if (h.length === 3) h = h[0]+h[0]+h[1]+h[1]+h[2]+h[2]; if (!/^[0-9a-fA-F]{6}$/.test(h)) return null; return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)]; }
+  function _cRgb2Hex(c){ return '#' + c.map(function(x){ var v = Math.max(0, Math.min(255, Math.round(x))); return (v < 16 ? '0' : '') + v.toString(16); }).join(''); }
+  function _cMix(a, b, t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+  function _cLum(c){ var f = function(v){ v /= 255; return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }; return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2]); }
+  function _cCr(a, b){ var l1 = _cLum(a), l2 = _cLum(b); if (l1 < l2){ var t = l1; l1 = l2; l2 = t; } return (l1+0.05)/(l2+0.05); }
+  function _cWorst(c, bgs){ var w = 99; for (var i = 0; i < bgs.length; i++) w = Math.min(w, _cCr(c, bgs[i])); return w; }
+  function _cEnsure(fg, bgs, min, toward){
+    if (_cWorst(fg, bgs) >= min) return fg;
+    for (var t = 0.05; t <= 1.001; t += 0.05){ var c = _cMix(fg, toward, Math.min(1, t)); if (_cWorst(c, bgs) >= min) return c; }
+    return toward;
+  }
+  function _cResolve(cssVal){
+    try {
+      var d = document.createElement('span'); d.style.cssText = 'position:absolute;left:-9999px;top:-9999px;color:';
+      d.style.color = cssVal; document.body.appendChild(d);
+      var c = getComputedStyle(d).color; document.body.removeChild(d);
+      var m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null;
+      var p = m[1].split(',').map(parseFloat); return [p[0], p[1], p[2]];
+    } catch(e){ return null; }
+  }
+  function applyCustomAccent(hex, persist){
+    var root = document.documentElement;
+    var rgb = _cHex2Rgb(hex);
+    if (!rgb) return false;
+    customAccent = _cRgb2Hex(rgb);
+    var bodyBg = _cResolve('var(--bg)') || [250,247,240];
+    var cardBg = _cResolve('var(--card)') || [255,255,255];
+    var softBg = _cResolve('var(--soft)') || [242,238,228];
+    var isDark = _cLum(bodyBg) < 0.25;
+    var white = [255,255,255], charcoal = [17,24,35];
+    var toward = isDark ? white : [0,0,0];
+    var ac = _cEnsure(rgb, [bodyBg, cardBg, softBg], 4.5, toward);
+    var ink = _cCr(white, rgb) >= _cCr(charcoal, rgb) ? white : charcoal;
+    var soft = isDark ? _cMix(rgb, cardBg, 0.78) : _cMix(rgb, white, 0.86);
+    var softInk = _cEnsure(_cMix(rgb, isDark ? white : charcoal, 0.12), [soft, cardBg], 4.5, toward);
+    var softBd = _cMix(rgb, soft, 0.45);
+    root.style.setProperty('--ua-ac', _cRgb2Hex(ac));
+    root.style.setProperty('--ua-ac-solid', _cRgb2Hex(rgb));
+    root.style.setProperty('--ua-ac-ink', _cRgb2Hex(ink));
+    root.style.setProperty('--ua-ac-soft', _cRgb2Hex(soft));
+    root.style.setProperty('--ua-ac-soft-ink', _cRgb2Hex(softInk));
+    root.style.setProperty('--ua-ac-soft-bd', _cRgb2Hex(softBd));
+    root.setAttribute('data-ua-accent', '1');
+    if (persist){ try { localStorage.setItem(CUSTOM_ACCENT_LS, customAccent); } catch(e){} }
+    var ci = document.getElementById('tpCustomColor'); if (ci) ci.value = customAccent;
+    var rs = document.getElementById('tpCustomReset'); if (rs) rs.disabled = false;
+    return true;
+  }
+  function resetCustomAccent(){
+    var root = document.documentElement;
+    customAccent = null;
+    root.removeAttribute('data-ua-accent');
+    ['--ua-ac','--ua-ac-solid','--ua-ac-ink','--ua-ac-soft','--ua-ac-soft-ink','--ua-ac-soft-bd'].forEach(function(k){ root.style.removeProperty(k); });
+    try { localStorage.removeItem(CUSTOM_ACCENT_LS); } catch(e){}
+    syncColorInput();
+    var rs = document.getElementById('tpCustomReset'); if (rs) rs.disabled = true;
+  }
+  function syncColorInput(){
+    var ci = document.getElementById('tpCustomColor'); if (!ci) return;
+    if (customAccent){ ci.value = customAccent; return; }
+    var ac = _cResolve('var(--accent)'); if (ac) ci.value = _cRgb2Hex(ac);
+  }
+  (function initCustomAccent(){
+    var saved = null; try { saved = localStorage.getItem(CUSTOM_ACCENT_LS); } catch(e){}
+    var ci = document.getElementById('tpCustomColor');
+    if (ci){
+      ci.addEventListener('input', function(){ applyCustomAccent(ci.value, true); });
+      ci.addEventListener('change', function(){ applyCustomAccent(ci.value, true); });
+    }
+    var rs = document.getElementById('tpCustomReset');
+    if (rs) rs.addEventListener('click', function(){ resetCustomAccent(); });
+    if (saved && _cHex2Rgb(saved)) applyCustomAccent(saved, false); else syncColorInput();
+    var rs2 = document.getElementById('tpCustomReset'); if (rs2) rs2.disabled = !customAccent;
+  })();
 
   /* ── 🌐 4개국어 (ko · en · ja · zh-TW) — localStorage['usan_lang'] + navigator.language 자동 감지 ── */
   var UI = {"ko": {"more": "자세히 ▾", "close": "접기 ▴", "listen": "▶ 바로 듣기", "listenClose": "▲ 접기", "title": "우산노트 — 역사·경제 인터랙티브 지도", "desc": "쏟아지는 정보, 꼭 필요한 것만 걸러내는 우산. 한국사·세계사·종교·경제의 흐름을 인터랙티브 지도와 음성 해설로 한눈에.", "brand": "우산노트", "brandHome": "우산노트 홈", "gearAria": "언어·테마 설정", "closeX": "닫기", "listenAbout": "🔊 음성으로 듣기", "stopAbout": "⏸ 정지", "themeAria": "테마 설정", "langAria": "언어 선택", "orderTitle": "소탭 메뉴 순서", "orderHint": "↑ ↓ 순서 · ☑ 표시/숨김 · 자동 저장", "orderReset": "↺ 기본순 복원", "orderUp": "위로 이동", "orderDown": "아래로 이동", "orderSaved": "메뉴 순서를 저장했어요", "orderResetDone": "기본순으로 되돌렸어요", "reportBtn": "오류 제보", "reportAria": "지도·페이지 오류 제보", "reportSoon": "전용 제보 창구 준비 중입니다", "orderShow": "소탭 바에 표시", "orderShown": "소탭을 다시 표시했어요", "orderHidden": "소탭을 숨겼어요", "orderFixed": "항상 표시 (고정)"}, "en": {"more": "Details ▾", "close": "Close ▴", "listen": "▶ Listen", "listenClose": "▲ Close", "title": "Usan Note — Interactive maps of history & economy", "desc": "Usan Note filters the noise and keeps only what matters. Korean history, world history, religion and the story of money, seen at a glance through interactive maps and audio guides.", "brand": "Usan Note", "brandHome": "Usan Note home", "gearAria": "Language & theme", "closeX": "Close", "listenAbout": "🔊 Listen", "stopAbout": "⏸ Stop", "themeAria": "Theme settings", "langAria": "Language", "orderTitle": "Sub-tab order", "orderHint": "↑ ↓ order · ☑ show/hide · auto-saved", "orderReset": "↺ Restore default order", "orderUp": "Move up", "orderDown": "Move down", "orderSaved": "Menu order saved", "orderResetDone": "Restored the default order", "reportBtn": "Report an error", "reportAria": "Report an error on this page", "reportSoon": "The dedicated report channel is coming soon", "orderShow": "Show on the sub-tab bar", "orderShown": "Sub-tab shown again", "orderHidden": "Sub-tab hidden", "orderFixed": "Always shown (fixed)"}, "ja": {"more": "詳細 ▾", "close": "閉じる ▴", "listen": "▶ 今すぐ聴く", "listenClose": "▲ 閉じる", "title": "Usan Note — 歴史・経済のインタラクティブマップ", "desc": "必要なものだけ、すっきり。韓国史・世界史・宗教・お金の歴史を、インタラクティブマップと音声ガイドで一目で。", "brand": "Usan Note", "brandHome": "Usan Note ホーム", "gearAria": "言語・テーマ設定", "closeX": "閉じる", "listenAbout": "🔊 音声で聴く", "stopAbout": "⏸ 停止", "themeAria": "テーマ設定", "langAria": "言語選択", "orderTitle": "サブタブの並び順", "orderHint": "↑ ↓ 順序 · ☑ 表示/非表示 · 自動保存", "orderReset": "↺ デフォルト順に戻す", "orderUp": "上へ移動", "orderDown": "下へ移動", "orderSaved": "並び順を保存しました", "orderResetDone": "デフォルト順に戻しました", "reportBtn": "エラー報告", "reportAria": "このページのエラーを報告", "reportSoon": "専用の報告窓口は準備中です", "orderShow": "サブタブに表示", "orderShown": "サブタブを再表示しました", "orderHidden": "サブタブを非表示にしました", "orderFixed": "常に表示（固定）"}, "zh-TW": {"more": "詳情 ▾", "close": "收起 ▴", "listen": "▶ 立即聆聽", "listenClose": "▲ 收起", "title": "Usan Note — 歷史・經濟互動地圖", "desc": "只留下真正需要的重點。韓國史、世界史、宗教與金錢的歷史，透過互動地圖與 語音導覽一眼看懂。", "brand": "Usan Note", "brandHome": "Usan Note 首頁", "gearAria": "語言與主題設定", "closeX": "關閉", "listenAbout": "🔊 語音聆聽", "stopAbout": "⏸ 停止", "themeAria": "主題設定", "langAria": "語言選擇", "orderTitle": "子分頁順序", "orderHint": "↑ ↓ 順序 · ☑ 顯示/隱藏 · 自動儲存", "orderReset": "↺ 還原預設順序", "orderUp": "上移", "orderDown": "下移", "orderSaved": "已儲存分頁順序", "orderResetDone": "已還原預設順序", "reportBtn": "回報錯誤", "reportAria": "回報此頁面的錯誤", "reportSoon": "專用回報管道準備中", "orderShow": "在子分頁列顯示", "orderShown": "已重新顯示子分頁", "orderHidden": "已隱藏子分頁", "orderFixed": "固定顯示"}, "zh-CN": {"more": "详情 ▾", "close": "收起 ▴", "listen": "▶ 立即聆听", "listenClose": "▲ 收起", "title": "Usan Note — 历史・经济交互地图", "desc": "只留下真正需要的重点。韩国史、世界史、宗教与金钱的历史，通过交互地图与 语音导览一眼看懂。", "brand": "Usan Note", "brandHome": "Usan Note 首页", "gearAria": "语言与主题设置", "closeX": "关闭", "listenAbout": "🔊 语音聆听", "stopAbout": "⏸ 停止", "themeAria": "主题设置", "langAria": "语言选择", "orderTitle": "子标签顺序", "orderHint": "↑ ↓ 顺序 · ☑ 显示/隐藏 · 自动保存", "orderReset": "↺ 还原默认顺序", "orderUp": "上移", "orderDown": "下移", "orderSaved": "已保存标签顺序", "orderResetDone": "已还原默认顺序", "reportBtn": "回报错误", "reportAria": "回报此页面的错误", "reportSoon": "专用回报渠道准备中", "orderShow": "在子标签列显示", "orderShown": "已重新显示子标签", "orderHidden": "已隐藏子标签", "orderFixed": "固定显示"}};
@@ -2778,6 +3052,15 @@ header.top{border-bottom:1px solid var(--hdr-line);padding-bottom:9px}
       var v = (lang === 'ko') ? null : dict[key];
       el.innerHTML = (v !== undefined && v !== null) ? v : src;
     });
+    /* 📝 #40823: 요약 박스(→·—··) 줄바꿈 조각을 언어 적용 직후 다시 정돈 */
+    try { if (typeof tidySummaryScope === 'function') tidySummaryScope(document); } catch(e){}
+    /* 🎨 #40917: 내 테마 색 컨트롤 라벨 5개국어 */
+    try {
+      var cl = CUSTOM_LBL[lang] || CUSTOM_LBL.ko;
+      var clb = document.getElementById('tpCustomLbl'); if (clb) clb.textContent = cl[0];
+      var crb = document.getElementById('tpCustomReset'); if (crb) crb.textContent = cl[1];
+      var cci = document.getElementById('tpCustomColor'); if (cci){ cci.setAttribute('aria-label', cl[0]); cci.title = cl[0]; }
+    } catch(e){}
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', LANG_HTML[lang]);
     document.title = UI[lang].title;
@@ -3283,6 +3566,8 @@ header.top{border-bottom:1px solid var(--hdr-line);padding-bottom:9px}
       detail.hidden = !open;
       more.setAttribute('aria-expanded', open ? 'true' : 'false');
       more.textContent = accMoreLabel(open);
+      /* 펼칠 때 실제 폭으로 요약 박스 줄바꿈 조각 재정돈 */
+      if (open){ try { if (typeof tidySummaryScope === 'function') tidySummaryScope(detail); } catch(e){} }
       if (!open){
         /* 접힐 때 재생 중인 영상·오디오 일시정지 + 열린 강의 플레이어 닫기(재생 위치 유지) */
         Array.prototype.forEach.call(detail.querySelectorAll('video, audio'), function(m){
@@ -3503,7 +3788,14 @@ header.top{border-bottom:1px solid var(--hdr-line);padding-bottom:9px}
     for (var i = 0; i < btns.length; i++){
       var on = isBookmarked(btns[i].getAttribute('data-bm'));
       btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      /* ⭐ #40815: 찜한 카드 자체에 골드 좌측 바 + 옅은 배경 강조 */
+      var card = btns[i].closest ? btns[i].closest('.card.acc.c34') : null;
+      if (card){ if (on) card.classList.add('is-fav'); else card.classList.remove('is-fav'); }
     }
+    /* ⭐ 찜한 지도가 1개 이상이면 상단 둥근 별 필터 버튼에 골드 테두리·점 힌트 */
+    var has = bookmarks.length > 0;
+    var fvs = document.querySelectorAll('.fav-btn[data-fav-toggle]');
+    for (var k = 0; k < fvs.length; k++){ if (has) fvs[k].classList.add('has-fav'); else fvs[k].classList.remove('has-fav'); }
     applyFilter('all');
   }
   document.addEventListener('click', function(e){
@@ -3513,13 +3805,63 @@ header.top{border-bottom:1px solid var(--hdr-line);padding-bottom:9px}
       e.preventDefault(); e.stopPropagation();
       var key = b.getAttribute('data-bm');
       var ix = bookmarks.indexOf(key);
-      if (ix >= 0) bookmarks.splice(ix, 1); else bookmarks.push(key);
+      if (ix >= 0) bookmarks.splice(ix, 1); else {
+        bookmarks.push(key);
+        /* ⭐ #40815: 별이 톡 튀어오르는 0.2s 팝 애니메이션 */
+        b.classList.remove('bm-pop'); void b.offsetWidth; b.classList.add('bm-pop');
+        setTimeout(function(){ b.classList.remove('bm-pop'); }, 280);
+      }
       saveBookmarks(); bmSync();
       var L = uxLbl();
       showSiteToast(ix >= 0 ? L.bmRemoved : L.bmAdded);
       return;
     }
   });
+  /* ── 📝 #40823: '자세히 ▾' 요약 박스 줄바꿈 정돈 — '→'·'—'·'·'·'+' 단위로 nowrap 조각을 묶어 화살표가 혼자 한 줄에 남지 않게 (전 카드 공통) ── */
+  var sumCtx = null;
+  function sumTextW(el, txt){
+    try {
+      if (!sumCtx) sumCtx = document.createElement('canvas').getContext('2d');
+      var cs = getComputedStyle(el);
+      sumCtx.font = (cs.fontWeight || '600') + ' ' + (cs.fontSize || '13px') + ' ' + (cs.fontFamily || 'sans-serif');
+      if ('letterSpacing' in sumCtx) sumCtx.letterSpacing = cs.letterSpacing || '0px';
+      return sumCtx.measureText(txt).width;
+    } catch(e){ return 0; }
+  }
+  function sumEsc(t){ return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function tidySummaryScope(root){
+    var els = (root || document).querySelectorAll('.d-flow, .d-scope, .d-points li');
+    for (var i = 0; i < els.length; i++){
+      var el = els[i];
+      var raw = el.textContent.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+      if (!raw) continue;
+      var avail = 0;
+      if (el.clientWidth > 0){
+        var pcs = getComputedStyle(el);
+        avail = el.clientWidth - (parseFloat(pcs.paddingLeft) || 0) - (parseFloat(pcs.paddingRight) || 0);
+      }
+      if (!avail || avail <= 0){
+        var vw = Math.min(document.documentElement.clientWidth || window.innerWidth || 390, 796);
+        avail = Math.min(760, vw - 36) - 26 - 22 - (el.tagName === 'LI' ? 18 : 0);
+      }
+      var items = raw.split('→').map(function(t){ return t.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''); }).filter(function(t){ return t.length > 0; });
+      var units = [];
+      for (var k = 0; k < items.length; k++){
+        var segs = items[k].split(/\s+(?=[—·+]\s)/).map(function(t){ return t.replace(/^\s+|\s+$/g, ''); }).filter(function(t){ return t.length > 0; });
+        if (!segs.length) continue;
+        if (k < items.length - 1) segs[segs.length - 1] += ' →';
+        for (var q = 0; q < segs.length; q++) units.push(segs[q]);
+      }
+      if (!units.length) continue;
+      var out = [];
+      for (var u = 0; u < units.length; u++){
+        var w = sumTextW(el, units[u]);
+        var cls = (w > 0 && w <= avail - 4) ? 'sum-n' : 'sum-w';
+        out.push('<span class="' + cls + '">' + sumEsc(units[u]) + '</span>');
+      }
+      el.innerHTML = out.join(' ');
+    }
+  }
   function closeFilterPops(){
     var pops = document.querySelectorAll('.filter-pop:not([hidden])');
     for (var i = 0; i < pops.length; i++){
