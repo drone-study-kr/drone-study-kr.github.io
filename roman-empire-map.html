@@ -913,6 +913,8 @@ html.cap-off .side{ pointer-events:none; }
 .tg-pill.tg-grid{ display:grid; grid-template-columns:1fr 1fr; gap:4px; border-radius:18px; padding:5px 6px; }
 .tg-pill.tg-grid .tg-grip{ display:none; }
 .tg-pill.tg-grid .tgb{ justify-content:space-between; }
+/* 한자권 자막(zh/ja)은 단어 중간 끊김 규칙 대신 자연 줄바꿈으로 꽉 차게 */
+#card[lang="zh-CN"], #card[lang="zh-CN"] *, #card[lang="zh-TW"], #card[lang="zh-TW"] *, #card[lang="ja"], #card[lang="ja"] *{ word-break: normal; }
 /* 자막 OFF용 앱 하단 여백(알약 높이만큼) */
 html:not(.ux-fs) .app{ padding-bottom: calc(var(--dockh, 130px) + var(--tg-pad, 0px) + env(safe-area-inset-bottom, 0px) + 12px); }
 
@@ -1497,6 +1499,7 @@ function renderCard(){
     }
   }
   var card = $('#card');
+  card.setAttribute('lang', I18N.cap || I18N.ui || 'ko');
   card.innerHTML = h;
   card.classList.remove('pop'); void card.offsetWidth; card.classList.add('pop');
   $$('#card .pchip').forEach(function(b){
