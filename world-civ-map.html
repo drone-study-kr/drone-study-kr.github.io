@@ -530,7 +530,7 @@ html.voc-off .voc-panel{ opacity:0 !important; pointer-events:none !important; t
 .tg-pill .tgb b{ font-weight:800; }
 .tg-pill .tgb[aria-pressed="true"]{ border-color:var(--gold); color:var(--gold); background:rgba(253,224,71,.12); }
 .tg-pill .tgb[aria-pressed="false"]{ color:var(--dim2); background:rgba(255,255,255,.03); }
-html.tgl-idle .tg-pill{ opacity:0 !important; pointer-events:none !important; }
+/* 2026-12-28: 토글 줄만 따로 사라지던 tgl-idle 제거 — 자동 숨김은 #gvFooter 전체가 한 몸으로 */
 
 /* ── 전체화면 상단 좌측 제목 박스 (#39952/#39960) ── */
 .gold-chip{ display:none; position:fixed; z-index:9550;
@@ -1111,7 +1111,8 @@ html.gv2 #gvAlphaRow{ display:none; }
   html:not(.ux-fs) .gold-footer .dock > .prog{ margin:0 2px 1px; }
   html:not(.ux-fs) .gold-footer .dock-in{ padding-top:1px; gap:4px; }
   html:not(.ux-fs) .gold-footer .mini-bar{ height:46px; padding:2px 0 0; }
-  body.collapsed .gold-footer .tg-pill, body.collapsed .gold-footer #gvAlphaRow{ display:none !important; }
+  body.collapsed .gold-footer #gvAlphaRow{ display:none !important; }
+  html.ux-fs body.collapsed .gold-footer .tg-pill{ display:none !important; }
   html.gv2:not(.ux-fs) .app{ padding-bottom: calc(var(--gv-footer-h, 150px) + 14px + env(safe-area-inset-bottom, 0px)) !important; }
 }
 
@@ -1283,6 +1284,39 @@ html.ux-fs.ux-land.land-ccw #landWrap{ transform:translateY(var(--ux-vh, 100dvh)
   .ctl-line.gv-bar > #gvPlay{ font-size:17px !important; }
   .ctl-line.gv-bar > #docentRateBtn{ font-size:10.5px !important; }
   .ctl-line.gv-bar > #dockCollapseBtn, .ctl-line.gv-bar > #fsClose2{ padding:0 7px !important; font-size:10.5px !important; }
+}
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-28 4차 패치 — ① 투명도 슬라이더 최우선(드래그 보호) ② 하단 자동 숨김 통일
+   ③ 접힘 = 투명도 줄만 숨김(4토글 유지) ④ 우측 끝선 정렬
+   ══════════════════════════════════════════════════════════════════════════ */
+/* ① 하단 독(#gvFooter)은 항상 최상단 — 플로팅 패널(단어집·연표·범례 z180)보다 위(z190)라 슬라이더 터치를 뺏기지 않는다 */
+html.gv2 #gvFooter{ z-index:190 !important; }
+/* ② 창 투명도 슬라이더: 좌우 드래그 전용 · 우측 100% 라벨은 패딩·정렬 보강, 라벨은 터치를 가로채지 않음 */
+#gvAlphaRow{ padding:0 5px 0 4px; }
+#gvAlphaRow .gv-albl, #gvAlphaRow output{ pointer-events:none; }
+#gvAlphaRow output{ min-width:40px; text-align:right; }
+#gvAlphaRow input[type="range"], .voc-alpha{ touch-action:pan-x !important; pointer-events:auto !important; }
+/* ③ 자동 숨김: 일반·전체화면 모두 #gvFooter 전체(토글 줄+투명도 줄+연도 칩+재생바)가 한 몸으로 스르륵 페이드아웃 — 1탭에 함께 복귀
+   (자막 ON 이면 #gvCap 자막 바는 그대로 유지) */
+html.gv2 #gvFooter{ transition:opacity .32s ease, transform .32s var(--rome-ease); }
+html.gv2.ux-idle:not(.ux-fs) #gvFooter{ opacity:0 !important; pointer-events:none !important; transform:translateY(10px); }
+html.gv2.ux-idle #gvFooter *{ pointer-events:none !important; }
+html.gv2.ux-idle:not(.ux-fs) .gv-chip, html.gv2.ux-idle:not(.ux-fs) .gv-edge{ opacity:0 !important; pointer-events:none !important; }
+html.ux-fs.gv2.ux-idle .dock, html.ux-fs.gv2.ux-idle .tg-pill, html.ux-fs.gv2.ux-idle .gold-side,
+html.ux-fs.gv2.ux-idle .gold-chip, html.ux-fs.gv2.ux-idle #fsWm{ opacity:0 !important; pointer-events:none !important; transition:opacity .32s ease !important; }
+/* ④ 접힘(▾ 접기 → ▴ 펼치기) — 일반 모드: 연표·단어집·범례·자막 4토글 줄은 그대로 유지,
+   숨기는 것은 창 투명도 줄(+ 연도 칩·진행선)만. 전체화면의 기존 미니 바 접힘은 그대로 둔다 */
+@media (max-width:959px){
+  html.gv2:not(.ux-fs) body.collapsed .gold-footer .tg-pill{ display:flex !important; }
+  html.gv2:not(.ux-fs) body.collapsed .gold-footer #gvAlphaRow{ display:none !important; }
+  html.gv2:not(.ux-fs) body.collapsed .mini-bar{ display:none !important; }
+  html.gv2:not(.ux-fs) body.collapsed .dock{ padding:0 !important; background:transparent !important; border:0 !important; box-shadow:none !important; }
+  html.gv2:not(.ux-fs) body.collapsed .dock-in{ display:flex !important; flex-direction:column; gap:4px; max-height:460px !important; opacity:1 !important; transform:none !important; pointer-events:auto !important; padding-top:1px !important; overflow:visible !important; }
+  html.gv2:not(.ux-fs) body.collapsed .dock #steps{ display:none !important; }
+  html.gv2:not(.ux-fs) body.collapsed .dock > .prog{ opacity:0 !important; }
+  html.gv2:not(.ux-fs) body.collapsed .dock .dock-grip{ display:none !important; }
 }
 
 </style>
@@ -2242,7 +2276,7 @@ function syncSpeechState(){
   var ab = document.getElementById('docentAllBtn'); if (ab) ab.addEventListener('click', toggleAll);
   var sb = document.getElementById('docentRateBtn'); if (sb) sb.addEventListener('click', cycleRate);
   var cb = document.getElementById('dockCollapseBtn'); if (cb) cb.addEventListener('click', function(){
-    document.body.classList.add('collapsed'); fitLayout();
+    if (document.documentElement.classList.contains('ux-fs')) document.body.classList.add('collapsed'); else document.body.classList.toggle('collapsed'); fitLayout();
   });
   var rs = document.getElementById('dockRestoreBtn'); if (rs) rs.addEventListener('click', function(){
     document.body.classList.remove('collapsed'); fitLayout();
@@ -2334,7 +2368,8 @@ document.addEventListener('keydown', function(ev){
 function fitLayout(){
   var dock = $('#dock'); if (!dock) return;
   var collapsed = document.body.classList.contains('collapsed');
-  document.documentElement.style.setProperty('--dockh', (collapsed ? 44 : dock.offsetHeight) + 'px');
+  var gvFtF = document.getElementById('gvFooter');
+  document.documentElement.style.setProperty('--dockh', ((gvFtF && gvFtF.offsetHeight > 4) ? gvFtF.offsetHeight : (collapsed ? 44 : dock.offsetHeight)) + 'px');
   var mb = $('#mapbox'), sc = $('.stage-col'); if (!mb || !sc) return;
   var S = SCENES[Math.max(0, cur)], vbS = (S && S.vb) || [0, 0, 1000, 520];
   var asp = vbS[3] / vbS[2];
@@ -2398,7 +2433,7 @@ window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; }
   } };
 })();
 </script>
-<script src="assets/map-ux.js?v=1227d" defer></script>
+<script src="assets/map-ux.js?v=1228a" defer></script>
 <script id="rome-gold-js">
 /* ═══════════════════════════════════════════════════════════════════
    🏛️ 로마 제국 — 황금 틀 UX 스크립트 (roman-empire-map.html 전용)
@@ -2709,8 +2744,13 @@ ready(function(){
   /* #3 현재 스테이지 안쪽 경계(하단 독 위까지) — 모든 플로팅 패널·칩·엣지 탭 자동 클램핑용 */
   function stageLimits(){
     var W = VW(), H = VH(), l = 4, t = 4, r = W - 4, b = H - 4;
+    /* 2026-12-28: 일반 모드에서는 #gvFooter(토글 줄+투명도 줄+독) 바깥 위쪽까지만 — 패널이 하단 바를 덮지 않게 */
+    var ftEl = document.getElementById('gvFooter');
     var dkEl = document.getElementById('dock');
-    if (dkEl){
+    var ft = (ftEl && !isFs()) ? stageRect(ftEl) : null;
+    if (ft && ft.height > 4 && ft.top > 24 && ft.top < H){
+      b = Math.min(b, ft.top - 8);
+    } else if (dkEl){
       var dr = stageRect(dkEl);
       if (dr.height > 4 && dr.top > 24 && dr.top < H) b = Math.min(b, dr.top - 4);
     }
@@ -2818,7 +2858,8 @@ ready(function(){
     var vw = VW(), vh = VH();
     var flow = isFlow();
     var dockEl = document.getElementById('dock');
-    if (dockEl && !isFs()) root.style.setProperty('--dockh', (body.classList.contains('collapsed') ? Math.max(52, dockEl.offsetHeight) : dockEl.offsetHeight) + 'px');
+    var gvFtL = document.getElementById('gvFooter');
+    if (dockEl && !isFs()) root.style.setProperty('--dockh', ((gvFtL && gvFtL.offsetHeight > 4) ? gvFtL.offsetHeight : (body.classList.contains('collapsed') ? Math.max(52, dockEl.offsetHeight) : dockEl.offsetHeight)) + 'px');
     fitPillWidth(vw);
     /* 1) 전용 토글 스위치 알약 */
     var tgw = tgPill.offsetWidth, tgh = tgPill.offsetHeight;
@@ -2936,6 +2977,7 @@ ready(function(){
   function makeDrag(panel, handle, key, label){
     var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, lastTap = 0, lx = 0, ly = 0;
     handle.addEventListener('pointerdown', function(e){
+      if (window.isSliderDragging) return; /* 2026-12-28: 창 투명도 슬라이더 드래그 중에는 패널 드래그/도킹 무시 */
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target && e.target.closest && e.target.closest('button, input, a, select, label')) return;
       dragging = true; pid = e.pointerId; moved = false;
@@ -3012,6 +3054,7 @@ ready(function(){
   function initTimelineDrag(){
     var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, lastTap = 0, lx = 0, ly = 0, flowDrag = false, dockIdx = -1;
     tlTop.addEventListener('pointerdown', function(e){
+      if (window.isSliderDragging) return; /* 2026-12-28: 슬라이더 드래그 보호 */
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target && e.target.closest && e.target.closest('button, input, a, select, label')) return;
       dragging = true; pid = e.pointerId; moved = false; flowDrag = isFlow(); dockIdx = -1; tlDragging = false;
@@ -3158,6 +3201,7 @@ ready(function(){
     if (!legendEl) return;
     var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
     legendEl.addEventListener('pointerdown', function(e){
+      if (window.isSliderDragging) return; /* 2026-12-28: 슬라이더 드래그 보호 */
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target && e.target.closest && e.target.closest('button, input, a, select, label')) return;
       if (!legendIsFixed()) return;
@@ -3320,12 +3364,14 @@ ready(function(){
     if (!needPack && !PACKS){
       if (ROME.setI18n) ROME.setI18n({ ui: 'ko', cap: effCapLang(), cap2: effCapLang2() });
       renderVocab(); renderChip(); refreshLabels(); scheduleLayout();
+      try { gvCapUpdate(); } catch (e) {}
       return;
     }
     loadPacks().then(function(packs){
       if (lang !== code) return;
       if (ROME.setI18n) ROME.setI18n({ packs: packs || undefined, ui: (code === 'ko' ? 'ko' : code), cap: effCapLang(), cap2: effCapLang2() });
       renderVocab(); renderChip(); refreshLabels(); scheduleLayout();
+      try { gvCapUpdate(); } catch (e) {}
     });
   }
   function buildCapSelects(){
@@ -3481,12 +3527,19 @@ ready(function(){
   function setLang(code, save){
     if (!T[code]) code = 'ko';
     lang = code;
+    /* 2026-12-28: KO 를 고르면 자막 언어·보조 자막 설정도 KO 로 되돌린다 — 남아 있던 '자막 언어 EN' 설정 때문에
+       KO 인데 #gvCap 자막과 장면 카드가 영문으로 나오던 버그 수정 (KO = 100% 한국어 복원) */
+    if (code === 'ko'){
+      capLangPref = ''; capLang2Pref = '';
+      try { localStorage.removeItem(LS_CAP_LANG); localStorage.removeItem(LS_CAP_LANG2); } catch (e) {}
+    }
     if (save){ try { localStorage.setItem(LS_LANG, code); } catch (e) {} }
     root.setAttribute('lang', code);
     document.title = T_().docTitle;
     buildLangList(); buildCapSelects();
     scrollFlowToActive(false);
     pushContent();
+    try { setTimeout(function(){ gvCapUpdate(); }, 0); } catch (e) {}
     var dn = $('.pop-note .audio-line', langPop); if (dn) dn.textContent = T_().audioNote;
     layoutPanels();
   }
@@ -3546,7 +3599,9 @@ ready(function(){
     if (dockGrip) dockGrip.setAttribute('aria-label', t.dockPosAria);
     var codes = [['gLang', t.langShort ? '' : ''], ['sLang', ''], ['hLang', ''], ['mLang', '']];
     [['gLangCode', langShort(lang)], ['sLangCode', langShort(lang)], ['hLangCode', langShort(lang)], ['mLangCode', langShort(lang)]].forEach(function(p){ var e2 = document.getElementById(p[0]); if (e2) e2.textContent = p[1]; });
-    setB('dockCollapseBtn', 'collapse', t.collapse);
+    var isCollN = body.classList.contains('collapsed') && !isFs();
+    setB('dockCollapseBtn', 'collapse', isCollN ? t.expand : t.collapse);
+    if (dockCollapseBtn){ var dcI = dockCollapseBtn.querySelector('.di'); if (dcI) dcI.textContent = isCollN ? '▴' : '▾'; }
     setB('mExpand', 'expand', t.expand);
     setB('mClose', 'close', t.close);
     setB('fsClose2', 'close', t.close);
@@ -3559,7 +3614,7 @@ ready(function(){
       docentReplayBtn: t.replayAria, tgPill: t.tgAria,
       gTl: tlOn ? t.tlOnToast : t.tlOffToast, sTl: tlOn ? t.tlOnToast : t.tlOffToast, tgTl: tlOn ? t.tlOnToast : t.tlOffToast, mTl: tlOn ? t.tlOnToast : t.tlOffToast,
       gVoc: vocOn ? t.vocOnToast : t.vocOffToast, sVoc: vocOn ? t.vocOnToast : t.vocOffToast, tgVoc: vocOn ? t.vocOnToast : t.vocOffToast, mVoc: vocOn ? t.vocOnToast : t.vocOffToast,
-      dockCollapseBtn: t.collapseAria, tgLg: legendOn ? t.lgOnToast : t.lgOffToast
+      dockCollapseBtn: (body.classList.contains('collapsed') && !isFs()) ? t.expandAria : t.collapseAria, tgLg: legendOn ? t.lgOnToast : t.lgOffToast
     };
     Object.keys(aria).forEach(function(id){ var e3 = document.getElementById(id); if (e3) e3.setAttribute('aria-label', aria[id]); });
     [gTl, sTl, tgTl, mTl].forEach(function(b){ if (b){ b.setAttribute('aria-checked', tlOn ? 'true' : 'false'); b.setAttribute('aria-pressed', tlOn ? 'true' : 'false'); } });
@@ -3873,7 +3928,11 @@ ready(function(){
   if (mNext) mNext.addEventListener('click', function(){ clickHidden('uxNext'); });
   [mClose, fsClose2].forEach(function(b){ if (b) b.addEventListener('click', function(){ clickHidden('uxClose'); }); });
   if (mExpand) mExpand.addEventListener('click', function(){ body.classList.remove('collapsed'); refreshLabels(); triggerResize(); setTimeout(layoutPanels, 300); });
-  if (dockCollapseBtn) dockCollapseBtn.addEventListener('click', function(){ body.classList.add('collapsed'); refreshLabels(); triggerResize(); setTimeout(layoutPanels, 300); });
+  if (dockCollapseBtn) dockCollapseBtn.addEventListener('click', function(){
+    /* 2026-12-28: 일반 모드 접힘은 투명도 줄만 숨기고 4토글+재생바를 남긴다 → 다시 누르면 펼쳐짐 */
+    /* 토글은 바로 위 bindDocentBar 핸들러가 이미 처리 — 여기서는 라벨·레이아웃만 맞춘다 */
+    refreshLabels(); triggerResize(); setTimeout(layoutPanels, 300);
+  });
   if (gZoomIn) gZoomIn.addEventListener('click', function(){ clickHidden('uxZoomInN'); });
   if (gZoomOut) gZoomOut.addEventListener('click', function(){ clickHidden('uxZoomOutN'); });
   if (gZoomReset) gZoomReset.addEventListener('click', function(){ clickHidden('uxZoomResetN'); });
@@ -4051,8 +4110,9 @@ ready(function(){
     syncLandStage(); syncFlowMode();
   }
 
-  /* ───── 2단계 자동 숨김 (10초 → 15초) ───── */
-  var lastAct = Date.now(), IDLE1 = 10000, IDLE2 = 15000;
+  /* ───── 자동 숨김 통일 (2026-12-28) — 전체화면 4초 · 일반 10초 무터치 시 #gvFooter 전체가 한 몸으로 사라지고 1탭에 함께 복귀 ───── */
+  var lastAct = Date.now(), IDLE_NORMAL = 10000, IDLE_FS = 4000;
+  function idleLimit(){ return isFs() ? IDLE_FS : IDLE_NORMAL; }
   function resetIdle(){
     lastAct = Date.now();
     root.classList.remove('ux-idle', 'tgl-idle');
@@ -4066,15 +4126,14 @@ ready(function(){
     [opPop, langPop].forEach(function(p){ if (p && !p.hidden) open = true; });
     if (open){ lastAct = Date.now(); return; }
     var idle = Date.now() - lastAct;
-    if (idle >= IDLE1 && !root.classList.contains('ux-idle')) root.classList.add('ux-idle');
-    if (idle >= IDLE2 && !root.classList.contains('tgl-idle')) root.classList.add('tgl-idle');
+    if (idle >= idleLimit() && !root.classList.contains('ux-idle')) root.classList.add('ux-idle');
   }, 400);
 
   /* ───── 관찰자 ───── */
   new MutationObserver(function(){ onRootClass(); }).observe(root, { attributes: true, attributeFilter: ['class'] });
   /* map-ux 3초 자동 숨김을 10초로 늦춤: 10초 전에 붙는 ux-idle 은 즉시 제거 */
   new MutationObserver(function(){
-    if (root.classList.contains('ux-idle') && Date.now() - lastAct < IDLE1) root.classList.remove('ux-idle');
+    if (root.classList.contains('ux-idle') && Date.now() - lastAct < idleLimit()) root.classList.remove('ux-idle');
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
 
   window.addEventListener('resize', function(){ syncFlowMode(); scheduleLayout(); setTimeout(layoutPanels, 260); });
@@ -4347,6 +4406,7 @@ ready(function(){
     if (!el) return;
     var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
     el.addEventListener('pointerdown', function(e){
+      if (window.isSliderDragging) return; /* 2026-12-28: 슬라이더 드래그 보호 */
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       dragging = true; pid = e.pointerId; moved = false;
       var r = stageRect(el); ox = r.left; oy = r.top; var pt0 = stagePoint(e); sx = pt0.x; sy = pt0.y;
@@ -4393,7 +4453,7 @@ ready(function(){
   function gvWatchEdge(handle, which){
     if (!handle) return;
     var moved = false, px = 0, py = 0;
-    handle.addEventListener('pointerdown', function(e){ moved = false; px = e.clientX; py = e.clientY; }, true);
+    handle.addEventListener('pointerdown', function(e){ if (window.isSliderDragging) return; moved = false; px = e.clientX; py = e.clientY; }, true);
     handle.addEventListener('pointermove', function(e){ if (Math.hypot(e.clientX - px, e.clientY - py) > 7) moved = true; }, true);
     handle.addEventListener('pointerup', function(){
       if (!moved) return;

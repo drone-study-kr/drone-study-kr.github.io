@@ -644,6 +644,35 @@ window.addEventListener('load', function(){ updateDockh(); updateChip(); syncLab
 setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 250);
 setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
 
+/* ───────────────────────────── ⑦ 창 투명도 슬라이더 드래그 최우선 보호 (2026-12-28) ─────────────────────────────
+   · #gvFooter 안의 투명도 슬라이더(input[type=range])를 끄는 동안 window.isSliderDragging = true (html.ux-slider-drag)
+   · 드래그 중에는 엣지 탭·미니 칩·플로팅 패널(단어집·연표·범례)의 드래그/도킹/스와이프 핸들러가 모두 이벤트를 무시한다
+   · 슬라이더 위에서 시작한 포인터·터치 이벤트는 위쪽(문서 밖)으로 전파하지 않는다 */
+(function sliderPriorityUX(){
+  window.isSliderDragging = false;
+  var clearT = 0;
+  function sliderOf(t){ return (t && t.closest) ? t.closest('#gvFooter input[type="range"], #gvAlphaRow input[type="range"], .voc-alpha') : null; }
+  function start(ev){
+    if (!sliderOf(ev.target)) return;
+    window.isSliderDragging = true;
+    root.classList.add('ux-slider-drag');
+    clearTimeout(clearT);
+  }
+  function end(){
+    if (!window.isSliderDragging) return;
+    clearTimeout(clearT);
+    clearT = setTimeout(function(){ window.isSliderDragging = false; root.classList.remove('ux-slider-drag'); }, 150);
+  }
+  ['pointerdown','touchstart','mousedown'].forEach(function(t){ doc.addEventListener(t, start, { capture: true, passive: true }); });
+  ['pointerup','pointercancel','touchend','touchcancel','mouseup'].forEach(function(t){ doc.addEventListener(t, end, { capture: true, passive: true }); });
+  ['pointerdown','touchstart','mousedown','pointermove','pointerup','touchend','click'].forEach(function(t){
+    doc.addEventListener(t, function(ev){
+      if (sliderOf(ev.target) || window.isSliderDragging) ev.stopPropagation();
+    }, false);
+  });
+  window.USAN_SLIDER_ACTIVE = function(){ return !!window.isSliderDragging; };
+})();
+
 /* ───────────────────────────── ⑥ 엣지 탭 · 미니 칩 손짓 (2026-12-27 4차 · 연표·단어집 공통) ─────────────────────────────
    · 1탭(이동 < 10px) → 해당 패널 즉시 열기/복원
    · 엣지 탭을 안쪽으로 스와이프(왼쪽 탭 → 오른쪽 ≥ 28px · 오른쪽 탭 → 왼쪽 ≥ 28px) → 살짝 따라 나오는 피드백 뒤 패널 꺼내기
@@ -747,8 +776,8 @@ setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
     if (ft){
       var fr = stageRectOf(ft);
       if (fr && fr.height > 4 && fr.width > 4){
-        if (fr.top + fr.height / 2 < H / 2) t = Math.max(t, fr.bottom + 4);   /* 상단 고정 푸터: 아래부터 사용 */
-        else b = Math.min(b, fr.top - 4);                                     /* 하단 고정 푸터: 그 위까지만 사용 */
+        if (fr.top + fr.height / 2 < H / 2) t = Math.max(t, fr.bottom + 8);   /* 상단 고정 푸터: 아래부터 사용 */
+        else b = Math.min(b, fr.top - 8);                                     /* 하단 고정 푸터: 그 위(바깥 여백)까지만 사용 — 슬라이더 줄을 덮지 않게 */
       }
     }
     if (dockElRef && dockGBCR){
@@ -1037,6 +1066,7 @@ setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
   }
 
   function onDown(ev){
+    if (window.isSliderDragging) return; /* 2026-12-28: 창 투명도 슬라이더를 끄는 중에는 엣지 탭·미니 칩 제스처 전면 무시 */
     if (G) return;
     var t = ev.target && ev.target.closest ? ev.target.closest('.gv-edge, .gv-chip') : null;
     if (!t) return;
@@ -1147,6 +1177,7 @@ setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
   doc.addEventListener('pointerup', onUp, true);
   doc.addEventListener('pointercancel', onUp, true);
   doc.addEventListener('touchstart', function(ev){
+    if (window.isSliderDragging) return; /* 2026-12-28: 슬라이더 드래그 보호 */
     var t = ev.target && ev.target.closest ? ev.target.closest('.gv-edge, .gv-chip') : null;
     if (!t) return;
     if (ev.cancelable) ev.preventDefault();
@@ -1157,6 +1188,7 @@ setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
     if (t) ev.preventDefault();
   }, true);
   doc.addEventListener('click', function(ev){
+    if (window.isSliderDragging) return; /* 2026-12-28: 슬라이더 드래그 직후 딸림 클릭 보호 */
     var t = ev.target && ev.target.closest ? ev.target.closest('.gv-edge, .gv-chip') : null;
     if (!t) return;
     if (allowClick) return;
