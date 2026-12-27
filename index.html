@@ -1622,20 +1622,260 @@ html:not([data-lang="ko"]) .brandbot .brand-sub{font-size:10.6px;letter-spacing:
 </style>
 <style id="usan-sns-footer-1227">
 /* ── 🔗 2026-12-27: 푸터 공식 SNS 4종(YouTube · Instagram · Threads · X) — 단색 얇은 라인 아이콘 1줄 (피클/뮤즈 줄 아래 · 낙관 위) ── */
-.foot-sns{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0;padding:0}
-.foot-sns a.fi-sns{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:38px;height:38px;box-sizing:border-box;border-radius:999px;border:1px solid rgba(217,178,95,.36);background:rgba(255,255,255,.04);color:var(--ftr-sub);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:color .18s,border-color .18s,background .18s,box-shadow .18s,transform .1s}
+.foot-sns{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;margin-left:auto;margin-right:auto;padding:0;width:100%;max-width:100%;float:none;position:relative;left:auto;transform:none;box-sizing:border-box}
+.foot-sns a.fi-sns{display:flex;align-items:center;justify-content:center;flex:0 0 auto;width:38px;height:38px;box-sizing:border-box;padding:0;margin:0;border-radius:999px;border:1px solid rgba(217,178,95,.36);background:rgba(255,255,255,.04);color:var(--ftr-sub);text-decoration:none;line-height:0;-webkit-tap-highlight-color:transparent;transition:color .18s,border-color .18s,background .18s,box-shadow .18s,transform .1s}
 .foot-sns a.fi-sns:visited{color:var(--ftr-sub)}
 .foot-sns a.fi-sns svg{display:block;width:19px;height:19px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .foot-sns a.fi-sns.sns-yt .sns-play{fill:currentColor}
 .foot-sns a.fi-sns.sns-th svg{width:17px;height:17px;fill:currentColor;stroke:none}
 .foot-sns a.fi-sns.sns-x svg{width:17.5px;height:17.5px;fill:currentColor;stroke:none}
+/* 2026-12-27: 아이콘 잉크 무게중심 보정 — 각 38px 원 정중앙에 오도록(실측 px) */
+.foot-sns a.fi-sns.sns-yt svg{transform:translate(-0.50px,0)}
+.foot-sns a.fi-sns.sns-ig svg{transform:translate(-0.59px,0)}
+.foot-sns a.fi-sns.sns-th svg{transform:translate(-0.43px,-0.09px)}
+.foot-sns a.fi-sns.sns-x svg{transform:translate(0.33px,-0.22px)}
 .foot-sns a.fi-sns:hover,.foot-sns a.fi-sns:focus-visible{color:var(--ftr-gold-hi);border-color:var(--ftr-gold-hi);background:var(--ftr-chip-hbg);box-shadow:0 0 12px rgba(244,201,93,.24)}
 .foot-sns a.fi-sns:focus-visible{outline:2px solid var(--ftr-gold-hi);outline-offset:2px}
 .foot-sns a.fi-sns:active{transform:translateY(1px)}
 @media (prefers-reduced-motion:reduce){.foot-sns a.fi-sns{transition:none}}
+/* 2026-12-27: 푸터 3알약 버튼(홈 화면에 추가 · 공유하기 · 오류 제보) 앞쪽 단색 얇은 라인 아이콘 */
+.foot-acts .report-link{gap:5px}
+.foot-acts .report-link .rl-ico{display:block;flex:0 0 auto;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.foot-acts .report-link .rl-ico .rl-dot{fill:currentColor;stroke:none}
+@media (max-width:374px){
+  html:not([data-lang="ko"]) .foot-acts .report-link{padding:0 8px;gap:4px;font-size:10.5px}
+  html:not([data-lang="ko"]) .foot-acts .report-link .rl-ico{width:13px;height:13px}
+}
+</style>
+<style id="usan-splash-v5">
+/* ── 🎬 2026-12-27 v5 미니멀 앱 인트로 스플래시: 0·1 데이터 비 + 빨간 초침 58→59→12시 → 페이드아웃 ── */
+html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
+#usanSplash{position:fixed;inset:0;z-index:2147483000;display:block;overflow:hidden;background:radial-gradient(circle at 50% 42%,#13284A 0%,#0B172B 70%,#07101F 100%);opacity:1;transition:opacity .42s ease;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Pretendard",sans-serif}
+#usanSplash.usn-out{opacity:0;pointer-events:none}
+#usanSplash[hidden]{display:none!important}
+#usanSplash .usn-cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+#usanSplash .usn-vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(11,23,43,0) 44%,rgba(7,16,31,.72) 100%)}
+#usanSplash .usn-center{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(-6%);pointer-events:none}
+#usanSplash .usn-umb{width:clamp(180px,54vmin,210px);height:clamp(180px,54vmin,210px);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 26px rgba(217,177,84,.18))}
+#usanSplash .usn-umb svg{display:block;width:100%;height:100%;overflow:visible}
+#usanSplash .usn-brand{margin-top:-14px;font-size:clamp(24px,6.6vmin,26px);font-weight:800;line-height:1.25;letter-spacing:.14em;padding-left:.14em;color:#FBF7EE;text-shadow:0 3px 18px rgba(217,177,84,.20);white-space:nowrap}
+#usanSplash .usn-prog{position:absolute;left:50%;bottom:calc(42px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:74px;height:2.5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;z-index:4;pointer-events:none}
+#usanSplash .usn-prog i{display:block;width:100%;height:100%;border-radius:99px;background:linear-gradient(90deg,#B88B2E,#F2D27B);transform-origin:left center;transform:scaleX(0)}
+#usanSplash .usn-hint{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:4;text-align:center;font-size:10px;font-weight:500;letter-spacing:.02em;color:rgba(159,177,202,.56);pointer-events:none;white-space:nowrap}
+@media (max-height:600px){#usanSplash .usn-center{transform:translateY(-3%)}#usanSplash .usn-umb{width:clamp(160px,48vmin,190px);height:clamp(160px,48vmin,190px)}#usanSplash .usn-brand{font-size:23px}}
+@media (prefers-reduced-motion:reduce){#usanSplash{transition:none}}
 </style>
 </head>
 <body>
+
+<!-- 🎬 2026-12-27 v5 인트로 스플래시 (세션 첫 진입 1회) · 0·1 데이터 비(우산 그늘 100% 차단) · 빨간 초침 58→59→12시 → 페이드아웃 -->
+<div id="usanSplash" aria-label="우산노트" data-usn-state="58">
+  <canvas class="usn-cv" id="usanSplashCv" aria-hidden="true"></canvas>
+  <div class="usn-vig" aria-hidden="true"></div>
+  <div class="usn-center" aria-hidden="true">
+    <div class="usn-umb" id="usanSplashUmb">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round"/>
+        <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M32 30v-6.2" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
+        <path d="M32 30l5.0 2.7" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
+        <g id="usanSecHand" transform="rotate(-12 32 30)">
+          <path d="M32 32.7V21.6" fill="none" stroke="#E5484D" stroke-opacity="0.30" stroke-width="3.1" stroke-linecap="round"/>
+          <path d="M32 32.7V21.6" fill="none" stroke="#E5484D" stroke-width="1.45" stroke-linecap="round"/>
+        </g>
+        <circle cx="32" cy="30" r="2.0" fill="#F4C95D"/>
+      </svg>
+    </div>
+    <div class="usn-brand" id="usanSplashBrand">우산노트</div>
+  </div>
+  <div class="usn-prog" aria-hidden="true"><i id="usanSplashBar"></i></div>
+  <div class="usn-hint" id="usanSplashHint">화면을 터치하면 바로 시작</div>
+</div>
+<noscript><style>#usanSplash{display:none!important}</style></noscript>
+<script>
+/* 🎬 v5 인트로 스플래시: sessionStorage usannote_splash_seen_v1 (세션 첫 진입 1회) · 터치/클릭/ESC 즉시 스킵
+   · prefers-reduced-motion 즉시 숨김 · DOM 제거 후 cancelAnimationFrame(raf 0) */
+(function(){
+  var KEY='usannote_splash_seen_v1';
+  var root=document.getElementById('usanSplash');
+  if(!root) return;
+  var seen=false; try{ seen=sessionStorage.getItem(KEY)==='1'; }catch(e){}
+  var rm=false; try{ rm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+  if(seen||rm){ if(root.parentNode) root.parentNode.removeChild(root); return; }
+  try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+
+  var docEl=document.documentElement;
+  docEl.classList.add('usan-splash-lock');
+
+  /* 5개국어 스킵 힌트 */
+  var HINT={ ko:'화면을 터치하면 바로 시작', en:'Tap anywhere to start', ja:'画面をタップするとすぐに開始', 'zh-TW':'輕觸畫面即可立即開始', 'zh-CN':'轻触屏幕即可立即开始' };
+  var hintEl=document.getElementById('usanSplashHint');
+  if(hintEl) hintEl.textContent=HINT[docEl.getAttribute('data-lang')]||HINT.ko;
+
+  var cv=document.getElementById('usanSplashCv'), ctx=cv.getContext('2d');
+  var umb=document.getElementById('usanSplashUmb'), brand=document.getElementById('usanSplashBrand');
+  var hand=document.getElementById('usanSecHand'), bar=document.getElementById('usanSplashBar');
+
+  /* 타이밍(s): 58초(-12°)=0.00 출발 → 59초(-6°) 틱 0.55 → 12시 정각(0°) 틱 1.14~1.22 → 페이드아웃 0.42s (t0 = 첫 rAF 프레임 시각) */
+  var T1=0.55, T2=1.14, TICK=0.08, ARRIVE=T2+TICK, FADE=420;
+  var t0=0, raf=0, dead=false, out=false, W=0, H=0, DPR=1, G=null, cols=[], sparks=[];
+
+  function rnd(n){ var s=Math.sin(n*12.9898)*43758.5453; return s-Math.floor(s); }
+  function easeOut(p){ p=p<0?0:(p>1?1:p); return 1-(1-p)*(1-p); }
+
+  function measure(){
+    W=window.innerWidth||docEl.clientWidth||390;
+    H=window.innerHeight||docEl.clientHeight||844;
+    DPR=Math.min(window.devicePixelRatio||1, 2.5);
+    cv.width=Math.max(1,Math.round(W*DPR)); cv.height=Math.max(1,Math.round(H*DPR));
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var r=umb.getBoundingClientRect(), s=r.width/64;
+    var br=brand.getBoundingClientRect();
+    var half=18*s;
+    if(br.width) half=Math.max(half, br.width/2+3);   /* '우산노트' 글씨가 우산 그늘 폭 안에 100% 들도록 */
+    G={ cx:r.left+32*s, top:r.top+20*s, shoulder:r.top+38*s, half:half, s:s, textTop:br.top, textBottom:br.bottom };
+  }
+
+  /* 우산 지붕 곡선 아래 = 비 100% 차단 (경계 박스/선은 그리지 않음) */
+  function inShelter(x,y){
+    if(!G||y<G.top) return false;
+    if(y>=G.shoulder) return Math.abs(x-G.cx) < G.half;
+    var t=(y-G.top)/(G.shoulder-G.top);
+    return Math.abs(x-G.cx) < G.half*Math.sqrt(t>0?t:0);
+  }
+  function blocked(x,y,fs){
+    var w=fs*0.38+1, h=fs*0.42+1;
+    return inShelter(x,y-h)||inShelter(x,y+h)||inShelter(x-w,y-h)||inShelter(x+w,y-h)||inShelter(x-w,y+h)||inShelter(x+w,y+h)||inShelter(x-w,y)||inShelter(x+w,y)||inShelter(x,y);
+  }
+
+  var LAYERS=[
+    { fs:8.5, col:13, gap:11.5, spd:32, a:0.17, rgb:'130,178,232', lead:'rgba(186,218,255,0.34)', tMin:5, tMax:9, gold:false, big:false, seed:11 },
+    { fs:14,  col:21, gap:19,   spd:56, a:0.30, rgb:'138,190,244', lead:'rgba(222,239,255,0.62)', tMin:5, tMax:9, gold:false, big:false, seed:37 },
+    { fs:21,  col:32, gap:28,   spd:88, a:0.44, rgb:'165,210,255', lead:'rgba(226,242,255,0.78)', tMin:4, tMax:7, gold:true,  big:true,  seed:73 }
+  ];
+
+  function build(){
+    cols=[];
+    for(var li=0;li<LAYERS.length;li++){
+      var L=LAYERS[li], n=Math.max(1,Math.round(W/L.col)), arr=[], sp=W/n;
+      for(var i=0;i<n;i++){
+        arr.push({
+          x: i*sp+sp*0.5+(rnd(L.seed+i*3)-0.5)*L.fs*0.7,
+          spd: L.spd*(0.78+0.5*rnd(L.seed+i*17)),
+          off: rnd(L.seed+i*29)*3000,
+          trail: L.tMin+Math.floor(rnd(L.seed+i*41)*(L.tMax-L.tMin+1)),
+          gold: !!L.gold && rnd(L.seed+i*53)<0.5,
+          sd: (i+1)*97+li*131
+        });
+      }
+      cols.push(arr);
+    }
+    /* 우산 어깨 근처에서 살짝 튕기는 작은 금색 0·1 방울 4개 */
+    sparks=[];
+    if(G){
+      var sd=[[-1,2,-10,'1'],[1,2,-2,'0'],[-1,9,4,'0'],[1,9,-13,'1']];
+      for(var k=0;k<sd.length;k++) sparks.push({ side:sd[k][0], off:sd[k][1], dy:sd[k][2], ch:sd[k][3], ph:k*0.17, period:0.74, life:0.6 });
+    }
+  }
+
+  function drawRain(t){
+    for(var li=0;li<LAYERS.length;li++){
+      var L=LAYERS[li], arr=cols[li];
+      ctx.font='700 '+L.fs+'px "Courier New",Courier,ui-monospace,monospace';
+      ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+      for(var ci=0;ci<arr.length;ci++){
+        var c=arr[ci], span=H+c.trail*L.gap+24;
+        var head=((t*c.spd+c.off)%span)-c.trail*L.gap;
+        var inBand = L.big && G && Math.abs(c.x-G.cx)<G.half*1.55;
+        for(var k=0;k<c.trail;k++){
+          var y=head-k*L.gap;
+          if(y<-L.gap||y>H+L.gap) continue;
+          if(inBand && y>G.top-116 && y<G.textBottom+76) continue;
+          if(blocked(c.x,y-L.fs*0.34,L.fs)) continue;
+          var slot=Math.round(y/L.gap);
+          var dg=rnd(c.sd+slot*7.31)>0.5?'1':'0';
+          if(k===0){
+            ctx.fillStyle=c.gold?'rgba(242,202,99,0.80)':L.lead;
+          } else {
+            var f=1-k/c.trail;
+            ctx.fillStyle='rgba('+L.rgb+','+(L.a*(0.34+0.95*f)).toFixed(3)+')';
+          }
+          ctx.fillText(dg,c.x,y);
+        }
+      }
+    }
+  }
+  function drawSparks(t){
+    if(!G) return;
+    ctx.font='700 11.5px "Courier New",Courier,ui-monospace,monospace';
+    ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+    for(var i=0;i<sparks.length;i++){
+      var s=sparks[i], lt=(t+s.ph)%s.period;
+      if(lt>s.life) continue;
+      var x=G.cx+s.side*(G.half+5+s.off)+s.side*(18*lt);
+      var y=G.shoulder+s.dy-20*lt+0.5*64*lt*lt;
+      var al=0.86*Math.sin(Math.PI*Math.min(1,lt/s.life));
+      ctx.fillStyle='rgba(242,202,99,'+al.toFixed(3)+')';
+      ctx.fillText(s.ch,x,y);
+    }
+  }
+
+  function angleAt(t){
+    if(t<T1) return -12;
+    if(t<T1+TICK) return -12+6*easeOut((t-T1)/TICK);
+    if(t<T2) return -6;
+    if(t<T2+TICK) return -6+6*easeOut((t-T2)/TICK);
+    return 0;
+  }
+
+  function onKey(e){ if(e.key==='Escape'||e.key==='Esc') skip(e); }
+  function detach(){
+    window.removeEventListener('keydown',onKey,true);
+    root.removeEventListener('pointerdown',skip);
+    root.removeEventListener('touchstart',skip);
+    root.removeEventListener('click',skip);
+  }
+  function cleanup(){
+    if(dead) return; dead=true;
+    if(raf){ cancelAnimationFrame(raf); raf=0; }
+    docEl.classList.remove('usan-splash-lock');
+    detach();
+    if(root.parentNode) root.parentNode.removeChild(root);
+  }
+  function skip(e){
+    if(e&&e.type==='keydown'&&e.preventDefault) e.preventDefault();
+    if(dead) return;
+    out=true;
+    root.setAttribute('data-usn-state','skip');
+    cleanup();
+  }
+
+  function frame(now){
+    if(dead) return;
+    var t=(now-t0)/1000; if(t<0) t=0;
+    var a=angleAt(t);
+    hand.setAttribute('transform','rotate('+(Math.round(a*100)/100)+' 32 30)');
+    var st=t<T1+TICK?'58':(t<T2+TICK?'59':'60');
+    if(root.getAttribute('data-usn-state')!==st) root.setAttribute('data-usn-state',st);
+    bar.style.transform='scaleX('+(Math.round(Math.min(1,t/ARRIVE)*1000)/1000)+')';
+    ctx.clearRect(0,0,W,H);
+    drawRain(t); drawSparks(t);
+    if(t>=ARRIVE&&!out){ out=true; root.classList.add('usn-out'); setTimeout(cleanup,FADE+60); }
+    if(!dead) raf=requestAnimationFrame(frame);
+  }
+
+  measure(); build();
+  window.addEventListener('resize', function(){ if(dead||out) return; measure(); build(); });
+  root.addEventListener('pointerdown', skip, {passive:true});
+  root.addEventListener('touchstart', skip, {passive:true});
+  root.addEventListener('click', skip);
+  window.addEventListener('keydown', onKey, true);
+
+  /* t0 = 첫 rAF 프레임 시각: 본문 파싱·메인 스크립트가 느려도 58초 출발 장면부터 항상 보이게 */
+  raf=requestAnimationFrame(function(now){ t0=now; frame(now); });
+})();
+</script>
 
 <header class="top">
   <div class="wrap">
@@ -2862,7 +3102,7 @@ html:not([data-lang="ko"]) .brandbot .brand-sub{font-size:10.6px;letter-spacing:
     <a class="cross" href="https://jjinmatzip.github.io/jjinmatzip/" target="_blank" rel="noopener noreferrer">🍽 협찬·광고 없는 「<b>찐맛집</b>」 지도 보기 →</a>
     <p class="foot-ai" id="footAi">역사는 사람의 주관이 들어갈 수 있기에,<br>이를 걸러 내기 위해 다중 AI 교차검증을 거쳐 반영합니다.</p>
     <p class="foot-filter" id="footFilter">욕설·비방 및 근거 없는 편향된 주장은 자동 필터링됩니다.</p>
-    <p class="foot-report foot-acts" id="footActs"><button type="button" class="report-link" id="pwaBtn" aria-label="홈 화면에 추가"><span id="pwaBtnTxt">홈 화면에 추가</span></button><button type="button" class="report-link" id="shareBtn" aria-label="이 페이지 공유하기"><span id="shareBtnTxt">공유하기</span></button><button type="button" class="report-link" id="reportBtn" aria-label="지도·페이지 오류 제보"><span id="reportBtnTxt">오류 제보</span></button></p>
+    <p class="foot-report foot-acts" id="footActs"><button type="button" class="report-link" id="pwaBtn" aria-label="홈 화면에 추가"><svg class="rl-ico rl-ico-pwa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.6" y="2.4" width="10.8" height="19.2" rx="2.6"/><path d="M7.6 18.5h2.8"/><path d="M17.9 13.6v5.6M15.1 16.4h5.6"/></svg><span id="pwaBtnTxt">홈 화면에 추가</span></button><button type="button" class="report-link" id="shareBtn" aria-label="이 페이지 공유하기"><svg class="rl-ico rl-ico-share" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.6 13.15 15.4 17.35M15.4 6.65 8.6 10.85"/></svg><span id="shareBtnTxt">공유하기</span></button><button type="button" class="report-link" id="reportBtn" aria-label="지도·페이지 오류 제보"><svg class="rl-ico rl-ico-report" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6a2.1 2.1 0 0 1-2.1 2.1H7.4L3.5 20.6V5.2a2.1 2.1 0 0 1 2.1-2.1h12.8a2.1 2.1 0 0 1 2.1 2.1z"/><path d="M12 7v4.6"/><circle class="rl-dot" cx="12" cy="15.05" r="1.05"/></svg><span id="reportBtnTxt">오류 제보</span></button></p>
     <p class="foot-ask" id="footAsk">아래 도구 가입 시 큰 도움이 됩니다</p>
     <p class="foot-invite" id="footInvite">
       <span class="fi-lead" id="fiLead">함께 만든 AI 도구</span><span class="fi-dot" aria-hidden="true">·</span><a class="fi-link" id="fiPickle" href="https://pickle.com/i/XV3BS6QWBLXK" target="_blank" rel="noopener noreferrer"><svg class="fi-ico fi-ico-pickle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><linearGradient id="usanPkG" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#3ED96A"/><stop offset="1" stop-color="#0EA23F"/></linearGradient></defs><path fill="url(#usanPkG)" d="M12.2 8.1C11.3 6.4 10 5.5 8.5 5.6 6.3 5.8 4.7 7.7 4.7 10.3 4.7 12.1 5.2 13.5 5.7 14.5 5.2 15.6 5.1 16.9 5.5 18.1 6 19.8 7.7 20.9 10 20.9H14.2C17.2 20.9 19.5 18.8 19.5 15.7V9.5C19.5 6.9 18.2 5.1 16.2 5.1 14.7 5.1 13.4 6.1 12.6 7.9 12.5 8.1 12.3 8.1 12.2 8.1Z"/><ellipse cx="11.35" cy="14.55" rx="1.38" ry="2.72" fill="#0A111C" transform="rotate(-5 11.35 14.55)"/><ellipse cx="16.05" cy="14.4" rx="1.42" ry="2.8" fill="#0A111C" transform="rotate(5 16.05 14.4)"/><circle cx="11.8" cy="12.85" r="0.52" fill="#FFFFFF"/><circle cx="16.0" cy="12.65" r="0.52" fill="#FFFFFF"/></svg><span id="fiPickleTxt">피클 초대 ↗</span></a><span class="fi-dot" aria-hidden="true">·</span><span class="fi-muse-wrap"><button type="button" class="fi-code" id="fiMuse" data-copy-code="C92PDB" data-muse-open="1" aria-label="뮤즈 초대코드 C92PDB 복사"><svg class="fi-ico fi-ico-muse" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24.6257 16.1214C28.2365 16.1214 30.8187 18.9408 30.8187 23.3643C30.8185 27.7868 30.1055 31.7765 28.9225 40.2466C28.0743 46.1813 26.62 55.2418 26.0132 59.0088C27.1782 56.7815 29.9074 51.5757 30.3914 50.5982C36.1081 39.061 42.0657 28.7544 43.7826 26.0254C46.0594 22.382 48.062 20.9229 51.1597 20.9229C52.7685 20.923 54.6826 21.7357 55.6315 22.819C56.9178 24.2895 57.1859 26.6602 57.1411 29.244C57.0738 33.2073 56.5599 39.5264 55.8553 46.5698C55.5416 49.7057 54.9365 56.1066 54.5288 60.4004C58.1883 53.8532 64.9609 41.8109 67.6921 37.6058C70.0727 33.9402 72.466 31.5797 75.6836 31.5796C78.4595 31.5796 81.8809 33.5416 81.6772 38.7573C81.3774 46.4556 80.2673 63.2232 79.7607 70.7479C83.1662 65.7913 87.6377 58.4543 89.3148 55.6966C91.0104 52.908 92.75 50.6542 95.3898 50.5778C98.0987 50.4995 99.913 52.341 99.9959 55.1839C100.078 58.0277 98.3835 61.2256 96.1344 64.856C93.6937 68.7957 90.9621 73.0123 87.6383 76.9491C84.3148 80.8856 81.2604 83.8782 76.5991 83.8786C72.4243 83.8786 69.4869 81.1043 69.283 76.0254C69.1768 73.364 69.6804 67.6405 70.0602 63.1673C70.5 57.9875 71.0315 52.9861 71.403 49.6786C67.7337 56.3979 60.0101 70.4676 56.5348 75.9603C53.1343 81.3339 51.4774 83.2269 47.8882 83.2275C44.2977 83.2275 42.7226 80.6416 42.6717 76.7497C42.6142 72.5285 45.7852 47.1821 46.8587 38.737C45.1183 42.4616 40.839 51.6056 38.1551 57.0435C35.5587 62.3055 31.204 71.3978 28.0436 76.6357C25.7668 80.4094 23.2092 83.2273 19.4173 83.2275C15.6252 83.2275 13.4847 80.6784 13.4847 76.5788C13.4847 72.4794 14.6716 65.6492 15.9465 57.1777C16.5839 53.0781 17.3108 48.6133 18.1315 43.8761C18.7324 40.448 19.7764 34.4169 20.4183 30.7129C17.502 35.2539 12.2536 43.4278 10.6567 45.8903C8.88113 48.6291 7.28747 50.626 4.64681 50.6266C1.7329 50.6266 0.000532901 48.3522 0 45.7113C0 43.0703 1.34323 41.0344 3.52376 37.4512C6.32403 32.8465 11.3578 26.57 14.1154 23.2747C17.3656 19.3912 20.6139 16.1219 24.6257 16.1214Z"/></svg><span id="fiMuseTxt">초대코드</span> <b>C92PDB</b> <svg class="fi-ico fi-ico-copy" id="fiCopyIco" viewBox="0 0 24 24" role="img" aria-label="복사" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2.4"/><path d="M5.5 15V6.2A2.2 2.2 0 0 1 7.7 4H16"/></svg></button><a class="fi-muse-go" id="fiMuseGo" href="https://muse.ai/join" target="_blank" rel="noopener noreferrer" aria-label="Muse 초대 링크 열기 (muse.ai/join)" title="muse.ai/join">↗</a></span>
