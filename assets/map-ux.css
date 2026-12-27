@@ -1,0 +1,157 @@
+/* ☂️ 우산노트 — 공통 지도 UX 레이어 (assets/map-ux.js 와 한 쌍 · 2026-12-27)
+   모든 공개 인터랙티브 지도(history·world-civ·bible·money-power·roman-empire·crusades·exploration·ww1·ww2) 공통:
+   ① 전체화면(현재 방향 그대로) + 가로/세로 전환 토글
+   ② 연표·캡션 ON/OFF + 불투명도 슬라이더 (localStorage 유지)
+   ③ 3초 무조작 시 플로팅 컨트롤 자동 숨김 (.ux-idle) / 탭 시 복귀
+   ④ 축소/펼치기 부드러운 전환 (0.28s cubic-bezier · prefers-reduced-motion 존중)
+   ⑤ 조용한 1:1 '오류 제보' (전용 창구 준비 중 토스트 · USANNOTE_REPORT_URL 로 즉시 교체) */
+
+:root{ --ux-dockh:56px; --ux-tl-op:1; --ux-ease:cubic-bezier(.22,1,.36,1); --ux-dur:.28s; }
+
+/* ── 레거시 전체화면 트리거·모달은 공통 UX가 대신하므로 숨김 (기능 코드는 그대로 보존) ── */
+#expandBtn, #fsOpen, #bigBtn, #wideBtn, #dockLand, .expandbtn, .fsopen,
+body > #fs, body > #lightbox ~ #fs { display:none !important; }
+#fs{ display:none !important; }
+
+/* ── ① 공통 플로팅 도구 (지도 하단 dock 바로 위 · 오른쪽 정렬) ── */
+.ux-bar{ position:fixed; right:calc(8px + env(safe-area-inset-right));
+  bottom:calc(var(--ux-dockh,56px) + 10px + env(safe-area-inset-bottom));
+  z-index:96; display:flex; flex-direction:column; align-items:flex-end; gap:6px;
+  font-family:inherit; transition:opacity .3s ease; }
+.ux-btns{ display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px; max-width:calc(100vw - 16px); }
+.ux-btn{ display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  min-height:38px; padding:0 12px; border-radius:999px;
+  border:1px solid rgba(148,188,228,.34); background:rgba(8,17,29,.88); color:#e9f2fc;
+  font:inherit; font-size:12px; font-weight:800; letter-spacing:-.01em; line-height:1;
+  cursor:pointer; white-space:nowrap; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 6px 18px rgba(0,0,0,.32);
+  transition:border-color .15s, background .15s, color .15s, transform .12s; }
+.ux-btn:hover,.ux-btn:focus-visible{ border-color:#fde047; color:#fde047; outline:none; }
+.ux-btn:active{ transform:scale(.95); }
+.ux-btn[aria-pressed="true"]{ border-color:#fde047; color:#fde047; }
+.ux-btn[aria-pressed="false"]{ color:#9fb4cc; }
+.ux-btn .ux-ic{ font-size:13px; line-height:1; }
+.ux-btn b{ font-weight:800; }
+.ux-btn[hidden]{ display:none !important; }
+
+/* 불투명도 팝오버 */
+.ux-pop{ position:relative; z-index:2; width:212px; padding:10px 12px 11px; border-radius:14px;
+  border:1px solid rgba(148,188,228,.34); background:rgba(8,17,29,.94); color:#e9f2fc;
+  box-shadow:0 12px 30px rgba(0,0,0,.45); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  animation:uxPopIn .22s var(--ux-ease) both; }
+.ux-pop[hidden]{ display:none; }
+@keyframes uxPopIn{ from{ opacity:0; transform:translateY(6px) scale(.97); } to{ opacity:1; transform:none; } }
+.ux-pop-lbl{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:7px;
+  font-size:11.5px; font-weight:800; color:#cfe0f2; letter-spacing:-.01em; }
+.ux-pop-lbl output{ font-size:12.5px; font-weight:900; color:#fde047; }
+.ux-pop input[type="range"]{ display:block; width:100%; margin:0; accent-color:#fde047; height:28px; cursor:pointer; }
+.ux-pop-mini{ display:flex; justify-content:space-between; margin-top:2px; }
+.ux-mini-btn{ min-height:28px; padding:0 9px; border-radius:999px; border:1px solid rgba(148,188,228,.26);
+  background:transparent; color:#a9c0d8; font:inherit; font-size:10.5px; font-weight:800; cursor:pointer; }
+.ux-mini-btn:hover,.ux-mini-btn:focus-visible{ border-color:#fde047; color:#fde047; outline:none; }
+.ux-report{ display:flex; align-items:center; justify-content:center; gap:5px; width:100%; min-height:36px;
+  margin-top:9px; padding-top:9px; border-top:1px solid rgba(148,188,228,.2); border-left:0; border-right:0; border-bottom:0;
+  background:transparent; color:#cfe0f2; font:inherit; font-size:12px; font-weight:800; text-decoration:none; cursor:pointer; }
+.ux-report:hover,.ux-report:focus-visible{ color:#fde047; outline:none; }
+
+/* ── ①-b 전체화면 모드: 지금 방향 그대로 100vw×100dvh (강제 회전 없음) ── */
+html.ux-fs, html.ux-fs body{ overflow:hidden !important; overscroll-behavior:none; }
+html.ux-fs #mapbox{ position:fixed !important; inset:0 !important; z-index:9000 !important;
+  width:var(--ux-vw,100vw) !important; height:var(--ux-vh,100dvh) !important;
+  max-width:none !important; max-height:none !important; aspect-ratio:auto !important;
+  align-self:auto !important; justify-self:auto !important; flex:none !important;
+  margin:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  background:radial-gradient(ellipse at 50% 45%, #102338 0%, #0d1c2f 55%, #0a1523 100%) !important; cursor:grab; touch-action:none; }
+/* 가로로(90° 회전) 모드: 논리 박스 = 화면 높이 × 화면 너비 (지도 스크립트가 style.width 를 덮어써도 !important 가 이긴다) */
+html.ux-fs.ux-land #mapbox{ width:var(--ux-vh,100dvh) !important; height:var(--ux-vw,100vw) !important;
+  transform-origin:0 0 !important; transform:translateX(var(--ux-vw,100vw)) rotate(90deg) !important; }
+html.ux-fs #mapbox.dragging{ cursor:grabbing; }
+html.ux-fs #mapbox > svg{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; max-width:none !important; }
+html.ux-fs .dock{ z-index:9300 !important; }
+html.ux-fs .qbar, html.ux-fs .speechbar{ z-index:9350 !important; }
+html.ux-fs .eraTag{ display:none !important; }
+html.ux-fs .dockopen, html.ux-fs #dockRestoreBtn, html.ux-fs .widebar, html.ux-fs .wide-bar, html.ux-fs .wide-stage,
+html.ux-fs .stagebar{ display:none !important; }
+html.ux-fs .ux-bar{ z-index:9600; top:calc(10px + env(safe-area-inset-top)); bottom:auto; }
+html.ux-fs .ux-btns{ flex-direction:column; align-items:flex-end; }
+html.ux-fs .ux-chip{ max-width:calc(100vw - 110px); }
+html.ux-fs .ux-pop{ z-index:9601; }
+
+/* 전체화면 상단 장면 표찰 */
+.ux-chip{ position:fixed; left:calc(10px + env(safe-area-inset-left)); top:calc(10px + env(safe-area-inset-top));
+  z-index:9550; display:flex; flex-direction:column; gap:1px; max-width:calc(100vw - 150px);
+  padding:6px 11px 7px; border-radius:11px; border:1px solid rgba(148,188,228,.3);
+  background:rgba(8,17,29,.84); color:#fff; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  pointer-events:none; transition:opacity .3s ease; }
+.ux-chip[hidden]{ display:none; }
+.ux-chip b{ font-size:12.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ux-chip span{ font-size:11px; font-weight:700; color:#b9cde2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* 전체화면 하단(독 위) 이전·확대·다음·닫기 */
+.ux-fsctl{ position:fixed; left:50%; transform:translateX(-50%);
+  bottom:calc(var(--ux-dockh,56px) + 12px + env(safe-area-inset-bottom));
+  z-index:9600; display:flex; align-items:center; gap:6px; padding:5px 6px; border-radius:999px;
+  border:1px solid rgba(148,188,228,.3); background:rgba(8,17,29,.86);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 8px 22px rgba(0,0,0,.4);
+  transition:opacity .3s ease; }
+.ux-fsctl[hidden]{ display:none; }
+.ux-fsctl .ux-btn{ min-width:42px; min-height:40px; padding:0 10px; font-size:15px; }
+.ux-fsctl .ux-btn b{ font-size:12px; }
+
+/* ── ② 연표·캡션 ON/OFF + 불투명도 ── */
+.ux-tl{ transition:opacity var(--ux-dur) var(--ux-ease), max-height var(--ux-dur) var(--ux-ease),
+  margin var(--ux-dur) var(--ux-ease), padding var(--ux-dur) var(--ux-ease), border-width var(--ux-dur) var(--ux-ease);
+  overflow:hidden; max-height:620px; }
+html.ux-tl-on .ux-tl{ opacity:var(--ux-tl-op,1) !important; }
+html.ux-tl-off .ux-tl{ opacity:0 !important; max-height:0 !important; margin-top:0 !important; margin-bottom:0 !important;
+  padding-top:0 !important; padding-bottom:0 !important; border-top-width:0 !important; border-bottom-width:0 !important;
+  pointer-events:none !important; }
+html.ux-tl-on .speechbar.on, html.ux-tl-on .qbar[aria-hidden="false"]{ opacity:var(--ux-tl-op,1) !important; }
+html.ux-tl-off .speechbar, html.ux-tl-off .qbar{ opacity:0 !important; pointer-events:none !important; }
+
+/* ── ③ 3초 무조작 자동 숨김 (지도 위 플로팅 컨트롤) ── */
+.dock, .dockopen, #dockRestoreBtn, .eraTag, .legend, .stagebar, .expandbtn, .fsopen, .wm, .watermark,
+.widebar, .wide-bar, .ux-bar, .ux-fsctl, .ux-chip, .qbar, .speechbar{ transition-property:opacity, transform; transition-duration:.3s; transition-timing-function:ease; }
+html.ux-idle .dock, html.ux-idle .dockopen, html.ux-idle #dockRestoreBtn, html.ux-idle .eraTag, html.ux-idle .legend,
+html.ux-idle .expandbtn, html.ux-idle .fsopen, html.ux-idle .wm, html.ux-idle .watermark,
+html.ux-idle .widebar, html.ux-idle .wide-bar, html.ux-idle .ux-bar, html.ux-idle .ux-fsctl, html.ux-idle .ux-chip,
+html.ux-idle .qbar, html.ux-idle .speechbar{ opacity:0 !important; pointer-events:none !important; }
+html.ux-idle .dock *, html.ux-idle .ux-bar *, html.ux-idle .ux-fsctl *, html.ux-idle .dockopen *{ pointer-events:none !important; }
+html.ux-idle #mapbox{ cursor:default; }
+
+/* ── ④ 축소/펼치기 부드러운 전환 (0.28s cubic-bezier) ── */
+/* A계열: body.dock-hidden (하단 재생 바가 아래로 슬라이드·페이드, ⌃ 펼치기 칩이 살짝 올라오며 등장) */
+.dock{ transition:transform var(--ux-dur) var(--ux-ease), opacity var(--ux-dur) var(--ux-ease); }
+body.dock-hidden .dock{ display:block !important; transform:translateY(112%) !important; opacity:0 !important; pointer-events:none !important; }
+.dockopen{ display:inline-flex !important; opacity:0; transform:translateY(10px) scale(.92); pointer-events:none;
+  transition:opacity var(--ux-dur) var(--ux-ease), transform var(--ux-dur) var(--ux-ease) !important; }
+body.dock-hidden .dockopen{ opacity:1; transform:none; pointer-events:auto; }
+/* B계열: body.collapsed (dock-in 이 max-height·페이드로 접히고 ⌃ 펼치기 버튼이 등장) */
+body.collapsed .dock-in{ display:flex !important; }
+.dock-in{ transition:max-height var(--ux-dur) var(--ux-ease), opacity var(--ux-dur) var(--ux-ease), transform var(--ux-dur) var(--ux-ease);
+  max-height:320px; overflow:hidden; }
+body.collapsed .dock-in{ max-height:0 !important; opacity:0 !important; transform:translateY(10px); pointer-events:none; }
+body.collapsed #dockRestoreBtn{ animation:uxRise var(--ux-dur) var(--ux-ease) both; }
+@keyframes uxRise{ from{ opacity:0; transform:translateY(10px) scale(.92); } to{ opacity:1; transform:none; } }
+
+/* ── ⑤ 오류 제보 (조용한 1:1 · 준비 중이면 토스트) ── */
+/* 하단 고정 dock·공통 도구가 지도 푸터의 '오류 제보'를 가리지 않도록 푸터 아래 여유 확보 */
+.foot, .brandfoot, .ux-footline{ margin-bottom:calc(var(--ux-dockh,56px) + 62px) !important; }
+.ux-footline{ display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; margin:6px 0 2px; }
+.ux-footline .ux-report-inline{ display:inline-flex; align-items:center; gap:4px; min-height:30px; padding:0 10px;
+  border-radius:999px; border:1px dashed rgba(148,188,228,.36); background:transparent; color:inherit; opacity:.86;
+  font:inherit; font-size:11px; font-weight:800; letter-spacing:-.01em; text-decoration:none; cursor:pointer; }
+.ux-footline .ux-report-inline:hover,.ux-footline .ux-report-inline:focus-visible{ opacity:1; color:#fde047; border-color:#fde047; outline:none; }
+.ux-toast{ position:fixed; left:50%; bottom:calc(var(--ux-dockh,56px) + 74px + env(safe-area-inset-bottom));
+  transform:translate(-50%, 8px); z-index:9700; max-width:calc(100vw - 32px);
+  padding:10px 16px; border-radius:999px; border:1px solid rgba(148,188,228,.4);
+  background:rgba(8,17,29,.95); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:-.01em;
+  box-shadow:0 12px 30px rgba(0,0,0,.45); opacity:0; pointer-events:none;
+  transition:opacity .25s ease, transform .25s var(--ux-ease); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ux-toast.on{ opacity:1; transform:translate(-50%, 0); }
+
+/* ── prefers-reduced-motion: 전환·애니메이션 정지 ── */
+@media (prefers-reduced-motion: reduce){
+  .ux-pop, .dock, .dockopen, .dock-in, #dockRestoreBtn, .ux-toast, .ux-tl { transition:none !important; animation:none !important; }
+  body.collapsed #dockRestoreBtn{ animation:none !important; }
+}
