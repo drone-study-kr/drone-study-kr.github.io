@@ -14,11 +14,10 @@ body > #fs, body > #lightbox ~ #fs { display:none !important; }
 #fs{ display:none !important; }
 
 /* ── ① 공통 플로팅 도구 (지도 하단 dock 바로 위 · 오른쪽 정렬) ── */
-.ux-bar{ position:fixed; right:calc(8px + env(safe-area-inset-right));
-  bottom:calc(var(--ux-dockh,56px) + 10px + env(safe-area-inset-bottom));
-  z-index:96; display:flex; flex-direction:column; align-items:flex-end; gap:6px;
+.ux-bar{ position:relative; z-index:2; display:flex; flex-direction:row; flex-wrap:wrap; align-items:center;
+  justify-content:center; gap:6px; width:100%; padding:4px 0 2px; box-sizing:border-box;
   font-family:inherit; transition:opacity .3s ease; }
-.ux-btns{ display:flex; flex-direction:row; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px; max-width:calc(100vw - 16px); }
+.ux-btns{ display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; align-items:center; gap:6px; max-width:100%; }
 .ux-btn{ display:inline-flex; align-items:center; justify-content:center; gap:5px;
   min-height:38px; padding:0 12px; border-radius:999px;
   border:1px solid rgba(148,188,228,.34); background:rgba(8,17,29,.88); color:#e9f2fc;
@@ -43,7 +42,7 @@ body > #fs, body > #lightbox ~ #fs { display:none !important; }
 html.ux-fs .ux-zoom{ display:none; }
 
 /* 불투명도 팝오버 */
-.ux-pop{ position:relative; z-index:2; width:212px; padding:10px 12px 11px; border-radius:14px;
+.ux-pop{ position:absolute; right:0; bottom:calc(100% + 10px); z-index:30; width:212px; padding:10px 12px 11px; border-radius:14px;
   border:1px solid rgba(148,188,228,.34); background:rgba(8,17,29,.94); color:#e9f2fc;
   box-shadow:0 12px 30px rgba(0,0,0,.45); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
   animation:uxPopIn .22s var(--ux-ease) both; }
@@ -80,8 +79,10 @@ html.ux-fs .qbar, html.ux-fs .speechbar{ z-index:9350 !important; }
 html.ux-fs .eraTag{ display:none !important; }
 html.ux-fs .dockopen, html.ux-fs #dockRestoreBtn, html.ux-fs .widebar, html.ux-fs .wide-bar, html.ux-fs .wide-stage,
 html.ux-fs .stagebar{ display:none !important; }
-html.ux-fs .ux-bar{ z-index:9600; top:calc(10px + env(safe-area-inset-top)); bottom:auto; }
-html.ux-fs .ux-btns{ flex-direction:column; align-items:flex-end; }
+html.ux-fs .ux-bar{ position:fixed; z-index:9600; top:calc(10px + env(safe-area-inset-top)); right:calc(8px + env(safe-area-inset-right)); left:auto; bottom:auto;
+  width:auto; padding:0; flex-direction:column; flex-wrap:nowrap; align-items:flex-end; justify-content:flex-start; gap:6px; }
+html.ux-fs .ux-btns{ flex-direction:column; align-items:flex-end; flex-wrap:nowrap; }
+html.ux-fs .ux-pop{ right:0; bottom:auto; top:calc(100% + 8px); }
 html.ux-fs .ux-chip{ max-width:calc(100vw - 110px); }
 html.ux-fs .ux-pop{ z-index:9601; }
 
@@ -128,19 +129,37 @@ html.ux-idle .dock *, html.ux-idle .ux-bar *, html.ux-idle .ux-fsctl *, html.ux-
 html.ux-idle #mapbox{ cursor:default; }
 
 /* ── ④ 축소/펼치기 부드러운 전환 (0.28s cubic-bezier) ── */
-/* A계열: body.dock-hidden (하단 재생 바가 아래로 슬라이드·페이드, ⌃ 펼치기 칩이 살짝 올라오며 등장) */
+/* A계열 축소(body.dock-hidden): dock-in·prog 만 부드럽게 아래로 접히고, 하단 한 줄에는 공통 컨트롤 4개 + ⌃ 펼치기만 나란히 남는다 */
 .dock{ transition:transform var(--ux-dur) var(--ux-ease), opacity var(--ux-dur) var(--ux-ease); }
-body.dock-hidden .dock{ display:block !important; transform:translateY(112%) !important; opacity:0 !important; pointer-events:none !important; }
+.dock-in{ transition:max-height var(--ux-dur) var(--ux-ease), opacity var(--ux-dur) var(--ux-ease), transform var(--ux-dur) var(--ux-ease), padding var(--ux-dur) var(--ux-ease);
+  max-height:340px; overflow:hidden; }
+body.dock-hidden .dock{ display:block !important; transform:none !important; opacity:1 !important; pointer-events:auto !important;
+  background:transparent !important; border-top:0 !important; box-shadow:none !important;
+  backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  padding:0 8px calc(2px + env(safe-area-inset-bottom)) !important; }
+body.dock-hidden .dock > .prog{ opacity:0 !important; pointer-events:none !important; }
+body.dock-hidden .dock-in{ max-height:0 !important; min-height:0 !important; opacity:0 !important; transform:translateY(18px);
+  overflow:hidden !important; pointer-events:none !important; padding-top:0 !important; padding-bottom:0 !important; margin:0 !important; }
 .dockopen{ display:inline-flex !important; opacity:0; transform:translateY(10px) scale(.92); pointer-events:none;
   transition:opacity var(--ux-dur) var(--ux-ease), transform var(--ux-dur) var(--ux-ease) !important; }
-body.dock-hidden .dockopen{ opacity:1; transform:none; pointer-events:auto; }
-/* B계열: body.collapsed (dock-in 이 max-height·페이드로 접히고 ⌃ 펼치기 버튼이 등장) */
-body.collapsed .dock-in{ display:flex !important; }
-.dock-in{ transition:max-height var(--ux-dur) var(--ux-ease), opacity var(--ux-dur) var(--ux-ease), transform var(--ux-dur) var(--ux-ease);
-  max-height:320px; overflow:hidden; }
-body.collapsed .dock-in{ max-height:0 !important; opacity:0 !important; transform:translateY(10px); pointer-events:none; }
-body.collapsed #dockRestoreBtn{ animation:uxRise var(--ux-dur) var(--ux-ease) both; }
+body.dock-hidden .dockopen{ opacity:1; transform:none; pointer-events:auto; bottom:calc(2px + env(safe-area-inset-bottom)) !important; }
+/* B계열 축소(body.collapsed): dock-in 이 max-height·페이드로 접히고 펼치기 버튼이 우측에 등장 → 같은 줄 왼쪽에 공통 컨트롤 */
+body.collapsed .dock{ display:block !important; padding:2px 8px calc(2px + env(safe-area-inset-bottom)) !important; }
+body.collapsed .dock-in{ max-height:0 !important; opacity:0 !important; transform:translateY(14px); pointer-events:none; padding-top:0 !important; }
+body.collapsed .dock > .prog{ opacity:0 !important; pointer-events:none !important; }
+body.collapsed #dockRestoreBtn{ position:absolute !important; right:10px; bottom:calc(5px + env(safe-area-inset-bottom));
+  animation:uxRise var(--ux-dur) var(--ux-ease) both; }
 @keyframes uxRise{ from{ opacity:0; transform:translateY(10px) scale(.92); } to{ opacity:1; transform:none; } }
+/* 축소 상태 한 줄 정리: 줌 그룹은 숨기고 [전체][가로로][연표 ON][100%] 만 펼치기 옆에 나란히 */
+body.dock-hidden .ux-bar, body.collapsed .ux-bar{ padding:0; flex-wrap:nowrap; justify-content:flex-start; gap:5px; }
+body.dock-hidden .ux-btns, body.collapsed .ux-btns{ flex-wrap:nowrap; justify-content:flex-start; gap:5px; }
+body.dock-hidden .ux-zoom, body.collapsed .ux-zoom{ display:none !important; }
+body.dock-hidden .ux-btn, body.collapsed .ux-btn{ min-height:34px; padding:0 9px; font-size:11px; }
+body.dock-hidden .ux-bar, body.collapsed .ux-bar{ padding-right:84px; }
+body.dock-hidden .ux-pop, body.collapsed .ux-pop{ right:auto; left:0; }
+/* 확대(줌) 상태: 드래그 팬 커서 + touch-action:none (1x 일반 보기는 기존 페이지 스크롤 유지) */
+#mapbox.ux-zoomed{ touch-action:none !important; cursor:grab; }
+#mapbox.ux-zoomed.dragging{ cursor:grabbing; }
 
 /* ── ⑤ 오류 제보 (조용한 1:1 · 준비 중이면 토스트) ── */
 /* 하단 고정 dock·공통 도구가 지도 푸터의 '오류 제보'를 가리지 않도록 푸터 아래 여유 확보 */

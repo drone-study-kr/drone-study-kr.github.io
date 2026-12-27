@@ -60,7 +60,16 @@ bar.innerHTML =
     '<button type="button" class="ux-btn" id="uxTl" aria-pressed="true" aria-label="연표·캡션 표시 켜짐 — 누르면 숨기기"><span class="ux-ic" aria-hidden="true">🕰️</span><b>연표 ON</b></button>' +
     '<button type="button" class="ux-btn" id="uxOpBtn" aria-haspopup="true" aria-expanded="false" aria-controls="uxPop" aria-label="연표·캡션 불투명도 조절"><span class="ux-ic" aria-hidden="true">◐</span><b>100%</b></button>' +
   '</div>';
-doc.body.appendChild(bar);
+var dockEl = doc.getElementById('dock');
+function attachBarToDock(animate){
+  if (!dockEl) { if (bar.parentNode !== doc.body) doc.body.appendChild(bar); return; }
+  var rst = dockEl.querySelector('#dockRestoreBtn');
+  if (rst && rst.parentNode === dockEl) dockEl.insertBefore(bar, rst);
+  else dockEl.appendChild(bar);
+}
+attachBarToDock();
+/* dock 높이가 바뀌었으니 지도 스크립트가 크기를 다시 맞추게 함 */
+setTimeout(function(){ try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 60);
 
 var fsCtl = doc.createElement('div');
 fsCtl.className = 'ux-fsctl';
@@ -367,6 +376,7 @@ function setLand(on, keepLock){
 function enterFs(){
   if (st.fs) return;
   st.fs = true; st.land = false; st.autoUnrotate = false;
+  if (bar.parentNode !== doc.body) doc.body.appendChild(bar);
   root.classList.add('ux-fs'); root.classList.remove('ux-land');
   fsCtl.hidden = false; chip.hidden = false;
   setPopOpen(false);
@@ -380,6 +390,7 @@ function exitFs(){
   st.fs = false; st.land = false; st.autoUnrotate = false;
   st.zoom = 1;
   root.classList.remove('ux-fs', 'ux-land');
+  attachBarToDock();
   root.style.removeProperty('--ux-vw'); root.style.removeProperty('--ux-vh');
   fsCtl.hidden = true; chip.hidden = true;
   var s = mapbox.style;
@@ -402,7 +413,10 @@ elRot.addEventListener('click', function(){
   if (!st.fs){ enterFs(); setLand(true); return; }
   setLand(!st.land);
 });
-function updateZoomUI(){ var v = doc.getElementById('uxZoomVal'); if (v) v.textContent = Math.round(st.zoom * 100) + '%'; }
+function updateZoomUI(){
+  var v = doc.getElementById('uxZoomVal'); if (v) v.textContent = Math.round(st.zoom * 100) + '%';
+  mapbox.classList.toggle('ux-zoomed', st.zoom > 1.0001);
+}
 function screenToVb(clientX, clientY){
   var r = mapbox.getBoundingClientRect();
   var vb = svg.viewBox && svg.viewBox.baseVal;
@@ -594,11 +608,7 @@ function updateChip(){
 /* ───────────────────────────── dock 높이 추적 ───────────────────────────── */
 function updateDockh(){
   var d = doc.getElementById('dock');
-  var h = 0;
-  if (d){
-    var hidden = doc.body.classList.contains('dock-hidden') || doc.body.classList.contains('collapsed');
-    h = hidden ? 40 : (d.offsetHeight || 0);
-  }
+  var h = d ? (d.offsetHeight || 0) : 0;
   root.style.setProperty('--ux-dockh', Math.max(0, Math.round(h)) + 'px');
 }
 if (window.ResizeObserver){
@@ -614,7 +624,7 @@ applyTimeline();
 syncLabels(); updateZoomUI();
 updateChip();
 updateDockh();
-window.addEventListener('load', function(){ updateDockh(); updateChip(); syncLabels(); });
+window.addEventListener('load', function(){ updateDockh(); updateChip(); syncLabels(); try { window.dispatchEvent(new Event('resize')); } catch (e) {} });
 setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 250);
 setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
 })();
