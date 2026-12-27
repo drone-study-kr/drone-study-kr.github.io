@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E1E36">
+<title>페이지를 찾을 수 없습니다 — 우산노트</title>
+<link rel="icon" type="image/svg+xml" href="/icons/favicon-bv6.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32-bv6.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-bv6.png">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px;background:#0E1E36;background-image:radial-gradient(circle at 50% 36%,#17335C 0%,#0E1E36 54%,#07101F 100%);color:#FBF7EE;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.nf-card{width:100%;max-width:400px;padding:30px 24px 24px;border-radius:26px;border:1.5px solid #D9B154;background:linear-gradient(180deg,#132A4C 0%,#0C1B31 100%);box-shadow:0 0 0 4px rgba(217,177,84,.13),0 26px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);text-align:center}
+.nf-umb{width:104px;height:104px;margin:0 auto 12px;border-radius:24px;border:2px solid #D9A726;overflow:hidden;background:#0E1E36;box-shadow:0 0 0 4px rgba(244,201,93,.12),0 10px 26px rgba(0,0,0,.42)}
+.nf-umb img{display:block;width:100%;height:100%}
+.nf-brand{font-size:15px;font-weight:800;letter-spacing:.14em;padding-left:.14em;color:#FBF7EE;line-height:1.3}
+html:not([data-lang="ko"]) .nf-brand{letter-spacing:.06em;padding-left:.06em}
+.nf-code{display:inline-block;margin-top:12px;padding:3px 11px;border-radius:999px;background:#F4C95D;color:#0E1E36;font-size:11px;font-weight:900;letter-spacing:.16em;padding-left:calc(11px + .16em);line-height:1.5}
+.nf-title{margin:12px 0 0;font-size:23px;font-weight:900;line-height:1.32;letter-spacing:-.02em;color:#FBF7EE;word-break:keep-all;overflow-wrap:anywhere}
+html:not([data-lang="ko"]) .nf-title{letter-spacing:0;font-size:21px}
+.nf-body{margin:10px 0 0;font-size:13px;font-weight:500;line-height:1.6;letter-spacing:-.01em;color:#AFC0D6;word-break:keep-all;overflow-wrap:anywhere}
+html:not([data-lang="ko"]) .nf-body{letter-spacing:0}
+.nf-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;min-height:48px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#F4CD60 0%,#DCAC3E 100%);color:#0E1E36;font-size:15px;font-weight:900;letter-spacing:-.01em;text-decoration:none;box-shadow:0 8px 20px rgba(242,201,76,.26)}
+html:not([data-lang="ko"]) .nf-btn{letter-spacing:0;font-size:14px}
+.nf-btn:hover{filter:brightness(1.05)}
+.nf-btn:focus-visible{outline:2px solid #F4C95D;outline-offset:3px}
+.nf-site{margin:16px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:rgba(159,177,202,.62)}
+@media (max-height:560px){.nf-card{padding:20px 20px 18px}.nf-umb{width:84px;height:84px;margin-bottom:8px}.nf-title{font-size:20px;margin-top:8px}.nf-btn{margin-top:14px}}
+</style>
+</head>
+<body>
+<main class="nf-card">
+  <div class="nf-umb"><img src="/icons/icon-bv6.svg" alt="" width="104" height="104"></div>
+  <div class="nf-brand" id="nfBrand">우산노트</div>
+  <div class="nf-code" aria-hidden="true">404</div>
+  <h1 class="nf-title" id="nfTitle">페이지를 찾을 수 없습니다</h1>
+  <p class="nf-body" id="nfBody">주소가 바뀌었거나 삭제된 페이지입니다. 우산노트 홈에서 원하는 지도를 찾아보세요.</p>
+  <a class="nf-btn" id="nfBtn" href="/">우산노트 홈으로 →</a>
+  <p class="nf-site">usannote.com</p>
+</main>
+<script>
+(function(){
+  var T = {
+    ko: { title:'페이지를 찾을 수 없습니다 — 우산노트', brand:'우산노트', h:'페이지를 찾을 수 없습니다', p:'주소가 바뀌었거나 삭제된 페이지입니다. 우산노트 홈에서 원하는 지도를 찾아보세요.', b:'우산노트 홈으로 →' },
+    en: { title:'Page not found — Usan Note', brand:'Usan Note', h:'Page not found', p:'The address may have changed or the page was removed. Find the map you want from the Usan Note home.', b:'Back to Usan Note home →' },
+    ja: { title:'ページが見つかりません — Usan Note', brand:'Usan Note', h:'ページが見つかりません', p:'アドレスが変わったか、削除されたページです。Usan Note ホームから見たい地図をお探しください。', b:'Usan Note ホームへ →' },
+    'zh-TW': { title:'找不到此頁面 — Usan Note', brand:'Usan Note', h:'找不到此頁面', p:'網址可能已變更或頁面已移除。請從 Usan Note 首頁尋找想要的地圖。', b:'回到 Usan Note 首頁 →' },
+    'zh-CN': { title:'找不到此页面 — Usan Note', brand:'Usan Note', h:'找不到此页面', p:'网址可能已变更或页面已移除。请从 Usan Note 首页寻找想要的地图。', b:'回到 Usan Note 首页 →' }
+  };
+  var L = null;
+  try { L = localStorage.getItem('usan_lang'); } catch(e){}
+  if (!L || !T[L]){
+    var n = String(navigator.language || 'ko').toLowerCase();
+    if (n.indexOf('en') === 0) L = 'en';
+    else if (n.indexOf('ja') === 0) L = 'ja';
+    else if (n.indexOf('zh') === 0) L = /(tw|hk|mo|hant)/.test(n) ? 'zh-TW' : 'zh-CN';
+    else L = 'ko';
+  }
+  var t = T[L] || T.ko;
+  var root = document.documentElement;
+  root.setAttribute('data-lang', L);
+  root.setAttribute('lang', L === 'zh-TW' ? 'zh-Hant' : (L === 'zh-CN' ? 'zh-Hans' : L));
+  document.title = t.title;
+  document.getElementById('nfBrand').textContent = t.brand;
+  document.getElementById('nfTitle').textContent = t.h;
+  document.getElementById('nfBody').textContent = t.p;
+  document.getElementById('nfBtn').textContent = t.b;
+})();
+</script>
+</body>
+</html>
