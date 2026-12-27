@@ -1077,6 +1077,139 @@ html:not(.ux-fs) body.dock-top .app{ padding-bottom: calc(16px + env(safe-area-i
 
 
 
+
+
+/* ══════════════════════════════════════════════════════════════════════════
+   🏆 황금 틀 v2 — 공통 UX 패치 (2026-12-27 · 역사 지도 8편 공통)
+   1) 단일 하단 컨테이너  2) 창 투명도 게이지 단일 연동  3) − 최소화 칩 + 엣지 탭
+   4) 고정 폭 통합 재생바  5) 메타 선택 방지 + 사전 팝업 여백 줄
+   6) 내 단어장 빈칸 방지 + 위키 요약  7) 단어장 카드 노란 형광펜
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{ --gv-alpha: .88; --gv-footer-h: 0px; }
+.gold-footer{ display:contents; }
+html.gv2 #gvAlphaRow{ display:none; }
+
+/* ── 1) 단일 하단 컨테이너 (토글 알약 + 투명도 게이지 + 독) : 모바일 일반 모드 ── */
+@media (max-width:959px){
+  html:not(.ux-fs) .gold-footer{ display:flex; flex-direction:column; gap:5px;
+    position:fixed; left:0; right:0; bottom:0; z-index:170;
+    padding:5px 6px calc(5px + env(safe-area-inset-bottom, 0px));
+    background:rgba(9,18,31,.975); border-top:1px solid rgba(148,188,228,.22);
+    box-shadow:0 -8px 24px rgba(0,0,0,.42);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+  html:not(.ux-fs) .gold-footer .tg-pill{ position:static !important; left:auto !important; top:auto !important; bottom:auto !important;
+    width:100% !important; max-width:100% !important; margin:0 !important; padding:3px 4px;
+    justify-content:space-between; gap:2px; border-radius:13px;
+    background:rgba(17,34,60,.78); border:1px solid rgba(148,188,228,.22); box-shadow:none;
+    cursor:default; touch-action:auto; }
+  html:not(.ux-fs) .gold-footer .tg-pill.tg-grid{ display:flex !important; grid-template-columns:none !important; }
+  html:not(.ux-fs) .gold-footer .tg-pill .tg-grip{ display:none !important; }
+  html:not(.ux-fs) .gold-footer .tg-pill .tgb{ flex:1 1 0 !important; min-width:0 !important; justify-content:center; }
+  html:not(.ux-fs) .gold-footer .dock{ position:static !important; left:auto !important; right:auto !important; top:auto !important; bottom:auto !important;
+    background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important;
+    backdrop-filter:none !important; -webkit-backdrop-filter:none !important; z-index:auto !important; }
+  html:not(.ux-fs) .gold-footer .dock > .prog{ margin:0 2px 1px; }
+  html:not(.ux-fs) .gold-footer .dock-in{ padding-top:1px; gap:4px; }
+  html:not(.ux-fs) .gold-footer .mini-bar{ height:46px; padding:2px 0 0; }
+  body.collapsed .gold-footer .tg-pill, body.collapsed .gold-footer #gvAlphaRow{ display:none !important; }
+  html.gv2:not(.ux-fs) .app{ padding-bottom: calc(var(--gv-footer-h, 150px) + 14px + env(safe-area-inset-bottom, 0px)) !important; }
+}
+
+/* ── 2) 창 투명도 게이지 (하단 토글 바 바로 아래 + 단어집 헤더 — 한 값으로 연동) ── */
+#gvAlphaRow{ align-items:center; gap:8px; padding:0 4px; height:24px; }
+html.gv2:not(.ux-fs) #gvAlphaRow{ display:flex; }
+html.ux-fs #gvAlphaRow{ display:none !important; }
+#gvAlphaRow .gv-albl{ font-size:10px; font-weight:800; color:#a9bdd6; white-space:nowrap; letter-spacing:-.01em; }
+#gvAlphaRow input[type="range"], .voc-alpha{ flex:1 1 auto; min-width:0; height:22px; margin:0; accent-color:#f2c94c; cursor:pointer; }
+#gvAlphaRow output{ font-size:10.5px; font-weight:900; color:#f2c94c; min-width:32px; text-align:right; font-variant-numeric:tabular-nums; }
+.voc-head .voc-alpha{ flex:1 1 44px; min-width:38px; max-width:118px; height:20px !important; margin:0 2px 0 auto; }
+.voc-head #vocMin, .voc-head #vocReset{ margin-left:0 !important; }
+.voc-head #vocMin{ font-size:15px !important; font-weight:900 !important; }
+html.gv2:not(.ux-fs) .legend{ opacity:var(--gv-alpha); }
+
+/* ── 3) − 최소화 칩 + 좌/우 엣지 탭 ── */
+.gv-chip{ display:none; position:fixed; z-index:171; align-items:center; gap:5px; height:36px; padding:0 13px 0 11px; border-radius:999px;
+  border:1px solid rgba(242,201,76,.82); background:rgba(10,20,36,.94); color:#f7e2a3; font:inherit; font-size:11.5px; font-weight:800;
+  letter-spacing:-.01em; box-shadow:0 8px 20px rgba(0,0,0,.5); touch-action:none; cursor:grab; white-space:nowrap; }
+.gv-chip b{ font-weight:800; color:#ffe98a; }
+.gv-chip i{ font-style:normal; color:#f2c94c; font-size:10px; }
+.gv-chip.dragging{ cursor:grabbing; box-shadow:0 12px 26px rgba(0,0,0,.62), 0 0 0 1.5px rgba(253,224,71,.6); }
+html.gv-voc-chip.voc-on #gvVocChip{ display:inline-flex; }
+html.gv-tl-chip.ux-tl-on #gvTlChip{ display:inline-flex; }
+html.gv-voc-chip .voc-panel, html.gv-voc-edge .voc-panel{ visibility:hidden !important; opacity:0 !important; pointer-events:none !important; }
+html.gv-tl-chip .summary#timelinePanel, html.gv-tl-edge .summary#timelinePanel{ display:none !important; }
+html.gv-tl-chip .tl-slot, html.gv-tl-edge .tl-slot{ height:0 !important; }
+.gv-edge{ display:none; position:fixed; z-index:171; top:0; align-items:center; gap:3px; padding:10px 4px; margin:0;
+  border:1px solid rgba(242,201,76,.82); background:rgba(10,20,36,.94); color:#f2c94c;
+  font:inherit; font-size:10.5px; font-weight:900; line-height:1; letter-spacing:.1em;
+  writing-mode:vertical-rl; text-orientation:mixed; box-shadow:0 6px 16px rgba(0,0,0,.45); cursor:pointer; touch-action:none; }
+.gv-edge .gv-edge-ic{ writing-mode:horizontal-tb; font-size:13px; letter-spacing:0; }
+.gv-edge:active{ background:rgba(253,224,71,.2); }
+html.gv-voc-edge.voc-on #gvVocEdge, html.gv-tl-edge.ux-tl-on #gvTlEdge{ display:inline-flex; }
+html.gv-voc-edgeL #gvVocEdge, html.gv-tl-edgeL #gvTlEdge{ left:0; border-left:0; border-radius:0 11px 11px 0; }
+html.gv-voc-edgeR #gvVocEdge, html.gv-tl-edgeR #gvTlEdge{ right:0; left:auto; border-right:0; border-radius:11px 0 0 11px; }
+
+/* ── 4) 고정 폭 통합 재생바: [|◀][▶/⏸][▶|][1.0×][◐][⛶][↻][▾ 접기] ── */
+.ctl-line.gv-bar{ display:grid !important; grid-template-columns:30px 44px 30px 40px 30px 30px 30px minmax(46px, 1fr); gap:4px !important;
+  align-items:center; justify-content:stretch !important; width:100%; max-width:340px; margin:0 auto; overflow:visible; padding-bottom:0; }
+@media (max-width:374px){ .ctl-line.gv-bar{ grid-template-columns:28px 42px 28px 38px 28px 28px 28px minmax(42px,1fr); gap:3px !important; } }
+.ctl-line.gv-bar > .db{ height:36px !important; min-height:36px !important; padding:0 !important; border-radius:11px !important;
+  font-size:13.5px !important; min-width:0 !important; width:auto !important; align-items:center; justify-content:center; }
+html.gv2 .ctl-line.gv-bar .ctl-sp{ display:none !important; }
+html.gv2 #fsClose2{ display:none !important; }
+html.ux-fs.gv2 #fsClose2{ display:inline-flex !important; }
+.ctl-line.gv-bar > #gvPrev, .ctl-line.gv-bar > #gvNext{ font-size:12px !important; letter-spacing:-.04em; }
+.ctl-line.gv-bar > #gvPlay{ background:#f2c94c !important; border-color:#f2c94c !important; color:#0b1626 !important; font-size:16px !important; }
+.ctl-line.gv-bar > #gvPlay[aria-pressed="true"]{ background:#ffd966 !important; box-shadow:0 0 0 2px rgba(253,224,71,.35); }
+.ctl-line.gv-bar > #docentRateBtn{ font-size:11.5px !important; font-variant-numeric:tabular-nums; }
+.ctl-line.gv-bar > #dockCollapseBtn{ font-size:11px !important; gap:2px; }
+.ctl-line.gv-bar > #dockCollapseBtn .di{ font-size:10px !important; }
+.ctl-line.gv-bar > #fsClose2{ font-size:12px !important; }
+.ctl-line.gv-bar #gOp b, .ctl-line.gv-bar #gFs b, .ctl-line.gv-bar #gRot b{ display:none !important; }
+.ctl-line.gv-bar #gOp .di, .ctl-line.gv-bar #gFs span, .ctl-line.gv-bar #gRot span{ font-size:14.5px; }
+html.gv2 #docentBtn, html.gv2 #docentAllBtn, html.gv2 #docentReplayBtn,
+html.gv2 #gLang, html.gv2 #bigBtn, html.gv2 #wideBtn, html.gv2 #zoomRow{ display:none !important; }
+html.gv2 #opPop{ display:none !important; }
+
+/* ── 5) 설명 메타 선택 방지 ── */
+html.gv2 .eraTag, html.gv2 .eraTag *, html.gv2 .kicker, html.gv2 .fchip,
+html.gv2 .vss, html.gv2 .vss *, html.gv2 .pchip, html.gv2 .pinbar,
+html.gv2 #tagNo, html.gv2 #tagNm, html.gv2 .legend, html.gv2 .legend *,
+html.gv2 .voc-sub, html.gv2 .voc-head, html.gv2 .gold-chip, html.gv2 #map text{
+  -webkit-user-select:none !important; user-select:none !important; -webkit-touch-callout:none; }
+html.gv2 .sel-pop{ max-width:min(330px, calc(100vw - 16px)); }
+html.gv2 .sel-note{ margin-top:5px; padding-top:5px; border-top:1px dashed rgba(148,188,228,.25);
+  font-size:10.5px; font-weight:800; color:#f2c94c; line-height:1.42; word-break:keep-all; }
+html.gv2 .sel-note[hidden]{ display:none !important; }
+html.gv2 .sel-def.wiki{ color:#c9dbef; }
+
+/* ── 6·7) 내 단어장: 위키 자동 · 저장 위치 · 노란 형광펜 하이라이트 ── */
+html.gv2 .voc-badge{ display:inline-block; margin-left:5px; padding:0 4px 1px; border-radius:4px; font-size:8.5px; font-weight:800; letter-spacing:0;
+  color:#f2c94c; border:1px solid rgba(242,201,76,.45); vertical-align:1px; white-space:nowrap; }
+html.gv2 .voc-badge.w{ color:#8fd7ff; border-color:rgba(143,215,255,.5); }
+html.gv2 .vctx{ display:block; font-style:normal; font-size:9.5px; font-weight:700; color:#8aa2bd; margin-top:2px; line-height:1.4; word-break:keep-all; }
+html.gv2 .voc-row.voc-hit{ background:rgba(242,201,76,.22); border-left:3px solid #f2c94c; padding-left:7px; border-radius:0 9px 9px 0; }
+html.gv2 .voc-row.voc-hit .vtt b{ color:#fff6cf; }
+html.gv2 .voc-row.voc-hit + .voc-row.voc-hit{ border-top-color:transparent; }
+
+/* ── 8) 자막 = 유튜브식 하단 자막 오버레이 (설명 본문은 그대로 유지 · 자막 OFF 는 이 바만 숨김) ── */
+html.gv2.cap-off .side{ pointer-events:auto !important; }
+html.gv2 .gv-cap{ position:fixed; left:50%; transform:translateX(-50%); z-index:128;
+  bottom:calc(var(--gv-footer-h, 0px) + 10px + env(safe-area-inset-bottom, 0px));
+  width:max-content; max-width:calc(100vw - 20px); padding:6px 14px 7px; border-radius:12px;
+  background:rgba(0,0,0,.72); color:#fff; text-align:center; pointer-events:none; user-select:none; -webkit-user-select:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.35); }
+html.gv2 .gv-cap[hidden]{ display:none !important; }
+html.gv2 .gv-cap-line{ font-weight:800; letter-spacing:-.01em; line-height:1.38; word-break:keep-all;
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+html.gv2 .gv-cap-main{ font-size:13.5px; color:#fff; }
+html.gv2 .gv-cap-sub{ font-size:12px; font-weight:700; color:#f5e6a8; margin-top:2px; }
+html.gv2 .gv-cap-sub[hidden]{ display:none !important; }
+html.ux-fs.gv2 .gv-cap{ z-index:9350; bottom:calc(var(--ux-dockh, 56px) + 18px + env(safe-area-inset-bottom, 0px)); }
+html.gv2 .gold-toast{ bottom: calc(var(--gv-footer-h, 56px) + 76px + env(safe-area-inset-bottom, 0px)) !important; }
+html.ux-fs.ux-land.gv2 .gv-cap{ bottom:calc(var(--ux-dockh, 56px) + 14px); }
+@media (min-width:960px){ html.gv2 .gv-cap{ bottom:calc(var(--dockh, 90px) + 16px); } }
+
 </style>
 </head>
 <body>
@@ -2935,18 +3068,8 @@ ready(function(){
   function applyCaption(silent){
     root.classList.toggle('cap-off', !captionOn);
     try { localStorage.setItem(LS_CAP_ON, captionOn ? '1' : '0'); } catch (e) {}
-    if (sideEl){
-      if (!captionOn){
-        sideEl.style.overflow = 'hidden';
-        sideEl.style.transition = 'max-height .24s ease, opacity .2s ease';
-        sideEl.style.maxHeight = sideEl.scrollHeight + 'px';
-        requestAnimationFrame(function(){ sideEl.style.maxHeight = '0px'; sideEl.style.opacity = '0'; });
-      } else {
-        sideEl.style.transition = 'max-height .24s ease, opacity .2s ease';
-        sideEl.style.maxHeight = sideEl.scrollHeight + 'px'; sideEl.style.opacity = '1';
-        setTimeout(function(){ if (captionOn){ sideEl.style.maxHeight = 'none'; } }, 270);
-      }
-    }
+    /* 황금 틀 v2 — '자막' 토글은 유튜브식 하단 자막 바만 켜고 끈다. 설명 본문(.side)은 절대 숨기지 않는다 */
+    try { gvCapUpdate(); } catch (e) {}
     refreshLabels(); scheduleLayout();
     if (!silent) showToast(captionOn ? T_().capOnToast : T_().capOffToast);
     if (isFlow()) setTimeout(function(){ try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 250);
@@ -3334,7 +3457,7 @@ ready(function(){
     try {
       var a = JSON.parse(localStorage.getItem(LS_VOC) || '[]');
       if (!Array.isArray(a)) return [];
-      return a.filter(function(x){ return x && typeof x.t === 'string'; }).map(function(x){ return { t: x.t, d: x.d || '', s: x.s || 0, c: x.c ? 1 : 0 }; });
+      return a.filter(function(x){ return x && typeof x.t === 'string'; }).map(function(x){ return { t: x.t, d: x.d || '', s: x.s || 0, c: x.c ? 1 : 0, ctx: (typeof x.ctx === 'string' ? x.ctx : ''), w: x.w ? 1 : 0, f: (x.f !== undefined ? (x.f ? 1 : 0) : (x.d ? 0 : 1)) }; });
     } catch (e) { return []; }
   }
   function saveVocab(a){ try { localStorage.setItem(LS_VOC, JSON.stringify(a)); } catch (e) {} }
@@ -3367,6 +3490,8 @@ ready(function(){
     var savedMap = {}; saved.forEach(function(w){ savedMap[w.t] = 1; });
     var q = vocQuery.trim().toLowerCase();
     function hit(a, b){ return !q || String(a).toLowerCase().indexOf(q) >= 0 || String(b || '').toLowerCase().indexOf(q) >= 0; }
+    /* 황금 틀 v2 — 현재 선택/검색된 단어 카드에 노란 형광펜 하이라이트 */
+    function hlOn(a){ var s = String(a || ''); if (gvHiTerm && s === gvHiTerm) return true; if (q && s.toLowerCase().indexOf(q) >= 0) return true; return false; }
     var sv = saved.filter(function(w){ return hit(w.t, w.d); });
     var sc = terms.filter(function(it){ return !savedMap[it[0]] && hit(it[0], it[1]); });
     var h = '';
@@ -3375,7 +3500,10 @@ ready(function(){
     if (!saved.length) h += '<div class="voc-empty">' + esc(t.emptySaved) + '</div>';
     else if (!sv.length) h += '<div class="voc-empty">' + esc(t.noResult) + '</div>';
     sv.forEach(function(w){
-      h += '<div class="voc-row sv"><div class="vtt"><b>' + esc(w.t) + '</b><span>' + esc(w.d || '—') + '</span></div>'
+      var dTxt = w.d || (w.f ? gvT('noDef') : gvT('wikiLoading'));
+      var badge = w.w ? '<span class="voc-badge w">' + esc(gvT('wikiAuto')) + '</span>' : '';
+      h += '<div class="voc-row sv' + (hlOn(w.t) ? ' voc-hit' : '') + '"><div class="vtt"><b>' + esc(w.t) + badge + '</b><span>' + esc(dTxt) + '</span>'
+         + (w.ctx ? '<i class="vctx">' + esc(w.ctx) + '</i>' : '') + '</div>'
          + (w.c ? '<button type="button" class="voc-edit" data-term="' + esc(w.t) + '" aria-label="' + esc(t.editAria) + ': ' + esc(w.t) + '">✎</button>' : '')
          + '<button type="button" class="voc-star" data-term="' + esc(w.t) + '" aria-pressed="true" aria-label="' + esc(t.removeVocab) + ': ' + esc(w.t) + '">★</button></div>';
     });
@@ -3383,7 +3511,7 @@ ready(function(){
     if (!sc.length && !q && terms.length) h += '<div class="voc-empty">' + esc(t.allSaved) + '</div>';
     else if (!sc.length && q) h += '<div class="voc-empty">' + esc(t.noResult) + '</div>';
     sc.forEach(function(it){
-      h += '<div class="voc-row"><div class="vtt"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></div>'
+      h += '<div class="voc-row' + (hlOn(it[0]) ? ' voc-hit' : '') + '"><div class="vtt"><b>' + esc(it[0]) + '<span class="voc-badge">' + esc(gvT('builtin')) + '</span></b><span>' + esc(it[1]) + '</span></div>'
          + '<button type="button" class="voc-star" data-term="' + esc(it[0]) + '" aria-pressed="false" aria-label="' + esc(t.addVocab) + ': ' + esc(it[0]) + '">☆</button></div>';
     });
     if (lang !== 'ko' && t.transNote) h += '<div class="voc-note">' + esc(t.transNote) + '</div>';
@@ -3398,8 +3526,15 @@ ready(function(){
     if (idx >= 0){ saved.splice(idx, 1); saveVocab(saved); showToast(T_().removedToast); }
     else {
       var def = lookupDef(term);
-      saved.unshift({ t: term, d: def, s: 0, c: def ? 0 : 1 }); saveVocab(saved); added = true;
+      var orig = (term === selText && gvSelRaw && gvSelRaw !== term) ? gvSelRaw : '';
+      var item = { t: term, d: def || '', s: 0, c: def ? 0 : 1, ctx: gvCtxFor(term, orig), w: 0, f: 0 };
+      if (!def){
+        if (gvSelWiki && gvSelTerm === term){ item.d = gvSelWiki; item.w = 1; item.c = 0; }
+        else item.f = 0;   /* 위키 요약 자동 조회 (빈칸 방지) */
+      }
+      saved.unshift(item); saveVocab(saved); added = true;
       showToast(T_().savedToast);
+      if (!item.d) gvWikiFill(term);
     }
     return added;
   }
@@ -3443,9 +3578,10 @@ ready(function(){
     var target = editingTerm || term;
     var idx = -1; saved.forEach(function(w, k){ if (w.t === target) idx = k; });
     if (!def){ def = lookupDef(term); }
-    if (idx >= 0){ saved[idx].t = term; saved[idx].d = def; saved[idx].c = 1; }
-    else { saved.unshift({ t: term, d: def, s: 0, c: 1 }); }
+    if (idx >= 0){ saved[idx].t = term; saved[idx].d = def || saved[idx].d || ''; saved[idx].c = 1; saved[idx].f = saved[idx].d ? 0 : 1; saved[idx].w = 0; }
+    else { saved.unshift({ t: term, d: def || '', s: 0, c: 1, ctx: gvCtxFor(term, ''), w: 0, f: 0 }); }
     saveVocab(saved);
+    if (!def && idx < 0) gvWikiFill(term);
     closeVocForm();
     vocQuery = ''; if (vocSearch) vocSearch.value = '';
     renderVocab(); showToast(T_().savedToast); scheduleLayout();
@@ -3464,30 +3600,51 @@ ready(function(){
   }
   function showSelPop(txt, r){
     if (!selPop) return;
-    selText = txt;
-    selTerm.textContent = txt;
-    var def = lookupDef(txt);
+    var raw = txt;
+    var lm = gvLemma(raw);
+    var term = lm.base || raw;
+    var note = '';
+    if (lm.p) note = gvT('lemmaFrom').replace('{from}', raw).replace('{p}', lm.p).replace('{to}', term);
+    selText = term; gvSelTerm = term; gvSelRaw = raw; gvSelParticle = lm.p || '';
+    gvHiTerm = term;
+    gvSelWiki = ''; gvSelSeq++;
+    var mySeq = gvSelSeq;
+    selTerm.textContent = term + (lm.p ? ' ' + gvT('partParen').replace('{p}', lm.p) : '');
+    var def = lookupDef(term);
+    if (selLinks){
+      var q = encodeURIComponent(term);
+      var wl = (effCapLang() === 'ja') ? 'ja' : ((effCapLang() === 'en') ? 'en' : ((effCapLang() === 'ko') ? 'ko' : 'zh'));
+      selWiki.href = 'https://' + wl + '.wikipedia.org/w/index.php?search=' + q;
+      selGoogle.href = 'https://www.google.com/search?q=' + q;
+      selWiki.textContent = T_().wikiLbl; selGoogle.textContent = T_().googleLbl;
+    }
     if (def){
       selDef.textContent = def; selDef.className = 'sel-def';
       if (selLinks) selLinks.hidden = true;
+      if (selNote){ selNote.hidden = !note; selNote.textContent = note; }
     } else {
-      selDef.textContent = T_().selNotInDict; selDef.className = 'sel-def none';
-      if (selLinks){
-        selLinks.hidden = false;
-        var q = encodeURIComponent(txt);
-        var wl = (effCapLang() === 'ja') ? 'ja' : ((effCapLang() === 'en') ? 'en' : ((effCapLang() === 'ko') ? 'ko' : 'zh'));
-        selWiki.href = 'https://' + wl + '.wikipedia.org/w/index.php?search=' + q;
-        selGoogle.href = 'https://www.google.com/search?q=' + q;
-        selWiki.textContent = T_().wikiLbl; selGoogle.textContent = T_().googleLbl;
-      }
+      selDef.textContent = gvT('wikiLoading'); selDef.className = 'sel-def none';
+      if (selLinks) selLinks.hidden = true;
+      if (selNote){ selNote.hidden = !note; selNote.textContent = note; }
+      gvWikiFetch(term, function(err, sum){
+        if (mySeq !== gvSelSeq || selPop.hidden || selText !== term) return;
+        if (err || !sum){
+          selDef.textContent = T_().selNotInDict; selDef.className = 'sel-def none';
+          if (selLinks) selLinks.hidden = false;
+          gvSelWiki = '';
+        } else {
+          gvSelWiki = sum; selDef.textContent = sum; selDef.className = 'sel-def wiki';
+          if (selLinks) selLinks.hidden = false;
+          var n2 = (note ? note + ' · ' : '') + gvT('wikiFound');
+          if (selNote){ selNote.hidden = false; selNote.textContent = n2; }
+        }
+        try { gvPlaceSelPop(); } catch (er) {}
+      });
     }
     updateSelStar();
     selPop.hidden = false;
-    var pw = selPop.offsetWidth, ph = selPop.offsetHeight;
-    var lx = clamp(r.left + r.width / 2 - pw / 2, 8, Math.max(8, VW() - pw - 8));
-    var ty = r.bottom + 8;
-    if (ty + ph > VH() - 8) ty = Math.max(8, r.top - ph - 8);
-    selPop.style.left = Math.round(lx) + 'px'; selPop.style.top = Math.round(ty) + 'px';
+    gvSelRect = r;
+    gvPlaceSelPop();
   }
   function onSelChange(){
     clearTimeout(selT);
@@ -3750,6 +3907,563 @@ ready(function(){
     setTimeout(layoutPanels, 120);
   });
 
+  /* ══════════════════════════════════════════════════════════════════════
+     🏆 황금 틀 v2 — 공통 UX 패치 (2026-12-27 · 역사 지도 8편 공통)
+     1) 단일 하단 컨테이너  2) 창 투명도 게이지 단일 연동  3) − 최소화 칩 + 엣지 탭
+     4) 고정 폭 통합 재생바  5) 메타 선택 방지 + 사전 팝업 여백 줄
+     6) 내 단어장 빈칸 방지 + 위키 요약  7) 단어장 카드 노란 형광펜
+     ══════════════════════════════════════════════════════════════════════ */
+  var GV_LS_ALPHA = 'usannote_overlay_alpha_v2';
+  var GV_LS_WIN = 'usannote_gv2_win_v1';
+  var GV_ALPHA_STEPS = [1, 0.88, 0.72, 0.56];
+  var gvAlpha = 0.88;
+  try { var gva0 = parseFloat(localStorage.getItem(GV_LS_ALPHA)); if (isFinite(gva0) && gva0 >= 0.4 && gva0 <= 1) gvAlpha = gva0; } catch (e) {}
+  var gvWin = { voc: { mode: 'panel', x: null, y: null, edgeY: null }, tl: { mode: 'panel', x: null, y: null, edgeY: null } };
+  try { var gvw0 = JSON.parse(localStorage.getItem(GV_LS_WIN) || 'null');
+    if (gvw0 && gvw0.voc && gvw0.tl){ gvWin.voc = gvw0.voc; gvWin.tl = gvw0.tl; } } catch (e) {}
+  var gvHiTerm = '';
+  var gvSelWiki = '', gvSelTerm = '', gvSelRaw = '', gvSelParticle = '', gvSelSeq = 0;
+  var gvFooterEl = null, gvAlphaInput = null, gvAlphaOut = null, gvVocAlpha = null;
+  var gvVocChip = null, gvTlChip = null, gvVocEdge = null, gvTlEdge = null;
+  var gvVocMin = null, gvTlMin = null, selNote = null, gvPlaySync = null;
+
+  var GV_TXT = {
+    ko: { alpha: '창 투명도 (전체 연동)', alphaAria: '창 투명도 조절', saveAt: '저장 위치', builtin: '내장', wikiAuto: '위키 자동',
+      wikiLoading: '위키 요약 불러오는 중…', noDef: '뜻 없음 — ✎ 편집으로 채워 주세요', wikiFound: '위키 요약 자동 연결됨',
+      lemmaFrom: '‘{from}’ → 조사 ‘{p}’ 제외', partParen: '(조사 ‘{p}’ 제외)', vocMinAria: '단어집 최소화', tlMinAria: '연표 최소화',
+      prevAria: '이전 장면', nextAria: '다음 장면', playAria: '음성 설명 재생', pauseAria: '음성 설명 정지',
+      alphaToast: '창 투명도', chipVoc: '단어집', chipTl: '연표', edgeVoc: '단어집', edgeTl: '연표',
+      dockToast: '화면 끝에 붙였어요 — 탭하면 다시 펼쳐져요' },
+    en: { alpha: 'Window opacity (all)', alphaAria: 'Adjust window opacity', saveAt: 'Saved at', builtin: 'Built-in', wikiAuto: 'Wiki auto',
+      wikiLoading: 'Loading Wikipedia summary…', noDef: 'No meaning yet — tap ✎ to add one', wikiFound: 'Wikipedia summary linked',
+      lemmaFrom: '‘{from}’ → particle ‘{p}’ removed', partParen: '(without ‘{p}’)', vocMinAria: 'Minimize glossary', tlMinAria: 'Minimize timeline',
+      prevAria: 'Previous scene', nextAria: 'Next scene', playAria: 'Play audio guide', pauseAria: 'Stop audio guide',
+      alphaToast: 'Window opacity', chipVoc: 'Glossary', chipTl: 'Timeline', edgeVoc: 'Glossary', edgeTl: 'Timeline',
+      dockToast: 'Docked to the edge — tap to reopen' },
+    ja: { alpha: 'ウィンドウ透過度（全体連動）', alphaAria: 'ウィンドウ透過度を調整', saveAt: '保存場所', builtin: '内蔵', wikiAuto: 'Wiki 自動',
+      wikiLoading: 'Wikipedia の要約を取得中…', noDef: '意味なし — ✎ で入力してください', wikiFound: 'Wikipedia 要約を自動で紐付け',
+      lemmaFrom: '「{from}」→ 助詞「{p}」を除外', partParen: '（助詞「{p}」を除外）', vocMinAria: '用語集を最小化', tlMinAria: '年表を最小化',
+      prevAria: '前の場面', nextAria: '次の場面', playAria: '音声ガイドを再生', pauseAria: '音声ガイドを停止',
+      alphaToast: 'ウィンドウ透過度', chipVoc: '用語集', chipTl: '年表', edgeVoc: '用語集', edgeTl: '年表',
+      dockToast: '画面端にドッキングしました — タップで開きます' },
+    'zh-TW': { alpha: '視窗透明度（全部連動）', alphaAria: '調整視窗透明度', saveAt: '儲存位置', builtin: '內建', wikiAuto: 'Wiki 自動',
+      wikiLoading: '正在取得 Wikipedia 摘要…', noDef: '尚無意思 — 按 ✎ 可直接填寫', wikiFound: '已自動連結 Wikipedia 摘要',
+      lemmaFrom: '「{from}」→ 去除助詞「{p}」', partParen: '（去除助詞「{p}」）', vocMinAria: '最小化詞彙表', tlMinAria: '最小化時間軸',
+      prevAria: '上一場景', nextAria: '下一場景', playAria: '播放語音導覽', pauseAria: '停止語音導覽',
+      alphaToast: '視窗透明度', chipVoc: '詞彙表', chipTl: '時間軸', edgeVoc: '詞彙表', edgeTl: '時間軸',
+      dockToast: '已貼合到畫面邊緣 — 點一下即可展開' },
+    'zh-CN': { alpha: '窗口透明度（全部联动）', alphaAria: '调整窗口透明度', saveAt: '保存位置', builtin: '内置', wikiAuto: 'Wiki 自动',
+      wikiLoading: '正在获取 Wikipedia 摘要…', noDef: '暂无释义 — 按 ✎ 可直接填写', wikiFound: '已自动关联 Wikipedia 摘要',
+      lemmaFrom: '“{from}” → 去除助词“{p}”', partParen: '（去除助词“{p}”）', vocMinAria: '最小化词汇表', tlMinAria: '最小化时间轴',
+      prevAria: '上一场景', nextAria: '下一场景', playAria: '播放语音导览', pauseAria: '停止语音导览',
+      alphaToast: '窗口透明度', chipVoc: '词汇表', chipTl: '时间轴', edgeVoc: '词汇表', edgeTl: '时间轴',
+      dockToast: '已贴到屏幕边缘 — 点一下即可展开' }
+  };
+  function gvT(k){
+    var L = GV_TXT ? (GV_TXT[lang] || GV_TXT.ko) : null;
+    if (L && L[k] != null) return L[k];
+    return GV_TXT ? (GV_TXT.ko[k] || '') : '';
+  }
+
+  /* ── 하단 단일 컨테이너 ── */
+  function gvFooterH(){
+    if (!gvFooterEl) return 0;
+    try { if (getComputedStyle(gvFooterEl).display === 'contents') return 0; } catch (e) {}
+    return gvFooterEl.offsetHeight;
+  }
+  function gvSyncFooterH(){
+    if (!gvFooterEl) return;
+    var h = Math.round(gvFooterH());
+    root.style.setProperty('--gv-footer-h', h + 'px');
+    if (h > 0) root.style.setProperty('--dockh', h + 'px');
+  }
+
+  /* ── 창 투명도 단일 게이지 ── */
+  function gvSetAlpha(v, save){
+    gvAlpha = clamp(v, 0.4, 1);
+    var pct = Math.round(gvAlpha * 100);
+    tlOp = pct; vocOp = pct;
+    root.style.setProperty('--ux-tl-op', (pct / 100).toFixed(2));
+    root.style.setProperty('--voc-op', (pct / 100).toFixed(2));
+    root.style.setProperty('--gv-alpha', (pct / 100).toFixed(2));
+    if (gvAlphaInput && +gvAlphaInput.value !== pct) gvAlphaInput.value = String(pct);
+    if (gvAlphaOut) gvAlphaOut.textContent = pct + '%';
+    if (gvVocAlpha && +gvVocAlpha.value !== pct) gvVocAlpha.value = String(pct);
+    if (opTl) opTl.value = String(pct);
+    if (opVoc) opVoc.value = String(pct);
+    if (opTlVal) opTlVal.textContent = pct + '%';
+    if (opVocVal) opVocVal.textContent = pct + '%';
+    if (mOpVal) mOpVal.textContent = pct + '%';
+    if (save){ try { localStorage.setItem(GV_LS_ALPHA, (pct / 100).toFixed(2)); localStorage.setItem(LS_TL_OP, String(pct)); localStorage.setItem(LS_VOC_OP, String(pct)); } catch (e) {} }
+  }
+  function gvCycleAlpha(){
+    var pct = Math.round(gvAlpha * 100), i = 0, best = 1e9;
+    GV_ALPHA_STEPS.forEach(function(s, k){ var d = Math.abs(s * 100 - pct); if (d < best){ best = d; i = k; } });
+    var next = GV_ALPHA_STEPS[(i + 1) % GV_ALPHA_STEPS.length];
+    gvSetAlpha(next, true);
+    showToast(gvT('alphaToast') + ' ' + Math.round(next * 100) + '%');
+  }
+  function gvInitFooter(){
+    gvFooterEl = document.createElement('div');
+    gvFooterEl.id = 'gvFooter'; gvFooterEl.className = 'gold-footer';
+    dock.parentNode.insertBefore(gvFooterEl, dock);
+    var row = document.createElement('div');
+    row.id = 'gvAlphaRow';
+    row.innerHTML = '<span class="gv-albl" id="gvAlphaLbl"></span><input type="range" id="gvAlpha" min="40" max="100" step="2" value="88"><output id="gvAlphaVal">88%</output>';
+    gvAlphaInput = row.querySelector('#gvAlpha'); gvAlphaOut = row.querySelector('#gvAlphaVal');
+    gvFooterEl.appendChild(tgPill);
+    gvFooterEl.appendChild(row);
+    gvFooterEl.appendChild(dock);
+    gvAlphaInput.addEventListener('input', function(){ gvSetAlpha((parseInt(gvAlphaInput.value, 10) || 88) / 100, true); });
+  }
+
+  /* ── 단어집 헤더: 투명도 슬라이더 + − 최소화 / 연표 헤더: − 최소화 ── */
+  function gvInitVocHeader(){
+    gvVocMin = document.createElement('button');
+    gvVocMin.type = 'button'; gvVocMin.id = 'vocMin'; gvVocMin.className = 'tl-reset'; gvVocMin.textContent = '−';
+    vocHead.insertBefore(gvVocMin, vocReset);
+    gvVocAlpha = document.createElement('input');
+    gvVocAlpha.type = 'range'; gvVocAlpha.id = 'vocAlpha'; gvVocAlpha.className = 'voc-alpha';
+    gvVocAlpha.min = '40'; gvVocAlpha.max = '100'; gvVocAlpha.step = '2'; gvVocAlpha.value = String(Math.round(gvAlpha * 100));
+    vocHead.insertBefore(gvVocAlpha, gvVocMin);
+    gvVocAlpha.addEventListener('input', function(){ gvSetAlpha((parseInt(gvVocAlpha.value, 10) || 88) / 100, true); });
+    gvVocAlpha.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    gvVocAlpha.addEventListener('click', function(e){ e.stopPropagation(); });
+    gvVocMin.addEventListener('click', function(e){ e.stopPropagation(); gvMinWin('voc'); });
+  }
+  function gvInitTlHeader(){
+    gvTlMin = document.createElement('button');
+    gvTlMin.type = 'button'; gvTlMin.id = 'tlMin'; gvTlMin.className = 'tl-reset'; gvTlMin.textContent = '−';
+    tlTop.insertBefore(gvTlMin, tlReset);
+    gvTlMin.addEventListener('click', function(e){ e.stopPropagation(); gvMinWin('tl'); });
+  }
+
+  /* ── − 최소화 칩 + 좌/우 엣지 탭 ── */
+  function gvMakeBtn(id, cls, html){
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = id; b.className = cls; b.innerHTML = html;
+    document.body.appendChild(b);
+    return b;
+  }
+  function gvPlaceChip(el, st, which){
+    if (!el) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var w = el.offsetWidth || 96, h = el.offsetHeight || 36;
+    var x = (typeof st.x === 'number') ? st.x : (which === 'voc' ? vw - w - 12 : 12);
+    var y = (typeof st.y === 'number') ? st.y : (which === 'voc' ? vh - gvFooterH() - h - 14 : 70);
+    x = clamp(x, 4, Math.max(4, vw - w - 4)); y = clamp(y, 4, Math.max(4, vh - h - 4));
+    st.x = Math.round(x); st.y = Math.round(y);
+    el.style.left = st.x + 'px'; el.style.top = st.y + 'px';
+  }
+  function gvPlaceEdge(el, st){
+    if (!el) return;
+    var vh = window.innerHeight;
+    var eh = el.offsetHeight || 78;
+    var y = (typeof st.edgeY === 'number') ? st.edgeY : Math.round(vh * 0.32);
+    y = clamp(y, 8, Math.max(8, vh - eh - 8));
+    st.edgeY = Math.round(y);
+    el.style.top = st.edgeY + 'px';
+  }
+  function gvApplyWin(which, save){
+    if (!gvWin[which]) gvWin[which] = { mode: 'panel', x: null, y: null, edgeY: null };
+    var st = gvWin[which];
+    var isE = st.mode === 'edgeL' || st.mode === 'edgeR';
+    if (which === 'voc'){
+      root.classList.toggle('gv-voc-chip', st.mode === 'chip');
+      root.classList.toggle('gv-voc-edge', isE);
+      root.classList.toggle('gv-voc-edgeL', st.mode === 'edgeL');
+      root.classList.toggle('gv-voc-edgeR', st.mode === 'edgeR');
+      if (st.mode === 'chip') gvPlaceChip(gvVocChip, st, 'voc');
+      if (isE) gvPlaceEdge(gvVocEdge, st);
+    } else {
+      root.classList.toggle('gv-tl-chip', st.mode === 'chip');
+      root.classList.toggle('gv-tl-edge', isE);
+      root.classList.toggle('gv-tl-edgeL', st.mode === 'edgeL');
+      root.classList.toggle('gv-tl-edgeR', st.mode === 'edgeR');
+      if (st.mode === 'chip') gvPlaceChip(gvTlChip, st, 'tl');
+      if (isE) gvPlaceEdge(gvTlEdge, st);
+    }
+    if (save){ try { localStorage.setItem(GV_LS_WIN, JSON.stringify(gvWin)); } catch (e) {} }
+  }
+  function gvOpenWin(which){
+    var st = gvWin[which] || (gvWin[which] = { mode: 'panel' });
+    if (which === 'voc'){
+      if (!vocOn) setVoc(true, true);
+      clearPos(LS_POS_VOC);
+      st.mode = 'panel';
+      gvApplyWin('voc', true);
+      layoutPanels(); scheduleLayout();
+    } else {
+      if (!tlOn) setTl(true, true);
+      if (tlFloat) setTlFloat(false, true);
+      st.mode = 'panel';
+      gvApplyWin('tl', true);
+      updateSpacer(); scheduleLayout(); layoutPanels();
+    }
+  }
+  function gvMinWin(which){
+    var st = gvWin[which] || (gvWin[which] = { mode: 'panel' });
+    if (which === 'voc'){
+      var r = stageRect(vocPanel);
+      st.mode = 'chip';
+      st.x = Math.round(clamp(r.left, 6, Math.max(6, VW() - 110)));
+      st.y = Math.round(clamp(r.top, 8, Math.max(8, VH() - gvFooterH() - 46)));
+      gvApplyWin('voc', true);
+    } else {
+      var r2 = stageRect(timelinePanel);
+      st.mode = 'chip';
+      st.x = 12;
+      st.y = Math.round(clamp((r2.height > 4 ? r2.top : 70), 60, Math.max(60, VH() - gvFooterH() - 46)));
+      if (tlFloat) setTlFloat(false, true);
+      gvApplyWin('tl', true);
+      updateSpacer();
+    }
+    scheduleLayout();
+  }
+  function gvDockEdge(which, mode, top){
+    gvWin[which].mode = mode;
+    gvWin[which].edgeY = Math.round(clamp(top, 8, Math.max(8, VH() - 120)));
+    if (which === 'voc') clearPos(LS_POS_VOC);
+    else { clearPos(LS_POS_TL); if (tlFloat) setTlFloat(false, true); }
+    gvApplyWin(which, true);
+    if (which === 'tl') updateSpacer();
+    scheduleLayout();
+    showToast(gvT('dockToast'));
+  }
+  function gvInitChipDrag(el, which){
+    if (!el) return;
+    var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
+    el.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true; pid = e.pointerId; moved = false;
+      var r = el.getBoundingClientRect(); ox = r.left; oy = r.top; sx = e.clientX; sy = e.clientY;
+      try { el.setPointerCapture(pid); } catch (err) {}
+      e.preventDefault(); e.stopPropagation();
+    });
+    el.addEventListener('pointermove', function(e){
+      if (!dragging || e.pointerId !== pid) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 5) return;
+      if (!moved){ moved = true; el.classList.add('dragging'); }
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var nx = clamp(ox + dx, -12, vw - el.offsetWidth + 12);
+      var ny = clamp(oy + dy, 4, vh - el.offsetHeight - 4);
+      el.style.left = Math.round(nx) + 'px'; el.style.top = Math.round(ny) + 'px';
+      if (e.cancelable) e.preventDefault();
+    });
+    function end(e){
+      if (!dragging) return;
+      dragging = false; pid = null; el.classList.remove('dragging');
+      try { el.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (moved){
+        var r = el.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+        var st = gvWin[which];
+        if (r.left <= 24){ st.mode = 'edgeL'; st.edgeY = Math.round(clamp(r.top, 8, vh - 120)); gvApplyWin(which, true); showToast(gvT('dockToast')); }
+        else if (r.right >= vw - 24){ st.mode = 'edgeR'; st.edgeY = Math.round(clamp(r.top, 8, vh - 120)); gvApplyWin(which, true); showToast(gvT('dockToast')); }
+        else { st.mode = 'chip'; st.x = Math.round(r.left); st.y = Math.round(r.top); gvApplyWin(which, true); }
+        try { resetIdle(); } catch (er) {}
+      } else {
+        gvOpenWin(which);
+      }
+    }
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+  }
+  function gvInitChips(){
+    gvVocChip = gvMakeBtn('gvVocChip', 'gv-chip', '<span aria-hidden="true">📖</span><b></b><i aria-hidden="true">▾</i>');
+    gvTlChip = gvMakeBtn('gvTlChip', 'gv-chip', '<span aria-hidden="true">🕰️</span><b></b><i aria-hidden="true">▾</i>');
+    gvVocEdge = gvMakeBtn('gvVocEdge', 'gv-edge', '<span class="gv-edge-ic" aria-hidden="true">📖</span><span class="gv-edge-tx"></span>');
+    gvTlEdge = gvMakeBtn('gvTlEdge', 'gv-edge', '<span class="gv-edge-ic" aria-hidden="true">🕰️</span><span class="gv-edge-tx"></span>');
+    gvInitChipDrag(gvVocChip, 'voc');
+    gvInitChipDrag(gvTlChip, 'tl');
+    gvVocEdge.addEventListener('click', function(e){ e.stopPropagation(); gvOpenWin('voc'); });
+    gvTlEdge.addEventListener('click', function(e){ e.stopPropagation(); gvOpenWin('tl'); });
+  }
+  function gvWatchEdge(handle, which){
+    if (!handle) return;
+    var moved = false, px = 0, py = 0;
+    handle.addEventListener('pointerdown', function(e){ moved = false; px = e.clientX; py = e.clientY; }, true);
+    handle.addEventListener('pointermove', function(e){ if (Math.hypot(e.clientX - px, e.clientY - py) > 7) moved = true; }, true);
+    handle.addEventListener('pointerup', function(){
+      if (!moved) return;
+      setTimeout(function(){
+        if (gvWin[which].mode !== 'panel') return;
+        var pnl = which === 'voc' ? vocPanel : timelinePanel;
+        if (which === 'voc' && !vocOn) return;
+        if (which === 'tl' && !(tlFloat || isFs())) return;
+        var r = stageRect(pnl), vw = VW();
+        if (r.left <= 24) gvDockEdge(which, 'edgeL', r.top);
+        else if (r.right >= vw - 24) gvDockEdge(which, 'edgeR', r.top);
+      }, 0);
+    }, true);
+  }
+
+  /* ── 고정 폭 통합 재생바 ── */
+  function gvStepScene(d){
+    var ae = document.activeElement;
+    if (ae && ae.tagName && /INPUT|TEXTAREA|SELECT/.test(ae.tagName)){ try { ae.blur(); } catch (e) {} }
+    try { document.dispatchEvent(new KeyboardEvent('keydown', { key: d < 0 ? 'ArrowLeft' : 'ArrowRight', bubbles: true })); } catch (e) {}
+  }
+  function gvTogglePlay(){
+    var ab = document.getElementById('docentAllBtn'), db = document.getElementById('docentBtn');
+    if (ab && ab.getAttribute('aria-pressed') === 'true'){ ab.click(); return; }
+    if (db && db.getAttribute('data-state') === 'playing'){ db.click(); return; }
+    if (ab) ab.click();
+  }
+  function gvInitPlayBar(){
+    var bar = document.getElementById('bar'); if (!bar) return;
+    bar.classList.add('gv-bar');
+    var bp = document.createElement('button'); bp.type = 'button'; bp.id = 'gvPrev'; bp.className = 'db db-ic'; bp.textContent = '|◀';
+    var bplay = document.createElement('button'); bplay.type = 'button'; bplay.id = 'gvPlay'; bplay.className = 'db'; bplay.textContent = '▶';
+    var bn = document.createElement('button'); bn.type = 'button'; bn.id = 'gvNext'; bn.className = 'db db-ic'; bn.textContent = '▶|';
+    bar.insertBefore(bn, bar.firstChild);
+    bar.insertBefore(bplay, bn);
+    bar.insertBefore(bp, bplay);
+    bp.addEventListener('click', function(){ gvStepScene(-1); });
+    bn.addEventListener('click', function(){ gvStepScene(1); });
+    bplay.addEventListener('click', function(){ gvTogglePlay(); });
+    var ab = document.getElementById('docentAllBtn'), db = document.getElementById('docentBtn');
+    gvPlaySync = function(){
+      var on = (ab && ab.getAttribute('aria-pressed') === 'true') || (db && db.getAttribute('data-state') === 'playing');
+      bplay.setAttribute('aria-pressed', on ? 'true' : 'false');
+      bplay.textContent = on ? '⏸' : '▶';
+      bplay.setAttribute('aria-label', on ? gvT('pauseAria') : gvT('playAria'));
+    };
+    if (window.MutationObserver){
+      try {
+        if (ab) new MutationObserver(gvPlaySync).observe(ab, { attributes: true, attributeFilter: ['aria-pressed', 'data-on'] });
+        if (db) new MutationObserver(gvPlaySync).observe(db, { attributes: true, attributeFilter: ['data-state'] });
+      } catch (e) {}
+    }
+    gvPlaySync();
+  }
+  function gvInitOpCycle(){
+    document.addEventListener('click', function(e){
+      var t = e.target && e.target.closest ? e.target.closest('#gOp, #sOp, #mOp') : null;
+      if (!t) return;
+      e.preventDefault(); e.stopPropagation();
+      try { closePops(); } catch (er) {}
+      gvCycleAlpha();
+    }, true);
+  }
+
+  /* ── 선택 팝업 노트 + 위키 요약 + 조사 정리 ── */
+  var gvSelRect = null;
+  function gvPlaceSelPop(){
+    var r = gvSelRect; if (!r || !selPop || selPop.hidden) return;
+    var pw = selPop.offsetWidth, ph = selPop.offsetHeight;
+    var gvGap = 46; /* 선택 핸들을 가리지 않도록 본문 아래 별도 여백 줄에 */
+    var lx = clamp(r.left + r.width / 2 - pw / 2, 8, Math.max(8, VW() - pw - 8));
+    var ty = r.bottom + gvGap;
+    var limB = VH() - (isFs() ? 10 : gvFooterH() + 10);
+    if (ty + ph > limB) ty = Math.max(8, r.top - ph - gvGap);
+    if (ty + ph > limB) ty = Math.max(8, limB - ph);
+    selPop.style.left = Math.round(lx) + 'px'; selPop.style.top = Math.round(ty) + 'px';
+  }
+  function gvInitSelNote(){
+    if (!selPop) return;
+    selNote = document.createElement('div');
+    selNote.className = 'sel-note'; selNote.id = 'selNote'; selNote.hidden = true;
+    selPop.appendChild(selNote);
+  }
+  var GV_PARTICLES = ['에서는','에서도','에게서','으로는','한테','에게','으로','로는','과는','와는','까지','부터','보다','처럼','같이','이랑','하고','에서','은','는','이','가','을','를','의','도','만','과','와','로','랑'];
+  function gvLemma(t){
+    var s = String(t == null ? '' : t).trim();
+    if (!s) return { base: s, p: '' };
+    if (lookupDef(s)) return { base: s, p: '' };
+    var i, p, b;
+    for (i = 0; i < GV_PARTICLES.length; i++){
+      p = GV_PARTICLES[i];
+      if (s.length > p.length + 1 && s.slice(-p.length) === p){ b = s.slice(0, -p.length); if (lookupDef(b)) return { base: b, p: p }; }
+    }
+    for (i = 0; i < GV_PARTICLES.length; i++){
+      p = GV_PARTICLES[i];
+      if (p.length >= 2 && s.length > p.length + 1 && s.slice(-p.length) === p) return { base: s.slice(0, -p.length), p: p };
+    }
+    for (i = 0; i < GV_PARTICLES.length; i++){
+      p = GV_PARTICLES[i];
+      if (p.length === 1 && s.length >= 3 && s.slice(-1) === p) return { base: s.slice(0, -1), p: p };
+    }
+    return { base: s, p: '' };
+  }
+  function gvWikiLang(){
+    var c = (typeof I18N !== 'undefined' && I18N && (I18N.cap || I18N.ui)) || lang || 'ko';
+    if (c === 'ko') return 'ko';
+    if (c === 'ja') return 'ja';
+    if (c === 'zh-TW' || c === 'zh-CN') return 'zh';
+    return 'en';
+  }
+  function gvFirstSentence(s){
+    s = String(s || '').replace(/\s+/g, ' ').trim();
+    var m = s.match(/^.*?[.!?。！？](?:\s|$)/);
+    var out = m ? m[0].trim() : s;
+    if (out.length > 120) out = out.slice(0, 118).replace(/\s+\S*$/, '') + '…';
+    return out;
+  }
+  function gvWikiFetch(term, cb){
+    var q = String(term || '').trim();
+    if (!q || typeof fetch !== 'function'){ cb(new Error('no fetch')); return; }
+    var wl = gvWikiLang();
+    var url = 'https://' + wl + '.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(q.replace(/ /g, '_')) + '?redirect=true';
+    var done = false, to = 0;
+    function fin(err, sum){ if (done) return; done = true; clearTimeout(to); cb(err || null, sum || ''); }
+    to = setTimeout(function(){ fin(new Error('timeout')); }, 7000);
+    try {
+      fetch(url, { headers: { 'Accept': 'application/json' } })
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(j){
+          if (!j || (j.type && String(j.type).indexOf('disambiguation') >= 0)) throw new Error('disambig');
+          var ex = String(j.extract || '').trim();
+          if (!ex) throw new Error('empty');
+          fin(null, gvFirstSentence(ex));
+        })
+        .catch(function(err){ fin(err || new Error('fail')); });
+    } catch (e) { fin(e); }
+  }
+  function gvWikiFill(term){
+    gvWikiFetch(term, function(err, sum){
+      var saved = loadVocab(), k = -1;
+      saved.forEach(function(w, i){ if (w.t === term) k = i; });
+      if (k < 0) return;
+      if (err || !sum){ saved[k].f = 1; saved[k].w = 0; }
+      else { saved[k].d = sum; saved[k].w = 1; saved[k].f = 0; saved[k].c = 0; }
+      saveVocab(saved);
+      renderVocab(); scheduleLayout();
+    });
+  }
+  function gvCtxFor(term, orig){
+    var i = ROME.cur();
+    var S = (ROME.scene ? ROME.scene(i, lang) : SCENES[i]) || {};
+    var nm = S.chip || S.step || '';
+    var loc = gvT('saveAt') + ': ' + nm + ' (' + (S.no || (i + 1)) + '/' + N + ')';
+    if (orig && orig !== term) return gvT('lemmaFrom').replace('{from}', orig).replace('{p}', gvSelParticle || '').replace('{to}', term) + ' · ' + loc;
+    return loc;
+  }
+
+  /* ── 텍스트(언어) 반영 ── */
+  function gvApplyTexts(){
+    var lbl = document.getElementById('gvAlphaLbl'); if (lbl) lbl.textContent = gvT('alpha');
+    if (gvAlphaInput) gvAlphaInput.setAttribute('aria-label', gvT('alphaAria'));
+    if (gvVocAlpha) gvVocAlpha.setAttribute('aria-label', gvT('alphaAria'));
+    if (gvVocMin){ gvVocMin.setAttribute('aria-label', gvT('vocMinAria')); gvVocMin.title = gvT('vocMinAria'); }
+    if (gvTlMin){ gvTlMin.setAttribute('aria-label', gvT('tlMinAria')); gvTlMin.title = gvT('tlMinAria'); }
+    var pv = document.getElementById('gvPrev'), nx = document.getElementById('gvNext');
+    if (pv) pv.setAttribute('aria-label', gvT('prevAria'));
+    if (nx) nx.setAttribute('aria-label', gvT('nextAria'));
+    if (gvVocChip){ var b1 = gvVocChip.querySelector('b'); if (b1) b1.textContent = gvT('chipVoc'); gvVocChip.setAttribute('aria-label', gvT('chipVoc')); }
+    if (gvTlChip){ var b2 = gvTlChip.querySelector('b'); if (b2) b2.textContent = gvT('chipTl'); gvTlChip.setAttribute('aria-label', gvT('chipTl')); }
+    if (gvVocEdge){ var e1 = gvVocEdge.querySelector('.gv-edge-tx'); if (e1) e1.textContent = gvT('edgeVoc'); }
+    if (gvTlEdge){ var e2 = gvTlEdge.querySelector('.gv-edge-tx'); if (e2) e2.textContent = gvT('edgeTl'); }
+    if (gvPlaySync) gvPlaySync();
+  }
+
+  /* ── 8) 자막: 유튜브식 하단 자막 오버레이 (설명 본문은 항상 유지) ── */
+  var gvCapEl = null, gvCapMain = null, gvCapSub = null, gvCapLast = '';
+  function gvInitCapBar(){
+    gvCapEl = document.createElement('div');
+    gvCapEl.id = 'gvCap'; gvCapEl.className = 'gv-cap'; gvCapEl.setAttribute('aria-live', 'polite'); gvCapEl.setAttribute('aria-hidden', 'true');
+    gvCapEl.innerHTML = '<div class="gv-cap-line gv-cap-main" id="gvCapMain"></div><div class="gv-cap-line gv-cap-sub" id="gvCapSub" hidden></div>';
+    document.body.appendChild(gvCapEl);
+    gvCapMain = gvCapEl.querySelector('#gvCapMain'); gvCapSub = gvCapEl.querySelector('#gvCapSub');
+  }
+  function gvCapStrip(t){ return String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
+  function gvCapSplit(t){
+    var s = gvCapStrip(t); if (!s) return [];
+    var out = [], m = s.match(/[^.!?。！？]+[.!?。！？]?/g) || [s];
+    m.forEach(function(x){ x = x.trim(); if (x) out.push(x); });
+    return out;
+  }
+  function gvCapParts(S){
+    if (!S) return [];
+    var parts = [];
+    gvCapSplit(S.lede).forEach(function(x){ parts.push(x); });
+    (S.points || []).forEach(function(p){ gvCapSplit(p).forEach(function(x){ parts.push(x); }); });
+    gvCapSplit(S.exam).forEach(function(x){ parts.push(x); });
+    return parts;
+  }
+  function gvCapSummary(parts){ if (!parts || !parts.length) return ''; var s = parts[0]; if (s.length < 34 && parts[1]) s = s + ' ' + parts[1]; return s; }
+  function gvCapUpdate(){
+    if (!gvCapEl) return;
+    gvCapEl.hidden = !captionOn;
+    gvCapEl.setAttribute('aria-hidden', captionOn ? 'false' : 'true');
+    if (!captionOn) return;
+    try {
+      var i = ROME.cur();
+      var langMain = effCapLang(), lang2 = effCapLang2();
+      var S = (ROME.scene ? ROME.scene(i, langMain) : SCENES[i]) || {};
+      var S2 = (lang2 && lang2 !== langMain) ? ((ROME.scene ? ROME.scene(i, lang2) : SCENES[i]) || {}) : null;
+      var parts = gvCapParts(S), parts2 = S2 ? gvCapParts(S2) : [];
+      var gvA = document.getElementById('docentAudio'), gvDb = document.getElementById('docentBtn');
+      var gvSt = gvDb ? gvDb.getAttribute('data-state') : '';
+      var playing = (gvSt === 'playing' && gvA && !gvA.paused && !gvA.ended && gvA.duration && isFinite(gvA.duration));
+      var idx = 0;
+      if (playing){ var frac = clamp(gvA.currentTime / gvA.duration, 0, 0.9999); idx = Math.min(parts.length - 1, Math.floor(frac * parts.length)); }
+      var main = '', sub = '';
+      var onChip = document.querySelector('#card .pinbar .pchip.on');
+      var selId = onChip ? (onChip.getAttribute('data-id') || '') : '';
+      if (!playing && selId){
+        (S.pins || []).forEach(function(q){ if (q.id === selId) main = gvFirstSentence(gvCapStrip(q.exam)); });
+        if (S2) (S2.pins || []).forEach(function(q){ if (q.id === selId) sub = gvFirstSentence(gvCapStrip(q.exam)); });
+      }
+      if (!main) main = playing ? (parts[idx] || '') : gvCapSummary(parts);
+      if (!main && S.headline) main = gvCapStrip(S.headline);
+      if (S2){
+        if (!sub) sub = playing ? (parts2[Math.min(parts2.length - 1, idx)] || '') : gvCapSummary(parts2);
+        if (!sub && S2.headline) sub = gvCapStrip(S2.headline);
+      }
+      var sig = main + '\u0001' + sub;
+      if (sig !== gvCapLast){
+        gvCapLast = sig;
+        gvCapMain.textContent = main;
+        gvCapSub.hidden = !sub;
+        gvCapSub.textContent = sub;
+        gvCapEl.setAttribute('lang', langMain || lang || 'ko');
+      }
+    } catch (e) {}
+  }
+
+  function initGoldV2(){
+    root.classList.add('gv2');
+    gvInitFooter();
+    gvInitVocHeader();
+    gvInitTlHeader();
+    gvInitChips();
+    gvInitPlayBar();
+    gvInitSelNote();
+    gvInitOpCycle();
+    gvInitCapBar();
+    gvApplyTexts();
+    gvSetAlpha(gvAlpha, false);
+    try { applyTl(); applyVoc(); } catch (e) {}
+    gvApplyWin('voc', false); gvApplyWin('tl', false);
+    gvSyncFooterH();
+    gvCapUpdate();
+    var gvAudio = document.getElementById('docentAudio');
+    if (gvAudio){
+      gvAudio.addEventListener('timeupdate', function(){ if (captionOn) gvCapUpdate(); });
+      gvAudio.addEventListener('ended', function(){ setTimeout(gvCapUpdate, 30); });
+      gvAudio.addEventListener('play', function(){ setTimeout(gvCapUpdate, 30); });
+      gvAudio.addEventListener('pause', function(){ setTimeout(gvCapUpdate, 30); });
+    }
+    document.addEventListener('rome:scene', function(){ setTimeout(gvCapUpdate, 30); });
+    if (window.MutationObserver){
+      try { var gvCardEl = document.getElementById('card'); if (gvCardEl) new MutationObserver(function(){ if (captionOn) gvCapUpdate(); }).observe(gvCardEl, { childList: true }); } catch (e) {}
+    }
+    gvWatchEdge(vocHead, 'voc');
+    gvWatchEdge(tlTop, 'tl');
+    if (window.ResizeObserver){ try { new ResizeObserver(function(){ gvSyncFooterH(); }).observe(gvFooterEl); } catch (e) {} }
+    window.addEventListener('resize', function(){
+      gvSyncFooterH();
+      setTimeout(function(){ gvSyncFooterH(); gvApplyWin('voc', false); gvApplyWin('tl', false); }, 140);
+    });
+    if (window.visualViewport && window.visualViewport.addEventListener){
+      window.visualViewport.addEventListener('resize', function(){ gvSyncFooterH(); });
+    }
+    if (window.MutationObserver){ try { new MutationObserver(function(){ gvApplyTexts(); }).observe(root, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {} }
+    layoutPanels();
+    setTimeout(function(){ gvSyncFooterH(); layoutPanels(); }, 320);
+  }
+
   /* ───── 시작 ───── */
   var savedLang = 'ko';
   try { var sl = localStorage.getItem(LS_LANG); if (sl && T[sl]) savedLang = sl; } catch (e) {}
@@ -3769,6 +4483,7 @@ ready(function(){
   requestAnimationFrame(function(){ layoutPanels(); });
   setTimeout(function(){ layoutPanels(); scrollFlowToActive(false); }, 240);
   setTimeout(function(){ layoutPanels(); }, 700);
+  initGoldV2();
   resetIdle();
 });
 })();
