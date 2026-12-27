@@ -363,7 +363,7 @@ svg .part-glow .dot{stroke:var(--gold);stroke-width:3}
    🏛️ 로마 제국 — 황금 틀(Gold Standard) UX · roman-empire-map.html 전용
    (한 파일 안에서만 동작 · map-ux.css/js 는 그대로 두고 그 위에 얹는다)
    ═══════════════════════════════════════════════════════════════════ */
-:root{ --gold2:#F4C95D; --ux-tl-op:1; --voc-op:.9; --side-w:96px; }
+:root{ --gold2:#F4C95D; --ux-tl-op:1; --voc-op:1; --side-w:96px; }
 html,body{ overflow-x:hidden; }
 html{ --rome-ease:cubic-bezier(.22,1,.36,1); }
 
@@ -381,9 +381,9 @@ html{ --rome-ease:cubic-bezier(.22,1,.36,1); }
 /* ── 연표(시대의 흐름) 플로팅 패널 — 기본 1줄 슬림 슬라이더 / 펼치면 전체 ── */
 .summary#timelinePanel{ position:fixed; z-index:120; left:8px; top:52px; width:calc(100vw - 16px); margin:0; gap:4px;
   padding:6px 8px 7px; border-radius:14px;
-  background:linear-gradient(180deg,rgba(20,38,60,.95),rgba(11,22,38,.95));
+  background:rgba(10,20,36,.95);
   box-shadow:0 14px 34px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.03);
-  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   user-select:none; -webkit-user-select:none;
   transition:opacity .28s ease, max-height .28s var(--rome-ease), margin .28s var(--rome-ease), padding .28s var(--rome-ease), border-width .28s, box-shadow .2s; }
 .summary#timelinePanel.dragging{ box-shadow:0 18px 44px rgba(0,0,0,.62), 0 0 0 1.5px rgba(253,224,71,.6); }
@@ -421,11 +421,11 @@ html.ux-tl-on .summary#timelinePanel{ opacity:var(--ux-tl-op,1) !important; }
 /* ── 단어집(Glossary) 플로팅 미니 패널 ── */
 .voc-panel{ position:fixed; z-index:130; left:8px; top:200px; width:240px; max-width:calc(100vw - 16px);
   display:flex; flex-direction:column; border-radius:14px; overflow:hidden;
-  background:linear-gradient(180deg,rgba(17,33,52,.96),rgba(10,21,36,.96));
+  background:rgba(10,20,36,.95);
   border:1px solid rgba(253,224,71,.34); box-shadow:0 14px 34px rgba(0,0,0,.5);
-  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   transition:opacity .25s ease, transform .25s ease; }
-html.voc-on .voc-panel{ opacity:var(--voc-op,.9); }
+html.voc-on .voc-panel{ opacity:var(--voc-op,1); }
 html.voc-off .voc-panel{ opacity:0 !important; pointer-events:none !important; transform:translateY(6px) scale(.98); visibility:hidden;
   transition:opacity .22s ease, transform .22s ease, visibility 0s linear .22s; }
 .voc-head{ display:flex; align-items:center; gap:5px; padding:7px 8px 6px 10px; background:rgba(253,224,71,.10);
@@ -699,6 +699,46 @@ html.ux-fs .legend .lg-x{ width:22px; height:22px; }
   .dock-in .steps{ flex:1 1 calc(100% - 520px); min-width:0; }
 }
 
+/* ═══ #40445: 단어집 검색 · + 추가 · 직접 편집 + 본문 선택 미니 팝업 (#40468) ═══ */
+.voc-tools{ display:flex; align-items:center; gap:5px; padding:6px 8px 5px; }
+.voc-search{ flex:1 1 auto; min-width:0; height:32px; padding:0 9px; border-radius:9px; border:1px solid var(--line2); background:rgba(255,255,255,.06); color:var(--ink);
+  font:inherit; font-size:11.5px; font-weight:700; outline:none; touch-action:auto; }
+.voc-search::placeholder{ color:var(--dim2); }
+.voc-search:focus{ border-color:var(--gold); }
+.voc-add{ flex:0 0 auto; height:32px; padding:0 9px; border-radius:9px; border:1px solid rgba(253,224,71,.55); background:rgba(253,224,71,.12); color:var(--gold);
+  font:inherit; font-size:11px; font-weight:900; white-space:nowrap; cursor:pointer; }
+.voc-add:hover,.voc-add:focus-visible{ background:rgba(253,224,71,.22); outline:none; }
+.voc-form{ display:flex; flex-direction:column; gap:4px; padding:4px 8px 8px; border-bottom:1px solid rgba(253,224,71,.16); touch-action:auto; }
+.voc-form[hidden]{ display:none !important; }
+.voc-form input{ width:100%; height:32px; padding:0 9px; border-radius:9px; border:1px solid var(--line2); background:rgba(255,255,255,.07); color:var(--ink); font:inherit; font-size:11.5px; font-weight:700; outline:none; }
+.voc-form input:focus{ border-color:var(--gold); }
+.voc-form input::placeholder{ color:var(--dim2); }
+.voc-form-btns{ display:flex; gap:5px; justify-content:flex-end; }
+.voc-form-btns button{ height:30px; padding:0 11px; border-radius:999px; border:1px solid var(--line2); background:rgba(255,255,255,.07); color:var(--ink); font:inherit; font-size:11px; font-weight:800; cursor:pointer; }
+#vocSaveNew{ border-color:var(--gold); background:var(--gold); color:#231700; }
+.voc-edit{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; margin:-1px 0 0 0; border-radius:999px; border:1px solid rgba(148,188,228,.3); background:rgba(255,255,255,.05); color:var(--dim); font-size:12px; line-height:1; cursor:pointer; }
+.voc-edit:hover,.voc-edit:focus-visible{ color:var(--gold); border-color:var(--gold); outline:none; }
+
+/* 본문 선택 미니 팝업: 단어 + 간략 해설 + ☆/★ + 검색 링크 */
+.sel-pop{ position:fixed; z-index:9960; max-width:min(290px, calc(100vw - 16px)); padding:8px 10px 9px; border-radius:13px;
+  border:1px solid rgba(253,224,71,.55); background:rgba(8,17,29,.97); color:#eef4fb; box-shadow:0 14px 34px rgba(0,0,0,.6);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); touch-action:manipulation; }
+.sel-pop[hidden]{ display:none !important; }
+.sel-top{ display:flex; align-items:center; gap:8px; }
+.sel-top b{ flex:1 1 auto; min-width:0; font-size:13px; font-weight:900; color:#fff; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sel-star{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:999px; border:1px solid rgba(148,188,228,.35);
+  background:rgba(255,255,255,.06); color:var(--dim2); font-size:16px; line-height:1; cursor:pointer; }
+.sel-star[aria-pressed="true"]{ border-color:var(--gold); background:var(--gold); color:#231700; }
+.sel-star:hover,.sel-star:focus-visible{ border-color:var(--gold); color:var(--gold); outline:none; }
+.sel-star[aria-pressed="true"]:hover{ color:#231700; }
+.sel-def{ margin-top:5px; font-size:11.5px; font-weight:700; color:var(--dim); line-height:1.42; word-break:keep-all; }
+.sel-def.none{ color:var(--dim2); }
+.sel-links{ display:flex; gap:6px; margin-top:6px; }
+.sel-links[hidden]{ display:none !important; }
+.sel-links a{ display:inline-flex; align-items:center; min-height:30px; padding:0 10px; border-radius:999px; border:1px solid var(--line2); background:rgba(255,255,255,.06);
+  color:var(--ink); font-size:11px; font-weight:800; text-decoration:none; white-space:nowrap; }
+.sel-links a:hover,.sel-links a:focus-visible{ border-color:var(--gold); color:var(--gold); outline:none; }
+
 /* ── 타이포: 단어 중간 끊김 0 (#40140) ── */
 body{ word-break:keep-all; overflow-wrap:break-word; }
 .ctitle, .lede, .pts li, .facts dd, .exam p, .link, .kicker, .vtt, .gold-pop, .gold-toast, .gold-chip,
@@ -879,7 +919,7 @@ html.ux-fs .tg-pill{ z-index:9290; }
         <button type="button" class="zval" id="gZoomVal" aria-label="확대 원래대로 (100%)">100%</button>
         <button type="button" class="zb" id="gZoomIn" aria-label="지도 확대">＋</button>
       </div>
-      <button type="button" class="db dc" id="dockCollapseBtn" aria-label="하단 바 접기"><span class="di" aria-hidden="true">▾</span></button>
+      <button type="button" class="db dc" id="dockCollapseBtn" aria-label="하단 바 접기"><span class="di" aria-hidden="true">▾</span><span class="dlbl" data-k="collapse">접기</span></button>
       <button type="button" class="db dfc" id="fsClose2" aria-label="전체 화면 닫기"><span class="di" aria-hidden="true">✕</span></button>
       <button type="button" class="db dbg" id="bigBtn" aria-pressed="false" aria-label="전체 화면으로 크게 보기">⛶ 크게</button>
       <button type="button" class="db dwd" id="wideBtn" aria-pressed="false" aria-label="가로로 넓게 보기">⤢ 가로로</button>
@@ -887,8 +927,6 @@ html.ux-fs .tg-pill{ z-index:9290; }
     <div class="gold-row" id="goldRow" role="group" aria-label="지도 도구">
       <button type="button" class="gb" id="gFs" aria-label="전체 화면으로 크게 보기"><span aria-hidden="true">⛶</span> <b data-k="full">전체</b></button>
       <button type="button" class="gb" id="gRot" aria-pressed="false"><span aria-hidden="true">↻</span> <b data-k="rot">가로로</b></button>
-      <button type="button" class="gb sw-btn" id="gTl" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">🕰️</span> <b data-k="tlName">연표</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
-      <button type="button" class="gb sw-btn" id="gVoc" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">📖</span> <b data-k="vocName">단어집</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
       <button type="button" class="gb" id="gOp" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">◐</span> <b data-k="op">100%</b></button>
       <button type="button" class="gb" id="gLang" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌐</span> <b id="gLangCode">KO</b> ▾</button>
     </div>
@@ -910,8 +948,6 @@ html.ux-fs .tg-pill{ z-index:9290; }
 
 <div class="gold-side" id="goldSide" role="group" aria-label="전체 화면 지도 도구">
   <button type="button" class="gb" id="sRot" aria-pressed="false"><span aria-hidden="true">↻</span> <b data-k="rot">가로로</b></button>
-  <button type="button" class="gb sw-btn" id="sTl" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">🕰️</span> <b data-k="tlName">연표</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
-  <button type="button" class="gb sw-btn" id="sVoc" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">📖</span> <b data-k="vocName">단어집</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
   <button type="button" class="gb" id="sOp" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">◐</span> <b data-k="op">100%</b></button>
   <button type="button" class="gb" id="sLang" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌐</span> <b id="sLangCode">KO</b> ▾</button>
 </div>
@@ -925,13 +961,19 @@ html.ux-fs .tg-pill{ z-index:9290; }
 
 <aside class="voc-panel" id="vocPanel" aria-label="단어집">
   <div class="voc-head"><span class="vg" aria-hidden="true">⠿</span><b class="vt" id="vocTitle">단어집</b><span class="voc-count" id="vocCount"></span><button type="button" class="tl-reset" id="vocReset" aria-label="단어집을 기본 위치로 되돌리기">↺</button></div>
+  <div class="voc-tools"><input type="search" id="vocSearch" class="voc-search" placeholder="단어 검색" aria-label="단어 검색" autocomplete="off"><button type="button" class="voc-add" id="vocAddBtn" aria-expanded="false" aria-controls="vocForm">+ 추가</button></div>
+  <div class="voc-form" id="vocForm" hidden>
+    <input type="text" id="vocNewTerm" placeholder="단어" aria-label="단어" autocomplete="off" maxlength="30">
+    <input type="text" id="vocNewDef" placeholder="뜻 (한 줄 설명)" aria-label="뜻" autocomplete="off" maxlength="80">
+    <div class="voc-form-btns"><button type="button" id="vocSaveNew">저장</button><button type="button" id="vocCancelNew">취소</button></div>
+  </div>
   <div class="voc-body" id="vocBody"></div>
 </aside>
 
 <div class="gold-pop" id="opPop" role="dialog" aria-label="불투명도" hidden>
   <h4 id="opTitle">불투명도</h4>
   <div class="op-row"><label id="opTlLbl" for="opTl">연표 농도 <output id="opTlVal">100%</output></label><input type="range" id="opTl" min="25" max="100" step="5" value="100" aria-label="연표 농도 25%에서 100%"></div>
-  <div class="op-row"><label id="opVocLbl" for="opVoc">단어집 농도 <output id="opVocVal">90%</output></label><input type="range" id="opVoc" min="25" max="100" step="5" value="90" aria-label="단어집 농도 25%에서 100%"></div>
+  <div class="op-row"><label id="opVocLbl" for="opVoc">단어집 농도 <output id="opVocVal">100%</output></label><input type="range" id="opVoc" min="25" max="100" step="5" value="100" aria-label="단어집 농도 25%에서 100%"></div>
 </div>
 
 <div class="gold-pop" id="langPop" role="dialog" aria-label="언어" hidden>
@@ -941,6 +983,11 @@ html.ux-fs .tg-pill{ z-index:9290; }
 </div>
 
 <div class="gold-toast" id="goldToast" role="status" aria-live="polite"></div>
+<div class="sel-pop" id="selPop" role="dialog" aria-label="선택한 단어" hidden>
+  <div class="sel-top"><b id="selTerm"></b><button type="button" class="sel-star" id="selStar" aria-pressed="false" aria-label="내 단어장에 추가">☆</button></div>
+  <div class="sel-def" id="selDef"></div>
+  <div class="sel-links" id="selLinks" hidden><a id="selWiki" href="https://ko.wikipedia.org/" target="_blank" rel="noopener">위키백과</a><a id="selGoogle" href="https://www.google.com/" target="_blank" rel="noopener">구글 검색</a></div>
+</div>
 
 <div id="fsWm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="romeFsWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="romeFsWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#romeFsWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#romeFsWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>
 
@@ -1790,11 +1837,12 @@ ready(function(){
       opTitle:'불투명도', opTl:'연표 농도', opVoc:'단어집 농도', opAria:'연표·단어집 불투명도 조절',
       langTitle:'언어', langAria:'언어 선택', audioNote:'음성: 한국어 (KO)', transNote:'장면 본문과 지도 라벨 번역은 다음 단계예요.', langToast:'언어',
       tlOnToast:'연표 표시 ON', tlOffToast:'연표 표시 OFF', vocOnToast:'단어집 표시 ON', vocOffToast:'단어집 표시 OFF', resetToast:'기본 위치로 되돌렸어요',
-      tgAria:'연표·단어집·범례 표시 전환', tgName:'토글 스위치', dragHint:'', lgName:'범례', lgCloseAria:'범례 숨기기', lgOffToast:'범례를 숨겼어요 — 토글 스위치로 다시 켤 수 있어요', lgOnToast:'범례 표시 ON' },
+      tgAria:'연표·단어집·범례 표시 전환', tgName:'토글 스위치', dragHint:'', lgName:'범례', lgCloseAria:'범례 숨기기', lgOffToast:'범례를 숨겼어요 — 토글 스위치로 다시 켤 수 있어요', lgOnToast:'범례 표시 ON',
+      searchPh:'단어 검색', addWord:'+ 추가', termPh:'단어', defPh:'뜻 (한 줄 설명)', saveLbl:'저장', cancelLbl:'취소', editAria:'단어 편집', noResult:'검색 결과가 없어요', selNotInDict:'사전에 없는 단어예요 — ☆로 저장하거나 검색해 보세요', wikiLbl:'위키백과', googleLbl:'구글 검색', selPopAria:'선택한 단어' },
     en: { docTitle:'Roman Empire Map — Usan Note', title:'Roman Empire', back:'← Usan Note', backAria:'Go to Usan Note home',
       flow:'Timeline', tlResetAria:'Reset timeline position', tlFoldAria:'Expand timeline', tlUnfoldAria:'Collapse timeline',
       scene:'Scene', full:'Full', fullAria:'View fullscreen', rotLand:'Landscape', rotPort:'Portrait', rotAriaLand:'View in landscape', rotAriaPort:'View in portrait',
-      tlName:'Timeline', vocName:'Glossary', collapse:'Collapse', collapseAria:'Collapse bottom bar', expand:'Expand', expandAria:'Expand bottom bar',
+      tlName:'Timeline', vocName:'Glossary', collapse:'Hide', collapseAria:'Hide bottom bar', expand:'Show', expandAria:'Show bottom bar',
       prev:'Previous scene', next:'Next scene', close:'Close', closeAria:'Exit fullscreen',
       listenIdle:'Listen', listenPlaying:'Stop', listenDone:'Replay', listenErr:'Audio soon', allIdle:'All', allPlaying:'Stop all', replayAria:'Replay this scene audio',
       zoomIn:'Zoom in', zoomOut:'Zoom out', zoomReset:'Reset zoom',
@@ -1803,11 +1851,12 @@ ready(function(){
       opTitle:'Opacity', opTl:'Timeline opacity', opVoc:'Glossary opacity', opAria:'Adjust timeline and glossary opacity',
       langTitle:'Language', langAria:'Select language', audioNote:'Audio: Korean (KO)', transNote:'Scene text and map labels are Korean for now — translation coming next.', langToast:'Language',
       tlOnToast:'Timeline ON', tlOffToast:'Timeline OFF', vocOnToast:'Glossary ON', vocOffToast:'Glossary OFF', resetToast:'Back to default position',
-      tgAria:'Toggle timeline, glossary and legend', tgName:'Toggle switches', dragHint:'', lgName:'Legend', lgCloseAria:'Hide legend', lgOffToast:'Legend hidden — turn it back on with the toggle switch', lgOnToast:'Legend ON' },
+      tgAria:'Toggle timeline, glossary and legend', tgName:'Toggle switches', dragHint:'', lgName:'Legend', lgCloseAria:'Hide legend', lgOffToast:'Legend hidden — turn it back on with the toggle switch', lgOnToast:'Legend ON',
+      searchPh:'Search words', addWord:'+ Add', termPh:'Word', defPh:'Meaning (one line)', saveLbl:'Save', cancelLbl:'Cancel', editAria:'Edit word', noResult:'No matches', selNotInDict:'Not in the glossary — save with ☆ or search the web', wikiLbl:'Wikipedia', googleLbl:'Google', selPopAria:'Selected word' },
     ja: { docTitle:'ローマ帝国 地図 — Usan Note', title:'ローマ帝国', back:'← Usan Note', backAria:'Usan Note ホームへ',
       flow:'時代の流れ', tlResetAria:'年表を初期位置に戻す', tlFoldAria:'年表を開く', tlUnfoldAria:'年表を閉じる',
       scene:'場面', full:'全画面', fullAria:'全画面で見る', rotLand:'横向き', rotPort:'縦向き', rotAriaLand:'横向きで見る', rotAriaPort:'縦向きで見る',
-      tlName:'年表', vocName:'用語集', collapse:'折りたたむ', collapseAria:'下部バーを閉じる', expand:'開く', expandAria:'下部バーを開く',
+      tlName:'年表', vocName:'用語集', collapse:'閉じる', collapseAria:'下部バーを閉じる', expand:'開く', expandAria:'下部バーを開く',
       prev:'前の場面', next:'次の場面', close:'閉じる', closeAria:'全画面を閉じる',
       listenIdle:'聴く', listenPlaying:'停止', listenDone:'もう一度聴く', listenErr:'音声準備中', allIdle:'全体', allPlaying:'全体停止', replayAria:'この場面の音声を最初から再生',
       zoomIn:'拡大', zoomOut:'縮小', zoomReset:'拡大リセット',
@@ -1816,7 +1865,8 @@ ready(function(){
       opTitle:'不透明度', opTl:'年表の濃度', opVoc:'用語集の濃度', opAria:'年表・用語集の不透明度',
       langTitle:'言語', langAria:'言語を選択', audioNote:'音声：韓国語 (KO)', transNote:'場面本文と地図ラベルの翻訳は次の段階です。', langToast:'言語',
       tlOnToast:'年表 表示 ON', tlOffToast:'年表 表示 OFF', vocOnToast:'用語集 表示 ON', vocOffToast:'用語集 表示 OFF', resetToast:'初期位置に戻しました',
-      tgAria:'年表・用語集・凡例の表示切替', tgName:'トグルスイッチ', dragHint:'', lgName:'凡例', lgCloseAria:'凡例を隠す', lgOffToast:'凡例を隠しました — トグルで再表示できます', lgOnToast:'凡例 表示 ON' },
+      tgAria:'年表・用語集・凡例の表示切替', tgName:'トグルスイッチ', dragHint:'', lgName:'凡例', lgCloseAria:'凡例を隠す', lgOffToast:'凡例を隠しました — トグルで再表示できます', lgOnToast:'凡例 表示 ON',
+      searchPh:'単語検索', addWord:'+ 追加', termPh:'単語', defPh:'意味（一行）', saveLbl:'保存', cancelLbl:'キャンセル', editAria:'単語を編集', noResult:'検索結果がありません', selNotInDict:'用語集にない単語です — ☆で保存するか検索してください', wikiLbl:'ウィキペディア', googleLbl:'Google 検索', selPopAria:'選択した単語' },
     'zh-TW': { docTitle:'羅馬帝國 地圖 — Usan Note', title:'羅馬帝國', back:'← Usan Note', backAria:'回到 Usan Note 首頁',
       flow:'時代脈動', tlResetAria:'將時間軸移回預設位置', tlFoldAria:'展開時間軸', tlUnfoldAria:'收合時間軸',
       scene:'場景', full:'全螢幕', fullAria:'全螢幕檢視', rotLand:'橫向', rotPort:'直向', rotAriaLand:'以橫向檢視', rotAriaPort:'以直向檢視',
@@ -1829,7 +1879,8 @@ ready(function(){
       opTitle:'不透明度', opTl:'時間軸濃度', opVoc:'詞彙表濃度', opAria:'調整時間軸與詞彙表不透明度',
       langTitle:'語言', langAria:'選擇語言', audioNote:'語音：韓語 (KO)', transNote:'場景內文與地圖標籤翻譯為下一階段。', langToast:'語言',
       tlOnToast:'時間軸 顯示 ON', tlOffToast:'時間軸 顯示 OFF', vocOnToast:'詞彙表 顯示 ON', vocOffToast:'詞彙表 顯示 OFF', resetToast:'已回到預設位置',
-      tgAria:'切換時間軸、詞彙表與圖例顯示', tgName:'切換開關', dragHint:'', lgName:'圖例', lgCloseAria:'隱藏圖例', lgOffToast:'已隱藏圖例 — 可用切換開關再次開啟', lgOnToast:'圖例 顯示 ON' },
+      tgAria:'切換時間軸、詞彙表與圖例顯示', tgName:'切換開關', dragHint:'', lgName:'圖例', lgCloseAria:'隱藏圖例', lgOffToast:'已隱藏圖例 — 可用切換開關再次開啟', lgOnToast:'圖例 顯示 ON',
+      searchPh:'搜尋詞彙', addWord:'+ 新增', termPh:'詞彙', defPh:'意思（一行）', saveLbl:'儲存', cancelLbl:'取消', editAria:'編輯詞彙', noResult:'找不到結果', selNotInDict:'詞彙表中沒有這個詞 — 可用 ☆ 儲存或搜尋', wikiLbl:'維基百科', googleLbl:'Google 搜尋', selPopAria:'選取的詞彙' },
     'zh-CN': { docTitle:'罗马帝国 地图 — Usan Note', title:'罗马帝国', back:'← Usan Note', backAria:'返回 Usan Note 首页',
       flow:'时代脉络', tlResetAria:'将时间轴移回默认位置', tlFoldAria:'展开时间轴', tlUnfoldAria:'收起时间轴',
       scene:'场景', full:'全屏', fullAria:'全屏查看', rotLand:'横屏', rotPort:'竖屏', rotAriaLand:'横屏查看', rotAriaPort:'竖屏查看',
@@ -1842,7 +1893,8 @@ ready(function(){
       opTitle:'不透明度', opTl:'时间轴浓度', opVoc:'词汇表浓度', opAria:'调整时间轴与词汇表不透明度',
       langTitle:'语言', langAria:'选择语言', audioNote:'语音：韩语 (KO)', transNote:'场景正文与地图标签翻译为下一阶段。', langToast:'语言',
       tlOnToast:'时间轴 显示 ON', tlOffToast:'时间轴 显示 OFF', vocOnToast:'词汇表 显示 ON', vocOffToast:'词汇表 显示 OFF', resetToast:'已回到默认位置',
-      tgAria:'切换时间轴、词汇表与图例显示', tgName:'切换开关', dragHint:'', lgName:'图例', lgCloseAria:'隐藏图例', lgOffToast:'已隐藏图例 — 可用切换开关再次开启', lgOnToast:'图例 显示 ON' }
+      tgAria:'切换时间轴、词汇表与图例显示', tgName:'切换开关', dragHint:'', lgName:'图例', lgCloseAria:'隐藏图例', lgOffToast:'已隐藏图例 — 可用切换开关再次开启', lgOnToast:'图例 显示 ON',
+      searchPh:'搜索词汇', addWord:'+ 添加', termPh:'词汇', defPh:'意思（一行）', saveLbl:'保存', cancelLbl:'取消', editAria:'编辑词汇', noResult:'没有找到结果', selNotInDict:'词汇表中没有这个词 — 可用 ☆ 收藏或搜索', wikiLbl:'维基百科', googleLbl:'Google 搜索', selPopAria:'选中的词汇' }
   };
   var lang = 'ko';
   function T_(){ return T[lang] || T.ko; }
@@ -1858,6 +1910,20 @@ ready(function(){
   var vocHead = $('.voc-head', vocPanel);
   var vocBody = document.getElementById('vocBody');
   var vocReset = document.getElementById('vocReset');
+  var vocSearch = document.getElementById('vocSearch');
+  var vocAddBtn = document.getElementById('vocAddBtn');
+  var vocForm = document.getElementById('vocForm');
+  var vocNewTerm = document.getElementById('vocNewTerm');
+  var vocNewDef = document.getElementById('vocNewDef');
+  var vocSaveNew = document.getElementById('vocSaveNew');
+  var vocCancelNew = document.getElementById('vocCancelNew');
+  var selPop = document.getElementById('selPop');
+  var selTerm = document.getElementById('selTerm');
+  var selDef = document.getElementById('selDef');
+  var selStar = document.getElementById('selStar');
+  var selLinks = document.getElementById('selLinks');
+  var selWiki = document.getElementById('selWiki');
+  var selGoogle = document.getElementById('selGoogle');
   var tgPill = document.getElementById('tgPill');
   var goldenChip = document.getElementById('goldChip');
   var chipTitle = document.getElementById('chipTitle');
@@ -1886,7 +1952,7 @@ ready(function(){
   var tlOn = !root.classList.contains('ux-tl-off');
   var tlOp = 100;
   try { var so = parseInt(localStorage.getItem(LS_TL_OP), 10); if (!isNaN(so) && so >= 25 && so <= 100) tlOp = so; } catch (e) {}
-  var vocOn = false, vocOp = 90;
+  var vocOn = false, vocOp = 100;
   try { if (localStorage.getItem(LS_VOC_ON) === '1') vocOn = true; var vo = parseInt(localStorage.getItem(LS_VOC_OP), 10); if (!isNaN(vo) && vo >= 25 && vo <= 100) vocOp = vo; } catch (e) {}
   var tlOpen = false;
   var legendOn = true;
@@ -2080,7 +2146,7 @@ ready(function(){
   if (tgLg) tgLg.addEventListener('click', function(){ setLegend(!legendOn); });
   document.addEventListener('rome:legend-x', function(){ setLegend(false); });
   if (opTl) opTl.addEventListener('input', function(){ tlOp = clamp(parseInt(opTl.value, 10) || 100, 25, 100); applyTl(); });
-  if (opVoc) opVoc.addEventListener('input', function(){ vocOp = clamp(parseInt(opVoc.value, 10) || 90, 25, 100); applyVoc(); });
+  if (opVoc) opVoc.addEventListener('input', function(){ vocOp = clamp(parseInt(opVoc.value, 10) || 100, 25, 100); applyVoc(); });
 
   /* ───── 팝오버 ───── */
   function placePop(pop, anchor){
@@ -2142,7 +2208,7 @@ ready(function(){
   /* ───── 라벨 동기화 ───── */
   function setB(id, key, text){
     var b = document.getElementById(id); if (!b) return;
-    var el = b.querySelector('b[data-k="' + key + '"]') || b.querySelector('b');
+    var el = b.querySelector('[data-k="' + key + '"]') || b.querySelector('b');
     if (el && el.textContent !== text) el.textContent = text;
   }
   function syncDocent(){
@@ -2209,6 +2275,15 @@ ready(function(){
     var al = $('.audio-line', langPop); if (al) al.textContent = t.audioNote;
     var tn = $('.trans-line', langPop); if (tn) tn.textContent = t.transNote;
     syncDocent();
+    if (vocSearch) vocSearch.placeholder = t.searchPh;
+    if (vocAddBtn){ vocAddBtn.textContent = t.addWord; vocAddBtn.setAttribute('aria-label', t.addWord); }
+    if (vocNewTerm) vocNewTerm.placeholder = t.termPh;
+    if (vocNewDef) vocNewDef.placeholder = t.defPh;
+    if (vocSaveNew) vocSaveNew.textContent = t.saveLbl;
+    if (vocCancelNew) vocCancelNew.textContent = t.cancelLbl;
+    if (selPop) selPop.setAttribute('aria-label', t.selPopAria);
+    if (selLinks){ var wk = document.getElementById('selWiki'), gg = document.getElementById('selGoogle'); if (wk) wk.textContent = t.wikiLbl; if (gg) gg.textContent = t.googleLbl; }
+    updateSelStar();
   }
   /* roman 이 도슨트 버튼 라벨을 다시 써도 다국어 라벨 유지 */
   ['docentBtn', 'docentAllBtn'].forEach(function(id){
@@ -2239,54 +2314,178 @@ ready(function(){
     try {
       var a = JSON.parse(localStorage.getItem(LS_VOC) || '[]');
       if (!Array.isArray(a)) return [];
-      return a.filter(function(x){ return x && typeof x.t === 'string'; }).map(function(x){ return { t: x.t, d: x.d || '', s: x.s || 0 }; });
+      return a.filter(function(x){ return x && typeof x.t === 'string'; }).map(function(x){ return { t: x.t, d: x.d || '', s: x.s || 0, c: x.c ? 1 : 0 }; });
     } catch (e) { return []; }
   }
   function saveVocab(a){ try { localStorage.setItem(LS_VOC, JSON.stringify(a)); } catch (e) {} }
+  var vocQuery = '', editingTerm = null, selText = '';
+  function lookupDef(term){
+    for (var sk in GLOSS){ var arr = GLOSS[sk]; for (var k = 0; k < arr.length; k++){ if (arr[k][0] === term) return arr[k][1]; } }
+    return '';
+  }
+  function findSaved(term){ var sv = loadVocab(); for (var k2 = 0; k2 < sv.length; k2++) if (sv[k2].t === term) return k2; return -1; }
+
   function renderVocab(){
     var t = T_();
     var i = ROME.cur(); var sn = (SCENES[i] && SCENES[i].no) || (i + 1);
     var terms = GLOSS[sn] || [];
     var saved = loadVocab();
     var savedMap = {}; saved.forEach(function(w){ savedMap[w.t] = 1; });
+    var q = vocQuery.trim().toLowerCase();
+    function hit(a, b){ return !q || String(a).toLowerCase().indexOf(q) >= 0 || String(b || '').toLowerCase().indexOf(q) >= 0; }
+    var sv = saved.filter(function(w){ return hit(w.t, w.d); });
+    var sc = terms.filter(function(it){ return !savedMap[it[0]] && hit(it[0], it[1]); });
     var h = '';
-    var vc = document.getElementById('vocCount'); if (vc) vc.textContent = '· ' + (saved.length + terms.filter(function(x){ return !savedMap[x[0]]; }).length) + '';
+    var vc = document.getElementById('vocCount'); if (vc) vc.textContent = '· ' + (saved.length + terms.filter(function(x){ return !savedMap[x[0]]; }).length);
     h += '<div class="voc-sub"><em>★</em><span>' + esc(t.myVocab) + ' (' + saved.length + ')</span></div>';
     if (!saved.length) h += '<div class="voc-empty">' + esc(t.emptySaved) + '</div>';
-    saved.forEach(function(w){
-      h += '<div class="voc-row sv"><div class="vtt"><b>' + esc(w.t) + '</b><span>' + esc(w.d) + '</span></div>'
+    else if (!sv.length) h += '<div class="voc-empty">' + esc(t.noResult) + '</div>';
+    sv.forEach(function(w){
+      h += '<div class="voc-row sv"><div class="vtt"><b>' + esc(w.t) + '</b><span>' + esc(w.d || '—') + '</span></div>'
+         + (w.c ? '<button type="button" class="voc-edit" data-term="' + esc(w.t) + '" aria-label="' + esc(t.editAria) + ': ' + esc(w.t) + '">✎</button>' : '')
          + '<button type="button" class="voc-star" data-term="' + esc(w.t) + '" aria-pressed="true" aria-label="' + esc(t.removeVocab) + ': ' + esc(w.t) + '">★</button></div>';
     });
     h += '<div class="voc-sub"><span>' + esc(t.glossSub) + '</span></div>';
-    var shown = 0;
-    terms.forEach(function(it){
-      if (savedMap[it[0]]) return;
-      shown++;
+    if (!sc.length && !q && terms.length) h += '<div class="voc-empty">' + esc(t.allSaved) + '</div>';
+    else if (!sc.length && q) h += '<div class="voc-empty">' + esc(t.noResult) + '</div>';
+    sc.forEach(function(it){
       h += '<div class="voc-row"><div class="vtt"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></div>'
          + '<button type="button" class="voc-star" data-term="' + esc(it[0]) + '" aria-pressed="false" aria-label="' + esc(t.addVocab) + ': ' + esc(it[0]) + '">☆</button></div>';
     });
-    if (!shown && terms.length) h += '<div class="voc-empty">' + esc(t.allSaved) + '</div>';
     if (lang !== 'ko') h += '<div class="voc-note">' + esc(t.transNote) + '</div>';
     vocBody.innerHTML = h;
     var vh = document.getElementById('vocTitle'); if (vh) vh.textContent = t.vocName;
     if (vocReset){ vocReset.setAttribute('aria-label', t.tlResetAria); vocReset.title = t.tlResetAria; }
   }
+  function toggleSaved(term){
+    var saved = loadVocab();
+    var idx = -1; saved.forEach(function(w, k){ if (w.t === term) idx = k; });
+    var added = false;
+    if (idx >= 0){ saved.splice(idx, 1); saveVocab(saved); showToast(T_().removedToast); }
+    else {
+      var def = lookupDef(term);
+      saved.unshift({ t: term, d: def, s: 0, c: def ? 0 : 1 }); saveVocab(saved); added = true;
+      showToast(T_().savedToast);
+    }
+    return added;
+  }
   vocBody.addEventListener('click', function(e){
+    var ed = e.target && e.target.closest ? e.target.closest('.voc-edit') : null;
+    if (ed){
+      e.stopPropagation();
+      var termE = ed.getAttribute('data-term');
+      var sv2 = loadVocab(); var dd = '';
+      sv2.forEach(function(w){ if (w.t === termE) dd = w.d || ''; });
+      openVocForm(termE, dd);
+      return;
+    }
     var b = e.target && e.target.closest ? e.target.closest('.voc-star') : null;
     if (!b) return;
     e.stopPropagation();
-    var term = b.getAttribute('data-term');
-    var saved = loadVocab();
-    var i = ROME.cur(); var sn = (SCENES[i] && SCENES[i].no) || (i + 1);
-    var idx = -1; saved.forEach(function(w, k){ if (w.t === term) idx = k; });
-    if (idx >= 0){ saved.splice(idx, 1); saveVocab(saved); showToast(T_().removedToast); }
-    else {
-      var def = ''; (GLOSS[sn] || []).forEach(function(it){ if (it[0] === term) def = it[1]; });
-      if (!def){ for (var s in GLOSS){ GLOSS[s].forEach(function(it){ if (it[0] === term) def = it[1]; }); } }
-      saved.unshift({ t: term, d: def, s: sn }); saveVocab(saved); showToast(T_().savedToast);
-    }
+    toggleSaved(b.getAttribute('data-term'));
     renderVocab(); scheduleLayout();
   });
+
+  /* ── 검색 · + 추가 · 편집 ── */
+  function openVocForm(term, def){
+    editingTerm = term || null;
+    vocNewTerm.value = term || ''; vocNewDef.value = def || '';
+    vocForm.hidden = false;
+    vocAddBtn.setAttribute('aria-expanded', 'true');
+    try { (def === undefined || def === '' ? vocNewDef : vocNewTerm).focus({ preventScroll: true }); } catch (er) {}
+    scheduleLayout();
+  }
+  function closeVocForm(){
+    editingTerm = null; vocForm.hidden = true; vocAddBtn.setAttribute('aria-expanded', 'false'); scheduleLayout();
+  }
+  if (vocSearch) vocSearch.addEventListener('input', function(){ vocQuery = vocSearch.value || ''; renderVocab(); scheduleLayout(); });
+  if (vocAddBtn) vocAddBtn.addEventListener('click', function(e){ e.stopPropagation(); if (!vocForm.hidden){ closeVocForm(); return; } openVocForm('', ''); });
+  if (vocCancelNew) vocCancelNew.addEventListener('click', function(e){ e.stopPropagation(); closeVocForm(); });
+  if (vocSaveNew) vocSaveNew.addEventListener('click', function(e){
+    e.stopPropagation();
+    var term = (vocNewTerm.value || '').trim(), def = (vocNewDef.value || '').trim();
+    if (!term){ try { vocNewTerm.focus(); } catch (er) {} return; }
+    var saved = loadVocab();
+    var target = editingTerm || term;
+    var idx = -1; saved.forEach(function(w, k){ if (w.t === target) idx = k; });
+    if (!def){ def = lookupDef(term); }
+    if (idx >= 0){ saved[idx].t = term; saved[idx].d = def; saved[idx].c = 1; }
+    else { saved.unshift({ t: term, d: def, s: 0, c: 1 }); }
+    saveVocab(saved);
+    closeVocForm();
+    vocQuery = ''; if (vocSearch) vocSearch.value = '';
+    renderVocab(); showToast(T_().savedToast); scheduleLayout();
+  });
+  [vocNewTerm, vocNewDef].forEach(function(inp){ if (inp) inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); if (vocSaveNew) vocSaveNew.click(); } }); });
+
+  /* ── 본문 선택 → 미니 팝업 (간략 해설 + ☆/★ + 검색 링크) ── */
+  var selT = 0;
+  function hideSelPop(){ if (selPop) selPop.hidden = true; }
+  function updateSelStar(){
+    var on = findSaved(selText) >= 0;
+    if (!selStar) return;
+    selStar.setAttribute('aria-pressed', on ? 'true' : 'false');
+    selStar.textContent = on ? '★' : '☆';
+    selStar.setAttribute('aria-label', on ? T_().removeVocab : T_().addVocab);
+  }
+  function showSelPop(txt, r){
+    if (!selPop) return;
+    selText = txt;
+    selTerm.textContent = txt;
+    var def = lookupDef(txt);
+    if (def){
+      selDef.textContent = def; selDef.className = 'sel-def';
+      if (selLinks) selLinks.hidden = true;
+    } else {
+      selDef.textContent = T_().selNotInDict; selDef.className = 'sel-def none';
+      if (selLinks){
+        selLinks.hidden = false;
+        var q = encodeURIComponent(txt);
+        selWiki.href = 'https://ko.wikipedia.org/w/index.php?search=' + q;
+        selGoogle.href = 'https://www.google.com/search?q=' + q;
+        selWiki.textContent = T_().wikiLbl; selGoogle.textContent = T_().googleLbl;
+      }
+    }
+    updateSelStar();
+    selPop.hidden = false;
+    var pw = selPop.offsetWidth, ph = selPop.offsetHeight;
+    var lx = clamp(r.left + r.width / 2 - pw / 2, 8, Math.max(8, window.innerWidth - pw - 8));
+    var ty = r.bottom + 8;
+    if (ty + ph > window.innerHeight - 8) ty = Math.max(8, r.top - ph - 8);
+    selPop.style.left = Math.round(lx) + 'px'; selPop.style.top = Math.round(ty) + 'px';
+  }
+  function onSelChange(){
+    clearTimeout(selT);
+    selT = setTimeout(function(){
+      var sel = window.getSelection ? window.getSelection() : null;
+      if (!sel || sel.isCollapsed || !sel.rangeCount){ hideSelPop(); return; }
+      var txt = String(sel.toString() || '').replace(/\s+/g, ' ').trim();
+      if (!txt || txt.length > 40){ hideSelPop(); return; }
+      var node = sel.anchorNode; var el = node && (node.nodeType === 1 ? node : node.parentElement);
+      if (!el || el.closest('input, textarea, .voc-panel, .gold-pop, .summary#timelinePanel, #dock, .gold-chip, .gold-side, .tg-pill, .gold-toast, .sel-pop')){ hideSelPop(); return; }
+      var range = sel.getRangeAt(0); var r = range.getBoundingClientRect();
+      if (!r || (!r.width && !r.height)){ hideSelPop(); return; }
+      showSelPop(txt, r);
+    }, 240);
+  }
+  document.addEventListener('selectionchange', onSelChange);
+  if (selPop){
+    selPop.addEventListener('pointerdown', function(e){ e.preventDefault(); e.stopPropagation(); });
+    selPop.addEventListener('click', function(e){ e.stopPropagation(); });
+  }
+  if (selStar) selStar.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (!selText) return;
+    toggleSaved(selText);
+    updateSelStar();
+    renderVocab(); scheduleLayout();
+  });
+  document.addEventListener('pointerdown', function(e){
+    if (e.target && e.target.closest && e.target.closest('.sel-pop')) return;
+    hideSelPop();
+  }, true);
+  window.addEventListener('scroll', hideSelPop, true);
+
   if (vocReset) vocReset.addEventListener('click', function(e){ e.stopPropagation(); clearPos(LS_POS_VOC); layoutPanels(); showToast(T_().resetToast); });
   if (tlReset) tlReset.addEventListener('click', function(e){ e.stopPropagation(); clearPos(LS_POS_TL); layoutPanels(); showToast(T_().resetToast); });
 
