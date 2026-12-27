@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -757,6 +758,165 @@ body{ word-break:keep-all; overflow-wrap:break-word; }
 html.ux-fs .summary#timelinePanel, html.ux-fs .voc-panel{ z-index:9280; }
 html.ux-fs .tg-pill{ z-index:9290; }
 
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-27 후속 패치 CSS
+   · 단어집 기본 OFF / 5개국어 콘텐츠 / 세로 3블록 순서 / 스냅 가이드
+   · 지도 우측 세로 온도계 줌 게이지 / 하단 독 1줄 / 강제 가로 회전 통합 컨테이너
+   ══════════════════════════════════════════════════════════════════════════ */
+html.i18n-pending .app, html.i18n-pending #goldChip, html.i18n-pending #tgPill{ visibility:hidden !important; }
+
+/* ── 1) 연표 슬롯(문서 흐름 밀착 + 부드러운 높이 전환) · 세로 3블록 순서 ── */
+.board{ position:relative; }
+.tl-slot{ width:100%; overflow:hidden; flex:0 0 auto;
+  transition:height .24s cubic-bezier(.3,.7,.3,1); will-change:height; }
+@media (min-width:960px){ .tl-slot{ position:absolute !important; left:0; top:0; width:0; height:0 !important; overflow:visible; pointer-events:none; margin:0 !important; }
+  .tl-slot > #timelinePanel{ pointer-events:auto; } }
+
+/* 세로 일반 모드(rome-flow): 연표는 fixed 공중부양 대신 문서 흐름에 밀착 */
+html.rome-flow .board{ display:flex; flex-direction:column; gap:10px; }
+html.rome-flow .tl-slot{ order:var(--ord-tl, 1); }
+html.rome-flow .stage-col{ order:var(--ord-map, 2); }
+html.rome-flow .side{ order:var(--ord-card, 3); }
+html.rome-flow .summary#timelinePanel{ position:relative !important; left:auto !important; top:auto !important;
+  width:auto !important; margin:0 !important; box-shadow:0 6px 16px rgba(0,0,0,.28), 0 0 0 1px rgba(255,255,255,.03);
+  touch-action:pan-y; }
+html.rome-flow .summary#timelinePanel .tl-top{ cursor:default; touch-action:none; }
+html.rome-flow .summary#timelinePanel.dragging{ box-shadow:0 10px 24px rgba(0,0,0,.45), 0 0 0 1.5px rgba(253,224,71,.65); }
+html.rome-flow.rome-ordering .summary#timelinePanel{ transition:transform .16s ease; }
+
+/* ⇅ 화면 순서 버튼 + 팝오버 */
+.tl-ord{ display:none !important; font-size:14px !important; line-height:1 !important; font-weight:900 !important; }
+html.rome-flow .tl-ord{ display:inline-flex !important; }
+.tl-ord[aria-expanded="true"]{ color:var(--gold) !important; border-color:var(--gold) !important; }
+.layout-list{ display:flex; flex-direction:column; gap:5px; }
+.layout-opt{ display:flex; align-items:center; gap:9px; min-height:44px; padding:0 10px; border-radius:10px; text-align:left;
+  border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--ink); font:inherit; font-size:12px; font-weight:800; line-height:1.25; }
+.layout-opt .lo-ic{ flex:0 0 auto; display:flex; flex-direction:column; gap:2px; width:24px; }
+.layout-opt .lo-ic i{ display:block; height:5px; border-radius:2px; background:rgba(148,188,228,.38); }
+.layout-opt .lo-ic i.k-tl{ background:var(--gold); }
+.layout-opt .lo-ic i.k-map{ background:var(--rom); }
+.layout-opt .lo-ic i.k-card{ background:#7da2c7; }
+.layout-opt[aria-checked="true"]{ border-color:var(--gold); color:var(--gold); background:rgba(253,224,71,.1); }
+.layout-opt:hover,.layout-opt:focus-visible{ border-color:var(--gold); outline:none; }
+.layout-pop .layout-note{ font-size:10.5px; }
+
+/* ── 2) 좌측 팩트 라벨 1글자 끊김 수정 (#40733-2) ── */
+.facts{ display:grid !important; grid-template-columns:max-content minmax(0,1fr); column-gap:9px; row-gap:4px; }
+.facts div{ display:contents !important; }
+.facts dt{ white-space:nowrap; }
+
+/* ── 3) 하단 독 1줄: [듣기][전체][1.25×][◐]  [⛶][↻][▾ 접기] (#40846~#40880) ── */
+.ctl-line{ justify-content:flex-start !important; flex-wrap:nowrap !important; gap:5px !important; }
+.ctl-line .ctl-sp{ flex:1 1 auto; min-width:2px; }
+.ctl-line .db.dlisten, .ctl-line .db.dall{ height:42px !important; font-size:13.5px !important; padding:0 12px !important; border-radius:13px !important; gap:5px; }
+.ctl-line .db.drate{ height:42px !important; font-size:13.5px !important; padding:0 10px !important; min-width:52px; border-radius:13px !important; }
+.ctl-line .db.dlisten .di, .ctl-line .db.dall .ai{ font-size:15px !important; }
+.ctl-line .db.db-ic{ width:32px !important; height:34px !important; padding:0 !important; font-size:14px !important; flex:0 0 auto; border-radius:11px !important; }
+.ctl-line .db.db-ic b{ display:none !important; }
+.ctl-line #dockCollapseBtn{ height:34px !important; padding:0 10px !important; font-size:12px !important; flex:0 0 auto; border-radius:11px !important; }
+.ctl-line #fsClose2{ height:34px !important; padding:0 8px !important; flex:0 0 auto; border-radius:11px !important; }
+.ctl-line #zoomRow, .ctl-line #bigBtn, .ctl-line #wideBtn{ display:none !important; }
+html.ux-fs #gFs{ display:none !important; }
+#gLang{ display:none !important; }
+html.ux-fs body:not(.collapsed) #gLang{ display:inline-flex !important; width:auto !important; padding:0 7px !important; gap:2px; }
+@media (max-width:420px){
+  .ctl-line{ gap:3px !important; }
+  .ctl-line .db.dlisten, .ctl-line .db.dall{ padding:0 9px !important; }
+  .ctl-line .db.drate{ padding:0 7px !important; min-width:46px; }
+  .ctl-line .db.db-ic{ width:29px !important; }
+  .ctl-line #dockCollapseBtn{ padding:0 8px !important; }
+  .ctl-line #fsClose2{ padding:0 6px !important; }
+}
+
+/* ── 3-b) 중복 토글/버튼 정리 (#40899 · #40961) — 토글은 알약 한 곳, KO 는 전체화면 gold-side 한 곳 ── */
+body.collapsed #mTl, body.collapsed #mVoc, html.ux-fs #mLang{ display:none !important; }
+
+/* ── 3-c) 토글 알약 컴팩트 + 모바일 드래그 (#40961) ── */
+@media (max-width:959px){
+  html:not(.ux-fs) .tg-pill{ gap:3px; padding:3px 5px 3px 3px; }
+  html:not(.ux-fs) .tg-pill .tgb{ min-height:32px; padding:0 7px; font-size:11px; gap:3px; }
+  html:not(.ux-fs) .tg-pill .sw{ width:30px; height:18px; }
+  html:not(.ux-fs) .tg-pill .sw i{ width:14px; height:14px; }
+  html:not(.ux-fs) .tg-pill .sw-btn[aria-checked="true"] .sw i{ transform:translateX(12px); }
+}
+@media (max-width:480px){
+  html:not(.ux-fs) .tg-pill .tgb{ padding:0 6px; font-size:10.5px; }
+  html:not(.ux-fs) .tg-pill .tgb .swl > span[aria-hidden]{ display:none; }
+  html:not(.ux-fs) .tg-pill .sw{ width:27px; height:17px; }
+  html:not(.ux-fs) .tg-pill .sw i{ width:13px; height:13px; }
+  html:not(.ux-fs) .tg-pill .sw-btn[aria-checked="true"] .sw i{ transform:translateX(10px); }
+}
+.tg-pill{ touch-action:none !important; user-select:none; -webkit-user-select:none; }
+.tg-pill .tg-grip{ display:inline-flex; align-items:center; justify-content:center; align-self:stretch; min-width:34px;
+  margin:-4px 3px -4px -5px; padding:0 7px; border-radius:999px 0 0 999px; color:var(--dim2); font-size:12px; letter-spacing:-.1em; background-color:rgba(148,188,228,.12);
+  background:rgba(148,188,228,.10); border-right:1px solid rgba(148,188,228,.22); touch-action:none; cursor:grab; }
+.tg-pill.dragging .tg-grip{ cursor:grabbing; color:var(--gold); }
+
+/* ── 4) 지도 우측 세로 온도계 줌 게이지 (#40864) ── */
+.zoom-gauge{ position:absolute; z-index:6; right:6px; top:50%; transform:translateY(-50%); max-height:calc(100% - 12px);
+  display:flex; flex-direction:column; align-items:center; gap:2px; padding:5px 3px 4px; border-radius:999px;
+  background:rgba(8,17,29,.60); border:1px solid rgba(148,188,228,.28);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+  box-shadow:0 6px 16px rgba(0,0,0,.35); touch-action:none; user-select:none; -webkit-user-select:none; }
+.zoom-gauge .zg-btn{ display:flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:999px;
+  color:var(--ink); font-size:15px; font-weight:800; line-height:1; background:rgba(255,255,255,.06); touch-action:none; }
+.zoom-gauge .zg-btn:active{ background:rgba(253,224,71,.24); color:var(--gold); }
+.zoom-gauge .zg-track{ position:relative; width:20px; height:78px; min-height:30px; flex:0 1 78px; margin:5px 0 9px; display:flex; justify-content:center; touch-action:none; cursor:ns-resize; }
+.zoom-gauge .zg-track::before{ content:""; position:absolute; left:50%; top:0; bottom:0; width:5px; margin-left:-2.5px; border-radius:999px; background:rgba(148,188,228,.26); }
+.zoom-gauge .zg-fill{ position:absolute; left:50%; bottom:0; width:5px; margin-left:-2.5px; height:0; border-radius:999px;
+  background:linear-gradient(180deg,var(--gold),#f59e0b); }
+.zoom-gauge .zg-knob{ position:absolute; left:50%; bottom:0; width:15px; height:15px; margin-left:-7.5px; margin-bottom:-7.5px; border-radius:50%;
+  background:#fde047; border:2px solid #0a1420; box-shadow:0 1px 5px rgba(0,0,0,.55); }
+.zoom-gauge .zg-val{ font:inherit; font-size:9.5px; font-weight:900; color:var(--gold); letter-spacing:-.02em; line-height:1;
+  padding:2px 0 1px; background:none; border:0; cursor:pointer; }
+html.ux-fs .zoom-gauge{ right:10px; top:30%; }
+
+/* ── 5) 드래그 자석 스냅 가이드 (#40703) ── */
+.snap-guide{ position:fixed; z-index:9998; pointer-events:none; border:1.5px dashed rgba(253,224,71,.92);
+  border-radius:13px; background:rgba(253,224,71,.065);
+  box-shadow:0 0 0 3px rgba(253,224,71,.13), 0 0 20px rgba(253,224,71,.38);
+  opacity:0; transition:opacity .12s ease; }
+.snap-guide.on{ opacity:1; }
+
+/* ── 6) 강제 가로 회전(ux-fs.ux-land): 지도+모든 오버레이를 한 컨테이너로 함께 90° 회전 (#40899) ── */
+#landWrap{ display:none; }
+html.ux-fs.ux-land #landWrap{ display:block; position:fixed; left:0; top:0; z-index:9000; overflow:hidden; background:#0a1420;
+  width:var(--ux-vh, 100dvh); height:var(--ux-vw, 100dvw);
+  transform-origin:0 0; transform:translateX(var(--ux-vw, 100dvw)) rotate(90deg); }
+html.ux-fs.ux-land #landWrap #mapbox{ position:absolute !important; inset:0 !important;
+  width:100% !important; height:100% !important; max-width:none !important; max-height:none !important;
+  aspect-ratio:auto !important; transform:none !important; transform-origin:50% 50% !important;
+  z-index:1 !important; margin:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
+html.ux-fs.ux-land #landWrap .dock{ z-index:20 !important; }
+html.ux-fs.ux-land #landWrap .gold-chip{ max-width:calc(100% - 260px); }
+/* ── 자막 언어 설정 · 이중 자막(#40983 · #40990) ── */
+.cap-set{ margin-top:9px; padding-top:8px; border-top:1px dashed rgba(148,188,228,.22); display:flex; flex-direction:column; gap:5px; }
+.cap-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px; font-weight:800; color:#cfe0f2; }
+.cap-row select{ flex:1 1 auto; max-width:130px; height:30px; padding:0 6px; border-radius:8px; border:1px solid var(--line2);
+  background:rgba(255,255,255,.07); color:var(--ink); font:inherit; font-size:11px; font-weight:800; }
+.cap-row select:focus-visible{ outline:2px solid var(--gold); outline-offset:1px; }
+.cap2{ margin-top:10px; padding-top:9px; border-top:1px dashed rgba(148,188,228,.35); color:var(--dim); font-size:11.5px; line-height:1.5; }
+.cap2-title{ font-size:12.5px; font-weight:800; color:#cfe0f2; margin-bottom:3px; }
+.cap2-lede{ font-size:11.5px; color:var(--dim); margin-bottom:4px; }
+.cap2-pts{ list-style:none; display:flex; flex-direction:column; gap:2px; margin:0 0 5px; padding:0; }
+.cap2-pts li{ position:relative; padding-left:10px; font-size:11px; color:var(--dim); }
+.cap2-pts li::before{ content:""; position:absolute; left:1px; top:6px; width:3px; height:3px; border-radius:50%; background:var(--dim2); }
+.cap2-exam{ font-size:11.5px; color:#d8c79a; margin-bottom:3px; }
+.cap2-exam b, .cap2-link b{ color:#e7c56a; font-size:10.5px; margin-right:4px; }
+.cap2-link{ font-size:11px; color:var(--dim2); }
+.cap2-meta{ font-size:11px; color:var(--dim2); margin-bottom:4px; }
+/* 이중 자막·자막 OFF */
+#card .cap2:last-child{ margin-bottom:2px; }
+html.cap-off .side{ pointer-events:none; }
+/* 토글 알약 2×2 미니 패널 (390px 4개 토글 잘림 0) */
+.tg-pill.tg-grid{ display:grid; grid-template-columns:1fr 1fr; gap:4px; border-radius:18px; padding:5px 6px; }
+.tg-pill.tg-grid .tg-grip{ display:none; }
+.tg-pill.tg-grid .tgb{ justify-content:space-between; }
+/* 자막 OFF용 앱 하단 여백(알약 높이만큼) */
+html:not(.ux-fs) .app{ padding-bottom: calc(var(--dockh, 130px) + var(--tg-pad, 0px) + env(safe-area-inset-bottom, 0px) + 12px); }
+
+
 </style>
 </head>
 <body>
@@ -769,14 +929,14 @@ html.ux-fs .tg-pill{ z-index:9290; }
   </header>
   <audio id="docentAudio" preload="none" controlslist="nodownload" playsinline aria-hidden="true"></audio>
 
-  <section class="summary" id="timelinePanel" aria-label="현재 장면 요약">
-    <div class="tl-top"><span class="tl-grip" aria-hidden="true">⠿</span><span class="lbl" id="tlLbl">시대의 흐름</span><span class="sp"></span><button type="button" class="tl-reset" id="tlReset" aria-label="연표를 기본 위치로 되돌리기">↺</button><button type="button" class="tl-x" id="tlFold" aria-expanded="false" aria-label="연표 펼치기"><b>▾</b></button></div>
-    <div class="flow" id="flow"></div>
-    <p class="headline" id="headline"></p>
-  </section>
-  <div class="tl-spacer" id="tlSpacer" aria-hidden="true"></div>
-
-  <main class="board">
+  <main class="board" id="board">
+    <div class="tl-slot" id="tlSpacer">
+      <section class="summary" id="timelinePanel" aria-label="현재 장면 요약">
+        <div class="tl-top"><span class="tl-grip" aria-hidden="true">⠿</span><span class="lbl" id="tlLbl">시대의 흐름</span><span class="sp"></span><button type="button" class="tl-reset tl-ord" id="tlOrder" aria-haspopup="true" aria-expanded="false" aria-label="화면 순서">⇅</button><button type="button" class="tl-reset" id="tlReset" aria-label="연표를 기본 위치로 되돌리기">↺</button><button type="button" class="tl-x" id="tlFold" aria-expanded="false" aria-label="연표 펼치기"><b>▾</b></button></div>
+        <div class="flow" id="flow"></div>
+        <p class="headline" id="headline"></p>
+      </section>
+    </div>
     <section class="stage-col" aria-label="지도">
       <div class="mapbox" id="mapbox">
         <svg id="map" viewBox="0 0 860 620" role="img" aria-label="로마 제국 흥망성쇠 지도">
@@ -886,6 +1046,12 @@ html.ux-fs .tg-pill{ z-index:9290; }
           <g id="arrows"></g>
           <g id="pins"></g>
         </svg>
+        <div class="zoom-gauge" id="zoomGauge" role="group" aria-label="지도 확대·축소">
+          <button type="button" class="zg-btn" id="zgIn" aria-label="지도 확대">＋</button>
+          <div class="zg-track" id="zgTrack" role="slider" aria-label="지도 확대" aria-orientation="vertical" aria-valuemin="100" aria-valuemax="400" aria-valuenow="100" tabindex="0"><i class="zg-fill" id="zgFill"></i><b class="zg-knob" id="zgKnob"></b></div>
+          <button type="button" class="zg-val" id="zgVal" aria-label="확대 원래대로">100%</button>
+          <button type="button" class="zg-btn" id="zgOut" aria-label="지도 축소">−</button>
+        </div>
         <div class="eraTag"><span class="eno" id="tagNo">장면 1 / 10 · 이탈리아</span><span class="enm" id="tagNm"></span></div>
         <div class="wm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="romeWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="romeWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#romeWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#romeWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>
       </div>
@@ -895,7 +1061,7 @@ html.ux-fs .tg-pill{ z-index:9290; }
       <article class="card" id="card" aria-live="polite"></article>
     </aside>
   </main>
-  <footer class="foot" aria-label="우산노트"><span aria-hidden="true">☂️</span> 우산노트 · <a href="https://usannote.com">usannote.com</a></footer>
+  <footer class="foot" aria-label="우산노트"><span aria-hidden="true">☂️</span> <span id="footLbl">우산노트</span> · <a href="https://usannote.com">usannote.com</a></footer>
 </div>
 
 <div class="speechbar" id="speechBar" aria-live="polite" aria-hidden="true"></div>
@@ -914,21 +1080,20 @@ html.ux-fs .tg-pill{ z-index:9290; }
       <button type="button" class="db dicon" id="docentReplayBtn" hidden aria-label="현재 장면 음성 처음부터 다시 듣기">↻</button>
       <button type="button" class="db dall" id="docentAllBtn" data-on="false" aria-pressed="false" aria-label="전체 재생 — 현재 장면부터 10장면까지 음성으로 이어 듣기"><span class="ai" aria-hidden="true">▶</span><span class="albl">전체</span></button>
       <button type="button" class="db drate" id="docentRateBtn" aria-label="재생 속도 1.0× — 누르면 다음 배속">1.0×</button>
-      <div class="zoomrow" id="zoomRow" role="group" aria-label="지도 확대·축소">
+      <button type="button" class="db db-ic" id="gOp" aria-haspopup="true" aria-expanded="false" aria-label="연표·단어집 불투명도 조절"><span aria-hidden="true">◐</span><b data-k="op">100%</b></button>
+      <span class="ctl-sp" aria-hidden="true"></span>
+      <button type="button" class="db db-ic" id="gFs" aria-label="전체 화면으로 크게 보기"><span aria-hidden="true">⛶</span><b data-k="full">전체</b></button>
+      <button type="button" class="db db-ic" id="gRot" aria-pressed="false" aria-label="가로로 크게 보기"><span aria-hidden="true">↻</span><b data-k="rot">가로로</b></button>
+      <button type="button" class="db db-ic" id="gLang" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택"><span aria-hidden="true">🌐</span><b id="gLangCode">KO</b></button>
+      <button type="button" class="db dfc" id="fsClose2" aria-label="전체 화면 닫기"><span class="di" aria-hidden="true">✕</span></button>
+      <button type="button" class="db dc" id="dockCollapseBtn" aria-label="하단 바 접기"><span class="di" aria-hidden="true">▾</span><span class="dlbl" data-k="collapse">접기</span></button>
+      <div class="zoomrow" id="zoomRow" hidden aria-hidden="true">
         <button type="button" class="zb" id="gZoomOut" aria-label="지도 축소">−</button>
         <button type="button" class="zval" id="gZoomVal" aria-label="확대 원래대로 (100%)">100%</button>
         <button type="button" class="zb" id="gZoomIn" aria-label="지도 확대">＋</button>
       </div>
-      <button type="button" class="db dc" id="dockCollapseBtn" aria-label="하단 바 접기"><span class="di" aria-hidden="true">▾</span><span class="dlbl" data-k="collapse">접기</span></button>
-      <button type="button" class="db dfc" id="fsClose2" aria-label="전체 화면 닫기"><span class="di" aria-hidden="true">✕</span></button>
-      <button type="button" class="db dbg" id="bigBtn" aria-pressed="false" aria-label="전체 화면으로 크게 보기">⛶ 크게</button>
-      <button type="button" class="db dwd" id="wideBtn" aria-pressed="false" aria-label="가로로 넓게 보기">⤢ 가로로</button>
-    </div>
-    <div class="gold-row" id="goldRow" role="group" aria-label="지도 도구">
-      <button type="button" class="gb" id="gFs" aria-label="전체 화면으로 크게 보기"><span aria-hidden="true">⛶</span> <b data-k="full">전체</b></button>
-      <button type="button" class="gb" id="gRot" aria-pressed="false"><span aria-hidden="true">↻</span> <b data-k="rot">가로로</b></button>
-      <button type="button" class="gb" id="gOp" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">◐</span> <b data-k="op">100%</b></button>
-      <button type="button" class="gb" id="gLang" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌐</span> <b id="gLangCode">KO</b> ▾</button>
+      <button type="button" class="db dbg" id="bigBtn" aria-pressed="false" hidden>⛶ 크게</button>
+      <button type="button" class="db dwd" id="wideBtn" aria-pressed="false" hidden>⤢ 가로로</button>
     </div>
   </div>
   <div class="mini-bar" id="miniBar" role="group" aria-label="빠른 조작">
@@ -957,6 +1122,7 @@ html.ux-fs .tg-pill{ z-index:9290; }
   <button type="button" class="tgb sw-btn" id="tgTl" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">🕰️</span> <b data-k="tlName">연표</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
   <button type="button" class="tgb sw-btn" id="tgVoc" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">📖</span> <b data-k="vocName">단어집</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
   <button type="button" class="tgb sw-btn" id="tgLg" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">🗺️</span> <b data-k="lgName">범례</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
+  <button type="button" class="tgb sw-btn" id="tgCap" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span aria-hidden="true">💬</span> <b data-k="capName">자막</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
 </div>
 
 <aside class="voc-panel" id="vocPanel" aria-label="단어집">
@@ -979,7 +1145,17 @@ html.ux-fs .tg-pill{ z-index:9290; }
 <div class="gold-pop" id="langPop" role="dialog" aria-label="언어" hidden>
   <h4 id="langTitle">언어</h4>
   <div class="lang-list" id="langList" role="radiogroup" aria-label="언어"></div>
+  <div class="cap-set">
+    <label class="cap-row" for="capLangSel"><b id="capLangLbl">자막 언어</b><select id="capLangSel"></select></label>
+    <label class="cap-row" for="capLang2Sel"><b id="capLang2Lbl">보조 자막</b><select id="capLang2Sel"></select></label>
+  </div>
   <div class="pop-note"><div class="audio-line">음성: 한국어 (KO)</div><div class="trans-line">장면 본문과 지도 라벨 번역은 다음 단계예요.</div></div>
+</div>
+
+<div class="gold-pop layout-pop" id="layoutPop" role="dialog" aria-label="화면 순서" hidden>
+  <h4 id="layoutTitle">화면 순서</h4>
+  <div class="layout-list" id="layoutList" role="radiogroup" aria-label="화면 순서"></div>
+  <div class="pop-note"><div class="layout-note" id="layoutNote">세로 화면에서 연표·지도·설명의 순서를 바꿔요.</div></div>
 </div>
 
 <div class="gold-toast" id="goldToast" role="status" aria-live="polite"></div>
@@ -995,6 +1171,7 @@ html.ux-fs .tg-pill{ z-index:9290; }
 (function(){
 'use strict';
 var DATA = {"labels":{"italia":["이탈리아",12.6,42.9,15],"italia_n":["키살피나 갈리아",10.0,45.3,11],"sicilia":["시칠리아",14.2,37.3,11],"sardinia":["사르데냐",8.9,40.0,10],"corsica":["코르시카",9.2,42.2,9],"britannia":["브리타니아",-2.4,52.6,14],"caledonia":["칼레도니아",-4.2,57.0,10],"hibernia":["히베르니아",-8.3,53.2,10],"hispania":["히스파니아",-3.6,39.8,16],"lusitania":["루시타니아",-8.4,39.0,9],"gallia":["갈리아",2.4,46.7,18],"germania":["게르마니아",11.0,52.2,15],"sarmatia":["사르마티아",34.0,51.8,16],"raetia":["라이티아",9.4,47.4,9],"noricum":["노리쿰",13.8,47.5,9],"pannonia":["판노니아",19.2,47.3,10],"dalmacia":["달마티아",16.3,44.0,10],"moesia":["모이시아",22.2,43.6,10],"thracia":["트라키아",26.3,42.3,10],"dacia":["다키아",24.4,46.0,12],"achaea":["그리스",22.2,38.6,11],"macedonia":["마케도니아",22.0,40.7,10],"epirus":["에페이로스",20.4,39.5,10],"crete":["크레타",25.0,35.3,9],"anatolia":["소아시아",33.2,39.2,15],"cyprus":["키프로스",33.2,35.2,9],"armenia":["아르메니아",42.6,39.9,11],"syria":["시리아",37.4,34.1,12],"arabia":["아라비아",38.0,29.3,10],"arabia_pet":["아라비아\n페트라이아",36.8,28.2,10],"mesopotamia":["메소포타미아",43.2,34.6,11],"parthia":["파르티아",47.2,35.4,14],"aegyptus":["이집트",29.2,27.4,14],"cyrenaica":["키레나이카",21.8,31.4,10],"africa":["아프리카",9.2,35.4,14],"numidia":["누미디아",6.0,33.6,11],"mauretania":["마우레타니아",-2.5,33.0,11],"libya":["리비아",16.5,29.2,11],"gallia_emp":["갈리아 제국",2.4,46.7,15],"palmyra_emp":["팔미라 왕국",37.4,34.3,11],"west_emp":["서로마 제국",1.5,45.2,16],"east_emp":["동로마 제국",30.5,39.3,16],"trier":["트리어",6.6,49.8,10],"mediolanum":["메디올라눔",9.2,45.5,10],"sirmium":["시르미움",19.6,44.8,10]},"scenes":[{"no":1,"year":"BC 509~264","step":"공화정 출발","stepYear":"BC 509","tint":"rom","reg":"이탈리아","vb":[205,196,300,216.3],"tagYear":"기원전 509~264년","chip":"공화정과 반도 통일","title":"로마 공화정의 출발과 이탈리아 반도 통일","headline":"BC 509 공화정 출발 → 396 베이 함락 → 390 갈리아의 로마 약탈 → 295 센티눔 승리 → 272 타렌툼 → 264 시칠리아 개입","lede":"왕을 몰아낸 로마는 집정관 둘과 원로원이 이끄는 공화정을 세웠다. 귀족과 평민의 갈등은 호민관과 십이표법으로 제도화됐고, 로마는 에트루리아·삼니움·남부 그리스 도시국가를 차례로 눌러 기원전 264년 이탈리아 반도 중·남부를 손에 넣었다(포강 유역 키살피나 갈리아는 아직 미정복).","points":["BC 509 전통 연대 — 왕정 폐지, 집정관 2명·원로원. BC 494 호민관 설치, BC 451~450 십이표법","BC 396 베이 함락(10년 공성) → BC 390 알리아 강 참패와 갈리아 세노네스족의 로마 약탈 (전통 연대; 폴리비오스 기준 BC 387/386설도 있음)","삼니움 전쟁(343~290) 끝에 BC 295 센티눔 승리 → BC 272 타렌툼 함락(피로스 전쟁 280~275 승리 뒤)","BC 264 시칠리아 메시나 개입 → 제1차 포에니 전쟁 개전, 반도 통일 완성(중·남부 기준)"],"facts":[["공화정","BC 509 — 집정관 2명·원로원 (전통 연대)"],["갈리아 약탈","BC 390 (전통 연대; 폴리비오스 기준 BC 387/386설도 있음)"],["반도 통일","BC 264 — 포강 유역(키살피나 갈리아) 제외"]],"exam":"기원전 509년 로마는 왕정을 몰아내고 공화정을 세웠고, 베이·센티눔·타렌툼을 차례로 꺾어 기원전 264년 이탈리아 중·남부를 통일했다.","link":"다음 장면: 시칠리아를 둘러싼 로마와 카르타고의 세 차례 전쟁 — 포에니 전쟁","regions":{"libya_in":"neutral","sarmatia":"neutral","parthia":"neutral","germania":"neutral","norway":"neutral","sweden":"neutral","denmark":"neutral","zealand":"neutral","hibernia":"neutral","caledonia":"neutral","britannia":"neutral","hispania":"neutral","lusitania":"neutral","gallia_n":"neutral","gallia_s":"neutral","belgica":"neutral","batavia":"neutral","raetia":"neutral","noricum":"neutral","italia_n":"neutral","italia":"rom","sicily":"enemy","sardinia":"enemy","corsica":"enemy","baleares":"neutral","pannonia":"neutral","dalmacia":"neutral","moesia":"neutral","thracia":"neutral","dacia":"neutral","achaea":"neutral","crete":"neutral","anatolia":"neutral","cyprus":"neutral","armenia":"neutral","syria":"neutral","mesopotamia":"neutral","arabia":"neutral","mauretania":"neutral","numidia":"neutral","africa":"enemy","cyrenaica":"neutral","aegyptus":"neutral"},"labels":["italia","italia_n","sicilia","sardinia","corsica","macedonia","epirus","achaea","dalmacia"],"labpos":{"italia":[15.0,41.4],"italia_n":[10.0,45.2],"dalmacia":[16.6,44.5]},"legend":[["rom","로마 영토 (BC 264)"],["enemy","카르타고"],["neutral","기타"]],"pins":[{"id":"s1a","n":1,"name":"로마 — 공화정의 출발","short":"로마 BC 509","year":"BC 509","color":"rom","yearTxt":"기원전 509년 (전통 연대)","place":"로마 — 포로 로마노","people":"브루투스 · 콜라티누스(초대 집정관 2명) · 원로원","exam":"전통 연대 기원전 509년, 로마는 왕정을 폐지하고 집정관 둘과 원로원이 이끄는 공화정을 세웠다. 기원전 494년 호민관 설치, 451~450년 십이표법으로 귀족과 평민의 갈등을 제도화했다.","link":"로마는 이웃 도시들과 싸우며 이탈리아 중부로 세력을 넓힌다.","ll":[12.5,41.9],"ldx":-16,"ldy":-24,"la":"end"},{"id":"s1b","n":2,"name":"베이 — 에트루리아 최대 도시 함락","short":"베이 BC 396","year":"BC 396","color":"rom","yearTxt":"기원전 396년","place":"베이 (Veii, 로마 북서쪽 에트루리아)","people":"카밀루스(로마) ↔ 베이","exam":"에트루리아 최대 도시 베이가 10년 공성 끝에 함락됐다. 로마는 중부 이탈리아의 패권을 잡았다.","link":"그러나 6년 뒤 갈리아인이 알리아 강에서 로마군을 무너뜨린다.","ll":[10.7,42.9],"ldx":-14,"ldy":-6,"la":"end"},{"id":"s1c","n":3,"name":"알리아 강 — 갈리아의 로마 약탈","short":"알리아 강 BC 390","year":"BC 390","color":"enemy","yearTxt":"기원전 390년 (전통 연대; 폴리비오스 기준 BC 387/386설도 있음)","place":"알리아 강 (로마 북쪽) → 로마","people":"세노네스 갈리아인(브렌누스) ↔ 로마군","exam":"기원전 390년(전통 연대) 알리아 강에서 갈리아 세노네스족에게 대패한 로마는 약탈을 겪었다. 폴리비오스 1.6.2 기준으로는 BC 387/386설도 있다.","link":"로마는 성벽을 다시 쌓고 삼니움 전쟁으로 세력을 회복한다.","ll":[14.5,42.2],"ldx":12,"ldy":22,"la":"start"},{"id":"s1d","n":4,"name":"센티눔 — 제3차 삼니움 전쟁의 결전","short":"센티눔 BC 295","year":"BC 295","color":"rom","yearTxt":"기원전 295년","place":"센티눔 (Sentinum, 중부 아펜니노)","people":"로마 ↔ 삼니움·갈리아·에트루리아·움브리아 연합","exam":"제3차 삼니움 전쟁의 결전인 센티눔 전투에서 로마가 연합군을 격파해 중부 이탈리아를 제압했다. 290년 삼니움이 항복했다.","link":"남쪽의 타렌툼은 에페이로스 왕 피로스를 불러들인다.","ll":[12.8,43.4],"ldx":-14,"ldy":-22,"la":"end"},{"id":"s1e","n":5,"name":"타렌툼 · 메시나 — 반도 통일과 시칠리아 개입","short":"타렌툼 BC 272","year":"BC 272 · 264","color":"rom","yearTxt":"기원전 272년 타렌툼 함락 · 기원전 264년 메시나 개입","place":"타렌툼(현 타란토) · 메시나(시칠리아)","people":"로마 ↔ 피로스(에페이로스) · 마메르티니","exam":"피로스 전쟁(BC 280~275)에서 승리한 로마는 272년 타렌툼을 차지했고, 264년 시칠리아 메시나의 마메르티니 용병이 원군을 요청해 개입하며 반도 통일을 마치고 포에니 전쟁을 시작했다.","link":"다음 장면: 카르타고와의 세 차례 포에니 전쟁","ll":[17.24,40.47],"ldx":14,"ldy":22,"la":"start"}],"arrows":[],"fronts":[]},{"no":2,"year":"BC 264~146","step":"포에니 전쟁","stepYear":"BC 264","tint":"rom","reg":"서지중해","vb":[31.7,155,430,310],"tagYear":"기원전 264~146년","chip":"한니발과 카르타고의 종말","title":"포에니 전쟁 — 한니발과 카르타고의 종말","headline":"BC 264 제1차 포에니 → 241 시칠리아 속주 → 218 한니발 알프스 도하 → 216 칸나이 → 202 잔마 → 146 카르타고 파괴","lede":"시칠리아를 둘러싸고 로마와 카르타고가 세 차례 전쟁을 벌였다. 한니발은 알프스를 넘어 이탈리아를 휩쓸었지만 로마는 버텼고, 잔마 승리 뒤 카르타고는 146년 불탔다.","points":["제1차(264~241) — 241.3.10 아이가테스 제도 해전 승리 → 시칠리아가 첫 속주. 배상금 3,200 탈란트(1,000 탈란트 즉시 + 2,200 탈란트 10년 분할)","제2차(218~201) — 218 한니발 알프스 통과(15일) → 216.8.2 칸나이 → 207 메타우루스에서 하스드루발 전사(목을 던진 것은 리비우스 27.51.11, 이어진 명대사는 27.51.12) → 202.10.19 잔마","201년 강화 — 10,000 탈란트(50년 분할) 배상, 함대 축소(트리레메 10척), 로마 허가 없는 전쟁 금지","제3차(149~146) — 146년 봄 스키피오 아이밀리아누스 6일 시가전 → 카르타고 파괴, 생존자 약 5만 명 노예, 아프리카 속주 설치"],"facts":[["칸나이 사망","현대 추정 약 4만 5천~5만 5천 명 사망 / 폴리비오스 7만·리비우스 48,200"],["배상금","241년 3,200 탈란트(1,000 즉시+2,200 10년 분할) · 201년 10,000 탈란트(50년 분할)"],["카르타고 함락","146년 — 생존자 약 5만 명 노예로 판매"]],"exam":"로마는 세 차례 포에니 전쟁 끝에 146년 카르타고를 파괴하고 서지중해의 패권을 잡았다.","link":"다음 장면: 카이사르의 갈리아 정복과 내전, 그리고 암살","regions":{"libya_in":"neutral","sarmatia":"neutral","parthia":"neutral","germania":"neutral","norway":"neutral","sweden":"neutral","denmark":"neutral","zealand":"neutral","hibernia":"neutral","caledonia":"neutral","britannia":"neutral","hispania":"rom","lusitania":"rom","gallia_n":"rom","gallia_s":"rom","belgica":"rom","batavia":"neutral","raetia":"neutral","noricum":"neutral","italia_n":"rom","italia":"rom","sicily":"rom","sardinia":"rom","corsica":"rom","baleares":"rom","pannonia":"neutral","dalmacia":"neutral","moesia":"neutral","thracia":"neutral","dacia":"neutral","achaea":"neutral","crete":"neutral","anatolia":"neutral","cyprus":"neutral","armenia":"neutral","syria":"neutral","mesopotamia":"neutral","arabia":"neutral","mauretania":"neutral","numidia":"ally","africa":"rom","cyrenaica":"neutral","aegyptus":"neutral"},"labels":["italia","sicilia","sardinia","corsica","hispania","gallia","africa","numidia","mauretania"],"labpos":{"italia":[12.4,42.6],"gallia":[3.2,46.4],"hispania":[-3.2,39.6],"africa":[9.8,34.9],"numidia":[5.6,33.6]},"legend":[["rom","로마 영토 (BC 146)"],["ally","로마 동맹(누미디아)"],["neutral","기타"]],"pins":[{"id":"s2a","n":1,"name":"메시나 · 시칠리아 — 제1차 포에니 전쟁","short":"메시나 BC 264","year":"BC 264 · 241","color":"rom","yearTxt":"기원전 264년 → 241년 3월 10일","place":"시칠리아 메시나 → 아이가테스 제도","people":"로마 ↔ 카르타고 (시라쿠사 히에론 2세는 로마 동맹)","exam":"기원전 264년 마메르티니의 원군 요청으로 로마가 시칠리아에 개입해 제1차 포에니 전쟁이 시작됐다. 241년 아이가테스 제도 해전 승리로 시칠리아는 로마의 첫 속주가 됐고, 카르타고는 3,200 탈란트(1,000 탈란트 즉시 + 2,200 탈란트 10년 분할)를 배상했다.","link":"카르타고는 238년 용병 전쟁 와중에 사르데냐·코르시카마저 잃는다.","ll":[15.55,38.19],"ldx":12,"ldy":24,"la":"start"},{"id":"s2b","n":2,"name":"알프스 — 한니발의 도하","short":"알프스 BC 218","year":"BC 218","color":"enemy","yearTxt":"기원전 218년 (봄 출발 → 알프스 15일 통과)","place":"뉴카르타헤나 → 알프스 → 포강 유역","people":"한니발 바르카(카르타고) ↔ 로마군","exam":"한니발은 기원전 218년 봄 뉴카르타헤나를 떠나 5개월 만에 알프스를 넘었다(알프스 통과 15일). 이탈리아 도착 병력은 보병 2만(리비아인 1만 2천+이베리아인 8천)·기병 6천이었고, 코끼리는 37마리였다(폴리비오스 3.42·3.56).","link":"포강 유역에서 트레비아(218.12)와 트라시메노 호(217.6)를 잇달아 이긴다.","ll":[6.9,45.7],"ldx":12,"ldy":-22,"la":"start"},{"id":"s2c","n":3,"name":"칸나이 — 로마군이 입은 대패","short":"칸나이 BC 216","year":"BC 216","color":"enemy","yearTxt":"기원전 216년 8월 2일","place":"칸나이 (아풀리아 평원)","people":"한니발 ↔ 집정관 아이밀리우스 파울루스·바루스(파울루스 전사)","exam":"로마군 약 8만 6천(폴리비오스: 8만 보병+6,400 기병)이 이중 포위로 대패했다. 사망은 현대 추정 약 4만 5천~5만 5천 명, 폴리비오스 7만·리비우스 48,200이다.","link":"칸나이 뒤 카푸아 등 남부 동맹 도시가 이탈했지만, 로마는 207년 메타우루스에서 하스드루발을 꺾고 버텼다.","vs":{"atk":{"f":"enemy","who":"한니발","role":"카르타고군"},"def":{"f":"rom","who":"로마군","role":"집정관 파울루스·바루스"}},"ll":[16.13,41.31],"ldx":14,"ldy":-24,"la":"start"},{"id":"s2d","n":4,"name":"잔마 — 스키피오 아프리카누스의 승리","short":"잔마 BC 202","year":"BC 202","color":"rom","yearTxt":"기원전 202년 10월 19일","place":"잔마 (북아프리카, 카르타고 서남쪽)","people":"스키피오 아프리카누스·마시니사 ↔ 한니발","exam":"기원전 202년 10월 19일 잔마에서 스키피오 아프리카누스가 한니발을 꺾었다. 이듬해 강화로 카르타고는 10,000 탈란트(50년 분할)를 배상하고, 트리레메 10척으로 함대를 줄이고, 로마 허가 없는 전쟁을 금지당했다.","link":"카르타고는 아프리카의 작은 영토만 남기고 몰락한다.","ll":[8.7,35.7],"ldx":-14,"ldy":24,"la":"end"},{"id":"s2e","n":5,"name":"카르타고 — 제3차 포에니 전쟁의 종말","short":"카르타고 BC 146","year":"BC 146","color":"rom","yearTxt":"기원전 149~146년 (146년 봄 함락)","place":"카르타고 → 아프리카 속주(중심 우티카)","people":"스키피오 아이밀리아누스 ↔ 카르타고","exam":"기원전 146년 봄 스키피오 아이밀리아누스가 6일 시가전 끝에 카르타고를 함락하고 도시를 파괴했다. 생존자 약 5만 명이 노예로 팔렸고 아프리카 속주가 설치됐다.","link":"지중해 서부의 패권을 쥔 로마는 그리스와 마케도니아로 세력을 넓힌다.","ll":[10.3,36.85],"ldx":16,"ldy":20,"la":"start"}],"arrows":[{"ll":[[-0.98,37.6],[-0.3,39.5],[0.2,41.0],[1.6,42.6],[3.0,43.6],[4.8,44.6],[6.2,45.3]],"color":"amber","label":"한니발 218","lx":-1.8,"ly":43.6,"la":"middle"},{"ll":[[6.2,45.3],[8.0,45.2],[9.6,45.0],[11.5,44.3],[13.6,43.3],[15.3,42.1],[16.0,41.5]],"color":"amber","label":"","lx":0,"ly":0,"la":"middle"}],"fronts":[],"quote":{"sheet":"hannibal","who":"한니발 바르카","role":"카르타고 장군","date":"BC 207 · 메타우루스 전투 후","tag":"리비우스 전(傳)","lines":["카르타고의 운명을 알겠구나."],"cap":"리비우스 『로마사』 27.51.12 (전언) · 기원전 207년 메타우루스 전투 직후 — 리비우스 전(傳)","orig":"agnoscere se fortunam Carthaginis fertur dixisse","t0":30.5,"t1":32.6,"dur":40.66}},{"no":3,"year":"BC 49~44","step":"카이사르","stepYear":"BC 49","tint":"rom","reg":"갈리아","vb":[58.6,55.6,630,454.2],"tagYear":"기원전 49~44년","chip":"갈리아 정복과 암살","title":"카이사르 — 갈리아 정복과 내전, 그리고 암살","headline":"BC 58~50 갈리아 정복 → BC 52 알레시아 → BC 49 루비콘 도하 → 48 파르살루스 → 47 젤라 → 44.3.15 암살","lede":"카이사르는 8년 동안 갈리아를 정복해 서유럽을 로마의 손에 넣었다. 원로원과 맞서 루비콘 강을 건넌 뒤 내전에서 폼페이우스를 꺾고 종신 독재관이 됐지만, 기원전 44년 3월 15일 원로원 회의장에서 암살됐다.","points":["배경 BC 58~50 갈리아 전쟁 — BC 52 베르킹게토릭스의 대반란, 9월 알레시아 항복 → 갈리아 합병 확정","BC 49.1.10~11 루비콘 강 도하(제13군단) → 내전. 48.8.9 파르살루스에서 폼페이우스 격파(그는 48.9.28 이집트에서 피살)","BC 47.8.2 젤라 승리 — \"왔노라, 보았노라, 이겼노라\" (BC 46 폰토스 개선식에서 세 단어로 표기)","BC 44.2.15 루페르칼리아 왕관 거부와 종신 독재관 → 44.3.15 폼페이우스 극장 원로원 회의장에서 암살(23곳 자상, 공모자 약 60명)"],"facts":[["갈리아 전쟁","BC 58~50 — 카이사르 『갈리아 전쟁기』가 기본 사료"],["루비콘 도하","BC 49.1.10~11 (원로원 최후 결의 1.7)"],["암살","BC 44.3.15 — 23곳 자상, 공모자 약 60명 (수에토니우스)"]],"exam":"카이사르는 갈리아를 정복하고 루비콘을 건너 내전을 이겨 종신 독재관이 됐으나, 기원전 44년 3월 15일 원로원에서 암살됐다.","link":"다음 장면: 카이사르의 양자 옥타비아누스 — 아우구스투스와 팍스 로마나","regions":{"libya_in":"neutral","sarmatia":"neutral","parthia":"enemy","germania":"neutral","norway":"neutral","sweden":"neutral","denmark":"neutral","zealand":"neutral","hibernia":"neutral","caledonia":"neutral","britannia":"neutral","hispania":"rom","lusitania":"rom","gallia_n":"rom","gallia_s":"rom","belgica":"rom","batavia":"neutral","raetia":"neutral","noricum":"neutral","italia_n":"rom","italia":"rom","sicily":"rom","sardinia":"rom","corsica":"rom","baleares":"rom","pannonia":"neutral","dalmacia":"rom","moesia":"neutral","thracia":"ally","dacia":"neutral","achaea":"rom","crete":"rom","anatolia":"rom","cyprus":"rom","armenia":"ally","syria":"rom","mesopotamia":"enemy","arabia":"neutral","mauretania":"ally","numidia":"ally","africa":"rom","cyrenaica":"rom","aegyptus":"ally"},"labels":["gallia","hispania","italia","italia_n","britannia","germania","sarmatia","achaea","anatolia","syria","aegyptus","africa","numidia","dacia","thracia","dalmacia","crete","cyrenaica"],"labpos":{"gallia":[1.8,46.6],"italia":[11.3,43.1],"italia_n":[10.0,45.3],"achaea":[20.8,37.9],"anatolia":[33.6,39.4],"syria":[36.2,34.6],"aegyptus":[28.6,33.0],"britannia":[-2.4,51.2]},"legend":[["rom","로마 영토 (BC 44)"],["ally","로마 동맹·속국"],["enemy","파르티아"],["neutral","기타"]],"pins":[{"id":"s3a","n":1,"name":"알레시아 — 베르킹게토릭스의 항복","short":"알레시아 BC 52","year":"BC 52","color":"rom","yearTxt":"기원전 52년 9월","place":"알레시아 (현 프랑스 알리즈생트렌)","people":"카이사르 ↔ 베르킹게토릭스(갈리아 연합)","exam":"기원전 52년 갈리아 대반란의 지도자 베르킹게토릭스가 알레시아에서 항복하며 갈리아 정복이 확정됐다. 카이사르가 기록한 알레시아 병력 수(아성 8만·구원군 25만)는 그 자신의 주장이라 수치를 채택하지 않았다.","link":"기원전 58~50년 갈리아 전쟁으로 로마는 서유럽을 합병한다.","ll":[4.5,47.54],"ldx":0,"ldy":-24,"la":"middle"},{"id":"s3b","n":2,"name":"루비콘 강 — 내전의 시작","short":"루비콘 BC 49","year":"BC 49","color":"rom","yearTxt":"기원전 49년 1월 10~11일 (원로원 최후 결의 1월 7일)","place":"루비콘 강 (키살피나 갈리아와 이탈리아의 경계)","people":"카이사르·제13군단 ↔ 원로원(폼페이우스)","exam":"기원전 49년 1월, 카이사르는 원로원의 명령을 거역하고 제13군단을 이끌고 루비콘 강을 건넜다. \"주사위는 던져졌다\"는 말이 이때 전해진다.","link":"내전은 스페인·그리스·이집트·소아시아로 번진다.","ll":[12.4,44.0],"ldx":12,"ldy":-20,"la":"start"},{"id":"s3c","n":3,"name":"파르살루스 — 폼페이우스 격파","short":"파르살루스 BC 48","year":"BC 48","color":"rom","yearTxt":"기원전 48년 8월 9일","place":"파르살루스 (테살리아)","people":"카이사르 ↔ 폼페이우스","exam":"기원전 48년 8월 9일 파르살루스에서 카이사르가 폼페이우스를 꺾었다. 폼페이우스는 이집트로 도주했다가 9월 28일 피살됐다.","link":"카이사르는 이집트로 들어가 클레오파트라 7세를 지원한다.","vs":{"atk":{"f":"rom","who":"카이사르","role":"내전군"},"def":{"f":"neutral","who":"폼페이우스","role":"원로원파"}},"ll":[22.4,39.3],"ldx":14,"ldy":-22,"la":"start"},{"id":"s3d","n":4,"name":"젤라 — \"왔노라, 보았노라, 이겼노라\"","short":"젤라 BC 47","year":"BC 47","color":"rom","yearTxt":"기원전 47년 8월 2일","place":"젤라 (폰토스, 현 튀르키예 질레)","people":"카이사르 ↔ 파르나케스 2세(폰토스)","exam":"기원전 47년 8월 2일 젤라에서 폰토스 왕 파르나케스 2세를 꺾은 카이사르는 \"왔노라, 보았노라, 이겼노라(VENI VIDI VICI)\"라고 적어 보냈다고 전해진다.","link":"로마로 돌아온 카이사르는 44년 종신 독재관이 된다.","ll":[35.8,40.0],"ldx":-14,"ldy":-22,"la":"end"},{"id":"s3e","n":5,"name":"로마 — 종신 독재관과 암살","short":"로마 BC 44","year":"BC 44","color":"rom","yearTxt":"기원전 44년 2월 15일 이전 종신 독재관 · 3월 15일 암살","place":"로마 — 폼페이우스 극장 원로원 회의장(쿠리아 폼페이아)","people":"카이사르 ↔ 브루투스 등 공모자 약 60명","exam":"카이사르는 기원전 44년 2월 15일 루페르칼리아에서 왕관을 거부하고 종신 독재관이 됐으나, 3월 15일 원로원 회의장에서 공모자 약 60명에게 23곳을 찔려 숨졌다.","link":"카이사르의 양자 옥타비아누스가 후계자로 지목된다 — 아우구스투스의 시대.","ll":[12.5,41.9],"ldx":-14,"ldy":22,"la":"end"}],"arrows":[{"ll":[[12.45,43.85],[12.5,43.0],[12.5,42.3]],"color":"rom","label":"","lx":0,"ly":0,"la":"middle"},{"ll":[[12.7,42.3],[15.5,41.2],[18.5,40.3],[20.5,39.8],[22.3,39.4]],"color":"rom","label":"내전 동선 49~48","lx":17.2,"ly":41.0,"la":"middle"},{"ll":[[22.4,39.2],[25.5,36.5],[28.5,33.0],[29.8,31.4]],"color":"rom","label":"","lx":0,"ly":0,"la":"middle"},{"ll":[[30.2,31.6],[32.5,34.5],[34.5,37.5],[35.7,39.9]],"color":"rom","label":"","lx":0,"ly":0,"la":"middle"}],"fronts":[],"quote":{"sheet":"caesar","who":"율리우스 카이사르","role":"로마 집정관·장군","date":"BC 49.1 · 루비콘 강","tag":"수에토니우스 · 플루타르코스","lines":["주사위는 던져졌다."],"cap":"수에토니우스 『신성 율리우스 카이사르』 32.1 \"iacta alea est\" — 그리스어 원문은 '주사위를 던지자'(플루타르코스 『카이사르』 32.8)","orig":"iacta alea est / ἀνερρίφθω κύβος","t0":36.29,"t1":37.61,"dur":37.66}},{"no":4,"year":"BC 27~AD 14","step":"아우구스투스","stepYear":"BC 27","tint":"rom","reg":"지중해 전역","vb":[0,0,860,620],"tagYear":"기원전 27~서기 14년","chip":"아우구스투스와 팍스 로마나","title":"아우구스투스와 팍스 로마나","headline":"BC 31 악티움 → BC 30 이집트 합병 → BC 27 아우구스투스 칭호 → AD 9 토이토부르크 → AD 14.8.19 사망","lede":"옥타비아누스는 악티움에서 안토니우스와 클레오파트라를 꺾고 이집트를 합병했다. 기원전 27년 아우구스투스 칭호를 받으며 원수정이 시작됐고, 제국은 라인·도나우 국경선을 갖추었다. 서기 9년 토이토부르크 숲에서 군단 3개를 잃은 뒤 라인 강이 국경으로 굳었다.","points":["BC 31.9.2 악티움 해전 → BC 30.8 알렉산드리아 함락, 안토니우스·클레오파트라 자살 → 이집트 합병","BC 27.1.13 권력 반환 선언 · 1.16 \"아우구스투스\" 칭호 → 원수정(프린키파투스). 공화정 제도는 남고 실권은 한 사람에게 집중","서기 9 토이토부르크 숲 — 바루스의 제17·18·19군단 전멸 → 라인 강 고착","서기 14.8.19 놀라에서 사망(75세) → 티베리우스 계승. 재위 41년(BC 27~AD 14)"],"facts":[["악티움","BC 31.9.2 — 아그리파 지휘 함대 ↔ 안토니우스·클레오파트라"],["아우구스투스","BC 27.1.13 권력 반환 선언 · 1.16 칭호 — 원수정 시작"],["토이토부르크","AD 9 — 제17·18·19군단 전멸, 라인 강 국경 고착"]],"exam":"아우구스투스는 이집트를 합병하고 라인·도나우 국경을 만들었으며, 기원전 27년부터 서기 14년까지 41년을 다스리며 \"팍스 로마나\"의 기틀을 세웠다.","link":"다음 장면: 트라야누스의 시대 — 로마 제국의 최대 판도","regions":{"libya_in":"neutral","sarmatia":"neutral","parthia":"enemy","germania":"neutral","norway":"neutral","sweden":"neutral","denmark":"neutral","zealand":"neutral","hibernia":"neutral","caledonia":"neutral","britannia":"neutral","hispania":"rom","lusitania":"rom","gallia_n":"rom","gallia_s":"rom","belgica":"rom","batavia":"neutral","raetia":"rom","noricum":"rom","italia_n":"rom","italia":"rom","sicily":"rom","sardinia":"rom","corsica":"rom","baleares":"rom","pannonia":"rom","dalmacia":"rom","moesia":"rom","thracia":"ally","dacia":"neutral","achaea":"rom","crete":"rom","anatolia":"rom","cyprus":"rom","armenia":"ally","syria":"rom","mesopotamia":"enemy","arabia":"ally","mauretania":"rom","numidia":"rom","africa":"rom","cyrenaica":"rom","aegyptus":"rom"},"labels":["hispania","gallia","britannia","italia","germania","sarmatia","dacia","achaea","anatolia","syria","aegyptus","africa","mauretania","pannonia","dalmacia","moesia","thracia","parthia","armenia","arabia","crete","cyprus"],"labpos":{"dacia":[24.4,46.2],"pannonia":[19.0,47.4],"dalmacia":[16.0,44.2],"moesia":[22.4,43.7],"thracia":[26.5,42.3],"achaea":[22.9,38.6],"anatolia":[33.4,39.3],"syria":[37.6,34.3],"aegyptus":[28.9,28.4],"arabia":[39.0,29.6],"armenia":[42.8,40.0],"crete":[25.0,35.2],"germania":[12.6,51.0]},"legend":[["rom","로마 제국 (AD 14)"],["ally","동맹·속국"],["enemy","파르티아"],["neutral","기타"]],"pins":[{"id":"s4a","n":1,"name":"악티움 해전 — 옥타비아누스의 승리","short":"악티움 BC 31","year":"BC 31","color":"rom","yearTxt":"기원전 31년 9월 2일","place":"악티움 (그리스 서부, 현 아크티오)","people":"옥타비아누스(함대 지휘 아그리파) ↔ 안토니우스·클레오파트라 7세","exam":"기원전 31년 9월 2일 악티움 해전에서 옥타비아누스가 안토니우스·클레오파트라 연합 함대를 꺾었다.","link":"이듬해 알렉산드리아가 함락되고 이집트가 로마 속주가 된다.","vs":{"atk":{"f":"rom","who":"옥타비아누스·아그리파","role":"서방 함대"},"def":{"f":"enemy","who":"안토니우스·클레오파트라","role":"동방 연합 함대"}},"ll":[20.7,38.95],"ldx":-12,"ldy":24,"la":"end"},{"id":"s4b","n":2,"name":"알렉산드리아 — 이집트 합병","short":"알렉산드리아 BC 30","year":"BC 30","color":"rom","yearTxt":"기원전 30년 8월","place":"알렉산드리아 (이집트)","people":"옥타비아누스 ↔ 안토니우스·클레오파트라 7세(자살)","exam":"기원전 30년 알렉산드리아가 함락되고 안토니우스와 클레오파트라가 자살했다. 이집트는 로마의 속주가 됐다.","link":"옥타비아누스는 로마로 돌아가 원로원에 권력을 돌려주겠다고 선언한다.","ll":[29.9,31.2],"ldx":10,"ldy":-22,"la":"start"},{"id":"s4c","n":3,"name":"로마 — 아우구스투스와 원수정","short":"로마 BC 27","year":"BC 27","color":"rom","yearTxt":"기원전 27년 1월 13일 권력 반환 선언 · 1월 16일 칭호","place":"로마 — 원로원","people":"옥타비아누스 → 아우구스투스 · 원로원","exam":"기원전 27년 1월 13일 옥타비아누스가 원로원에 권력을 돌려주겠다고 선언하고, 16일 원로원이 \"아우구스투스\" 칭호를 줬다. 공화정 제도는 남았지만 실권은 한 사람에게 집중됐다(원수정).","link":"아우구스투스는 국경을 안정시키고 로마를 크게 건설했다.","ll":[12.5,41.9],"ldx":-16,"ldy":16,"la":"end"},{"id":"s4d","n":4,"name":"토이토부르크 숲 — 군단 3개 전멸","short":"토이토부르크 AD 9","year":"AD 9","color":"amber","yearTxt":"서기 9년","place":"토이토부르크 숲 (게르마니아, 현 독일)","people":"퀸틸리우스 바루스 ↔ 아르미니우스(게르만계 로마 보조군 장교)","exam":"서기 9년 토이토부르크 숲에서 퀸틸리우스 바루스의 제17·18·19군단이 전멸했다. 아우구스투스는 \"퀸틸리우스 바레, 내 군단을 돌려다오!\"라고 했다고 전해진다(수에토니우스). 이후 라인 강이 국경으로 굳어졌다.","link":"아우구스투스는 서기 14년 8월 19일 놀라에서 숨을 거둔다.","ll":[8.1,52.4],"ldx":-14,"ldy":-22,"la":"end"},{"id":"s4e","n":5,"name":"놀라 — 아우구스투스 사망","short":"놀라 AD 14","year":"AD 14","color":"rom","yearTxt":"서기 14년 8월 19일","place":"놀라 (이탈리아 캄파니아)","people":"아우구스투스(향년 75세) → 티베리우스","exam":"서기 14년 8월 19일 아우구스투스가 놀라에서 75세로 숨졌다. 재위 41년(BC 27~AD 14)이었고, 티베리우스가 뒤를 이었다.","link":"다음 장면: 트라야누스의 시대 — 로마 제국의 최대 판도.","ll":[14.53,40.93],"ldx":10,"ldy":14,"la":"start"}],"arrows":[{"ll":[[13.5,41.3],[18.5,38.2],[24.5,34.5],[29.4,31.6]],"color":"rom","label":"","lx":0,"ly":0,"la":"middle"}],"fronts":[],"quote":{"sheet":"augustus","who":"아우구스투스","role":"초대 로마 황제(원수정)","date":"재위 중 (BC 27~AD 14)","tag":"수에토니우스 전(傳)","lines":["나는 벽돌 도시로 받아서,","대리석 도시로 남겨 두었다."],"cap":"수에토니우스 『아우구스투스 전』 28.3 (간접화법) — 수에토니우스 전(傳) · 디오는 임종 발언으로 기록(56.30.3)","orig":"marmoream se relinquere, quam latericiam accepisset","t0":34.78,"t1":38.75,"dur":38.8}},{"no":5,"year":"AD 98~117","step":"최대 판도","stepYear":"AD 98","tint":"rom","reg":"근동","vb":[0,0,860,620],"tagYear":"서기 98~117년","chip":"트라야누스와 최대 판도","title":"트라야누스와 로마 최대 판도","headline":"AD 98 트라야누스 즉위 → 106 다키아·아라비아 합병 → 114 아르메니아 → 116 크테시폰·페르시아만 → 117 사망","lede":"히스파니아 출신으로 이탈리아 밖 출신 첫 황제 트라야누스는 다키아와 아라비아를 합병하고, 파르티아와의 전쟁으로 아르메니아와 메소포타미아를 차지해 페르시아만까지 닿았다. 로마 제국의 판도는 이때 최대(약 500만 km²)였다.","points":["AD 98.1.28 즉위 — 히스파니아 이탈리카 출신, 이탈리아 밖 출신 첫 황제","AD 106 다키아 전쟁(101~102·105~106) 승리 → 데케발루스 항복, 다키아 속주화 · 같은 해 나바테아 합병 → 아라비아 페트라이아 속주","AD 114~116 파르티아 전쟁 — 아르메니아·메소포타미아 점령, 116년 크테시폰·셀레우키아 함락, 페르시아만 도달","메소포타미아는 일시 점령 — 117.8 트라야누스 사망 후 하드리아누스가 철수(117~118)"],"facts":[["다키아","AD 106 — 사르미제게투사 함락, 데케발루스 패배(금·은 광산 확보)"],["아라비아","AD 106 — 나바테아 합병, 아라비아 페트라이아 속주"],["최대 판도","AD 116~117 — 약 500만 km² (추정 440만~500만)"]],"exam":"트라야누스 때 로마는 다키아·아라비아를 합병하고 메소포타미아를 일시 점령해 페르시아만까지 닿았다. 판도는 약 500만 제곱킬로미터로 최대였다.","link":"다음 장면: 3세기의 위기와 디오클레티아누스의 사두정치","regions":{"libya_in":"neutral","sarmatia":"neutral","parthia":"enemy","germania":"neutral","norway":"neutral","sweden":"neutral","denmark":"neutral","zealand":"neutral","hibernia":"neutral","caledonia":"neutral","britannia":"rom","hispania":"rom","lusitania":"rom","gallia_n":"rom","gallia_s":"rom","belgica":"rom","batavia":"neutral","raetia":"rom","noricum":"rom","italia_n":"rom","italia":"rom","sicily":"rom","sardinia":"rom","corsica":"rom","baleares":"rom","pannonia":"rom","dalmacia":"rom","moesia":"rom","thracia":"rom","dacia":"rom","achaea":"rom","crete":"rom","anatolia":"rom","cyprus":"rom","armenia":"occ","syria":"rom","mesopotamia":"occ","arabia":"rom","mauretania":"rom","numidia":"rom","africa":"rom","cyrenaica":"rom","aegyptus":"rom"},"labels":["hispania","gallia","britannia","italia","germania","sarmatia","dacia","achaea","anatolia","syria","aegyptus","africa","mauretania","pannonia","dalmacia","moesia","thracia","parthia","armenia","arabia_pet","mesopotamia","crete","cyprus","numidia","cyrenaica"],"labpos":{"dacia":[26.6,45.0],"pannonia":[19.0,47.4],"dalmacia":[16.0,44.2],"moesia":[22.4,43.7],"thracia":[26.5,42.3],"achaea":[21.7,38.8],"anatolia":[32.4,39.3],"syria":[37.0,35.6],"aegyptus":[28.9,28.4],"arabia_pet":[36.8,28.0],"armenia":[41.9,39.7],"mesopotamia":[43.0,35.3],"crete":[25.0,35.2],"cyrenaica":[21.7,31.6],"numidia":[6.0,33.6],"parthia":[47.6,34.0]},"legend":[["rom","로마 제국 (AD 117)"],["occ","일시 점령 (117년 철수)"],["enemy","파르티아"],["neutral","기타"]],"pins":[{"id":"s5a","n":1,"name":"로마 — 트라야누스 즉위","short":"로마 AD 98","year":"AD 98","color":"rom","yearTxt":"서기 98년 1월 28일","place":"로마 (출생: 히스파니아 이탈리카)","people":"트라야누스 — 히스파니아 출신, 이탈리아 밖 출신 첫 황제","exam":"서기 98년 1월 28일 트라야누스가 황제가 됐다. 현 스페인 남부 이탈리카 출신으로, 이탈리아 밖 출신 첫 황제였다.","link":"두 차례 다키아 전쟁 끝에 106년 다키아를 속주로 만든다.","ll":[12.5,41.9],"ldx":-14,"ldy":22,"la":"end"},{"id":"s5b","n":2,"name":"사르미제게투사 — 다키아 속주화","short":"다키아 AD 106","year":"AD 106","color":"rom","yearTxt":"101~102년 · 105~106년 (106년 함락)","place":"사르미제게투사 (다키아, 현 루마니아)","people":"트라야누스 ↔ 데케발루스","exam":"두 차례 다키아 전쟁(101~102, 105~106) 끝에 데케발루스가 패하고 스스로 목숨을 끊었다. 106년 다키아는 속주가 되고 금·은 광산이 확보됐다.","link":"같은 해 106년 나바테아 왕국을 합병해 아라비아 페트라이아 속주를 만들었다.","ll":[23.31,45.62],"ldx":10,"ldy":-22,"la":"start"},{"id":"s5c","n":3,"name":"페트라 — 아라비아 페트라이아","short":"페트라 AD 106","year":"AD 106","color":"rom","yearTxt":"서기 106년","place":"페트라 · 보스라 (현 요르단)","people":"트라야누스 ↔ 나바테아 왕국","exam":"서기 106년 나바테아 왕국을 합병해 아라비아 페트라이아 속주를 설치했다.","link":"114년부터 파르티아와의 전쟁이 시작된다.","ll":[35.45,30.4],"ldx":-14,"ldy":-22,"la":"end"},{"id":"s5d","n":4,"name":"크테시폰 — 파르티아의 수도 함락","short":"크테시폰 AD 116","year":"AD 116","color":"rom","yearTxt":"서기 116년","place":"크테시폰 · 셀레우키아 · 바빌론 (메소포타미아)","people":"트라야누스 ↔ 파르티아","exam":"114년 아르메니아, 115년 메소포타미아를 차지한 트라야누스는 116년 크테시폰·셀레우키아를 함락했다. 이 땅은 일시 점령으로, 117년 사망 뒤 하드리아누스가 포기했다.","link":"트라야누스는 티그리스 강을 따라 페르시아만까지 내려간다.","ll":[44.6,33.1],"ldx":-14,"ldy":-24,"la":"end"},{"id":"s5e","n":5,"name":"페르시아만 — 로마 최대 판도","short":"페르시아만 AD 116","year":"AD 116","color":"rom","yearTxt":"서기 116년","place":"페르시아만 (티그리스·유프라테스 하류)","people":"트라야누스 (117년 셀리누스에서 사망)","exam":"116년 트라야누스는 페르시아만에 닿았다. 이때 로마 제국의 판도는 최대였고, 면적은 약 500만 제곱킬로미터(추정 440만~500만)로 본다.","link":"117년 트라야누스가 죽자 하드리아누스는 메소포타미아와 아르메니아를 포기한다.","ll":[48.2,30.0],"ldx":-10,"ldy":-26,"la":"end"}],"arrows":[{"ll":[[21.0,44.6],[22.2,45.0],[23.1,45.5]],"color":"amber","label":"","lx":0,"ly":0,"la":"middle"},{"ll":[[38.9,37.0],[41.5,36.0],[43.5,34.4],[44.5,33.3]],"color":"amber","label":"","lx":0,"ly":0,"la":"middle"},{"ll":[[44.8,32.6],[46.5,31.6],[48.0,30.2]],"color":"amber","label":"116 페르시아만 도달","lx":43.0,"ly":28.6,"la":"middle"}],"fronts":[]},{"no":6,"year":"AD 212~284","step":"3세기 위기","stepYear":"AD 212","tint":"brk","reg":"지중해 전역","vb":[0,0,860,620],"tagYear":"서기 212~284년","chip":"3세기의 위기와 사두정치","title":"3세기의 위기와 디오클레티아누스 사두정치","headline":"AD 212 안토니누스 칙령 → 235~284 군사 위기(황제 26명) → 260~274 갈리아 제국·팔미라 왕국 → 274 재통일 → 293 사두정치","lede":"카라칼라가 제국 모든 자유민에게 로마 시민권을 준 뒤, 235년부터 50년 동안 군인 황제들이 잇달아 오르내렸다. 260~274년에는 갈리아 제국과 팔미라 왕국이 갈라섰다가 아우렐리아누스가 재통일했고, 284년 디오클레티아누스가 즉위해 293년 사두정치를 시작했다.","points":["AD 212 카라칼라의 안토니누스 칙령 — 제국 모든 자유 출생 남성에게 로마 시민권","AD 235~284/285 3세기의 위기 — 50년 동안 원로원 공인 정식 황제 기준 26명(찬탈자 포함 시 그 이상)","AD 251.6 아브리투스 — 데키우스 전사 · AD 260 에데사 — 발레리아누스, 샤푸르 1세의 포로","AD 260~274 갈리아 제국 · 270~273 팔미라 왕국(제노비아) → 274 아우렐리아누스 재통일 → 293 사두정치(아우구스투스 2명+카이사르 2명)"],"facts":[["시민권","AD 212 — 안토니누스 칙령(카라칼라)"],["황제 교체","AD 235~284 — 원로원 공인 정식 황제 기준 26명(찬탈자 포함 시 그 이상)"],["사두정치","AD 293.3.1 — 니코메디아·메디올라눔·트리어·시르미움(테살로니카)"]],"exam":"3세기의 위기 동안 50년간 황제 26명이 바뀌고 제국이 갈라섰다. 아우렐리아누스가 274년 재통일했고, 디오클레티아누스가 293년 사두정치를 시작했다.","link":"다음 장면: 콘스탄티누스 1세와 새 수도 콘스탄티노폴리스","regions":{"libya_in":"neutral","sarmatia":"neutral","parthia":"enemy","germania":"neutral","norway":"neutral","sweden":"neutral","denmark":"neutral","zealand":"neutral","hibernia":"neutral","caledonia":"neutral","britannia":"brk","hispania":"brk","lusitania":"brk","gallia_n":"brk","gallia_s":"brk","belgica":"brk","batavia":"neutral","raetia":"rom","noricum":"rom","italia_n":"rom","italia":"rom","sicily":"rom","sardinia":"rom","corsica":"rom","baleares":"rom","pannonia":"rom","dalmacia":"rom","moesia":"rom","thracia":"rom","dacia":"rom","achaea":"rom","crete":"rom","anatolia":"rom","cyprus":"rom","armenia":"enemy","syria":"brk","mesopotamia":"enemy","arabia":"brk","mauretania":"rom","numidia":"rom","africa":"rom","cyrenaica":"rom","aegyptus":"brk"},"labels":["gallia_emp","hispania","britannia","italia","germania","sarmatia","dacia","achaea","anatolia","palmyra_emp","aegyptus","africa","mauretania","pannonia","dalmacia","moesia","thracia","parthia","crete","cyprus","trier","mediolanum","sirmium","numidia"],"labpos":{"gallia_emp":[2.6,46.6],"hispania":[-3.6,39.8],"britannia":[-2.4,52.6],"italia":[13.2,43.3],"dacia":[24.9,46.2],"achaea":[21.6,38.8],"anatolia":[33.2,39.2],"palmyra_emp":[38.6,35.8],"aegyptus":[28.4,28.4],"pannonia":[19.4,47.6],"dalmacia":[15.6,44.3],"moesia":[22.4,43.7],"thracia":[26.8,42.3],"parthia":[47.6,35.2],"trier":[5.6,50.2],"mediolanum":[8.8,45.9],"sirmium":[20.1,45.2],"crete":[25.0,35.2],"numidia":[5.6,33.6]},"legend":[["rom","로마 본토"],["brk","분리 제국 (260~274)"],["enemy","사산조 페르시아"],["neutral","기타"]],"pins":[{"id":"s6a","n":1,"name":"로마 — 안토니누스 칙령","short":"로마 AD 212","year":"AD 212","color":"rom","yearTxt":"서기 212년","place":"로마 — 카라칼라","people":"카라칼라(마르쿠스 아우렐리우스 세베루스 안토니누스)","exam":"서기 212년 카라칼라는 제국 모든 자유 출생 남성에게 로마 시민권을 주는 안토니누스 칙령을 내렸다.","link":"235년 세베루스 알렉산데르가 암살되며 50년의 군사 위기가 시작된다.","ll":[12.5,41.9],"ldx":-14,"ldy":16,"la":"end"},{"id":"s6b","n":2,"name":"아브리투스 — 데키우스 전사","short":"아브리투스 AD 251","year":"AD 251","color":"amber","yearTxt":"서기 251년 6월","place":"아브리투스 (현 불가리아 북동부)","people":"데키우스 황제 ↔ 고트족(크니바)","exam":"서기 251년 6월 아브리투스 전투에서 데키우스 황제와 아들 헤렌니우스 에트루스쿠스가 전사했다. 황제가 외적과의 전투에서 죽은 첫 사례다.","link":"260년에는 황제가 페르시아의 포로가 되는 일이 일어난다.","ll":[26.5,43.5],"ldx":12,"ldy":-22,"la":"start"},{"id":"s6c","n":3,"name":"에데사 — 발레리아누스, 포로가 되다","short":"에데사 AD 260","year":"AD 260","color":"amber","yearTxt":"서기 260년","place":"에데사 (현 튀르키예 남동부)","people":"발레리아누스 황제 ↔ 사산조 샤푸르 1세","exam":"서기 260년 에데사에서 로마 황제 발레리아누스가 사산조 샤푸르 1세에게 포로로 잡혔다. 샤푸르의 나크시-로스탐 비문에 기록됐다.","link":"서방에서는 갈리아 제국(260~274), 동방에서는 팔미라 왕국(270~273)이 갈라선다.","ll":[38.8,37.15],"ldx":10,"ldy":-22,"la":"start"},{"id":"s6d","n":4,"name":"팔미라 — 제노비아와 재통일","short":"팔미라 AD 273","year":"AD 273","color":"brk","yearTxt":"서기 270~273년 (274년 재통일)","place":"팔미라 (시리아 사막)","people":"제노비아 ↔ 아우렐리아누스","exam":"제노비아가 이끄는 팔미라 왕국이 시리아·이집트로 세력을 넓혔다. 아우렐리아누스는 272~273년 팔미라를 정벌하고 274년 갈리아 제국까지 병합해 제국을 다시 통일했다.","link":"분열을 겪은 제국은 284년 디오클레티아누스를 맞는다.","ll":[38.27,34.55],"ldx":-10,"ldy":34,"la":"end"},{"id":"s6e","n":5,"name":"니코메디아 — 디오클레티아누스와 사두정치","short":"니코메디아 AD 293","year":"AD 284·293","color":"rom","yearTxt":"서기 284년 11월 20일 즉위 · 293년 3월 1일 사두정치","place":"니코메디아 (현 이즈미트)","people":"디오클레티아누스 · 막시미아누스 · 갈레리우스 · 콘스탄티우스 클로루스","exam":"서기 284년 디오클레티아누스가 즉위하고, 293년 아우구스투스 2명과 카이사르 2명이 나눠 다스리는 사두정치를 시작했다. 거점은 니코메디아·메디올라눔·트리어·시르미움(테살로니카)이었다.","link":"사두정치의 붕괴 뒤 콘스탄티누스가 단독 황제로 올라선다.","ll":[29.92,40.77],"ldx":12,"ldy":-24,"la":"start"}],"arrows":[],"fronts":[{"kind":"tetr","ll":[[19.4,46.2],[19.2,44.5],[19.4,42.8],[19.2,41.2],[18.9,39.3]]},{"kind":"tetr","ll":[[6.4,51.0],[6.9,48.6],[7.8,46.6],[8.3,44.6],[8.6,43.0],[8.8,41.5]]},{"kind":"tetr","ll":[[22.6,45.0],[22.6,43.2],[22.2,41.4],[21.6,40.0],[21.0,38.6]]}]},{"no":7,"year":"AD 313~330","step":"콘스탄티누스","stepYear":"AD 313","tint":"east","reg":"지중해","vb":[225,139,423,305],"tagYear":"서기 313~330년","chip":"콘스탄티누스와 새 수도","title":"콘스탄티누스와 콘스탄티노폴리스","headline":"AD 312.10.28 밀비우스 다리 → 313.2 밀라노 칙령 → 324 단독 황제 → 325 니케아 공의회 → 330.5.11 콘스탄티노폴리스 헌도","lede":"콘스탄티누스 1세는 밀비우스 다리에서 막센티우스를 꺾고, 313년 밀라노에서 리키니우스와 모든 종교의 자유를 허용하기로 합의했다. 324년 단독 황제가 된 뒤 325년 니케아 공의회를 소집하고 330년 옛 비잔티움 자리에 새 수도 콘스탄티노폴리스를 세웠다.","points":["AD 312.10.28 밀비우스 다리 — 콘스탄티누스 ↔ 막센티우스, 막센티우스 테베레강에서 익사","AD 313.2 밀라노 — 콘스탄티누스·리키니우스 합의: 모든 종교의 자유, 몰수 재산 반환 (그리스도교 국교화가 아님 — 국교 규정은 380년 테살로니카 칙령)","AD 325.5~ 제1차 니케아 공의회 — 아리우스 정죄, 니케아 신경 (주교 약 250~318명, 전통 수치 318명)","AD 330.5.11 콘스탄티노폴리스 헌도(\"새 로마\") → 337.5.22 니코메디아 근교에서 사망(65세)"],"facts":[["밀라노","AD 313.2 — 종교 관용(국교 아님), 몰수 재산 반환"],["니케아","AD 325.5~ — 제1차 공의회, 니케아 신경"],["새 수도","AD 330.5.11 — 옛 비잔티움 자리에 콘스탄티노폴리스 헌도"]],"exam":"콘스탄티누스 1세는 313년 밀라노에서 종교 관용을 합의하고, 324년 단독 황제가 된 뒤 330년 콘스탄티노폴리스를 새 수도로 세웠다. 제국의 무게중심이 동방으로 옮겨졌다.","link":"다음 장면: 테오도시우스 사후 동서 로마의 분열(395년)","regions":{"libya_in":"neutral","sarmatia":"neutral","parthia":"enemy","germania":"neutral","norway":"neutral","sweden":"neutral","denmark":"neutral","zealand":"neutral","hibernia":"neutral","caledonia":"neutral","britannia":"rom","hispania":"rom","lusitania":"rom","gallia_n":"rom","gallia_s":"rom","belgica":"rom","batavia":"neutral","raetia":"rom","noricum":"rom","italia_n":"rom","italia":"rom","sicily":"rom","sardinia":"rom","corsica":"rom","baleares":"rom","pannonia":"rom","dalmacia":"rom","moesia":"rom","thracia":"rom","dacia":"rom","achaea":"rom","crete":"rom","anatolia":"rom","cyprus":"rom","armenia":"ally","syria":"rom","mesopotamia":"enemy","arabia":"rom","mauretania":"rom","numidia":"rom","africa":"rom","cyrenaica":"rom","aegyptus":"rom"},"labels":["italia","germania","pannonia","dalmacia","moesia","thracia","dacia","achaea","crete","anatolia","africa","sicilia","sardinia"],"labpos":{"italia":[11.0,41.6],"germania":[12.4,49.6],"pannonia":[19.4,47.6],"dalmacia":[15.6,44.3],"moesia":[22.4,43.7],"thracia":[26.5,42.4],"dacia":[24.9,46.2],"achaea":[21.6,38.8],"anatolia":[32.4,38.8],"crete":[25.0,35.2],"africa":[9.2,35.2],"sicilia":[14.3,37.4],"sardinia":[8.9,40.0]},"legend":[["rom","로마 제국 (AD 330)"],["ally","아르메니아(동맹)"],["enemy","사산조 페르시아"],["neutral","기타"]],"pins":[{"id":"s7a","n":1,"name":"밀비우스 다리 — 막센티우스 격파","short":"밀비우스 다리 312","year":"AD 312","color":"rom","yearTxt":"서기 312년 10월 28일","place":"밀비우스(밀비오) 다리 (로마 북쪽 테베레강)","people":"콘스탄티누스 1세(대제) ↔ 막센티우스","exam":"서기 312년 10월 28일 밀비우스 다리에서 콘스탄티누스가 막센티우스를 꺾었다. 막센티우스는 테베레강에서 익사했고 콘스탄티누스는 서방의 지배자가 됐다.","link":"이듬해 밀라노에서 리키니우스와 종교 관용에 합의한다.","ll":[12.47,42.18],"ldx":-14,"ldy":-30,"la":"end"},{"id":"s7b","n":2,"name":"밀라노 — 종교 관용 합의","short":"밀라노 313","year":"AD 313","color":"rom","yearTxt":"서기 313년 2월","place":"밀라노 (메디올라눔)","people":"콘스탄티누스 1세 · 리키니우스","exam":"서기 313년 2월 밀라노에서 콘스탄티누스와 리키니우스는 모든 종교의 자유를 허용하고 몰수 재산을 돌려주기로 합의했다(밀라노 칙령). 그리스도교를 국교로 정한 것은 아니며, 국교 규정은 380년 테살로니카 칙령이다.","link":"324년 리키니우스를 꺾고 단독 황제가 된다.","ll":[9.19,45.46],"ldx":-14,"ldy":-24,"la":"end"},{"id":"s7c","n":3,"name":"니케아 — 제1차 공의회","short":"니케아 325","year":"AD 325","color":"rom","yearTxt":"서기 325년 5월 20일 개회 ~ 7월 말","place":"니케아 (현 튀르키예 이즈니크)","people":"콘스탄티누스 1세 · 주교 약 250~318명(전통 318명) · 아리우스","exam":"서기 325년 제1차 니케아 공의회가 아리우스주의를 정죄하고 니케아 신경을 채택했다. 참석 주교는 근대 추정 약 250~300명, 전통 수치는 318명이다.","link":"330년 새 수도 콘스탄티노폴리스가 헌도된다.","ll":[28.6,39.8],"ldx":-14,"ldy":24,"la":"end"},{"id":"s7d","n":4,"name":"콘스탄티노폴리스 — 새 수도","short":"콘스탄티노폴리스 330","year":"AD 330","color":"rom","yearTxt":"서기 330년 5월 11일","place":"옛 비잔티움 부지 (현 이스탄불)","people":"콘스탄티누스 1세","exam":"서기 330년 5월 11일 콘스탄티누스는 옛 비잔티움 자리에 새 수도 콘스탄티노폴리스를 헌도했다. 원로원·곡물 배급 등 로마의 제도를 옮겨 \"새 로마\"라고 불렸다.","link":"콘스탄티누스는 337년 니코메디아 근교에서 숨을 거둔다.","ll":[28.98,41.01],"ldx":-14,"ldy":-26,"la":"end"},{"id":"s7e","n":5,"name":"니코메디아 — 콘스탄티누스 사망","short":"니코메디아 337","year":"AD 337","color":"rom","yearTxt":"서기 337년 5월 22일","place":"니코메디아 근교 (현 이즈미트)","people":"콘스탄티누스 1세(향년 65세) → 세 아들","exam":"서기 337년 5월 22일 콘스탄티누스가 니코메디아 근교에서 65세로 숨었다(재위 306~337). 세 아들 콘스탄티누스 2세·콘스탄티우스 2세·콘스탄스가 제국을 나눠 다스렸다.","link":"다음 장면: 테오도시우스 1세의 마지막 통일과 395년 동서 분열.","ll":[30.6,41.0],"ldx":8,"ldy":20,"la":"start"}],"arrows":[],"fronts":[]},{"no":8,"year":"AD 395","step":"동서 분열","stepYear":"AD 395","tint":"west","reg":"지중해 전역","vb":[0,0,860,620],"tagYear":"서기 395년","chip":"동서 로마의 분열","title":"테오도시우스 사후 동서 로마의 분열","headline":"AD 380 테살로니카 칙령 → 391~392 이교 제사 금지 → 394 프리기두스 강 → 395.1.17 테오도시우스 사망 → 동서 영구 분립","lede":"테오도시우스 1세는 394년 프리기두스 강에서 마지막 내전을 이겨 제국을 혼자 다스렸지만, 이듬해 1월 17일 밀라노에서 숨을 거두며 아들들에게 제국을 나눠 맡겼다. 이번에는 동·서 황제가 다시 하나로 통일되지 않았다.","points":["AD 380.2.27 테살로니카 칙령 — 니케아 신앙(삼위일체)만 \"가톨릭\"으로 인정(《테오도시우스 법전》 16.1.2) · 381 콘스탄티노폴리스 공의회","AD 391~392 이교 제사 금지 법령 (391 로마·이집트 / 392 전 제국)","AD 394.9.5~6 프리기두스 강 전투 — 에우게니우스·아르보가스트 격파, 마지막 내전이자 마지막 단독 통치","AD 395.1.17 테오도시우스 1세 밀라노에서 사망(48세) → 아르카디우스(동방)·호노리우스(서방), 다시 통일되지 않음"],"facts":[["테살로니카 칙령","AD 380.2.27 — 니케아 신앙만 정통으로 규정"],["마지막 내전","AD 394.9.5~6 프리기두스 강 — 테오도시우스 승리"],["동서 분립","AD 395.1.17 — 아르카디우스(동방)·호노리우스(서방)"]],"exam":"395년 테오도시우스 1세가 죽은 뒤 제국은 동방(아르카디우스)과 서방(호노리우스)으로 갈라졌고, 이번에는 다시 하나로 통일되지 않았다.","link":"다음 장면: 게르만족 대이동과 410·455년의 로마 약탈","regions":{"libya_in":"neutral","sarmatia":"neutral","parthia":"neutral","germania":"neutral","norway":"neutral","sweden":"neutral","denmark":"neutral","zealand":"neutral","hibernia":"neutral","caledonia":"neutral","britannia":"west","hispania":"west","lusitania":"west","gallia_n":"west","gallia_s":"west","belgica":"west","batavia":"neutral","raetia":"west","noricum":"west","italia_n":"west","italia":"west","sicily":"west","sardinia":"west","corsica":"west","baleares":"west","pannonia":"west","dalmacia":"west","moesia":"east","thracia":"east","dacia":"east","achaea":"east","crete":"east","anatolia":"east","cyprus":"east","armenia":"neutral","syria":"east","mesopotamia":"neutral","arabia":"east","mauretania":"west","numidia":"west","africa":"west","cyrenaica":"east","aegyptus":"east"},"labels":["west_emp","east_emp","hispania","gallia","britannia","italia","germania","sarmatia","dacia","achaea","anatolia","syria","aegyptus","africa","mauretania","pannonia","dalmacia","moesia","thracia","parthia","crete","cyprus","armenia","numidia","cyrenaica"],"labpos":{"west_emp":[1.6,48.6],"east_emp":[32.0,38.6],"hispania":[-3.6,39.8],"gallia":[2.6,46.4],"britannia":[-2.4,52.6],"italia":[11.0,41.6],"dacia":[24.9,46.2],"achaea":[21.4,38.6],"anatolia":[33.0,40.0],"syria":[38.2,34.6],"aegyptus":[28.6,28.4],"africa":[9.2,35.2],"pannonia":[19.2,47.6],"dalmacia":[15.6,44.3],"moesia":[22.0,43.6],"thracia":[26.6,42.4],"parthia":[47.6,35.4],"crete":[25.0,35.2],"cyrenaica":[21.7,31.6],"numidia":[5.8,33.6],"mauretania":[-2.5,33.0],"armenia":[42.8,40.0]},"legend":[["west","서로마 제국"],["east","동로마 제국"],["neutral","기타"]],"pins":[{"id":"s8a","n":1,"name":"테살로니카 — 니케아 신앙 정통 규정","short":"테살로니카 380","year":"AD 380","color":"east","yearTxt":"서기 380년 2월 27일","place":"테살로니카 (현 그리스 테살로니키)","people":"테오도시우스 1세","exam":"서기 380년 2월 27일 테살로니카 칙령으로 니케아 신앙(삼위일체)만 \"가톨릭\"으로 인정하고 다른 신앙을 이단으로 규정했다(《테오도시우스 법전》 16.1.2).","link":"391~392년에는 이교 제사가 금지되고, 394년 마지막 내전이 벌어진다.","ll":[22.94,40.64],"ldx":-14,"ldy":22,"la":"end"},{"id":"s8b","n":2,"name":"프리기두스 강 — 마지막 내전","short":"프리기두스 394","year":"AD 394","color":"east","yearTxt":"서기 394년 9월 5~6일","place":"프리기두스 강 (현 슬로베니아 비파바 강)","people":"테오도시우스 1세 ↔ 에우게니우스·아르보가스트","exam":"서기 394년 9월 5~6일 테오도시우스가 프리기두스 강에서 에우게니우스와 아르보가스트를 꺾었다. 마지막 내전이자 마지막 단독 통치였다.","link":"이듬해 1월 17일 테오도시우스가 밀라노에서 숨을 거둔다.","vs":{"atk":{"f":"east","who":"테오도시우스 1세","role":"동방군"},"def":{"f":"west","who":"에우게니우스·아르보가스트","role":"서방 찬탈 정권"}},"ll":[13.9,45.9],"ldx":10,"ldy":8,"la":"start"},{"id":"s8c","n":3,"name":"밀라노 — 테오도시우스 사망","short":"밀라노 395","year":"AD 395","color":"west","yearTxt":"서기 395년 1월 17일","place":"밀라노 (메디올라눔)","people":"테오도시우스 1세(48세) → 아르카디우스·호노리우스","exam":"서기 395년 1월 17일 테오도시우스 1세가 밀라노에서 48세로 숨었다. 아들 아르카디우스는 동방을, 호노리우스는 서방을 맡았다.","link":"서방은 밀라노의 스틸리코가 섭정했고, 402년 궁정을 라벤나로 옮긴다.","ll":[9.19,45.46],"ldx":-14,"ldy":24,"la":"end"},{"id":"s8d","n":4,"name":"콘스탄티노폴리스 — 아르카디우스의 동방","short":"콘스탄티노폴리스 395","year":"AD 395","color":"east","yearTxt":"서기 395년","place":"콘스탄티노폴리스","people":"아르카디우스(동방 황제, 17~18세) · 루피누스","exam":"서기 395년 아르카디우스가 동방 황제가 됐다. 동방 궁정은 콘스탄티노폴리스에 두고 루피누스가 실권을 잡았다.","link":"동·서 황제는 다시 하나로 통일되지 않는다.","ll":[28.98,41.01],"ldx":14,"ldy":-22,"la":"start"},{"id":"s8e","n":5,"name":"라벤나 — 호노리우스의 서방","short":"라벤나 402","year":"AD 395·402","color":"west","yearTxt":"서기 395년 → 402년 궁정 이전","place":"밀라노 → 라벤나","people":"호노리우스(서방 황제, 10세) · 스틸리코 섭정","exam":"서기 395년 호노리우스가 서방 황제가 됐다(10세). 스틸리코가 섭정했고, 402년 알라리크의 침입 뒤 궁정을 라벤나로 옮겼다.","link":"분열된 서방에 게르만족이 밀려온다 — 410년과 455년의 로마 약탈.","ll":[12.2,44.42],"ldx":12,"ldy":22,"la":"start"}],"arrows":[],"fronts":[{"kind":"split","ll":[[19.3,44.8],[19.5,43.0],[19.4,41.5],[19.0,39.6],[19.0,36.6],[18.6,33.6],[18.2,30.6]]}]},{"no":9,"year":"AD 410~455","step":"대이동·약탈","stepYear":"AD 410","tint":"west","reg":"서유럽","vb":[0,70,640,461.4],"tagYear":"서기 410~455년","chip":"게르만족 대이동과 로마 약탈","title":"게르만족 대이동과 로마 약탈","headline":"AD 406.12.31 라인강 도하 → 410.8.24~27 로마 약탈(3일) → 439.10.19 카르타고 → 451.6.20 카탈라우니아 → 455.6.2~16 로마 약탈(14일)","lede":"훈족의 서진에 밀린 여러 집단이 라인 강을 건너 갈리아와 히스파니아로 들어왔다. 알라리쿠스 1세의 서고트족이 410년 로마를 사흘간 약탈했고, 게이세리쿠스의 반달족은 439년 카르타고를, 455년에는 로마를 14일간 약탈했다.","points":["배경 — 376 고트족 다뉴브 도하 → 378.8.9 아드리아노폴리스(발렌스 전사) → 406.12.31 반달·알란·수에비족 라인강 도하(405년설도 있음)","410.8.24~27 알라리쿠스 1세의 서고트족, 살라리아 문으로 입성해 3일간 약탈 — 약 800년 만의 외적 함락. 418년 툴루즈 중심 서고트 왕국(조약 foedus로 정착)","428/429 반달족(게이세리쿠스) 아프리카 상륙 → 439.10.19 카르타고 점령. 451.6.20 아에티우스·테오도리크 1세, 아틸라의 훈족 격퇴","455.3.16 발렌티니아누스 3세 피살 → 455.6.2~16 게이세리쿠스의 반달족, 로마 14일간 약탈"],"facts":[["라인 도하","AD 406.12.31 — 반달·알란·수에비족 (405년설도 있음)"],["로마 약탈","AD 410.8.24~27 (3일) · AD 455.6.2~16 (14일, 반달족)"],["카르타고","AD 439.10.19 — 게이세리쿠스의 반달 왕국"]],"exam":"여러 게르만 집단이 서방 제국 안에 자리 잡았고, 로마는 410년과 455년 두 차례 약탈당했다. 서방 제국은 게르만 장군들의 손에 휘둘렸다.","link":"다음 장면: 476년 서로마 제국의 멸망과 동로마(비잔티움)의 계승","regions":{"libya_in":"neutral","sarmatia":"neutral","parthia":"neutral","germania":"neutral","norway":"neutral","sweden":"neutral","denmark":"neutral","zealand":"neutral","hibernia":"neutral","caledonia":"neutral","britannia":"tribe","hispania":"tribe","lusitania":"tribe","gallia_n":"tribe","gallia_s":"tribe","belgica":"tribe","batavia":"neutral","raetia":"west","noricum":"west","italia_n":"west","italia":"west","sicily":"west","sardinia":"west","corsica":"west","baleares":"west","pannonia":"neutral","dalmacia":"west","moesia":"east","thracia":"east","dacia":"east","achaea":"east","crete":"east","anatolia":"east","cyprus":"east","armenia":"neutral","syria":"east","mesopotamia":"neutral","arabia":"east","mauretania":"tribe","numidia":"tribe","africa":"tribe","cyrenaica":"east","aegyptus":"east"},"labels":["west_emp","east_emp","hispania","gallia","britannia","italia","germania","sarmatia","africa","mauretania","numidia","dalmacia","pannonia","achaea","thracia","crete"],"labpos":{"west_emp":[8.0,43.4],"east_emp":[27.4,41.6],"hispania":[-3.6,39.8],"gallia":[2.4,46.6],"britannia":[-2.4,50.8],"italia":[12.9,40.6],"germania":[11.0,52.4],"sarmatia":[30.5,51.0],"africa":[9.2,35.4],"mauretania":[-2.5,33.0],"numidia":[5.6,33.6],"dalmacia":[16.0,44.2],"pannonia":[19.4,47.6],"achaea":[22.2,38.6],"thracia":[26.4,42.4],"crete":[25.0,35.2]},"legend":[["west","서로마 제국"],["east","동로마 제국"],["tribe","게르만 왕국 (5세기)"],["neutral","기타"]],"pins":[{"id":"s9a","n":1,"name":"라인강 도하 — 반달·알란·수에비","short":"라인강 406","year":"AD 406","color":"amber","yearTxt":"서기 406년 12월 31일 (405년설도 있음)","place":"라인강 (마인츠 부근)","people":"반달족 · 알란족 · 수에비족 → 갈리아","exam":"서기 406년 12월 31일 반달·알란·수에비족이 마인츠 부근에서 라인강을 건너 갈리아로 들어왔다. 409년 가을 히스파니아로 향해 정착했다.","link":"서고트족은 410년 로마를 약탈한다.","ll":[8.27,50.0],"ldx":14,"ldy":-22,"la":"start"},{"id":"s9b","n":2,"name":"로마 약탈 (410) — 알라리쿠스 1세","short":"로마 약탈 410","year":"AD 410","color":"amber","yearTxt":"서기 410년 8월 24~27일 (3일)","place":"로마 — 살라리아 문","people":"알라리쿠스 1세(서고트족) ↔ 로마","exam":"서기 410년 8월 24일 알라리쿠스 1세의 서고트족이 살라리아 문으로 로마에 들어와 사흘간 약탈했다. 기원전 390년 이후 약 800년 만의 외적 함락이었다.","link":"서고트족은 418년 툴루즈를 중심으로 로마와의 조약(foedus)으로 정착한다.","ll":[12.5,41.9],"ldx":14,"ldy":-26,"la":"start"},{"id":"s9c","n":3,"name":"카르타고 — 게이세리쿠스의 반달 왕국","short":"카르타고 439","year":"AD 439","color":"amber","yearTxt":"서기 439년 10월 19일","place":"카르타고 (아프리카)","people":"게이세리쿠스(가이세리크)의 반달족","exam":"서기 439년 10월 19일 게이세리쿠스의 반달족이 카르타고를 점령해 아프리카 곡창 지대를 차지했다.","link":"455년 반달족은 다시 로마를 약탈한다.","ll":[10.3,36.85],"ldx":14,"ldy":24,"la":"start"},{"id":"s9d","n":4,"name":"카탈라우니아 평원 — 아틸라 격퇴","short":"카탈라우니아 451","year":"AD 451","color":"rom","yearTxt":"서기 451년 6월 20일","place":"카탈라우니아 평원 (현 프랑스 샬롱)","people":"아에티우스(서방군)·테오도리크 1세(서고트) ↔ 아틸라(훈족)","exam":"서기 451년 6월 20일 카탈라우니아 평원에서 아에티우스와 서고트 왕 테오도리크 1세 연합군이 아틸라의 훈족을 격퇴했다. 테오도리크 1세는 이 싸움에서 전사했다.","link":"455년 서방 황제 발렌티니아누스 3세가 피살된 직후 반달족이 다시 로마로 온다.","vs":{"atk":{"f":"amber","who":"아틸라","role":"훈족"},"def":{"f":"rom","who":"아에티우스·테오도리크 1세","role":"서방 연합군"}},"ll":[4.36,48.95],"ldx":14,"ldy":22,"la":"start"},{"id":"s9e","n":5,"name":"로마 약탈 (455) — 게이세리쿠스","short":"로마 약탈 455","year":"AD 455","color":"amber","yearTxt":"서기 455년 6월 2~16일 (14일)","place":"로마 (반달족 약탈 14일)","people":"게이세리쿠스(가이세리크)의 반달족 ↔ 발렌티니아누스 3세 피살 직후","exam":"서기 455년 3월 16일 발렌티니아누스 3세가 피살된 뒤, 6월 2~16일 게이세리쿠스의 반달족이 로마를 14일간 약탈했다.","link":"426~455년 서방의 실권은 게르만 장군들에게 휘둘렸다. 476년 서방 황제 자리가 사라진다.","ll":[10.3,41.5],"ldx":-10,"ldy":24,"la":"end"}],"arrows":[{"ll":[[8.2,50.2],[6.0,49.4],[3.5,48.7],[1.5,47.8],[0.5,46.6]],"color":"amber","label":"","lx":0,"ly":0,"la":"middle"},{"ll":[[0.6,46.4],[-0.4,44.5],[-1.4,42.5],[-2.8,40.7]],"color":"amber","label":"","lx":0,"ly":0,"la":"middle"},{"ll":[[20.5,42.0],[17.5,42.2],[14.5,42.3],[12.7,42.0]],"color":"amber","label":"","lx":0,"ly":0,"la":"middle"},{"ll":[[-2.0,35.6],[2.0,34.2],[6.0,34.8],[9.2,36.6]],"color":"amber","label":"반달 429~439","lx":3.0,"ly":32.0,"la":"middle"},{"ll":[[19.5,47.6],[15.0,47.8],[10.0,48.3],[5.2,48.9]],"color":"amber","label":"훈족 451","lx":15.6,"ly":46.8,"la":"middle"}],"fronts":[]},{"no":10,"year":"AD 476","step":"서로마 멸망","stepYear":"AD 476","tint":"east","reg":"지중해 전역","vb":[0,0,860,620],"tagYear":"서기 476년","chip":"서로마 멸망과 동로마 계승","title":"서로마 제국의 멸망과 동로마(비잔티움)의 계승","headline":"AD 476.9.4 오도아케르, 로물루스 아우구스툴루스 폐위 → 480 네포스 피살 → 493 동고트 → 533~554 유스티니아누스 회복 → 1453.5.29 함락","lede":"476년 오도아케르가 어린 황제 로물루스 아우구스툴루스를 폐위하고 이탈리아의 왕이 됐다. 서방 황제의 자리는 사라졌지만 콘스탄티노폴리스는 계속 로마 제국을 자처했고, 유스티니아누스 1세는 이탈리아와 북아프리카를 되찾았다. 동로마는 1453년 5월 29일 오스만 제국에 함락되며 끝났다.","points":["AD 476.8.23 오도아케르 왕 추대 → 8.28 오레스테스 피살 → 476.9.4 라벤나 함락, 로물루스 아우구스툴루스 폐위","서방 제권 표상은 동방 황제 제논에게 → 480.5.9 달마티아에서 율리우스 네포스 피살, 제논이 명목상 단독 황제","AD 493.3.15 테오도리크(동고트) 이탈리아 통치 → 527~565 유스티니아누스 1세: 533~534 반달 정복, 535~554 동고트 정복(이탈리아·북아프리카 회복)","AD 1453.5.29 오스만 제국 메흐메트 2세, 콘스탄티노폴리스 함락 — 콘스탄티누스 11세 전사, 동로마 제국(330~1453) 종말"],"facts":[["서방 소멸","AD 476.9.4 — 오도아케르, 로물루스 아우구스툴루스 폐위 (480년 네포스 피살)"],["회복","AD 533~554 — 유스티니아누스 1세, 반달·동고트 왕국 정복"],["동로마 종말","AD 1453.5.29 — 오스만 제국에 콘스탄티노폴리스 함락"]],"exam":"476년 서방 황제의 자리가 사라졌지만 동로마(비잔티움)는 로마 제국을 계승해 1453년 콘스탄티노폴리스가 함락될 때까지 거의 1천 년을 더 이어갔다.","link":"다음 시리즈: 대항해시대 → 십자군 전쟁 등","regions":{"libya_in":"neutral","sarmatia":"neutral","parthia":"enemy","germania":"neutral","norway":"neutral","sweden":"neutral","denmark":"neutral","zealand":"neutral","hibernia":"neutral","caledonia":"neutral","britannia":"tribe","hispania":"tribe","lusitania":"tribe","gallia_n":"tribe","gallia_s":"tribe","belgica":"tribe","batavia":"neutral","raetia":"tribe","noricum":"tribe","italia_n":"east","italia":"east","sicily":"east","sardinia":"east","corsica":"east","baleares":"east","pannonia":"tribe","dalmacia":"east","moesia":"east","thracia":"east","dacia":"east","achaea":"east","crete":"east","anatolia":"east","cyprus":"east","armenia":"enemy","syria":"east","mesopotamia":"enemy","arabia":"east","mauretania":"tribe","numidia":"east","africa":"east","cyrenaica":"east","aegyptus":"east"},"labels":["east_emp","hispania","gallia","britannia","italia","germania","sarmatia","dacia","achaea","anatolia","syria","aegyptus","africa","mauretania","pannonia","dalmacia","moesia","thracia","parthia","crete","cyprus","armenia","numidia","cyrenaica"],"labpos":{"east_emp":[32.4,38.4],"hispania":[-3.6,39.8],"gallia":[2.4,46.6],"britannia":[-2.4,52.6],"italia":[11.6,42.4],"dacia":[24.9,46.2],"achaea":[21.6,38.6],"anatolia":[33.4,39.8],"syria":[38.0,34.4],"aegyptus":[28.6,28.4],"africa":[9.2,35.2],"pannonia":[19.2,47.6],"dalmacia":[15.6,44.3],"moesia":[22.2,43.6],"thracia":[26.6,42.4],"parthia":[47.6,35.4],"crete":[25.0,35.2],"cyrenaica":[21.7,31.6],"numidia":[5.8,33.6],"mauretania":[-2.5,33.0],"armenia":[42.8,40.0]},"legend":[["east","동로마 제국 · 유스티니아누스 회복"],["tribe","게르만 왕국"],["enemy","사산조 페르시아"],["neutral","기타"]],"pins":[{"id":"s10a","n":1,"name":"라벤나 — 서방 황제 폐위","short":"라벤나 476","year":"AD 476","color":"amber","yearTxt":"서기 476년 9월 4일 (8월 23일 오도아케르 왕 추대)","place":"라벤나 (서방 황제의 수도)","people":"오도아케르 ↔ 로물루스 아우구스툴루스(오레스테스)","exam":"서기 476년 8월 23일 게르만 용병들이 오도아케르를 왕으로 추대하고, 8월 28일 오레스테스를 죽인 뒤 9월 4일 라벤나를 함락해 어린 황제 로물루스 아우구스툴루스를 폐위했다. 서방 황제의 자리가 사라졌다.","link":"오도아케르는 서방 제권 표상을 콘스탄티노폴리스의 제논에게 보냈다.","ll":[12.2,44.42],"ldx":-14,"ldy":-24,"la":"end"},{"id":"s10b","n":2,"name":"콘스탄티노폴리스 — 제논과 서방 제권","short":"콘스탄티노폴리스 476·480","year":"AD 476·480","color":"east","yearTxt":"서기 476년 · 480년","place":"콘스탄티노폴리스","people":"제논(동방 황제) · 율리우스 네포스 · 오도아케르","exam":"476년 오도아케르는 서방 제권 표상을 동방 황제 제논에게 보내고 \"하나의 황제면 충분하다\"는 취지를 전했다. 480년 5월 9일 달마티아에서 율리우스 네포스가 피살되자 제논이 명목상 단독 황제가 됐다.","link":"488년 제논은 동고트족 테오도리크를 이탈리아로 보낸다.","ll":[28.98,41.01],"ldx":14,"ldy":-26,"la":"start"},{"id":"s10c","n":3,"name":"이탈리아·카르타고 — 동고트 왕국과 유스티니아누스","short":"이탈리아·카르타고","year":"AD 493·533~554","color":"east","yearTxt":"서기 493년 · 533~554년","place":"이탈리아 · 북아프리카(카르타고)","people":"테오도리크 대왕(동고트) → 유스티니아누스 1세 · 벨리사리우스","exam":"493년 테오도리크가 오도아케르를 이기고 이탈리아에 동고트 왕국을 세웠다. 유스티니아누스 1세는 533~534년 반달 왕국을, 535~554년 동고트 왕국을 정복해 이탈리아와 북아프리카를 회복했다.","link":"동로마 제국은 콘스탄티노폴리스에서 거의 1천 년을 더 이어간다.","ll":[10.3,36.85],"ldx":-10,"ldy":-22,"la":"end"},{"id":"s10d","n":4,"name":"서유럽 — 게르만 왕국들의 분할","short":"서유럽 왕국","year":"5세기 말","color":"tribe","yearTxt":"5세기 말","place":"갈리아 · 히스파니아 · 브리타니아 · 아프리카","people":"프랑크 · 서고트 · 반달 · 부르군트 · 앵글로색슨","exam":"서유럽에는 프랑크(갈리아), 서고트(툴루즈·히스파니아), 반달(아프리카), 부르군트, 앵글로색슨(브리타니아)의 왕국이 자리 잡았다.","link":"동로마만이 로마 제국의 계승을 자처했다.","ll":[5.0,45.8],"ldx":0,"ldy":24,"la":"middle"},{"id":"s10e","n":5,"name":"콘스탄티노폴리스 — 1453년 함락","short":"콘스탄티노폴리스 1453","year":"AD 1453","color":"amber","yearTxt":"서기 1453년 5월 29일","place":"콘스탄티노폴리스 (현 이스탄불)","people":"메흐메트 2세(오스만) ↔ 콘스탄티누스 11세","exam":"서기 1453년 5월 29일 오스만 제국 메흐메트 2세가 콘스탄티노폴리스를 함락했다. 마지막 황제 콘스탄티누스 11세가 전사하며 동로마 제국(330~1453)이 끝났다.","link":"이어지는 시리즈: 대항해시대, 십자군 전쟁 등.","ll":[26.9,40.3],"ldx":-10,"ldy":-18,"la":"end"}],"arrows":[{"ll":[[29.0,40.5],[25.5,39.2],[21.0,38.6],[17.0,40.2],[13.2,42.6],[11.2,44.4]],"color":"east","label":"유스티니아누스 533~554","lx":18.4,"ly":37.0,"la":"middle"},{"ll":[[29.0,40.2],[25.0,37.0],[20.0,35.0],[15.0,34.4],[10.8,36.6]],"color":"east","label":"","lx":0,"ly":0,"la":"middle"}],"fronts":[]}],"flow":["공화정 출발","포에니 전쟁","카이사르","아우구스투스","최대 판도","3세기 위기","콘스탄티누스","동서 분열","대이동·약탈","서로마 멸망"]};
+var root = document.documentElement;
 var SCENES = DATA.scenes, LAB = DATA.labels, N = SCENES.length, FLOW = DATA.flow;
 var FA = {rom:{v:'var(--rom)',n:'로마'}, ally:{v:'var(--ally)',n:'로마 동맹'}, enemy:{v:'var(--enemy)',n:'적대 세력'},
           brk:{v:'var(--brk)',n:'분리 제국'}, east:{v:'var(--east)',n:'동로마'}, west:{v:'var(--west)',n:'서로마'},
@@ -1007,6 +1184,55 @@ function $(s){ return document.querySelector(s); }
 function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
 function el(n, a){ var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
 function fc(key){ return key && FA[key] ? FA[key].v : 'var(--dim)'; }
+
+/* ── 5개국어 콘텐츠 레이어 (#40530-③ · #40983 · #40990) — 한국어 원본 DATA 는 그대로, assets/i18n/roman-empire.json 을 얹는다 ── */
+var I18N = { packs:null, ui:'ko', cap:'ko', cap2:'' };
+var UI_KO = { scene:'장면', pinWord:'핀', overview:'개요', pinbarAria:'이 장면의 핀', keyPin:'핵심 핀', keyTakeaways:'핵심 정리',
+  next:'이어서', quotePreview:'명대사 자막 미리 보기', tapHint:'지도의 번호 핀을 누르면 사건 설명이 열려요', year:'연도', place:'장소',
+  people:'인물', legendHide:'범례 숨기기', mapAria:'로마 제국 흥망성쇠 지도', widePlay:'재생', wideStop:'정지', wideRate:'배속', brand:'우산노트' };
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function packOf(langCode){ return (langCode && langCode !== 'ko' && I18N.packs && I18N.packs[langCode]) || null; }
+function uiText(k, langCode){ var P = packOf(langCode === undefined ? I18N.ui : langCode); return (P && P.ui && P.ui[k]) || UI_KO[k] || ''; }
+function UI(k){ return uiText(k, I18N.cap); }   /* 자막(장면 해설) 라벨 — 자막 언어 */
+function UU(k){ return uiText(k, I18N.ui); }    /* UI 셸·지도 라벨 — UI 언어 */
+function faName(f, langCode){ var P = packOf(langCode === undefined ? I18N.ui : langCode); return (P && P.fa && P.fa[f]) || (FA[f] ? FA[f].n : ''); }
+function trFlow(i){ var P = packOf(I18N.ui); return (P && P.flow && P.flow[i]) || FLOW[i]; }
+function trArrowLabel(ko){ var P = packOf(I18N.ui); return (P && P.arrowLabels && P.arrowLabels[ko]) || ko; }
+function trLabelText(k){ var P = packOf(I18N.ui); return (P && P.labels && P.labels[k]) || LAB[k][0]; }
+function trPinShort(si, pi){
+  var P = packOf(I18N.ui), S = SCENES[si];
+  return (P && P.scenes && P.scenes[si] && P.scenes[si].pins && P.scenes[si].pins[pi] && P.scenes[si].pins[pi].short) || (S && S.pins[pi] ? S.pins[pi].short : '');
+}
+function mergedScene(i, langCode){
+  var S = SCENES[i];
+  var P = packOf(langCode === undefined ? I18N.ui : langCode);
+  if (!P || !P.scenes) return S;
+  var t = P.scenes[i] || {}, M = {};
+  for (var k in S) M[k] = S[k];
+  ['step','reg','tagYear','chip','title','headline','lede','exam','link'].forEach(function(f){ if (typeof t[f] === 'string') M[f] = t[f]; });
+  if (t.points) M.points = t.points;
+  if (t.facts) M.facts = t.facts;
+  if (t.legend) M.legend = S.legend.map(function(l, j){ return [l[0], (t.legend && t.legend[j]) || l[1]]; });
+  if (t.pins) M.pins = S.pins.map(function(p, j){
+    var tp = (t.pins && t.pins[j]) || {}, q = {};
+    for (var kk in p) q[kk] = p[kk];
+    ['name','short','yearTxt','place','people','exam','link'].forEach(function(f){ if (typeof tp[f] === 'string') q[f] = tp[f]; });
+    if (p.vs && tp.vs){
+      var tam = (tp.vs && (tp.vs.atk || tp.vs.attack)) || {}, tdf = (tp.vs && tp.vs['def']) || {};
+      q.vs = { atk:{ f:p.vs.atk.f, who: tam.who || p.vs.atk.who, role: tam.role || p.vs.atk.role },
+               'def':{ f:p.vs['def'].f, who: tdf.who || p.vs['def'].who, role: tdf.role || p.vs['def'].role } };
+    }
+    return q;
+  });
+  if (t.quote && S.quote){
+    var q2 = {}; for (var kq in S.quote) q2[kq] = S.quote[kq];
+    ['who','role','date','tag','cap'].forEach(function(f){ if (typeof t.quote[f] === 'string') q2[f] = t.quote[f]; });
+    if (t.quote.lines) q2.lines = t.quote.lines;
+    M.quote = q2;
+  }
+  return M;
+}
+function cardScene(i){ return mergedScene(i, I18N.cap || I18N.ui); }
 
 /* ── 열린 곡선(화살표·전선) ── */
 function smoothOpen(pts, proj){
@@ -1038,6 +1264,45 @@ function buildLabels(){
     g.appendChild(t);
   });
 }
+function setLabelText(t, text){
+  var lines = String(text).split('\n');
+  while (t.firstChild) t.removeChild(t.firstChild);
+  lines.forEach(function(ln, i){
+    var ts = el('tspan', {x:0});
+    if (i === lines.length - 1 && lines.length > 1) ts.setAttribute('font-size', '0.86em');
+    ts.textContent = ln;
+    t.appendChild(ts);
+  });
+}
+function refreshLabelTexts(){
+  $$('#labs .tlab').forEach(function(t){ setLabelText(t, trLabelText(t.getAttribute('data-key'))); });
+}
+function refreshSealabTexts(){
+  $$('.sealab').forEach(function(t, i){
+    if (!t.getAttribute('data-ko')) t.setAttribute('data-ko', t.textContent);
+    var P = packOf(I18N.ui); t.textContent = (P && P.sealabs && P.sealabs[i]) || t.getAttribute('data-ko');
+  });
+}
+function refreshArrowTexts(){
+  $$('#arrows .albl').forEach(function(t){
+    var ko = t.getAttribute('data-ko'); if (ko === null) return;
+    t.textContent = trArrowLabel(ko);
+  });
+}
+function refreshPinTexts(){
+  $$('.pin').forEach(function(pg){
+    var si = +pg.getAttribute('data-scene'), pi = +pg.getAttribute('data-pi');
+    var S = SCENES[si]; if (!S || !S.pins[pi]) return;
+    var pn = S.pins[pi];
+    var short = trPinShort(si, pi);
+    var lbl = pg.querySelector('.plbl'); if (lbl) lbl.textContent = short;
+    pg.setAttribute('aria-label', pn.n + ' ' + UU('pinWord') + ' — ' + short);
+  });
+}
+function refreshChromeTexts(){
+  $$('#flow .f').forEach(function(b){ var i = +b.getAttribute('data-fi'); b.textContent = trFlow(i); });
+  $$('#steps .step').forEach(function(b){ var i = +b.getAttribute('data-era'); var sp = b.querySelector('span'); if (sp) sp.textContent = mergedScene(i).step || ''; });
+}
 function buildArrows(){
   var g = $('#arrows');
   SCENES.forEach(function(S, si){
@@ -1048,7 +1313,7 @@ function buildArrows(){
         'marker-end':'url(#ah-' + a.color + ')', style:'--i:' + ai}));
       if (a.label){
         var lp = PROJ(S.view, a.lx, a.ly);
-        var t = el('text', {class:'albl', x:lp[0].toFixed(1), y:lp[1].toFixed(1), 'text-anchor':a.la || 'middle', style:'--i:' + ai});
+        var t = el('text', {class:'albl', 'data-ko':a.label, x:lp[0].toFixed(1), y:lp[1].toFixed(1), 'text-anchor':a.la || 'middle', style:'--i:' + ai});
         t.textContent = a.label;
         grp.appendChild(t);
       }
@@ -1070,10 +1335,10 @@ function buildFronts(){
 function buildPins(){
   var g = $('#pins');
   SCENES.forEach(function(S, si){
-    S.pins.forEach(function(pn){
+    S.pins.forEach(function(pn, pi){
       var c = PROJ(null, pn.ll[0], pn.ll[1]);
-      var pg = el('g', {class:'pin', 'data-scene':si, 'data-id':pn.id, tabindex:'-1', role:'button',
-        'aria-label':pn.n + ' 핀 — ' + pn.short, style:'--fc:var(--' + pn.color + ');--fct:var(--' + pn.color + '-t)'});
+      var pg = el('g', {class:'pin', 'data-scene':si, 'data-pi':pi, 'data-id':pn.id, tabindex:'-1', role:'button',
+        'aria-label':pn.n + ' ' + UU('pinWord') + ' — ' + pn.short, style:'--fc:var(--' + pn.color + ');--fct:var(--' + pn.color + '-t)'});
       pg._meta = {c: c, ldx: pn.ldx, ldy: pn.ldy, la: pn.la || 'middle'};
       pg.appendChild(el('circle', {class:'hit'}));
       pg.appendChild(el('line', {class:'leader'}));
@@ -1155,56 +1420,81 @@ function renderLegend(S){
   S.legend.forEach(function(l){
     h += '<span class="li ' + l[0] + '" style="--fc:var(--' + l[0] + ')"><i class="sw"></i>' + l[1] + '</span>';
   });
-  $('#legend').innerHTML = h + '<button type="button" class="lg-x" id="lgX" aria-label="범례 숨기기" title="범례 숨기기">✕</button>';
+  $('#legend').innerHTML = h + '<button type="button" class="lg-x" id="lgX" aria-label="' + esc(UU('legendHide')) + '" title="' + esc(UU('legendHide')) + '">✕</button>';
   var lx = document.getElementById('lgX');
   if (lx) lx.addEventListener('click', function(){ try { document.dispatchEvent(new CustomEvent('rome:legend-x')); } catch (e) {} });
 }
 function examBox(label, t){ return '<div class="exam"><span>' + label + '</span><p>' + t + '</p></div>'; }
 function titleHtml(t){ var p = String(t).split(' — '); if (p.length < 2) return t; return p.map(function(x, i){ return '<span class="tseg">' + x + (i < p.length - 1 ? ' —' : '') + '</span>'; }).join(' '); }
 function pinbar(S, sel){
-  var h = '<div class="pinbar" role="group" aria-label="이 장면의 핀">';
-  h += '<button type="button" class="pchip' + (sel ? '' : ' on') + '" data-id="">개요</button>';
+  var h = '<div class="pinbar" role="group" aria-label="' + esc(UI('pinbarAria')) + '">';
+  h += '<button type="button" class="pchip' + (sel ? '' : ' on') + '" data-id="">' + esc(UI('overview')) + '</button>';
   S.pins.forEach(function(p){
     h += '<button type="button" class="pchip' + (sel === p.id ? ' on' : '') + '" data-id="' + p.id + '"><b>' + p.n + '</b>' + p.short + '</button>';
   });
   return h + '</div>';
 }
+/* 보조 자막(이중 자막, #40990) — 메인 자막 아래 작고 부드러운 톤으로 같은 장면 해설을 한 번 더 */
+function subCaptionHtml(S, p){
+  if (!S) return '';
+  var L = esc(I18N.cap2 || '');
+  var t = UI, h = '';
+  if (!p){
+    h += '<div class="cap2-title">' + esc(S.title) + '</div>';
+    h += '<p class="cap2-lede">' + S.lede + '</p>';
+    if (S.points && S.points.length) h += '<ul class="cap2-pts">' + S.points.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    h += '<div class="cap2-exam"><b>' + esc(t('keyTakeaways')) + '</b> ' + S.exam + '</div>';
+    h += '<p class="cap2-link"><b>' + esc(t('next')) + '</b>' + S.link + '</p>';
+  } else {
+    h += '<div class="cap2-title">' + esc(p.name) + '</div>';
+    h += '<div class="cap2-meta">' + esc(t('year')) + ' ' + p.yearTxt + ' · ' + esc(t('place')) + ' ' + p.place + '</div>';
+    h += '<div class="cap2-exam"><b>' + esc(t('keyTakeaways')) + '</b> ' + p.exam + '</div>';
+    h += '<p class="cap2-link"><b>' + esc(t('next')) + '</b>' + p.link + '</p>';
+  }
+  return '<div class="cap2" lang="' + L + '">' + h + '</div>';
+}
 function renderCard(){
-  var S = SCENES[cur], h = '';
+  var S = cardScene(cur), h = '';
+  var S2 = (I18N.cap2 && I18N.cap2 !== (I18N.cap || I18N.ui)) ? mergedScene(cur, I18N.cap2) : null;
   if (!selPin){
-    h += '<div class="krow"><span class="kicker">장면 ' + S.no + ' / ' + N + ' · ' + (S.reg || '') + ' · ' + S.tagYear + '</span>'
+    h += '<div class="krow"><span class="kicker">' + esc(UI('scene')) + ' ' + S.no + ' / ' + N + ' · ' + (S.reg || '') + ' · ' + S.tagYear + '</span>'
        + '<span class="fchip" style="--fc:var(--' + S.tint + ')">' + S.chip + '</span></div>';
     h += '<h2 class="ctitle">' + titleHtml(S.title) + '</h2>';
     h += '<p class="lede">' + S.lede + '</p>';
     h += '<ul class="pts"><li>' + S.points.join('</li><li>') + '</li></ul>';
     h += '<dl class="facts">' + S.facts.map(function(f){ return '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>'; }).join('') + '</dl>';
-    h += examBox('핵심 정리', S.exam);
-    h += '<p class="link"><b>이어서</b>' + S.link + '</p>';
+    h += examBox(UI('keyTakeaways'), S.exam);
+    h += '<p class="link"><b>' + esc(UI('next')) + '</b>' + S.link + '</p>';
     if (S.quote){
-      h += '<button type="button" class="qbtn" id="quoteBtn" aria-pressed="false"><span aria-hidden="true">💬</span> 명대사 자막 미리 보기' + (S.quote.tag ? ' · ' + S.quote.tag : '') + '</button>';
+      h += '<button type="button" class="qbtn" id="quoteBtn" aria-pressed="false"><span aria-hidden="true">💬</span> ' + esc(UI('quotePreview')) + (S.quote.tag ? ' · ' + S.quote.tag : '') + '</button>';
     }
-    h += '<div class="taphint">지도의 번호 핀을 누르면 사건 설명이 열려요</div>';
+    h += '<div class="taphint">' + esc(UI('tapHint')) + '</div>';
     h += pinbar(S, null);
+    if (S2) h += subCaptionHtml(S2, null);
   } else {
     var p = null;
     S.pins.forEach(function(q){ if (q.id === selPin) p = q; });
     if (!p){ selPin = null; renderCard(); return; }
-    h += '<div class="krow"><span class="kicker">핵심 핀 ' + p.n + ' · ' + p.year + '</span>'
+    h += '<div class="krow"><span class="kicker">' + esc(UI('keyPin')) + ' ' + p.n + ' · ' + p.year + '</span>'
        + '<span class="fchip" style="--fc:var(--' + S.tint + ')">' + S.title + '</span></div>';
     h += '<h2 class="ctitle">' + titleHtml(p.name) + '</h2>';
     if (p.vs){
       var atk = p.vs.atk, def = p.vs['def'];
       h += '<div class="vs">'
-         + '<div class="vss" style="--fc:' + fc(atk.f) + '"><small>' + (FA[atk.f] ? FA[atk.f].n + ' · ' : '') + atk.role + '</small><b>' + atk.who + '</b></div>'
+         + '<div class="vss" style="--fc:' + fc(atk.f) + '"><small>' + (FA[atk.f] ? faName(atk.f, I18N.cap) + ' · ' : '') + atk.role + '</small><b>' + atk.who + '</b></div>'
          + '<svg class="vsa" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6H22M16 1l7 5-7 5" fill="none" stroke="' + fc(atk.f) + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-         + '<div class="vss" style="--fc:' + fc(def.f) + '"><small>' + (FA[def.f] ? FA[def.f].n + ' · ' : '') + def.role + '</small><b>' + def.who + '</b></div>'
+         + '<div class="vss" style="--fc:' + fc(def.f) + '"><small>' + (FA[def.f] ? faName(def.f, I18N.cap) + ' · ' : '') + def.role + '</small><b>' + def.who + '</b></div>'
          + '</div>';
     }
-    h += '<dl class="facts"><div><dt>연도</dt><dd>' + p.yearTxt + '</dd></div><div><dt>장소</dt><dd>' + p.place + '</dd></div>'
-       + '<div><dt>인물</dt><dd>' + p.people + '</dd></div></dl>';
-    h += examBox('핵심 정리', p.exam);
-    h += '<p class="link"><b>이어서</b>' + p.link + '</p>';
+    h += '<dl class="facts"><div><dt>' + esc(UI('year')) + '</dt><dd>' + p.yearTxt + '</dd></div><div><dt>' + esc(UI('place')) + '</dt><dd>' + p.place + '</dd></div>'
+       + '<div><dt>' + esc(UI('people')) + '</dt><dd>' + p.people + '</dd></div></dl>';
+    h += examBox(UI('keyTakeaways'), p.exam);
+    h += '<p class="link"><b>' + esc(UI('next')) + '</b>' + p.link + '</p>';
     h += pinbar(S, p.id);
+    if (S2){
+      var p2 = null; S2.pins.forEach(function(q){ if (q.id === selPin) p2 = q; });
+      if (p2) h += subCaptionHtml(S2, p2);
+    }
   }
   var card = $('#card');
   card.innerHTML = h;
@@ -1295,11 +1585,11 @@ function setScene(i, opts){
   i = Math.max(0, Math.min(N - 1, i));
   if (i === cur){ if (opts.reveal) revealCard(); return; }
   cur = i; selPin = null;
-  var S = SCENES[i];
+  var S = mergedScene(i, I18N.ui);
   $('#headline').textContent = S.headline;
   $('#topNo').textContent = S.no;
   $('#topYear').textContent = S.year;
-  $('#tagNo').textContent = '장면 ' + S.no + ' / ' + N + ' · ' + (S.reg || '');
+  $('#tagNo').textContent = UU('scene') + ' ' + S.no + ' / ' + N + ' · ' + (S.reg || '');
   $('#tagNm').textContent = S.tagYear;
   renderFlow(i);
   applyMap(S);
@@ -1569,7 +1859,7 @@ function showSpeech(on){
   sb.setAttribute('aria-hidden', on ? 'false' : 'true');
 }
 function toggleQuotePreview(){
-  var S = SCENES[cur]; if (!S.quote) return;
+  var S = cardScene(cur); if (!S.quote) return;
   if (sPreview){ hideSpeech(true); return; }
   renderSpeech(S);
   sPreview = true; showSpeech(true);
@@ -1587,7 +1877,7 @@ function speechEndedFade(){
   }
 }
 function speechTick(){
-  var S = SCENES[cur];
+  var S = cardScene(cur);
   if (!S || !S.quote || sPreview) return;
   var q = S.quote, sb = $('#speechBar');
   var playingThis = (dPlayingEra === cur && dAudio && !dAudio.paused && !dAudio.ended);
@@ -1662,10 +1952,10 @@ function wideRender(){
     wp.setAttribute('aria-pressed', st === 'playing' ? 'true' : 'false');
     wp.setAttribute('aria-label', st === 'playing' ? '음성 설명 정지' : '음성 설명 재생');
     wp.querySelector('.wi').textContent = st === 'playing' ? '⏸' : '▶';
-    wp.querySelector('.wl').textContent = st === 'playing' ? '정지' : '재생';
+    wp.querySelector('.wl').textContent = st === 'playing' ? UU('wideStop') : UU('widePlay');
   }
   var wr = document.getElementById('wideRateBtn');
-  if (wr){ wr.innerHTML = rateLabel(dRate) + ' <span class="wl">배속</span>'; wr.setAttribute('aria-label', '재생 속도 ' + rateLabel(dRate) + ' — 누르면 다음 배속'); }
+  if (wr){ wr.innerHTML = rateLabel(dRate) + ' <span class="wl">' + esc(UU('wideRate')) + '</span>'; wr.setAttribute('aria-label', '재생 속도 ' + rateLabel(dRate) + ' — 누르면 다음 배속'); }
 }
 function wideRestart(){
   if (!wideBar) return;
@@ -1736,7 +2026,38 @@ try { var s = parseInt(sessionStorage.getItem('rome.scene'), 10); if (!isNaN(s) 
 setScene(start);
 fitLayout();
 setTimeout(fitLayout, 120);
-window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; } };
+function refreshAllContent(){
+  refreshLabelTexts(); refreshChromeTexts(); refreshPinTexts(); refreshArrowTexts(); refreshSealabTexts();
+  if (cur >= 0){
+    var S = mergedScene(cur, I18N.ui);
+    $('#headline').textContent = S.headline;
+    $('#tagNo').textContent = UU('scene') + ' ' + S.no + ' / ' + N + ' · ' + (S.reg || '');
+    $('#tagNm').textContent = S.tagYear;
+    applyLabels(S); renderLegend(S);
+    renderCard();
+    var sb = $('#speechBar'); if (sb && sb.classList.contains('on')) renderSpeech(cardScene(cur));
+  }
+  var mapEl = $('#map'); if (mapEl) mapEl.setAttribute('aria-label', UU('mapAria'));
+  try { wideRender(); } catch (e) {}
+  try { layoutSymbols((SCENES[Math.max(0, cur)] && SCENES[Math.max(0, cur)].vb ? SCENES[Math.max(0, cur)].vb[2] : 860) / 860); } catch (e) {}
+}
+window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; },
+  scene: function(i, langCode){ return mergedScene(i, langCode); },
+  ui: function(k, langCode){ return uiText(k, langCode); },
+  state: function(){ return { ui:I18N.ui, cap:I18N.cap, cap2:I18N.cap2 }; },
+  setI18n: function(opt){
+    opt = opt || {};
+    if (opt.packs !== undefined) I18N.packs = opt.packs;
+    if (opt.ui !== undefined) I18N.ui = opt.ui || 'ko';
+    if (opt.cap !== undefined) I18N.cap = opt.cap || I18N.ui || 'ko';
+    if (opt.cap2 !== undefined) I18N.cap2 = opt.cap2 || '';
+    refreshAllContent();
+    root.classList.remove('i18n-pending');
+  },
+  rerenderCard: function(){
+    renderCard();
+    var sb = $('#speechBar'); if (sb && sb.classList.contains('on')) renderSpeech(cardScene(cur));
+  } };
 })();
 </script>
 <script src="assets/map-ux.js" defer></script>
@@ -1765,12 +2086,16 @@ ready(function(){
   var LS_LANG = 'usan_lang';
   var LS_POS_TL = 'usannote_pos_timeline_v1';
   var LS_POS_VOC = 'usannote_pos_vocab_v1';
-  var LS_POS_TG = 'usannote_pos_toggles_v1';
+  var LS_POS_TG = 'usannote_pos_toggles_v2';
   var LS_VOC = 'usannote_vocab_v1';
   var LS_VOC_ON = 'usannote_vocab_on';
   var LS_VOC_OP = 'usannote_vocab_opacity';
   var LS_TL_ON = 'usannote_map_timeline_on';
   var LS_TL_OP = 'usannote_map_timeline_opacity';
+  var LS_CAP_ON = 'usannote_toggle_caption_v1';
+  var LS_CAP_LANG = 'usannote_caption_lang_v1';
+  var LS_CAP_LANG2 = 'usannote_caption_lang2_v1';
+  var LS_LAYOUT = 'usannote_rome_layout_v1';
 
   /* ───── 장면별 핵심 용어 (정확한 한국사/세계사 한 줄 뜻풀이) ───── */
   var GLOSS = {
@@ -1896,6 +2221,32 @@ ready(function(){
       tgAria:'切换时间轴、词汇表与图例显示', tgName:'切换开关', dragHint:'', lgName:'图例', lgCloseAria:'隐藏图例', lgOffToast:'已隐藏图例 — 可用切换开关再次开启', lgOnToast:'图例 显示 ON',
       searchPh:'搜索词汇', addWord:'+ 添加', termPh:'词汇', defPh:'意思（一行）', saveLbl:'保存', cancelLbl:'取消', editAria:'编辑词汇', noResult:'没有找到结果', selNotInDict:'词汇表中没有这个词 — 可用 ☆ 收藏或搜索', wikiLbl:'维基百科', googleLbl:'Google 搜索', selPopAria:'选中的词汇' }
   };
+  (function addT(){
+    var add = {
+      ko: { capName:'자막', capOnToast:'자막 표시 ON', capOffToast:'자막 표시 OFF', capLangLbl:'자막 언어', capLang2Lbl:'보조 자막', capNone:'없음', capFollow:'UI 언어와 같음', reportErr:'오류 제보', tgAria:'연표·단어집·범례·자막 표시 전환',
+            layoutAria:'화면 순서', layoutTitle:'화면 순서', layoutNote:'세로 화면에서 연표·지도·설명의 순서를 바꿔요.',
+            layoutNames:['연표 → 지도 → 설명','지도 → 연표 → 설명','설명 → 연표 → 지도'], layoutToast:'화면 순서를 바꿨어요', brand:'우산노트',
+            langSection:'UI·지도 언어', capSection:'자막' },
+      en: { capName:'Captions', capOnToast:'Captions ON', capOffToast:'Captions OFF', capLangLbl:'Caption language', capLang2Lbl:'Second captions', capNone:'None', capFollow:'Same as UI', reportErr:'Report an error', tgAria:'Toggle timeline, glossary, legend and captions',
+            layoutAria:'Layout order', layoutTitle:'Layout order', layoutNote:'Change the order of timeline, map and text in portrait.',
+            layoutNames:['Timeline → Map → Text','Map → Timeline → Text','Text → Timeline → Map'], layoutToast:'Layout order changed', brand:'Usan Note',
+            langSection:'UI · map language', capSection:'Captions' },
+      ja: { capName:'字幕', capOnToast:'字幕 表示 ON', capOffToast:'字幕 表示 OFF', capLangLbl:'字幕の言語', capLang2Lbl:'補助字幕', capNone:'なし', capFollow:'UI言語と同じ', reportErr:'誤りを報告', tgAria:'年表・用語集・凡例・字幕の表示切替',
+            layoutAria:'表示順', layoutTitle:'表示順', layoutNote:'縦画面で年表・地図・解説の順番を変えます。',
+            layoutNames:['年表 → 地図 → 解説','地図 → 年表 → 解説','解説 → 年表 → 地図'], layoutToast:'表示順を変えました', brand:'Usan Note',
+            langSection:'UI・地図の言語', capSection:'字幕' },
+      'zh-TW': { capName:'字幕', capOnToast:'字幕 顯示 ON', capOffToast:'字幕 顯示 OFF', capLangLbl:'字幕語言', capLang2Lbl:'輔助字幕', capNone:'無', capFollow:'與 UI 語言相同', reportErr:'回報錯誤', tgAria:'切換時間軸、詞彙表、圖例與字幕顯示',
+            layoutAria:'版面順序', layoutTitle:'版面順序', layoutNote:'直向畫面可調整時間軸、地圖與解說的順序。',
+            layoutNames:['時間軸 → 地圖 → 解說','地圖 → 時間軸 → 解說','解說 → 時間軸 → 地圖'], layoutToast:'已更改版面順序', brand:'Usan Note',
+            langSection:'UI・地圖語言', capSection:'字幕' },
+      'zh-CN': { capName:'字幕', capOnToast:'字幕 显示 ON', capOffToast:'字幕 显示 OFF', capLangLbl:'字幕语言', capLang2Lbl:'辅助字幕', capNone:'无', capFollow:'与 UI 语言相同', reportErr:'报告错误', tgAria:'切换时间轴、词汇表、图例与字幕显示',
+            layoutAria:'版面顺序', layoutTitle:'版面顺序', layoutNote:'竖屏时可调整时间轴、地图与解说的顺序。',
+            layoutNames:['时间轴 → 地图 → 解说','地图 → 时间轴 → 解说','解说 → 时间轴 → 地图'], layoutToast:'已更改版面顺序', brand:'Usan Note',
+            langSection:'UI·地图语言', capSection:'字幕' }
+    };
+    Object.keys(add).forEach(function(k){ if (!T[k]) return; for (var kk in add[k]) T[k][kk] = add[k][kk]; });
+    ['ko','en','ja','zh-TW','zh-CN'].forEach(function(k){ T[k].transNote = ''; });
+  })();
   var lang = 'ko';
   function T_(){ return T[lang] || T.ko; }
 
@@ -1925,6 +2276,17 @@ ready(function(){
   var selWiki = document.getElementById('selWiki');
   var selGoogle = document.getElementById('selGoogle');
   var tgPill = document.getElementById('tgPill');
+  var tgCap = document.getElementById('tgCap');
+  var tlOrder = document.getElementById('tlOrder');
+  var layoutPop = document.getElementById('layoutPop');
+  var layoutList = document.getElementById('layoutList');
+  var layoutTitleEl = document.getElementById('layoutTitle');
+  var layoutNoteEl = document.getElementById('layoutNote');
+  var footLbl = document.getElementById('footLbl');
+  var sideEl = $('.side');
+  var zgIn = document.getElementById('zgIn'), zgOut = document.getElementById('zgOut'), zgVal = document.getElementById('zgVal'),
+      zgTrack = document.getElementById('zgTrack'), zgFill = document.getElementById('zgFill'), zgKnob = document.getElementById('zgKnob');
+  var capLangSel = document.getElementById('capLangSel'), capLang2Sel = document.getElementById('capLang2Sel');
   var goldenChip = document.getElementById('goldChip');
   var chipTitle = document.getElementById('chipTitle');
   var chipSub = document.getElementById('chipSub');
@@ -1952,11 +2314,26 @@ ready(function(){
   var tlOn = !root.classList.contains('ux-tl-off');
   var tlOp = 100;
   try { var so = parseInt(localStorage.getItem(LS_TL_OP), 10); if (!isNaN(so) && so >= 25 && so <= 100) tlOp = so; } catch (e) {}
+  /* 단어집은 첫 화면(페이지 진입)마다 항상 OFF — 사용자가 스위치를 켜거나 선택 ☆ 를 눌렀을 때만 열린다 (#40683) */
   var vocOn = false, vocOp = 100;
-  try { if (localStorage.getItem(LS_VOC_ON) === '1') vocOn = true; var vo = parseInt(localStorage.getItem(LS_VOC_OP), 10); if (!isNaN(vo) && vo >= 25 && vo <= 100) vocOp = vo; } catch (e) {}
+  try { var vo = parseInt(localStorage.getItem(LS_VOC_OP), 10); if (!isNaN(vo) && vo >= 25 && vo <= 100) vocOp = vo; } catch (e) {}
   var tlOpen = false;
   var legendOn = true;
   try { if (localStorage.getItem('usannote_legend_on') === '0') legendOn = false; } catch (e) {}
+  var captionOn = true;
+  try { if (localStorage.getItem(LS_CAP_ON) === '0') captionOn = false; } catch (e) {}
+  var capLangPref = '', capLang2Pref = '';
+  try { capLangPref = localStorage.getItem(LS_CAP_LANG) || ''; } catch (e) {}
+  try { capLang2Pref = localStorage.getItem(LS_CAP_LANG2) || ''; } catch (e) {}
+  var ORDER_PRESETS = { a: ['tl','map','card'], b: ['map','tl','card'], c: ['card','tl','map'] };
+  var order = ['tl','map','card'];
+  try {
+    var soL = localStorage.getItem(LS_LAYOUT) || '';
+    if (ORDER_PRESETS[soL]) order = ORDER_PRESETS[soL].slice();
+    else if (soL && soL.split(',').sort().join(',') === 'card,map,tl') order = soL.split(',');
+  } catch (e) {}
+  var flowNow = false;
+  var PACKS = null, PACKS_P = null;
 
   /* ───── 유틸 ───── */
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
@@ -1979,77 +2356,119 @@ ready(function(){
   function effLand(){ return root.classList.contains('ux-land') ? !physLand() : physLand(); }
   function isFs(){ return root.classList.contains('ux-fs'); }
   function dockH(){ var d = document.getElementById('dock'); return d ? d.offsetHeight : 56; }
+  /* ── 강제 가로 회전(#40899): 모든 오버레이가 회전 스테이지(#landWrap) 안에서 같은 좌표계를 쓴다 ── */
+  function isLand(){ return root.classList.contains('ux-fs') && root.classList.contains('ux-land'); }
+  function VW(){ return isLand() ? window.innerHeight : window.innerWidth; }
+  function VH(){ return isLand() ? window.innerWidth : window.innerHeight; }
+  function stageRect(el){
+    var r = el.getBoundingClientRect();
+    if (!isLand()) return { left:r.left, top:r.top, right:r.right, bottom:r.bottom, width:r.width, height:r.height };
+    var vw = window.innerWidth;
+    return { left:r.top, top:vw - r.left - r.width, right:r.top + r.height, bottom:vw - r.left, width:r.height, height:r.width };
+  }
+  function stagePoint(e){
+    if (!isLand()) return { x:e.clientX, y:e.clientY };
+    return { x:e.clientY, y:window.innerWidth - e.clientX };
+  }
+  function isFlow(){
+    if (isFs()) return false;
+    if (body.classList.contains('wide') || body.classList.contains('big')) return false;
+    return window.innerWidth < 960 && window.innerHeight >= window.innerWidth;
+  }
 
   /* ───── 기본 위치 계산 ───── */
   function timelineDefault(){
-    var vw = window.innerWidth, vh = window.innerHeight;
+    var vw = VW(), vh = VH();
     if (isFs()){
-      var cb = goldenChip.getBoundingClientRect();
+      var cb = stageRect(goldenChip);
       var top = (cb.height > 4 ? cb.bottom : 60) + 10;
-      if (vw < 560){ var tr = tgPill.getBoundingClientRect(); if (tr.height > 4) top = Math.max(top, tr.bottom + 10); }
+      var tr = stageRect(tgPill);
+      /* 회전(가로) 중: 알약이 연표 1줄 바와 겹치지 않게 안전 여백 (#40899) */
+      if (tr.height > 4 && tr.top < top + 70 && tr.left < 18 + Math.min(430, vw - 36)) top = Math.max(top, tr.bottom + 10);
+      if (vw < 560 && tr.height > 4) top = Math.max(top, tr.bottom + 10);
       return { left: 18, top: Math.max(70, top), width: Math.min(430, vw - 36) };
     }
-    var hb = $('.top').getBoundingClientRect().bottom;
+    var hb = stageRect($('.top')).bottom;
     if (vw >= 960){
-      var b = $('.board').getBoundingClientRect(), s = $('.side').getBoundingClientRect();
-      return { left: b.left, top: hb + 8, width: Math.max(360, Math.min(820, s.left - 16 - b.left)) };
+      var b = stageRect($('.board')), s2 = stageRect($('.side'));
+      return { left: b.left, top: hb + 8, width: Math.max(360, Math.min(820, s2.left - 16 - b.left)) };
     }
     if (vw > vh) return { left: 8, top: hb + 6, width: Math.min(430, vw - 16) };
     return { left: 8, top: hb + 6, width: vw - 16 };
   }
   function vocabDefault(w, h){
-    var vw = window.innerWidth, vh = window.innerHeight, dh = dockH();
+    var vw = VW(), vh = VH(), dh = dockH();
     if (isFs()){
       var side = goldSide.offsetWidth || 96;
       if (vw > vh) return { left: Math.max(18, vw - side - 30 - w), top: 74 };
-      var lh = (legendOn && legendEl ? legendEl.getBoundingClientRect().height + 8 : 0);
+      var lh = (legendOn && legendEl ? stageRect(legendEl).height + 8 : 0);
       return { left: 18, top: Math.max(80, vh - dh - 14 - lh - h) };
     }
     if (vw >= 960) return { left: vw - 24 - w, top: Math.max(70, vh - dh - 16 - h) };
-    var hb = $('.top').getBoundingClientRect().bottom;
+    var hb = stageRect($('.top')).bottom;
     if (vw > vh) return { left: Math.max(8, vw - 8 - w), top: hb + 6 };
-    var mb = mapbox.getBoundingClientRect();
+    var mb = stageRect(mapbox);
     return { left: Math.max(8, vw - 8 - w), top: Math.max(60, mb.bottom + 8) };
   }
   function toggleDefault(w, h){
-    var vw = window.innerWidth, vh = window.innerHeight, dh = dockH();
+    var vw = VW(), vh = VH(), dh = dockH();
     if (isFs()){
       if (vw < 560){
-        var cb = goldenChip.getBoundingClientRect();
+        var cb = stageRect(goldenChip);
         if (cb.height > 4) return { left: Math.max(8, vw - 12 - w), top: cb.bottom + 10 };
       }
-      return { left: Math.max(8, vw - 12 - w), top: 18 };
+      return { left: Math.max(8, Math.round((vw - w) / 2)), top: 18 };
     }
     if (vw >= 960) return { left: vw - 18 - w, top: 56 };
-    return { left: Math.max(8, vw - 8 - w), top: Math.max(60, vh - dh - 10 - h) };
+    /* 세로 일반 모드: 하단 독 바로 위 컴팩트 중앙 (#40733-3) */
+    return { left: Math.round((vw - w) / 2), top: Math.max(56, vh - dh - 6 - h) };
+  }
+  function pillPad(){
+    if (isFs() || body.classList.contains('wide') || body.classList.contains('big')) return 0;
+    if (window.innerWidth >= 960 || body.classList.contains('collapsed')) return 0;
+    return tgPill.offsetHeight + 8;
   }
   function updateSpacer(){
     var show = tlOn && !isFs();
-    spacer.style.height = show ? (timelinePanel.offsetHeight + 8) + 'px' : '0px';
+    var ph = timelinePanel.offsetHeight;
+    var hpx = 0;
+    if (show) hpx = isFlow() ? ph : ph + 8;
+    if (spacer){
+      spacer.style.height = Math.max(0, Math.round(hpx)) + 'px';
+      spacer.style.marginBottom = '-10px';
+    }
+    root.style.setProperty('--tg-pad', (pillPad()) + 'px');
+  }
+  function fitPillWidth(vw){
+    tgPill.classList.remove('tg-grid');
+    if (tgPill.offsetWidth > vw - 12) tgPill.classList.add('tg-grid');
   }
   function layoutPanels(){
-    var vw = window.innerWidth, vh = window.innerHeight;
-    /* 1) 전용 토글 스위치 알약 (세로 전체화면에선 제목 박스 아래 → 연표는 그 아래) */
+    var vw = VW(), vh = VH();
+    var flow = isFlow();
+    fitPillWidth(vw);
+    /* 1) 전용 토글 스위치 알약 */
     var tgw = tgPill.offsetWidth, tgh = tgPill.offsetHeight;
     var gd = toggleDefault(tgw, tgh);
     var gp = getPos(LS_POS_TG), gL, gT;
     if (gp){ gL = clamp(gp.left, 4, Math.max(4, vw - tgw - 4)); gT = clamp(gp.top, 4, Math.max(4, vh - tgh - 4)); }
     else { gL = gd.left; gT = gd.top; }
     tgPill.style.left = Math.round(gL) + 'px'; tgPill.style.top = Math.round(gT) + 'px';
-    /* 2) 연표 */
-    var td = timelineDefault();
-    timelinePanel.style.width = Math.round(td.width) + 'px';
-    var tw = timelinePanel.offsetWidth, th = timelinePanel.offsetHeight;
-    var tp = getPos(LS_POS_TL), tL, tT;
-    if (tp){ tL = clamp(tp.left, 4, Math.max(4, vw - tw - 4)); tT = clamp(tp.top, 4, Math.max(4, vh - th - 4)); }
-    else { tL = td.left; tT = td.top; }
-    timelinePanel.style.left = Math.round(tL) + 'px'; timelinePanel.style.top = Math.round(tT) + 'px';
+    /* 2) 연표 — 세로 일반 모드(flow)에서는 CSS 가 문서 흐름에 배치하므로 좌표를 만지지 않는다 */
+    if (!flow){
+      var td = timelineDefault();
+      timelinePanel.style.width = Math.round(td.width) + 'px';
+      var tw = timelinePanel.offsetWidth, th = timelinePanel.offsetHeight;
+      var tp = getPos(LS_POS_TL), tL, tT;
+      if (tp){ tL = clamp(tp.left, 4, Math.max(4, vw - tw - 4)); tT = clamp(tp.top, 4, Math.max(4, vh - th - 4)); }
+      else { tL = td.left; tT = td.top; }
+      timelinePanel.style.left = Math.round(tL) + 'px'; timelinePanel.style.top = Math.round(tT) + 'px';
+    }
     /* 3) 단어집 */
     var vp = getPos(LS_POS_VOC);
+    var mb = stageRect(mapbox);
     if (!isFs() && vw < 960 && vh > vw && !vp){
-      /* 일반 세로 화면: 지도 아래 ~ 토글 위 공간에 맞춰 본문 높이 제한(내부 스크롤) */
-      var mbr = mapbox.getBoundingClientRect();
-      var avail = vh - dockH() - 10 - 46 - 10 - (mbr.bottom + 8);
+      var avail = vh - dockH() - 10 - 46 - 10 - (mb.bottom + 8);
       vocBody.style.maxHeight = Math.round(clamp(avail - 56, 92, 320)) + 'px';
     } else {
       vocBody.style.maxHeight = '';
@@ -2070,46 +2489,206 @@ ready(function(){
     layRaf = requestAnimationFrame(function(){ layRaf = 0; layoutPanels(); });
   }
 
-  /* ───── 드래그 ───── */
+  /* ───── 자석 스냅 가이드 (#40703) ───── */
+  var snapGuideEl = null;
+  function snapParent(){ return isLand() ? (document.getElementById('landWrap') || body) : body; }
+  function ensureGuide(){
+    var par = snapParent();
+    if (!snapGuideEl){ snapGuideEl = document.createElement('div'); snapGuideEl.className = 'snap-guide'; snapGuideEl.setAttribute('aria-hidden', 'true'); }
+    if (snapGuideEl.parentNode !== par) par.appendChild(snapGuideEl);
+    return snapGuideEl;
+  }
+  function hideGuide(){ if (snapGuideEl) snapGuideEl.classList.remove('on'); }
+  var SNAP_T = 18;
+  function snapFor(panel, nx, ny){
+    var pw = panel.offsetWidth, ph = panel.offsetHeight, W = VW(), H = VH(), dh = dockH();
+    var xs = [8, Math.round((W - pw) / 2), W - pw - 8];
+    var ys = [54, Math.round((H - ph) / 2), H - dh - 8 - ph];
+    var bx = nx, by = ny, hit = false, best = SNAP_T + 1, bi = -1, d, i;
+    for (i = 0; i < xs.length; i++){ d = Math.abs(nx - xs[i]); if (d < best && d <= SNAP_T){ best = d; bi = i; } }
+    if (bi >= 0){ bx = clamp(xs[bi], 4, Math.max(4, W - pw - 4)); hit = true; }
+    best = SNAP_T + 1; bi = -1;
+    for (i = 0; i < ys.length; i++){ d = Math.abs(ny - ys[i]); if (d < best && d <= SNAP_T){ best = d; bi = i; } }
+    if (bi >= 0){ by = clamp(ys[bi], 4, Math.max(4, H - ph - 4)); hit = true; }
+    return hit ? { x: bx, y: by } : null;
+  }
+  function showGuideAt(panel, sg){
+    var g = ensureGuide();
+    g.style.left = sg.x + 'px'; g.style.top = sg.y + 'px';
+    g.style.width = panel.offsetWidth + 'px'; g.style.height = panel.offsetHeight + 'px';
+    g.classList.add('on');
+  }
+
+  /* ───── 드래그 (연표·단어집 플로팅 패널 — 전체화면·가로에서 자유 이동 + 자석 스냅) ───── */
   function makeDrag(panel, handle, key, label){
     var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, lastTap = 0, lx = 0, ly = 0;
     handle.addEventListener('pointerdown', function(e){
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (e.target && e.target.closest && e.target.closest('button, input, a, select, label')) return;
       dragging = true; pid = e.pointerId; moved = false;
-      var r = panel.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; ox = r.left; oy = r.top;
+      var r = stageRect(panel); var pt = stagePoint(e); sx = pt.x; sy = pt.y; ox = r.left; oy = r.top;
       try { handle.setPointerCapture(pid); } catch (err) {}
       panel.classList.add('dragging');
       e.stopPropagation();
     });
     handle.addEventListener('pointermove', function(e){
       if (!dragging || e.pointerId !== pid) return;
-      var dx = e.clientX - sx, dy = e.clientY - sy;
+      var pt = stagePoint(e); var dx = pt.x - sx, dy = pt.y - sy;
       if (!moved && Math.hypot(dx, dy) < 5) return;
       moved = true;
       var pw = panel.offsetWidth, ph = panel.offsetHeight;
-      var nx = clamp(ox + dx, 4, Math.max(4, window.innerWidth - pw - 4));
-      var ny = clamp(oy + dy, 4, Math.max(4, window.innerHeight - ph - 4));
+      var nx = clamp(ox + dx, 4, Math.max(4, VW() - pw - 4));
+      var ny = clamp(oy + dy, 4, Math.max(4, VH() - ph - 4));
+      var sg = snapFor(panel, nx, ny);
+      if (sg){ nx = sg.x; ny = sg.y; showGuideAt(panel, sg); } else hideGuide();
       panel.style.left = Math.round(nx) + 'px'; panel.style.top = Math.round(ny) + 'px';
     });
     function end(e){
       if (!dragging || (e.pointerId !== undefined && e.pointerId !== pid)) return;
       dragging = false; pid = null; panel.classList.remove('dragging');
       try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
-      if (moved){ savePos(key, parseFloat(panel.style.left), parseFloat(panel.style.top)); }
-      else {
-        var now = Date.now();
-        if (now - lastTap < 330 && Math.hypot(e.clientX - lx, e.clientY - ly) < 32){
+      hideGuide();
+      if (moved){
+        panel.style.transition = 'left .16s ease, top .16s ease';
+        setTimeout(function(){ panel.style.transition = ''; }, 220);
+        savePos(key, parseFloat(panel.style.left), parseFloat(panel.style.top));
+        resetIdle();
+      } else {
+        var pt = stagePoint(e); var now = Date.now();
+        if (now - lastTap < 330 && Math.hypot(pt.x - lx, pt.y - ly) < 32){
           lastTap = 0; clearPos(key); layoutPanels(); showToast(T_().resetToast);
-        } else { lastTap = now; lx = e.clientX; ly = e.clientY; }
+        } else { lastTap = now; lx = pt.x; ly = pt.y; }
       }
     }
     handle.addEventListener('pointerup', end);
     handle.addEventListener('pointercancel', end);
   }
-  makeDrag(timelinePanel, tlTop, LS_POS_TL, 'timeline');
+
+  /* ───── 연표 드래그: 세로 일반 모드(flow)에선 문서 흐름 안에서 순서를 바꾸고(#40733-1), 그 밖(전체화면·가로)에선 자유 플로팅 ───── */
+  function blockEls(){ return { tl: tlSpacer, map: document.querySelector('.stage-col'), card: sideEl }; }
+  function reorderByPointer(py){
+    if (!isFlow()) return;
+    var els = blockEls();
+    var without = order.filter(function(k){ return k !== 'tl'; });
+    var pos = 0;
+    without.forEach(function(k){
+      var r = els[k] ? stageRect(els[k]) : null;
+      if (r && r.height > 0 && py > r.top + r.height / 2) pos++;
+    });
+    var no = without.slice(); no.splice(pos, 0, 'tl');
+    if (no.join(',') !== order.join(',')){ order = no; applyOrder(false); }
+  }
+  function initTimelineDrag(){
+    var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false, lastTap = 0, lx = 0, ly = 0, flowDrag = false;
+    tlTop.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('button, input, a, select, label')) return;
+      dragging = true; pid = e.pointerId; moved = false; flowDrag = isFlow();
+      var pt = stagePoint(e); sx = pt.x; sy = pt.y;
+      var r = stageRect(timelinePanel); ox = r.left; oy = r.top;
+      try { tlTop.setPointerCapture(pid); } catch (err) {}
+      e.stopPropagation();
+    });
+    tlTop.addEventListener('pointermove', function(e){
+      if (!dragging || e.pointerId !== pid) return;
+      var pt = stagePoint(e); var dx = pt.x - sx, dy = pt.y - sy;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      if (flowDrag){
+        if (!moved){ moved = true; timelinePanel.classList.add('dragging'); root.classList.add('rome-ordering'); }
+        reorderByPointer(pt.y);
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
+      moved = true;
+      timelinePanel.classList.add('dragging');
+      var pw = timelinePanel.offsetWidth, ph = timelinePanel.offsetHeight;
+      var nx = clamp(ox + dx, 4, Math.max(4, VW() - pw - 4));
+      var ny = clamp(oy + dy, 4, Math.max(4, VH() - ph - 4));
+      var sg = snapFor(timelinePanel, nx, ny);
+      if (sg){ nx = sg.x; ny = sg.y; showGuideAt(timelinePanel, sg); } else hideGuide();
+      timelinePanel.style.left = Math.round(nx) + 'px'; timelinePanel.style.top = Math.round(ny) + 'px';
+    });
+    function end(e){
+      if (!dragging || (e.pointerId !== undefined && e.pointerId !== pid)) return;
+      dragging = false; pid = null; timelinePanel.classList.remove('dragging'); root.classList.remove('rome-ordering');
+      try { tlTop.releasePointerCapture(e.pointerId); } catch (err) {}
+      hideGuide();
+      if (moved){
+        if (flowDrag){ saveOrder(); showToast(T_().layoutToast); }
+        else {
+          timelinePanel.style.transition = 'left .16s ease, top .16s ease';
+          setTimeout(function(){ timelinePanel.style.transition = ''; }, 220);
+          savePos(LS_POS_TL, parseFloat(timelinePanel.style.left), parseFloat(timelinePanel.style.top));
+          resetIdle();
+        }
+      } else {
+        var pt = stagePoint(e); var now = Date.now();
+        if (!flowDrag && now - lastTap < 330 && Math.hypot(pt.x - lx, pt.y - ly) < 32){
+          lastTap = 0; clearPos(LS_POS_TL); layoutPanels(); showToast(T_().resetToast);
+        } else { lastTap = now; lx = pt.x; ly = pt.y; }
+      }
+    }
+    tlTop.addEventListener('pointerup', end);
+    tlTop.addEventListener('pointercancel', end);
+  }
+
+  /* ───── 토글 알약 드래그 (#40961): 알약 어디를 잡아도 6px 임계값 — 그 아래면 스위치 클릭, 넘으면 1:1 드래그 ───── */
+  var suppressPillClick = false, pillLastGripTap = 0;
+  function initPillDrag(){
+    if (!tgPill) return;
+    var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
+    tgPill.addEventListener('pointerdown', function(e){
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      dragging = true; pid = e.pointerId; moved = false;
+      var pt = stagePoint(e); sx = pt.x; sy = pt.y;
+      var r = stageRect(tgPill); ox = r.left; oy = r.top;
+    });
+    tgPill.addEventListener('pointermove', function(e){
+      if (!dragging || e.pointerId !== pid) return;
+      var pt = stagePoint(e); var dx = pt.x - sx, dy = pt.y - sy;
+      if (!moved && Math.hypot(dx, dy) < 6) return;
+      if (!moved){
+        moved = true; tgPill.classList.add('dragging');
+        try { tgPill.setPointerCapture(pid); } catch (err) {}
+      }
+      var pw = tgPill.offsetWidth, ph = tgPill.offsetHeight;
+      var nx = clamp(ox + dx, 4, Math.max(4, VW() - pw - 4));
+      var ny = clamp(oy + dy, 4, Math.max(4, VH() - ph - 4));
+      var sg = snapFor(tgPill, nx, ny);
+      if (sg){ nx = sg.x; ny = sg.y; showGuideAt(tgPill, sg); } else hideGuide();
+      tgPill.style.left = Math.round(nx) + 'px'; tgPill.style.top = Math.round(ny) + 'px';
+      if (e.cancelable) e.preventDefault();
+    });
+    function end(e){
+      if (!dragging || (e.pointerId !== undefined && e.pointerId !== pid)) return;
+      dragging = false; pid = null; tgPill.classList.remove('dragging');
+      try { tgPill.releasePointerCapture(e.pointerId); } catch (err) {}
+      hideGuide();
+      if (moved){
+        suppressPillClick = true;
+        setTimeout(function(){ suppressPillClick = false; }, 140);
+        tgPill.style.transition = 'left .16s ease, top .16s ease';
+        setTimeout(function(){ tgPill.style.transition = ''; }, 220);
+        savePos(LS_POS_TG, parseFloat(tgPill.style.left), parseFloat(tgPill.style.top));
+        resetIdle();
+      } else {
+        var grip = e.target && e.target.closest ? e.target.closest('.tg-grip') : null;
+        if (grip){
+          var now = Date.now();
+          if (now - pillLastGripTap < 340){ pillLastGripTap = 0; clearPos(LS_POS_TG); layoutPanels(); showToast(T_().resetToast); }
+          else pillLastGripTap = now;
+        }
+      }
+    }
+    tgPill.addEventListener('pointerup', end);
+    tgPill.addEventListener('pointercancel', end);
+    tgPill.addEventListener('click', function(e){
+      if (suppressPillClick){ e.preventDefault(); e.stopPropagation(); suppressPillClick = false; }
+    }, true);
+  }
   makeDrag(vocPanel, vocHead, LS_POS_VOC, 'vocab');
-  makeDrag(tgPill, tgPill, LS_POS_TG, 'toggles');
+  initTimelineDrag();
+  initPillDrag();
 
   /* ───── 연표 ON/OFF · 농도 ───── */
   function applyTl(){
@@ -2122,7 +2701,8 @@ ready(function(){
   function applyVoc(){
     root.classList.toggle('voc-on', vocOn); root.classList.toggle('voc-off', !vocOn);
     root.style.setProperty('--voc-op', (vocOp / 100).toFixed(2));
-    try { localStorage.setItem(LS_VOC_ON, vocOn ? '1' : '0'); localStorage.setItem(LS_VOC_OP, String(vocOp)); } catch (e) {}
+    /* 첫 화면(재진입)에서는 항상 OFF 로 시작하도록 ON 상태는 저장하지 않는다 (#40683) */
+    try { localStorage.setItem(LS_VOC_OP, String(vocOp)); } catch (e) {}
     if (opVoc){ opVoc.value = String(vocOp); } if (opVocVal) opVocVal.textContent = vocOp + '%';
     refreshLabels(); scheduleLayout();
   }
@@ -2148,17 +2728,139 @@ ready(function(){
   if (opTl) opTl.addEventListener('input', function(){ tlOp = clamp(parseInt(opTl.value, 10) || 100, 25, 100); applyTl(); });
   if (opVoc) opVoc.addEventListener('input', function(){ vocOp = clamp(parseInt(opVoc.value, 10) || 100, 25, 100); applyVoc(); });
 
+  /* ───── 자막(설명) ON/OFF (#40977) ───── */
+  function applyCaption(silent){
+    root.classList.toggle('cap-off', !captionOn);
+    try { localStorage.setItem(LS_CAP_ON, captionOn ? '1' : '0'); } catch (e) {}
+    if (sideEl){
+      if (!captionOn){
+        sideEl.style.overflow = 'hidden';
+        sideEl.style.transition = 'max-height .24s ease, opacity .2s ease';
+        sideEl.style.maxHeight = sideEl.scrollHeight + 'px';
+        requestAnimationFrame(function(){ sideEl.style.maxHeight = '0px'; sideEl.style.opacity = '0'; });
+      } else {
+        sideEl.style.transition = 'max-height .24s ease, opacity .2s ease';
+        sideEl.style.maxHeight = sideEl.scrollHeight + 'px'; sideEl.style.opacity = '1';
+        setTimeout(function(){ if (captionOn){ sideEl.style.maxHeight = 'none'; } }, 270);
+      }
+    }
+    refreshLabels(); scheduleLayout();
+    if (!silent) showToast(captionOn ? T_().capOnToast : T_().capOffToast);
+    if (isFlow()) setTimeout(function(){ try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 250);
+  }
+  function setCaption(on, silent){ captionOn = !!on; applyCaption(silent); }
+  if (tgCap) tgCap.addEventListener('click', function(){ setCaption(!captionOn); });
+
+  /* ───── 세로 3블록 순서 (#40695) ───── */
+  function saveOrder(){ try { localStorage.setItem(LS_LAYOUT, order.join(',')); } catch (e) {} buildLayoutList(); }
+  function applyOrderVars(){
+    root.style.setProperty('--ord-tl', order.indexOf('tl') + 1);
+    root.style.setProperty('--ord-map', order.indexOf('map') + 1);
+    root.style.setProperty('--ord-card', order.indexOf('card') + 1);
+    root.setAttribute('data-rome-order', order.join('-'));
+  }
+  function applyOrder(save){
+    applyOrderVars();
+    if (save !== false) saveOrder();
+    buildLayoutList();
+    scheduleLayout(); setTimeout(layoutPanels, 60);
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+  }
+  function buildLayoutList(){
+    if (!layoutList) return;
+    var t = T_();
+    layoutList.innerHTML = ['a','b','c'].map(function(k, idx){
+      var ord = ORDER_PRESETS[k];
+      var chk = ord.join(',') === order.join(',');
+      var bars = ord.map(function(kk){ return '<i class="k-' + kk + '"></i>'; }).join('');
+      return '<button type="button" class="layout-opt" role="radio" data-ok="' + k + '" aria-checked="' + (chk ? 'true' : 'false') + '"><span class="lo-ic" aria-hidden="true">' + bars + '</span><span>' + esc(t.layoutNames[idx]) + '</span></button>';
+    }).join('');
+    $$('.layout-opt', layoutList).forEach(function(b){
+      b.addEventListener('click', function(){
+        order = ORDER_PRESETS[b.getAttribute('data-ok')].slice();
+        applyOrder(true);
+        showToast(T_().layoutToast);
+        closePops();
+      });
+    });
+  }
+  if (tlOrder) tlOrder.addEventListener('click', function(e){ e.stopPropagation(); togglePop(layoutPop, tlOrder); });
+
+  /* ───── 세로 일반 모드(flow) 감지 ───── */
+  function syncFlowMode(){
+    var f = isFlow();
+    if (f === flowNow) return;
+    flowNow = f;
+    root.classList.toggle('rome-flow', f);
+    scheduleLayout(); setTimeout(layoutPanels, 50);
+  }
+
+  /* ───── 5개국어 콘텐츠 팩(지도 라벨·장면·용어) 로딩 & 적용 (#40530-③ · #40983 · #40990) ───── */
+  var I18N_URL = 'assets/i18n/roman-empire.json';
+  function loadPacks(){
+    if (PACKS) return Promise.resolve(PACKS);
+    if (PACKS_P) return PACKS_P;
+    var p;
+    try { p = fetch(I18N_URL).then(function(r){ if (!r.ok) throw new Error('i18n ' + r.status); return r.json(); }); }
+    catch (e){ p = Promise.reject(e); }
+    PACKS_P = Promise.race([ p, new Promise(function(res){ setTimeout(function(){ res(null); }, 6000); }) ])
+      .then(function(d){ if (d) PACKS = d; return PACKS; })
+      .catch(function(){ return PACKS; });
+    return PACKS_P;
+  }
+  function effCapLang(){ return capLangPref || lang; }
+  function effCapLang2(){ return (capLang2Pref && capLang2Pref !== effCapLang()) ? capLang2Pref : ''; }
+  function pushContent(){
+    var code = lang;
+    var needPack = (code !== 'ko') || (effCapLang() !== 'ko') || (effCapLang2() !== '' && effCapLang2() !== 'ko');
+    if (!needPack && !PACKS){
+      if (ROME.setI18n) ROME.setI18n({ ui: 'ko', cap: effCapLang(), cap2: effCapLang2() });
+      renderVocab(); renderChip(); refreshLabels(); scheduleLayout();
+      return;
+    }
+    loadPacks().then(function(packs){
+      if (lang !== code) return;
+      if (ROME.setI18n) ROME.setI18n({ packs: packs || undefined, ui: (code === 'ko' ? 'ko' : code), cap: effCapLang(), cap2: effCapLang2() });
+      renderVocab(); renderChip(); refreshLabels(); scheduleLayout();
+    });
+  }
+  function buildCapSelects(){
+    if (!capLangSel || !capLang2Sel) return;
+    var t = T_();
+    if (!capLangSel.options.length){
+      var opts = LANGS.map(function(L){ return '<option value="' + L.code + '">' + esc(L.name) + ' (' + L.code + ')</option>'; }).join('');
+      capLangSel.innerHTML = opts;
+      capLang2Sel.innerHTML = '<option value=""></option>' + opts;
+    }
+    capLangSel.setAttribute('aria-label', t.capLangLbl);
+    capLang2Sel.setAttribute('aria-label', t.capLang2Lbl);
+    capLangSel.value = effCapLang();
+    capLang2Sel.value = effCapLang2();
+    /* '없음' 옵션 라벨은 언어별로 바뀌므로 표시 텍스트만 교체 */
+    if (capLang2Sel.firstChild) capLang2Sel.firstChild.textContent = t.capNone;
+  }
+  if (capLangSel) capLangSel.addEventListener('change', function(){
+    capLangPref = capLangSel.value || '';
+    try { localStorage.setItem(LS_CAP_LANG, capLangPref); } catch (e) {}
+    pushContent();
+  });
+  if (capLang2Sel) capLang2Sel.addEventListener('change', function(){
+    capLang2Pref = capLang2Sel.value || '';
+    try { localStorage.setItem(LS_CAP_LANG2, capLang2Pref); } catch (e) {}
+    buildCapSelects(); pushContent();
+  });
+
   /* ───── 팝오버 ───── */
   function placePop(pop, anchor){
-    var r = anchor.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
-    var left = clamp(r.right - pw, 8, Math.max(8, window.innerWidth - pw - 8));
+    var r = stageRect(anchor), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    var left = clamp(r.right - pw, 8, Math.max(8, VW() - pw - 8));
     var top = r.top - ph - 10;
-    if (top < 8) top = Math.min(window.innerHeight - ph - 8, r.bottom + 10);
+    if (top < 8) top = Math.min(VH() - ph - 8, r.bottom + 10);
     pop.style.left = Math.round(left) + 'px'; pop.style.top = Math.round(top) + 'px';
   }
   function closePops(){
-    [opPop, langPop].forEach(function(p){ if (p) p.hidden = true; });
-    [gOp, sOp, gLang, sLang, hLang, mLang].forEach(function(b){ if (b) b.setAttribute('aria-expanded', 'false'); });
+    [opPop, langPop, layoutPop].forEach(function(p){ if (p) p.hidden = true; });
+    [gOp, sOp, gLang, sLang, hLang, mLang, tlOrder].forEach(function(b){ if (b) b.setAttribute('aria-expanded', 'false'); });
   }
   function togglePop(pop, anchor){
     if (!pop.hidden){ closePops(); return; }
@@ -2171,7 +2873,7 @@ ready(function(){
   [gOp, sOp].forEach(function(b){ if (b) b.addEventListener('click', function(e){ e.stopPropagation(); togglePop(opPop, b); }); });
   [gLang, sLang, hLang, mLang].forEach(function(b){ if (b) b.addEventListener('click', function(e){ e.stopPropagation(); togglePop(langPop, b); }); });
   document.addEventListener('click', function(e){
-    if (e.target && e.target.closest && (e.target.closest('.gold-pop') || e.target.closest('#gOp,#sOp,#gLang,#sLang,#hLang,#mLang'))) return;
+    if (e.target && e.target.closest && (e.target.closest('.gold-pop') || e.target.closest('#gOp,#sOp,#gLang,#sLang,#hLang,#mLang,#tlOrder'))) return;
     closePops();
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePops(); });
@@ -2193,14 +2895,15 @@ ready(function(){
     if (save){ try { localStorage.setItem(LS_LANG, code); } catch (e) {} }
     root.setAttribute('lang', code);
     document.title = T_().docTitle;
-    buildLangList();
-    renderVocab(); renderChip(); refreshLabels(); scrollFlowToActive(false);
+    buildLangList(); buildCapSelects();
+    scrollFlowToActive(false);
+    pushContent();
     var dn = $('.pop-note .audio-line', langPop); if (dn) dn.textContent = T_().audioNote;
     layoutPanels();
   }
 
   function renderChip(){
-    var i = ROME.cur(); var S = SCENES[i] || {};
+    var i = ROME.cur(); var S = (ROME.scene ? ROME.scene(i, lang) : SCENES[i]) || {};
     chipTitle.textContent = T_().title;
     chipSub.textContent = T_().scene + ' ' + (i + 1) + ' / ' + N + ' · ' + (S.stepYear || '') + ' ' + (S.step || '');
   }
@@ -2239,6 +2942,9 @@ ready(function(){
     ['gTl', 'sTl', 'mTl', 'tgTl'].forEach(function(id){ setB(id, 'tlName', t.tlName); });
     ['gVoc', 'sVoc', 'mVoc', 'tgVoc'].forEach(function(id){ setB(id, 'vocName', t.vocName); });
     setB('tgLg', 'lgName', t.lgName);
+    setB('tgCap', 'capName', t.capName);
+    var flR = document.querySelector('.ux-footline .ux-report-inline, .ux-footline button');
+    if (flR){ flR.innerHTML = '<span aria-hidden="true">⚠️</span> ' + esc(t.reportErr); flR.setAttribute('aria-label', t.reportErr); }
     var rotTxt = effLand() ? t.rotPort : t.rotLand;
     setB('gRot', 'rot', rotTxt); setB('sRot', 'rot', rotTxt);
     setB('gFs', 'full', t.full);
@@ -2283,6 +2989,25 @@ ready(function(){
     if (vocCancelNew) vocCancelNew.textContent = t.cancelLbl;
     if (selPop) selPop.setAttribute('aria-label', t.selPopAria);
     if (selLinks){ var wk = document.getElementById('selWiki'), gg = document.getElementById('selGoogle'); if (wk) wk.textContent = t.wikiLbl; if (gg) gg.textContent = t.googleLbl; }
+    /* 2026-12-27: 자막 토글 · 화면 순서 · 브랜드 · 게이지 라벨 */
+    if (footLbl) footLbl.textContent = t.brand;
+    if (tlOrder){ tlOrder.setAttribute('aria-label', t.layoutAria); tlOrder.title = t.layoutAria; }
+    var capLbl = document.getElementById('capLangLbl'), cap2Lbl = document.getElementById('capLang2Lbl');
+    if (capLbl) capLbl.textContent = t.capLangLbl;
+    if (cap2Lbl) cap2Lbl.textContent = t.capLang2Lbl;
+    if (layoutTitleEl) layoutTitleEl.textContent = t.layoutTitle;
+    if (layoutNoteEl) layoutNoteEl.textContent = t.layoutNote;
+    if (layoutPop) layoutPop.setAttribute('aria-label', t.layoutTitle);
+    if (layoutList) layoutList.setAttribute('aria-label', t.layoutTitle);
+    if (tgCap){ tgCap.setAttribute('aria-checked', captionOn ? 'true' : 'false'); tgCap.setAttribute('aria-pressed', captionOn ? 'true' : 'false'); tgCap.setAttribute('aria-label', captionOn ? t.capOnToast : t.capOffToast); }
+    if (zgIn) zgIn.setAttribute('aria-label', t.zoomIn);
+    if (zgOut) zgOut.setAttribute('aria-label', t.zoomOut);
+    if (zgVal) zgVal.setAttribute('aria-label', t.zoomReset);
+    if (zgTrack) zgTrack.setAttribute('aria-label', t.zoomIn);
+    var bb2 = document.getElementById('bigBtn'); if (bb2 && bb2.getAttribute('aria-pressed') !== 'true') bb2.textContent = '⛶';
+    var wb2 = document.getElementById('wideBtn'); if (wb2) wb2.textContent = '⤢';
+    var dr2 = document.getElementById('dockRestoreBtn'); if (dr2) dr2.textContent = '⌃ ' + t.expand;
+    buildLayoutList(); buildCapSelects();
     updateSelStar();
   }
   /* roman 이 도슨트 버튼 라벨을 다시 써도 다국어 라벨 유지 */
@@ -2319,8 +3044,22 @@ ready(function(){
   }
   function saveVocab(a){ try { localStorage.setItem(LS_VOC, JSON.stringify(a)); } catch (e) {} }
   var vocQuery = '', editingTerm = null, selText = '';
+  function glossFor(sn){
+    var cap = effCapLang();
+    var P = (cap && cap !== 'ko' && PACKS && PACKS[cap]) || null;
+    if (P && P.gloss && P.gloss[sn]) return P.gloss[sn];
+    return GLOSS[sn] || [];
+  }
   function lookupDef(term){
-    for (var sk in GLOSS){ var arr = GLOSS[sk]; for (var k = 0; k < arr.length; k++){ if (arr[k][0] === term) return arr[k][1]; } }
+    var sets = [];
+    var cap = effCapLang();
+    if (cap && cap !== 'ko' && PACKS && PACKS[cap] && PACKS[cap].gloss) sets.push(PACKS[cap].gloss);
+    sets.push(GLOSS);
+    if (PACKS){ ['en','ja','zh-TW','zh-CN'].forEach(function(k){ if (PACKS[k] && PACKS[k].gloss) sets.push(PACKS[k].gloss); }); }
+    for (var si = 0; si < sets.length; si++){
+      var g = sets[si];
+      for (var sk in g){ var arr = g[sk]; for (var k = 0; k < arr.length; k++){ if (arr[k][0] === term) return arr[k][1]; } }
+    }
     return '';
   }
   function findSaved(term){ var sv = loadVocab(); for (var k2 = 0; k2 < sv.length; k2++) if (sv[k2].t === term) return k2; return -1; }
@@ -2328,7 +3067,7 @@ ready(function(){
   function renderVocab(){
     var t = T_();
     var i = ROME.cur(); var sn = (SCENES[i] && SCENES[i].no) || (i + 1);
-    var terms = GLOSS[sn] || [];
+    var terms = glossFor(sn);
     var saved = loadVocab();
     var savedMap = {}; saved.forEach(function(w){ savedMap[w.t] = 1; });
     var q = vocQuery.trim().toLowerCase();
@@ -2352,7 +3091,7 @@ ready(function(){
       h += '<div class="voc-row"><div class="vtt"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></div>'
          + '<button type="button" class="voc-star" data-term="' + esc(it[0]) + '" aria-pressed="false" aria-label="' + esc(t.addVocab) + ': ' + esc(it[0]) + '">☆</button></div>';
     });
-    if (lang !== 'ko') h += '<div class="voc-note">' + esc(t.transNote) + '</div>';
+    if (lang !== 'ko' && t.transNote) h += '<div class="voc-note">' + esc(t.transNote) + '</div>';
     vocBody.innerHTML = h;
     var vh = document.getElementById('vocTitle'); if (vh) vh.textContent = t.vocName;
     if (vocReset){ vocReset.setAttribute('aria-label', t.tlResetAria); vocReset.title = t.tlResetAria; }
@@ -2441,7 +3180,8 @@ ready(function(){
       if (selLinks){
         selLinks.hidden = false;
         var q = encodeURIComponent(txt);
-        selWiki.href = 'https://ko.wikipedia.org/w/index.php?search=' + q;
+        var wl = (effCapLang() === 'ja') ? 'ja' : ((effCapLang() === 'en') ? 'en' : ((effCapLang() === 'ko') ? 'ko' : 'zh'));
+        selWiki.href = 'https://' + wl + '.wikipedia.org/w/index.php?search=' + q;
         selGoogle.href = 'https://www.google.com/search?q=' + q;
         selWiki.textContent = T_().wikiLbl; selGoogle.textContent = T_().googleLbl;
       }
@@ -2449,9 +3189,9 @@ ready(function(){
     updateSelStar();
     selPop.hidden = false;
     var pw = selPop.offsetWidth, ph = selPop.offsetHeight;
-    var lx = clamp(r.left + r.width / 2 - pw / 2, 8, Math.max(8, window.innerWidth - pw - 8));
+    var lx = clamp(r.left + r.width / 2 - pw / 2, 8, Math.max(8, VW() - pw - 8));
     var ty = r.bottom + 8;
-    if (ty + ph > window.innerHeight - 8) ty = Math.max(8, r.top - ph - 8);
+    if (ty + ph > VH() - 8) ty = Math.max(8, r.top - ph - 8);
     selPop.style.left = Math.round(lx) + 'px'; selPop.style.top = Math.round(ty) + 'px';
   }
   function onSelChange(){
@@ -2463,8 +3203,9 @@ ready(function(){
       if (!txt || txt.length > 40){ hideSelPop(); return; }
       var node = sel.anchorNode; var el = node && (node.nodeType === 1 ? node : node.parentElement);
       if (!el || el.closest('input, textarea, .voc-panel, .gold-pop, .summary#timelinePanel, #dock, .gold-chip, .gold-side, .tg-pill, .gold-toast, .sel-pop')){ hideSelPop(); return; }
-      var range = sel.getRangeAt(0); var r = range.getBoundingClientRect();
-      if (!r || (!r.width && !r.height)){ hideSelPop(); return; }
+      var range = sel.getRangeAt(0); var rr = range.getBoundingClientRect();
+      if (!rr || (!rr.width && !rr.height)){ hideSelPop(); return; }
+      var r = rr; if (isLand()){ var vw0 = window.innerWidth; r = { left: rr.top, top: vw0 - rr.left - rr.width, right: rr.top + rr.height, bottom: vw0 - rr.left, width: rr.height, height: rr.width }; }
       showSelPop(txt, r);
     }, 240);
   }
@@ -2476,7 +3217,9 @@ ready(function(){
   if (selStar) selStar.addEventListener('click', function(e){
     e.stopPropagation();
     if (!selText) return;
-    toggleSaved(selText);
+    var added = toggleSaved(selText);
+    /* 본문에서 꾹 눌러 ☆ 로 저장했을 때만 단어집이 함께 열린다 (#40683) */
+    if (added && !vocOn) setVoc(true, true);
     updateSelStar();
     renderVocab(); scheduleLayout();
   });
@@ -2507,6 +3250,104 @@ ready(function(){
   var zvalSrc = document.getElementById('uxZoomVal');
   if (zvalSrc && window.MutationObserver){
     new MutationObserver(function(){ if (gZoomVal) gZoomVal.textContent = zvalSrc.textContent; }).observe(zvalSrc, { subtree: true, childList: true, characterData: true });
+  }
+
+  /* ───── 지도 우측 세로 온도계 줌 게이지 (#40864) ───── */
+  function zoomPct(){
+    var src = document.getElementById('uxZoomVal');
+    var v = src ? parseInt(src.textContent, 10) : 100;
+    return isNaN(v) ? 100 : v;
+  }
+  function syncGauge(){
+    var pct = zoomPct();
+    var f = clamp((pct - 100) / 300, 0, 1);
+    if (zgFill) zgFill.style.height = (f * 100) + '%';
+    if (zgKnob) zgKnob.style.bottom = (f * 100) + '%';
+    if (zgVal) zgVal.textContent = pct + '%';
+    if (zgTrack) zgTrack.setAttribute('aria-valuenow', pct);
+  }
+  function gaugeStepTo(target){
+    target = clamp(target, 100, 400);
+    for (var i = 0; i < 14; i++){
+      var curP = zoomPct();
+      if (Math.abs(curP - target) <= Math.max(6, target * 0.07)) break;
+      if (curP < target) clickHidden('uxZoomInN'); else clickHidden('uxZoomOutN');
+    }
+    syncGauge();
+  }
+  function gaugeFromPoint(pt){
+    if (!zgTrack) return;
+    var r = stageRect(zgTrack);
+    var f = clamp(1 - (pt.y - r.top) / Math.max(1, r.height), 0, 1);
+    gaugeStepTo(Math.round(100 + f * 300));
+  }
+  (function initGauge(){
+    if (zgIn) zgIn.addEventListener('click', function(e){ e.stopPropagation(); clickHidden('uxZoomInN'); syncGauge(); });
+    if (zgOut) zgOut.addEventListener('click', function(e){ e.stopPropagation(); clickHidden('uxZoomOutN'); syncGauge(); });
+    if (zgVal) zgVal.addEventListener('click', function(e){ e.stopPropagation(); clickHidden('uxZoomResetN'); syncGauge(); });
+    if (zgTrack){
+      var gpid = null, gLastTap = 0;
+      zgTrack.addEventListener('pointerdown', function(e){
+        e.stopPropagation(); if (e.cancelable) e.preventDefault();
+        gpid = e.pointerId; try { zgTrack.setPointerCapture(gpid); } catch (err) {}
+        var now = Date.now();
+        if (now - gLastTap < 330){ gLastTap = 0; clickHidden('uxZoomResetN'); syncGauge(); return; }
+        gLastTap = now;
+        gaugeFromPoint(stagePoint(e));
+      });
+      zgTrack.addEventListener('pointermove', function(e){
+        if (gpid === null || e.pointerId !== gpid) return;
+        if (e.cancelable) e.preventDefault();
+        gaugeFromPoint(stagePoint(e));
+      });
+      var gEnd = function(e){ if (gpid === null || e.pointerId !== gpid) return; gpid = null; try { zgTrack.releasePointerCapture(e.pointerId); } catch (err) {} };
+      zgTrack.addEventListener('pointerup', gEnd);
+      zgTrack.addEventListener('pointercancel', gEnd);
+      zgTrack.addEventListener('keydown', function(e){
+        if (e.key === 'ArrowUp' || e.key === '+'){ e.preventDefault(); clickHidden('uxZoomInN'); syncGauge(); }
+        else if (e.key === 'ArrowDown' || e.key === '-'){ e.preventDefault(); clickHidden('uxZoomOutN'); syncGauge(); }
+        else if (e.key === 'Home' || e.key === '0'){ e.preventDefault(); clickHidden('uxZoomResetN'); syncGauge(); }
+      });
+    }
+    var zsrc = document.getElementById('uxZoomVal');
+    if (zsrc && window.MutationObserver){
+      new MutationObserver(function(){ syncGauge(); }).observe(zsrc, { subtree: true, childList: true, characterData: true });
+    }
+    syncGauge();
+  })();
+
+  /* ───── 강제 가로 회전(#40899): 지도 + 모든 오버레이를 한 회전 컨테이너로 함께 90° ───── */
+  var landWrap = null, landSaved = [];
+  var LAND_IDS = ['mapbox', 'goldChip', 'goldSide', 'tgPill', 'timelinePanel', 'vocPanel', 'legend', 'dock', 'opPop', 'langPop', 'layoutPop', 'goldToast', 'fsWm', 'selPop', 'speechBar'];
+  function moveToLand(){
+    if (landWrap) return;
+    landWrap = document.createElement('div');
+    landWrap.id = 'landWrap';
+    body.appendChild(landWrap);
+    landSaved = [];
+    LAND_IDS.forEach(function(id){
+      var e = document.getElementById(id);
+      if (!e) return;
+      landSaved.push({ el: e, parent: e.parentNode, next: e.nextSibling });
+      landWrap.appendChild(e);
+    });
+  }
+  function restoreFromLand(){
+    if (!landWrap) return;
+    for (var i = landSaved.length - 1; i >= 0; i--){
+      var sv = landSaved[i];
+      if (sv.next && sv.next.parentNode === sv.parent) sv.parent.insertBefore(sv.el, sv.next);
+      else sv.parent.appendChild(sv.el);
+    }
+    landSaved = [];
+    if (landWrap.parentNode) landWrap.parentNode.removeChild(landWrap);
+    landWrap = null;
+  }
+  function syncLandStage(){
+    var want = isLand();
+    if (want && !landWrap) moveToLand();
+    else if (!want && landWrap) restoreFromLand();
+    if (want){ scheduleLayout(); setTimeout(layoutPanels, 60); }
   }
 
   /* ───── 전체화면 · 가로로 상태 전환 ───── */
@@ -2543,6 +3384,7 @@ ready(function(){
       setTimeout(layoutPanels, 350);
     }
     prevFs = fs; prevLand = land;
+    syncLandStage(); syncFlowMode();
   }
 
   /* ───── 2단계 자동 숨김 (10초 → 15초) ───── */
@@ -2571,8 +3413,8 @@ ready(function(){
     if (root.classList.contains('ux-idle') && Date.now() - lastAct < IDLE1) root.classList.remove('ux-idle');
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
 
-  window.addEventListener('resize', function(){ scheduleLayout(); setTimeout(layoutPanels, 260); });
-  window.addEventListener('orientationchange', function(){ setTimeout(layoutPanels, 320); });
+  window.addEventListener('resize', function(){ syncFlowMode(); scheduleLayout(); setTimeout(layoutPanels, 260); });
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ syncFlowMode(); layoutPanels(); }, 120); setTimeout(layoutPanels, 320); });
   if (window.ResizeObserver){
     try { new ResizeObserver(function(){ scheduleLayout(); }).observe(document.getElementById('dock')); } catch (e) {}
     try { new ResizeObserver(function(){ scheduleLayout(); }).observe(timelinePanel); } catch (e) {}
@@ -2588,8 +3430,11 @@ ready(function(){
   /* ───── 시작 ───── */
   var savedLang = 'ko';
   try { var sl = localStorage.getItem(LS_LANG); if (sl && T[sl]) savedLang = sl; } catch (e) {}
+  applyOrderVars();
+  syncFlowMode();
   setLang(savedLang, false);
   applyTl(); applyVoc();
+  if (!captionOn) applyCaption(true);
   root.classList.toggle('legend-off', !legendOn);
   /* 가로로 짧은 화면(가로 폰) 인라인 첫 진입: 지도가 크게 보이도록 접힌 미니 바로 시작 */
   if (!isFs() && window.innerWidth > window.innerHeight && window.innerHeight < 520){ body.classList.add('collapsed'); }
