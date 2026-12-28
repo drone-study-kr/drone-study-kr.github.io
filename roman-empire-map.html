@@ -1512,7 +1512,7 @@ html.globe-on .hyb-bathy, html.globe-on .hyb-borders{ display:none; }
   font-size:13px; font-weight:900; line-height:1; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
 .hyb-mv button:disabled{ opacity:.28; }
 .hyb-mv button:active{ transform:scale(.94); }
-.hyb-mv-map{ position:absolute; left:12px; top:52px; z-index:12; }
+.hyb-mv-map{ display:none !important; }
 .hyb-mv-card{ display:flex; justify-content:flex-end; margin:-4px 2px 5px 0; }
 .hyb-mvrows{ display:flex; flex-direction:column; margin-top:2px; }
 .hyb-mvrow{ display:flex; align-items:center; gap:6px; min-height:48px; padding:2px 0; border-top:1px solid rgba(242,239,230,.08); }
@@ -1803,9 +1803,11 @@ html[data-hyb-theme="ivory"] .hyb-set .hyb-row output, html[data-hyb-theme="sepi
 /* ══════════════════════════════════════════════════════════════════
    ⑯ 떠오르는 창 모서리 리사이즈 핸들 + 창 위치 잠그기
    ══════════════════════════════════════════════════════════════════ */
-.hyb-rs{ display:none; position:absolute; right:0; bottom:0; width:34px; height:34px; z-index:8; cursor:nwse-resize;
-  touch-action:none; display:flex; align-items:flex-end; justify-content:flex-end; padding:5px 6px;
+.hyb-rs{ display:none; position:absolute; right:0; bottom:0; width:40px; height:40px; z-index:8; cursor:nwse-resize;
+  touch-action:none; display:flex; align-items:flex-end; justify-content:flex-end; padding:0 6px 5px 0;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; pointer-events:auto;
   border-radius:0 0 12px 0; color:rgba(200,220,240,.55); opacity:.8; }
+.hyb-rs::before{ content:""; position:absolute; inset:0; }
 .hyb-rs svg{ display:block; width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
 .hyb-float > .hyb-rs{ display:flex; }
 .hyb-rs:hover, .hyb-rs:active{ color:#FFD43B; opacity:1; }
@@ -1852,6 +1854,31 @@ html.gv2.ux-fold-0 body #dock{ gap:3px; }
 .hyb-mv-card{ margin:-6px 2px 3px 0; }
 html.gv2.ux-fold-0 body #dock #bar .db{ height:38px !important; min-height:38px !important; }
 
+</style>
+<style id="ui3-fix-css">
+/* ══════════════════════════════════════════════════════════════════
+   2026-12-29 로마 1편 UI 3건 패치 — ① 세로 전체화면 도크 겹침 0  ② 점선 가이드/툴바 뷰포트 클램프
+   ══════════════════════════════════════════════════════════════════ */
+/* ① 세로 전체화면(≤480px) 하단 도크 10버튼: 균등 폭·고정 간격·글리프를 버튼 안에만 그리기(이웃 버튼 침범 금지) */
+@media (max-width: 480px){
+  html.ux-fs .ctl-line.gv-bar{ gap:3px !important; padding:0 2px !important; box-sizing:border-box !important;
+    -webkit-text-size-adjust:100% !important; text-size-adjust:100% !important; overflow:hidden !important; }
+  html.ux-fs .ctl-line.gv-bar > .db{ flex:1 1 0 !important; width:0 !important; min-width:0 !important; max-width:none !important;
+    padding:0 !important; gap:0 !important; overflow:hidden !important; position:relative; }
+  html.ux-fs .ctl-line.gv-bar > #gvPlay{ flex:1.3 1 0 !important; }
+  html.ux-fs .ctl-line.gv-bar > #dockCollapseBtn{ flex:0 0 34px !important; }
+  html.ux-fs .ctl-line.gv-bar > #fsClose2{ flex:0 0 30px !important; }
+  html.ux-fs .ctl-line.gv-bar .hyb-i{ width:15px !important; height:15px !important; max-width:100%; max-height:100%; }
+  html.ux-fs .ctl-line.gv-bar > #gvPlay .hyb-i{ width:18px !important; height:18px !important; }
+  html.ux-fs .ctl-line.gv-bar > #gOp > span, html.ux-fs .ctl-line.gv-bar > #gRot > span,
+  html.ux-fs .ctl-line.gv-bar > #fsClose2 > .di{ font-size:14px !important; line-height:1 !important; }
+  html.ux-fs .ctl-line.gv-bar > #docentRateBtn{ font-size:10.5px !important; letter-spacing:-.04em !important; }
+  html.ux-fs .ctl-line.gv-bar > .db > b, html.ux-fs .ctl-line.gv-bar > .db > .dlbl{ display:none !important; }
+}
+/* ② 점선 가이드/토글 툴바류는 뷰포트 밖으로 나가지 않게 (JS 클램프와 이중 안전장치) */
+.snap-guide, .tl-dock-guide, .dock-drop-guide, #tgPill{ box-sizing:border-box; max-width:calc(100vw - 4px); max-height:calc(100vh - 4px); }
+/* ①-2 사용자가 직접 키운 패널(hyb-sized)은 기본 max-width(범례 100vw-150px 등)에 막히지 않게 */
+html.ux-fs .legend.hyb-sized{ max-width:calc(100vw - 8px) !important; }
 </style>
 </head>
 <body>
@@ -3424,6 +3451,13 @@ ready(function(){
     if (body.classList.contains('wide') || body.classList.contains('big')) return false;
     return window.innerWidth < 960 && window.innerHeight >= window.innerWidth;
   }
+  /* [2026-12-29] 토글 알약 세로 상한 — 하단 독(z 최상단) 밑으로 숨어 화면 밖처럼 보이지 않게 독 위까지만 */
+  function pillMaxT(h){
+    var H = VH();
+    var d = document.getElementById('dock');
+    if (d){ var r = stageRect(d); if (r.height > 10 && r.top > 24 && r.top < H) return Math.max(4, Math.min(H - h - 4, r.top - h - 6)); }
+    return Math.max(4, H - h - 4);
+  }
 
   /* ───── 기본 위치 계산 ───── */
   function timelineDefault(){
@@ -3526,7 +3560,9 @@ ready(function(){
       if (gp){ gL = clamp(gp.left, 8, Math.max(8, vw - tgw - 8)); gT = clamp(gp.top, 4, Math.max(4, vh - tgh - 4)); }
       else { gL = clamp(gd.left, 8, Math.max(8, vw - tgw - 8)); gT = gd.top; }
       /* #1 가로 화면: 알약 오른쪽 끝이 노란 '↻ 세로로' 버튼과 겹치지 않게 자동 클램핑 */
-      gL = Math.max(8, Math.min(gL, pillMaxL(tgw, gT, tgh)));
+      /* [2026-12-29] 세로/가로 모두 창 오른쪽·아래 밖으로 삐져나가지 않게 최종 클램프 */
+      gT = clamp(gT, 4, pillMaxT(tgh));
+      gL = Math.max(8, Math.min(gL, pillMaxL(tgw, gT, tgh), Math.max(8, vw - tgw - 8)));
       tgPill.style.left = Math.round(gL) + 'px'; tgPill.style.top = Math.round(gT) + 'px';
     }
     /* [3D 이식] 데스크톱: 알약이 우측 설명 카드 열의 위쪽에 걸쳐 있으면
@@ -3543,6 +3579,9 @@ ready(function(){
     if (flow){
       if (tlFloat){
         var fw = Math.min(430, Math.max(200, vw - 16));
+        /* [2026-12-29] 모서리 리사이즈로 사용자가 정한 폭(hyb-sized)은 유지 */
+        var tlSized = timelinePanel.classList.contains('hyb-sized');
+        if (tlSized) fw = Math.min(vw - 8, Math.max(200, timelinePanel.offsetWidth || fw));
         floatW = fw;
         if (!tlDragging){
           var tpF = getPos(LS_POS_TL);
@@ -3558,7 +3597,7 @@ ready(function(){
       }
     } else if (!tlDragging){
       var td = timelineDefault();
-      timelinePanel.style.width = Math.round(td.width) + 'px';
+      if (!timelinePanel.classList.contains('hyb-sized')) timelinePanel.style.width = Math.round(td.width) + 'px';
       var tw = timelinePanel.offsetWidth, th = timelinePanel.offsetHeight;
       var tp = getPos(LS_POS_TL), tL, tT;
       if (tp){ tL = clamp(tp.left, 4, Math.max(4, vw - tw - 4)); tT = clamp(tp.top, 4, Math.max(4, vh - th - 4)); }
@@ -3628,8 +3667,12 @@ ready(function(){
   }
   function showGuideAt(panel, sg){
     var g = ensureGuide();
-    g.style.left = sg.x + 'px'; g.style.top = sg.y + 'px';
-    g.style.width = panel.offsetWidth + 'px'; g.style.height = panel.offsetHeight + 'px';
+    /* [2026-12-29] 점선 가이드가 화면 오른쪽·아래 밖으로 삐져나가지 않도록 뷰포트 안으로 클램프 */
+    var W = VW(), H = VH(), pw = panel.offsetWidth, ph = panel.offsetHeight;
+    var gw = Math.min(pw, Math.max(0, W - 2)), gh = Math.min(ph, Math.max(0, H - 2));
+    g.style.left = clamp(sg.x, 1, Math.max(1, W - gw - 1)) + 'px';
+    g.style.top = clamp(sg.y, 1, Math.max(1, H - gh - 1)) + 'px';
+    g.style.width = gw + 'px'; g.style.height = gh + 'px';
     g.classList.add('on');
   }
 
@@ -3699,9 +3742,11 @@ ready(function(){
   function showDockGuide(z, idx){
     var g = ensureDockGuide();
     var gh = 46;
-    g.style.left = Math.round(z.board.left) + 'px';
-    g.style.width = Math.round(z.board.width) + 'px';
-    g.style.top = Math.round(z.ys[idx] - gh / 2) + 'px';
+    var gl = clamp(z.board.left, 1, Math.max(1, VW() - 2));
+    var gw = Math.min(z.board.width, Math.max(0, VW() - gl - 1));
+    g.style.left = Math.round(gl) + 'px';
+    g.style.width = Math.round(gw) + 'px';
+    g.style.top = Math.round(clamp(z.ys[idx] - gh / 2, 1, Math.max(1, VH() - gh - 1))) + 'px';
     g.style.height = gh + 'px';
     g.classList.add('on');
   }
@@ -3731,7 +3776,7 @@ ready(function(){
         if (!moved){
           moved = true; tlDragging = true;
           timelinePanel.classList.add('dragging');
-          floatW = Math.min(430, Math.max(200, VW() - 16));
+          floatW = timelinePanel.classList.contains('hyb-sized') ? Math.min(VW() - 8, Math.max(200, timelinePanel.offsetWidth || 200)) : Math.min(430, Math.max(200, VW() - 16));
           floatX = ox; floatY = oy;
           if (!tlFloat) setTlFloat(true, true);
           timelinePanel.style.setProperty('--tl-w', Math.round(floatW) + 'px');
@@ -3817,7 +3862,7 @@ ready(function(){
         try { tgPill.setPointerCapture(pid); } catch (err) {}
       }
       var pw = tgPill.offsetWidth, ph = tgPill.offsetHeight;
-      var ny = clamp(oy + dy, 4, Math.max(4, VH() - ph - 4));
+      var ny = clamp(oy + dy, 4, pillMaxT(ph));
       var nx = clamp(ox + dx, 4, Math.max(4, pillMaxL(pw, ny, ph)));
       var sg = snapFor(tgPill, nx, ny);
       if (sg){ nx = sg.x; ny = sg.y; showGuideAt(tgPill, sg); } else hideGuide();
@@ -7610,12 +7655,16 @@ function applySize(el, w, h){
   el.style.width = Math.round(w) + 'px';
   el.style.height = Math.round(h) + 'px';
   el.classList.add('hyb-sized');
+  /* [2026-12-29] 떼어낸 연표(세로 일반 흐름 tl-float)는 CSS width:var(--tl-w) !important 를 쓰므로 실측 폭을 함께 맞춘다 */
+  if (el.id === 'timelinePanel') el.style.setProperty('--tl-w', Math.round(w) + 'px');
 }
 function clearSize(el){ el.classList.remove('hyb-sized'); el.style.removeProperty('width'); el.style.removeProperty('height'); }
 function restoreSizes(){
   RS_SPEC.forEach(function(sp){
     var el = $(sp.sel); if (!el) return;
     try { el.classList.toggle('hyb-float', isFloat(el)); } catch (e) {}
+    /* [2026-12-29] 리사이즈 드래그 중에는 저장값으로 되돌리지 않는다 */
+    if (el.getAttribute('data-rs-busy') === '1') return;
     var s = sizes[sp.key];
     if (s && s.w && s.h && isFloat(el)){
       var maxW = Math.max(sp.minW, Math.min(window.innerWidth - 16, 720));
@@ -7636,7 +7685,7 @@ function initResize(){
     hd.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 7 7 19M19 13l-6 6"/></svg>';
     el.appendChild(hd);
     var dragging = false, pid = null, sx = 0, sy = 0, sw = 0, sh = 0, sw0 = 0, sh0 = 0;
-    hd.addEventListener('pointerdown', function(e){
+    function rsDown(e){
       if (CFG.lock) return;
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       if (!isFloat(el)) return;
@@ -7646,24 +7695,32 @@ function initResize(){
       sx = e.clientX; sy = e.clientY; sw = r.width; sh = r.height; sw0 = r.width; sh0 = r.height;
       el.style.bottom = 'auto'; el.style.right = 'auto'; el.style.margin = '0';
       el.style.left = Math.round(r.left) + 'px'; el.style.top = Math.round(r.top) + 'px';
-      el.classList.add('hyb-rs-on');
+      el.classList.add('hyb-rs-on'); el.setAttribute('data-rs-busy', '1');
       try { hd.setPointerCapture(pid); } catch (er) {}
-    });
-    hd.addEventListener('pointermove', function(e){
-      if (!dragging || e.pointerId !== pid) return;
+    }
+    function rsMove(e){
+      if (!dragging || (e.pointerId !== undefined && e.pointerId !== pid)) return;
       var l = parseFloat(el.style.left) || 0, t = parseFloat(el.style.top) || 0;
-      var maxW = Math.max(sp.minW, Math.min(window.innerWidth - 16, 720));
-      var maxH = Math.max(sp.minH, Math.round(window.innerHeight * 0.8));
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var maxW = Math.max(sp.minW, Math.min(vw - 16, 720));
+      var maxH = Math.max(sp.minH, Math.round(vh * 0.8));
       var w = clamp(sw + (e.clientX - sx), sp.minW, maxW);
       var hh = clamp(sh + (e.clientY - sy), sp.minH, maxH);
-      w = Math.min(w, Math.max(sp.minW, window.innerWidth - l - 4));
-      hh = Math.min(hh, Math.max(sp.minH, window.innerHeight - t - 4));
+      w = Math.min(w, Math.max(sp.minW, vw - l - 4));
+      hh = Math.min(hh, Math.max(sp.minH, vh - t - 4));
       applySize(el, w, hh);
       if (e.cancelable) e.preventDefault();
-    });
-    function end(e){
+      e.stopPropagation();
+    }
+    hd.addEventListener('pointerdown', rsDown);
+    /* 포인터 캡처가 풀리거나 캡처를 거부하는 브라우저에서도 놓치지 않도록 window 캡처 보조 */
+    window.addEventListener('pointermove', function(e){ if (dragging && (e.pointerId === undefined || e.pointerId === pid)) rsMove(e); }, true);
+    window.addEventListener('pointerup', function(e){ if (dragging) rsEnd(e); }, true);
+    window.addEventListener('pointercancel', function(e){ if (dragging) rsEnd(e); }, true);
+    hd.addEventListener('pointermove', rsMove);
+    function rsEnd(e){
       if (!dragging) return;
-      dragging = false; pid = null; el.classList.remove('hyb-rs-on');
+      dragging = false; pid = null; el.classList.remove('hyb-rs-on'); el.removeAttribute('data-rs-busy');
       var r = el.getBoundingClientRect();
       if (Math.round(r.width) !== Math.round(sw0) || Math.round(r.height) !== Math.round(sh0)){
         sizes[sp.key] = { w: Math.round(r.width), h: Math.round(r.height), left: Math.round(parseFloat(el.style.left) || r.left), top: Math.round(parseFloat(el.style.top) || r.top) };
@@ -7672,10 +7729,15 @@ function initResize(){
       try { hd.releasePointerCapture(e.pointerId); } catch (er) {}
       try { window.dispatchEvent(new Event('resize')); } catch (er) {}
     }
-    hd.addEventListener('pointerup', end); hd.addEventListener('pointercancel', end);
+    hd.addEventListener('pointerup', rsEnd); hd.addEventListener('pointercancel', rsEnd);
   });
   restoreSizes();
-  try { new MutationObserver(function(){ restoreSizes(); }).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+  /* [2026-12-29] 자동 숨김(ux-idle*) 같은 일시적 클래스 변화에는 다시 칠하지 않고, 전체화면·가로·흐름 모드가 바뀔 때만 크기 복원 */
+  var lastRsSig = '';
+  function rsSig(){
+    return [root.classList.contains('ux-fs') ? 'f' : '-', root.classList.contains('ux-land') ? 'l' : '-', root.classList.contains('tl-float') ? 't' : '-', doc.body.classList.contains('big') ? 'b' : '-', doc.body.classList.contains('wide') ? 'w' : '-'].join('');
+  }
+  try { lastRsSig = rsSig(); new MutationObserver(function(){ var sg = rsSig(); if (sg === lastRsSig) return; lastRsSig = sg; restoreSizes(); }).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
 }
 function initLockGuard(){
   doc.addEventListener('pointerdown', function(e){
@@ -7919,12 +7981,10 @@ function build(){
     ensurePopMv();
   }
 
-  /* 지도·내용 블록에 ↑↓ 칩 */
-  var mapbox = $('#mapbox');
-  if (mapbox && !$('.hyb-mv-map')){
-    var mm = doc.createElement('div'); mm.className = 'hyb-mv hyb-mv-map'; mm.innerHTML = mvBtnHtml('map');
-    mapbox.appendChild(mm);
-  }
+  /* [2026-12-29] 지도 위 ↑↓ 화살표 칩 제거 — 지도 블록 순서 이동은 ⚙ 설정·연표 ⇅ 팝업(#layoutPop)에서 그대로 가능 */
+  var oldMvMap = $$('.hyb-mv-map');
+  oldMvMap.forEach(function(el){ if (el.parentNode) el.parentNode.removeChild(el); });
+  /* 내용 블록 ↑↓ 칩은 기존대로 유지 */
   var sideEl = $('.side');
   if (sideEl && !$('.hyb-mv-card')){
     var cm = doc.createElement('div'); cm.className = 'hyb-mv hyb-mv-card'; cm.innerHTML = mvBtnHtml('card');
