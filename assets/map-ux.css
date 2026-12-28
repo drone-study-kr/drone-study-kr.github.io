@@ -182,3 +182,124 @@ body.dock-hidden .ux-pop, body.collapsed .ux-pop{ right:auto; left:0; }
   .ux-pop, .dock, .dockopen, .dock-in, #dockRestoreBtn, .ux-toast, .ux-tl { transition:none !important; animation:none !important; }
   body.collapsed #dockRestoreBtn{ animation:none !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-28 8편 지도 마감 묶음 (?v=1228b)
+   ① 핀 배지 슬림화(클릭 히트 유지) ② 푸터 bv6 미니 우산 + 라인 경고 아이콘
+   ③ 스포트라이트 코치마크 ④ 시대의 흐름 4색 게이지 ⑤ 전역 오디오 매너 ⑥ 마이너스 축척
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 숫자 핀 배지(원+숫자)만 18% 축소 — 이동 화살표 선/화살촉을 덜 가린다 · .hit 히트영역은 그대로 ── */
+html.gv2 .pin .dot, html.gv2 .pin .pnum{ transform-box: fill-box; transform-origin: center; transform: scale(.82); }
+@media (prefers-reduced-motion: no-preference){
+  html.gv2 .pin.on .pulse{ animation: uxPinPulse .8s ease-out 2 !important; }
+}
+@keyframes uxPinPulse{ 0%{ transform:scale(.68); opacity:.8 } 72%{ transform:scale(1.56); opacity:0 } 100%{ transform:scale(1.56); opacity:0 } }
+
+/* ── ② 하단 푸터: ☂️·⚠️ OS 이모지 → bv6 미니 우산(골드 림) + 단색 라인 경고 아이콘 ── */
+footer.foot .ux-foot-mark{ display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; margin:0 2px 0 1px;
+  border-radius:4.5px; overflow:hidden; border:1px solid #D9A726; background:#0E1E36; box-shadow:0 0 8px rgba(244,201,93,.18);
+  flex:0 0 auto; vertical-align:-3.5px; }
+footer.foot .ux-foot-mark img{ display:block; width:100%; height:100%; }
+.ux-footline .ux-report-inline{ gap:5px; }
+.ux-footline .ux-report-inline svg, .ux-report svg{ display:block; flex:0 0 auto; width:14px; height:14px; fill:none; stroke:currentColor;
+  stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
+.ux-footline .ux-report-inline .ux-rep-dot, .ux-report .ux-rep-dot{ fill:currentColor; stroke:none; }
+
+/* ── ③ 스포트라이트 코치마크 — 딤드 + 하이라이트 구멍 + 화살표 + 건너뛰기 ── */
+#gvTut.ux-spot{ position:fixed; inset:0; z-index:9750; display:block; padding:0; background:none;
+  -webkit-backdrop-filter:none; backdrop-filter:none; }
+#gvTut.ux-spot[hidden]{ display:none !important; }
+.ux-sp-hole{ position:absolute; left:0; top:0; width:0; height:0; border-radius:14px; pointer-events:none;
+  border:1.5px solid rgba(253,224,71,.95);
+  box-shadow:0 0 0 9999px rgba(2,7,14,.76), 0 0 0 4px rgba(253,224,71,.20), 0 0 26px rgba(253,224,71,.45);
+  transition:left .24s var(--ux-ease,cubic-bezier(.22,1,.36,1)), top .24s var(--ux-ease,cubic-bezier(.22,1,.36,1)),
+    width .24s var(--ux-ease,cubic-bezier(.22,1,.36,1)), height .24s var(--ux-ease,cubic-bezier(.22,1,.36,1)), border-radius .24s ease; }
+.ux-sp-card{ position:absolute; left:12px; top:12px; width:min(340px, calc(100vw - 24px)); box-sizing:border-box;
+  padding:12px 14px 13px; border-radius:16px; background:rgba(9,19,34,.97); border:1px solid rgba(242,201,76,.62);
+  box-shadow:0 18px 44px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.04); color:#f3f8ff;
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  animation:uxSpIn .22s var(--ux-ease,cubic-bezier(.22,1,.36,1)) both; }
+.ux-sp-card:focus{ outline:none; }
+@keyframes uxSpIn{ from{ opacity:0; transform:translateY(6px) scale(.98); } to{ opacity:1; transform:none; } }
+.ux-sp-arrow{ position:absolute; width:0; height:0; border-left:8px solid transparent; border-right:8px solid transparent;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+.ux-sp-arrow.up{ top:-8px; border-bottom:9px solid #f2c94c; }
+.ux-sp-arrow.down{ bottom:-8px; border-top:9px solid #f2c94c; }
+.ux-sp-head{ display:flex; align-items:center; gap:6px; margin-bottom:7px; }
+.ux-sp-step{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:36px; height:20px; padding:0 7px;
+  border-radius:999px; background:rgba(242,201,76,.16); border:1px solid rgba(242,201,76,.55); color:#ffe98a;
+  font-size:10.5px; font-weight:900; letter-spacing:.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ux-sp-title{ flex:1 1 auto; min-width:0; font-size:13.5px; font-weight:900; color:#ffe98a; letter-spacing:-.01em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.ux-sp-skip{ flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; height:28px; padding:0 10px; border-radius:999px;
+  border:1px solid rgba(148,188,228,.35); background:rgba(255,255,255,.06); color:#cfe0f2; font:inherit; font-size:11px; font-weight:800;
+  cursor:pointer; white-space:nowrap; }
+.ux-sp-skip:hover,.ux-sp-skip:focus-visible{ border-color:#fde047; color:#fde047; outline:none; }
+.ux-sp-txt{ margin:0; font-size:12.5px; font-weight:700; line-height:1.55; color:#eef4fb; letter-spacing:-.01em; word-break:keep-all; }
+.ux-sp-foot{ display:flex; align-items:center; gap:8px; margin-top:11px; }
+.ux-sp-dots{ display:flex; align-items:center; gap:4px; flex:0 0 auto; }
+.ux-sp-dot{ width:6px; height:6px; border-radius:50%; background:rgba(148,188,228,.3); }
+.ux-sp-dot.done{ background:rgba(242,201,76,.6); }
+.ux-sp-dot.on{ width:16px; border-radius:999px; background:#f2c94c; }
+.ux-sp-btns{ display:flex; align-items:center; gap:6px; margin-left:auto; }
+.ux-sp-btn{ display:inline-flex; align-items:center; justify-content:center; gap:4px; min-height:36px; padding:0 13px; border-radius:11px;
+  border:1px solid rgba(148,188,228,.36); background:rgba(255,255,255,.06); color:#eef4fb; font:inherit; font-size:12px; font-weight:800;
+  cursor:pointer; white-space:nowrap; }
+.ux-sp-btn:hover,.ux-sp-btn:focus-visible{ border-color:#fde047; color:#fde047; outline:none; }
+.ux-sp-btn[disabled]{ opacity:.36; cursor:default; }
+.ux-sp-btn.next{ border-color:#f2c94c; background:#f2c94c; color:#0b1626; }
+.ux-sp-btn.next:hover,.ux-sp-btn.next:focus-visible{ background:#ffe07a; color:#0b1626; }
+@media (prefers-reduced-motion: reduce){ .ux-sp-hole, .ux-sp-card{ transition:none !important; animation:none !important; } }
+/* 튜토리얼 중에는 자동 숨김(idle)이 하단 바를 숨겨 스포트라이트 대상을 가리지 않게 */
+html.ux-spot-on.ux-idle #gvFooter, html.ux-spot-on.ux-idle #gvFooter *{ opacity:1 !important; pointer-events:auto !important; transform:none !important; }
+html.ux-spot-on.ux-idle #gvFooter{ transition:none !important; }
+
+/* ── ④ 시대의 흐름 4색 시대 게이지 (오디오 currentTime/duration 실시간 연동) ── */
+.ux-era{ display:flex; flex-direction:column; gap:3px; margin:-1px 0 0; padding:0 1px; }
+.ux-era-bar{ display:flex; gap:2px; height:8px; border-radius:999px; overflow:hidden; background:rgba(148,188,228,.14); }
+.ux-era-seg{ position:relative; height:100%; min-width:8px; border-radius:2px; overflow:hidden;
+  background:color-mix(in srgb, var(--ec) 24%, #0c1a2c); }
+.ux-era-seg b{ position:absolute; left:0; top:0; bottom:0; width:0%; background:var(--ec); border-radius:2px;
+  box-shadow:0 0 6px var(--ec); will-change:width; }
+.ux-era-seg[data-full="1"] b{ width:100% !important; }
+.ux-era-tip{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; font-size:9px; font-weight:800;
+  color:var(--dim2,#7d93aa); letter-spacing:.01em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ux-era-tip span{ overflow:hidden; text-overflow:ellipsis; }
+.ux-era-tip .ux-era-mid{ flex:1 1 auto; min-width:0; text-align:center; font-weight:800; color:#f4c95d; opacity:.9; }
+.ux-era-legend{ display:none; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px 10px; margin-top:1px; }
+.summary#timelinePanel.tl-open .ux-era-legend{ display:grid; }
+.ux-era-li{ display:flex; align-items:flex-start; gap:5px; min-width:0; font-size:10.5px; font-weight:700; line-height:1.35;
+  color:var(--dim,#a5b9ce); word-break:keep-all; }
+.ux-era-dot{ flex:0 0 auto; width:7px; height:7px; margin-top:3px; border-radius:50%; background:var(--ec); box-shadow:0 0 6px var(--ec); }
+.ux-era-li b{ color:#e6effa; font-weight:800; white-space:nowrap; margin-right:3px; }
+.ux-era-li .ux-era-t{ min-width:0; }
+
+/* ── ⑤ 전역 오디오 매너 — 기본 음소거 스피커(은은한 펄스) + 안내 팁 ── */
+.ux-au{ position:relative; }
+.ux-au svg{ display:block; width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+.ux-au svg.ux-au-on, .ux-au svg.ux-au-off{ display:none; }
+.ux-au[data-on="1"] svg.ux-au-on, .ux-au[data-on="0"] svg.ux-au-off{ display:block; }
+.ux-au[data-on="1"]{ color:#fde047 !important; border-color:rgba(253,224,71,.72) !important; background:rgba(253,224,71,.12) !important; }
+.ux-au-fs{ gap:4px; }
+.ux-au-fs svg{ width:16px; height:16px; }
+@media (prefers-reduced-motion: no-preference){
+  .ux-au[data-on="0"]{ animation: uxAuPulse 1.9s ease-in-out infinite; }
+  .ux-au[data-on="0"].ux-au-nudge{ animation: uxAuNudge .46s ease 2, uxAuPulse 1.9s ease-in-out infinite 1s; }
+}
+@keyframes uxAuPulse{ 0%,100%{ color:#a9c0d8; box-shadow:0 0 0 0 rgba(244,201,93,0); }
+  50%{ color:#ffe98a; box-shadow:0 0 0 3px rgba(244,201,93,.13), 0 0 12px rgba(141,215,255,.38); border-color:rgba(244,201,93,.85) !important; } }
+@keyframes uxAuNudge{ 0%,100%{ transform:none; } 30%{ transform:scale(1.14); } 60%{ transform:scale(.95); } }
+.ux-au-tip{ position:fixed; left:50%; bottom:calc(var(--ux-footer-h, 150px) + 14px + env(safe-area-inset-bottom, 0px)); z-index:9700;
+  max-width:calc(100vw - 24px); padding:9px 14px; border-radius:999px; border:1px solid rgba(244,201,93,.55);
+  background:rgba(8,17,29,.96); color:#fff3bf; font-size:12px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis; box-shadow:0 12px 30px rgba(0,0,0,.5);
+  opacity:0; transform:translate(-50%, 8px); pointer-events:none; transition:opacity .22s ease, transform .22s var(--ux-ease,cubic-bezier(.22,1,.36,1)); }
+.ux-au-tip.on{ opacity:1; transform:translate(-50%, 0); }
+
+/* ④-b 데스크톱(≥960px): 시대의 흐름 바가 한 줄(row) 패널 안에서 자연스럽게 남는 폭을 채우도록 */
+@media (min-width:960px){
+  .ux-era{ flex:1 1 200px; min-width:170px; max-width:360px; margin:0; }
+  .ux-era .ux-era-mid{ display:none; }
+  .summary#timelinePanel .ux-era-legend{ display:none !important; }
+}

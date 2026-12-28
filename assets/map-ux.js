@@ -20,6 +20,8 @@ var svg = mapbox.querySelector('svg');
 if (!svg) return;
 
 var IDLE_MS = 3000;
+/* 2026-12-28 ⑥ 마이너스 축척 — 최소 50%까지 줌아웃(광역 지도를 한눈에) */
+var MIN_ZOOM = 0.5, MAX_ZOOM = 4;
 var LS_ON = 'usannote_map_timeline_on';
 var LS_OP = 'usannote_map_timeline_opacity';
 var REPORT_TXT = '전용 제보 창구 준비 중입니다';
@@ -47,7 +49,7 @@ bar.innerHTML =
     '<label class="ux-pop-lbl" for="uxOp"><span>연표·캡션 불투명도</span><output id="uxOpVal">100%</output></label>' +
     '<input type="range" id="uxOp" min="25" max="100" step="5" value="100" aria-label="연표·캡션 불투명도 25%에서 100%">' +
     '<div class="ux-pop-mini"><button type="button" class="ux-mini-btn" id="uxOpMin" aria-label="불투명도 25%로 낮추기">25%</button><button type="button" class="ux-mini-btn" id="uxOpMax" aria-label="불투명도 100%로 되돌리기">100%</button></div>' +
-    '<button type="button" class="ux-report" id="uxReportPop"><span aria-hidden="true">⚠️</span> 오류 제보</button>' +
+    '<button type="button" class="ux-report" id="uxReportPop"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6a2.1 2.1 0 0 1-2.1 2.1H7.4L3.5 20.6V5.2a2.1 2.1 0 0 1 2.1-2.1h12.8a2.1 2.1 0 0 1 2.1 2.1z"/><path d="M12 7v4.6"/><circle class="ux-rep-dot" cx="12" cy="15.05" r="1.05"/></svg> 오류 제보</button>' +
   '</div>' +
   '<div class="ux-zoom" id="uxZoom" role="group" aria-label="지도 확대·축소">' +
     '<button type="button" class="ux-btn ux-zbtn" id="uxZoomOutN" aria-label="지도 축소 (−)"><span aria-hidden="true">−</span></button>' +
@@ -196,7 +198,7 @@ function mountFooterReport(){
   var b = doc.createElement('button');
   b.type = 'button';
   b.className = 'ux-report-inline';
-  b.innerHTML = '<span aria-hidden="true">⚠️</span> 오류 제보';
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6a2.1 2.1 0 0 1-2.1 2.1H7.4L3.5 20.6V5.2a2.1 2.1 0 0 1 2.1-2.1h12.8a2.1 2.1 0 0 1 2.1 2.1z"/><path d="M12 7v4.6"/><circle class="ux-rep-dot" cx="12" cy="15.05" r="1.05"/></svg> 오류 제보';
   b.setAttribute('aria-label', '지도 오류 제보');
   b.addEventListener('click', reportClick);
   link.appendChild(b);
@@ -269,7 +271,7 @@ function applyVB(str){
 }
 function fit(){
   if (!st.base) return;
-  var active = st.fs || st.zoom > 1.0001;
+  var active = st.fs || Math.abs(st.zoom - 1) > 0.0001;
   if (!active){
     /* 일반(인라인) 보기 + 1x: 지도 스크립트가 정한 원래 시야 유지 */
     if (st.baseStr && svg.getAttribute('viewBox') !== st.baseStr){ st.applied = st.baseStr; svg.setAttribute('viewBox', st.baseStr); }
@@ -302,7 +304,7 @@ var mo = new MutationObserver(function(){
   if (!nb) return;
   st.baseStr = cur; st.base = nb;
   if (st.fs){ st.zoom = 1; st.cx = nb.x + nb.w / 2; st.cy = nb.y + nb.h / 2; fit(); updateChip(); updateZoomUI(); }
-  else if (st.zoom > 1.0001){ st.cx = nb.x + nb.w / 2; st.cy = nb.y + nb.h / 2; fit(); }
+  else if (Math.abs(st.zoom - 1) > 0.0001){ st.cx = nb.x + nb.w / 2; st.cy = nb.y + nb.h / 2; fit(); }
 });
 mo.observe(svg, { attributes: true, attributeFilter: ['viewBox'] });
 
@@ -442,7 +444,7 @@ function screenToVb(clientX, clientY){
   return { x: vb.x + fx * vb.width, y: vb.y + fy * vb.height };
 }
 function zoomAt(nz, clientX, clientY){
-  nz = clamp(nz, 1, 4); /* 1x ~ 4x */
+  nz = clamp(nz, MIN_ZOOM, MAX_ZOOM); /* 50% ~ 400% (2026-12-28 마이너스 축척 확장) */
   if (!st.base) return;
   if (Math.abs(nz - st.zoom) < 0.001) return;
   var old = st.zoom;
@@ -450,7 +452,8 @@ function zoomAt(nz, clientX, clientY){
   var ocx = st.cx, ocy = st.cy;
   st.zoom = nz;
   if (nz <= 1.0001){
-    st.zoom = 1; st.cx = st.base.x + st.base.w / 2; st.cy = st.base.y + st.base.h / 2;
+    /* 100% 이하: 기준 시야 가운데 고정 — 광역을 한눈에 보는 마이너스 축척 */
+    st.cx = st.base.x + st.base.w / 2; st.cy = st.base.y + st.base.h / 2;
   } else if (p){
     st.cx = p.x + (ocx - p.x) * (old / nz);
     st.cy = p.y + (ocy - p.y) * (old / nz);
@@ -465,7 +468,7 @@ function zoomReset(){ if (!st.base) return; st.zoom = 1; st.cx = st.base.x + st.
 doc.getElementById('uxPrev').addEventListener('click', function(){ goStep(-1); });
 doc.getElementById('uxNext').addEventListener('click', function(){ goStep(1); });
 
-window.addEventListener('resize', function(){ if (st.fs) layoutFs(); else if (st.zoom > 1.0001) fit(); syncLabels(); updateDockh(); });
+window.addEventListener('resize', function(){ if (st.fs) layoutFs(); else if (Math.abs(st.zoom - 1) > 0.0001) fit(); syncLabels(); updateDockh(); });
 try {
   var mqOrient = window.matchMedia ? window.matchMedia('(orientation: portrait)') : null;
   if (mqOrient && mqOrient.addEventListener) mqOrient.addEventListener('change', function(){ syncLabels(); if (st.fs) layoutFs(); });
@@ -521,7 +524,7 @@ function onMove(ev){
     var a = ptrs[ids[0]], b = ptrs[ids[1]];
     var d = Math.hypot(a.x - b.x, a.y - b.y);
     if (pinch0.d > 0){
-      var nz = clamp(pinch0.zoom * (d / pinch0.d), 1, 4);
+      var nz = clamp(pinch0.zoom * (d / pinch0.d), MIN_ZOOM, MAX_ZOOM);
       var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
       var pp = screenToVb(mx, my);
       if (pp){
@@ -548,7 +551,7 @@ function onUp(ev){
       if (now - lastTapT < 330 && Math.hypot(tx - lastTapX, ty - lastTapY) < 34){
         lastTapT = 0;
         if (st.zoom >= 3.4) zoomReset();
-        else zoomAt(clamp(st.zoom * 1.8, 1, 4), tx, ty);
+        else zoomAt(clamp(st.zoom * 1.8, MIN_ZOOM, MAX_ZOOM), tx, ty);
       } else { lastTapT = now; lastTapX = tx; lastTapY = ty; }
     }
   }
@@ -573,7 +576,7 @@ doc.addEventListener('click', function(ev){
   if (!t.closest('#mapbox')) return;
   if (t.closest('.pin, .hit, .relic, .vz-card, button, a, input, [role="button"]')) return;
   if (moved){ moved = false; ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); return; }
-  if (st.fs || st.zoom > 1.0001){
+  if (st.fs || Math.abs(st.zoom - 1) > 0.0001){
     ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
     poke();
     return;
@@ -1204,4 +1207,235 @@ setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
   setTimeout(refreshAll, 120); setTimeout(refreshAll, 350); setTimeout(refreshAll, 900);
   window.addEventListener('load', function(){ setTimeout(refreshAll, 60); });
 })();
+
+/* ───────────────────────────── ⑧ 2026-12-28 8편 지도 마감 묶음 (?v=1228b) ───────────────────────────── */
+
+/* ⑧-1 하단 푸터: ☂️ → bv6 미니 우산(골드 림), ⚠️ → 단색 라인 경고 아이콘 */
+function uxFooterBrand(){
+  var REP_SVG = '<svg class="ux-ico-rep" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6a2.1 2.1 0 0 1-2.1 2.1H7.4L3.5 20.6V5.2a2.1 2.1 0 0 1 2.1-2.1h12.8a2.1 2.1 0 0 1 2.1 2.1z"/><path d="M12 7v4.6"/><circle class="ux-rep-dot" cx="12" cy="15.05" r="1.05"/></svg>';
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function footMark(){
+    var m = doc.createElement('span'); m.className = 'ux-foot-mark'; m.setAttribute('aria-hidden', 'true');
+    m.innerHTML = '<img src="icons/icon-bv6.svg" alt="" width="17" height="17">';
+    return m;
+  }
+  function fixFoot(){
+    $$('footer.foot').forEach(function(foot){
+      if (foot.querySelector('.ux-foot-mark')) return;
+      var kids = Array.prototype.slice.call(foot.childNodes);
+      for (var i = 0; i < kids.length; i++){
+        var n = kids[i];
+        if (n.nodeType === 1 && n.tagName === 'SPAN' && !n.id && /☂/.test(n.textContent || '')){
+          foot.replaceChild(footMark(), n); return;
+        }
+      }
+    });
+  }
+  function fixReport(){
+    var el = doc.querySelector('.ux-footline .ux-report-inline');
+    if (!el || el.querySelector('svg.ux-ico-rep')) return;
+    var tx = String(el.textContent || '').replace(/[⚠\uFE0F\s]+/g, ' ').trim();
+    el.innerHTML = REP_SVG + (tx ? ' <span class="ux-rep-tx">' + esc(tx) + '</span>' : '');
+  }
+  fixFoot(); fixReport();
+  var rbtn = doc.querySelector('.ux-footline .ux-report-inline');
+  if (rbtn && window.MutationObserver){
+    try { new MutationObserver(function(){ if (!rbtn.querySelector('svg.ux-ico-rep')) fixReport(); }).observe(rbtn, { childList: true }); } catch (e) {}
+  }
+  setTimeout(function(){ fixFoot(); fixReport(); }, 500);
+}
+
+/* ⑧-2 시대의 흐름 — 4색 시대 구분 + 오디오 currentTime/duration 실시간 게이지 */
+window.USAN_ERA_COLORS = ['#E06D53', '#D9A043', '#4E90C8', '#5BAE7F'];
+window.USAN_ERA_DATA = {"roman-empire-map":{"start":"BC 509","end":"AD 476","segs":[{"w":26,"r":"BC 509–27","t":{"ko":"공화정 출발 · 포에니 전쟁 · 카이사르","en":"Republic begins · Punic Wars · Caesar","ja":"共和政の始まり・ポエニ戦争・カエサル","zh-TW":"共和國起步・布匿戰爭・凱撒","zh-CN":"共和国起步・布匿战争・凯撒"}},{"w":24,"r":"BC 27–AD 116","t":{"ko":"아우구스투스 · 트라야누스 최대 판도","en":"Augustus · Trajan’s peak","ja":"アウグストゥス・トラヤヌス最盛期","zh-TW":"奧古斯都・圖拉真最大版圖","zh-CN":"奥古斯都・图拉真最大版图"}},{"w":22,"r":"AD 235–330","t":{"ko":"3세기 위기 · 콘스탄티누스","en":"3rd-century crisis · Constantine","ja":"3世紀の危機・コンスタンティヌス","zh-TW":"三世紀危機・君士坦丁","zh-CN":"三世纪危机・君士坦丁"}},{"w":28,"r":"AD 395–476","t":{"ko":"동서 분열 · 서로마 멸망(476)","en":"East–West split · Fall of the West (476)","ja":"東西分裂・西ローマ滅亡(476)","zh-TW":"東西分裂・西羅馬滅亡(476)","zh-CN":"东西分裂・西罗马灭亡(476)"}}],"mid":{"ko":"한눈에 보는 흐름","en":"At a glance","ja":"ひと目でわかる流れ","zh-TW":"一眼看懂脈絡","zh-CN":"一眼看懂脉络"}},"world-civ-map":{"start":"BC 3500","end":"BC 1200","segs":[{"w":26,"r":"BC 3500–3000","t":{"ko":"메소포타미아 — 수메르 · 쐐기문자","en":"Mesopotamia — Sumer · cuneiform","ja":"メソポタミア — シュメール・楔形文字","zh-TW":"美索不達米亞 — 蘇美・楔形文字","zh-CN":"美索不达米亚 — 苏美尔・楔形文字"}},{"w":24,"r":"BC 2600–2000","t":{"ko":"이집트 피라미드 · 인더스 계획도시","en":"Egypt’s pyramids · Indus planned cities","ja":"エジプトのピラミッド・インダス計画都市","zh-TW":"埃及金字塔・印度河計畫城市","zh-CN":"埃及金字塔・印度河规划城市"}},{"w":24,"r":"BC 1900–1500","t":{"ko":"함무라비 법전 · 은(상) 청동기","en":"Hammurabi’s code · Shang bronzes","ja":"ハンムラビ法典・殷（商）の青銅器","zh-TW":"漢摩拉比法典・商代青銅器","zh-CN":"汉谟拉比法典・商代青铜器"}},{"w":26,"r":"BC 1400–1200","t":{"ko":"갑골문 · 철기 전파","en":"Oracle bones · iron spreads","ja":"甲骨文字・鉄器の伝播","zh-TW":"甲骨文・鐵器傳播","zh-CN":"甲骨文・铁器传播"}}],"mid":{"ko":"한눈에 보는 흐름","en":"At a glance","ja":"ひと目でわかる流れ","zh-TW":"一眼看懂脈絡","zh-CN":"一眼看懂脉络"}},"history-map":{"start":{"ko":"전승 BC 2333","en":"trad. 2333 BC","ja":"伝承 BC 2333","zh-TW":"傳說 西元前2333","zh-CN":"传说 公元前2333"},"end":"1953","segs":[{"w":30,"r":"BC 2333–676","t":{"ko":"고조선 · 삼국시대 · 신라 통일(676)","en":"Gojoseon · Three Kingdoms · Silla unifies (676)","ja":"古朝鮮・三国時代・新羅統一(676)","zh-TW":"古朝鮮・三國時代・新羅統一(676)","zh-CN":"古朝鲜・三国时代・新罗统一(676)"}},{"w":24,"r":"676–1392","t":{"ko":"남북국 · 고려 — 귀주대첩(1019)","en":"North–South States · Goryeo — Gwiju (1019)","ja":"南北国・高麗 — 亀州大捷(1019)","zh-TW":"南北國・高麗 — 龜州大捷(1019)","zh-CN":"南北国・高丽 — 龟州大捷(1019)"}},{"w":24,"r":"1392–1910","t":{"ko":"조선 — 임진왜란(1592~98) · 한글","en":"Joseon — Imjin War (1592–98) · Hangul","ja":"朝鮮 — 壬辰倭乱(1592〜98)・ハングル","zh-TW":"朝鮮 — 壬辰倭亂(1592～98)・訓民正音","zh-CN":"朝鲜 — 壬辰倭乱(1592～98)・训民正音"}},{"w":22,"r":"1910–1953","t":{"ko":"봉오동·청산리(1920) · 광복 · 정전(1953)","en":"Bongo-dong & Cheongsan-ri (1920) · Liberation · Armistice (1953)","ja":"鳳梧洞・青山里(1920)・光復・休戦(1953)","zh-TW":"鳳梧洞・青山里(1920)・光復・停戰(1953)","zh-CN":"凤梧洞・青山里(1920)・光复・停战(1953)"}}],"mid":{"ko":"한눈에 보는 흐름","en":"At a glance","ja":"ひと目でわかる流れ","zh-TW":"一眼看懂脈絡","zh-CN":"一眼看懂脉络"}},"bible-map":{"start":"BC 2000","end":"AD 60","segs":[{"w":26,"r":"BC 2000–930","t":{"ko":"아브라함 · 출애굽 · 다윗 통일 왕국","en":"Abraham · Exodus · David’s united kingdom","ja":"アブラハム・出エジプト・ダビデ統一王国","zh-TW":"亞伯拉罕・出埃及・大衛統一王國","zh-CN":"亚伯拉罕・出埃及・大卫统一王国"}},{"w":22,"r":"BC 930–586","t":{"ko":"남북 분열 · 바빌론 유수(586)","en":"Kingdom divides · Babylonian exile (586 BC)","ja":"南北分裂・バビロン捕囚(BC 586)","zh-TW":"南北分裂・巴比倫被擄(BC 586)","zh-CN":"南北分裂・巴比伦被掳(BC 586)"}},{"w":26,"r":"BC 586–AD 30","t":{"ko":"예루살렘 귀환 · 예수님 생애","en":"Return to Jerusalem · life of Jesus","ja":"エルサレム帰還・イエスの生涯","zh-TW":"歸回耶路撒冷・耶穌生平","zh-CN":"归回耶路撒冷・耶稣生平"}},{"w":26,"r":"AD 30–60","t":{"ko":"바울 선교 · 로마 압송(60)","en":"Paul’s journeys · voyage to Rome (AD 60)","ja":"パウロの伝道・ローマ護送(AD 60)","zh-TW":"保羅宣教・押送羅馬(AD 60)","zh-CN":"保罗宣教・押送罗马(AD 60)"}}],"mid":{"ko":"한눈에 보는 흐름","en":"At a glance","ja":"ひと目でわかる流れ","zh-TW":"一眼看懂脈絡","zh-CN":"一眼看懂脉络"}},"crusades-map":{"start":"1095","end":"1291","segs":[{"w":20,"r":"1095–1099","t":{"ko":"클레르몽 · 1차 예루살렘 입성(1099)","en":"Clermont · First Crusade takes Jerusalem (1099)","ja":"クレルモン・第1回十字軍エルサレム入城(1099)","zh-TW":"克萊蒙・第一次十字軍入耶路撒冷(1099)","zh-CN":"克莱蒙・第一次十字军入耶路撒冷(1099)"}},{"w":26,"r":"1147–1187","t":{"ko":"2차 십자군 · 하틴 전투(1187) 살라딘 승리","en":"Second Crusade · Hattin (1187), Saladin wins","ja":"第2回十字軍・ハッティン(1187)サラディン勝利","zh-TW":"第二次十字軍・哈丁戰役(1187)薩拉丁勝","zh-CN":"第二次十字军・哈丁战役(1187)萨拉丁胜"}},{"w":22,"r":"1189–1204","t":{"ko":"3차 십자군 · 1192 휴전 · 콘스탄티노폴리스(1204)","en":"Third Crusade · truce 1192 · Constantinople (1204)","ja":"第3回十字軍・1192休戦・コンスタンティノープル(1204)","zh-TW":"第三次十字軍・1192休戰・君士坦丁堡(1204)","zh-CN":"第三次十字军・1192休战・君士坦丁堡(1204)"}},{"w":32,"r":"1217–1291","t":{"ko":"5~8차 · 아크레 함락(1291)","en":"5th–8th · Fall of Acre (1291)","ja":"第5〜8回・アッコー陥落(1291)","zh-TW":"第五～八次・阿卡陷落(1291)","zh-CN":"第五～八次・阿卡陷落(1291)"}}],"mid":{"ko":"한눈에 보는 전쟁 흐름","en":"The war at a glance","ja":"ひと目でわかる戦争の流れ","zh-TW":"一眼看懂戰爭脈絡","zh-CN":"一眼看懂战争脉络"}},"exploration-map":{"start":"1453","end":{"ko":"17세기","en":"17th c.","ja":"17世紀","zh-TW":"17世紀","zh-CN":"17世纪"},"segs":[{"w":20,"r":"1453–1492","t":{"ko":"콘스탄티노폴리스 함락 · 콜럼버스(1492)","en":"Fall of Constantinople · Columbus (1492)","ja":"コンスタンティノープル陥落・コロンブス(1492)","zh-TW":"君士坦丁堡陷落・哥倫布(1492)","zh-CN":"君士坦丁堡陷落・哥伦布(1492)"}},{"w":24,"r":"1494–1522","t":{"ko":"토르데시야스 · 다 가마(1498) · 세계 일주(1522)","en":"Tordesillas · Da Gama (1498) · circumnavigation (1522)","ja":"トルデシリャス・ダ・ガマ(1498)・世界一周(1522)","zh-TW":"托德西利亞斯・達伽馬(1498)・環球航行(1522)","zh-CN":"托德西利亚斯・达伽马(1498)・环球航行(1522)"}},{"w":28,"r":"1521–1545","t":{"ko":"아즈텍·잉카 정복 · 포토시 은광(1545)","en":"Aztec & Inca conquests · Potosí silver (1545)","ja":"アステカ・インカ征服・ポトシ銀山(1545)","zh-TW":"阿茲特克・印加征服・波托西銀礦(1545)","zh-CN":"阿兹特克・印加征服・波托西银矿(1545)"}},{"w":28,"r":{"ko":"1545–17C","en":"1545–17C","ja":"1545–17世紀","zh-TW":"1545–17世紀","zh-CN":"1545–17世纪"},"t":{"ko":"은의 흐름 · 콜럼버스 교환","en":"Silver flow · Columbian Exchange","ja":"銀の流れ・コロンブス交換","zh-TW":"白銀流向・哥倫布大交換","zh-CN":"白银流向・哥伦布大交换"}}],"mid":{"ko":"한눈에 보는 흐름","en":"At a glance","ja":"ひと目でわかる流れ","zh-TW":"一眼看懂脈絡","zh-CN":"一眼看懂脉络"}},"ww1-map":{"start":"1914.06","end":"1918.11","segs":[{"w":18,"r":"14.06–14.09","t":{"ko":"사라예보 · 슐리펜 · 마른강","en":"Sarajevo · Schlieffen · the Marne","ja":"サラエボ・シュリーフェン・マルヌ","zh-TW":"塞拉耶佛・施里芬・馬恩河","zh-CN":"塞拉耶佛・施里芬・马恩河"}},{"w":30,"r":"14.10–16.12","t":{"ko":"갈리폴리 · 베르됭 · 솜","en":"Gallipoli · Verdun · the Somme","ja":"ガリポリ・ヴェルダン・ソンム","zh-TW":"加里波利・凡爾登・索姆","zh-CN":"加里波利・凡尔登・索姆"}},{"w":24,"r":"17.01–17.12","t":{"ko":"유틀란트 · 러시아 혁명 · 미국 참전","en":"Jutland · Russian Revolution · US entry","ja":"ユトランド・ロシア革命・アメリカ参戦","zh-TW":"日德蘭・俄國革命・美國參戰","zh-CN":"日德兰・俄国革命・美国参战"}},{"w":28,"r":"18.01–18.11","t":{"ko":"100일 공세 · 콩피에뉴(11)","en":"Hundred Days · Compiègne (Nov)","ja":"100日攻勢・コンピエーニュ(11)","zh-TW":"百日攻勢・貢比涅(11)","zh-CN":"百日攻势・贡比涅(11)"}}],"mid":{"ko":"한눈에 보는 전쟁 흐름","en":"The war at a glance","ja":"ひと目でわかる戦争の流れ","zh-TW":"一眼看懂戰爭脈絡","zh-CN":"一眼看懂战争脉络"}},"ww2-map":{"start":"1939.09","end":"1945.08","segs":[{"w":20,"r":"39.09–40.07","t":{"ko":"폴란드 침공 · 됭케르크 · 영국 항공전","en":"Invasion of Poland · Dunkirk · Battle of Britain","ja":"ポーランド侵攻・ダンケルク・バトル・オブ・ブリテン","zh-TW":"波蘭入侵・敦克爾克・不列顛空戰","zh-CN":"波兰入侵・敦克尔克・不列颠空战"}},{"w":22,"r":"41.06–42.06","t":{"ko":"바르바로사 · 진주만 · 미드웨이","en":"Barbarossa · Pearl Harbor · Midway","ja":"バルバロッサ・真珠湾・ミッドウェー","zh-TW":"巴巴羅薩・珍珠港・中途島","zh-CN":"巴巴罗萨・珍珠港・中途岛"}},{"w":28,"r":"42.07–44.06","t":{"ko":"스탈린그라드 · 노르망디 상륙","en":"Stalingrad · Normandy landings","ja":"スターリングラード・ノルマンディー上陸","zh-TW":"史達林格勒・諾曼第登陸","zh-CN":"史达林格勒・诺曼第登陆"}},{"w":30,"r":"45.02–45.08","t":{"ko":"얄타 · 독일 항복(05) · 원폭·광복(08)","en":"Yalta · German surrender (05) · atomic bombs & liberation (08)","ja":"ヤルタ・ドイツ降伏(05)・原爆・光復(08)","zh-TW":"雅爾達・德國投降(05)・原爆・光復(08)","zh-CN":"雅尔达・德国投降(05)・原爆・光复(08)"}}],"mid":{"ko":"한눈에 보는 전쟁 흐름","en":"The war at a glance","ja":"ひと目でわかる戦争の流れ","zh-TW":"一眼看懂戰爭脈絡","zh-CN":"一眼看懂战争脉络"}}};
+function uxEraGauge(){
+  if (!root.classList.contains('gv2')) return;
+  var slug = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
+  var E = window.USAN_ERA_DATA && window.USAN_ERA_DATA[slug];
+  if (!E || !E.segs || !E.segs.length) return;
+  var panel = doc.getElementById('timelinePanel'), flow = doc.getElementById('flow');
+  if (!panel) return;
+  var lang = function(){ return root.getAttribute('lang') || 'ko'; };
+  function pick(v, L){ if (v && typeof v === 'object' && !Array.isArray(v)) return v[L] || v.ko || ''; return v == null ? '' : String(v); }
+  var MID_TXT = { ko: '한눈에 보는 흐름', en: 'At a glance', ja: 'ひと目でわかる流れ', 'zh-TW': '一眼看懂脈絡', 'zh-CN': '一眼看懂脉络' };
+  var sum = 0; E.segs.forEach(function(s){ sum += (s.w || 25); }); sum = sum || 100;
+  var bar = doc.createElement('div'); bar.className = 'ux-era'; bar.id = 'uxEra'; bar.setAttribute('aria-hidden', 'true');
+  var h = '<div class="ux-era-bar" id="uxEraBar">';
+  E.segs.forEach(function(s, i){
+    var col = window.USAN_ERA_COLORS[i % window.USAN_ERA_COLORS.length];
+    h += '<span class="ux-era-seg" data-i="' + i + '" style="flex:' + (s.w || 25) + ' 0 0;--ec:' + col + '"><b></b></span>';
+  });
+  h += '</div><div class="ux-era-tip"><span id="uxEraStart"></span><span class="ux-era-mid" id="uxEraMid"></span><span id="uxEraEnd"></span></div>';
+  h += '<div class="ux-era-legend" id="uxEraLegend">';
+  E.segs.forEach(function(s, i){
+    var col = window.USAN_ERA_COLORS[i % window.USAN_ERA_COLORS.length];
+    h += '<div class="ux-era-li" style="--ec:' + col + '"><i class="ux-era-dot"></i><span class="ux-era-t"><b class="ux-era-r"></b><span class="ux-era-x"></span></span></div>';
+  });
+  h += '</div>';
+  bar.innerHTML = h;
+  if (flow && flow.parentNode === panel) panel.insertBefore(bar, flow.nextSibling);
+  else panel.appendChild(bar);
+  var segs = $$('.ux-era-seg', bar), fills = segs.map(function(s){ return s.querySelector('b'); });
+  var stepsEl = doc.getElementById('steps'), audio = doc.getElementById('docentAudio');
+  function stepArr(){ return $$('.step', stepsEl || panel); }
+  function curIdx(){ var a = stepArr(); for (var i = 0; i < a.length; i++){ if (a[i].getAttribute('aria-current') === 'true') return i; } return 0; }
+  var eraScene = -1;
+  function paint(){
+    var N = stepArr().length || 1, i = clamp(curIdx(), 0, N - 1), f = 0;
+    if (audio && eraScene === i && audio.duration && isFinite(audio.duration)) f = clamp(audio.currentTime / audio.duration, 0, 1);
+    var total = (i + f) / N, acc = 0;
+    for (var k = 0; k < segs.length; k++){
+      var w = (E.segs[k].w || 25) / sum;
+      var local = clamp((total - acc) / w, 0, 1);
+      fills[k].style.width = (local * 100).toFixed(1) + '%';
+      segs[k].setAttribute('data-full', local >= 0.999 ? '1' : '0');
+      acc += w;
+    }
+  }
+  var raf = 0;
+  function tick(){ paint(); raf = (audio && !audio.paused && !audio.ended) ? requestAnimationFrame(tick) : 0; }
+  function kick(){ paint(); if (audio && !audio.paused && !audio.ended && !raf) raf = requestAnimationFrame(tick); }
+  if (audio){
+    audio.addEventListener('play', function(){ eraScene = curIdx(); kick(); });
+    audio.addEventListener('pause', function(){ eraScene = curIdx(); paint(); });
+    audio.addEventListener('ended', function(){ eraScene = curIdx(); paint(); });
+    audio.addEventListener('timeupdate', function(){ if (!raf) paint(); });
+    audio.addEventListener('seeked', function(){ if (!raf) paint(); });
+  }
+  doc.addEventListener('rome:scene', function(){ setTimeout(kick, 30); setTimeout(kick, 260); });
+  if (stepsEl && window.MutationObserver){
+    try { new MutationObserver(function(){ if (!raf) paint(); }).observe(stepsEl, { subtree: true, attributes: true, attributeFilter: ['aria-current'] }); } catch (e) {}
+  }
+  function applyLang(){
+    var L = lang();
+    var se = doc.getElementById('uxEraStart'), me = doc.getElementById('uxEraMid'), ee = doc.getElementById('uxEraEnd');
+    if (se) se.textContent = pick(E.start, L);
+    if (me) me.textContent = pick(E.mid, L) || (MID_TXT[L] || MID_TXT.ko);
+    if (ee) ee.textContent = pick(E.end, L);
+    var lis = $$('.ux-era-li', bar);
+    E.segs.forEach(function(s, i){
+      var li = lis[i]; if (!li) return;
+      li.querySelector('.ux-era-r').textContent = pick(s.r, L);
+      li.querySelector('.ux-era-x').textContent = pick(s.t, L);
+    });
+  }
+  applyLang();
+  try { new MutationObserver(applyLang).observe(root, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
+  paint();
+  setTimeout(function(){ try { window.dispatchEvent(new Event('resize')); } catch (e) {} kick(); }, 80);
+  setTimeout(kick, 400);
+}
+
+/* ⑧-3 전역 오디오 매너 모드 — 첫 방문 기본 음소거 · 스피커 펄스 · 영구 기억 · 1.0초 볼륨 페이드인 */
+function uxAudioManner(){
+  if (!root.classList.contains('gv2')) return;
+  var LS_ON = 'usannote_audio_on_v1';         /* '1' = 소리 켬 · 그 외 = 음소거(첫 방문 기본) */
+  var FADE_MS = 1000;
+  var on = false;
+  try { on = localStorage.getItem(LS_ON) === '1'; } catch (e) {}
+  var TXT = {
+    ko: { on: '소리 켜짐 — 누르면 음소거', off: '소리 음소거 중 — 누르면 켜기 (첫 방문 기본 음소거)', tip: '음소거 중이에요 — 스피커를 눌러 소리를 켜세요' },
+    en: { on: 'Sound on — tap to mute', off: 'Muted — tap to turn sound on (muted by default)', tip: 'Muted — tap the speaker to turn sound on' },
+    ja: { on: '音声オン — タップでミュート', off: 'ミュート中 — タップで音声をオン（初回は既定でミュート）', tip: 'ミュート中 — スピーカーを押して音を出します' },
+    'zh-TW': { on: '聲音開啟 — 點一下靜音', off: '已靜音 — 點一下開啟聲音（首次預設靜音）', tip: '目前靜音 — 點喇叭即可開啟聲音' },
+    'zh-CN': { on: '声音开启 — 点一下静音', off: '已静音 — 点一下开启声音（首次默认静音）', tip: '已静音 — 点喇叭即可开启声音' }
+  };
+  function T(){ var L = root.getAttribute('lang') || 'ko'; return TXT[L] || TXT.ko; }
+  var SVG_OFF = '<svg class="ux-au-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.6 9.2h3.1L11.4 5.4v13.2l-4.7-3.8H3.6z"/><path d="M15.4 9.4l4.8 5.2M20.2 9.4l-4.8 5.2"/></svg>';
+  var SVG_ON = '<svg class="ux-au-on" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.6 9.2h3.1L11.4 5.4v13.2l-4.7-3.8H3.6z"/><path d="M14.8 8.9a4.6 4.6 0 0 1 0 6.2M17.6 6.2a8.4 8.4 0 0 1 0 11.6"/></svg>';
+  function audios(){ return $$('audio'); }
+  function stopFade(a){ if (a && a.__uxFade){ cancelAnimationFrame(a.__uxFade); a.__uxFade = 0; } }
+  function fadeIn(a){
+    stopFade(a);
+    if (!on){ try { a.muted = true; } catch (e) {} return; }
+    try { a.muted = false; a.volume = 0; } catch (e) {}
+    var t0 = 0;
+    function step(ts){
+      if (!a.__uxFade) return;
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / FADE_MS);
+      try { a.volume = Math.max(0, Math.min(1, k)); } catch (e) {}
+      if (k < 1) a.__uxFade = requestAnimationFrame(step);
+      else { a.__uxFade = 0; try { a.volume = 1; } catch (e) {} }
+    }
+    a.__uxFade = requestAnimationFrame(step);
+  }
+  /* 모든 audio 재생 시작/정지 가로채기 (play 는 버블하지 않지만 capture 로는 잡힌다) */
+  doc.addEventListener('play', function(ev){
+    var a = ev.target; if (!a || String(a.tagName).toUpperCase() !== 'AUDIO') return;
+    if (on) fadeIn(a);
+    else {
+      try { a.muted = true; } catch (e) {}
+      showTip();
+      nudge();
+    }
+  }, true);
+  ['pause', 'ended'].forEach(function(t){ doc.addEventListener(t, function(ev){ if (ev.target && ev.target.tagName === 'AUDIO') stopFade(ev.target); }, true); });
+  var btns = [];
+  function updateBtns(){
+    var t = T();
+    btns.forEach(function(b){
+      b.setAttribute('data-on', on ? '1' : '0');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.setAttribute('aria-label', on ? t.on : t.off);
+      b.title = on ? t.on : t.off;
+    });
+  }
+  function setOn(v){
+    on = !!v;
+    try { localStorage.setItem(LS_ON, on ? '1' : '0'); } catch (e) {}
+    audios().forEach(function(a){
+      stopFade(a);
+      if (on){
+        try { a.muted = false; } catch (e) {}
+        if (a.src && !a.paused && !a.ended) fadeIn(a);
+        else { try { a.volume = 1; } catch (e) {} }
+      } else { try { a.muted = true; } catch (e) {} }
+    });
+    updateBtns();
+  }
+  var tip = doc.createElement('div'); tip.id = 'uxAuTip'; tip.className = 'ux-au-tip'; tip.setAttribute('role', 'status'); tip.setAttribute('aria-live', 'polite');
+  doc.body.appendChild(tip);
+  var tipT = 0;
+  function showTip(){
+    tip.textContent = T().tip;
+    tip.classList.add('on');
+    clearTimeout(tipT); tipT = setTimeout(function(){ tip.classList.remove('on'); }, 2600);
+  }
+  function nudge(){
+    btns.forEach(function(b){ b.classList.add('ux-au-nudge'); });
+    setTimeout(function(){ btns.forEach(function(b){ b.classList.remove('ux-au-nudge'); }); }, 1100);
+  }
+  function makeBtn(id, cls){
+    var b = doc.createElement('button');
+    b.type = 'button'; b.id = id; b.className = cls;
+    b.innerHTML = SVG_OFF + SVG_ON;
+    b.addEventListener('click', function(ev){ ev.stopPropagation(); setOn(!on); try { poke(); } catch (e) {} });
+    btns.push(b);
+    return b;
+  }
+  /* 재생바(#bar) 안 — 재생 버튼 바로 옆 */
+  var barEl = doc.getElementById('bar');
+  if (barEl){
+    var btn = makeBtn('uxAudioBtn', 'db db-ic ux-au');
+    var col = doc.getElementById('dockCollapseBtn');
+    if (col && col.parentNode === barEl) barEl.insertBefore(btn, col); else barEl.appendChild(btn);
+  }
+  /* 전체화면 축소형(gold-side) 안 */
+  var gs = doc.getElementById('goldSide');
+  if (gs){
+    var fb = makeBtn('uxAudioFs', 'gb ux-au ux-au-fs');
+    gs.appendChild(fb);
+  }
+  /* 첫 방문 기본 음소거 — 모든 audio 를 즉시 음소거 */
+  audios().forEach(function(a){ stopFade(a); try { a.muted = !on; if (on) a.volume = 1; } catch (e) {} });
+  updateBtns();
+  try { new MutationObserver(updateBtns).observe(root, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
+  window.USAN_AUDIO_ON = function(){ return !!on; };
+}
+
+/* 8편 지도 마감 묶음 부팅 — 황금 틀 인라인 스크립트(DOMContentLoaded) 뒤에 실행 */
+function uxBoot1228b(){ uxFooterBrand(); uxEraGauge(); uxAudioManner(); }
+if (doc.readyState === 'complete') uxBoot1228b(); else doc.addEventListener('DOMContentLoaded', uxBoot1228b);
+
 })();
