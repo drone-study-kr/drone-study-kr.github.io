@@ -1995,6 +1995,9 @@ html[data-theme="navy"] body{background:var(--bg);color:var(--ink)}
 @media (min-width:640px){.brandrow .brand-mark.hs-mark{--ms:60px;width:60px;height:60px;border-radius:17px}}
 header.top .brandtop .brand-name,header.top html:not([data-lang="ko"]) .brandtop .brand-name{font:600 27px/1 var(--serif);letter-spacing:-.02em}
 @media (min-width:640px){header.top .brandtop .brand-name,header.top html:not([data-lang="ko"]) .brandtop .brand-name{font-size:31px}}
+header.top .brandrow .brandcol{justify-content:center;min-height:56px}
+@media (max-width:370px){header.top .brandrow .brandcol{min-height:52px}}
+@media (min-width:640px){header.top .brandrow .brandcol{min-height:60px}}
 header.top{padding:10px 0 10px;border-bottom:1px solid var(--hdr-line)}
 html[data-theme="navy"] header.top{padding:10px 0;background:#0E1E36;border-bottom:1px solid rgba(242,239,230,.10)}
 html[data-theme="navy"] header.top .brandcol{min-height:56px}
@@ -2013,17 +2016,25 @@ html[data-theme="navy"] .hdr-cap-bot .gear-btn{color:#F4C95D}
 .opus-h1 .brand-sub,html .opus-h1 .brand-sub,html:not([data-lang="ko"]) .opus-h1 .brand-sub{display:block;width:auto;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;white-space:normal;overflow:visible;text-overflow:clip;text-wrap:balance;word-break:keep-all;line-height:inherit}
 html:not([data-lang="ko"]) .opus-h1{letter-spacing:-.01em;word-break:normal}
 @media (min-width:900px){.wrap.opus-hero{padding-top:44px}}
-.axis{position:relative;margin:30px 0 16px;height:calc(var(--n,9)*16px + 34px)}
-.axis a{position:absolute;left:0;right:0;height:16px;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.axis a i{position:absolute;top:6px;height:4px;min-width:5px;border-radius:2px;background:var(--ink);opacity:.42;transition:opacity .2s,background .2s}
+.axis{position:relative;margin:30px 0 16px;height:calc(var(--n,9)*22px + 34px)}
+.axis a{position:absolute;left:0;right:0;height:22px;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.axis a i{position:absolute;top:9px;height:4px;min-width:5px;border-radius:2px;background:var(--ink);opacity:.42;transition:opacity .2s,background .2s}
 .axis.on a i{opacity:.16}
 .axis a.on i{opacity:1!important;background:var(--now)}
 @media(hover:hover){.axis a:hover i{opacity:1;background:var(--now)}}
+.axis a:focus-visible{outline:2px solid var(--now);outline-offset:-2px;border-radius:6px}
+.axis-tip{position:absolute;z-index:6;display:block;padding:5px 11px;border-radius:999px;background:#0B182C;border:1px solid rgba(244,201,93,.68);color:#F6EFDD;font:600 12px/1.25 var(--sans);letter-spacing:0;white-space:nowrap;pointer-events:none;transform:translate(-50%,-100%);box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 3px rgba(244,201,93,.10);opacity:0;visibility:hidden;transition:opacity .14s ease,visibility .14s ease}
+.axis-tip.on{opacity:1;visibility:visible}
+.axis-tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:#0B182C;border-right:1px solid rgba(244,201,93,.68);border-bottom:1px solid rgba(244,201,93,.68)}
 .axis span{position:absolute;bottom:0;font:500 12px/1 var(--sans);color:var(--ink2);transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
 .axis span:first-of-type{transform:none}
 .axis span:last-of-type{transform:translateX(-100%)}
 .axis u{position:absolute;top:0;bottom:22px;width:1px;background:var(--hair)}
-@media (prefers-reduced-motion:reduce){.axis a i{transition:none}}
+@media (prefers-reduced-motion:reduce){.axis a i,.axis-tip{transition:none}}
+/* 선택한 연표 → 지도 카드 하이라이트 플래시 */
+@keyframes axisCardFlash{0%{box-shadow:inset 0 0 0 2px rgba(244,201,93,.95),0 0 0 4px rgba(244,201,93,.16)}100%{box-shadow:inset 0 0 0 2px rgba(244,201,93,0),0 0 0 4px rgba(244,201,93,0)}}
+.card.acc.c34.is-axis-flash{animation:axisCardFlash 1.7s ease-out;background-color:rgba(244,201,93,.09)!important}
+@media (prefers-reduced-motion:reduce){.card.acc.c34.is-axis-flash{animation:none;box-shadow:inset 0 0 0 2px rgba(244,201,93,.95);background-color:rgba(244,201,93,.09)!important}}
 
 /* ── 3) 4대 카테고리 탭 — 이모지 0 · 모노라인 SVG + 밑줄 활성 ─────── */
 .catbar{position:sticky;top:0;z-index:30;margin-top:0;padding:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:0;border-bottom:1px solid var(--line)}
@@ -2489,7 +2500,7 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
 <!-- 🏛 Opus v2 히어로 — 세리프 헤드라인 + 5천 년 막대축 연표 -->
 <section class="opus-hero wrap" aria-labelledby="opusH1">
   <h1 class="opus-h1" id="opusH1"><span class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</span></h1>
-  <nav class="axis" id="axis" aria-label="5천 년 위의 지도들"></nav>
+  <nav class="axis" id="axis" aria-label="5천 년 위의 지도들"><em class="axis-tip" id="axisTip" aria-hidden="true"></em></nav>
 </section>
 
 <nav class="catbar" aria-label="학습 주제">
@@ -7171,7 +7182,7 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
 })();
 </script>
 <script id="opus-axis-1228">
-/* 🏛 Opus v2 — 5천 년 막대축 연표(스크롤/호버 점등) + 공부 도구 5개국어 (2026-12-28) */
+/* 🏛 Opus v2 — 5천 년 막대축 연표 (스크롤/호버 점등 · 툴팁 · 탭→카드 이동) + 공부 도구 5개국어 (2026-12-28) */
 (function(){
   'use strict';
   var D = document, $ = function(i){ return D.getElementById(i); };
@@ -7208,7 +7219,9 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
     }
     return 1;
   }
+  var PITCH = 22;   /* 행 간격 = 터치 히트 영역 높이 (20px+) */
   var axis = $('axis');
+  var tip = $('axisTip');
   var rows = [];
   var studyT = {
     h:  ['공부 도구','Study tools','学習ツール','學習工具','学习工具'],
@@ -7228,7 +7241,7 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
     for (var i = 0; i < K.length; i++) h += '<u style="left:' + (K[i][1]*100) + '%"></u>';
     for (var j = 0; j < AX.length; j++){
       var m = AX[j], a = xpos(m.a), b = xpos(m.b);
-      h += '<a href="#card" data-bm="' + m.bm + '" data-i="' + j + '" style="top:' + (j*16) + 'px"><i style="left:' + (a*100).toFixed(2) + '%;width:' + ((b-a)*100).toFixed(2) + '%"></i></a>';
+      h += '<a href="#card" data-bm="' + m.bm + '" data-i="' + j + '" style="top:' + (j*PITCH) + 'px"><i style="left:' + (a*100).toFixed(2) + '%;width:' + ((b-a)*100).toFixed(2) + '%"></i></a>';
     }
     for (var k = 0; k < K.length; k++){
       if (k === 4) continue;
@@ -7237,9 +7250,14 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
     }
     axis.innerHTML = h;
     rows = Array.prototype.slice.call(axis.querySelectorAll('a'));
+    tip = $('axisTip');
+    if (!tip){
+      tip = D.createElement('em'); tip.id = 'axisTip'; tip.className = 'axis-tip'; tip.setAttribute('aria-hidden', 'true');
+      axis.appendChild(tip);
+    }
   }
   function idxOf(bm){ for (var i = 0; i < AX.length; i++) if (AX[i].bm === bm) return i; return -1; }
-  var hoverI = null, scrollI = null;
+  var hoverI = null, scrollI = null, tipTimer = 0;
   function apply(){
     if (!axis) return;
     var cur = hoverI != null ? hoverI : scrollI;
@@ -7247,6 +7265,28 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
     for (var i = 0; i < rows.length; i++) rows[i].classList.toggle('on', String(i) === String(cur));
   }
   function setHover(i){ if (i !== hoverI){ hoverI = i; apply(); } }
+
+  /* ── 🏷 연표 막대 툴팁: '로마 제국 · BC 509–AD 476' ── */
+  function tipPlace(i){
+    if (!tip || !axis || !AX[i]) return;
+    var m = AX[i], aw = axis.clientWidth || 354;
+    var mid = (xpos(m.a) + xpos(m.b)) / 2 * aw;
+    tip.style.left = '0px';
+    var tw = tip.getBoundingClientRect().width || tip.offsetWidth || 160;
+    var left = Math.max(tw / 2 + 3, Math.min(aw - tw / 2 - 3, mid));
+    tip.style.left = Math.round(left) + 'px';
+    tip.style.top = (i * PITCH + 4) + 'px';
+  }
+  function tipShow(i){
+    if (!tip || !axis || i == null || i < 0 || !AX[i]) return;
+    var m = AX[i];
+    tip.textContent = pick(m.name) + ' · ' + pick(m.lab);
+    tip.classList.add('on');
+    tipPlace(i);
+    var j = i;
+    (window.requestAnimationFrame || function(f){ setTimeout(f, 16); })(function(){ if (tip.classList.contains('on')) tipPlace(j); });
+  }
+  function tipHide(){ if (tip) tip.classList.remove('on'); clearTimeout(tipTimer); tipTimer = 0; }
 
   function visibleCards(){
     var cards = D.querySelectorAll('.card.c34[data-bm]'), out = [];
@@ -7275,10 +7315,12 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
   function onScroll(){ if (!ticking){ ticking = true; (window.requestAnimationFrame || function(f){ setTimeout(f, 16); })(computeScroll); } }
 
   D.addEventListener('pointerover', function(e){
+    if (e.pointerType === 'touch') return;
     var c = e.target && e.target.closest ? e.target.closest('.card.c34[data-bm]') : null;
     if (c) setHover(idxOf(c.getAttribute('data-bm')));
   });
   D.addEventListener('pointerout', function(e){
+    if (e.pointerType === 'touch') return;
     var c = e.target && e.target.closest ? e.target.closest('.card.c34[data-bm]') : null;
     if (c && !(e.relatedTarget && c.contains(e.relatedTarget))) setHover(null);
   });
@@ -7290,24 +7332,77 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
     var c = e.target && e.target.closest ? e.target.closest('.card.c34[data-bm]') : null;
     if (c) setHover(null);
   });
+
   if (axis){
+    /* 마우스 호버: 막대 점등 + 이름·연도 툴팁 */
+    axis.addEventListener('pointerover', function(e){
+      if (e.pointerType === 'touch') return;
+      var a = e.target && e.target.closest ? e.target.closest('a[data-bm]') : null;
+      if (!a) return;
+      var i = idxOf(a.getAttribute('data-bm'));
+      clearTimeout(tipTimer); tipTimer = 0;
+      setHover(i); tipShow(i);
+    });
+    axis.addEventListener('pointerout', function(e){
+      if (e.pointerType === 'touch') return;
+      var a = e.target && e.target.closest ? e.target.closest('a[data-bm]') : null;
+      if (!a) return;
+      if (e.relatedTarget && a.contains(e.relatedTarget)) return;
+      setHover(null); tipHide();
+    });
+    axis.addEventListener('focusin', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[data-bm]') : null;
+      if (!a) return; var i = idxOf(a.getAttribute('data-bm')); setHover(i); tipShow(i);
+    });
+    axis.addEventListener('focusout', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[data-bm]') : null;
+      if (a){ setHover(null); tipHide(); }
+    });
+
+    /* 클릭·터치: 툴팁 표시 → 해당 지도 카드로 부드럽게 이동 + 카드 하이라이트 */
     axis.addEventListener('click', function(e){
       var a = e.target && e.target.closest ? e.target.closest('a[data-bm]') : null;
       if (!a) return;
       e.preventDefault();
-      var cards = visibleCards(), bm = a.getAttribute('data-bm'), target = null;
+      var bm = a.getAttribute('data-bm');
+      var target = null, cards = visibleCards();
       for (var i = 0; i < cards.length; i++){ if (cards[i].getAttribute('data-bm') === bm){ target = cards[i]; break; } }
-      if (target){
+      var i0 = idxOf(bm);
+      if (i0 >= 0){ setHover(i0); tipShow(i0); }
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(function(){ hoverI = null; tipHide(); computeScroll(); }, 2400);
+      var go = function(){
+        if (!target) return;
         var rm = false; try { rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(_){}
         try { target.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' }); } catch(_){ target.scrollIntoView(); }
+        target.classList.remove('is-axis-flash'); void target.offsetWidth; target.classList.add('is-axis-flash');
+        setTimeout(function(){ target.classList.remove('is-axis-flash'); }, 1700);
+      };
+      if (target){ go(); }
+      else {
+        /* 현재 탭·소탭에 없으면 다른 소탭/대탭으로 전환 후 이동 */
+        var any = D.querySelector('.card.c34[data-bm="' + bm + '"]');
+        if (any){
+          var sp = any.closest('.subpanel');
+          if (sp && sp.hidden){
+            var st = sp.id.replace('subpanel-', '');
+            var tb = D.querySelector('.subtab[data-sub="' + st + '"]');
+            if (tb && !tb.hidden){ tb.click(); }
+            setTimeout(function(){ var t2 = D.querySelector('#' + sp.id + ' .card.c34[data-bm="' + bm + '"]'); if (t2){ target = t2; go(); } }, 420);
+          } else {
+            var pn = any.closest('.panel');
+            if (pn && pn.hidden){ var tb2 = D.querySelector('.cat[data-panel="' + pn.id + '"]'); if (tb2) tb2.click(); }
+            setTimeout(function(){ target = any; go(); }, 420);
+          }
+        }
       }
     });
   }
   D.addEventListener('click', function(e){
-    if (e.target && e.target.closest && e.target.closest('.subtab[data-sub],.cat[data-panel]')) setTimeout(function(){ scrollI = null; computeScroll(); }, 480);
+    if (e.target && e.target.closest && e.target.closest('.subtab[data-sub],.cat[data-panel]')) setTimeout(function(){ hoverI = null; scrollI = null; computeScroll(); }, 480);
   });
   window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll);
+  window.addEventListener('resize', function(){ onScroll(); if (tip && tip.classList.contains('on') && hoverI != null) tipShow(hoverI); });
 
   function opusLang(){
     if (axis) axis.setAttribute('aria-label', pick(axisAria));
@@ -7316,6 +7411,7 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
       rows[i].setAttribute('aria-label', pick(m.name) + ' · ' + pick(m.lab));
       rows[i].title = pick(m.name) + ' · ' + pick(m.lab);
     }
+    if (tip && tip.classList.contains('on') && hoverI != null) tipShow(hoverI);
     if (tpRep){ var tl = $('tpReportLbl'); if (tl) tpRep.setAttribute('aria-label', tl.textContent); tpRep.title = tl ? tl.textContent : ''; }
     var map = { oh: 'h', t1: 't1', d1: 'd1', t2: 't2', d2: 'd2', t3: 't3', d3: 'd3' };
     Object.keys(map).forEach(function(k){
