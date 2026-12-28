@@ -5427,6 +5427,7 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
     if (ug > lo) lo = ug;
     if (lo > g.groundY - 24) lo = Math.max(0, g.groundY - 24);
     g.landLo = lo;
+    g.dryClip = ambBuildDryPath(g);
     return g;
   }
   /* 우산 위 스파크 — 헤더 로고와 같은 지붕 9개 앵커(좌 어깨 → 꼭대기 → 우 어깨) */
@@ -5437,13 +5438,19 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
     var pts = A_TS.map(roofLeft); pts.push({ x:32, y:20 });
     for (var i = A_TS.length - 1; i >= 0; i--) pts.push({ x:64 - pts[i].x, y:pts[i].y });
     return pts.map(function(p, j){
-      var ax = g.cx + (p.x - 32) * sc, ay = g.top + (p.y - 20) * sc;
+      var ax = g.cx + (p.x - 32) * sc;
+      /* 앵커 y = 실제 흰색 갓 윗면(ambRoofY — 꼭지 캡 포함, 없으면 경로 중심선).
+         종전 `g.top + (p.y - 20) * sc` 는 g.roofY(=top+20sc)가 아니라 박스 상단 g.top 기준이라
+         앵커가 실제 갓보다 20vb(=우산 박스 폭의 31%) 위 허공에 떠 있었다 — 스파크 0·1 이 갓 위 허공에서
+         멈추고 튀던 원인. 이제 그릴 때와 똑같은 곡선(ambRoofY) 위에 정확히 내려앉는다. */
+      var ay = ambRoofY(g, ax);
+      if (ay == null) ay = g.top + p.y * sc;
       var dxn = Math.abs(p.x - 32) / 18, seed = j * 11.3 + 7;
       var sgn = p.x < 31.5 ? -1 : (p.x > 32.5 ? 1 : (ambRnd(j * 5.9 + 1) > 0.5 ? 1 : -1));
       var period = A_PERIOD[j];
       return { ax:ax, ay:ay, ch:(j % 2 === 0) ? '0' : '1', period:period, ph:ambRnd(seed * 4.3) * period,
         life:0.42 + 0.16 * ambRnd(seed * 3.1),
-        amp:(9.4 - 4.4 * dxn + 1.7 * ambRnd(seed * 1.7)) * sc,
+        amp:(3.4 - 1.7 * dxn + 0.7 * ambRnd(seed * 1.7)) * sc,   /* 갓 테두리에 붙어 톡 튀는 낮은 포물선(≈2~4vb) — 허공 도약 금지 */
         drift:sgn * (0.9 + 2.7 * ambRnd(seed * 2.3)) * sc,
         sz:(4.6 + 0.9 * ambRnd(seed * 5.7)) * sc * 0.94,
         szD:(5.3 + 0.8 * ambRnd(seed * 6.1)) * sc * 0.94,
@@ -5603,11 +5610,36 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
       o.zone = 'roof';
       o.hitY = ambRoofY(g, x);
       o.dir = (x < g.cx - 0.6) ? -1 : (x > g.cx + 0.6 ? 1 : (r(7.77) > 0.5 ? 1 : -1));
-      o.shedDur = 0.46 + 0.22 * r(9.13);
-      o.shedVx = (52 + 36 * r(10.31)) * (d.li === 2 ? 1.16 : (d.li === 0 ? 0.82 : 1)) * u1;
-      o.shedVy = (14 + 16 * r(10.91)) * u1;
-      o.shedAy = (130 + 70 * r(11.19)) * u1;
-      o.shedSz = (1.05 + 0.45 * r(11.41)) * (d.li === 2 ? 1.25 : (d.li === 0 ? 0.8 : 1)) * u1;
+      /* 갓 곡선의 바깥 법선 — 꼭지(둥근 캡)는 캡 원의 반지름 방향, 갓 아크는 이웃 두 점 기울기(noKnob)로 구한다.
+         접촉한 방울은 이 법선 바깥으로 '톡' 터지며 사라진다. */
+      var knR = AMB_KNOB.r * g.s;
+      if (Math.abs(x - g.cx) < knR){
+        var kdx = (x - g.cx) / knR;
+        o.nx = kdx; o.ny = -Math.sqrt(Math.max(0, 1 - kdx * kdx));
+      } else {
+        var sxL = ambRoofYClamped(g, x - 1.5, true), sxR = ambRoofYClamped(g, x + 1.5, true);
+        var tgx = 3, tgy = sxR - sxL, tgl = Math.sqrt(tgx * tgx + tgy * tgy) || 1;
+        o.nx = tgy / tgl; o.ny = -tgx / tgl;
+      }
+      /* 스플래시 파편 — 인트로 v3.1 문법(바깥 법선 kick + 접선 확산 + 중력 포물선): 물방울 2~3 + 0·1 글자 1~2 = 3~5개 */
+      var uS = g.s / 3.29;                                  /* 390px · 우산 100% 기준 상대 스케일 */
+      o.splOff = 1.6 * uS;
+      o.splDur = 0.42 + 0.16 * r(9.13);
+      o.spl = [];
+      var nF = 3 + (r(16.21) > 0.62 ? 1 : 0);
+      if (nF === 3 && r(17.33) > 0.72) nF = 5;              /* 3~5개 */
+      for (var fk = 0; fk < nF; fk++){
+        var rk1 = r(18.7 + fk * 3.17), rk2 = r(19.31 + fk * 2.51), rk3 = r(20.13 + fk * 4.03), rk4 = r(21.47 + fk * 1.61);
+        var fang = (rk1 - 0.5) * 1.5 + o.dir * 0.16;         /* 법선 ±0.75rad, 갓 바깥쪽으로 살짝 편향 */
+        var fca = Math.cos(fang), fsa = Math.sin(fang);
+        var fdx = o.nx * fca - o.ny * fsa, fdy = o.nx * fsa + o.ny * fca;
+        var fsp = (60 + 86 * rk2) * uS;
+        var isG = (fk === 0) || (rk4 < 0.34);               /* 첫 파편은 0·1 글자, 나머지는 물방울 위주 */
+        o.spl.push({ vx:fdx * fsp, vy:fdy * fsp, g:(300 + 210 * rk3) * uS,
+          glyph:isG, ch:(rk4 > 0.5 ? '1' : '0'),
+          sz:(isG ? (1.30 + 0.55 * rk2) * g.s : (0.66 + 0.36 * rk1) * g.s),
+          life:o.splDur * (0.70 + 0.55 * rk3) });
+      }
     } else {
       /* 갓 바깥 — 모든 방울은 화면 하단 원근 바닥면(landLo=h*0.78 ~ groundY=h*0.975)까지 내려가 자기 착지점
          (x, landY) 에서만 1:1 파문을 만든다. 허공(중간 높이) 착지·파문 0. 레이어별로 먼 방울일수록 지평선 쪽에. */
@@ -5630,7 +5662,7 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
   function ambDrawGlyph(ctx, cp, p, y, endY, km){
     var fs = cp.fs * km, tl = cp.tl * km, tw = cp.lw * km;
     var x = cp.x;
-    var a = cp.al * Math.min(1, (y + 14) / 30 + 0.06) * Math.min(1, (endY - y) / 10 + 0.08);
+    var a = cp.al * Math.min(1, (y + 14) / 30 + 0.06) * Math.min(1, (endY - y) / 1.2 + 0.05);   /* 끝 10px 페이드 제거 — 흰 갓에 닿는 순간까지 또렷하게 */
     if (a <= 0.004) return;
     var ty0 = y - fs * 0.78 - tl, ty1 = y - fs * 0.25;
     var grad = ctx.createLinearGradient(0, ty0, 0, ty1);
@@ -5692,33 +5724,90 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
     ctx.restore();
     if (rec) rec.ripples.push({ x:x, y:y, la:la, dur:cp.ripDur, ground:cp.ground });
   }
-  /* 우산 갓에 닿은 방울의 튕김 — 실제 흰색 표면을 타고 양옆 바깥으로 미끄러진 뒤 갓 밖에서 자유 낙하하며 소멸.
-     표면(ambRoofY)보다 아래로는 절대 내려가지 않는다. */
-  function ambShedPos(cp, la, g, km){
-    var off = cp.shedSz * km + 0.4 * (g.fsK || 1);
-    var px = cp.x + cp.dir * cp.shedVx * la * (1 + 0.12 * la);
-    var py = cp.hitY - off + cp.shedVy * la + 0.5 * cp.shedAy * la * la;
-    if (px >= g.canopyL - 0.5 && px <= g.canopyR + 0.5){
-      var sy = ambRoofYClamped(g, px) - off;
-      if (py > sy) py = sy;
-    }
-    return { x:px, y:py };
+  /* 마른 구역 클립 패스 — x∈[canopyL,canopyR] 이고 y > 실제 흰 갓 곡선(ambRoofY) 인 영역을 evenodd 로 잘라 낸다 */
+  function ambBuildDryPath(g){
+    var P = new Path2D();
+    P.rect(0, 0, g.W, g.H);
+    P.moveTo(g.canopyL, ambRoofYClamped(g, g.canopyL) - 0.5);
+    for (var dx0 = g.canopyL + 2; dx0 < g.canopyR; dx0 += 2) P.lineTo(dx0, ambRoofYClamped(g, dx0) - 0.5);
+    P.lineTo(g.canopyR, ambRoofYClamped(g, g.canopyR) - 0.5);
+    P.lineTo(g.canopyR, g.H); P.lineTo(g.canopyL, g.H); P.closePath();
+    return P;
   }
-  function ambDrawShed(ctx, cp, d, la, g, km, rec){
-    if (la < 0 || la >= cp.shedDur) return;
-    var q = la / cp.shedDur;
-    var p1 = ambShedPos(cp, la, g, km);
-    var p0 = ambShedPos(cp, Math.max(0, la - 0.05), g, km);
-    var al = 0.92 * Math.pow(1 - q, 1.15) * Math.min(1, q * 14 + 0.5);
-    var rgb = cp.rgb;
+  /* 우산 갓에 닿은 방울의 '톡' 스플래시 — 인트로 v3.1 문법: 흰 갓 윗면 접촉점에서 바깥 법선 방향으로
+     작은 섬광 + 미세 광선 3줄기 + 0·1·물방울 파편 3~5개가 톡 튀어 중력 포물선으로 떨어지며 사라진다.
+     갓 곡선 아래(마른 구역)로는 절대 그리지 않는다(클립 + 되떨어지면 소멸). */
+  function ambSplashPos(cp, f, la){
+    return { x:cp.x + cp.nx * cp.splOff + f.vx * la,
+             y:cp.hitY + cp.ny * cp.splOff + f.vy * la + 0.5 * f.g * la * la };
+  }
+  function ambDrawSplash(ctx, cp, d, la, g, km, rec){
+    if (la < 0 || la >= cp.splDur || !cp.spl) return;
+    var uS = g.s / 3.29, rgb = cp.rgb;
     ctx.save();
-    ctx.strokeStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (al * 0.5).toFixed(3) + ')';
-    ctx.lineWidth = Math.max(0.8 * (g.fsK || 1), cp.shedSz * km * 0.8); ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
-    ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + al.toFixed(3) + ')';
-    ctx.beginPath(); ctx.arc(p1.x, p1.y, cp.shedSz * km * (1 - 0.25 * q), 0, 6.2832); ctx.fill();
+    if (g.dryClip) ctx.clip(g.dryClip, 'evenodd');            /* 갓 곡선 아래(마른 구역)는 잘라 낸다 */
+    /* ① 접촉 순간의 작은 섬광(톡) + 광선 3줄기 — 0.17s */
+    var qf = la / 0.17;
+    if (qf < 1){
+      var aa = (1 - qf) * (1 - qf);
+      var fr = (2.2 + 9.0 * Math.pow(qf, 0.55)) * uS;
+      var grd = ctx.createRadialGradient(cp.x, cp.hitY, 0, cp.x, cp.hitY, fr);
+      grd.addColorStop(0, 'rgba(255,252,240,' + (0.95 * aa).toFixed(3) + ')');
+      grd.addColorStop(0.36, 'rgba(255,228,156,' + (0.62 * aa).toFixed(3) + ')');
+      grd.addColorStop(1, 'rgba(240,190,90,0)');
+      ctx.fillStyle = grd;
+      ctx.beginPath(); ctx.arc(cp.x, cp.hitY, fr, 0, 6.2832); ctx.fill();
+      var ext = Math.sqrt(Math.min(1, qf * 1.6));
+      var rayA = [0, 0.42, -0.42], rayL = [9.4, 5.4, 5.4];
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(255,244,212,' + (0.80 * aa).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(0.75, 0.62 * uS);
+      for (var k = 0; k < 3; k++){
+        var cs = Math.cos(rayA[k]), sn = Math.sin(rayA[k]);
+        var rx = cp.nx * cs - cp.ny * sn, ry = cp.nx * sn + cp.ny * cs;
+        var L0 = 1.0 * uS, L1 = (1.0 + rayL[k] * ext) * uS;
+        ctx.beginPath(); ctx.moveTo(cp.x + rx * L0, cp.hitY + ry * L0); ctx.lineTo(cp.x + rx * L1, cp.hitY + ry * L1); ctx.stroke();
+      }
+      /* 얕은 곡선 스플래시 — 접촉점 좌우로 흰 갓 테두리를 타고 번지는 짧은 물결(0.17s) */
+      var sw = (3.0 + 9.5 * ext) * uS, nS = 10;
+      ctx.strokeStyle = 'rgba(255,246,220,' + (0.72 * aa).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(0.8, 0.78 * uS);
+      ctx.beginPath();
+      for (var si = 0; si <= nS; si++){
+        var sx2 = cp.x - sw + (2 * sw) * si / nS;
+        var sy2 = ambRoofYClamped(g, sx2) - (0.3 + 1.4 * qf) * uS;
+        if (si === 0) ctx.moveTo(sx2, sy2); else ctx.lineTo(sx2, sy2);
+      }
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(255,255,250,' + (0.92 * aa).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(cp.x, cp.hitY, (0.7 + 1.15 * qf) * uS, 0, 6.2832); ctx.fill();
+    }
+    /* ② 파편 3~5개 — 바깥 법선 바깥으로 톡, 중력 포물선 낙하 */
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    for (var i = 0; i < cp.spl.length; i++){
+      var f = cp.spl[i];
+      var q = la / f.life;
+      if (q >= 1) continue;
+      var pp = ambSplashPos(cp, f, la);
+      if (pp.x >= g.canopyL && pp.x <= g.canopyR && pp.y > ambRoofYClamped(g, pp.x) - 0.3) continue;   /* 갓으로 되떨어지면 소멸 */
+      var al = 0.92 * Math.pow(1 - q, 1.2) * Math.min(1, la * 30 + 0.5);
+      if (al <= 0.012) continue;
+      if (rec) rec.sheds.push({ x:pp.x, y:pp.y, la:la });
+      if (f.glyph){
+        var fsz = f.sz * km * (0.80 + 0.20 * Math.min(1, la / 0.07));
+        ctx.font = '700 ' + fsz.toFixed(2) + 'px ' + AMB_MONO;
+        ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + al.toFixed(3) + ')';
+        ctx.fillText(f.ch, pp.x, pp.y);
+      } else {
+        var pb = ambSplashPos(cp, f, Math.max(0, la - 0.03));
+        ctx.strokeStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (al * 0.50).toFixed(3) + ')';
+        ctx.lineWidth = Math.max(0.7, f.sz * km * 1.05); ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(pb.x, pb.y); ctx.lineTo(pp.x, pp.y); ctx.stroke();
+        ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + al.toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(pp.x, pp.y, Math.max(0.5, f.sz * km * (1 - 0.35 * q)), 0, 6.2832); ctx.fill();
+      }
+    }
     ctx.restore();
-    if (rec) rec.sheds.push({ x:p1.x, y:p1.y, la:la });
   }
   function ambDrawDrops(t, g){
     var ctx = ambCtx;
@@ -5736,7 +5825,7 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
           ambDrawGlyph(ctx, cp, p, y, cp.hitY, km);
           if (rec) rec.drops.push({ x:cp.x, y:y, fs:cp.fs * km, zone:'roof', ch:cp.ch, landY:cp.hitY });
         } else {
-          ambDrawShed(ctx, cp, d, u - fd, g, km, rec);
+          ambDrawSplash(ctx, cp, d, u - fd, g, km, rec);
         }
         continue;
       }
@@ -5752,6 +5841,8 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
   }
   function ambDrawSparks(t, g){
     var ctx = ambCtx;
+    ctx.save();
+    if (g.dryClip) ctx.clip(g.dryClip, 'evenodd');            /* 갓 곡선 아래(마른 구역)는 잘라 낸다 — 어깨 사면 스파크 글자 꼬리가 곡선 밑으로 파고들지 않게 */
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     var pal = ambPalette();
     for (var i = 0; i < ambSparks.length; i++){
@@ -5784,6 +5875,7 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
       }
     }
     ctx.globalAlpha = 1;
+    ctx.restore();
   }
   function ambPaint(t){
     if (!ambCtx || !ambGeoCache) return;
