@@ -8042,5 +8042,91 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 })();
 
 </script>
+<script id="small-tap-playpause-js">
+/* ═══ 작은 창(일반 화면) 빈 지도 1탭 = 재생 / 일시정지 토글 (2026-12-28)
+   · map-ux.js(defer)의 '지도(#mapbox) 빈 곳 탭 = 전체화면 진입'을 이 스크립트가 먼저(document 캡처 click)
+     가로채, 작은 창(html.ux-fs 아님)에서는 전체화면 대신 현재 장면 음성 도슨트를 재생/일시정지 토글한다.
+   · 전체화면 진입은 전용 ⛶ 버튼(#gFs → #uxFs)으로만. 전체화면(ux-fs) 안의 1탭 복귀·자동 숨김(HARD GATE)은
+     map-ux 에 그대로 맡긴다(여기서는 손대지 않음).
+   · 드래그(8px 이상)·핀치(멀티터치)·핀/버튼/확대 게이지/2D·3D 스위치·팝업 위 탭은 건드리지 않는다.
+     팝업이 열려 있던 탭은 팝업만 닫고 토글하지 않는다. */
+(function(){
+  var doc = document, root = doc.documentElement;
+  var mapbox = doc.getElementById('mapbox');
+  if (!mapbox) return;
+  var EXCLUDE = '.pin, .hit, .relic, .vz-card, button, a, input, select, textarea, [role="button"], [role="slider"], .gpin, .gpin-lbl, .globe-overlay, #viewSwitch, .zoom-gauge, .eraTag, .wm, .globe-status, .gold-pop, .sel-pop, .ux-pop';
+  var POPS = ['opPop', 'langPop', 'layoutPop', 'selPop', 'hybSet'];
+  function inFs(){ return root.classList.contains('ux-fs') || !!doc.fullscreenElement; }
+  function isShown(el){
+    if (!el || el.hidden) return false;
+    try { var cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden') return false; } catch (e) {}
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+  function popupOpen(){
+    for (var i = 0; i < POPS.length; i++){ if (isShown(doc.getElementById(POPS[i]))) return true; }
+    return false;
+  }
+  function blankMapTarget(t){
+    if (!t || !t.closest) return false;
+    if (!t.closest('#mapbox')) return false;
+    if (t.closest(EXCLUDE)) return false;
+    return true;
+  }
+  var pts = {}, cand = null, armed = null;
+  function countPts(){ var n = 0; for (var k in pts) if (pts[k]) n++; return n; }
+  function dist(a, b){ return Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)); }
+
+  /* window 캡처: 문서(html) 캡처보다 먼저 실행 → 선택 팝업(#selPop)이 닫히기 전 상태를 기록할 수 있다 */
+  window.addEventListener('pointerdown', function(e){
+    armed = null;
+    pts[e.pointerId] = true;
+    if (countPts() === 1){
+      cand = (!inFs() && blankMapTarget(e.target)) ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), pop: popupOpen() } : null;
+    } else { cand = null; } /* 멀티터치(핀치) = 탭 아님 */
+  }, true);
+  window.addEventListener('pointermove', function(e){
+    if (!cand || e.pointerId !== cand.id) return;
+    if (dist(cand, e) > 8) cand = null;
+  }, true);
+  window.addEventListener('pointerup', function(e){
+    if (pts[e.pointerId]) delete pts[e.pointerId];
+    if (!cand || e.pointerId !== cand.id){ if (countPts() === 0) cand = null; return; }
+    if (countPts() === 0){
+      if (Date.now() - cand.t <= 700 && dist(cand, e) <= 8) armed = { t: Date.now(), x: cand.x, y: cand.y, pop: cand.pop };
+      cand = null;
+    } else { cand = null; }
+  }, true);
+  window.addEventListener('pointercancel', function(e){
+    if (pts[e.pointerId]) delete pts[e.pointerId];
+    cand = null;
+  }, true);
+
+  function closeOwnPops(){
+    ['opPop', 'langPop', 'layoutPop'].forEach(function(id){ var el = doc.getElementById(id); if (el) el.hidden = true; });
+    ['gOp', 'sOp', 'mOp', 'gLang', 'sLang', 'hLang', 'mLang', 'tlOrder'].forEach(function(id){ var b = doc.getElementById(id); if (b) b.setAttribute('aria-expanded', 'false'); });
+  }
+  function togglePlay(){
+    var b = doc.getElementById('docentBtn');
+    if (!b) return;
+    b.click(); /* 기존 🔊 듣기/⏸ 정지 핸들러(toggleDoc) 그대로 사용 */
+  }
+
+  doc.addEventListener('click', function(ev){
+    if (inFs()){ armed = null; return; } /* 전체화면 안 1탭 = map-ux 기존 동작(HARD GATE 복귀) */
+    if (!blankMapTarget(ev.target)){ armed = null; return; }
+    /* 빈 지도에서 올라온 click — map-ux 의 전체화면 진입을 여기서 막는다 */
+    ev.preventDefault();
+    ev.stopPropagation();
+    ev.stopImmediatePropagation();
+    var a = armed; armed = null;
+    if (!a) return;                                 /* 드래그·핀치 뒤 click → 토글 안 함 */
+    if (Date.now() - a.t > 1000) return;
+    if (Math.sqrt((ev.clientX - a.x) * (ev.clientX - a.x) + (ev.clientY - a.y) * (ev.clientY - a.y)) > 12) return;
+    if (a.pop){ closeOwnPops(); return; }           /* 팝업 닫기 탭 → 닫기만 */
+    togglePlay();
+  }, true);
+})();
+</script>
 </body>
 </html>
