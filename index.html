@@ -1989,19 +1989,23 @@ html[data-theme="navy"]{
 }
 html[data-theme="navy"] body{background:var(--bg);color:var(--ink)}
 
-/* ── 1) 헤더 — bv6 우산 로고 + 세리프 우산노트 + 통합 모노라인 캡슐 ── */
+/* ── 1) 헤더 — bv6 아이콘 + 세리프 우산노트 + 부제 2줄(아이콘과 1:1 높이) + 통합 캡슐 ── */
 .brandrow .brand-mark.hs-mark{--ms:56px;width:56px;height:56px;border-radius:16px}
 @media (max-width:370px){.brandrow .brand-mark.hs-mark{--ms:52px;width:52px;height:52px;border-radius:15px}}
 @media (min-width:640px){.brandrow .brand-mark.hs-mark{--ms:60px;width:60px;height:60px;border-radius:17px}}
-header.top .brandtop .brand-name,header.top html:not([data-lang="ko"]) .brandtop .brand-name{font:600 27px/1 var(--serif);letter-spacing:-.02em}
-@media (min-width:640px){header.top .brandtop .brand-name,header.top html:not([data-lang="ko"]) .brandtop .brand-name{font-size:31px}}
-header.top .brandrow .brandcol{justify-content:center;min-height:56px}
-@media (max-width:370px){header.top .brandrow .brandcol{min-height:52px}}
-@media (min-width:640px){header.top .brandrow .brandcol{min-height:60px}}
-header.top{padding:10px 0 10px;border-bottom:1px solid var(--hdr-line)}
-html[data-theme="navy"] header.top{padding:10px 0;background:#0E1E36;border-bottom:1px solid rgba(242,239,230,.10)}
-html[data-theme="navy"] header.top .brandcol{min-height:56px}
-@media (min-width:640px){html[data-theme="navy"] header.top .brandcol{min-height:60px}}
+header.top{padding:10px 0;border-bottom:1px solid var(--hdr-line)}
+header.top .brandrow .brandcol{justify-content:space-between;gap:0;min-height:56px;height:56px}
+@media (max-width:370px){header.top .brandrow .brandcol{min-height:52px;height:52px}}
+@media (min-width:640px){header.top .brandrow .brandcol{min-height:60px;height:60px}}
+header.top .brandtop{flex:0 0 auto;align-items:flex-start}
+header.top .brandbot{flex:0 0 auto;align-items:flex-end;display:flex}
+header.top .brandtop .brand-name,header.top html:not([data-lang="ko"]) .brandtop .brand-name{font:600 24px/1.05 var(--serif);letter-spacing:-.02em}
+header.top .brandcol .brand-sub,header.top html:not([data-lang="ko"]) .brandcol .brand-sub{display:block;max-width:14em;margin:0;font:500 11px/1.32 var(--sans);letter-spacing:-.01em;color:var(--hdr-sub);white-space:normal;word-break:keep-all;text-wrap:balance;overflow:visible;text-overflow:clip}
+@media (min-width:640px){
+  header.top .brandtop .brand-name,header.top html:not([data-lang="ko"]) .brandtop .brand-name{font-size:26px}
+  header.top .brandcol .brand-sub,header.top html:not([data-lang="ko"]) .brandcol .brand-sub{font-size:11.5px}
+}
+html[data-theme="navy"] header.top{background:#0E1E36;border-bottom:1px solid rgba(242,239,230,.10)}
 html[data-theme="navy"] .brandrow .brand-mark{box-shadow:0 0 14px rgba(217,178,95,.24),0 0 0 1px rgba(244,201,93,.32),0 0 0 4px var(--hdr-mark-glow),0 6px 14px var(--hdr-mark-sh),inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1.5px rgba(244,201,93,.24)}
 html[data-theme="navy"] .hdr-capsule{border-color:rgba(242,239,230,.18);background:rgba(242,239,230,.05);border-radius:14px;box-shadow:none}
 html[data-theme="navy"] .hdr-capsule .amb-pill{color:#F4C95D}
@@ -2010,19 +2014,36 @@ html[data-theme="navy"] .hdr-cap-bot .hdr-cap-div{background:rgba(242,239,230,.1
 html[data-theme="navy"] .hdr-cap-bot .lang-pill{color:#F2EFE6}
 html[data-theme="navy"] .hdr-cap-bot .gear-btn{color:#F4C95D}
 
-/* ── 2) 히어로 — 세리프 헤드라인 + 5천 년 막대축 연표 ────────────── */
-.wrap.opus-hero{position:relative;padding-top:30px;padding-bottom:2px;max-width:796px}
-.opus-h1{margin:0;max-width:16em;font:600 clamp(27px,6.6vw,44px)/1.36 var(--serif);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
-.opus-h1 .brand-sub,html .opus-h1 .brand-sub,html:not([data-lang="ko"]) .opus-h1 .brand-sub{display:block;width:auto;margin:0;font:inherit;color:inherit;letter-spacing:inherit;text-align:left;white-space:normal;overflow:visible;text-overflow:clip;text-wrap:balance;word-break:keep-all;line-height:inherit}
-html:not([data-lang="ko"]) .opus-h1{letter-spacing:-.01em;word-break:normal}
-@media (min-width:900px){.wrap.opus-hero{padding-top:44px}}
-.axis{position:relative;margin:30px 0 16px;height:calc(var(--n,9)*22px + 34px)}
+/* ── 2) 연표 바 (trackbar) — 탭별 카테고리 색상 레지스트리 · 미니 필터 · 접기/펼치기 ── */
+.trackbar{max-width:796px;margin:0 auto;padding:7px 18px 8px;border-bottom:1px solid var(--line)}
+.trackbar[hidden]{display:none!important}
+.track-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+.track-kicker{display:inline-flex;align-items:center;gap:7px;min-width:0;font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not([data-lang="ko"]) .track-kicker{letter-spacing:0}
+.track-kicker::before{content:"";flex:0 0 auto;width:16px;height:4px;border-radius:2px;background:var(--kgrad,linear-gradient(90deg,#B3821F 0 50%,#1F6F54 50% 100%))}
+.track-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px;padding:0 12px 0 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,color .15s}
+.track-toggle:hover,.track-toggle:focus-visible{border-color:var(--now);background:rgba(244,201,93,.10);color:var(--ink);outline:none}
+.track-toggle:focus-visible{outline:2px solid var(--now);outline-offset:2px}
+.track-chev{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+.track-toggle[aria-expanded="true"] .track-chev{transform:rotate(180deg)}
+.track-body{margin-top:6px}
+.track-body[hidden]{display:none}
+.track-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.trk-chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink2);font:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,color .15s}
+.trk-chip .trk-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--c,#9aa4b2)}
+.trk-chip[data-trk="all"] .trk-dot{background:var(--kgrad,linear-gradient(90deg,#B3821F 0 50%,#1F6F54 50% 100%))}
+.trk-chip:hover{color:var(--ink);border-color:var(--c,var(--pill-bd))}
+.trk-chip[aria-pressed="true"]{color:var(--ink);border-color:var(--c,var(--now));background:color-mix(in srgb,var(--c,var(--now)) 20%,transparent)}
+.trk-chip:focus-visible{outline:2px solid var(--c,var(--now));outline-offset:2px}
+.track-body .axis{margin:6px 0 0}
+.axis{position:relative;margin:6px 0 0;height:calc(var(--n,9)*22px + 34px)}
 .axis a{position:absolute;left:0;right:0;height:22px;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.axis a i{position:absolute;top:9px;height:4px;min-width:5px;border-radius:2px;background:var(--ink);opacity:.42;transition:opacity .2s,background .2s}
-.axis.on a i{opacity:.16}
-.axis a.on i{opacity:1!important;background:var(--now)}
-@media(hover:hover){.axis a:hover i{opacity:1;background:var(--now)}}
-.axis a:focus-visible{outline:2px solid var(--now);outline-offset:-2px;border-radius:6px}
+.axis a[hidden]{display:none!important}
+.axis a i{position:absolute;top:9px;height:4px;min-width:5px;border-radius:2px;background:var(--bc,var(--ink));opacity:.78;transition:opacity .2s,filter .2s}
+.axis.on a i{opacity:.45}
+.axis a.on i{opacity:1!important;filter:brightness(1.28) saturate(1.08)}
+@media(hover:hover){.axis a:hover i{opacity:1;filter:brightness(1.28) saturate(1.08)}}
+.axis a:focus-visible{outline:2px solid var(--bc,var(--now));outline-offset:-2px;border-radius:6px}
 .axis-tip{position:absolute;z-index:6;display:block;padding:5px 11px;border-radius:999px;background:#0B182C;border:1px solid rgba(244,201,93,.68);color:#F6EFDD;font:600 12px/1.25 var(--sans);letter-spacing:0;white-space:nowrap;pointer-events:none;transform:translate(-50%,-100%);box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 3px rgba(244,201,93,.10);opacity:0;visibility:hidden;transition:opacity .14s ease,visibility .14s ease}
 .axis-tip.on{opacity:1;visibility:visible}
 .axis-tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:#0B182C;border-right:1px solid rgba(244,201,93,.68);border-bottom:1px solid rgba(244,201,93,.68)}
@@ -2030,11 +2051,14 @@ html:not([data-lang="ko"]) .opus-h1{letter-spacing:-.01em;word-break:normal}
 .axis span:first-of-type{transform:none}
 .axis span:last-of-type{transform:translateX(-100%)}
 .axis u{position:absolute;top:0;bottom:22px;width:1px;background:var(--hair)}
-@media (prefers-reduced-motion:reduce){.axis a i,.axis-tip{transition:none}}
+html[data-theme="navy"] .axis a i{opacity:.95;filter:brightness(1.25) saturate(1.05)}
+html[data-theme="navy"] .axis.on a i{opacity:.46}
+html[data-theme="navy"] .axis a.on i{opacity:1!important;filter:brightness(1.6) saturate(1.1)}
+@media (prefers-reduced-motion:reduce){.axis a i,.axis-tip,.track-chev{transition:none}}
 /* 선택한 연표 → 지도 카드 하이라이트 플래시 */
 @keyframes axisCardFlash{0%{box-shadow:inset 0 0 0 2px rgba(244,201,93,.95),0 0 0 4px rgba(244,201,93,.16)}100%{box-shadow:inset 0 0 0 2px rgba(244,201,93,0),0 0 0 4px rgba(244,201,93,0)}}
-.card.acc.c34.is-axis-flash{animation:axisCardFlash 1.7s ease-out;background-color:rgba(244,201,93,.09)!important}
-@media (prefers-reduced-motion:reduce){.card.acc.c34.is-axis-flash{animation:none;box-shadow:inset 0 0 0 2px rgba(244,201,93,.95);background-color:rgba(244,201,93,.09)!important}}
+.card.acc.is-axis-flash{animation:axisCardFlash 1.7s ease-out;background-color:rgba(244,201,93,.09)!important}
+@media (prefers-reduced-motion:reduce){.card.acc.is-axis-flash{animation:none;box-shadow:inset 0 0 0 2px rgba(244,201,93,.95);background-color:rgba(244,201,93,.09)!important}}
 
 /* ── 3) 4대 카테고리 탭 — 이모지 0 · 모노라인 SVG + 밑줄 활성 ─────── */
 .catbar{position:sticky;top:0;z-index:30;margin-top:0;padding:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:0;border-bottom:1px solid var(--line)}
@@ -2096,19 +2120,6 @@ html[data-theme="navy"] .ad-slot{border:1px dashed var(--line);background:transp
 html[data-theme="navy"] .ad-slot .ad-k{border:1px solid var(--line);background:transparent;color:var(--ink2)}
 html[data-theme="navy"] .fempty{border:1px dashed var(--line);border-radius:12px;color:var(--ink2)}
 html:not([data-lang="ko"]) .card.acc.c34 .c34-head h3{letter-spacing:0}
-
-/* ── 7) 공부 도구 3 (Opus v2 리스트) ─────────────────────────── */
-.opus-study{margin-top:34px;max-width:760px;margin-left:auto;margin-right:auto}
-.opus-study h2{margin:0 0 4px;font:600 13.5px/1.6 var(--sans);color:var(--ink2);letter-spacing:.01em}
-.opus-tools{list-style:none;margin:0;padding:0}
-.opus-tools a{display:flex;align-items:center;gap:12px;min-height:58px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
-.opus-tools li:last-child a{border-bottom:1px solid var(--line)}
-.opus-tools b{font:600 17px/1.35 var(--serif);letter-spacing:-.01em;flex:0 1 auto;min-width:0}
-.opus-tools span{margin-left:auto;color:var(--ink2);font-size:12.5px;font-weight:500;text-align:right;white-space:nowrap}
-.opus-tools .o-arr{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:var(--ink2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s,stroke .2s}
-@media(hover:hover){.opus-tools a:hover .o-arr{transform:translateX(4px);stroke:var(--ink)}}
-.opus-tools a:hover b{color:var(--now)}
-html:not([data-lang="ko"]) .opus-tools b{letter-spacing:0}
 
 /* ── 8) 푸터 — Opus v2 단정·간결 (navy) ───────────────────────── */
 html[data-theme="navy"] footer{margin:34px 0 0;padding:24px 0 30px;background:#0B182C;border-top:1px solid var(--line);color:var(--ink2)}
@@ -2403,6 +2414,9 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
         <div class="brandtop">
           <div class="brand-name">우산노트</div>
         </div>
+        <div class="brandbot">
+          <div class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</div>
+        </div>
       </div>
       <div class="hdr-capsule" id="hdrCapsule" role="group" aria-label="멍때리기 · 언어 · 설정">
         <button type="button" class="amb-pill" id="ambientBtn" aria-label="멍때리기 모드 열기" title="멍때리기 모드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17.4 4.1l.62 1.45 1.45.62-1.45.62-.62 1.45-.62-1.45-1.45-.62 1.45-.62z" fill="currentColor" stroke="none"/></svg><span id="ambientBtnTxt">멍때리기</span></button>
@@ -2497,10 +2511,19 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
   </div>
 </header>
 
-<!-- 🏛 Opus v2 히어로 — 세리프 헤드라인 + 5천 년 막대축 연표 -->
-<section class="opus-hero wrap" aria-labelledby="opusH1">
-  <h1 class="opus-h1" id="opusH1"><span class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</span></h1>
-  <nav class="axis" id="axis" aria-label="5천 년 위의 지도들"><em class="axis-tip" id="axisTip" aria-hidden="true"></em></nav>
+<!-- 🏛 연표 바 (데이터 기반 카테고리 색상 레지스트리 · 기본 접힘 · localStorage 기억) -->
+<section class="trackbar" id="trackbar" aria-label="연표">
+  <div class="track-head">
+    <span class="track-kicker" id="trackKicker">통합 연표</span>
+    <button type="button" class="track-toggle" id="trackToggle" aria-expanded="false" aria-controls="trackBody">
+      <span id="trackToggleTxt">연표 보기</span>
+      <svg class="track-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5l6 6 6-6"/></svg>
+    </button>
+  </div>
+  <div class="track-body" id="trackBody" hidden>
+    <div class="track-chips" id="trackChips" role="group" aria-label="연표 범위"></div>
+    <nav class="axis" id="axis" aria-label="통합 연표"><em class="axis-tip" id="axisTip" aria-hidden="true"></em></nav>
+  </div>
 </section>
 
 <nav class="catbar" aria-label="학습 주제">
@@ -3513,15 +3536,6 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
       <div class="fempty" hidden></div>
     </div>
 
-  <!-- 🏛 Opus v2 공부 도구 3 — 라이브 학습 도구 바로가기 (5개국어) -->
-  <section class="opus-study" id="opusStudy" aria-labelledby="opusStudyH">
-    <h2 id="opusStudyH" data-ot="oh">공부 도구</h2>
-    <ul class="opus-tools">
-      <li><a href="./cbt.html"><b data-ot="t1">실전 모의고사 CBT</b><span data-ot="d1">200제 · 5회분</span><svg class="o-arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5"/></svg></a></li>
-      <li><a href="./auto-lab.html"><b data-ot="t2">자동차정비 눈으로 보기</b><span data-ot="d2">시뮬레이터 11개</span><svg class="o-arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5"/></svg></a></li>
-      <li><a href="./firing-dial.html"><b data-ot="t3">점화순서 원판 시뮬레이터</b><span data-ot="d3">4·6기통</span><svg class="o-arr" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5"/></svg></a></li>
-    </ul>
-  </section>
   </section>
 
   <!-- ══════════ 경제·돈의 권력 : 돈의 권력 이동사 ══════════ -->
@@ -7182,7 +7196,7 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
 })();
 </script>
 <script id="opus-axis-1228">
-/* 🏛 Opus v2 — 5천 년 막대축 연표 (스크롤/호버 점등 · 툴팁 · 탭→카드 이동) + 공부 도구 5개국어 (2026-12-28) */
+/* 🏛 Opus v2 — 데이터 기반 연표(카테고리 색상 레지스트리 · 역사/금융/통합 미니 필터 · 접기/펼치기 · 툴팁 · 카드 이동) + 공부 도구 5개국어 (2026-12-28) */
 (function(){
   'use strict';
   var D = document, $ = function(i){ return D.getElementById(i); };
@@ -7190,27 +7204,46 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
   function curLang(){ var l = D.documentElement.getAttribute('data-lang'); return L.indexOf(l) >= 0 ? l : 'ko'; }
   function pick(a){ var i = L.indexOf(curLang()); return (a && a[i] != null) ? a[i] : (a ? a[0] : ''); }
 
-  /* [id, 시작, 끝, 연도 라벨 ×5, 지도 이름 ×5] — Opus v2 시안과 같은 9개 지도 */
-  var AX = [
-    { bm:'world-civ-map', a:-3500, b:-1200, lab:['BC 3500–1200','BC 3500–1200','BC 3500–1200','BC 3500–1200','BC 3500–1200'],
-      name:['세계 4대 문명','Four Great Civilizations','世界四大文明','世界四大文明','世界四大文明'] },
-    { bm:'history-map', a:-2333, b:1953, lab:['전승 BC 2333–1953','Trad. 2333 BC–1953','伝承 BC 2333–1953','傳說 BC 2333–1953','传说 BC 2333–1953'],
-      name:['한국사','Korean History','韓国史','韓國史','韩国史'] },
-    { bm:'bible-map', a:-2000, b:60, lab:['BC 2000–AD 60','BC 2000–AD 60','BC 2000–AD 60','BC 2000–AD 60','BC 2000–AD 60'],
-      name:['성경의 역사','History of the Bible','聖書の歴史','聖經的歷史','圣经的历史'] },
-    { bm:'money-power-map', a:-600, b:2026, lab:['BC 600–2026','BC 600–2026','BC 600–2026','BC 600–2026','BC 600–2026'],
-      name:['돈의 권력 이동사','How Money Moved Power','お金が見せた権力の移動史','金錢與權力的遷移史','金钱与权力的迁移史'] },
-    { bm:'roman-empire-map', a:-509, b:476, lab:['BC 509–AD 476','BC 509–AD 476','BC 509–AD 476','BC 509–AD 476','BC 509–AD 476'],
-      name:['로마 제국','Roman Empire','ローマ帝国','羅馬帝國','罗马帝国'] },
-    { bm:'crusades-map', a:1095, b:1291, lab:['1095–1291','1095–1291','1095–1291','1095–1291','1095–1291'],
-      name:['십자군 전쟁','The Crusades','十字軍遠征','十字軍東征','十字军东征'] },
-    { bm:'exploration-map', a:1453, b:1700, lab:['1453–17C','1453–17C','1453–17C','1453–17C','1453–17C'],
-      name:['대항해시대','Age of Exploration','大航海時代','大航海時代','大航海时代'] },
-    { bm:'ww1-map', a:1914, b:1919, lab:['1914–1919','1914–1919','1914–1919','1914–1919','1914–1919'],
-      name:['1차 세계대전','World War I','第一次世界大戦','第一次世界大戰','第一次世界大战'] },
-    { bm:'ww2-map', a:1939, b:1945, lab:['1939–1945','1939–1945','1939–1945','1939–1945','1939–1945'],
-      name:['2차 세계대전','World War II','第二次世界大戦','第二次世界大戰','第二次世界大战'] }
+  /* ══════════════════════════════════════════════════════════════════
+     🎨 연표 카테고리 색상 레지스트리 (데이터 기반)
+     · 새 카테고리 추가 = TRACK_CATS 에 한 줄 + TRACK_BARS 에 막대 추가
+       → 새 색상 막대 + 미니 필터 칩 + 통합 그라데이션 자동 생성
+     ══════════════════════════════════════════════════════════════════ */
+  var TRACK_CATS = [
+    { key:'history', label:['역사','History','歴史','歷史','历史'], color:'#B3821F' },   /* 황금 브론즈 */
+    { key:'money',   label:['금융','Finance','金融','金融','金融'], color:'#1F6F54' }    /* 딥 에메랄드 */
+    /* 예) { key:'science', label:['과학·우주','Science','科学・宇宙','科學・宇宙','科学·宇宙'], color:'#6B5BD2' }, */
   ];
+  /* [cat, 대상 카드 data-bm, 시작, 끝, 이름 ×5, 연도 라벨 ×5, (선택) 지도 이름 ×5] */
+  var TRACK_BARS = [
+    { cat:'history', bm:'world-civ-map', a:-3500, b:-1200,
+      name:['세계 4대 문명','Four Great Civilizations','世界四大文明','世界四大文明','世界四大文明'], lab:['BC 3500–1200','BC 3500–1200','BC 3500–1200','BC 3500–1200','BC 3500–1200'] },
+    { cat:'history', bm:'history-map', a:-2333, b:1953,
+      name:['한국사','Korean History','韓国史','韓國史','韩国史'], lab:['전승 BC 2333–1953','Trad. 2333 BC–1953','伝承 BC 2333–1953','傳說 BC 2333–1953','传说 BC 2333–1953'] },
+    { cat:'history', bm:'bible-map', a:-2000, b:60,
+      name:['성경의 역사','History of the Bible','聖書の歴史','聖經的歷史','圣经的历史'], lab:['BC 2000–AD 60','BC 2000–AD 60','BC 2000–AD 60','BC 2000–AD 60','BC 2000–AD 60'] },
+    { cat:'history', bm:'roman-empire-map', a:-509, b:476,
+      name:['로마 제국','Roman Empire','ローマ帝国','羅馬帝國','罗马帝国'], lab:['BC 509–AD 476','BC 509–AD 476','BC 509–AD 476','BC 509–AD 476','BC 509–AD 476'] },
+    { cat:'history', bm:'crusades-map', a:1095, b:1291,
+      name:['십자군 전쟁','The Crusades','十字軍遠征','十字軍東征','十字军东征'], lab:['1095–1291','1095–1291','1095–1291','1095–1291','1095–1291'] },
+    { cat:'history', bm:'exploration-map', a:1453, b:1700,
+      name:['대항해시대','Age of Exploration','大航海時代','大航海時代','大航海时代'], lab:['1453–17C','1453–17C','1453–17C','1453–17C','1453–17C'] },
+    { cat:'history', bm:'ww1-map', a:1914, b:1919,
+      name:['1차 세계대전','World War I','第一次世界大戦','第一次世界大戰','第一次世界大战'], lab:['1914–1919','1914–1919','1914–1919','1914–1919','1914–1919'] },
+    { cat:'history', bm:'ww2-map', a:1939, b:1945,
+      name:['2차 세계대전','World War II','第二次世界大戦','第二次世界大戰','第二次世界大战'], lab:['1939–1945','1939–1945','1939–1945','1939–1945','1939–1945'] },
+    /* 금융·기축통화 연표 (돈의 권력 이동사 — 카드 1장 · 4구간) */
+    { cat:'money', bm:'money-power-map', a:-600, b:1500, map:['돈의 권력','Money & Power','お金の権力','金錢與權力','金钱与权力'],
+      name:['주화·교자','Coins & jiaozi','鋳貨・交子','鑄幣・交子','铸币・交子'], lab:['BC 600–1500','BC 600–1500','BC 600–1500','BC 600–1500','BC 600–1500'] },
+    { cat:'money', bm:'money-power-map', a:1500, b:1800, map:['돈의 권력','Money & Power','お金の権力','金錢與權力','金钱与权力'],
+      name:['금은본위','Bimetallic standard','金銀本位制','金銀本位制','金银本位制'], lab:['1500–1800','1500–1800','1500–1800','1500–1800','1500–1800'] },
+    { cat:'money', bm:'money-power-map', a:1800, b:1944, map:['돈의 권력','Money & Power','お金の権力','金錢與權力','金钱与权力'],
+      name:['파운드 기축통화','Pound sterling reserve','ポンド基軸通貨','英鎊儲備貨幣','英镑储备货币'], lab:['1800–1944','1800–1944','1800–1944','1800–1944','1800–1944'] },
+    { cat:'money', bm:'money-power-map', a:1944, b:2026, map:['돈의 권력','Money & Power','お金の権力','金錢與權力','金钱与权力'],
+      name:['달러 기축통화','US dollar reserve','ドル基軸通貨','美元儲備貨幣','美元储备货币'], lab:['1944–2026','1944–2026','1944–2026','1944–2026','1944–2026'] }
+  ];
+  function catOf(key){ for (var i = 0; i < TRACK_CATS.length; i++) if (TRACK_CATS[i].key === key) return TRACK_CATS[i]; return TRACK_CATS[0]; }
+
   /* 시간 자: 최근일수록 넓다 (Opus v2 시안과 동일) */
   var K = [[-3500,0],[-500,.26],[500,.47],[1500,.68],[1900,.85],[2026,1]];
   function xpos(y){
@@ -7220,9 +7253,18 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
     return 1;
   }
   var PITCH = 22;   /* 행 간격 = 터치 히트 영역 높이 (20px+) */
-  var axis = $('axis');
-  var tip = $('axisTip');
-  var rows = [];
+  var LS_OPEN = 'usannote_track_open_v1', LS_SCOPE = 'usannote_track_scope_v1';
+  function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+  var T = {
+    kicker: ['통합 연표','Combined timeline','統合年表','整合年表','整合年表'],
+    show:   ['연표 보기','Show timeline','年表を見る','顯示年表','显示年表'],
+    hide:   ['연표 숨김','Hide timeline','年表を隠す','隱藏年表','隐藏年表'],
+    all:    ['통합','All','統合','整合','整合'],
+    axisAria: ['통합 연표 — 역사·금융','Combined timeline — history & finance','統合年表 — 歴史・金融','整合年表 — 歷史・金融','整合年表 — 历史·金融'],
+    chipsAria: ['연표 범위','Timeline scope','年表の範囲','年表範圍','年表范围']
+  };
   var studyT = {
     h:  ['공부 도구','Study tools','学習ツール','學習工具','学习工具'],
     t1: ['실전 모의고사 CBT','Practice Mock Exam CBT','実戦模擬試験 CBT','實戰模擬考 CBT','实战仿真考 CBT'],
@@ -7232,16 +7274,34 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
     t3: ['점화순서 원판 시뮬레이터','Firing-Order Dial Simulator','点火順序ダイヤル シミュレーター','點火順序轉盤模擬器','点火顺序转盘仿真器'],
     d3: ['4·6기통','4·6 cylinder','4・6気筒','4·6汽缸','4·6汽缸']
   };
-  var axisAria = ['5천 년 위의 지도들','The maps across five thousand years','5千年の上の地図','五千年上的地圖','五千年上的地图'];
+
+  var trackbar = $('trackbar'), axis = $('axis'), tip = $('axisTip'), toggle = $('trackToggle'), toggleTxt = $('trackToggleTxt'),
+      chipsBox = $('trackChips'), trackBody = $('trackBody'), kicker = $('trackKicker');
+  var rows = [];
+  var isOpen = false, scope = 'all';
+  (function(){
+    isOpen = lsGet(LS_OPEN) === '1';
+    var sc = lsGet(LS_SCOPE);
+    if (sc && sc !== 'all'){ for (var i = 0; i < TRACK_CATS.length; i++) if (TRACK_CATS[i].key === sc) scope = sc; }
+  })();
+
+  function barName(i){
+    var b = TRACK_BARS[i]; if (!b) return '';
+    return pick(b.name) + ' · ' + pick(b.lab);
+  }
+  function barTip(i){
+    var b = TRACK_BARS[i]; if (!b) return '';
+    return (b.map ? pick(b.map) + ' · ' : '') + pick(b.name) + ' · ' + pick(b.lab);
+  }
 
   function buildAxis(){
     if (!axis) return;
-    axis.style.setProperty('--n', AX.length);
     var h = '';
     for (var i = 0; i < K.length; i++) h += '<u style="left:' + (K[i][1]*100) + '%"></u>';
-    for (var j = 0; j < AX.length; j++){
-      var m = AX[j], a = xpos(m.a), b = xpos(m.b);
-      h += '<a href="#card" data-bm="' + m.bm + '" data-i="' + j + '" style="top:' + (j*PITCH) + 'px"><i style="left:' + (a*100).toFixed(2) + '%;width:' + ((b-a)*100).toFixed(2) + '%"></i></a>';
+    for (var j = 0; j < TRACK_BARS.length; j++){
+      var b = TRACK_BARS[j], a = xpos(b.a), e = xpos(b.b), c = catOf(b.cat).color;
+      if (trackbar) trackbar.style.setProperty('--k' + (b.cat === TRACK_CATS[0].key ? '1' : '2'), c);
+      h += '<a href="#card" data-bm="' + b.bm + '" data-i="' + j + '" data-cat="' + b.cat + '" style="top:' + (j*PITCH) + 'px;--bc:' + c + '"><i style="left:' + (a*100).toFixed(2) + '%;width:' + ((e-a)*100).toFixed(2) + '%"></i></a>';
     }
     for (var k = 0; k < K.length; k++){
       if (k === 4) continue;
@@ -7249,14 +7309,55 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
       h += '<span style="left:' + (K[k][1]*100) + '%">' + (yr < 0 ? 'BC ' + (-yr) : yr) + '</span>';
     }
     axis.innerHTML = h;
-    rows = Array.prototype.slice.call(axis.querySelectorAll('a'));
+    rows = Array.prototype.slice.call(axis.querySelectorAll('a[data-bm]'));
     tip = $('axisTip');
     if (!tip){
       tip = D.createElement('em'); tip.id = 'axisTip'; tip.className = 'axis-tip'; tip.setAttribute('aria-hidden', 'true');
       axis.appendChild(tip);
     }
+    layoutRows();
   }
-  function idxOf(bm){ for (var i = 0; i < AX.length; i++) if (AX[i].bm === bm) return i; return -1; }
+
+  /* 미니 필터(통합·역사·금융…) · 카테고리 레지스트리에서 자동 생성 */
+  function buildChips(){
+    if (!chipsBox) return;
+    var n = TRACK_CATS.length || 1;
+    var grad = 'linear-gradient(90deg,' + TRACK_CATS.map(function(c, i){ return c.color + ' ' + (i/n*100).toFixed(1) + '% ' + ((i+1)/n*100).toFixed(1) + '%'; }).join(',') + ')';
+    if (trackbar) trackbar.style.setProperty('--kgrad', grad);
+    chipsBox.innerHTML = '';
+    var mk = function(key, label, color){
+      var bt = D.createElement('button');
+      bt.type = 'button'; bt.className = 'trk-chip'; bt.setAttribute('data-trk', key);
+      bt.setAttribute('aria-pressed', key === scope ? 'true' : 'false');
+      if (color) bt.style.setProperty('--c', color);
+      var dot = D.createElement('span'); dot.className = 'trk-dot'; dot.setAttribute('aria-hidden', 'true');
+      var lb = D.createElement('span'); lb.className = 'trk-lbl'; lb.textContent = label;
+      bt.appendChild(dot); bt.appendChild(lb);
+      bt.addEventListener('click', function(){
+        scope = key; lsSet(LS_SCOPE, scope);
+        var all = chipsBox.querySelectorAll('.trk-chip');
+        for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i].getAttribute('data-trk') === scope ? 'true' : 'false');
+        tipHide(); layoutRows(); apply();
+      });
+      chipsBox.appendChild(bt);
+    };
+    mk('all', pick(T.all), null);
+    for (var i = 0; i < TRACK_CATS.length; i++) mk(TRACK_CATS[i].key, pick(TRACK_CATS[i].label), TRACK_CATS[i].color);
+  }
+
+  /* 범위 필터에 맞춰 보이는 막대만 촘촘히 재배치 */
+  function layoutRows(){
+    if (!axis) return;
+    var k = 0;
+    for (var i = 0; i < rows.length; i++){
+      var r = rows[i], cat = r.getAttribute('data-cat');
+      var vis = (scope === 'all') || (cat === scope);
+      r.hidden = !vis;
+      if (vis){ r.style.top = (k * PITCH) + 'px'; r.setAttribute('data-slot', k); k++; }
+    }
+    axis.style.setProperty('--n', k || 1);
+  }
+
   var hoverI = null, scrollI = null, tipTimer = 0;
   function apply(){
     if (!axis) return;
@@ -7266,25 +7367,28 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
   }
   function setHover(i){ if (i !== hoverI){ hoverI = i; apply(); } }
 
-  /* ── 🏷 연표 막대 툴팁: '로마 제국 · BC 509–AD 476' ── */
+  /* ── 🏷 막대 툴팁: 역사 '로마 제국 · BC 509–AD 476' / 금융 '돈의 권력 · 금은본위 · 1500–1800' ── */
   function tipPlace(i){
-    if (!tip || !axis || !AX[i]) return;
-    var m = AX[i], aw = axis.clientWidth || 354;
-    var mid = (xpos(m.a) + xpos(m.b)) / 2 * aw;
+    if (!tip || !axis || !TRACK_BARS[i]) return;
+    var r = rows[i]; if (!r || r.hidden) return;
+    var slot = parseInt(r.getAttribute('data-slot') || '0', 10);
+    var aw = axis.clientWidth || 354;
+    var b = TRACK_BARS[i];
+    var mid = (xpos(b.a) + xpos(b.b)) / 2 * aw;
     tip.style.left = '0px';
     var tw = tip.getBoundingClientRect().width || tip.offsetWidth || 160;
     var left = Math.max(tw / 2 + 3, Math.min(aw - tw / 2 - 3, mid));
     tip.style.left = Math.round(left) + 'px';
-    tip.style.top = (i * PITCH + 4) + 'px';
+    tip.style.top = (slot * PITCH + 4) + 'px';
   }
   function tipShow(i){
-    if (!tip || !axis || i == null || i < 0 || !AX[i]) return;
-    var m = AX[i];
-    tip.textContent = pick(m.name) + ' · ' + pick(m.lab);
+    if (!tip || !axis || i == null || i < 0 || !TRACK_BARS[i]) return;
+    var r = rows[i]; if (!r || r.hidden) return;
+    tip.textContent = barTip(i);
     tip.classList.add('on');
     tipPlace(i);
     var j = i;
-    (window.requestAnimationFrame || function(f){ setTimeout(f, 16); })(function(){ if (tip.classList.contains('on')) tipPlace(j); });
+    (window.requestAnimationFrame || function(f){ setTimeout(f, 16); })(function(){ if (tip && tip.classList.contains('on')) tipPlace(j); });
   }
   function tipHide(){ if (tip) tip.classList.remove('on'); clearTimeout(tipTimer); tipTimer = 0; }
 
@@ -7298,6 +7402,10 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
     }
     return out;
   }
+  function rowForBm(bm){
+    for (var i = 0; i < rows.length; i++){ if (rows[i].getAttribute('data-bm') === bm && !rows[i].hidden) return i; }
+    return -1;
+  }
   var ticking = false;
   function computeScroll(){
     ticking = false;
@@ -7309,15 +7417,49 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
       var d = Math.abs((r.top + r.bottom) / 2 - mid);
       if (d < bd){ bd = d; best = cards[i]; }
     }
-    var ni = best ? idxOf(best.getAttribute('data-bm')) : null;
+    var ni = best ? rowForBm(best.getAttribute('data-bm')) : -1;
+    if (ni < 0) ni = null;
     if (ni !== scrollI){ scrollI = ni; apply(); }
   }
   function onScroll(){ if (!ticking){ ticking = true; (window.requestAnimationFrame || function(f){ setTimeout(f, 16); })(computeScroll); } }
 
+  /* ── 접기/펼치기 (localStorage 기억 · 기본 접힘) ── */
+  function applyOpen(){
+    if (!trackBody || !toggle) return;
+    trackBody.hidden = !isOpen;
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    if (toggleTxt) toggleTxt.textContent = isOpen ? pick(T.hide) : pick(T.show);
+    if (trackbar) trackbar.classList.toggle('is-open', isOpen);
+    if (isOpen){ layoutRows(); }
+    else tipHide();
+  }
+  if (toggle) toggle.addEventListener('click', function(){
+    isOpen = !isOpen; lsSet(LS_OPEN, isOpen ? '1' : '0'); applyOpen();
+    if (isOpen) setTimeout(function(){ onScroll(); }, 60);
+  });
+
+  /* ── 연표는 역사·경제 탭에서만 (드론·자동차 탭은 완전 숨김) ── */
+  function activePanelId(){
+    var t = D.querySelector('.cat[data-panel][aria-selected="true"]');
+    return t ? t.getAttribute('data-panel') : 'panel-history';
+  }
+  function syncTrackVisibility(){
+    if (!trackbar) return;
+    var p = activePanelId();
+    var show = (p === 'panel-history' || p === 'panel-economy');
+    trackbar.hidden = !show;
+    if (show) applyOpen(); else tipHide();
+  }
+  D.addEventListener('click', function(e){
+    if (e.target && e.target.closest && e.target.closest('.cat[data-panel]')) setTimeout(syncTrackVisibility, 0);
+    if (e.target && e.target.closest && e.target.closest('.subtab[data-sub]')) setTimeout(function(){ hoverI = null; scrollI = null; computeScroll(); }, 480);
+  });
+  window.addEventListener('hashchange', function(){ setTimeout(syncTrackVisibility, 0); });
+
   D.addEventListener('pointerover', function(e){
     if (e.pointerType === 'touch') return;
     var c = e.target && e.target.closest ? e.target.closest('.card.c34[data-bm]') : null;
-    if (c) setHover(idxOf(c.getAttribute('data-bm')));
+    if (c){ var i = rowForBm(c.getAttribute('data-bm')); if (i >= 0) setHover(i); }
   });
   D.addEventListener('pointerout', function(e){
     if (e.pointerType === 'touch') return;
@@ -7326,7 +7468,7 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
   });
   D.addEventListener('focusin', function(e){
     var c = e.target && e.target.closest ? e.target.closest('.card.c34[data-bm]') : null;
-    if (c) setHover(idxOf(c.getAttribute('data-bm')));
+    if (c){ var i = rowForBm(c.getAttribute('data-bm')); if (i >= 0) setHover(i); }
   });
   D.addEventListener('focusout', function(e){
     var c = e.target && e.target.closest ? e.target.closest('.card.c34[data-bm]') : null;
@@ -7339,7 +7481,7 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
       if (e.pointerType === 'touch') return;
       var a = e.target && e.target.closest ? e.target.closest('a[data-bm]') : null;
       if (!a) return;
-      var i = idxOf(a.getAttribute('data-bm'));
+      var i = parseInt(a.getAttribute('data-i'), 10);
       clearTimeout(tipTimer); tipTimer = 0;
       setHover(i); tipShow(i);
     });
@@ -7352,7 +7494,7 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
     });
     axis.addEventListener('focusin', function(e){
       var a = e.target && e.target.closest ? e.target.closest('a[data-bm]') : null;
-      if (!a) return; var i = idxOf(a.getAttribute('data-bm')); setHover(i); tipShow(i);
+      if (!a) return; var i = parseInt(a.getAttribute('data-i'), 10); setHover(i); tipShow(i);
     });
     axis.addEventListener('focusout', function(e){
       var a = e.target && e.target.closest ? e.target.closest('a[data-bm]') : null;
@@ -7364,11 +7506,10 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
       var a = e.target && e.target.closest ? e.target.closest('a[data-bm]') : null;
       if (!a) return;
       e.preventDefault();
-      var bm = a.getAttribute('data-bm');
+      var bm = a.getAttribute('data-bm'), i0 = parseInt(a.getAttribute('data-i'), 10);
       var target = null, cards = visibleCards();
       for (var i = 0; i < cards.length; i++){ if (cards[i].getAttribute('data-bm') === bm){ target = cards[i]; break; } }
-      var i0 = idxOf(bm);
-      if (i0 >= 0){ setHover(i0); tipShow(i0); }
+      setHover(i0); tipShow(i0);
       clearTimeout(tipTimer);
       tipTimer = setTimeout(function(){ hoverI = null; tipHide(); computeScroll(); }, 2400);
       var go = function(){
@@ -7378,9 +7519,9 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
         target.classList.remove('is-axis-flash'); void target.offsetWidth; target.classList.add('is-axis-flash');
         setTimeout(function(){ target.classList.remove('is-axis-flash'); }, 1700);
       };
-      if (target){ go(); }
+      if (target){ setTimeout(go, 280); }
       else {
-        /* 현재 탭·소탭에 없으면 다른 소탭/대탭으로 전환 후 이동 */
+        /* 현재 탭·소탭에 없으면 다른 소탭/대탭으로 자동 전환 후 이동 (예: 역사 탭에서 금융 막대 → 경제 탭) */
         var any = D.querySelector('.card.c34[data-bm="' + bm + '"]');
         if (any){
           var sp = any.closest('.subpanel');
@@ -7388,29 +7529,29 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
             var st = sp.id.replace('subpanel-', '');
             var tb = D.querySelector('.subtab[data-sub="' + st + '"]');
             if (tb && !tb.hidden){ tb.click(); }
-            setTimeout(function(){ var t2 = D.querySelector('#' + sp.id + ' .card.c34[data-bm="' + bm + '"]'); if (t2){ target = t2; go(); } }, 420);
+            setTimeout(function(){ var t2 = D.querySelector('#' + sp.id + ' .card.c34[data-bm="' + bm + '"]'); if (t2){ target = t2; setTimeout(go, 240); } }, 420);
           } else {
             var pn = any.closest('.panel');
             if (pn && pn.hidden){ var tb2 = D.querySelector('.cat[data-panel="' + pn.id + '"]'); if (tb2) tb2.click(); }
-            setTimeout(function(){ target = any; go(); }, 420);
+            setTimeout(function(){ target = any; setTimeout(go, 240); }, 420);
           }
         }
       }
     });
   }
-  D.addEventListener('click', function(e){
-    if (e.target && e.target.closest && e.target.closest('.subtab[data-sub],.cat[data-panel]')) setTimeout(function(){ hoverI = null; scrollI = null; computeScroll(); }, 480);
-  });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', function(){ onScroll(); if (tip && tip.classList.contains('on') && hoverI != null) tipShow(hoverI); });
 
   function opusLang(){
-    if (axis) axis.setAttribute('aria-label', pick(axisAria));
+    if (axis) axis.setAttribute('aria-label', pick(T.axisAria));
+    if (kicker) kicker.textContent = pick(T.kicker);
+    if (chipsBox) chipsBox.setAttribute('aria-label', pick(T.chipsAria));
     for (var i = 0; i < rows.length; i++){
-      var m = AX[i]; if (!m) continue;
-      rows[i].setAttribute('aria-label', pick(m.name) + ' · ' + pick(m.lab));
-      rows[i].title = pick(m.name) + ' · ' + pick(m.lab);
+      rows[i].setAttribute('aria-label', barTip(i));
+      rows[i].title = barTip(i);
     }
+    buildChips();
+    applyOpen();
     if (tip && tip.classList.contains('on') && hoverI != null) tipShow(hoverI);
     if (tpRep){ var tl = $('tpReportLbl'); if (tl) tpRep.setAttribute('aria-label', tl.textContent); tpRep.title = tl ? tl.textContent : ''; }
     var map = { oh: 'h', t1: 't1', d1: 'd1', t2: 't2', d2: 'd2', t3: 't3', d3: 'd3' };
@@ -7428,6 +7569,7 @@ html[data-theme="navy"] .btn.go{background:var(--now);color:var(--go-ink)}
   };
   buildAxis();
   opusLang();
+  syncTrackVisibility();
   setTimeout(computeScroll, 120);
 })();
 </script>
