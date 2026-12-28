@@ -5127,7 +5127,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       canopyL:left + AMB_CV.L * sc, canopyR:left + AMB_CV.R * sc,
       canopyY:top + AMB_CV.TOP * sc, canopyBot:top + 39.3 * sc,
       dryL:left + AMB_CV.L * sc - 2, dryR:left + AMB_CV.R * sc + 2,
-      groundY:H - 6
+      groundY:H - 6, fsK:1, poolBase:0
     };
   }
   /* 우산 위 스파크 — 헤더 로고와 같은 지붕 9개 앵커(좌 어깨 → 꼭대기 → 우 어깨) */
@@ -5155,7 +5155,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
      화면에 보이는 방울 수가 예전과 비슷하도록 기본 풀 크기를 보정(양 50 = 풍성한 기본값). */
   function ambBuildCols(g){
     var W = g.W, H = g.H;
-    var basePool = W >= 900 ? 176 : (W >= 700 ? 146 : (W >= 420 ? 106 : 94));
+    var basePool = g.poolBase || (W >= 900 ? 176 : (W >= 700 ? 146 : (W >= 420 ? 106 : 94)));
     var POOL = Math.max(10, Math.round(basePool * ambDensityMul()));
     var spdMul = ambSpeedMul();
     var seq = [0,1,2,0,1,0,2,1,0,2]; /* far 40% · mid 30% · near 30% (레인마다 섞어 배치) */
@@ -5194,15 +5194,16 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
     var sd = 13.7 + d.i * 97.13 + cyc * 13.37;
     function r(k){ return ambRnd(sd * k + k * 1.7); }
     var L = d.L;
+    var u1 = g.fsK || 1;   /* 잠금화면(1080×2340)은 라이브 390px 대비 2.77× 로 디테일 스케일 */
     var pal = ambPalette();
     var ci = Math.floor(r(2.17) * pal.length) % pal.length;
     var x = d.lane + (r(8.29) - 0.5) * d.laneW * 1.25;
     if (x < 10) x = 10; if (x > g.W - 10) x = g.W - 10;
     var o = {
       ch: r(1.31) > 0.5 ? '1' : '0', ci: ci, rgb: pal[ci], sd: sd,
-      fs: L.fs[0] + (L.fs[1] - L.fs[0]) * r(4.93),
-      tl: L.tail[0] + (L.tail[1] - L.tail[0]) * r(5.57),
-      lw: L.lw[0] + (L.lw[1] - L.lw[0]) * r(6.41),
+      fs: (L.fs[0] + (L.fs[1] - L.fs[0]) * r(4.93)) * u1,
+      tl: (L.tail[0] + (L.tail[1] - L.tail[0]) * r(5.57)) * u1,
+      lw: (L.lw[0] + (L.lw[1] - L.lw[0]) * r(6.41)) * u1,
       al: L.al[0] + (L.al[1] - L.al[0]) * r(3.71),
       x: x
     };
@@ -5213,10 +5214,10 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       o.hitY = ambRoofY(g, x);
       o.dir = (x < g.cx - 0.6) ? -1 : (x > g.cx + 0.6 ? 1 : (r(7.77) > 0.5 ? 1 : -1));
       o.shedDur = 0.46 + 0.22 * r(9.13);
-      o.shedVx = (52 + 36 * r(10.31)) * (d.li === 2 ? 1.16 : (d.li === 0 ? 0.82 : 1));
-      o.shedVy = 14 + 16 * r(10.91);
-      o.shedAy = 130 + 70 * r(11.19);
-      o.shedSz = (1.05 + 0.45 * r(11.41)) * (d.li === 2 ? 1.25 : (d.li === 0 ? 0.8 : 1));
+      o.shedVx = (52 + 36 * r(10.31)) * (d.li === 2 ? 1.16 : (d.li === 0 ? 0.82 : 1)) * u1;
+      o.shedVy = (14 + 16 * r(10.91)) * u1;
+      o.shedAy = (130 + 70 * r(11.19)) * u1;
+      o.shedSz = (1.05 + 0.45 * r(11.41)) * (d.li === 2 ? 1.25 : (d.li === 0 ? 0.8 : 1)) * u1;
     } else {
       /* 마른 구역 바깥 — 40%는 화면 바닥(groundY)까지, 나머지는 원근 깊이(레이어별 중간 landingY)에 톡 안착 */
       o.zone = 'fall';
@@ -5258,7 +5259,8 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
     var q = la / cp.ripDur;
     if (q >= 1) return;
     var x = cp.x, y = cp.landY, rgb = cp.rgb;
-    var k = cp.ripK * (cp.ground ? 1.10 : 0.96);
+    var u1 = g.fsK || 1;
+    var k = cp.ripK * (cp.ground ? 1.10 : 0.96) * u1;
     ctx.save();
     /* 우산 아래 마른 기둥은 파문·튀김도 0 — 잘라 낸다 */
     ctx.beginPath(); ctx.rect(0, 0, g.W, g.H); ctx.rect(g.dryL, g.canopyY, g.dryR - g.dryL, g.H - g.canopyY); ctx.clip('evenodd');
@@ -5275,7 +5277,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       var rx = (1.8 + (9.2 + ring * 2.2) * Math.pow(qr, 0.72)) * k;
       var al = (ring === 0 ? 0.46 : 0.26) * Math.pow(1 - qr, 1.55) * Math.min(1, qr * 10 + 0.3);
       ctx.strokeStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + al.toFixed(3) + ')';
-      ctx.lineWidth = (ring === 0 ? 0.95 : 0.75) * km;
+      ctx.lineWidth = (ring === 0 ? 0.95 : 0.75) * km * (0.6 + 0.4 * u1);
       ctx.beginPath(); ctx.ellipse(x, y, rx, rx * 0.34, 0, 0, 6.2832); ctx.stroke();
     }
     /* ③ 작은 튀김 입자 2~3개 — 위로 살짝 튀었다가 사라짐 */
@@ -5302,7 +5304,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
   /* 우산 갓에 닿은 방울의 튕김 — 실제 흰색 표면을 타고 양옆 바깥으로 미끄러진 뒤 갓 밖에서 자유 낙하하며 소멸.
      표면(ambRoofY)보다 아래로는 절대 내려가지 않는다. */
   function ambShedPos(cp, la, g, km){
-    var off = cp.shedSz * km + 0.4;
+    var off = cp.shedSz * km + 0.4 * (g.fsK || 1);
     var px = cp.x + cp.dir * cp.shedVx * la * (1 + 0.12 * la);
     var py = cp.hitY - off + cp.shedVy * la + 0.5 * cp.shedAy * la * la;
     if (px > g.canopyL - 0.5 && px < g.canopyR + 0.5){
@@ -5320,7 +5322,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
     var rgb = cp.rgb;
     ctx.save();
     ctx.strokeStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (al * 0.5).toFixed(3) + ')';
-    ctx.lineWidth = Math.max(0.8, cp.shedSz * km * 0.8); ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(0.8 * (g.fsK || 1), cp.shedSz * km * 0.8); ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
     ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + al.toFixed(3) + ')';
     ctx.beginPath(); ctx.arc(p1.x, p1.y, cp.shedSz * km * (1 - 0.25 * q), 0, 6.2832); ctx.fill();
@@ -5548,6 +5550,8 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       var s = UM / 64;
       var g = ambGeoAt(W, H, uL, uT, s);
       g.groundY = H - 14;
+      g.fsK = W / 390;                              /* 라이브 390px 화면과 같은 비율의 빗방울·파문 크기 */
+      g.poolBase = Math.round(94 * W / 390);        /* 라이브 390 양 50(94레인)을 그대로 확대한 밀도 */
       /* ③ 우산 뒤 은은한 백드롭 + 골드 글로우 */
       var rBack = UM * 0.62;
       var bk = ctx.createRadialGradient(g.cx, g.roofCY, rBack * 0.05, g.cx, g.roofCY, rBack);
@@ -5568,7 +5572,10 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       for (var tt = 2.0; tt <= 14.0; tt += 0.2){
         var rc = { drops: [], ripples: [], splashes: [], sheds: [] };
         ambRec = rc; ambPaint(tt);
-        var score = rc.ripples.length * 2 + rc.sheds.length * 0.5;
+        /* 어린 파문(la가 작은 것)일수록 가중 — 정지 화면에서 동심원이 또렷하게 보이는 시점 선택 */
+        var wscore = 0;
+        for (var k2 = 0; k2 < rc.ripples.length; k2++){ wscore += Math.max(0, 1 - rc.ripples[k2].la / rc.ripples[k2].dur); }
+        var score = wscore + rc.sheds.length * 0.25 + rc.ripples.length * 0.35;
         if (score > bestScore){ bestScore = score; bestT = tt; bestRip = rc.ripples.length; bestShed = rc.sheds.length; }
       }
       ambRec = null; ambPaint(bestT);
