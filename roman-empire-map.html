@@ -358,7 +358,7 @@ svg .part-glow .dot{stroke:var(--gold);stroke-width:3}
   body.collapsed .dock{padding:4px 18px 8px}
 }
 </style>
-<link rel="stylesheet" href="assets/map-ux.css?v=1228d">
+<link rel="stylesheet" href="assets/map-ux-v2.css?v=1228v2">
 <style id="rome-gold-css">
 /* ═══════════════════════════════════════════════════════════════════
    🏛️ 로마 제국 — 황금 틀(Gold Standard) UX · roman-empire-map.html 전용
@@ -2157,14 +2157,24 @@ function dHalt(){
   dGlowOff();
 }
 function dStop(){ dAll = false; dAllAdv = false; dHalt(); dRenderBtn(); dRenderAll(); hideSpeech(true); updateProg(); }
-function dPlayScene(i){
+function dPlayScene(i, forceRestart){
   var my = ++dSeq;
+  var src = DOC_BASE + dIdOf(i) + '.mp3';
+  var same = !!(dAudio && dAudio.getAttribute('src') === src && !dAudio.error);
+  /* 같은 장면을 일시정지했다가 다시 누른 경우: src 를 다시 대입하지 않고 멈춘 자리에서 이어 재생 */
+  var resume = same && !forceRestart && !dAudio.ended && dAudio.currentTime > 0.05;
   if (dAudio && !dAudio.paused){ try { dAudio.pause(); } catch (e) {} }
   dPlayingEra = i; dErr = false;
   dGlowOn();
   hideSpeech(true); sPreview = false;
   if (dAudio){
-    dAudio.src = DOC_BASE + dIdOf(i) + '.mp3';
+    if (resume){
+      try { if (isFinite(dAudio.duration) && dAudio.currentTime >= dAudio.duration - 0.05) dAudio.currentTime = 0; } catch (e) {}
+    } else if (same && forceRestart && dAudio.currentTime > 0){
+      try { dAudio.currentTime = 0; } catch (e) {}
+    } else {
+      dAudio.src = src;
+    }
     dAudio.defaultPlaybackRate = dRate; dAudio.playbackRate = dRate;
     var p = null;
     try { p = dAudio.play(); } catch (e) { p = null; }
@@ -2185,7 +2195,7 @@ function toggleDoc(i){
   if (dPlayingEra === i && dAudio && !dAudio.paused){ dStop(); return; }
   dPlayScene(i);
 }
-function replayDoc(){ dPlayScene(cur); }
+function replayDoc(){ dPlayScene(cur, true); }
 function toggleAll(){
   if (dAll){ dStop(); return; }
   if (playing) togglePlay();
@@ -2195,10 +2205,16 @@ function toggleAll(){
 function docentSceneChange(i){
   if (dAll){
     if (dAllAdv){ dRenderBtn(); dRenderAll(); return; }
-    dStop();
+    /* 전체+음성 재생 중 다음/이전 이동: 새 장면을 자동으로 이어 재생 */
+    if (dPlayingEra !== i && dAudio && !dAudio.paused && !dAudio.ended){ dPlayScene(i); return; }
+    dRenderBtn(); dRenderAll();
     return;
   }
-  if (dPlayingEra >= 0 && dPlayingEra !== i) dStop();
+  if (dPlayingEra >= 0 && dPlayingEra !== i){
+    /* 단일 재생 중 다음/이전 이동: 새 장면을 자동으로 이어 재생 */
+    if (dAudio && !dAudio.paused && !dAudio.ended){ dPlayScene(i); return; }
+    dStop();
+  }
   dRenderBtn(); dRenderAll();
 }
 function updateProg(){
@@ -2512,7 +2528,7 @@ window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; }
   } };
 })();
 </script>
-<script src="assets/map-ux.js?v=1228d" defer></script>
+<script src="assets/map-ux-v2.js?v=1228v2" defer></script>
 <script id="rome-gold-js">
 /* ═══════════════════════════════════════════════════════════════════
    🏛️ 로마 제국 — 황금 틀 UX 스크립트 (roman-empire-map.html 전용)
