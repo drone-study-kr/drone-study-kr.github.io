@@ -1799,6 +1799,101 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
 #mapPreviewModal.mp-static .mp-g-row{opacity:1}
 @media (prefers-reduced-motion:reduce){.mp-live i,.mp-cap.is-swap{animation:none}.mp-g-row{transition:none}}
 </style>
+<style id="usan-hdr-mouse-1228">
+/* ── 🖱 2026-12-28: 헤더 우측 [🌙 멍때리기] + [🌐 | ⚙] 2단 분리 알약 → 골드 림 1개 '마우스 뒤집은' 2단 통합 캡슐 (상단 전체폭 · 하단 50:50) ── */
+header.top{padding:9px 0 9px}
+.brandrow{align-items:center;gap:0}
+.brandrow .brand-mark{margin-right:12px}
+.brandcol{height:auto;justify-content:center;gap:4px}
+.brandbot{gap:0}
+.brandbot .brand-sub{flex:1 1 auto;min-width:0;padding-bottom:0}
+.hdr-capsule{
+  flex:0 0 auto;align-self:center;display:flex;flex-direction:column;position:relative;
+  margin:0 0 0 8px;border:1px solid var(--gld-line-hdr,rgba(217,178,95,.68));
+  border-radius:16px;background:rgba(255,255,255,.08);color:#F8FAFC;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 6px rgba(0,0,0,.16);
+  overflow:hidden;-webkit-tap-highlight-color:transparent;
+}
+.hdr-capsule.pop-open{overflow:visible}
+.hdr-capsule .amb-pill{
+  display:flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;
+  width:100%;height:26px;margin:0;padding:0 9px 0 7px;border:0;border-radius:15px 15px 0 0;
+  background:transparent;color:#F2D285;font:inherit;font-size:10.5px;font-weight:800;
+  letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:none;
+  transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent;
+}
+.hdr-capsule .amb-pill svg{display:block;flex:0 0 auto;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hdr-capsule .amb-pill span{display:block;flex:0 0 auto;white-space:nowrap}
+.hdr-capsule .amb-pill:hover{background:rgba(244,201,93,.20);color:#FFE9A8}
+.hdr-capsule .amb-pill:active{background:rgba(244,201,93,.30)}
+.hdr-capsule .amb-pill:focus-visible{outline:2px solid #F4C95D;outline-offset:-2px}
+html:not([data-lang="ko"]) .hdr-capsule .amb-pill{letter-spacing:0;font-size:10px;padding:0 8px 0 6px}
+.hdr-cap-bot{display:flex;align-items:stretch;height:25px;border-top:1px solid rgba(217,178,95,.42)}
+.hdr-cap-bot .lang-wrap,.hdr-cap-bot .theme-gear{position:relative;flex:1 1 0;min-width:0;display:flex;align-items:stretch;margin:0}
+.hdr-cap-bot .hdr-cap-div{flex:0 0 auto;width:1px;align-self:stretch;background:rgba(217,178,95,.42)}
+.hdr-cap-bot .lang-pill,.hdr-cap-bot .gear-btn{
+  display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;
+  width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;
+  background:transparent;color:#F8FAFC;font-size:0;line-height:1;box-shadow:none;
+  cursor:pointer;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent;
+}
+.hdr-cap-bot .lang-pill{border-radius:0 0 0 15px}
+.hdr-cap-bot .gear-btn{border-radius:0 0 15px 0;color:#F2D285}
+.hdr-cap-bot .lang-pill svg.lb-globe{display:block;width:15px;height:15px;margin:0;opacity:.95}
+.hdr-cap-bot .gear-btn svg{display:block;width:15px;height:15px}
+.hdr-cap-bot .lang-pill:hover,.hdr-cap-bot .gear-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.hdr-cap-bot .gear-btn:hover{color:#FFE9A8}
+.hdr-cap-bot .lang-pill:active,.hdr-cap-bot .gear-btn:active{background:rgba(255,255,255,.19)}
+.hdr-cap-bot .lang-pill[aria-expanded="true"],.hdr-cap-bot .gear-btn[aria-expanded="true"]{background:rgba(244,201,93,.20);color:#FFE9A8}
+.hdr-cap-bot .lang-pill:focus-visible,.hdr-cap-bot .gear-btn:focus-visible{outline:2px solid #F4C95D;outline-offset:-2px}
+.hdr-capsule .theme-pop{top:calc(100% + 8px);right:0}
+.hdr-capsule .lang-pop{top:calc(100% + 8px);right:0;left:auto}
+/* 좁은 모바일: 한국어 슬로건은 캡슐 옆 폭에 맞춰 2줄 밸런스(단어 유지) · 제목·캡슐 1줄 라벨 유지 */
+@media (max-width:430px){
+  html[data-lang="ko"] .brandbot .brand-sub{white-space:normal;text-wrap:balance;word-break:keep-all;line-height:1.14;letter-spacing:-.025em;padding-bottom:0;overflow:visible;text-overflow:clip}
+}
+@media (max-width:370px){
+  .brandrow .brand-mark{margin-right:8px}
+  .hdr-capsule{margin-left:6px;border-radius:15px}
+  .hdr-capsule .amb-pill{height:25px;padding:0 7px 0 5px;gap:3px;font-size:10px}
+  .hdr-capsule .amb-pill svg{width:12px;height:12px}
+  .hdr-cap-bot{height:24px}
+}
+@media (min-width:640px){
+  header.top{padding:11px 0 11px}
+  .brandrow .brand-mark{margin-right:14px}
+  .hdr-capsule{margin-left:10px}
+}
+</style>
+<style id="usan-ambient-rich-1228">
+/* ── 🌧 2026-12-28: 멍때리기 모드 — 풍성한 10색 보석 0·1 비(3레이어·하단 톡·우산 스파크) + 가독성 백드롭 + 자유도 슬라이더 패널 ── */
+#ambientOverlay .amb-stage::before{content:"";position:absolute;left:50%;top:50%;width:min(80vw,336px);height:min(80vw,336px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(8,18,35,.54) 0%,rgba(8,18,35,.36) 40%,rgba(8,18,35,0) 70%);pointer-events:none}
+#ambientOverlay .amb-stage > *{position:relative}
+#ambientOverlay .amb-ctl-btn{opacity:.86;color:#F4C95D}
+#ambientOverlay .amb-ctl-btn:hover,#ambientOverlay .amb-ctl-btn:focus-visible{opacity:1}
+#ambientOverlay .amb-ctl-btn[aria-expanded="true"]{opacity:1;background:rgba(244,201,93,.22);border-color:rgba(244,201,93,.74);color:#FFE9A8}
+#ambientOverlay .amb-ctl{position:absolute;top:calc(62px + env(safe-area-inset-top,0px));right:14px;z-index:6;width:min(268px,calc(100vw - 28px));box-sizing:border-box;padding:8px 12px 9px;border-radius:16px;border:1px solid rgba(244,201,93,.30);background:rgba(10,20,36,.74);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);color:#FBF7EE;cursor:default;animation:ambCtlIn .18s ease}
+#ambientOverlay .amb-ctl[hidden]{display:none!important}
+@keyframes ambCtlIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+#ambientOverlay .amb-ctl-row{display:flex;align-items:center;gap:7px;height:30px}
+#ambientOverlay .amb-ctl-row + .amb-ctl-row{border-top:1px solid rgba(255,255,255,.07)}
+#ambientOverlay .amb-ctl-lbl{flex:0 0 auto;min-width:32px;font-size:10.5px;font-weight:800;letter-spacing:.01em;line-height:1;color:#FDE7A2;white-space:nowrap}
+#ambientOverlay .amb-ctl-end{flex:0 0 auto;font-size:9px;font-weight:600;line-height:1;color:rgba(159,177,202,.80);letter-spacing:0;white-space:nowrap}
+#ambientOverlay .amb-rng{flex:1 1 auto;min-width:0;width:100%;height:24px;margin:0;padding:0;background:transparent;accent-color:#F4C95D;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:pan-x}
+#ambientOverlay .amb-rng::-webkit-slider-runnable-track{height:3px;border-radius:99px;background:linear-gradient(90deg,rgba(244,201,93,.72),rgba(244,201,93,.26))}
+#ambientOverlay .amb-rng::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:15px;height:15px;margin-top:-6px;border-radius:50%;background:#F4C95D;border:2px solid #0E1E36;box-shadow:0 0 0 1px rgba(244,201,93,.65),0 2px 5px rgba(0,0,0,.45)}
+#ambientOverlay .amb-rng::-moz-range-track{height:3px;border-radius:99px;background:linear-gradient(90deg,rgba(244,201,93,.72),rgba(244,201,93,.26))}
+#ambientOverlay .amb-rng::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#F4C95D;border:2px solid #0E1E36;box-shadow:0 0 0 1px rgba(244,201,93,.65)}
+#ambientOverlay .amb-rng:focus-visible{outline:2px solid #F4C95D;outline-offset:2px;border-radius:4px}
+#ambientOverlay .amb-ctl-colorrow .amb-ctl-lbl{min-width:32px}
+#ambientOverlay .amb-ctl-chips{flex:1 1 auto;min-width:0;display:flex;gap:6px;justify-content:flex-end}
+#ambientOverlay .amb-chip{flex:1 1 0;min-width:0;min-height:24px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:rgba(251,247,238,.76);font:inherit;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:0;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+#ambientOverlay .amb-chip:hover{background:rgba(255,255,255,.12);color:#fff}
+#ambientOverlay .amb-chip[aria-pressed="true"]{background:rgba(244,201,93,.20);border-color:rgba(244,201,93,.72);color:#FFE9A8}
+#ambientOverlay .amb-chip:focus-visible{outline:2px solid #F4C95D;outline-offset:1px}
+@media (max-height:520px){#ambientOverlay .amb-ctl{top:calc(56px + env(safe-area-inset-top,0px));padding:5px 12px 6px}#ambientOverlay .amb-ctl-row{height:26px}}
+@media (prefers-reduced-motion:reduce){#ambientOverlay .amb-ctl{animation:none}}
+</style>
 </head>
 <body>
 
@@ -2032,13 +2127,15 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
       <div class="brandcol">
         <div class="brandtop">
           <div class="brand-name">우산노트</div>
-          <button type="button" class="amb-pill" id="ambientBtn" aria-label="멍때리기 모드 열기" title="멍때리기 모드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17.4 4.1l.62 1.45 1.45.62-1.45.62-.62 1.45-.62-1.45-1.45-.62 1.45-.62z" fill="currentColor" stroke="none"/></svg><span id="ambientBtnTxt">멍때리기</span></button>
         </div>
         <div class="brandbot">
           <div class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</div>
-          <div class="hdr-tools">
-            <div class="hdr-ctrl" role="group" aria-label="언어 · 설정">
-              <div class="lang-wrap">
+        </div>
+      </div>
+      <div class="hdr-capsule" id="hdrCapsule" role="group" aria-label="멍때리기 · 언어 · 설정">
+        <button type="button" class="amb-pill" id="ambientBtn" aria-label="멍때리기 모드 열기" title="멍때리기 모드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17.4 4.1l.62 1.45 1.45.62-1.45.62-.62 1.45-.62-1.45-1.45-.62 1.45-.62z" fill="currentColor" stroke="none"/></svg><span id="ambientBtnTxt">멍때리기</span></button>
+        <div class="hdr-cap-bot">
+          <div class="lang-wrap">
                 <button type="button" class="lang-pill" id="langPill" aria-label="언어 선택" title="언어 선택" aria-haspopup="true" aria-expanded="false" aria-controls="langPop">
                   <svg class="lb-globe" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
                 </button>
@@ -2053,7 +2150,7 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
             </div>
           </div>
               </div>
-              <span class="hdr-ctrl-div" aria-hidden="true"></span>
+              <span class="hdr-cap-div" aria-hidden="true"></span>
               <div class="theme-gear">
                 <button type="button" class="gear-btn" id="themeGear" aria-label="테마 설정" title="테마 설정" aria-haspopup="true" aria-expanded="false" aria-controls="themePop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -2121,8 +2218,6 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
           </div>
               </div>
             </div>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -3423,7 +3518,7 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
   </div>
 </div>
 
-<!-- ☕ 멍때리기(Ambient) 모드 — 1탭 힐링 전체 화면 (딥 네이비 · bv6 원본 우산[살 없음] · 보석 5색 0·1 운석 방울 · 노란 스파크 · 미니 시계) -->
+<!-- ☕ 멍때리기(Ambient) 모드 — 1탭 힐링 전체 화면 (딥 네이비 · bv6 원본 우산[살 없음] · 보석 10색 0·1 비(3레이어) · 컬러 스파크 · 미니 시계 · 비 설정 패널) -->
 <div id="ambientOverlay" role="dialog" aria-modal="true" aria-label="멍때리기 모드" tabindex="-1" hidden>
   <canvas class="amb-cv" id="ambientCv" aria-hidden="true"></canvas>
   <div class="amb-vig" aria-hidden="true"></div>
@@ -3441,8 +3536,36 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
     <div class="amb-clock" id="ambientClock">--:--</div>
   </div>
   <div class="amb-top">
+    <button type="button" class="amb-btn amb-ctl-btn" id="ambientCtlBtn" aria-expanded="false" aria-controls="ambientCtl" aria-label="비 설정" title="비 설정"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h8M16 7h4M4 12h3M11 12h9M4 17h10M18 17h2"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="17" r="2"/></svg></button>
     <button type="button" class="amb-btn" id="ambientClockBtn" aria-pressed="true" aria-label="시계 숨기기" title="시계 숨기기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.4V12l3.1 2"/></svg></button>
     <button type="button" class="amb-btn amb-close" id="ambientClose" aria-label="멍때리기 모드 닫기" title="멍때리기 모드 닫기">✕</button>
+  </div>
+  <div class="amb-ctl" id="ambientCtl" role="group" aria-label="비 설정" hidden>
+    <div class="amb-ctl-row">
+      <span class="amb-ctl-lbl" id="ambCtlAmtLbl">양</span>
+      <span class="amb-ctl-end" id="ambCtlAmtLo">적음</span>
+      <input type="range" class="amb-rng" id="ambCtlAmt" min="0" max="100" step="1" value="50" aria-label="양">
+      <span class="amb-ctl-end" id="ambCtlAmtHi">폭우</span>
+    </div>
+    <div class="amb-ctl-row">
+      <span class="amb-ctl-lbl" id="ambCtlThickLbl">굵기</span>
+      <span class="amb-ctl-end" id="ambCtlThickLo">가늘게</span>
+      <input type="range" class="amb-rng" id="ambCtlThick" min="0" max="100" step="1" value="50" aria-label="굵기">
+      <span class="amb-ctl-end" id="ambCtlThickHi">두껍게</span>
+    </div>
+    <div class="amb-ctl-row">
+      <span class="amb-ctl-lbl" id="ambCtlSpeedLbl">속도</span>
+      <span class="amb-ctl-end" id="ambCtlSpeedLo">느리게</span>
+      <input type="range" class="amb-rng" id="ambCtlSpeed" min="0" max="100" step="1" value="50" aria-label="속도">
+      <span class="amb-ctl-end" id="ambCtlSpeedHi">빠르게</span>
+    </div>
+    <div class="amb-ctl-row amb-ctl-colorrow">
+      <span class="amb-ctl-lbl" id="ambCtlColorLbl">색상</span>
+      <div class="amb-ctl-chips" role="group" aria-label="색상">
+        <button type="button" class="amb-chip" id="ambCtlColorRich" data-amb-color="rich" aria-pressed="true">알록달록</button>
+        <button type="button" class="amb-chip" id="ambCtlColorGold" data-amb-color="gold" aria-pressed="false">골드</button>
+      </div>
+    </div>
   </div>
   <div class="amb-foot">
     <p class="amb-mark" id="ambMark">우산노트 · usannote.com</p>
@@ -3867,6 +3990,8 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
     if (!btn || !pop) return;
     pop.hidden = !open;
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var cap = document.getElementById('hdrCapsule');
+    if (cap) cap.classList.toggle('pop-open', !!((langPop && !langPop.hidden) || (themePop && !themePop.hidden)));
     if (open){
       var cur = pop.querySelector('[aria-pressed="true"]') || pop.querySelector('button');
       if (cur) try { cur.focus(); } catch(e){}
@@ -4771,17 +4896,33 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
     if (guideTourBtn) guideTourBtn.addEventListener('click', function(){ closeGuide(); try { startTour(); } catch(e){} });
   }
 
-  /* ── ☕ 멍때리기(Ambient) 모드 — 딥 네이비 + bv6 원본 우산 + 보석 5색 0·1 운석 방울 + 노란 스파크 + 미니 시계 ── */
+  /* ── ☕ 멍때리기(Ambient) 모드 — 딥 네이비 + bv6 원본 우산 + 보석 10색 0·1 비(3레이어) + 컬러 스파크 + 미니 시계 + 비 설정(자유도) 패널 ── */
   var AMB_UI = {
-    ko: { btn:'멍때리기', title:'멍때리기 모드', aria:'멍때리기 모드 열기', hint:'화면을 아무 곳이나 누르면 돌아가요 · ESC', close:'멍때리기 모드 닫기', cOn:'시계 숨기기', cOff:'시계 보여주기', mark:'우산노트 · usannote.com' },
-    en: { btn:'Ambient', title:'Ambient mode', aria:'Open ambient mode', hint:'Tap anywhere to return · ESC', close:'Close ambient mode', cOn:'Hide clock', cOff:'Show clock', mark:'Usan Note · usannote.com' },
-    ja: { btn:'ぼんやり', title:'ぼんやりモード', aria:'ぼんやりモードを開く', hint:'画面のどこかをタップで戻る · ESC', close:'ぼんやりモードを閉じる', cOn:'時計を隠す', cOff:'時計を表示', mark:'Usan Note · usannote.com' },
-    'zh-TW': { btn:'發呆', title:'發呆模式', aria:'開啟發呆模式', hint:'輕觸畫面任一處即可返回 · ESC', close:'關閉發呆模式', cOn:'隱藏時鐘', cOff:'顯示時鐘', mark:'Usan Note · usannote.com' },
-    'zh-CN': { btn:'发呆', title:'发呆模式', aria:'打开发呆模式', hint:'轻触画面任意处即可返回 · ESC', close:'关闭发呆模式', cOn:'隐藏时钟', cOff:'显示时钟', mark:'Usan Note · usannote.com' }
+    ko: { btn:'멍때리기', title:'멍때리기 모드', aria:'멍때리기 모드 열기', hint:'화면을 아무 곳이나 누르면 돌아가요 · ESC', close:'멍때리기 모드 닫기', cOn:'시계 숨기기', cOff:'시계 보여주기', mark:'우산노트 · usannote.com', capAria:'멍때리기 · 언어 · 설정',
+      ctl:'비 설정', ctlAria:'비 설정 열기', amt:'양', amtLo:'적음', amtHi:'폭우', thick:'굵기', thickLo:'가늘게', thickHi:'두껍게', spd:'속도', spdLo:'느리게', spdHi:'빠르게', color:'색상', cRich:'알록달록', cGold:'골드' },
+    en: { btn:'Ambient', title:'Ambient mode', aria:'Open ambient mode', hint:'Tap anywhere to return · ESC', close:'Close ambient mode', cOn:'Hide clock', cOff:'Show clock', mark:'Usan Note · usannote.com', capAria:'Ambient · Language · Settings',
+      ctl:'Rain settings', ctlAria:'Open rain settings', amt:'Amount', amtLo:'Light', amtHi:'Downpour', thick:'Weight', thickLo:'Thin', thickHi:'Bold', spd:'Speed', spdLo:'Slow', spdHi:'Fast', color:'Color', cRich:'Jewel', cGold:'Gold' },
+    ja: { btn:'ぼんやり', title:'ぼんやりモード', aria:'ぼんやりモードを開く', hint:'画面のどこかをタップで戻る · ESC', close:'ぼんやりモードを閉じる', cOn:'時計を隠す', cOff:'時計を表示', mark:'Usan Note · usannote.com', capAria:'ぼんやり · 言語 · 設定',
+      ctl:'雨設定', ctlAria:'雨設定を開く', amt:'量', amtLo:'少なめ', amtHi:'大雨', thick:'太さ', thickLo:'細く', thickHi:'太く', spd:'速さ', spdLo:'ゆっくり', spdHi:'速く', color:'色', cRich:'カラフル', cGold:'ゴールド' },
+    'zh-TW': { btn:'發呆', title:'發呆模式', aria:'開啟發呆模式', hint:'輕觸畫面任一處即可返回 · ESC', close:'關閉發呆模式', cOn:'隱藏時鐘', cOff:'顯示時鐘', mark:'Usan Note · usannote.com', capAria:'發呆 · 語言 · 設定',
+      ctl:'雨滴設定', ctlAria:'開啟雨滴設定', amt:'數量', amtLo:'少量', amtHi:'大雨', thick:'粗細', thickLo:'纖細', thickHi:'粗厚', spd:'速度', spdLo:'慢', spdHi:'快', color:'顏色', cRich:'多彩', cGold:'金色' },
+    'zh-CN': { btn:'发呆', title:'发呆模式', aria:'打开发呆模式', hint:'轻触画面任意处即可返回 · ESC', close:'关闭发呆模式', cOn:'隐藏时钟', cOff:'显示时钟', mark:'Usan Note · usannote.com', capAria:'发呆 · 语言 · 设置',
+      ctl:'雨滴设置', ctlAria:'打开雨滴设置', amt:'数量', amtLo:'少量', amtHi:'大雨', thick:'粗细', thickLo:'纤细', thickHi:'粗厚', spd:'速度', spdLo:'慢', spdHi:'快', color:'颜色', cRich:'多彩', cGold:'金色' }
   };
   var AMB_LS = 'usannote_ambient_clock_v1';
+  var AMB_CFG_LS = 'usannote_ambient_rain_v1';
   var AMB_MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
-  var AMB_JEWEL = [[244,201,93],[143,215,255],[232,180,184],[142,213,194],[185,178,242]];
+  /* 보석 10색 팔레트 — 깊은 네이비 위에서 영롱한 톤다운 (형광 네온 0) */
+  var AMB_JEWEL = [[244,201,93],[242,159,103],[143,215,255],[122,167,255],[142,213,194],[114,214,160],[232,180,184],[240,138,138],[185,178,242],[231,226,122]];
+  var AMB_GOLD = [[244,201,93],[235,198,105],[217,177,84],[255,224,130]];
+  /* 3레이어(원근): far(작고 흐리고 느림) / mid / near(크고 밝고 빠름) */
+  var AMB_LAYERS = [
+    { fs:[9,12], tail:[12,18], lw:[0.8,1.15], al:[0.28,0.46], sp:0.60 },
+    { fs:[12,16], tail:[17,25], lw:[1.1,1.5], al:[0.38,0.60], sp:0.84 },
+    { fs:[16,22], tail:[24,36], lw:[1.5,2.1], al:[0.50,0.72], sp:1.08 }
+  ];
+  var AMB_CFG_DEF = { d:50, k:50, v:50, c:'rich' };
+  var ambCfg = ambCfgLoad();
   var ambBtn = document.getElementById('ambientBtn');
   var ambOv = document.getElementById('ambientOverlay');
   var ambCv = document.getElementById('ambientCv');
@@ -4794,11 +4935,36 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
   var ambMarkEl = document.getElementById('ambMark');
   var ambMinHand = document.getElementById('ambMinHand');
   var ambHourHand = document.getElementById('ambHourHand');
+  var ambCtlBtn = document.getElementById('ambientCtlBtn');
+  var ambCtl = document.getElementById('ambientCtl');
+  var ambRngAmt = document.getElementById('ambCtlAmt');
+  var ambRngThick = document.getElementById('ambCtlThick');
+  var ambRngSpeed = document.getElementById('ambCtlSpeed');
+  var ambChipRich = document.getElementById('ambCtlColorRich');
+  var ambChipGold = document.getElementById('ambCtlColorGold');
   var ambPrevFocus = null;
   var ambRaf = 0, ambT0 = 0, ambIv = 0, ambGeoCache = null, ambSparks = [], ambCols = [], ambFrozen = null;
   var ambW = 0, ambH = 0, ambDPR = 1;
   function ambRnd(n){ var s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); }
   function ambReduced(){ try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){ return false; } }
+  function ambCfgLoad(){
+    var c = { d:AMB_CFG_DEF.d, k:AMB_CFG_DEF.k, v:AMB_CFG_DEF.v, c:AMB_CFG_DEF.c };
+    try {
+      var o = JSON.parse(localStorage.getItem(AMB_CFG_LS) || 'null');
+      if (o && typeof o === 'object'){
+        if (typeof o.d === 'number' && isFinite(o.d)) c.d = Math.max(0, Math.min(100, o.d));
+        if (typeof o.k === 'number' && isFinite(o.k)) c.k = Math.max(0, Math.min(100, o.k));
+        if (typeof o.v === 'number' && isFinite(o.v)) c.v = Math.max(0, Math.min(100, o.v));
+        if (o.c === 'gold' || o.c === 'rich') c.c = o.c;
+      }
+    } catch(e){}
+    return c;
+  }
+  function ambCfgSave(){ try { localStorage.setItem(AMB_CFG_LS, JSON.stringify(ambCfg)); } catch(e){} }
+  function ambPalette(){ return ambCfg.c === 'gold' ? AMB_GOLD : AMB_JEWEL; }
+  function ambDensityMul(){ return 0.5 + (ambCfg.d / 100) * 1.0; }          /* 0.5 ~ 1.0(기본 50) ~ 1.5 */
+  function ambThickMul(){ var k = ambCfg.k; return k <= 50 ? (0.62 + (k / 50) * 0.38) : (1.0 + ((k - 50) / 50) * 0.85); } /* 0.62 ~ 1.0 ~ 1.85 */
+  function ambSpeedMul(){ return 0.45 + (ambCfg.v / 100) * 1.10; }          /* 0.45 ~ 1.0 ~ 1.55 */
   function ambMeasure(){
     if (!ambOv || !ambCtx) return;
     var W = ambOv.clientWidth || window.innerWidth || 390;
@@ -4811,9 +4977,9 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
     var or = ambOv.getBoundingClientRect(), r = ambUmb.getBoundingClientRect();
     var sc = r.width / 64;
     var left = r.left - or.left, top = r.top - or.top;
-    var g = { W:W, H:H, s:sc, left:left, top:top, cx:left + 32 * sc, roofY:top + 20 * sc, shoulder:top + 38 * sc, half:18.6 * sc };
+    var g = { W:W, H:H, s:sc, left:left, top:top, cx:left + 32 * sc, roofY:top + 20 * sc, shoulder:top + 38 * sc, umbBot:top + 50 * sc, half:18.6 * sc };
     ambGeoCache = g;
-    /* 우산 위 노란 스파크 — 헤더 로고와 같은 지붕 9개 앵커(좌 어깨 → 꼭대기 → 우 어깨) */
+    /* 우산 위 스파크 — 헤더 로고와 같은 지붕 9개 앵커(좌 어깨 → 꼭대기 → 우 어깨) */
     var A_TS = [0.16, 0.40, 0.68, 0.88], A_PERIOD = [1.5, 1.0, 1.5, 0.75, 1.0, 0.75, 1.5, 1.0, 1.5];
     function roofLeft(t){ var u = 1 - t; return { x: u*u*u*14 + 3*u*u*t*14 + 3*u*t*t*22 + t*t*t*32, y: u*u*u*38 + 3*u*u*t*28 + 3*u*t*t*20 + t*t*t*20 }; }
     var pts = A_TS.map(roofLeft); pts.push({ x:32, y:20 });
@@ -4831,20 +4997,27 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
         szD:(5.3 + 0.8 * ambRnd(seed * 6.1)) * sc * 0.94,
         fall:Math.max(0.5, (ay + 16) / (185 + 45 * ambRnd(seed * 7.9))) };
     });
-    /* 보석 5색 0·1 운석 방울 풀 */
-    var POOL = W >= 700 ? 28 : 16;
+    /* 보석 10색 0·1 방울 풀 — 3레이어(원근) + 좌우 균등 레인으로 빈 공간 0 · 기본값(양 50)이 풍성한 기본 밀도 */
+    var basePool = W >= 900 ? 110 : (W >= 700 ? 90 : (W >= 420 ? 66 : 58));
+    var POOL = Math.max(10, Math.round(basePool * ambDensityMul()));
+    var spdMul = ambSpeedMul();
+    var seq = [0,1,2,0,1,0,2,1,0,2]; /* far 40% · mid 30% · near 30% (레인마다 섞어 배치) */
+    var laneW = W / POOL;
     ambCols = [];
     for (var k = 0; k < POOL; k++){
-      var sp = 58 + 64 * ambRnd(3.3 + k * 7.13);
-      var gap = 0.35 + 1.15 * ambRnd(9.1 + k * 5.37);
+      var li = seq[(k * 7 + 3) % 10];
+      var L = AMB_LAYERS[li];
+      var sp = (62 + 62 * ambRnd(3.3 + k * 7.13)) * L.sp * spdMul;
+      var gap = 0.42 + 0.68 * ambRnd(9.1 + k * 5.37);
       var dur = (H + 24) / sp;
       var per = dur + gap;
-      ambCols.push({ i:k, sp:sp, dur:dur, per:per, ph:ambRnd(4.4 + k * 3.71) * per });
+      ambCols.push({ i:k, L:L, li:li, lane:(k + 0.5) * laneW, laneW:laneW, sp:sp, dur:dur, gap:gap, per:per, ph:ambRnd(4.4 + k * 3.71) * per });
     }
   }
   function ambInShelter(x, y, g){
-    if (!g || y < g.roofY) return false;
-    if (y >= g.shoulder) return Math.abs(x - g.cx) < g.half;
+    /* 우산 돔+손잡이만 막는다(아래로 무한 기둥 X) — 시계 뒤로도 비가 지나가고 백드롭·투명도로 가독성 유지 */
+    if (!g || y < g.roofY || y >= g.umbBot) return false;
+    if (y >= g.shoulder) return Math.abs(x - g.cx) < g.half * 0.42;
     var t = (y - g.roofY) / (g.shoulder - g.roofY);
     return Math.abs(x - g.cx) < g.half * Math.sqrt(t > 0 ? t : 0);
   }
@@ -4853,44 +5026,76 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
     return ambInShelter(x, y - h, g) || ambInShelter(x, y + h, g) || ambInShelter(x - w, y, g) || ambInShelter(x + w, y, g)
       || ambInShelter(x, y, g) || ambInShelter(x - w, y - h, g) || ambInShelter(x + w, y - h, g);
   }
+  function ambCycleProps(d, cyc){
+    var g = ambGeoCache;
+    var sd = 13.7 + d.i * 97.13 + cyc * 13.37;
+    function r(k){ return ambRnd(sd * k + k * 1.7); }
+    var L = d.L;
+    var pal = ambPalette();
+    var ci = Math.floor(r(2.17) * pal.length) % pal.length;
+    var x = d.lane + (r(8.29) - 0.5) * d.laneW * 1.25;
+    if (x < 10) x = 10; if (x > g.W - 10) x = g.W - 10;
+    return {
+      ch: r(1.31) > 0.5 ? '1' : '0', ci: ci, rgb: pal[ci],
+      fs: L.fs[0] + (L.fs[1] - L.fs[0]) * r(4.93),
+      tl: L.tail[0] + (L.tail[1] - L.tail[0]) * r(5.57),
+      lw: L.lw[0] + (L.lw[1] - L.lw[0]) * r(6.41),
+      al: L.al[0] + (L.al[1] - L.al[0]) * r(3.71),
+      x: x
+    };
+  }
   function ambDrawDrops(t, g){
     var ctx = ambCtx;
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    var km = ambThickMul();
     for (var i = 0; i < ambCols.length; i++){
       var d = ambCols[i], total = t + d.ph, cyc = Math.floor(total / d.per), u = total - cyc * d.per;
-      if (u >= d.dur) continue;
+      if (u >= d.dur){
+        /* 하단 "톡!" — 착지 직후 짧은 동심 물결 링(방울 색상과 같은 색) */
+        var la = u - d.dur;
+        if (la >= 0 && la < 0.40 && la < d.gap){
+          var lpr = ambCycleProps(d, cyc);
+          var lp = la / 0.40;
+          var lsz = (d.li === 2 ? 1.25 : (d.li === 0 ? 0.8 : 1));
+          var rxA = (3 + 11 * lp) * lsz, ryA = (1.4 + 4.2 * lp) * lsz;
+          ctx.globalAlpha = 1;
+          ctx.strokeStyle = 'rgba(' + lpr.rgb[0] + ',' + lpr.rgb[1] + ',' + lpr.rgb[2] + ',' + (0.62 * (1 - lp) * (1 - lp)).toFixed(3) + ')';
+          ctx.lineWidth = 1.1 * km;
+          ctx.beginPath(); ctx.ellipse(lpr.x, g.H - 5, rxA, ryA, 0, 0, 6.2832); ctx.stroke();
+          if (lp < 0.5){
+            ctx.fillStyle = 'rgba(' + lpr.rgb[0] + ',' + lpr.rgb[1] + ',' + lpr.rgb[2] + ',' + (0.55 * (1 - lp * 2)).toFixed(3) + ')';
+            ctx.beginPath(); ctx.arc(lpr.x, g.H - 6, 1.5 * (1 - lp), 0, 6.2832); ctx.fill();
+          }
+        }
+        continue;
+      }
       var p = u / d.dur;
-      var sd = 13.7 + d.i * 97.13 + cyc * 13.37;
-      var r = (function(sd0){ return function(k){ return ambRnd(sd0 * k + k * 1.7); }; })(sd);
-      var ch = r(1.31) > 0.5 ? '1' : '0';
-      var ci = Math.min(AMB_JEWEL.length - 1, Math.floor(r(2.17) * AMB_JEWEL.length));
-      var al = 0.28 + 0.27 * r(3.71);
-      var fs = 12 + 7 * r(4.93);
-      var tl = 16 + 16 * r(5.57);
-      var tw = 1.2 + 0.7 * r(6.41);
-      var x = 14 + r(8.29) * (g.W - 28);
+      var cp = ambCycleProps(d, cyc);
+      var fs = cp.fs * km, tl = cp.tl * km, tw = cp.lw * km;
       var y = -14 + p * (g.H + 20);
+      var x = cp.x;
       if (ambBlocked(x, y, fs, g)) continue;
-      var rgb = AMB_JEWEL[ci];
-      var a = al * Math.min(1, p * 10 + 0.1) * Math.min(1, (1 - p) * 8 + 0.1);
+      var a = cp.al * Math.min(1, p * 10 + 0.1) * Math.min(1, (1 - p) * 8 + 0.1);
       var ty0 = y - fs * 0.78 - tl, ty1 = y - fs * 0.25;
       var grad = ctx.createLinearGradient(0, ty0, 0, ty1);
-      grad.addColorStop(0, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',0)');
-      grad.addColorStop(1, 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (a * 0.6).toFixed(3) + ')');
+      grad.addColorStop(0, 'rgba(' + cp.rgb[0] + ',' + cp.rgb[1] + ',' + cp.rgb[2] + ',0)');
+      grad.addColorStop(1, 'rgba(' + cp.rgb[0] + ',' + cp.rgb[1] + ',' + cp.rgb[2] + ',' + (a * 0.72).toFixed(3) + ')');
       ctx.strokeStyle = grad; ctx.lineWidth = tw; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(x, ty0); ctx.lineTo(x, ty1); ctx.stroke();
       ctx.globalAlpha = a > 1 ? 1 : a;
       ctx.font = '700 ' + fs.toFixed(2) + 'px ' + AMB_MONO;
-      ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
-      ctx.fillText(ch, x, y);
+      ctx.fillStyle = 'rgb(' + cp.rgb[0] + ',' + cp.rgb[1] + ',' + cp.rgb[2] + ')';
+      ctx.fillText(cp.ch, x, y);
       ctx.globalAlpha = 1;
     }
   }
   function ambDrawSparks(t, g){
     var ctx = ambCtx;
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    var pal = ambPalette();
     for (var i = 0; i < ambSparks.length; i++){
       var sp = ambSparks[i];
+      var rgb = pal[(i * 3 + 1) % pal.length];
       var q = (t + sp.ph) % sp.period; if (q < 0) q += sp.period;
       if (q < sp.life){
         var p = q / sp.life;
@@ -4899,12 +5104,12 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
         var al = 0.95 * Math.pow(1 - p, 0.55) * Math.min(1, p * 7 + 0.35);
         if (p < 0.30){
           ctx.globalAlpha = 0.9 * (1 - p / 0.30);
-          ctx.fillStyle = 'rgb(244,201,93)';
+          ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
           ctx.beginPath(); ctx.arc(sp.ax, sp.ay - 1, g.s * 0.9, 0, 6.2832); ctx.fill();
           ctx.globalAlpha = 1;
         }
         ctx.font = '700 ' + sp.sz.toFixed(2) + 'px ' + AMB_MONO;
-        ctx.fillStyle = 'rgba(217,177,84,' + al.toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + al.toFixed(3) + ')';
         ctx.fillText(sp.ch, x, y);
       } else {
         var dq = q - (sp.period - sp.fall);
@@ -4912,7 +5117,7 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
           var sq = dq / sp.fall;
           var dy = -6 + sq * (sp.ay + 6);
           ctx.font = '700 ' + sp.szD.toFixed(2) + 'px ' + AMB_MONO;
-          ctx.fillStyle = 'rgba(235,198,105,' + (0.22 + 0.72 * sq).toFixed(3) + ')';
+          ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + (0.22 + 0.72 * sq).toFixed(3) + ')';
           ctx.fillText(sp.ch, sp.ax, dy);
         }
       }
@@ -4953,6 +5158,7 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
     if (ambHourHand) ambHourHand.setAttribute('transform', 'rotate(' + ((h % 12) * 30 + m * 0.5) + ' 32 30)');
   }
   function ambClockPref(){ try { return localStorage.getItem(AMB_LS) !== '0'; } catch(e){ return true; } }
+  function ambSetTxt(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt; }
   function ambSyncClockUI(){
     var on = ambClockPref();
     if (ambClockEl) ambClockEl.hidden = !on;
@@ -4965,6 +5171,25 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
       }
     }
   }
+  function ambSyncCtlUI(){
+    if (ambRngAmt && +ambRngAmt.value !== ambCfg.d) ambRngAmt.value = ambCfg.d;
+    if (ambRngThick && +ambRngThick.value !== ambCfg.k) ambRngThick.value = ambCfg.k;
+    if (ambRngSpeed && +ambRngSpeed.value !== ambCfg.v) ambRngSpeed.value = ambCfg.v;
+    if (ambChipRich) ambChipRich.setAttribute('aria-pressed', ambCfg.c === 'rich' ? 'true' : 'false');
+    if (ambChipGold) ambChipGold.setAttribute('aria-pressed', ambCfg.c === 'gold' ? 'true' : 'false');
+  }
+  function ambCtlSet(open){
+    if (ambCtl) ambCtl.hidden = !open;
+    if (ambCtlBtn) ambCtlBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function ambApplyCfg(){
+    ambCfgSave();
+    ambSyncCtlUI();
+    if (!ambOv || ambOv.hidden) return;
+    ambMeasure();
+    if (ambFrozen !== null) ambPaint(ambFrozen);
+    else if (ambReduced()) ambPaint(2.60);
+  }
   function openAmbient(){
     if (!ambOv) return;
     closePops();
@@ -4972,6 +5197,8 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
     ambOv.hidden = false;
     document.body.style.overflow = 'hidden';
     ambFrozen = null;
+    ambCtlSet(false);
+    ambSyncCtlUI();
     ambSyncClockUI();
     ambClockTick();
     if (ambIv) clearInterval(ambIv);
@@ -4981,6 +5208,7 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
   }
   function closeAmbient(){
     if (!ambOv || ambOv.hidden) return;
+    ambCtlSet(false);
     ambOv.hidden = true;
     ambStopLoop();
     if (ambIv){ clearInterval(ambIv); ambIv = 0; }
@@ -4997,7 +5225,20 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
     if (ambMarkEl) ambMarkEl.textContent = a.mark;
     if (ambCloseBtn){ ambCloseBtn.setAttribute('aria-label', a.close); ambCloseBtn.title = a.close; }
     if (ambOv) ambOv.setAttribute('aria-label', a.title || a.btn);
+    if (ambCtlBtn){ ambCtlBtn.setAttribute('aria-label', a.ctlAria || a.ctl); ambCtlBtn.title = a.ctl; }
+    if (ambCtl) ambCtl.setAttribute('aria-label', a.ctl);
+    var hdrCapEl = document.getElementById('hdrCapsule'); if (hdrCapEl && a.capAria) hdrCapEl.setAttribute('aria-label', a.capAria);
+    ambSetTxt('ambCtlAmtLbl', a.amt); ambSetTxt('ambCtlAmtLo', a.amtLo); ambSetTxt('ambCtlAmtHi', a.amtHi);
+    ambSetTxt('ambCtlThickLbl', a.thick); ambSetTxt('ambCtlThickLo', a.thickLo); ambSetTxt('ambCtlThickHi', a.thickHi);
+    ambSetTxt('ambCtlSpeedLbl', a.spd); ambSetTxt('ambCtlSpeedLo', a.spdLo); ambSetTxt('ambCtlSpeedHi', a.spdHi);
+    ambSetTxt('ambCtlColorLbl', a.color); ambSetTxt('ambCtlColorRich', a.cRich); ambSetTxt('ambCtlColorGold', a.cGold);
+    if (ambRngAmt) ambRngAmt.setAttribute('aria-label', a.amt);
+    if (ambRngThick) ambRngThick.setAttribute('aria-label', a.thick);
+    if (ambRngSpeed) ambRngSpeed.setAttribute('aria-label', a.spd);
+    if (ambChipRich) ambChipRich.setAttribute('aria-label', a.cRich);
+    if (ambChipGold) ambChipGold.setAttribute('aria-label', a.cGold);
     ambSyncClockUI();
+    ambSyncCtlUI();
   }
   if (ambOv){
     if (ambBtn) ambBtn.addEventListener('click', function(){ closePops(); openAmbient(); });
@@ -5008,9 +5249,42 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
       try { localStorage.setItem(AMB_LS, on ? '0' : '1'); } catch(err){}
       ambSyncClockUI();
     });
+    if (ambCtlBtn) ambCtlBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      ambCtlSet(ambCtl ? ambCtl.hidden : false);
+    });
+    if (ambCtl){
+      ambCtl.addEventListener('click', function(e){ e.stopPropagation(); });
+      ambCtl.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      ambCtl.addEventListener('touchstart', function(e){ e.stopPropagation(); }, { passive:true });
+    }
+    function ambBindRange(el, key){
+      if (!el) return;
+      function upd(){ var v = +el.value; if (!isFinite(v)) return; ambCfg[key] = Math.max(0, Math.min(100, v)); ambApplyCfg(); }
+      el.addEventListener('input', upd);
+      el.addEventListener('change', upd);
+      el.addEventListener('click', function(e){ e.stopPropagation(); });
+      el.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    }
+    ambBindRange(ambRngAmt, 'd');
+    ambBindRange(ambRngThick, 'k');
+    ambBindRange(ambRngSpeed, 'v');
+    function ambSetPalette(c){
+      if (ambCfg.c === c) return;
+      ambCfg.c = c; ambCfgSave(); ambSyncCtlUI();
+      if (ambOv && !ambOv.hidden){
+        if (ambFrozen !== null) ambPaint(ambFrozen);
+        else if (ambReduced()) ambPaint(2.60);
+      }
+    }
+    if (ambChipRich) ambChipRich.addEventListener('click', function(e){ e.stopPropagation(); ambSetPalette('rich'); });
+    if (ambChipGold) ambChipGold.addEventListener('click', function(e){ e.stopPropagation(); ambSetPalette('gold'); });
     ambOv.addEventListener('click', function(){ closeAmbient(); });
     document.addEventListener('keydown', function(e){
-      if ((e.key === 'Escape' || e.key === 'Esc') && ambOv && !ambOv.hidden) closeAmbient();
+      if ((e.key === 'Escape' || e.key === 'Esc') && ambOv && !ambOv.hidden){
+        if (ambCtl && !ambCtl.hidden) ambCtlSet(false);
+        else closeAmbient();
+      }
     });
     window.addEventListener('resize', function(){
       if (!ambOv || ambOv.hidden) return;
@@ -5027,7 +5301,15 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
     isOpen: function(){ return !!(ambOv && !ambOv.hidden); },
     freeze: function(t){ ambFrozen = t; ambStopLoop(); ambMeasure(); ambPaint(t); },
     resume: function(){ ambFrozen = null; if (ambOv && !ambOv.hidden) ambStartLoop(); },
-    state: function(){ return { open: !!(ambOv && !ambOv.hidden), reduced: ambReduced(), frozen: ambFrozen, raf: ambRaf, w: ambW, h: ambH, s: ambGeoCache ? +ambGeoCache.s.toFixed(2) : 0, sparks: ambSparks.length, drops: ambCols.length }; }
+    state: function(){ return { open: !!(ambOv && !ambOv.hidden), reduced: ambReduced(), frozen: ambFrozen, raf: ambRaf, w: ambW, h: ambH, s: ambGeoCache ? +ambGeoCache.s.toFixed(2) : 0, sparks: ambSparks.length, drops: ambCols.length, cfg: { d:ambCfg.d, k:ambCfg.k, v:ambCfg.v, c:ambCfg.c }, palette: ambPalette().length, ctlOpen: !!(ambCtl && !ambCtl.hidden) }; },
+    setCfg: function(o){
+      if (!o) return;
+      if (typeof o.d === 'number') ambCfg.d = Math.max(0, Math.min(100, o.d));
+      if (typeof o.k === 'number') ambCfg.k = Math.max(0, Math.min(100, o.k));
+      if (typeof o.v === 'number') ambCfg.v = Math.max(0, Math.min(100, o.v));
+      if (o.c === 'gold' || o.c === 'rich') ambCfg.c = o.c;
+      ambApplyCfg();
+    }
   };
 
   /* 첫 렌더 동기화 (applyLang 첫 호출은 MP_DATA 정의 전이라 여기서 한 번 더 보장) */
