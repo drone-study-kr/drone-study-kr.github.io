@@ -121,12 +121,13 @@ html.ux-tl-off .speechbar, html.ux-tl-off .qbar{ opacity:0 !important; pointer-e
 /* ── ③ 3초 무조작 자동 숨김 (지도 위 플로팅 컨트롤) ── */
 .dock, .dockopen, #dockRestoreBtn, .eraTag, .legend, .stagebar, .expandbtn, .fsopen, .wm, .watermark,
 .widebar, .wide-bar, .ux-bar, .ux-fsctl, .ux-chip, .qbar, .speechbar{ transition-property:opacity, transform; transition-duration:.3s; transition-timing-function:ease; }
-html.ux-idle .dock, html.ux-idle .dockopen, html.ux-idle #dockRestoreBtn, html.ux-idle .eraTag, html.ux-idle .legend,
-html.ux-idle .expandbtn, html.ux-idle .fsopen, html.ux-idle .wm, html.ux-idle .watermark,
-html.ux-idle .widebar, html.ux-idle .wide-bar, html.ux-idle .ux-bar, html.ux-idle .ux-fsctl, html.ux-idle .ux-chip,
-html.ux-idle .qbar, html.ux-idle .speechbar{ opacity:0 !important; pointer-events:none !important; }
-html.ux-idle .dock *, html.ux-idle .ux-bar *, html.ux-idle .ux-fsctl *, html.ux-idle .dockopen *{ pointer-events:none !important; }
-html.ux-idle #mapbox{ cursor:default; }
+/* ?v=1228d: 자동 숨김은 전체화면(html.ux-fs) 전용 — 세로 일반 화면에서는 ux-idle 이 붙어도 숨기지 않는다 */
+html.ux-fs.ux-idle .dock, html.ux-fs.ux-idle .dockopen, html.ux-fs.ux-idle #dockRestoreBtn, html.ux-fs.ux-idle .eraTag, html.ux-fs.ux-idle .legend,
+html.ux-fs.ux-idle .expandbtn, html.ux-fs.ux-idle .fsopen, html.ux-fs.ux-idle .wm, html.ux-fs.ux-idle .watermark,
+html.ux-fs.ux-idle .widebar, html.ux-fs.ux-idle .wide-bar, html.ux-fs.ux-idle .ux-bar, html.ux-fs.ux-idle .ux-fsctl, html.ux-fs.ux-idle .ux-chip,
+html.ux-fs.ux-idle .qbar, html.ux-fs.ux-idle .speechbar{ opacity:0 !important; pointer-events:none !important; }
+html.ux-fs.ux-idle .dock *, html.ux-fs.ux-idle .ux-bar *, html.ux-fs.ux-idle .ux-fsctl *, html.ux-fs.ux-idle .dockopen *{ pointer-events:none !important; }
+html.ux-fs.ux-idle #mapbox{ cursor:default; }
 
 /* ── ④ 축소/펼치기 부드러운 전환 (0.28s cubic-bezier) ── */
 /* A계열 축소(body.dock-hidden): dock-in·prog 만 부드럽게 아래로 접히고, 하단 한 줄에는 공통 컨트롤 4개 + ⌃ 펼치기만 나란히 남는다 */
@@ -317,38 +318,39 @@ html.ux-spot-on.ux-idle #gvFooter{ transition:none !important; }
 /* ── ① 3.0초 자동 숨김: ux-idle(인라인) · ux-idle3(공통 3초) · ux-idle-hold(드래그 중 유지) 모두 같은 숨김 ── */
 html.gv2 #zoomGauge, html.gv2 #viewSwitch, html.gv2 #card, html.gv2 .side,
 html.gv2 .gv-edge, html.gv2 .gv-chip, html.gv2 #goldSide, html.gv2 #goldChip{ transition: opacity .32s ease; }
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #gvFooter,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #dock,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #miniBar,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .tg-pill,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #tgPill,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #zoomGauge,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .zoom-gauge,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #timelinePanel,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #vocPanel,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #legend,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .side,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #card,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #viewSwitch,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #goldSide,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #goldChip,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #fsWm,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .wm,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .widebar,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .gv-chip,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .gv-edge,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #globeStatus{
+/* ?v=1228d: 아래 자동 숨김은 전체화면(html.ux-fs) 전용 — 세로 일반 화면(전체화면 아님)에서는 절대 숨기지 않는다 */
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #gvFooter,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #dock,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #miniBar,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .tg-pill,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #tgPill,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #zoomGauge,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .zoom-gauge,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #timelinePanel,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #vocPanel,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #legend,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .side,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #card,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #viewSwitch,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #goldSide,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #goldChip,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #fsWm,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .wm,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .widebar,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .gv-chip,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .gv-edge,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #globeStatus{
   opacity: 0 !important; pointer-events: none !important;
 }
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #gvFooter *,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #dock *,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #zoomGauge *{ pointer-events: none !important; }
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #gvFooter *,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #dock *,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #zoomGauge *{ pointer-events: none !important; }
 /* 자막 바(#gvCap)는 자막 ON 이면 유지 / 위인 인용 자막(#speechBar)은 자동으로 사라질 때까지 유지 */
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.on,
-html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.ux-quote-hold{ opacity: 1 !important; pointer-events: auto !important; }
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.on,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.ux-quote-hold{ opacity: 1 !important; pointer-events: auto !important; }
 /* 인라인 ux-idle 규칙(범례 유지 등)보다 우선해 완전 숨김 유지 */
-html.gv2.ux-idle:not(.ux-keep) body #legend,
-html.gv2.ux-idle:not(.ux-keep) body #dock{ opacity: 0 !important; pointer-events: none !important; }
+html.ux-fs.gv2.ux-idle:not(.ux-keep) body #legend,
+html.ux-fs.gv2.ux-idle:not(.ux-keep) body #dock{ opacity: 0 !important; pointer-events: none !important; }
 
 /* ── ② 하단 3단계 접기 ── */
 #uxFoldBar{ display:none; }
@@ -457,3 +459,39 @@ html.gv2 footer.foot .ux-report-inline, html.gv2 .foot .ux-report-inline{ min-he
 /* ── ⑨ 전체화면에서도 엣지 탭/미니 칩이 지도(z9000) 위에 오도록 ── */
 html.gv2.ux-fs .gv-edge, html.gv2.ux-fs .gv-chip{ z-index:9400 !important; }
 html.gv2.ux-fs .gv-edge.gv-edge-active, html.gv2.ux-fs .gv-chip.gv-edge-active{ z-index:9700 !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-28 (?v=1228d) 자동 숨김은 전체화면(html.ux-fs) 전용
+   세로 일반 화면(전체화면 아님)에서는 인라인 rome-gold-css/js 가 10초 뒤 ux-idle 을 붙여도
+   하단 설명 카드·연표·재생/조작바·네비게이션이 절대 사라지지 않는다.
+   (인라인 규칙보다 특이도가 높은 :not(.ux-fs) + body 셀렉터로 !important 를 이긴다)
+   ══════════════════════════════════════════════════════════════════════════ */
+html:not(.ux-fs).gv2.ux-idle body #gvFooter,
+html:not(.ux-fs).gv2.ux-idle3 body #gvFooter,
+html:not(.ux-fs).gv2.ux-idle-hold body #gvFooter{
+  opacity:1 !important; transform:none !important; pointer-events:auto !important;
+}
+html:not(.ux-fs).gv2.ux-idle body #gvFooter > *,
+html:not(.ux-fs).gv2.ux-idle3 body #gvFooter > *,
+html:not(.ux-fs).gv2.ux-idle-hold body #gvFooter > *,
+html:not(.ux-fs).gv2.ux-idle body #gvFooter button,
+html:not(.ux-fs).gv2.ux-idle body #gvFooter input,
+html:not(.ux-fs).gv2.ux-idle body #gvFooter a,
+html:not(.ux-fs).gv2.ux-idle body #gvFooter select,
+html:not(.ux-fs).gv2.ux-idle body #gvFooter [role="button"],
+html:not(.ux-fs).gv2.ux-idle3 body #gvFooter button,
+html:not(.ux-fs).gv2.ux-idle3 body #gvFooter input,
+html:not(.ux-fs).gv2.ux-idle3 body #gvFooter a,
+html:not(.ux-fs).gv2.ux-idle3 body #gvFooter select,
+html:not(.ux-fs).gv2.ux-idle3 body #gvFooter [role="button"],
+html:not(.ux-fs).gv2.ux-idle-hold body #gvFooter button,
+html:not(.ux-fs).gv2.ux-idle-hold body #gvFooter input,
+html:not(.ux-fs).gv2.ux-idle-hold body #gvFooter a,
+html:not(.ux-fs).gv2.ux-idle-hold body #gvFooter select,
+html:not(.ux-fs).gv2.ux-idle-hold body #gvFooter [role="button"]{ pointer-events:auto !important; }
+html:not(.ux-fs).gv2.ux-idle body .gv-chip,
+html:not(.ux-fs).gv2.ux-idle body .gv-edge,
+html:not(.ux-fs).gv2.ux-idle3 body .gv-chip,
+html:not(.ux-fs).gv2.ux-idle3 body .gv-edge,
+html:not(.ux-fs).gv2.ux-idle-hold body .gv-chip,
+html:not(.ux-fs).gv2.ux-idle-hold body .gv-edge{ opacity:1 !important; pointer-events:auto !important; }

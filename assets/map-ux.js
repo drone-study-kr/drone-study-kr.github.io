@@ -213,9 +213,10 @@ function mountFooterReport(){
 }
 mountFooterReport();
 
-/* ───────────────────────────── ③ 자동 숨김 — 2026-12-28 (?v=1228c) 전체화면/일반 모두 3.0초로 통일 ─────────────────────────────
-   · gv2(황금 틀 8편) 에서는 인라인이 4초/10초로 ux-idle 을 관리하므로, 공통 레이어가 3.0초에 켜는 ux-idle3 를
-     단일 숨김 상태로 함께 사용한다(인라인이 ux-idle 을 지워도 ux-idle3 는 남는다). CSS §1228c 가 둘 다 숨긴다.
+/* ───────────────────────────── ③ 자동 숨김 — 2026-12-28 (?v=1228c → ?v=1228d) 전체화면 전용 3.0초 ─────────────────────────────
+   · ?v=1228d: 자동 숨김은 **전체화면(html.ux-fs) 전용**. 세로 일반 화면(전체화면 아님)에서는
+     하단 설명 카드·연표·재생/조작바·네비게이션이 절대 사라지지 않는다(idle 클래스 자체를 붙이지 않음).
+   · 전체화면(gv2)에서는 공통 레이어가 3.0초에 ux-idle3 를 켠다(인라인이 4초에 ux-idle 을 켜기 전에 동시 숨김).
    · idle 상태에서 '드래그(>6px)'만으로는 UI 가 깨어나지 않는다(ux-idle-hold). 단순 1탭(이동<6px)에만 즉시 복귀. */
 var idleT = 0, downCount = 0, lastMovePoke = 0, idleHold = false;
 function popOpen(){ return elPop && !elPop.hidden; }
@@ -224,6 +225,7 @@ function anyFloatOpen(){
   try { return !!doc.querySelector('.gold-pop:not([hidden]), .sel-pop:not([hidden]), #uxPop:not([hidden])'); } catch (e) { return false; }
 }
 function isIdleNow(){
+  if (!root.classList.contains('ux-fs')) return false; /* ?v=1228d: 자동 숨김은 전체화면 전용 */
   return root.classList.contains('ux-idle') || root.classList.contains('ux-idle3') || root.classList.contains('ux-idle-hold');
 }
 function wakeUI(){
@@ -234,6 +236,7 @@ function wakeUI(){
 }
 function idleCheck(){
   if (downCount > 0 || idleHold || anyFloatOpen() || window.isSliderDragging){ idleT = setTimeout(idleCheck, IDLE_MS); return; }
+  if (!root.classList.contains('ux-fs')) return; /* ?v=1228d: 일반 화면은 idle 없음 — 절대 숨기지 않는다 */
   if (root.classList.contains('gv2')) root.classList.add('ux-idle3');
   else root.classList.add('ux-idle');
 }
@@ -410,6 +413,7 @@ function enterFs(){
   if (st.fs) return;
   st.fs = true; st.land = false; st.autoUnrotate = false; landLockPending = false;
   if (bar.parentNode !== doc.body) doc.body.appendChild(bar);
+  wakeUI(); /* ?v=1228d: 일반에서 붙어 있던 idle 클래스를 전체화면 진입 때 정리 */
   root.classList.add('ux-fs'); root.classList.remove('ux-land');
   fsCtl.hidden = false; chip.hidden = false;
   setPopOpen(false);
@@ -422,6 +426,7 @@ function exitFs(){
   if (!st.fs) return;
   st.fs = false; st.land = false; st.autoUnrotate = false; landLockPending = false;
   st.zoom = 1;
+  wakeUI(); /* ?v=1228d: 전체화면에서 나오면 idle 상태 즉시 해제 — 일반 화면은 항상 UI 유지 */
   root.classList.remove('ux-fs', 'ux-land');
   attachBarToDock();
   root.style.removeProperty('--ux-vw'); root.style.removeProperty('--ux-vh');
