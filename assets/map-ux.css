@@ -190,7 +190,8 @@ body.dock-hidden .ux-pop, body.collapsed .ux-pop{ right:auto; left:0; }
    ══════════════════════════════════════════════════════════════════════════ */
 
 /* ── ① 숫자 핀 배지(원+숫자)만 18% 축소 — 이동 화살표 선/화살촉을 덜 가린다 · .hit 히트영역은 그대로 ── */
-html.gv2 .pin .dot, html.gv2 .pin .pnum{ transform-box: fill-box; transform-origin: center; transform: scale(.82); }
+/* 2026-12-28 (?v=1228c): 핀 배지 18% 슬림은 JS(uxPinCenterInit)가 SVG transform 속성으로 자기 중심 기준 적용.
+   (CSS transform-box:fill-box 가 일부 Android 에서 <text> 에 적용되지 않아 숫자가 원 아래 테두리로 쏠리던 문제 근본 수정) */
 @media (prefers-reduced-motion: no-preference){
   html.gv2 .pin.on .pulse{ animation: uxPinPulse .8s ease-out 2 !important; }
 }
@@ -303,3 +304,156 @@ html.ux-spot-on.ux-idle #gvFooter{ transition:none !important; }
   .ux-era .ux-era-mid{ display:none; }
   .summary#timelinePanel .ux-era-legend{ display:none !important; }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   2026-12-28 공통 패치 (?v=1228c)
+   ① 3.0초 통일 자동 숨김(전체화면/일반 동일) — 하단 도크·줌 게이지·연표·단어집·범례·장면 카드 동시 페이드아웃
+   ② 하단 3단계 접기(펼침 → 1단계 → 2단계 초슬림) + 4색 재생 게이지(드래그 스크럽·구간 1탭 점프)
+   ③ 가로 전체화면 빈 화면 1탭 재생/일시정지 + ⏸/▶ 피드백
+   ④ 드래그 중 팝업·오선택 차단 · ⑤ 인용 자막 고정/✓ 읽음 · ⑥ 핀 정중앙 · 3D 단일 컴팩트 버튼
+   ⑦ 화살표 음영 제거 + 고대비 실선 · ⑧ 푸터 1줄 중앙 정렬
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── ① 3.0초 자동 숨김: ux-idle(인라인) · ux-idle3(공통 3초) · ux-idle-hold(드래그 중 유지) 모두 같은 숨김 ── */
+html.gv2 #zoomGauge, html.gv2 #viewSwitch, html.gv2 #card, html.gv2 .side,
+html.gv2 .gv-edge, html.gv2 .gv-chip, html.gv2 #goldSide, html.gv2 #goldChip{ transition: opacity .32s ease; }
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #gvFooter,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #dock,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #miniBar,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .tg-pill,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #tgPill,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #zoomGauge,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .zoom-gauge,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #timelinePanel,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #vocPanel,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #legend,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .side,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #card,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #viewSwitch,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #goldSide,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #goldChip,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #fsWm,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .wm,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .widebar,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .gv-chip,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .gv-edge,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #globeStatus{
+  opacity: 0 !important; pointer-events: none !important;
+}
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #gvFooter *,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #dock *,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #zoomGauge *{ pointer-events: none !important; }
+/* 자막 바(#gvCap)는 자막 ON 이면 유지 / 위인 인용 자막(#speechBar)은 자동으로 사라질 때까지 유지 */
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.on,
+html.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.ux-quote-hold{ opacity: 1 !important; pointer-events: auto !important; }
+/* 인라인 ux-idle 규칙(범례 유지 등)보다 우선해 완전 숨김 유지 */
+html.gv2.ux-idle:not(.ux-keep) body #legend,
+html.gv2.ux-idle:not(.ux-keep) body #dock{ opacity: 0 !important; pointer-events: none !important; }
+
+/* ── ② 하단 3단계 접기 ── */
+#uxFoldBar{ display:none; }
+html.gv2 #dock > .prog{ display:none !important; }
+/* 1단계: 4색 재생 게이지 + 재생 9버튼(▾ 더 접기) 1줄 */
+html.gv2.ux-fold-1 body #gvFooter .tg-pill, html.gv2.ux-fold-1 body .tg-pill{ display:none !important; }
+html.gv2.ux-fold-1 body #gvFooter #gvAlphaRow{ display:none !important; }
+html.gv2.ux-fold-1 body #dock #steps{ display:none !important; }
+html.gv2.ux-fold-1 body #dock .mini-bar{ display:none !important; }
+html.gv2.ux-fold-1 body #dock #dockRestoreBtn{ display:none !important; }
+html.gv2.ux-fold-1 body #dock .dock-in{ display:flex !important; flex-direction:column; gap:4px; max-height:460px !important; opacity:1 !important; transform:none !important; pointer-events:auto !important; padding-top:0 !important; overflow:visible !important; }
+html.gv2.ux-fold-1:not(.ux-fs) body #gvFooter{ gap:0 !important; }
+html.gv2.ux-fold-1:not(.ux-fs) body #dock{ background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; display:block !important; }
+html.gv2.ux-fold-1.ux-fs body #dock{ display:block !important; }
+html.gv2.ux-fold-1 body #dock .ctl-line.gv-bar{ gap:3px !important; max-width:100% !important; }
+html.gv2.ux-fold-1 body #dock .ctl-line.gv-bar > .db{ height:38px !important; min-height:38px !important; font-size:14px !important; padding:0 1px !important; }
+html.gv2.ux-fold-1 body #dock #dockCollapseBtn{ padding:0 7px !important; font-size:10.5px !important; }
+html.gv2.ux-fold-1 body #dock #dockCollapseBtn .di{ font-size:9px !important; }
+html.gv2.ux-fold-1.ux-fs body #goldSide{ display:none !important; }
+/* 2단계: 초슬림 1줄 — 왼쪽 4색 재생 게이지 + 오른쪽 [🔊] [▲ 펼치기] */
+html.gv2.ux-fold-2 body #gvFooter .tg-pill, html.gv2.ux-fold-2 body .tg-pill{ display:none !important; }
+html.gv2.ux-fold-2 body #gvFooter #gvAlphaRow{ display:none !important; }
+html.gv2.ux-fold-2 body #dock #dockIn,
+html.gv2.ux-fold-2 body #dock .mini-bar,
+html.gv2.ux-fold-2 body #dock #dockRestoreBtn,
+html.gv2.ux-fold-2 body #dock > .prog{ display:none !important; }
+html.gv2.ux-fold-2 body #dock{ display:flex !important; align-items:center; gap:8px; }
+html.gv2.ux-fold-2:not(.ux-fs) body #gvFooter{ padding:4px 8px calc(6px + env(safe-area-inset-bottom, 0px)) !important; gap:0 !important; }
+html.gv2.ux-fold-2:not(.ux-fs) body #dock{ background:transparent !important; border:0 !important; box-shadow:none !important; padding:0 !important; }
+html.gv2.ux-fold-2.ux-fs body #dock{ padding:4px 10px calc(5px + env(safe-area-inset-bottom, 0px)) !important; }
+html.gv2.ux-fold-2 body #uxFoldBar{ display:flex !important; align-items:center; gap:6px; flex:0 0 auto; }
+html.gv2.ux-fold-2 body .ux-pg-labels{ display:flex; }
+html.gv2.ux-fold-2 body .ux-pg-info{ display:flex; }
+html.gv2.ux-fold-2 body #uxPlayGauge{ flex:1 1 auto; min-width:0; }
+html.gv2.ux-fold-2.ux-fs body #goldSide{ display:none !important; }
+
+/* ── ②-b 하단 4색 재생 게이지 (상단 시대의 흐름과 동일 4색) ── */
+.ux-pg{ position:relative; display:flex; flex-direction:column; gap:1px; width:100%; box-sizing:border-box; padding:2px 1px 0; }
+.ux-pg-labels{ display:none; gap:2px; padding:0 0 1px; font-size:9.5px; font-weight:800; color:#a9bdd6; letter-spacing:.02em; white-space:nowrap; overflow:hidden; }
+.ux-pg-labels span{ min-width:0; text-align:center; overflow:hidden; text-overflow:ellipsis; }
+.ux-pg-hit{ position:relative; display:flex; align-items:center; height:22px; touch-action:none; cursor:pointer; -webkit-user-select:none; user-select:none; }
+.ux-pg-track{ position:relative; display:flex; gap:2px; width:100%; height:8px; border-radius:999px; overflow:hidden; background:rgba(148,188,228,.14); }
+.ux-pg-seg{ position:relative; height:100%; min-width:6px; border-radius:2px; overflow:hidden; background:color-mix(in srgb, var(--ec) 24%, #0c1a2c); }
+.ux-pg-seg b{ position:absolute; left:0; top:0; bottom:0; width:0%; background:var(--ec); border-radius:2px; box-shadow:0 0 5px var(--ec); will-change:width; }
+.ux-pg-seg[data-full="1"] b{ width:100% !important; }
+.ux-pg-seg + .ux-pg-seg::before{ content:""; position:absolute; left:-1px; top:0; bottom:0; width:1.5px; background:rgba(7,15,28,.92); z-index:1; }
+.ux-pg-knob{ position:absolute; top:50%; left:0%; width:14px; height:14px; margin-left:-7px; border-radius:50%; background:#fde047; border:2px solid #0a1420; box-shadow:0 1px 5px rgba(0,0,0,.55); transform:translateY(-50%) scale(.1); opacity:0; pointer-events:none; transition:transform .12s ease, opacity .12s ease; z-index:2; }
+.ux-pg.dragging .ux-pg-knob{ transform:translateY(-50%) scale(1.4); opacity:1; box-shadow:0 0 0 4px rgba(253,224,71,.28), 0 2px 8px rgba(0,0,0,.6); }
+html.ux-fold-2 .ux-pg-knob{ transform:translateY(-50%) scale(1); opacity:1; }
+html.ux-fold-2 .ux-pg.dragging .ux-pg-knob{ transform:translateY(-50%) scale(1.4); opacity:1; }
+.ux-pg-tip{ position:absolute; top:-30px; transform:translateX(-50%); z-index:30; padding:4px 10px; border-radius:999px; background:rgba(8,17,29,.97); border:1px solid rgba(244,201,93,.7); color:#ffe98a; font-size:10.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; pointer-events:none; box-shadow:0 8px 18px rgba(0,0,0,.5); }
+.ux-pg-tip[hidden]{ display:none !important; }
+.ux-pg-info{ display:none; align-items:baseline; justify-content:space-between; gap:8px; padding:0 1px; font-size:9.5px; font-weight:800; color:#9fb4cc; letter-spacing:.01em; white-space:nowrap; overflow:hidden; }
+.ux-pg-info #uxPgTime{ color:#f4c95d; font-weight:900; flex:0 0 auto; font-variant-numeric:tabular-nums; }
+.ux-pg-info .ux-pg-hint{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; text-align:right; }
+
+/* 2단계 초슬림 버튼 [🔊] [▲ 펼치기] */
+.ux-foldbar{ display:none; align-items:center; gap:6px; flex:0 0 auto; }
+.ux-foldbtn{ display:inline-flex; align-items:center; justify-content:center; gap:4px; height:44px; min-width:46px; padding:0 10px; border-radius:12px; border:1px solid rgba(148,188,228,.36); background:rgba(8,17,29,.9); color:#e9f2fc; font:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer; flex:0 0 auto; box-sizing:border-box; }
+.ux-foldbtn:hover,.ux-foldbtn:focus-visible{ border-color:#fde047; color:#fde047; outline:none; }
+.ux-foldbtn.ux-foldexp{ border-color:#D9B154; color:#F4C95D; padding:0 12px; }
+.ux-foldbtn.ux-foldexp span[aria-hidden]{ font-size:11px; }
+.ux-foldbtn.ux-au svg{ width:19px; height:19px; }
+
+/* ── ③ 가로 전체화면 1탭 재생/일시정지 피드백 ── */
+.ux-tapicon{ position:fixed; left:50%; top:50%; z-index:9700; display:flex; align-items:center; justify-content:center; width:66px; height:66px; margin:-33px 0 0 -33px; border-radius:50%; background:rgba(8,17,29,.68); border:1.5px solid rgba(244,201,93,.6); color:#fff; font-size:26px; line-height:1; pointer-events:none; opacity:0; transform:scale(.86); transition:opacity .1s ease, transform .1s ease; }
+.ux-tapicon.on{ opacity:1; transform:scale(1); transition:none; }  /* 즉시 표시(역전환 단축 방지) → out 에서 0.6s 페이드아웃 */
+.ux-tapicon.out{ opacity:0; transform:scale(1.08); transition:opacity .6s ease, transform .6s ease; }
+
+/* ── ④ 드래그 중 텍스트 선택 차단 ── */
+html.ux-dragmove, html.ux-dragmove *{ -webkit-user-select:none !important; user-select:none !important; }
+
+/* ── ⑤ 위인 인용 자막 고정 · ✓ 읽음 닫기 ── */
+#speechBar{ touch-action:manipulation; }
+.ux-q-ctl{ flex:0 0 auto; display:flex; flex-direction:column; gap:4px; align-items:stretch; margin-left:2px; }
+.ux-q-ctl button{ display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:30px; padding:0 8px; border-radius:9px; border:1px solid rgba(148,188,228,.4); background:rgba(255,255,255,.07); color:#e9f2fc; font:inherit; font-size:11px; font-weight:900; line-height:1; cursor:pointer; white-space:nowrap; }
+.ux-q-ctl button:hover,.ux-q-ctl button:focus-visible{ border-color:#fde047; color:#fde047; outline:none; }
+.ux-q-ctl #uxQuotePin[aria-pressed="true"]{ background:#f2c94c; border-color:#f2c94c; color:#231700; }
+.ux-q-ctl #uxQuoteOk{ border-color:rgba(91,174,127,.75); color:#a9e6c9; }
+#speechBar.ux-quote-pinned{ border-color:#fde047 !important; box-shadow:0 0 0 2px rgba(253,224,71,.55), 0 12px 34px rgba(0,0,0,.5) !important; }
+#speechBar.ux-quote-hold{ transform:translateX(-50%) translateY(0) !important; opacity:1 !important; pointer-events:auto !important; }
+#speechBar.ux-quote-dismissed{ opacity:0 !important; pointer-events:none !important; transform:translateX(-50%) translateY(18px) !important; }
+
+/* ── ⑥ 3D 전환 스위치 → 비활성 모드 버튼 1개만 (단일 컴팩트) + 전체화면 좌상단(엣지 탭·단어집과 겹침 0) ── */
+html.gv2 #viewSwitch{ padding:2px; }
+html.gv2 #viewSwitch .vs-btn{ padding:5px 11px; font-weight:900; color:#f4c95d; }
+html.gv2 #viewSwitch .vs-btn[aria-pressed="true"]{ display:none !important; }
+html.gv2.ux-fs #viewSwitch{ left:auto; right:56px; top:16px; }  /* 가로 전체화면: 우상단 단어집 엣지 탭(폭25)+여백 안쪽 · tgPill(≤631)/줌게이지(≥800)와 겹침 0 */
+
+/* ── ⑦ 화살표: 음영·번짐 제거(drop-shadow 0) + 밝기 대비만 올린 단색 실선 ── */
+html.gv2 #mapbox .arw, html.gv2 #mapbox .arrows .arw{
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+html.gv2 #mapbox #arrows .arw{
+  filter: brightness(1.42) saturate(1.06) !important;
+  -webkit-filter: brightness(1.42) saturate(1.06) !important;
+}
+
+/* ── ⑧ 지도 하단 푸터 1줄 중앙 정렬 ── */
+html.gv2 footer.foot, html.gv2 .foot{ display:flex !important; flex-wrap:nowrap !important; align-items:center !important; justify-content:center !important; gap:10px !important; padding:12px 0 !important; margin:4px 0 8px !important; white-space:nowrap; }
+html.gv2 footer.foot > *, html.gv2 .foot > *{ flex:0 0 auto !important; white-space:nowrap; }
+html.gv2 footer.foot .ux-footline, html.gv2 .foot .ux-footline{ display:inline-flex !important; flex-wrap:nowrap !important; align-items:center !important; justify-content:center !important; gap:0 !important; margin:0 !important; padding:0 !important; width:auto !important; }
+html.gv2 footer.foot .ux-report-inline, html.gv2 .foot .ux-report-inline{ min-height:28px; }
+
+/* ── ⑨ 전체화면에서도 엣지 탭/미니 칩이 지도(z9000) 위에 오도록 ── */
+html.gv2.ux-fs .gv-edge, html.gv2.ux-fs .gv-chip{ z-index:9400 !important; }
+html.gv2.ux-fs .gv-edge.gv-edge-active, html.gv2.ux-fs .gv-chip.gv-edge-active{ z-index:9700 !important; }

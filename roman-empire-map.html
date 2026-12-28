@@ -358,7 +358,7 @@ svg .part-glow .dot{stroke:var(--gold);stroke-width:3}
   body.collapsed .dock{padding:4px 18px 8px}
 }
 </style>
-<link rel="stylesheet" href="assets/map-ux.css?v=1228b">
+<link rel="stylesheet" href="assets/map-ux.css?v=1228c">
 <style id="rome-gold-css">
 /* ═══════════════════════════════════════════════════════════════════
    🏛️ 로마 제국 — 황금 틀(Gold Standard) UX · roman-empire-map.html 전용
@@ -2512,7 +2512,7 @@ window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; }
   } };
 })();
 </script>
-<script src="assets/map-ux.js?v=1228b" defer></script>
+<script src="assets/map-ux.js?v=1228c" defer></script>
 <script id="rome-gold-js">
 /* ═══════════════════════════════════════════════════════════════════
    🏛️ 로마 제국 — 황금 틀 UX 스크립트 (roman-empire-map.html 전용)
@@ -5884,12 +5884,9 @@ function render(){
   var aArr=(B.arcs&&B.arcs[i])||[];
   for(var ai=0;ai<aArr.length;ai++){
     var ar=aArr[ai], ac=PAL[ar.color]||[0.3,0.85,0.7];
-    gl.blendFunc(gl.ONE, gl.ONE);
+    /* 2026-12-28 (?v=1228c): 넓은 반투명 additive 글로우 패스(10.5*wpp) 제거 — 사용자 지시 "화살표음영빼줘". 2.6*wpp 밝은 실선만 유지 */
     gl.useProgram(B.progRib);
     gl.uniformMatrix4fv(B.lr.mv,false,MV); gl.uniformMatrix4fv(B.lr.p4,false,P);
-    gl.uniform1f(B.lr.width, 10.5*wpp);
-    bindRib(B.lr, ar.ribbon); gl.uniform4f(B.lr.color, ac[0]*0.20, ac[1]*0.20, ac[2]*0.20, 0.20);
-    gl.drawArrays(gl.TRIANGLES, 0, ar.ribbonN);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
     gl.uniform1f(B.lr.width, 2.6*wpp);
     bindRib(B.lr, ar.ribbon); gl.uniform4f(B.lr.color, Math.min(1,ac[0]*1.08+0.04), Math.min(1,ac[1]*1.08+0.04), Math.min(1,ac[2]*1.08+0.04), 0.96);
