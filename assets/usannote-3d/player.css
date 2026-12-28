@@ -1,0 +1,124 @@
+/* 우산노트 3D 지도 공용 플레이어 UI (2026-12-29)
+   엔진(캔버스) 위에 얹는 얇은 오버레이 — 엔진의 렌더 결과·색·자막은 건드리지 않음. */
+
+html,body{overflow-x:hidden}
+/* 캔버스(1920×1080)를 viewport 고정·overflow hidden 스테이지 안에 두어
+   모바일 Chrome 이 넘침을 이유로 레이아웃 뷰포트를 넓히는 현상(innerWidth 1560 등)을 막는다 */
+#u3d-stage{position:fixed;inset:0;overflow:hidden}
+#bar{display:none!important}
+#msg{position:fixed!important;z-index:70;background:rgba(4,8,16,.9)}
+
+#u3d-ui{
+  --u3d-ink:#f6eedb; --u3d-dim:#c9bea6; --u3d-gold:#f4c95d;
+  --u3d-navy:rgba(7,14,27,.84); --u3d-line:rgba(233,189,108,.42);
+  --u3d-touch:44px;
+  position:fixed; inset:0; z-index:40; pointer-events:none;
+  color:var(--u3d-ink); user-select:none; -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+}
+#u3d-ui a,#u3d-ui button,#u3d-ui input{pointer-events:auto}
+#u3d-ui a:focus-visible,#u3d-ui button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#u3d-ui button{touch-action:manipulation}
+
+/* ── 상단: 뒤로가기 · 제목 · 자막/클린 ── */
+.u3d-top{
+  position:absolute; left:0; right:0; top:0;
+  display:flex; align-items:center; gap:8px;
+  padding:calc(8px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) 22px calc(12px + env(safe-area-inset-left,0px));
+  background:linear-gradient(180deg,rgba(4,8,16,.92) 0%,rgba(4,8,16,.62) 58%,rgba(4,8,16,0) 100%);
+}
+.u3d-back{
+  flex:none; display:inline-flex; align-items:center; justify-content:center;
+  min-height:var(--u3d-touch); padding:0 12px;
+  border:1px solid var(--u3d-line); border-radius:12px; background:var(--u3d-navy);
+  color:var(--u3d-ink); text-decoration:none; white-space:nowrap;
+  font-size:13.5px; font-weight:700; letter-spacing:.01em;
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+.u3d-back:hover{border-color:var(--u3d-gold)}
+.u3d-titlewrap{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; justify-content:center; line-height:1.18; padding:0 4px}
+.u3d-title{
+  margin:0; font-size:clamp(15px,1.8vw,20px); font-weight:800; letter-spacing:-.01em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  text-shadow:0 1px 8px rgba(0,0,0,.65);
+}
+.u3d-sub{font-size:12px; font-weight:600; color:var(--u3d-dim); letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.u3d-mode{
+  flex:none; display:inline-flex; border:1px solid var(--u3d-line); border-radius:12px;
+  background:var(--u3d-navy); overflow:hidden;
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+.u3d-seg{
+  min-height:var(--u3d-touch); min-width:52px; padding:0 12px; border:0; background:transparent;
+  color:var(--u3d-dim); font:inherit; font-size:13px; font-weight:700; white-space:nowrap; cursor:pointer;
+}
+.u3d-seg + .u3d-seg{border-left:1px solid var(--u3d-line)}
+.u3d-seg:hover{color:var(--u3d-ink)}
+.u3d-seg[aria-pressed="true"],.u3d-seg[aria-pressed="true"]:hover{background:var(--u3d-gold); color:#221805}
+
+/* ── 하단: 재생/일시정지 · 스크럽 · 시간 · 배속 ── */
+.u3d-bottom{
+  position:absolute; left:0; right:0; bottom:0;
+  display:flex; align-items:center; gap:8px;
+  padding:22px calc(10px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));
+  background:linear-gradient(0deg,rgba(4,8,16,.94) 0%,rgba(4,8,16,.66) 58%,rgba(4,8,16,0) 100%);
+}
+.u3d-btn{
+  flex:none; display:inline-flex; align-items:center; justify-content:center;
+  min-width:var(--u3d-touch); min-height:var(--u3d-touch); padding:0;
+  border:1px solid var(--u3d-line); border-radius:12px; background:var(--u3d-navy);
+  color:var(--u3d-ink); font:inherit; font-weight:800; font-size:14px; cursor:pointer;
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+}
+.u3d-btn:hover{border-color:var(--u3d-gold)}
+.u3d-btn:disabled{opacity:.45; cursor:default}
+.u3d-btn[aria-pressed="true"]{color:var(--u3d-gold); border-color:var(--u3d-gold)}
+.u3d-ic{width:20px; height:20px; fill:currentColor; display:block}
+#u3dPlay .u3d-ic-pause{display:none}
+#u3dPlay[data-playing="1"] .u3d-ic-play{display:none}
+#u3dPlay[data-playing="1"] .u3d-ic-pause{display:block}
+.u3d-rate{min-width:46px; padding:0 10px; font-variant-numeric:tabular-nums}
+
+.u3d-range{
+  flex:1 1 auto; min-width:0; height:var(--u3d-touch); margin:0; padding:0;
+  background:transparent; -webkit-appearance:none; appearance:none; cursor:pointer;
+  --u3d-fill:0%;
+}
+.u3d-range:focus{outline:none}
+.u3d-range::-webkit-slider-runnable-track{
+  height:4px; border-radius:2px;
+  background:linear-gradient(90deg,var(--u3d-gold) 0,var(--u3d-gold) var(--u3d-fill),rgba(246,238,219,.28) var(--u3d-fill),rgba(246,238,219,.28) 100%);
+}
+.u3d-range::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:20px; height:20px; margin-top:-8px;
+  border-radius:50%; background:var(--u3d-gold); border:2px solid #0b1526;
+  box-shadow:0 0 0 2px rgba(244,201,93,.32); cursor:pointer;
+}
+.u3d-range::-moz-range-track{height:4px; border-radius:2px; background:rgba(246,238,219,.28)}
+.u3d-range::-moz-range-progress{height:4px; border-radius:2px; background:var(--u3d-gold)}
+.u3d-range::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--u3d-gold); border:2px solid #0b1526; cursor:pointer}
+.u3d-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(255,255,255,.85)}
+
+.u3d-time{
+  flex:none; font-size:12.5px; font-weight:700; font-variant-numeric:tabular-nums;
+  letter-spacing:.01em; white-space:nowrap; color:var(--u3d-ink);
+  text-shadow:0 1px 6px rgba(0,0,0,.7);
+}
+
+@media (max-width:640px){
+  .u3d-sub{display:none}
+  .u3d-top{gap:6px; padding-left:calc(8px + env(safe-area-inset-left,0px)); padding-right:calc(8px + env(safe-area-inset-right,0px))}
+  .u3d-back{padding:0 9px; font-size:12.5px}
+  .u3d-title{font-size:15.5px}
+  .u3d-seg{min-width:46px; padding:0 9px; font-size:12.5px}
+  .u3d-bottom{gap:6px; padding-left:calc(8px + env(safe-area-inset-left,0px)); padding-right:calc(8px + env(safe-area-inset-right,0px))}
+  .u3d-time{font-size:11.5px}
+  .u3d-rate{min-width:44px; padding:0 6px}
+}
+@media (max-width:360px){
+  .u3d-back{padding:0 7px}
+  .u3d-title{font-size:14.5px}
+  .u3d-seg{min-width:42px; padding:0 7px}
+  .u3d-time{font-size:11px}
+}
