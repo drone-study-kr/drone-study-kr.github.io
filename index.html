@@ -1750,8 +1750,8 @@ html:not([data-lang="ko"]) .gu-deep-title{letter-spacing:0}
 #ambientOverlay .amb-cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
 #ambientOverlay .amb-vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(11,23,43,0) 46%,rgba(7,16,31,.74) 100%)}
 #ambientOverlay .amb-stage{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(-4%);pointer-events:none}
-#ambientOverlay .amb-umb{width:calc(clamp(200px,54vmin,400px) * var(--amb-usz,1.25));height:calc(clamp(200px,54vmin,400px) * var(--amb-usz,1.25));display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 34px rgba(217,177,84,.24))}
-#ambientOverlay .amb-umb svg{display:block;width:100%;height:100%;overflow:visible}
+#ambientOverlay .amb-umb{position:relative;width:calc(clamp(200px,54vmin,400px) * var(--amb-usz,1.25));height:calc(clamp(200px,54vmin,400px) * var(--amb-usz,1.25));display:flex;align-items:center;justify-content:center}
+#ambientOverlay .amb-umb canvas{position:absolute;left:-56px;top:-56px;width:calc(100% + 112px);height:calc(100% + 112px);display:block;pointer-events:none}
 #ambientOverlay .amb-clock{margin-top:6px;font-size:calc(clamp(28px,8.4vmin,44px) * var(--amb-csz,1));font-weight:300;line-height:1;letter-spacing:.12em;padding-left:.12em;color:#FBF7EE;font-variant-numeric:tabular-nums;text-shadow:0 3px 22px rgba(217,177,84,.22)}
 #ambientOverlay .amb-clock[hidden]{display:none}
 #ambientOverlay .amb-top{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:5;display:flex;align-items:center;gap:8px}
@@ -3564,16 +3564,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
   <div class="amb-vig" aria-hidden="true"></div>
   <div class="amb-stage" aria-hidden="true">
     <div class="amb-umb" id="ambientUmb">
-      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" fill-opacity="0.94" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
-        <path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round"/>
-        <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
-        <g id="ambHands">
-          <g id="ambMinHand" transform="rotate(0 32 28.5)"><path d="M32 28.5v-4.6" stroke="#F4C95D" stroke-width="2.0" stroke-linecap="round"/></g>
-          <g id="ambHourHand" transform="rotate(0 32 28.5)"><path d="M32 28.5v-3.1" stroke="#F4C95D" stroke-width="2.4" stroke-linecap="round"/></g>
-        </g>
-        <circle id="ambDot" cx="32" cy="28.5" r="2.0" fill="#F4C95D"/>
-      </svg>
+      <canvas id="ambientUmbCv" aria-hidden="true"></canvas>
     </div>
     <div class="amb-clock" id="ambientClock">--:--</div>
   </div>
@@ -4964,7 +4955,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
     if (guideTourBtn) guideTourBtn.addEventListener('click', function(){ closeGuide(); try { startTour(); } catch(e){} });
   }
 
-  /* ── ☕ 멍때리기(Ambient) 모드 — 딥 네이비 + bv6 확대 우산(시침·분침 360° 갓 내부) + 보석 10색 0·1 비(3레이어 · 우산 아래 마른 기둥 0 · 실제 갓 곡선에 닿으면 양옆으로 튕김 · 방울별 원근 landingY 1:1 착지 파문) + 스파크 + 커스텀 설정(양·굵기·속도·색상·우산 크기·시계 크기·시계 스타일) + 잠금화면 1080×2340 PNG 저장 ── */
+  /* ── ☕ 멍때리기(Ambient) 모드 — 딥 네이비 + bv6 확대 우산(오프스크린 합집합 합성 버퍼 → 교차점 이중 알파 0 · 단일 Path2D 합집합 시침·분침: 분침 4.95vb≈시침 3.2vb의 1.55배·360° 갓 내부) + 보석 10색 0·1 비(3레이어 · 우산 아래 마른 기둥 0 · 공중 충돌은 오직 실제 갓 곡선 getCanopyY(x) 뿐 · 나머지는 하단 바닥면 h*0.78~0.975 착지 후 그 (x, landingY) 1:1 파문 · 허공 파문 0) + 스파크 + 커스텀 설정(양·굵기·속도·색상·우산 크기·시계 크기·시계 스타일) + 잠금화면 1080×2340 PNG 저장(같은 합성 함수) ── */
   var AMB_UI = {
     ko: { btn:'멍때리기', title:'멍때리기 모드', aria:'멍때리기 모드 열기', hint:'화면을 아무 곳이나 누르면 돌아가요 · ESC', close:'멍때리기 모드 닫기', cOn:'시계 숨기기', cOff:'시계 보여주기', mark:'우산노트 · usannote.com', capAria:'멍때리기 · 언어 · 설정',
       ctl:'비 설정', ctlAria:'비 설정 열기', amt:'양', amtLo:'적음', amtHi:'폭우', thick:'굵기', thickLo:'가늘게', thickHi:'두껍게', spd:'속도', spdLo:'느리게', spdHi:'빠르게', color:'색상', cRich:'알록달록', cGold:'골드',
@@ -4992,8 +4983,18 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
   var AMB_MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
   /* 시계 피벗(우산 갓 내접원 중심) — 시침·분침이 360° 어느 각도로 돌아도 흰색 갓 안쪽을 벗어나지 않는 위치 */
   var AMB_PIVOT_Y = 28.5;
-  /* 아날로그 침 배율 상한 — 분침 끝(캡 포함)이 갓 내접원(R_in 6.93vb)을 절대 넘지 않는 최대치(360° 검증) */
+  /* 아날로그 침(단일 합집합 Path2D · 균일 두께 1.7vb) — 분침 4.95vb 는 시침 3.2vb 의 약 1.55배(더 길고 슬림하게).
+     침 끝 둥근 캡(반지름 0.85vb×배율) 포함 360° 전 방향에서 갓 스트로크 안쪽에 머무는 최대 길이 5.17vb(배율 1.18, 여유 0.10vb) → 4.95vb 채택(여유 약 0.25vb). */
+  var AMB_HAND_W = 1.7, AMB_MIN_LEN = 4.95, AMB_HOUR_LEN = 3.2, AMB_HUB_R = 1.5;
   var AMB_HAND_KMAX = 1.18;
+  /* 우산 본체 단일 합성 버퍼(v3.1 방식) — 꼭지·갓 아치·손잡이를 오프스크린에서 globalAlpha=1.0 으로 합집합 렌더 후
+     메인에는 단 1회 globalAlpha = AMB_UMB_ALPHA · drawImage() 로만 합성한다(교차점 이중 알파 0). */
+  var AMB_UMB_ALPHA = 0.97;
+  var AMB_UMB_GLOW_RGBA = 'rgba(217,177,84,0.24)', AMB_UMB_GLOW_BLUR = 34;
+  var AMB_UMB_PAD = 56;                       /* 글로우 blur(34px) 여유 — 라이브 CSS px */
+  var AMB_P_UMB_CANOPY = new Path2D('M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z');
+  var AMB_P_UMB_KNOB = new Path2D('M32 16v4'), AMB_P_UMB_HANDLE = new Path2D('M32 38v11a4.5 4.5 0 0 1-9 0');
+  var AMB_P_UMB_STICK = new Path2D(); AMB_P_UMB_STICK.addPath(AMB_P_UMB_KNOB); AMB_P_UMB_STICK.addPath(AMB_P_UMB_HANDLE);
   /* 보석 10색 팔레트 — 깊은 네이비 위에서 영롱한 톤다운 (형광 네온 0) */
   var AMB_JEWEL = [[244,201,93],[242,159,103],[143,215,255],[122,167,255],[142,213,194],[114,214,160],[232,180,184],[240,138,138],[185,178,242],[231,226,122]];
   var AMB_GOLD = [[244,201,93],[235,198,105],[217,177,84],[255,224,130]];
@@ -5018,10 +5019,10 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
   var ambCloseBtn = document.getElementById('ambientClose');
   var ambHintEl = document.getElementById('ambHint');
   var ambMarkEl = document.getElementById('ambMark');
-  var ambMinHand = document.getElementById('ambMinHand');
-  var ambHourHand = document.getElementById('ambHourHand');
-  var ambHandsEl = document.getElementById('ambHands');
-  var ambDotEl = document.getElementById('ambDot');
+  var ambUmbCv = document.getElementById('ambientUmbCv');
+  var ambUmbCtx = ambUmbCv ? ambUmbCv.getContext('2d') : null;
+  var ambUmbLayer = null, ambUmbBufCv = null;
+  var ambHandAng = { m: 0, h: 0 }, ambShowHands = true;
   var ambLockBtn = document.getElementById('ambientLockBtn');
   var ambCtlBtn = document.getElementById('ambientCtlBtn');
   var ambCtl = document.getElementById('ambientCtl');
@@ -5073,7 +5074,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
   /* ── 우산 갓(흰색 상단 아크) 실측 곡선: SVG path(viewBox 0 0 64 64)의 두 cubic을 그대로 표본화하고
         stroke 두께(2.6 → 반폭 1.3vb)만큼 바깥으로 부푼 '흰색 윗면' 룩업 테이블 (vb 단위) ── */
   var AMB_CV = (function(){
-    var half = 1.3, vbL = 14 - half, vbR = 50 + half, N = 120, pts = [];
+    var half = 1.3, vbL = 14 - half, vbR = 50 + half, N = 600, pts = [];
     function add(p0, p1, p2, p3, n){
       for (var k = 0; k <= n; k++){
         var t = k / n, u = 1 - t;
@@ -5082,8 +5083,8 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       }
     }
     /* M14 38 c0-10 8-18 18-18 s18 8 18 18 (좌우 대칭 아크) */
-    add([14,38],[14,28],[22,20],[32,20], 140);
-    add([32,20],[42,20],[50,28],[50,38], 140);   /* s18 8 18 18 → 대칭 제어점 (42,20),(50,28),(50,38) */
+    add([14,38],[14,28],[22,20],[32,20], 400);
+    add([32,20],[42,20],[50,28],[50,38], 400);   /* s18 8 18 18 → 대칭 제어점 (42,20),(50,28),(50,38) */
     var Y = new Array(N + 1), top = 1e9;
     for (var i = 0; i <= N; i++){
       var xb = vbL + (vbR - vbL) * i / N, best = 1e9;
@@ -5113,22 +5114,40 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
     }
     return y;
   }
-  /* 실제 흰색 우산 윗면(갓 아크 + 꼭지)의 px y — canvas 좌표 */
+  /* 실제 흰색 우산 윗면(갓 아크 + 꼭지)의 px y — canvas 좌표. 갓 좌우 실측 범위(canopyL..canopyR) 밖이면 null */
   function ambRoofY(g, xpx, noKnob){
-    var xb = (xpx - g.left) / g.s;
-    var y = ambRoofVb(ambClamp(xb, AMB_CV.L, AMB_CV.R), noKnob);
-    if (y == null) y = AMB_CV.TOP;
+    if (xpx < g.canopyL || xpx > g.canopyR) return null;
+    var xb = ambClamp((xpx - g.left) / g.s, AMB_CV.L, AMB_CV.R);
+    var y = ambRoofVb(xb, noKnob);
+    if (y == null) return null;
     return g.top + y * g.s;
   }
+  function ambRoofYClamped(g, xpx, noKnob){ return ambRoofY(g, ambClamp(xpx, g.canopyL, g.canopyR), noKnob); }
+  /* 단일 소스 지오메트리 — 우산 scale 하나에서 cx·pivotY·갓 곡선(getCanopyY)·마른 구역·바닥 착지 구역이 모두 파생된다 */
   function ambGeoAt(W, H, left, top, sc){
-    return {
-      W:W, H:H, s:sc, left:left, top:top, cx:left + 32 * sc, roofY:top + 20 * sc, shoulder:top + 38 * sc, umbBot:top + 50 * sc, half:18.6 * sc,
+    var g = {
+      W:W, H:H, s:sc, left:left, top:top, cx:left + 32 * sc, pivotY:top + AMB_PIVOT_Y * sc,
+      roofY:top + 20 * sc, shoulder:top + 38 * sc, umbBot:top + 50 * sc, half:18.6 * sc,
       roofCY:top + 38 * sc, roofR:18 * sc,
       canopyL:left + AMB_CV.L * sc, canopyR:left + AMB_CV.R * sc,
       canopyY:top + AMB_CV.TOP * sc, canopyBot:top + 39.3 * sc,
-      dryL:left + AMB_CV.L * sc - 2, dryR:left + AMB_CV.R * sc + 2,
-      groundY:H - 6, fsK:1, poolBase:0
+      dryL:left + AMB_CV.L * sc, dryR:left + AMB_CV.R * sc,
+      groundY:Math.round(H * 0.975), landLo:H * 0.78, landHi:Math.round(H * 0.975),
+      clockBottom:0, fsK:1, poolBase:0
     };
+    return ambFinalizeGeo(g);
+  }
+  /* 바닥 착지 구역(원근 평면) — 화면 하단 h*0.78 ~ h*0.975. 디지털 시계 글자·우산 손잡이보다 아래로 보장 */
+  function ambFinalizeGeo(g){
+    g.groundY = Math.round(g.H * 0.975);
+    g.landHi = g.groundY;
+    var lo = g.H * 0.78;
+    if (g.clockBottom && g.clockBottom + 8 > lo) lo = g.clockBottom + 8;
+    var ug = g.top + 55 * g.s + 14;
+    if (ug > lo) lo = ug;
+    if (lo > g.groundY - 24) lo = Math.max(0, g.groundY - 24);
+    g.landLo = lo;
+    return g;
   }
   /* 우산 위 스파크 — 헤더 로고와 같은 지붕 9개 앵커(좌 어깨 → 꼭대기 → 우 어깨) */
   function ambBuildSparks(g){
@@ -5172,6 +5191,69 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
     }
     return cols;
   }
+  /* ── 우산 본체 오프스크린 합집합 버퍼 (v3.1 단일 합성 방식) ───────────────────────────
+     꼭지·갓 아치·손잡이를 각각 다른 stroke() 로 그리면 alpha<1 구간에서 교차 픽셀에 알파가
+     이중 누적(source-over double-alpha)되어 교차점만 더 밝아진다.
+     → 오프스크린 캔버스에 globalAlpha=1.0 으로 완전 불투명하게 합집합 렌더 후,
+       메인(라이브 우산 캔버스 · 잠금화면 PNG 캔버스)에는 단 1회 globalAlpha=uAlpha · drawImage() 로만 합성. */
+  function ambBuildUmbLayer(g, pad, ss, reuse){
+    var U = 64 * g.s;
+    var bx = g.left - pad, by = g.top - pad, bw = U + pad * 2, bh = U + pad * 2;
+    var cv = reuse || document.createElement('canvas');
+    var cw = Math.max(1, Math.ceil(bw * ss)), ch = Math.max(1, Math.ceil(bh * ss));
+    if (cv.width !== cw || cv.height !== ch){ cv.width = cw; cv.height = ch; }
+    var c = cv.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.shadowBlur = 0; c.shadowColor = 'transparent';
+    c.clearRect(0, 0, cw, ch);
+    c.setTransform(ss, 0, 0, ss, -bx * ss, -by * ss);          /* 버퍼 = 목적지 캔버스의 (bx,by) 부터 1:1 픽셀 정렬 */
+    c.translate(g.left, g.top); c.scale(g.s, g.s);             /* 이후 vb(0..64) 좌표로 그림 */
+    c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = '#FFFFFF';
+    c.lineWidth = 2.6; c.stroke(AMB_P_UMB_CANOPY);             /* 갓 아치 */
+    c.lineWidth = 3.0; c.stroke(AMB_P_UMB_STICK);              /* 꼭지 + 손잡이 — 합집합 1회 stroke */
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    return { cv:cv, bx:bx, by:by, bw:bw, bh:bh, ow:cv.width / ss, oh:cv.height / ss, ss:ss };
+  }
+  /* 아날로그 시침·분침 — 단일 Path2D 합집합 경로(허브에서 겹쳐도 stroke() 1회 → 이중 알파 0) */
+  function ambHandPath(g, k, ang){
+    var P = new Path2D(), r = g.s * k, cx = g.cx, cy = g.pivotY;
+    var am = ((ang ? ang.m : 0) || 0) * Math.PI / 180, ah = ((ang ? ang.h : 0) || 0) * Math.PI / 180;
+    P.moveTo(cx, cy); P.lineTo(cx + Math.sin(am) * AMB_MIN_LEN * r, cy - Math.cos(am) * AMB_MIN_LEN * r);
+    P.moveTo(cx, cy); P.lineTo(cx + Math.sin(ah) * AMB_HOUR_LEN * r, cy - Math.cos(ah) * AMB_HOUR_LEN * r);
+    return P;
+  }
+  /* 우산 + 시계 바늘을 목적지 ctx(논리 px 좌표계)에 합성 — 라이브 우산 캔버스와 잠금화면 PNG 가 같은 함수를 쓴다 */
+  function ambDrawUmbrella(ctx, g, layer, opt){
+    opt = opt || {};
+    /* ① 갓 내부 채움(SVG #0E1E36 fill-opacity .94) — 우산 뒤로 지나가는 빗방울 가림 */
+    ctx.save();
+    ctx.globalAlpha = 0.94; ctx.fillStyle = '#0E1E36';
+    ctx.translate(g.left, g.top); ctx.scale(g.s, g.s); ctx.fill(AMB_P_UMB_CANOPY);
+    ctx.restore();
+    /* ② 본체 — 합집합 버퍼를 단 1회만 합성(교차점 이중 알파 0) + 골드 글로우(합집합 알파 기준 1회) */
+    var ss = opt.ss || 1, blur = opt.glowBlurPx != null ? opt.glowBlurPx : AMB_UMB_GLOW_BLUR * ss;
+    ctx.save();
+    ctx.globalAlpha = AMB_UMB_ALPHA;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    if (blur > 0){ ctx.shadowColor = AMB_UMB_GLOW_RGBA; ctx.shadowBlur = blur; }
+    ctx.drawImage(layer.cv, layer.bx, layer.by, layer.ow, layer.oh);
+    ctx.restore();
+    /* ③ 시침·분침 — 합집합 Path2D stroke() 1회(허브 이중 알파 0) · 시계 중심(cx,pivotY)·반지름은 g.s 단일 소스 */
+    if (opt.showHands !== false){
+      var k = opt.handK != null ? opt.handK : 1;
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#F4C95D';
+      ctx.lineWidth = AMB_HAND_W * g.s * k;
+      ctx.shadowColor = 'rgba(244,201,93,0.42)'; ctx.shadowBlur = 7 * ss;
+      ctx.stroke(ambHandPath(g, k, opt.handAng));
+      ctx.restore();
+      /* ④ 허브 중심점(불투명 단색) */
+      ctx.save();
+      ctx.fillStyle = '#F4C95D';
+      ctx.beginPath(); ctx.arc(g.cx, g.pivotY, AMB_HUB_R * g.s * k, 0, 6.2832); ctx.fill();
+      ctx.restore();
+    }
+  }
   function ambMeasure(){
     if (!ambOv || !ambCtx) return;
     var W = ambOv.clientWidth || window.innerWidth || 390;
@@ -5185,9 +5267,31 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
     var sc = r.width / 64;
     var left = r.left - or.left, top = r.top - or.top;
     var g = ambGeoAt(W, H, left, top, sc);
+    /* 바닥 착지 구역 하한 — 디지털 시계 글자 아래 보장(실측) */
+    var cr = ambClockEl ? ambClockEl.getBoundingClientRect() : null;
+    g.clockBottom = cr ? (cr.bottom - or.top) : 0;
+    ambFinalizeGeo(g);
     ambGeoCache = g;
     ambSparks = ambBuildSparks(g);
     ambCols = ambBuildCols(g);
+    /* 우산 캔버스(스테이지 z3 · 비 캔버스 위 · 비네트 위) — 박스 실측 + PAD 여유. 본체 합집합 버퍼도 여기서 재생성 */
+    if (ambUmbCtx && ambUmbCv){
+      var cw = Math.max(1, Math.ceil((r.width + 2 * AMB_UMB_PAD) * ambDPR)), ch = Math.max(1, Math.ceil((r.height + 2 * AMB_UMB_PAD) * ambDPR));
+      if (ambUmbCv.width !== cw || ambUmbCv.height !== ch){ ambUmbCv.width = cw; ambUmbCv.height = ch; }
+      ambUmbCv.style.width = (cw / ambDPR) + 'px'; ambUmbCv.style.height = (ch / ambDPR) + 'px';
+      ambUmbLayer = ambBuildUmbLayer(g, AMB_UMB_PAD, ambDPR, ambUmbBufCv);
+      ambUmbBufCv = ambUmbLayer.cv;
+      ambPaintUmb();
+    }
+  }
+  /* 라이브 우산 캔버스 페인트 — 오버레이 논리 좌표(g.*)로 그리도록 시프트 */
+  function ambPaintUmb(){
+    if (!ambUmbCtx || !ambUmbCv || !ambGeoCache || !ambUmbLayer) return;
+    var g = ambGeoCache;
+    ambUmbCtx.setTransform(1, 0, 0, 1, 0, 0);
+    ambUmbCtx.clearRect(0, 0, ambUmbCv.width, ambUmbCv.height);
+    ambUmbCtx.setTransform(ambDPR, 0, 0, ambDPR, (AMB_UMB_PAD - g.left) * ambDPR, (AMB_UMB_PAD - g.top) * ambDPR);
+    ambDrawUmbrella(ambUmbCtx, g, ambUmbLayer, { handK: ambHandK, handAng: ambHandAng, showHands: ambShowHands, ss: ambDPR });
   }
   function ambCycleProps(d, cyc){
     var g = ambGeoCache;
@@ -5207,9 +5311,15 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       al: L.al[0] + (L.al[1] - L.al[0]) * r(3.71),
       x: x
     };
-    var gm = 0.30 * o.fs * ambThickMul();   /* 글자 반폭 — 방울 글자 '잉크' 한 조각도 마른 기둥 안으로 못 들어오게 경계 보정 */
-    if (x >= g.dryL - gm && x <= g.dryR + gm){
-      /* 우산 갓 폭 안쪽(경계 여유 포함) — 실제 흰색 윗면(아크·꼭지)에 닿는 순간 양옆 바깥으로 튕겨 소멸. 마른 기둥 안으로는 절대 안 내려감 */
+    /* 마른 기둥 경계 정렬 — 갓 좌우 밖으로 떨어지는 방울은 글자 반폭(gm)만큼 갓 밖으로 비켜 세워
+       글자 '잉크' 한 조각도 마른 기둥(갓 실측 폭) 안으로 들어오지 않게 한다(충돌 판정 자체는 x∈[canopyL,canopyR] 엄격 클램프). */
+    var gm = 0.32 * o.fs * ambThickMul();
+    if (x > g.canopyL - gm && x < g.canopyL) x = g.canopyL - gm;
+    else if (x < g.canopyR + gm && x > g.canopyR) x = g.canopyR + gm;
+    o.x = x;
+    if (x >= g.canopyL && x <= g.canopyR){
+      /* 공중 충돌 대상은 오직 실제 흰색 우산 갓 곡선(getCanopyY) 뿐 — 좌우 폭은 갓 실측 범위로 엄격 클램프.
+         갓 윗면(아크·꼭지)에 닿는 순간 양옆 바깥으로 튕겨 소멸하며, 마른 기둥 안으로는 절대 내려가지 않는다. */
       o.zone = 'roof';
       o.hitY = ambRoofY(g, x);
       o.dir = (x < g.cx - 0.6) ? -1 : (x > g.cx + 0.6 ? 1 : (r(7.77) > 0.5 ? 1 : -1));
@@ -5219,13 +5329,14 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       o.shedAy = (130 + 70 * r(11.19)) * u1;
       o.shedSz = (1.05 + 0.45 * r(11.41)) * (d.li === 2 ? 1.25 : (d.li === 0 ? 0.8 : 1)) * u1;
     } else {
-      /* 마른 구역 바깥 — 40%는 화면 바닥(groundY)까지, 나머지는 원근 깊이(레이어별 중간 landingY)에 톡 안착 */
+      /* 갓 바깥 — 모든 방울은 화면 하단 원근 바닥면(landLo=h*0.78 ~ groundY=h*0.975)까지 내려가 자기 착지점
+         (x, landY) 에서만 1:1 파문을 만든다. 허공(중간 높이) 착지·파문 0. 레이어별로 먼 방울일수록 지평선 쪽에. */
       o.zone = 'fall';
-      if (r(11.53) < 0.40) o.landY = g.groundY;
+      if (r(11.53) < 0.32) o.landY = g.groundY;
       else {
-        var band = [[0.10, 0.50],[0.18, 0.68],[0.30, 0.88]][d.li];
-        o.landY = (band[0] + (band[1] - band[0]) * r(12.91)) * g.H;
-        if (o.landY > g.groundY - 30) o.landY = g.groundY;
+        var band = [[0.02, 0.42],[0.16, 0.72],[0.30, 1.00]][d.li];
+        o.landY = g.landLo + (g.groundY - g.landLo) * (band[0] + (band[1] - band[0]) * r(12.91));
+        if (o.landY > g.groundY - 1) o.landY = g.groundY;
       }
       o.ground = (o.landY >= g.groundY - 0.5) ? 1 : 0;
       o.rip = r(13.77) < 0.86;                                    /* 착지 방울 대부분에 옅은 파문(전부는 아니게) */
@@ -5295,7 +5406,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
           ctx.fillStyle = 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + pa.toFixed(3) + ')';
           ctx.beginPath(); ctx.arc(px, py, (0.85 + 0.45 * rj2) * k, 0, 6.2832); ctx.fill();
         }
-        if (rec) rec.splashes.push({ x:px, y:py });
+        if (rec && !(px >= g.dryL && px <= g.dryR && py > g.canopyY)) rec.splashes.push({ x:px, y:py, base:y });
       }
     }
     ctx.restore();
@@ -5307,8 +5418,8 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
     var off = cp.shedSz * km + 0.4 * (g.fsK || 1);
     var px = cp.x + cp.dir * cp.shedVx * la * (1 + 0.12 * la);
     var py = cp.hitY - off + cp.shedVy * la + 0.5 * cp.shedAy * la * la;
-    if (px > g.canopyL - 0.5 && px < g.canopyR + 0.5){
-      var sy = ambRoofY(g, px) - off;
+    if (px >= g.canopyL - 0.5 && px <= g.canopyR + 0.5){
+      var sy = ambRoofYClamped(g, px) - off;
       if (py > sy) py = sy;
     }
     return { x:px, y:py };
@@ -5343,7 +5454,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
         if (u < fd){
           var p = u / fd, y = -14 + p * (cp.hitY + 14);
           ambDrawGlyph(ctx, cp, p, y, cp.hitY, km);
-          if (rec) rec.drops.push({ x:cp.x, y:y, fs:cp.fs * km, zone:'roof', ch:cp.ch });
+          if (rec) rec.drops.push({ x:cp.x, y:y, fs:cp.fs * km, zone:'roof', ch:cp.ch, landY:cp.hitY });
         } else {
           ambDrawShed(ctx, cp, d, u - fd, g, km, rec);
         }
@@ -5353,7 +5464,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       if (u < fd){
         var p2 = u / fd, y2 = -14 + p2 * (cp.landY + 14);
         ambDrawGlyph(ctx, cp, p2, y2, cp.landY, km);
-        if (rec) rec.drops.push({ x:cp.x, y:y2, fs:cp.fs * km, zone:'fall', ch:cp.ch });
+        if (rec) rec.drops.push({ x:cp.x, y:y2, fs:cp.fs * km, zone:'fall', ch:cp.ch, landY:cp.landY });
       } else if (cp.rip){
         ambDrawRipple(ctx, cp, d, u - fd, g, km, rec);
       }
@@ -5419,18 +5530,17 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
     if (ambRaf && window.cancelAnimationFrame) cancelAnimationFrame(ambRaf);
     ambRaf = 0; ambT0 = 0;
   }
-  function ambHandTf(deg, k){
-    return 'rotate(' + deg.toFixed(2) + ' 32 ' + AMB_PIVOT_Y + ') translate(32 ' + AMB_PIVOT_Y + ') scale(' + k.toFixed(3) + ') translate(-32 -' + AMB_PIVOT_Y + ')';
+  function ambHandAngles(d){
+    var h = d.getHours(), m = d.getMinutes();
+    return { m: m * 6, h: (h % 12) * 30 + m * 0.5 };
   }
   function ambClockTick(){
     var d = new Date();
     var h = d.getHours(), m = d.getMinutes();
     var s = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
     if (ambClockEl && ambClockEl.textContent !== s) ambClockEl.textContent = s;
-    var k = ambHandK;
-    if (ambMinHand) ambMinHand.setAttribute('transform', ambHandTf(m * 6, k));
-    if (ambHourHand) ambHourHand.setAttribute('transform', ambHandTf((h % 12) * 30 + m * 0.5, k));
-    if (ambDotEl) ambDotEl.setAttribute('r', (2.0 * k).toFixed(2));
+    ambHandAng = ambHandAngles(d);
+    ambPaintUmb();
   }
   function ambSetTxt(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt; }
   function ambSyncClockUI(){
@@ -5468,8 +5578,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
     var st = ambCfg.st || 'both';
     var showHands = (st === 'both' || st === 'analog');
     var showDigital = (st === 'both' || st === 'digital');
-    if (ambHandsEl) ambHandsEl.style.display = showHands ? '' : 'none';
-    if (ambDotEl) ambDotEl.style.display = showHands ? '' : 'none';
+    ambShowHands = showHands;
     if (ambClockEl) ambClockEl.style.visibility = showDigital ? 'visible' : 'hidden';
     ambHandK = Math.min(cs, AMB_HAND_KMAX);   /* 아날로그 침 배율 0.70~1.18(상한) — 360° 어느 각도에도 침 끝+캡이 흰색 갓 안쪽 */
     ambClockTick();
@@ -5549,9 +5658,12 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       var uT = Math.round(H * 0.585 - UM / 2);             /* 중앙 약간 아래 — 상단 1/4은 폰 기본 잠금화면 시계 자리 */
       var s = UM / 64;
       var g = ambGeoAt(W, H, uL, uT, s);
-      g.groundY = H - 14;
       g.fsK = W / 390;                              /* 라이브 390px 화면과 같은 비율의 빗방울·파문 크기 */
       g.poolBase = Math.round(94 * W / 390);        /* 라이브 390 양 50(94레인)을 그대로 확대한 밀도 */
+      var stL = ambCfg.st || 'both', showTxtL = (stL === 'both' || stL === 'digital');
+      var fpxL = Math.round(UM * 0.125 * (ambClamp(ambCfg.cs, 70, 140) / 100));
+      g.clockBottom = showTxtL ? (uT + UM + Math.round(fpxL * 0.62) + Math.round(fpxL * 0.5)) : (uT + UM + 8);
+      ambFinalizeGeo(g);                            /* 바닥 착지 구역 = h*0.78~h*0.975, 시계 글자 아래 보장 */
       /* ③ 우산 뒤 은은한 백드롭 + 골드 글로우 */
       var rBack = UM * 0.62;
       var bk = ctx.createRadialGradient(g.cx, g.roofCY, rBack * 0.05, g.cx, g.roofCY, rBack);
@@ -5580,8 +5692,10 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       }
       ambRec = null; ambPaint(bestT);
       ambRestoreGlobals();
-      /* ⑤ 비 레이어 합성 + 우산 SVG(현재 시각·크기·스타일 반영) 래스터화 */
+      /* ⑤ 비 레이어 합성 + 우산·시계 바늘 — 라이브와 같은 합성 함수(오프스크린 합집합 버퍼 → 단 1회 drawImage) */
       ctx.drawImage(rainCv, 0, 0);
+      var lockLayer = ambBuildUmbLayer(g, Math.round(AMB_UMB_PAD * g.fsK), 1, null);
+      ambDrawUmbrella(ctx, g, lockLayer, { handK: ambHandK, handAng: ambHandAngles(new Date()), showHands: ambShowHands, ss: 1, glowBlurPx: AMB_UMB_GLOW_BLUR * g.fsK });
       var st = ambCfg.st || 'both';
       var showTxt = (st === 'both' || st === 'digital');
       var csz = ambClamp(ambCfg.cs, 70, 140) / 100;
@@ -5599,7 +5713,6 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
         ctx.fillText(txt, W / 2 + Math.round(fpx * 0.06), uT + UM + Math.round(fpx * 0.62));
         ctx.restore();
       };
-      var svg = ambUmb.querySelector('svg');
       var finish = function(){
         writeClock();
         /* ⑥ 비네트 (라이브 .amb-vig 와 동일한 감성) */
@@ -5628,24 +5741,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
         };
         try { cv.toBlob(done, 'image/png'); } catch(e){ ambLockBusy = false; resolve({ ok:false, err:String(e) }); }
       };
-      var img = new Image();
-      img.onload = function(){
-        try {
-          ctx.save();
-          ctx.shadowColor = 'rgba(217,177,84,0.20)'; ctx.shadowBlur = UM * 0.055;
-          ctx.drawImage(img, uL, uT, UM, UM);
-          ctx.restore();
-        } catch(e){}
-        finish();
-      };
-      img.onerror = function(){ finish(); };
-      try {
-        var cl = svg.cloneNode(true);
-        cl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-        cl.setAttribute('width', UM); cl.setAttribute('height', UM);
-        cl.removeAttribute('style');
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(cl));
-      } catch(e){ finish(); }
+      finish();
     });
   }
   function ambSync(lang){
@@ -5768,11 +5864,64 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
     now: function(){ return ambT0 ? (performance.now() - ambT0) / 1000 : 0; },
     geo: function(){
       var g = ambGeoCache; if (!g) return null;
-      return { W:g.W, H:g.H, s:+g.s.toFixed(3), left:+g.left.toFixed(2), top:+g.top.toFixed(2), cx:+g.cx.toFixed(2), roofY:+g.roofY.toFixed(2),
+      return { W:g.W, H:g.H, s:+g.s.toFixed(3), left:+g.left.toFixed(2), top:+g.top.toFixed(2), cx:+g.cx.toFixed(2), pivotY:+g.pivotY.toFixed(2), roofY:+g.roofY.toFixed(2),
         canopyL:+g.canopyL.toFixed(2), canopyR:+g.canopyR.toFixed(2), canopyY:+g.canopyY.toFixed(2), canopyBot:+g.canopyBot.toFixed(2),
-        dryL:+g.dryL.toFixed(2), dryR:+g.dryR.toFixed(2), groundY:+g.groundY.toFixed(2), umbBot:+g.umbBot.toFixed(2) };
+        dryL:+g.dryL.toFixed(2), dryR:+g.dryR.toFixed(2), groundY:+g.groundY.toFixed(2), landLo:+g.landLo.toFixed(2), landHi:+g.landHi.toFixed(2), clockBottom:+g.clockBottom.toFixed(2), umbBot:+g.umbBot.toFixed(2) };
     },
     canopyY: function(x, noKnob){ return ambGeoCache ? ambRoofY(ambGeoCache, x, noKnob) : null; },
+    umb: function(){
+      var g = ambGeoCache; if (!g) return null;
+      return { alpha: AMB_UMB_ALPHA, handK: ambHandK, handW: +(AMB_HAND_W * g.s * ambHandK).toFixed(2),
+        minLenPx: +(AMB_MIN_LEN * g.s * ambHandK).toFixed(2), hourLenPx: +(AMB_HOUR_LEN * g.s * ambHandK).toFixed(2),
+        hubR: +(AMB_HUB_R * g.s * ambHandK).toFixed(2), pivotY: +g.pivotY.toFixed(2), cx: +g.cx.toFixed(2), ang: ambHandAng, showHands: ambShowHands,
+        layer: ambUmbLayer ? { w: ambUmbLayer.cv.width, h: ambUmbLayer.cv.height, bx: +ambUmbLayer.bx.toFixed(2), by: +ambUmbLayer.by.toFixed(2), ow: +ambUmbLayer.ow.toFixed(2) } : null,
+        canvas: ambUmbCv ? { w: ambUmbCv.width, h: ambUmbCv.height, cssW: +ambUmbCv.getBoundingClientRect().width.toFixed(2), cssH: +ambUmbCv.getBoundingClientRect().height.toFixed(2) } : null };
+    },
+    /* 이중 알파 비교: (naive) 개별 stroke 를 globalAlpha=uAlpha 로 겹쳐 그리기 vs (composite) 오프스크린 합집합 1회 합성 */
+    doubleAlphaTest: function(){
+      var g = ambGeoCache; if (!g) return null;
+      var pad = AMB_UMB_PAD, ss = 2, bwc = Math.ceil((64 * g.s + pad * 2) * ss), bhc = bwc;
+      function lum(c, X, Y){ var d = c.getImageData(X, Y, 1, 1).data; return +(0.2126 * d[0] + 0.7152 * d[1] + 0.0722 * d[2]).toFixed(2); }
+      function render(mode){
+        var cv = document.createElement('canvas'); cv.width = bwc; cv.height = bhc; var c = cv.getContext('2d');
+        c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#0E1E36'; c.fillRect(0, 0, bwc, bhc);
+        c.setTransform(ss, 0, 0, ss, (pad - g.left) * ss, (pad - g.top) * ss);               /* 오버레이 논리 좌표 */
+        c.translate(g.left, g.top); c.scale(g.s, g.s); c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = '#FFFFFF';
+        if (mode === 'naive'){
+          c.globalAlpha = AMB_UMB_ALPHA;
+          c.lineWidth = 2.6; c.stroke(AMB_P_UMB_CANOPY);
+          c.lineWidth = 3.0; c.stroke(AMB_P_UMB_KNOB); c.stroke(AMB_P_UMB_HANDLE);
+          c.globalAlpha = 1;
+        } else {
+          var lay = ambBuildUmbLayer(g, pad, ss, null);
+          c.setTransform(ss, 0, 0, ss, (pad - g.left) * ss, (pad - g.top) * ss);   /* vb 스케일 제거 — 목적지 좌표로 리셋 */
+          c.save(); c.globalAlpha = AMB_UMB_ALPHA; c.drawImage(lay.cv, lay.bx, lay.by, lay.ow, lay.oh); c.restore();
+        }
+        function L(vx, vy){ return lum(c, Math.round((g.left + vx * g.s - (g.left - pad)) * ss), Math.round((g.top + vy * g.s - (g.top - pad)) * ss)); }
+        var stemK = L(32, 16.6), juncK = L(32, 19.6), stemH = L(32, 43.2), juncH = L(32, 38.0), bg = L(6, 8);
+        return { knobStem: stemK, knobJunc: juncK, knobDev: +(juncK - stemK).toFixed(2), handleStem: stemH, handleJunc: juncH, handleDev: +(juncH - stemH).toFixed(2), bg: bg };
+      }
+      return { alpha: AMB_UMB_ALPHA, naive: render('naive'), composite: render('composite') };
+    },
+    /* 시침·분침 360° 안전 검증 — 10° 간격 각도에서 손 패스 픽셀이 흰 본체(갓 스트로크)와 겹치는 픽셀 수를 센다(0 이어야 함) */
+    handFit: function(kOver){
+      var g = ambGeoCache; if (!g || !ambUmbLayer) return null;
+      var ss = ambUmbLayer.ss, lay = ambUmbLayer, W = lay.cv.width, H = lay.cv.height;
+      var body = lay.cv.getContext('2d').getImageData(0, 0, W, H).data;
+      var k = (kOver != null ? kOver : ambHandK);
+      var tc = document.createElement('canvas'); tc.width = W; tc.height = H; var t = tc.getContext('2d');
+      var worst = 0, worstDeg = 0, angles = [];
+      for (var deg = 0; deg < 360; deg += 10){
+        t.setTransform(1, 0, 0, 1, 0, 0); t.clearRect(0, 0, W, H);
+        t.setTransform(ss, 0, 0, ss, (AMB_UMB_PAD - g.left) * ss, (AMB_UMB_PAD - g.top) * ss);
+        t.lineCap = 'round'; t.lineJoin = 'round'; t.strokeStyle = '#000'; t.lineWidth = AMB_HAND_W * g.s * k;
+        t.stroke(ambHandPath(g, k, { m: deg, h: deg }));
+        var hd = t.getImageData(0, 0, W, H).data, ov = 0;
+        for (var i = 3; i < hd.length; i += 4){ if (hd[i] > 24 && body[i] > 24) ov++; }
+        angles.push(ov); if (ov > worst){ worst = ov; worstDeg = deg; }
+      }
+      return { k: k, step: 10, angles: angles.length, worstOverlapPx: worst, worstDeg: worstDeg };
+    },
     /* 실측 감사: 시간 t(기본 현재) 프레임에서 — 우산 마른 구역 안 방울·파문·튀김·픽셀 알파를 검사 */
     audit: function(t, opts){
       if (!ambGeoCache) return null;
@@ -5783,14 +5932,19 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       ambPaint(t);
       var rec = ambRec; ambRec = prev;
       var i, dryDrops = 0, belowCanopy = 0, bboxDrops = 0, roof = 0, fall = 0, contactMargin = 999, contactErrMax = 0;
+      var roofOut = 0, shortFall = 0;
       for (i = 0; i < rec.drops.length; i++){
         var dr = rec.drops[i], x = dr.x, y = dr.y;
         if (dr.zone === 'roof'){
           roof++;
-          var ry = ambRoofY(g, x), m = ry - y;
+          if (x < g.canopyL - 0.01 || x > g.canopyR + 0.01 || !(dr.landY >= 0)) roofOut++;
+          var ry = ambRoofYClamped(g, x), m = ry - y;
           if (m < contactMargin) contactMargin = m;
           if (m < -0.6) contactErrMax = Math.max(contactErrMax, -m);
-        } else fall++;
+        } else {
+          fall++;
+          if (!(dr.landY >= g.landLo - 0.01)) shortFall++;   /* 허공 착지(바닥 구역 위에서 멈춘 방울) */
+        }
         if (x >= g.canopyL && x <= g.canopyR){
           var ry2 = ambRoofY(g, x);
           if (y > ry2 + 0.5) dryDrops++;
@@ -5799,15 +5953,20 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
         }
       }
       function inCol(x, y){ return x >= g.canopyL && x <= g.canopyR && y > g.canopyY; }
-      var dryRip = 0, groundRip = 0, midRip = 0, drySpl = 0, landMismatch = 0;
+      var dryRip = 0, groundRip = 0, midRip = 0, drySpl = 0, landMismatch = 0, airRip = 0, sideAirRip = 0, airSpl = 0, ripMinY = 1e9, ripMaxY = -1e9;
       for (i = 0; i < rec.ripples.length; i++){
         var rp = rec.ripples[i];
         if (inCol(rp.x, rp.y)) dryRip++;
         if (rp.ground) groundRip++; else midRip++;
+        if (rp.y < ripMinY) ripMinY = rp.y; if (rp.y > ripMaxY) ripMaxY = rp.y;
+        var aboveLand = rp.y < g.landLo - 0.5;
+        var underRoof = (rp.x >= g.canopyL && rp.x <= g.canopyR) && rp.y < ambRoofYClamped(g, rp.x);
+        if (aboveLand || underRoof) airRip++;                       /* 허공(바닥 구역 위) 파문 = 0 이어야 함 */
+        if (aboveLand && !(rp.x >= g.canopyL && rp.x <= g.canopyR)) sideAirRip++;   /* 우산 좌우 바깥 + h*0.78 위 파문 = 0 */
       }
-      for (i = 0; i < rec.splashes.length; i++){ if (inCol(rec.splashes[i].x, rec.splashes[i].y)) drySpl++; }
+      for (i = 0; i < rec.splashes.length; i++){ var sp0 = rec.splashes[i]; if (inCol(sp0.x, sp0.y)) drySpl++; if (!(sp0.base >= g.landLo - 0.5)) airSpl++; }
       var dryShed = 0, shed = rec.sheds.length;
-      for (i = 0; i < rec.sheds.length; i++){ var sh0 = rec.sheds[i]; if (sh0.x >= g.canopyL && sh0.x <= g.canopyR && sh0.y > ambRoofY(g, sh0.x) + 0.5) dryShed++; }
+      for (i = 0; i < rec.sheds.length; i++){ var sh0 = rec.sheds[i]; if (sh0.x >= g.canopyL && sh0.x <= g.canopyR && sh0.y > ambRoofYClamped(g, sh0.x) + 0.5) dryShed++; }
       var dryPixels = -1, dryPixelsBelowCanopy = -1, dryPixelsCurve = -1;
       if (!opts || opts.pixels !== false){
         try {
@@ -5815,7 +5974,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
           dryPixels = 0; dryPixelsBelowCanopy = 0; dryPixelsCurve = 0;
           var strokePx = 2.6 * g.s;
           for (var cx = Math.ceil(g.canopyL); cx <= Math.floor(g.canopyR); cx++){
-            var ryC = ambRoofY(g, cx);
+            var ryC = ambRoofYClamped(g, cx);
             var yCurve = Math.ceil(ryC + 1.2), yStroke = Math.ceil(ryC + strokePx);
             for (var cy = yCurve; cy < g.H; cy++){
               var di = (Math.round(cy * dpr) * Wd + Math.round(cx * dpr)) * 4 + 3;
@@ -5830,9 +5989,10 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
       }
       var samples = []; for (i = 0; i < rec.drops.length && samples.length < 6; i++){ var sd0 = rec.drops[i]; if (sd0.x >= g.canopyL && sd0.x <= g.canopyR && sd0.y > g.canopyY) samples.push({x:+sd0.x.toFixed(1), y:+sd0.y.toFixed(1), z:sd0.zone, ry:+ambRoofY(g, sd0.x).toFixed(1)}); }
       return { samples: samples, t:+t.toFixed(2), drops: rec.drops.length, fallDrops: fall, roofDrops: roof, dryDrops: dryDrops, belowCanopyDrops: belowCanopy, bboxDropsBelowApex: bboxDrops,
-        roofContactMarginPx: +contactMargin.toFixed(2), roofPenetrationPx: +contactErrMax.toFixed(2),
-        ripples: rec.ripples.length, groundRipples: groundRip, midRipples: midRip, dryRipples: dryRip,
-        splashes: rec.splashes.length, drySplashes: drySpl, sheds: shed, drySheds: dryShed, dryPixels: dryPixels, dryPixelsBelowCanopy: dryPixelsBelowCanopy, dryPixelsCurve: dryPixelsCurve };
+        roofContactMarginPx: +contactMargin.toFixed(2), roofPenetrationPx: +contactErrMax.toFixed(2), roofOutDrops: roofOut, shortFallDrops: shortFall,
+        ripples: rec.ripples.length, groundRipples: groundRip, midRipples: midRip, dryRipples: dryRip, airRipples: airRip, sideAirRipples: sideAirRip,
+        rippleMinY: ripMinY < 1e8 ? +ripMinY.toFixed(1) : null, rippleMaxY: ripMaxY > -1e8 ? +ripMaxY.toFixed(1) : null,
+        splashes: rec.splashes.length, drySplashes: drySpl, airSplashes: airSpl, sheds: shed, drySheds: dryShed, dryPixels: dryPixels, dryPixelsBelowCanopy: dryPixelsBelowCanopy, dryPixelsCurve: dryPixelsCurve };
     },
     lockscreen: function(){ return ambMakeLockscreen(); },
     lastLockscreen: function(){ return ambLastLock; },
