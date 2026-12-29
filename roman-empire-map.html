@@ -2037,6 +2037,119 @@ html.ux-fs #mapbox > .hyb-rs{ display:none !important; }
   .mz-snap, .mz-tuck-l, .mz-tuck-r, .mz-edge, .mz-home, .gv-edge.mz-tab-pop.mz-edge-l, .gv-edge.mz-tab-pop.mz-edge-r{ transition:none !important; animation:none !important; }
 }
 </style>
+<style id="patch-1229b-css">
+/* ══════════════════════════════════════════════════════════════════
+   2026-12-29 (b) 로마 1편 후속 패치 — roman-empire-map.html 전용
+   ① // 리사이즈 핸들 48px + 스크롤바 회피 인셋 + 3줄 대각선
+   ② 스크롤해도 따라오는 스티키 타이틀 헤더
+   ③ 지도 좌하단 전체화면 버튼 (+ 자동 숨김 연동)
+   ④ 연표·설명 공통 헤더 스트립 (노란 슬라이더 + 글래스 세그먼트 바)
+   ⑤ 설명 접기·투명도
+   ⑥ 전체화면 자동 숨김 예외 · ⑦ 하단 바 · ⑧ 언어 팝오버 · ⑨ 핀 표 · ⑩ 단어 조회
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ① 모서리 // 리사이즈 핸들 — 터치 48×48 · 스크롤바 회피(right:10 bottom:6) · 또렷한 3줄 대각선 */
+.hyb-rs{ width:48px !important; height:48px !important; right:0 !important; bottom:0 !important; box-sizing:border-box !important;
+  padding:0 10px 6px 0 !important; align-items:flex-end !important; justify-content:flex-end !important;
+  border-radius:0 0 14px 0 !important; color:rgba(244,201,93,.76) !important; opacity:.95 !important; z-index:14 !important; touch-action:none !important; }
+.hyb-rs svg{ width:16px !important; height:16px !important; stroke-width:2.15 !important; stroke-linecap:round; filter:drop-shadow(0 1px 1px rgba(0,0,0,.6)); }
+#mapbox > .hyb-rs, .side > .hyb-rs, #legend > .hyb-rs, #vocPanel > .hyb-rs, #timelinePanel > .hyb-rs{ z-index:14 !important; }
+.hyb-rs:hover, .hyb-rs:active{ color:#FFD43B !important; opacity:1 !important; }
+.hyb-rs-on > .hyb-rs, .hyb-rs-on .hyb-rs, .hyb-rs:active{ color:#FFE066 !important; opacity:1 !important; }
+.hyb-rs-on > .hyb-rs svg, .hyb-rs-on .hyb-rs svg, .hyb-rs:active svg{ filter:drop-shadow(0 0 6px rgba(255,212,59,.95)) drop-shadow(0 1px 1px rgba(0,0,0,.55)); }
+html.hyb-lock .hyb-rs{ opacity:.32 !important; }
+
+/* ② 스티키 타이틀 헤더 (body 의 overflow-x:hidden 이 스크롤 컨테이너를 만들어 sticky 를 막으므로 clip 으로 교체) */
+html, body{ overflow-x:clip !important; }
+html:not(.ux-fs) .top{ position:sticky !important; top:0 !important; z-index:160 !important;
+  background:rgba(10,22,42,.92) !important; -webkit-backdrop-filter:blur(10px) !important; backdrop-filter:blur(10px) !important;
+  border-bottom:1px solid rgba(220,232,248,.16) !important; }
+html.ux-fs .top{ display:none !important; }
+
+/* ③ 지도 좌하단 전체화면 토글 (우하단 // 핸들과 반대편 — 터치 실수 방지) */
+#mapFsBtn{ position:absolute; left:10px; bottom:10px; width:38px; height:38px; z-index:13; display:flex; align-items:center; justify-content:center;
+  box-sizing:border-box; padding:0; margin:0; border-radius:11px; border:1px solid rgba(220,232,248,.30);
+  background:rgba(10,22,42,.62); color:#eef5fd; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  box-shadow:0 4px 12px rgba(0,0,0,.35); cursor:pointer; -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation; transition:opacity .28s ease, color .15s ease, border-color .15s ease; }
+#mapFsBtn svg{ width:18px; height:18px; display:block; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+#mapFsBtn .ic-fs-out{ display:none; }
+html.ux-fs #mapFsBtn .ic-fs-in{ display:none; }
+html.ux-fs #mapFsBtn .ic-fs-out{ display:block; }
+#mapFsBtn:active{ color:#FFD43B; border-color:rgba(244,201,93,.85); }
+html.ux-fs #mapFsBtn{ position:fixed; left:10px; bottom:var(--fsbtn-b, calc(var(--ux-dockh, var(--dockh, 64px)) + 12px + env(safe-area-inset-bottom, 0px))); z-index:9400; }
+html.ux-idle #mapFsBtn, html.ux-idle3 #mapFsBtn, html.ux-idle-hold #mapFsBtn{ opacity:0 !important; pointer-events:none !important; }
+
+/* ④ 연표·설명 공통 헤더 스트립 — 노란 슬라이더(108px) + 글래스 세그먼트 바 [ < | − | ↺ | ▲ ] (128px, 1:1 동일) */
+.hdr-alpha, html #tlAlpha, html #descAlpha{ flex:0 1 94px !important; width:94px !important; min-width:32px !important; max-width:94px !important; height:22px !important; margin:0 !important; accent-color:#f2c94c; }
+.hseg{ display:inline-flex; align-items:stretch; flex:0 1 112px; width:112px; min-width:92px; height:32px; box-sizing:border-box;
+  border:1px solid rgba(220,232,248,.26); border-radius:11px; background:rgba(255,255,255,.04); overflow:hidden; }
+.hseg > .hseg-b{ flex:1 1 0; min-width:0; width:auto; height:auto; box-sizing:border-box; display:flex; align-items:center; justify-content:center;
+  margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important;
+  background:none !important; color:#e8f0fa; font:inherit; font-size:15px; font-weight:700; line-height:1 !important;
+  box-shadow:none !important; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.hseg > .hseg-b + .hseg-b{ box-shadow:inset 1px 0 0 rgba(220,232,248,.20) !important; }
+.hseg > .hseg-b b{ font-weight:700; font-size:12.5px; line-height:1; }
+.hseg > .hseg-b:active, .hseg > .hseg-b.on{ background:rgba(244,201,93,.20) !important; color:#FFD43B !important; }
+.hseg > .hseg-b:focus-visible{ outline:2px solid #8FD7FF; outline-offset:-2px; }
+.tl-top{ gap:5px !important; min-height:32px; }
+.tl-top .lbl{ flex:0 0 auto; min-width:0; }
+.tl-top .sp{ flex:1 1 0 !important; min-width:0; }
+.tl-top #tlOrder{ width:26px !important; height:26px !important; font-size:13px !important; flex:0 0 auto; }
+.desc-head{ gap:5px !important; }
+.desc-head .lbl{ flex:0 0 auto !important; min-width:0 !important; }
+.desc-head .sp{ flex:1 1 0 !important; min-width:0 !important; }
+
+/* ⑤ 설명 접기 · 투명도 */
+html:not(.desc-op-off) .side > #card{ opacity:var(--desc-op, 1) !important; }
+html.desc-fold .side > #card, html.desc-fold .side > .hyb-mv-card{ display:none !important; }
+html.desc-fold .side > .hyb-rs{ display:none !important; }
+html.desc-free.desc-fold .side{ height:auto !important; min-height:0 !important; }
+html.desc-fold .side{ min-height:0 !important; }
+
+/* ⑥ 전체화면 자동 숨김 — 크롬만 숨기고 열어 둔 패널·엣지 탭은 유지 */
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #timelinePanel,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #vocPanel,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #legend,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .side,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #card,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .gv-edge,
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body .gv-chip{ opacity:1 !important; pointer-events:auto !important; }
+
+/* ⑦ 하단 재생바 — 회전 버튼 제거 + 남은 버튼 균등 동일 크기 */
+html.gv2 #bar #gRot{ display:none !important; }
+html.gv2:not(.ux-fs) .ctl-line.gv-bar{ gap:4px !important; }
+html.gv2:not(.ux-fs) .ctl-line.gv-bar > .db{ flex:1 1 0 !important; width:0 !important; min-width:0 !important; max-width:none !important;
+  height:42px !important; min-height:42px !important; padding:0 !important; gap:0 !important; border-radius:12px !important; overflow:hidden; }
+html.gv2:not(.ux-fs) .ctl-line.gv-bar > #dockCollapseBtn{ flex:1 1 0 !important; width:0 !important; min-width:0 !important; padding:0 !important; }
+html.gv2.ux-fold-0:not(.ux-fs) body #dock #bar .db{ height:42px !important; min-height:42px !important; }
+
+/* ⑧ 언어 팝오버 — 드롭다운·글씨 크기 줄을 시트 안쪽 여백에 딱 맞춤 (가− 잘림 0) */
+#langPop .cap-set .cap-row{ flex-direction:column; align-items:stretch; gap:4px; }
+#langPop .cap-row select{ flex:1 1 auto; width:100%; max-width:none; min-width:0; box-sizing:border-box; }
+#langPop .fs-step{ display:flex; width:100%; min-width:0; gap:6px; box-sizing:border-box; }
+#langPop .fs-step .fs-btn{ flex:1 1 auto; min-width:0; width:auto; padding:0 4px; box-sizing:border-box; }
+#langPop .fs-step .fs-val{ flex:0 0 46px; min-width:46px; }
+
+/* ⑨ 핀 선택 — 삐뚤빼뚤 알약 대신 균일 2열 헤어라인 표 */
+#card .pinbar{ display:grid !important; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 !important;
+  border:1px solid rgba(220,232,248,.24) !important; border-radius:12px !important; overflow:hidden; background:rgba(255,255,255,.022) !important; }
+#card .pinbar .pchip{ display:flex !important; align-items:center !important; gap:6px !important; width:100% !important; min-width:0 !important;
+  min-height:46px !important; margin:0 !important; padding:0 12px !important; border:0 !important; border-radius:0 !important;
+  background:transparent !important; color:#dfeaf7 !important; font-size:calc(12.5px * var(--text-scale)) !important; font-weight:800 !important;
+  text-align:left !important; line-height:1.25 !important; box-shadow:none !important; transform:none !important; overflow:hidden; }
+#card .pinbar .pchip .pn{ flex:0 0 auto; font-family:var(--num); font-size:13.5px; font-weight:800; color:#9fb6cf; }
+#card .pinbar .pchip .pt{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#card .pinbar .pchip:nth-child(even){ border-left:1px solid rgba(220,232,248,.16) !important; }
+#card .pinbar .pchip:nth-child(n+3){ border-top:1px solid rgba(220,232,248,.16) !important; }
+#card .pinbar .pchip.on{ background:rgba(244,201,93,.13) !important; color:#FFD93D !important; }
+#card .pinbar .pchip.on .pn{ color:#FFD93D !important; }
+#card .pinbar .pchip:active{ background:rgba(244,201,93,.20) !important; }
+
+/* ⑩ 길게 누르기 단어 조회 — OS 선택 핸들·번역 툴바 차단 */
+#card, #card *{ -webkit-user-select:none !important; user-select:none !important; -webkit-touch-callout:none !important; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -2216,7 +2329,6 @@ html.ux-fs #mapbox > .hyb-rs{ display:none !important; }
       <button type="button" class="db db-ic" id="gOp" aria-haspopup="true" aria-expanded="false" aria-label="연표·단어집 불투명도 조절"><span aria-hidden="true">◐</span><b data-k="op">100%</b></button>
       <span class="ctl-sp" aria-hidden="true"></span>
       <button type="button" class="db db-ic" id="gFs" aria-label="전체 화면으로 크게 보기"><span aria-hidden="true">⛶</span><b data-k="full">전체</b></button>
-      <button type="button" class="db db-ic" id="gRot" aria-pressed="false" aria-label="가로로 크게 보기"><span aria-hidden="true">↻</span><b data-k="rot">가로로</b></button>
       <button type="button" class="db db-ic" id="gLang" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택"><span aria-hidden="true">🌐</span><b id="gLangCode">KO</b></button>
       <button type="button" class="db dfc" id="fsClose2" aria-label="전체 화면 닫기"><span class="di" aria-hidden="true">✕</span></button>
       <button type="button" class="db dc" id="dockCollapseBtn" aria-label="하단 바 접기"><span class="di" aria-hidden="true">▾</span><span class="dlbl" data-k="collapse">접기</span></button>
@@ -2576,9 +2688,9 @@ function examBox(label, t){ return '<div class="exam"><span>' + label + '</span>
 function titleHtml(t){ var p = String(t).split(' — '); if (p.length < 2) return t; return p.map(function(x, i){ return '<span class="tseg">' + x + (i < p.length - 1 ? ' —' : '') + '</span>'; }).join(' '); }
 function pinbar(S, sel){
   var h = '<div class="pinbar" role="group" aria-label="' + esc(UI('pinbarAria')) + '">';
-  h += '<button type="button" class="pchip' + (sel ? '' : ' on') + '" data-id="">' + esc(UI('overview')) + '</button>';
+  h += '<button type="button" class="pchip' + (sel ? '' : ' on') + '" data-id=""><span class="pt">' + esc(UI('overview')) + '</span></button>';
   S.pins.forEach(function(p){
-    h += '<button type="button" class="pchip' + (sel === p.id ? ' on' : '') + '" data-id="' + p.id + '"><b>' + p.n + '</b>' + p.short + '</button>';
+    h += '<button type="button" class="pchip' + (sel === p.id ? ' on' : '') + '" data-id="' + p.id + '"><b class="pn">' + p.n + '</b><span class="pt">' + p.short + '</span></button>';
   });
   return h + '</div>';
 }
@@ -3752,7 +3864,7 @@ ready(function(){
         var fw = Math.min(430, Math.max(200, vw - 16));
         /* [2026-12-29] 모서리 리사이즈로 사용자가 정한 폭(hyb-sized)은 유지 */
         var tlSized = timelinePanel.classList.contains('hyb-sized');
-        if (tlSized) fw = Math.min(vw - 8, Math.max(200, timelinePanel.offsetWidth || fw));
+        if (tlSized) fw = Math.min(vw - 8, Math.max(200, timelinePanel.offsetWidth || parseFloat(timelinePanel.style.width) || fw));
         floatW = fw;
         if (!tlDragging){
           var tpF = getPos(LS_POS_TL);
@@ -3814,6 +3926,7 @@ ready(function(){
     var topEl = $('.top');
     if (topEl) root.style.setProperty('--dock-top-y', Math.round(stageRect(topEl).bottom + 4) + 'px');
     try { applyDescPos(); } catch (e) {}
+    try { mapFsBtnPos(); } catch (e) {}
   }
   var layRaf = 0;
   function scheduleLayout(){
@@ -3890,7 +4003,7 @@ ready(function(){
         var upV = stagePoint(e);
         var zoneV = mzEnd('voc', panel, upV.x, upV.y);
         if (zoneV === 'edgeL' || zoneV === 'edgeR'){ mzDock('voc', panel, zoneV); resetIdle(); }
-        else if (zoneV === 'home'){ mzSnapHome('voc', panel, function(){ clearPos(key); layoutPanels(); showToast(T_().resetToast); }); resetIdle(); }
+        else if (zoneV === 'home'){ mzSnapHome('voc', panel, function(){ clearPos(key); layoutPanels(); mzReveal(panel); showToast(T_().resetToast); }); resetIdle(); }
         else {
           panel.style.transition = 'left .16s ease, top .16s ease';
           setTimeout(function(){ panel.style.transition = ''; }, 220);
@@ -3905,6 +4018,8 @@ ready(function(){
     }
     handle.addEventListener('pointerup', end);
     handle.addEventListener('pointercancel', end);
+    window.addEventListener('pointerup', function(e){ if (dragging) end(e); }, true);
+    window.addEventListener('pointercancel', function(e){ if (dragging) end(e); }, true);
   }
 
   /* ───── 연표 드래그 (#41341·#41351): 세로 일반 모드(flow)에선 헤더를 끌면 플로팅 카드로 떼어 내고(자석 스냅),
@@ -4001,12 +4116,12 @@ ready(function(){
           if (isFinite(fx) && isFinite(fy)){ floatX = fx; floatY = fy; }
           savePos(LS_POS_TL, floatX, floatY);
           if (zoneT === 'edgeL' || zoneT === 'edgeR'){ mzDock('tl', timelinePanel, zoneT); resetIdle(); }
-          else if (zoneT === 'home'){ mzSnapHome('tl', timelinePanel, function(){ clearPos(LS_POS_TL); if (tlFloat) setTlFloat(false, true); layoutPanels(); showToast(T_().resetToast); }); resetIdle(); }
+          else if (zoneT === 'home'){ mzSnapHome('tl', timelinePanel, function(){ clearPos(LS_POS_TL); if (tlFloat) setTlFloat(false, true); layoutPanels(); mzReveal(timelinePanel); showToast(T_().resetToast); }); resetIdle(); }
           else { layoutPanels(); showToast(T_().floatToast); resetIdle(); }
         } else {
           savePos(LS_POS_TL, parseFloat(timelinePanel.style.left), parseFloat(timelinePanel.style.top));
           if (zoneT === 'edgeL' || zoneT === 'edgeR'){ mzDock('tl', timelinePanel, zoneT); resetIdle(); }
-          else if (zoneT === 'home'){ mzSnapHome('tl', timelinePanel, function(){ clearPos(LS_POS_TL); layoutPanels(); showToast(T_().resetToast); }); resetIdle(); }
+          else if (zoneT === 'home'){ mzSnapHome('tl', timelinePanel, function(){ clearPos(LS_POS_TL); layoutPanels(); mzReveal(timelinePanel); showToast(T_().resetToast); }); resetIdle(); }
           else {
             timelinePanel.style.transition = 'left .16s ease, top .16s ease';
             setTimeout(function(){ timelinePanel.style.transition = ''; }, 220);
@@ -4022,6 +4137,9 @@ ready(function(){
     }
     tlTop.addEventListener('pointerup', end);
     tlTop.addEventListener('pointercancel', end);
+    /* [2026-12-29] 안드로이드에서 포인터 캡처가 풀리거나 cancel 되어도 놓치지 않게 window 캡처 보조 */
+    window.addEventListener('pointerup', function(e){ if (dragging) end(e); }, true);
+    window.addEventListener('pointercancel', function(e){ if (dragging) end(e); }, true);
   }
 
   /* ───── 토글 알약 드래그 (#40961): 알약 어디를 잡아도 6px 임계값 — 그 아래면 스위치 클릭, 넘으면 1:1 드래그 ───── */
@@ -4137,11 +4255,13 @@ ready(function(){
         var pt = stagePoint(e);
         var zoneL = mzEnd('lg', legendEl, pt.x, pt.y);
         if (zoneL === 'edgeL' || zoneL === 'edgeR') mzDock('lg', legendEl, zoneL);
-        else if (zoneL === 'home') mzSnapHome('lg', legendEl, function(){ resetLegend(); });
+        else if (zoneL === 'home') mzSnapHome('lg', legendEl, function(){ resetLegend(); mzReveal(legendEl); });
       }
     }
     legendEl.addEventListener('pointerup', end);
     legendEl.addEventListener('pointercancel', end);
+    window.addEventListener('pointerup', function(e){ if (dragging) end(e); }, true);
+    window.addEventListener('pointercancel', function(e){ if (dragging) end(e); }, true);
   }
   function applyLegendPos(){
     if (!legendEl) return;
@@ -4181,6 +4301,28 @@ ready(function(){
   try { descFree = !!getPos(LS_POS_DESC); } catch (e) {}
   var descSize = null;
   try { var dsz0 = JSON.parse(localStorage.getItem(LS_DESC_SIZE) || 'null'); if (dsz0 && dsz0.w && dsz0.h) descSize = dsz0; } catch (e) {}
+  /* [2026-12-29] 설명 카드 투명도(40~100%) · 접기(한 줄 헤더 바) */
+  var LS_DESC_OP = 'usannote_roman_desc_op_v1', LS_DESC_FOLD = 'usannote_roman_desc_fold_v1';
+  var descOp = 100, descFold = false;
+  try { var dop0 = parseInt(localStorage.getItem(LS_DESC_OP), 10); if (isFinite(dop0)) descOp = clamp(dop0, 40, 100); } catch (e) {}
+  try { descFold = localStorage.getItem(LS_DESC_FOLD) === '1'; } catch (e) {}
+  function setDescOp(v, save){
+    descOp = clamp(Math.round(v) || 100, 40, 100);
+    root.style.setProperty('--desc-op', (descOp / 100).toFixed(2));
+    root.classList.toggle('desc-op-off', descOp >= 100);
+    var sl = document.getElementById('descAlpha'); if (sl && +sl.value !== descOp) sl.value = String(descOp);
+    if (save){ try { localStorage.setItem(LS_DESC_OP, String(descOp)); } catch (e) {} }
+  }
+  function setDescFold(on, save){
+    descFold = !!on;
+    root.classList.toggle('desc-fold', descFold);
+    var fb = document.getElementById('descFold');
+    if (fb){ fb.setAttribute('aria-expanded', descFold ? 'false' : 'true'); fb.setAttribute('aria-label', descFold ? '설명 펼치기' : '설명 접기'); fb.title = descFold ? '펼치기' : '접기'; var bb = fb.querySelector('b'); if (bb) bb.textContent = descFold ? '▾' : '▴'; }
+    var mb = document.getElementById('descMin'); if (mb) mb.setAttribute('aria-pressed', descFold ? 'true' : 'false');
+    if (save){ try { localStorage.setItem(LS_DESC_FOLD, descFold ? '1' : '0'); } catch (e) {} }
+    try { layoutPanels(); } catch (e) {}
+  }
+  window.__romeResetDescHdr = function(){ try { setDescOp(100, true); setDescFold(false, true); } catch (e) {} };
   function isFloatEl(el){ try { var cs = getComputedStyle(el); return cs.position === 'fixed' || cs.position === 'absolute'; } catch (e) { return false; } }
   function descLimits(){
     var li = stageLimits();
@@ -4236,16 +4378,37 @@ ready(function(){
       ['left', 'top', 'width', 'height'].forEach(function(p){ sideEl.style.removeProperty(p); });
     }
     if (gvWin && gvWin.desc && gvWin.desc.mode !== 'panel'){ gvWin.desc.mode = 'panel'; gvApplyWin('desc', true); }
+    try { setDescOp(100, true); setDescFold(false, true); } catch (e) {}
     layoutPanels(); showToast(T_().resetToast);
   }
   function initDescPanel(){
     if (!sideEl || document.getElementById('descHead')) return;
     var head = document.createElement('div');
     head.className = 'desc-head'; head.id = 'descHead';
-    head.innerHTML = '<span class="tl-grip" aria-hidden="true">⠿</span><span class="lbl" id="descLbl">' + esc(sideEl.getAttribute('aria-label') || '장면 설명') + '</span><span class="sp"></span><button type="button" class="tl-reset" id="descReset" aria-label="설명을 기본 위치로 되돌리기" title="설명을 기본 위치로 되돌리기">↺</button>';
+    head.innerHTML = '<span class="tl-grip" aria-hidden="true">⠿</span><span class="lbl" id="descLbl">' + esc(sideEl.getAttribute('aria-label') || '장면 설명') + '</span><span class="sp"></span>' +
+      '<input type="range" id="descAlpha" class="voc-alpha hdr-alpha" min="40" max="100" step="2" aria-label="장면 설명 투명도 조절" title="장면 설명 투명도">' +
+      '<div class="hseg" id="descSeg" role="group" aria-label="장면 설명 창 조작">' +
+        '<button type="button" class="hseg-b" id="descDock" aria-label="설명을 가장자리에 수납" title="가장자리에 수납">‹</button>' +
+        '<button type="button" class="hseg-b" id="descMin" aria-label="설명 접기" title="접기">−</button>' +
+        '<button type="button" class="hseg-b" id="descReset" aria-label="설명을 기본 위치로 되돌리기" title="설명을 기본 위치로 되돌리기">↺</button>' +
+        '<button type="button" class="hseg-b hseg-fold" id="descFold" aria-expanded="true" aria-label="설명 접기" title="접기"><b>▴</b></button>' +
+      '</div>';
     sideEl.insertBefore(head, sideEl.firstChild);
     var resetBtn = document.getElementById('descReset');
     if (resetBtn) resetBtn.addEventListener('click', function(e){ e.stopPropagation(); resetDesc(); });
+    /* [2026-12-29] 설명 헤더: 노란 투명도 슬라이더 + 글래스 세그먼트 바 [ < | − | ↺ | ▲ ] */
+    var descAlphaEl = document.getElementById('descAlpha');
+    if (descAlphaEl){
+      descAlphaEl.addEventListener('input', function(){ try { setDescOp(parseInt(descAlphaEl.value, 10) || 100, true); } catch (er) {} });
+      descAlphaEl.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      descAlphaEl.addEventListener('click', function(e){ e.stopPropagation(); });
+    }
+    var descDockBtn = document.getElementById('descDock');
+    if (descDockBtn) descDockBtn.addEventListener('click', function(e){ e.stopPropagation(); try { var r = stageRect(sideEl); var left = (r.left <= VW() * 0.25) || ((r.left + r.width / 2) < VW() / 2); gvDockEdge('desc', left ? 'edgeL' : 'edgeR', Math.round(r.top)); } catch (er) {} });
+    var descFoldBtn = document.getElementById('descFold');
+    if (descFoldBtn) descFoldBtn.addEventListener('click', function(e){ e.stopPropagation(); try { setDescFold(!descFold, true); } catch (er) {} });
+    var descMinBtn = document.getElementById('descMin');
+    if (descMinBtn) descMinBtn.addEventListener('click', function(e){ e.stopPropagation(); try { setDescFold(!descFold, true); } catch (er) {} });
 
     /* 드래그로 자유 고정 */
     var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
@@ -4294,16 +4457,19 @@ ready(function(){
         var pt = stagePoint(e);
         var zoneD = mzEnd('desc', sideEl, pt.x, pt.y);
         if (zoneD === 'edgeL' || zoneD === 'edgeR') mzDock('desc', sideEl, zoneD);
-        else if (zoneD === 'home') mzSnapHome('desc', sideEl, function(){ resetDesc(); });
+        else if (zoneD === 'home') mzSnapHome('desc', sideEl, function(){ resetDesc(); mzReveal(sideEl); });
       }
     }
     head.addEventListener('pointerup', end);
     head.addEventListener('pointercancel', end);
+    /* [2026-12-29] 안드로이드에서 포인터 캡처가 풀려도 놓치지 않게 window 캡처 보조 */
+    window.addEventListener('pointerup', function(e){ if (dragging) end(e); }, true);
+    window.addEventListener('pointercancel', function(e){ if (dragging) end(e); }, true);
 
     /* 우하단 // 리사이즈 핸들 (터치 40px) */
     var hd = document.createElement('div');
     hd.className = 'hyb-rs'; hd.setAttribute('aria-hidden', 'true');
-    hd.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 7 7 19M19 13l-6 6"/></svg>';
+    hd.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 4 4 20M20 10.5 10.5 20M20 17 17 20"/></svg>';
     sideEl.appendChild(hd);
     var rsz = false, rpid = null, rsx = 0, rsy = 0, rsw0 = 0, rsh0 = 0;
     function dsDown(e){
@@ -4419,6 +4585,7 @@ ready(function(){
       legendEl.style.removeProperty('--lg-x'); legendEl.style.removeProperty('--lg-y');
     }
     try { mapboxReset(); } catch (e) {}
+    try { if (window.__romeResetDescHdr) window.__romeResetDescHdr(); } catch (e) {}
     updateSpacer(); scheduleLayout(); layoutPanels();
   };
 
@@ -5079,6 +5246,15 @@ ready(function(){
     }, 240);
   }
   document.addEventListener('selectionchange', onSelChange);
+  /* [2026-12-29] 안드로이드 길게 누르기 단어 조회 — OS 선택 핸들 대신 우리 사전 팝업만 띄우는 입구 */
+  window.__romeLookupAt = function(word, clientRect){
+    try {
+      if (!word) return;
+      var rc = clientRect || { left: 0, top: 0, width: 0, height: 0, right: 0, bottom: 0 };
+      showSelPop(word, toStageRect(rc));
+    } catch (e) {}
+  };
+  window.__romeHideLookup = function(){ try { hideSelPop(); } catch (e) {} };
   if (selPop){
     selPop.addEventListener('pointerdown', function(e){ e.preventDefault(); e.stopPropagation(); });
     selPop.addEventListener('click', function(e){ e.stopPropagation(); });
@@ -5525,6 +5701,11 @@ ready(function(){
     tlTop.insertBefore(gvTlDock, gvTlMin);
     gvTlDock.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
     gvTlDock.addEventListener('click', function(e){ e.stopPropagation(); var r = stageRect(timelinePanel); var left = (r.left <= VW() * 0.25) || ((r.left + r.width / 2) < VW() / 2); gvDockEdge('tl', left ? 'edgeL' : 'edgeR', Math.round(r.top)); });
+    /* [2026-12-29] < · − · ↺ · ▲ 4버튼을 하나의 글래스 세그먼트 바(.hseg)로 묶는다 — ID·핸들러 전부 그대로 */
+    var tlSeg = document.createElement('div'); tlSeg.className = 'hseg'; tlSeg.id = 'tlSeg'; tlSeg.setAttribute('role', 'group'); tlSeg.setAttribute('aria-label', '연표 창 조작');
+    tlTop.appendChild(tlSeg);
+    [gvTlDock, gvTlMin, tlReset, tlFold].forEach(function(b){ if (!b) return; b.classList.remove('tl-reset', 'tl-x', 'hyb-dock'); b.classList.add('hseg-b'); tlSeg.appendChild(b); });
+    if (gvTlAlpha) gvTlAlpha.classList.add('hdr-alpha');
   }
 
   /* ── − 최소화 칩 + 좌/우 엣지 탭 ── */
@@ -5692,6 +5873,9 @@ ready(function(){
     gvInitChipDrag(gvTlChip, 'tl');
     gvVocEdge.addEventListener('click', function(e){ e.stopPropagation(); gvOpenWin('voc'); });
     gvTlEdge.addEventListener('click', function(e){ e.stopPropagation(); gvOpenWin('tl'); });
+    /* [2026-12-29] 안드로이드 터치에서 click 이 생략되는 경우에도 엿지 탭 탭 = 항상 재열기 (pointerup 직접 처리) */
+    gvEdgeTap(gvVocEdge, 'voc');
+    gvEdgeTap(gvTlEdge, 'tl');
     /* [2026-12-29] 범례·설명 가장자리 탭: map-ux 의 엣지 제스처는 연표·단어집만 처리하고
        터치 touchstart 를 preventDefault 하므로 click 이 오지 않는다 → pointerup 탭을 직접 받는다 */
     gvEdgeTap(gvLgEdge, 'lg');
@@ -6179,6 +6363,7 @@ ready(function(){
         }
       }
     } catch (e) {}
+    try { if (document.getElementById('mapFsBtn')) l = Math.max(l, 56); } catch (e) {}
     var h = Math.round(gvCapEl.offsetHeight || 0);
     var sig = l + ',' + r + ',' + b + ',' + h;
     if (sig === gvCapFitSig) return;
@@ -6297,6 +6482,7 @@ ready(function(){
     }
     if (window.MutationObserver){ try { new MutationObserver(function(){ gvApplyTexts(); }).observe(root, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {} }
     try { initMapResize(); } catch (e) {}
+    try { initMapFsBtn(); } catch (e) {}
     try { mapboxRestore(); } catch (e) {}
     try { mzEnsure(); mzHide(); } catch (e) {}
     layoutPanels();
@@ -6451,6 +6637,20 @@ ready(function(){
     return z || null;
   }
   function mzReduced(){ try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
+  /* [2026-12-29] 기본 자리(문서 흐름)로 돌아간 패널이 현재 스크롤 위치 밖(위)에 있으면 화면 안으로 스크롤해 보여준다 */
+  function mzReveal(el){
+    if (!el) return;
+    try {
+      var r = el.getBoundingClientRect(), H = VH();
+      if (r.width < 2 && r.height < 2) return;
+      var hdr = document.querySelector('.top');
+      var hh = (hdr && !isFs()) ? Math.round(hdr.getBoundingClientRect().height || 0) : 0;
+      if (r.top >= hh - 2 && r.bottom <= H - 2) return;
+      var top = Math.max(0, Math.round(window.scrollY + r.top - (hh + 8)));
+      if (mzReduced()) window.scrollTo(0, top);
+      else window.scrollTo({ top: top, behavior: 'smooth' });
+    } catch (e) {}
+  }
   function mzVib(){ try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} }
   function mzDock(which, el, zone){
     mzVib(); mzHide();
@@ -6534,7 +6734,7 @@ ready(function(){
   function initMapResize(){
     if (!mapbox || mapbox.querySelector(':scope > .hyb-rs')) return;
     var hd = document.createElement('div'); hd.className = 'hyb-rs'; hd.id = 'mapRs'; hd.setAttribute('aria-hidden', 'true');
-    hd.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 7 7 19M19 13l-6 6"/></svg>';
+    hd.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 4 4 20M20 10.5 10.5 20M20 17 17 20"/></svg>';
     mapbox.appendChild(hd);
     var dragging = false, pid = null, sx = 0, sy = 0, sw0 = 0, sh0 = 0;
     function down(e){
@@ -6584,6 +6784,46 @@ ready(function(){
     try { new MutationObserver(function(){ if (!isFs() && mapSize && !mapbox.style.width){ mapboxRestore(); mapboxNudge(); } }).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
   }
 
+  /* [2026-12-29] 지도 좌하단 전체화면 토글 버튼 — 우하단 // 리사이즈와 반대편 · 자동 숨김(ux-idle)과 함께 사라짐 */
+  /* [2026-12-29] 전체화면에서 지도 좌하단 전체화면 버튼을 범례(좌하단)·하단 독 위로 비켜 앉힌다 */
+  function mapFsBtnPos(){
+    var b = document.getElementById('mapFsBtn'); if (!b) return;
+    var fs = root.classList.contains('ux-fs');
+    /* 전체화면에서는 다른 패널·범례 위에 뜨도록 body(또는 가로 회전 landWrap)로 옮긴다 — 일반 모드에서는 지도(#mapbox) 안으로 복귀 */
+    var host = fs ? (isLand() ? (document.getElementById('landWrap') || body) : body) : mapbox;
+    if (host && b.parentNode !== host){ try { host.appendChild(b); } catch (e) {} }
+    if (!fs){ b.style.removeProperty('--fsbtn-b'); return; }
+    var H = VH(), top = 0;
+    try {
+      if (legendOn && legendEl && getComputedStyle(legendEl).display !== 'none'){
+        var r = stageRect(legendEl);
+        if (r && r.height > 4 && r.width > 4 && r.left < 140 && r.top > 40) top = r.top;
+      }
+    } catch (e) {}
+    var bottom = top > 0 ? Math.round(H - top + 8) : Math.round(H - stageLimits().b + 4);
+    b.style.setProperty('--fsbtn-b', bottom + 'px');
+  }
+  function initMapFsBtn(){
+    if (!mapbox || mapbox.querySelector(':scope > #mapFsBtn')) return;
+    var fb = document.createElement('button'); fb.type = 'button'; fb.id = 'mapFsBtn'; fb.className = 'map-fs-btn';
+    fb.setAttribute('aria-label', '전체 화면으로 크게 보기'); fb.title = '전체 화면';
+    fb.innerHTML = '<svg class="ic-fs-in" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 9.5v-5h5M19.5 9.5v-5h-5M4.5 14.5v5h5M19.5 14.5v5h-5"/></svg>' +
+                   '<svg class="ic-fs-out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 4.5v5h-5M14.5 4.5v5h5M9.5 19.5v-5h-5M14.5 19.5v-5h5"/></svg>';
+    mapbox.appendChild(fb);
+    fb.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+    fb.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var inFs = root.classList.contains('ux-fs');
+      try { clickHidden(inFs ? 'uxClose' : 'uxFs'); } catch (er) {}
+      try { if (!inFs && window.__romeFsLock) window.__romeFsLock(); } catch (er) {}
+      try { if (inFs && window.__romeFsUnlock) window.__romeFsUnlock(); } catch (er) {}
+      try { syncCapFit(); } catch (er) {}
+      try { mapFsBtnPos(); } catch (er) {}
+    });
+    try { syncCapFit(); } catch (e) {}
+    try { mapFsBtnPos(); } catch (e) {}
+  }
+
   /* ───── 시작 ───── */
   try { mapboxRestore(); } catch (e) {}
   var savedLang = 'ko';
@@ -6592,6 +6832,7 @@ ready(function(){
   syncFlowMode();
   applyFontScale(false);
   root.classList.toggle('tl-float', tlFloat);
+  try { setDescOp(descOp, false); setDescFold(descFold, false); } catch (e) {}
   body.classList.toggle('dock-top', !!dockTop && !isFs());
   setLang(savedLang, false);
   applyTl(); applyVoc();
@@ -8505,7 +8746,7 @@ function initResize(){
   RS_SPEC.forEach(function(sp){
     var el = $(sp.sel); if (!el || el.querySelector(':scope > .hyb-rs')) return;
     var hd = doc.createElement('div'); hd.className = 'hyb-rs'; hd.setAttribute('aria-hidden', 'true');
-    hd.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 7 7 19M19 13l-6 6"/></svg>';
+    hd.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 4 4 20M20 10.5 10.5 20M20 17 17 20"/></svg>';
     el.appendChild(hd);
     var dragging = false, pid = null, sx = 0, sy = 0, sw = 0, sh = 0, sw0 = 0, sh0 = 0;
     function rsDown(e){
@@ -8587,7 +8828,7 @@ function initLockGuard(){
 }
 function resetWindows(){
   try {
-    [K.size, 'usannote_pos_timeline_v1', 'usannote_pos_vocab_v1', 'usannote_pos_toggles_v2', 'usannote_pos_legend_v1', 'usannote_pos_desc_v1', 'usannote_roman_desc_v1', 'usannote_rome_lg_free_v1', 'usannote_rome_tl_float_v1', 'usannote_gv2_win_v1', 'usannote_rome_panwin_v1'].forEach(function(k){ localStorage.removeItem(k); });
+    [K.size, 'usannote_pos_timeline_v1', 'usannote_pos_vocab_v1', 'usannote_pos_toggles_v2', 'usannote_pos_legend_v1', 'usannote_pos_desc_v1', 'usannote_roman_desc_v1', 'usannote_roman_desc_op_v1', 'usannote_roman_desc_fold_v1', 'usannote_rome_lg_free_v1', 'usannote_rome_tl_float_v1', 'usannote_gv2_win_v1', 'usannote_rome_panwin_v1'].forEach(function(k){ localStorage.removeItem(k); });
   } catch (e) {}
   sizes = {};
   ['#vocPanel', '#timelinePanel', '#legend', '#tgPill', '.side'].forEach(function(s){
@@ -9131,6 +9372,113 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   }
   wait();
   window.addEventListener('load', function(){ setTimeout(function(){ if (!doc.getElementById('hybHdr3d')){ tries = 0; wait(); } }, 150); });
+})();
+</script>
+<script id="fs-orientation-lock-js">
+/* ═══ 2026-12-29 전체화면 진입 = 바로 가로(landscape) · 종료 = unlock ═══
+   · screen.orientation.lock('landscape') 를 전체화면 진입(사용자 제스처) 직후 시도.
+   · 미지원/거부(데스크톱·iOS Safari)면 터치 기기가 세로일 때 기존 CSS 90° 회전(#uxRot)으로 자연스럽게 가로 전체화면 유지. */
+(function(){
+  var doc = document, root = doc.documentElement;
+  function o(){ try { return screen.orientation || screen.mozOrientation || screen.msOrientation; } catch (e) { return null; } }
+  function lockLand(){
+    try { var so = o(); if (so && typeof so.lock === 'function'){ var p = so.lock('landscape'); if (p && p.catch) p.catch(function(){}); return true; } } catch (e) {}
+    return false;
+  }
+  function unlockLand(){ try { var so = o(); if (so && typeof so.unlock === 'function') so.unlock(); } catch (e) {} }
+  window.__romeFsLock = lockLand; window.__romeFsUnlock = unlockLand;
+  function touchPortrait(){ try { return (navigator.maxTouchPoints || 0) > 0 && window.innerWidth < 960 && window.innerHeight > window.innerWidth; } catch (e) { return false; } }
+  var prevFs = false, t1 = 0, t2 = 0, t3 = 0, triedCss = false;
+  function onFs(){
+    var fs = root.classList.contains('ux-fs');
+    if (fs === prevFs) return; prevFs = fs;
+    clearTimeout(t1); clearTimeout(t2); clearTimeout(t3);
+    if (fs){
+      triedCss = false;
+      lockLand();
+      t1 = setTimeout(lockLand, 120);
+      t2 = setTimeout(lockLand, 420);
+      /* lock 이 없는/거부되는 브라우저: 터치 세로 화면이면 CSS 90° 회전 폴백 */
+      t3 = setTimeout(function(){
+        if (!root.classList.contains('ux-fs') || root.classList.contains('ux-land') || triedCss) return;
+        var so = o();
+        if (so && typeof so.lock === 'function') return;   /* lock 을 시도한 브라우저는 OS 회전에 맡긴다 */
+        if (!touchPortrait()) return;
+        triedCss = true;
+        try { var r = doc.getElementById('uxRot'); if (r) r.click(); } catch (e) {}
+      }, 520);
+    } else {
+      unlockLand();
+    }
+  }
+  try { new MutationObserver(onFs).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+})();
+</script>
+<script id="word-hold-lookup-js">
+/* ═══ 2026-12-29 안드로이드 길게 누르기 단어 조회 ═══
+   · 380ms 가만히 >8px 이내: 그 자리의 단어만 우리 사전 팝업(__romeLookupAt)으로 띄운다 (OS 선택 핸들·번역 툴바 차단).
+   · 380ms 전에 8px 넘게 움직이면 즉시 취소 — 페이지 스크롤·카드 드래그는 그대로. */
+(function(){
+  var doc = document, HOLD = 380, TOL = 8;
+  var st = null, timer = 0, guardUntil = 0;
+  function wordAt(x, y){
+    var node = null, off = 0, rng = null;
+    try {
+      if (doc.caretRangeFromPoint){ rng = doc.caretRangeFromPoint(x, y); if (rng){ node = rng.startContainer; off = rng.startOffset; } }
+      else if (doc.caretPositionFromPoint){ var p = doc.caretPositionFromPoint(x, y); if (p){ node = p.offsetNode; off = p.offset; } }
+    } catch (e) {}
+    if (!node || node.nodeType !== 3) return null;
+    var s = node.nodeValue || ''; if (!s) return null;
+    var isW = function(c){ return /[0-9A-Za-z\u00C0-\u024F\uAC00-\uD7A3\u3131-\u318E]/.test(c); };
+    var a = Math.min(off, s.length), b = Math.min(off, s.length);
+    if (a >= s.length || !isW(s.charAt(a))){ if (a > 0 && isW(s.charAt(a - 1))) a = a - 1; else b = Math.min(s.length, a + 1); }
+    while (a > 0 && isW(s.charAt(a - 1))) a--;
+    while (b < s.length && isW(s.charAt(b))) b++;
+    var word = s.slice(a, b);
+    if (!word || word.length > 24) return null;
+    var wr = null;
+    try { var r = doc.createRange(); r.setStart(node, a); r.setEnd(node, b); wr = r.getBoundingClientRect(); } catch (e) {}
+    if (!wr || (!wr.width && !wr.height)) wr = { left: x, top: y, right: x, bottom: y, width: 0, height: 0 };
+    return { word: word, rect: wr };
+  }
+  function cancel(){ clearTimeout(timer); timer = 0; st = null; }
+  function inCardText(t){
+    if (!t || !t.closest) return false;
+    if (!t.closest('#card')) return false;
+    if (t.closest('button, a, input, select, textarea, .pinbar, .sel-pop, .gold-pop, .hyb-rs')) return false;
+    return true;
+  }
+  doc.addEventListener('pointerdown', function(e){
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!inCardText(e.target)) return;
+    cancel();
+    st = { id: e.pointerId, x: e.clientX, y: e.clientY, fired: false };
+    var sx = e.clientX, sy = e.clientY;
+    timer = setTimeout(function(){
+      timer = 0;
+      if (!st) return;
+      var hit = wordAt(sx, sy);
+      if (!hit){ st = null; return; }
+      st.fired = true; guardUntil = Date.now() + 600;
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch (er) {}
+      try { if (window.__romeLookupAt) window.__romeLookupAt(hit.word, hit.rect); } catch (er) {}
+    }, HOLD);
+  }, true);
+  doc.addEventListener('pointermove', function(e){
+    if (!st || e.pointerId !== st.id) return;
+    if (Math.sqrt((e.clientX - st.x) * (e.clientX - st.x) + (e.clientY - st.y) * (e.clientY - st.y)) > TOL) cancel();
+  }, true);
+  doc.addEventListener('pointerup', function(e){
+    if (st && e.pointerId === st.id){ var fired = st.fired; cancel(); if (fired){ try { e.preventDefault(); } catch (er) {} } }
+  }, true);
+  doc.addEventListener('pointercancel', function(e){ if (st && e.pointerId === st.id) cancel(); }, true);
+  doc.addEventListener('click', function(e){
+    if (Date.now() < guardUntil && inCardText(e.target)){ e.preventDefault(); e.stopPropagation(); guardUntil = 0; }
+  }, true);
+  doc.addEventListener('contextmenu', function(e){
+    if (inCardText(e.target)){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  doc.addEventListener('selectstart', function(e){ if (inCardText(e.target)) e.preventDefault(); }, true);
 })();
 </script>
 </body>
