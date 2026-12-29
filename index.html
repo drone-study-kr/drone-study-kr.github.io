@@ -3040,6 +3040,8 @@ html body footer#astraFooter .ft-sns a.ft-sns-a svg{ width:17px!important; heigh
 html body footer#astraFooter .ft-sns a.ft-sns-a.sns-th svg,
 html body footer#astraFooter .ft-sns a.ft-sns-a.sns-x svg{ width:15px!important; height:15px!important; }
 html body footer#astraFooter .ft-report-anchor{ display:none!important; }
+/* 플로팅 ↑ — 푸터가 보이는 순간 숨김(푸터 SNS·저작권 가림 방지) */
+html.usn-footer-near #toTopBtn.astra-top.on{ opacity:0!important; visibility:hidden!important; transform:translateY(8px)!important; pointer-events:none!important; }
 @media (min-width:640px){
   html body footer#astraFooter .ft-row{ gap:10px; }
   html body footer#astraFooter .ft-acts{ flex:0 0 auto; gap:6px; }
@@ -10182,6 +10184,25 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
     var a = D.getElementById('ftAddLbl'); if (a) a.textContent = f.add;
     var b = D.getElementById('ftShareLbl'); if (b) b.textContent = f.share;
     var g = D.querySelector('footer#astraFooter .ft-acts'); if (g) g.setAttribute('aria-label', f.acts);
+  }
+
+  /* ── 플로팅 ↑: 푸터 액션 줄·저작권과 겹치면 숨김 ── */
+  var ftEl = D.getElementById('astraFooter'), ttBtn = D.getElementById('toTopBtn');
+  if (ftEl && ttBtn){
+    var ftNear = function(){
+      try {
+        var br = ttBtn.getBoundingClientRect(), hit = false;
+        var tgs = ftEl.querySelectorAll('.ft-band, .ft-copy');
+        for (var i=0;i<tgs.length;i++){
+          var tr = tgs[i].getBoundingClientRect();
+          if (tr.width && br.right > tr.left && br.left < tr.right && br.bottom > tr.top && br.top < tr.bottom){ hit = true; break; }
+        }
+        D.documentElement.classList.toggle('usn-footer-near', hit);
+      } catch(e){}
+    };
+    W.addEventListener('scroll', ftNear, { passive:true });
+    W.addEventListener('resize', ftNear);
+    ftNear();
   }
 
   function syncAll(lang){
