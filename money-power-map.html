@@ -985,6 +985,55 @@ html.hyb-lite[data-hyb-theme]:not([data-hyb-theme="navy"]) .dock{ box-shadow:0 -
 body > section.usnpp[id]{ width:calc(100% - 20px) !important; margin-left:auto !important; margin-right:auto !important;
   margin-bottom:calc(var(--dockh, 150px) + env(safe-area-inset-bottom, 0px) + 30px) !important; }
 </style>
+<style id="patch-1229-mp-css">
+/* ══════════════════════════════════════════════════════════════════
+   2026-12-29 — 돈의 권력 이동사(lite) 호환 적용: 로마 1편 완성 UI 중 lite 구조에서 가능한 조각만
+   · 범례 = 지도(#mapbox) 부속 고정 스트립(폭 일치·아래 모서리 17px) + ▼/▲ 토글
+   · 지도 좌하단 [ ] 전체화면 버튼(이 페이지의 자체 전체화면 #expandBtn/#fsClose 위임) · 38px 글래스
+   · 스티키 타이틀 헤더 · 워터마크 아이콘·글자 gap 5px
+   ══════════════════════════════════════════════════════════════════ */
+html:not(.legend-off) .stage-col > .legend{
+  position:relative !important; left:auto !important; top:auto !important; right:auto !important; bottom:auto !important;
+  display:flex !important; flex-wrap:wrap; align-items:center; justify-content:center; gap:3px 12px;
+  width:100%; max-width:560px; box-sizing:border-box; margin:-8px auto 0 !important; padding:7px 40px 8px 14px;
+  border-radius:0 0 17px 17px; border:1px solid var(--line); border-top:0; background:rgba(8,17,29,.74);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:0 18px 50px rgba(0,0,0,.45);
+  pointer-events:auto; touch-action:auto; cursor:default; z-index:3; }
+html:not(.legend-off) .stage-col > .legend .li{ font-size:10.5px; line-height:1.3; }
+html:not(.legend-off) .stage-col > .mapbox{ border-bottom-left-radius:0 !important; border-bottom-right-radius:0 !important; }
+html.legend-off .legend{ display:none !important; }
+html[data-hyb-theme] .stage-col > .legend{ background:var(--hb-panel) !important; border-color:var(--hb-line) !important; color:var(--hb-ink); }
+
+#mapFsBtn, #mapLgBtn{ position:absolute; left:10px; bottom:10px; width:38px; height:38px; z-index:13; display:flex; align-items:center; justify-content:center;
+  box-sizing:border-box; padding:0; margin:0; border-radius:11px; border:1px solid rgba(220,232,248,.30);
+  background:rgba(10,22,42,.62); color:#eef5fd; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  box-shadow:0 4px 12px rgba(0,0,0,.35); cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:opacity .28s ease, color .15s ease, border-color .15s ease; }
+#mapFsBtn svg, #mapLgBtn svg{ position:static !important; inset:auto !important; width:18px; height:18px; display:block; flex:0 0 18px; margin:auto;
+  fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+#mapLgBtn{ left:54px; }
+#mapLgBtn svg{ fill:currentColor; stroke:none; }
+#mapLgBtn .lg-ic-up{ display:none; }
+html.legend-off #mapLgBtn .lg-ic-down{ display:none; }
+html.legend-off #mapLgBtn .lg-ic-up{ display:block; }
+#mapFsBtn:active, #mapLgBtn:active{ color:#FFD43B; border-color:rgba(244,201,93,.85); }
+#mapLgBtn[aria-pressed="true"]{ color:#FFD43B; border-color:rgba(244,201,93,.55); }
+#mapFsBtn .ic-fs-out{ display:none; }
+body.fs-open #mapFsBtn .ic-fs-in{ display:none; }
+body.fs-open #mapFsBtn .ic-fs-out{ display:block; }
+body.fs-open #mapLgBtn{ display:none !important; }
+body.fs-open #mapFsBtn{ z-index:60; }
+
+/* 스티키 타이틀 헤더 */
+html, body{ overflow-x:clip !important; }
+html:not(.ux-fs) .top{ position:sticky !important; top:0 !important; z-index:160 !important;
+  background:var(--hb-hdr, rgba(10,22,42,.92)) !important; -webkit-backdrop-filter:blur(10px) !important; backdrop-filter:blur(10px) !important;
+  border-bottom:1px solid rgba(220,232,248,.16) !important; }
+
+/* 워터마크 — 아이콘·글자 분리 */
+#mapbox .wm{ display:inline-flex !important; align-items:center !important; gap:5px !important; }
+
+</style>
 </head>
 <body>
 <div class="app">
@@ -3371,5 +3420,70 @@ if (doc.readyState === 'complete') setTimeout(boot, 60);
 else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 })();
 </script>
+
+<script id="map-tap-guard-js">
+/* ═══ 2026-12-29 스티어링: 빈 지도(세로 일반 모드) 1탭 = 전체화면 진입 금지 ═══
+   · assets/map-ux.js(defer)의 '지도(#mapbox) 빈 곳 클릭 = 전체화면' 핸들러보다 먼저(window 캡처) 가로채
+     일반 모드(!ux-fs)에서는 그 클릭을 삼킨다 — 아무 동작도 하지 않는다(재생 토글도 넣지 않음).
+   · 전체화면 진입은 명시적 [ ] 버튼(#mapFsBtn) 전용. 핀·버튼·리사이즈 핸들·범례 등은 그대로 통과,
+     핀치·휠 확대·드래그(전체화면 안)도 그대로. 전체화면 안 탭 동작은 map-ux 기존 규칙 유지. */
+(function(){
+  var doc = document, root = doc.documentElement;
+  var EXCLUDE = '.pin, .hit, .relic, .vz-card, button, a, input, select, textarea, label, [role="button"], [role="slider"], .gpin, .gpin-lbl, .globe-overlay, #viewSwitch, .zoom-gauge, .eraTag, .wm, .globe-status, .gold-pop, .sel-pop, .ux-pop, .hyb-rs, #hybSet, #mapFsBtn, #mapLgBtn, #mapRs, .mz-edge, .mz-home, .gv-edge, .gv-chip, #tgPill, #zoomGauge';
+  window.addEventListener('click', function(ev){
+    if (root.classList.contains('ux-fs') || doc.fullscreenElement || doc.body.classList.contains('fs-open')) return;   /* 전체화면 안 = 기존 map-ux 동작 */
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (!t.closest('#mapbox')) return;
+    if (t.closest(EXCLUDE)) return;
+    ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+  }, true);
+})();
+</script>
+
+<script id="mp-ui-js">
+(function(){
+  var doc = document, root = doc.documentElement;
+  var LS_LG_ON = 'usannote_moneypower_legend_on';
+  var mapbox = doc.getElementById('mapbox'); if (!mapbox) return;
+  var legendOn = true;
+  try { legendOn = localStorage.getItem(LS_LG_ON) !== '0'; } catch (e) {}
+  function applyLegend(on, save){
+    legendOn = !!on; root.classList.toggle('legend-off', !legendOn);
+    var b = doc.getElementById('mapLgBtn');
+    if (b){ b.setAttribute('aria-pressed', legendOn ? 'true' : 'false'); var lab = legendOn ? '범례 숨기기' : '범례 표시'; b.setAttribute('aria-label', lab); b.title = lab; }
+    if (save){ try { localStorage.setItem(LS_LG_ON, legendOn ? '1' : '0'); } catch (e) {} }
+  }
+  function init(){
+    if (!mapbox.querySelector(':scope > #mapFsBtn')){
+      var fb = doc.createElement('button'); fb.type = 'button'; fb.id = 'mapFsBtn'; fb.className = 'map-fs-btn';
+      fb.setAttribute('aria-label', '전체 화면으로 크게 보기'); fb.title = '전체 화면';
+      fb.innerHTML = '<svg class="ic-fs-in" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 9.5v-5h5M19.5 9.5v-5h-5M4.5 14.5v5h5M19.5 14.5v5h-5"/></svg>' +
+                     '<svg class="ic-fs-out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 4.5v5h-5M14.5 4.5v5h5M9.5 19.5v-5h-5M14.5 19.5v-5h5"/></svg>';
+      mapbox.appendChild(fb);
+      fb.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      fb.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        var fs = doc.body.classList.contains('fs-open');
+        var tgt = doc.getElementById(fs ? 'fsClose' : 'expandBtn');
+        if (tgt) tgt.click();
+        fb.setAttribute('aria-label', fs ? '전체 화면으로 크게 보기' : '전체 화면 닫기');
+      });
+    }
+    if (!mapbox.querySelector(':scope > #mapLgBtn')){
+      var lb = doc.createElement('button'); lb.type = 'button'; lb.id = 'mapLgBtn'; lb.className = 'map-lg-btn';
+      lb.innerHTML = '<svg class="lg-ic-down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.4 8.2h13.2L12 16.6z"/></svg>' +
+                     '<svg class="lg-ic-up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.4 15.8h13.2L12 7.4z"/></svg>';
+      mapbox.appendChild(lb);
+      lb.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      lb.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); applyLegend(!legendOn, true); });
+    }
+    applyLegend(legendOn, false);
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+  setTimeout(init, 300);
+})();
+</script>
+
 </body>
 </html>
