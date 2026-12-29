@@ -3263,6 +3263,63 @@ html[data-theme="dark"] body .card.acc.c34[data-bm="bible-map"] .c34-thumb > img
   }
 }
 </style>
+<style id="usan-card-bc-compact-1229">
+/* ═══════════════════════════════════════════════════════════════════════════
+   2026-12-29 밤 (index.html only) — 메인 카드 BC 연도 칩 축소 + 썸네일 확대
+   ① KO 연도 칩: 'BC 509 ~ 476' 컴팩트 균일 폭(--rc-ko)
+   ② 하단 [4색 간트|▶|열기] 바: 연도 칩과 같은 폭 · 좌우 끝선 수직 일치 (간트↓ · ▶·열기 유지)
+   ③ KO 썸네일 4:3 확대: 84×63 (≤380 76×57 · ≥640 104×78 · ≥900 112×84) · 카드 높이 79px
+   EN/JA/ZH 연도 칩·바·썸네일은 기존 그대로 (넘침 0)
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{ --rc-ko:96px; --rc-ko-g:23px; --rc-ko-p:29px; --rc-ko-o:44px; }
+@media (max-width:380px){ :root{ --rc-ko:88px; --rc-ko-g:21px; --rc-ko-p:26px; --rc-ko-o:41px; } }
+@media (min-width:640px){ :root{ --rc-ko:104px; --rc-ko-g:26px; --rc-ko-p:30px; --rc-ko-o:48px; } }
+
+/* ① KO 연도 칩 — 컴팩트 균일 폭 */
+html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
+  width:var(--rc-ko)!important; min-width:var(--rc-ko)!important; max-width:var(--rc-ko)!important;
+  padding-left:4px!important; padding-right:4px!important; letter-spacing:-.005em!important;
+  font-variant-numeric:tabular-nums; white-space:nowrap!important; overflow:hidden!important; text-overflow:ellipsis!important;
+}
+/* ② 하단 3분할 액션 바 — 위 연도 칩과 같은 폭(var(--rc-ko)) · 좌우 끝선 수직 일치 */
+html[data-lang="ko"] body .card.acc.c34 .c34-sub{
+  grid-template-columns:minmax(0,1fr) var(--rc-ko-g) var(--rc-ko-p) var(--rc-ko-o)!important;
+}
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .acc-more{
+  width:var(--rc-ko-g)!important; min-width:var(--rc-ko-g)!important; max-width:var(--rc-ko-g)!important;
+}
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-3d{
+  width:var(--rc-ko-p)!important; min-width:var(--rc-ko-p)!important; max-width:var(--rc-ko-p)!important;
+}
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{
+  width:var(--rc-ko-o)!important; min-width:var(--rc-ko-o)!important; max-width:var(--rc-ko-o)!important;
+}
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .sig{ padding-right:1px; }
+
+/* ③ KO 카드 썸네일 4:3 확대 + 카드 높이 79px (8 + 63 + 6 + 2) */
+html[data-lang="ko"] body .card.acc.c34{
+  grid-template-columns:84px minmax(0,1fr); column-gap:8px;
+  padding-top:8px!important; padding-bottom:6px!important;
+}
+html[data-lang="ko"] body .card.acc.c34 > .c34-thumb{ width:84px; height:63px; border-radius:11px; }
+/* 제목 줄은 썸네일 윗선, 액션 바는 썸네일 아랫선에 나란히 */
+html[data-lang="ko"] body .card.acc.c34 > .c34-head{ align-self:start; }
+html[data-lang="ko"] body .card.acc.c34 > .c34-sub{ align-self:end; }
+/* 기본(navy) 테마 — 썸네일이 좌측 5px 주제 바를 덮지 않도록 좌측 패딩 확보(11px = 바 5 + 여백 6) */
+html[data-theme="navy"][data-lang="ko"] body .card.acc.c34{ padding-left:11px!important; }
+@media (max-width:380px){
+  html[data-lang="ko"] body .card.acc.c34{ grid-template-columns:76px minmax(0,1fr); column-gap:8px; }
+  html[data-lang="ko"] body .card.acc.c34 > .c34-thumb{ width:76px; height:57px; border-radius:10px; }
+}
+@media (min-width:640px){
+  html[data-lang="ko"] body .card.acc.c34{ grid-template-columns:104px minmax(0,1fr); column-gap:12px; padding-top:10px!important; padding-bottom:8px!important; }
+  html[data-lang="ko"] body .card.acc.c34 > .c34-thumb{ width:104px; height:78px; border-radius:12px; }
+}
+@media (min-width:900px){
+  html[data-lang="ko"] body .card.acc.c34{ grid-template-columns:112px minmax(0,1fr); column-gap:14px; }
+  html[data-lang="ko"] body .card.acc.c34 > .c34-thumb{ width:112px; height:84px; border-radius:13px; }
+}
+</style>
 </head>
 <body>
 
@@ -10163,7 +10220,8 @@ html[data-theme="dark"] body .card.acc.c34[data-bm="bible-map"] .c34-thumb > img
 
   /* ── ⑤ 한국어 연도 표기 (KO만) ── */
   function koYear(src){
-    /* 2026-12-29: '전승'·'서기' 생략 — 기원전 2333년 ~ 1953년 / 기원전 509년 ~ 476년 (연도 칩 슬림화 · 전승 안내는 지도 내부 해설에 유지) */
+    /* 2026-12-29 밤: BC 표기 단축 + 군더더기 제거 — BC 509 ~ 476 / BC 3500 ~ 1200 / BC 2333 ~ 1953 / BC 2000 ~ 60 / 1453 ~ 17세기 / 1095 ~ 1291 / 1914 ~ 1919 / 1939 ~ 1945
+       ('전승'·'서기'·'년' 생략, 끝 연도의 BC/AD도 생략 — 전승 안내는 지도 내부 해설에 유지) */
     var s = String(src || '').replace(/—/g, '~').trim();
     if (s.indexOf('전승 ') === 0) s = s.slice(3);
     var parts = s.split('~');
@@ -10171,11 +10229,8 @@ html[data-theme="dark"] body .card.acc.c34[data-bm="bible-map"] .c34-thumb > img
     function parse(p){ var m = p.trim().match(/^(BC|AD)\s+(\d+)(C)?$/); return m ? {era:m[1], num:m[2], c:!!m[3]} : null; }
     var a = parse(parts[0]), b = parse(parts[1]);
     if (!a || !b) return src;
-    function seg(x, first){
-      var t = x.c ? (x.num + '세기') : (x.num + '년');
-      return (first && x.era === 'BC' ? '기원전 ' : '') + t;
-    }
-    return seg(a, true) + ' ~ ' + seg(b, false);
+    function seg(x){ return x.c ? (x.num + '세기') : x.num; }
+    return (a.era === 'BC' ? 'BC ' : '') + seg(a) + ' ~ ' + seg(b);
   }
   function applyKoYears(lang){
     var hy = D.getElementById('heroYear');
