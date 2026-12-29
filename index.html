@@ -1629,8 +1629,8 @@ html:not([data-lang="ko"]) .mp-title{white-space:normal;overflow:visible;text-ov
 .mp-x:hover{background:rgba(255,255,255,.17)}
 .mp-frame{position:relative;height:218px;border-radius:14px;overflow:hidden;border:1.5px solid rgba(217,177,84,.65);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.45);background:#091729}
 .mp-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 22%}
-.mp-badge{position:absolute;left:8px;top:8px;font-size:10px;font-weight:800;line-height:1.3;color:#FDE7A2;background:rgba(10,20,36,.82);border:1px solid rgba(217,177,84,.55);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;pointer-events:none}
-.mp-lang{position:absolute;right:8px;top:8px;font-size:10px;font-weight:800;line-height:1.3;color:#0E1E36;background:rgba(244,201,93,.94);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;pointer-events:none;white-space:nowrap}
+.mp-badge{font-size:10px;font-weight:800;line-height:1.3;color:#FDE7A2;background:rgba(10,20,36,.82);border:1px solid rgba(217,177,84,.55);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;pointer-events:none;white-space:nowrap}
+.mp-lang{font-size:10px;font-weight:800;line-height:1.3;color:#0E1E36;background:rgba(244,201,93,.94);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;pointer-events:none;white-space:nowrap}
 /* 📊 연도 게이지 + 4구간표 (2026-12-27 승인 시안) */
 .mp-gauge{margin-top:11px;padding:11px 11px 10px;border-radius:12px;border:1px solid rgba(217,177,84,.28);background:rgba(7,16,31,.55)}
 .mp-gauge[hidden]{display:none}
@@ -1791,10 +1791,10 @@ html:not([data-lang="ko"]) .brandtop .amb-pill{letter-spacing:0;font-size:10px;p
 .mp-frame .mp-im{pointer-events:none}
 .mp-frame .mp-im-b{opacity:0}
 .mp-frame .mp-badge,.mp-frame .mp-lang,.mp-frame .mp-live,.mp-frame .mp-cap{z-index:4}
-.mp-live{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;line-height:1.3;color:#FDE7A2;background:rgba(10,20,36,.82);border:1px solid rgba(217,177,84,.55);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;pointer-events:none}
+.mp-live{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;line-height:1.3;color:#FDE7A2;background:rgba(10,20,36,.82);border:1px solid rgba(217,177,84,.55);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;pointer-events:none;white-space:nowrap}
 .mp-live i{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#F4C95D;animation:mpPulse 1.4s ease-in-out infinite}
 @keyframes mpPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.72)}}
-.mp-cap{position:absolute;right:8px;bottom:8px;max-width:62%;font-size:10px;font-weight:800;line-height:1.3;color:#0E1E36;background:rgba(244,201,93,.94);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.mp-cap{max-width:62%;font-size:10px;font-weight:800;line-height:1.3;color:#0E1E36;background:rgba(244,201,93,.94);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .mp-cap:empty{display:none}
 .mp-cap.is-swap{animation:mpCapIn .34s ease}
 @keyframes mpCapIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -2246,10 +2246,29 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
 <style id="usan-preview-video-1229">
 /* 2026-12-29: 미리보기 팝업 60초 3D 하이라이트(<video>) + '한눈에 보는 흐름' 4색 게이지 양방향 싱크
    · 모달 열 때만 video.src 지정(preload="none") · 닫으면 pause+리셋 · 시대 줄 탭 → currentTime 점프 */
-.mp-frame .mp-vid{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center center;z-index:3;opacity:0;pointer-events:none;background:#050b16;transition:opacity .28s ease}
+/* 2026-12-29: 열자마자 2D 이미지/포스터 깜빡임 0 — mp-hasvid 즉시 #050b16 + 스피너, loadeddata/canplay에 180ms 페이드인 */
+.mp-media{position:relative}
+.mp-topbar,.mp-subbar{position:absolute;left:8px;right:8px;z-index:4;display:flex;align-items:center;justify-content:flex-end;gap:6px;pointer-events:none}
+.mp-topbar{top:8px}
+.mp-subbar{bottom:8px}
+.mp-topbar .mp-badge,.mp-subbar .mp-live{margin-right:auto}
+.mp-frame .mp-vid{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center center;z-index:3;opacity:0;pointer-events:none;background:#050b16;transition:opacity .18s ease}
 #mapPreviewModal.mp-hasvid .mp-frame{box-sizing:content-box;width:calc(100% - 3px);height:auto;aspect-ratio:16/9;background:#050b16}
-#mapPreviewModal.mp-hasvid .mp-vid{opacity:1}
-#mapPreviewModal.mp-hasvid .mp-frame .mp-im{opacity:0!important}
+#mapPreviewModal.mp-hasvid.mp-vid-ready .mp-vid{opacity:1}
+#mapPreviewModal.mp-hasvid .mp-frame .mp-im{opacity:0!important;visibility:hidden!important;transition:none!important}
+/* 프레임 로딩(스켈레톤) — 첫 프레임 준비 전에만 보이는 은은한 골드 스피너 */
+.mp-load{position:absolute;inset:0;z-index:2;display:none;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(217,177,84,.09),rgba(5,11,22,0) 64%)}
+.mp-load i{width:26px;height:26px;border-radius:50%;border:2.5px solid rgba(244,201,93,.20);border-top-color:#F4C95D;animation:mpSpin .85s linear infinite}
+@keyframes mpSpin{to{transform:rotate(360deg)}}
+#mapPreviewModal.mp-hasvid:not(.mp-vid-ready) .mp-load{display:flex}
+/* 영상 모드: 상단·하단 배지가 영상 위를 덮지 않고 프레임 위·아래 슬림 1줄 바에 놓임 (자막 겹침 0px) */
+#mapPreviewModal.mp-hasvid .mp-media{display:flex;flex-direction:column}
+#mapPreviewModal.mp-hasvid .mp-topbar,#mapPreviewModal.mp-hasvid .mp-subbar{position:static;left:auto;right:auto;top:auto;bottom:auto}
+#mapPreviewModal.mp-hasvid .mp-topbar{margin:0 0 6px;padding:0 2px;min-height:21px}
+#mapPreviewModal.mp-hasvid .mp-subbar{margin:6px 0 0;min-height:26px;padding:2px 8px;box-sizing:border-box;border-radius:9px;background:rgba(7,16,31,.62);border:1px solid rgba(217,177,84,.26)}
+#mapPreviewModal.mp-hasvid .mp-subbar .mp-live{background:none;border:0;padding:0;color:#FDE7A2;letter-spacing:0}
+#mapPreviewModal.mp-hasvid .mp-subbar .mp-cap{padding:2px 7px;max-width:58%}
+#mapPreviewModal.mp-hasvid .mp-gauge{margin-top:8px}
 #mapPreviewModal.mp-sync .mp-g-bar{overflow:visible}
 #mapPreviewModal.mp-sync .mp-g-seg:first-child{border-radius:999px 0 0 999px}
 #mapPreviewModal.mp-sync .mp-g-seg:last-child{border-radius:0 999px 999px 0}
@@ -2262,7 +2281,7 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
 #mapPreviewModal.mp-sync .mp-g-rows.is-sync .mp-g-row{cursor:pointer;border-radius:8px;padding:5px 4px;margin:-2px -4px;-webkit-tap-highlight-color:transparent}
 #mapPreviewModal.mp-sync .mp-g-rows.is-sync .mp-g-row:hover{background:rgba(244,201,93,.10)}
 #mapPreviewModal.mp-sync .mp-g-rows.is-sync .mp-g-row:focus-visible{outline:2px solid #F2C94C;outline-offset:1px}
-@media (prefers-reduced-motion:reduce){.mp-frame .mp-vid{transition:none}}
+@media (prefers-reduced-motion:reduce){.mp-frame .mp-vid{transition:none}.mp-load i{animation:none}}
 </style>
 </head>
 <body>
@@ -3890,14 +3909,21 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
       </div>
       <button type="button" class="mp-x" id="mpCloseX" aria-label="닫기">×</button>
     </div>
-    <div class="mp-frame" id="mpFrame">
-      <img id="mpImg" class="mp-im mp-im-a" alt="" decoding="async">
-      <img id="mpImgB" class="mp-im mp-im-b" alt="" aria-hidden="true" decoding="async">
-      <video class="mp-vid" id="mpVideo" muted autoplay loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
-      <span class="mp-live" id="mpLive"><i aria-hidden="true"></i><span id="mpLiveTxt">자동 재생</span></span>
-      <span class="mp-cap" id="mpCap" aria-hidden="true"></span>
-      <span class="mp-badge" id="mpBadge">전체 영토 미리보기</span>
-      <span class="mp-lang" id="mpLang">🌐 5개국어</span>
+    <div class="mp-media" id="mpMedia">
+      <div class="mp-topbar">
+        <span class="mp-badge" id="mpBadge">전체 영토 미리보기</span>
+        <span class="mp-lang" id="mpLang">🌐 5개국어</span>
+      </div>
+      <div class="mp-frame" id="mpFrame">
+        <img id="mpImg" class="mp-im mp-im-a" alt="" decoding="async">
+        <img id="mpImgB" class="mp-im mp-im-b" alt="" aria-hidden="true" decoding="async">
+        <video class="mp-vid" id="mpVideo" muted autoplay loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+        <span class="mp-load" id="mpLoad" aria-hidden="true"><i></i></span>
+      </div>
+      <div class="mp-subbar">
+        <span class="mp-live" id="mpLive"><i aria-hidden="true"></i><span id="mpLiveTxt">자동 재생</span></span>
+        <span class="mp-cap" id="mpCap" aria-hidden="true"></span>
+      </div>
     </div>
     <div class="mp-gauge" id="mpGauge"></div>
     <div class="mp-actions">
@@ -5201,8 +5227,11 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
     if (mpImgBEl) mpImgBEl.addEventListener('error', function(){ this.style.visibility = 'hidden'; });
     /* ── 🎞 2026-12-29: 60초 3D 하이라이트 영상 + 연표 양방향 싱크 이벤트 ── */
     if (mpVidEl){
-      mpVidEl.addEventListener('playing', function(){ if (MP_SYNC_STATE.on){ mpModal.classList.add('mp-hasvid'); mpSyncKick(); } });
-      mpVidEl.addEventListener('play', mpSyncKick);
+      mpVidEl.addEventListener('loadeddata', mpVidReady);
+      mpVidEl.addEventListener('canplay', mpVidReady);
+      mpVidEl.addEventListener('loadedmetadata', mpVidRate);
+      mpVidEl.addEventListener('playing', function(){ if (MP_SYNC_STATE.on){ mpModal.classList.add('mp-hasvid'); mpVidReady(); mpVidRate(); mpSyncKick(); } });
+      mpVidEl.addEventListener('play', function(){ mpVidRate(); mpSyncKick(); });
       mpVidEl.addEventListener('timeupdate', function(){ if (MP_SYNC_STATE.on) mpGaugeSyncTime(mpVidEl.currentTime || 0); });
       mpVidEl.addEventListener('seeked', function(){ if (MP_SYNC_STATE.on){ mpGaugeSyncTime(mpVidEl.currentTime || 0); mpSyncKick(); } });
       mpVidEl.addEventListener('error', function(){ mpVideoFallback(); });
@@ -5329,7 +5358,20 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
       var p = mpVidEl.play();
       if (p && p.catch) p.catch(function(){});
     }
+    mpVidRate();
     mpSyncKick();
+  }
+  /* 3D 하이라이트 기본 배속 1.25× — src 변경/load()가 playbackRate를 1.0으로 되돌리므로 defaultPlaybackRate까지 지정하고 loadedmetadata·play 직후마다 재적용 */
+  var MP_VIDEO_RATE = 1.25;
+  function mpVidRate(){
+    if (!mpVidEl) return;
+    try { if (mpVidEl.defaultPlaybackRate !== MP_VIDEO_RATE) mpVidEl.defaultPlaybackRate = MP_VIDEO_RATE; } catch(e){}
+    try { if (mpVidEl.playbackRate !== MP_VIDEO_RATE) mpVidEl.playbackRate = MP_VIDEO_RATE; } catch(e){}
+  }
+  /* 첫 프레임(loadeddata/canplay) 준비 순간에만 영상 페이드인 — 그 전엔 #050b16 + 스피너 */
+  function mpVidReady(){
+    if (!mpModal || !MP_SYNC_STATE.on || mpModal.hidden) return;
+    mpModal.classList.add('mp-vid-ready');
   }
   function mpVideoStop(reset){
     if (MP_SYNC_STATE.raf){ cancelAnimationFrame(MP_SYNC_STATE.raf); MP_SYNC_STATE.raf = 0; }
@@ -5337,11 +5379,11 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
       try { mpVidEl.pause(); } catch(e){}
       if (reset){
         try { mpVidEl.currentTime = 0; } catch(e){}
-        try { mpVidEl.removeAttribute('src'); mpVidEl.removeAttribute('data-slug'); mpVidEl.load(); } catch(e){}
+        try { mpVidEl.removeAttribute('src'); mpVidEl.removeAttribute('poster'); mpVidEl.removeAttribute('data-slug'); mpVidEl.load(); } catch(e){}
       }
     }
     MP_SYNC_STATE.on = false; MP_SYNC_STATE.slug = ''; MP_SYNC_STATE.segs = null; MP_SYNC_STATE.curSeg = -1; MP_SYNC_STATE.lastSec = -1;
-    if (mpModal) mpModal.classList.remove('mp-hasvid', 'mp-sync');
+    if (mpModal) mpModal.classList.remove('mp-hasvid', 'mp-sync', 'mp-vid-ready');
     if (mpGaugeEl){
       var r = mpGaugeEl.querySelector('.mp-g-rows');
       if (r) r.classList.remove('is-sync');
@@ -5370,22 +5412,32 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
     if (rows) rows.classList.add('is-sync');
     mpModal.classList.add('mp-sync');
     mpSyncMarkRows();
+    mpModal.classList.remove('mp-vid-ready');
+    try { mpVidEl.defaultPlaybackRate = MP_VIDEO_RATE; mpVidEl.playbackRate = MP_VIDEO_RATE; } catch(e){}
     if (mpVidEl.getAttribute('data-slug') !== slug){
       mpVidEl.setAttribute('data-slug', slug);
-      mpVidEl.setAttribute('poster', 'img/maps/preview-' + slug + '.webp');
+      /* poster(2D 웹폰)를 두지 않는다 — 첫 프레임 전 2D 깜빡임의 원인 */
+      mpVidEl.removeAttribute('poster');
       mpVidEl.muted = true;
       mpVidEl.src = MP_VIDEO_BASE + slug + '.mp4';
       try { mpVidEl.load(); } catch(e){}
     } else {
       try { mpVidEl.currentTime = 0; } catch(e){}
     }
+    mpVidRate();
     mpModal.classList.add('mp-hasvid');
     mpGaugeSyncTime(0);
     try {
       mpVidEl.muted = true;
       var p = mpVidEl.play();
+      if (p && p.then) p.then(function(){ mpVidRate(); }).catch(function(){});
       if (p && p.catch) p.catch(function(){ /* 자동재생 차단 시에도 시대 줄 클릭으로 점프·재생 가능 */ });
     } catch(e){}
+    mpVidRate();
+    /* 이미 디코딩된 프레임이 있는 경우(캐시 재열기)에도 한 프레임 뒤에 페이드인 */
+    if (mpVidEl.readyState >= 2){
+      requestAnimationFrame(function(){ mpVidReady(); });
+    }
     mpSyncKick();
     return true;
   }
