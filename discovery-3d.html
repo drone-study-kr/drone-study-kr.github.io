@@ -15,15 +15,51 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 #msg label{border:1px solid #e9bd6c;border-radius:6px;padding:12px 22px;color:#e9bd6c;cursor:pointer}
 #msg input{position:absolute;opacity:0;width:1px;height:1px}
 #msg input:focus-visible+span{outline:2px solid #fff;outline-offset:6px}
-/* 2026-12-29 · 5개국어 전환(KO·EN·JA·简·繁) — 기존 자막|클린 과 같은 결의 보조 세그먼트. player.css 뒤에 오지 않으므로 선택자를 더 구체적으로 */
-.u3d-lang{flex:none;display:inline-flex;border:1px solid var(--u3d-line);border-radius:12px;background:var(--u3d-navy);overflow:hidden;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.u3d-lang .u3d-seg{min-width:38px;min-height:var(--u3d-touch);padding:0 9px;font-size:12.5px;letter-spacing:.01em}
-.u3d-lang .u3d-seg[data-lang^="zh"]{font-size:13px}
+/* 2026-12-29 · 5개국어 전환 — 🌐 지구본 아이콘 1개 + 플로팅 드롭다운 (우산노트 헤더 결: 실버 헤어라인 · 네이비 유리 · 금빛 점) */
+.u3d-langwrap{position:relative;flex:0 0 auto;flex-shrink:0}
+.u3d-langbtn{
+  box-sizing:content-box;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:var(--u3d-touch);min-width:var(--u3d-touch);height:var(--u3d-touch);padding:0;margin:0;
+  border:1px solid rgba(220,232,248,.30);border-radius:12px;
+  background:rgba(14,30,54,.72);color:#f3efe4;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 8px rgba(0,0,0,.22);
+  cursor:pointer;transition:border-color .15s,color .15s,background .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.u3d-langbtn .u3d-globe{display:block;flex:0 0 auto;width:20px;height:20px}
+.u3d-langbtn:hover{border-color:var(--u3d-gold);color:#ffe9a8}
+.u3d-langbtn[aria-expanded="true"]{border-color:var(--u3d-gold);color:var(--u3d-gold);background:rgba(14,30,54,.9)}
+.u3d-langmenu{
+  pointer-events:auto;position:absolute;top:calc(100% + 7px);right:0;z-index:80;
+  min-width:150px;padding:5px;display:flex;flex-direction:column;gap:1px;
+  border:1px solid rgba(233,189,108,.46);border-radius:14px;
+  background:rgba(14,30,54,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 14px 34px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:u3dLangIn .16s ease;
+}
+.u3d-langmenu[hidden]{display:none}
+@keyframes u3dLangIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.u3d-langmenu{animation:none}}
+.u3d-langitem{
+  display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:0 12px 0 11px;margin:0;
+  border:0;border-radius:9px;background:transparent;color:#d8d1c1;
+  font:inherit;font-size:13.5px;font-weight:700;letter-spacing:.01em;line-height:1;white-space:nowrap;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .12s,color .12s;
+}
+.u3d-langitem .u3d-dot{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:transparent;transition:background .15s,box-shadow .15s}
+.u3d-langitem[aria-checked="true"]{color:var(--u3d-gold);font-weight:800}
+.u3d-langitem[aria-checked="true"] .u3d-dot{background:var(--u3d-gold);box-shadow:0 0 6px rgba(244,201,93,.7)}
+.u3d-langitem:hover,.u3d-langitem:active{background:rgba(244,201,93,.10);color:#ffe9a8}
 @media (max-width:640px){
-  .u3d-top{flex-wrap:wrap;row-gap:5px}
-  .u3d-lang{order:9;flex:0 0 auto;margin:0 auto}
-  .u3d-lang .u3d-seg{min-width:36px;padding:0 8px;font-size:12px}
-  .u3d-lang .u3d-seg[data-lang^="zh"]{font-size:12.5px}
+  /* 한 줄 헤더 유지: 390px에서도 제목·🌐·자막|클린이 한 줄에 — EN·JA 제목까지 잘림 0으로 맞추는 압축 */
+  #u3d-ui .u3d-top{gap:5px}
+  #u3d-ui .u3d-back{padding:0 7px}
+  #u3d-ui .u3d-seg{min-width:42px;padding:0 8px}
+  html[lang="en"] .u3d-back{font-size:11.5px;padding:0 8px}
+  .u3d-langmenu{min-width:142px}
+  .u3d-langitem{min-height:42px;font-size:13px}
 }
 </style>
 <meta name="color-scheme" content="dark">
@@ -1108,12 +1144,17 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
       <h1 class="u3d-title">대항해시대 3D</h1>
       <span class="u3d-sub">1415 — 1600</span>
     </div>
-    <div class="u3d-lang" id="u3dLang" role="group" aria-label="언어 / Language">
-      <button type="button" class="u3d-seg" data-lang="ko" lang="ko" title="한국어" aria-pressed="true">KO</button>
-      <button type="button" class="u3d-seg" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
-      <button type="button" class="u3d-seg" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
-      <button type="button" class="u3d-seg" data-lang="zh-cn" lang="zh-CN" title="简体中文" aria-pressed="false">简</button>
-      <button type="button" class="u3d-seg" data-lang="zh-tw" lang="zh-TW" title="繁體中文" aria-pressed="false">繁</button>
+    <div class="u3d-langwrap" id="u3dLangWrap">
+      <button type="button" class="u3d-langbtn" id="u3dLangBtn" aria-haspopup="true" aria-expanded="false" aria-controls="u3dLangMenu" aria-label="언어 선택" title="언어 선택">
+        <svg class="u3d-globe" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+      </button>
+      <div class="u3d-langmenu" id="u3dLangMenu" role="menu" aria-label="언어 선택" hidden>
+        <button type="button" class="u3d-langitem" role="menuitemradio" data-lang="ko" lang="ko" aria-checked="true"><span class="u3d-dot" aria-hidden="true"></span>한국어</button>
+        <button type="button" class="u3d-langitem" role="menuitemradio" data-lang="en" lang="en" aria-checked="false"><span class="u3d-dot" aria-hidden="true"></span>English</button>
+        <button type="button" class="u3d-langitem" role="menuitemradio" data-lang="ja" lang="ja" aria-checked="false"><span class="u3d-dot" aria-hidden="true"></span>日本語</button>
+        <button type="button" class="u3d-langitem" role="menuitemradio" data-lang="zh-cn" lang="zh-CN" aria-checked="false"><span class="u3d-dot" aria-hidden="true"></span>简体中文</button>
+        <button type="button" class="u3d-langitem" role="menuitemradio" data-lang="zh-tw" lang="zh-TW" aria-checked="false"><span class="u3d-dot" aria-hidden="true"></span>繁體中文</button>
+      </div>
     </div>
     <div class="u3d-mode" role="group" aria-label="표시 모드">
       <button type="button" class="u3d-seg" id="u3dSubsBtn" aria-pressed="true" title="자막 화면 (C)">자막</button>
@@ -1134,17 +1175,17 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/player.js"></script>
 <script>
-/* 2026-12-29 · 대항해시대 3D 전용 5개국어 스위처 (KO·EN·JA·简·繁)
+/* 2026-12-29 · 대항해시대 3D 전용 5개국어 스위처 (KO·EN·JA·简·繁) — 🌐 지구본 아이콘 1개 + 플로팅 드롭다운
    · ?lang=ko|en|ja|zh-cn|zh-tw → discovery-timeline-v2[.<lang>].json 으로 리로드 (player.css/player.js 공용 파일은 건드리지 않음)
    · 현재 재생 시각(t)과 화면 모드(클린 포함)를 그대로 유지 → player.js 의 u3d_resume 이 이어재생 */
 (function(){
   var L=['ko','en','ja','zh-cn','zh-tw'];
   var META={
-    ko:{doc:'대항해시대 3D — 우산노트',h1:'대항해시대 3D',back:'← 우산노트',al:'대항해시대 3D 지구본',home:'우산노트 홈으로',store:'ko'},
-    en:{doc:'Age of Discovery 3D — Usan Note',h1:'Age of Discovery 3D',back:'← Usan Note',al:'Age of Discovery 3D globe',home:'Usan Note home',store:'en'},
-    ja:{doc:'大航海時代 3D — ウサンノート',h1:'大航海時代 3D',back:'← ウサンノート',al:'大航海時代 3D 地球儀',home:'ウサンノート ホームへ',store:'ja'},
-    'zh-cn':{doc:'大航海时代 3D — 雨伞笔记',h1:'大航海时代 3D',back:'← 雨伞笔记',al:'大航海时代 3D 地球仪',home:'雨伞笔记 首页',store:'zh-CN'},
-    'zh-tw':{doc:'大航海時代 3D — 雨傘筆記',h1:'大航海時代 3D',back:'← 雨傘筆記',al:'大航海時代 3D 地球儀',home:'雨傘筆記 首頁',store:'zh-TW'}
+    ko:{doc:'대항해시대 3D — 우산노트',h1:'대항해시대 3D',back:'← 우산노트',al:'대항해시대 3D 지구본',home:'우산노트 홈으로',lang:'언어 선택',store:'ko'},
+    en:{doc:'Age of Discovery 3D — Usan Note',h1:'Age of Discovery 3D',back:'← Usan Note',al:'Age of Discovery 3D globe',home:'Usan Note home',lang:'Language',store:'en'},
+    ja:{doc:'大航海時代 3D — ウサンノート',h1:'大航海時代 3D',back:'← ウサンノート',al:'大航海時代 3D 地球儀',home:'ウサンノート ホームへ',lang:'言語',store:'ja'},
+    'zh-cn':{doc:'大航海时代 3D — 雨伞笔记',h1:'大航海时代 3D',back:'← 雨伞笔记',al:'大航海时代 3D 地球仪',home:'雨伞笔记 首页',lang:'语言',store:'zh-CN'},
+    'zh-tw':{doc:'大航海時代 3D — 雨傘筆記',h1:'大航海時代 3D',back:'← 雨傘筆記',al:'大航海時代 3D 地球儀',home:'雨傘筆記 首頁',lang:'語言',store:'zh-TW'}
   };
   var qs=new URLSearchParams(location.search);
   var cur=String(qs.get('lang')||'ko').toLowerCase();if(L.indexOf(cur)<0)cur='ko';
@@ -1157,12 +1198,24 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
     if(bk){bk.textContent=m.back;bk.setAttribute('aria-label',m.home);}
     if(cv)cv.setAttribute('aria-label',m.al);
   }
-  var grp=document.getElementById('u3dLang');if(!grp)return;
-  var btns=grp.querySelectorAll('button[data-lang]');
-  for(var i=0;i<btns.length;i++)btns[i].setAttribute('aria-pressed',btns[i].getAttribute('data-lang')===cur?'true':'false');
-  grp.addEventListener('click',function(e){
-    var b=e.target&&e.target.closest?e.target.closest('button[data-lang]'):null;if(!b)return;
-    var l=b.getAttribute('data-lang');if(l===cur)return;
+  var wrap=document.getElementById('u3dLangWrap'),btn=document.getElementById('u3dLangBtn'),menu=document.getElementById('u3dLangMenu');
+  if(!wrap||!btn||!menu)return;
+  var items=menu.querySelectorAll('button[data-lang]');
+  btn.setAttribute('aria-label',m.lang);btn.setAttribute('title',m.lang);menu.setAttribute('aria-label',m.lang);
+  function setOpen(open){menu.hidden=!open;btn.setAttribute('aria-expanded',open?'true':'false');}
+  for(var i=0;i<items.length;i++)items[i].setAttribute('aria-checked',items[i].getAttribute('data-lang')===cur?'true':'false');
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=menu.hidden?true:false;
+    setOpen(open);
+    if(open){var a=menu.querySelector('button[aria-checked="true"]')||items[0];if(a)try{a.focus({preventScroll:true});}catch(err){a.focus();}}
+  });
+  var navving=false;
+  menu.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('button[data-lang]'):null;if(!b||navving)return;
+    var l=b.getAttribute('data-lang');
+    if(l===cur){setOpen(false);btn.focus();return;}
+    navving=true;
     try{localStorage.setItem('usan_lang',META[l].store);}catch(err){}
     var u=new URL(location.href);
     if(l==='ko')u.searchParams.delete('lang');else u.searchParams.set('lang',l);
@@ -1171,6 +1224,35 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
     try{sessionStorage.setItem('u3d_resume','1');}catch(err){}
     location.href=u.href;
   });
+  document.addEventListener('click',function(e){
+    if(menu.hidden||wrap.contains(e.target))return;
+    e.stopPropagation();e.preventDefault();setOpen(false);
+  },true);
+  wrap.addEventListener('keydown',function(e){
+    if(menu.hidden)return;
+    if(e.key==='Escape'){e.preventDefault();setOpen(false);btn.focus();return;}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      var list=Array.prototype.slice.call(items),i=list.indexOf(document.activeElement);
+      if(i<0)i=e.key==='ArrowDown'?-1:0;
+      var n=(i+(e.key==='ArrowDown'?1:-1)+list.length)%list.length;
+      e.preventDefault();list[n].focus();
+    }
+  });
+  /* 제목이 한 줄 자리를 넘으면 글자만 살짝 줄여 말줄임(…) 없이 다 보이게 (모바일 EN·JA) — 폰트 로드 후 재계산 */
+  var fitting=false;
+  function fitTitle(){
+    if(fitting)return;fitting=true;
+    try{
+      var t=document.querySelector('.u3d-title');if(!t)return;
+      t.style.fontSize='';
+      var fs=parseFloat(getComputedStyle(t).fontSize)||15.5,guard=0;
+      while(t.scrollWidth>t.clientWidth+0.5&&fs>11.5&&guard++<24){fs-=0.5;t.style.fontSize=fs+'px';}
+    }finally{fitting=false;}
+  }
+  fitTitle();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);
+  addEventListener('load',fitTitle);addEventListener('resize',fitTitle);
+  setTimeout(fitTitle,400);setTimeout(fitTitle,1400);
 })();
 </script>
 </body>
