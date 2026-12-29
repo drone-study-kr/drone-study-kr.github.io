@@ -1,0 +1,8994 @@
+{
+ "version": "1.0",
+ "lang": "ko",
+ "meta": {
+  "series": "USANNOTE 3D 역사 지도",
+  "episode": "돈의 권력 이동사 (BC 600 — 2026)",
+  "fps": 30,
+  "brand": "USANNOTE"
+ },
+ "theme": {
+  "capital": [28.04, 38.49],
+  "figure": 1.12,
+  "fonts": {
+   "serif": "Hahmlet",
+   "sans": "Pretendard"
+  },
+  "groups": {
+   "rome1": [
+    "r_italia",
+    "r_sicily",
+    "r_sardinia",
+    "r_corsica"
+   ],
+   "rome2": [
+    "r_italia",
+    "r_sicily",
+    "r_sardinia",
+    "r_corsica",
+    "r_italia_n",
+    "r_hispania",
+    "r_baleares"
+   ],
+   "rome3": [
+    "r_italia",
+    "r_sicily",
+    "r_sardinia",
+    "r_corsica",
+    "r_italia_n",
+    "r_hispania",
+    "r_baleares",
+    "r_lusitania",
+    "r_gallia_n",
+    "r_gallia_s",
+    "r_belgica",
+    "r_raetia",
+    "r_noricum",
+    "r_pannonia",
+    "r_dalmacia",
+    "r_moesia",
+    "r_thracia",
+    "r_achaea",
+    "r_crete",
+    "r_anatolia",
+    "r_cyprus",
+    "r_syria",
+    "r_aegyptus",
+    "r_cyrenaica",
+    "r_africa",
+    "r_numidia",
+    "r_mauretania",
+    "r_britannia"
+   ],
+   "rome4": [
+    "r_italia",
+    "r_sicily",
+    "r_sardinia",
+    "r_corsica",
+    "r_italia_n",
+    "r_hispania",
+    "r_baleares",
+    "r_lusitania",
+    "r_gallia_n",
+    "r_gallia_s",
+    "r_belgica",
+    "r_raetia",
+    "r_noricum",
+    "r_pannonia",
+    "r_dalmacia",
+    "r_moesia",
+    "r_thracia",
+    "r_achaea",
+    "r_crete",
+    "r_anatolia",
+    "r_cyprus",
+    "r_syria",
+    "r_aegyptus",
+    "r_cyrenaica",
+    "r_africa",
+    "r_numidia",
+    "r_mauretania",
+    "r_britannia",
+    "r_dacia",
+    "r_arabia"
+   ],
+   "euro": [
+    "m_deu",
+    "m_fra",
+    "m_ita",
+    "m_esp",
+    "m_por",
+    "m_nld",
+    "m_bel",
+    "m_lux",
+    "m_aut",
+    "m_irl",
+    "m_fin"
+   ],
+   "allies": [
+    "fra",
+    "bel",
+    "ita",
+    "rus",
+    "ger",
+    "silpom",
+    "posen",
+    "upsil",
+    "eprus",
+    "memel",
+    "als",
+    "nschl",
+    "eupen",
+    "aut",
+    "hun",
+    "jap"
+   ],
+   "asia5": [
+    "m_jpn",
+    "m_kor",
+    "m_sgp",
+    "m_hkg",
+    "m_chn"
+   ],
+   "crisis97": [
+    "m_tha",
+    "m_idn",
+    "m_kor",
+    "m_mys"
+   ]
+  },
+  "hubs": {
+   "dover": {
+    "name": "dover",
+    "at": [1.42, 50.93]
+   },
+   "sardis": {
+    "name": "sardis",
+    "at": [28.04, 38.49]
+   },
+   "athens": {
+    "name": "athens",
+    "at": [23.73, 37.98]
+   },
+   "rome": {
+    "name": "rome",
+    "at": [12.5, 41.9]
+   },
+   "constantinople": {
+    "name": "constantinople",
+    "at": [28.98, 41.01]
+   },
+   "alexandria": {
+    "name": "alexandria",
+    "at": [29.9, 31.2]
+   },
+   "susa": {
+    "name": "susa",
+    "at": [48.25, 32.19]
+   },
+   "rinan": {
+    "name": "rinan",
+    "at": [107.5, 16.9]
+   },
+   "changan": {
+    "name": "changan",
+    "at": [108.94, 34.34]
+   },
+   "chengdu": {
+    "name": "chengdu",
+    "at": [104.07, 30.66]
+   },
+   "shangdu": {
+    "name": "shangdu",
+    "at": [116.18, 42.36]
+   },
+   "venice": {
+    "name": "venice",
+    "at": [12.34, 45.44]
+   },
+   "florence": {
+    "name": "florence",
+    "at": [11.25, 43.77]
+   },
+   "augsburg": {
+    "name": "augsburg",
+    "at": [10.9, 48.37]
+   },
+   "frankfurt": {
+    "name": "frankfurt",
+    "at": [8.68, 50.11]
+   },
+   "antwerp": {
+    "name": "antwerp",
+    "at": [4.4, 51.22]
+   },
+   "amsterdam": {
+    "name": "amsterdam",
+    "at": [4.9, 52.37]
+   },
+   "london": {
+    "name": "london",
+    "at": [-0.12, 51.5]
+   },
+   "newyork": {
+    "name": "newyork",
+    "at": [-74.0, 40.71]
+   },
+   "bretton": {
+    "name": "bretton",
+    "at": [-71.44, 44.26]
+   },
+   "washington": {
+    "name": "washington",
+    "at": [-77.04, 38.9]
+   },
+   "tokyo": {
+    "name": "tokyo",
+    "at": [139.77, 35.68]
+   },
+   "seoul": {
+    "name": "seoul",
+    "at": [126.98, 37.57]
+   },
+   "shanghai": {
+    "name": "shanghai",
+    "at": [121.47, 31.23]
+   },
+   "hongkong": {
+    "name": "hongkong",
+    "at": [114.17, 22.3]
+   },
+   "singapore": {
+    "name": "singapore",
+    "at": [103.85, 1.29]
+   },
+   "potosi": {
+    "name": "potosi",
+    "at": [-65.75, -19.58]
+   },
+   "callao": {
+    "name": "callao",
+    "at": [-77.15, -12.05]
+   },
+   "panama": {
+    "name": "panama",
+    "at": [-79.5, 8.95]
+   },
+   "havana": {
+    "name": "havana",
+    "at": [-82.35, 23.15]
+   },
+   "seville": {
+    "name": "seville",
+    "at": [-5.99, 37.39]
+   },
+   "acapulco": {
+    "name": "acapulco",
+    "at": [-99.9, 16.85]
+   },
+   "manila": {
+    "name": "manila",
+    "at": [120.98, 14.6]
+   },
+   "fujian": {
+    "name": "fujian",
+    "at": [118.1, 24.4]
+   },
+   "beijing": {
+    "name": "beijing",
+    "at": [116.4, 39.9]
+   },
+   "banten": {
+    "name": "banten",
+    "at": [106.1, -5.95]
+   },
+   "paris": {
+    "name": "paris",
+    "at": [2.35, 48.86]
+   },
+   "riyadh": {
+    "name": "riyadh",
+    "at": [46.7, 24.7]
+   },
+   "bangkok": {
+    "name": "bangkok",
+    "at": [100.5, 13.75]
+   },
+   "jakarta": {
+    "name": "jakarta",
+    "at": [106.83, -6.2]
+   },
+   "samarkand": {
+    "name": "samarkand",
+    "at": [66.97, 39.65]
+   }
+  },
+  "anchors": {
+   "min": 4,
+   "far": 12,
+   "near": 20,
+   "alpha": 0.5,
+   "gap": 66
+  },
+  "states": {
+   "pow": {
+    "c0": [0.05, 0.031, 0.007],
+    "c1": [0.108, 0.069, 0.016],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [2.2, 1.35, 0.35],
+    "line": [0.98, 0.8, 0.44, 0.85],
+    "nat": "n14"
+   },
+   "link": {
+    "c0": [0.004, 0.029, 0.021],
+    "c1": [0.01, 0.064, 0.044],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [0.4, 1.7, 1.0],
+    "line": [0.36, 0.86, 0.62, 0.8],
+    "nat": "n14"
+   },
+   "crisis": {
+    "c0": [0.048, 0.006, 0.007],
+    "c1": [0.1, 0.015, 0.013],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [2.4, 0.42, 0.16],
+    "line": [0.96, 0.4, 0.32, 0.8],
+    "nat": "n14"
+   },
+   "worn": {
+    "c0": [0.034, 0.026, 0.017],
+    "c1": [0.07, 0.054, 0.036],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [1.4, 0.6, 0.3],
+    "line": [0.62, 0.52, 0.38, 0.7],
+    "nat": "n14",
+    "mottle": 0.9
+   },
+   "ash": {
+    "c0": [0.018, 0.02, 0.025],
+    "c1": [0.05, 0.053, 0.06],
+    "mix": 0.55,
+    "alpha": 0.86,
+    "hot": [2.0, 0.6, 0.2],
+    "line": [0.36, 0.37, 0.4, 0.55],
+    "nat": "n14",
+    "mottle": 1,
+    "ash": 1
+   }
+  },
+  "powers": {
+   "lydia": {
+    "c0": [0.06, 0.036, 0.008],
+    "c1": [0.15, 0.094, 0.02],
+    "hot": [2.0, 1.2, 0.3],
+    "alpha": 1
+   },
+   "persia": {
+    "c0": [0.036, 0.014, 0.036],
+    "c1": [0.078, 0.032, 0.074],
+    "hot": [1.3, 0.6, 1.2],
+    "alpha": 0.85
+   },
+   "athens": {
+    "c0": [0.006, 0.032, 0.03],
+    "c1": [0.014, 0.078, 0.07],
+    "hot": [0.4, 1.5, 1.2],
+    "alpha": 1
+   },
+   "han": {
+    "c0": [0.04, 0.02, 0.008],
+    "c1": [0.092, 0.046, 0.018],
+    "hot": [1.4, 0.8, 0.3],
+    "alpha": 0.8
+   },
+   "tang": {
+    "c0": [0.046, 0.026, 0.008],
+    "c1": [0.11, 0.062, 0.018],
+    "hot": [1.6, 0.9, 0.3],
+    "alpha": 0.9
+   },
+   "song": {
+    "c0": [0.006, 0.034, 0.024],
+    "c1": [0.016, 0.082, 0.056],
+    "hot": [0.4, 1.5, 0.9],
+    "alpha": 0.9
+   },
+   "abbas": {
+    "c0": [0.01, 0.028, 0.036],
+    "c1": [0.022, 0.062, 0.078],
+    "hot": [0.4, 1.1, 1.4],
+    "alpha": 0.75
+   },
+   "byz": {
+    "c0": [0.036, 0.014, 0.036],
+    "c1": [0.078, 0.032, 0.074],
+    "hot": [1.3, 0.6, 1.2],
+    "alpha": 0.85
+   },
+   "italy": {
+    "c0": [0.06, 0.036, 0.008],
+    "c1": [0.15, 0.094, 0.02],
+    "hot": [2.0, 1.2, 0.3],
+    "alpha": 1
+   },
+   "mongol": {
+    "c0": [0.01, 0.028, 0.036],
+    "c1": [0.024, 0.066, 0.08],
+    "hot": [0.4, 1.1, 1.4],
+    "alpha": 0.85
+   },
+   "ming": {
+    "c0": [0.046, 0.02, 0.008],
+    "c1": [0.105, 0.046, 0.018],
+    "hot": [1.6, 0.8, 0.3],
+    "alpha": 0.85
+   }
+  }
+ },
+ "colors": {
+  "gold": [1, 0.8, 0.36],
+  "emerald": [0.3, 1, 0.68],
+  "silver": [0.8, 0.9, 1]
+ },
+ "hook": {
+  "dur": 4.6,
+  "gold": 0.5,
+  "shots": [
+   {
+    "t": [0, 0.85],
+    "year": -600,
+    "label": "BC 600",
+    "text": {
+     "ko": "돈이 태어난 도시, 사르디스",
+     "en": "Sardis, where money was born"
+    },
+    "set": {
+     "neutral": [
+      "usa"
+     ]
+    },
+    "cam": [
+     [28.2, 37.9, 0.17, 34, -4],
+     [28.2, 38.0, 0.145, 35, -2]
+    ],
+    "actors": [
+     {
+      "type": "beacon",
+      "at": [28.04, 38.49],
+      "t": [-3],
+      "h": 330,
+      "out": 9
+     },
+     {
+      "type": "mint",
+      "at": [28.04, 38.49],
+      "t": [-1.6, 2],
+      "n": 16,
+      "r": 200,
+      "size": 52,
+      "out": 9
+     },
+     {
+      "type": "spot",
+      "at": [28.04, 38.49],
+      "t": [-3, 4],
+      "r": 26,
+      "out": 9
+     }
+    ]
+   },
+   {
+    "t": [0.85, 1.7],
+    "year": 1609,
+    "label": "1609",
+    "text": {
+     "ko": "바다를 산 암스테르담",
+     "en": "Amsterdam buys the sea"
+    },
+    "set": {
+     "pow": [
+      "net"
+     ]
+    },
+    "cam": [
+     [20, 20, 1.62, 16, 0],
+     [16, 24, 1.5, 17, 0]
+    ],
+    "actors": [
+     {
+      "type": "flow",
+      "lanes": [
+       "amsterdam_dover",
+       "dover_banten",
+       "antwerp_amsterdam",
+       "seville_dover",
+       "dover_antwerp",
+       "havana_seville"
+      ],
+      "t": [0, 1],
+      "lit": true,
+      "out": 12,
+      "ring": false,
+      "chain": false
+     },
+     {
+      "type": "beacon",
+      "at": [4.9, 52.37],
+      "t": [-3],
+      "h": 320,
+      "out": 9
+     }
+    ]
+   },
+   {
+    "t": [1.7, 2.55],
+    "year": 1944,
+    "label": "1944",
+    "text": {
+     "ko": "세계를 묶은 브레턴우즈",
+     "en": "Bretton Woods ties the world"
+    },
+    "set": {
+     "pow": [
+      "usa"
+     ]
+    },
+    "cam": [
+     [-58, 41, 1.15, 18, 0],
+     [-56, 41, 1.05, 19, 1]
+    ],
+    "actors": [
+     {
+      "type": "flow",
+      "lanes": [
+       "london_dover",
+       "dover_newyork",
+       "cable",
+       "newyork_bretton"
+      ],
+      "t": [0, 1],
+      "lit": true,
+      "out": 12,
+      "ring": false,
+      "chain": false
+     },
+     {
+      "type": "beacon",
+      "at": [-71.44, 44.26],
+      "t": [-3],
+      "h": 380,
+      "width": 8,
+      "out": 9
+     }
+    ]
+   },
+   {
+    "t": [2.55, 4.6],
+    "year": 2026,
+    "label": "2026",
+    "text": {
+     "ko": "돈의 왕좌는 한곳에 머문 적이 없다",
+     "en": "The throne of money has never stood still"
+    },
+    "set": {
+     "link": [
+      "m_jpn",
+      "m_kor",
+      "m_chn",
+      "m_sgp"
+     ]
+    },
+    "cam": [
+     [100, 26, 1.75, 14, 0],
+     [88, 26, 2.15, 12, 0]
+    ],
+    "actors": [
+     {
+      "type": "flow",
+      "lanes": [
+       "silkroad",
+       "constantinople_venice",
+       "athens_rome",
+       "sardis_athens",
+       "dover_singapore",
+       "singapore_hongkong",
+       "hongkong_shanghai",
+       "shanghai_tokyo",
+       "amsterdam_dover",
+       "dover_banten",
+       "london_dover",
+       "dover_newyork"
+      ],
+      "t": [0, 1],
+      "lit": true,
+      "out": 12,
+      "ring": false,
+      "chain": false
+     },
+     {
+      "type": "flow",
+      "lanes": [
+       "newyork_tokyo",
+       "singapore_frankfurt",
+       "hongkong_london",
+       "tokyo_seoul",
+       "seoul_shanghai",
+       "newyork_seoul"
+      ],
+      "t": [0, 1],
+      "lit": true,
+      "out": 12,
+      "ring": false,
+      "chain": false,
+      "lift": 0.09
+     },
+     {
+      "type": "beacon",
+      "at": [114.17, 22.3],
+      "t": [-3],
+      "h": 300,
+      "out": 9
+     },
+     {
+      "type": "beacon",
+      "at": [103.85, 1.29],
+      "t": [-3],
+      "h": 300,
+      "out": 9
+     },
+     {
+      "type": "beacon",
+      "at": [121.47, 31.23],
+      "t": [-3],
+      "h": 300,
+      "out": 9
+     },
+     {
+      "type": "beacon",
+      "at": [139.77, 35.68],
+      "t": [-3],
+      "h": 300,
+      "out": 9
+     },
+     {
+      "type": "beacon",
+      "at": [126.98, 37.57],
+      "t": [-3],
+      "h": 300,
+      "out": 9
+     }
+    ]
+   }
+  ]
+ },
+ "flow_colors": {},
+ "lanes": {
+  "sardis_susa": [
+   [28.04, 38.49],
+   [30.5, 39.0],
+   [33, 39.6],
+   [36.6, 38.9],
+   [40, 37.9],
+   [43.1, 36.3],
+   [44.6, 34.2],
+   [46.6, 32.9],
+   [48.25, 32.19]
+  ],
+  "sardis_athens": [
+   [28.04, 38.49],
+   [27.1, 38.42],
+   [26.0, 38.05],
+   [25.0, 37.7],
+   [24.1, 37.55],
+   [23.73, 37.98]
+  ],
+  "athens_rome": [
+   [23.73, 37.98],
+   [23.45, 37.6],
+   [23.3, 36.7],
+   [22.7, 36.25],
+   [21.2, 36.7],
+   [18.4, 37.4],
+   [16.0, 37.6],
+   [15.62, 38.15],
+   [14.7, 39.5],
+   [12.9, 41.1],
+   [12.28, 41.72],
+   [12.5, 41.9]
+  ],
+  "rome_alexandria": [
+   [12.5, 41.9],
+   [12.25, 41.6],
+   [12.8, 40.8],
+   [14.5, 39.2],
+   [15.62, 38.15],
+   [16.2, 37.3],
+   [20, 35.3],
+   [25, 33.3],
+   [29.9, 31.2]
+  ],
+  "alexandria_rinan": [
+   [29.9, 31.2],
+   [31.2, 30.0],
+   [32.8, 26.1],
+   [34.3, 26.0],
+   [37, 22],
+   [40.4, 16.6],
+   [43.3, 12.6],
+   [48, 12.4],
+   [60, 13],
+   [71, 11.2],
+   [75.6, 9.3],
+   [77.6, 7.3],
+   [80, 5.5],
+   [88, 6],
+   [95, 6.2],
+   [98.4, 4.9],
+   [101.3, 2.6],
+   [103.5, 1.15],
+   [104.7, 2],
+   [106.2, 6],
+   [109.0, 10.6],
+   [109.7, 13],
+   [108.8, 16],
+   [107.5, 16.9]
+  ],
+  "rome_constantinople": [
+   [12.5, 41.9],
+   [14.3, 41.1],
+   [17.95, 40.63],
+   [19.45, 41.3],
+   [21.4, 41.05],
+   [22.94, 40.7],
+   [26, 40.95],
+   [28.98, 41.01]
+  ],
+  "silkroad": [
+   [28.98, 41.01],
+   [33, 40.9],
+   [39.7, 40.7],
+   [44.5, 39.5],
+   [48.5, 37.1],
+   [51.4, 35.7],
+   [58.6, 36.3],
+   [62.2, 37.7],
+   [66.97, 39.65],
+   [71.5, 40.4],
+   [75.99, 39.47],
+   [82, 41.4],
+   [88, 42.7],
+   [94.66, 40.14],
+   [100.4, 38.9],
+   [103.8, 36.06],
+   [108.94, 34.34]
+  ],
+  "changan_chengdu": [
+   [108.94, 34.34],
+   [107, 33.1],
+   [105, 31.8],
+   [104.07, 30.66]
+  ],
+  "changan_shangdu": [
+   [108.94, 34.34],
+   [112.5, 37.9],
+   [114.9, 40.8],
+   [116.18, 42.36]
+  ],
+  "constantinople_venice": [
+   [28.98, 41.01],
+   [27.6, 40.7],
+   [26.2, 40.0],
+   [25.2, 39],
+   [24.3, 37.6],
+   [22.8, 36.25],
+   [21, 36.9],
+   [19.3, 39.4],
+   [18.4, 41],
+   [15.5, 43.1],
+   [13.2, 44.8],
+   [12.34, 45.44]
+  ],
+  "venice_florence": [
+   [12.34, 45.44],
+   [11.7, 44.85],
+   [11.33, 44.45],
+   [11.25, 43.77]
+  ],
+  "florence_london": [
+   [11.25, 43.77],
+   [9.2, 45.46],
+   [7.9, 46.25],
+   [6.2, 46.4],
+   [4.8, 47.4],
+   [2.35, 48.86],
+   [1.6, 50.6],
+   [-0.12, 51.5]
+  ],
+  "florence_rome": [
+   [11.25, 43.77],
+   [11.8, 43.0],
+   [12.5, 41.9]
+  ],
+  "venice_augsburg": [
+   [12.34, 45.44],
+   [11.8, 46.2],
+   [11.4, 47.2],
+   [10.9, 48.37]
+  ],
+  "augsburg_frankfurt": [
+   [10.9, 48.37],
+   [9.9, 49.4],
+   [8.68, 50.11]
+  ],
+  "frankfurt_antwerp": [
+   [8.68, 50.11],
+   [6.96, 50.94],
+   [4.4, 51.22]
+  ],
+  "potosi_callao": [
+   [-65.75, -19.58],
+   [-68.4, -18.7],
+   [-70.5, -18.45],
+   [-72.8, -17.9],
+   [-76.3, -14.4],
+   [-77.15, -12.05]
+  ],
+  "callao_panama": [
+   [-77.15, -12.05],
+   [-80.2, -9],
+   [-81.9, -5],
+   [-81.7, -1.5],
+   [-80.4, 2],
+   [-79.4, 6.2],
+   [-79.5, 8.95]
+  ],
+  "panama_havana": [
+   [-79.5, 8.95],
+   [-79.68, 9.6],
+   [-79.6, 12.5],
+   [-80.5, 16.4],
+   [-83.5, 19.2],
+   [-85.7, 21.6],
+   [-84.6, 23.1],
+   [-82.35, 23.15]
+  ],
+  "havana_seville": [
+   [-82.35, 23.15],
+   [-80.8, 24.0],
+   [-79.75, 25.4],
+   [-79.4, 28],
+   [-75, 31.5],
+   [-60, 35.2],
+   [-40, 36.6],
+   [-30, 36.4],
+   [-18, 36.8],
+   [-9.6, 36.4],
+   [-6.6, 36.65],
+   [-5.99, 37.39]
+  ],
+  "seville_dover": [
+   [-5.99, 37.39],
+   [-6.6, 36.65],
+   [-9.5, 36.6],
+   [-10.3, 41],
+   [-9.9, 43.7],
+   [-6.4, 48.5],
+   [-3, 49.6],
+   [1.42, 50.93]
+  ],
+  "dover_antwerp": [
+   [1.42, 50.93],
+   [1.9, 51.12],
+   [2.7, 51.5],
+   [3.5, 51.45],
+   [4.4, 51.22]
+  ],
+  "callao_acapulco": [
+   [-77.15, -12.05],
+   [-81.5, -6.5],
+   [-83.5, 1],
+   [-91.5, 11],
+   [-99.9, 16.85]
+  ],
+  "acapulco_manila": [
+   [-99.9, 16.85],
+   [-108, 14.5],
+   [-125, 12.5],
+   [-160, 13],
+   [-190, 13.4],
+   [-215, 12.9],
+   [-230, 13.1],
+   [-235.1, 12.85],
+   [-235.7, 12.66],
+   [-236.0, 12.5],
+   [-236.45, 12.82],
+   [-237.15, 13.0],
+   [-238.3, 13.3],
+   [-239.25, 13.65],
+   [-239.5, 14.2],
+   [-239.02, 14.6]
+  ],
+  "manila_fujian": [
+   [120.98, 14.6],
+   [120.4, 14.5],
+   [119.5, 16.2],
+   [118.9, 20],
+   [118.1, 24.4]
+  ],
+  "fujian_beijing": [
+   [118.1, 24.4],
+   [119.3, 26.1],
+   [120.1, 30.2],
+   [119.5, 32.4],
+   [117.3, 34.3],
+   [116.3, 37.4],
+   [116.4, 39.9]
+  ],
+  "antwerp_amsterdam": [
+   [4.4, 51.22],
+   [4.38, 51.55],
+   [4.5, 51.95],
+   [4.72, 52.15],
+   [4.9, 52.37]
+  ],
+  "amsterdam_dover": [
+   [4.9, 52.37],
+   [4.98, 52.62],
+   [4.82, 52.92],
+   [4.45, 52.95],
+   [3.5, 52.3],
+   [2.2, 51.4],
+   [1.42, 50.93]
+  ],
+  "dover_banten": [
+   [1.42, 50.93],
+   [-1.5, 50.1],
+   [-5.9, 48.9],
+   [-10.5, 44],
+   [-12.5, 38],
+   [-15.6, 33.6],
+   [-19.4, 28],
+   [-21.5, 19],
+   [-21.4, 14],
+   [-19.5, 8],
+   [-18, 1],
+   [-22, -8],
+   [-24, -18],
+   [-16, -29],
+   [0, -34.2],
+   [14, -35.4],
+   [20, -36.6],
+   [30, -35.2],
+   [42, -28],
+   [50.5, -25.9],
+   [53, -19],
+   [60, -14.5],
+   [80, -9],
+   [98, -7.6],
+   [104.2, -6.7],
+   [105.6, -6.0],
+   [106.1, -5.95]
+  ],
+  "amsterdam_london": [
+   [4.9, 52.37],
+   [4.55, 52.47],
+   [3.4, 52.2],
+   [2.0, 51.8],
+   [0.9, 51.5],
+   [-0.12, 51.5]
+  ],
+  "london_dover": [
+   [-0.12, 51.5],
+   [0.6, 51.47],
+   [1.2, 51.5],
+   [1.6, 51.25],
+   [1.42, 50.93]
+  ],
+  "dover_newyork": [
+   [1.42, 50.93],
+   [-1.5, 50.1],
+   [-6, 49.3],
+   [-20, 49],
+   [-40, 45],
+   [-60, 41.6],
+   [-70, 40.4],
+   [-73.7, 40.45],
+   [-74.0, 40.71]
+  ],
+  "cable": [
+   [-0.12, 51.5],
+   [-4, 51.75],
+   [-10.35, 51.92],
+   [-25, 52.1],
+   [-40, 50.5],
+   [-53.4, 47.9],
+   [-60, 46.2],
+   [-66, 44.4],
+   [-71, 42],
+   [-74.0, 40.71]
+  ],
+  "dover_singapore": [
+   [1.42, 50.93],
+   [-1.5, 50.1],
+   [-5.9, 48.9],
+   [-10.2, 43.5],
+   [-9.8, 37],
+   [-5.7, 35.93],
+   [3, 37.4],
+   [10.8, 37.6],
+   [17, 35.5],
+   [28, 32.5],
+   [32.4, 31.3],
+   [32.6, 29.8],
+   [35, 26.3],
+   [40, 17],
+   [43.3, 12.6],
+   [52, 13],
+   [66, 10],
+   [77, 7.2],
+   [80, 5.6],
+   [88, 6],
+   [95, 6.2],
+   [98.4, 4.9],
+   [101.3, 2.6],
+   [103.3, 1.2],
+   [103.85, 1.29]
+  ],
+  "singapore_hongkong": [
+   [103.85, 1.29],
+   [105.2, 3.2],
+   [109.2, 8.5],
+   [111.8, 14],
+   [114.17, 22.3]
+  ],
+  "hongkong_shanghai": [
+   [114.17, 22.3],
+   [116.4, 22.4],
+   [119.7, 24.8],
+   [121.9, 28],
+   [122.5, 30.5],
+   [121.47, 31.23]
+  ],
+  "shanghai_tokyo": [
+   [121.47, 31.23],
+   [122.8, 31.0],
+   [127, 30.8],
+   [131, 30.3],
+   [135, 32.6],
+   [138.9, 34.3],
+   [139.75, 35.2],
+   [139.77, 35.68]
+  ],
+  "newyork_washington": [
+   [-74.0, 40.71],
+   [-75.2, 39.95],
+   [-77.04, 38.9]
+  ],
+  "newyork_bretton": [
+   [-74.0, 40.71],
+   [-72.8, 42.2],
+   [-71.44, 44.26]
+  ],
+  "newyork_paris": [
+   [-74.0, 40.71],
+   [2.35, 48.86]
+  ],
+  "newyork_riyadh": [
+   [-74.0, 40.71],
+   [46.7, 24.7]
+  ],
+  "newyork_tokyo": [
+   [-74.0, 40.71],
+   [-220.23, 35.68]
+  ],
+  "newyork_frankfurt": [
+   [-74.0, 40.71],
+   [8.68, 50.11]
+  ],
+  "newyork_seoul": [
+   [-74.0, 40.71],
+   [-233.02, 37.57]
+  ],
+  "washington_shanghai": [
+   [-77.04, 38.9],
+   [-238.53, 31.23]
+  ],
+  "tokyo_seoul": [
+   [139.77, 35.68],
+   [126.98, 37.57]
+  ],
+  "seoul_shanghai": [
+   [126.98, 37.57],
+   [121.47, 31.23]
+  ],
+  "singapore_frankfurt": [
+   [103.85, 1.29],
+   [8.68, 50.11]
+  ],
+  "hongkong_london": [
+   [114.17, 22.3],
+   [-0.12, 51.5]
+  ]
+ },
+ "cities": {
+  "sardis": {
+   "ko": "사르디스",
+   "en": "Sardis",
+   "la": "Sardis",
+   "at": [28.04, 38.49],
+   "rank": 1,
+   "to": 1402
+  },
+  "athens": {
+   "ko": "아테네",
+   "en": "Athens",
+   "la": "Athens",
+   "at": [23.73, 37.98],
+   "rank": 1
+  },
+  "rome": {
+   "ko": "로마",
+   "en": "Rome",
+   "la": "Rome",
+   "at": [12.5, 41.9],
+   "rank": 1
+  },
+  "venice": {
+   "ko": "베네치아",
+   "en": "Venice",
+   "la": "Venice",
+   "at": [12.34, 45.44],
+   "rank": 1,
+   "from": 697
+  },
+  "florence": {
+   "ko": "피렌체",
+   "en": "Florence",
+   "la": "Florence",
+   "at": [11.25, 43.77],
+   "rank": 1,
+   "from": -59,
+   "names": [
+    {
+     "to": 500,
+     "ko": "플로렌티아",
+     "en": "Florentia",
+     "la": "Florentia"
+    },
+    {
+     "from": 500,
+     "ko": "피렌체",
+     "en": "Florence",
+     "la": "Florence"
+    }
+   ]
+  },
+  "antwerp": {
+   "ko": "안트베르펜",
+   "en": "Antwerp",
+   "la": "Antwerp",
+   "at": [4.4, 51.22],
+   "rank": 1,
+   "from": 980
+  },
+  "amsterdam": {
+   "ko": "암스테르담",
+   "en": "Amsterdam",
+   "la": "Amsterdam",
+   "at": [4.9, 52.37],
+   "rank": 1,
+   "from": 1275
+  },
+  "london": {
+   "ko": "런던",
+   "en": "London",
+   "la": "London",
+   "at": [-0.12, 51.5],
+   "rank": 1,
+   "from": 43,
+   "names": [
+    {
+     "to": 500,
+     "ko": "론디니움",
+     "en": "Londinium",
+     "la": "Londinium"
+    },
+    {
+     "from": 500,
+     "ko": "런던",
+     "en": "London",
+     "la": "London"
+    }
+   ]
+  },
+  "paris": {
+   "ko": "파리",
+   "en": "Paris",
+   "la": "Paris",
+   "at": [2.35, 48.86],
+   "rank": 1,
+   "from": -52,
+   "names": [
+    {
+     "to": 360,
+     "ko": "루테티아",
+     "en": "Lutetia",
+     "la": "Lutetia"
+    },
+    {
+     "from": 360,
+     "ko": "파리",
+     "en": "Paris",
+     "la": "Paris"
+    }
+   ]
+  },
+  "newyork": {
+   "ko": "뉴욕",
+   "en": "New York",
+   "la": "New York",
+   "at": [-74.0, 40.71],
+   "rank": 1,
+   "from": 1625,
+   "names": [
+    {
+     "to": 1664.7,
+     "ko": "뉴암스테르담",
+     "en": "New Amsterdam",
+     "la": "New Amsterdam"
+    },
+    {
+     "from": 1664.7,
+     "ko": "뉴욕",
+     "en": "New York",
+     "la": "New York"
+    }
+   ]
+  },
+  "bretton": {
+   "ko": "브레턴우즈",
+   "en": "Bretton Woods",
+   "la": "Bretton Woods",
+   "at": [-71.44, 44.26],
+   "rank": 1,
+   "from": 1772
+  },
+  "zurich": {
+   "ko": "취리히",
+   "en": "Zurich",
+   "la": "Zurich",
+   "at": [8.54, 47.37],
+   "rank": 1,
+   "from": -15,
+   "names": [
+    {
+     "to": 600,
+     "ko": "투리쿰",
+     "en": "Turicum",
+     "la": "Turicum"
+    },
+    {
+     "from": 600,
+     "ko": "취리히",
+     "en": "Zurich",
+     "la": "Zurich"
+    }
+   ]
+  },
+  "tokyo": {
+   "ko": "도쿄",
+   "en": "Tokyo",
+   "la": "Tokyo",
+   "at": [139.77, 35.68],
+   "rank": 1,
+   "from": 1457,
+   "names": [
+    {
+     "to": 1868.7,
+     "ko": "에도",
+     "en": "Edo",
+     "la": "Edo"
+    },
+    {
+     "from": 1868.7,
+     "ko": "도쿄",
+     "en": "Tokyo",
+     "la": "Tokyo"
+    }
+   ]
+  },
+  "shanghai": {
+   "ko": "상하이",
+   "en": "Shanghai",
+   "la": "Shanghai",
+   "at": [121.47, 31.23],
+   "rank": 1,
+   "from": 1291
+  },
+  "hongkong": {
+   "ko": "홍콩",
+   "en": "Hong Kong",
+   "la": "Hong Kong",
+   "at": [114.17, 22.3],
+   "rank": 1,
+   "from": 1841
+  },
+  "singapore": {
+   "ko": "싱가포르",
+   "en": "Singapore",
+   "la": "Singapore",
+   "at": [103.85, 1.29],
+   "rank": 1,
+   "from": 1299
+  },
+  "seoul": {
+   "ko": "서울",
+   "en": "Seoul",
+   "la": "Seoul",
+   "at": [126.98, 37.57],
+   "rank": 1,
+   "from": 1394,
+   "names": [
+    {
+     "to": 1910.7,
+     "ko": "한성",
+     "en": "Hanseong",
+     "la": "Hanseong"
+    },
+    {
+     "from": 1910.7,
+     "to": 1945.7,
+     "ko": "경성",
+     "en": "Keijo",
+     "la": "Keijo"
+    },
+    {
+     "from": 1945.7,
+     "ko": "서울",
+     "en": "Seoul",
+     "la": "Seoul"
+    }
+   ]
+  },
+  "potosi": {
+   "ko": "포토시",
+   "en": "Potosi",
+   "la": "Potosi",
+   "at": [-65.75, -19.58],
+   "rank": 1,
+   "from": 1545
+  },
+  "manila": {
+   "ko": "마닐라",
+   "en": "Manila",
+   "la": "Manila",
+   "at": [120.98, 14.6],
+   "rank": 1,
+   "from": 1258
+  },
+  "ephesus": {
+   "ko": "에페소스",
+   "en": "Ephesus",
+   "la": "Ephesus",
+   "at": [27.34, 37.94],
+   "rank": 1.4,
+   "to": 1000
+  },
+  "miletus": {
+   "ko": "밀레토스",
+   "en": "Miletus",
+   "la": "Miletus",
+   "at": [27.28, 37.53],
+   "rank": 1.7,
+   "to": 1000
+  },
+  "smyrna": {
+   "ko": "스미르나",
+   "en": "Smyrna",
+   "la": "Smyrna",
+   "at": [27.14, 38.42],
+   "rank": 1.6,
+   "names": [
+    {
+     "to": 1923,
+     "ko": "스미르나",
+     "en": "Smyrna",
+     "la": "Smyrna"
+    },
+    {
+     "from": 1923,
+     "ko": "이즈미르",
+     "en": "Izmir",
+     "la": "Izmir"
+    }
+   ]
+  },
+  "pergamon": {
+   "ko": "페르가몬",
+   "en": "Pergamon",
+   "la": "Pergamon",
+   "at": [27.18, 39.13],
+   "rank": 1.9,
+   "from": -350,
+   "to": 1000
+  },
+  "troy": {
+   "ko": "트로이",
+   "en": "Troy",
+   "la": "Troy",
+   "at": [26.24, 39.96],
+   "rank": 1.8,
+   "to": 500
+  },
+  "byzantium": {
+   "ko": "비잔티온",
+   "en": "Byzantion",
+   "la": "Byzantion",
+   "at": [28.98, 41.01],
+   "rank": 1.2,
+   "names": [
+    {
+     "to": 330,
+     "ko": "비잔티온",
+     "en": "Byzantion",
+     "la": "Byzantion"
+    },
+    {
+     "from": 330,
+     "to": 1930,
+     "ko": "콘스탄티노폴리스",
+     "en": "Constantinople",
+     "la": "Constantinople"
+    },
+    {
+     "from": 1930,
+     "ko": "이스탄불",
+     "en": "Istanbul",
+     "la": "Istanbul"
+    }
+   ]
+  },
+  "samos": {
+   "ko": "사모스",
+   "en": "Samos",
+   "la": "Samos",
+   "at": [26.97, 37.69],
+   "rank": 2
+  },
+  "delos": {
+   "ko": "델로스",
+   "en": "Delos",
+   "la": "Delos",
+   "at": [25.27, 37.39],
+   "rank": 1.6,
+   "to": 300
+  },
+  "rhodes": {
+   "ko": "로도스",
+   "en": "Rhodes",
+   "la": "Rhodes",
+   "at": [28.22, 36.44],
+   "rank": 1.7,
+   "from": -408
+  },
+  "halicarnassus": {
+   "ko": "할리카르나소스",
+   "en": "Halicarnassus",
+   "la": "Halicarnassus",
+   "at": [27.42, 37.04],
+   "rank": 2.1,
+   "to": 1000
+  },
+  "gordion": {
+   "ko": "고르디온",
+   "en": "Gordion",
+   "la": "Gordion",
+   "at": [31.99, 39.65],
+   "rank": 1.8,
+   "to": 200
+  },
+  "ankara": {
+   "ko": "앙키라",
+   "en": "Ancyra",
+   "la": "Ancyra",
+   "at": [32.85, 39.93],
+   "rank": 1.6,
+   "names": [
+    {
+     "to": 1000,
+     "ko": "앙키라",
+     "en": "Ancyra",
+     "la": "Ancyra"
+    },
+    {
+     "from": 1000,
+     "ko": "앙카라",
+     "en": "Ankara",
+     "la": "Ankara"
+    }
+   ]
+  },
+  "sinope": {
+   "ko": "시노페",
+   "en": "Sinope",
+   "la": "Sinope",
+   "at": [35.15, 42.03],
+   "rank": 1.9
+  },
+  "trebizond": {
+   "ko": "트라페주스",
+   "en": "Trebizond",
+   "la": "Trebizond",
+   "at": [39.72, 41.0],
+   "rank": 1.7
+  },
+  "antioch": {
+   "ko": "안티오키아",
+   "en": "Antioch",
+   "la": "Antioch",
+   "at": [36.16, 36.2],
+   "rank": 1.4,
+   "from": -300,
+   "to": 1300
+  },
+  "aleppo": {
+   "ko": "알레포",
+   "en": "Aleppo",
+   "la": "Aleppo",
+   "at": [37.16, 36.2],
+   "rank": 2
+  },
+  "tarsus": {
+   "ko": "타르수스",
+   "en": "Tarsus",
+   "la": "Tarsus",
+   "at": [34.9, 36.92],
+   "rank": 2
+  },
+  "damascus": {
+   "ko": "다마스쿠스",
+   "en": "Damascus",
+   "la": "Damascus",
+   "at": [36.3, 33.51],
+   "rank": 1.6
+  },
+  "tyre": {
+   "ko": "티로스",
+   "en": "Tyre",
+   "la": "Tyre",
+   "at": [35.2, 33.27],
+   "rank": 1.6
+  },
+  "jerusalem": {
+   "ko": "예루살렘",
+   "en": "Jerusalem",
+   "la": "Jerusalem",
+   "at": [35.22, 31.77],
+   "rank": 1.6
+  },
+  "sparta": {
+   "ko": "스파르타",
+   "en": "Sparta",
+   "la": "Sparta",
+   "at": [22.43, 37.07],
+   "rank": 1.5,
+   "to": 500
+  },
+  "corinth": {
+   "ko": "코린토스",
+   "en": "Corinth",
+   "la": "Corinth",
+   "at": [22.93, 37.94],
+   "rank": 1.8
+  },
+  "thebes": {
+   "ko": "테베",
+   "en": "Thebes",
+   "la": "Thebes",
+   "at": [23.32, 38.32],
+   "rank": 2
+  },
+  "delphi": {
+   "ko": "델포이",
+   "en": "Delphi",
+   "la": "Delphi",
+   "at": [22.5, 38.48],
+   "rank": 1.9,
+   "to": 500
+  },
+  "olympia": {
+   "ko": "올림피아",
+   "en": "Olympia",
+   "la": "Olympia",
+   "at": [21.63, 37.64],
+   "rank": 2,
+   "to": 500
+  },
+  "chalcis": {
+   "ko": "칼키스",
+   "en": "Chalcis",
+   "la": "Chalcis",
+   "at": [23.6, 38.46],
+   "rank": 2.1
+  },
+  "laurion": {
+   "ko": "라우레이온",
+   "en": "Laurion",
+   "la": "Laurion",
+   "at": [24.05, 37.71],
+   "rank": 1.5,
+   "to": 100
+  },
+  "naxos": {
+   "ko": "낙소스",
+   "en": "Naxos",
+   "la": "Naxos",
+   "at": [25.38, 37.1],
+   "rank": 2.1
+  },
+  "thasos": {
+   "ko": "타소스",
+   "en": "Thasos",
+   "la": "Thasos",
+   "at": [24.71, 40.78],
+   "rank": 2
+  },
+  "pella": {
+   "ko": "펠라",
+   "en": "Pella",
+   "la": "Pella",
+   "at": [22.52, 40.76],
+   "rank": 1.7,
+   "from": -400,
+   "to": 300
+  },
+  "thessalonica": {
+   "ko": "테살로니카",
+   "en": "Thessalonica",
+   "la": "Thessalonica",
+   "at": [22.94, 40.64],
+   "rank": 1.6,
+   "from": -315
+  },
+  "knossos": {
+   "ko": "크노소스",
+   "en": "Knossos",
+   "la": "Knossos",
+   "at": [25.16, 35.3],
+   "rank": 1.8,
+   "to": 700
+  },
+  "philippi": {
+   "ko": "필리피",
+   "en": "Philippi",
+   "la": "Philippi",
+   "at": [24.28, 41.01],
+   "rank": 2.2,
+   "from": -356,
+   "to": 1300
+  },
+  "memphis": {
+   "ko": "멤피스",
+   "en": "Memphis",
+   "la": "Memphis",
+   "at": [31.25, 29.85],
+   "rank": 1.4,
+   "to": 700
+  },
+  "alexandria": {
+   "ko": "알렉산드리아",
+   "en": "Alexandria",
+   "la": "Alexandria",
+   "at": [29.9, 31.2],
+   "rank": 1.2,
+   "from": -331
+  },
+  "cairo": {
+   "ko": "카이로",
+   "en": "Cairo",
+   "la": "Cairo",
+   "at": [31.24, 30.04],
+   "rank": 1.3,
+   "from": 969
+  },
+  "babylon": {
+   "ko": "바빌론",
+   "en": "Babylon",
+   "la": "Babylon",
+   "at": [44.42, 32.54],
+   "rank": 1.3,
+   "to": 200
+  },
+  "susa": {
+   "ko": "수사",
+   "en": "Susa",
+   "la": "Susa",
+   "at": [48.25, 32.19],
+   "rank": 1.5,
+   "to": 1200
+  },
+  "persepolis": {
+   "ko": "페르세폴리스",
+   "en": "Persepolis",
+   "la": "Persepolis",
+   "at": [52.89, 29.93],
+   "rank": 1.4,
+   "from": -515,
+   "to": 300
+  },
+  "ecbatana": {
+   "ko": "엑바타나",
+   "en": "Ecbatana",
+   "la": "Ecbatana",
+   "at": [48.52, 34.8],
+   "rank": 1.6,
+   "to": 600
+  },
+  "nineveh": {
+   "ko": "니네베",
+   "en": "Nineveh",
+   "la": "Nineveh",
+   "at": [43.15, 36.36],
+   "rank": 2,
+   "to": -600
+  },
+  "baghdad": {
+   "ko": "바그다드",
+   "en": "Baghdad",
+   "la": "Baghdad",
+   "at": [44.37, 33.31],
+   "rank": 1.2,
+   "from": 762
+  },
+  "ctesiphon": {
+   "ko": "크테시폰",
+   "en": "Ctesiphon",
+   "la": "Ctesiphon",
+   "at": [44.58, 33.09],
+   "rank": 1.5,
+   "from": -120,
+   "to": 800
+  },
+  "basra": {
+   "ko": "바스라",
+   "en": "Basra",
+   "la": "Basra",
+   "at": [47.78, 30.51],
+   "rank": 1.8,
+   "from": 636
+  },
+  "tehran": {
+   "ko": "테헤란",
+   "en": "Tehran",
+   "la": "Tehran",
+   "at": [51.39, 35.69],
+   "rank": 1.6,
+   "from": 1796
+  },
+  "isfahan": {
+   "ko": "이스파한",
+   "en": "Isfahan",
+   "la": "Isfahan",
+   "at": [51.67, 32.65],
+   "rank": 1.8,
+   "from": 642
+  },
+  "mecca": {
+   "ko": "메카",
+   "en": "Mecca",
+   "la": "Mecca",
+   "at": [39.83, 21.42],
+   "rank": 1.6
+  },
+  "riyadh": {
+   "ko": "리야드",
+   "en": "Riyadh",
+   "la": "Riyadh",
+   "at": [46.7, 24.7],
+   "rank": 1.3,
+   "from": 1737
+  },
+  "dubai": {
+   "ko": "두바이",
+   "en": "Dubai",
+   "la": "Dubai",
+   "at": [55.3, 25.27],
+   "rank": 1.3,
+   "from": 1833
+  },
+  "doha": {
+   "ko": "도하",
+   "en": "Doha",
+   "la": "Doha",
+   "at": [51.53, 25.29],
+   "rank": 1.9,
+   "from": 1850
+  },
+  "kuwait": {
+   "ko": "쿠웨이트",
+   "en": "Kuwait City",
+   "la": "Kuwait City",
+   "at": [47.98, 29.37],
+   "rank": 1.9,
+   "from": 1716
+  },
+  "jeddah": {
+   "ko": "제다",
+   "en": "Jeddah",
+   "la": "Jeddah",
+   "at": [39.19, 21.49],
+   "rank": 2
+  },
+  "aden": {
+   "ko": "아덴",
+   "en": "Aden",
+   "la": "Aden",
+   "at": [45.03, 12.79],
+   "rank": 1.6
+  },
+  "hormuz": {
+   "ko": "호르무즈",
+   "en": "Hormuz",
+   "la": "Hormuz",
+   "at": [56.46, 27.06],
+   "rank": 1.8,
+   "from": 300,
+   "to": 1700
+  },
+  "muscat": {
+   "ko": "무스카트",
+   "en": "Muscat",
+   "la": "Muscat",
+   "at": [58.4, 23.6],
+   "rank": 1.9
+  },
+  "carthage": {
+   "ko": "카르타고",
+   "en": "Carthage",
+   "la": "Carthage",
+   "at": [10.32, 36.85],
+   "rank": 1.2,
+   "to": 698
+  },
+  "tunis": {
+   "ko": "튀니스",
+   "en": "Tunis",
+   "la": "Tunis",
+   "at": [10.18, 36.8],
+   "rank": 1.7,
+   "from": 698
+  },
+  "syracuse": {
+   "ko": "시라쿠사",
+   "en": "Syracuse",
+   "la": "Syracuse",
+   "at": [15.29, 37.06],
+   "rank": 1.5
+  },
+  "naples": {
+   "ko": "나폴리",
+   "en": "Naples",
+   "la": "Naples",
+   "at": [14.25, 40.85],
+   "rank": 1.5,
+   "names": [
+    {
+     "to": 700,
+     "ko": "네아폴리스",
+     "en": "Neapolis",
+     "la": "Neapolis"
+    },
+    {
+     "from": 700,
+     "ko": "나폴리",
+     "en": "Naples",
+     "la": "Naples"
+    }
+   ]
+  },
+  "tarentum": {
+   "ko": "타렌툼",
+   "en": "Tarentum",
+   "la": "Tarentum",
+   "at": [17.24, 40.47],
+   "rank": 1.9
+  },
+  "brindisi": {
+   "ko": "브룬디시움",
+   "en": "Brundisium",
+   "la": "Brundisium",
+   "at": [17.95, 40.63],
+   "rank": 2,
+   "from": -266,
+   "to": 1000
+  },
+  "capua": {
+   "ko": "카푸아",
+   "en": "Capua",
+   "la": "Capua",
+   "at": [14.21, 41.11],
+   "rank": 2
+  },
+  "ostia": {
+   "ko": "오스티아",
+   "en": "Ostia",
+   "la": "Ostia",
+   "at": [12.29, 41.75],
+   "rank": 2.3,
+   "to": 800
+  },
+  "ravenna": {
+   "ko": "라벤나",
+   "en": "Ravenna",
+   "la": "Ravenna",
+   "at": [12.2, 44.42],
+   "rank": 1.9,
+   "from": -50
+  },
+  "milan": {
+   "ko": "밀라노",
+   "en": "Milan",
+   "la": "Milan",
+   "at": [9.19, 45.46],
+   "rank": 1.4,
+   "names": [
+    {
+     "to": 569,
+     "ko": "메디올라눔",
+     "en": "Mediolanum",
+     "la": "Mediolanum"
+    },
+    {
+     "from": 569,
+     "ko": "밀라노",
+     "en": "Milan",
+     "la": "Milan"
+    }
+   ]
+  },
+  "genoa": {
+   "ko": "제노바",
+   "en": "Genoa",
+   "la": "Genoa",
+   "at": [8.93, 44.41],
+   "rank": 1.4,
+   "from": -218
+  },
+  "pisa": {
+   "ko": "피사",
+   "en": "Pisa",
+   "la": "Pisa",
+   "at": [10.4, 43.72],
+   "rank": 1.7
+  },
+  "siena": {
+   "ko": "시에나",
+   "en": "Siena",
+   "la": "Siena",
+   "at": [11.33, 43.32],
+   "rank": 1.8,
+   "from": -30
+  },
+  "bologna": {
+   "ko": "볼로냐",
+   "en": "Bologna",
+   "la": "Bologna",
+   "at": [11.34, 44.49],
+   "rank": 1.8,
+   "from": -189
+  },
+  "lucca": {
+   "ko": "루카",
+   "en": "Lucca",
+   "la": "Lucca",
+   "at": [10.5, 43.84],
+   "rank": 2.1,
+   "from": -180
+  },
+  "verona": {
+   "ko": "베로나",
+   "en": "Verona",
+   "la": "Verona",
+   "at": [10.99, 45.44],
+   "rank": 2,
+   "from": -89
+  },
+  "padua": {
+   "ko": "파도바",
+   "en": "Padua",
+   "la": "Padua",
+   "at": [11.88, 45.41],
+   "rank": 2.2
+  },
+  "arezzo": {
+   "ko": "아레초",
+   "en": "Arezzo",
+   "la": "Arezzo",
+   "at": [11.88, 43.46],
+   "rank": 2.2
+  },
+  "perugia": {
+   "ko": "페루자",
+   "en": "Perugia",
+   "la": "Perugia",
+   "at": [12.39, 43.11],
+   "rank": 2.1
+  },
+  "ancona": {
+   "ko": "안코나",
+   "en": "Ancona",
+   "la": "Ancona",
+   "at": [13.52, 43.62],
+   "rank": 2.1,
+   "from": -387
+  },
+  "ragusa": {
+   "ko": "라구사",
+   "en": "Ragusa",
+   "la": "Ragusa",
+   "at": [18.09, 42.65],
+   "rank": 1.9,
+   "from": 650,
+   "to": 1918
+  },
+  "trieste": {
+   "ko": "트리에스테",
+   "en": "Trieste",
+   "la": "Trieste",
+   "at": [13.77, 45.65],
+   "rank": 2,
+   "from": -177
+  },
+  "palermo": {
+   "ko": "팔레르모",
+   "en": "Palermo",
+   "la": "Palermo",
+   "at": [13.36, 38.12],
+   "rank": 1.8
+  },
+  "messina": {
+   "ko": "메시나",
+   "en": "Messina",
+   "la": "Messina",
+   "at": [15.55, 38.19],
+   "rank": 2.1
+  },
+  "cagliari": {
+   "ko": "칼리아리",
+   "en": "Cagliari",
+   "la": "Cagliari",
+   "at": [9.11, 39.22],
+   "rank": 2
+  },
+  "marseille": {
+   "ko": "마살리아",
+   "en": "Massalia",
+   "la": "Massalia",
+   "at": [5.37, 43.3],
+   "rank": 1.5,
+   "from": -600,
+   "names": [
+    {
+     "to": -49,
+     "ko": "마살리아",
+     "en": "Massalia",
+     "la": "Massalia"
+    },
+    {
+     "from": -49,
+     "to": 900,
+     "ko": "마실리아",
+     "en": "Massilia",
+     "la": "Massilia"
+    },
+    {
+     "from": 900,
+     "ko": "마르세유",
+     "en": "Marseille",
+     "la": "Marseille"
+    }
+   ]
+  },
+  "lyon": {
+   "ko": "루그두눔",
+   "en": "Lugdunum",
+   "la": "Lugdunum",
+   "at": [4.84, 45.76],
+   "rank": 1.7,
+   "from": -43,
+   "names": [
+    {
+     "to": 900,
+     "ko": "루그두눔",
+     "en": "Lugdunum",
+     "la": "Lugdunum"
+    },
+    {
+     "from": 900,
+     "ko": "리옹",
+     "en": "Lyon",
+     "la": "Lyon"
+    }
+   ]
+  },
+  "gades": {
+   "ko": "가데스",
+   "en": "Gades",
+   "la": "Gades",
+   "at": [-6.29, 36.53],
+   "rank": 1.6,
+   "names": [
+    {
+     "to": 800,
+     "ko": "가데스",
+     "en": "Gades",
+     "la": "Gades"
+    },
+    {
+     "from": 800,
+     "ko": "카디스",
+     "en": "Cadiz",
+     "la": "Cadiz"
+    }
+   ]
+  },
+  "barcelona": {
+   "ko": "바르셀로나",
+   "en": "Barcelona",
+   "la": "Barcelona",
+   "at": [2.17, 41.39],
+   "rank": 1.6,
+   "from": -15,
+   "names": [
+    {
+     "to": 800,
+     "ko": "바르키노",
+     "en": "Barcino",
+     "la": "Barcino"
+    },
+    {
+     "from": 800,
+     "ko": "바르셀로나",
+     "en": "Barcelona",
+     "la": "Barcelona"
+    }
+   ]
+  },
+  "tarraco": {
+   "ko": "타라코",
+   "en": "Tarraco",
+   "la": "Tarraco",
+   "at": [1.25, 41.12],
+   "rank": 1.9,
+   "from": -218,
+   "to": 700
+  },
+  "newcarthage": {
+   "ko": "카르타고 노바",
+   "en": "Carthago Nova",
+   "la": "Carthago Nova",
+   "at": [-0.98, 37.6],
+   "rank": 1.7,
+   "from": -227,
+   "to": 600
+  },
+  "seville": {
+   "ko": "세비야",
+   "en": "Seville",
+   "la": "Seville",
+   "at": [-5.99, 37.39],
+   "rank": 1.3,
+   "from": -206,
+   "names": [
+    {
+     "to": 712,
+     "ko": "히스팔리스",
+     "en": "Hispalis",
+     "la": "Hispalis"
+    },
+    {
+     "from": 712,
+     "ko": "세비야",
+     "en": "Seville",
+     "la": "Seville"
+    }
+   ]
+  },
+  "toledo": {
+   "ko": "톨레도",
+   "en": "Toledo",
+   "la": "Toledo",
+   "at": [-4.02, 39.86],
+   "rank": 1.9,
+   "from": -193,
+   "to": 1561
+  },
+  "madrid": {
+   "ko": "마드리드",
+   "en": "Madrid",
+   "la": "Madrid",
+   "at": [-3.7, 40.42],
+   "rank": 1.3,
+   "from": 1100
+  },
+  "lisbon": {
+   "ko": "리스본",
+   "en": "Lisbon",
+   "la": "Lisbon",
+   "at": [-9.14, 38.71],
+   "rank": 1.3,
+   "names": [
+    {
+     "to": 719,
+     "ko": "올리시포",
+     "en": "Olisipo",
+     "la": "Olisipo"
+    },
+    {
+     "from": 719,
+     "ko": "리스본",
+     "en": "Lisbon",
+     "la": "Lisbon"
+    }
+   ]
+  },
+  "valencia": {
+   "ko": "발렌시아",
+   "en": "Valencia",
+   "la": "Valencia",
+   "at": [-0.38, 39.47],
+   "rank": 2,
+   "from": -138
+  },
+  "algiers": {
+   "ko": "알제",
+   "en": "Algiers",
+   "la": "Algiers",
+   "at": [3.06, 36.75],
+   "rank": 2,
+   "from": 944
+  },
+  "cyrene": {
+   "ko": "키레네",
+   "en": "Cyrene",
+   "la": "Cyrene",
+   "at": [21.86, 32.82],
+   "rank": 1.7,
+   "to": 640
+  },
+  "leptis": {
+   "ko": "렙티스 마그나",
+   "en": "Leptis Magna",
+   "la": "Leptis Magna",
+   "at": [14.29, 32.64],
+   "rank": 1.8,
+   "to": 700
+  },
+  "bruges": {
+   "ko": "브뤼허",
+   "en": "Bruges",
+   "la": "Bruges",
+   "at": [3.22, 51.21],
+   "rank": 1.4,
+   "from": 900
+  },
+  "ghent": {
+   "ko": "헨트",
+   "en": "Ghent",
+   "la": "Ghent",
+   "at": [3.72, 51.05],
+   "rank": 1.8,
+   "from": 900
+  },
+  "brussels": {
+   "ko": "브뤼셀",
+   "en": "Brussels",
+   "la": "Brussels",
+   "at": [4.35, 50.85],
+   "rank": 1.7,
+   "from": 979
+  },
+  "rotterdam": {
+   "ko": "로테르담",
+   "en": "Rotterdam",
+   "la": "Rotterdam",
+   "at": [4.48, 51.92],
+   "rank": 1.7,
+   "from": 1340
+  },
+  "haarlem": {
+   "ko": "하를럼",
+   "en": "Haarlem",
+   "la": "Haarlem",
+   "at": [4.64, 52.38],
+   "rank": 2,
+   "from": 1245
+  },
+  "hague": {
+   "ko": "헤이그",
+   "en": "The Hague",
+   "la": "The Hague",
+   "at": [4.31, 52.08],
+   "rank": 1.8,
+   "from": 1248
+  },
+  "utrecht": {
+   "ko": "위트레흐트",
+   "en": "Utrecht",
+   "la": "Utrecht",
+   "at": [5.12, 52.09],
+   "rank": 2,
+   "from": 700
+  },
+  "leiden": {
+   "ko": "레이던",
+   "en": "Leiden",
+   "la": "Leiden",
+   "at": [4.49, 52.16],
+   "rank": 2.2,
+   "from": 860
+  },
+  "delft": {
+   "ko": "델프트",
+   "en": "Delft",
+   "la": "Delft",
+   "at": [4.36, 52.01],
+   "rank": 2.4,
+   "from": 1246
+  },
+  "hoorn": {
+   "ko": "호른",
+   "en": "Hoorn",
+   "la": "Hoorn",
+   "at": [5.06, 52.64],
+   "rank": 2,
+   "from": 1357
+  },
+  "enkhuizen": {
+   "ko": "엔크하위전",
+   "en": "Enkhuizen",
+   "la": "Enkhuizen",
+   "at": [5.29, 52.7],
+   "rank": 2.2,
+   "from": 1356
+  },
+  "groningen": {
+   "ko": "흐로닝언",
+   "en": "Groningen",
+   "la": "Groningen",
+   "at": [6.57, 53.22],
+   "rank": 2,
+   "from": 1040
+  },
+  "middelburg": {
+   "ko": "미델뷔르흐",
+   "en": "Middelburg",
+   "la": "Middelburg",
+   "at": [3.61, 51.5],
+   "rank": 2,
+   "from": 1217
+  },
+  "cologne": {
+   "ko": "쾰른",
+   "en": "Cologne",
+   "la": "Cologne",
+   "at": [6.96, 50.94],
+   "rank": 1.6,
+   "from": 50,
+   "names": [
+    {
+     "to": 600,
+     "ko": "콜로니아",
+     "en": "Colonia",
+     "la": "Colonia"
+    },
+    {
+     "from": 600,
+     "ko": "쾰른",
+     "en": "Cologne",
+     "la": "Cologne"
+    }
+   ]
+  },
+  "frankfurt": {
+   "ko": "프랑크푸르트",
+   "en": "Frankfurt",
+   "la": "Frankfurt",
+   "at": [8.68, 50.11],
+   "rank": 1.4,
+   "from": 794
+  },
+  "augsburg": {
+   "ko": "아우크스부르크",
+   "en": "Augsburg",
+   "la": "Augsburg",
+   "at": [10.9, 48.37],
+   "rank": 1.5,
+   "from": -15,
+   "names": [
+    {
+     "to": 800,
+     "ko": "아우구스타",
+     "en": "Augusta Vindelicum",
+     "la": "Augusta Vindelicum"
+    },
+    {
+     "from": 800,
+     "ko": "아우크스부르크",
+     "en": "Augsburg",
+     "la": "Augsburg"
+    }
+   ]
+  },
+  "nuremberg": {
+   "ko": "뉘른베르크",
+   "en": "Nuremberg",
+   "la": "Nuremberg",
+   "at": [11.08, 49.45],
+   "rank": 1.8,
+   "from": 1050
+  },
+  "hamburg": {
+   "ko": "함부르크",
+   "en": "Hamburg",
+   "la": "Hamburg",
+   "at": [9.99, 53.55],
+   "rank": 1.5,
+   "from": 830
+  },
+  "lubeck": {
+   "ko": "뤼베크",
+   "en": "Lubeck",
+   "la": "Lubeck",
+   "at": [10.69, 53.87],
+   "rank": 1.7,
+   "from": 1143
+  },
+  "berlin": {
+   "ko": "베를린",
+   "en": "Berlin",
+   "la": "Berlin",
+   "at": [13.4, 52.52],
+   "rank": 1.4,
+   "from": 1237
+  },
+  "vienna": {
+   "ko": "빈",
+   "en": "Vienna",
+   "la": "Vienna",
+   "at": [16.37, 48.21],
+   "rank": 1.4,
+   "from": 15,
+   "names": [
+    {
+     "to": 881,
+     "ko": "빈도보나",
+     "en": "Vindobona",
+     "la": "Vindobona"
+    },
+    {
+     "from": 881,
+     "ko": "빈",
+     "en": "Vienna",
+     "la": "Vienna"
+    }
+   ]
+  },
+  "prague": {
+   "ko": "프라하",
+   "en": "Prague",
+   "la": "Prague",
+   "at": [14.42, 50.09],
+   "rank": 1.7,
+   "from": 885
+  },
+  "basel": {
+   "ko": "바젤",
+   "en": "Basel",
+   "la": "Basel",
+   "at": [7.59, 47.56],
+   "rank": 1.8,
+   "from": 374
+  },
+  "geneva": {
+   "ko": "제네바",
+   "en": "Geneva",
+   "la": "Geneva",
+   "at": [6.14, 46.2],
+   "rank": 1.6,
+   "from": -58
+  },
+  "munich": {
+   "ko": "뮌헨",
+   "en": "Munich",
+   "la": "Munich",
+   "at": [11.58, 48.14],
+   "rank": 1.8,
+   "from": 1158
+  },
+  "warsaw": {
+   "ko": "바르샤바",
+   "en": "Warsaw",
+   "la": "Warsaw",
+   "at": [21.01, 52.23],
+   "rank": 1.7,
+   "from": 1300
+  },
+  "budapest": {
+   "ko": "부다페스트",
+   "en": "Budapest",
+   "la": "Budapest",
+   "at": [19.04, 47.5],
+   "rank": 1.8,
+   "from": 1873
+  },
+  "copenhagen": {
+   "ko": "코펜하겐",
+   "en": "Copenhagen",
+   "la": "Copenhagen",
+   "at": [12.57, 55.68],
+   "rank": 1.7,
+   "from": 1167
+  },
+  "stockholm": {
+   "ko": "스톡홀름",
+   "en": "Stockholm",
+   "la": "Stockholm",
+   "at": [18.07, 59.33],
+   "rank": 1.6,
+   "from": 1252
+  },
+  "oslo": {
+   "ko": "오슬로",
+   "en": "Oslo",
+   "la": "Oslo",
+   "at": [10.75, 59.91],
+   "rank": 2,
+   "from": 1925
+  },
+  "moscow": {
+   "ko": "모스크바",
+   "en": "Moscow",
+   "la": "Moscow",
+   "at": [37.62, 55.75],
+   "rank": 1.3,
+   "from": 1147
+  },
+  "petersburg": {
+   "ko": "상트페테르부르크",
+   "en": "St Petersburg",
+   "la": "St Petersburg",
+   "at": [30.31, 59.94],
+   "rank": 1.6,
+   "from": 1703,
+   "to": 1914.6
+  },
+  "kyiv": {
+   "ko": "키이우",
+   "en": "Kyiv",
+   "la": "Kyiv",
+   "at": [30.52, 50.45],
+   "rank": 1.8,
+   "from": 882
+  },
+  "caffa": {
+   "ko": "카파",
+   "en": "Caffa",
+   "la": "Caffa",
+   "at": [35.38, 45.03],
+   "rank": 1.8,
+   "from": 1266,
+   "to": 1783
+  },
+  "bordeaux": {
+   "ko": "보르도",
+   "en": "Bordeaux",
+   "la": "Bordeaux",
+   "at": [-0.58, 44.84],
+   "rank": 1.9,
+   "from": -50,
+   "names": [
+    {
+     "to": 700,
+     "ko": "부르디갈라",
+     "en": "Burdigala",
+     "la": "Burdigala"
+    },
+    {
+     "from": 700,
+     "ko": "보르도",
+     "en": "Bordeaux",
+     "la": "Bordeaux"
+    }
+   ]
+  },
+  "rouen": {
+   "ko": "루앙",
+   "en": "Rouen",
+   "la": "Rouen",
+   "at": [1.1, 49.44],
+   "rank": 2,
+   "from": 900
+  },
+  "calais": {
+   "ko": "칼레",
+   "en": "Calais",
+   "la": "Calais",
+   "at": [1.86, 50.95],
+   "rank": 2,
+   "from": 1180
+  },
+  "trier": {
+   "ko": "트리어",
+   "en": "Trier",
+   "la": "Trier",
+   "at": [6.64, 49.76],
+   "rank": 1.9,
+   "from": -16
+  },
+  "york": {
+   "ko": "요크",
+   "en": "York",
+   "la": "York",
+   "at": [-1.08, 53.96],
+   "rank": 1.8,
+   "from": 71,
+   "names": [
+    {
+     "to": 866,
+     "ko": "에보라쿰",
+     "en": "Eboracum",
+     "la": "Eboracum"
+    },
+    {
+     "from": 866,
+     "ko": "요크",
+     "en": "York",
+     "la": "York"
+    }
+   ]
+  },
+  "edinburgh": {
+   "ko": "에든버러",
+   "en": "Edinburgh",
+   "la": "Edinburgh",
+   "at": [-3.19, 55.95],
+   "rank": 1.6,
+   "from": 1130
+  },
+  "dublin": {
+   "ko": "더블린",
+   "en": "Dublin",
+   "la": "Dublin",
+   "at": [-6.26, 53.35],
+   "rank": 1.6,
+   "from": 841
+  },
+  "bristol": {
+   "ko": "브리스틀",
+   "en": "Bristol",
+   "la": "Bristol",
+   "at": [-2.59, 51.45],
+   "rank": 1.8,
+   "from": 1000
+  },
+  "liverpool": {
+   "ko": "리버풀",
+   "en": "Liverpool",
+   "la": "Liverpool",
+   "at": [-2.98, 53.41],
+   "rank": 1.8,
+   "from": 1207
+  },
+  "manchester": {
+   "ko": "맨체스터",
+   "en": "Manchester",
+   "la": "Manchester",
+   "at": [-2.24, 53.48],
+   "rank": 1.9,
+   "from": 1301
+  },
+  "birmingham": {
+   "ko": "버밍엄",
+   "en": "Birmingham",
+   "la": "Birmingham",
+   "at": [-1.9, 52.48],
+   "rank": 1.9,
+   "from": 1166
+  },
+  "oxford": {
+   "ko": "옥스퍼드",
+   "en": "Oxford",
+   "la": "Oxford",
+   "at": [-1.26, 51.75],
+   "rank": 2.2,
+   "from": 911
+  },
+  "cambridge": {
+   "ko": "케임브리지",
+   "en": "Cambridge",
+   "la": "Cambridge",
+   "at": [0.12, 52.21],
+   "rank": 2.2,
+   "from": 1209
+  },
+  "dover": {
+   "ko": "도버",
+   "en": "Dover",
+   "la": "Dover",
+   "at": [1.31, 51.13],
+   "rank": 2,
+   "from": 43
+  },
+  "norwich": {
+   "ko": "노리치",
+   "en": "Norwich",
+   "la": "Norwich",
+   "at": [1.3, 52.63],
+   "rank": 2.1,
+   "from": 1000
+  },
+  "plymouth": {
+   "ko": "플리머스",
+   "en": "Plymouth",
+   "la": "Plymouth",
+   "at": [-4.14, 50.37],
+   "rank": 2,
+   "from": 1254
+  },
+  "portsmouth": {
+   "ko": "포츠머스",
+   "en": "Portsmouth",
+   "la": "Portsmouth",
+   "at": [-1.09, 50.8],
+   "rank": 2.1,
+   "from": 1194
+  },
+  "reykjavik": {
+   "ko": "레이캬비크",
+   "en": "Reykjavik",
+   "la": "Reykjavik",
+   "at": [-21.9, 64.15],
+   "rank": 1.6,
+   "from": 874
+  },
+  "samarkand": {
+   "ko": "사마르칸트",
+   "en": "Samarkand",
+   "la": "Samarkand",
+   "at": [66.97, 39.65],
+   "rank": 1.2,
+   "from": -329
+  },
+  "bukhara": {
+   "ko": "부하라",
+   "en": "Bukhara",
+   "la": "Bukhara",
+   "at": [64.42, 39.77],
+   "rank": 1.8
+  },
+  "merv": {
+   "ko": "메르브",
+   "en": "Merv",
+   "la": "Merv",
+   "at": [62.19, 37.66],
+   "rank": 1.6,
+   "from": -500,
+   "to": 1500
+  },
+  "kashgar": {
+   "ko": "카슈가르",
+   "en": "Kashgar",
+   "la": "Kashgar",
+   "at": [75.99, 39.47],
+   "rank": 1.4,
+   "from": -100
+  },
+  "dunhuang": {
+   "ko": "둔황",
+   "en": "Dunhuang",
+   "la": "Dunhuang",
+   "at": [94.66, 40.14],
+   "rank": 1.3,
+   "from": -111
+  },
+  "turfan": {
+   "ko": "투르판",
+   "en": "Turfan",
+   "la": "Turfan",
+   "at": [89.18, 42.95],
+   "rank": 1.7,
+   "from": -100
+  },
+  "karakorum": {
+   "ko": "카라코룸",
+   "en": "Karakorum",
+   "la": "Karakorum",
+   "at": [102.82, 47.2],
+   "rank": 1.5,
+   "from": 1220,
+   "to": 1400
+  },
+  "tashkent": {
+   "ko": "타슈켄트",
+   "en": "Tashkent",
+   "la": "Tashkent",
+   "at": [69.24, 41.3],
+   "rank": 1.7,
+   "from": 700
+  },
+  "kabul": {
+   "ko": "카불",
+   "en": "Kabul",
+   "la": "Kabul",
+   "at": [69.17, 34.53],
+   "rank": 1.9,
+   "from": 700
+  },
+  "changan": {
+   "ko": "장안",
+   "en": "Chang'an",
+   "la": "Chang'an",
+   "at": [108.94, 34.34],
+   "rank": 1.1,
+   "from": -202,
+   "names": [
+    {
+     "to": 1369,
+     "ko": "장안",
+     "en": "Chang'an",
+     "la": "Chang'an"
+    },
+    {
+     "from": 1369,
+     "ko": "시안",
+     "en": "Xi'an",
+     "la": "Xi'an"
+    }
+   ]
+  },
+  "luoyang": {
+   "ko": "뤄양",
+   "en": "Luoyang",
+   "la": "Luoyang",
+   "at": [112.45, 34.62],
+   "rank": 1.4,
+   "from": -1000
+  },
+  "chengdu": {
+   "ko": "청두",
+   "en": "Chengdu",
+   "la": "Chengdu",
+   "at": [104.07, 30.66],
+   "rank": 1.4,
+   "from": -311
+  },
+  "kaifeng": {
+   "ko": "카이펑",
+   "en": "Kaifeng",
+   "la": "Kaifeng",
+   "at": [114.31, 34.8],
+   "rank": 1.5,
+   "from": -364
+  },
+  "hangzhou": {
+   "ko": "항저우",
+   "en": "Hangzhou",
+   "la": "Hangzhou",
+   "at": [120.16, 30.25],
+   "rank": 1.5,
+   "from": 589
+  },
+  "nanjing": {
+   "ko": "난징",
+   "en": "Nanjing",
+   "la": "Nanjing",
+   "at": [118.78, 32.06],
+   "rank": 1.5,
+   "from": 229
+  },
+  "beijing": {
+   "ko": "베이징",
+   "en": "Beijing",
+   "la": "Beijing",
+   "at": [116.4, 39.9],
+   "rank": 1.2,
+   "from": -1000,
+   "names": [
+    {
+     "to": 938,
+     "ko": "계",
+     "en": "Ji",
+     "la": "Ji"
+    },
+    {
+     "from": 938,
+     "to": 1267,
+     "ko": "연경",
+     "en": "Yanjing",
+     "la": "Yanjing"
+    },
+    {
+     "from": 1267,
+     "to": 1368,
+     "ko": "대도",
+     "en": "Dadu",
+     "la": "Dadu"
+    },
+    {
+     "from": 1368,
+     "ko": "베이징",
+     "en": "Beijing",
+     "la": "Beijing"
+    }
+   ]
+  },
+  "chongqing": {
+   "ko": "충칭",
+   "en": "Chongqing",
+   "la": "Chongqing",
+   "at": [106.55, 29.56],
+   "rank": 1.8,
+   "from": 1189
+  },
+  "wuhan": {
+   "ko": "우한",
+   "en": "Wuhan",
+   "la": "Wuhan",
+   "at": [114.3, 30.59],
+   "rank": 1.8,
+   "from": 1927
+  },
+  "guangzhou": {
+   "ko": "광저우",
+   "en": "Guangzhou",
+   "la": "Guangzhou",
+   "at": [113.26, 23.13],
+   "rank": 1.3,
+   "from": -214
+  },
+  "quanzhou": {
+   "ko": "취안저우",
+   "en": "Quanzhou",
+   "la": "Quanzhou",
+   "at": [118.6, 24.9],
+   "rank": 1.6,
+   "from": 718
+  },
+  "macau": {
+   "ko": "마카오",
+   "en": "Macau",
+   "la": "Macau",
+   "at": [113.55, 22.19],
+   "rank": 1.7,
+   "from": 1557
+  },
+  "shenzhen": {
+   "ko": "선전",
+   "en": "Shenzhen",
+   "la": "Shenzhen",
+   "at": [114.06, 22.54],
+   "rank": 2,
+   "from": 1980
+  },
+  "xiamen": {
+   "ko": "샤먼",
+   "en": "Xiamen",
+   "la": "Xiamen",
+   "at": [118.09, 24.48],
+   "rank": 1.9,
+   "from": 1387
+  },
+  "taipei": {
+   "ko": "타이베이",
+   "en": "Taipei",
+   "la": "Taipei",
+   "at": [121.56, 25.03],
+   "rank": 1.5,
+   "from": 1884
+  },
+  "dali": {
+   "ko": "다리",
+   "en": "Dali",
+   "la": "Dali",
+   "at": [100.23, 25.6],
+   "rank": 1.9,
+   "from": 738
+  },
+  "lanzhou": {
+   "ko": "란저우",
+   "en": "Lanzhou",
+   "la": "Lanzhou",
+   "at": [103.83, 36.06],
+   "rank": 1.8,
+   "from": -86
+  },
+  "lhasa": {
+   "ko": "라싸",
+   "en": "Lhasa",
+   "la": "Lhasa",
+   "at": [91.13, 29.65],
+   "rank": 1.7,
+   "from": 637
+  },
+  "datong": {
+   "ko": "다퉁",
+   "en": "Datong",
+   "la": "Datong",
+   "at": [113.3, 40.08],
+   "rank": 1.9,
+   "from": -200
+  },
+  "taiyuan": {
+   "ko": "타이위안",
+   "en": "Taiyuan",
+   "la": "Taiyuan",
+   "at": [112.55, 37.87],
+   "rank": 1.9,
+   "from": -497
+  },
+  "shenyang": {
+   "ko": "선양",
+   "en": "Shenyang",
+   "la": "Shenyang",
+   "at": [123.43, 41.8],
+   "rank": 1.8,
+   "from": 1300
+  },
+  "tianjin": {
+   "ko": "톈진",
+   "en": "Tianjin",
+   "la": "Tianjin",
+   "at": [117.2, 39.13],
+   "rank": 1.8,
+   "from": 1404
+  },
+  "qingdao": {
+   "ko": "칭다오",
+   "en": "Qingdao",
+   "la": "Qingdao",
+   "at": [120.38, 36.07],
+   "rank": 1.8,
+   "from": 1891
+  },
+  "gyeongju": {
+   "ko": "경주",
+   "en": "Gyeongju",
+   "la": "Gyeongju",
+   "at": [129.22, 35.85],
+   "rank": 1.7,
+   "from": -57,
+   "to": 1394,
+   "names": [
+    {
+     "to": 935,
+     "ko": "서라벌",
+     "en": "Seorabeol",
+     "la": "Seorabeol"
+    },
+    {
+     "from": 935,
+     "ko": "경주",
+     "en": "Gyeongju",
+     "la": "Gyeongju"
+    }
+   ]
+  },
+  "kaesong": {
+   "ko": "개경",
+   "en": "Kaesong",
+   "la": "Kaesong",
+   "at": [126.55, 37.97],
+   "rank": 1.6,
+   "from": 919
+  },
+  "busan": {
+   "ko": "부산",
+   "en": "Busan",
+   "la": "Busan",
+   "at": [129.04, 35.18],
+   "rank": 1.6,
+   "from": 1400
+  },
+  "pyongyang": {
+   "ko": "평양",
+   "en": "Pyongyang",
+   "la": "Pyongyang",
+   "at": [125.75, 39.02],
+   "rank": 1.7,
+   "from": -194
+  },
+  "kyoto": {
+   "ko": "교토",
+   "en": "Kyoto",
+   "la": "Kyoto",
+   "at": [135.77, 35.01],
+   "rank": 1.4,
+   "from": 794
+  },
+  "nara": {
+   "ko": "나라",
+   "en": "Nara",
+   "la": "Nara",
+   "at": [135.8, 34.69],
+   "rank": 1.7,
+   "from": 710
+  },
+  "osaka": {
+   "ko": "오사카",
+   "en": "Osaka",
+   "la": "Osaka",
+   "at": [135.5, 34.69],
+   "rank": 1.6,
+   "from": 1496
+  },
+  "nagasaki": {
+   "ko": "나가사키",
+   "en": "Nagasaki",
+   "la": "Nagasaki",
+   "at": [129.87, 32.75],
+   "rank": 1.6,
+   "from": 1571
+  },
+  "fukuoka": {
+   "ko": "후쿠오카",
+   "en": "Fukuoka",
+   "la": "Fukuoka",
+   "at": [130.4, 33.59],
+   "rank": 1.8,
+   "from": 1889
+  },
+  "sapporo": {
+   "ko": "삿포로",
+   "en": "Sapporo",
+   "la": "Sapporo",
+   "at": [141.35, 43.06],
+   "rank": 1.7,
+   "from": 1869
+  },
+  "nagoya": {
+   "ko": "나고야",
+   "en": "Nagoya",
+   "la": "Nagoya",
+   "at": [136.9, 35.18],
+   "rank": 1.9,
+   "from": 1610
+  },
+  "sendai": {
+   "ko": "센다이",
+   "en": "Sendai",
+   "la": "Sendai",
+   "at": [140.87, 38.27],
+   "rank": 1.9,
+   "from": 1601
+  },
+  "niigata": {
+   "ko": "니가타",
+   "en": "Niigata",
+   "la": "Niigata",
+   "at": [139.04, 37.9],
+   "rank": 2,
+   "from": 1869
+  },
+  "naha": {
+   "ko": "나하",
+   "en": "Naha",
+   "la": "Naha",
+   "at": [127.68, 26.21],
+   "rank": 1.8,
+   "from": 1400
+  },
+  "vladivostok": {
+   "ko": "블라디보스토크",
+   "en": "Vladivostok",
+   "la": "Vladivostok",
+   "at": [131.9, 43.12],
+   "rank": 1.6,
+   "from": 1860
+  },
+  "ulaanbaatar": {
+   "ko": "울란바토르",
+   "en": "Ulaanbaatar",
+   "la": "Ulaanbaatar",
+   "at": [106.92, 47.92],
+   "rank": 1.6,
+   "from": 1924
+  },
+  "cebu": {
+   "ko": "세부",
+   "en": "Cebu",
+   "la": "Cebu",
+   "at": [123.89, 10.32],
+   "rank": 1.7,
+   "from": 1565
+  },
+  "davao": {
+   "ko": "다바오",
+   "en": "Davao",
+   "la": "Davao",
+   "at": [125.6, 7.07],
+   "rank": 2,
+   "from": 1848
+  },
+  "hanoi": {
+   "ko": "하노이",
+   "en": "Hanoi",
+   "la": "Hanoi",
+   "at": [105.85, 21.03],
+   "rank": 1.6,
+   "from": 1010,
+   "names": [
+    {
+     "to": 1831,
+     "ko": "탕롱",
+     "en": "Thang Long",
+     "la": "Thang Long"
+    },
+    {
+     "from": 1831,
+     "ko": "하노이",
+     "en": "Hanoi",
+     "la": "Hanoi"
+    }
+   ]
+  },
+  "saigon": {
+   "ko": "사이공",
+   "en": "Saigon",
+   "la": "Saigon",
+   "at": [106.7, 10.78],
+   "rank": 1.7,
+   "from": 1698,
+   "names": [
+    {
+     "to": 1976.5,
+     "ko": "사이공",
+     "en": "Saigon",
+     "la": "Saigon"
+    },
+    {
+     "from": 1976.5,
+     "ko": "호찌민",
+     "en": "Ho Chi Minh City",
+     "la": "Ho Chi Minh City"
+    }
+   ]
+  },
+  "bangkok": {
+   "ko": "방콕",
+   "en": "Bangkok",
+   "la": "Bangkok",
+   "at": [100.5, 13.75],
+   "rank": 1.3,
+   "from": 1782
+  },
+  "ayutthaya": {
+   "ko": "아유타야",
+   "en": "Ayutthaya",
+   "la": "Ayutthaya",
+   "at": [100.57, 14.35],
+   "rank": 1.8,
+   "from": 1351,
+   "to": 1767
+  },
+  "malacca": {
+   "ko": "말라카",
+   "en": "Malacca",
+   "la": "Malacca",
+   "at": [102.25, 2.2],
+   "rank": 1.6,
+   "from": 1400
+  },
+  "kualalumpur": {
+   "ko": "쿠알라룸푸르",
+   "en": "Kuala Lumpur",
+   "la": "Kuala Lumpur",
+   "at": [101.69, 3.14],
+   "rank": 1.6,
+   "from": 1857
+  },
+  "jakarta": {
+   "ko": "바타비아",
+   "en": "Batavia",
+   "la": "Batavia",
+   "at": [106.83, -6.2],
+   "rank": 1.4,
+   "from": 1619,
+   "names": [
+    {
+     "to": 1942,
+     "ko": "바타비아",
+     "en": "Batavia",
+     "la": "Batavia"
+    },
+    {
+     "from": 1942,
+     "ko": "자카르타",
+     "en": "Jakarta",
+     "la": "Jakarta"
+    }
+   ]
+  },
+  "banten": {
+   "ko": "반텐",
+   "en": "Banten",
+   "la": "Banten",
+   "at": [106.15, -6.03],
+   "rank": 1.7,
+   "from": 1526,
+   "to": 1813
+  },
+  "angkor": {
+   "ko": "앙코르",
+   "en": "Angkor",
+   "la": "Angkor",
+   "at": [103.87, 13.41],
+   "rank": 1.7,
+   "from": 802,
+   "to": 1431
+  },
+  "yangon": {
+   "ko": "양곤",
+   "en": "Yangon",
+   "la": "Yangon",
+   "at": [96.16, 16.8],
+   "rank": 1.7,
+   "from": 1755
+  },
+  "surabaya": {
+   "ko": "수라바야",
+   "en": "Surabaya",
+   "la": "Surabaya",
+   "at": [112.75, -7.25],
+   "rank": 2,
+   "from": 1293
+  },
+  "makassar": {
+   "ko": "마카사르",
+   "en": "Makassar",
+   "la": "Makassar",
+   "at": [119.42, -5.14],
+   "rank": 1.9,
+   "from": 1530
+  },
+  "brunei": {
+   "ko": "브루나이",
+   "en": "Brunei",
+   "la": "Brunei",
+   "at": [114.94, 4.9],
+   "rank": 1.8,
+   "from": 1368
+  },
+  "guam": {
+   "ko": "괌",
+   "en": "Guam",
+   "la": "Guam",
+   "at": [144.75, 13.47],
+   "rank": 1.4,
+   "from": 1521
+  },
+  "calicut": {
+   "ko": "칼리컷",
+   "en": "Calicut",
+   "la": "Calicut",
+   "at": [75.77, 11.25],
+   "rank": 1.6,
+   "from": 1100,
+   "to": 1956
+  },
+  "muziris": {
+   "ko": "무지리스",
+   "en": "Muziris",
+   "la": "Muziris",
+   "at": [76.2, 10.15],
+   "rank": 1.4,
+   "from": -100,
+   "to": 1341
+  },
+  "barygaza": {
+   "ko": "바리가자",
+   "en": "Barygaza",
+   "la": "Barygaza",
+   "at": [72.99, 21.7],
+   "rank": 1.5,
+   "from": -300,
+   "to": 500
+  },
+  "goa": {
+   "ko": "고아",
+   "en": "Goa",
+   "la": "Goa",
+   "at": [73.83, 15.5],
+   "rank": 1.7,
+   "from": 1510
+  },
+  "mumbai": {
+   "ko": "봄베이",
+   "en": "Bombay",
+   "la": "Bombay",
+   "at": [72.88, 19.08],
+   "rank": 1.3,
+   "from": 1668,
+   "names": [
+    {
+     "to": 1995.8,
+     "ko": "봄베이",
+     "en": "Bombay",
+     "la": "Bombay"
+    },
+    {
+     "from": 1995.8,
+     "ko": "뭄바이",
+     "en": "Mumbai",
+     "la": "Mumbai"
+    }
+   ]
+  },
+  "delhi": {
+   "ko": "델리",
+   "en": "Delhi",
+   "la": "Delhi",
+   "at": [77.21, 28.61],
+   "rank": 1.3,
+   "from": 1052
+  },
+  "calcutta": {
+   "ko": "캘커타",
+   "en": "Calcutta",
+   "la": "Calcutta",
+   "at": [88.36, 22.57],
+   "rank": 1.5,
+   "from": 1690,
+   "names": [
+    {
+     "to": 2001,
+     "ko": "캘커타",
+     "en": "Calcutta",
+     "la": "Calcutta"
+    },
+    {
+     "from": 2001,
+     "ko": "콜카타",
+     "en": "Kolkata",
+     "la": "Kolkata"
+    }
+   ]
+  },
+  "pataliputra": {
+   "ko": "파탈리푸트라",
+   "en": "Pataliputra",
+   "la": "Pataliputra",
+   "at": [85.14, 25.6],
+   "rank": 1.6,
+   "from": -490,
+   "to": 600
+  },
+  "taxila": {
+   "ko": "탁실라",
+   "en": "Taxila",
+   "la": "Taxila",
+   "at": [72.83, 33.75],
+   "rank": 1.7,
+   "from": -600,
+   "to": 500
+  },
+  "colombo": {
+   "ko": "콜롬보",
+   "en": "Colombo",
+   "la": "Colombo",
+   "at": [79.86, 6.93],
+   "rank": 1.7,
+   "from": 1518
+  },
+  "madras": {
+   "ko": "마드라스",
+   "en": "Madras",
+   "la": "Madras",
+   "at": [80.27, 13.08],
+   "rank": 1.8,
+   "from": 1639,
+   "to": 1996
+  },
+  "karachi": {
+   "ko": "카라치",
+   "en": "Karachi",
+   "la": "Karachi",
+   "at": [67.0, 24.86],
+   "rank": 1.8,
+   "from": 1729
+  },
+  "anuradhapura": {
+   "ko": "아누라다푸라",
+   "en": "Anuradhapura",
+   "la": "Anuradhapura",
+   "at": [80.4, 8.35],
+   "rank": 1.7,
+   "from": -380,
+   "to": 1017
+  },
+  "boston": {
+   "ko": "보스턴",
+   "en": "Boston",
+   "la": "Boston",
+   "at": [-71.06, 42.36],
+   "rank": 1.4,
+   "from": 1630
+  },
+  "philadelphia": {
+   "ko": "필라델피아",
+   "en": "Philadelphia",
+   "la": "Philadelphia",
+   "at": [-75.17, 39.95],
+   "rank": 1.5,
+   "from": 1682
+  },
+  "washington": {
+   "ko": "워싱턴",
+   "en": "Washington",
+   "la": "Washington",
+   "at": [-77.04, 38.9],
+   "rank": 1.3,
+   "from": 1791
+  },
+  "baltimore": {
+   "ko": "볼티모어",
+   "en": "Baltimore",
+   "la": "Baltimore",
+   "at": [-76.61, 39.29],
+   "rank": 2,
+   "from": 1729
+  },
+  "chicago": {
+   "ko": "시카고",
+   "en": "Chicago",
+   "la": "Chicago",
+   "at": [-87.63, 41.88],
+   "rank": 1.4,
+   "from": 1833
+  },
+  "montreal": {
+   "ko": "몬트리올",
+   "en": "Montreal",
+   "la": "Montreal",
+   "at": [-73.57, 45.5],
+   "rank": 1.6,
+   "from": 1642
+  },
+  "toronto": {
+   "ko": "토론토",
+   "en": "Toronto",
+   "la": "Toronto",
+   "at": [-79.38, 43.65],
+   "rank": 1.7,
+   "from": 1834
+  },
+  "ottawa": {
+   "ko": "오타와",
+   "en": "Ottawa",
+   "la": "Ottawa",
+   "at": [-75.7, 45.42],
+   "rank": 1.9,
+   "from": 1855
+  },
+  "quebec": {
+   "ko": "퀘벡",
+   "en": "Quebec",
+   "la": "Quebec",
+   "at": [-71.21, 46.81],
+   "rank": 1.8,
+   "from": 1608
+  },
+  "portland": {
+   "ko": "포틀랜드",
+   "en": "Portland",
+   "la": "Portland",
+   "at": [-70.26, 43.66],
+   "rank": 2,
+   "from": 1786
+  },
+  "concord": {
+   "ko": "콩코드",
+   "en": "Concord",
+   "la": "Concord",
+   "at": [-71.54, 43.21],
+   "rank": 2.2,
+   "from": 1765
+  },
+  "burlington": {
+   "ko": "벌링턴",
+   "en": "Burlington",
+   "la": "Burlington",
+   "at": [-73.21, 44.48],
+   "rank": 2.1,
+   "from": 1785
+  },
+  "albany": {
+   "ko": "올버니",
+   "en": "Albany",
+   "la": "Albany",
+   "at": [-73.76, 42.65],
+   "rank": 2,
+   "from": 1686
+  },
+  "hartford": {
+   "ko": "하트퍼드",
+   "en": "Hartford",
+   "la": "Hartford",
+   "at": [-72.69, 41.76],
+   "rank": 2.1,
+   "from": 1637
+  },
+  "halifax": {
+   "ko": "핼리팩스",
+   "en": "Halifax",
+   "la": "Halifax",
+   "at": [-63.57, 44.65],
+   "rank": 1.8,
+   "from": 1749
+  },
+  "stjohns": {
+   "ko": "세인트존스",
+   "en": "St John's",
+   "la": "St John's",
+   "at": [-52.71, 47.56],
+   "rank": 1.7,
+   "from": 1583
+  },
+  "pittsburgh": {
+   "ko": "피츠버그",
+   "en": "Pittsburgh",
+   "la": "Pittsburgh",
+   "at": [-79.99, 40.44],
+   "rank": 2,
+   "from": 1758
+  },
+  "buffalo": {
+   "ko": "버펄로",
+   "en": "Buffalo",
+   "la": "Buffalo",
+   "at": [-78.88, 42.89],
+   "rank": 2.1,
+   "from": 1832
+  },
+  "richmond": {
+   "ko": "리치먼드",
+   "en": "Richmond",
+   "la": "Richmond",
+   "at": [-77.44, 37.54],
+   "rank": 2,
+   "from": 1737
+  },
+  "providence": {
+   "ko": "프로비던스",
+   "en": "Providence",
+   "la": "Providence",
+   "at": [-71.41, 41.82],
+   "rank": 2.2,
+   "from": 1636
+  },
+  "charleston": {
+   "ko": "찰스턴",
+   "en": "Charleston",
+   "la": "Charleston",
+   "at": [-79.93, 32.78],
+   "rank": 1.9,
+   "from": 1670
+  },
+  "neworleans": {
+   "ko": "뉴올리언스",
+   "en": "New Orleans",
+   "la": "New Orleans",
+   "at": [-90.07, 29.95],
+   "rank": 1.6,
+   "from": 1718
+  },
+  "miami": {
+   "ko": "마이애미",
+   "en": "Miami",
+   "la": "Miami",
+   "at": [-80.19, 25.76],
+   "rank": 1.7,
+   "from": 1896
+  },
+  "houston": {
+   "ko": "휴스턴",
+   "en": "Houston",
+   "la": "Houston",
+   "at": [-95.37, 29.76],
+   "rank": 1.7,
+   "from": 1837
+  },
+  "sanfrancisco": {
+   "ko": "샌프란시스코",
+   "en": "San Francisco",
+   "la": "San Francisco",
+   "at": [-122.42, 37.77],
+   "rank": 1.4,
+   "from": 1847
+  },
+  "losangeles": {
+   "ko": "로스앤젤레스",
+   "en": "Los Angeles",
+   "la": "Los Angeles",
+   "at": [-118.24, 34.05],
+   "rank": 1.5,
+   "from": 1781
+  },
+  "seattle": {
+   "ko": "시애틀",
+   "en": "Seattle",
+   "la": "Seattle",
+   "at": [-122.33, 47.61],
+   "rank": 1.7,
+   "from": 1869
+  },
+  "vancouver": {
+   "ko": "밴쿠버",
+   "en": "Vancouver",
+   "la": "Vancouver",
+   "at": [-123.12, 49.28],
+   "rank": 1.7,
+   "from": 1886
+  },
+  "denver": {
+   "ko": "덴버",
+   "en": "Denver",
+   "la": "Denver",
+   "at": [-104.99, 39.74],
+   "rank": 1.8,
+   "from": 1861
+  },
+  "anchorage": {
+   "ko": "앵커리지",
+   "en": "Anchorage",
+   "la": "Anchorage",
+   "at": [-149.9, 61.22],
+   "rank": 1.6,
+   "from": 1920
+  },
+  "honolulu": {
+   "ko": "호놀룰루",
+   "en": "Honolulu",
+   "la": "Honolulu",
+   "at": [-157.86, 21.31],
+   "rank": 1.4,
+   "from": 1845
+  },
+  "mexico": {
+   "ko": "멕시코시티",
+   "en": "Mexico City",
+   "la": "Mexico City",
+   "at": [-99.13, 19.43],
+   "rank": 1.2,
+   "from": 1325,
+   "names": [
+    {
+     "to": 1521.6,
+     "ko": "테노치티틀란",
+     "en": "Tenochtitlan",
+     "la": "Tenochtitlan"
+    },
+    {
+     "from": 1521.6,
+     "ko": "멕시코시티",
+     "en": "Mexico City",
+     "la": "Mexico City"
+    }
+   ]
+  },
+  "veracruz": {
+   "ko": "베라크루스",
+   "en": "Veracruz",
+   "la": "Veracruz",
+   "at": [-96.13, 19.2],
+   "rank": 1.7,
+   "from": 1519
+  },
+  "acapulco": {
+   "ko": "아카풀코",
+   "en": "Acapulco",
+   "la": "Acapulco",
+   "at": [-99.9, 16.85],
+   "rank": 1.4,
+   "from": 1550
+  },
+  "havana": {
+   "ko": "아바나",
+   "en": "Havana",
+   "la": "Havana",
+   "at": [-82.35, 23.15],
+   "rank": 1.3,
+   "from": 1519
+  },
+  "santodomingo": {
+   "ko": "산토도밍고",
+   "en": "Santo Domingo",
+   "la": "Santo Domingo",
+   "at": [-69.93, 18.49],
+   "rank": 1.7,
+   "from": 1498
+  },
+  "cartagena": {
+   "ko": "카르타헤나",
+   "en": "Cartagena",
+   "la": "Cartagena",
+   "at": [-75.51, 10.4],
+   "rank": 1.6,
+   "from": 1533
+  },
+  "panama": {
+   "ko": "파나마",
+   "en": "Panama City",
+   "la": "Panama City",
+   "at": [-79.5, 8.95],
+   "rank": 1.4,
+   "from": 1519
+  },
+  "bogota": {
+   "ko": "보고타",
+   "en": "Bogota",
+   "la": "Bogota",
+   "at": [-74.07, 4.71],
+   "rank": 1.7,
+   "from": 1538
+  },
+  "quito": {
+   "ko": "키토",
+   "en": "Quito",
+   "la": "Quito",
+   "at": [-78.47, -0.18],
+   "rank": 1.6,
+   "from": 1534
+  },
+  "lima": {
+   "ko": "리마",
+   "en": "Lima",
+   "la": "Lima",
+   "at": [-77.04, -12.05],
+   "rank": 1.2,
+   "from": 1535
+  },
+  "cusco": {
+   "ko": "쿠스코",
+   "en": "Cusco",
+   "la": "Cusco",
+   "at": [-71.97, -13.53],
+   "rank": 1.3,
+   "from": 1200
+  },
+  "arequipa": {
+   "ko": "아레키파",
+   "en": "Arequipa",
+   "la": "Arequipa",
+   "at": [-71.54, -16.41],
+   "rank": 1.8,
+   "from": 1540
+  },
+  "lapaz": {
+   "ko": "라파스",
+   "en": "La Paz",
+   "la": "La Paz",
+   "at": [-68.15, -16.5],
+   "rank": 1.7,
+   "from": 1548
+  },
+  "sucre": {
+   "ko": "라플라타",
+   "en": "La Plata",
+   "la": "La Plata",
+   "at": [-65.26, -19.04],
+   "rank": 1.8,
+   "from": 1538,
+   "to": 1839
+  },
+  "arica": {
+   "ko": "아리카",
+   "en": "Arica",
+   "la": "Arica",
+   "at": [-70.31, -18.48],
+   "rank": 1.8,
+   "from": 1541
+  },
+  "oruro": {
+   "ko": "오루로",
+   "en": "Oruro",
+   "la": "Oruro",
+   "at": [-67.11, -17.97],
+   "rank": 2.1,
+   "from": 1606
+  },
+  "trujillo": {
+   "ko": "트루히요",
+   "en": "Trujillo",
+   "la": "Trujillo",
+   "at": [-79.03, -8.11],
+   "rank": 1.8,
+   "from": 1534
+  },
+  "santiago": {
+   "ko": "산티아고",
+   "en": "Santiago",
+   "la": "Santiago",
+   "at": [-70.65, -33.45],
+   "rank": 1.5,
+   "from": 1541
+  },
+  "asuncion": {
+   "ko": "아순시온",
+   "en": "Asuncion",
+   "la": "Asuncion",
+   "at": [-57.58, -25.26],
+   "rank": 1.7,
+   "from": 1537
+  },
+  "buenosaires": {
+   "ko": "부에노스아이레스",
+   "en": "Buenos Aires",
+   "la": "Buenos Aires",
+   "at": [-58.38, -34.6],
+   "rank": 1.4,
+   "from": 1580
+  },
+  "saopaulo": {
+   "ko": "상파울루",
+   "en": "Sao Paulo",
+   "la": "Sao Paulo",
+   "at": [-46.63, -23.55],
+   "rank": 1.4,
+   "from": 1554
+  },
+  "rio": {
+   "ko": "리우데자네이루",
+   "en": "Rio de Janeiro",
+   "la": "Rio de Janeiro",
+   "at": [-43.2, -22.91],
+   "rank": 1.5,
+   "from": 1565
+  },
+  "salvador": {
+   "ko": "사우바도르",
+   "en": "Salvador",
+   "la": "Salvador",
+   "at": [-38.5, -12.97],
+   "rank": 1.7,
+   "from": 1549
+  },
+  "caracas": {
+   "ko": "카라카스",
+   "en": "Caracas",
+   "la": "Caracas",
+   "at": [-66.9, 10.48],
+   "rank": 1.8,
+   "from": 1567
+  },
+  "capetown": {
+   "ko": "케이프타운",
+   "en": "Cape Town",
+   "la": "Cape Town",
+   "at": [18.42, -33.92],
+   "rank": 1.4,
+   "from": 1652
+  },
+  "johannesburg": {
+   "ko": "요하네스버그",
+   "en": "Johannesburg",
+   "la": "Johannesburg",
+   "at": [28.05, -26.2],
+   "rank": 1.5,
+   "from": 1886
+  },
+  "timbuktu": {
+   "ko": "팀북투",
+   "en": "Timbuktu",
+   "la": "Timbuktu",
+   "at": [-3.0, 16.77],
+   "rank": 1.6,
+   "from": 1100
+  },
+  "elmina": {
+   "ko": "엘미나",
+   "en": "Elmina",
+   "la": "Elmina",
+   "at": [-1.35, 5.08],
+   "rank": 1.8,
+   "from": 1482
+  },
+  "lagos": {
+   "ko": "라고스",
+   "en": "Lagos",
+   "la": "Lagos",
+   "at": [3.38, 6.52],
+   "rank": 1.6,
+   "from": 1862
+  },
+  "nairobi": {
+   "ko": "나이로비",
+   "en": "Nairobi",
+   "la": "Nairobi",
+   "at": [36.82, -1.29],
+   "rank": 1.6,
+   "from": 1899
+  },
+  "mombasa": {
+   "ko": "몸바사",
+   "en": "Mombasa",
+   "la": "Mombasa",
+   "at": [39.67, -4.05],
+   "rank": 1.8,
+   "from": 900
+  },
+  "kilwa": {
+   "ko": "킬와",
+   "en": "Kilwa",
+   "la": "Kilwa",
+   "at": [39.5, -8.96],
+   "rank": 1.8,
+   "from": 960,
+   "to": 1840
+  },
+  "axum": {
+   "ko": "악숨",
+   "en": "Aksum",
+   "la": "Aksum",
+   "at": [38.72, 14.13],
+   "rank": 1.7,
+   "from": -100,
+   "to": 960
+  },
+  "berenice": {
+   "ko": "베레니케",
+   "en": "Berenice",
+   "la": "Berenice",
+   "at": [35.47, 23.91],
+   "rank": 1.9,
+   "from": -275,
+   "to": 550
+  },
+  "addis": {
+   "ko": "아디스아바바",
+   "en": "Addis Ababa",
+   "la": "Addis Ababa",
+   "at": [38.75, 9.02],
+   "rank": 1.8,
+   "from": 1886
+  },
+  "casablanca": {
+   "ko": "카사블랑카",
+   "en": "Casablanca",
+   "la": "Casablanca",
+   "at": [-7.59, 33.57],
+   "rank": 1.6,
+   "from": 1770
+  },
+  "dakar": {
+   "ko": "다카르",
+   "en": "Dakar",
+   "la": "Dakar",
+   "at": [-17.44, 14.69],
+   "rank": 1.7,
+   "from": 1857
+  },
+  "sydney": {
+   "ko": "시드니",
+   "en": "Sydney",
+   "la": "Sydney",
+   "at": [151.21, -33.87],
+   "rank": 1.4,
+   "from": 1788
+  },
+  "perth": {
+   "ko": "퍼스",
+   "en": "Perth",
+   "la": "Perth",
+   "at": [115.86, -31.95],
+   "rank": 1.8,
+   "from": 1829
+  },
+  "darwin": {
+   "ko": "다윈",
+   "en": "Darwin",
+   "la": "Darwin",
+   "at": [130.84, -12.46],
+   "rank": 1.9,
+   "from": 1869
+  },
+  "almaty": {
+   "ko": "알마티",
+   "en": "Almaty",
+   "la": "Almaty",
+   "at": [76.9, 43.24],
+   "rank": 1.7,
+   "from": 1921
+  },
+  "novosibirsk": {
+   "ko": "노보시비르스크",
+   "en": "Novosibirsk",
+   "la": "Novosibirsk",
+   "at": [82.92, 55.03],
+   "rank": 1.7,
+   "from": 1926
+  },
+  "irkutsk": {
+   "ko": "이르쿠츠크",
+   "en": "Irkutsk",
+   "la": "Irkutsk",
+   "at": [104.3, 52.29],
+   "rank": 1.7,
+   "from": 1686
+  },
+  "yakutsk": {
+   "ko": "야쿠츠크",
+   "en": "Yakutsk",
+   "la": "Yakutsk",
+   "at": [129.73, 62.03],
+   "rank": 1.8,
+   "from": 1632
+  }
+ },
+ "scenes": [
+  {
+   "id": "lydia",
+   "dur": 56.4,
+   "intro": 3.0,
+   "act": {
+    "ko": "제1장",
+    "en": "Chapter 1"
+   },
+   "title": {
+    "ko": "금화의 탄생",
+    "en": "The Birth of Coin"
+   },
+   "range": {
+    "ko": "기원전 600 — 331년",
+    "en": "600 – 331 BC"
+   },
+   "gold": 0.4,
+   "regions": {
+    "t": 0,
+    "dur": 0.01,
+    "stagger": 0,
+    "set": {
+     "else": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "year": -600,
+     "label": {
+      "ko": "사르디스",
+      "en": "Sardis",
+      "la": "Sardis"
+     },
+     "name": {
+      "ko": "주화가 태어난 왕국",
+      "en": "The kingdom that struck the first coins"
+     },
+     "pin": [28.04, 38.49],
+     "cam": {
+      "at": [28.0, 38.1],
+      "dist": 0.17,
+      "tilt": 34,
+      "hd": -4
+     },
+     "captions": [
+      {
+       "ko": "기원전 600년 무렵, 리디아가 사자 무늬 주화를 찍었다",
+       "en": "Around 600 BC, Lydia struck coins marked with a lion"
+      },
+      {
+       "ko": "금과 은이 섞인 호박금, 왕이 무게를 보증한 돈이었다",
+       "en": "Electrum, gold mixed with silver, its weight vouched for by the king"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "beacon",
+       "at": [28.04, 38.49],
+       "t": [0.3],
+       "h": 300
+      },
+      {
+       "type": "spot",
+       "at": [28.04, 38.49],
+       "t": [0.2, 9],
+       "r": 24
+      },
+      {
+       "type": "mint",
+       "at": [28.04, 38.49],
+       "t": [0.7, 8],
+       "n": 14,
+       "r": 190,
+       "size": 50
+      },
+      {
+       "type": "pulse",
+       "at": [28.04, 38.49],
+       "t": [0.7],
+       "n": 3,
+       "r": 260,
+       "color": [0.24, 0.96, 0.62]
+      }
+     ],
+     "spread": [
+      {
+       "p": "lydia",
+       "at": [
+        [28.4, 38.6, 1.5]
+       ],
+       "t": 0.4,
+       "dur": 3
+      }
+     ]
+    },
+    {
+     "year": -550,
+     "label": {
+      "ko": "사르디스",
+      "en": "Sardis",
+      "la": "Sardis"
+     },
+     "name": {
+      "ko": "크로이소스의 순금화",
+      "en": "Croesus and pure gold"
+     },
+     "pin": [28.04, 38.49],
+     "cam": {
+      "at": [28.3, 38.0],
+      "dist": 0.27,
+      "tilt": 30,
+      "hd": 4
+     },
+     "captions": [
+      {
+       "ko": "기원전 550년 무렵, 크로이소스가 금화와 은화를 나눠 찍었다",
+       "en": "Around 550 BC, Croesus split gold coins from silver ones"
+      },
+      {
+       "ko": "금과 은 사이의 값이 처음으로 눈에 보이게 됐다",
+       "en": "For the first time, the price of gold in silver could be seen"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "beacon",
+       "at": [28.04, 38.49],
+       "t": [0.2],
+       "h": 260
+      },
+      {
+       "type": "mint",
+       "at": [28.04, 38.49],
+       "t": [0.6, 8],
+       "n": 9,
+       "r": 150,
+       "size": 44,
+       "color": "gold"
+      },
+      {
+       "type": "mint",
+       "at": [28.3, 38.35],
+       "t": [1.5, 8],
+       "n": 9,
+       "r": 170,
+       "size": 40,
+       "color": [0.86, 0.9, 0.98],
+       "cargo": "silver"
+      }
+     ],
+     "spread": [
+      {
+       "p": "lydia",
+       "at": [
+        [29.6, 38.9, 2.7]
+       ],
+       "t": 0.4,
+       "dur": 3
+      }
+     ]
+    },
+    {
+     "year": -546,
+     "label": {
+      "ko": "사르디스",
+      "en": "Sardis",
+      "la": "Sardis"
+     },
+     "name": {
+      "ko": "페르시아가 물려받은 금화",
+      "en": "A coinage Persia inherited"
+     },
+     "pin": [28.04, 38.49],
+     "cam": {
+      "at": [37.8, 36.6],
+      "dist": 0.56,
+      "tilt": 28,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 546년 무렵, 페르시아가 사르디스를 차지했다",
+       "en": "Around 546 BC, Persia took Sardis"
+      },
+      {
+       "ko": "주화는 사라지지 않고 제국의 길로 들어섰다",
+       "en": "The coins lived on and entered an empire"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "sardis_susa"
+       ],
+       "t": [0.6, 5.0],
+       "root": true,
+       "ride": {
+        "icon": "coin",
+        "n": 5,
+        "size": 36,
+        "color": "gold"
+       }
+      }
+     ],
+     "hubs": [
+      "sardis",
+      "susa"
+     ],
+     "spread": [
+      {
+       "p": "persia",
+       "at": [
+        [50, 32, 11],
+        [36, 38.6, 6]
+       ],
+       "t": 0.8,
+       "dur": 3.4,
+       "step": 1.2
+      }
+     ],
+     "clear": [
+      {
+       "p": "lydia",
+       "t": 1.5
+      }
+     ]
+    },
+    {
+     "year": -483,
+     "label": {
+      "ko": "라우레이온",
+      "en": "Laurion",
+      "la": "Laurion"
+     },
+     "name": {
+      "ko": "아테네의 은광",
+      "en": "The silver mine of Athens"
+     },
+     "pin": [24.05, 37.71],
+     "cam": {
+      "at": [24.9, 37.5],
+      "dist": 0.16,
+      "tilt": 34,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 483년 무렵, 라우레이온에서 큰 은맥이 나왔다",
+       "en": "Around 483 BC, a great silver vein was struck at Laurion"
+      },
+      {
+       "ko": "아테네는 그 은을 나눠 갖는 대신 함대를 지었다",
+       "en": "Athens built a fleet instead of sharing the silver out"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "sardis_athens"
+       ],
+       "t": [0.4, 3.4],
+       "ride": {
+        "icon": "galley",
+        "n": 2,
+        "size": 52,
+        "color": "ivory",
+        "cargo": "gold"
+       }
+      },
+      {
+       "type": "mint",
+       "at": [24.05, 37.71],
+       "t": [2.2, 8],
+       "n": 10,
+       "r": 120,
+       "size": 36,
+       "color": [0.86, 0.9, 0.98],
+       "cargo": "silver"
+      },
+      {
+       "type": "pulse",
+       "at": [24.05, 37.71],
+       "t": [2.0],
+       "n": 2,
+       "r": 170
+      }
+     ],
+     "hubs": [
+      "athens"
+     ]
+    },
+    {
+     "year": -454,
+     "label": {
+      "ko": "아테네",
+      "en": "Athens",
+      "la": "Athens"
+     },
+     "name": {
+      "ko": "부엉이 은화의 바다",
+      "en": "A sea of silver owls"
+     },
+     "pin": [23.73, 37.98],
+     "cam": {
+      "at": [25.2, 37.7],
+      "dist": 0.27,
+      "tilt": 30,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "기원전 454년, 델로스 동맹의 금고가 아테네로 옮겨졌다",
+       "en": "In 454 BC, the Delian League moved its treasury to Athens"
+      },
+      {
+       "ko": "부엉이 은화가 에게해의 기준 돈이 됐다",
+       "en": "The silver owl became the money of the Aegean"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "beacon",
+       "at": [23.73, 37.98],
+       "t": [0.5],
+       "h": 280
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "sardis_athens"
+       ],
+       "t": [0.6, 4]
+      },
+      {
+       "type": "mint",
+       "at": [23.73, 37.98],
+       "t": [2.2, 8],
+       "n": 12,
+       "r": 230,
+       "size": 38,
+       "color": [0.86, 0.9, 0.98],
+       "cargo": "silver"
+      },
+      {
+       "type": "place",
+       "at": [25.27, 37.39],
+       "icon": "coin",
+       "t": [0.3, 9],
+       "size": 44,
+       "out": 4.5
+      }
+     ],
+     "spread": [
+      {
+       "p": "athens",
+       "at": [
+        [24.2, 38.2, 1.9],
+        [25.8, 38.3, 2.6],
+        [25.4, 40, 2.2]
+       ],
+       "t": 0.6,
+       "dur": 2.6
+      }
+     ]
+    },
+    {
+     "year": -331,
+     "label": {
+      "ko": "수사",
+      "en": "Susa",
+      "la": "Susa"
+     },
+     "name": {
+      "ko": "풀려난 페르시아의 금",
+      "en": "Persian gold set free"
+     },
+     "pin": [48.25, 32.19],
+     "cam": {
+      "at": [39.5, 34.6],
+      "dist": 0.62,
+      "tilt": 26,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 331년, 알렉산드로스가 수사의 보물 창고를 열었다",
+       "en": "In 331 BC, Alexander opened the treasury at Susa"
+      },
+      {
+       "ko": "잠자던 금과 은이 주화가 되어 세상에 풀렸다",
+       "en": "Idle gold and silver became coin and poured into the world"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "spot",
+       "at": [48.25, 32.19],
+       "t": [0.2, 9],
+       "r": 28
+      },
+      {
+       "type": "mint",
+       "at": [48.25, 32.19],
+       "t": [0.6, 8],
+       "n": 16,
+       "r": 170,
+       "size": 38
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "-sardis_susa"
+       ],
+       "t": [1.4, 5.2],
+       "ride": {
+        "icon": "coin",
+        "n": 5,
+        "size": 36,
+        "color": "gold"
+       }
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "sardis_athens"
+       ],
+       "t": [3.0, 5.5],
+       "ring": false
+      }
+     ],
+     "spread": [
+      {
+       "p": "athens",
+       "at": [
+        [23, 40.6, 3]
+       ],
+       "t": 0.4,
+       "dur": 2.4
+      }
+     ],
+     "clear": [
+      {
+       "p": "persia",
+       "t": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rome",
+   "dur": 57.47,
+   "intro": 3.0,
+   "act": {
+    "ko": "제2장",
+    "en": "Chapter 2"
+   },
+   "title": {
+    "ko": "로마, 제국의 은화",
+    "en": "Rome and the Imperial Silver"
+   },
+   "range": {
+    "ko": "기원전 211 — 330년",
+    "en": "211 BC – AD 330"
+   },
+   "gold": 0.4,
+   "regions": {
+    "set": {
+     "else": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "year": -211,
+     "label": {
+      "ko": "로마",
+      "en": "Rome",
+      "la": "Rome"
+     },
+     "name": {
+      "ko": "데나리우스의 탄생",
+      "en": "The denarius is born"
+     },
+     "pin": [12.5, 41.9],
+     "cam": {
+      "at": [14.6, 40.1],
+      "dist": 0.36,
+      "tilt": 30,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 211년 무렵, 로마가 데나리우스 은화를 내놓았다",
+       "en": "Around 211 BC, Rome introduced the silver denarius"
+      },
+      {
+       "ko": "한니발과의 전쟁 한복판에서 태어난 돈이었다",
+       "en": "It was born in the middle of the war with Hannibal"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "athens_rome"
+       ],
+       "t": [0.4, 3.8],
+       "ride": {
+        "icon": "galley",
+        "n": 3,
+        "size": 46,
+        "color": "ivory",
+        "cargo": "silver"
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [12.5, 41.9],
+       "t": [3.2],
+       "h": 300
+      },
+      {
+       "type": "mint",
+       "at": [12.5, 41.9],
+       "t": [3.4, 8],
+       "n": 9,
+       "r": 120,
+       "size": 36,
+       "color": [0.86, 0.9, 0.98],
+       "cargo": "silver"
+      }
+     ],
+     "hubs": [
+      "rome"
+     ],
+     "regions": [
+      {
+       "t": 0.3,
+       "set": {
+        "pow": [
+         "@rome1"
+        ]
+       },
+       "from": [12.5, 41.9],
+       "dur": 1.6
+      }
+     ],
+     "clear": [
+      {
+       "p": "athens",
+       "t": 0.1
+      }
+     ]
+    },
+    {
+     "year": -167,
+     "label": {
+      "ko": "로마",
+      "en": "Rome",
+      "la": "Rome"
+     },
+     "name": {
+      "ko": "세금이 멈춘 도시",
+      "en": "The city that stopped paying tax"
+     },
+     "pin": [12.5, 41.9],
+     "cam": {
+      "at": [16.6, 40.3],
+      "dist": 0.44,
+      "tilt": 28,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "기원전 167년, 마케도니아의 보물이 로마에 들어왔다",
+       "en": "In 167 BC, the treasure of Macedon reached Rome"
+      },
+      {
+       "ko": "로마 시민은 그해부터 직접세를 내지 않았다",
+       "en": "From that year, Roman citizens paid no direct tax"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "athens_rome"
+       ],
+       "t": [0.4, 4]
+      },
+      {
+       "type": "voyage",
+       "path": [
+        [22.4, 40.4],
+        [23.6, 39.6],
+        [24.0, 38.4],
+        [24.3, 37.4],
+        [22.9, 36.2],
+        [20.6, 36.6],
+        [17.6, 37.4],
+        [16, 37.6],
+        [15.62, 38.15],
+        [14.7, 39.5],
+        [12.9, 41.1],
+        [12.4, 41.8]
+       ],
+       "icon": "galley",
+       "n": 4,
+       "size": 46,
+       "cargo": "gold",
+       "line": "gold",
+       "width": 2.4,
+       "t": [0.6, 6],
+       "keep": false
+      },
+      {
+       "type": "beacon",
+       "at": [12.5, 41.9],
+       "t": [0.3],
+       "h": 300
+      },
+      {
+       "type": "pulse",
+       "at": [12.5, 41.9],
+       "t": [5.6],
+       "n": 2,
+       "r": 200
+      }
+     ],
+     "regions": [
+      {
+       "t": 0.5,
+       "set": {
+        "pow": [
+         "@rome2"
+        ]
+       },
+       "from": [12.5, 41.9],
+       "dur": 1.8
+      }
+     ]
+    },
+    {
+     "year": 64,
+     "label": {
+      "ko": "로마",
+      "en": "Rome",
+      "la": "Rome"
+     },
+     "name": {
+      "ko": "가벼워진 은화",
+      "en": "The lighter coin"
+     },
+     "pin": [12.5, 41.9],
+     "cam": {
+      "at": [14.0, 40.6],
+      "dist": 0.72,
+      "tilt": 24,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "64년, 네로가 데나리우스의 은을 줄였다",
+       "en": "In 64, Nero cut the silver in the denarius"
+      },
+      {
+       "ko": "돈의 무게를 깎는 일은 황제들의 유혹이 됐다",
+       "en": "Shaving the coinage became an imperial temptation"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "beacon",
+       "at": [12.5, 41.9],
+       "t": [0.2],
+       "h": 240,
+       "color": "crimson"
+      },
+      {
+       "type": "mint",
+       "at": [12.5, 41.9],
+       "t": [0.8, 8],
+       "n": 12,
+       "r": 240,
+       "size": 34,
+       "color": [0.62, 0.62, 0.66],
+       "glow": false
+      },
+      {
+       "type": "pulse",
+       "at": [12.5, 41.9],
+       "t": [0.8],
+       "n": 3,
+       "r": 320,
+       "color": "crimson",
+       "gap": 0.6
+      }
+     ],
+     "regions": [
+      {
+       "t": 0.2,
+       "set": {
+        "pow": [
+         "@rome3"
+        ]
+       },
+       "from": [12.5, 41.9],
+       "stagger": 0.8,
+       "dur": 1.8
+      }
+     ]
+    },
+    {
+     "year": 166,
+     "label": {
+      "ko": "일남",
+      "en": "Rinan",
+      "la": "Rinan"
+     },
+     "name": {
+      "ko": "로마의 금이 닿은 동쪽 끝",
+      "en": "Where Roman gold reached the East"
+     },
+     "pin": [107.5, 16.9],
+     "cam": {
+      "at": [68, 21],
+      "dist": 1.55,
+      "tilt": 18,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "166년, 로마에서 왔다는 사절이 한나라에 닿았다",
+       "en": "In 166, envoys said to be from Rome reached Han China"
+      },
+      {
+       "ko": "후추와 비단을 따라 로마의 금이 동쪽으로 흘렀다",
+       "en": "Roman gold ran east after pepper and silk"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "rome_alexandria",
+        "alexandria_rinan"
+       ],
+       "t": [0.2, 4.5],
+       "ride": {
+        "icon": "galley",
+        "n": 2,
+        "size": 38,
+        "color": "ivory",
+        "cargo": "gold"
+       }
+      }
+     ],
+     "hubs": [
+      "alexandria",
+      "rinan"
+     ],
+     "w": 1.12,
+     "regions": [
+      {
+       "t": 0.2,
+       "set": {
+        "pow": [
+         "@rome4"
+        ]
+       },
+       "from": [12.5, 41.9],
+       "stagger": 0.6
+      }
+     ],
+     "spread": [
+      {
+       "p": "han",
+       "at": [
+        [112, 33, 13]
+       ],
+       "t": 0.6,
+       "dur": 2.6
+      }
+     ]
+    },
+    {
+     "year": 301,
+     "label": {
+      "ko": "로마 제국",
+      "en": "Roman Empire",
+      "la": "Roman Empire"
+     },
+     "name": {
+      "ko": "법으로 묶은 물가",
+      "en": "Prices fixed by law"
+     },
+     "pin": [20.0, 41.6],
+     "cam": {
+      "at": [21, 38.6],
+      "dist": 0.78,
+      "tilt": 24,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "301년, 디오클레티아누스가 최고가격령을 내렸다",
+       "en": "In 301, Diocletian issued his Edict on Maximum Prices"
+      },
+      {
+       "ko": "돈이 가벼워지자 물가를 법으로 묶으려 했다",
+       "en": "The money had grown light, so he tried to fix prices by law"
+      }
+     ],
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "pulse",
+       "at": [20, 41.6],
+       "t": [0.6],
+       "n": 4,
+       "r": 430,
+       "color": "crimson",
+       "gap": 0.7
+      },
+      {
+       "type": "place",
+       "at": [29.9, 40.77],
+       "icon": "coin",
+       "t": [0.5, 9],
+       "size": 42,
+       "color": [0.6, 0.58, 0.58]
+      },
+      {
+       "type": "place",
+       "at": [36.16, 36.2],
+       "icon": "coin",
+       "t": [0.8, 9],
+       "size": 42,
+       "color": [0.6, 0.58, 0.58]
+      },
+      {
+       "type": "place",
+       "at": [12.5, 42.4],
+       "icon": "coin",
+       "t": [1.1, 9],
+       "size": 42,
+       "color": [0.6, 0.58, 0.58]
+      },
+      {
+       "type": "place",
+       "at": [6.64, 49.76],
+       "icon": "coin",
+       "t": [1.4, 9],
+       "size": 42,
+       "color": [0.6, 0.58, 0.58]
+      }
+     ],
+     "regions": [
+      {
+       "t": 0.3,
+       "set": {
+        "worn": [
+         "@rome4"
+        ],
+        "neutral": [
+         "r_dacia"
+        ]
+       },
+       "dur": 2.6
+      }
+     ],
+     "clear": [
+      {
+       "p": "han",
+       "t": 0.1
+      }
+     ]
+    },
+    {
+     "year": 330,
+     "label": {
+      "ko": "콘스탄티노폴리스",
+      "en": "Constantinople",
+      "la": "Constantinople"
+     },
+     "name": {
+      "ko": "솔리두스의 새 수도",
+      "en": "New capital of the solidus"
+     },
+     "pin": [28.98, 41.01],
+     "cam": {
+      "at": [24.5, 39.6],
+      "dist": 0.44,
+      "tilt": 28,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "330년, 콘스탄티노폴리스가 새 수도로 문을 열었다",
+       "en": "In 330, Constantinople opened as the new capital"
+      },
+      {
+       "ko": "솔리두스 금화는 700년 가까이 믿을 수 있는 돈으로 남았다",
+       "en": "Its gold solidus stayed trusted for almost seven centuries"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "rome_constantinople"
+       ],
+       "t": [0.4, 3.8],
+       "ride": {
+        "icon": "coin",
+        "n": 5,
+        "size": 34,
+        "color": "gold"
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [28.98, 41.01],
+       "t": [3.4],
+       "h": 320
+      },
+      {
+       "type": "mint",
+       "at": [28.98, 41.01],
+       "t": [3.6, 8],
+       "n": 10,
+       "r": 130,
+       "size": 38
+      }
+     ],
+     "hubs": [
+      "constantinople"
+     ],
+     "regions": [
+      {
+       "t": 0.6,
+       "set": {
+        "pow": [
+         "@rome3"
+        ]
+       },
+       "from": [28.98, 41.01],
+       "dur": 2.2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "silk",
+   "dur": 48.57,
+   "intro": 3.0,
+   "act": {
+    "ko": "제3장",
+    "en": "Chapter 3"
+   },
+   "title": {
+    "ko": "실크로드와 피렌체",
+    "en": "The Silk Road and Florence"
+   },
+   "range": {
+    "ko": "750 — 1284년",
+    "en": "AD 750 – 1284"
+   },
+   "gold": 0.4,
+   "regions": {
+    "set": {
+     "else": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "year": 750,
+     "label": {
+      "ko": "장안",
+      "en": "Chang'an",
+      "la": "Chang'an"
+     },
+     "name": {
+      "ko": "실크로드의 동쪽 끝",
+      "en": "Eastern end of the Silk Road"
+     },
+     "pin": [108.94, 34.34],
+     "cam": {
+      "at": [70, 34.5],
+      "dist": 1.05,
+      "tilt": 24,
+      "hd": 0,
+      "drift": [2.5, 0.2, 0.96, 1.5, 2]
+     },
+     "captions": [
+      {
+       "ko": "750년 무렵, 장안은 실크로드의 동쪽 끝이었다",
+       "en": "Around 750, Chang'an stood at the eastern end of the Silk Road"
+      },
+      {
+       "ko": "소그드 상인의 낙타가 은화와 비단을 실어 날랐다",
+       "en": "Sogdian camels carried silver coin and silk"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "silkroad"
+       ],
+       "t": [0.3, 5.4],
+       "ride": {
+        "icon": "camel",
+        "n": 5,
+        "size": 44,
+        "color": [0.96, 0.84, 0.62]
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [108.94, 34.34],
+       "t": [5.0],
+       "h": 260
+      }
+     ],
+     "hubs": [
+      "samarkand",
+      "changan"
+     ],
+     "w": 1.12,
+     "spread": [
+      {
+       "p": "tang",
+       "at": [
+        [111, 33, 12],
+        [97, 40, 5]
+       ],
+       "t": 0.6,
+       "dur": 2.6
+      },
+      {
+       "p": "abbas",
+       "at": [
+        [46, 32, 9],
+        [59, 36, 8]
+       ],
+       "t": 0.9,
+       "dur": 2.6
+      },
+      {
+       "p": "byz",
+       "at": [
+        [30, 39.4, 5]
+       ],
+       "t": 0.5,
+       "dur": 2
+      }
+     ]
+    },
+    {
+     "year": 1024,
+     "label": {
+      "ko": "청두",
+      "en": "Chengdu",
+      "la": "Chengdu"
+     },
+     "name": {
+      "ko": "나라가 낸 첫 지폐",
+      "en": "The first state paper money"
+     },
+     "pin": [104.07, 30.66],
+     "cam": {
+      "at": [107.4, 30.4],
+      "dist": 0.42,
+      "tilt": 28,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "1024년, 송나라가 청두에서 나라의 이름으로 지폐를 냈다",
+       "en": "In 1024, the Song state issued paper money in Chengdu"
+      },
+      {
+       "ko": "무거운 쇠돈을 종이 한 장이 대신했다",
+       "en": "One sheet of paper replaced a load of iron coin"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "changan_chengdu"
+       ],
+       "t": [0.3, 2.2],
+       "ride": {
+        "icon": "camel",
+        "n": 2,
+        "size": 42,
+        "color": [0.96, 0.84, 0.62]
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [104.07, 30.66],
+       "t": [1.9],
+       "h": 260,
+       "color": "emerald"
+      },
+      {
+       "type": "mint",
+       "at": [104.07, 30.66],
+       "t": [2.1, 8],
+       "n": 16,
+       "r": 200,
+       "size": 44,
+       "icon": "note",
+       "color": [0.9, 0.97, 0.88],
+       "cargo": "emerald"
+      }
+     ],
+     "hubs": [
+      "chengdu"
+     ],
+     "spread": [
+      {
+       "p": "song",
+       "at": [
+        [113, 30, 8.5],
+        [105, 30.5, 4]
+       ],
+       "t": 0.4,
+       "dur": 2.4
+      }
+     ],
+     "clear": [
+      {
+       "p": "tang",
+       "t": 0.2
+      },
+      {
+       "p": "abbas",
+       "t": 0.2
+      },
+      {
+       "p": "byz",
+       "t": 0.1
+      }
+     ]
+    },
+    {
+     "year": 1252,
+     "label": {
+      "ko": "피렌체",
+      "en": "Florence",
+      "la": "Florence"
+     },
+     "name": {
+      "ko": "유럽이 믿은 금화",
+      "en": "The gold coin Europe trusted"
+     },
+     "pin": [11.25, 43.77],
+     "cam": {
+      "at": [16.4, 41.6],
+      "dist": 0.42,
+      "tilt": 28,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "1252년, 피렌체가 플로린 금화를 찍었다",
+       "en": "In 1252, Florence struck the gold florin"
+      },
+      {
+       "ko": "순금에 가까운 이 금화를 유럽의 상인들이 믿었다",
+       "en": "Nearly pure gold, it won the trust of Europe's merchants"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "constantinople_venice",
+        "venice_florence"
+       ],
+       "t": [0.2, 3.1],
+       "ride": {
+        "icon": "galley",
+        "n": 2,
+        "size": 46,
+        "color": "ivory",
+        "cargo": "gold"
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [11.25, 43.77],
+       "t": [2.8],
+       "h": 320
+      },
+      {
+       "type": "mint",
+       "at": [11.25, 43.77],
+       "t": [2.8, 8],
+       "step": 0.08,
+       "n": 12,
+       "r": 140,
+       "size": 40
+      }
+     ],
+     "hubs": [
+      "venice",
+      "florence"
+     ],
+     "spread": [
+      {
+       "p": "italy",
+       "at": [
+        [11.2, 43.5, 1.3]
+       ],
+       "t": 2.4,
+       "dur": 1.6
+      }
+     ],
+     "clear": [
+      {
+       "p": "song",
+       "t": 0.2
+      }
+     ]
+    },
+    {
+     "year": 1260,
+     "label": {
+      "ko": "상도",
+      "en": "Shangdu",
+      "la": "Shangdu"
+     },
+     "name": {
+      "ko": "제국을 움직인 종이돈",
+      "en": "Paper that moved an empire"
+     },
+     "pin": [116.18, 42.36],
+     "cam": {
+      "at": [108, 38.2],
+      "dist": 0.66,
+      "tilt": 26,
+      "hd": -2
+     },
+     "captions": [
+      {
+       "ko": "1260년, 쿠빌라이 칸이 제국의 지폐를 발행했다",
+       "en": "In 1260, Kublai Khan issued paper money for his empire"
+      },
+      {
+       "ko": "세금도 장사도 종이돈으로 움직이기 시작했다",
+       "en": "Taxes and trade alike began to run on paper"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "changan_shangdu"
+       ],
+       "t": [0.3, 2.6],
+       "ride": {
+        "icon": "camel",
+        "n": 2,
+        "size": 42,
+        "color": [0.96, 0.84, 0.62]
+       }
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "silkroad"
+       ],
+       "t": [2.4, 5]
+      },
+      {
+       "type": "mint",
+       "at": [116.18, 42.36],
+       "t": [2.4, 8],
+       "n": 18,
+       "r": 250,
+       "size": 40,
+       "icon": "note",
+       "color": [0.9, 0.97, 0.88],
+       "cargo": "emerald"
+      }
+     ],
+     "hubs": [
+      "shangdu"
+     ],
+     "spread": [
+      {
+       "p": "mongol",
+       "at": [
+        [110, 43, 11],
+        [96, 45, 9],
+        [113, 36, 7]
+       ],
+       "t": 0.3,
+       "dur": 2.6
+      }
+     ]
+    },
+    {
+     "year": 1284,
+     "label": {
+      "ko": "베네치아",
+      "en": "Venice",
+      "la": "Venice"
+     },
+     "name": {
+      "ko": "두카트의 바다",
+      "en": "The sea of the ducat"
+     },
+     "pin": [12.34, 45.44],
+     "cam": {
+      "at": [20.0, 39.8],
+      "dist": 0.46,
+      "tilt": 28,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "1284년, 베네치아가 두카트 금화를 내놓았다",
+       "en": "In 1284, Venice brought out the gold ducat"
+      },
+      {
+       "ko": "동방의 향신료 값을 이 금화로 치렀다",
+       "en": "The spices of the East were paid for with it"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "-constantinople_venice"
+       ],
+       "t": [0.4, 5],
+       "ride": {
+        "icon": "galley",
+        "n": 5,
+        "size": 42,
+        "color": "ivory",
+        "cargo": "gold"
+       }
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "rome_alexandria"
+       ],
+       "t": [1.2, 5],
+       "ring": false
+      },
+      {
+       "type": "beacon",
+       "at": [12.34, 45.44],
+       "t": [0.4],
+       "h": 300
+      },
+      {
+       "type": "mint",
+       "at": [12.34, 45.44],
+       "t": [0.8, 8],
+       "n": 8,
+       "r": 110,
+       "size": 36
+      }
+     ],
+     "spread": [
+      {
+       "p": "italy",
+       "at": [
+        [12.6, 45.6, 1.1],
+        [15.6, 43.9, 1.4]
+       ],
+       "t": 0.4,
+       "dur": 2
+      }
+     ],
+     "clear": [
+      {
+       "p": "mongol",
+       "t": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bankers",
+   "dur": 47.5,
+   "intro": 3.0,
+   "act": {
+    "ko": "제4장",
+    "en": "Chapter 4"
+   },
+   "title": {
+    "ko": "은행이 왕을 만들다",
+    "en": "Banks That Made Kings"
+   },
+   "range": {
+    "ko": "1345 — 1531년",
+    "en": "1345 – 1531"
+   },
+   "gold": 0.4,
+   "regions": {
+    "set": {
+     "else": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "year": 1345,
+     "label": {
+      "ko": "피렌체",
+      "en": "Florence",
+      "la": "Florence"
+     },
+     "name": {
+      "ko": "왕에게 떼인 빚",
+      "en": "A king's unpaid debt"
+     },
+     "pin": [11.25, 43.77],
+     "cam": {
+      "at": [6.4, 45.9],
+      "dist": 0.39,
+      "tilt": 28,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "1345년 무렵, 피렌체의 큰 은행들이 무너졌다",
+       "en": "Around 1345, the great banks of Florence collapsed"
+      },
+      {
+       "ko": "영국 왕에게 떼인 빚도 그 원인 가운데 하나였다",
+       "en": "Loans the English king never repaid were one of the causes"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "florence_london"
+       ],
+       "t": [0.2, 3.0],
+       "ride": {
+        "icon": "coin",
+        "n": 5,
+        "size": 34,
+        "color": "gold"
+       }
+      },
+      {
+       "type": "crash",
+       "at": [11.25, 43.77],
+       "t": [3.5, 6],
+       "r": 300
+      }
+     ],
+     "hubs": [
+      "london"
+     ],
+     "spread": [
+      {
+       "p": "italy",
+       "at": [
+        [11.2, 43.5, 1.3]
+       ],
+       "t": 0.1,
+       "dur": 1.4
+      }
+     ]
+    },
+    {
+     "year": 1397,
+     "label": {
+      "ko": "피렌체",
+      "en": "Florence",
+      "la": "Florence"
+     },
+     "name": {
+      "ko": "메디치 은행의 시작",
+      "en": "The Medici bank opens"
+     },
+     "pin": [11.25, 43.77],
+     "cam": {
+      "at": [9.2, 45.0],
+      "dist": 0.36,
+      "tilt": 28,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "1397년, 메디치 은행이 피렌체에 문을 열었다",
+       "en": "In 1397, the Medici bank opened in Florence"
+      },
+      {
+       "ko": "무거운 금화 대신 환어음이 알프스를 넘었다",
+       "en": "Bills of exchange crossed the Alps in place of heavy gold"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "place",
+       "at": [11.25, 43.77],
+       "icon": "bank",
+       "t": [0.4, 9],
+       "size": 74,
+       "y": 22
+      },
+      {
+       "type": "beacon",
+       "at": [11.25, 43.77],
+       "t": [0.3],
+       "h": 300
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "florence_rome"
+       ],
+       "t": [1, 2.4]
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "-venice_florence"
+       ],
+       "t": [1.4, 3]
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "florence_london"
+       ],
+       "t": [1.8, 5],
+       "ride": {
+        "icon": "note",
+        "n": 5,
+        "size": 38,
+        "color": [0.9, 0.97, 0.88],
+        "cargo": "emerald",
+        "traffic": true
+       }
+      }
+     ]
+    },
+    {
+     "year": 1494,
+     "label": {
+      "ko": "베네치아",
+      "en": "Venice",
+      "la": "Venice"
+     },
+     "name": {
+      "ko": "책이 된 장부",
+      "en": "The ledger becomes a book"
+     },
+     "pin": [12.34, 45.44],
+     "cam": {
+      "at": [12.6, 44.6],
+      "dist": 0.2,
+      "tilt": 32,
+      "hd": -2
+     },
+     "captions": [
+      {
+       "ko": "1494년, 복식부기가 베네치아에서 책으로 나왔다",
+       "en": "In 1494, double-entry bookkeeping was printed in Venice"
+      },
+      {
+       "ko": "들어온 돈과 나간 돈이 한 장부에서 마주 섰다",
+       "en": "Money in and money out now faced each other on one page"
+      }
+     ],
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "place",
+       "at": [12.34, 45.44],
+       "icon": "note",
+       "t": [0.4, 9],
+       "size": 70,
+       "y": 16,
+       "color": [0.93, 0.97, 0.88]
+      },
+      {
+       "type": "mint",
+       "at": [12.34, 45.44],
+       "t": [1.0, 8],
+       "n": 14,
+       "r": 210,
+       "size": 38,
+       "icon": "note",
+       "color": [0.9, 0.97, 0.88],
+       "cargo": "emerald"
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "venice_florence"
+       ],
+       "t": [1.4, 3.4]
+      },
+      {
+       "type": "pulse",
+       "at": [12.34, 45.44],
+       "t": [0.6],
+       "n": 3,
+       "r": 240,
+       "color": [0.24, 0.96, 0.62]
+      }
+     ]
+    },
+    {
+     "year": 1519,
+     "label": {
+      "ko": "아우크스부르크",
+      "en": "Augsburg",
+      "la": "Augsburg"
+     },
+     "name": {
+      "ko": "황제를 만든 푸거 가문",
+      "en": "The Fuggers make an emperor"
+     },
+     "pin": [10.9, 48.37],
+     "cam": {
+      "at": [10.4, 48.2],
+      "dist": 0.22,
+      "tilt": 32,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "1519년, 카를 5세가 신성로마제국 황제로 뽑혔다",
+       "en": "In 1519, Charles V was elected Holy Roman Emperor"
+      },
+      {
+       "ko": "선거 비용의 절반 이상을 푸거 가문이 빌려줬다",
+       "en": "The Fuggers lent more than half of what the election cost"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "venice_augsburg",
+        "augsburg_frankfurt"
+       ],
+       "t": [0.3, 4.4],
+       "ride": {
+        "icon": "coin",
+        "n": 4,
+        "size": 38,
+        "color": "gold"
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [10.9, 48.37],
+       "t": [2.2],
+       "h": 280
+      },
+      {
+       "type": "place",
+       "at": [10.9, 48.37],
+       "icon": "bank",
+       "t": [2.2, 9],
+       "size": 64,
+       "y": 20
+      }
+     ],
+     "hubs": [
+      "augsburg",
+      "frankfurt"
+     ],
+     "clear": [
+      {
+       "p": "italy",
+       "t": 0.1
+      }
+     ]
+    },
+    {
+     "year": 1531,
+     "label": {
+      "ko": "안트베르펜",
+      "en": "Antwerp",
+      "la": "Antwerp"
+     },
+     "name": {
+      "ko": "북쪽으로 옮겨 간 시장",
+      "en": "The market moves north"
+     },
+     "pin": [4.4, 51.22],
+     "cam": {
+      "at": [5.8, 49.9],
+      "dist": 0.24,
+      "tilt": 32,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "1531년, 안트베르펜에 새 거래소가 섰다",
+       "en": "In 1531, a new exchange rose in Antwerp"
+      },
+      {
+       "ko": "어음과 신용을 사고파는 유럽의 시장이 됐다",
+       "en": "It became Europe's market for bills and credit"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "augsburg_frankfurt"
+       ],
+       "t": [0.2, 1.8],
+       "ring": false
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "frankfurt_antwerp"
+       ],
+       "t": [0.9, 3.0],
+       "ride": {
+        "icon": "coin",
+        "n": 4,
+        "size": 38,
+        "color": "gold"
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [4.4, 51.22],
+       "t": [2.8],
+       "h": 320
+      },
+      {
+       "type": "place",
+       "at": [4.4, 51.22],
+       "icon": "bank",
+       "t": [2.8, 9],
+       "size": 70,
+       "y": 22
+      },
+      {
+       "type": "mint",
+       "at": [4.4, 51.22],
+       "t": [3.2, 8],
+       "n": 8,
+       "r": 150,
+       "size": 34
+      }
+     ],
+     "hubs": [
+      "antwerp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "silver",
+   "dur": 49.46,
+   "intro": 3.0,
+   "act": {
+    "ko": "제5장",
+    "en": "Chapter 5"
+   },
+   "title": {
+    "ko": "은이 지구를 돌다",
+    "en": "Silver Circles the Globe"
+   },
+   "range": {
+    "ko": "1545 — 1581년",
+    "en": "1545 – 1581"
+   },
+   "gold": 0.4,
+   "regions": {
+    "set": {
+     "else": "neutral"
+    }
+   },
+   "beats": [
+    {
+     "year": 1545,
+     "label": {
+      "ko": "포토시",
+      "en": "Potosi",
+      "la": "Potosi"
+     },
+     "name": {
+      "ko": "안데스의 은산",
+      "en": "The silver mountain"
+     },
+     "pin": [-65.75, -19.58],
+     "cam": {
+      "at": [-68.6, -19.2],
+      "dist": 0.4,
+      "tilt": 30,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "1545년, 안데스의 포토시에서 은산이 발견됐다",
+       "en": "In 1545, a mountain of silver was found at Potosi"
+      },
+      {
+       "ko": "은을 캐는 일은 원주민의 강제 노동에 기댔다",
+       "en": "Digging it out rested on the forced labour of Andean people"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "spot",
+       "at": [-65.75, -19.58],
+       "t": [0.2, 9],
+       "r": 30
+      },
+      {
+       "type": "mint",
+       "at": [-65.75, -19.58],
+       "t": [0.6, 8],
+       "n": 12,
+       "r": 150,
+       "size": 36,
+       "icon": "ingot",
+       "color": [0.86, 0.92, 1],
+       "cargo": "silver"
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "potosi_callao"
+       ],
+       "t": [2.2, 5.6],
+       "root": true,
+       "color": "silver",
+       "ride": {
+        "icon": "ingot",
+        "n": 4,
+        "size": 34,
+        "color": [0.86, 0.92, 1],
+        "cargo": "silver"
+       }
+      }
+     ],
+     "hubs": [
+      "potosi"
+     ]
+    },
+    {
+     "year": 1557,
+     "label": {
+      "ko": "세비야",
+      "en": "Seville",
+      "la": "Seville"
+     },
+     "name": {
+      "ko": "은이 와도 갚지 못한 빚",
+      "en": "Silver could not cover the debt"
+     },
+     "pin": [-5.99, 37.39],
+     "cam": {
+      "at": [-42, 19],
+      "dist": 1.36,
+      "tilt": 18,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "1557년, 스페인 왕실이 빚 갚기를 멈췄다",
+       "en": "In 1557, the Spanish crown stopped paying its debts"
+      },
+      {
+       "ko": "은이 쏟아져도 전쟁 빚이 더 빨리 늘었다",
+       "en": "Silver poured in, yet war debts grew faster"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "callao_panama",
+        "panama_havana",
+        "havana_seville",
+        "seville_dover",
+        "dover_antwerp"
+       ],
+       "t": [0.2, 5.6],
+       "color": "silver",
+       "ride": {
+        "icon": "galleon",
+        "n": 2,
+        "size": 42,
+        "color": "ivory",
+        "cargo": "silver"
+       }
+      }
+     ],
+     "hubs": [
+      "havana",
+      "seville"
+     ],
+     "anchors": [
+      "potosi"
+     ],
+     "w": 1.1,
+     "regions": [
+      {
+       "t": 0.4,
+       "set": {
+        "pow": [
+         "spa"
+        ]
+       },
+       "from": [-3.7, 40.4]
+      }
+     ]
+    },
+    {
+     "year": 1571,
+     "label": {
+      "ko": "마닐라",
+      "en": "Manila",
+      "la": "Manila"
+     },
+     "name": {
+      "ko": "두 대양을 이은 항구",
+      "en": "The port that joined two oceans"
+     },
+     "pin": [120.98, 14.6],
+     "cam": {
+      "at": [-146, 13],
+      "dist": 1.95,
+      "tilt": 12,
+      "hd": 0,
+      "drift": [-52, 0, 0.97, 1, 2]
+     },
+     "captions": [
+      {
+       "ko": "1571년, 스페인이 마닐라를 식민지의 수도로 삼았다",
+       "en": "In 1571, Spain made Manila its colonial capital"
+      },
+      {
+       "ko": "아메리카의 은이 태평양을 건너 비단과 만났다",
+       "en": "American silver crossed the Pacific and met silk"
+      }
+     ],
+     "bgm": 5,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "callao_acapulco",
+        "acapulco_manila",
+        "manila_fujian"
+       ],
+       "t": [0.2, 4.9],
+       "color": "silver",
+       "ride": {
+        "icon": "galleon",
+        "n": 3,
+        "size": 40,
+        "color": "ivory",
+        "cargo": "silver"
+       }
+      }
+     ],
+     "hubs": [
+      "acapulco",
+      "manila"
+     ],
+     "w": 1.12
+    },
+    {
+     "year": 1576,
+     "label": {
+      "ko": "안트베르펜",
+      "en": "Antwerp",
+      "la": "Antwerp"
+     },
+     "name": {
+      "ko": "돈이 떠난 도시",
+      "en": "The city money left"
+     },
+     "pin": [4.4, 51.22],
+     "cam": {
+      "at": [4.7, 51.55],
+      "dist": 0.095,
+      "tilt": 36,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "1576년, 봉급이 밀린 스페인군이 안트베르펜을 약탈했다",
+       "en": "In 1576, unpaid Spanish troops sacked Antwerp"
+      },
+      {
+       "ko": "상인과 돈이 북쪽으로 떠나기 시작했다",
+       "en": "Merchants and their money began to leave for the north"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "crash",
+       "at": [4.4, 51.22],
+       "t": [0.5, 6],
+       "r": 300
+      },
+      {
+       "type": "smoke",
+       "at": [4.4, 51.22],
+       "t": [0.6, 6],
+       "w": 60,
+       "n": 34
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "antwerp_amsterdam"
+       ],
+       "t": [3.4, 6.4],
+       "ride": {
+        "icon": "coin",
+        "n": 5,
+        "size": 38,
+        "color": "gold"
+       }
+      }
+     ],
+     "hubs": [
+      "amsterdam"
+     ]
+    },
+    {
+     "year": 1581,
+     "label": {
+      "ko": "명나라",
+      "en": "Ming China",
+      "la": "Ming China"
+     },
+     "name": {
+      "ko": "은으로 묶은 세금",
+      "en": "Taxes tied to silver"
+     },
+     "pin": [116.4, 39.9],
+     "cam": {
+      "at": [115, 31.2],
+      "dist": 0.68,
+      "tilt": 26,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "1581년, 명나라가 온 나라의 세금을 은으로 묶었다",
+       "en": "In 1581, Ming China tied its taxes to silver nationwide"
+      },
+      {
+       "ko": "세계를 돈 은이 중국으로 빨려 들어갔다",
+       "en": "Silver that had circled the world was drawn into China"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "manila_fujian"
+       ],
+       "t": [0.2, 2]
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "fujian_beijing"
+       ],
+       "t": [1.0, 4.6],
+       "color": "silver",
+       "ride": {
+        "icon": "ingot",
+        "n": 5,
+        "size": 34,
+        "color": [0.86, 0.92, 1],
+        "cargo": "silver"
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [116.4, 39.9],
+       "t": [4.4],
+       "h": 260,
+       "color": "silver"
+      }
+     ],
+     "hubs": [
+      "fujian",
+      "beijing"
+     ],
+     "spread": [
+      {
+       "p": "ming",
+       "at": [
+        [114, 32, 11]
+       ],
+       "t": 0.3,
+       "dur": 2.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "amsterdam",
+   "dur": 48.57,
+   "intro": 3.0,
+   "act": {
+    "ko": "제6장",
+    "en": "Chapter 6"
+   },
+   "title": {
+    "ko": "암스테르담, 주식이 태어나다",
+    "en": "Amsterdam Invents the Share"
+   },
+   "range": {
+    "ko": "1602 — 1688년",
+    "en": "1602 – 1688"
+   },
+   "gold": 0.4,
+   "regions": {
+    "set": {
+     "else": "neutral",
+     "pow": [
+      "net"
+     ]
+    }
+   },
+   "beats": [
+    {
+     "year": 1602,
+     "label": {
+      "ko": "암스테르담",
+      "en": "Amsterdam",
+      "la": "Amsterdam"
+     },
+     "name": {
+      "ko": "세계 첫 공개 주식회사",
+      "en": "Shares anyone could buy"
+     },
+     "pin": [4.9, 52.37],
+     "cam": {
+      "at": [26, 14],
+      "dist": 1.9,
+      "tilt": 14,
+      "hd": 0,
+      "drift": [4, 0, 0.97, 1.5, 2]
+     },
+     "captions": [
+      {
+       "ko": "1602년, 네덜란드 동인도회사가 세워졌다",
+       "en": "In 1602, the Dutch East India Company was founded"
+      },
+      {
+       "ko": "누구나 살 수 있는 주식으로 항해 자금을 모았다",
+       "en": "It raised its capital with shares anyone could buy"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "amsterdam_dover",
+        "dover_banten"
+       ],
+       "t": [0.2, 4.6],
+       "ride": {
+        "icon": "galleon",
+        "n": 4,
+        "size": 42,
+        "color": "ivory",
+        "cargo": "gold"
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [4.9, 52.37],
+       "t": [0.3],
+       "h": 240
+      }
+     ],
+     "hubs": [
+      "banten"
+     ],
+     "w": 1.12,
+     "regions": [
+      {
+       "t": 0.3,
+       "set": {
+        "pow": [
+         "net"
+        ],
+        "neutral": [
+         "spa"
+        ]
+       },
+       "from": [4.9, 52.37]
+      }
+     ],
+     "clear": [
+      {
+       "p": "ming",
+       "t": 0.1
+      }
+     ]
+    },
+    {
+     "year": 1609,
+     "label": {
+      "ko": "암스테르담",
+      "en": "Amsterdam",
+      "la": "Amsterdam"
+     },
+     "name": {
+      "ko": "장부 위의 돈",
+      "en": "Money on a ledger"
+     },
+     "pin": [4.9, 52.37],
+     "cam": {
+      "at": [4.95, 52.1],
+      "dist": 0.1,
+      "tilt": 36,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "1609년, 암스테르담 은행이 문을 열었다",
+       "en": "In 1609, the Bank of Amsterdam opened"
+      },
+      {
+       "ko": "장부에 적힌 숫자가 금속보다 믿을 만한 돈이 됐다",
+       "en": "Numbers in its ledger became safer than metal"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "place",
+       "at": [4.9, 52.37],
+       "icon": "bank",
+       "t": [0.4, 9],
+       "size": 84,
+       "y": 24
+      },
+      {
+       "type": "beacon",
+       "at": [4.9, 52.37],
+       "t": [0.3],
+       "h": 320
+      },
+      {
+       "type": "mint",
+       "at": [4.9, 52.37],
+       "t": [1.0, 8],
+       "n": 14,
+       "r": 210,
+       "size": 38,
+       "icon": "note",
+       "color": [0.9, 0.97, 0.88],
+       "cargo": "emerald"
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "antwerp_amsterdam"
+       ],
+       "t": [0.4, 3]
+      }
+     ]
+    },
+    {
+     "year": 1611,
+     "label": {
+      "ko": "암스테르담",
+      "en": "Amsterdam",
+      "la": "Amsterdam"
+     },
+     "name": {
+      "ko": "증권거래소의 탄생",
+      "en": "The stock exchange"
+     },
+     "pin": [4.9, 52.37],
+     "cam": {
+      "at": [4.8, 51.9],
+      "dist": 0.17,
+      "tilt": 34,
+      "hd": 4
+     },
+     "captions": [
+      {
+       "ko": "1611년, 암스테르담에 증권거래소 건물이 문을 열었다",
+       "en": "In 1611, Amsterdam opened a building for its exchange"
+      },
+      {
+       "ko": "공매도와 선물 거래까지 이미 등장해 있었다",
+       "en": "Short selling and forward deals were already there"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "beacon",
+       "at": [4.9, 52.37],
+       "t": [0.2],
+       "h": 360
+      },
+      {
+       "type": "place",
+       "at": [4.9, 52.37],
+       "icon": "bank",
+       "t": [0.3, 9],
+       "size": 76,
+       "y": 22
+      },
+      {
+       "type": "mint",
+       "at": [4.9, 52.37],
+       "t": [0.8, 8],
+       "n": 18,
+       "r": 300,
+       "size": 36
+      },
+      {
+       "type": "pulse",
+       "at": [4.9, 52.37],
+       "t": [0.8],
+       "n": 4,
+       "r": 340,
+       "color": [0.24, 0.96, 0.62],
+       "gap": 0.6
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "amsterdam_dover",
+        "dover_banten"
+       ],
+       "t": [0.4, 4],
+       "ring": false
+      }
+     ]
+    },
+    {
+     "year": 1637,
+     "label": {
+      "ko": "하를럼",
+      "en": "Haarlem",
+      "la": "Haarlem"
+     },
+     "name": {
+      "ko": "튤립 거품",
+      "en": "The tulip bubble"
+     },
+     "pin": [4.64, 52.38],
+     "cam": {
+      "at": [4.8, 52.1],
+      "dist": 0.085,
+      "tilt": 38,
+      "hd": -4
+     },
+     "captions": [
+      {
+       "ko": "1637년 2월, 튤립 구근 값이 무너졌다",
+       "en": "In February 1637, tulip prices collapsed"
+      },
+      {
+       "ko": "구근 하나가 집 한 채 값이라는 말까지 돌던 때였다",
+       "en": "People said a single bulb could be worth a house"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "mint",
+       "at": [4.64, 52.38],
+       "t": [0.2, 8],
+       "n": 16,
+       "r": 170,
+       "size": 34,
+       "step": 0.07,
+       "out": 3.0
+      },
+      {
+       "type": "crash",
+       "at": [4.64, 52.38],
+       "t": [2.7, 6],
+       "r": 330,
+       "shards": 46
+      }
+     ]
+    },
+    {
+     "year": 1688,
+     "label": {
+      "ko": "런던",
+      "en": "London",
+      "la": "London"
+     },
+     "name": {
+      "ko": "바다를 건넌 금융",
+      "en": "Finance crosses the sea"
+     },
+     "pin": [-0.12, 51.5],
+     "cam": {
+      "at": [2.2, 51.6],
+      "dist": 0.15,
+      "tilt": 34,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "1688년, 네덜란드의 빌럼이 군대를 이끌고 영국에 내렸다",
+       "en": "In 1688, William of Orange landed in England with an army"
+      },
+      {
+       "ko": "암스테르담의 돈과 기법도 런던으로 건너갔다",
+       "en": "Amsterdam's money and methods crossed to London too"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "amsterdam_london"
+       ],
+       "t": [0.5, 4.4],
+       "ride": {
+        "icon": "galleon",
+        "n": 4,
+        "size": 50,
+        "color": "ivory",
+        "cargo": "gold"
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [-0.12, 51.5],
+       "t": [4.2],
+       "h": 340
+      }
+     ],
+     "regions": [
+      {
+       "t": 3.6,
+       "set": {
+        "pow": [
+         "gbr"
+        ],
+        "link": [
+         "net"
+        ]
+       },
+       "from": [-0.12, 51.5],
+       "dur": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "london",
+   "dur": 57.65,
+   "intro": 3.0,
+   "act": {
+    "ko": "제7장",
+    "en": "Chapter 7"
+   },
+   "title": {
+    "ko": "런던, 금본위의 심장",
+    "en": "London, Heart of the Gold Standard"
+   },
+   "range": {
+    "ko": "1694 — 1897년",
+    "en": "1694 – 1897"
+   },
+   "gold": 0.4,
+   "regions": {
+    "set": {
+     "else": "neutral",
+     "pow": [
+      "gbr"
+     ]
+    }
+   },
+   "beats": [
+    {
+     "year": 1694,
+     "label": {
+      "ko": "런던",
+      "en": "London",
+      "la": "London"
+     },
+     "name": {
+      "ko": "잉글랜드 은행",
+      "en": "The Bank of England"
+     },
+     "pin": [-0.12, 51.5],
+     "cam": {
+      "at": [0.2, 51.2],
+      "dist": 0.14,
+      "tilt": 34,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "1694년, 잉글랜드 은행이 문을 열었다",
+       "en": "In 1694, the Bank of England opened"
+      },
+      {
+       "ko": "나라에 전쟁 자금 120만 파운드를 빌려주며 시작했다",
+       "en": "It began by lending the state 1.2 million pounds for war"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "place",
+       "at": [-0.12, 51.5],
+       "icon": "bank",
+       "t": [0.4, 9],
+       "size": 84,
+       "y": 24
+      },
+      {
+       "type": "beacon",
+       "at": [-0.12, 51.5],
+       "t": [0.3],
+       "h": 340
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "amsterdam_london"
+       ],
+       "t": [0.3, 3]
+      },
+      {
+       "type": "mint",
+       "at": [-0.12, 51.5],
+       "t": [1.2, 8],
+       "n": 12,
+       "r": 200,
+       "size": 38
+      }
+     ]
+    },
+    {
+     "year": 1720,
+     "label": {
+      "ko": "런던",
+      "en": "London",
+      "la": "London"
+     },
+     "name": {
+      "ko": "남해회사 거품",
+      "en": "The South Sea Bubble"
+     },
+     "pin": [-0.12, 51.5],
+     "cam": {
+      "at": [0.0, 51.6],
+      "dist": 0.2,
+      "tilt": 32,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "1720년, 남해회사 주가가 치솟았다가 무너졌다",
+       "en": "In 1720, South Sea shares soared and then crashed"
+      },
+      {
+       "ko": "뉴턴도 큰돈을 잃었다고 전해진다",
+       "en": "Isaac Newton is said to have lost a fortune"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "mint",
+       "at": [-0.12, 51.5],
+       "t": [0.2, 8],
+       "n": 16,
+       "r": 210,
+       "size": 34,
+       "step": 0.08,
+       "out": 3.2
+      },
+      {
+       "type": "crash",
+       "at": [-0.12, 51.5],
+       "t": [2.9, 6],
+       "r": 360,
+       "shards": 46
+      }
+     ]
+    },
+    {
+     "year": 1792,
+     "label": {
+      "ko": "뉴욕",
+      "en": "New York",
+      "la": "New York"
+     },
+     "name": {
+      "ko": "버튼우드 나무 아래",
+      "en": "Under the buttonwood tree"
+     },
+     "pin": [-74.0, 40.71],
+     "cam": {
+      "at": [-41, 44],
+      "dist": 0.98,
+      "tilt": 20,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "1792년, 뉴욕의 중개인 24명이 버튼우드 협정에 서명했다",
+       "en": "In 1792, 24 New York brokers signed the Buttonwood Agreement"
+      },
+      {
+       "ko": "월스트리트의 시작이었다",
+       "en": "It was the beginning of Wall Street"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "london_dover",
+        "dover_newyork"
+       ],
+       "t": [0.2, 4.4],
+       "ride": {
+        "icon": "galleon",
+        "n": 3,
+        "size": 44,
+        "color": "ivory",
+        "cargo": "gold"
+       }
+      },
+      {
+       "type": "spot",
+       "at": [-74.0, 40.71],
+       "t": [4.2, 9],
+       "r": 20
+      }
+     ],
+     "hubs": [
+      "newyork"
+     ]
+    },
+    {
+     "year": 1816,
+     "label": {
+      "ko": "런던",
+      "en": "London",
+      "la": "London"
+     },
+     "name": {
+      "ko": "금이 된 파운드",
+      "en": "The pound becomes gold"
+     },
+     "pin": [-0.12, 51.5],
+     "cam": {
+      "at": [2, 49.6],
+      "dist": 0.4,
+      "tilt": 28,
+      "hd": -2
+     },
+     "captions": [
+      {
+       "ko": "1816년, 영국이 금을 돈의 기준으로 정했다",
+       "en": "In 1816, Britain made gold the standard of its money"
+      },
+      {
+       "ko": "파운드가 곧 금이라는 약속이 세계의 기준이 됐다",
+       "en": "A pound that meant gold became the world's yardstick"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "beacon",
+       "at": [-0.12, 51.5],
+       "t": [0.2],
+       "h": 380,
+       "width": 8
+      },
+      {
+       "type": "place",
+       "at": [-0.12, 51.5],
+       "icon": "ingot",
+       "t": [0.4, 9],
+       "size": 74,
+       "n": 1,
+       "y": 10
+      },
+      {
+       "type": "mint",
+       "at": [-0.12, 51.5],
+       "t": [1.2, 8],
+       "n": 14,
+       "r": 250,
+       "size": 40,
+       "icon": "ingot"
+      },
+      {
+       "type": "pulse",
+       "at": [-0.12, 51.5],
+       "t": [0.6],
+       "n": 4,
+       "r": 460,
+       "gap": 0.7
+      }
+     ]
+    },
+    {
+     "year": 1866,
+     "label": {
+      "ko": "대서양",
+      "en": "Atlantic",
+      "la": "Atlantic"
+     },
+     "name": {
+      "ko": "바다 밑으로 흐른 시세",
+      "en": "Prices under the ocean"
+     },
+     "pin": [-32, 51.6],
+     "cam": {
+      "at": [-37, 45.6],
+      "dist": 1.02,
+      "tilt": 20,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "1866년, 대서양 해저 전신이 마침내 이어졌다",
+       "en": "In 1866, the Atlantic telegraph cable finally held"
+      },
+      {
+       "ko": "런던과 뉴욕의 시세가 몇 분이면 오갔다",
+       "en": "Prices passed between London and New York in minutes"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "cable"
+       ],
+       "t": [0.3, 3.6],
+       "color": "emerald",
+       "width": 3.4,
+       "ring": 130
+      },
+      {
+       "type": "pulse",
+       "at": [-74.0, 40.71],
+       "t": [3.6],
+       "n": 3,
+       "r": 170,
+       "color": [0.24, 0.96, 0.62]
+      },
+      {
+       "type": "pulse",
+       "at": [-0.12, 51.5],
+       "t": [4.4],
+       "n": 3,
+       "r": 170,
+       "color": [0.24, 0.96, 0.62]
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "london_dover",
+        "dover_newyork"
+       ],
+       "t": [3.8, 6],
+       "ring": false
+      }
+     ],
+     "regions": [
+      {
+       "t": 3.4,
+       "set": {
+        "link": [
+         "usa"
+        ]
+       },
+       "from": [-74, 40.7],
+       "dur": 2.4
+      }
+     ]
+    },
+    {
+     "year": 1897,
+     "label": {
+      "ko": "도쿄",
+      "en": "Tokyo",
+      "la": "Tokyo"
+     },
+     "name": {
+      "ko": "아시아에 닿은 금본위",
+      "en": "The gold standard reaches Asia"
+     },
+     "pin": [139.77, 35.68],
+     "cam": {
+      "at": [78, 24],
+      "dist": 1.72,
+      "tilt": 14,
+      "hd": 0,
+      "drift": [4, 0, 0.97, 1.5, 2]
+     },
+     "captions": [
+      {
+       "ko": "1897년, 일본이 금본위제를 시작했다",
+       "en": "In 1897, Japan went on the gold standard"
+      },
+      {
+       "ko": "밑천은 런던에서 파운드로 받은 청나라의 배상금이었다",
+       "en": "Its seed money was China's indemnity, paid in pounds in London"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "london_dover",
+        "dover_singapore",
+        "singapore_hongkong",
+        "hongkong_shanghai",
+        "shanghai_tokyo"
+       ],
+       "t": [0.2, 5.4],
+       "ride": {
+        "icon": "steamer",
+        "n": 3,
+        "size": 40,
+        "color": "ivory",
+        "cargo": "gold"
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [-0.12, 51.5],
+       "t": [0.2],
+       "h": 220
+      },
+      {
+       "type": "beacon",
+       "at": [139.77, 35.68],
+       "t": [5.2],
+       "h": 220
+      }
+     ],
+     "hubs": [
+      "singapore",
+      "hongkong",
+      "shanghai",
+      "tokyo"
+     ],
+     "w": 1.14,
+     "regions": [
+      {
+       "t": 1,
+       "set": {
+        "link": [
+         "usa",
+         "jap",
+         "@allies",
+         "net"
+        ]
+       },
+       "from": [-0.12, 51.5],
+       "stagger": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dollar",
+   "dur": 48.75,
+   "intro": 3.0,
+   "act": {
+    "ko": "제8장",
+    "en": "Chapter 8"
+   },
+   "title": {
+    "ko": "달러, 왕좌에 앉다",
+    "en": "The Dollar Takes the Throne"
+   },
+   "range": {
+    "ko": "1913 — 1944년",
+    "en": "1913 – 1944"
+   },
+   "gold": 0.4,
+   "regions": {
+    "set": {
+     "else": "neutral",
+     "pow": [
+      "gbr"
+     ],
+     "link": [
+      "usa"
+     ]
+    }
+   },
+   "beats": [
+    {
+     "year": 1913,
+     "label": {
+      "ko": "워싱턴",
+      "en": "Washington",
+      "la": "Washington"
+     },
+     "name": {
+      "ko": "연방준비제도",
+      "en": "The Federal Reserve"
+     },
+     "pin": [-77.04, 38.9],
+     "cam": {
+      "at": [-76, 39.4],
+      "dist": 0.17,
+      "tilt": 33,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "1913년 12월, 미국이 연방준비제도를 만들었다",
+       "en": "In December 1913, America created the Federal Reserve"
+      },
+      {
+       "ko": "흩어진 은행들 뒤에 마지막 대부자가 생겼다",
+       "en": "Scattered banks now had a lender of last resort behind them"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "place",
+       "at": [-77.04, 38.9],
+       "icon": "bank",
+       "t": [0.4, 9],
+       "size": 80,
+       "y": 24
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "newyork_washington"
+       ],
+       "t": [0.6, 2.8]
+      },
+      {
+       "type": "mint",
+       "at": [-77.04, 38.9],
+       "t": [2.4, 8],
+       "n": 12,
+       "r": 220,
+       "size": 40,
+       "icon": "note",
+       "color": [0.86, 0.98, 0.88],
+       "cargo": "emerald"
+      },
+      {
+       "type": "beacon",
+       "at": [-77.04, 38.9],
+       "t": [0.3],
+       "h": 280,
+       "color": "emerald"
+      }
+     ],
+     "hubs": [
+      "washington"
+     ]
+    },
+    {
+     "year": 1914,
+     "label": {
+      "ko": "뉴욕",
+      "en": "New York",
+      "la": "New York"
+     },
+     "name": {
+      "ko": "대서양을 건넌 금",
+      "en": "Gold crosses the Atlantic"
+     },
+     "pin": [-74.0, 40.71],
+     "cam": {
+      "at": [-38, 45],
+      "dist": 1.02,
+      "tilt": 20,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "1914년, 전쟁이 금본위제를 멈춰 세웠다",
+       "en": "In 1914, war brought the gold standard to a halt"
+      },
+      {
+       "ko": "유럽은 빚을 졌고 금은 뉴욕으로 건너갔다",
+       "en": "Europe borrowed, and its gold crossed to New York"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "crash",
+       "at": [4, 49.6],
+       "t": [0.2, 6],
+       "r": 230,
+       "n": 3,
+       "shards": 22
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "london_dover",
+        "dover_newyork"
+       ],
+       "t": [1.4, 5],
+       "ride": {
+        "icon": "steamer",
+        "n": 5,
+        "size": 42,
+        "color": "ivory",
+        "cargo": "gold",
+        "traffic": true
+       }
+      },
+      {
+       "type": "beacon",
+       "at": [-74.0, 40.71],
+       "t": [4.4],
+       "h": 300
+      }
+     ],
+     "regions": [
+      {
+       "t": 0.4,
+       "set": {
+        "crisis": [
+         "fra",
+         "bel",
+         "@allies",
+         "gbr"
+        ]
+       },
+       "dur": 2
+      }
+     ]
+    },
+    {
+     "year": 1929,
+     "label": {
+      "ko": "뉴욕",
+      "en": "New York",
+      "la": "New York"
+     },
+     "name": {
+      "ko": "월스트리트의 붕괴",
+      "en": "The Wall Street crash"
+     },
+     "pin": [-74.0, 40.71],
+     "cam": {
+      "at": [-73.6, 40.2],
+      "dist": 0.15,
+      "tilt": 34,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "1929년 10월, 월스트리트의 주가가 무너졌다",
+       "en": "In October 1929, Wall Street collapsed"
+      },
+      {
+       "ko": "공황은 은행에서 은행으로 번져 갔다",
+       "en": "Panic spread from bank to bank"
+      }
+     ],
+     "bgm": 5,
+     "actors": [
+      {
+       "type": "mint",
+       "at": [-74.0, 40.71],
+       "t": [0.1, 8],
+       "n": 14,
+       "r": 190,
+       "size": 34,
+       "step": 0.05,
+       "out": 2.2
+      },
+      {
+       "type": "crash",
+       "at": [-74.0, 40.71],
+       "t": [1.8, 6],
+       "r": 420,
+       "n": 6,
+       "shards": 60
+      },
+      {
+       "type": "smoke",
+       "at": [-74.0, 40.71],
+       "t": [2, 7],
+       "w": 90,
+       "n": 34,
+       "fire": false
+      }
+     ],
+     "regions": [
+      {
+       "t": 1.6,
+       "set": {
+        "crisis": [
+         "usa"
+        ]
+       },
+       "from": [-74, 40.71],
+       "dur": 3
+      },
+      {
+       "t": 0.1,
+       "set": {
+        "neutral": [
+         "fra",
+         "bel",
+         "@allies"
+        ],
+        "pow": [
+         "gbr"
+        ]
+       },
+       "dur": 1
+      }
+     ]
+    },
+    {
+     "year": 1931,
+     "label": {
+      "ko": "런던",
+      "en": "London",
+      "la": "London"
+     },
+     "name": {
+      "ko": "비어 버린 왕좌",
+      "en": "An empty throne"
+     },
+     "pin": [-0.12, 51.5],
+     "cam": {
+      "at": [7.6, 49.6],
+      "dist": 0.36,
+      "tilt": 28,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "1931년 9월, 영국이 금본위제를 떠났다",
+       "en": "In September 1931, Britain left the gold standard"
+      },
+      {
+       "ko": "파운드가 지키던 왕좌가 비었다",
+       "en": "The throne the pound had held stood empty"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "chain",
+       "t": [0.3, 8],
+       "links": [
+        {
+         "from": [16.37, 48.21],
+         "to": [13.4, 52.52],
+         "t": 0.5,
+         "d": 0.9,
+         "color": "crimson",
+         "r": 90
+        },
+        {
+         "from": [13.4, 52.52],
+         "to": [-0.12, 51.5],
+         "t": 1.6,
+         "d": 1.3,
+         "color": "crimson",
+         "r": 90
+        }
+       ],
+       "width": 4
+      },
+      {
+       "type": "crash",
+       "at": [-0.12, 51.5],
+       "t": [2.9, 6],
+       "r": 280
+      },
+      {
+       "type": "beacon",
+       "at": [-0.12, 51.5],
+       "t": [0.1],
+       "h": 320,
+       "out": 3.0
+      }
+     ],
+     "regions": [
+      {
+       "t": 2.8,
+       "set": {
+        "ash": [
+         "gbr"
+        ]
+       },
+       "from": [-0.12, 51.5],
+       "dur": 2.2
+      }
+     ]
+    },
+    {
+     "year": 1944,
+     "label": {
+      "ko": "브레턴우즈",
+      "en": "Bretton Woods",
+      "la": "Bretton Woods"
+     },
+     "name": {
+      "ko": "달러에 묶인 세계",
+      "en": "The world tied to the dollar"
+     },
+     "pin": [-71.44, 44.26],
+     "cam": {
+      "at": [-55, 40],
+      "dist": 1.22,
+      "tilt": 18,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "1944년 7월, 44개국이 브레턴우즈에 모였다",
+       "en": "In July 1944, 44 nations met at Bretton Woods"
+      },
+      {
+       "ko": "금 1온스는 35달러, 세계의 돈이 달러에 묶였다",
+       "en": "An ounce of gold was 35 dollars, and the world was tied to it"
+      }
+     ],
+     "bgm": 5,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "newyork_bretton"
+       ],
+       "t": [0.3, 1.6]
+      },
+      {
+       "type": "chain",
+       "t": [0.3, 8],
+       "links": [
+        {
+         "from": [-0.12, 51.5],
+         "to": [-71.44, 44.26],
+         "t": 1.0,
+         "d": 1.4,
+         "color": [0.3, 1, 0.68],
+         "r": 70
+        },
+        {
+         "from": [2.35, 48.86],
+         "to": [-71.44, 44.26],
+         "t": 1.2,
+         "d": 1.4,
+         "color": [0.3, 1, 0.68],
+         "r": 70
+        },
+        {
+         "from": [-46.6, -23.5],
+         "to": [-71.44, 44.26],
+         "t": 1.4,
+         "d": 1.4,
+         "color": [0.3, 1, 0.68],
+         "r": 70
+        },
+        {
+         "from": [-99.1, 19.4],
+         "to": [-71.44, 44.26],
+         "t": 1.6,
+         "d": 1.2,
+         "color": [0.3, 1, 0.68],
+         "r": 70
+        },
+        {
+         "from": [31.2, 30.0],
+         "to": [-71.44, 44.26],
+         "t": 1.8,
+         "d": 1.5,
+         "color": [0.3, 1, 0.68],
+         "r": 70
+        },
+        {
+         "from": [-75.7, 45.4],
+         "to": [-71.44, 44.26],
+         "t": 2.0,
+         "d": 0.8,
+         "color": [0.3, 1, 0.68],
+         "r": 70
+        },
+        {
+         "from": [-70.6, -33.4],
+         "to": [-71.44, 44.26],
+         "t": 2.2,
+         "d": 1.4,
+         "color": [0.3, 1, 0.68],
+         "r": 70
+        }
+       ],
+       "width": 3
+      },
+      {
+       "type": "beacon",
+       "at": [-71.44, 44.26],
+       "t": [2.6],
+       "h": 360,
+       "width": 8
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "cable"
+       ],
+       "t": [3.4, 6],
+       "ring": false
+      }
+     ],
+     "hubs": [
+      "bretton"
+     ],
+     "w": 1.14,
+     "regions": [
+      {
+       "t": 0,
+       "set": {
+        "link": [
+         "usa"
+        ]
+       },
+       "dur": 0.6
+      },
+      {
+       "t": 2.6,
+       "set": {
+        "pow": [
+         "usa"
+        ]
+       },
+       "from": [-71.4, 44.3],
+       "dur": 2.4
+      },
+      {
+       "t": 4,
+       "set": {
+        "link": [
+         "gbr",
+         "fra",
+         "bel",
+         "net"
+        ]
+       },
+       "from": [-71.4, 44.3],
+       "dur": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fiat",
+   "dur": 58.0,
+   "intro": 3.0,
+   "act": {
+    "ko": "제9장",
+    "en": "Chapter 9"
+   },
+   "title": {
+    "ko": "금을 떠난 달러",
+    "en": "The Dollar Leaves Gold"
+   },
+   "range": {
+    "ko": "1965 — 1997년",
+    "en": "1965 – 1997"
+   },
+   "gold": 0.4,
+   "regions": {
+    "set": {
+     "else": "neutral",
+     "pow": [
+      "usa"
+     ],
+     "link": [
+      "m_gbr"
+     ]
+    }
+   },
+   "beats": [
+    {
+     "year": 1965,
+     "label": {
+      "ko": "파리",
+      "en": "Paris",
+      "la": "Paris"
+     },
+     "name": {
+      "ko": "금으로 바꿔 간 달러",
+      "en": "Dollars cashed in for gold"
+     },
+     "pin": [2.35, 48.86],
+     "cam": {
+      "at": [-34, 45.6],
+      "dist": 1.0,
+      "tilt": 20,
+      "hd": -2
+     },
+     "captions": [
+      {
+       "ko": "1965년, 드골이 국제 결제를 금으로 되돌리자고 했다",
+       "en": "In 1965, de Gaulle called for a return to gold"
+      },
+      {
+       "ko": "프랑스는 달러를 내밀고 금을 실어 갔다",
+       "en": "France handed in dollars and shipped home the gold"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "newyork_paris"
+       ],
+       "t": [0.4, 4.4],
+       "lift": 0.05,
+       "color": "gold"
+      },
+      {
+       "type": "mint",
+       "at": [2.35, 48.86],
+       "t": [4.4, 8],
+       "n": 8,
+       "r": 120,
+       "size": 36,
+       "icon": "ingot"
+      },
+      {
+       "type": "spot",
+       "at": [2.35, 48.86],
+       "t": [4.2, 9],
+       "r": 20
+      }
+     ],
+     "hubs": [
+      "paris"
+     ],
+     "regions": [
+      {
+       "t": 0.3,
+       "set": {
+        "pow": [
+         "usa"
+        ],
+        "link": [
+         "m_fra"
+        ]
+       },
+       "from": [-74, 40.7]
+      }
+     ]
+    },
+    {
+     "year": 1971,
+     "label": {
+      "ko": "워싱턴",
+      "en": "Washington",
+      "la": "Washington"
+     },
+     "name": {
+      "ko": "닫힌 금 창구",
+      "en": "The gold window closes"
+     },
+     "pin": [-77.04, 38.9],
+     "cam": {
+      "at": [-76.2, 38.6],
+      "dist": 0.3,
+      "tilt": 30,
+      "hd": 3
+     },
+     "captions": [
+      [
+       0.3,
+       3.2,
+       {
+        "ko": "1971년 8월 15일, 닉슨이 금 창구를 닫았다",
+        "en": "On 15 August 1971, Nixon closed the gold window"
+       }
+      ],
+      [
+       4.9,
+       8.3,
+       {
+        "ko": "돈은 이제 약속만으로 움직이게 됐다",
+        "en": "From now on, money ran on promises alone"
+       }
+      ]
+     ],
+     "bgm": 5,
+     "actors": [
+      {
+       "type": "beacon",
+       "at": [-77.04, 38.9],
+       "t": [0.2],
+       "h": 380,
+       "width": 8,
+       "out": 3.4
+      },
+      {
+       "type": "place",
+       "at": [-77.04, 38.9],
+       "icon": "ingot",
+       "t": [0.3, 9],
+       "size": 80,
+       "out": 3.4,
+       "y": 10
+      },
+      {
+       "type": "crash",
+       "at": [-77.04, 38.9],
+       "t": [3.35, 6],
+       "r": 460,
+       "n": 5,
+       "shards": 50,
+       "snd": "vault_slam"
+      }
+     ],
+     "freeze": {
+      "at": 3.4,
+      "dur": 1.1,
+      "grey": 0.7,
+      "ease": 1.2
+     },
+     "w": 1.08
+    },
+    {
+     "year": 1974,
+     "label": {
+      "ko": "리야드",
+      "en": "Riyadh",
+      "la": "Riyadh"
+     },
+     "name": {
+      "ko": "석유가 받친 달러",
+      "en": "Oil props up the dollar"
+     },
+     "pin": [46.7, 24.7],
+     "cam": {
+      "at": [-14, 36],
+      "dist": 1.6,
+      "tilt": 16,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "1974년, 미국과 사우디가 경제협력위원회를 세웠다",
+       "en": "In 1974, the US and Saudi Arabia set up an economic commission"
+      },
+      {
+       "ko": "석유로 번 달러가 미국 국채로 되돌아왔다",
+       "en": "Oil dollars came back to buy American bonds"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "newyork_riyadh"
+       ],
+       "t": [0.3, 3.0],
+       "lift": 0.1,
+       "color": "emerald",
+       "ring": 100
+      },
+      {
+       "type": "beacon",
+       "at": [46.7, 24.7],
+       "t": [2.8],
+       "h": 240,
+       "color": "emerald"
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "-newyork_riyadh"
+       ],
+       "t": [3.8, 6]
+      },
+      {
+       "type": "beacon",
+       "at": [-74.0, 40.71],
+       "t": [0.2],
+       "h": 240
+      }
+     ],
+     "hubs": [
+      "riyadh"
+     ],
+     "regions": [
+      {
+       "t": 2.4,
+       "set": {
+        "link": [
+         "m_sau"
+        ]
+       },
+       "from": [46.7, 24.7],
+       "dur": 2
+      }
+     ]
+    },
+    {
+     "year": 1985,
+     "label": {
+      "ko": "뉴욕",
+      "en": "New York",
+      "la": "New York"
+     },
+     "name": {
+      "ko": "플라자 합의",
+      "en": "The Plaza Accord"
+     },
+     "pin": [-74.0, 40.71],
+     "cam": {
+      "at": [-118, 50],
+      "dist": 1.85,
+      "tilt": 12,
+      "hd": 0,
+      "drift": [-4, 0, 0.97, 1, 2]
+     },
+     "captions": [
+      {
+       "ko": "1985년 9월, 다섯 나라가 플라자 호텔에서 만났다",
+       "en": "In September 1985, five nations met at the Plaza Hotel"
+      },
+      {
+       "ko": "달러는 내려가고 엔은 가파르게 올랐다",
+       "en": "The dollar slid and the yen climbed steeply"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "newyork_tokyo"
+       ],
+       "t": [0.3, 4.0],
+       "lift": 0.09
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "newyork_frankfurt"
+       ],
+       "t": [0.6, 3.4],
+       "lift": 0.06,
+       "ring": false
+      },
+      {
+       "type": "beacon",
+       "at": [139.77, 35.68],
+       "t": [4.0],
+       "h": 280
+      },
+      {
+       "type": "beacon",
+       "at": [-74.0, 40.71],
+       "t": [0.2],
+       "h": 240
+      }
+     ],
+     "regions": [
+      {
+       "t": 3.6,
+       "set": {
+        "link": [
+         "m_jpn"
+        ]
+       },
+       "from": [139.77, 35.68],
+       "dur": 2
+      }
+     ]
+    },
+    {
+     "year": 1989,
+     "label": {
+      "ko": "도쿄",
+      "en": "Tokyo",
+      "la": "Tokyo"
+     },
+     "name": {
+      "ko": "거품의 꼭대기",
+      "en": "The top of the bubble"
+     },
+     "pin": [139.77, 35.68],
+     "cam": {
+      "at": [138.2, 35.0],
+      "dist": 0.3,
+      "tilt": 31,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "1989년 12월 29일, 닛케이 지수가 38,915로 마감했다",
+       "en": "On 29 December 1989, the Nikkei closed at 38,915"
+      },
+      {
+       "ko": "세계의 돈이 거품의 꼭대기로 몰려들었다",
+       "en": "The world's money crowded to the top of a bubble"
+      }
+     ],
+     "bgm": 5,
+     "actors": [
+      {
+       "type": "beacon",
+       "at": [139.77, 35.68],
+       "t": [0.2],
+       "h": 460,
+       "width": 9
+      },
+      {
+       "type": "mint",
+       "at": [139.77, 35.68],
+       "t": [0.5, 8],
+       "n": 14,
+       "r": 215,
+       "size": 36,
+       "step": 0.12,
+       "wide": 1.1
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "newyork_tokyo",
+        "shanghai_tokyo"
+       ],
+       "t": [0.3, 2],
+       "ring": false
+      },
+      {
+       "type": "pulse",
+       "at": [139.77, 35.68],
+       "t": [0.8],
+       "n": 5,
+       "r": 420,
+       "gap": 0.7
+      }
+     ],
+     "regions": [
+      {
+       "t": 0.2,
+       "set": {
+        "pow": [
+         "m_jpn"
+        ]
+       },
+       "from": [139.77, 35.68]
+      }
+     ]
+    },
+    {
+     "year": 1997,
+     "label": {
+      "ko": "서울",
+      "en": "Seoul",
+      "la": "Seoul"
+     },
+     "name": {
+      "ko": "아시아 외환위기",
+      "en": "The Asian financial crisis"
+     },
+     "pin": [126.98, 37.57],
+     "cam": {
+      "at": [117, 20.5],
+      "dist": 1.02,
+      "tilt": 22,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "1997년, 태국 바트에서 시작된 위기가 아시아를 덮쳤다",
+       "en": "In 1997, a crisis that began with the Thai baht swept Asia"
+      },
+      {
+       "ko": "12월 3일, 한국은 IMF 구제금융에 합의했다",
+       "en": "On 3 December, South Korea agreed to an IMF bailout"
+      }
+     ],
+     "bgm": 5,
+     "actors": [
+      {
+       "type": "crash",
+       "at": [100.5, 13.75],
+       "t": [0.3, 6],
+       "r": 170,
+       "n": 3,
+       "shards": 20
+      },
+      {
+       "type": "chain",
+       "t": [0.3, 8],
+       "links": [
+        {
+         "from": [100.5, 13.75],
+         "to": [101.69, 3.14],
+         "t": 1.0,
+         "d": 0.7,
+         "color": "crimson",
+         "r": 90
+        },
+        {
+         "from": [100.5, 13.75],
+         "to": [106.83, -6.2],
+         "t": 1.2,
+         "d": 0.9,
+         "color": "crimson",
+         "r": 90
+        },
+        {
+         "from": [100.5, 13.75],
+         "to": [114.17, 22.3],
+         "t": 1.8,
+         "d": 0.9,
+         "color": "crimson",
+         "r": 90
+        },
+        {
+         "from": [114.17, 22.3],
+         "to": [126.98, 37.57],
+         "t": 2.9,
+         "d": 1.0,
+         "color": "crimson",
+         "r": 90
+        }
+       ],
+       "width": 4
+      },
+      {
+       "type": "crash",
+       "at": [126.98, 37.57],
+       "t": [3.9, 6],
+       "r": 200,
+       "n": 3,
+       "shards": 22
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "newyork_seoul"
+       ],
+       "t": [5.0, 7.0],
+       "lift": 0.09,
+       "color": "silver",
+       "ring": 90
+      }
+     ],
+     "hubs": [
+      "seoul"
+     ],
+     "w": 1.1,
+     "regions": [
+      {
+       "t": 0.4,
+       "set": {
+        "crisis": [
+         "m_tha"
+        ]
+       },
+       "from": [100.5, 13.75]
+      },
+      {
+       "t": 1.8,
+       "set": {
+        "crisis": [
+         "m_mys",
+         "m_idn"
+        ]
+       },
+       "from": [100.5, 13.75]
+      },
+      {
+       "t": 3.8,
+       "set": {
+        "crisis": [
+         "m_kor"
+        ]
+       },
+       "from": [126.98, 37.57]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "digital",
+   "dur": 59.07,
+   "intro": 3.0,
+   "act": {
+    "ko": "제10장",
+    "en": "Chapter 10"
+   },
+   "title": {
+    "ko": "아시아와 디지털",
+    "en": "Asia and the Digital Age"
+   },
+   "range": {
+    "ko": "1999 — 2026년",
+    "en": "1999 – 2026"
+   },
+   "gold": 0.4,
+   "regions": {
+    "set": {
+     "else": "neutral",
+     "pow": [
+      "m_usa"
+     ]
+    }
+   },
+   "beats": [
+    {
+     "year": 1999,
+     "label": {
+      "ko": "프랑크푸르트",
+      "en": "Frankfurt",
+      "la": "Frankfurt"
+     },
+     "name": {
+      "ko": "유로의 탄생",
+      "en": "The euro is born"
+     },
+     "pin": [8.68, 50.11],
+     "cam": {
+      "at": [8.4, 46.4],
+      "dist": 0.46,
+      "tilt": 28,
+      "hd": -2
+     },
+     "captions": [
+      {
+       "ko": "1999년 1월, 열한 나라가 유로를 쓰기 시작했다",
+       "en": "In January 1999, eleven countries adopted the euro"
+      },
+      {
+       "ko": "달러 다음가는 두 번째 돈이 태어났다",
+       "en": "A second currency rose behind the dollar"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "beacon",
+       "at": [8.68, 50.11],
+       "t": [0.3],
+       "h": 340
+      },
+      {
+       "type": "chain",
+       "t": [0.3, 8],
+       "links": [
+        {
+         "from": [8.68, 50.11],
+         "to": [2.35, 48.86],
+         "t": 0.6,
+         "d": 0.7,
+         "color": [0.3, 1, 0.68],
+         "r": 60
+        },
+        {
+         "from": [8.68, 50.11],
+         "to": [4.9, 52.37],
+         "t": 0.7,
+         "d": 0.6,
+         "color": [0.3, 1, 0.68],
+         "r": 60
+        },
+        {
+         "from": [8.68, 50.11],
+         "to": [12.5, 41.9],
+         "t": 0.9,
+         "d": 0.9,
+         "color": [0.3, 1, 0.68],
+         "r": 60
+        },
+        {
+         "from": [8.68, 50.11],
+         "to": [-3.7, 40.42],
+         "t": 1.1,
+         "d": 1.0,
+         "color": [0.3, 1, 0.68],
+         "r": 60
+        },
+        {
+         "from": [8.68, 50.11],
+         "to": [-9.14, 38.71],
+         "t": 1.4,
+         "d": 1.1,
+         "color": [0.3, 1, 0.68],
+         "r": 60
+        },
+        {
+         "from": [8.68, 50.11],
+         "to": [16.37, 48.21],
+         "t": 1.0,
+         "d": 0.7,
+         "color": [0.3, 1, 0.68],
+         "r": 60
+        },
+        {
+         "from": [8.68, 50.11],
+         "to": [24.94, 60.17],
+         "t": 1.2,
+         "d": 1.1,
+         "color": [0.3, 1, 0.68],
+         "r": 60
+        },
+        {
+         "from": [8.68, 50.11],
+         "to": [-6.26, 53.35],
+         "t": 1.3,
+         "d": 0.9,
+         "color": [0.3, 1, 0.68],
+         "r": 60
+        }
+       ],
+       "width": 3
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "newyork_frankfurt"
+       ],
+       "t": [3.6, 6],
+       "ring": false
+      }
+     ],
+     "regions": [
+      {
+       "t": 0.6,
+       "set": {
+        "link": [
+         "@euro"
+        ]
+       },
+       "from": [8.68, 50.11],
+       "stagger": 1.4
+      }
+     ]
+    },
+    {
+     "year": 2008,
+     "label": {
+      "ko": "뉴욕",
+      "en": "New York",
+      "la": "New York"
+     },
+     "name": {
+      "ko": "리먼의 파산",
+      "en": "The fall of Lehman"
+     },
+     "pin": [-74.0, 40.71],
+     "cam": {
+      "at": [-38, 45],
+      "dist": 1.22,
+      "tilt": 18,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "2008년 9월 15일, 리먼 브러더스가 무너졌다",
+       "en": "On 15 September 2008, Lehman Brothers collapsed"
+      },
+      {
+       "ko": "위기는 하루 만에 세계의 시장을 돌았다",
+       "en": "Within a day the shock had circled the world's markets"
+      }
+     ],
+     "bgm": 5,
+     "actors": [
+      {
+       "type": "crash",
+       "at": [-74.0, 40.71],
+       "t": [0.4, 6],
+       "r": 320,
+       "n": 5,
+       "shards": 50
+      },
+      {
+       "type": "chain",
+       "t": [0.3, 8],
+       "links": [
+        {
+         "from": [-74.0, 40.71],
+         "to": [-0.12, 51.5],
+         "t": 1.4,
+         "d": 1.0,
+         "color": "crimson",
+         "r": 80
+        },
+        {
+         "from": [-74.0, 40.71],
+         "to": [8.68, 50.11],
+         "t": 1.6,
+         "d": 1.1,
+         "color": "crimson",
+         "r": 80
+        },
+        {
+         "from": [-74.0, 40.71],
+         "to": [-21.9, 64.15],
+         "t": 1.8,
+         "d": 1.0,
+         "color": "crimson",
+         "r": 80
+        },
+        {
+         "from": [-74.0, 40.71],
+         "to": [-46.6, -23.5],
+         "t": 2.0,
+         "d": 1.1,
+         "color": "crimson",
+         "r": 80
+        },
+        {
+         "from": [-0.12, 51.5],
+         "to": [37.6, 55.75],
+         "t": 2.8,
+         "d": 0.9,
+         "color": "crimson",
+         "r": 80
+        },
+        {
+         "from": [-74.0, 40.71],
+         "to": [-99.1, 19.4],
+         "t": 1.9,
+         "d": 0.8,
+         "color": "crimson",
+         "r": 80
+        },
+        {
+         "from": [8.68, 50.11],
+         "to": [46.7, 24.7],
+         "t": 3.0,
+         "d": 1.0,
+         "color": "crimson",
+         "r": 80
+        }
+       ],
+       "width": 4
+      }
+     ],
+     "regions": [
+      {
+       "t": 0.8,
+       "set": {
+        "crisis": [
+         "m_usa"
+        ]
+       },
+       "from": [-74, 40.71],
+       "dur": 2
+      },
+      {
+       "t": 2.4,
+       "set": {
+        "crisis": [
+         "m_gbr",
+         "@euro"
+        ]
+       },
+       "from": [-0.12, 51.5],
+       "stagger": 1.2
+      }
+     ]
+    },
+    {
+     "year": 2009,
+     "pin": [60, 24],
+     "cam": {
+      "at": [62, 24],
+      "dist": 2.0,
+      "tilt": 12,
+      "hd": 0,
+      "drift": [7, 0, 0.97, 1, 2]
+     },
+     "captions": [
+      {
+       "ko": "2009년 1월, 비트코인의 첫 블록이 만들어졌다",
+       "en": "In January 2009, the first bitcoin block was made"
+      },
+      {
+       "ko": "은행 없이 움직이는 돈의 실험이 시작됐다",
+       "en": "An experiment in money without banks had begun"
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "chain",
+       "t": [0.3, 8],
+       "links": [
+        {
+         "from": [24.9, 60.2],
+         "to": [37.6, 55.75],
+         "t": 0.4,
+         "d": 0.6,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [37.6, 55.75],
+         "to": [55.3, 25.3],
+         "t": 0.9,
+         "d": 0.8,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [24.9, 60.2],
+         "to": [3.4, 6.5],
+         "t": 0.7,
+         "d": 1.0,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [55.3, 25.3],
+         "to": [77.2, 28.6],
+         "t": 1.6,
+         "d": 0.6,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [77.2, 28.6],
+         "to": [103.85, 1.29],
+         "t": 2.1,
+         "d": 0.8,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [77.2, 28.6],
+         "to": [116.4, 39.9],
+         "t": 2.2,
+         "d": 0.8,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [55.3, 25.3],
+         "to": [36.8, -1.3],
+         "t": 1.8,
+         "d": 0.8,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [3.4, 6.5],
+         "to": [18.4, -33.9],
+         "t": 1.8,
+         "d": 0.9,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [116.4, 39.9],
+         "to": [126.98, 37.57],
+         "t": 3.0,
+         "d": 0.5,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [103.85, 1.29],
+         "to": [115.9, -31.95],
+         "t": 2.9,
+         "d": 0.8,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [36.8, -1.3],
+         "to": [72.9, 19.1],
+         "t": 2.7,
+         "d": 0.8,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [37.6, 55.75],
+         "to": [82.9, 55.0],
+         "t": 1.5,
+         "d": 0.8,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        },
+        {
+         "from": [82.9, 55.0],
+         "to": [104.3, 52.3],
+         "t": 2.3,
+         "d": 0.6,
+         "color": [0.24, 0.96, 0.62],
+         "r": 56
+        }
+       ],
+       "width": 2.6
+      },
+      {
+       "type": "place",
+       "at": [24.9, 60.2],
+       "icon": "digital",
+       "t": [0.2, 9],
+       "size": 42,
+       "color": [0.62, 1, 0.82]
+      },
+      {
+       "type": "place",
+       "at": [37.6, 55.75],
+       "icon": "digital",
+       "t": [1.0, 9],
+       "size": 42,
+       "color": [0.62, 1, 0.82]
+      },
+      {
+       "type": "place",
+       "at": [55.3, 25.3],
+       "icon": "digital",
+       "t": [1.7, 9],
+       "size": 42,
+       "color": [0.62, 1, 0.82]
+      },
+      {
+       "type": "place",
+       "at": [3.4, 6.5],
+       "icon": "digital",
+       "t": [1.7, 9],
+       "size": 42,
+       "color": [0.62, 1, 0.82]
+      },
+      {
+       "type": "place",
+       "at": [77.2, 28.6],
+       "icon": "digital",
+       "t": [2.2, 9],
+       "size": 42,
+       "color": [0.62, 1, 0.82]
+      },
+      {
+       "type": "place",
+       "at": [103.85, 1.29],
+       "icon": "digital",
+       "t": [2.9, 9],
+       "size": 42,
+       "color": [0.62, 1, 0.82]
+      },
+      {
+       "type": "place",
+       "at": [116.4, 39.9],
+       "icon": "digital",
+       "t": [3.0, 9],
+       "size": 42,
+       "color": [0.62, 1, 0.82]
+      },
+      {
+       "type": "place",
+       "at": [36.8, -1.3],
+       "icon": "digital",
+       "t": [2.6, 9],
+       "size": 42,
+       "color": [0.62, 1, 0.82]
+      },
+      {
+       "type": "place",
+       "at": [18.4, -33.9],
+       "icon": "digital",
+       "t": [2.7, 9],
+       "size": 42,
+       "color": [0.62, 1, 0.82]
+      },
+      {
+       "type": "place",
+       "at": [82.9, 55.0],
+       "icon": "digital",
+       "t": [2.3, 9],
+       "size": 42,
+       "color": [0.62, 1, 0.82]
+      }
+     ],
+     "regions": [
+      {
+       "t": 0.1,
+       "set": {
+        "else": "neutral"
+       }
+      }
+     ]
+    },
+    {
+     "year": 2016,
+     "label": {
+      "ko": "상하이",
+      "en": "Shanghai",
+      "la": "Shanghai"
+     },
+     "name": {
+      "ko": "바구니에 들어간 위안화",
+      "en": "The yuan joins the basket"
+     },
+     "pin": [121.47, 31.23],
+     "cam": {
+      "at": [117.5, 29.2],
+      "dist": 0.5,
+      "tilt": 27,
+      "hd": -2
+     },
+     "captions": [
+      {
+       "ko": "2016년 10월, 위안화가 IMF 특별인출권에 들어갔다",
+       "en": "In October 2016, the yuan joined the IMF's reserve basket"
+      },
+      {
+       "ko": "달러, 유로, 엔, 파운드 옆에 다섯 번째로 섰다",
+       "en": "It stood fifth beside the dollar, euro, yen and pound"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "washington_shanghai"
+       ],
+       "t": [0.2, 2.6],
+       "lift": 0.09
+      },
+      {
+       "type": "beacon",
+       "at": [121.47, 31.23],
+       "t": [2.4],
+       "h": 340
+      },
+      {
+       "type": "mint",
+       "at": [121.47, 31.23],
+       "t": [2.6, 8],
+       "n": 14,
+       "r": 220,
+       "size": 36
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "-hongkong_shanghai",
+        "shanghai_tokyo"
+       ],
+       "t": [2.4, 4.6],
+       "chain": false
+      }
+     ],
+     "regions": [
+      {
+       "t": 2.2,
+       "set": {
+        "pow": [
+         "m_chn"
+        ]
+       },
+       "from": [121.47, 31.23],
+       "dur": 2.6
+      }
+     ]
+    },
+    {
+     "year": 2022,
+     "pin": [45, 36],
+     "cam": {
+      "at": [66, 34],
+      "dist": 1.25,
+      "tilt": 20,
+      "hd": 0,
+      "drift": [3, 0, 0.97, 1.5, 2]
+     },
+     "captions": [
+      {
+       "ko": "2022년, 중앙은행들이 금을 1,000톤 넘게 사들였다",
+       "en": "In 2022, central banks bought more than 1,000 tonnes of gold"
+      },
+      {
+       "ko": "가장 오래된 돈이 다시 금고로 돌아왔다",
+       "en": "The oldest money of all went back into the vaults"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "place",
+       "at": [32.85, 39.93],
+       "icon": "ingot",
+       "t": [0.4, 9],
+       "size": 72
+      },
+      {
+       "type": "beacon",
+       "at": [32.85, 39.93],
+       "t": [0.5],
+       "h": 200,
+       "quiet": true
+      },
+      {
+       "type": "pulse",
+       "at": [32.85, 39.93],
+       "t": [0.45],
+       "n": 2,
+       "r": 130,
+       "snd": "gold_drop"
+      },
+      {
+       "type": "place",
+       "at": [116.4, 39.9],
+       "icon": "ingot",
+       "t": [0.8, 9],
+       "size": 72
+      },
+      {
+       "type": "beacon",
+       "at": [116.4, 39.9],
+       "t": [0.9],
+       "h": 200,
+       "quiet": true
+      },
+      {
+       "type": "pulse",
+       "at": [116.4, 39.9],
+       "t": [0.85],
+       "n": 2,
+       "r": 130,
+       "snd": "gold_drop"
+      },
+      {
+       "type": "place",
+       "at": [77.21, 28.61],
+       "icon": "ingot",
+       "t": [1.2, 9],
+       "size": 72
+      },
+      {
+       "type": "beacon",
+       "at": [77.21, 28.61],
+       "t": [1.3],
+       "h": 200,
+       "quiet": true
+      },
+      {
+       "type": "pulse",
+       "at": [77.21, 28.61],
+       "t": [1.25],
+       "n": 2,
+       "r": 130,
+       "snd": "gold_drop"
+      },
+      {
+       "type": "place",
+       "at": [31.24, 30.04],
+       "icon": "ingot",
+       "t": [1.6, 9],
+       "size": 72
+      },
+      {
+       "type": "beacon",
+       "at": [31.24, 30.04],
+       "t": [1.7],
+       "h": 200,
+       "quiet": true
+      },
+      {
+       "type": "pulse",
+       "at": [31.24, 30.04],
+       "t": [1.65],
+       "n": 2,
+       "r": 130,
+       "snd": "gold_drop"
+      },
+      {
+       "type": "place",
+       "at": [51.53, 25.29],
+       "icon": "ingot",
+       "t": [2.0, 9],
+       "size": 72
+      },
+      {
+       "type": "beacon",
+       "at": [51.53, 25.29],
+       "t": [2.1],
+       "h": 200,
+       "quiet": true
+      },
+      {
+       "type": "pulse",
+       "at": [51.53, 25.29],
+       "t": [2.05],
+       "n": 2,
+       "r": 130,
+       "snd": "gold_drop"
+      },
+      {
+       "type": "place",
+       "at": [69.24, 41.3],
+       "icon": "ingot",
+       "t": [2.4, 9],
+       "size": 72
+      },
+      {
+       "type": "beacon",
+       "at": [69.24, 41.3],
+       "t": [2.5],
+       "h": 200,
+       "quiet": true
+      },
+      {
+       "type": "pulse",
+       "at": [69.24, 41.3],
+       "t": [2.45],
+       "n": 2,
+       "r": 130,
+       "snd": "gold_drop"
+      },
+      {
+       "type": "place",
+       "at": [44.37, 33.31],
+       "icon": "ingot",
+       "t": [2.8, 9],
+       "size": 72
+      },
+      {
+       "type": "beacon",
+       "at": [44.37, 33.31],
+       "t": [2.9],
+       "h": 200,
+       "quiet": true
+      },
+      {
+       "type": "pulse",
+       "at": [44.37, 33.31],
+       "t": [2.85],
+       "n": 2,
+       "r": 130,
+       "snd": "gold_drop"
+      }
+     ],
+     "regions": [
+      {
+       "t": 0.1,
+       "set": {
+        "else": "neutral"
+       }
+      }
+     ]
+    },
+    {
+     "year": 2026,
+     "pin": [121, 25],
+     "cam": {
+      "at": [118, 13.5],
+      "dist": 1.55,
+      "tilt": 17,
+      "hd": 0,
+      "drift": [-2, 0, 1.1, -2, -2]
+     },
+     "captions": [
+      {
+       "ko": "2026년 9월, 금융센터 순위의 맨 위는 여전히 뉴욕이다",
+       "en": "In September 2026, New York still tops the financial-centre ranking"
+      },
+      {
+       "ko": "하지만 상위 일곱 곳 가운데 다섯 곳은 아시아다",
+       "en": "Yet five of the top seven are in Asia"
+      }
+     ],
+     "bgm": 5,
+     "actors": [
+      {
+       "type": "flow",
+       "lanes": [
+        "tokyo_seoul",
+        "seoul_shanghai"
+       ],
+       "t": [0.2, 1.6],
+       "lift": 0.03,
+       "ring": false
+      },
+      {
+       "type": "flow",
+       "lanes": [
+        "singapore_frankfurt",
+        "hongkong_london"
+       ],
+       "t": [0.8, 4.2],
+       "lift": 0.1,
+       "chain": false,
+       "ring": false
+      },
+      {
+       "type": "beacon",
+       "at": [114.17, 22.3],
+       "t": [3.9],
+       "h": 300,
+       "quiet": false
+      },
+      {
+       "type": "beacon",
+       "at": [103.85, 1.29],
+       "t": [4.3],
+       "h": 300,
+       "quiet": true
+      },
+      {
+       "type": "beacon",
+       "at": [121.47, 31.23],
+       "t": [4.7],
+       "h": 300,
+       "quiet": true
+      },
+      {
+       "type": "beacon",
+       "at": [139.77, 35.68],
+       "t": [5.1],
+       "h": 300,
+       "quiet": true
+      },
+      {
+       "type": "beacon",
+       "at": [126.98, 37.57],
+       "t": [5.5],
+       "h": 300,
+       "quiet": true
+      }
+     ],
+     "flows": "all",
+     "w": 1.3,
+     "anchors": [
+      "singapore",
+      "hongkong",
+      "shanghai",
+      "seoul",
+      "tokyo"
+     ],
+     "regions": [
+      {
+       "t": 3.8,
+       "set": {
+        "link": [
+         "@asia5"
+        ]
+       },
+       "heat": 0.12,
+       "from": [114.17, 22.3],
+       "stagger": 1.6
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "dur": 8.6,
+  "title": {
+   "ko": "돈은 다음 왕좌를 찾고 있다",
+   "en": "Money is looking for its next throne"
+  },
+  "sub": "usannote.com · @usannote",
+  "camera": [
+   [0, 104, 22, 1.75, 14, 0],
+   [8.6, 60, 24, 2.35, 10, 0]
+  ]
+ },
+ "highlight": [
+  [
+   "hook",
+   0,
+   0,
+   4.6
+  ],
+  [1, 1, 0.1, 4.35],
+  [2, 4, 0.1, 4.85],
+  [3, 3, 0.1, 4.3],
+  [5, 3, 0.1, 6.85],
+  [6, 1, 0.1, 4.85],
+  [7, 5, 0.1, 4.3],
+  [8, 5, 0.1, 7.3],
+  [9, 2, 0.2, 7.2],
+  [10, 6, 2.8, 10.8],
+  [
+   "end",
+   0,
+   0,
+   4.335
+  ]
+ ]
+}

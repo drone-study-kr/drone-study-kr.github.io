@@ -106,6 +106,15 @@ html,body{overflow-x:hidden}
   text-shadow:0 1px 6px rgba(0,0,0,.7);
 }
 
+/* 데스크톱: 모드/언어 토글을 우상단(엔진 연도 숫자 자리)에서 좌상단 제목 바로 옆으로 이동
+   → 1280×720에서 우상단 연도 숫자(AD 106, 1520 등) 가림 0px */
+.u3d-gap{display:none}
+@media (min-width:641px){
+  .u3d-top{gap:10px}
+  .u3d-titlewrap{flex:0 1 auto}
+  .u3d-gap{display:block;flex:1 1 auto;min-width:0}
+}
+
 @media (max-width:640px){
   .u3d-sub{display:none}
   .u3d-top{gap:6px; padding-left:calc(8px + env(safe-area-inset-left,0px)); padding-right:calc(8px + env(safe-area-inset-right,0px))}

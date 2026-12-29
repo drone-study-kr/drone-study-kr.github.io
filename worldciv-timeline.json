@@ -1,0 +1,9473 @@
+{
+ "version": 1,
+ "lang": "ko",
+ "languages": [
+  "ko",
+  "en"
+ ],
+ "meta": {
+  "series": "USANNOTE 3D 역사 지도",
+  "episode": "세계 4대 문명 (BC 3500 — BC 500)",
+  "fps": 30,
+  "brand": "USANNOTE"
+ },
+ "theme": {
+  "capital": [
+   44.42,
+   32.54
+  ],
+  "figure": 1.2,
+  "fonts": {
+   "serif": "Hahmlet",
+   "sans": "Pretendard"
+  },
+  "water": [
+   0.34,
+   0.76,
+   1.0
+  ],
+  "anchors": {
+   "min": 4,
+   "max": 7,
+   "near": 11,
+   "gap": 62,
+   "alpha": 0.55
+  },
+  "states": {
+   "egy": {
+    "c0": [
+     0.052,
+     0.031,
+     0.007
+    ],
+    "c1": [
+     0.112,
+     0.07,
+     0.015
+    ],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [
+     2.2,
+     1.35,
+     0.35
+    ],
+    "line": [
+     0.98,
+     0.8,
+     0.42,
+     0.8
+    ]
+   },
+   "egyb": {
+    "c0": [
+     0.04,
+     0.028,
+     0.012
+    ],
+    "c1": [
+     0.088,
+     0.062,
+     0.028
+    ],
+    "mix": 0.55,
+    "alpha": 0.82,
+    "hot": [
+     2.0,
+     1.3,
+     0.4
+    ],
+    "line": [
+     0.92,
+     0.78,
+     0.5,
+     0.7
+    ]
+   },
+   "mes": {
+    "c0": [
+     0.016,
+     0.014,
+     0.056
+    ],
+    "c1": [
+     0.038,
+     0.034,
+     0.128
+    ],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [
+     0.9,
+     0.85,
+     2.4
+    ],
+    "line": [
+     0.66,
+     0.64,
+     1.0,
+     0.8
+    ]
+   },
+   "mesb": {
+    "c0": [
+     0.03,
+     0.012,
+     0.052
+    ],
+    "c1": [
+     0.07,
+     0.027,
+     0.118
+    ],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [
+     1.3,
+     0.7,
+     2.3
+    ],
+    "line": [
+     0.8,
+     0.58,
+     1.0,
+     0.8
+    ]
+   },
+   "ind": {
+    "c0": [
+     0.004,
+     0.034,
+     0.034
+    ],
+    "c1": [
+     0.009,
+     0.078,
+     0.074
+    ],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [
+     0.4,
+     1.9,
+     1.7
+    ],
+    "line": [
+     0.4,
+     0.92,
+     0.86,
+     0.8
+    ]
+   },
+   "indf": {
+    "c0": [
+     0.008,
+     0.024,
+     0.024
+    ],
+    "c1": [
+     0.018,
+     0.052,
+     0.05
+    ],
+    "mix": 0.55,
+    "alpha": 0.72,
+    "hot": [
+     0.4,
+     1.2,
+     1.1
+    ],
+    "line": [
+     0.36,
+     0.66,
+     0.62,
+     0.55
+    ],
+    "mottle": 0.9
+   },
+   "ved": {
+    "c0": [
+     0.006,
+     0.032,
+     0.02
+    ],
+    "c1": [
+     0.014,
+     0.074,
+     0.044
+    ],
+    "mix": 0.55,
+    "alpha": 0.86,
+    "hot": [
+     0.4,
+     1.6,
+     1.0
+    ],
+    "line": [
+     0.46,
+     0.9,
+     0.66,
+     0.7
+    ]
+   },
+   "chi": {
+    "c0": [
+     0.05,
+     0.007,
+     0.007
+    ],
+    "c1": [
+     0.112,
+     0.017,
+     0.014
+    ],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [
+     2.4,
+     0.45,
+     0.2
+    ],
+    "line": [
+     1.0,
+     0.46,
+     0.36,
+     0.8
+    ]
+   },
+   "zhou": {
+    "c0": [
+     0.052,
+     0.016,
+     0.006
+    ],
+    "c1": [
+     0.116,
+     0.038,
+     0.013
+    ],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [
+     2.4,
+     0.9,
+     0.25
+    ],
+    "line": [
+     1.0,
+     0.6,
+     0.36,
+     0.8
+    ]
+   },
+   "cst": {
+    "c0": [
+     0.046,
+     0.01,
+     0.007
+    ],
+    "c1": [
+     0.1,
+     0.024,
+     0.015
+    ],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [
+     2.2,
+     0.6,
+     0.25
+    ],
+    "line": [
+     1.0,
+     0.56,
+     0.4,
+     0.85
+    ],
+    "nat": "st"
+   },
+   "yaz": {
+    "c0": [
+     0.03,
+     0.018,
+     0.012
+    ],
+    "c1": [
+     0.066,
+     0.04,
+     0.026
+    ],
+    "mix": 0.55,
+    "alpha": 0.74,
+    "hot": [
+     1.6,
+     0.8,
+     0.4
+    ],
+    "line": [
+     0.86,
+     0.62,
+     0.46,
+     0.6
+    ]
+   },
+   "aeg": {
+    "c0": [
+     0.01,
+     0.03,
+     0.046
+    ],
+    "c1": [
+     0.024,
+     0.066,
+     0.098
+    ],
+    "mix": 0.55,
+    "alpha": 0.84,
+    "hot": [
+     0.6,
+     1.3,
+     2.0
+    ],
+    "line": [
+     0.54,
+     0.82,
+     0.98,
+     0.7
+    ]
+   },
+   "hit": {
+    "c0": [
+     0.03,
+     0.026,
+     0.01
+    ],
+    "c1": [
+     0.07,
+     0.06,
+     0.022
+    ],
+    "mix": 0.55,
+    "alpha": 0.86,
+    "hot": [
+     1.5,
+     1.3,
+     0.4
+    ],
+    "line": [
+     0.84,
+     0.78,
+     0.46,
+     0.75
+    ]
+   },
+   "mit": {
+    "c0": [
+     0.026,
+     0.022,
+     0.02
+    ],
+    "c1": [
+     0.058,
+     0.05,
+     0.046
+    ],
+    "mix": 0.55,
+    "alpha": 0.74,
+    "hot": [
+     1.2,
+     1.0,
+     0.7
+    ],
+    "line": [
+     0.76,
+     0.68,
+     0.6,
+     0.6
+    ]
+   },
+   "elam": {
+    "c0": [
+     0.028,
+     0.022,
+     0.014
+    ],
+    "c1": [
+     0.06,
+     0.047,
+     0.03
+    ],
+    "mix": 0.55,
+    "alpha": 0.7,
+    "hot": [
+     1.2,
+     0.9,
+     0.5
+    ],
+    "line": [
+     0.74,
+     0.62,
+     0.44,
+     0.55
+    ]
+   },
+   "kush": {
+    "c0": [
+     0.034,
+     0.018,
+     0.012
+    ],
+    "c1": [
+     0.074,
+     0.04,
+     0.026
+    ],
+    "mix": 0.55,
+    "alpha": 0.78,
+    "hot": [
+     1.6,
+     0.8,
+     0.4
+    ],
+    "line": [
+     0.86,
+     0.58,
+     0.42,
+     0.6
+    ]
+   },
+   "lev": {
+    "c0": [
+     0.03,
+     0.012,
+     0.022
+    ],
+    "c1": [
+     0.068,
+     0.027,
+     0.05
+    ],
+    "mix": 0.55,
+    "alpha": 0.84,
+    "hot": [
+     1.6,
+     0.6,
+     1.1
+    ],
+    "line": [
+     0.9,
+     0.54,
+     0.74,
+     0.7
+    ]
+   },
+   "levb": {
+    "c0": [
+     0.022,
+     0.026,
+     0.022
+    ],
+    "c1": [
+     0.05,
+     0.058,
+     0.05
+    ],
+    "mix": 0.55,
+    "alpha": 0.8,
+    "hot": [
+     1.0,
+     1.2,
+     0.9
+    ],
+    "line": [
+     0.72,
+     0.8,
+     0.7,
+     0.65
+    ]
+   },
+   "lyd": {
+    "c0": [
+     0.026,
+     0.026,
+     0.016
+    ],
+    "c1": [
+     0.056,
+     0.056,
+     0.036
+    ],
+    "mix": 0.55,
+    "alpha": 0.74,
+    "hot": [
+     1.2,
+     1.1,
+     0.6
+    ],
+    "line": [
+     0.76,
+     0.76,
+     0.56,
+     0.6
+    ]
+   },
+   "med": {
+    "c0": [
+     0.036,
+     0.02,
+     0.014
+    ],
+    "c1": [
+     0.08,
+     0.045,
+     0.03
+    ],
+    "mix": 0.55,
+    "alpha": 0.8,
+    "hot": [
+     1.6,
+     0.8,
+     0.4
+    ],
+    "line": [
+     0.9,
+     0.62,
+     0.46,
+     0.65
+    ]
+   },
+   "per": {
+    "c0": [
+     0.05,
+     0.022,
+     0.007
+    ],
+    "c1": [
+     0.11,
+     0.049,
+     0.015
+    ],
+    "mix": 0.55,
+    "alpha": 0.9,
+    "hot": [
+     2.4,
+     1.1,
+     0.3
+    ],
+    "line": [
+     1.0,
+     0.68,
+     0.34,
+     0.85
+    ]
+   },
+   "ash": {
+    "c0": [
+     0.018,
+     0.018,
+     0.022
+    ],
+    "c1": [
+     0.048,
+     0.046,
+     0.052
+    ],
+    "mix": 0.55,
+    "alpha": 0.84,
+    "hot": [
+     2.2,
+     0.7,
+     0.2
+    ],
+    "line": [
+     0.5,
+     0.48,
+     0.5,
+     0.55
+    ],
+    "mottle": 1,
+    "ash": 1
+   }
+  }
+ },
+ "colors": {
+  "gold": [
+   0.98,
+   0.76,
+   0.34
+  ],
+  "crimson": [
+   0.93,
+   0.23,
+   0.17
+  ],
+  "ivory": [
+   0.95,
+   0.92,
+   0.84
+  ],
+  "sand": [
+   0.92,
+   0.84,
+   0.52
+  ]
+ },
+ "rivers": {
+  "nile": {
+   "base": 0.42,
+   "width": 1.12
+  },
+  "nile2": {
+   "base": 0.42,
+   "with": "nile",
+   "width": 0.9
+  },
+  "bluenile": {
+   "base": 0.26,
+   "with": "nile",
+   "share": 0.55,
+   "width": 0.8
+  },
+  "euphrates": {
+   "base": 0.42
+  },
+  "tigris": {
+   "base": 0.42
+  },
+  "indus": {
+   "base": 0.42,
+   "width": 1.08
+  },
+  "chenab": {
+   "base": 0.24,
+   "with": "indus",
+   "share": 0.5,
+   "width": 0.72
+  },
+  "ravi": {
+   "base": 0.24,
+   "with": "indus",
+   "share": 0.5,
+   "width": 0.72
+  },
+  "sutlej": {
+   "base": 0.24,
+   "with": "indus",
+   "share": 0.5,
+   "width": 0.72
+  },
+  "ghaggar": {
+   "base": 0.1,
+   "width": 0.72
+  },
+  "huanghe": {
+   "base": 0.42,
+   "width": 1.12
+  },
+  "wei": {
+   "base": 0.26,
+   "with": "huanghe",
+   "share": 0.55,
+   "width": 0.75
+  },
+  "ganges": {
+   "base": 0.2,
+   "width": 0.85
+  },
+  "yangtze": {
+   "base": 0.2,
+   "width": 0.85
+  }
+ },
+ "hook": {
+  "dur": 4.6,
+  "gold": 0.5,
+  "shots": [
+   {
+    "t": [
+     0,
+     0.85
+    ],
+    "year": -3500,
+    "label": "BC 3500",
+    "text": {
+     "ko": "네 개의 강",
+     "en": "Four rivers"
+    },
+    "cam": [
+     [
+      76,
+      31,
+      1.24,
+      20,
+      0
+     ],
+     [
+      74,
+      31,
+      1.12,
+      20,
+      1
+     ]
+    ],
+    "flow": {
+     "nile": 1.25,
+     "euphrates": 1.25,
+     "tigris": 1.25,
+     "indus": 1.25,
+     "huanghe": 1.25
+    },
+    "actors": [
+     {
+      "type": "pulse",
+      "at": [
+       31.2,
+       27.5
+      ],
+      "t": [
+       -0.3
+      ],
+      "n": 2,
+      "r": 170,
+      "color": [
+       0.98,
+       0.8,
+       0.42
+      ],
+      "gap": 0.5
+     },
+     {
+      "type": "pulse",
+      "at": [
+       44.4,
+       32.5
+      ],
+      "t": [
+       -0.3
+      ],
+      "n": 2,
+      "r": 170,
+      "color": [
+       0.72,
+       0.7,
+       1.0
+      ],
+      "gap": 0.5
+     },
+     {
+      "type": "pulse",
+      "at": [
+       69.2,
+       28.6
+      ],
+      "t": [
+       -0.3
+      ],
+      "n": 2,
+      "r": 170,
+      "color": [
+       0.45,
+       0.95,
+       0.88
+      ],
+      "gap": 0.5
+     },
+     {
+      "type": "pulse",
+      "at": [
+       112,
+       35
+      ],
+      "t": [
+       -0.3
+      ],
+      "n": 2,
+      "r": 170,
+      "color": [
+       1.0,
+       0.5,
+       0.38
+      ],
+      "gap": 0.5
+     }
+    ]
+   },
+   {
+    "t": [
+     0.85,
+     1.7
+    ],
+    "year": -2560,
+    "label": "BC 2560",
+    "text": {
+     "ko": "기자의 대피라미드",
+     "en": "The Great Pyramid"
+    },
+    "cam": [
+     [
+      31.2,
+      29.75,
+      0.16,
+      37,
+      -4
+     ],
+     [
+      31.15,
+      29.85,
+      0.125,
+      38,
+      -3
+     ]
+    ],
+    "flow": {
+     "nile": 1.4
+    },
+    "actors": [
+     {
+      "type": "place",
+      "at": [
+       31.13,
+       29.98
+      ],
+      "icon": "pyramid",
+      "size": 230,
+      "t": [
+       -2,
+       4
+      ]
+     },
+     {
+      "type": "pulse",
+      "at": [
+       31.13,
+       29.98
+      ],
+      "t": [
+       0
+      ],
+      "n": 3,
+      "r": 340,
+      "color": [
+       0.98,
+       0.8,
+       0.42
+      ],
+      "gap": 0.3
+     }
+    ]
+   },
+   {
+    "t": [
+     1.7,
+     2.45
+    ],
+    "year": -1274,
+    "label": "BC 1274",
+    "text": {
+     "ko": "카데시의 전차전",
+     "en": "Chariots at Kadesh"
+    },
+    "cam": [
+     [
+      36.85,
+      34.4,
+      0.15,
+      36,
+      -3
+     ],
+     [
+      36.95,
+      34.45,
+      0.125,
+      37,
+      -3
+     ]
+    ],
+    "flow": {
+     "euphrates": 1,
+     "tigris": 1
+    },
+    "actors": [
+     {
+      "type": "battle",
+      "at": [
+       37.0,
+       34.62
+      ],
+      "face": 16,
+      "a": {
+       "color": "gold",
+       "icon": "chariot",
+       "ranks": 3
+      },
+      "b": {
+       "color": "crimson",
+       "icon": "chariot",
+       "ranks": 3
+      },
+      "cols": 5,
+      "size": 56,
+      "gap": 60,
+      "far": 170,
+      "t": [
+       -1.7,
+       2.6
+      ],
+      "out": 3
+     }
+    ]
+   },
+   {
+    "t": [
+     2.45,
+     4.6
+    ],
+    "year": -500,
+    "label": "BC 500",
+    "text": {
+     "ko": "네 개의 강에서 모든 것이 시작됐다",
+     "en": "It all began on four rivers"
+    },
+    "cam": [
+     [
+      72,
+      31,
+      0.72,
+      24,
+      -2
+     ],
+     [
+      74,
+      30.5,
+      1.16,
+      20,
+      0
+     ]
+    ],
+    "flow": {
+     "nile": 1.5,
+     "euphrates": 1.5,
+     "tigris": 1.5,
+     "indus": 1.5,
+     "huanghe": 1.5
+    },
+    "actors": [
+     {
+      "type": "pulse",
+      "at": [
+       31.2,
+       29.8
+      ],
+      "t": [
+       0.05
+      ],
+      "n": 3,
+      "r": 260,
+      "color": [
+       0.98,
+       0.8,
+       0.42
+      ],
+      "gap": 0.45,
+      "d": 2.0
+     },
+     {
+      "type": "pulse",
+      "at": [
+       44.4,
+       32.5
+      ],
+      "t": [
+       0.16999999999999998
+      ],
+      "n": 3,
+      "r": 260,
+      "color": [
+       0.72,
+       0.7,
+       1.0
+      ],
+      "gap": 0.45,
+      "d": 2.0
+     },
+     {
+      "type": "pulse",
+      "at": [
+       69.2,
+       28.6
+      ],
+      "t": [
+       0.29
+      ],
+      "n": 3,
+      "r": 260,
+      "color": [
+       0.45,
+       0.95,
+       0.88
+      ],
+      "gap": 0.45,
+      "d": 2.0
+     },
+     {
+      "type": "pulse",
+      "at": [
+       112.4,
+       34.7
+      ],
+      "t": [
+       0.41
+      ],
+      "n": 3,
+      "r": 260,
+      "color": [
+       1.0,
+       0.5,
+       0.38
+      ],
+      "gap": 0.45,
+      "d": 2.0
+     }
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "rivers",
+   "dur": 51.22,
+   "intro": 3.2,
+   "act": {
+    "ko": "제1장",
+    "en": "Chapter 1"
+   },
+   "title": {
+    "ko": "네 개의 강",
+    "en": "Four Rivers"
+   },
+   "range": {
+    "ko": "기원전 3500 — 3300년",
+    "en": "3500 — 3300 BC"
+   },
+   "gold": 0.45,
+   "beats": [
+    {
+     "year": -3500,
+     "pin": [
+      74,
+      31
+     ],
+     "cam": {
+      "at": [
+       75,
+       30
+      ],
+      "dist": 1.18,
+      "tilt": 20,
+      "hd": 0,
+      "drift": [
+       2,
+       0.4,
+       0.95,
+       1.5,
+       2
+      ]
+     },
+     "captions": [
+      [
+       0.3,
+       2.9,
+       {
+        "ko": "기원전 3500년, 네 개의 큰 강이 흐르고 있었다",
+        "en": "In 3500 BC, four great rivers were flowing"
+       }
+      ]
+     ],
+     "flow": {
+      "nile": {
+       "k": 1.15,
+       "t": 2.9,
+       "dur": 1.7,
+       "grow": true
+      },
+      "euphrates": {
+       "k": 1.15,
+       "t": 4.5,
+       "dur": 1.5,
+       "grow": true
+      },
+      "tigris": {
+       "k": 1.15,
+       "t": 4.5,
+       "dur": 1.5,
+       "grow": true
+      },
+      "indus": {
+       "k": 1.15,
+       "t": 6.1,
+       "dur": 1.5,
+       "grow": true
+      },
+      "huanghe": {
+       "k": 1.15,
+       "t": 7.6,
+       "dur": 1.8,
+       "grow": true
+      }
+     },
+     "bgm": 2,
+     "w": 1.22,
+     "len": 10,
+     "regions_text": [
+      {
+       "t": 3.2,
+       "until": 4.8,
+       "text": {
+        "ko": "나일강",
+        "en": "Nile"
+       },
+       "at": [
+        33.5,
+        24.5
+       ]
+      },
+      {
+       "t": 4.8,
+       "until": 6.4,
+       "text": {
+        "ko": "티그리스 · 유프라테스강",
+        "en": "Tigris · Euphrates"
+       },
+       "at": [
+        53,
+        38.6
+       ]
+      },
+      {
+       "t": 6.4,
+       "until": 8.0,
+       "text": {
+        "ko": "인더스강",
+        "en": "Indus"
+       },
+       "at": [
+        72,
+        24.2
+       ]
+      },
+      {
+       "t": 8.0,
+       "until": 9.9,
+       "text": {
+        "ko": "황허",
+        "en": "Yellow River"
+       },
+       "at": [
+        110,
+        31.6
+       ]
+      }
+     ]
+    },
+    {
+     "year": -3500,
+     "label": {
+      "ko": "우루크",
+      "la": "Uruk",
+      "en": "Uruk"
+     },
+     "name": {
+      "ko": "세계에서 가장 큰 도시",
+      "en": "The largest city on Earth"
+     },
+     "pin": [
+      45.64,
+      31.32
+     ],
+     "cam": {
+      "at": [
+       45.6,
+       31.9
+      ],
+      "dist": 0.17,
+      "tilt": 34,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 3500년 무렵, 우루크가 거대한 도시로 자랐다",
+       "en": "Around 3500 BC, Uruk grew into a great city"
+      },
+      {
+       "ko": "신전을 중심으로 장인과 상인이 모여들었다",
+       "en": "Craftsmen and traders gathered around its temples"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        45.64,
+        31.32
+       ],
+       "icon": "ziggurat",
+       "size": 120,
+       "t": [
+        1.0,
+        9
+       ]
+      },
+      {
+       "type": "settle",
+       "on": [
+        "@sumer"
+       ],
+       "near": [
+        "euphrates",
+        "tigris"
+       ],
+       "n": 70,
+       "t": [
+        1.4,
+        6.5
+       ],
+       "color": [
+        0.72,
+        0.7,
+        1.0
+       ],
+       "width": 0.35,
+       "size": 6,
+       "from": [
+        45.64,
+        31.32
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        45.64,
+        31.32
+       ],
+       "t": [
+        1.1
+       ],
+       "n": 2,
+       "r": 220,
+       "color": [
+        0.72,
+        0.7,
+        1.0
+       ]
+      }
+     ],
+     "anchors": [
+      "ur",
+      "nippur",
+      "eridu",
+      "susa"
+     ]
+    },
+    {
+     "year": -3400,
+     "label": {
+      "ko": "히에라콘폴리스",
+      "la": "Hierakonpolis",
+      "en": "Hierakonpolis"
+     },
+     "name": {
+      "ko": "나일강의 첫 지배자들",
+      "en": "First rulers on the Nile"
+     },
+     "pin": [
+      32.78,
+      25.1
+     ],
+     "cam": {
+      "at": [
+       32.2,
+       26.6
+      ],
+      "dist": 0.26,
+      "tilt": 32,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "기원전 3400년 무렵, 나일강가에 작은 왕국들이 섰다",
+       "en": "Around 3400 BC, small kingdoms rose along the Nile"
+      },
+      {
+       "ko": "해마다 넘치는 강물이 검고 기름진 흙을 남겼다",
+       "en": "Each yearly flood left behind rich black soil"
+      }
+     ],
+     "flow": {
+      "nile": {
+       "k": 1.25,
+       "swell": 1.7
+      }
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "settle",
+       "on": [
+        "@eg_up"
+       ],
+       "near": [
+        "nile"
+       ],
+       "n": 110,
+       "t": [
+        0.8,
+        6.5
+       ],
+       "color": [
+        0.98,
+        0.8,
+        0.42
+       ],
+       "width": 0.18,
+       "far": 0,
+       "size": 6,
+       "from": [
+        32.8,
+        25.1
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        32.78,
+        25.1
+       ],
+       "t": [
+        1
+       ],
+       "n": 2,
+       "r": 170,
+       "color": [
+        0.98,
+        0.8,
+        0.42
+       ]
+      }
+     ],
+     "anchors": [
+      "abydos",
+      "naqada"
+     ]
+    },
+    {
+     "year": -3300,
+     "label": {
+      "ko": "우루크",
+      "la": "Uruk",
+      "en": "Uruk"
+     },
+     "name": {
+      "ko": "점토에 새긴 첫 기록",
+      "en": "The first marks on clay"
+     },
+     "pin": [
+      45.64,
+      31.32
+     ],
+     "cam": {
+      "at": [
+       45.2,
+       32.2
+      ],
+      "dist": 0.24,
+      "tilt": 32,
+      "hd": 4
+     },
+     "captions": [
+      {
+       "ko": "기원전 3300년 무렵, 점토판에 기호를 새기기 시작했다",
+       "en": "Around 3300 BC, signs were pressed into clay tablets"
+      },
+      {
+       "ko": "첫 글자들은 곡식과 맥주와 가축을 셌다",
+       "en": "The first writing counted grain, beer and livestock"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "spot",
+       "at": [
+        45.64,
+        31.32
+       ],
+       "r": 26,
+       "t": [
+        0.6,
+        8
+       ]
+      },
+      {
+       "type": "chain",
+       "links": [
+        {
+         "from": [
+          45.64,
+          31.32
+         ],
+         "to": [
+          48.26,
+          32.19
+         ],
+         "t": 1.6,
+         "d": 1.3,
+         "color": [
+          0.72,
+          0.7,
+          1.0
+         ],
+         "r": 80
+        },
+        {
+         "from": [
+          45.64,
+          31.32
+         ],
+         "to": [
+          45.23,
+          32.13
+         ],
+         "t": 2.4,
+         "d": 0.9,
+         "color": [
+          0.72,
+          0.7,
+          1.0
+         ],
+         "r": 70
+        },
+        {
+         "from": [
+          45.64,
+          31.32
+         ],
+         "to": [
+          43.15,
+          36.36
+         ],
+         "t": 3.0,
+         "d": 1.6,
+         "color": [
+          0.72,
+          0.7,
+          1.0
+         ],
+         "r": 80
+        }
+       ],
+       "t": [
+        1.6,
+        8
+       ]
+      }
+     ],
+     "anchors": [
+      "ur",
+      "susa",
+      "nippur",
+      "nineveh"
+     ]
+    },
+    {
+     "year": -3300,
+     "label": {
+      "ko": "하라파",
+      "la": "Harappa",
+      "en": "Harappa"
+     },
+     "name": {
+      "ko": "인더스의 첫 마을",
+      "en": "The first Indus village"
+     },
+     "pin": [
+      72.87,
+      30.63
+     ],
+     "cam": {
+      "at": [
+       71.2,
+       29.4
+      ],
+      "dist": 0.33,
+      "tilt": 30,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 3300년 무렵, 하라파에 첫 마을이 들어섰다",
+       "en": "Around 3300 BC, a first village stood at Harappa"
+      },
+      {
+       "ko": "인더스강과 그 지류를 따라 밀밭이 이어졌다",
+       "en": "Wheat fields followed the Indus and its tributaries"
+      }
+     ],
+     "flow": {
+      "indus": 1.15,
+      "ghaggar": 0.6
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "settle",
+       "on": [
+        "@ind_early"
+       ],
+       "near": [
+        "indus",
+        "ravi",
+        "chenab"
+       ],
+       "n": 90,
+       "t": [
+        0.8,
+        6.8
+       ],
+       "color": [
+        0.45,
+        0.95,
+        0.88
+       ],
+       "width": 0.5,
+       "size": 6,
+       "from": [
+        72.87,
+        30.63
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        72.87,
+        30.63
+       ],
+       "t": [
+        1
+       ],
+       "n": 2,
+       "r": 170,
+       "color": [
+        0.45,
+        0.95,
+        0.88
+       ]
+      }
+     ],
+     "anchors": [
+      "mehrgarh",
+      "kalibangan",
+      "amri"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kings",
+   "dur": 49.2,
+   "intro": 3.2,
+   "act": {
+    "ko": "제2장",
+    "en": "Chapter 2"
+   },
+   "title": {
+    "ko": "왕과 피라미드",
+    "en": "Kings and Pyramids"
+   },
+   "range": {
+    "ko": "기원전 3100 — 2560년",
+    "en": "3100 — 2560 BC"
+   },
+   "gold": 0.45,
+   "beats": [
+    {
+     "year": -3100,
+     "label": {
+      "ko": "멤피스",
+      "la": "Memphis",
+      "en": "Memphis"
+     },
+     "name": {
+      "ko": "하나가 된 두 땅",
+      "en": "The Two Lands made one"
+     },
+     "pin": [
+      31.25,
+      29.85
+     ],
+     "cam": {
+      "at": [
+       31.6,
+       28.6
+      ],
+      "dist": 0.27,
+      "tilt": 32,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "기원전 3100년 무렵, 상이집트와 하이집트가 하나가 됐다",
+       "en": "Around 3100 BC, Upper and Lower Egypt became one"
+      },
+      {
+       "ko": "두 땅이 만나는 곳에 도읍 멤피스가 섰다",
+       "en": "The capital, Memphis, rose where the two lands met"
+      }
+     ],
+     "flow": {
+      "nile": 1.15
+     },
+     "bgm": 3,
+     "turn": {
+      "from": [
+       32.8,
+       25.1
+      ],
+      "t": 1.2,
+      "dur": 2.6,
+      "stagger": 0
+     },
+     "actors": [
+      {
+       "type": "thrust",
+       "paths": [
+        [
+         [
+          32.75,
+          25.4
+         ],
+         [
+          32.6,
+          26.1
+         ],
+         [
+          31.7,
+          26.6
+         ],
+         [
+          31.0,
+          27.6
+         ],
+         [
+          30.85,
+          28.6
+         ],
+         [
+          31.2,
+          29.6
+         ]
+        ]
+       ],
+       "color": [
+        0.98,
+        0.8,
+        0.42
+       ],
+       "t": [
+        0.4,
+        4.2
+       ],
+       "width": 13,
+       "out": 7.4
+      },
+      {
+       "type": "pulse",
+       "at": [
+        31.25,
+        29.85
+       ],
+       "t": [
+        4.2
+       ],
+       "n": 2,
+       "r": 220,
+       "color": [
+        0.98,
+        0.8,
+        0.42
+       ]
+      }
+     ],
+     "anchors": [
+      "abydos",
+      "buto",
+      "hierakonpolis"
+     ]
+    },
+    {
+     "year": -2900,
+     "label": {
+      "ko": "라가시",
+      "la": "Lagash",
+      "en": "Lagash"
+     },
+     "name": {
+      "ko": "물을 다툰 도시국가들",
+      "en": "City-states at odds over water"
+     },
+     "pin": [
+      46.41,
+      31.41
+     ],
+     "cam": {
+      "at": [
+       45.7,
+       31.9
+      ],
+      "dist": 0.18,
+      "tilt": 34,
+      "hd": -4
+     },
+     "captions": [
+      {
+       "ko": "기원전 2900년 무렵, 수메르는 여러 도시국가로 나뉘었다",
+       "en": "Around 2900 BC, Sumer was a patchwork of city-states"
+      },
+      {
+       "ko": "성벽을 두른 도시들이 물과 땅을 두고 싸웠다",
+       "en": "Walled cities fought over water and land"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        46.1,
+        30.96
+       ],
+       "icon": "city",
+       "size": 62,
+       "t": [
+        0.6,
+        9
+       ]
+      },
+      {
+       "type": "place",
+       "at": [
+        45.64,
+        31.32
+       ],
+       "icon": "city",
+       "size": 62,
+       "t": [
+        0.8999999999999999,
+        9
+       ]
+      },
+      {
+       "type": "place",
+       "at": [
+        46.41,
+        31.41
+       ],
+       "icon": "city",
+       "size": 62,
+       "t": [
+        1.2,
+        9
+       ]
+      },
+      {
+       "type": "place",
+       "at": [
+        45.23,
+        32.13
+       ],
+       "icon": "city",
+       "size": 62,
+       "t": [
+        1.5,
+        9
+       ]
+      },
+      {
+       "type": "place",
+       "at": [
+        44.6,
+        32.55
+       ],
+       "icon": "city",
+       "size": 62,
+       "t": [
+        1.7999999999999998,
+        9
+       ]
+      },
+      {
+       "type": "chain",
+       "links": [
+        {
+         "from": [
+          46.41,
+          31.41
+         ],
+         "to": [
+          45.64,
+          31.32
+         ],
+         "t": 2.4,
+         "d": 0.7,
+         "color": "crimson",
+         "r": 60
+        },
+        {
+         "from": [
+          44.6,
+          32.55
+         ],
+         "to": [
+          45.23,
+          32.13
+         ],
+         "t": 3.0,
+         "d": 0.7,
+         "color": "crimson",
+         "r": 60
+        },
+        {
+         "from": [
+          46.1,
+          30.96
+         ],
+         "to": [
+          46.41,
+          31.41
+         ],
+         "t": 3.5999999999999996,
+         "d": 0.7,
+         "color": "crimson",
+         "r": 60
+        }
+       ],
+       "t": [
+        2.4,
+        8
+       ],
+       "width": 3
+      }
+     ],
+     "anchors": [
+      "ur",
+      "uruk",
+      "kish",
+      "nippur",
+      "eshnunna"
+     ]
+    },
+    {
+     "year": -2670,
+     "label": {
+      "ko": "사카라",
+      "la": "Saqqara",
+      "en": "Saqqara"
+     },
+     "name": {
+      "ko": "돌로 쌓은 계단",
+      "en": "A stairway of stone"
+     },
+     "pin": [
+      31.22,
+      29.87
+     ],
+     "cam": {
+      "at": [
+       31.2,
+       29.7
+      ],
+      "dist": 0.13,
+      "tilt": 36,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "기원전 2670년 무렵, 사카라에 계단 피라미드가 섰다",
+       "en": "Around 2670 BC, a step pyramid rose at Saqqara"
+      },
+      {
+       "ko": "깎은 돌로 지은 가장 이른 대형 건축물이다",
+       "en": "It is the earliest large building of cut stone"
+      }
+     ],
+     "flow": {
+      "nile": 1.1
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        31.22,
+        29.87
+       ],
+       "icon": "ziggurat",
+       "size": 150,
+       "t": [
+        1.0,
+        9
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        31.22,
+        29.87
+       ],
+       "t": [
+        1.2
+       ],
+       "n": 2,
+       "r": 230,
+       "color": [
+        0.98,
+        0.8,
+        0.42
+       ]
+      }
+     ],
+     "anchors": [
+      "memphis",
+      "faiyum",
+      "buto"
+     ]
+    },
+    {
+     "year": -2600,
+     "label": {
+      "ko": "우르",
+      "la": "Ur",
+      "en": "Ur"
+     },
+     "name": {
+      "ko": "금과 청금석의 무덤",
+      "en": "Tombs of gold and lapis"
+     },
+     "pin": [
+      46.1,
+      30.96
+     ],
+     "cam": {
+      "at": [
+       56.5,
+       33.0
+      ],
+      "dist": 0.5,
+      "tilt": 28,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 2600년 무렵, 우르의 왕들이 금과 함께 묻혔다",
+       "en": "Around 2600 BC, the kings of Ur were buried with gold"
+      },
+      {
+       "ko": "푸른 청금석은 아프가니스탄 산지에서 왔다",
+       "en": "The blue lapis came from the mountains of Afghanistan"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1,
+      "indus": 0.7
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "road",
+       "path": [
+        [
+         70.8,
+         36.2
+        ],
+        [
+         65.5,
+         33.6
+        ],
+        [
+         61.33,
+         30.59
+        ],
+        [
+         57.75,
+         29.6
+        ],
+        [
+         52.4,
+         30.4
+        ],
+        [
+         48.26,
+         32.19
+        ],
+        [
+         46.1,
+         30.96
+        ]
+       ],
+       "t": [
+        0.8,
+        5.2
+       ],
+       "color": [
+        0.5,
+        0.56,
+        1.0
+       ],
+       "width": 4,
+       "signals": 3,
+       "lift": 0.02,
+       "speed": 0.2
+      },
+      {
+       "type": "spot",
+       "at": [
+        70.8,
+        36.2
+       ],
+       "r": 20,
+       "t": [
+        0.3,
+        8
+       ]
+      },
+      {
+       "type": "spot",
+       "at": [
+        46.1,
+        30.96
+       ],
+       "r": 26,
+       "t": [
+        4.8,
+        8
+       ]
+      }
+     ],
+     "anchors": [
+      "susa",
+      "shahr",
+      "mundigak",
+      "mohenjodaro"
+     ]
+    },
+    {
+     "year": -2560,
+     "label": {
+      "ko": "기자",
+      "la": "Giza",
+      "en": "Giza"
+     },
+     "name": {
+      "ko": "쿠푸의 대피라미드",
+      "en": "The Great Pyramid of Khufu"
+     },
+     "pin": [
+      31.13,
+      29.98
+     ],
+     "cam": {
+      "at": [
+       31.15,
+       29.95
+      ],
+      "dist": 0.115,
+      "tilt": 37,
+      "hd": -4
+     },
+     "captions": [
+      {
+       "ko": "기원전 2560년 무렵, 쿠푸의 대피라미드가 완성됐다",
+       "en": "Around 2560 BC, the Great Pyramid was finished"
+      },
+      {
+       "ko": "높이 146미터, 약 3,800년 동안 가장 높았다",
+       "en": "At 146 metres it stood tallest for some 3,800 years"
+      }
+     ],
+     "flow": {
+      "nile": 1.25
+     },
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        31.13,
+        29.98
+       ],
+       "icon": "pyramid",
+       "size": 210,
+       "t": [
+        0.9,
+        9
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        31.13,
+        29.98
+       ],
+       "t": [
+        1.1
+       ],
+       "n": 3,
+       "r": 320,
+       "color": [
+        0.98,
+        0.8,
+        0.42
+       ],
+       "gap": 0.6,
+       "d": 2.4
+      },
+      {
+       "type": "voyage",
+       "path": [
+        [
+         31.29,
+         29.05
+        ],
+        [
+         31.25,
+         29.4
+        ],
+        [
+         31.27,
+         29.7
+        ],
+        [
+         31.22,
+         29.93
+        ]
+       ],
+       "icon": "boat",
+       "n": 3,
+       "size": 54,
+       "t": [
+        1.2,
+        7.4
+       ],
+       "color": "ivory",
+       "line": [
+        0.6,
+        0.85,
+        1.0
+       ],
+       "width": 2,
+       "keep": false
+      }
+     ],
+     "anchors": [
+      "memphis",
+      "faiyum",
+      "buto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "indus",
+   "dur": 49.2,
+   "intro": 3.2,
+   "act": {
+    "ko": "제3장",
+    "en": "Chapter 3"
+   },
+   "title": {
+    "ko": "인더스의 벽돌 도시",
+    "en": "Brick Cities of the Indus"
+   },
+   "range": {
+    "ko": "기원전 2500 — 2350년",
+    "en": "2500 — 2350 BC"
+   },
+   "gold": 0.45,
+   "beats": [
+    {
+     "year": -2500,
+     "label": {
+      "ko": "모헨조다로",
+      "la": "Mohenjo-daro",
+      "en": "Mohenjo-daro"
+     },
+     "name": {
+      "ko": "격자로 짠 도시",
+      "en": "A city drawn on a grid"
+     },
+     "pin": [
+      68.14,
+      27.33
+     ],
+     "cam": {
+      "at": [
+       68.6,
+       27.6
+      ],
+      "dist": 0.19,
+      "tilt": 34,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 2500년 무렵, 모헨조다로는 반듯한 격자 도시였다",
+       "en": "Around 2500 BC, Mohenjo-daro was laid out on a grid"
+      },
+      {
+       "ko": "많은 집이 우물과 하수도를 갖추고 있었다",
+       "en": "Many houses had their own wells and drains"
+      }
+     ],
+     "flow": {
+      "indus": 1.2,
+      "ghaggar": 0.6
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        68.14,
+        27.33
+       ],
+       "icon": "city",
+       "size": 140,
+       "t": [
+        0.9,
+        9
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        68.14,
+        27.33
+       ],
+       "t": [
+        1.1
+       ],
+       "n": 2,
+       "r": 220,
+       "color": [
+        0.45,
+        0.95,
+        0.88
+       ]
+      }
+     ],
+     "anchors": [
+      "chanhudaro",
+      "ganweriwala",
+      "mehrgarh"
+     ]
+    },
+    {
+     "year": -2500,
+     "pin": [
+      70.5,
+      28
+     ],
+     "cam": {
+      "at": [
+       70.4,
+       27.2
+      ],
+      "dist": 0.54,
+      "tilt": 26,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 2500년, 네 문명 가운데 인더스가 가장 넓었다",
+       "en": "In 2500 BC, the Indus was the widest of the four"
+      },
+      {
+       "ko": "지금까지 찾은 유적만 천 곳이 넘는다",
+       "en": "More than a thousand of its sites are known today"
+      }
+     ],
+     "flow": {
+      "indus": 1.15,
+      "ghaggar": 0.65
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "settle",
+       "on": [
+        "@ind_mature"
+       ],
+       "near": [
+        "indus",
+        "ravi",
+        "chenab",
+        "sutlej",
+        "ghaggar"
+       ],
+       "n": 420,
+       "t": [
+        0.6,
+        7
+       ],
+       "color": [
+        0.45,
+        0.95,
+        0.88
+       ],
+       "width": 0.8,
+       "far": 0.16,
+       "size": 6,
+       "from": [
+        68.14,
+        27.33
+       ]
+      }
+     ],
+     "anchors": [
+      "mohenjodaro",
+      "harappa",
+      "rakhigarhi",
+      "dholavira",
+      "sutkagan"
+     ]
+    },
+    {
+     "year": -2450,
+     "label": {
+      "ko": "하라파",
+      "la": "Harappa",
+      "en": "Harappa"
+     },
+     "name": {
+      "ko": "같은 비율로 구운 벽돌",
+      "en": "Bricks of one proportion"
+     },
+     "pin": [
+      72.87,
+      30.63
+     ],
+     "cam": {
+      "at": [
+       73.2,
+       30.0
+      ],
+      "dist": 0.25,
+      "tilt": 32,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "기원전 2450년 무렵, 도시마다 벽돌의 비율이 같았다",
+       "en": "Around 2450 BC, cities shared one brick proportion"
+      },
+      {
+       "ko": "길이 넷, 너비 둘, 두께 하나",
+       "en": "Four long, two wide, one thick"
+      }
+     ],
+     "flow": {
+      "indus": 1.1,
+      "ghaggar": 0.6
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        72.87,
+        30.63
+       ],
+       "icon": "city",
+       "size": 120,
+       "t": [
+        0.8,
+        9
+       ]
+      },
+      {
+       "type": "chain",
+       "links": [
+        {
+         "from": [
+          72.87,
+          30.63
+         ],
+         "to": [
+          74.13,
+          29.47
+         ],
+         "t": 1.6,
+         "d": 1.1,
+         "color": [
+          0.45,
+          0.95,
+          0.88
+         ],
+         "r": 80
+        },
+        {
+         "from": [
+          72.87,
+          30.63
+         ],
+         "to": [
+          76.11,
+          29.29
+         ],
+         "t": 2.3,
+         "d": 1.1,
+         "color": [
+          0.45,
+          0.95,
+          0.88
+         ],
+         "r": 80
+        },
+        {
+         "from": [
+          72.87,
+          30.63
+         ],
+         "to": [
+          71.15,
+          28.6
+         ],
+         "t": 3.0,
+         "d": 1.1,
+         "color": [
+          0.45,
+          0.95,
+          0.88
+         ],
+         "r": 80
+        }
+       ],
+       "t": [
+        1.6,
+        8
+       ]
+      }
+     ],
+     "anchors": [
+      "kalibangan",
+      "rakhigarhi",
+      "ganweriwala"
+     ]
+    },
+    {
+     "year": -2400,
+     "label": {
+      "ko": "돌라비라",
+      "la": "Dholavira",
+      "en": "Dholavira"
+     },
+     "name": {
+      "ko": "빗물을 모은 섬 도시",
+      "en": "An island city that kept the rain"
+     },
+     "pin": [
+      70.21,
+      23.89
+     ],
+     "cam": {
+      "at": [
+       70.6,
+       24.0
+      ],
+      "dist": 0.21,
+      "tilt": 34,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 2400년 무렵, 돌라비라는 빗물을 가두었다",
+       "en": "Around 2400 BC, Dholavira stored its rain"
+      },
+      {
+       "ko": "메마른 땅에 돌로 쌓은 저수지가 도시를 둘러쌌다",
+       "en": "Stone reservoirs ringed the city in a dry land"
+      }
+     ],
+     "flow": {
+      "indus": 1.0,
+      "ghaggar": 0.6
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        70.21,
+        23.89
+       ],
+       "icon": "city",
+       "size": 110,
+       "t": [
+        0.8,
+        9
+       ]
+      },
+      {
+       "type": "storm",
+       "at": [
+        70.4,
+        24.1
+       ],
+       "t": [
+        1.6,
+        4.6
+       ],
+       "n": 46,
+       "w": 520
+      },
+      {
+       "type": "pulse",
+       "at": [
+        70.21,
+        23.89
+       ],
+       "t": [
+        4.4
+       ],
+       "n": 3,
+       "r": 170,
+       "color": [
+        0.55,
+        0.85,
+        1.0
+       ]
+      }
+     ],
+     "anchors": [
+      "lothal",
+      "chanhudaro",
+      "mohenjodaro"
+     ]
+    },
+    {
+     "year": -2350,
+     "label": {
+      "ko": "모헨조다로",
+      "la": "Mohenjo-daro",
+      "en": "Mohenjo-daro"
+     },
+     "name": {
+      "ko": "읽지 못한 글자",
+      "en": "A script no one can read"
+     },
+     "pin": [
+      68.14,
+      27.33
+     ],
+     "cam": {
+      "at": [
+       67.4,
+       28.0
+      ],
+      "dist": 0.29,
+      "tilt": 30,
+      "hd": 5
+     },
+     "captions": [
+      {
+       "ko": "기원전 2350년 무렵, 돌 인장에 글자와 동물을 새겼다",
+       "en": "Around 2350 BC, stone seals bore signs and animals"
+      },
+      {
+       "ko": "이 글자는 아직 아무도 읽지 못했다",
+       "en": "No one has yet been able to read them"
+      }
+     ],
+     "flow": {
+      "indus": 1.0,
+      "ghaggar": 0.5
+     },
+     "bgm": 1,
+     "look": {
+      "sat": 0.8
+     },
+     "actors": [
+      {
+       "type": "spot",
+       "at": [
+        68.14,
+        27.33
+       ],
+       "r": 30,
+       "t": [
+        0.4,
+        8
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        68.14,
+        27.33
+       ],
+       "t": [
+        1.0
+       ],
+       "n": 4,
+       "r": 300,
+       "color": [
+        0.45,
+        0.95,
+        0.88
+       ],
+       "gap": 0.9,
+       "d": 3
+      }
+     ],
+     "anchors": [
+      "harappa",
+      "dholavira",
+      "mehrgarh",
+      "ganweriwala"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "akkad",
+   "dur": 49.2,
+   "intro": 3.2,
+   "act": {
+    "ko": "제4장",
+    "en": "Chapter 4"
+   },
+   "title": {
+    "ko": "최초의 제국",
+    "en": "The First Empire"
+   },
+   "range": {
+    "ko": "기원전 2334 — 2004년",
+    "en": "2334 — 2004 BC"
+   },
+   "gold": 0.45,
+   "beats": [
+    {
+     "year": -2334,
+     "label": {
+      "ko": "아카드",
+      "la": "Akkad",
+      "en": "Akkad"
+     },
+     "name": {
+      "ko": "사르곤의 정복",
+      "en": "The conquests of Sargon"
+     },
+     "pin": [
+      44.1,
+      33.1
+     ],
+     "cam": {
+      "at": [
+       43.8,
+       33.6
+      ],
+      "dist": 0.33,
+      "tilt": 30,
+      "hd": -2
+     },
+     "captions": [
+      {
+       "ko": "기원전 2334년 무렵, 사르곤이 수메르를 정복했다",
+       "en": "Around 2334 BC, Sargon conquered Sumer"
+      },
+      {
+       "ko": "여러 도시국가가 처음으로 한 왕 아래 놓였다",
+       "en": "For the first time many cities had one king"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 4,
+     "turn": {
+      "from": [
+       44.1,
+       33.1
+      ],
+      "t": 1.4,
+      "dur": 3.2,
+      "stagger": 0
+     },
+     "actors": [
+      {
+       "type": "thrust",
+       "paths": [
+        [
+         [
+          44.3,
+          32.9
+         ],
+         [
+          45.0,
+          32.2
+         ],
+         [
+          45.7,
+          31.5
+         ],
+         [
+          46.6,
+          30.8
+         ]
+        ],
+        [
+         [
+          44.0,
+          33.4
+         ],
+         [
+          42.4,
+          34.2
+         ],
+         [
+          40.6,
+          34.9
+         ],
+         [
+          38.4,
+          35.8
+         ]
+        ],
+        [
+         [
+          44.2,
+          33.6
+         ],
+         [
+          43.8,
+          34.9
+         ],
+         [
+          43.2,
+          36.2
+         ]
+        ]
+       ],
+       "color": [
+        0.72,
+        0.7,
+        1.0
+       ],
+       "t": [
+        0.4,
+        4.2
+       ],
+       "step": 0.3,
+       "width": 15,
+       "out": 7.6
+      },
+      {
+       "type": "pulse",
+       "at": [
+        44.1,
+        33.1
+       ],
+       "t": [
+        0.3
+       ],
+       "n": 2,
+       "r": 200,
+       "color": [
+        0.72,
+        0.7,
+        1.0
+       ]
+      }
+     ],
+     "anchors": [
+      "uruk",
+      "ur",
+      "mari",
+      "ebla",
+      "nineveh",
+      "susa"
+     ],
+     "label_at": [
+      250,
+      -150
+     ]
+    },
+    {
+     "year": -2300,
+     "label": {
+      "ko": "딜문",
+      "la": "Dilmun",
+      "en": "Dilmun"
+     },
+     "name": {
+      "ko": "인더스에서 온 배",
+      "en": "Ships from the Indus"
+     },
+     "pin": [
+      50.52,
+      26.23
+     ],
+     "cam": {
+      "at": [
+       58.5,
+       26.6
+      ],
+      "dist": 0.52,
+      "tilt": 28,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 2300년 무렵, 인더스의 배가 아카드에 닿았다",
+       "en": "Around 2300 BC, ships from the Indus reached Akkad"
+      },
+      {
+       "ko": "홍옥수와 목재, 상아가 바닷길로 오갔다",
+       "en": "Carnelian, timber and ivory moved by sea"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1,
+      "indus": 1
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "path": [
+        [
+         67.2,
+         23.6
+        ],
+        [
+         64.0,
+         24.6
+        ],
+        [
+         60.5,
+         24.9
+        ],
+        [
+         57.6,
+         25.5
+        ],
+        [
+         56.6,
+         26.4
+        ],
+        [
+         55.2,
+         25.9
+        ],
+        [
+         52.6,
+         26.6
+        ],
+        [
+         51.0,
+         27.0
+        ],
+        [
+         49.6,
+         28.6
+        ],
+        [
+         48.7,
+         29.8
+        ]
+       ],
+       "icon": "boat",
+       "n": 4,
+       "size": 58,
+       "t": [
+        0.5,
+        7.6
+       ],
+       "color": "ivory",
+       "line": [
+        0.45,
+        0.95,
+        0.88
+       ],
+       "width": 4,
+       "keep": false
+      }
+     ],
+     "anchors": [
+      "ur",
+      "lothal",
+      "mohenjodaro",
+      "ummannar",
+      "sutkagan"
+     ]
+    },
+    {
+     "year": -2200,
+     "pin": [
+      50,
+      31
+     ],
+     "cam": {
+      "at": [
+       52,
+       29.5
+      ],
+      "dist": 0.96,
+      "tilt": 24,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 2200년 무렵, 긴 가뭄이 여러 곳을 덮쳤다",
+       "en": "Around 2200 BC, a long drought struck many lands"
+      },
+      {
+       "ko": "가뭄은 아카드와 이집트 고왕국이 무너진 배경으로 꼽힌다",
+       "en": "It is often linked to the fall of Akkad and the Old Kingdom"
+      }
+     ],
+     "flow": {
+      "nile": {
+       "k": 0.34,
+       "dur": 3,
+       "swell": 0.7
+      },
+      "euphrates": {
+       "k": 0.34,
+       "dur": 3,
+       "swell": 0.7
+      },
+      "tigris": {
+       "k": 0.34,
+       "dur": 3,
+       "swell": 0.7
+      },
+      "indus": {
+       "k": 0.5,
+       "dur": 3,
+       "swell": 0.8
+      }
+     },
+     "bgm": 1,
+     "look": {
+      "sat": 0.45
+     },
+     "regions": [
+      {
+       "t": 2.6,
+       "set": {
+        "ash": [
+         "@akkad",
+         "@eg_up",
+         "@eg_low"
+        ]
+       },
+       "from": [
+        41,
+        35
+       ],
+       "dur": 3.6
+      }
+     ],
+     "actors": [
+      {
+       "type": "smoke",
+       "at": [
+        42,
+        34.5
+       ],
+       "w": 300,
+       "n": 46,
+       "fire": false,
+       "t": [
+        0.6,
+        7
+       ]
+      },
+      {
+       "type": "smoke",
+       "at": [
+        31,
+        27
+       ],
+       "w": 190,
+       "n": 30,
+       "fire": false,
+       "t": [
+        1,
+        7
+       ]
+      }
+     ],
+     "anchors": [
+      "giza",
+      "thebes",
+      "ur",
+      "mohenjodaro",
+      "babylon",
+      "nineveh"
+     ]
+    },
+    {
+     "year": -2100,
+     "label": {
+      "ko": "우르",
+      "la": "Ur",
+      "en": "Ur"
+     },
+     "name": {
+      "ko": "달의 신을 위한 지구라트",
+      "en": "A ziggurat for the moon god"
+     },
+     "pin": [
+      46.1,
+      30.96
+     ],
+     "cam": {
+      "at": [
+       46.0,
+       31.5
+      ],
+      "dist": 0.16,
+      "tilt": 35,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 2100년 무렵, 우르에 거대한 지구라트가 섰다",
+       "en": "Around 2100 BC, a vast ziggurat rose at Ur"
+      },
+      {
+       "ko": "이 왕조의 법전은 남아 있는 가장 오래된 법전이다",
+       "en": "Its dynasty left the oldest law code that survives"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        46.1,
+        30.96
+       ],
+       "icon": "ziggurat",
+       "size": 170,
+       "t": [
+        0.8,
+        9
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        46.1,
+        30.96
+       ],
+       "t": [
+        1.0
+       ],
+       "n": 3,
+       "r": 260,
+       "color": [
+        0.72,
+        0.7,
+        1.0
+       ],
+       "gap": 0.6
+      }
+     ],
+     "anchors": [
+      "uruk",
+      "lagash",
+      "nippur",
+      "babylon",
+      "susa"
+     ]
+    },
+    {
+     "year": -2004,
+     "label": {
+      "ko": "우르",
+      "la": "Ur",
+      "en": "Ur"
+     },
+     "name": {
+      "ko": "마지막 수메르 왕조",
+      "en": "The last dynasty of Sumer"
+     },
+     "pin": [
+      46.1,
+      30.96
+     ],
+     "cam": {
+      "at": [
+       47.6,
+       31.6
+      ],
+      "dist": 0.24,
+      "tilt": 32,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "기원전 2004년 무렵, 엘람군이 우르를 무너뜨렸다",
+       "en": "Around 2004 BC, an army from Elam brought down Ur"
+      },
+      {
+       "ko": "수메르인이 세운 마지막 왕조가 끝났다",
+       "en": "The last dynasty of the Sumerians was over"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 4,
+     "look": {
+      "sat": 0.7
+     },
+     "actors": [
+      {
+       "type": "thrust",
+       "paths": [
+        [
+         [
+          50.2,
+          32.4
+         ],
+         [
+          48.8,
+          31.9
+         ],
+         [
+          47.4,
+          31.4
+         ],
+         [
+          46.4,
+          31.0
+         ]
+        ],
+        [
+         [
+          50.0,
+          31.2
+         ],
+         [
+          48.6,
+          30.9
+         ],
+         [
+          47.4,
+          30.8
+         ],
+         [
+          46.4,
+          30.9
+         ]
+        ]
+       ],
+       "color": "crimson",
+       "t": [
+        0.3,
+        2.6
+       ],
+       "step": 0.3,
+       "width": 16,
+       "out": 6.4
+      },
+      {
+       "type": "siege",
+       "at": [
+        46.1,
+        30.96
+       ],
+       "t": [
+        2.4,
+        7.2
+       ],
+       "n": 14,
+       "engine": false,
+       "engines": [
+        [
+         120,
+         -20
+        ],
+        [
+         100,
+         40
+        ],
+        [
+         96,
+         -64
+        ]
+       ],
+       "shots": 14,
+       "fire": true,
+       "color": "crimson"
+      },
+      {
+       "type": "smoke",
+       "at": [
+        46.1,
+        30.96
+       ],
+       "w": 60,
+       "n": 40,
+       "t": [
+        3.4,
+        8
+       ]
+      }
+     ],
+     "anchors": [
+      "uruk",
+      "susa",
+      "lagash",
+      "nippur",
+      "babylon"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bronze",
+   "dur": 49.2,
+   "intro": 3.2,
+   "act": {
+    "ko": "제5장",
+    "en": "Chapter 5"
+   },
+   "title": {
+    "ko": "청동을 다룬 사람들",
+    "en": "People of Bronze"
+   },
+   "range": {
+    "ko": "기원전 2000 — 1600년",
+    "en": "2000 — 1600 BC"
+   },
+   "gold": 0.45,
+   "beats": [
+    {
+     "year": -2000,
+     "label": {
+      "ko": "타오쓰",
+      "la": "Taosi",
+      "en": "Taosi"
+     },
+     "name": {
+      "ko": "흙벽을 두른 황허의 도시",
+      "en": "A walled town by the Yellow River"
+     },
+     "pin": [
+      111.5,
+      35.88
+     ],
+     "cam": {
+      "at": [
+       111.8,
+       36.0
+      ],
+      "dist": 0.32,
+      "tilt": 30,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 2000년 무렵, 황허 유역에 성벽 도시들이 있었다",
+       "en": "Around 2000 BC, walled towns stood by the Yellow River"
+      },
+      {
+       "ko": "흙을 다져 쌓은 성벽이 수 킬로미터씩 이어졌다",
+       "en": "Walls of rammed earth ran for kilometres"
+      }
+     ],
+     "flow": {
+      "huanghe": 1.2
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        111.5,
+        35.88
+       ],
+       "icon": "city",
+       "size": 100,
+       "t": [
+        0.6,
+        9
+       ]
+      },
+      {
+       "type": "place",
+       "at": [
+        110.33,
+        38.57
+       ],
+       "icon": "city",
+       "size": 84,
+       "t": [
+        1.0,
+        9
+       ]
+      },
+      {
+       "type": "place",
+       "at": [
+        117.35,
+        36.73
+       ],
+       "icon": "city",
+       "size": 78,
+       "t": [
+        1.4,
+        9
+       ]
+      },
+      {
+       "type": "settle",
+       "on": [
+        "@longshan"
+       ],
+       "near": [
+        "huanghe",
+        "wei"
+       ],
+       "n": 110,
+       "t": [
+        1.2,
+        7
+       ],
+       "color": [
+        1.0,
+        0.5,
+        0.38
+       ],
+       "width": 0.6,
+       "size": 6
+      }
+     ],
+     "anchors": [
+      "shimao",
+      "chengziya",
+      "shijiahe",
+      "majiayao"
+     ]
+    },
+    {
+     "year": -1900,
+     "label": {
+      "ko": "모헨조다로",
+      "la": "Mohenjo-daro",
+      "en": "Mohenjo-daro"
+     },
+     "name": {
+      "ko": "사람들이 떠난 도시",
+      "en": "The city people left"
+     },
+     "pin": [
+      68.14,
+      27.33
+     ],
+     "cam": {
+      "at": [
+       71.4,
+       27.6
+      ],
+      "dist": 0.46,
+      "tilt": 28,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "기원전 1900년 무렵, 인더스의 큰 도시들이 비어 갔다",
+       "en": "Around 1900 BC, the great Indus cities emptied"
+      },
+      {
+       "ko": "비가 줄자 사람들은 동쪽의 작은 마을로 흩어졌다",
+       "en": "As the rains failed, people moved to villages in the east"
+      }
+     ],
+     "flow": {
+      "indus": {
+       "k": 0.55,
+       "dur": 4,
+       "swell": 0.8
+      },
+      "ghaggar": {
+       "k": 0.06,
+       "dur": 4
+      }
+     },
+     "bgm": 1,
+     "look": {
+      "sat": 0.62
+     },
+     "turn": {
+      "t": 2.4,
+      "dur": 4.4,
+      "stagger": 0,
+      "from": [
+       76.5,
+       29.6
+      ]
+     },
+     "actors": [
+      {
+       "type": "settle",
+       "on": [
+        "@ind_mature"
+       ],
+       "near": [
+        "indus",
+        "ravi",
+        "chenab",
+        "sutlej",
+        "ghaggar"
+       ],
+       "n": 320,
+       "t": [
+        -1.6,
+        -0.6
+       ],
+       "color": [
+        0.45,
+        0.95,
+        0.88
+       ],
+       "width": 0.8,
+       "far": 0.14,
+       "size": 6,
+       "leave": [
+        1.4,
+        6.8
+       ],
+       "stay": 0.05
+      },
+      {
+       "type": "settle",
+       "on": [
+        "@ind_late_e"
+       ],
+       "near": [],
+       "n": 46,
+       "t": [
+        4.4,
+        7.6
+       ],
+       "color": [
+        0.45,
+        0.95,
+        0.88
+       ],
+       "size": 5
+      }
+     ],
+     "anchors": [
+      "harappa",
+      "rakhigarhi",
+      "dholavira",
+      "lothal"
+     ]
+    },
+    {
+     "year": -1754,
+     "label": {
+      "ko": "바빌론",
+      "la": "Babylon",
+      "en": "Babylon"
+     },
+     "name": {
+      "ko": "함무라비 법전",
+      "en": "The Code of Hammurabi"
+     },
+     "pin": [
+      44.42,
+      32.54
+     ],
+     "cam": {
+      "at": [
+       44.0,
+       33.4
+      ],
+      "dist": 0.25,
+      "tilt": 32,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 1754년 무렵, 함무라비가 법을 돌에 새겼다",
+       "en": "Around 1754 BC, Hammurabi had his laws cut in stone"
+      },
+      {
+       "ko": "약 282개 조항이 높이 2미터가 넘는 돌기둥에 남았다",
+       "en": "Some 282 clauses fill a pillar over two metres tall"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 3,
+     "turn": {
+      "from": [
+       44.42,
+       32.54
+      ],
+      "t": 0.8,
+      "dur": 2.6,
+      "stagger": 0
+     },
+     "actors": [
+      {
+       "type": "spot",
+       "at": [
+        44.42,
+        32.54
+       ],
+       "r": 34,
+       "t": [
+        0.4,
+        8
+       ]
+      },
+      {
+       "type": "place",
+       "at": [
+        44.42,
+        32.54
+       ],
+       "icon": "ziggurat",
+       "size": 110,
+       "t": [
+        0.8,
+        9
+       ],
+       "y": 8
+      },
+      {
+       "type": "chain",
+       "links": [
+        {
+         "from": [
+          44.42,
+          32.54
+         ],
+         "to": [
+          46.1,
+          30.96
+         ],
+         "t": 1.8,
+         "d": 1.0,
+         "color": [
+          0.72,
+          0.7,
+          1.0
+         ],
+         "r": 80
+        },
+        {
+         "from": [
+          44.42,
+          32.54
+         ],
+         "to": [
+          43.26,
+          35.46
+         ],
+         "t": 2.3,
+         "d": 1.0,
+         "color": [
+          0.72,
+          0.7,
+          1.0
+         ],
+         "r": 80
+        },
+        {
+         "from": [
+          44.42,
+          32.54
+         ],
+         "to": [
+          43.15,
+          36.36
+         ],
+         "t": 2.8,
+         "d": 1.0,
+         "color": [
+          0.72,
+          0.7,
+          1.0
+         ],
+         "r": 80
+        },
+        {
+         "from": [
+          44.42,
+          32.54
+         ],
+         "to": [
+          45.23,
+          32.13
+         ],
+         "t": 3.3,
+         "d": 1.0,
+         "color": [
+          0.72,
+          0.7,
+          1.0
+         ],
+         "r": 80
+        }
+       ],
+       "t": [
+        1.8,
+        8
+       ]
+      }
+     ],
+     "anchors": [
+      "ur",
+      "nineveh",
+      "assur",
+      "nippur",
+      "susa"
+     ]
+    },
+    {
+     "year": -1750,
+     "label": {
+      "ko": "얼리터우",
+      "la": "Erlitou",
+      "en": "Erlitou"
+     },
+     "name": {
+      "ko": "궁전과 청동 공방",
+      "en": "A palace and its foundries"
+     },
+     "pin": [
+      112.69,
+      34.69
+     ],
+     "cam": {
+      "at": [
+       112.7,
+       34.9
+      ],
+      "dist": 0.2,
+      "tilt": 34,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "기원전 1750년 무렵, 얼리터우에 궁전이 들어섰다",
+       "en": "Around 1750 BC, palaces rose at Erlitou"
+      },
+      {
+       "ko": "하나라의 도읍으로 보기도 하지만 아직 증거가 없다",
+       "en": "Some call it the Xia capital, but proof is lacking"
+      }
+     ],
+     "flow": {
+      "huanghe": 1.2
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        112.69,
+        34.69
+       ],
+       "icon": "ding",
+       "size": 120,
+       "t": [
+        0.9,
+        9
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        112.69,
+        34.69
+       ],
+       "t": [
+        1.1
+       ],
+       "n": 3,
+       "r": 220,
+       "color": [
+        1.0,
+        0.5,
+        0.38
+       ],
+       "gap": 0.6
+      },
+      {
+       "type": "smoke",
+       "at": [
+        112.8,
+        34.75
+       ],
+       "w": 40,
+       "n": 16,
+       "t": [
+        2,
+        7
+       ]
+      }
+     ],
+     "anchors": [
+      "chengziya"
+     ]
+    },
+    {
+     "year": -1600,
+     "label": {
+      "ko": "테라",
+      "la": "Thera",
+      "en": "Thera"
+     },
+     "name": {
+      "ko": "에게해의 화산 폭발",
+      "en": "A volcano in the Aegean"
+     },
+     "pin": [
+      25.43,
+      36.4
+     ],
+     "cam": {
+      "at": [
+       25.6,
+       36.6
+      ],
+      "dist": 0.22,
+      "tilt": 34,
+      "hd": -4
+     },
+     "captions": [
+      {
+       "ko": "기원전 1600년 무렵, 에게해의 테라섬이 폭발했다",
+       "en": "Around 1600 BC, the island of Thera erupted"
+      },
+      {
+       "ko": "화산재가 크레타와 아나톨리아까지 날아갔다",
+       "en": "Its ash drifted as far as Crete and Anatolia"
+      }
+     ],
+     "flow": {
+      "nile": 0.8
+     },
+     "bgm": 5,
+     "actors": [
+      {
+       "type": "barrage",
+       "at": [
+        25.43,
+        36.4
+       ],
+       "w": 26,
+       "h": 26,
+       "n": 90,
+       "t": [
+        1.0,
+        5.6
+       ],
+       "size": 1.5,
+       "smoke": 1.4,
+       "snd": "volcano_blast"
+      },
+      {
+       "type": "smoke",
+       "at": [
+        25.43,
+        36.45
+       ],
+       "w": 90,
+       "n": 90,
+       "t": [
+        1.1,
+        7.4
+       ]
+      },
+      {
+       "type": "smoke",
+       "at": [
+        26.4,
+        36.5
+       ],
+       "w": 240,
+       "n": 60,
+       "fire": false,
+       "t": [
+        2.6,
+        7.8
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        25.43,
+        36.4
+       ],
+       "t": [
+        1.0
+       ],
+       "n": 5,
+       "r": 460,
+       "color": "crimson",
+       "gap": 0.5,
+       "d": 2.8
+      }
+     ],
+     "anchors": [
+      "knossos",
+      "troy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chariots",
+   "dur": 51.96,
+   "intro": 3.2,
+   "act": {
+    "ko": "제6장",
+    "en": "Chapter 6"
+   },
+   "title": {
+    "ko": "전차의 시대",
+    "en": "The Age of Chariots"
+   },
+   "range": {
+    "ko": "기원전 1595 — 1350년",
+    "en": "1595 — 1350 BC"
+   },
+   "gold": 0.45,
+   "beats": [
+    {
+     "year": -1595,
+     "label": {
+      "ko": "바빌론",
+      "la": "Babylon",
+      "en": "Babylon"
+     },
+     "name": {
+      "ko": "아나톨리아에서 온 군대",
+      "en": "An army out of Anatolia"
+     },
+     "pin": [
+      44.42,
+      32.54
+     ],
+     "cam": {
+      "at": [
+       39.6,
+       36.2
+      ],
+      "dist": 0.44,
+      "tilt": 28,
+      "hd": -2
+     },
+     "captions": [
+      {
+       "ko": "기원전 1595년 무렵, 히타이트군이 바빌론을 함락했다",
+       "en": "Around 1595 BC, a Hittite army took Babylon"
+      },
+      {
+       "ko": "함무라비의 왕조는 이렇게 끝났다",
+       "en": "So ended the dynasty of Hammurabi"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 4,
+     "regions": [
+      {
+       "t": 5.6,
+       "set": {
+        "ash": [
+         "@sumer",
+         "@akkadland"
+        ]
+       },
+       "from": [
+        44.42,
+        32.54
+       ],
+       "dur": 2.6
+      }
+     ],
+     "actors": [
+      {
+       "type": "march",
+       "path": [
+        [
+         34.8,
+         39.8
+        ],
+        [
+         36.4,
+         38.0
+        ],
+        [
+         37.6,
+         36.8
+        ],
+        [
+         39.2,
+         35.7
+        ],
+        [
+         41.0,
+         34.4
+        ],
+        [
+         42.8,
+         33.3
+        ],
+        [
+         44.2,
+         32.6
+        ]
+       ],
+       "units": [
+        {
+         "icon": "flag",
+         "n": 1,
+         "size": 46,
+         "color": "sand"
+        },
+        {
+         "icon": "chariot",
+         "n": 6,
+         "size": 50,
+         "files": 2,
+         "color": "sand"
+        },
+        {
+         "icon": "infantry",
+         "n": 10,
+         "size": 34,
+         "files": 2,
+         "color": "ivory"
+        }
+       ],
+       "t": [
+        0.2,
+        6.4
+       ],
+       "hold": true
+      },
+      {
+       "type": "smoke",
+       "at": [
+        44.42,
+        32.54
+       ],
+       "w": 50,
+       "n": 34,
+       "t": [
+        5.0,
+        8
+       ]
+      }
+     ],
+     "anchors": [
+      "hattusa",
+      "aleppo",
+      "assur",
+      "nineveh",
+      "ur"
+     ]
+    },
+    {
+     "year": -1550,
+     "label": {
+      "ko": "테베",
+      "la": "Thebes",
+      "en": "Thebes"
+     },
+     "name": {
+      "ko": "신왕국의 시작",
+      "en": "The New Kingdom begins"
+     },
+     "pin": [
+      32.64,
+      25.72
+     ],
+     "cam": {
+      "at": [
+       32.2,
+       28.0
+      ],
+      "dist": 0.3,
+      "tilt": 32,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "기원전 1550년 무렵, 테베의 왕이 힉소스를 몰아냈다",
+       "en": "Around 1550 BC, a king of Thebes drove out the Hyksos"
+      },
+      {
+       "ko": "이집트는 말과 전차를 받아들여 제국으로 나아갔다",
+       "en": "Egypt took up the horse and chariot, and built an empire"
+      }
+     ],
+     "flow": {
+      "nile": 1.2
+     },
+     "bgm": 4,
+     "turn": {
+      "from": [
+       32.64,
+       25.72
+      ],
+      "t": 1.6,
+      "dur": 2.6,
+      "stagger": 0
+     },
+     "actors": [
+      {
+       "type": "march",
+       "path": [
+        [
+         32.6,
+         25.9
+        ],
+        [
+         31.8,
+         26.5
+        ],
+        [
+         31.1,
+         27.4
+        ],
+        [
+         30.9,
+         28.6
+        ],
+        [
+         31.3,
+         29.8
+        ],
+        [
+         31.8,
+         30.7
+        ]
+       ],
+       "units": [
+        {
+         "icon": "flag",
+         "n": 1,
+         "size": 46,
+         "color": "gold"
+        },
+        {
+         "icon": "chariot",
+         "n": 8,
+         "size": 50,
+         "files": 2,
+         "color": "gold"
+        }
+       ],
+       "t": [
+        0.4,
+        5.6
+       ],
+       "hold": true
+      },
+      {
+       "type": "pulse",
+       "at": [
+        31.82,
+        30.79
+       ],
+       "t": [
+        5.4
+       ],
+       "n": 2,
+       "r": 190,
+       "color": [
+        0.98,
+        0.8,
+        0.42
+       ]
+      }
+     ],
+     "anchors": [
+      "memphis",
+      "avaris",
+      "jerusalem",
+      "abydos"
+     ]
+    },
+    {
+     "year": -1500,
+     "label": {
+      "ko": "정저우",
+      "la": "Zhengzhou",
+      "en": "Zhengzhou"
+     },
+     "name": {
+      "ko": "상나라의 성벽",
+      "en": "The walls of Shang"
+     },
+     "pin": [
+      113.68,
+      34.75
+     ],
+     "cam": {
+      "at": [
+       113.6,
+       34.9
+      ],
+      "dist": 0.27,
+      "tilt": 32,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 1500년 무렵, 상나라가 정저우에 성을 쌓았다",
+       "en": "Around 1500 BC, the Shang walled Zhengzhou"
+      },
+      {
+       "ko": "성벽의 둘레는 약 7킬로미터였다",
+       "en": "The walls ran for about seven kilometres"
+      }
+     ],
+     "flow": {
+      "huanghe": 1.15
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        113.68,
+        34.75
+       ],
+       "icon": "city",
+       "size": 140,
+       "t": [
+        0.8,
+        9
+       ]
+      },
+      {
+       "type": "place",
+       "at": [
+        114.27,
+        30.7
+       ],
+       "icon": "city",
+       "size": 70,
+       "t": [
+        2.4,
+        9
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        113.68,
+        34.75
+       ],
+       "t": [
+        1
+       ],
+       "n": 3,
+       "r": 260,
+       "color": [
+        1.0,
+        0.5,
+        0.38
+       ],
+       "gap": 0.6
+      }
+     ],
+     "anchors": [
+      "panlongcheng",
+      "chengziya",
+      "sanxingdui",
+      "erlitou"
+     ]
+    },
+    {
+     "year": -1457,
+     "label": {
+      "ko": "므깃도",
+      "la": "Megiddo",
+      "en": "Megiddo"
+     },
+     "name": {
+      "ko": "기록으로 남은 첫 대전투",
+      "en": "The first battle on record"
+     },
+     "pin": [
+      35.18,
+      32.58
+     ],
+     "cam": {
+      "at": [
+       35.2,
+       32.7
+      ],
+      "dist": 0.12,
+      "tilt": 36,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 1457년, 투트모세 3세가 므깃도로 진격했다",
+       "en": "In 1457 BC, Thutmose III marched on Megiddo"
+      },
+      {
+       "ko": "좁은 고갯길을 지난 이집트군이 적의 허를 찔렀다",
+       "en": "Coming through a narrow pass, he caught them off guard"
+      }
+     ],
+     "flow": {
+      "nile": 0.7
+     },
+     "bgm": 5,
+     "w": 1.3,
+     "len": 10.4,
+     "turn": {
+      "from": [
+       34.6,
+       31.6
+      ],
+      "t": 6.2,
+      "dur": 2.6,
+      "stagger": 0
+     },
+     "camps": [
+      {
+       "side": "a",
+       "text": {
+        "ko": "이집트",
+        "en": "Egypt"
+       },
+       "at": [
+        34.85,
+        32.38
+       ]
+      },
+      {
+       "side": "b",
+       "text": {
+        "ko": "가나안 연합",
+        "en": "Canaanite league"
+       },
+       "at": [
+        35.55,
+        32.86
+       ]
+      }
+     ],
+     "actors": [
+      {
+       "type": "battle",
+       "at": [
+        35.36,
+        32.6
+       ],
+       "face": 14,
+       "a": {
+        "color": "gold",
+        "icon": "chariot",
+        "ranks": 3
+       },
+       "b": {
+        "color": "crimson",
+        "icon": "infantry",
+        "ranks": 3
+       },
+       "cols": 4,
+       "size": 48,
+       "gap": 50,
+       "far": 180,
+       "t": [
+        2.7,
+        6.4
+       ],
+       "out": 8.8,
+       "lose": "b"
+      }
+     ],
+     "anchors": [
+      "jerusalem",
+      "damascus",
+      "tyre"
+     ],
+     "label_at": [
+      340,
+      60
+     ]
+    },
+    {
+     "year": -1350,
+     "label": {
+      "ko": "아마르나",
+      "la": "Amarna",
+      "en": "Amarna"
+     },
+     "name": {
+      "ko": "왕들이 주고받은 편지",
+      "en": "Letters between kings"
+     },
+     "pin": [
+      30.9,
+      27.65
+     ],
+     "cam": {
+      "at": [
+       37.6,
+       33.4
+      ],
+      "dist": 0.54,
+      "tilt": 28,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 1350년 무렵, 왕들은 점토판으로 외교를 했다",
+       "en": "Around 1350 BC, kings did diplomacy on clay"
+      },
+      {
+       "ko": "이집트에서 발견된 편지만 300통이 넘는다",
+       "en": "More than 300 of their letters were found in Egypt"
+      }
+     ],
+     "flow": {
+      "nile": 1,
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "chain",
+       "links": [
+        {
+         "from": [
+          30.9,
+          27.65
+         ],
+         "to": [
+          44.42,
+          32.54
+         ],
+         "t": 1.0,
+         "d": 1.3,
+         "color": [
+          0.72,
+          0.7,
+          1.0
+         ],
+         "r": 100,
+         "lift": 0.2
+        },
+        {
+         "from": [
+          30.9,
+          27.65
+         ],
+         "to": [
+          34.62,
+          40.02
+         ],
+         "t": 1.7,
+         "d": 1.3,
+         "color": [
+          0.92,
+          0.86,
+          0.5
+         ],
+         "r": 100,
+         "lift": 0.2
+        },
+        {
+         "from": [
+          30.9,
+          27.65
+         ],
+         "to": [
+          40.2,
+          36.8
+         ],
+         "t": 2.4,
+         "d": 1.3,
+         "color": [
+          0.85,
+          0.78,
+          0.68
+         ],
+         "r": 100,
+         "lift": 0.2
+        },
+        {
+         "from": [
+          30.9,
+          27.65
+         ],
+         "to": [
+          43.26,
+          35.46
+         ],
+         "t": 3.0999999999999996,
+         "d": 1.3,
+         "color": [
+          0.84,
+          0.62,
+          1.0
+         ],
+         "r": 100,
+         "lift": 0.2
+        },
+        {
+         "from": [
+          30.9,
+          27.65
+         ],
+         "to": [
+          33.89,
+          35.16
+         ],
+         "t": 3.8,
+         "d": 1.3,
+         "color": [
+          0.6,
+          0.86,
+          1.0
+         ],
+         "r": 100,
+         "lift": 0.2
+        }
+       ],
+       "t": [
+        1,
+        8
+       ],
+       "signals": 2
+      }
+     ],
+     "anchors": [
+      "babylon",
+      "hattusa",
+      "assur",
+      "knossos",
+      "ugarit",
+      "mycenae"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "dur": 52.42,
+   "intro": 3.2,
+   "act": {
+    "ko": "제7장",
+    "en": "Chapter 7"
+   },
+   "title": {
+    "ko": "카데시와 은허",
+    "en": "Kadesh and Yinxu"
+   },
+   "range": {
+    "ko": "기원전 1300 — 1200년",
+    "en": "1300 — 1200 BC"
+   },
+   "gold": 0.45,
+   "beats": [
+    {
+     "year": -1300,
+     "label": {
+      "ko": "은허",
+      "la": "Yinxu",
+      "en": "Yinxu"
+     },
+     "name": {
+      "ko": "상나라의 마지막 도읍",
+      "en": "The last capital of Shang"
+     },
+     "pin": [
+      114.31,
+      36.13
+     ],
+     "cam": {
+      "at": [
+       114.2,
+       35.8
+      ],
+      "dist": 0.26,
+      "tilt": 32,
+      "hd": -2
+     },
+     "captions": [
+      {
+       "ko": "기원전 1300년 무렵, 상나라가 은허로 도읍을 옮겼다",
+       "en": "Around 1300 BC, the Shang moved their capital to Yin"
+      },
+      {
+       "ko": "황허 북쪽의 이 도시가 200여 년 동안 중심이 됐다",
+       "en": "North of the Yellow River, it led for over 200 years"
+      }
+     ],
+     "flow": {
+      "huanghe": 1.15
+     },
+     "bgm": 3,
+     "turn": {
+      "from": [
+       114.31,
+       36.13
+      ],
+      "t": 1.2,
+      "dur": 2.4,
+      "stagger": 0
+     },
+     "actors": [
+      {
+       "type": "road",
+       "path": [
+        [
+         113.68,
+         34.75
+        ],
+        [
+         113.95,
+         35.3
+        ],
+        [
+         114.31,
+         36.13
+        ]
+       ],
+       "t": [
+        0.5,
+        2.6
+       ],
+       "color": [
+        1.0,
+        0.5,
+        0.38
+       ],
+       "width": 4,
+       "signals": 2,
+       "lift": 0.03
+      },
+      {
+       "type": "place",
+       "at": [
+        114.31,
+        36.13
+       ],
+       "icon": "city",
+       "size": 130,
+       "t": [
+        2.4,
+        9
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        114.31,
+        36.13
+       ],
+       "t": [
+        2.5
+       ],
+       "n": 2,
+       "r": 230,
+       "color": [
+        1.0,
+        0.5,
+        0.38
+       ]
+      }
+     ],
+     "anchors": [
+      "sanxingdui"
+     ]
+    },
+    {
+     "year": -1274,
+     "label": {
+      "ko": "카데시",
+      "la": "Kadesh",
+      "en": "Kadesh"
+     },
+     "name": {
+      "ko": "전차 수천 대의 충돌",
+      "en": "Thousands of chariots collide"
+     },
+     "pin": [
+      36.52,
+      34.56
+     ],
+     "cam": {
+      "at": [
+       36.9,
+       34.6
+      ],
+      "dist": 0.135,
+      "tilt": 36,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 1274년, 람세스 2세가 카데시에서 히타이트와 싸웠다",
+       "en": "In 1274 BC, Ramesses II fought the Hittites at Kadesh"
+      },
+      {
+       "ko": "승부는 나지 않았고, 두 나라 모두 승리를 기록했다",
+       "en": "Neither side won, and both claimed the victory"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 5,
+     "w": 1.35,
+     "len": 10.8,
+     "camps": [
+      {
+       "side": "a",
+       "text": {
+        "ko": "이집트",
+        "en": "Egypt"
+       },
+       "at": [
+        36.75,
+        34.12
+       ]
+      },
+      {
+       "side": "b",
+       "text": {
+        "ko": "히타이트",
+        "en": "Hittites"
+       },
+       "at": [
+        37.15,
+        35.05
+       ]
+      }
+     ],
+     "actors": [
+      {
+       "type": "battle",
+       "at": [
+        37.02,
+        34.62
+       ],
+       "face": 16,
+       "a": {
+        "color": "gold",
+        "icon": "chariot",
+        "ranks": 3
+       },
+       "b": {
+        "color": "crimson",
+        "icon": "chariot",
+        "ranks": 3
+       },
+       "cols": 5,
+       "size": 50,
+       "gap": 54,
+       "far": 190,
+       "t": [
+        2.7,
+        7.0
+       ],
+       "out": 9.6
+      }
+     ],
+     "anchors": [
+      "damascus",
+      "byblos",
+      "ugarit",
+      "aleppo"
+     ],
+     "label_at": [
+      -250,
+      60
+     ]
+    },
+    {
+     "year": -1259,
+     "label": {
+      "ko": "하투사",
+      "la": "Hattusa",
+      "en": "Hattusa"
+     },
+     "name": {
+      "ko": "두 제국의 평화 조약",
+      "en": "A treaty between two empires"
+     },
+     "pin": [
+      34.62,
+      40.02
+     ],
+     "cam": {
+      "at": [
+       35.2,
+       35.6
+      ],
+      "dist": 0.46,
+      "tilt": 28,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "기원전 1259년 무렵, 두 제국이 평화 조약을 맺었다",
+       "en": "Around 1259 BC, the two empires made peace"
+      },
+      {
+       "ko": "이집트어와 아카드어로 쓴 조약문이 모두 남아 있다",
+       "en": "Copies survive in both Egyptian and Akkadian"
+      }
+     ],
+     "flow": {
+      "nile": 1,
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "chain",
+       "links": [
+        {
+         "from": [
+          34.62,
+          40.02
+         ],
+         "to": [
+          31.84,
+          30.8
+         ],
+         "t": 1.0,
+         "d": 1.8,
+         "color": [
+          0.92,
+          0.86,
+          0.5
+         ],
+         "r": 140
+        },
+        {
+         "from": [
+          31.84,
+          30.8
+         ],
+         "to": [
+          34.62,
+          40.02
+         ],
+         "t": 3.2,
+         "d": 1.8,
+         "color": [
+          0.98,
+          0.8,
+          0.42
+         ],
+         "r": 140
+        }
+       ],
+       "t": [
+        1,
+        8
+       ],
+       "signals": 3,
+       "width": 5
+      }
+     ],
+     "anchors": [
+      "piramesse",
+      "ugarit",
+      "babylon",
+      "troy",
+      "thebes",
+      "jerusalem"
+     ]
+    },
+    {
+     "year": -1250,
+     "label": {
+      "ko": "은허",
+      "la": "Yinxu",
+      "en": "Yinxu"
+     },
+     "name": {
+      "ko": "뼈에 새긴 글자",
+      "en": "Writing cut into bone"
+     },
+     "pin": [
+      114.31,
+      36.13
+     ],
+     "cam": {
+      "at": [
+       114.3,
+       36.0
+      ],
+      "dist": 0.165,
+      "tilt": 35,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "기원전 1250년 무렵, 거북 배딱지와 소뼈에 점괘를 새겼다",
+       "en": "Around 1250 BC, omens were cut into shell and bone"
+      },
+      {
+       "ko": "지금 남아 있는 가장 오래된 한자, 갑골문이다",
+       "en": "These oracle bones hold the oldest known Chinese writing"
+      }
+     ],
+     "flow": {
+      "huanghe": 1.15
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "spot",
+       "at": [
+        114.31,
+        36.13
+       ],
+       "r": 40,
+       "t": [
+        0.4,
+        8
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        114.31,
+        36.13
+       ],
+       "t": [
+        0.9
+       ],
+       "n": 5,
+       "r": 330,
+       "color": [
+        1.0,
+        0.5,
+        0.38
+       ],
+       "gap": 0.8,
+       "d": 3
+      }
+     ]
+    },
+    {
+     "year": -1200,
+     "label": {
+      "ko": "은허",
+      "la": "Yinxu",
+      "en": "Yinxu"
+     },
+     "name": {
+      "ko": "장군이었던 왕비 부호",
+      "en": "Fu Hao, queen and general"
+     },
+     "pin": [
+      114.31,
+      36.13
+     ],
+     "cam": {
+      "at": [
+       114.0,
+       36.6
+      ],
+      "dist": 0.3,
+      "tilt": 31,
+      "hd": -4
+     },
+     "captions": [
+      {
+       "ko": "기원전 1200년 무렵, 왕비이자 장군이던 부호가 묻혔다",
+       "en": "Around 1200 BC, Fu Hao, queen and general, was buried"
+      },
+      {
+       "ko": "도굴되지 않은 무덤에서 청동기 400여 점이 나왔다",
+       "en": "Her unlooted tomb held over 400 bronzes"
+      }
+     ],
+     "flow": {
+      "huanghe": 1.0
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        114.31,
+        36.13
+       ],
+       "icon": "ding",
+       "n": 3,
+       "gap": 96,
+       "size": 96,
+       "t": [
+        0.8,
+        9
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        114.31,
+        36.13
+       ],
+       "t": [
+        1.2
+       ],
+       "n": 2,
+       "r": 260,
+       "color": [
+        0.98,
+        0.8,
+        0.42
+       ]
+      }
+     ],
+     "anchors": [
+      "sanxingdui"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "collapse",
+   "dur": 51.96,
+   "intro": 3.2,
+   "act": {
+    "ko": "제8장",
+    "en": "Chapter 8"
+   },
+   "title": {
+    "ko": "무너지는 청동기 세계",
+    "en": "The Bronze World Falls"
+   },
+   "range": {
+    "ko": "기원전 1200 — 1046년",
+    "en": "1200 — 1046 BC"
+   },
+   "gold": 0.45,
+   "beats": [
+    {
+     "year": -1200,
+     "label": {
+      "ko": "미케네",
+      "la": "Mycenae",
+      "en": "Mycenae"
+     },
+     "name": {
+      "ko": "불탄 궁전들",
+      "en": "Palaces on fire"
+     },
+     "pin": [
+      22.76,
+      37.73
+     ],
+     "cam": {
+      "at": [
+       23.6,
+       37.6
+      ],
+      "dist": 0.22,
+      "tilt": 34,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 1200년 무렵, 그리스의 궁전들이 차례로 불탔다",
+       "en": "Around 1200 BC, the palaces of Greece burned in turn"
+      },
+      {
+       "ko": "문자도 함께 사라져 몇백 년 동안 기록이 끊겼다",
+       "en": "Writing was lost, and records stopped for centuries"
+      }
+     ],
+     "flow": {
+      "nile": 0.7
+     },
+     "bgm": 4,
+     "look": {
+      "sat": 0.75
+     },
+     "regions": [
+      {
+       "t": 3.4,
+       "set": {
+        "ash": [
+         "@mycenae"
+        ]
+       },
+       "from": [
+        21.7,
+        37.0
+       ],
+       "dur": 3.4
+      }
+     ],
+     "actors": [
+      {
+       "type": "smoke",
+       "at": [
+        21.69,
+        37.03
+       ],
+       "w": 44,
+       "n": 30,
+       "t": [
+        0.8,
+        8
+       ]
+      },
+      {
+       "type": "smoke",
+       "at": [
+        22.76,
+        37.73
+       ],
+       "w": 44,
+       "n": 30,
+       "t": [
+        1.8,
+        8
+       ]
+      },
+      {
+       "type": "smoke",
+       "at": [
+        23.32,
+        38.32
+       ],
+       "w": 44,
+       "n": 30,
+       "t": [
+        2.8,
+        8
+       ]
+      },
+      {
+       "type": "barrage",
+       "at": [
+        21.69,
+        37.03
+       ],
+       "w": 16,
+       "h": 12,
+       "n": 14,
+       "t": [
+        0.7,
+        3.3
+       ],
+       "size": 0.9,
+       "snd": "palace_fire"
+      },
+      {
+       "type": "barrage",
+       "at": [
+        22.76,
+        37.73
+       ],
+       "w": 16,
+       "h": 12,
+       "n": 14,
+       "t": [
+        1.7,
+        4.3
+       ],
+       "size": 0.9,
+       "snd": "palace_fire"
+      },
+      {
+       "type": "barrage",
+       "at": [
+        23.32,
+        38.32
+       ],
+       "w": 16,
+       "h": 12,
+       "n": 14,
+       "t": [
+        2.7,
+        5.300000000000001
+       ],
+       "size": 0.9,
+       "snd": "palace_fire"
+      }
+     ],
+     "anchors": [
+      "athens",
+      "pylos",
+      "knossos",
+      "troy"
+     ]
+    },
+    {
+     "year": -1190,
+     "label": {
+      "ko": "우가리트",
+      "la": "Ugarit",
+      "en": "Ugarit"
+     },
+     "name": {
+      "ko": "답장 없는 구조 요청",
+      "en": "A plea with no reply"
+     },
+     "pin": [
+      35.78,
+      35.6
+     ],
+     "cam": {
+      "at": [
+       35.2,
+       37.3
+      ],
+      "dist": 0.34,
+      "tilt": 30,
+      "hd": 3
+     },
+     "captions": [
+      {
+       "ko": "기원전 1190년 무렵, 항구 도시 우가리트가 불탔다",
+       "en": "Around 1190 BC, the port of Ugarit burned"
+      },
+      {
+       "ko": "히타이트의 수도 하투사도 버려졌다",
+       "en": "Hattusa, the Hittite capital, was abandoned too"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 5,
+     "look": {
+      "sat": 0.7
+     },
+     "regions": [
+      {
+       "t": 3.0,
+       "set": {
+        "ash": [
+         "@hittite"
+        ]
+       },
+       "from": [
+        35.8,
+        35.6
+       ],
+       "dur": 3.6
+      }
+     ],
+     "actors": [
+      {
+       "type": "thrust",
+       "paths": [
+        [
+         [
+          31.4,
+          35.0
+         ],
+         [
+          33.0,
+          34.5
+         ],
+         [
+          34.6,
+          34.9
+         ],
+         [
+          35.6,
+          35.5
+         ]
+        ],
+        [
+         [
+          29.6,
+          36.0
+         ],
+         [
+          31.2,
+          35.9
+         ],
+         [
+          33.2,
+          35.75
+         ],
+         [
+          35.4,
+          35.65
+         ]
+        ]
+       ],
+       "color": "crimson",
+       "t": [
+        0.3,
+        3.0
+       ],
+       "step": 0.3,
+       "width": 14,
+       "out": 6.2
+      },
+      {
+       "type": "smoke",
+       "at": [
+        35.78,
+        35.6
+       ],
+       "w": 54,
+       "n": 36,
+       "t": [
+        2.6,
+        8
+       ]
+      },
+      {
+       "type": "smoke",
+       "at": [
+        34.62,
+        40.02
+       ],
+       "w": 54,
+       "n": 36,
+       "t": [
+        4.0,
+        8
+       ]
+      },
+      {
+       "type": "barrage",
+       "at": [
+        35.78,
+        35.6
+       ],
+       "w": 20,
+       "h": 14,
+       "n": 20,
+       "t": [
+        2.6,
+        5.6
+       ],
+       "size": 1,
+       "snd": "palace_fire"
+      }
+     ],
+     "anchors": [
+      "hattusa",
+      "enkomi",
+      "aleppo",
+      "byblos",
+      "troy",
+      "carchemish"
+     ]
+    },
+    {
+     "year": -1177,
+     "label": {
+      "ko": "나일강 하구",
+      "la": "Nile Delta",
+      "en": "Nile Delta"
+     },
+     "name": {
+      "ko": "바다 민족과의 싸움",
+      "en": "Against the Sea Peoples"
+     },
+     "pin": [
+      32.2,
+      31.45
+     ],
+     "cam": {
+      "at": [
+       32.1,
+       31.5
+      ],
+      "dist": 0.17,
+      "tilt": 34,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 1177년 무렵, 람세스 3세가 바다 민족을 막아 냈다",
+       "en": "Around 1177 BC, Ramesses III held off the Sea Peoples"
+      },
+      {
+       "ko": "그러나 이집트도 예전의 힘을 되찾지 못했다",
+       "en": "Yet Egypt never recovered its former power"
+      }
+     ],
+     "flow": {
+      "nile": 1.15
+     },
+     "bgm": 5,
+     "actors": [
+      {
+       "type": "gunline",
+       "a": {
+        "path": [
+         [
+          30.9,
+          31.75
+         ],
+         [
+          31.7,
+          31.78
+         ],
+         [
+          32.5,
+          31.62
+         ]
+        ],
+        "n": 5,
+        "icon": "galley",
+        "size": 66,
+        "color": "gold",
+        "from": 0.55,
+        "to": 0.95
+       },
+       "b": {
+        "path": [
+         [
+          33.9,
+          32.9
+         ],
+         [
+          33.2,
+          32.5
+         ],
+         [
+          32.5,
+          32.12
+         ],
+         [
+          31.9,
+          32.05
+         ]
+        ],
+        "n": 6,
+        "icon": "galley",
+        "size": 64,
+        "color": "crimson",
+        "from": 0.5,
+        "to": 0.9,
+        "sink": [
+         [
+          1,
+          5.0
+         ],
+         [
+          3,
+          6.2
+         ]
+        ]
+       },
+       "t": [
+        0.3,
+        8
+       ],
+       "fire": [
+        2.2,
+        6.8
+       ],
+       "shots": 60,
+       "share": 0.65,
+       "arc": 46,
+       "spread": 50
+      }
+     ],
+     "anchors": [
+      "memphis",
+      "piramesse",
+      "jerusalem",
+      "gaza",
+      "buto"
+     ],
+     "label_at": [
+      -330,
+      110
+     ]
+    },
+    {
+     "year": -1050,
+     "label": {
+      "ko": "비블로스",
+      "la": "Byblos",
+      "en": "Byblos"
+     },
+     "name": {
+      "ko": "스물두 글자",
+      "en": "Twenty-two letters"
+     },
+     "pin": [
+      35.65,
+      34.12
+     ],
+     "cam": {
+      "at": [
+       33.8,
+       34.9
+      ],
+      "dist": 0.36,
+      "tilt": 30,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 1050년 무렵, 페니키아인은 스물두 글자로 글을 적었다",
+       "en": "Around 1050 BC, Phoenicians wrote with 22 letters"
+      },
+      {
+       "ko": "그리스 문자와 로마자가 여기에서 갈라져 나왔다",
+       "en": "Greek and Latin letters descend from them"
+      }
+     ],
+     "flow": {
+      "nile": 0.8,
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "spot",
+       "at": [
+        35.65,
+        34.12
+       ],
+       "r": 30,
+       "t": [
+        0.4,
+        8
+       ]
+      },
+      {
+       "type": "voyage",
+       "path": [
+        [
+         35.5,
+         34.0
+        ],
+        [
+         34.4,
+         34.35
+        ],
+        [
+         33.0,
+         34.4
+        ],
+        [
+         31.0,
+         35.0
+        ],
+        [
+         28.8,
+         35.5
+        ],
+        [
+         26.6,
+         35.7
+        ]
+       ],
+       "icon": "galley",
+       "n": 3,
+       "size": 60,
+       "t": [
+        1.2,
+        7.6
+       ],
+       "color": "ivory",
+       "line": [
+        0.95,
+        0.62,
+        0.8
+       ],
+       "width": 4,
+       "keep": false
+      }
+     ],
+     "anchors": [
+      "tyre",
+      "jerusalem",
+      "damascus",
+      "athens",
+      "knossos",
+      "tanis",
+      "memphis"
+     ]
+    },
+    {
+     "year": -1046,
+     "label": {
+      "ko": "목야",
+      "la": "Muye",
+      "en": "Muye"
+     },
+     "name": {
+      "ko": "상나라에서 주나라로",
+      "en": "From Shang to Zhou"
+     },
+     "pin": [
+      114.0,
+      35.4
+     ],
+     "cam": {
+      "at": [
+       113.6,
+       35.4
+      ],
+      "dist": 0.15,
+      "tilt": 35,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 1046년, 주나라 군대가 목야에서 상나라를 꺾었다",
+       "en": "In 1046 BC, the Zhou broke the Shang at Muye"
+      },
+      {
+       "ko": "주나라는 이 승리를 하늘의 뜻이라고 불렀다",
+       "en": "The Zhou called it the will of Heaven"
+      }
+     ],
+     "flow": {
+      "huanghe": 1.1
+     },
+     "bgm": 5,
+     "w": 1.3,
+     "len": 10.4,
+     "turn": {
+      "from": [
+       114,
+       35.4
+      ],
+      "t": 5.6,
+      "dur": 2.4,
+      "stagger": 0
+     },
+     "camps": [
+      {
+       "side": "a",
+       "text": {
+        "ko": "주나라",
+        "en": "Zhou"
+       },
+       "at": [
+        113.35,
+        35.05
+       ]
+      },
+      {
+       "side": "b",
+       "text": {
+        "ko": "상나라",
+        "en": "Shang"
+       },
+       "at": [
+        114.55,
+        35.82
+       ]
+      }
+     ],
+     "actors": [
+      {
+       "type": "battle",
+       "at": [
+        113.95,
+        35.42
+       ],
+       "face": 38,
+       "a": {
+        "color": "gold",
+        "icon": "chariot",
+        "ranks": 2
+       },
+       "b": {
+        "color": "crimson",
+        "icon": "infantry",
+        "ranks": 3
+       },
+       "cols": 8,
+       "size": 46,
+       "gap": 48,
+       "far": 185,
+       "t": [
+        2.7,
+        6.6
+       ],
+       "out": 9.0,
+       "lose": "b"
+      }
+     ],
+     "anchors": [
+      "yinxu"
+     ],
+     "label_at": [
+      350,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "id": "iron",
+   "dur": 49.2,
+   "intro": 3.2,
+   "act": {
+    "ko": "제9장",
+    "en": "Chapter 9"
+   },
+   "title": {
+    "ko": "철의 제국",
+    "en": "Empires of Iron"
+   },
+   "range": {
+    "ko": "기원전 1000 — 612년",
+    "en": "1000 — 612 BC"
+   },
+   "gold": 0.45,
+   "beats": [
+    {
+     "year": -1000,
+     "label": {
+      "ko": "예루살렘",
+      "la": "Jerusalem",
+      "en": "Jerusalem"
+     },
+     "name": {
+      "ko": "다윗의 도성",
+      "en": "The City of David"
+     },
+     "pin": [
+      35.23,
+      31.78
+     ],
+     "cam": {
+      "at": [
+       35.3,
+       32.2
+      ],
+      "dist": 0.17,
+      "tilt": 34,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 1000년 무렵, 예루살렘이 왕국의 도읍이 됐다",
+       "en": "Around 1000 BC, Jerusalem became a royal capital"
+      },
+      {
+       "ko": "성서는 다윗이 이 언덕 도시를 차지했다고 전한다",
+       "en": "The Bible says David took this city on a hill"
+      }
+     ],
+     "flow": {
+      "nile": 0.8
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "place",
+       "at": [
+        35.23,
+        31.78
+       ],
+       "icon": "city",
+       "size": 120,
+       "t": [
+        0.8,
+        9
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        35.23,
+        31.78
+       ],
+       "t": [
+        1
+       ],
+       "n": 3,
+       "r": 230,
+       "color": [
+        0.98,
+        0.8,
+        0.42
+       ],
+       "gap": 0.6
+      }
+     ],
+     "anchors": [
+      "damascus",
+      "tyre",
+      "gaza",
+      "megiddo"
+     ]
+    },
+    {
+     "year": -900,
+     "label": {
+      "ko": "하스티나푸라",
+      "la": "Hastinapura",
+      "en": "Hastinapura"
+     },
+     "name": {
+      "ko": "갠지스로 옮겨 간 중심",
+      "en": "The centre moves to the Ganges"
+     },
+     "pin": [
+      78.0,
+      29.16
+     ],
+     "cam": {
+      "at": [
+       77.2,
+       28.9
+      ],
+      "dist": 0.4,
+      "tilt": 30,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 900년 무렵, 인도의 중심이 갠지스로 옮겨 갔다",
+       "en": "Around 900 BC, the heart of India shifted to the Ganges"
+      },
+      {
+       "ko": "사제들은 긴 베다를 글 없이 외워 전했다",
+       "en": "Priests passed on the long Vedas by memory alone"
+      }
+     ],
+     "flow": {
+      "indus": 0.8,
+      "ganges": {
+       "k": 1.1,
+       "t": 0.8,
+       "dur": 3.4,
+       "grow": true
+      }
+     },
+     "bgm": 2,
+     "turn": {
+      "from": [
+       74,
+       31.5
+      ],
+      "t": 1.0,
+      "dur": 3.4,
+      "stagger": 0
+     },
+     "actors": [
+      {
+       "type": "road",
+       "path": [
+        [
+         72.6,
+         32.2
+        ],
+        [
+         75.2,
+         30.9
+        ],
+        [
+         78.0,
+         29.16
+        ],
+        [
+         80.6,
+         27.0
+        ],
+        [
+         82.4,
+         25.9
+        ]
+       ],
+       "t": [
+        0.8,
+        5
+       ],
+       "color": [
+        0.45,
+        0.95,
+        0.88
+       ],
+       "width": 4,
+       "signals": 3,
+       "lift": 0.03
+      },
+      {
+       "type": "settle",
+       "on": [
+        "@ganga"
+       ],
+       "near": [
+        "ganges"
+       ],
+       "n": 60,
+       "t": [
+        2.6,
+        7.4
+       ],
+       "color": [
+        0.45,
+        0.95,
+        0.88
+       ],
+       "width": 0.7,
+       "size": 6
+      }
+     ],
+     "anchors": [
+      "mathura",
+      "varanasi",
+      "taxila"
+     ]
+    },
+    {
+     "year": -770,
+     "label": {
+      "ko": "낙양",
+      "la": "Luoyang",
+      "en": "Luoyang"
+     },
+     "name": {
+      "ko": "춘추시대의 시작",
+      "en": "The Spring and Autumn age"
+     },
+     "pin": [
+      112.45,
+      34.62
+     ],
+     "cam": {
+      "at": [
+       112.8,
+       34.8
+      ],
+      "dist": 0.42,
+      "tilt": 29,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 770년, 주나라가 동쪽의 낙양으로 옮겨 갔다",
+       "en": "In 770 BC, the Zhou moved east to Luoyang"
+      },
+      {
+       "ko": "왕의 힘이 약해지자 제후국들이 서로 겨뤘다",
+       "en": "As the king grew weak, his lords fought for power"
+      }
+     ],
+     "flow": {
+      "huanghe": 1.15,
+      "yangtze": 0.6
+     },
+     "bgm": 3,
+     "turn": {
+      "from": [
+       112.45,
+       34.62
+      ],
+      "t": 2.6,
+      "dur": 2.4,
+      "stagger": 0.5
+     },
+     "actors": [
+      {
+       "type": "march",
+       "path": [
+        [
+         109.4,
+         34.45
+        ],
+        [
+         110.2,
+         34.6
+        ],
+        [
+         111.2,
+         34.72
+        ],
+        [
+         112.4,
+         34.62
+        ]
+       ],
+       "units": [
+        {
+         "icon": "flag",
+         "n": 1,
+         "size": 44,
+         "color": "gold"
+        },
+        {
+         "icon": "chariot",
+         "n": 5,
+         "size": 44,
+         "files": 1,
+         "color": "gold"
+        }
+       ],
+       "t": [
+        0.3,
+        3.4
+       ],
+       "hold": true,
+       "out": 6.6
+      },
+      {
+       "type": "pulse",
+       "at": [
+        112.45,
+        34.62
+       ],
+       "t": [
+        3.2
+       ],
+       "n": 3,
+       "r": 260,
+       "color": [
+        1.0,
+        0.5,
+        0.38
+       ],
+       "gap": 0.6
+      }
+     ],
+     "anchors": [
+      "changan",
+      "qufu",
+      "linzi",
+      "ji",
+      "sanxingdui"
+     ]
+    },
+    {
+     "year": -671,
+     "label": {
+      "ko": "멤피스",
+      "la": "Memphis",
+      "en": "Memphis"
+     },
+     "name": {
+      "ko": "나일까지 온 아시리아",
+      "en": "Assyria on the Nile"
+     },
+     "pin": [
+      31.25,
+      29.85
+     ],
+     "cam": {
+      "at": [
+       37.4,
+       33.4
+      ],
+      "dist": 0.5,
+      "tilt": 28,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 671년, 아시리아군이 멤피스를 점령했다",
+       "en": "In 671 BC, the Assyrian army captured Memphis"
+      },
+      {
+       "ko": "티그리스에서 나일까지 한 제국의 손에 들어갔다",
+       "en": "One empire now reached from the Tigris to the Nile"
+      }
+     ],
+     "flow": {
+      "nile": 1,
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 5,
+     "regions": [
+      {
+       "t": 4.8,
+       "set": {
+        "mesb": [
+         "@eg_low"
+        ]
+       },
+       "from": [
+        32.5,
+        30.9
+       ],
+       "dur": 2.2
+      }
+     ],
+     "actors": [
+      {
+       "type": "march",
+       "path": [
+        [
+         43.0,
+         36.2
+        ],
+        [
+         40.6,
+         36.7
+        ],
+        [
+         38.0,
+         36.4
+        ],
+        [
+         36.7,
+         34.8
+        ],
+        [
+         35.6,
+         32.8
+        ],
+        [
+         34.4,
+         31.2
+        ],
+        [
+         32.6,
+         30.6
+        ],
+        [
+         31.4,
+         29.95
+        ]
+       ],
+       "units": [
+        {
+         "icon": "flag",
+         "n": 1,
+         "size": 46,
+         "color": [
+          0.84,
+          0.62,
+          1.0
+         ]
+        },
+        {
+         "icon": "chariot",
+         "n": 6,
+         "size": 48,
+         "files": 2,
+         "color": [
+          0.84,
+          0.62,
+          1.0
+         ]
+        },
+        {
+         "icon": "infantry",
+         "n": 14,
+         "size": 32,
+         "files": 2,
+         "color": "ivory"
+        }
+       ],
+       "t": [
+        0.1,
+        5.4
+       ],
+       "hold": true
+      },
+      {
+       "type": "pulse",
+       "at": [
+        31.25,
+        29.85
+       ],
+       "t": [
+        5.2
+       ],
+       "n": 2,
+       "r": 200,
+       "color": "crimson"
+      }
+     ],
+     "anchors": [
+      "nineveh",
+      "babylon",
+      "jerusalem",
+      "damascus",
+      "thebes",
+      "sardis",
+      "athens"
+     ]
+    },
+    {
+     "year": -612,
+     "label": {
+      "ko": "니네베",
+      "la": "Nineveh",
+      "en": "Nineveh"
+     },
+     "name": {
+      "ko": "불타는 제국의 수도",
+      "en": "The capital in flames"
+     },
+     "pin": [
+      43.15,
+      36.36
+     ],
+     "cam": {
+      "at": [
+       43.9,
+       35.7
+      ],
+      "dist": 0.27,
+      "tilt": 32,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 612년, 아시리아의 수도 니네베가 불탔다",
+       "en": "In 612 BC, Nineveh, the Assyrian capital, burned"
+      },
+      {
+       "ko": "바빌로니아와 메디아의 연합군이 제국을 무너뜨렸다",
+       "en": "Babylonia and the Medes together brought it down"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 5,
+     "regions": [
+      {
+       "t": 4.0,
+       "set": {
+        "ash": [
+         "@ass_neo"
+        ]
+       },
+       "from": [
+        43.15,
+        36.36
+       ],
+       "dur": 3.6
+      }
+     ],
+     "actors": [
+      {
+       "type": "thrust",
+       "paths": [
+        [
+         [
+          44.4,
+          32.7
+         ],
+         [
+          44.0,
+          33.9
+         ],
+         [
+          43.5,
+          35.1
+         ],
+         [
+          43.2,
+          36.1
+         ]
+        ]
+       ],
+       "color": [
+        0.72,
+        0.7,
+        1.0
+       ],
+       "t": [
+        0.2,
+        2.6
+       ],
+       "width": 16,
+       "out": 6.4
+      },
+      {
+       "type": "thrust",
+       "paths": [
+        [
+         [
+          48.3,
+          34.9
+         ],
+         [
+          46.6,
+          35.4
+         ],
+         [
+          44.8,
+          36.0
+         ],
+         [
+          43.5,
+          36.35
+         ]
+        ]
+       ],
+       "color": [
+        1.0,
+        0.66,
+        0.4
+       ],
+       "t": [
+        0.5,
+        2.9
+       ],
+       "width": 16,
+       "out": 6.4
+      },
+      {
+       "type": "siege",
+       "at": [
+        43.15,
+        36.36
+       ],
+       "t": [
+        2.2,
+        7.0
+       ],
+       "n": 16,
+       "engine": false,
+       "engines": [
+        [
+         110,
+         10
+        ],
+        [
+         -20,
+         110
+        ],
+        [
+         90,
+         70
+        ]
+       ],
+       "shots": 18,
+       "fire": true
+      },
+      {
+       "type": "smoke",
+       "at": [
+        43.15,
+        36.36
+       ],
+       "w": 70,
+       "n": 60,
+       "t": [
+        3.0,
+        8
+       ]
+      },
+      {
+       "type": "barrage",
+       "at": [
+        43.15,
+        36.36
+       ],
+       "w": 30,
+       "h": 22,
+       "n": 26,
+       "t": [
+        3.2,
+        7.2
+       ],
+       "size": 1.1,
+       "snd": "palace_fire"
+      }
+     ],
+     "anchors": [
+      "babylon",
+      "ecbatana",
+      "harran",
+      "susa"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meeting",
+   "dur": 63.37,
+   "intro": 3.2,
+   "act": {
+    "ko": "제10장",
+    "en": "Chapter 10"
+   },
+   "title": {
+    "ko": "이어진 네 강",
+    "en": "Four Rivers Joined"
+   },
+   "range": {
+    "ko": "기원전 586 — 500년",
+    "en": "586 — 500 BC"
+   },
+   "gold": 0.45,
+   "beats": [
+    {
+     "year": -586,
+     "label": {
+      "ko": "예루살렘",
+      "la": "Jerusalem",
+      "en": "Jerusalem"
+     },
+     "name": {
+      "ko": "바빌론으로 끌려간 사람들",
+      "en": "Exile to Babylon"
+     },
+     "pin": [
+      35.23,
+      31.78
+     ],
+     "cam": {
+      "at": [
+       39.8,
+       33.2
+      ],
+      "dist": 0.36,
+      "tilt": 30,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 586년, 바빌로니아가 예루살렘을 함락했다",
+       "en": "In 586 BC, Babylonia captured Jerusalem"
+      },
+      {
+       "ko": "성전은 불탔고 많은 사람이 바빌론으로 끌려갔다",
+       "en": "The Temple burned, and many were taken to Babylon"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 3,
+     "look": {
+      "sat": 0.8
+     },
+     "actors": [
+      {
+       "type": "smoke",
+       "at": [
+        35.23,
+        31.78
+       ],
+       "w": 50,
+       "n": 40,
+       "t": [
+        0.4,
+        7
+       ]
+      },
+      {
+       "type": "march",
+       "path": [
+        [
+         35.4,
+         31.9
+        ],
+        [
+         36.3,
+         33.5
+        ],
+        [
+         37.2,
+         35.6
+        ],
+        [
+         39.2,
+         35.7
+        ],
+        [
+         41.0,
+         34.4
+        ],
+        [
+         42.8,
+         33.3
+        ],
+        [
+         44.2,
+         32.6
+        ]
+       ],
+       "units": [
+        {
+         "icon": "infantry",
+         "n": 18,
+         "size": 28,
+         "files": 2,
+         "color": "ivory"
+        }
+       ],
+       "t": [
+        1.6,
+        7.8
+       ],
+       "hold": true
+      }
+     ],
+     "anchors": [
+      "giza",
+      "babylon",
+      "damascus",
+      "tyre",
+      "susa"
+     ]
+    },
+    {
+     "year": -551,
+     "label": {
+      "ko": "곡부",
+      "la": "Qufu",
+      "en": "Qufu"
+     },
+     "name": {
+      "ko": "공자의 탄생",
+      "en": "The birth of Confucius"
+     },
+     "pin": [
+      116.99,
+      35.6
+     ],
+     "cam": {
+      "at": [
+       115.6,
+       35.4
+      ],
+      "dist": 0.33,
+      "tilt": 30,
+      "hd": -3
+     },
+     "captions": [
+      {
+       "ko": "기원전 551년, 노나라 곡부에서 공자가 태어났다",
+       "en": "In 551 BC, Confucius was born at Qufu in Lu"
+      },
+      {
+       "ko": "제후들이 다투던 때, 그는 예와 인을 가르쳤다",
+       "en": "In a time of warring lords, he taught humane conduct"
+      }
+     ],
+     "flow": {
+      "huanghe": 1.1,
+      "yangtze": 0.6
+     },
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "spot",
+       "at": [
+        116.99,
+        35.6
+       ],
+       "r": 36,
+       "t": [
+        0.4,
+        8
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        116.99,
+        35.6
+       ],
+       "t": [
+        0.9
+       ],
+       "n": 5,
+       "r": 340,
+       "color": [
+        0.98,
+        0.8,
+        0.42
+       ],
+       "gap": 0.8,
+       "d": 3
+      }
+     ],
+     "anchors": [
+      "luoyang",
+      "linzi",
+      "ji",
+      "ying",
+      "yong"
+     ]
+    },
+    {
+     "year": -539,
+     "label": {
+      "ko": "바빌론",
+      "la": "Babylon",
+      "en": "Babylon"
+     },
+     "name": {
+      "ko": "키루스의 입성",
+      "en": "Cyrus enters the city"
+     },
+     "pin": [
+      44.42,
+      32.54
+     ],
+     "cam": {
+      "at": [
+       47.4,
+       33.2
+      ],
+      "dist": 0.4,
+      "tilt": 29,
+      "hd": 2
+     },
+     "captions": [
+      {
+       "ko": "기원전 539년, 페르시아의 키루스가 바빌론에 들어섰다",
+       "en": "In 539 BC, Cyrus of Persia entered Babylon"
+      },
+      {
+       "ko": "메소포타미아는 페르시아 제국의 땅이 됐다",
+       "en": "Mesopotamia became part of the Persian Empire"
+      }
+     ],
+     "flow": {
+      "euphrates": 1,
+      "tigris": 1
+     },
+     "bgm": 4,
+     "turn": {
+      "from": [
+       53,
+       30.2
+      ],
+      "t": 1.4,
+      "dur": 4.2,
+      "stagger": 0
+     },
+     "actors": [
+      {
+       "type": "march",
+       "path": [
+        [
+         52.6,
+         30.4
+        ],
+        [
+         50.4,
+         31.5
+        ],
+        [
+         48.4,
+         32.3
+        ],
+        [
+         46.6,
+         33.1
+        ],
+        [
+         45.2,
+         33.1
+        ],
+        [
+         44.5,
+         32.65
+        ]
+       ],
+       "units": [
+        {
+         "icon": "flag",
+         "n": 1,
+         "size": 48,
+         "color": [
+          1.0,
+          0.66,
+          0.36
+         ]
+        },
+        {
+         "icon": "infantry",
+         "n": 20,
+         "size": 34,
+         "files": 2,
+         "color": [
+          1.0,
+          0.78,
+          0.5
+         ]
+        }
+       ],
+       "t": [
+        0.2,
+        5.6
+       ],
+       "hold": true
+      },
+      {
+       "type": "pulse",
+       "at": [
+        44.42,
+        32.54
+       ],
+       "t": [
+        5.4
+       ],
+       "n": 2,
+       "r": 220,
+       "color": [
+        1,
+        0.68,
+        0.34
+       ]
+      }
+     ],
+     "anchors": [
+      "susa",
+      "ecbatana",
+      "jerusalem",
+      "damascus",
+      "ur"
+     ]
+    },
+    {
+     "year": -525,
+     "label": {
+      "ko": "멤피스",
+      "la": "Memphis",
+      "en": "Memphis"
+     },
+     "name": {
+      "ko": "이집트를 삼킨 페르시아",
+      "en": "Persia takes Egypt"
+     },
+     "pin": [
+      31.25,
+      29.85
+     ],
+     "cam": {
+      "at": [
+       33.6,
+       30.6
+      ],
+      "dist": 0.34,
+      "tilt": 30,
+      "hd": -2
+     },
+     "captions": [
+      {
+       "ko": "기원전 525년, 페르시아가 이집트를 정복했다",
+       "en": "In 525 BC, Persia conquered Egypt"
+      },
+      {
+       "ko": "2,500년 넘게 이어진 파라오의 땅이 속주가 됐다",
+       "en": "The land of the pharaohs became a Persian province"
+      }
+     ],
+     "flow": {
+      "nile": 1.15
+     },
+     "bgm": 4,
+     "turn": {
+      "from": [
+       34.3,
+       31.2
+      ],
+      "t": 1.8,
+      "dur": 3.6,
+      "stagger": 0
+     },
+     "actors": [
+      {
+       "type": "thrust",
+       "paths": [
+        [
+         [
+          36.2,
+          33.6
+         ],
+         [
+          35.0,
+          31.9
+         ],
+         [
+          33.6,
+          31.1
+         ],
+         [
+          32.3,
+          30.7
+         ],
+         [
+          31.4,
+          30.0
+         ]
+        ]
+       ],
+       "color": [
+        1.0,
+        0.66,
+        0.36
+       ],
+       "t": [
+        0.3,
+        3.4
+       ],
+       "width": 18,
+       "out": 7.2
+      },
+      {
+       "type": "pulse",
+       "at": [
+        31.25,
+        29.85
+       ],
+       "t": [
+        3.4
+       ],
+       "n": 2,
+       "r": 220,
+       "color": [
+        1,
+        0.68,
+        0.34
+       ]
+      }
+     ],
+     "anchors": [
+      "thebes",
+      "jerusalem",
+      "damascus",
+      "athens",
+      "sais"
+     ]
+    },
+    {
+     "year": -518,
+     "label": {
+      "ko": "페르세폴리스",
+      "la": "Persepolis",
+      "en": "Persepolis"
+     },
+     "name": {
+      "ko": "세 강을 품은 제국",
+      "en": "An empire of three rivers"
+     },
+     "pin": [
+      52.89,
+      29.93
+     ],
+     "cam": {
+      "at": [
+       50.5,
+       31.2
+      ],
+      "dist": 0.84,
+      "tilt": 25,
+      "hd": 0
+     },
+     "captions": [
+      {
+       "ko": "기원전 518년 무렵, 다리우스가 인더스까지 손에 넣었다",
+       "en": "Around 518 BC, Darius reached the Indus"
+      },
+      {
+       "ko": "나일, 티그리스, 인더스가 한 제국 안에서 만났다",
+       "en": "Nile, Tigris and Indus met within one empire"
+      }
+     ],
+     "flow": {
+      "nile": 1.3,
+      "euphrates": 1.3,
+      "tigris": 1.3,
+      "indus": 1.3
+     },
+     "bgm": 5,
+     "w": 1.12,
+     "turn": {
+      "from": [
+       55,
+       31
+      ],
+      "t": 0.8,
+      "dur": 3.2,
+      "stagger": 0
+     },
+     "actors": [
+      {
+       "type": "chain",
+       "links": [
+        {
+         "from": [
+          52.89,
+          29.93
+         ],
+         "to": [
+          44.42,
+          32.54
+         ],
+         "t": 1.8,
+         "d": 1.3,
+         "color": [
+          1.0,
+          0.76,
+          0.42
+         ],
+         "r": 150,
+         "lift": 0.16
+        },
+        {
+         "from": [
+          52.89,
+          29.93
+         ],
+         "to": [
+          31.25,
+          29.85
+         ],
+         "t": 2.5,
+         "d": 1.3,
+         "color": [
+          1.0,
+          0.76,
+          0.42
+         ],
+         "r": 150,
+         "lift": 0.16
+        },
+        {
+         "from": [
+          52.89,
+          29.93
+         ],
+         "to": [
+          69.5,
+          28.4
+         ],
+         "t": 3.2,
+         "d": 1.3,
+         "color": [
+          1.0,
+          0.76,
+          0.42
+         ],
+         "r": 150,
+         "lift": 0.16
+        }
+       ],
+       "t": [
+        1.8,
+        8
+       ],
+       "width": 5,
+       "signals": 2
+      }
+     ],
+     "anchors": [
+      "babylon",
+      "memphis",
+      "athens",
+      "jerusalem",
+      "taxila",
+      "sardis",
+      "bactra"
+     ]
+    },
+    {
+     "year": -500,
+     "pin": [
+      74,
+      31
+     ],
+     "cam": {
+      "at": [
+       75,
+       30.5
+      ],
+      "dist": 1.18,
+      "tilt": 20,
+      "hd": 0,
+      "drift": [
+       -2,
+       0.2,
+       1.04,
+       0,
+       2
+      ]
+     },
+     "captions": [
+      [
+       0.3,
+       3.0,
+       {
+        "ko": "기원전 500년, 공자와 붓다의 시대가 열리고 있었다",
+        "en": "By 500 BC, the age of Confucius and the Buddha had come"
+       }
+      ],
+      [
+       8.0,
+       11.2,
+       {
+        "ko": "네 강이 남긴 도시와 글자는 지금도 이어진다",
+        "en": "The cities and scripts of four rivers live on today"
+       }
+      ]
+     ],
+     "flow": {
+      "nile": 1.3,
+      "euphrates": 1.3,
+      "tigris": 1.3,
+      "indus": 1.3,
+      "huanghe": 1.3,
+      "ganges": 0.7
+     },
+     "bgm": 4,
+     "w": 1.42,
+     "len": 11.6,
+     "regions_text": [
+      {
+       "t": 3.4,
+       "until": 5.0,
+       "text": {
+        "ko": "페르시아 제국",
+        "en": "Persian Empire"
+       },
+       "at": [
+        56,
+        33.5
+       ]
+      },
+      {
+       "t": 5.0,
+       "until": 6.5,
+       "text": {
+        "ko": "갠지스의 열여섯 나라",
+        "en": "Sixteen realms of the Ganges"
+       },
+       "at": [
+        80,
+        22.0
+       ]
+      },
+      {
+       "t": 6.5,
+       "until": 8.0,
+       "text": {
+        "ko": "춘추시대의 제후국",
+        "en": "States of the Spring and Autumn"
+       },
+       "at": [
+        113,
+        30.2
+       ]
+      }
+     ],
+     "actors": [
+      {
+       "type": "pulse",
+       "at": [
+        31.2,
+        29.8
+       ],
+       "t": [
+        8.2
+       ],
+       "n": 2,
+       "r": 150,
+       "color": [
+        0.98,
+        0.8,
+        0.42
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        44.4,
+        32.5
+       ],
+       "t": [
+        8.5
+       ],
+       "n": 2,
+       "r": 150,
+       "color": [
+        0.72,
+        0.7,
+        1.0
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        72.9,
+        30.6
+       ],
+       "t": [
+        8.8
+       ],
+       "n": 2,
+       "r": 150,
+       "color": [
+        0.45,
+        0.95,
+        0.88
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        112.5,
+        34.6
+       ],
+       "t": [
+        9.1
+       ],
+       "n": 2,
+       "r": 150,
+       "color": [
+        1.0,
+        0.5,
+        0.38
+       ]
+      }
+     ],
+     "anchors": [
+      "thebes",
+      "athens",
+      "jerusalem",
+      "persepolis",
+      "varanasi",
+      "luoyang"
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "dur": 8.4,
+  "title": {
+   "ko": "네 강이 문명을 낳았다",
+   "en": "Four Rivers, One Story"
+  },
+  "sub": "usannote.com · @usannote",
+  "camera": [
+   [
+    0,
+    73,
+    30.8,
+    1.24,
+    18,
+    0
+   ],
+   [
+    8.4,
+    62,
+    31,
+    1.55,
+    14,
+    0
+   ]
+  ]
+ },
+ "polities": [
+  {
+   "area": "@eg_up",
+   "state": "egy",
+   "from": -3600,
+   "to": -3100
+  },
+  {
+   "area": "@eg_low",
+   "state": "egyb",
+   "from": -3600,
+   "to": -3100
+  },
+  {
+   "area": [
+    "@eg_up",
+    "@eg_low"
+   ],
+   "state": "egy",
+   "from": -3100,
+   "to": -1550
+  },
+  {
+   "area": "@kerma",
+   "state": "kush",
+   "from": -2500,
+   "to": -1500
+  },
+  {
+   "area": "@nub_low",
+   "state": "egy",
+   "from": -1950,
+   "to": -1650
+  },
+  {
+   "area": [
+    "@eg_wide"
+   ],
+   "state": "egy",
+   "from": -1550,
+   "to": -525
+  },
+  {
+   "area": "@eg_nubia",
+   "state": "egy",
+   "from": -1500,
+   "to": -1070
+  },
+  {
+   "area": "@eg_nubia",
+   "state": "kush",
+   "from": -900
+  },
+  {
+   "area": "@sumer",
+   "state": "mes",
+   "from": -4000,
+   "to": -2334
+  },
+  {
+   "area": "@akkadland",
+   "state": "mes",
+   "from": -2900,
+   "to": -2334
+  },
+  {
+   "area": "@elam",
+   "state": "elam",
+   "from": -3100,
+   "to": -539
+  },
+  {
+   "area": "@akkad",
+   "state": "mes",
+   "from": -2334,
+   "to": -2154
+  },
+  {
+   "area": "@sumer",
+   "state": "mes",
+   "from": -2154,
+   "to": -2112
+  },
+  {
+   "area": "@ur3",
+   "state": "mes",
+   "from": -2112,
+   "to": -2004
+  },
+  {
+   "area": [
+    "@sumer",
+    "@akkadland"
+   ],
+   "state": "mes",
+   "from": -2004,
+   "to": -1755
+  },
+  {
+   "area": "@ass_mid",
+   "state": "mesb",
+   "from": -2000,
+   "to": -1755
+  },
+  {
+   "area": "@hammurabi",
+   "state": "mes",
+   "from": -1755,
+   "to": -1700
+  },
+  {
+   "area": [
+    "@sumer",
+    "@akkadland"
+   ],
+   "state": "mes",
+   "from": -1700,
+   "to": -1590
+  },
+  {
+   "area": "@kassite",
+   "state": "mes",
+   "from": -1590,
+   "to": -911
+  },
+  {
+   "area": "@hit_core",
+   "state": "hit",
+   "from": -1650,
+   "to": -1400
+  },
+  {
+   "area": "@hittite",
+   "state": "hit",
+   "from": -1400,
+   "to": -1189
+  },
+  {
+   "area": "@mitanni",
+   "state": "mit",
+   "from": -1500,
+   "to": -1335
+  },
+  {
+   "area": "@ass_mid",
+   "state": "mesb",
+   "from": -1360,
+   "to": -911
+  },
+  {
+   "area": "@levant_eg",
+   "state": "egy",
+   "from": -1457,
+   "to": -1150
+  },
+  {
+   "area": "@hittite",
+   "state": "hit",
+   "from": -1300,
+   "to": -1189
+  },
+  {
+   "area": "@ass_mid",
+   "state": "mesb",
+   "from": -1335,
+   "to": -911
+  },
+  {
+   "area": "@phoenicia",
+   "state": "lev",
+   "from": -1150,
+   "to": -586
+  },
+  {
+   "area": "@israel",
+   "state": "levb",
+   "from": -1000,
+   "to": -586
+  },
+  {
+   "area": [
+    "@kassite"
+   ],
+   "state": "mes",
+   "from": -911,
+   "to": -700
+  },
+  {
+   "area": "@ass_900",
+   "state": "mesb",
+   "from": -911,
+   "to": -700
+  },
+  {
+   "area": "@ass_neo",
+   "state": "mesb",
+   "from": -700,
+   "to": -611
+  },
+  {
+   "area": "@lydia",
+   "state": "lyd",
+   "from": -680,
+   "to": -546
+  },
+  {
+   "area": "@media",
+   "state": "med",
+   "from": -611,
+   "to": -550
+  },
+  {
+   "area": "@neobab",
+   "state": "mes",
+   "from": -611,
+   "to": -539
+  },
+  {
+   "area": [
+    "@media",
+    "@elam"
+   ],
+   "state": "per",
+   "from": -550,
+   "to": -539
+  },
+  {
+   "area": "@minoan",
+   "state": "aeg",
+   "from": -2000,
+   "to": -1450
+  },
+  {
+   "area": "@mycenae",
+   "state": "aeg",
+   "from": -1600,
+   "to": -1200
+  },
+  {
+   "area": "@minoan",
+   "state": "aeg",
+   "from": -1450,
+   "to": -1200
+  },
+  {
+   "area": [
+    "@mycenae",
+    "@minoan"
+   ],
+   "state": "aeg",
+   "from": -800
+  },
+  {
+   "area": "@cyrus",
+   "state": "per",
+   "from": -539
+  },
+  {
+   "area": [
+    "@eg_wide"
+   ],
+   "state": "per",
+   "from": -525
+  },
+  {
+   "area": "@persia",
+   "state": "per",
+   "from": -518
+  },
+  {
+   "area": "@ind_early",
+   "state": "ind",
+   "from": -3300,
+   "to": -2600
+  },
+  {
+   "area": "@ind_mature",
+   "state": "ind",
+   "from": -2600,
+   "to": -1900
+  },
+  {
+   "area": [
+    "@ind_late_e",
+    "@ind_late_w"
+   ],
+   "state": "indf",
+   "from": -1900,
+   "to": -1300
+  },
+  {
+   "area": "@vedic",
+   "state": "ved",
+   "from": -1300,
+   "to": -1000
+  },
+  {
+   "area": [
+    "@vedic",
+    "@ganga"
+   ],
+   "state": "ved",
+   "from": -1000,
+   "to": -600
+  },
+  {
+   "area": "@maha",
+   "state": "ved",
+   "from": -600
+  },
+  {
+   "area": "@yangshao",
+   "state": "chi",
+   "from": -4000,
+   "to": -2900
+  },
+  {
+   "area": "@liangzhu",
+   "state": "yaz",
+   "from": -3300,
+   "to": -2300
+  },
+  {
+   "area": "@longshan",
+   "state": "chi",
+   "from": -2900,
+   "to": -1900
+  },
+  {
+   "area": "@erlitou",
+   "state": "chi",
+   "from": -1900,
+   "to": -1600
+  },
+  {
+   "area": "@shang_a",
+   "state": "chi",
+   "from": -1600,
+   "to": -1300
+  },
+  {
+   "area": "@shang_b",
+   "state": "chi",
+   "from": -1300,
+   "to": -1046
+  },
+  {
+   "area": "@zhou_home",
+   "state": "zhou",
+   "from": -1100,
+   "to": -1046
+  },
+  {
+   "area": "@zhou",
+   "state": "zhou",
+   "from": -1046,
+   "to": -770
+  },
+  {
+   "area": [
+    "@qin",
+    "@jin",
+    "@qi",
+    "@lu",
+    "@chu",
+    "@yan",
+    "@wu"
+   ],
+   "state": "cst",
+   "from": -770
+  }
+ ],
+ "cities": {
+  "ur": {
+   "ko": "우르",
+   "la": "Ur",
+   "at": [
+    46.1,
+    30.96
+   ],
+   "rank": 1,
+   "from": -3800
+  },
+  "uruk": {
+   "ko": "우루크",
+   "la": "Uruk",
+   "at": [
+    45.64,
+    31.32
+   ],
+   "rank": 1,
+   "from": -4000
+  },
+  "babylon": {
+   "ko": "바빌론",
+   "la": "Babylon",
+   "at": [
+    44.42,
+    32.54
+   ],
+   "rank": 1,
+   "from": -2300
+  },
+  "nineveh": {
+   "ko": "니네베",
+   "la": "Nineveh",
+   "at": [
+    43.15,
+    36.36
+   ],
+   "rank": 1,
+   "from": -6000,
+   "to": -611
+  },
+  "eridu": {
+   "ko": "에리두",
+   "la": "Eridu",
+   "at": [
+    46.0,
+    30.82
+   ],
+   "rank": 2,
+   "from": -5000,
+   "to": -2000
+  },
+  "nippur": {
+   "ko": "니푸르",
+   "la": "Nippur",
+   "at": [
+    45.23,
+    32.13
+   ],
+   "rank": 1.6,
+   "from": -4500
+  },
+  "kish": {
+   "ko": "키시",
+   "la": "Kish",
+   "at": [
+    44.6,
+    32.55
+   ],
+   "rank": 1.8,
+   "from": -3100
+  },
+  "lagash": {
+   "ko": "라가시",
+   "la": "Lagash",
+   "at": [
+    46.41,
+    31.41
+   ],
+   "rank": 1.7,
+   "from": -2900,
+   "to": -1700
+  },
+  "sippar": {
+   "ko": "시파르",
+   "la": "Sippar",
+   "at": [
+    44.25,
+    33.06
+   ],
+   "rank": 1.9,
+   "from": -3000
+  },
+  "eshnunna": {
+   "ko": "에슈눈나",
+   "la": "Eshnunna",
+   "at": [
+    44.73,
+    33.48
+   ],
+   "rank": 1.8,
+   "from": -3000,
+   "to": -1700
+  },
+  "assur": {
+   "ko": "아수르",
+   "la": "Assur",
+   "at": [
+    43.26,
+    35.46
+   ],
+   "rank": 1.4,
+   "from": -2600,
+   "to": -613
+  },
+  "mari": {
+   "ko": "마리",
+   "la": "Mari",
+   "at": [
+    40.89,
+    34.55
+   ],
+   "rank": 1.5,
+   "from": -2900,
+   "to": -1759
+  },
+  "nagar": {
+   "ko": "나가르",
+   "la": "Nagar",
+   "at": [
+    41.06,
+    36.67
+   ],
+   "rank": 1.7,
+   "from": -3800,
+   "to": -1300
+  },
+  "nimrud": {
+   "ko": "칼후",
+   "la": "Kalhu",
+   "at": [
+    43.33,
+    36.1
+   ],
+   "rank": 1.9,
+   "from": -1280,
+   "to": -611
+  },
+  "harran": {
+   "ko": "하란",
+   "la": "Harran",
+   "at": [
+    39.03,
+    36.86
+   ],
+   "rank": 1.7,
+   "from": -2500
+  },
+  "susa": {
+   "ko": "수사",
+   "la": "Susa",
+   "at": [
+    48.26,
+    32.19
+   ],
+   "rank": 1.4,
+   "from": -4200
+  },
+  "anshan": {
+   "ko": "안샨",
+   "la": "Anshan",
+   "at": [
+    52.4,
+    30.0
+   ],
+   "rank": 1.8,
+   "from": -3000,
+   "to": -1000
+  },
+  "ecbatana": {
+   "ko": "엑바타나",
+   "la": "Ecbatana",
+   "at": [
+    48.52,
+    34.8
+   ],
+   "rank": 1.4,
+   "from": -700
+  },
+  "persepolis": {
+   "ko": "페르세폴리스",
+   "la": "Persepolis",
+   "at": [
+    52.89,
+    29.93
+   ],
+   "rank": 1.2,
+   "from": -518
+  },
+  "dilmun": {
+   "ko": "딜문",
+   "la": "Dilmun",
+   "at": [
+    50.52,
+    26.23
+   ],
+   "rank": 1.5,
+   "from": -2400,
+   "to": -600
+  },
+  "ummannar": {
+   "ko": "움알나르",
+   "la": "Umm al-Nar",
+   "at": [
+    54.5,
+    24.44
+   ],
+   "rank": 2,
+   "from": -2600,
+   "to": -2000
+  },
+  "shahr": {
+   "ko": "샤흐리속타",
+   "la": "Shahr-i Sokhta",
+   "at": [
+    61.33,
+    30.59
+   ],
+   "rank": 1.8,
+   "from": -3200,
+   "to": -1800
+  },
+  "jiroft": {
+   "ko": "지로프트",
+   "la": "Jiroft",
+   "at": [
+    57.75,
+    28.6
+   ],
+   "rank": 2,
+   "from": -2800,
+   "to": -2200
+  },
+  "gonur": {
+   "ko": "고누르테페",
+   "la": "Gonur Tepe",
+   "at": [
+    62.04,
+    38.21
+   ],
+   "rank": 1.9,
+   "from": -2300,
+   "to": -1600
+  },
+  "bactra": {
+   "ko": "박트라",
+   "la": "Bactra",
+   "at": [
+    66.9,
+    36.76
+   ],
+   "rank": 1.6,
+   "from": -600
+  },
+  "samarkand": {
+   "ko": "마라칸다",
+   "la": "Maracanda",
+   "at": [
+    66.98,
+    39.67
+   ],
+   "rank": 1.7,
+   "from": -600
+  },
+  "jerusalem": {
+   "ko": "예루살렘",
+   "la": "Jerusalem",
+   "at": [
+    35.23,
+    31.78
+   ],
+   "rank": 1,
+   "from": -1900
+  },
+  "damascus": {
+   "ko": "다마스쿠스",
+   "la": "Damascus",
+   "at": [
+    36.3,
+    33.51
+   ],
+   "rank": 1,
+   "from": -1500
+  },
+  "jericho": {
+   "ko": "예리코",
+   "la": "Jericho",
+   "at": [
+    35.44,
+    31.87
+   ],
+   "rank": 1.5,
+   "from": -8000,
+   "to": -1550
+  },
+  "byblos": {
+   "ko": "비블로스",
+   "la": "Byblos",
+   "at": [
+    35.65,
+    34.12
+   ],
+   "rank": 1.4,
+   "from": -3000
+  },
+  "tyre": {
+   "ko": "티레",
+   "la": "Tyre",
+   "at": [
+    35.2,
+    33.27
+   ],
+   "rank": 1.5,
+   "from": -2700
+  },
+  "ugarit": {
+   "ko": "우가리트",
+   "la": "Ugarit",
+   "at": [
+    35.78,
+    35.6
+   ],
+   "rank": 1.4,
+   "from": -1900,
+   "to": -1189
+  },
+  "megiddo": {
+   "ko": "므깃도",
+   "la": "Megiddo",
+   "at": [
+    35.18,
+    32.58
+   ],
+   "rank": 1.8,
+   "from": -3000,
+   "to": -600
+  },
+  "gaza": {
+   "ko": "가자",
+   "la": "Gaza",
+   "at": [
+    34.46,
+    31.5
+   ],
+   "rank": 1.7,
+   "from": -1500
+  },
+  "hazor": {
+   "ko": "하조르",
+   "la": "Hazor",
+   "at": [
+    35.57,
+    33.02
+   ],
+   "rank": 2.1,
+   "from": -2700,
+   "to": -732
+  },
+  "aleppo": {
+   "ko": "알레포",
+   "la": "Aleppo",
+   "at": [
+    37.16,
+    36.2
+   ],
+   "rank": 1.6,
+   "from": -2400
+  },
+  "ebla": {
+   "ko": "에블라",
+   "la": "Ebla",
+   "at": [
+    36.8,
+    35.8
+   ],
+   "rank": 1.5,
+   "from": -3000,
+   "to": -1600
+  },
+  "qadesh": {
+   "ko": "카데시",
+   "la": "Kadesh",
+   "at": [
+    36.52,
+    34.56
+   ],
+   "rank": 1.8,
+   "from": -2000,
+   "to": -1190
+  },
+  "tadmor": {
+   "ko": "타드모르",
+   "la": "Tadmor",
+   "at": [
+    38.27,
+    34.55
+   ],
+   "rank": 1.9,
+   "from": -1900
+  },
+  "carchemish": {
+   "ko": "카르케미시",
+   "la": "Carchemish",
+   "at": [
+    38.01,
+    36.83
+   ],
+   "rank": 1.7,
+   "from": -2500,
+   "to": -600
+  },
+  "hattusa": {
+   "ko": "하투사",
+   "la": "Hattusa",
+   "at": [
+    34.62,
+    40.02
+   ],
+   "rank": 1.2,
+   "from": -2000,
+   "to": -1189
+  },
+  "troy": {
+   "ko": "트로이",
+   "la": "Troy",
+   "at": [
+    26.24,
+    39.96
+   ],
+   "rank": 1.3,
+   "from": -3000
+  },
+  "kanesh": {
+   "ko": "카네시",
+   "la": "Kanesh",
+   "at": [
+    35.64,
+    38.85
+   ],
+   "rank": 1.7,
+   "from": -2000,
+   "to": -1200
+  },
+  "sardis": {
+   "ko": "사르디스",
+   "la": "Sardis",
+   "at": [
+    28.04,
+    38.49
+   ],
+   "rank": 1.4,
+   "from": -700
+  },
+  "miletus": {
+   "ko": "밀레토스",
+   "la": "Miletus",
+   "at": [
+    27.28,
+    37.53
+   ],
+   "rank": 1.8,
+   "from": -1400
+  },
+  "gordion": {
+   "ko": "고르디온",
+   "la": "Gordion",
+   "at": [
+    31.99,
+    39.65
+   ],
+   "rank": 1.6,
+   "from": -900
+  },
+  "tushpa": {
+   "ko": "투슈파",
+   "la": "Tushpa",
+   "at": [
+    43.34,
+    38.5
+   ],
+   "rank": 1.7,
+   "from": -840,
+   "to": -600
+  },
+  "tarsus": {
+   "ko": "타르수스",
+   "la": "Tarsus",
+   "at": [
+    34.9,
+    36.92
+   ],
+   "rank": 2,
+   "from": -2500
+  },
+  "mycenae": {
+   "ko": "미케네",
+   "la": "Mycenae",
+   "at": [
+    22.76,
+    37.73
+   ],
+   "rank": 1,
+   "from": -1650
+  },
+  "knossos": {
+   "ko": "크노소스",
+   "la": "Knossos",
+   "at": [
+    25.16,
+    35.3
+   ],
+   "rank": 1.3,
+   "from": -1950
+  },
+  "athens": {
+   "ko": "아테네",
+   "la": "Athens",
+   "at": [
+    23.73,
+    37.97
+   ],
+   "rank": 1,
+   "from": -1400
+  },
+  "sparta": {
+   "ko": "스파르타",
+   "la": "Sparta",
+   "at": [
+    22.43,
+    37.08
+   ],
+   "rank": 1.6,
+   "from": -900
+  },
+  "pylos": {
+   "ko": "필로스",
+   "la": "Pylos",
+   "at": [
+    21.69,
+    37.03
+   ],
+   "rank": 1.8,
+   "from": -1600,
+   "to": -1180
+  },
+  "thera": {
+   "ko": "테라",
+   "la": "Thera",
+   "at": [
+    25.43,
+    36.4
+   ],
+   "rank": 1.8,
+   "from": -2000,
+   "to": -1599
+  },
+  "enkomi": {
+   "ko": "엔코미",
+   "la": "Enkomi",
+   "at": [
+    33.89,
+    35.16
+   ],
+   "rank": 1.8,
+   "from": -1650,
+   "to": -1050
+  },
+  "phaistos": {
+   "ko": "파이스토스",
+   "la": "Phaistos",
+   "at": [
+    24.81,
+    35.05
+   ],
+   "rank": 2.2,
+   "from": -1950,
+   "to": -1200
+  },
+  "byzantion": {
+   "ko": "비잔티온",
+   "la": "Byzantion",
+   "at": [
+    28.98,
+    41.01
+   ],
+   "rank": 1.6,
+   "from": -657
+  },
+  "memphis": {
+   "ko": "멤피스",
+   "la": "Memphis",
+   "at": [
+    31.25,
+    29.85
+   ],
+   "rank": 1,
+   "from": -3100
+  },
+  "giza": {
+   "ko": "기자",
+   "la": "Giza",
+   "at": [
+    31.13,
+    29.98
+   ],
+   "rank": 1.3,
+   "from": -2600
+  },
+  "thebes": {
+   "ko": "테베",
+   "la": "Thebes",
+   "at": [
+    32.64,
+    25.72
+   ],
+   "rank": 1,
+   "from": -2500
+  },
+  "hierakonpolis": {
+   "ko": "히에라콘폴리스",
+   "la": "Hierakonpolis",
+   "at": [
+    32.78,
+    25.1
+   ],
+   "rank": 1.5,
+   "from": -3800,
+   "to": -2600
+  },
+  "abydos": {
+   "ko": "아비도스",
+   "la": "Abydos",
+   "at": [
+    31.92,
+    26.19
+   ],
+   "rank": 1.5,
+   "from": -3600
+  },
+  "naqada": {
+   "ko": "나카다",
+   "la": "Naqada",
+   "at": [
+    32.72,
+    25.9
+   ],
+   "rank": 1.8,
+   "from": -4000,
+   "to": -2900
+  },
+  "elephantine": {
+   "ko": "엘레판티네",
+   "la": "Elephantine",
+   "at": [
+    32.89,
+    24.09
+   ],
+   "rank": 1.5,
+   "from": -3100
+  },
+  "buto": {
+   "ko": "부토",
+   "la": "Buto",
+   "at": [
+    30.74,
+    31.2
+   ],
+   "rank": 1.7,
+   "from": -3800
+  },
+  "avaris": {
+   "ko": "아바리스",
+   "la": "Avaris",
+   "at": [
+    31.82,
+    30.79
+   ],
+   "rank": 1.8,
+   "from": -1900,
+   "to": -1500
+  },
+  "piramesse": {
+   "ko": "피람세스",
+   "la": "Pi-Ramesses",
+   "at": [
+    31.84,
+    30.8
+   ],
+   "rank": 1.5,
+   "from": -1290,
+   "to": -1070
+  },
+  "tanis": {
+   "ko": "타니스",
+   "la": "Tanis",
+   "at": [
+    31.88,
+    30.98
+   ],
+   "rank": 1.8,
+   "from": -1070
+  },
+  "amarna": {
+   "ko": "아마르나",
+   "la": "Amarna",
+   "at": [
+    30.9,
+    27.65
+   ],
+   "rank": 1.8,
+   "from": -1352,
+   "to": -1330
+  },
+  "hermopolis": {
+   "ko": "헤르모폴리스",
+   "la": "Hermopolis",
+   "at": [
+    30.8,
+    27.78
+   ],
+   "rank": 1.8,
+   "from": -3000
+  },
+  "asyut": {
+   "ko": "아시우트",
+   "la": "Asyut",
+   "at": [
+    31.17,
+    27.18
+   ],
+   "rank": 1.9,
+   "from": -2500
+  },
+  "faiyum": {
+   "ko": "파이윰",
+   "la": "Faiyum",
+   "at": [
+    30.6,
+    29.31
+   ],
+   "rank": 1.9,
+   "from": -2000
+  },
+  "sais": {
+   "ko": "사이스",
+   "la": "Sais",
+   "at": [
+    30.77,
+    30.96
+   ],
+   "rank": 2,
+   "from": -700
+  },
+  "buhen": {
+   "ko": "부헨",
+   "la": "Buhen",
+   "at": [
+    31.28,
+    21.92
+   ],
+   "rank": 1.7,
+   "from": -2500,
+   "to": -1100
+  },
+  "kerma": {
+   "ko": "케르마",
+   "la": "Kerma",
+   "at": [
+    30.41,
+    19.6
+   ],
+   "rank": 1.5,
+   "from": -2500,
+   "to": -1500
+  },
+  "napata": {
+   "ko": "나파타",
+   "la": "Napata",
+   "at": [
+    31.83,
+    18.53
+   ],
+   "rank": 1.5,
+   "from": -1450
+  },
+  "meroe": {
+   "ko": "메로에",
+   "la": "Meroe",
+   "at": [
+    33.75,
+    16.94
+   ],
+   "rank": 1.7,
+   "from": -800
+  },
+  "alexandria": {
+   "ko": "알렉산드리아",
+   "la": "Alexandria",
+   "at": [
+    29.92,
+    31.2
+   ],
+   "rank": 1,
+   "from": -331
+  },
+  "mohenjodaro": {
+   "ko": "모헨조다로",
+   "la": "Mohenjo-daro",
+   "at": [
+    68.14,
+    27.33
+   ],
+   "rank": 1,
+   "from": -2600,
+   "to": -1899
+  },
+  "harappa": {
+   "ko": "하라파",
+   "la": "Harappa",
+   "at": [
+    72.87,
+    30.63
+   ],
+   "rank": 1,
+   "from": -3300,
+   "to": -1300
+  },
+  "dholavira": {
+   "ko": "돌라비라",
+   "la": "Dholavira",
+   "at": [
+    70.21,
+    23.89
+   ],
+   "rank": 1.3,
+   "from": -3000,
+   "to": -1500
+  },
+  "lothal": {
+   "ko": "로탈",
+   "la": "Lothal",
+   "at": [
+    72.25,
+    22.52
+   ],
+   "rank": 1.4,
+   "from": -2400,
+   "to": -1600
+  },
+  "rakhigarhi": {
+   "ko": "라키가르히",
+   "la": "Rakhigarhi",
+   "at": [
+    76.11,
+    29.29
+   ],
+   "rank": 1.4,
+   "from": -3000,
+   "to": -1800
+  },
+  "kalibangan": {
+   "ko": "칼리방간",
+   "la": "Kalibangan",
+   "at": [
+    74.13,
+    29.47
+   ],
+   "rank": 1.6,
+   "from": -3300,
+   "to": -1899
+  },
+  "ganweriwala": {
+   "ko": "간웨리왈라",
+   "la": "Ganweriwala",
+   "at": [
+    71.15,
+    28.6
+   ],
+   "rank": 1.6,
+   "from": -2600,
+   "to": -1899
+  },
+  "chanhudaro": {
+   "ko": "찬후다로",
+   "la": "Chanhu-daro",
+   "at": [
+    68.32,
+    26.17
+   ],
+   "rank": 1.8,
+   "from": -2600,
+   "to": -1700
+  },
+  "mehrgarh": {
+   "ko": "메르가르",
+   "la": "Mehrgarh",
+   "at": [
+    67.61,
+    29.38
+   ],
+   "rank": 1.5,
+   "from": -7000,
+   "to": -2550
+  },
+  "sutkagan": {
+   "ko": "수트카겐도르",
+   "la": "Sutkagen Dor",
+   "at": [
+    62.0,
+    25.5
+   ],
+   "rank": 1.8,
+   "from": -2600,
+   "to": -1899
+  },
+  "amri": {
+   "ko": "암리",
+   "la": "Amri",
+   "at": [
+    68.02,
+    26.18
+   ],
+   "rank": 1.8,
+   "from": -3600,
+   "to": -2600
+  },
+  "mundigak": {
+   "ko": "문디가크",
+   "la": "Mundigak",
+   "at": [
+    65.5,
+    31.9
+   ],
+   "rank": 1.7,
+   "from": -4000,
+   "to": -2400
+  },
+  "shortugai": {
+   "ko": "쇼르투가이",
+   "la": "Shortugai",
+   "at": [
+    69.5,
+    37.3
+   ],
+   "rank": 1.6,
+   "from": -2300,
+   "to": -1700
+  },
+  "pirak": {
+   "ko": "피라크",
+   "la": "Pirak",
+   "at": [
+    67.87,
+    29.5
+   ],
+   "rank": 1.9,
+   "from": -1800,
+   "to": -700
+  },
+  "taxila": {
+   "ko": "탁실라",
+   "la": "Taxila",
+   "at": [
+    72.8,
+    33.75
+   ],
+   "rank": 1.3,
+   "from": -600
+  },
+  "hastinapura": {
+   "ko": "하스티나푸라",
+   "la": "Hastinapura",
+   "at": [
+    78.0,
+    29.16
+   ],
+   "rank": 1.4,
+   "from": -1000,
+   "to": -700
+  },
+  "mathura": {
+   "ko": "마투라",
+   "la": "Mathura",
+   "at": [
+    77.68,
+    27.5
+   ],
+   "rank": 1.6,
+   "from": -900
+  },
+  "varanasi": {
+   "ko": "바라나시",
+   "la": "Varanasi",
+   "at": [
+    83.0,
+    25.32
+   ],
+   "rank": 1.3,
+   "from": -900
+  },
+  "rajagriha": {
+   "ko": "라자그리하",
+   "la": "Rajagriha",
+   "at": [
+    85.42,
+    25.03
+   ],
+   "rank": 1.6,
+   "from": -600
+  },
+  "kaushambi": {
+   "ko": "카우샴비",
+   "la": "Kaushambi",
+   "at": [
+    81.39,
+    25.34
+   ],
+   "rank": 2,
+   "from": -700
+  },
+  "ujjain": {
+   "ko": "우자인",
+   "la": "Ujjain",
+   "at": [
+    75.78,
+    23.18
+   ],
+   "rank": 1.5,
+   "from": -700
+  },
+  "shravasti": {
+   "ko": "슈라바스티",
+   "la": "Shravasti",
+   "at": [
+    82.05,
+    27.51
+   ],
+   "rank": 1.9,
+   "from": -600
+  },
+  "yinxu": {
+   "ko": "은허",
+   "la": "Yinxu",
+   "at": [
+    114.31,
+    36.13
+   ],
+   "rank": 1,
+   "from": -1300,
+   "to": -1045
+  },
+  "luoyang": {
+   "ko": "낙양",
+   "la": "Luoyang",
+   "at": [
+    112.45,
+    34.62
+   ],
+   "rank": 1,
+   "from": -1036
+  },
+  "erlitou": {
+   "ko": "얼리터우",
+   "la": "Erlitou",
+   "at": [
+    112.69,
+    34.69
+   ],
+   "rank": 1.5,
+   "from": -1750,
+   "to": -1520
+  },
+  "zhengzhou": {
+   "ko": "정저우",
+   "la": "Zhengzhou",
+   "at": [
+    113.68,
+    34.75
+   ],
+   "rank": 1.4,
+   "from": -1600,
+   "to": -1299
+  },
+  "taosi": {
+   "ko": "타오쓰",
+   "la": "Taosi",
+   "at": [
+    111.5,
+    35.88
+   ],
+   "rank": 1.5,
+   "from": -2300,
+   "to": -1899
+  },
+  "shimao": {
+   "ko": "스마오",
+   "la": "Shimao",
+   "at": [
+    110.33,
+    38.57
+   ],
+   "rank": 1.5,
+   "from": -2300,
+   "to": -1800
+  },
+  "liangzhu": {
+   "ko": "량주",
+   "la": "Liangzhu",
+   "at": [
+    119.99,
+    30.4
+   ],
+   "rank": 1.4,
+   "from": -3300,
+   "to": -2300
+  },
+  "yangshao": {
+   "ko": "양사오",
+   "la": "Yangshao",
+   "at": [
+    111.87,
+    34.8
+   ],
+   "rank": 1.5,
+   "from": -5000,
+   "to": -3000
+  },
+  "dadiwan": {
+   "ko": "다디완",
+   "la": "Dadiwan",
+   "at": [
+    105.9,
+    35.01
+   ],
+   "rank": 1.7,
+   "from": -5800,
+   "to": -2800
+  },
+  "majiayao": {
+   "ko": "마자야오",
+   "la": "Majiayao",
+   "at": [
+    103.8,
+    35.37
+   ],
+   "rank": 1.8,
+   "from": -3300,
+   "to": -2000
+  },
+  "dawenkou": {
+   "ko": "다원커우",
+   "la": "Dawenkou",
+   "at": [
+    117.1,
+    35.95
+   ],
+   "rank": 1.7,
+   "from": -4300,
+   "to": -2600
+  },
+  "chengziya": {
+   "ko": "청쯔야",
+   "la": "Chengziya",
+   "at": [
+    117.35,
+    36.73
+   ],
+   "rank": 1.6,
+   "from": -2600,
+   "to": -1500
+  },
+  "shijiahe": {
+   "ko": "스자허",
+   "la": "Shijiahe",
+   "at": [
+    113.08,
+    30.77
+   ],
+   "rank": 1.6,
+   "from": -2600,
+   "to": -1900
+  },
+  "niuheliang": {
+   "ko": "뉴허량",
+   "la": "Niuheliang",
+   "at": [
+    119.5,
+    41.3
+   ],
+   "rank": 1.6,
+   "from": -3500,
+   "to": -3000
+  },
+  "sanxingdui": {
+   "ko": "싼싱두이",
+   "la": "Sanxingdui",
+   "at": [
+    104.2,
+    31.0
+   ],
+   "rank": 1.5,
+   "from": -1700,
+   "to": -1100
+  },
+  "panlongcheng": {
+   "ko": "판룽청",
+   "la": "Panlongcheng",
+   "at": [
+    114.27,
+    30.7
+   ],
+   "rank": 1.6,
+   "from": -1500,
+   "to": -1300
+  },
+  "zhouyuan": {
+   "ko": "주원",
+   "la": "Zhouyuan",
+   "at": [
+    107.87,
+    34.46
+   ],
+   "rank": 1.6,
+   "from": -1100,
+   "to": -771
+  },
+  "qufu": {
+   "ko": "곡부",
+   "la": "Qufu",
+   "at": [
+    116.99,
+    35.6
+   ],
+   "rank": 1.4,
+   "from": -1040
+  },
+  "linzi": {
+   "ko": "임치",
+   "la": "Linzi",
+   "at": [
+    118.36,
+    36.87
+   ],
+   "rank": 1.4,
+   "from": -859
+  },
+  "ying": {
+   "ko": "영",
+   "la": "Ying",
+   "at": [
+    112.2,
+    30.42
+   ],
+   "rank": 1.6,
+   "from": -689
+  },
+  "xintian": {
+   "ko": "신전",
+   "la": "Xintian",
+   "at": [
+    111.37,
+    35.62
+   ],
+   "rank": 1.8,
+   "from": -585
+  },
+  "yong": {
+   "ko": "옹",
+   "la": "Yong",
+   "at": [
+    107.39,
+    34.52
+   ],
+   "rank": 1.6,
+   "from": -677
+  },
+  "ji": {
+   "ko": "계",
+   "la": "Ji",
+   "at": [
+    116.35,
+    39.88
+   ],
+   "rank": 1.6,
+   "from": -1045
+  },
+  "wucheng": {
+   "ko": "우청",
+   "la": "Wucheng",
+   "at": [
+    115.3,
+    28.05
+   ],
+   "rank": 1.9,
+   "from": -1500,
+   "to": -1000
+  },
+  "gusu": {
+   "ko": "고소",
+   "la": "Gusu",
+   "at": [
+    120.6,
+    31.3
+   ],
+   "rank": 1.7,
+   "from": -514
+  },
+  "habuba": {
+   "ko": "하부바카비라",
+   "la": "Habuba Kabira",
+   "at": [
+    38.06,
+    36.15
+   ],
+   "rank": 1.9,
+   "from": -3500,
+   "to": -3100
+  },
+  "arslantepe": {
+   "ko": "아르슬란테페",
+   "la": "Arslantepe",
+   "at": [
+    38.36,
+    38.38
+   ],
+   "rank": 1.9,
+   "from": -4300,
+   "to": -2500
+  },
+  "godin": {
+   "ko": "고딘테페",
+   "la": "Godin Tepe",
+   "at": [
+    48.07,
+    34.52
+   ],
+   "rank": 1.9,
+   "from": -3500,
+   "to": -1600
+  },
+  "sialk": {
+   "ko": "시알크",
+   "la": "Sialk",
+   "at": [
+    51.4,
+    33.97
+   ],
+   "rank": 1.9,
+   "from": -6000,
+   "to": -700
+  },
+  "hissar": {
+   "ko": "테페히사르",
+   "la": "Tepe Hissar",
+   "at": [
+    54.39,
+    36.15
+   ],
+   "rank": 2,
+   "from": -5000,
+   "to": -1700
+  },
+  "qustul": {
+   "ko": "쿠스툴",
+   "la": "Qustul",
+   "at": [
+    31.62,
+    22.23
+   ],
+   "rank": 2,
+   "from": -3500,
+   "to": -2900
+  },
+  "farkha": {
+   "ko": "텔엘파르카",
+   "la": "Tell el-Farkha",
+   "at": [
+    31.6,
+    30.87
+   ],
+   "rank": 2.1,
+   "from": -3600,
+   "to": -2500
+  },
+  "arad": {
+   "ko": "아라드",
+   "la": "Arad",
+   "at": [
+    35.13,
+    31.28
+   ],
+   "rank": 2,
+   "from": -3000,
+   "to": -2650
+  },
+  "rehmandheri": {
+   "ko": "레만데리",
+   "la": "Rehman Dheri",
+   "at": [
+    70.76,
+    31.94
+   ],
+   "rank": 1.9,
+   "from": -3300,
+   "to": -1900
+  },
+  "burzahom": {
+   "ko": "부르자홈",
+   "la": "Burzahom",
+   "at": [
+    74.87,
+    34.17
+   ],
+   "rank": 2,
+   "from": -3000,
+   "to": -1000
+  },
+  "balathal": {
+   "ko": "발라탈",
+   "la": "Balathal",
+   "at": [
+    73.99,
+    24.72
+   ],
+   "rank": 1.9,
+   "from": -3000,
+   "to": -1500
+  },
+  "miriqalat": {
+   "ko": "미리칼라트",
+   "la": "Miri Qalat",
+   "at": [
+    62.9,
+    26.05
+   ],
+   "rank": 2,
+   "from": -4000,
+   "to": -1900
+  },
+  "chengtoushan": {
+   "ko": "청터우산",
+   "la": "Chengtoushan",
+   "at": [
+    111.65,
+    29.69
+   ],
+   "rank": 1.8,
+   "from": -4000,
+   "to": -2800
+  },
+  "lajia": {
+   "ko": "라자",
+   "la": "Lajia",
+   "at": [
+    102.8,
+    35.87
+   ],
+   "rank": 1.9,
+   "from": -2300,
+   "to": -1900
+  },
+  "liangchengzhen": {
+   "ko": "량청전",
+   "la": "Liangchengzhen",
+   "at": [
+    119.55,
+    35.58
+   ],
+   "rank": 1.8,
+   "from": -2600,
+   "to": -1900
+  },
+  "pingliangtai": {
+   "ko": "핑량타이",
+   "la": "Pingliangtai",
+   "at": [
+    114.9,
+    33.7
+   ],
+   "rank": 1.8,
+   "from": -2600,
+   "to": -1900
+  },
+  "taixi": {
+   "ko": "타이시",
+   "la": "Taixi",
+   "at": [
+    114.8,
+    38.05
+   ],
+   "rank": 1.7,
+   "from": -1500,
+   "to": -1040
+  },
+  "daxinzhuang": {
+   "ko": "다신좡",
+   "la": "Daxinzhuang",
+   "at": [
+    117.1,
+    36.7
+   ],
+   "rank": 1.7,
+   "from": -1400,
+   "to": -1040
+  },
+  "laoniupo": {
+   "ko": "라오뉴포",
+   "la": "Laoniupo",
+   "at": [
+    109.15,
+    34.25
+   ],
+   "rank": 1.7,
+   "from": -1500,
+   "to": -1040
+  },
+  "zhukaigou": {
+   "ko": "주카이거우",
+   "la": "Zhukaigou",
+   "at": [
+    110.2,
+    39.6
+   ],
+   "rank": 1.8,
+   "from": -2000,
+   "to": -1400
+  },
+  "sufutun": {
+   "ko": "쑤부툰",
+   "la": "Sufutun",
+   "at": [
+    118.5,
+    36.7
+   ],
+   "rank": 1.9,
+   "from": -1250,
+   "to": -1040
+  },
+  "xinzheng": {
+   "ko": "신정",
+   "la": "Xinzheng",
+   "at": [
+    113.73,
+    34.4
+   ],
+   "rank": 1.6,
+   "from": -771
+  },
+  "shangqiu": {
+   "ko": "상구",
+   "la": "Shangqiu",
+   "at": [
+    115.65,
+    34.4
+   ],
+   "rank": 1.6,
+   "from": -1040
+  },
+  "xinzhai": {
+   "ko": "신자이",
+   "la": "Xinzhai",
+   "at": [
+    113.55,
+    34.45
+   ],
+   "rank": 2,
+   "from": -2000,
+   "to": -1700
+  },
+  "dongxiafeng": {
+   "ko": "둥샤펑",
+   "la": "Dongxiafeng",
+   "at": [
+    111.2,
+    35.2
+   ],
+   "rank": 1.9,
+   "from": -1800,
+   "to": -1400
+  },
+  "heracleopolis": {
+   "ko": "헤라클레오폴리스",
+   "la": "Heracleopolis",
+   "at": [
+    30.93,
+    29.09
+   ],
+   "rank": 1.9,
+   "from": -2700
+  },
+  "balat": {
+   "ko": "발라트",
+   "la": "Balat",
+   "at": [
+    29.25,
+    25.55
+   ],
+   "rank": 2,
+   "from": -2300,
+   "to": -1500
+  },
+  "siwa": {
+   "ko": "시와",
+   "la": "Siwa",
+   "at": [
+    25.52,
+    29.2
+   ],
+   "rank": 1.8,
+   "from": -650
+  },
+  "cyrene": {
+   "ko": "키레네",
+   "la": "Cyrene",
+   "at": [
+    21.86,
+    32.82
+   ],
+   "rank": 1.6,
+   "from": -631
+  },
+  "umma": {
+   "ko": "움마",
+   "la": "Umma",
+   "at": [
+    45.88,
+    31.67
+   ],
+   "rank": 2,
+   "from": -3300,
+   "to": -1700
+  },
+  "larsa": {
+   "ko": "라르사",
+   "la": "Larsa",
+   "at": [
+    45.85,
+    31.29
+   ],
+   "rank": 2.1,
+   "from": -2700,
+   "to": -1500
+  },
+  "dur": {
+   "ko": "두르쿠리갈주",
+   "la": "Dur-Kurigalzu",
+   "at": [
+    44.2,
+    33.35
+   ],
+   "rank": 2,
+   "from": -1400,
+   "to": -1100
+  },
+  "nuzi": {
+   "ko": "누지",
+   "la": "Nuzi",
+   "at": [
+    44.25,
+    35.3
+   ],
+   "rank": 1.9,
+   "from": -1550,
+   "to": -1330
+  },
+  "emar": {
+   "ko": "에마르",
+   "la": "Emar",
+   "at": [
+    38.08,
+    35.99
+   ],
+   "rank": 1.9,
+   "from": -2400,
+   "to": -1187
+  },
+  "kition": {
+   "ko": "키티온",
+   "la": "Kition",
+   "at": [
+    33.63,
+    34.92
+   ],
+   "rank": 1.7,
+   "from": -1200
+  },
+  "samaria": {
+   "ko": "사마리아",
+   "la": "Samaria",
+   "at": [
+    35.19,
+    32.28
+   ],
+   "rank": 1.9,
+   "from": -880
+  },
+  "ephesos": {
+   "ko": "에페소스",
+   "la": "Ephesos",
+   "at": [
+    27.34,
+    37.94
+   ],
+   "rank": 1.8,
+   "from": -1000
+  },
+  "thebesgr": {
+   "ko": "테바이",
+   "la": "Thebai",
+   "at": [
+    23.32,
+    38.32
+   ],
+   "rank": 1.8,
+   "from": -1700
+  },
+  "delphi": {
+   "ko": "델포이",
+   "la": "Delphi",
+   "at": [
+    22.5,
+    38.48
+   ],
+   "rank": 1.9,
+   "from": -800
+  },
+  "wadijarf": {
+   "ko": "와디엘자르프",
+   "la": "Wadi al-Jarf",
+   "at": [
+    32.66,
+    28.89
+   ],
+   "rank": 1.8,
+   "from": -2620,
+   "to": -2500
+  },
+  "bubastis": {
+   "ko": "부바스티스",
+   "la": "Bubastis",
+   "at": [
+    31.51,
+    30.57
+   ],
+   "rank": 1.9,
+   "from": -2700
+  },
+  "mendes": {
+   "ko": "멘데스",
+   "la": "Mendes",
+   "at": [
+    31.52,
+    30.96
+   ],
+   "rank": 2,
+   "from": -3100
+  },
+  "gerzeh": {
+   "ko": "게르제",
+   "la": "Gerzeh",
+   "at": [
+    31.2,
+    29.45
+   ],
+   "rank": 2.1,
+   "from": -3600,
+   "to": -2900
+  },
+  "indraprastha": {
+   "ko": "인드라프라스타",
+   "la": "Indraprastha",
+   "at": [
+    77.24,
+    28.61
+   ],
+   "rank": 1.7,
+   "from": -1000
+  },
+  "ahichchhatra": {
+   "ko": "아히차트라",
+   "la": "Ahichchhatra",
+   "at": [
+    79.13,
+    28.37
+   ],
+   "rank": 1.7,
+   "from": -1000
+  },
+  "kampilya": {
+   "ko": "캄필리야",
+   "la": "Kampilya",
+   "at": [
+    79.28,
+    27.62
+   ],
+   "rank": 1.9,
+   "from": -900
+  },
+  "pushkalavati": {
+   "ko": "푸시칼라바티",
+   "la": "Pushkalavati",
+   "at": [
+    71.73,
+    34.15
+   ],
+   "rank": 1.8,
+   "from": -900
+  },
+  "quwo": {
+   "ko": "곡옥",
+   "la": "Quwo",
+   "at": [
+    111.47,
+    35.64
+   ],
+   "rank": 1.7,
+   "from": -1000,
+   "to": -586
+  },
+  "danfeng": {
+   "ko": "단양",
+   "la": "Danyang",
+   "at": [
+    111.4,
+    33.0
+   ],
+   "rank": 1.9,
+   "from": -1040,
+   "to": -690
+  },
+  "wu": {
+   "ko": "매리",
+   "la": "Meili",
+   "at": [
+    120.45,
+    31.55
+   ],
+   "rank": 1.9,
+   "from": -1040,
+   "to": -515
+  },
+  "iolkos": {
+   "ko": "이올코스",
+   "la": "Iolkos",
+   "at": [
+    22.94,
+    39.37
+   ],
+   "rank": 1.9,
+   "from": -1600
+  },
+  "beycesultan": {
+   "ko": "베이제술탄",
+   "la": "Beycesultan",
+   "at": [
+    29.7,
+    38.25
+   ],
+   "rank": 1.9,
+   "from": -3000,
+   "to": -1200
+  },
+  "changan": {
+   "ko": "장안",
+   "la": "Chang'an",
+   "at": [
+    108.8,
+    34.26
+   ],
+   "rank": 1,
+   "names": [
+    {
+     "from": -1046,
+     "to": -769,
+     "ko": "호경 (장안)",
+     "la": "Haojing"
+    },
+    {
+     "from": -202,
+     "ko": "장안",
+     "la": "Chang'an"
+    }
+   ]
+  }
+ },
+ "highlight": [
+  [
+   "hook",
+   0,
+   0,
+   4.6
+  ],
+  [
+   1,
+   1,
+   2.9,
+   9.2
+  ],
+  [
+   1,
+   4,
+   0.9,
+   4.4
+  ],
+  [
+   2,
+   5,
+   0.9,
+   4.4
+  ],
+  [
+   3,
+   2,
+   4.5,
+   8.8
+  ],
+  [
+   4,
+   1,
+   0.9,
+   4.4
+  ],
+  [
+   5,
+   5,
+   0.7,
+   4.4
+  ],
+  [
+   6,
+   5,
+   1.0,
+   4.4
+  ],
+  [
+   7,
+   2,
+   3.1,
+   7.6
+  ],
+  [
+   7,
+   4,
+   0.9,
+   4.4
+  ],
+  [
+   8,
+   3,
+   0.9,
+   4.4
+  ],
+  [
+   9,
+   5,
+   4.5,
+   8.8
+  ],
+  [
+   10,
+   5,
+   5.0,
+   9.9
+  ],
+  [
+   "end",
+   0,
+   0,
+   6.5
+  ]
+ ]
+}
