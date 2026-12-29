@@ -2150,6 +2150,56 @@ html.gv2.ux-fold-0:not(.ux-fs) body #dock #bar .db{ height:42px !important; min-
 /* ⑩ 길게 누르기 단어 조회 — OS 선택 핸들·번역 툴바 차단 */
 #card, #card *{ -webkit-user-select:none !important; user-select:none !important; -webkit-touch-callout:none !important; }
 </style>
+<style id="patch-1229c-css">
+/* ══════════════════════════════════════════════════════════════════
+   2026-12-29 (c) 로마 1편 — ① 범례 = 지도(#mapbox) 부속 고정 푸터 스트립
+   ② 지도 좌하단 [ ] 전체화면 + ▼/▲ 범례 토글 (아이콘 정중앙 · 같은 글래스 · 38px)
+   ③ 모든 // 리사이즈 핸들 같은 오른쪽 기준선(right:8 · bottom:6) · 워터마크 우산아이콘·글자 분리
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ① 범례 — 지도 바로 아래 한 몸으로 붙는 푸터 스트립 (이동·수납·리사이즈·↺ 없음 · 꺼짐/켜짐만) */
+html:not(.ux-fs):not(.legend-off) .stage-col > .legend{
+  position:relative !important; left:auto !important; top:auto !important; right:auto !important; bottom:auto !important;
+  display:flex !important; flex-wrap:wrap; align-items:center; justify-content:center; gap:3px 12px;
+  width:100%; max-width:560px; box-sizing:border-box; margin:0 auto; padding:7px 40px 8px 14px;
+  border-radius:0 0 17px 17px; border:1px solid var(--line); border-top:0; background:rgba(8,17,29,.74);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:0 18px 50px rgba(0,0,0,.45);
+  pointer-events:auto; touch-action:auto; cursor:default; z-index:3; }
+html:not(.ux-fs):not(.legend-off) .stage-col > .legend .li{ font-size:10.5px; line-height:1.3; }
+html:not(.ux-fs):not(.legend-off) .stage-col > .legend .lg-x{ position:absolute; right:7px; top:50%; transform:translateY(-50%); margin:0; width:24px; height:24px; }
+html:not(.ux-fs):not(.legend-off) .stage-col > .mapbox{ border-bottom-left-radius:0 !important; border-bottom-right-radius:0 !important; }
+.legend .lg-reset{ display:none !important; }
+html.ux-fs .legend{ padding-right:36px; }
+html.ux-fs .legend .lg-x{ position:absolute; right:6px; top:50%; transform:translateY(-50%); margin:0; }
+
+/* ② 지도 좌하단 [ ] 전체화면 + ▼/▲ 범례 토글 — 아이콘 정중앙 · 38px 네이비 글래스 */
+#mapFsBtn, #mapLgBtn{ position:absolute; left:10px; bottom:10px; width:38px; height:38px; z-index:13; display:flex; align-items:center; justify-content:center;
+  box-sizing:border-box; padding:0; margin:0; border-radius:11px; border:1px solid rgba(220,232,248,.30);
+  background:rgba(10,22,42,.62); color:#eef5fd; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  box-shadow:0 4px 12px rgba(0,0,0,.35); cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  transition:opacity .28s ease, color .15s ease, border-color .15s ease; }
+#mapFsBtn svg, #mapLgBtn svg{ position:static !important; inset:auto !important; width:18px; height:18px; display:block; flex:0 0 18px; margin:auto;
+  fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+#mapLgBtn{ left:54px; }
+#mapLgBtn svg{ fill:currentColor; stroke:none; }
+#mapLgBtn .lg-ic-up{ display:none; }
+html.legend-off #mapLgBtn .lg-ic-down{ display:none; }
+html.legend-off #mapLgBtn .lg-ic-up{ display:block; }
+#mapFsBtn:active, #mapLgBtn:active{ color:#FFD43B; border-color:rgba(244,201,93,.85); }
+#mapLgBtn[aria-pressed="true"]{ color:#FFD43B; border-color:rgba(244,201,93,.55); }
+html.ux-fs #mapLgBtn{ display:none !important; }
+html.ux-idle #mapFsBtn, html.ux-idle3 #mapFsBtn, html.ux-idle-hold #mapFsBtn,
+html.ux-idle #mapLgBtn, html.ux-idle3 #mapLgBtn, html.ux-idle-hold #mapLgBtn{ opacity:0 !important; pointer-events:none !important; }
+
+/* ③ // 리사이즈 핸들 — 모든 패널 같은 아이콘·같은 오른쪽 기준선(right:8 · bottom:6) */
+.hyb-rs{ padding:0 8px 6px 0 !important; }
+.side > .hyb-rs{ padding:0 9px 7px 0 !important; } /* .side 는 테두리 1px 이 없어 상자(#mapbox·#timelinePanel)와 같은 시각 위치로 1px 보정 */
+#mapbox > .hyb-rs svg{ position:static !important; inset:auto !important; }
+/* 지도 안 워터마크: 우산 아이콘·글자 분리(gap) + // 핸들 왼쪽으로 비켜 앉기 */
+#mapbox .wm svg{ position:static !important; inset:auto !important; }
+#mapbox .wm{ display:inline-flex !important; align-items:center !important; gap:5px !important; }
+html:not(.ux-fs) .stage-col .mapbox .wm{ right:42px; }
+</style>
 </head>
 <body>
 <div class="app">
@@ -2676,13 +2726,12 @@ function renderLegend(S){
     h += '<span class="li ' + l[0] + '" style="--fc:var(--' + l[0] + ')"><i class="sw"></i>' + l[1] + '</span>';
   });
   var lgHost = $('#legend');
-  var lgRs = lgHost.querySelector(':scope > .hyb-rs'); /* [2026-12-29] 장면을 바꿔 다시 그려도 우하단 // 리사이즈 핸들 유지 */
-  lgHost.innerHTML = h + '<button type="button" class="lg-reset" id="lgReset" aria-label="범례를 기본 위치로 되돌리기" title="범례를 기본 위치로 되돌리기">↺</button><button type="button" class="lg-x" id="lgX" aria-label="' + esc(UU('legendHide')) + '" title="' + esc(UU('legendHide')) + '">✕</button>';
-  if (lgRs) lgHost.appendChild(lgRs);
+  /* [2026-12-29] 범례 = 지도 부속 고정 스트립 — ↺·// 리사이즈 핸들 없음. 남아 있으면 제거 */
+  var lgOld = lgHost.querySelector(':scope > .hyb-rs, :scope > .lg-reset');
+  if (lgOld) lgOld.remove();
+  lgHost.innerHTML = h + '<button type="button" class="lg-x" id="lgX" aria-label="' + esc(UU('legendHide')) + '" title="' + esc(UU('legendHide')) + '">✕</button>';
   var lx = document.getElementById('lgX');
   if (lx) lx.addEventListener('click', function(){ try { document.dispatchEvent(new CustomEvent('rome:legend-x')); } catch (e) {} });
-  var lr = document.getElementById('lgReset');
-  if (lr) lr.addEventListener('click', function(e){ e.stopPropagation(); try { document.dispatchEvent(new CustomEvent('rome:legend-reset')); } catch (er) {} });
 }
 function examBox(label, t){ return '<div class="exam"><span>' + label + '</span><p>' + t + '</p></div>'; }
 function titleHtml(t){ var p = String(t).split(' — '); if (p.length < 2) return t; return p.map(function(x, i){ return '<span class="tseg">' + x + (i < p.length - 1 ? ' —' : '') + '</span>'; }).join(' '); }
@@ -3922,6 +3971,7 @@ ready(function(){
     syncLandGauge();
     syncCapFit();
     try { applyLegendPos(); } catch (e) {}
+    try { syncLegendFoot(); } catch (e) {}
     try { gvApplyWin('voc', false); gvApplyWin('tl', false); } catch (e) {}
     var topEl = $('.top');
     if (topEl) root.style.setProperty('--dock-top-y', Math.round(stageRect(topEl).bottom + 4) + 'px');
@@ -4200,8 +4250,8 @@ ready(function(){
   var LS_POS_LG = 'usannote_pos_legend_v1';
   var LS_LG_FREE = 'usannote_rome_lg_free_v1';
   var lgFree = false;
-  try { lgFree = localStorage.getItem(LS_LG_FREE) === '1'; } catch (e) {}
-  if (lgFree) root.classList.add('lg-free');
+  /* [2026-12-29] 범례는 고정 스트립 — 예전 자유 배치/수납 저장값은 정리 */
+  try { localStorage.removeItem(LS_LG_FREE); localStorage.removeItem(LS_POS_LG); } catch (e) {}
   function legendIsFixed(){
     if (!legendEl) return false;
     try { return getComputedStyle(legendEl).position === 'fixed'; } catch (e) { return false; }
@@ -4212,7 +4262,9 @@ ready(function(){
     legendEl.style.setProperty('--lg-y', Math.round(y) + 'px');
   }
   function initLegendDrag(){
-    if (!legendEl) return;
+    /* [2026-12-29] 범례는 지도(#mapbox) 부속 고정 스트립 — 끌기·이동·가장자리 수납 없음. 꺼짐/켜짐만 */
+    return;
+    /* eslint-disable no-unreachable */
     var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
     legendEl.addEventListener('pointerdown', function(e){
       if (window.isSliderDragging) return; /* 2026-12-28: 슬라이더 드래그 보호 */
@@ -4264,17 +4316,23 @@ ready(function(){
     window.addEventListener('pointercancel', function(e){ if (dragging) end(e); }, true);
   }
   function applyLegendPos(){
+    /* [2026-12-29] 범례 = 지도(#mapbox) 부속 고정 푸터 스트립 — 저장된 자유 배치·가장자리 수납 흔적을 항상 정리 */
     if (!legendEl) return;
-    var lp = getPos(LS_POS_LG);
-    var fixedByCss = false;
-    try { fixedByCss = getComputedStyle(legendEl).position === 'fixed'; } catch (e) {}
-    if (root.classList.contains('lg-free') && !fixedByCss && !isFs()){ /* 자유 모드 클래스가 CSS로 fixed 를 만든다 */ }
-    var want = !!lp && (lgFree || isFs() || fixedByCss);
-    if (!want){ root.classList.remove('lg-free'); legendEl.style.removeProperty('--lg-x'); legendEl.style.removeProperty('--lg-y'); return; }
-    var c = stageClamp(lp.left, lp.top, legendEl.offsetWidth || 200, legendEl.offsetHeight || 24);
-    root.classList.add('lg-free');
-    setLgVar(c.left, c.top);
+    root.classList.remove('lg-free');
+    legendEl.style.removeProperty('--lg-x'); legendEl.style.removeProperty('--lg-y');
+    if (!isFs()){
+      legendEl.classList.remove('hyb-sized'); legendEl.style.removeProperty('height');
+      try { syncLegendFoot(); } catch (e) {}
+    }
   }
+  /* [2026-12-29] 범례 스트립 폭 = 지도(#mapbox) 폭 — 지도를 리사이즈하면 바로 아래 한 몸으로 따라온다 */
+  function syncLegendFoot(){
+    if (!legendEl || !mapbox) return;
+    if (isFs()) return;
+    var w = Math.round(mapbox.getBoundingClientRect().width || 0);
+    if (w > 0) legendEl.style.width = w + 'px';
+  }
+  window.__syncLegendFoot = syncLegendFoot;
   function resetLegend(){
     clearPos(LS_POS_LG);
     lgFree = false;
@@ -4619,6 +4677,7 @@ ready(function(){
     legendOn = !!on;
     root.classList.toggle('legend-off', !legendOn);
     try { localStorage.setItem('usannote_legend_on', legendOn ? '1' : '0'); } catch (e) {}
+    try { syncLgBtn(); } catch (e) {}
     refreshLabels(); scheduleLayout();
     if (!silent) showToast(legendOn ? T_().lgOnToast : T_().lgOffToast);
   }
@@ -5478,11 +5537,23 @@ ready(function(){
 
   /* ───── 자동 숨김 통일 (2026-12-28) — 전체화면 4초 · 일반 10초 무터치 시 #gvFooter 전체가 한 몸으로 사라지고 1탭에 함께 복귀 ───── */
   var lastAct = Date.now(), IDLE_NORMAL = 10000, IDLE_FS = 4000;
-  function idleLimit(){ return isFs() ? IDLE_FS : IDLE_NORMAL; }
+  function idleLimit(){
+    if (isFs()) return IDLE_FS;
+    /* [2026-12-29] 일반 모드도 사용자가 설정한 자동 숨김(3·5·10초 / 끔)을 그대로 따른다 — #mapFsBtn·▼/▲ 토글이 그 시간에 함께 사라짐 */
+    var h = 3;
+    try {
+      if (typeof window.__romanHideSec === 'function') h = parseInt(window.__romanHideSec(), 10);
+      else { var sv = localStorage.getItem('usannote_roman_hide_v1'); h = (sv == null) ? 3 : parseInt(sv, 10); }
+    } catch (e) { h = 3; }
+    if (!isFinite(h)) h = 3;
+    if (h === 0) return Infinity;
+    return Math.max(1000, h * 1000);
+  }
   function resetIdle(){
     lastAct = Date.now();
     root.classList.remove('ux-idle', 'tgl-idle');
   }
+  window.__romeIdleReset = function(){ resetIdle(); };
   ['pointerdown', 'pointerup', 'mousedown', 'touchstart', 'touchend', 'click', 'keydown', 'wheel', 'scroll', 'input'].forEach(function(ev){
     document.addEventListener(ev, resetIdle, { capture: true, passive: true });
   });
@@ -6363,7 +6434,10 @@ ready(function(){
         }
       }
     } catch (e) {}
-    try { if (document.getElementById('mapFsBtn')) l = Math.max(l, 56); } catch (e) {}
+    try {
+      if (!isFs() && document.getElementById('mapLgBtn')) l = Math.max(l, 98);   /* [2026-12-29] [ ] + ▼/▲ 두 버튼 폭(10+38+6+38+6) */
+      else if (document.getElementById('mapFsBtn')) l = Math.max(l, 56);
+    } catch (e) {}
     var h = Math.round(gvCapEl.offsetHeight || 0);
     var sig = l + ',' + r + ',' + b + ',' + h;
     if (sig === gvCapFitSig) return;
@@ -6436,9 +6510,12 @@ ready(function(){
     /* 설명 박스(.side) 헤더·// 핸들 생성 + 자유 배치 첫 적용 */
     try { initDescPanel(); } catch (e) {}
     try { applyDescPos(); } catch (e) {}
+    /* [2026-12-29] 범례는 지도 부속 고정 스트립 — 예전 가장자리 수납 상태가 있으면 패널로 되돌린다 */
+    try { if (gvWin.lg && gvWin.lg.mode !== 'panel'){ gvWin.lg.mode = 'panel'; gvApplyWin('lg', true); } } catch (e) {}
+    try { root.classList.remove('gv-lg-edge', 'gv-lg-edgeL', 'gv-lg-edgeR'); } catch (e) {}
     try { applyLegendPos(); } catch (e) {}
     /* 가장자리 수납 상태면 탭을 현재 스테이지 안으로 재배치 */
-    ['lg', 'desc'].forEach(function(w){ try { if (gvWin[w] && (gvWin[w].mode === 'edgeL' || gvWin[w].mode === 'edgeR')) gvApplyWin(w, false); } catch (e) {} });
+    ['desc'].forEach(function(w){ try { if (gvWin[w] && (gvWin[w].mode === 'edgeL' || gvWin[w].mode === 'edgeR')) gvApplyWin(w, false); } catch (e) {} });
   }
 
   function initGoldV2(){
@@ -6715,6 +6792,7 @@ ready(function(){
     mapbox.style.width = Math.round(w) + 'px';
     mapbox.style.height = Math.round(h) + 'px';
     mapbox.style.aspectRatio = 'auto';
+    try { syncLegendFoot(); } catch (e) {}
   }
   function mapboxRestore(){
     if (!mapSize || isFs() || !mapbox) return;
@@ -6803,6 +6881,12 @@ ready(function(){
     var bottom = top > 0 ? Math.round(H - top + 8) : Math.round(H - stageLimits().b + 4);
     b.style.setProperty('--fsbtn-b', bottom + 'px');
   }
+  function syncLgBtn(){
+    var b = document.getElementById('mapLgBtn'); if (!b) return;
+    b.setAttribute('aria-pressed', legendOn ? 'true' : 'false');
+    var lab = legendOn ? '범례 숨기기' : '범례 표시';
+    b.setAttribute('aria-label', lab); b.title = lab;
+  }
   function initMapFsBtn(){
     if (!mapbox || mapbox.querySelector(':scope > #mapFsBtn')) return;
     var fb = document.createElement('button'); fb.type = 'button'; fb.id = 'mapFsBtn'; fb.className = 'map-fs-btn';
@@ -6820,6 +6904,16 @@ ready(function(){
       try { syncCapFit(); } catch (er) {}
       try { mapFsBtnPos(); } catch (er) {}
     });
+    /* [2026-12-29] 지도 좌하단 [ ] 바로 오른쪽 = 범례 ▼/▲ 토글 (지도 아래 범례 스트립 꺼짐/켜짐) */
+    if (!mapbox.querySelector(':scope > #mapLgBtn')){
+      var lb = document.createElement('button'); lb.type = 'button'; lb.id = 'mapLgBtn'; lb.className = 'map-lg-btn';
+      lb.innerHTML = '<svg class="lg-ic-down" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.4 8.2h13.2L12 16.6z"/></svg>' +
+                     '<svg class="lg-ic-up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.4 15.8h13.2L12 7.4z"/></svg>';
+      mapbox.appendChild(lb);
+      lb.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
+      lb.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); try { setLegend(!legendOn); } catch (er) {} });
+      try { syncLgBtn(); } catch (er) {}
+    }
     try { syncCapFit(); } catch (e) {}
     try { mapFsBtnPos(); } catch (e) {}
   }
@@ -8062,9 +8156,19 @@ function resizeCanvas(){
   var dpr=Math.min(window.devicePixelRatio||1, 2);
   if(W===state.W && H===state.H && dpr===state.dpr) return false;
   state.W=W; state.H=H; state.dpr=dpr;
-  if(canvasL){ canvasL.width=Math.max(2,Math.round(W*dpr)); canvasL.height=Math.max(2,Math.round(H*dpr)); }
+  /* [2026-12-29] 캔버스 버퍼(width/height) 초기화는 render() 안에서 곧바로 이어 그린다 —
+     여기서 먼저 지워 버리면 다음 rAF 까지 빈(어두운) 캔버스 프레임이 보여 지도가 깜빡인다 (실기기 영상 36415) */
   state.overlayDirty=true;
   return true;
+}
+/* [2026-12-29] 리사이즈 직후 같은 태스크에서 즉시 다시 그린다 — 빈 캔버스 프레임 0 (깜빡임 차단) */
+function paintNow(){
+  if(state.mode!=='3d' || !gl || !state.buf) return false;
+  try{
+    state.dirty=false; state.overlayDirty=false;
+    render(); updateOverlay();
+    return true;
+  }catch(e){ failSafe('error', e); return false; }
 }
 function failSafe(kind, err){
   state.fallbackCount++;
@@ -8101,6 +8205,7 @@ function setMode(m, user){
     focusScene(state.cur, true);
     buildOverlay(state.cur);
     startLoop();
+    paintNow(); /* [2026-12-29] 3D 진입 직후 첫 프레임 즉시 렌더 — 빈 프레임 방지 */
     if(user && statusEl){ clearTimeout(statusTimer); statusEl.classList.remove('on'); }
     if(user && state.fallbackCount>0 && state.fallbackReason==='lost'){ state.fallbackReason=''; }
   } else {
@@ -8165,8 +8270,12 @@ function boot(){
     }catch(e){}
   }
   function onResize(){
-    resizeCanvas();
-    if(state.mode==='3d'){ layoutOverlay(); state.dirty=true; }
+    var changed=resizeCanvas();
+    if(state.mode!=='3d') return;
+    if(!changed) return;                       /* 같은 크기 — 중복 렌더 없음 */
+    layoutOverlay();
+    state.dirty=true;
+    paintNow();                                /* [2026-12-29] 같은 태스크에서 즉시 재렌더 — 지도 깜빡임 0 */
   }
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', function(){ setTimeout(onResize,150); });
@@ -8358,6 +8467,8 @@ var CFG = {
   vol: clamp(numRead(K.vol, 100), 0, 100)
 };
 if ([0, 3, 5, 10].indexOf(CFG.hide) < 0) CFG.hide = 3;
+/* [2026-12-29] 자동 숨김 초(0=끔·3·5·10)를 다른 스크립트(일반 모드 ux-idle 타이머)가 읽을 수 있게 노출 */
+window.__romanHideSec = function(){ return CFG.hide; };
 if (['auto', 'on', 'off'].indexOf(CFG.zoomg) < 0) CFG.zoomg = 'auto';
 if (['off', 'soft', 'full'].indexOf(CFG.motion) < 0) CFG.motion = 'full';
 if (['navy', 'ivory', 'dark', 'sepia'].indexOf(CFG.theme) < 0) CFG.theme = 'navy';
@@ -8710,8 +8821,8 @@ function initHeaderIcons(){
 /* ───────── 떠오르는 창 모서리 리사이즈 ───────── */
 var RS_SPEC = [
   { sel: '#vocPanel', key: 'voc', minW: 200, minH: 140 },
-  { sel: '#timelinePanel', key: 'tl', minW: 240, minH: 120 },
-  { sel: '#legend', key: 'lg', minW: 150, minH: 90 }
+  { sel: '#timelinePanel', key: 'tl', minW: 240, minH: 120 }
+  /* [2026-12-29] #legend 는 리사이즈 핸들 없음 — 지도 부속 고정 스트립 */
 ];
 function isFloat(el){ try { var cs = getComputedStyle(el); return cs.position === 'fixed' || cs.position === 'absolute'; } catch (e) { return false; } }
 function applySize(el, w, h){
@@ -8992,7 +9103,9 @@ function build(){
     });
   }
   segPick(hideSeg, function(v){
-    CFG.hide = parseInt(v, 10) || 0; store(K.hide, CFG.hide); hideLastAct = Date.now(); sync();
+    CFG.hide = parseInt(v, 10) || 0; store(K.hide, CFG.hide); hideLastAct = Date.now();
+    try { if (window.__romeIdleReset) window.__romeIdleReset(); } catch (er) {}
+    sync();
   });
   segPick(viewSeg, function(v){
     click($(v === '3d' ? '#vs3d' : '#vs2d'));
