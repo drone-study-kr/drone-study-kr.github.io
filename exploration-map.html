@@ -2505,6 +2505,45 @@ html.ux-fs.ux-lland #viewSwitch{ right:8px !important; top:8px !important; }
 /* 4초 무조작 자동 숨김 때는 연표 스트립도 함께 사라져 지구본을 완전히 가리지 않는다 */
 html.ux-fs.ux-lland.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #timelinePanel{ opacity:0 !important; pointer-events:none !important; }
 </style>
+<style id="landscape-hotfix-1229c-css">
+/* ═══ 2026-12-29c 긴급 핫픽스 — 실기기 36560 영상: ① 이중 회전 후 알약·연표 중앙 부유·연/표 세로 찌그러짐 ② 2D 전체화면 100% 재계산 ③ 가로폰 인라인 컴팩트 ═══ */
+
+/* ① 전체화면(3D·2D, 실회전·CSS 회전 공통): 토글 알약·연표는 항상 화면 엣지 고정 — 중앙 부유 금지 */
+html.ux-fs #tgPill{ position:fixed !important; z-index:9290; }
+html.ux-fs #tgPill .tgb{ white-space:nowrap !important; min-width:max-content !important; flex:0 0 auto !important; }
+html.ux-fs #tgPill .tgb .swl{ white-space:nowrap !important; overflow:visible !important; min-width:0 !important; }
+html.ux-fs #tgPill.tg-grid{ display:flex !important; grid-template-columns:none !important; width:auto !important; max-width:calc(100% - 16px) !important; overflow-x:auto !important; }
+html.ux-fs #tgPill.tg-grid .tgb{ flex:0 0 auto !important; justify-content:center !important; }
+html.ux-fs .summary#timelinePanel{ position:fixed !important; }
+
+/* 좌/우 엣지 탭(.gv-edge): 세로 '연/표' 낱글자로 찌그러지지 않게 가로 컴팩트 칩(한 줄)으로 */
+.gv-edge{ writing-mode:horizontal-tb !important; text-orientation:mixed !important; white-space:nowrap !important;
+  min-width:52px !important; min-height:32px !important; height:32px !important; padding:0 10px !important; gap:4px !important;
+  justify-content:center !important; font-size:11px !important; letter-spacing:-.01em !important; line-height:1 !important; }
+.gv-edge .gv-edge-tx{ white-space:nowrap !important; }
+
+/* ③ 가로폰 인라인(844×390 등) — 여백·거대 노란 버튼 높이 컴팩트 → 지도 영역 확대 */
+@media (orientation: landscape) and (max-height: 520px){
+  html:not(.ux-fs) .top{ height:30px; min-height:30px; padding:0 2px; gap:5px; }
+  html:not(.ux-fs) .top h1{ font-size:12.5px; }
+  html:not(.ux-fs) .brandback{ min-height:24px; padding:0 7px; font-size:10px; }
+  html:not(.ux-fs) .h-lang{ height:24px; }
+  html:not(.ux-fs) .board{ gap:2px 8px !important; height:calc(100vh - var(--dockh, 96px) - 34px); height:calc(100dvh - var(--dockh, 96px) - 34px); }
+  html:not(.ux-fs) .summary#timelinePanel .tl-top{ display:none !important; }
+  html:not(.ux-fs) .summary#timelinePanel{ padding:2px 4px !important; gap:0 !important; }
+  html:not(.ux-fs) .summary#timelinePanel .flow .f{ font-size:10px !important; padding:1px 6px !important; }
+  html:not(.ux-fs) #gvFooter{ padding:1px 4px calc(2px + env(safe-area-inset-bottom, 0px)) !important; gap:1px !important; }
+  html:not(.ux-fs) #gvFooter #tgPill{ padding:1px 3px !important; }
+  html:not(.ux-fs) #gvFooter #tgPill .tgb{ min-height:28px !important; height:28px !important; padding:0 6px !important; font-size:10px !important; }
+  html:not(.ux-fs) #gvFooter #dock{ padding:0 4px !important; }
+  html:not(.ux-fs) #gvFooter #dock .ux-pg{ height:16px !important; min-height:0 !important; padding:0 !important; }
+  html:not(.ux-fs) #gvFooter #dock .ux-pg-hit{ height:16px !important; }
+  html:not(.ux-fs) #gvFooter #dock .dock-in{ padding-top:0 !important; gap:1px !important; }
+  html:not(.ux-fs) #gvFooter #dock .ctl-line.gv-bar{ height:36px !important; }
+  html:not(.ux-fs) #gvFooter #dock .ctl-line.gv-bar > .db{ height:32px !important; min-height:32px !important; }
+  html:not(.ux-fs) #gvFooter #dock .prog{ margin:0 2px !important; }
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -4309,7 +4348,7 @@ ready(function(){
     /* 1) 전용 토글 스위치 알약 */
     var tgw = tgPill.offsetWidth, tgh = tgPill.offsetHeight;
     var gd = toggleDefault(tgw, tgh);
-    var gp = getPos(LS_POS_TG), gL, gT;
+    var gp = isFs() ? null : getPos(LS_POS_TG), gL, gT;   /* [2026-12-29c] 전체화면에서는 저장 좌표 무시 — 알약·연표를 엣지에 고정(중앙 부유 금지) */
     var bottomDefault = !gp && !isFs() && vw < 960 && !body.classList.contains('wide') && !body.classList.contains('big');
     if (bottomDefault){
       /* #41440: 주소창 표시/숨김으로 뷰포트 높이가 달라져도 항상 독 위에 고정(CSS bottom) */
@@ -4367,7 +4406,7 @@ ready(function(){
       var td = timelineDefault();
       if (!timelinePanel.classList.contains('hyb-sized')) timelinePanel.style.width = Math.round(td.width) + 'px';
       var tw = timelinePanel.offsetWidth, th = timelinePanel.offsetHeight;
-      var tp = getPos(LS_POS_TL), tL, tT;
+      var tp = isFs() ? null : getPos(LS_POS_TL), tL, tT;
       if (tp){ tL = clamp(tp.left, 4, Math.max(4, vw - tw - 4)); tT = clamp(tp.top, 4, Math.max(4, vh - th - 4)); }
       else { tL = td.left; tT = td.top; }
       /* #3 모드 전환·리사이즈 뒤에도 연표가 현재 스테이지 안쪽에 머물도록 자동 클램핑 */
@@ -5957,6 +5996,19 @@ ready(function(){
     var vb = (S.vb || [0, 0, 860, 620]).join(' ');
     if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
   }
+  /* [2026-12-29c] 전체화면 진입/종료·가로 전환 직후 레이아웃 정착: 2D viewBox·크기(뷰포트 100% 풀스크린) 강제 재계산 */
+  function settleFsLayout(){
+    [0, 50, 180, 420, 900].forEach(function(ms){
+      setTimeout(function(){
+        try { syncLLand(); } catch (e) {}
+        try { window.dispatchEvent(new Event('resize')); } catch (e) {}     /* map-ux layoutFs·fit → 2D viewBox 재계산 */
+        try { fitLayout(); } catch (e) {}                                   /* 2D/3D 인라인 px 재계산 */
+        try { layoutPanels(); } catch (e) {}
+        try { if (window.EXPLORATION_GLOBE && window.EXPLORATION_GLOBE.refresh) window.EXPLORATION_GLOBE.refresh(); } catch (e) {}
+      }, ms);
+    });
+  }
+  /* [2026-12-29c] 전체화면·가로 전환 직후 레이아웃 정착 보조 (엣지 탭 상태는 map-ux edgePanelUX 가 관리) */
   function onRootClass(){
     syncLLand();
     var fs = isFs(), land = root.classList.contains('ux-land');
@@ -5964,14 +6016,17 @@ ready(function(){
       if (window.innerWidth > window.innerHeight || land){ autoCollapsed = true; body.classList.add('collapsed'); }
       clearTimeout(syncT); syncT = setTimeout(syncFsBase, 30);
       refreshLabels(); scheduleLayout(); setTimeout(layoutPanels, 320);
+      settleFsLayout();
     } else if (fs && land !== prevLand){
       if (land){ autoCollapsed = true; body.classList.add('collapsed'); }
       clearTimeout(syncT); syncT = setTimeout(syncFsBase, 30);
       refreshLabels(); scheduleLayout(); setTimeout(layoutPanels, 320);
+      settleFsLayout();
     } else if (!fs && prevFs){
       if (autoCollapsed){ autoCollapsed = false; body.classList.remove('collapsed'); }
       clearTimeout(syncT); syncT = setTimeout(function(){ syncInlineBase(); layoutPanels(); refreshLabels(); }, 60);
       setTimeout(layoutPanels, 350);
+      settleFsLayout();
     }
     prevFs = fs; prevLand = land;
     syncLandStage(); syncFlowMode();
@@ -6015,11 +6070,11 @@ ready(function(){
     if (root.classList.contains('ux-idle') && Date.now() - lastAct < idleLimit()) root.classList.remove('ux-idle');
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
 
-  window.addEventListener('resize', function(){ syncFlowMode(); scheduleLayout(); setTimeout(layoutPanels, 260); });
+  window.addEventListener('resize', function(){ syncLLand(); syncFlowMode(); scheduleLayout(); setTimeout(layoutPanels, 260); });
   if (window.visualViewport && window.visualViewport.addEventListener){
     window.visualViewport.addEventListener('resize', function(){ scheduleLayout(); setTimeout(layoutPanels, 80); });
   }
-  window.addEventListener('orientationchange', function(){ setTimeout(function(){ syncFlowMode(); layoutPanels(); }, 120); setTimeout(layoutPanels, 320); });
+  window.addEventListener('orientationchange', function(){ settleFsLayout(); setTimeout(function(){ syncFlowMode(); layoutPanels(); }, 120); setTimeout(layoutPanels, 320); });
   if (window.ResizeObserver){
     try { new ResizeObserver(function(){ scheduleLayout(); }).observe(document.getElementById('dock')); } catch (e) {}
     try { new ResizeObserver(function(){ scheduleLayout(); }).observe(timelinePanel); } catch (e) {}
@@ -7351,6 +7406,48 @@ ready(function(){
     l.setAttribute('aria-label', ll); l.title = ll;
   }
   window.__mapSyncFsBtns = syncFsBtns;
+  /* [2026-12-29c] 가로 전체화면 진입 순서: requestFullscreen 먼저 → screen.orientation.lock('landscape') 우선 시도
+     → lock 이 거부/미지원일 때만 ux-land(CSS 90° 회전) 폴백. lock 성공 시 ux-land 를 절대 동시에 켜지 않는다. */
+  function lockLandscapeFirst(){
+    var guardT = 0, tries = 0;
+    function guard(){
+      /* lock 을 걸었는데 OS 가 실제로 가로로 돌지 않은 환경(일부 WebView·헤드리스) — 잠시 지켜본 뒤에만 CSS 폴백 */
+      if (!(root.classList.contains('ux-fs') && !root.classList.contains('ux-land'))) return;
+      if (window.innerWidth > window.innerHeight) return;
+      var typ = '';
+      try { var s2 = screen.orientation; typ = (s2 && s2.type) || ''; } catch (e) {}
+      if (typ && !/portrait/.test(typ)) return;   /* OS 는 이미 가로 — 회전 애니메이션 중 */
+      if (++tries < 2){ guardT = setTimeout(guard, 300); return; }
+      clickHidden('uxRot');
+    }
+    function finish(){
+      if (!root.classList.contains('ux-fs')) clickHidden('uxFs');   /* ux-fs 진입 — ux-land 없이 */
+      var o = null;
+      try { o = window.screen && (screen.orientation || screen.mozOrientation || screen.msOrientation); } catch (er) {}
+      var p = null;
+      if (o && typeof o.lock === 'function'){ try { p = o.lock('landscape'); } catch (er) { p = null; } }
+      clearTimeout(guardT); guardT = setTimeout(guard, 350);
+      if (p && typeof p.then === 'function'){
+        p.then(function(){
+          /* OS 가 실제로 화면을 가로로 돌린다 — CSS 회전 절대 켜지 않음 */
+          window.__romeFsLandActive = true;
+          try { syncLLand(); } catch (er) {}
+        }, function(){
+          clearTimeout(guardT);
+          if (!root.classList.contains('ux-land')) clickHidden('uxRot');   /* lock 거부 → CSS 90° 회전 폴백 */
+        });
+      } else {
+        clearTimeout(guardT);
+        if (!root.classList.contains('ux-land')) clickHidden('uxRot');     /* lock 미지원 → CSS 90° 회전 폴백 */
+      }
+      try { syncCapFit(); } catch (er) {}
+      try { mapFsBtnPos(); syncFsBtns(); } catch (er) {}
+    }
+    var rf = null;
+    try { if (!document.fullscreenElement && root.requestFullscreen) rf = root.requestFullscreen(); } catch (er) {}
+    if (rf && typeof rf.then === 'function') rf.then(finish, function(){ if (!root.classList.contains('ux-fs')) clickHidden('uxRot'); });
+    else finish();
+  }
   function initMapFsBtn(){
     if (!mapbox || mapbox.querySelector(':scope > #mapCtrl')) return;
     var ctl = document.createElement('div'); ctl.id = 'mapCtrl'; ctl.className = 'map-ctrl';
@@ -7370,7 +7467,11 @@ ready(function(){
         var pOn = (land && physL()) || (!land && !physL());
         if (!fs) clickHidden('uxFs');                                   /* 일반 → 세로 전체화면 (가로 잠금 없음) */
         else if (pOn) clickHidden('uxClose');                            /* 이미 세로 전체화면 → 종료 */
-        else clickHidden('uxRot');                                       /* 가로 전체화면 → 세로(실회전/CSS 회전) */
+        else if (!land && physL()){
+          /* OS landscape lock 으로 회전된 가로 전체화면 → 잠금 해제로 세로 복귀 (ux-land 켜지 않음) */
+          if (window.__romeFsUnlock) window.__romeFsUnlock();
+        }
+        else clickHidden('uxRot');                                       /* CSS 회전 가로 전체화면 → 세로 */
       } catch (er) {}
       try { if (!root.classList.contains('ux-fs') && window.__romeFsUnlock) window.__romeFsUnlock(); } catch (er) {}
       try { syncCapFit(); } catch (er) {}
@@ -7381,11 +7482,13 @@ ready(function(){
       var fs = root.classList.contains('ux-fs'), land = root.classList.contains('ux-land');
       try {
         var lOn2 = (land && !physL()) || (!land && physL());
-        if (!fs) clickHidden(physL() ? 'uxFs' : 'uxRot');             /* 일반 → 가로 전체화면 (이미 물리 가로면 그대로 전체화면, 세로면 lock/CSS 회전) */
+        if (!fs){
+          if (physL()) clickHidden('uxFs');                             /* 이미 물리 가로 → 회전 없이 전체화면 */
+          else lockLandscapeFirst();                                     /* 세로 → 전체화면 먼저 + orientation.lock 우선 */
+        }
         else if (lOn2) clickHidden('uxClose');                          /* 이미 가로 전체화면 → 종료 */
-        else clickHidden('uxRot');                                      /* 세로 전체화면 → 가로 전체화면 */
+        else lockLandscapeFirst();                                       /* 세로 전체화면 → 가로 전체화면 (lock 우선) */
       } catch (er) {}
-      try { if (!root.classList.contains('ux-fs') && window.__romeFsUnlock) window.__romeFsUnlock(); } catch (er) {}
       try { syncCapFit(); } catch (er) {}
       try { mapFsBtnPos(); syncFsBtns(); } catch (er) {}
     });
@@ -8778,36 +8881,46 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 </script>
 
 <script id="fs-orientation-lock-js">
-/* ═══ 2026-12-29 #59507 · 2026-12-29b 수정 — [가로폰] 클릭 시 ux-land 가 즉시 켜져 #landWrap 90° CSS 회전이 먼저 동작하고,
-   전체화면이 활성화된 뒤 screen.orientation.lock('landscape') 를 재시도한다.
-   · lock 성공 → OS 가 실제로 회전하면 map-ux 가 ux-land 를 자동 해제하고 진짜 가로 전체화면이 된다.
-   · lock 미지원/거부(iOS Safari·데스크톱·인앱 WebView) → ux-land 가 그대로 유지되어 CSS 90° 회전 폴백이 계속 동작한다.
-   (기존 520ms 뒤 uxRot 를 다시 클릭해 회전을 도로 끄던 버그 제거 — '가로 모드가 안 됨'의 원인 중 하나) ═══ */
+/* ═══ 2026-12-29c 핫픽스 — 이중 회전 방지 ═══
+   · [가로폰] 클릭 시 requestFullscreen 먼저 → screen.orientation.lock('landscape') 를 우선 시도(위 lockLandscapeFirst).
+     lock 이 Reject/미지원일 때만 ux-land(CSS 90° 회전) 폴백이 켜지고, 아래 코드는 lock 재시도를 전혀 하지 않는다.
+   · ux-land 가 켜진 상태에서 orientationchange/가로 resize 가 오면 0ms 에 즉시 ux-land 해제(이중 회전 종료).
+   · 전체화면을 나가면 방향 잠금 해제. ═══ */
 (function(){
   var doc = document, root = doc.documentElement;
   function o(){ try { return screen.orientation || screen.mozOrientation || screen.msOrientation; } catch (e) { return null; } }
   function lockLand(){
-    try { var so = o(); if (so && typeof so.lock === 'function'){ var p = so.lock('landscape'); if (p && p.catch) p.catch(function(){}); return true; } } catch (e) {}
-    return false;
+    try { var so = o(); if (so && typeof so.lock === 'function'){ var p = so.lock('landscape'); if (p && p.catch) p.catch(function(){}); return p || Promise.resolve(true); } } catch (e) {}
+    return Promise.reject(new Error('unsupported'));
   }
   function unlockLand(){ try { var so = o(); if (so && typeof so.unlock === 'function') so.unlock(); } catch (e) {} }
   window.__romeFsLock = lockLand; window.__romeFsUnlock = unlockLand;
-  var prevFs = false, prevLand = false, t1 = 0, t2 = 0, t3 = 0;
+  window.__romeFsLandActive = false;
+  /* ux-land(CSS 90° 회전) 가 켜져 있는데 화면이 이미 가로가 되면(OS 회전·기기 회전) 지체 없이 해제 */
+  function clearLandNow(){
+    if (!root.classList.contains('ux-land')) return;
+    if (!(root.classList.contains('ux-fs') && window.innerWidth > window.innerHeight)) return;
+    root.classList.remove('ux-land');
+    try { window.dispatchEvent(new Event('resize')); } catch (e) {}   /* map-ux layoutFs → setLand(false, keepLock) 상태 동기화(잠금 유지) */
+    try { if (window.__mapSyncFsBtns) window.__mapSyncFsBtns(); } catch (e) {}
+  }
+  window.addEventListener('orientationchange', clearLandNow);
+  window.addEventListener('resize', clearLandNow);
+  try {
+    if (window.matchMedia){
+      var mq = window.matchMedia('(orientation: landscape)');
+      if (mq && mq.addEventListener) mq.addEventListener('change', clearLandNow);
+      else if (mq && mq.addListener) mq.addListener(clearLandNow);
+    }
+  } catch (e) {}
+  setInterval(clearLandNow, 200);
+  var prevFs = false, prevLand = false;
   function onFs(){
     var fs = root.classList.contains('ux-fs'), land = root.classList.contains('ux-land');
     if (fs === prevFs && land === prevLand) return;
     prevFs = fs; prevLand = land;
-    clearTimeout(t1); clearTimeout(t2); clearTimeout(t3);
-    if (fs && land){
-      /* 전체화면 활성화 직후 lock 재시도 (requestFullscreen 은 비동기) */
-      lockLand();
-      t1 = setTimeout(lockLand, 140);
-      t2 = setTimeout(lockLand, 460);
-      t3 = setTimeout(lockLand, 900);
-    } else if (!fs){
-      /* 전체화면을 나가면 방향 잠금 해제 (세로↔가로 전환 중에는 유지) */
-      unlockLand();
-    }
+    if (!fs){ unlockLand(); window.__romeFsLandActive = false; }
+    clearLandNow();
     try { if (window.__mapSyncFsBtns) window.__mapSyncFsBtns(); } catch (e) {}
   }
   try { new MutationObserver(onFs).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
@@ -8817,7 +8930,10 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
       try { var ex = doc.exitFullscreen || doc.webkitExitFullscreen; if (ex){ var q = ex.call(doc); if (q && q.catch) q.catch(function(){}); } } catch (e) {}
       return;
     }
-    if (root.classList.contains('ux-fs') && root.classList.contains('ux-land')){ lockLand(); setTimeout(lockLand, 140); }
+    /* 시스템(뒤로가기·ESC)으로 OS 전체화면만 먼저 플린 경우 앱 상태 정리 */
+    if (!doc.fullscreenElement && root.classList.contains('ux-fs')){
+      try { var c = doc.getElementById('uxClose'); if (c) c.click(); } catch (e) {}
+    }
   });
 })();
 </script>
