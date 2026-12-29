@@ -3073,6 +3073,9 @@ html body .card.acc.c34 > .c34-thumb::after{
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.10), inset 0 -9px 12px -9px rgba(6,14,26,.55);
   background:linear-gradient(180deg, rgba(10,22,40,0) 58%, rgba(10,22,40,.30) 100%);
 }
+/* 기본(딥 네이비) 외 테마: 카드 좌우 패딩이 있어 썸네일을 44×33으로 살짝 줄여 자막 잘림 방지 */
+html:not([data-theme="navy"]) body .card.acc.c34{ grid-template-columns:44px minmax(0,1fr); column-gap:8px; }
+html:not([data-theme="navy"]) body .card.acc.c34 > .c34-thumb{ width:44px; height:33px; }
 html body .card.acc.c34 > .c34-head{ grid-column:2; grid-row:1; }
 html body .card.acc.c34 > .c34-sub{ grid-column:2; grid-row:2; }
 html body .card.acc.c34 > .card-detail{ grid-column:1 / -1; }
