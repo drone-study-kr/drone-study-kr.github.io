@@ -3088,6 +3088,17 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
   overflow:visible!important; text-overflow:clip!important; padding-left:8px!important; padding-right:8px!important;
 }
 </style>
+<style id="usan-logo-rain-1229">
+/* ☔ 2026-12-29 메인 헤더·푸터 로고: 0·1 비 흐름 + 황금빛 우산 튕김 복구 (단일 금테 유지 · index.html only) */
+/* 헤더 — 5-pack 이 숨긴 canvas.hs-canvas 재활성 + 배지 배경 */
+html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ background:#0E1E36!important; }
+html body header.top .brandrow .brand-mark.hs-mark .hs-stage > canvas.hs-canvas{ display:block!important; }
+/* 푸터 — .ft-logo 안 .hs-stage + canvas.hs-canvas (hs-script 가 .hs-stage > canvas.hs-canvas 자동 픽업) */
+html body footer#astraFooter .ft-logo{ display:block!important; padding:0!important; }
+html body footer#astraFooter .ft-logo > .hs-stage{ position:relative; display:block; width:100%; height:100%; border-radius:12px; overflow:hidden; isolation:isolate; background:#0E1E36; }
+html body footer#astraFooter .ft-logo > .hs-stage > canvas.hs-canvas{ position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
+html body footer#astraFooter .ft-logo > .hs-stage > svg.hs-umb{ position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
+</style>
 </head>
 <body>
 
@@ -3307,107 +3318,12 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
       <a class="brand-mark hs-mark" href="./" aria-label="우산노트 홈">
         <span class="hs-stage">
           <canvas class="hs-canvas" aria-hidden="true"></canvas>
-          <!-- 우산 패스 3개 + 노란 시계바늘 — 기존 bm-svg 와 동일 (살 없음 · 흰 테두리 3.2 · #F4C95D) -->
+          <!-- 2026-12-29: 단일 금테 스쿼클 + 우산·시계바늘(SVG) · 0·1 비 + 황금빛 튕김은 canvas.hs-canvas(hs-script) -->
           <svg class="hs-umb bm-badge" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <defs>
-    <mask id="hsBadgeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-      <rect x="0" y="0" width="64" height="64" fill="#fff"/>
-      <path d="M11.5 38.5 C11.5 25.8 20.2 17.2 32 17.2 C43.8 17.2 52.5 25.8 52.5 38.5 L52.5 64 L11.5 64 Z" fill="#000"/>
-    </mask>
-    <clipPath id="hsBadgeClip"><rect x="4.6" y="4.6" width="54.8" height="54.8" rx="11.6"/></clipPath>
-  </defs>
-  <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="#0E1E36"/>
-  <g clip-path="url(#hsBadgeClip)"><g mask="url(#hsBadgeMask)">
-  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="5.6" font-weight="700" fill="#7FB2DF" opacity=".6" text-anchor="middle">
-    <text x="6.2" y="4.7">1</text>
-    <text x="6.2" y="11.6">0</text>
-    <text x="6.2" y="18.5">1</text>
-    <text x="6.2" y="25.4">1</text>
-    <text x="6.2" y="32.3">0</text>
-    <text x="6.2" y="39.2">1</text>
-    <text x="6.2" y="46.1">0</text>
-    <text x="6.2" y="53.0">1</text>
-    <text x="6.2" y="59.9">0</text>
-    <text x="12.4" y="3.2">0</text>
-    <text x="12.4" y="10.1">1</text>
-    <text x="12.4" y="17.0">1</text>
-    <text x="12.4" y="23.9">0</text>
-    <text x="12.4" y="30.8">0</text>
-    <text x="12.4" y="37.7">0</text>
-    <text x="12.4" y="44.6">1</text>
-    <text x="12.4" y="51.5">1</text>
-    <text x="12.4" y="58.4">0</text>
-    <text x="18.6" y="5.8">1</text>
-    <text x="18.6" y="12.7">1</text>
-    <text x="18.6" y="19.6">0</text>
-    <text x="18.6" y="26.5">0</text>
-    <text x="18.6" y="33.4">0</text>
-    <text x="18.6" y="40.3">0</text>
-    <text x="18.6" y="47.2">1</text>
-    <text x="18.6" y="54.1">0</text>
-    <text x="18.6" y="61.0">1</text>
-    <text x="24.8" y="4.0">0</text>
-    <text x="24.8" y="10.9">0</text>
-    <text x="24.8" y="17.8">1</text>
-    <text x="24.8" y="24.7">0</text>
-    <text x="24.8" y="31.6">1</text>
-    <text x="24.8" y="38.5">1</text>
-    <text x="24.8" y="45.4">0</text>
-    <text x="24.8" y="52.3">0</text>
-    <text x="24.8" y="59.2">0</text>
-    <text x="32.0" y="5.2">1</text>
-    <text x="32.0" y="12.1">1</text>
-    <text x="32.0" y="19.0">0</text>
-    <text x="32.0" y="25.9">1</text>
-    <text x="32.0" y="32.8">0</text>
-    <text x="32.0" y="39.7">1</text>
-    <text x="32.0" y="46.6">1</text>
-    <text x="32.0" y="53.5">1</text>
-    <text x="32.0" y="60.4">0</text>
-    <text x="39.2" y="3.6">1</text>
-    <text x="39.2" y="10.5">0</text>
-    <text x="39.2" y="17.4">0</text>
-    <text x="39.2" y="24.3">1</text>
-    <text x="39.2" y="31.2">1</text>
-    <text x="39.2" y="38.1">0</text>
-    <text x="39.2" y="45.0">0</text>
-    <text x="39.2" y="51.9">0</text>
-    <text x="39.2" y="58.8">0</text>
-    <text x="45.4" y="6.0">1</text>
-    <text x="45.4" y="12.9">1</text>
-    <text x="45.4" y="19.8">0</text>
-    <text x="45.4" y="26.7">1</text>
-    <text x="45.4" y="33.6">1</text>
-    <text x="45.4" y="40.5">1</text>
-    <text x="45.4" y="47.4">0</text>
-    <text x="45.4" y="54.3">1</text>
-    <text x="45.4" y="61.2">1</text>
-    <text x="51.6" y="4.4">1</text>
-    <text x="51.6" y="11.3">0</text>
-    <text x="51.6" y="18.2">1</text>
-    <text x="51.6" y="25.1">0</text>
-    <text x="51.6" y="32.0">1</text>
-    <text x="51.6" y="38.9">0</text>
-    <text x="51.6" y="45.8">0</text>
-    <text x="51.6" y="52.7">1</text>
-    <text x="51.6" y="59.6">1</text>
-    <text x="57.8" y="3.2">1</text>
-    <text x="57.8" y="10.1">1</text>
-    <text x="57.8" y="17.0">0</text>
-    <text x="57.8" y="23.9">0</text>
-    <text x="57.8" y="30.8">1</text>
-    <text x="57.8" y="37.7">1</text>
-    <text x="57.8" y="44.6">0</text>
-    <text x="57.8" y="51.5">0</text>
-    <text x="57.8" y="58.4">0</text>
-  </g>
-  </g></g>
   <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/>
-  <!-- white umbrella -->
   <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
   <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- golden clock hands -->
   <circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>
   <path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
   <path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
@@ -4288,110 +4204,18 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
   </svg>
   <div class="ft-in">
     <div class="ft-brand">
-      <span class="ft-logo" aria-hidden="true"><svg class="bm-svg bm-badge" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <defs>
-    <mask id="ftBadgeMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-      <rect x="0" y="0" width="64" height="64" fill="#fff"/>
-      <path d="M11.5 38.5 C11.5 25.8 20.2 17.2 32 17.2 C43.8 17.2 52.5 25.8 52.5 38.5 L52.5 64 L11.5 64 Z" fill="#000"/>
-    </mask>
-    <clipPath id="ftBadgeClip"><rect x="4.6" y="4.6" width="54.8" height="54.8" rx="11.6"/></clipPath>
-  </defs>
-  <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="#0E1E36"/>
-  <g clip-path="url(#ftBadgeClip)"><g mask="url(#ftBadgeMask)">
-  <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="5.6" font-weight="700" fill="#7FB2DF" opacity=".6" text-anchor="middle">
-    <text x="6.2" y="4.7">1</text>
-    <text x="6.2" y="11.6">0</text>
-    <text x="6.2" y="18.5">1</text>
-    <text x="6.2" y="25.4">1</text>
-    <text x="6.2" y="32.3">0</text>
-    <text x="6.2" y="39.2">1</text>
-    <text x="6.2" y="46.1">0</text>
-    <text x="6.2" y="53.0">1</text>
-    <text x="6.2" y="59.9">0</text>
-    <text x="12.4" y="3.2">0</text>
-    <text x="12.4" y="10.1">1</text>
-    <text x="12.4" y="17.0">1</text>
-    <text x="12.4" y="23.9">0</text>
-    <text x="12.4" y="30.8">0</text>
-    <text x="12.4" y="37.7">0</text>
-    <text x="12.4" y="44.6">1</text>
-    <text x="12.4" y="51.5">1</text>
-    <text x="12.4" y="58.4">0</text>
-    <text x="18.6" y="5.8">1</text>
-    <text x="18.6" y="12.7">1</text>
-    <text x="18.6" y="19.6">0</text>
-    <text x="18.6" y="26.5">0</text>
-    <text x="18.6" y="33.4">0</text>
-    <text x="18.6" y="40.3">0</text>
-    <text x="18.6" y="47.2">1</text>
-    <text x="18.6" y="54.1">0</text>
-    <text x="18.6" y="61.0">1</text>
-    <text x="24.8" y="4.0">0</text>
-    <text x="24.8" y="10.9">0</text>
-    <text x="24.8" y="17.8">1</text>
-    <text x="24.8" y="24.7">0</text>
-    <text x="24.8" y="31.6">1</text>
-    <text x="24.8" y="38.5">1</text>
-    <text x="24.8" y="45.4">0</text>
-    <text x="24.8" y="52.3">0</text>
-    <text x="24.8" y="59.2">0</text>
-    <text x="32.0" y="5.2">1</text>
-    <text x="32.0" y="12.1">1</text>
-    <text x="32.0" y="19.0">0</text>
-    <text x="32.0" y="25.9">1</text>
-    <text x="32.0" y="32.8">0</text>
-    <text x="32.0" y="39.7">1</text>
-    <text x="32.0" y="46.6">1</text>
-    <text x="32.0" y="53.5">1</text>
-    <text x="32.0" y="60.4">0</text>
-    <text x="39.2" y="3.6">1</text>
-    <text x="39.2" y="10.5">0</text>
-    <text x="39.2" y="17.4">0</text>
-    <text x="39.2" y="24.3">1</text>
-    <text x="39.2" y="31.2">1</text>
-    <text x="39.2" y="38.1">0</text>
-    <text x="39.2" y="45.0">0</text>
-    <text x="39.2" y="51.9">0</text>
-    <text x="39.2" y="58.8">0</text>
-    <text x="45.4" y="6.0">1</text>
-    <text x="45.4" y="12.9">1</text>
-    <text x="45.4" y="19.8">0</text>
-    <text x="45.4" y="26.7">1</text>
-    <text x="45.4" y="33.6">1</text>
-    <text x="45.4" y="40.5">1</text>
-    <text x="45.4" y="47.4">0</text>
-    <text x="45.4" y="54.3">1</text>
-    <text x="45.4" y="61.2">1</text>
-    <text x="51.6" y="4.4">1</text>
-    <text x="51.6" y="11.3">0</text>
-    <text x="51.6" y="18.2">1</text>
-    <text x="51.6" y="25.1">0</text>
-    <text x="51.6" y="32.0">1</text>
-    <text x="51.6" y="38.9">0</text>
-    <text x="51.6" y="45.8">0</text>
-    <text x="51.6" y="52.7">1</text>
-    <text x="51.6" y="59.6">1</text>
-    <text x="57.8" y="3.2">1</text>
-    <text x="57.8" y="10.1">1</text>
-    <text x="57.8" y="17.0">0</text>
-    <text x="57.8" y="23.9">0</text>
-    <text x="57.8" y="30.8">1</text>
-    <text x="57.8" y="37.7">1</text>
-    <text x="57.8" y="44.6">0</text>
-    <text x="57.8" y="51.5">0</text>
-    <text x="57.8" y="58.4">0</text>
-  </g>
-  </g></g>
+      <span class="ft-logo" aria-hidden="true"><span class="hs-stage">
+  <canvas class="hs-canvas" aria-hidden="true"></canvas>
+  <svg class="hs-umb" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/>
-  <!-- white umbrella -->
   <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
   <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- golden clock hands -->
   <circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>
   <path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
   <path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
-</svg></span>
+</svg>
+</span></span>
       <div class="ft-id">
         <div class="ft-name">Usan Note</div>
         <div class="ft-tag" data-astra="ftTag">역사·교양 인터랙티브 지도</div>
@@ -9006,8 +8830,8 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
   var STILL_T = 0.34;          // prefers-reduced-motion 정지 프레임 시각(초) — 로고
   var BAND_STILL_T = 2.60;     // prefers-reduced-motion 정지 프레임 시각(초) — 헤더·푸터 배너
   var MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
-  var RAIN = '143,215,255';    // #8FD7FF — bv6 0·1 비
-  var GOLD = '217,177,84';     // #D9B154 — 404.html 골드 스파크
+  var RAIN = '127,178,223';    // #7FB2DF — 정품 배지 0·1 비 색
+  var GOLD = '244,201,93';     // #F4C95D — 황금빛 스파크 (우산에 튀는 0·1)
   var DROP = '235,198,105';    // 충돌 직전 낙하 금빛 0·1 방울
 
   function rnd(n){ var s = Math.sin(n*12.9898)*43758.5453; return s - Math.floor(s); }
@@ -9026,18 +8850,18 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
     return 0;
   }
 
-  /* ── 0·1 비 기둥: index.html bv6 컬럼 x(6,12,18,24,32,40,46,52,58) 그대로 ── */
-  var RAIN_FS = 6.4, RAIN_STEP = 8;
+  /* ── 0·1 비 기둥: 9열(금테 안쪽 7.4..56.6 균등) · 10행(step 6.4 × 10 = 64) · 기준 이미지(36535) 밀도 ── */
+  var RAIN_FS = 5.6, RAIN_STEP = 6.4, RAIN_N = 10;
   var RAIN_DEF = [
-    { x:6,  shift:8, off:7  },
-    { x:12, shift:4, off:31 },
-    { x:18, shift:8, off:53 },
-    { x:24, shift:4, off:19 },
-    { x:32, shift:8, off:44 },
-    { x:40, shift:4, off:9  },
-    { x:46, shift:8, off:27 },
-    { x:52, shift:4, off:58 },
-    { x:58, shift:8, off:36 }
+    { x:7.4,   shift:8, off:7  },
+    { x:13.55, shift:4, off:31 },
+    { x:19.7,  shift:8, off:53 },
+    { x:25.85, shift:4, off:19 },
+    { x:32.0,  shift:8, off:44 },
+    { x:38.15, shift:4, off:9  },
+    { x:44.3,  shift:8, off:27 },
+    { x:50.45, shift:4, off:58 },
+    { x:56.6,  shift:8, off:36 }
   ];
   var COLS = RAIN_DEF.map(function(d, i){
     var per = d.shift, ch = [];
@@ -9081,17 +8905,22 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
 
   /* ── 우산 그늘(돔 아치 + 기둥 아래 13..51) = index.html bmMask path 그대로.
      evenodd 클립으로 0·1 비를 100% 차단 ── */
-  var CLIP = new Path2D('M0 0H64V64H0Z M13 38C13 26.5 21 19 32 19C43 19 51 26.5 51 38L51 64L13 64Z');
+  /* 우산 그늘(5-pack 정품 배지 shield path 와 동일) = 비 100% 차단 */
+  var CLIP = new Path2D('M0 0H64V64H0Z M11.5 38.5C11.5 25.8 20.2 17.2 32 17.2C43.8 17.2 52.5 25.8 52.5 38.5L52.5 64L11.5 64Z');
+  /* 금테 안쪽 둥근 사각(4.6..59.4 rx11.6) — 0·1·스파크가 금테 밖으로 새지 않게 */
+  var INNER = (function(){ var q = new Path2D(), x=4.6, y=4.6, w=54.8, h=54.8, r=11.6;
+    q.moveTo(x+r,y); q.lineTo(x+w-r,y); q.arcTo(x+w,y,x+w,y+r,r); q.lineTo(x+w,y+h-r); q.arcTo(x+w,y+h,x+w-r,y+h,r);
+    q.lineTo(x+r,y+h); q.arcTo(x,y+h,x,y+h-r,r); q.lineTo(x,y+r); q.arcTo(x,y,x+r,y,r); q.closePath(); return q; })();
 
   function drawRain(ctx, t){
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.font = '800 ' + RAIN_FS + 'px ' + MONO;
+    ctx.font = '700 ' + RAIN_FS + 'px ' + MONO;
     ctx.fillStyle = 'rgb(' + RAIN + ')';
     for (var i=0;i<COLS.length;i++){
       var c = COLS[i], s0 = (t*c.v + c.off) % 64;
-      for (var k=0;k<8;k++){
+      for (var k=0;k<RAIN_N;k++){
         var y = s0 + k*RAIN_STEP; if (y >= 64) y -= 64;
-        var a = fadeAt(y);                 // index.html bm-rain 은 글자별 fill-opacity 없이 bmFade 그라디언트만 적용
+        var a = fadeAt(y) * 0.78;          // 기준 이미지(#7FB2DF · .6) 톤에 맞춘 차분한 그라디언트
         if (a < 0.015) continue;
         ctx.globalAlpha = a > 1 ? 1 : a;
         ctx.fillText(c.ch[k % c.per], c.x, y);
@@ -9142,10 +8971,14 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
     var k = cw / VB;
     ctx.setTransform(k,0,0,k,0,0);
     ctx.save();
+    ctx.clip(INNER);                    // 금테 안쪽 둥근 사각만
     ctx.clip(CLIP, 'evenodd');          // 우산 그늘 아래는 비 100% 차단
     drawRain(ctx, t);
     ctx.restore();
-    drawSparks(ctx, t);                 // 골드 0·1 포물선 스파크(+낙하 방울) — 우산 위 레이어
+    ctx.save();
+    ctx.clip(INNER);
+    drawSparks(ctx, t);                 // 골드 0·1 포물선 스파크(+낙하 윗방울) — 우산 위 레이어
+    ctx.restore();
   }
 
   /* ════════════════════════════════════════════════════════════════════
