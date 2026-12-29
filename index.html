@@ -3370,6 +3370,79 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
   html[data-lang="ko"] body .card.acc.c34 .c34-head{ gap:4px!important; }
 }
 </style>
+<style id="usan-1229-card6-hero-cta-preview">
+/* ═══════════════════════════════════════════════════════════════════════════
+   2026-12-29 (index.html only)
+   ① 카드 우측 안쪽 여백 6px — BC 칩·[도표|▶|열기] 바가 카드 테두리에 붙지 않고 숨통
+      (상단 [☆|필터|연표] 캡슐도 같은 6px 안쪽으로 → 3줄 좌우 끝선 dL=dR=0.0px 유지)
+   ② 히어로 버튼 2개 정확히 50:50 (grid 1fr 1fr, gap 8px, border-radius 12px)
+   ③ 대항해시대 60초 미리보기(--clean) 5개국어 실시간 자막 오버레이
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ① 카드 우측 안쪽 여백 6px (모든 언어·테마) · 1px 테두리 안쪽 기준 6px */
+html body .card.acc.c34{ padding-right:6px!important; }
+html[data-lang="ko"]:not([data-theme="navy"]) body .card.acc.c34{ padding-right:6px!important; }
+html[data-lang="ko"]:not([data-theme="navy"]) body .card.acc.c34 .c34-head .meta{ margin-right:0!important; }
+html[data-lang="ko"]:not([data-theme="navy"]) body .card.acc.c34 .c34-sub{ margin-right:0!important; max-width:100%!important; }
+/* 상단 [☆|필터|연표] 캡슐도 같은 6px 안쪽 (카드 내용 오른쪽 끝 366/336/1106 = BC 칩·하단 바와 dL=dR=0.0px) */
+html .plainbar .pb-actions{ margin-right:6px; }
+/* 하단 바는 정확히 repeat(3, 1fr) = 1:1:1 정삼등분 유지 */
+html[data-lang="ko"] body .card.acc.c34 .c34-sub{ grid-template-columns:minmax(0,1fr) repeat(3, var(--rc-ko-u))!important; }
+
+/* ② 히어로 CTA 두 버튼 1:1 (반반) · radius 12px */
+html .astra-hero .hero-cta{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+html .astra-hero .hero-btn{ border-radius:12px; min-width:0; padding:0 8px; gap:6px; }
+html .astra-hero .hero-btn-primary, html .astra-hero .hero-btn-ghost{ flex:none; width:100%; min-width:0; }
+html .astra-hero .hero-btn > span{ min-width:0; }
+html[data-lang="en"] .astra-hero .hero-btn-primary{ font-size:12.5px; letter-spacing:-.025em; }
+html[data-lang="en"] .astra-hero .hero-btn-ghost{ font-size:12px; }
+@media (max-width:380px){
+  html .astra-hero .hero-btn{ padding:0 6px; gap:5px; }
+  html .astra-hero .hero-btn-primary{ font-size:12.5px; }
+  html .astra-hero .hero-btn-ghost{ font-size:11.5px; }
+  html[data-lang="en"] .astra-hero .hero-btn-primary{ font-size:11.5px; letter-spacing:-.03em; }
+  html[data-lang="en"] .astra-hero .hero-btn-ghost{ font-size:11px; }
+}
+
+/* ③ 대항해시대 --clean 60초 미리보기 · 5개국어 실시간 자막 오버레이 (딥네이비 반투명 필 · 최대 2줄 · pointer-events:none) */
+.usn-vsub{
+  position:absolute; left:50%; bottom:8px; transform:translateX(-50%);
+  z-index:5; width:max-content; max-width:92%; box-sizing:border-box;
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  padding:4px 10px; border-radius:8px;
+  background:rgba(7,16,31,.80); border:1px solid rgba(244,201,93,.28);
+  box-shadow:0 2px 10px rgba(0,0,0,.35);
+  color:#FFFDF7; text-align:center; pointer-events:none; user-select:none;
+  -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+  font-family:var(--sans, "Pretendard", sans-serif);
+}
+.usn-vsub[hidden]{ display:none!important; }
+.usn-vsub-m{
+  display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden;
+  font-size:12px; font-weight:700; line-height:1.32; letter-spacing:-.01em;
+  text-shadow:0 1px 2px rgba(0,0,0,.55); word-break:keep-all; overflow-wrap:anywhere;
+}
+.usn-vsub-s{
+  display:block; font-size:10px; font-weight:600; line-height:1.28; letter-spacing:-.005em;
+  color:rgba(255,240,214,.86);
+}
+.usn-vsub-s[hidden]{ display:none!important; }
+html[data-lang="ja"] .usn-vsub-m, html[data-lang="zh-TW"] .usn-vsub-m, html[data-lang="zh-CN"] .usn-vsub-m{ letter-spacing:0; }
+html[data-lang="en"] .usn-vsub-m{ letter-spacing:-.015em; word-break:normal; }
+html[data-lang="en"] .usn-vsub-s{ letter-spacing:-.01em; word-break:normal; }
+@media (max-width:380px){
+  .usn-vsub{ bottom:6px; padding:3px 8px; max-width:94%; }
+  .usn-vsub-m{ font-size:11px; }
+  .usn-vsub-s{ font-size:9.5px; }
+}
+/* 가로 전체화면: 영상 프레임이 커지므로 자막도 확대, 하단 바 위에 */
+#videoModal.vm-fs:not(.vm-port) .usn-vsub, #videoModal.vm-rot .usn-vsub{ bottom:54px; max-width:86%; padding:6px 16px; }
+#videoModal.vm-fs:not(.vm-port) .usn-vsub-m, #videoModal.vm-rot .usn-vsub-m{ font-size:17px; }
+#videoModal.vm-fs:not(.vm-port) .usn-vsub-s, #videoModal.vm-rot .usn-vsub-s{ font-size:13px; }
+#videoModal.vm-fs.vm-port .usn-vsub{ bottom:10px; max-width:88%; padding:5px 12px; }
+#videoModal.vm-fs.vm-port .usn-vsub-m{ font-size:13.5px; }
+#videoModal.vm-fs.vm-port .usn-vsub-s{ font-size:11px; }
+</style>
 </head>
 <body>
 
@@ -4702,6 +4775,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
         <img id="mpImgB" class="mp-im mp-im-b" alt="" aria-hidden="true" decoding="async">
         <video class="mp-vid" id="mpVideo" muted autoplay loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
         <span class="mp-load" id="mpLoad" aria-hidden="true"><i></i></span>
+        <div class="usn-vsub" id="mpSub" aria-live="off" hidden><span class="usn-vsub-m" id="mpSubM"></span><span class="usn-vsub-s" id="mpSubS" hidden></span></div>
       </div>
       <div class="mp-subbar">
         <span class="mp-live" id="mpLive"><i aria-hidden="true"></i><span id="mpLiveTxt">자동 재생</span></span>
@@ -4738,6 +4812,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
         <iframe class="vm-emb" id="vmEmbed" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen hidden></iframe>
         <span class="vm-load" id="vmLoad" aria-hidden="true"><i></i></span>
         <span class="vm-chip" id="vmChip">유튜브 본편 곧 공개 · 1분 3D 미리보기</span>
+        <div class="usn-vsub" id="vmSub" aria-live="off" hidden><span class="usn-vsub-m" id="vmSubM"></span><span class="usn-vsub-s" id="vmSubS" hidden></span></div>
       </div>
       <div class="vm-bar" id="vmBar">
         <span class="vm-live" id="vmLive"><i aria-hidden="true"></i><span id="vmLiveTxt">미리보기</span></span>
@@ -5799,7 +5874,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
     'history-map':      [[0,16.05],[16.05,24],[24,36.6],[36.6,60]],
     'bible-map':        [[0,19.6],[19.6,34.4],[34.4,38.6],[38.6,60]],
     'crusades-map':     [[0,25.9],[25.9,33.2],[33.2,45.2],[45.2,60]],
-    'exploration-map':  [[0,24.4],[24.4,31],[31,33.8],[33.8,60]],
+    'exploration-map':  [[0,24.4],[24.4,31],[31,33.0],[33.0,60]],  /* 2026-12-29 --clean 60s 재컷: 1415·1488·1492 / 1498 / 1573 아카풀코(은) / 1588·1600 */
     'ww1-map':          [[0,24.2],[24.2,34.5],[34.5,41.5],[41.5,60]],
     'ww2-map':          [[4.8,17.45],[17.45,35.05],[35.05,50.7],[50.7,60]],  /* 0–4.8s 는 1942/1945/1939 도입부 훅 → MP_INTRO 로 분리(어떤 시대 줄도 강조 0) */
     'money-power-map':  [[0,17.8],[17.8,29.3],[29.3,40.7],[40.7,60]]
@@ -5809,6 +5884,76 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
     'ww2-map': [0, 4.8]   /* 0–1s 1942 훅 · 1–2s 1945 훅 · 2–4.8s 1939 제목 도입부 (4.8s 컷부터 39.09–40.07 본편) */
   };
   var MP_VIDEO_BASE = 'assets/previews/';
+  /* ── 🌐 2026-12-29: 대항해시대 --clean 60초 미리보기 · 5개국어 실시간 자막 (video.currentTime → cue) ──
+     · 영상 1개(assets/previews/exploration-map.mp4?v=clean1229 · 무자막·무음 720p 60.0s) 위에 현재 사이트 언어 자막만 오버레이
+     · 컷 9개 = discovery timeline highlight(scene guide §7) · 자막 16줄 = 공식 5개국어 SRT(128큐)에서 해당 구간만 재매핑
+     · 대항해시대만 1.0× 재생(자막 가독) — 다른 8개 지도는 기존 2.0× 미리보기 100% 유지 */
+  var MP_SUB = {"exploration-map":{"ko":[{"a":0.0,"b":3.0,"c":1,"t":"누가 바닷길을 차지했을까?"},{"a":3.0,"b":4.6,"c":2,"t":"리스본에서 출항"},{"a":4.75,"b":9.313,"c":4,"t":"1415년 8월 21일, 포르투갈이 세우타를 점령했다"},{"a":9.4,"b":13.573,"c":24,"t":"1488년, 폭풍에 밀린 배가 남쪽 끝을 돌았다"},{"a":13.693,"b":17.0,"c":25,"t":"돌아오는 길에 희망봉을 보았다"},{"a":17.0,"b":20.328,"c":29,"t":"9월 6일, 라고메라를 떠났다"},{"a":20.448,"b":24.232,"c":30,"t":"36일 뒤인 10월 12일, 육지가 보였다"},{"a":24.4,"b":27.615,"c":46,"t":"1498년 5월 20일, 함대가 칼리컷 앞바다에 닿았다"},{"a":27.735,"b":31.0,"c":47,"t":"“우리는 기독교인과 향신료를 찾으러 왔다”","s":"원정대 사절의 대답 · 「호토이루」"},{"a":31.0,"b":33.697,"c":97,"t":"1573년, 마닐라 갈레온 무역이 자리를 잡았다"},{"a":33.817,"b":37.763,"c":98,"t":"아메리카의 은이 중국의 비단과 맞바뀌었다"},{"a":37.8,"b":41.651,"c":109,"t":"1588년 8월 7일 밤, 불붙은 배 여덟 척이 다가왔다"},{"a":42.651,"b":44.551,"c":110,"t":"대형이 무너졌다"},{"a":45.351,"b":48.551,"c":111,"t":"스페인 함대는 닻줄을 끊고 흩어졌다"},{"a":48.8,"b":53.297,"c":127,"t":"그 대가는 원주민과 아프리카 사람들이 치렀다"},{"a":54.367,"b":60.0,"c":128,"t":"바다는 하나였다"}],"en":[{"a":0.0,"b":3.0,"c":1,"t":"Who would claim the sea routes?"},{"a":3.0,"b":4.6,"c":2,"t":"Sailing from Lisbon"},{"a":4.75,"b":9.313,"c":4,"t":"On August 21, 1415, Portugal seized Ceuta."},{"a":9.4,"b":13.573,"c":24,"t":"In 1488, driven by storms, his ship rounded the southern tip."},{"a":13.693,"b":17.0,"c":25,"t":"On the way home, he sighted the Cape of Good Hope."},{"a":17.0,"b":20.328,"c":29,"t":"On September 6, they left La Gomera."},{"a":20.448,"b":24.232,"c":30,"t":"Thirty-six days later, on October 12, land was sighted."},{"a":24.4,"b":27.615,"c":46,"t":"On May 20, 1498, the fleet reached the waters off Calicut."},{"a":27.735,"b":31.0,"c":47,"t":"“We have come in search of Christians and spices.”","s":"reply of the expedition’s envoys · the Roteiro"},{"a":31.0,"b":33.697,"c":97,"t":"In 1573, the Manila galleon trade took hold."},{"a":33.817,"b":37.763,"c":98,"t":"American silver was exchanged for Chinese silk."},{"a":37.8,"b":41.651,"c":109,"t":"On the night of August 7, 1588, eight blazing ships bore down on them."},{"a":42.651,"b":44.551,"c":110,"t":"The formation broke"},{"a":45.351,"b":48.551,"c":111,"t":"The Spanish fleet cut its anchor cables and scattered."},{"a":48.8,"b":53.297,"c":127,"t":"The cost was paid by Indigenous peoples and Africans."},{"a":54.367,"b":60.0,"c":128,"t":"The seas became one."}],"ja":[{"a":0.0,"b":3.0,"c":1,"t":"だれが海路を手にするのか？"},{"a":3.0,"b":4.6,"c":2,"t":"リスボンより出航"},{"a":4.75,"b":9.313,"c":4,"t":"1415年8月21日、ポルトガルがセウタを占領した"},{"a":9.4,"b":13.573,"c":24,"t":"1488年、嵐に押された船が南端を回った"},{"a":13.693,"b":17.0,"c":25,"t":"帰路の途中で喜望峰を見た"},{"a":17.0,"b":20.328,"c":29,"t":"9月6日、ラ・ゴメラ島を出た"},{"a":20.448,"b":24.232,"c":30,"t":"36日後の10月12日、陸が見えた"},{"a":24.4,"b":27.615,"c":46,"t":"1498年5月20日、艦隊はカリカット沖に達した"},{"a":27.735,"b":31.0,"c":47,"t":"「われわれはキリスト教徒と香辛料を求めて来た」","s":"遠征隊使節の返答 · 『ロテイロ』"},{"a":31.0,"b":33.697,"c":97,"t":"1573年、マニラ・ガレオン貿易が定着した"},{"a":33.817,"b":37.763,"c":98,"t":"アメリカの銀が中国の絹と交換された"},{"a":37.8,"b":41.651,"c":109,"t":"1588年8月7日の夜、火を放った8隻の船が迫った"},{"a":42.651,"b":44.551,"c":110,"t":"陣形が崩れた"},{"a":45.351,"b":48.551,"c":111,"t":"スペイン艦隊は錨綱を切って散り散りになった"},{"a":48.8,"b":53.297,"c":127,"t":"その代償は先住民とアフリカの人々が払った"},{"a":54.367,"b":60.0,"c":128,"t":"海はひとつだった"}],"zh-TW":[{"a":0.0,"b":3.0,"c":1,"t":"誰將掌控海路？"},{"a":3.0,"b":4.6,"c":2,"t":"自里斯本出航"},{"a":4.75,"b":9.313,"c":4,"t":"1415年8月21日，葡萄牙佔領休達。"},{"a":9.4,"b":13.573,"c":24,"t":"1488年，被風暴吹送的船隻繞過了南端。"},{"a":13.693,"b":17.0,"c":25,"t":"返航途中，他們看到了好望角。"},{"a":17.0,"b":20.328,"c":29,"t":"9月6日，船隊離開拉戈梅拉島。"},{"a":20.448,"b":24.232,"c":30,"t":"36天後的10月12日，陸地出現在眼前。"},{"a":24.4,"b":27.615,"c":46,"t":"1498年5月20日，船隊抵達卡利卡特近海。"},{"a":27.735,"b":31.0,"c":47,"t":"「我們是為尋找基督徒和香料而來。」","s":"遠征隊使節的回答 · 《羅特伊羅》"},{"a":31.0,"b":33.697,"c":97,"t":"1573年，馬尼拉大帆船貿易站穩了腳跟。"},{"a":33.817,"b":37.763,"c":98,"t":"美洲的白銀換來了中國的絲綢。"},{"a":37.8,"b":41.651,"c":109,"t":"1588年8月7日夜，八艘燃火的船逼近了。"},{"a":42.651,"b":44.551,"c":110,"t":"陣形瓦解了"},{"a":45.351,"b":48.551,"c":111,"t":"西班牙艦隊砍斷錨纜，四散而去。"},{"a":48.8,"b":53.297,"c":127,"t":"其代價由原住民和非洲人承擔。"},{"a":54.367,"b":60.0,"c":128,"t":"大海本為一體"}],"zh-CN":[{"a":0.0,"b":3.0,"c":1,"t":"谁将掌控海路？"},{"a":3.0,"b":4.6,"c":2,"t":"自里斯本出航"},{"a":4.75,"b":9.313,"c":4,"t":"1415年8月21日，葡萄牙占领休达。"},{"a":9.4,"b":13.573,"c":24,"t":"1488年，被风暴吹送的船只绕过了南端。"},{"a":13.693,"b":17.0,"c":25,"t":"返航途中，他们看到了好望角。"},{"a":17.0,"b":20.328,"c":29,"t":"9月6日，船队离开拉戈梅拉岛。"},{"a":20.448,"b":24.232,"c":30,"t":"36天后的10月12日，陆地出现在眼前。"},{"a":24.4,"b":27.615,"c":46,"t":"1498年5月20日，船队抵达卡利卡特近海。"},{"a":27.735,"b":31.0,"c":47,"t":"“我们是为寻找基督徒和香料而来。”","s":"远征队使节的回答 · 《罗特伊罗》"},{"a":31.0,"b":33.697,"c":97,"t":"1573年，马尼拉大帆船贸易站稳了脚跟。"},{"a":33.817,"b":37.763,"c":98,"t":"美洲的白银换来了中国的丝绸。"},{"a":37.8,"b":41.651,"c":109,"t":"1588年8月7日夜，八艘燃火的船逼近了。"},{"a":42.651,"b":44.551,"c":110,"t":"阵形瓦解了"},{"a":45.351,"b":48.551,"c":111,"t":"西班牙舰队砍断锚缆，四散而去。"},{"a":48.8,"b":53.297,"c":127,"t":"其代价由原住民和非洲人承担。"},{"a":54.367,"b":60.0,"c":128,"t":"大海本为一体"}]}};
+  var USN_SUB_STATE = { mp:'', vm:'' };
+  function mpRateFor(slug){ return (slug === 'exploration-map') ? 1.0 : MP_VIDEO_RATE; }
+  function mpVideoSrc(slug){ return MP_VIDEO_BASE + slug + '.mp4' + (slug === 'exploration-map' ? '?v=clean1229' : ''); }
+  function usnSubCues(slug, lang){ var d = MP_SUB && MP_SUB[slug]; if (!d) return null; return d[lang] || d.ko || null; }
+  function usnSubApply(box, mEl, sEl, slug, lang, t, active, tag){
+    if (!box || !mEl) return;
+    var cues = active ? usnSubCues(slug, lang) : null;
+    var rec = null;
+    if (cues){
+      for (var i = 0; i < cues.length; i++){
+        var c = cues[i];
+        if (t + 0.0005 >= c.a && t < c.b){ rec = c; break; }
+      }
+    }
+    if (!rec){
+      if (!box.hidden) box.hidden = true;
+      if (box.getAttribute('data-ci')) box.setAttribute('data-ci', '');
+      if (USN_SUB_STATE[tag]) USN_SUB_STATE[tag] = '';
+      return;
+    }
+    var key = lang + '|' + rec.a + '|' + rec.b;
+    if (USN_SUB_STATE[tag] !== key){
+      USN_SUB_STATE[tag] = key;
+      box.setAttribute('data-ci', key);
+      mEl.textContent = rec.t || '';
+      if (rec.s && sEl){ sEl.textContent = rec.s; sEl.hidden = false; box.classList.add('has-sub'); }
+      else if (sEl){ sEl.textContent = ''; sEl.hidden = true; box.classList.remove('has-sub'); }
+    }
+    if (box.hidden) box.hidden = false;
+  }
+  function mpSubSync(t){ usnSubApply(mpSubEl, mpSubMEl, mpSubSEl, MP_SYNC_STATE.slug, curLang(), t || 0, !!MP_SYNC_STATE.on, 'mp'); }
+  function vmSubSync(t){ usnSubApply(vmSubEl, vmSubMEl, vmSubSEl, VM_ST.slug, curLang(), t || 0, VM_ST.mode === 'mp4' && !VM_ST.embedOn, 'vm'); }
+  /* ── 📐 카드 우측 6px 여백으로 1px이라도 제목이 잘리는 카드만 폰트 크기 자동 축소(비KO 긴 제목) — 나머지 카드 기하 변화 0 ── */
+  function usnFitCardTitles(){
+    try {
+      var cards = document.querySelectorAll('.card.acc.c34');
+      for (var i = 0; i < cards.length; i++){
+        var h = cards[i].querySelector('.c34-head h3');
+        if (!h || h.offsetParent === null) continue;
+        if (h.getAttribute('data-usnfit')) { h.style.removeProperty('font-size'); h.removeAttribute('data-usnfit'); }
+        var sw = h.scrollWidth, cw = h.clientWidth;
+        if (cw > 0 && sw > cw + 0.5){
+          var fs = parseFloat(getComputedStyle(h).fontSize) || 14;
+          var ns = Math.floor(fs * (cw / sw) * 100) / 100 - 0.15;
+          if (ns < 9.5) ns = 9.5;
+          h.style.setProperty('font-size', ns + 'px', 'important');
+          h.setAttribute('data-usnfit', ns);
+        }
+      }
+    } catch(e){}
+  }
+  (function(){
+    var ft = 0;
+    function fitSoon(){ if (ft) clearTimeout(ft); ft = setTimeout(function(){ ft = 0; usnFitCardTitles(); }, 50); }
+    fitSoon();
+    window.addEventListener('load', function(){ usnFitCardTitles(); setTimeout(usnFitCardTitles, 400); setTimeout(usnFitCardTitles, 1400); });
+    window.addEventListener('resize', fitSoon);
+    document.addEventListener('click', function(e){ if (e.target && e.target.closest && e.target.closest('.subtab')) setTimeout(usnFitCardTitles, 30); }, true);
+    try {
+      new MutationObserver(fitSoon).observe(document.documentElement, {attributes:true, attributeFilter:['data-lang']});
+      var mo2 = new MutationObserver(fitSoon);
+      var subs = document.querySelectorAll('.subpanel, .subpanel .card.acc.c34');
+      for (var i = 0; i < subs.length; i++) mo2.observe(subs[i], {attributes:true, attributeFilter:['hidden']});
+    } catch(e){}
+  })();
   var mpVidEl = document.getElementById('mpVideo');
   var MP_SYNC_STATE = { on:false, slug:'', segs:null, raf:0, curSeg:-1, lastSec:-1 };
 
@@ -5823,6 +5968,9 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
   var mpImgBEl = document.getElementById('mpImgB');
   var mpLiveTxtEl = document.getElementById('mpLiveTxt');
   var mpCapEl = document.getElementById('mpCap');
+  var mpSubEl = document.getElementById('mpSub');
+  var mpSubMEl = document.getElementById('mpSubM');
+  var mpSubSEl = document.getElementById('mpSubS');
   var mpOpenEl = document.getElementById('mpOpenBtn');
   var mpCloseXEl = document.getElementById('mpCloseX');
   var mpCloseBtnEl = document.getElementById('mpCloseBtn');
@@ -6141,6 +6289,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
     }
   }
   function mpGaugeSyncTime(t){
+    mpSubSync(t);
     if (!mpGaugeEl || !MP_SYNC_STATE.on) return;
     var segs = MP_SYNC_STATE.segs;
     if (!segs) return;
@@ -6233,8 +6382,9 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
   var MP_VIDEO_RATE = 2.0;
   function mpVidRate(){
     if (!mpVidEl) return;
-    try { if (mpVidEl.defaultPlaybackRate !== MP_VIDEO_RATE) mpVidEl.defaultPlaybackRate = MP_VIDEO_RATE; } catch(e){}
-    try { if (mpVidEl.playbackRate !== MP_VIDEO_RATE) mpVidEl.playbackRate = MP_VIDEO_RATE; } catch(e){}
+    var R = mpRateFor(MP_SYNC_STATE.slug);
+    try { if (mpVidEl.defaultPlaybackRate !== R) mpVidEl.defaultPlaybackRate = R; } catch(e){}
+    try { if (mpVidEl.playbackRate !== R) mpVidEl.playbackRate = R; } catch(e){}
   }
   /* 첫 프레임(loadeddata/canplay) 준비 순간에만 영상 페이드인 — 그 전엔 #050b16 + 스피너 */
   function mpVidReady(){
@@ -6251,6 +6401,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
       }
     }
     MP_SYNC_STATE.on = false; MP_SYNC_STATE.slug = ''; MP_SYNC_STATE.segs = null; MP_SYNC_STATE.curSeg = -1; MP_SYNC_STATE.lastSec = -1;
+    try { mpSubSync(0); } catch(e){}
     if (mpModal) mpModal.classList.remove('mp-hasvid', 'mp-sync', 'mp-vid-ready');
     if (mpGaugeEl){
       var r = mpGaugeEl.querySelector('.mp-g-rows');
@@ -6281,13 +6432,14 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
     mpModal.classList.add('mp-sync');
     mpSyncMarkRows();
     mpModal.classList.remove('mp-vid-ready');
-    try { mpVidEl.defaultPlaybackRate = MP_VIDEO_RATE; mpVidEl.playbackRate = MP_VIDEO_RATE; } catch(e){}
+    var R = mpRateFor(slug);
+    try { mpVidEl.defaultPlaybackRate = R; mpVidEl.playbackRate = R; } catch(e){}
     if (mpVidEl.getAttribute('data-slug') !== slug){
       mpVidEl.setAttribute('data-slug', slug);
       /* poster(2D 웹폰)를 두지 않는다 — 첫 프레임 전 2D 깜빡임의 원인 */
       mpVidEl.removeAttribute('poster');
       mpVidEl.muted = true;
-      mpVidEl.src = MP_VIDEO_BASE + slug + '.mp4';
+      mpVidEl.src = mpVideoSrc(slug);
       try { mpVidEl.load(); } catch(e){}
     } else {
       try { mpVidEl.currentTime = 0; } catch(e){}
@@ -6381,6 +6533,9 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
   var vmChipEl = document.getElementById('vmChip');
   var vmLiveTxtEl = document.getElementById('vmLiveTxt');
   var vmCapEl = document.getElementById('vmCap');
+  var vmSubEl = document.getElementById('vmSub');
+  var vmSubMEl = document.getElementById('vmSubM');
+  var vmSubSEl = document.getElementById('vmSubS');
   var vmFsPBtnEl = document.getElementById('vmFsPBtn');
   var vmFsLBtnEl = document.getElementById('vmFsLBtn');
   var vmGaugeEl = document.getElementById('vmGauge');
@@ -6451,11 +6606,13 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
     vmFsLabel();
     vmStateLabels();
     if (VM_ST.mode === 'mp4' && vmPlayBtnEl && !vmPlayBtnEl.hidden) vmPlaySync(!!(vmVidEl && !vmVidEl.paused));
+    try { vmSubSync(vmVidEl ? (vmVidEl.currentTime || 0) : 0); } catch(e){}
   }
   function vmVidRate(){
     if (!vmVidEl) return;
-    try { if (vmVidEl.defaultPlaybackRate !== MP_VIDEO_RATE) vmVidEl.defaultPlaybackRate = MP_VIDEO_RATE; } catch(e){}
-    try { if (vmVidEl.playbackRate !== MP_VIDEO_RATE) vmVidEl.playbackRate = MP_VIDEO_RATE; } catch(e){}
+    var R = mpRateFor(VM_ST.slug);
+    try { if (vmVidEl.defaultPlaybackRate !== R) vmVidEl.defaultPlaybackRate = R; } catch(e){}
+    try { if (vmVidEl.playbackRate !== R) vmVidEl.playbackRate = R; } catch(e){}
   }
   /* 2026-12-29: 중앙 재생 오버레이 동기화 — playing 즉시(.is-playing → opacity 0 · pointer-events none, 0.12s), 멈추면 다시 표시 */
   function vmPlaySync(playing){
@@ -6483,7 +6640,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
     vmCapEl.hidden = true;
     if (vmVidEl.getAttribute('data-slug') !== slug){
       vmVidEl.setAttribute('data-slug', slug);
-      vmVidEl.src = MP_VIDEO_BASE + slug + '.mp4';
+      vmVidEl.src = mpVideoSrc(slug);
       try { vmVidEl.load(); } catch(e){}
     } else {
       try { vmVidEl.currentTime = 0; } catch(e){}
@@ -6518,6 +6675,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
       vmLiteImgEl.hidden = true; vmLiteImgEl.removeAttribute('src');
     }
     vmCapEl.hidden = true;
+    try { vmSubSync(0); } catch(e){}
     vmStateLabels();
   }
   function vmEmbedStart(sec){
@@ -6533,6 +6691,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
       vmEmbedEl.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(VM_ST.bili) + '&autoplay=1&high_quality=1';
     } else return;
     VM_ST.embedOn = true;
+    try { vmSubSync(0); } catch(e){}
     vmLiteEl.hidden = true;
     vmEmbedEl.hidden = false;
     vmCapEl.hidden = !(t > 0);
@@ -6546,6 +6705,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
   }
   function vmSyncTime(t){
     if (VM_ST.mode !== 'mp4') return;
+    vmSubSync(t);
     var segs = VM_ST.segs; if (!segs || !vmGaugeEl) return;
     var u = vmUI();
     var total = 0, i, a, b;
@@ -6734,6 +6894,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
     try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch(e){}
     vmModal.hidden = true;
     VM_ST.mode = ''; VM_ST.slug = ''; VM_ST.segs = null; VM_ST.curSeg = -1; VM_ST.lastSec = -1; VM_ST.embedOn = false; VM_ST.yt = ''; VM_ST.bili = '';
+    try { vmSubSync(0); } catch(e){}
     vmCurCard = null;
     document.body.style.overflow = '';
     /* × · 닫기 · 바깥 탭 · ESC 로 닫을 때: 누른 히스토리 칸(전체화면 중이면 2칸)을 되감아 ghost 항목을 남기지 않음. popstate로 닫힌 경우는 이미 되감김 */
