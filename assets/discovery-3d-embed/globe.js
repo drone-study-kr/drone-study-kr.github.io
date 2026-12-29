@@ -2015,21 +2015,38 @@ function mvAim(instant){
   if(instant||state.reduce){ state.lon=tl; state.lat=t.lat; state.dist=t.dist; }
   state.dirty=true; state.animUntil=nowMs()+6000;
 }
-function mvFocus(i, instant){
-  state.camFree=false; state.stage=mvStaged()?0:Math.max(0,mvN()-1);
-  mvResetRoutes(); mvAim(instant);
+/* [2026-12-29 자동 카메라 버그]
+   · camFree(사용자가 자동 카메라를 끈 상태)는 이제 장면을 바꿔도 풀리지 않는다 —
+     예전에는 mvFocus 가 camFree=false 로 되돌려 장면 전환(또는 재생) 순간 카메라가 다시 자동으로 움직이는데,
+     버튼 글자는 그대로 OFF 로 남아 상태가 어긋났다. OFF 는 장면 전환·재생 중에도 유지된다.
+   · force=true 는 '시점(view)' 같은 명시적 설정 변경에서만 한 번 카메라를 다시 맞출 때 쓴다. */
+function mvFocus(i, instant, force){
+  state.stage=mvStaged()?0:Math.max(0,mvN()-1);
+  mvResetRoutes();
+  if(force||!state.camFree) mvAim(instant);
+}
+/* 지금 보이는 시점에 카메라를 그대로 멈춘다 — 진행 중인 비행(mvAim)·관성·드래그 속도까지 즉시 0 */
+function mvHold(){
+  state.camTau=120; state.tlon=state.lon; state.tlat=state.lat; state.tdist=state.dist;
+  state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0;
+  state.dirty=true;
+}
+function mvEmit(){
+  try{ document.dispatchEvent(new CustomEvent('mv2:cam')); }catch(e){}
 }
 function mvUser(){
-  state.camTau=120; state.tlon=state.lon; state.tlat=state.lat; state.tdist=state.dist;
-  if(!state.camFree){ state.camFree=true; try{ document.dispatchEvent(new CustomEvent('mv2:user')); }catch(e){} }
+  mvHold();
+  if(!state.camFree){ state.camFree=true; try{ document.dispatchEvent(new CustomEvent('mv2:user')); }catch(e){} mvEmit(); }
 }
 var MV2API={
   quality:function(q){ if(q&&QUAL[q]){ state.q=q; if(resizeCanvas()&&state.mode==='3d') paintNow(); state.animUntil=nowMs()+4000; } return state.q; },
-  view:function(v){ if(v&&v!==state.view){ state.view=v; mvFocus(state.cur,false); if(state.mode==='3d') mvLayoutOverlay(); } return state.view; },
+  view:function(v){ if(v&&v!==state.view){ state.view=v; mvFocus(state.cur,false,true); if(state.mode==='3d') mvLayoutOverlay(); } return state.view; },
   stage:function(k){ if(typeof k==='number'){ k=clamp(k,0,Math.max(0,mvN()-1)); if(k!==state.stage){ state.stage=k; if(state.mode==='3d'){ mvClasses(); mvMeasure(); mvReplace=true; mvUpdateOverlay(); mvReplace=true; state.dirty=true; if(state.view==='auto'&&!state.camFree) mvAim(false); state.animUntil=nowMs()+6000; } } } return state.stage; },
   count:function(){ return mvN(); },
   pad:function(p){ var o=state.pad; if(o.t!==p.t||o.r!==p.r||o.b!==p.b||o.l!==p.l){ state.pad=p; if(state.mode==='3d') mvLayoutOverlay(); } },
-  follow:function(){ state.camFree=false; mvAim(false); },
+  follow:function(){ state.camFree=false; mvAim(false); mvEmit(); return state.camFree; },
+  /* 자동 카메라 끄기 — 즉시 현재 시점에 멈추고, 장면이 바뀌어도 사용자의 시점을 지킨다 */
+  stop:function(){ if(!state.camFree){ state.camFree=true; mvHold(); mvEmit(); } return state.camFree; },
   free:function(){ return state.camFree; },
   relayout:function(){ if(state.mode==='3d'){ mvLayoutOverlay(); state.dirty=true; } },
   reset:function(){ mvSig=''; if(state.mode==='3d'){ buildOverlay(state.cur); focusScene(state.cur,true); shipBuild(state.cur); state.dirty=true; } },

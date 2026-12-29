@@ -20,9 +20,13 @@ var quality=get(K.q,fine?'high':'std'); if(QS.indexOf(quality)<0) quality='std';
 var views={watch:'auto',explore:'all',study:'all'};
 try{ var vs=JSON.parse(get(K.view,'{}')); for(var m0 in views) if(VIEWS.indexOf(vs[m0])>=0) views[m0]=vs[m0]; }catch(e){}
 var order=get(K.order,'story')==='chron'?'chron':'story';
-if(ON){ root.classList.add('mv2','mv-'+mode); }
+/* [2026-12-29 steer] 학습 모드는 클래식 자유 레이아웃(리사이즈·이동·연표 패널·연표 칩 바·토글 4개)으로 복원 —
+   감상·탐험 모드만 Museum v2 고정 화면을 쓴다. 학습 모드에서는 html.mv2 를 붙이지 않고(mv-sc) 클래식 화면 그대로 + 상단 모드 탭만 올린다. */
+var SC=ON&&mode==='study';
+if(ON&&!SC){ root.classList.add('mv2','mv-'+mode); }
+if(SC){ root.classList.add('mv-sc','mv-'+mode); }
 /* 하단 바 '접기' 기억값은 모든 지도가 함께 쓴다 — 박물관 화면에는 접기가 없으므로 시작할 때만 잠시 0 으로 읽히게 하고 바로 되돌린다 */
-var LF='usannote_dock_fold_v1', fold=ON?get(LF,null):null; if(fold&&fold!=='0') put(LF,'0');
+var LF='usannote_dock_fold_v1', fold=(ON&&!SC)?get(LF,null):null; if(fold&&fold!=='0') put(LF,'0');
 
 /* ───────── 문구 (5개국어) ───────── */
 var LI=['ko','en','ja','zh-TW','zh-CN'];
@@ -36,7 +40,7 @@ var TX={
   order:['장면 순서','Scene order','場面の順序','場景順序','场景顺序'], story:['스토리순','Story','ストーリー順','故事順序','故事顺序'], chron:['연대순','By date','年代順','年代順序','年代顺序'],
   scenes:['전체 {n}장면','{n} scenes','全{n}場面','共{n}個場景','共{n}个场景'],
   quick:['빠른 설정','Quick settings','クイック設定','快速設定','快速设置'], full:['전체 설정','All settings','すべての設定','全部設定','全部设置'],
-  cam:['자동 카메라','Auto camera','自動カメラ','自動鏡頭','自动镜头'], camOff:['자동 카메라 켜기','Resume auto camera','自動カメラを再開','重新開啟自動鏡頭','重新开启自动镜头'],
+  camOn:['자동 카메라 ON','Auto camera ON','自動カメラ ON','自動鏡頭 ON','自动镜头 ON'], camOff:['자동 카메라 OFF','Auto camera OFF','自動カメラ OFF','自動鏡頭 OFF','自动镜头 OFF'],
   stops:['항해 지점','Stops','航海の地点','航程地點','航程地点'], stops2:['장면의 지점','Places in this scene','この場面の地点','本場景地點','本场景地点'],
   museum:['박물관 화면','Museum view','博物館モード','博物館畫面','博物馆画面'], classic:['클래식 화면(예전 배치)','Classic layout','クラシック画面','經典版面','经典版面'],
   cap:['자막','Captions','字幕','字幕','字幕'], voc:['단어집','Glossary','用語集','詞彙表','词汇表'], close:['닫기','Close','閉じる','關閉','关闭'],
@@ -71,6 +75,7 @@ window.MV2={
   tut:{targets:[['#mapbox'],['#mvTabs'],['#mapCtrl'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
 };
 if(!ON){ whenReady(addClassicSwitch); return; }
+if(SC){ whenReady(initStudyClassic); return; }
 
 /* ───────── 도우미 ───────── */
 function $(s,e){ return (e||doc).querySelector(s); }
@@ -106,7 +111,10 @@ var oSeg=function(id){ return seg(id,['story','chron'],function(){ return order;
 function build(){
   var app=$('.app'), top=$('.top'), board=$('#board'), side=$('.side'), mapbox=$('#mapbox'), dock=$('#dock'), bar=$('#bar'), stage=$('.stage-col');
   ui.tabs=seg('mvTabs',MODES,function(){ return mode; },setMode,'modes',true); app.insertBefore(ui.tabs,top.nextSibling);
-  ui.auto=el('button','mvAuto'); ui.auto.addEventListener('click',function(e){ e.stopPropagation(); if(G()){ G().follow(); syncAuto(); } }); mapbox.appendChild(ui.auto);
+  /* [2026-12-29 자동 카메라 버그] 예전에는 누를 때마다 G().follow() 만 불러 켜기만 됐고 끄기가 없었다 → 진짜 토글 */
+  ui.auto=el('button','mvAuto'); ui.auto.setAttribute('aria-pressed','true');
+  ui.auto.addEventListener('click',function(e){ e.stopPropagation(); var g=G(); if(!g) return; if(g.free()) g.follow(); else g.stop(); syncAuto(); });
+  mapbox.appendChild(ui.auto);
   ui.rail=el('div','mvRail'); ui.railHead=el('div','mvRailHead'); ui.order=oSeg('mvOrder'); ui.count=el('span','mvCount');
   ui.railHead.appendChild(ui.order); ui.railHead.appendChild(ui.count); ui.rail.appendChild(ui.railHead); board.insertBefore(ui.rail,side);
   ui.info=el('div','mvInfo'); ui.info.innerHTML='<p class="mv-k"></p><h2></h2><div class="mv-prog" aria-hidden="true"></div>'; dock.insertBefore(ui.info,dock.firstChild);
@@ -147,6 +155,8 @@ function syncLg(){ var b=$('#mapLgBtn'); if(b&&compact()&&!isFs()) b.setAttribut
 function capReset(){ if(window.__expCapRefresh) window.__expCapRefresh(); }
 function setMode(m){
   if(m===mode) return;
+  /* [2026-12-29 steer] 학습 모드는 클래식 자유 레이아웃 — 화면 구조가 다르므로 새로고침해 전환한다 */
+  if(m==='study'){ put(K.mode,'study'); try{ location.reload(); }catch(e){} return; }
   mode=m; put(K.mode,m);
   MODES.forEach(function(x){ root.classList.toggle('mv-'+x,x===m); });
   root.classList.remove('mv-lg'); if(m==='watch') quick(false);
@@ -215,7 +225,7 @@ function info(){
     S.pins.forEach(function(p){ var a=split(p.short), b=el('button'), u=el('u'), s=el('span'), d=el('em'); b.setAttribute('data-id',p.id); if(p.id===sel) b.setAttribute('aria-current','true'); var tg=p.tag?(p.tag[L]||''):''; u.textContent=p.n; s.textContent=a[0]+(tg?' '+tg:''); d.textContent=a[1]; b.appendChild(u); b.appendChild(s); b.appendChild(d); var q=el('li'); q.appendChild(b); ol.appendChild(q); }); }
   root.classList.toggle('mv-pin',!!sel);
 }
-function syncAuto(){ if(!ui.auto) return; var fr=G()?G().free():false; ui.auto.textContent=T(fr?'camOff':'cam'); ui.auto.setAttribute('aria-pressed',fr?'false':'true'); later(); }
+function syncAuto(){ if(!ui.auto) return; var fr=G()?G().free():false, t=T(fr?'camOff':'camOn'); if(ui.auto.textContent!==t) ui.auto.textContent=t; ui.auto.setAttribute('aria-pressed',fr?'false':'true'); ui.auto.setAttribute('title',t); later(); }
 function syncTg(){ [['cap','#tgCap'],['voc','#tgVoc']].forEach(function(p){ var t=$(p[1]), on=!!t&&t.getAttribute('aria-checked')==='true', b=ui[p[0]]; b.setAttribute('aria-pressed',on?'true':'false'); b.setAttribute('aria-label',T(p[0])); b.title=T(p[0]); }); }
 function texts(){
   syncSegs(); ui.count.textContent=T('scenes').replace('{n}',ROME.N); $('h3',ui.quick).textContent=T('quick'); $('.mv-more',ui.quick).innerHTML=T('full')+svg('r'); $('.mv-x',ui.quick).setAttribute('aria-label',T('close'));
@@ -249,6 +259,26 @@ function pads(){
   g.pad({t:Math.round(Math.max(0,t)),r:0,b:Math.round(b),l:0}); g.relayout();
 }
 
+/* ───────── 학습 모드(클래식 자유 레이아웃) — 상단 [감상|탐험|학습] 탭만 얹는다 ───────── */
+function initStudyClassic(){
+  if($('#mvTabs')) return;
+  var t=el('div','mvTabs','mv-seg'); t.setAttribute('role','radiogroup');
+  MODES.forEach(function(k){
+    var b=el('button'); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('data-k',k);
+    b.addEventListener('click',function(e){ e.stopPropagation(); if(k===mode) return; put(K.mode,k); try{ location.reload(); }catch(er){} });
+    t.appendChild(b);
+  });
+  doc.body.appendChild(t);
+  function tr(){
+    t.setAttribute('aria-label',T('modes'));
+    $$('button',t).forEach(function(b){ var k=b.getAttribute('data-k'), on=k===mode; b.textContent=T(k)+T('modeSfx'); b.setAttribute('aria-checked',on?'true':'false'); b.tabIndex=on?0:-1; });
+  }
+  tr();
+  try{ new MutationObserver(tr).observe(root,{attributes:true,attributeFilter:['lang']}); }catch(e){}
+  try{ addClassicSwitch(); }catch(e){}
+  root.classList.add('mv-sc-ready');
+}
+
 /* ───────── 클래식 전환 ───────── */
 function classicRow(){
   var r=doc.createElement('div'); r.className='hyb-row mv-classic'; var s=doc.createElement('span'), b=doc.createElement('button'); b.type='button'; b.className='hyb-sw'; b.setAttribute('role','switch'); b.setAttribute('aria-checked',ON?'false':'true');
@@ -266,8 +296,8 @@ whenReady(function(){
   if(fold&&fold!=='0') put(LF,fold);
   build(); if(G()) G().quality(quality);
   layout(); applyOrder(); texts(); applyView(true);
-  doc.addEventListener('exp:scene',function(){ applyOrder(); info(); partScene=-1; setTimeout(tour,30); });
-  doc.addEventListener('mv2:user',syncAuto);
+  doc.addEventListener('exp:scene',function(){ applyOrder(); info(); syncAuto(); partScene=-1; setTimeout(tour,30); });
+  doc.addEventListener('mv2:user',syncAuto); doc.addEventListener('mv2:cam',syncAuto);
   var a=audio(); if(a){ a.addEventListener('timeupdate',audioStage); a.addEventListener('play',function(){ clearTimeout(tT); setTimeout(capReset,60); root.classList.add('mv-playing'); setTimeout(layout,50); }); ['pause','ended'].forEach(function(t){ a.addEventListener(t,function(){ root.classList.remove('mv-playing'); setTimeout(layout,50); }); }); a.addEventListener('ended',function(){ if(G()&&views[mode]!=='all') setStage(G().count()-1); }); }
   new MutationObserver(function(){ info(); }).observe($('#card'),{childList:true});
   ['#tgCap','#tgVoc'].forEach(function(s){ var t=$(s); if(t) new MutationObserver(function(){ syncTg(); later(); }).observe(t,{attributes:true,attributeFilter:['aria-checked']}); });
