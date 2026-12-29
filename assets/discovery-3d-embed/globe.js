@@ -52,7 +52,9 @@ var state={
   pins:[], labels:[], obstacles:[], selId:null, dotD:24, dotR:12, pinFont:17, offScale:1,
   pal:null, buf:null, sceneRegions:[],
   time:0, animUntil:0, lastAnim:0, reduce:false, hasReliefImg:null, engine:'discovery-dark-relief', dbg:{},
-  shipScene:-1, shipRoutes:null, shipShips:null, shipBeacons:null, shipInfo:[], shipT:0, shipT0:0, shipBase:0, shipDirty:true, shipKey:'', shipDrawCount:0
+  shipScene:-1, shipRoutes:null, shipShips:null, shipBeacons:null, shipInfo:[], shipT:0, shipT0:0, shipBase:0, shipDirty:true, shipKey:'', shipDrawCount:0,
+  /* [2026-12-29b] 드래그 감도 2.2배 + 관성 */
+  vlon:0, vlat:0, inertia:false, lastInT:0, dragGain:2.2, refDist:2.83, lastDegPerPx:0
 };
 var gl=null, canvasL=canvas;
 
@@ -977,6 +979,8 @@ function sceneTarget(i){
   return {lon:lon, lat:lat, dist:dist};
 }
 function focusScene(i, instant){
+  /* [2026-12-29b] 장면 비행 시작 시 관성 즉시 취소 */
+  state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0;
   var t=sceneTarget(i), tl=t.lon;
   while(tl-state.lon>180) tl-=360;
   while(tl-state.lon<-180) tl+=360;
@@ -988,12 +992,15 @@ function focusScene(i, instant){
 /* ═══ 7. 입력 (마우스 드래그·휠 / 터치 1손가락 회전·2손가락 핀치) ═══ */
 function attachCanvas(){
   /* 리스너는 레이어(#globeLayer)에 부착 — 핀 버튼 위에서도 드래그가 되고, 움직임 없는 탭은 핀 클릭으로 전달된다 */
-  var st={drag:false, id:null, x:0, y:0, dx0:0, dy0:0, moved:false, onBtn:false, pts:{}, pinch:null};
+  var st={drag:false, id:null, x:0, y:0, dx0:0, dy0:0, moved:false, onBtn:false, pts:{}, pinch:null, lastT:0};
   function cnt(){ var n=0; for(var k in st.pts) n++; return n; }
   function pinchInfo(){ var xs=[],ys=[]; for(var k in st.pts){ xs.push(st.pts[k].x); ys.push(st.pts[k].y); } return {d:Math.hypot(xs[0]-xs[1], ys[0]-ys[1])}; }
   layer.addEventListener('pointerdown', function(e){
     if(state.mode!=='3d') return;
     if(e.pointerType==='mouse' && e.button!==0) return;
+    /* [2026-12-29b] 새 터치/마우스가 닿으면 진행 중인 관성을 즉시 멈춘다 */
+    state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0;
+    st.lastT=0;
     st.pts[e.pointerId]={x:e.clientX,y:e.clientY};
     var n=cnt();
     if(n===1){
@@ -1024,12 +1031,22 @@ function attachCanvas(){
         st.moved=true;
         try{ layer.setPointerCapture(e.pointerId); }catch(err){}
       }
-      var dx=e.clientX-st.x, dy=e.clientY-st.y; st.x=e.clientX; st.y=e.clientY;
-      if(dx||dy){
-        var degPerPx=(FOV/RAD)/Math.max(1,state.H);
+      var sdx=e.clientX-st.x, sdy=e.clientY-st.y; st.x=e.clientX; st.y=e.clientY;
+      if(sdx||sdy){
+        /* [2026-12-29b] 가로 전체화면 CSS 90° 회전(#landWrap) 안에서는 화면 델타 → 논리 델타로 변환 */
+        var landRot=root.classList.contains('ux-land');
+        var dx=landRot?sdy:sdx, dy=landRot?-sdx:sdy;
+        /* [2026-12-29b] 감도 상향(기존 30/H × 2.2) + 확대(dist 감소) 시 과회전 방지 비례 보정 */
+        var degPerPx=(FOV/RAD)/Math.max(1,state.H)*state.dragGain*(state.dist/state.refDist);
+        state.lastDegPerPx=degPerPx;
         state.lon-=dx*degPerPx; state.tlon=state.lon;
         state.lat=clamp(state.lat+dy*degPerPx,-85,85); state.tlat=state.lat;
-        state.dirty=true; state.animUntil=((window.performance&&performance.now)?performance.now():Date.now())+4000;
+        /* 관성용 속도(deg/s) — 최근 몇 프레임 이동 평균 */
+        var nowT=((window.performance&&performance.now)?performance.now():Date.now());
+        var dtm=st.lastT?Math.max(8,nowT-st.lastT):16; st.lastT=nowT;
+        state.vlon=state.vlon*0.55+((-dx*degPerPx)/(dtm/1000))*0.45;
+        state.vlat=state.vlat*0.55+((dy*degPerPx)/(dtm/1000))*0.45;
+        state.dirty=true; state.animUntil=nowT+4000;
       }
       if(e.cancelable) e.preventDefault();
     }
@@ -1039,9 +1056,17 @@ function attachCanvas(){
     delete st.pts[e.pointerId];
     try{ layer.releasePointerCapture(e.pointerId); }catch(err){}
     var n=cnt();
-    if(n===1){ for(var k in st.pts){ st.id=+k; st.x=st.pts[k].x; st.y=st.pts[k].y; st.dx0=st.x; st.dy0=st.y; } st.drag=true; st.pinch=null; }
-    else if(n===0){ st.drag=false; st.id=null; st.pinch=null; st.onBtn=false; st.moved=false; canvasL.classList.remove('dragging'); }
-    else { st.pinch=pinchInfo(); st.pinch.d0=state.tdist; }
+    if(n===1){ for(var k in st.pts){ st.id=+k; st.x=st.pts[k].x; st.y=st.pts[k].y; st.dx0=st.x; st.dy0=st.y; } st.drag=true; st.pinch=null; st.lastT=0; state.inertia=false; state.vlon=0; state.vlat=0; }
+    else if(n===0){
+      var wasDrag=st.drag, wasMoved=st.moved;
+      st.drag=false; st.id=null; st.pinch=null; st.onBtn=false; st.moved=false; st.lastT=0; canvasL.classList.remove('dragging');
+      /* [2026-12-29b] 손을 뗀 순간의 속도로 관성 시작 (reduced-motion 이면 즉시 정지) */
+      if(wasDrag && wasMoved && !state.reduce && Math.hypot(state.vlon,state.vlat)>12){
+        state.inertia=true; state.lastInT=0;
+        state.animUntil=((window.performance&&performance.now)?performance.now():Date.now())+3000;
+      } else { state.inertia=false; state.vlon=0; state.vlat=0; }
+    }
+    else { st.pinch=pinchInfo(); st.pinch.d0=state.tdist; state.inertia=false; state.vlon=0; state.vlat=0; }
   }
   layer.addEventListener('pointerup', up);
   layer.addEventListener('pointercancel', up);
@@ -1049,7 +1074,8 @@ function attachCanvas(){
     if(state.mode!=='3d') return;
     e.preventDefault();
     var dy=(e.deltaMode===1)?e.deltaY*16:e.deltaY;
-    state.tdist=clamp(state.tdist*Math.exp(dy*0.0011), 1.35, 9);
+    /* [2026-12-29b] 휠 줌을 조금 더 시원하게 (0.0011 → 0.0018) — min/max dist 는 그대로 */
+    state.tdist=clamp(state.tdist*Math.exp(dy*0.0018), 1.35, 9);
     state.dirty=true; state.animUntil=((window.performance&&performance.now)?performance.now():Date.now())+4000;
   }, {passive:false});
   attachLost(canvasL);
@@ -1092,6 +1118,18 @@ function frame(ts){
       state.lastAnim=ts; state.time=ts/1000; state.dirty=true;
     }
   }
+  /* [2026-12-29b] 관성 — 지수 감쇠 exp(-dt*4.5) 로 부드럽게 감속, 극점 lat 클램프 유지 */
+  if(state.inertia && !state.reduce){
+    var nowIn=(window.performance&&performance.now)?performance.now():ts;
+    var dti=state.lastInT?Math.min(64, Math.max(4, ts-state.lastInT)):16; state.lastInT=ts;
+    state.lon+=state.vlon*dti/1000;
+    state.lat=clamp(state.lat+state.vlat*dti/1000,-85,85);
+    state.tlon=state.lon; state.tlat=state.lat;
+    var dec=Math.exp(-dti/1000*4.5);
+    state.vlon*=dec; state.vlat*=dec;
+    state.dirty=true;
+    if(Math.hypot(state.vlon,state.vlat)<2.5){ state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0; }
+  }
   if(state.overlayDirty){ state.overlayDirty=false; state.dirty=true; }
   if(state.dirty){
     state.dirty=false;
@@ -1128,6 +1166,8 @@ function syncButtons(){
 }
 function resizeCanvas(){
   var W=mapbox.clientWidth||0, H=mapbox.clientHeight||0;
+  /* [2026-12-29b] landWrap→stage-col 이동·전체화면 전환 중 순간적으로 0 크기가 측정되면 무시 (상태가 0으로 바뀌는 것 방지) */
+  if((W<8 || H<8) && state.W>=8 && state.H>=8) return false;
   var dpr=Math.min(window.devicePixelRatio||1, 2);
   if(W===state.W && H===state.H && dpr===state.dpr) return false;
   state.W=W; state.H=H; state.dpr=dpr;
@@ -1173,6 +1213,7 @@ function setMode(m, user){
     }
   }
   state.mode=m;
+  state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0;
   root.classList.toggle('globe-on', m==='3d');
   syncButtons();
   if(m==='3d'){
@@ -1262,6 +1303,21 @@ function boot(){
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', function(){ setTimeout(onResize,150); });
   if(window.ResizeObserver){ try{ new ResizeObserver(onResize).observe(mapbox); }catch(e){} }
+  /* [2026-12-29b] 전체화면·가로 회전(ux-fs/ux-land/ux-lland) 전환 직후 캔버스·범선 오버레이·핀/라벨을 즉시 재투영 */
+  function refresh3d(){
+    if(state.mode!=='3d') return;
+    try{ resizeCanvas(); }catch(e){}
+    try{ layoutOverlay(); }catch(e){}
+    state.dirty=true; state.overlayDirty=true;
+    try{ paintNow(); }catch(e){}
+    try{ state.shipKey=''; shipPaintNow(); }catch(e){}
+  }
+  var prevCls=(root.classList.contains('ux-fs')?'f':'')+(root.classList.contains('ux-land')?'l':'')+(root.classList.contains('ux-lland')?'s':'');
+  window.addEventListener('fullscreenchange', function(){ setTimeout(refresh3d,60); setTimeout(refresh3d,240); });
+  window.addEventListener('webkitfullscreenchange', function(){ setTimeout(refresh3d,60); setTimeout(refresh3d,240); });
+  try{ if(window.visualViewport && window.visualViewport.addEventListener){ window.visualViewport.addEventListener('resize', function(){ setTimeout(refresh3d,40); }); } }catch(e){}
+  try{ new MutationObserver(function(){ var k=(root.classList.contains('ux-fs')?'f':'')+(root.classList.contains('ux-land')?'l':'')+(root.classList.contains('ux-lland')?'s':''); if(k===prevCls) return; prevCls=k; setTimeout(refresh3d,30); setTimeout(refresh3d,220); setTimeout(refresh3d,650); }).observe(root,{attributes:true,attributeFilter:['class']}); }catch(e){}
+  try{ if(window.EXPLORATION_GLOBE) window.EXPLORATION_GLOBE.refresh=refresh3d; }catch(e){}
   /* 탭이 다시 보이면 범선 캔버스를 바로 이어 그린다(숨김 중 rAF 정지 → 복귀 시 첫 프레임 지연 0) */
   try{ document.addEventListener('visibilitychange', function(){ if(!document.hidden){ state.shipT0=0; state.shipKey=''; state.dirty=true; } }); }catch(e){}
   updateAria();
@@ -1666,7 +1722,8 @@ window.EXPLORATION_GLOBE={
       target:{lon:+st.tlon.toFixed(2), lat:+st.tlat.toFixed(2), dist:+st.tdist.toFixed(3)},
       pins:st.pins.length, labels:st.labels.length, visiblePins:(function(){var n=0; st.pins.forEach(function(p){ if(p.vis) n++; }); return n;})(),
       scene:st.cur, gl:!!(gl && !gl.isContextLost()), lastRenderMs:+(st.lastRenderMs||0).toFixed(1), maxRenderMs:+(st.maxRenderMs||0).toFixed(1), renderCount:st.renderCount||0,
-      ships:(st.shipShips||[]).length, shipDraws:st.shipDrawCount||0};
+      ships:(st.shipShips||[]).length, shipDraws:st.shipDrawCount||0,
+      inertia:!!st.inertia, vel:[+(st.vlon||0).toFixed(1), +(st.vlat||0).toFixed(1)], degPerPx:+(st.lastDegPerPx||0).toFixed(4), dragGain:st.dragGain};
   },
   ships:function(){
     var st=state;
@@ -1674,6 +1731,7 @@ window.EXPLORATION_GLOBE={
       draws:st.shipDrawCount||0, t:+(st.shipT||0).toFixed(2), reduce:!!st.reduce, canvas:!!shipCx, ms:+(st.shipMs||0).toFixed(2), maxMs:+(st.shipMaxMs||0).toFixed(2), hidden:(typeof document!=='undefined')?!!document.hidden:false,
       err:st.shipErr||'', items:(st.shipInfo||[]).map(function(x){ return {ri:x.ri, kind:x.kind, s:x.s, x:x.x, y:x.y, v:x.v, a:x.a, face:x.face, ang:x.ang}; })};
   },
+  refresh:function(){ if(state.mode!=='3d') return false; try{ resizeCanvas(); layoutOverlay(); }catch(e){} state.dirty=true; state.overlayDirty=true; paintNow(); state.shipKey=''; shipPaintNow(); return true; },
   dbg:function(o){ if(!state.dbg) state.dbg={}; for(var k in o) state.dbg[k]=o[k]; state.dirty=true; return state.dbg; },
   loseContext:function(){ if(gl){ var e=gl.getExtension('WEBGL_lose_context'); if(e){ e.loseContext(); return true; } } return false; },
   _dbg:function(){ if(!CPU||!state.buf) return null; var regs={}, k; for(k in CPU.regions) regs[k]=[CPU.regions[k].fill2[1], CPU.regions[k].border[1]]; return {landN:CPU.landN, coastN:CPU.coast[1], nRegions:Object.keys(regs).length, sceneRegions:CPU.sceneRegions.map(function(r){return r.length;}), arcs:CPU.arcs.map(function(a){return a.length;}), fronts:CPU.fronts.map(function(a){return a.length;}), relief:RELK, coastTex:!!coastTex}}
