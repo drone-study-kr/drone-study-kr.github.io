@@ -11,6 +11,10 @@ var K={mode:'usannote_mv2_mode_v1', q:'usannote_mv2_quality_v1', view:'usannote_
 function get(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
 function put(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 var qs=/[?&]classic=([01])/.exec(location.search); if(qs) put(K.classic,qs[1]);
+/* 2026-12-30: index.html 60초 미리보기 모달의 iframe 전용 모드 (?preview=60&lang=..) — 박물관 UI·투어를 만들지 않고
+   지구본 엔진만 돌린다. html.pv60 은 일반 방문에는 붙지 않으므로 평소 화면은 100% 그대로. */
+var PV60=/[?&]preview=60(?:&|$)/.test(location.search);
+if(PV60) root.classList.add('pv60');
 var ON=get(K.classic,'0')!=='1';
 var MODES=['watch','explore','study'], VIEWS=['auto','seq','all'], QS=['eco','std','high','ultra'];
 var wide0=window.innerWidth>=960&&window.innerHeight>520;
@@ -23,10 +27,10 @@ var order=get(K.order,'story')==='chron'?'chron':'story';
 /* [2026-12-29 steer] 학습 모드는 클래식 자유 레이아웃(리사이즈·이동·연표 패널·연표 칩 바·토글 4개)으로 복원 —
    감상·탐험 모드만 Museum v2 고정 화면을 쓴다. 학습 모드에서는 html.mv2 를 붙이지 않고(mv-sc) 클래식 화면 그대로 + 상단 모드 탭만 올린다. */
 var SC=ON&&mode==='study';
-if(ON&&!SC){ root.classList.add('mv2','mv-'+mode); }
-if(SC){ root.classList.add('mv-sc','mv-'+mode); }
+if(ON&&!SC&&!PV60){ root.classList.add('mv2','mv-'+mode); }
+if(SC&&!PV60){ root.classList.add('mv-sc','mv-'+mode); }
 /* 하단 바 '접기' 기억값은 모든 지도가 함께 쓴다 — 박물관 화면에는 접기가 없으므로 시작할 때만 잠시 0 으로 읽히게 하고 바로 되돌린다 */
-var LF='usannote_dock_fold_v1', fold=(ON&&!SC)?get(LF,null):null; if(fold&&fold!=='0') put(LF,'0');
+var LF='usannote_dock_fold_v1', fold=(ON&&!SC&&!PV60)?get(LF,null):null; if(fold&&fold!=='0') put(LF,'0');
 
 /* ───────── 문구 (5개국어) ───────── */
 var LI=['ko','en','ja','zh-TW','zh-CN'];
@@ -74,7 +78,7 @@ window.MV2={
   on:function(){ return root.classList.contains('mv2'); },
   tut:{targets:[['#mapbox'],['#mvTabs'],['#mapCtrl'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
 };
-if(!ON){ whenReady(addClassicSwitch); return; }
+if(!ON||PV60){ if(!PV60) whenReady(addClassicSwitch); return; }
 if(SC){ whenReady(initStudyClassic); return; }
 
 /* ───────── 도우미 ───────── */
