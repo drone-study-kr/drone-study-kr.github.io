@@ -106,6 +106,24 @@ html,body{overflow-x:hidden}
   text-shadow:0 1px 6px rgba(0,0,0,.7);
 }
 
+/* ── 클린 오디오: 소리 토글 버튼 · 자동재생 차단 안내 알약 (로마 3D 만) ── */
+.u3d-sound .u3d-ic-off{display:none}
+.u3d-sound[aria-pressed="false"] .u3d-ic-on{display:none}
+.u3d-sound[aria-pressed="false"] .u3d-ic-off{display:block}
+.u3d-sound[data-blocked="1"]{border-color:var(--u3d-gold); color:var(--u3d-gold); animation:u3d-snd-pulse 1.6s ease-in-out infinite}
+@keyframes u3d-snd-pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,201,93,0)}50%{box-shadow:0 0 0 5px rgba(244,201,93,.34)}}
+@media (prefers-reduced-motion:reduce){.u3d-sound[data-blocked="1"]{animation:none}}
+#u3dSoundHint{
+  display:none; position:absolute; left:50%; transform:translateX(-50%);
+  bottom:calc(66px + env(safe-area-inset-bottom,0px));
+  align-items:center; justify-content:center; min-height:44px; padding:0 18px;
+  border:1px solid var(--u3d-gold); border-radius:22px;
+  background:rgba(7,14,27,.94); color:var(--u3d-gold); font:inherit; font-size:13.5px; font-weight:800;
+  white-space:nowrap; cursor:pointer; letter-spacing:.01em;
+  box-shadow:0 6px 22px rgba(0,0,0,.5); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+#u3d-ui.u3d-need-sound #u3dSoundHint{display:inline-flex}
+
 /* 데스크톱: 모드/언어 토글을 우상단(엔진 연도 숫자 자리)에서 좌상단 제목 바로 옆으로 이동
    → 1280×720에서 우상단 연도 숫자(AD 106, 1520 등) 가림 0px */
 .u3d-gap{display:none}

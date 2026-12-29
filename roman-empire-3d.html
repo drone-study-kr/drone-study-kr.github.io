@@ -1089,9 +1089,14 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
     <input type="range" class="u3d-range" id="u3dRange" min="0" max="100" step="0.1" value="0" aria-label="재생 위치">
     <output class="u3d-time" id="u3dTime" for="u3dRange">0:00 / 0:00</output>
     <button type="button" class="u3d-btn u3d-rate" id="u3dRate" aria-label="재생 속도 1배" aria-pressed="false" title="재생 속도">1×</button>
+    <button type="button" class="u3d-btn u3d-sound" id="u3dSound" aria-label="소리 끄기" aria-pressed="true" title="소리 끄기">
+      <svg class="u3d-ic u3d-ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12 5.6v12.8L7.6 14.5H4zM14.6 8.4a5.2 5.2 0 0 1 0 7.2l1.3 1.3a7 7 0 0 0 0-9.8zM17.2 5.8a8.8 8.8 0 0 1 0 12.4l1.3 1.3a10.6 10.6 0 0 0 0-15z"/></svg>
+      <svg class="u3d-ic u3d-ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12 5.6v12.8L7.6 14.5H4zM15.2 9.6l1.4-1.4 2.3 2.3 2.3-2.3 1.4 1.4-2.3 2.3 2.3 2.3-1.4 1.4-2.3-2.3-2.3 2.3-1.4-1.4 2.3-2.3z"/></svg>
+    </button>
   </footer>
+  <button type="button" id="u3dSoundHint">소리를 켜려면 여기를 탭하세요</button>
 </div>
-<script>window.__U3D_PAGE={"liveClean":true,"langs":null};</script>
+<script>window.__U3D_PAGE={"liveClean":true,"langs":null,"audio":"audio/roman-3d/roman-empire-3d.mp3"};</script>
 <script src="assets/usannote-3d/player.js"></script>
 </body>
 </html>

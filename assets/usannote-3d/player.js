@@ -29,6 +29,60 @@
 
   if (hasLang && lang === 'en') { try { D.documentElement.lang = 'en'; } catch (e) {} }
 
+  /* ── 클린 오디오 (roman-empire-3d.html 만: window.__U3D_PAGE.audio) ──
+     · 소리는 기본 ON. 브라우저 자동재생 정책에 막히면(NotAllowedError) 안내 알약을 띄우고
+       첫 탭/키 입력에서 즉시 언락·동기 재생 (다른 8편은 P.audio 가 없어 Audio 객체조차 만들지 않음 → 404 없음)
+     · 재생/일시정지·스크럽·1×/2× 배속·클린 토글 리로드(?clean=1&t=..) 모두 엔진 시계 window.__U3D.time 과 동기 */
+  var audioSrc = (typeof P.audio === 'string' && P.audio) ? P.audio : null;
+  var audio = null, sndBtn = D.getElementById('u3dSound'), sndHint = D.getElementById('u3dSoundHint');
+  var soundOn = true, audioBlocked = false, audioDead = false, lastPlayTry = 0;
+  if (audioSrc) {
+    try {
+      audio = new Audio();
+      audio.preload = 'auto';
+      audio.setAttribute('playsinline', '');
+      audio.src = audioSrc;
+      audio.load();
+      W.__U3D_AUDIO = audio;
+    } catch (e) { audio = null; }
+  }
+  function rateNow() { var h = hook(); return (h && +h.rate === 2) ? 2 : 1; }
+  function paintSound() {
+    var need = !!(audio && soundOn && audioBlocked && !audioDead);
+    if (ui) { if (need) ui.classList.add('u3d-need-sound'); else ui.classList.remove('u3d-need-sound'); }
+    if (!sndBtn) return;
+    sndBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    sndBtn.setAttribute('data-blocked', need ? '1' : '0');
+    var label = !soundOn ? '소리 켜기' : (need ? '소리 켜기 (탭하면 소리가 켜집니다)' : '소리 끄기');
+    sndBtn.setAttribute('aria-label', label);
+    sndBtn.title = label;
+  }
+  function syncAudioTo(t, forcePlay) {
+    if (!audio || audioDead) return;
+    try {
+      audio.playbackRate = rateNow();
+      var dur = total();
+      t = Math.max(0, Math.min(+t || 0, dur > 0 ? dur : 1e9));
+      if (Math.abs((+audio.currentTime || 0) - t) > 0.12) audio.currentTime = t;
+      if (forcePlay !== false && soundOn && !audioBlocked) {
+        var pr = audio.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(function (err) {
+          if (err && err.name === 'AbortError') return;
+          audioBlocked = true; paintSound();
+        });
+      }
+    } catch (e) {}
+  }
+  function unlockSound(e) {
+    if (!audio || audioDead || !soundOn) return;
+    if (sndBtn && e && e.target && sndBtn.contains && sndBtn.contains(e.target)) return; /* 소리 버튼 자체 클릭은 버튼 핸들러가 처리 */
+    if (sndHint && e && e.target && sndHint.contains && sndHint.contains(e.target)) return;
+    if (!audioBlocked) return;
+    audioBlocked = false; paintSound();
+    var h = hook();
+    if (h && h.playing) syncAudioTo(+h.time || 0, true);
+  }
+
   function hook() { return W.__U3D || null; }
   function total() {
     var h = hook();
@@ -71,6 +125,7 @@
     rateBtn.setAttribute('aria-label', '재생 속도 ' + (r === 2 ? '2배' : '1배') + ' (누르면 ' + (r === 2 ? '1배' : '2배') + ')');
     rateBtn.setAttribute('aria-pressed', r === 2 ? 'true' : 'false');
     rateBtn.title = '재생 속도 ' + r + '×';
+    if (audio && !audioDead) { try { audio.playbackRate = r; } catch (e) {} }
     if (save) { try { sessionStorage.setItem('u3d_rate', String(r)); } catch (e) {} }
   }
 
@@ -80,6 +135,10 @@
     if (!h) return;
     h.toggle();
     paintPlay(!!h.playing);
+    if (audio && !audioDead) {
+      if (h.playing) { if (soundOn && !audioBlocked) syncAudioTo(+h.time || 0, true); }
+      else { try { audio.pause(); } catch (e) {} }
+    }
   });
 
   /* ── 배속 1× / 2× ── */
@@ -167,6 +226,7 @@
     var v = +range.value;
     W.__seek(v);
     paintTime(v);
+    if (audio && !audioDead && soundOn && !audioBlocked) { try { audio.pause(); audio.currentTime = v; } catch (e) {} }
   });
   range.addEventListener('change', endScrub);
   addEventListener('pointerup', endScrub);
@@ -200,6 +260,24 @@
       paintTime(t);
     }
     paintPlay(!!h.playing);
+    /* 클린 오디오를 엔진 시계에 동기 */
+    if (audio && !audioDead) {
+      var r = (+h.rate === 2) ? 2 : 1;
+      if (audio.playbackRate !== r) { try { audio.playbackRate = r; } catch (e) {} }
+      if (!soundOn || audioBlocked) {
+        if (!audio.paused) { try { audio.pause(); } catch (e) {} }
+      } else if (h.playing) {
+        if (audio.paused) {
+          var nw = (W.performance && performance.now) ? performance.now() : Date.now();
+          if (nw - lastPlayTry > 500) { lastPlayTry = nw; syncAudioTo(t, true); }
+        } else if (Math.abs((+audio.currentTime || 0) - t) > 0.25) {
+          try { audio.currentTime = t; } catch (e) {}
+        }
+      } else {
+        if (!audio.paused) { try { audio.pause(); } catch (e) {} }
+        if (!dragging && Math.abs((+audio.currentTime || 0) - t) > 0.25) { try { audio.currentTime = t; } catch (e) {} }
+      }
+    }
   }
   requestAnimationFrame(loop);
 
@@ -218,6 +296,39 @@
       }, 120);
     }
   } catch (e) {}
+
+  /* ── 클린 오디오: 언락(첫 탭/키) · 소리 버튼 · 안내 알약 ── */
+  if (audio) {
+    D.addEventListener('pointerdown', unlockSound, true);
+    D.addEventListener('touchstart', unlockSound, true);
+    D.addEventListener('keydown', unlockSound, true);
+    if (sndHint) sndHint.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (!audio || audioDead || !soundOn) return;
+      audioBlocked = false; paintSound();
+      var h = hook();
+      if (h && h.playing) syncAudioTo(+h.time || 0, true);
+    });
+    if (sndBtn) sndBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (!audio || audioDead) return;
+      var h = hook(), t = h ? +h.time || 0 : 0;
+      if (!soundOn) {
+        soundOn = true; audioBlocked = false; paintSound();
+        if (h && h.playing) syncAudioTo(t, true);
+      } else if (audioBlocked) {
+        audioBlocked = false; paintSound();
+        if (h && h.playing) syncAudioTo(t, true);
+      } else {
+        soundOn = false; paintSound();
+        try { audio.pause(); } catch (err) {}
+      }
+    });
+    audio.addEventListener('error', function () { audioDead = true; audioBlocked = false; paintSound(); });
+  } else if (sndBtn) {
+    sndBtn.hidden = true;
+  }
+  paintSound();
 
   /* 엔진 준비 전에는 재생 버튼 비활성 표시 */
   playBtn.disabled = true;
