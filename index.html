@@ -1822,7 +1822,7 @@ header.top{padding:9px 0 9px}
   margin:0 0 0 8px;border:1px solid var(--gld-line-hdr,rgba(217,178,95,.68));
   border-radius:16px;background:rgba(255,255,255,.08);color:#F8FAFC;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 6px rgba(0,0,0,.16);
-  overflow:hidden;-webkit-tap-highlight-color:transparent;
+  overflow:visible;-webkit-tap-highlight-color:transparent;
 }
 .hdr-capsule.pop-open{overflow:visible}
 .hdr-capsule .amb-pill{
@@ -2327,8 +2327,11 @@ html[data-lang="zh-TW"] header.top .brandcol .brand-sub{font-size:11px;letter-sp
   border:1px solid rgba(220,232,248,.26);border-radius:12px;
   background:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.032));
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);color:#EAF0F8;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07);color:#EAF0F8;overflow:visible;
 }
+/* 2026-12-29 fix: 언어·설정 팝오버가 56×56 캡슐 안에서 잘리던 버그 — 캡슐 overflow:visible + 팝오버를 캡슐(56×56 박스) 기준 우하단에 앵커 */
+.hdr-capsule .lang-wrap,.hdr-capsule .theme-gear{position:static}
+.hdr-capsule .theme-pop,.hdr-capsule .lang-pop{top:calc(100% + 8px);right:0;left:auto;z-index:9999}
 .hdr-capsule.pop-open,html[data-theme="navy"] .hdr-capsule.pop-open{overflow:visible}
 .hdr-capsule .amb-pill,html[data-theme="navy"] .hdr-capsule .amb-pill,header.top .hdr-capsule .amb-pill{
   flex:0 0 27px;height:27px;min-height:0;box-sizing:border-box;padding:0;gap:0;justify-content:center;border-radius:11px 11px 0 0;color:#F1F5FB;
@@ -2376,9 +2379,13 @@ html:not([data-lang="ko"]) .hdr-capsule .amb-pill{font-size:11px;letter-spacing:
 
 /* ── ③ 섹션 제목 + 통합 세그먼트 컨트롤 【☆ | 필터 | 4색 간트】 ── */
 /* 2026-12-29: 우측 3줄(세그먼트 캡슐 · 연도 필 · 카드 버튼 줄) 공통 폭 변수 — 한 폭으로 압축 */
-html{--rc-w:124px;--rc-filter:48px;--rc-play:36px}
-@media (max-width:380px){html{--rc-w:116px;--rc-filter:44px;--rc-play:32px}}
-@media (min-width:640px){html{--rc-w:140px;--rc-filter:56px;--rc-play:40px}}
+html{--rc-w:124px;--rc-filter:48px;--rc-play:36px;--rc-gantt:34px;--rc-open:44px}
+@media (max-width:380px){html{--rc-w:116px;--rc-filter:44px;--rc-play:32px;--rc-gantt:32px;--rc-open:41px}}
+@media (min-width:640px){html{--rc-w:140px;--rc-filter:56px;--rc-play:40px;--rc-gantt:38px;--rc-open:50px}}
+/* 2026-12-29 steer: 카드 액션 바 [4색 간트 34 | ▶ 46 | 열기 44] = 124px (연표 축소 · 재생 확대, 연도 필·상단 캡슐과 같은 폭·오른쪽 끝) */
+html{--rc-card-play:46px}
+@media (max-width:380px){html{--rc-card-play:43px}}
+@media (min-width:640px){html{--rc-card-play:52px}}
 .plainbar{margin-top:8px;padding:10px 0 6px 2px}
 .plainbar .pb-top{align-items:center;gap:8px}
 .plainbar .pb-main{min-width:0;padding-right:2px}
@@ -2464,13 +2471,13 @@ html[data-lang="en"] .card.acc.c34 .c34-head .meta{letter-spacing:-.012em}
 html[data-lang="ja"] .card.acc.c34 .c34-head .meta{letter-spacing:-.01em}
 html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .card.acc.c34 .c34-head .meta{font-size:8.5px;letter-spacing:-.02em}
 /* 하단 줄: 시그 + 변수 파생 3칸 [4색 간트 | ▶ 재생 | 열기] = var(--rc-w) (모든 언어·상태 동일) */
-.card.acc.c34 .c34-sub,html[data-theme="navy"] .card.acc.c34 .c34-sub{display:grid;grid-template-columns:minmax(0,1fr) calc((var(--rc-w) - var(--rc-play))/2) var(--rc-play) calc((var(--rc-w) - var(--rc-play))/2);column-gap:0;align-items:center;justify-content:initial;min-width:0}
+.card.acc.c34 .c34-sub,html[data-theme="navy"] .card.acc.c34 .c34-sub{display:grid;grid-template-columns:minmax(0,1fr) var(--rc-gantt) var(--rc-card-play) var(--rc-open);column-gap:0;align-items:center;justify-content:initial;min-width:0}
 .card.acc.c34 .c34-sub .sig,html[data-theme="navy"] .card.acc.c34 .c34-sub .sig{width:auto;min-width:0;padding-right:4px;box-sizing:border-box}
-.card.acc.c34 .c34-sub .acc-more,html[data-theme="navy"] .card.acc.c34 .c34-sub .acc-more,html:not([data-lang="ko"]) .card.acc.c34 .c34-sub .acc-more{width:calc((var(--rc-w) - var(--rc-play))/2);min-width:calc((var(--rc-w) - var(--rc-play))/2);max-width:calc((var(--rc-w) - var(--rc-play))/2);height:28px;min-height:28px;margin:0;padding:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;font-size:0;font-weight:600;line-height:1;letter-spacing:0;border:1px solid var(--line);border-right:0;border-radius:11px 0 0 11px;background:#FFFFFF;color:var(--ink2)}
-.card.acc.c34 .c34-sub .acc-more .tl-mini{display:block;flex:0 0 auto;flex-shrink:0;width:20px;height:14.29px;aspect-ratio:28/20;overflow:visible}
-.card.acc.c34 .c34-sub .c34-3d,html[data-theme="navy"] .card.acc.c34 .c34-sub .c34-3d{width:var(--rc-play);min-width:var(--rc-play);max-width:var(--rc-play);height:28px;min-height:28px;margin:0;padding:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:0;font-weight:900;white-space:nowrap;border:1px solid #E4C8C8;border-left:1px solid rgba(169,90,90,.30);border-radius:0;background:#F8ECEC;color:#A95A5A;box-shadow:none}
-.card.acc.c34 .c34-sub .c34-3d .vid-play{display:block;flex:0 0 auto;flex-shrink:0;width:14px;height:14px;aspect-ratio:1/1}
-.card.acc.c34 .c34-sub .c34-open,html[data-theme="navy"] .card.acc.c34 .c34-sub .c34-open,html:not([data-lang="ko"]) .card.acc.c34 .c34-sub .c34-open{width:calc((var(--rc-w) - var(--rc-play))/2);min-width:calc((var(--rc-w) - var(--rc-play))/2);max-width:calc((var(--rc-w) - var(--rc-play))/2);height:28px;min-height:28px;margin:0;padding:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:12.5px;font-weight:700;line-height:1;letter-spacing:0;border:1px solid #0E1E36;border-left:1px solid rgba(255,255,255,.22);border-radius:0 11px 11px 0;background:#0E1E36;color:#FBF3DF}
+.card.acc.c34 .c34-sub .acc-more,html[data-theme="navy"] .card.acc.c34 .c34-sub .acc-more,html:not([data-lang="ko"]) .card.acc.c34 .c34-sub .acc-more{width:var(--rc-gantt);min-width:var(--rc-gantt);max-width:var(--rc-gantt);height:28px;min-height:28px;margin:0;padding:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;font-size:0;font-weight:600;line-height:1;letter-spacing:0;border:1px solid var(--line);border-right:0;border-radius:11px 0 0 11px;background:#FFFFFF;color:var(--ink2)}
+.card.acc.c34 .c34-sub .acc-more .tl-mini{display:block;flex:0 0 auto;flex-shrink:0;width:16px;height:11.43px;aspect-ratio:28/20;overflow:visible}
+.card.acc.c34 .c34-sub .c34-3d,html[data-theme="navy"] .card.acc.c34 .c34-sub .c34-3d{width:var(--rc-card-play);min-width:var(--rc-card-play);max-width:var(--rc-card-play);height:28px;min-height:28px;margin:0;padding:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;line-height:1;font-size:0;font-weight:900;white-space:nowrap;border:1px solid #E4C8C8;border-left:1px solid rgba(169,90,90,.30);border-radius:0;background:#F8ECEC;color:#A95A5A;box-shadow:none}
+.card.acc.c34 .c34-sub .c34-3d .vid-play{display:block;flex:0 0 auto;flex-shrink:0;width:16px;height:16px;aspect-ratio:1/1}
+.card.acc.c34 .c34-sub .c34-open,html[data-theme="navy"] .card.acc.c34 .c34-sub .c34-open,html:not([data-lang="ko"]) .card.acc.c34 .c34-sub .c34-open{width:var(--rc-open);min-width:var(--rc-open);max-width:var(--rc-open);height:28px;min-height:28px;margin:0;padding:0;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;font-size:12.5px;font-weight:700;line-height:1;letter-spacing:0;border:1px solid #0E1E36;border-left:1px solid rgba(255,255,255,.22);border-radius:0 11px 11px 0;background:#0E1E36;color:#FBF3DF}
 .card.acc.c34 .c34-sub .acc-more:hover,html[data-theme="navy"] .card.acc.c34 .c34-sub .acc-more:hover{background:#F6F1E4;border-color:var(--line);color:var(--ink)}
 .card.acc.c34 .c34-sub .acc-more[aria-expanded="true"],html[data-theme="navy"] .card.acc.c34 .c34-sub .acc-more[aria-expanded="true"]{background:#F7EFDD;border-color:rgba(179,130,31,.55);color:#7A5710}
 .card.acc.c34 .c34-sub .c34-3d:hover,html[data-theme="navy"] .card.acc.c34 .c34-sub .c34-3d:hover{background:#F2DADA;color:#8F4B4B;filter:none}
@@ -2481,8 +2488,8 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
 @media (max-width:380px){
   html .card.acc.c34 .c34-head .meta,html[data-theme="navy"] .card.acc.c34 .c34-head .meta,html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{padding:2px 3px;font-size:9px;letter-spacing:-.01em}
   html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .card.acc.c34 .c34-head .meta{font-size:8px;letter-spacing:-.02em}
-  .card.acc.c34 .c34-sub .acc-more .tl-mini{width:18px;height:12.86px}
-  .card.acc.c34 .c34-sub .c34-3d .vid-play{width:13px;height:13px}
+  .card.acc.c34 .c34-sub .acc-more .tl-mini{width:14px;height:10px}
+  .card.acc.c34 .c34-sub .c34-3d .vid-play{width:15px;height:15px}
   .card.acc.c34 .c34-sub .c34-open{font-size:12px}
 }
 @media (min-width:640px){
@@ -2490,9 +2497,110 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
   html[data-lang="en"] .card.acc.c34 .c34-head .meta{letter-spacing:-.012em}
   html[data-lang="ja"] .card.acc.c34 .c34-head .meta{letter-spacing:-.01em}
   html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .card.acc.c34 .c34-head .meta{font-size:9.3px;letter-spacing:-.02em}
-  .card.acc.c34 .c34-sub .acc-more .tl-mini{width:22px;height:15.71px}
+  .card.acc.c34 .c34-sub .acc-more .tl-mini{width:18px;height:12.86px}
+  .card.acc.c34 .c34-sub .c34-3d .vid-play{width:18px;height:18px}
   .card.acc.c34 .c34-sub .c34-open{font-size:12.5px}
 }
+</style>
+<style id="usan-video-modal-1229">
+/* ── 🎬 2026-12-29: 카드 ▶ 영상 모달 (다크 로즈 · 버건디 #24161B→#1B1014 · 더스티로즈 헤어라인 #A95A5A/#C98484) — 기존 네이비/골드 미리보기 모달과 색으로 구분 ── */
+#videoModal.vm-ov{position:fixed;inset:0;z-index:310;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(14,6,9,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:aboutFade .18s ease}
+#videoModal.vm-ov[hidden]{display:none}
+#videoModal .vm-card{position:relative;min-width:0;width:100%;max-width:398px;max-height:calc(100dvh - 36px);overflow:auto;box-sizing:border-box;background:linear-gradient(180deg,#24161B 0%,#1B1014 100%);color:#F8ECEC;border:1.5px solid #A95A5A;border-radius:22px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 4px rgba(169,90,90,.16),inset 0 1px 0 rgba(255,255,255,.08);animation:aboutIn .22s cubic-bezier(.2,.8,.25,1)}
+#videoModal .vm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#videoModal .vm-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}
+#videoModal .vm-era{flex:none;font-size:10.5px;font-weight:800;color:#2A1418;background:#E9A7A7;padding:2px 8px;border-radius:999px;white-space:nowrap;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#videoModal .vm-era[hidden]{display:none}
+#videoModal .vm-title{margin:0;min-width:0;flex:1 1 auto;font-size:19px;font-weight:900;line-height:1.25;color:#FFF8F8;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+#videoModal .vm-x{flex:none;width:32px;height:32px;padding:0;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:18px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit}
+#videoModal .vm-x:hover{background:rgba(255,255,255,.17)}
+#videoModal .vm-media{position:relative}
+#videoModal .vm-topbar{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 6px;padding:0 2px;min-height:21px}
+#videoModal .vm-badge{font-size:10px;font-weight:800;line-height:1.3;color:#FFD7D7;background:rgba(58,26,32,.85);border:1px solid rgba(201,132,132,.6);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap;pointer-events:none}
+#videoModal .vm-lang{font-size:10px;font-weight:800;line-height:1.3;color:#2A1418;background:rgba(233,167,167,.95);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap;pointer-events:none}
+#videoModal .vm-frame{position:relative;width:100%;aspect-ratio:16/9;height:auto;border-radius:14px;overflow:hidden;border:1.5px solid rgba(201,132,132,.7);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),0 8px 22px rgba(0,0,0,.5);background:#120A0D}
+#videoModal .vm-vid{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#120A0D;z-index:2}
+#videoModal .vm-vid[hidden]{display:none}
+#videoModal .vm-emb{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;z-index:3;background:#000}
+#videoModal .vm-emb[hidden]{display:none}
+#videoModal .vm-lite{position:absolute;inset:0;z-index:4;display:block;cursor:pointer;background:#120A0D}
+#videoModal .vm-lite[hidden]{display:none}
+#videoModal .vm-lite img{display:block;width:100%;height:100%;object-fit:cover;opacity:.86}
+#videoModal .vm-lite img[hidden]{display:none}
+#videoModal .vm-lite-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,232,232,.9);background:rgba(36,22,27,.72);color:#FFE9E9;font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0 0 0 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#videoModal .vm-lite-play:hover,#videoModal .vm-lite-play:focus-visible{background:rgba(169,90,90,.88);outline:none}
+#videoModal .vm-lite-play svg{display:block;width:24px;height:24px}
+#videoModal .vm-lite-src{position:absolute;left:8px;top:8px;font-size:10px;font-weight:800;line-height:1.25;letter-spacing:-.01em;color:#FFE3E3;background:rgba(36,22,27,.82);border:1px solid rgba(201,132,132,.55);padding:3px 8px;border-radius:999px}
+#videoModal .vm-load{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:5;display:none;align-items:center;justify-content:center;border-radius:50%;background:rgba(36,22,27,.6)}
+#videoModal .vm-load i{display:block;width:20px;height:20px;border:2.5px solid rgba(255,220,220,.28);border-top-color:#E9A7A7;border-radius:50%;animation:mpSpin .8s linear infinite}
+#videoModal.vm-loading .vm-load{display:flex}
+#videoModal .vm-chip{position:absolute;left:8px;top:8px;z-index:4;max-width:calc(100% - 16px);font-size:10px;font-weight:700;line-height:1.25;color:#FFE1E1;background:rgba(36,22,27,.74);border:1px solid rgba(201,132,132,.42);padding:3px 8px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#videoModal .vm-chip[hidden]{display:none}
+#videoModal .vm-bar{display:flex;align-items:center;gap:6px;margin:6px 0 0;min-height:32px;padding:1px 2px 1px 8px;box-sizing:border-box;border-radius:9px;background:rgba(50,24,30,.65);border:1px solid rgba(201,132,132,.30)}
+#videoModal .vm-live{display:inline-flex;align-items:center;gap:5px;flex:0 1 auto;min-width:0;font-size:10px;font-weight:800;line-height:1.3;color:#FFD7D7;letter-spacing:-.01em}
+#videoModal .vm-live i{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:#E9A7A7}
+#videoModal .vm-live #vmLiveTxt{flex:0 1 auto;min-width:0}
+#videoModal .vm-cap{flex:0 0 auto;max-width:44%;font-size:10px;font-weight:800;line-height:1.3;color:#2A1418;background:rgba(233,167,167,.95);padding:2px 7px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+#videoModal .vm-cap[hidden]{display:none}
+#videoModal .vm-fs-btn{flex:0 0 auto;width:30px;height:30px;margin-left:auto;padding:0;border-radius:8px;border:1px solid rgba(201,132,132,.55);background:rgba(255,255,255,.06);color:#FFE3E3;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#videoModal .vm-fs-btn svg{display:block;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#videoModal .vm-fs-btn svg.ico-exit{display:none}
+#videoModal.vm-fs .vm-fs-btn svg.ico-enter,#videoModal.vm-rot .vm-fs-btn svg.ico-enter{display:none}
+#videoModal.vm-fs .vm-fs-btn svg.ico-exit,#videoModal.vm-rot .vm-fs-btn svg.ico-exit{display:block}
+#videoModal .vm-fs-btn:hover{background:rgba(233,167,167,.2)}
+#videoModal .vm-fs-btn:focus-visible{outline:2px solid #E9A7A7;outline-offset:2px}
+/* 게이지(한눈에 보는 흐름) — 로즈 팔레트 재사용 */
+#videoModal .mp-gauge{margin-top:10px;border-color:rgba(201,132,132,.32);background:rgba(24,11,15,.62)}
+#videoModal .mp-g-head,#videoModal .mp-g-mid,#videoModal .mp-g-start,#videoModal .mp-g-end{color:#EBA3A3}
+#videoModal .mp-g-ticks{color:#B99499}
+#videoModal .mp-g-row{color:#F3DEDE;cursor:pointer;border-radius:8px;padding:4px 4px;margin:-3px -4px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+#videoModal .mp-g-row:hover{background:rgba(233,167,167,.10)}
+#videoModal .mp-g-row.is-active{background:rgba(233,167,167,.13)}
+#videoModal .mp-g-row:focus-visible{outline:2px solid #E9A7A7;outline-offset:0}
+#videoModal .mp-g-rng{color:#FFF2F2}
+#videoModal .mp-g-rows.is-sync .mp-g-row{opacity:.55}
+#videoModal .mp-g-rows.is-sync .mp-g-row.is-active{opacity:1}
+#videoModal .vm-ts{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#2A1418;background:#E9A7A7;padding:1px 5px;border-radius:999px;font-variant-numeric:tabular-nums;line-height:1.35}
+#videoModal .vm-actions{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:12px}
+#videoModal .vm-btn-close,#videoModal .vm-btn-open{height:42px;border-radius:12px;font-family:inherit;display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;cursor:pointer;letter-spacing:-.01em}
+#videoModal .vm-btn-close{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#F7E3E3;font-size:13px;font-weight:700}
+#videoModal .vm-btn-close:hover{background:rgba(255,255,255,.14)}
+#videoModal .vm-btn-open{background:linear-gradient(135deg,#C98484 0%,#A95A5A 100%);border:0;color:#231014;font-size:14px;font-weight:900;box-shadow:0 6px 16px rgba(169,90,90,.32)}
+#videoModal .vm-btn-open:hover{filter:brightness(1.05)}
+#videoModal .vm-x:focus-visible,#videoModal .vm-btn-close:focus-visible,#videoModal .vm-btn-open:focus-visible{outline:2px solid #E9A7A7;outline-offset:2px}
+/* ── 전체화면(가로) — 헤더(연도 필 + 제목)는 상단 자동숨김 오버레이로 항상 유지 ── */
+#videoModal.vm-fs{padding:0}
+#videoModal.vm-fs .vm-card{width:100vw;height:100vh;max-width:none;max-height:none;border-radius:0;border:0;padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(180deg,#24161B 0%,#1B1014 100%)}
+#videoModal.vm-fs .vm-topbar,#videoModal.vm-fs .vm-gauge,#videoModal.vm-fs .vm-actions{display:none}
+#videoModal.vm-fs .vm-head{position:absolute;left:0;right:0;top:0;z-index:6;margin:0;padding:10px 12px;background:linear-gradient(180deg,rgba(24,10,14,.88),rgba(24,10,14,0));transition:opacity .25s ease}
+#videoModal.vm-fs.vm-idle .vm-head{opacity:0;pointer-events:none}
+#videoModal.vm-fs .vm-media{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%}
+#videoModal.vm-fs .vm-bar{position:absolute;left:0;right:0;bottom:0;z-index:6;margin:0;border-radius:0;border:0;border-top:1px solid rgba(201,132,132,.25);background:linear-gradient(0deg,rgba(24,10,14,.88),rgba(24,10,14,.30));transition:opacity .25s ease}
+#videoModal.vm-fs.vm-idle .vm-bar{opacity:0;pointer-events:none}
+@media (orientation:landscape){
+  #videoModal.vm-fs .vm-frame{flex:0 0 auto;height:100vh;width:auto;max-width:100vw;aspect-ratio:16/9;margin:auto;border-radius:0;border:0}
+}
+@media (orientation:portrait){
+  #videoModal.vm-fs .vm-frame{width:100%;height:auto;max-height:100vh;border-radius:0;border:0}
+  #videoModal.vm-fs .vm-bar{border-left:0;border-right:0;border-bottom:0}
+}
+/* 전체화면 API 미지원(또는 거부) 시 CSS 90° 회전 가로 폴백 */
+#videoModal.vm-rot .vm-card{position:fixed;left:50%;top:50%;width:100vh;height:100vw;max-width:none;max-height:none;transform:translate(-50%,-50%) rotate(90deg);border-radius:0;border:0;padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;z-index:2;background:linear-gradient(180deg,#24161B 0%,#1B1014 100%)}
+#videoModal.vm-rot .vm-topbar,#videoModal.vm-rot .vm-gauge,#videoModal.vm-rot .vm-actions{display:none}
+#videoModal.vm-rot .vm-head{position:absolute;left:0;right:0;top:0;z-index:6;margin:0;padding:8px 14px;background:linear-gradient(180deg,rgba(24,10,14,.88),rgba(24,10,14,0))}
+#videoModal.vm-rot .vm-media{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%}
+#videoModal.vm-rot .vm-frame{flex:0 0 auto;width:auto;height:calc(100vw - 46px);max-width:100%;aspect-ratio:16/9;margin:0 auto;border-radius:0;border:0}
+#videoModal.vm-rot .vm-bar{position:absolute;left:0;right:0;bottom:0;z-index:6;margin:0;border-radius:0;border:0;border-top:1px solid rgba(201,132,132,.25);background:linear-gradient(0deg,rgba(24,10,14,.88),rgba(24,10,14,.30))}
+/* ── ⌁ 자동 마퀴(넘칠 때만 흐름) — 모달 제목 · 한눈에 보는 흐름 시대 줄 · 상태 설명 (두 모달 공용) ── */
+.mq{overflow:hidden;white-space:nowrap}
+.mq>.mq-in{display:inline-block;white-space:nowrap;vertical-align:bottom;transform:translateX(0)}
+.mq.mq-on>.mq-in{animation:mqSlide var(--mq-dur,6s) ease-in-out infinite alternate}
+@keyframes mqSlide{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(calc(-1 * var(--mq-x,0px)))}}
+.mp-g-tx{white-space:nowrap;overflow:hidden;overflow-wrap:normal}
+/* 비디오 모달 시대 줄: 재생 중 '활성 시대 줄'만 천천히 흐름 */
+#videoModal .mp-g-row .mp-g-tx.mq-on>.mq-in{animation:none}
+#videoModal .mp-g-row.is-active .mp-g-tx.mq-on>.mq-in{animation:mqSlide var(--mq-dur,6s) ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.mq.mq-on>.mq-in,#videoModal .mp-g-row.is-active .mp-g-tx.mq-on>.mq-in{animation:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -4146,6 +4254,46 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
   </div>
 </div>
 
+<!-- 🎬 2026-12-29: 카드 ▶ 영상 모달 (다크 로즈 · 버건디 · 16:9 플레이어 · 가로 전체화면 · 4색 연표 싱크) -->
+<div class="vm-ov" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="vmTitle" hidden>
+  <div class="vm-card" id="vmCard">
+    <div class="vm-head" id="vmHead">
+      <div class="vm-left">
+        <span class="vm-era" id="vmEra"></span>
+        <h2 class="vm-title" id="vmTitle"></h2>
+      </div>
+      <button type="button" class="vm-x" id="vmCloseX" aria-label="닫기">×</button>
+    </div>
+    <div class="vm-media" id="vmMedia">
+      <div class="vm-topbar">
+        <span class="vm-badge" id="vmBadge">3D 하이라이트 영상</span>
+        <span class="vm-lang" id="vmLang">🌐 5개국어</span>
+      </div>
+      <div class="vm-frame" id="vmFrame">
+        <video class="vm-vid" id="vmVideo" muted loop playsinline controls preload="none" disablepictureinpicture></video>
+        <div class="vm-lite" id="vmLite" hidden>
+          <img id="vmLiteImg" alt="" decoding="async">
+          <span class="vm-lite-src" id="vmLiteSrc">YouTube</span>
+          <button type="button" class="vm-lite-play" id="vmLitePlay" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 5.6v12.8L17.7 12z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button>
+        </div>
+        <iframe class="vm-emb" id="vmEmbed" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen hidden></iframe>
+        <span class="vm-load" id="vmLoad" aria-hidden="true"><i></i></span>
+        <span class="vm-chip" id="vmChip">유튜브 본편 곧 공개 · 1분 3D 미리보기</span>
+      </div>
+      <div class="vm-bar" id="vmBar">
+        <span class="vm-live" id="vmLive"><i aria-hidden="true"></i><span id="vmLiveTxt">미리보기</span></span>
+        <span class="vm-cap" id="vmCap" aria-hidden="true"></span>
+        <button type="button" class="vm-fs-btn" id="vmFsBtn" aria-label="전체화면 가로 보기" title="전체화면 가로 보기" aria-pressed="false"><svg class="ico-enter" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="ico-exit" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+      </div>
+    </div>
+    <div class="vm-gauge mp-gauge" id="vmGauge"></div>
+    <div class="vm-actions">
+      <button type="button" class="vm-btn-close" id="vmCloseBtn">닫기</button>
+      <a class="vm-btn-open" id="vmOpenBtn" href="./">지도 열기 →</a>
+    </div>
+  </div>
+</div>
+
 <!-- ☕ 멍때리기(Ambient) 모드 — 1탭 힐링 전체 화면 (딥 네이비 · bv6 원본 우산[살 없음] · 보석 10색 0·1 비(3레이어) · 컬러 스파크 · 미니 시계 · 비 설정 패널) -->
 <div id="ambientOverlay" role="dialog" aria-modal="true" aria-label="멍때리기 모드" tabindex="-1" hidden>
   <canvas class="amb-cv" id="ambientCv" aria-hidden="true"></canvas>
@@ -4654,6 +4802,7 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
     inviteSync(lang);
     aboutAudioSync();
     try { if (mpModal && !mpModal.hidden && mpCurCard) renderMapPreview(mpCurCard); } catch(e){}
+    try { if (typeof window.__vmLangSync === 'function') window.__vmLangSync(lang); } catch(e){}
     try { if (typeof renderAllCardGauges === 'function') renderAllCardGauges(); } catch(e){}
     try { if (typeof guideSync === 'function') guideSync(lang); } catch(e){}
     try { if (typeof ambSync === 'function') ambSync(lang); } catch(e){}
@@ -4695,6 +4844,18 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
     if (langPop && !langPop.hidden && !langPill.contains(e.target) && !langPop.contains(e.target)) setPop(langPill, langPop, false);
     if (themePop && !themePop.hidden && !gearBtn.contains(e.target) && !themePop.contains(e.target)) setPop(gearBtn, themePop, false);
   });
+  /* 2026-12-29: 팝오버 바깥 탭 → 팝오버만 닫고, 아래 카드·버튼은 누르지 않은 것으로(캡처 단계에서 차단) */
+  document.addEventListener('click', function(e){
+    var lpOn = !!(langPop && !langPop.hidden), tpOn = !!(themePop && !themePop.hidden);
+    if (!lpOn && !tpOn) return;
+    var tg = e.target;
+    function inEl(el){ return !!(el && tg && (el === tg || (el.contains && el.contains(tg)))); }
+    if (inEl(langPill) || inEl(langPop) || inEl(gearBtn) || inEl(themePop)) return;
+    if (lpOn) setPop(langPill, langPop, false);
+    if (tpOn) setPop(gearBtn, themePop, false);
+    e.stopPropagation();
+    if (e.cancelable) e.preventDefault();
+  }, true);
   document.addEventListener('keydown', function(e){
     if (e.key === 'Escape' || e.key === 'Esc'){
       if (langPop && !langPop.hidden){ setPop(langPill, langPop, false); try { langPill.focus(); } catch(e){} }
@@ -5135,7 +5296,7 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
         more.textContent = accMoreLabel(open, more);
       }
       /* 펼칠 때 실제 폭으로 요약 박스 줄바꿈 조각 재정돈 */
-      if (open){ try { if (typeof tidySummaryScope === 'function') tidySummaryScope(detail); } catch(e){} }
+      if (open){ try { if (typeof tidySummaryScope === 'function') tidySummaryScope(detail); } catch(e){} try { mqScan(detail); } catch(e){} }
       if (!open){
         /* 접힐 때 재생 중인 영상·오디오 일시정지 + 열린 강의 플레이어 닫기(재생 위치 유지) */
         Array.prototype.forEach.call(detail.querySelectorAll('video, audio'), function(m){
@@ -5260,7 +5421,7 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
       bar += '<span class="mp-g-seg" style="flex:' + (sg.w || 25) + ' 0 0;background:' + col + '"><i class="mp-g-fill" aria-hidden="true"></i></span>';
       rows += '<li class="mp-g-row" data-seg="' + i + '"><span class="mp-g-dot" style="background:' + col + '"></span>'
         + '<span class="mp-g-rng">' + mpEsc(mpVal(sg.r, lang)) + '</span>'
-        + '<span class="mp-g-tx">' + mpEsc(mpVal(sg.t, lang)) + '</span></li>';
+        + '<span class="mp-g-tx mq"><span class="mq-in">' + mpEsc(mpVal(sg.t, lang)) + '</span></span></li>';
     }
     bar += '<i class="mp-g-ph" aria-hidden="true"></i>';
     var ticks = d.ticks || [], tickHtml = '';
@@ -5270,6 +5431,7 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
     h += '<ul class="mp-g-rows">' + rows + '</ul>';
     host.innerHTML = h;
     host.hidden = false;
+    try { mqScan(host); } catch(e){}
   }
   /* 메인 아코디언 카드('자세히 ▾') 안 4색 연도 게이지 일괄 렌더 (18 카드 = 9지도 × 탭) */
   function renderAllCardGauges(){
@@ -5395,7 +5557,7 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
     var titleTx = h3 ? h3.textContent.trim() : '';
     var eraTx = era ? era.textContent.trim() : '';
     mpEraEl.textContent = eraTx; mpEraEl.hidden = !eraTx;
-    mpTitleEl.textContent = titleTx;
+    mqSetText(mpTitleEl, titleTx);
     mpBadgeEl.textContent = u.badge;
     mpLangEl.textContent = u.lang;
     if (mpLiveTxtEl) mpLiveTxtEl.textContent = (MP_SYNC_STATE.on && u.hl) ? (u.hl + ' ' + mpFmtSec(mpVidEl ? (mpVidEl.currentTime || 0) : 0) + ' / 1:00') : u.live;
@@ -5431,6 +5593,7 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
     mpPrevFocus = document.activeElement;
     mpModal.hidden = false;
     document.body.style.overflow = 'hidden';
+    requestAnimationFrame(function(){ try { mqScan(mpModal); } catch(e){} });
     var vidOn = false;
     try { vidOn = mpVideoStart(card, mpSlug(card)); } catch(e){ vidOn = false; }
     if (!vidOn){ try { mpTimelineStart(card); } catch(e){} }
@@ -5679,6 +5842,433 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
     }
     mpSyncKick();
     return true;
+  }
+
+  /* ── ⌁ 자동 마퀴 유틸 (넘치는 텍스트만 천천히 흐름 · 짧으면 정지 · 감속 설정 존중) ── */
+  function mqEnsure(el){
+    if (!el) return null;
+    var inner = null;
+    for (var i = 0; i < el.children.length; i++){ if (el.children[i].classList && el.children[i].classList.contains('mq-in')){ inner = el.children[i]; break; } }
+    if (!inner){ inner = document.createElement('span'); inner.className = 'mq-in'; while (el.firstChild) inner.appendChild(el.firstChild); el.appendChild(inner); }
+    el.classList.add('mq');
+    return inner;
+  }
+  function mqSetup(el){
+    var inner = mqEnsure(el); if (!inner) return false;
+    var avail = el.clientWidth;
+    if (!avail){ el.classList.remove('mq-on'); return false; }
+    var dist = Math.ceil(inner.scrollWidth - avail);
+    if (dist > 2){
+      var d = Math.max(2.8, Math.min(14, dist / 24));
+      el.style.setProperty('--mq-x', dist + 'px');
+      el.style.setProperty('--mq-dur', d.toFixed(2) + 's');
+      el.classList.add('mq-on');
+      return true;
+    }
+    el.classList.remove('mq-on');
+    el.style.removeProperty('--mq-x');
+    return false;
+  }
+  function mqSetText(el, txt){
+    if (!el) return;
+    el.textContent = (txt == null) ? '' : String(txt);
+    mqSetup(el);
+  }
+  function mqScan(root){
+    if (!root) return;
+    var list = root.querySelectorAll('.mq');
+    for (var i = 0; i < list.length; i++) mqSetup(list[i]);
+  }
+  var mqResizeT = 0;
+  window.addEventListener('resize', function(){
+    if (mqResizeT) clearTimeout(mqResizeT);
+    mqResizeT = setTimeout(function(){
+      try { if (mpModal && !mpModal.hidden) mqScan(mpModal); } catch(e){}
+      try { if (vmModal && !vmModal.hidden) mqScan(vmModal); } catch(e){}
+      /* 전체화면 가로 폴백 회전 중 실제로 가로가 되면(기기 회전·가로 고정 성공) 90° 회전 클래스를 해지 */
+      try { if (vmModal && vmModal.classList.contains('vm-rot') && window.innerWidth > window.innerHeight) vmModal.classList.remove('vm-rot'); } catch(e){}
+    }, 180);
+  });
+
+  /* ── 🎬 2026-12-29: 카드 ▶ 영상 모달 (다크 로즈 · 버건디) — ytId lite-embed(YouTube 무쿠키) · zh-CN biliId 폴백 · 없으면 1분 3D 미리보기 mp4 + 4색 연표 양방향 싱크 ── */
+  var VM_YT = {
+    /* 본편 공개 후 여기에 채우면 자동 lite-embed 재생: 'roman-empire-map': { yt:'11자리ID', bili:'BV....' } */
+  };
+  var VM_UI = {
+    ko: { badge:'3D 하이라이트 영상', lang:'🌐 5개국어', chip:'유튜브 본편 곧 공개 · 1분 3D 미리보기', live:'미리보기', hl:'3D 미리보기', close:'닫기', open:'지도 열기 →', alt:' 영상 미리보기', fs:'전체화면 가로 보기', fsExit:'전체화면 종료', play:'재생', ytBadge:'YouTube 본편', biliBadge:'Bilibili 본편', noSrc:'영상을 불러오지 못했어요', chap:'챕터' },
+    en: { badge:'3D highlight video', lang:'🌐 5 languages', chip:'Full episode on YouTube soon · 1-min 3D preview', live:'Preview', hl:'3D preview', close:'Close', open:'Open map →', alt:' video preview', fs:'Fullscreen landscape', fsExit:'Exit fullscreen', play:'Play', ytBadge:'YouTube episode', biliBadge:'Bilibili episode', noSrc:'Could not load the video', chap:'Chapters' },
+    ja: { badge:'3Dハイライト動画', lang:'🌐 5言語', chip:'YouTube本編 近日公開 · 1分3Dプレビュー', live:'プレビュー', hl:'3Dプレビュー', close:'閉じる', open:'マップを開く →', alt:' 動画プレビュー', fs:'全画面・横向きで見る', fsExit:'全画面を終了', play:'再生', ytBadge:'YouTube 本編', biliBadge:'Bilibili 本編', noSrc:'動画を読み込めませんでした', chap:'チャプター' },
+    'zh-TW': { badge:'3D 精華影片', lang:'🌐 5種語言', chip:'YouTube 正片即將公開 · 1 分鐘 3D 預覽', live:'預覽', hl:'3D 預覽', close:'關閉', open:'開啟地圖 →', alt:' 影片預覽', fs:'全螢幕橫向觀看', fsExit:'結束全螢幕', play:'播放', ytBadge:'YouTube 正片', biliBadge:'Bilibili 正片', noSrc:'無法載入影片', chap:'章節' },
+    'zh-CN': { badge:'3D 精华视频', lang:'🌐 5种语言', chip:'YouTube 正片即将公开 · 1 分钟 3D 预览', live:'预览', hl:'3D 预览', close:'关闭', open:'打开地图 →', alt:' 视频预览', fs:'全屏横向观看', fsExit:'退出全屏', play:'播放', ytBadge:'YouTube 正片', biliBadge:'哔哩哔哩正片', noSrc:'无法加载视频', chap:'章节' }
+  };
+  var vmModal = document.getElementById('videoModal');
+  var vmCardEl = document.getElementById('vmCard');
+  var vmEraEl = document.getElementById('vmEra');
+  var vmTitleEl = document.getElementById('vmTitle');
+  var vmBadgeEl = document.getElementById('vmBadge');
+  var vmLangEl = document.getElementById('vmLang');
+  var vmVidEl = document.getElementById('vmVideo');
+  var vmLiteEl = document.getElementById('vmLite');
+  var vmLiteImgEl = document.getElementById('vmLiteImg');
+  var vmLitePlayEl = document.getElementById('vmLitePlay');
+  var vmLiteSrcEl = document.getElementById('vmLiteSrc');
+  var vmEmbedEl = document.getElementById('vmEmbed');
+  var vmChipEl = document.getElementById('vmChip');
+  var vmLiveTxtEl = document.getElementById('vmLiveTxt');
+  var vmCapEl = document.getElementById('vmCap');
+  var vmFsBtnEl = document.getElementById('vmFsBtn');
+  var vmGaugeEl = document.getElementById('vmGauge');
+  var vmOpenEl = document.getElementById('vmOpenBtn');
+  var vmCloseXEl = document.getElementById('vmCloseX');
+  var vmCloseBtnEl = document.getElementById('vmCloseBtn');
+  var vmCurCard = null, vmPrevFocus = null, vmIdleT = 0;
+  var VM_ST = { mode:'', slug:'', yt:'', bili:'', segs:null, curSeg:-1, lastSec:-1, raf:0, embedOn:false };
+
+  function vmUI(){ var l = curLang(); return VM_UI[l] || VM_UI.ko; }
+  function vmResolve(card){
+    var slug = mpSlug(card);
+    var cfg = (VM_YT && VM_YT[slug]) ? VM_YT[slug] : {};
+    var yt = (card && card.getAttribute('data-yt')) || cfg.yt || '';
+    var bili = (card && card.getAttribute('data-bili')) || cfg.bili || '';
+    var lang = curLang();
+    var mode = 'mp4';
+    if (lang === 'zh-CN' && bili) mode = 'bili';
+    else if (yt) mode = 'yt';
+    else if (bili) mode = 'bili';
+    return { slug:slug, yt:yt, bili:bili, mode:mode };
+  }
+  function vmSyncRanges(slug){ var r = MP_SYNC ? MP_SYNC[slug] : null; return (r && r.length === 4) ? r : null; }
+  function vmStateLabels(){
+    var u = vmUI();
+    if (VM_ST.mode === 'yt') vmLiveTxtEl.textContent = u.ytBadge;
+    else if (VM_ST.mode === 'bili') vmLiveTxtEl.textContent = u.biliBadge;
+    else vmLiveTxtEl.textContent = u.live;
+    mqSetup(vmLiveTxtEl);
+  }
+  function vmRender(card){
+    if (!vmModal || !card) return;
+    var lang = curLang(), u = vmUI();
+    var era = card.querySelector('.c34-head .meta');
+    var h3 = card.querySelector('h3');
+    var titleTx = h3 ? h3.textContent.trim() : '';
+    var eraTx = era ? era.textContent.trim() : '';
+    var cfg = vmResolve(card);
+    var prevSlug = VM_ST.slug, prevMode = VM_ST.mode;
+    VM_ST.mode = cfg.mode; VM_ST.slug = cfg.slug; VM_ST.yt = cfg.yt; VM_ST.bili = cfg.bili; VM_ST.segs = vmSyncRanges(cfg.slug);
+    if (prevSlug !== cfg.slug || prevMode !== cfg.mode){ VM_ST.curSeg = -1; VM_ST.lastSec = -1; }
+    vmCurCard = card;
+    vmEraEl.textContent = eraTx; vmEraEl.hidden = !eraTx;
+    mqSetText(vmTitleEl, titleTx);
+    var href = card.getAttribute('data-href') || './';
+    vmOpenEl.textContent = u.open; vmOpenEl.setAttribute('href', href);
+    vmCloseXEl.setAttribute('aria-label', u.close); vmCloseXEl.title = u.close;
+    vmCloseBtnEl.textContent = u.close;
+    vmBadgeEl.textContent = cfg.mode === 'yt' ? u.ytBadge : cfg.mode === 'bili' ? u.biliBadge : u.badge;
+    vmLangEl.textContent = u.lang;
+    vmChipEl.textContent = u.chip;
+    vmEmbedEl.title = titleTx;
+    /* 4색 게이지(한눈에 보는 흐름) — 두 모달 공용 빌더 재사용 */
+    var d = MP_DATA[cfg.slug];
+    mpGaugeBuild(vmGaugeEl, d, lang);
+    var segs = VM_ST.segs;
+    var rows = vmGaugeEl ? vmGaugeEl.querySelectorAll('.mp-g-row') : [];
+    for (var i = 0; i < rows.length; i++){
+      rows[i].setAttribute('tabindex', '0');
+      rows[i].setAttribute('role', 'button');
+      rows[i].setAttribute('data-seg', i);
+      if (segs && segs[i] && cfg.mode !== 'mp4'){
+        var ts = document.createElement('span'); ts.className = 'vm-ts'; ts.textContent = mpFmtSec(segs[i][0]);
+        var dot = rows[i].querySelector('.mp-g-dot');
+        if (dot && dot.nextSibling) rows[i].insertBefore(ts, dot.nextSibling); else rows[i].appendChild(ts);
+      }
+    }
+    if (vmGaugeEl){ var rw = vmGaugeEl.querySelector('.mp-g-rows'); if (rw) rw.classList.add('is-sync'); }
+    try { mqScan(vmGaugeEl); } catch(e){}
+    vmFsLabel();
+    vmStateLabels();
+  }
+  function vmStartMp4(slug){
+    vmEmbedEl.hidden = true; vmEmbedEl.removeAttribute('src'); VM_ST.embedOn = false;
+    vmLiteEl.hidden = true;
+    vmVidEl.hidden = false;
+    vmChipEl.hidden = false;
+    vmCapEl.hidden = true;
+    if (vmVidEl.getAttribute('data-slug') !== slug){
+      vmVidEl.setAttribute('data-slug', slug);
+      vmVidEl.src = MP_VIDEO_BASE + slug + '.mp4';
+      try { vmVidEl.load(); } catch(e){}
+    } else {
+      try { vmVidEl.currentTime = 0; } catch(e){}
+    }
+    vmModal.classList.add('vm-loading');
+    try { vmVidEl.defaultPlaybackRate = MP_VIDEO_RATE; vmVidEl.playbackRate = MP_VIDEO_RATE; vmVidEl.muted = true; } catch(e){}
+    VM_ST.curSeg = -1; VM_ST.lastSec = -1;
+    try { var p = vmVidEl.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
+    vmSyncTime(0);
+    vmSyncKick();
+  }
+  function vmShowLite(){
+    var u = vmUI();
+    try { vmVidEl.pause(); } catch(e){}
+    vmVidEl.hidden = true;
+    vmChipEl.hidden = true;
+    vmEmbedEl.hidden = true; vmEmbedEl.removeAttribute('src'); VM_ST.embedOn = false;
+    vmLiteEl.hidden = false;
+    var label = VM_ST.mode === 'bili' ? u.biliBadge : u.ytBadge;
+    vmLiteSrcEl.textContent = label;
+    vmLitePlayEl.setAttribute('aria-label', u.play);
+    if (VM_ST.mode === 'yt' && VM_ST.yt){
+      vmLiteImgEl.hidden = false;
+      vmLiteImgEl.src = 'https://i.ytimg.com/vi/' + VM_ST.yt + '/hqdefault.jpg';
+      vmLiteImgEl.alt = vmTitleEl.textContent + ' — ' + label;
+      vmLiteImgEl.onerror = function(){ this.style.display = 'none'; };
+    } else {
+      vmLiteImgEl.hidden = true; vmLiteImgEl.removeAttribute('src');
+    }
+    vmCapEl.hidden = true;
+    vmStateLabels();
+  }
+  function vmEmbedStart(sec){
+    var t = Math.max(0, Math.floor(sec || 0));
+    if (VM_ST.mode === 'yt' && VM_ST.yt){
+      if (VM_ST.embedOn){
+        try { vmEmbedEl.contentWindow.postMessage(JSON.stringify({event:'command', func:'seekTo', args:[t, true]}), '*'); } catch(e){}
+        try { vmEmbedEl.contentWindow.postMessage(JSON.stringify({event:'command', func:'playVideo', args:[]}), '*'); } catch(e){}
+        return;
+      }
+      vmEmbedEl.src = 'https://www.youtube-nocookie.com/embed/' + VM_ST.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1' + (t > 0 ? '&start=' + t : '');
+    } else if (VM_ST.mode === 'bili' && VM_ST.bili){
+      vmEmbedEl.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(VM_ST.bili) + '&autoplay=1&high_quality=1';
+    } else return;
+    VM_ST.embedOn = true;
+    vmLiteEl.hidden = true;
+    vmEmbedEl.hidden = false;
+    vmCapEl.hidden = !(t > 0);
+    if (t > 0) vmCapEl.textContent = mpFmtSec(t);
+  }
+  function vmRestartRowMq(row){
+    if (!row) return;
+    var inner = row.querySelector('.mp-g-tx.mq > .mq-in');
+    if (!inner) return;
+    try { inner.style.animation = 'none'; void inner.offsetWidth; inner.style.animation = ''; } catch(e){}
+  }
+  function vmSyncTime(t){
+    if (VM_ST.mode !== 'mp4') return;
+    var segs = VM_ST.segs; if (!segs || !vmGaugeEl) return;
+    var u = vmUI();
+    var total = 0, i, a, b;
+    for (i = 0; i < segs.length; i++) total += Math.max(0.0001, segs[i][1] - segs[i][0]);
+    var fills = vmGaugeEl.querySelectorAll('.mp-g-fill');
+    var rows = vmGaugeEl.querySelectorAll('.mp-g-row');
+    var ph = vmGaugeEl.querySelector('.mp-g-ph');
+    var active = 0;
+    for (i = 0; i < segs.length; i++) if (t >= segs[i][0]) active = i;
+    var before = 0;
+    for (i = 0; i < segs.length; i++){
+      a = segs[i][0]; b = segs[i][1];
+      var frac = (t <= a) ? 0 : (t >= b) ? 1 : (t - a) / (b - a);
+      if (fills[i]){ fills[i].style.transition = 'none'; fills[i].style.transform = 'scaleX(' + (Math.round(frac * 1000) / 1000) + ')'; }
+      if (i < active) before += Math.max(0.0001, b - a);
+    }
+    a = segs[active][0]; b = segs[active][1];
+    var fracA = (b > a) ? Math.min(1, Math.max(0, (t - a) / (b - a))) : 1;
+    var pos = (before + fracA * Math.max(0.0001, b - a)) / total;
+    if (ph){
+      var segEls = vmGaugeEl.querySelectorAll('.mp-g-seg');
+      var barEl = vmGaugeEl.querySelector('.mp-g-bar');
+      var bw = barEl ? barEl.clientWidth : 0;
+      if (bw > 0 && segEls[active]){
+        var sx = (segEls[active].offsetLeft || 0) + fracA * (segEls[active].offsetWidth || 0);
+        ph.style.left = (Math.min(1, Math.max(0, sx / bw)) * 100).toFixed(2) + '%';
+      } else {
+        ph.style.left = (Math.min(1, Math.max(0, pos)) * 100).toFixed(2) + '%';
+      }
+    }
+    for (i = 0; i < rows.length; i++) rows[i].classList.toggle('is-active', i === active);
+    if (VM_ST.curSeg !== active){
+      VM_ST.curSeg = active;
+      var d = MP_DATA[VM_ST.slug];
+      if (d && d.segs && d.segs[active]){
+        vmCapEl.textContent = mpVal(d.segs[active].r, curLang());
+        vmCapEl.hidden = false;
+        vmSetCapSwap();
+      }
+      vmRestartRowMq(rows[active]);
+    }
+    var sec = Math.floor(t);
+    if (sec !== VM_ST.lastSec){
+      VM_ST.lastSec = sec;
+      vmLiveTxtEl.textContent = (u.hl || u.live) + ' ' + mpFmtSec(t) + ' / 1:00';
+      mqSetup(vmLiveTxtEl);
+    }
+  }
+  function vmSetCapSwap(){
+    if (!vmCapEl) return;
+    vmCapEl.classList.remove('is-swap'); void vmCapEl.offsetWidth; vmCapEl.classList.add('is-swap');
+  }
+  function vmSyncKick(){ if (VM_ST.mode !== 'mp4' || VM_ST.raf) return; VM_ST.raf = requestAnimationFrame(vmSyncTick); }
+  function vmSyncTick(){
+    VM_ST.raf = 0;
+    if (VM_ST.mode !== 'mp4' || !vmModal || vmModal.hidden) return;
+    if (vmVidEl){
+      vmSyncTime(vmVidEl.currentTime || 0);
+      if (!vmVidEl.paused && !vmVidEl.ended) VM_ST.raf = requestAnimationFrame(vmSyncTick);
+    }
+  }
+  function vmSeekSeg(i){
+    var segs = VM_ST.segs;
+    if (!segs || !segs[i]) return;
+    var t = segs[i][0];
+    if (VM_ST.mode === 'mp4'){
+      if (!vmVidEl) return;
+      var dur = (isFinite(vmVidEl.duration) && vmVidEl.duration > 0) ? vmVidEl.duration : 60;
+      try { vmVidEl.currentTime = Math.min(t + 0.02, dur - 0.05); } catch(e){}
+      try { vmVidEl.muted = true; var p = vmVidEl.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
+      vmSyncTime(t + 0.02);
+      vmSyncKick();
+    } else {
+      vmEmbedStart(t);
+    }
+  }
+  function vmFsIsOn(){ return !!(vmModal && (vmModal.classList.contains('vm-fs') || vmModal.classList.contains('vm-rot'))); }
+  function vmFsLabel(){
+    if (!vmFsBtnEl) return;
+    var u = vmUI(); var on = vmFsIsOn();
+    vmFsBtnEl.setAttribute('aria-label', on ? u.fsExit : u.fs);
+    vmFsBtnEl.title = vmFsBtnEl.getAttribute('aria-label');
+    vmFsBtnEl.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function vmIdlePoke(){
+    if (!vmModal || !vmModal.classList.contains('vm-fs')) return;
+    vmModal.classList.remove('vm-idle');
+    if (vmIdleT) clearTimeout(vmIdleT);
+    vmIdleT = setTimeout(function(){ if (vmModal && vmModal.classList.contains('vm-fs')) vmModal.classList.add('vm-idle'); }, 2800);
+  }
+  function vmFsEnter(){
+    if (!vmModal) return;
+    vmModal.classList.add('vm-fs');
+    if (window.innerHeight > window.innerWidth) vmModal.classList.add('vm-rot'); else vmModal.classList.remove('vm-rot');
+    try {
+      var req = vmModal.requestFullscreen || vmModal.webkitRequestFullscreen;
+      if (req){ var pr = req.call(vmModal); if (pr && pr.catch) pr.catch(function(){}); }
+    } catch(e){}
+    try { if (screen.orientation && screen.orientation.lock){ var q = screen.orientation.lock('landscape'); if (q && q.catch) q.catch(function(){}); } } catch(e){}
+    vmFsLabel(); vmIdlePoke();
+    requestAnimationFrame(function(){ try { mqScan(vmModal); } catch(e){} });
+  }
+  function vmFsExit(){
+    if (!vmModal) return;
+    vmModal.classList.remove('vm-fs', 'vm-rot', 'vm-idle');
+    if (vmIdleT){ clearTimeout(vmIdleT); vmIdleT = 0; }
+    try {
+      if (document.fullscreenElement){ var ex = document.exitFullscreen && document.exitFullscreen(); if (ex && ex.catch) ex.catch(function(){}); }
+      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch(e){}
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch(e){}
+    vmFsLabel();
+    requestAnimationFrame(function(){ try { mqScan(vmModal); } catch(e){} });
+  }
+  function vmOpen(card){
+    if (!vmModal || !card) return;
+    closePops();
+    vmPrevFocus = document.activeElement;
+    vmCurCard = card;
+    vmRender(card);
+    vmModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (VM_ST.mode === 'mp4') vmStartMp4(VM_ST.slug);
+    else vmShowLite();
+    requestAnimationFrame(function(){ try { mqScan(vmModal); } catch(e){} });
+    try { (vmCloseXEl || vmCloseBtnEl).focus(); } catch(e){}
+  }
+  function vmClose(){
+    if (!vmModal || vmModal.hidden) return;
+    if (VM_ST.raf){ cancelAnimationFrame(VM_ST.raf); VM_ST.raf = 0; }
+    try { vmVidEl.pause(); } catch(e){}
+    try { vmVidEl.currentTime = 0; } catch(e){}
+    try { vmVidEl.removeAttribute('src'); vmVidEl.removeAttribute('data-slug'); vmVidEl.load(); } catch(e){}
+    try { vmEmbedEl.removeAttribute('src'); } catch(e){}
+    vmEmbedEl.hidden = true; vmLiteEl.hidden = true;
+    vmVidEl.hidden = false; vmChipEl.hidden = false;
+    vmModal.classList.remove('vm-loading', 'vm-fs', 'vm-rot', 'vm-idle');
+    if (vmIdleT){ clearTimeout(vmIdleT); vmIdleT = 0; }
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch(e){}
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch(e){}
+    vmModal.hidden = true;
+    VM_ST.mode = ''; VM_ST.slug = ''; VM_ST.segs = null; VM_ST.curSeg = -1; VM_ST.lastSec = -1; VM_ST.embedOn = false; VM_ST.yt = ''; VM_ST.bili = '';
+    vmCurCard = null;
+    document.body.style.overflow = '';
+    try { if (vmPrevFocus && vmPrevFocus.focus && vmPrevFocus.offsetParent !== null) vmPrevFocus.focus(); } catch(e){}
+  }
+  if (vmModal){
+    if (vmCloseXEl) vmCloseXEl.addEventListener('click', vmClose);
+    if (vmCloseBtnEl) vmCloseBtnEl.addEventListener('click', vmClose);
+    vmModal.addEventListener('click', function(e){ if (e.target === vmModal) vmClose(); });
+    document.addEventListener('keydown', function(e){
+      if (!vmModal || vmModal.hidden) return;
+      if (e.key === 'Escape' || e.key === 'Esc'){
+        if (vmFsIsOn()) vmFsExit(); else vmClose();
+        return;
+      }
+      if (e.key === 'Tab' && vmCardEl){
+        var f = vmCardEl.querySelectorAll('button,a[href],iframe,summary,[tabindex="0"]');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+    vmModal.addEventListener('pointermove', vmIdlePoke);
+    vmModal.addEventListener('pointerdown', vmIdlePoke);
+    vmModal.addEventListener('touchstart', vmIdlePoke, {passive:true});
+    var vmOnFsChange = function(){
+      if (!document.fullscreenElement && !document.webkitFullscreenElement && vmModal && !vmModal.hidden && vmModal.classList.contains('vm-fs')) vmFsExit();
+    };
+    document.addEventListener('fullscreenchange', vmOnFsChange);
+    document.addEventListener('webkitfullscreenchange', vmOnFsChange);
+    vmVidEl.addEventListener('loadeddata', function(){ vmModal.classList.remove('vm-loading'); });
+    vmVidEl.addEventListener('canplay', function(){ vmModal.classList.remove('vm-loading'); });
+    vmVidEl.addEventListener('loadedmetadata', function(){ try { vmVidEl.defaultPlaybackRate = MP_VIDEO_RATE; vmVidEl.playbackRate = MP_VIDEO_RATE; } catch(e){} });
+    vmVidEl.addEventListener('timeupdate', function(){ if (VM_ST.mode === 'mp4') vmSyncTime(vmVidEl.currentTime || 0); });
+    vmVidEl.addEventListener('seeked', function(){ if (VM_ST.mode === 'mp4'){ vmSyncTime(vmVidEl.currentTime || 0); vmSyncKick(); } });
+    vmVidEl.addEventListener('play', function(){ vmSyncKick(); });
+    vmVidEl.addEventListener('playing', function(){ vmModal.classList.remove('vm-loading'); vmSyncKick(); });
+    vmVidEl.addEventListener('error', function(){ if (VM_ST.mode !== 'mp4') return; vmModal.classList.remove('vm-loading'); vmLiveTxtEl.textContent = vmUI().noSrc; mqSetup(vmLiveTxtEl); });
+    if (vmLiteEl) vmLiteEl.addEventListener('click', function(e){ e.preventDefault(); vmEmbedStart(0); });
+    if (vmFsBtnEl) vmFsBtnEl.addEventListener('click', function(){ if (vmFsIsOn()) vmFsExit(); else vmFsEnter(); });
+    if (vmGaugeEl){
+      vmGaugeEl.addEventListener('click', function(e){
+        var row = e.target && e.target.closest ? e.target.closest('.mp-g-row') : null;
+        if (!row || !vmGaugeEl.contains(row)) return;
+        vmSeekSeg(+row.getAttribute('data-seg'));
+      });
+      vmGaugeEl.addEventListener('keydown', function(e){
+        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+        var row = e.target && e.target.closest ? e.target.closest('.mp-g-row') : null;
+        if (!row) return;
+        e.preventDefault();
+        vmSeekSeg(+row.getAttribute('data-seg'));
+      });
+    }
+    /* 카드 ▶ 버튼 → 새 페이지 이동 대신 페이지 안 영상 모달 (끊김 0) */
+    Array.prototype.forEach.call(document.querySelectorAll('.c34-3d'), function(a){
+      a.addEventListener('click', function(e){
+        var card = a.closest ? a.closest('.card.acc.c34') : null;
+        if (!card) return;
+        e.preventDefault();
+        vmOpen(card);
+      });
+    });
+    window.__vmLangSync = function(lang){
+      if (!vmModal || vmModal.hidden || !vmCurCard) return;
+      var cfg = vmResolve(vmCurCard);
+      if (cfg.mode !== VM_ST.mode){ vmOpen(vmCurCard); return; }
+      var t = vmVidEl ? (vmVidEl.currentTime || 0) : 0;
+      vmRender(vmCurCard);
+      if (VM_ST.mode === 'mp4'){ vmSyncTime(t); vmSyncKick(); }
+      requestAnimationFrame(function(){ try { mqScan(vmModal); } catch(e){} });
+    };
+    window.__vmState = function(){ return { open: vmModal ? !vmModal.hidden : false, mode: VM_ST.mode, slug: VM_ST.slug, curSeg: VM_ST.curSeg, embedOn: VM_ST.embedOn, fs: vmModal ? vmModal.classList.contains('vm-fs') : false, rot: vmModal ? vmModal.classList.contains('vm-rot') : false, fsElem: !!(document.fullscreenElement || document.webkitFullscreenElement), src: vmVidEl ? (vmVidEl.getAttribute('src') || '') : '', t: vmVidEl ? +(vmVidEl.currentTime || 0).toFixed(2) : 0, paused: vmVidEl ? !!vmVidEl.paused : null, embedSrc: vmEmbedEl ? (vmEmbedEl.getAttribute('src') || '') : '' }; };
   }
 
   /* ── 📖 2단계 사용법 팝업 (1단계: 핵심 3줄 + [세부사항 더 보기] → 2단계: 딥 가이드 확장 · × · 바깥 터치 · ESC) ── */
