@@ -54,9 +54,21 @@ var state={
   time:0, animUntil:0, lastAnim:0, reduce:false, hasReliefImg:null, engine:'discovery-dark-relief', dbg:{},
   shipScene:-1, shipRoutes:null, shipShips:null, shipBeacons:null, shipInfo:[], shipT:0, shipT0:0, shipBase:0, shipDirty:true, shipKey:'', shipDrawCount:0,
   /* [2026-12-29b] 드래그 감도 2.2배 + 관성 */
-  vlon:0, vlat:0, inertia:false, lastInT:0, dragGain:2.2, refDist:2.83, lastDegPerPx:0
+  vlon:0, vlat:0, inertia:false, lastInT:0, dragGain:2.2, refDist:2.83, lastDegPerPx:0,
+  /* [v2] 품질 프리셋 · 시점(auto/seq/all) · 항해 단계 · 안전 여백 · 카메라 감속 */
+  q:'std', view:'all', stage:0, rv:[], pad:{t:0,r:0,b:0,l:0}, camTau:120, camFree:false, labelRects:[]
 };
 var gl=null, canvasL=canvas;
+/* [v2] 품질 프리셋 — cap: 해상도 배율 상한 · busy/idle: 바다·항로 애니메이션 간격(ms, 0=끔) · ship: 선박 갱신 간격(ms) */
+var QUAL={
+  eco:  {cap:1,   busy:100, idle:0,    ship:100},
+  std:  {cap:1.5, busy:48,  idle:1500, ship:31},
+  high: {cap:2,   busy:33,  idle:1500, ship:31},
+  ultra:{cap:2.5, busy:16,  idle:1000, ship:16}
+};
+function mv(){ return root.classList.contains('mv2'); }
+function qual(){ return mv()?(QUAL[state.q]||QUAL.std):{cap:2,busy:48,idle:1500,ship:31}; }
+function nowMs(){ return (window.performance&&performance.now)?performance.now():Date.now(); }
 
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 function norm3(v){ var l=Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2])||1; return [v[0]/l,v[1]/l,v[2]/l]; }
@@ -359,9 +371,9 @@ var GL_RLINE_FS='#version 300 es\nprecision highp float;precision highp int;\n'+
 /* 황금 항로 (discovery-3d lane: 코어 + 헤일로 + 따라 흐르는 혜성 빛살) — 가산 혼합 */
 var GL_LANE_FS='#version 300 es\nprecision highp float;precision highp int;\n'+GL_TONE+
 'in float vX;in float vS;in float vF;\n'+
-'uniform vec3 uE;uniform vec4 uC;uniform float uT,uFlow,uSp,uDash;\n'+
+'uniform vec3 uE;uniform vec4 uC;uniform float uT,uFlow,uSp,uDash,uHd;\n'+
 'out vec4 o;\n'+
-'void main(){if(vF<0.)discard;float f=smoothstep(0.,min(.30,(length(uE)-1.)*.9),vF);'+
+'void main(){if(vF<0.||vS>uHd)discard;float f=smoothstep(0.,min(.30,(length(uE)-1.)*.9),vF);'+
 'float x=abs(vX);float core=exp(-x*x*4.6),halo=.085*exp(-x*1.25);'+
 'if(uDash>0.){float s=fract(vS*uDash);core*=smoothstep(.0,.08,s)*smoothstep(.62,.54,s);halo*=smoothstep(.0,.08,s)*smoothstep(.62,.54,s);}'+
 'float ph=fract(vS*uFlow-uT*uSp);float cm=pow(ph,7.)*smoothstep(1.,.90,ph)*1.15;'+
@@ -622,7 +634,8 @@ function render(){
   var dpr=state.dpr;
   var cw=Math.max(2,Math.round(W*dpr)), ch=Math.max(2,Math.round(H*dpr));
   if(canvasL.width!==cw||canvasL.height!==ch){ canvasL.width=cw; canvasL.height=ch; }
-  gl.viewport(0,0,cw,ch);
+  mvFrame(); H=state.VH;
+  gl.viewport(0,Math.round((state.H-state.oy-state.VH)*dpr),cw,Math.round(state.VH*dpr));
   gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.STENCIL_TEST); gl.disable(gl.BLEND);
   var B=state.buf, PAL=state.pal||{};
   var aspect=W/H, dist=state.dist;
@@ -644,7 +657,7 @@ function render(){
   /* 1) 하늘 + 바다 (레이마치 구체 · 해안 거리장 · 별) */
   if(!DBG.noSky){
   gl.bindVertexArray(emptyVAO);
-  use('sky'); camU(); tex('uCoast', coastTex, 0); set('uLit',1); set('uGa',1); set('uSeaK',1.0); set('uPixH', ch);
+  use('sky'); camU(); tex('uCoast', coastTex, 0); set('uLit',1); set('uGa',1); set('uSeaK',1.0); set('uPixH', Math.round(state.VH*dpr));
   var G=null; try{ var pn0=(SCENES[i]&&SCENES[i].pins&&SCENES[i].pins[0]); if(pn0&&pn0.ll) G=uvec(pn0.ll[0],pn0.ll[1]); }catch(e){}
   set('uG', G||Tv);
   gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -687,6 +700,7 @@ function render(){
   /* 5) 분계선(토르데시야스·사라고사·교황령) */
   var fArr=(B.fronts&&B.fronts[i])||[];
   for(var fi=0;fi<fArr.length;fi++){
+    if(mv() && !frontOn(i,fi)) continue;
     var f=fArr[fi], fs=FRONT_STYLE[f.kind]||FRONT_STYLE.tor;
     var fc2=(fs.color==='white')?[.96,.96,.96]:((PAL[fs.color]||[1,.56,.78]).map(function(v){return Math.min(1, v*1.06+.03);}));
     set('uWidth', fs.w*wpp); set('uPx', fs.w); set('uDash', 0);
@@ -699,15 +713,16 @@ function render(){
   if(aArr.length && !DBG.noArcs){
     gl.blendFunc(gl.ONE, gl.ONE);
     for(var ai=0;ai<aArr.length;ai++){
+      var rvA=mv()?(state.rv[ai]||RV1):RV1; if(rvA.a<.01||rvA.h<.004) continue;
       var ar=aArr[ai], ac=(PAL[ar.color]||[.95,.77,.42]).slice();
       ac=[Math.min(1,ac[0]*1.05+.02), Math.min(1,ac[1]*1.05+.02), Math.min(1,ac[2]*1.05+.02)];
       use('lane'); camU();
-      set('uC', [ac[0],ac[1],ac[2], 1.0]);
+      set('uC', [ac[0],ac[1],ac[2], rvA.a]); set('uHd', rvA.h>=1?2:rvA.h);
       set('uFlow', ar.flow||1); set('uSp', 0.16); set('uDash', 0);
       set('uWidth', (DBG.laneW||2.6)*wpp); set('uPx', 2.6);
       if(!DBG.noLane){ bindRib(ar.ribbon); gl.drawArrays(gl.TRIANGLES, 0, ar.ribbonN); }
-      if(!DBG.noArrow){ use('arrow'); camU();
-      set('uC', [ac[0],ac[1],ac[2], 1.0]); set('uWidth', (DBG.arrowW||1.55)*wpp);
+      if(!DBG.noArrow && rvA.h>.985){ use('arrow'); camU();
+      set('uC', [ac[0],ac[1],ac[2], rvA.a]); set('uWidth', (DBG.arrowW||1.55)*wpp);
       bindArrow(ar.heads); gl.drawArrays(gl.TRIANGLES, 0, 3); }
     }
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -835,6 +850,7 @@ function buildOverlay(i){
     if(pa!==pb) return pa-pb;
     return b.base-a.base;
   });
+  if(mv()) mvPinSetup(M);
   state.selId=currentSelId();
   layoutOverlay();
   syncSelClasses();
@@ -848,6 +864,7 @@ function layoutOverlay(){
   var pinFont=Math.max(10.5, Math.min(18.5, 17*Math.pow(sc,0.62)*zb));
   var alblFont=Math.max(10, Math.min(16.5, 15*Math.pow(sc,0.62)));
   var offScale=Math.max(0.45, W/960*1.25)*zb;
+  if(mv()){ mvLayoutOverlay(); return; }
   state.dotD=dotD; state.dotR=dotD/2; state.pinFont=pinFont; state.offScale=offScale;
   state.pins.forEach(function(it){
     it.dot.style.setProperty('--d', dotD+'px');
@@ -871,6 +888,7 @@ function layoutOverlay(){
 var _placed=[];
 function updateOverlay(){
   if(state.mode!=='3d') return;
+  if(mv()){ mvUpdateOverlay(); return; }
   var W=state.W, H=state.H; if(W<8||H<8) return;
   var dist=state.dist;
   var a=-(state.lon*RAD), b=state.lat*RAD, ca=Math.cos(a), sa=Math.sin(a), cb=Math.cos(b), sb=Math.sin(b);
@@ -979,6 +997,7 @@ function sceneTarget(i){
   return {lon:lon, lat:lat, dist:dist};
 }
 function focusScene(i, instant){
+  if(mv()){ mvFocus(i, instant); return; }
   /* [2026-12-29b] 장면 비행 시작 시 관성 즉시 취소 */
   state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0;
   var t=sceneTarget(i), tl=t.lon;
@@ -997,6 +1016,7 @@ function attachCanvas(){
   function pinchInfo(){ var xs=[],ys=[]; for(var k in st.pts){ xs.push(st.pts[k].x); ys.push(st.pts[k].y); } return {d:Math.hypot(xs[0]-xs[1], ys[0]-ys[1])}; }
   layer.addEventListener('pointerdown', function(e){
     if(state.mode!=='3d') return;
+    if(mv()) mvUser();
     if(e.pointerType==='mouse' && e.button!==0) return;
     /* [2026-12-29b] 새 터치/마우스가 닿으면 진행 중인 관성을 즉시 멈춘다 */
     state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0;
@@ -1072,7 +1092,7 @@ function attachCanvas(){
   layer.addEventListener('pointercancel', up);
   layer.addEventListener('wheel', function(e){
     if(state.mode!=='3d') return;
-    e.preventDefault();
+    e.preventDefault(); if(mv()) mvUser();
     var dy=(e.deltaMode===1)?e.deltaY*16:e.deltaY;
     /* [2026-12-29b] 휠 줌을 조금 더 시원하게 (0.0011 → 0.0018) — min/max dist 는 그대로 */
     state.tdist=clamp(state.tdist*Math.exp(dy*0.0018), 1.35, 9);
@@ -1103,7 +1123,8 @@ function frame(ts){
   if(state.mode!=='3d'){ state.running=false; return; }
   state.raf=requestAnimationFrame(frame);
   var dt=state.lastT?Math.min(60, ts-state.lastT):16; state.lastT=ts;
-  var k=1-Math.exp(-dt/120);
+  var k=1-Math.exp(-dt/(mv()?state.camTau:120));
+  if(mv()) stepRoutes(dt);
   var dlon=state.tlon-state.lon, dlat=state.tlat-state.lat, dd=state.tdist-state.dist;
   if(Math.abs(dlon)>0.015||Math.abs(dlat)>0.015||Math.abs(dd)>0.0004){
     state.lon+=dlon*k; state.lat+=dlat*k; state.dist+=dd*k; state.dirty=true;
@@ -1113,8 +1134,8 @@ function frame(ts){
   if(!state.reduce){
     var nowMs=(window.performance&&performance.now)?performance.now():ts;
     var busy=nowMs < (state.animUntil||0);
-    var gap=busy?48:1500;
-    if(ts - (state.lastAnim||0) >= gap){
+    var Q=qual(), gap=busy?Q.busy:Q.idle;
+    if(gap && ts - (state.lastAnim||0) >= gap){
       state.lastAnim=ts; state.time=ts/1000; state.dirty=true;
     }
   }
@@ -1168,7 +1189,7 @@ function resizeCanvas(){
   var W=mapbox.clientWidth||0, H=mapbox.clientHeight||0;
   /* [2026-12-29b] landWrap→stage-col 이동·전체화면 전환 중 순간적으로 0 크기가 측정되면 무시 (상태가 0으로 바뀌는 것 방지) */
   if((W<8 || H<8) && state.W>=8 && state.H>=8) return false;
-  var dpr=Math.min(window.devicePixelRatio||1, 2);
+  var dpr=Math.min(window.devicePixelRatio||1, qual().cap);
   if(W===state.W && H===state.H && dpr===state.dpr) return false;
   state.W=W; state.H=H; state.dpr=dpr;
   /* [2026-12-29] 캔버스 버퍼(width/height) 초기화는 render() 안에서 곧바로 이어 그린다 —
@@ -1259,7 +1280,7 @@ function boot(){
   state.can3d=detectWebGL();
   var saved=null; try{ saved=localStorage.getItem(LS_MODE); }catch(e){}
   var env=envInfo();
-  var pref=(saved==='3d'||saved==='2d')?saved:((env.mobile||env.inApp)?'2d':'3d');
+  var pref=(saved==='3d'||saved==='2d')?saved:((env.inApp||(env.mobile&&!mv()))?'2d':'3d');
   state.savedMode=saved; state.env=env;
   if(!state.can3d && pref==='3d'){ state.fallbackReason='nogl'; }
   setMode((pref==='3d'&&state.can3d)?'3d':'2d', false);
@@ -1441,11 +1462,11 @@ function shipBuild(i){
       tab[k*3]=px/pl; tab[k*3+1]=py/pl; tab[k*3+2]=pz/pl;
     }
     var lenDeg=tot/RAD;
-    routes.push({idx:routes.length, tab:tab, M:M, lenDeg:lenDeg, color:a.color||'spa', dash:!!a.dash, label:a.label||''});
+    routes.push({idx:routes.length, ai:ai, tab:tab, M:M, lenDeg:lenDeg, color:a.color||'spa', dash:!!a.dash, label:a.label||''});
     totalLen+=lenDeg;
   }
   /* 배 편성 — 총 항로 길이에 비례한 예산(4~9척), 긴 항로부터 추가 배를 배분(항로당 최대 3척) */
-  function capOf(r){ return r.lenDeg>120?3:(r.lenDeg>50?2:1); }
+  function capOf(r){ return mv()?(r.lenDeg>120?2:1):(r.lenDeg>120?3:(r.lenDeg>50?2:1)); }
   var cnt=[], cur=0;
   for(k=0;k<routes.length;k++){ cnt.push(1); cur++; }
   var budget=clamp(Math.ceil(totalLen/45), 4, 9);
@@ -1503,13 +1524,14 @@ function shipBuild(i){
 function shipProjSetup(){
   var W=state.W, H=state.H, dist=state.dist;
   var a=-(state.lon*RAD), b=state.lat*RAD, ca=Math.cos(a), sa=Math.sin(a), cb=Math.cos(b), sb=Math.sin(b);
+  mvFrame(); H=state.VH; var oy=state.oy;
   var kx=FT/(W/H), ky=FT;
   return function(u,o){
     var x1=ca*u[0]+sa*u[2], z1=-sa*u[0]+ca*u[2];
     var y2=cb*u[1]-sb*z1, z2=sb*u[1]+cb*z1;
     var w=dist-z2;
     o.x=(kx*x1/w*0.5+0.5)*W;
-    o.y=(0.5-ky*y2/w*0.5)*H;
+    o.y=oy+(0.5-ky*y2/w*0.5)*H;
     o.z=z2; o.w=w;
     return o;
   };
@@ -1574,7 +1596,7 @@ function drawShips(t){
   if(st<0) st=0;
   var tmp=[0,0,0], o={x:0,y:0,z:0,w:0}, oA={x:0,y:0,z:0,w:0}, oB={x:0,y:0,z:0,w:0}, oW={x:0,y:0,z:0,w:0};
   function visOf(z){ var v=(z-limb)/0.05; return v<=0?0:(v>=1?1:v); }
-  var SLEN=clamp(W*0.085, 22, 36)*Math.pow(clamp(4.4/state.dist, 1, 2.4), 0.25)*Math.min(1, 0.72+0.28*Math.min(1, (state.shipMaxLen||60)/60));
+  var SLEN=clamp(W*0.085, 22, 36)*Math.pow(clamp(4.4/state.dist, 1, 2.4), 0.25)*Math.min(1, 0.72+0.28*Math.min(1, (state.shipMaxLen||60)/60))*(mv()?0.72:1);   /* [v2] 선박 28% 축소 */
   var ri, si, k2;
 
   /* 1) 항로 위 흐르는 은은한 금빛 글린트 (가산) */
@@ -1582,6 +1604,7 @@ function drawShips(t){
     c.globalCompositeOperation='lighter';
     for(ri=0; ri<routes.length; ri++){
       var r=routes[ri];
+      if(mv() && !(state.rv[r.ai] && state.rv[r.ai].a>.9 && state.rv[r.ai].h>=1)) continue;
       var per=Math.max(6, r.lenDeg/6.5);
       var span=Math.min(0.22, 30/Math.max(r.lenDeg,20));
       var q0=((st/per + ri*0.37)%1)*(1+span)-span;
@@ -1603,7 +1626,9 @@ function drawShips(t){
   var gRad=FT/state.dist*H*0.5;            /* 지구본 반지름(CSS px) — 화면 px ↔ 구면 각도 환산 */
   for(si=0; si<ships.length; si++){
     var sh=ships[si], rr=routes[sh.ri]; if(!rr) continue;
+    var rvS=mv()?(state.rv[rr.ai]||RV1):RV1; if(rvS.a<.85 || (mv() && !mvSail(rr))) continue;
     var q=reduce ? (0.14+0.72*sh.phase) : ((st/sh.T + sh.phase)%1); if(q<0) q+=1;
+    if(rvS.h<1) q=rvS.h*.999;
     var s=q<0?0:(q>1?1:q);
     var aShip=reduce ? 1 : Math.min(1, s/0.045)*Math.min(1, (1-s)/0.045);
     if(aShip<0.01){ info.push({ri:sh.ri,kind:sh.kind,s:+s.toFixed(4),x:0,y:0,v:0,a:0,face:0,ang:0}); continue; }
@@ -1646,7 +1671,7 @@ function drawShips(t){
         c.fillStyle=grd; c.beginPath(); c.arc(sxp,syp,gr,0,6.2832); c.fill();
       }
       c.globalCompositeOperation='source-over';
-      var al=aShip*vShip;
+      var al=aShip*vShip; if(mv()) al*=mvShipFade(sxp,syp,SLEN);
       if(al>0.012 && sxp>-60 && sxp<W+60 && syp>-60 && syp<H+60){
         drawList.push({x:sxp,y:syp,z:o.z,a:al,kind:sh.kind,color:sh.color,face:face,ang:ang,seed:sh.seed,big:sh.big});
       }
@@ -1673,6 +1698,7 @@ function drawShips(t){
   /* 3) 항구 금빛 링 비컨 */
   var beac=state.shipBeacons||[], dotR=state.dotR||9;
   for(var bi=0; bi<beac.length; bi++){
+    if(mv() && !mvBeacon(beac[bi].i)) continue;
     var b=beac[bi], pu=uvec(b.ll[0], b.ll[1]); proj(pu,o);
     var vb=(o.w>0.05)?visOf(o.z):0; if(vb<=0.01) continue;
     if(o.x<-40||o.x>W+40||o.y<-40||o.y>H+40) continue;
@@ -1696,7 +1722,7 @@ function shipFrame(ts){
     try{ drawShips(0); }catch(e){}
     return;
   }
-  if(ts-(state.shipT0||0) < 31) return;
+  if(ts-(state.shipT0||0) < qual().ship) return;
   state.shipT0=ts;
   try{
     var t0=(window.performance&&performance.now)?performance.now():0;
@@ -1709,8 +1735,311 @@ function shipPaintNow(){
   try{ drawShips(state.reduce?0:(((window.performance&&performance.now)?performance.now():0)/1000)); }catch(e){}
 }
 
+/* ═══ 12. [v2] 디지털 박물관 레이어 ═══
+   · 시점 3종: auto(카메라가 항해 단계를 따라감) / seq(카메라 고정·순차 공개) / all(전체 보기)
+   · 단계 투명도: 현재 100% · 이전 50%(auto) · 다음 숨김 — 장면 데이터의 arrows[].st / fronts[].st (도착 단계, 0부터)
+   · 지명 배치: 핀마다 후보 자리를 점수로 고르고, 겹치면 숨긴다(지명·핀·버튼·자막). 범선은 지명에 가까워지면 흐려진다.
+   html.mv2 가 없으면(클래식 화면) 이 레이어는 전혀 동작하지 않는다. */
+var RV1={a:1,h:1};
+var mvSig='', mvReplace=true, mvMoving=false;
+function mvPt(u, cam){
+  var a=-(cam.lon*RAD), b=cam.lat*RAD, ca=Math.cos(a), sa=Math.sin(a), cb=Math.cos(b), sb=Math.sin(b);
+  var x1=ca*u[0]+sa*u[2], z1=-sa*u[0]+ca*u[2], y2=cb*u[1]-sb*z1, z2=sb*u[1]+cb*z1, w=cam.dist-z2, k=FT*state.VH/2;
+  return {x:state.W/2+k*x1/w, y:state.oy+state.VH/2-k*y2/w, z:z2, w:w};
+}
+/* 머리글·하단 버튼을 뺀 '안전 영역' 한가운데에 지구본 중심이 오도록 가상 높이를 잡는다 */
+function mvFrame(){
+  var H=state.H, p=state.pad;
+  if(!mv()){ state.VH=H; state.oy=0; return; }
+  var yc=clamp((p.t+H-p.b)/2, H*.25, H*.75);
+  state.VH=2*Math.max(yc,H-yc); state.oy=yc-state.VH/2;
+}
+/* ── 단계 ── */
+function mvN(){ return ((SCENES[state.cur]||{}).pins||[]).length; }
+function mvStaged(){ return state.view!=='all'; }
+function mvArrowFr(a){
+  if(a._fr) return a._fr;
+  var us=arcSamples(a.ll,0.65), n=us.length, cum=[0], t=0, k, j;
+  for(k=1;k<n;k++){ t+=Math.acos(clamp(us[k-1][0]*us[k][0]+us[k-1][1]*us[k][1]+us[k-1][2]*us[k][2],-1,1)); cum.push(t); }
+  var pins=(SCENES[state.cur]||{}).pins||[], fr=[];
+  for(j=0;j<pins.length;j++){
+    var u=uvec(pins[j].ll[0],pins[j].ll[1]), bd=-2, bi=0;
+    for(k=0;k<n;k++){ var d=us[k][0]*u[0]+us[k][1]*u[1]+us[k][2]*u[2]; if(d>bd){ bd=d; bi=k; } }
+    fr.push(Math.acos(clamp(bd,-1,1))/RAD<=9 ? cum[bi]/(t||1) : null);
+  }
+  return (a._fr=fr);
+}
+function mvTarget(a){
+  if(!mvStaged()) return RV1;
+  var K=state.stage, past=state.view==='auto'?.36:1;   /* 가산 혼합이라 .36 이 눈에는 절반 밝기로 보인다 */
+  if(a.prog){
+    var fr=mvArrowFr(a), h=0, last=-1, j;
+    for(j=0;j<fr.length;j++) if(fr[j]!==null){ last=j; if(j<=K && fr[j]>h) h=fr[j]; }
+    if(K>=last) h=1;
+    return h<.03 ? {a:0,h:0} : {a:K>last?past:1, h:h};
+  }
+  var st=(a.st===undefined)?0:a.st;
+  return K<st ? {a:0,h:0} : {a:K===st?1:past, h:1};
+}
+function mvResetRoutes(){
+  var ar=(SCENES[state.cur]||{}).arrows||[];
+  state.rv=ar.map(function(){ return mvStaged()&&!state.reduce ? {a:0,h:0} : {a:1,h:1}; });
+}
+function stepRoutes(dt){
+  var ar=(SCENES[state.cur]||{}).arrows||[], ch=false;
+  if(state.rv.length!==ar.length) mvResetRoutes();
+  for(var i=0;i<ar.length;i++){
+    var t=mvTarget(ar[i]), v=state.rv[i];
+    if(state.reduce){ if(v.a!==t.a||v.h!==t.h){ v.a=t.a; v.h=t.h; ch=true; } continue; }
+    if(Math.abs(v.a-t.a)>.004){ v.a+=(t.a-v.a)*Math.min(1,dt/320); ch=true; } else v.a=t.a;
+    if(v.h<t.h){ v.h=Math.min(t.h, v.h+dt/1900); ch=true; } else if(v.h>t.h){ v.h=t.h; ch=true; }
+  }
+  if(ch) state.dirty=true;
+  var mvg=Math.abs(state.tlon-state.lon)>.05||Math.abs(state.tlat-state.lat)>.05||Math.abs(state.tdist-state.dist)>.003;
+  if(mvMoving && !mvg){ mvReplace=true; state.dirty=true; }
+  mvMoving=mvg;
+}
+function frontOn(i,fi){
+  if(!mvStaged()) return true;
+  var f=((SCENES[i]||{}).fronts||[])[fi]; return !f || f.st===undefined || state.stage>=f.st;
+}
+/* ── 핀·라벨 ── */
+function mvPinSetup(M){
+  var lang=root.getAttribute('lang')||'ko', src=(M&&M.pins)||[];
+  function tg(p){ return p && p.tag ? (p.tag[lang]||p.tag.en||'')+' ' : ''; }
+  state.pins.forEach(function(it,k){
+    var m=/^(.*\S)\s+(\d[\d.~\-–—\/]*)$/.exec(it.el.textContent.trim());
+    it.k=k; it.name=m?m[1]:it.el.textContent.trim(); it.date=m?m[2]:''; it.tag=tg(src[k]); it.dup=-1; it.twin=-1; it.off=null;
+  });
+  state.pins.forEach(function(it,k){
+    for(var j=0;j<k;j++){ var o=state.pins[j]; if(o.dup<0 && Math.abs(o.ll[0]-it.ll[0])<.4 && Math.abs(o.ll[1]-it.ll[1])<.4){ it.dup=j; o.twin=k; break; } }
+  });
+  var fr=(SCENES[state.cur]||{}).fronts||[];
+  state.labels.forEach(function(l){ if(l.kind==='flbl') fr.forEach(function(f,fi){ if(f.lx===l.ll[0]&&f.ly===l.ll[1]) l.fi=fi; }); });
+  mvReplace=true;
+}
+function mvText(it){
+  var both=it.twin>=0 && !mvStaged(), tw=both?state.pins[it.twin]:null, small=root.classList.contains('mv-port')&&root.classList.contains('mv-study'), key=(both?1:0)+(small?'s':'')+'|'+it.name;
+  if(it.txt===key) return; it.txt=key;
+  var u=document.createElement('u'), s=document.createElement('span'), d;
+  u.textContent=both?(it.n+'·'+tw.n):String(it.n);
+  s.appendChild(document.createTextNode(it.name));
+  function sm(t){ if(!t) return; d=document.createElement('small'); d.textContent=t; s.appendChild(d); }
+  if(both){ if(!small) sm(it.tag+it.date); sm(tw.tag+tw.date); } else sm(it.date);
+  it.el.textContent=''; it.el.appendChild(u); it.el.appendChild(s);
+}
+function mvClasses(){
+  var K=state.stage, st=mvStaged(), auto=state.view==='auto';
+  state.pins.forEach(function(it){
+    var hide = st ? (it.k>K || (it.twin>=0 && K>=it.twin)) : it.dup>=0;
+    var cur = st && it.k===K, prev = auto && it.k<K;
+    it.hide=hide; it.cur=cur; it.prev=prev;
+    [it.dot,it.el].forEach(function(e){ e.classList.toggle('mv-cur',cur); e.classList.toggle('mv-prev',prev); });
+    mvText(it);
+  });
+}
+function mvMeasure(){
+  state.pins.forEach(function(it){ it.el.style.fontSize=''; it.el.style.display='flex'; it.w=it.el.offsetWidth; it.h=it.el.offsetHeight; });
+}
+function mvObstacles(){
+  var mb=mapbox.getBoundingClientRect(), arr=[], sy=window.pageYOffset||0, fs=root.classList.contains('ux-fs');
+  function add(sel,pad,fixed){
+    var el=document.querySelector(sel); if(!el) return;
+    var cs=getComputedStyle(el); if(cs.display==='none'||cs.visibility==='hidden') return;
+    var r=el.getBoundingClientRect(); if(r.width<2||r.height<2) return;
+    var x=r.left-mb.left, y=r.top-mb.top-(fixed&&!fs?sy:0);
+    if(x+r.width<0||y+r.height<0||x>state.W||y>state.H) return;
+    arr.push({x:x-pad,y:y-pad,w:r.width+pad*2,h:r.height+pad*2});
+  }
+  if(root.classList.contains('ux-land')){ state.obstacles=[{x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70}]; return; }
+  add('.top',2,true); add('#mvTabs',5); add('#mapCtrl',5); add('#mvAuto',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
+  add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3);
+  if(fs) add('#gvFooter',4);
+  state.obstacles=arr;
+}
+function mvLayoutOverlay(){
+  mvFrame();
+  state.dotD=13; state.dotR=6.5;
+  mvClasses(); mvMeasure();
+  var W=state.W, big=root.classList.contains('mv-explore');
+  state.labels.forEach(function(it){
+    var fs=it.kind==='lab'?clamp(it.base*W/760,11,17):(it.kind==='seal'?clamp(it.base*W/760,10,15):clamp(W/40,11,13));
+    it.el.style.fontSize=fs.toFixed(1)+'px'; it.el.style.display='block'; it.w=it.el.offsetWidth+4; it.h=it.el.offsetHeight+2;
+    it.use = it.kind==='flbl' || (big && !(it.kind==='albl' && mvStaged()));
+  });
+  mvObstacles(); mvReplace=true; state.overlayDirty=true;
+  var sig=state.cur+'|'+state.W+'x'+state.H+'|'+[state.pad.t,state.pad.r,state.pad.b,state.pad.l].join();
+  if(sig!==mvSig){ var first=mvSig.split('|')[0]!==String(state.cur); mvSig=sig; if(!state.camFree && !first) mvAim(true); }
+  mvUpdateOverlay(); mvReplace=true;   /* 크기를 재려고 켠 라벨을 같은 순간에 제자리로 */
+}
+/* 후보 자리: 핀에서 가까운 순서로 여섯 겹 × 열두 방향 */
+var MV_CAND=(function(){ var o=[], R=[11,20,32,46,64,88], i, j; for(i=0;i<R.length;i++) for(j=0;j<12;j++){ var t=j*Math.PI/6; o.push([Math.cos(t),Math.sin(t),R[i]]); } return o; })();
+function mvUpdateOverlay(){
+  var W=state.W, H=state.H; if(W<8||H<8) return;
+  var limb=1/state.dist, obs=state.obstacles||[], placed=[], rects=[], pts=[], leads=[], i, k;
+  /* 선분(x1,y1→x2,y2)이 사각형을 지나는가 */
+  function cross(l,r){ var t0=0,t1=1,dx=l[2]-l[0],dy=l[3]-l[1],p=[-dx,dx,-dy,dy],q=[l[0]-r.x,r.x+r.w-l[0],l[1]-r.y,r.y+r.h-l[1]]; for(var n=0;n<4;n++){ if(p[n]===0){ if(q[n]<0) return false; } else { var t=q[n]/p[n]; if(p[n]<0){ if(t>t1) return false; if(t>t0) t0=t; } else { if(t<t0) return false; if(t<t1) t1=t; } } } return true; }
+  function hit(r,q){ return !(r.x+r.w<=q.x||q.x+q.w<=r.x||r.y+r.h<=q.y||q.y+q.h<=r.y); }
+  function bad(r,self){
+    if(r.x<3||r.y<3||r.x+r.w>W-3||r.y+r.h>H-3) return true;
+    for(var a=0;a<obs.length;a++) if(hit(r,obs[a])) return true;
+    for(var b=0;b<placed.length;b++) if(placed[b].o!==self && hit(r,placed[b])) return true;
+    return false;
+  }
+  function show(e,on,d){ d=on?d:'none'; if(e.style.display!==d) e.style.display=d; }
+  function pr(ll){ var o=mvPt(uvec(ll[0],ll[1]),state); o.front=o.z>limb+.03&&o.w>.05; return o; }
+  /* 1) 핀 점 */
+  state.pins.forEach(function(it){
+    var p=pr(it.ll), on=!it.hide && p.front && p.x>4&&p.x<W-4&&p.y>4&&p.y<H-4;
+    it.vis=on; it.sx=p.x; it.sy=p.y; show(it.dot,on,'block');
+    if(on){ it.dot.style.transform='translate3d('+(p.x-6.5).toFixed(1)+'px,'+(p.y-6.5).toFixed(1)+'px,0)'; placed.push({x:p.x-9,y:p.y-9,w:18,h:18,o:it}); }
+    else { show(it.el,false); it.line.style.display='none'; }
+  });
+  /* 항로 표본점 — 지명이 선을 덜 가리는 자리를 고르기 위한 점수용 */
+  if(mvReplace||state.pins.some(function(it){ return it.vis&&!it.off; })) (state.shipRoutes||[]).forEach(function(r){
+    var v=state.rv[r.ai]; if(v&&v.a<.3) return;
+    for(k=0;k<r.M;k+=3){ var q=mvPt([r.tab[k*3],r.tab[k*3+1],r.tab[k*3+2]],state); if(q.z>limb&&q.x>0&&q.x<W&&q.y>0&&q.y<H) pts.push(q); }
+  });
+  function rectAt(it,c){
+    var ax=it.sx+c[0]*c[2], ay=it.sy+c[1]*c[2];
+    var x=c[0]>.3?ax:(c[0]<-.3?ax-it.w:ax-it.w/2), y=c[1]>.8?ay:(c[1]<-.8?ay-it.h:ay-it.h/2+c[1]*it.h*.35);
+    return {x:x,y:y,w:it.w,h:it.h,o:it};
+  }
+  /* 2) 핀 지명 — 현재 목적지 먼저 */
+  state.pins.slice().sort(function(a,b){ return (b.cur-a.cur)||((b.id===state.selId)-(a.id===state.selId))||(a.k-b.k); }).forEach(function(it){
+    if(!it.vis) return;
+    var best=null, r;
+    if(it.off && !mvReplace){ r=rectAt(it,it.off); if(!bad(r,it)) best=r; }
+    if(!best){
+      var bc=1e9, L=Math.hypot(it.ldx,it.ldy)||1;
+      for(i=0;i<MV_CAND.length;i++){
+        var c=MV_CAND[i]; r=rectAt(it,c); if(bad(r,it)) continue;
+        var cost=c[2]*.55-(c[0]*it.ldx+c[1]*it.ldy)/L*7;
+        for(k=0;k<pts.length;k++) if(pts[k].x>r.x-2&&pts[k].x<r.x+r.w+2&&pts[k].y>r.y-2&&pts[k].y<r.y+r.h+2) cost+=6;
+        var lead=[it.sx,it.sy,clamp(it.sx,r.x,r.x+r.w),clamp(it.sy,r.y,r.y+r.h)];
+        for(k=0;k<rects.length;k++) if(cross(lead,rects[k])) cost+=60;
+        for(k=0;k<leads.length;k++) if(cross(leads[k],r)) cost+=60;
+        if(it.off&&it.off[0]===c[0]&&it.off[1]===c[1]&&it.off[2]===c[2]) cost-=5;
+        if(cost<bc){ bc=cost; best=r; best.c=c; }
+      }
+      if(best) it.off=best.c; else it.off=null;
+    }
+    it.dot.classList.toggle('mv-num',!best);
+    show(it.el,!!best,'flex');
+    if(!best){ it.line.style.display='none'; return; }
+    placed.push({x:best.x-3,y:best.y-2,w:best.w+6,h:best.h+4,o:it}); rects.push(best);
+    it.el.style.transform='translate3d('+best.x.toFixed(1)+'px,'+best.y.toFixed(1)+'px,0)';
+    var lx=clamp(it.sx,best.x,best.x+best.w), ly=clamp(it.sy,best.y,best.y+best.h), dd=Math.hypot(lx-it.sx,ly-it.sy);
+    leads.push([it.sx,it.sy,lx,ly]);
+    if(dd>14){ it.line.style.display=''; it.line.setAttribute('x1',it.sx.toFixed(1)); it.line.setAttribute('y1',it.sy.toFixed(1)); it.line.setAttribute('x2',lx.toFixed(1)); it.line.setAttribute('y2',ly.toFixed(1)); it.line.style.opacity=it.prev?.3:.6; }
+    else it.line.style.display='none';
+  });
+  /* 3) 나라·바다·분계선 이름 — 남는 자리에만 */
+  state.labels.forEach(function(it){
+    var p=pr(it.ll), off=!it.use || (it.kind==='flbl' && it.fi!==undefined && !frontOn(state.cur,it.fi));
+    if(off||!p.front){ show(it.el,false); return; }
+    var x=it.anchor==='start'?p.x:(it.anchor==='end'?p.x-it.w:p.x-it.w/2), r={x:x,y:p.y-it.h/2,w:it.w,h:it.h};
+    if(bad(r,null)){ show(it.el,false); return; }
+    placed.push(r); rects.push(r); show(it.el,true,'block');
+    it.el.style.transform='translate3d('+r.x.toFixed(1)+'px,'+r.y.toFixed(1)+'px,0)';
+  });
+  state.labelRects=rects; mvReplace=false;
+}
+/* 범선이 지명 12px 안으로 들어오면 흐려지고, 겹치면 사라진다 */
+function mvShipFade(x,y,L){
+  var a={x:x-L*.62,y:y-L*.92,w:L*1.24,h:L*1.1}, m=1, R=state.labelRects||[];
+  for(var i=0;i<R.length;i++){
+    var r=R[i], dx=Math.max(r.x-(a.x+a.w),a.x-(r.x+r.w),0), dy=Math.max(r.y-(a.y+a.h),a.y-(r.y+r.h),0);
+    m=Math.min(m,Math.hypot(dx,dy)/12); if(m<=0) return 0;
+  }
+  return m;
+}
+/* 범선은 지금 항로 한 척, 전체 보기에서는 긴 항로 네 곳까지만 */
+function mvSail(r){
+  if(mvStaged()){ var a=((SCENES[state.cur]||{}).arrows||[])[r.ai]||{}; return state.view==='seq' || !!a.prog || a.st===state.stage; }
+  var R=state.shipRoutes||[], n=0; for(var i=0;i<R.length;i++) if(R[i].lenDeg>r.lenDeg) n++;
+  return n<4 && r.lenDeg>=(state.shipMaxLen||0)*.35;
+}
+function mvBeacon(k){ var it=state.pins[k]; return !!it && it.vis && (it.cur || it.id===state.selId); }
+/* ── 카메라 ── */
+function mvPoints(){
+  var S=SCENES[state.cur]||{}, pins=S.pins||[], ar=S.arrows||[], out=[], K=state.stage;
+  function ap(us,s0,s1){ var n=us.length, st=Math.max(1,Math.round(n/14)); for(var k=Math.floor(s0*(n-1)); k<=s1*(n-1); k+=st) out.push(us[k]); }
+  if(state.view!=='auto'){
+    pins.forEach(function(p){ out.push(uvec(p.ll[0],p.ll[1])); });
+    ar.forEach(function(a){ ap(arcSamples(a.ll,1),0,1); });
+    return out;
+  }
+  if(pins[K]) out.push(uvec(pins[K].ll[0],pins[K].ll[1]));
+  if(K>0 && pins[K-1]) out.push(uvec(pins[K-1].ll[0],pins[K-1].ll[1]));
+  if(K>1 && pins[K-2]){ var u2=uvec(pins[K-2].ll[0],pins[K-2].ll[1]); if(Math.acos(clamp(u2[0]*out[0][0]+u2[1]*out[0][1]+u2[2]*out[0][2],-1,1))/RAD<28) out.push(u2); }
+  ar.forEach(function(a){
+    if(a.prog){ var f=mvArrowFr(a); if(K>0&&f[K]!==null&&f[K]!==undefined&&f[K-1]!==null&&f[K-1]!==undefined) ap(arcSamples(a.ll,1),Math.min(f[K-1],f[K]),Math.max(f[K-1],f[K])); }
+    else if(a.st===K) ap(arcSamples(a.ll,1),0,1);
+  });
+  return out;
+}
+function mvLL(u){ return [Math.atan2(u[0],u[2])/RAD, Math.asin(clamp(u[1],-1,1))/RAD]; }
+function mvSolve(P){
+  var c=[0,0,0], i, k, W=state.W, H=state.H, p=state.pad;
+  P.forEach(function(u){ c[0]+=u[0]; c[1]+=u[1]; c[2]+=u[2]; }); c=norm3(c);
+  var far=0;
+  for(i=0;i<40;i++){ var mn=2,mj=0; for(k=0;k<P.length;k++){ var d=P[k][0]*c[0]+P[k][1]*c[1]+P[k][2]*c[2]; if(d<mn){ mn=d; mj=k; } } far=Math.acos(clamp(mn,-1,1))/RAD; c=norm3(slerpU(c,P[mj],.5/(i+2))); }
+  var hx=Math.max(60,W/2-Math.max(p.l,p.r)-(state.view==='auto'?64:44)), hy=Math.max(44,(H-p.t-p.b)/2-26);
+  if(far>66){   /* 지구 절반을 넘는 장면 — 지구본 전체를 보여 준다 */
+    var t=sceneTarget(state.cur), r=Math.min(W*.54,hy+26+(H>420?20:34));
+    if(state.view==='auto'){ var l0=mvLL(P[0]); t.lon=l0[0]; t.lat=clamp(l0[1]*.6,-50,50); }
+    return {lon:t.lon, lat:t.lat, dist:clamp(1/Math.sin(Math.atan(r/(state.VH/2*FT))),1.6,8.5)};
+  }
+  var ll=mvLL(c), cam={lon:ll[0],lat:clamp(ll[1],-75,75),dist:3};
+  function fit(){ var lo=1.35, hi=8.5; for(var n=0;n<22;n++){ cam.dist=(lo+hi)/2; var ok=true;
+      for(var q=0;q<P.length;q++){ var o=mvPt(P[q],cam); if(o.z<1/cam.dist+.06||Math.abs(o.x-W/2)>hx||Math.abs(o.y-(state.oy+state.VH/2))>hy){ ok=false; break; } }
+      if(ok) hi=cam.dist; else lo=cam.dist; } cam.dist=hi; }
+  for(i=0;i<4;i++){
+    fit(); var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    P.forEach(function(u){ var o=mvPt(u,cam); x0=Math.min(x0,o.x); x1=Math.max(x1,o.x); y0=Math.min(y0,o.y); y1=Math.max(y1,o.y); });
+    var ppd=FT*state.VH/2/(cam.dist-1)*RAD;
+    cam.lon+=((x0+x1)/2-W/2)/ppd/Math.max(.35,Math.cos(cam.lat*RAD))*.8; cam.lat=clamp(cam.lat-((y0+y1)/2-(state.oy+state.VH/2))/ppd*.8,-75,75);
+  }
+  fit();
+  cam.dist=Math.max(cam.dist, state.view==='auto'?(state.stage?1.9:2.5):2.0);
+  return cam;
+}
+function mvAim(instant){
+  if(state.mode!=='3d'||state.W<8) return;
+  mvFrame();
+  var P=mvPoints(); if(!P.length) return;
+  var t=mvSolve(P), tl=t.lon; while(tl-state.lon>180) tl-=360; while(tl-state.lon<-180) tl+=360;
+  state.inertia=false; state.vlon=0; state.vlat=0;
+  state.tlon=tl; state.tlat=t.lat; state.tdist=t.dist; state.camTau=state.view==='auto'?620:300;
+  if(instant||state.reduce){ state.lon=tl; state.lat=t.lat; state.dist=t.dist; }
+  state.dirty=true; state.animUntil=nowMs()+6000;
+}
+function mvFocus(i, instant){
+  state.camFree=false; state.stage=mvStaged()?0:Math.max(0,mvN()-1);
+  mvResetRoutes(); mvAim(instant);
+}
+function mvUser(){
+  state.camTau=120; state.tlon=state.lon; state.tlat=state.lat; state.tdist=state.dist;
+  if(!state.camFree){ state.camFree=true; try{ document.dispatchEvent(new CustomEvent('mv2:user')); }catch(e){} }
+}
+var MV2API={
+  quality:function(q){ if(q&&QUAL[q]){ state.q=q; if(resizeCanvas()&&state.mode==='3d') paintNow(); state.animUntil=nowMs()+4000; } return state.q; },
+  view:function(v){ if(v&&v!==state.view){ state.view=v; mvFocus(state.cur,false); if(state.mode==='3d') mvLayoutOverlay(); } return state.view; },
+  stage:function(k){ if(typeof k==='number'){ k=clamp(k,0,Math.max(0,mvN()-1)); if(k!==state.stage){ state.stage=k; if(state.mode==='3d'){ mvClasses(); mvMeasure(); mvReplace=true; mvUpdateOverlay(); mvReplace=true; state.dirty=true; if(state.view==='auto'&&!state.camFree) mvAim(false); state.animUntil=nowMs()+6000; } } } return state.stage; },
+  count:function(){ return mvN(); },
+  pad:function(p){ var o=state.pad; if(o.t!==p.t||o.r!==p.r||o.b!==p.b||o.l!==p.l){ state.pad=p; if(state.mode==='3d') mvLayoutOverlay(); } },
+  follow:function(){ state.camFree=false; mvAim(false); },
+  free:function(){ return state.camFree; },
+  relayout:function(){ if(state.mode==='3d'){ mvLayoutOverlay(); state.dirty=true; } },
+  reset:function(){ mvSig=''; if(state.mode==='3d'){ buildOverlay(state.cur); focusScene(state.cur,true); shipBuild(state.cur); state.dirty=true; } },
+  probe:function(){ return {q:state.q,view:state.view,stage:state.stage,rv:state.rv.map(function(v){return [+v.a.toFixed(2),+v.h.toFixed(2)];}),W:state.W,H:state.H,VH:state.VH,oy:state.oy,dpr:state.dpr,cam:[state.lon,state.lat,state.dist],
+    pins:state.pins.map(function(p){return [p.n,p.vis,!!(p.vis&&p.el.style.display!=='none')];}),rects:state.labelRects,obs:state.obstacles,free:state.camFree}; }
+};
+
 window.EXPLORATION_GLOBE={
-  version:'1.0',
+  v2:MV2API,
+  version:'2.0',
   mode:function(){ return state.mode; },
   setMode:function(m){ setMode(m, true); },
   state:function(){
