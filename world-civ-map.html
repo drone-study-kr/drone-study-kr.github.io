@@ -2894,7 +2894,7 @@ function setScene(i, opts){
   docentSceneChange(i);
   updateProg();
   fitLayout();
-  try { document.dispatchEvent(new CustomEvent('civ:scene', { detail: { i: i } })); } catch (e) {}
+  try { document.dispatchEvent(new CustomEvent('rome:scene', { detail: { i: i } })); } catch (e) {}
   if (playing) schedule();
   if (!opts.auto && window.innerWidth < 960 && window.scrollY > 60) window.scrollTo({ top: 0, behavior: 'smooth' });
 }

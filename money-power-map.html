@@ -1214,6 +1214,7 @@ function setEra(i, opts){
   fitLayout();
   if (!opts.auto && window.innerWidth < 960 && window.scrollY > 60) window.scrollTo({ top: 0, behavior: 'smooth' });
   if (opts.reveal) revealCard();
+  try { document.dispatchEvent(new CustomEvent('rome:scene', { detail: { i: i } })); } catch (e) {}
 }
 function revealCard(){
   if (window.innerWidth >= 960) return;
