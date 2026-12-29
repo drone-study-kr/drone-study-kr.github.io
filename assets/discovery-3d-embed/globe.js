@@ -368,6 +368,7 @@ var REG_STATE={
   spa:   {c0:[.090,.058,.008], c1:[.360,.235,.032], mix:.44, alpha:.86, mottle:.34, line:[1.00,.80,.36,.92], bw:1.5},
   ott:   {c0:[.110,.020,.014], c1:[.400,.115,.070], mix:.42, alpha:.88, mottle:.34, line:[1.00,.52,.42,.92], bw:1.5},
   ott2:  {c0:[.060,.016,.012], c1:[.220,.070,.050], mix:.40, alpha:.58, mottle:.36, line:[1.00,.66,.58,.78], bw:1.2},
+  buf:   {c0:[.070,.034,.012], c1:[.330,.160,.066], mix:.42, alpha:.66, mottle:.30, line:[1.00,.70,.44,.80], bw:1.2, hatch:1},   /* siege-1453: 조공·미병합 */
   asia:  {c0:[.045,.028,.090], c1:[.185,.110,.340], mix:.42, alpha:.76, mottle:.34, line:[.80,.64,1.0,.86], bw:1.4},
   silver:{c0:[.050,.060,.075], c1:[.240,.270,.320], mix:.45, alpha:.78, mottle:.30, line:[.88,.93,1.0,.82], bw:1.4},
   demarc:{c0:[.080,.020,.045], c1:[.250,.070,.140], mix:.42, alpha:.68, mottle:.34, line:[1.00,.62,.86,.86], bw:1.3},
@@ -432,13 +433,15 @@ function CAMU2(){ return DSH.CAMU.replace('uniform vec2 uTan;uniform float uT;',
 function D_TERR_VS(){ return DSH.HEAD+CAMU2()+'layout(location=0)in vec2 a;out vec2 vL;void main(){vL=a;gl_Position=proj(sph(a));}'; }
 function makeTerrFS(){
   return DSH.HEAD+CAMU2()+DSH.NOISE+GX.REL+
-  'in vec2 vL;uniform vec4 uC0,uC1,uC2;uniform float uLit;out vec4 o;\n'+
+  'in vec2 vL;uniform vec4 uC0,uC1,uC2,uW,uWk,uP0,uP1;uniform float uLit;out vec4 o;\n'+
   'void main(){vec3 P=sph(vL);if(dot(P,uE)<1.)discard;'+
-  'float n=fbm(P*34.);float m=clamp(uC1.w+(n-.48)*uC2.x,0.,1.);vec3 k=mix(uC0.rgb,uC1.rgb,m);'+
+  'float n=fbm(P*34.);float m=clamp(uC1.w+(n-.48)*uC2.x,0.,1.);vec3 k=mix(uC0.rgb,uC1.rgb,m);float al=uC0.a;vec3 gw=vec3(0.);'+
+  /* siege-1453: 함락 지점에서 번지는 영토색. uWk.w=0 이면 원래 그림 그대로 */
+  'if(uWk.w>.5){float wd=distance(P,uW.xyz)+(n-.5)*.030,on=uW.w<=0.?0.:smoothstep(uW.w,uW.w-.012,wd);k=mix(mix(uP0.rgb,uP1.rgb,m),k,on);al=mix(uP0.a,al,on);float fr=uW.w<=0.?0.:exp(-pow((wd-uW.w+.006)/.0085,2.));gw=vec3(1.5,.47,.10)*fr*uWk.x;}'+
   'if(uC2.y>.5){float s=fract((vL.x*.78+vL.y)*2.2);k*=mix(.42,1.,smoothstep(.10,.16,abs(s-.5)));}'+
   'vec2 rl=relief(vL,.80);float nv=max(dot(P,normalize(uE-P)),0.);'+
   'k*=clamp(rl.x,.36,1.95)*mix(.32,.78,smoothstep(-.16,.62,dot(P,uS)))*mix(.62,1.08,smoothstep(0.,.75,nv));'+
-  'o=vec4(k*uLit*uC0.a,uC0.a);}';
+  'o=vec4((k*uLit+gw)*al,al);}';
 }
 
 var PR=null, curP=null, emptyVAO=null, dynVAO=null, coastTex=null, relTex=null, RELK=0, RELB=[-180,-60,360,144], relImgLoading=false;
@@ -734,6 +737,8 @@ function render(){
   if(!DBG.noTerr) for(ri=0;ri<rl.length;ri++){
     rr=rl[ri]; st=REG_STATE[rr.key]; rb=B.regions[rr.name];
     if(!st || !rb || !rb.fillN) continue;
+    var SG=window.USAN_STAGE, sgR=SG&&SG.on(i)?SG.region(rr.name,rr.key):null; if(SG&&SG.on(i)&&!sgR) continue;
+    if(sgR){ var sgW=SG.wave(); set('uW',[sgW.o[0],sgW.o[1],sgW.o[2],sgW.r]); set('uWk',[sgW.k,0,0,1]); set('uP0',[sgR.c0[0],sgR.c0[1],sgR.c0[2],sgR.alpha]); set('uP1',[sgR.c1[0],sgR.c1[1],sgR.c1[2],0]); } else set('uWk',[0,0,0,0]);
     set('uC0',[st.c0[0],st.c0[1],st.c0[2],st.alpha]);
     set('uC1',[st.c1[0],st.c1[1],st.c1[2],st.mix]);
     set('uC2',[st.mottle, st.hatch?1:0, 0, 0]);
@@ -748,7 +753,7 @@ function render(){
   if(aArr.length && !DBG.noArcs){
     gl.blendFunc(gl.ONE, gl.ONE);
     for(var ai=0;ai<aArr.length;ai++){
-      var rvA=mv()?(state.rv[ai]||RV1):RV1; if(rvA.a<.01||rvA.h<.004) continue;
+      var rvA=(window.USAN_STAGE&&USAN_STAGE.on(state.cur))?USAN_STAGE.lane(ai):(mv()?(state.rv[ai]||RV1):RV1); if(rvA.a<.01||rvA.h<.004) continue;
       var ar=aArr[ai], ac=(PAL[ar.color]||[.95,.77,.42]).slice();
       ac=[Math.min(1,ac[0]*1.05+.02), Math.min(1,ac[1]*1.05+.02), Math.min(1,ac[2]*1.05+.02)];
       use('lane'); camU();
@@ -770,6 +775,8 @@ function render(){
   if(!DBG.noBorder) for(ri=0;ri<rl.length;ri++){
     rr=rl[ri]; st=REG_STATE[rr.key]; rb=B.regions[rr.name];
     if(!st || !rb) continue;
+    var SGb=window.USAN_STAGE, sgB=SGb&&SGb.on(i)?SGb.region(rr.name,rr.key):null; if(SGb&&SGb.on(i)&&!sgB) continue;
+    if(sgB){ var sgq=SGb.passed(rr.name), sgl=st.line; st={line:sgl.map(function(v,q){ return sgB.line[q]+(v-sgB.line[q])*sgq; }), bw:st.bw}; }
     var useDash=(rr.key==='ott2' && rb.border2N);
     var bn=useDash?rb.border2N:rb.borderN; if(!bn) continue;
     set('uWidth', st.bw*wpp); set('uPx', st.bw); set('uDash', 0);
@@ -1709,7 +1716,7 @@ function drawShips(t){
   var gRad=FT/state.dist*H*0.5;            /* 지구본 반지름(CSS px) — 화면 px ↔ 구면 각도 환산 */
   for(si=0; si<ships.length; si++){
     var sh=ships[si], rr=routes[sh.ri]; if(!rr) continue;
-    var rvS=mv()?(state.rv[rr.ai]||RV1):RV1; if(rvS.a<.85 || (mv() && !mvSail(rr))) continue;
+    var rvS=(window.USAN_STAGE&&USAN_STAGE.on(state.cur))?USAN_STAGE.lane(rr.ai):(mv()?(state.rv[rr.ai]||RV1):RV1); if(rvS.a<.02) continue; if(rvS.a<.85 || (mv() && !mvSail(rr))) continue;
     var q=reduce ? (0.14+0.72*sh.phase) : ((st/sh.T + sh.phase)%1); if(q<0) q+=1;
     if(rvS.h<1) q=(rvS.h-sh.s0)/Math.max(1e-6,sh.s1-sh.s0);
     var s=q<0?0:(q>1?1:q);
@@ -2099,6 +2106,9 @@ var MV2API={
   count:function(){ return mvN(); },
   pad:function(p){ var o=state.pad; if(o.t!==p.t||o.r!==p.r||o.b!==p.b||o.l!==p.l){ state.pad=p; if(state.mode==='3d') mvLayoutOverlay(); } },
   follow:function(){ state.camFree=false; mvAim(false); mvEmit(); return state.camFree; },
+  /* [2026-12-30] 지금 시점에 그대로 붙들기 — 대기 중인 비행·관성·타이머를 손대는 즉시 0 으로 (드래그 중 화면 튕김·고정 방지) */
+  hold:function(){ mvHold(); return state.camFree; },
+  setFree:function(v){ if(v) mvUser(); else { state.camFree=false; mvEmit(); } return state.camFree; },
   /* 자동 카메라 끄기 — 즉시 현재 시점에 멈추고, 장면이 바뀌어도 사용자의 시점을 지킨다 */
   stop:function(){ if(!state.camFree){ state.camFree=true; mvHold(); mvEmit(); } return state.camFree; },
   free:function(){ return state.camFree; },
@@ -2109,6 +2119,10 @@ var MV2API={
 };
 
 window.EXPLORATION_GLOBE={
+  /* siege-1453 이 쓰는 통로: 좌표 투영 · 화면 크기 · 핀 다시 만들기 · 렌더 쉬게 하기 */
+  sg:{ proj:function(lon,lat){ var o={x:0,y:0,z:0,w:0}; shipProjSetup()(uvec(lon,lat),o); return {x:o.x,y:o.y,f:o.w>.02&&o.z>1/state.dist?1:0}; },
+    view:function(){ return {W:state.W||1,H:state.VH||state.H||1}; }, rebuild:function(){ if(state.mode==='3d'){ buildOverlay(state.cur); state.dirty=true; } },
+    loop:function(on){ if(on){ if(state.mode==='3d'&&!state.running&&gl&&state.buf) startLoop(); } else if(state.running) stopLoop(); }, paint:function(){ return paintNow(); } },
   v2:MV2API,
   version:'2.1',
   /* the common inspector: every lane of every scene, every position a ship can take */

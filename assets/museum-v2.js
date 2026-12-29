@@ -76,6 +76,9 @@ var TUT=[
  ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随航程，探索可自选地点，学习则搭配解说与肖像。','两个手机图标是竖屏与横屏全屏，三角形可开关图例。','声音默认关闭，点一下喇叭即可开启。']];
 window.MV2={
   on:function(){ return root.classList.contains('mv2'); },
+  /* [2026-12-30] 헤더 모드 스위처가 부르는 공개 전환 함수 (학습=클래식 재적재) */
+  mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(k==='study'){ put(K.mode,'study'); try{ location.reload(); }catch(e){} return 'study'; } setMode(k); return mode; },
+  current:function(){ return mode; },
   tut:{targets:[['#mapbox'],['#mvTabs'],['#mapCtrl'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
 };
 if(!ON||PV60){ if(!PV60) whenReady(addClassicSwitch); return; }
@@ -143,7 +146,7 @@ function build(){
   $$('#steps .step').forEach(function(b){ var t=(b.querySelector('b')||{}).textContent||''; b.setAttribute('data-y',(/\d{4}/.exec(t)||[t])[0]+(/C\s*$/i.test(t)?'~':'')); });
 }
 var pass=false;
-function quick(on){ ui.quick.hidden=!on; var b=$('#hybSetBtn'); if(b) b.setAttribute('aria-expanded',on?'true':'false'); root.classList.toggle('mv-quick',on); if(on) syncSegs(); }
+function quick(on){ if(!ui||!ui.quick) return; var b=$('#hybSetBtn'); if(b) b.setAttribute('aria-expanded',on?'true':'false'); root.classList.toggle('mv-quick',on); if(on) syncSegs(); }
 /* ⚙ — 넓은 화면은 오른쪽 열의 빠른 설정을 먼저 연다 / 전체화면의 이전·다음은 장면 순서를 따른다 */
 doc.addEventListener('click',function(e){
   if(!root.classList.contains('mv2')||!e.target.closest) return;
@@ -166,7 +169,11 @@ function setMode(m){
   root.classList.remove('mv-lg'); if(m==='watch') quick(false);
   if($('#card .pchip.on[data-id]:not([data-id=""])')) tap('#card .pchip[data-id=""]');
   window.scrollTo(0,0);
-  capReset(); layout(); syncSegs(); syncAuto(); syncLg(); applyView(true);
+  capReset(); layout(); syncSegs(); syncAuto(); syncLg();
+  /* [2026-12-30] 모드가 바뀌면 진행 중인 카메라 비행·투어 타이머를 즉시 끊는다 (고정·깜빡임 방지) */
+  clearTimeout(tT); var g0=G(); if(g0){ try{ if(m==='explore') g0.stop(); else if(m==='watch') g0.follow(); }catch(e){} }
+  applyView(true);
+  if(m==='explore'){ setTimeout(function(){ var g1=G(); if(g1&&!g1.free()) g1.stop(); },0); }
   setTimeout(function(){ window.dispatchEvent(new Event('resize')); layout(); },60);
 }
 function applyView(force){
@@ -204,6 +211,8 @@ function capStage(k){
 function tour(){
   clearTimeout(tT); var g=G(); if(!g||!window.ROME) return;
   var n=g.count();
+  /* [2026-12-30] 탐험 모드 = 100% 자유 탐험 — 영상식 단계 자동 진행·자동 카메라 없음 */
+  if(mode==='explore'){ clearTimeout(tT); syncAuto(); return; }
   if(views[mode]==='all'||reduce()){ g.stage(n-1); info(); return; }
   if(speaking()){ audioStage(); return; }
   setStage(0);
@@ -242,12 +251,13 @@ function texts(){
 /* ───────── 배치 ───────── */
 var lT=0; function later(){ clearTimeout(lT); lT=setTimeout(pads,70); }
 function layout(){
+  if(!ui||!ui.rail) return;   /* [2026-12-30] build 전 호출 방지 */
   var w=wide(), l=land(), port=!w&&!l; root.classList.toggle('mv-wide',w); root.classList.toggle('mv-land',l); root.classList.toggle('mv-port',port); root.classList.toggle('mv-compact',compact());
   if(!w) quick(false);
   /* 장면 띠: 세로 탐험·학습은 지도 아래, 그 밖에는 하단 바 안 */
   var steps=$('#steps'), dockIn=$('#dockIn'), bar=$('#bar'), inBoard=port&&mode!=='watch'&&!isFs();
-  if(inBoard){ if(steps.parentNode!==ui.rail) ui.rail.appendChild(steps); if(ui.order.parentNode!==ui.railHead) ui.railHead.insertBefore(ui.order,ui.count); }
-  else { if(steps.parentNode!==dockIn) dockIn.insertBefore(steps,dockIn.firstChild); if(ui.order.parentNode!==bar) bar.appendChild(ui.order); }
+  if(inBoard){ if(steps&&steps.parentNode!==ui.rail) ui.rail.appendChild(steps); if(ui.order&&ui.order.parentNode!==ui.railHead) ui.railHead.insertBefore(ui.order,ui.count); }
+  else { if(steps&&dockIn&&steps.parentNode!==dockIn) dockIn.insertBefore(steps,dockIn.firstChild); if(ui.order&&bar&&ui.order.parentNode!==bar) bar.appendChild(ui.order); }
   if(!isFs()&&doc.body.classList.contains('collapsed')) doc.body.classList.remove('collapsed');
   var f=$('#gvFooter'); if(f&&f.offsetHeight>4) root.style.setProperty('--mvf',f.offsetHeight+'px');
   later();
@@ -291,7 +301,10 @@ function classicRow(){
 }
 function addClassicSwitch(){ var sb=doc.querySelector('.hyb-set-b'); if(sb) sb.insertBefore(classicRow(),sb.firstChild); }
 function whenReady(fn){
-  var n=0; (function w(){ if(doc.getElementById('gvPlay')&&doc.querySelector('.hyb-set-b')&&doc.getElementById('hybHdr3d')&&window.ROME&&window.EXPLORATION_GLOBE){ fn(); return; } if(n++<400) setTimeout(w,25); })();
+  var n=0; (function w(){ var c1=!!doc.getElementById('gvPlay'), c2=!!doc.querySelector('.hyb-set-b'), c3=!!doc.getElementById('hybHdrModes'), c4=!!window.ROME, c5=!!window.EXPLORATION_GLOBE;
+    /* [2026-12-30] 헤더 모드 스위처는 늦게 붙을 수 있다 — 핵심 조건이면 5초 뒤부터는 기다리지 않고 진행(스위처는 스스로 다시 시도) */
+    if(c1&&c2&&c4&&c5&&(c3||n>200)){ try{ fn(); }catch(e){ try{ console.warn('[mv2] init fail', e); }catch(e2){} } return; }
+    if(n++<400) setTimeout(w,25); })();
 }
 
 /* ───────── 시작 ───────── */
@@ -300,6 +313,8 @@ whenReady(function(){
   if(fold&&fold!=='0') put(LF,fold);
   build(); if(G()) G().quality(quality);
   layout(); applyOrder(); texts(); applyView(true);
+  /* [2026-12-30] 탐험 모드로 열면 자동 카메라·자동 줌 없이 사용자 시점 그대로 시작 */
+  if(mode==='explore'){ try{ if(G()&&!G().free()) G().stop(); }catch(e){} }
   doc.addEventListener('exp:scene',function(){ applyOrder(); info(); syncAuto(); partScene=-1; setTimeout(tour,30); });
   doc.addEventListener('mv2:user',syncAuto); doc.addEventListener('mv2:cam',syncAuto);
   var a=audio(); if(a){ a.addEventListener('timeupdate',audioStage); a.addEventListener('play',function(){ clearTimeout(tT); setTimeout(capReset,60); root.classList.add('mv-playing'); setTimeout(layout,50); }); ['pause','ended'].forEach(function(t){ a.addEventListener(t,function(){ root.classList.remove('mv-playing'); setTimeout(layout,50); }); }); a.addEventListener('ended',function(){ if(G()&&views[mode]!=='all') setStage(G().count()-1); }); }
@@ -311,6 +326,9 @@ whenReady(function(){
   if(window.ResizeObserver){ var ro=new ResizeObserver(later); ['#gvCap','#mapbox'].forEach(function(s){ var e=$(s); if(e) ro.observe(e); }); new ResizeObserver(function(){ var f=$('#gvFooter'); if(f&&f.offsetHeight>4) root.style.setProperty('--mvf',f.offsetHeight+'px'); }).observe($('#gvFooter')); }
   setTimeout(function(){ window.dispatchEvent(new Event('resize')); },120);
   doc.addEventListener('pointerdown',function f(){ root.classList.add('mv-touched'); doc.removeEventListener('pointerdown',f,true); },true);
+  /* [2026-12-30] 탐험 모드: 지구본을 만지는 순간부터 자동 카메라·자동 줌은 완전히 꺼진 채로 유지 */
+  var mbx=$('#mapbox');
+  if(mbx) mbx.addEventListener('pointerdown', function(){ if(mode!=='explore') return; clearTimeout(tT); try{ var gg=G(); if(gg&&!gg.free()) gg.stop(); }catch(e){} }, true);
   root.classList.add('mv-ready'); if(window.__expTutRefresh) window.__expTutRefresh();
 });
 })();
