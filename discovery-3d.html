@@ -15,6 +15,16 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 #msg label{border:1px solid #e9bd6c;border-radius:6px;padding:12px 22px;color:#e9bd6c;cursor:pointer}
 #msg input{position:absolute;opacity:0;width:1px;height:1px}
 #msg input:focus-visible+span{outline:2px solid #fff;outline-offset:6px}
+/* 2026-12-29 · 5개국어 전환(KO·EN·JA·简·繁) — 기존 자막|클린 과 같은 결의 보조 세그먼트. player.css 뒤에 오지 않으므로 선택자를 더 구체적으로 */
+.u3d-lang{flex:none;display:inline-flex;border:1px solid var(--u3d-line);border-radius:12px;background:var(--u3d-navy);overflow:hidden;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.u3d-lang .u3d-seg{min-width:38px;min-height:var(--u3d-touch);padding:0 9px;font-size:12.5px;letter-spacing:.01em}
+.u3d-lang .u3d-seg[data-lang^="zh"]{font-size:13px}
+@media (max-width:640px){
+  .u3d-top{flex-wrap:wrap;row-gap:5px}
+  .u3d-lang{order:9;flex:0 0 auto;margin:0 auto}
+  .u3d-lang .u3d-seg{min-width:36px;padding:0 8px;font-size:12px}
+  .u3d-lang .u3d-seg[data-lang^="zh"]{font-size:12.5px}
+}
 </style>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1420">
@@ -43,6 +53,9 @@ var QH=+new URLSearchParams(location.search).get('h')||(Math.min(innerWidth,inne
 var PH=clampH(QH),PW=PH*16/9;function clampH(h){h=Math.round(h/72)*72;return h<360?360:h>2160?2160:h;}cv.width=PW;cv.height=PH;
 var pendingSeek=null,renderFn=null,playing=false,clockT=0,lastNow=0;
 var CLEAN=window.__CLEAN===true||/^(1|true)$/.test(new URLSearchParams(location.search).get('clean')||'');
+/* 2026-12-29 · 5개국어: ?lang=ko|en|ja|zh-cn|zh-tw → discovery-timeline-v2[.<lang>].json (ko 는 기존 원본 파일) */
+var LANG5=(function(){var l=String(new URLSearchParams(location.search).get('lang')||'ko').toLowerCase();return /^(en|ja|zh-cn|zh-tw)$/.test(l)?l:'ko';})();
+var TLFILE=function(l){return 'discovery-timeline-v2'+(l&&l!=='ko'?'.'+l:'')+'.json';};window.__LANG5=LANG5;
 var clamp=function(x,a,b){return x<a?a:x>b?b:x;};
 var ss=function(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*x*(x*(x*6-15)+10);};
 var win=function(t,a,b,c,d){return ss(a,b,t)*(1-ss(c,d,t));};
@@ -1050,8 +1063,9 @@ cv.addEventListener('click',toggle);
 var bar=document.getElementById('bar'),barT=0;
 function wake(){if(!renderFn)return;bar.style.display='flex';requestAnimationFrame(function(){bar.style.opacity=1;});clearTimeout(barT);barT=setTimeout(function(){bar.style.opacity=0;},2600);}
 function flipClean(){var u=new URL(location.href);if(CLEAN)u.searchParams.delete('clean');else u.searchParams.set('clean','1');u.searchParams.set('t',clockT.toFixed(2));location.href=u.href;}
-function saveSRT(){if(!renderFn)return;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([window.__SRT()],{type:'application/x-subrip;charset=utf-8'}));a.download='ko.srt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
+function saveSRT(){if(!renderFn)return;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([window.__SRT()],{type:'application/x-subrip;charset=utf-8'}));a.download=LANG5+'.srt';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
 document.getElementById('bclean').textContent=CLEAN?'한글 자막 켜기 (C)':'클린 화면 보기 (C)';
+document.getElementById('bsrt').textContent=LANG5+'.srt 저장 (S)';
 document.getElementById('bclean').addEventListener('click',flipClean);document.getElementById('bsrt').addEventListener('click',saveSRT);
 ['pointermove','pointerdown','keydown','focusin'].forEach(function(e){addEventListener(e,wake);});
 addEventListener('keydown',function(e){if(!renderFn||e.ctrlKey||e.metaKey||e.altKey)return;if(e.code==='KeyC')flipClean();else if(e.code==='KeyS')saveSRT();});
@@ -1065,7 +1079,11 @@ function askFile(){msg.style.display='flex';msg.innerHTML='<div>엔진이 준비
 function start(){
   if(!window.__GEO||typeof window.earcut!=='function'){fail(new Error('discovery-geo.js가 같은 폴더에 있어야 합니다.'));return;}
   if(window.__SCENE_TIMELINE){run(window.__SCENE_TIMELINE);return;}
-  fetch(new URLSearchParams(location.search).get('timeline')||'discovery-timeline-v2.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(run,askFile);
+  var getTL=function(f){return fetch(f).then(function(r){if(!r.ok)throw 0;return r.json();});};
+  var qf=new URLSearchParams(location.search).get('timeline');
+  if(qf){getTL(qf).then(run,askFile);return;}
+  /* 언어 파일이 없으면 한국어 원본으로 안전 폴백 */
+  getTL(TLFILE(LANG5)).catch(function(){if(LANG5==='ko')throw 0;return getTL(TLFILE('ko'));}).then(run,askFile);
 }
 function run(tl){
   var g=window.__GEO;msg.style.display='none';if(typeof tl==='string')tl=JSON.parse(tl);
@@ -1090,6 +1108,13 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
       <h1 class="u3d-title">대항해시대 3D</h1>
       <span class="u3d-sub">1415 — 1600</span>
     </div>
+    <div class="u3d-lang" id="u3dLang" role="group" aria-label="언어 / Language">
+      <button type="button" class="u3d-seg" data-lang="ko" lang="ko" title="한국어" aria-pressed="true">KO</button>
+      <button type="button" class="u3d-seg" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+      <button type="button" class="u3d-seg" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
+      <button type="button" class="u3d-seg" data-lang="zh-cn" lang="zh-CN" title="简体中文" aria-pressed="false">简</button>
+      <button type="button" class="u3d-seg" data-lang="zh-tw" lang="zh-TW" title="繁體中文" aria-pressed="false">繁</button>
+    </div>
     <div class="u3d-mode" role="group" aria-label="표시 모드">
       <button type="button" class="u3d-seg" id="u3dSubsBtn" aria-pressed="true" title="자막 화면 (C)">자막</button>
       <button type="button" class="u3d-seg" id="u3dCleanBtn" aria-pressed="false" title="클린 화면 (C)">클린</button>
@@ -1108,5 +1133,45 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 </div>
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/player.js"></script>
+<script>
+/* 2026-12-29 · 대항해시대 3D 전용 5개국어 스위처 (KO·EN·JA·简·繁)
+   · ?lang=ko|en|ja|zh-cn|zh-tw → discovery-timeline-v2[.<lang>].json 으로 리로드 (player.css/player.js 공용 파일은 건드리지 않음)
+   · 현재 재생 시각(t)과 화면 모드(클린 포함)를 그대로 유지 → player.js 의 u3d_resume 이 이어재생 */
+(function(){
+  var L=['ko','en','ja','zh-cn','zh-tw'];
+  var META={
+    ko:{doc:'대항해시대 3D — 우산노트',h1:'대항해시대 3D',back:'← 우산노트',al:'대항해시대 3D 지구본',home:'우산노트 홈으로',store:'ko'},
+    en:{doc:'Age of Discovery 3D — Usan Note',h1:'Age of Discovery 3D',back:'← Usan Note',al:'Age of Discovery 3D globe',home:'Usan Note home',store:'en'},
+    ja:{doc:'大航海時代 3D — ウサンノート',h1:'大航海時代 3D',back:'← ウサンノート',al:'大航海時代 3D 地球儀',home:'ウサンノート ホームへ',store:'ja'},
+    'zh-cn':{doc:'大航海时代 3D — 雨伞笔记',h1:'大航海时代 3D',back:'← 雨伞笔记',al:'大航海时代 3D 地球仪',home:'雨伞笔记 首页',store:'zh-CN'},
+    'zh-tw':{doc:'大航海時代 3D — 雨傘筆記',h1:'大航海時代 3D',back:'← 雨傘筆記',al:'大航海時代 3D 地球儀',home:'雨傘筆記 首頁',store:'zh-TW'}
+  };
+  var qs=new URLSearchParams(location.search);
+  var cur=String(qs.get('lang')||'ko').toLowerCase();if(L.indexOf(cur)<0)cur='ko';
+  var m=META[cur];
+  document.documentElement.setAttribute('lang',cur==='zh-cn'?'zh-Hans':(cur==='zh-tw'?'zh-Hant':cur));
+  if(cur!=='ko'){
+    document.title=m.doc;
+    var h1=document.querySelector('.u3d-title'),bk=document.querySelector('.u3d-back'),cv=document.getElementById('c');
+    if(h1)h1.textContent=m.h1;
+    if(bk){bk.textContent=m.back;bk.setAttribute('aria-label',m.home);}
+    if(cv)cv.setAttribute('aria-label',m.al);
+  }
+  var grp=document.getElementById('u3dLang');if(!grp)return;
+  var btns=grp.querySelectorAll('button[data-lang]');
+  for(var i=0;i<btns.length;i++)btns[i].setAttribute('aria-pressed',btns[i].getAttribute('data-lang')===cur?'true':'false');
+  grp.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('button[data-lang]'):null;if(!b)return;
+    var l=b.getAttribute('data-lang');if(l===cur)return;
+    try{localStorage.setItem('usan_lang',META[l].store);}catch(err){}
+    var u=new URL(location.href);
+    if(l==='ko')u.searchParams.delete('lang');else u.searchParams.set('lang',l);
+    var h=window.__U3D;
+    if(h&&window.__READY){u.searchParams.set('t',(+h.time||0).toFixed(2));u.searchParams.delete('scene');}
+    try{sessionStorage.setItem('u3d_resume','1');}catch(err){}
+    location.href=u.href;
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,8205 @@
+{
+ "version": 2,
+ "lang": "en",
+ "meta": {
+  "series": "USANNOTE 3D History Maps",
+  "episode": "Age of Discovery (1415 — 1600)",
+  "fps": 30,
+  "brand": "USANNOTE"
+ },
+ "theme": {
+  "capital": [
+   -9.14,
+   38.71
+  ],
+  "figure": 1.2,
+  "fonts": {
+   "serif": "Hahmlet",
+   "sans": "Pretendard"
+  },
+  "states": {
+   "por": {
+    "c0": [
+     0.006,
+     0.036,
+     0.024
+    ],
+    "c1": [
+     0.018,
+     0.088,
+     0.054
+    ],
+    "mix": 0.62,
+    "alpha": 0.92,
+    "hot": [
+     0.4,
+     1.5,
+     0.8
+    ],
+    "line": [
+     0.4,
+     0.8,
+     0.58,
+     0.85
+    ]
+   },
+   "esp": {
+    "c0": [
+     0.105,
+     0.011,
+     0.007
+    ],
+    "c1": [
+     0.215,
+     0.036,
+     0.013
+    ],
+    "mix": 0.55,
+    "alpha": 0.92,
+    "hot": [
+     2.3,
+     0.62,
+     0.13
+    ],
+    "line": [
+     0.95,
+     0.46,
+     0.24,
+     0.85
+    ]
+   },
+   "eng": {
+    "c0": [
+     0.018,
+     0.028,
+     0.05
+    ],
+    "c1": [
+     0.044,
+     0.064,
+     0.105
+    ],
+    "mix": 0.6,
+    "alpha": 0.92,
+    "hot": [
+     0.7,
+     0.9,
+     1.7
+    ],
+    "line": [
+     0.56,
+     0.68,
+     0.95,
+     0.85
+    ]
+   }
+  },
+  "powers": {
+   "por": {
+    "name": "Portugal",
+    "c0": [
+     0.006,
+     0.036,
+     0.024
+    ],
+    "c1": [
+     0.018,
+     0.092,
+     0.056
+    ],
+    "hot": [
+     0.5,
+     1.7,
+     0.9
+    ]
+   },
+   "esp": {
+    "name": "Spain",
+    "c0": [
+     0.105,
+     0.011,
+     0.007
+    ],
+    "c1": [
+     0.22,
+     0.038,
+     0.013
+    ],
+    "hot": [
+     2.3,
+     0.7,
+     0.16
+    ]
+   },
+   "ott": {
+    "name": "Ottoman Empire",
+    "c0": [
+     0.03,
+     0.017,
+     0.04
+    ],
+    "c1": [
+     0.068,
+     0.036,
+     0.074
+    ],
+    "hot": [
+     1.3,
+     0.5,
+     1.2
+    ]
+   },
+   "azt": {
+    "name": "Aztec Empire",
+    "c0": [
+     0.006,
+     0.024,
+     0.031
+    ],
+    "c1": [
+     0.012,
+     0.052,
+     0.064
+    ],
+    "hot": [
+     0.3,
+     0.9,
+     1
+    ]
+   },
+   "inc": {
+    "name": "Inca Empire",
+    "c0": [
+     0.04,
+     0.027,
+     0.009
+    ],
+    "c1": [
+     0.088,
+     0.06,
+     0.02
+    ],
+    "hot": [
+     1.2,
+     0.9,
+     0.3
+    ]
+   },
+   "ned": {
+    "name": "Dutch Republic",
+    "c0": [
+     0.16,
+     0.055,
+     0.006
+    ],
+    "c1": [
+     0.34,
+     0.13,
+     0.02
+    ],
+    "hot": [
+     2,
+     0.9,
+     0.2
+    ]
+   }
+  },
+  "hubs": {
+   "lisbon": {
+    "name": "Lisbon",
+    "at": [
+     -9.14,
+     38.71
+    ],
+    "latin": "LISBOA"
+   },
+   "ceuta": {
+    "name": "Ceuta",
+    "at": [
+     -5.31,
+     35.89
+    ],
+    "latin": "CEUTA"
+   },
+   "cape": {
+    "name": "Cape of Good Hope",
+    "at": [
+     18.47,
+     -34.36
+    ],
+    "latin": "CAPE OF GOOD HOPE"
+   },
+   "calicut": {
+    "name": "Calicut",
+    "at": [
+     75.77,
+     11.25
+    ],
+    "latin": "CALICUT"
+   },
+   "salvador": {
+    "name": "San Salvador",
+    "at": [
+     -74.5,
+     24.05
+    ],
+    "latin": "SAN SALVADOR"
+   },
+   "tenoch": {
+    "name": "Tenochtitlan",
+    "at": [
+     -99.13,
+     19.43
+    ],
+    "latin": "TENOCHTITLAN"
+   },
+   "malacca": {
+    "name": "Malacca",
+    "at": [
+     102.25,
+     2.2
+    ],
+    "latin": "MALACCA"
+   },
+   "mactan": {
+    "name": "Mactan",
+    "at": [
+     123.97,
+     10.31
+    ],
+    "latin": "MACTAN"
+   },
+   "manila": {
+    "name": "Manila",
+    "at": [
+     120.98,
+     14.59
+    ],
+    "latin": "MANILA"
+   },
+   "macau": {
+    "name": "Macau",
+    "at": [
+     113.54,
+     22.19
+    ],
+    "latin": "MACAU"
+   },
+   "elmina": {
+    "name": "Elmina",
+    "at": [
+     -1.35,
+     5.08
+    ],
+    "latin": "ELMINA"
+   },
+   "goa": {
+    "name": "Goa",
+    "at": [
+     73.9,
+     15.5
+    ],
+    "latin": "GOA"
+   },
+   "hormuz": {
+    "name": "Hormuz",
+    "at": [
+     56.46,
+     27.07
+    ],
+    "latin": "HORMUZ"
+   },
+   "seville": {
+    "name": "Seville",
+    "at": [
+     -5.98,
+     37.39
+    ],
+    "latin": "SEVILLA"
+   },
+   "acapulco": {
+    "name": "Acapulco",
+    "at": [
+     -99.9,
+     16.85
+    ],
+    "latin": "ACAPULCO"
+   },
+   "potosi": {
+    "name": "Potosí",
+    "at": [
+     -65.75,
+     -19.6
+    ],
+    "latin": "POTOSI"
+   },
+   "cusco": {
+    "name": "Cusco",
+    "at": [
+     -71.97,
+     -13.52
+    ],
+    "latin": "CUSCO"
+   },
+   "havana": {
+    "name": "Havana",
+    "at": [
+     -82.36,
+     23.13
+    ],
+    "latin": "HAVANA"
+   },
+   "veracruz": {
+    "name": "Veracruz",
+    "at": [
+     -96.13,
+     19.2
+    ],
+    "latin": "VERACRUZ"
+   },
+   "london": {
+    "name": "London",
+    "at": [
+     -0.12,
+     51.5
+    ],
+    "latin": "LONDON"
+   },
+   "banda": {
+    "name": "Banda",
+    "at": [
+     129.9,
+     -4.53
+    ],
+    "latin": "BANDA"
+   },
+   "malindi": {
+    "name": "Malindi",
+    "at": [
+     40.12,
+     -3.22
+    ],
+    "latin": "MALINDI"
+   },
+   "plymouth": {
+    "name": "Plymouth",
+    "at": [
+     -4.14,
+     50.37
+    ],
+    "latin": "PLYMOUTH"
+   },
+   "cadiz": {
+    "name": "Cádiz",
+    "at": [
+     -6.29,
+     36.53
+    ],
+    "latin": "CADIZ"
+   },
+   "nagasaki": {
+    "name": "Nagasaki",
+    "at": [
+     129.87,
+     32.75
+    ],
+    "latin": "NAGASAKI"
+   },
+   "texel": {
+    "name": "Texel",
+    "at": [
+     4.8,
+     53.05
+    ],
+    "latin": "TEXEL"
+   },
+   "calais": {
+    "name": "Calais",
+    "at": [
+     1.85,
+     50.95
+    ],
+    "latin": "CALAIS"
+   },
+   "banten": {
+    "name": "Banten",
+    "at": [
+     106.15,
+     -6.03
+    ],
+    "latin": "BANTEN"
+   },
+   "guam": {
+    "name": "Guam",
+    "at": [
+     144.75,
+     13.45
+    ],
+    "latin": "GUAM"
+   }
+  },
+  "anchors": [
+   {
+    "name": "Lisbon",
+    "latin": "LISBOA",
+    "at": [
+     -9.14,
+     38.71
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Seville",
+    "latin": "SEVILLA",
+    "at": [
+     -5.98,
+     37.39
+    ],
+    "rank": 1
+   },
+   {
+    "name": "London",
+    "latin": "LONDON",
+    "at": [
+     -0.12,
+     51.5
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Tunis",
+    "latin": "TUNIS · CARTHAGO",
+    "at": [
+     10.18,
+     36.8
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Cairo",
+    "latin": "CAIRO",
+    "at": [
+     31.24,
+     30.05
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Constantinople",
+    "latin": "CONSTANTINOPLE",
+    "at": [
+     28.95,
+     41.01
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Hormuz",
+    "latin": "HORMUZ",
+    "at": [
+     56.46,
+     27.07
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Goa",
+    "latin": "GOA",
+    "at": [
+     73.9,
+     15.5
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Malacca",
+    "latin": "MALACCA",
+    "at": [
+     102.25,
+     2.2
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Macau",
+    "latin": "MACAU",
+    "at": [
+     113.54,
+     22.19
+    ],
+    "rank": 1,
+    "from": 1557
+   },
+   {
+    "name": "Manila",
+    "latin": "MANILA",
+    "at": [
+     120.98,
+     14.59
+    ],
+    "rank": 1,
+    "from": 1571
+   },
+   {
+    "name": "Nagasaki",
+    "latin": "NAGASAKI",
+    "at": [
+     129.87,
+     32.75
+    ],
+    "rank": 1,
+    "from": 1571
+   },
+   {
+    "name": "Acapulco",
+    "latin": "ACAPULCO",
+    "at": [
+     -99.9,
+     16.85
+    ],
+    "rank": 1,
+    "from": 1550
+   },
+   {
+    "name": "Lima",
+    "latin": "LIMA",
+    "at": [
+     -77.04,
+     -12.05
+    ],
+    "rank": 1,
+    "from": 1535
+   },
+   {
+    "name": "Potosí",
+    "latin": "POTOSI",
+    "at": [
+     -65.75,
+     -19.6
+    ],
+    "rank": 1,
+    "from": 1545
+   },
+   {
+    "name": "Cusco",
+    "latin": "CUSCO",
+    "at": [
+     -71.97,
+     -13.52
+    ],
+    "rank": 1
+   },
+   {
+    "name": "San Salvador",
+    "latin": "SAN SALVADOR",
+    "at": [
+     -74.5,
+     24.05
+    ],
+    "rank": 1,
+    "from": 1492
+   },
+   {
+    "name": "Hanyang",
+    "latin": "HANYANG",
+    "at": [
+     126.98,
+     37.57
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Beijing",
+    "latin": "BEIJING",
+    "at": [
+     116.4,
+     39.9
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Tenochtitlan",
+    "latin": "TENOCHTITLAN",
+    "at": [
+     -99.13,
+     19.43
+    ],
+    "rank": 1,
+    "from": 1415,
+    "to": 1521
+   },
+   {
+    "name": "Mexico City",
+    "latin": "MEXICO",
+    "at": [
+     -99.13,
+     19.43
+    ],
+    "rank": 1,
+    "from": 1522
+   },
+   {
+    "name": "Havana",
+    "latin": "HAVANA",
+    "at": [
+     -82.36,
+     23.13
+    ],
+    "rank": 1,
+    "from": 1519
+   },
+   {
+    "name": "Elmina",
+    "latin": "ELMINA",
+    "at": [
+     -1.35,
+     5.08
+    ],
+    "rank": 1,
+    "from": 1482
+   },
+   {
+    "name": "Mozambique",
+    "latin": "MOZAMBIQUE",
+    "at": [
+     40.74,
+     -15.03
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Timbuktu",
+    "latin": "TIMBUKTU",
+    "at": [
+     -3.0,
+     16.77
+    ],
+    "rank": 1
+   },
+   {
+    "name": "Salvador",
+    "latin": "SALVADOR",
+    "at": [
+     -38.5,
+     -12.97
+    ],
+    "rank": 1,
+    "from": 1549
+   },
+   {
+    "name": "Paris",
+    "latin": "PARIS",
+    "at": [
+     2.35,
+     48.86
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Venice",
+    "latin": "VENEZIA",
+    "at": [
+     12.34,
+     45.44
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Rome",
+    "latin": "ROMA",
+    "at": [
+     12.48,
+     41.9
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Genoa",
+    "latin": "GENOVA",
+    "at": [
+     8.93,
+     44.41
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Antwerp",
+    "latin": "ANTWERPEN",
+    "at": [
+     4.4,
+     51.22
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Alexandria",
+    "latin": "ALEXANDRIA",
+    "at": [
+     29.9,
+     31.2
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Fez",
+    "latin": "FES",
+    "at": [
+     -5.0,
+     34.03
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Marrakesh",
+    "latin": "MARRAKESH",
+    "at": [
+     -7.99,
+     31.63
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Algiers",
+    "latin": "ALGIERS",
+    "at": [
+     3.06,
+     36.77
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Aden",
+    "latin": "ADEN",
+    "at": [
+     45.03,
+     12.79
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Calicut",
+    "latin": "CALICUT",
+    "at": [
+     75.77,
+     11.25
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Delhi",
+    "latin": "DELHI",
+    "at": [
+     77.23,
+     28.65
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Diu",
+    "latin": "DIU",
+    "at": [
+     70.98,
+     20.71
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Guangzhou",
+    "latin": "GUANGZHOU",
+    "at": [
+     113.26,
+     23.13
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Kyoto",
+    "latin": "KYOTO",
+    "at": [
+     135.77,
+     35.01
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Ayutthaya",
+    "latin": "AYUTTHAYA",
+    "at": [
+     100.57,
+     14.35
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Brunei",
+    "latin": "BRUNEI",
+    "at": [
+     114.94,
+     4.9
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Ternate",
+    "latin": "TERNATE",
+    "at": [
+     127.38,
+     0.8
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Cebu",
+    "latin": "CEBU",
+    "at": [
+     123.9,
+     10.3
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Panama",
+    "latin": "PANAMA",
+    "at": [
+     -79.5,
+     8.95
+    ],
+    "rank": 2,
+    "from": 1519
+   },
+   {
+    "name": "Cartagena",
+    "latin": "CARTAGENA",
+    "at": [
+     -75.5,
+     10.42
+    ],
+    "rank": 2,
+    "from": 1533
+   },
+   {
+    "name": "Santo Domingo",
+    "latin": "SANTO DOMINGO",
+    "at": [
+     -69.93,
+     18.47
+    ],
+    "rank": 2,
+    "from": 1498
+   },
+   {
+    "name": "Veracruz",
+    "latin": "VERACRUZ",
+    "at": [
+     -96.13,
+     19.2
+    ],
+    "rank": 2,
+    "from": 1519
+   },
+   {
+    "name": "Quito",
+    "latin": "QUITO",
+    "at": [
+     -78.51,
+     -0.22
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Mbanza Kongo",
+    "latin": "MBANZA KONGO",
+    "at": [
+     14.24,
+     -6.27
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Luanda",
+    "latin": "LUANDA",
+    "at": [
+     13.23,
+     -8.84
+    ],
+    "rank": 2,
+    "from": 1576
+   },
+   {
+    "name": "Kilwa",
+    "latin": "KILWA",
+    "at": [
+     39.51,
+     -8.96
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Malindi",
+    "latin": "MALINDI",
+    "at": [
+     40.12,
+     -3.22
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Dublin",
+    "latin": "DUBLIN",
+    "at": [
+     -6.26,
+     53.35
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Madrid",
+    "latin": "MADRID",
+    "at": [
+     -3.7,
+     40.42
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Moscow",
+    "latin": "MOSKVA",
+    "at": [
+     37.62,
+     55.75
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Copenhagen",
+    "latin": "COPENHAGEN",
+    "at": [
+     12.57,
+     55.68
+    ],
+    "rank": 2
+   },
+   {
+    "name": "Barcelona",
+    "latin": "BARCELONA",
+    "at": [
+     2.17,
+     41.39
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Valencia",
+    "latin": "VALENCIA",
+    "at": [
+     -0.38,
+     39.47
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Porto",
+    "latin": "PORTO",
+    "at": [
+     -8.61,
+     41.15
+    ],
+    "rank": 3
+   },
+   {
+    "name": "A Coruña",
+    "latin": "A CORUÑA",
+    "at": [
+     -8.41,
+     43.37
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Ceuta",
+    "latin": "CEUTA",
+    "at": [
+     -5.31,
+     35.89
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Bordeaux",
+    "latin": "BORDEAUX",
+    "at": [
+     -0.58,
+     44.84
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Marseille",
+    "latin": "MARSEILLE",
+    "at": [
+     5.37,
+     43.3
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Naples",
+    "latin": "NAPOLI",
+    "at": [
+     14.27,
+     40.84
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Palermo",
+    "latin": "PALERMO",
+    "at": [
+     13.36,
+     38.12
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Athens",
+    "latin": "ATHENS",
+    "at": [
+     23.73,
+     37.98
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Thessaloniki",
+    "latin": "THESSALONIKI",
+    "at": [
+     22.94,
+     40.64
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Izmir",
+    "latin": "SMYRNA",
+    "at": [
+     27.14,
+     38.42
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Ragusa",
+    "latin": "RAGUSA",
+    "at": [
+     18.11,
+     42.65
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Trabzon",
+    "latin": "TRABZON",
+    "at": [
+     39.72,
+     41.0
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Caffa",
+    "latin": "CAFFA",
+    "at": [
+     35.38,
+     45.03
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Bursa",
+    "latin": "BURSA",
+    "at": [
+     29.06,
+     40.18
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Amsterdam",
+    "latin": "AMSTERDAM",
+    "at": [
+     4.9,
+     52.37
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Bruges",
+    "latin": "BRUGGE",
+    "at": [
+     3.22,
+     51.21
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Dover",
+    "latin": "DOVER",
+    "at": [
+     1.31,
+     51.13
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Plymouth",
+    "latin": "PLYMOUTH",
+    "at": [
+     -4.14,
+     50.37
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Bristol",
+    "latin": "BRISTOL",
+    "at": [
+     -2.59,
+     51.45
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Edinburgh",
+    "latin": "EDINBURGH",
+    "at": [
+     -3.19,
+     55.95
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Rouen",
+    "latin": "ROUEN",
+    "at": [
+     1.1,
+     49.44
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Canterbury",
+    "latin": "CANTERBURY",
+    "at": [
+     1.08,
+     51.28
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Ipswich",
+    "latin": "IPSWICH",
+    "at": [
+     1.16,
+     52.06
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Dunkirk",
+    "latin": "DUNKERQUE",
+    "at": [
+     2.38,
+     51.03
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Malta",
+    "latin": "MALTA",
+    "at": [
+     14.51,
+     35.9
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Candia",
+    "latin": "CANDIA",
+    "at": [
+     25.13,
+     35.34
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Vijayanagara",
+    "latin": "VIJAYANAGARA",
+    "at": [
+     76.46,
+     15.33
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Khambhat",
+    "latin": "KHAMBHAT",
+    "at": [
+     72.62,
+     22.3
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Colombo",
+    "latin": "COLOMBO",
+    "at": [
+     79.85,
+     6.93
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Aceh",
+    "latin": "ACEH",
+    "at": [
+     95.32,
+     5.55
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Banten",
+    "latin": "BANTEN",
+    "at": [
+     106.15,
+     -6.03
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Makassar",
+    "latin": "MAKASSAR",
+    "at": [
+     119.41,
+     -5.15
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Ningbo",
+    "latin": "NINGBO",
+    "at": [
+     121.55,
+     29.87
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Hue",
+    "latin": "HUE",
+    "at": [
+     107.58,
+     16.46
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Busan",
+    "latin": "BUSAN",
+    "at": [
+     129.05,
+     35.1
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Hakata",
+    "latin": "HAKATA",
+    "at": [
+     130.4,
+     33.6
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Kagoshima",
+    "latin": "KAGOSHIMA",
+    "at": [
+     130.56,
+     31.6
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Osaka",
+    "latin": "OSAKA",
+    "at": [
+     135.5,
+     34.69
+    ],
+    "rank": 3,
+    "from": 1583
+   },
+   {
+    "name": "Puebla",
+    "latin": "PUEBLA",
+    "at": [
+     -98.2,
+     19.04
+    ],
+    "rank": 3,
+    "from": 1531
+   },
+   {
+    "name": "Oaxaca",
+    "latin": "OAXACA",
+    "at": [
+     -96.72,
+     17.07
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Mérida",
+    "latin": "MERIDA",
+    "at": [
+     -89.62,
+     20.97
+    ],
+    "rank": 3,
+    "from": 1542
+   },
+   {
+    "name": "Tumbes",
+    "latin": "TUMBES",
+    "at": [
+     -80.45,
+     -3.57
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Cajamarca",
+    "latin": "CAJAMARCA",
+    "at": [
+     -78.51,
+     -7.16
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Arequipa",
+    "latin": "AREQUIPA",
+    "at": [
+     -71.54,
+     -16.4
+    ],
+    "rank": 3,
+    "from": 1540
+   },
+   {
+    "name": "La Paz",
+    "latin": "LA PAZ",
+    "at": [
+     -68.15,
+     -16.5
+    ],
+    "rank": 3,
+    "from": 1548
+   },
+   {
+    "name": "Sucre",
+    "latin": "LA PLATA",
+    "at": [
+     -65.26,
+     -19.04
+    ],
+    "rank": 3,
+    "from": 1538
+   },
+   {
+    "name": "Benin",
+    "latin": "BENIN",
+    "at": [
+     5.62,
+     6.33
+    ],
+    "rank": 3
+   },
+   {
+    "name": "Gao",
+    "latin": "GAO",
+    "at": [
+     -0.04,
+     16.27
+    ],
+    "rank": 3
+   }
+  ]
+ },
+ "hook": {
+  "dur": 4.6,
+  "shots": [
+   {
+    "t": [
+     0,
+     1.2
+    ],
+    "year": 1600,
+    "label": "1600",
+    "text": "Who would claim the sea routes?",
+    "set": {
+     "por": [
+      "por"
+     ],
+     "esp": [
+      "esp"
+     ],
+     "eng": [
+      "eng"
+     ]
+    },
+    "cam": [
+     [
+      -24,
+      14,
+      2.12,
+      8,
+      -2
+     ],
+     [
+      -12,
+      13,
+      1.98,
+      8,
+      -1
+     ]
+    ],
+    "actors": [
+     {
+      "type": "trade",
+      "lanes": [
+       "potosi_road",
+       "arica_callao",
+       "panama_road",
+       "mexico_road"
+      ],
+      "t": [
+       -3,
+       1.2
+      ],
+      "n": 0,
+      "cargo": "spice",
+      "width": 4.6,
+      "k": 1.7,
+      "out": 9
+     },
+     {
+      "type": "trade",
+      "lanes": [
+       "guam_philippines",
+       "mactan_tidore",
+       "atl_sanlucar",
+       "gama_out",
+       "malindi_calicut",
+       "goa_malacca",
+       "malacca_ternate",
+       "malacca_macau",
+       "macau_japan",
+       "macau_manila",
+       "galleon_w",
+       "urdaneta",
+       "callao_panama",
+       "portobelo_havana",
+       "cortes",
+       "flota",
+       "cabral",
+       "magellan_atl",
+       "strait",
+       "pacific_w",
+       "moluccas_atl",
+       "cabot",
+       "houtman",
+       "elmina_brazil",
+       "verde_cartagena",
+       "calicut_diu",
+       "diu_hormuz"
+      ],
+      "t": [
+       -3,
+       1.2
+      ],
+      "n": 2,
+      "go": 0.5,
+      "cargo": [
+       "spice"
+      ],
+      "size": 34,
+      "width": 4.6,
+      "k": 1.7,
+      "out": 9
+     }
+    ]
+   },
+   {
+    "t": [
+     1.2,
+     3.0
+    ],
+    "year": 1588,
+    "label": "1588",
+    "text": "Who would claim the sea routes?",
+    "set": {
+     "por": [
+      "por"
+     ],
+     "esp": [
+      "esp"
+     ],
+     "eng": [
+      "eng"
+     ]
+    },
+    "cam": [
+     [
+      1.6,
+      50.93,
+      0.06,
+      36,
+      -3
+     ],
+     [
+      1.66,
+      50.96,
+      0.05,
+      36,
+      -1
+     ]
+    ],
+    "actors": [
+     {
+      "type": "fireraid",
+      "at": [
+       1.5,
+       51.03
+      ],
+      "face": 50,
+      "n": 8,
+      "a": {
+       "color": "ivory",
+       "n": 6,
+       "icon": "galleon"
+      },
+      "b": {
+       "color": "crimson",
+       "n": 10,
+       "icon": "galleon"
+      },
+      "size": 62,
+      "gap": 36,
+      "far": 190,
+      "phase": [
+       -3,
+       -1.6,
+       1.5,
+       3.2
+      ],
+      "t": [
+       -3,
+       4
+      ],
+      "out": 9
+     }
+    ]
+   },
+   {
+    "t": [
+     3.0,
+     4.6
+    ],
+    "year": 1415,
+    "label": "1415",
+    "text": "Sailing from Lisbon",
+    "set": {
+     "por": [
+      "por"
+     ],
+     "else": "neutral"
+    },
+    "cam": [
+     [
+      -9.0,
+      37.9,
+      0.5,
+      30,
+      -3
+     ],
+     [
+      -9.0,
+      38.1,
+      0.42,
+      31,
+      -4
+     ]
+    ],
+    "actors": [
+     {
+      "type": "spot",
+      "at": [
+       -9.14,
+       38.71
+      ],
+      "r": 40,
+      "t": [
+       -2,
+       5
+      ],
+      "out": 9
+     },
+     {
+      "type": "pulse",
+      "at": [
+       -9.14,
+       38.71
+      ],
+      "t": [
+       0.05
+      ],
+      "n": 3,
+      "gap": 0.6,
+      "r": 250,
+      "d": 1.9
+     }
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "ceuta",
+   "dur": 53.0,
+   "intro": 3.2,
+   "act": {
+    "ko": "Chapter 1"
+   },
+   "title": {
+    "ko": "A Small Kingdom’s First Voyage"
+   },
+   "range": {
+    "ko": "1415 — 1460"
+   },
+   "regions": {
+    "set": {
+     "por": [
+      "por"
+     ],
+     "else": "neutral"
+    },
+    "stagger": 0
+   },
+   "beats": [
+    {
+     "year": 1415,
+     "label": "Ceuta",
+     "name": "Portugal seizes the city",
+     "pin": [
+      -5.31,
+      35.89
+     ],
+     "cam": {
+      "at": [
+       -7.2,
+       37.1
+      ],
+      "dist": 0.33,
+      "tilt": 30,
+      "hd": -3
+     },
+     "captions": [
+      "On August 21, 1415, Portugal seized Ceuta.",
+      "The fleet from Lisbon had won its first foothold across the sea."
+     ],
+     "spread": [
+      {
+       "p": "por",
+       "at": [
+        [
+         -5.35,
+         35.6,
+         1.5
+        ]
+       ],
+       "t": 5
+      }
+     ],
+     "hubs": [
+      "lisbon",
+      "ceuta"
+     ],
+     "names": [
+      "lisbon/l"
+     ],
+     "bgm": 3,
+     "w": 1.05,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "ceuta",
+       "t": [
+        0.4,
+        5.2
+       ],
+       "n": 9,
+       "icon": "galley",
+       "size": 58,
+       "width": 4
+      },
+      {
+       "type": "spot",
+       "at": [
+        -9.14,
+        38.71
+       ],
+       "r": 26,
+       "t": [
+        0,
+        8
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -5.31,
+        35.89
+       ],
+       "t": [
+        5.0
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "CEUTA"
+    },
+    {
+     "year": 1434,
+     "label": "Cape Bojador",
+     "name": "Rounding the cape no ship could pass",
+     "pin": [
+      -14.5,
+      26.13
+     ],
+     "cam": {
+      "at": [
+       -12.6,
+       31.2
+      ],
+      "dist": 0.55,
+      "tilt": 28,
+      "hd": 4
+     },
+     "captions": [
+      "In 1434, a Portuguese ship passed Cape Bojador.",
+      "Sailors had feared it was a point of no return."
+     ],
+     "names": [
+      "lisbon"
+     ],
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "bojador",
+       "t": [
+        0.3,
+        6.2
+       ],
+       "size": 74
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -14.5,
+        26.13
+       ],
+       "t": [
+        5.6
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "CAPE BOJADOR"
+    },
+    {
+     "year": 1444,
+     "label": "Lagos",
+     "name": "235 captives from West Africa",
+     "pin": [
+      -8.67,
+      37.1
+     ],
+     "cam": {
+      "at": [
+       -12.5,
+       30.2
+      ],
+      "dist": 0.66,
+      "tilt": 28,
+      "hd": -4
+     },
+     "captions": [
+      "On August 8, 1444, 235 people were brought in chains to Lagos.",
+      "Captured in West Africa, they were divided and sold."
+     ],
+     "spread": [
+      {
+       "p": "por",
+       "at": [
+        [
+         -16.4,
+         20.3,
+         1.6
+        ]
+       ],
+       "t": 1
+      }
+     ],
+     "bgm": 1,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "arguin_lagos",
+       "t": [
+        0.2,
+        5.6
+       ],
+       "n": 6,
+       "size": 60,
+       "line": "steel",
+       "color": "steel"
+      }
+     ],
+     "latin": "LAGOS"
+    },
+    {
+     "year": 1453,
+     "label": "Constantinople",
+     "name": "The Ottoman conquest",
+     "pin": [
+      28.95,
+      41.01
+     ],
+     "cam": {
+      "at": [
+       28.2,
+       40.7
+      ],
+      "dist": 0.34,
+      "tilt": 34,
+      "hd": 4
+     },
+     "captions": [
+      "The Ottomans took Constantinople.",
+      "Trade with the East went on regardless.",
+      "Portugal was already pushing south."
+     ],
+     "spread": [
+      {
+       "p": "ott",
+       "at": [
+        [
+         31.5,
+         39.6,
+         6.2
+        ],
+        [
+         25.5,
+         41.6,
+         3.6
+        ],
+        [
+         22.4,
+         41.2,
+         2.9
+        ],
+        [
+         36,
+         39.6,
+         3.2
+        ]
+       ],
+       "t": -1,
+       "step": 0.1,
+       "dur": 2
+      }
+     ],
+     "bgm": 4,
+     "w": 1.25,
+     "actors": [
+      {
+       "type": "siege",
+       "at": [
+        28.9,
+        41.03
+       ],
+       "n": 18,
+       "r": 56,
+       "size": 34,
+       "color": "crimson",
+       "engine": "galley",
+       "ecolor": "crimson",
+       "esize": 62,
+       "engines": [
+        [
+         -100,
+         -38
+        ],
+        [
+         84,
+         52
+        ],
+        [
+         132,
+         34
+        ]
+       ],
+       "shots": 14,
+       "gun": "mix",
+       "wait": 0.8,
+       "t": [
+        0.3,
+        6.5
+       ]
+      },
+      {
+       "type": "smoke",
+       "at": [
+        28.95,
+        41.02
+       ],
+       "n": 34,
+       "w": 80,
+       "t": [
+        3.2,
+        8
+       ]
+      }
+     ],
+     "latin": "CONSTANTINOPLE"
+    },
+    {
+     "year": 1460,
+     "label": "Sagres",
+     "name": "The death of Prince Henry",
+     "pin": [
+      -8.94,
+      37.0
+     ],
+     "cam": {
+      "at": [
+       -13.5,
+       23.5
+      ],
+      "dist": 1.0,
+      "tilt": 24,
+      "hd": -4
+     },
+     "captions": [
+      "On November 13, 1460, Henry, patron of the voyages, died.",
+      "The ships he sent had already reached the coast of Guinea."
+     ],
+     "spread": [
+      {
+       "p": "por",
+       "at": [
+        [
+         -15.6,
+         12,
+         1.8
+        ],
+        [
+         -24,
+         15.6,
+         1.6
+        ]
+       ],
+       "t": 4
+      }
+     ],
+     "bgm": 1,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "guinea",
+       "t": [
+        0.2,
+        7
+       ],
+       "s": [
+        0,
+        0.66
+       ],
+       "n": 3,
+       "size": 54
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -8.94,
+        37.0
+       ],
+       "t": [
+        0.4
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "SAGRES"
+    }
+   ]
+  },
+  {
+   "id": "cape",
+   "dur": 52.1,
+   "intro": 3.2,
+   "act": {
+    "ko": "Chapter 2"
+   },
+   "title": {
+    "ko": "The Road to the Cape of Good Hope"
+   },
+   "range": {
+    "ko": "1479 — 1488"
+   },
+   "regions": {
+    "set": {
+     "por": [
+      "por"
+     ],
+     "else": "neutral"
+    },
+    "stagger": 0
+   },
+   "beats": [
+    {
+     "year": 1479,
+     "label": "Alcáçovas",
+     "name": "A treaty with Castile",
+     "pin": [
+      -8.15,
+      38.39
+     ],
+     "cam": {
+      "at": [
+       -11.5,
+       32.0
+      ],
+      "dist": 0.72,
+      "tilt": 28,
+      "hd": 4
+     },
+     "captions": [
+      "On September 4, 1479, the Treaty of Alcáçovas was signed.",
+      "The Canaries went to Castile; the sea road to Guinea, to Portugal."
+     ],
+     "spread": [
+      {
+       "p": "esp",
+       "at": [
+        [
+         -15.8,
+         28.3,
+         2.3
+        ]
+       ],
+       "t": 2
+      }
+     ],
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "trade",
+       "lanes": [
+        "guinea"
+       ],
+       "t": [
+        1.2,
+        8
+       ],
+       "n": 5,
+       "cargo": "gold",
+       "size": 46
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -8.15,
+        38.39
+       ],
+       "t": [
+        0.5
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "ALCACOVAS"
+    },
+    {
+     "year": 1482,
+     "label": "Elmina",
+     "name": "A fortress on the Gold Coast",
+     "pin": [
+      -1.35,
+      5.08
+     ],
+     "cam": {
+      "at": [
+       -3.2,
+       8.4
+      ],
+      "dist": 0.56,
+      "tilt": 32,
+      "hd": -4
+     },
+     "captions": [
+      "In 1482, Portugal built a fortress at Elmina.",
+      "Ships laden with gold headed for Lisbon."
+     ],
+     "spread": [
+      {
+       "p": "por",
+       "at": [
+        [
+         -1.35,
+         5.6,
+         1.9
+        ]
+       ],
+       "t": 0.8
+      }
+     ],
+     "hubs": [
+      "elmina"
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "-guinea",
+       "t": [
+        2.4,
+        8.4
+       ],
+       "s": [
+        0,
+        0.42
+       ],
+       "n": 3,
+       "cargo": "gold",
+       "size": 64
+      },
+      {
+       "type": "place",
+       "icon": "flag",
+       "at": [
+        -1.35,
+        5.08
+       ],
+       "y": 30,
+       "size": 70,
+       "color": "gold",
+       "t": [
+        0.5,
+        7
+       ]
+      }
+     ],
+     "latin": "ELMINA"
+    },
+    {
+     "year": 1482,
+     "label": "Congo River",
+     "name": "Diogo Cão’s voyage",
+     "pin": [
+      12.35,
+      -6.05
+     ],
+     "cam": {
+      "at": [
+       7.5,
+       -1.5
+      ],
+      "dist": 0.56,
+      "tilt": 30,
+      "hd": 4
+     },
+     "captions": [
+      "In 1482, Diogo Cão set sail to explore the southern coast.",
+      "At the mouth of the Congo River he raised a stone pillar, a padrão."
+     ],
+     "spread": [
+      {
+       "p": "por",
+       "at": [
+        [
+         13.2,
+         -6.2,
+         1.5
+        ]
+       ],
+       "t": 5.2
+      }
+     ],
+     "names": [
+      "elmina/t"
+     ],
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "congo",
+       "t": [
+        0.2,
+        5.4
+       ],
+       "n": 2,
+       "size": 70
+      },
+      {
+       "type": "place",
+       "icon": "flag",
+       "at": [
+        12.35,
+        -6.05
+       ],
+       "y": 30,
+       "size": 70,
+       "color": "gold",
+       "t": [
+        5,
+        8
+       ]
+      }
+     ],
+     "latin": "CONGO"
+    },
+    {
+     "year": 1487,
+     "label": "Lisbon",
+     "name": "Bartolomeu Dias sets sail",
+     "pin": [
+      -9.14,
+      38.71
+     ],
+     "cam": {
+      "at": [
+       1,
+       0
+      ],
+      "dist": 1.85,
+      "tilt": 16,
+      "hd": -3,
+      "drift": [
+       3,
+       -8,
+       0.95,
+       1,
+       2
+      ]
+     },
+     "captions": [
+      "In August 1487, Dias left Lisbon with three ships.",
+      "His goal was the southern tip of Africa."
+     ],
+     "bgm": 3,
+     "w": 1.05,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "cape",
+       "t": [
+        0.3,
+        8.6
+       ],
+       "s": [
+        0,
+        0.8
+       ],
+       "n": 3,
+       "size": 60,
+       "width": 3.6
+      }
+     ],
+     "latin": "LISBOA"
+    },
+    {
+     "year": 1488,
+     "label": "Cape of Good Hope",
+     "name": "Rounding Africa’s southern tip",
+     "pin": [
+      18.47,
+      -34.36
+     ],
+     "cam": {
+      "at": [
+       18.6,
+       -32.8
+      ],
+      "dist": 0.46,
+      "tilt": 34,
+      "hd": 6
+     },
+     "captions": [
+      "In 1488, driven by storms, his ship rounded the southern tip.",
+      "On the way home, he sighted the Cape of Good Hope."
+     ],
+     "hubs": [
+      "cape"
+     ],
+     "bgm": 5,
+     "w": 1.15,
+     "label_at": [
+      84,
+      -176
+     ],
+     "actors": [
+      {
+       "type": "storm",
+       "at": [
+        18.5,
+        -35.5
+       ],
+       "n": 120,
+       "w": 760,
+       "t": [
+        0.1,
+        4.4
+       ]
+      },
+      {
+       "type": "voyage",
+       "lane": "cape",
+       "t": [
+        0.2,
+        5.2
+       ],
+       "s": [
+        0.8,
+        1
+       ],
+       "n": 2,
+       "size": 88,
+       "width": 4
+      },
+      {
+       "type": "pulse",
+       "at": [
+        18.47,
+        -34.36
+       ],
+       "t": [
+        5.4
+       ],
+       "n": 3,
+       "r": 240,
+       "d": 2.4
+      }
+     ],
+     "latin": "CAPE OF GOOD HOPE"
+    }
+   ]
+  },
+  {
+   "id": "columbus",
+   "dur": 65.2,
+   "intro": 3.2,
+   "act": {
+    "ko": "Chapter 3"
+   },
+   "title": {
+    "ko": "Columbus Heads West"
+   },
+   "range": {
+    "ko": "1492 — 1497"
+   },
+   "regions": {
+    "set": {
+     "por": [
+      "por"
+     ],
+     "esp": [
+      "esp"
+     ],
+     "else": "neutral"
+    },
+    "stagger": 0
+   },
+   "beats": [
+    {
+     "year": 1492,
+     "label": "Palos",
+     "name": "Three ships set sail",
+     "pin": [
+      -6.89,
+      37.23
+     ],
+     "cam": {
+      "at": [
+       -10.5,
+       34.0
+      ],
+      "dist": 0.5,
+      "tilt": 30,
+      "hd": -4
+     },
+     "captions": [
+      "On August 3, 1492, Columbus left Palos.",
+      "Three ships, some 90 men — bound for Asia."
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "palos_gomera",
+       "t": [
+        0.4,
+        6.8
+       ],
+       "n": 3,
+       "size": 78,
+       "width": 4,
+       "icon": "galleon"
+      },
+      {
+       "type": "spot",
+       "at": [
+        -6.89,
+        37.23
+       ],
+       "r": 24,
+       "t": [
+        0,
+        4
+       ]
+      }
+     ],
+     "latin": "PALOS"
+    },
+    {
+     "year": 1492,
+     "label": "San Salvador",
+     "name": "The island’s own name was Guanahaní",
+     "pin": [
+      -74.5,
+      24.05
+     ],
+     "cam": {
+      "at": [
+       -47,
+       24.5
+      ],
+      "dist": 1.22,
+      "tilt": 20,
+      "hd": 3,
+      "drift": [
+       -13,
+       0,
+       0.88,
+       2,
+       2
+      ]
+     },
+     "captions": [
+      "On September 6, they left La Gomera.",
+      "Thirty-six days later, on October 12, land was sighted.",
+      "The Lucayans already lived on the island."
+     ],
+     "hubs": [
+      "salvador"
+     ],
+     "bgm": 5,
+     "w": 1.3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "gomera_salvador",
+       "t": [
+        0.3,
+        6.6
+       ],
+       "n": 3,
+       "size": 70,
+       "width": 4.2,
+       "icon": "galleon"
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -74.5,
+        24.05
+       ],
+       "t": [
+        6.4
+       ],
+       "n": 3,
+       "r": 260,
+       "d": 2.4
+      }
+     ],
+     "latin": "SAN SALVADOR"
+    },
+    {
+     "year": 1493,
+     "label": "Palos",
+     "name": "The first voyage returns",
+     "pin": [
+      -6.89,
+      37.23
+     ],
+     "cam": {
+      "at": [
+       -34,
+       32
+      ],
+      "dist": 1.02,
+      "tilt": 22,
+      "hd": -4,
+      "drift": [
+       9,
+       1,
+       0.92,
+       2,
+       2
+      ]
+     },
+     "captions": [
+      "On March 15, 1493, Columbus returned to Palos.",
+      "The news soon spread to the courts of Europe."
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "columbus_home",
+       "t": [
+        0.2,
+        6.8
+       ],
+       "n": 2,
+       "size": 62
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -6.89,
+        37.23
+       ],
+       "t": [
+        6.6
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "PALOS"
+    },
+    {
+     "year": 1493,
+     "label": "Hispaniola",
+     "name": "Seventeen ships on a second voyage",
+     "pin": [
+      -71.0,
+      19.6
+     ],
+     "cam": {
+      "at": [
+       -46,
+       22
+      ],
+      "dist": 1.16,
+      "tilt": 20,
+      "hd": 4,
+      "drift": [
+       -9,
+       -1,
+       0.92,
+       2,
+       2
+      ]
+     },
+     "captions": [
+      "On September 25, 1493, seventeen ships left Cádiz.",
+      "This time, people were going to settle."
+     ],
+     "spread": [
+      {
+       "p": "esp",
+       "at": [
+        [
+         -70.6,
+         18.9,
+         2.5
+        ]
+       ],
+       "t": 6.6
+      }
+     ],
+     "names": [
+      "cadiz/b"
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "columbus_second",
+       "t": [
+        0.2,
+        7.2
+       ],
+       "n": 12,
+       "size": 48,
+       "icon": "galleon"
+      }
+     ],
+     "latin": "HISPANIOLA"
+    },
+    {
+     "year": 1494,
+     "label": "Tordesillas",
+     "name": "A line drawn across the sea",
+     "pin": [
+      -5.0,
+      41.5
+     ],
+     "cam": {
+      "at": [
+       -36,
+       16
+      ],
+      "dist": 1.75,
+      "tilt": 16,
+      "hd": 0,
+      "drift": [
+       5,
+       -2,
+       1.02,
+       1,
+       1
+      ]
+     },
+     "captions": [
+      "Two kingdoms drew a boundary across the Atlantic.",
+      "370 leagues west of the Cape Verde Islands.",
+      "West of the line, Spain’s; east of it, Portugal’s."
+     ],
+     "regions_text": [
+      {
+       "text": "Spain",
+       "at": [
+        -62,
+        2
+       ],
+       "t": 5.4,
+       "latin": "SPAIN"
+      },
+      {
+       "text": "Portugal",
+       "at": [
+        -27,
+        2
+       ],
+       "t": 5.4,
+       "latin": "PORTUGAL"
+      }
+     ],
+     "label_out": 5.3,
+     "bgm": 4,
+     "w": 1.3,
+     "actors": [
+      {
+       "type": "meridian",
+       "lon": -46.6,
+       "lat": [
+        66,
+        -54
+       ],
+       "t": [
+        1.4,
+        4.4
+       ]
+      }
+     ],
+     "latin": "TORDESILLAS"
+    },
+    {
+     "year": 1497,
+     "label": "Newfoundland",
+     "name": "John Cabot’s probable landing site",
+     "pin": [
+      -53.1,
+      48.7
+     ],
+     "cam": {
+      "at": [
+       -32,
+       48
+      ],
+      "dist": 0.95,
+      "tilt": 24,
+      "hd": -4,
+      "drift": [
+       -5,
+       0,
+       0.93,
+       2,
+       2
+      ]
+     },
+     "captions": [
+      "John Cabot reached North America.",
+      "His voyage had been licensed by Henry VII."
+     ],
+     "regions": {
+      "set": {
+       "eng": [
+        "eng"
+       ]
+      },
+      "t": 0.2
+     },
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "cabot",
+       "t": [
+        0.2,
+        6.2
+       ],
+       "size": 74
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -53.1,
+        48.7
+       ],
+       "t": [
+        6
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "NEWFOUNDLAND"
+    }
+   ]
+  },
+  {
+   "id": "gama",
+   "dur": 52.6,
+   "intro": 3.2,
+   "act": {
+    "ko": "Chapter 4"
+   },
+   "title": {
+    "ko": "The Sea Route to India"
+   },
+   "range": {
+    "ko": "1497 — 1500"
+   },
+   "regions": {
+    "set": {
+     "por": [
+      "por"
+     ],
+     "esp": [
+      "esp"
+     ],
+     "eng": [
+      "eng"
+     ]
+    },
+    "stagger": 0
+   },
+   "beats": [
+    {
+     "year": 1497,
+     "label": "Lisbon",
+     "name": "Vasco da Gama sets sail",
+     "pin": [
+      -9.14,
+      38.71
+     ],
+     "cam": {
+      "at": [
+       -6,
+       -1
+      ],
+      "dist": 2.0,
+      "tilt": 12,
+      "hd": 3,
+      "drift": [
+       7,
+       -9,
+       0.96,
+       1,
+       2
+      ]
+     },
+     "captions": [
+      "On July 8, 1497, Vasco da Gama left Lisbon.",
+      "Four ships carried about 170 men."
+     ],
+     "bgm": 3,
+     "w": 1.05,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "gama_out",
+       "t": [
+        0.3,
+        8.8
+       ],
+       "s": [
+        0,
+        0.66
+       ],
+       "n": 4,
+       "size": 60,
+       "width": 3.8,
+       "icon": "galleon"
+      }
+     ],
+     "latin": "LISBOA"
+    },
+    {
+     "year": 1498,
+     "label": "Malindi",
+     "name": "A port on the East African coast",
+     "pin": [
+      40.12,
+      -3.22
+     ],
+     "cam": {
+      "at": [
+       35.5,
+       -14
+      ],
+      "dist": 0.95,
+      "tilt": 26,
+      "hd": -5,
+      "drift": [
+       3,
+       4,
+       0.9,
+       3,
+       3
+      ]
+     },
+     "captions": [
+      "In April 1498, the fleet reached Malindi, on the East African coast.",
+      "A pilot who knew the Indian Ocean joined them there."
+     ],
+     "hubs": [
+      "malindi"
+     ],
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "gama_out",
+       "t": [
+        0.2,
+        6.2
+       ],
+       "s": [
+        0.66,
+        1
+       ],
+       "n": 3,
+       "size": 66,
+       "icon": "galleon"
+      },
+      {
+       "type": "pulse",
+       "at": [
+        40.12,
+        -3.22
+       ],
+       "t": [
+        6
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "MALINDI"
+    },
+    {
+     "year": 1498,
+     "label": "Calicut",
+     "name": "The port of spices",
+     "pin": [
+      75.77,
+      11.25
+     ],
+     "cam": {
+      "at": [
+       62.5,
+       8.6
+      ],
+      "dist": 0.86,
+      "tilt": 28,
+      "hd": 4,
+      "drift": [
+       6,
+       1,
+       0.82,
+       3,
+       3
+      ]
+     },
+     "captions": [
+      "On May 20, 1498, the fleet reached the waters off Calicut.",
+      {
+       "text": "“We have come in search of Christians and spices.”",
+       "lat": "reply of the expedition’s envoys · the Roteiro"
+      }
+     ],
+     "hubs": [
+      "calicut"
+     ],
+     "bgm": 5,
+     "w": 1.2,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "malindi_calicut",
+       "t": [
+        0.2,
+        5.0
+       ],
+       "n": 3,
+       "size": 74,
+       "width": 4,
+       "icon": "galleon"
+      },
+      {
+       "type": "pulse",
+       "at": [
+        75.77,
+        11.25
+       ],
+       "t": [
+        4.8
+       ],
+       "n": 3,
+       "r": 260,
+       "d": 2.4
+      }
+     ],
+     "latin": "CALICUT"
+    },
+    {
+     "year": 1499,
+     "label": "Lisbon",
+     "name": "Homeward with a cargo of spices",
+     "pin": [
+      -9.14,
+      38.71
+     ],
+     "cam": {
+      "at": [
+       26,
+       -17
+      ],
+      "dist": 2.35,
+      "tilt": 4,
+      "hd": -3,
+      "drift": [
+       -26,
+       20,
+       0.96,
+       1,
+       -2
+      ]
+     },
+     "captions": [
+      "In 1499, two ships returned to Lisbon laden with spices.",
+      "Of the roughly 170 who sailed, perhaps 55 came home alive."
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": [
+        "-malindi_calicut",
+        "-gama_out"
+       ],
+       "t": [
+        0.1,
+        8.2
+       ],
+       "n": 2,
+       "size": 64,
+       "cargo": "spice",
+       "width": 4
+      }
+     ],
+     "latin": "LISBOA"
+    },
+    {
+     "year": 1500,
+     "label": "Porto Seguro",
+     "name": "Cabral reaches Brazil",
+     "pin": [
+      -39.06,
+      -16.45
+     ],
+     "cam": {
+      "at": [
+       -29,
+       0
+      ],
+      "dist": 1.65,
+      "tilt": 16,
+      "hd": 3,
+      "drift": [
+       -4,
+       -7,
+       0.9,
+       2,
+       2
+      ]
+     },
+     "captions": [
+      "On April 22, 1500, Cabral’s fleet reached Brazil.",
+      "It was a wide sweep west on the way to India."
+     ],
+     "spread": [
+      {
+       "p": "por",
+       "at": [
+        [
+         -39.8,
+         -15.6,
+         3.0
+        ],
+        [
+         -37.4,
+         -10.6,
+         2.4
+        ],
+        [
+         -36.0,
+         -7.4,
+         2.0
+        ]
+       ],
+       "t": 6
+      }
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "cabral",
+       "t": [
+        0.2,
+        6.4
+       ],
+       "n": 8,
+       "size": 54,
+       "icon": "galleon"
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -39.06,
+        -16.45
+       ],
+       "t": [
+        6.2
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "PORTO SEGURO"
+    }
+   ]
+  },
+  {
+   "id": "indian",
+   "dur": 51.6,
+   "intro": 3.2,
+   "act": {
+    "ko": "Chapter 5"
+   },
+   "title": {
+    "ko": "Guns of the Indian Ocean"
+   },
+   "range": {
+    "ko": "1509 — 1515"
+   },
+   "regions": {
+    "set": {
+     "por": [
+      "por"
+     ],
+     "esp": [
+      "esp"
+     ],
+     "eng": [
+      "eng"
+     ]
+    },
+    "stagger": 0
+   },
+   "beats": [
+    {
+     "year": 1509,
+     "label": "Diu",
+     "name": "A naval battle in the Indian Ocean",
+     "pin": [
+      70.98,
+      20.71
+     ],
+     "cam": {
+      "at": [
+       69.4,
+       19.5
+      ],
+      "dist": 0.254,
+      "tilt": 36,
+      "hd": -4,
+      "drift": [
+       0.3,
+       0.1,
+       0.94,
+       2,
+       4
+      ]
+     },
+     "captions": [
+      "On February 3, 1509, Portugal won the Battle of Diu.",
+      "Control of the Indian Ocean tilted toward Portugal."
+     ],
+     "bgm": 5,
+     "w": 1.15,
+     "actors": [
+      {
+       "type": "naval",
+       "at": [
+        68.9,
+        19.35
+       ],
+       "near": 74,
+       "far": 225,
+       "phase": [
+        0.3,
+        2.2,
+        3.6,
+        5.4
+       ],
+       "a": {
+        "color": "ivory",
+        "n": 6,
+        "icon": "galleon"
+       },
+       "b": {
+        "color": "crimson",
+        "n": 6,
+        "icon": "galley"
+       },
+       "sink": 4,
+       "arms": "mix",
+       "size": 80,
+       "gap": 50,
+       "shots": 34,
+       "camps": [
+        {
+         "side": "a",
+         "text": "Portugal",
+         "latin": "PORTUGAL"
+        },
+        {
+         "side": "b",
+         "text": "Mamluks and Gujarat",
+         "until": 3.4,
+         "latin": "MAMLUKS"
+        }
+       ],
+       "t": [
+        0,
+        10
+       ]
+      }
+     ],
+     "latin": "DIU"
+    },
+    {
+     "year": 1510,
+     "label": "Goa",
+     "name": "Portugal’s foothold in India",
+     "pin": [
+      73.9,
+      15.5
+     ],
+     "cam": {
+      "at": [
+       73.4,
+       14.4
+      ],
+      "dist": 0.42,
+      "tilt": 32,
+      "hd": 4
+     },
+     "captions": [
+      "On November 25, 1510, Afonso de Albuquerque took Goa.",
+      "Goa would become the capital of Portuguese India."
+     ],
+     "spread": [
+      {
+       "p": "por",
+       "at": [
+        [
+         74.1,
+         15.4,
+         1.5
+        ],
+        [
+         75.9,
+         11.2,
+         1.1
+        ],
+        [
+         76.3,
+         9.9,
+         1.0
+        ]
+       ],
+       "t": 4
+      }
+     ],
+     "hubs": [
+      "goa"
+     ],
+     "names": [
+      "calicut/b"
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "-calicut_diu",
+       "t": [
+        0.2,
+        4
+       ],
+       "s": [
+        0,
+        0.55
+       ],
+       "n": 6,
+       "size": 60,
+       "icon": "galleon"
+      },
+      {
+       "type": "smoke",
+       "at": [
+        73.9,
+        15.5
+       ],
+       "n": 26,
+       "w": 60,
+       "t": [
+        3.4,
+        6.5
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        73.9,
+        15.5
+       ],
+       "t": [
+        4
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "GOA"
+    },
+    {
+     "year": 1511,
+     "label": "Malacca",
+     "name": "The gateway of the spice strait",
+     "pin": [
+      102.25,
+      2.2
+     ],
+     "cam": {
+      "at": [
+       98.5,
+       4.0
+      ],
+      "dist": 0.52,
+      "tilt": 32,
+      "hd": -4,
+      "drift": [
+       1.6,
+       -0.8,
+       0.8,
+       3,
+       4
+      ]
+     },
+     "captions": [
+      "In August 1511, Portugal captured Malacca.",
+      "A narrow sea that every spice ship had to pass."
+     ],
+     "spread": [
+      {
+       "p": "por",
+       "at": [
+        [
+         102.4,
+         2.5,
+         1.5
+        ]
+       ],
+       "t": 6.4
+      }
+     ],
+     "hubs": [
+      "malacca"
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "goa_malacca",
+       "t": [
+        0.1,
+        3.8
+       ],
+       "s": [
+        0.66,
+        1
+       ],
+       "n": 6,
+       "size": 54,
+       "icon": "galleon"
+      },
+      {
+       "type": "siege",
+       "at": [
+        102.25,
+        2.2
+       ],
+       "n": 0,
+       "r": 40,
+       "engines": [
+        [
+         -34,
+         2
+        ],
+        [
+         -70,
+         28
+        ],
+        [
+         8,
+         -22
+        ]
+       ],
+       "engine": false,
+       "shots": 14,
+       "gun": true,
+       "wait": 0,
+       "t": [
+        3.8,
+        7.4
+       ]
+      },
+      {
+       "type": "smoke",
+       "at": [
+        102.25,
+        2.2
+       ],
+       "n": 30,
+       "w": 60,
+       "t": [
+        5,
+        8
+       ]
+      }
+     ],
+     "latin": "MALACCA"
+    },
+    {
+     "year": 1512,
+     "label": "Banda Islands",
+     "name": "The island of nutmeg",
+     "pin": [
+      129.9,
+      -4.53
+     ],
+     "cam": {
+      "at": [
+       117,
+       -2.6
+      ],
+      "dist": 0.74,
+      "tilt": 28,
+      "hd": 3,
+      "drift": [
+       4,
+       -1,
+       0.88,
+       2,
+       3
+      ]
+     },
+     "captions": [
+      "In 1512, Portuguese ships reached the Banda Islands.",
+      "They were almost the only place on earth where nutmeg grew."
+     ],
+     "hubs": [
+      "banda"
+     ],
+     "names": [
+      "malacca/t"
+     ],
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "malacca_banda",
+       "t": [
+        0.2,
+        6.2
+       ],
+       "n": 3,
+       "size": 68,
+       "width": 4
+      },
+      {
+       "type": "pulse",
+       "at": [
+        129.9,
+        -4.53
+       ],
+       "t": [
+        6
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "BANDA"
+    },
+    {
+     "year": 1515,
+     "label": "Hormuz",
+     "name": "The gateway to the Persian Gulf",
+     "pin": [
+      56.46,
+      27.07
+     ],
+     "cam": {
+      "at": [
+       72,
+       9
+      ],
+      "dist": 1.35,
+      "tilt": 20,
+      "hd": -3,
+      "drift": [
+       8,
+       -1,
+       0.98,
+       1,
+       2
+      ]
+     },
+     "captions": [
+      "In 1515, Hormuz came under Portuguese rule.",
+      "By linking port to port, they sought to grip the spice route."
+     ],
+     "spread": [
+      {
+       "p": "por",
+       "at": [
+        [
+         56.6,
+         27.2,
+         1.4
+        ],
+        [
+         58.3,
+         23.4,
+         1.2
+        ]
+       ],
+       "t": 1.2
+      }
+     ],
+     "hubs": [
+      "hormuz"
+     ],
+     "names": [
+      "goa/r",
+      "malacca/r"
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "trade",
+       "lanes": [
+        "diu_hormuz",
+        "-calicut_diu",
+        "goa_malacca",
+        "malacca_banda",
+        "-malindi_calicut"
+       ],
+       "t": [
+        0.6,
+        9
+       ],
+       "n": 3,
+       "cargo": "spice",
+       "size": 40
+      }
+     ],
+     "latin": "HORMUZ"
+    }
+   ]
+  },
+  {
+   "id": "magellan",
+   "dur": 54.9,
+   "intro": 3.2,
+   "act": {
+    "ko": "Chapter 6"
+   },
+   "title": {
+    "ko": "Magellan’s Fleet Circles the Globe"
+   },
+   "range": {
+    "ko": "1519 — 1522"
+   },
+   "regions": {
+    "set": {
+     "por": [
+      "por"
+     ],
+     "esp": [
+      "esp"
+     ],
+     "eng": [
+      "eng"
+     ]
+    },
+    "stagger": 0
+   },
+   "beats": [
+    {
+     "year": 1519,
+     "label": "Sanlúcar",
+     "name": "Magellan’s fleet sets sail",
+     "pin": [
+      -6.35,
+      36.78
+     ],
+     "cam": {
+      "at": [
+       -24,
+       9
+      ],
+      "dist": 1.9,
+      "tilt": 13,
+      "hd": -3,
+      "drift": [
+       -8,
+       -13,
+       0.98,
+       1,
+       -2
+      ]
+     },
+     "captions": [
+      "On September 20, 1519, five ships left Sanlúcar.",
+      "About 270 men, sailing west toward the Spice Islands."
+     ],
+     "bgm": 3,
+     "w": 1.05,
+     "label_at": [
+      -96,
+      -34
+     ],
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": [
+        "magellan_atl",
+        "strait"
+       ],
+       "t": [
+        0.3,
+        8.8
+       ],
+       "s": [
+        0,
+        0.808
+       ],
+       "n": 5,
+       "size": 58,
+       "icon": "galleon",
+       "width": 3.8
+      }
+     ],
+     "latin": "SANLUCAR"
+    },
+    {
+     "year": 1520,
+     "label": "Strait of Magellan",
+     "name": "A passage at the continent’s southern tip",
+     "pin": [
+      -70.9,
+      -53.5
+     ],
+     "cam": {
+      "at": [
+       -71.2,
+       -51.9
+      ],
+      "dist": 0.36,
+      "tilt": 34,
+      "hd": 4
+     },
+     "captions": [
+      "On October 21, 1520, the fleet reached the entrance to a strait.",
+      "Thirty-eight days later, three ships emerged into the Pacific."
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": [
+        "magellan_atl",
+        "strait"
+       ],
+       "t": [
+        0.2,
+        7.0
+       ],
+       "s": [
+        0.808,
+        1
+       ],
+       "n": 3,
+       "size": 74,
+       "icon": "galleon",
+       "width": 4.4
+      }
+     ],
+     "latin": "STRAIT OF MAGELLAN"
+    },
+    {
+     "year": 1520,
+     "label": "Pacific Ocean",
+     "name": "Three months and twenty days at sea",
+     "pin": [
+      -112,
+      -17.6
+     ],
+     "cam": {
+      "at": [
+       -104,
+       -20
+      ],
+      "dist": 1.75,
+      "tilt": 14,
+      "hd": -3,
+      "drift": [
+       -26,
+       12,
+       1.0,
+       0,
+       0
+      ]
+     },
+     "captions": [
+      "On November 28, they began the crossing of the Pacific.",
+      {
+       "text": "For three months and twenty days, there was no fresh food.",
+       "lat": "account of Antonio Pigafetta"
+      },
+      "At least nineteen men died of scurvy."
+     ],
+     "bgm": 1,
+     "w": 1.25,
+     "len": 9.6,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "pacific_w",
+       "t": [
+        0.2,
+        11
+       ],
+       "keep": false,
+       "s": [
+        0,
+        0.8
+       ],
+       "n": 3,
+       "size": 60,
+       "icon": "galleon",
+       "width": 3.8
+      }
+     ],
+     "latin": "PACIFIC OCEAN"
+    },
+    {
+     "year": 1521,
+     "label": "Mactan",
+     "name": "The death of Magellan",
+     "pin": [
+      123.97,
+      10.31
+     ],
+     "cam": {
+      "at": [
+       124.2,
+       10.6
+      ],
+      "dist": 0.254,
+      "tilt": 36,
+      "hd": -4
+     },
+     "captions": [
+      "On April 27, 1521, Magellan was killed at the Battle of Mactan.",
+      "Warriors of the island’s chief, Lapulapu, drove back the expedition."
+     ],
+     "hubs": [
+      "mactan"
+     ],
+     "bgm": 4,
+     "w": 1.05,
+     "actors": [
+      {
+       "type": "battle",
+       "at": [
+        124.2,
+        10.55
+       ],
+       "face": 100,
+       "cols": 8,
+       "gap": 34,
+       "size": 44,
+       "far": 150,
+       "lose": "a",
+       "a": {
+        "color": "crimson",
+        "ranks": 1,
+        "icon": "infantry",
+        "support": {
+         "n": 2,
+         "icon": "galleon",
+         "size": 84,
+         "gap": 150,
+         "color": "crimson"
+        }
+       },
+       "b": {
+        "color": "ivory",
+        "ranks": 4,
+        "icon": "infantry"
+       },
+       "t": [
+        0.2,
+        6
+       ]
+      }
+     ],
+     "latin": "MACTAN"
+    },
+    {
+     "year": 1522,
+     "label": "Sanlúcar",
+     "name": "The first circumnavigation",
+     "pin": [
+      -6.35,
+      36.78
+     ],
+     "cam": {
+      "at": [
+       50,
+       -18
+      ],
+      "dist": 2.3,
+      "tilt": 4,
+      "hd": 2,
+      "drift": [
+       -52,
+       26,
+       0.97,
+       2,
+       -2
+      ]
+     },
+     "captions": [
+      "On September 6, 1522, Elcano’s Victoria came home.",
+      "Eighteen men aboard the Victoria completed the first voyage around the world."
+     ],
+     "bgm": 5,
+     "w": 1.15,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": [
+        "moluccas_atl",
+        "atl_sanlucar"
+       ],
+       "t": [
+        0.1,
+        7.6
+       ],
+       "n": 1,
+       "size": 76,
+       "icon": "galleon",
+       "cargo": "spice",
+       "width": 4.4
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -6.35,
+        36.78
+       ],
+       "t": [
+        7.4
+       ],
+       "n": 3,
+       "r": 260,
+       "d": 2.4
+      }
+     ],
+     "latin": "SANLUCAR"
+    }
+   ]
+  },
+  {
+   "id": "empires",
+   "dur": 60.5,
+   "intro": 3.2,
+   "act": {
+    "ko": "Chapter 7"
+   },
+   "title": {
+    "ko": "The Aztecs and the Incas"
+   },
+   "range": {
+    "ko": "1519 — 1545 · Meanwhile, in the Americas"
+   },
+   "regions": {
+    "set": {
+     "por": [
+      "por"
+     ],
+     "esp": [
+      "esp"
+     ],
+     "eng": [
+      "eng"
+     ]
+    },
+    "stagger": 0
+   },
+   "beats": [
+    {
+     "year": 1519,
+     "label": "Tenochtitlan",
+     "name": "A capital built on a lake",
+     "pin": [
+      -99.13,
+      19.43
+     ],
+     "cam": {
+      "at": [
+       -94.6,
+       19.6
+      ],
+      "dist": 0.42,
+      "tilt": 32,
+      "hd": -4,
+      "drift": [
+       -1.6,
+       0.1,
+       0.9,
+       2,
+       3
+      ]
+     },
+     "captions": [
+      "Cortés entered Tenochtitlan.",
+      "It was the Aztec capital, a city built on a lake."
+     ],
+     "spread": [
+      {
+       "p": "azt",
+       "at": [
+        [
+         -98.6,
+         19.4,
+         3.0
+        ],
+        [
+         -96.6,
+         17.4,
+         2.4
+        ],
+        [
+         -99.6,
+         17.4,
+         1.8
+        ]
+       ],
+       "t": -3.2,
+       "step": 0,
+       "dur": 1.2
+      },
+      {
+       "p": "inc",
+       "at": [
+        [
+         -78.6,
+         -4.5,
+         3.6
+        ],
+        [
+         -76.6,
+         -10,
+         3.9
+        ],
+        [
+         -72.8,
+         -14.6,
+         4.3
+        ],
+        [
+         -68.2,
+         -19.6,
+         4.6
+        ],
+        [
+         -69.6,
+         -26.4,
+         4.0
+        ],
+        [
+         -70.4,
+         -32,
+         3.0
+        ]
+       ],
+       "t": -3.2,
+       "step": 0,
+       "dur": 1.2
+      }
+     ],
+     "hubs": [
+      "tenoch",
+      "veracruz"
+     ],
+     "names": [
+      "veracruz/b"
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "cortes",
+       "t": [
+        0.1,
+        3.4
+       ],
+       "s": [
+        0.45,
+        1
+       ],
+       "n": 7,
+       "size": 58,
+       "icon": "galleon",
+       "color": "crimson"
+      },
+      {
+       "type": "march",
+       "path": [
+        [
+         -96.2,
+         19.3
+        ],
+        [
+         -97.2,
+         19.5
+        ],
+        [
+         -98.2,
+         19.2
+        ],
+        [
+         -98.9,
+         19.3
+        ]
+       ],
+       "units": [
+        {
+         "icon": "cavalry",
+         "n": 4,
+         "files": 2,
+         "color": "crimson",
+         "size": 38
+        },
+        {
+         "icon": "infantry",
+         "n": 18,
+         "files": 3,
+         "color": "crimson",
+         "size": 32
+        }
+       ],
+       "hold": true,
+       "t": [
+        3.2,
+        7.4
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -99.13,
+        19.43
+       ],
+       "t": [
+        6.8
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "TENOCHTITLAN"
+    },
+    {
+     "year": 1520,
+     "label": "Tenochtitlan",
+     "name": "Smallpox sweeps the land",
+     "pin": [
+      -99.13,
+      19.43
+     ],
+     "cam": {
+      "at": [
+       -97.6,
+       18.9
+      ],
+      "dist": 0.46,
+      "tilt": 28,
+      "hd": 4
+     },
+     "captions": [
+      "In 1520, smallpox swept through central Mexico.",
+      "With no immunity, countless Indigenous people died."
+     ],
+     "look": {
+      "sat": 0.45
+     },
+     "bgm": 1,
+     "actors": [
+      {
+       "type": "smoke",
+       "at": [
+        -98.6,
+        19.2
+       ],
+       "n": 46,
+       "w": 260,
+       "fire": false,
+       "t": [
+        0.5,
+        7
+       ]
+      }
+     ],
+     "latin": "TENOCHTITLAN"
+    },
+    {
+     "year": 1521,
+     "label": "Tenochtitlan",
+     "name": "The fall of the Aztec capital",
+     "pin": [
+      -99.13,
+      19.43
+     ],
+     "cam": {
+      "at": [
+       -98.6,
+       19.2
+      ],
+      "dist": 0.272,
+      "tilt": 36,
+      "hd": -4
+     },
+     "captions": [
+      "On August 13, 1521, Tenochtitlan fell.",
+      "Indigenous allies such as Tlaxcala fought alongside the Spanish."
+     ],
+     "clear": [
+      {
+       "p": "azt",
+       "t": 5
+      }
+     ],
+     "spread": [
+      {
+       "p": "esp",
+       "at": [
+        [
+         -98.8,
+         19.2,
+         3.0
+        ],
+        [
+         -96.6,
+         17.6,
+         2.4
+        ],
+        [
+         -101.4,
+         20.4,
+         2.6
+        ]
+       ],
+       "t": 5.2
+      }
+     ],
+     "bgm": 5,
+     "w": 1.1,
+     "actors": [
+      {
+       "type": "siege",
+       "at": [
+        -99.0,
+        19.35
+       ],
+       "n": 22,
+       "r": 92,
+       "size": 40,
+       "color": "crimson",
+       "engine": false,
+       "engines": [
+        [
+         88,
+         18
+        ],
+        [
+         60,
+         -62
+        ],
+        [
+         -86,
+         -20
+        ],
+        [
+         -40,
+         72
+        ],
+        [
+         30,
+         80
+        ]
+       ],
+       "shots": 20,
+       "gun": "mix",
+       "wait": 0.5,
+       "t": [
+        0.3,
+        7
+       ]
+      },
+      {
+       "type": "smoke",
+       "at": [
+        -99.0,
+        19.35
+       ],
+       "n": 46,
+       "w": 110,
+       "t": [
+        2.4,
+        8.4
+       ]
+      }
+     ],
+     "latin": "TENOCHTITLAN"
+    },
+    {
+     "year": 1532,
+     "label": "Cajamarca",
+     "name": "The Inca emperor is captured",
+     "pin": [
+      -78.51,
+      -7.16
+     ],
+     "cam": {
+      "at": [
+       -77.6,
+       -8.4
+      ],
+      "dist": 0.42,
+      "tilt": 34,
+      "hd": 4
+     },
+     "captions": [
+      "On November 16, 1532, Pizarro seized the Inca emperor.",
+      "In the square at Cajamarca stood 168 Spaniards."
+     ],
+     "regions_text": [
+      {
+       "text": "Inca",
+       "at": [
+        -74.2,
+        -10.6
+       ],
+       "t": 1.2,
+       "latin": "INCA"
+      }
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "march",
+       "path": [
+        [
+         -80.4,
+         -4.2
+        ],
+        [
+         -79.9,
+         -5.6
+        ],
+        [
+         -79.2,
+         -6.6
+        ],
+        [
+         -78.6,
+         -7.05
+        ]
+       ],
+       "units": [
+        {
+         "icon": "cavalry",
+         "n": 6,
+         "files": 2,
+         "color": "crimson",
+         "size": 40
+        },
+        {
+         "icon": "infantry",
+         "n": 12,
+         "files": 3,
+         "color": "crimson",
+         "size": 34
+        }
+       ],
+       "hold": true,
+       "t": [
+        0.2,
+        4.2
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -78.51,
+        -7.16
+       ],
+       "t": [
+        4.4
+       ],
+       "n": 2,
+       "r": 210,
+       "d": 1.6,
+       "color": "crimson"
+      }
+     ],
+     "latin": "CAJAMARCA"
+    },
+    {
+     "year": 1533,
+     "label": "Cusco",
+     "name": "The Inca capital",
+     "pin": [
+      -71.97,
+      -13.52
+     ],
+     "cam": {
+      "at": [
+       -73.8,
+       -12.4
+      ],
+      "dist": 0.46,
+      "tilt": 34,
+      "hd": -4
+     },
+     "captions": [
+      "On November 15, 1533, Pizarro entered Cusco.",
+      "The Inca capital passed into Spanish hands."
+     ],
+     "clear": [
+      {
+       "p": "inc",
+       "t": 4.6
+      }
+     ],
+     "spread": [
+      {
+       "p": "esp",
+       "at": [
+        [
+         -72.8,
+         -13.6,
+         3.6
+        ],
+        [
+         -76.6,
+         -10.4,
+         3.4
+        ],
+        [
+         -78.8,
+         -5.6,
+         3.2
+        ],
+        [
+         -79.2,
+         -1,
+         2.6
+        ]
+       ],
+       "t": 4.8
+      }
+     ],
+     "hubs": [
+      "cusco"
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "march",
+       "path": [
+        [
+         -78.3,
+         -7.4
+        ],
+        [
+         -76.6,
+         -10.2
+        ],
+        [
+         -74.4,
+         -12.6
+        ],
+        [
+         -72.3,
+         -13.4
+        ]
+       ],
+       "units": [
+        {
+         "icon": "cavalry",
+         "n": 6,
+         "files": 2,
+         "color": "crimson",
+         "size": 38
+        },
+        {
+         "icon": "infantry",
+         "n": 21,
+         "files": 3,
+         "color": "crimson",
+         "size": 32
+        }
+       ],
+       "hold": true,
+       "t": [
+        0.2,
+        5
+       ]
+      }
+     ],
+     "latin": "CUSCO"
+    },
+    {
+     "year": 1545,
+     "label": "Potosí",
+     "name": "Cerro Rico, the mountain of silver",
+     "pin": [
+      -65.75,
+      -19.6
+     ],
+     "cam": {
+      "at": [
+       -69.5,
+       -17.6
+      ],
+      "dist": 0.56,
+      "tilt": 34,
+      "hd": 4
+     },
+     "captions": [
+      "In 1545, a vast silver mine was opened at Potosí in the Andes.",
+      "Later, Indigenous people were conscripted into forced labor: the mita."
+     ],
+     "spread": [
+      {
+       "p": "esp",
+       "at": [
+        [
+         -66.4,
+         -19.2,
+         3.6
+        ],
+        [
+         -70.2,
+         -17,
+         2.6
+        ]
+       ],
+       "t": 1
+      }
+     ],
+     "hubs": [
+      "potosi"
+     ],
+     "names": [
+      "cusco/l"
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "spot",
+       "at": [
+        -65.75,
+        -19.6
+       ],
+       "r": 34,
+       "t": [
+        0.3,
+        9
+       ]
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -65.75,
+        -19.6
+       ],
+       "t": [
+        0.6
+       ],
+       "n": 3,
+       "r": 260,
+       "d": 2.4,
+       "color": "silver"
+      },
+      {
+       "type": "road",
+       "path": [
+        [
+         -65.75,
+         -19.6
+        ],
+        [
+         -68.4,
+         -18.7
+        ],
+        [
+         -70.45,
+         -18.5
+        ]
+       ],
+       "color": "silver",
+       "lift": 0,
+       "width": 4,
+       "t": [
+        2.6,
+        5
+       ]
+      },
+      {
+       "type": "voyage",
+       "lane": [
+        "arica_callao",
+        "callao_panama"
+       ],
+       "t": [
+        4.4,
+        9
+       ],
+       "s": [
+        0,
+        0.62
+       ],
+       "n": 2,
+       "cargo": "silver",
+       "icon": "galleon",
+       "size": 60
+      }
+     ],
+     "latin": "POTOSI"
+    }
+   ]
+  },
+  {
+   "id": "silver",
+   "dur": 54.0,
+   "intro": 3.2,
+   "act": {
+    "ko": "Chapter 8"
+   },
+   "title": {
+    "ko": "Silver Crosses the Sea"
+   },
+   "range": {
+    "ko": "1543 — 1573 · Meanwhile, in East Asia"
+   },
+   "regions": {
+    "set": {
+     "por": [
+      "por"
+     ],
+     "esp": [
+      "esp"
+     ],
+     "eng": [
+      "eng"
+     ]
+    },
+    "stagger": 0
+   },
+   "beats": [
+    {
+     "year": 1543,
+     "label": "Tanegashima",
+     "name": "The island where the musket arrived",
+     "pin": [
+      130.97,
+      30.6
+     ],
+     "cam": {
+      "at": [
+       127.6,
+       30.9
+      ],
+      "dist": 0.46,
+      "tilt": 32,
+      "hd": -4
+     },
+     "captions": [
+      "In 1543, Portuguese sailors reached Tanegashima, in Japan.",
+      "Matchlocks carried on a drifting ship passed into Japanese hands."
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "ningbo_tane",
+       "t": [
+        0.3,
+        5.4
+       ],
+       "icon": "junk",
+       "size": 92,
+       "width": 4
+      },
+      {
+       "type": "pulse",
+       "at": [
+        130.97,
+        30.6
+       ],
+       "t": [
+        5.2
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "TANEGASHIMA"
+    },
+    {
+     "year": 1557,
+     "label": "Macau",
+     "name": "A trading post off Ming China",
+     "pin": [
+      113.54,
+      22.19
+     ],
+     "cam": {
+      "at": [
+       113.5,
+       18.6
+      ],
+      "dist": 0.66,
+      "tilt": 30,
+      "hd": 4,
+      "drift": [
+       1,
+       1,
+       0.88,
+       3,
+       3
+      ]
+     },
+     "captions": [
+      "In 1557, the Portuguese settled at Macau.",
+      "It was a trading post where the Ming allowed them to live."
+     ],
+     "spread": [
+      {
+       "p": "por",
+       "at": [
+        [
+         113.4,
+         22.5,
+         1.3
+        ]
+       ],
+       "t": 4.6
+      }
+     ],
+     "hubs": [
+      "macau"
+     ],
+     "names": [
+      "malacca/r"
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "malacca_macau",
+       "t": [
+        0.2,
+        4.8
+       ],
+       "n": 4,
+       "size": 60,
+       "cargo": "spice",
+       "icon": "galleon"
+      },
+      {
+       "type": "voyage",
+       "lane": "macau_japan",
+       "t": [
+        4.6,
+        9
+       ],
+       "n": 2,
+       "size": 60,
+       "cargo": "silver",
+       "icon": "galleon"
+      }
+     ],
+     "latin": "MACAU"
+    },
+    {
+     "year": 1565,
+     "label": "Acapulco",
+     "name": "The route back across the Pacific",
+     "pin": [
+      -99.9,
+      16.85
+     ],
+     "cam": {
+      "at": [
+       198,
+       28
+      ],
+      "dist": 1.9,
+      "tilt": 12,
+      "hd": -2,
+      "drift": [
+       34,
+       -6,
+       0.98,
+       1,
+       0
+      ]
+     },
+     "captions": [
+      "On October 8, 1565, Urdaneta reached Acapulco.",
+      "The sea route from the Philippines back to the Americas was open."
+     ],
+     "hubs": [
+      "acapulco"
+     ],
+     "bgm": 3,
+     "w": 1.05,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "urdaneta",
+       "t": [
+        0.1,
+        7.8
+       ],
+       "n": 1,
+       "size": 78,
+       "icon": "galleon",
+       "width": 4.4
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -99.9,
+        16.85
+       ],
+       "t": [
+        7.6
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "ACAPULCO"
+    },
+    {
+     "year": 1571,
+     "label": "Manila",
+     "name": "Spain’s base in Asia",
+     "pin": [
+      120.98,
+      14.59
+     ],
+     "cam": {
+      "at": [
+       120.4,
+       14.8
+      ],
+      "dist": 0.52,
+      "tilt": 32,
+      "hd": 4
+     },
+     "captions": [
+      "Spain made Manila its base.",
+      "Chinese ships gathered there with silk and porcelain."
+     ],
+     "spread": [
+      {
+       "p": "esp",
+       "at": [
+        [
+         121,
+         14.8,
+         2.3
+        ],
+        [
+         122.8,
+         11.6,
+         2.3
+        ],
+        [
+         124,
+         10.4,
+         1.6
+        ]
+       ],
+       "t": 1.5
+      }
+     ],
+     "hubs": [
+      "manila"
+     ],
+     "names": [
+      "macau/l"
+     ],
+     "bgm": 3,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "macau_manila",
+       "t": [
+        0.4,
+        6
+       ],
+       "n": 5,
+       "size": 66,
+       "icon": "junk",
+       "color": "sand"
+      },
+      {
+       "type": "pulse",
+       "at": [
+        120.98,
+        14.59
+       ],
+       "t": [
+        5.6
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "MANILA"
+    },
+    {
+     "year": 1573,
+     "label": "Acapulco",
+     "name": "The Manila galleon",
+     "pin": [
+      -99.9,
+      16.85
+     ],
+     "cam": {
+      "at": [
+       192,
+       17
+      ],
+      "dist": 2.25,
+      "tilt": 8,
+      "hd": 0,
+      "drift": [
+       62,
+       2,
+       1.0,
+       1,
+       0
+      ]
+     },
+     "captions": [
+      "In 1573, the Manila galleon trade took hold.",
+      "American silver was exchanged for Chinese silk.",
+      "The silver road came to span both the Pacific and the Atlantic."
+     ],
+     "hubs": [
+      "havana",
+      "seville"
+     ],
+     "names": [
+      "manila/t"
+     ],
+     "bgm": 5,
+     "w": 1.35,
+     "actors": [
+      {
+       "type": "trade",
+       "lanes": [
+        "potosi_road",
+        "arica_callao",
+        "panama_road",
+        "mexico_road"
+       ],
+       "t": [
+        0.1,
+        14
+       ],
+       "n": 0,
+       "cargo": "silver",
+       "width": 3.4
+      },
+      {
+       "type": "trade",
+       "lanes": [
+        "galleon_w",
+        "urdaneta",
+        "callao_panama",
+        "portobelo_havana",
+        "flota",
+        "-macau_manila",
+        "macau_japan"
+       ],
+       "t": [
+        0.1,
+        14
+       ],
+       "n": 4,
+       "go": 0.2,
+       "cargo": [
+        "silver",
+        "spice",
+        "silver",
+        "silver",
+        "silver",
+        "silver",
+        "silver"
+       ],
+       "size": 48,
+       "width": 4.2
+      }
+     ],
+     "latin": "ACAPULCO"
+    }
+   ]
+  },
+  {
+   "id": "armada",
+   "dur": 75.6,
+   "intro": 3.2,
+   "act": {
+    "ko": "Chapter 9"
+   },
+   "title": {
+    "ko": "The Spanish Armada, 1588"
+   },
+   "range": {
+    "ko": "1571 — 1588 · Meanwhile, in Europe"
+   },
+   "regions": {
+    "set": {
+     "por": [
+      "por"
+     ],
+     "esp": [
+      "esp"
+     ],
+     "eng": [
+      "eng"
+     ]
+    },
+    "stagger": 0
+   },
+   "beats": [
+    {
+     "year": 1571,
+     "label": "Lepanto",
+     "name": "A great battle of oared warships",
+     "pin": [
+      21.2,
+      38.3
+     ],
+     "cam": {
+      "at": [
+       19.5,
+       37.7
+      ],
+      "dist": 0.254,
+      "tilt": 36,
+      "hd": -4,
+      "drift": [
+       0.3,
+       0.1,
+       0.94,
+       2,
+       4
+      ]
+     },
+     "captions": [
+      "On October 7, 1571, galleys clashed at Lepanto.",
+      "The Holy League — Spain, Venice, and others — defeated the Ottomans."
+     ],
+     "bgm": 4,
+     "w": 1.05,
+     "actors": [
+      {
+       "type": "naval",
+       "at": [
+        18.5,
+        37.2
+       ],
+       "near": 74,
+       "far": 225,
+       "phase": [
+        0.3,
+        2.2,
+        3.6,
+        5.4
+       ],
+       "a": {
+        "color": "ivory",
+        "n": 6,
+        "icon": "galley"
+       },
+       "b": {
+        "color": "crimson",
+        "n": 6,
+        "icon": "galley"
+       },
+       "sink": 5,
+       "arms": "mix",
+       "size": 80,
+       "gap": 50,
+       "shots": 34,
+       "camps": [
+        {
+         "side": "a",
+         "text": "Holy League",
+         "latin": "HOLY LEAGUE"
+        },
+        {
+         "side": "b",
+         "text": "Ottomans",
+         "until": 3.4,
+         "latin": "OTTOMAN"
+        }
+       ],
+       "t": [
+        0,
+        10
+       ]
+      }
+     ],
+     "latin": "LEPANTO"
+    },
+    {
+     "year": 1580,
+     "label": "Plymouth",
+     "name": "Drake circles the globe",
+     "pin": [
+      -4.14,
+      50.37
+     ],
+     "cam": {
+      "at": [
+       -34,
+       -8
+      ],
+      "dist": 2.35,
+      "tilt": 6,
+      "hd": 2,
+      "drift": [
+       -326,
+       34,
+       0.96,
+       2,
+       0
+      ]
+     },
+     "captions": [
+      "On September 26, 1580, Drake returned from circling the globe.",
+      "His ship carried silver taken from the Spanish."
+     ],
+     "hubs": [
+      "plymouth"
+     ],
+     "bgm": 3,
+     "w": 1.05,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": [
+        "drake_a",
+        "strait",
+        "drake_b",
+        "moluccas_atl",
+        "drake_c"
+       ],
+       "t": [
+        -1,
+        7.6
+       ],
+       "n": 1,
+       "size": 78,
+       "icon": "galleon",
+       "cargo": "silver",
+       "width": 4
+      },
+      {
+       "type": "pulse",
+       "at": [
+        -4.14,
+        50.37
+       ],
+       "t": [
+        7.4
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "PLYMOUTH"
+    },
+    {
+     "year": 1587,
+     "label": "Cádiz",
+     "name": "Drake’s raid",
+     "pin": [
+      -6.29,
+      36.53
+     ],
+     "cam": {
+      "at": [
+       -7.6,
+       37.6
+      ],
+      "dist": 0.36,
+      "tilt": 32,
+      "hd": -4
+     },
+     "captions": [
+      "In 1587, Drake raided the harbor of Cádiz.",
+      "Spain’s expedition against England was delayed by a year."
+     ],
+     "hubs": [
+      "cadiz"
+     ],
+     "names": [
+      "lisbon/l"
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "drake_cadiz",
+       "t": [
+        0.1,
+        3.4
+       ],
+       "s": [
+        0.6,
+        1
+       ],
+       "n": 7,
+       "size": 62,
+       "icon": "galleon"
+      },
+      {
+       "type": "siege",
+       "at": [
+        -6.29,
+        36.53
+       ],
+       "n": 0,
+       "r": 36,
+       "engines": [
+        [
+         -104,
+         -34
+        ],
+        [
+         -84,
+         -86
+        ],
+        [
+         -136,
+         14
+        ]
+       ],
+       "esize": 68,
+       "shots": 12,
+       "gun": true,
+       "wait": 0,
+       "t": [
+        3.2,
+        6.4
+       ]
+      },
+      {
+       "type": "smoke",
+       "at": [
+        -6.35,
+        36.5
+       ],
+       "n": 40,
+       "w": 60,
+       "t": [
+        4,
+        8
+       ]
+      }
+     ],
+     "latin": "CADIZ"
+    },
+    {
+     "year": 1588,
+     "label": "Lisbon",
+     "name": "The Armada sets sail",
+     "pin": [
+      -9.14,
+      38.71
+     ],
+     "cam": {
+      "at": [
+       -5.0,
+       44.6
+      ],
+      "dist": 0.7,
+      "tilt": 28,
+      "hd": 3,
+      "drift": [
+       1,
+       1.4,
+       0.9,
+       3,
+       3
+      ]
+     },
+     "captions": [
+      "In May 1588, a fleet of about 130 ships left Lisbon.",
+      "Its goal was to land in England."
+     ],
+     "hubs": [
+      "london"
+     ],
+     "names": [
+      "london/r"
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "armada_out",
+       "t": [
+        0.2,
+        7.6
+       ],
+       "n": 22,
+       "size": 46,
+       "gap": 30,
+       "icon": "galleon",
+       "color": "crimson",
+       "line": "crimson",
+       "width": 4
+      }
+     ],
+     "latin": "LISBOA"
+    },
+    {
+     "year": 1588,
+     "label": "Calais",
+     "name": "The night of the fire ships",
+     "pin": [
+      1.85,
+      50.95
+     ],
+     "cam": {
+      "at": [
+       1.62,
+       50.99
+      ],
+      "dist": 0.066,
+      "tilt": 36,
+      "hd": -3,
+      "drift": [
+       0.05,
+       0.03,
+       0.94,
+       2,
+       3
+      ]
+     },
+     "captions": [
+      [
+       0.2,
+       4.5,
+       "On the night of August 7, 1588, eight blazing ships bore down on them."
+      ],
+      [
+       8.2,
+       11.4,
+       "The Spanish fleet cut its anchor cables and scattered."
+      ]
+     ],
+     "freeze": {
+      "at": 5.5,
+      "dur": 1.1,
+      "grey": 0,
+      "ease": 2.2,
+      "text": "The formation broke",
+      "hold": 0.8
+     },
+     "look": {
+      "sat": 0.8
+     },
+     "hubs": [
+      "calais"
+     ],
+     "bgm": 5,
+     "w": 1.45,
+     "len": 11.4,
+     "actors": [
+      {
+       "type": "fireraid",
+       "at": [
+        1.5,
+        51.03
+       ],
+       "face": 50,
+       "n": 8,
+       "a": {
+        "color": "ivory",
+        "n": 6,
+        "icon": "galleon"
+       },
+       "b": {
+        "color": "crimson",
+        "n": 10,
+        "icon": "galleon"
+       },
+       "size": 60,
+       "gap": 36,
+       "far": 210,
+       "phase": [
+        0.1,
+        1.6,
+        5.0,
+        7.6
+       ],
+       "t": [
+        0,
+        11
+       ],
+       "camps": [
+        {
+         "side": "a",
+         "text": "England",
+         "until": 4.6,
+         "latin": "ENGLAND"
+        },
+        {
+         "side": "b",
+         "text": "Spanish Armada",
+         "until": 4.6,
+         "latin": "SPANISH ARMADA"
+        }
+       ]
+      }
+     ],
+     "latin": "CALAIS"
+    },
+    {
+     "year": 1588,
+     "label": "Gravelines",
+     "name": "The cannonade at dawn",
+     "pin": [
+      2.12,
+      51.0
+     ],
+     "cam": {
+      "at": [
+       2.08,
+       51.32
+      ],
+      "dist": 0.082,
+      "tilt": 36,
+      "hd": 4,
+      "drift": [
+       0.02,
+       0.02,
+       0.92,
+       2,
+       4
+      ]
+     },
+     "captions": [
+      "On August 8, 1588, a cannonade broke out off Gravelines.",
+      "The English fleet closed in and poured fire into them."
+     ],
+     "bgm": 5,
+     "w": 1.15,
+     "actors": [
+      {
+       "type": "naval",
+       "at": [
+        2.06,
+        51.47
+       ],
+       "face": 74,
+       "near": 50,
+       "far": 220,
+       "phase": [
+        0.2,
+        2.0,
+        4.8,
+        6.8
+       ],
+       "a": {
+        "color": "ivory",
+        "n": 7,
+        "icon": "galleon"
+       },
+       "b": {
+        "color": "crimson",
+        "n": 7,
+        "icon": "galleon"
+       },
+       "sink": 2,
+       "arms": "gun",
+       "size": 72,
+       "gap": 44,
+       "shots": 54,
+       "camps": [
+        {
+         "side": "a",
+         "text": "England",
+         "until": 4.2,
+         "latin": "ENGLAND"
+        },
+        {
+         "side": "b",
+         "text": "Spanish Armada",
+         "until": 4.2,
+         "latin": "SPANISH ARMADA"
+        }
+       ],
+       "t": [
+        0,
+        10
+       ]
+      }
+     ],
+     "latin": "GRAVELINES"
+    },
+    {
+     "year": 1588,
+     "label": "Ireland",
+     "name": "The return through the storms",
+     "pin": [
+      -10.1,
+      53.6
+     ],
+     "cam": {
+      "at": [
+       -5.5,
+       54.2
+      ],
+      "dist": 0.6,
+      "tilt": 28,
+      "hd": -4
+     },
+     "captions": [
+      "In the autumn of 1588, the fleet withdrew around Scotland.",
+      "In storms off the Irish coast, many ships were wrecked."
+     ],
+     "bgm": 2,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "armada_home",
+       "t": [
+        0.1,
+        8
+       ],
+       "s": [
+        0,
+        0.86
+       ],
+       "n": 12,
+       "size": 48,
+       "gap": 36,
+       "icon": "galleon",
+       "color": "crimson",
+       "line": "crimson",
+       "width": 4
+      },
+      {
+       "type": "storm",
+       "at": [
+        -11,
+        54.8
+       ],
+       "n": 150,
+       "w": 720,
+       "t": [
+        2.4,
+        8.6
+       ]
+      }
+     ],
+     "latin": "IRELAND"
+    }
+   ]
+  },
+  {
+   "id": "world",
+   "dur": 56.3,
+   "intro": 3.2,
+   "act": {
+    "ko": "Chapter 10"
+   },
+   "title": {
+    "ko": "A World Made One"
+   },
+   "range": {
+    "ko": "1592 — 1600"
+   },
+   "regions": {
+    "set": {
+     "por": [
+      "por"
+     ],
+     "esp": [
+      "esp"
+     ],
+     "eng": [
+      "eng"
+     ]
+    },
+    "stagger": 0
+   },
+   "beats": [
+    {
+     "year": 1592,
+     "label": "Busan",
+     "name": "Matchlocks and the Imjin War",
+     "pin": [
+      129.05,
+      35.1
+     ],
+     "cam": {
+      "at": [
+       129.4,
+       34.9
+      ],
+      "dist": 0.36,
+      "tilt": 34,
+      "hd": -4
+     },
+     "captions": [
+      "In the fourth lunar month of 1592, Japanese forces invaded Joseon.",
+      "They carried matchlocks that had crossed the sea 49 years before."
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "nagoya_busan",
+       "t": [
+        0.2,
+        5
+       ],
+       "n": 14,
+       "size": 52,
+       "gap": 26,
+       "icon": "junk",
+       "color": "crimson",
+       "line": "crimson",
+       "keep": false
+      }
+     ],
+     "latin": "BUSAN"
+    },
+    {
+     "year": 1595,
+     "label": "Texel",
+     "name": "The Dutch sail for the East Indies",
+     "pin": [
+      4.8,
+      53.05
+     ],
+     "cam": {
+      "at": [
+       24,
+       -13
+      ],
+      "dist": 2.3,
+      "tilt": 6,
+      "hd": 3,
+      "drift": [
+       52,
+       3,
+       0.98,
+       1,
+       0
+      ]
+     },
+     "captions": [
+      "On April 2, 1595, four Dutch ships left Texel.",
+      "A rival had appeared on Portugal’s spice route."
+     ],
+     "spread": [
+      {
+       "p": "ned",
+       "at": [
+        [
+         5.4,
+         52.4,
+         1.5
+        ]
+       ],
+       "t": 0.1
+      }
+     ],
+     "hubs": [
+      "banten"
+     ],
+     "names": [
+      "banten/b"
+     ],
+     "bgm": 3,
+     "w": 1.05,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "houtman",
+       "t": [
+        0.1,
+        8.4
+       ],
+       "n": 4,
+       "size": 58,
+       "icon": "galleon",
+       "width": 4
+      }
+     ],
+     "latin": "TEXEL"
+    },
+    {
+     "year": 1600,
+     "label": "Bungo",
+     "name": "The arrival of the Liefde",
+     "pin": [
+      131.8,
+      33.1
+     ],
+     "cam": {
+      "at": [
+       190,
+       4
+      ],
+      "dist": 2.0,
+      "tilt": 10,
+      "hd": -3,
+      "drift": [
+       -42,
+       22,
+       0.94,
+       2,
+       2
+      ]
+     },
+     "captions": [
+      "In April 1600, the Dutch ship Liefde reached Japan.",
+      "Of the expedition’s five ships, only the Liefde made it to Japan."
+     ],
+     "bgm": 3,
+     "w": 1.05,
+     "actors": [
+      {
+       "type": "voyage",
+       "lane": "liefde",
+       "t": [
+        -0.4,
+        7.4
+       ],
+       "n": 1,
+       "size": 80,
+       "icon": "galleon",
+       "width": 4.2
+      },
+      {
+       "type": "pulse",
+       "at": [
+        131.8,
+        33.1
+       ],
+       "t": [
+        7.2
+       ],
+       "n": 3,
+       "r": 190,
+       "d": 2.4
+      }
+     ],
+     "latin": "BUNGO"
+    },
+    {
+     "year": 1600,
+     "label": "London",
+     "name": "The English East India Company",
+     "pin": [
+      -0.12,
+      51.5
+     ],
+     "cam": {
+      "at": [
+       3,
+       46
+      ],
+      "dist": 0.92,
+      "tilt": 26,
+      "hd": 3
+     },
+     "captions": [
+      "In 1600, the English East India Company received its charter.",
+      "Competition at sea would now be a war of companies."
+     ],
+     "bgm": 4,
+     "actors": [
+      {
+       "type": "pulse",
+       "at": [
+        -0.12,
+        51.5
+       ],
+       "t": [
+        0.5
+       ],
+       "n": 3,
+       "r": 260,
+       "d": 2.4
+      },
+      {
+       "type": "trade",
+       "lanes": [
+        "houtman",
+        "drake_c",
+        "flota"
+       ],
+       "t": [
+        1.4,
+        9
+       ],
+       "n": 3,
+       "cargo": [
+        "spice",
+        "spice",
+        "silver"
+       ],
+       "size": 48
+      }
+     ],
+     "latin": "LONDON"
+    },
+    {
+     "year": 1600,
+     "pin": [
+      -20,
+      12
+     ],
+     "cam": {
+      "at": [
+       -20,
+       14
+      ],
+      "dist": 2.35,
+      "tilt": 6,
+      "hd": 0,
+      "drift": [
+       -150,
+       4,
+       1.04,
+       0,
+       0
+      ]
+     },
+     "captions": [
+      "By 1600, the sea routes had wrapped all the way around the globe.",
+      "Silver and spice, crops and disease all crossed the sea together.",
+      "The cost was paid by Indigenous peoples and Africans."
+     ],
+     "bgm": 5,
+     "w": 1.55,
+     "actors": [
+      {
+       "type": "trade",
+       "lanes": [
+        "potosi_road",
+        "arica_callao",
+        "panama_road",
+        "mexico_road"
+       ],
+       "t": [
+        0.1,
+        16
+       ],
+       "n": 0,
+       "cargo": "silver",
+       "width": 3.2,
+       "lanes_out": "film"
+      },
+      {
+       "type": "trade",
+       "lanes": [
+        "guam_philippines",
+        "mactan_tidore",
+        "atl_sanlucar",
+        "gama_out",
+        "malindi_calicut",
+        "goa_malacca",
+        "malacca_ternate",
+        "malacca_macau",
+        "macau_japan",
+        "macau_manila",
+        "galleon_w",
+        "urdaneta",
+        "callao_panama",
+        "portobelo_havana",
+        "cortes",
+        "flota",
+        "cabral",
+        "magellan_atl",
+        "strait",
+        "pacific_w",
+        "moluccas_atl",
+        "cabot",
+        "houtman",
+        "elmina_brazil",
+        "verde_cartagena",
+        "calicut_diu",
+        "diu_hormuz"
+       ],
+       "t": [
+        0.1,
+        16
+       ],
+       "n": 2,
+       "go": 0.22,
+       "cargo": [
+        "spice",
+        "spice",
+        "spice",
+        "spice",
+        "spice",
+        "spice",
+        "spice",
+        "spice",
+        "silver",
+        "silver",
+        "silver",
+        "spice",
+        "silver",
+        "silver",
+        "silver",
+        "silver",
+        "spice",
+        "spice",
+        "spice",
+        "spice",
+        "spice",
+        "spice",
+        "spice",
+        "steel",
+        "steel",
+        "spice",
+        "spice"
+       ],
+       "size": 40,
+       "width": 3.6,
+       "lanes_out": "film"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "end": {
+  "dur": 8.4,
+  "title": "The seas became one.",
+  "sub": "usannote.com · @usannote",
+  "camera": [
+   [
+    0,
+    -171,
+    18,
+    2.44,
+    6,
+    0
+   ],
+   [
+    8.4,
+    -214,
+    20,
+    2.9,
+    4,
+    0
+   ]
+  ]
+ },
+ "highlight": [
+  [
+   "hook",
+   0,
+   0,
+   4.6
+  ],
+  [
+   1,
+   1,
+   0,
+   4.8
+  ],
+  [
+   2,
+   5,
+   1.0,
+   8.6
+  ],
+  [
+   3,
+   2,
+   0.6,
+   8.0
+  ],
+  [
+   4,
+   3,
+   2.2,
+   8.8
+  ],
+  [
+   8,
+   5,
+   1.4,
+   8.2
+  ],
+  [
+   9,
+   5,
+   0.6,
+   11.6
+  ],
+  [
+   10,
+   5,
+   9.6,
+   14.5666667
+  ],
+  [
+   "end",
+   0,
+   0,
+   6.2333333
+  ]
+ ],
+ "highlight_fade_out_frames": 12,
+ "lanes": {
+  "ceuta": [
+   [
+    -9.6,
+    38.5
+   ],
+   [
+    -9.5,
+    37.0
+   ],
+   [
+    -8.2,
+    36.4
+   ],
+   [
+    -6.6,
+    35.98
+   ],
+   [
+    -5.7,
+    35.95
+   ],
+   [
+    -5.25,
+    35.97
+   ]
+  ],
+  "bojador": [
+   [
+    -9.6,
+    38.5
+   ],
+   [
+    -10.6,
+    34
+   ],
+   [
+    -12.2,
+    30.4
+   ],
+   [
+    -13.35,
+    28.35
+   ],
+   [
+    -14.7,
+    26.6
+   ],
+   [
+    -14.95,
+    25.9
+   ]
+  ],
+  "arguin_lagos": [
+   [
+    -17.6,
+    20.4
+   ],
+   [
+    -18.6,
+    24.5
+   ],
+   [
+    -19.2,
+    28.3
+   ],
+   [
+    -13.5,
+    33.5
+   ],
+   [
+    -9.6,
+    36.3
+   ],
+   [
+    -8.7,
+    36.9
+   ]
+  ],
+  "guinea": [
+   [
+    -9.6,
+    38.5
+   ],
+   [
+    -12.5,
+    33.5
+   ],
+   [
+    -19.2,
+    28.6
+   ],
+   [
+    -18.7,
+    22
+   ],
+   [
+    -18.7,
+    14.5
+   ],
+   [
+    -17.5,
+    9
+   ],
+   [
+    -13.7,
+    5.4
+   ],
+   [
+    -9.5,
+    3.5
+   ],
+   [
+    -5,
+    3.6
+   ],
+   [
+    -1.4,
+    4.6
+   ]
+  ],
+  "congo": [
+   [
+    -1.4,
+    4.6
+   ],
+   [
+    2,
+    3.8
+   ],
+   [
+    5.2,
+    2.4
+   ],
+   [
+    8.05,
+    0.6
+   ],
+   [
+    8.2,
+    -1.6
+   ],
+   [
+    10.3,
+    -4.6
+   ],
+   [
+    11.9,
+    -6.0
+   ]
+  ],
+  "cape": [
+   [
+    -9.6,
+    38.5
+   ],
+   [
+    -12.5,
+    33.5
+   ],
+   [
+    -19.2,
+    28.6
+   ],
+   [
+    -18.7,
+    22
+   ],
+   [
+    -18.7,
+    14.5
+   ],
+   [
+    -17.2,
+    9
+   ],
+   [
+    -13.5,
+    5
+   ],
+   [
+    -8,
+    2.8
+   ],
+   [
+    0,
+    1.2
+   ],
+   [
+    6,
+    -3
+   ],
+   [
+    9.4,
+    -9
+   ],
+   [
+    10.6,
+    -16
+   ],
+   [
+    12.4,
+    -23
+   ],
+   [
+    13.8,
+    -28
+   ],
+   [
+    15,
+    -32.5
+   ],
+   [
+    17.0,
+    -35.2
+   ],
+   [
+    20,
+    -36
+   ],
+   [
+    22.4,
+    -34.7
+   ]
+  ],
+  "gama_out": [
+   [
+    -9.6,
+    38.5
+   ],
+   [
+    -14,
+    33
+   ],
+   [
+    -19.4,
+    28
+   ],
+   [
+    -21.5,
+    19
+   ],
+   [
+    -21.4,
+    14
+   ],
+   [
+    -19.5,
+    8
+   ],
+   [
+    -18,
+    1
+   ],
+   [
+    -22,
+    -8
+   ],
+   [
+    -24,
+    -18
+   ],
+   [
+    -16,
+    -29
+   ],
+   [
+    0,
+    -34
+   ],
+   [
+    13.5,
+    -34.2
+   ],
+   [
+    18,
+    -35.9
+   ],
+   [
+    23,
+    -35.9
+   ],
+   [
+    28.8,
+    -33.8
+   ],
+   [
+    33,
+    -29
+   ],
+   [
+    36.8,
+    -23.2
+   ],
+   [
+    41.2,
+    -16
+   ],
+   [
+    41.4,
+    -11
+   ],
+   [
+    40.7,
+    -5.5
+   ],
+   [
+    40.5,
+    -3.5
+   ]
+  ],
+  "malindi_calicut": [
+   [
+    40.5,
+    -3.5
+   ],
+   [
+    46,
+    1.2
+   ],
+   [
+    54,
+    6.5
+   ],
+   [
+    64,
+    9.8
+   ],
+   [
+    71,
+    11
+   ],
+   [
+    75.4,
+    11.2
+   ]
+  ],
+  "calicut_diu": [
+   [
+    75.4,
+    11.2
+   ],
+   [
+    73.9,
+    14
+   ],
+   [
+    73.2,
+    15.6
+   ],
+   [
+    72.0,
+    18.5
+   ],
+   [
+    71.2,
+    20.3
+   ]
+  ],
+  "diu_hormuz": [
+   [
+    71.2,
+    20.3
+   ],
+   [
+    66,
+    22.5
+   ],
+   [
+    60.5,
+    24.6
+   ],
+   [
+    57.3,
+    25.6
+   ],
+   [
+    56.65,
+    26.7
+   ]
+  ],
+  "goa_malacca": [
+   [
+    73.2,
+    15.6
+   ],
+   [
+    74.3,
+    11.5
+   ],
+   [
+    76.2,
+    8.3
+   ],
+   [
+    77.6,
+    7.2
+   ],
+   [
+    79.8,
+    5.4
+   ],
+   [
+    82,
+    5.3
+   ],
+   [
+    88,
+    5.9
+   ],
+   [
+    94.6,
+    6.25
+   ],
+   [
+    97.6,
+    5.75
+   ],
+   [
+    99.8,
+    4.1
+   ],
+   [
+    101.2,
+    2.6
+   ],
+   [
+    102.1,
+    2.0
+   ]
+  ],
+  "malacca_banda": [
+   [
+    102.1,
+    2.0
+   ],
+   [
+    103.2,
+    1.35
+   ],
+   [
+    103.6,
+    1.16
+   ],
+   [
+    103.95,
+    1.215
+   ],
+   [
+    104.55,
+    1.36
+   ],
+   [
+    106.4,
+    -0.4
+   ],
+   [
+    108.9,
+    -2.7
+   ],
+   [
+    110.4,
+    -5.1
+   ],
+   [
+    112.6,
+    -6.15
+   ],
+   [
+    114.8,
+    -6.4
+   ],
+   [
+    118,
+    -7.0
+   ],
+   [
+    122,
+    -7.1
+   ],
+   [
+    126.5,
+    -6.3
+   ],
+   [
+    129.6,
+    -4.8
+   ]
+  ],
+  "malacca_ternate": [
+   [
+    102.1,
+    2.0
+   ],
+   [
+    103.2,
+    1.35
+   ],
+   [
+    103.6,
+    1.16
+   ],
+   [
+    103.95,
+    1.215
+   ],
+   [
+    104.55,
+    1.36
+   ],
+   [
+    106.4,
+    -0.4
+   ],
+   [
+    108.9,
+    -2.7
+   ],
+   [
+    110.4,
+    -5.1
+   ],
+   [
+    112.6,
+    -6.15
+   ],
+   [
+    114.8,
+    -6.4
+   ],
+   [
+    118,
+    -7.0
+   ],
+   [
+    122,
+    -6.9
+   ],
+   [
+    125.2,
+    -4.6
+   ],
+   [
+    125.5,
+    -2.95
+   ],
+   [
+    126.75,
+    -2.45
+   ],
+   [
+    126.85,
+    -0.6
+   ],
+   [
+    127.05,
+    0.65
+   ]
+  ],
+  "malacca_macau": [
+   [
+    102.1,
+    2.0
+   ],
+   [
+    103.2,
+    1.35
+   ],
+   [
+    103.6,
+    1.16
+   ],
+   [
+    103.95,
+    1.215
+   ],
+   [
+    104.55,
+    1.36
+   ],
+   [
+    106,
+    4
+   ],
+   [
+    107.8,
+    7
+   ],
+   [
+    110.6,
+    12
+   ],
+   [
+    112,
+    17
+   ],
+   [
+    113.7,
+    21.6
+   ]
+  ],
+  "macau_japan": [
+   [
+    113.7,
+    21.6
+   ],
+   [
+    118.1,
+    22.9
+   ],
+   [
+    119.9,
+    24.7
+   ],
+   [
+    121.4,
+    26.0
+   ],
+   [
+    125.6,
+    29.6
+   ],
+   [
+    128.8,
+    32.1
+   ],
+   [
+    129.5,
+    32.6
+   ]
+  ],
+  "ningbo_tane": [
+   [
+    122.9,
+    29.8
+   ],
+   [
+    125.2,
+    29.2
+   ],
+   [
+    127.8,
+    29.9
+   ],
+   [
+    129.6,
+    30.9
+   ],
+   [
+    130.7,
+    30.6
+   ]
+  ],
+  "palos_gomera": [
+   [
+    -6.95,
+    36.95
+   ],
+   [
+    -8.5,
+    35
+   ],
+   [
+    -12.2,
+    31.6
+   ],
+   [
+    -16.2,
+    28.95
+   ],
+   [
+    -17.25,
+    28.45
+   ]
+  ],
+  "gomera_salvador": [
+   [
+    -17.25,
+    28.45
+   ],
+   [
+    -17.65,
+    28.25
+   ],
+   [
+    -25,
+    28
+   ],
+   [
+    -40,
+    27.9
+   ],
+   [
+    -55,
+    27
+   ],
+   [
+    -66,
+    25.3
+   ],
+   [
+    -74.1,
+    24.1
+   ]
+  ],
+  "columbus_home": [
+   [
+    -74.1,
+    24.1
+   ],
+   [
+    -73.75,
+    23.1
+   ],
+   [
+    -73.55,
+    21.9
+   ],
+   [
+    -72.5,
+    20.45
+   ],
+   [
+    -70.3,
+    20.6
+   ],
+   [
+    -66,
+    27
+   ],
+   [
+    -52,
+    34
+   ],
+   [
+    -38,
+    37
+   ],
+   [
+    -25.2,
+    36.2
+   ],
+   [
+    -15,
+    37.6
+   ],
+   [
+    -9.6,
+    36.6
+   ],
+   [
+    -6.95,
+    36.95
+   ]
+  ],
+  "columbus_second": [
+   [
+    -6.8,
+    36.3
+   ],
+   [
+    -9,
+    34
+   ],
+   [
+    -13,
+    30.9
+   ],
+   [
+    -16.4,
+    29.0
+   ],
+   [
+    -19.2,
+    27.4
+   ],
+   [
+    -30,
+    22.5
+   ],
+   [
+    -45,
+    18
+   ],
+   [
+    -58,
+    15.9
+   ],
+   [
+    -60.5,
+    15.85
+   ],
+   [
+    -62.2,
+    15.9
+   ],
+   [
+    -64.5,
+    17.2
+   ],
+   [
+    -67.6,
+    17.7
+   ],
+   [
+    -68.1,
+    18.9
+   ],
+   [
+    -69,
+    20.0
+   ],
+   [
+    -71,
+    20.2
+   ]
+  ],
+  "cabot": [
+   [
+    -4.4,
+    51.3
+   ],
+   [
+    -6.8,
+    50.9
+   ],
+   [
+    -11.5,
+    51
+   ],
+   [
+    -20,
+    52.2
+   ],
+   [
+    -35,
+    51.2
+   ],
+   [
+    -48,
+    49.6
+   ],
+   [
+    -52.5,
+    48.8
+   ]
+  ],
+  "cabral": [
+   [
+    -9.6,
+    38.5
+   ],
+   [
+    -14,
+    33
+   ],
+   [
+    -19.4,
+    28
+   ],
+   [
+    -21.5,
+    19
+   ],
+   [
+    -21.8,
+    14
+   ],
+   [
+    -24.5,
+    5
+   ],
+   [
+    -29.5,
+    -6
+   ],
+   [
+    -34,
+    -14
+   ],
+   [
+    -38.6,
+    -16.6
+   ]
+  ],
+  "magellan_atl": [
+   [
+    -6.7,
+    36.6
+   ],
+   [
+    -9.5,
+    34
+   ],
+   [
+    -13,
+    31.3
+   ],
+   [
+    -17.2,
+    29.4
+   ],
+   [
+    -19.4,
+    28.3
+   ],
+   [
+    -21.4,
+    18
+   ],
+   [
+    -20.5,
+    9
+   ],
+   [
+    -24.5,
+    1
+   ],
+   [
+    -32.3,
+    -7
+   ],
+   [
+    -35.8,
+    -14
+   ],
+   [
+    -38,
+    -20
+   ],
+   [
+    -42,
+    -24.4
+   ],
+   [
+    -47.4,
+    -28.6
+   ],
+   [
+    -52,
+    -34.8
+   ],
+   [
+    -60,
+    -41.6
+   ],
+   [
+    -64.4,
+    -47.5
+   ],
+   [
+    -67.3,
+    -51.4
+   ],
+   [
+    -68.1,
+    -52.45
+   ]
+  ],
+  "strait": [
+   [
+    -68.1,
+    -52.45
+   ],
+   [
+    -68.12,
+    -52.47
+   ],
+   [
+    -68.65,
+    -52.47
+   ],
+   [
+    -68.73,
+    -52.44
+   ],
+   [
+    -69.13,
+    -52.44
+   ],
+   [
+    -69.19,
+    -52.4
+   ],
+   [
+    -69.46,
+    -52.4
+   ],
+   [
+    -69.71,
+    -52.57
+   ],
+   [
+    -69.92,
+    -52.66
+   ],
+   [
+    -70.22,
+    -52.66
+   ],
+   [
+    -70.37,
+    -52.69
+   ],
+   [
+    -70.62,
+    -52.94
+   ],
+   [
+    -70.71,
+    -53.3
+   ],
+   [
+    -70.91,
+    -53.5
+   ],
+   [
+    -70.87,
+    -53.54
+   ],
+   [
+    -70.87,
+    -53.75
+   ],
+   [
+    -71.07,
+    -53.95
+   ],
+   [
+    -71.35,
+    -53.96
+   ],
+   [
+    -71.52,
+    -53.89
+   ],
+   [
+    -71.73,
+    -53.86
+   ],
+   [
+    -71.91,
+    -53.8
+   ],
+   [
+    -72.09,
+    -53.8
+   ],
+   [
+    -72.28,
+    -53.97
+   ],
+   [
+    -72.3,
+    -54.03
+   ],
+   [
+    -72.56,
+    -54.29
+   ],
+   [
+    -73.58,
+    -54.29
+   ],
+   [
+    -75.1,
+    -52.77
+   ],
+   [
+    -75.1,
+    -52.6
+   ]
+  ],
+  "pacific_w": [
+   [
+    -75.1,
+    -52.6
+   ],
+   [
+    -77.2,
+    -46
+   ],
+   [
+    -80,
+    -36
+   ],
+   [
+    -92,
+    -24
+   ],
+   [
+    -115,
+    -17
+   ],
+   [
+    -138,
+    -14
+   ],
+   [
+    -152,
+    -9.5
+   ],
+   [
+    -168,
+    0.8
+   ],
+   [
+    -182,
+    8
+   ],
+   [
+    -198,
+    12.4
+   ],
+   [
+    -215.0,
+    13.1
+   ]
+  ],
+  "guam_philippines": [
+   [
+    -215.0,
+    13.1
+   ],
+   [
+    -224,
+    11.6
+   ],
+   [
+    -234.0,
+    10.5
+   ]
+  ],
+  "mactan_tidore": [
+   [
+    126.0,
+    10.5
+   ],
+   [
+    125.85,
+    9.98
+   ],
+   [
+    125.72,
+    9.83
+   ],
+   [
+    124.95,
+    9.82
+   ],
+   [
+    124.47,
+    10.3
+   ],
+   [
+    124.12,
+    10.3
+   ],
+   [
+    123.75,
+    9.95
+   ],
+   [
+    123.7,
+    9.57
+   ],
+   [
+    123.4,
+    9.27
+   ],
+   [
+    123.37,
+    9.07
+   ],
+   [
+    123.08,
+    8.78
+   ],
+   [
+    122.65,
+    8.72
+   ],
+   [
+    121.9,
+    7.97
+   ],
+   [
+    121.9,
+    7.6
+   ],
+   [
+    121.58,
+    7.28
+   ],
+   [
+    121.58,
+    6.32
+   ],
+   [
+    122.45,
+    5.22
+   ],
+   [
+    127.03,
+    0.65
+   ]
+  ],
+  "panama_road": [
+   [
+    -79.45,
+    8.5
+   ],
+   [
+    -79.62,
+    9.1
+   ],
+   [
+    -79.7,
+    9.8
+   ]
+  ],
+  "mexico_road": [
+   [
+    -99.9,
+    16.5
+   ],
+   [
+    -99.5,
+    18.0
+   ],
+   [
+    -99.1,
+    19.4
+   ],
+   [
+    -97.6,
+    19.35
+   ],
+   [
+    -95.8,
+    19.3
+   ]
+  ],
+  "potosi_road": [
+   [
+    -65.75,
+    -19.6
+   ],
+   [
+    -68.4,
+    -18.7
+   ],
+   [
+    -70.45,
+    -18.5
+   ]
+  ],
+  "arica_callao": [
+   [
+    -70.45,
+    -18.5
+   ],
+   [
+    -72.6,
+    -18.0
+   ],
+   [
+    -75.9,
+    -15.9
+   ],
+   [
+    -77.5,
+    -12.2
+   ]
+  ],
+  "moluccas_atl": [
+   [
+    127.05,
+    0.65
+   ],
+   [
+    126.85,
+    -0.6
+   ],
+   [
+    126.75,
+    -2.45
+   ],
+   [
+    125.5,
+    -2.95
+   ],
+   [
+    125.2,
+    -5.5
+   ],
+   [
+    125.3,
+    -7.6
+   ],
+   [
+    125.36,
+    -8.3
+   ],
+   [
+    124.5,
+    -8.72
+   ],
+   [
+    123.3,
+    -9.0
+   ],
+   [
+    122.4,
+    -10.3
+   ],
+   [
+    120.5,
+    -13
+   ],
+   [
+    108,
+    -20.5
+   ],
+   [
+    90,
+    -29
+   ],
+   [
+    70,
+    -36
+   ],
+   [
+    50,
+    -38.4
+   ],
+   [
+    33,
+    -37
+   ],
+   [
+    20,
+    -36.8
+   ],
+   [
+    13.5,
+    -32
+   ],
+   [
+    6,
+    -22
+   ],
+   [
+    -5,
+    -10
+   ],
+   [
+    -16,
+    0
+   ],
+   [
+    -21.3,
+    11
+   ]
+  ],
+  "atl_sanlucar": [
+   [
+    -21.3,
+    11
+   ],
+   [
+    -21.6,
+    18.5
+   ],
+   [
+    -26,
+    27
+   ],
+   [
+    -26,
+    33
+   ],
+   [
+    -17,
+    36.9
+   ],
+   [
+    -9.6,
+    36.3
+   ],
+   [
+    -6.7,
+    36.6
+   ]
+  ],
+  "cortes": [
+   [
+    -82.4,
+    23.4
+   ],
+   [
+    -85.4,
+    22.4
+   ],
+   [
+    -88.5,
+    22.3
+   ],
+   [
+    -91.5,
+    21.5
+   ],
+   [
+    -94,
+    20.2
+   ],
+   [
+    -95.8,
+    19.3
+   ]
+  ],
+  "flota": [
+   [
+    -82.4,
+    23.4
+   ],
+   [
+    -80.6,
+    24.15
+   ],
+   [
+    -79.75,
+    25.4
+   ],
+   [
+    -79.6,
+    28
+   ],
+   [
+    -75,
+    31.5
+   ],
+   [
+    -60,
+    35.2
+   ],
+   [
+    -40,
+    36.6
+   ],
+   [
+    -30,
+    36.2
+   ],
+   [
+    -18,
+    36.8
+   ],
+   [
+    -9.6,
+    36.3
+   ],
+   [
+    -6.7,
+    36.6
+   ]
+  ],
+  "callao_panama": [
+   [
+    -77.5,
+    -12.2
+   ],
+   [
+    -80.2,
+    -9
+   ],
+   [
+    -81.9,
+    -5
+   ],
+   [
+    -81.6,
+    -1.5
+   ],
+   [
+    -80.3,
+    2
+   ],
+   [
+    -79.3,
+    6.0
+   ],
+   [
+    -79.45,
+    8.5
+   ]
+  ],
+  "portobelo_havana": [
+   [
+    -79.7,
+    9.8
+   ],
+   [
+    -79.6,
+    12.5
+   ],
+   [
+    -80.5,
+    16.4
+   ],
+   [
+    -83.5,
+    19
+   ],
+   [
+    -85.6,
+    21.6
+   ],
+   [
+    -84.8,
+    23
+   ],
+   [
+    -82.4,
+    23.4
+   ]
+  ],
+  "urdaneta": [
+   [
+    124.9,
+    12.85
+   ],
+   [
+    129,
+    17
+   ],
+   [
+    135,
+    27
+   ],
+   [
+    145,
+    36
+   ],
+   [
+    165,
+    39.5
+   ],
+   [
+    185,
+    40.2
+   ],
+   [
+    205,
+    40.4
+   ],
+   [
+    225,
+    39.2
+   ],
+   [
+    235,
+    36
+   ],
+   [
+    240,
+    31.4
+   ],
+   [
+    246,
+    24
+   ],
+   [
+    251,
+    19.3
+   ],
+   [
+    256,
+    17.2
+   ],
+   [
+    260.1,
+    16.5
+   ]
+  ],
+  "galleon_w": [
+   [
+    260.1,
+    16.5
+   ],
+   [
+    252,
+    14.5
+   ],
+   [
+    235,
+    12.5
+   ],
+   [
+    200,
+    13
+   ],
+   [
+    170,
+    13.4
+   ],
+   [
+    145,
+    12.9
+   ],
+   [
+    130,
+    13.1
+   ],
+   [
+    124.9,
+    12.85
+   ],
+   [
+    124.3,
+    12.66
+   ],
+   [
+    124.02,
+    12.5
+   ],
+   [
+    123.55,
+    12.82
+   ],
+   [
+    122.85,
+    13.0
+   ],
+   [
+    121.7,
+    13.3
+   ],
+   [
+    120.75,
+    13.65
+   ],
+   [
+    120.35,
+    14.2
+   ],
+   [
+    120.62,
+    14.42
+   ]
+  ],
+  "macau_manila": [
+   [
+    113.7,
+    21.6
+   ],
+   [
+    117,
+    18.5
+   ],
+   [
+    119.2,
+    15.6
+   ],
+   [
+    120.35,
+    14.2
+   ]
+  ],
+  "drake_a": [
+   [
+    -4.2,
+    50.2
+   ],
+   [
+    -6.5,
+    48.3
+   ],
+   [
+    -11,
+    43
+   ],
+   [
+    -13.5,
+    36
+   ],
+   [
+    -19.4,
+    28
+   ],
+   [
+    -21.5,
+    19
+   ],
+   [
+    -21,
+    9
+   ],
+   [
+    -25,
+    1
+   ],
+   [
+    -32.3,
+    -7
+   ],
+   [
+    -35.8,
+    -14
+   ],
+   [
+    -38,
+    -20
+   ],
+   [
+    -42,
+    -24.4
+   ],
+   [
+    -47.4,
+    -28.6
+   ],
+   [
+    -52,
+    -34.8
+   ],
+   [
+    -60,
+    -41.6
+   ],
+   [
+    -64.4,
+    -47.5
+   ],
+   [
+    -67.3,
+    -51.4
+   ],
+   [
+    -68.1,
+    -52.45
+   ]
+  ],
+  "drake_b": [
+   [
+    -75.1,
+    -52.6
+   ],
+   [
+    -76.9,
+    -46
+   ],
+   [
+    -74.8,
+    -35
+   ],
+   [
+    -72.3,
+    -22
+   ],
+   [
+    -78,
+    -12.8
+   ],
+   [
+    -82.2,
+    -5
+   ],
+   [
+    -86,
+    5
+   ],
+   [
+    -97,
+    13.5
+   ],
+   [
+    -106,
+    17.2
+   ],
+   [
+    -114.6,
+    24
+   ],
+   [
+    -118.6,
+    30.5
+   ],
+   [
+    -124,
+    37.7
+   ],
+   [
+    -130,
+    36
+   ],
+   [
+    -150,
+    24
+   ],
+   [
+    -180,
+    13
+   ],
+   [
+    -214,
+    9.0
+   ],
+   [
+    -229,
+    4
+   ],
+   [
+    -231.4,
+    3.1
+   ],
+   [
+    -233.2,
+    1.7
+   ],
+   [
+    -232.95,
+    0.65
+   ]
+  ],
+  "drake_c": [
+   [
+    -21.3,
+    11
+   ],
+   [
+    -21.6,
+    18.5
+   ],
+   [
+    -26,
+    27
+   ],
+   [
+    -25,
+    33
+   ],
+   [
+    -17,
+    41
+   ],
+   [
+    -9,
+    47.5
+   ],
+   [
+    -4.2,
+    50.2
+   ]
+  ],
+  "drake_cadiz": [
+   [
+    -4.2,
+    50.2
+   ],
+   [
+    -6.5,
+    48.3
+   ],
+   [
+    -10.5,
+    44
+   ],
+   [
+    -10.4,
+    38
+   ],
+   [
+    -9.3,
+    36.3
+   ],
+   [
+    -6.6,
+    36.35
+   ]
+  ],
+  "armada_out": [
+   [
+    -9.6,
+    38.5
+   ],
+   [
+    -10.2,
+    41
+   ],
+   [
+    -9.7,
+    43.7
+   ],
+   [
+    -7.8,
+    46
+   ],
+   [
+    -6.3,
+    48.8
+   ],
+   [
+    -4.5,
+    49.7
+   ],
+   [
+    -1.5,
+    50.1
+   ],
+   [
+    0.55,
+    50.48
+   ],
+   [
+    1.45,
+    50.92
+   ]
+  ],
+  "armada_home": [
+   [
+    1.45,
+    50.92
+   ],
+   [
+    1.95,
+    51.17
+   ],
+   [
+    2.4,
+    51.6
+   ],
+   [
+    3.2,
+    53.5
+   ],
+   [
+    1,
+    56.5
+   ],
+   [
+    -0.4,
+    58.9
+   ],
+   [
+    -1.9,
+    59.55
+   ],
+   [
+    -5.5,
+    60.1
+   ],
+   [
+    -10.8,
+    57.6
+   ],
+   [
+    -12.3,
+    53.8
+   ],
+   [
+    -12,
+    50
+   ],
+   [
+    -10,
+    46.2
+   ],
+   [
+    -5.5,
+    44.2
+   ],
+   [
+    -3.9,
+    43.65
+   ]
+  ],
+  "houtman": [
+   [
+    4.4,
+    53.0
+   ],
+   [
+    2.7,
+    51.9
+   ],
+   [
+    1.4,
+    50.92
+   ],
+   [
+    -1.5,
+    50.1
+   ],
+   [
+    -5.9,
+    48.9
+   ],
+   [
+    -10.5,
+    44
+   ],
+   [
+    -12.5,
+    38
+   ],
+   [
+    -15.6,
+    33.6
+   ],
+   [
+    -19.4,
+    28
+   ],
+   [
+    -21.5,
+    19
+   ],
+   [
+    -21.4,
+    14
+   ],
+   [
+    -19.5,
+    8
+   ],
+   [
+    -18,
+    1
+   ],
+   [
+    -22,
+    -8
+   ],
+   [
+    -24,
+    -18
+   ],
+   [
+    -16,
+    -29
+   ],
+   [
+    0,
+    -34.2
+   ],
+   [
+    14,
+    -35
+   ],
+   [
+    20,
+    -36.6
+   ],
+   [
+    30,
+    -35.2
+   ],
+   [
+    42,
+    -28
+   ],
+   [
+    50.5,
+    -25.8
+   ],
+   [
+    53,
+    -19
+   ],
+   [
+    60,
+    -14.5
+   ],
+   [
+    80,
+    -9
+   ],
+   [
+    98,
+    -7.6
+   ],
+   [
+    104.2,
+    -6.6
+   ],
+   [
+    105.6,
+    -5.9
+   ],
+   [
+    106.1,
+    -5.8
+   ]
+  ],
+  "liefde": [
+   [
+    -75.1,
+    -52.6
+   ],
+   [
+    -77.2,
+    -46
+   ],
+   [
+    -79,
+    -38
+   ],
+   [
+    -90,
+    -25
+   ],
+   [
+    -120,
+    -8.4
+   ],
+   [
+    -150,
+    2.5
+   ],
+   [
+    -180,
+    14
+   ],
+   [
+    -205,
+    22.5
+   ],
+   [
+    -221,
+    29
+   ],
+   [
+    -227.0,
+    32.2
+   ],
+   [
+    -227.8,
+    32.7
+   ]
+  ],
+  "elmina_brazil": [
+   [
+    -1.4,
+    4.6
+   ],
+   [
+    -9,
+    2
+   ],
+   [
+    -20,
+    -1.4
+   ],
+   [
+    -30,
+    -5.8
+   ],
+   [
+    -34.3,
+    -8.3
+   ]
+  ],
+  "verde_cartagena": [
+   [
+    -17.9,
+    14.4
+   ],
+   [
+    -35,
+    14
+   ],
+   [
+    -55,
+    13.7
+   ],
+   [
+    -61.05,
+    13.6
+   ],
+   [
+    -68,
+    13.6
+   ],
+   [
+    -73,
+    12.4
+   ],
+   [
+    -75.3,
+    10.9
+   ]
+  ],
+  "nagoya_busan": [
+   [
+    129.85,
+    33.62
+   ],
+   [
+    129.75,
+    34.25
+   ],
+   [
+    129.62,
+    34.8
+   ],
+   [
+    129.15,
+    35.02
+   ]
+  ]
+ }
+}
