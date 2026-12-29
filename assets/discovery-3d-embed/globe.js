@@ -1,0 +1,1282 @@
+/* ═══════════════════════════════════════════════════════════════════
+   대항해시대 2D ↔ 3D 지구본 — [2026-12-29] discovery-3d 박물관 다크 릴리프 엔진 합체판 (v2.0 · exploration-map.html 전용)
+   · 겉 UI(장면 설명·시대의 흐름·범례·단어집·연표·5개국어·자유배치·리사이즈)는 기존 그대로 — 2D 지도(#map) 무수정
+   · 3D 모드(#vs3d)만 discovery-3d.html 의 WebGL 3D 지구본 엔진으로 교체:
+       - 셰이더 묶음 = assets/discovery-3d-embed/discovery-shaders.js (discovery-3d.html 셰이더 원문 그대로)
+       - 레이마치 구체 + 해안 거리장(2048×1024 굽기) + 실측 기복 이미지(assets/discovery-3d-embed/relief.webp) + 기복 셰이딩 대륙면
+       - 장면별 영토(어두운 바탕 → 밝은 색 · 노이즈 도포 · 헤어라인 국경) + 분계선 + 황금 항로(코어·헤일로·흐르는 혜성 빛살)
+       - 황금 틀 출력: discovery-3d 와 같은 ACES×1.55 + sRGB(tone) 를 각 셰이더에서 직접 (별도 포스트 패스 없음)
+   · 완전 인터랙티브: 드래그 회전 · 휠/핀치 확대 · 장면 전환 시 카메라 비행 · 언어 전환 시 라벨·핀·aria 즉시 갱신(5개국어)
+   · 리사이즈: 같은 태스크에서 즉시 재렌더(paintNow) — 빈 프레임 0
+   · WebGL2 미지원 / webglcontextlost → 오류 없이 2D 자동 fallback (기존 규약 유지)
+   ═══════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+var root=document.documentElement, body=document.body;
+var mapbox=document.getElementById('mapbox');
+var svgMap=document.getElementById('map');
+var layer=document.getElementById('globeLayer');
+var canvas=document.getElementById('globeCanvas');
+var linksSvg=document.getElementById('globeLinks');
+var overlay=document.getElementById('globeOverlay');
+var statusEl=document.getElementById('globeStatus');
+var swEl=document.getElementById('viewSwitch');
+var btn2d=document.getElementById('vs2d');
+var btn3d=document.getElementById('vs3d');
+if(!mapbox||!svgMap||!layer||!canvas||!overlay||!swEl||!btn2d||!btn3d) return;
+var ROME=window.ROME, GEO=window.__EXP_GEO__, earcut=window.earcut;
+if(!ROME||!GEO||typeof earcut!=='function') return;
+var SCENES=ROME.SCENES||[], N=ROME.N||SCENES.length;
+
+var RAD=Math.PI/180;
+var FOV=30*RAD, FT=1/Math.tan(FOV/2);
+var LS_MODE='usannote_exploration_view_mode_v1';
+var NS='http://www.w3.org/2000/svg';
+
+/* ── 5개국어 문구 ── */
+var TXT={
+  ko:{swAria:'지도 보기 전환 — 2D 평면 또는 3D WebGL 지구본', noGL:'이 브라우저에서는 3D(WebGL)를 사용할 수 없어 2D 지도로 표시합니다.', lost:'3D 그래픽이 일시 중단되어 2D 지도로 자동 전환했습니다. 3D를 다시 누르면 재시도합니다.', retryFail:'3D 지구본을 다시 시작하지 못해 2D 지도로 표시합니다.', canvasAria:'대항해시대 3D 지구본 — 끌어서 회전, 휠·핀치로 확대·축소', pin:'핀'},
+  en:{swAria:'Map view switch — 2D flat map or 3D WebGL globe', noGL:'3D (WebGL) is not available in this browser, so the 2D map is shown.', lost:'3D graphics were interrupted, so the view switched to the 2D map automatically. Tap 3D again to retry.', retryFail:'Could not restart the 3D globe — showing the 2D map.', canvasAria:'Age of Discovery 3D globe — drag to rotate, wheel or pinch to zoom', pin:'pin'},
+  ja:{swAria:'地図表示の切替 — 2D平面または3D WebGL地球儀', noGL:'このブラウザでは3D(WebGL)を使えないため、2D地図で表示します。', lost:'3Dグラフィックが中断されたため、2D地図に自動で切り替えました。3Dをもう一度押すと再試行します。', retryFail:'3D地球儀を再開できなかったため、2D地図で表示します。', canvasAria:'大航海時代 3D地球儀 — ドラッグで回転、ホイール・ピンチで拡大縮小', pin:'ピン'},
+  'zh-TW':{swAria:'地圖檢視切換 — 2D平面或3D WebGL地球儀', noGL:'此瀏覽器無法使用3D(WebGL)，因此以2D地圖顯示。', lost:'3D圖形已中斷，已自動切換為2D地圖。再按3D即可重試。', retryFail:'無法重新啟動3D地球儀，改以2D地圖顯示。', canvasAria:'大航海時代 3D地球儀 — 拖曳旋轉，滾輪・雙指縮放', pin:'圖釘'},
+  'zh-CN':{swAria:'地图视图切换 — 2D平面或3D WebGL地球仪', noGL:'此浏览器无法使用3D(WebGL)，因此以2D地图显示。', lost:'3D图形已中断，已自动切换为2D地图。再按3D即可重试。', retryFail:'无法重新启动3D地球仪，改以2D地图显示。', canvasAria:'大航海时代 3D地球仪 — 拖动旋转，滚轮・双指缩放', pin:'图钉'}
+};
+function T(k){ var l=document.documentElement.getAttribute('lang')||'ko'; var d=TXT[l]||TXT.ko; return d[k]||TXT.ko[k]; }
+
+/* ── 상태 ── */
+var state={
+  mode:'2d', can3d:true, glDead:false, hasStencil:false, fallbackCount:0, fallbackReason:'', renderer:'',
+  lon:0, lat:0, dist:4.4, tlon:0, tlat:0, tdist:4.4,
+  cur:-1, W:0, H:0, dpr:1, dirty:true, overlayDirty:true,
+  raf:0, running:false, lastT:0,
+  pins:[], labels:[], obstacles:[], selId:null, dotD:24, dotR:12, pinFont:17, offScale:1,
+  pal:null, buf:null, sceneRegions:[],
+  time:0, animUntil:0, lastAnim:0, reduce:false, hasReliefImg:null, engine:'discovery-dark-relief', dbg:{}
+};
+var gl=null, canvasL=canvas;
+
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function norm3(v){ var l=Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2])||1; return [v[0]/l,v[1]/l,v[2]/l]; }
+function uvec(lon,lat){ var p=lat*RAD,l=lon*RAD,cp=Math.cos(p); return [cp*Math.sin(l), Math.sin(p), cp*Math.cos(l)]; }
+function slerpU(a,b,t){
+  var d=clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1), ang=Math.acos(d);
+  if(ang<1e-6) return [a[0],a[1],a[2]];
+  var s=Math.sin(ang), wa=Math.sin((1-t)*ang)/s, wb=Math.sin(t*ang)/s;
+  return [a[0]*wa+b[0]*wb, a[1]*wa+b[1]*wb, a[2]*wa+b[2]*wb];
+}
+function arcSamples(ll, stepDeg){
+  var out=[], i, k;
+  for(i=0;i<ll.length-1;i++){
+    var a=uvec(ll[i][0],ll[i][1]), b=uvec(ll[i+1][0],ll[i+1][1]);
+    var d=clamp(a[0]*b[0]+a[1]*b[1]+a[2]*b[2],-1,1), ang=Math.acos(d);
+    var n=Math.max(1, Math.ceil(ang/(stepDeg*RAD)));
+    var k0=(i===0)?0:1;
+    for(k=k0;k<=n;k++) out.push(norm3(slerpU(a,b,k/n)));
+  }
+  return out;
+}
+
+/* ═══ 1. 내장 지형 데이터 디코더 (zig-zag varint base64) ═══ */
+var A64='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
+var D64={}; (function(){ for(var i=0;i<64;i++) D64[A64.charAt(i)]=i; })();
+function decodeGeom(str){
+  var polys=[], rings=[], ring=[];
+  var val=0, shift=0, idx=0, lon=0, lat=0, n=str.length;
+  function endRing(){
+    if(ring.length>=6) rings.push(new Float64Array(ring));
+    ring=[]; idx=0; shift=0; val=0;
+  }
+  function endPoly(){
+    endRing();
+    if(rings.length){ polys.push(rings); rings=[]; }
+  }
+  for(var i=0;i<n;i++){
+    var ch=str.charAt(i);
+    if(ch===';'){ endRing(); continue; }
+    if(ch==='|'){ endPoly(); continue; }
+    var d=D64[ch]; if(d===undefined) continue;
+    val |= (d&31)<<shift; shift+=5;
+    if(!(d&32)){
+      var z=val; var v=(z>>>1) ^ -(z&1); val=0; shift=0;
+      if(idx===0){ lon=v; }
+      else if(idx===1){ lat=v; ring.push(lon*0.01, lat*0.01); }
+      else if((idx&1)===0){ lon+=v; }
+      else { lat+=v; ring.push(lon*0.01, lat*0.01); }
+      idx++;
+    }
+  }
+  endPoly();
+  return polys;
+}
+
+/* ═══ 2. CPU 지오메트리 (GL 없이 1회 생성 → 컨텍스트 재생성 때 재사용) ═══
+   [2026-12-29] 박물관 다크 릴리프 엔진(discovery-3d) 합체 — 모든 지오메트리는 discovery-3d 처럼 경위도(lon,lat) 2D 정점으로 만든다.
+   리본류(해안선·국경·분계선·항로)는 정점 8개 float: 중심(3) · 측면벡터*부호(3) · 부호(1) · 경로 진행률 s(1). */
+function F32W(){ this.buf=new Float32Array(8192); this.n=0; }
+F32W.prototype.need=function(k){ if(this.n+k>this.buf.length){ var nb=new Float32Array(Math.max(this.buf.length*2, this.n+k+64)); nb.set(this.buf.subarray(0,this.n)); this.buf=nb; } };
+F32W.prototype.vert=function(c,s,sg,sv){ this.need(8); var b=this.buf,n=this.n; b[n]=c[0]; b[n+1]=c[1]; b[n+2]=c[2]; b[n+3]=s[0]*sg; b[n+4]=s[1]*sg; b[n+5]=s[2]*sg; b[n+6]=sg; b[n+7]=sv||0; this.n=n+8; };
+F32W.prototype.out=function(){ return this.buf.subarray(0,this.n); };
+
+function RibAcc(){ this.w=new F32W(); }
+RibAcc.prototype.seg=function(C,S,P,i,j){
+  var w=this.w, ci=C[i], cj=C[j], si=S[i], sj=S[j], pi=P[i], pj=P[j];
+  w.vert(ci,si,1,pi); w.vert(ci,si,-1,pi); w.vert(cj,sj,1,pj);
+  w.vert(ci,si,-1,pi); w.vert(cj,sj,-1,pj); w.vert(cj,sj,1,pj);
+};
+RibAcc.prototype.strip=function(C,S,P,idx){ for(var k=0;k<idx.length-1;k++) this.seg(C,S,P,idx[k],idx[k+1]); };
+RibAcc.prototype.add=function(us, r, closed, dash){
+  /* 링·호의 인접 점 사이 각도가 2.5°를 넘으면 그 구간(대권)을 잘게 나눠
+     구면 위에서 현(chord)이 지구 표면 안으로 꺼지지 않게 한다 */
+  var ex=[], i0, n0=us.length, stepMax=2.5*RAD;
+  for(i0=0;i0<n0-(closed?0:1);i0++){
+    var a0=us[i0], b0=us[(i0+1)%n0];
+    ex.push(a0);
+    var d00=clamp(a0[0]*b0[0]+a0[1]*b0[1]+a0[2]*b0[2],-1,1), ang0=Math.acos(d00);
+    if(ang0>stepMax){
+      var sub=Math.ceil(ang0/stepMax);
+      for(var q0=1;q0<sub;q0++) ex.push(norm3(slerpU(a0,b0,q0/sub)));
+    }
+  }
+  if(!closed) ex.push(us[n0-1]);
+  us=ex;
+  var n=us.length; if(n<2) return;
+  var C=new Array(n), S=new Array(n), P=new Array(n), i, accL=0;
+  P[0]=0;
+  for(i=1;i<n;i++){
+    var dl=clamp(us[i-1][0]*us[i][0]+us[i-1][1]*us[i][1]+us[i-1][2]*us[i][2],-1,1);
+    accL+=Math.acos(dl); P[i]=accL;
+  }
+  var totL=accL||1;
+  for(i=0;i<n;i++) P[i]=P[i]/totL;
+  for(i=0;i<n;i++){
+    var u=us[i];
+    var up=closed?us[(i-1+n)%n]:us[i>0?i-1:i];
+    var un=closed?us[(i+1)%n]:us[i<n-1?i+1:i];
+    var tx=un[0]-up[0], ty=un[1]-up[1], tz=un[2]-up[2];
+    var sx=u[1]*tz-u[2]*ty, sy=u[2]*tx-u[0]*tz, sz=u[0]*ty-u[1]*tx;
+    var sl=Math.sqrt(sx*sx+sy*sy+sz*sz)||1;
+    C[i]=[u[0]*r,u[1]*r,u[2]*r]; S[i]=[sx/sl,sy/sl,sz/sl];
+  }
+  var segs=n-1+(closed?1:0);
+  if(!dash){ for(i=0;i<segs;i++) this.seg(C,S,P,i,(i+1)%n); return; }
+  var onLen=dash[0], offLen=dash[1], period=onLen+offLen, ac=0, strip=null;
+  for(i=0;i<segs;i++){
+    var A=us[i], B=us[(i+1)%n];
+    var d=clamp(A[0]*B[0]+A[1]*B[1]+A[2]*B[2],-1,1), L=Math.acos(d);
+    var mid=ac+L/2, on=(mid%period)<onLen;
+    if(on){ if(!strip) strip=[i,(i+1)%n]; else strip.push((i+1)%n); }
+    else if(strip){ this.strip(C,S,P,strip); strip=null; }
+    ac+=L;
+  }
+  if(strip) this.strip(C,S,P,strip);
+};
+RibAcc.prototype.flush=function(){ return [this.w.out(), this.w.n/8]; };
+
+var CPU=null;
+function ringToU(ring){
+  var n=ring.length/2, us=new Array(n);
+  for(var i=0;i<n;i++) us[i]=uvec(ring[i*2], ring[i*2+1]);
+  return us;
+}
+/* 경위도 평면에서 earcut → 긴 변을 maxEdge 이하로 쪼개 구면(정점 셰이더 sph()) 위에서 매끈하게 —
+   discovery-3d.html 의 mesh() 와 같은 방식. 반환: [lon,lat, lon,lat, lon,lat, …] Float32Array */
+function triangulate2(rings, maxEdge){
+  var flat=[], holeIdx=[], ri, i, rg;
+  for(ri=0;ri<rings.length;ri++){
+    if(ri>0) holeIdx.push(flat.length/2);
+    rg=rings[ri];
+    for(i=0;i<rg.length;i+=2){ flat.push(rg[i], rg[i+1]); }
+  }
+  var tris=earcut(flat, holeIdx.length?holeIdx:null, 2);
+  var me=(maxEdge||3.0), stack=[], out=[], on=0;
+  for(i=0;i<tris.length;i+=3){
+    stack.push([flat[tris[i]*2], flat[tris[i]*2+1], flat[tris[i+1]*2], flat[tris[i+1]*2+1], flat[tris[i+2]*2], flat[tris[i+2]*2+1]]);
+    while(stack.length){
+      var t=stack.pop();
+      var d01=(t[0]-t[2])*(t[0]-t[2])+(t[1]-t[3])*(t[1]-t[3]);
+      var d12=(t[2]-t[4])*(t[2]-t[4])+(t[3]-t[5])*(t[3]-t[5]);
+      var d20=(t[4]-t[0])*(t[4]-t[0])+(t[5]-t[1])*(t[5]-t[1]);
+      var mx=Math.max(d01,d12,d20);
+      if(mx<=me*me){
+        out.push(t[0],t[1],t[2],t[3],t[4],t[5]); on+=6; continue;
+      }
+      var mxx, myy;
+      if(d01>=d12 && d01>=d20){ mxx=(t[0]+t[2])/2; myy=(t[1]+t[3])/2; stack.push([t[0],t[1],mxx,myy,t[4],t[5]]); stack.push([mxx,myy,t[2],t[3],t[4],t[5]]); }
+      else if(d12>=d20){ mxx=(t[2]+t[4])/2; myy=(t[3]+t[5])/2; stack.push([mxx,myy,t[4],t[5],t[0],t[1]]); stack.push([t[2],t[3],mxx,myy,t[0],t[1]]); }
+      else { mxx=(t[4]+t[0])/2; myy=(t[5]+t[1])/2; stack.push([mxx,myy,t[0],t[1],t[2],t[3]]); stack.push([t[4],t[5],mxx,myy,t[2],t[3]]); }
+    }
+  }
+  return new Float32Array(out);
+}
+function buildCPU(){
+  if(CPU) return CPU;
+  CPU={};
+  var land=decodeGeom(GEO.land), i, j, k, nm;
+  /* ── 육지 2D 메시 ── */
+  var chunks=[], total=0;
+  for(i=0;i<land.length;i++){
+    var tri=triangulate2(land[i], 3.0);
+    if(tri.length){ chunks.push(tri); total+=tri.length; }
+  }
+  var land2=new Float32Array(total), off=0;
+  for(i=0;i<chunks.length;i++){ land2.set(chunks[i], off); off+=chunks[i].length; }
+  CPU.land2=land2; CPU.landN=total/2;
+  /* ── 해안선 리본 ── */
+  var coast=new RibAcc();
+  for(i=0;i<land.length;i++){
+    var poly=land[i];
+    for(j=0;j<poly.length;j++) coast.add(ringToU(poly[j]), 1.0016, true, null);
+  }
+  CPU.coast=coast.flush();
+  /* ── 국가(지역) 메시 + 국경 리본 ── */
+  CPU.regions={};
+  for(nm in GEO.regions){
+    if(!Object.prototype.hasOwnProperty.call(GEO.regions,nm)) continue;
+    var rp=decodeGeom(GEO.regions[nm]);
+    var cks=[], tot=0;
+    for(i=0;i<rp.length;i++){
+      var t2=triangulate2(rp[i], 2.4);
+      if(t2.length){ cks.push(t2); tot+=t2.length; }
+    }
+    var f2=new Float32Array(tot); off=0;
+    for(i=0;i<cks.length;i++){ f2.set(cks[i], off); off+=cks[i].length; }
+    var bord=new RibAcc();
+    for(i=0;i<rp.length;i++) for(j=0;j<rp[i].length;j++) bord.add(ringToU(rp[i][j]), 1.0012, true, null);
+    var b1=bord.flush(), b2=null;
+    if(OTT2_NAMES[nm]){
+      var rb2=new RibAcc();
+      for(i=0;i<rp.length;i++) for(j=0;j<rp[i].length;j++) rb2.add(ringToU(rp[i][j]), 1.0012, true, [0.0075,0.0068]);
+      b2=rb2.flush();
+    }
+    CPU.regions[nm]={fill2:[f2, tot/2], border:b1, border2:b2};
+  }
+  /* ── 장면별 지역 목록 · 항로 · 분계선 ── */
+  CPU.sceneRegions=[]; CPU.arcs=[]; CPU.fronts=[];
+  var WPP_NOM=2*Math.tan(FOV/2)*3.5/500;
+  for(i=0;i<SCENES.length;i++){
+    var S=SCENES[i]||{};
+    var regs=S.regions||{}; var rl=[];
+    for(var rn in regs){ if(Object.prototype.hasOwnProperty.call(regs,rn)) rl.push({name:rn, key:regs[rn]}); }
+    CPU.sceneRegions.push(rl);
+
+    var arrows=S.arrows||[], al=[];
+    for(j=0;j<arrows.length;j++){
+      var a=arrows[j];
+      var us3=arcSamples(a.ll, 0.65);
+      var totL=0;
+      for(k=0;k<us3.length-1;k++){
+        var dd=clamp(us3[k][0]*us3[k+1][0]+us3[k][1]*us3[k+1][1]+us3[k][2]*us3[k+1][2],-1,1);
+        totL+=Math.acos(dd);
+      }
+      var dash=a.dash?[Math.max(0.012,totL*0.030), Math.max(0.008,totL*0.022)]:null;
+      var ra=new RibAcc(); ra.add(us3, 1.0032, false, dash);
+      /* 화살촉 */
+      var nU=us3.length, end=us3[nU-1], prev=us3[Math.max(0,nU-2)];
+      var tx=end[0]-prev[0], ty=end[1]-prev[1], tz=end[2]-prev[2];
+      var tl=Math.sqrt(tx*tx+ty*ty+tz*tz)||1; tx/=tl; ty/=tl; tz/=tl;
+      var sx=end[1]*tz-end[2]*ty, sy=end[2]*tx-end[0]*tz, sz=end[0]*ty-end[1]*tx;
+      var sl=Math.sqrt(sx*sx+sy*sy+sz*sz)||1; sx/=sl; sy/=sl; sz/=sl;
+      var aw=new F32W(), cen=[end[0]*1.0032,end[1]*1.0032,end[2]*1.0032];
+      var UVC=[[-3.6,-1.6],[3.6,-1.6],[0,8.6]], q, v;
+      for(q=0;q<3;q++){
+        v=UVC[q]; aw.need(11); var ab=aw.buf, an2=aw.n;
+        ab[an2]=cen[0];ab[an2+1]=cen[1];ab[an2+2]=cen[2];
+        ab[an2+3]=sx;ab[an2+4]=sy;ab[an2+5]=sz;
+        ab[an2+6]=tx;ab[an2+7]=ty;ab[an2+8]=tz;
+        ab[an2+9]=v[0];ab[an2+10]=v[1];
+        aw.n=an2+11;
+      }
+      al.push({ribbon:ra.flush(), heads:[aw.out(), 3], color:a.color||'por', dash:!!a.dash, flow:Math.max(1, Math.round(totL/1.1))});
+    }
+    CPU.arcs.push(al);
+
+    var fronts=S.fronts||[], fl=[];
+    for(j=0;j<fronts.length;j++){
+      var f=fronts[j];
+      var us4=arcSamples(f.ll, 0.6);
+      var style=FRONT_STYLE[f.kind]||FRONT_STYLE.tor;
+      var fa=new RibAcc();
+      fa.add(us4, 1.0014, false, style.dash?[style.dash[0]*WPP_NOM, style.dash[1]*WPP_NOM]:null);
+      fl.push({ribbon:fa.flush(), kind:f.kind||'tor'});
+    }
+    CPU.fronts.push(fl);
+  }
+  return CPU;
+}
+var OTT2_NAMES={Syria:1,Lebanon:1,Israel:1,Palestine:1,Jordan:1,Iraq:1,Egypt:1,Libya:1,Tunisia:1,Algeria:1};
+var FRONT_STYLE={
+  tor:{color:'demarc', alpha:0.95, w:2.1, dash:[9,6]},
+  sar:{color:'demarc', alpha:0.85, w:2.0, dash:[4,6]},
+  papal:{color:'white', alpha:0.5, w:1.4, dash:[2,6]}
+};
+/* 장면 국가 색 — 2D 범례(--por·--spa·--ott…) 색 계열을 discovery-3d 의 STATE(어두운 c0 → 밝은 c1, 헤어라인 line) 형식으로.
+   값은 discovery-3d 와 같은 선형 HDR 대역(출력 셰이더에서 tone() = ACES×1.55 + sRGB). */
+var REG_STATE={
+  por:   {c0:[.010,.085,.070], c1:[.075,.400,.320], mix:.42, alpha:.86, mottle:.34, line:[.52,.96,.82,.92], bw:1.5},
+  spa:   {c0:[.090,.058,.008], c1:[.360,.235,.032], mix:.44, alpha:.86, mottle:.34, line:[1.00,.80,.36,.92], bw:1.5},
+  ott:   {c0:[.110,.020,.014], c1:[.400,.115,.070], mix:.42, alpha:.88, mottle:.34, line:[1.00,.52,.42,.92], bw:1.5},
+  ott2:  {c0:[.060,.016,.012], c1:[.220,.070,.050], mix:.40, alpha:.58, mottle:.36, line:[1.00,.66,.58,.78], bw:1.2},
+  asia:  {c0:[.045,.028,.090], c1:[.185,.110,.340], mix:.42, alpha:.76, mottle:.34, line:[.80,.64,1.0,.86], bw:1.4},
+  silver:{c0:[.050,.060,.075], c1:[.240,.270,.320], mix:.45, alpha:.78, mottle:.30, line:[.88,.93,1.0,.82], bw:1.4},
+  demarc:{c0:[.080,.020,.045], c1:[.250,.070,.140], mix:.42, alpha:.68, mottle:.34, line:[1.00,.62,.86,.86], bw:1.3},
+  crop:  {c0:[.020,.075,.030], c1:[.100,.290,.120], mix:.42, alpha:.80, mottle:.34, line:[.52,.94,.64,.85], bw:1.3},
+  germ:  {c0:[.090,.020,.020], c1:[.320,.095,.085], mix:.42, alpha:.82, mottle:.34, line:[.96,.48,.44,.86], bw:1.4},
+  native:{c0:[.075,.055,.030], c1:[.250,.180,.095], mix:.42, alpha:.78, mottle:.34, line:[.88,.74,.54,.82], bw:1.3}
+};
+
+/* ═══ 3. WebGL — 박물관 다크 릴리프 엔진 (discovery-3d.html 셰이더 묶음 = assets/discovery-3d-embed/discovery-shaders.js) ═══ */
+var DSH=null;
+function detectWebGL(){
+  try{
+    var c=document.createElement('canvas'); c.width=c.height=1;
+    var g=c.getContext('webgl2');
+    return !!g;
+  }catch(e){ return false; }
+}
+/* 공용 GLSL 조각 */
+var GL_TONE=[
+'vec3 aces(vec3 x){return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.);}',
+'vec3 tone(vec3 c){c=aces(c*1.55);return mix(12.92*c,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c));}'].join('\n')+'\n';
+var GL_PROJ='vec4 proj(vec3 P){vec3 v=P-uE;return vec4(dot(v,uR)/uTan.x,dot(v,uU)/uTan.y,0.,dot(v,uF));}\n';
+var GL_RIB_VS='#version 300 es\nprecision highp float;precision highp int;\n'+
+'layout(location=0) in vec3 aC;layout(location=1) in vec3 aSide;layout(location=2) in float aSg;layout(location=3) in float aS;\n'+
+'uniform vec3 uE,uR,uU,uF;uniform vec2 uTan;uniform float uWidth;\n'+
+'out float vX;out float vS;out float vF;\n'+
+GL_PROJ+
+'void main(){vec3 g=aC+aSide*uWidth;vX=aSg;vS=aS;vF=dot(aC,uE)-1.;gl_Position=proj(g);}';
+/* 가는 헤어라인 (해안선·국경·분계선) — 색은 표시용 sRGB 그대로, 알파 블렌딩 */
+var GL_RLINE_FS='#version 300 es\nprecision highp float;precision highp int;\n'+
+'in float vX;in float vS;in float vF;\n'+
+'uniform vec3 uE;uniform vec4 uC;uniform float uPx;uniform float uDash;\n'+
+'out vec4 o;\n'+
+'void main(){if(vF<0.)discard;float f=smoothstep(0.,min(.30,(length(uE)-1.)*.9),vF);'+
+'float a=clamp(uPx*.5+.5-abs(vX),0.,1.)*f;'+
+'if(uDash>0.){float s=fract(vS*uDash);a*=smoothstep(0.,.08,s)*smoothstep(.62,.54,s);}'+
+'a*=uC.a;if(a<.004)discard;o=vec4(uC.rgb,a);}';
+/* 황금 항로 (discovery-3d lane: 코어 + 헤일로 + 따라 흐르는 혜성 빛살) — 가산 혼합 */
+var GL_LANE_FS='#version 300 es\nprecision highp float;precision highp int;\n'+GL_TONE+
+'in float vX;in float vS;in float vF;\n'+
+'uniform vec3 uE;uniform vec4 uC;uniform float uT,uFlow,uSp,uDash;\n'+
+'out vec4 o;\n'+
+'void main(){if(vF<0.)discard;float f=smoothstep(0.,min(.30,(length(uE)-1.)*.9),vF);'+
+'float x=abs(vX);float core=exp(-x*x*4.6),halo=.085*exp(-x*1.25);'+
+'if(uDash>0.){float s=fract(vS*uDash);core*=smoothstep(.0,.08,s)*smoothstep(.62,.54,s);halo*=smoothstep(.0,.08,s)*smoothstep(.62,.54,s);}'+
+'float ph=fract(vS*uFlow-uT*uSp);float cm=pow(ph,7.)*smoothstep(1.,.90,ph)*1.15;'+
+'vec3 k=uC.rgb*uC.rgb*(core*(.62+1.25*cm)+halo*(1.+1.9*cm));'+
+'k+=mix(uC.rgb,vec3(1.,.95,.82),.35)*exp(-x*x*(3.+6.*(1.-ph)))*cm*.85;'+
+'k*=uC.a*f;o=vec4(tone(k),1.0);}';
+/* 화살촉 — 가산 */
+var GL_ARROW_VS='#version 300 es\nprecision highp float;precision highp int;\n'+
+'layout(location=0) in vec3 aCenter;layout(location=1) in vec3 aSide;layout(location=2) in vec3 aFwd;layout(location=3) in vec2 aUV;\n'+
+'uniform vec3 uE,uR,uU,uF;uniform vec2 uTan;uniform float uWidth;\n'+
+'out vec2 vUV;out float vF;\n'+
+GL_PROJ+
+'void main(){vec3 g=aCenter+(aSide*aUV.x+aFwd*aUV.y)*uWidth;vUV=aUV;vF=dot(aCenter,uE)-1.;gl_Position=proj(g);}';
+var GL_ARROW_FS='#version 300 es\nprecision highp float;precision highp int;\n'+GL_TONE+
+'in vec2 vUV;in float vF;uniform vec3 uE;uniform vec4 uC;out vec4 o;\n'+
+'void main(){if(vF<0.)discard;float f=smoothstep(0.,min(.30,(length(uE)-1.)*.9),vF);'+
+'float hw=3.6*(8.6-vUV.y)/10.2;float a=smoothstep(1.,.62,abs(vUV.x)/max(hw,.02))*smoothstep(8.6,7.3,vUV.y);'+
+'vec3 k=uC.rgb*uC.rgb*a*1.05*uC.a*f;o=vec4(tone(k),1.0);}';
+/* 영토 채움 — discovery-3d terr 의 정적 버전(점화 파동·점령 전환 없음) */
+function D_TERR_VS(){ return DSH.HEAD+DSH.CAMU+'layout(location=0)in vec2 a;out vec2 vL;void main(){vL=a;gl_Position=proj(sph(a));}'; }
+function makeTerrFS(){
+  return DSH.HEAD+GL_TONE+DSH.CAMU+DSH.NOISE+DSH.REL+
+  'in vec2 vL;uniform vec4 uC0,uC1,uC2;uniform float uLit;out vec4 o;\n'+
+  'void main(){vec3 P=sph(vL);if(dot(P,uE)<1.)discard;'+
+  'float n=fbm(P*34.);float m=clamp(uC1.w+(n-.48)*uC2.x,0.,1.);vec3 k=mix(uC0.rgb,uC1.rgb,m);'+
+  'if(uC2.y>.5){float s=fract((vL.x*.78+vL.y)*2.2);k*=mix(.42,1.,smoothstep(.10,.16,abs(s-.5)));}'+
+  'vec2 rl=relief(vL,.80);float nv=max(dot(P,normalize(uE-P)),0.);'+
+  'k*=clamp(rl.x,.42,1.8)*mix(.35,1.,day(P))*mix(.55,1.08,smoothstep(0.,.75,nv));'+
+  'o=vec4(tone(k*uLit),uC0.a);}';
+}
+
+var PR=null, curP=null, emptyVAO=null, dynVAO=null, coastTex=null, relTex=null, RELK=0, RELB=[-180,-60,360,144], relImgLoading=false;
+var GLSL_COMPILE_LOG='';
+function compile(type, src, name){
+  var s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s);
+  if(!gl.getShaderParameter(s, gl.COMPILE_STATUS)){ var lg=gl.getShaderInfoLog(s); GLSL_COMPILE_LOG=(name||'')+': '+lg; throw new Error((name||'shader')+': '+lg); }
+  return s;
+}
+function program(vs, fs, name){
+  var p=gl.createProgram();
+  gl.attachShader(p, compile(gl.VERTEX_SHADER, vs, name+'.vs'));
+  gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs, name+'.fs'));
+  gl.linkProgram(p);
+  if(!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(name+' link: '+gl.getProgramInfoLog(p));
+  var u={}, n=gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for(var i=0;i<n;i++){ var f=gl.getActiveUniform(p,i); u[f.name.replace('[0]','')]=[gl.getUniformLocation(p,f.name), f.type]; }
+  return {p:p, u:u};
+}
+function use(k){ curP=PR[k]; gl.useProgram(curP.p); }
+function set(n, v){
+  var u=curP.u[n]; if(!u) return;
+  if(u[1]===gl.FLOAT) gl.uniform1f(u[0], v);
+  else if(u[1]===gl.FLOAT_VEC2) gl.uniform2fv(u[0], v);
+  else if(u[1]===gl.FLOAT_VEC3) gl.uniform3fv(u[0], v);
+  else if(u[1]===gl.FLOAT_VEC4) gl.uniform4fv(u[0], v);
+}
+function tex(n, t, unit){ var u=curP.u[n]; if(!u) return; gl.activeTexture(gl.TEXTURE0+unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(u[0], unit); }
+function mkTex(w,h,ifmt,ty){
+  var t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+  gl.texImage2D(gl.TEXTURE_2D,0,ifmt,w,h,0,gl.RGBA,ty,null);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); return t;
+}
+function mkTarget(w,h,ifmt,ty){ var t=mkTex(w,h,ifmt,ty), f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0); return {t:t,f:f,w:w,h:h}; }
+
+function patchSky(fs){
+  /* discovery-3d 셰이더 상수는 그대로 두고, 픽셀 각도(px)와 출력 인코딩(tone)만 우리 캔버스 크기·직행 캔버스 출력에 맞춘다 */
+  return DSH.HEAD+GL_TONE+fs.replace(DSH.HEAD,'')
+    .replace('float px=uTan.y*2./1080.;','float px=uTan.y*2./uPixH;')
+    .replace('uniform sampler2D uCoast;','uniform sampler2D uCoast;uniform float uPixH;')
+    .replace('o=vec4(col,1);}','o=vec4(tone(col),1);}');
+}
+function patchLand(fs){
+  return DSH.HEAD+GL_TONE+fs.replace(DSH.HEAD,'')
+    .replace('o=vec4(gy(k*rl.x*day(N)*mix(.45,1.1,smoothstep(0.,.8,nv))*uLit,0.),1);}','o=vec4(tone(gy(k*rl.x*day(N)*mix(.45,1.1,smoothstep(0.,.8,nv))*uLit,0.)),1);}');
+}
+
+function initGL(){
+  var opts={alpha:false, antialias:true, depth:false, stencil:false, premultipliedAlpha:false, preserveDrawingBuffer:false, powerPreference:'high-performance'};
+  var g=null;
+  try{ g=canvasL.getContext('webgl2', opts); }catch(e){ g=null; }
+  if(!g) return false;
+  gl=g; DSH=window.__USAN_DSH; if(!DSH||!DSH.SH) return false;
+  try{
+    var dbg=gl.getExtension('WEBGL_debug_renderer_info');
+    state.renderer=dbg?String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)):String(gl.getParameter(gl.RENDERER));
+  }catch(e){ state.renderer=''; }
+
+  var C=buildCPU();
+  PR={};
+  PR.sky=program(DSH.VQ, patchSky(DSH.SH.sky[1]), 'sky');
+  PR.land=program(DSH.SH.land[0], patchLand(DSH.SH.land[1]), 'land');
+  PR.terr=program(D_TERR_VS(), makeTerrFS(), 'terr');
+  PR.rline=program(GL_RIB_VS, GL_RLINE_FS, 'rline');
+  PR.lane=program(GL_RIB_VS, GL_LANE_FS, 'lane');
+  PR.arrow=program(GL_ARROW_VS, GL_ARROW_FS, 'arrow');
+  PR.flat2=program(DSH.SH.flat2[0], DSH.SH.flat2[1], 'flat2');
+  PR.blur=program(DSH.SH.blur[0], DSH.SH.blur[1], 'blur');
+  emptyVAO=gl.createVertexArray(); dynVAO=gl.createVertexArray();
+
+  /* ── 버퍼 ── */
+  var B={};
+  B.land2=makeBuf(C.land2, true);
+  B.coast=makeBuf(C.coast[0], true); B.coastN=C.coast[1];
+  B.regions={};
+  for(var nm in C.regions){
+    var rg=C.regions[nm];
+    B.regions[nm]={fill2:makeBuf(rg.fill2[0], true), fillN:rg.fill2[1],
+      border:makeBuf(rg.border[0], true), borderN:rg.border[1],
+      border2:rg.border2?makeBuf(rg.border2[0], true):null, border2N:rg.border2?rg.border2[1]:0};
+  }
+  B.arcs=[]; B.fronts=[];
+  var i, j, arr, o;
+  for(i=0;i<C.arcs.length;i++){
+    arr=C.arcs[i]; o=[];
+    for(j=0;j<arr.length;j++) o.push({ribbon:makeBuf(arr[j].ribbon[0], true), ribbonN:arr[j].ribbon[1], heads:makeBuf(arr[j].heads[0], true), color:arr[j].color, dash:arr[j].dash, flow:arr[j].flow});
+    B.arcs.push(o);
+  }
+  for(i=0;i<C.fronts.length;i++){
+    arr=C.fronts[i]; o=[];
+    for(j=0;j<arr.length;j++) o.push({ribbon:makeBuf(arr[j].ribbon[0], true), ribbonN:arr[j].ribbon[1], kind:arr[j].kind});
+    B.fronts.push(o);
+  }
+  state.buf=B;
+  state.sceneRegions=C.sceneRegions;
+
+  /* ── 해안 거리장 굽기: 육지를 2048×1024 로 래스터화 → 2단 가우시안 블러 (discovery-3d 와 동일한 방식) ── */
+  var hdr=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float'));
+  var IF=hdr?gl.RGBA16F:gl.RGBA8, TY=hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE;
+  var CW=2048, CH=1024;
+  var ca=[mkTarget(CW,CH,IF,TY), mkTarget(CW,CH,IF,TY), mkTarget(CW,CH,IF,TY), mkTarget(CW,CH,IF,TY)];
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+  gl.bindVertexArray(dynVAO);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, ca[0].f); gl.viewport(0,0,CW,CH);
+  gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+  use('flat2');
+  gl.bindBuffer(gl.ARRAY_BUFFER, B.land2);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.drawArrays(gl.TRIANGLES, 0, C.landN);
+  function blurInto(from, A, Bt, steps){
+    use('blur'); var s=from;
+    for(var k2=0;k2<steps.length;k2++){
+      var r=steps[k2];
+      gl.bindFramebuffer(gl.FRAMEBUFFER, Bt.f); tex('uX', s.t, 0); set('uD', [r/CW, 0]); gl.bindVertexArray(emptyVAO); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, A.f); tex('uX', Bt.t, 0); set('uD', [0, r/CH]); gl.drawArrays(gl.TRIANGLES, 0, 3); s=A;
+    }
+  }
+  blurInto(ca[0], ca[1], ca[3], [1, 1.4, 2]);
+  blurInto(ca[1], ca[2], ca[3], [2, 3, 4.5, 6]);
+  /* 합치기: R = 좁은 필드(ca[1]), G = 넓은 필드(ca[2]) — discovery-3d 와 같은 순서 */
+  gl.bindVertexArray(emptyVAO);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, ca[0].f);
+  use('blur'); gl.colorMask(true,false,false,true); tex('uX', ca[1].t, 0); set('uD', [0,0]); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.colorMask(false,true,false,false); tex('uX', ca[2].t, 0); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.colorMask(true,true,true,true);
+  coastTex=ca[0].t;
+  for(i=1;i<4;i++){ try{ gl.deleteFramebuffer(ca[i].f); gl.deleteTexture(ca[i].t); }catch(e){} }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  gl.bindVertexArray(null);
+  gl.clearColor(0,0,0,1);
+
+  /* ── 기복(relief) 텍스처 — discovery-geo 의 실측 지형 이미지를 꺼내 둔 assets/discovery-3d-embed/relief.webp ── */
+  relTex=mkTex(1,1,gl.RGBA8,gl.UNSIGNED_BYTE);
+  gl.bindTexture(gl.TEXTURE_2D, relTex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,128,46,0]));
+  RELK=0; RELB=[-180,-60,360,144];
+  loadRelief();
+  return true;
+}
+function loadRelief(){
+  if(relImgLoading) return;
+  relImgLoading=true;
+  var img=new Image();
+  img.onload=function(){
+    try{
+      if(!gl || !img||!img.width) return;
+      var t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      var af=gl.getExtension('EXT_texture_filter_anisotropic');
+      if(af) gl.texParameterf(gl.TEXTURE_2D, af.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+      relTex=t; RELK=1; RELB=[-180,-60,360,144];
+      state.dirty=true;
+    }catch(e){}
+  };
+  img.onerror=function(){ relImgLoading=false; };
+  img.src='assets/discovery-3d-embed/relief.webp';
+  state.hasReliefImg=img;
+}
+
+function makeBuf(arrOrView, isFloat){
+  var b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+  gl.bufferData(gl.ARRAY_BUFFER, isFloat?arrOrView:new Float32Array(arrOrView), gl.STATIC_DRAW);
+  return b;
+}
+function ensureGL(){
+  if(gl && !gl.isContextLost() && state.buf) return true;
+  if(!state.can3d) return false;
+  gl=null; state.buf=null; PR=null; coastTex=null; relTex=null; relImgLoading=false;
+  try{
+    if(!initGL()) return false;
+    state.glDead=false;
+    return true;
+  }catch(e){
+    try{ console.warn('[globe] init failed', e, GLSL_COMPILE_LOG); }catch(e2){}
+    gl=null; state.buf=null; PR=null;
+    return false;
+  }
+}
+
+/* 팔레트 */
+function parseColor(s){
+  if(!s) return null; s=String(s).trim();
+  if(s.charAt(0)==='#'){
+    if(s.length===4) s='#'+s[1]+s[1]+s[2]+s[2]+s[3]+s[3];
+    var n=parseInt(s.slice(1),16); return [((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255];
+  }
+  var m=s.match(/rgba?\(([^)]+)\)/);
+  if(m){ var p=m[1].split(','); return [parseFloat(p[0])/255, parseFloat(p[1])/255, parseFloat(p[2])/255]; }
+  return null;
+}
+function readPalette(){
+  var cs=getComputedStyle(document.documentElement);
+  var keys=['por','spa','ott','ott2','asia','silver','demarc','crop','germ','native','neutral','gold'];
+  var pal={}; keys.forEach(function(k){ pal[k]=parseColor(cs.getPropertyValue('--'+k))||[1,1,1]; });
+  state.pal=pal;
+}
+
+/* ═══ 4. 렌더 ═══ */
+function bindLand2(buf){
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+}
+function bindRib(buf){
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 32, 0);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 32, 12);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 32, 24);
+  gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 32, 28);
+}
+function bindArrow(buf){
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 44, 0);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 44, 12);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 44, 24);
+  gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 2, gl.FLOAT, false, 44, 36);
+}
+var _E=null,_R=null,_U=null,_F=null,_S=null,_TAN=null,_TIME=0;
+function camU(){
+  set('uE',_E); set('uR',_R); set('uU',_U); set('uF',_F); set('uS',_S); set('uTan',_TAN); set('uT',_TIME); set('uGy',[0,1,0,0]);
+}
+function render(){
+  if(!gl || !state.buf || !PR) return;
+  var W=state.W, H=state.H; if(W<8||H<8) return;
+  var dpr=state.dpr;
+  var cw=Math.max(2,Math.round(W*dpr)), ch=Math.max(2,Math.round(H*dpr));
+  if(canvasL.width!==cw||canvasL.height!==ch){ canvasL.width=cw; canvasL.height=ch; }
+  gl.viewport(0,0,cw,ch);
+  gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.disable(gl.STENCIL_TEST); gl.disable(gl.BLEND);
+  var B=state.buf, PAL=state.pal||{};
+  var aspect=W/H, dist=state.dist;
+  var Tv=uvec(state.lon,state.lat);
+  var E=[Tv[0]*dist, Tv[1]*dist, Tv[2]*dist];
+  var F=[-Tv[0],-Tv[1],-Tv[2]];
+  var R=[Math.cos(state.lon*RAD), 0, -Math.sin(state.lon*RAD)];
+  var U=[R[1]*F[2]-R[2]*F[1], R[2]*F[0]-R[0]*F[2], R[0]*F[1]-R[1]*F[0]];
+  var S=norm3([Tv[0]*.62 - R[0]*.80 + U[0]*.66, Tv[1]*.62 - R[1]*.80 + U[1]*.66, Tv[2]*.62 - R[2]*.80 + U[2]*.66]);
+  _E=E; _R=R; _U=U; _F=F; _S=S; _TAN=[aspect/FT, 1/FT]; _TIME=state.time||0;
+  var tsec=_TIME;
+  var wpp=2*Math.max(0.05,dist-1)/(FT*Math.max(1,H));   /* 화면 1px 에 해당하는 구면 위 세계 길이 */
+  state.wpp=wpp;
+  var i=state.cur, rl=(CPU && CPU.sceneRegions[i])||[];
+
+  gl.clearColor(0,0,0,1); gl.clear(gl.COLOR_BUFFER_BIT);
+
+  var DBG=state.dbg||{};
+  /* 1) 하늘 + 바다 (레이마치 구체 · 해안 거리장 · 별) */
+  if(!DBG.noSky){
+  gl.bindVertexArray(emptyVAO);
+  use('sky'); camU(); tex('uCoast', coastTex, 0); set('uLit',1); set('uGa',1); set('uSeaK',1.0); set('uPixH', ch);
+  var G=null; try{ var pn0=(SCENES[i]&&SCENES[i].pins&&SCENES[i].pins[0]); if(pn0&&pn0.ll) G=uvec(pn0.ll[0],pn0.ll[1]); }catch(e){}
+  set('uG', G||Tv);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  gl.bindVertexArray(dynVAO); if(DBG.noAll){ gl.bindVertexArray(null); return; }
+  /* 2) 대륙면 — discovery-3d land 셰이더 그대로 (기복 셰이딩 + 해안 어둡기 + 사막 톤) */
+  if(!DBG.noLand){
+  use('land'); camU(); tex('uRel', relTex, 0); tex('uCoast', coastTex, 1); set('uRB', RELB); set('uRK', RELK); set('uLit', 1);
+  bindLand2(B.land2); gl.drawArrays(gl.TRIANGLES, 0, CPU.landN);
+  }
+
+  /* 3) 장면 영토 — 어두운 바탕색 → 밝은 색, 노이즈 무늬, 기복 셰이딩 */
+  gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  use('terr'); camU(); tex('uRel', relTex, 0); set('uRB', RELB); set('uRK', RELK); set('uLit', 1);
+  var ri, rr, rb, st;
+  if(!DBG.noTerr) for(ri=0;ri<rl.length;ri++){
+    rr=rl[ri]; st=REG_STATE[rr.key]; rb=B.regions[rr.name];
+    if(!st || !rb || !rb.fillN) continue;
+    set('uC0',[st.c0[0],st.c0[1],st.c0[2],st.alpha]);
+    set('uC1',[st.c1[0],st.c1[1],st.c1[2],st.mix]);
+    set('uC2',[st.mottle, st.hatch?1:0, 0, 0]);
+    bindLand2(rb.fill2); gl.drawArrays(gl.TRIANGLES, 0, rb.fillN);
+  }
+  /* 3b) 국경 헤어라인 */
+  use('rline'); camU();
+  if(!DBG.noBorder) for(ri=0;ri<rl.length;ri++){
+    rr=rl[ri]; st=REG_STATE[rr.key]; rb=B.regions[rr.name];
+    if(!st || !rb) continue;
+    var useDash=(rr.key==='ott2' && rb.border2N);
+    var bn=useDash?rb.border2N:rb.borderN; if(!bn) continue;
+    set('uWidth', st.bw*wpp); set('uPx', st.bw); set('uDash', 0);
+    set('uC', st.line);
+    bindRib(useDash?rb.border2:rb.border); gl.drawArrays(gl.TRIANGLES, 0, bn);
+  }
+  /* 4) 해안선 — discovery-3d 의 따뜻한 흙빛 헤어라인 */
+  if(!DBG.noCoast){ set('uWidth', 1.15*wpp); set('uPx', 1.15); set('uDash', 0); set('uC', [.72,.64,.48,.62]);
+  bindRib(B.coast); gl.drawArrays(gl.TRIANGLES, 0, B.coastN); }
+
+  /* 5) 분계선(토르데시야스·사라고사·교황령) */
+  var fArr=(B.fronts&&B.fronts[i])||[];
+  for(var fi=0;fi<fArr.length;fi++){
+    var f=fArr[fi], fs=FRONT_STYLE[f.kind]||FRONT_STYLE.tor;
+    var fc2=(fs.color==='white')?[.96,.96,.96]:((PAL[fs.color]||[1,.56,.78]).map(function(v){return Math.min(1, v*1.06+.03);}));
+    set('uWidth', fs.w*wpp); set('uPx', fs.w); set('uDash', 0);
+    set('uC', [fc2[0],fc2[1],fc2[2], fs.alpha]);
+    bindRib(f.ribbon); gl.drawArrays(gl.TRIANGLES, 0, f.ribbonN);
+  }
+
+  /* 6) 항로 — discovery-3d lane(황금 코어+헤일로+흐르는 빛살) 가산 혼합 */
+  var aArr=(B.arcs&&B.arcs[i])||[];
+  if(aArr.length && !DBG.noArcs){
+    gl.blendFunc(gl.ONE, gl.ONE);
+    for(var ai=0;ai<aArr.length;ai++){
+      var ar=aArr[ai], ac=(PAL[ar.color]||[.95,.77,.42]).slice();
+      ac=[Math.min(1,ac[0]*1.05+.02), Math.min(1,ac[1]*1.05+.02), Math.min(1,ac[2]*1.05+.02)];
+      use('lane'); camU();
+      set('uC', [ac[0],ac[1],ac[2], 1.0]);
+      set('uFlow', ar.flow||1); set('uSp', 0.16); set('uDash', 0);
+      set('uWidth', (DBG.laneW||2.6)*wpp); set('uPx', 2.6);
+      if(!DBG.noLane){ bindRib(ar.ribbon); gl.drawArrays(gl.TRIANGLES, 0, ar.ribbonN); }
+      if(!DBG.noArrow){ use('arrow'); camU();
+      set('uC', [ac[0],ac[1],ac[2], 1.0]); set('uWidth', (DBG.arrowW||1.55)*wpp);
+      bindArrow(ar.heads); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    }
+    gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  }
+  gl.bindVertexArray(null);
+}
+
+/* ═══ 5. DOM 오버레이 (핀·라벨·충돌 회피) ═══ */
+function currentSelId(){
+  var s=document.querySelector('#pins .pin.sel'); return s?s.getAttribute('data-id'):null;
+}
+function pinWord(){ try{ return (ROME.ui && ROME.ui('pinWord')) || T('pin'); }catch(e){ return T('pin'); } }
+function pickPin(id){
+  state.selId=id; syncSelClasses();
+  var el=document.querySelector('#pins .pin[data-id="'+id+'"]');
+  if(el){
+    try{ el.dispatchEvent(new MouseEvent('click',{bubbles:true, cancelable:true, view:window})); }catch(e){}
+  }
+  state.dirty=true;
+}
+function syncSelClasses(){
+  state.pins.forEach(function(it){
+    var on=(it.id===state.selId);
+    it.dot.classList.toggle('sel', on);
+    it.el.classList.toggle('sel', on);
+  });
+}
+function computeObstacles(){
+  var mb=mapbox.getBoundingClientRect(), arr=[];
+  function add(el, pad){
+    if(!el) return;
+    var cs=getComputedStyle(el); if(cs.display==='none'||cs.visibility==='hidden') return;
+    var r=el.getBoundingClientRect(); if(r.width<2||r.height<2) return;
+    var x=r.left-mb.left-1, y=r.top-mb.top-1;
+    if(x+r.width<0||y+r.height<0||x>state.W||y>state.H) return;
+    arr.push({x:x-pad, y:y-pad, w:r.width+pad*2, h:r.height+pad*2});
+  }
+  add(swEl, 5);
+  add(document.getElementById('legend'), 4);
+  add(mapbox.querySelector('.wm'), 3);
+  add(mapbox.querySelector('.eraTag'), 4);
+  /* 최신 정본 통합: 지도 위에 떠 있는 공통 UX(#gvCap 자막 바·하단 토글 알약·연표 패널·단어집 패널)도 라벨이 피하도록 장애물에 넣는다 */
+  add(document.getElementById('gvCap'), 3);
+  add(document.getElementById('tgPill'), 3);
+  add(document.getElementById('timelinePanel'), 3);
+  add(document.getElementById('vocPanel'), 4);
+  add(document.getElementById('zoomGauge'), 3);
+  state.obstacles=arr;
+}
+function buildOverlay(i){
+  if(!overlay) return;
+  overlay.innerHTML='';
+  while(linksSvg.firstChild) linksSvg.removeChild(linksSvg.firstChild);
+  state.pins=[]; state.labels=[];
+  var S0=SCENES[i]||{};
+  var M=(ROME.scene?ROME.scene(i):S0)||S0;
+  var pw=pinWord();
+  (M.pins||[]).forEach(function(pn){
+    var dot=document.createElement('button');
+    dot.type='button'; dot.className='gpin'; dot.setAttribute('data-id',pn.id);
+    dot.style.setProperty('--fc','var(--'+pn.color+')');
+    dot.style.setProperty('--fct','var(--'+pn.color+'-t)');
+    var b=document.createElement('b'); b.textContent=String(pn.n); dot.appendChild(b);
+    dot.setAttribute('aria-label', pn.n+' '+pw+' — '+pn.short);
+    dot.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); pickPin(pn.id); });
+    overlay.appendChild(dot);
+    var el=document.createElement('button');
+    el.type='button'; el.className='gpin-lbl'; el.tabIndex=-1; el.setAttribute('aria-hidden','true'); el.textContent=pn.short;
+    el.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); pickPin(pn.id); });
+    overlay.appendChild(el);
+    var line=document.createElementNS(NS,'line'); line.setAttribute('class','glead'); line.style.display='none'; linksSvg.appendChild(line);
+    state.pins.push({id:pn.id, n:pn.n, ll:pn.ll, ldx:pn.ldx||0, ldy:pn.ldy||0, la:pn.la||'middle', dot:dot, el:el, line:line, w:0, h:0, vis:false, sx:0, sy:0});
+  });
+  /* 항로 라벨 */
+  var ag=document.querySelector('#arrows .arrows[data-scene="'+i+'"]');
+  (S0.arrows||[]).forEach(function(a, ai){
+    if(!a.label) return;
+    var txt=a.label;
+    if(ag){ var grp=ag.querySelectorAll('.arwgrp')[ai]; if(grp){ var t=grp.querySelector('.albl'); if(t) txt=t.textContent; } }
+    var el=document.createElement('div'); el.className='galbl'; el.textContent=txt;
+    el.style.color='var(--'+a.color+'-t)';
+    overlay.appendChild(el);
+    state.labels.push({kind:'albl', el:el, ll:[a.lx,a.ly], anchor:a.la||'middle', text:txt, base:15, w:0, h:0});
+  });
+  /* 분계선 라벨 */
+  var fg=document.querySelector('#fronts .fronts[data-scene="'+i+'"]');
+  var flbls=fg?Array.prototype.slice.call(fg.querySelectorAll('.flbl')):[];
+  var fi=0;
+  (S0.fronts||[]).forEach(function(f){
+    if(!f.label) return;
+    var txt=flbls[fi]?flbls[fi].textContent:f.label; fi++;
+    var el=document.createElement('div'); el.className='gflbl'; el.textContent=txt; overlay.appendChild(el);
+    state.labels.push({kind:'flbl', el:el, ll:[f.lx,f.ly], anchor:f.la||'middle', text:txt, base:15, w:0, h:0});
+  });
+  /* 국가·지역 라벨 — 2D SVG 라벨 레이어의 배치를 그대로 읽어 좌표(lon/lat)로 환산 */
+  var k=parseFloat(svgMap.style.getPropertyValue('--k'))||1;
+  (M.labels||[]).forEach(function(key){
+    var tl=document.querySelector('#labs .tlab[data-key="'+key+'"]');
+    if(!tl) return;
+    var sp=tl.children; if(!sp||!sp.length) return;
+    var x=parseFloat(sp[0].getAttribute('x')), y=parseFloat(sp[0].getAttribute('y'));
+    if(isNaN(x)||isNaN(y)) return;
+    var size=parseFloat(tl.getAttribute('data-fs'))||14;
+    var n=sp.length, lh=size*1.35*k*1.12, off=size*1.35*k*0.35;
+    var py=y-off+((n-1)/2)*lh;
+    var txt='';
+    for(var q=0;q<n;q++){ if(q) txt+='\n'; txt+=sp[q].textContent; }
+    if(!txt.trim()) return;
+    var el=document.createElement('div'); el.className='glab'; el.textContent=txt;
+    overlay.appendChild(el);
+    state.labels.push({kind:'lab', el:el, ll:[x/3-150, 62-py/3], anchor:'middle', text:txt, base:size, w:0, h:0});
+  });
+  /* 바다 이름 */
+  var seals=document.querySelectorAll('#map .sealabs .sealab');
+  Array.prototype.forEach.call(seals, function(t){
+    var x=parseFloat(t.getAttribute('x')), y=parseFloat(t.getAttribute('y'));
+    var size=parseFloat(t.getAttribute('data-size'))||11;
+    var txt=(t.textContent||'').trim(); if(!txt||isNaN(x)||isNaN(y)) return;
+    var el=document.createElement('div'); el.className='gsealab'; el.textContent=txt;
+    overlay.appendChild(el);
+    state.labels.push({kind:'seal', el:el, ll:[x/3-150, 62-y/3], anchor:'middle', text:txt, base:size, w:0, h:0});
+  });
+  state.labels.sort(function(a,b){
+    var pa=a.kind==='seal'?3:(a.kind==='lab'?2:1), pb=b.kind==='seal'?3:(b.kind==='lab'?2:1);
+    if(pa!==pb) return pa-pb;
+    return b.base-a.base;
+  });
+  state.selId=currentSelId();
+  layoutOverlay();
+  syncSelClasses();
+}
+function layoutOverlay(){
+  var W=state.W, H=state.H; if(W<8||H<8) return;
+  var sc=W/818;
+  var S0=SCENES[state.cur]||{}; var vbw=(S0.vb&&S0.vb[2])||960;
+  var zb=clamp(1+0.12*(960/vbw-1),1,1.3);
+  var dotD=Math.round(clamp(18, 23*Math.sqrt(sc)+2.5, 26));
+  var pinFont=Math.max(10.5, Math.min(18.5, 17*Math.pow(sc,0.62)*zb));
+  var alblFont=Math.max(10, Math.min(16.5, 15*Math.pow(sc,0.62)));
+  var offScale=Math.max(0.45, W/960*1.25)*zb;
+  state.dotD=dotD; state.dotR=dotD/2; state.pinFont=pinFont; state.offScale=offScale;
+  state.pins.forEach(function(it){
+    it.dot.style.setProperty('--d', dotD+'px');
+    it.dot.style.setProperty('--dn', Math.round(dotD*0.56)+'px');
+    it.el.style.fontSize=pinFont.toFixed(1)+'px';
+    it.el.style.display='block';
+    it.w=it.el.offsetWidth+4; it.h=it.el.offsetHeight+2;
+  });
+  state.labels.forEach(function(it){
+    var fs;
+    if(it.kind==='lab') fs=Math.max(10, Math.min(30, it.base*1.35*(W/960)*1.05));
+    else if(it.kind==='seal') fs=Math.max(8, Math.min(16, it.base*1.2*(W/960)));
+    else fs=alblFont;
+    it.el.style.fontSize=fs.toFixed(1)+'px';
+    it.el.style.display='block';
+    it.w=it.el.offsetWidth+4; it.h=it.el.offsetHeight+2;
+  });
+  computeObstacles();
+  state.overlayDirty=true;
+}
+var _placed=[];
+function updateOverlay(){
+  if(state.mode!=='3d') return;
+  var W=state.W, H=state.H; if(W<8||H<8) return;
+  var dist=state.dist;
+  var a=-(state.lon*RAD), b=state.lat*RAD, ca=Math.cos(a), sa=Math.sin(a), cb=Math.cos(b), sb=Math.sin(b);
+  var aspect=W/H, limb=1/dist;
+  function pr(lon,lat){
+    var u=uvec(lon,lat); var x=u[0],y=u[1],z=u[2];
+    var x1=ca*x+sa*z, z1=-sa*x+ca*z;
+    var y2=cb*y-sb*z1, z2=sb*y+cb*z1;
+    var w=dist-z2;
+    return {nx:(FT/aspect)*x1/w, ny:FT*y2/w, z2:z2, front:z2>limb+0.03 && w>0.05};
+  }
+  var placed=_placed; placed.length=0;
+  var obs=state.obstacles||[];
+  function inter(r,q){ return !(r.x+r.w<=q.x||q.x+q.w<=r.x||r.y+r.h<=q.y||q.y+q.h<=r.y); }
+  function blocked(r){ for(var q=0;q<obs.length;q++){ if(inter(r,obs[q])) return true; } for(var p=0;p<placed.length;p++){ if(inter(r,placed[p])) return true; } return false; }
+  function inside(r){ return r.x>=1 && r.y>=1 && r.x+r.w<=W-1 && r.y+r.h<=H-1; }
+  function show(el,on){ var d=on?'block':'none'; if(el.style.display!==d) el.style.display=d; }
+  var dotR=state.dotR||12;
+  /* 1) 핀 도트 */
+  state.pins.forEach(function(it){
+    var p=pr(it.ll[0], it.ll[1]);
+    var sx=(p.nx*0.5+0.5)*W, sy=(0.5-p.ny*0.5)*H;
+    var vis=p.front && sx>-dotR && sx<W+dotR && sy>-dotR && sy<H+dotR;
+    it.vis=vis; it.sx=sx; it.sy=sy;
+    if(vis){
+      show(it.dot,true);
+      it.dot.style.transform='translate3d('+Math.round(sx-dotR)+'px,'+Math.round(sy-dotR)+'px,0)';
+      placed.push({x:sx-dotR-1,y:sy-dotR-1,w:2*dotR+2,h:2*dotR+2});
+    } else {
+      show(it.dot,false); show(it.el,false);
+      if(it.line) it.line.style.display='none';
+    }
+  });
+  /* 2) 핀 라벨 (충돌 시 4방향 재배치 → 그래도 안 되면 라벨만 숨김) */
+  state.pins.forEach(function(it){
+    if(!it.vis || !it.w){ if(it.line) it.line.style.display='none'; if(it.vis) show(it.el,false); return; }
+    var off=state.offScale, ox=it.ldx*off, oy=it.ldy*off;
+    var la=it.la, flip=(la==='start')?'end':((la==='end')?'start':'middle');
+    var cand=[[ox,oy,la],[-ox,oy,flip],[ox,-oy,la],[-ox,-oy,flip],[0,-(it.h/2+dotR+7),'middle'],[0,(it.h/2+dotR+7),'middle']];
+    var ok=false, bx=0, by=0, ax=0, ay=0;
+    for(var c=0;c<cand.length;c++){
+      var dx=cand[c][0], dy=cand[c][1], an=cand[c][2];
+      ax=it.sx+dx; ay=it.sy+dy;
+      bx=(an==='start')?ax:((an==='end')?ax-it.w:ax-it.w/2);
+      by=ay-it.h/2;
+      var r={x:bx+1.5,y:by+1.5,w:it.w-3,h:it.h-3};
+      if(!inside(r)||blocked(r)) continue;
+      placed.push({x:bx+0.5,y:by+0.5,w:it.w-1,h:it.h-1});
+      ok=true; break;
+    }
+    if(ok){
+      show(it.el,true);
+      it.el.style.transform='translate3d('+bx.toFixed(1)+'px,'+by.toFixed(1)+'px,0)';
+      if(it.line){
+        it.line.style.display=''; it.line.setAttribute('x1',it.sx.toFixed(1)); it.line.setAttribute('y1',it.sy.toFixed(1));
+        it.line.setAttribute('x2',ax.toFixed(1)); it.line.setAttribute('y2',ay.toFixed(1));
+      }
+    } else {
+      show(it.el,false);
+      if(it.line) it.line.style.display='none';
+    }
+  });
+  /* 3) 나머지 라벨 */
+  state.labels.forEach(function(it){
+    var p=pr(it.ll[0], it.ll[1]);
+    if(!p.front || !it.w){ show(it.el,false); return; }
+    var sx=(p.nx*0.5+0.5)*W, sy=(0.5-p.ny*0.5)*H;
+    var an=it.anchor;
+    var bx=(an==='start')?sx:((an==='end')?sx-it.w:sx-it.w/2);
+    var by=sy-it.h/2;
+    var r={x:bx+1.5,y:by+1.5,w:it.w-3,h:it.h-3};
+    if(!inside(r)||blocked(r)){ show(it.el,false); return; }
+    placed.push(r);
+    show(it.el,true);
+    it.el.style.transform='translate3d('+bx.toFixed(1)+'px,'+by.toFixed(1)+'px,0)';
+  });
+}
+
+/* ═══ 6. 카메라·장면 포커스 ═══ */
+function sceneTarget(i){
+  var S=SCENES[i]||{}; var vb=S.vb||[0,0,960,360];
+  var lon=(vb[0]+vb[2]/2)/3-150, lat=62-(vb[1]+vb[3]/2)/3;
+  lat=clamp(lat,-72,72);
+  /* 전 세계 뷰(장면 4·6·7·8)는 한 화면에 반구만 보이므로, 핀을 가장 많이 담는 경도를 중심으로 잡는다 */
+  if(vb[2]>=900 && S.pins && S.pins.length){
+    var best=lon, bestCnt=-1, bestTie=1e9, cth=Math.cos(68*RAD);
+    for(var cc=-180; cc<180; cc+=2){
+      var cnt2=0;
+      for(var k=0;k<S.pins.length;k++){
+        var ua=uvec(cc,lat), ub=uvec(S.pins[k].ll[0], S.pins[k].ll[1]);
+        if(ua[0]*ub[0]+ua[1]*ub[1]+ua[2]*ub[2] > cth) cnt2++;
+      }
+      var tie=Math.abs(cc-lon);
+      if(cnt2>bestCnt || (cnt2===bestCnt && tie<bestTie)){ bestCnt=cnt2; best=cc; bestTie=tie; }
+    }
+    lon=best;
+  }
+  var aspect=(state.W&&state.H)?(state.W/state.H):1.636;
+  var hv=Math.min(89, vb[3]/6);
+  var hh=Math.min(89, (vb[2]/6)*Math.max(0.05, Math.cos(lat*RAD)));
+  var dv=Math.cos(hv*RAD)+FT*Math.sin(hv*RAD);
+  var dh=Math.cos(hh*RAD)+(FT/aspect)*Math.sin(hh*RAD);
+  var dist;
+  if(hv>=70) dist=4.4;
+  else dist=clamp(Math.max(dv,dh)*1.05, 1.55, 4.4);
+  return {lon:lon, lat:lat, dist:dist};
+}
+function focusScene(i, instant){
+  var t=sceneTarget(i), tl=t.lon;
+  while(tl-state.lon>180) tl-=360;
+  while(tl-state.lon<-180) tl+=360;
+  state.tlon=tl; state.tlat=t.lat; state.tdist=t.dist;
+  if(instant){ state.lon=tl; state.lat=t.lat; state.dist=t.dist; }
+  state.dirty=true;
+}
+
+/* ═══ 7. 입력 (마우스 드래그·휠 / 터치 1손가락 회전·2손가락 핀치) ═══ */
+function attachCanvas(){
+  /* 리스너는 레이어(#globeLayer)에 부착 — 핀 버튼 위에서도 드래그가 되고, 움직임 없는 탭은 핀 클릭으로 전달된다 */
+  var st={drag:false, id:null, x:0, y:0, dx0:0, dy0:0, moved:false, onBtn:false, pts:{}, pinch:null};
+  function cnt(){ var n=0; for(var k in st.pts) n++; return n; }
+  function pinchInfo(){ var xs=[],ys=[]; for(var k in st.pts){ xs.push(st.pts[k].x); ys.push(st.pts[k].y); } return {d:Math.hypot(xs[0]-xs[1], ys[0]-ys[1])}; }
+  layer.addEventListener('pointerdown', function(e){
+    if(state.mode!=='3d') return;
+    if(e.pointerType==='mouse' && e.button!==0) return;
+    st.pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var n=cnt();
+    if(n===1){
+      st.drag=true; st.id=e.pointerId; st.x=e.clientX; st.y=e.clientY; st.dx0=e.clientX; st.dy0=e.clientY;
+      st.moved=false; st.onBtn=!!(e.target && e.target.closest && e.target.closest('.gpin'));
+      st.pinch=null; canvasL.classList.add('dragging');
+      if(!st.onBtn){ try{ layer.setPointerCapture(e.pointerId); }catch(err){} if(e.cancelable) e.preventDefault(); }
+    } else {
+      st.drag=false; st.onBtn=false; st.moved=false; st.pinch=pinchInfo(); st.pinch.d0=state.tdist;
+      try{ layer.setPointerCapture(e.pointerId); }catch(err){}
+      if(e.cancelable) e.preventDefault();
+    }
+  });
+  layer.addEventListener('pointermove', function(e){
+    if(state.mode!=='3d') return;
+    if(!st.pts[e.pointerId]) return;
+    st.pts[e.pointerId]={x:e.clientX,y:e.clientY};
+    var n=cnt();
+    if(n>=2){
+      var pi=pinchInfo();
+      if(st.pinch && pi.d>1){ state.tdist=clamp(st.pinch.d0*st.pinch.d/pi.d, 1.35, 9); state.dirty=true; state.animUntil=((window.performance&&performance.now)?performance.now():Date.now())+4000; }
+      if(e.cancelable) e.preventDefault();
+      return;
+    }
+    if(st.drag && st.id===e.pointerId){
+      if(!st.moved){
+        if(Math.hypot(e.clientX-st.dx0, e.clientY-st.dy0) < 6) return;
+        st.moved=true;
+        try{ layer.setPointerCapture(e.pointerId); }catch(err){}
+      }
+      var dx=e.clientX-st.x, dy=e.clientY-st.y; st.x=e.clientX; st.y=e.clientY;
+      if(dx||dy){
+        var degPerPx=(FOV/RAD)/Math.max(1,state.H);
+        state.lon-=dx*degPerPx; state.tlon=state.lon;
+        state.lat=clamp(state.lat+dy*degPerPx,-85,85); state.tlat=state.lat;
+        state.dirty=true; state.animUntil=((window.performance&&performance.now)?performance.now():Date.now())+4000;
+      }
+      if(e.cancelable) e.preventDefault();
+    }
+  });
+  function up(e){
+    if(!st.pts[e.pointerId]) return;
+    delete st.pts[e.pointerId];
+    try{ layer.releasePointerCapture(e.pointerId); }catch(err){}
+    var n=cnt();
+    if(n===1){ for(var k in st.pts){ st.id=+k; st.x=st.pts[k].x; st.y=st.pts[k].y; st.dx0=st.x; st.dy0=st.y; } st.drag=true; st.pinch=null; }
+    else if(n===0){ st.drag=false; st.id=null; st.pinch=null; st.onBtn=false; st.moved=false; canvasL.classList.remove('dragging'); }
+    else { st.pinch=pinchInfo(); st.pinch.d0=state.tdist; }
+  }
+  layer.addEventListener('pointerup', up);
+  layer.addEventListener('pointercancel', up);
+  layer.addEventListener('wheel', function(e){
+    if(state.mode!=='3d') return;
+    e.preventDefault();
+    var dy=(e.deltaMode===1)?e.deltaY*16:e.deltaY;
+    state.tdist=clamp(state.tdist*Math.exp(dy*0.0011), 1.35, 9);
+    state.dirty=true; state.animUntil=((window.performance&&performance.now)?performance.now():Date.now())+4000;
+  }, {passive:false});
+  attachLost(canvasL);
+}
+function attachLost(c){
+  if(!c) return;
+  c.addEventListener('webglcontextlost', function(ev){
+    ev.preventDefault();
+    if(state.mode==='3d') failSafe('lost');
+    else { state.glDead=true; gl=null; state.buf=null; renewCanvas(); }
+  }, false);
+}
+function renewCanvas(){
+  var nc=document.createElement('canvas');
+  nc.id='globeCanvas'; nc.setAttribute('role','img'); nc.setAttribute('aria-label',T('canvasAria'));
+  nc.style.cssText='';
+  if(canvasL && canvasL.parentNode){ canvasL.parentNode.replaceChild(nc, canvasL); }
+  canvasL=nc; canvas=nc; state.glDead=false;
+  attachLost(nc);
+}
+
+
+/* ═══ 8. 루프 ═══ */
+function frame(ts){
+  if(state.mode!=='3d'){ state.running=false; return; }
+  state.raf=requestAnimationFrame(frame);
+  var dt=state.lastT?Math.min(60, ts-state.lastT):16; state.lastT=ts;
+  var k=1-Math.exp(-dt/120);
+  var dlon=state.tlon-state.lon, dlat=state.tlat-state.lat, dd=state.tdist-state.dist;
+  if(Math.abs(dlon)>0.015||Math.abs(dlat)>0.015||Math.abs(dd)>0.0004){
+    state.lon+=dlon*k; state.lat+=dlat*k; state.dist+=dd*k; state.dirty=true;
+  }
+  /* 박물관 지구본의 숨결 — 항로 혜성·바다 윤슬·별 반짝임. 진입/조작 직후 6초는 20fps, 그 뒤엔 1.5초에 한 장(배터리·발열 배려).
+     prefers-reduced-motion 이면 정지 화면(uT 고정). */
+  if(!state.reduce){
+    var nowMs=(window.performance&&performance.now)?performance.now():ts;
+    var busy=nowMs < (state.animUntil||0);
+    var gap=busy?48:1500;
+    if(ts - (state.lastAnim||0) >= gap){
+      state.lastAnim=ts; state.time=ts/1000; state.dirty=true;
+    }
+  }
+  if(state.overlayDirty){ state.overlayDirty=false; state.dirty=true; }
+  if(state.dirty){
+    state.dirty=false;
+    try{
+      var t0=(window.performance&&performance.now)?performance.now():0;
+      render(); updateOverlay();
+      if(t0){ var ms=performance.now()-t0; state.lastRenderMs=ms; state.maxRenderMs=Math.max(state.maxRenderMs||0, ms); state.renderCount=(state.renderCount||0)+1; }
+    }catch(e){ failSafe('error', e); }
+  }
+}
+function startLoop(){
+  if(state.running) return;
+  state.running=true; state.lastT=0; state.dirty=true;
+  state.raf=requestAnimationFrame(frame);
+}
+function stopLoop(){ state.running=false; if(state.raf) cancelAnimationFrame(state.raf); state.raf=0; }
+
+/* ═══ 9. 상태·표시·모드 전환 ═══ */
+var statusTimer=0;
+function showStatus(msg, ms){
+  if(!statusEl) return;
+  statusEl.textContent=msg; statusEl.classList.add('on');
+  clearTimeout(statusTimer);
+  if(ms) statusTimer=setTimeout(function(){ statusEl.classList.remove('on'); }, ms);
+}
+function syncButtons(){
+  var m3=(state.mode==='3d');
+  btn2d.classList.toggle('on', !m3); btn3d.classList.toggle('on', m3);
+  btn2d.setAttribute('aria-pressed', m3?'false':'true');
+  btn3d.setAttribute('aria-pressed', m3?'true':'false');
+  if(!state.can3d){ btn3d.classList.add('dis'); btn3d.setAttribute('aria-disabled','true'); }
+  else { btn3d.classList.remove('dis'); btn3d.removeAttribute('aria-disabled'); }
+}
+function resizeCanvas(){
+  var W=mapbox.clientWidth||0, H=mapbox.clientHeight||0;
+  var dpr=Math.min(window.devicePixelRatio||1, 2);
+  if(W===state.W && H===state.H && dpr===state.dpr) return false;
+  state.W=W; state.H=H; state.dpr=dpr;
+  /* [2026-12-29] 캔버스 버퍼(width/height) 초기화는 render() 안에서 곧바로 이어 그린다 —
+     여기서 먼저 지워 버리면 다음 rAF 까지 빈(어두운) 캔버스 프레임이 보여 지도가 깜빡인다 (실기기 영상 36415) */
+  state.overlayDirty=true;
+  return true;
+}
+/* [2026-12-29] 리사이즈 직후 같은 태스크에서 즉시 다시 그린다 — 빈 캔버스 프레임 0 (깜빡임 차단) */
+function paintNow(){
+  if(state.mode!=='3d' || !gl || !state.buf) return false;
+  try{
+    state.dirty=false; state.overlayDirty=false;
+    render(); updateOverlay();
+    return true;
+  }catch(e){ failSafe('error', e); return false; }
+}
+function failSafe(kind, err){
+  state.fallbackCount++;
+  state.fallbackReason=kind;
+  state.glDead=true;
+  if(kind==='error'){ try{ console.warn('[globe] render error', err); }catch(e){} }
+  gl=null; state.buf=null;
+  stopLoop();
+  if(state.mode==='3d'){
+    state.mode='2d';
+    root.classList.remove('globe-on');
+    syncButtons();
+    showStatus(T('lost'), 9000);
+    renewCanvas();
+  }
+}
+function setMode(m, user){
+  if(m!=='3d') m='2d';
+  if(m==='3d'){
+    if(!state.can3d){ showStatus(T('noGL'), 5000); return; }
+    if(!ensureGL()){
+      state.can3d=false;
+      m='2d';
+      showStatus(state.fallbackReason==='lost'?T('retryFail'):T('noGL'), 7000);
+    }
+  }
+  state.mode=m;
+  root.classList.toggle('globe-on', m==='3d');
+  syncButtons();
+  if(m==='3d'){
+    resizeCanvas();
+    state.cur=ROME.cur();
+    state.sceneRegions=(CPU&&CPU.sceneRegions)||[];
+    focusScene(state.cur, true);
+    buildOverlay(state.cur);
+    state.animUntil=((window.performance&&performance.now)?performance.now():Date.now())+6000;
+    state.lastAnim=0;
+    startLoop();
+    paintNow(); /* [2026-12-29] 3D 진입 직후 첫 프레임 즉시 렌더 — 빈 프레임 방지 */
+    if(user && statusEl){ clearTimeout(statusTimer); statusEl.classList.remove('on'); }
+    if(user && state.fallbackCount>0 && state.fallbackReason==='lost'){ state.fallbackReason=''; }
+  } else {
+    stopLoop();
+    state.lastT=0;
+  }
+  if(user){ try{ localStorage.setItem(LS_MODE, m); }catch(e){} }
+  updateAria();
+}
+function updateAria(){
+  swEl.setAttribute('aria-label', T('swAria'));
+  btn2d.setAttribute('aria-label', '2D — '+T('swAria'));
+  btn3d.setAttribute('aria-label', '3D WebGL — '+T('swAria'));
+  if(canvasL) canvasL.setAttribute('aria-label', T('canvasAria'));
+}
+
+/* ═══ 10. 환경 감지·기본값·초기화 ═══ */
+function envInfo(){
+  var ua=navigator.userAgent||'';
+  var inApp=/KAKAOTALK|KAKAO|NAVER\(inapp|NAVER\s*inapp|DaumApps|Instagram|FBAN|FBAV|Line\/|MicroMessenger|WebView|; wv\)|Whale\/|inapp/i.test(ua);
+  var mobile=/Android|iPhone|iPad|iPod|IEMobile|Opera Mini|Mobile|Mobi/i.test(ua) || !!(navigator.userAgentData && navigator.userAgentData.mobile);
+  if(/Macintosh/.test(ua) && navigator.maxTouchPoints>1) mobile=true;
+  try{ if(window.matchMedia && matchMedia('(pointer:coarse)').matches && !window.matchMedia('(pointer:fine)').matches) mobile=true; }catch(e){}
+  return {mobile:mobile, inApp:inApp};
+}
+function boot(){
+  readPalette();
+  try{ state.reduce=!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ state.reduce=false; }
+  state.can3d=detectWebGL();
+  var saved=null; try{ saved=localStorage.getItem(LS_MODE); }catch(e){}
+  var env=envInfo();
+  var pref=(saved==='3d'||saved==='2d')?saved:((env.mobile||env.inApp)?'2d':'3d');
+  state.savedMode=saved; state.env=env;
+  if(!state.can3d && pref==='3d'){ state.fallbackReason='nogl'; }
+  setMode((pref==='3d'&&state.can3d)?'3d':'2d', false);
+  if(!state.can3d) showStatus(T('noGL'), 9000);
+
+  btn2d.addEventListener('click', function(){ if(state.mode!=='2d') setMode('2d', true); else { try{ localStorage.setItem(LS_MODE,'2d'); }catch(e){} } });
+  btn3d.addEventListener('click', function(){ if(state.mode!=='3d') setMode('3d', true); else { try{ localStorage.setItem(LS_MODE,'3d'); }catch(e){} } });
+
+  attachCanvas();
+
+  document.addEventListener('exp:scene', function(ev){
+    var i=(ev.detail&&typeof ev.detail.i==='number')?ev.detail.i:ROME.cur();
+    state.cur=i;
+    if(state.mode==='3d'){ focusScene(i, false); buildOverlay(i); state.dirty=true; state.animUntil=((window.performance&&performance.now)?performance.now():Date.now())+6000; }
+  });
+  /* SVG 라벨·핀 텍스트(언어 전환 등)가 바뀌면 오버레이 재구성 */
+  var tObs=0;
+  function onSvgChange(){
+    if(state.mode!=='3d') return;
+    clearTimeout(tObs);
+    tObs=setTimeout(function(){ if(state.mode!=='3d') return; buildOverlay(ROME.cur()); state.dirty=true; }, 30);
+  }
+  if(window.MutationObserver){
+    try{
+      var mo=new MutationObserver(onSvgChange);
+      ['labs','pins','arrows','fronts'].forEach(function(id){ var g=document.getElementById(id); if(g) mo.observe(g,{attributes:true, childList:true, characterData:true, subtree:true}); });
+      var sl=document.querySelector('#map .sealabs'); if(sl) mo.observe(sl,{attributes:true, childList:true, characterData:true, subtree:true});
+      var selMo=new MutationObserver(function(){ if(state.mode!=='3d') return; var s=currentSelId(); if(s!==state.selId){ state.selId=s; syncSelClasses(); state.dirty=true; } });
+      var pinsG=document.getElementById('pins'); if(pinsG) selMo.observe(pinsG,{attributes:true, attributeFilter:['class'], subtree:true});
+      new MutationObserver(function(){ updateAria(); if(state.mode==='3d'){ buildOverlay(ROME.cur()); state.dirty=true; } }).observe(root,{attributes:true, attributeFilter:['lang']});
+    }catch(e){}
+  }
+  function onResize(){
+    var changed=resizeCanvas();
+    if(state.mode!=='3d') return;
+    if(!changed) return;                       /* 같은 크기 — 중복 렌더 없음 */
+    layoutOverlay();
+    state.dirty=true;
+    paintNow();                                /* [2026-12-29] 같은 태스크에서 즉시 재렌더 — 지도 깜빡임 0 */
+  }
+  window.addEventListener('resize', onResize);
+  window.addEventListener('orientationchange', function(){ setTimeout(onResize,150); });
+  if(window.ResizeObserver){ try{ new ResizeObserver(onResize).observe(mapbox); }catch(e){} }
+  updateAria();
+}
+
+window.EXPLORATION_GLOBE={
+  version:'1.0',
+  mode:function(){ return state.mode; },
+  setMode:function(m){ setMode(m, true); },
+  state:function(){
+    var saved=null; try{ saved=localStorage.getItem(LS_MODE); }catch(e){}
+    var st=state;
+    return {mode:st.mode, can3d:st.can3d, glDead:st.glDead, hasStencil:st.hasStencil, fallbackCount:st.fallbackCount, fallbackReason:st.fallbackReason,
+      renderer:st.renderer, saved:saved, env:st.env||null, W:st.W, H:st.H, dpr:st.dpr, engine:st.engine, relief:RELK, time:+(st.time||0).toFixed(2), wpp:+(st.wpp||0).toFixed(6),
+      view:{lon:+st.lon.toFixed(2), lat:+st.lat.toFixed(2), dist:+st.dist.toFixed(3)},
+      target:{lon:+st.tlon.toFixed(2), lat:+st.tlat.toFixed(2), dist:+st.tdist.toFixed(3)},
+      pins:st.pins.length, labels:st.labels.length, visiblePins:(function(){var n=0; st.pins.forEach(function(p){ if(p.vis) n++; }); return n;})(),
+      scene:st.cur, gl:!!(gl && !gl.isContextLost()), lastRenderMs:+(st.lastRenderMs||0).toFixed(1), maxRenderMs:+(st.maxRenderMs||0).toFixed(1), renderCount:st.renderCount||0};
+  },
+  dbg:function(o){ if(!state.dbg) state.dbg={}; for(var k in o) state.dbg[k]=o[k]; state.dirty=true; return state.dbg; },
+  loseContext:function(){ if(gl){ var e=gl.getExtension('WEBGL_lose_context'); if(e){ e.loseContext(); return true; } } return false; },
+  _dbg:function(){ if(!CPU||!state.buf) return null; var regs={}, k; for(k in CPU.regions) regs[k]=[CPU.regions[k].fill2[1], CPU.regions[k].border[1]]; return {landN:CPU.landN, coastN:CPU.coast[1], nRegions:Object.keys(regs).length, sceneRegions:CPU.sceneRegions.map(function(r){return r.length;}), arcs:CPU.arcs.map(function(a){return a.length;}), fronts:CPU.fronts.map(function(a){return a.length;}), relief:RELK, coastTex:!!coastTex}}
+};
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
