@@ -2862,9 +2862,10 @@ html footer#astraFooter{
   border:0; border-top:1px solid rgba(244,201,93,.36); color:#E9EEF6; font-family:var(--sans); font-size:12px; text-align:left;
 }
 html footer#astraFooter canvas.ft-rain-cv{
-  position:absolute; right:0; top:4px; width:132px; height:124px; display:block; opacity:1; pointer-events:none; z-index:0;
-  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0), #000 14%, #000 100%);
-  mask-image:linear-gradient(180deg, rgba(0,0,0,0), #000 14%, #000 100%);
+  /* 2026-12-29 밤: 우측 132×124 구석 → 푸터 가로 전폭(width:100%) 전체에 은은한 0·1 비 (본문·로고 뒤 z-index:0) */
+  position:absolute; left:0; right:0; top:0; width:100%; height:100%; display:block; opacity:1; pointer-events:none; z-index:0;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0, #000 22px, #000 100%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0, #000 22px, #000 100%);
 }
 html footer#astraFooter .ft-in{ position:relative; z-index:1; max-width:980px; margin:0 auto; padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px)); }
 html footer#astraFooter .ft-brand{ display:flex; align-items:center; gap:11px; }
@@ -3318,6 +3319,55 @@ html[data-theme="navy"][data-lang="ko"] body .card.acc.c34{ padding-left:11px!im
 @media (min-width:900px){
   html[data-lang="ko"] body .card.acc.c34{ grid-template-columns:112px minmax(0,1fr); column-gap:14px; }
   html[data-lang="ko"] body .card.acc.c34 > .c34-thumb{ width:112px; height:84px; border-radius:13px; }
+}
+</style>
+<style id="usan-card-ctrl-1229d">
+/* ═══════════════════════════════════════════════════════════════════════════
+   2026-12-29 밤 d (index.html only) — 메인 카드 우측 컨트롤 · 상단 캡슐 3줄 일직선 통일
+   · 전체 폭 96 → 114 (≤380 114 · ≥640 123) — 상단 [☆ | 필터 | 연표] 캡슐(var(--rc-w))과 같은 폭
+   · 연도 칩 + 하단 [도표 | ▶ | 열기] 바(3칸 정확히 3등분 1:1:1 = repeat(3, var(--rc-ko-u))) 우측 끝선 = 카드 우측 끝선 = 캡슐 우측 끝선
+     (비네이비 테마 우측 패딩 12/13 → 0 + 1px 테두리 안쪽까지 -1px 밀착 → dR=0.0px)
+   · 하단 바 높이 26 → 31 (≤380 30 · ≥640 32) · 아이콘 확대 (간트 15→21 · ▶ 14→20 / ≤380 19·18 / ≥640 25·24)
+   BC 표기·썸네일 84×63/112×84·5px 좌측 바·카드 높이·EN/JA/ZH 기존 그대로
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{ --rc-ko:114px; --rc-ko-h:31px; --rc-ico-g:21px; --rc-ico-p:20px; }
+:root{ --rc-ko-u:calc(var(--rc-ko) / 3); }
+@media (max-width:380px){ :root{ --rc-ko:114px; --rc-ko-h:30px; --rc-ico-g:19px; --rc-ico-p:18px; } }
+@media (min-width:640px){ :root{ --rc-ko:123px; --rc-ko-h:32px; --rc-ico-g:25px; --rc-ico-p:24px; } }
+/* 상단 [☆ | 필터 | 연표] 캡슐(--rc-w)도 한국어에서는 --rc-ko 와 같은 폭 → 위·아래 3줄 폭 1:1 일치
+   · ☆·연표 버튼이 좁아지지 않게 가운데 '필터' 칸을 40px(≥640 48px)로 살짝 줄여 좌우 버튼을 35px 확보 */
+html[data-lang="ko"]{ --rc-w:var(--rc-ko); --rc-filter:40px; }
+@media (min-width:640px){ html[data-lang="ko"]{ --rc-filter:48px; } }
+
+/* ① 카드 우측 패딩 최소화 — 비네이비 테마(라이트·다크·핑크·오렌지) 우측 12/13 → 0px,
+      1px 테두리 안쪽까지 -1px 밀어 칩·바 우측 끝선을 캡슐·카드 외곽선(372/342/394/1112)에 정확히 맞춤 */
+html[data-lang="ko"]:not([data-theme="navy"]) body .card.acc.c34{ padding-right:0!important; }
+html[data-lang="ko"]:not([data-theme="navy"]) body .card.acc.c34 .c34-head .meta{ margin-right:-1px!important; }
+html[data-lang="ko"]:not([data-theme="navy"]) body .card.acc.c34 .c34-sub{ margin-right:-1px!important; max-width:calc(100% + 1px)!important; }
+
+/* ② 하단 3칸 = 정확히 3등분 (1:1:1) — 위 연도 칩과 같은 폭 var(--rc-ko) */
+html[data-lang="ko"] body .card.acc.c34 .c34-sub{
+  grid-template-columns:minmax(0,1fr) repeat(3, var(--rc-ko-u))!important;
+}
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .acc-more,
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-3d,
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{
+  width:var(--rc-ko-u)!important; min-width:var(--rc-ko-u)!important; max-width:var(--rc-ko-u)!important;
+}
+/* ③ 하단 바 높이 확대 (26 → 31 / ≤380 30 / ≥640 32) */
+html[data-lang="ko"] body .card.acc.c34 .c34-sub{ height:var(--rc-ko-h)!important; min-height:var(--rc-ko-h)!important; }
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .acc-more,
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-3d,
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ height:var(--rc-ko-h)!important; min-height:var(--rc-ko-h)!important; }
+/* ④ 아이콘 확대 — 도표(4색 간트) 21px · ▶ 재생 20px (≤380 19·18 / ≥640 25·24) */
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .acc-more .tl-mini{ width:var(--rc-ico-g)!important; height:calc(var(--rc-ico-g) * 20 / 28)!important; }
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-3d .vid-play{ width:var(--rc-ico-p)!important; height:var(--rc-ico-p)!important; }
+/* ⑤ 열기 — 1줄 가운데 (font-size 11.5px · 3등분 칸 안에 여유) */
+html[data-lang="ko"] body .card.acc.c34 .c34-sub .c34-open{ font-size:11.5px; }
+/* ≤380 — 바 30px가 썸네일 57px 안에 정확히 들어가도록 위 여백 3→1px · 제목 줄 간격 6→4px (제목 잘림 0) */
+@media (max-width:380px){
+  html[data-lang="ko"] body .card.acc.c34 .c34-sub{ margin-top:1px!important; }
+  html[data-lang="ko"] body .card.acc.c34 .c34-head{ gap:4px!important; }
 }
 </style>
 </head>
@@ -9291,7 +9341,8 @@ html[data-theme="navy"][data-lang="ko"] body .card.acc.c34{ padding-left:11px!im
   var BAND_CFG = {
     hdr: { id:'hdr', pool:7, speed:[27, 41], gap:[0.18, 1.05], fs:[9.5, 13.0], alpha:[0.18, 0.38], tail:[13, 24], seed:11.3 },
     /* 2026-12-29: 푸터 우측 정적 0·1 격자 → 자연 0·1 비 — 가독성 보호용 opacity 0.14~0.20 */
-    ftr: { id:'ftr', pool:4, speed:[19, 31], gap:[0.60, 1.70], fs:[8.8, 12.2], alpha:[0.14, 0.20], tail:[10, 20], seed:57.9 }
+    /* 2026-12-29 밤: 푸터 캔버스를 전폭(100%×100%)으로 확장 — 면적당 방울 간격은 지금 느낌 그대로(≈12,500px²/1방울 · 속도·alpha 0.14~0.20·꼬리 그대로) 두고 넓어진 만큼만 슬롯(pool)을 자동 확장 */
+    ftr: { id:'ftr', pool:4, areaPerDrop:12500, maxPool:36, speed:[19, 31], gap:[0.60, 1.70], fs:[8.8, 12.2], alpha:[0.14, 0.20], tail:[10, 20], seed:57.9 }
   };
 
   function buildSlots(item){
@@ -9299,7 +9350,9 @@ html[data-theme="navy"][data-lang="ko"] body .card.acc.c34{ padding-left:11px!im
     item.slots = [];
     item.slotsW = W; item.slotsH = H;
     if (!(W > 0) || !(H > 0)) return;
-    for (var i=0;i<cfg.pool;i++){
+    var pool = cfg.pool;
+    if (cfg.areaPerDrop) pool = Math.max(cfg.pool, Math.min(cfg.maxPool || 60, Math.round((W * H) / cfg.areaPerDrop)));
+    for (var i=0;i<pool;i++){
       var sp = cfg.speed[0] + (cfg.speed[1]-cfg.speed[0])*rnd(cfg.seed + i*7.13 + 1.7);
       var gap = cfg.gap[0] + (cfg.gap[1]-cfg.gap[0])*rnd(cfg.seed + i*5.37 + 9.1);
       var dur = (H + 8) / sp;                          // 위(−8px) → 하단 경계선까지 낙하 시간
