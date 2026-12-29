@@ -2730,8 +2730,8 @@ html .astra-hero .hero-media{ position:relative; height:186px; background:#07101
 html .astra-hero .hero-media img,
 html .astra-hero .hero-media video{
   display:block; position:absolute; inset:0; width:100%; height:100%;
-  object-fit:cover; object-position:center 22%; border:0;
-  filter:brightness(1.18) contrast(1.06) saturate(1.12);
+  object-fit:cover; object-position:center 20%; border:0;
+  filter:brightness(1.18) contrast(1.06) saturate(1.14);
 }
 html .astra-hero .hero-media img{ z-index:0; }
 html .astra-hero .hero-media video{ z-index:1; }
@@ -2743,17 +2743,8 @@ html .astra-hero .hero-media::after{
 @media (prefers-reduced-motion: reduce){
   html .astra-hero .hero-media video{ display:none !important; }
 }
-/* 모바일(폰)에서는 16:9 원본이 히어로 박스에 거의 그대로 들어와 영상에 박힌 연도·자막이 헤드라인과 겹침
-   → 상단 고정 크롭(scale)으로 하단 자막 밴드를 잘라내고, 하단 스크림을 조금 더 단단히 — 상단 지구본은 그대로 밝게 */
-@media (max-width:479px){
-  html .astra-hero .hero-media img,
-  html .astra-hero .hero-media video{ transform:scale(1.5); transform-origin:42% 0; }
-}
-/* 태블릿·데스크톱(히어로 220~300px 높이)에서도 원본 하단 34% 밴드(연도+자막)가 프레임에 남지 않도록 상단 고정 1.12 크롭 */
-@media (min-width:480px) and (max-width:720px), (min-width:900px){
-  html .astra-hero .hero-media img,
-  html .astra-hero .hero-media video{ transform:scale(1.12); transform-origin:50% 0; }
-}
+/* 2026-12-29 2차: 히어로 전용 1600 황금 뱃길 클립은 글자 0개(연도·자막·도시명·워터마크 없음) → 자막 밴드를 잘라내던
+   확대 크롭(scale 1.5 / 1.12) 제거, 자연스러운 object-fit:cover · object-position:center 20% 그대로 사용 */
 @media (max-width:600px){
   html .astra-hero .hero-media::after{
     background:linear-gradient(180deg, rgba(12,27,49,0) 0%, rgba(12,27,49,0) 54%, rgba(12,27,49,.20) 66%, rgba(12,27,49,.60) 78%, rgba(12,27,49,.93) 90%, #0C1B31 100%);
@@ -3307,7 +3298,7 @@ html .card.acc.c34 .c34-sub > .c34-open{ line-height: 1; white-space: nowrap; }
   <section class="astra-hero" id="astraHero" aria-label="에디터 추천 지도">
     <div class="hero-media">
       <img src="./assets/hero-discovery.jpg" width="890" height="500" alt="대항해시대 3D 지구본 — 1600년, 세계를 잇는 대서양·태평양 항로" decoding="async" fetchpriority="high">
-      <video class="hero-vid" id="heroVid" autoplay muted loop playsinline preload="metadata" poster="./assets/hero-discovery.jpg" disablepictureinpicture aria-hidden="true" tabindex="-1" src="./assets/previews/exploration-map.mp4"></video>
+      <video class="hero-vid" id="heroVid" autoplay muted loop playsinline preload="metadata" poster="./assets/hero-discovery.jpg" disablepictureinpicture aria-hidden="true" tabindex="-1" src="./assets/hero-discovery-golden.mp4"></video>
       <span class="hero-badge"><i aria-hidden="true"></i><span data-astra="badge">에디터 추천 · 최신 인터랙티브</span></span>
     </div>
     <div class="hero-body">
@@ -9678,8 +9669,8 @@ html .card.acc.c34 .c34-sub > .c34-open{ line-height: 1; white-space: nowrap; }
     tick();
   }
 
-  /* ── 🎞 2026-12-29: 히어로 무음 3D 하이라이트 영상(exploration-map.mp4) 자동재생 컨트롤러 ──
-     · muted/loop/playsinline 무음 반복 재생 · playbackRate 1.0× (차분한 배속)
+  /* ── 🎞 2026-12-29: 히어로 무음 3D 하이라이트 영상(hero-discovery-golden.mp4 — 1600 황금 뱃길 무자막 핑퐁 루프) 자동재생 컨트롤러 ──
+     · muted/loop/playsinline 무음 반복 재생 · playbackRate 1.0× (차분한 배속) · 클립 자체가 정방향 4.8s + 역방향 4.8s(boomerang) 이라 되감기 클램프 없이 네이티브 loop 만으로 이음새 없이 반복
      · 전체 탭 + 히어로 표시 + 모달/전체화면/멍때리기/투어/스플래시 없음 + prefers-reduced-motion 아님 + 화면 안 → 재생
      · 다른 탭 전환·모달·멍때리기·전체화면·화면 밖·문서 비활성 → 즉시 pause() (배터리·CPU 절약) → 돌아오면 이어 재생
      · prefers-reduced-motion 이면 재생하지 않고 poster(hero-discovery.jpg) 폴백 · 영상 오류 시에도 포스터 폴백 */
@@ -9691,10 +9682,8 @@ html .card.acc.c34 .c34-sub > .c34-open{ line-height: 1; white-space: nowrap; }
     try { HERO_RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null; } catch(e){}
     var HERO_BLOCKERS = ['videoModal','mapPreviewModal','aboutModal','noticeModal','guideModal','pwaGuide','ambientOverlay','tourOv','astraSrcModal','usanSplash'];
     var heroInView = true;
-    /* 2026-12-29 스티어: 첫 프레임부터 '가장 눈부신 하이라이트' — 1573 마닐라 갤리온(Pacific 황금 항로 지구본, 컷 31.0~37.8s)의
-       항로가 다 그려진 32.0s에서 시작해 37.4s(자막 전환·페이드 전)에서 다시 32.0s로 되감아 깔끔하게 하이라이트 구간만 반복 */
-    var HERO_PEAK = 32.0;
-    var HERO_LOOP_END = 37.4;
+    /* 2026-12-29 2차: 클립 = 1600 황금 뱃길 글로벌 무자막 클라이맥스(원본 567.6–572.4s) 정방향 4.8s + 역방향(boomerang) 4.8s = 9.6s
+       → 앞·뒤가 한 파일 안에 들어 있어 예전 rAF 되감기 클램프(HERO_PEAK/HERO_LOOP_END) 삭제, 자연 loop 반복 */
     function heroIsBlocked(){
       for (var i = 0; i < HERO_BLOCKERS.length; i++){
         var o = D.getElementById(HERO_BLOCKERS[i]);
@@ -9711,27 +9700,9 @@ html .card.acc.c34 .c34-sub > .c34-open{ line-height: 1; white-space: nowrap; }
         return;
       }
       try { heroVidEl.muted = true; heroVidEl.playbackRate = 1.0; } catch(e){}
-      heroPeakSeek();
       if (heroVidEl.paused){
         try { var hp = heroVidEl.play(); if (hp && hp.catch) hp.catch(function(){}); } catch(e){}
       }
-    }
-    var heroPeakDone = false;
-    function heroPeakSeek(){
-      if (heroPeakDone) return;
-      if (heroVidEl.readyState < 1) return;
-      heroPeakDone = true;
-      try { heroVidEl.currentTime = HERO_PEAK; } catch(e){}
-    }
-    var heroPeakRaf = 0;
-    function heroPeakTick(){
-      heroPeakRaf = 0;
-      if (!heroVidEl || heroVidEl.paused) return;
-      var ct = heroVidEl.currentTime || 0;
-      if (ct >= HERO_LOOP_END || ct < HERO_PEAK - 0.4){
-        try { heroVidEl.currentTime = HERO_PEAK; } catch(e){}
-      }
-      heroPeakRaf = requestAnimationFrame(heroPeakTick);
     }
     var heroSyncT = 0;
     function heroVidQueue(){
@@ -9740,14 +9711,12 @@ html .card.acc.c34 .c34-sub > .c34-open{ line-height: 1; white-space: nowrap; }
     }
     window.__heroVidSync = heroVidSync;
     window.__heroVidState = function(){
-      return { paused: !!heroVidEl.paused, muted: !!heroVidEl.muted, rate: heroVidEl.playbackRate, ready: heroVidEl.readyState,
-        t: +(heroVidEl.currentTime || 0).toFixed(2), peak: HERO_PEAK, loopEnd: HERO_LOOP_END, hidden: !!heroSecEl.hidden, blocked: heroIsBlocked(), reduced: heroReduced(), inView: heroInView };
+      return { paused: !!heroVidEl.paused, muted: !!heroVidEl.muted, rate: heroVidEl.playbackRate, ready: heroVidEl.readyState, loop: !!heroVidEl.loop,
+        t: +(heroVidEl.currentTime || 0).toFixed(2), dur: +(heroVidEl.duration || 0).toFixed(2), src: heroVidEl.currentSrc, hidden: !!heroSecEl.hidden, blocked: heroIsBlocked(), reduced: heroReduced(), inView: heroInView };
     };
     try { heroVidEl.muted = true; heroVidEl.playbackRate = 1.0; } catch(e){}
-    heroVidEl.addEventListener('loadedmetadata', function(){ try { heroVidEl.playbackRate = 1.0; } catch(e){} heroPeakSeek(); });
-    heroVidEl.addEventListener('loadeddata', heroPeakSeek);
-    heroVidEl.addEventListener('play', function(){ try { heroVidEl.playbackRate = 1.0; } catch(e){} heroPeakSeek(); if (!heroPeakRaf) heroPeakRaf = requestAnimationFrame(heroPeakTick); });
-    heroVidEl.addEventListener('pause', function(){ if (heroPeakRaf){ cancelAnimationFrame(heroPeakRaf); heroPeakRaf = 0; } });
+    heroVidEl.addEventListener('loadedmetadata', function(){ try { heroVidEl.playbackRate = 1.0; } catch(e){} });
+    heroVidEl.addEventListener('play', function(){ try { heroVidEl.playbackRate = 1.0; } catch(e){} });
     heroVidEl.addEventListener('error', function(){ if (heroMediaEl) heroMediaEl.classList.add('hero-vid-fail'); });
     /* 오버레이(모달·전체화면·멍때리기·투어·스플래시)·탭 전환 → DOM hidden/class 변화를 감시해 동기화 */
     try {
@@ -9771,7 +9740,6 @@ html .card.acc.c34 .c34-sub > .c34-open{ line-height: 1; white-space: nowrap; }
         heroIo.observe(heroSecEl);
       }
     } catch(e){}
-    heroPeakSeek();
     heroVidSync();
   }
 })();
