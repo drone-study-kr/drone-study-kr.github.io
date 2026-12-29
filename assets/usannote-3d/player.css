@@ -114,7 +114,7 @@ html,body{overflow-x:hidden}
 @keyframes u3d-snd-pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,201,93,0)}50%{box-shadow:0 0 0 5px rgba(244,201,93,.34)}}
 @media (prefers-reduced-motion:reduce){.u3d-sound[data-blocked="1"]{animation:none}}
 #u3dSoundHint{
-  display:none; position:absolute; left:50%; transform:translateX(-50%);
+  display:none; position:absolute; right:12px;
   bottom:calc(66px + env(safe-area-inset-bottom,0px));
   align-items:center; justify-content:center; min-height:44px; padding:0 18px;
   border:1px solid var(--u3d-gold); border-radius:22px;
@@ -123,6 +123,9 @@ html,body{overflow-x:hidden}
   box-shadow:0 6px 22px rgba(0,0,0,.5); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
 }
 #u3d-ui.u3d-need-sound #u3dSoundHint{display:inline-flex}
+@media (max-width:640px){
+  #u3dSoundHint{left:50%; right:auto; transform:translateX(-50%)}
+}
 
 /* 데스크톱: 모드/언어 토글을 우상단(엔진 연도 숫자 자리)에서 좌상단 제목 바로 옆으로 이동
    → 1280×720에서 우상단 연도 숫자(AD 106, 1520 등) 가림 0px */
