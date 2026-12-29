@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우산노트 — 역사·경제 인터랙티브 지도</title>
 <meta name="description" content="쏟아지는 정보, 꼭 필요한 것만 걸러내는 우산. 한국사·세계사·종교·경제의 흐름을 인터랙티브 지도와 음성 해설로 한눈에.">
 <meta name="theme-color" content="#FAF7F0">
@@ -82,6 +82,8 @@ html[data-theme="orange"]{
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:clip}
+body{touch-action:manipulation}
 html.i18n-wait body{visibility:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
@@ -641,10 +643,10 @@ footer{margin:34px 0 0;padding:16px 0 34px;border-top:0;color:var(--muted);font-
    🗂 c34 — 카드 압축·통일(3) + 배지·AI 문구 다이어트(4)
   1줄: 아이콘·제목·연도 / 2줄: 한 줄 설명 + 열기 → / 작은 토글: 자세히 ▾
   ═══════════════════════════════════════════════════════════════ */
-:root, html[data-theme="light"]{ --c34-bg:#FFFDF8; --c34-bd:#E8E1D2; }
-html[data-theme="dark"]{ --c34-bg:var(--card); --c34-bd:var(--line); }
-html[data-theme="pink"]{ --c34-bg:#FFFBFD; --c34-bd:var(--line); }
-html[data-theme="orange"]{ --c34-bg:#FFFFFF; --c34-bd:var(--line); }
+:root, html[data-theme="light"]{ --c34-bg:#FFFFFF; --c34-bd:#D6C9AE; }
+html[data-theme="dark"]{ --c34-bg:#16273C; --c34-bd:#3B5272; }
+html[data-theme="pink"]{ --c34-bg:#FFFBFD; --c34-bd:#E8BDCE; }
+html[data-theme="orange"]{ --c34-bg:#FFFFFF; --c34-bd:#DBC9B8; }
 #panel-history .cards.acc, #panel-economy .cards.acc{gap:6px}
 .card.acc.c34{
   padding:9px 13px 7px; border-radius:15px; border:1px solid var(--c34-bd);
@@ -2859,10 +2861,10 @@ html footer#astraFooter{
   background:radial-gradient(130% 90% at 88% 0%, rgba(244,201,93,.11) 0%, rgba(244,201,93,0) 52%), linear-gradient(180deg,#0C1C33 0%,#0A1628 100%);
   border:0; border-top:1px solid rgba(244,201,93,.36); color:#E9EEF6; font-family:var(--sans); font-size:12px; text-align:left;
 }
-html footer#astraFooter .ft-rain{
-  position:absolute; right:-4px; top:6px; width:128px; height:122px; opacity:.13; pointer-events:none;
-  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0), #000 26%, #000 62%, rgba(0,0,0,0));
-  mask-image:linear-gradient(180deg, rgba(0,0,0,0), #000 26%, #000 62%, rgba(0,0,0,0));
+html footer#astraFooter canvas.ft-rain-cv{
+  position:absolute; right:0; top:4px; width:132px; height:124px; display:block; opacity:1; pointer-events:none; z-index:0;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0), #000 14%, #000 100%);
+  mask-image:linear-gradient(180deg, rgba(0,0,0,0), #000 14%, #000 100%);
 }
 html footer#astraFooter .ft-in{ position:relative; z-index:1; max-width:980px; margin:0 auto; padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px)); }
 html footer#astraFooter .ft-brand{ display:flex; align-items:center; gap:11px; }
@@ -3063,11 +3065,7 @@ html body footer#astraFooter .ft-sns a.ft-sns-a svg{ width:17px!important; heigh
 html body footer#astraFooter .ft-sns a.ft-sns-a.sns-th svg,
 html body footer#astraFooter .ft-sns a.ft-sns-a.sns-x svg{ width:15px!important; height:15px!important; }
 html body footer#astraFooter .ft-report-anchor{ display:none!important; }
-/* 플로팅 ↑ — 푸터가 보이는 순간 숨김(푸터 SNS·저작권 가림 방지) */
-html.usn-footer-near #toTopBtn.astra-top.on{ opacity:0!important; visibility:hidden!important; transform:translateY(8px)!important; pointer-events:none!important; }
-/* 2026-12-29: 스크롤 중·카드 [열기]/[▶]/[연표] 버튼·연도 배지와 자리가 겹치면 숨김 (겹침 0) */
-html.usn-top-scrolling #toTopBtn.astra-top.on,
-html.usn-top-near #toTopBtn.astra-top.on{ opacity:0!important; visibility:hidden!important; transform:translateY(8px)!important; pointer-events:none!important; }
+/* 2026-12-29 후속: ↑ 버튼 과도한 숨김 제거 — scrollY > 220 이면 항상 노출 (usn-top-scrolling·usn-top-near·usn-footer-near 숨김 규칙 삭제) */
 @media (min-width:640px){
   html body footer#astraFooter .ft-row{ gap:10px; }
   html body footer#astraFooter .ft-acts{ flex:0 0 auto; gap:6px; }
@@ -3110,8 +3108,8 @@ html[data-lang="en"] body .card.acc.c34 .c34-head h3{ font-size:13px!important; 
 html[data-lang="en"] body .card.acc.c34 .c34-sub .sig{ font-size:11px!important; letter-spacing:-.03em!important; }
 html[data-lang="ja"] body .card.acc.c34 .c34-sub .sig{ font-size:11.5px!important; }
 html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
-  width:auto!important; min-width:var(--rc-w)!important; max-width:180px!important;
-  overflow:visible!important; text-overflow:clip!important; padding-left:8px!important; padding-right:8px!important;
+  width:auto!important; min-width:var(--rc-w)!important; max-width:min(180px,100%)!important;
+  overflow:hidden!important; text-overflow:ellipsis!important; padding-left:6px!important; padding-right:6px!important;
 }
 </style>
 <style id="usan-logo-rain-1229">
@@ -3128,8 +3126,8 @@ html body footer#astraFooter .ft-logo > .hs-stage > svg.hs-umb{ position:absolut
 <style id="usan-astra-4up-1229">
 /* ═══════════════════════════════════════════════════════════════════════
    2026-12-29 Astra 90점 후속 4종 (index.html only) — 컴팩트 밀도 유지
-   ① 클린 3D 아트 미니 썸네일 52×39 → 64×48  ② 주제별 은은한 포인트 컬러(3px 좌측 바 + 연도 칩)
-   ③ 검증된 재생시간 배지(연도 칩 왼쪽)  ④ 카드 높이 73px 유지 · 오버플로 0
+   ① 클린 3D 아트 미니 썸네일 52×39 → 64×48  ② 주제별 은은한 포인트 컬러(5px 좌측 바 + 연도 칩)
+   ③ 재생시간 배지 삭제(2026-12-29)  ④ 카드 높이 73px 유지 · 오버플로 0
    ═══════════════════════════════════════════════════════════════════════ */
 
 /* ① 미니 썸네일 — 글자 없는 3D 아트 크롭(assets/thumbs/*.webp) · 64×48 */
@@ -3155,7 +3153,7 @@ html:not([data-theme="navy"]) body .card.acc.c34 > .c34-thumb{ width:52px; heigh
   html body .card.acc.c34 .c34-head h3{ font-size:14px!important; letter-spacing:-.04em!important; }
 }
 
-/* ② 주제별 은은한 포인트 컬러 — 왼쪽 3px 엣지 선 + 연도 칩만 (카드 배경 유지) */
+/* ② 주제별 은은한 포인트 컬러 — 왼쪽 5px 엣지 선 + 연도 칩만 (카드 배경 유지) */
 html body .card.acc.c34[data-bm="exploration-map"]{ --topic:#1E5E76; }   /* 대항해 청금 */
 html body .card.acc.c34[data-bm="roman-empire-map"]{ --topic:#B0812A; }   /* 로마 골드 */
 html body .card.acc.c34[data-bm="world-civ-map"]{ --topic:#4A7A63; }      /* 문명 청동 녹청 */
@@ -3166,7 +3164,7 @@ html body .card.acc.c34[data-bm="ww1-map"]{ --topic:#96412F; }            /* 1�
 html body .card.acc.c34[data-bm="ww2-map"]{ --topic:#7A1F2D; }            /* 2차대전 딥 크림슨 */
 html body .card.acc.c34[data-bm="money-power-map"]{ --topic:#1F6F54; }    /* 경제사 에메랄드 */
 html body .card.acc.c34::before{
-  content:""; position:absolute; left:0; top:0; bottom:0; width:3px; border-radius:12px 0 0 12px;
+  content:""; position:absolute; left:0; top:0; bottom:0; width:5px; border-radius:12px 0 0 12px;
   background:var(--topic,#B3821F); opacity:.92; pointer-events:none;
 }
 html[data-theme="navy"] .card.acc.c34.is-fav::before{ display:none; }
@@ -3187,23 +3185,82 @@ html[data-theme="dark"] body .card.acc.c34 .c34-head .meta{
   border-color:color-mix(in srgb, var(--topic,#B0812A) 55%, transparent);
 }
 
-/* ③ 재생시간 배지 — 연도 칩 왼쪽에 작고 차분하게 (검증된 편만 JS가 삽입) */
-html body .card.acc.c34 .c34-head .c34-dur{
-  flex:0 0 auto; margin:0 0 0 auto; padding:1px 5px; border-radius:6px;
-  border:1px solid var(--line); background:var(--soft); color:var(--muted);
-  font:800 9px/1.55 var(--sans); letter-spacing:0; white-space:nowrap; font-variant-numeric:tabular-nums;
-}
-html body .card.acc.c34 .c34-head .c34-dur + .meta{ margin-left:4px; }
-html:not([data-theme="navy"]) body .card.acc.c34 .c34-head .c34-dur{ font-size:7.5px; padding:1px 3px; }
+/* ③ 재생시간 배지 — 2026-12-29 사용자 요청으로 전체 제거 (모든 언어 메인 카드 목록) */
 html:not([data-theme="navy"]) body .card.acc.c34 .c34-head h3{ letter-spacing:-.045em!important; }
 html[data-lang="en"]:not([data-theme="navy"]) body .card.acc.c34{ grid-template-columns:44px minmax(0,1fr); }
 html[data-lang="en"]:not([data-theme="navy"]) body .card.acc.c34 > .c34-thumb{ width:44px; height:33px; }
 html[data-lang="en"]:not([data-theme="navy"]) body .card.acc.c34 .c34-head h3{ font-size:12px!important; letter-spacing:-.03em!important; }
 html[data-lang="ko"] body .card.acc.c34[data-bm="history-map"] .c34-head .meta{ padding-left:5px!important; padding-right:5px!important; }
 @media (max-width:370px){
-  html body .card.acc.c34 .c34-head .c34-dur{ font-size:8px; padding:1px 3px; }
   html body .card.acc.c34 .c34-head h3{ letter-spacing:-.05em!important; }
-  html:not([data-theme="navy"]) body .card.acc.c34 .c34-head .c34-dur{ display:none; }
+}
+</style>
+<style id="usan-yt-thumbs-1229">
+/* ═══════════════════════════════════════════════════════════════════════
+   2026-12-29 최종 후속 (index.html only)
+   ① 메인 카드 3편 실제 유튜브 썸네일 A안(webp ?v=yt1) ② 가로 넘침 0 가드
+   ③ 좌측 주제별 포인트 바 5px ④ ↑ 맨 위로 36×36 상시 노출 ⑤ 푸터 우측 0·1 자연 비
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ② 가로 넘침 0 가드 — 카드·자식 max-width 100% · min-width 0 (360/390/412 전 테마) */
+html body .cards.acc{ max-width:100%; min-width:0; }
+html body .cards.acc > .card.acc.c34{ max-width:100%; min-width:0; box-sizing:border-box; }
+html body .card.acc.c34 .c34-head,
+html body .card.acc.c34 .c34-sub{ max-width:100%; min-width:0; }
+html body .card.acc.c34 .c34-head h3{ flex:1 1 auto; min-width:0; }
+html body .card.acc.c34 .c34-head .meta{ max-width:min(180px,100%); box-sizing:border-box; }
+html body .card.acc.c34 .c34-sub .sig{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+html body .card.acc.c34 > .c34-thumb{ flex:0 0 auto; max-width:100%; }
+
+/* ③ 좌측 주제별 포인트 바 3px → 5px (카드 12px 라운드에 맞춰 좌측 둥글게) */
+html body .card.acc.c34::before{ width:5px; border-radius:12px 0 0 12px; }
+
+/* ④ ↑ 맨 위로 — 슬림 36×36 · 11px 라운드 · 반투명 글래스 · right 12 / bottom 16 · scrollY>220 상시 노출 */
+html #toTopBtn.astra-top{
+  right:12px; bottom:max(16px, calc(env(safe-area-inset-bottom,0px) + 10px));
+  width:36px; height:36px; border-radius:11px;
+  background:rgba(12,27,49,.58);
+  -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px);
+  border:1px solid rgba(244,201,93,.42); color:#F4D488;
+  box-shadow:0 5px 14px rgba(6,14,28,.22), inset 0 1px 0 rgba(255,255,255,.08);
+}
+html #toTopBtn.astra-top svg{ width:15px; height:15px; stroke-width:2.6; }
+html #toTopBtn.astra-top:hover, html #toTopBtn.astra-top:focus-visible{ background:rgba(18,38,68,.84); border-color:rgba(244,201,93,.85); color:#FFE7A8; }
+
+/* ⑤ 카드 표면 대비 (2026-12-29 태블릿 다크 피드백) — 배경보다 살짝 밝은 표면 + 1px 미세 테두리 + 은은한 그림자 */
+html[data-theme="dark"] body .card.acc.c34{ background:var(--c34-bg); border:1px solid var(--c34-bd); box-shadow:0 1px 0 rgba(255,255,255,.04), 0 3px 12px rgba(0,0,0,.30); }
+html[data-theme="dark"] body .card.acc.c34:hover{ border-color:var(--pill-bd); box-shadow:0 5px 16px rgba(0,0,0,.42); }
+html[data-theme="light"] body .card.acc.c34,
+html[data-theme="pink"] body .card.acc.c34,
+html[data-theme="orange"] body .card.acc.c34{ background:var(--c34-bg); border:1px solid var(--c34-bd); box-shadow:0 1px 3px rgba(80,66,38,.09); }
+html[data-theme="light"] body .card.acc.c34:hover,
+html[data-theme="pink"] body .card.acc.c34:hover,
+html[data-theme="orange"] body .card.acc.c34:hover{ border-color:var(--pill-bd); box-shadow:0 3px 10px rgba(80,66,38,.12); }
+/* 성경의 역사 썸네일 — 다크 톤에 자연스럽게 어울리도록 살짝 깊게 */
+html[data-theme="dark"] body .card.acc.c34[data-bm="bible-map"] .c34-thumb > img{ filter:brightness(.90) contrast(1.06) saturate(1.04); }
+
+/* ⑥ 태블릿(≥900px) — 좁은 1줄 기둥 완화: 메인 컬럼을 헤더·푸터(980) 폭에 맞추고 카드 8장을 깔끔한 2열 그리드로 */
+@media (min-width:900px){
+  html body .cards.acc,
+  html body #panel-history .cards.acc,
+  html body #panel-economy .cards.acc{
+    grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:14px; row-gap:8px; max-width:100%;
+  }
+  html body section.astra-hero{ max-width:100%; }
+  html body .subpanel > .plainbar, html body .panel > .plainbar,
+  html body .panel > .sech, html body .subpanel > .sech{ max-width:100%; }
+  html body .fempty{ max-width:100%; }
+  html body .subtabs{ max-width:100%; }
+  html body .astra-hero .hero-media{ height:clamp(220px, 24vw, 300px); }
+  html body .cards.acc > .ad-slot{ grid-column:1 / -1; }
+}
+/* ⑦ 좁은 화면(≤370px) 비한국어 — 긴 제목 잘림 0 (연도 칩 96~120px 유연 폭 · 8.5px) */
+@media (max-width:370px){
+  html:not([data-lang="ko"]) body .card.acc.c34 .c34-head{ gap:4px; }
+  html:not([data-lang="ko"]) body .card.acc.c34 .c34-head .meta{
+    width:auto!important; min-width:96px!important; max-width:120px!important;
+    font-size:8.5px!important; padding-left:3px!important; padding-right:3px!important; letter-spacing:-.02em!important;
+  }
 }
 </style>
 </head>
@@ -4300,16 +4357,8 @@ html[data-lang="ko"] body .card.acc.c34[data-bm="history-map"] .c34-head .meta{ 
 
 <!-- ══════════ 2026-12-29 Astra 리뉴얼 · 뮤지엄 딥네이비 푸터 (12px 라운드 스퀘어 통일 · 찐맛집/초대/AI문구 없음) ══════════ -->
 <footer class="trust" id="astraFooter" aria-label="자료 출처와 검수 정보">
-  <svg class="ft-rain" viewBox="0 0 128 122" aria-hidden="true" focusable="false" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.2" font-weight="700" fill="#8FD7FF">
-    <text x="8" y="12">0 1 1 0 1 0 0 1 0 1 1 0</text>
-    <text x="8" y="26">1 0 0 1 1 0 1 0 1 0 0 1</text>
-    <text x="8" y="40">0 1 1 0 0 1 0 1 1 1 0 0</text>
-    <text x="8" y="54">1 1 0 1 0 0 1 1 0 1 0 1</text>
-    <text x="8" y="68">0 0 1 1 1 0 0 1 0 0 1 1</text>
-    <text x="8" y="82">1 0 1 0 1 1 0 0 1 0 0 1</text>
-    <text x="8" y="96">0 1 0 0 1 0 1 1 1 0 1 0</text>
-    <text x="8" y="110">1 1 1 0 0 1 0 1 0 1 0 0</text>
-  </svg>
+  <!-- 2026-12-29: 뻣뻣한 정적 0·1 격자 → 헤더처럼 산발적으로 은은하게 떨어지는 0·1 자연 비 (hs-script ftrDropCv · opacity 0.14~0.20 · reduced-motion 정지) -->
+  <canvas class="ft-rain-cv" id="ftrDropCv" aria-hidden="true"></canvas>
   <div class="ft-in">
     <div class="ft-brand">
       <span class="ft-logo" aria-hidden="true"><span class="hs-stage">
@@ -9184,7 +9233,8 @@ html[data-lang="ko"] body .card.acc.c34[data-bm="history-map"] .c34-head .meta{ 
   var RIP = 0.5;                     // 착지 리플 수명(초)
   var BAND_CFG = {
     hdr: { id:'hdr', pool:7, speed:[27, 41], gap:[0.18, 1.05], fs:[9.5, 13.0], alpha:[0.18, 0.38], tail:[13, 24], seed:11.3 },
-    ftr: { id:'ftr', pool:5, speed:[23, 37], gap:[0.45, 1.50], fs:[9.5, 13.5], alpha:[0.18, 0.38], tail:[13, 26], seed:57.9 }
+    /* 2026-12-29: 푸터 우측 정적 0·1 격자 → 자연 0·1 비 — 가독성 보호용 opacity 0.14~0.20 */
+    ftr: { id:'ftr', pool:4, speed:[19, 31], gap:[0.60, 1.70], fs:[8.8, 12.2], alpha:[0.14, 0.20], tail:[10, 20], seed:57.9 }
   };
 
   function buildSlots(item){
@@ -10090,6 +10140,8 @@ html[data-lang="ko"] body .card.acc.c34[data-bm="history-map"] .c34-head .meta{ 
 
   /* ── ④ 실제 지도 미니 썸네일 (4:3 · assets/thumbs/*.webp) ── */
   var THUMB_BM = { 'exploration-map':1,'roman-empire-map':1,'world-civ-map':1,'history-map':1,'bible-map':1,'crusades-map':1,'ww1-map':1,'ww2-map':1,'money-power-map':1 };
+  /* 2026-12-29: 실제 유튜브 썸네일 A안으로 교체한 3편만 캐시버스터 v=yt1 */
+  var THUMB_V = { 'exploration-map':'yt1', 'roman-empire-map':'yt1', 'ww2-map':'yt1', 'bible-map':'d1' };
   function addThumbs(){
     var cards = D.querySelectorAll('.card.acc.c34[data-bm]');
     for (var i=0;i<cards.length;i++){
@@ -10100,59 +10152,30 @@ html[data-lang="ko"] body .card.acc.c34[data-bm="history-map"] .c34-head .meta{ 
       var sp = D.createElement('span');
       sp.className = 'c34-thumb'; sp.setAttribute('aria-hidden','true');
       var im = D.createElement('img');
-      im.src = './assets/thumbs/' + bm + '.webp';
+      im.src = './assets/thumbs/' + bm + '.webp' + (THUMB_V[bm] ? '?v=' + THUMB_V[bm] : '');
       im.width = 256; im.height = 192; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
       sp.appendChild(im);
       c.insertBefore(sp, c.firstChild);
     }
   }
 
-  /* ── ③ 재생시간 배지 — 실측(Drive 영상 메타데이터 · 확정 메타)으로 확인된 편만 표기, 미확인 편은 생략 ── */
-  var CARD_DUR = {
-    'exploration-map': '10:04',   /* discovery 최종 합본 604.3s (10:04.3) */
-    'roman-empire-map': '9:53',   /* roman 3D v5 마스터 593.0s (9:53.0) */
-    'history-map': '9:58',        /* korea-3d-v2-clean-master-1080p 598.0s */
-    'crusades-map': '9:33',       /* crusades-3d-v2-clean-master-1080p 573.9s */
-    'ww1-map': '9:37',            /* ww1-3d-en-clean-1080p 577.1s */
-    'ww2-map': '9:47'             /* ww2-3d-en-clean-1080p 587.9s */
-    /* world-civ-map · bible-map · money-power-map → 실측 마스터 없음 → 표기 생략 */
-  };
-  var DUR_ARIA = ['3D 본편 재생시간 ','3D feature length ','3D本編の再生時間 ','3D 正片長度 ','3D 正片时长 '];
-  function addDurs(){
-    var lang = curLang();
-    if (lang !== 'ko') return;   /* KO 카드에만 표기 — EN/JA/ZH 는 긴 제목(例 Four Great Civilizations·第一次世界大戦) 잘림 0 보호 */
-    var cards = D.querySelectorAll('.card.acc.c34[data-bm]');
-    var l = L.indexOf(lang); var pre = DUR_ARIA[l >= 0 ? l : 0];
-    for (var i=0;i<cards.length;i++){
-      var c = cards[i], bm = c.getAttribute('data-bm');
-      if (!CARD_DUR[bm]) continue;
-      var h = c.querySelector('.c34-head'); if (!h) continue;
-      if (h.querySelector('.c34-dur')) continue;
-      var meta = h.querySelector('.meta'); if (!meta) continue;
-      var sp = D.createElement('span'); sp.className = 'c34-dur';
-      sp.textContent = CARD_DUR[bm];
-      sp.setAttribute('title', pre + CARD_DUR[bm]);
-      sp.setAttribute('aria-label', pre + CARD_DUR[bm]);
-      h.insertBefore(sp, meta);
-    }
-  }
+  /* ── ③ 재생시간 배지 — 2026-12-29 사용자 요청으로 전체 제거 (KO·EN·JA·ZH 메인 카드 목록) ── */
 
   /* ── ⑤ 한국어 연도 표기 (KO만) ── */
   function koYear(src){
+    /* 2026-12-29: '전승'·'서기' 생략 — 기원전 2333년 ~ 1953년 / 기원전 509년 ~ 476년 (연도 칩 슬림화 · 전승 안내는 지도 내부 해설에 유지) */
     var s = String(src || '').replace(/—/g, '~').trim();
-    var pre = '';
-    if (s.indexOf('전승 ') === 0){ pre = '전승 '; s = s.slice(3); }
+    if (s.indexOf('전승 ') === 0) s = s.slice(3);
     var parts = s.split('~');
     if (parts.length !== 2) return src;
     function parse(p){ var m = p.trim().match(/^(BC|AD)\s+(\d+)(C)?$/); return m ? {era:m[1], num:m[2], c:!!m[3]} : null; }
     var a = parse(parts[0]), b = parse(parts[1]);
     if (!a || !b) return src;
-    function seg(x, first, firstEra){
+    function seg(x, first){
       var t = x.c ? (x.num + '세기') : (x.num + '년');
-      if (x.era === 'BC') return (first ? '기원전 ' : '') + t;
-      return (first ? '' : (firstEra === 'BC' ? '서기 ' : '')) + t;
+      return (first && x.era === 'BC' ? '기원전 ' : '') + t;
     }
-    return pre + seg(a, true, null) + ' ~ ' + seg(b, false, a.era);
+    return seg(a, true) + ' ~ ' + seg(b, false);
   }
   function applyKoYears(lang){
     var hy = D.getElementById('heroYear');
@@ -10246,57 +10269,7 @@ html[data-lang="ko"] body .card.acc.c34[data-bm="history-map"] .c34-head .meta{ 
     var g = D.querySelector('footer#astraFooter .ft-acts'); if (g) g.setAttribute('aria-label', f.acts);
   }
 
-  /* ── 플로팅 ↑: 푸터 액션 줄·저작권과 겹치면 숨김 ── */
-  var ftEl = D.getElementById('astraFooter'), ttBtn = D.getElementById('toTopBtn');
-  if (ftEl && ttBtn){
-    var ftNear = function(){
-      try {
-        var br = ttBtn.getBoundingClientRect(), hit = false;
-        var tgs = ftEl.querySelectorAll('.ft-band, .ft-copy');
-        for (var i=0;i<tgs.length;i++){
-          var tr = tgs[i].getBoundingClientRect();
-          if (tr.width && br.right > tr.left && br.left < tr.right && br.bottom > tr.top && br.top < tr.bottom){ hit = true; break; }
-        }
-        D.documentElement.classList.toggle('usn-footer-near', hit);
-      } catch(e){}
-    };
-    W.addEventListener('scroll', ftNear, { passive:true });
-    W.addEventListener('resize', ftNear);
-    ftNear();
-  }
-
-  /* ── 플로팅 ↑ (2026-12-29): 스크롤 중엔 숨기고, 스크롤이 멈추면 카드 [열기]·[▶]·[4색 간트]·연도 배지·푸터와 겹칠 때만 숨김 ── */
-  (function(){
-    var btn = D.getElementById('toTopBtn');
-    if (!btn) return;
-    var nearSel = '.card.c34 .c34-open, .card.c34 .c34-3d, .card.c34 .acc-more, .card.c34 .c34-head .meta, .card.c34 .c34-dur, footer#astraFooter .ft-band, footer#astraFooter .ft-copy';
-    var scrolling = false, tmr = 0;
-    function nearCheck(){
-      try {
-        var b = btn.getBoundingClientRect(), hit = false;
-        if (b.width && b.height){
-          var els = D.querySelectorAll(nearSel), vh = window.innerHeight || D.documentElement.clientHeight || 0;
-          for (var i = 0; i < els.length; i++){
-            var el = els[i];
-            if (el.offsetParent === null) continue;
-            var r = el.getBoundingClientRect();
-            if (!r.width || !r.height || r.bottom < 0 || r.top > vh) continue;
-            if (b.right > r.left + 2 && b.left < r.right - 2 && b.bottom > r.top + 2 && b.top < r.bottom - 2){ hit = true; break; }
-          }
-        }
-        D.documentElement.classList.toggle('usn-top-near', hit);
-      } catch(e){}
-    }
-    function onScroll(){
-      if (!scrolling){ scrolling = true; D.documentElement.classList.add('usn-top-scrolling'); }
-      if (tmr) clearTimeout(tmr);
-      tmr = setTimeout(function(){ scrolling = false; D.documentElement.classList.remove('usn-top-scrolling'); nearCheck(); }, 150);
-    }
-    W.addEventListener('scroll', onScroll, { passive:true });
-    W.addEventListener('resize', function(){ if (!scrolling) nearCheck(); });
-    setInterval(function(){ if (!scrolling) nearCheck(); }, 220);
-    nearCheck();
-  })();
+  /* 2026-12-29 후속: ↑ 버튼 상시 노출 — usn-footer-near / usn-top-scrolling / usn-top-near 숨김 로직 삭제 */
 
   function syncAll(lang){
     try { applyKoYears(lang); } catch(e){}
@@ -10309,7 +10282,6 @@ html[data-lang="ko"] body .card.acc.c34[data-bm="history-map"] .c34-head .meta{ 
     syncAll(lang);
   };
   addThumbs();
-  addDurs();
   syncAll(curLang());
 })();
 </script>
