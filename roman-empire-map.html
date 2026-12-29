@@ -1946,6 +1946,97 @@ html.gv-lg-edgeL #gvLgEdge, html.gv-lg-edgeR #gvLgEdge, html.gv-desc-edgeL #gvDe
 .legend .lg-reset:hover,.legend .lg-reset:focus-visible{ color: var(--gold); border-color: var(--gold); outline: none; }
 html.ux-fs .legend .lg-reset{ display: none !important; }
 </style>
+<style id="magnet-hdr-css">
+/* ══════════════════════════════════════════════════════════════════
+   2026-12-29 (3) 상단 헤더 모노라인 4아이콘 · 순서 화살표 토글 · 장면 설명 헤더 가독성 ·
+   카드에 딱 맞는 1.5~2px 활성 테두리 · 자석 드롭존 배지 · 톡 180ms 스냅 · 지도 // 리사이즈
+   ══════════════════════════════════════════════════════════════════ */
+/* ① 지도 위 3D 알약 제거 — 상단 헤더로 통합 (전체화면에선 헤더가 없으므로 기존 스위치 유지) */
+html:not(.ux-fs) #viewSwitch{ display:none !important; }
+/* ② 상단 헤더 우측 가로 4아이콘: [3D][↑↓][🌐][⚙] — 균일 크기·간격·모노라인 */
+.top .hyb-hdr-btn{ display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+  width:40px; height:40px; min-width:40px; min-height:40px; padding:0; margin:0 1px; border:0; border-radius:12px;
+  background:none; color:#F2EFE6; font:inherit; line-height:1; flex:0 0 auto; -webkit-tap-highlight-color:transparent; cursor:pointer; }
+.top .hyb-hdr-btn .hyb-i{ width:21px; height:21px; }
+.top .hyb-hdr-btn .hyb-hdr-3dtx{ font-size:8.5px; font-weight:900; letter-spacing:.05em; line-height:1; margin-top:-1px; color:inherit; }
+.top .hyb-hdr-btn:hover, .top .hyb-hdr-btn:focus-visible{ background:rgba(242,239,230,.09); color:#fff; outline:none; }
+.top .hyb-hdr-btn:focus-visible{ outline:2px solid #8FD7FF; outline-offset:-2px; }
+.top .hyb-hdr-btn[aria-pressed="true"]{ color:#F4C95D; background:rgba(244,201,93,.16); }
+.top .hyb-hdr-btn[aria-pressed="true"]:hover{ color:#FFE27A; }
+.top #hybHdr3d{ margin-left:auto; }
+.top #hLang{ margin-left:0 !important; }
+.top #hLang, .top #hybSetBtn{ width:40px; height:40px; min-width:40px; min-height:40px; }
+@media (max-width:420px){
+  .top .hyb-hdr-btn{ width:37px; min-width:37px; margin:0; }
+  .top #hLang, .top #hybSetBtn{ width:37px; min-width:37px; }
+  .top h1#pageTitle{ font-size:15px; letter-spacing:-.03em; }
+}
+@media (max-width:350px){
+  .top .hyb-hdr-btn{ width:34px; min-width:34px; }
+  .top #hLang, .top #hybSetBtn{ width:34px; min-width:34px; }
+}
+/* ③ 장면 설명 위 ↑/↓ 순서 화살표(.hyb-mv-card) — 기본 OFF, 헤더 ↑↓ 토글로만 표시 */
+.hyb-mv-card{ display:none !important; }
+html.roman-order-arrows .hyb-mv-card{ display:flex !important; }
+/* ④ 장면 설명 헤더 가독성 — 딥네이비 반투명 바 + blur + 얇은 테두리 (작게 줄이거나 겹쳐 놓아도 또렷) */
+.desc-head{ background:rgba(10,22,42,.90) !important; -webkit-backdrop-filter:blur(8px) !important; backdrop-filter:blur(8px) !important;
+  border:1px solid rgba(148,188,228,.32) !important; border-radius:12px !important; padding:5px 6px 5px 10px !important;
+  margin:0 0 6px !important; min-height:36px; gap:5px !important; box-shadow:0 8px 18px rgba(0,0,0,.38); }
+.desc-head .tl-grip{ flex:0 0 auto !important; }
+.desc-head .lbl{ flex:0 1 auto !important; min-width:52px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  color:#eef5fd !important; font-size:12px !important; font-weight:800; letter-spacing:.01em; }
+.desc-head .sp{ flex:1 1 auto !important; min-width:0; }
+.desc-head .tl-reset{ flex:0 0 auto !important; }
+html[data-hyb-theme] .desc-head .lbl{ color:#eef5fd !important; }
+/* ⑤ 활성 테두리 — 실제 카드의 border-radius와 크기에 1:1, 1.5~2px INSET 골드만 (바깥으로 튀어나오는 거대한 outline 제거) */
+.hyb-rs-on{ box-shadow: inset 0 0 0 2px #F4C95D !important; }
+.side.hyb-rs-on{ box-shadow: 0 14px 34px rgba(0,0,0,.55) !important; }
+.side.hyb-rs-on > #card{ box-shadow: inset 0 0 0 2px #F4C95D, 0 14px 34px rgba(0,0,0,.28) !important; border-color: rgba(244,201,93,.85) !important; }
+.summary#timelinePanel.dragging, html.rome-flow .summary#timelinePanel.dragging,
+html.rome-flow.tl-float .summary#timelinePanel.dragging{ box-shadow: 0 12px 28px rgba(0,0,0,.5), inset 0 0 0 1.5px #F4C95D !important; }
+html:not(.ux-fs) .legend.dragging, html.ux-fs.ux-land .legend.dragging{ box-shadow: 0 14px 34px rgba(0,0,0,.55), inset 0 0 0 1.5px #F4C95D !important; }
+.side.dragging{ box-shadow: 0 14px 34px rgba(0,0,0,.55) !important; }
+.side.dragging > #card{ box-shadow: inset 0 0 0 1.5px #F4C95D, 0 14px 34px rgba(0,0,0,.28) !important; }
+#vocPanel.dragging{ box-shadow: 0 14px 34px rgba(0,0,0,.55), inset 0 0 0 1.5px #F4C95D !important; }
+#mapbox.dragging{ box-shadow: 0 18px 50px rgba(0,0,0,.45), inset 0 0 0 1.5px #F4C95D !important; }
+.mapbox.hyb-rs-on{ box-shadow: 0 18px 50px rgba(0,0,0,.45), inset 0 0 0 2px #F4C95D !important; }
+/* ⑥ 자석 드롭존 오버레이 — 좌/우 가장자리(세로 골드 글로우 바) · 기본 슬롯(점선 골드 박스) */
+.mz-edge, .mz-home{ position:fixed; z-index:9995; pointer-events:none; opacity:0; visibility:hidden; box-sizing:border-box;
+  transition: opacity .12s ease, transform .16s cubic-bezier(.22,1,.36,1), visibility .12s; }
+.mz-edge.on, .mz-home.on{ opacity:1; visibility:visible; }
+.mz-edge{ top:0; bottom:0; width:32px; display:flex; align-items:center; justify-content:center;
+  background: linear-gradient(90deg, rgba(244,201,93,.48), rgba(244,201,93,.13) 56%, rgba(244,201,93,0));
+  border-right:1.5px dashed rgba(244,201,93,.95); box-shadow: inset 0 0 26px rgba(244,201,93,.36); }
+.mz-edge.mz-edge-l{ left:0; transform: translateX(-8px); }
+.mz-edge.mz-edge-r{ right:0; transform: translateX(8px); border-right:0; border-left:1.5px dashed rgba(244,201,93,.95);
+  background: linear-gradient(270deg, rgba(244,201,93,.48), rgba(244,201,93,.13) 56%, rgba(244,201,93,0)); }
+.mz-edge.on{ transform: translateX(0); }
+.mz-edge .mz-lbl{ writing-mode: vertical-rl; text-orientation: mixed; white-space:nowrap; font-size:11px; font-weight:900; letter-spacing:.08em;
+  color:#231700; background:#F4C95D; border-radius:999px; padding:8px 4px; box-shadow:0 2px 10px rgba(244,201,93,.5); }
+.mz-home{ border:1.5px dashed rgba(244,201,93,.95); border-radius:16px; background: rgba(244,201,93,.10);
+  box-shadow: 0 0 0 3px rgba(244,201,93,.12), 0 0 24px rgba(244,201,93,.38), inset 0 0 24px rgba(244,201,93,.10); transform: scale(.985); }
+.mz-home.on{ transform: scale(1); }
+.mz-home .mz-lbl{ position:absolute; left:10px; top:-11px; display:inline-block; font-size:11px; font-weight:900; letter-spacing:.02em;
+  color:#231700; background:#F4C95D; border-radius:999px; padding:3px 10px; box-shadow:0 2px 10px rgba(0,0,0,.35); white-space:nowrap; }
+/* ⑦ 톡! 180ms 스냅 — 홈 복귀(이동) · 가장자리 수납(쏙 들어감 + 탭 팝) */
+.mz-snap{ transition: left .18s cubic-bezier(.22,1,.36,1), top .18s cubic-bezier(.22,1,.36,1), width .18s cubic-bezier(.22,1,.36,1), height .18s cubic-bezier(.22,1,.36,1) !important; }
+.mz-tuck-l{ transform: translateX(-55%) scale(.72) !important; opacity:.12 !important; pointer-events:none !important;
+  transition: transform .18s cubic-bezier(.22,1,.36,1), opacity .18s ease !important; }
+.mz-tuck-r{ transform: translateX(55%) scale(.72) !important; opacity:.12 !important; pointer-events:none !important;
+  transition: transform .18s cubic-bezier(.22,1,.36,1), opacity .18s ease !important; }
+.gv-edge.mz-tab-pop.mz-edge-l{ animation: mzTabPopL .18s cubic-bezier(.22,1,.36,1) both; }
+.gv-edge.mz-tab-pop.mz-edge-r{ animation: mzTabPopR .18s cubic-bezier(.22,1,.36,1) both; }
+@keyframes mzTabPopL{ 0%{ transform: translateX(-26px) scale(.7); opacity:.2; } 60%{ transform: translateX(3px) scale(1.05); opacity:1; } 100%{ transform: translateX(0) scale(1); opacity:1; } }
+@keyframes mzTabPopR{ 0%{ transform: translateX(26px) scale(.7); opacity:.2; } 60%{ transform: translateX(-3px) scale(1.05); opacity:1; } 100%{ transform: translateX(0) scale(1); opacity:1; } }
+/* ⑧ 지도/지구본(#mapbox) 모서리 // 리사이즈 핸들 */
+html:not(.ux-fs) #mapbox > .hyb-rs{ display:flex; }
+html.ux-fs #mapbox > .hyb-rs{ display:none !important; }
+#mapbox.hyb-sized{ max-width:none !important; max-height:none !important; aspect-ratio:auto !important; }
+#mapbox > .hyb-rs{ color:rgba(224,238,252,.8); z-index:12; }
+@media (prefers-reduced-motion: reduce){
+  .mz-snap, .mz-tuck-l, .mz-tuck-r, .mz-edge, .mz-home, .gv-edge.mz-tab-pop.mz-edge-l, .gv-edge.mz-tab-pop.mz-edge-r{ transition:none !important; animation:none !important; }
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -3074,6 +3165,8 @@ function fitLayout(){
   var gvFtF = document.getElementById('gvFooter');
   document.documentElement.style.setProperty('--dockh', ((gvFtF && gvFtF.offsetHeight > 4) ? gvFtF.offsetHeight : (collapsed ? 44 : dock.offsetHeight)) + 'px');
   var mb = $('#mapbox'), sc = $('.stage-col'); if (!mb || !sc) return;
+  /* [2026-12-29] 사용자가 지도 모서리 // 로 정한 크기(hyb-sized)는 fitLayout 이 덮지 않는다 */
+  if (mb.classList.contains('hyb-sized')) return;
   var S = SCENES[Math.max(0, cur)], vbS = (S && S.vb) || [0, 0, 860, 620];
   var asp = vbS[3] / vbS[2];
   if (window.innerWidth >= 960){ mb.style.width = ''; mb.style.height = ''; return; }
@@ -3490,6 +3583,11 @@ ready(function(){
   /* #3 현재 스테이지 안쪽 경계(하단 독 위까지) — 모든 플로팅 패널·칩·엣지 탭 자동 클램핑용 */
   function stageLimits(){
     var W = VW(), H = VH(), l = 4, t = 4, r = W - 4, b = H - 4;
+    /* [2026-12-29] 일반 모드: 상단 헤더 바 아래(header.bottom + 4px)로 상단 클램프 — 창이 '로마 제국' 헤더를 덮지 않게 */
+    if (!isFs()){
+      var hdTop = $('.top');
+      if (hdTop){ var hdR = stageRect(hdTop); if (hdR.height > 4 && hdR.bottom > 0 && hdR.bottom < H * 0.5) t = Math.max(t, Math.round(hdR.bottom + 4)); }
+    }
     /* 2026-12-28: 일반 모드에서는 #gvFooter(토글 줄+투명도 줄+독) 바깥 위쪽까지만 — 패널이 하단 바를 덮지 않게 */
     var ftEl = document.getElementById('gvFooter');
     var dkEl = document.getElementById('dock');
@@ -3766,6 +3864,7 @@ ready(function(){
       if (e.target && e.target.closest && e.target.closest('button, input, a, select, label')) return;
       dragging = true; pid = e.pointerId; moved = false;
       var r = stageRect(panel); var pt = stagePoint(e); sx = pt.x; sy = pt.y; ox = r.left; oy = r.top;
+      try { mzBegin('voc', panel); } catch (er) {}
       try { handle.setPointerCapture(pid); } catch (err) {}
       panel.classList.add('dragging');
       e.stopPropagation();
@@ -3778,8 +3877,7 @@ ready(function(){
       var pw = panel.offsetWidth, ph = panel.offsetHeight;
       var c0 = stageClamp(ox + dx, oy + dy, pw, ph);
       var nx = c0.left, ny = c0.top;
-      var sg = snapFor(panel, nx, ny);
-      if (sg){ nx = sg.x; ny = sg.y; showGuideAt(panel, sg); } else hideGuide();
+      mzMove('voc', panel, pt.x, pt.y);
       panel.style.left = Math.round(nx) + 'px'; panel.style.top = Math.round(ny) + 'px';
     });
     function end(e){
@@ -3788,10 +3886,16 @@ ready(function(){
       try { handle.releasePointerCapture(e.pointerId); } catch (err) {}
       hideGuide();
       if (moved){
-        panel.style.transition = 'left .16s ease, top .16s ease';
-        setTimeout(function(){ panel.style.transition = ''; }, 220);
         savePos(key, parseFloat(panel.style.left), parseFloat(panel.style.top));
-        resetIdle();
+        var upV = stagePoint(e);
+        var zoneV = mzEnd('voc', panel, upV.x, upV.y);
+        if (zoneV === 'edgeL' || zoneV === 'edgeR'){ mzDock('voc', panel, zoneV); resetIdle(); }
+        else if (zoneV === 'home'){ mzSnapHome('voc', panel, function(){ clearPos(key); layoutPanels(); showToast(T_().resetToast); }); resetIdle(); }
+        else {
+          panel.style.transition = 'left .16s ease, top .16s ease';
+          setTimeout(function(){ panel.style.transition = ''; }, 220);
+          resetIdle();
+        }
       } else {
         var pt = stagePoint(e); var now = Date.now();
         if (now - lastTap < 330 && Math.hypot(pt.x - lx, pt.y - ly) < 32){
@@ -3847,6 +3951,7 @@ ready(function(){
       dragging = true; pid = e.pointerId; moved = false; flowDrag = isFlow(); tlDragging = false;
       var pt = stagePoint(e); sx = pt.x; sy = pt.y;
       var r = stageRect(timelinePanel); ox = r.left; oy = r.top;
+      try { mzBegin('tl', timelinePanel); } catch (er) {}
       try { tlTop.setPointerCapture(pid); } catch (err) {}
       e.stopPropagation();
     });
@@ -3866,8 +3971,8 @@ ready(function(){
         /* [2026-12-29] 일반 모드에서도 지도·설명 위 어디든 자유 배치 — 하단 바 위·뷰포트 안으로만 클램프 */
         var cl = stageClamp(floatX + dx, floatY + dy, timelinePanel.offsetWidth, timelinePanel.offsetHeight);
         var nx = cl.left, ny = cl.top;
-        var sg = snapFor(timelinePanel, nx, ny);
-        if (sg){ var sc0 = stageClamp(sg.x, sg.y, timelinePanel.offsetWidth, timelinePanel.offsetHeight); nx = sc0.left; ny = sc0.top; showGuideAt(timelinePanel, { x: nx, y: ny }); } else hideGuide();
+        /* [2026-12-29] 옛 자석 스냅 제거 — 자유 배치 + 자석 드롭존(가장자리 수납 / 기본 슬롯)만 하이라이트 */
+        mzMove('tl', timelinePanel, pt.x, pt.y);
         timelinePanel.style.setProperty('--tl-x', Math.round(nx) + 'px');
         timelinePanel.style.setProperty('--tl-y', Math.round(ny) + 'px');
         if (e.cancelable) e.preventDefault();
@@ -3878,8 +3983,7 @@ ready(function(){
       var pw = timelinePanel.offsetWidth, ph = timelinePanel.offsetHeight;
       var c1 = stageClamp(ox + dx, oy + dy, pw, ph);
       var nx2 = c1.left, ny2 = c1.top;
-      var sg2 = snapFor(timelinePanel, nx2, ny2);
-      if (sg2){ var sc1 = stageClamp(sg2.x, sg2.y, pw, ph); nx2 = sc1.left; ny2 = sc1.top; showGuideAt(timelinePanel, { x: nx2, y: ny2 }); } else hideGuide();
+      mzMove('tl', timelinePanel, pt.x, pt.y);
       timelinePanel.style.left = Math.round(nx2) + 'px'; timelinePanel.style.top = Math.round(ny2) + 'px';
     });
     function end(e){
@@ -3888,20 +3992,26 @@ ready(function(){
       try { tlTop.releasePointerCapture(e.pointerId); } catch (err) {}
       hideGuide(); hideDockGuide();
       if (moved){
+        var upT = stagePoint(e);
+        var zoneT = mzEnd('tl', timelinePanel, upT.x, upT.y);
         if (flowDrag){
-          /* [2026-12-29] 슬롯 도킹으로 튕겨 돌아가지 않는다 — 놓은 좌표 그대로 고정(localStorage 저장) */
+          /* [2026-12-29] 놓은 좌표 그대로 고정(localStorage) — 자석 드롭존에 놓으면 톡! 스냅 */
           var fx = parseFloat(timelinePanel.style.getPropertyValue('--tl-x'));
           var fy = parseFloat(timelinePanel.style.getPropertyValue('--tl-y'));
           if (isFinite(fx) && isFinite(fy)){ floatX = fx; floatY = fy; }
           savePos(LS_POS_TL, floatX, floatY);
-          layoutPanels();
-          showToast(T_().floatToast);
-          resetIdle();
+          if (zoneT === 'edgeL' || zoneT === 'edgeR'){ mzDock('tl', timelinePanel, zoneT); resetIdle(); }
+          else if (zoneT === 'home'){ mzSnapHome('tl', timelinePanel, function(){ clearPos(LS_POS_TL); if (tlFloat) setTlFloat(false, true); layoutPanels(); showToast(T_().resetToast); }); resetIdle(); }
+          else { layoutPanels(); showToast(T_().floatToast); resetIdle(); }
         } else {
-          timelinePanel.style.transition = 'left .16s ease, top .16s ease';
-          setTimeout(function(){ timelinePanel.style.transition = ''; }, 220);
           savePos(LS_POS_TL, parseFloat(timelinePanel.style.left), parseFloat(timelinePanel.style.top));
-          resetIdle();
+          if (zoneT === 'edgeL' || zoneT === 'edgeR'){ mzDock('tl', timelinePanel, zoneT); resetIdle(); }
+          else if (zoneT === 'home'){ mzSnapHome('tl', timelinePanel, function(){ clearPos(LS_POS_TL); layoutPanels(); showToast(T_().resetToast); }); resetIdle(); }
+          else {
+            timelinePanel.style.transition = 'left .16s ease, top .16s ease';
+            setTimeout(function(){ timelinePanel.style.transition = ''; }, 220);
+            resetIdle();
+          }
         }
       } else {
         var pt = stagePoint(e); var now = Date.now();
@@ -3993,6 +4103,7 @@ ready(function(){
       if (e.target && e.target.closest && e.target.closest('button, input, a, select, label, .hyb-rs')) return;
       dragging = true; pid = e.pointerId; moved = false;
       var r = stageRect(legendEl); var pt = stagePoint(e); sx = pt.x; sy = pt.y; ox = r.left; oy = r.top;
+      try { mzBegin('lg', legendEl); } catch (er) {}
       try { legendEl.setPointerCapture(pid); } catch (err) {}
       e.stopPropagation();
     });
@@ -4010,6 +4121,7 @@ ready(function(){
       }
       var c = stageClamp(ox + dx, oy + dy, legendEl.offsetWidth, legendEl.offsetHeight);
       setLgVar(c.left, c.top);
+      mzMove('lg', legendEl, pt.x, pt.y);
       if (e.cancelable) e.preventDefault();
     });
     function end(e){
@@ -4022,9 +4134,10 @@ ready(function(){
         var r = stageRect(legendEl);
         savePos(LS_POS_LG, r.left, r.top);
         resetIdle();
-        var pt = stagePoint(e), vw = VW();
-        if (pt.x <= 20) gvDockEdge('lg', 'edgeL', r.top);
-        else if (pt.x >= vw - 20) gvDockEdge('lg', 'edgeR', r.top);
+        var pt = stagePoint(e);
+        var zoneL = mzEnd('lg', legendEl, pt.x, pt.y);
+        if (zoneL === 'edgeL' || zoneL === 'edgeR') mzDock('lg', legendEl, zoneL);
+        else if (zoneL === 'home') mzSnapHome('lg', legendEl, function(){ resetLegend(); });
       }
     }
     legendEl.addEventListener('pointerup', end);
@@ -4143,6 +4256,7 @@ ready(function(){
       if (e.target && e.target.closest && e.target.closest('button, input, a, select, label, .hyb-rs')) return;
       dragging = true; pid = e.pointerId; moved = false;
       var r = stageRect(sideEl); var pt = stagePoint(e); sx = pt.x; sy = pt.y; ox = r.left; oy = r.top;
+      try { mzBegin('desc', sideEl); } catch (er) {}
       try { head.setPointerCapture(pid); } catch (err) {}
       e.stopPropagation();
     });
@@ -4164,6 +4278,7 @@ ready(function(){
       }
       var c = stageClamp(ox + dx, oy + dy, sideEl.offsetWidth, sideEl.offsetHeight);
       sideEl.style.left = Math.round(c.left) + 'px'; sideEl.style.top = Math.round(c.top) + 'px';
+      mzMove('desc', sideEl, pt.x, pt.y);
       if (e.cancelable) e.preventDefault();
     });
     function end(e){
@@ -4176,9 +4291,10 @@ ready(function(){
         savePos(LS_POS_DESC, r.left, r.top);
         try { localStorage.setItem(LS_DESC_SIZE, JSON.stringify(descSize)); } catch (er) {}
         resetIdle();
-        var pt = stagePoint(e), vw = VW();
-        if (pt.x <= 20) gvDockEdge('desc', 'edgeL', r.top);
-        else if (pt.x >= vw - 20) gvDockEdge('desc', 'edgeR', r.top);
+        var pt = stagePoint(e);
+        var zoneD = mzEnd('desc', sideEl, pt.x, pt.y);
+        if (zoneD === 'edgeL' || zoneD === 'edgeR') mzDock('desc', sideEl, zoneD);
+        else if (zoneD === 'home') mzSnapHome('desc', sideEl, function(){ resetDesc(); });
       }
     }
     head.addEventListener('pointerup', end);
@@ -4288,7 +4404,8 @@ ready(function(){
     } catch (e) {}
     ['voc', 'tl', 'lg', 'desc'].forEach(function(w){
       if (gvWin[w]){ gvWin[w].mode = 'panel'; gvWin[w].x = null; gvWin[w].y = null; }
-      gvApplyWin(w, false);
+      /* [2026-12-29] save=true: map-ux edgePanelUX(연표·단어집 엣지 상태 기억)도 panel 로 동기화 — 되돌리기 뒤 옛 엣지가 되살아나지 않게 */
+      gvApplyWin(w, true);
     });
     tlFloat = false; root.classList.remove('tl-float');
     lgFree = false; root.classList.remove('lg-free');
@@ -4301,6 +4418,7 @@ ready(function(){
       root.classList.remove('lg-free');
       legendEl.style.removeProperty('--lg-x'); legendEl.style.removeProperty('--lg-y');
     }
+    try { mapboxReset(); } catch (e) {}
     updateSpacer(); scheduleLayout(); layoutPanels();
   };
 
@@ -6168,8 +6286,7 @@ ready(function(){
     if (window.MutationObserver){
       try { var gvCardEl = document.getElementById('card'); if (gvCardEl) new MutationObserver(function(){ if (captionOn) gvCapUpdate(); }).observe(gvCardEl, { childList: true }); } catch (e) {}
     }
-    gvWatchEdge(vocHead, 'voc');
-    gvWatchEdge(tlTop, 'tl');
+    /* [2026-12-29] 가장자리 수납은 자석 드롭존(mzDock)이 전담 — 옛 pointerup 자동 도킹(gvWatchEdge) 해제 */
     if (window.ResizeObserver){ try { new ResizeObserver(function(){ gvSyncFooterH(); }).observe(gvFooterEl); } catch (e) {} }
     window.addEventListener('resize', function(){
       gvSyncFooterH();
@@ -6179,11 +6296,296 @@ ready(function(){
       window.visualViewport.addEventListener('resize', function(){ gvSyncFooterH(); });
     }
     if (window.MutationObserver){ try { new MutationObserver(function(){ gvApplyTexts(); }).observe(root, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {} }
+    try { initMapResize(); } catch (e) {}
+    try { mapboxRestore(); } catch (e) {}
+    try { mzEnsure(); mzHide(); } catch (e) {}
     layoutPanels();
     setTimeout(function(){ gvSyncFooterH(); layoutPanels(); }, 320);
   }
 
+  /* ══════════════════════════════════════════════════════════════════
+     [2026-12-29] 자석 드롭존 (좌/우 가장자리 수납 · 기본 슬롯 복귀 · 자유 배치) + 180ms '톡' 스냅
+     ══════════════════════════════════════════════════════════════════ */
+  var mzEls = null, mzState = { which: null, home: null, zone: null };
+  function mzParent(){ return isLand() ? (document.getElementById('landWrap') || body) : body; }
+  function mzEnsure(){
+    if (!mzEls){
+      mzEls = {};
+      var defs = [['mzEdgeL', 'mz-edge mz-edge-l'], ['mzEdgeR', 'mz-edge mz-edge-r'], ['mzHome', 'mz-home']];
+      defs.forEach(function(d){
+        var el = document.createElement('div'); el.id = d[0]; el.className = d[1]; el.setAttribute('aria-hidden', 'true');
+        el.innerHTML = '<span class="mz-lbl"></span>'; mzEls[d[0]] = el;
+      });
+    }
+    var par = mzParent();
+    Object.keys(mzEls).forEach(function(k){ var e = mzEls[k]; if (e.parentNode !== par) par.appendChild(e); });
+    return mzEls;
+  }
+  function mzLabelText(k){
+    var L = lang || 'ko';
+    var D = {
+      ko: { home: '기본 자리로', L: '왼쪽에 넣기', R: '오른쪽에 넣기' },
+      en: { home: 'Back to default', L: 'Dock left', R: 'Dock right' },
+      ja: { home: '元の位置へ', L: '左端に収納', R: '右端に収納' },
+      'zh-TW': { home: '回到預設位置', L: '收進左側', R: '收進右側' },
+      'zh-CN': { home: '回到默认位置', L: '收进左侧', R: '收进右侧' }
+    };
+    return (D[L] || D.ko)[k];
+  }
+  function mzIn(r, x, y){ return !!r && x >= r.left && x <= r.left + r.width && y >= r.top && y <= r.top + r.height; }
+  function mzPad(r, p){ return { left: r.left - p, top: r.top - p, width: r.width + 2 * p, height: r.height + 2 * p }; }
+  function mzMeasureTlFlow(){
+    var el = timelinePanel;
+    if (!root.classList.contains('tl-float')) return stageRect(el);
+    var sh = tlSpacer ? tlSpacer.style.height : '';
+    var stT = tlSpacer ? tlSpacer.style.transition : '';
+    var hadSized = el.classList.contains('hyb-sized');
+    var w0 = el.style.width, h0 = el.style.height;
+    root.classList.remove('tl-float');
+    if (hadSized){ el.classList.remove('hyb-sized'); el.style.removeProperty('width'); el.style.removeProperty('height'); }
+    if (tlSpacer){ tlSpacer.style.transition = 'none'; tlSpacer.style.height = Math.max(0, el.offsetHeight) + 'px'; }
+    var r = stageRect(el);
+    root.classList.add('tl-float');
+    if (tlSpacer){ tlSpacer.style.height = sh; tlSpacer.style.transition = stT; }
+    if (hadSized){ el.classList.add('hyb-sized'); if (w0) el.style.width = w0; if (h0) el.style.height = h0; }
+    return (r && r.width > 2 && r.height > 2) ? r : null;
+  }
+  function mzHomeRect(which){
+    if (which === 'tl'){
+      if (isFlow()) return mzMeasureTlFlow();
+      if (!getPos(LS_POS_TL)) return stageRect(timelinePanel);
+      var td = timelineDefault();
+      return { left: td.left, top: td.top, width: td.width, height: timelinePanel.offsetHeight || 120 };
+    }
+    if (which === 'lg'){
+      if (!legendEl) return null;
+      var hadFree = root.classList.contains('lg-free');
+      var hadSized2 = legendEl.classList.contains('hyb-sized');
+      var w0 = legendEl.style.width, h0 = legendEl.style.height;
+      var lx = legendEl.style.getPropertyValue('--lg-x'), ly = legendEl.style.getPropertyValue('--lg-y');
+      root.classList.remove('lg-free'); legendEl.classList.remove('hyb-sized');
+      legendEl.style.removeProperty('width'); legendEl.style.removeProperty('height');
+      legendEl.style.removeProperty('--lg-x'); legendEl.style.removeProperty('--lg-y');
+      var r = stageRect(legendEl);
+      if (hadFree) root.classList.add('lg-free');
+      if (hadSized2) legendEl.classList.add('hyb-sized');
+      if (w0) legendEl.style.width = w0; if (h0) legendEl.style.height = h0;
+      if (lx) legendEl.style.setProperty('--lg-x', lx); if (ly) legendEl.style.setProperty('--lg-y', ly);
+      return (r && r.width > 2 && r.height > 2) ? r : null;
+    }
+    if (which === 'desc'){
+      if (!sideEl) return null;
+      var hadFreeD = root.classList.contains('desc-free');
+      var hadSizedD = sideEl.classList.contains('hyb-sized');
+      var dl = sideEl.style.left, dt = sideEl.style.top, dw = sideEl.style.width, dh = sideEl.style.height;
+      root.classList.remove('desc-free'); sideEl.classList.remove('hyb-sized');
+      ['left', 'top', 'width', 'height'].forEach(function(p){ sideEl.style.removeProperty(p); });
+      var rd = stageRect(sideEl);
+      if (hadFreeD) root.classList.add('desc-free');
+      if (hadSizedD) sideEl.classList.add('hyb-sized');
+      if (dl) sideEl.style.left = dl; if (dt) sideEl.style.top = dt; if (dw) sideEl.style.width = dw; if (dh) sideEl.style.height = dh;
+      return (rd && rd.width > 2 && rd.height > 2) ? rd : null;
+    }
+    if (which === 'voc'){
+      if (!vocPanel) return null;
+      var vw0 = vocPanel.offsetWidth || 240, vh0 = vocPanel.offsetHeight || 200;
+      var vd = vocabDefault(vw0, vh0);
+      var vc = stageClamp(vd.left, vd.top, vw0, vh0);
+      return { left: vc.left, top: vc.top, width: vw0, height: vh0 };
+    }
+    return null;
+  }
+  function mzBegin(which, el){
+    mzState.which = which; mzState.zone = null; mzState.home = null;
+    try { mzState.home = mzHomeRect(which); } catch (e) { mzState.home = null; }
+    if (mzState.home){
+      var li = stageLimits(), h = mzState.home;
+      if (h.left < li.l) h.left = li.l;
+      if (h.top < li.t) h.top = li.t;
+      if (h.left + h.width > li.r) h.width = Math.max(60, li.r - h.left);
+      if (h.top + h.height > li.b) h.height = Math.max(40, li.b - h.top);
+    }
+  }
+  function mzShow(zone){
+    var m = mzEnsure();
+    ['mzEdgeL', 'mzEdgeR', 'mzHome'].forEach(function(k){ m[k].classList.remove('on'); });
+    if (zone === 'edgeL' || zone === 'edgeR'){
+      var e = zone === 'edgeL' ? m.mzEdgeL : m.mzEdgeR;
+      var li = stageLimits();
+      var top = Math.max(0, li.t), hh = Math.max(60, li.b - top);
+      e.style.top = Math.round(top) + 'px'; e.style.height = Math.round(hh) + 'px'; e.style.bottom = 'auto';
+      var lb = e.querySelector('.mz-lbl'); if (lb) lb.textContent = mzLabelText(zone === 'edgeL' ? 'L' : 'R');
+      e.classList.add('on');
+    } else if (zone === 'home' && mzState.home){
+      var h = mzState.home, W = VW(), H = VH();
+      var gw = Math.min(h.width, W - 4), gh = Math.min(h.height, H - 24);
+      m.mzHome.style.left = Math.round(clamp(h.left, 2, Math.max(2, W - gw - 2))) + 'px';
+      m.mzHome.style.top = Math.round(clamp(h.top, 22, Math.max(22, H - gh - 4))) + 'px';
+      m.mzHome.style.width = Math.round(gw) + 'px'; m.mzHome.style.height = Math.round(gh) + 'px';
+      var lb2 = m.mzHome.querySelector('.mz-lbl'); if (lb2) lb2.textContent = mzLabelText('home');
+      m.mzHome.classList.add('on');
+    }
+  }
+  function mzMove(which, el, px, py){
+    if (mzState.which !== which) mzBegin(which, el);
+    var W = VW(), cur = mzState.zone, z = null;
+    var eL = px <= 30 || (cur === 'edgeL' && px <= 38);
+    var eR = px >= W - 30 || (cur === 'edgeR' && px >= W - 38);
+    if (eL) z = 'edgeL';
+    else if (eR) z = 'edgeR';
+    else if (mzState.home){
+      /* [2026-12-29] 홈 판정은 포인터 위치만 — 큰 패널도 손가락이 기본 슬롯을 벗어나면 바로 하이라이트 OFF */
+      var h = mzState.home;
+      var pad = (cur === 'home') ? 26 : 18;
+      if (mzIn(mzPad(h, pad), px, py)) z = 'home';
+    }
+    mzState.zone = z;
+    try { mzShow(z); } catch (e) {}
+    return z;
+  }
+  function mzHide(){ if (mzEls){ ['mzEdgeL', 'mzEdgeR', 'mzHome'].forEach(function(k){ mzEls[k].classList.remove('on'); }); } }
+  function mzEnd(which, el, px, py){
+    if (px > 0 && py > 0 && mzState.which === which){ try { mzMove(which, el, px, py); } catch (e) {} }
+    var z = mzState.zone;
+    mzHide(); mzState.which = null; mzState.zone = null;
+    return z || null;
+  }
+  function mzReduced(){ try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
+  function mzVib(){ try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} }
+  function mzDock(which, el, zone){
+    mzVib(); mzHide();
+    var top = stageRect(el).top;
+    var tabIds = { tl: 'gvTlEdge', voc: 'gvVocEdge', lg: 'gvLgEdge', desc: 'gvDescEdge' };
+    function finish(){
+      el.classList.remove('mz-tuck-l', 'mz-tuck-r');
+      try { gvDockEdge(which, zone, top); } catch (e) {}
+      var tab = document.getElementById(tabIds[which] || '');
+      if (tab && !mzReduced()){ tab.classList.remove('mz-tab-pop'); void tab.offsetWidth; tab.classList.add('mz-tab-pop'); setTimeout(function(){ tab.classList.remove('mz-tab-pop'); }, 320); }
+    }
+    if (mzReduced()){ finish(); return; }
+    el.classList.add(zone === 'edgeL' ? 'mz-tuck-l' : 'mz-tuck-r');
+    setTimeout(finish, 180);
+  }
+  function mzSnapHome(which, el, done){
+    mzVib(); mzHide();
+    var h = mzState.home;
+    if (!h){ try { done(); } catch (e) {} return; }
+    if (mzReduced()){ try { done(); } catch (e) {} return; }
+    if (which === 'tl' && isFlow() && tlFloat){
+      timelinePanel.classList.add('mz-snap');
+      timelinePanel.style.setProperty('--tl-x', Math.round(h.left) + 'px');
+      timelinePanel.style.setProperty('--tl-y', Math.round(h.top) + 'px');
+    } else if (which === 'lg' && root.classList.contains('lg-free')){
+      el.classList.add('mz-snap');
+      el.style.setProperty('--lg-x', Math.round(h.left) + 'px');
+      el.style.setProperty('--lg-y', Math.round(h.top) + 'px');
+    } else {
+      el.classList.add('mz-snap');
+      el.style.left = Math.round(h.left) + 'px';
+      el.style.top = Math.round(h.top) + 'px';
+    }
+    setTimeout(function(){ el.classList.remove('mz-snap'); try { done(); } catch (e) {} }, 190);
+  }
+  window.__romeMagnet = { begin: mzBegin, move: mzMove, end: mzEnd, dock: mzDock, snapHome: mzSnapHome, homeRect: mzHomeRect, state: function(){ return { which: mzState.which, zone: mzState.zone, home: mzState.home }; } };
+
+  /* ══════════════════════════════════════════════════════════════════
+     [2026-12-29] 지도/지구본(#mapbox) 모서리 // 리사이즈 — 저장/복원 + ⚙ 창 위치 되돌리기 연동
+     ══════════════════════════════════════════════════════════════════ */
+  var LS_MAP_SIZE = 'usannote_roman_mapbox_size_v1';
+  var mapSize = null, mapNudgeRaf = 0;
+  try { var msz0 = JSON.parse(localStorage.getItem(LS_MAP_SIZE) || 'null'); if (msz0 && msz0.w && msz0.h) mapSize = msz0; } catch (e) {}
+  function mapboxNudge(){
+    if (mapNudgeRaf) return;
+    mapNudgeRaf = requestAnimationFrame(function(){
+      mapNudgeRaf = 0;
+      try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    });
+  }
+  function mapboxLimits(){
+    var li = stageLimits();
+    var sc = document.querySelector('.stage-col');
+    var maxW = Math.max(200, Math.min(li.r - li.l, (sc && sc.clientWidth) ? sc.clientWidth : (li.r - li.l)));
+    var mr = mapbox.getBoundingClientRect();
+    var topNow = Math.max(li.t, mr.top);
+    var maxH = Math.max(140, li.b - topNow);
+    return { minW: 200, minH: 140, maxW: maxW, maxH: maxH, li: li };
+  }
+  function mapboxSetSize(w, h){
+    mapbox.classList.add('hyb-sized');
+    mapbox.style.width = Math.round(w) + 'px';
+    mapbox.style.height = Math.round(h) + 'px';
+    mapbox.style.aspectRatio = 'auto';
+  }
+  function mapboxRestore(){
+    if (!mapSize || isFs() || !mapbox) return;
+    var L = mapboxLimits();
+    mapboxSetSize(clamp(mapSize.w, L.minW, L.maxW), clamp(mapSize.h, L.minH, L.maxH));
+  }
+  function mapboxReset(){
+    mapSize = null;
+    try { localStorage.removeItem(LS_MAP_SIZE); } catch (e) {}
+    if (!mapbox) return;
+    mapbox.classList.remove('hyb-sized');
+    ['width', 'height'].forEach(function(p){ mapbox.style.removeProperty(p); });
+    mapbox.style.removeProperty('aspect-ratio');
+    try { var i = ROME.cur(); var S = SCENES[i]; if (S && S.vb) mapbox.style.aspectRatio = S.vb[2] + ' / ' + S.vb[3]; } catch (e) {}
+    mapboxNudge();
+  }
+  function initMapResize(){
+    if (!mapbox || mapbox.querySelector(':scope > .hyb-rs')) return;
+    var hd = document.createElement('div'); hd.className = 'hyb-rs'; hd.id = 'mapRs'; hd.setAttribute('aria-hidden', 'true');
+    hd.innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 7 7 19M19 13l-6 6"/></svg>';
+    mapbox.appendChild(hd);
+    var dragging = false, pid = null, sx = 0, sy = 0, sw0 = 0, sh0 = 0;
+    function down(e){
+      if (root.classList.contains('hyb-lock')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault(); e.stopPropagation();
+      var r = mapbox.getBoundingClientRect();
+      dragging = true; pid = e.pointerId; sx = e.clientX; sy = e.clientY; sw0 = r.width; sh0 = r.height;
+      mapbox.classList.add('hyb-rs-on'); mapbox.setAttribute('data-rs-busy', '1');
+      root.classList.add('hyb-rs-busy');
+      try { hd.setPointerCapture(pid); } catch (er) {}
+      try { var sel = window.getSelection && window.getSelection(); if (sel && sel.removeAllRanges) sel.removeAllRanges(); } catch (er) {}
+    }
+    function move(e){
+      if (!dragging || (e.pointerId !== undefined && e.pointerId !== pid)) return;
+      var L = mapboxLimits();
+      var l = mapbox.getBoundingClientRect().left;
+      var maxW = Math.max(L.minW, Math.min(L.maxW, L.li.r - l));
+      var w = clamp(sw0 + (e.clientX - sx), L.minW, maxW);
+      var h = clamp(sh0 + (e.clientY - sy), L.minH, L.maxH);
+      mapboxSetSize(w, h);
+      mapboxNudge();
+      if (e.cancelable) e.preventDefault();
+      e.stopPropagation();
+    }
+    function end(e){
+      if (!dragging) return;
+      dragging = false; pid = null;
+      mapbox.classList.remove('hyb-rs-on'); mapbox.removeAttribute('data-rs-busy'); root.classList.remove('hyb-rs-busy');
+      try { hd.releasePointerCapture(e.pointerId); } catch (er) {}
+      var r = mapbox.getBoundingClientRect();
+      if (Math.round(r.width) !== Math.round(sw0) || Math.round(r.height) !== Math.round(sh0)){
+        mapSize = { w: Math.round(r.width), h: Math.round(r.height) };
+        try { localStorage.setItem(LS_MAP_SIZE, JSON.stringify(mapSize)); } catch (er) {}
+        try { resetIdle(); } catch (er) {}
+      }
+      mapboxNudge();
+    }
+    hd.addEventListener('pointerdown', down);
+    hd.addEventListener('touchstart', function(e){ e.preventDefault(); e.stopPropagation(); }, { passive: false });
+    hd.addEventListener('touchmove', function(e){ e.preventDefault(); e.stopPropagation(); }, { passive: false });
+    hd.addEventListener('pointermove', move);
+    hd.addEventListener('pointerup', end); hd.addEventListener('pointercancel', end);
+    window.addEventListener('pointermove', function(e){ if (dragging && (e.pointerId === undefined || e.pointerId === pid)) move(e); }, true);
+    window.addEventListener('pointerup', function(e){ if (dragging) end(e); }, true);
+    window.addEventListener('pointercancel', function(e){ if (dragging) end(e); }, true);
+    try { new MutationObserver(function(){ if (!isFs() && mapSize && !mapbox.style.width){ mapboxRestore(); mapboxNudge(); } }).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+  }
+
   /* ───── 시작 ───── */
+  try { mapboxRestore(); } catch (e) {}
   var savedLang = 'ko';
   try { var sl = localStorage.getItem(LS_LANG); if (sl && T[sl]) savedLang = sl; } catch (e) {}
   applyOrderVars();
@@ -8559,7 +8961,7 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   var doc = document, root = doc.documentElement;
   var mapbox = doc.getElementById('mapbox');
   if (!mapbox) return;
-  var EXCLUDE = '.pin, .hit, .relic, .vz-card, button, a, input, select, textarea, [role="button"], [role="slider"], .gpin, .gpin-lbl, .globe-overlay, #viewSwitch, .zoom-gauge, .eraTag, .wm, .globe-status, .gold-pop, .sel-pop, .ux-pop';
+  var EXCLUDE = '.pin, .hit, .relic, .vz-card, button, a, input, select, textarea, [role="button"], [role="slider"], .gpin, .gpin-lbl, .globe-overlay, #viewSwitch, .zoom-gauge, .eraTag, .wm, .globe-status, .gold-pop, .sel-pop, .ux-pop, .hyb-rs';
   var POPS = ['opPop', 'langPop', 'layoutPop', 'selPop', 'hybSet'];
   function inFs(){ return root.classList.contains('ux-fs') || !!doc.fullscreenElement; }
   function isShown(el){
@@ -8631,6 +9033,104 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
     if (a.pop){ closeOwnPops(); return; }           /* 팝업 닫기 탭 → 닫기만 */
     togglePlay();
   }, true);
+})();
+</script>
+<script id="map-rs-click-guard-js">
+(function(){
+  var doc = document;
+  doc.addEventListener('click', function(ev){
+    if (ev.target && ev.target.closest && ev.target.closest('#mapbox > .hyb-rs')){ ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); }
+  }, true);
+})();
+</script>
+<script id="header-tools-js">
+/* ═══ 2026-12-29 상단 헤더 우측 모노라인 4아이콘: [3D][↑↓][🌐][⚙] ═══
+   · 3D: 지도 위 좌상단 검은 3D 알약(#viewSwitch)을 헤더로 통합 (전체화면은 기존 #viewSwitch 유지)
+   · ↑↓: 장면 설명 위 ↑/↓ 순서 화살표(.hyb-mv-card) 표시 ON/OFF 토글 — 기본 OFF, localStorage 저장 */
+(function(){
+  'use strict';
+  var doc = document, root = doc.documentElement;
+  var LS_ORDER_ARROWS = 'usannote_roman_order_arrows_v1';
+  function $(s, e){ return (e || doc).querySelector(s); }
+  function arrowsOn(){ try { return localStorage.getItem(LS_ORDER_ARROWS) === '1'; } catch (e) { return false; } }
+  function toast(msg){
+    var t = doc.getElementById('goldToast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  }
+  function applyArrows(on, save){
+    root.classList.toggle('roman-order-arrows', !!on);
+    if (save){ try { localStorage.setItem(LS_ORDER_ARROWS, on ? '1' : '0'); } catch (e) {} }
+    var b = doc.getElementById('hybHdrOrder');
+    if (b) b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  function apply3d(){
+    var b = doc.getElementById('hybHdr3d');
+    if (b) b.setAttribute('aria-pressed', root.classList.contains('globe-on') ? 'true' : 'false');
+  }
+  var LBL = {
+    ko: { b3: '3D 지구본 보기 전환', mv: '순서 화살표 버튼 표시', on3: '3D 지구본 ON', off3: '2D 지도로 전환', on: '순서 화살표 버튼 ON', off: '순서 화살표 버튼 OFF' },
+    en: { b3: 'Toggle 3D globe', mv: 'Show order arrow buttons', on3: '3D globe ON', off3: 'Switched to 2D map', on: 'Order arrows ON', off: 'Order arrows OFF' },
+    ja: { b3: '3D地球儀の表示切替', mv: '順序矢印ボタンを表示', on3: '3D地球儀 ON', off3: '2D地図に切替', on: '順序矢印ボタン ON', off: '順序矢印ボタン OFF' },
+    'zh-TW': { b3: '切換 3D 地球儀', mv: '顯示順序箭頭按鈕', on3: '3D 地球儀 ON', off3: '已切換為 2D 地圖', on: '順序箭頭按鈕 ON', off: '順序箭頭按鈕 OFF' },
+    'zh-CN': { b3: '切换 3D 地球仪', mv: '显示顺序箭头按钮', on3: '3D 地球仪 ON', off3: '已切换为 2D 地图', on: '顺序箭头按钮 ON', off: '顺序箭头按钮 OFF' }
+  };
+  function lbl(k){ var L = LBL[root.getAttribute('lang') || 'ko'] || LBL.ko; return L[k]; }
+  function applyLabels(){
+    var b3 = doc.getElementById('hybHdr3d'), bm = doc.getElementById('hybHdrOrder');
+    if (b3){ b3.setAttribute('aria-label', lbl('b3')); b3.title = lbl('b3'); }
+    if (bm){ bm.setAttribute('aria-label', lbl('mv')); bm.title = lbl('mv'); }
+  }
+  var ICON_3D = '<svg class="hyb-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4 20 7.8v8.4L12 20.6 4 16.2V7.8z"/><path d="M4 7.8 12 12.2l8-4.4M12 12.2v8.4"/></svg>';
+  var ICON_MV = '<svg class="hyb-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 10.4 12 6.4l4 4M8 13.6l4 4 4-4"/></svg>';
+  function mkBtn(id){
+    var b = doc.createElement('button'); b.type = 'button'; b.id = id; b.className = 'hyb-hdr-btn'; return b;
+  }
+  function init(){
+    var top = $('.top'); if (!top) return;
+    var hl = doc.getElementById('hLang');
+    if (!hl || !doc.getElementById('hybSetBtn')) return;
+    if (!doc.getElementById('hybHdr3d')){
+      var b3 = mkBtn('hybHdr3d');
+      b3.innerHTML = ICON_3D + '<span class="hyb-hdr-3dtx" aria-hidden="true">3D</span>';
+      b3.setAttribute('aria-pressed', 'false');
+      b3.setAttribute('aria-label', '3D 지구본 보기 전환');
+      b3.title = '3D 지구본';
+      top.insertBefore(b3, hl);
+      b3.addEventListener('click', function(e){
+        e.stopPropagation();
+        var m3 = root.classList.contains('globe-on');
+        var tgt = doc.getElementById(m3 ? 'vs2d' : 'vs3d');
+        if (tgt) tgt.click();
+        setTimeout(apply3d, 30); setTimeout(apply3d, 400);
+        setTimeout(function(){ toast(lbl(root.classList.contains('globe-on') ? 'on3' : 'off3')); }, 60);
+      });
+    }
+    if (!doc.getElementById('hybHdrOrder')){
+      var bm = mkBtn('hybHdrOrder');
+      bm.innerHTML = ICON_MV;
+      bm.setAttribute('aria-pressed', 'false');
+      bm.setAttribute('aria-label', '순서 화살표 버튼 표시');
+      bm.title = '순서 화살표 버튼';
+      top.insertBefore(bm, hl);
+      bm.addEventListener('click', function(e){
+        e.stopPropagation();
+        var on = !root.classList.contains('roman-order-arrows');
+        applyArrows(on, true);
+        toast(lbl(on ? 'on' : 'off'));
+      });
+    }
+    apply3d(); applyArrows(arrowsOn(), false); applyLabels();
+    try { new MutationObserver(apply3d).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    try { new MutationObserver(applyLabels).observe(root, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
+  }
+  var tries = 0;
+  function wait(){
+    if (doc.getElementById('hybSetBtn') && doc.getElementById('hLang')){ init(); return; }
+    if (tries++ < 160) setTimeout(wait, 50);
+  }
+  wait();
+  window.addEventListener('load', function(){ setTimeout(function(){ if (!doc.getElementById('hybHdr3d')){ tries = 0; wait(); } }, 150); });
 })();
 </script>
 </body>
