@@ -51,7 +51,8 @@ var state={
   raf:0, running:false, lastT:0,
   pins:[], labels:[], obstacles:[], selId:null, dotD:24, dotR:12, pinFont:17, offScale:1,
   pal:null, buf:null, sceneRegions:[],
-  time:0, animUntil:0, lastAnim:0, reduce:false, hasReliefImg:null, engine:'discovery-dark-relief', dbg:{}
+  time:0, animUntil:0, lastAnim:0, reduce:false, hasReliefImg:null, engine:'discovery-dark-relief', dbg:{},
+  shipScene:-1, shipRoutes:null, shipShips:null, shipBeacons:null, shipInfo:[], shipT:0, shipT0:0, shipBase:0, shipDirty:true, shipKey:'', shipDrawCount:0
 };
 var gl=null, canvasL=canvas;
 
@@ -1100,6 +1101,7 @@ function frame(ts){
       if(t0){ var ms=performance.now()-t0; state.lastRenderMs=ms; state.maxRenderMs=Math.max(state.maxRenderMs||0, ms); state.renderCount=(state.renderCount||0)+1; }
     }catch(e){ failSafe('error', e); }
   }
+  shipFrame(ts);   /* [2026-12-29] 황금 범선·항적·비컨 (2D 오버레이, 30fps 스로틀) */
 }
 function startLoop(){
   if(state.running) return;
@@ -1132,6 +1134,7 @@ function resizeCanvas(){
   /* [2026-12-29] 캔버스 버퍼(width/height) 초기화는 render() 안에서 곧바로 이어 그린다 —
      여기서 먼저 지워 버리면 다음 rAF 까지 빈(어두운) 캔버스 프레임이 보여 지도가 깜빡인다 (실기기 영상 36415) */
   state.overlayDirty=true;
+  state.shipDirty=true; state.shipKey=''; state.shipT0=0;
   return true;
 }
 /* [2026-12-29] 리사이즈 직후 같은 태스크에서 즉시 다시 그린다 — 빈 캔버스 프레임 0 (깜빡임 차단) */
@@ -1140,6 +1143,7 @@ function paintNow(){
   try{
     state.dirty=false; state.overlayDirty=false;
     render(); updateOverlay();
+    shipPaintNow();
     return true;
   }catch(e){ failSafe('error', e); return false; }
 }
@@ -1177,6 +1181,7 @@ function setMode(m, user){
     state.sceneRegions=(CPU&&CPU.sceneRegions)||[];
     focusScene(state.cur, true);
     buildOverlay(state.cur);
+    shipBuild(state.cur);
     state.animUntil=((window.performance&&performance.now)?performance.now():Date.now())+6000;
     state.lastAnim=0;
     startLoop();
@@ -1186,6 +1191,7 @@ function setMode(m, user){
   } else {
     stopLoop();
     state.lastT=0;
+    state.shipKey=''; state.shipT0=0;
   }
   if(user){ try{ localStorage.setItem(LS_MODE, m); }catch(e){} }
   updateAria();
@@ -1226,7 +1232,7 @@ function boot(){
   document.addEventListener('exp:scene', function(ev){
     var i=(ev.detail&&typeof ev.detail.i==='number')?ev.detail.i:ROME.cur();
     state.cur=i;
-    if(state.mode==='3d'){ focusScene(i, false); buildOverlay(i); state.dirty=true; state.animUntil=((window.performance&&performance.now)?performance.now():Date.now())+6000; }
+    if(state.mode==='3d'){ focusScene(i, false); buildOverlay(i); shipBuild(i); state.dirty=true; state.animUntil=((window.performance&&performance.now)?performance.now():Date.now())+6000; }
   });
   /* SVG 라벨·핀 텍스트(언어 전환 등)가 바뀌면 오버레이 재구성 */
   var tObs=0;
@@ -1256,7 +1262,395 @@ function boot(){
   window.addEventListener('resize', onResize);
   window.addEventListener('orientationchange', function(){ setTimeout(onResize,150); });
   if(window.ResizeObserver){ try{ new ResizeObserver(onResize).observe(mapbox); }catch(e){} }
+  /* 탭이 다시 보이면 범선 캔버스를 바로 이어 그린다(숨김 중 rAF 정지 → 복귀 시 첫 프레임 지연 0) */
+  try{ document.addEventListener('visibilitychange', function(){ if(!document.hidden){ state.shipT0=0; state.shipKey=''; state.dirty=true; } }); }catch(e){}
   updateAria();
+}
+
+/* ═══ 11. 황금 범선 · 항적 · 항구 비컨 — 2D 오버레이 캔버스(#globeShips) ═══
+   discovery-3d 마스터의 카라벨·갈레온 실루엣(같은 Path)을 박물관 팔레트(금·아이보리)로 다시 그린
+   스프라이트를, 지구본과 같은 카메라 행렬(updateOverlay 의 pr 과 동일)로 투영한다.
+   · 항로: 현재 장면의 arrows 를 arcSamples(great-circle)로 따라 연속 항해(시작·끝 페이드, 길이 비례 주기)
+   · 방향: 화면 접선으로 헤딩 정렬(±20°) · 왼쪽으로 가면 좌우 반전(돛·돛대는 항상 위)
+   · 지평선: dot(P,E) <= 1 (limb) 부근에서 부드럽게 페이드 · 드래그·핀치 확대와 같은 카메라를 그대로 씀
+   · 항적: 배 뒤로 사그라드는 금빛 리본 · 항로 위 은은한 금빛 글린트 · 항구 금빛 링 비컨
+   · prefers-reduced-motion: 정지 배치(펄스·글린트 없음) · 탭 숨김/2D 모드: 그리지 않음 */
+var shipCv=document.getElementById('globeShips');
+var shipCx=(shipCv && shipCv.getContext) ? shipCv.getContext('2d') : null;
+var SHIP_SPR={
+  caravel:{
+    hull:'M9 63C11 74 18 81 30 82H72C84 81 91 72 96 60L86 65H32L25 56H10Z',
+    hullLine:'M20 70H84',
+    masts:[['M40 64V10',3],['M69 64V20',2.8],['M22 58L52 8',2.4],['M53 60L80 18',2.2]],
+    sails:['M24 58L50 11C56 27 56 44 51 59C42 62 32 62 24 58Z','M56 60L78 22C84 35 84 48 79 60C71 63 63 63 56 60Z'],
+    seams:['M43 28C46 38 46 48 43 59','M65 39C68 46 68 52 65 59'],
+    flags:[[40,10,1.0],[69,20,0.72]], ports:[]
+  },
+  galleon:{
+    hull:'M6 47L10 64C12 76 20 84 32 85H72C83 84 89 76 92 66L99 60L88 60L85 65H42L38 58H24L22 47Z',
+    bowsprit:'M84 62L99 48',
+    hullLine:'M16 70H88',
+    masts:[['M52 64V5',3.2],['M75 64V13',2.8],['M27 56V20',2.6]],
+    sails:['M39 34H66C70 43 70 52 66 60H40C44 51 44 43 39 34Z','M42 13H63C66 19 66 25 63 31H42C45 25 45 19 42 13Z','M68 39H86C89 46 89 53 86 59H69C71 52 71 46 68 39Z','M69 20H83C85 26 85 31 83 36H69C71 31 71 26 69 20Z','M15 50L34 22C38 32 38 42 36 52C28 54 21 53 15 50Z'],
+    seams:['M42 46H67','M43 24H63','M70 51H87','M70 30H84','M22 46C26 48 30 48 34 45'],
+    flags:[[52,5,1.0],[75,13,0.72]], ports:[30,42,54,66,78]
+  }
+};
+var shipSprCache={};
+function shipPalColor(key){
+  var p=state.pal && state.pal[key];
+  if(p) return 'rgb('+Math.round(p[0]*255)+','+Math.round(p[1]*255)+','+Math.round(p[2]*255)+')';
+  return '#f6b93b';
+}
+function makeShipSprite(kind, pen){
+  var sc=2, LOG=128, cv=document.createElement('canvas');
+  cv.width=Math.round(LOG*sc); cv.height=Math.round(LOG*sc);
+  var c=cv.getContext('2d'); c.scale(sc,sc);
+  c.translate(12,18);                       /* ship 100-frame -> sprite (anchor 52,74 at 64,92) */
+  c.lineJoin='round'; c.lineCap='round';
+  var P=SHIP_SPR[kind]||SHIP_SPR.caravel;
+  /* water shadow */
+  c.save(); c.globalAlpha=.55; c.fillStyle='#030a14';
+  c.beginPath(); c.ellipse(52,79,42,5.5,0,0,Math.PI*2); c.fill(); c.restore();
+  /* masts & spars (under sails) */
+  c.strokeStyle='#6b4f24'; c.globalAlpha=.96;
+  P.masts.forEach(function(m){ c.lineWidth=m[1]; c.beginPath(); c.stroke(new Path2D(m[0])); });
+  if(P.bowsprit){ c.lineWidth=2.6; c.beginPath(); c.stroke(new Path2D(P.bowsprit)); }
+  c.globalAlpha=1;
+  /* sails — ivory with subtle shading */
+  var sg=c.createLinearGradient(0,8,0,64);
+  sg.addColorStop(0,'#fffaf0'); sg.addColorStop(.45,'#f6e8c4'); sg.addColorStop(1,'#d9bd85');
+  c.fillStyle=sg; c.strokeStyle='rgba(86,62,22,.72)'; c.lineWidth=1.05;
+  c.shadowColor='rgba(255,205,120,.55)'; c.shadowBlur=5;
+  P.sails.forEach(function(d){ var p=new Path2D(d); c.fill(p); c.shadowBlur=0; c.stroke(p); c.shadowBlur=5; });
+  c.shadowBlur=0;
+  /* sail seams */
+  c.strokeStyle='rgba(120,88,36,.42)'; c.lineWidth=.8;
+  P.seams.forEach(function(d){ c.beginPath(); c.stroke(new Path2D(d)); });
+  /* hull — gold gradient */
+  var hg=c.createLinearGradient(0,46,0,86);
+  hg.addColorStop(0,'#f0cf7a'); hg.addColorStop(.45,'#cf9f45'); hg.addColorStop(1,'#7e5a20');
+  c.fillStyle=hg; c.strokeStyle='rgba(48,32,8,.85)'; c.lineWidth=1.15;
+  c.shadowColor='rgba(255,196,96,.7)'; c.shadowBlur=6;
+  var hp=new Path2D(P.hull); c.fill(hp); c.shadowBlur=0; c.stroke(hp);
+  c.strokeStyle='rgba(255,240,200,.55)'; c.lineWidth=1.1; c.beginPath(); c.stroke(new Path2D(P.hullLine));
+  if(P.ports && P.ports.length){ c.fillStyle='rgba(40,26,8,.75)'; P.ports.forEach(function(x){ c.beginPath(); c.arc(x,75,1.3,0,6.3); c.fill(); }); }
+  /* pennants — route colour */
+  P.flags.forEach(function(f){
+    c.save(); c.translate(f[0],f[1]); c.scale(f[2],f[2]);
+    c.fillStyle=pen; c.strokeStyle='rgba(40,28,10,.65)'; c.lineWidth=.8;
+    var fp=new Path2D('M0 0 C5 -2.2 9 -1.6 13.5 -3.2 C11.5 -0.6 11.5 1.2 13.5 3 C9 2.6 4.5 3.4 0 4.2 Z');
+    c.fill(fp); c.stroke(fp); c.restore();
+  });
+  return cv;
+}
+function shipSprite(kind, color){
+  var k=kind+'|'+color, s=shipSprCache[k];
+  if(s) return s;
+  try{ s=makeShipSprite(kind, shipPalColor(color)); shipSprCache[k]=s; }catch(e){ return null; }
+  return s;
+}
+
+/* ── 항로 표: great-circle(arcSamples, 셰이더 리본과 같은 0.65° 스텝) → 등호장 테이블 192점 ── */
+function shipTabAt(r, s, out){
+  if(s<0) s=0; else if(s>1) s=1;
+  var x=s*(r.M-1), i=Math.floor(x), f=x-i;
+  if(i>=r.M-1){ i=r.M-2; f=1; }
+  var a=r.tab, j=i*3, k=j+3;
+  var px=a[j]+(a[k]-a[j])*f, py=a[j+1]+(a[k+1]-a[j+1])*f, pz=a[j+2]+(a[k+2]-a[j+2])*f;
+  var l=Math.sqrt(px*px+py*py+pz*pz)||1;
+  out[0]=px/l; out[1]=py/l; out[2]=pz/l;
+  return out;
+}
+function shipBuild(i){
+  state.shipScene=i;
+  var S=SCENES[i]||{}, arrows=S.arrows||[], routes=[], list=[], totalLen=0, k;
+  for(var ai=0; ai<arrows.length; ai++){
+    var a=arrows[ai], ll=a.ll||[]; if(ll.length<2) continue;
+    var us=arcSamples(ll, 0.65), n=us.length; if(n<2) continue;
+    var cum=new Float64Array(n), tot=0;
+    for(k=1;k<n;k++){
+      var d=clamp(us[k-1][0]*us[k][0]+us[k-1][1]*us[k][1]+us[k-1][2]*us[k][2],-1,1);
+      tot+=Math.acos(d); cum[k]=tot;
+    }
+    if(tot<0.002) continue;
+    var M=192, tab=new Float32Array(M*3), j=0;
+    for(k=0;k<M;k++){
+      var xx=tot*k/(M-1);
+      while(j<n-2 && cum[j+1]<xx) j++;
+      var span=(cum[j+1]-cum[j])||1, f=clamp((xx-cum[j])/span,0,1);
+      var A0=us[j], B0=us[j+1];
+      var px=A0[0]+(B0[0]-A0[0])*f, py=A0[1]+(B0[1]-A0[1])*f, pz=A0[2]+(B0[2]-A0[2])*f;
+      var pl=Math.sqrt(px*px+py*py+pz*pz)||1;
+      tab[k*3]=px/pl; tab[k*3+1]=py/pl; tab[k*3+2]=pz/pl;
+    }
+    var lenDeg=tot/RAD;
+    routes.push({idx:routes.length, tab:tab, M:M, lenDeg:lenDeg, color:a.color||'spa', dash:!!a.dash, label:a.label||''});
+    totalLen+=lenDeg;
+  }
+  /* 배 편성 — 총 항로 길이에 비례한 예산(4~9척), 긴 항로부터 추가 배를 배분(항로당 최대 3척) */
+  function capOf(r){ return r.lenDeg>120?3:(r.lenDeg>50?2:1); }
+  var cnt=[], cur=0;
+  for(k=0;k<routes.length;k++){ cnt.push(1); cur++; }
+  var budget=clamp(Math.ceil(totalLen/45), 4, 9);
+  while(cur<budget){
+    var best=-1, bestScore=0;
+    for(k=0;k<routes.length;k++){
+      if(cnt[k]>=capOf(routes[k])) continue;
+      var score=routes[k].lenDeg/cnt[k];
+      if(score>bestScore){ bestScore=score; best=k; }
+    }
+    if(best<0) break;
+    cnt[best]++; cur++;
+  }
+  for(k=0;k<routes.length;k++){
+    var r=routes[k], ns=cnt[k];
+    for(var q=0;q<ns;q++){
+      var phase=(q+0.5)/ns + ((r.idx*7+q*5)%5-2)*0.012;
+      var T=Math.max(7, r.lenDeg/4.6);            /* 4.6°/s 등속 */
+      var kind;
+      if(i===6) kind='galleon';                   /* 은의 흐름 — 마닐라 갈레온 */
+      else if(i===5) kind=(q===0 && r.lenDeg>120)?'galleon':'caravel';   /* 마젤란 — 기함 갈레온 + 카라벨 */
+      else if(i===7) kind=(q%2===0)?'galleon':'caravel';                 /* 콜럼버스 교환 */
+      else kind='caravel';                        /* 1~5장면 카라벨 */
+      list.push({ri:r.idx, kind:kind, color:r.color, phase:phase, T:T, seed:((r.idx*31+q*17)%97)/97, big:(q===0?1.12:1)});
+    }
+  }
+  /* 항구 비컨 — 항로 위(≤3°)에 놓인 장면 핀. 2개 미만이면 가까운 핀으로 보충 */
+  var pins=S.pins||[], beac=[], rest=[];
+  for(var pi=0;pi<pins.length;pi++){
+    var pn=pins[pi]; if(!pn.ll) continue;
+    var pu=uvec(pn.ll[0], pn.ll[1]), md=9;
+    for(k=0;k<routes.length;k++){
+      var tb=routes[k].tab;
+      for(var t=0;t<routes[k].M;t+=3){
+        var du=clamp(tb[t*3]*pu[0]+tb[t*3+1]*pu[1]+tb[t*3+2]*pu[2],-1,1);
+        var ang=Math.acos(du)/RAD; if(ang<md) md=ang;
+      }
+    }
+    var item={ll:pn.ll, color:pn.color||'gold', d:md, i:pi};
+    if(md<=3) beac.push(item); else rest.push(item);
+  }
+  rest.sort(function(a,b){ return a.d-b.d; });
+  while(beac.length<Math.min(2,pins.length) && rest.length) beac.push(rest.shift());
+  beac.sort(function(a,b){ return a.i-b.i; });
+  var maxLen=0; for(k=0;k<routes.length;k++){ if(routes[k].lenDeg>maxLen) maxLen=routes[k].lenDeg; }
+  state.shipMaxLen=maxLen;
+  state.shipRoutes=routes;
+  state.shipShips=list;
+  state.shipBeacons=beac;
+  state.shipBase=(((window.performance&&performance.now)?performance.now():0)/1000);
+  state.shipInfo=[]; state.shipDirty=true; state.shipKey=''; state.shipT0=0;
+}
+
+/* ── 카메라(updateOverlay 의 pr 과 동일 수식) ── */
+function shipProjSetup(){
+  var W=state.W, H=state.H, dist=state.dist;
+  var a=-(state.lon*RAD), b=state.lat*RAD, ca=Math.cos(a), sa=Math.sin(a), cb=Math.cos(b), sb=Math.sin(b);
+  var kx=FT/(W/H), ky=FT;
+  return function(u,o){
+    var x1=ca*u[0]+sa*u[2], z1=-sa*u[0]+ca*u[2];
+    var y2=cb*u[1]-sb*z1, z2=sb*u[1]+cb*z1;
+    var w=dist-z2;
+    o.x=(kx*x1/w*0.5+0.5)*W;
+    o.y=(0.5-ky*y2/w*0.5)*H;
+    o.z=z2; o.w=w;
+    return o;
+  };
+}
+/* 가변 폭 리본(화면 좌표 pts[{x,y,v,u}]) — 글린트·항적 공용 */
+function shipRibbon(c, pts, wfn, afn, cr, cg, cb){
+  var n=pts.length; if(n<2) return;
+  var nxs=new Array(n), nys=new Array(n), i;
+  for(i=0;i<n;i++){
+    var p0=pts[i>0?i-1:i], p1=pts[i<n-1?i+1:i];
+    var tx=p1.x-p0.x, ty=p1.y-p0.y, tl=Math.sqrt(tx*tx+ty*ty)||1;
+    nxs[i]=-ty/tl; nys[i]=tx/tl;
+  }
+  for(i=0;i<n-1;i++){
+    var A=pts[i], B=pts[i+1]; if(A.v<0.02 && B.v<0.02) continue;
+    var wA=wfn(A.u), wB=wfn(B.u);
+    var al=afn((A.u+B.u)*0.5)*Math.min(A.v,B.v);
+    if(al<0.004) continue;
+    var ax=nxs[i], ay=nys[i], bx=nxs[i+1], by=nys[i+1];
+    c.fillStyle='rgba('+cr+','+cg+','+cb+','+al.toFixed(3)+')';
+    c.beginPath();
+    c.moveTo(A.x+ax*wA, A.y+ay*wA);
+    c.lineTo(B.x+bx*wB, B.y+by*wB);
+    c.lineTo(B.x-bx*wB, B.y-by*wB);
+    c.lineTo(A.x-ax*wA, A.y-ay*wA);
+    c.closePath(); c.fill();
+  }
+}
+function shipBeacon(c, x, y, dotR, v, t, idx, reduce){
+  var base=dotR+3.5;
+  c.save();
+  c.shadowColor='rgba(255,190,90,.75)'; c.shadowBlur=5;
+  if(reduce){
+    c.strokeStyle='rgba(255,214,132,'+(0.34*v).toFixed(3)+')'; c.lineWidth=1.4;
+    c.beginPath(); c.arc(x,y,base+5,0,6.2832); c.stroke();
+  } else {
+    c.strokeStyle='rgba(255,208,120,'+(0.18*v).toFixed(3)+')'; c.lineWidth=1;
+    c.beginPath(); c.arc(x,y,base,0,6.2832); c.stroke();
+    for(var k=0;k<2;k++){
+      var ph=((t/2.7)+idx*0.37+k*0.5)%1; if(ph<0) ph+=1;
+      var r=base+ph*Math.max(10, dotR*1.25);
+      var a=Math.pow(1-ph,1.9)*0.6*v;
+      if(a<0.01) continue;
+      c.strokeStyle='rgba(255,216,138,'+a.toFixed(3)+')'; c.lineWidth=1.5*(1-ph*0.4);
+      c.beginPath(); c.arc(x,y,r,0,6.2832); c.stroke();
+    }
+  }
+  c.restore();
+}
+
+function drawShips(t){
+  if(!shipCx) return;
+  var cv=shipCv, c=shipCx, W=state.W, H=state.H; if(W<8||H<8) return;
+  var dpr=Math.min(state.dpr||1, 2.5);
+  var cw=Math.max(2,Math.round(W*dpr)), ch=Math.max(2,Math.round(H*dpr));
+  if(cv.width!==cw||cv.height!==ch){ cv.width=cw; cv.height=ch; }
+  c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,cw,ch); c.setTransform(dpr,0,0,dpr,0,0);
+  c.lineJoin='round'; c.lineCap='round';
+  var routes=state.shipRoutes; if(!routes||!routes.length){ state.shipInfo=[]; return; }
+  var proj=shipProjSetup(), limb=1/state.dist, reduce=!!state.reduce;
+  var st = reduce ? 0 : (t-(state.shipBase||0));
+  if(st<0) st=0;
+  var tmp=[0,0,0], o={x:0,y:0,z:0,w:0}, oA={x:0,y:0,z:0,w:0}, oB={x:0,y:0,z:0,w:0}, oW={x:0,y:0,z:0,w:0};
+  function visOf(z){ var v=(z-limb)/0.05; return v<=0?0:(v>=1?1:v); }
+  var SLEN=clamp(W*0.085, 22, 36)*Math.pow(clamp(4.4/state.dist, 1, 2.4), 0.25)*Math.min(1, 0.72+0.28*Math.min(1, (state.shipMaxLen||60)/60));
+  var ri, si, k2;
+
+  /* 1) 항로 위 흐르는 은은한 금빛 글린트 (가산) */
+  if(!reduce){
+    c.globalCompositeOperation='lighter';
+    for(ri=0; ri<routes.length; ri++){
+      var r=routes[ri];
+      var per=Math.max(6, r.lenDeg/6.5);
+      var span=Math.min(0.22, 30/Math.max(r.lenDeg,20));
+      var q0=((st/per + ri*0.37)%1)*(1+span)-span;
+      var sA=Math.max(0,q0), sB=Math.min(1,q0+span); if(sB-sA<1e-4) continue;
+      var NG=8, pts=[];
+      for(var g=0; g<=NG; g++){
+        shipTabAt(r, sA+(sB-sA)*g/NG, tmp); proj(tmp,o);
+        var vg=(o.w>0.05)?visOf(o.z):0;
+        pts.push({x:o.x,y:o.y,v:vg,u:g/NG});
+      }
+      shipRibbon(c, pts, function(u){ return 1.9*Math.pow(Math.sin(Math.PI*u),0.7)+0.3; },
+        function(u){ return 0.40*Math.pow(Math.sin(Math.PI*u),1.3); }, 255, 228, 168);
+    }
+    c.globalCompositeOperation='source-over';
+  }
+
+  /* 2) 항적 + 배 (지평선 vis·페이드) */
+  var ships=state.shipShips||[], info=[], drawList=[], NW=14, wakeArc=0.30;
+  var gRad=FT/state.dist*H*0.5;            /* 지구본 반지름(CSS px) — 화면 px ↔ 구면 각도 환산 */
+  for(si=0; si<ships.length; si++){
+    var sh=ships[si], rr=routes[sh.ri]; if(!rr) continue;
+    var q=reduce ? (0.14+0.72*sh.phase) : ((st/sh.T + sh.phase)%1); if(q<0) q+=1;
+    var s=q<0?0:(q>1?1:q);
+    var aShip=reduce ? 1 : Math.min(1, s/0.045)*Math.min(1, (1-s)/0.045);
+    if(aShip<0.01){ info.push({ri:sh.ri,kind:sh.kind,s:+s.toFixed(4),x:0,y:0,v:0,a:0,face:0,ang:0}); continue; }
+    shipTabAt(rr, s, tmp); proj(tmp,o);
+    var sxp=o.x, syp=o.y, vShip=(o.w>0.05)?visOf(o.z):0;
+    /* 헤딩 — 항로 접선(±2.2°)을 화면으로 투영 */
+    var ds=Math.min(0.12, 2.2/Math.max(rr.lenDeg,1));
+    shipTabAt(rr, s-ds, tmp); proj(tmp,oA);
+    shipTabAt(rr, s+ds, tmp); proj(tmp,oB);
+    var hdx=oB.x-oA.x, hdy=oB.y-oA.y;
+    if(Math.abs(hdx)+Math.abs(hdy)<1e-3){ hdx=1; hdy=0; }
+    var face=hdx<0?-1:1;
+    var ang=Math.atan2(hdy, Math.abs(hdx)+1e-4);
+    if(ang>0.36) ang=0.36; else if(ang<-0.36) ang=-0.36;
+    /* 항적 — 배 뒤 각도 0.105rad(≈6°) 리본 */
+    var wakeLenS=wakeArc/(rr.lenDeg*RAD); if(wakeLenS>0.42) wakeLenS=0.42;
+    var offS=Math.min(0.3, (SLEN*0.42/Math.max(1,gRad))/(rr.lenDeg*RAD));   /* 선미 뒤에서 시작(배 몸통 아래 숨지 않게) */
+    var offE=Math.min(offS, s*0.35), wLen=Math.min(wakeLenS, s-offE), hasWake=wLen>0.015;
+    var wpts=[];
+    for(k2=0;k2<=NW;k2++){
+      var uu=k2/NW, sw=s-offE-uu*wLen; if(sw<0) sw=0;
+      shipTabAt(rr, sw, tmp); proj(tmp,oW);
+      wpts.push({x:oW.x,y:oW.y,v:(oW.w>0.05)?visOf(oW.z):0,u:uu});
+    }
+    var wakeW=SLEN*0.10, wA=aShip;
+    if(vShip>0.005){
+      /* 항적은 가산 혼합 — 어두운 바다 위에서도 금빛으로 빛난다 */
+      c.globalCompositeOperation='lighter';
+      if(hasWake){
+        shipRibbon(c, wpts, function(u){ return wakeW*(2.5*Math.pow(1-u,0.85)+0.4); }, function(u){ return 0.26*wA*Math.pow(1-u,1.15); }, 255, 160, 40);
+        shipRibbon(c, wpts, function(u){ return wakeW*(1.2*Math.pow(1-u,0.9)+0.15); }, function(u){ return 0.95*wA*Math.pow(1-u,0.95); }, 255, 215, 130);
+      }
+      /* 배가 싣고 가는 등불 글로우 (가산) */
+      var gr=SLEN*0.82, ga=vShip*aShip;
+      if(ga>0.01 && sxp>-gr && sxp<W+gr && syp>-gr && syp<H+gr){
+        var grd=c.createRadialGradient(sxp,syp,0,sxp,syp,gr);
+        grd.addColorStop(0,'rgba(255,214,130,'+(0.26*ga).toFixed(3)+')');
+        grd.addColorStop(0.5,'rgba(255,186,86,'+(0.09*ga).toFixed(3)+')');
+        grd.addColorStop(1,'rgba(255,186,86,0)');
+        c.fillStyle=grd; c.beginPath(); c.arc(sxp,syp,gr,0,6.2832); c.fill();
+      }
+      c.globalCompositeOperation='source-over';
+      var al=aShip*vShip;
+      if(al>0.012 && sxp>-60 && sxp<W+60 && syp>-60 && syp<H+60){
+        drawList.push({x:sxp,y:syp,z:o.z,a:al,kind:sh.kind,color:sh.color,face:face,ang:ang,seed:sh.seed,big:sh.big});
+      }
+      info.push({ri:sh.ri,kind:sh.kind,s:+s.toFixed(4),x:+sxp.toFixed(1),y:+syp.toFixed(1),v:+vShip.toFixed(2),a:+(aShip*vShip).toFixed(2),face:face,ang:+ang.toFixed(3)});
+    } else {
+      info.push({ri:sh.ri,kind:sh.kind,s:+s.toFixed(4),x:0,y:0,v:0,a:0,face:0,ang:0});
+    }
+  }
+  drawList.sort(function(a,b){ return a.z-b.z; });
+  for(si=0; si<drawList.length; si++){
+    var it=drawList[si], spr=shipSprite(it.kind, it.color); if(!spr) continue;
+    var sc=(SLEN*it.big)/90;
+    var bob=reduce?0:Math.sin(st*2.1+it.seed*6.283)*Math.max(0.6, SLEN*0.03);
+    c.save();
+    c.globalAlpha=it.a;
+    c.translate(it.x, it.y+bob);
+    if(it.face<0) c.scale(-1,1);
+    c.rotate(it.ang + (reduce?0:Math.sin(st*1.6+it.seed*5.7)*0.03));
+    c.shadowColor='rgba(255,196,96,.55)'; c.shadowBlur=Math.max(4, SLEN*0.28);
+    c.drawImage(spr, -64*sc, -92*sc, 128*sc, 128*sc);
+    c.restore();
+  }
+
+  /* 3) 항구 금빛 링 비컨 */
+  var beac=state.shipBeacons||[], dotR=state.dotR||9;
+  for(var bi=0; bi<beac.length; bi++){
+    var b=beac[bi], pu=uvec(b.ll[0], b.ll[1]); proj(pu,o);
+    var vb=(o.w>0.05)?visOf(o.z):0; if(vb<=0.01) continue;
+    if(o.x<-40||o.x>W+40||o.y<-40||o.y>H+40) continue;
+    shipBeacon(c, o.x, o.y, dotR, vb, st, bi, reduce);
+  }
+
+  state.shipInfo=info;
+  state.shipT=t;
+  state.shipDrawCount=(state.shipDrawCount||0)+1;
+}
+
+/* 매 rAF 호출 — 30fps 스로틀 · reduce 면 카메라/장면이 바뀔 때만 정지 화 · 숨김 탭에선 그리지 않음 */
+function shipFrame(ts){
+  if(state.mode!=='3d' || !shipCx) return;
+  if(typeof document!=='undefined' && document.hidden) return;
+  if(!state.shipRoutes) return;
+  if(state.reduce){
+    var key=state.shipScene+'|'+state.lon.toFixed(2)+'|'+state.lat.toFixed(2)+'|'+state.dist.toFixed(3)+'|'+state.W+'x'+state.H+'@'+state.dpr;
+    if(key===state.shipKey) return;
+    state.shipKey=key;
+    try{ drawShips(0); }catch(e){}
+    return;
+  }
+  if(ts-(state.shipT0||0) < 31) return;
+  state.shipT0=ts;
+  try{
+    var t0=(window.performance&&performance.now)?performance.now():0;
+    drawShips(ts/1000);
+    if(t0){ var sms=performance.now()-t0; state.shipMs=sms; if(sms>(state.shipMaxMs||0)) state.shipMaxMs=sms; }
+  }catch(e){ state.shipErr=String((e&&e.stack)||e); }
+}
+function shipPaintNow(){
+  if(state.mode!=='3d' || !shipCx || !state.shipRoutes) return;
+  try{ drawShips(state.reduce?0:(((window.performance&&performance.now)?performance.now():0)/1000)); }catch(e){}
 }
 
 window.EXPLORATION_GLOBE={
@@ -1271,7 +1665,14 @@ window.EXPLORATION_GLOBE={
       view:{lon:+st.lon.toFixed(2), lat:+st.lat.toFixed(2), dist:+st.dist.toFixed(3)},
       target:{lon:+st.tlon.toFixed(2), lat:+st.tlat.toFixed(2), dist:+st.tdist.toFixed(3)},
       pins:st.pins.length, labels:st.labels.length, visiblePins:(function(){var n=0; st.pins.forEach(function(p){ if(p.vis) n++; }); return n;})(),
-      scene:st.cur, gl:!!(gl && !gl.isContextLost()), lastRenderMs:+(st.lastRenderMs||0).toFixed(1), maxRenderMs:+(st.maxRenderMs||0).toFixed(1), renderCount:st.renderCount||0};
+      scene:st.cur, gl:!!(gl && !gl.isContextLost()), lastRenderMs:+(st.lastRenderMs||0).toFixed(1), maxRenderMs:+(st.maxRenderMs||0).toFixed(1), renderCount:st.renderCount||0,
+      ships:(st.shipShips||[]).length, shipDraws:st.shipDrawCount||0};
+  },
+  ships:function(){
+    var st=state;
+    return {scene:st.shipScene, routes:(st.shipRoutes||[]).length, count:(st.shipShips||[]).length, beacons:(st.shipBeacons||[]).length,
+      draws:st.shipDrawCount||0, t:+(st.shipT||0).toFixed(2), reduce:!!st.reduce, canvas:!!shipCx, ms:+(st.shipMs||0).toFixed(2), maxMs:+(st.shipMaxMs||0).toFixed(2), hidden:(typeof document!=='undefined')?!!document.hidden:false,
+      err:st.shipErr||'', items:(st.shipInfo||[]).map(function(x){ return {ri:x.ri, kind:x.kind, s:x.s, x:x.x, y:x.y, v:x.v, a:x.a, face:x.face, ang:x.ang}; })};
   },
   dbg:function(o){ if(!state.dbg) state.dbg={}; for(var k in o) state.dbg[k]=o[k]; state.dirty=true; return state.dbg; },
   loseContext:function(){ if(gl){ var e=gl.getExtension('WEBGL_lose_context'); if(e){ e.loseContext(); return true; } } return false; },
