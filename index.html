@@ -2242,6 +2242,25 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
 .c34-3d:hover{filter:brightness(1.05)}
 .c34-3d:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:999px}
 @media (max-width:420px){.c34-3d{padding:4px 8px}}
+<style id="usan-preview-video-1229">
+/* 2026-12-29: 미리보기 팝업 60초 3D 하이라이트(<video>) + '한눈에 보는 흐름' 4색 게이지 양방향 싱크
+   · 모달 열 때만 video.src 지정(preload="none") · 닫으면 pause+리셋 · 시대 줄 탭 → currentTime 점프 */
+.mp-frame .mp-vid{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:3;opacity:0;pointer-events:none;background:#091729;transition:opacity .28s ease}
+#mapPreviewModal.mp-hasvid .mp-vid{opacity:1}
+#mapPreviewModal.mp-hasvid .mp-frame .mp-im{opacity:0!important}
+#mapPreviewModal.mp-sync .mp-g-bar{overflow:visible}
+#mapPreviewModal.mp-sync .mp-g-seg:first-child{border-radius:999px 0 0 999px}
+#mapPreviewModal.mp-sync .mp-g-seg:last-child{border-radius:0 999px 999px 0}
+.mp-g-ph{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#FFF7DC;border:2px solid #B3821F;box-shadow:0 0 0 2px rgba(14,30,54,.6),0 2px 6px rgba(0,0,0,.5);z-index:3;pointer-events:none;opacity:0;transition:opacity .2s ease}
+#mapPreviewModal.mp-sync .mp-g-ph{opacity:1}
+#mapPreviewModal.mp-sync .mp-g-row{opacity:.42}
+#mapPreviewModal.mp-sync .mp-g-row.is-active{opacity:1}
+#mapPreviewModal.mp-sync .mp-g-row.is-active .mp-g-dot{box-shadow:0 0 0 2px rgba(255,255,255,.28)}
+#mapPreviewModal.mp-sync .mp-g-rows.is-sync{gap:2px}
+#mapPreviewModal.mp-sync .mp-g-rows.is-sync .mp-g-row{cursor:pointer;border-radius:8px;padding:5px 4px;margin:-2px -4px;-webkit-tap-highlight-color:transparent}
+#mapPreviewModal.mp-sync .mp-g-rows.is-sync .mp-g-row:hover{background:rgba(244,201,93,.10)}
+#mapPreviewModal.mp-sync .mp-g-rows.is-sync .mp-g-row:focus-visible{outline:2px solid #F2C94C;outline-offset:1px}
+@media (prefers-reduced-motion:reduce){.mp-frame .mp-vid{transition:none}}
 </style>
 </head>
 <body>
@@ -3872,6 +3891,7 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
     <div class="mp-frame" id="mpFrame">
       <img id="mpImg" class="mp-im mp-im-a" alt="" decoding="async">
       <img id="mpImgB" class="mp-im mp-im-b" alt="" aria-hidden="true" decoding="async">
+      <video class="mp-vid" id="mpVideo" muted autoplay loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
       <span class="mp-live" id="mpLive"><i aria-hidden="true"></i><span id="mpLiveTxt">자동 재생</span></span>
       <span class="mp-cap" id="mpCap" aria-hidden="true"></span>
       <span class="mp-badge" id="mpBadge">전체 영토 미리보기</span>
@@ -4893,15 +4913,43 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
 
   /* ── 🖼 전체 맵 미리보기 팝업 (5개국어 · 어두운 블러 배경 · 딥 네이비/골드 림 · × / 닫기 / 바깥 터치 / ESC) ── */
   var MP_UI = {
-    ko: { badge:'전체 영토 미리보기', lang:'🌐 5개국어', mid:'한눈에 보는 흐름', close:'닫기', open:'지도 열기 →', alt:' 지도 미리보기', live:'자동 재생' },
-    en: { badge:'Full map preview', lang:'🌐 5 languages', mid:'At a glance', close:'Close', open:'Open map →', alt:' map preview', live:'Auto play' },
-    ja: { badge:'全体マッププレビュー', lang:'🌐 5言語', mid:'ひと目でわかる流れ', close:'閉じる', open:'マップを開く →', alt:' マッププレビュー', live:'自動再生' },
-    'zh-TW': { badge:'完整地圖預覽', lang:'🌐 5種語言', mid:'一眼看懂脈絡', close:'關閉', open:'開啟地圖 →', alt:' 地圖預覽', live:'自動播放' },
-    'zh-CN': { badge:'完整地图预览', lang:'🌐 5种语言', mid:'一眼看懂脉络', close:'关闭', open:'打开地图 →', alt:' 地图预览', live:'自动播放' }
+    ko: { badge:'전체 영토 미리보기', lang:'🌐 5개국어', mid:'한눈에 보는 흐름', close:'닫기', open:'지도 열기 →', alt:' 지도 미리보기', live:'자동 재생', hl:'3D 하이라이트' },
+    en: { badge:'Full map preview', lang:'🌐 5 languages', mid:'At a glance', close:'Close', open:'Open map →', alt:' map preview', live:'Auto play', hl:'3D highlight' },
+    ja: { badge:'全体マッププレビュー', lang:'🌐 5言語', mid:'ひと目でわかる流れ', close:'閉じる', open:'マップを開く →', alt:' マッププレビュー', live:'自動再生', hl:'3Dハイライト' },
+    'zh-TW': { badge:'完整地圖預覽', lang:'🌐 5種語言', mid:'一眼看懂脈絡', close:'關閉', open:'開啟地圖 →', alt:' 地圖預覽', live:'自動播放', hl:'3D 精華' },
+    'zh-CN': { badge:'完整地图预览', lang:'🌐 5种语言', mid:'一眼看懂脉络', close:'关闭', open:'打开地图 →', alt:' 地图预览', live:'自动播放', hl:'3D 精华' }
   };
   /* ── 📊 연도 게이지 + 4구간표 데이터 (지도 9종 × 5개국어 · 승인 시안) ── */
   var MP_COLORS = ['#E06D53','#D9A043','#4E90C8','#5BAE7F'];
   var MP_DATA = {"roman-empire-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": "BC 509", "end": "AD 476", "ticks": ["BC 509", "BC 27", "AD 116", "AD 395", "AD 476"], "segs": [{"w": 26, "r": "BC 509–27", "t": {"ko": "공화정 출발 · 포에니 전쟁 · 카이사르", "en": "Republic begins · Punic Wars · Caesar", "ja": "共和政の始まり・ポエニ戦争・カエサル", "zh-TW": "共和國起步・布匿戰爭・凱撒", "zh-CN": "共和国起步・布匿战争・凯撒"}}, {"w": 24, "r": "BC 27–AD 116", "t": {"ko": "아우구스투스 · 트라야누스 최대 판도", "en": "Augustus · Trajan’s peak", "ja": "アウグストゥス・トラヤヌス最盛期", "zh-TW": "奧古斯都・圖拉真最大版圖", "zh-CN": "奥古斯都・图拉真最大版图"}}, {"w": 22, "r": "AD 235–330", "t": {"ko": "3세기 위기 · 콘스탄티누스", "en": "3rd-century crisis · Constantine", "ja": "3世紀の危機・コンスタンティヌス", "zh-TW": "三世紀危機・君士坦丁", "zh-CN": "三世纪危机・君士坦丁"}}, {"w": 28, "r": "AD 395–476", "t": {"ko": "동서 분열 · 서로마 멸망(476)", "en": "East–West split · Fall of the West (476)", "ja": "東西分裂・西ローマ滅亡(476)", "zh-TW": "東西分裂・西羅馬滅亡(476)", "zh-CN": "东西分裂・西罗马灭亡(476)"}}]}, "world-civ-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": "BC 3500", "end": "BC 1200", "ticks": ["BC 3500", "BC 2600", "BC 2000", "BC 1600", "BC 1200"], "segs": [{"w": 26, "r": "BC 3500–3000", "t": {"ko": "메소포타미아 — 수메르 · 쐐기문자", "en": "Mesopotamia — Sumer · cuneiform", "ja": "メソポタミア — シュメール・楔形文字", "zh-TW": "美索不達米亞 — 蘇美・楔形文字", "zh-CN": "美索不达米亚 — 苏美尔・楔形文字"}}, {"w": 24, "r": "BC 2600–2000", "t": {"ko": "이집트 피라미드 · 인더스 계획도시", "en": "Egypt’s pyramids · Indus planned cities", "ja": "エジプトのピラミッド・インダス計画都市", "zh-TW": "埃及金字塔・印度河計畫城市", "zh-CN": "埃及金字塔・印度河规划城市"}}, {"w": 24, "r": "BC 1900–1500", "t": {"ko": "함무라비 법전 · 은(상) 청동기", "en": "Hammurabi’s code · Shang bronzes", "ja": "ハンムラビ法典・殷（商）の青銅器", "zh-TW": "漢摩拉比法典・商代青銅器", "zh-CN": "汉谟拉比法典・商代青铜器"}}, {"w": 26, "r": "BC 1400–1200", "t": {"ko": "갑골문 · 철기 전파", "en": "Oracle bones · iron spreads", "ja": "甲骨文字・鉄器の伝播", "zh-TW": "甲骨文・鐵器傳播", "zh-CN": "甲骨文・铁器传播"}}]}, "history-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": {"ko": "전승 BC 2333", "en": "trad. 2333 BC", "ja": "伝承 BC 2333", "zh-TW": "傳說 西元前2333", "zh-CN": "传说 公元前2333"}, "end": "1953", "ticks": ["BC 2333", "676", "1392", "1910", "1953"], "segs": [{"w": 30, "r": "BC 2333–676", "t": {"ko": "고조선 · 삼국시대 · 신라 통일(676)", "en": "Gojoseon · Three Kingdoms · Silla unifies (676)", "ja": "古朝鮮・三国時代・新羅統一(676)", "zh-TW": "古朝鮮・三國時代・新羅統一(676)", "zh-CN": "古朝鲜・三国时代・新罗统一(676)"}}, {"w": 24, "r": "676–1392", "t": {"ko": "남북국 · 고려 — 귀주대첩(1019)", "en": "North–South States · Goryeo — Gwiju (1019)", "ja": "南北国・高麗 — 亀州大捷(1019)", "zh-TW": "南北國・高麗 — 龜州大捷(1019)", "zh-CN": "南北国・高丽 — 龟州大捷(1019)"}}, {"w": 24, "r": "1392–1910", "t": {"ko": "조선 — 임진왜란(1592~98) · 한글", "en": "Joseon — Imjin War (1592–98) · Hangul", "ja": "朝鮮 — 壬辰倭乱(1592〜98)・ハングル", "zh-TW": "朝鮮 — 壬辰倭亂(1592～98)・訓民正音", "zh-CN": "朝鲜 — 壬辰倭乱(1592～98)・训民正音"}}, {"w": 22, "r": "1910–1953", "t": {"ko": "봉오동·청산리(1920) · 광복 · 정전(1953)", "en": "Bongo-dong & Cheongsan-ri (1920) · Liberation · Armistice (1953)", "ja": "鳳梧洞・青山里(1920)・光復・休戦(1953)", "zh-TW": "鳳梧洞・青山里(1920)・光復・停戰(1953)", "zh-CN": "凤梧洞・青山里(1920)・光复・停战(1953)"}}]}, "bible-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": "BC 2000", "end": "AD 60", "ticks": ["BC 2000", "BC 930", "BC 586", "BC 4", "AD 60"], "segs": [{"w": 26, "r": "BC 2000–930", "t": {"ko": "아브라함 · 출애굽 · 다윗 통일 왕국", "en": "Abraham · Exodus · David’s united kingdom", "ja": "アブラハム・出エジプト・ダビデ統一王国", "zh-TW": "亞伯拉罕・出埃及・大衛統一王國", "zh-CN": "亚伯拉罕・出埃及・大卫统一王国"}}, {"w": 22, "r": "BC 930–586", "t": {"ko": "남북 분열 · 바빌론 유수(586)", "en": "Kingdom divides · Babylonian exile (586 BC)", "ja": "南北分裂・バビロン捕囚(BC 586)", "zh-TW": "南北分裂・巴比倫被擄(BC 586)", "zh-CN": "南北分裂・巴比伦被掳(BC 586)"}}, {"w": 26, "r": "BC 586–AD 30", "t": {"ko": "예루살렘 귀환 · 예수님 생애", "en": "Return to Jerusalem · life of Jesus", "ja": "エルサレム帰還・イエスの生涯", "zh-TW": "歸回耶路撒冷・耶穌生平", "zh-CN": "归回耶路撒冷・耶稣生平"}}, {"w": 26, "r": "AD 30–60", "t": {"ko": "바울 선교 · 로마 압송(60)", "en": "Paul’s journeys · voyage to Rome (AD 60)", "ja": "パウロの伝道・ローマ護送(AD 60)", "zh-TW": "保羅宣教・押送羅馬(AD 60)", "zh-CN": "保罗宣教・押送罗马(AD 60)"}}]}, "crusades-map": {"mid": {"ko": "한눈에 보는 전쟁 흐름", "en": "The war at a glance", "ja": "ひと目でわかる戦争の流れ", "zh-TW": "一眼看懂戰爭脈絡", "zh-CN": "一眼看懂战争脉络"}, "start": "1095", "end": "1291", "ticks": ["1095", "1099", "1187", "1204", "1291"], "segs": [{"w": 20, "r": "1095–1099", "t": {"ko": "클레르몽 · 1차 예루살렘 입성(1099)", "en": "Clermont · First Crusade takes Jerusalem (1099)", "ja": "クレルモン・第1回十字軍エルサレム入城(1099)", "zh-TW": "克萊蒙・第一次十字軍入耶路撒冷(1099)", "zh-CN": "克莱蒙・第一次十字军入耶路撒冷(1099)"}}, {"w": 26, "r": "1147–1187", "t": {"ko": "2차 십자군 · 하틴 전투(1187) 살라딘 승리", "en": "Second Crusade · Hattin (1187), Saladin wins", "ja": "第2回十字軍・ハッティン(1187)サラディン勝利", "zh-TW": "第二次十字軍・哈丁戰役(1187)薩拉丁勝", "zh-CN": "第二次十字军・哈丁战役(1187)萨拉丁胜"}}, {"w": 22, "r": "1189–1204", "t": {"ko": "3차 십자군 · 1192 휴전 · 콘스탄티노폴리스(1204)", "en": "Third Crusade · truce 1192 · Constantinople (1204)", "ja": "第3回十字軍・1192休戦・コンスタンティノープル(1204)", "zh-TW": "第三次十字軍・1192休戰・君士坦丁堡(1204)", "zh-CN": "第三次十字军・1192休战・君士坦丁堡(1204)"}}, {"w": 32, "r": "1217–1291", "t": {"ko": "5~8차 · 아크레 함락(1291)", "en": "5th–8th · Fall of Acre (1291)", "ja": "第5〜8回・アッコー陥落(1291)", "zh-TW": "第五～八次・阿卡陷落(1291)", "zh-CN": "第五～八次・阿卡陷落(1291)"}}]}, "exploration-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": "1453", "end": {"ko": "17세기", "en": "17th c.", "ja": "17世紀", "zh-TW": "17世紀", "zh-CN": "17世纪"}, "ticks": ["1453", "1492", "1498", "1522", "1600"], "segs": [{"w": 20, "r": "1453–1492", "t": {"ko": "콘스탄티노폴리스 함락 · 콜럼버스(1492)", "en": "Fall of Constantinople · Columbus (1492)", "ja": "コンスタンティノープル陥落・コロンブス(1492)", "zh-TW": "君士坦丁堡陷落・哥倫布(1492)", "zh-CN": "君士坦丁堡陷落・哥伦布(1492)"}}, {"w": 24, "r": "1494–1522", "t": {"ko": "토르데시야스 · 다 가마(1498) · 세계 일주(1522)", "en": "Tordesillas · Da Gama (1498) · circumnavigation (1522)", "ja": "トルデシリャス・ダ・ガマ(1498)・世界一周(1522)", "zh-TW": "托德西利亞斯・達伽馬(1498)・環球航行(1522)", "zh-CN": "托德西利亚斯・达伽马(1498)・环球航行(1522)"}}, {"w": 28, "r": "1521–1545", "t": {"ko": "아즈텍·잉카 정복 · 포토시 은광(1545)", "en": "Aztec & Inca conquests · Potosí silver (1545)", "ja": "アステカ・インカ征服・ポトシ銀山(1545)", "zh-TW": "阿茲特克・印加征服・波托西銀礦(1545)", "zh-CN": "阿兹特克・印加征服・波托西银矿(1545)"}}, {"w": 28, "r": {"ko": "1545–17C", "en": "1545–17C", "ja": "1545–17世紀", "zh-TW": "1545–17世紀", "zh-CN": "1545–17世纪"}, "t": {"ko": "은의 흐름 · 콜럼버스 교환", "en": "Silver flow · Columbian Exchange", "ja": "銀の流れ・コロンブス交換", "zh-TW": "白銀流向・哥倫布大交換", "zh-CN": "白银流向・哥伦布大交换"}}]}, "ww1-map": {"mid": {"ko": "한눈에 보는 전쟁 흐름", "en": "The war at a glance", "ja": "ひと目でわかる戦争の流れ", "zh-TW": "一眼看懂戰爭脈絡", "zh-CN": "一眼看懂战争脉络"}, "start": "1914.06", "end": "1918.11", "ticks": ["1914", "1915", "1916", "1917", "1918"], "segs": [{"w": 18, "r": "14.06–14.09", "t": {"ko": "사라예보 · 슐리펜 · 마른강", "en": "Sarajevo · Schlieffen · the Marne", "ja": "サラエボ・シュリーフェン・マルヌ", "zh-TW": "塞拉耶佛・施里芬・馬恩河", "zh-CN": "塞拉耶佛・施里芬・马恩河"}}, {"w": 30, "r": "14.10–16.12", "t": {"ko": "갈리폴리 · 베르됭 · 솜", "en": "Gallipoli · Verdun · the Somme", "ja": "ガリポリ・ヴェルダン・ソンム", "zh-TW": "加里波利・凡爾登・索姆", "zh-CN": "加里波利・凡尔登・索姆"}}, {"w": 24, "r": "17.01–17.12", "t": {"ko": "유틀란트 · 러시아 혁명 · 미국 참전", "en": "Jutland · Russian Revolution · US entry", "ja": "ユトランド・ロシア革命・アメリカ参戦", "zh-TW": "日德蘭・俄國革命・美國參戰", "zh-CN": "日德兰・俄国革命・美国参战"}}, {"w": 28, "r": "18.01–18.11", "t": {"ko": "100일 공세 · 콩피에뉴(11)", "en": "Hundred Days · Compiègne (Nov)", "ja": "100日攻勢・コンピエーニュ(11)", "zh-TW": "百日攻勢・貢比涅(11)", "zh-CN": "百日攻势・贡比涅(11)"}}]}, "ww2-map": {"mid": {"ko": "한눈에 보는 전쟁 흐름", "en": "The war at a glance", "ja": "ひと目でわかる戦争の流れ", "zh-TW": "一眼看懂戰爭脈絡", "zh-CN": "一眼看懂战争脉络"}, "start": "1939.09", "end": "1945.08", "ticks": ["1939", "1941", "1942", "1944", "1945"], "segs": [{"w": 20, "r": "39.09–40.07", "t": {"ko": "폴란드 침공 · 됭케르크 · 영국 항공전", "en": "Invasion of Poland · Dunkirk · Battle of Britain", "ja": "ポーランド侵攻・ダンケルク・バトル・オブ・ブリテン", "zh-TW": "波蘭入侵・敦克爾克・不列顛空戰", "zh-CN": "波兰入侵・敦克尔克・不列颠空战"}}, {"w": 22, "r": "41.06–42.06", "t": {"ko": "바르바로사 · 진주만 · 미드웨이", "en": "Barbarossa · Pearl Harbor · Midway", "ja": "バルバロッサ・真珠湾・ミッドウェー", "zh-TW": "巴巴羅薩・珍珠港・中途島", "zh-CN": "巴巴罗萨・珍珠港・中途岛"}}, {"w": 28, "r": "42.07–44.06", "t": {"ko": "스탈린그라드 · 노르망디 상륙", "en": "Stalingrad · Normandy landings", "ja": "スターリングラード・ノルマンディー上陸", "zh-TW": "史達林格勒・諾曼第登陸", "zh-CN": "史达林格勒・诺曼第登陆"}}, {"w": 30, "r": "45.02–45.08", "t": {"ko": "얄타 · 독일 항복(05) · 원폭·광복(08)", "en": "Yalta · German surrender (05) · atomic bombs & liberation (08)", "ja": "ヤルタ・ドイツ降伏(05)・原爆・光復(08)", "zh-TW": "雅爾達・德國投降(05)・原爆・光復(08)", "zh-CN": "雅尔达・德国投降(05)・原爆・光复(08)"}}]}, "money-power-map": {"mid": {"ko": "한눈에 보는 흐름", "en": "At a glance", "ja": "ひと目でわかる流れ", "zh-TW": "一眼看懂脈絡", "zh-CN": "一眼看懂脉络"}, "start": "BC 600", "end": "2026", "ticks": ["BC 600", "1397", "1694", "1929", "2026"], "segs": [{"w": 24, "r": "BC 600–1200", "t": {"ko": "주화·교자(BC 600) · 이자 금지", "en": "Coins & jiaozi (600 BC) · usury ban", "ja": "鋳貨・交子(BC 600)・利子禁止", "zh-TW": "鑄幣・交子(BC 600)・禁止利息", "zh-CN": "铸币・交子(BC 600)・禁止利息"}}, {"w": 26, "r": "1397–1637", "t": {"ko": "메디치 은행 · VOC(1602) · 튤립(1637)", "en": "Medici Bank · VOC (1602) · tulips (1637)", "ja": "メディチ銀行・VOC(1602)・チューリップ(1637)", "zh-TW": "梅迪奇銀行・VOC(1602)・鬱金香(1637)", "zh-CN": "梅迪奇银行・VOC(1602)・郁金香(1637)"}}, {"w": 24, "r": "1694–1929", "t": {"ko": "영란은행(1694) · 1929 대공황", "en": "Bank of England (1694) · 1929 crash", "ja": "イングランド銀行(1694)・1929大恐慌", "zh-TW": "英格蘭銀行(1694)・1929大蕭條", "zh-CN": "英格兰银行(1694)・1929大萧条"}}, {"w": 26, "r": "1971–2026", "t": {"ko": "닉슨 쇼크(1971) · IMF·리먼 · S&P ×10", "en": "Nixon shock (1971) · IMF & Lehman · S&P ×10", "ja": "ニクソン・ショック(1971)・IMF・リーマン・S&P ×10", "zh-TW": "尼克森衝擊(1971)・IMF・雷曼・S&P ×10", "zh-CN": "尼克森冲击(1971)・IMF・雷曼・S&P ×10"}}]}};
+  /* ── 🎞 2026-12-29: 60초 3D 하이라이트 미리보기 싱크 맵 (slug → [시대1 t0,t1] … [시대4 t0,t1], 초) ──
+     각 구간은 그 편 타임라인 JSON의 highlight 배열(scene cut) 계산값을 ffmpeg scdet 장면 전환 시각과 1:1 대조해 확정.
+       roman-empire-map  v4 60초 컷: hook 0–3 · 공화정 3–12 · 한니발 12–20 · 칸나이 20–30 · 루비콘 30–35.5 · 악티움 35.5–43.5 · AD117 43.5–49 · AD476 49–60
+                         (v4 60초 컷에 3세기 위기·콘스탄티누스 장면이 없어 3번째 줄은 49–51초 최후 장면 진입부로 연결)
+       world-civ-map     highlight: hook 0–4.6, cuts 4.6/10.9/14.4/17.9/22.2/25.7/29.4/32.8/37.3/40.8/44.3/48.6/53.5
+       history-map(한국사) cuts 4.6/9.15/16.05/20.15/24/28.1/36.6/41.15/45.05/49.15/54.35
+       bible-map         cuts 3/11.3/19.6/23.8/29.3/34.4/38.6/42.9/47.95/52.15/57.45
+       crusades-map      cuts 4.6/9.9/15.7/25.9/33.2/38.5/45.2/55.4
+       exploration-map   cuts 4.6/9.4/17/24.4/31/37.8/48.8/53.77 (31–33.8 은 1573 마닐라 갈레온 컷, 33.8 자막 전환 분할)
+       ww1-map           cuts 4.6/11/15.2/21/24.2/28.3/34.5/41.5/49.3/55.35
+       ww2-map           cuts 4.8/11.85/17.45/25.65/28.15/35.05/43.15/50.7/53.7
+       money-power-map   cuts 4.6/8.85/13.6/17.8/24.55/29.3/33.5/40.7/47.7/55.7
+  */
+  var MP_SYNC = {
+    'roman-empire-map': [[0,43.5],[43.5,49],[49,51],[51,60]],
+    'world-civ-map':    [[0,14.4],[14.4,25.7],[25.7,32.8],[32.8,60]],
+    'history-map':      [[0,16.05],[16.05,24],[24,36.6],[36.6,60]],
+    'bible-map':        [[0,19.6],[19.6,34.4],[34.4,38.6],[38.6,60]],
+    'crusades-map':     [[0,25.9],[25.9,33.2],[33.2,45.2],[45.2,60]],
+    'exploration-map':  [[0,24.4],[24.4,31],[31,33.8],[33.8,60]],
+    'ww1-map':          [[0,24.2],[24.2,34.5],[34.5,41.5],[41.5,60]],
+    'ww2-map':          [[0,17.45],[17.45,35.05],[35.05,50.7],[50.7,60]],
+    'money-power-map':  [[0,17.8],[17.8,29.3],[29.3,40.7],[40.7,60]]
+  };
+  var MP_VIDEO_BASE = 'assets/previews/';
+  var mpVidEl = document.getElementById('mpVideo');
+  var MP_SYNC_STATE = { on:false, slug:'', segs:null, raf:0, curSeg:-1, lastSec:-1 };
+
   var mpModal = document.getElementById('mapPreviewModal');
   var mpCardEl = document.getElementById('mpCard');
   var mpEraEl = document.getElementById('mpEra');
@@ -4947,6 +4995,7 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
         + '<span class="mp-g-rng">' + mpEsc(mpVal(sg.r, lang)) + '</span>'
         + '<span class="mp-g-tx">' + mpEsc(mpVal(sg.t, lang)) + '</span></li>';
     }
+    bar += '<i class="mp-g-ph" aria-hidden="true"></i>';
     var ticks = d.ticks || [], tickHtml = '';
     for (var ti = 0; ti < ticks.length; ti++) tickHtml += '<span>' + mpEsc(mpVal(ticks[ti], lang)) + '</span>';
     h += '<div class="mp-g-bar" aria-hidden="true">' + bar + '</div>';
@@ -5031,6 +5080,7 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
   }
   function mpTimelineStart(card){
     if (!mpModal) return;
+    if (MP_SYNC_STATE.on) return;   /* 60초 3D 하이라이트 싱크 중에는 이미지 타임랩스 미가동 */
     mpTimelineStop();
     mpTL.on = true;
     mpTL.idx = 0;
@@ -5058,6 +5108,13 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
   }
   function mpTimelineRestart(card){
     if (!mpModal || mpModal.hidden) return;
+    if (MP_SYNC_STATE.on && mpSyncRanges(MP_SYNC_STATE.slug)){
+      /* 영상 싱크 중 언어 전환: 게이지만 새 언어로 다시 그려졌으므로 현재 재생 시각으로 즉시 재동기화 */
+      MP_SYNC_STATE.curSeg = -1; MP_SYNC_STATE.lastSec = -1;
+      mpSyncMarkRows();
+      mpGaugeSyncTime(mpVidEl ? (mpVidEl.currentTime || 0) : 0);
+      return;
+    }
     mpTimelineStart(card);
   }
   function renderMapPreview(card){
@@ -5074,7 +5131,7 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
     mpTitleEl.textContent = titleTx;
     mpBadgeEl.textContent = u.badge;
     mpLangEl.textContent = u.lang;
-    if (mpLiveTxtEl) mpLiveTxtEl.textContent = u.live;
+    if (mpLiveTxtEl) mpLiveTxtEl.textContent = (MP_SYNC_STATE.on && u.hl) ? (u.hl + ' ' + mpFmtSec(mpVidEl ? (mpVidEl.currentTime || 0) : 0) + ' / 1:00') : u.live;
     mpOpenEl.textContent = u.open;
     mpOpenEl.setAttribute('href', href);
     mpCloseXEl.setAttribute('aria-label', u.close);
@@ -5095,7 +5152,8 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
     var d = MP_DATA[slug];
     mpGaugeBuild(mpGaugeEl, d, lang);
     mpSetCap(mpCapEl, (d && d.segs && d.segs.length) ? mpVal(d.segs[0].r, lang) : '');
-    /* 언어 전환 등으로 다시 그려지면 타임랩스도 새 게이지에 재바인딩 */
+    /* 언어 전환 등으로 다시 그려지면 타임랩스(또는 영상 싱크)도 새 게이지에 재바인딩 */
+    if (MP_SYNC_STATE.on) mpSyncMarkRows();
     if (!mpModal.hidden) mpTimelineRestart(card);
   }
   function openMapPreview(card){
@@ -5106,12 +5164,15 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
     mpPrevFocus = document.activeElement;
     mpModal.hidden = false;
     document.body.style.overflow = 'hidden';
-    try { mpTimelineStart(card); } catch(e){}
+    var vidOn = false;
+    try { vidOn = mpVideoStart(card, mpSlug(card)); } catch(e){ vidOn = false; }
+    if (!vidOn){ try { mpTimelineStart(card); } catch(e){} }
     try { (mpCloseXEl || mpCloseBtnEl).focus(); } catch(e){}
   }
   function closeMapPreview(){
     if (!mpModal || mpModal.hidden) return;
     try { mpTimelineStop(); } catch(e){}
+    try { mpVideoStop(true); } catch(e){}
     mpModal.hidden = true;
     mpCurCard = null;
     document.body.style.overflow = '';
@@ -5136,11 +5197,184 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
     });
     mpImgEl.addEventListener('error', function(){ this.style.visibility = 'hidden'; });
     if (mpImgBEl) mpImgBEl.addEventListener('error', function(){ this.style.visibility = 'hidden'; });
+    /* ── 🎞 2026-12-29: 60초 3D 하이라이트 영상 + 연표 양방향 싱크 이벤트 ── */
+    if (mpVidEl){
+      mpVidEl.addEventListener('playing', function(){ if (MP_SYNC_STATE.on){ mpModal.classList.add('mp-hasvid'); mpSyncKick(); } });
+      mpVidEl.addEventListener('play', mpSyncKick);
+      mpVidEl.addEventListener('timeupdate', function(){ if (MP_SYNC_STATE.on) mpGaugeSyncTime(mpVidEl.currentTime || 0); });
+      mpVidEl.addEventListener('seeked', function(){ if (MP_SYNC_STATE.on){ mpGaugeSyncTime(mpVidEl.currentTime || 0); mpSyncKick(); } });
+      mpVidEl.addEventListener('error', function(){ mpVideoFallback(); });
+    }
+    if (mpGaugeEl){
+      mpGaugeEl.addEventListener('click', function(e){
+        if (!MP_SYNC_STATE.on) return;
+        var row = e.target && e.target.closest ? e.target.closest('.mp-g-row') : null;
+        if (!row || !mpGaugeEl.contains(row)) return;
+        mpSeekSeg(+row.getAttribute('data-seg'));
+      });
+      mpGaugeEl.addEventListener('keydown', function(e){
+        if (!MP_SYNC_STATE.on) return;
+        if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return;
+        var row = e.target && e.target.closest ? e.target.closest('.mp-g-row') : null;
+        if (!row) return;
+        e.preventDefault();
+        mpSeekSeg(+row.getAttribute('data-seg'));
+      });
+    }
     window.__mpTL = {
       stop: mpTimelineStop,
       start: function(){ if (mpCurCard) mpTimelineStart(mpCurCard); },
-      state: function(){ return { on: mpTL.on, idx: mpTL.idx, dur: mpTL.dur, static: mpModal ? mpModal.classList.contains('mp-static') : false }; }
+      state: function(){ return { on: mpTL.on, idx: mpTL.idx, dur: mpTL.dur, static: mpModal ? mpModal.classList.contains('mp-static') : false,
+        sync: !!(mpModal && mpModal.classList.contains('mp-sync')),
+        slug: MP_SYNC_STATE.slug, seg: MP_SYNC_STATE.curSeg,
+        video: mpVidEl ? { src: mpVidEl.getAttribute('src') || '', t: +(mpVidEl.currentTime || 0).toFixed(3), paused: !!mpVidEl.paused, dur: +(mpVidEl.duration || 0), ready: mpVidEl.readyState } : null }; }
     };
+  }
+
+  /* ── 🎞 2026-12-29: 미리보기 팝업 60초 3D 하이라이트 영상 + '한눈에 보는 흐름' 4색 연표 양방향 싱크 ──
+     · 모달을 열 때만 video.src 지정(preload="none" → 메인 로딩 0손실) · 닫으면 즉시 pause()+currentTime=0 · src 제거
+     · 영상 진행 → 게이지 채움·재생 마커·시대 줄 강조·캡션·경과 시간 실시간 갱신(rAF)
+     · 시대 줄 클릭/탭/Enter → 그 시대 시작 초로 즉시 점프 + 재생
+     · prefers-reduced-motion 이면 자동재생 없이 기존 정지 미리보기 유지 · 영상 오류/싱크 없음이면 기존 타임랩스로 폴백 */
+  function mpFmtSec(sec){
+    var s = Math.max(0, Math.floor(sec + 0.0001));
+    return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+  }
+  function mpSyncRanges(slug){
+    var r = MP_SYNC ? MP_SYNC[slug] : null;
+    return (r && r.length === 4) ? r : null;
+  }
+  function mpSyncMarkRows(){
+    if (!mpGaugeEl) return;
+    var rows = mpGaugeEl.querySelectorAll('.mp-g-row');
+    var on = !!MP_SYNC_STATE.on;
+    for (var i = 0; i < rows.length; i++){
+      if (on && mpSyncRanges(MP_SYNC_STATE.slug)){
+        rows[i].setAttribute('tabindex', '0');
+        rows[i].setAttribute('role', 'button');
+      } else {
+        rows[i].removeAttribute('tabindex');
+        rows[i].removeAttribute('role');
+      }
+    }
+  }
+  function mpGaugeSyncTime(t){
+    if (!mpGaugeEl || !MP_SYNC_STATE.on) return;
+    var segs = MP_SYNC_STATE.segs;
+    if (!segs) return;
+    var u = MP_UI[curLang()] || MP_UI.ko;
+    var total = 0, i, a, b;
+    for (i = 0; i < segs.length; i++) total += Math.max(0.0001, segs[i][1] - segs[i][0]);
+    var fills = mpGaugeEl.querySelectorAll('.mp-g-fill');
+    var rows = mpGaugeEl.querySelectorAll('.mp-g-row');
+    var ph = mpGaugeEl.querySelector('.mp-g-ph');
+    var active = 0;
+    for (i = 0; i < segs.length; i++) if (t >= segs[i][0]) active = i;
+    var before = 0;
+    for (i = 0; i < segs.length; i++){
+      a = segs[i][0]; b = segs[i][1];
+      var frac = (t <= a) ? 0 : (t >= b) ? 1 : (t - a) / (b - a);
+      if (fills[i]){ fills[i].style.transition = 'none'; fills[i].style.transform = 'scaleX(' + (Math.round(frac * 1000) / 1000) + ')'; }
+      if (i < active) before += Math.max(0.0001, b - a);
+    }
+    a = segs[active][0]; b = segs[active][1];
+    var fracA = (b > a) ? Math.min(1, Math.max(0, (t - a) / (b - a))) : 1;
+    var pos = (before + fracA * Math.max(0.0001, b - a)) / total;
+    if (ph) ph.style.left = (Math.min(1, Math.max(0, pos)) * 100).toFixed(2) + '%';
+    for (i = 0; i < rows.length; i++) rows[i].classList.toggle('is-active', i === active);
+    if (MP_SYNC_STATE.curSeg !== active){
+      MP_SYNC_STATE.curSeg = active;
+      var d = mpCurCard ? MP_DATA[mpSlug(mpCurCard)] : null;
+      if (d && d.segs && d.segs[active]) mpSetCap(mpCapEl, mpVal(d.segs[active].r, curLang()));
+    }
+    var sec = Math.floor(t);
+    if (sec !== MP_SYNC_STATE.lastSec){
+      MP_SYNC_STATE.lastSec = sec;
+      if (mpLiveTxtEl) mpLiveTxtEl.textContent = (u.hl || u.live) + ' ' + mpFmtSec(t) + ' / 1:00';
+    }
+  }
+  function mpSyncKick(){
+    if (!MP_SYNC_STATE.on || MP_SYNC_STATE.raf) return;
+    MP_SYNC_STATE.raf = requestAnimationFrame(mpSyncTick);
+  }
+  function mpSyncTick(){
+    MP_SYNC_STATE.raf = 0;
+    if (!MP_SYNC_STATE.on || !mpModal || mpModal.hidden) return;
+    if (mpVidEl){
+      mpGaugeSyncTime(mpVidEl.currentTime || 0);
+      if (!mpVidEl.paused && !mpVidEl.ended) MP_SYNC_STATE.raf = requestAnimationFrame(mpSyncTick);
+    }
+  }
+  function mpSeekSeg(i){
+    if (!mpVidEl || !MP_SYNC_STATE.on || !MP_SYNC_STATE.segs || !MP_SYNC_STATE.segs[i]) return;
+    var t = MP_SYNC_STATE.segs[i][0];
+    var dur = (isFinite(mpVidEl.duration) && mpVidEl.duration > 0) ? mpVidEl.duration : 60;
+    try { mpVidEl.currentTime = Math.min(t + 0.02, dur - 0.05); } catch(e){}
+    mpGaugeSyncTime(t + 0.02);
+    if (mpVidEl.paused){
+      mpVidEl.muted = true;
+      var p = mpVidEl.play();
+      if (p && p.catch) p.catch(function(){});
+    }
+    mpSyncKick();
+  }
+  function mpVideoStop(reset){
+    if (MP_SYNC_STATE.raf){ cancelAnimationFrame(MP_SYNC_STATE.raf); MP_SYNC_STATE.raf = 0; }
+    if (mpVidEl){
+      try { mpVidEl.pause(); } catch(e){}
+      if (reset){
+        try { mpVidEl.currentTime = 0; } catch(e){}
+        try { mpVidEl.removeAttribute('src'); mpVidEl.removeAttribute('data-slug'); mpVidEl.load(); } catch(e){}
+      }
+    }
+    MP_SYNC_STATE.on = false; MP_SYNC_STATE.slug = ''; MP_SYNC_STATE.segs = null; MP_SYNC_STATE.curSeg = -1; MP_SYNC_STATE.lastSec = -1;
+    if (mpModal) mpModal.classList.remove('mp-hasvid', 'mp-sync');
+    if (mpGaugeEl){
+      var r = mpGaugeEl.querySelector('.mp-g-rows');
+      if (r) r.classList.remove('is-sync');
+      mpSyncMarkRows();
+    }
+  }
+  function mpVideoFallback(){
+    if (!MP_SYNC_STATE.on) return;
+    var card = mpCurCard;
+    try { mpVideoStop(true); } catch(e){}
+    if (mpLiveTxtEl){ var u0 = MP_UI[curLang()] || MP_UI.ko; mpLiveTxtEl.textContent = u0.live; }
+    if (mpModal && !mpModal.hidden && card){
+      try { mpTimelineStart(card); } catch(e){}
+    }
+  }
+  function mpVideoStart(card, slug){
+    if (!mpModal || !mpVidEl || !slug) return false;
+    var segs = mpSyncRanges(slug);
+    if (!segs) return false;
+    if (mpMotionReduced()) return false;          /* 움직임 최소화 설정 → 자동재생 없는 기존 정지 미리보기 */
+    mpTimelineStop();
+    mpModal.classList.remove('mp-static');
+    MP_SYNC_STATE.on = true; MP_SYNC_STATE.slug = slug; MP_SYNC_STATE.segs = segs;
+    MP_SYNC_STATE.curSeg = -1; MP_SYNC_STATE.lastSec = -1;
+    var rows = mpGaugeEl ? mpGaugeEl.querySelector('.mp-g-rows') : null;
+    if (rows) rows.classList.add('is-sync');
+    mpModal.classList.add('mp-sync');
+    mpSyncMarkRows();
+    if (mpVidEl.getAttribute('data-slug') !== slug){
+      mpVidEl.setAttribute('data-slug', slug);
+      mpVidEl.setAttribute('poster', 'img/maps/preview-' + slug + '.webp');
+      mpVidEl.muted = true;
+      mpVidEl.src = MP_VIDEO_BASE + slug + '.mp4';
+      try { mpVidEl.load(); } catch(e){}
+    } else {
+      try { mpVidEl.currentTime = 0; } catch(e){}
+    }
+    mpModal.classList.add('mp-hasvid');
+    mpGaugeSyncTime(0);
+    try {
+      mpVidEl.muted = true;
+      var p = mpVidEl.play();
+      if (p && p.catch) p.catch(function(){ /* 자동재생 차단 시에도 시대 줄 클릭으로 점프·재생 가능 */ });
+    } catch(e){}
+    mpSyncKick();
+    return true;
   }
 
   /* ── 📖 2단계 사용법 팝업 (1단계: 핵심 3줄 + [세부사항 더 보기] → 2단계: 딥 가이드 확장 · × · 바깥 터치 · ESC) ── */
