@@ -2589,12 +2589,31 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
 #videoModal.vm-rot .vm-media{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%}
 #videoModal.vm-rot .vm-frame{flex:0 0 auto;width:auto;height:calc(100vw - 46px);max-width:100%;aspect-ratio:16/9;margin:0 auto;border-radius:0;border:0}
 #videoModal.vm-rot .vm-bar{position:absolute;left:0;right:0;bottom:0;z-index:6;margin:0;border-radius:0;border:0;border-top:1px solid rgba(201,132,132,.25);background:linear-gradient(0deg,rgba(24,10,14,.88),rgba(24,10,14,.30))}
-/* ── 전체화면(세로) — 헤더(연도 필+제목) · 16:9 영상 · 슬림 타임라인 바를 세로로 차곡차곡, 영상은 남는 공간 중앙 ── */
-#videoModal.vm-fs.vm-port .vm-card{height:100vh;height:100dvh;justify-content:flex-start}
-#videoModal.vm-fs.vm-port .vm-head{position:static;left:auto;right:auto;top:auto;margin:0;padding:12px 14px 0;background:none;opacity:1;pointer-events:auto;transition:none}
-#videoModal.vm-fs.vm-port .vm-media{flex:1 1 auto;min-height:0;height:auto;display:flex;flex-direction:column;justify-content:flex-start;width:100%}
-#videoModal.vm-fs.vm-port .vm-frame{flex:0 0 auto;width:100%;height:auto;max-height:none;aspect-ratio:16/9;margin:auto 0;border-radius:0;border-left:0;border-right:0}
-#videoModal.vm-fs.vm-port .vm-bar{position:static;left:auto;right:auto;bottom:auto;margin:0;border-radius:0;border:0;border-top:1px solid rgba(201,132,132,.25);background:rgba(50,24,30,.72);opacity:1;pointer-events:auto;transition:none}
+/* ── 전체화면(세로) 2026-12-29 — 다크 로즈 모달 카드가 100vw×100dvh 화면 가장자리까지 꽉 채움(라운드·테두리·바깥 여백 0, safe-area 존중): 헤더(연도 필+제목+×) → 16:9 영상(가로 100%) → 슬림 상태 바 → '한눈에 보는 흐름' 4색 게이지+시대 줄(남는 높이 flex:1 로 넉넉히 분배, 작은 화면은 내부 스크롤) → 하단 [닫기 | 지도 열기 →] ── */
+#videoModal.vm-fs.vm-port{display:block;padding:0;overflow:hidden}
+#videoModal.vm-fs.vm-port .vm-card{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;border-radius:0;border:0;padding:0;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;background:linear-gradient(180deg,#24161B 0%,#1B1014 100%);box-shadow:none;animation:none}
+#videoModal.vm-fs.vm-port .vm-head{position:static;left:auto;right:auto;top:auto;z-index:auto;flex:0 0 auto;margin:0;padding:calc(12px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) 10px calc(14px + env(safe-area-inset-left,0px));background:none;opacity:1;pointer-events:auto;transition:none}
+#videoModal.vm-fs.vm-port .vm-media{flex:0 0 auto;min-height:0;height:auto;display:flex;flex-direction:column;justify-content:flex-start;width:100%}
+#videoModal.vm-fs.vm-port .vm-frame{flex:0 0 auto;width:100%;height:auto;max-height:none;aspect-ratio:16/9;margin:0;border-radius:0;border:0;box-shadow:none}
+#videoModal.vm-fs.vm-port .vm-bar{position:static;left:auto;right:auto;bottom:auto;z-index:auto;flex:0 0 auto;margin:0;min-height:42px;padding:4px calc(10px + env(safe-area-inset-right,0px)) 4px calc(14px + env(safe-area-inset-left,0px));border-radius:0;border:0;border-top:1px solid rgba(201,132,132,.25);background:rgba(50,24,30,.72);opacity:1;pointer-events:auto;transition:none}
+#videoModal.vm-fs.vm-port .vm-live{font-size:11.5px}
+#videoModal.vm-fs.vm-port .vm-cap{font-size:11.5px;padding:3px 9px}
+#videoModal.vm-fs.vm-port .vm-fs-btn{width:34px;height:34px;border-radius:10px}
+#videoModal.vm-fs.vm-port .vm-fs-btn svg{width:17px;height:17px}
+#videoModal.vm-fs.vm-port .vm-gauge{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;margin:0;padding:16px calc(14px + env(safe-area-inset-right,0px)) 12px calc(14px + env(safe-area-inset-left,0px));border-radius:0;border:0;border-top:1px solid rgba(201,132,132,.25);background:rgba(24,11,15,.62);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#videoModal.vm-fs.vm-port .vm-gauge[hidden]{display:none}
+#videoModal.vm-fs.vm-port .mp-g-head{margin-bottom:14px;font-size:12.5px}
+#videoModal.vm-fs.vm-port .mp-g-mid{font-size:15px;font-weight:800;letter-spacing:-.01em;color:#F0B0B0}
+#videoModal.vm-fs.vm-port .mp-g-bar{height:14px;margin-bottom:12px}
+#videoModal.vm-fs.vm-port .mp-g-ticks{font-size:11.5px;margin-bottom:10px}
+#videoModal.vm-fs.vm-port .mp-g-rows{flex:1 1 auto;min-height:0;justify-content:space-evenly;gap:6px}
+#videoModal.vm-fs.vm-port .mp-g-row{flex:0 0 auto;gap:8px;padding:10px 10px;margin:0;border-radius:12px;font-size:12.5px;line-height:1.3}
+#videoModal.vm-fs.vm-port .mp-g-dot{width:10px;height:10px}
+#videoModal.vm-fs.vm-port .mp-g-rng{width:96px;font-size:12px}
+#videoModal.vm-fs.vm-port .mp-g-tx{font-size:12.5px;text-overflow:ellipsis}
+#videoModal.vm-fs.vm-port .vm-ts{font-size:10.5px;padding:1px 6px}
+#videoModal.vm-fs.vm-port .vm-actions{display:grid;flex:0 0 auto;grid-template-columns:1fr 2fr;gap:8px;margin:0;padding:10px calc(14px + env(safe-area-inset-right,0px)) max(14px, env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px));border-top:1px solid rgba(201,132,132,.25);background:rgba(24,11,15,.86)}
+#videoModal.vm-fs.vm-port .vm-btn-close,#videoModal.vm-fs.vm-port .vm-btn-open{height:46px}
 #videoModal.vm-fs.vm-port.vm-idle .vm-head,#videoModal.vm-fs.vm-port.vm-idle .vm-bar{opacity:1;pointer-events:auto}
 /* ── ⌁ 자동 마퀴(넘칠 때만 흐름) — 모달 제목 · 한눈에 보는 흐름 시대 줄 · 상태 설명 (두 모달 공용) ── */
 .mq{overflow:hidden;white-space:nowrap}
@@ -3314,7 +3333,7 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
             <div class="filter-wrap"><button type="button" class="filter-btn" id="filterBtn-all" data-filtertab="all" aria-haspopup="true" aria-expanded="false" aria-controls="filterPop-all"><span class="fb-lbl">필터</span><span class="fb-cnt"></span><span class="fb-caret" aria-hidden="true">▾</span></button><div class="filter-pop" id="filterPop-all" role="group" aria-label="분류 필터" data-filtertab="all" hidden><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="world"><span class="fopt-lbl">세계사</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="war"><span class="fopt-lbl">전쟁사</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="religion"><span class="fopt-lbl">종교</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="civ"><span class="fopt-lbl">문명</span></label></div></div><button type="button" class="trk-btn" aria-expanded="false" aria-controls="trackPanel" aria-label="연표 보기" title="연표 보기"><svg class="trk-mini" viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect x="1" y="2" width="9" height="3.2" rx="1.2" fill="#E06D53"/><rect x="6" y="6.4" width="10" height="3.2" rx="1.2" fill="#D9A043"/><rect x="11" y="10.8" width="10" height="3.2" rx="1.2" fill="#4E90C8"/><rect x="16" y="15.2" width="11" height="3.2" rx="1.2" fill="#5BAE7F"/></svg></button>
           </div>
         </div>
-        <p class="rome-notice"><span class="rome-hl" id="romeNoticeAll">초기 버전 · 모든 업데이트는 로마 제국 지도를 최우선 반영합니다.</span></p>
+        <p class="rome-notice"><span class="rome-hl" id="romeNoticeAll">초기 버전 · 모든 업데이트는 대항해시대부터 반영됩니다.</span></p>
       </div>
 
       <div class="track-panel" id="trackPanel" aria-hidden="true" inert>
@@ -3326,8 +3345,8 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
 
       <div class="cards acc">
 
-        <!-- ★ 로마 제국 (맨 위 · 형광펜 기준 카드) · BC 509 ~ AD 476 -->
-        <article class="card acc c34 is-rome" id="card-roman-empire-all" data-kind="map" data-langs="ko,en,ja,zh-TW,zh-CN" data-href="./roman-empire-map.html" data-tags="world europe" data-bm="roman-empire-map">
+        <!-- 로마 제국 (일반 카드) · BC 509 ~ AD 476 -->
+        <article class="card acc c34" id="card-roman-empire-all" data-kind="map" data-langs="ko,en,ja,zh-TW,zh-CN" data-href="./roman-empire-map.html" data-tags="world europe" data-bm="roman-empire-map">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9l9-5 9 5H3z"/><path d="M5 9v10M9 9v10M15 9v10M19 9v10M3 19h18"/></svg></span>
             <button type="button" class="bm-btn" data-bm="roman-empire-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -3501,8 +3520,8 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
           <span class="ad-k" data-rui="adLbl">광고</span>
         </aside>
 
-        <!-- ⑧ 대항해시대 · 1453 ~ 17C -->
-        <article class="card acc c34" id="card-exploration-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./exploration-map.html" data-tags="world global americas" data-bm="exploration-map">
+        <!-- ★ ⑧ 대항해시대 (우선 반영 · 형광펜 기준 카드) · 1453 ~ 17C -->
+        <article class="card acc c34 is-rome" id="card-exploration-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./exploration-map.html" data-tags="world global americas" data-bm="exploration-map">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5L16 8z"/></svg></span>
             <button type="button" class="bm-btn" data-bm="exploration-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -3614,13 +3633,13 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
             <div class="filter-wrap"><button type="button" class="filter-btn" id="filterBtn-world" data-filtertab="world" aria-haspopup="true" aria-expanded="false" aria-controls="filterPop-world"><span class="fb-lbl">필터</span><span class="fb-cnt"></span><span class="fb-caret" aria-hidden="true">▾</span></button><div class="filter-pop" id="filterPop-world" role="group" aria-label="분류 필터" data-filtertab="world" hidden><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="east-asia"><span class="fopt-lbl">동아시아</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="europe"><span class="fopt-lbl">유럽</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="me-africa"><span class="fopt-lbl">중동·아프리카</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="americas"><span class="fopt-lbl">아메리카</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="global"><span class="fopt-lbl">글로벌</span></label></div></div><button type="button" class="trk-btn" aria-expanded="false" aria-controls="trackPanel" aria-label="연표 보기" title="연표 보기"><svg class="trk-mini" viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect x="1" y="2" width="9" height="3.2" rx="1.2" fill="#E06D53"/><rect x="6" y="6.4" width="10" height="3.2" rx="1.2" fill="#D9A043"/><rect x="11" y="10.8" width="10" height="3.2" rx="1.2" fill="#4E90C8"/><rect x="16" y="15.2" width="11" height="3.2" rx="1.2" fill="#5BAE7F"/></svg></button>
           </div>
         </div>
-        <p class="rome-notice"><span class="rome-hl" id="romeNoticeWorld">초기 버전 · 모든 업데이트는 로마 제국 지도를 최우선 반영합니다.</span></p>
+        <p class="rome-notice"><span class="rome-hl" id="romeNoticeWorld">초기 버전 · 모든 업데이트는 대항해시대부터 반영됩니다.</span></p>
       </div>
 
       <div class="cards acc">
 
-        <!-- ★ 로마 제국 (맨 위 · 형광펜 기준 카드 · 대표 카드 · 미니 지도 썸네일) -->
-        <article class="card acc c34 is-rome" id="card-roman-empire" data-kind="map" data-langs="ko,en,ja,zh-TW,zh-CN" data-href="./roman-empire-map.html" data-tags="world europe" data-bm="roman-empire-map">
+        <!-- 로마 제국 (일반 카드 · 미니 지도 썸네일) -->
+        <article class="card acc c34" id="card-roman-empire" data-kind="map" data-langs="ko,en,ja,zh-TW,zh-CN" data-href="./roman-empire-map.html" data-tags="world europe" data-bm="roman-empire-map">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9l9-5 9 5H3z"/><path d="M5 9v10M9 9v10M15 9v10M19 9v10M3 19h18"/></svg></span>
             <button type="button" class="bm-btn" data-bm="roman-empire-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -3723,8 +3742,8 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
           </div>
         </article>
 
-        <!-- ③ 대항해시대 (NEW) -->
-        <article class="card acc c34" id="card-exploration" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./exploration-map.html" data-tags="world global americas" data-bm="exploration-map">
+        <!-- ★ ③ 대항해시대 (NEW · 우선 반영 · 형광펜 기준 카드) -->
+        <article class="card acc c34 is-rome" id="card-exploration" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./exploration-map.html" data-tags="world global americas" data-bm="exploration-map">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5L16 8z"/></svg></span>
             <button type="button" class="bm-btn" data-bm="exploration-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -5640,7 +5659,7 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
       mpVidEl.addEventListener('playing', function(){ if (MP_SYNC_STATE.on){ mpModal.classList.add('mp-hasvid'); mpVidReady(); mpVidRate(); mpSyncKick(); } });
       mpVidEl.addEventListener('play', function(){ mpVidRate(); mpSyncKick(); });
       mpVidEl.addEventListener('timeupdate', function(){ if (MP_SYNC_STATE.on) mpGaugeSyncTime(mpVidEl.currentTime || 0); });
-      mpVidEl.addEventListener('seeked', function(){ if (MP_SYNC_STATE.on){ mpGaugeSyncTime(mpVidEl.currentTime || 0); mpSyncKick(); } });
+      mpVidEl.addEventListener('seeked', function(){ if (MP_SYNC_STATE.on){ mpVidRate(); mpGaugeSyncTime(mpVidEl.currentTime || 0); mpSyncKick(); } });
       mpVidEl.addEventListener('error', function(){ mpVideoFallback(); });
     }
     if (mpGaugeEl){
@@ -5768,8 +5787,8 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
     mpVidRate();
     mpSyncKick();
   }
-  /* 3D 하이라이트 기본 배속 1.25× — src 변경/load()가 playbackRate를 1.0으로 되돌리므로 defaultPlaybackRate까지 지정하고 loadedmetadata·play 직후마다 재적용 */
-  var MP_VIDEO_RATE = 1.25;
+  /* 3D 하이라이트 기본 배속 2.0× (1분 미리보기 → 30초, 자막 가독 유지) — src 변경/load()가 playbackRate를 1.0으로 되돌리므로 defaultPlaybackRate까지 지정하고 loadedmetadata·play·seek 직후마다 재적용 */
+  var MP_VIDEO_RATE = 2.0;
   function mpVidRate(){
     if (!mpVidEl) return;
     try { if (mpVidEl.defaultPlaybackRate !== MP_VIDEO_RATE) mpVidEl.defaultPlaybackRate = MP_VIDEO_RATE; } catch(e){}
@@ -5989,6 +6008,11 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
     vmFsLabel();
     vmStateLabels();
   }
+  function vmVidRate(){
+    if (!vmVidEl) return;
+    try { if (vmVidEl.defaultPlaybackRate !== MP_VIDEO_RATE) vmVidEl.defaultPlaybackRate = MP_VIDEO_RATE; } catch(e){}
+    try { if (vmVidEl.playbackRate !== MP_VIDEO_RATE) vmVidEl.playbackRate = MP_VIDEO_RATE; } catch(e){}
+  }
   function vmStartMp4(slug){
     vmEmbedEl.hidden = true; vmEmbedEl.removeAttribute('src'); VM_ST.embedOn = false;
     vmLiteEl.hidden = true;
@@ -6003,7 +6027,8 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
       try { vmVidEl.currentTime = 0; } catch(e){}
     }
     vmModal.classList.add('vm-loading');
-    try { vmVidEl.defaultPlaybackRate = MP_VIDEO_RATE; vmVidEl.playbackRate = MP_VIDEO_RATE; vmVidEl.muted = true; } catch(e){}
+    try { vmVidEl.muted = true; } catch(e){}
+    vmVidRate();
     VM_ST.curSeg = -1; VM_ST.lastSec = -1;
     try { var p = vmVidEl.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
     vmSyncTime(0);
@@ -6260,11 +6285,11 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
     document.addEventListener('webkitfullscreenchange', vmOnFsChange);
     vmVidEl.addEventListener('loadeddata', function(){ vmModal.classList.remove('vm-loading'); });
     vmVidEl.addEventListener('canplay', function(){ vmModal.classList.remove('vm-loading'); });
-    vmVidEl.addEventListener('loadedmetadata', function(){ try { vmVidEl.defaultPlaybackRate = MP_VIDEO_RATE; vmVidEl.playbackRate = MP_VIDEO_RATE; } catch(e){} });
+    vmVidEl.addEventListener('loadedmetadata', function(){ vmVidRate(); });
     vmVidEl.addEventListener('timeupdate', function(){ if (VM_ST.mode === 'mp4') vmSyncTime(vmVidEl.currentTime || 0); });
-    vmVidEl.addEventListener('seeked', function(){ if (VM_ST.mode === 'mp4'){ vmSyncTime(vmVidEl.currentTime || 0); vmSyncKick(); } });
-    vmVidEl.addEventListener('play', function(){ vmSyncKick(); });
-    vmVidEl.addEventListener('playing', function(){ vmModal.classList.remove('vm-loading'); vmSyncKick(); });
+    vmVidEl.addEventListener('seeked', function(){ if (VM_ST.mode === 'mp4'){ vmVidRate(); vmSyncTime(vmVidEl.currentTime || 0); vmSyncKick(); } });
+    vmVidEl.addEventListener('play', function(){ vmVidRate(); vmSyncKick(); });
+    vmVidEl.addEventListener('playing', function(){ vmVidRate(); vmModal.classList.remove('vm-loading'); vmSyncKick(); });
     vmVidEl.addEventListener('error', function(){ if (VM_ST.mode !== 'mp4') return; vmModal.classList.remove('vm-loading'); vmLiveTxtEl.textContent = vmUI().noSrc; mqSetup(vmLiveTxtEl); });
     if (vmLiteEl) vmLiteEl.addEventListener('click', function(e){ e.preventDefault(); vmEmbedStart(0); });
     if (vmFsPBtnEl) vmFsPBtnEl.addEventListener('click', function(){ if (vmFsMode() === 'portrait') vmFsExit(false); else vmFsEnter('portrait'); });
@@ -8180,27 +8205,27 @@ html[data-lang="zh-CN"] .card.acc.c34 .c34-head .meta,html[data-lang="zh-TW"] .c
     ko: { tags:{world:'세계사',war:'전쟁사',religion:'종교',civ:'문명','east-asia':'동아시아','europe':'유럽','me-africa':'중동·아프리카','americas':'아메리카','global':'글로벌','mideast':'중동'},
       fav:'즐겨찾기', favOnly:'즐겨찾기한 지도만 보기', filter:'필터', filterAria:'분류 필터', bm:'즐겨찾기', bmAdded:'즐겨찾기에 추가했어요', bmRemoved:'즐겨찾기에서 뺐어요',
       footFilter:'욕설·비방 및 근거 없는 편향된 주장은 자동 필터링됩니다.',
-      footAi:'역사는 사람의 주관이 들어갈 수 있기에,<br>이를 걸러 내기 위해 다중 AI 교차검증을 거쳐 반영합니다.',       romeNotice:'초기 버전 · 모든 업데이트는 로마 제국 지도를 최우선 반영합니다.', subAllMeta:'대표 로마 제국 + 연도순 {k}편 · 음성: 한국어 (KO)', subWorldMeta:'{n}편 · 음성: 한국어 (KO)', pwaHome:'홈 화면에 추가', pwaHomeAria:'홈 화면에 추가', pwaBm:'북마크에 추가', pwaBmAria:'브라우저 북마크에 추가', pwaAdded:'추가됨', pwaAddedAria:'이미 추가됨', pgTitle:'홈 화면에 추가', pgIos:'Safari 하단 공유 버튼 → "홈 화면에 추가"', pgAnd:'우측 메뉴(⋮) → "홈 화면에 추가"', pgClose:'닫기', pwaBmToast:'Ctrl + D 를 눌러 북마크에 추가하세요', pwaBmToastMac:'⌘ + D 를 눌러 북마크에 추가하세요',
+      footAi:'역사는 사람의 주관이 들어갈 수 있기에,<br>이를 걸러 내기 위해 다중 AI 교차검증을 거쳐 반영합니다.',       romeNotice:'초기 버전 · 모든 업데이트는 대항해시대부터 반영됩니다.', subAllMeta:'대표 로마 제국 + 연도순 {k}편 · 음성: 한국어 (KO)', subWorldMeta:'{n}편 · 음성: 한국어 (KO)', pwaHome:'홈 화면에 추가', pwaHomeAria:'홈 화면에 추가', pwaBm:'북마크에 추가', pwaBmAria:'브라우저 북마크에 추가', pwaAdded:'추가됨', pwaAddedAria:'이미 추가됨', pgTitle:'홈 화면에 추가', pgIos:'Safari 하단 공유 버튼 → "홈 화면에 추가"', pgAnd:'우측 메뉴(⋮) → "홈 화면에 추가"', pgClose:'닫기', pwaBmToast:'Ctrl + D 를 눌러 북마크에 추가하세요', pwaBmToastMac:'⌘ + D 를 눌러 북마크에 추가하세요',
       empty:'조건에 맞는 지도가 없어요. 필터를 풀어 보세요.', emptyFav:'아직 즐겨찾기한 지도가 없어요. 카드의 별을 눌러 저장해 보세요.' },
     en: { tags:{world:'World',war:'Wars',religion:'Religion',civ:'Civilization','east-asia':'East Asia',europe:'Europe','me-africa':'Middle East·Africa',americas:'Americas',global:'Global',mideast:'Middle East'},
       fav:'Favorites', favOnly:'Show bookmarked maps only', filter:'Filter', filterAria:'Category filter', bm:'Bookmark', bmAdded:'Added to favorites', bmRemoved:'Removed from favorites',
       footFilter:'Abusive language, defamation, and unsupported biased claims are filtered automatically.',
-      footAi:'Because history can carry human subjectivity, content is reflected after multi-AI cross-verification.',       romeNotice:'Early version · Updates prioritize the Roman Empire map.', subAllMeta:'Featured Roman Empire + {k} chronological map{m} · Audio: Korean (KO)', subWorldMeta:'{n} map{m} · Audio: Korean (KO)', pwaHome:'Add to Home Screen', pwaHomeAria:'Add to Home Screen', pwaBm:'Add to Bookmarks', pwaBmAria:'Add this page to bookmarks', pwaAdded:'Added', pwaAddedAria:'Already added', pgTitle:'Add to Home Screen', pgIos:'Safari Share button at the bottom → "Add to Home Screen"', pgAnd:'Menu (⋮) at top right → "Add to Home screen"', pgClose:'Close', pwaBmToast:'Press Ctrl + D to bookmark this page', pwaBmToastMac:'Press ⌘ + D to bookmark this page',
+      footAi:'Because history can carry human subjectivity, content is reflected after multi-AI cross-verification.',       romeNotice:'Early version · Updates prioritize the Age of Exploration map.', subAllMeta:'Featured Roman Empire + {k} chronological map{m} · Audio: Korean (KO)', subWorldMeta:'{n} map{m} · Audio: Korean (KO)', pwaHome:'Add to Home Screen', pwaHomeAria:'Add to Home Screen', pwaBm:'Add to Bookmarks', pwaBmAria:'Add this page to bookmarks', pwaAdded:'Added', pwaAddedAria:'Already added', pgTitle:'Add to Home Screen', pgIos:'Safari Share button at the bottom → "Add to Home Screen"', pgAnd:'Menu (⋮) at top right → "Add to Home screen"', pgClose:'Close', pwaBmToast:'Press Ctrl + D to bookmark this page', pwaBmToastMac:'Press ⌘ + D to bookmark this page',
       empty:'No maps match these filters. Try clearing them.', emptyFav:'No bookmarks yet. Tap the star on a card to save it here.' },
     ja: { tags:{world:'世界史',war:'戦争史',religion:'宗教',civ:'文明','east-asia':'東アジア',europe:'ヨーロッパ','me-africa':'中東・アフリカ',americas:'アメリカ大陸',global:'グローバル',mideast:'中東'},
       fav:'お気に入り', favOnly:'お気に入りのみ表示', filter:'絞込', filterAria:'カテゴリフィルター', bm:'お気に入り', bmAdded:'お気に入りに追加しました', bmRemoved:'お気に入りから外しました',
       footFilter:'暴言・誹謗中傷、根拠のない偏った主張は自動的にフィルタリングされます。',
-      footAi:'歴史には人の主観が入り得るため、複数のAIによる交差検証を経て反映しています。',       romeNotice:'初期版 · 更新はローマ帝国マップに優先反映します。', subAllMeta:'代表ローマ帝国＋年代順{k}編 · 音声: 韓国語 (KO)', subWorldMeta:'{n}編 · 音声: 韓国語 (KO)', pwaHome:'ホーム画面に追加', pwaHomeAria:'ホーム画面に追加', pwaBm:'ブックマークに追加', pwaBmAria:'ブックマークに追加', pwaAdded:'追加済み', pwaAddedAria:'追加済み', pgTitle:'ホーム画面に追加', pgIos:'Safari 下部の共有ボタン →「ホーム画面に追加」', pgAnd:'右上のメニュー（⋮）→「ホーム画面に追加」', pgClose:'閉じる', pwaBmToast:'Ctrl + D でブックマークに追加', pwaBmToastMac:'⌘ + D でブックマークに追加',
+      footAi:'歴史には人の主観が入り得るため、複数のAIによる交差検証を経て反映しています。',       romeNotice:'初期版 · 更新は大航海時代マップに優先反映します。', subAllMeta:'代表ローマ帝国＋年代順{k}編 · 音声: 韓国語 (KO)', subWorldMeta:'{n}編 · 音声: 韓国語 (KO)', pwaHome:'ホーム画面に追加', pwaHomeAria:'ホーム画面に追加', pwaBm:'ブックマークに追加', pwaBmAria:'ブックマークに追加', pwaAdded:'追加済み', pwaAddedAria:'追加済み', pgTitle:'ホーム画面に追加', pgIos:'Safari 下部の共有ボタン →「ホーム画面に追加」', pgAnd:'右上のメニュー（⋮）→「ホーム画面に追加」', pgClose:'閉じる', pwaBmToast:'Ctrl + D でブックマークに追加', pwaBmToastMac:'⌘ + D でブックマークに追加',
       empty:'条件に合う地図がありません。フィルターを外してみてください。', emptyFav:'お気に入りはまだありません。カードの星を押して保存できます。' },
     'zh-TW': { tags:{world:'世界史',war:'戰爭史',religion:'宗教',civ:'文明','east-asia':'東亞',europe:'歐洲','me-africa':'中東・非洲',americas:'美洲',global:'全球',mideast:'中東'},
       fav:'收藏', favOnly:'只顯示收藏的地圖', filter:'篩選', filterAria:'分類篩選', bm:'收藏', bmAdded:'已加入收藏', bmRemoved:'已移除收藏',
       footFilter:'辱罵、誹謗及缺乏依據的偏頗主張將被自動過濾。',
-      footAi:'歷史可能帶有人的主觀，因此內容皆經過多重 AI 交叉驗證後才予收錄。',       romeNotice:'初期版本 · 所有更新均以羅馬帝國地圖為優先。', subAllMeta:'代表羅馬帝國＋依年代排序{k}篇 · 語音：韓語 (KO)', subWorldMeta:'{n}篇 · 語音：韓語 (KO)', pwaHome:'加入主畫面', pwaHomeAria:'加入主畫面', pwaBm:'加入書籤', pwaBmAria:'將此頁加入書籤', pwaAdded:'已加入', pwaAddedAria:'已加入', pgTitle:'加入主畫面', pgIos:'Safari 底部分享按鈕 →「加入主畫面」', pgAnd:'右上選單（⋮）→「加入主畫面」', pgClose:'關閉', pwaBmToast:'按 Ctrl + D 即可加入書籤', pwaBmToastMac:'按 ⌘ + D 即可加入書籤',
+      footAi:'歷史可能帶有人的主觀，因此內容皆經過多重 AI 交叉驗證後才予收錄。',       romeNotice:'初期版本 · 所有更新均以大航海時代地圖為優先。', subAllMeta:'代表羅馬帝國＋依年代排序{k}篇 · 語音：韓語 (KO)', subWorldMeta:'{n}篇 · 語音：韓語 (KO)', pwaHome:'加入主畫面', pwaHomeAria:'加入主畫面', pwaBm:'加入書籤', pwaBmAria:'將此頁加入書籤', pwaAdded:'已加入', pwaAddedAria:'已加入', pgTitle:'加入主畫面', pgIos:'Safari 底部分享按鈕 →「加入主畫面」', pgAnd:'右上選單（⋮）→「加入主畫面」', pgClose:'關閉', pwaBmToast:'按 Ctrl + D 即可加入書籤', pwaBmToastMac:'按 ⌘ + D 即可加入書籤',
       empty:'沒有符合條件的地圖，請清除篩選再試。', emptyFav:'還沒有收藏。點卡片上的星形即可加入收藏。' },
     'zh-CN': { tags:{world:'世界史',war:'战争史',religion:'宗教',civ:'文明','east-asia':'东亚',europe:'欧洲','me-africa':'中东·非洲','americas':'美洲',global:'全球',mideast:'中东'},
       fav:'收藏', favOnly:'只显示收藏的地图', filter:'筛选', filterAria:'分类筛选', bm:'收藏', bmAdded:'已加入收藏', bmRemoved:'已移除收藏',
       footFilter:'辱骂、诽谤及缺乏依据的偏颇主张将被自动过滤。',
-      footAi:'历史可能带有人的主观，因此内容皆经过多重 AI 交叉验证后才予收录。', pwaHome:'加入主画面', pwaHomeAria:'加入主画面', pwaBm:'加入书签', pwaBmAria:'将此页加入书签', pwaAdded:'已加入', pwaAddedAria:'已加入', pgTitle:'加入主画面', pgIos:'Safari 底部分享按钮 →「加入主画面」', pgAnd:'右上菜单（⋮）→「加入主画面」', pgClose:'关闭', pwaBmToast:'按 Ctrl + D 即可加入书签', pwaBmToastMac:'按 ⌘ + D 即可加入书签', romeNotice:'初期版本 · 所有更新均以罗马帝国地图为优先。', subAllMeta:'代表罗马帝国＋依年代排序{k}篇 · 语音：韩语 (KO)', subWorldMeta:'{n}篇 · 语音：韩语 (KO)',
+      footAi:'历史可能带有人的主观，因此内容皆经过多重 AI 交叉验证后才予收录。', pwaHome:'加入主画面', pwaHomeAria:'加入主画面', pwaBm:'加入书签', pwaBmAria:'将此页加入书签', pwaAdded:'已加入', pwaAddedAria:'已加入', pgTitle:'加入主画面', pgIos:'Safari 底部分享按钮 →「加入主画面」', pgAnd:'右上菜单（⋮）→「加入主画面」', pgClose:'关闭', pwaBmToast:'按 Ctrl + D 即可加入书签', pwaBmToastMac:'按 ⌘ + D 即可加入书签', romeNotice:'初期版本 · 所有更新均以大航海时代地图为优先。', subAllMeta:'代表罗马帝国＋依年代排序{k}篇 · 语音：韩语 (KO)', subWorldMeta:'{n}篇 · 语音：韩语 (KO)',
       empty:'没有符合条件的地图，请清除筛选再试。', emptyFav:'还没有收藏。点卡片上的星形即可加入收藏。' }
   };
   function uxLbl(){ return UX_LBL[curLang()] || UX_LBL.ko; }
