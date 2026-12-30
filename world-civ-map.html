@@ -8879,7 +8879,7 @@ function lightModule(F){
   var U = window.UsanTimelineGate.util;
   F.register('civlight', { types:{
     stream:{ z:1, min:2, defaults:{ hold:true, width:.5 }, ground:function(c, o, E){
-      var P = o.path.P.map(function(q){ return E.at(q[0], q[1]); }), w = Math.max(o.width * .95 * E.s, 2.2 * E.u), pu = .86 + .14 * Math.sin(E.T * 1.8 + o.i);
+      var P = o.path.P.map(function(q){ return E.at(q[0], q[1]); }), w = Math.min(Math.max(o.width * .95 * E.s, 2.2 * E.u), E.tex ? 1e4 : 4.6 * E.u) /* 표준(2D)은 확대돼도 너무 굵어지지 않게 */, pu = .86 + .14 * Math.sin(E.T * 1.8 + o.i);
       c.lineCap = c.lineJoin = 'round'; if (E.landClip) E.landClip(c);
       [[5.4, '#0a6fd0', .18], [3.2, '#1290ee', .34], [1.7, '#16a4f5', .85], [.7, '#4fdcff', 1]].forEach(function(q){ U.trace(c, P); c.lineWidth = w * q[0]; c.strokeStyle = U.rgba(q[1], q[2] * o.a * pu); c.stroke(); });
     }, build3d:function(K, o){ var n = K.lo ? 9 : 16; return { update:function(o, E, T){ for (var i = 0; i < n; i++){ var f = (i + U.hash(i, o.i)) / n + T * .035, k = f - Math.floor(f), m = o.path.k(k); K.glow(m.x, K.ground(m.x, m.z) + .3, m.z, .5 + .45 * Math.min(o.width, 1), [.5, 1.7, 2.6], .8 * Math.sin(k * Math.PI) * o.a); } } }; } },
