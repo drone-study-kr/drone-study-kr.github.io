@@ -5247,6 +5247,44 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
 @media (max-width:380px){ html body #growthModal .eng-list{ gap:15px; } html body #growthModal .eng-pill{ height:24px; padding:0 9px; font-size:11px; } html body #growthModal .eng-note{ font-size:11.5px; } }
 @media (min-width:640px){ html body #growthModal .eng-pill{ left:12px; top:12px; height:30px; padding:0 14px; font-size:13px; } html body #growthModal .eng-pill .ep-n{ font-size:11px; } html body #growthModal .eng-note{ font-size:13px; } }
 </style>
+<style id="usan-growth-process-1231">
+/* 2026-12-31 성장 과정 · 04 제작·검증 프로세스 변화 (BEFORE → AFTER) — 순수 HTML/CSS 카드, 5개국어
+   · 모바일: 세로 1열 스택  · 900px 이상: 가로 5단계 흐름
+   · 패널 자체가 딥 네이비라 밝은 테마·어두운 테마에서 같은 모습 */
+html body #growthModal .pr-panel{ margin:0 0 14px; padding:14px 12px 13px; border-radius:16px; border:1px solid #24405F; background:linear-gradient(168deg,#0E1E36 0%,#0A1729 62%,#0B2230 100%); color:#EEF3F8; }
+html body #growthModal .pr-head{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 9px; margin:0 0 9px; }
+html body #growthModal .pr-tag{ display:inline-flex; align-items:center; height:21px; padding:0 9px; border-radius:999px; font-size:10px; font-weight:900; letter-spacing:.1em; line-height:1; white-space:nowrap; border:1px solid #4A617B; color:#B9C7D6; }
+html body #growthModal .pr-name{ font-size:13.5px; font-weight:800; line-height:1.35; letter-spacing:-.015em; color:#C6D2DE; }
+html body #growthModal .pr-after .pr-tag{ background:#D9A726; border-color:#D9A726; color:#0E1E36; }
+html body #growthModal .pr-after .pr-name{ color:#F4D488; }
+html body #growthModal .pr-flow{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+html body #growthModal .pr-step{ position:relative; min-width:0; display:grid; grid-template-columns:24px minmax(0,1fr); align-items:center; column-gap:10px; min-height:44px; padding:8px 11px; box-sizing:border-box; border-radius:11px; border:1px dashed #3E546D; background:rgba(255,255,255,.03); }
+html body #growthModal .pr-after .pr-step{ border:1px solid #2C7F82; background:rgba(63,182,176,.10); }
+html body #growthModal .pr-no{ display:flex; align-items:center; justify-content:center; width:24px; height:24px; box-sizing:border-box; border-radius:50%; border:1.5px solid #5C738C; color:#B9C7D6; font-size:11.5px; font-weight:900; line-height:1; font-variant-numeric:tabular-nums; }
+html body #growthModal .pr-after .pr-no{ background:#0E1E36; border-color:#D9A726; color:#F4D488; }
+html body #growthModal .pr-tx{ min-width:0; font-size:13px; font-weight:700; line-height:1.4; letter-spacing:-.015em; color:#C6D2DE; word-break:keep-all; overflow-wrap:break-word; text-wrap:balance; }
+html body #growthModal .pr-after .pr-tx{ font-weight:800; color:#FFFFFF; }
+html body #growthModal .pr-spec{ display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+html body #growthModal .pr-spec span{ display:inline-flex; align-items:center; min-height:19px; padding:0 7px; border-radius:6px; background:rgba(63,182,176,.20); color:#A5EAE4; font-size:11px; font-weight:800; line-height:1.2; letter-spacing:0; white-space:nowrap; font-variant-numeric:tabular-nums; }
+/* 단계 연결 화살표 — 글자 대신 CSS 도형 */
+html body #growthModal .pr-step + .pr-step::before{ content:""; position:absolute; left:50%; top:-10px; width:5px; height:5px; margin-left:-3px; border-right:1.5px solid #5C738C; border-bottom:1.5px solid #5C738C; transform:rotate(45deg); }
+html body #growthModal .pr-after .pr-step + .pr-step::before{ border-color:#3FB6B0; }
+html body #growthModal .pr-turn{ display:flex; align-items:center; gap:10px; margin:14px 0 13px; }
+html body #growthModal .pr-turn::before, html body #growthModal .pr-turn::after{ content:""; flex:1 1 0; height:1px; background:#2B4563; }
+html body #growthModal .pr-turn i{ display:block; width:9px; height:9px; margin-top:-5px; border-right:2px solid #D9A726; border-bottom:2px solid #D9A726; transform:rotate(45deg); }
+html body #growthModal .pr-foot{ margin:13px 0 0; padding:11px 0 0; border-top:1px solid #2B4563; font-size:12.5px; font-weight:700; line-height:1.5; letter-spacing:-.01em; text-align:center; color:#F4D488; word-break:keep-all; overflow-wrap:break-word; text-wrap:balance; }
+html[data-lang="en"] body #growthModal :is(.pr-name,.pr-tx,.pr-foot){ letter-spacing:0; }
+html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthModal :is(.pr-name,.pr-tx,.pr-foot){ letter-spacing:0; word-break:normal; line-break:strict; }
+/* PC — 가로 5단계가 읽히는 폭으로 카드를 넓힌다 */
+@media (min-width:900px){
+  html body #growthModal .about-card.growth-card{ max-width:780px; padding:26px 26px 20px; }
+  html body #growthModal .pr-panel{ padding:18px 18px 16px; }
+  html body #growthModal .pr-flow{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; }
+  html body #growthModal .pr-step{ grid-template-columns:minmax(0,1fr); align-content:start; justify-items:center; row-gap:8px; padding:12px 8px 12px; text-align:center; }
+  html body #growthModal .pr-spec{ justify-content:center; }
+  html body #growthModal .pr-step + .pr-step::before{ left:-13px; top:50%; width:6px; height:6px; margin:-4px 0 0; transform:rotate(-45deg); }
+}
+</style>
 <!-- 🏛 우산노트의 성장 과정 (그래픽 발전사) 연대기 모달 — 2026-12-30 3대 축 개편 (그래픽 엔진 · 메인 화면 · 지도 화면, 순수 그래픽·브랜드 시각 발전만) -->
 <div class="about-ov" id="growthModal" role="dialog" aria-modal="true" aria-labelledby="growthTitle" data-gtab="all" hidden>
   <div class="about-card growth-card">
@@ -5371,6 +5409,33 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
           </div>
         </li>
       </ol>
+    </section>
+    <section class="growth-chapter" data-pillar="process" aria-labelledby="gcProcess">
+      <div class="gc-head"><span class="gc-no" aria-hidden="true">04</span><span class="gc-name" id="gcProcess" data-pr="title">제작·검증 프로세스 변화</span><span class="gc-en" aria-hidden="true">BEFORE → AFTER</span></div>
+      <div class="pr-panel">
+        <div class="pr-before">
+          <div class="pr-head"><span class="pr-tag">BEFORE</span><span class="pr-name" data-pr="bn">수작업 분리 진행</span></div>
+          <ol class="pr-flow">
+            <li class="pr-step"><span class="pr-no" aria-hidden="true">1</span><div class="pr-tx"><span data-pr="b0">개별 엔진 관리</span></div></li>
+            <li class="pr-step"><span class="pr-no" aria-hidden="true">2</span><div class="pr-tx"><span data-pr="b1">영상·음성 분리</span></div></li>
+            <li class="pr-step"><span class="pr-no" aria-hidden="true">3</span><div class="pr-tx"><span data-pr="b2">개별 음성 제작</span></div></li>
+            <li class="pr-step"><span class="pr-no" aria-hidden="true">4</span><div class="pr-tx"><span data-pr="b3">수동 후반 믹싱</span></div></li>
+            <li class="pr-step"><span class="pr-no" aria-hidden="true">5</span><div class="pr-tx"><span data-pr="b4">사후 육안 검수</span></div></li>
+          </ol>
+        </div>
+        <div class="pr-turn" aria-hidden="true"><i></i></div>
+        <div class="pr-after">
+          <div class="pr-head"><span class="pr-tag">AFTER</span><span class="pr-name" data-pr="an">통합 품질 파이프라인</span></div>
+          <ol class="pr-flow">
+            <li class="pr-step"><span class="pr-no" aria-hidden="true">1</span><div class="pr-tx"><span data-pr="a0">단일 코어 엔진</span></div></li>
+            <li class="pr-step"><span class="pr-no" aria-hidden="true">2</span><div class="pr-tx"><span data-pr="a1">사전 자동 점검</span></div></li>
+            <li class="pr-step"><span class="pr-no" aria-hidden="true">3</span><div class="pr-tx"><span data-pr="a2">음성 톤 정렬</span></div></li>
+            <li class="pr-step"><span class="pr-no" aria-hidden="true">4</span><div class="pr-tx"><span data-pr="a3">정밀 사운드 믹스</span><span class="pr-spec"><span data-pr="duck">-10 dB 덕킹</span><span>-14 LUFS</span></span></div></li>
+            <li class="pr-step"><span class="pr-no" aria-hidden="true">5</span><div class="pr-tx"><span data-pr="a4">최종 발행 준비</span></div></li>
+          </ol>
+        </div>
+        <p class="pr-foot" data-pr="foot">모든 콘텐츠는 다단계 검증을 거쳐 공개됩니다</p>
+      </div>
     </section>
     <p class="growth-note" id="growthNote" data-g="note">다음 세대 그래픽·연출이 완성될 때마다 계속 추가됩니다.</p>
     <button type="button" class="btn primary about-ok growth-ok" id="growthOk">닫기</button>
@@ -11552,6 +11617,38 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
     ]
   };
 
+  /* ── 04 제작·검증 프로세스 변화 (BEFORE → AFTER) — 5개국어 ── */
+  var PR = {
+    ko: { title:'제작·검증 프로세스 변화', bn:'수작업 분리 진행', an:'통합 품질 파이프라인',
+      b:['개별 엔진 관리','영상·음성 분리','개별 음성 제작','수동 후반 믹싱','사후 육안 검수'],
+      a:['단일 코어 엔진','사전 자동 점검','음성 톤 정렬','정밀 사운드 믹스','최종 발행 준비'],
+      duck:'-10 dB 덕킹', foot:'모든 콘텐츠는 다단계 검증을 거쳐 공개됩니다' },
+    en: { title:'Production and quality checks', bn:'Separate manual steps', an:'Unified quality pipeline',
+      b:['Engines managed separately','Video and audio kept apart','Voice tracks made one by one','Final mix done by hand','Visual check at the end'],
+      a:['Single core engine','Automated early checks','Voice tone alignment','Precision sound mix','Ready for final release'],
+      duck:'-10 dB ducking', foot:'Everything we publish goes through several stages of checks first' },
+    ja: { title:'制作・検証プロセスの変化', bn:'手作業による個別進行', an:'統合品質パイプライン',
+      b:['エンジン個別管理','映像と音声の分離','音声の個別制作','手動ミックス','完成後の目視確認'],
+      a:['単一コアエンジン','事前の自動点検','音声トーンの統一','精密音響ミックス','最終公開の準備'],
+      duck:'-10 dB ダッキング', foot:'コンテンツはすべて多段階の検証後に公開します' },
+    'zh-TW': { title:'製作與檢驗流程的變化', bn:'各環節手動分開進行', an:'整合式品質流程',
+      b:['引擎各自管理','影像與語音分離','語音逐一製作','手動後製混音','完成後目視檢查'],
+      a:['單一核心引擎','事前自動檢查','語音語調統一','精密混音','最終發布準備'],
+      duck:'-10 dB 閃避', foot:'所有內容皆經過多階段檢驗後才公開' },
+    'zh-CN': { title:'制作与检验流程的变化', bn:'各环节手动分开进行', an:'一体化质量流程',
+      b:['引擎各自管理','视频与语音分离','语音逐条制作','手动后期混音','完成后目视检查'],
+      a:['单一核心引擎','事前自动检查','语音语调统一','精细混音','最终发布准备'],
+      duck:'-10 dB 闪避', foot:'所有内容均经过多阶段检验后才公开' }
+  };
+  function syncProcess(lang){
+    var p = PR[lang] || PR.ko;
+    Array.prototype.forEach.call(D.querySelectorAll('#growthModal [data-pr]'), function(e){
+      var k = e.getAttribute('data-pr'), m = /^([ab])(\d)$/.exec(k);
+      var v = m ? p[m[1]][+m[2]] : p[k];
+      if (v) e.textContent = v;
+    });
+  }
+
   /* ── ② 5개국어 라벨 (3대 축 탭·챕터·9항목) ── */
   function setTx(id, txt){ var e = D.getElementById(id); if (e) e.textContent = txt; }
   function syncLabels(lang){
@@ -11567,6 +11664,7 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
     for (var k=0;k<4;k++){ setTx('tb'+k, t.tabs[k]); }
     for (var c=0;c<3;c++){ setTx('gc'+['Engine','Main','Map'][c], t.ch[c]); }
     setTx('growthNote', t.note);
+    syncProcess(lang);
     for (var i=0;i<9;i++){
       var x = t.items[i]; if (!x) continue;
       var a = D.querySelector('[data-g="i'+i+'t"]'); if (a) a.textContent = x[0];
