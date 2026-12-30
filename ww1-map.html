@@ -8382,6 +8382,298 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 })();
 </script>
 
+<style id="ww1-fx-css">
+/* ═══ 2026-12-30 전체화면 자막 하단 고정 · 가로 지도 확대 · 장면 연출(assets/fx-modules v1.0.1) ═══ */
+/* ① 자막 하단 고정(18px + 안전 영역)과 재생바 비켜 앉기는 assets/map-ux.css·js 공용 규칙을 쓴다. */
+html.ux-fs #mapbox .wm{ display:none !important; }   /* 전체화면에는 #fsWm 이 따로 있어 두 번 보이던 것 */
+@media (min-width:960px){   /* PC 전체화면: 연표 창의 글이 가로 한 줄 배치에서 잘려 비어 보이던 것 */
+  html.ux-fs .summary#timelinePanel{ flex-direction:column; align-items:stretch; gap:6px; margin:0; }
+  html.ux-fs .summary#timelinePanel > *{ flex:0 0 auto; }
+}
+/* ② 가로가 낮은 화면(휴대폰 가로): 조작이 멈추면 연표 창도 함께 숨겨 넓힌 지도를 가리지 않는다. 화면을 누르면 다시 나온다 */
+@media (orientation:landscape) and (max-height:520px){
+  html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep):not(.ux-land) body #timelinePanel.summary{ opacity:0 !important; pointer-events:none !important; }
+}
+/* 장면 칩은 연표 창과 겹치는 기능이라 낮은 화면에서는 접어 지도를 넓게 */
+@media (orientation:landscape) and (max-height:520px){
+  html.ux-fs.gv2 #dock #steps{ display:none !important; }
+  html.ux-fs.gv2:not(.cap-off) body #zoomGauge{ translate:none; }   /* 낮은 화면에서는 위로 밀면 + 단추가 화면 밖으로 나간다 */
+}
+html.ux-fs.ux-land.gv2 #dock #steps{ display:none !important; }
+html.ux-fs.ux-land.gv2:not(.cap-off) body #zoomGauge{ translate:none; }
+html.ux-fs.ux-land.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #timelinePanel.summary{ opacity:0 !important; pointer-events:none !important; }
+/* ③ 장면 연출 */
+#ww1FxBtn{ position:absolute; z-index:12; right:10px; top:10px; min-height:38px; padding:0 13px 0 10px; display:inline-flex; align-items:center; gap:6px;
+  border:1px solid rgba(244,201,93,.55); border-radius:12px; background:rgba(8,17,29,.9); color:#F4C95D; font-family:inherit; font-size:12.5px; font-weight:800; white-space:nowrap; cursor:pointer; }
+#ww1FxBtn svg{ position:static !important; inset:auto !important; width:15px !important; height:15px !important; flex:0 0 15px; fill:currentColor; display:block; }
+#ww1FxBtn:focus-visible{ outline:2px solid #ffe2a0; outline-offset:2px; }
+#ww1FxBtn[hidden], html:has(.ufx-lay) #ww1FxBtn{ display:none !important; }
+html.ux-fs #ww1FxBtn{ position:fixed; z-index:9340; top:auto; bottom:calc(var(--ux-dockh, 180px) + var(--fscap, 0px) + 44px); right:calc(12px + env(safe-area-inset-right, 0px)); }
+html.ux-fs.ux-land #ww1FxBtn{ right:62px; }
+@media (orientation:landscape){ html.ux-fs:not(.ux-land) #ww1FxBtn{ right:calc(62px + env(safe-area-inset-right, 0px)); } }
+html.ux-fs.ux-land #ww1FxBtn{ position:absolute; }
+html.ux-fs:is(.ux-idle,.ux-idle3,.ux-idle-hold) #ww1FxBtn{ opacity:0; pointer-events:none; }
+html:not(.rome-flow):has(#mapbox > .ufx-lay) #timelinePanel{ visibility:hidden !important; }   /* 지도 위에 떠 있을 때만. 세로 화면의 연표는 지도 아래라 그대로 둔다 */
+#mapbox > .ufx-lay.utg-nar .utg-next{ padding:9px 12px 10px; }
+#mapbox > .ufx-lay.utg-nar .utg-next b{ margin:1px 0 7px; font-size:14px; line-height:1.3; }
+#mapbox > .ufx-lay.utg-nar .utg-next p{ font-size:12px; }
+.ww1-fx-x{ position:absolute; z-index:10; left:12px; top:calc(12px + var(--utg-top, 0px)); min-height:40px; padding:0 14px; border-radius:9px; border:1px solid rgba(224,196,132,.34);
+  background:rgba(8,14,25,.9); color:#f1eadb; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; }
+.ufx-lay.ufx-full .ww1-fx-x, .ufx-lay:has(.ufx-back) .ww1-fx-x{ display:none; }
+.ufx-lay.ufx-full .utg-bar{ bottom:calc(18px + env(safe-area-inset-bottom, 0px)); }
+/* 휴대폰을 세워 둔 채 90° 돌려 보는 가로 전체화면에서는 연출도 같은 방향으로 */
+html.ux-fs.ux-land body > .ufx-lay.ufx-full{ inset:auto; left:0; top:0; width:var(--ux-vh, 100dvh); height:var(--ux-vw, 100dvw);
+  transform-origin:0 0; transform:translateX(var(--ux-vw, 100dvw)) rotate(90deg); }
+html.ux-fs.ux-land.land-ccw body > .ufx-lay.ufx-full{ transform:translateY(var(--ux-vh, 100dvh)) rotate(-90deg); }
+</style>
+<script id="ww1-fx-js">
+/* ═══ 장면 연출 연결 — assets/fx-modules v1.0.1 · UsanFX.attachMap ═══
+   · 글·핀·나라 경계는 이 페이지의 자료(window.ROME.SCENES · #rp-* 경로 · i18n)를 그대로 읽는다. 여기에는 순서(%)와 움직임만 있다
+   · 전선 좌표는 ww1-timeline.json 의 fronts 와 같다
+   · 해설 음성이 나오는 동안에는 끼어들지 않는다. 지도 오른쪽 위 [장면 연출]로 언제든 다시 볼 수 있다 */
+(function(){
+'use strict';
+var doc = document, root = doc.documentElement, BASE = 'assets/fx-modules/', VER = '?v=1.0.1', LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
+function $(s){ return doc.querySelector(s); }
+function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+
+/* ───── 전체화면 가로: 지도 폭이 화면의 80% 안팎(75~85%)이 되도록 넓힌다. 확대 눈금 100% 를 누르면 지도 전체로 돌아간다 ───── */
+(function(){
+  var box = $('#mapbox'), last = '', tm = 0; if (!box) return;
+  function pct(){ var v = $('#uxZoomVal'); v = v ? parseInt(v.textContent, 10) : 100; return isNaN(v) ? 100 : v; }
+  function wheel(d){ var r = box.getBoundingClientRect(); box.dispatchEvent(new WheelEvent('wheel', { deltaY: d, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, bubbles: false, cancelable: true })); }
+  function press(id){ var b = doc.getElementById(id); if (b) b.click(); }
+  function fit(fresh){
+    if (!root.classList.contains('ux-fs')){ last = ''; return; }
+    var w = box.clientWidth, h = box.clientHeight, key = w + 'x' + h; if (!w || !h) return;
+    if (key !== last){ last = key; fresh = true; if (pct() !== 100) press('uxZoomResetN'); }
+    if (!fresh || w <= h || pct() !== 100) return;
+    var need = .80 * w / Math.min(w, h * 860 / 660), best = null;
+    if (need < 1.03) return;
+    /* 확대는 ×1.5 와 ×1.2 두 걸음뿐이라, 둘을 섞어 목표에 가장 가까운 배율을 고른다 */
+    for (var a = 0; a <= 3; a++) for (var b = -4; b <= 4; b++){ var z = Math.pow(1.5, a) * Math.pow(1.2, b), e = Math.abs(Math.log(z / need)) + (a + Math.abs(b)) * .002; if (z > 1 && z < 4 && (!best || e < best.e)) best = { a: a, b: b, e: e }; }
+    if (!best) return;
+    for (var i = 0; i < best.a; i++) press('uxZoomInN');
+    for (i = 0; i < Math.abs(best.b); i++) wheel(best.b > 0 ? -1 : 1);
+  }
+  function later(fresh, ms){ clearTimeout(tm); tm = setTimeout(function(){ fit(fresh); }, ms || 260); }
+  var cls = '';
+  new MutationObserver(function(){ var c = (root.classList.contains('ux-fs') ? 'f' : '') + (root.classList.contains('ux-land') ? 'l' : ''); if (c === cls) return; cls = c; later(true);
+    /* 지도 칸 안에서 연출이 돌던 중에 전체화면이 되면, 재생바에 가리지 않게 연출도 화면 전체로 */
+    if (c && box.querySelector(':scope > .ufx-lay')) setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 420); }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('resize', function(){ later(false, 320); });
+  doc.addEventListener('rome:scene', function(){ later(true, 200); });
+})();
+
+/* ───── 5개국어 글: 이 페이지의 번역 자료를 그대로 쓴다 ───── */
+var KO = {};
+function scene(i, l){ return window.ROME.scene(i, l); }
+function text5(i, pick){
+  var o = {}, memo = {}, ko = pick(window.ROME.SCENES[i]) || '';
+  LANGS.forEach(function(l){ Object.defineProperty(o, l, { enumerable: true, get: function(){
+    if (l === 'ko') return ko; if (memo[l]) return memo[l];
+    var S = scene(i, l), v = String(pick(S) || ko).replace(/<[^>]+>/g, ''); if (S !== window.ROME.SCENES[i]) memo[l] = v; return v; } }); });
+  return o;
+}
+function pinT(i, j, f){ return text5(i, function(S){ return S.pins[j][f]; }); }
+function ptT(i, j){ return text5(i, function(S){ return S.points[j]; }); }
+
+/* ───── 나라 경계: 지도에 그려진 경로를 [경도, 위도]로 되돌린다 (x=24+(경도+10)·14, y=22+(71-위도)·15) ───── */
+var RG = {};
+function thin(P, t){ if (P.length < 5) return P; var keep = new Uint8Array(P.length), st = [[0, P.length - 1]]; keep[0] = keep[P.length - 1] = 1;
+  while (st.length){ var s = st.pop(), a = P[s[0]], b = P[s[1]], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), m = 0, k = -1;
+    for (var i = s[0] + 1; i < s[1]; i++){ var d = L < 1e-6 ? Math.hypot(P[i][0] - a[0], P[i][1] - a[1]) : Math.abs((P[i][0] - a[0]) * dy - (P[i][1] - a[1]) * dx) / L; if (d > m){ m = d; k = i; } }
+    if (m > t && k > 0){ keep[k] = 1; st.push([s[0], k], [k, s[1]]); } }
+  return P.filter(function(p, i){ return keep[i]; }); }
+function rings(id){
+  if (RG[id]) return RG[id]; var e = doc.getElementById('rp-' + id), o = []; if (!e) return RG[id] = o;
+  (e.getAttribute('d') || '').split('M').forEach(function(s){
+    var n = s.match(/-?\d+(?:\.\d+)?/g); if (!n || n.length < 8) return; var P = [], a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    for (var i = 0; i + 1 < n.length; i += 2){ var x = +n[i], y = +n[i + 1]; if (x > 890) x += 300;   /* 지도 오른쪽 끝에서 잘린 러시아는 넓은 화면에서도 이어져 보이게 */
+      P.push([x, y]); a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); }
+    if ((b - a) * (d - c) < 10) return;   /* 아주 작은 섬은 생략 */
+    P = thin(P, .45); if (P.length < 4) return;
+    o.push(P.map(function(p){ return [(p[0] - 24) / 14 - 10, 71 - (p[1] - 22) / 15]; }));
+  });
+  o.sort(function(p, q){ return q.length - p.length; });
+  return RG[id] = o;
+}
+var COL = { entente: '#49b6ff', central: '#ff6f61', neutral: '#6e8197', occ: '#a83a4a', russiaRev: '#b892ff', newState: '#2fd6b0' };
+/* st: 처음 상태 { 진영:'나라 나라' } · ch: [[나라들, 앞 진영|'', 뒤 진영, 시작%, 끝%, [번지기 시작하는 곳], 사라지는%]] */
+function lands(st, ch){
+  var o = []; function all(s){ var r = []; s.split(' ').forEach(function(k){ r = r.concat(rings(k)); }); return r; }
+  Object.keys(st).forEach(function(f){ var r = all(st[f]); if (r.length) o.push({ coords: r, color: COL[f], opacity: f === 'neutral' ? .34 : .46, showPct: 0, startPct: -1, endPct: -.5, clipLand: false }); });
+  (ch || []).forEach(function(c){ var r = all(c[0]); if (!r.length) return; var t = { coords: r, color: COL[c[2]], opacity: .48, startPct: c[3], endPct: c[4], clipLand: false };
+    if (c[1]){ t.from = COL[c[1]]; t.showPct = c[7] == null ? 0 : c[7]; } if (c[5]) t.origin = c[5]; else t.mode = 'fade'; if (c[6] != null) t.untilPct = c[6]; o.push(t); });
+  return o;
+}
+/* 줄여 쓰는 말 */
+var E = COL.entente, C = COL.central, IV = '#f0e6cf';
+function rt(a, b, col, P, x){ var o = { startPct: a, endPct: b, color: col, coords: P, width: 3.6 }; for (var k in x) o[k] = x[k]; return o; }
+function fx(m, t, a, b, P, x){ var o = { module: m, type: t, startPct: a, endPct: b, coords: P }; for (var k in x) o[k] = x[k]; return o; }
+function front(a, b, east, keys, x){ return fx('modern', 'frontline', a, b, null, Object.assign({ keys: keys.map(function(k){ return { atPct: k[0], coords: k[1] }; }), color: east ? E : C, color2: east ? C : E, width: 3.2, fadeIn: 1.2 }, x)); }
+function rip(a, b, at, col, r){ return fx('diffusion', 'ripple', a, b, [at], { color: col, radius: r || 9, count: 3 }); }
+
+/* 전선 (ww1-timeline.json fronts) */
+var ALP = [[4.12,49.27],[4.55,49.2],[4.95,49.22],[5.35,49.28],[5.52,48.9],[6.0,48.92],[6.62,48.62],[7.02,48.3],[7.05,47.95],[7.1,47.76],[7.12,47.49]];
+var W = {
+  sep14: [[2.55,51.05],[2.55,50.86],[2.6,50.66],[2.62,50.45],[2.66,50.25],[2.72,50.0],[2.78,49.78],[3.0,49.56],[3.32,49.41],[3.75,49.43]].concat(ALP),
+  trench: [[2.74,51.14],[2.92,50.88],[2.9,50.68],[2.8,50.44],[2.83,50.27],[2.7,50.0],[2.74,49.72],[3.02,49.58],[3.33,49.41],[3.75,49.43]].concat(ALP),
+  somme: [[2.74,51.14],[2.92,50.88],[2.9,50.68],[2.8,50.44],[2.83,50.27],[2.86,50.02],[2.8,49.74],[3.02,49.58],[3.33,49.41],[3.75,49.43]].concat(ALP),
+  hinden: [[2.74,51.14],[3.0,50.88],[2.93,50.68],[2.88,50.42],[3.02,50.2],[3.18,49.98],[3.24,49.8],[3.36,49.62],[3.48,49.46],[3.8,49.44]].concat(ALP),
+  jul18: [[2.74,51.14],[2.78,50.86],[2.62,50.7],[2.7,50.5],[2.82,50.25],[2.6,50.02],[2.52,49.78],[2.62,49.58],[3.0,49.4],[3.3,49.12],[3.66,49.07],[4.02,49.2],[4.95,49.18]].concat(ALP.slice(3)),
+  nov18: [[3.78,51.22],[3.76,51.04],[3.7,50.82],[3.82,50.62],[4.0,50.44],[4.12,50.28],[4.2,50.1],[4.38,49.95],[4.62,49.84],[4.8,49.75],[4.98,49.68],[5.18,49.54],[5.36,49.42],[5.6,49.28],[5.82,49.08],[6.05,48.95],[6.62,48.62],[7.02,48.3],[7.05,47.95],[7.1,47.76],[7.12,47.49]]
+};
+W.verdun = W.trench.map(function(p){ return p[0] === 5.35 ? [5.35, 49.21] : p; });
+var EA = {
+  autumn15: [[23.6,57.0],[25.6,56.4],[26.5,55.7],[26.5,54.8],[26.1,53.8],[26.2,53.0],[26.0,52.1],[25.6,51.3],[25.4,50.4],[25.3,49.6],[25.5,48.9],[26.2,48.2]],
+  brusilov: [[23.6,57.0],[25.6,56.4],[26.5,55.7],[26.5,54.8],[26.1,53.8],[26.2,53.0],[25.7,52.0],[24.7,51.2],[24.9,50.3],[24.9,49.6],[24.6,48.8],[25.1,47.7]],
+  mar18: [[28.2,59.4],[28.4,57.8],[28.8,55.5],[30.4,54.5],[30.4,53.9],[31.0,52.4],[30.7,51.4],[30.5,50.45],[29.4,49.8],[28.5,49.2],[28.0,48.7],[27.8,48.4]]
+};
+var ISO = [[10.45,46.55],[10.75,45.9],[11.15,45.78],[11.6,46.05],[12.1,46.5],[12.75,46.63],[13.4,46.55],[13.58,46.3],[13.62,46.05],[13.55,45.8]];
+
+var N0 = 'spain portugal netherlands denmark zealand norway sweden switzerland', AF = 'corsica morocco algeria tunisia', PH = ['#ff8a6b', '#e3b85c', '#6fb3e8', '#63c49a', '#b8a2f0'];
+/* 8장면: 순서(%)·카메라·움직임 */
+var PLAN = [
+/* 1 사라예보 → 선전포고의 연쇄 */
+function(i){ return { dur: 26, b: [-8, 38, 40, 60], ph: [[24, 0], [46, 1], [72, 2], [100, 4]],
+  cam: [[0, 18.4, 44.6, 2.3, -6, 42], [22, 18.4, 44.6, 2.0, -3, 40], [30, 18.4, 46.2, 2.0, 0, 38], [44, 19, 47, 1.7, 2, 38], [60, 17, 51.5, 1.12, 3, 38], [100, 12, 50.5, 1.15, 6, 36]],
+  steps: [[0, '1914.6.28', pinT(i, 0, 'exam')], [27, '1914.7.28', pinT(i, 1, 'exam')], [48, '1914.8.1~3', pinT(i, 2, 'name')], [74, '1914.8.4', pinT(i, 4, 'exam')]],
+  pins: [[0, 3, 'battle', C], [1, 28, 'city', C], [2, 49, 'city', C], [3, 62, 'city', E], [4, 75, 'city', E]],
+  lands: lands({ neutral: N0 + ' belgium italy sicily sardinia albania greece crete bulgaria romania ottoman libya' }, [
+    ['austria_hungary', 'neutral', 'central', 28, 38, [16.37, 48.2]], ['serbia', 'neutral', 'entente', 32, 40, [20.46, 44.8]], ['montenegro', 'neutral', 'entente', 74, 80, [19.2, 42.6]],
+    ['germany', 'neutral', 'central', 48, 56, [13.4, 52.5]], ['russia finland baltic poland_ru', 'neutral', 'entente', 51, 61, [30.3, 59.9]],
+    ['france ' + AF, 'neutral', 'entente', 60, 68, [2.35, 48.85]], ['britain ireland egypt', 'neutral', 'entente', 74, 84, [-0.12, 51.5]]]),
+  routes: [rt(30, 39, C, [[16.37, 48.2], [18.6, 46.4], [20.4, 44.9]]), rt(49, 58, C, [[13.4, 52.5], [21, 56], [30.0, 59.5]]), rt(60, 68, C, [[12.4, 51.9], [7.5, 50.0], [2.9, 48.95]]), rt(77, 87, E, [[-0.1, 51.6], [6, 52.6], [12.6, 52.5]])],
+  fx: [rip(2, 24, [18.43, 43.86], C, 11), rip(48, 60, [13.4, 52.5], C, 8), rip(74, 90, [-0.12, 51.5], E, 8), fx('modern', 'artillery', 38, 47, [[19.6, 45.2], [20.46, 44.8]], { count: 16, radius: 1.6, color: C, size: .7 })] }; },
+/* 2 슐리펜 계획 · 탄넨베르크 · 마른강 · 참호전 */
+function(i){ return { dur: 32, b: [-3, 44.5, 26, 57], ph: [[28, 0], [50, 2], [76, 1], [100, 3]], ground: 'grass',
+  cam: [[0, 5.4, 50.5, 2.2, -5, 42], [25, 4.4, 49.9, 2.2, -2, 40], [31, 20.4, 53.4, 2.5, -4, 42], [47, 20.6, 53.4, 2.6, 2, 42], [54, 3.9, 49.2, 2.9, -4, 42], [74, 3.9, 49.3, 2.7, 3, 42], [84, 5.0, 49.7, 2.3, 4, 44], [100, 5.0, 49.7, 1.9, 6, 46]],
+  steps: [[0, '1914.8', pinT(i, 0, 'exam')], [30, '1914.8.26~30', pinT(i, 2, 'exam')], [52, '1914.9.5~12', pinT(i, 1, 'exam')], [77, '1914', pinT(i, 3, 'exam')]],
+  pins: [[0, 4, 'battle', C], [2, 31, 'battle', C], [1, 53, 'battle', E], [3, 79, 'fort', E]],
+  lands: lands({ neutral: N0 + ' italy sicily sardinia albania greece crete bulgaria romania ottoman libya', central: 'germany austria_hungary', entente: 'france britain ireland egypt serbia montenegro russia finland baltic poland_ru ' + AF }, [['belgium', 'neutral', 'occ', 5, 22, [6.1, 50.6]]]),
+  routes: [rt(5, 24, C, [[6.3, 51.2], [5.0, 51.05], [3.9, 50.75], [3.05, 50.1], [2.75, 49.45]], { untilPct: 62 }), rt(7, 24, C, [[6.4, 50.7], [5.2, 50.5], [4.2, 50.0], [3.5, 49.35]], { untilPct: 62 }), rt(9, 24, C, [[6.5, 49.9], [5.6, 49.75], [4.9, 49.4], [4.5, 49.0]], { untilPct: 62 }),
+    rt(31, 37, E, [[20.95, 52.65], [20.8, 53.05], [20.62, 53.38]], { untilPct: 48 }), rt(36, 44, C, [[19.5, 53.75], [19.75, 53.32], [20.4, 53.18]]), rt(36, 44, C, [[21.2, 54.05], [21.35, 53.55], [20.95, 53.25]]),
+    rt(60, 70, E, [[2.6, 48.9], [3.0, 49.15], [3.2, 49.36]]), rt(61, 71, E, [[3.55, 48.75], [3.6, 49.05], [3.65, 49.33]]), rt(62, 72, E, [[4.35, 48.7], [4.25, 48.95], [4.15, 49.18]])],
+  fx: [fx('modern', 'artillery', 3, 13, [[6.4, 50.75], [5.57, 50.64]], { count: 26, radius: 1.1, color: C, size: .6 }), fx('modern', 'artillery', 38, 49, [[20.3, 53.0], [20.62, 53.42]], { count: 40, radius: 1.7, color: C, size: .6 }),
+    fx('modern', 'artillery', 54, 69, [[3.3, 48.6], [3.5, 49.2]], { count: 60, radius: 2.4, color: E, size: .6 }), front(70, 100, 0, [[70, W.sep14], [82, W.sep14], [92, W.trench]]), fx('modern', 'trench', 82, 100, W.trench, { count: 70, size: .55 })] }; },
+/* 3 오스만 · 갈리폴리 · 이탈리아 · 불가리아 */
+function(i){ return { dur: 32, b: [6, 35, 36, 48], ph: [[22, 3], [50, 0], [69, 1], [100, 2]],
+  cam: [[0, 30, 40, 1.6, -5, 40], [19, 29, 40.4, 1.9, -2, 40], [25, 25.9, 40.0, 3.2, -4, 46], [47, 26.0, 40.1, 3.4, 4, 44], [53, 12.6, 45.6, 2.7, -3, 44], [66, 12.8, 45.9, 2.6, 3, 44], [72, 21.8, 43.3, 2.4, -2, 42], [88, 21.6, 43.2, 2.2, 3, 42], [100, 22.5, 41.8, 1.35, 5, 40]],
+  steps: [[0, '1914.10.29', pinT(i, 3, 'exam')], [23, '1915.4.25', pinT(i, 0, 'name')], [51, '1915.5.23', pinT(i, 1, 'exam')], [70, '1915.10', pinT(i, 2, 'exam')], [91, '1916.1', pinT(i, 0, 'exam')]],
+  pins: [[3, 4, 'city', C], [0, 24, 'battle', E], [1, 52, 'city', E], [2, 71, 'city', C]],
+  lands: lands({ neutral: N0 + ' albania greece crete romania', central: 'germany austria_hungary', occ: 'belgium', entente: 'france britain ireland egypt russia finland baltic poland_ru ' + AF }, [
+    ['ottoman', 'neutral', 'central', 4, 18, [29, 41]], ['italy sicily sardinia libya', 'neutral', 'entente', 52, 61, [12.5, 41.9]], ['bulgaria', 'neutral', 'central', 70, 77, [23.3, 42.7]], ['serbia montenegro', 'entente', 'occ', 78, 90, [20.6, 44.8]]]),
+  routes: [rt(24, 34, E, [[24.3, 38.6], [25.1, 39.6], [26.05, 40.05]]), rt(27, 36, E, [[24.2, 39.4], [25.2, 40.0], [26.1, 40.24]]), rt(73, 83, C, [[20.3, 45.6], [20.7, 44.7], [21.0, 43.8]]), rt(75, 84, C, [[23.6, 43.3], [22.4, 43.2], [21.5, 43.1]]), rt(76, 85, C, [[23.0, 42.0], [22.1, 41.9], [21.3, 41.9]]), rt(83, 91, E, [[21.1, 43.0], [20.6, 42.6], [20.0, 42.1], [19.5, 41.6]], { dash: true }), rt(92, 98, E, [[26.0, 40.2], [25.0, 39.6], [24.2, 38.4]], { dash: true })],
+  fx: [fx('naval', 'fleet', 23, 36, [[23.9, 38.8], [24.9, 39.6], [25.75, 39.95]], { id: 'ally', count: 5, ship: 'battleship', formation: 'column', size: .34, color: E, untilPct: 49 }), fx('naval', 'barrage', 31, 48, [[25.75, 39.95], [26.35, 40.25]], { count: 46, size: .5, intensity: .6 }),
+    fx('modern', 'artillery', 34, 49, [[26.5, 40.35], [26.2, 40.15]], { count: 36, radius: 1.1, color: C, size: .45 }), front(53, 100, 0, [[53, ISO], [70, ISO]], { width: 2.6 }), fx('modern', 'artillery', 56, 68, [[13.0, 45.8], [13.6, 46.05]], { count: 40, radius: 2.0, color: E, size: .55 }), fx('modern', 'artillery', 72, 80, [[20.3, 45.2], [20.5, 44.75]], { count: 18, radius: 1.4, color: C, size: .55 })] }; },
+/* 4 베르됭 · 브루실로프 · 솜 · 루마니아 */
+function(i){ return { dur: 32, b: [-2, 43, 32, 54], ph: [[28, 0], [48, 2], [74, 1], [100, 3]], ground: 'mud',
+  cam: [[0, 5.3, 49.3, 3.2, -6, 44], [24, 5.3, 49.2, 3.5, 2, 42], [30, 25.6, 50.4, 2.0, -3, 40], [45, 25.6, 50.3, 2.1, 3, 40], [51, 2.9, 50.0, 3.5, -4, 44], [71, 2.9, 50.0, 3.7, 4, 42], [77, 25.6, 45.4, 2.2, -3, 40], [94, 25.6, 45.3, 2.1, 3, 40], [100, 18, 48, 1.25, 4, 38]],
+  steps: [[0, '1916.2.21', pinT(i, 0, 'exam')], [29, '1916.6', pinT(i, 2, 'exam')], [50, '1916.7.1', pinT(i, 1, 'exam')], [75, '1916.8', pinT(i, 3, 'exam')]],
+  pins: [[0, 3, 'fort', E], [2, 30, 'battle', E], [1, 51, 'battle', E], [3, 76, 'city', E]],
+  lands: lands({ neutral: N0.replace(' portugal', '') + ' albania greece crete', central: 'germany austria_hungary ottoman bulgaria', occ: 'belgium serbia montenegro', entente: 'portugal france britain ireland italy sicily sardinia libya egypt russia finland baltic poland_ru ' + AF }, [
+    ['romania', 'neutral', 'entente', 76, 83, [26.1, 44.42], 88], ['romania', 'entente', 'occ', 88, 97, [24.2, 45.0], null, 88]]),
+  routes: [rt(4, 13, C, [[5.15, 49.75], [5.2, 49.5], [5.25, 49.32]], { untilPct: 48 }), rt(5, 14, C, [[5.75, 49.65], [5.65, 49.45], [5.5, 49.3]], { untilPct: 48 }), rt(32, 42, E, [[28.6, 50.8], [26.8, 50.9], [25.0, 50.9]]), rt(33, 43, E, [[28.3, 49.2], [26.6, 48.8], [25.1, 48.6]]), rt(53, 61, E, [[1.9, 50.1], [2.4, 50.06], [2.78, 50.03]]),
+    rt(78, 84, E, [[26.1, 45.0], [25.6, 45.7], [25.2, 46.3]], { untilPct: 90 }), rt(86, 94, C, [[22.6, 46.0], [23.6, 45.1], [25.6, 44.5]]), rt(87, 95, C, [[25.6, 43.2], [25.7, 43.8], [26.0, 44.25]])],
+  fx: [front(0, 100, 0, [[0, W.trench], [6, W.trench], [24, W.verdun], [56, W.verdun], [73, W.somme]], { width: 2.4 }), front(28, 100, 1, [[28, EA.autumn15], [32, EA.autumn15], [44, EA.brusilov]]),
+    fx('modern', 'artillery', 3, 27, [[5.4, 49.75], [5.38, 49.24]], { count: 120, radius: 1.5, color: C, size: .5 }), fx('modern', 'artillery', 30, 42, [[27.4, 50.4], [25.4, 50.2]], { count: 44, radius: 3.2, color: E, size: .7 }), fx('modern', 'artillery', 50, 66, [[2.2, 50.1], [2.88, 50.02]], { count: 100, radius: 1.3, color: E, size: .5 }), fx('modern', 'tanks', 60, 74, [[2.2, 50.12], [2.5, 50.1], [2.95, 50.06]], { count: 6, model: 'rhomboid', formation: 'column', size: .24, color: E })] }; },
+/* 5 해상 봉쇄 · 유틀란트 · 무제한 잠수함전 · 치머만 전보 */
+function(i){ return { dur: 32, b: [-16, 47, 14, 62], ph: [[20, 1], [50, 0], [76, 2], [100, 3]],
+  cam: [[0, 1, 58, 1.9, -5, 40], [18, 1.5, 58.2, 2.0, 0, 40], [24, 6.2, 56.7, 3.0, -4, 40], [47, 6.2, 56.7, 3.2, 4, 38], [54, -8, 51.2, 2.0, -3, 42], [73, -8, 51.2, 1.9, 3, 42], [80, 1, 53, 1.15, 0, 42], [100, 0, 53, 1.1, 4, 42]],
+  steps: [[0, '1914~', pinT(i, 1, 'exam')], [21, '1916.5.31', pinT(i, 0, 'exam')], [51, '1917.2.1', pinT(i, 2, 'exam')], [77, '1917.3.1', pinT(i, 3, 'exam')], [93, '1917.4.6', ptT(i, 3)]],
+  pins: [[1, 4, 'ship', E], [0, 22, 'battle', E, [5.9, 56.7]], [2, 52, 'ship', C, [-9.5, 50.3]], [3, 78, 'city', C, [13.4, 52.52]]],
+  lands: lands({ neutral: N0.replace(' portugal', '') + ' albania greece crete', central: 'germany austria_hungary ottoman bulgaria', occ: 'belgium serbia montenegro', entente: 'portugal france britain ireland italy sicily sardinia libya egypt romania russia finland baltic poland_ru ' + AF }),
+  routes: [rt(4, 16, E, [[-2.8, 58.75], [1.2, 58.9], [5.2, 58.7]], { dash: true, untilPct: 76 }), rt(6, 15, E, [[1.35, 51.12], [1.62, 51.02], [1.85, 50.93]], { width: 3, untilPct: 76 }), rt(52, 72, IV, [[-16, 49.6], [-10.5, 49.7], [-5.6, 49.5], [-1.6, 50.4]], { dash: true, width: 2.6 }), rt(52, 73, IV, [[-16, 51.6], [-11, 51.2], [-6.6, 51.5], [-4.2, 51.4]], { dash: true, width: 2.6 }),
+    rt(53, 63, C, [[7.6, 54.3], [3, 57], [-2.6, 60.4], [-9, 58.4], [-11.4, 53.6], [-10.6, 51.5]], { width: 2.8 }), rt(55, 66, C, [[2.9, 51.4], [1.5, 51.0], [-2.4, 49.9], [-7.6, 49.3]], { width: 2.8 }),
+    rt(79, 87, C, [[13.4, 52.52], [12.57, 55.68], [6, 55.4], [-0.12, 51.5]], { dash: true }), rt(87, 94, C, [[-0.12, 51.5], [-6, 50.2], [-15.8, 48.6]], { dash: true })],
+  fx: [fx('naval', 'fleet', 2, 20, [[-2.6, 59.5], [1.0, 59.6], [4.4, 59.3]], { count: 4, ship: 'battleship', formation: 'column', size: .42, color: E, untilPct: 50 }), fx('naval', 'fleet', 21, 49, [[3.6, 57.25], [5.1, 57.35], [6.3, 57.28], [7.4, 56.98], [8.0, 56.6]], { id: 'gf', count: 8, ship: 'battleship', formation: 'column', size: .32, losses: .12, lossFromPct: 34, color: E, untilPct: 52 }), fx('naval', 'fleet', 21, 49, [[4.7, 55.8], [5.3, 56.35], [6.1, 56.62], [6.6, 56.4], [6.4, 55.9]], { id: 'hsf', count: 7, ship: 'battleship', formation: 'column', size: .32, losses: .14, lossFromPct: 36, color: C, untilPct: 52 }),
+    fx('naval', 'barrage', 29, 48, null, { from: 'gf', to: 'hsf', count: 60, size: .5, intensity: .7 }), fx('naval', 'barrage', 30, 48, null, { from: 'hsf', to: 'gf', count: 50, size: .5, intensity: .7 }),
+    fx('modern', 'explosion', 62, 69, [[-10.4, 51.25]], { size: .5 }), fx('modern', 'explosion', 66, 73, [[-7.4, 49.55]], { size: .5 }), fx('modern', 'explosion', 70, 76, [[-12.6, 49.68]], { size: .45 }), rip(86, 100, [-0.12, 51.5], E, 9)] }; },
+/* 6 러시아 혁명 · 브레스트-리토프스크 */
+function(i){ return { dur: 30, b: [14, 44, 46, 64], ph: [[27, 0], [52, 1], [66, 3], [100, 2]],
+  cam: [[0, 30, 58.6, 2.1, -5, 40], [24, 30.5, 57.4, 1.6, 0, 40], [34, 30.5, 58.6, 2.2, -3, 42], [50, 30.5, 57.6, 1.8, 3, 40], [57, 26, 60.6, 2.2, 0, 42], [65, 26, 60.2, 2.1, 2, 42], [76, 27, 53.4, 1.5, -2, 42], [100, 27, 53.6, 1.4, 4, 42]],
+  steps: [[0, '1917.3', pinT(i, 0, 'exam')], [28, '1917.11', pinT(i, 1, 'exam')], [53, '1917.12.6', pinT(i, 3, 'exam')], [67, '1918.3.3', pinT(i, 2, 'exam')]],
+  pins: [[0, 3, 'star', COL.russiaRev, [30.31, 59.94], 27], [1, 29, 'star', COL.russiaRev, [30.31, 59.94]], [3, 54, 'city', COL.newState, [24.94, 60.17]], [2, 82, 'city', COL.russiaRev, [23.7, 52.1]]],
+  lands: lands({ neutral: N0.replace(' portugal', '') + ' albania', central: 'germany austria_hungary ottoman bulgaria', occ: 'belgium serbia montenegro romania', entente: 'greece crete portugal france britain ireland italy sicily sardinia libya egypt ' + AF }, [['russia baltic poland_ru finland', 'entente', 'russiaRev', 4, 25, [30.31, 59.94]]]),
+  routes: [rt(68, 78, C, [[25.4, 56.6], [27.0, 57.6], [28.1, 59.0]]), rt(68, 78, C, [[26.6, 53.9], [28.6, 54.0], [30.2, 54.2]]), rt(69, 79, C, [[25.6, 50.8], [27.8, 50.6], [30.2, 50.45]])],
+  fx: [front(0, 100, 1, [[0, EA.brusilov], [50, EA.autumn15], [67, EA.autumn15], [80, EA.mar18]], { untilPct: 92 }), rip(2, 27, [30.31, 59.94], COL.russiaRev, 14), rip(28, 52, [30.31, 59.94], COL.central, 16), fx('field', 'banner', 30, 100, [[30.31, 59.94]], { color: '#c8323c', color2: '#f0c24b', size: .7, hold: true }), rip(54, 66, [24.94, 60.17], COL.newState, 9), rip(82, 98, [23.7, 52.1], IV, 12)] }; },
+/* 7 미국 참전 · 춘계 공세 · 100일 공세 */
+function(i){ return { dur: 32, b: [-12, 45.5, 12, 54], ph: [[28, 0], [58, 1], [100, 2]], ground: 'mud',
+  cam: [[0, -7, 49.4, 2.0, -5, 40], [23, -5, 48.9, 2.1, 0, 40], [30, 3.4, 49.8, 3.0, -4, 44], [56, 3.2, 49.7, 3.1, 3, 42], [64, 3.2, 49.9, 3.1, -3, 42], [86, 4.0, 49.9, 2.7, 3, 44], [100, 4.4, 49.8, 2.1, 5, 46]],
+  steps: [[0, '1917.4.6', pinT(i, 0, 'exam')], [29, '1918.3.21', pinT(i, 1, 'exam')], [59, '1918.8.8', pinT(i, 2, 'exam')], [92, '1918.9~11', ptT(i, 3)]],
+  pins: [[0, 3, 'ship', E, [-7.6, 49.3]], [1, 31, 'battle', C, [3.29, 49.85]], [2, 60, 'battle', E, [2.3, 49.89]]],
+  lands: lands({ neutral: N0.replace(' portugal', '') + ' albania', central: 'germany austria_hungary ottoman bulgaria', occ: 'belgium serbia montenegro romania', newState: 'finland', russiaRev: 'russia baltic poland_ru', entente: 'greece crete portugal france britain ireland italy sicily sardinia libya egypt ' + AF }),
+  routes: [rt(4, 22, E, [[-12, 50.4], [-8.4, 49.4], [-4.7, 48.4]], { dash: true, untilPct: 58 }), rt(22, 32, E, [[-4.4, 48.4], [-0.6, 48.3], [3.0, 48.7]], { dash: true, untilPct: 70 }), rt(33, 46, C, [[3.9, 50.05], [3.2, 49.95], [2.62, 49.88]], { untilPct: 60 }), rt(35, 48, C, [[3.8, 49.7], [3.6, 49.4], [3.45, 49.15]], { untilPct: 60 }), rt(38, 49, C, [[3.3, 50.75], [3.0, 50.71], [2.72, 50.68]], { untilPct: 60 }),
+    rt(64, 78, E, [[2.4, 50.45], [3.0, 50.52], [3.5, 50.58]]), rt(66, 80, E, [[3.1, 48.85], [3.6, 49.25], [4.05, 49.6]]), rt(68, 82, E, [[4.9, 48.95], [5.0, 49.25], [5.05, 49.5]])],
+  fx: [fx('naval', 'fleet', 3, 25, [[-12.6, 50.7], [-9.0, 49.7], [-5.4, 48.5]], { count: 6, ship: 'destroyer', formation: 'column', size: .42, color: E, untilPct: 32 }), front(0, 100, 0, [[0, W.hinden], [31, W.hinden], [52, W.jul18], [60, W.jul18], [94, W.nov18]], { width: 2.8 }), fx('modern', 'artillery', 30, 50, [[4.2, 50.0], [3.0, 49.85]], { count: 90, radius: 3.2, color: C, size: .6 }), fx('modern', 'artillery', 59, 78, [[2.1, 49.8], [3.0, 49.95]], { count: 80, radius: 3.0, color: E, size: .6 }),
+    fx('modern', 'aircraft', 40, 58, [[5.2, 50.4], [3.4, 49.9], [1.8, 49.4]], { count: 5, model: 'biplane', size: .5, color: C }), fx('modern', 'aircraft', 60, 82, [[1.4, 49.7], [3.2, 50.0], [5.4, 50.3]], { count: 7, model: 'biplane', size: .5, color: E }), fx('modern', 'tanks', 60, 90, [[2.2, 49.87], [2.8, 49.9], [3.5, 49.96], [4.1, 50.02]], { count: 9, model: 'rhomboid', formation: 'column', size: .34, color: E })] }; },
+/* 8 휴전 · 제국의 해체 · 새 나라들 */
+function(i){ return { dur: 34, b: [-2, 36, 44, 60], ph: [[24, 0], [44, 1], [57, 4], [74, 2], [100, 3]],
+  cam: [[0, 4.2, 49.6, 3.2, -4, 42], [22, 4.0, 49.4, 2.8, 2, 42], [32, 11.5, 51, 1.9, -2, 42], [44, 14, 51.2, 1.8, 2, 42], [54, 19.5, 49.6, 1.7, -2, 42], [72, 19.5, 48.4, 1.7, 2, 42], [82, 34, 39.8, 1.8, -2, 42], [90, 34, 39.8, 1.7, 2, 42], [100, 20, 48.8, 1.15, 4, 46]],
+  steps: [[0, '1918.11.11', ptT(i, 0)], [25, '1918.11', pinT(i, 1, 'exam')], [45, '1918.11.11', pinT(i, 4, 'exam')], [58, '1918~1920', pinT(i, 2, 'exam')], [75, '1922~1923', pinT(i, 3, 'exam')], [92, '', ptT(i, 3)]],
+  pins: [[0, 8, 'star', IV, [2.9, 49.42], 74], [1, 26, 'city', COL.neutral], [4, 46, 'star', COL.newState, [21.01, 52.23]], [2, 59, 'city', COL.newState], [3, 76, 'city', COL.newState, [32.85, 39.93]]],
+  lands: lands({ neutral: N0.replace(' portugal', '') + ' albania bulgaria', entente: 'belgium greece crete portugal france britain ireland italy sicily sardinia libya egypt ' + AF, newState: 'finland', russiaRev: 'russia' }, [
+    ['germany', '', 'central', -2, -1, null, 30], ['weimar', '', 'neutral', 28, 38], ['poland_ru', '', 'russiaRev', -2, -1, null, 47], ['baltic', 'russiaRev', 'newState', 46, 56, [24.1, 56.95]], ['poland_new', '', 'newState', 45, 55, [21.01, 52.23]],
+    ['austria_hungary', '', 'central', -2, -1, null, 58], ['serbia montenegro', '', 'occ', -2, -1, null, 58], ['romania', '', 'occ', -2, -1, null, 58], ['austria hungary czechoslovakia yugoslavia', '', 'newState', 57, 68], ['romania_new', '', 'entente', 57, 68],
+    ['ottoman', '', 'central', -2, -1, null, 76], ['turkey', '', 'newState', 75, 86], ['arab_lands', '', 'entente', 75, 86]]),
+  fx: [front(0, 100, 0, [[0, W.nov18], [100, W.nov18]], { untilPct: 14, width: 2.6 }), fx('modern', 'artillery', 0, 7, [[3.2, 50.0], [4.4, 50.0]], { count: 40, radius: 5, color: E, size: .5 }), rip(9, 25, [2.9, 49.42], IV, 14), rip(26, 42, [13.4, 52.5], COL.neutral, 9), rip(46, 58, [21.01, 52.23], COL.newState, 10), rip(59, 72, [14.42, 50.08], COL.newState, 6), rip(61, 73, [19.04, 47.5], COL.newState, 6), rip(63, 74, [20.46, 44.8], COL.newState, 6), rip(76, 90, [32.85, 39.93], COL.newState, 10)] }; }
+];
+function config(i){
+  if (KO[i]) return KO[i]; var P = PLAN[i](i), S = window.ROME.SCENES[i], NX = window.ROME.SCENES[i + 1];
+  var c = { duration: P.dur, stage: { bounds: P.b, relief: .42, ground: P.ground || 'earth', sea: .18, cloud: .22, camera: P.cam.map(function(k){ return { atPct: k[0], center: [k[1], k[2]], zoom: k[3], yaw: k[4], pitch: k[5] }; }) },
+    phases: P.ph.map(function(p, j){ return { endPct: p[0], name: pinT(i, p[1], 'short'), color: PH[j % 5] }; }),
+    steps: P.steps.map(function(s){ return { atPct: s[0], date: s[1], text: s[2] }; }),
+    pins: P.pins.map(function(p){ return { startPct: p[1], coords: p[4] || S.pins[p[0]].ll, label: pinT(i, p[0], 'short'), icon: p[2], color: p[3], untilPct: p[5] }; }),
+    routes: P.routes || [], territories: P.lands, effects: P.fx };
+  if (NX) c.next = { scene: i + 1, label: text5(i + 1, function(s){ return s.title; }), auto: false };   /* 다음 장면은 보는 사람이 눌러야 넘어간다 */
+  return KO[i] = c;
+}
+
+/* ───── 연결 ───── */
+var QK = 'usannote_ww1_fxq_v1', LB = { ko: '장면 연출', en: 'Animate', ja: '場面の演出', 'zh-TW': '場景演出', 'zh-CN': '场景演出' }, AR = { ko: '이 장면을 움직이는 연출로 보기', en: 'Watch this scene as an animation', ja: 'この場面をアニメーション演出で見る', 'zh-TW': '以動態演出觀看此場景', 'zh-CN': '以动态演出观看此场景' };
+var api = null, btn = null, force = false, booting = true, opts = null, hooked = null, reduce = false;
+try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+function speaking(){ var a = doc.getElementById('docentAudio'), b = doc.getElementById('docentAllBtn'); return !!((a && !a.paused && !a.ended) || (b && b.getAttribute('aria-pressed') === 'true')); }
+function guide(){ return root.classList.contains('ux-spot-on'); }
+/* 저절로 열어도 되는 때: 해설 음성·사용 안내가 나오지 않고, 첫 화면에서는 지도 칸 안에 들어갈 때만 */
+function mayOpen(){ if (force) return true; if (reduce || guide() || speaking()) return false; if (booting){ var r = $('#mapbox').getBoundingClientRect(); return r.width >= 340 && r.height >= 240 && r.top < innerHeight - 200; } return true; }
+function label(){ if (!btn) return; var l = root.getAttribute('lang') || 'ko'; btn.lastChild.textContent = LB[l] || LB.ko; btn.setAttribute('aria-label', AR[l] || AR.ko); btn.title = AR[l] || AR.ko; }
+/* 표준 ↔ 풀 연출: 고른 품질을 다음 장면까지 이어 가고, 내려받는 도중에 표준으로 되돌리면 기다리지 않고 바로 이어 튼다 */
+function hook(){
+  var x = api && api.fx(), L = $('.ufx-lay'); if (!x || !L) return;
+  /* 지도 칸 안에서 도는 동안에도 언제든 지도로 돌아갈 수 있게 (모듈의 [지도 보기]는 전체 화면이거나 끝난 뒤에만 나온다) */
+  var q = L.querySelector('.ww1-fx-x'); if (!q){ q = doc.createElement('button'); q.type = 'button'; q.className = 'ww1-fx-x'; q.addEventListener('click', function(e){ e.stopPropagation(); api.close(); }); L.appendChild(q); }
+  var t = x.gate.ui().back; if (q.textContent !== t) q.textContent = t;
+  if (x === hooked) return; hooked = x;
+  x.on('quality', function(q){ opts.quality = q; store(QK, q); var s = x.state(); if (!s.busy) return;
+    if (q === 'std'){ x.gate.hold(false); x.gate.say(''); } else { x.gate.hold(true); x.gate.say(x.gate.ui().load); } });
+}
+function play(i){ force = true; try { api.open(i); } finally { force = false; } }
+function start(){
+  var F = window.UsanFX; if (!F || !F.attachMap || !window.ROME) return;
+  var sc = {}; PLAN.forEach(function(p, i){ Object.defineProperty(sc, i, { get: function(){ return mayOpen() ? config(i) : null; } }); });
+  opts = { scenes: sc, quality: store(QK) === 'full' ? 'full' : 'std' };
+  btn = doc.createElement('button'); btn.type = 'button'; btn.id = 'ww1FxBtn'; btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span></span>';
+  btn.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); play(window.ROME.cur()); });
+  $('#mapbox').appendChild(btn); label();
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  api = window.__ww1Fx = F.attachMap(opts); booting = false; setInterval(hook, 200);
+  /* Esc 는 연출만 닫고, 연출 중의 방향키는 뒤 지도를 넘기지 않는다 */
+  window.addEventListener('keydown', function(e){ if (!doc.querySelector('.ufx-lay')) return;
+    if (e.key === 'Escape'){ e.preventDefault(); e.stopImmediatePropagation(); api.close(); }
+    else if (/^(Arrow(Left|Right)|[-+=_])$/.test(e.key) && !(e.target.closest && e.target.closest('.utg-track'))) e.stopImmediatePropagation(); }, true);
+}
+function load(){
+  var L = ['timeline-gate.js', 'fx-core.js', 'fx-attach-map.js'], n = 0;
+  (function next(){ if (n >= L.length){ if (guide()){ var t = setInterval(function(){ if (!guide()){ clearInterval(t); start(); } }, 300); } else start(); return; }
+    var s = doc.createElement('script'); s.src = BASE + L[n++] + VER; s.onload = next; s.onerror = function(){}; doc.head.appendChild(s); })();
+}
+function boot(){ setTimeout(load, 900); }   /* 첫 방문 사용 안내(0.65초 뒤)가 먼저 뜨게 한다 */
+if (doc.readyState === 'complete') boot(); else window.addEventListener('load', boot);
+})();
+</script>
+
 <script src="assets/page-i18n.js?v=1.0"></script>
 <script src="assets/battle-ambience/battle-ambience.js?v=1.0" defer></script>
 <script src="assets/battle-ambience/ambience-ui.js?v=1.0" defer></script>
