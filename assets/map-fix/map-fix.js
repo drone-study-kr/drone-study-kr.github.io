@@ -5,10 +5,10 @@
 (function(){
 'use strict';
 var doc=document, root=doc.documentElement, LI=['ko','en','ja','zh-TW','zh-CN'];
-var TX={ hint:['고성능 권장','Fast device','高性能推奨','建議高效能','建议高性能'], scene:['장면','Scene','場面','場景','场景'], q:['연출 품질','Quality','演出の品質','演出品質','演出质量'], watch:['감상 · 영상처럼 자동 재생','Watch · Plays like a video','鑑賞 · 映像のように自動再生','觀賞 · 像影片一樣自動播放','观赏 · 像视频一样自动播放'],
-  explore:['탐험 · 자유롭게 둘러보기','Explore · Look around freely','探検 · 自由に見て回る','探索 · 自由瀏覽地圖','探索 · 自由浏览地图'],
+var TX={ hint:['고성능 권장','Fast device','高性能推奨','建議高效能','建议高性能'], scene:['장면','Scene','場面','場景','场景'], q:['연출 품질','Quality','演出の品質','演出品質','演出质量'], watch:['감상 · 자동 재생','Watch · Auto-play','鑑賞 · 自動再生','觀賞 · 自動播放','观赏 · 自动播放'],
+  explore:['탐험 · 자유 이동','Explore · Move freely','探検 · 自由に移動','探索 · 自由移動','探索 · 自由移动'],
   later:['감상·학습 재생에 적용됩니다','Applies to playback in Watch and Study','鑑賞・学習の再生に適用されます','套用於觀賞與學習的播放','应用于观赏与学习的播放'],
-  study:['학습 · 연표·단어집·내용 정리','Study · Timeline, glossary, notes','学習 · 年表・用語集・まとめ','學習 · 年表・詞彙表・重點整理','学习 · 年表・词汇表・要点整理'],
+  study:['학습 · 카드+해설','Study · Cards + notes','学習 · カード+解説','學習 · 卡片+解說','学习 · 卡片+解说'],
   order:['순서 화살표 버튼','Order arrow buttons','順序矢印ボタン','順序箭頭按鈕','顺序箭头按钮'] };
 function T(k){ return TX[k][Math.max(0,LI.indexOf(root.getAttribute('lang')||'ko'))]; }
 function $(s,e){ return (e||doc).querySelector(s); }
@@ -117,13 +117,17 @@ function caption(){ var c=doc.getElementById('gvCap'), m=doc.getElementById('gvC
   var sig=c.textContent+'|'+c.offsetWidth; if(c.getAttribute('data-fit')===sig) return; [13.5,13,12.5,12,11.5,11].some(function(s){ c.style.setProperty('--cf',s+'px'); return m.offsetHeight<=s*1.4*3+2; }); c.setAttribute('data-fit',c.textContent+'|'+c.offsetWidth); }
 
 /* ═ ⑥ 모드 버튼 ═  눌렀는데 0.15초 안에 바뀌지 않으면 직접 바꾼다(학습 모드는 새로 읽어야 바뀐다) */
-var MODES=['watch','explore','study'], TK='usannote_mode_tip', mt=null, mT=0, want=0;
-/* 누른 아이콘 바로 아래 1줄 설명. 1.8초 뒤 사라진다. 새로 읽는 전환(학습)은 새 화면에서 이어 보여 준다 */
+var MODES=['watch','explore','study'], TK='usannote_mode_tip', mt=null, mT=0, mN=0, want=0;
+/* 누른 아이콘 바로 아래 '모드 이름 · 한 줄 설명'. 화면에 그려진 때부터 1.8초 뒤 사라진다. 새로 읽는 전환(학습)은 새 화면에서 이어 보여 준다 */
 function modeTip(k){ var L=[$('#mvHdrModes'),$('#mvTabs')].filter(shown)[0], b=L&&($('[data-m="'+k+'"],[data-k="'+k+'"]',L)||$$('button',L)[MODES.indexOf(k)]); if(!b||!TX[k]) return false;
-  if(!mt){ mt=doc.createElement('div'); mt.id='modeTip'; mt.setAttribute('aria-hidden','true'); mt.innerHTML='<i></i><span></span>'; doc.body.appendChild(mt); }
-  $('span',mt).textContent=T(k); mt.style.left='0px'; mt.classList.add('on'); var r=b.getBoundingClientRect(), w=mt.offsetWidth, c=r.left+r.width/2, x=clamp(c-w/2,8,Math.max(8,innerWidth-w-8)); mt.style.left=x.toFixed(1)+'px'; mt.style.top=(r.bottom+8).toFixed(1)+'px'; $('i',mt).style.left=clamp(c-x,12,w-12).toFixed(1)+'px'; clearTimeout(mT); mT=setTimeout(function(){ mt.classList.remove('on'); },1800); return true; }
+  if(!mt){ mt=doc.createElement('div'); mt.id='modeTip'; mt.setAttribute('aria-hidden','true'); mt.innerHTML='<i></i><b></b><span></span>'; doc.body.appendChild(mt); }
+  var s=T(k), d=s.indexOf(' · '), my=++mN; $('b',mt).textContent=s.slice(0,d); $('span',mt).textContent=s.slice(d); mt.classList.add('on');
+  function put(){ mt.style.left='0px'; var r=b.getBoundingClientRect(), w=mt.offsetWidth, c=r.left+r.width/2, x=clamp(c-w/2,8,Math.max(8,innerWidth-w-8)); mt.style.left=x.toFixed(1)+'px'; mt.style.top=(r.bottom+8).toFixed(1)+'px'; $('i',mt).style.left=clamp(c-x,12,w-12).toFixed(1)+'px'; }
+  function off(ms){ clearTimeout(mT); mT=setTimeout(function(){ mt.classList.remove('on'); },ms); }
+  /* 모드 전환이 무거운 기기에서도 설명이 짧아지지 않게 첫 그리기 뒤부터 잰다. 화면이 가려져 그리지 못하면 예비 타이머가 닫는다 */
+  put(); off(4000); requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(my===mN){ put(); off(1800); } }); }); return true; }
 function tipAgain(){ var k=null, n=0; try{ k=sessionStorage.getItem(TK); sessionStorage.removeItem(TK); }catch(e){} if(k) (function w(){ if(!modeTip(k)&&n++<40) setTimeout(w,80); })(); }
-doc.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#mvHdrModes button,#mvTabs button'); if(!b) return; var k=b.getAttribute('data-m')||b.getAttribute('data-k'); if(MODES.indexOf(k)<0) k=MODES[$$('button',b.parentNode).indexOf(b)]; if(!k) return; modeTip(k); try{ if(k==='study'||has('mv-sc')) sessionStorage.setItem(TK,k); }catch(x){}
+doc.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#mvHdrModes button,#mvTabs button'); if(!b) return; var k=b.getAttribute('data-m')||b.getAttribute('data-k'); if(MODES.indexOf(k)<0) k=MODES[$$('button',b.parentNode).indexOf(b)]; if(!k) return; modeTip(k); try{ if((k==='study')!==has('mv-sc')) sessionStorage.setItem(TK,k); }catch(x){}
   var my=++want; setTimeout(function(){ if(my!==want) return; var st=has('mv-sc'), ok=st?k==='study':has('mv2')&&has('mv-'+k); if(ok) return; if(!st&&k!=='study'&&window.MV2&&MV2.mode&&has('mv2')){ try{ MV2.mode(k); if(has('mv-'+k)) return; }catch(x){} } try{ localStorage.setItem('usannote_mv2_mode_v1',k); }catch(x){} location.reload(); },150); },true);
 
 /* ═ ⑦ 첫 화면 ═ */
