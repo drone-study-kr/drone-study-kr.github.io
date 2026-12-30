@@ -42,7 +42,7 @@ html.tl-drag, html.tl-drag *{ cursor:grabbing !important; user-select:none !impo
 html.gv2.cap-wide #mapbox #gvCap.gv-cap{ left:16px !important; right:16px !important; bottom:49px !important; width:auto !important; max-width:none !important; margin:0 !important; box-sizing:border-box; text-align:center; }
 html.gv2.cap-wide #mapbox #gvCap .gv-cap-line{ display:block !important; max-height:none !important; overflow:visible !important; text-overflow:clip !important; white-space:normal !important; -webkit-line-clamp:unset !important; line-clamp:unset !important; font-size:var(--cf,13px); line-height:1.4; text-wrap:balance; }
 html.gv2.cap-wide #mapbox #gvCap .gv-cap-sub{ font-size:calc(var(--cf,13px) - 1px); }
-html.gv2.cap-wide:not(.cap-off) .mapbox .wm{ right:16px !important; bottom:calc(49px + var(--gv-cap-h,0px) + 6px) !important; }
+html.gv2.cap-wide:not(.cap-off) .mapbox .wm{ right:16px !important; bottom:calc(49px + var(--gv-cap-h,0px) + 20px) !important; }
 /* ⑥ 모드 설명 말풍선 */
 #modeTip{ position:fixed; left:0; top:0; z-index:9600; padding:7px 12px; border-radius:9px; background:rgba(10,17,29,.96); border:1px solid rgba(224,196,132,.36); color:#f3ead6; font:600 13px/1.3 var(--sans,inherit); white-space:nowrap; pointer-events:none !important; opacity:0; transform:translateY(-4px); visibility:hidden; transition:opacity .3s ease,transform .3s ease,visibility 0s .3s; }
 #modeTip.on{ opacity:1; transform:none; visibility:visible; transition:opacity .16s ease,transform .16s ease; }
