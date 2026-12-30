@@ -7,6 +7,7 @@
 var doc=document, root=doc.documentElement, LI=['ko','en','ja','zh-TW','zh-CN'];
 var TX={ hint:['고성능 권장','Fast device','高性能推奨','建議高效能','建议高性能'], scene:['장면','Scene','場面','場景','场景'], q:['연출 품질','Quality','演出の品質','演出品質','演出质量'], watch:['감상 · 영상처럼 자동 재생','Watch · Plays like a video','鑑賞 · 映像のように自動再生','觀賞 · 像影片一樣自動播放','观赏 · 像视频一样自动播放'],
   explore:['탐험 · 자유롭게 둘러보기','Explore · Look around freely','探検 · 自由に見て回る','探索 · 自由瀏覽地圖','探索 · 自由浏览地图'],
+  later:['감상·학습 재생에 적용됩니다','Applies to playback in Watch and Study','鑑賞・学習の再生に適用されます','套用於觀賞與學習的播放','应用于观赏与学习的播放'],
   study:['학습 · 연표·단어집·내용 정리','Study · Timeline, glossary, notes','学習 · 年表・用語集・まとめ','學習 · 年表・詞彙表・重點整理','学习 · 年表・词汇表・要点整理'],
   order:['순서 화살표 버튼','Order arrow buttons','順序矢印ボタン','順序箭頭按鈕','顺序箭头按钮'] };
 function T(k){ return TX[k][Math.max(0,LI.indexOf(root.getAttribute('lang')||'ko'))]; }
@@ -22,9 +23,9 @@ function safe(f){ try{ f(); }catch(e){ if(window.console) console.warn('[map-fix
 /* ═ ① 품질 스위치 ═  다른 장면·다른 지도도 USAN_FX.add({scene, get, set, words}) 한 번이면 같은 자리에 나온다 */
 var fx={list:[],el:null};
 window.USAN_FX={ add:function(o){ fx.list=fx.list.filter(function(x){ return x.scene!==o.scene; }); fx.list.push(o); fxSync(); }, sync:function(){ fxSync(); } };
-function fxNow(){ /* 탐험은 재생이 없는 모드라 품질 스위치도 없다 */ if(has('mv-explore')||has('pv60')) return null; var c=cur(); return fx.list.filter(function(o){ return o.scene===c; })[0]||null; }
+function fxNow(){ /* 스위치는 모든 모드·모든 장면에서 같은 자리에 남는다. 재생이 없는 탐험에서는 고른 값만 기억하고 그렇게 알린다 */ if(has('pv60')) return null; var c=cur(); return fx.list.filter(function(o){ return o.scene===c; })[0]||null; }
 function fxBuild(){ var d=doc.createElement('div'); d.id='fxSwitch'; d.innerHTML='<div class="fx-seg" role="radiogroup"><button type="button" role="radio" data-q="std"></button><button type="button" role="radio" data-q="full"></button></div><small class="fx-hint"></small>';
-  function pick(q){ var o=fxNow(); if(o) o.set(q); fxSync(); }
+  function pick(q){ var o=fxNow(); if(o) o.set(q); if(has('mv-explore')){ fx.say=Date.now()+2600; setTimeout(fxSync,2650); } fxSync(); }
   d.addEventListener('click',function(e){ e.stopPropagation(); var b=e.target.closest('[data-q]'); if(b) pick(b.getAttribute('data-q')); });
   d.addEventListener('keydown',function(e){ if(!/^Arrow/.test(e.key)) return; e.preventDefault(); e.stopPropagation(); var o=fxNow(); if(!o) return; pick(o.get()==='full'?'std':'full'); var f=$('[aria-checked="true"]',d); if(f) f.focus(); });
   ['pointerdown','touchstart','wheel','dblclick'].forEach(function(t){ d.addEventListener(t,function(e){ e.stopPropagation(); },{passive:true}); }); return fx.el=d; }
@@ -34,9 +35,10 @@ function fxPlace(){ var d=fx.el, box=$('#mapbox'), top=$('.top'); if(!d||!box) r
     if(where==='top') top.insertBefore(d,[$('#mvHdrModes',top),$('#hybHdr3d',top),$('#hLang',top)].filter(function(e){ return e&&e.parentNode===top; })[0]||null);
     else box.appendChild(d);
     window.dispatchEvent(new Event('resize')); }
-  if(where==='map'){ var m=box.getBoundingClientRect(), y=8; if(!land()) ['.top','#mvTabs','#timelinePanel','#goldChip','#legend'].forEach(function(s){ var e=$(s); if(!shown(e)) return; var r=e.getBoundingClientRect(); if(r.height>3&&r.top-m.top<m.height*.34&&r.bottom>m.top&&r.bottom-m.top<m.height*.5) y=Math.max(y,r.bottom-m.top+8); }); if(d.style.top!==y+'px') d.style.top=y+'px'; } else d.style.top=''; }
+  if(where==='map'&&has('ux-fs')){ if(d.style.top) d.style.top=''; }   /* 전체화면: 오른쪽 위 고정 자리(map-fix.css) */
+  else if(where==='map'){ var m=box.getBoundingClientRect(), y=8; if(!land()) ['.top','#mvTabs','#goldChip'].forEach(function(s){ var e=$(s); if(!shown(e)) return; var r=e.getBoundingClientRect(); if(r.height>3&&r.top-m.top<m.height*.34&&r.bottom>m.top&&r.bottom-m.top<m.height*.5) y=Math.max(y,r.bottom-m.top+8); }); if(d.style.top!==y+'px') d.style.top=y+'px'; } else d.style.top=''; }
 function fxSync(){ var o=fxNow(); if(!fx.el){ if(!o||!$('#mapbox')) return; fxBuild(); } root.classList.toggle('fx-on',!!o); if(!o) return; fxPlace();
-  var w=o.words(), q=o.get(), seg=$('.fx-seg',fx.el); seg.setAttribute('aria-label',w.q||T('q')); $$('button',seg).forEach(function(b){ var k=b.getAttribute('data-q'), on=k===q; if(b.textContent!==w[k]) b.textContent=w[k]; b.setAttribute('aria-checked',on?'true':'false'); b.tabIndex=on?0:-1; }); var h=$('.fx-hint',fx.el); if(h.textContent!==T('hint')) h.textContent=T('hint'); }
+  var w=o.words(), q=o.get(), seg=$('.fx-seg',fx.el); seg.setAttribute('aria-label',w.q||T('q')); $$('button',seg).forEach(function(b){ var k=b.getAttribute('data-q'), on=k===q; if(b.textContent!==w[k]) b.textContent=w[k]; b.setAttribute('aria-checked',on?'true':'false'); b.tabIndex=on?0:-1; }); var h=$('.fx-hint',fx.el); if(h.textContent!==T('hint')) h.textContent=T('hint'); if((fx.say||0)>Date.now()) fx.el.setAttribute('data-say',T('later')); else fx.el.removeAttribute('data-say'); }
 
 /* ═ ② 하단 4색 바 ═  장면마다 같은 너비의 한 칸(1/8). 칸 안은 그 장면의 재생 위치다.
    1453 은 SIEGE1453, 2~8장면은 USAN_DGATE(discovery-gate.js)가 재생을 맡고, 여기서는 하나의 시간축으로 이어 준다 */

@@ -21,7 +21,11 @@ var L={ ko:{t:'현장음',v:'현장음 크기',n:'이 장면에는 현장음이 
 function T(){ return L[root.getAttribute('lang')||'ko']||L.ko; }
 var amb=BattleAmbience.create({volume:60,duckDb:-10}), on=false, now=null, off=null, el={};
 Object.keys(MAP.mute||{}).forEach(function(s){ MAP.mute[s].forEach(function(k){ amb.setLayer(s,k,0); }); });
-function want(){ var i=window.ROME&&ROME.cur?ROME.cur():0, k=MAP.s[i]||null; if(k==='1453'){ var s=window.SIEGE1453&&SIEGE1453.state(); k=s&&s.p<.335?'march':'siege'; } return k; }
+function want(){ var i=window.ROME&&ROME.cur?ROME.cur():0, k=MAP.s[i]||null; if(k==='1453'){ var s=window.SIEGE1453&&SIEGE1453.state(); k=s&&s.p<.335?'march':'siege'; } var h=hl(); if(k&&h&&h.amb) k=h.amb; return k; }
+/* 대항해시대 2~8장면: 해전 연출(말라카)이 나오는 동안에는 함포 일제사격과 포탄 바람을 켜고, 끝나면 다시 뺀다 */
+function hl(){ return slug==='exploration-map'&&window.USAN_DFX&&USAN_DFX.now?USAN_DFX.now():null; }
+var guns=null; function gun(){ if(slug!=='exploration-map') return; var h=hl(), b=!!(h&&h.kind==='battle'); if(b===guns) return; guns=b; ['broadside','shell','ram'].forEach(function(k){ amb.setLayer('naval',k,b?85:0); }); }
+setInterval(function(){ if(!on||doc.hidden) return; gun(); if(want()!==now) sync(); },300);
 function sync(){ var k=on?want():null; if(k!==now){ now=k; if(!k) amb.disable(); else if(amb.state().on) amb.setScene(k); else amb.enable(k).catch(function(e){ if(window.console) console.warn('[현장음]',e); set(false); }); } paint(); }
 function set(v){ on=!!v; if(on&&!off){ var a=doc.getElementById('docentAudio'); if(a) off=amb.attachNarration(a); } sync(); }
 function paint(){ if(!el.sw) return; var t=T(); el.sw.setAttribute('aria-checked',on?'true':'false'); el.l1.textContent=on&&!now?t.t+' · '+t.n:t.t; el.l2.textContent=t.v; el.r2.hidden=!on; el.out.textContent=el.vol.value+'%'; }

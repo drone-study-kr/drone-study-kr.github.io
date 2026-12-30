@@ -2641,7 +2641,7 @@ html.mv2.mv-explore body #sgBar, html.mv2.mv-explore body #sgMsg{ display:none !
 html.ux-fs.gv2.mv2.mv-watch.ux-idle:not(.ux-keep) body #legend{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease; }
 </style>
 
-<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=2">
+<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=3">
 </head>
 <body>
 <div class="app">
@@ -3030,7 +3030,7 @@ html.ux-fs.gv2.mv2.mv-watch.ux-idle:not(.ux-keep) body #legend{ opacity:0 !impor
 <script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=21"></script>
 <script src="assets/fx-modules/discovery-1453-regions.js?v=1.0"></script>
 <script src="assets/siege-1453/siege-geo.js?v=1.1"></script>
-<script src="assets/siege-1453/siege-core.js?v=1.4"></script>
+<script src="assets/siege-1453/siege-core.js?v=1.5"></script>
 <script>
 (function(){
 'use strict';
@@ -4054,8 +4054,9 @@ window.ROME = { fsVB: fsVB, SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ r
 </script>
 <script src="assets/fx-modules/timeline-gate.js?v=1.1"></script>
 <script src="assets/fx-modules/discovery-gate-data.js?v=1.1"></script>
-<script src="assets/fx-modules/discovery-gate.js?v=1.1"></script>
-<script src="assets/fx-modules/discovery-fx.js?v=1.0"></script>
+<script src="assets/fx-modules/discovery-gate.js?v=1.2"></script>
+<script src="assets/fx-modules/discovery-fx-extra.js?v=1.0"></script>
+<script src="assets/fx-modules/discovery-fx.js?v=1.1"></script>
 <script src="assets/map-ux.js?v=1230a" defer></script>
 <script id="rome-gold-js">
 /* ═══════════════════════════════════════════════════════════════════
@@ -9407,9 +9408,9 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 /* 2026-12-30 — ?preview=60 일 때만 60초 미리보기 디렉터를 불러온다. 일반 방문에는 요청 0. */
 (function(){ if(!/[?&]preview=60(?:&|$)/.test(location.search)) return; var sc=document.createElement('script'); sc.src='assets/exploration-preview60.js?v=1230a'; document.body.appendChild(sc); })();
 </script>
-<script src="assets/map-fix/map-fix.js?v=2" defer></script>
+<script src="assets/map-fix/map-fix.js?v=3" defer></script>
 <script src="assets/page-i18n.js?v=1.0"></script>
 <script src="assets/battle-ambience/battle-ambience.js?v=1.0" defer></script>
-<script src="assets/battle-ambience/ambience-ui.js?v=1.0" defer></script>
+<script src="assets/battle-ambience/ambience-ui.js?v=1.1" defer></script>
 </body>
 </html>
