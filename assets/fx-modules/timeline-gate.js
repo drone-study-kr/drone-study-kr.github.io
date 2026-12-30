@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   우산노트 FX ⑧ timeline-gate.js · 스포 방지 타임라인 제어기  v1.0
+   우산노트 FX ⑧ timeline-gate.js · 스포 방지 타임라인 제어기  v1.0.1
    · 단독 동작(의존 파일 없음). 다른 fx-*.js 는 이 제어기의 진행률(0~100) 하나로 움직인다
    · 항로·화살표 실시간 선 그리기 / 핀·지명 순차 팝업 / 영토 색 번짐 / 4색 컬러 바 시크 / 다음 장면 이어재생
    · 아직 오지 않은 내용은 숨기는 것이 아니라 "그리지도, 문서에 쓰지도" 않는다
@@ -27,11 +27,11 @@ function trace(c,P,close){ c.beginPath(); for(var i=0;i<P.length;i++) i?c.lineTo
 
 /* 5개국어 조작 문구 */
 var UI={
- ko:{play:'재생',pause:'일시정지',again:'처음부터 다시 보기',track:'재생 위치',std:'표준',full:'풀 연출',q:'연출 품질',next:'다음 장면',sec:'초 뒤 재생',now:'지금 보기',stay:'여기 머물기',load:'풀 연출을 불러오는 중',fail:'이 기기에서는 풀 연출을 열 수 없어 표준으로 이어집니다'},
- en:{play:'Play',pause:'Pause',again:'Watch again from the start',track:'Playback position',std:'Standard',full:'Cinematic',q:'Quality',next:'Next scene',sec:'s until it plays',now:'Watch now',stay:'Stay here',load:'Loading the cinematic version',fail:'This device cannot open the cinematic version, so Standard continues'},
- ja:{play:'再生',pause:'一時停止',again:'最初からもう一度',track:'再生位置',std:'標準',full:'フル演出',q:'演出の品質',next:'次の場面',sec:'秒後に再生',now:'今すぐ見る',stay:'ここに留まる',load:'フル演出を読み込み中',fail:'この端末ではフル演出を開けないため、標準で続けます'},
- 'zh-TW':{play:'播放',pause:'暫停',again:'從頭再看一次',track:'播放位置',std:'標準',full:'完整演出',q:'演出品質',next:'下一個場景',sec:'秒後播放',now:'立即觀看',stay:'留在這裡',load:'正在載入完整演出',fail:'此裝置無法開啟完整演出，將以標準模式繼續'},
- 'zh-CN':{play:'播放',pause:'暂停',again:'从头再看一次',track:'播放位置',std:'标准',full:'完整演出',q:'演出质量',next:'下一个场景',sec:'秒后播放',now:'立即观看',stay:'留在这里',load:'正在加载完整演出',fail:'此设备无法打开完整演出，将以标准模式继续'}};
+ ko:{play:'재생',pause:'일시정지',again:'처음부터 다시 보기',track:'재생 위치',std:'표준',full:'풀 연출',q:'연출 품질',next:'다음 장면',sec:'초 뒤 재생',now:'지금 보기',back:'지도 보기',stay:'여기 머물기',load:'풀 연출을 불러오는 중',fail:'이 기기에서는 풀 연출을 열 수 없어 표준으로 이어집니다'},
+ en:{play:'Play',pause:'Pause',again:'Watch again from the start',track:'Playback position',std:'Standard',full:'Cinematic',q:'Quality',next:'Next scene',sec:'s until it plays',now:'Watch now',back:'View map',stay:'Stay here',load:'Loading the cinematic version',fail:'This device cannot open the cinematic version, so Standard continues'},
+ ja:{play:'再生',pause:'一時停止',again:'最初からもう一度',track:'再生位置',std:'標準',full:'フル演出',q:'演出の品質',next:'次の場面',sec:'秒後に再生',now:'今すぐ見る',back:'地図を見る',stay:'ここに留まる',load:'フル演出を読み込み中',fail:'この端末ではフル演出を開けないため、標準で続けます'},
+ 'zh-TW':{play:'播放',pause:'暫停',again:'從頭再看一次',track:'播放位置',std:'標準',full:'完整演出',q:'演出品質',next:'下一個場景',sec:'秒後播放',now:'立即觀看',back:'查看地圖',stay:'留在這裡',load:'正在載入完整演出',fail:'此裝置無法開啟完整演出，將以標準模式繼續'},
+ 'zh-CN':{play:'播放',pause:'暂停',again:'从头再看一次',track:'播放位置',std:'标准',full:'完整演出',q:'演出质量',next:'下一个场景',sec:'秒后播放',now:'立即观看',back:'查看地图',stay:'留在这里',load:'正在加载完整演出',fail:'此设备无法打开完整演出，将以标准模式继续'}};
 
 var CSS='.utg-host{position:relative}.utg-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}'+
 '.utg-bar{position:absolute;z-index:8;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 12px;max-width:860px;margin:0 auto;padding:8px 12px 8px 9px;border:1px solid rgba(224,196,132,.22);border-radius:14px;background:rgba(8,14,25,.86);color:#f1eadb;box-shadow:0 8px 24px rgba(0,0,0,.34);font-family:'+FONT.replace(/"/g,"'")+';user-select:none;-webkit-user-select:none}'+
@@ -79,7 +79,7 @@ function drawTerritories(c,pr,cfg,p,env){
       else { var r0=far*e*1.12; for(var i=0;i<=90;i++){ var a=i/90*6.28318, no=1+(Math.sin(a*3+ti*2)*.10+Math.sin(a*7+ti)*.06+Math.sin(a*13+ti*5)*.03)*(1-e*.6); var X=O.x+Math.cos(a)*r0*no,Y=O.y+Math.sin(a)*r0*no; i?c.lineTo(X,Y):c.moveTo(X,Y); } }
       if(t.from){ c.save(); c.globalCompositeOperation='destination-out'; c.fillStyle='rgba(0,0,0,'+(env.tex?1:0)+')'; c.fill(); c.restore(); }
       c.fillStyle=rgba(t.color,A); c.fill(); if(k<1&&mode!=='fade'){ var g=env.tex?1.5:1; [[13,.16],[7,.28],[2.6,.95]].forEach(function(q,i){ c.lineWidth=q[0]*g*(env.u||1); c.strokeStyle=i===2?rgba([255,232,190],q[1]*A*1.7):rgba(t.color,q[1]*A*2); c.stroke(); }); } }
-    c.restore(); c.save(); if(env.landClip&&t.clipLand!==false) env.landClip(c); c.globalAlpha=fade(t,p)*(t.from?1:ss(0,.7,k)); c.lineJoin='round'; R.forEach(function(r){ trace(c,r,true); c.lineWidth=(env.tex?2.2:1.4)*(env.u||1); c.strokeStyle=rgba(k>.6||!t.from?t.color:t.from,.75); c.stroke(); }); c.restore(); }); }
+    c.restore(); c.save(); if(env.landClip&&t.clipLand!==false) env.landClip(c); c.globalAlpha=fade(t,p)*(t.from?1:ss(.8,1,k)); c.lineJoin='round'; R.forEach(function(r){ trace(c,r,true); c.lineWidth=(env.tex?2.2:1.4)*(env.u||1); c.strokeStyle=rgba(k>.6||!t.from?t.color:t.from,.75); c.stroke(); }); c.restore(); }); }
 function arrowHead(c,x,y,a,w,col){ c.save(); c.translate(x,y); c.rotate(a); c.beginPath(); c.moveTo(w*2.9,0); c.lineTo(-w*1.6,w*2.0); c.lineTo(-w*.6,0); c.lineTo(-w*1.6,-w*2.0); c.closePath(); c.fillStyle=col; c.strokeStyle='rgba(5,10,20,.7)'; c.lineWidth=1.6; c.stroke(); c.fill(); c.restore(); }
 function drawRoutes(c,pr,cfg,p,env){ var u=env.u||1, T=env.T||0;
   cfg.routes.forEach(function(r,ri){ if(p<=r.startPct) return; var k=prog(r,p), al=fade(r,p); if(al<=.01) return; var P=[]; for(var i=0;i<r.pts.length;i++){ var o=pr(r.pts[i][0],r.pts[i][1],r.lift||0); if(o.f) P.push([o.x,o.y]); } if(P.length<2) return;
@@ -98,8 +98,8 @@ var GL={city:function(c,r){ c.moveTo(-r*.45,r*.4); c.lineTo(-r*.45,-r*.1); c.lin
 function drawPins(c,pr,cfg,p,env){ var u=env.u||1, D=env.dur||30;
   cfg.pins.forEach(function(q){ if(p<q.startPct) return; var al=fade(q,p,2.5); if(al<=.01) return; var o=pr(q.ll[0],q.ll[1],q.lift||0); if(!o.f||o.x<-30||o.y<-30||o.x>env.W+30||o.y>env.H+30) return; var t=(p-q.startPct)/100*D, k=q.startPct<=0?1:back(t/.55), r=(q.size||9.5)*u; c.save(); c.globalAlpha=al; c.translate(o.x,o.y);
     if(q.startPct>0&&t<2.2){ var z=t/2.2; c.beginPath(); c.arc(0,0,r*(1+z*3.4),0,7); c.strokeStyle=rgba(q.color,(1-z)*.9); c.lineWidth=2.2*u; c.stroke(); }
-    c.save(); c.scale(k,k); if(q.icon!=='text'){ c.shadowColor='rgba(0,0,0,.6)'; c.shadowBlur=r*.7; c.beginPath(); c.arc(0,0,r,0,7); c.fillStyle='#0d1626'; c.fill(); c.shadowColor='transparent'; c.lineWidth=Math.max(1.8,r*.2); c.strokeStyle=q.color; c.stroke(); c.beginPath(); if(GL[q.icon]){ GL[q.icon](c,r); c.lineWidth=1.7*u; c.stroke(); } else { c.arc(0,0,r*.38,0,7); c.fillStyle=q.color; c.fill(); } } c.restore(); c.restore();
-    var s=env.tx(q.label); if(s){ c.save(); c.globalAlpha=al*(q.startPct<=0?1:ss(.12,.5,t)); env.label(c,s,o.x,o.y,(q.font||14)*u,q.icon==='text'?q.color:INK,q.icon==='text'?0:r+6*u,q.side,env.tx(q.sub)); c.restore(); } }); }
+    c.save(); c.scale(k,k); if(q.icon!=='text'&&q.icon!=='label'){ c.shadowColor='rgba(0,0,0,.6)'; c.shadowBlur=r*.7; c.beginPath(); c.arc(0,0,r,0,7); c.fillStyle='#0d1626'; c.fill(); c.shadowColor='transparent'; c.lineWidth=Math.max(1.8,r*.2); c.strokeStyle=q.color; c.stroke(); c.beginPath(); if(GL[q.icon]){ GL[q.icon](c,r); c.lineWidth=1.7*u; c.stroke(); } else { c.arc(0,0,r*.38,0,7); c.fillStyle=q.color; c.fill(); } } c.restore(); c.restore();
+    var s=env.tx(q.label); if(s){ c.save(); c.globalAlpha=al*(q.startPct<=0?1:ss(.12,.5,t)); env.label(c,s,o.x,o.y,(q.font||14)*u,q.icon==='text'||q.icon==='label'?q.color:INK,q.icon==='text'?0:r+6*u,q.side,env.tx(q.sub)); c.restore(); } }); }
 
 /* ═══ 제어기 ═══ */
 function create(host,cfg,opt){
@@ -115,7 +115,7 @@ function create(host,cfg,opt){
     B.q=mk('div','utg-q',bar); B.q.setAttribute('role','radiogroup'); ['std','full'].forEach(function(q){ var b=mk('button','',B.q); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('data-q',q); b.onclick=function(){ api.quality(q); }; }); if(opt.quality===false) B.q.style.display='none';
     if(opt.caption!==false){ B.cap=mk('p','utg-cap',bar); B.cap.setAttribute('aria-live','polite'); }
     B.play.onclick=function(){ api.toggle(); };
-    var was=false,drag=false, at=function(e){ var r=B.track.getBoundingClientRect(); return clamp((e.clientX-r.left)/r.width)*100; };
+    var was=false,drag=false, at=function(e){ var r=B.track.getBoundingClientRect(); if(r.height>r.width*1.5&&B.segs.length>1){ /* 화면을 돌려 보는 가로 모드 */ var y=clamp((e.clientY-r.top)/r.height), up=B.segs[0].parentNode.getBoundingClientRect().top>B.segs[B.segs.length-1].parentNode.getBoundingClientRect().top; return (up?1-y:y)*100; } return clamp((e.clientX-r.left)/r.width)*100; };
     B.track.addEventListener('pointerdown',function(e){ if(e.button) return; drag=true; was=S.playing; S.playing=false; try{ B.track.setPointerCapture(e.pointerId); }catch(x){} api.seek(at(e)); });
     B.track.addEventListener('pointermove',function(e){ if(drag) api.seek(at(e)); });
     ['pointerup','pointercancel'].forEach(function(n){ B.track.addEventListener(n,function(){ if(!drag) return; drag=false; if(was&&S.p<100) api.play(); }); });
@@ -146,7 +146,7 @@ function create(host,cfg,opt){
   function tick(){ if(S.dead) return; var i=stepAt(S.p), f=phaseAt(S.p); if(i!==S.step){ S.step=i; emit('step',{index:i,step:C.steps[i]||null,revealed:C.steps.slice(0,i+1)}); } if(f!==S.phase){ S.phase=f; emit('phase',{index:f,name:tx(C.phases[f].name)}); } if(S.p<100){ S.done=false; hideNext(); } paint(); dom(); emit('tick',state()); render(); S.dirty=false; }
   function hideNext(){ clearInterval(cdt); cdt=0; card.hidden=true; card.textContent=''; }
   /* 끝: 다음 장면 이어재생. 제목은 끝난 뒤에만 문서에 쓴다 */
-  function finish(auto){ if(S.done) return; S.done=true; emit('complete',state()); var n=C.next; if(!n) return; var t=L(), left=Math.max(1,Math.round(num(n.delay,5))), a=auto&&n.auto!==false&&!reduce; card.textContent=''; var p=mk('p','',card), b=mk('b','',card), d=mk('div','',card), go=mk('button','',d), st; b.textContent=tx(n.label)||t.next; go.type='button'; go.textContent=t.now; go.onclick=fire; if(a){ st=mk('button','',d); st.type='button'; st.textContent=t.stay; st.onclick=function(){ clearInterval(cdt); cdt=0; st.remove(); p.textContent=t.next; }; }
+  function finish(auto,again){ if(S.done) return; S.done=true; if(!again) emit('complete',state()); var n=C.next; if(!n) return; var t=L(), left=Math.max(1,Math.round(num(n.delay,5))), a=auto&&n.auto!==false&&!reduce; card.textContent=''; var p=mk('p','',card), b=mk('b','',card), d=mk('div','',card), go=mk('button','',d), st; b.textContent=tx(n.label)||t.next; go.type='button'; go.textContent=t.now; go.onclick=fire; if(a){ st=mk('button','',d); st.type='button'; st.textContent=t.stay; st.onclick=function(){ clearInterval(cdt); cdt=0; st.remove(); p.textContent=t.next; }; }
     var line=function(){ p.textContent=a&&cdt!==0?t.next+' · '+left+t.sec:t.next; }; card.hidden=false; if(a){ cdt=setInterval(function(){ if(S.dead) return clearInterval(cdt); if(--left<=0) fire(); else line(); },1000); } line(); }
   function fire(){ var n=C.next; hideNext(); emit('next',n); if(opt.onNext) opt.onNext(n); }
   var last=0; function loop(ts){ if(S.dead) return; root.requestAnimationFrame(loop); if(doc.hidden){ last=0; return; } var dt=last?Math.min(120,ts-last):0; last=ts; if(S.playing&&!S.hold){ S.p=Math.min(100,S.p+dt/10/dur()*(api.rate||1)); if(S.p>=100) S.playing=false; tick(); if(S.p>=100) finish(true); } else if(S.dirty) tick(); }
@@ -158,7 +158,7 @@ function create(host,cfg,opt){
     seek:function(p){ S.p=clamp(+p||0,0,100); tick(); if(S.p>=100){ S.playing=false; paint(); finish(false); } return api; },
     hold:function(b){ S.hold=!!b; return api; }, quality:function(q){ if(q&&q!==S.q){ S.q=q==='full'?'full':'std'; paint(); emit('quality',S.q); S.dirty=true; } return S.q; },
     next:fire, say:function(s,ms){ msg.textContent=s||''; msg.classList.toggle('on',!!s); clearTimeout(mt); if(ms) mt=setTimeout(function(){ msg.classList.remove('on'); },ms); }, ui:L,
-    lang:function(l){ if(l){ lang=l; S.step=-1; paint(); S.dirty=true; } return lang; }, tx:tx, state:state, dur:dur, cfg:function(){ return C; },
+    lang:function(l){ if(l){ lang=l; S.step=-1; paint(); S.dirty=true; if(!card.hidden&&S.p>=100){ hideNext(); S.done=false; finish(false,true); } } return lang; }, tx:tx, state:state, dur:dur, cfg:function(){ return C; },
     revealed:function(){ var p=S.p, f=function(o){ return p>=num(o.showPct,o.startPct); }; return {steps:C.steps.filter(function(s){ return p>=s.at; }),pins:C.pins.filter(f),routes:C.routes.filter(f),territories:C.territories.filter(f)}; },
     setConfig:function(c){ C=norm(c); S.p=0; S.step=S.phase=-1; S.done=false; S.playing=false; hideNext(); segs(); size(); tick(); return api; }, setProjector:function(f){ proj=f; S.dirty=true; return api; }, setLandClip:function(f){ land=f; S.dirty=true; return api; },
     env:env, redraw:function(){ S.dirty=true; tick(); return api; },
