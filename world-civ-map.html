@@ -2616,14 +2616,14 @@ function buildPins(){
 }
 
 /* ── 도식(핀·라벨·화살표)을 화면 크기로 유지: 장면 확대(viewBox)에 맞춰 반대 스케일 ── */
-var curK = 1, mapEl = document.getElementById('map');
+var curK = 1, mapEl = document.getElementById('map'), fsK = 0;   /* fsK: 가로 전체화면 확대 때만 쓰는 기호 배율(0 = 안 씀) */
 function layoutSymbols(k){
   curK = k;
-  var kk = Math.max(k, 0.5);
-  if (mapEl){ mapEl.style.setProperty('--k', k.toFixed(4)); mapEl.style.setProperty('--kk', kk.toFixed(4)); mapEl.classList.toggle('zoomed', k < 0.9); }
+  var kk = fsK || Math.max(k, 0.5), lk = fsK || 1;
+  if (mapEl){ mapEl.style.setProperty('--k', (fsK || k).toFixed(4)); mapEl.style.setProperty('--kk', kk.toFixed(4)); mapEl.classList.toggle('zoomed', k < 0.9); }
   $$('#map .pin').forEach(function(pg){
     var m = pg._meta; if (!m) return;
-    var c = m.c, lx = c[0] + m.ldx, ly = c[1] + m.ldy, r = 15 * kk;
+    var c = m.c, lx = c[0] + m.ldx * lk, ly = c[1] + m.ldy * lk, r = 15 * kk;
     var hit = pg.querySelector('.hit'); hit.setAttribute('cx', c[0]); hit.setAttribute('cy', c[1]); hit.setAttribute('r', 46 * kk);
     var ld = pg.querySelector('.leader'); ld.setAttribute('x1', c[0]); ld.setAttribute('y1', c[1]); ld.setAttribute('x2', lx); ld.setAttribute('y2', ly);
     ld.style.strokeWidth = (1.8 * kk).toFixed(2) + 'px'; ld.style.strokeDasharray = (4 * kk).toFixed(1) + ' ' + (4 * kk).toFixed(1);
@@ -2632,6 +2632,39 @@ function layoutSymbols(k){
     var num = pg.querySelector('.pnum'); num.setAttribute('x', c[0]); num.setAttribute('y', c[1] + 7.8 * kk); num.style.fontSize = (25 * kk).toFixed(2) + 'px';
     var lbl = pg.querySelector('.plbl'); lbl.setAttribute('x', lx); lbl.setAttribute('y', ly); lbl.style.fontSize = (26 * kk).toFixed(2) + 'px'; lbl.style.strokeWidth = (6 * kk).toFixed(2) + 'px';
   });
+}
+
+/* ── [2026-12-30] 가로 전체화면 확대: 장면에 나오는 핀·이름·경로·영토가 화면의 약 80%(75~85%)를 채우는 시야를 구한다 ──
+   W·H = 화면 크기, foot = 아래쪽 자막 자리(px). null 이면 원래 시야를 쓴다. 글씨·핀은 화면 크기를 지킨다 */
+function sceneK(){ var S = SCENES[Math.max(0, cur)]; return (S && S.vb ? S.vb[2] : 1000) / 1000; }
+function fsFrame(W, H, foot){
+  fsK = 0;
+  if (!(W > H) || cur < 0 || !mapEl){ layoutSymbols(sceneK()); return null; }
+  var FILL = 0.8, vw = 1000, box = null, px = Math.max(15, Math.min(24, H / 24)), C = SCENES[cur]._civ;
+  for (var n = 0; n < 6; n++){
+    fsK = px / 26 * vw / W; layoutSymbols(sceneK());
+    var a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+    $$('#map .arrows.on .arw, #map .arrows.on .albl, #map .pin.on .dot, #map .pin.on .plbl, #map .riverlab.on').concat(FKEYS.filter(function(k){ return C.vis[k] && C.labs[k]; }).map(function(k){ return document.getElementById('tl-' + k); })).forEach(function(e){
+      var r; try { r = e.getBBox(); } catch (x) { return; }
+      if (!r.width && !r.height) return;
+      a = Math.min(a, r.x); b = Math.min(b, r.y); c = Math.max(c, r.x + r.width); d = Math.max(d, r.y + r.height);
+    });
+    /* 영토는 장면이 바뀌는 동안 모양이 변하므로 화면이 아니라 원래 자료에서 잰다 */
+    FKEYS.forEach(function(k){ if (C.vis[k]) C.terr[k].forEach(function(v, j){ if (j % 2){ b = Math.min(b, v); d = Math.max(d, v); } else { a = Math.min(a, v); c = Math.max(c, v); } }); });
+    if (c < a){ fsK = 0; layoutSymbols(sceneK()); return null; }
+    box = [a, b, c - a, d - b];
+    vw = Math.max(box[2], box[3] * W / H) / FILL;
+  }
+  var vh = vw * H / W, u = vw / W, free = (H - foot) * u, y = free >= box[3] ? box[1] - (free - box[3]) / 2 : box[1] + box[3] - free;
+  $$('#map marker[id^="ah-"]').forEach(function(m){ m.setAttribute('markerWidth', (22 * fsK).toFixed(2)); m.setAttribute('markerHeight', (22 * fsK).toFixed(2)); });
+  mapEl.setAttribute('data-fill', (Math.max(box[2] / vw, box[3] / vh)).toFixed(3));
+  return [box[0] + box[2] / 2 - vw / 2, y, vw, vh].map(function(v){ return +v.toFixed(1); });
+}
+function fsFrameOff(){
+  if (!fsK) return;
+  fsK = 0; mapEl.removeAttribute('data-fill');
+  $$('#map marker[id^="ah-"]').forEach(function(m){ m.setAttribute('markerWidth', 22); m.setAttribute('markerHeight', 22); });
+  layoutSymbols(sceneK());
 }
 
 /* ── 흐름 칩 · 장면 버튼 ── */
@@ -3278,6 +3311,7 @@ function toggleWide(){
 $$('.step').forEach(function(b){ b.addEventListener('click', function(){ setScene(+b.getAttribute('data-era')); }); });
 $$('#flow .f').forEach(function(b){ b.addEventListener('click', function(){ setScene(+b.getAttribute('data-fi')); }); });
 document.addEventListener('keydown', function(ev){
+  if (ev.defaultPrevented) return;   /* 연출 재생 막대의 ←→ 는 장면을 넘기지 않는다 */
   var tag = (document.activeElement && document.activeElement.tagName) || '';
   if (ev.key === 'ArrowRight' && tag !== 'INPUT'){ setScene(cur + 1); }
   else if (ev.key === 'ArrowLeft' && tag !== 'INPUT'){ setScene(cur - 1); }
@@ -3335,7 +3369,7 @@ function refreshAllContent(){
   try { wideRender(); } catch (e) {}
   try { layoutSymbols((SCENES[Math.max(0, cur)] && SCENES[Math.max(0, cur)].vb ? SCENES[Math.max(0, cur)].vb[2] : 1000) / 1000); } catch (e) {}
 }
-window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; },
+window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; }, fsFrame: fsFrame, fsFrameOff: fsFrameOff,
   scene: function(i, langCode){ return mergedScene(i, langCode); },
   ui: function(k, langCode){ return uiText(k, langCode); },
   state: function(){ return { ui:I18N.ui, cap:I18N.cap, cap2:I18N.cap2 }; },
@@ -5410,7 +5444,8 @@ ready(function(){
   function syncFsBase(){
     if (!isFs()) return;
     var i = ROME.cur(); var S = SCENES[i]; if (!S) return;
-    var vb = (S.vb || [0, 0, 860, 620]).join(' ');
+    var fr = null; try { fr = ROME.fsFrame(VW(), VH(), 18 + capRoom() + 6); } catch (e) {}
+    var vb = (fr || S.vb || [0, 0, 860, 620]).join(' ');
     if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
     /* map-ux fit 이 반응하지 않으면(적용값과 같음) 공백 하나로 재트리거 */
     setTimeout(function(){
@@ -5419,6 +5454,7 @@ ready(function(){
     }, 60);
   }
   function syncInlineBase(){
+    try { ROME.fsFrameOff(); } catch (e) {}
     var i = ROME.cur(); var S = SCENES[i]; if (!S) return;
     var vb = (S.vb || [0, 0, 860, 620]).join(' ');
     if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
@@ -5480,7 +5516,8 @@ ready(function(){
     if (root.classList.contains('ux-idle') && Date.now() - lastAct < idleLimit()) root.classList.remove('ux-idle');
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
 
-  window.addEventListener('resize', function(){ syncFlowMode(); scheduleLayout(); setTimeout(layoutPanels, 260); });
+  window.addEventListener('resize', function(){ syncFlowMode(); scheduleLayout(); setTimeout(layoutPanels, 260); if (isFs()){ clearTimeout(syncT); syncT = setTimeout(syncFsBase, 280); } });
+  document.addEventListener('rome:scene', function(){ if (isFs()) syncFsBase(); });
   if (window.visualViewport && window.visualViewport.addEventListener){
     window.visualViewport.addEventListener('resize', function(){ scheduleLayout(); setTimeout(layoutPanels, 80); });
   }
@@ -6311,6 +6348,8 @@ ready(function(){
   }
   /* #gvCap-in-map 여백 실측: 기본(지도 프레임 안쪽 하단)은 CSS 기본값 left 8 / right 46(온도계 게이지 줄 비움) / bottom 8,
      가로 회전(#landWrap)·전체 화면(#mapbox=화면 전체)에서는 하단 독·범례·워터마크·우측 사이드바를 실측해 그 위로 비켜 앉는다 */
+  /* 전체화면 자막 두 줄(보조 자막이 켜지면 네 줄) 자리 — 자막 위치는 assets/map-ux.css 가 맨 아래 18px 로 고정한다 */
+  function capRoom(){ return captionOn ? ((gvCapSub && !gvCapSub.hidden) ? 76 : 44) : 0; }
   function syncCapFit(){
     if (!gvCapEl || !gvCapHost) return;
     var l = 8, r = 46, b = 8;
@@ -8644,5 +8683,227 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 </script>
 
 <script src="assets/page-i18n.js?v=1.0"></script>
+<!-- fx-scenes:start -->
+<style id="fx-scenes-css">
+/* ═══ 2026-12-30 연출(fx-modules v1.0.1) 연결부 화면 규칙 ═══ */
+/* 전체 화면으로 열린 연출: 조작 바·자막을 화면 맨 아래에 고정 */
+.ufx-lay.ufx-full .utg-bar{ bottom:calc(18px + env(safe-area-inset-bottom, 0px)); max-width:1000px; }
+.ufx-lay .utg-nar .utg-cap, .ufx-lay.utg-nar .utg-cap{ min-height:calc(4.5em + 3px); }
+/* 낮은 가로 화면: 바를 얇게 해 지도 무대가 화면 높이의 75~85%를 쓰게 한다 */
+.ufx-lay.fx-short .utg-bar{ max-width:none; left:max(12px, env(safe-area-inset-left, 0px)); right:max(12px, env(safe-area-inset-right, 0px)); padding:4px 8px 3px; gap:0 10px; }
+.ufx-lay.fx-short .utg-play{ width:38px; height:38px; }
+.ufx-lay.fx-short .utg-top{ font-size:12px; line-height:1.2; }
+.ufx-lay.fx-short .utg-track{ height:22px; }
+.ufx-lay.fx-short .utg-s{ top:8px; }
+.ufx-lay.fx-short .utg-k{ top:3px; }
+.ufx-lay.fx-short .utg-q button{ min-height:32px; padding:0 10px; font-size:12px; }
+.ufx-lay.fx-short .utg-cap{ min-height:1.35em; padding:0 2px 1px; font-size:12.5px; line-height:1.35; text-align:center; }
+/* PC 전체화면: 위에 붙던 조작 독이 자막 비켜 앉기(공용 --fscap)로 화면 밖으로 밀리던 것 → 다른 화면처럼 아래에 붙인다. 좁은 창에서 잘리던 연표도 세로로 편다 */
+@media (min-width:960px){
+  html.ux-fs:not(.ux-land) #dock{ position:fixed; left:0; right:0; bottom:0; top:auto; }
+  html.ux-fs .summary#timelinePanel{ flex-direction:column; align-items:stretch; gap:6px; margin:0; }
+  html.ux-fs .summary#timelinePanel > *{ flex:0 0 auto; }
+}
+/* 낮은 가로 전체화면: 장면 칩은 연표 창과 겹치는 기능이라 접고, 독이 숨으면 범례는 자막 바로 위로 내려온다 */
+@media (max-height:520px) and (orientation:landscape){ html.ux-fs.gv2 #dock #steps{ display:none !important; } }
+html.ux-fs.ux-land.gv2 #dock #steps{ display:none !important; }
+html.ux-fs.gv2.ux-idle:not(.cap-off) body #legend:not([style*="top"]){ bottom:calc(6px + env(safe-area-inset-bottom, 0px)) !important; }
+.fx-note{ position:absolute; z-index:6; left:14px; bottom:calc(var(--fx-pad, 120px) + 4px); max-width:calc(100% - 28px); color:#cfc7b6; font:500 11px/1.4 Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; text-shadow:0 1px 3px #000; pointer-events:none; word-break:keep-all; }
+</style>
+<script src="assets/fx-modules/timeline-gate.js?v=1.0.1" defer></script>
+<script src="assets/fx-modules/fx-core.js?v=1.0.1" defer></script>
+<script src="assets/fx-modules/fx-attach-map.js?v=1.0.1" defer></script>
+<script id="fx-scenes-js">
+/* ═══ 2026-12-30 8장면 연출 연결 (assets/fx-modules v1.0.1 · attachMap) ═══
+   · 자막·연도·지명은 이 페이지의 DATA 와 assets/i18n/world-civ.json 을 그대로 읽는다 (새로 쓴 글은 단계 이름 W 와 해안선 안내뿐)
+   · 영토는 장면 지도의 영토 도형을 경위도로 되돌려 쓴다. 강줄기는 worldciv-geo.js 의 강 중심선을 줄인 것
+   · 음성 해설(이어 듣기)이나 자동 넘김 중에는 연출을 열지 않아 해설이 끊기지 않는다 */
+(function(){
+'use strict';
+var doc = document, root = doc.documentElement, LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
+var LS_Q = 'usannote_fx_quality_v1', LS_TUT = 'usannote_map_tut_v1';
+var R = {nile:[[33.19,0.43],[32.83,1.41],[32.1,1.65],[32.28,2.25],[31.34,2.2],[31.41,2.99],[32.02,3.59],[31.51,4.34],[31.79,5.61],[30.54,7.51],[30.19,8.99],[30.49,9.53],[31.46,9.35],[32.27,10.12],[32.81,13.02],[32.18,14.65],[32.55,16.18],[33.62,16.79],[33.97,18.02],[33.09,19.53],[31.45,18.04],[30.77,18.17],[30.48,18.86],[30.34,20.79],[32.94,23.31],[32.93,24.69],[32.48,25.55],[32.76,26.11],[32.02,26.18],[30.85,27.46],[31.3,29.84],[30.37,31.46]],euphrates:[[41.45,40.18],[40.16,39.9],[40.1,39.56],[39.45,39.7],[38.36,39.4],[38.81,38.88],[38.37,38.54],[39.26,38.15],[38.87,37.65],[37.85,37.3],[38.29,36.53],[38.09,36.05],[39.8,35.73],[41.11,34.37],[41.78,34.52],[42.34,34.35],[42.93,33.53],[44.07,33.14],[44.68,31.52],[46.51,30.88],[47.45,31.02],[48.53,29.96]],tigris:[[39.17,38.42],[39.98,38.38],[40.26,37.84],[41.76,37.76],[41.85,37.43],[42.35,37.24],[42.5,36.85],[42.89,36.71],[42.75,36.51],[43.3,36.14],[43.27,35.41],[43.83,34.22],[44.44,33.95],[44.38,33.3],[45.53,32.53],[46.1,32.66],[46.66,32.48],[46.72,32.13],[47.43,31.38],[47.54,30.87],[48.53,29.96]],indus:[[79.73,32.44],[77.56,34.11],[76.32,34.67],[75.84,35.34],[74.72,35.84],[74.4,35.42],[73.31,35.54],[72.89,35.03],[72.83,34.17],[72.02,33.75],[70.9,31.71],[70.66,29.06],[68.92,27.98],[68.93,27.71],[68.35,27.62],[67.91,26.97],[68.37,25.14],[67.53,24.06]],chenab:[[77.44,32.29],[76.44,32.77],[76.04,33.33],[74.82,33.19],[74.72,32.87],[72.36,31.49],[70.64,29.04]],sutlej:[[81.2,30.85],[78.7,31.85],[77.16,31.24],[76.4,31.43],[76.47,30.97],[74.84,31.16],[73.84,30.36],[71.98,29.49],[71.02,29.37]],huanghe:[[96.16,35.13],[97.99,35.08],[99.31,33.75],[100.77,33.93],[102.39,33.41],[102.17,33.95],[100.34,34.83],[100.3,35.77],[100.84,36.14],[103.12,35.78],[104.03,36.08],[104.71,36.61],[104.31,37.17],[105.89,37.6],[106.86,39.01],[106.71,40.04],[107.76,40.86],[111.4,40.05],[110.5,38.17],[110.79,37.66],[110.37,37.02],[110.41,34.59],[111.9,35.1],[114.71,34.91],[117.24,37.03],[119.03,37.8]],wei:[[104.06,34.99],[104.44,35.11],[104.89,34.76],[108.28,34.2],[109.33,34.55],[110.29,34.62]]};
+var COL = { meso:'#f3b83f', egypt:'#2fd6b0', indus:'#49b6ff', china:'#ff6f61', hittite:'#b892ff', phoenicia:'#e58fc0' };
+var AT = { ur:[46.10,30.96], uruk:[45.64,31.32], babylon:[44.42,32.54], mari:[40.89,34.55], giza:[31.13,29.98], thebes:[32.64,25.72],
+  harappa:[72.87,30.63], mohenjo:[68.14,27.33], lothal:[72.25,22.52], yinxu:[114.31,36.12], haojing:[108.75,34.20], hattusa:[34.62,40.02], byblos:[35.65,34.12] };
+/* 단계 이름 5개국어 */
+var W = {
+  irrig:['강과 관개','River & irrigation','川と灌漑','河流與灌溉','河流与灌溉'], city:['도시국가','City-states','都市国家','城市國家','城市国家'],
+  cune:['쐐기문자','Cuneiform','楔形文字','楔形文字','楔形文字'], sum:['정리','Summary','まとめ','總結','总结'],
+  expand:['영토 확장','Expansion','領土拡大','領土擴張','领土扩张'], code:['함무라비 법전','Code of Hammurabi','ハンムラビ法典','漢摩拉比法典','汉谟拉比法典'],
+  start:['시작','Beginning','始まり','起點','起点'], flood:['나일강의 범람','Nile flood','ナイル川の氾濫','尼羅河氾濫','尼罗河泛滥'],
+  pyr:['피라미드','Pyramids','ピラミッド','金字塔','金字塔'], temple:['신전과 문자','Temples & writing','神殿と文字','神廟與文字','神庙与文字'],
+  plan:['계획도시','Planned cities','計画都市','計畫城市','规划城市'], drain:['하수도','Drains','下水道','下水道','下水道'],
+  sea:['바다 교역','Sea trade','海上交易','海上貿易','海上贸易'], oracle:['갑골문자','Oracle bones','甲骨文字','甲骨文','甲骨文'],
+  bronze:['청동기','Bronze','青銅器','青銅器','青铜器'], feud:['봉건제','Feudalism','封建制','封建制','封建制'],
+  iron:['철기','Iron','鉄器','鐵器','铁器'], alpha:['표음문자','Alphabet','表音文字','拼音文字','表音文字'],
+  trade:['교역로','Trade routes','交易路','貿易路線','贸易路线'],
+  coast:['해안선과 강줄기는 오늘날 모습이에요','Coastlines and rivers are shown as they are today','海岸線と川筋は現在の姿です','海岸線與河道為今日的樣貌','海岸线与河道为今日的样貌']
+};
+function w(k){ var o = {}; LANGS.forEach(function(l, i){ o[l] = W[k][i]; }); return o; }
+/* 페이지 글 읽기: 한국어는 바로, 나머지는 번역 묶음이 오면 같은 객체에 채운다 */
+var REG = [], packs = null, packsP = null;
+function clean(s){ return String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim(); }
+function put(o, get, l, src){ try { var v = clean(get(src)); if (v) o[l] = v; } catch (e) {} }
+function koSrc(){ return { scenes: window.ROME.SCENES.map(function(S){ return { title:S.title, exam:S.exam, year:S.year, tagYear:S.tagYear, points:S.points, pins:S.pins, table:S._civ && S._civ.table }; }) }; }
+function tr(get){ var o = {}; put(o, get, 'ko', koSrc()); REG.push([o, get]); if (packs) fill([[o, get]]); return o; }
+function fill(list){ LANGS.slice(1).forEach(function(l){ if (packs[l]) list.forEach(function(r){ put(r[0], r[1], l, packs[l]); }); }); }
+function loadPacks(){ return packsP || (packsP = fetch('assets/i18n/world-civ.json').then(function(r){ if (!r.ok) throw new Error('i18n ' + r.status); return r.json(); }).then(function(d){ packs = d; fill(REG); return d; }).catch(function(){ packsP = null; return null; })); }
+function S(i, f){ return tr(function(d){ return d.scenes[i][f]; }); }
+function P(i, j){ return tr(function(d){ return d.scenes[i].points[j]; }); }
+function N(i, j, f){ return tr(function(d){ return d.scenes[i].pins[j][f]; }); }
+function row(j, name){ return tr(function(d){ var r = d.scenes[7].table.rows[j]; return name ? r.name : r.name + ' — ' + r.c.join(' · '); }); }
+function arrow(ko){ var o = { ko:ko }; REG.push([o, function(d){ return d.arrowLabels[ko]; }]); if (packs) fill([REG[REG.length - 1]]); return o; }
+/* 지도 도형(1000×520) → 경위도 */
+function terr(i, f){ var a = window.ROME.SCENES[i]._civ.terr[f], o = []; for (var k = 0; k < a.length; k += 2) o.push([+(46.1 + (a[k] - 394.9) / 6.8).toFixed(2), +(30.96 - (a[k + 1] - 215.7) / 7.44).toFixed(2)]); return o; }
+function T(i, f, a, b, o){ var t = { startPct:a, endPct:b, coords:terr(i, f), color:COL[f], opacity:.34 }; for (var k in o) t[k] = o[k]; return t; }
+function pin(at, i, j, f, icon, o){ var p = { startPct:at, coord:AT[o && o.at], label:N(i, j, 'short'), sub:N(i, j, 'yearTxt'), icon:icon || 'city', color:COL[f] }; for (var k in o) if (k !== 'at') p[k] = o[k]; return p; }
+function river(name, a, b, wd, n, col){ return { module:'civilization', type:'river', startPct:a, endPct:b, coords:R[name], width:wd, count:n, color:col || '#8fd36a' }; }
+function town(at, a, b, n, r, col, o){ var t = { module:'civilization', type:'settlement', startPct:a, endPct:b, coords:[AT[at]], count:n, radius:r, color:col || '#c97a4e' }; for (var k in o) t[k] = o[k]; return t; }
+function ripple(at, a, b, r, col, n){ return { module:'diffusion', type:'ripple', startPct:a, endPct:b, coords:[AT[at]], radius:r, count:n || 3, color:col }; }
+function build3(model, at, a, b, size, o){ var t = { module:'civilization', type:'monument', model:model, startPct:a, endPct:b, coords:[AT[at]], size:size }; for (var k in o) t[k] = o[k]; return t; }
+function step(at, text, date){ return { atPct:at, text:text, date:date || '' }; }
+function stage(b, ground, rivers, cam, camP){ return { camP:camP, bounds:b, ground:ground, snow:false, rivers:rivers.map(function(r){ return { coords:R[r[0]], width:r[1] }; }), camera:cam, sky:[{ atPct:0, preset:'dawn' }, { atPct:30, preset:'day' }] }; }
+var DUR = { std:26, full:34 };
+
+var BUILD = [
+/* 1 4대 문명 시작 */
+function(){ return { stage: stage([22, 14, 124, 46], 'earth', [['nile', .5], ['euphrates', .45], ['tigris', .45], ['indus', .5], ['huanghe', .5]],
+    [{ atPct:0, center:[72, 32], zoom:1, yaw:-4, pitch:44 }, { atPct:22, center:[50, 31], zoom:1.35, yaw:-6, pitch:40 }, { atPct:46, center:[42, 29], zoom:1.35, yaw:-2, pitch:40 }, { atPct:54, center:[66, 29], zoom:1.35, yaw:4, pitch:40 }, { atPct:66, center:[68, 29], zoom:1.35, yaw:4, pitch:40 }, { atPct:76, center:[100, 34], zoom:1.35, yaw:6, pitch:40 }, { atPct:88, center:[100, 34], zoom:1.35, yaw:6, pitch:40 }, { atPct:100, center:[72, 32], zoom:1, yaw:0, pitch:46 }],
+    [{ atPct:0, center:[48, 27], zoom:1, yaw:-4, pitch:68 }, { atPct:22, center:[42, 28], zoom:1.3, yaw:-4, pitch:68 }, { atPct:46, center:[38, 27], zoom:1.3, yaw:0, pitch:68 }, { atPct:54, center:[66, 27], zoom:1.3, yaw:2, pitch:68 }, { atPct:66, center:[68, 27], zoom:1.3, yaw:2, pitch:68 }, { atPct:76, center:[104, 28], zoom:1.3, yaw:4, pitch:68 }, { atPct:88, center:[104, 28], zoom:1.3, yaw:4, pitch:68 }, { atPct:100, center:[73, 15], zoom:.86, yaw:0, pitch:68 }]),
+  phases: [['meso', 25], ['egypt', 48], ['indus', 70], ['china', 100]].map(function(q, i){ return { endPct:q[1], name:row(i, true), color:COL[q[0]] }; }),
+  steps: [step(0, S(0, 'title'), S(0, 'year')), step(7, N(0, 0, 'exam'), N(0, 0, 'yearTxt')), step(26, N(0, 1, 'exam'), N(0, 1, 'yearTxt')), step(49, N(0, 2, 'exam'), N(0, 2, 'yearTxt')), step(71, N(0, 3, 'exam'), N(0, 3, 'yearTxt')), step(91, S(0, 'exam'), S(0, 'tagYear'))],
+  territories: [T(0, 'meso', 5, 20), T(0, 'egypt', 26, 40), T(0, 'indus', 49, 62), T(0, 'china', 71, 84)],
+  pins: [pin(8, 0, 0, 'meso', 'city', { at:'ur', side:'bottom' }), pin(28, 0, 1, 'egypt', 'city', { at:'giza', side:'left' }), pin(51, 0, 2, 'indus', 'city', { at:'mohenjo' }), pin(73, 0, 3, 'china', 'city', { at:'yinxu', side:'bottom' })],
+  effects: [river('euphrates', 1, 17, 1.6, 8), river('tigris', 2, 18, 1.6, 6), river('nile', 25, 40, 1.6, 12), river('indus', 48, 62, 1.8, 10), river('huanghe', 70, 85, 1.8, 12)] }; },
+/* 2 수메르 */
+function(){ return { stage: stage([40.5, 28.8, 50.5, 35.2], 'desert', [['euphrates', 1], ['tigris', 1]],
+    [{ atPct:0, center:[45.3, 32], zoom:1, yaw:-10, pitch:42 }, { atPct:45, center:[45.7, 31.4], zoom:1.7, yaw:2, pitch:32 }, { atPct:78, center:[45.9, 31.2], zoom:1.8, yaw:14, pitch:30 }, { atPct:100, center:[45.3, 32], zoom:1.05, yaw:6, pitch:42 }]),
+  phases: [{ endPct:24, name:w('irrig') }, { endPct:54, name:w('city') }, { endPct:82, name:w('cune') }, { endPct:100, name:w('sum') }],
+  steps: [step(0, S(1, 'title'), S(1, 'year')), step(24, P(1, 0), S(1, 'year')), step(40, N(1, 0, 'exam'), N(1, 0, 'yearTxt')), step(56, N(1, 1, 'exam'), N(1, 1, 'yearTxt')), step(70, P(1, 1), S(1, 'year')), step(86, P(1, 2), S(1, 'tagYear'))],
+  pins: [pin(26, 1, 1, 'meso', 'city', { at:'uruk', side:'left' }), pin(40, 1, 0, 'meso', 'city', { at:'ur', side:'right' })],
+  effects: [river('euphrates', 0, 30, 6, 26), river('tigris', 3, 32, 6, 26), town('uruk', 24, 52, 46, 6, '#d08a55'), town('ur', 38, 62, 34, 5, '#c97a4e', { keep:3 }), build3('ziggurat', 'ur', 40, 68, 1.15), ripple('uruk', 56, 86, 22, '#7fc4ff', 4)] }; },
+/* 3 바빌로니아 */
+function(){ return { stage: stage([37.5, 28.8, 50.5, 37.4], 'desert', [['euphrates', .9], ['tigris', .9]],
+    [{ atPct:0, center:[44.2, 33], zoom:1, yaw:8, pitch:44 }, { atPct:36, center:[42.4, 33.8], zoom:1.35, yaw:-4, pitch:38 }, { atPct:68, center:[44.4, 32.6], zoom:1.8, yaw:-12, pitch:30 }, { atPct:100, center:[44.2, 33], zoom:1, yaw:0, pitch:46 }]),
+  phases: [{ endPct:20, name:w('start') }, { endPct:52, name:w('expand') }, { endPct:84, name:w('code') }, { endPct:100, name:w('sum') }],
+  steps: [step(0, S(2, 'title'), S(2, 'year')), step(20, P(2, 2), S(2, 'year')), step(38, N(2, 1, 'exam'), N(2, 1, 'yearTxt')), step(54, P(2, 0), N(2, 0, 'yearTxt')), step(70, P(2, 1), N(2, 0, 'yearTxt')), step(87, S(2, 'exam'), S(2, 'tagYear'))],
+  territories: [T(2, 'meso', 18, 52, { origin:AT.babylon })],
+  pins: [pin(4, 2, 0, 'meso', 'fort', { at:'babylon', sub:'' }), pin(38, 2, 1, 'meso', 'city', { at:'mari', side:'left' })],
+  effects: [town('babylon', 2, 34, 60, 6, '#d08a55'), town('mari', 36, 52, 24, 3.6, '#c97a4e'), ripple('babylon', 54, 88, 34, '#ffd76a', 4)] }; },
+/* 4 이집트 */
+function(){ return { stage: stage([25, 23, 37.5, 32.2], 'desert', [['nile', 1]],
+    [{ atPct:0, center:[31.3, 27.8], zoom:1, yaw:-8, pitch:44 }, { atPct:34, center:[31.2, 29.6], zoom:1.8, yaw:-16, pitch:27 }, { atPct:58, center:[31.2, 29.6], zoom:1.9, yaw:6, pitch:25 }, { atPct:78, center:[32.3, 26.2], zoom:1.7, yaw:10, pitch:32 }, { atPct:100, center:[31.3, 27.8], zoom:1, yaw:0, pitch:46 }]),
+  phases: [{ endPct:28, name:w('flood') }, { endPct:62, name:w('pyr') }, { endPct:86, name:w('temple') }, { endPct:100, name:w('sum') }],
+  steps: [step(0, S(3, 'title'), S(3, 'year')), step(10, P(3, 0), S(3, 'year')), step(30, N(3, 0, 'exam'), N(3, 0, 'yearTxt')), step(48, P(3, 1), N(3, 0, 'yearTxt')), step(64, N(3, 1, 'exam'), N(3, 1, 'yearTxt')), step(88, S(3, 'exam'), S(3, 'tagYear'))],
+  territories: [T(3, 'egypt', 6, 40, { opacity:.22, origin:[31.2, 29.9] })],
+  pins: [pin(30, 3, 0, 'egypt', 'star', { at:'giza', side:'left' }), pin(64, 3, 1, 'egypt', 'city', { at:'thebes' })],
+  effects: [river('nile', 0, 34, 6, 40), build3('pyramid', 'giza', 30, 62, .95, { count:3, direction:0 }), town('thebes', 64, 84, 46, 5, '#d9a066')] }; },
+/* 5 인더스 */
+function(){ return { stage: stage([61, 20.5, 79, 34.2], 'steppe', [['indus', 1], ['chenab', .6], ['sutlej', .6]],
+    [{ atPct:0, center:[70, 27.6], zoom:1, yaw:8, pitch:44 }, { atPct:26, center:[72, 30.2], zoom:1.7, yaw:-6, pitch:32 }, { atPct:50, center:[68.8, 27.6], zoom:1.8, yaw:8, pitch:30 }, { atPct:72, center:[69.5, 23.6], zoom:1.5, yaw:-6, pitch:36 }, { atPct:100, center:[70, 27.6], zoom:1, yaw:0, pitch:46 }]),
+  phases: [{ endPct:34, name:w('plan') }, { endPct:58, name:w('drain') }, { endPct:84, name:w('sea') }, { endPct:100, name:w('sum') }],
+  steps: [step(0, S(4, 'title'), S(4, 'year')), step(14, N(4, 0, 'exam'), N(4, 0, 'yearTxt')), step(26, P(4, 0), S(4, 'year')), step(38, N(4, 1, 'exam'), N(4, 1, 'yearTxt')), step(60, N(4, 2, 'exam'), N(4, 2, 'yearTxt')), step(87, S(4, 'exam'), S(4, 'tagYear'))],
+  territories: [T(4, 'indus', 4, 44, { opacity:.22 })],
+  pins: [pin(14, 4, 0, 'indus', 'city', { at:'harappa' }), pin(38, 4, 1, 'indus', 'city', { at:'mohenjo', side:'left' }), pin(60, 4, 2, 'indus', 'ship', { at:'lothal' })],
+  routes: [{ startPct:64, endPct:84, coords:[[72.1, 21.8], [70.6, 20.9], [68.2, 21.9], [65.6, 23.9], [62.2, 24.6]], color:'#ffd76a', style:'sea', width:3.4 }],
+  effects: [river('indus', 0, 32, 5, 30), town('harappa', 12, 34, 50, 5, '#c8794f'), town('mohenjo', 34, 56, 60, 5.6, '#d08a55'), town('lothal', 58, 72, 26, 3.6, '#c97a4e')] }; },
+/* 6 황하 문명 */
+function(){ return { stage: stage([102, 30, 121, 41.5], 'steppe', [['huanghe', 1], ['wei', .7]],
+    [{ atPct:0, center:[111.6, 36], zoom:1, yaw:-8, pitch:44 }, { atPct:28, center:[113.6, 36], zoom:1.8, yaw:4, pitch:31 }, { atPct:52, center:[113.6, 36], zoom:1.7, yaw:14, pitch:31 }, { atPct:72, center:[109.8, 34.6], zoom:1.6, yaw:-4, pitch:34 }, { atPct:100, center:[111.6, 36], zoom:1, yaw:0, pitch:46 }]),
+  phases: [{ endPct:38, name:w('oracle') }, { endPct:58, name:w('bronze') }, { endPct:86, name:w('feud') }, { endPct:100, name:w('sum') }],
+  steps: [step(0, S(5, 'title'), S(5, 'year')), step(16, N(5, 0, 'exam'), N(5, 0, 'yearTxt')), step(28, P(5, 0), N(5, 0, 'yearTxt')), step(42, P(5, 1), S(5, 'year')), step(60, N(5, 1, 'exam'), N(5, 1, 'yearTxt')), step(88, S(5, 'exam'), S(5, 'tagYear'))],
+  territories: [T(5, 'china', 60, 86, { origin:AT.haojing, opacity:.28 })],
+  pins: [pin(16, 5, 0, 'china', 'city', { at:'yinxu' }), pin(60, 5, 1, 'china', 'fort', { at:'haojing', side:'bottom' })],
+  effects: [river('huanghe', 0, 30, 5, 34), town('yinxu', 14, 40, 60, 5.6, '#b8704a'), ripple('yinxu', 40, 60, 16, '#ffb45a', 3), town('haojing', 58, 76, 46, 5, '#c97a4e')] }; },
+/* 7 철기 전파 */
+function(){ return { stage: stage([14, 13, 116, 52], 'earth', [['nile', .4], ['euphrates', .4], ['tigris', .4], ['indus', .4]],
+    [{ atPct:0, center:[62, 34], zoom:1, yaw:-4, pitch:46 }, { atPct:22, center:[40, 36], zoom:1.9, yaw:-6, pitch:36 }, { atPct:46, center:[32, 35.4], zoom:1.9, yaw:6, pitch:36 }, { atPct:68, center:[64, 33], zoom:1.05, yaw:0, pitch:44 }, { atPct:100, center:[65, 34], zoom:1, yaw:0, pitch:48 }],
+    [{ atPct:0, center:[42, 32], zoom:1.3, yaw:-4, pitch:68 }, { atPct:22, center:[39, 35], zoom:1.9, yaw:-6, pitch:68 }, { atPct:46, center:[33, 34], zoom:1.9, yaw:6, pitch:68 }, { atPct:64, center:[56, 28], zoom:1.25, yaw:0, pitch:68 }, { atPct:84, center:[76, 25], zoom:1.1, yaw:0, pitch:68 }, { atPct:100, center:[68, 17], zoom:.9, yaw:0, pitch:68 }]),
+  phases: [{ endPct:32, name:w('iron'), color:COL.hittite }, { endPct:58, name:w('alpha'), color:COL.phoenicia }, { endPct:88, name:w('trade'), color:COL.indus }, { endPct:100, name:w('sum'), color:COL.china }],
+  steps: [step(0, S(6, 'title'), S(6, 'year')), step(8, N(6, 0, 'exam'), N(6, 0, 'yearTxt')), step(34, N(6, 1, 'exam'), N(6, 1, 'yearTxt')), step(60, P(6, 2), S(6, 'tagYear')), step(90, S(6, 'exam'), S(6, 'tagYear'))],
+  territories: [T(6, 'hittite', 6, 20), T(6, 'phoenicia', 33, 42, { opacity:.45 }), T(6, 'meso', 24, 34, { opacity:.2 }), T(6, 'egypt', 60, 70, { opacity:.2 }), T(6, 'indus', 64, 74, { opacity:.2 }), T(6, 'china', 74, 86, { opacity:.2 })],
+  pins: [pin(8, 6, 0, 'hittite', 'city', { at:'hattusa', side:'top' }), pin(34, 6, 1, 'phoenicia', 'ship', { at:'byblos', side:'bottom' })],
+  routes: [{ startPct:16, endPct:32, coords:[[36.25, 38.78], [40.75, 37.13], [43.64, 33.59]], color:COL.hittite, label:arrow('철기 기술'), width:4 },
+    { startPct:40, endPct:56, coords:[[35.25, 34.59], [30.32, 35.9], [24.04, 37.38]], color:COL.phoenicia, label:arrow('표음문자'), width:4, style:'sea' },
+    { startPct:60, endPct:78, coords:[[48.85, 29.6], [56.6, 25.2], [59.5, 24.8], [66.6, 24.2]], color:COL.indus, label:arrow('바다 교역로'), width:3.6, style:'sea' },
+    { startPct:66, endPct:88, coords:[[48.06, 37.59], [74.6, 45.9], [98, 40.38]], color:COL.china, label:arrow('초원길'), width:3.6 }],
+  effects: [ripple('hattusa', 8, 34, 16, COL.hittite, 3), ripple('byblos', 34, 58, 16, COL.phoenicia, 3)] }; },
+/* 8 비교 정리 */
+function(){ var c = ['meso', 'egypt', 'indus', 'china']; return { stage: stage([22, 14, 124, 46], 'earth', [['nile', .5], ['euphrates', .45], ['tigris', .45], ['indus', .5], ['huanghe', .5]],
+    [{ atPct:0, center:[72, 31], zoom:.86, yaw:-4, pitch:48 }, { atPct:100, center:[72, 31], zoom:.9, yaw:4, pitch:46 }],
+    [{ atPct:0, center:[42, 28], zoom:1.2, yaw:-3, pitch:68 }, { atPct:46, center:[42, 27], zoom:1.2, yaw:0, pitch:68 }, { atPct:56, center:[68, 27], zoom:1.2, yaw:0, pitch:68 }, { atPct:68, center:[70, 27], zoom:1.2, yaw:0, pitch:68 }, { atPct:78, center:[104, 28], zoom:1.2, yaw:2, pitch:68 }, { atPct:88, center:[104, 28], zoom:1.2, yaw:2, pitch:68 }, { atPct:100, center:[73, 15], zoom:.86, yaw:0, pitch:68 }]),
+  phases: c.map(function(f, i){ return { endPct:[27, 50, 73, 100][i], name:row(i, true), color:COL[f] }; }),
+  steps: [step(0, S(7, 'title'), S(7, 'tagYear')), step(7, row(0), S(7, 'tagYear')), step(28, row(1), S(7, 'tagYear')), step(51, row(2), S(7, 'tagYear')), step(73, row(3), S(7, 'tagYear')), step(92, S(7, 'exam'), S(7, 'tagYear'))],
+  territories: c.map(function(f, i){ var a = [6, 28, 51, 73][i]; return T(7, f, a, a + 14, { opacity:.44 }); }),
+  pins: c.map(function(f, i){ return { startPct:[7, 29, 52, 74][i], coord:[[43.6, 33.4], [31.6, 27.2], [70.4, 28.4], [110.6, 35.6]][i], label:row(i, true), icon:'star', color:COL[f], side:['top', 'left', 'right', 'bottom'][i] }; }),
+  effects: [river('euphrates', 4, 22, 1.6, 8), river('tigris', 5, 22, 1.6, 6), river('nile', 28, 44, 1.6, 12), river('indus', 50, 66, 1.8, 10), river('huanghe', 72, 88, 1.8, 12)] }; }
+];
+
+var CACHE = {};
+/* 세로 화면에서는 넓은 무대를 따라가며 비추는 카메라(camP)를 쓴다 */
+function tall(){ return innerHeight > innerWidth && !(root.classList.contains('ux-fs') && root.classList.contains('ux-land')); }
+function config(i){ var k = i + (tall() ? 'p' : 'l'); if (CACHE[k]) return CACHE[k]; var c = BUILD[i](); if (tall() && c.stage.camP) c.stage.camera = c.stage.camP; c.duration = DUR; if (i < BUILD.length - 1) c.next = { scene:i + 1, label:S(i + 1, 'title'), delay:5 }; return (CACHE[k] = c); }
+function lang(){ return root.getAttribute('lang') || 'ko'; }
+/* 음성 해설·자동 넘김 중인가 */
+function listening(){ var a = doc.getElementById('docentAllBtn'), b = doc.getElementById('docentBtn'), u = doc.getElementById('docentAudio'), p = doc.getElementById('play'); return !!((a && a.getAttribute('aria-pressed') === 'true') || (b && b.getAttribute('data-state') === 'playing') || (u && u.getAttribute('src') && !u.paused && !u.ended) || (p && p.getAttribute('data-on') === 'true')); }
+
+var api = null, live = null;
+doc.addEventListener('keydown', function(e){ if (e.key === 'Escape' && api && doc.querySelector('.ufx-lay')) api.close(); });
+var opts = { scenes:{}, quality:'std' };
+try { if (localStorage.getItem(LS_Q) === 'full') opts.quality = 'full'; } catch (e) {}
+BUILD.forEach(function(_, i){ Object.defineProperty(opts.scenes, i, { enumerable:true, get:function(){
+  if (listening()) return null;
+  try { var c = config(i); if (lang() === 'ko' || packs){ if (!packs) loadPacks(); return c; } return loadPacks().then(function(){ return c; }); }
+  catch (e){ if (window.console) console.error('[fx-scenes]', e); return null; }
+} }); });
+
+/* 화면 모양에 맞춰 바 높이·지도 무대 비율을 잡는다 */
+function fit(fx, lay){
+  var H = lay.clientHeight, L = lay.clientWidth, bar = fx.gate.bar; if (!H || !bar) return;
+  lay.classList.toggle('fx-short', L > H && H <= 520);
+  var full = lay.classList.contains('ufx-full'), pad = bar.offsetHeight + (full ? 24 + (parseFloat(getComputedStyle(bar).bottom) || 18) - 18 : 18);
+  if (L > H) pad = Math.max(pad, H * .15);
+  fx.gate.pad = Math.round(pad); lay.style.setProperty('--fx-pad', Math.round(pad) + 'px');
+}
+/* 90° 돌린 가로 전체화면(#landWrap)에서는 연출도 함께 돌린다 */
+function seat(){
+  if (!live || !live.lay.parentNode || !live.lay.classList.contains('ufx-full')) return;   /* 이미 닫힌 연출은 되살리지 않는다 */
+  var wrap = root.classList.contains('ux-fs') && root.classList.contains('ux-land') ? doc.getElementById('landWrap') : null, home = wrap || doc.body;
+  if (live.lay.parentNode !== home){ home.appendChild(live.lay); live.fx.gate.redraw(); }
+}
+function hook(fx, lay){
+  live = { fx:fx, lay:lay }; root.classList.add('ufx-on');
+  var note = doc.createElement('div'); note.className = 'fx-note'; lay.appendChild(note);
+  function words(){ note.textContent = W.coast[Math.max(0, LANGS.indexOf(lang()))]; fx.lang(lang()); var b = lay.querySelector('.ufx-back'); if (b) b.textContent = fx.gate.ui().back; }
+  words(); live.words = words;
+  fx.on('resize', function(){ fit(fx, lay); });
+  fx.on('quality', function(q){
+    /* 3D 를 내려받는 동안 표준으로 돌아가면 바로 이어서 재생하고, 다시 풀 연출을 고르면 기다림 안내를 되살린다 */
+    var wait3d = q === 'full' && fx.state().busy; fx.gate.hold(wait3d); fx.gate.say(wait3d ? fx.gate.ui().load : '');
+    opts.quality = q; try { localStorage.setItem(LS_Q, q); } catch (e) {}
+  });
+  fit(fx, lay); fx.gate.redraw();
+  var d0 = fx.destroy; fx.destroy = function(){ d0(); if (live && live.fx === fx){ live = null; root.classList.remove('ufx-on'); } };
+}
+function start(){
+  var F = window.UsanFX; if (!F || !F.attachMap || !window.ROME || api) return;
+  var auto = F.auto;
+  F.auto = function(host, cfg, o){ return auto(host, cfg, o).then(function(fx){ if (host.classList && host.classList.contains('ufx-lay')) hook(fx, host); return fx; }); };
+  api = F.attachMap(opts);
+  try { new MutationObserver(function(m){ seat(); if (m.some(function(x){ return x.attributeName === 'lang'; }) && live){ live.words(); if (lang() !== 'ko' && !packs) loadPacks().then(function(){ if (live) live.fx.lang(lang()); }); } }).observe(root, { attributes:true, attributeFilter:['class', 'lang'] }); } catch (e) {}
+  try { new MutationObserver(function(){ setTimeout(seat, 0); }).observe(doc.body, { childList:true }); } catch (e) {}
+  window.USAN_FX_MAP = api;
+}
+/* 처음 온 사람은 사용 안내를 먼저 보고, 닫으면 연출이 시작된다 */
+function wait(n){
+  var t = doc.getElementById('gvTut'), seen = false; try { seen = localStorage.getItem(LS_TUT) != null; } catch (e) { seen = true; }
+  if ((t && !t.hidden) || (!seen && n < 20)) return setTimeout(function(){ wait(t && !t.hidden ? 0 : n + 1); }, 300);
+  start();
+}
+if (doc.readyState === 'complete') wait(0); else window.addEventListener('load', function(){ setTimeout(function(){ wait(0); }, 60); });
+})();
+</script>
+<!-- fx-scenes:end -->
 </body>
 </html>
