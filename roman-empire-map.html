@@ -2847,9 +2847,23 @@ function centerStep(i){
   var left = b.offsetLeft - (steps.clientWidth - b.offsetWidth) / 2;
   steps.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
 }
+/* [2026-12-30] 가로 전체화면: 장면 지역의 가로 폭이 화면의 80%(75~85%)를 채우도록 넓힌다. 핀은 위 10%·아래 자막 자리를 피해 모두 보이게 둔다.
+   세로 화면이면 원래 시야 그대로 */
+function fsFrame(S, W, H){
+  var vb = S.vb || [0, 0, 860, 620], FILL = .80;
+  if (!(W > H) || !W || !H) return vb.slice();
+  FILL = Math.max(.80, Math.min(.85, (vb[2] / vb[3]) / (W / H)));
+  var w = vb[2] / FILL, h = w * H / W, foot = Math.min(.24, 58 / H), a = 1e9, b = -1e9;
+  (S.pins || []).forEach(function(p){ var y = PROJ('med', p.ll[0], p.ll[1])[1]; a = Math.min(a, y); b = Math.max(b, y); });
+  if (b >= a){ var need = (b - a) / (1 - .10 - foot); if (need > h){ h = need; w = h * W / H; } }
+  var y0 = vb[1] + vb[3] / 2 - h / 2;
+  if (b >= a) y0 = Math.max(b - h * (1 - foot), Math.min(a - h * .10, y0));
+  return [vb[0] + vb[2] / 2 - w / 2, y0, w, h].map(function(v){ return +v.toFixed(1); });
+}
+window.__romeFsFrame = function(i){ var m = document.getElementById('mapbox'); return fsFrame(SCENES[i] || {}, m ? m.clientWidth : 0, m ? m.clientHeight : 0); };
 function setVB(target, animate){
   cancelAnimationFrame(vbAnim);
-  if (document.documentElement.classList.contains('ux-fs')){ curVB = target.slice(); $('#map').setAttribute('viewBox', curVB.join(' ')); return; }
+  if (document.documentElement.classList.contains('ux-fs')){ curVB = cur >= 0 ? window.__romeFsFrame(cur) : target.slice(); $('#map').setAttribute('viewBox', curVB.join(' ')); return; }
   if (!animate){ curVB = target.slice(); $('#map').setAttribute('viewBox', curVB.join(' ')); return; }
   var from = curVB.slice(), to = target.slice(), t0 = performance.now(), dur = 640;
   var fx = from[0] + from[2] / 2, fy = from[1] + from[3] / 2, tx = to[0] + to[2] / 2, ty = to[1] + to[3] / 2;
@@ -5503,7 +5517,7 @@ ready(function(){
   function syncFsBase(){
     if (!isFs()) return;
     var i = ROME.cur(); var S = SCENES[i]; if (!S) return;
-    var vb = (S.vb || [0, 0, 860, 620]).join(' ');
+    var vb = window.__romeFsFrame(i).join(' ');
     if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
     /* map-ux fit 이 반응하지 않으면(적용값과 같음) 공백 하나로 재트리거 */
     setTimeout(function(){
@@ -5573,7 +5587,7 @@ ready(function(){
     if (root.classList.contains('ux-idle') && Date.now() - lastAct < idleLimit()) root.classList.remove('ux-idle');
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
 
-  window.addEventListener('resize', function(){ syncFlowMode(); scheduleLayout(); setTimeout(layoutPanels, 260); });
+  window.addEventListener('resize', function(){ syncFlowMode(); scheduleLayout(); setTimeout(layoutPanels, 260); if (isFs()){ clearTimeout(syncT); syncT = setTimeout(syncFsBase, 180); } });
   if (window.visualViewport && window.visualViewport.addEventListener){
     window.visualViewport.addEventListener('resize', function(){ scheduleLayout(); setTimeout(layoutPanels, 80); });
   }
@@ -7986,8 +8000,16 @@ function sceneTarget(i){
   var dv=Math.cos(hv*RAD)+FT*Math.sin(hv*RAD);
   var dh=Math.cos(hh*RAD)+(FT/aspect)*Math.sin(hh*RAD);
   var dist;
+  /* [2026-12-30] 가로 전체화면: 장면 지역의 가로 폭이 화면의 80%(75~85%)를 채우도록 지구본에 다가간다. 핀이 위·아래로 벗어나면 핀 쪽으로 중심을 옮긴다 */
+  var wideFs=root.classList.contains('ux-fs') && aspect>1.15;
   if(hv>=70) dist=4.4;
+  else if(wideFs) dist=clamp(Math.cos(hh*RAD)+(FT/aspect)*Math.sin(hh*RAD)/0.80, 1.28, 4.4);
   else dist=clamp(Math.max(dv,dh)*1.05, 1.55, 4.4);
+  if(wideFs && (S.pins||[]).length){
+    /* 위 여백은 얇게, 아래는 자막 자리만큼 두고, 장면 중심에서 가장 가까운 위도를 고른다 */
+    var fit=function(d){ for(var q=0;q<=40;q++){ for(var sg=1;sg>=-1;sg-=2){ var lt=lat+sg*q*0.35; if(S.pins.every(function(p){ var r=prProbe(p.ll[0],p.ll[1],lon,lt,d,aspect); return r.front && Math.abs(r.nx)<=0.9 && r.ny<=0.92 && r.ny>=-0.76; })) return lt; } } return null; };
+    for(var e=0;e<=120;e++){ var ft=fit(dist+e*0.01); if(ft!==null) return {lon:lon, lat:ft, dist:dist+e*0.01}; }
+  }
   /* 반구 자동 포커스: 장면의 모든 핀이 화면 안에 들어오도록 — 부족하면 조금씩 줌아웃,
      그래도 안 되면 핀들의 평균 방향으로 반구를 돌린다 (핀은 반대편 반구에서 숨겨지지 않음) */
   var pins=S.pins||[];
@@ -8269,9 +8291,13 @@ function boot(){
       new MutationObserver(function(){ updateAria(); if(state.mode==='3d'){ buildOverlay(ROME.cur()); state.dirty=true; } }).observe(root,{attributes:true, attributeFilter:['lang']});
     }catch(e){}
   }
+  /* [2026-12-30] 전체화면 진입·종료나 가로↔세로 전환 때 이전 화면비로 맞춘 거리가 남아 지구본이 작아지던 문제 — 새 화면비로 다시 맞춘다 */
+  var fitSig='';
   function onResize(){
     var changed=resizeCanvas();
+    var sig=(root.classList.contains('ux-fs')?'f':'i')+(state.W>state.H?'w':'t'), refit=sig!==fitSig; fitSig=sig;
     if(state.mode!=='3d') return;
+    if(refit) focusScene(state.cur, true);
     if(!changed) return;                       /* 같은 크기 — 중복 렌더 없음 */
     layoutOverlay();
     state.dirty=true;
@@ -9315,7 +9341,7 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   var doc = document, root = doc.documentElement;
   var mapbox = doc.getElementById('mapbox');
   if (!mapbox) return;
-  var EXCLUDE = '.pin, .hit, .relic, .vz-card, button, a, input, select, textarea, [role="button"], [role="slider"], .gpin, .gpin-lbl, .globe-overlay, #viewSwitch, .zoom-gauge, .eraTag, .wm, .globe-status, .gold-pop, .sel-pop, .ux-pop, .hyb-rs';
+  var EXCLUDE = '.pin, .hit, .relic, .vz-card, button, a, input, select, textarea, [role="button"], [role="slider"], .gpin, .gpin-lbl, .globe-overlay, #viewSwitch, .zoom-gauge, .eraTag, .wm, .globe-status, .gold-pop, .sel-pop, .ux-pop, .ufx-lay, .hyb-rs';
   var POPS = ['opPop', 'langPop', 'layoutPop', 'selPop', 'hybSet'];
   function inFs(){ return root.classList.contains('ux-fs') || !!doc.fullscreenElement; }
   function isShown(el){
@@ -9592,6 +9618,242 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
     if (inCardText(e.target)){ e.preventDefault(); e.stopPropagation(); }
   }, true);
   doc.addEventListener('selectstart', function(e){ if (inCardText(e.target)) e.preventDefault(); }, true);
+})();
+</script>
+<style id="fx-rome-css">
+/* ═══ 2026-12-30 장면 연출(assets/fx-modules v1.0.1) — 페이지 쪽 맞춤. 모듈 파일은 고치지 않는다 ═══ */
+/* 전체 화면 연출: 자막이 든 재생 바도 지도 자막과 같은 자리에 고정 */
+.ufx-lay.ufx-full .utg-bar{ bottom:calc(18px + env(safe-area-inset-bottom, 0px)); left:max(12px, env(safe-area-inset-left, 0px)); right:max(12px, env(safe-area-inset-right, 0px)); }
+/* 자막 글이 1~3줄로 바뀌어도 바 높이가 흔들리지 않게 */
+.ufx-lay .utg-cap{ min-height:3em; }
+.ufx-lay.ufx-full.utg-nar .utg-cap{ min-height:4.5em; }
+.ufx-lay:not(.utg-nar) .utg-ph{ flex:0 0 auto; }
+.ufx-lay:not(.utg-nar) .utg-date{ min-width:0; }
+/* 좁은 화면: 긴 지명(콘스탄티노폴리스·영어·일본어)이 잘리지 않게, 지도 칸 안에서는 그림을 덜 가리게 */
+.ufx-lay.utg-nar .utg-ph{ white-space:normal; overflow:visible; font-size:12px; line-height:1.2; }
+.ufx-lay.utg-nar .utg-top{ gap:6px; align-items:center; }
+.ufx-lay.utg-nar .utg-pct{ font-size:12px; }
+.ufx-lay.utg-nar .utg-q button{ padding:0 7px; font-size:11.5px; }
+.ufx-lay.utg-nar:not(.ufx-full) .utg-bar{ padding:4px 8px 5px; bottom:6px; }
+.ufx-lay.utg-nar:not(.ufx-full) .utg-cap{ font-size:12px; line-height:1.38; min-height:2.76em; padding:0 2px; text-wrap:wrap; }
+@media (max-height:480px){ .ufx-lay .utg-cap, .ufx-lay.utg-nar .utg-cap{ min-height:3em; font-size:13px; line-height:1.42; } }
+.ufx-lay.ufx-full .ufx-back{ left:max(12px, env(safe-area-inset-left, 0px)); }
+/* 가로로 돌려 보는 화면(ux-land): 연출도 지도와 같은 방향으로 */
+html.ux-fs.ux-land .ufx-lay.ufx-full{ inset:auto; left:0; top:0; width:var(--ux-vh, 100dvh); height:var(--ux-vw, 100dvw); transform-origin:0 0; transform:translateX(var(--ux-vw, 100dvw)) rotate(90deg); }
+html.ux-fs.ux-land.land-ccw .ufx-lay.ufx-full{ transform:translateY(var(--ux-vh, 100dvh)) rotate(-90deg); }
+</style>
+<script src="assets/fx-modules/timeline-gate.js?v=1.0.1"></script>
+<script src="assets/fx-modules/fx-core.js?v=1.0.1"></script>
+<script src="assets/fx-modules/fx-attach-map.js?v=1.0.1"></script>
+<script id="fx-rome-js">
+/* ═══ 로마 제국 10장면 연출 연결 (UsanFX.attachMap) ═══
+   · 글(날짜·인물·설명·지명·다음 장면)은 이 페이지의 검수된 장면 자료와 5개국어 번역을 그대로 읽는다. 새로 지어 쓴 문장은 없다
+   · 땅은 SVG 지도의 지역 도형을 경위도로 되돌려 쓰므로 지도와 같은 경계·같은 색이다
+   · 핀 5개 = 5단계. 한 단계 18%, 마지막 10%는 전체 지도로 물러난다
+   · 군대·배·건물의 수와 자리는 알아보기 쉽게 그린 모식이다 */
+(function(){
+'use strict';
+var R = window.ROME, F = window.UsanFX, doc = document, root = doc.documentElement;
+if (!R || !F || !F.attachMap) return;
+var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], SC = R.SCENES, W = 18;
+var COL = { rom:'#e2604f', enemy:'#2a9fc2', ally:'#fdba74', brk:'#a78bfa', east:'#d9b544', west:'#e2604f', tribe:'#8a9bb5', amber:'#f59e0b', occ:'#c98a6a' };
+var RED = '#ff7a66', BLUE = '#5cc4e6', GOLD = '#ffd76a', TAN = '#e0b070', STEEL = '#b9c7dc', VIO = '#b79bff';
+var PH = ['#2fd6b0', '#e3b85c', '#f08a4b', '#ff6f61', '#b79bff'];
+
+/* ── 글: 언어별로 그때그때 읽는다(번역 꾸러미가 늦게 와도 따라간다) ── */
+var memo = {};
+function scene(i, l){
+  var k = i + l; if (memo[k]) return memo[k];
+  var S = R.scene(i, l) || SC[i];
+  if (l === 'ko' || S.title !== SC[i].title) memo[k] = S;
+  return S;
+}
+function T(fn){ var o = {}; LANGS.forEach(function(l){ Object.defineProperty(o, l, { enumerable:true, get:function(){ return fn(l) || ''; } }); }); return o; }
+function sent(t){
+  t = String(t || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  return t.replace(/([가-힣][.!?])\s+/g, '$1\u0001').replace(/([^\s.]{2,}[.!?]["”’)]?)\s+(?=["“‘(]?[A-Z])/g, '$1\u0001')
+    .replace(/([。！？][」』”’）]?)(?=[^」』”’）])/g, '$1\u0001').split('\u0001').map(function(x){ return x.trim(); }).filter(Boolean);
+}
+function bare(t){ return String(t || '').replace(/\s*[(（][^)）]*[)）]/g, '').replace(/\s+/g, ' ').trim(); }
+function place(t){ return bare(String(t || '').split(/\s*—\s*/)[0]); }
+
+/* ── 땅: SVG 지역 도형 → 경위도 고리 ── */
+var geo = {};
+function region(k){
+  if (geo[k]) return geo[k];
+  var e = doc.querySelector('#map .terr[data-region="' + k + '"]'), out = [];
+  if (e) (e.getAttribute('d') || '').split('Z').forEach(function(q){
+    var P = q.replace(/^\s*M/, '').split('L').map(function(v){ var a = v.trim().split(/[\s,]+/); return [+a[0], +a[1]]; }).filter(function(a){ return isFinite(a[0]) && isFinite(a[1]); });
+    if (P.length < 4) return;
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, L = null, K = [];
+    P.forEach(function(a){ x0 = Math.min(x0, a[0]); x1 = Math.max(x1, a[0]); y0 = Math.min(y0, a[1]); y1 = Math.max(y1, a[1]); });
+    if ((x1 - x0) * (y1 - y0) < 9) return;
+    P.forEach(function(a){ if (!L || Math.hypot(a[0] - L[0], a[1] - L[1]) > 1.6) { K.push(L = a); } });
+    if (K.length > 3) out.push(K.map(function(a){ return [+(a[0] * 61 / 860 - 11).toFixed(3), +(58 - a[1] * 34 / 620).toFixed(3)]; }));
+  });
+  return geo[k] = out;
+}
+function land(keys, color, a, b, o){
+  var r = []; keys.split(' ').forEach(function(k){ r = r.concat(region(k)); });
+  var t = { coords:r, color:COL[color] || color, startPct:a, endPct:b, opacity:.46, clipLand:false }; for (var k in o || {}) t[k] = o[k];
+  return t;
+}
+function still(keys, color, o){ var q = o || {}; if (q.opacity == null) q.opacity = .42; q.mode = 'fade'; return land(keys, color, -2, -1, q); }
+
+/* ── 연출 블록 ── */
+function at(k, f){ return +((k * W) + f * W).toFixed(2); }
+function mk(module, type, k, a, b, coords, o){ var e = { module:module, type:type, startPct:at(k, a), endPct:at(k, b), coords:coords }; for (var q in o || {}) e[q] = o[q]; return e; }
+function gone(e, k, f){ e.untilPct = at(k, f); return e; }
+function army(k, a, b, c, color, o){ return mk('field', 'army', k, a, b, c, Object.assign({ color:color, unit:'sword', count:90, depth:7, size:.5, hold:true }, o || {})); }
+function horse(k, a, b, c, color, o){ return mk('field', 'charge', k, a, b, c, Object.assign({ color:color, count:46, size:.5, hold:true }, o || {})); }
+function fleet(k, a, b, c, color, o){ return mk('naval', 'fleet', k, a, b, c, Object.assign({ color:color, ship:'galley', count:8, size:.36, formation:'line', hold:true }, o || {})); }
+function fire(k, a, b, c, o){ return mk('nature', 'fire', k, a, b, c, Object.assign({ count:9, radius:1.8, intensity:.8 }, o || {})); }
+function ring(k, a, b, c, color, o){ return mk('diffusion', 'ripple', k, a, b, c, Object.assign({ color:color, radius:11, count:3, period:4 }, o || {})); }
+function mon(k, a, b, c, model, o){ return mk('civilization', 'monument', k, a, b, c, Object.assign({ model:model, size:.8 }, o || {})); }
+function town(k, a, b, c, o){ return mk('civilization', 'settlement', k, a, b, c, Object.assign({ count:26, radius:3.4, size:.7 }, o || {})); }
+function walk(k, a, b, c, o){ return mk('diffusion', 'procession', k, a, b, c, Object.assign({ count:12, figure:'horse', size:.9 }, o || {})); }
+function flow(k, a, b, pairs, o){ return mk('diffusion', 'flow', k, a, b, [], Object.assign({ pairs:pairs, count:8 }, o || {})); }
+/* 두 군대가 [x,y] 에서 맞붙는다. d=[dx,dy] 는 a 쪽이 오는 방향, lose = 무너지는 쪽 */
+function clash(k, p, d, ca, cb, lose, o){
+  o = o || {}; var A = [[p[0] - d[0], p[1] - d[1]], [p[0] - d[0] * .16, p[1] - d[1] * .16]], B = [[p[0] + d[0], p[1] + d[1]], [p[0] + d[0] * .16, p[1] + d[1] * .16]], m = at(k, .5), z = at(k, .72);
+  var fa = [p[0] - d[0] * 1.7, p[1] - d[1] * 1.7], fb = [p[0] + d[0] * 1.7, p[1] + d[1] * 1.7], until = at(k, 1.08);
+  return [army(k, .06, .5, A, ca, Object.assign({ clashPct:m, untilPct:until, losses:lose === 'a' ? .5 : .08 }, lose === 'a' ? { breakPct:z, fleeTo:fa } : {}, o.a || {})),
+    army(k, .06, .5, B, cb, Object.assign({ clashPct:m, untilPct:until, losses:lose === 'b' ? .5 : .08 }, lose === 'b' ? { breakPct:z, fleeTo:fb } : {}, o.b || {}))];
+}
+
+/* ── 장면 하나의 뼈대: 핀·자막·카메라는 자료에서, 연출만 장면마다 다르게 ── */
+function make(i, b, zoom, icons, d){
+  var look = d.look || {};
+  var S = SC[i], pins = [], steps = [], phases = [], cam = [], mid = [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2];
+  cam.push({ atPct:0, center:mid, zoom:1.02, yaw:-5, pitch:46 });
+  S.pins.forEach(function(p, k){
+    var c = p.ll, z = zoom[k] || 2, q = function(l){ return (scene(i, l).pins || [])[k] || p; };
+    phases.push({ endPct:k === 4 ? 100 : at(k + 1, 0), color:PH[k], name:T(function(l){ return place(q(l).name); }) });
+    pins.push({ startPct:at(k, .05), coord:c, label:T(function(l){ return q(l).short; }), color:COL[p.color] || COL.rom, icon:icons[k] || 'city', side:p.la === 'end' ? 'left' : 'right' });
+    steps.push({ atPct:at(k, 0), date:T(function(l){ return q(l).yearTxt; }), text:T(function(l){ return bare(q(l).people); }) });
+    [0, 1].forEach(function(n){ if (sent(p.exam).length > n) steps.push({ atPct:at(k, n ? .64 : .26), date:T(function(l){ return q(l).yearTxt; }), text:T(function(l){ var s = sent(q(l).exam); return s[Math.min(n, s.length - 1)]; }) }); });
+    c = look[k] || c;
+    cam.push({ atPct:at(k, .2), center:c, zoom:z, yaw:k % 2 ? 9 : -9, pitch:34 }, { atPct:at(k, .84), center:c, zoom:z * 1.12, yaw:k % 2 ? 2 : -2, pitch:30 });
+  });
+  cam.push({ atPct:98, center:mid, zoom:1.02, yaw:0, pitch:48 });
+  var cfg = { title:T(function(l){ return scene(i, l).title; }), duration:{ std:64, full:70 }, phases:phases, steps:steps, pins:pins,
+    stage:{ bounds:b, ground:'grass', relief:.4, sea:.12, sky:[{ atPct:0, preset:'day' }, { atPct:100, preset:d.sky || 'day' }], camera:cam },
+    routes:d.routes || [], territories:d.lands || [], effects:[].concat.apply([], d.fx) };
+  if (i + 1 < SC.length) cfg.next = { label:T(function(l){ return scene(i + 1, l).title; }), delay:7 };
+  return cfg;
+}
+function route(k, a, b, coords, color, o){ var r = { startPct:at(k, a), endPct:at(k, b), coords:coords, color:color, width:3.4 }; for (var q in o || {}) r[q] = o[q]; return r; }
+/* 지도에 이미 그려진 이동 경로를 그대로 쓴다 */
+function arrow(i, n){ return SC[i].arrows[n].ll; }
+
+var ALL = [-11, 24, 50, 58];
+var BUILD = [
+/* 1 공화정과 반도 통일 */ function(){ return make(0, [3.5, 35.4, 24.8, 47.3], [2.5, 3, 2.7, 2.6, 2], ['city', 'battle', 'battle', 'battle', 'fort'], {
+  lands:[still('sicily sardinia corsica africa', 'enemy'), land('italia', 'rom', 2, 88, { origin:[12.5, 41.9] })],
+  routes:[route(2, .02, .5, [[10.6, 45.2], [11.6, 43.9], [12.9, 42.7]], TAN, { untilPct:at(3, .1) }), route(4, .02, .44, [[12.6, 41.8], [14.4, 41], [16.9, 40.6]], RED), route(4, .5, .86, [[15.2, 40], [15.9, 39], [15.6, 38.3]], RED)],
+  fx:[[mon(0, .1, .6, [12.5, 41.9], 'temple', { size:.62 }), ring(0, .3, 1, [12.5, 41.9], GOLD)],
+    [mon(1, .02, .2, [10.62, 43.02], 'wall', { size:.5, coords:[[10.2, 42.86], [10.25, 43.3], [10.75, 43.42], [11.1, 43.12], [10.95, 42.76]], untilPct:at(2, .05) }), army(1, .08, .6, [[12.1, 42.05], [11.25, 42.55]], RED, { untilPct:at(2, .05) }), mk('field', 'volley', 1, .5, .78, [[11.4, 42.5], [10.7, 42.95]], { count:160, kind:'arrow' }), gone(fire(1, .66, 1, [10.7, 43.05], { radius:1.4 }), 2, .05)],
+    clash(2, [13.05, 42.75], [.35, -1.05], TAN, RED, 'b', { a:{ unit:'spear', coords:[[11.4, 44.1], [12.3, 43.3], [12.95, 42.9]] } }), [gone(fire(2, .74, 1, [12.5, 41.95], { radius:1.5 }), 3, .1)],
+    clash(3, [12.9, 43.55], [-.3, -.95], RED, BLUE, 'b', { a:{ count:110 }, b:{ count:120, unit:'spear' } }),
+    [army(4, .05, .5, [[14.6, 41.1], [16.7, 40.6]], RED, { count:80 }), fleet(4, .5, .9, [[15.1, 39.6], [15.35, 38.6]], RED, { count:5, size:.32 }), ring(4, .7, 1.2, [12.5, 41.9], GOLD, { radius:20 })]] }); },
+/* 2 포에니 전쟁 */ function(){ return make(1, [-8.8, 32.5, 21.8, 49.5], [2.6, 2.3, 3, 2.7, 3], ['ship', 'battle', 'battle', 'battle', 'fort'], { sky:'dusk', look:{ 0:[13.7, 38.1] },
+  lands:[still('italia', 'rom'), still('sardinia corsica', 'enemy', { untilPct:at(3, .6) }), still('sicily', 'enemy', { untilPct:at(0, .8) }), still('africa', 'enemy', { untilPct:at(4, .7) }), land('sicily', 'rom', at(0, .66), at(0, .95), { origin:[15.5, 38.2] }), land('numidia', 'ally', at(3, .7), at(3, 1), { origin:[8, 35.7] }), land('sardinia corsica', 'rom', at(3, .6), at(3, .95)), land('africa', 'rom', at(4, .62), at(4, .95), { origin:[10.3, 36.85] }), land('hispania lusitania italia_n baleares', 'rom', at(4, .8), 99, { origin:[3, 40] })],
+  routes:[route(1, 0, .62, arrow(1, 0), COL.amber), route(1, .62, .98, arrow(1, 1), COL.amber), route(3, 0, .4, [[13.4, 37.6], [11.8, 37.6], [10.4, 37], [9.2, 36.1]], RED, { style:'sea' })],
+  fx:[[fleet(0, .05, .5, [[10.6, 38.7], [11.5, 38.45]], BLUE, { id:'c0', count:6, losses:.6, lossFromPct:at(0, .5), lossMode:'sink', untilPct:at(1, .1) }), fleet(0, .05, .5, [[13.5, 39.3], [12.35, 38.75]], RED, { id:'r1', count:6, clashPct:at(0, .5), untilPct:at(1, .1) }), mk('field', 'volley', 0, .42, .74, [[12.5, 38.35], [11.7, 38.4]], { count:120, kind:'javelin' })],
+    [walk(1, .02, .9, arrow(1, 0).concat(arrow(1, 1).slice(1, 3)), { count:16, color:BLUE, untilPct:at(2, .1) }), army(1, .1, .95, [[4.6, 44.5], [6.2, 45.3], [8, 45.2]], BLUE, { count:70, unit:'spear', size:.42, untilPct:at(2, .1) })],
+    [army(2, .02, .46, [[15.2, 41.75], [15.75, 41.42]], RED, { count:170, depth:10, size:.36, clashPct:at(2, .4), losses:.7, untilPct:at(3, .05) }), army(2, .02, .46, [[16.65, 40.8], [16.2, 41.08]], BLUE, { count:80, size:.36, unit:'spear', bend:[.42, -.34], clashPct:at(2, .4), losses:.1, untilPct:at(3, .05) }), horse(2, .3, .84, [[16.2, 40.6], [15.3, 40.8], [14.8, 41.3], [15.3, 41.55]], GOLD, { formation:'line', depth:3, count:30, size:.36, untilPct:at(3, .05) }), horse(2, .3, .84, [[16.95, 41.0], [16.3, 41.45], [15.8, 41.75], [15.45, 41.75]], GOLD, { formation:'line', depth:3, count:30, size:.36, untilPct:at(3, .05) })],
+    [fleet(3, 0, .34, [[13.2, 37.4], [11.9, 37.7], [11, 37.4]], RED, { count:6, size:.32, formation:'column', untilPct:at(3, .7) })], clash(3, [8.8, 35.5], [-.95, -.35], RED, BLUE, 'b', { a:{ count:110 }, b:{ count:110, unit:'spear' } }),
+    [mon(4, .02, .16, [10.3, 36.85], 'wall', { size:.55, coords:[[9.7, 36.95], [9.75, 36.45], [10.3, 36.3], [10.75, 36.5]] }), army(4, .06, .6, [[8.3, 36.1], [9.4, 36.6]], RED, { count:110 }), fire(4, .45, 1, [10.25, 36.8], { count:14, radius:2.4, intensity:1.1 })]] }); },
+/* 3 카이사르 */ function(){ return make(2, [-6.8, 30, 37.8, 55], [3, 3.2, 3, 3, 3], ['fort', 'battle', 'battle', 'battle', 'star'], { sky:'dusk',
+  lands:[still('hispania lusitania italia_n italia sicily sardinia corsica baleares dalmacia achaea crete anatolia cyprus syria africa cyrenaica', 'rom'), still('thracia armenia mauretania numidia', 'ally'), still('parthia mesopotamia', 'enemy'), land('gallia_n gallia_s belgica', 'rom', at(0, .1), at(0, .98), { origin:[4.9, 43.8] }), land('aegyptus', 'ally', at(2, .8), at(3, .3), { origin:[30, 31.2] })],
+  routes:[route(1, .3, .8, arrow(2, 0), RED), route(2, .02, .4, arrow(2, 1), RED), route(2, .72, 1, arrow(2, 2), BLUE), route(3, 0, .42, arrow(2, 3), RED)],
+  fx:[[mon(0, .02, .3, [4.5, 47.54], 'wall', { size:.5, coords:[[3.1, 47.5], [3.5, 48.4], [4.6, 48.7], [5.7, 48.3], [6, 47.4], [5.4, 46.6], [4.3, 46.4], [3.4, 46.8], [3.1, 47.5]], untilPct:at(1, .1) }), town(0, 0, .1, [4.5, 47.54], { count:14, radius:2, color:'#7f8f62', untilPct:at(1, .1) }), army(0, .1, .5, [[4.2, 44.4], [4.4, 45.7]], RED, { count:90, untilPct:at(1, .1) }), army(0, .4, .8, [[7.6, 49.3], [6.3, 48.6]], '#9fbf6a', { count:80, unit:'spear', losses:.5, breakPct:at(0, .84), fleeTo:[8.2, 50.2], untilPct:at(1, .1) }), mk('field', 'volley', 0, .5, .8, [[4.4, 46], [4.5, 47.4]], { count:140, kind:'arrow' })],
+    [army(1, .1, .95, [[11.6, 44.8], [12.35, 44.1], [12.5, 42.6]], RED, { count:90, formation:'column', size:.42, untilPct:at(2, .1) })],
+    clash(2, [22.5, 39.5], [1.35, .4], RED, BLUE, 'b', { a:{ count:80 }, b:{ count:120 } }), [fleet(2, .7, 1, [[24.4, 37.6], [27, 34.6], [29.2, 32.4]], BLUE, { count:4, size:.5, formation:'column', untilPct:at(3, .3) })],
+    [horse(3, .1, .55, [[34.4, 37.6], [35.5, 39.4]], RED, { clashPct:at(3, .5), untilPct:at(4, .1) }), army(3, .06, .5, [[36.7, 41.4], [36, 40.4]], VIO, { count:90, unit:'spear', clashPct:at(3, .5), losses:.5, breakPct:at(3, .62), fleeTo:[37.4, 42], untilPct:at(4, .1) })],
+    [mon(4, .02, .3, [12.5, 41.9], 'temple', { size:.8 }), ring(4, .5, 1.3, [12.5, 41.9], '#ff5a4a', { radius:16, intensity:1.2 })]] }); },
+/* 4 아우구스투스 */ function(){ return make(3, ALL, [4.4, 3.6, 3.8, 3.8, 3.6], ['ship', 'fort', 'star', 'battle', 'city'], {
+  lands:[still('hispania lusitania gallia_n gallia_s belgica italia_n italia sicily sardinia corsica baleares dalmacia achaea crete anatolia cyprus syria africa cyrenaica', 'rom'), still('thracia armenia', 'ally'), still('parthia mesopotamia', 'enemy'), still('mauretania numidia', 'ally', { untilPct:at(2, .7) }), still('aegyptus', 'ally', { untilPct:at(1, .7) }), land('aegyptus', 'rom', at(1, .6), at(1, .96), { origin:[29.9, 31.2] }), land('arabia', 'ally', at(1, .8), at(2, .3)), land('mauretania numidia', 'rom', at(2, .5), at(2, .95), { origin:[8, 35] }), land('raetia noricum pannonia moesia', 'rom', at(2, .5), at(3, .1), { origin:[13.5, 46] })],
+  routes:[route(1, 0, .42, arrow(3, 0), RED, { style:'sea' })],
+  fx:[[fleet(0, .04, .5, [[17.2, 38.6], [19, 38.75]], RED, { count:6, size:.32, untilPct:at(1, .1) }), fleet(0, .04, .5, [[20.55, 38.9], [19.75, 38.8]], VIO, { count:6, size:.32, losses:.6, lossFromPct:at(0, .5), lossMode:'sink', untilPct:at(1, .1) }), mk('field', 'volley', 0, .44, .8, [[19.1, 38.7], [20, 38.75]], { count:120, kind:'arrow' })],
+    [fleet(1, .02, .5, [[24.5, 34.5], [27.6, 32.6], [29.2, 31.9]], RED, { count:6, size:.32, formation:'column', untilPct:at(2, .1) }), mon(1, .05, .3, [29.9, 31.1], 'temple', { size:.45 }), ring(1, .55, 1, [29.9, 31.2], GOLD, { radius:8 })],
+    [mon(2, .02, .4, [12.5, 41.9], 'temple', { size:.62 }), ring(2, .4, 1.1, [12.5, 41.9], GOLD, { radius:20 })],
+    [army(3, .04, .5, [[6.2, 51.4], [8.1, 52.3]], RED, { count:110, formation:'column', size:.42, clashPct:at(3, .5), losses:.95, untilPct:at(4, .05) }), army(3, .2, .56, [[8.9, 54], [8.4, 52.9]], '#9fbf6a', { count:70, unit:'spear', size:.42, clashPct:at(3, .5), untilPct:at(4, .05) }), army(3, .2, .56, [[9.4, 50.8], [8.5, 51.8]], '#9fbf6a', { count:70, unit:'spear', size:.42, clashPct:at(3, .5), untilPct:at(4, .05) }), mk('field', 'volley', 3, .4, .8, [[8.4, 53.2], [8, 52.2]], { count:180, kind:'javelin' })],
+    [ring(4, .2, 1, [14.53, 40.93], STEEL, { radius:10 }), mk('civilization', 'citylights', 4, .45, 1.3, [[12.5, 41.9], [4.8, 45.8], [-3.7, 40.4], [10.3, 36.9], [23.7, 38], [27.3, 38], [36.2, 36.2], [29.9, 31.2]], { count:320, radius:3, links:true })]] }); },
+/* 5 최대 판도 */ function(){ return make(4, ALL, [3.4, 3.8, 3.8, 3.4, 3], ['star', 'fort', 'city', 'fort', 'star'], {
+  lands:[still('britannia hispania lusitania gallia_n gallia_s belgica raetia noricum italia_n italia sicily sardinia corsica baleares pannonia dalmacia moesia thracia achaea crete anatolia cyprus syria mauretania numidia africa cyrenaica aegyptus', 'rom'), still('parthia', 'enemy'), still('mesopotamia', 'enemy', { untilPct:at(3, .7) }), still('armenia', 'ally', { untilPct:at(3, .4) }), still('arabia', 'ally', { untilPct:at(2, .7) }), land('dacia', 'rom', at(1, .55), at(1, .98), { origin:[23.3, 45.6] }), land('arabia', 'rom', at(2, .4), at(2, .95), { origin:[35.45, 30.4] }), land('armenia', 'occ', at(3, .04), at(3, .4)), land('mesopotamia', 'occ', at(3, .3), at(4, .5), { origin:[39, 37] })],
+  routes:[route(1, 0, .4, arrow(4, 0), COL.amber), route(3, .04, .5, arrow(4, 1), COL.amber), route(4, .02, .5, arrow(4, 2), COL.amber)],
+  fx:[[mon(0, .02, .4, [12.5, 41.9], 'temple', { size:.62 }), ring(0, .3, 1, [12.5, 41.9], GOLD, { radius:14 })],
+    clash(1, [23.1, 45.5], [1.2, .85], RED, '#9fbf6a', 'b', { a:{ size:.42, count:110 }, b:{ size:.42, unit:'spear', count:80 } }), [gone(fire(1, .74, 1, [23.5, 45.8], { radius:1.3 }), 2, .05)],
+    [walk(2, .04, .8, [[36.6, 33.4], [36, 31.8], [35.5, 30.6]], { figure:'camel', count:9, size:.7, color:GOLD }), mon(2, .1, .5, [35.45, 30.3], 'temple', { size:.42 })],
+    [army(3, .06, .55, [[40.4, 36.4], [43, 34.8], [44.2, 33.7]], RED, { count:120, size:.42, untilPct:at(4, .1) }), horse(3, .06, .5, [[46.4, 32.3], [45, 33]], BLUE, { count:36, size:.42, formation:'line', breakPct:at(3, .62), fleeTo:[48, 34], untilPct:at(4, .1) }), gone(fire(3, .66, 1, [44.7, 33.1], { radius:1.3 }), 4, .1)],
+    [army(4, .04, .5, [[45, 32.4], [46.6, 31.4], [47.8, 30.4]], RED, { count:70, size:.42, formation:'column' }), mk('civilization', 'citylights', 4, .5, 1.3, [[12.5, 41.9], [-0.1, 51.5], [4.8, 45.8], [-6, 37.4], [10.3, 36.9], [22, 44.5], [27.3, 38], [36.2, 36.2], [35.5, 30.4], [29.9, 31.2]], { count:360, radius:3, links:true })]] }); },
+/* 6 3세기의 위기 */ function(){ return make(5, ALL, [2, 3.8, 3.8, 3.4, 2.4], ['star', 'battle', 'battle', 'fort', 'star'], { sky:'dusk',
+  lands:[still('britannia hispania lusitania gallia_n gallia_s belgica raetia noricum italia_n italia sicily sardinia corsica baleares pannonia dalmacia moesia thracia achaea crete anatolia cyprus syria arabia mauretania numidia africa cyrenaica aegyptus', 'rom'), still('dacia', 'rom', { untilPct:at(3, .8) }), still('parthia', 'enemy'), land('armenia mesopotamia', 'enemy', at(1, .6), at(2, .4), { origin:[46, 35] }), land('britannia hispania lusitania gallia_n gallia_s belgica', 'brk', at(2, .6), at(3, .2), { origin:[5, 48], opacity:.62, untilPct:at(3, .84) }), land('syria arabia aegyptus', 'brk', at(3, .02), at(3, .42), { origin:[38.3, 34.5], opacity:.62, untilPct:at(3, .84) })],
+  fx:[[mon(0, .02, .3, [12.5, 41.9], 'temple', { size:.5 }), mk('diffusion', 'spread', 0, .2, .95, [[12.5, 41.9], [-3.7, 40.4], [2.4, 48.8], [-0.1, 51.5], [10.3, 36.9], [23.7, 38], [27.3, 38], [36.2, 36.2], [29.9, 31.2]], { kind:'script', color:GOLD, radius:5, untilPct:at(1, .3) })],
+    clash(1, [26.5, 43.7], [-.25, -1.2], RED, STEEL, 'a', { a:{ size:.42 }, b:{ size:.42, unit:'spear', count:120 } }),
+    [army(2, .05, .5, [[36.6, 37], [38, 37.1]], RED, { size:.42, clashPct:at(2, .5), losses:.6, untilPct:at(3, .05) }), horse(2, .05, .54, [[42.6, 37.3], [39.6, 37.2]], BLUE, { size:.42, count:60, formation:'line', depth:4, untilPct:at(3, .05) }), horse(2, .3, .8, [[41.8, 38.9], [38.6, 38.5], [37.2, 37.8]], BLUE, { size:.42, count:36, untilPct:at(3, .05) })],
+    [mon(3, .02, .24, [38.27, 34.5], 'temple', { size:.42 }), army(3, .4, .78, [[35.2, 37], [36.6, 35.6], [37.6, 34.9]], RED, { size:.42, count:110 })],
+    [mk('diffusion', 'network', 4, .15, .85, [[29.92, 40.77], [20.1, 44.98], [9.19, 45.46], [6.64, 49.76]], { color:GOLD, color2:'#fff0c8', links:2 }), mon(4, .1, .6, [[29.92, 40.6], [19.7, 44.8], [9.19, 45.3], [6.64, 49.6]], 'temple', { size:.34 })]] }); },
+/* 7 콘스탄티누스 */ function(){ return make(6, [5, 33.7, 35, 50.4], [3, 2.8, 2.8, 3, 2.7], ['battle', 'city', 'star', 'fort', 'city'], {
+  lands:[still('britannia hispania lusitania gallia_n gallia_s belgica raetia noricum italia_n italia sicily sardinia corsica baleares pannonia dalmacia moesia thracia achaea crete anatolia cyprus syria arabia mauretania numidia africa cyrenaica aegyptus', 'rom')],
+  routes:[route(0, 0, .4, [[9.2, 45.3], [11.2, 43.9], [12.4, 42.5]], GOLD, { untilPct:at(1, .1) }), route(3, 0, .4, [[13.2, 41.6], [18, 40.6], [23, 40.7], [28.4, 41]], GOLD, { style:'road' })],
+  fx:[clash(0, [12.45, 42.25], [.45, -.9], GOLD, RED, 'b', { b:{ count:110 } }),
+    [mon(1, .02, .3, [9.19, 45.4], 'temple', { size:.6 }), mk('diffusion', 'spread', 1, .3, 1, [[9.19, 45.46], [12.5, 41.9], [6.6, 49.7], [20.1, 45], [22.9, 40.6], [10.3, 36.9], [28.98, 41], [23.7, 38]], { kind:'faith', radius:5, untilPct:at(2, .4) })],
+    [walk(2, .02, .7, [[23.9, 38.6], [26, 39.4], [28.2, 39.8]], { figure:'pilgrim', count:14, color:'#e8d9b0', untilPct:at(3, .3) }), walk(2, .02, .7, [[33.6, 37], [31, 38.6], [29, 39.7]], { figure:'pilgrim', count:14, color:'#e8d9b0', untilPct:at(3, .3) }), ring(2, .6, 1.1, [28.6, 39.8], GOLD, { radius:9 })],
+    [town(3, .05, .7, [28.7, 41.2], { count:34, radius:3.4 }), mon(3, .1, .6, [28.98, 41.01], 'wall', { size:.55, coords:[[28, 40.95], [28, 41.5], [28.4, 41.9]] }), mon(3, .2, .7, [28.95, 41.05], 'temple', { size:.6 }), ring(3, .6, 1.1, [28.98, 41.01], GOLD, { radius:12 })],
+    [ring(4, .2, 1, [30.6, 41], STEEL, { radius:9 }), flow(4, .5, 1.3, [{ from:[30.6, 41], to:[9.19, 45.46], color:GOLD }, { from:[30.6, 41], to:[12.5, 41.9], color:GOLD }, { from:[30.6, 41], to:[34.9, 36.6], color:GOLD }])]] }); },
+/* 8 동서 분열 */ function(){ return make(7, ALL, [3.4, 4, 3.4, 3.2, 3.2], ['star', 'battle', 'city', 'star', 'star'], { sky:'dusk',
+  lands:[still('britannia hispania lusitania gallia_n gallia_s belgica raetia noricum italia_n italia sicily sardinia corsica baleares pannonia dalmacia mauretania numidia africa moesia thracia achaea crete anatolia cyprus syria arabia cyrenaica aegyptus', '#b98a78'), land('moesia thracia achaea crete anatolia cyprus syria arabia cyrenaica aegyptus', 'east', at(3, .2), at(3, .98), { origin:[28.98, 41], opacity:.62 }), land('britannia hispania lusitania gallia_n gallia_s belgica raetia noricum italia_n italia sicily sardinia corsica baleares pannonia dalmacia mauretania numidia africa', 'west', at(4, .05), at(4, .9), { origin:[12.2, 44.4], opacity:.62 })],
+  routes:[route(1, 0, .42, [[28.4, 41.2], [22, 43.6], [17, 45.4], [14.5, 45.9]], COL.east, { untilPct:at(2, .1) }), route(4, .5, .9, [[9.3, 45.4], [10.8, 45], [12.1, 44.5]], RED)],
+  fx:[[mon(0, .02, .3, [22.94, 40.55], 'temple', { size:.42 }), mk('diffusion', 'spread', 0, .25, .95, [[22.94, 40.64], [28.98, 41], [12.5, 41.9], [9.2, 45.5], [10.3, 36.9], [36.2, 36.2], [29.9, 31.2]], { kind:'faith', radius:5, untilPct:at(1, .3) })],
+    clash(1, [13.9, 45.95], [-1.25, .1], COL.east, RED, 'b', { a:{ size:.42, count:110 }, b:{ size:.42, count:100 } }),
+    [mon(2, .02, .3, [9.19, 45.4], 'temple', { size:.42 }), ring(2, .3, 1.1, [9.19, 45.46], STEEL, { radius:12 })],
+    [mon(3, .02, .3, [28.98, 41], 'temple', { size:.5 }), ring(3, .25, 1.1, [28.98, 41.01], COL.east, { radius:20 })],
+    [walk(4, .45, .9, [[9.3, 45.4], [10.8, 45], [12.1, 44.5]], { count:7, size:.55, color:RED }), ring(4, .1, 1.1, [12.2, 44.42], RED, { radius:18 })]] }); },
+/* 9 대이동과 약탈 */ function(){ return make(8, [-11, 28.9, 34.4, 54.2], [2.6, 3, 2.7, 2.8, 3], ['battle', 'battle', 'fort', 'battle', 'battle'], { sky:'smoke',
+  lands:[still('raetia noricum italia_n italia sicily sardinia corsica baleares dalmacia', 'west'), still('moesia thracia achaea crete anatolia cyprus syria arabia cyrenaica aegyptus', 'east'), still('pannonia', 'west', { untilPct:at(3, .1) }), still('gallia_n belgica gallia_s hispania lusitania', 'west', { untilPct:at(1, .4) }), still('britannia', 'west', { untilPct:at(1, .7) }), still('africa numidia mauretania', 'west', { untilPct:at(2, .8) }), land('gallia_n belgica', 'tribe', at(0, .3), at(0, .95), { origin:[8.2, 50] }), land('gallia_s hispania lusitania', 'tribe', at(0, .75), at(1, .4), { origin:[1, 46] }), land('britannia', 'tribe', at(1, .5), at(1, .95), { origin:[1, 52.5] }), land('africa numidia mauretania', 'tribe', at(2, .1), at(2, .95), { origin:[-3, 35] })],
+  routes:[route(0, .02, .5, arrow(8, 0), COL.amber), route(0, .5, .95, arrow(8, 1), COL.amber), route(1, 0, .5, arrow(8, 2), COL.amber), route(2, 0, .6, arrow(8, 3), COL.amber), route(3, 0, .46, arrow(8, 4), COL.amber), route(4, 0, .5, [[10.6, 37.2], [10.9, 39], [12, 41.5]], COL.amber, { style:'sea' })],
+  fx:[[army(0, .02, .7, [[10.4, 50.6], [8.3, 50.1], [5.4, 49.2]], STEEL, { count:110, unit:'spear', size:.42, untilPct:at(1, .1) }), army(0, .1, .8, [[10, 49.4], [8, 49.2], [5.2, 48.2]], TAN, { count:80, unit:'spear', size:.42, untilPct:at(1, .1) })],
+    [army(1, .02, .55, [[17, 42.6], [14.6, 42.5], [13.3, 42.2]], STEEL, { count:120, unit:'spear', untilPct:at(2, .05) }), mon(1, 0, .06, [12.45, 41.8], 'temple', { size:.6 }), gone(fire(1, .55, 1, [12.4, 41.9], { count:12, radius:2 }), 2, .1)],
+    [army(2, .04, .65, [[4.2, 34.9], [7.4, 35.6], [9.3, 36.4]], STEEL, { count:110, unit:'spear' }), ring(2, .6, 1.1, [10.3, 36.85], STEEL, { radius:12 })],
+    [army(3, .05, .48, [[1.4, 48.4], [3.6, 48.8]], RED, { count:120, clashPct:at(3, .46), losses:.2, untilPct:at(4, .05) }), horse(3, .02, .5, [[10, 48.6], [7, 49], [5.1, 49]], GOLD, { count:80, formation:'line', depth:4, clashPct:at(3, .46), losses:.4, breakPct:at(3, .72), fleeTo:[11, 48.6], untilPct:at(4, .05) }), mk('field', 'volley', 3, .38, .66, [[6.6, 49], [3.8, 48.8]], { count:200, kind:'arrow' })],
+    [fleet(4, 0, .5, [[10.7, 37.4], [10.9, 39.4], [11.7, 41]], STEEL, { count:9, size:.32, formation:'column' }), fire(4, .5, 1, [12.6, 41.9], { count:14, radius:2.3 })]] }); },
+/* 10 서로마의 멸망과 동로마 */ function(){ return make(9, ALL, [3.6, 3.2, 2.7, 2.5, 4], ['battle', 'star', 'ship', 'city', 'fort'], { sky:'dusk',
+  lands:[still('britannia hispania lusitania gallia_n gallia_s belgica', 'tribe', { untilPct:at(4, .2) }), still('raetia noricum pannonia', 'tribe', { untilPct:at(4, .2) }), still('mauretania africa numidia', 'tribe', { untilPct:at(2, .9) }), still('moesia thracia achaea crete anatolia cyprus syria arabia cyrenaica aegyptus', 'east', { untilPct:at(4, .2) }), still('parthia armenia mesopotamia', 'enemy', { untilPct:at(4, .2) }), still('italia_n italia sicily sardinia corsica baleares dalmacia', 'west', { untilPct:at(0, .7) }), land('italia_n italia sicily sardinia corsica baleares dalmacia', 'tribe', at(0, .5), at(0, .98), { origin:[12.2, 44.4], untilPct:at(2, .95) }), land('africa numidia', 'east', at(2, .3), at(2, .65), { origin:[10.3, 36.85], opacity:.6, untilPct:at(4, .2) }), land('italia_n italia sicily sardinia corsica baleares dalmacia', 'east', at(2, .5), at(2, .98), { origin:[15, 38], opacity:.6, untilPct:at(4, .2) })],
+  routes:[route(2, .02, .5, arrow(9, 1), COL.east, { style:'sea', untilPct:at(3, .3) }), route(2, .3, .9, arrow(9, 0), COL.east, { untilPct:at(3, .3) })],
+  fx:[[mon(0, 0, .06, [12.2, 44.4], 'temple', { size:.42 }), army(0, .05, .5, [[9.8, 45.7], [11.4, 44.8]], STEEL, { count:90, size:.42, untilPct:at(1, .1) }), ring(0, .5, 1, [12.2, 44.42], STEEL, { radius:9 })],
+    [mon(1, .02, .3, [28.98, 41], 'temple', { size:.46 }), flow(1, .1, .95, [{ from:[12.2, 44.42], to:[28.98, 41.01], color:GOLD }], { untilPct:at(2, .1) }), ring(1, .6, 1.1, [28.98, 41.01], COL.east, { radius:10 })],
+    [fleet(2, .02, .55, [[25, 37], [20, 35], [15, 34.4], [11.3, 36.3]], COL.east, { count:7, size:.32, formation:'column', untilPct:at(3, .2) }), army(2, .5, .95, [[15.2, 38.9], [14.4, 41], [12.6, 43]], COL.east, { count:80, size:.42, untilPct:at(3, .3) })],
+    [town(3, .05, .6, [2.4, 48.6], { count:20, radius:2.6, untilPct:at(4, .2) }), town(3, .2, .75, [-3.8, 40], { count:20, radius:2.6, untilPct:at(4, .2) }), town(3, .3, .85, [5, 45.8], { count:14, radius:2, untilPct:at(4, .2) }), town(3, .4, .95, [-1.2, 52], { count:18, radius:2.4, untilPct:at(4, .2) })],
+    [mon(4, 0, .12, [28, 41.2], 'wall', { size:.5, coords:[[28.1, 40.95], [28, 41.4], [28.3, 41.8]] }), town(4, 0, .1, [28.95, 41.15], { count:20, radius:1.7 }), army(4, .06, .6, [[25.2, 41.7], [27, 41.5]], COL.amber, { count:130, size:.42 }), mk('naval', 'barrage', 4, .3, .9, [[26.7, 41.6], [28.05, 41.35]], { count:30, both:false, intensity:.7 }), fire(4, .6, 1, [28.6, 41.2], { count:9, radius:1.5 })]] }); }
+];
+
+/* 장면 설정은 열 때 만든다 */
+var scenes = {}; BUILD.forEach(function(fn, i){ var c = null; Object.defineProperty(scenes, i, { enumerable:true, get:function(){ return c || (c = fn()); } }); });
+/* [표준 ↔ 풀 연출] 왕복 보강
+   ① 고른 품질은 다음 장면에도 이어진다(이 방문 동안만. 첫 화면은 늘 가벼운 표준)
+   ② 연출 그림 위를 누르거나 끌어 돌려 볼 때, 밑에 깔린 지도의 '빈 곳 탭 = 전체화면·음성 재생'과 끌기가 함께 움직이지 않게 막는다 */
+var picked = 'std', api = null, box = doc.getElementById('mapbox');
+doc.addEventListener('click', function(e){ var b = e.target && e.target.closest && e.target.closest('.ufx-lay .utg-q [data-q]'); if (b) picked = b.getAttribute('data-q'); }, true);
+window.addEventListener('click', function(e){
+  var t = e.target; if (!t || !t.closest || !t.closest('#mapbox .ufx-lay') || t.closest('button, a, [role="slider"]')) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+}, true);
+function hush(e){ e.stopPropagation(); }
+if (box && window.MutationObserver) new MutationObserver(function(){
+  var l = box.querySelector(':scope > .ufx-lay'); if (!l || l.getAttribute('data-hush')) return; l.setAttribute('data-hush', '1');
+  ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'dblclick', 'wheel'].forEach(function(n){ l.addEventListener(n, hush, { passive:true }); });
+}).observe(box, { childList:true });
+function start(){ if (api) return; try { api = window.USAN_ROME_FX = F.attachMap({ scenes:scenes, get quality(){ return picked; } }); } catch (e) { if (window.console) console.error('[rome-fx]', e); } }
+/* 첫 방문 안내가 떠 있으면 다 닫힌 뒤에 시작한다(안내를 덮지 않게) */
+(function wait(n){
+  var seen = '1'; try { seen = localStorage.getItem('usannote_map_tut_v1') || ''; } catch (e) {}
+  if (root.classList.contains('i18n-pending') && n < 40) return setTimeout(wait, 100, n + 1);
+  if (root.classList.contains('ux-spot-on')) return setTimeout(wait, 250, 100);
+  if (!seen && n < 40) return setTimeout(wait, 100, n + 1);
+  start();
+})(0);
 })();
 </script>
 <script src="assets/page-i18n.js?v=1.0"></script>
