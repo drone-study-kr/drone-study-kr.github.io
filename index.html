@@ -3934,6 +3934,79 @@ html[data-lang="en"] body .card.acc.c34 > .c34-sub > .sig{ font-size:12px !impor
 .pv3-opt small{font-size:10px;font-weight:700;color:rgba(243,247,253,.5);margin-left:6px;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){.pv3-frame{transition:none}.pv3-load i{animation:none}}
 </style>
+<style id="usan-card-slim26-1230">
+/* ═══════════════════════════════════════════════════════════════════════════
+   2026-12-30 — 카드 3줄 슬림 통일 (index.html only)
+   ① 연도 칩 · [도표|▶|열기] 바 · 상단 [☆|필터|연표] 캡슐 = 정확히 같은 높이 26px (모든 폭·5개국어)
+   ② 연도 칩: 10.5px 한 줄 가운데 · padding 0 8px · 필(pill) 모서리 유지
+   ③ 바 아이콘 16/15px · 열기 11px · 바깥 모서리 필(999px) · 1:1:1 유지
+   ④ 캡슐 26px(360/390/412/1280) · ☆ 14px · 연표 18px · 필터 11px
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{ --mo-row:26px !important; --mo-chip-fs:10.5px !important; }
+
+/* ① 연도 칩 — 높이 26px · 글자 10.5px 한 줄 가운데 · padding 0 8px */
+html[data-lang] body .card.acc.c34 > .c34-head > .meta,
+html[data-theme="navy"] body .card.acc.c34 > .c34-head > .meta,
+html[data-lang="ko"] body .card.acc.c34 > .c34-head > .meta,
+html:not([data-lang="ko"]) body .card.acc.c34 > .c34-head > .meta{
+  height:26px !important; min-height:26px !important;
+  padding:0 8px !important;
+  font-size:10.5px !important; line-height:1 !important;
+}
+@media (max-width:380px){
+  html[data-lang] body .card.acc.c34 > .c34-head > .meta,
+  html[data-theme="navy"] body .card.acc.c34 > .c34-head > .meta,
+  html[data-lang="ko"] body .card.acc.c34 > .c34-head > .meta,
+  html:not([data-lang="ko"]) body .card.acc.c34 > .c34-head > .meta{ padding:0 6px !important; }
+}
+
+/* ② [도표 | ▶ | 열기] 1:1:1 바 — 26px · 아이콘 16/15px · 열기 11px · 바깥 모서리 필 */
+html[data-lang] body .card.acc.c34 > .c34-sub > .acc-more,
+html[data-theme="navy"] body .card.acc.c34 > .c34-sub > .acc-more,
+html[data-lang="ko"] body .card.acc.c34 > .c34-sub > .acc-more,
+html:not([data-lang="ko"]) body .card.acc.c34 > .c34-sub > .acc-more,
+html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d,
+html[data-theme="navy"] body .card.acc.c34 > .c34-sub > .c34-3d,
+html[data-lang="ko"] body .card.acc.c34 > .c34-sub > .c34-3d,
+html:not([data-lang="ko"]) body .card.acc.c34 > .c34-sub > .c34-3d,
+html[data-lang] body .card.acc.c34 > .c34-sub > .c34-open,
+html[data-theme="navy"] body .card.acc.c34 > .c34-sub > .c34-open,
+html[data-lang="ko"] body .card.acc.c34 > .c34-sub > .c34-open,
+html:not([data-lang="ko"]) body .card.acc.c34 > .c34-sub > .c34-open{
+  height:26px !important; min-height:26px !important;
+}
+html[data-lang] body .card.acc.c34 > .c34-sub > .acc-more,
+html[data-theme="navy"] body .card.acc.c34 > .c34-sub > .acc-more,
+html[data-lang="ko"] body .card.acc.c34 > .c34-sub > .acc-more,
+html:not([data-lang="ko"]) body .card.acc.c34 > .c34-sub > .acc-more{ border-radius:999px 0 0 999px !important; }
+html[data-lang] body .card.acc.c34 > .c34-sub > .c34-open,
+html[data-theme="navy"] body .card.acc.c34 > .c34-sub > .c34-open,
+html[data-lang="ko"] body .card.acc.c34 > .c34-sub > .c34-open,
+html:not([data-lang="ko"]) body .card.acc.c34 > .c34-sub > .c34-open{ border-radius:0 999px 999px 0 !important; }
+html[data-lang] body .card.acc.c34 > .c34-sub > .acc-more .tl-mini,
+html[data-lang="ko"] body .card.acc.c34 > .c34-sub > .acc-more .tl-mini{ width:16px !important; height:11.43px !important; }
+html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d .vid-play,
+html[data-lang="ko"] body .card.acc.c34 > .c34-sub > .c34-3d .vid-play{ width:15px !important; height:15px !important; }
+html[data-lang] body .card.acc.c34 > .c34-sub > .c34-open{ font-size:11px !important; letter-spacing:-.01em !important; }
+html[data-lang="en"] body .card.acc.c34 > .c34-sub > .c34-open{ font-size:11px !important; letter-spacing:-.02em !important; }
+
+/* ③ 상단 [☆ | 필터 | 연표] 캡슐 — 모든 폭 26px · 아이콘 14/18px · 필터 11px */
+.plainbar .pb-actions{ height:26px !important; min-height:26px !important; border-radius:13px !important; }
+.plainbar .pb-actions .fav-btn{ border-radius:12px 0 0 12px !important; }
+.plainbar .pb-actions .trk-btn{ border-radius:0 12px 12px 0 !important; }
+.plainbar .pb-actions .fav-btn svg{ width:14px !important; height:14px !important; }
+.plainbar .pb-actions .filter-btn{ font-size:11px !important; padding:0 5px !important; }
+html[data-lang="ja"] .plainbar .pb-actions .filter-btn{ font-size:10.5px !important; }
+.plainbar .pb-actions .trk-btn .trk-mini{ width:18px !important; height:12.86px !important; }
+@media (min-width:640px){
+  .plainbar .pb-actions .fav-btn svg{ width:15px !important; height:15px !important; }
+  .plainbar .pb-actions .trk-btn .trk-mini{ width:19px !important; height:13.57px !important; }
+  .plainbar .pb-actions .filter-btn{ font-size:12px !important; }
+  html[data-lang="ja"] .plainbar .pb-actions .filter-btn{ font-size:11.5px !important; }
+  html[data-lang] body .card.acc.c34 > .c34-sub > .acc-more .tl-mini{ width:17px !important; height:12.14px !important; }
+  html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d .vid-play{ width:16px !important; height:16px !important; }
+}
+</style>
 </head>
 <body>
 
@@ -11339,7 +11412,7 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
   /* ── ④ 실제 지도 미니 썸네일 (4:3 · assets/thumbs/*.webp) ── */
   var THUMB_BM = { 'exploration-map':1,'roman-empire-map':1,'world-civ-map':1,'history-map':1,'bible-map':1,'crusades-map':1,'ww1-map':1,'ww2-map':1,'money-power-map':1 };
   /* 2026-12-29: 실제 유튜브 썸네일 A안으로 교체한 3편만 캐시버스터 v=yt1 */
-  var THUMB_V = { 'exploration-map':'clean3d', 'roman-empire-map':'clean3d', 'ww2-map':'clean3d', 'ww1-map':'clean3d', 'world-civ-map':'clean3d', 'history-map':'clean3d', 'bible-map':'clean3d', 'crusades-map':'clean3d', 'money-power-map':'clean3d' };
+  var THUMB_V = { 'exploration-map':'hl43', 'roman-empire-map':'hl43', 'ww2-map':'hl43', 'ww1-map':'hl43', 'world-civ-map':'hl43', 'history-map':'clean3d', 'bible-map':'clean3d', 'crusades-map':'clean3d', 'money-power-map':'clean3d' };
   function addThumbs(){
     var cards = D.querySelectorAll('.card.acc.c34[data-bm]');
     for (var i=0;i<cards.length;i++){
