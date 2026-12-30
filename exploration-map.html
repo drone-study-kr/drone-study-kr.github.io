@@ -3622,6 +3622,21 @@ function togglePlay(){
 var dAudio = $('#docentAudio');
 var DOC_BASE = 'audio/exploration/scene-';
 var dPlayingEra = -1, dDone = {}, dSeq = 0, dAll = false, dAllAdv = false, dErr = false;
+/* [2026-12-30] 이어 듣기 중 음성을 받다가 끊기면 전체 재생을 끝내지 않고, 끊긴 자리부터 두 번까지 다시 받는다 */
+var dTry = 0, dTryT = 0;
+function dRecover(){
+  if (dTryT) return true;
+  if (!dAll || dTry >= 2) return false;
+  var i = cur, my = dSeq, at = (dAudio && dAudio.currentTime) || 0;
+  dTry++;
+  dTryT = setTimeout(function(){
+    dTryT = 0;
+    if (!dAll || my !== dSeq || cur !== i) return;
+    dPlayScene(i);
+    if (at > 1) dAudio.addEventListener('loadedmetadata', function(){ if (cur === i) try { dAudio.currentTime = at; } catch (e) {} }, { once: true });
+  }, 1200 * dTry);
+  return true;
+}
 function dIdOf(i){ var n = i + 1; return (n < 10 ? '0' : '') + n; }
 var RATES = [1, 1.25, 1.5, 1.75, 2], dRate = 1;
 try { var rr = parseFloat(localStorage.getItem('docent_rate')); if (RATES.indexOf(rr) >= 0) dRate = rr; } catch (e) {}
@@ -3679,7 +3694,7 @@ function dGlowOff(){
   $$('.step.part-glow, .eraTag.part-glow, .pin.part-glow, #flow .f.part-glow').forEach(function(el){ el.classList.remove('part-glow'); });
 }
 function dHalt(){
-  dSeq++;
+  dSeq++; clearTimeout(dTryT); dTryT = 0; dTry = 0;
   if (dAudio && !dAudio.paused){ try { dAudio.pause(); } catch (e) {} }
   dPlayingEra = -1;
   dGlowOff();
@@ -3701,6 +3716,7 @@ function dPlayScene(i){
       if (my === dSeq) speechTick();
     }).catch(function(){
       if (my === dSeq){
+        if (dAudio && dAudio.error && dRecover()) return;
         dPlayingEra = -1; dGlowOff();
         if (dAudio && dAudio.error){ dErr = true; dAll = false; }
         dRenderBtn(); dRenderAll();
@@ -3740,6 +3756,7 @@ function updateProg(){
 if (dAudio){
   dAudio.addEventListener('ended', function(){
     if (dAll){
+      dTry = 0;
       if (dPlayingEra >= 0) dDone[dPlayingEra] = true;
       var nxt = seqNext(1);
       if (nxt >= 0){
@@ -3761,6 +3778,7 @@ if (dAudio){
   });
   dAudio.addEventListener('error', function(){
     if (!dAudio.getAttribute('src')) return;
+    if (dRecover()) return;
     dPlayingEra = -1; dAll = false; dGlowOff(); dErr = true; dRenderBtn(); dRenderAll();
   });
 }
@@ -9343,7 +9361,9 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   function isPlaying(){
     try { var a = doc.getElementById('docentAudio'); return !!(a && !a.paused && !a.ended && a.readyState > 2); } catch (e) { return false; }
   }
-  function shouldOn(){ return !doc.hidden && (isFs() || isPlaying()); }
+  /* [2026-12-30] 소리 없는 순차 재생(1453 · 2~8장면)도 재생이다. 빠져 있어서 보는 중에 휴대폰 화면이 꺼지고 재생이 멈췄다 */
+  function isMapPlaying(){ try { return !!(window.USAN_CHAIN && window.USAN_CHAIN.active()); } catch (e) { return false; } }
+  function shouldOn(){ return !doc.hidden && (isFs() || isPlaying() || isMapPlaying()); }
   function stopFallback(){
     clearInterval(fbTimer); fbTimer = 0;
     if (fallbackEl){ try { fallbackEl.pause(); fallbackEl.srcObject = null; if (fallbackEl.parentNode) fallbackEl.parentNode.removeChild(fallbackEl); } catch (e) {} fallbackEl = null; }
@@ -9401,10 +9421,72 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   }, true); });
   try { new MutationObserver(update).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
   update();
+  setInterval(update, 1000);
   /* QA/디버그용 상태 노출 */
   window.__wakeLockState = function(){
     return { want: want, held: !!wl, supported: supported(), fallback: !!fallbackEl, hidden: !!doc.hidden, fs: isFs(), playing: isPlaying() };
   };
+})();
+</script>
+<script id="play-chain-js">
+/* ═══ 2026-12-30 장면 이어재생 (1/8 → 8/8) ═══
+   · 1장면(1453)이 끝나면 map-fix.js 가 2장면으로 넘기지만, 2~8장면(discovery-gate.js)은 100% 에서 멈추고 넘겨 주는 곳이 없었다. 여기서 잇는다.
+   · 스스로 끝까지 재생된 장면만 넘긴다. 끌거나 건너뛰어 100% 로 간 장면, 탐험 모드, 음성 해설 중에는 넘기지 않는다.
+   · 넘어가기 직전에 화면을 만지면 취소하지 않고 손을 뗀 뒤로 미룬다. 이미 끝까지 본 장면으로 넘어가면 처음부터 다시 재생한다.
+   · 화면이 꺼지거나 다른 앱으로 가 있는 동안에는 시간을 세지 않는다. */
+(function(){
+  if (/[?&]preview=60(?:&|$)/.test(location.search)) return;
+  var doc = document, root = doc.documentElement;
+  var WAIT = 1800, TOUCH = 2500, PANEL = 6000, START = 1000;
+  var prev = null, job = null, last = 0, down = false;
+  function has(c){ return root.classList.contains(c); }
+  function look(){
+    var i = window.ROME && ROME.cur ? ROME.cur() : -1, s = window.SIEGE1453, d = window.USAN_DGATE, z;
+    if (s && s.scene === i){ z = s.state(); return { i: i, p: z.p * 100, play: z.playing }; }
+    if (d){ z = d.state(); if (z.scene === i) return { i: i, p: z.pct, play: z.playing }; }
+    return null;
+  }
+  function narrating(){ var a = doc.getElementById('docentAudio'), b = doc.getElementById('docentAllBtn'); return !!(a && !a.paused && !a.ended) || !!(b && b.getAttribute('data-on') === 'true'); }
+  function go(i){ var b = doc.querySelector('#steps .step[data-era="' + i + '"]'); if (b) b.click(); else ROME.step(1); }
+  function play(i){ if (window.SIEGE1453 && SIEGE1453.scene === i) SIEGE1453.play(); else USAN_DGATE.play(); }
+  function step(dt){
+    var c = look(), was = prev; prev = c;
+    if (!c) return;
+    if (has('mv-explore') || has('tl-drag') || narrating()){ job = null; return; }
+    if (was && was.i === c.i && was.play && was.p >= 97 && c.p >= 100 && !c.play){
+      var q = ROME.seq(), n = q[q.indexOf(c.i) + 1];
+      job = n == null ? null : { from: c.i, to: n, left: WAIT, start: START };
+    }
+    if (!job) return;
+    if (c.i === job.from){
+      if (c.play || c.p < 100){ job = null; return; }
+      if (down) return;
+      job.left -= dt;
+      if (job.left <= 0) go(job.to);
+    } else if (c.i === job.to){
+      if (c.play){ job = null; return; }
+      if (has('ux-spot-on')) return;
+      job.start -= dt;
+      if (job.start <= 0){ job = null; play(c.i); }
+    } else job = null;
+  }
+  function loop(ts){
+    requestAnimationFrame(loop);
+    if (doc.hidden){ last = 0; return; }
+    var dt = last ? Math.min(120, ts - last) : 0; last = ts;
+    try { step(dt); } catch (e) { job = null; if (window.console) console.warn('[play-chain]', e); }
+  }
+  function touch(e){
+    if (!job || !e.isTrusted) return;
+    var t = e.target, ui = t && t.closest && t.closest('button, a, input, .pin, .gpin, #card, .side, #vocPanel, #timelinePanel, #dock');
+    job.left = Math.max(job.left, ui ? PANEL : TOUCH);
+  }
+  window.addEventListener('pointerdown', function(e){ down = true; touch(e); }, true);
+  ['pointerup', 'pointercancel'].forEach(function(t){ window.addEventListener(t, function(e){ down = false; touch(e); }, true); });
+  window.addEventListener('blur', function(){ down = false; });
+  ['wheel', 'keydown'].forEach(function(t){ window.addEventListener(t, touch, { capture: true, passive: true }); });
+  window.USAN_CHAIN = { active: function(){ var c = look(); return !!job || !!(c && c.play); }, state: function(){ return job ? { from: job.from, to: job.to, left: job.left } : null; } };
+  requestAnimationFrame(loop);
 })();
 </script>
 <script id="pv60-loader">
