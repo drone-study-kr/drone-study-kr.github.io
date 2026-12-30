@@ -1284,6 +1284,17 @@ html.gv2 .gv-cap-sub[hidden]{ display:none !important; }
 /* 자막 ON: 지도 안쪽 워터마크는 자막 바 바로 위(게이지 왼쪽 줄)로 비켜 앉아 겹치지 않는다 · 자막 OFF: 프레임 안쪽 하단 원위치 */
 html.gv2:not(.cap-off) .mapbox .wm{ right:var(--gv-cap-r, 46px); bottom:calc(var(--gv-cap-b, 8px) + var(--gv-cap-h, 0px) + 5px); }
 html.ux-fs.gv2 .gv-cap{ z-index:9350; }
+/* [2026-12-30] 전체화면 자막 하단 고정(18px + 안전 영역)과 독 비켜 앉기는 공통 map-ux.css / map-ux.js(--fscap)가 맡는다. 여기는 이 페이지에만 필요한 보정 */
+html.ux-fs.gv2 body #mapbox .wm{ display:none !important; }   /* 전체화면 워터마크는 #fsWm 하나만 */
+@media (min-width:960px){
+  /* 넓은 화면 전체화면: 독이 문서 흐름에 남아 위쪽 제목을 덮던 것을 다른 화면과 같이 아래로 */
+  html.ux-fs.gv2 body #dock{ position:fixed; left:0; right:0; top:auto; bottom:0; background:rgba(9,18,31,.95); border-top:1px solid var(--line); }
+  html.ux-fs.gv2 .summary#timelinePanel{ flex-direction:column; align-items:stretch; gap:6px; }
+}
+/* 장면 연출(fx-modules)도 전체화면에서는 같은 높이에 고정 · 90° 돌린 가로 보기에서는 연출도 함께 돌린다 */
+.ufx-lay.ufx-full .utg-bar{ bottom:calc(18px + env(safe-area-inset-bottom, 0px)); }
+html.ux-fs.ux-land .ufx-lay.ufx-full{ inset:auto; left:0; top:0; width:var(--ux-vh, 100dvh); height:var(--ux-vw, 100dvw); transform-origin:0 0; transform:translateX(var(--ux-vw, 100dvw)) rotate(90deg); }
+html.ux-fs.ux-land.land-ccw .ufx-lay.ufx-full{ transform:translateY(var(--ux-vh, 100dvh)) rotate(-90deg); }
 html.gv2 .gold-toast{ bottom: calc(var(--gv-footer-h, 56px) + 76px + env(safe-area-inset-bottom, 0px)) !important; }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -2937,9 +2948,16 @@ function centerStep(i){
   var left = b.offsetLeft - (steps.clientWidth - b.offsetWidth) / 2;
   steps.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
 }
+/* [2026-12-30] 가로 전체화면: 지도 땅(y 30~997)을 화면 높이의 78%로 맞추고 아래쪽은 고정 자막 자리로 비운다 */
+function fsVB(vb){
+  var land = document.documentElement.classList.contains('ux-land') || window.innerWidth > window.innerHeight;
+  if (!land || vb[3] !== 1060) return vb.slice();
+  return [vb[0], -13.4, vb[2], 1240];
+}
+window.__histFsVB = fsVB;
 function setVB(target, animate){
   cancelAnimationFrame(vbAnim);
-  if (document.documentElement.classList.contains('ux-fs')){ curVB = target.slice(); $('#map').setAttribute('viewBox', curVB.join(' ')); return; }
+  if (document.documentElement.classList.contains('ux-fs')){ curVB = fsVB(target); $('#map').setAttribute('viewBox', curVB.join(' ')); return; }
   if (!animate){ curVB = target.slice(); $('#map').setAttribute('viewBox', curVB.join(' ')); return; }
   var from = curVB.slice(), to = target.slice(), t0 = performance.now(), dur = 640;
   var fx = from[0] + from[2] / 2, fy = from[1] + from[3] / 2, tx = to[0] + to[2] / 2, ty = to[1] + to[3] / 2;
@@ -5543,6 +5561,9 @@ ready(function(){
     if (landWrap.parentNode) landWrap.parentNode.removeChild(landWrap);
     landWrap = null;
   }
+  /* 전체화면에서 기기를 돌리면(세로↔가로) 지도 크기도 그 방향에 맞춘다 */
+  var fsWide = null;
+  window.addEventListener('resize', function(){ var w = window.innerWidth > window.innerHeight; if (fsWide === w) return; fsWide = w; if (isFs()) setTimeout(syncFsBase, 80); });
   var lastLandStage = false;
   function syncLandStage(){
     var want = isLand();
@@ -5561,7 +5582,7 @@ ready(function(){
   function syncFsBase(){
     if (!isFs()) return;
     var i = ROME.cur(); var S = SCENES[i]; if (!S) return;
-    var vb = (S.vb || [0, 0, 860, 620]).join(' ');
+    var vb = window.__histFsVB(S.vb || [0, 0, 860, 620]).join(' ');
     if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
     /* map-ux fit 이 반응하지 않으면(적용값과 같음) 공백 하나로 재트리거 */
     setTimeout(function(){
@@ -8791,6 +8812,291 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
     if (inCardText(e.target)){ e.preventDefault(); e.stopPropagation(); }
   }, true);
   doc.addEventListener('selectstart', function(e){ if (inCardText(e.target)) e.preventDefault(); }, true);
+})();
+</script>
+
+<!-- ═══ 장면 연출 연결 (assets/fx-modules v1.0.1 · attachMap) 2026-12-30 ═══
+  · 2~25장면(번호 1~24)에 연출을 얹는다. 1장면은 첫 화면이라 원래 지도 그대로
+  · 자막·지명·날짜·다음 제목은 새로 쓰지 않고 이 페이지의 장면 자료(DATA)와 assets/i18n/history.json 을 그대로 읽는다
+  · 영토와 화살표도 지도 SVG 자료를 경위도로 바꿔 쓴다. 여기에는 핀 좌표(실제 위치)와 연출 블록만 적는다
+  · 배·병사의 수와 크기는 모식이다 -->
+<script src="assets/fx-modules/timeline-gate.js?v=1.0.1"></script>
+<script src="assets/fx-modules/fx-core.js?v=1.0.1"></script>
+<script src="assets/fx-modules/fx-attach-map.js?v=1.0.1"></script>
+<script id="hist-fx-js">
+(function(){
+'use strict';
+var F = window.UsanFX, ROME = window.ROME, root = document.documentElement;
+if (!F || !F.attachMap || !ROME || !document.getElementById('mapbox')) return;
+var SC = ROME.SCENES, LANGS = ['ko','en','ja','zh-TW','zh-CN'], pack = null, packP = null;
+function curLang(){ var l = root.getAttribute('lang') || 'ko'; return LANGS.indexOf(l) >= 0 ? l : 'ko'; }
+function load(){
+  if (packP) return packP;
+  packP = fetch('assets/i18n/history.json').then(function(r){ if (!r.ok) throw new Error('i18n ' + r.status); return r.json(); })
+    .then(function(d){ pack = d; }).catch(function(){ packP = null; });
+  return packP;
+}
+function need(l){ return (l === 'ko' || pack) ? Promise.resolve() : load(); }
+
+/* ── 5개국어 글: 읽을 때마다 그 언어의 자료에서 꺼낸다(번역이 아직 없으면 한국어) ── */
+function strip(t){ return String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
+function tx(f){
+  var o = {};
+  LANGS.forEach(function(l){ Object.defineProperty(o, l, { enumerable: true, get: function(){
+    var v = ''; try { v = l === 'ko' ? f(null) : (pack && pack[l] ? f(pack[l]) : ''); } catch (e) {}
+    return strip(v);
+  } }); });
+  return o;
+}
+function scOf(P, i){ return P ? P.scenes[i] : SC[i]; }
+function pinTx(i, j, k){ return tx(function(P){ return scOf(P, i).pins[j][k]; }); }
+function pointTx(i, j){ return tx(function(P){ return scOf(P, i).points[j]; }); }
+function arrTx(ko){ return tx(function(P){ return P ? P.arrowLabels[ko] : ko; }); }
+function facTx(i, f){ return tx(function(P){
+  var c = SC[i]._civ; if (P){ var t = P.scenes[i].labTxt; return (t && t[f]) || P.fa[f]; }
+  if (c.labTxt && c.labTxt[f]) return c.labTxt[f];
+  var li = SC[i].legend.filter(function(x){ return x[0] === f; })[0]; return li ? li[1] : '';
+}); }
+
+/* ── 지도 SVG 좌표(800×1060) → 경위도. 도시 12곳에 맞춘 값(오차 0.07° 이내) ── */
+function ll(x, y){ return [x * .01385992 + 120.347237, 45.228093 - y * .01070704]; }
+function col(k){ return getComputedStyle(root).getPropertyValue('--' + k).trim() || '#e3b85c'; }
+/* 지도와 같은 방식(이웃 점의 가운데를 잇는 곡선)으로 테두리를 다듬는다 */
+function ring(a){
+  var n = a.length / 2, o = [];
+  for (var i = 0; i < n; i++){
+    var p = (i + n - 1) % n, q = (i + 1) % n, x = a[2*i], y = a[2*i + 1], x0 = (a[2*p] + x) / 2, y0 = (a[2*p + 1] + y) / 2, x1 = (x + a[2*q]) / 2, y1 = (y + a[2*q + 1]) / 2;
+    for (var k = 0; k < 3; k++){ var t = k / 3, u = 1 - t; o.push(ll(u*u*x0 + 2*u*t*x + t*t*x1, u*u*y0 + 2*u*t*y + t*t*y1)); }
+  }
+  return o;
+}
+/* 카메라: 단계가 바뀌기 조금 전까지 머물렀다가 옮겨 간다 */
+function camera(K){
+  var o = [];
+  K.forEach(function(k, j){ var key = function(at){ return { atPct: at, center: [k[1], k[2]], zoom: k[3], yaw: k[4], pitch: k[5] }; }, nx = K[j + 1]; o.push(key(k[0])); if (nx && nx[0] - k[0] > 13) o.push(key(nx[0] - (nx[0] === 100 ? 16 : 7))); });
+  return o;
+}
+function arrow(i, n){
+  var g = document.querySelectorAll('#map .arrows[data-scene="' + i + '"] .arwgrp')[n]; if (!g) return null;
+  var d = (g.querySelector('.arw').getAttribute('d').match(/-?[\d.]+/g) || []).map(Number), P = [];
+  if (d.length < 6) return null;
+  for (var k = 0; k <= 6; k++){ var t = k / 6, u = 1 - t; P.push(ll(u*u*d[0] + 2*u*t*d[2] + t*t*d[4], u*u*d[1] + 2*u*t*d[3] + t*t*d[5])); }
+  var lb = g.querySelector('.albl'), c = (g.getAttribute('style') || '').match(/--c:var\(--(\w+)\)/);
+  return { pts: P, color: col(c ? c[1] : 'gold'), label: lb ? (lb.getAttribute('data-ko') || lb.textContent.trim()) : '' };
+}
+
+/* ── 장면별 연출 ──
+   b 무대[서,남,동,북] · cam [진행률,경도,위도,배율,방위,기울기] · ph 단계 끝 진행률 [끝, 이름(핀 번호 또는 화살표 'a번호'), 날짜를 빌릴 핀 번호]
+   pin [진행률,경도,위도,아이콘,글자 방향] · arr [화살표 번호,시작,끝,사라짐] · ter {나라:[시작,끝,사라짐]} 적지 않은 나라는 처음부터 보인다
+   old {앞 장면의 나라: 사라지는 진행률} · fx 연출 블록 */
+/* 줄을 깊게 세워 좁은 지형 밖(바다)으로 번지지 않게 한다 */
+function deep(n){ return Math.max(3, Math.round(Math.sqrt(n / 1.5))); }
+function A(id, s, e, p, n, c, o){ return mk('field', 'army', s, e, p, { id: id, count: n, color: c, size: .62, depth: deep(n) }, o); }
+function C(id, s, e, p, n, c, o){ return mk('field', 'charge', s, e, p, { id: id, count: n, color: c, formation: 'line', size: .62, depth: deep(n) }, o); }
+function V(s, e, a, b, n, o){ return mk('field', 'volley', s, e, [], { from: a, to: b, count: n }, o); }
+function N(id, s, e, p, n, c, ship, o){ return mk('naval', 'fleet', s, e, p, { id: id, count: n, color: c, ship: ship, size: .5 }, o); }
+function B(s, e, a, b, n, o){ return mk('naval', 'barrage', s, e, [], { from: a, to: b, count: n }, o); }
+function G(s, e, p, o){ return mk('naval', 'cargo', s, e, p, { count: 16 }, o); }
+function R(s, e, p, r, c, o){ return mk('diffusion', 'ripple', s, e, p, { radius: r, color: c, count: 3 }, o); }
+function P(s, e, p, n, fig, c, o){ return mk('diffusion', 'procession', s, e, p, { count: n, figure: fig, color: c }, o); }
+function W(s, e, p, c, o){ return mk('diffusion', 'network', s, e, p, { color: c, links: 2 }, o); }
+function S(s, e, p, n, r, o){ return mk('civilization', 'settlement', s, e, p, { count: n, radius: r, size: .8 }, o); }
+function M(s, e, p, o){ return mk('civilization', 'monument', s, e, p, { model: 'wall', size: .6 }, o); }
+function L(s, e, p, n, r, o){ return mk('civilization', 'citylights', s, e, p, { count: n, radius: r }, o); }
+function K(s, e, p, n, r, o){ return mk('nature', 'fire', s, e, p, { count: n, radius: r }, o); }
+function T(s, e, p, c, o){ return mk('field', 'banner', s, e, p, { color: c, size: .9 }, o); }
+function X(s, e, keys, c, c2, o){ return mk('modern', 'frontline', s, e, [], { keys: keys, color: c, color2: c2 }, o); }
+function Q(s, e, a, b, n, o){ return mk('modern', 'artillery', s, e, [a, b], { count: n, radius: 4 }, o); }
+/* 전선을 잘게 나눠 옮긴다(한 번에 크게 옮기면 톱니처럼 갈라진다) */
+function moves(K){ var o = []; K.forEach(function(k, j){ var n = K[j + 1]; if (!n){ o.push({ atPct: k[0], coords: k[1] }); return; } var m = k[1] === n[1] ? 1 : 10; for (var q = 0; q < m; q++) o.push({ atPct: k[0] + (n[0] - k[0]) * q / m, coords: k[1].map(function(p, z){ return [p[0] + (n[1][z][0] - p[0]) * q / m, p[1] + (n[1][z][1] - p[1]) * q / m]; }) }); }); return o; }
+function mk(m, t, s, e, p, a, b){ var o = { module: m, type: t, startPct: s, endPct: e, coords: p }, k; for (k in a) o[k] = a[k]; for (k in (b || {})) o[k] = b[k]; return o; }
+
+/* 1945년 38선·1953년 휴전선 장면의 남북 구역: 경계선 하나를 같이 쓰고 바다는 해안선에서 잘린다 */
+var SOUTH = [[132,38.75],[132,36.9],[130.1,35.7],[129.25,35],[128.6,34.2],[127,32.9],[124.2,32.9]],
+    NORTH = [[131,42.2],[130.65,42.35],[130.25,42.88],[129.9,42.98],[129.4,42.42],[128.9,42.05],[128.15,42],[128.1,41.4],[127.3,41.5],[126.9,41.75],[126.3,41.2],[125.9,40.9],[125,40.55],[124.4,40.1],[124.2,39.7]];
+function halves(b){ return { rok: b.concat(SOUTH), dprk: b.concat(NORTH) }; }
+
+var SPEC = {
+1: function(c){ return { b:[121.5,35.6,130,42.8], cam:[[0,124.4,40.1,1.5,-10,38],[34,124.2,40.4,1.35,4,40],[100,126,38.7,1.05,6,46]],
+  ph:[[34,0,0],[67,1,1],[100,2,2]], pin:[[6,125.75,39.02,'fort','right'],[36,123.2,41.3,'dot','right'],[70,124.7,38.3,'ship','left']],
+  arr:[[0,3,28,60],[1,24,34,60]],
+  fx:[A('wm',0,28,[[122.9,41.3],[124.4,40.5],[125.5,39.3]],160,c('gojoseon'),{unit:'sword',formation:'column',untilPct:44}), T(28,100,[125.75,39.02],c('gojoseon')),
+      R(34,68,[123.2,41.3],16,'#d9a45a'), R(42,68,[125.75,39.02],12,'#d9a45a'),
+      mk('diffusion','flow',67,96,[],{direction:'both',count:8,pairs:[{from:[121.9,39.6],to:[125.6,39.0],color:c('han'),startPct:67},{from:[125.8,39.0],to:[128.3,38.7],color:c('dongye'),startPct:73},{from:[125.7,38.9],to:[127.3,36.3],color:c('mahan'),startPct:79}]})] }; },
+2: function(c){ return { b:[121.5,34.2,130,44.2], cam:[[0,124.3,39.6,1.9,-12,36],[34,125,39.8,1.3,0,42],[100,126.6,38.6,1,6,48]],
+  ph:[[36,0,0],[67,1,1],[100,2,2]], pin:[[8,125.75,39.02,'battle','right'],[40,124.9,40.5,'fort','left'],[84,127,35.6,'city','left']],
+  arr:[[0,2,26,56]], old:{gojoseon:34}, ter:{han:[36,50],goguryeo:[60,68],buyeo:[56,64],okjeo:[64,72],dongye:[68,76],mahan:[76,84],jinhan:[80,88],byeonhan:[84,92]},
+  fx:[A('hn',0,24,[[122.7,40.5],[124.2,40.2],[125.45,39.25]],420,c('han'),{unit:'spear',clashPct:22,losses:.12,untilPct:40}), A('gj',0,20,[[126.1,38.85],[125.7,39.1]],170,c('gojoseon'),{unit:'sword',facing:300,clashPct:22,losses:.55,breakPct:30,fleeTo:[126.8,38.4],untilPct:36}),
+      V(10,24,'hn','gj',160), K(24,34,[125.75,39.05],10,3,{untilPct:42}), S(78,98,[[126.7,36.6],[129,35.9],[128.3,35.4]],54,4)] }; },
+3: function(c){ return { b:[121.8,33.6,130.2,40.6], cam:[[0,126.8,36.4,1.7,8,38],[34,126.3,38.2,1.9,-10,34],[66,126,38.3,1.5,-4,38],[100,125,36.3,1.05,4,48]],
+  ph:[[34,1,1],[68,0,0],[100,2,2]], pin:[[38,125.75,39.02,'battle','left'],[10,126.8,35.7,'dot','left'],[2,126.98,37.55,'city','right']],
+  arr:[[1,3,28,60],[0,36,54,90]], ter:{baekje:[4,32]},
+  fx:[A('bs',0,30,[[126.95,37.2],[126.7,36.4],[126.7,35.6]],240,c('baekje'),{unit:'spear',untilPct:38}),
+      A('bn',34,54,[[126.95,37.7],[126.4,38.4],[125.95,38.85]],420,c('baekje'),{unit:'spear',clashPct:52,losses:.12,untilPct:78}), A('gg',34,50,[[125.6,39.4],[125.8,39.08]],300,c('goguryeo'),{unit:'spear',clashPct:52,losses:.5,breakPct:62,fleeTo:[125.7,40.3],untilPct:74}), V(44,60,'gg','bn',150), V(46,60,'bn','gg',180),
+      N('bt',68,98,[[126.2,37.0],[125,36],[123,34.6]],4,c('baekje'),'junk'), G(72,98,[[126.3,37.1],[125,36],[122.8,34.5]],{goods:['silk','porcelain'],direction:'both',hold:true})] }; },
+4: function(c){ return { b:[120.9,34.6,130.6,44.4], cam:[[0,124.5,41.8,1.5,-8,38],[34,126,40.2,1.7,4,36],[66,126.5,38.2,1.8,8,34],[100,126,39.4,1,0,48]],
+  ph:[[34,2,2],[66,0,0],[100,1,1]], pin:[[38,125.75,39.02,'city','left'],[72,126.98,37.55,'battle','right'],[6,126.19,41.13,'fort','right']],
+  arr:[[0,36,58,80],[1,66,82,0],[2,88,98,0]], ter:{goguryeo:[4,32]},
+  fx:[C('gw',2,30,[[126.1,41.3],[124.6,41.8],[123,41.4]],110,c('goguryeo'),{clashPct:999,untilPct:38}), C('gm',4,30,[[126.3,41.5],[126.6,42.6],[126.2,43.5]],70,c('goguryeo'),{clashPct:999,untilPct:38}),
+      P(36,60,[[126.15,41.0],[126.35,40.1],[125.8,39.2]],14,'wagon',c('goguryeo'),{untilPct:68}), S(54,68,[125.75,39.02],36,4),
+      A('js',66,80,[[125.9,38.75],[126.6,38.3],[126.95,37.75]],420,c('goguryeo'),{unit:'spear',clashPct:78,losses:.08}), A('hb',66,76,[[127.05,37.2],[127,37.45]],160,c('baekje'),{unit:'sword',clashPct:78,losses:.6,breakPct:86,fleeTo:[127.12,36.5]}), K(80,96,[126.98,37.5],10,2.6)] }; },
+5: function(c){ return { b:[124.6,34.3,130.6,39.8], cam:[[0,127.2,37,1.5,-6,38],[34,127.6,36.9,1.6,6,38],[68,127.8,36.2,2,8,34],[100,127.6,36.7,1.05,0,48]],
+  ph:[[34,2,2],[68,'a0',-1],[100,0,0]], pin:[[72,127.57,36.3,'battle','left'],[88,128.26,35.73,'fort','left'],[60,126.7,37.2,'ship','left']],
+  arr:[[0,36,58,80],[1,68,76,0],[2,86,98,0]], ter:{silla:[36,62]},
+  fx:[A('b1',0,26,[[127.1,36.5],[127.05,37.3]],240,c('baekje'),{unit:'spear',clashPct:24,untilPct:42}), A('s1',0,26,[[128.6,36.4],[127.8,37.2]],240,c('silla'),{unit:'spear',clashPct:24,untilPct:36}), A('g1',0,22,[[127,38.2],[127.3,37.75]],240,c('goguryeo'),{unit:'spear',clashPct:22,losses:.3,breakPct:28,fleeTo:[126.6,39],untilPct:38}),
+      A('s2',36,58,[[128.4,36.5],[127.6,37.1],[127.05,37.5]],280,c('silla'),{unit:'spear',untilPct:68}),
+      A('b3',68,80,[[127,36.25],[127.5,36.3]],300,c('baekje'),{unit:'sword',clashPct:79,losses:.6,breakPct:88,fleeTo:[126.9,36.1]}), A('s3',68,80,[[128.15,36.35],[127.68,36.3]],320,c('silla'),{unit:'spear',clashPct:79,losses:.12}), V(74,86,'s3','b3',160)] }; },
+6: function(c){ return { b:[121.6,37.6,128.6,42.6], cam:[[0,124,41,1.4,-14,36],[34,125.3,39.9,2,4,32],[66,125.3,39.8,2.2,10,30],[100,124.9,40.2,1.1,0,46]],
+  ph:[[36,1,1],[70,0,0],[100,'a2',0]], pin:[[42,125.3,39.65,'battle','right'],[22,125.75,39.02,'fort','right']],
+  arr:[[0,2,30,52],[1,8,32,52],[2,70,94,0]], rivers:[[[126.6,40.4],[126.1,39.95],[125.6,39.7],[125.2,39.55]]],
+  fx:[A('su',0,34,[[123.6,41.9],[124.8,40.8],[125.35,39.9]],620,c('tang'),{unit:'spear',depth:10,clashPct:46,losses:.8,lossToPct:86,breakPct:66,fleeTo:[124,41]}), N('sn',4,32,[[122.4,38.5],[124,38.5],[125.1,38.75]],7,c('tang'),'junk',{untilPct:56}),
+      A('go',36,48,[[126.2,39.55],[125.65,39.72]],300,c('goguryeo'),{unit:'archer',clashPct:52,losses:.05}), C('gh',44,58,[[124.6,40.3],[125.05,39.95]],90,c('goguryeo'),{clashPct:56}), V(44,68,'go','su',420)] }; },
+7: function(c){ return { b:[120.6,39.2,126.6,42.6], cam:[[0,122.7,41.1,1.5,-10,36],[34,122.8,41,2,6,32],[66,122.8,40.8,2.5,12,28],[100,122.9,41,1.1,0,46]],
+  ph:[[34,1,1],[66,'a0',0],[100,0,0]], pin:[[68,122.75,40.85,'fort','left'],[6,123.17,41.27,'battle','right']], arr:[[0,34,56,80]], ground:'steppe',
+  fx:[A('t1',0,22,[[121.6,41.3],[122.4,41.35],[122.95,41.3]],420,c('tang'),{unit:'spear',clashPct:20,losses:.1,untilPct:36}), V(8,24,'t1','y1',200), A('y1',0,10,[[123.4,41.25],[123.25,41.27]],130,c('goguryeo'),{unit:'archer',clashPct:20,losses:.7,untilPct:34}), K(18,34,[123.17,41.27],12,3,{untilPct:40}),
+      A('t2',34,50,[[122.1,41.05],[122.7,40.98]],460,c('tang'),{unit:'spear',clashPct:48,losses:.12,untilPct:64}), A('gy',34,48,[[124.2,40.9],[123.3,40.95]],420,c('goguryeo'),{unit:'spear',clashPct:48,losses:.6,breakPct:58,fleeTo:[124.6,40.8],untilPct:66}),
+      M(64,70,[[122.62,40.72],[122.6,40.9],[122.75,41],[122.92,40.92],[122.92,40.74]]), A('as',66,70,[[122.8,40.84],[122.76,40.86]],90,c('goguryeo'),{unit:'archer',facing:290}), A('t3',66,76,[[121.9,40.95],[122.42,40.88]],420,c('tang'),{unit:'spear',clashPct:78,losses:.35,breakPct:92,fleeTo:[121.2,41]}), V(70,92,'as','t3',360), V(72,90,'t3','as',240)] }; },
+8: function(c){ return { b:[123.6,34.6,130,37.8], cam:[[0,127.6,36.1,1.6,8,36],[34,126.1,36,1.7,-8,34],[68,126.9,36.2,2.4,4,32],[100,126.8,36.2,1.15,0,46]],
+  ph:[[36,0,0],[68,1,1],[100,2,2]], pin:[[10,127.2,36.2,'battle','right'],[42,126.7,36,'ship','bottom'],[70,126.91,36.28,'fort','top']],
+  arr:[[0,2,28,60],[1,36,58,84]], ter:{baekje:[0,0,94]},
+  fx:[A('ku',0,26,[[128.7,35.95],[127.9,35.95],[127.38,36.17]],520,c('silla'),{unit:'spear',clashPct:22,losses:.14,untilPct:68}), A('gb',0,20,[[127,36.22],[127.17,36.2]],56,c('baekje'),{unit:'sword',clashPct:22,losses:.96,lossToPct:36,untilPct:46}), V(14,30,'ku','gb',120),
+      N('sd',34,60,[[123.9,35.95],[125.4,35.85],[126.5,35.98]],13,c('tang'),'junk',{formation:'wedge'}), A('td',58,74,[[126.68,36.05],[126.83,36.2]],300,c('tang'),{unit:'spear',size:.8}), A('sl',66,78,[[127.3,36.2],[127.02,36.26]],320,c('silla'),{unit:'spear',size:.8}), K(76,98,[126.91,36.29],16,2.6)] }; },
+9: function(c){ return { b:[121.6,36.6,129.4,42.8], cam:[[0,125.8,39.3,2.2,0,36],[34,125.3,39.8,1.25,-8,42],[68,125.8,39,2.1,6,32],[100,125.8,39.4,1.1,0,46]],
+  ph:[[34,1,1],[68,'a0',0],[100,0,0]], pin:[[70,125.75,39.02,'battle','right'],[4,125.75,39.02,'fort','left',68]],
+  arr:[[0,34,60,0],[1,38,60,0],[2,42,62,0]], ter:{goguryeo:[0,0,95]},
+  fx:[R(4,34,[125.75,39.02],14,c('goguryeo')), R(12,34,[126.19,41.13],10,'#ffb45a'),
+      A('tl',34,66,[[123.7,41.4],[124.9,40.6],[125.6,39.35]],460,c('tang'),{unit:'spear',clashPct:74,losses:.1}), N('tn',36,62,[[122.6,38.6],[124.2,38.8],[125.15,38.75]],8,c('tang'),'junk'), A('ss',40,66,[[127,37.7],[126.6,38.4],[125.95,38.82]],380,c('silla'),{unit:'spear',clashPct:74,losses:.1}),
+      A('gd',60,66,[[125.85,39.08],[125.75,39.05]],150,c('goguryeo'),{unit:'sword',clashPct:74,losses:.85,lossToPct:92}), V(68,86,'tl','gd',240), K(76,98,[125.75,39.02],16,3)] }; },
+10: function(c){ return { b:[123,34.2,130,39.8], cam:[[0,126.9,38,1.7,-6,36],[34,126.8,37.2,1.7,6,36],[66,126.2,36.3,1.8,-6,34],[100,127.3,37,1,0,48]],
+  ph:[[32,'a0',-2],[70,0,0],[100,2,2]], pin:[[34,127.08,38.02,'battle','right'],[54,126.62,36.02,'ship','right'],[82,126.6,39.1,'fort','top']],
+  arr:[[0,4,28,62],[1,46,60,84],[2,48,60,84]], ter:{silla:[72,95]}, old:{silla:72},
+  fx:[A('tg',0,34,[[126.5,38.9],[126.9,38.4],[127.05,38.14]],420,c('tang'),{unit:'spear',clashPct:36,losses:.55,breakPct:50,fleeTo:[126.2,39.2],untilPct:62}), A('sv',0,34,[[127.5,37.4],[127.12,37.92]],420,c('silla'),{unit:'spear',clashPct:36,losses:.1,untilPct:66}), V(28,48,'sv','tg',260),
+      N('sr',46,62,[[124.3,36.3],[125.6,36.35],[126.3,36.15]],9,c('tang'),'junk',{losses:.7,lossFromPct:60,lossToPct:74}), N('si',46,62,[[125.5,35.5],[126,35.65],[126.35,35.95]],9,c('silla'),'junk',{losses:.1,lossFromPct:62,lossToPct:72}), mk('field','volley',58,74,[[126.15,35.85],[126.05,36.2]],{count:260,spread:7}), mk('field','volley',60,72,[[126.05,36.25],[126.15,35.85]],{count:160,spread:7})] }; },
+11: function(c){ return { b:[121,34.2,131.6,45], cam:[[0,126.4,42.4,1.5,-8,38],[34,127.6,37,1.7,6,38],[66,127.8,42.2,1.3,-4,40],[100,127,40,1,0,50]],
+  ph:[[34,0,0],[67,1,1],[100,2,2]], pin:[[24,128.2,43.35,'city','right'],[38,128.2,36.4,'city','right'],[72,129.15,44.1,'star','left']],
+  arr:[[0,3,26,60]], ter:{balhae:[66,94]},
+  fx:[P(1,27,[[123.3,41.3],[125.2,42.5],[128.0,43.3]],20,'pilgrim',c('balhae'),{untilPct:42}), T(27,100,[128.2,43.35],c('balhae')),
+      W(35,62,[[129.22,35.84],[127.93,36.97],[127.49,36.64],[127.39,35.41],[128.89,35.23],[127.95,37.35]],c('silla'),{arrive:[42,46,50,54,58]}), S(36,64,[129.22,35.84],40,4),
+      S(68,92,[[129.15,44.1],[129.2,42.7],[130.4,42.85]],70,4), R(70,98,[129.15,44.1],20,c('balhae'))] }; },
+12: function(c){ return { b:[124.4,34.2,130.2,39.8], cam:[[0,127,36.8,1.35,-6,40],[34,126.8,37.8,1.9,6,36],[66,128,36.3,2,8,32],[100,127.4,36.9,1,0,48]],
+  ph:[[34,'f:hubaekje',1],[66,0,0],[100,2,2]], pin:[[36,126.55,37.97,'city','left'],[70,127.15,35.82,'fort','left'],[80,128.35,36.13,'battle','right']], arr:[[0,74,90,0]],
+  fx:[T(4,100,[127.15,35.82],c('hubaekje'),{untilPct:88}), T(16,34,[127.2,38.25],'#c8a24a',{untilPct:36}), S(4,32,[127.15,35.82],34,3.4),
+      T(36,100,[126.55,37.97],c('goryeo')), S(38,62,[126.55,37.97],56,4), R(38,62,[126.55,37.97],14,c('goryeo')),
+      A('wg',66,86,[[127,37.5],[127.8,36.7],[128.25,36.25]],460,c('goryeo'),{unit:'spear',clashPct:84,losses:.08}), C('wc',70,86,[[128.9,36.7],[128.5,36.3]],70,c('goryeo'),{clashPct:85}), A('hj',66,84,[[127.4,35.9],[128.2,36.08]],340,c('hubaekje'),{unit:'sword',clashPct:84,losses:.55,breakPct:92,fleeTo:[127.4,35.8]}), V(80,92,'wg','hj',200)] }; },
+13: function(c){ return { b:[122,37.6,128.4,42.8], cam:[[0,124.6,41,1.4,-12,38],[34,125.3,39.8,2.1,4,32],[66,125.1,40,2.2,8,32],[100,125,39.9,1.25,0,44]],
+  ph:[[36,'a0',0],[68,'a1',2],[100,2,2]], pin:[[12,125.4,40.05,'battle','right'],[24,125.4,39.45,'fort','left'],[72,124.75,40.05,'fort','left']],
+  arr:[[0,2,20,46],[1,38,62,0]], ter:{gangdong:[70,94]},
+  fx:[C('kh',0,20,[[123,42.6],[124.4,41.4],[125.25,40.25]],190,c('khitan'),{clashPct:18,losses:.05,untilPct:42}), A('bo',0,14,[[125.6,39.7],[125.42,39.98]],180,c('goryeo'),{unit:'spear',clashPct:18,losses:.6,breakPct:22,fleeTo:[125.8,39.2],untilPct:32}),
+      A('an',20,26,[[125.55,39.35],[125.45,39.45]],130,c('goryeo'),{unit:'archer',facing:350,clashPct:30,losses:.05,untilPct:42}), V(24,38,'an','kh',200),
+      P(38,62,[[126.5,38.1],[126.1,39.1],[125.3,39.9]],8,'horse',c('goryeo')), T(38,100,[125.45,40.12],c('khitan'),{untilPct:74}), R(50,68,[125.35,40.02],10,'#ffd76a'),
+      S(70,96,[[124.55,40.1],[124.7,39.95],[125.2,40]],60,2.6), M(72,94,[[124.5,40.25],[124.9,40.3],[125.4,40.25]],{size:.45})] }; },
+14: function(c){ return { b:[121.8,37.2,128.4,42.6], cam:[[0,125.8,38.9,1.5,0,38],[34,124.8,40,2.1,-8,32],[68,125.3,39.95,2.5,8,28],[100,125.2,40,1.15,0,46]],
+  ph:[[34,2,2],[68,1,1],[100,0,0]], pin:[[70,125.2,40,'battle','right'],[38,124.55,40.1,'fort','left'],[14,126.55,37.97,'city','right']], arr:[[0,34,50,72],[1,68,82,0]],
+  fx:[C('k1',0,24,[[124.6,40.6],[125.6,39.4],[126.4,38.3]],190,c('khitan'),{clashPct:999,untilPct:34}), K(20,32,[126.55,37.97],12,2.6,{untilPct:38}),
+      C('k2',34,48,[[123.4,41.4],[124.1,40.6],[124.45,40.25]],200,c('khitan'),{clashPct:47,losses:.3,untilPct:62}), A('hh',34,42,[[124.9,39.9],[124.65,40.05]],260,c('goryeo'),{unit:'archer',clashPct:47,losses:.05,untilPct:64}), V(42,58,'hh','k2',260),
+      C('k3',66,78,[[126,39.2],[125.6,39.6],[125.3,39.9]],220,c('khitan'),{clashPct:78,losses:.88,lossToPct:97,breakPct:90,fleeTo:[124.7,40.6]}), A('gj',66,77,[[124.7,40.15],[125.08,40.05]],420,c('goryeo'),{unit:'spear',clashPct:78,losses:.06}), C('g2',74,84,[[126.1,39.8],[125.5,39.85]],100,c('goryeo'),{clashPct:83}), V(72,94,'gj','k3',420)] }; },
+15: function(c){ return { b:[125,37.2,131,42.6], cam:[[0,128.2,40.6,1.5,10,38],[34,127.4,39.3,1.6,-6,36],[68,128.3,40.5,1.8,6,36],[100,128,40,1.05,0,46]],
+  ph:[[34,2,2],[68,0,0],[100,1,1]], pin:[[36,126.55,37.97,'city','left'],[72,128.4,40.5,'fort','right'],[8,127.4,39.8,'battle','left']],
+  arr:[[0,2,24,50],[1,40,64,0]], ter:{dongbuk9:[70,90]},
+  fx:[C('jj',0,22,[[129.3,41.5],[128.5,40.6],[127.6,39.95]],170,c('jurchen'),{clashPct:21,losses:.05,untilPct:42}), A('jk',0,18,[[127.1,39.4],[127.35,39.75]],200,c('goryeo'),{unit:'spear',clashPct:21,losses:.5,breakPct:27,fleeTo:[126.9,38.9],untilPct:36}),
+      A('bm',36,64,[[126.7,38.2],[127.3,39.2],[127.9,40.1]],520,c('goryeo'),{unit:'spear',clashPct:62,losses:.06,untilPct:80}), C('bc',40,66,[[126.8,38.3],[127.6,39.2],[128.2,40.2]],110,c('goryeo'),{clashPct:64,untilPct:80}), A('j2',52,60,[[128.7,40.8],[128.35,40.45]],220,c('jurchen'),{unit:'cavalry',clashPct:63,losses:.4,breakPct:70,fleeTo:[129.6,41.8],untilPct:80}),
+      S(72,94,[[127.6,39.95],[128.3,40.35],[129.1,40.85]],78,3), M(74,95,[[127.5,40.3],[128.1,40.75],[128.9,41.15],[129.35,41.1]],{size:.5})] }; },
+16: function(c){ return { b:[122.4,32.9,130.2,42.6], cam:[[0,125.6,39.6,1.5,-10,36],[34,127,37.4,2.2,6,32],[68,126.4,35.4,1.8,-4,36],[100,126.6,36.4,1.05,0,48]],
+  ph:[[36,1,1],[68,2,2],[100,3,3]], pin:[[24,126.42,37.73,'fort','left'],[8,125.2,40,'battle','right'],[42,127.2,37.13,'battle','right'],[72,126.26,34.48,'ship','left']],
+  arr:[[0,2,20,44],[1,68,82,0]],
+  fx:[C('mg',0,18,[[123.8,42.2],[124.7,41.2],[125.15,40.25]],200,c('mongol'),{clashPct:17,losses:.18,untilPct:34}), A('ps',0,6,[[125.3,39.9],[125.22,39.98]],110,c('goryeo'),{unit:'archer',facing:350,untilPct:32}), V(12,28,'ps','mg',240),
+      N('gh',22,34,[[126.62,37.9],[126.5,37.84]],5,c('goryeo'),'junk',{size:.3,untilPct:42}), S(26,44,[126.42,37.72],26,1.8,{size:.5}),
+      C('m2',36,50,[[127,38.3],[127.15,37.35]],120,c('mongol'),{clashPct:50,losses:.4,breakPct:58,fleeTo:[126.9,38.6],untilPct:68}), A('ky',36,42,[[127.25,37],[127.2,37.12]],90,c('goryeo'),{unit:'archer',facing:350,untilPct:70}), V(44,60,'ky','m2',220),
+      N('sb',68,83,[[125.7,37.2],[125.6,36],[125.95,34.6]],8,c('goryeo'),'junk',{formation:'box',size:.42}), N('s2',85,97,[[126.1,34.3],[126.3,33.9],[126.45,33.6]],5,c('goryeo'),'junk',{size:.4}), R(94,100,[126.5,33.42],10,c('goryeo'))] }; },
+17: function(c){ return { b:[123.6,34.4,131.4,43.4], cam:[[0,126.9,37.7,2,0,38],[34,127.8,41.4,1.5,-6,38],[68,127.8,41.4,1.4,4,40],[100,127.4,39.4,1,0,50]],
+  ph:[[34,0,0],[68,1,1],[100,2,2]], pin:[[6,126.98,37.55,'city','right'],[40,126.7,41.35,'fort','left'],[54,129.85,42.4,'fort','left']], arr:[], ter:{sagun:[40,54],yukjin:[54,68]}, tm:.9,
+  fx:[P(2,24,[[126.55,37.97],[126.75,37.8],[126.96,37.6]],10,'wagon',c('joseon'),{untilPct:40,size:.8}), S(10,34,[126.98,37.55],90,5), M(16,34,[[126.85,37.52],[126.88,37.66],[127.02,37.68],[127.1,37.56]],{size:.42}),
+      A('cy',36,52,[[126.2,40.2],[126.6,41.1]],220,c('joseon'),{unit:'spear',untilPct:76}), A('kj',50,66,[[129.2,41.3],[129.7,42.2]],220,c('joseon'),{unit:'spear',untilPct:82}),
+      S(56,80,[[126.9,41.35],[126.2,40.95],[129.8,42.45],[130.3,42.6]],60,2.6), W(70,94,[[124.4,40],[125.7,40.8],[126.9,41.7],[128.1,41.6],[129,42.2],[130,42.95],[130.6,42.35]],'#fde047',{arrive:[74,78,82,86,90,94],links:1})] }; },
+18: function(c){ return { b:[124.6,33.8,130.4,40], cam:[[0,128.6,35.6,1.6,10,36],[24,127.2,37.4,1.3,0,40],[38,128.3,34.9,3,-10,28],[52,126.7,34.7,2.8,8,28],[66,127.8,34.9,2.8,-6,28],[78,126.8,37.4,2.6,6,30],[100,127.2,36.6,1.05,0,48]],
+  ph:[[32,0,0],[72,1,-1],[100,2,2]], pin:[[4,129.05,35.13,'battle','right'],[36,128.5,34.8,'ship','right'],[74,126.83,37.6,'battle','left'],[49,126.31,34.57,'ship','left'],[61,127.87,34.94,'ship','top']],
+  arr:[[0,8,30,40]],
+  fx:[N('jp',0,8,[[130.1,34.3],[129.4,34.85]],14,c('japan'),'junk',{formation:'box',untilPct:34}), A('ja',8,30,[[129,35.3],[127.6,36.9],[126,38.9]],460,c('japan'),{unit:'musket',formation:'column',untilPct:36}), K(6,20,[129.05,35.18],10,2.4,{untilPct:26}),
+      N('ys',32,40,[[128.1,34.62],[128.38,34.72]],9,c('joseon'),'junk',{formation:'wedge',size:.3,untilPct:49}), N('tt',32,40,[[128.2,34.62],[128.42,34.73]],3,c('joseon'),'turtle',{formation:'line',size:.34,untilPct:49}), N('j1',32,40,[[128.85,34.95],[128.62,34.8]],14,c('japan'),'junk',{formation:'box',size:.26,losses:.8,lossFromPct:40,lossToPct:48,untilPct:49}), B(38,48,'ys','j1',90,{both:false}), B(38,48,'tt','j1',50,{both:false}),
+      N('y2',48,53,[[126.12,34.62],[126.27,34.58]],13,c('joseon'),'junk',{formation:'line',size:.2,untilPct:61}), N('j2',48,54,[[126.75,34.42],[126.42,34.53]],30,c('japan'),'junk',{formation:'box',size:.18,losses:.35,lossFromPct:53,lossToPct:60,untilPct:61}), B(51,60,'y2','j2',90,{both:false}),
+      N('y3',60,65,[[127.6,34.82],[127.8,34.9]],12,c('joseon'),'junk',{formation:'wedge',size:.24,untilPct:73}), N('j3',60,65,[[128.2,34.95],[127.98,34.93]],20,c('japan'),'junk',{formation:'box',size:.22,losses:.7,lossFromPct:65,lossToPct:72,untilPct:73}), B(63,72,'y3','j3',90,{both:false}),
+      M(72,75,[[126.74,37.57],[126.8,37.63],[126.9,37.63]],{size:.4}), A('gy',72,76,[[126.82,37.62],[126.82,37.6]],110,c('joseon'),{unit:'archer',facing:110,size:.7}), A('jh',72,82,[[127.25,37.45],[126.97,37.56]],420,c('japan'),{unit:'musket',clashPct:83,losses:.5,breakPct:94,fleeTo:[127.4,37.4],size:.7}), V(76,94,'gy','jh',420), Q(78,92,[126.83,37.6],[127.02,37.54],24,{radius:2.5})] }; },
+19: function(c){ return { b:[122.6,36.4,129.4,42.8], cam:[[0,125,40,1.5,-8,38],[34,126,39.2,1.35,4,38],[56,127.2,37.5,2.8,8,28],[100,127,37.7,1.5,0,42]], sky:'snow', ground:'snow',
+  ph:[[34,0,0],[70,1,1],[100,2,2]], pin:[[6,124.55,40.15,'battle','left'],[50,127.18,37.47,'fort','right'],[78,127.05,37.52,'text','left']], arr:[[0,2,20,44],[1,34,52,86]],
+  fx:[C('hu',0,28,[[123.9,41.2],[124.7,40.2],[126.2,38.4]],190,c('qing'),{clashPct:999,untilPct:36}), A('ub',10,16,[[125,39.9],[124.9,40.05]],90,c('joseon'),{unit:'archer',facing:320,untilPct:34}), V(12,26,'ub','hu',150),
+      C('ch',34,52,[[123.6,42],[125.2,40.4],[126.9,37.75]],260,c('qing'),{clashPct:999}), M(46,52,[[127.08,37.42],[127.1,37.53],[127.24,37.55],[127.3,37.45],[127.2,37.38]],{size:.42}), A('ns',46,52,[[127.2,37.45],[127.18,37.48]],90,c('joseon'),{unit:'archer',facing:320,size:.7}), V(54,70,'ns','ch',220), Q(56,72,[126.95,37.62],[127.16,37.5],22,{radius:2.5}),
+      P(72,86,[[127.18,37.46],[127.08,37.51]],7,'pilgrim',c('joseon'),{size:.6}), T(72,100,[127.02,37.56],c('qing'),{size:.7})] }; },
+20: function(c){ return { b:[122.4,34.4,130.4,40], cam:[[0,126.9,37.4,1.7,0,40],[34,125.6,37.6,2,-10,32],[68,126.4,37.5,2,6,34],[100,127.4,37.2,1.05,0,48]],
+  ph:[[32,'',-2],[68,0,0],[100,2,2]], pin:[[34,126.42,37.75,'battle','right',52],[52,126.52,37.66,'battle','right',70],[84,126.42,37.73,'text','left']], arr:[[0,33,48,60],[1,50,62,74]],
+  fx:[mk('diffusion','spread',3,30,[[126.98,37.55],[126.55,37.97],[127.1,37.0],[127.15,35.82],[128.6,35.87],[125.75,39.02],[127.93,37.35]],{kind:'print',radius:5,untilPct:36}),
+      N('fr',32,46,[[123.4,37.85],[125,37.95],[126.05,37.78]],7,c('west'),'line',{size:.42,untilPct:54}), A('g1',32,40,[[126.5,37.72],[126.44,37.75]],70,c('joseon'),{unit:'musket',facing:270,size:.7,untilPct:72}), Q(43,52,[126.02,37.79],[126.45,37.74],40,{radius:2}),
+      N('us',50,60,[[123.2,36.95],[124.8,37.1],[126.05,37.55]],5,c('west'),'line',{size:.42,untilPct:72}), Q(58,68,[126.02,37.54],[126.5,37.65],44,{radius:2}), K(60,70,[126.52,37.64],6,1.4,{untilPct:76}),
+      N('un',68,80,[[127.6,34.5],[125.7,35.4],[125.8,37.3]],1,c('japan'),'line',{size:.5,untilPct:88}), R(84,100,[[129.05,35.13],[127.43,39.17],[126.62,37.46]],13,'#ffd76a')] }; },
+21: function(c){ return { b:[125.4,36.6,132.6,44.2], cam:[[0,128.2,40.6,1.1,0,42],[34,129.7,43,2.6,-8,30],[68,128.8,42.4,2.6,8,28],[100,129,42,1.2,0,44]],
+  ph:[[34,1,1],[67,2,2],[100,3,3]], pin:[[2,126.98,37.55,'city','left'],[20,129.42,42.77,'fort','left'],[38,129.8,43.1,'battle','right'],[70,128.75,42.4,'battle','left']], arr:[[0,4,28,50],[1,34,46,64],[2,67,78,0]],
+  fx:[P(2,30,[[127.1,37.8],[128.4,40.2],[129.3,42.5]],22,'pilgrim',c('army'),{untilPct:42}), W(22,40,[[129.42,42.77],[131.9,43.12],[130.3,42.9]],c('army'),{arrive:[28,32]}),
+      A('hb',34,40,[[129.6,43.35],[129.72,43.2]],110,c('army'),{unit:'musket',facing:150,size:.8,untilPct:68}), A('j1',34,46,[[130.1,42.75],[129.88,43.02]],200,c('japan'),{unit:'musket',clashPct:48,losses:.55,breakPct:60,fleeTo:[130.3,42.6],size:.8,untilPct:68}), V(44,62,'hb','j1',260,{kind:'musket'}),
+      A('kc',67,73,[[128.95,42.65],[128.82,42.5]],120,c('army'),{unit:'musket',facing:230,size:.8}), A('j2',67,80,[[128.2,42.05],[128.6,42.32]],260,c('japan'),{unit:'musket',clashPct:80,losses:.6,breakPct:93,fleeTo:[128,41.9],size:.8}), V(74,95,'kc','j2',360,{kind:'musket'}), V(78,92,'j2','kc',140,{kind:'musket'})] }; },
+22: function(c){ var l38 = [[124.9,38],[126,38],[127.2,38],[128.6,38]]; return { b:[123.4,33.6,131.2,43.2], cam:[[0,127.2,37.6,1.3,0,42],[34,127.2,38,1.9,4,38],[68,126.98,37.5,2.2,-4,36],[100,127.2,38,1,0,50]],
+  ph:[[34,0,0],[67,1,1],[100,2,2]], pin:[[4,126.98,37.55,'star','left'],[22,127.9,38,'text','top'],[84,126.98,37.55,'text','right']], arr:[], line:[20,32,l38], own:halves([[124.2,38],[126,38],[128,38],[131,38]]), tag:68, ter:{rok:[20,36],dprk:[20,36]}, old:{joseon:20}, sky:'dawn',
+  fx:[R(2,24,[[126.98,37.55],[125.75,39.02],[129.05,35.13],[126.9,35.16],[129.8,41.8]],15,'#ffe08a'),
+      R(82,100,[126.98,37.55],14,c('rok')), T(84,100,[126.98,37.6],c('rok'))] }; },
+23: function(c){ var W0=[[125,38],[126.4,38],[127.6,38],[128.7,38.05]], W1=[[126.9,34.9],[128.25,35.35],[128.4,36.05],[129.4,36.15]], W2=[[125.2,37.9],[126.6,38],[127.7,38.05],[128.6,38.1]], W3=[[124.7,40],[125.9,40.6],[127.9,41.1],[129.8,41.8]], W4=[[126.3,36.95],[127.2,37],[128.2,37.2],[129.3,37.2]];
+  return { b:[123.4,33.8,131.2,42.6], cam:[[0,127.4,38,1.5,0,38],[30,128.3,35.9,2,6,34],[42,126.7,37.4,2.2,-8,32],[66,126.6,39.6,1.3,0,40],[100,127.2,38.2,1.05,0,48]], sky:'smoke',
+  ph:[[36,0,0],[72,2,2],[100,4,4]], pin:[[2,127.1,37.95,'battle','right',34],[24,128.5,36.02,'fort','left',44],[40,126.55,37.42,'ship','left'],[56,125.75,39.02,'city','right'],[90,126.98,37.55,'text','right']], arr:[[0,3,22,40],[1,37,45,60],[2,46,68,82],[3,76,96,0]],
+  ter:{rok:[-1],dprk:[-1]},
+  fx:[X(0,100,moves([[2,W0],[24,W1],[44,W1],[52,W2],[70,W3],[78,W3],[96,W4],[100,W4]]),c('dprk'),c('rok')),
+      mk('modern','tanks',2,22,[[127.1,38.2],[127.1,37.2],[128.1,36.3]],{count:8,color:'#7a5a4a',size:.7,untilPct:40}), Q(4,20,[127.2,38.3],[127.2,37.5],40), Q(24,44,[128.1,36.3],[128.6,35.9],50), Q(26,44,[128.8,35.8],[128.2,36.2],50),
+      N('ic',34,46,[[124.6,36.7],[125.5,37],[126.3,37.38]],14,c('rok'),'destroyer',{formation:'box',size:.36,untilPct:64}), Q(40,48,[126.1,37.3],[126.65,37.45],30,{radius:2.5}), mk('modern','aircraft',38,52,[[125.2,36.6],[126.4,37.3],[127.6,38.2]],{count:6,model:'fighter',color:c('rok'),size:.7}),
+      mk('modern','tanks',50,70,[[126.9,37.7],[125.9,39],[125.6,40]],{count:9,color:'#6a7a5a',size:.7,untilPct:84}),
+      A('cn',74,96,[[125.3,40.6],[126,39.3],[126.9,37.85]],520,c('dprk'),{unit:'musket'})] }; },
+24: function(c){ var D=[[126.68,37.95],[127.0,38.18],[127.5,38.32],[128.05,38.36],[128.36,38.6]]; return { b:[123.8,33.8,130.8,42.6], cam:[[0,127,38.1,2.4,0,38],[34,127.6,38.2,2.2,6,36],[68,127.4,37.8,1.3,0,42],[100,127.2,37.8,1,0,50]], sky:'night',
+  ph:[[34,0,0],[67,1,1],[100,'k2',-1]], pin:[[3,126.68,37.95,'star','left'],[38,127.9,38.42,'text','top']], arr:[], line:[34,48,D], own:halves([[124.2,38.05],[124.85,38.02],[125,37.72],[126.1,37.72],[126.5,37.8]].concat(D,[[131,38.75]])),
+  fx:[R(2,32,[126.68,37.95],12,'#ffe08a'),
+      L(66,96,[[126.98,37.55],[126.7,37.45],[129.05,35.13],[128.6,35.87],[127.38,36.35],[126.85,35.16],[129.3,35.54]],620,3), L(70,96,[[125.75,39.02],[127.5,39.9]],70,1.8)] }; }
+};
+
+/* ── 설정 만들기 ── */
+function name(i, r){
+  if (r === '') return '';
+  if (typeof r === 'number') return pinTx(i, r, 'short');
+  if (r.charAt(0) === 'a'){ var a = arrow(i, +r.slice(1)); return a && a.label ? arrTx(a.label) : ''; }
+  if (r.indexOf('f:') === 0) return facTx(i, r.slice(2));
+  return tx(function(P){ return scOf(P, i).step; });
+}
+function clear(k){ return k > 0 ? k : undefined; }
+function build(i){
+  var s = SPEC[i](col), civ = SC[i]._civ, dark = s.sky === 'night', ter = [], tag = [], names = [];
+  /* 앞 장면의 땅: 바뀌는 순간까지만 */
+  Object.keys(s.old || {}).forEach(function(f){ var a = SC[i - 1]._civ.terr[f]; if (a) ter.push({ startPct: 0, showPct: 0, endPct: .01, untilPct: s.old[f], coords: ring(a), color: col(f), opacity: .3 }); });
+  Object.keys(civ.vis).forEach(function(f){
+    var t = (s.ter || {})[f] || [0, 0]; if (!civ.vis[f]) return;
+    if (t[0] >= 0) ter.push({ startPct: t[0], endPct: Math.max(t[0] + .01, t[1]), untilPct: clear(t[2]), coords: (s.own && s.own[f]) || ring(civ.terr[f]), color: col(f), opacity: .34 });
+    if (civ.labs[f]) tag.push({ startPct: s.tag || t[1] || 0, untilPct: clear(t[2]), coord: ll(civ.labs[f][0], civ.labs[f][1]), label: facTx(i, f), icon: 'text', color: col(f), font: 15 });
+  });
+  var pins = s.pin.map(function(p, j){ return { startPct: p[0], coord: [p[1], p[2]], label: pinTx(i, j, 'short'), icon: p[3], side: p[4], untilPct: clear(p[5]), color: col(SC[i].pins[j].color) }; });
+  var routes = s.arr.map(function(a){ var w = arrow(i, a[0]); return w && { startPct: a[1], endPct: a[2], untilPct: clear(a[3]), coords: w.pts, color: w.color, width: 3.6, label: w.label ? arrTx(w.label) : '' }; }).filter(Boolean);
+  if (s.line) routes.push({ startPct: s.line[0], endPct: s.line[1], coords: s.line[2], color: '#fde047', width: 3, dash: true, head: false });
+  var at = 0, steps = [], ph = s.ph.map(function(p, j){ steps.push({ atPct: at, date: p[2] >= 0 ? pinTx(i, p[2], 'yearTxt') : p[2] === -2 ? '' : tx(function(P){ return scOf(P, i).year; }), text: pointTx(i, j) }); at = p[0]; return { endPct: p[0], name: name(i, p[1]) }; });
+  var cfg = { duration: { std: 26, full: 32 },
+    stage: { bounds: s.b, ground: s.ground || 'earth', relief: .5, snow: s.ground === 'snow' ? undefined : false, sky: [{ atPct: 0, preset: s.sky || 'day' }],
+      rivers: (s.rivers || []).map(function(r){ return { coords: r, width: .7 }; }),
+      camera: camera(s.cam) },
+    phases: ph, steps: steps, territories: ter, pins: pins.concat(tag), routes: routes, effects: s.fx };
+  if (i + 1 < SC.length) cfg.next = { label: tx(function(P){ return scOf(P, i + 1).title; }), delay: 6, scene: i + 1 };
+  return cfg;
+}
+
+/* ── 연결 ── */
+var opt = { quality: 'std', scenes: {} }, ctl = null, mount = F.mount;
+/* [표준 ↔ 풀 연출]에서 고른 품질을 다음 장면에도 잇는다. 3D를 못 여는 기기는 표준으로 돌아온 값이 이어진다 */
+F.mount = function(h, c, o){ var x = mount(h, c, o); x.on('quality', function(q){ opt.quality = q; }); return x; };
+/* 전체 음성 듣기 중에는 연출을 열지 않는다(열면 해설이 끊긴다) */
+function touring(){ var b = document.getElementById('docentAllBtn'); return !!(b && b.getAttribute('aria-pressed') === 'true'); }
+Object.keys(SPEC).forEach(function(i){ Object.defineProperty(opt.scenes, i, { enumerable: true, get: function(){ if (touring()) return undefined; try { return build(+i); } catch (e) { if (window.console) console.error('[hist-fx]', e); return undefined; } } }); });
+need(curLang()).then(function(){ ctl = F.attachMap(opt); window.HIST_FX = { ctl: ctl, build: build, scenes: Object.keys(SPEC).map(Number) }; });
+/* 언어를 바꾸면: 번역 자료를 받은 뒤 열려 있는 연출의 글도 바꾼다 */
+new MutationObserver(function(){ var l = curLang(); need(l).then(function(){ var x = ctl && ctl.fx(); if (x && curLang() === l) x.lang(l); }); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
 })();
 </script>
 
