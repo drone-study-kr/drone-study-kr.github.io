@@ -2762,42 +2762,66 @@ function buildPins(){
 }
 
 /* ── 도식(핀·라벨·화살표)을 화면 크기로 유지: 장면 확대(viewBox)에 맞춰 반대 스케일 ── */
-var curK = 1, mapEl = document.getElementById('map');
+var curK = 1, mapEl = document.getElementById('map'), fsK = 0;   /* fsK: 가로 전체화면 확대 때만 쓰는 글씨·선 배율(0 = 안 씀) */
 function layoutSymbols(k){
   /* 십자군 지도는 장면별 확대가 아니라 뷰(eu·lev·acl) 전환이라 k 로 축소하지 않고 뷰별 고정 크기를 쓴다 */
+  var K = fsK || 1;
   var isLev = mapEl.classList.contains('lev'), isAcl = mapEl.classList.contains('acl');
-  var pr0 = isAcl ? 9.5 : 10.5;
-  var pfs = isAcl ? 21 : (isLev ? 22 : 21), psw = isAcl ? 4.8 : (isLev ? 5 : 5.2);
-  var nfs = isLev ? 20 : 19;
-  var afs = isAcl ? 19 : (isLev ? 21 : 18);
-  var ffs = isAcl ? 18 : (isLev ? 19 : 17);
+  var pr0 = (isAcl ? 9.5 : 10.5) * K;
+  var pfs = (isAcl ? 21 : (isLev ? 22 : 21)) * K, psw = (isAcl ? 4.8 : (isLev ? 5 : 5.2)) * K;
+  var nfs = (isLev ? 20 : 19) * K;
+  var afs = (isAcl ? 19 : (isLev ? 21 : 18)) * K;
+  var ffs = (isAcl ? 18 : (isLev ? 19 : 17)) * K;
   $$('#labs .tlab').forEach(function(t){
     var fs = +t.getAttribute('data-fs') || 12;
-    t.style.fontSize = fs + 'px';
-    t.style.strokeWidth = '4.2px';
+    t.style.fontSize = fs * K + 'px';
+    t.style.strokeWidth = 4.2 * K + 'px';
   });
   $$('.sealab').forEach(function(t){
     var fs = +t.getAttribute('font-size') || 12;
-    t.style.fontSize = fs + 'px';
+    t.style.fontSize = fs * K + 'px';
   });
-  $$('.river').forEach(function(p){ p.style.strokeWidth = '1.5px'; });
-  $$('.grat line').forEach(function(l){ l.style.strokeWidth = '1px'; });
-  $$('.front').forEach(function(p){ p.style.strokeWidth = (p.classList.contains('truce') ? 2.6 : 3) + 'px'; });
-  $$('.flbl').forEach(function(t){ t.style.fontSize = ffs + 'px'; t.style.strokeWidth = '4.4px'; });
-  $$('.arw').forEach(function(p){ p.style.strokeWidth = (p.classList.contains('dash') ? 3.6 : 4.2) + 'px'; });
-  $$('.albl').forEach(function(t){ t.style.fontSize = afs + 'px'; t.style.strokeWidth = '5.2px'; });
+  $$('.river').forEach(function(p){ p.style.strokeWidth = 1.5 * K + 'px'; });
+  $$('.grat line').forEach(function(l){ l.style.strokeWidth = K + 'px'; });
+  $$('.front').forEach(function(p){ p.style.strokeWidth = (p.classList.contains('truce') ? 2.6 : 3) * K + 'px'; });
+  $$('.flbl').forEach(function(t){ t.style.fontSize = ffs + 'px'; t.style.strokeWidth = 4.4 * K + 'px'; });
+  $$('.arw').forEach(function(p){ p.style.strokeWidth = (p.classList.contains('dash') ? 3.6 : 4.2) * K + 'px'; });
+  $$('.albl').forEach(function(t){ t.style.fontSize = afs + 'px'; t.style.strokeWidth = 5.2 * K + 'px'; });
   $$('.pin').forEach(function(pg){
     var m = pg._meta; if (!m) return;
-    var c = m.c, lx = c[0] + m.ldx, ly = c[1] + m.ldy;
-    var hit = pg.querySelector('.hit'); hit.setAttribute('cx', c[0]); hit.setAttribute('cy', c[1]); hit.setAttribute('r', 22);
+    var c = m.c, lx = c[0] + m.ldx * K, ly = c[1] + m.ldy * K;
+    var hit = pg.querySelector('.hit'); hit.setAttribute('cx', c[0]); hit.setAttribute('cy', c[1]); hit.setAttribute('r', 22 * K);
     var ld = pg.querySelector('.leader'); ld.setAttribute('x1', c[0]); ld.setAttribute('y1', c[1]); ld.setAttribute('x2', lx); ld.setAttribute('y2', ly);
-    ld.style.strokeWidth = '1.5px'; ld.style.strokeDasharray = '4 4';
-    var pu = pg.querySelector('.pulse'); pu.setAttribute('cx', c[0]); pu.setAttribute('cy', c[1]); pu.setAttribute('r', pr0 + 2); pu.style.strokeWidth = '2.4px';
-    var dt = pg.querySelector('.dot'); dt.setAttribute('cx', c[0]); dt.setAttribute('cy', c[1]); dt.setAttribute('r', pr0); dt.style.strokeWidth = '2.6px';
-    var num = pg.querySelector('.pnum'); num.setAttribute('x', c[0]); num.setAttribute('y', c[1] + (isAcl ? 6 : 6.5)); num.style.fontSize = nfs + 'px';
-    var lbl = pg.querySelector('.plbl'); lbl.setAttribute('x', lx); lbl.setAttribute('y', ly + 7); lbl.style.fontSize = pfs + 'px'; lbl.style.strokeWidth = psw + 'px';
+    ld.style.strokeWidth = 1.5 * K + 'px'; ld.style.strokeDasharray = 4 * K + ' ' + 4 * K;
+    var pu = pg.querySelector('.pulse'); pu.setAttribute('cx', c[0]); pu.setAttribute('cy', c[1]); pu.setAttribute('r', pr0 + 2 * K); pu.style.strokeWidth = 2.4 * K + 'px';
+    var dt = pg.querySelector('.dot'); dt.setAttribute('cx', c[0]); dt.setAttribute('cy', c[1]); dt.setAttribute('r', pr0); dt.style.strokeWidth = 2.6 * K + 'px';
+    var num = pg.querySelector('.pnum'); num.setAttribute('x', c[0]); num.setAttribute('y', c[1] + (isAcl ? 6 : 6.5) * K); num.style.fontSize = nfs + 'px';
+    var lbl = pg.querySelector('.plbl'); lbl.setAttribute('x', lx); lbl.setAttribute('y', ly + 7 * K); lbl.style.fontSize = pfs + 'px'; lbl.style.strokeWidth = psw + 'px';
   });
 }
+/* ── 가로 전체화면 확대: 장면의 핀·진군로·이름표가 화면의 약 80%(75~85%)를 채우는 시야를 구한다 (bible-map 과 같은 규격) ──
+   W·H = 화면 크기, foot = 아래쪽 자막 자리(px). 세로 화면이면 null 을 돌려주고 원래 시야를 쓴다 */
+function fsFrame(W, H, foot){
+  fsK = 0;
+  if (!(W > H) || cur < 0){ mapEl.removeAttribute('data-fill'); layoutSymbols(1); return null; }
+  var FILL = 0.8, px = Math.max(13, Math.min(20, H / 28)), vw = 1000, box = null;
+  for (var n = 0; n < 7; n++){
+    fsK = px / 21 * vw / W; layoutSymbols(1);
+    var a = 1e9, b = 1e9, c = -1e9, d = -1e9;
+    $$('#map .arrows.on .arw, #map .arrows.on .albl, #map .fronts.on .front, #map .fronts.on .flbl, #map .pin.on .dot, #map .pin.on .plbl').forEach(function(e){
+      var r; try { r = e.getBBox(); } catch (x) { return; }
+      if (!r.width && !r.height) return;
+      a = Math.min(a, r.x); b = Math.min(b, r.y); c = Math.max(c, r.x + r.width); d = Math.max(d, r.y + r.height);
+    });
+    if (c < a){ fsK = 0; layoutSymbols(1); return null; }
+    box = [a, b, c - a, d - b];
+    vw = Math.max(box[2], box[3] * W / H) / FILL;
+  }
+  var vh = vw * H / W, u = vw / W, free = (H - foot) * u, y = box[1] - Math.max(0, (free - box[3]) / 2);
+  mapEl.setAttribute('data-fill', Math.max(box[2] / vw, box[3] / vh).toFixed(3));
+  return [box[0] + box[2] / 2 - vw / 2, y, vw, vh].map(function(v){ return +v.toFixed(1); });
+}
+function fsFrameOff(){ if (!fsK) return; fsK = 0; mapEl.removeAttribute('data-fill'); layoutSymbols(1); }
 
 /* ── 흐름 칩 · 장면 버튼 ── */
 (function buildChrome(){
@@ -3462,7 +3486,7 @@ function refreshAllContent(){
   try { wideRender(); } catch (e) {}
   try { layoutSymbols((SCENES[Math.max(0, cur)] && SCENES[Math.max(0, cur)].vb ? SCENES[Math.max(0, cur)].vb[2] : 860) / 860); } catch (e) {}
 }
-window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; },
+window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; }, fsFrame: fsFrame, fsFrameOff: fsFrameOff,
   scene: function(i, langCode){ return mergedScene(i, langCode); },
   ui: function(k, langCode){ return uiText(k, langCode); },
   state: function(){ return { ui:I18N.ui, cap:I18N.cap, cap2:I18N.cap2 }; },
@@ -5537,7 +5561,8 @@ ready(function(){
   function syncFsBase(){
     if (!isFs()) return;
     var i = ROME.cur(); var S = SCENES[i]; if (!S) return;
-    var vb = (S.vb || [0, 0, 860, 620]).join(' ');
+    var ce = document.getElementById('gvCap'), fr = null; try { fr = ROME.fsFrame(VW(), VH(), 24 + (ce && !ce.hidden ? ce.offsetHeight : 0)); } catch (e) {}
+    var vb = (fr || S.vb || [0, 0, 860, 620]).join(' ');
     if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
     /* map-ux fit 이 반응하지 않으면(적용값과 같음) 공백 하나로 재트리거 */
     setTimeout(function(){
@@ -5546,10 +5571,16 @@ ready(function(){
     }, 60);
   }
   function syncInlineBase(){
+    try { ROME.fsFrameOff(); } catch (e) {}
     var i = ROME.cur(); var S = SCENES[i]; if (!S) return;
     var vb = (S.vb || [0, 0, 860, 620]).join(' ');
     if (svg.getAttribute('viewBox') !== vb) svg.setAttribute('viewBox', vb);
   }
+  /* 전체화면에서 장면·언어·화면 방향이 바뀌면 시야를 다시 잡는다 */
+  function syncFsSoon(ms){ if (!isFs()) return; clearTimeout(syncT); syncT = setTimeout(syncFsBase, ms); }
+  document.addEventListener('rome:scene', function(){ if (isFs()) syncFsBase(); });
+  window.addEventListener('resize', function(){ syncFsSoon(280); });
+  try { new MutationObserver(function(){ syncFsSoon(200); }).observe(root, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
   function onRootClass(){
     var fs = isFs(), land = root.classList.contains('ux-land');
     if (fs && !prevFs){
@@ -8773,5 +8804,276 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 <script src="assets/page-i18n.js?v=1.0"></script>
 <script src="assets/battle-ambience/battle-ambience.js?v=1.0" defer></script>
 <script src="assets/battle-ambience/ambience-ui.js?v=1.0" defer></script>
+<!-- ▼ 장면 연출 연결 (assets/fx-modules v1.0.1 · attachMap) + 가로 전체화면 배치 2026-12-30 -->
+<style id="crusades-fx-css">
+/* ① PC: 지도 칸이 접히던 문제는 위 desk-fold-fix, 전체화면 자막 18px 고정과 독 비켜 앉기는 assets/map-ux.css·js 공용 규칙을 쓴다 */
+@media (min-width:960px){
+  body > section.usnpp[id]{ margin-top:24px !important; margin-bottom:30px !important; }
+  html.pc-below:not(.ux-fs) :is(#timelinePanel, #tgPill, #vocPanel){ opacity:0 !important; pointer-events:none !important; }   /* 5개국어 요약을 읽는 동안 떠 있는 창은 비켜 준다 */
+  html.ux-fs #dock{ position:fixed; left:0; right:0; bottom:0; top:auto; }
+  html.ux-fs .summary#timelinePanel{ flex-direction:column; align-items:stretch; gap:6px; margin:0; }
+  html.ux-fs .summary#timelinePanel > *{ flex:0 0 auto; }   /* PC 전체화면: 가로 한 줄 배치가 좁은 창에서 찌그러지던 것 */
+}
+html.ux-fs #mapbox .wm{ display:none !important; }   /* 전체화면에는 #fsWm 이 따로 있어 두 번 보이던 것 */
+
+/* ② 낮은 가로 화면: 지도를 가리던 장면 카드 줄·요약 문장을 접고 범례를 오른쪽으로 (장면 이동은 연표 칩·이전/다음 단추) */
+@media (orientation:landscape) and (max-height:520px){
+  html.gv2.ux-fs:not(.ux-land) #dock #steps, html.gv2.ux-fs:not(.ux-land) #timelinePanel :is(.headline, .ux-era){ display:none !important; }
+  html.gv2.ux-fs:not(.ux-land) .legend{ left:auto; right:54px; }
+}
+@media (orientation:portrait) and (max-width:520px){
+  html.gv2.ux-fs.ux-land #dock #steps, html.gv2.ux-fs.ux-land #timelinePanel :is(.headline, .ux-era){ display:none !important; }
+  html.gv2.ux-fs.ux-land .legend{ left:auto; right:54px; }
+}
+
+/* ③ 연출 화면: 자막 바도 자막과 같은 높이에 고정 · 90° 돌린 가로에서는 연출도 함께 돌린다 */
+.ufx-lay.ufx-full .utg-bar{ bottom:calc(18px + env(safe-area-inset-bottom, 0px)); }
+.ufx-lay:not(.ufx-full) .utg-bar{ bottom:8px; }
+html.ux-fs.ux-land .ufx-lay.ufx-full{ inset:auto; left:0; top:0; width:var(--ux-vh, 100dvh); height:var(--ux-vw, 100dvw); transform-origin:0 0; transform:translateX(var(--ux-vw, 100dvw)) rotate(90deg); }
+html.ux-fs.ux-land.land-ccw .ufx-lay.ufx-full{ transform:translateY(var(--ux-vh, 100dvh)) rotate(-90deg); }
+</style>
+<script src="assets/fx-modules/timeline-gate.js?v=1.0.1"></script>
+<script src="assets/fx-modules/fx-core.js?v=1.0.1"></script>
+<script src="assets/fx-modules/fx-attach-map.js?v=1.0.1"></script>
+<script id="crusades-fx-js">
+(function(){
+'use strict';
+if (!window.UsanFX || !UsanFX.attachMap) return;
+var root = document.documentElement, LA = '#49b6ff', IS = '#ff9f43', BY = '#b892ff', AL = '#ff6f61', GO = '#f1cf66';
+/* 글은 [한국어, English, 日本語, 繁體, 简体] 순서 */
+function T(a){ return typeof a === 'string' ? a : { ko:a[0], en:a[1], ja:a[2], 'zh-TW':a[3], 'zh-CN':a[4] }; }
+function st(at, date, text){ return { atPct:at, date:T(date), text:T(text) }; }
+function ph(end, name){ return { endPct:end, name:T(name) }; }
+var N = {
+  cp:['콘스탄티노폴리스','Constantinople','コンスタンティノープル','君士坦丁堡','君士坦丁堡'], clermont:['클레르몽','Clermont','クレルモン','克萊蒙','克莱蒙'],
+  piacenza:['피아첸차','Piacenza','ピアチェンツァ','皮亞琴察','皮亚琴察'], cologne:['쾰른','Cologne','ケルン','科隆','科隆'],
+  rhine:['라인란트','Rhineland','ラインラント','萊茵蘭','莱茵兰'], civetot:['시빗토트','Civetot','シヴィトト','基維托特','基维托特'],
+  nicaea:['니케아','Nicaea','ニカイア','尼西亞','尼西亚'], dory:['도릴라이온','Dorylaeum','ドリュラエウム','多里萊昂','多里莱乌姆'],
+  edessa:['에데사','Edessa','エデッサ','埃德薩','埃德萨'], antioch:['안티오키아','Antioch','アンティオキア','安條克','安条克'],
+  jeru:['예루살렘','Jerusalem','エルサレム','耶路撒冷','耶路撒冷'], ascalon:['아스칼론','Ascalon','アスカロン','阿斯卡隆','阿斯卡隆'],
+  damas:['다마스쿠스','Damascus','ダマスカス','大馬士革','大马士革'], aleppo:['알레포','Aleppo','アレッポ','阿勒頗','阿勒颇'],
+  mosul:['모술','Mosul','モスル','摩蘇爾','摩苏尔'], cairo:['카이로','Cairo','カイロ','開羅','开罗'], hattin:['하틴','Hattin','ヒッティーン','哈丁','哈丁'],
+  saleph:['살레프 강','Saleph River','サレフ川','薩列夫河','萨列夫河'], acre:['아크레','Acre','アッコン','阿卡','阿卡'], arsuf:['아르수프','Arsuf','アルスフ','阿爾蘇夫','阿尔苏夫'],
+  jaffa:['야파','Jaffa','ヤッファ','雅法','雅法'], venice:['베네치아','Venice','ヴェネツィア','威尼斯','威尼斯'], zara:['자라','Zara','ザラ','扎拉','扎拉'],
+  treb:['트라브존','Trebizond','トレビゾンド','特拉比松','特拉比松'], damietta:['다미에타','Damietta','ダミエッタ','達米埃塔','达米埃塔'],
+  mansura:['만수라','Mansurah','マンスーラ','曼蘇拉','曼苏拉'], tunis:['튀니스','Tunis','チュニス','突尼斯','突尼斯'],
+  tyre:['티레','Tyre','ティルス','泰爾','泰尔'], sidon:['시돈','Sidon','シドン','西頓','西顿'], beirut:['베이루트','Beirut','ベイルート','貝魯特','贝鲁特'],
+  tortosa:['토르토사','Tortosa','トルトーサ','托爾托薩','托尔托萨'], atlit:['아틀리트','Atlit','アトリット','阿特利特','阿特利特'], ruad:['루아드 섬','Ruad','ルアド島','魯阿德島','鲁阿德岛'],
+  cyprus:['키프로스','Cyprus','キプロス','賽普勒斯','塞浦路斯'], genoa:['제노바','Genoa','ジェノヴァ','熱那亞','热那亚'], pisa:['피사','Pisa','ピサ','比薩','比萨'],
+  flanders:['플랑드르','Flanders','フランドル','佛蘭德','佛兰德'], champagne:['샴페인 시장','Champagne fairs','シャンパーニュの市','香檳集市','香槟集市'],
+  toledo:['톨레도','Toledo','トレド','托萊多','托莱多'], sicily:['시칠리아','Sicily','シチリア','西西里','西西里']
+};
+function pin(at, lon, lat, name, color, side, sub, until){ var p = { startPct:at, coord:[lon, lat], label:T(N[name]), color:color, side:side || 'right', icon:'dot' }; if (sub) p.sub = sub; if (until) p.untilPct = until; return p; }
+function route(a, b, color, coords, x){ var r = { startPct:a, endPct:b, color:color, coords:coords, width:3.6 }; for (var k in x) r[k] = x[k]; return r; }
+function fx(module, type, a, b, coords, x){ var e = { module:module, type:type, startPct:a, endPct:b, coords:coords }; for (var k in x) e[k] = x[k]; return e; }
+/* 카메라: [도착 진행률, 경도, 위도, 확대, 방향, 높이]. 자막이 바뀌기 직전에 옮겨 가고, 자막이 떠 있는 동안은 그 자리를 비춘다 */
+function cams(){ var a = arguments, o = []; for (var i = 0; i < a.length; i++){ var c = a[i], n = a[i + 1]; o.push({ atPct:c[0], center:[c[1], c[2]], zoom:c[3], yaw:c[4], pitch:c[5] }); if (n && n[0] - c[0] > 7) o.push({ atPct:n[0] - 6, center:[c[1], c[2]], zoom:c[3] * 1.07, yaw:c[4] + 5, pitch:c[5] }); } return o; }
+function sky(){ var o = []; for (var i = 0; i < arguments.length; i += 2) o.push({ atPct:arguments[i], preset:arguments[i + 1] }); return o; }
+
+var CFG = [
+/* 1 · 1095 클레르몽 */
+{ duration:{std:34,full:42}, stage:{ bounds:[-5,37,35,55], ground:'grass', relief:.45, sea:.14, sky:sky(0,'dawn',30,'day',52,'overcast',66,'day',100,'dusk'),
+    camera:cams([0,9.7,45,2.2,-10,38],[19,4,46.5,2.4,6,34],[37,8.5,49.3,2.3,-6,36],[66,17,46,1.5,4,42],[83,28,41.4,2.8,8,32],[95,17,46,1.12,0,48]) },
+  phases:[ph(18,['원군을 청하다','A plea for aid','援軍の要請','請求援軍','请求援军']),ph(36,['클레르몽의 호소','The call at Clermont','クレルモンの訴え','克萊蒙的號召','克莱蒙的号召']),ph(64,['먼저 떠난 민중 십자군','The People’s Crusade','先に発った民衆十字軍','先行的平民十字軍','先行的平民十字军']),ph(100,['동방으로','To the East','東方へ','前往東方','前往东方'])],
+  steps:[
+    st(0,['1095년 3월','March 1095','1095年3月','1095年3月','1095年3月'],['피아첸차 공의회에서 비잔티움 사절이 투르크 세력에 맞설 원군을 청한다.','At the Council of Piacenza, Byzantine envoys ask for help against the Turks.','ピアチェンツァ公会議で、ビザンツの使節がトルコ勢力に対する援軍を求める。','在皮亞琴察會議上，拜占庭使節請求援軍以對抗突厥勢力。','在皮亚琴察会议上，拜占庭使节请求援军以对抗突厥势力。']),
+    st(18,['1095년 11월 27일','27 November 1095','1095年11月27日','1095年11月27日','1095年11月27日'],['우르바누스 2세가 클레르몽에서 동방 원정을 호소한다. 연설 원문은 전해지지 않는다.','At Clermont, Urban II calls for an expedition to the East. The original text of his speech is lost.','ウルバヌス2世がクレルモンで東方遠征を訴える。演説の原文は残っていない。','烏爾巴諾二世在克萊蒙號召東征。演說原文並未流傳下來。','乌尔巴诺二世在克莱蒙号召东征。演说原文并未流传下来。']),
+    st(36,['1096년 4월 12일','12 April 1096','1096年4月12日','1096年4月12日','1096年4月12日'],['은자 피에르가 이끄는 민중 십자군이 제후들보다 먼저 쾰른에 모인다.','Led by Peter the Hermit, the People’s Crusade gathers at Cologne ahead of the nobles.','隠者ピエールが率いる民衆十字軍が、諸侯より先にケルンに集まる。','隱士彼得率領的平民十字軍，比諸侯更早在科隆集結。','隐士彼得率领的平民十字军，比诸侯更早在科隆集结。']),
+    st(48,['1096년 5~7월','May–July 1096','1096年5〜7月','1096年5~7月','1096年5~7月'],['민중 십자군이 라인란트의 유대인 공동체를 학살한다. 희생자는 2,000~12,000명으로 추정한다.','The People’s Crusade massacres Jewish communities in the Rhineland. Estimates of the dead range from 2,000 to 12,000.','民衆十字軍がラインラントのユダヤ人共同体を虐殺する。犠牲者は2,000〜12,000人と推定される。','平民十字軍屠殺萊茵蘭的猶太社群。估計有2,000至12,000人遇害。','平民十字军屠杀莱茵兰的犹太社群。估计有2,000至12,000人遇害。']),
+    st(64,['1096년 여름~가을','Summer–autumn 1096','1096年夏〜秋','1096年夏~秋','1096年夏~秋'],['제후들의 본대가 동방으로 출발한다.','The main armies of the nobles set out for the East.','諸侯の本隊が東方へ出発する。','諸侯的主力部隊向東方出發。','诸侯的主力部队向东方出发。']),
+    st(82,['1096년 10월 21일','21 October 1096','1096年10月21日','1096年10月21日','1096年10月21日'],['먼저 떠난 민중 십자군은 시빗토트에서 셀주크군에 참패한다.','The People’s Crusade, first to leave, is crushed by the Seljuks at Civetot.','先に発った民衆十字軍は、シヴィトトでセルジューク軍に大敗する。','先行的平民十字軍在基維托特慘敗於塞爾柱軍。','先行的平民十字军在基维托特惨败于塞尔柱军。'])],
+  pins:[pin(1,9.69,45.05,'piacenza',BY,'right','1095.3'),pin(18,3.08,45.78,'clermont',LA,'left','1095.11.27'),pin(36,6.96,50.94,'cologne',LA,'left','1096.4.12'),pin(48,8.43,49.32,'rhine',AL,'right','1096.5~7'),pin(60,28.98,41.01,'cp',BY,'top'),pin(82,29.5,40.7,'civetot',AL,'bottom','1096.10.21')],
+  routes:[route(38,62,GO,[[6.96,50.94],[8.43,49.32],[12,48.7],[16.5,47.3],[21,44.6],[25.2,42.1],[28.6,41.2]],{style:'road',width:3}),route(64,92,LA,[[3.4,45.9],[6.4,47.6],[8.8,48.4],[12,48.3],[16.5,46.7],[21,44],[25.2,41.7],[28.3,41]]),route(74,82,GO,[[29,41],[29.5,40.7]],{width:3})],
+  effects:[fx('diffusion','ripple',18,42,[3.08,45.78],{radius:20,color:'#ffd76a',count:4}),
+    fx('diffusion','procession',40,72,[[6.96,50.94],[8.43,49.32],[12,48.7],[16.5,47.3],[21,44.6],[25.2,42.1],[28.6,41.2]],{count:16,figure:'pilgrim',color:'#c8a24a',size:.8,untilPct:80}),
+    fx('diffusion','procession',66,100,[[3.4,45.9],[6.4,47.6],[8.8,48.4],[12,48.3],[16.5,46.7],[21,44],[25.2,41.7],[28.3,41]],{count:18,figure:'horse',color:LA,size:.85})] },
+
+/* 2 · 1096~1099 제1차 십자군 */
+{ duration:{std:40,full:48}, stage:{ bounds:[27,30.5,41,42], ground:'steppe', relief:.55, sea:.14, sky:sky(0,'dawn',22,'day',60,'day',80,'smoke',94,'dusk'),
+    camera:cams([0,29.5,40.6,2.4,-12,34],[27,30.9,39.6,3,14,26],[43,38,36.9,2.5,-8,34],[55,36.4,36.2,2.8,6,30],[71,35.2,32,3,-6,30],[95,34.6,33.6,1.2,0,48]) },
+  phases:[ph(14,['콘스탄티노폴리스 집결','Gathering at Constantinople','コンスタンティノープル集結','會師君士坦丁堡','会师君士坦丁堡']),ph(40,['소아시아를 가로질러','Across Asia Minor','小アジアを越えて','橫越小亞細亞','横越小亚细亚']),ph(70,['에데사와 안티오키아','Edessa and Antioch','エデッサとアンティオキア','埃德薩與安條克','埃德萨与安条克']),ph(100,['예루살렘','Jerusalem','エルサレム','耶路撒冷','耶路撒冷'])],
+  steps:[
+    st(0,['1096년 12월~1097년 5월','December 1096 – May 1097','1096年12月〜1097年5月','1096年12月~1097年5月','1096年12月~1097年5月'],['콘스탄티노폴리스에 모인 제후들이 비잔티움 황제에게 충성을 서약한다.','Gathered at Constantinople, the nobles swear loyalty to the Byzantine emperor.','コンスタンティノープルに集まった諸侯が、ビザンツ皇帝に忠誠を誓う。','諸侯齊聚君士坦丁堡，向拜占庭皇帝宣誓效忠。','诸侯齐聚君士坦丁堡，向拜占庭皇帝宣誓效忠。']),
+    st(14,['1097년 6월 19일','19 June 1097','1097年6月19日','1097年6月19日','1097年6月19日'],['니케아의 셀주크 수비대가 비잔티움군에 항복한다.','The Seljuk garrison of Nicaea surrenders to the Byzantines.','ニカイアのセルジューク守備隊がビザンツ軍に降伏する。','尼西亞的塞爾柱守軍向拜占庭軍投降。','尼西亚的塞尔柱守军向拜占庭军投降。']),
+    st(26,['1097년 7월 1일','1 July 1097','1097年7月1日','1097年7月1日','1097年7月1日'],['도릴라이온에서 셀주크 기병의 매복 공격을 물리친다.','At Dorylaeum the crusaders beat back an ambush by Seljuk cavalry.','ドリュラエウムで、セルジューク騎兵の待ち伏せを退ける。','十字軍在多里萊昂擊退塞爾柱騎兵的伏擊。','十字军在多里莱乌姆击退塞尔柱骑兵的伏击。']),
+    st(42,['1098년 3월 10일','10 March 1098','1098年3月10日','1098年3月10日','1098年3月10日'],['보두앵이 에데사를 차지해 첫 십자군 국가를 세운다.','Baldwin takes Edessa and founds the first crusader state.','ボードゥアンがエデッサを占領し、最初の十字軍国家を建てる。','鮑德溫佔領埃德薩，建立第一個十字軍國家。','鲍德温占领埃德萨，建立第一个十字军国家。']),
+    st(54,['1098년 6월 3일','3 June 1098','1098年6月3日','1098年6月3日','1098年6月3日'],['여덟 달 가까운 공성 끝에 안티오키아를 차지한다.','Antioch falls after a siege of nearly eight months.','8か月近い攻城の末、アンティオキアを占領する。','歷經近八個月圍攻，十字軍攻下安條克。','历经近八个月围攻，十字军攻下安条克。']),
+    st(70,['1099년 6월 7일~7월 15일','7 June – 15 July 1099','1099年6月7日〜7月15日','1099年6月7日~7月15日','1099年6月7日~7月15日'],['예루살렘을 38일 동안 에워싼 끝에 성벽을 넘는다.','After a 38-day siege, the crusaders break over the walls of Jerusalem.','エルサレムを38日間包囲した末、城壁を越える。','圍攻耶路撒冷38天後，十字軍越過城牆。','围攻耶路撒冷38天后，十字军越过城墙。']),
+    st(82,['1099년 7월 15일','15 July 1099','1099年7月15日','1099年7月15日','1099年7月15日'],['십자군이 무슬림과 유대 주민을 학살한다. 근대 추정으로 희생자는 3,000~10,000명이다.','The crusaders massacre Muslim and Jewish residents. Modern estimates put the dead at 3,000 to 10,000.','十字軍がムスリムとユダヤ人の住民を虐殺する。近代の推定では犠牲者は3,000〜10,000人。','十字軍屠殺穆斯林與猶太居民。近代估計有3,000至10,000人遇害。','十字军屠杀穆斯林与犹太居民。近代估计有3,000至10,000人遇害。']),
+    st(93,['1099년 8월 12일','12 August 1099','1099年8月12日','1099年8月12日','1099年8月12日'],['아스칼론에서 파티마 왕조군을 꺾고 예루살렘 왕국의 기반을 굳힌다.','Victory over the Fatimids at Ascalon secures the Kingdom of Jerusalem.','アスカロンでファーティマ朝軍を破り、エルサレム王国の基盤を固める。','在阿斯卡隆擊敗法蒂瑪王朝軍，鞏固耶路撒冷王國。','在阿斯卡隆击败法蒂玛王朝军，巩固耶路撒冷王国。'])],
+  pins:[pin(1,28.98,41.01,'cp',BY,'right'),pin(14,29.72,40.43,'nicaea',BY,'left','1097.6.19'),pin(26,30.5,39.8,'dory',LA,'bottom','1097.7.1'),pin(42,38.79,37.15,'edessa',LA,'top','1098.3.10'),pin(54,36.16,36.2,'antioch',LA,'left','1098.6.3'),pin(70,35.21,31.78,'jeru',LA,'right','1099.7.15'),pin(93,34.55,31.66,'ascalon',LA,'left','1099.8.12')],
+  routes:[route(6,50,LA,[[28.95,40.85],[29.72,40.35],[30.5,39.85],[31.8,38.4],[33.3,37.4],[35,36.9],[36,36.35]]),route(37,43,LA,[[36.45,36.65],[37.5,36.95],[38.6,37.12]],{width:3}),route(60,72,LA,[[36.1,36.05],[35.95,34.7],[35.55,33.4],[35.25,32]])],
+  effects:[fx('field','army',16,31,[[30.0,40.12],[30.5,39.82]],{count:150,unit:'spear',color:LA,size:.5,depth:6,clashPct:31,losses:.1,untilPct:41}),
+    fx('field','charge',24,33,[[31.9,39.3],[30.8,39.7]],{count:90,unit:'cavalry',color:IS,size:.42,depth:5,clashPct:32,losses:.25,breakPct:35,fleeTo:[32.6,38.9],untilPct:41}),
+    fx('field','volley',27,34,[[31.2,39.55],[30.4,39.88]],{count:160,kind:'arrow',spread:7}),
+    fx('field','army',46,54,[[35.4,36.75],[35.95,36.42]],{count:140,unit:'spear',color:LA,size:.45,depth:6,untilPct:60}),
+    fx('field','army',66,76,[[35.4,32.6],[35.24,32.02]],{count:160,unit:'spear',color:LA,size:.45,depth:6,untilPct:92}),
+    fx('field','volley',71,80,[[35.25,32.2],[35.21,31.8]],{count:140,kind:'arrow',spread:5}),
+    fx('diffusion','ripple',42,54,[38.79,37.15],{radius:9,color:LA,count:3}),fx('diffusion','ripple',54,66,[36.16,36.2],{radius:9,color:LA,count:3})] },
+
+/* 3 · 1144~1187 하틴 */
+{ duration:{std:38,full:46}, stage:{ bounds:[29.5,29,44,38.5], ground:'steppe', relief:.5, sea:.12, sky:sky(0,'overcast',20,'day',60,'day',78,'smoke',100,'dusk'),
+    camera:cams([0,38.9,36.7,2.8,12,32],[19,36,33.4,3,-10,30],[37,33.6,31,1.8,-4,40],[50,38.2,34.8,1.6,6,40],[63,35.5,32.7,3.6,14,24],[85,35.2,31.9,3,-8,32],[96,36.6,33.4,1.12,0,48]) },
+  phases:[ph(18,['에데사 함락','The fall of Edessa','エデッサ陥落','埃德薩陷落','埃德萨陷落']),ph(36,['제2차 십자군의 좌절','The Second Crusade fails','第2回十字軍の挫折','第二次十字軍受挫','第二次十字军受挫']),ph(62,['살라딘의 통합','Saladin unites the region','サラディンの統合','薩拉丁的統一','萨拉丁的统一']),ph(100,['하틴에서 예루살렘까지','From Hattin to Jerusalem','ヒッティーンからエルサレムへ','從哈丁到耶路撒冷','从哈丁到耶路撒冷'])],
+  steps:[
+    st(0,['1144년 12월 24일','24 December 1144','1144年12月24日','1144年12月24日','1144年12月24日'],['장기가 약 한 달의 공성 끝에 에데사를 함락한다. 첫 십자군 국가가 사라진다.','Zengi takes Edessa after a siege of about a month. The first crusader state is gone.','ザンギーが約1か月の攻城の末にエデッサを落とす。最初の十字軍国家が消える。','贊吉圍攻約一個月後攻下埃德薩。第一個十字軍國家消失。','赞吉围攻约一个月后攻下埃德萨。第一个十字军国家消失。']),
+    st(18,['1148년 7월 24~28일','24–28 July 1148','1148年7月24〜28日','1148年7月24~28日','1148年7月24~28日'],['제2차 십자군이 동맹이던 다마스쿠스를 공격했다가 나흘 만에 물러난다.','The Second Crusade attacks Damascus, until then an ally, and withdraws after four days.','第2回十字軍が同盟相手のダマスカスを攻め、4日で撤退する。','第二次十字軍攻打原為盟友的大馬士革，四天後撤退。','第二次十字军攻打原为盟友的大马士革，四天后撤退。']),
+    st(36,['1169~1171년','1169–1171','1169〜1171年','1169~1171年','1169~1171年'],['이집트의 재상이 된 살라딘이 파티마 왕조를 끝내고 아이유브 왕조를 세운다.','Now vizier of Egypt, Saladin ends the Fatimid dynasty and founds the Ayyubids.','エジプトの宰相となったサラディンがファーティマ朝を終わらせ、アイユーブ朝を開く。','薩拉丁出任埃及維齊爾，終結法蒂瑪王朝，建立阿尤布王朝。','萨拉丁出任埃及维齐尔，终结法蒂玛王朝，建立阿尤布王朝。']),
+    st(48,['1174~1186년','1174–1186','1174〜1186年','1174~1186年','1174~1186年'],['다마스쿠스, 알레포, 모술이 차례로 살라딘의 손에 들어간다.','Damascus, Aleppo and Mosul come under Saladin one after another.','ダマスカス、アレッポ、モスルが順にサラディンの手に入る。','大馬士革、阿勒頗、摩蘇爾先後歸於薩拉丁。','大马士革、阿勒颇、摩苏尔先后归于萨拉丁。']),
+    st(62,['1187년 7월 4일','4 July 1187','1187年7月4日','1187年7月4日','1187年7月4日'],['하틴에서 살라딘군이 예루살렘 왕국군 약 2만 명을 무너뜨린다. 살라딘군은 2만~4만 명으로 추정한다.','At Hattin, Saladin destroys the kingdom’s army of about 20,000. His own force is estimated at 20,000 to 40,000.','ヒッティーンでサラディン軍が王国軍約2万人を壊滅させる。サラディン軍は2万〜4万人と推定される。','薩拉丁軍在哈丁擊潰約2萬名王國軍。薩拉丁軍估計有2萬至4萬人。','萨拉丁军在哈丁击溃约2万名王国军。萨拉丁军估计有2万至4万人。']),
+    st(84,['1187년 10월 2일','2 October 1187','1187年10月2日','1187年10月2日','1187年10月2日'],['예루살렘이 항복한다. 몸값을 내지 못한 약 1만 5천 명은 노예가 된다.','Jerusalem surrenders. About 15,000 people who cannot pay a ransom are enslaved.','エルサレムが降伏する。身代金を払えなかった約1万5千人は奴隷にされる。','耶路撒冷投降。約1萬5千名付不出贖金的人淪為奴隸。','耶路撒冷投降。约1万5千名付不出赎金的人沦为奴隶。'])],
+  pins:[pin(1,38.79,37.15,'edessa',IS,'top','1144.12.24'),pin(18,36.29,33.51,'damas',LA,'right','1148.7'),pin(36,31.24,30.04,'cairo',IS,'bottom','1169~1171'),pin(54,37.16,36.2,'aleppo',IS,'left','1183'),pin(60,43.13,36.34,'mosul',IS,'bottom','1186'),pin(62,35.46,32.8,'hattin',IS,'top','1187.7.4'),pin(84,35.21,31.78,'jeru',IS,'left','1187.10.2')],
+  routes:[route(38,50,IS,[[31.4,30.3],[33.2,31.1],[35.6,31.2],[36.25,33.35]]),route(51,55,IS,[[36.35,33.7],[36.8,35],[37.15,36.1]],{width:3}),route(56,61,IS,[[37.4,36.3],[40,36.8],[42.9,36.4]],{width:3}),route(77,86,IS,[[35.42,32.7],[35.35,32.3],[35.23,31.9]])],
+  effects:[fx('field','army',0,11,[[40.6,36.6],[39.05,37.05]],{count:150,unit:'spear',color:IS,size:.5,depth:6,untilPct:17}),
+    fx('field','volley',4,13,[[39.5,36.95],[38.85,37.13]],{count:120,kind:'arrow',spread:5}),
+    fx('field','army',16,24,[[35.45,33.0],[36.05,33.4]],{count:140,unit:'spear',color:LA,size:.45,depth:6,breakPct:27,fleeTo:[35.0,32.6],untilPct:35}),
+    fx('field','army',58,68,[[35.22,32.74],[35.42,32.79]],{count:180,unit:'spear',color:LA,size:.36,depth:9,clashPct:67,losses:.7,lossToPct:80,untilPct:84}),
+    fx('field','charge',60,69,[[35.95,33.1],[35.62,32.92],[35.48,32.84]],{count:100,unit:'cavalry',color:IS,size:.34,depth:5,untilPct:84}),
+    fx('field','charge',60,69,[[35.85,32.45],[35.6,32.64],[35.46,32.76]],{count:100,unit:'cavalry',color:IS,size:.34,depth:5,untilPct:84}),
+    fx('field','volley',64,76,[[35.62,32.9],[35.4,32.8]],{count:200,kind:'arrow',spread:5})] },
+
+/* 4 · 1189~1192 제3차 십자군 */
+{ duration:{std:38,full:46}, stage:{ bounds:[31.2,31.1,37.2,37], ground:'steppe', relief:.55, sea:.18, sky:sky(0,'day',56,'day',72,'overcast',88,'dawn',100,'day'),
+    camera:cams([0,35.1,32.9,3,-10,30],[15,33.9,36.1,2.8,8,32],[29,34.1,33.3,2.4,-14,30],[43,35,32.9,3.2,6,28],[57,35,32.35,3.4,12,26],[75,35.05,31.95,3,-6,32],[88,35,32.6,1.7,0,46]) },
+  phases:[ph(28,['아크레로 모이는 군대','Armies converge on Acre','アッコンに集まる軍勢','各軍匯聚阿卡','各军汇聚阿卡']),ph(54,['아크레 함락','Acre is taken','アッコン陥落','攻陷阿卡','攻陷阿卡']),ph(84,['해안을 따라 남쪽으로','South along the coast','海岸沿いに南へ','沿海岸南下','沿海岸南下']),ph(100,['3년 휴전','A three-year truce','3年の休戦','三年休戰','三年休战'])],
+  steps:[
+    st(0,['1189년 8월 28일','28 August 1189','1189年8月28日','1189年8月28日','1189年8月28日'],['기 드 뤼지냥이 아크레를 에워싸기 시작한다.','Guy of Lusignan begins the siege of Acre.','ギー・ド・リュジニャンがアッコンの包囲を始める。','居伊·德·呂西尼昂開始圍攻阿卡。','居伊·德·吕西尼昂开始围攻阿卡。']),
+    st(14,['1190년 6월 10일','10 June 1190','1190年6月10日','1190年6月10日','1190年6月10日'],['육로로 오던 독일 황제 프리드리히 1세가 살레프 강에서 익사한다.','Marching overland, the German emperor Frederick I drowns in the Saleph River.','陸路を進んでいたドイツ皇帝フリードリヒ1世が、サレフ川で溺死する。','走陸路的德意志皇帝腓特烈一世在薩列夫河溺斃。','走陆路的德意志皇帝腓特烈一世在萨列夫河溺毙。']),
+    st(28,['1191년 4~6월','April–June 1191','1191年4〜6月','1191年4~6月','1191年4~6月'],['필리프 2세와 리처드 1세가 바닷길로 아크레에 합류한다.','Philip II and Richard I join the siege by sea.','フィリップ2世とリチャード1世が海路でアッコンに合流する。','腓力二世與理查一世由海路加入圍攻。','腓力二世与理查一世由海路加入围攻。']),
+    st(42,['1191년 7월 12일','12 July 1191','1191年7月12日','1191年7月12日','1191年7月12日'],['아크레가 함락된다. 8월 20일 리처드는 이슬람 포로 약 2,700~3,000명을 처형한다.','Acre falls. On 20 August Richard executes about 2,700 to 3,000 Muslim prisoners.','アッコンが陥落する。8月20日、リチャードはイスラム側の捕虜約2,700〜3,000人を処刑する。','阿卡陷落。8月20日，理查處決約2,700至3,000名穆斯林俘虜。','阿卡陷落。8月20日，理查处决约2,700至3,000名穆斯林俘虏。']),
+    st(56,['1191년 9월 7일','7 September 1191','1191年9月7日','1191年9月7日','1191年9月7日'],['아르수프에서 리처드가 살라딘 기병의 공격을 물리친다.','At Arsuf, Richard drives off an attack by Saladin’s cavalry.','アルスフで、リチャードがサラディン騎兵の攻撃を退ける。','理查在阿爾蘇夫擊退薩拉丁騎兵的進攻。','理查在阿尔苏夫击退萨拉丁骑兵的进攻。']),
+    st(74,['1192년 1월·6월','January and June 1192','1192年1月・6月','1192年1月、6月','1192年1月、6月'],['예루살렘 앞까지 두 번 나아가지만, 보급이 모자라 물러난다.','Twice the army nears Jerusalem, and twice short supplies force it back.','エルサレムの手前まで二度進むが、補給が足りず退く。','兩度逼近耶路撒冷，都因補給不足而撤退。','两度逼近耶路撒冷，都因补给不足而撤退。']),
+    st(86,['1192년 9월 2일','2 September 1192','1192年9月2日','1192年9月2日','1192年9月2日'],['3년 휴전. 예루살렘은 살라딘에게 남고, 비무장 순례자는 자유롭게 오간다.','A three-year truce. Saladin keeps Jerusalem, and unarmed pilgrims may visit freely.','3年の休戦。エルサレムはサラディンに残り、武器を持たない巡礼者は自由に往来できる。','休戰三年。耶路撒冷仍歸薩拉丁，非武裝朝聖者可自由往來。','休战三年。耶路撒冷仍归萨拉丁，非武装朝圣者可自由往来。'])],
+  pins:[pin(1,35.07,32.93,'acre',LA,'right','1189.8~1191.7'),pin(14,33.93,36.3,'saleph',LA,'right','1190.6.10'),pin(56,34.81,32.29,'arsuf',LA,'left','1191.9.7'),pin(74,35.21,31.78,'jeru',IS,'right'),pin(86,34.75,32.05,'jaffa',LA,'left','1192.9.2')],
+  routes:[route(8,14,'#c2cfdd',[[33.2,36.95],[33.6,36.65],[33.93,36.35]],{width:3}),route(22,38,LA,[[31.3,34.4],[32.2,34.2],[33.5,33.7],[34.8,33.02]],{style:'sea'}),route(46,57,LA,[[35.1,32.8],[34.98,32.5],[34.88,32.33]],{width:3}),route(72,77,LA,[[34.8,32.02],[34.98,31.88]],{width:3,untilPct:84}),route(86,96,'#f3ecdd',[[35.0,31.75],[35.12,31.98],[35.22,32.35],[35.32,32.85],[35.4,33.3],[35.5,33.75]],{dash:true,head:false,width:3})],
+  effects:[fx('field','army',0,8,[[35.3,33.15],[35.14,33.0]],{count:120,unit:'spear',color:LA,size:.42,depth:6,untilPct:48}),
+    fx('diffusion','procession',4,14,[[32.9,36.98],[33.4,36.8],[33.93,36.35]],{count:12,figure:'horse',color:'#c2cfdd',size:.7,untilPct:20}),
+    fx('naval','fleet',20,40,[[31.3,34.4],[32.2,34.2],[33.5,33.7],[34.75,33.05]],{count:9,ship:'galley',color:LA,size:.62,untilPct:54}),
+    fx('field','volley',32,43,[[35.18,33.06],[35.08,32.94]],{count:150,kind:'arrow',spread:4}),
+    fx('field','army',48,60,[[35.08,32.76],[34.98,32.52],[34.9,32.36]],{count:150,unit:'spear',color:LA,size:.36,depth:5,clashPct:62,losses:.06,untilPct:74}),
+    fx('field','charge',55,63,[[35.55,32.42],[35.2,32.38],[35.0,32.35]],{count:110,unit:'cavalry',color:IS,size:.34,depth:5,clashPct:62,losses:.28,breakPct:66,fleeTo:[35.7,32.2],untilPct:74}),
+    fx('field','volley',57,66,[[35.3,32.4],[34.95,32.35]],{count:140,kind:'arrow',spread:5}),
+    fx('diffusion','procession',88,100,[[34.76,32.05],[34.95,31.95],[35.2,31.8]],{count:10,figure:'pilgrim',color:'#e8b45a',size:.6})] },
+
+/* 5 · 1202~1204 제4차 십자군 */
+{ duration:{std:38,full:46}, stage:{ bounds:[9.5,35.5,41.5,47], ground:'grass', relief:.5, sea:.2, sky:sky(0,'day',40,'day',60,'dusk',72,'smoke',86,'overcast',100,'dawn'),
+    camera:cams([0,12.9,45,2.8,-10,32],[27,15.1,44,3,10,28],[47,28,40.6,3,-8,30],[63,28.9,40.9,3.6,12,26],[80,32.5,40.6,2,-6,36],[92,28.6,40.7,2.6,0,38]) },
+  phases:[ph(26,['베네치아와의 계약','The deal with Venice','ヴェネツィアとの契約','與威尼斯的合約','与威尼斯的合约']),ph(44,['자라 약탈','The sack of Zara','ザラ略奪','劫掠扎拉','劫掠扎拉']),ph(78,['콘스탄티노폴리스','Constantinople','コンスタンティノープル','君士坦丁堡','君士坦丁堡']),ph(100,['갈라진 제국','A divided empire','分かれた帝国','分裂的帝國','分裂的帝国'])],
+  steps:[
+    st(0,['1201년 4월','April 1201','1201年4月','1201年4月','1201年4月'],['베네치아가 33,500명을 실어 주기로 하고 은 85,000마르크를 계약한다.','Venice agrees to carry 33,500 people for 85,000 marks of silver.','ヴェネツィアが33,500人を運ぶ契約を、銀85,000マルクで結ぶ。','威尼斯答應運送33,500人，約定銀85,000馬克。','威尼斯答应运送33,500人，约定银85,000马克。']),
+    st(14,['1202년 여름','Summer 1202','1202年夏','1202年夏','1202年夏'],['실제로 모인 사람은 약 1만 2천 명. 운송비가 모자란다.','Only about 12,000 arrive, and they cannot pay for the ships.','実際に集まったのは約1万2千人。船賃が足りない。','實際集結的只有約1萬2千人，付不起運費。','实际集结的只有约1万2千人，付不起运费。']),
+    st(26,['1202년 11월 24일','24 November 1202','1202年11月24日','1202年11月24日','1202年11月24日'],['십자군은 빚 대신 기독교 도시 자라를 공격해 약탈한다. 교황의 금지령을 어긴 일이었다.','In place of the debt, the crusaders sack Zara, a Christian city, against the pope’s ban.','十字軍は借金の代わりにキリスト教都市ザラを襲い略奪する。教皇の禁令に背く行為だった。','十字軍以進攻抵債，劫掠基督教城市扎拉，違反了教宗禁令。','十字军以进攻抵债，劫掠基督教城市扎拉，违反了教宗禁令。']),
+    st(46,['1203년 7월 17일','17 July 1203','1203年7月17日','1203年7月17日','1203年7月17日'],['콘스탄티노폴리스에 들어가지만, 약속받은 대금은 들어오지 않는다.','They enter Constantinople, but the promised payment never comes.','コンスタンティノープルに入るが、約束の報酬は支払われない。','十字軍進入君士坦丁堡，但約定的款項沒有兌現。','十字军进入君士坦丁堡，但约定的款项没有兑现。']),
+    st(62,['1204년 4월 12~15일','12–15 April 1204','1204年4月12〜15日','1204年4月12~15日','1204年4月12~15日'],['도시를 함락하고 사흘 동안 약탈과 방화, 학살을 저지른다.','They take the city and spend three days looting, burning and killing.','都市を落とし、3日間にわたり略奪、放火、虐殺を行う。','十字軍攻陷城市，連續三天劫掠、縱火、屠殺。','十字军攻陷城市，连续三天劫掠、纵火、屠杀。']),
+    st(78,['1204년 5월 16일','16 May 1204','1204年5月16日','1204年5月16日','1204年5月16日'],['보두앵 1세가 라틴 제국 황제에 오른다. 비잔티움은 니케아, 에피루스, 트라브존으로 갈라진다.','Baldwin I becomes Latin emperor. Byzantium splits into Nicaea, Epirus and Trebizond.','ボードゥアン1世がラテン帝国皇帝となる。ビザンツはニカイア、エピロス、トレビゾンドに分かれる。','鮑德溫一世登基為拉丁帝國皇帝。拜占庭分裂為尼西亞、伊庇魯斯與特拉比松。','鲍德温一世登基为拉丁帝国皇帝。拜占庭分裂为尼西亚、伊庇鲁斯与特拉比松。']),
+    st(91,['1261년 7월 25일','25 July 1261','1261年7月25日','1261年7月25日','1261年7月25日'],['니케아 제국이 콘스탄티노폴리스를 되찾는다.','The Empire of Nicaea retakes Constantinople.','ニカイア帝国がコンスタンティノープルを取り戻す。','尼西亞帝國收復君士坦丁堡。','尼西亚帝国收复君士坦丁堡。'])],
+  pins:[pin(1,12.33,45.44,'venice',LA,'left','1201.4'),pin(26,15.23,44.12,'zara',AL,'right','1202.11.24'),pin(46,28.98,41.01,'cp',AL,'top','1204.4.12'),pin(80,29.72,40.43,'nicaea',BY,'bottom'),pin(83,39.7,41,'treb',BY,'left')],
+  routes:[route(16,26,LA,[[12.6,45.3],[13.4,44.7],[14.9,44.1]],{style:'sea'}),route(30,48,LA,[[14.9,43.7],[17.2,42],[19,40.2],[20.3,37.6],[22.6,36],[25,37.4],[26,39.8],[27.6,40.7],[28.8,40.9]],{style:'sea'}),route(90,96,BY,[[29.7,40.5],[29.1,40.95]],{width:3})],
+  effects:[fx('naval','fleet',14,27,[[13.3,44.75],[13.8,44.3],[14.4,43.98],[14.85,43.9]],{count:3,ship:'galley',color:LA,size:.6,untilPct:32}),
+    fx('naval','fleet',29,50,[[14.8,43.6],[17.2,41.9],[19,40],[20.2,37.5],[22.6,35.95],[25,37.3],[25.8,39.7],[27.6,40.65],[28.7,40.85]],{count:10,ship:'galley',color:LA,size:.62,untilPct:80}),
+    fx('field','volley',62,70,[[28.8,40.8],[28.95,41.05]],{count:110,kind:'arrow',spread:4}),
+    fx('nature','fire',63,77,[28.92,41.06],{count:9,radius:2.6,intensity:.7,untilPct:80}),
+    fx('field','army',88,95,[[29.9,40.4],[29.2,40.85]],{count:80,unit:'spear',color:BY,size:.42,depth:5})] },
+
+/* 6 · 1217~1270 후기 십자군 */
+{ duration:{std:40,full:48}, stage:{ bounds:[7,28.5,39,42], ground:'desert', relief:.45, sea:.16, sky:sky(0,'day',14,'overcast',28,'day',50,'smoke',64,'day',84,'dusk',100,'dusk'),
+    rivers:[{width:.5,coords:[[31,28.4],[31.24,30.04],[31.3,30.7],[31.55,31.1],[31.8,31.5]]}],
+    camera:cams([0,30.6,32,2.5,-10,34],[15,31.6,31,3.2,8,28],[29,33.6,32.2,2.5,-8,34],[47,31.5,30.9,3.6,12,26],[63,36,35.6,3,-10,32],[77,11,37.8,2.6,8,32],[96,23,35.4,1.1,0,48]) },
+  phases:[ph(28,['다미에타와 나일강','Damietta and the Nile','ダミエッタとナイル川','達米埃塔與尼羅河','达米埃塔与尼罗河']),ph(46,['조약으로 얻은 예루살렘','Jerusalem by treaty','条約で得たエルサレム','以條約取得耶路撒冷','以条约取得耶路撒冷']),ph(76,['맘루크의 등장','The rise of the Mamluks','マムルークの台頭','馬穆魯克崛起','马穆鲁克崛起']),ph(100,['튀니스의 끝','The end at Tunis','チュニスでの終わり','止於突尼斯','止于突尼斯'])],
+  steps:[
+    st(0,['1219년 11월 5일','5 November 1219','1219年11月5日','1219年11月5日','1219年11月5日'],['제5차 십자군이 이집트의 다미에타를 차지한다.','The Fifth Crusade takes Damietta in Egypt.','第5回十字軍がエジプトのダミエッタを占領する。','第五次十字軍佔領埃及的達米埃塔。','第五次十字军占领埃及的达米埃塔。']),
+    st(14,['1221년 8월 28일','28 August 1221','1221年8月28日','1221年8月28日','1221年8月28日'],['불어난 나일강에 갇혀 항복하고, 다미에타를 돌려준다.','Trapped by the flooding Nile, it surrenders and gives Damietta back.','増水したナイル川に阻まれて降伏し、ダミエッタを返す。','十字軍受困於氾濫的尼羅河而投降，歸還達米埃塔。','十字军受困于泛滥的尼罗河而投降，归还达米埃塔。']),
+    st(28,['1229년 2월 18일','18 February 1229','1229年2月18日','1229年2月18日','1229年2月18日'],['프리드리히 2세가 야파 조약으로 예루살렘을 돌려받는다. 1244년에 다시 잃는다.','By the Treaty of Jaffa, Frederick II recovers Jerusalem. It is lost again in 1244.','フリードリヒ2世がヤッファ条約でエルサレムを取り戻す。1244年に再び失う。','腓特烈二世以雅法條約收回耶路撒冷，1244年再度失去。','腓特烈二世以雅法条约收回耶路撒冷，1244年再度失去。']),
+    st(46,['1250년 2~4월','February–April 1250','1250年2〜4月','1250年2~4月','1250年2~4月'],['제7차 십자군이 만수라에서 패하고, 루이 9세가 포로가 된다.','The Seventh Crusade is beaten at Mansurah, and Louis IX is captured.','第7回十字軍がマンスーラで敗れ、ルイ9世が捕虜となる。','第七次十字軍在曼蘇拉戰敗，路易九世被俘。','第七次十字军在曼苏拉战败，路易九世被俘。']),
+    st(62,['1268년 5월 18일','18 May 1268','1268年5月18日','1268年5月18日','1268年5月18日'],['맘루크 술탄 바이바르스가 안티오키아를 함락한다.','The Mamluk sultan Baybars takes Antioch.','マムルークのスルタン、バイバルスがアンティオキアを落とす。','馬穆魯克蘇丹拜巴爾斯攻陷安條克。','马穆鲁克苏丹拜巴尔斯攻陷安条克。']),
+    st(76,['1270년 8월 25일','25 August 1270','1270年8月25日','1270年8月25日','1270年8月25日'],['제8차 원정에서 루이 9세가 튀니스에서 병으로 숨진다. 원정대는 철수한다.','On the Eighth Crusade, Louis IX dies of disease at Tunis, and the expedition withdraws.','第8回遠征で、ルイ9世がチュニスで病死する。遠征軍は撤退する。','第八次遠征中，路易九世在突尼斯病逝，遠征軍撤離。','第八次远征中，路易九世在突尼斯病逝，远征军撤离。'])],
+  pins:[pin(1,31.81,31.42,'damietta',LA,'right','1219'),pin(28,35.21,31.78,'jeru',LA,'right','1229'),pin(46,31.38,31.04,'mansura',IS,'left','1250'),pin(62,36.16,36.2,'antioch',IS,'left','1268'),pin(76,10.18,36.8,'tunis',LA,'left','1270')],
+  routes:[route(0,9,LA,[[18.6,39.2],[20.4,36.6],[24.5,34.3],[28.5,32.8],[31.6,31.75]],{style:'sea',untilPct:26}),route(26,34,BY,[[16.2,37.4],[21,35.6],[27,34],[32,33],[34.5,32.36]],{style:'sea',untilPct:46}),route(56,62,IS,[[31.6,30.5],[34.3,31.3],[35.9,33.2],[36.2,36]]),route(68,77,LA,[[8.6,42],[10.6,40.6],[11,38.6],[10.45,37.1]],{style:'sea'})],
+  effects:[fx('naval','fleet',0,10,[[18.6,39.2],[20.4,36.6],[24.5,34.3],[28.5,32.8],[31.6,31.75]],{count:9,ship:'galley',color:LA,size:.62,untilPct:26}),
+    fx('civilization','river',12,24,[[31.24,30.04],[31.3,30.7],[31.55,31.1],[31.8,31.45]],{width:4,count:0,color:'#4f9fd0',color2:'#9fd8ff',untilPct:30}),
+    fx('naval','fleet',24,36,[[16.2,37.4],[21,35.6],[27,34],[32,33],[34.35,32.4]],{count:7,ship:'galley',color:BY,size:.6,untilPct:46}),
+    fx('field','army',42,51,[[31.75,31.35],[31.45,31.12]],{count:130,unit:'spear',color:LA,size:.36,depth:6,clashPct:51,losses:.5,lossToPct:60,untilPct:62}),
+    fx('field','charge',44,52,[[31.1,30.5],[31.25,30.85],[31.36,31.0]],{count:100,unit:'cavalry',color:IS,size:.34,depth:5,untilPct:62}),
+    fx('field','volley',47,57,[[31.28,30.9],[31.45,31.12]],{count:140,kind:'arrow',spread:4}),
+    fx('field','army',58,66,[[36.5,35.4],[36.22,36.05]],{count:110,unit:'spear',color:IS,size:.42,depth:6,untilPct:74}),
+    fx('naval','fleet',66,79,[[8.6,42],[10.6,40.6],[11,38.6],[10.5,37.2]],{count:9,ship:'galley',color:LA,size:.62})] },
+
+/* 7 · 1291 아크레 */
+{ duration:{std:38,full:46}, stage:{ bounds:[32.6,31.7,36.8,35.4], ground:'steppe', relief:.5, sea:.2, sky:sky(0,'dawn',20,'day',38,'smoke',58,'dusk',72,'overcast',100,'dusk'),
+    camera:cams([0,35.1,32.85,3,-12,32],[21,34.4,33.6,1.9,8,36],[37,35.08,32.92,3.8,14,24],[65,35.1,33.5,1.9,-8,38],[89,35.4,34.4,2.4,6,36],[97,34.9,33.6,1.2,0,46]) },
+  phases:[ph(36,['포위된 아크레','Acre under siege','包囲されたアッコン','被圍的阿卡','被围的阿卡']),ph(64,['무너진 성벽','The walls give way','崩れた城壁','城牆崩塌','城墙崩塌']),ph(88,['비워지는 해안','The coast is abandoned','放棄される海岸','棄守海岸','弃守海岸']),ph(100,['마지막 섬','The last island','最後の島','最後的島嶼','最后的岛屿'])],
+  steps:[
+    st(0,['1291년 4월 6일','6 April 1291','1291年4月6日','1291年4月6日','1291年4月6日'],['맘루크 술탄 칼릴의 군대가 투석기 90여 대와 함께 아크레를 에워싼다.','The army of the Mamluk sultan Khalil surrounds Acre with more than 90 catapults.','マムルークのスルタン、ハリールの軍が、投石機90台余りとともにアッコンを囲む。','馬穆魯克蘇丹哈利勒的軍隊帶著90多架投石機包圍阿卡。','马穆鲁克苏丹哈利勒的军队带着90多架投石机包围阿卡。']),
+    st(20,['1291년 5월 4일','4 May 1291','1291年5月4日','1291年5月4日','1291年5月4日'],['키프로스의 앙리 2세가 병력 700명과 배 40척을 보내지만, 전세를 바꾸지 못한다.','Henry II of Cyprus sends 700 men and 40 ships, but they cannot turn the tide.','キプロスのアンリ2世が兵700人と船40隻を送るが、戦況は変わらない。','賽普勒斯的亨利二世派出700人與40艘船，仍無法扭轉戰局。','塞浦路斯的亨利二世派出700人与40艘船，仍无法扭转战局。']),
+    st(36,['1291년 5월 18일','18 May 1291','1291年5月18日','1291年5月18日','1291年5月18日'],['새벽 총공격에 성벽이 무너진다. 약탈과 학살이 벌어지고, 많은 주민이 노예가 된다.','A dawn assault breaks the walls. Looting and massacre follow, and many residents are enslaved.','夜明けの総攻撃で城壁が崩れる。略奪と虐殺が起き、多くの住民が奴隷にされる。','拂曉總攻擊衝破城牆。劫掠與屠殺隨之而來，許多居民淪為奴隸。','拂晓总攻击冲破城墙。劫掠与屠杀随之而来，许多居民沦为奴隶。']),
+    st(54,['1291년 5월 28일','28 May 1291','1291年5月28日','1291年5月28日','1291年5月28日'],['끝까지 버티던 성전기사단 성채가 함락된다.','The Templar fortress, the last to hold out, falls.','最後まで持ちこたえたテンプル騎士団の砦が落ちる。','堅守到最後的聖殿騎士團要塞陷落。','坚守到最后的圣殿骑士团要塞陷落。']),
+    st(64,['1291년 5~8월','May–August 1291','1291年5〜8月','1291年5~8月','1291年5~8月'],['티레, 시돈, 베이루트, 토르토사, 아틀리트를 차례로 잃는다.','Tyre, Sidon, Beirut, Tortosa and Atlit are lost one after another.','ティルス、シドン、ベイルート、トルトーサ、アトリットを次々に失う。','泰爾、西頓、貝魯特、托爾托薩、阿特利特相繼失守。','泰尔、西顿、贝鲁特、托尔托萨、阿特利特相继失守。']),
+    st(88,['1302년 9월 26일','26 September 1302','1302年9月26日','1302年9月26日','1302年9月26日'],['루아드 섬 요새도 항복한다. 레반트에 남은 마지막 거점이었다.','The island fortress of Ruad surrenders, the last foothold in the Levant.','ルアド島の要塞も降伏する。レバントに残った最後の拠点だった。','魯阿德島要塞也投降。那是黎凡特的最後據點。','鲁阿德岛要塞也投降。那是黎凡特的最后据点。'])],
+  pins:[pin(1,35.07,32.93,'acre',AL,'left','1291.5.18'),pin(20,33.2,35.0,'cyprus',LA,'top'),pin(64,35.2,33.27,'tyre',IS,'right','5.19'),pin(68,35.37,33.56,'sidon',IS,'right','7.14'),pin(72,35.5,33.89,'beirut',IS,'right','7.31'),pin(77,35.88,34.9,'tortosa',IS,'right','8.3'),pin(82,34.94,32.7,'atlit',IS,'left','8.14'),pin(88,35.86,34.86,'ruad',LA,'left','1302.9.26')],
+  routes:[route(0,8,IS,[[35.3,31.75],[35.3,32.3],[35.2,32.8]],{untilPct:34}),route(20,30,LA,[[33.7,34.75],[34.3,34],[34.95,33.02]],{style:'sea',untilPct:44}),route(66,78,LA,[[35.1,33.3],[34.4,33.9],[33.75,34.7]],{style:'sea',width:3}),route(78,86,LA,[[35.75,34.95],[34.9,35.05],[34.2,34.95]],{style:'sea',width:3})],
+  effects:[fx('field','army',0,14,[[35.55,32.75],[35.24,32.9]],{count:200,unit:'spear',color:IS,size:.42,depth:8,untilPct:62}),
+    fx('field','army',0,14,[[35.4,33.35],[35.17,33.07]],{count:150,unit:'spear',color:IS,size:.42,depth:7,untilPct:62}),
+    fx('civilization','monument',0,2,[[35.06,33.02],[35.13,32.98],[35.12,32.9]],{model:'wall',size:.5,untilPct:52}),
+    fx('field','volley',10,50,[[35.24,32.95],[35.09,32.94]],{count:260,kind:'arrow',spread:5}),
+    fx('naval','fleet',18,32,[[33.7,34.75],[34.3,34],[34.9,33.02]],{count:10,ship:'galley',color:LA,size:.56,untilPct:44}),
+    fx('nature','fire',38,60,[35.08,32.95],{count:8,radius:2.2,intensity:.65,untilPct:62}),
+    fx('naval','fleet',64,82,[[34.8,32.8],[34.95,33.25],[34.5,33.8],[33.8,34.7]],{count:4,ship:'galley',color:LA,size:.5}),
+    fx('naval','fleet',76,92,[[35.55,34.3],[35.6,34.75],[35.1,35.1],[34.3,35]],{count:3,ship:'galley',color:LA,size:.5})] },
+
+/* 8 · 십자군이 남긴 것 */
+{ duration:{std:38,full:46}, stage:{ bounds:[-7,32,38,53], ground:'grass', relief:.45, sea:.14, sky:sky(0,'dawn',20,'day',70,'day',78,'dusk',100,'night'),
+    camera:cams([0,12,44,2.4,-10,34],[21,24,37.5,1.6,8,40],[41,7,48,2.4,-8,34],[57,5,39.5,1.9,6,38],[75,27.5,41,2.4,-10,32],[89,14,42.5,1.15,0,48]) },
+  phases:[ph(20,['레반트에 얻은 거점','Footholds in the Levant','レバントに得た拠点','在黎凡特取得據點','在黎凡特取得据点']),ph(56,['바다와 시장','Seas and markets','海と市場','海洋與市集','海洋与市集']),ph(74,['번역된 책','Translated books','翻訳された書物','翻譯的典籍','翻译的典籍']),ph(100,['엇갈린 유산','A mixed legacy','明暗の分かれた遺産','錯綜的遺產','错综的遗产'])],
+  steps:[
+    st(0,['11~13세기','11th–13th centuries','11〜13世紀','11~13世紀','11~13世纪'],['베네치아, 제노바, 피사가 레반트 항구에 거점과 관세 특혜를 얻는다.','Venice, Genoa and Pisa gain quarters and customs privileges in Levantine ports.','ヴェネツィア、ジェノヴァ、ピサがレバントの港に拠点と関税特権を得る。','威尼斯、熱那亞、比薩在黎凡特港口取得據點與關稅優惠。','威尼斯、热那亚、比萨在黎凡特港口取得据点与关税优惠。']),
+    st(20,['12~13세기','12th–13th centuries','12〜13世紀','12~13世紀','12~13世纪'],['향신료, 비단, 설탕이 서쪽으로 가고 은과 모직물, 목재가 동쪽으로 간다.','Spices, silk and sugar move west. Silver, woollens and timber move east.','香辛料、絹、砂糖が西へ、銀、毛織物、木材が東へ運ばれる。','香料、絲綢與糖西運，銀、毛織品與木材東運。','香料、丝绸与糖西运，银、毛织品与木材东运。']),
+    st(40,['12~13세기','12th–13th centuries','12〜13世紀','12~13世紀','12~13世纪'],['샴페인 시장이 지중해와 북해의 교역을 잇는다.','The Champagne fairs link the trade of the Mediterranean and the North Sea.','シャンパーニュの市が、地中海と北海の交易を結ぶ。','香檳集市連接地中海與北海的貿易。','香槟集市连接地中海与北海的贸易。']),
+    st(56,['12세기부터','From the 12th century','12世紀から','12世紀起','12世纪起'],['톨레도와 시칠리아에서 아랍어와 그리스어 책이 라틴어로 옮겨진다.','In Toledo and Sicily, Arabic and Greek books are translated into Latin.','トレドとシチリアで、アラビア語とギリシア語の書物がラテン語に訳される。','在托萊多與西西里，阿拉伯文與希臘文典籍被譯成拉丁文。','在托莱多与西西里，阿拉伯文与希腊文典籍被译成拉丁文。']),
+    st(74,['1204년 이후','After 1204','1204年以後','1204年以後','1204年以后'],['콘스탄티노폴리스 약탈로 비잔티움은 크게 약해지고, 동서 교회의 분열이 깊어진다.','The sack of Constantinople badly weakens Byzantium and deepens the split between the churches.','コンスタンティノープル略奪でビザンツは大きく弱まり、東西教会の分裂が深まる。','君士坦丁堡遭劫後，拜占庭大為衰弱，東西教會的分裂加深。','君士坦丁堡遭劫后，拜占庭大为衰弱，东西教会的分裂加深。']),
+    st(88,['14세기 무렵','Around the 14th century','14世紀ごろ','14世紀前後','14世纪前后'],['십자군은 르네상스를 직접 일으켰다기보다, 여러 간접적인 계기 가운데 하나로 본다.','The crusades are seen as one indirect factor behind the Renaissance, not its direct cause.','十字軍はルネサンスの直接の原因ではなく、間接的なきっかけの一つと考えられている。','一般認為，十字軍並非文藝復興的直接起因，而是間接因素之一。','一般认为，十字军并非文艺复兴的直接起因，而是间接因素之一。'])],
+  pins:[pin(1,12.33,45.44,'venice',GO,'right'),pin(4,8.93,44.41,'genoa',GO,'left'),pin(7,10.4,43.72,'pisa',GO,'bottom'),pin(12,35.07,32.93,'acre',GO,'left'),pin(40,4.08,48.3,'champagne',GO,'left'),pin(47,3.5,51,'flanders',GO,'right'),pin(56,-4,39.86,'toledo','#7fc4ff','right'),pin(61,14,37.5,'sicily','#7fc4ff','bottom'),pin(74,28.98,41.01,'cp',BY,'top','1204')],
+  routes:[route(4,22,GO,[[12.6,45.1],[14.5,43.4],[17.8,41.2],[19.2,39],[21,36.6],[26.5,34.4],[31,33.8],[34.7,33]],{style:'sea',width:3}),route(38,48,GO,[[12,45.7],[9,46.6],[6,47.6],[4.08,48.3],[3.5,50.8]],{style:'road',width:3})],
+  effects:[fx('naval','fleet',4,28,[[13.6,44.4],[14.6,43.4],[17.8,41.2],[19.2,39],[21,36.6],[26.5,34.4],[31,33.8],[34.6,33.05]],{count:3,ship:'galley',color:GO,size:.6,untilPct:40}),
+    fx('naval','cargo',20,100,[[34.7,33],[31,33.8],[26.5,34.4],[21,36.6],[19.2,39],[17.8,41.2],[14.5,43.4],[12.6,45.1]],{count:24,goods:['spice','silk'],goodsBack:['silver'],direction:'both',hold:true}),
+    fx('diffusion','procession',38,54,[[12,45.7],[9,46.6],[6,47.6],[4.08,48.3],[3.5,50.8]],{count:10,figure:'wagon',color:'#d98a3a',size:.7,untilPct:72}),
+    fx('diffusion','ripple',56,74,[[-4,39.86],[14,37.5]],{radius:11,color:'#7fc4ff',count:3}),
+    fx('civilization','citylights',80,96,[[12.33,45.44],[8.93,44.41],[10.4,43.72],[3.5,51]],{count:260,radius:2.6,links:true})] }
+];
+
+/* 좁은 화면: 병사가 점으로 뭉치지 않게 수를 줄이고 크게 그린다 */
+if (Math.min(screen.width, window.innerWidth) < 600) CFG.forEach(function(c){ c.effects.forEach(function(e){ if (e.module === 'field' && e.unit){ e.size *= 1.9; e.count = Math.round(e.count * .3); e.depth = Math.max(3, Math.round(e.depth * .6)); } }); });
+
+/* 제목과 다음 장면 이름은 페이지의 5개국어 자료를 그대로 쓴다 */
+var PACK = null; try { PACK = JSON.parse(document.getElementById('usnpp-data-02-crusades').textContent).langs; } catch (e) {}
+function title(i){ var o = {}; ['ko','en','ja','zh-TW','zh-CN'].forEach(function(l){ var P = PACK && PACK[l] && PACK[l].scenes[i]; if (P) o[l] = P.title; }); return o; }
+CFG.forEach(function(c, i){ c.title = title(i); if (i < CFG.length - 1) c.next = { label:title(i + 1), scene:i + 1, delay:6 }; });
+
+/* 음성으로 이어 듣는 중에는 연출이 끼어들어 음성을 끊지 않는다 */
+function listening(){ var a = document.getElementById('docentAllBtn'), u = document.getElementById('docentAudio'); return !!((a && a.getAttribute('aria-pressed') === 'true') || (u && !u.paused && !u.ended)); }
+var opts = { scenes:{}, quality:'std', get full(){ return root.classList.contains('ux-fs'); } }, KEY = 'usannote_fx_quality_v1', map = null;
+CFG.forEach(function(c, i){ Object.defineProperty(opts.scenes, i, { enumerable:true, get:function(){
+  if (listening()) return null;
+  var tall = !root.classList.contains('ux-land') && window.innerWidth < window.innerHeight * .85; if (!tall) return c;
+  /* 세로 화면은 무대가 확대되어 좌우가 잘리므로 마지막 전경만 더 멀리서 잡는다 */
+  var d = JSON.parse(JSON.stringify(c)), k = d.stage.camera; k[k.length - 1].zoom *= .7; return d; } }); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && map && document.querySelector('.ufx-lay')) map.close(); });
+window.addEventListener('scroll', function(){ root.classList.toggle('pc-below', window.innerWidth >= 960 && (window.scrollY || document.body.scrollTop) > 240); }, { passive:true, capture:true });
+try { if (localStorage.getItem(KEY) === 'full' && document.createElement('canvas').getContext('webgl2')) opts.quality = 'full'; } catch (e) {}
+
+/* 표준 ↔ 풀 연출: 고른 품질을 다음 장면과 다음 방문에도 이어 준다(3D 를 못 여는 기기는 표준으로 시작) */
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest && e.target.closest('.ufx-lay .utg-q button[data-q]'); if (!b) return;
+  opts.quality = b.getAttribute('data-q'); try { localStorage.setItem(KEY, opts.quality); } catch (x) {}
+}, true);
+
+function start(){
+  /* 첫 방문 안내가 떠 있으면 끝난 뒤에 시작한다 */
+  var t = document.querySelector('.gv-tut'); if ((t && !t.hidden && t.getClientRects().length) || root.classList.contains('i18n-pending')){ setTimeout(start, 400); return; }
+  try { map = window.CRUSADES_FX = UsanFX.attachMap(opts); } catch (e) { if (window.console) console.error('[crusades-fx]', e); }
+}
+if (document.readyState === 'complete') setTimeout(start, 1200); else window.addEventListener('load', function(){ setTimeout(start, 1200); });
+})();
+</script>
+<!-- ▲ 장면 연출 연결 끝 -->
 </body>
 </html>
