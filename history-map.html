@@ -1292,6 +1292,7 @@ html.ux-fs.gv2 body #mapbox .wm{ display:none !important; }   /* 전체화면 �
   html.ux-fs.gv2 .summary#timelinePanel{ flex-direction:column; align-items:stretch; gap:6px; }
 }
 /* 장면 연출(fx-modules)도 전체화면에서는 같은 높이에 고정 · 90° 돌린 가로 보기에서는 연출도 함께 돌린다 */
+.ufx-lay:not(.ufx-full) .utg-bar{ bottom:calc(12px + var(--fx-cut, 0px)); }   /* 지도 칸이 하단 바 뒤로 내려간 만큼 올린다 */
 .ufx-lay.ufx-full .utg-bar{ bottom:calc(18px + env(safe-area-inset-bottom, 0px)); }
 html.ux-fs.ux-land .ufx-lay.ufx-full{ inset:auto; left:0; top:0; width:var(--ux-vh, 100dvh); height:var(--ux-vw, 100dvw); transform-origin:0 0; transform:translateX(var(--ux-vw, 100dvw)) rotate(90deg); }
 html.ux-fs.ux-land.land-ccw .ufx-lay.ufx-full{ transform:translateY(var(--ux-vh, 100dvh)) rotate(-90deg); }
@@ -9090,7 +9091,13 @@ function build(i){
 /* ── 연결 ── */
 var opt = { quality: 'std', scenes: {} }, ctl = null, mount = F.mount;
 /* [표준 ↔ 풀 연출]에서 고른 품질을 다음 장면에도 잇는다. 3D를 못 여는 기기는 표준으로 돌아온 값이 이어진다 */
-F.mount = function(h, c, o){ var x = mount(h, c, o); x.on('quality', function(q){ opt.quality = q; }); return x; };
+F.mount = function(h, c, o){ var x = mount(h, c, o); x.on('quality', function(q){ opt.quality = q; }); cut(); setTimeout(cut, 400); return x; };
+function cut(){
+  var l = document.querySelector('.ufx-lay'), g = document.getElementById('gvFooter') || document.getElementById('dock'); if (!l || !g) return;
+  var a = l.getBoundingClientRect(), b = g.getBoundingClientRect(), v = b.height > 4 && b.top > a.top + 160 ? Math.max(0, a.bottom - b.top) : 0;
+  l.style.setProperty('--fx-cut', Math.round(Math.min(v, a.height * .45)) + 'px');
+}
+window.addEventListener('scroll', cut, { passive: true }); window.addEventListener('resize', function(){ setTimeout(cut, 300); });
 /* 전체 음성 듣기 중에는 연출을 열지 않는다(열면 해설이 끊긴다) */
 function touring(){ var b = document.getElementById('docentAllBtn'); return !!(b && b.getAttribute('aria-pressed') === 'true'); }
 Object.keys(SPEC).forEach(function(i){ Object.defineProperty(opt.scenes, i, { enumerable: true, get: function(){ if (touring()) return undefined; try { return build(+i); } catch (e) { if (window.console) console.error('[hist-fx]', e); return undefined; } } }); });
