@@ -77,7 +77,7 @@ var TUT=[
 window.MV2={
   on:function(){ return root.classList.contains('mv2'); },
   /* [2026-12-30] 헤더 모드 스위처가 부르는 공개 전환 함수 (학습=클래식 재적재) */
-  mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(k==='study'){ put(K.mode,'study'); try{ location.reload(); }catch(e){} return 'study'; } setMode(k); return mode; },
+  mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(SC){ put(K.mode,k); try{ location.reload(); }catch(e){} return k; } if(k==='study'){ put(K.mode,'study'); try{ location.reload(); }catch(e){} return 'study'; } setMode(k); return mode; },
   current:function(){ return mode; },
   tut:{targets:[['#mapbox'],['#mvTabs'],['#mapCtrl'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
 };
@@ -301,7 +301,7 @@ function classicRow(){
 }
 function addClassicSwitch(){ var sb=doc.querySelector('.hyb-set-b'); if(sb) sb.insertBefore(classicRow(),sb.firstChild); }
 function whenReady(fn){
-  var n=0; (function w(){ var c1=!!doc.getElementById('gvPlay'), c2=!!doc.querySelector('.hyb-set-b'), c3=!!doc.getElementById('hybHdrModes'), c4=!!window.ROME, c5=!!window.EXPLORATION_GLOBE;
+  var n=0; (function w(){ var c1=!!doc.getElementById('gvPlay'), c2=!!doc.querySelector('.hyb-set-b'), c3=!!doc.getElementById('mvHdrModes'), c4=!!window.ROME, c5=!!window.EXPLORATION_GLOBE;
     /* [2026-12-30] 헤더 모드 스위처는 늦게 붙을 수 있다 — 핵심 조건이면 5초 뒤부터는 기다리지 않고 진행(스위처는 스스로 다시 시도) */
     if(c1&&c2&&c4&&c5&&(c3||n>200)){ try{ fn(); }catch(e){ try{ console.warn('[mv2] init fail', e); }catch(e2){} } return; }
     if(n++<400) setTimeout(w,25); })();

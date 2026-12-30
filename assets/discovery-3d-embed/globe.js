@@ -1297,7 +1297,7 @@ function qualityUI(){ if(mv()){ var q0=document.getElementById('v2RowQ'); if(q0&
   row.firstChild.textContent=t[0]; Array.prototype.forEach.call(row.lastChild.children,function(b){ var k=b.getAttribute('data-v'), n=k==='auto'?t[1]:(GX.PRESETS[k].name[key]||GX.PRESETS[k].name.ko), on=k==='auto'?Q2.auto:(!Q2.auto&&Q2.name===k); if(b.textContent!==n) b.textContent=n; b.setAttribute('aria-checked',on?'true':'false'); b.classList.toggle('on',on); }); }
 (function(){ var n=0, id=setInterval(function(){ qualityUI(); if(document.getElementById('v2RowQ')||++n>80) clearInterval(id); },250); try{ new MutationObserver(qualityUI).observe(root,{attributes:true,attributeFilter:['lang']}); }catch(e){} })();
 function startLoop(){
-  if(state.running) return;
+  if(state.running||(window.USAN_STAGE&&window.USAN_STAGE.cover)) return;
   state.running=true; state.lastT=0; state.dirty=true;
   state.raf=requestAnimationFrame(frame);
 }
@@ -1334,7 +1334,7 @@ function resizeCanvas(){
 }
 /* [2026-12-29] 리사이즈 직후 같은 태스크에서 즉시 다시 그린다 — 빈 캔버스 프레임 0 (깜빡임 차단) */
 function paintNow(){
-  if(state.mode!=='3d' || !gl || !state.buf) return false;
+  if((window.USAN_STAGE&&window.USAN_STAGE.cover) || state.mode!=='3d' || !gl || !state.buf) return false;
   try{
     state.dirty=false; state.overlayDirty=false;
     shipPaintNow(); render(); updateOverlay();

@@ -11819,5 +11819,38 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
   <button type="button" class="pv3-opt" role="menuitemradio" aria-checked="false" data-lang="zh-CN"><span>简体中文 <small>ZH-CN</small></span><span class="pv3-chk" aria-hidden="true">✓</span></button>
 </div>
 
+<!-- bookmark-fix 1230: 별 버튼 위를 덮은 요소가 누름을 가로채던 문제 -->
+<style id="bookmark-fix-css">
+/* 필터가 감춘 카드: 카드의 display:grid 가 hidden 을 이기던 것을 바로잡는다 */
+html body .card.acc.c34[hidden]{ display:none !important; }
+/* 바로 뒤의 제목(h3)이 별 위에 겹쳐 있었다 */
+.card .bm-btn[data-bm]{ position:relative; z-index:5; pointer-events:auto; cursor:pointer; touch-action:manipulation; }
+</style>
+<script id="bookmark-fix-js">
+(function(){
+  'use strict';
+  /* 별이 무엇에 덮여 있든, 손끝이 별 자리에 닿으면 별을 누른 것으로 본다. 저장·필터·알림은 원래 코드가 그대로 맡는다 */
+  function star(x, y, t){
+    var card = t && t.closest ? t.closest('.card') : null; if (!card) return null;
+    var L = card.querySelectorAll('.bm-btn[data-bm]'), other = t.closest('a[href],button,input,select,summary');
+    for (var i = 0; i < L.length; i++){
+      var r = L[i].getBoundingClientRect(); if (!r.width || !r.height) continue;
+      var inside = x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+      var px = Math.max(0, (40 - r.width) / 2), py = Math.max(0, (40 - r.height) / 2);
+      var near = x >= r.left - px && x <= r.right + px && y >= r.top - py && y <= r.bottom + py;
+      if (inside || (near && (!other || other === card))) return L[i];
+    }
+    return null;
+  }
+  window.addEventListener('click', function(e){
+    if (!e.isTrusted && !e.clientX && !e.clientY) return;             /* 키보드·코드로 누른 것은 원래대로 */
+    if (!e.detail && !e.clientX && !e.clientY) return;
+    var t = e.target; if (!t || !t.closest || t.closest('.bm-btn[data-bm]')) return;
+    var b = star(e.clientX, e.clientY, t); if (!b) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    b.click();
+  }, true);
+})();
+</script>
 </body>
 </html>

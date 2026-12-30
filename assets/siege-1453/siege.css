@@ -1,4 +1,4 @@
-/* 우산노트 1453 · 단계별 재생 바와 스포일러 가림 */
+/* 우산노트 1453 v1.2 · 단계별 재생과 스포일러 가림 (전용 재생 바 없음) */
 :root{ --byz:#b98cff; --byz-t:#dcc6ff; --buf:#e39a5c; --buf-t:#ffd2a6; }
 .terr.buf{ fill:url(#sgHatch); stroke:var(--buf); fill-opacity:1; stroke-opacity:.75; }
 .legend .li.buf .sw{ background:repeating-linear-gradient(135deg,var(--buf) 0 2px,rgba(227,154,92,.22) 2px 4px); }
@@ -15,40 +15,11 @@ html.sg-pre :is(#card .pinbar,#card .taphint,.fig figcaption span,#mvInfo .mv-pr
 #map .terr.buf.sg-r{ fill-opacity:.85; stroke-opacity:.6; }
 #map .terr.sg-o{ fill:#7d3a33; stroke:#b4594e; fill-opacity:.42; stroke-opacity:.5; transition:fill .5s ease, fill-opacity .5s ease, stroke .5s ease; }
 #map .terr.sg-p{ fill:var(--ott); stroke:var(--ott); fill-opacity:.58; stroke-opacity:1; }
-/* 재생 바 */
-#sgBar{ position:absolute; z-index:8; left:12px; right:12px; top:8px; display:none; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:4px 10px; max-width:820px; margin:0 auto; padding:7px 10px 7px 8px; border:1px solid rgba(224,196,132,.22); border-radius:14px; background:rgba(8,14,25,.84); color:#f1eadb; box-shadow:0 8px 24px rgba(0,0,0,.34); font-family:inherit; user-select:none; -webkit-user-select:none; }
-html.sg-on #sgBar{ display:grid; }
-#sgBar button{ font-family:inherit; cursor:pointer; }
-#sgPlay,#sgSkip{ width:40px; height:40px; padding:0; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(224,196,132,.32); background:none; color:#f1eadb; }
-#sgPlay{ background:#e3b85c; border-color:#e3b85c; color:#141a26; }
-#sgSkip{ width:36px; height:36px; border-color:transparent; color:#c3bba8; }
-#sgPlay svg{ width:24px; height:24px; } #sgSkip svg{ width:20px; height:20px; }
-#sgBar svg{ position:static; inset:auto; display:block; margin:0; transform:none; opacity:1; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-.sg-top{ display:flex; align-items:baseline; gap:10px; font-size:13px; line-height:1.25; white-space:nowrap; }
-#sgPh{ font-weight:700; color:#f3d590; overflow:hidden; text-overflow:ellipsis; } #sgDate{ color:#bdb5a4; font-weight:500; } #sgPct{ margin-left:auto; font-variant-numeric:tabular-nums; font-weight:700; color:#f1eadb; }
-#sgTrack{ position:relative; height:22px; margin-top:1px; cursor:pointer; touch-action:none; outline-offset:3px; border-radius:6px; }
-.sg-s{ position:absolute; top:9px; height:5px; padding-right:3px; box-sizing:border-box; } .sg-s::before{ content:""; position:absolute; inset:0 3px 0 0; border-radius:3px; background:rgba(255,255,255,.17); } .sg-s u{ position:relative; display:block; height:100%; border-radius:3px; max-width:100%; text-decoration:none; }
-.sg-s:nth-child(1) u{ background:#e3b85c; } .sg-s:nth-child(2) u{ background:#f08a4b; } .sg-s:nth-child(3) u{ background:#ff6f61; }
-.sg-k{ position:absolute; top:4px; width:15px; height:15px; margin-left:-7px; border-radius:50%; background:#fff; box-shadow:0 1px 5px rgba(0,0,0,.55); }
-#sgQ{ display:flex; padding:3px; gap:2px; border:1px solid rgba(224,196,132,.26); border-radius:11px; background:rgba(255,255,255,.04); }
-#sgQ button{ min-height:34px; padding:0 12px; border:0; border-radius:8px; background:none; color:#bfb7a6; font-size:13px; font-weight:600; white-space:nowrap; }
-#sgQ button[aria-checked="true"]{ background:#e3b85c; color:#141a26; }
-#sgBar :is(button,#sgTrack):focus-visible{ outline:2px solid #ffe2a0; outline-offset:2px; }
-#sgCap{ display:none; grid-column:1/-1; margin:0; padding:1px 4px 2px; font-size:14px; line-height:1.45; color:#efe8d9; text-wrap:balance; word-break:keep-all; }
-#sgBar.sg-cap #sgCap{ display:block; }
-html.sg-nar #sgBar{ grid-template-columns:auto minmax(0,1fr) auto; padding:7px 8px; gap:2px 8px; } html.sg-nar #sgBar #sgSkip{ display:none; } html.sg-nar #sgQ button{ padding:0 9px; font-size:12px; min-height:34px; } html.sg-nar .sg-top{ font-size:12px; gap:6px; } html.sg-nar #sgDate{ display:none; } html.sg-nar #sgCap{ font-size:13px; }
 #sgMsg{ position:absolute; z-index:8; left:50%; top:46%; transform:translate(-50%,-50%); max-width:80%; padding:10px 16px; border-radius:12px; background:rgba(8,14,25,.9); border:1px solid rgba(224,196,132,.28); color:#f1eadb; font-size:14px; line-height:1.45; text-align:center; opacity:0; pointer-events:none; transition:opacity .25s ease; word-break:keep-all; }
 #sgMsg.on{ opacity:1; }
-/* 전체 화면: 조작이 멈추면 다른 버튼과 함께 옅어진다 */
-html.ux-fs #sgBar{ z-index:9340; top:max(12px,env(safe-area-inset-top)) !important; } html.ux-fs.sg-on:is(.ux-idle,.ux-idle3) #sgBar{ opacity:.0; pointer-events:none; transition:opacity .4s ease; }
 html.sg-on #mapbox .eraTag{ opacity:0 !important; }
-@media (prefers-reduced-motion:reduce){ #sgBar,#sgMsg,#map .terr.sg-o{ transition:none !important; } }
+@media (prefers-reduced-motion:reduce){ #sgMsg,#map .terr.sg-o{ transition:none !important; } }
 
 /* 탐험 모드(넓은 화면): 공개된 일 목록 */
 #sgLog{ display:none; list-style:none; margin:12px 0 0; padding:0; } html.sg-pre #mvStops > ol:not(#sgLog){ display:none !important; } html.sg-pre #sgLog{ display:block; visibility:visible !important; }
 #sgLog li{ position:relative; margin:0; padding:9px 4px 11px 18px; border:0; font-size:14px; line-height:1.5; color:#a9adb3; word-break:keep-all; } #sgLog li b{ display:block; font-size:12px; font-weight:600; color:#8f8878; } #sgLog li::before{ content:""; position:absolute; left:2px; top:15px; width:7px; height:7px; border-radius:50%; background:#6a6456; } #sgLog li.on{ color:#efe9dc; } #sgLog li.on b{ color:#e3b85c; } #sgLog li.on::before{ background:#e3b85c; box-shadow:0 0 0 4px rgba(227,184,92,.18); }
-
-/* 학습 모드: 지도 아래 */
-#sgBar.sg-out{ position:relative; left:auto; right:auto; top:auto !important; width:100%; box-sizing:border-box; max-width:none; margin:10px 0 4px; }
-@media (min-width:960px){ html:not(.ux-fs) .stage-col:has(> #sgBar.sg-out){ position:relative; } #sgBar.sg-out{ position:absolute; left:0; right:0; top:calc(100% + 10px) !important; margin:0; } html.sg-on.mv-sc:not(.ux-fs) .foot{ position:relative; top:76px; } }
-html.sg-on .stage-col:has(> #sgBar.sg-out){ height:auto; }

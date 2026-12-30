@@ -1,0 +1,61 @@
+/* 우산노트 지도 공통 보강 v1 (2026-12-30) */
+/* ⑦ 준비되기 전의 옛 화면을 그리지 않는다. display:none 대신 투명으로 두어 초기 크기 계산은 그대로 된다. 스크립트가 멈춰도 6초 뒤에는 보인다 */
+html.us-boot{ background:#070e18; }
+html.us-boot body{ opacity:0 !important; pointer-events:none !important; animation:us-show .01s 6s forwards; }
+@keyframes us-show{ to{ opacity:1; } }
+/* ④ 머리글 */
+#hybRainCv, .top #hybHdrOrder, .top #hybHdr3d{ display:none !important; }
+html.mv2 body .hyb-set-b #hybHdrOrder, .hyb-set-b #hybHdrOrder{ display:inline-block !important; }
+html.mv2 #orderRow{ display:none; }
+.hyb-row[hidden]{ display:none !important; }
+.top :is(#mvHdrModes,#fxSwitch,#hLang,#hybSetBtn){ position:relative; z-index:2; }
+#mvTabs, .top{ pointer-events:auto; }
+/* ① 품질 스위치 */
+#fxSwitch{ display:none; align-items:center; gap:7px; flex:0 0 auto; font-family:inherit; user-select:none; -webkit-user-select:none; }
+html.fx-on #fxSwitch{ display:flex; }
+#fxSwitch .fx-seg{ display:flex; gap:2px; padding:3px; border:1px solid rgba(224,196,132,.28); border-radius:11px; background:rgba(8,14,25,.78); }
+#fxSwitch button{ min-height:32px; padding:0 11px; border:0; border-radius:8px; background:none; color:#c3bba8; font:600 13px/1 var(--sans,inherit); white-space:nowrap; cursor:pointer; touch-action:manipulation; }
+#fxSwitch button[aria-checked="true"]{ background:#e3b85c; color:#141a26; }
+#fxSwitch button:focus-visible{ outline:2px solid #ffe2a0; outline-offset:2px; }
+#fxSwitch .fx-hint{ font:600 11px/1.2 var(--sans,inherit); color:#cfae66; white-space:nowrap; }
+#fxSwitch[data-at="top"]{ margin:0 10px 0 auto; } .top #fxSwitch[data-at="top"] ~ :is(#mvHdrModes,#hLang){ margin-left:0; }
+#fxSwitch[data-at="map"]{ position:absolute; z-index:9; left:12px; }
+#fxSwitch[data-at="map"] .fx-hint{ padding:4px 7px; border-radius:7px; background:rgba(8,14,25,.7); }
+html.ux-fs #fxSwitch{ z-index:9340; } html.ux-fs:is(.ux-idle,.ux-idle3) #fxSwitch{ opacity:0; pointer-events:none; transition:opacity .4s ease; }
+/* ② 하단 4색 바 */
+html body #dock #uxPlayGauge.tl{ display:block !important; position:relative; }
+html.mv2 body #dock #uxPlayGauge.tl{ margin:0 !important; padding:0 16px !important; }
+html body #uxPlayGauge.tl .ux-pg-hit{ height:36px !important; min-height:36px !important; touch-action:none !important; cursor:pointer; }
+html body #uxPlayGauge.tl .ux-pg-knob{ left:var(--k,0%) !important; }
+html body #uxPlayGauge.tl .ux-pg-seg b, html body #uxPlayGauge.tl .ux-pg-seg[data-full] b{ width:var(--f,0%) !important; }
+#uxPlayGauge .tl-tick{ position:absolute; top:0; bottom:0; width:2px; margin-left:-1px; background:rgba(7,14,24,.78); pointer-events:none; }
+#uxPlayGauge.tl .ux-pg-tip{ top:-24px; padding:5px 11px; font-size:12px; line-height:1.3; white-space:nowrap; max-width:calc(100vw - 24px); overflow:hidden; text-overflow:ellipsis; pointer-events:none; z-index:60; }
+html.tl-drag, html.tl-drag *{ cursor:grabbing !important; user-select:none !important; -webkit-user-select:none !important; }
+/* ③ 단계 배지 */
+#sgStage{ display:inline-block; flex:0 0 auto; padding:3px 8px; border-radius:7px; background:rgba(227,184,92,.15); color:#f3d590; font:600 12px/1.25 var(--sans,inherit); letter-spacing:0; white-space:nowrap; }
+#sgStage[hidden]{ display:none; }
+:is(#mvInfo,#mvStops) #sgStage{ float:left; margin:-3px 0 -6px; line-height:1.2; }   /* 배지가 줄 높이를 바꾸지 않게: 감상 자막 위치 편차 0 */
+/* 제목 줄 오른쪽 빈자리에 띄워 줄 높이에 영향을 주지 않는다 */
+:is(#mvInfo,#mvStops) .mv-k:has(+ #sgStage:not([hidden])){ float:left; margin-right:8px; } :is(#mvInfo,#mvStops) #sgStage:not([hidden]) + h2{ clear:both; padding-top:1px; }
+.hyb-dockinfo:has(#sgStage:not([hidden])){ align-items:center; } .hyb-dockinfo:has(#sgStage:not([hidden])) #hybDockName{ flex:0 1 auto; } .hyb-dockinfo #sgStage + span{ margin-left:auto; }
+/* ⑧ 학습 모드 자막: 지도 아래쪽 가운데 전폭. 오른쪽 아래 크기 손잡이보다 위에 둔다 */
+html.gv2.cap-wide #mapbox #gvCap.gv-cap{ left:16px !important; right:16px !important; bottom:49px !important; width:auto !important; max-width:none !important; margin:0 !important; box-sizing:border-box; text-align:center; }
+html.gv2.cap-wide #mapbox #gvCap .gv-cap-line{ display:block !important; max-height:none !important; overflow:visible !important; text-overflow:clip !important; white-space:normal !important; -webkit-line-clamp:unset !important; line-clamp:unset !important; font-size:var(--cf,13px); line-height:1.4; text-wrap:balance; }
+html.gv2.cap-wide #mapbox #gvCap .gv-cap-sub{ font-size:calc(var(--cf,13px) - 1px); }
+html.gv2.cap-wide:not(.cap-off) .mapbox .wm{ right:16px !important; bottom:calc(49px + var(--gv-cap-h,0px) + 6px) !important; }
+/* ⑥ 모드 설명 말풍선 */
+#modeTip{ position:fixed; left:0; top:0; z-index:9600; padding:7px 12px; border-radius:9px; background:rgba(10,17,29,.96); border:1px solid rgba(224,196,132,.36); color:#f3ead6; font:600 13px/1.3 var(--sans,inherit); white-space:nowrap; pointer-events:none !important; opacity:0; transform:translateY(-4px); visibility:hidden; transition:opacity .3s ease,transform .3s ease,visibility 0s .3s; }
+#modeTip.on{ opacity:1; transform:none; visibility:visible; transition:opacity .16s ease,transform .16s ease; }
+#modeTip i{ position:absolute; top:-5px; width:8px; height:8px; margin-left:-4px; background:inherit; border:solid rgba(224,196,132,.36); border-width:1px 0 0 1px; transform:rotate(45deg); }
+@media (prefers-reduced-motion:reduce){ #modeTip{ transform:none; transition:opacity .01s,visibility 0s; } }
+/* 넓은 화면 탐험: 오른쪽 위에 떠 있는 [연표|단어집|범례|자막] 칩 아래에서 장면 제목이 시작한다 */
+html.mv2.mv-wide.mv-explore:not(.ux-fs) body #mvStops{ padding-top:60px; }
+#sgStage.on-map{ position:absolute; z-index:8; left:50%; transform:translateX(-50%); background:rgba(8,14,25,.82); pointer-events:none; } html.ux-fs #sgStage.on-map{ z-index:9351; }
+/* 가로 화면: 세로 공간이 좁으므로 바는 24px 만 차지하고, 누르는 영역은 36px 을 유지한다(버튼이 위) */
+html.ux-fs.ux-lland:not(.mv-explore) body #dock #uxPlayGauge.tl{ display:block !important; }
+@media (max-height:520px) and (orientation:landscape){ html:not(.ux-fs) body #dock #uxPlayGauge.tl{ height:24px !important; min-height:24px !important; } html:not(.ux-fs) body #uxPlayGauge.tl .ux-pg-hit{ margin:-6px 0; z-index:1; } html:not(.ux-fs) body #dock #bar > *{ z-index:2; } html:not(.ux-fs) body #dock #bar > *{ position:relative; } }
+html.ux-fs.ux-lland body #dock #uxPlayGauge.tl{ height:24px !important; min-height:24px !important; } html.ux-fs.ux-lland body #uxPlayGauge.tl .ux-pg-hit{ margin:-6px 0; z-index:1; } html.ux-fs.ux-lland body #dock #bar > *{ position:relative; z-index:2; }
+html.ux-fs.ux-lland #fxSwitch[data-at="map"]{ left:auto; right:12px; }
+/* 2~8장면 순차 공개(discovery-gate)의 지도 위 재생 바도 쓰지 않는다. 재생·시크는 하단 4색 바와 ▶/|| 하나 */
+html body #dgBar.utg-bar{ display:none !important; } html.dg-on.mv-sc:not(.ux-fs) .foot.foot{ top:0; }
+#sgStage{ max-width:min(46vw,260px); overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; }
