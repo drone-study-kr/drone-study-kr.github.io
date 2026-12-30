@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0a1420">
 <meta name="description" content="고대 화폐부터 달러·금·오늘까지 — 돈의 권력 이동사 8장면 인터랙티브 차트와 2+1 AI 음성 도슨트">
 <title>돈의 권력 이동사 — 우산노트</title>
+<script src="assets/page-i18n.js?v=1.0" data-own-lang data-dict="assets/i18n/money-power-page.js?v=1.0"></script>
 <style>
 /* ── 우산노트 · 돈의 권력 이동사 ──
    깊은 남색 바탕(#0a1420) 위에 '돈의 권력이 이동한 길' 지도 스트립과
@@ -2084,7 +2085,7 @@ window.addEventListener('load', fitLayout);
   function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   function hasLang(code) { return Object.prototype.hasOwnProperty.call(DATA.langs, code); }
-  function readLang() { var v = storeGet(LS_LANG); return (v && hasLang(v)) ? v : 'ko'; }
+  function readLang() { var v = storeGet('usan_lang') || storeGet(LS_LANG); return (v && hasLang(v)) ? v : 'ko'; } /* 사이트 언어를 먼저 따른다 */
   function readCC() { return storeGet(LS_CC) === '0' ? false : true; }
   function byRole(role) { return root.querySelector('[data-usnpp="' + role + '"]'); }
   function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
@@ -2256,6 +2257,7 @@ window.addEventListener('load', fitLayout);
     if (!hasLang(code)) return;
     state.lang = code;
     if (save) storeSet(LS_LANG, code);
+    if (save && window.USAN_PAGE_I18N) window.USAN_PAGE_I18N.set(code, true); /* 이 페이지는 언어 메뉴가 여기뿐이라 화면 전체에 적용 */
     render();
     if (save) syncSiblings();
   }
@@ -2295,6 +2297,9 @@ window.addEventListener('load', fitLayout);
   });
 
   state.lang = readLang();
+  if (window.USAN_PAGE_I18N && window.USAN_PAGE_I18N.lang() !== state.lang) window.USAN_PAGE_I18N.set(state.lang, false);
+  /* 화면 언어를 바꾸면 이 요약 창도 같이 바뀐다 */
+  try { new MutationObserver(function () { var v = document.documentElement.getAttribute('lang'); if (hasLang(v) && v !== state.lang) setLang(v, false); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
   state.cc = readCC();
   state.scene = 0;
   root.setAttribute('data-usnpp-ready', '1');

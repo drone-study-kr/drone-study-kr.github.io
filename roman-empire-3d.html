@@ -15,6 +15,8 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <link rel="icon" type="image/svg+xml" href="icons/favicon-bv6.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-bv6.png">
 <link rel="stylesheet" href="assets/usannote-3d/player.css">
+<link rel="stylesheet" href="assets/usannote-3d/lang.css?v=1.0">
+<script src="assets/usannote-3d/lang.js?v=1.0" data-film="roman"></script>
 </head>
 <body>
 <div id="u3d-stage"><canvas id="c" width="1920" height="1080" role="img" aria-label="Animated history globe"></canvas></div>
@@ -902,7 +904,7 @@ function occupied(t,v,all){var B=[[1470,46,1850,150],[1650,1008,1850,1048]],f=fz
 function detail(d){return d>.92?[6,1]:d>.62?[7,2]:d>.40?[9,3]:[11,4];}
 (function(){if(!CITY_ON)return;
   var list=(Array.isArray(TL.cities)?TL.cities.map(function(c){return[c.id,c.at[0],c.at[1],c.rank||2,c.names];}):CITY0).map(function(c){return{id:c[0],P:ll(c[1],c[2]),r:c[3],n:c[4],W:{}};});
-  list.forEach(function(c){c.n.forEach(function(n){n.s=n[2]+' '+n[3];n.w=wide(n.s,CT);});});list.sort(function(a,b){return a.r-b.r;});
+  list.forEach(function(c){c.n.forEach(function(n){n.s=n[2]+' '+(window.U3DLang?U3DLang.t(n[3]):n[3]);n.w=wide(n.s,CT);});});list.sort(function(a,b){return a.r-b.r;});
   var HZ=8,T0=HK0(),N=Math.floor((DUR-((TL.end||{}).dur||0)-T0)*HZ),D=[],TM=[],free={},scr={},j,t,i,p;
   list.forEach(function(c){free[c.id]=[0,1,2,3].map(function(){return new Uint8Array(N);});scr[c.id]=new Array(N);});
   for(j=0;j<N;j++){t=T0+(j+.5)/HZ;TM.push(t);var v=view(t),y=Math.round(yearAt(t)),dt=detail(v.d),hush=FRZ.some(function(f){return f[2]>0?t>f[0]-.45&&t<f[1]+.35:false;}),B=null;D.push(dt);
@@ -1053,6 +1055,7 @@ function start(){
     setTimeout(start,50);return;
   }
   msg.style.display='none';if(typeof tl==='string')tl=JSON.parse(tl);
+  if(window.U3DLang&&!window.__TL_LANG){window.__TL_LANG=1;U3DLang.load(tl).then(function(x){window.__SCENE_TIMELINE=x;start();});return;}
   var fonts=(tl.fonts||window.__FONTS||[]).map(function(f){var F=new FontFace(f.family,'url('+f.src+')',{weight:String(f.weight||500),style:f.style||'normal'});return F.load().then(function(x){document.fonts.add(x);});});
   var pic=g.relief&&g.relief.src?new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){no(new Error('relief picture could not be read'));};i.src=g.relief.src;}):Promise.resolve(null);
   Promise.all([pic].concat(fonts)).then(function(r){
@@ -1098,5 +1101,6 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 </div>
 <script>window.__U3D_PAGE={"liveClean":true,"langs":null,"audio":"audio/roman-3d/roman-empire-3d.mp3"};</script>
 <script src="assets/usannote-3d/player.js"></script>
+<script src="assets/page-i18n.js?v=1.0"></script>
 </body>
 </html>

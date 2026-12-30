@@ -7168,7 +7168,7 @@ ready(function(){
   function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   function hasLang(code) { return Object.prototype.hasOwnProperty.call(DATA.langs, code); }
-  function readLang() { var v = storeGet(LS_LANG); return (v && hasLang(v)) ? v : 'ko'; }
+  function readLang() { var v = storeGet('usan_lang') || storeGet(LS_LANG); return (v && hasLang(v)) ? v : 'ko'; } /* 사이트 언어를 먼저 따른다 */
   function readCC() { return storeGet(LS_CC) === '0' ? false : true; }
   function byRole(role) { return root.querySelector('[data-usnpp="' + role + '"]'); }
   function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
@@ -7379,6 +7379,8 @@ ready(function(){
   });
 
   state.lang = readLang();
+  /* 화면 언어를 바꾸면 이 요약 창도 같이 바뀐다 */
+  try { new MutationObserver(function () { var v = document.documentElement.getAttribute('lang'); if (hasLang(v) && v !== state.lang) setLang(v, false); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
   state.cc = readCC();
   state.scene = 0;
   root.setAttribute('data-usnpp-ready', '1');
@@ -8783,5 +8785,6 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 })();
 </script>
 
+<script src="assets/page-i18n.js?v=1.0"></script>
 </body>
 </html>

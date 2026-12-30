@@ -1,0 +1,46 @@
+/* 우산노트 3D 공용 언어 메뉴 — discovery-3d.html 의 메뉴 모양을 그대로 옮김 (2026-12-30) */
+.u3d-langwrap{position:relative;flex:0 0 auto;flex-shrink:0}
+.u3d-langbtn{
+  box-sizing:content-box;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  width:var(--u3d-touch);min-width:var(--u3d-touch);height:var(--u3d-touch);padding:0;margin:0;
+  border:1px solid rgba(220,232,248,.30);border-radius:12px;
+  background:rgba(14,30,54,.72);color:#f3efe4;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 2px 8px rgba(0,0,0,.22);
+  cursor:pointer;transition:border-color .15s,color .15s,background .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.u3d-langbtn .u3d-globe{display:block;flex:0 0 auto;width:20px;height:20px}
+.u3d-langbtn:hover{border-color:var(--u3d-gold);color:#ffe9a8}
+.u3d-langbtn[aria-expanded="true"]{border-color:var(--u3d-gold);color:var(--u3d-gold);background:rgba(14,30,54,.9)}
+.u3d-langmenu{
+  pointer-events:auto;position:absolute;top:calc(100% + 7px);right:0;z-index:80;
+  min-width:150px;padding:5px;display:flex;flex-direction:column;gap:1px;
+  border:1px solid rgba(233,189,108,.46);border-radius:14px;
+  background:rgba(14,30,54,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  box-shadow:0 14px 34px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:u3dLangIn .16s ease;
+}
+.u3d-langmenu[hidden]{display:none}
+@keyframes u3dLangIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.u3d-langmenu{animation:none}}
+.u3d-langitem{
+  display:flex;align-items:center;gap:9px;width:100%;min-height:40px;padding:0 12px 0 11px;margin:0;
+  border:0;border-radius:9px;background:transparent;color:#d8d1c1;
+  font:inherit;font-size:13.5px;font-weight:700;letter-spacing:.01em;line-height:1;white-space:nowrap;text-align:left;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .12s,color .12s;
+}
+.u3d-langitem .u3d-dot{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:transparent;transition:background .15s,box-shadow .15s}
+.u3d-langitem[aria-checked="true"]{color:var(--u3d-gold);font-weight:800}
+.u3d-langitem[aria-checked="true"] .u3d-dot{background:var(--u3d-gold);box-shadow:0 0 6px rgba(244,201,93,.7)}
+.u3d-langitem:hover,.u3d-langitem:active{background:rgba(244,201,93,.10);color:#ffe9a8}
+@media (max-width:640px){
+  /* 한 줄 헤더 유지: 390px에서도 제목·🌐·자막|클린이 한 줄에 — EN·JA 제목까지 잘림 0으로 맞추는 압축 */
+  #u3d-ui .u3d-top{gap:5px}
+  #u3d-ui .u3d-back{padding:0 7px}
+  #u3d-ui .u3d-seg{min-width:42px;padding:0 8px}
+  html[lang="en"] .u3d-back{font-size:11.5px;padding:0 8px}
+  .u3d-langmenu{min-width:142px}
+  .u3d-langitem{min-height:42px;font-size:13px}
+}

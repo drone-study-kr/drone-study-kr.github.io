@@ -55,7 +55,7 @@ function li(){ return Math.max(0,LI.indexOf(root.getAttribute('lang')||'ko')); }
 function T(k){ var a=TX[k]; return a?a[li()]:k; }
 
 /* ───────── 초상 출처 배지 ─────────
-   b: im = 상상화(사후 제작·본인 여부 불확실) / ok = 당대 초상 / 없으면 '출처 확인 중'
+   b: im = 상상화(사후 제작·본인 여부 불확실) / ok = 당대 초상 / 없으면 배지를 달지 않는다
    s: 화가·연도·소장처 [ko,en,ja,zh-TW,zh-CN] — PORTRAIT_SOURCES.md 확인 뒤 한 줄씩 채우면 배지가 바뀐다 */
 var PORTRAITS={
   columbus:{b:'im', s:['세바스티아노 델 피옴보, 1519년. 사후에 그려짐','Sebastiano del Piombo, 1519. Painted after his death','セバスティアーノ・デル・ピオンボ、1519年。没後の作','塞巴斯蒂亞諾·德爾·皮翁博，1519年。身後所繪','塞巴斯蒂亚诺·德尔·皮翁博，1519年。身后所绘']}
@@ -63,7 +63,7 @@ var PORTRAITS={
 window.MV2_FIG=function(id,lang,part){
   if(!root.classList.contains('mv2')) return '';
   var p=PORTRAITS[id]||{}, l=Math.max(0,LI.indexOf(lang));
-  if(part==='badge'){ var b=p.b||'un'; return '<em class="mv-bd mv-'+b+'">'+TX['b_'+b][l]+'</em>'; }
+  if(part==='badge'){ var b=p.b; if(!b||b==='un') return ''; /* 출처를 확인한 초상만 배지를 단다 */ return '<em class="mv-bd mv-'+b+'">'+TX['b_'+b][l]+'</em>'; }
   return p.s?'<span class="mv-src">'+p.s[l]+'</span>':'';
 };
 
