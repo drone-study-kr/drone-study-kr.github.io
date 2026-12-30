@@ -2,6 +2,17 @@
 <html lang="ko">
 <head>
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
+<script id="fx-boot-js">
+/* 풀 연출로 들어오는 사람: 3D 가 준비될 때까지 2D 지도가 번쩍이지 않게 첫 화면부터 남색으로 덮는다 (연출이 열리면 아래 fx-scenes-js 가 걷는다) */
+try{ if (localStorage.getItem('usannote_fx_quality_v1') === 'full' && localStorage.getItem('usannote_map_tut_v1') != null){ (function(h, d){ h.classList.add('fx-boot'); var l = d.createElement('link'); l.rel = 'preload'; l.as = 'script'; l.href = 'assets/fx-modules/fx-three.js?v=1.0.1'; d.head.appendChild(l); setTimeout(function(){ h.classList.remove('fx-boot'); }, 15000); })(document.documentElement, document); } }catch(e){}
+</script>
+<style id="fx-boot-css">
+html.fx-boot{ background:#071326; }
+html.fx-boot::before{ content:""; position:fixed; inset:0; z-index:2147483600; background:radial-gradient(120% 80% at 50% 38%, #0f2a4d 0%, #091a33 48%, #050d1c 100%); }
+html.fx-boot::after{ content:""; position:fixed; z-index:2147483601; left:50%; top:40%; width:34px; height:34px; margin:-62px 0 0 -17px; box-sizing:border-box; border-radius:50%; border:2px solid rgba(150,205,255,.18); border-top-color:#7fd8ff; animation:fxspin 1s linear infinite; }
+@keyframes fxspin{ to{ transform:rotate(360deg); } }
+@media print{ html.fx-boot::before, html.fx-boot::after{ display:none; } }
+</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
@@ -8708,6 +8719,26 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 @media (max-height:520px) and (orientation:landscape){ html.ux-fs.gv2 #dock #steps{ display:none !important; } }
 html.ux-fs.ux-land.gv2 #dock #steps{ display:none !important; }
 html.ux-fs.gv2.ux-idle:not(.cap-off) body #legend:not([style*="top"]){ bottom:calc(6px + env(safe-area-inset-bottom, 0px)) !important; }
+/* 3D 준비 전 남색 가림막: 조작 바(8)·안내(9)보다 아래라 기다리는 동안에도 누를 수 있다 */
+.fx-veil{ position:absolute; inset:0; z-index:7; pointer-events:none; background:radial-gradient(120% 80% at 50% 38%, #0f2a4d 0%, #091a33 48%, #050d1c 100%); transition:opacity .7s ease; }
+.fx-veil::after{ content:""; position:absolute; left:50%; top:40%; width:34px; height:34px; margin:-62px 0 0 -17px; box-sizing:border-box; border-radius:50%; border:2px solid rgba(150,205,255,.18); border-top-color:#7fd8ff; animation:fxspin 1s linear infinite; }
+.fx-veil.off{ opacity:0; }
+@media (prefers-reduced-motion:reduce){ .fx-veil{ transition:none; } .fx-veil::after, html.fx-boot::after{ animation:none; } }
+/* 장면 1~8 이동 줄: 연출이 화면을 덮어도 이전·다음과 단계 점을 바로 누를 수 있게 바 안에 둔다 */
+.ufx-lay .utg-bar{ grid-template-columns:auto minmax(0,1fr) auto auto; pointer-events:auto; touch-action:manipulation; }
+.ufx-lay .utg-track::after{ content:""; position:absolute; inset:-9px -6px -7px; }
+.fx-nav{ display:flex; align-items:center; min-width:0; }
+.utg-bar .fx-nav button{ flex:0 0 32px; height:44px; padding:0; border:0; background:none; color:#d8d0bf; display:grid; place-items:center; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.utg-bar .fx-nav .fx-go{ flex-basis:40px; }
+.utg-bar .fx-nav .fx-go svg{ position:static; width:22px; height:22px; margin:0; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+.utg-bar .fx-nav .fx-go[disabled]{ opacity:.3; cursor:default; }
+.fx-nav .fx-dot i{ display:grid; place-items:center; box-sizing:border-box; width:26px; height:26px; border-radius:50%; border:1.5px solid rgba(224,196,132,.42); font:700 12px/1 Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; font-variant-numeric:tabular-nums; pointer-events:none; }
+.fx-nav .fx-dot[aria-current=true] i{ background:#e3b85c; border-color:#e3b85c; color:#141a26; box-shadow:0 0 0 3px rgba(227,184,92,.24); }
+.ufx-lay.utg-nar .utg-bar{ grid-template-columns:auto minmax(0,1fr) auto; }
+.ufx-lay.utg-nar .fx-nav{ grid-column:1/-1; }
+.ufx-lay.utg-nar .fx-nav button{ flex:1 1 0; min-width:0; }
+.ufx-lay.utg-nar .fx-nav .fx-go{ flex:0 0 44px; }
+.ufx-lay.fx-short .fx-nav button{ height:38px; }
 .fx-note{ position:absolute; z-index:6; left:14px; bottom:calc(var(--fx-pad, 120px) + 4px); max-width:calc(100% - 28px); color:#cfc7b6; font:500 11px/1.4 Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; text-shadow:0 1px 3px #000; pointer-events:none; word-break:keep-all; }
 </style>
 <script src="assets/fx-modules/timeline-gate.js?v=1.0.1" defer></script>
@@ -8758,30 +8789,32 @@ function arrow(ko){ var o = { ko:ko }; REG.push([o, function(d){ return d.arrowL
 function terr(i, f){ var a = window.ROME.SCENES[i]._civ.terr[f], o = []; for (var k = 0; k < a.length; k += 2) o.push([+(46.1 + (a[k] - 394.9) / 6.8).toFixed(2), +(30.96 - (a[k + 1] - 215.7) / 7.44).toFixed(2)]); return o; }
 function T(i, f, a, b, o){ var t = { startPct:a, endPct:b, coords:terr(i, f), color:COL[f], opacity:.34 }; for (var k in o) t[k] = o[k]; return t; }
 function pin(at, i, j, f, icon, o){ var p = { startPct:at, coord:AT[o && o.at], label:N(i, j, 'short'), sub:N(i, j, 'yearTxt'), icon:icon || 'city', color:COL[f] }; for (var k in o) if (k !== 'at') p[k] = o[k]; return p; }
-function river(name, a, b, wd, n, col){ return { module:'civilization', type:'river', startPct:a, endPct:b, coords:R[name], width:wd, count:n, color:col || '#8fd36a' }; }
+function river(name, a, b, wd, n, col){ return { module:'civilization', type:'river', startPct:a, endPct:b, coords:R[name], width:wd, count:n, color:col || '#4fd08a' }; }
 function town(at, a, b, n, r, col, o){ var t = { module:'civilization', type:'settlement', startPct:a, endPct:b, coords:[AT[at]], count:n, radius:r, color:col || '#c97a4e' }; for (var k in o) t[k] = o[k]; return t; }
 function ripple(at, a, b, r, col, n){ return { module:'diffusion', type:'ripple', startPct:a, endPct:b, coords:[AT[at]], radius:r, count:n || 3, color:col }; }
 function build3(model, at, a, b, size, o){ var t = { module:'civilization', type:'monument', model:model, startPct:a, endPct:b, coords:[AT[at]], size:size }; for (var k in o) t[k] = o[k]; return t; }
 function step(at, text, date){ return { atPct:at, text:text, date:date || '' }; }
-function stage(b, ground, rivers, cam, camP){ return { camP:camP, bounds:b, ground:ground, snow:false, rivers:rivers.map(function(r){ return { coords:R[r[0]], width:r[1] }; }), camera:cam, sky:[{ atPct:0, preset:'dawn' }, { atPct:30, preset:'day' }] }; }
+/* 하늘빛: 낮은 해로 산줄기 그림자를 세우고, 지평선을 남색으로 두어 바다가 사파이어빛을 띠게 한다 */
+var SKY = [{ atPct:0, preset:'day', set:{ dir:[-.72, .50, .34], sc:[8.8, 7.3, 5.3], zen:[.045, .15, .46], hor:[.075, .19, .42], hemi:.42, fog:.0022, pen:.9 } }, { atPct:100, preset:'day', set:{ dir:[-.50, .60, .46], sc:[8.8, 7.5, 5.6], zen:[.05, .17, .48], hor:[.085, .21, .44], hemi:.44, fog:.0022, pen:.9 } }];
+function stage(b, ground, rivers, cam, camP){ return { camP:camP, bounds:b, ground:ground, snow:false, rivers:rivers.map(function(r){ return { coords:R[r[0]], width:r[1] }; }), camera:cam, sky:SKY, relief:.85, sea:.16, cloud:.12 }; }
 var DUR = { std:26, full:34 };
 
 var BUILD = [
 /* 1 4대 문명 시작 */
 function(){ return { stage: stage([22, 14, 124, 46], 'earth', [['nile', .5], ['euphrates', .45], ['tigris', .45], ['indus', .5], ['huanghe', .5]],
-    [{ atPct:0, center:[72, 32], zoom:1, yaw:-4, pitch:44 }, { atPct:22, center:[50, 31], zoom:1.35, yaw:-6, pitch:40 }, { atPct:46, center:[42, 29], zoom:1.35, yaw:-2, pitch:40 }, { atPct:54, center:[66, 29], zoom:1.35, yaw:4, pitch:40 }, { atPct:66, center:[68, 29], zoom:1.35, yaw:4, pitch:40 }, { atPct:76, center:[100, 34], zoom:1.35, yaw:6, pitch:40 }, { atPct:88, center:[100, 34], zoom:1.35, yaw:6, pitch:40 }, { atPct:100, center:[72, 32], zoom:1, yaw:0, pitch:46 }],
+    [{ atPct:0, center:[71, 31], zoom:.92, yaw:-4, pitch:44 }, { atPct:22, center:[50, 31], zoom:1.35, yaw:-6, pitch:40 }, { atPct:46, center:[42, 29], zoom:1.35, yaw:-2, pitch:40 }, { atPct:54, center:[66, 29], zoom:1.35, yaw:4, pitch:40 }, { atPct:66, center:[68, 29], zoom:1.35, yaw:4, pitch:40 }, { atPct:76, center:[100, 34], zoom:1.35, yaw:6, pitch:40 }, { atPct:88, center:[100, 34], zoom:1.35, yaw:6, pitch:40 }, { atPct:100, center:[72, 32], zoom:1, yaw:0, pitch:46 }],
     [{ atPct:0, center:[48, 27], zoom:1, yaw:-4, pitch:68 }, { atPct:22, center:[42, 28], zoom:1.3, yaw:-4, pitch:68 }, { atPct:46, center:[38, 27], zoom:1.3, yaw:0, pitch:68 }, { atPct:54, center:[66, 27], zoom:1.3, yaw:2, pitch:68 }, { atPct:66, center:[68, 27], zoom:1.3, yaw:2, pitch:68 }, { atPct:76, center:[104, 28], zoom:1.3, yaw:4, pitch:68 }, { atPct:88, center:[104, 28], zoom:1.3, yaw:4, pitch:68 }, { atPct:100, center:[73, 15], zoom:.86, yaw:0, pitch:68 }]),
   phases: [['meso', 25], ['egypt', 48], ['indus', 70], ['china', 100]].map(function(q, i){ return { endPct:q[1], name:row(i, true), color:COL[q[0]] }; }),
   steps: [step(0, S(0, 'title'), S(0, 'year')), step(7, N(0, 0, 'exam'), N(0, 0, 'yearTxt')), step(26, N(0, 1, 'exam'), N(0, 1, 'yearTxt')), step(49, N(0, 2, 'exam'), N(0, 2, 'yearTxt')), step(71, N(0, 3, 'exam'), N(0, 3, 'yearTxt')), step(91, S(0, 'exam'), S(0, 'tagYear'))],
   territories: [T(0, 'meso', 5, 20), T(0, 'egypt', 26, 40), T(0, 'indus', 49, 62), T(0, 'china', 71, 84)],
-  pins: [pin(8, 0, 0, 'meso', 'city', { at:'ur', side:'bottom' }), pin(28, 0, 1, 'egypt', 'city', { at:'giza', side:'left' }), pin(51, 0, 2, 'indus', 'city', { at:'mohenjo' }), pin(73, 0, 3, 'china', 'city', { at:'yinxu', side:'bottom' })],
-  effects: [river('euphrates', 1, 17, 1.6, 8), river('tigris', 2, 18, 1.6, 6), river('nile', 25, 40, 1.6, 12), river('indus', 48, 62, 1.8, 10), river('huanghe', 70, 85, 1.8, 12)] }; },
+  pins: [pin(0, 0, 0, 'meso', 'city', { at:'ur', side:'bottom' }), pin(0, 0, 1, 'egypt', 'city', { at:'giza', side:'left' }), pin(51, 0, 2, 'indus', 'city', { at:'mohenjo' }), pin(73, 0, 3, 'china', 'city', { at:'yinxu', side:'bottom' })],
+  effects: [river('euphrates', 1, 17, 1.6, 0), river('tigris', 2, 18, 1.6, 0), river('nile', 25, 40, 1.6, 0), river('indus', 48, 62, 1.8, 0), river('huanghe', 70, 85, 1.8, 0)] }; },
 /* 2 수메르 */
 function(){ return { stage: stage([40.5, 28.8, 50.5, 35.2], 'desert', [['euphrates', 1], ['tigris', 1]],
     [{ atPct:0, center:[45.3, 32], zoom:1, yaw:-10, pitch:42 }, { atPct:45, center:[45.7, 31.4], zoom:1.7, yaw:2, pitch:32 }, { atPct:78, center:[45.9, 31.2], zoom:1.8, yaw:14, pitch:30 }, { atPct:100, center:[45.3, 32], zoom:1.05, yaw:6, pitch:42 }]),
   phases: [{ endPct:24, name:w('irrig') }, { endPct:54, name:w('city') }, { endPct:82, name:w('cune') }, { endPct:100, name:w('sum') }],
   steps: [step(0, S(1, 'title'), S(1, 'year')), step(24, P(1, 0), S(1, 'year')), step(40, N(1, 0, 'exam'), N(1, 0, 'yearTxt')), step(56, N(1, 1, 'exam'), N(1, 1, 'yearTxt')), step(70, P(1, 1), S(1, 'year')), step(86, P(1, 2), S(1, 'tagYear'))],
-  pins: [pin(26, 1, 1, 'meso', 'city', { at:'uruk', side:'left' }), pin(40, 1, 0, 'meso', 'city', { at:'ur', side:'right' })],
+  pins: [pin(0, 1, 1, 'meso', 'city', { at:'uruk', side:'left' }), pin(40, 1, 0, 'meso', 'city', { at:'ur', side:'right' })],
   effects: [river('euphrates', 0, 30, 6, 26), river('tigris', 3, 32, 6, 26), town('uruk', 24, 52, 46, 6, '#d08a55'), town('ur', 38, 62, 34, 5, '#c97a4e', { keep:3 }), build3('ziggurat', 'ur', 40, 68, 1.15), ripple('uruk', 56, 86, 22, '#7fc4ff', 4)] }; },
 /* 3 바빌로니아 */
 function(){ return { stage: stage([37.5, 28.8, 50.5, 37.4], 'desert', [['euphrates', .9], ['tigris', .9]],
@@ -8789,7 +8822,7 @@ function(){ return { stage: stage([37.5, 28.8, 50.5, 37.4], 'desert', [['euphrat
   phases: [{ endPct:20, name:w('start') }, { endPct:52, name:w('expand') }, { endPct:84, name:w('code') }, { endPct:100, name:w('sum') }],
   steps: [step(0, S(2, 'title'), S(2, 'year')), step(20, P(2, 2), S(2, 'year')), step(38, N(2, 1, 'exam'), N(2, 1, 'yearTxt')), step(54, P(2, 0), N(2, 0, 'yearTxt')), step(70, P(2, 1), N(2, 0, 'yearTxt')), step(87, S(2, 'exam'), S(2, 'tagYear'))],
   territories: [T(2, 'meso', 18, 52, { origin:AT.babylon })],
-  pins: [pin(4, 2, 0, 'meso', 'fort', { at:'babylon', sub:'' }), pin(38, 2, 1, 'meso', 'city', { at:'mari', side:'left' })],
+  pins: [pin(0, 2, 0, 'meso', 'fort', { at:'babylon', sub:'' }), pin(38, 2, 1, 'meso', 'city', { at:'mari', side:'left' })],
   effects: [town('babylon', 2, 34, 60, 6, '#d08a55'), town('mari', 36, 52, 24, 3.6, '#c97a4e'), ripple('babylon', 54, 88, 34, '#ffd76a', 4)] }; },
 /* 4 이집트 */
 function(){ return { stage: stage([25, 23, 37.5, 32.2], 'desert', [['nile', 1]],
@@ -8797,7 +8830,7 @@ function(){ return { stage: stage([25, 23, 37.5, 32.2], 'desert', [['nile', 1]],
   phases: [{ endPct:28, name:w('flood') }, { endPct:62, name:w('pyr') }, { endPct:86, name:w('temple') }, { endPct:100, name:w('sum') }],
   steps: [step(0, S(3, 'title'), S(3, 'year')), step(10, P(3, 0), S(3, 'year')), step(30, N(3, 0, 'exam'), N(3, 0, 'yearTxt')), step(48, P(3, 1), N(3, 0, 'yearTxt')), step(64, N(3, 1, 'exam'), N(3, 1, 'yearTxt')), step(88, S(3, 'exam'), S(3, 'tagYear'))],
   territories: [T(3, 'egypt', 6, 40, { opacity:.22, origin:[31.2, 29.9] })],
-  pins: [pin(30, 3, 0, 'egypt', 'star', { at:'giza', side:'left' }), pin(64, 3, 1, 'egypt', 'city', { at:'thebes' })],
+  pins: [pin(0, 3, 0, 'egypt', 'star', { at:'giza', side:'left' }), pin(64, 3, 1, 'egypt', 'city', { at:'thebes' })],
   effects: [river('nile', 0, 34, 6, 40), build3('pyramid', 'giza', 30, 62, .95, { count:3, direction:0 }), town('thebes', 64, 84, 46, 5, '#d9a066')] }; },
 /* 5 인더스 */
 function(){ return { stage: stage([61, 20.5, 79, 34.2], 'steppe', [['indus', 1], ['chenab', .6], ['sutlej', .6]],
@@ -8805,7 +8838,7 @@ function(){ return { stage: stage([61, 20.5, 79, 34.2], 'steppe', [['indus', 1],
   phases: [{ endPct:34, name:w('plan') }, { endPct:58, name:w('drain') }, { endPct:84, name:w('sea') }, { endPct:100, name:w('sum') }],
   steps: [step(0, S(4, 'title'), S(4, 'year')), step(14, N(4, 0, 'exam'), N(4, 0, 'yearTxt')), step(26, P(4, 0), S(4, 'year')), step(38, N(4, 1, 'exam'), N(4, 1, 'yearTxt')), step(60, N(4, 2, 'exam'), N(4, 2, 'yearTxt')), step(87, S(4, 'exam'), S(4, 'tagYear'))],
   territories: [T(4, 'indus', 4, 44, { opacity:.22 })],
-  pins: [pin(14, 4, 0, 'indus', 'city', { at:'harappa' }), pin(38, 4, 1, 'indus', 'city', { at:'mohenjo', side:'left' }), pin(60, 4, 2, 'indus', 'ship', { at:'lothal' })],
+  pins: [pin(0, 4, 0, 'indus', 'city', { at:'harappa' }), pin(38, 4, 1, 'indus', 'city', { at:'mohenjo', side:'left' }), pin(60, 4, 2, 'indus', 'ship', { at:'lothal' })],
   routes: [{ startPct:64, endPct:84, coords:[[72.1, 21.8], [70.6, 20.9], [68.2, 21.9], [65.6, 23.9], [62.2, 24.6]], color:'#ffd76a', style:'sea', width:3.4 }],
   effects: [river('indus', 0, 32, 5, 30), town('harappa', 12, 34, 50, 5, '#c8794f'), town('mohenjo', 34, 56, 60, 5.6, '#d08a55'), town('lothal', 58, 72, 26, 3.6, '#c97a4e')] }; },
 /* 6 황하 문명 */
@@ -8814,7 +8847,7 @@ function(){ return { stage: stage([102, 30, 121, 41.5], 'steppe', [['huanghe', 1
   phases: [{ endPct:38, name:w('oracle') }, { endPct:58, name:w('bronze') }, { endPct:86, name:w('feud') }, { endPct:100, name:w('sum') }],
   steps: [step(0, S(5, 'title'), S(5, 'year')), step(16, N(5, 0, 'exam'), N(5, 0, 'yearTxt')), step(28, P(5, 0), N(5, 0, 'yearTxt')), step(42, P(5, 1), S(5, 'year')), step(60, N(5, 1, 'exam'), N(5, 1, 'yearTxt')), step(88, S(5, 'exam'), S(5, 'tagYear'))],
   territories: [T(5, 'china', 60, 86, { origin:AT.haojing, opacity:.28 })],
-  pins: [pin(16, 5, 0, 'china', 'city', { at:'yinxu' }), pin(60, 5, 1, 'china', 'fort', { at:'haojing', side:'bottom' })],
+  pins: [pin(0, 5, 0, 'china', 'city', { at:'yinxu' }), pin(60, 5, 1, 'china', 'fort', { at:'haojing', side:'bottom' })],
   effects: [river('huanghe', 0, 30, 5, 34), town('yinxu', 14, 40, 60, 5.6, '#b8704a'), ripple('yinxu', 40, 60, 16, '#ffb45a', 3), town('haojing', 58, 76, 46, 5, '#c97a4e')] }; },
 /* 7 철기 전파 */
 function(){ return { stage: stage([14, 13, 116, 52], 'earth', [['nile', .4], ['euphrates', .4], ['tigris', .4], ['indus', .4]],
@@ -8823,7 +8856,7 @@ function(){ return { stage: stage([14, 13, 116, 52], 'earth', [['nile', .4], ['e
   phases: [{ endPct:32, name:w('iron'), color:COL.hittite }, { endPct:58, name:w('alpha'), color:COL.phoenicia }, { endPct:88, name:w('trade'), color:COL.indus }, { endPct:100, name:w('sum'), color:COL.china }],
   steps: [step(0, S(6, 'title'), S(6, 'year')), step(8, N(6, 0, 'exam'), N(6, 0, 'yearTxt')), step(34, N(6, 1, 'exam'), N(6, 1, 'yearTxt')), step(60, P(6, 2), S(6, 'tagYear')), step(90, S(6, 'exam'), S(6, 'tagYear'))],
   territories: [T(6, 'hittite', 6, 20), T(6, 'phoenicia', 33, 42, { opacity:.45 }), T(6, 'meso', 24, 34, { opacity:.2 }), T(6, 'egypt', 60, 70, { opacity:.2 }), T(6, 'indus', 64, 74, { opacity:.2 }), T(6, 'china', 74, 86, { opacity:.2 })],
-  pins: [pin(8, 6, 0, 'hittite', 'city', { at:'hattusa', side:'top' }), pin(34, 6, 1, 'phoenicia', 'ship', { at:'byblos', side:'bottom' })],
+  pins: [pin(0, 6, 0, 'hittite', 'city', { at:'hattusa', side:'top' }), pin(34, 6, 1, 'phoenicia', 'ship', { at:'byblos', side:'bottom' })],
   routes: [{ startPct:16, endPct:32, coords:[[36.25, 38.78], [40.75, 37.13], [43.64, 33.59]], color:COL.hittite, label:arrow('철기 기술'), width:4 },
     { startPct:40, endPct:56, coords:[[35.25, 34.59], [30.32, 35.9], [24.04, 37.38]], color:COL.phoenicia, label:arrow('표음문자'), width:4, style:'sea' },
     { startPct:60, endPct:78, coords:[[48.85, 29.6], [56.6, 25.2], [59.5, 24.8], [66.6, 24.2]], color:COL.indus, label:arrow('바다 교역로'), width:3.6, style:'sea' },
@@ -8836,21 +8869,96 @@ function(){ var c = ['meso', 'egypt', 'indus', 'china']; return { stage: stage([
   phases: c.map(function(f, i){ return { endPct:[27, 50, 73, 100][i], name:row(i, true), color:COL[f] }; }),
   steps: [step(0, S(7, 'title'), S(7, 'tagYear')), step(7, row(0), S(7, 'tagYear')), step(28, row(1), S(7, 'tagYear')), step(51, row(2), S(7, 'tagYear')), step(73, row(3), S(7, 'tagYear')), step(92, S(7, 'exam'), S(7, 'tagYear'))],
   territories: c.map(function(f, i){ var a = [6, 28, 51, 73][i]; return T(7, f, a, a + 14, { opacity:.44 }); }),
-  pins: c.map(function(f, i){ return { startPct:[7, 29, 52, 74][i], coord:[[43.6, 33.4], [31.6, 27.2], [70.4, 28.4], [110.6, 35.6]][i], label:row(i, true), icon:'star', color:COL[f], side:['top', 'left', 'right', 'bottom'][i] }; }),
-  effects: [river('euphrates', 4, 22, 1.6, 8), river('tigris', 5, 22, 1.6, 6), river('nile', 28, 44, 1.6, 12), river('indus', 50, 66, 1.8, 10), river('huanghe', 72, 88, 1.8, 12)] }; }
+  pins: c.map(function(f, i){ return { startPct:[0, 29, 52, 74][i], coord:[[43.6, 33.4], [31.6, 27.2], [70.4, 28.4], [110.6, 35.6]][i], label:row(i, true), icon:'star', color:COL[f], side:['top', 'left', 'right', 'bottom'][i] }; }),
+  effects: [river('euphrates', 4, 22, 1.6, 0), river('tigris', 5, 22, 1.6, 0), river('nile', 28, 44, 1.6, 0), river('indus', 50, 66, 1.8, 0), river('huanghe', 72, 88, 1.8, 0)] }; }
 ];
+
+/* ═ 빛: 강물 발광(stream)·도시 빛줄기(beam) ═  모든 장면에서 강은 0%부터, 빛줄기는 그 도시 핀과 함께 켜진다 */
+function lights(c){ var L = c.stage.rivers.map(function(r){ return { module:'civlight', type:'stream', startPct:0, endPct:100, coords:r.coords, width:r.width }; }), B = c.pins.map(function(p){ return { module:'civlight', type:'beam', startPct:p.startPct, endPct:100, coords:[p.coord], color:p.color }; }); c.effects = c.effects.concat(L, B); return c; }
+function lightModule(F){
+  var U = window.UsanTimelineGate.util;
+  F.register('civlight', { types:{
+    stream:{ z:1, min:2, defaults:{ hold:true, width:.5 }, ground:function(c, o, E){
+      var P = o.path.P.map(function(q){ return E.at(q[0], q[1]); }), w = Math.max(o.width * .95 * E.s, 2.2 * E.u), pu = .86 + .14 * Math.sin(E.T * 1.8 + o.i);
+      c.lineCap = c.lineJoin = 'round'; if (E.landClip) E.landClip(c);
+      [[5.4, '#0a6fd0', .18], [3.2, '#1290ee', .34], [1.7, '#16a4f5', .85], [.7, '#4fdcff', 1]].forEach(function(q){ U.trace(c, P); c.lineWidth = w * q[0]; c.strokeStyle = U.rgba(q[1], q[2] * o.a * pu); c.stroke(); });
+    }, build3d:function(K, o){ var n = K.lo ? 9 : 16; return { update:function(o, E, T){ for (var i = 0; i < n; i++){ var f = (i + U.hash(i, o.i)) / n + T * .035, k = f - Math.floor(f), m = o.path.k(k); K.glow(m.x, K.ground(m.x, m.z) + .3, m.z, .5 + .45 * Math.min(o.width, 1), [.5, 1.7, 2.6], .8 * Math.sin(k * Math.PI) * o.a); } } }; } },
+    beam:{ z:9, defaults:{ hold:true }, overlay:function(c, o, E){
+      var q = E.at(o.x, o.z), u = E.u, h = Math.min(E.H * .2, 128 * u) * U.ss(0, .9, o.startPct <= 0 ? 1 : o.t), pu = .82 + .18 * Math.sin(E.T * 2.1 + o.i);
+      if (q[0] < -40 || q[0] > E.W + 40 || q[1] < -20 || q[1] > E.H + h) return;
+      c.globalCompositeOperation = 'lighter';
+      var r = 30 * u, G = c.createRadialGradient(q[0], q[1], 0, q[0], q[1], r); G.addColorStop(0, U.rgba(o.color, .62 * o.a * pu)); G.addColorStop(1, U.rgba(o.color, 0)); c.fillStyle = G; c.beginPath(); c.arc(q[0], q[1], r, 0, 7); c.fill();
+      [[15, .20], [6.5, .42], [2.2, .95]].forEach(function(b, i){ var g = c.createLinearGradient(0, q[1], 0, q[1] - h), w = b[0] * u, col = i === 2 ? '#fff6dc' : o.color; g.addColorStop(0, U.rgba(col, b[1] * o.a * pu)); g.addColorStop(.35, U.rgba(col, b[1] * .55 * o.a * pu)); g.addColorStop(1, U.rgba(col, 0)); c.fillStyle = g; c.beginPath(); c.moveTo(q[0] - w * .5, q[1]); c.lineTo(q[0] - w * .8, q[1] - h); c.lineTo(q[0] + w * .8, q[1] - h); c.lineTo(q[0] + w * .5, q[1]); c.closePath(); c.fill(); });
+    } }
+  } });
+}
+/* 3D 바탕색: fx-three.js 는 여러 지도가 함께 쓰므로 고치지 않고, 이 페이지에서 만든 무대의 바다·땅 재질만 바꾼다. 문구가 달라져 못 찾으면 원래 색 그대로 나온다 */
+var DRY = [[8, 23, 30, 9, 1], [46, 23.5, 13, 8.5, 1], [40, 31.5, 7, 3.4, .9], [57, 32, 8, 5, .8], [61, 41, 9, 5, .8], [71, 26.5, 4.5, 4, .85], [84, 39.5, 10, 4, 1], [104, 43, 13, 4.2, .9], [46, 7, 6, 6, .7], [20, -24, 8, 8, .8]];
+function dry(x, y){ var v = 0; DRY.forEach(function(d){ var a = (x - d[0]) / d[2], b = (y - d[1]) / d[3], r = a * a + b * b; v = Math.max(v, d[4] * Math.exp(-r * r * .7)); }); return v; }
+function tint(full, st){
+  var K = full.K, B = st.B, tex = K.canvasTex(160, 120, function(g, w, h){ var I = g.createImageData(w, h); for (var j = 0; j < h; j++) for (var i = 0; i < w; i++){ var l = st.ll(B.x + (i + .5) / w * B.w, B.z + (j + .5) / h * B.h), k = (j * w + i) * 4; I.data[k] = 255 * dry(l[0], l[1]); I.data[k + 1] = 255 * Math.max(0, Math.min(1, (l[1] - 46) / 16)); I.data[k + 3] = 255; } g.putImageData(I, 0, 0); }, { srgb:false });
+  tex.flipY = false; tex.wrapS = tex.wrapT = 1002; tex.generateMipmaps = false; tex.minFilter = 1006;
+  K.scene.traverse(function(o){ var m = o.material; if (!m) return;
+    if (m.fragmentShader && m.fragmentShader.indexOf('vec3 deep=') > 0){
+      m.fragmentShader = m.fragmentShader.replace('deep=vec3(.004,.021,.040),shc=vec3(.022,.095,.100)', 'deep=vec3(.0010,.0085,.034),shc=vec3(.002,.038,.092)').replace('smoothstep(0.,5.,d))*(lum*1.35)', 'smoothstep(0.,2.8,d))*(lum*1.35)').replace('col=mix(col,fc,clamp(fo,0.,1.)*.6)', 'col=mix(col,fc,clamp(fo,0.,1.)*.20)');
+      m.needsUpdate = true;
+    } else if (m.isMeshStandardMaterial && String(m.onBeforeCompile).indexOf('gPt') > 0){
+      var base = m.onBeforeCompile;
+      m.onBeforeCompile = function(sh, r){ base(sh, r); sh.uniforms.uBio = { value:tex };
+        sh.fragmentShader = 'uniform sampler2D uBio;\n' + sh.fragmentShader
+          .replace(/vec3 c=mix\(vec3\([^)]*\),vec3\([^)]*\),smoothstep\(\.34,\.66,n1\.r\*\.6\+n2\.b\*\.4\)\);c=mix\(c,c\*vec3[^;]*;/, 'vec4 bi=texture2D(uBio,(vW.xz-uHB.xy)/uHB.zw);float dr=smoothstep(.14,.74,bi.r+(n1.r-.5)*.75+(n1.b-.5)*.45+(n2.g-.5)*.30);vec3 c=mix(vec3(.018,.060,.026),vec3(.062,.120,.034),smoothstep(.32,.70,n1.g*.55+n2.b*.45));c=mix(c,vec3(.022,.058,.052),bi.g*.7);c=mix(c,mix(vec3(.120,.054,.018),vec3(.255,.130,.042),smoothstep(.30,.72,n1.b*.5+n2.r*.5)),dr);')
+          .replace('c=mix(vec3(.42,.36,.25),c,smoothstep(.10,.85,F.g+(n3.r-.5)*.5));', 'c=mix(vec3(.36,.27,.13),c,smoothstep(.02,.38,F.g+(n3.r-.5)*.22));c*=1.+.55*smoothstep(1.2,4.5,vW.y);')
+          .replace('totalEmissiveRadiance+=gPt.rgb*gPt.a*uPaintE;', 'totalEmissiveRadiance+=gPt.rgb*gPt.a*(uPaintE+1.15*smoothstep(.55,.95,gPt.a)*smoothstep(.35,.75,gPt.b-gPt.r));');
+      };
+      m.needsUpdate = true;
+    } });
+  var d0 = full.dispose; full.dispose = function(){ try { tex.dispose(); } catch (e) {} d0(); };
+}
+/* 3D 가 첫 그림을 실제로 그린 다음에 가림막을 걷는다 */
+function kit(){
+  var v = window.USAN_FX_THREE;
+  function wrap(k){ if (!k || k._civ) return k; var c0 = k.create; k._civ = true; k.create = function(gl, o){ var full = c0(gl, o), r0 = full.render, first = true; try { tint(full, o.stage); } catch (e){ if (window.console) console.warn('[fx-scenes] tint', e); }
+    full.render = function(){ r0.apply(full, arguments); if (first){ first = false; var lay = gl.closest('.ufx-lay'); requestAnimationFrame(function(){ requestAnimationFrame(function(){ veil(lay, false); }); }); } }; return full; }; return k; }
+  if (v){ wrap(v); return; }
+  try { Object.defineProperty(window, 'USAN_FX_THREE', { configurable:true, enumerable:true, get:function(){ return v; }, set:function(k){ v = wrap(k); } }); } catch (e) {}
+}
+function veil(lay, on){ if (!lay) return; var v = lay.querySelector('.fx-veil:not(.off)'); if (on){ if (!v){ v = doc.createElement('div'); v.className = 'fx-veil'; v.setAttribute('aria-hidden', 'true'); lay.appendChild(v); } } else if (v){ v.classList.add('off'); setTimeout(function(){ v.remove(); }, 750); } }
+function boot(on){ root.classList.toggle('fx-boot', !!on); }
+
+/* 장면 이동: 페이지의 단계 단추를 그대로 눌러 제목·해설·연표가 함께 바뀐다. 이미 끝까지 본 장면도 다시 연다 */
+function goTo(i){
+  if (i < 0 || i >= BUILD.length || !api) return;
+  if (i === window.ROME.cur()){ if (live) live.fx.gate.restart(); return; }
+  var b = doc.querySelector('.step[data-era="' + i + '"]'); if (!b) return;
+  if (opts.quality === 'full') boot(true);
+  b.click(); if (!doc.querySelector('.ufx-lay') && window.ROME.cur() === i) api.open(i);
+  if (!doc.querySelector('.ufx-lay')) boot(false);
+}
+function nav(fx, bar){
+  var n = doc.createElement('div'), here = window.ROME.cur(), D = []; n.className = 'fx-nav'; n.setAttribute('role', 'group');
+  function btn(cls, html, to){ var b = doc.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; b.addEventListener('click', function(e){ e.stopPropagation(); goTo(to); }); n.appendChild(b); return b; }
+  var pv = btn('fx-go', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6 8.5 12l6 6"/></svg>', here - 1); pv.disabled = here <= 0;
+  BUILD.forEach(function(_, i){ var b = btn('fx-dot', '<i>' + (i + 1) + '</i>', i); if (i === here) b.setAttribute('aria-current', 'true'); D.push([b, S(i, 'title')]); });
+  var nx = btn('fx-go', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>', here + 1); nx.disabled = here >= BUILD.length - 1;
+  bar.insertBefore(n, bar.querySelector('.utg-q'));
+  if (bar.parentNode.classList.contains('utg-nar')) bar.insertBefore(n, bar.querySelector('.utg-cap'));
+  function name(b, t){ b.setAttribute('aria-label', t); b.title = t; }
+  return { seat:function(nar){ bar.insertBefore(n, bar.querySelector(nar ? '.utg-cap' : '.utg-q')); },
+    words:function(){ [[pv, 'gvPrev'], [nx, 'gvNext']].forEach(function(q){ var g = doc.getElementById(q[1]); if (g) name(q[0], g.getAttribute('aria-label') || ''); }); D.forEach(function(q, i){ name(q[0], (i + 1) + '. ' + fx.gate.tx(q[1])); }); } };
+}
 
 var CACHE = {};
 /* 세로 화면에서는 넓은 무대를 따라가며 비추는 카메라(camP)를 쓴다 */
 function tall(){ return innerHeight > innerWidth && !(root.classList.contains('ux-fs') && root.classList.contains('ux-land')); }
-function config(i){ var k = i + (tall() ? 'p' : 'l'); if (CACHE[k]) return CACHE[k]; var c = BUILD[i](); if (tall() && c.stage.camP) c.stage.camera = c.stage.camP; c.duration = DUR; if (i < BUILD.length - 1) c.next = { scene:i + 1, label:S(i + 1, 'title'), delay:5 }; return (CACHE[k] = c); }
+function config(i){ var k = i + (tall() ? 'p' : 'l'); if (CACHE[k]) return CACHE[k]; var c = BUILD[i](); if (tall() && c.stage.camP) c.stage.camera = c.stage.camP; c.duration = DUR; lights(c); if (i < BUILD.length - 1) c.next = { scene:i + 1, label:S(i + 1, 'title'), delay:5 }; return (CACHE[k] = c); }
 function lang(){ return root.getAttribute('lang') || 'ko'; }
 /* 음성 해설·자동 넘김 중인가 */
 function listening(){ var a = doc.getElementById('docentAllBtn'), b = doc.getElementById('docentBtn'), u = doc.getElementById('docentAudio'), p = doc.getElementById('play'); return !!((a && a.getAttribute('aria-pressed') === 'true') || (b && b.getAttribute('data-state') === 'playing') || (u && u.getAttribute('src') && !u.paused && !u.ended) || (p && p.getAttribute('data-on') === 'true')); }
 
 var api = null, live = null;
 doc.addEventListener('keydown', function(e){ if (e.key === 'Escape' && api && doc.querySelector('.ufx-lay')) api.close(); });
-var opts = { scenes:{}, quality:'std' };
+/* 지도 칸 ↔ 전체 화면을 오가며 바가 밀려 클릭이 빗나가던 것: 어느 화면에서나 전체 화면으로 고정해 연다 */
+var opts = { scenes:{}, quality:'std', full:true };
 try { if (localStorage.getItem(LS_Q) === 'full') opts.quality = 'full'; } catch (e) {}
 BUILD.forEach(function(_, i){ Object.defineProperty(opts.scenes, i, { enumerable:true, get:function(){
   if (listening()) return null;
@@ -8876,12 +8984,15 @@ function hook(fx, lay){
   live = { fx:fx, lay:lay }; root.classList.add('ufx-on');
   var note = doc.createElement('div'); note.className = 'fx-note'; lay.appendChild(note);
   function words(){ note.textContent = W.coast[Math.max(0, LANGS.indexOf(lang()))]; fx.lang(lang()); var b = lay.querySelector('.ufx-back'); if (b) b.textContent = fx.gate.ui().back; }
-  words(); live.words = words;
-  fx.on('resize', function(){ fit(fx, lay); });
+  var nv = nav(fx, fx.gate.bar); words(); nv.words(); live.words = function(){ words(); nv.words(); };
+  /* 3D 를 기다리는 동안에는 뒤에서 2D 를 그리지 않는다 */
+  var draw = fx.gate.renderer; fx.gate.renderer = function(c, E){ if (E.q === 'full' && !fx._full() && fx.state().busy) return; draw(c, E); };
+  fx.on('resize', function(){ nv.seat(lay.classList.contains('utg-nar')); fit(fx, lay); });
   fx.on('quality', function(q){
     /* 3D 를 내려받는 동안 표준으로 돌아가면 바로 이어서 재생하고, 다시 풀 연출을 고르면 기다림 안내를 되살린다 */
     var wait3d = q === 'full' && fx.state().busy; fx.gate.hold(wait3d); fx.gate.say(wait3d ? fx.gate.ui().load : '');
     opts.quality = q; try { localStorage.setItem(LS_Q, q); } catch (e) {}
+    veil(lay, q === 'full');
   });
   fit(fx, lay); fx.gate.redraw();
   var d0 = fx.destroy; fx.destroy = function(){ d0(); if (live && live.fx === fx){ live = null; root.classList.remove('ufx-on'); } };
@@ -8889,8 +9000,13 @@ function hook(fx, lay){
 function start(){
   var F = window.UsanFX; if (!F || !F.attachMap || !window.ROME || api) return;
   var auto = F.auto;
-  F.auto = function(host, cfg, o){ return auto(host, cfg, o).then(function(fx){ if (host.classList && host.classList.contains('ufx-lay')) hook(fx, host); return fx; }); };
-  api = F.attachMap(opts);
+  lightModule(F); kit();
+  /* 풀 연출은 3D 만 보여 주므로 2D 땅 그림을 굽는 시간을 아낀다 */
+  var SP = F.util.Stage.prototype, bake = SP.relief, skip = false; SP.relief = function(){ if (!skip) return bake.call(this); var c = doc.createElement('canvas'); c.width = c.height = 1; return c; };
+  var mount = F.mount; F.mount = function(host){ skip = opts.quality === 'full' && !!host.classList && host.classList.contains('ufx-lay'); try { return mount.apply(F, arguments); } finally { skip = false; } };
+  F.auto = function(host, cfg, o){ var mine = host.classList && host.classList.contains('ufx-lay'), full = mine && opts.quality === 'full'; if (full) veil(host, true); if (mine) boot(false);
+    return auto(host, cfg, o).then(function(fx){ if (mine) hook(fx, host); return fx; }); };
+  api = F.attachMap(opts); if (!doc.querySelector('.ufx-lay')) boot(false);
   try { new MutationObserver(function(m){ seat(); if (m.some(function(x){ return x.attributeName === 'lang'; }) && live){ live.words(); if (lang() !== 'ko' && !packs) loadPacks().then(function(){ if (live) live.fx.lang(lang()); }); } }).observe(root, { attributes:true, attributeFilter:['class', 'lang'] }); } catch (e) {}
   try { new MutationObserver(function(){ setTimeout(seat, 0); }).observe(doc.body, { childList:true }); } catch (e) {}
   window.USAN_FX_MAP = api;
