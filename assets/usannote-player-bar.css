@@ -1,0 +1,55 @@
+/* 우산노트 공통 컨트롤 바 v1.0 (2026-12-31) — 다크 네이비 반투명 + 은은한 골드 테두리
+   세로 · 가로 · 전체화면에서 같은 순서(재생 · 시간 · 스피커 · CC)와 같은 색을 쓴다.
+   페이지에서 바꿀 수 있는 값: --upb-sub-bottom (자막 아래 여백) */
+.upb,.upb-layer{
+  --upb-navy:rgba(10,20,38,.84); --upb-line:rgba(217,177,84,.36); --upb-gold:#F4C95D; --upb-ink:#F3F7FD; --upb-dim:rgba(243,247,253,.62);
+}
+.upb{position:static;display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;min-height:40px;font-family:inherit;color:var(--upb-ink);letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
+.upb [hidden],.upb-sub[hidden],.upb-shield[hidden]{display:none!important}
+.upb button{font-family:inherit;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.upb svg{display:block;width:20px;height:20px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.upb svg .upb-fill{fill:currentColor;stroke:none}
+.upb-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;min-width:40px;height:40px;padding:0 8px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--upb-ink);transition:background .15s ease,border-color .15s ease,color .15s ease}
+.upb-btn:hover{background:rgba(244,201,93,.12)}
+.upb-btn[aria-expanded="true"]{background:rgba(244,201,93,.18);border-color:var(--upb-line);color:#FFE7A8}
+.upb-btn.is-off{color:var(--upb-dim)}
+.upb-btn:disabled{opacity:.4;cursor:default}
+.upb button:focus-visible,.upb-rng:focus-visible{outline:2px solid var(--upb-gold);outline-offset:1px}
+.upb-tag{font-size:10px;font-weight:800;line-height:1;letter-spacing:0;white-space:nowrap}
+.upb-time{flex:1 1 auto;min-width:0;font-size:11px;font-weight:700;line-height:1;color:var(--upb-dim);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}
+
+/* 팝오버 — 바를 담은 칸(position 이 있는 요소) 바로 위, 오른쪽 정렬 */
+.upb-pop{position:absolute;right:max(0px,env(safe-area-inset-right,0px));bottom:calc(100% + 8px);z-index:20;width:300px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px;border-radius:14px;background:rgba(10,20,38,.94);border:1px solid var(--upb-line);box-shadow:0 14px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.07);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:upbIn .14s ease-out}
+@keyframes upbIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.upb-h{margin:0 2px 6px;font-size:11px;font-weight:800;line-height:1.2;color:#E8CE8F}
+.upb-vol{display:flex;align-items:center;gap:6px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid rgba(217,177,84,.18)}
+.upb-num{flex:0 0 26px;text-align:right;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--upb-ink)}
+.upb-rng{-webkit-appearance:none;appearance:none;flex:1 1 auto;min-width:0;height:40px;margin:0;padding:0;background:transparent;cursor:pointer;touch-action:none;border-radius:8px}
+.upb-rng::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--upb-gold) var(--v,100%),rgba(243,247,253,.22) var(--v,100%))}
+.upb-rng::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--upb-gold) var(--v,100%),rgba(243,247,253,.22) var(--v,100%))}
+.upb-rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border:0;border-radius:50%;background:#FFF3D0;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.upb-rng::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#FFF3D0;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+.upb-rng:disabled{opacity:.35;cursor:default}
+.upb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.upb-pop-snd .upb-grid{grid-template-columns:repeat(6,1fr)}
+.upb-pop-snd .upb-opt{grid-column:span 2}
+.upb-pop-snd .upb-opt:nth-child(n+4){grid-column:span 3}
+.upb-opt{height:40px;padding:0 4px;border:1px solid rgba(217,177,84,.22);border-radius:10px;background:rgba(255,255,255,.045);color:var(--upb-ink);font-size:12.5px;font-weight:800;line-height:1;letter-spacing:0;white-space:nowrap}
+.upb-opt:hover{background:rgba(244,201,93,.13)}
+.upb-opt.is-none{color:var(--upb-dim);border-style:dashed}
+.upb-opt[aria-checked="true"]{background:rgba(244,201,93,.2);border:1px solid rgba(244,201,93,.75);color:#FFE7A8}
+.upb-note{display:flex;align-items:center;gap:5px;margin:8px 1px 0;font-size:11px;font-weight:700;line-height:1.3;color:#E8CE8F;white-space:nowrap;letter-spacing:-.02em}
+.upb-note svg{display:none;width:14px;height:14px}
+.upb-note.is-gear svg{display:block}
+
+/* 영상 칸 안쪽 */
+.upb-yt{position:absolute;inset:0;z-index:3;background:#000}
+.upb-yt iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.upb-shield{position:absolute;inset:0;z-index:7}
+.upb-layer{position:absolute;inset:0;z-index:5;pointer-events:none;container-type:inline-size;overflow:hidden}
+.upb-sub{position:absolute;left:0;right:0;bottom:var(--upb-sub-bottom,calc(12px + env(safe-area-inset-bottom,0px)));padding:0 2.5%;text-align:center;line-height:1.5;transition:transform .18s ease}
+.upb-layer.is-lift .upb-sub{transform:translateY(-42px)}
+.upb-sub-t{display:inline;padding:.14em .5em;border-radius:.3em;background:rgba(6,13,26,.78);-webkit-box-decoration-break:clone;box-decoration-break:clone;color:#FFFDF6;font-size:15px;font-size:clamp(13px,calc(7px + 2.2cqw),32px);font-weight:700;letter-spacing:-.01em;white-space:pre-line;word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.upb-sub-t:lang(en){word-break:normal;letter-spacing:-.015em}
+.upb-sub-t:lang(ja),.upb-sub-t:lang(zh){word-break:normal;letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.upb-pop{animation:none}.upb-sub{transition:none}}

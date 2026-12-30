@@ -3997,6 +3997,35 @@ html[data-lang="ja"] .plainbar .pb-actions .filter-btn{ font-size:10.5px !import
   html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d .vid-play{ width:16px !important; height:16px !important; }
 }
 </style>
+<link rel="stylesheet" href="assets/usannote-player-bar.css?v=1.0">
+<style id="usan-player-bar-1231">
+/* 2026-12-31: 유튜브 본편 모달 ↔ 공통 컨트롤 바(assets/usannote-player-bar.*) — .vm-upb 는 유튜브 본편일 때만 붙는다.
+   바는 세로·가로·전체화면 모두 '영상 바로 아래 · 오른쪽 끝'에 있고, 전체화면에서는 영상을 바 높이만큼 비워 유튜브 단추를 가리지 않는다 */
+#videoModal.vm-upb .vm-bar{position:relative;z-index:8;min-height:46px;padding:2px 5px;border-radius:12px;background:rgba(10,20,38,.84);border:1px solid rgba(217,177,84,.36);opacity:1;pointer-events:auto}
+#videoModal.vm-upb .vm-live,#videoModal.vm-upb .vm-cap{display:none}
+#videoModal.vm-upb .vm-fs-grp{margin-left:0}
+#videoModal.vm-upb .vm-fs-btn{width:34px;height:40px;border-color:transparent;background:transparent;color:#F3F7FD}
+#videoModal.vm-upb .vm-fs-btn:hover{background:rgba(244,201,93,.12)}
+#videoModal.vm-upb .vm-fs-btn[aria-pressed="true"]{background:rgba(244,201,93,.18);border-color:rgba(217,177,84,.36);color:#FFE7A8}
+#videoModal.vm-upb .vm-fs-btn:focus-visible{outline-color:#F4C95D}
+#videoModal.vm-upb .vm-fs-btn svg{width:18px;height:18px}
+#videoModal.vm-upb{--upb-sub-bottom:10px}
+#videoModal.vm-upb.vm-fs .vm-bar{border-width:1px 0 0;border-radius:0}
+#videoModal.vm-upb.vm-fs.vm-port .vm-bar{position:relative;z-index:8;border-width:1px 0;padding:3px calc(10px + env(safe-area-inset-right,0px)) 3px calc(10px + env(safe-area-inset-left,0px));background:rgba(10,20,38,.84)}
+#videoModal.vm-upb.vm-fs.vm-port .vm-frame{width:min(100%,calc((100dvh - 104px - env(safe-area-inset-top,0px)) * 16 / 9));margin:0 auto}
+#videoModal.vm-upb.vm-fs:not(.vm-port) .vm-card{background:#050B16}
+#videoModal.vm-upb.vm-fs:not(.vm-port) .vm-media{box-sizing:border-box;padding-bottom:calc(47px + env(safe-area-inset-bottom,0px))}
+#videoModal.vm-upb.vm-fs:not(.vm-port) .vm-bar{position:absolute;min-height:0;height:calc(47px + env(safe-area-inset-bottom,0px));padding:2px calc(10px + env(safe-area-inset-right,0px)) calc(2px + env(safe-area-inset-bottom,0px)) calc(10px + env(safe-area-inset-left,0px));transition:opacity .25s ease}
+#videoModal.vm-upb.vm-fs:not(.vm-port).vm-idle .vm-bar{opacity:.72;pointer-events:auto}
+#videoModal.vm-upb.vm-fs:not(.vm-port):not(.vm-rot) .vm-frame{flex:0 0 auto;height:auto;max-height:none;max-width:100vw;width:min(100vw,calc((100dvh - 47px - env(safe-area-inset-bottom,0px)) * 16 / 9));aspect-ratio:16/9;margin:0 auto}
+/* 90° 회전 화면: 바의 왼쪽 끝 = 휴대폰 위쪽(노치), 오른쪽 끝 = 휴대폰 아래쪽(홈 막대) */
+#videoModal.vm-upb.vm-rot .vm-frame{height:calc(100vw - 47px - env(safe-area-inset-left,0px))}
+#videoModal.vm-upb.vm-rot:not(.vm-port) .vm-media{padding-bottom:calc(47px + env(safe-area-inset-left,0px))}
+#videoModal.vm-upb.vm-rot:not(.vm-port) .vm-bar{height:calc(47px + env(safe-area-inset-left,0px));padding:2px calc(10px + env(safe-area-inset-bottom,0px)) calc(2px + env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-top,0px))}
+#videoModal.vm-upb.vm-rot .vm-head{padding:8px calc(14px + env(safe-area-inset-bottom,0px)) 8px calc(14px + env(safe-area-inset-top,0px))}
+#videoModal.vm-upb.vm-fs:not(.vm-port) .vm-head{pointer-events:none;padding:10px calc(12px + env(safe-area-inset-right,0px)) 10px calc(12px + env(safe-area-inset-left,0px))}
+#videoModal.vm-upb.vm-fs:not(.vm-port):not(.vm-idle) .vm-x{pointer-events:auto}
+</style>
 <style id="usan-yt-lock-1230">
 /* 2026-12-30: 유튜브 영상 미등록 카드 ▶ — 비활성(연하게) + 얇은 빨간 사선 1줄 + 5개국어 안내 툴팁
    VM_YT 에 yt(또는 bili) ID 를 채우면 자동으로 원래 버튼으로 돌아옴 */
@@ -7379,7 +7408,10 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
   /* ── 🎬 2026-12-29: 카드 ▶ 영상 모달 (다크 로즈 · 버건디) — ytId lite-embed(YouTube 무쿠키) · zh-CN biliId 폴백 · 없으면 1분 3D 미리보기 mp4 + 4색 연표 양방향 싱크 ── */
   var VM_YT = {
-    /* 본편 공개 후 여기에 채우면 자동 lite-embed 재생: 'roman-empire-map': { yt:'11자리ID', bili:'BV....' } */
+    /* 본편 공개 후 여기에 채우면 카드 ▶ 가 풀리고 공통 컨트롤 바(스피커 · CC)와 함께 재생:
+       'roman-empire-map': { yt:'11자리ID', bili:'BV....', voice:'ko',
+         audio:{ en:'./audio/....mp3', ja:'...' },  ← 없는 언어는 유튜브 원음 + 1줄 안내
+         subs:{ ko:'./subs/....srt', en:'...' } }   ← 없는 언어는 준비 중 안내 */
   };
   var VM_UI = {
     ko: { chip:'유튜브 본편 곧 공개 · 1분 3D 미리보기', live:'미리보기', hl:'3D 미리보기', close:'닫기', open:'지도 열기 →', alt:' 영상 미리보기', fsP:'세로 전체화면', fsL:'가로 전체화면', fsPExit:'세로 전체화면 종료', fsLExit:'가로 전체화면 종료', play:'재생', pause:'일시정지', ytBadge:'YouTube 본편', biliBadge:'Bilibili 본편', noSrc:'영상을 불러오지 못했어요', chap:'챕터' },
@@ -7415,6 +7447,26 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var VM_ST = { mode:'', slug:'', yt:'', bili:'', segs:null, curSeg:-1, lastSec:-1, raf:0, embedOn:false };
 
   function vmUI(){ var l = curLang(); return VM_UI[l] || VM_UI.ko; }
+  /* 2026-12-31: 공통 컨트롤 바 — 유튜브 본편일 때만 연결 */
+  var VM_BAR = null;
+  function vmBarOff(){
+    if (VM_BAR){ try { VM_BAR.destroy(); } catch(e){} VM_BAR = null; }
+    if (vmModal) vmModal.classList.remove('vm-upb');
+    if (vmLitePlayEl) vmLitePlayEl.style.visibility = '';
+  }
+  function vmBarOn(){
+    vmBarOff();
+    if (VM_ST.mode !== 'yt' || !window.UsanPlayerBar) return;
+    var cfg = VM_YT[VM_ST.slug] || {}, barEl = document.getElementById('vmBar');
+    vmModal.classList.add('vm-upb');
+    VM_BAR = window.UsanPlayerBar.mount({
+      stage: document.getElementById('vmFrame'), bar: barEl, before: barEl.querySelector('.vm-fs-grp'),
+      yt: VM_ST.yt, lang: curLang(), voice: cfg.voice || 'ko', audio: cfg.audio, subs: cfg.subs, title: vmTitleEl.textContent,
+      isActive: function(){ return !vmModal.hidden; },
+      onStart: function(){ vmModal.classList.add('vm-loading'); vmLitePlayEl.style.visibility = 'hidden'; },
+      onReveal: function(){ vmModal.classList.remove('vm-loading'); vmLiteEl.hidden = true; VM_ST.embedOn = true; }
+    });
+  }
   function vmResolve(card){
     var slug = mpSlug(card);
     var cfg = (VM_YT && VM_YT[slug]) ? VM_YT[slug] : {};
@@ -7549,6 +7601,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   }
   function vmEmbedStart(sec){
     var t = Math.max(0, Math.floor(sec || 0));
+    if (VM_BAR){ VM_BAR.seek(t); return; }
     if (VM_ST.mode === 'yt' && VM_ST.yt){
       if (VM_ST.embedOn){
         try { vmEmbedEl.contentWindow.postMessage(JSON.stringify({event:'command', func:'seekTo', args:[t, true]}), '*'); } catch(e){}
@@ -7735,6 +7788,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   function vmOpen(card){
     if (!vmModal || !card) return;
     closePops();
+    vmBarOff();
     vmPrevFocus = document.activeElement;
     vmCurCard = card;
     vmRender(card);
@@ -7747,14 +7801,15 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     try { liveOnV = (VM_ST.mode === 'mp4') ? pv3Mount('vm', vmSlug) : false; } catch(e){ liveOnV = false; }
     if (!liveOnV){
       if (VM_ST.mode === 'mp4') vmStartMp4(VM_ST.slug);
-      else vmShowLite();
+      else { vmShowLite(); vmBarOn(); }
     }
     requestAnimationFrame(function(){ try { mqScan(vmModal); } catch(e){} });
-    try { (vmCloseXEl || vmCloseBtnEl).focus(); } catch(e){}
+    try { (VM_BAR ? vmLitePlayEl : (vmCloseXEl || vmCloseBtnEl)).focus(); } catch(e){}
   }
   function vmClose(fromHistory){
     if (!vmModal || vmModal.hidden) return;
     var vmWasFs = vmFsIsOn();
+    vmBarOff();   /* 소리(영상 · 외부 음성)를 가장 먼저 끈다 */
     try { pv3Cleanup(); } catch(e){}
     if (VM_ST.raf){ cancelAnimationFrame(VM_ST.raf); VM_ST.raf = 0; }
     try { vmVidEl.pause(); } catch(e){}
@@ -7907,6 +7962,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       }
       var t = vmVidEl ? (vmVidEl.currentTime || 0) : 0;
       vmRender(vmCurCard);
+      if (VM_BAR) VM_BAR.setLang(lang);
       if (VM_ST.mode === 'mp4'){ vmSyncTime(t); vmSyncKick(); }
       requestAnimationFrame(function(){ try { mqScan(vmModal); } catch(e){} });
     };
@@ -11815,5 +11871,6 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 })();
 </script>
 <script src="assets/page-i18n.js?v=1.0"></script>
+<script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 </body>
 </html>
