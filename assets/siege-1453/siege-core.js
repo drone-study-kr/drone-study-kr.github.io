@@ -95,7 +95,7 @@ var CAMB=[[.90,28.9,41.0,1.7,1.1],[.925,27.0,40.9,6.0,4.0],[.955,24.2,40.4,12.5,
 function camAt(p){ var K=p<.6?CAM:CAMB, i=0; if(S.q==='full') K=p<.6?[[0,26.2,39.9,5.4,3.6],[.055,28.7,40.98,1.15,.75]]:[[.955,28.9,41.0,2.4,1.6],[.972,25.6,40.7,9,6],[.99,21.5,40.0,15,10]]; while(i<K.length-2&&K[i+1][0]<p) i++; var a=K[i],b=K[Math.min(i+1,K.length-1)],k=ss(a[0],b[0],p); return a.map(function(v,j){ return j<3?mix(v,b[j],k):Math.exp(mix(Math.log(v),Math.log(b[j]),k)); }); }
 function applyCam(p){ if(!S.cam||!W) return; var c=camAt(p); c[2]+=c[4]*.26*(1-ss(.955,.99,p)); var v=G3&&G3.sg?G3.sg.view():{W:W,H:H,pad:0}, asp=v.W/v.H, hw=c[3]*Math.cos(c[2]*RAD)*RAD, hh=c[4]*RAD, d=1+Math.max(hh,hw/asp)/.268;
   if(is3d()&&G3) G3.still({cam:[c[1],c[2],clamp(d,1.05,4.4)],safe:root.classList.contains('mv2')?0:.12});
-  else if(!is3d()){ var w=c[3]*2*3, h=c[4]*2*3, m=svg.getAttribute('preserveAspectRatio')||'', a=W/H; if(w/h<a) w=h*a; else h=w/a; svg.setAttribute('viewBox',[((c[1]+150)*3-w/2).toFixed(3),((62-c[2])*3-h*.47).toFixed(3),w.toFixed(3),h.toFixed(3)].join(' ')); } }
+  else if(!is3d()&&S.gate){ var w=c[3]*2*3, h=c[4]*2*3, m=svg.getAttribute('preserveAspectRatio')||'', a=W/H; if(w/h<a) w=h*a; else h=w/a; svg.setAttribute('viewBox',[((c[1]+150)*3-w/2).toFixed(3),((62-c[2])*3-h*.47).toFixed(3),w.toFixed(3),h.toFixed(3)].join(' ')); } }
 
 /* ═ 표준 그림 ═ */
 var C={ott:'#ff6f61',ottD:'#c23a2e',byz:'#b98cff',gold:'#f0c667',ink:'#f3ecdd',nav:'rgba(8,14,26,.86)',sea:'#0b2136'};
@@ -214,7 +214,7 @@ function build(){ box=doc.getElementById('mapbox'); svg=doc.getElementById('map'
   /* 모드를 옮기면 즉시 재생·카메라를 멈추고 그 모드의 계약으로 바꾼다 */
   try{ new MutationObserver(function(){
     var ex=root.classList.contains('mv-explore');
-    if(ex && S.gate){ S.gate=false; S.playing=false; S.started=true; S.cam=true; sync(); dropFull(true); }
+    if(ex && S.gate){ S.gate=false; S.playing=false; S.started=true; S.cam=true; sync(); home2(); dropFull(true); }
     else if(!ex && !S.gate && S.p<GEND && !S.done){ S.gate=true; sync(); }
   }).observe(root,{attributes:true,attributeFilter:['class']}); }catch(e){}
 }
@@ -243,7 +243,9 @@ function refresh(){ S.self=true; log(); try{ ROME.setI18n({}); ['headline','tagN
 function capFix(){ if(!S.gate||S.scene!==SC) return; var c=doc.getElementById('gvCap'),m=doc.getElementById('gvCapMain'); if(!c||!m) return; var s=T(c.getAttribute('lang')).st[stepAt(S.p)][1]; if(m.textContent!==s) m.textContent=s; }
 /* 문을 열면 V2.1 원래 장면(핀·항로·범선·범례·설명·자동 카메라)이 그대로 돌아온다 */
 function sync(){ var on=S.scene===SC, pre=on&&S.gate; root.classList.toggle('sg-pre',pre); root.classList.toggle('sg-on',on); if(!on||0) dropFull(!on); paint(); S.dirty=true; }
-function open(){ if(!S.gate) return; S.gate=false; sync(); var g=doc.getElementById('gvPlay'); if(g) g.setAttribute('aria-pressed','false'); refresh(); legendBack(); if(!is3d()){ var s=ROME.SCENES[SC]; svg.setAttribute('viewBox',(root.classList.contains('ux-fs')&&ROME.fsVB?ROME.fsVB(s):s.vb).join(' ')); } S.self=true; doc.dispatchEvent(new CustomEvent('exp:scene',{detail:{i:SC}})); S.self=false; terr2(); }
+/* 2D 지도: 단계 재생용 확대 카메라를 풀고 장면 본래의 지도 범위로 되돌린다 */
+function home2(){ if(is3d()||S.scene!==SC) return; var s=ROME.SCENES[SC]; svg.setAttribute('viewBox',(root.classList.contains('ux-fs')&&ROME.fsVB?ROME.fsVB(s):s.vb).join(' ')); }
+function open(){ if(!S.gate) return; S.gate=false; sync(); var g=doc.getElementById('gvPlay'); if(g) g.setAttribute('aria-pressed','false'); refresh(); legendBack(); home2(); S.self=true; doc.dispatchEvent(new CustomEvent('exp:scene',{detail:{i:SC}})); S.self=false; terr2(); }
 function close(){ if(S.gate) return; S.gate=true; S.step=-1; S.cam=true; sync(); if(G3&&G3.sg&&is3d()) G3.sg.rebuild(); }
 function legendBack(){ var lg=doc.getElementById('legend'); if(!lg) return; Array.prototype.forEach.call(lg.querySelectorAll('.li'),function(e){ e.remove(); }); ROME.scene(SC).legend.forEach(function(l){ var s=doc.createElement('span'); s.className='li '+l[0]; s.style.setProperty('--fc','var(--'+l[0]+')'); s.innerHTML='<i class="sw"></i>'; s.appendChild(doc.createTextNode(l[1])); lg.insertBefore(s,lg.lastElementChild); }); }
 /* 2D 지도 영토 */
