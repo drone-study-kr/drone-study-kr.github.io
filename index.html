@@ -3996,6 +3996,18 @@ html[data-lang="ja"] .plainbar .pb-actions .filter-btn{ font-size:10.5px !import
   html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d .vid-play{ width:16px !important; height:16px !important; }
 }
 </style>
+<style id="usan-yt-lock-1230">
+/* 2026-12-30: 유튜브 영상 미등록 카드 ▶ — 비활성(연하게) + 얇은 빨간 사선 1줄 + 5개국어 안내 툴팁
+   VM_YT 에 yt(또는 bili) ID 를 채우면 자동으로 원래 버튼으로 돌아옴 */
+html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d.is-ytlock{ position:relative !important; cursor:not-allowed !important; -webkit-tap-highlight-color:transparent; }
+html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d.is-ytlock:hover{ background:#F8ECEC !important; color:#A95A5A !important; }
+html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d.is-ytlock .vid-play{ opacity:.5; }
+.c34-3d .yt-slash{ display:none; }
+.c34-3d.is-ytlock .yt-slash{ display:block; position:absolute; left:50%; top:50%; width:20px; height:20px; transform:translate(-50%,-50%); pointer-events:none; overflow:visible; }
+.yt-tip{ position:fixed; left:0; top:0; z-index:9000; max-width:calc(100vw - 16px); box-sizing:border-box; padding:6px 10px; border-radius:8px; border:1px solid rgba(251,243,223,.45); background:#0E1E36; color:#FBF3DF; font-size:12px; font-weight:700; line-height:1.3; white-space:nowrap; box-shadow:0 4px 14px rgba(15,31,51,.28); pointer-events:none; opacity:0; visibility:hidden; transition:opacity .12s ease; }
+.yt-tip.is-on{ opacity:1; visibility:visible; }
+@media (prefers-reduced-motion:reduce){ .yt-tip{ transition:none; } }
+</style>
 </head>
 <body>
 
@@ -6064,6 +6076,7 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
     aboutAudioSync();
     try { if (mpModal && !mpModal.hidden && mpCurCard) renderMapPreview(mpCurCard); } catch(e){}
     try { if (typeof window.__vmLangSync === 'function') window.__vmLangSync(lang); } catch(e){}
+    try { if (typeof window.__ytLockSync === 'function') window.__ytLockSync(); } catch(e){}
     try { if (typeof renderAllCardGauges === 'function') renderAllCardGauges(); } catch(e){}
     try { if (typeof guideSync === 'function') guideSync(lang); } catch(e){}
     try { if (typeof ambSync === 'function') ambSync(lang); } catch(e){}
@@ -7757,9 +7770,61 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
         var card = a.closest ? a.closest('.card.acc.c34') : null;
         if (!card) return;
         e.preventDefault();
+        if (a.classList.contains('is-ytlock')){ e.stopPropagation(); ytTipShow(a, 2000); return; }
         vmOpen(card);
       });
+      a.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') ytTipShow(a, 0); });
+      a.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') ytTipHide(); });
+      a.addEventListener('focus', function(){ var kb = false; try { kb = a.matches(':focus-visible'); } catch(e){} if (kb) ytTipShow(a, 0); });
+      a.addEventListener('blur', ytTipHide);
+      a.addEventListener('keydown', function(e){
+        if (!a.classList.contains('is-ytlock')) return;
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); ytTipShow(a, 2000); }
+        else if (e.key === 'Escape' || e.key === 'Esc') ytTipHide();
+      });
     });
+    /* 2026-12-30: 유튜브 영상 미등록 카드 ▶ 비활성 — 등록 여부는 vmResolve(VM_YT · data-yt · data-bili) 기준 */
+    var YT_SOON = { ko:'영상 준비 중', en:'Video coming soon', ja:'動画準備中', 'zh-TW':'影片準備中', 'zh-CN':'视频准备中' };
+    var ytTipEl = null, ytTipT = 0;
+    function ytTipHide(){ if (ytTipT){ clearTimeout(ytTipT); ytTipT = 0; } if (ytTipEl) ytTipEl.classList.remove('is-on'); }
+    function ytTipShow(a, ms){
+      if (!a.classList.contains('is-ytlock')) return;
+      if (!ytTipEl){
+        ytTipEl = document.createElement('div');
+        ytTipEl.className = 'yt-tip'; ytTipEl.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(ytTipEl);
+      }
+      if (ytTipT){ clearTimeout(ytTipT); ytTipT = 0; }
+      ytTipEl.textContent = YT_SOON[curLang()] || YT_SOON.ko;
+      var r = a.getBoundingClientRect(), w = ytTipEl.offsetWidth, h = ytTipEl.offsetHeight, vw = document.documentElement.clientWidth;
+      var y = r.top - h - 6; if (y < 8) y = r.bottom + 6;
+      ytTipEl.style.left = Math.round(Math.max(8, Math.min(r.left + r.width / 2 - w / 2, vw - w - 8))) + 'px';
+      ytTipEl.style.top = Math.round(y) + 'px';
+      ytTipEl.classList.add('is-on');
+      if (ms) ytTipT = setTimeout(ytTipHide, ms);
+    }
+    window.addEventListener('scroll', ytTipHide, { passive:true, capture:true });
+    window.addEventListener('resize', ytTipHide);
+    window.__ytLockSync = function(){
+      ytTipHide();
+      Array.prototype.forEach.call(document.querySelectorAll('.c34-3d'), function(a){
+        var card = a.closest('.card.acc.c34'); if (!card) return;
+        var lock = vmResolve(card).mode === 'mp4';
+        a.classList.toggle('is-ytlock', lock);
+        if (lock){
+          if (!a.querySelector('.yt-slash')) a.insertAdjacentHTML('beforeend', '<svg class="yt-slash" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><line x1="2" y1="18" x2="18" y2="2" stroke="#E02424" stroke-width="1.6" stroke-linecap="round"/></svg>');
+          if (a.hasAttribute('href')){ a.setAttribute('data-vhref', a.getAttribute('href')); a.removeAttribute('href'); }
+          a.setAttribute('role', 'button'); a.setAttribute('aria-disabled', 'true'); a.setAttribute('tabindex', '0');
+          a.setAttribute('aria-label', YT_SOON[curLang()] || YT_SOON.ko); a.removeAttribute('title');
+        } else if (a.hasAttribute('aria-disabled')){
+          if (a.getAttribute('data-vhref')){ a.setAttribute('href', a.getAttribute('data-vhref')); a.removeAttribute('data-vhref'); }
+          a.removeAttribute('role'); a.removeAttribute('aria-disabled'); a.removeAttribute('tabindex');
+        }
+      });
+    };
+    window.__ytLockSync();
+    /* 히어로 '60초 미리보기' 전용 — 카드 ▶ 가 비활성이어도 그대로 열림 */
+    window.__vmOpenCard = function(card){ vmOpen(card); };
     window.__vmLangSync = function(lang){
       if (!vmModal || vmModal.hidden || !vmCurCard) return;
       var cfg = vmResolve(vmCurCard);
@@ -11042,8 +11107,8 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
   /* 60초 미리보기 → 대항해시대 카드 ▶ 와 같은 다크-로즈 영상 모달 (vmOpen) */
   var hp = D.getElementById('heroPreview');
   if (hp) hp.addEventListener('click', function(){
-    var btn = D.querySelector('.card[data-bm="exploration-map"] .c34-3d');
-    if (btn) btn.click();
+    var card = D.querySelector('.card[data-bm="exploration-map"]');
+    if (card && typeof window.__vmOpenCard === 'function') window.__vmOpenCard(card);
   });
 
   /* 자료·검수 안내 모달 */
