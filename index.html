@@ -3859,7 +3859,7 @@ html[data-lang="en"] body .card.acc.c34 > .c34-sub > .c34-open{ font-size:10.5px
 }
 </style>
 <style id="usan-card-desc-1230">
-/* ═══ 2026-12-30 카드 설명 — 제목 바로 아래(위쪽 정렬) · 2~4줄 리치 설명 · 하단 바는 바닥 고정 ═══
+/* ═══ 2026-12-30 카드 설명 — 제목 바로 아래(위쪽 정렬) · 3줄에서 …으로 마감 · 하단 바는 바닥 고정 ═══
    · .sig 의 align-self:end(바닥 붙임)를 start 로 바꿔 제목 아래 4~6px에 붙인다
    · 연도 칩·[📊|▶|열기] 바는 그리드 3행 그대로 → 항상 카드 바닥에 정렬(설명이 밀지 않는다) */
 html[data-lang] body .card.acc.c34 > .c34-sub > .sig,
@@ -3875,23 +3875,20 @@ html[data-lang="ja"] body .card.acc.c34 > .c34-sub > .sig{
   line-height:1.5 !important; letter-spacing:-.015em !important;
   color:var(--muted) !important;
   display:-webkit-box !important; -webkit-box-orient:vertical;
-  -webkit-line-clamp:4; overflow:hidden !important;
+  -webkit-line-clamp:3; overflow:hidden !important; text-overflow:ellipsis !important;
   word-break:keep-all !important; overflow-wrap:anywhere;
 }
-html[data-lang="en"] body .card.acc.c34 > .c34-sub > .sig{ font-size:12px !important; -webkit-line-clamp:5; }
+html[data-lang="en"] body .card.acc.c34 > .c34-sub > .sig{ font-size:12px !important; }
 @media (max-width:380px){
   html[data-lang] body .card.acc.c34 > .c34-sub > .sig{ font-size:12px !important; padding-left:9px !important; }
   html[data-lang="en"] body .card.acc.c34 > .c34-sub > .sig{ font-size:11.5px !important; }
-  html[data-lang="ja"] body .card.acc.c34 > .c34-sub > .sig,
-  html[data-lang="zh-TW"] body .card.acc.c34 > .c34-sub > .sig,
-  html[data-lang="zh-CN"] body .card.acc.c34 > .c34-sub > .sig{ -webkit-line-clamp:5; }
 }
 @media (min-width:640px){
-  html[data-lang] body .card.acc.c34 > .c34-sub > .sig{ font-size:13.5px !important; margin-top:0 !important; -webkit-line-clamp:3; }
+  html[data-lang] body .card.acc.c34 > .c34-sub > .sig{ font-size:13.5px !important; margin-top:0 !important; }
   html[data-lang="en"] body .card.acc.c34 > .c34-sub > .sig,
   html[data-lang="ja"] body .card.acc.c34 > .c34-sub > .sig,
   html[data-lang="zh-TW"] body .card.acc.c34 > .c34-sub > .sig,
-  html[data-lang="zh-CN"] body .card.acc.c34 > .c34-sub > .sig{ font-size:13px !important; -webkit-line-clamp:4; }
+  html[data-lang="zh-CN"] body .card.acc.c34 > .c34-sub > .sig{ font-size:13px !important; }
 }
 </style>
 <style id="usan-preview-live3d-1230">
