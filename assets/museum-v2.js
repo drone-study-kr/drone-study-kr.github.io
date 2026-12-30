@@ -268,7 +268,8 @@ function pads(){
   var m=mb.getBoundingClientRect(), sy=isFs()?0:(window.pageYOffset||0), t=0, b=0;
   function rc(s,fix){ var e=$(s); if(!e) return null; var c=getComputedStyle(e); if(c.display==='none'||c.visibility==='hidden') return null; var r=e.getBoundingClientRect(); if(r.height<3||r.right<m.left||r.left>m.right) return null; var y=fix?sy:0; return {t:r.top-m.top-y,b:r.bottom-m.top-y}; }
   [['.top',1],['#mvTabs',0],['#goldChip',0]].forEach(function(s){ var r=rc(s[0],s[1]); if(r&&r.t<m.height*.3) t=Math.max(t,r.b); });
-  var bots=mode==='study'?['#mapCtrl']:['#mapCtrl','#gvCap','#mvAuto']; if(isFs()) bots.push('#gvFooter');
+  var bots=mode==='study'?['#mapCtrl']:['#mapCtrl','#gvCap','#mvAuto']; if(isFs()) bots=mode==='study'?[]:['#gvCap'];   /* 전체화면: 자막만 아래에 고정되고 조작 막대는 잠깐 떴다 사라지므로 구도에 넣지 않는다 */
+  if(isFs()) t=0;
   bots.forEach(function(s){ var r=rc(s); if(r&&r.t>m.height*.45&&r.t<m.height) b=Math.max(b,m.height-r.t); });
   g.pad({t:Math.round(Math.max(0,t)),r:0,b:Math.round(b),l:0}); g.relayout();
 }

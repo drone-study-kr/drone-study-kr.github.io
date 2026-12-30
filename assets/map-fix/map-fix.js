@@ -129,7 +129,7 @@ function reveal(){ if(!has('us-boot')) return; var t0=performance.now(); (functi
 
 function all(){ safe(run); safe(header); safe(fxSync); safe(badge); safe(caption); safe(capsule); safe(draw); }
 var q=0; function soon(){ if(!q) q=requestAnimationFrame(function(){ q=0; all(); }); }
-function start(){ safe(reveal); var n=0; (function w(){ if(window.ROME&&!tl.g) safe(tlInit); var s=siege(); if(s&&!fx.list.length) USAN_FX.add({scene:s.scene,get:function(){ return s.state().q; },set:function(v){ s.quality(v); },words:s.words}); if((!tl.g||!s)&&n++<400) setTimeout(w,25); else soon(); })();
+function start(){ safe(reveal); var n=0; (function w(){ if(window.ROME&&!tl.g) safe(tlInit); var s=siege(); if(s&&!fx.list.some(function(o){ return o.scene===s.scene; })) USAN_FX.add({scene:s.scene,get:function(){ return s.state().q; },set:function(v){ s.quality(v); },words:s.words}); if((!tl.g||!s)&&n++<400) setTimeout(w,25); else soon(); })();
   doc.addEventListener('siege:state',function(){ safe(draw); safe(badge); safe(caption); var o=fxNow(); if(o&&fx.el&&(fx.el.getAttribute('data-q')!==o.get())){ fx.el.setAttribute('data-q',o.get()); fxSync(); } });
   ['exp:scene','rome:scene','mv2:cam'].forEach(function(t){ doc.addEventListener(t,function(){ if(t!=='mv2:cam'&&aScene!==cur()&&!playing()) aScene=-1; if(hold&&hold.i!==cur()) hold=null; soon(); }); });
   new MutationObserver(soon).observe(root,{attributes:true,attributeFilter:['class','lang']}); addEventListener('resize',function(){ soon(); setTimeout(soon,250); }); setInterval(function(){ if(!doc.hidden) all(); },500); }

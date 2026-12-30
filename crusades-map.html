@@ -380,7 +380,7 @@ svg .part-glow .dot{stroke:var(--gold);stroke-width:3}
 .front.truce{stroke:#fde047;stroke-width:2.6;stroke-dasharray:4 5}
 .legend .li.off{opacity:.26}
 </style>
-<link rel="stylesheet" href="assets/map-ux.css?v=1228d">
+<link rel="stylesheet" href="assets/map-ux.css?v=1230a">
 <style id="rome-gold-css">
 /* ═══════════════════════════════════════════════════════════════════
    🏛️ 로마 제국 — 황금 틀(Gold Standard) UX · roman-empire-map.html 전용
@@ -2190,6 +2190,15 @@ html:not(.ux-fs) .stage-col .mapbox .wm{ right:42px; }
 .top #hybHdrOrder{ margin-left:auto; }
 </style>
 
+<style id="desk-fold-fix">
+/* [2026-12-30] 데스크톱에서 지도가 2px 로 접히던 오류: 글 전환 상자(.usnpp)가 '한 화면' 세로 배치(body flex)의 자리를 다 차지했다.
+   첫 화면은 지도와 독이 그대로 쓰고, 글 전환 상자는 그 아래로 스크롤해서 본다 */
+@media (min-width:960px){
+  html:not(.ux-fs):has(> body:not(.fs-open) > section.usnpp){ height:auto; overflow-y:auto; }
+  html:not(.ux-fs) > body:not(.fs-open):has(> section.usnpp){ display:block; height:auto; min-height:100%; overflow:clip visible; }
+  html:not(.ux-fs) > body:not(.fs-open):has(> section.usnpp) > .app{ height:calc(100dvh - var(--dockh,64px)); }
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -3472,7 +3481,7 @@ window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; }
   } };
 })();
 </script>
-<script src="assets/map-ux.js?v=1228d" defer></script>
+<script src="assets/map-ux.js?v=1230a" defer></script>
 <script id="rome-gold-js">
 /* ═══════════════════════════════════════════════════════════════════
    🏛️ 로마 제국 — 황금 틀 UX 스크립트 (roman-empire-map.html 전용)
@@ -8762,5 +8771,7 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 </script>
 
 <script src="assets/page-i18n.js?v=1.0"></script>
+<script src="assets/battle-ambience/battle-ambience.js?v=1.0" defer></script>
+<script src="assets/battle-ambience/ambience-ui.js?v=1.0" defer></script>
 </body>
 </html>

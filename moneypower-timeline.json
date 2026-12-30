@@ -443,14 +443,10 @@
     "year": -600,
     "label": "BC 600",
     "text": {
-     "ko": "돈이 태어난 도시, 사르디스",
-     "en": "Sardis, where money was born"
+     "ko": "초기 주화의 도시, 사르디스",
+     "en": "Sardis, an early centre of coinage"
     },
-    "set": {
-     "neutral": [
-      "usa"
-     ]
-    },
+    "set": {"else": "neutral"},
     "cam": [
      [28.2, 37.9, 0.17, 34, -4],
      [28.2, 38.0, 0.145, 35, -2]
@@ -489,11 +485,7 @@
      "ko": "바다를 산 암스테르담",
      "en": "Amsterdam buys the sea"
     },
-    "set": {
-     "pow": [
-      "net"
-     ]
-    },
+    "set": {"else": "neutral"},
     "cam": [
      [20, 20, 1.62, 16, 0],
      [16, 24, 1.5, 17, 0]
@@ -529,14 +521,10 @@
     "year": 1944,
     "label": "1944",
     "text": {
-     "ko": "세계를 묶은 브레턴우즈",
-     "en": "Bretton Woods ties the world"
+     "ko": "44개국이 모인 브레턴우즈",
+     "en": "44 nations at Bretton Woods"
     },
-    "set": {
-     "pow": [
-      "usa"
-     ]
-    },
+    "set": {"pow": ["m_usa"]},
     "cam": [
      [-58, 41, 1.15, 18, 0],
      [-56, 41, 1.05, 19, 1]
@@ -4701,8 +4689,8 @@
       "la": "Rome"
      },
      "name": {
-      "ko": "세금이 멈춘 도시",
-      "en": "The city that stopped paying tax"
+      "ko": "전쟁세가 멈춘 도시",
+      "en": "The city that stopped its war tax"
      },
      "pin": [12.5, 41.9],
      "cam": {
@@ -4717,8 +4705,8 @@
        "en": "In 167 BC, the treasure of Macedon reached Rome"
       },
       {
-       "ko": "로마 시민은 그해부터 직접세를 내지 않았다",
-       "en": "From that year, Roman citizens paid no direct tax"
+       "ko": "로마는 시민에게 걷던 전쟁세 징수를 중단했다",
+       "en": "Rome stopped collecting its war tax from citizens"
       }
      ],
      "bgm": 4,
@@ -6070,17 +6058,7 @@
       "potosi"
      ],
      "w": 1.1,
-     "regions": [
-      {
-       "t": 0.4,
-       "set": {
-        "pow": [
-         "spa"
-        ]
-       },
-       "from": [-3.7, 40.4]
-      }
-     ]
+     "regions": []
     },
     {
      "year": 1571,
@@ -6218,8 +6196,8 @@
      },
      "captions": [
       {
-       "ko": "1581년, 명나라가 온 나라의 세금을 은으로 묶었다",
-       "en": "In 1581, Ming China tied its taxes to silver nationwide"
+       "ko": "1581년, 명나라가 세금과 부역을 묶어 은으로 내는 개혁을 넓혔다",
+       "en": "In 1581, Ming China widened a reform merging taxes and labour dues into silver"
       },
       {
        "ko": "세계를 돈 은이 중국으로 빨려 들어갔다",
@@ -6284,22 +6262,15 @@
     "en": "Chapter 6"
    },
    "title": {
-    "ko": "암스테르담, 주식이 태어나다",
-    "en": "Amsterdam Invents the Share"
+    "ko": "암스테르담의 주식시장",
+    "en": "Amsterdam's Stock Market"
    },
    "range": {
     "ko": "1602 — 1688년",
     "en": "1602 – 1688"
    },
    "gold": 0.4,
-   "regions": {
-    "set": {
-     "else": "neutral",
-     "pow": [
-      "net"
-     ]
-    }
-   },
+   "regions": {"set": {"else": "neutral"}},
    "beats": [
     {
      "year": 1602,
@@ -6309,8 +6280,8 @@
       "la": "Amsterdam"
      },
      "name": {
-      "ko": "세계 첫 공개 주식회사",
-      "en": "Shares anyone could buy"
+      "ko": "주민에게 공모한 주식",
+      "en": "Shares offered to residents"
      },
      "pin": [4.9, 52.37],
      "cam": {
@@ -6326,8 +6297,8 @@
        "en": "In 1602, the Dutch East India Company was founded"
       },
       {
-       "ko": "누구나 살 수 있는 주식으로 항해 자금을 모았다",
-       "en": "It raised its capital with shares anyone could buy"
+       "ko": "네덜란드 공화국 주민에게 주식을 공모해 항해 자금을 모았다",
+       "en": "It raised its capital by offering shares to residents of the Republic"
       }
      ],
      "bgm": 4,
@@ -6358,20 +6329,7 @@
       "banten"
      ],
      "w": 1.12,
-     "regions": [
-      {
-       "t": 0.3,
-       "set": {
-        "pow": [
-         "net"
-        ],
-        "neutral": [
-         "spa"
-        ]
-       },
-       "from": [4.9, 52.37]
-      }
-     ],
+     "regions": [],
      "clear": [
       {
        "p": "ming",
@@ -6615,21 +6573,7 @@
        "h": 340
       }
      ],
-     "regions": [
-      {
-       "t": 3.6,
-       "set": {
-        "pow": [
-         "gbr"
-        ],
-        "link": [
-         "net"
-        ]
-       },
-       "from": [-0.12, 51.5],
-       "dur": 1.8
-      }
-     ]
+     "regions": []
     }
    ]
   },
@@ -6650,14 +6594,7 @@
     "en": "1694 – 1897"
    },
    "gold": 0.4,
-   "regions": {
-    "set": {
-     "else": "neutral",
-     "pow": [
-      "gbr"
-     ]
-    }
-   },
+   "regions": {"set": {"else": "neutral"}},
    "beats": [
     {
      "year": 1694,
@@ -6956,18 +6893,7 @@
        "ring": false
       }
      ],
-     "regions": [
-      {
-       "t": 3.4,
-       "set": {
-        "link": [
-         "usa"
-        ]
-       },
-       "from": [-74, 40.7],
-       "dur": 2.4
-      }
-     ]
+     "regions": []
     },
     {
      "year": 1897,
@@ -7038,21 +6964,7 @@
       "tokyo"
      ],
      "w": 1.14,
-     "regions": [
-      {
-       "t": 1,
-       "set": {
-        "link": [
-         "usa",
-         "jap",
-         "@allies",
-         "net"
-        ]
-       },
-       "from": [-0.12, 51.5],
-       "stagger": 3
-      }
-     ]
+     "regions": []
     }
    ]
   },
@@ -7073,17 +6985,7 @@
     "en": "1913 – 1944"
    },
    "gold": 0.4,
-   "regions": {
-    "set": {
-     "else": "neutral",
-     "pow": [
-      "gbr"
-     ],
-     "link": [
-      "usa"
-     ]
-    }
-   },
+   "regions": {"set": {"else": "neutral"}},
    "beats": [
     {
      "year": 1913,
@@ -7173,12 +7075,12 @@
      },
      "captions": [
       {
-       "ko": "1914년, 전쟁이 금본위제를 멈춰 세웠다",
-       "en": "In 1914, war brought the gold standard to a halt"
+       "ko": "1914년, 전쟁으로 여러 나라가 금 태환을 제한했다",
+       "en": "In 1914, war led many countries to restrict gold convertibility"
       },
       {
-       "ko": "유럽은 빚을 졌고 금은 뉴욕으로 건너갔다",
-       "en": "Europe borrowed, and its gold crossed to New York"
+       "ko": "이후 미국의 수출이 늘면서 금이 뉴욕으로 흘러들었다",
+       "en": "Then US exports grew, and gold flowed into New York"
       }
      ],
      "bgm": 4,
@@ -7214,20 +7116,7 @@
        "h": 300
       }
      ],
-     "regions": [
-      {
-       "t": 0.4,
-       "set": {
-        "crisis": [
-         "fra",
-         "bel",
-         "@allies",
-         "gbr"
-        ]
-       },
-       "dur": 2
-      }
-     ]
+     "regions": []
     },
     {
      "year": 1929,
@@ -7286,32 +7175,7 @@
        "fire": false
       }
      ],
-     "regions": [
-      {
-       "t": 1.6,
-       "set": {
-        "crisis": [
-         "usa"
-        ]
-       },
-       "from": [-74, 40.71],
-       "dur": 3
-      },
-      {
-       "t": 0.1,
-       "set": {
-        "neutral": [
-         "fra",
-         "bel",
-         "@allies"
-        ],
-        "pow": [
-         "gbr"
-        ]
-       },
-       "dur": 1
-      }
-     ]
+     "regions": []
     },
     {
      "year": 1931,
@@ -7380,18 +7244,7 @@
        "out": 3.0
       }
      ],
-     "regions": [
-      {
-       "t": 2.8,
-       "set": {
-        "ash": [
-         "gbr"
-        ]
-       },
-       "from": [-0.12, 51.5],
-       "dur": 2.2
-      }
-     ]
+     "regions": []
     },
     {
      "year": 1944,
@@ -7401,8 +7254,8 @@
       "la": "Bretton Woods"
      },
      "name": {
-      "ko": "달러에 묶인 세계",
-      "en": "The world tied to the dollar"
+      "ko": "달러에 맞춘 고정환율",
+      "en": "Exchange rates pegged to the dollar"
      },
      "pin": [-71.44, 44.26],
      "cam": {
@@ -7417,8 +7270,8 @@
        "en": "In July 1944, 44 nations met at Bretton Woods"
       },
       {
-       "ko": "금 1온스는 35달러, 세계의 돈이 달러에 묶였다",
-       "en": "An ounce of gold was 35 dollars, and the world was tied to it"
+       "ko": "금 1온스는 35달러, 참여국은 조정 가능한 고정환율을 따랐다",
+       "en": "Gold was 35 dollars an ounce, and members kept fixed but adjustable rates"
       }
      ],
      "bgm": 5,
@@ -7513,40 +7366,7 @@
       "bretton"
      ],
      "w": 1.14,
-     "regions": [
-      {
-       "t": 0,
-       "set": {
-        "link": [
-         "usa"
-        ]
-       },
-       "dur": 0.6
-      },
-      {
-       "t": 2.6,
-       "set": {
-        "pow": [
-         "usa"
-        ]
-       },
-       "from": [-71.4, 44.3],
-       "dur": 2.4
-      },
-      {
-       "t": 4,
-       "set": {
-        "link": [
-         "gbr",
-         "fra",
-         "bel",
-         "net"
-        ]
-       },
-       "from": [-71.4, 44.3],
-       "dur": 2
-      }
-     ]
+     "regions": [{"t": 0, "set": {"link": ["m_usa"]}, "dur": 0.6}, {"t": 2.6, "set": {"pow": ["m_usa"]}, "from": [-71.4, 44.3], "dur": 2.4}, {"t": 4, "set": {"link": ["m_gbr", "m_fra", "m_bel", "m_nld"]}, "from": [-71.4, 44.3], "dur": 2}]
     }
    ]
   },
@@ -7567,17 +7387,7 @@
     "en": "1965 – 1997"
    },
    "gold": 0.4,
-   "regions": {
-    "set": {
-     "else": "neutral",
-     "pow": [
-      "usa"
-     ],
-     "link": [
-      "m_gbr"
-     ]
-    }
-   },
+   "regions": {"set": {"else": "neutral", "pow": ["m_usa"], "link": ["m_gbr"]}},
    "beats": [
     {
      "year": 1965,
@@ -7637,20 +7447,7 @@
      "hubs": [
       "paris"
      ],
-     "regions": [
-      {
-       "t": 0.3,
-       "set": {
-        "pow": [
-         "usa"
-        ],
-        "link": [
-         "m_fra"
-        ]
-       },
-       "from": [-74, 40.7]
-      }
-     ]
+     "regions": [{"t": 0.3, "set": {"pow": ["m_usa"], "link": ["m_fra"]}, "from": [-74, 40.7]}]
     },
     {
      "year": 1971,
@@ -8863,8 +8660,8 @@
      },
      "captions": [
       {
-       "ko": "2026년 9월, 금융센터 순위의 맨 위는 여전히 뉴욕이다",
-       "en": "In September 2026, New York still tops the financial-centre ranking"
+       "ko": "2026년 9월, 국제금융센터지수 40호 1위는 여전히 뉴욕이다",
+       "en": "In September 2026, New York still led the 40th Global Financial Centres Index"
       },
       {
        "ko": "하지만 상위 일곱 곳 가운데 다섯 곳은 아시아다",

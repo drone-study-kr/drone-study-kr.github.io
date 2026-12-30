@@ -65,7 +65,7 @@ function gate(i,lang,O){
 }
 
 /* ═ 3D 지구본에 넘기는 무대 정보 ═ */
-var ANCH={Turkey:[33,39],Greece:[22.5,39.3],Bulgaria:[25.3,42.7],'North Macedonia':[21.7,41.6],Serbia:[20.9,44],'Bosnia and Herz.':[17.8,44.2],Montenegro:[19.3,42.8],Albania:[20.1,41.1],Kosovo:[20.9,42.6]};
+var ANCH={ott1453_anatolia_core:[31,39.6],ott1453_thrace:[27.4,41.2],ott1453_thessaly_macedonia_epirus:[22.3,39.9],Bulgaria:[25.3,42.7],'North Macedonia':[21.7,41.6],Serbia:[20.9,44],'Bosnia and Herz.':[17.8,44.2],Montenegro:[19.3,42.8],Albania:[20.1,41.1],Kosovo:[20.9,42.6]};
 /* 1453년에 아직 병합되지 않은 곳(세르비아 1459 · 코소보 1455 · 보스니아 1463 · 알바니아 1478~79 · 몬테네그로 1496~99): 장면 자료에서 'buf' 로 표시된 곳은 물들이지 않고 빗금으로 둔다 */
 function keyOf(n){ var z=window.ROME&&ROME.SCENES&&ROME.SCENES[SC]; return z&&z.regions?z.regions[n]:null; }
 function BUFON(){ return keyOf('Serbia')==='buf'; }
@@ -179,7 +179,7 @@ function drawFall(p,a){ if(a<=.01) return; var u=U(),t=T(),c=proj(CITY[0],CITY[1
     var pu=(p*DUR[S.q]/1.5)%1; cx.beginPath(); cx.arc(c.x,c.y,(10+34*pu)*u,0,7); cx.lineWidth=2.4*(1-pu); cx.strokeStyle='rgba(255,196,120,'+(1-pu)+')'; cx.stroke(); }
   var on=1-ss(.98,.99,p); cx.globalAlpha=a*on; token('fort',c.x,c.y,12.5*u,C.ott); text(t.m.con+' 1453',c.x,c.y-25*u,15.5*u,'#ffe7df','center',800); cx.restore(); }
 /* 대략의 오스만 영역 안에서만 불티가 난다 */
-var OP=[[22.7,44.1],[28.4,43.8],[29.2,41.4],[35,42],[41.4,41.4],[44.6,39.6],[42.4,37.2],[36.2,36.2],[30.6,36.4],[27.4,36.8],[23.6,36.4],[21.2,37.6],[20.4,39.4],[21.0,40.8],[20.7,41.9],[22.4,42.4]];
+var OP=[[22.7,44.1],[28.4,43.8],[29.2,41.4],[31.5,41.2],[34.6,41.0],[37.8,41.0],[38.0,39.6],[35.2,39.3],[31.8,38.2],[30.4,36.9],[27.4,36.8],[26.4,38.6],[25.9,40.4],[23.4,40.0],[23.2,38.9],[21.4,38.5],[20.4,39.4],[21.0,40.8],[20.7,41.9],[22.4,42.4]];
 function onOtt(x,y){ var c=false; for(var i=0,j=OP.length-1;i<OP.length;j=i++) if((OP[i][1]>y)!==(OP[j][1]>y)&&x<(OP[j][0]-OP[i][0])*(y-OP[i][1])/(OP[j][1]-OP[i][1])+OP[i][0]) c=!c; return c; }
 
 /* ═ 화면 조립 ═ */
@@ -247,9 +247,10 @@ function seek(p){ S.p=clamp(p,0,1); S.started=true; if(S.p<GEND) close(); else o
 function toggle(){ if(S.p>=1){ restart(); return; } S.playing=!S.playing; S.started=true; S.hold=false; paint(); }
 function restart(){ S.p=0; close(); S.cam=true; S.playing=true; S.dirty=true; tick(); }
 /* ═ 품질 ═ */
-function quality(q){ if(q===S.q||S.fullBusy) return; S.q=q; try{ localStorage.setItem(LSQ,q); }catch(e){} if(q==='std') dropFull(true); S.dirty=true; tick(); }
+/* 불러오는 중에 눌러도 바로 받는다. 받아 둔 뒤 필요 없어졌으면 needFull 이 스스로 치운다 */
+function quality(q){ if(q!=='full') q='std'; if(q===S.q) return; S.q=q; try{ localStorage.setItem(LSQ,q); }catch(e){} if(q==='std'){ dropFull(true); say(''); } S.dirty=true; tick(); paint(); }
 function lib(){ return lib.p||(lib.p=new Promise(function(ok,no){ if(window.SIEGE_FULL) return ok(); var s=doc.createElement('script'); s.src=BASE+'siege-full.js?v=1.3'; s.onload=ok; s.onerror=function(){ lib.p=null; no(new Error('load')); }; doc.head.appendChild(s); })); }
-function needFull(){ if(S.full||S.fullBusy) return; S.fullBusy=true; say(T().load); lib().then(function(){ return new Promise(function(r){ setTimeout(r,60); }); }).then(function(){ var o={reduce:S.reduce}; if(window.SIEGE_OPT) for(var k in window.SIEGE_OPT) o[k]=window.SIEGE_OPT[k]; if(S.q!=='full') throw 0; S.full=SIEGE_FULL.create(ui.fc,o); S.full.resize(W,H,o.dpr||fdpr()); S.fullBusy=false; say(''); S.last=0; S.dirty=true; ui.fc.addEventListener('webglcontextlost',lost); }).catch(function(e){ S.fullBusy=false; if(e===0){ say(''); return; } if(window.console) console.warn('[siege] full',e); S.q='std'; say(T().fail,5000); newFull(); paint(); S.dirty=true; }); }
+function needFull(){ if(S.full||S.fullBusy) return; S.fullBusy=true; say(T().load); lib().then(function(){ return new Promise(function(r){ setTimeout(r,60); }); }).then(function(){ var o={reduce:S.reduce}; if(window.SIEGE_OPT) for(var k in window.SIEGE_OPT) o[k]=window.SIEGE_OPT[k]; if(S.q!=='full'||S.scene!==SC) throw 0; S.full=SIEGE_FULL.create(ui.fc,o); S.full.resize(W,H,o.dpr||fdpr()); S.fullBusy=false; say(''); S.last=0; S.dirty=true; ui.fc.addEventListener('webglcontextlost',lost); }).catch(function(e){ S.fullBusy=false; if(e===0){ say(''); S.last=0; S.dirty=true; return; } if(window.console) console.warn('[siege] full',e); S.q='std'; say(T().fail,5000); newFull(); paint(); S.dirty=true; }); }
 function lost(e){ e.preventDefault(); if(!S.full) return; S.full=null; window.USAN_STAGE.cover=false; S.dirty=true; S.q='std'; say(T().fail,5000); newFull(); paint(); }
 /* 새 캔버스 */ function newFull(){ var n=ui.fc.cloneNode(false); ui.fc.replaceWith(n); ui.fc=n; n.style.opacity=0; n.style.display='none'; }
 function dropFull(hard){ if(!hard||!S.full) return; window.USAN_STAGE.cover=false; ui.fc.removeEventListener('webglcontextlost',lost); try{ S.full.dispose(); }catch(e){} S.full=null; newFull(); if(G3&&G3.sg) G3.sg.loop(true); }

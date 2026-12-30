@@ -1931,7 +1931,7 @@ html:not([data-lang="ko"]) .hdr-capsule .amb-pill{letter-spacing:0;font-size:10p
 @media (prefers-reduced-motion:reduce){#ambientOverlay .amb-toast{transition:none}}
 </style>
 <style id="usan-ambient-videodl-1228">
-/* ── 2026-12-28: 멍때리기 ① ↓ 저장 미니 팝업(정지 PNG · 6초 움직이는 영상) + 슬림 녹화 진행바 ② 설정 하단 슬림 시트(우산 가림 0) ③ 디지털 시계 정중앙·드래그 자유 이동 ── */
+/* ── 2026-12-28: 멍때리기 ① ↓ 저장 미니 팝업(정지 PNG · 3초 움직이는 영상) ② 설정 하단 슬림 시트(우산 가림 0) ③ 디지털 시계 정중앙·드래그 자유 이동 ── */
 #ambientOverlay .amb-lock-btn[aria-expanded="true"]{background:rgba(244,201,93,.22);border-color:rgba(244,201,93,.74);color:#FFE9A8}
 #ambientOverlay .amb-dlmenu{position:absolute;top:calc(60px + env(safe-area-inset-top,0px));right:14px;z-index:9;width:min(212px,calc(100vw - 28px));box-sizing:border-box;padding:6px;display:flex;flex-direction:column;gap:6px;border-radius:16px;border:1px solid rgba(244,201,93,.34);background:rgba(10,20,36,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 34px rgba(0,0,0,.46),inset 0 1px 0 rgba(255,255,255,.08);cursor:default;animation:ambMenuIn .16s ease}
 #ambientOverlay .amb-dlmenu[hidden]{display:none!important}
@@ -1941,14 +1941,7 @@ html:not([data-lang="ko"]) .hdr-capsule .amb-pill{letter-spacing:0;font-size:10p
 #ambientOverlay .amb-dlopt:hover,#ambientOverlay .amb-dlopt:focus-visible{background:rgba(244,201,93,.16);border-color:rgba(244,201,93,.55);color:#FFE9A8;outline:none}
 #ambientOverlay .amb-dlopt:focus-visible{outline:2px solid #F4C95D;outline-offset:1px}
 #ambientOverlay .amb-dlopt:active{background:rgba(244,201,93,.24)}
-#ambientOverlay .amb-vidbar{position:absolute;left:50%;bottom:calc(58px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;width:min(340px,calc(100vw - 24px));box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:8px 9px 8px 13px;border-radius:999px;border:1px solid rgba(244,201,93,.36);background:rgba(10,20,36,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 26px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);cursor:default}
-#ambientOverlay .amb-vidbar[hidden]{display:none!important}
-#ambientOverlay .amb-vidtxt{flex:0 0 auto;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:.01em;color:#FDE7A2;white-space:nowrap;font-variant-numeric:tabular-nums}
-#ambientOverlay .amb-vidtrack{flex:1 1 auto;min-width:34px;height:4px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
-#ambientOverlay .amb-vidfill{display:block;width:0%;height:100%;border-radius:99px;background:linear-gradient(90deg,#D9B154,#F4C95D 55%,#FFE9A8);transition:width .12s linear}
-#ambientOverlay .amb-vidcancel{flex:0 0 auto;min-height:27px;padding:0 10px;border-radius:999px;border:1px solid rgba(244,201,93,.34);background:rgba(244,201,93,.08);color:#FDE7A2;font:inherit;font-size:10.5px;font-weight:700;line-height:1;letter-spacing:0;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
-#ambientOverlay .amb-vidcancel:hover,#ambientOverlay .amb-vidcancel:focus-visible{background:rgba(244,201,93,.20);border-color:rgba(244,201,93,.72);outline:none}
-@media (prefers-reduced-motion:reduce){#ambientOverlay .amb-dlmenu{animation:none}#ambientOverlay .amb-vidfill{transition:none}}
+@media (prefers-reduced-motion:reduce){#ambientOverlay .amb-dlmenu{animation:none}}
 /* ② 설정 창 컴팩트화 — 우상단 드롭다운 → 하단 슬림 반투명 시트(우산·갓 테두리 가림 0) */
 #ambientOverlay .amb-ctl{top:auto;right:auto;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(430px,calc(100vw - 16px));z-index:8;padding:8px 12px 6px;border-radius:18px;background:rgba(10,20,36,.66);backdrop-filter:blur(14px) saturate(1.12);-webkit-backdrop-filter:blur(14px) saturate(1.12);box-shadow:0 -8px 26px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08);animation:ambSheetIn .2s ease;max-height:calc(100vh - 86px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
 #ambientOverlay .amb-ctl::before{content:"";position:absolute;left:50%;top:4px;width:34px;height:3px;margin-left:-17px;border-radius:99px;background:rgba(244,201,93,.30);pointer-events:none}
@@ -5569,12 +5562,7 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
   </div>
   <div class="amb-dlmenu" id="ambientDlMenu" role="menu" aria-label="저장 형식 선택" hidden>
     <button type="button" class="amb-dlopt" id="ambientDlPng" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2.4"/><circle cx="8.6" cy="10" r="1.5"/><path d="M4.5 16.6l4.6-4.2 3.4 3.1 2.6-2.2 4.4 3.9"/></svg><span id="ambientDlPngTxt">정지 사진 (PNG)</span></button>
-    <button type="button" class="amb-dlopt" id="ambientDlVid" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg><span id="ambientDlVidTxt">움직이는 영상 (6초)</span></button>
-  </div>
-  <div class="amb-vidbar" id="ambientVidBar" role="status" aria-live="polite" hidden>
-    <span class="amb-vidtxt" id="ambientVidTxt">영상 만드는 중... 1/6초</span>
-    <span class="amb-vidtrack" aria-hidden="true"><span class="amb-vidfill" id="ambientVidFill"></span></span>
-    <button type="button" class="amb-vidcancel" id="ambientVidCancel">취소</button>
+    <button type="button" class="amb-dlopt" id="ambientDlVid" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg><span id="ambientDlVidTxt">움직이는 영상 (3초)</span></button>
   </div>
   <div class="amb-ctl" id="ambientCtl" role="group" aria-label="비 설정" hidden>
     <div class="amb-ctl-row">
@@ -8176,37 +8164,37 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
       ctl:'비 설정', ctlAria:'비 설정 열기', amt:'양', amtLo:'적음', amtHi:'폭우', thick:'굵기', thickLo:'가늘게', thickHi:'두껍게', spd:'속도', spdLo:'느리게', spdHi:'빠르게', color:'색상', cRich:'알록달록', cGold:'골드',
       usz:'우산 크기', csz:'시계 크기', cstyle:'시계 스타일', cBoth:'아날로그+디지털', cAnalog:'아날로그만', cDigital:'디지털만', cNone:'숨김', reset:'기본값 복원',
       lock:'잠금화면 저장', lockAria:'잠금화면 저장 (정지 사진 · 움직이는 영상)', saved:'저장 완료! 갤러리 → 잠금화면으로 설정해 주세요',
-      dlAria:'저장 형식 선택', dlPng:'정지 사진 (PNG)', dlVid:'움직이는 영상 (6초)', vidProg:'영상 만드는 중... {n}/6초', vidCancel:'취소',
-      vidNoSupp:'이 브라우저는 영상 녹화를 지원하지 않아요. 정지 사진으로 저장해 주세요.', vidSaved:'저장 완료! 갤러리에서 잠금화면으로 설정해 보세요.',
-      vidCanceled:'영상 만들기를 취소했어요', vidFail:'영상 저장에 실패했어요. 정지 사진으로 저장해 주세요.', clkDrag:'시계를 끌어서 옮길 수 있어요 · 두 번 탭하면 제자리' },
+      dlAria:'저장 형식 선택', dlPng:'정지 사진 (PNG)', dlVid:'움직이는 영상 (3초)',
+      vidSaved:'저장을 시작했어요. 갤러리에서 잠금화면으로 설정해 보세요.',
+      vidFail:'영상 저장에 실패했어요. 정지 사진으로 저장해 주세요.', clkDrag:'시계를 끌어서 옮길 수 있어요 · 두 번 탭하면 제자리' },
     en: { btn:'Ambient', title:'Ambient mode', aria:'Open ambient mode', hint:'Tap anywhere to return · ESC', close:'Close ambient mode', cOn:'Hide clock', cOff:'Show clock', mark:'Usan Note · usannote.com', capAria:'Ambient · Language · Settings',
       ctl:'Rain settings', ctlAria:'Open rain settings', amt:'Amount', amtLo:'Light', amtHi:'Downpour', thick:'Weight', thickLo:'Thin', thickHi:'Bold', spd:'Speed', spdLo:'Slow', spdHi:'Fast', color:'Color', cRich:'Jewel', cGold:'Gold',
       usz:'Umbrella size', csz:'Clock size', cstyle:'Clock style', cBoth:'Analog+Digital', cAnalog:'Analog only', cDigital:'Digital only', cNone:'Hidden', reset:'Reset to defaults',
       lock:'Save lock screen', lockAria:'Save lock screen (still image · moving video)', saved:'Saved! Set it in Gallery → Lock screen',
-      dlAria:'Choose save format', dlPng:'Still image (PNG)', dlVid:'Moving video (6s)', vidProg:'Making video... {n}/6s', vidCancel:'Cancel',
-      vidNoSupp:'This browser can’t record video. Please save a still image instead.', vidSaved:'Saved! Set it as your lock screen in Gallery.',
-      vidCanceled:'Video creation canceled', vidFail:'Couldn’t save the video. Please save a still image instead.', clkDrag:'Drag to move the clock · double-tap to reset' },
+      dlAria:'Choose save format', dlPng:'Still image (PNG)', dlVid:'Moving video (3s)',
+      vidSaved:'Download started. Set it as your lock screen in Gallery.',
+      vidFail:'Couldn’t save the video. Please save a still image instead.', clkDrag:'Drag to move the clock · double-tap to reset' },
     ja: { btn:'ぼんやり', title:'ぼんやりモード', aria:'ぼんやりモードを開く', hint:'画面のどこかをタップで戻る · ESC', close:'ぼんやりモードを閉じる', cOn:'時計を隠す', cOff:'時計を表示', mark:'Usan Note · usannote.com', capAria:'ぼんやり · 言語 · 設定',
       ctl:'雨設定', ctlAria:'雨設定を開く', amt:'量', amtLo:'少なめ', amtHi:'大雨', thick:'太さ', thickLo:'細く', thickHi:'太く', spd:'速さ', spdLo:'ゆっくり', spdHi:'速く', color:'色', cRich:'カラフル', cGold:'ゴールド',
       usz:'傘のサイズ', csz:'時計のサイズ', cstyle:'時計スタイル', cBoth:'アナログ+デジタル', cAnalog:'アナログのみ', cDigital:'デジタルのみ', cNone:'非表示', reset:'初期値に戻す',
       lock:'ロック画面を保存', lockAria:'ロック画面を保存 (静止画・動く映像)', saved:'保存完了！ギャラリー → ロック画面に設定してください',
-      dlAria:'保存形式を選択', dlPng:'静止画 (PNG)', dlVid:'動く映像 (6秒)', vidProg:'映像を作成中... {n}/6秒', vidCancel:'キャンセル',
-      vidNoSupp:'このブラウザは動画録画に対応していません。静止画で保存してください。', vidSaved:'保存完了！ギャラリーでロック画面に設定してみてください。',
-      vidCanceled:'映像の作成をキャンセルしました', vidFail:'映像の保存に失敗しました。静止画で保存してください。', clkDrag:'時計をドラッグで移動 · ダブルタップで元に戻す' },
+      dlAria:'保存形式を選択', dlPng:'静止画 (PNG)', dlVid:'動く映像 (3秒)',
+      vidSaved:'保存を始めました。ギャラリーでロック画面に設定してみてください。',
+      vidFail:'映像の保存に失敗しました。静止画で保存してください。', clkDrag:'時計をドラッグで移動 · ダブルタップで元に戻す' },
     'zh-TW': { btn:'發呆', title:'發呆模式', aria:'開啟發呆模式', hint:'輕觸畫面任一處即可返回 · ESC', close:'關閉發呆模式', cOn:'隱藏時鐘', cOff:'顯示時鐘', mark:'Usan Note · usannote.com', capAria:'發呆 · 語言 · 設定',
       ctl:'雨滴設定', ctlAria:'開啟雨滴設定', amt:'數量', amtLo:'少量', amtHi:'大雨', thick:'粗細', thickLo:'纖細', thickHi:'粗厚', spd:'速度', spdLo:'慢', spdHi:'快', color:'顏色', cRich:'多彩', cGold:'金色',
       usz:'雨傘大小', csz:'時鐘大小', cstyle:'時鐘樣式', cBoth:'指針+數字', cAnalog:'僅指針', cDigital:'僅數字', cNone:'隱藏', reset:'恢復預設值',
       lock:'儲存鎖定畫面', lockAria:'儲存鎖定畫面 (靜態圖片 · 動態影片)', saved:'已儲存！請到相簿 → 設為鎖定畫面',
-      dlAria:'選擇儲存格式', dlPng:'靜態圖片 (PNG)', dlVid:'動態影片 (6秒)', vidProg:'正在製作影片... {n}/6秒', vidCancel:'取消',
-      vidNoSupp:'此瀏覽器不支援影片錄製。請改存靜態圖片。', vidSaved:'已儲存！請到相簿設為鎖定畫面。',
-      vidCanceled:'已取消影片製作', vidFail:'影片儲存失敗。請改存靜態圖片。', clkDrag:'拖曳移動時鐘 · 連點兩下回到原位' },
+      dlAria:'選擇儲存格式', dlPng:'靜態圖片 (PNG)', dlVid:'動態影片 (3秒)',
+      vidSaved:'已開始下載。請到相簿設為鎖定畫面。',
+      vidFail:'影片儲存失敗。請改存靜態圖片。', clkDrag:'拖曳移動時鐘 · 連點兩下回到原位' },
     'zh-CN': { btn:'发呆', title:'发呆模式', aria:'打开发呆模式', hint:'轻触画面任意处即可返回 · ESC', close:'关闭发呆模式', cOn:'隐藏时钟', cOff:'显示时钟', mark:'Usan Note · usannote.com', capAria:'发呆 · 语言 · 设置',
       ctl:'雨滴设置', ctlAria:'打开雨滴设置', amt:'数量', amtLo:'少量', amtHi:'大雨', thick:'粗细', thickLo:'纤细', thickHi:'粗厚', spd:'速度', spdLo:'慢', spdHi:'快', color:'颜色', cRich:'多彩', cGold:'金色',
       usz:'雨伞大小', csz:'时钟大小', cstyle:'时钟样式', cBoth:'指针+数字', cAnalog:'仅指针', cDigital:'仅数字', cNone:'隐藏', reset:'恢复默认值',
       lock:'保存锁屏', lockAria:'保存锁屏 (静态图片 · 动态视频)', saved:'已保存！请在相册 → 设为锁屏',
-      dlAria:'选择保存格式', dlPng:'静态图片 (PNG)', dlVid:'动态视频 (6秒)', vidProg:'正在制作视频... {n}/6秒', vidCancel:'取消',
-      vidNoSupp:'此浏览器不支持视频录制。请改为保存静态图片。', vidSaved:'已保存！请在相册中设为锁屏。',
-      vidCanceled:'已取消视频制作', vidFail:'视频保存失败。请改为保存静态图片。', clkDrag:'拖动移动时钟 · 双击回到原位' }
+      dlAria:'选择保存格式', dlPng:'静态图片 (PNG)', dlVid:'动态视频 (3秒)',
+      vidSaved:'已开始下载。请在相册中设为锁屏。',
+      vidFail:'视频保存失败。请改为保存静态图片。', clkDrag:'拖动移动时钟 · 双击回到原位' }
   };
   var AMB_LS = 'usannote_ambient_clock_v1';   /* (구) 시계 표시 토글 — 설정 마이그레이션에만 사용 */
   var AMB_CFG_LS = 'usannote_ambient_rain_v1';
@@ -8274,17 +8262,13 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
   var ambDlMenu = document.getElementById('ambientDlMenu');
   var ambDlPng = document.getElementById('ambientDlPng');
   var ambDlVid = document.getElementById('ambientDlVid');
-  var ambVidBar = document.getElementById('ambientVidBar');
-  var ambVidTxt = document.getElementById('ambientVidTxt');
-  var ambVidFill = document.getElementById('ambientVidFill');
-  var ambVidCancel = document.getElementById('ambientVidCancel');
   var ambPrevFocus = null;
   var ambRaf = 0, ambT0 = 0, ambIv = 0, ambGeoCache = null, ambSparks = [], ambCols = [], ambFrozen = null;
   var ambW = 0, ambH = 0, ambDPR = 1;
   var ambHandK = 1, ambLockBusy = false, ambToastTm = 0, ambRec = null, ambLastLock = null;
   var AMB_CLK_LS = 'usannote_ambient_clockpos_v1';
   var ambClkPos = ambClkPosLoad(), ambClkBase = null, ambClkGeom = null, ambClkDrag = null, ambClkTap = { t:0, x:0, y:0 };
-  var ambVid = null, ambLastVid = null;
+  var ambLastVid = null;
   function ambRnd(n){ var s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); }
   function ambReduced(){ try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){ return false; } }
   function ambClamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
@@ -8967,7 +8951,6 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
   }
   function closeAmbient(){
     if (!ambOv || ambOv.hidden) return;
-    if (ambVid && ambVid.active) return;   /* 영상 녹화 중에는 취소 버튼으로만 종료 */
     ambDlMenuClose();
     ambCtlSet(false);
     ambOv.hidden = true;
@@ -9091,7 +9074,7 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
       finish();
     });
   }
-  /* ── 🎚 2026-12-28: ① ↓ 저장 미니 팝업(정지 PNG · 6초 움직이는 영상) ② 디지털 시계 정중앙·드래그 자유 이동 ── */
+  /* ── 🎚 2026-12-28: ① ↓ 저장 미니 팝업(정지 PNG · 3초 움직이는 영상) ② 디지털 시계 정중앙·드래그 자유 이동 ── */
   function ambClkPosLoad(){
     var o = { x:0, y:0 };
     try {
@@ -9188,7 +9171,6 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
   }
   function ambClockDragDown(e){
     if (!ambClockEl || !ambOv || ambOv.hidden) return;
-    if (ambVid && ambVid.active) return;
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     e.stopPropagation();
     ambClkBase = ambClkMeasureBase();
@@ -9243,220 +9225,25 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
     y = ambClamp(y, padY, H - padY);
     return { x:Math.round(x), y:Math.round(y) };
   }
-  /* ── 🎬 6초 움직이는 잠금화면 영상 — 1080×2340 오프스크린 캔버스 + captureStream(30) + MediaRecorder ──
-     MIME 우선순위: video/mp4;codecs=avc1 → video/mp4 → video/webm;codecs=vp9 → vp8 → webm (파일 확장자 정확히 일치).
-     서버비 0 — 100% 브라우저 안에서 렌더·녹화·다운로드. */
-  function ambVidCandidates(){
-    return [
-      { mime:'video/mp4;codecs=avc1', ext:'mp4' },
-      { mime:'video/mp4', ext:'mp4' },
-      { mime:'video/webm;codecs=vp9', ext:'webm' },
-      { mime:'video/webm;codecs=vp8', ext:'webm' },
-      { mime:'video/webm', ext:'webm' }
-    ];
-  }
-  function ambPickVideoMime(){
-    if (typeof window.MediaRecorder === 'undefined' || !window.HTMLCanvasElement || !HTMLCanvasElement.prototype.captureStream) return null;
-    var c = ambVidCandidates();
-    for (var i = 0; i < c.length; i++){
-      try { if (window.MediaRecorder.isTypeSupported(c[i].mime)) return c[i]; } catch(e){}
-    }
-    return null;
-  }
   function ambDlMenuSet(open){
     if (ambDlMenu) ambDlMenu.hidden = !open;
     if (ambLockBtn) ambLockBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   function ambDlMenuClose(){ ambDlMenuSet(false); }
+  /* ── 🎬 [2026-12-30] 3초 움직이는 배경 영상 — 미리 만들어 둔 MP4 (1080×1920 · 60fps 고정 · H.264 · 이음매 없는 반복 · 무음) ──
+     예전에는 기기에서 실시간으로 녹화(MediaRecorder)해 기기 속도에 따라 프레임이 16장 안팎까지 떨어지고 간격도 들쭉날쭉했다.
+     같은 비 엔진으로 한 장씩 그려 만든 파일이라 어느 기기에서 받아도 똑같이 매끄럽다. 시각이 멈춰 보이지 않게 시계·바늘은 넣지 않았다 */
+  var AMB_VID_SRC = './assets/ambient/usannote-rain-3s-1080x1920-60fps.mp4', AMB_VID_NAME = 'usannote-rain-3s.mp4';
   function ambStartVideo(){
     var a = AMB_UI[curLang()] || AMB_UI.ko;
-    if (ambVid && ambVid.active) return Promise.resolve({ ok:false, busy:true });
-    if (ambLockBusy) return Promise.resolve({ ok:false, busy:true });
-    var pick = ambPickVideoMime();
-    if (!pick){ ambToast(a.vidNoSupp); return Promise.resolve({ ok:false, err:'unsupported' }); }
-    if (!ambUmb || !ambOv) return Promise.resolve({ ok:false, err:'no-umbrella' });
     ambDlMenuClose();
-    if (ambCtl) ambCtlSet(false);
-    var W = 1080, H = 2340, DUR = 6.0, FPS = 30, START_T = 0;
-    var usz = ambClamp(ambCfg.u, 70, 150) / 100;
-    var UM = Math.round(W * 0.54 * usz);
-    var uL = Math.round((W - UM) / 2);
-    var uT = Math.round(H * 0.585 - UM / 2);
-    var s = UM / 64;
-    var g = ambGeoAt(W, H, uL, uT, s);
-    g.fsK = W / 390;
-    g.poolBase = Math.round(94 * W / 390);
-    var stL = ambCfg.st || 'both', showTxt = (stL === 'both' || stL === 'digital');
-    var fpx = Math.round(UM * 0.125 * (ambClamp(ambCfg.cs, 70, 140) / 100));
-    g.clockBottom = showTxt ? (uT + UM + Math.round(fpx * 0.62) + Math.round(fpx * 0.5)) : (uT + UM + 8);
-    ambFinalizeGeo(g);
-    var cols = ambBuildCols(g), sparks = ambBuildSparks(g);
-    var ckXY = ambClockLockXY(W, H, fpx, uT + UM + Math.round(fpx * 0.62));
-    /* ① 정적 배경(그라디언트 + 백드롭 + 골드 글로우) — PNG 와 동일한 식 */
-    var sceneCv = document.createElement('canvas'); sceneCv.width = W; sceneCv.height = H;
-    var sctx = sceneCv.getContext('2d');
-    var bg = sctx.createRadialGradient(W * 0.52, H * 0.42, 40, W * 0.52, H * 0.42, Math.max(W, H) * 0.70);
-    bg.addColorStop(0, '#13284A'); bg.addColorStop(0.54, '#0E1E36'); bg.addColorStop(1, '#07101F');
-    sctx.fillStyle = bg; sctx.fillRect(0, 0, W, H);
-    var rBack = UM * 0.62;
-    var bk = sctx.createRadialGradient(g.cx, g.roofCY, rBack * 0.05, g.cx, g.roofCY, rBack);
-    bk.addColorStop(0, 'rgba(8,18,35,0.54)'); bk.addColorStop(0.45, 'rgba(8,18,35,0.34)'); bk.addColorStop(1, 'rgba(8,18,35,0)');
-    sctx.fillStyle = bk; sctx.fillRect(0, 0, W, H);
-    var gl = sctx.createRadialGradient(g.cx, g.roofCY, UM * 0.06, g.cx, g.roofCY, UM * 0.58);
-    gl.addColorStop(0, 'rgba(217,177,84,0.20)'); gl.addColorStop(1, 'rgba(217,177,84,0)');
-    sctx.fillStyle = gl; sctx.fillRect(0, 0, W, H);
-    /* ② 비네트 (라이브 .amb-vig 와 동일) */
-    var vigCv = document.createElement('canvas'); vigCv.width = W; vigCv.height = H;
-    var vctx = vigCv.getContext('2d');
-    var rx = W * 0.80, ry = H * 0.62;
-    vctx.save(); vctx.translate(W * 0.5, H * 0.45); vctx.scale(1, ry / rx);
-    var vg = vctx.createRadialGradient(0, 0, rx * 0.46, 0, 0, rx);
-    vg.addColorStop(0, 'rgba(11,23,43,0)'); vg.addColorStop(1, 'rgba(7,16,31,0.74)');
-    vctx.fillStyle = vg; vctx.fillRect(-rx, -rx, rx * 2, rx * 2);
-    vctx.restore();
-    /* ③ 우산 합집합 버퍼(정적, 그림자 포함 1회 렌더) — 시침·분침은 매 프레임 별도 stroke */
-    var layer = ambBuildUmbLayer(g, Math.round(AMB_UMB_PAD * g.fsK), 1, null);
-    var umbCv = document.createElement('canvas'); umbCv.width = W; umbCv.height = H;
-    var uctx = umbCv.getContext('2d');
-    ambDrawUmbrella(uctx, g, layer, { showHands:false, ss:1, glowBlurPx: AMB_UMB_GLOW_BLUR * g.fsK });
-    /* ④ 디지털 시계 레이어(분 바뀔 때만 재렌더) — 이동 좌표·잉크 중심 정렬 PNG 와 동일 */
-    var ckCv = document.createElement('canvas'); ckCv.width = W; ckCv.height = Math.ceil(fpx * 2.6);
-    var ckCtx = ckCv.getContext('2d');
-    var ckText = '';
-    function drawClockLayer(txt){
-      if (!showTxt) return;
-      ckCtx.setTransform(1, 0, 0, 1, 0, 0);
-      ckCtx.clearRect(0, 0, ckCv.width, ckCv.height);
-      ckCtx.save();
-      ckCtx.textAlign = 'center'; ckCtx.textBaseline = 'middle';
-      ckCtx.font = '300 ' + fpx + 'px -apple-system,BlinkMacSystemFont,"Noto Sans KR","Pretendard",sans-serif';
-      try { ckCtx.letterSpacing = Math.round(fpx * 0.12) + 'px'; } catch(e){}
-      ckCtx.shadowColor = 'rgba(217,177,84,0.22)'; ckCtx.shadowBlur = Math.round(fpx * 0.7);
-      ckCtx.fillStyle = '#FBF7EE';
-      var ax = ckXY.x + Math.round(fpx * 0.06);
-      try { var mm = ckCtx.measureText(txt); if (mm && isFinite(mm.actualBoundingBoxLeft) && isFinite(mm.actualBoundingBoxRight)) ax = ckXY.x - (mm.actualBoundingBoxRight - mm.actualBoundingBoxLeft) / 2; } catch(e){}
-      ckCtx.fillText(txt, ax, ckCv.height / 2);
-      ckCtx.restore();
-    }
-    function fmtHM(d){ var hh = d.getHours(), mm = d.getMinutes(); return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm; }
-    /* ⑤ 프레임 캔버스 + 비 레이어(투명) */
-    var frameCv = document.createElement('canvas'); frameCv.width = W; frameCv.height = H;
-    frameCv.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none';
-    document.body.appendChild(frameCv);
-    var fCtx = frameCv.getContext('2d');
-    var rainCv = document.createElement('canvas'); rainCv.width = W; rainCv.height = H;
-    var rCtx = rainCv.getContext('2d');
-    var sCtx = ambCtx, sGeo = ambGeoCache, sCols = ambCols, sSparks = ambSparks, sW = ambW, sH = ambH, sRec = ambRec, sFrz = ambFrozen;
-    function restoreGlobals(){ ambCtx = sCtx; ambGeoCache = sGeo; ambCols = sCols; ambSparks = sSparks; ambW = sW; ambH = sH; ambRec = sRec; ambFrozen = sFrz; }
-    function renderFrame(t, ang){
-      fCtx.setTransform(1, 0, 0, 1, 0, 0); fCtx.globalAlpha = 1; fCtx.globalCompositeOperation = 'source-over';
-      fCtx.drawImage(sceneCv, 0, 0);
-      ambCtx = rCtx; ambGeoCache = g; ambCols = cols; ambSparks = sparks; ambW = W; ambH = H; ambRec = null;
-      rCtx.setTransform(1, 0, 0, 1, 0, 0); rCtx.globalAlpha = 1; rCtx.globalCompositeOperation = 'source-over';
-      rCtx.clearRect(0, 0, W, H);
-      try { ambPaint(t); } finally { restoreGlobals(); }
-      fCtx.drawImage(rainCv, 0, 0);
-      fCtx.drawImage(umbCv, 0, 0);
-      if (ambShowHands){
-        var hk = ambHandK;
-        fCtx.save();
-        fCtx.lineCap = 'round'; fCtx.lineJoin = 'round'; fCtx.strokeStyle = '#F4C95D';
-        fCtx.lineWidth = AMB_HAND_W * g.s * hk;
-        fCtx.shadowColor = 'rgba(244,201,93,0.42)'; fCtx.shadowBlur = 7;
-        fCtx.stroke(ambHandPath(g, hk, ang));
-        fCtx.restore();
-        fCtx.save(); fCtx.fillStyle = '#F4C95D';
-        fCtx.beginPath(); fCtx.arc(g.cx, g.pivotY, AMB_HUB_R * g.s * hk, 0, 6.2832); fCtx.fill(); fCtx.restore();
-      }
-      if (showTxt) fCtx.drawImage(ckCv, 0, Math.round(ckXY.y - ckCv.height / 2));
-      fCtx.drawImage(vigCv, 0, 0);
-    }
-    var startDate = new Date();
-    function drawAt(elapsed){
-      var d = new Date(startDate.getTime() + elapsed * 1000);
-      if (showTxt){ var txt = fmtHM(d); if (txt !== ckText){ ckText = txt; drawClockLayer(txt); } }
-      renderFrame(START_T + elapsed, ambHandAngles(d));
-    }
-    /* ⑥ 스트림 + MediaRecorder (mp4 avc1 → mp4 → webm vp9 → vp8 → webm 순 폴백) */
-    var stream = null;
-    try { stream = frameCv.captureStream(FPS); } catch(e){ stream = null; }
-    if (!stream){ try { frameCv.remove(); } catch(e){} ambToast(a.vidNoSupp); return Promise.resolve({ ok:false, err:'nostream' }); }
-    var cands = ambVidCandidates(), startIdx = 0;
-    for (var ci = 0; ci < cands.length; ci++) if (cands[ci].mime === pick.mime) startIdx = ci;
-    var order = cands.slice(startIdx).concat(cands.slice(0, startIdx));
-    return new Promise(function(resolve){
-      var settled = false;
-      function finishResolve(v){ if (!settled){ settled = true; resolve(v); } }
-      function stopStream(){ try { stream.getTracks().forEach(function(tr){ try { tr.stop(); } catch(e){} }); } catch(e){} try { frameCv.remove(); } catch(e){} }
-      function tryCandidate(idx){
-        if (idx >= order.length){ stopStream(); ambToast(a.vidNoSupp); finishResolve({ ok:false, err:'nosupport' }); return; }
-        var cand = order[idx], rec = null;
-        try { rec = new MediaRecorder(stream, { mimeType:cand.mime, videoBitsPerSecond:8000000 }); } catch(e){ tryCandidate(idx + 1); return; }
-        var V = { active:true, canceled:false, failed:false, rec:rec, mime:cand.mime, ext:cand.ext, chunks:[], raf:0, frames:0, elapsed:0, startedAt:0 };
-        function uiUpdate(el){
-          var sec = Math.min(6, Math.floor(el) + 1);
-          if (ambVidTxt){ var sTxt = (a.vidProg || '').replace('{n}', sec); if (ambVidTxt.textContent !== sTxt) ambVidTxt.textContent = sTxt; }
-          if (ambVidFill){ var fw = Math.max(0, Math.min(100, el / DUR * 100)).toFixed(1) + '%'; if (ambVidFill.style.width !== fw) ambVidFill.style.width = fw; }
-        }
-        rec.ondataavailable = function(e){ if (e.data && e.data.size) V.chunks.push(e.data); };
-        rec.onerror = function(ev){ V.failed = true; V.err = (ev && ev.error && ev.error.name) || 'recorder-error'; };
-        rec.onstop = function(){
-          V.active = false;
-          if (V.raf){ try { cancelAnimationFrame(V.raf); } catch(e){} V.raf = 0; }
-          stopStream();
-          if (ambVid === V) ambVid = null;
-          if (ambVidBar) ambVidBar.hidden = true;
-          if (ambVidFill) ambVidFill.style.width = '0%';
-          if (V.canceled){ ambToast(a.vidCanceled || ''); finishResolve({ ok:false, canceled:true }); return; }
-          var type = (V.mime.split(';')[0] || 'video/webm');
-          var blob = V.failed ? null : new Blob(V.chunks, { type:type });
-          var name = 'usannote-lockscreen.' + V.ext;
-          var out = { ok:!!(blob && blob.size), err:V.err || null, mime:V.mime, type:type, ext:V.ext, filename:name, bytes:blob ? blob.size : 0,
-            duration:+V.elapsed.toFixed(2), w:W, h:H, frames:V.frames, tStart:START_T, elapsedAtStop:+((performance.now() - V.startedAt) / 1000).toFixed(2),
-            clock:stL, csz:ambCfg.cs, usz:ambCfg.u, clockXY:{ x:ckXY.x, y:ckXY.y }, clockPos:{ x:ambClkPos.x, y:ambClkPos.y },
-            rain:{ d:ambCfg.d, k:ambCfg.k, v:ambCfg.v, c:ambCfg.c } };
-          ambLastVid = out;
-          if (out.ok){
-            try {
-              var url = URL.createObjectURL(blob);
-              var link = document.createElement('a'); link.href = url; link.download = name; link.rel = 'noopener';
-              document.body.appendChild(link); link.click(); link.remove();
-              setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 8000);
-            } catch(e){ out.ok = false; out.err = String(e); }
-            ambToast(a.vidSaved || '');
-          } else ambToast(a.vidFail || a.vidNoSupp || '');
-          finishResolve(out);
-        };
-        try { drawAt(0); rec.start(200); } catch(e){ try { if (rec.state !== 'inactive') rec.stop(); } catch(e2){} tryCandidate(idx + 1); return; }
-        ambVid = V;
-        if (ambVidBar) ambVidBar.hidden = false;
-        uiUpdate(0);
-        V.startedAt = performance.now();
-        function tick(){
-          if (!V.active || V.canceled) return;
-          var el = (performance.now() - V.startedAt) / 1000;
-          if (el >= DUR){
-            V.elapsed = DUR; V.frames++;
-            try { drawAt(DUR); } catch(e){ V.failed = true; V.err = String(e); }
-            uiUpdate(DUR);
-            try { rec.stop(); } catch(e){ V.failed = true; try { rec.onstop(); } catch(e2){} }
-            return;
-          }
-          V.elapsed = el; V.frames++;
-          try { drawAt(el); } catch(e){ V.failed = true; V.err = String(e); try { rec.stop(); } catch(e2){} return; }
-          uiUpdate(el);
-          V.raf = requestAnimationFrame(tick);
-        }
-        V.raf = requestAnimationFrame(tick);
-      }
-      tryCandidate(0);
-    });
-  }
-  function ambCancelVideo(){
-    var V = ambVid; if (!V || !V.active) return;
-    V.canceled = true; V.active = false;
-    if (V.raf){ try { cancelAnimationFrame(V.raf); } catch(e){} V.raf = 0; }
-    try { if (V.rec && V.rec.state !== 'inactive') V.rec.stop(); else if (V.rec && V.rec.onstop) V.rec.onstop(); } catch(e){ try { if (V.rec && V.rec.onstop) V.rec.onstop(); } catch(e2){} }
+    try {
+      var link = document.createElement('a'); link.href = AMB_VID_SRC; link.download = AMB_VID_NAME; link.rel = 'noopener';
+      document.body.appendChild(link); link.click(); link.remove();
+    } catch(e){ ambToast(a.vidFail || ''); return Promise.resolve({ ok:false, err:String(e) }); }
+    ambToast(a.vidSaved || '');
+    ambLastVid = { ok:true, src:AMB_VID_SRC, filename:AMB_VID_NAME, mime:'video/mp4', w:1080, h:1920, fps:60, duration:3 };
+    return Promise.resolve(ambLastVid);
   }
   function ambSync(lang){
     if (typeof AMB_UI === 'undefined' || !AMB_UI) return;
@@ -9480,7 +9267,7 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
     ambSetTxt('ambCtlStyleBoth', a.cBoth); ambSetTxt('ambCtlStyleAnalog', a.cAnalog); ambSetTxt('ambCtlStyleDigital', a.cDigital); ambSetTxt('ambCtlStyleNone', a.cNone);
     ambSetTxt('ambCtlReset', a.reset); ambSetTxt('ambientLockTxt', a.lock);
     if (ambDlMenu) ambDlMenu.setAttribute('aria-label', a.dlAria || '');
-    ambSetTxt('ambientDlPngTxt', a.dlPng || ''); ambSetTxt('ambientDlVidTxt', a.dlVid || ''); ambSetTxt('ambientVidCancel', a.vidCancel || '');
+    ambSetTxt('ambientDlPngTxt', a.dlPng || ''); ambSetTxt('ambientDlVidTxt', a.dlVid || '');
     if (ambClockEl){ ambClockEl.title = a.clkDrag || ''; ambClockEl.setAttribute('aria-label', a.clkDrag || ''); }
     if (ambRngAmt) ambRngAmt.setAttribute('aria-label', a.amt);
     if (ambRngThick) ambRngThick.setAttribute('aria-label', a.thick);
@@ -9512,7 +9299,6 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
     });
     if (ambLockBtn) ambLockBtn.addEventListener('click', function(e){
       e.stopPropagation();
-      if (ambVid && ambVid.active) return;
       var willOpen = ambDlMenu ? ambDlMenu.hidden : false;
       if (willOpen && ambCtl && !ambCtl.hidden) ambCtlSet(false);
       ambDlMenuSet(willOpen);
@@ -9524,12 +9310,6 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
     }
     if (ambDlPng) ambDlPng.addEventListener('click', function(e){ e.stopPropagation(); ambDlMenuClose(); ambMakeLockscreen(); });
     if (ambDlVid) ambDlVid.addEventListener('click', function(e){ e.stopPropagation(); ambDlMenuClose(); ambStartVideo(); });
-    if (ambVidBar){
-      ambVidBar.addEventListener('click', function(e){ e.stopPropagation(); });
-      ambVidBar.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
-      ambVidBar.addEventListener('touchstart', function(e){ e.stopPropagation(); }, { passive:true });
-    }
-    if (ambVidCancel) ambVidCancel.addEventListener('click', function(e){ e.stopPropagation(); ambCancelVideo(); });
     if (ambClockEl){
       ambClockEl.addEventListener('pointerdown', ambClockDragDown);
       ambClockEl.addEventListener('pointermove', ambClockDragMove);
@@ -9582,13 +9362,11 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
       ambApplyCfg();
     });
     ambOv.addEventListener('click', function(){
-      if (ambVid && ambVid.active) return;
       if (ambDlMenu && !ambDlMenu.hidden){ ambDlMenuClose(); return; }
       closeAmbient();
     });
     document.addEventListener('keydown', function(e){
       if ((e.key === 'Escape' || e.key === 'Esc') && ambOv && !ambOv.hidden){
-        if (ambVid && ambVid.active) return;
         if (ambDlMenu && !ambDlMenu.hidden) ambDlMenuClose();
         else if (ambCtl && !ambCtl.hidden) ambCtlSet(false);
         else closeAmbient();
@@ -9745,9 +9523,8 @@ html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px;
     lockscreen: function(){ return ambMakeLockscreen(); },
     lastLockscreen: function(){ return ambLastLock; },
     lockscreenVideo: function(){ return ambStartVideo(); },
-    cancelVideo: function(){ ambCancelVideo(); },
     lastVideo: function(){ return ambLastVid; },
-    videoSupport: function(){ var p = ambPickVideoMime(); return p ? { mime:p.mime, ext:p.ext } : null; },
+    videoSupport: function(){ return { mime:'video/mp4', ext:'mp4' }; },
     dlMenuOpen: function(){ return !!(ambDlMenu && !ambDlMenu.hidden); },
     clockInfo: function(){ return ambClkGeom ? JSON.parse(JSON.stringify(ambClkGeom)) : null; },
     clockPos: function(){ return { x:ambClkPos.x, y:ambClkPos.y }; },

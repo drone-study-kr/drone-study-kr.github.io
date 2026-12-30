@@ -2054,8 +2054,23 @@ function uxPatch1228c(){
   uxViewSwitchInit();
 }
 
+/* [2026-12-30] 전체화면 자막 하단 고정: 자막이 차지하는 높이를 재어 조작 막대·범례가 그만큼 위로 비키게 한다 */
+function uxFsCaption(){
+  var tries = 0;
+  (function wait(){
+    var c = doc.getElementById('gvCap');
+    if (!c) { if (tries++ < 60) setTimeout(wait, 200); return; }
+    var last = '';
+    function fit(){ var v = (c.hidden || !c.offsetHeight ? 0 : c.offsetHeight + 24) + 'px'; if (v !== last) { last = v; root.style.setProperty('--fscap', v); } }
+    fit();
+    if (window.ResizeObserver) { try { new ResizeObserver(fit).observe(c); } catch (e) {} }
+    try { new MutationObserver(fit).observe(c, { attributes: true, attributeFilter: ['hidden'] }); } catch (e) {}
+    window.addEventListener('resize', fit);
+  })();
+}
+
 /* 8편 지도 공통 패치 부팅 — 황금 틀 인라인 스크립트(DOMContentLoaded) 뒤에 실행 */
-function uxBoot1228b(){ uxFooterBrand(); uxEraGauge(); uxAudioManner(); uxPatch1228c(); }
+function uxBoot1228b(){ uxFooterBrand(); uxEraGauge(); uxAudioManner(); uxPatch1228c(); uxFsCaption(); }
 if (doc.readyState === 'complete') uxBoot1228b(); else doc.addEventListener('DOMContentLoaded', uxBoot1228b);
 
 })();

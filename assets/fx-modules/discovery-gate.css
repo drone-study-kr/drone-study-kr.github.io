@@ -20,3 +20,6 @@ html.dg-on .stage-col:has(> #dgBar.dg-out){ height:auto; }
 .foot.foot:has(.foot-src){ flex-wrap:wrap !important; } html .foot.foot > .foot-src.foot-src{ flex:0 0 100% !important; white-space:normal !important; order:9; margin-top:2px; font-size:11px; font-weight:500; line-height:1.4; text-align:center; white-space:normal; } .foot .foot-src a{ color:inherit; }
 .wm .wm-src{ position:absolute; right:0; top:100%; margin-top:2px; font-size:9.5px; font-weight:500; line-height:1.2; letter-spacing:0; white-space:nowrap; }
 @media (prefers-reduced-motion:reduce){ #dgBar{ transition:none !important; } }
+
+/* 2~8장면 하이라이트 연출(discovery-fx.js): 지도 위, 자막·버튼 아래에 덮는다. 누르면 원래 지도처럼 동작하도록 눌림은 받지 않는다 */
+#mapbox .dfx-lay{ position:absolute; inset:0; z-index:4; overflow:hidden; background:#081a2d; opacity:0; visibility:hidden; pointer-events:none !important; } #mapbox .dfx-lay *{ pointer-events:none !important; }

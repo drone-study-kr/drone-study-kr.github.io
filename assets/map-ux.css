@@ -495,3 +495,10 @@ html:not(.ux-fs).gv2.ux-idle3 body .gv-chip,
 html:not(.ux-fs).gv2.ux-idle3 body .gv-edge,
 html:not(.ux-fs).gv2.ux-idle-hold body .gv-chip,
 html:not(.ux-fs).gv2.ux-idle-hold body .gv-edge{ opacity:1 !important; pointer-events:auto !important; }
+
+/* ── [2026-12-30] 전체화면 자막 하단 고정 ──
+   세로·가로 전체화면 모두 자막은 화면 맨 아래 18px(+안전 영역)에 못박아 둔다. 조작 막대가 나타나고 사라져도 자막은 움직이지 않고,
+   막대·범례·버튼 묶음이 자막 높이(--fscap, map-ux.js 가 잰다)만큼 위로 비켜 앉는다 */
+html.ux-fs.gv2 body #gvCap.gv-cap{ bottom:calc(18px + env(safe-area-inset-bottom, 0px)) !important; left:16px !important; right:16px !important; max-width:min(calc(100% - 32px), 860px) !important; margin:0 auto !important; }
+html.ux-fs.gv2:not(.cap-off) body :is(#dock,#legend,#mapCtrl,#zoomGauge,#fsWm,#speechBar,#mvAuto,.mapbox .wm){ translate:0 calc(-1 * var(--fscap, 0px)); }
+html.ux-fs.gv2:not(.cap-off):not(.ux-idle):not(.ux-idle3):not(.ux-idle-hold) #sgStage.on-map{ opacity:0; }

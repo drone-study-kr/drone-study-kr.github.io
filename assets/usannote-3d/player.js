@@ -36,13 +36,36 @@
   var audioSrc = (typeof P.audio === 'string' && P.audio) ? P.audio : null;
   var audio = null, sndBtn = D.getElementById('u3dSound'), sndHint = D.getElementById('u3dSoundHint');
   var soundOn = true, audioBlocked = false, audioDead = false, lastPlayTry = 0;
+  /* ── 한국어 나레이션 슬롯 (narration.js 의 window.USAN_NARRATION[페이지 이름]) ──
+     · mp3 주소가 채워진 편에만 🔊 버튼이 생긴다. 비어 있으면 버튼도 Audio 도 만들지 않아 404 가 없다
+     · 기본 OFF. 켜기 전에는 파일을 내려받지 않는다. 켜면 엔진 시계에 맞춰 그 자리부터 나온다 */
+  var NARR = null;
+  if (!audioSrc) {
+    var slot = (W.USAN_NARRATION || {})[(location.pathname.split('/').pop() || '').replace(/\.html$/, '')];
+    if (typeof slot === 'string' && slot) { NARR = slot; audioSrc = slot; soundOn = false; }
+  }
+  var NT = {
+    ko: ['한국어 나레이션 켜기', '한국어 나레이션 끄기'], en: ['Turn on Korean narration', 'Turn off Korean narration'], ja: ['韓国語ナレーションをオン', '韓国語ナレーションをオフ'],
+    'zh-tw': ['開啟韓語旁白', '關閉韓語旁白'], 'zh-cn': ['开启韩语旁白', '关闭韩语旁白']
+  };
+  function narrLabel() { var t = NT[(D.documentElement.lang || 'ko').toLowerCase()] || NT.ko; return soundOn ? t[1] : t[0]; }
+  if (NARR && !sndBtn) {
+    sndBtn = D.createElement('button');
+    sndBtn.type = 'button'; sndBtn.id = 'u3dSound'; sndBtn.className = 'u3d-btn u3d-sound';
+    sndBtn.innerHTML = '<svg class="u3d-ic u3d-ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12 5.6v12.8L7.6 14.5H4zM14.6 8.4a5.2 5.2 0 0 1 0 7.2l1.3 1.3a7 7 0 0 0 0-9.8zM17.2 5.8a8.8 8.8 0 0 1 0 12.4l1.3 1.3a10.6 10.6 0 0 0 0-15z"/></svg>' +
+      '<svg class="u3d-ic u3d-ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12 5.6v12.8L7.6 14.5H4zM15.2 9.6l1.4-1.4 2.3 2.3 2.3-2.3 1.4 1.4-2.3 2.3 2.3 2.3-1.4 1.4-2.3-2.3-2.3 2.3-1.4-1.4 2.3-2.3z"/></svg>';
+    rateBtn.parentNode.insertBefore(sndBtn, rateBtn.nextSibling);
+    try { new MutationObserver(function () { paintSound(); }).observe(D.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
+  }
+  /* 나레이션이 영상보다 짧으면 끝난 뒤에는 다시 틀지 않는다 */
+  function audioOver(t) { return !!(audio && isFinite(audio.duration) && audio.duration > 0 && t >= audio.duration - 0.05); }
   if (audioSrc) {
     try {
       audio = new Audio();
-      audio.preload = 'auto';
+      audio.preload = NARR ? 'none' : 'auto';
       audio.setAttribute('playsinline', '');
       audio.src = audioSrc;
-      audio.load();
+      if (!NARR) audio.load();
       W.__U3D_AUDIO = audio;
     } catch (e) { audio = null; }
   }
@@ -54,11 +77,12 @@
     sndBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
     sndBtn.setAttribute('data-blocked', need ? '1' : '0');
     var label = !soundOn ? '소리 켜기' : (need ? '소리 켜기 (탭하면 소리가 켜집니다)' : '소리 끄기');
+    if (NARR) { label = narrLabel(); sndBtn.hidden = audioDead; }
     sndBtn.setAttribute('aria-label', label);
     sndBtn.title = label;
   }
   function syncAudioTo(t, forcePlay) {
-    if (!audio || audioDead) return;
+    if (!audio || audioDead || audioOver(+t || 0)) return;
     try {
       audio.playbackRate = rateNow();
       var dur = total();
@@ -265,6 +289,8 @@
       var r = (+h.rate === 2) ? 2 : 1;
       if (audio.playbackRate !== r) { try { audio.playbackRate = r; } catch (e) {} }
       if (!soundOn || audioBlocked) {
+        if (!audio.paused) { try { audio.pause(); } catch (e) {} }
+      } else if (audioOver(t)) {
         if (!audio.paused) { try { audio.pause(); } catch (e) {} }
       } else if (h.playing) {
         if (audio.paused) {

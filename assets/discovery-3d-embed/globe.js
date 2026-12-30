@@ -280,9 +280,11 @@ function buildCPU(){
   CPU.coast=coast.flush();
   /* ── 국가(지역) 메시 + 국경 리본 ── */
   CPU.regions={};
+  var SPL=window.USAN_1453_REGIONS;   /* 1453년 그리스·터키 세부 경계: 이미 풀린 좌표 */
+  for(var sp in SPL||{}) GEO.regions[sp]=SPL[sp];
   for(nm in GEO.regions){
     if(!Object.prototype.hasOwnProperty.call(GEO.regions,nm)) continue;
-    var rp=decodeGeom(GEO.regions[nm]);
+    var rp=typeof GEO.regions[nm]==='string'?decodeGeom(GEO.regions[nm]):GEO.regions[nm].map(function(P){ return P.map(function(r){ return new Float64Array(r); }); });
     var cks=[], tot=0;
     for(i=0;i<rp.length;i++){
       var t2=triangulate2(rp[i], 2.4);
@@ -741,7 +743,7 @@ function render(){
     if(sgR){ var sgW=SG.wave(); set('uW',[sgW.o[0],sgW.o[1],sgW.o[2],sgW.r]); set('uWk',[sgW.k,0,0,1]); set('uP0',[sgR.c0[0],sgR.c0[1],sgR.c0[2],sgR.alpha]); set('uP1',[sgR.c1[0],sgR.c1[1],sgR.c1[2],0]); } else set('uWk',[0,0,0,0]);
     set('uC0',[st.c0[0],st.c0[1],st.c0[2],st.alpha]);
     set('uC1',[st.c1[0],st.c1[1],st.c1[2],st.mix]);
-    set('uC2',[st.mottle, st.hatch?1:0, 0, 0]);
+    set('uC2',[st.mottle, (sgR&&sgR.hatch!=null?sgR.hatch:st.hatch)?1:0, 0, 0]);
     bindLand2(rb.fill2); gl.drawArrays(gl.TRIANGLES, 0, rb.fillN);
   }
   /* v2 order: clouds and haze lie UNDER borders, coast, treaty lines, hulls and every name */
@@ -2053,7 +2055,7 @@ function mvSolve(P){
   if(far>66){   /* 지구 절반을 넘는 장면 — 지구본 전체를 보여 준다 */
     var t=sceneTarget(state.cur), r=Math.min(W*.54,hy+26+(H>420?20:34));
     if(state.view==='auto'){ var l0=mvLL(P[0]); t.lon=l0[0]; t.lat=clamp(l0[1]*.6,-50,50); }
-    return {lon:t.lon, lat:t.lat, dist:clamp(1/Math.sin(Math.atan(r/(state.VH/2*FT))),1.6,8.5)};
+    return {lon:t.lon, lat:t.lat, dist:mvWideDist()<99?mvWideDist():clamp(1/Math.sin(Math.atan(r/(state.VH/2*FT))),1.6,8.5)};
   }
   var ll=mvLL(c), cam={lon:ll[0],lat:clamp(ll[1],-75,75),dist:3};
   function fit(){ var lo=1.35, hi=8.5; for(var n=0;n<22;n++){ cam.dist=(lo+hi)/2; var ok=true;
@@ -2067,8 +2069,12 @@ function mvSolve(P){
   }
   fit();
   cam.dist=Math.max(cam.dist, state.view==='auto'?(state.stage?1.9:2.5):2.0);
+  cam.dist=Math.min(cam.dist,mvWideDist());
   return cam;
 }
+/* [2026-12-30] 가로 전체화면: 지구본 지름이 화면 높이의 80% 아래로 작아지지 않게 하는 거리. 그 밖의 화면은 제한 없음 */
+var WIDE_FILL=.80;
+function mvWideDist(){ if(!document.documentElement.classList.contains('ux-fs')||state.W<=state.H) return 99; return clamp(1/Math.sin(Math.atan(WIDE_FILL*state.H/(state.VH*FT))),1.6,8.5); }
 function mvAim(instant){
   if(state.mode!=='3d') return;
   if(state.W<8||state.H<8){ state.aimWait=true; return; }   /* 지도 크기가 아직 0 이면 구도가 NaN 이 된다. 크기가 잡힌 뒤 한 번 맞춘다(탐험 모드 첫 화면이 검게 남던 문제) */
