@@ -9638,6 +9638,42 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 .ufx-lay.utg-nar:not(.ufx-full) .utg-cap{ font-size:12px; line-height:1.38; min-height:2.76em; padding:0 2px; text-wrap:wrap; }
 @media (max-height:480px){ .ufx-lay .utg-cap, .ufx-lay.utg-nar .utg-cap{ min-height:3em; font-size:13px; line-height:1.42; } }
 .ufx-lay.ufx-full .ufx-back{ left:max(12px, env(safe-area-inset-left, 0px)); }
+/* ── 풀 연출 전체 화면: 뒤 페이지 스크롤·흰 스크롤바 차단 ── */
+html.fx-lock{ overflow:hidden !important; overscroll-behavior:none; scrollbar-width:none; }
+html.fx-lock body{ scrollbar-width:none; }
+html.fx-lock::-webkit-scrollbar, html.fx-lock body::-webkit-scrollbar, .ufx-lay.ufx-full::-webkit-scrollbar{ width:0; height:0; display:none; }
+.ufx-lay.ufx-full{ overflow:hidden; scrollbar-width:none; overscroll-behavior:none; touch-action:pinch-zoom; }
+/* ── 풀 연출 안 단계(1~10 시대) 고르기. 재생 바 높이는 그대로 둔다(3D 구도가 바 높이를 따라가므로) ── */
+.ufx-lay.ufx-full .utg-track::after{ content:""; position:absolute; left:0; right:0; top:-9px; bottom:-9px; }
+.fxn, .fxs{ display:none; font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; color:#f1eadb; }
+.ufx-full > .fxn{ position:absolute; z-index:10; display:flex; align-items:stretch; height:44px; box-sizing:border-box; pointer-events:auto; touch-action:manipulation;
+  left:calc(max(12px, env(safe-area-inset-left, 0px)) + var(--fxn-l, 96px)); top:calc(10px + env(safe-area-inset-top, 0px)); max-width:420px;
+  border:1px solid rgba(224,196,132,.34); border-radius:12px; background:rgba(8,14,25,.9); box-shadow:0 6px 18px rgba(0,0,0,.3); overflow:hidden; }
+.ufx-full.fxn-p > .fxn{ left:12px; right:12px; top:auto; bottom:var(--fxn-b, 147px); max-width:none; }
+.fxn button{ font:inherit; font-size:13px; font-weight:700; color:inherit; background:none; border:0; margin:0; padding:0 13px; cursor:pointer; white-space:nowrap; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.fxn button:active{ background:rgba(227,184,92,.24); }
+.fxn button:disabled{ opacity:.34; cursor:default; background:none; }
+.fxn .fxn-m{ flex:1 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; gap:7px; padding:0 10px; border:solid rgba(224,196,132,.24); border-width:0 1px; }
+.fxn-m b{ color:#ffd98a; font-weight:800; font-variant-numeric:tabular-nums; }
+.fxn-m span{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.fxn-m i{ font-style:normal; font-size:10px; color:#e3b85c; }
+.ufx-full.fxn-c .utg-next{ top:calc(64px + env(safe-area-inset-top, 0px)); }
+.ufx-full > .fxs:not([hidden]){ position:absolute; inset:0; z-index:20; display:flex; align-items:flex-end; justify-content:center; background:rgba(3,8,16,.5); touch-action:manipulation; }
+.fxs-p{ width:100%; max-width:760px; max-height:calc(100% - 16px - env(safe-area-inset-top, 0px)); display:flex; flex-direction:column; box-sizing:border-box; padding:6px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+  border:1px solid rgba(224,196,132,.34); border-bottom:0; border-radius:18px 18px 0 0; background:rgba(9,16,28,.97); }
+.fxs-h{ flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding-left:6px; font-size:15px; font-weight:800; }
+.fxs-h button{ width:44px; height:44px; font-size:18px; color:#d9cfb8; background:none; border:0; cursor:pointer; }
+.fxs-l{ flex:0 1 auto; min-height:0; display:grid; gap:4px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:none; }
+.fxs-l::-webkit-scrollbar{ display:none; }
+.ufx-full:not(.fxn-p) .fxs-l{ grid-template-columns:1fr 1fr; grid-template-rows:repeat(5, auto); grid-auto-flow:column; }
+.fxs-l button{ display:flex; align-items:center; gap:10px; min-width:0; min-height:46px; padding:4px 12px 4px 8px; font:inherit; font-size:14px; font-weight:700; text-align:left; color:#f1eadb; border:1px solid rgba(224,196,132,.16); border-radius:11px; background:rgba(255,255,255,.04); cursor:pointer; touch-action:manipulation; }
+.fxs-l b{ flex:0 0 26px; text-align:center; color:#ffd98a; font-variant-numeric:tabular-nums; }
+.fxs-l span{ flex:1 1 auto; min-width:0; line-height:1.25; }
+.fxs-l small{ flex:0 0 auto; font-size:12px; font-weight:600; color:#c4bba8; font-variant-numeric:tabular-nums; }
+.fxs-l button[aria-current=true]{ background:#e3b85c; border-color:#e3b85c; }
+.fxs-l button[aria-current=true], .fxs-l button[aria-current=true] :is(b, small){ color:#141a26; }
+@media (max-height:480px){ .fxs-l button{ min-height:44px; } }
+:is(.fxn, .fxs) button:focus-visible{ outline:2px solid #ffe2a0; outline-offset:-3px; }
 /* 가로로 돌려 보는 화면(ux-land): 연출도 지도와 같은 방향으로 */
 html.ux-fs.ux-land .ufx-lay.ufx-full{ inset:auto; left:0; top:0; width:var(--ux-vh, 100dvh); height:var(--ux-vw, 100dvw); transform-origin:0 0; transform:translateX(var(--ux-vw, 100dvw)) rotate(90deg); }
 html.ux-fs.ux-land.land-ccw .ufx-lay.ufx-full{ transform:translateY(var(--ux-vh, 100dvh)) rotate(-90deg); }
@@ -9845,7 +9881,94 @@ if (box && window.MutationObserver) new MutationObserver(function(){
   var l = box.querySelector(':scope > .ufx-lay'); if (!l || l.getAttribute('data-hush')) return; l.setAttribute('data-hush', '1');
   ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchmove', 'dblclick', 'wheel'].forEach(function(n){ l.addEventListener(n, hush, { passive:true }); });
 }).observe(box, { childList:true });
-function start(){ if (api) return; try { api = window.USAN_ROME_FX = F.attachMap({ scenes:scenes, get quality(){ return picked; } }); } catch (e) { if (window.console) console.error('[rome-fx]', e); } }
+/* [풀 연출 안에서 단계 고르기]
+   ① 재생 바의 단계 칸을 톡 누르면 그 단계의 처음으로(끌면 종전처럼 그 지점으로)
+   ② [이전] [3/10 시대] [다음] 과 1~10 시대 목록: 전체 화면 연출을 닫지 않고 바로 옮긴다
+   ③ 전체 화면 연출이 열린 동안에는 이미 본 장면으로 가도 지도로 빠져나가지 않는다(isFull) */
+var isFull = false, navB = 147, N = SC.length;
+var TX = { ko:['이전', '다음', '시대 고르기', '닫기'], en:['Prev', 'Next', 'Choose an era', 'Close'], ja:['前へ', '次へ', '時代を選ぶ', '閉じる'], 'zh-TW':['上一個', '下一個', '選擇時代', '關閉'], 'zh-CN':['上一个', '下一个', '选择时代', '关闭'] };
+function lg(){ var l = root.getAttribute('lang') || 'ko'; return TX[l] ? l : 'ko'; }
+function era(i){ var c = doc.querySelector('#flow .f[data-fi="' + i + '"]'); return (c && c.textContent.trim()) || bare(scene(i, lg()).title); }
+function year(i){ return scene(i, lg()).year || SC[i].year; }
+function el(t, c, p, x){ var e = doc.createElement(t); if (c) e.className = c; if (t === 'button') e.type = 'button'; if (x != null) e.textContent = x; if (p) p.appendChild(e); return e; }
+function gate(){ var x = api && api.fx(); return x && x.gate; }
+function layer(){ return doc.querySelector('body > .ufx-lay.ufx-full'); }
+function jump(i){
+  if (!api || i < 0 || i >= N) return;
+  var c = doc.querySelector('#flow .f[data-fi="' + i + '"]');
+  if (i === R.cur() || !c) api.open(i); else c.click();
+}
+function label(l){
+  var n = l && l.querySelector(':scope > .fxn'); if (!n) return;
+  var i = Math.max(0, R.cur()), t = TX[lg()], b = n.children;
+  b[0].textContent = '‹ ' + t[0]; b[2].textContent = t[1] + ' ›'; b[0].disabled = i <= 0; b[2].disabled = i >= N - 1;
+  b[1].children[0].textContent = (i + 1) + '/' + N; b[1].children[1].textContent = era(i);
+  b[1].setAttribute('aria-label', t[2] + ' · ' + (i + 1) + '/' + N + ' ' + era(i) + ' ' + year(i));
+}
+function fit(l){
+  if (!l.isConnected) return;
+  var p = l.clientWidth < 600, bar = l.querySelector('.utg-bar'), bk = l.querySelector(':scope > .ufx-back');
+  l.classList.toggle('fxn-p', p); l.classList.toggle('fxn-c', !p && l.clientWidth < 860);
+  if (bar && bar.offsetHeight) navB = l.clientHeight - bar.offsetTop + 8;
+  l.style.setProperty('--fxn-b', navB + 'px');
+  if (bk && bk.offsetWidth) l.style.setProperty('--fxn-l', (bk.offsetWidth + 10) + 'px');
+}
+/* 목록: 고르는 동안 연출과 '몇 초 뒤 다음 장면' 을 멈춰 화면이 밑에서 바뀌지 않게 한다 */
+function sheet(l){
+  if (l.querySelector(':scope > .fxs')) return;
+  var g = gate(), t = TX[lg()], was = !!(g && g.state().playing), from = doc.activeElement;
+  if (was) g.pause();
+  if (g && g.state().done){ var bk = l.querySelector('.utg-next .ufx-back'); g.lang(g.lang()); var row = l.querySelector('.utg-next div'); if (bk && row) row.appendChild(bk); else if (bk) l.appendChild(bk); }
+  var s = el('div', 'fxs', l), p = el('div', 'fxs-p', s), h = el('div', 'fxs-h', p), now = Math.max(0, R.cur()), cur = null;
+  p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); p.setAttribute('aria-label', t[2]);
+  el('span', '', h, t[2]); var x = el('button', '', h, '✕'), list = el('div', 'fxs-l', p); x.setAttribute('aria-label', t[3]);
+  function shut(){ s.remove(); if (was && g === gate()) g.play(); if (from && from.isConnected) from.focus({ preventScroll:true }); }
+  for (var i = 0; i < N; i++) (function(i){
+    var b = el('button', '', list); el('b', '', b, i + 1); el('span', '', b, era(i)); el('small', '', b, year(i));
+    if (i === now){ b.setAttribute('aria-current', 'true'); cur = b; }
+    b.onclick = function(){ s.remove(); jump(i); };
+  })(i);
+  x.onclick = shut; s.addEventListener('click', function(e){ if (e.target === s) shut(); });
+  s.addEventListener('keydown', function(e){
+    if (e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); return shut(); }
+    if (e.key === 'Tab'){ var q = p.querySelectorAll('button'), a = q[0], z = q[q.length - 1]; if (e.shiftKey && doc.activeElement === a){ e.preventDefault(); z.focus(); } else if (!e.shiftKey && doc.activeElement === z){ e.preventDefault(); a.focus(); } }
+    e.stopPropagation();
+  });
+  if (cur) cur.focus({ preventScroll:true });
+}
+/* 단계 칸 톡 누르기: 이동 자체는 모듈이 하고, 끌지 않았으면 그 칸의 처음으로 맞춘다. 멈춰 둔 상태면 카메라가 그곳에 닿은 지점을 보여 준다 */
+function cells(track){
+  if (track.getAttribute('data-cells')) return; track.setAttribute('data-cells', '1'); var d = null;
+  track.addEventListener('pointerdown', function(e){ d = { x:e.clientX, y:e.clientY, t:Date.now() }; });
+  track.addEventListener('pointerup', function(e){
+    var q = d, g = gate(); d = null;
+    if (!q || !g || !layer() || Date.now() - q.t > 500 || Math.hypot(e.clientX - q.x, e.clientY - q.y) > 8) return;
+    var st = g.state(), f = g.cfg().phases[st.phase]; if (!f || st.done) return;
+    g.seek(f.a + (st.playing ? 0 : W * .2));
+  });
+}
+function dress(){
+  var l = layer(); isFull = !!l; root.classList.toggle('fx-lock', isFull); if (!l) return;
+  var tr = l.querySelector('.utg-track'); if (tr) cells(tr);
+  if (!l.querySelector(':scope > .fxn')){
+    var n = el('div', 'fxn', l), a = el('button', '', n), m = el('button', 'fxn-m', n), z = el('button', '', n);
+    el('b', '', m); el('span', '', m); el('i', '', m, '▼').setAttribute('aria-hidden', 'true'); m.setAttribute('aria-haspopup', 'dialog');
+    a.onclick = function(){ jump(R.cur() - 1); }; z.onclick = function(){ jump(R.cur() + 1); }; m.onclick = function(){ sheet(l); };
+    new MutationObserver(dress).observe(l, { childList:true });
+    if (window.ResizeObserver) new ResizeObserver(function(){ fit(l); }).observe(l);
+    label(l);
+  }
+  var bar = l.querySelector('.utg-bar'); if (bar && window.ResizeObserver && !bar.getAttribute('data-fit')){ bar.setAttribute('data-fit', '1'); new ResizeObserver(function(){ fit(l); }).observe(bar); }
+  fit(l);
+}
+if (window.MutationObserver){
+  new MutationObserver(dress).observe(doc.body, { childList:true });
+  var relabel = new MutationObserver(function(){ label(layer()); }), flowBox = doc.getElementById('flow');
+  relabel.observe(root, { attributes:true, attributeFilter:['lang'] });
+  if (flowBox) relabel.observe(flowBox, { childList:true, characterData:true, subtree:true });
+}
+doc.addEventListener('rome:scene', function(){ setTimeout(function(){ label(layer()); }, 0); });
+function start(){ if (api) return; try { api = window.USAN_ROME_FX = F.attachMap({ scenes:scenes, get quality(){ return picked; }, get full(){ return isFull; }, get always(){ return isFull; } }); } catch (e) { if (window.console) console.error('[rome-fx]', e); } }
 /* 첫 방문 안내가 떠 있으면 다 닫힌 뒤에 시작한다(안내를 덮지 않게) */
 (function wait(n){
   var seen = '1'; try { seen = localStorage.getItem('usannote_map_tut_v1') || ''; } catch (e) {}
