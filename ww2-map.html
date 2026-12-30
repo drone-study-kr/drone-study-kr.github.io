@@ -2181,6 +2181,18 @@ html.ux-idle #mapLgBtn, html.ux-idle3 #mapLgBtn, html.ux-idle-hold #mapLgBtn{ op
 html:not(.ux-fs) .stage-col .mapbox .wm{ right:42px; }
 </style>
 
+<style id="patch-1230-css">
+/* ═══ 2026-12-30 최종: 전체화면 자막 하단 고정 + 장면 연출(fx-modules) 연결 ═══ */
+/* ① 전체화면(가로·세로·CSS 회전) 자막 = 항상 화면 맨 아래 18px + 안전영역 */
+html.ux-fs.gv2 #gvCap.gv-cap{ bottom:calc(18px + env(safe-area-inset-bottom, 0px)) !important; }
+/* 하단 바·범례는 공용 map-ux.css 가 자막 높이(--fscap)만큼 올리고, 전체화면 버튼은 mapFsBtnPos() 가 그 자리를 재어 따라간다 */
+/* ② 연출 화면도 같은 자리: 자막이 든 재생 바를 하단 18px + 안전영역에 고정 */
+.ufx-lay.ufx-full .utg-bar{ bottom:calc(18px + env(safe-area-inset-bottom, 0px)); }
+/* CSS 90° 회전 중에는 연출 화면도 지도(#landWrap)와 같은 방향으로 */
+html.ux-fs.ux-land .ufx-lay.ufx-full{ inset:auto; left:0; top:0; width:var(--ux-vh, 100dvh); height:var(--ux-vw, 100dvw);
+  transform-origin:0 0; transform:translateX(var(--ux-vw, 100dvw)) rotate(90deg); }
+html.ux-fs.ux-land.land-ccw .ufx-lay.ufx-full{ transform:translateY(var(--ux-vh, 100dvh)) rotate(-90deg); }
+</style>
 <style id="hdr-icons-nos3d-css">
 /* 3D 없는 지도 — 헤더 우측 첫 아이콘(↑↓)이 오른쪽 정렬 기준 */
 .top #hybHdrOrder{ margin-left:auto; }
@@ -2962,6 +2974,39 @@ function setVB(target, animate){
   }
   vbAnim = requestAnimationFrame(step);
 }
+/* ── [2026-12-30] 가로 전체화면: 지도 본체를 화면 폭의 80%(75~85%)로 확대 ──
+   원래는 세로에 맞춰 약 60%만 차지했다. 위아래를 조금 잘라 키우고, 이 장면의 핀이 자막 위쪽 가운데 오도록 시야를 옮긴다.
+   이미 75% 이상 차지하는 화면(데스크톱·글로벌 지도)과 세로 전체화면은 그대로 둔다. */
+var LAND_FILL = 0.80, landOn = false;
+function landVB(i){
+  var S = SCENES[i], V = VIEWS[S.view] || VIEWS.eu, mb = $('#mapbox'), W = mb.clientWidth, H = mb.clientHeight;
+  if (!W || !H || W <= H || Math.min(W / V.w, H / V.h) * V.w / W >= 0.75) return [0, 0, V.w, V.h];
+  var h = V.w * H / (LAND_FILL * W), ys = [];
+  S.pins.forEach(function(p){ if (!p.proj || p.proj === S.view) ys.push(PROJ(S.view, p.ll[0], p.ll[1])[1]); });
+  var mid = ys.length ? (Math.min.apply(0, ys) + Math.max.apply(0, ys)) / 2 : V.h / 2, capPart = 60 / H;
+  var y = Math.max(0, Math.min(V.h - h, mid - h * (1 - capPart) / 2));
+  if (S.inset) y = Math.max(y, 526 - h * (1 - capPart));   /* 대서양 삽입도의 핀이 자막에 가리지 않게 */
+  return [0, +y.toFixed(1), V.w, +h.toFixed(1)];
+}
+function syncLandVB(){
+  if (cur < 0) return;
+  var fs = root.classList.contains('ux-fs');
+  if (!fs && !landOn) return;
+  landOn = fs;
+  var S = SCENES[cur], V = VIEWS[S.view] || VIEWS.eu;
+  setVB(fs ? landVB(cur) : [0, 0, V.w, V.h], false);
+}
+(function(){
+  var t = 0, sig = '';
+  function queue(){ clearTimeout(t); t = setTimeout(function(){
+    var mb = $('#mapbox'), s = [root.classList.contains('ux-fs'), root.classList.contains('ux-land'), mb.clientWidth, mb.clientHeight].join();
+    if (!root.classList.contains('ux-fs')) s = 'off';
+    if (s === sig) return; sig = s; syncLandVB();
+  }, 60); }
+  try { new MutationObserver(queue).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+  window.addEventListener('resize', queue);
+  document.addEventListener('rome:scene', function(){ if (root.classList.contains('ux-fs')) syncLandVB(); });
+})();
 var curView = null;
 /* ── 2차 세계대전 — 뷰 3종(유럽 eu / 태평양 ap+대서양 삽입도 atl / 글로벌 gl) ── */
 function applyMap(S){
@@ -3458,6 +3503,7 @@ function refreshAllContent(){
 }
 window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; },
   scene: function(i, langCode){ return mergedScene(i, langCode); },
+  arrowLabel: function(ko, langCode){ var P = packOf(langCode); return (P && P.arrowLabels && P.arrowLabels[ko]) || ko; },
   ui: function(k, langCode){ return uiText(k, langCode); },
   state: function(){ return { ui:I18N.ui, cap:I18N.cap, cap2:I18N.cap2 }; },
   setI18n: function(opt){
@@ -6436,35 +6482,12 @@ ready(function(){
     if (!gvCapEl || !gvCapHost) return;
     var l = 8, r = 46, b = 8;
     try {
-      if (isLand()){
-        var vw = VW(), vh = VH();
-        var dk = stageRect(document.getElementById('dock') || document.body);
-        if (dk && dk.height > 4) b = Math.max(b, Math.round(vh - dk.top + 8));
-        if (goldSide && getComputedStyle(goldSide).display !== 'none'){
-          var gs = stageRect(goldSide);
-          if (gs && gs.height > 4 && gs.left < vw - 8) r = Math.max(r, Math.round(vw - gs.left + 8));
-        }
-        if (legendOn && legendEl && getComputedStyle(legendEl).display !== 'none'){
-          var lg = stageRect(legendEl);
-          if (lg && lg.height > 4 && lg.top < vh) l = Math.max(l, Math.round(lg.right + 8));
-        }
-      } else if (isFs()){
-        var vhF = window.innerHeight;
-        b = Math.max(b, Math.round(dockH()) + 12);
-        r = 48; /* 전체 화면: 게이지 right:10px */
-        if (legendOn && legendEl && getComputedStyle(legendEl).display !== 'none'){
-          var lgF = stageRect(legendEl);
-          if (lgF && lgF.height > 4) b = Math.max(b, Math.round(vhF - lgF.top + 8));
-        }
-        var fw = document.getElementById('fsWm');
-        if (fw && getComputedStyle(fw).display !== 'none'){
-          var fwR = stageRect(fw);
-          if (fwR && fwR.height > 4) b = Math.max(b, Math.round(vhF - fwR.top + 8));
-        }
-      }
+      /* [2026-12-30] 전체화면(가로·세로)은 하단 고정(CSS 18px + 안전영역). 하단 바·범례가 자막 위로 비켜 앉으므로(공용 --fscap) 좌우 폭을 다 쓴다 */
+      if (isFs()){ l = r = 14; b = 18; }
     } catch (e) {}
     try {
-      if (!isFs() && document.getElementById('mapLgBtn')) l = Math.max(l, 98);   /* [2026-12-29] [ ] + ▼/▲ 두 버튼 폭(10+38+6+38+6) */
+      if (isFs()){ /* 하단 줄 전용 — 버튼 폭을 비울 필요 없음 */ }
+      else if (document.getElementById('mapLgBtn')) l = Math.max(l, 98);   /* [2026-12-29] [ ] + ▼/▲ 두 버튼 폭(10+38+6+38+6) */
       else if (document.getElementById('mapFsBtn')) l = Math.max(l, 56);
     } catch (e) {}
     var h = Math.round(gvCapEl.offsetHeight || 0);
@@ -8369,6 +8392,169 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 })();
 </script>
 
+<!-- [2026-12-30] 장면 연출: assets/fx-modules v1.0.1 (이 파일에서는 설정만 넘긴다) -->
+<script src="assets/fx-modules/timeline-gate.js?v=1.0.1" defer></script>
+<script src="assets/fx-modules/fx-core.js?v=1.0.1" defer></script>
+<script src="assets/fx-modules/fx-attach-map.js?v=1.0.1" defer></script>
+<script id="ww2-fx-js">
+/* ═══ 2차 세계대전 10장면 연출 연결 (UsanFX.attachMap) ═══
+   · 문구는 새로 쓰지 않는다: 자막·날짜·이름표·화살표 이름을 모두 장면 DATA 와 assets/i18n/ww2.json 에서 읽는다(5개국어)
+   · 좌표는 실제 위치. 부대·함선·항공기 수와 움직임은 모식 표현이다 */
+(function(){
+'use strict';
+var doc = document, root = doc.documentElement, ROME = window.ROME; if (!ROME) return;
+var AX = '#ff9f43', AL = '#49b6ff', SV = '#b892ff', GOLD = '#ffd76a', COL = { axis: AX, entente: AL, soviet: SV };
+var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], LS_Q = 'usannote_ww2_fx_quality_v1';
+/* 언어별 문구: 읽는 순간의 언어 팩을 쓴다(팩이 나중에 도착해도 맞는 언어로 나온다) */
+function T(fn){ var o = {}; LANGS.forEach(function(L){ Object.defineProperty(o, L, { enumerable: true, get: function(){ return fn(L); } }); }); return o; }
+function first(t){
+  t = String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  var re = /[。！？]|[.!?](?=\s+[^\d\s])/g, m;
+  while ((m = re.exec(t))){ if (m.index < 12 || /\b(?:U\.S|St|Gen|Mt|vs|approx|[A-Z])$/.test(t.slice(0, m.index))) continue; return t.slice(0, m.index + 1); }
+  return t;
+}
+/* q: [핀 번호, 시작 %, 실제 좌표 또는 null(이 지도 밖), 아이콘, 색] · r: 화살표 [원본 번호, 시작, 끝, 사라짐] · e: 연출 */
+function M(type, coords, a, b, x){ return mk('modern', type, coords, a, b, x); }
+function N(type, coords, a, b, x){ return mk('naval', type, coords, a, b, x); }
+function R(coords, a, b, x){ return mk('diffusion', 'ripple', coords, a, b, x); }
+function mk(m, type, coords, a, b, x){ var o = { module: m, type: type, startPct: a, endPct: b }; if (coords) o.coords = coords; for (var k in x || {}) o[k] = x[k];
+  if (type === 'tanks') o.untilPct = Math.min(97, b + 5);   /* 도착하면 물러나 화살표 이름을 가리지 않는다 */
+  return o; }
+var DEF = [
+/* 1 폴란드 침공 */
+{ b: [-6, 45, 42, 60], cam: [[0, [18, 53], 1], [17, [18, 53], 1], [25, [19, 52.3], 1.5], [40, [19, 52.3], 1.5], [46, [10, 52.4], 1.1], [57, [10, 52.4], 1.1], [64, [23, 52.6], 1.5], [100, [21.5, 52.4], 1.65]],
+  q: [[0, 0, [37.62, 55.75], 'star', AX], [1, 20, [18.67, 54.41], 'battle', AX], [3, 42, [-0.12, 51.5], 'city', AL], [4, 60, [23.7, 52.1], 'battle', SV], [2, 80, [21.01, 52.23], 'city', AX]],
+  r: [[0, 21, 42], [1, 24, 44], [2, 24, 44], [3, 60, 78]],
+  e: function(){ return [ M('explosion', [18.67, 54.41], 21, 30, { size: .8 }), M('tanks', [[14.8, 52.8], [17.4, 52.4], [19.8, 52.2]], 21, 62, { count: 5, size: .7, color: AX }),
+    M('tanks', [[19, 49.4], [19.7, 50.4], [20.4, 51.4]], 24, 64, { count: 4, size: .65, color: AX }), M('aircraft', [[12.5, 52.2], [18, 52.2], [21.2, 52.2], [25, 52.4]], 26, 42, { count: 6, model: 'bomber', size: .6, color: AX, bombs: true }),
+    M('tanks', [[31.5, 53.8], [28.6, 53.2], [24.6, 52.4]], 60, 82, { count: 5, size: .7, color: SV }), M('artillery', [[19.4, 52], [21.01, 52.23]], 64, 92, { count: 26, radius: 1.4, size: .6 }) ]; } },
+/* 2 프랑스 함락 · 됭케르크 */
+{ b: [-4, 46.5, 12, 53.3], cam: [[0, [6, 50.4], 1.3], [24, [3.6, 50.2], 1.5], [44, [2.2, 50.9], 1.9], [66, [2.8, 49.5], 1.6], [100, [3, 49.4], 1.5]],
+  q: [[0, 0, [4.94, 49.7], 'battle', AX], [1, 24, [1.83, 50.1], 'battle', AX], [2, 44, [2.38, 51.03], 'ship', AL], [3, 66, [2.35, 48.86], 'city', AX], [4, 84, [2.9, 49.43], 'star', AX]],
+  r: [[0, 1, 20], [1, 20, 40], [2, 62, 76]],
+  e: function(){ return [ M('tanks', [[8.6, 50.7], [6.4, 50.1], [4.94, 49.7], [3.4, 49.85], [1.95, 50.1]], 2, 42, { count: 6, size: .75, color: AX }), M('aircraft', [[9.4, 50.9], [6, 50.1], [4.6, 49.7], [2.4, 49.6]], 6, 24, { count: 5, model: 'bomber', size: .6, color: AX, bombs: true }),
+    N('fleet', [[1.95, 51.85], [2.12, 51.45], [2.36, 51.1]], 44, 55, { count: 4, ship: 'destroyer', size: .2, color: AL, hold: false }), N('fleet', [[2.85, 51.3], [2.45, 51.16], [2.1, 51.4], [1.8, 51.75]], 54, 67, { count: 5, ship: 'destroyer', size: .2, color: AL, hold: false }),
+    M('artillery', [[3.2, 50.6], [2.5, 50.98]], 46, 63, { count: 20, radius: 1.6, size: .5 }), R([2.9, 49.43], 84, 100, { radius: 10, color: AX, hold: true }) ]; } },
+/* 3 영국 본토 항공전 */
+{ b: [-6, 48.6, 15, 54.8], cam: [[0, [1, 50.7], 1.8], [22, [1, 51.1], 2], [64, [.6, 51.2], 1.9], [84, [6, 51.6], 1.15], [100, [6, 51.6], 1.1]],
+  q: [[0, 0, [.6, 50.45], 'ship', AX], [1, 22, [.75, 51.25], 'battle', AX], [2, 44, [-.12, 51.5], 'city', AX], [3, 64, [-.6, 50.95], 'battle', AL], [4, 84, [13.4, 52.52], 'star', AX]],
+  r: [[0, 26, 40, 84]],
+  e: function(){ return [ N('fleet', [[-1.6, 50.35], [0, 50.5], [1.2, 50.85]], 0, 24, { count: 4, ship: 'destroyer', size: .45, color: AL, hold: false }), M('aircraft', [[2.6, 49.7], [1.4, 50.3], [.4, 50.6], [-.8, 50.4]], 2, 20, { count: 6, model: 'bomber', size: .55, color: AX, bombs: true }),
+    M('aircraft', [[3, 50.4], [1.8, 50.9], [.75, 51.25], [-.4, 51.3]], 23, 42, { count: 7, model: 'bomber', size: .55, color: AX, bombs: true }), M('aircraft', [[-1.6, 51.9], [-.2, 51.6], [1, 51.1], [2, 50.7]], 28, 44, { count: 7, size: .7, color: AL }),
+    M('aircraft', [[3.6, 50.4], [1.6, 51.1], [-.12, 51.5], [-1.6, 51.7]], 45, 62, { count: 8, model: 'bomber', size: .55, color: AX, bombs: true }), M('explosion', [-.12, 51.5], 54, 62, { size: 1 }),
+    M('aircraft', [[-1.8, 52], [-.4, 51.5], [.8, 51], [2, 50.5]], 65, 82, { count: 9, size: .75, color: AL }), M('aircraft', [[.2, 51.3], [1.3, 50.9], [2.6, 50.4], [4.4, 50]], 66, 84, { count: 5, model: 'bomber', size: .55, color: AX }) ]; } },
+/* 4 바르바로사 작전 */
+{ b: [15, 44, 46, 62], cam: [[0, [27, 53.4], 1.1], [28, [28, 56.4], 1.12], [40, [28, 56.4], 1.12], [50, [30, 52.6], 1.2], [66, [34, 54.4], 1.3], [100, [34.5, 54.8], 1.4]],
+  q: [[0, 0, [23.7, 52.1], 'battle', AX], [1, 28, [30.32, 59.94], 'city', AX], [2, 46, [30.52, 50.45], 'city', AX], [3, 66, [37.62, 55.75], 'city', AL]],
+  r: [[0, 2, 27], [1, 2, 64], [2, 2, 45], [3, 86, 97]],
+  e: function(S){ return [ M('frontline', null, 0, 100, { color: AL, color2: AX, width: 7, keys: [
+      { atPct: 0, coords: [[21, 55.8], [22.6, 54.8], [23.6, 53.6], [23.7, 52.1], [24, 50.8], [23, 49.6], [25, 48.3], [27, 47.6], [28.2, 45.6]] },
+      { atPct: 46, coords: [[28.5, 59.6], [31, 58.8], [32.2, 57.5], [32.6, 56], [33.3, 54.6], [33, 52.8], [32.5, 51.3], [31.8, 50], [33, 48.4], [33.6, 46.6]] },
+      { atPct: 84, coords: S.fronts[0].ll }] }),
+    M('tanks', [[22, 56], [25, 57.6], [28.4, 59.1]], 3, 34, { count: 4, size: .65, color: AX }), M('tanks', [[23.8, 52.9], [28.5, 53.9], [33.5, 55], [36.2, 55.5]], 3, 80, { count: 6, size: .7, color: AX }), M('tanks', [[23.6, 50.5], [27, 50.6], [30, 50.45]], 3, 45, { count: 4, size: .65, color: AX }),
+    M('aircraft', [[20, 53], [25, 53.4], [29, 53.8], [33, 54.4]], 2, 20, { count: 8, model: 'bomber', size: .55, color: AX, bombs: true }), M('artillery', [[29.3, 59.5], [30.32, 59.94]], 29, 46, { count: 24, radius: 1.4, size: .55 }),
+    M('tanks', [[41.6, 57.4], [39.6, 56.6], [38, 55.9]], 85, 99, { count: 5, size: .7, color: AL }) ]; } },
+/* 5 진주만 · 태평양 전쟁 */
+{ b: [95, -14, 290, 55], cam: [[0, [180, 28], 1.5], [14, [200, 24], 3], [32, [201, 23], 3], [40, [240, 32], 1.35], [45, [235, 30], 1.35], [52, [115, 13], 2.6], [66, [108, 9], 3], [84, [105, 5], 3.4], [92, [170, 22], 1.1], [100, [180, 22], 1]],
+  q: [[0, 0, [202.05, 21.36], 'battle', AX], [1, 34, [282.96, 38.9], 'star', AL], [2, 46, [102.24, 6.13], 'battle', AX], [3, 68, [104.48, 3.56], 'ship', AX], [4, 86, null]],
+  r: [[0, 1, 16], [1, 47, 58], [2, 47, 62]],
+  e: function(){ return [ N('fleet', [[178, 33], [192, 29.5], [201, 26]], 0, 18, { count: 5, ship: 'destroyer', size: .22, color: AX, formation: 'wedge' }), M('aircraft', [[201.6, 26], [202, 23.4], [202.05, 21.36], [201.4, 19]], 15, 30, { count: 12, size: .42, color: AX, bombs: true }), M('explosion', [202.05, 21.36], 24, 34, { size: .8 }),
+    M('aircraft', [[121, 22.6], [120.8, 18.5], [120.6, 15.2], [120.4, 12.6]], 48, 62, { count: 6, model: 'bomber', size: .32, color: AX, bombs: true }), N('fleet', [[110.5, 15], [106.5, 9.4], [102.9, 6.6]], 47, 66, { count: 5, ship: 'destroyer', size: .2, color: AX }),
+    N('fleet', [[104.6, 1.6], [105.8, 3.6], [104.6, 3.7]], 66, 74, { id: 'forceZ', count: 2, ship: 'battleship', size: .2, color: AL, losses: 1, lossFromPct: 75, lossToPct: 84 }), M('aircraft', [[106.6, 10.6], [105.4, 6.6], [104.5, 3.6], [103.8, 1.4]], 68, 84, { count: 8, model: 'bomber', size: .28, color: AX }), M('explosion', [104.5, 3.6], 75, 83, { size: .55 }) ]; } },
+/* 6 미드웨이 해전 */
+{ b: [128, -20, 214, 46], cam: [[0, [146, 34], 1.9], [18, [144, 34], 1.9], [26, [154, -12], 1.9], [40, [154, -12], 1.9], [48, [181, 30], 3], [74, [181.5, 30.4], 3.2], [100, [178, 27], 1.8]],
+  q: [[0, 0, [139.7, 35.7], 'city', AL], [1, 22, [154.5, -14.5], 'battle', AL], [2, 44, [182.62, 28.21], 'battle', AL], [3, 74, [180.8, 30.7], 'ship', AL]],
+  r: [[0, 42, 54], [1, 42, 54]],
+  e: function(){ return [ M('aircraft', [[153, 35.4], [146, 35.6], [139.7, 35.7], [134.4, 34.6]], 2, 20, { count: 8, model: 'bomber', size: .5, color: AL, bombs: true }),
+    M('aircraft', [[159.5, -16.2], [156, -14.8], [152.4, -13]], 23, 41, { count: 7, size: .55, color: AL }), M('aircraft', [[151.4, -11.6], [154.6, -13.4], [158.6, -15]], 24, 42, { count: 7, size: .55, color: AX }), M('explosion', [154.5, -14.5], 31, 40, { size: .7 }),
+    N('fleet', [[171, 33], [176.5, 32], [180.8, 30.7]], 44, 58, { count: 4, ship: 'destroyer', size: .3, color: AX, formation: 'wedge' }), N('fleet', [[193, 30], [188, 31.6], [184, 31.3]], 44, 58, { count: 4, ship: 'destroyer', size: .3, color: AL, formation: 'wedge' }),
+    M('aircraft', [[179.4, 31], [181, 29.6], [182.62, 28.21], [183.6, 27.2]], 46, 56, { count: 7, size: .4, color: AX, bombs: true }), M('aircraft', [[185.4, 31.8], [183, 31.3], [180.8, 30.7], [178.8, 30.2]], 55, 68, { count: 9, size: .45, color: AL, bombs: true }),
+    M('explosion', [180.6, 31], 61, 71, { size: .7 }), M('explosion', [181.3, 30.5], 62, 72, { size: .7 }), M('explosion', [180.3, 30.3], 63, 73, { size: .7 }), M('explosion', [181.4, 31.5], 75, 84, { size: .7 }), M('explosion', [183.6, 30.8], 82, 91, { size: .6 }) ]; } },
+/* 7 스탈린그라드 전투 */
+{ b: [37.5, 45.6, 49, 51.8], ground: 'steppe', cam: [[0, [43, 48.9], 1.4], [22, [44.3, 48.75], 2.1], [42, [43.6, 48.8], 1.7], [62, [43.7, 48.4], 1.7], [82, [44, 48.7], 2], [100, [44, 48.7], 1.9]],
+  rivers: [{ width: .8, coords: [[46, 51.5], [45.4, 50.1], [44.85, 49.1], [44.57, 48.72], [44.8, 48.4], [46.2, 48.15], [47.4, 46.9], [48, 46.35]] }, { width: .55, coords: [[40.1, 50.4], [41.7, 49.65], [42.73, 49.55], [43.3, 49.4], [43.85, 49.15], [43.53, 48.68], [42.9, 48.1], [42.1, 47.6], [40.5, 47.45], [39.3, 47.1]] }],
+  q: [[0, 0, [44.42, 48.72], 'battle', AX], [1, 22, [44.53, 48.716], 'fort', AL], [2, 42, [43.53, 48.68], 'battle', AL], [3, 62, [43.45, 48.05], 'battle', AX], [4, 82, [44.5, 48.71], 'star', AL]],
+  r: [[0, 0, 18], [1, 42, 58], [2, 42, 58]],
+  e: function(){ return [ M('tanks', [[40.8, 49.2], [42.6, 48.95], [44.2, 48.76]], 1, 22, { count: 6, size: .7, color: AX }), M('aircraft', [[41, 48.4], [43, 48.6], [44.5, 48.72], [46.4, 48.9]], 5, 21, { count: 8, model: 'bomber', size: .6, color: AX, bombs: true }),
+    M('artillery', [[43.7, 48.85], [44.48, 48.72]], 21, 43, { count: 44, radius: 2, size: .55 }), M('tanks', [[42.5, 49.75], [42.9, 49.2], [43.45, 48.74]], 42, 60, { count: 6, size: .7, color: AL }), M('tanks', [[45, 47.75], [44.3, 48.15], [43.62, 48.62]], 43, 60, { count: 5, size: .7, color: AL }),
+    M('frontline', null, 60, 100, { color: AL, color2: AX, width: 2.4, flash: false, keys: [ { atPct: 60, coords: ring(43.95, 48.75, .62, .33) }, { atPct: 78, coords: ring(43.98, 48.75, .56, .29) }, { atPct: 97, coords: ring(44.36, 48.74, .16, .09) }] }),
+    M('tanks', [[42.7, 47.3], [43.1, 47.7], [43.45, 48.05]], 62, 78, { count: 5, size: .65, color: AX }), R([44.5, 48.71], 84, 100, { radius: 12, color: GOLD, hold: true }) ]; } },
+/* 8 노르망디 상륙작전 */
+{ b: [-5.5, 47.2, 6, 51.3], cam: [[0, [-1, 49.9], 1.6], [18, [-.95, 49.5], 2.6], [36, [-1, 49.42], 4], [48, [-1, 49.42], 4], [56, [-1.3, 49.48], 3.6], [70, [-1.3, 49.48], 3.6], [78, [.5, 48.85], 1.8], [100, [.7, 48.8], 1.8]],
+  q: [[0, 0, [-1.32, 49.41], 'star', AL], [1, 18, [-.87, 49.37], 'battle', AL], [2, 36, [-1.1, 49.4], 'fort', AL], [3, 54, [-1.62, 49.64], 'ship', AL], [4, 74, [2.35, 48.86], 'city', AL]],
+  r: [[2, 30, 60]], x: [{ coords: [[-1.15, 49.1], [-1.3, 48.72], [.1, 48.05], [1.3, 48.4], [2.2, 48.8]], color: AL, startPct: 74, endPct: 92 }],
+  e: function(){ return [ M('aircraft', [[-1.5, 51], [-1.7, 50.2], [-1.4, 49.5], [-1, 48.9]], 0, 17, { count: 9, model: 'bomber', size: .55, color: AL }), N('fleet', [[-1, 50.7], [-.9, 50.1], [-.85, 49.62]], 8, 24, { count: 10, ship: 'destroyer', formation: 'line', size: .2, color: AL }),
+    N('barrage', [[-.85, 49.66], [-.86, 49.35]], 17, 35, { count: 34, both: false, intensity: .6 }), M('artillery', [[-1, 49.6], [-1.02, 49.39]], 35, 47, { count: 16, radius: .9, size: .4 }), M('tanks', [[-1.15, 49.38], [-1.4, 49.5], [-1.58, 49.6]], 44, 58, { count: 4, size: .3, color: AL }),
+    M('tanks', [[-1.15, 49.1], [-1.3, 48.72], [.1, 48.05], [1.3, 48.4], [2.2, 48.8]], 74, 95, { count: 6, size: .7, color: AL }), R([2.35, 48.86], 92, 100, { radius: 10, color: GOLD, hold: true }) ]; } },
+/* 9 얄타 회담 · 독일 항복 */
+{ b: [1, 43.5, 38, 57], cam: [[0, [27, 47.4], 1.35], [17, [27, 47.4], 1.35], [25, [14, 51], 1.6], [42, [15, 52], 2], [62, [9, 51], 1.6], [82, [13, 51.8], 1.8], [100, [14, 51], 1.3]],
+  q: [[0, 0, [34.17, 44.47], 'star', AL], [1, 24, [13.01, 51.56], 'star', AL], [2, 42, [13.4, 52.52], 'city', AL], [3, 62, [4.03, 49.26], 'star', AL], [4, 82, [13.07, 52.4], 'star', AL]],
+  r: [[0, 8, 28], [1, 12, 40]],
+  e: function(){ return [ R([34.17, 44.47], 1, 20, { radius: 12, color: GOLD }), M('tanks', [[6.8, 50.4], [10.2, 51.1], [12.6, 51.5]], 8, 30, { count: 5, size: .7, color: AL }), M('tanks', [[23.5, 52.6], [18.6, 52.5], [14.3, 52.55]], 12, 42, { count: 6, size: .7, color: AL }),
+    R([13.01, 51.56], 27, 42, { radius: 8, color: GOLD }), M('artillery', [[14.7, 52.5], [13.4, 52.52]], 40, 58, { count: 40, radius: 1.5, size: .55 }), R([[4.03, 49.26], [13.53, 52.48]], 62, 81, { radius: 11, color: GOLD }), R([13.07, 52.4], 82, 100, { radius: 14, color: GOLD, hold: true }) ]; } },
+/* 10 원폭 · 광복 · 종전 */
+{ b: [112, 28, 148, 52], cam: [[0, [131, 38], 1], [14, [131.4, 34.4], 1.8], [36, [131, 34], 1.8], [42, [126, 45], 1.5], [58, [127, 44], 1.5], [62, [128, 38], 2], [78, [138, 36], 1.8], [90, [128, 38], 1.7], [100, [130, 38], 1.4]],
+  q: [[0, 0, null], [1, 14, [132.46, 34.39], 'battle', AX], [2, 40, [126.64, 45.75], 'battle', AL], [3, 60, [126.98, 37.57], 'star', GOLD], [4, 78, [139.75, 35.35], 'ship', AL], [5, 90, null]],
+  pin: [{ coord: [129.87, 32.75], icon: 'battle', color: AX, startPct: 27 }],
+  r: [[0, 40, 54]], x: [{ coords: [[124.7, 38], [126.6, 38], [128.4, 38]], color: '#f3ecdd', startPct: 90, endPct: 95, dash: true, head: false, width: 3 }],
+  e: function(){ return [ M('mushroom', [132.46, 34.39], 15, 27, { size: .32, untilPct: 37 }), M('mushroom', [129.87, 32.75], 28, 38, { size: .32, untilPct: 38 }), M('tanks', [[117.5, 49.4], [121.5, 46.6], [125, 44.2]], 40, 58, { count: 5, size: .7, color: AL }), M('tanks', [[135, 48.4], [131, 47], [127.4, 45.9]], 40, 58, { count: 5, size: .7, color: AL }),
+    R([126.98, 37.57], 60, 78, { radius: 14, color: GOLD }), N('fleet', [[142, 33.4], [140.4, 34.4], [139.8, 35.2]], 70, 80, { count: 1, ship: 'battleship', size: .5, color: AL }), R([139.75, 35.35], 79, 92, { radius: 10, color: GOLD }) ]; } }
+];
+/* 포위망: 시계 방향 고리(바깥 = color, 안쪽 = color2) */
+function ring(x, y, rx, ry){ var o = []; for (var i = 0; i <= 14; i++){ var a = i / 14 * Math.PI * 2; o.push([x + Math.sin(a) * rx, y + Math.cos(a) * ry]); } return o; }
+function build(i){
+  var D = DEF[i], S = ROME.SCENES[i]; if (!D || !S) return null;
+  function pin(j, k){ return T(function(L){ var p = (ROME.scene(i, L).pins || [])[j] || {}; return k === 'exam' ? first(p.exam) : (p[k] || ''); }); }
+  var pal = ['#2fd6b0', '#e3b85c', '#f08a4b', '#ff6f61'], n = D.q.length;
+  var routes = (D.r || []).map(function(r){ var a = S.arrows[r[0]], o = { coords: a.ll, color: COL[a.color] || GOLD, dash: !!a.dash, startPct: r[1], endPct: r[2], width: 4 }; if (r[3]) o.untilPct = r[3]; if (a.label) o.label = T(function(L){ return ROME.arrowLabel(a.label, L); }); return o; });
+  var cfg = {
+    duration: { std: n * 7, full: n * 8 },
+    phases: D.q.map(function(q, k){ return { endPct: k + 1 < n ? D.q[k + 1][1] : 100, name: pin(q[0], 'short'), color: pal[k % 4] }; }),
+    steps: D.q.map(function(q){ return { atPct: q[1], date: pin(q[0], 'yearTxt'), text: pin(q[0], 'exam') }; }),
+    pins: D.q.filter(function(q){ return q[2]; }).map(function(q){ return { coord: q[2], label: pin(q[0], 'short'), icon: q[3], color: q[4], startPct: q[1] }; }).concat(D.pin || []),
+    routes: routes.concat(D.x || []), effects: D.e(S),
+    stage: { bounds: D.b, ground: D.ground || 'earth', rivers: D.rivers, camera: D.cam.map(function(c, k){ return { atPct: c[0], center: c[1], zoom: c[2], yaw: k % 2 ? 6 : -6, pitch: 40 }; }) }
+  };
+  if (i + 1 < ROME.N) cfg.next = { scene: i + 1, delay: 6, label: T(function(L){ return ROME.scene(i + 1, L).title; }) };
+  return cfg;
+}
+/* [지도 보기] 뒤 음성으로 이어 듣는 중이면 연출이 끼어들어 끊지 않는다 */
+function narrating(){ var a = doc.getElementById('docentAllBtn'), b = doc.getElementById('docentBtn'); return !!((a && a.getAttribute('aria-pressed') === 'true') || (b && b.getAttribute('data-state') === 'playing')); }
+var scenes = {}; DEF.forEach(function(_, i){ Object.defineProperty(scenes, i, { get: function(){ return narrating() ? null : build(i); } }); });
+var opts = { scenes: scenes, quality: 'std' };
+try { if (localStorage.getItem(LS_Q) === 'full') opts.quality = 'full'; } catch (e) {}
+function start(){
+  var F = window.UsanFX; if (!F || !F.attachMap || !F.auto) return;
+  var auto = F.auto;
+  /* 세계 해안선을 먼저 받아 날짜변경선 이음새(179.83° 등)를 ±180°로 맞춘다: 그대로 두면 위도 65°에 지구를 가로지르는 가짜 해안선이 그려진다 */
+  var landP = null;
+  function land(){ return landP || (landP = new Promise(function(ok, no){
+    if (F.landData) return ok();
+    var e = doc.createElement('script'); e.src = F.base + 'fx-land.js?v=1.0.1'; e.onload = function(){ ok(); }; e.onerror = function(){ landP = null; no(new Error('fx-land.js')); }; doc.head.appendChild(e);
+  }).then(function(){
+    new F.util.Stage({ stage: { bounds: [0, 0, 10, 10] } }).land();
+    (F._rings || []).forEach(function(g){ g.forEach(function(q){ if (Math.abs(q[0]) > 179.5) q[0] = q[0] < 0 ? -180 : 180; }); });
+  })); }
+  F.auto = function(h, c, o){ return land().then(function(){
+    /* 세로로 긴 화면은 모듈이 지도를 1.45배 키우므로, 넓게 보는 구간만 다시 물러나 핀이 잘리지 않게 한다 */
+    if (h.clientWidth < h.clientHeight * .85) c.stage.camera.forEach(function(k){ if (k.zoom < 1.4) k.zoom *= .72; });
+    return auto.call(F, h, c, o); }).then(function(x){
+    /* 고른 품질(표준/풀 연출)을 다음 장면에도 이어 쓴다 */
+    x.gate.on('quality', function(q){ opts.quality = q; try { localStorage.setItem(LS_Q, q); } catch (e) {} });
+    return x; }); };
+  try { window.WW2_FX = F.attachMap(opts); } catch (e) { if (window.console) console.error('[ww2-fx]', e); return; }
+  /* 언어 팩은 lang 이 바뀐 뒤에 도착한다: 도착하면 멈춰 있는 연출의 자막도 새 언어로 다시 쓰게 알린다 */
+  var set0 = ROME.setI18n; ROME.setI18n = function(o){ var r = set0.call(ROME, o); if (window.WW2_FX && window.WW2_FX.fx()) root.setAttribute('lang', root.getAttribute('lang') || 'ko'); return r; };
+  /* 전체화면 진입·회전은 창 크기가 안 바뀔 수도 있으므로 연출 자리를 다시 잡게 알린다 */
+  var last = ''; new MutationObserver(function(){ var s = ['ux-fs', 'ux-land', 'land-ccw'].map(function(k){ return root.classList.contains(k); }).join(); if (s === last) return; last = s; setTimeout(function(){ window.dispatchEvent(new Event('resize')); }, 80); }).observe(root, { attributes: true, attributeFilter: ['class'] });
+}
+/* 첫 방문 안내가 떠 있거나 언어 팩이 아직이면 끝난 뒤에 시작한다 */
+function busy(){ var t = doc.getElementById('gvTutSkip'); return root.classList.contains('i18n-pending') || !!(t && t.getClientRects().length); }
+var waited = false;
+function wait(){ if (busy()){ waited = true; setTimeout(wait, 250); } else if (waited){ waited = false; setTimeout(wait, 600); } else start(); }   /* 안내가 사라지는 움직임까지 끝난 뒤 */
+if (doc.readyState === 'complete') setTimeout(wait, 400); else window.addEventListener('load', function(){ setTimeout(wait, 400); });
+})();
+</script>
 <script src="assets/page-i18n.js?v=1.0"></script>
 <script src="assets/battle-ambience/battle-ambience.js?v=1.0" defer></script>
 <script src="assets/battle-ambience/ambience-ui.js?v=1.0" defer></script>
