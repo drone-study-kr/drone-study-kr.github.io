@@ -1,0 +1,752 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "우산노트 대항해시대 2~8장면 순차 공개 데이터",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "$schema",
+  "schemaVersion",
+  "name",
+  "created",
+  "source",
+  "timing",
+  "rules",
+  "scenes"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string",
+   "minLength": 1
+  },
+  "schemaVersion": {
+   "const": "1.0"
+  },
+  "name": {
+   "type": "string",
+   "minLength": 1
+  },
+  "created": {
+   "type": "string",
+   "minLength": 1
+  },
+  "source": {
+   "type": "object"
+  },
+  "timing": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "unit",
+    "min",
+    "max",
+    "curve",
+    "progressToPct"
+   ],
+   "properties": {
+    "unit": {
+     "const": "percent"
+    },
+    "min": {
+     "const": 0
+    },
+    "max": {
+     "const": 100
+    },
+    "curve": {
+     "const": "linear"
+    },
+    "progressToPct": {
+     "type": "string",
+     "minLength": 1
+    }
+   }
+  },
+  "rules": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "scenes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "sceneNo",
+     "sceneIndex",
+     "title",
+     "years",
+     "revealAllPct",
+     "expected",
+     "base",
+     "heldRegions",
+     "routes",
+     "lines",
+     "pins",
+     "territories",
+     "texts",
+     "legend",
+     "order"
+    ],
+    "properties": {
+     "sceneNo": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 8
+     },
+     "sceneIndex": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1
+     },
+     "years": {
+      "type": "string",
+      "minLength": 1
+     },
+     "revealAllPct": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+     },
+     "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "routes",
+       "lines",
+       "pins",
+       "territories"
+      ],
+      "properties": {
+       "routes": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "lines": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "pins": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "territories": {
+        "type": "integer",
+        "minimum": 0
+       }
+      }
+     },
+     "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "stateYear",
+       "regions",
+       "split1453",
+       "legendAdd"
+      ],
+      "properties": {
+       "stateYear": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "regions": {
+        "type": "object",
+        "additionalProperties": {
+         "enum": [
+          "por",
+          "spa",
+          "ott",
+          "ott2",
+          "buf",
+          "asia",
+          "native",
+          "brit"
+         ]
+        }
+       },
+       "split1453": {
+        "type": "object",
+        "additionalProperties": {
+         "enum": [
+          "por",
+          "spa",
+          "ott",
+          "ott2",
+          "buf",
+          "asia",
+          "native",
+          "brit"
+         ]
+        }
+       },
+       "legendAdd": {
+        "type": "array",
+        "items": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "minLength": 1
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "minItems": 0
+       }
+      }
+     },
+     "heldRegions": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "region",
+        "siteKey",
+        "annexedYear"
+       ],
+       "properties": {
+        "region": {
+         "type": "string",
+         "minLength": 1
+        },
+        "siteKey": {
+         "enum": [
+          "por",
+          "spa",
+          "ott",
+          "ott2",
+          "buf",
+          "asia",
+          "native",
+          "brit"
+         ]
+        },
+        "annexedYear": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      },
+      "minItems": 0
+     },
+     "routes": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "index",
+        "label",
+        "color",
+        "siteStage",
+        "from",
+        "to",
+        "startPct",
+        "endPct",
+        "reveal",
+        "labelStartPct"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^s[2-8]r[0-9]+$"
+        },
+        "index": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "label": {
+         "anyOf": [
+          {
+           "type": "string",
+           "minLength": 1
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "color": {
+         "enum": [
+          "por",
+          "spa",
+          "ott",
+          "asia",
+          "silver",
+          "crop",
+          "germ"
+         ]
+        },
+        "siteStage": {
+         "anyOf": [
+          {
+           "type": "integer",
+           "minimum": 0
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "from": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "to": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "startPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "endPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "reveal": {
+         "const": "draw"
+        },
+        "labelStartPct": {
+         "anyOf": [
+          {
+           "type": "number",
+           "minimum": 0,
+           "maximum": 100
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "keyframes": {
+         "type": "array",
+         "minItems": 2,
+         "items": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+           },
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "keyframes2D": {
+         "type": "array",
+         "minItems": 2,
+         "items": {
+          "type": "array",
+          "prefixItems": [
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+           },
+           {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+         }
+        },
+        "waypoints": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+           "pinId",
+           "lengthFraction",
+           "lengthFraction2D",
+           "pct"
+          ],
+          "properties": {
+           "pinId": {
+            "type": "string",
+            "minLength": 1
+           },
+           "lengthFraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "lengthFraction2D": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+           },
+           "pct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+           }
+          }
+         }
+        }
+       }
+      },
+      "minItems": 1
+     },
+     "lines": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "index",
+        "kind",
+        "label",
+        "siteStage",
+        "from",
+        "to",
+        "startPct",
+        "endPct",
+        "reveal",
+        "labelStartPct"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^s[2-8]f[0-9]+$"
+        },
+        "index": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "kind": {
+         "enum": [
+          "papal",
+          "tor",
+          "sar"
+         ]
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1
+        },
+        "siteStage": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "from": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "to": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "startPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "endPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "reveal": {
+         "const": "draw"
+        },
+        "labelStartPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      },
+      "minItems": 0
+     },
+     "pins": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "index",
+        "number",
+        "label",
+        "year",
+        "lonLat",
+        "startPct",
+        "endPct",
+        "detailStartPct",
+        "nextHintStartPct"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^s[2-8][a-g]$"
+        },
+        "index": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "number": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1
+        },
+        "year": {
+         "type": "string",
+         "minLength": 1
+        },
+        "lonLat": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         },
+         "minItems": 2,
+         "maxItems": 2
+        },
+        "startPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "endPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "detailStartPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "nextHintStartPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      },
+      "minItems": 1
+     },
+     "territories": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "id",
+        "region",
+        "layer",
+        "label",
+        "fromKey",
+        "toKey",
+        "year",
+        "startPct",
+        "endPct",
+        "reveal",
+        "note"
+       ],
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1
+        },
+        "region": {
+         "type": "string",
+         "minLength": 1
+        },
+        "layer": {
+         "enum": [
+          "site",
+          "split1453"
+         ]
+        },
+        "label": {
+         "type": "string",
+         "minLength": 1
+        },
+        "fromKey": {
+         "anyOf": [
+          {
+           "enum": [
+            "por",
+            "spa",
+            "ott",
+            "ott2",
+            "buf",
+            "asia",
+            "native",
+            "brit"
+           ]
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "toKey": {
+         "enum": [
+          "por",
+          "spa",
+          "ott",
+          "ott2",
+          "buf",
+          "asia",
+          "native",
+          "brit"
+         ]
+        },
+        "year": {
+         "type": "integer",
+         "minimum": 1400,
+         "maximum": 1700
+        },
+        "startPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "endPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        },
+        "reveal": {
+         "const": "fill"
+        },
+        "note": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      },
+      "minItems": 0
+     },
+     "texts": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "field",
+        "index",
+        "startPct"
+       ],
+       "properties": {
+        "field": {
+         "enum": [
+          "headline",
+          "lede",
+          "points",
+          "facts",
+          "exam",
+          "link",
+          "quote"
+         ]
+        },
+        "index": {
+         "anyOf": [
+          {
+           "type": "integer",
+           "minimum": 0
+          },
+          {
+           "type": "null"
+          }
+         ]
+        },
+        "startPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      },
+      "minItems": 0
+     },
+     "legend": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "field",
+        "index",
+        "key",
+        "startPct"
+       ],
+       "properties": {
+        "field": {
+         "const": "legend"
+        },
+        "index": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "key": {
+         "type": "string",
+         "minLength": 1
+        },
+        "startPct": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 100
+        }
+       }
+      },
+      "minItems": 0
+     },
+     "order": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "minItems": 1
+     }
+    }
+   },
+   "minItems": 7,
+   "maxItems": 7
+  }
+ }
+}

@@ -1,0 +1,22 @@
+/* 우산노트 · 대항해시대 2~8장면 순차 공개 바 (siege-1453 재생 바와 같은 자리·같은 모양) */
+#dgBar.utg-bar{ display:none; bottom:auto; top:8px; max-width:820px; grid-template-columns:auto minmax(0,1fr) auto; }
+html.dg-on #dgBar.utg-bar{ display:grid; }
+#dgBar .utg-q{ display:none; }
+#dgBar .utg-track{ height:22px; } #dgBar .utg-s{ top:8px; } #dgBar .utg-k{ top:3px; } #dgBar .utg-s u{ text-decoration:none; }
+#dgBar .dg-skip{ width:36px; height:36px; padding:0; display:grid; place-items:center; border:0; border-radius:50%; background:none; color:#c3bba8; }
+#dgBar .dg-skip svg{ position:static; inset:auto; width:20px; height:20px; margin:0; transform:none; opacity:1; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+#dgBar .utg-cap{ display:none; } #dgBar.dg-cap .utg-cap{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; min-height:0; }
+html.dg-nar #dgBar.utg-bar{ padding:7px 8px; gap:2px 8px; } html.dg-nar #dgBar .utg-top{ font-size:12px; gap:6px; }
+html.ux-fs #dgBar.utg-bar{ z-index:9340; top:max(12px,env(safe-area-inset-top)) !important; }
+html.ux-fs.dg-on:is(.ux-idle,.ux-idle3) #dgBar{ opacity:0; pointer-events:none; transition:opacity .4s ease; }
+html.dg-on #mapbox .eraTag{ opacity:0 !important; }
+html.dg-pre :is(#card .taphint,.fig figcaption span,#mvInfo .mv-prog){ visibility:hidden !important; }
+#map.dg-cut .terr{ transition:none !important; }
+/* 학습 모드: 지도 아래 */
+#dgBar.utg-bar.dg-out{ position:relative; left:auto; right:auto; top:auto !important; width:100%; box-sizing:border-box; max-width:none; margin:10px 0 4px; }
+@media (min-width:960px){ html:not(.ux-fs) .stage-col:has(> #dgBar.dg-out){ position:relative; } #dgBar.utg-bar.dg-out{ position:absolute; left:0; right:0; top:calc(100% + 10px) !important; margin:0; } html.dg-on.mv-sc:not(.ux-fs) .foot{ position:relative; top:76px; } }
+html.dg-on .stage-col:has(> #dgBar.dg-out){ height:auto; }
+/* 출처 */
+.foot.foot:has(.foot-src){ flex-wrap:wrap !important; } html .foot.foot > .foot-src.foot-src{ flex:0 0 100% !important; white-space:normal !important; order:9; margin-top:2px; font-size:11px; font-weight:500; line-height:1.4; text-align:center; white-space:normal; } .foot .foot-src a{ color:inherit; }
+.wm .wm-src{ position:absolute; right:0; top:100%; margin-top:2px; font-size:9.5px; font-weight:500; line-height:1.2; letter-spacing:0; white-space:nowrap; }
+@media (prefers-reduced-motion:reduce){ #dgBar{ transition:none !important; } }

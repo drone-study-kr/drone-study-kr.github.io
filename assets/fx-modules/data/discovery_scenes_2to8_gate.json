@@ -1,0 +1,3663 @@
+{
+ "$schema": "./discovery_scenes_2to8_gate.schema.json",
+ "schemaVersion": "1.0",
+ "name": "discovery_scenes_2to8_gate",
+ "created": "2026-12-30",
+ "source": {
+  "page": "exploration-map.html",
+  "data": "DATA.scenes",
+  "build": "usannote_1453_scene1_v1.1",
+  "bordersFile": "ottoman_1453_borders.geojson"
+ },
+ "timing": {
+  "unit": "percent",
+  "min": 0,
+  "max": 100,
+  "curve": "linear",
+  "progressToPct": "pct = progress * 100"
+ },
+ "rules": {
+  "hidden": "pct < startPct 이면 그리지 않음(DOM 의 이름표와 접근성 이름도 숨김)",
+  "active": "startPct <= pct < endPct 이면 k = (pct - startPct) / (endPct - startPct) 만큼 진행. 항로와 선은 길이 k 까지 그리고, 핀은 투명도 k, 영토는 fromKey 색에서 toKey 색으로 k 만큼 섞음",
+  "shown": "pct >= endPct 이면 완전히 공개. 되감으면 같은 규칙으로 다시 숨김",
+  "keyframes": "keyframes [[pct, 길이 비율], ...] 가 있는 항로는 이 값을 이어 길이를 정함(핀에서 잠시 멈춤). 3D 는 keyframes, 태평양 일부가 잘리는 2D 지도는 keyframes2D 를 씀. 지원하지 않으면 startPct~endPct 를 일정한 속도로 그려도 핀이 배보다 먼저 나오지 않음",
+  "label": "항로와 선의 이름표는 labelStartPct 부터 표시",
+  "pinDetail": "핀 설명(exam)은 detailStartPct 부터, 이어지는 이야기(link)는 nextHintStartPct 부터 표시",
+  "texts": "field 와 index 가 가리키는 장면 글은 startPct 부터 표시. 그전에는 장면 제목과 최근 공개된 핀의 exam 만 사용",
+  "territory": "0% 화면은 base.regions 로 칠함. 분할 도형을 쓰면 Greece 와 Turkey 대신 base.split1453 을 칠하고, 쓰지 않으면 layer 가 split1453 인 항목은 건너뜀",
+  "held": "heldRegions 는 그 장면 시대에 아직 오스만령이 아니므로 100%에서도 칠하지 않음. 기존 화면을 유지하려면 siteKey 로 칠함"
+ },
+ "scenes": [
+  {
+   "sceneNo": 2,
+   "sceneIndex": 1,
+   "title": "포르투갈의 대서양 진출 — 엔히크(엔리케)와 디아스",
+   "years": "1415~1488년",
+   "revealAllPct": 97,
+   "expected": {
+    "routes": 1,
+    "lines": 0,
+    "pins": 5,
+    "territories": 15
+   },
+   "base": {
+    "stateYear": 1453,
+    "regions": {
+     "Portugal": "por",
+     "Spain": "spa",
+     "Turkey": "ott",
+     "Greece": "ott",
+     "Bulgaria": "ott",
+     "North Macedonia": "ott",
+     "Serbia": "buf",
+     "Bosnia and Herz.": "buf",
+     "Montenegro": "buf",
+     "Albania": "buf",
+     "Kosovo": "buf",
+     "China": "asia",
+     "India": "asia",
+     "Indonesia": "asia",
+     "Malaysia": "asia",
+     "Sri Lanka": "asia",
+     "Bangladesh": "asia",
+     "Thailand": "asia",
+     "Vietnam": "asia",
+     "Myanmar": "asia",
+     "Cambodia": "asia",
+     "Laos": "asia",
+     "Philippines": "asia",
+     "Brunei": "asia",
+     "Timor-Leste": "asia"
+    },
+    "split1453": {
+     "ott1453_thessaly_macedonia_epirus": "ott",
+     "ott1453_morea": "buf",
+     "ott1453_athens": "buf",
+     "ott1453_euboea": "buf",
+     "ott1453_crete": "buf",
+     "ott1453_venetian_messenia": "buf",
+     "ott1453_venetian_argolid": "buf",
+     "ott1453_north_aegean": "buf",
+     "ott1453_lesbos": "buf",
+     "ott1453_chios": "buf",
+     "ott1453_samos_ikaria": "buf",
+     "ott1453_cyclades": "buf",
+     "ott1453_rhodes_kos": "buf",
+     "ott1453_karpathos": "buf",
+     "ott1453_sporades": "buf",
+     "ott1453_kythira": "buf",
+     "ott1453_ionian_tocco": "buf",
+     "ott1453_corfu": "buf",
+     "ott1453_anatolia_core": "ott",
+     "ott1453_thrace": "ott",
+     "ott1453_trebizond": "buf",
+     "ott1453_karaman": "buf",
+     "ott1453_alaiye": "buf",
+     "ott1453_candar": "buf",
+     "ott1453_aqqoyunlu": "buf",
+     "ott1453_qaraqoyunlu_erzurum": "buf",
+     "ott1453_qaraqoyunlu_van": "buf",
+     "ott1453_samtskhe": "buf",
+     "ott1453_dulkadir": "buf",
+     "ott1453_ramadan": "buf",
+     "ott1453_mamluk": "buf"
+    },
+    "legendAdd": [
+     [
+      "buf",
+      "오스만 조공·미병합 지역"
+     ]
+    ]
+   },
+   "heldRegions": [
+    {
+     "region": "Syria",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Lebanon",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Israel",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Palestine",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Jordan",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Iraq",
+     "siteKey": "ott2",
+     "annexedYear": 1534
+    },
+    {
+     "region": "Egypt",
+     "siteKey": "ott2",
+     "annexedYear": 1517
+    },
+    {
+     "region": "Libya",
+     "siteKey": "ott2",
+     "annexedYear": 1551
+    },
+    {
+     "region": "Tunisia",
+     "siteKey": "ott2",
+     "annexedYear": 1574
+    },
+    {
+     "region": "Algeria",
+     "siteKey": "ott2",
+     "annexedYear": 1529
+    }
+   ],
+   "routes": [
+    {
+     "id": "s2r1",
+     "index": 0,
+     "label": "디아스 항로 1487~88",
+     "color": "por",
+     "siteStage": 4,
+     "from": [
+      -9.55,
+      38.6
+     ],
+     "to": [
+      17.5,
+      -33.8
+     ],
+     "startPct": 52,
+     "endPct": 88,
+     "reveal": "draw",
+     "labelStartPct": 88
+    }
+   ],
+   "lines": [],
+   "pins": [
+    {
+     "id": "s2a",
+     "index": 0,
+     "number": 1,
+     "label": "세우타 1415",
+     "year": "1415",
+     "lonLat": [
+      -5.32,
+      35.89
+     ],
+     "startPct": 6.0,
+     "endPct": 9.0,
+     "detailStartPct": 9.0,
+     "nextHintStartPct": 21.0
+    },
+    {
+     "id": "s2b",
+     "index": 1,
+     "number": 2,
+     "label": "보자도르곶 1434",
+     "year": "1434",
+     "lonLat": [
+      -14.5,
+      26.1
+     ],
+     "startPct": 18.0,
+     "endPct": 21.0,
+     "detailStartPct": 21.0,
+     "nextHintStartPct": 33.0
+    },
+    {
+     "id": "s2c",
+     "index": 2,
+     "number": 3,
+     "label": "라고스 1444",
+     "year": "1444",
+     "lonLat": [
+      -8.67,
+      37.1
+     ],
+     "startPct": 30.0,
+     "endPct": 33.0,
+     "detailStartPct": 33.0,
+     "nextHintStartPct": 47.0
+    },
+    {
+     "id": "s2d",
+     "index": 3,
+     "number": 4,
+     "label": "엘미나·콩고 1482",
+     "year": "1482",
+     "lonLat": [
+      -1.35,
+      5.1
+     ],
+     "startPct": 44.0,
+     "endPct": 47.0,
+     "detailStartPct": 47.0,
+     "nextHintStartPct": 91.0
+    },
+    {
+     "id": "s2e",
+     "index": 4,
+     "number": 5,
+     "label": "희망봉 1488",
+     "year": "1488",
+     "lonLat": [
+      20.0,
+      -34.3
+     ],
+     "startPct": 88.0,
+     "endPct": 91.0,
+     "detailStartPct": 91.0,
+     "nextHintStartPct": 97
+    }
+   ],
+   "territories": [
+    {
+     "id": "s2t_kosovo",
+     "region": "Kosovo",
+     "layer": "site",
+     "label": "코소보",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1455,
+     "startPct": 33.8,
+     "endPct": 35.8,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_ott1453_north_aegean",
+     "region": "ott1453_north_aegean",
+     "layer": "split1453",
+     "label": "북에게해 섬 (타소스·림노스·사모트라키·임로스)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1456,
+     "startPct": 34.1,
+     "endPct": 36.1,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_ott1453_athens",
+     "region": "ott1453_athens",
+     "layer": "split1453",
+     "label": "아테네 공국 (아티카·보이오티아)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1458,
+     "startPct": 34.9,
+     "endPct": 36.9,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_serbia",
+     "region": "Serbia",
+     "layer": "site",
+     "label": "세르비아",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1459,
+     "startPct": 35.3,
+     "endPct": 37.3,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_ott1453_morea",
+     "region": "ott1453_morea",
+     "layer": "split1453",
+     "label": "모레아 공국",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1460,
+     "startPct": 35.7,
+     "endPct": 37.7,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_ott1453_candar",
+     "region": "ott1453_candar",
+     "layer": "split1453",
+     "label": "잔다르 공국 (카스타모누·시노프)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1461,
+     "startPct": 36.0,
+     "endPct": 38.0,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_ott1453_trebizond",
+     "region": "ott1453_trebizond",
+     "layer": "split1453",
+     "label": "트레비존드 제국",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1461,
+     "startPct": 36.0,
+     "endPct": 38.0,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_ott1453_lesbos",
+     "region": "ott1453_lesbos",
+     "layer": "split1453",
+     "label": "레스보스",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1462,
+     "startPct": 36.4,
+     "endPct": 38.4,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_bosnia_and_herz",
+     "region": "Bosnia and Herz.",
+     "layer": "site",
+     "label": "보스니아",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1463,
+     "startPct": 36.8,
+     "endPct": 38.8,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_ott1453_euboea",
+     "region": "ott1453_euboea",
+     "layer": "split1453",
+     "label": "에비아 (네그로폰테)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1470,
+     "startPct": 39.4,
+     "endPct": 41.4,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_ott1453_alaiye",
+     "region": "ott1453_alaiye",
+     "layer": "split1453",
+     "label": "알라이예 (알라니아)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1471,
+     "startPct": 39.8,
+     "endPct": 41.8,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_ott1453_karaman",
+     "region": "ott1453_karaman",
+     "layer": "split1453",
+     "label": "카라만 공국",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1474,
+     "startPct": 41.0,
+     "endPct": 43.0,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_albania",
+     "region": "Albania",
+     "layer": "site",
+     "label": "알바니아",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1479,
+     "startPct": 42.9,
+     "endPct": 44.9,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_ott1453_ionian_tocco",
+     "region": "ott1453_ionian_tocco",
+     "layer": "split1453",
+     "label": "케팔로니아·자킨토스·레프카다·이타카",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1479,
+     "startPct": 42.9,
+     "endPct": 44.9,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s2t_ott1453_samos_ikaria",
+     "region": "ott1453_samos_ikaria",
+     "layer": "split1453",
+     "label": "사모스·이카리아",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1479,
+     "startPct": 42.9,
+     "endPct": 44.9,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    }
+   ],
+   "texts": [
+    {
+     "field": "points",
+     "index": 0,
+     "startPct": 33.0
+    },
+    {
+     "field": "points",
+     "index": 1,
+     "startPct": 47.0
+    },
+    {
+     "field": "points",
+     "index": 2,
+     "startPct": 91.0
+    },
+    {
+     "field": "points",
+     "index": 3,
+     "startPct": 52.0
+    },
+    {
+     "field": "facts",
+     "index": 0,
+     "startPct": 33.0
+    },
+    {
+     "field": "facts",
+     "index": 1,
+     "startPct": 33.0
+    },
+    {
+     "field": "facts",
+     "index": 2,
+     "startPct": 91.0
+    },
+    {
+     "field": "headline",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "lede",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "exam",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "link",
+     "index": null,
+     "startPct": 97
+    }
+   ],
+   "legend": [
+    {
+     "field": "legend",
+     "index": 0,
+     "key": "por",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 1,
+     "key": "spa",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 2,
+     "key": "ott",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 3,
+     "key": "asia",
+     "startPct": 0
+    }
+   ],
+   "order": [
+    "s2a",
+    "s2b",
+    "s2c",
+    "s2d",
+    "s2r1",
+    "s2e"
+   ]
+  },
+  {
+   "sceneNo": 3,
+   "sceneIndex": 2,
+   "title": "1492년, 콜럼버스의 첫 대서양 횡단",
+   "years": "1492~1493년",
+   "revealAllPct": 97,
+   "expected": {
+    "routes": 6,
+    "lines": 0,
+    "pins": 7,
+    "territories": 6
+   },
+   "base": {
+    "stateYear": 1492,
+    "regions": {
+     "Portugal": "por",
+     "Spain": "spa",
+     "Turkey": "ott",
+     "Greece": "ott",
+     "Bulgaria": "ott",
+     "North Macedonia": "ott",
+     "Serbia": "ott",
+     "Bosnia and Herz.": "ott",
+     "Montenegro": "buf",
+     "Albania": "ott",
+     "Kosovo": "ott",
+     "China": "asia",
+     "India": "asia",
+     "Indonesia": "asia",
+     "Malaysia": "asia",
+     "Sri Lanka": "asia",
+     "Bangladesh": "asia",
+     "Thailand": "asia",
+     "Vietnam": "asia",
+     "Myanmar": "asia",
+     "Cambodia": "asia",
+     "Laos": "asia",
+     "Philippines": "asia",
+     "Brunei": "asia",
+     "Timor-Leste": "asia"
+    },
+    "split1453": {
+     "ott1453_thessaly_macedonia_epirus": "ott",
+     "ott1453_morea": "ott",
+     "ott1453_athens": "ott",
+     "ott1453_euboea": "ott",
+     "ott1453_crete": "buf",
+     "ott1453_venetian_messenia": "buf",
+     "ott1453_venetian_argolid": "buf",
+     "ott1453_north_aegean": "ott",
+     "ott1453_lesbos": "ott",
+     "ott1453_chios": "buf",
+     "ott1453_samos_ikaria": "ott",
+     "ott1453_cyclades": "buf",
+     "ott1453_rhodes_kos": "buf",
+     "ott1453_karpathos": "buf",
+     "ott1453_sporades": "buf",
+     "ott1453_kythira": "buf",
+     "ott1453_ionian_tocco": "ott",
+     "ott1453_corfu": "buf",
+     "ott1453_anatolia_core": "ott",
+     "ott1453_thrace": "ott",
+     "ott1453_trebizond": "ott",
+     "ott1453_karaman": "ott",
+     "ott1453_alaiye": "ott",
+     "ott1453_candar": "ott",
+     "ott1453_aqqoyunlu": "buf",
+     "ott1453_qaraqoyunlu_erzurum": "buf",
+     "ott1453_qaraqoyunlu_van": "buf",
+     "ott1453_samtskhe": "buf",
+     "ott1453_dulkadir": "buf",
+     "ott1453_ramadan": "buf",
+     "ott1453_mamluk": "buf"
+    },
+    "legendAdd": [
+     [
+      "buf",
+      "오스만 조공·미병합 지역"
+     ]
+    ]
+   },
+   "heldRegions": [
+    {
+     "region": "Syria",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Lebanon",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Israel",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Palestine",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Jordan",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Iraq",
+     "siteKey": "ott2",
+     "annexedYear": 1534
+    },
+    {
+     "region": "Egypt",
+     "siteKey": "ott2",
+     "annexedYear": 1517
+    },
+    {
+     "region": "Libya",
+     "siteKey": "ott2",
+     "annexedYear": 1551
+    },
+    {
+     "region": "Tunisia",
+     "siteKey": "ott2",
+     "annexedYear": 1574
+    },
+    {
+     "region": "Algeria",
+     "siteKey": "ott2",
+     "annexedYear": 1529
+    }
+   ],
+   "routes": [
+    {
+     "id": "s3r1",
+     "index": 0,
+     "label": null,
+     "color": "spa",
+     "siteStage": 1,
+     "from": [
+      -6.9,
+      37.15
+     ],
+     "to": [
+      -17.1,
+      28.1
+     ],
+     "startPct": 6,
+     "endPct": 16,
+     "reveal": "draw",
+     "labelStartPct": null
+    },
+    {
+     "id": "s3r2",
+     "index": 1,
+     "label": null,
+     "color": "spa",
+     "siteStage": 2,
+     "from": [
+      -17.1,
+      28.1
+     ],
+     "to": [
+      -74.5,
+      24.05
+     ],
+     "startPct": 19,
+     "endPct": 42,
+     "reveal": "draw",
+     "labelStartPct": null
+    },
+    {
+     "id": "s3r3",
+     "index": 2,
+     "label": null,
+     "color": "spa",
+     "siteStage": 3,
+     "from": [
+      -74.5,
+      24.05
+     ],
+     "to": [
+      -72.2,
+      19.8
+     ],
+     "startPct": 46,
+     "endPct": 56,
+     "reveal": "draw",
+     "labelStartPct": null
+    },
+    {
+     "id": "s3r4",
+     "index": 3,
+     "label": null,
+     "color": "spa",
+     "siteStage": 4,
+     "from": [
+      -72.2,
+      19.8
+     ],
+     "to": [
+      -25.1,
+      36.97
+     ],
+     "startPct": 62,
+     "endPct": 78,
+     "reveal": "draw",
+     "labelStartPct": null
+    },
+    {
+     "id": "s3r5",
+     "index": 4,
+     "label": null,
+     "color": "spa",
+     "siteStage": 5,
+     "from": [
+      -25.1,
+      36.97
+     ],
+     "to": [
+      -9.35,
+      38.65
+     ],
+     "startPct": 81,
+     "endPct": 87,
+     "reveal": "draw",
+     "labelStartPct": null
+    },
+    {
+     "id": "s3r6",
+     "index": 5,
+     "label": null,
+     "color": "spa",
+     "siteStage": 6,
+     "from": [
+      -9.35,
+      38.65
+     ],
+     "to": [
+      -6.9,
+      37.15
+     ],
+     "startPct": 90,
+     "endPct": 94,
+     "reveal": "draw",
+     "labelStartPct": null
+    }
+   ],
+   "lines": [],
+   "pins": [
+    {
+     "id": "s3a",
+     "index": 0,
+     "number": 1,
+     "label": "팔로스 1492.8.3",
+     "year": "1492",
+     "lonLat": [
+      -6.9,
+      37.15
+     ],
+     "startPct": 3.0,
+     "endPct": 6.0,
+     "detailStartPct": 6.0,
+     "nextHintStartPct": 19.0
+    },
+    {
+     "id": "s3b",
+     "index": 1,
+     "number": 2,
+     "label": "라 고메라 9.6",
+     "year": "1492",
+     "lonLat": [
+      -17.1,
+      28.1
+     ],
+     "startPct": 16.0,
+     "endPct": 19.0,
+     "detailStartPct": 45,
+     "nextHintStartPct": 45.0
+    },
+    {
+     "id": "s3c",
+     "index": 2,
+     "number": 3,
+     "label": "과나하니 1492.10.12",
+     "year": "1492",
+     "lonLat": [
+      -74.5,
+      24.05
+     ],
+     "startPct": 42.0,
+     "endPct": 45.0,
+     "detailStartPct": 45.0,
+     "nextHintStartPct": 59.0
+    },
+    {
+     "id": "s3d",
+     "index": 3,
+     "number": 4,
+     "label": "라 나비다드 1492.12",
+     "year": "1492",
+     "lonLat": [
+      -72.2,
+      19.75
+     ],
+     "startPct": 56.0,
+     "endPct": 59.0,
+     "detailStartPct": 59.0,
+     "nextHintStartPct": 81.0
+    },
+    {
+     "id": "s3e",
+     "index": 4,
+     "number": 5,
+     "label": "아조레스 1493.2",
+     "year": "1493",
+     "lonLat": [
+      -25.1,
+      36.97
+     ],
+     "startPct": 78.0,
+     "endPct": 81.0,
+     "detailStartPct": 81.0,
+     "nextHintStartPct": 90.0
+    },
+    {
+     "id": "s3f",
+     "index": 5,
+     "number": 6,
+     "label": "리스본 3.4",
+     "year": "1493",
+     "lonLat": [
+      -9.35,
+      38.65
+     ],
+     "startPct": 87.0,
+     "endPct": 90.0,
+     "detailStartPct": 90.0,
+     "nextHintStartPct": 97.0
+    },
+    {
+     "id": "s3g",
+     "index": 6,
+     "number": 7,
+     "label": "팔로스 1493.3.15",
+     "year": "1493",
+     "lonLat": [
+      -6.9,
+      37.15
+     ],
+     "startPct": 94.0,
+     "endPct": 97.0,
+     "detailStartPct": 97.0,
+     "nextHintStartPct": 97
+    }
+   ],
+   "territories": [
+    {
+     "id": "s3t_bahamas",
+     "region": "Bahamas",
+     "layer": "site",
+     "label": "바하마",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1492,
+     "startPct": 45.0,
+     "endPct": 46.5,
+     "reveal": "fill",
+     "note": "10.12 과나하니 상륙 뒤"
+    },
+    {
+     "id": "s3t_cuba",
+     "region": "Cuba",
+     "layer": "site",
+     "label": "쿠바",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1492,
+     "startPct": 51.0,
+     "endPct": 52.5,
+     "reveal": "fill",
+     "note": "10.28 도달"
+    },
+    {
+     "id": "s3t_dominican_rep",
+     "region": "Dominican Rep.",
+     "layer": "site",
+     "label": "도미니카공화국",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1492,
+     "startPct": 59.0,
+     "endPct": 60.5,
+     "reveal": "fill",
+     "note": "히스파니올라섬 동쪽"
+    },
+    {
+     "id": "s3t_haiti",
+     "region": "Haiti",
+     "layer": "site",
+     "label": "아이티",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1492,
+     "startPct": 59.0,
+     "endPct": 60.5,
+     "reveal": "fill",
+     "note": "12.25 라 나비다드 요새"
+    },
+    {
+     "id": "s3t_puerto_rico",
+     "region": "Puerto Rico",
+     "layer": "site",
+     "label": "푸에르토리코",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1493,
+     "startPct": 95.0,
+     "endPct": 96.5,
+     "reveal": "fill",
+     "note": "2차 항해 때 도달. 1차 항해가 끝난 뒤 마지막에 공개"
+    },
+    {
+     "id": "s3t_jamaica",
+     "region": "Jamaica",
+     "layer": "site",
+     "label": "자메이카",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1494,
+     "startPct": 95.5,
+     "endPct": 97.0,
+     "reveal": "fill",
+     "note": "2차 항해 때 도달. 1차 항해가 끝난 뒤 마지막에 공개"
+    }
+   ],
+   "texts": [
+    {
+     "field": "points",
+     "index": 0,
+     "startPct": 18.0
+    },
+    {
+     "field": "points",
+     "index": 1,
+     "startPct": 45.0
+    },
+    {
+     "field": "points",
+     "index": 2,
+     "startPct": 59.0
+    },
+    {
+     "field": "points",
+     "index": 3,
+     "startPct": 97.0
+    },
+    {
+     "field": "facts",
+     "index": 0,
+     "startPct": 97.0
+    },
+    {
+     "field": "facts",
+     "index": 1,
+     "startPct": 45.0
+    },
+    {
+     "field": "facts",
+     "index": 2,
+     "startPct": 45.0
+    },
+    {
+     "field": "headline",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "lede",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "exam",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "link",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "quote",
+     "index": null,
+     "startPct": 97
+    }
+   ],
+   "legend": [
+    {
+     "field": "legend",
+     "index": 0,
+     "key": "spa",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 1,
+     "key": "por",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 2,
+     "key": "ott",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 3,
+     "key": "asia",
+     "startPct": 0
+    }
+   ],
+   "order": [
+    "s3a",
+    "s3r1",
+    "s3b",
+    "s3r2",
+    "s3c",
+    "s3t_bahamas",
+    "s3r3",
+    "s3t_cuba",
+    "s3d",
+    "s3t_dominican_rep",
+    "s3t_haiti",
+    "s3r4",
+    "s3e",
+    "s3r5",
+    "s3f",
+    "s3r6",
+    "s3g",
+    "s3t_puerto_rico",
+    "s3t_jamaica"
+   ]
+  },
+  {
+   "sceneNo": 4,
+   "sceneIndex": 3,
+   "title": "1494 토르데시야스 조약 — 스페인·포르투갈의 세계 분할",
+   "years": "1493~1529년",
+   "revealAllPct": 97,
+   "expected": {
+    "routes": 1,
+    "lines": 3,
+    "pins": 5,
+    "territories": 16
+   },
+   "base": {
+    "stateYear": 1493,
+    "regions": {
+     "Portugal": "por",
+     "Spain": "spa",
+     "Turkey": "ott",
+     "Greece": "ott",
+     "Bulgaria": "ott",
+     "North Macedonia": "ott",
+     "Serbia": "ott",
+     "Bosnia and Herz.": "ott",
+     "Montenegro": "buf",
+     "Albania": "ott",
+     "Kosovo": "ott",
+     "China": "asia",
+     "India": "asia",
+     "Indonesia": "asia",
+     "Malaysia": "asia",
+     "Sri Lanka": "asia",
+     "Bangladesh": "asia",
+     "Thailand": "asia",
+     "Vietnam": "asia",
+     "Myanmar": "asia",
+     "Cambodia": "asia",
+     "Laos": "asia",
+     "Philippines": "asia",
+     "Brunei": "asia",
+     "Timor-Leste": "asia"
+    },
+    "split1453": {
+     "ott1453_thessaly_macedonia_epirus": "ott",
+     "ott1453_morea": "ott",
+     "ott1453_athens": "ott",
+     "ott1453_euboea": "ott",
+     "ott1453_crete": "buf",
+     "ott1453_venetian_messenia": "buf",
+     "ott1453_venetian_argolid": "buf",
+     "ott1453_north_aegean": "ott",
+     "ott1453_lesbos": "ott",
+     "ott1453_chios": "buf",
+     "ott1453_samos_ikaria": "ott",
+     "ott1453_cyclades": "buf",
+     "ott1453_rhodes_kos": "buf",
+     "ott1453_karpathos": "buf",
+     "ott1453_sporades": "buf",
+     "ott1453_kythira": "buf",
+     "ott1453_ionian_tocco": "ott",
+     "ott1453_corfu": "buf",
+     "ott1453_anatolia_core": "ott",
+     "ott1453_thrace": "ott",
+     "ott1453_trebizond": "ott",
+     "ott1453_karaman": "ott",
+     "ott1453_alaiye": "ott",
+     "ott1453_candar": "ott",
+     "ott1453_aqqoyunlu": "buf",
+     "ott1453_qaraqoyunlu_erzurum": "buf",
+     "ott1453_qaraqoyunlu_van": "buf",
+     "ott1453_samtskhe": "buf",
+     "ott1453_dulkadir": "buf",
+     "ott1453_ramadan": "buf",
+     "ott1453_mamluk": "buf"
+    },
+    "legendAdd": [
+     [
+      "buf",
+      "오스만 조공·미병합 지역"
+     ]
+    ]
+   },
+   "heldRegions": [
+    {
+     "region": "Iraq",
+     "siteKey": "ott2",
+     "annexedYear": 1534
+    },
+    {
+     "region": "Libya",
+     "siteKey": "ott2",
+     "annexedYear": 1551
+    },
+    {
+     "region": "Tunisia",
+     "siteKey": "ott2",
+     "annexedYear": 1574
+    }
+   ],
+   "routes": [
+    {
+     "id": "s4r1",
+     "index": 0,
+     "label": "카브랄 1500",
+     "color": "por",
+     "siteStage": 2,
+     "from": [
+      -9.6,
+      38.3
+     ],
+     "to": [
+      -38.75,
+      -16.3
+     ],
+     "startPct": 38,
+     "endPct": 54,
+     "reveal": "draw",
+     "labelStartPct": 54
+    }
+   ],
+   "lines": [
+    {
+     "id": "s4f1",
+     "index": 0,
+     "kind": "tor",
+     "label": "1494 토르데시야스 선",
+     "siteStage": 1,
+     "from": [
+      -46.6,
+      59
+     ],
+     "to": [
+      -46.6,
+      -50
+     ],
+     "startPct": 24,
+     "endPct": 34,
+     "reveal": "draw",
+     "labelStartPct": 34
+    },
+    {
+     "id": "s4f2",
+     "index": 1,
+     "kind": "papal",
+     "label": "교황 칙서 1493",
+     "siteStage": 0,
+     "from": [
+      -31.5,
+      59
+     ],
+     "to": [
+      -31.5,
+      -50
+     ],
+     "startPct": 8,
+     "endPct": 15,
+     "reveal": "draw",
+     "labelStartPct": 15
+    },
+    {
+     "id": "s4f3",
+     "index": 2,
+     "kind": "sar",
+     "label": "1529 사라고사 선",
+     "siteStage": 4,
+     "from": [
+      134.4,
+      59
+     ],
+     "to": [
+      134.4,
+      -50
+     ],
+     "startPct": 80,
+     "endPct": 90,
+     "reveal": "draw",
+     "labelStartPct": 90
+    }
+   ],
+   "pins": [
+    {
+     "id": "s4a",
+     "index": 0,
+     "number": 1,
+     "label": "바티칸 1493",
+     "year": "1493",
+     "lonLat": [
+      12.45,
+      41.9
+     ],
+     "startPct": 4.0,
+     "endPct": 7.0,
+     "detailStartPct": 7.0,
+     "nextHintStartPct": 23.0
+    },
+    {
+     "id": "s4b",
+     "index": 1,
+     "number": 2,
+     "label": "토르데시야스 1494",
+     "year": "1494",
+     "lonLat": [
+      -5.0,
+      41.5
+     ],
+     "startPct": 20.0,
+     "endPct": 23.0,
+     "detailStartPct": 34,
+     "nextHintStartPct": 57.0
+    },
+    {
+     "id": "s4c",
+     "index": 2,
+     "number": 3,
+     "label": "브라질 1500",
+     "year": "1500",
+     "lonLat": [
+      -39.0,
+      -16.0
+     ],
+     "startPct": 54.0,
+     "endPct": 57.0,
+     "detailStartPct": 62,
+     "nextHintStartPct": 69.0
+    },
+    {
+     "id": "s4d",
+     "index": 3,
+     "number": 4,
+     "label": "카보베르데 1494",
+     "year": "1494",
+     "lonLat": [
+      -23.6,
+      15.1
+     ],
+     "startPct": 66.0,
+     "endPct": 69.0,
+     "detailStartPct": 69.0,
+     "nextHintStartPct": 79.0
+    },
+    {
+     "id": "s4e",
+     "index": 4,
+     "number": 5,
+     "label": "사라고사 조약 1529",
+     "year": "1529",
+     "lonLat": [
+      127.4,
+      0.7
+     ],
+     "startPct": 76.0,
+     "endPct": 79.0,
+     "detailStartPct": 90,
+     "nextHintStartPct": 97
+    }
+   ],
+   "territories": [
+    {
+     "id": "s4t_montenegro",
+     "region": "Montenegro",
+     "layer": "site",
+     "label": "몬테네그로",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1499,
+     "startPct": 48.3,
+     "endPct": 50.3,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s4t_ott1453_venetian_messenia",
+     "region": "ott1453_venetian_messenia",
+     "layer": "split1453",
+     "label": "모돈·코론 (베네치아령)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1500,
+     "startPct": 54.0,
+     "endPct": 56.0,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s4t_brazil_east",
+     "region": "brazil_east",
+     "layer": "site",
+     "label": "브라질 동부",
+     "fromKey": null,
+     "toKey": "por",
+     "year": 1500,
+     "startPct": 57.0,
+     "endPct": 62.0,
+     "reveal": "fill",
+     "note": "카브랄 도달 뒤"
+    },
+    {
+     "id": "s4t_israel",
+     "region": "Israel",
+     "layer": "site",
+     "label": "이스라엘",
+     "fromKey": null,
+     "toKey": "ott2",
+     "year": 1516,
+     "startPct": 66.1,
+     "endPct": 68.1,
+     "reveal": "fill",
+     "note": "오스만 편입"
+    },
+    {
+     "id": "s4t_jordan",
+     "region": "Jordan",
+     "layer": "site",
+     "label": "요르단",
+     "fromKey": null,
+     "toKey": "ott2",
+     "year": 1516,
+     "startPct": 66.1,
+     "endPct": 68.1,
+     "reveal": "fill",
+     "note": "오스만 편입"
+    },
+    {
+     "id": "s4t_lebanon",
+     "region": "Lebanon",
+     "layer": "site",
+     "label": "레바논",
+     "fromKey": null,
+     "toKey": "ott2",
+     "year": 1516,
+     "startPct": 66.1,
+     "endPct": 68.1,
+     "reveal": "fill",
+     "note": "오스만 편입"
+    },
+    {
+     "id": "s4t_palestine",
+     "region": "Palestine",
+     "layer": "site",
+     "label": "팔레스타인",
+     "fromKey": null,
+     "toKey": "ott2",
+     "year": 1516,
+     "startPct": 66.1,
+     "endPct": 68.1,
+     "reveal": "fill",
+     "note": "오스만 편입"
+    },
+    {
+     "id": "s4t_syria",
+     "region": "Syria",
+     "layer": "site",
+     "label": "시리아",
+     "fromKey": null,
+     "toKey": "ott2",
+     "year": 1516,
+     "startPct": 66.1,
+     "endPct": 68.1,
+     "reveal": "fill",
+     "note": "오스만 편입"
+    },
+    {
+     "id": "s4t_ott1453_mamluk",
+     "region": "ott1453_mamluk",
+     "layer": "split1453",
+     "label": "맘루크령 (말라티아·디브리이·안테프·안타키아)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1516,
+     "startPct": 66.1,
+     "endPct": 68.1,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s4t_egypt",
+     "region": "Egypt",
+     "layer": "site",
+     "label": "이집트",
+     "fromKey": null,
+     "toKey": "ott2",
+     "year": 1517,
+     "startPct": 66.9,
+     "endPct": 68.9,
+     "reveal": "fill",
+     "note": "오스만 편입"
+    },
+    {
+     "id": "s4t_ott1453_aqqoyunlu",
+     "region": "ott1453_aqqoyunlu",
+     "layer": "split1453",
+     "label": "백양 왕조 (디야르바크르·마르딘)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1517,
+     "startPct": 66.9,
+     "endPct": 68.9,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s4t_ott1453_ramadan",
+     "region": "ott1453_ramadan",
+     "layer": "split1453",
+     "label": "라마단 공국 (아다나·킬리키아)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1517,
+     "startPct": 66.9,
+     "endPct": 68.9,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s4t_ott1453_qaraqoyunlu_erzurum",
+     "region": "ott1453_qaraqoyunlu_erzurum",
+     "layer": "split1453",
+     "label": "흑양 왕조 서부 (에르진잔·에르주룸)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1519,
+     "startPct": 68.4,
+     "endPct": 70.4,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s4t_ott1453_dulkadir",
+     "region": "ott1453_dulkadir",
+     "layer": "split1453",
+     "label": "둘카디르 공국 (마라쉬·엘비스탄)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1522,
+     "startPct": 70.7,
+     "endPct": 72.7,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s4t_ott1453_rhodes_kos",
+     "region": "ott1453_rhodes_kos",
+     "layer": "split1453",
+     "label": "로도스·코스·칼림노스·시미",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1522,
+     "startPct": 70.7,
+     "endPct": 72.7,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s4t_algeria",
+     "region": "Algeria",
+     "layer": "site",
+     "label": "알제리",
+     "fromKey": null,
+     "toKey": "ott2",
+     "year": 1529,
+     "startPct": 76.0,
+     "endPct": 78.0,
+     "reveal": "fill",
+     "note": "오스만 편입"
+    }
+   ],
+   "texts": [
+    {
+     "field": "points",
+     "index": 0,
+     "startPct": 15.0
+    },
+    {
+     "field": "points",
+     "index": 1,
+     "startPct": 34.0
+    },
+    {
+     "field": "points",
+     "index": 2,
+     "startPct": 62.0
+    },
+    {
+     "field": "points",
+     "index": 3,
+     "startPct": 90.0
+    },
+    {
+     "field": "facts",
+     "index": 0,
+     "startPct": 34.0
+    },
+    {
+     "field": "facts",
+     "index": 1,
+     "startPct": 34.0
+    },
+    {
+     "field": "facts",
+     "index": 2,
+     "startPct": 90.0
+    },
+    {
+     "field": "headline",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "lede",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "exam",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "link",
+     "index": null,
+     "startPct": 97
+    }
+   ],
+   "legend": [
+    {
+     "field": "legend",
+     "index": 0,
+     "key": "por",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 1,
+     "key": "spa",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 2,
+     "key": "ott",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 3,
+     "key": "asia",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 4,
+     "key": "demarc",
+     "startPct": 8
+    }
+   ],
+   "order": [
+    "s4a",
+    "s4f2",
+    "s4b",
+    "s4f1",
+    "s4r1",
+    "s4c",
+    "s4t_brazil_east",
+    "s4d",
+    "s4e",
+    "s4f3"
+   ]
+  },
+  {
+   "sceneNo": 5,
+   "sceneIndex": 4,
+   "title": "바스쿠 다 가마의 인도 항로 — 아프리카 남단을 돌아 캘리컷으로",
+   "years": "1497~1511년",
+   "revealAllPct": 97,
+   "expected": {
+    "routes": 3,
+    "lines": 0,
+    "pins": 5,
+    "territories": 2
+   },
+   "base": {
+    "stateYear": 1497,
+    "regions": {
+     "Portugal": "por",
+     "Spain": "spa",
+     "Turkey": "ott",
+     "Greece": "ott",
+     "Bulgaria": "ott",
+     "North Macedonia": "ott",
+     "Serbia": "ott",
+     "Bosnia and Herz.": "ott",
+     "Montenegro": "buf",
+     "Albania": "ott",
+     "Kosovo": "ott",
+     "China": "asia",
+     "India": "asia",
+     "Indonesia": "asia",
+     "Malaysia": "asia",
+     "Sri Lanka": "asia",
+     "Bangladesh": "asia",
+     "Thailand": "asia",
+     "Vietnam": "asia",
+     "Myanmar": "asia",
+     "Cambodia": "asia",
+     "Laos": "asia",
+     "Philippines": "asia",
+     "Brunei": "asia",
+     "Timor-Leste": "asia"
+    },
+    "split1453": {
+     "ott1453_thessaly_macedonia_epirus": "ott",
+     "ott1453_morea": "ott",
+     "ott1453_athens": "ott",
+     "ott1453_euboea": "ott",
+     "ott1453_crete": "buf",
+     "ott1453_venetian_messenia": "buf",
+     "ott1453_venetian_argolid": "buf",
+     "ott1453_north_aegean": "ott",
+     "ott1453_lesbos": "ott",
+     "ott1453_chios": "buf",
+     "ott1453_samos_ikaria": "ott",
+     "ott1453_cyclades": "buf",
+     "ott1453_rhodes_kos": "buf",
+     "ott1453_karpathos": "buf",
+     "ott1453_sporades": "buf",
+     "ott1453_kythira": "buf",
+     "ott1453_ionian_tocco": "ott",
+     "ott1453_corfu": "buf",
+     "ott1453_anatolia_core": "ott",
+     "ott1453_thrace": "ott",
+     "ott1453_trebizond": "ott",
+     "ott1453_karaman": "ott",
+     "ott1453_alaiye": "ott",
+     "ott1453_candar": "ott",
+     "ott1453_aqqoyunlu": "buf",
+     "ott1453_qaraqoyunlu_erzurum": "buf",
+     "ott1453_qaraqoyunlu_van": "buf",
+     "ott1453_samtskhe": "buf",
+     "ott1453_dulkadir": "buf",
+     "ott1453_ramadan": "buf",
+     "ott1453_mamluk": "buf"
+    },
+    "legendAdd": [
+     [
+      "buf",
+      "오스만 조공·미병합 지역"
+     ]
+    ]
+   },
+   "heldRegions": [
+    {
+     "region": "Syria",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Lebanon",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Israel",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Palestine",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Jordan",
+     "siteKey": "ott2",
+     "annexedYear": 1516
+    },
+    {
+     "region": "Iraq",
+     "siteKey": "ott2",
+     "annexedYear": 1534
+    },
+    {
+     "region": "Egypt",
+     "siteKey": "ott2",
+     "annexedYear": 1517
+    },
+    {
+     "region": "Libya",
+     "siteKey": "ott2",
+     "annexedYear": 1551
+    },
+    {
+     "region": "Tunisia",
+     "siteKey": "ott2",
+     "annexedYear": 1574
+    },
+    {
+     "region": "Algeria",
+     "siteKey": "ott2",
+     "annexedYear": 1529
+    }
+   ],
+   "routes": [
+    {
+     "id": "s5r1",
+     "index": 0,
+     "label": "다 가마 항로 1497~98",
+     "color": "por",
+     "siteStage": 0,
+     "from": [
+      -9.6,
+      38.4
+     ],
+     "to": [
+      75.5,
+      11.2
+     ],
+     "startPct": 5,
+     "endPct": 58,
+     "reveal": "draw",
+     "labelStartPct": 58,
+     "waypoints": [
+      {
+       "pinId": "s5b",
+       "lengthFraction": 0.564,
+       "lengthFraction2D": 0.575,
+       "pct": 35.6
+      },
+      {
+       "pinId": "s5c",
+       "lengthFraction": 0.793,
+       "lengthFraction2D": 0.802,
+       "pct": 47.6
+      }
+     ],
+     "keyframes": [
+      [
+       5,
+       0
+      ],
+      [
+       35.6,
+       0.564
+      ],
+      [
+       47.6,
+       0.793
+      ],
+      [
+       58,
+       1
+      ]
+     ],
+     "keyframes2D": [
+      [
+       5,
+       0
+      ],
+      [
+       35.6,
+       0.575
+      ],
+      [
+       47.6,
+       0.802
+      ],
+      [
+       58,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "s5r2",
+     "index": 1,
+     "label": "귀환 1499 (2척·약 55명)",
+     "color": "por",
+     "siteStage": 4,
+     "from": [
+      75.4,
+      10.6
+     ],
+     "to": [
+      -12.0,
+      36.5
+     ],
+     "startPct": 62,
+     "endPct": 78,
+     "reveal": "draw",
+     "labelStartPct": 78
+    },
+    {
+     "id": "s5r3",
+     "index": 2,
+     "label": null,
+     "color": "por",
+     "siteStage": 4,
+     "from": [
+      73.72,
+      15.42
+     ],
+     "to": [
+      102.18,
+      2.08
+     ],
+     "startPct": 82,
+     "endPct": 92,
+     "reveal": "draw",
+     "labelStartPct": null
+    }
+   ],
+   "lines": [],
+   "pins": [
+    {
+     "id": "s5a",
+     "index": 0,
+     "number": 1,
+     "label": "리스본 1497.7.8",
+     "year": "1497",
+     "lonLat": [
+      -9.1,
+      38.7
+     ],
+     "startPct": 2.0,
+     "endPct": 5.0,
+     "detailStartPct": 5.0,
+     "nextHintStartPct": 38.6
+    },
+    {
+     "id": "s5b",
+     "index": 1,
+     "number": 2,
+     "label": "희망봉·나탈 1497",
+     "year": "1497",
+     "lonLat": [
+      18.5,
+      -34.4
+     ],
+     "startPct": 35.6,
+     "endPct": 38.6,
+     "detailStartPct": 38.6,
+     "nextHintStartPct": 50.6
+    },
+    {
+     "id": "s5c",
+     "index": 2,
+     "number": 3,
+     "label": "말린디 1498.4",
+     "year": "1498",
+     "lonLat": [
+      40.1,
+      -3.2
+     ],
+     "startPct": 47.6,
+     "endPct": 50.6,
+     "detailStartPct": 61,
+     "nextHintStartPct": 61.0
+    },
+    {
+     "id": "s5d",
+     "index": 3,
+     "number": 4,
+     "label": "캘리컷 1498.5.20",
+     "year": "1498",
+     "lonLat": [
+      75.8,
+      11.25
+     ],
+     "startPct": 58.0,
+     "endPct": 61.0,
+     "detailStartPct": 61.0,
+     "nextHintStartPct": 95.0
+    },
+    {
+     "id": "s5e",
+     "index": 4,
+     "number": 5,
+     "label": "고아·말라카 1510~11",
+     "year": "1510",
+     "lonLat": [
+      102.25,
+      2.2
+     ],
+     "startPct": 92.0,
+     "endPct": 95.0,
+     "detailStartPct": 95.0,
+     "nextHintStartPct": 97
+    }
+   ],
+   "territories": [
+    {
+     "id": "s5t_montenegro",
+     "region": "Montenegro",
+     "layer": "site",
+     "label": "몬테네그로",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1499,
+     "startPct": 78.0,
+     "endPct": 80.0,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s5t_ott1453_venetian_messenia",
+     "region": "ott1453_venetian_messenia",
+     "layer": "split1453",
+     "label": "모돈·코론 (베네치아령)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1500,
+     "startPct": 79.3,
+     "endPct": 81.3,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    }
+   ],
+   "texts": [
+    {
+     "field": "points",
+     "index": 0,
+     "startPct": 38.6
+    },
+    {
+     "field": "points",
+     "index": 1,
+     "startPct": 61.0
+    },
+    {
+     "field": "points",
+     "index": 2,
+     "startPct": 78.0
+    },
+    {
+     "field": "points",
+     "index": 3,
+     "startPct": 95.0
+    },
+    {
+     "field": "facts",
+     "index": 0,
+     "startPct": 5.0
+    },
+    {
+     "field": "facts",
+     "index": 1,
+     "startPct": 61.0
+    },
+    {
+     "field": "facts",
+     "index": 2,
+     "startPct": 78.0
+    },
+    {
+     "field": "headline",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "lede",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "exam",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "link",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "quote",
+     "index": null,
+     "startPct": 97
+    }
+   ],
+   "legend": [
+    {
+     "field": "legend",
+     "index": 0,
+     "key": "por",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 1,
+     "key": "ott",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 2,
+     "key": "asia",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 3,
+     "key": "spa",
+     "startPct": 0
+    }
+   ],
+   "order": [
+    "s5a",
+    "s5r1",
+    "s5b",
+    "s5c",
+    "s5d",
+    "s5r2",
+    "s5r3",
+    "s5e"
+   ]
+  },
+  {
+   "sceneNo": 6,
+   "sceneIndex": 5,
+   "title": "1519~1522 마젤란-엘카노 함대 — 처음으로 지구를 한 바퀴",
+   "years": "1519~1522년",
+   "revealAllPct": 97,
+   "expected": {
+    "routes": 2,
+    "lines": 0,
+    "pins": 5,
+    "territories": 2
+   },
+   "base": {
+    "stateYear": 1519,
+    "regions": {
+     "Portugal": "por",
+     "Spain": "spa",
+     "Turkey": "ott",
+     "Greece": "ott",
+     "Bulgaria": "ott",
+     "North Macedonia": "ott",
+     "Serbia": "ott",
+     "Bosnia and Herz.": "ott",
+     "Montenegro": "ott",
+     "Albania": "ott",
+     "Kosovo": "ott",
+     "Syria": "ott2",
+     "Lebanon": "ott2",
+     "Israel": "ott2",
+     "Palestine": "ott2",
+     "Jordan": "ott2",
+     "Egypt": "ott2",
+     "China": "asia",
+     "India": "asia",
+     "Indonesia": "asia",
+     "Malaysia": "asia",
+     "Sri Lanka": "asia",
+     "Bangladesh": "asia",
+     "Thailand": "asia",
+     "Vietnam": "asia",
+     "Myanmar": "asia",
+     "Cambodia": "asia",
+     "Laos": "asia",
+     "Philippines": "asia",
+     "Brunei": "asia",
+     "Timor-Leste": "asia"
+    },
+    "split1453": {
+     "ott1453_thessaly_macedonia_epirus": "ott",
+     "ott1453_morea": "ott",
+     "ott1453_athens": "ott",
+     "ott1453_euboea": "ott",
+     "ott1453_crete": "buf",
+     "ott1453_venetian_messenia": "ott",
+     "ott1453_venetian_argolid": "buf",
+     "ott1453_north_aegean": "ott",
+     "ott1453_lesbos": "ott",
+     "ott1453_chios": "buf",
+     "ott1453_samos_ikaria": "ott",
+     "ott1453_cyclades": "buf",
+     "ott1453_rhodes_kos": "buf",
+     "ott1453_karpathos": "buf",
+     "ott1453_sporades": "buf",
+     "ott1453_kythira": "buf",
+     "ott1453_ionian_tocco": "ott",
+     "ott1453_corfu": "buf",
+     "ott1453_anatolia_core": "ott",
+     "ott1453_thrace": "ott",
+     "ott1453_trebizond": "ott",
+     "ott1453_karaman": "ott",
+     "ott1453_alaiye": "ott",
+     "ott1453_candar": "ott",
+     "ott1453_aqqoyunlu": "ott",
+     "ott1453_qaraqoyunlu_erzurum": "ott",
+     "ott1453_qaraqoyunlu_van": "buf",
+     "ott1453_samtskhe": "buf",
+     "ott1453_dulkadir": "buf",
+     "ott1453_ramadan": "ott",
+     "ott1453_mamluk": "ott"
+    },
+    "legendAdd": [
+     [
+      "buf",
+      "오스만 조공·미병합 지역"
+     ]
+    ]
+   },
+   "heldRegions": [
+    {
+     "region": "Iraq",
+     "siteKey": "ott2",
+     "annexedYear": 1534
+    },
+    {
+     "region": "Libya",
+     "siteKey": "ott2",
+     "annexedYear": 1551
+    },
+    {
+     "region": "Tunisia",
+     "siteKey": "ott2",
+     "annexedYear": 1574
+    },
+    {
+     "region": "Algeria",
+     "siteKey": "ott2",
+     "annexedYear": 1529
+    }
+   ],
+   "routes": [
+    {
+     "id": "s6r1",
+     "index": 0,
+     "label": "태평양 횡단 98일",
+     "color": "spa",
+     "siteStage": 0,
+     "from": [
+      -6.75,
+      36.6
+     ],
+     "to": [
+      -235.88,
+      10.3
+     ],
+     "startPct": 5,
+     "endPct": 66,
+     "reveal": "draw",
+     "labelStartPct": 66,
+     "waypoints": [
+      {
+       "pinId": "s6b",
+       "lengthFraction": 0.358,
+       "lengthFraction2D": 0.422,
+       "pct": 31.0
+      },
+      {
+       "pinId": "s6c",
+       "lengthFraction": 0.396,
+       "lengthFraction2D": 0.471,
+       "pct": 39.0
+      }
+     ],
+     "keyframes": [
+      [
+       5,
+       0
+      ],
+      [
+       31.0,
+       0.358
+      ],
+      [
+       33.0,
+       0.358
+      ],
+      [
+       39.0,
+       0.396
+      ],
+      [
+       42.0,
+       0.396
+      ],
+      [
+       66,
+       1
+      ]
+     ],
+     "keyframes2D": [
+      [
+       5,
+       0
+      ],
+      [
+       31.0,
+       0.422
+      ],
+      [
+       33.0,
+       0.422
+      ],
+      [
+       39.0,
+       0.471
+      ],
+      [
+       42.0,
+       0.471
+      ],
+      [
+       66,
+       1
+      ]
+     ]
+    },
+    {
+     "id": "s6r2",
+     "index": 1,
+     "label": "빅토리아호 귀환 1522.9.6",
+     "color": "spa",
+     "siteStage": 3,
+     "from": [
+      127.05,
+      0.65
+     ],
+     "to": [
+      -6.75,
+      36.6
+     ],
+     "startPct": 78,
+     "endPct": 94,
+     "reveal": "draw",
+     "labelStartPct": 94
+    }
+   ],
+   "lines": [],
+   "pins": [
+    {
+     "id": "s6a",
+     "index": 0,
+     "number": 1,
+     "label": "산루카르 1519.9.20",
+     "year": "1519",
+     "lonLat": [
+      -6.3,
+      36.8
+     ],
+     "startPct": 2.0,
+     "endPct": 5.0,
+     "detailStartPct": 5.0,
+     "nextHintStartPct": 34.0
+    },
+    {
+     "id": "s6b",
+     "index": 1,
+     "number": 2,
+     "label": "산줄리안 1520",
+     "year": "1520",
+     "lonLat": [
+      -67.5,
+      -48.0
+     ],
+     "startPct": 31.0,
+     "endPct": 34.0,
+     "detailStartPct": 34.0,
+     "nextHintStartPct": 42.0
+    },
+    {
+     "id": "s6c",
+     "index": 2,
+     "number": 3,
+     "label": "마젤란 해협 1520",
+     "year": "1520",
+     "lonLat": [
+      -76.5,
+      -53.5
+     ],
+     "startPct": 39.0,
+     "endPct": 42.0,
+     "detailStartPct": 69,
+     "nextHintStartPct": 69.0
+    },
+    {
+     "id": "s6d",
+     "index": 3,
+     "number": 4,
+     "label": "막탄 1521.4.27",
+     "year": "1521",
+     "lonLat": [
+      124.0,
+      10.3
+     ],
+     "startPct": 66.0,
+     "endPct": 69.0,
+     "detailStartPct": 69.0,
+     "nextHintStartPct": 75.0
+    },
+    {
+     "id": "s6e",
+     "index": 4,
+     "number": 5,
+     "label": "티도르 1521.11.8",
+     "year": "1521",
+     "lonLat": [
+      127.4,
+      0.7
+     ],
+     "startPct": 72.0,
+     "endPct": 75.0,
+     "detailStartPct": 94,
+     "nextHintStartPct": 97
+    }
+   ],
+   "territories": [
+    {
+     "id": "s6t_ott1453_dulkadir",
+     "region": "ott1453_dulkadir",
+     "layer": "split1453",
+     "label": "둘카디르 공국 (마라쉬·엘비스탄)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1522,
+     "startPct": 94.0,
+     "endPct": 96.0,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s6t_ott1453_rhodes_kos",
+     "region": "ott1453_rhodes_kos",
+     "layer": "split1453",
+     "label": "로도스·코스·칼림노스·시미",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1522,
+     "startPct": 94.0,
+     "endPct": 96.0,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    }
+   ],
+   "texts": [
+    {
+     "field": "points",
+     "index": 0,
+     "startPct": 5.0
+    },
+    {
+     "field": "points",
+     "index": 1,
+     "startPct": 34.0
+    },
+    {
+     "field": "points",
+     "index": 2,
+     "startPct": 69.0
+    },
+    {
+     "field": "points",
+     "index": 3,
+     "startPct": 94.0
+    },
+    {
+     "field": "facts",
+     "index": 0,
+     "startPct": 5.0
+    },
+    {
+     "field": "facts",
+     "index": 1,
+     "startPct": 94.0
+    },
+    {
+     "field": "facts",
+     "index": 2,
+     "startPct": 94.0
+    },
+    {
+     "field": "headline",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "lede",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "exam",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "link",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "quote",
+     "index": null,
+     "startPct": 97
+    }
+   ],
+   "legend": [
+    {
+     "field": "legend",
+     "index": 0,
+     "key": "spa",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 1,
+     "key": "por",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 2,
+     "key": "ott",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 3,
+     "key": "asia",
+     "startPct": 0
+    }
+   ],
+   "order": [
+    "s6a",
+    "s6r1",
+    "s6b",
+    "s6c",
+    "s6d",
+    "s6e",
+    "s6r2"
+   ]
+  },
+  {
+   "sceneNo": 7,
+   "sceneIndex": 6,
+   "title": "신대륙 은(銀)의 흐름 — 포토시에서 세비야·마닐라·중국까지",
+   "years": "1545~17세기",
+   "revealAllPct": 97,
+   "expected": {
+    "routes": 5,
+    "lines": 0,
+    "pins": 5,
+    "territories": 27
+   },
+   "base": {
+    "stateYear": 1545,
+    "regions": {
+     "Portugal": "por",
+     "Spain": "spa",
+     "Turkey": "ott",
+     "Greece": "ott",
+     "Bulgaria": "ott",
+     "North Macedonia": "ott",
+     "Serbia": "ott",
+     "Bosnia and Herz.": "ott",
+     "Montenegro": "ott",
+     "Albania": "ott",
+     "Kosovo": "ott",
+     "Syria": "ott2",
+     "Lebanon": "ott2",
+     "Israel": "ott2",
+     "Palestine": "ott2",
+     "Jordan": "ott2",
+     "Iraq": "ott2",
+     "Egypt": "ott2",
+     "Algeria": "ott2",
+     "China": "asia",
+     "India": "asia",
+     "Indonesia": "asia",
+     "Malaysia": "asia",
+     "Sri Lanka": "asia",
+     "Bangladesh": "asia",
+     "Thailand": "asia",
+     "Vietnam": "asia",
+     "Myanmar": "asia",
+     "Cambodia": "asia",
+     "Laos": "asia",
+     "Philippines": "asia",
+     "Brunei": "asia",
+     "Timor-Leste": "asia"
+    },
+    "split1453": {
+     "ott1453_thessaly_macedonia_epirus": "ott",
+     "ott1453_morea": "ott",
+     "ott1453_athens": "ott",
+     "ott1453_euboea": "ott",
+     "ott1453_crete": "buf",
+     "ott1453_venetian_messenia": "ott",
+     "ott1453_venetian_argolid": "ott",
+     "ott1453_north_aegean": "ott",
+     "ott1453_lesbos": "ott",
+     "ott1453_chios": "buf",
+     "ott1453_samos_ikaria": "ott",
+     "ott1453_cyclades": "buf",
+     "ott1453_rhodes_kos": "ott",
+     "ott1453_karpathos": "ott",
+     "ott1453_sporades": "ott",
+     "ott1453_kythira": "buf",
+     "ott1453_ionian_tocco": "ott",
+     "ott1453_corfu": "buf",
+     "ott1453_anatolia_core": "ott",
+     "ott1453_thrace": "ott",
+     "ott1453_trebizond": "ott",
+     "ott1453_karaman": "ott",
+     "ott1453_alaiye": "ott",
+     "ott1453_candar": "ott",
+     "ott1453_aqqoyunlu": "ott",
+     "ott1453_qaraqoyunlu_erzurum": "ott",
+     "ott1453_qaraqoyunlu_van": "buf",
+     "ott1453_samtskhe": "buf",
+     "ott1453_dulkadir": "ott",
+     "ott1453_ramadan": "ott",
+     "ott1453_mamluk": "ott"
+    },
+    "legendAdd": [
+     [
+      "buf",
+      "오스만 조공·미병합 지역"
+     ]
+    ]
+   },
+   "heldRegions": [],
+   "routes": [
+    {
+     "id": "s7r1",
+     "index": 0,
+     "label": "포토시→세비야",
+     "color": "silver",
+     "siteStage": 4,
+     "from": [
+      -65.75,
+      -19.0
+     ],
+     "to": [
+      -6.75,
+      36.6
+     ],
+     "startPct": 64,
+     "endPct": 80,
+     "reveal": "draw",
+     "labelStartPct": 80
+    },
+    {
+     "id": "s7r2",
+     "index": 1,
+     "label": null,
+     "color": "silver",
+     "siteStage": 4,
+     "from": [
+      -102.6,
+      23.4
+     ],
+     "to": [
+      -6.75,
+      36.6
+     ],
+     "startPct": 66,
+     "endPct": 80,
+     "reveal": "draw",
+     "labelStartPct": null
+    },
+    {
+     "id": "s7r3",
+     "index": 2,
+     "label": null,
+     "color": "silver",
+     "siteStage": 3,
+     "from": [
+      -99.92,
+      16.74
+     ],
+     "to": [
+      -239.1,
+      14.56
+     ],
+     "startPct": 33,
+     "endPct": 50,
+     "reveal": "draw",
+     "labelStartPct": null
+    },
+    {
+     "id": "s7r4",
+     "index": 3,
+     "label": "은 → 중국",
+     "color": "silver",
+     "siteStage": 3,
+     "from": [
+      120.7,
+      14.5
+     ],
+     "to": [
+      113.8,
+      21.75
+     ],
+     "startPct": 54,
+     "endPct": 60,
+     "reveal": "draw",
+     "labelStartPct": 60
+    },
+    {
+     "id": "s7r5",
+     "index": 4,
+     "label": "유럽 물가 3~4배",
+     "color": "silver",
+     "siteStage": 3,
+     "from": [
+      -7.0,
+      38.2
+     ],
+     "to": [
+      5.0,
+      50.5
+     ],
+     "startPct": 86,
+     "endPct": 93,
+     "reveal": "draw",
+     "labelStartPct": 93
+    }
+   ],
+   "lines": [],
+   "pins": [
+    {
+     "id": "s7a",
+     "index": 0,
+     "number": 1,
+     "label": "포토시 1545",
+     "year": "1545",
+     "lonLat": [
+      -65.75,
+      -19.6
+     ],
+     "startPct": 12.0,
+     "endPct": 15.0,
+     "detailStartPct": 15.0,
+     "nextHintStartPct": 23.0
+    },
+    {
+     "id": "s7b",
+     "index": 1,
+     "number": 2,
+     "label": "사카테카스 1546",
+     "year": "1546",
+     "lonLat": [
+      -104.0,
+      24.6
+     ],
+     "startPct": 20.0,
+     "endPct": 23.0,
+     "detailStartPct": 23.0,
+     "nextHintStartPct": 31.0
+    },
+    {
+     "id": "s7c",
+     "index": 2,
+     "number": 3,
+     "label": "아카풀코 1571~",
+     "year": "1571",
+     "lonLat": [
+      -100.8,
+      15.8
+     ],
+     "startPct": 28.0,
+     "endPct": 31.0,
+     "detailStartPct": 31.0,
+     "nextHintStartPct": 53.0
+    },
+    {
+     "id": "s7d",
+     "index": 3,
+     "number": 4,
+     "label": "마닐라 1571",
+     "year": "1571",
+     "lonLat": [
+      120.98,
+      14.6
+     ],
+     "startPct": 50.0,
+     "endPct": 53.0,
+     "detailStartPct": 60,
+     "nextHintStartPct": 83.0
+    },
+    {
+     "id": "s7e",
+     "index": 4,
+     "number": 5,
+     "label": "세비야 1503~",
+     "year": "1503",
+     "lonLat": [
+      -6.0,
+      37.4
+     ],
+     "startPct": 80.0,
+     "endPct": 83.0,
+     "detailStartPct": 83.0,
+     "nextHintStartPct": 97
+    }
+   ],
+   "territories": [
+    {
+     "id": "s7t_dominican_rep",
+     "region": "Dominican Rep.",
+     "layer": "site",
+     "label": "도미니카공화국",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1493,
+     "startPct": 1.0,
+     "endPct": 3.0,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_haiti",
+     "region": "Haiti",
+     "layer": "site",
+     "label": "아이티",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1493,
+     "startPct": 1.0,
+     "endPct": 3.0,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_puerto_rico",
+     "region": "Puerto Rico",
+     "layer": "site",
+     "label": "푸에르토리코",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1508,
+     "startPct": 1.5,
+     "endPct": 3.5,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_jamaica",
+     "region": "Jamaica",
+     "layer": "site",
+     "label": "자메이카",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1509,
+     "startPct": 2.1,
+     "endPct": 4.1,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_cuba",
+     "region": "Cuba",
+     "layer": "site",
+     "label": "쿠바",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1511,
+     "startPct": 2.6,
+     "endPct": 4.6,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_panama",
+     "region": "Panama",
+     "layer": "site",
+     "label": "파나마",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1519,
+     "startPct": 3.1,
+     "endPct": 5.1,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_mexico",
+     "region": "Mexico",
+     "layer": "site",
+     "label": "멕시코",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1521,
+     "startPct": 3.7,
+     "endPct": 5.7,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_guatemala",
+     "region": "Guatemala",
+     "layer": "site",
+     "label": "과테말라",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1524,
+     "startPct": 4.2,
+     "endPct": 6.2,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_honduras",
+     "region": "Honduras",
+     "layer": "site",
+     "label": "온두라스",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1524,
+     "startPct": 4.2,
+     "endPct": 6.2,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_nicaragua",
+     "region": "Nicaragua",
+     "layer": "site",
+     "label": "니카라과",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1524,
+     "startPct": 4.2,
+     "endPct": 6.2,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_colombia",
+     "region": "Colombia",
+     "layer": "site",
+     "label": "콜롬비아",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1525,
+     "startPct": 4.7,
+     "endPct": 6.7,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_el_salvador",
+     "region": "El Salvador",
+     "layer": "site",
+     "label": "엘살바도르",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1525,
+     "startPct": 4.7,
+     "endPct": 6.7,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_venezuela",
+     "region": "Venezuela",
+     "layer": "site",
+     "label": "베네수엘라",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1527,
+     "startPct": 5.3,
+     "endPct": 7.3,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_brazil",
+     "region": "Brazil",
+     "layer": "site",
+     "label": "브라질",
+     "fromKey": null,
+     "toKey": "por",
+     "year": 1532,
+     "startPct": 5.8,
+     "endPct": 7.8,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_peru",
+     "region": "Peru",
+     "layer": "site",
+     "label": "페루",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1533,
+     "startPct": 6.3,
+     "endPct": 8.3,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_ecuador",
+     "region": "Ecuador",
+     "layer": "site",
+     "label": "에콰도르",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1534,
+     "startPct": 6.9,
+     "endPct": 8.9,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_argentina",
+     "region": "Argentina",
+     "layer": "site",
+     "label": "아르헨티나",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1536,
+     "startPct": 7.4,
+     "endPct": 9.4,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_paraguay",
+     "region": "Paraguay",
+     "layer": "site",
+     "label": "파라과이",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1537,
+     "startPct": 7.9,
+     "endPct": 9.9,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_bolivia",
+     "region": "Bolivia",
+     "layer": "site",
+     "label": "볼리비아",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1538,
+     "startPct": 8.5,
+     "endPct": 10.5,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_chile",
+     "region": "Chile",
+     "layer": "site",
+     "label": "칠레",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1541,
+     "startPct": 9.0,
+     "endPct": 11.0,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_ott1453_qaraqoyunlu_van",
+     "region": "ott1453_qaraqoyunlu_van",
+     "layer": "split1453",
+     "label": "흑양 왕조 동부 (반·카르스)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1548,
+     "startPct": 20.8,
+     "endPct": 22.8,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s7t_libya",
+     "region": "Libya",
+     "layer": "site",
+     "label": "리비아",
+     "fromKey": null,
+     "toKey": "ott2",
+     "year": 1551,
+     "startPct": 22.1,
+     "endPct": 24.1,
+     "reveal": "fill",
+     "note": "오스만 편입"
+    },
+    {
+     "id": "s7t_ott1453_samtskhe",
+     "region": "ott1453_samtskhe",
+     "layer": "split1453",
+     "label": "삼츠헤 (아르트빈·아르다한)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1551,
+     "startPct": 22.1,
+     "endPct": 24.1,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s7t_costa_rica",
+     "region": "Costa Rica",
+     "layer": "site",
+     "label": "코스타리카",
+     "fromKey": null,
+     "toKey": "spa",
+     "year": 1561,
+     "startPct": 26.3,
+     "endPct": 28.3,
+     "reveal": "fill",
+     "note": "정복·정착이 시작된 해(대표 연도)"
+    },
+    {
+     "id": "s7t_ott1453_chios",
+     "region": "ott1453_chios",
+     "layer": "split1453",
+     "label": "키오스",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1566,
+     "startPct": 31.7,
+     "endPct": 33.7,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    },
+    {
+     "id": "s7t_tunisia",
+     "region": "Tunisia",
+     "layer": "site",
+     "label": "튀니지",
+     "fromKey": null,
+     "toKey": "ott2",
+     "year": 1574,
+     "startPct": 53.4,
+     "endPct": 55.4,
+     "reveal": "fill",
+     "note": "오스만 편입"
+    },
+    {
+     "id": "s7t_ott1453_cyclades",
+     "region": "ott1453_cyclades",
+     "layer": "split1453",
+     "label": "키클라데스 (낙소스 공국 등)",
+     "fromKey": "buf",
+     "toKey": "ott",
+     "year": 1579,
+     "startPct": 59.1,
+     "endPct": 61.1,
+     "reveal": "fill",
+     "note": "오스만 병합"
+    }
+   ],
+   "texts": [
+    {
+     "field": "points",
+     "index": 0,
+     "startPct": 53.0
+    },
+    {
+     "field": "points",
+     "index": 1,
+     "startPct": 83.0
+    },
+    {
+     "field": "points",
+     "index": 2,
+     "startPct": 53.0
+    },
+    {
+     "field": "points",
+     "index": 3,
+     "startPct": 60.0
+    },
+    {
+     "field": "facts",
+     "index": 0,
+     "startPct": 83.0
+    },
+    {
+     "field": "facts",
+     "index": 1,
+     "startPct": 53.0
+    },
+    {
+     "field": "facts",
+     "index": 2,
+     "startPct": 93.0
+    },
+    {
+     "field": "headline",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "lede",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "exam",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "link",
+     "index": null,
+     "startPct": 97
+    }
+   ],
+   "legend": [
+    {
+     "field": "legend",
+     "index": 0,
+     "key": "silver",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 1,
+     "key": "spa",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 2,
+     "key": "por",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 3,
+     "key": "asia",
+     "startPct": 0
+    },
+    {
+     "field": "legend",
+     "index": 4,
+     "key": "ott",
+     "startPct": 0
+    }
+   ],
+   "order": [
+    "s7t_dominican_rep",
+    "s7t_haiti",
+    "s7t_puerto_rico",
+    "s7t_jamaica",
+    "s7t_cuba",
+    "s7t_panama",
+    "s7t_mexico",
+    "s7t_guatemala",
+    "s7t_honduras",
+    "s7t_nicaragua",
+    "s7t_colombia",
+    "s7t_el_salvador",
+    "s7t_venezuela",
+    "s7t_brazil",
+    "s7t_peru",
+    "s7t_ecuador",
+    "s7t_argentina",
+    "s7t_paraguay",
+    "s7t_bolivia",
+    "s7t_chile",
+    "s7a",
+    "s7b",
+    "s7t_costa_rica",
+    "s7c",
+    "s7r3",
+    "s7d",
+    "s7r4",
+    "s7r1",
+    "s7r2",
+    "s7e",
+    "s7r5"
+   ]
+  },
+  {
+   "sceneNo": 8,
+   "sceneIndex": 7,
+   "title": "콜럼버스 교환 — 감자·옥수수·말, 그리고 천연두",
+   "years": "1492~17세기",
+   "revealAllPct": 97,
+   "expected": {
+    "routes": 6,
+    "lines": 0,
+    "pins": 5,
+    "territories": 0
+   },
+   "base": {
+    "stateYear": 1600,
+    "regions": {
+     "Portugal": "por",
+     "Spain": "spa",
+     "Turkey": "ott",
+     "Greece": "ott",
+     "Bulgaria": "ott",
+     "North Macedonia": "ott",
+     "Serbia": "ott",
+     "Bosnia and Herz.": "ott",
+     "Montenegro": "ott",
+     "Albania": "ott",
+     "Kosovo": "ott",
+     "Syria": "ott2",
+     "Lebanon": "ott2",
+     "Israel": "ott2",
+     "Palestine": "ott2",
+     "Jordan": "ott2",
+     "Iraq": "ott2",
+     "Egypt": "ott2",
+     "Libya": "ott2",
+     "Tunisia": "ott2",
+     "Algeria": "ott2",
+     "China": "asia",
+     "India": "asia",
+     "Indonesia": "asia",
+     "Malaysia": "asia",
+     "Sri Lanka": "asia",
+     "Bangladesh": "asia",
+     "Thailand": "asia",
+     "Vietnam": "asia",
+     "Myanmar": "asia",
+     "Cambodia": "asia",
+     "Laos": "asia",
+     "Philippines": "asia",
+     "Brunei": "asia",
+     "Timor-Leste": "asia",
+     "Canada": "native",
+     "United States of America": "native",
+     "Brazil": "native",
+     "Guyana": "native",
+     "Suriname": "native"
+    },
+    "split1453": {
+     "ott1453_thessaly_macedonia_epirus": "ott",
+     "ott1453_morea": "ott",
+     "ott1453_athens": "ott",
+     "ott1453_euboea": "ott",
+     "ott1453_crete": "buf",
+     "ott1453_venetian_messenia": "ott",
+     "ott1453_venetian_argolid": "ott",
+     "ott1453_north_aegean": "ott",
+     "ott1453_lesbos": "ott",
+     "ott1453_chios": "ott",
+     "ott1453_samos_ikaria": "ott",
+     "ott1453_cyclades": "ott",
+     "ott1453_rhodes_kos": "ott",
+     "ott1453_karpathos": "ott",
+     "ott1453_sporades": "ott",
+     "ott1453_kythira": "buf",
+     "ott1453_ionian_tocco": "ott",
+     "ott1453_corfu": "buf",
+     "ott1453_anatolia_core": "ott",
+     "ott1453_thrace": "ott",
+     "ott1453_trebizond": "ott",
+     "ott1453_karaman": "ott",
+     "ott1453_alaiye": "ott",
+     "ott1453_candar": "ott",
+     "ott1453_aqqoyunlu": "ott",
+     "ott1453_qaraqoyunlu_erzurum": "ott",
+     "ott1453_qaraqoyunlu_van": "ott",
+     "ott1453_samtskhe": "ott",
+     "ott1453_dulkadir": "ott",
+     "ott1453_ramadan": "ott",
+     "ott1453_mamluk": "ott"
+    },
+    "legendAdd": [
+     [
+      "buf",
+      "오스만 조공·미병합 지역"
+     ]
+    ]
+   },
+   "heldRegions": [],
+   "routes": [
+    {
+     "id": "s8r1",
+     "index": 0,
+     "label": null,
+     "color": "crop",
+     "siteStage": 1,
+     "from": [
+      -72.0,
+      -11.5
+     ],
+     "to": [
+      4.0,
+      47.0
+     ],
+     "startPct": 28,
+     "endPct": 42,
+     "reveal": "draw",
+     "labelStartPct": null
+    },
+    {
+     "id": "s8r2",
+     "index": 1,
+     "label": null,
+     "color": "crop",
+     "siteStage": 4,
+     "from": [
+      -73.0,
+      -14.0
+     ],
+     "to": [
+      -149.5,
+      -30.0
+     ],
+     "startPct": 82,
+     "endPct": 87,
+     "reveal": "draw",
+     "labelStartPct": null
+    },
+    {
+     "id": "s8r3",
+     "index": 2,
+     "label": "감자·옥수수 → 아시아",
+     "color": "crop",
+     "siteStage": 4,
+     "from": [
+      169.5,
+      28.0
+     ],
+     "to": [
+      114.0,
+      31.5
+     ],
+     "startPct": 87,
+     "endPct": 92,
+     "reveal": "draw",
+     "labelStartPct": 92
+    },
+    {
+     "id": "s8r4",
+     "index": 3,
+     "label": "천연두·홍역",
+     "color": "germ",
+     "siteStage": 0,
+     "from": [
+      -2.0,
+      45.0
+     ],
+     "to": [
+      -72.0,
+      20.4
+     ],
+     "startPct": 5,
+     "endPct": 17,
+     "reveal": "draw",
+     "labelStartPct": 17
+    },
+    {
+     "id": "s8r5",
+     "index": 4,
+     "label": "말·소·밀",
+     "color": "spa",
+     "siteStage": 2,
+     "from": [
+      -6.0,
+      40.0
+     ],
+     "to": [
+      -98.0,
+      21.0
+     ],
+     "startPct": 46,
+     "endPct": 58,
+     "reveal": "draw",
+     "labelStartPct": 58
+    },
+    {
+     "id": "s8r6",
+     "index": 5,
+     "label": "노예무역 1,250만 명",
+     "color": "germ",
+     "siteStage": 3,
+     "from": [
+      -4.0,
+      4.9
+     ],
+     "to": [
+      -71.0,
+      17.3
+     ],
+     "startPct": 67,
+     "endPct": 80,
+     "reveal": "draw",
+     "labelStartPct": 80
+    }
+   ],
+   "lines": [],
+   "pins": [
+    {
+     "id": "s8a",
+     "index": 0,
+     "number": 1,
+     "label": "천연두 1518~20",
+     "year": "1518",
+     "lonLat": [
+      -71.0,
+      18.9
+     ],
+     "startPct": 17.0,
+     "endPct": 20.0,
+     "detailStartPct": 20.0,
+     "nextHintStartPct": 28.0
+    },
+    {
+     "id": "s8b",
+     "index": 1,
+     "number": 2,
+     "label": "안데스 감자",
+     "year": "16세기",
+     "lonLat": [
+      -72.0,
+      -13.0
+     ],
+     "startPct": 25.0,
+     "endPct": 28.0,
+     "detailStartPct": 42,
+     "nextHintStartPct": 61.0
+    },
+    {
+     "id": "s8c",
+     "index": 2,
+     "number": 3,
+     "label": "옥수수·카카오",
+     "year": "16세기",
+     "lonLat": [
+      -100.0,
+      21.5
+     ],
+     "startPct": 58.0,
+     "endPct": 61.0,
+     "detailStartPct": 61.0,
+     "nextHintStartPct": 67.0
+    },
+    {
+     "id": "s8d",
+     "index": 3,
+     "number": 4,
+     "label": "노예무역 1518~",
+     "year": "1518",
+     "lonLat": [
+      -10.0,
+      10.0
+     ],
+     "startPct": 64.0,
+     "endPct": 67.0,
+     "detailStartPct": 80,
+     "nextHintStartPct": 95.0
+    },
+    {
+     "id": "s8e",
+     "index": 4,
+     "number": 5,
+     "label": "유럽·아시아 전파",
+     "year": "16~19세기",
+     "lonLat": [
+      15.0,
+      47.0
+     ],
+     "startPct": 92.0,
+     "endPct": 95.0,
+     "detailStartPct": 95.0,
+     "nextHintStartPct": 97
+    }
+   ],
+   "territories": [],
+   "texts": [
+    {
+     "field": "points",
+     "index": 0,
+     "startPct": 95.0
+    },
+    {
+     "field": "points",
+     "index": 1,
+     "startPct": 58.0
+    },
+    {
+     "field": "points",
+     "index": 2,
+     "startPct": 20.0
+    },
+    {
+     "field": "points",
+     "index": 3,
+     "startPct": 80.0
+    },
+    {
+     "field": "facts",
+     "index": 0,
+     "startPct": 20.0
+    },
+    {
+     "field": "facts",
+     "index": 1,
+     "startPct": 80.0
+    },
+    {
+     "field": "facts",
+     "index": 2,
+     "startPct": 95.0
+    },
+    {
+     "field": "headline",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "lede",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "exam",
+     "index": null,
+     "startPct": 97
+    },
+    {
+     "field": "link",
+     "index": null,
+     "startPct": 97
+    }
+   ],
+   "legend": [
+    {
+     "field": "legend",
+     "index": 0,
+     "key": "crop",
+     "startPct": 25.0
+    },
+    {
+     "field": "legend",
+     "index": 1,
+     "key": "germ",
+     "startPct": 5
+    },
+    {
+     "field": "legend",
+     "index": 2,
+     "key": "spa",
+     "startPct": 46
+    },
+    {
+     "field": "legend",
+     "index": 3,
+     "key": "asia",
+     "startPct": 0
+    }
+   ],
+   "order": [
+    "s8r4",
+    "s8a",
+    "s8b",
+    "s8r1",
+    "s8r5",
+    "s8c",
+    "s8d",
+    "s8r6",
+    "s8r2",
+    "s8r3",
+    "s8e"
+   ]
+  }
+ ]
+}

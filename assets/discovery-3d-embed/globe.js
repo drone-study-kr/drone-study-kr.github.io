@@ -790,12 +790,12 @@ function render(){
   /* 5) 분계선(토르데시야스·사라고사·교황령) */
   var fArr=(B.fronts&&B.fronts[i])||[];
   for(var fi=0;fi<fArr.length;fi++){
-    if(mv() && !frontOn(i,fi)) continue;
+    var fSG=window.USAN_STAGE, fK=fSG&&fSG.front&&fSG.on(i)?fSG.front(fi):null; if(fK===null ? (mv() && !frontOn(i,fi)) : fK<=0) continue;   /* 2~8장면 순차 공개 */
     var f=fArr[fi], fs=FRONT_STYLE[f.kind]||FRONT_STYLE.tor;
     var fc2=(fs.color==='white')?[.96,.96,.96]:((PAL[fs.color]||[1,.56,.78]).map(function(v){return Math.min(1, v*1.06+.03);}));
     set('uWidth', fs.w*wpp); set('uPx', fs.w); set('uDash', 0);
     set('uC', [fc2[0],fc2[1],fc2[2], fs.alpha]);
-    bindRib(f.ribbon); gl.drawArrays(gl.TRIANGLES, 0, f.ribbonN);
+    bindRib(f.ribbon); gl.drawArrays(gl.TRIANGLES, 0, fK===null||fK>=1?f.ribbonN:Math.floor(f.ribbonN/6*fK)*6);
   }
 
   gl.bindVertexArray(null); fleetDraw();
@@ -892,9 +892,11 @@ function buildOverlay(i){
     state.pins.push({id:pn.id, n:pn.n, ll:pn.ll, ldx:pn.ldx||0, ldy:pn.ldy||0, la:pn.la||'middle', dot:dot, el:el, line:line, w:0, h:0, vis:false, sx:0, sy:0});
   });
   /* 항로 라벨 */
+  var gSG=window.USAN_STAGE; if(gSG&&!gSG.on(i)) gSG=null;   /* 순차 공개 중에는 아직 닿지 않은 항로·분계선의 이름을 만들지 않는다 */
   var ag=document.querySelector('#arrows .arrows[data-scene="'+i+'"]');
   (S0.arrows||[]).forEach(function(a, ai){
     if(!a.label||a.dup) return;
+    if(gSG&&gSG.alabel&&!gSG.alabel(ai)) return;
     var txt=a.label;
     if(ag){ var grp=ag.querySelectorAll('.arwgrp')[ai]; if(grp){ var t=grp.querySelector('.albl'); if(t) txt=t.textContent; } }
     var el=document.createElement('div'); el.className='galbl'; el.textContent=txt;
@@ -906,9 +908,10 @@ function buildOverlay(i){
   var fg=document.querySelector('#fronts .fronts[data-scene="'+i+'"]');
   var flbls=fg?Array.prototype.slice.call(fg.querySelectorAll('.flbl')):[];
   var fi=0;
-  (S0.fronts||[]).forEach(function(f){
+  (S0.fronts||[]).forEach(function(f, fx){
     if(!f.label) return;
     var txt=flbls[fi]?flbls[fi].textContent:f.label; fi++;
+    if(gSG&&gSG.flabel&&!gSG.flabel(fx)) return;
     var el=document.createElement('div'); el.className='gflbl'; el.textContent=txt; overlay.appendChild(el);
     state.labels.push({kind:'flbl', el:el, ll:[f.lx,f.ly], anchor:f.la||'middle', text:txt, base:15, w:0, h:0});
   });
@@ -1859,6 +1862,7 @@ function stepRoutes(dt){
   mvMoving=mvg;
 }
 function frontOn(i,fi){
+  var SG=window.USAN_STAGE; if(SG&&SG.front&&SG.on(i)) return SG.front(fi)>0;
   if(!mvStaged()) return true;
   var f=((SCENES[i]||{}).fronts||[])[fi]; return !f || f.st===undefined || state.stage>=f.st;
 }
@@ -1929,6 +1933,7 @@ function mvLayoutOverlay(){
   mvObstacles(); mvReplace=true; state.overlayDirty=true;
   var sig=state.cur+'|'+state.W+'x'+state.H+'|'+[state.pad.t,state.pad.r,state.pad.b,state.pad.l].join();
   if(sig!==mvSig){ var first=mvSig.split('|')[0]!==String(state.cur); mvSig=sig; if(!state.camFree && !first) mvAim(true); }
+  if(state.aimWait) mvAim(true);
   mvUpdateOverlay(); mvReplace=true;   /* 크기를 재려고 켠 라벨을 같은 순간에 제자리로 */
 }
 /* 후보 자리: 핀에서 가까운 순서로 여섯 겹 × 열두 방향 */
@@ -2065,7 +2070,9 @@ function mvSolve(P){
   return cam;
 }
 function mvAim(instant){
-  if(state.mode!=='3d'||state.W<8) return;
+  if(state.mode!=='3d') return;
+  if(state.W<8||state.H<8){ state.aimWait=true; return; }   /* 지도 크기가 아직 0 이면 구도가 NaN 이 된다. 크기가 잡힌 뒤 한 번 맞춘다(탐험 모드 첫 화면이 검게 남던 문제) */
+  state.aimWait=false;
   mvFrame();
   var P=mvPoints(); if(!P.length) return;
   var t=mvSolve(P), tl=t.lon; while(tl-state.lon>180) tl-=360; while(tl-state.lon<-180) tl+=360;
@@ -2120,7 +2127,7 @@ var MV2API={
 
 window.EXPLORATION_GLOBE={
   /* siege-1453 이 쓰는 통로: 좌표 투영 · 화면 크기 · 핀 다시 만들기 · 렌더 쉬게 하기 */
-  sg:{ proj:function(lon,lat){ var o={x:0,y:0,z:0,w:0}; shipProjSetup()(uvec(lon,lat),o); return {x:o.x,y:o.y,f:o.w>.02&&o.z>1/state.dist?1:0}; },
+  sg:{ dirty:function(){ state.dirty=true; }, proj:function(lon,lat){ var o={x:0,y:0,z:0,w:0}; shipProjSetup()(uvec(lon,lat),o); return {x:o.x,y:o.y,f:o.w>.02&&o.z>1/state.dist?1:0}; },
     view:function(){ return {W:state.W||1,H:state.VH||state.H||1}; }, rebuild:function(){ if(state.mode==='3d'){ buildOverlay(state.cur); state.dirty=true; } },
     loop:function(on){ if(on){ if(state.mode==='3d'&&!state.running&&gl&&state.buf) startLoop(); } else if(state.running) stopLoop(); }, paint:function(){ return paintNow(); } },
   v2:MV2API,
