@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://usannote.com/sitemap.xml
-Sitemap: https://usannote.com/usanspec/sitemap.xml
+Sitemap: https://usannote.com/sitemap-index.xml

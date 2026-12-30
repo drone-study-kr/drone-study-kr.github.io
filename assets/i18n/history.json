@@ -2539,7 +2539,7 @@
     "chip": "Korean War",
     "title": "Korean War",
     "headline": "June 25, 1950 Invasion → Nakdong River Defense Line → September 15 Incheon Landing → Recapture of Seoul/Yalu River → January 4 Retreat",
-    "lede": "On June 25, 1950, North Korean forces invaded, pushing the South to the Nakdong River within three months. Seoul was recaptured via the Incheon Landing, and forces advanced to the Yalu River, but due to Chinese intervention, Seoul was lost again on January 4, 1951.",
+    "lede": "On June 25, 1950, North Korean forces invaded. By early August, South Korean and UN forces had set up a defensive line along the Nakdong River. Seoul was recaptured via the Incheon Landing, and forces advanced to the Yalu River, but due to Chinese intervention, Seoul was lost again on January 4, 1951.",
     "points": [
      "June 25, 1950 Invasion → Fall of Seoul (June 28) → Nakdong River Defense Line (August~September)",
      "September 15, 1950 Incheon Landing → September 28 Recapture of Seoul → October Advance to Yalu River",
@@ -5249,7 +5249,7 @@
     "chip": "6·25戦争",
     "title": "6·25戦争",
     "headline": "1950.6.25 南侵 → 洛東江防御線 → 9.15 仁川上陸作戦 → ソウル奪還・鴨緑江 → 1·4後退",
-    "lede": "1950年6月25日、北韓軍が南侵し、3ヶ月で洛東江まで押し込まれた。仁川上陸作戦でソウルを奪還し鴨緑江まで北上したが、中国軍の介入により1951年1月4日にソウルを再び明け渡した。",
+    "lede": "1950年6月25日、北韓軍が南侵した。8月初め、韓国軍と国連軍は洛東江一帯に防御線を築いた。仁川上陸作戦でソウルを奪還し鴨緑江まで北上したが、中国軍の介入により1951年1月4日にソウルを再び明け渡した。",
     "points": [
      "1950.6.25 南侵 → ソウル陥落(6.28) → 洛東江防御線(8~9月)",
      "1950.9.15 仁川上陸作戦 → 9.28 ソウル奪還 → 10月 鴨緑江進撃",
@@ -7698,7 +7698,7 @@
     "chip": "朝鮮後期 · 開港",
     "title": "朝鮮後期實學與江華島條約",
     "headline": "1866 丙寅洋擾 · 1871 辛未洋擾 → 1875 雲揚號事件 → 1876 江華島條約(開港)",
-    "lede": "朝鮮後期實學(丁若鏞·朴趾源)與庶民文化發達。興全大院君雖抵禦了丙寅洋擾與辛未洋擾並立下斥和碑，但最終在1876年透過江華島條約開放門戶。",
+    "lede": "朝鮮後期實學(丁若鏞·朴趾源)與庶民文化發達。興宣大院君雖抵禦了丙寅洋擾與辛未洋擾並立下斥和碑，但最終在1876年透過江華島條約開放門戶。",
     "points": [
      "朝鮮後期實學(丁若鏞·朴趾源)與庶民文化發達",
      "丙寅洋擾(1866, 法國) · 辛未洋擾(1871, 美國) — 在江華島擊退 · 斥和碑",
@@ -7719,7 +7719,7 @@
       "place": "江華島 (文殊山城·廣城堡)",
       "people": "梁憲洙(文殊山城)·魚在淵(廣城堡) ↔ 法國",
       "exam": "1866年丙寅洋擾：法國艦隊入侵江華島 — 梁憲洙·魚在淵將其擊退。",
-      "link": "興全大院君於1871年立下斥和碑拒絕通商。",
+      "link": "興宣大院君於1871年立下斥和碑拒絕通商。",
       "vs": {
        "atk": {
         "who": "法國艦隊 (羅茲)",
@@ -7773,7 +7773,7 @@
      }
     ],
     "quote": {
-     "who": "興全大院君",
+     "who": "興宣大院君",
      "role": "斥和碑 · 1871年",
      "lines": [
       "洋夷侵犯，非戰則和，主和賣國。"
@@ -7953,7 +7953,7 @@
     "chip": "6·25戰爭",
     "title": "6·25戰爭",
     "headline": "1950.6.25 南侵 → 洛東江防禦線 → 9.15 仁川登陸作戰 → 收復首爾·鴨綠江 → 1·4後撤",
-    "lede": "1950年6月25日北韓軍南侵，三個月內推進至洛東江。透過仁川登陸作戰收復首爾並推進至鴨綠江，但因中國軍介入，於1951年1月4日再次放棄首爾。",
+    "lede": "1950年6月25日北韓軍南侵。8月初，韓國軍與聯合國軍在洛東江一帶建立防禦線。透過仁川登陸作戰收復首爾並推進至鴨綠江，但因中國軍介入，於1951年1月4日再次放棄首爾。",
     "points": [
      "1950.6.25 南侵 → 首爾陷落(6.28) → 洛東江防禦線(8~9月)",
      "1950.9.15 仁川登陸作戰 → 9.28 收復首爾 → 10月進軍鴨綠江",
@@ -10657,7 +10657,7 @@
     "chip": "6·25战争",
     "title": "6·25战争",
     "headline": "1950.6.25 南侵 → 洛东江防御线 → 9.15 仁川登陆作战 → 收复首尔·鸭绿江 → 1·4后撤",
-    "lede": "1950年6月25日北韩军南侵，三个月内推进至洛东江。通过仁川登陆作战收复首尔并推进至鸭绿江，但因中国军队介入，于1951年1月4日再次放弃首尔。",
+    "lede": "1950年6月25日北韩军南侵。8月初，韩国军与联合国军在洛东江一带建立防御线。通过仁川登陆作战收复首尔并推进至鸭绿江，但因中国军队介入，于1951年1月4日再次放弃首尔。",
     "points": [
      "1950.6.25 南侵 → 首尔陷落(6.28) → 洛东江防御线(8~9月)",
      "1950.9.15 仁川登陆作战 → 9.28 收复首尔 → 10月进军鸭绿江",
