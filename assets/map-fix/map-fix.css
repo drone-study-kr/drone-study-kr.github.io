@@ -1,8 +1,5 @@
 /* 우산노트 지도 공통 보강 v1 (2026-12-30) */
-/* ⑦ 준비되기 전의 옛 화면을 그리지 않는다. display:none 대신 투명으로 두어 초기 크기 계산은 그대로 된다. 스크립트가 멈춰도 6초 뒤에는 보인다 */
-html.us-boot{ background:#070e18; }
-html.us-boot body{ opacity:0 !important; pointer-events:none !important; animation:us-show .01s 6s forwards; }
-@keyframes us-show{ to{ opacity:1; } }
+/* ⑦ 준비되기 전에는 정리 전 배치 대신 #usBoot(제목·재생 바)를 보여 준다. 규칙은 각 지도 머리의 #us-boot-css 에 있다. 스크립트가 멈춰도 20초 뒤에는 화면이 나온다 */
 /* ④ 머리글 */
 #hybRainCv, .top #hybHdrOrder, .top #hybHdr3d{ display:none !important; }
 html.mv2 body .hyb-set-b #hybHdrOrder, .hyb-set-b #hybHdrOrder{ display:inline-block !important; }
@@ -64,3 +61,19 @@ html.ux-fs.ux-lland #fxSwitch[data-at="map"]{ top:8px; }
 /* 2~8장면 순차 공개(discovery-gate)의 지도 위 재생 바도 쓰지 않는다. 재생·시크는 하단 4색 바와 ▶/|| 하나 */
 html body #dgBar.utg-bar{ display:none !important; } html.dg-on.mv-sc:not(.ux-fs) .foot.foot{ top:0; }
 #sgStage{ max-width:min(46vw,260px); overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; }
+
+/* ⑩ 하단 재생 바는 배경이 불투명하다. 보이지 않는 흐림을 계산하지 않는다(전체화면은 반투명이라 그대로) */
+html:not(.ux-fs) body #gvFooter{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; background-color:#0a1422; }
+/* ⑨ PC 학습 모드: 연표 줄이 지도를 덮지 않게 자리를 따로 두고, 지도는 남는 자리를 모두 채운다 (2026-12-31, 한국사 지도의 규칙을 9편 공용으로) */
+@media (min-width:960px){
+  html.mv-sc.globe-on:not(.mv2):not(.ux-fs) #mapbox:not(.hyb-sized){ aspect-ratio:auto !important; max-width:none !important; width:100% !important; }
+  html.mv-sc:not(.ux-fs) > body:not(.fs-open) > .app{ height:calc(100dvh - var(--dockh,64px)) !important; padding-bottom:6px !important; display:flex; flex-direction:column; max-width:none !important; box-sizing:border-box; }
+  html.mv-sc:not(.ux-fs) .board{ flex:1 1 auto; min-height:0; height:auto !important; }
+  html.mv-sc:not(.ux-fs) .stage-col{ height:100%; min-height:0; padding-top:92px; box-sizing:border-box; }
+  html.mv-sc:not(.ux-fs) #mapbox:not(.hyb-sized){ flex:1 1 auto; height:auto !important; min-height:0; max-height:none !important; }
+  html.mv-sc:not(.ux-fs) .side{ max-height:100%; }
+  html.mv-sc:not(.ux-fs) .summary#timelinePanel{ flex-direction:row !important; flex-wrap:wrap !important; align-items:center !important; gap:2px 10px !important; padding:5px 10px 6px !important; max-height:84px; overflow:hidden; }
+  html.mv-sc:not(.ux-fs) .summary#timelinePanel .flow{ flex:1 1 0 !important; min-width:0; flex-wrap:nowrap !important; overflow-x:auto !important; }
+  html.mv-sc:not(.ux-fs) .summary#timelinePanel .ux-era{ display:none !important; }
+  html.mv-sc:not(.ux-fs) .summary#timelinePanel .headline{ flex:1 1 100% !important; margin:0 !important; padding-left:18px; box-sizing:border-box; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left; }
+}

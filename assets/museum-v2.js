@@ -77,7 +77,7 @@ var TUT=[
 window.MV2={
   on:function(){ return root.classList.contains('mv2'); },
   /* [2026-12-30] 헤더 모드 스위처가 부르는 공개 전환 함수 (학습=클래식 재적재) */
-  mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(SC){ put(K.mode,k); try{ location.reload(); }catch(e){} return k; } if(k==='study'){ put(K.mode,'study'); try{ location.reload(); }catch(e){} return 'study'; } setMode(k); return mode; },
+  mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(SC){ put(K.mode,k); (window.USAN_RELOAD||function(){ location.reload(); })(k); return k; } if(k==='study'){ put(K.mode,'study'); (window.USAN_RELOAD||function(){ location.reload(); })('study'); return 'study'; } setMode(k); return mode; },
   current:function(){ return mode; },
   tut:{targets:[['#mapbox'],['#mvTabs'],['#mapCtrl'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
 };
@@ -163,7 +163,7 @@ function capReset(){ if(window.__expCapRefresh) window.__expCapRefresh(); }
 function setMode(m){
   if(m===mode) return;
   /* [2026-12-29 steer] 학습 모드는 클래식 자유 레이아웃 — 화면 구조가 다르므로 새로고침해 전환한다 */
-  if(m==='study'){ put(K.mode,'study'); try{ location.reload(); }catch(e){} return; }
+  if(m==='study'){ put(K.mode,'study'); (window.USAN_RELOAD||function(){ location.reload(); })('study'); return; }
   mode=m; put(K.mode,m);
   MODES.forEach(function(x){ root.classList.toggle('mv-'+x,x===m); });
   root.classList.remove('mv-lg'); if(m==='watch') quick(false);
@@ -280,7 +280,7 @@ function initStudyClassic(){
   var t=el('div','mvTabs','mv-seg'); t.setAttribute('role','radiogroup');
   MODES.forEach(function(k){
     var b=el('button'); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('data-k',k);
-    b.addEventListener('click',function(e){ e.stopPropagation(); if(k===mode) return; put(K.mode,k); try{ location.reload(); }catch(er){} });
+    b.addEventListener('click',function(e){ e.stopPropagation(); if(k===mode) return; put(K.mode,k); (window.USAN_RELOAD||function(){ location.reload(); })(k); });
     t.appendChild(b);
   });
   doc.body.appendChild(t);

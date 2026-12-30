@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 var doc=document, root=doc.documentElement, LI=['ko','en','ja','zh-TW','zh-CN'];
-var TX={ hint:['고성능 권장','Fast device','高性能推奨','建議高效能','建议高性能'], scene:['장면','Scene','場面','場景','场景'], q:['연출 품질','Quality','演出の品質','演出品質','演出质量'], watch:['감상 · 자동 재생','Watch · Auto-play','鑑賞 · 自動再生','觀賞 · 自動播放','观赏 · 自动播放'],
+var TX={ veil:['화면을 바꾸고 있습니다','Switching view','表示を切り替えています','正在切換檢視','正在切换视图'], hint:['고성능 권장','Fast device','高性能推奨','建議高效能','建议高性能'], scene:['장면','Scene','場面','場景','场景'], q:['연출 품질','Quality','演出の品質','演出品質','演出质量'], watch:['감상 · 자동 재생','Watch · Auto-play','鑑賞 · 自動再生','觀賞 · 自動播放','观赏 · 自动播放'],
   explore:['탐험 · 자유 이동','Explore · Move freely','探検 · 自由に移動','探索 · 自由移動','探索 · 自由移动'],
   later:['감상·학습 재생에 적용됩니다','Applies to playback in Watch and Study','鑑賞・学習の再生に適用されます','套用於觀賞與學習的播放','应用于观赏与学习的播放'],
   study:['학습 · 카드+해설','Study · Cards + notes','学習 · カード+解説','學習 · 卡片+解說','学习 · 卡片+解说'],
@@ -128,10 +128,17 @@ function modeTip(k){ var L=[$('#mvHdrModes'),$('#mvTabs')].filter(shown)[0], b=L
   put(); off(4000); requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(my===mN){ put(); off(1800); } }); }); return true; }
 function tipAgain(){ var k=null, n=0; try{ k=sessionStorage.getItem(TK); sessionStorage.removeItem(TK); }catch(e){} if(k) (function w(){ if(!modeTip(k)&&n++<40) setTimeout(w,80); })(); }
 doc.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#mvHdrModes button,#mvTabs button'); if(!b) return; var k=b.getAttribute('data-m')||b.getAttribute('data-k'); if(MODES.indexOf(k)<0) k=MODES[$$('button',b.parentNode).indexOf(b)]; if(!k) return; modeTip(k); try{ if((k==='study')!==has('mv-sc')) sessionStorage.setItem(TK,k); }catch(x){}
-  var my=++want; setTimeout(function(){ if(my!==want) return; var st=has('mv-sc'), ok=st?k==='study':has('mv2')&&has('mv-'+k); if(ok) return; if(!st&&k!=='study'&&window.MV2&&MV2.mode&&has('mv2')){ try{ MV2.mode(k); if(has('mv-'+k)) return; }catch(x){} } try{ localStorage.setItem('usannote_mv2_mode_v1',k); }catch(x){} location.reload(); },150); },true);
+  var my=++want; setTimeout(function(){ if(my!==want) return; var st=has('mv-sc'), ok=st?k==='study':has('mv2')&&has('mv-'+k); if(ok) return; if(!st&&k!=='study'&&window.MV2&&MV2.mode&&has('mv2')){ try{ MV2.mode(k); if(has('mv-'+k)) return; }catch(x){} } try{ localStorage.setItem('usannote_mv2_mode_v1',k); }catch(x){} USAN_RELOAD(k); },150); },true);
 
 /* ═ ⑦ 첫 화면 ═ */
-function reveal(){ if(!has('us-boot')) return; var t0=performance.now(); (function w(){ var ui=has('mv-ready')||has('mv-sc-ready')||!(has('mv2')||has('mv-sc')), t=performance.now()-t0, G=window.EXPLORATION_GLOBE, map=has('globe-on')?!!(G&&G.state&&G.state().renderCount>1):t>900||!!(G&&G.mode&&G.mode()==='2d'&&t>250); if((ui&&map)||t>3500){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove('us-boot'); safe(tipAgain); }); }); return; } setTimeout(w,40); })(); }
+/* 학습 모드는 화면 구조가 달라 새로 읽어야 한다. 빈 화면이 보이지 않게 첫 화면(제목·재생 바)을 먼저 덮고, 보던 지도 그림을 다음 화면에 넘긴다 */
+var going=0;
+window.USAN_RELOAD=function(k){ if(going) return; going=1; var b=$('#usBoot'), u='';
+  try{ var c=$('#globeCanvas'); if(c&&c.width>8&&has('globe-on')){ var w=Math.min(720,c.width), d=doc.createElement('canvas'); d.width=w; d.height=Math.max(1,Math.round(c.height*w/c.width)); d.getContext('2d').drawImage(c,0,0,d.width,d.height); u=d.toDataURL('image/jpeg',.6); } }catch(e){}
+  try{ sessionStorage.setItem('usannote_veil',JSON.stringify({t:Date.now(),img:u})); }catch(e){}
+  if(b){ try{ b.setAttribute('data-mode',k||'watch'); $('p',b).textContent=T('veil'); $('b',b).textContent=($('#pageTitle')||{}).textContent||''; if(u) $('.ub-map',b).style.backgroundImage='url('+u+')'; }catch(e){} root.classList.add('us-boot'); }
+  var n=0; function go(){ if(n++) return; try{ location.reload(); }catch(e){} } requestAnimationFrame(function(){ requestAnimationFrame(go); }); setTimeout(go,300); };
+function reveal(){ if(!has('us-boot')) return; var t0=performance.now(); (function w(){ var ui=has('mv-ready')||has('mv-sc-ready')||!(has('mv2')||has('mv-sc')), t=performance.now()-t0, G=window.EXPLORATION_GLOBE, map=has('globe-on')?!!(G&&G.state&&G.state().renderCount>1):t>900||!!(G&&G.mode&&G.mode()==='2d'&&t>250); if((ui&&(map||t>3500))||t>9000){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove('us-boot'); safe(tipAgain); }); }); return; } setTimeout(w,40); })(); }
 
 function all(){ safe(run); safe(header); safe(fxSync); safe(badge); safe(caption); safe(capsule); safe(draw); }
 var q=0; function soon(){ if(!q) q=requestAnimationFrame(function(){ q=0; all(); }); }

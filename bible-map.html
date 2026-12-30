@@ -2,7 +2,32 @@
 <html lang="ko">
 <head>
 <script id="us-boot-js">/* 첫 그림 전에 실행: 준비되기 전의 옛 화면을 가린다 */(function(){try{var s=location.search;if(/[?&]preview=60(?:&|$)/.test(s))return;document.documentElement.classList.add('us-boot');}catch(e){}})();</script>
-<style id="us-boot-css">html.us-boot{background:#070e18}html.us-boot body{opacity:0}</style>
+<style id="us-boot-css">
+/* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
+#usBoot{display:none}
+html.us-boot{background:#070e18}
+html.us-boot body>:not(#usBoot){opacity:0;pointer-events:none;animation:us-show .01s 20s forwards}
+html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z-index:2147483600;background:#080e17;color:#efe9dc;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans SC","Malgun Gothic",sans-serif;animation:us-hide .01s 20s forwards}
+@keyframes us-show{to{opacity:1}}
+@keyframes us-hide{to{visibility:hidden}}
+#usBoot .ub-top{flex:0 0 52px;display:flex;align-items:center;gap:15px;padding:0 16px 0 22px;border-bottom:1px solid rgba(210,190,150,.12)}
+#usBoot .ub-top svg{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#usBoot .ub-top b{font-size:18px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#usBoot .ub-map{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding:0 16px 28px;background:#0a1727 center/cover no-repeat}
+#usBoot .ub-map::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,14,23,.25),rgba(8,14,23,.62))}
+#usBoot .ub-map p{position:relative;margin:0;font-size:15px;line-height:1.4;color:#d8d3c7;text-align:center;word-break:keep-all}
+#usBoot .ub-bar{flex:0 0 auto;box-sizing:border-box;height:206px;padding:0 16px 6px;border-top:1px solid rgba(210,190,150,.17);display:flex;flex-direction:column;justify-content:flex-end;gap:22px}
+#usBoot .ub-line{height:8px;border-radius:2px;background:linear-gradient(90deg,#3b2430 25%,#3a3323 25% 50%,#1c3150 50% 75%,#1b3b39 75%)}
+#usBoot .ub-play{display:flex;align-items:center;justify-content:center;gap:32px;height:58px}
+#usBoot .ub-play svg{width:20px;height:20px;fill:currentColor}
+#usBoot .ub-play i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#d2ab63;color:#141a26}
+#usBoot .ub-play i svg{width:24px;height:24px}
+#usBoot[data-mode="explore"] .ub-play{visibility:hidden}
+@media (max-width:959px){#usBoot .ub-top{padding-left:17px;gap:14px}}
+@media (min-width:960px) and (min-height:521px){#usBoot .ub-bar{height:178px;gap:26px}}
+@media (max-height:520px){#usBoot .ub-bar{height:92px;gap:8px}#usBoot .ub-play i{width:46px;height:46px}#usBoot .ub-play{height:48px}}
+@media (prefers-reduced-motion:reduce){html.us-boot body *{transition:none!important}}
+</style>
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -24,6 +49,8 @@
 <meta name="twitter:title" content="성경 지도 — 우산노트">
 <meta name="twitter:description" content="아브라함에서 사도 바울까지 — 성경 지도 8장면 인터랙티브 지도와 AI 음성 도슨트">
 <meta name="twitter:image" content="https://usannote.com/assets/og/bible-map.jpg">
+<link rel="icon" type="image/svg+xml" href="icons/favicon-bv6.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-bv6.png">
 <title>성경 지도 — 우산노트</title>
 <style>
 /* ── 우산노트 세계사 지도 — 로마 제국 흥망성쇠 (BC 509 ~ AD 476/1453) ──
@@ -503,7 +530,7 @@ var TUT=[
 window.MV2={
   on:function(){ return root.classList.contains('mv2'); },
   /* [2026-12-30] 헤더 모드 스위처가 부르는 공개 전환 함수 (학습=클래식 재적재) */
-  mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(SC){ put(K.mode,k); try{ location.reload(); }catch(e){} return k; } if(k==='study'){ put(K.mode,'study'); try{ location.reload(); }catch(e){} return 'study'; } setMode(k); return mode; },
+  mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(SC){ put(K.mode,k); (window.USAN_RELOAD||function(){ location.reload(); })(k); return k; } if(k==='study'){ put(K.mode,'study'); (window.USAN_RELOAD||function(){ location.reload(); })('study'); return 'study'; } setMode(k); return mode; },
   current:function(){ return mode; },
   tut:{targets:[['#mapbox'],['#mvTabs'],['#mapCtrl'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
 };
@@ -589,7 +616,7 @@ function capReset(){ if(window.__expCapRefresh) window.__expCapRefresh(); }
 function setMode(m){
   if(m===mode) return;
   /* [2026-12-29 steer] 학습 모드는 클래식 자유 레이아웃 — 화면 구조가 다르므로 새로고침해 전환한다 */
-  if(m==='study'){ put(K.mode,'study'); try{ location.reload(); }catch(e){} return; }
+  if(m==='study'){ put(K.mode,'study'); (window.USAN_RELOAD||function(){ location.reload(); })('study'); return; }
   mode=m; put(K.mode,m);
   MODES.forEach(function(x){ root.classList.toggle('mv-'+x,x===m); });
   root.classList.remove('mv-lg'); if(m==='watch') quick(false);
@@ -708,7 +735,7 @@ function initStudyClassic(){
   var t=el('div','mvTabs','mv-seg'); t.setAttribute('role','radiogroup');
   MODES.forEach(function(k){
     var b=el('button'); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('data-k',k);
-    b.addEventListener('click',function(e){ e.stopPropagation(); if(k===mode) return; put(K.mode,k); try{ location.reload(); }catch(er){} });
+    b.addEventListener('click',function(e){ e.stopPropagation(); if(k===mode) return; put(K.mode,k); (window.USAN_RELOAD||function(){ location.reload(); })(k); });
     t.appendChild(b);
   });
   doc.body.appendChild(t);
@@ -2999,9 +3026,23 @@ html.mv2.mv-explore body #sgBar, html.mv2.mv-explore body #sgMsg{ display:none !
 html.ux-fs.gv2.mv2.mv-watch.ux-idle:not(.ux-keep) body #legend{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease; }
 </style>
 
-<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=4">
+<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=5">
 </head>
 <body>
+<div id="usBoot" role="status">
+  <div class="ub-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><b>성경 지도</b></div>
+  <div class="ub-map"><p>지도를 준비하고 있습니다</p></div>
+  <div class="ub-bar" aria-hidden="true"><div class="ub-line"></div><div class="ub-play"><svg viewBox="0 0 24 24"><path d="M19 5v14L8.5 12zM5 5h2v14H5z"/></svg><i><svg viewBox="0 0 24 24"><path d="M7.5 4.5v15L20 12z"/></svg></i><svg viewBox="0 0 24 24"><path d="M5 5v14l10.5-7zM17 5h2v14h-2z"/></svg></div></div>
+</div>
+<script id="us-boot-text">/* 첫 화면의 언어·모드, 그리고 모드를 바꿀 때 넘겨받은 직전 지도 그림 */(function(){
+var b=document.getElementById('usBoot'), T={"en": "Bible Map", "ja": "聖書地図", "zh-TW": "聖經地圖", "zh-CN": "圣经地图"}, W={en:['Preparing the map','Switching view'],ja:['地図を準備しています','表示を切り替えています'],'zh-TW':['正在準備地圖','正在切換檢視'],'zh-CN':['正在准备地图','正在切换视图']}, L='ko', m='', v=null;
+try{ L=localStorage.getItem('usan_lang')||'ko'; m=localStorage.getItem('usannote_mv2_mode_v1')||''; v=JSON.parse(sessionStorage.getItem('usannote_veil')||'null'); sessionStorage.removeItem('usannote_veil'); }catch(e){}
+if(!/^(watch|explore|study)$/.test(m)) m=innerWidth>=960&&innerHeight>520?'explore':'watch';
+b.setAttribute('data-mode',m); var on=v&&Date.now()-v.t<15000;
+if(T[L]) b.querySelector('b').textContent=T[L];
+b.querySelector('p').textContent=(W[L]||['지도를 준비하고 있습니다','화면을 바꾸고 있습니다'])[on?1:0];
+if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
+})();</script>
 <div class="app">
   <header class="top">
     <a class="brandback" id="backLink" href="./index.html#history/religion" aria-label="우산노트 홈으로 이동"><span id="backLbl">← 우산노트</span></a>
@@ -7923,7 +7964,7 @@ window.__EXP_GEO__={"scale":0.001,"land":"CwL2L-nM5TS3Q5zpIdI6FgDw2BZ2DZ2zJ4XT1P
    · 기준판: 대항해시대 지도의 지구본 엔진(assets/discovery-3d-embed/globe.js v2.4). 셰이더·그래픽 묶음은 같은 파일을 함께 쓴다
    · 성경 편에서 바뀐 것
        - 지도는 처음부터 끝까지 3D 지구본 하나다. 2D 전환 버튼이 없고, WebGL 을 쓸 수 없는 기기에서만 평면 지도로 대신한다
-       - 해안선·호수·강은 1:1,000만 자료(bible-geo.js 와 같은 Natural Earth), 산줄기 음영도 bible-geo.js 의 중동·지중해 그림을 쓴다
+       - 해안선·호수·강은 1:1,000만 자료(bible-geo.js 와 같은 Natural Earth), 산줄기 음영은 bible-geo.js 에서 나눈 3d-lite/relief/bible-local.41b98ead.webp 을 쓴다
        - 갈릴리처럼 좁은 무대까지 다가갈 수 있게 카메라 최소 거리·지평선 판정·선 높이를 고쳤다
        - 배 대신 여정을 따라가는 작은 빛점 하나. 걸어간 길과 뱃길에 함께 쓴다
        - preserveDrawingBuffer:true, 화면 배율 1.5 이하(발열·깜빡임 방지)
@@ -8402,8 +8443,10 @@ var EU=[['uDep','depth',4],['uSea','sea',5],['uNx','nx',6],['uNy','ny',7],['uAo'
 function tex0(){ var d={depth:184,sea:128,nx:128,ny:128,ao:128,elev:40,cloud:0,alb:90}; Q2.tex={}; Q2.k=0; Q2.res={}; Q2.had={};
   Object.keys(d).forEach(function(k){ var t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([d[k],d[k],d[k],255])); Q2.tex[k]=t; }); }
 function aniso2(){ var af=gl.getExtension('EXT_texture_filter_anisotropic'); if(af) gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(PSET().aniso,gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); }
+/* 큰 지형 그림은 화면(제목·재생 바·지구본 첫 그림)이 준비된 뒤에 받는다 */
+function afterLoad(fn){ var t=0; function w(){ if(document.documentElement.classList.contains('us-boot')&&t++<50) setTimeout(w,60); else fn(); } if(document.readyState==='complete') w(); else window.addEventListener('load',w); }
 function earthJs(tag){ window.__EARTH_P=window.__EARTH_P||{}; if(window.__EARTH_P[tag]) return window.__EARTH_P[tag];
-  return window.__EARTH_P[tag]=new Promise(function(ok,no){ var s=document.createElement('script'); s.src=V2+'usannote-earth-'+tag+'.js'; s.onerror=no; s.onload=function(){ var S=window.__EARTH[tag], K=Object.keys(S), o={}; Promise.all(K.map(function(k){ var im=new Image(); im.src=S[k]; return im.decode().then(function(){ o[k]=im; }); })).then(function(){ ok(o); },no); }; document.head.appendChild(s); }); }
+  return window.__EARTH_P[tag]=new Promise(function(ok,no){ var s=document.createElement('script'); s.src=V2+'usannote-earth-'+tag+'.js'; s.onerror=no; s.onload=function(){ var S=window.__EARTH[tag], K=Object.keys(S), o={}; Promise.all(K.map(function(k){ var im=new Image(); im.src=S[k]; return im.decode().then(function(){ o[k]=im; }); })).then(function(){ ok(o); },no); }; afterLoad(function(){ document.head.appendChild(s); }); }); }
 function earthUp(tag){ if(Q2.had[tag]) return Promise.resolve(); Q2.had[tag]=1; var g0=gl; return earthJs(tag).then(function(set){ if(gl!==g0||!gl) return;
   Object.keys(set).forEach(function(k){ var im=set[k], c=k==='alb', t=gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,t); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     gl.texImage2D(gl.TEXTURE_2D,0,c?gl.RGB8:gl.R8,c?gl.RGB:gl.RED,gl.UNSIGNED_BYTE,im); gl.pixelStorei(gl.UNPACK_ALIGNMENT,4); gl.generateMipmap(gl.TEXTURE_2D);
@@ -8509,10 +8552,8 @@ function initGL(){
   Q2.relW=0; relImgLoading=false; loadRelief(); earthUp('2k').then(function(){ if(PSET().tex==='4k') setTimeout(function(){ if(gl) earthUp('4k'); },500); });
   return true;
 }
-var LOCAL_BOX=[-12,10,78,42], LOCAL_URL=null;
-function localRelief(){ return LOCAL_URL||(LOCAL_URL=fetch('bible-geo.js').then(function(r){ if(!r.ok) throw new Error('relief '+r.status); return r.text(); }).then(function(t){
-  var k=t.indexOf('"relief":{"bbox":['), b=/"bbox":\[([^\]]+)\]/.exec(t.slice(k,k+80)), q=t.indexOf('data:image/webp;base64,',k); if(k<0||!b||q<0) throw new Error('relief');
-  b=b[1].split(',').map(Number); LOCAL_BOX=[b[0],b[1],b[2]-b[0],b[3]-b[1]]; var s=atob(t.slice(q+23,t.indexOf('"',q))), n=s.length, a=new Uint8Array(n); while(n--) a[n]=s.charCodeAt(n); return URL.createObjectURL(new Blob([a],{type:'image/webp'})); })); }
+/* 중동·지중해 산줄기 그림: bible-geo.js 안의 것과 같은 그림을 파일로 나눴다(지도에는 이 그림만 필요하다) */
+var LOCAL_BOX=[-12,10,78,42], LOCAL_URL='assets/3d-lite/relief/bible-local.41b98ead.webp';
 function loadRelief(){
   if(relImgLoading||Q2.relW>=9000) return;
   relImgLoading=true;
@@ -8536,9 +8577,9 @@ function loadRelief(){
   };
   img.onerror=function(){ relImgLoading=false; };
   state.hasReliefImg=img;
-  if(!local){ img.src=V2+'relief.webp'; return; }
-  /* bible-geo.js 는 실행하지 않고 그림만 꺼내 쓴다 */
-  localRelief().then(function(u){ if(gl===g0) img.src=u; else relImgLoading=false; }, function(){ relImgLoading=false; Q2.relW=9999; });
+  if(!local){ afterLoad(function(){ img.src=V2+'relief.webp'; }); return; }
+  img.onerror=function(){ relImgLoading=false; Q2.relW=9999; };
+  img.src=LOCAL_URL;
 }
 
 function makeBuf(arrOrView, isFloat){
@@ -11768,7 +11809,7 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   requestAnimationFrame(loop);
 })();
 </script>
-<script src="assets/map-fix/map-fix.js?v=4" defer></script>
+<script src="assets/map-fix/map-fix.js?v=5" defer></script>
 <script id="bible-quality-js">
 /* ═══ 상단 [표준 | 풀 연출] = 지구본 화질 ═══
    같은 3D 지구본의 그림 품질만 바꾼다(다른 화면으로 갈아타지 않는다). 풀 연출은 고화질 셰이더·상세 지구 그림을 쓴다. 두 화질 모두 화면 배율은 1.5 이하 */

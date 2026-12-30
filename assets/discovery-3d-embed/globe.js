@@ -495,8 +495,10 @@ var EU=[['uDep','depth',4],['uSea','sea',5],['uNx','nx',6],['uNy','ny',7],['uAo'
 function tex0(){ var d={depth:184,sea:128,nx:128,ny:128,ao:128,elev:40,cloud:0,alb:90}; Q2.tex={}; Q2.k=0; Q2.res={}; Q2.had={};
   Object.keys(d).forEach(function(k){ var t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([d[k],d[k],d[k],255])); Q2.tex[k]=t; }); }
 function aniso2(){ var af=gl.getExtension('EXT_texture_filter_anisotropic'); if(af) gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(PSET().aniso,gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT))); }
+/* 큰 지형 그림은 화면(제목·재생 바·지구본 첫 그림)이 준비된 뒤에 받는다 */
+function afterLoad(fn){ var t=0; function w(){ if(document.documentElement.classList.contains('us-boot')&&t++<50) setTimeout(w,60); else fn(); } if(document.readyState==='complete') w(); else window.addEventListener('load',w); }
 function earthJs(tag){ window.__EARTH_P=window.__EARTH_P||{}; if(window.__EARTH_P[tag]) return window.__EARTH_P[tag];
-  return window.__EARTH_P[tag]=new Promise(function(ok,no){ var s=document.createElement('script'); s.src=V2+'usannote-earth-'+tag+'.js'; s.onerror=no; s.onload=function(){ var S=window.__EARTH[tag], K=Object.keys(S), o={}; Promise.all(K.map(function(k){ var im=new Image(); im.src=S[k]; return im.decode().then(function(){ o[k]=im; }); })).then(function(){ ok(o); },no); }; document.head.appendChild(s); }); }
+  return window.__EARTH_P[tag]=new Promise(function(ok,no){ var s=document.createElement('script'); s.src=V2+'usannote-earth-'+tag+'.js'; s.onerror=no; s.onload=function(){ var S=window.__EARTH[tag], K=Object.keys(S), o={}; Promise.all(K.map(function(k){ var im=new Image(); im.src=S[k]; return im.decode().then(function(){ o[k]=im; }); })).then(function(){ ok(o); },no); }; afterLoad(function(){ document.head.appendChild(s); }); }); }
 function earthUp(tag){ if(Q2.had[tag]) return Promise.resolve(); Q2.had[tag]=1; var g0=gl; return earthJs(tag).then(function(set){ if(gl!==g0||!gl) return;
   Object.keys(set).forEach(function(k){ var im=set[k], c=k==='alb', t=gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,t); gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
     gl.texImage2D(gl.TEXTURE_2D,0,c?gl.RGB8:gl.R8,c?gl.RGB:gl.RED,gl.UNSIGNED_BYTE,im); gl.pixelStorei(gl.UNPACK_ALIGNMENT,4); gl.generateMipmap(gl.TEXTURE_2D);
@@ -622,7 +624,7 @@ function loadRelief(){
     }catch(e){}
   };
   img.onerror=function(){ relImgLoading=false; };
-  img.src=want>4096?V2+'relief-8k.webp':(want>2048?V2+'relief-4k.webp':'assets/discovery-3d-embed/relief.webp');
+  afterLoad(function(){ img.src=want>4096?V2+'relief-8k.webp':(want>2048?V2+'relief-4k.webp':'assets/discovery-3d-embed/relief.webp'); });
   state.hasReliefImg=img;
 }
 
