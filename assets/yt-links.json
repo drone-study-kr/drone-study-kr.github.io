@@ -1,0 +1,149 @@
+{
+  "videos": [],
+  "slides": {
+    "exploration-map": {
+      "titles": {
+        "ko": "대항해시대",
+        "en": "Age of Exploration",
+        "ja": "大航海時代",
+        "zh-TW": "大航海時代",
+        "zh-CN": "大航海时代"
+      },
+      "hooks": {
+        "ko": "바다는 어떻게 세계를 하나로 묶었는가",
+        "en": "How the Seas Connected the World",
+        "ja": "海はどのように世界を一つに結んだのか",
+        "zh-TW": "海洋如何將世界連成一片？",
+        "zh-CN": "海洋如何将世界连成一体？"
+      }
+    },
+    "roman-empire-map": {
+      "titles": {
+        "ko": "로마 제국",
+        "en": "Roman Empire",
+        "ja": "ローマ帝国",
+        "zh-TW": "羅馬帝國",
+        "zh-CN": "罗马帝国"
+      },
+      "hooks": {
+        "ko": "작은 도시 로마는 어떻게 지중해를 품었는가",
+        "en": "How One City Came to Rule the Mediterranean",
+        "ja": "小さな都市ローマはいかに地中海を制したのか",
+        "zh-TW": "小城羅馬如何擁有整片地中海？",
+        "zh-CN": "小城罗马如何拥有整片地中海？"
+      }
+    },
+    "ww2-map": {
+      "titles": {
+        "ko": "2차 세계대전",
+        "en": "World War II",
+        "ja": "第二次世界大戦",
+        "zh-TW": "第二次世界大戰",
+        "zh-CN": "第二次世界大战"
+      },
+      "hooks": {
+        "ko": "전쟁은 어떻게 온 세계로 번졌는가",
+        "en": "How One War Engulfed the World",
+        "ja": "戦争はいかに全世界へ広がったのか",
+        "zh-TW": "戰火如何蔓延到全世界？",
+        "zh-CN": "战火如何蔓延到全世界？"
+      }
+    },
+    "world-civ-map": {
+      "titles": {
+        "ko": "세계 4대 문명",
+        "en": "Four Great Civilizations",
+        "ja": "世界四大文明",
+        "zh-TW": "世界四大文明",
+        "zh-CN": "世界四大文明"
+      },
+      "hooks": {
+        "ko": "문명은 왜 큰 강가에서 태어났는가",
+        "en": "Why Civilizations Rose Beside Great Rivers",
+        "ja": "文明はなぜ大河のほとりで生まれたのか",
+        "zh-TW": "文明為何誕生在大河之畔？",
+        "zh-CN": "文明为何诞生在大河之畔？"
+      }
+    },
+    "money-power-map": {
+      "titles": {
+        "ko": "돈의 권력",
+        "en": "Money & Power",
+        "ja": "お金の権力",
+        "zh-TW": "金錢與權力",
+        "zh-CN": "金钱与权力"
+      },
+      "hooks": {
+        "ko": "돈은 어떻게 세계의 권력을 옮겼는가",
+        "en": "How Money Moved the Centers of World Power",
+        "ja": "お金はいかに世界の権力を動かしたのか",
+        "zh-TW": "金錢如何轉移世界的權力？",
+        "zh-CN": "金钱如何转移世界的权力？"
+      }
+    },
+    "ww1-map": {
+      "titles": {
+        "ko": "1차 세계대전",
+        "en": "World War I",
+        "ja": "第一次世界大戦",
+        "zh-TW": "第一次世界大戰",
+        "zh-CN": "第一次世界大战"
+      },
+      "hooks": {
+        "ko": "사라예보의 총성은 왜 세계대전이 되었는가",
+        "en": "How Shots in Sarajevo Became a World War",
+        "ja": "サラエボの銃声はなぜ世界大戦になったのか",
+        "zh-TW": "塞拉耶佛的槍聲為何引爆世界大戰？",
+        "zh-CN": "萨拉热窝的枪声为何引爆世界大战？"
+      }
+    },
+    "crusades-map": {
+      "titles": {
+        "ko": "십자군 전쟁",
+        "en": "The Crusades",
+        "ja": "十字軍遠征",
+        "zh-TW": "十字軍東征",
+        "zh-CN": "十字军东征"
+      },
+      "hooks": {
+        "ko": "십자군은 왜 200년 가까이 동쪽으로 향했는가",
+        "en": "Why Crusaders Marched East for Nearly 200 Years",
+        "ja": "十字軍はなぜ200年近く東へ向かったのか",
+        "zh-TW": "十字軍為何近兩百年不斷東征？",
+        "zh-CN": "十字军为何近两百年不断东征？"
+      }
+    },
+    "bible-map": {
+      "titles": {
+        "ko": "성경의 역사",
+        "en": "History of the Bible",
+        "ja": "聖書の歴史",
+        "zh-TW": "聖經的歷史",
+        "zh-CN": "圣经的历史"
+      },
+      "hooks": {
+        "ko": "성경의 이야기는 어떤 땅을 지나왔는가",
+        "en": "The Lands Behind the Story of the Bible",
+        "ja": "聖書の物語はどの地を旅したのか",
+        "zh-TW": "聖經的故事走過哪些土地？",
+        "zh-CN": "圣经的故事走过哪些土地？"
+      }
+    },
+    "history-map": {
+      "titles": {
+        "ko": "한국사",
+        "en": "Korean History",
+        "ja": "韓国史",
+        "zh-TW": "韓國史",
+        "zh-CN": "韩国史"
+      },
+      "hooks": {
+        "ko": "한반도의 역사는 어떻게 이어져 왔는가",
+        "en": "How Korea’s History Unfolded",
+        "ja": "韓国の歴史はどう受け継がれてきたのか",
+        "zh-TW": "韓國的歷史如何一路延續至今？",
+        "zh-CN": "韩国的历史如何一路延续至今？"
+      }
+    }
+  }
+}

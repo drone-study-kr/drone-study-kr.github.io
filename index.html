@@ -2777,13 +2777,13 @@ html .astra-hero .hero-badge{
 }
 html .astra-hero .hero-badge i{ flex:0 0 auto; width:5px; height:5px; border-radius:50%; background:#F4C95D; box-shadow:0 0 0 2.5px rgba(244,201,93,.22); }
 html .astra-hero .hero-body{ position:relative; z-index:2; margin-top:-26px; padding:0 16px 16px; }
-html .astra-hero h1{
+html .astra-hero .sc-h{
   margin:0; font-family:var(--serif); font-weight:600; font-size:21.5px; line-height:1.43; letter-spacing:-.028em;
   color:#FBF7EE; word-break:keep-all; text-wrap:balance; text-shadow:0 2px 12px rgba(4,10,20,.55);
 }
-html[data-lang="en"] .astra-hero h1{ letter-spacing:-.01em; }
-html[data-lang="ja"] .astra-hero h1{ letter-spacing:-.01em; word-break:normal; line-break:strict; overflow-wrap:anywhere; font-size:20px; }
-html[data-lang="zh-TW"] .astra-hero h1, html[data-lang="zh-CN"] .astra-hero h1{ letter-spacing:-.01em; word-break:normal; overflow-wrap:anywhere; }
+html[data-lang="en"] .astra-hero .sc-h{ letter-spacing:-.01em; }
+html[data-lang="ja"] .astra-hero .sc-h{ letter-spacing:-.01em; word-break:normal; line-break:strict; overflow-wrap:anywhere; font-size:20px; }
+html[data-lang="zh-TW"] .astra-hero h1, html[data-lang="zh-CN"] .astra-hero .sc-h{ letter-spacing:-.01em; word-break:normal; overflow-wrap:anywhere; }
 html .astra-hero .hero-meta{
   margin:8px 0 0; font-family:var(--sans); font-size:10.5px; font-weight:600; line-height:1.4;
   letter-spacing:-.005em; color:rgba(228,236,247,.68); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
@@ -2813,7 +2813,7 @@ html .astra-hero .hero-btn:focus-visible{ outline:2px solid #F4C95D; outline-off
   html .astra-hero .hero-media{ height:clamp(220px, 26vw, 300px); }
   html .astra-hero .hero-media img{ height:100%; }
   html .astra-hero .hero-body{ margin-top:-34px; padding:0 26px 22px; }
-  html .astra-hero h1{ font-size:clamp(24px, 2.6vw, 34px); line-height:1.35; }
+  html .astra-hero .sc-h{ font-size:clamp(24px, 2.6vw, 34px); line-height:1.35; }
   html .astra-hero .hero-meta{ font-size:12.5px; margin-top:10px; }
   html .astra-hero .hero-badge{ top:16px; left:16px; font-size:11px; padding:6px 12px 6px 11px; }
   html .astra-hero .hero-cta{ max-width:460px; margin-top:18px; }
@@ -4038,6 +4038,71 @@ html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d.is-ytlock .vid-play{ opa
 .yt-tip.is-on{ opacity:1; visibility:visible; }
 @media (prefers-reduced-motion:reduce){ .yt-tip{ transition:none; } }
 </style>
+<style id="usan-hero-show">
+/* 2026-12-31: 메인 히어로 추천 쇼케이스 — 5편 · 6초마다 전환 · 실시간 3D 지구본 1개가 편마다 중심을 옮긴다 */
+html section.astra-hero{ touch-action:pan-y; -webkit-user-select:none; user-select:none; }
+html .astra-hero .hero-media canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+html .astra-hero .sc-gl{ z-index:0; opacity:0; transition:opacity .6s ease; }
+html .astra-hero .sc-ov{ z-index:1; opacity:0; transition:opacity .6s ease; }
+html .astra-hero.sc-ready .sc-gl, html .astra-hero.sc-ready .sc-ov{ opacity:1; }
+html .astra-hero.sc-flat .sc-gl, html .astra-hero.sc-flat .sc-ov{ display:none; }
+html .astra-hero .hero-media img.sc-flatimg{ z-index:0; opacity:0; transition:opacity .7s ease; object-position:center; }
+html .astra-hero .hero-media img.sc-flatimg.on{ opacity:1; }
+html .astra-hero .sc-hit{ position:absolute; inset:0; z-index:3; display:block; -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; -webkit-user-drag:none; }
+html .astra-hero .hero-badge{ z-index:4; pointer-events:none; }
+html .astra-hero .hero-badge.is-new i{ display:none; }
+html .astra-hero .hero-badge b{ display:none; margin:-1px 1px -1px -3px; padding:2px 6px; border-radius:6px; background:#F4C95D; color:#132340; font-size:.96em; font-weight:900; letter-spacing:.04em; }
+html .astra-hero .hero-badge.is-new b{ display:inline-block; }
+html .astra-hero .hero-body{ z-index:4; pointer-events:none; }
+html .astra-hero .hero-body .hero-cta, html .astra-hero .hero-body .sc-dots{ pointer-events:auto; }
+/* 다섯 편의 글을 한 칸에 겹쳐 두어 전환할 때 높이가 변하지 않는다 */
+html .astra-hero .sc-txts{ display:grid; }
+html .astra-hero .sc-txt{ grid-area:1 / 1; align-self:end; min-width:0; opacity:0; visibility:hidden; transform:translateY(6px); transition:opacity .55s ease, transform .55s ease, visibility 0s linear .55s; }
+html .astra-hero .sc-txt.on{ opacity:1; visibility:visible; transform:none; transition:opacity .65s ease .12s, transform .65s ease .12s, visibility 0s; }
+html .astra-hero .sc-h, html .astra-hero .sc-k{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+html .astra-hero .sc-h{ font-family:var(--sans); font-weight:800; font-size:25px; line-height:1.3; }
+html[data-lang="ja"] .astra-hero .sc-h{ font-size:24px; }
+html .astra-hero .sc-k{ margin:5px 0 0; font-family:var(--sans); font-size:14px; font-weight:600; line-height:1.42; letter-spacing:-.015em; color:rgba(240,245,252,.90); word-break:keep-all; text-wrap:balance; text-shadow:0 1px 8px rgba(4,10,20,.6); }
+html[data-lang="ja"] .astra-hero .sc-k, html[data-lang^="zh"] .astra-hero .sc-k{ word-break:normal; overflow-wrap:anywhere; letter-spacing:0; }
+html[data-lang="en"] .astra-hero .sc-k{ font-size:13.5px; }
+@media (min-width:640px){
+  html .astra-hero .sc-h, html[data-lang="ja"] .astra-hero .sc-h{ font-size:clamp(26px, 2.7vw, 38px); }
+  html .astra-hero .sc-k, html[data-lang="en"] .astra-hero .sc-k{ font-size:clamp(15px, 1.35vw, 19px); margin-top:6px; }
+}
+html .astra-hero .hero-btn-primary svg{ width:15px; height:15px; }
+html .astra-hero .hero-btn-ghost svg{ display:none; flex:0 0 auto; width:17px; height:17px; margin-right:-2px; }
+html .astra-hero .hero-btn-ghost.is-video{ border-color:rgba(244,201,93,.72); color:#F6D787; font-weight:800; }
+html .astra-hero .hero-btn-ghost.is-video svg{ display:block; }
+html .astra-hero .hero-btn-ghost.is-wait{ cursor:default; border-color:rgba(255,255,255,.13); background:transparent; color:rgba(228,236,247,.62); }
+html .astra-hero .sc-dots{ display:flex; justify-content:center; margin:6px 0 -12px; }
+html .astra-hero .sc-dot{ width:44px; height:36px; padding:0; margin:0; border:0; background:none; cursor:pointer; display:grid; place-items:center; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+html .astra-hero .sc-dot::before{ content:""; width:7px; height:7px; border-radius:7px; background:rgba(228,236,247,.34); transition:width .35s ease, background .35s ease; }
+html .astra-hero .sc-dot:hover::before{ background:rgba(228,236,247,.62); }
+html .astra-hero .sc-dot[aria-current="true"]::before{ width:22px; background:#F4C95D; }
+html .astra-hero .sc-dot:focus-visible{ outline:2px solid #F4C95D; outline-offset:-4px; border-radius:12px; }
+html .astra-hero .sc-bar{ position:absolute; left:0; right:0; bottom:0; z-index:5; height:3px; background:rgba(244,201,93,.16); pointer-events:none; }
+html .astra-hero .sc-bar i{ display:block; height:100%; background:linear-gradient(90deg,#C9973A,#F4C95D 70%,#FFE7A6); transform:scaleX(0); transform-origin:0 50%; will-change:transform; }
+@media (min-width:640px){
+  html .astra-hero .sc-dots{ margin:4px 0 -16px; }
+}
+/* 가로로 눕힌 휴대폰: 글은 왼쪽, 지구본은 오른쪽 — 버튼과 점까지 한 화면에 들어온다 */
+@media (orientation:landscape) and (max-height:520px) and (min-width:560px){
+  html body section.astra-hero{ margin-top:10px; display:flex; align-items:flex-end; min-height:236px; }
+  html body .astra-hero .hero-media{ position:absolute; inset:0; height:100%; }
+  html body .astra-hero .hero-media::after{ background:linear-gradient(90deg,#0C1B31 0%,rgba(12,27,49,.94) 26%,rgba(12,27,49,.40) 48%,rgba(12,27,49,0) 64%); }
+  html body .astra-hero .hero-body{ width:54%; margin-top:0; padding:48px 0 14px 22px; box-sizing:border-box; }
+  html body .astra-hero .sc-h{ font-size:24px; }
+  html body .astra-hero .sc-k{ font-size:14px; margin-top:3px; }
+  html body .astra-hero .hero-meta{ margin-top:6px; }
+  html body .astra-hero .hero-cta{ margin-top:12px; }
+  html body .astra-hero .hero-btn{ height:42px; }
+  html body .astra-hero .sc-dots{ justify-content:flex-start; margin:2px 0 -8px -14px; }
+}
+@media (prefers-reduced-motion:reduce){
+  html .astra-hero .sc-txt, html .astra-hero .sc-txt.on, html .astra-hero .sc-gl, html .astra-hero .sc-ov, html .astra-hero .sc-dot::before{ transition:none; transform:none; }
+}
+</style>
+<link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
 </head>
 <body>
 
@@ -4389,21 +4454,26 @@ html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d.is-ytlock .vid-play{ opa
 
 <main class="wrap">
 
-  <!-- ══════════ 2026-12-29 Astra 리뉴얼 · 히어로 스포트라이트: 대항해시대 (3D 지구본 1600 프레임) ══════════ -->
-  <section class="astra-hero" id="astraHero" aria-label="에디터 추천 지도">
-    <div class="hero-media">
-      <img src="./assets/hero-discovery.jpg" width="890" height="500" alt="대항해시대 3D 지구본 — 1600년, 세계를 잇는 대서양·태평양 항로" decoding="async" fetchpriority="high">
-      <video class="hero-vid" id="heroVid" autoplay muted loop playsinline preload="metadata" poster="./assets/hero-discovery.jpg" disablepictureinpicture aria-hidden="true" tabindex="-1" src="./assets/hero-discovery-golden.mp4?v=opt1230"></video>
-      <span class="hero-badge"><i aria-hidden="true"></i><span data-astra="badge">에디터 추천 · 최신 인터랙티브</span></span>
+  <!-- ══════════ 2026-12-31 메인 히어로 추천 쇼케이스: 5편 · 6초 무한 반복 (글은 아래 usan-hero-show-js 가 언어별로 채움) ══════════ -->
+  <section class="astra-hero" id="astraHero" aria-label="에디터 추천">
+    <div class="hero-media" id="heroMedia">
+      <noscript><img src="./assets/hero-discovery.jpg" width="890" height="500" alt="대항해시대 3D 지구본"></noscript>
+      <canvas class="sc-gl" id="heroGl" aria-hidden="true"></canvas>
+      <canvas class="sc-ov" id="heroOv" aria-hidden="true"></canvas>
     </div>
+    <a class="sc-hit" id="heroHit" href="./exploration-map.html" tabindex="-1" aria-hidden="true" draggable="false"></a>
+    <span class="hero-badge" id="heroBadge"><i aria-hidden="true"></i><b>NEW</b><span>에디터 추천</span></span>
     <div class="hero-body">
-      <h1 data-astra="headline">바다는 어떻게 세계를 하나로 묶었는가</h1>
-      <p class="hero-meta"><b id="heroYear">AD 1453 — AD 17C</b> <span data-astra="meta">· 5개국어 실시간 3D · 음성 해설</span></p>
-      <div class="hero-cta">
-        <a class="hero-btn hero-btn-primary" id="heroStart" href="./exploration-map.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 4.9v14.2L18.4 12z" fill="currentColor"/></svg><span data-astra="cta1">지도 탐험 시작</span></a>
-        <button type="button" class="hero-btn hero-btn-ghost" id="heroPreview"><span data-astra="cta2">60초 미리보기</span></button>
+      <div class="sc-txts" id="heroTxts">
+        <div class="sc-txt on"><h1 class="sc-h">대항해시대</h1><p class="sc-k">바다는 어떻게 세계를 하나로 묶었는가</p><p class="hero-meta"><b>1453 ~ 17세기</b> <span>· 5개국어 3D 지도</span></p></div>
       </div>
+      <div class="hero-cta">
+        <a class="hero-btn hero-btn-primary" id="heroStart" href="./exploration-map.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><span>3D 지도 열기</span></a>
+        <button type="button" class="hero-btn hero-btn-ghost" id="heroPreview"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 4.9v14.2L18.4 12z" fill="currentColor"/></svg><span>60초 미리보기</span></button>
+      </div>
+      <div class="sc-dots" id="heroDots"></div>
     </div>
+    <div class="sc-bar" aria-hidden="true"><i id="heroBar"></i></div>
   </section>
 
   <!-- ══════════ 역사·교양 : 5소탭 (🗂️ 전체 · 🇰🇷 한국사 · 🌍 세계사 · ⚔️ 전쟁사 · ✝️ 종교·문명) ══════════ -->
@@ -7948,6 +8018,9 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     window.__ytLockSync();
     /* 히어로 '60초 미리보기' 전용 — 카드 ▶ 가 비활성이어도 그대로 열림 */
     window.__vmOpenCard = function(card){ vmOpen(card); };
+    /* 히어로 쇼케이스 ↔ 영상 목록: assets/yt-links.json 의 ID 를 VM_YT 에 넣으면 카드 ▶ 도 함께 풀린다 */
+    window.__vmHasVideo = function(card){ return vmResolve(card).mode !== 'mp4'; };
+    window.__vmYtSet = function(slug, cfg){ var o = VM_YT[slug] = VM_YT[slug] || {}; for (var k in cfg) if (cfg[k]) o[k] = cfg[k]; window.__ytLockSync(); };
     window.__vmLangSync = function(lang){
       if (!vmModal || vmModal.hidden || !vmCurCard) return;
       var cfg = vmResolve(vmCurCard);
@@ -11210,7 +11283,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     }
     var kt = D.getElementById('subtab-korea'); if (kt && t.tabKorea) kt.textContent = t.tabKorea;
     var hb = D.getElementById('astraSrcClose'); if (hb) hb.setAttribute('aria-label', t.srcClose || '닫기');
-    var hero = D.getElementById('astraHero'); if (hero) hero.setAttribute('aria-label', t.badge || '');
     syncCounts();
   }
   /* 편수 칩 — 필터·즐겨찾기·언어 전환으로 카드가 숨겨지면 자동 갱신 */
@@ -11227,13 +11299,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     sync(lang);
   };
   sync(curLang());
-
-  /* 60초 미리보기 → 대항해시대 카드 ▶ 와 같은 다크-로즈 영상 모달 (vmOpen) */
-  var hp = D.getElementById('heroPreview');
-  if (hp) hp.addEventListener('click', function(){
-    var card = D.querySelector('.card[data-bm="exploration-map"]');
-    if (card && typeof window.__vmOpenCard === 'function') window.__vmOpenCard(card);
-  });
 
   /* 자료·검수 안내 모달 */
   var sm = D.getElementById('astraSrcModal');
@@ -11287,79 +11352,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     tick();
   }
 
-  /* ── 🎞 2026-12-29: 히어로 무음 3D 하이라이트 영상(hero-discovery-golden.mp4 — 1600 황금 뱃길 무자막 핑퐁 루프) 자동재생 컨트롤러 ──
-     · muted/loop/playsinline 무음 반복 재생 · playbackRate 1.0× (차분한 배속) · 클립 자체가 정방향 4.8s + 역방향 4.8s(boomerang) 이라 되감기 클램프 없이 네이티브 loop 만으로 이음새 없이 반복
-     · 전체 탭 + 히어로 표시 + 모달/전체화면/멍때리기/투어/스플래시 없음 + prefers-reduced-motion 아님 + 화면 안 → 재생
-     · 다른 탭 전환·모달·멍때리기·전체화면·화면 밖·문서 비활성 → 즉시 pause() (배터리·CPU 절약) → 돌아오면 이어 재생
-     · prefers-reduced-motion 이면 재생하지 않고 poster(hero-discovery.jpg) 폴백 · 영상 오류 시에도 포스터 폴백 */
-  var heroVidEl = D.getElementById('heroVid');
-  var heroSecEl = D.getElementById('astraHero');
-  if (heroVidEl && heroSecEl){
-    var heroMediaEl = heroSecEl.querySelector('.hero-media');
-    var HERO_RM = null;
-    try { HERO_RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null; } catch(e){}
-    var HERO_BLOCKERS = ['videoModal','mapPreviewModal','aboutModal','noticeModal','guideModal','pwaGuide','ambientOverlay','tourOv','astraSrcModal','usanSplash'];
-    var heroInView = true;
-    /* 2026-12-29 2차: 클립 = 1600 황금 뱃길 글로벌 무자막 클라이맥스(원본 567.6–572.4s) 정방향 4.8s + 역방향(boomerang) 4.8s = 9.6s
-       → 앞·뒤가 한 파일 안에 들어 있어 예전 rAF 되감기 클램프(HERO_PEAK/HERO_LOOP_END) 삭제, 자연 loop 반복 */
-    function heroIsBlocked(){
-      for (var i = 0; i < HERO_BLOCKERS.length; i++){
-        var o = D.getElementById(HERO_BLOCKERS[i]);
-        if (o && !o.hidden) return true;
-      }
-      return false;
-    }
-    function heroReduced(){ try { return !!(HERO_RM && HERO_RM.matches); } catch(e){ return false; } }
-    function heroVidSync(){
-      if (!heroVidEl || !heroSecEl) return;
-      var off = heroReduced() || D.hidden || heroSecEl.hidden || heroIsBlocked() || !heroInView;
-      if (off){
-        if (!heroVidEl.paused){ try { heroVidEl.pause(); } catch(e){} }
-        return;
-      }
-      try { heroVidEl.muted = true; heroVidEl.playbackRate = 1.0; } catch(e){}
-      if (heroVidEl.paused){
-        try { var hp = heroVidEl.play(); if (hp && hp.catch) hp.catch(function(){}); } catch(e){}
-      }
-    }
-    var heroSyncT = 0;
-    function heroVidQueue(){
-      if (heroSyncT) return;
-      heroSyncT = setTimeout(function(){ heroSyncT = 0; heroVidSync(); }, 30);
-    }
-    window.__heroVidSync = heroVidSync;
-    window.__heroVidState = function(){
-      return { paused: !!heroVidEl.paused, muted: !!heroVidEl.muted, rate: heroVidEl.playbackRate, ready: heroVidEl.readyState, loop: !!heroVidEl.loop,
-        t: +(heroVidEl.currentTime || 0).toFixed(2), dur: +(heroVidEl.duration || 0).toFixed(2), src: heroVidEl.currentSrc, hidden: !!heroSecEl.hidden, blocked: heroIsBlocked(), reduced: heroReduced(), inView: heroInView };
-    };
-    try { heroVidEl.muted = true; heroVidEl.playbackRate = 1.0; } catch(e){}
-    heroVidEl.addEventListener('loadedmetadata', function(){ try { heroVidEl.playbackRate = 1.0; } catch(e){} });
-    heroVidEl.addEventListener('play', function(){ try { heroVidEl.playbackRate = 1.0; } catch(e){} });
-    heroVidEl.addEventListener('error', function(){ if (heroMediaEl) heroMediaEl.classList.add('hero-vid-fail'); });
-    /* 오버레이(모달·전체화면·멍때리기·투어·스플래시)·탭 전환 → DOM hidden/class 변화를 감시해 동기화 */
-    try {
-      var heroMo = new MutationObserver(function(){ heroVidQueue(); });
-      heroMo.observe(D.body, { subtree: true, attributes: true, attributeFilter: ['hidden', 'class'], childList: true });
-    } catch(e){}
-    D.addEventListener('visibilitychange', heroVidSync);
-    if (HERO_RM){
-      try {
-        if (HERO_RM.addEventListener) HERO_RM.addEventListener('change', heroVidSync);
-        else if (HERO_RM.addListener) HERO_RM.addListener(heroVidSync);
-      } catch(e){}
-    }
-    /* 화면 밖으로 내려가면 일시정지 (배터리 절약) → 다시 보이면 재생 */
-    try {
-      if (window.IntersectionObserver){
-        var heroIo = new IntersectionObserver(function(ents){
-          for (var k = 0; k < ents.length; k++){ heroInView = ents[k].isIntersecting; }
-          heroVidQueue();
-        }, { threshold: 0 });
-        heroIo.observe(heroSecEl);
-      }
-    } catch(e){}
-    heroVidSync();
-  }
 })();
 </script>
 
@@ -11514,6 +11506,398 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   };
   addThumbs();
   syncAll(curLang());
+})();
+</script>
+<script id="usan-hero-show-js">
+/* 2026-12-31: 메인 히어로 추천 쇼케이스
+   ── 새 영상 등록: assets/yt-links.json 의 videos 에 한 줄 추가하면 최신순으로 맨 앞에 오고 NEW 배지와 영상 보기가 켜진다
+      { "map":"roman-empire-map", "id":"유튜브 ID 11자리", "published":"2027-01-03T18:00:00+09:00",
+        "titles":{ "ko":"", "en":"", "ja":"", "zh-TW":"", "zh-CN":"" }, "hooks":{ "ko":"", "en":"", "ja":"", "zh-TW":"", "zh-CN":"" } }
+      titles(큰 제목) · hooks(훅 카피)는 영상 항목 → 같은 파일의 slides → 아래 M 순서로, 언어마다 따로 찾는다(빈 언어는 다음 순서의 같은 언어 글)
+      (선택) "status":"private" 또는 앞으로의 published → 공개 전까지 표시 안 함 · "bili" · "voice" · "audio" · "subs" 는 VM_YT 와 같은 뜻
+   ── 파일이 없거나 비어 있으면 아래 DEFAULTS 5편으로 채운다 */
+(function(){
+  'use strict';
+  var D = document, W = window, PI = Math.PI, RAD = PI / 180;
+  var hero = D.getElementById('astraHero'), media = D.getElementById('heroMedia');
+  if (!hero || !media) return;
+  var $ = function(id){ return D.getElementById(id); };
+  var glc = $('heroGl'), ovc = $('heroOv'), hit = $('heroHit'), badge = $('heroBadge'), txts = $('heroTxts'),
+      start = $('heroStart'), video = $('heroPreview'), dots = $('heroDots'), bar = $('heroBar');
+  var LANGS = ['ko','en','ja','zh-TW','zh-CN'];
+  function li(){ var i = LANGS.indexOf(D.documentElement.getAttribute('data-lang')); return i < 0 ? 0 : i; }
+
+  var HOLD = 6, MAX = 5, FADE = .7, TURN = 1.7, NEW_DAYS = 30;
+  var DEFAULTS = ['exploration-map','roman-empire-map','ww2-map','world-civ-map','money-power-map'];
+  var UI = {
+    open:  ['3D 지도 열기','Open 3D Map','3D地図を開く','開啟 3D 地圖','打开 3D 地图'],
+    video: ['영상 보기','Watch Video','動画を見る','觀看影片','观看视频'],
+    pre:   ['60초 미리보기','60s Preview','60秒プレビュー','60秒預覽','60秒预览'],
+    wait:  ['영상 준비 중','Video coming soon','動画準備中','影片準備中','视频准备中'],
+    pick:  ['에디터 추천','Editor’s Pick','編集者おすすめ','編輯推薦','编辑推荐'],
+    fresh: ['새 영상','New video','新着動画','最新影片','最新视频'],
+    meta:  ['5개국어 3D 지도','3D map in 5 languages','5言語の3D地図','5種語言 3D 地圖','5种语言 3D 地图'],
+    dots:  ['추천 지도 고르기','Choose a featured map','おすすめ地図を選ぶ','選擇推薦地圖','选择推荐地图']
+  };
+  var ROME = [[346,357,338,353,329,354,323,348,329,346,341,350],[236,356,236,352,248,349,263,352],[412,412,422,413,438,407,428,416,416,416],[95,430,86,424,86,419,92,412,86,408,82,410,83,390,96,392,98,406,92,412,96,422],[-92,431,-88,425,-89,399,-95,388,-88,383,-90,370,-69,372,-58,358,-67,342,-92,326,-98,314,-97,301,-110,288,-110,240,117,240,113,244,102,246,94,261,99,267,98,292,94,302,102,308,102,315,115,324,115,332,110,338,104,337,101,340,111,352,105,360,112,368,111,371,103,368,96,373,86,369,63,371,62,368,55,367,28,368,-8,358,-18,351,-30,354,-47,352,-53,357,-53,362,-43,368,-21,368,-17,374,-8,376,-6,382,2,387,-3,393,-2,398,10,411,31,418,31,430,41,436,62,431,88,444,102,438,105,429,101,428,107,429,130,412,138,412,138,407,148,406,149,402,157,400,161,392,158,383,144,380,127,382,124,378,151,367,152,378,161,379,166,388,172,390,165,398,172,405,183,398,185,402,172,411,162,413,162,419,152,419,142,424,136,436,123,443,122,448,125,450,122,454,132,458,138,448,148,447,150,440,163,435,167,429,180,428,194,418,193,403,197,401,199,394,207,391,203,382,208,377,214,377,216,371,225,364,228,368,229,362,232,364,229,372,235,374,232,379,242,377,245,371,241,379,247,380,249,374,253,374,251,370,253,363,255,364,255,375,243,382,242,387,236,388,240,392,233,392,226,400,228,404,236,399,243,402,239,407,248,406,250,410,262,405,262,402,254,405,257,401,262,401,261,393,258,392,268,388,258,385,269,381,266,378,273,373,269,368,278,366,278,359,283,368,290,367,293,362,304,362,307,368,313,368,328,360,347,368,360,367,359,345,348,320,339,312,326,311,320,315,308,316,290,308,270,315,253,315,224,327,202,321,201,310,195,304,198,298,231,293,249,296,250,240,358,240,352,245,336,275,337,280,342,278,345,281,351,281,366,260,365,256,372,252,373,245,382,240,500,240,500,268,488,278,481,292,482,300,472,301,465,291,448,292,422,310,391,324,388,333,410,344,413,364,428,373,442,370,448,372,442,381,402,392,395,402,395,407,399,410,382,409,362,413,359,418,352,418,351,421,332,420,312,411,288,412,282,416,277,426,279,432,286,435,289,447,296,448,297,452,286,453,285,457,291,464,302,464,292,475,292,480,277,485,249,478,228,480,213,486,178,478,171,480,167,488,150,490,146,486,135,486,128,481,128,477,122,478,114,474,88,478,77,476,76,482,82,490,65,494,58,512,50,515,40,512,35,514,17,509,16,502,2,497,0,493,-18,497,-17,487,-48,485,-47,480,-26,475,-14,463,-13,439,-17,434,-78,438],[272,405,275,410,291,409,287,404],[18,527,4,530,-1,541,-12,547,-20,558,-30,549,-52,550,-49,547,-37,548,-31,541,-31,535,-46,534,-47,528,-42,529,-41,524,-52,517,-44,518,-38,516,-38,513,-57,501,-37,502,-32,508,-12,506,10,509,14,513,10,513,9,517,17,522]];
+  var RIVERS = [[332,4,328,14,321,16,323,22,313,22,314,30,320,36,315,42,318,56,305,75,302,90,305,95,315,93,323,101,321,105,326,110,328,130,322,146,326,162,336,168,340,180,336,192,331,195,314,180,308,182,305,189,303,208,314,222,329,233,329,247,325,256,328,261,320,262,308,275,307,283,313,298,304,315],[414,402,402,399,401,396,384,394,388,389,384,385,392,382,389,376,378,373,383,365,381,360,398,357,411,344,423,344,429,335,441,331,447,315,465,309,474,310,485,300],[392,384,400,384,402,378,418,378,433,361,433,354,439,341,444,340,445,332,455,325,467,325,475,309,485,300],[797,324,763,347,758,353,747,358,744,354,733,355,729,350,728,342,720,337,709,317,707,290,689,277,684,276,679,270,684,251,675,241],[962,351,973,348,980,351,985,344,990,344,993,337,1002,336,1008,339,1024,334,1022,339,1003,348,1003,358,1008,361,1031,358,1034,362,1040,361,1047,366,1043,372,1059,376,1068,390,1067,400,1078,408,1102,405,1114,400,1114,395,1105,382,1108,376,1104,370,1106,356,1102,349,1104,346,1119,351,1128,348,1147,349,1172,370,1190,378]];
+  /* n: 큰 제목 · h: 훅 카피 · y: 시대 */
+  /* c: 지구본 중심 [경도, 위도] · z: 확대 · p: 표시점 · r: 이어지는 길(경유지) · s: 1 이면 대권 곡선(육지·바다 위를 떠서) */
+  var M = {
+    'exploration-map': { c:[-34,14], z:1, p:[[-9.2,38.7],[-74.5,24],[75.5,11.2],[-6.3,36.7],[-96.1,19.2],[18.4,-34.4]],
+      r:[{w:[-7,37,-17,28,-45,25,-74.5,24]},{w:[-9.4,38.6,-24,15,-27,-8,-17,-30,18,-37,37,-25,42,-3,60,7,75,11.2]},{w:[-6.6,36.6,-19,22,-30,2,-34,-10,-41,-24,-56,-38,-66,-52.5,-76,-52,-84,-38,-110,-20,-150,-6]},{w:[-96,19.4,-88,24,-79,27,-55,37,-28,39,-8,36.6]}],
+      n:['대항해시대','Age of Exploration','大航海時代','大航海時代','大航海时代'], y:['1453 ~ 17세기','1453 – 17th century','1453 ~ 17世紀','1453 ~ 17世紀','1453 ~ 17世纪'],
+      h:['바다는 어떻게 세계를 하나로 묶었는가','How the Seas Connected the World','海はどのように世界を一つに結んだのか','海洋如何將世界連成一片？','海洋如何将世界连成一体？'] },
+    'roman-empire-map': { c:[16,41], z:1.72, area:1, p:[[12.5,41.9],[28.98,41.01],[10.3,36.85],[29.9,31.2],[-.1,51.5],[36.2,36.2]],
+      n:['로마 제국','Roman Empire','ローマ帝国','羅馬帝國','罗马帝国'], y:['BC 509 ~ 476','BC 509 – AD 476','BC 509 ~ AD 476','BC 509 ~ AD 476','BC 509 ~ AD 476'],
+      h:['작은 도시 로마는 어떻게 지중해를 품었는가','How One City Came to Rule the Mediterranean','小さな都市ローマはいかに地中海を制したのか','小城羅馬如何擁有整片地中海？','小城罗马如何拥有整片地中海？'] },
+    'ww2-map': { c:[72,34], z:1.04, p:[[13.4,52.5],[21,52.2],[44.5,48.7],[-.6,49.35],[28.95,30.83],[103.8,1.35],[132.45,34.4],[-.1,51.5]],
+      r:[{s:1,w:[13.4,52.5,44.5,48.7]},{s:1,w:[139.7,35.6,103.8,1.35]}],
+      n:['2차 세계대전','World War II','第二次世界大戦','第二次世界大戰','第二次世界大战'], y:['1939 ~ 1945','1939 – 1945','1939 ~ 1945','1939 ~ 1945','1939 ~ 1945'],
+      h:['전쟁은 어떻게 온 세계로 번졌는가','How One War Engulfed the World','戦争はいかに全世界へ広がったのか','戰火如何蔓延到全世界？','战火如何蔓延到全世界？'] },
+    'world-civ-map': { c:[73,29], z:1.34, water:1, p:[[46.1,30.96],[31.13,29.98],[68.14,27.33],[114.3,36.1]],
+      n:['세계 4대 문명','Four Great Civilizations','世界四大文明','世界四大文明','世界四大文明'], y:['BC 3500 ~ 1200','BC 3500 – BC 1200','BC 3500 ~ BC 1200','BC 3500 ~ BC 1200','BC 3500 ~ BC 1200'],
+      h:['문명은 왜 큰 강가에서 태어났는가','Why Civilizations Rose Beside Great Rivers','文明はなぜ大河のほとりで生まれたのか','文明為何誕生在大河之畔？','文明为何诞生在大河之畔？'] },
+    'money-power-map': { c:[-28,42], z:1.2, p:[[28.04,38.49],[11.25,43.77],[4.9,52.37],[-.13,51.51],[-74,40.71]],
+      r:[{s:1,w:[28.04,38.49,11.25,43.77]},{s:1,w:[11.25,43.77,4.9,52.37]},{s:1,w:[4.9,52.37,-.13,51.51]},{s:1,w:[-.13,51.51,-74,40.71]}],
+      n:['돈의 권력','Money & Power','お金の権力','金錢與權力','金钱与权力'], y:['BC 600 ~ 2026','BC 600 – 2026','BC 600 ~ 2026','BC 600 ~ 2026','BC 600 ~ 2026'],
+      h:['돈은 어떻게 세계의 권력을 옮겼는가','How Money Moved the Centers of World Power','お金はいかに世界の権力を動かしたのか','金錢如何轉移世界的權力？','金钱如何转移世界的权力？'] },
+    'ww1-map': { c:[16,46], z:1.8, p:[[18.4,43.86],[5.4,49.2],[2.7,50],[26.4,40.2],[20.1,53.5]],
+      n:['1차 세계대전','World War I','第一次世界大戦','第一次世界大戰','第一次世界大战'], y:['1914 ~ 1919','1914 – 1919','1914 ~ 1919','1914 ~ 1919','1914 ~ 1919'],
+      h:['사라예보의 총성은 왜 세계대전이 되었는가','How Shots in Sarajevo Became a World War','サラエボの銃声はなぜ世界大戦になったのか','塞拉耶佛的槍聲為何引爆世界大戰？','萨拉热窝的枪声为何引爆世界大战？'] },
+    'crusades-map': { c:[22,40], z:1.8, p:[[3.08,45.78],[28.98,41.01],[36.16,36.2],[35.23,31.78]],
+      r:[{s:1,w:[3.08,45.78,28.98,41.01]},{s:1,w:[28.98,41.01,36.16,36.2]},{s:1,w:[36.16,36.2,35.23,31.78]}],
+      n:['십자군 전쟁','The Crusades','十字軍遠征','十字軍東征','十字军东征'], y:['1095 ~ 1291','1095 – 1291','1095 ~ 1291','1095 ~ 1291','1095 ~ 1291'],
+      h:['십자군은 왜 200년 가까이 동쪽으로 향했는가','Why Crusaders Marched East for Nearly 200 Years','十字軍はなぜ200年近く東へ向かったのか','十字軍為何近兩百年不斷東征？','十字军为何近两百年不断东征？'] },
+    'bible-map': { c:[35,33], z:1.9, p:[[46.1,30.96],[39.03,36.87],[35.23,31.78],[31.25,29.85],[44.42,32.54]],
+      r:[{s:1,w:[46.1,30.96,39.03,36.87]},{s:1,w:[39.03,36.87,35.23,31.78]},{s:1,w:[35.23,31.78,31.25,29.85]}],
+      n:['성경의 역사','History of the Bible','聖書の歴史','聖經的歷史','圣经的历史'], y:['BC 2000 ~ 60','BC 2000 – AD 60','BC 2000 ~ AD 60','BC 2000 ~ AD 60','BC 2000 ~ AD 60'],
+      h:['성경의 이야기는 어떤 땅을 지나왔는가','The Lands Behind the Story of the Bible','聖書の物語はどの地を旅したのか','聖經的故事走過哪些土地？','圣经的故事走过哪些土地？'] },
+    'history-map': { c:[127.5,37], z:2.3, p:[[125.75,39.03],[126.98,37.57],[129.21,35.84],[126.9,36.28],[126.55,37.97]],
+      n:['한국사','Korean History','韓国史','韓國史','韩国史'], y:['전승 BC 2333 ~ 1953','Trad. BC 2333 – 1953','伝承 BC 2333 ~ 1953','傳說 BC 2333 ~ 1953','传说 BC 2333 ~ 1953'],
+      h:['한반도의 역사는 어떻게 이어져 왔는가','How Korea’s History Unfolded','韓国の歴史はどう受け継がれてきたのか','韓國的歷史如何一路延續至今？','韩国的历史如何一路延续至今？'] }
+  };
+
+  /* ── 목록: 공개된 새 영상(최신순) → 모자라면 대표작 ── */
+  function cardOf(bm){ return D.querySelector('.card.acc.c34[data-bm="' + bm + '"]'); }
+  function hrefOf(bm){ var c = cardOf(bm); return (c && ((li() === 0 && c.getAttribute('data-href-ko')) || c.getAttribute('data-href'))) || './' + bm + '.html'; }
+  function hasVideo(bm){ var c = cardOf(bm); return !!(c && W.__vmHasVideo && W.__vmHasVideo(c)); }
+  function parse(j){
+    var a = Array.isArray(j) ? j : (j && Array.isArray(j.videos)) ? j.videos : [], now = Date.now(), seen = {}, out = [];
+    a.forEach(function(v, i){
+      if (!v || typeof v !== 'object') return;
+      var bm = String(v.map || '').replace(/^.*\//, '').replace(/\.html$/, ''), id = String(v.id || v.yt || ''), t = Date.parse(v.published || '');
+      if (!Object.prototype.hasOwnProperty.call(M, bm) || !/^[\w-]{11}$/.test(id)) return;
+      if (v.status && v.status !== 'public') return;
+      if (t > now) return;
+      out.push({ bm:bm, id:id, t:t || 0, i:i, v:v });
+    });
+    out.sort(function(a, b){ return b.t - a.t || a.i - b.i; });
+    return out.filter(function(o){ if (seen[o.bm]) return false; seen[o.bm] = 1; return true; });
+  }
+  /* 언어별 글: 다른 언어로 새지 않도록 같은 언어 안에서만 다음 순서로 넘어간다 */
+  var COPY = {}, CUT = null;
+  try { CUT = new RegExp('[\\p{Extended_Pictographic}\\u{1F1E6}-\\u{1F1FF}\\uFE0F\\u200D]', 'gu'); } catch(e){}
+  function clean(x){ x = typeof x === 'string' ? x.replace(/@\w+/g, '') : ''; if (CUT) x = x.replace(CUT, ''); return x.replace(/\s+/g, ' ').trim(); }
+  function say(s, key){
+    var l = li(), src = [s.v, COPY[s.bm]], i, x;
+    for (i = 0; i < 2; i++){ x = src[i] && src[i][key]; x = x && clean(x[LANGS[l]]); if (x) return x; }
+    return s.m[key === 'titles' ? 'n' : 'h'][l];
+  }
+  function build(vids){
+    var L = vids.slice(0, MAX).map(function(o, i){ return { bm:o.bm, v:o.v, fresh:i === 0 || Date.now() - o.t < NEW_DAYS * 864e5 }; });
+    DEFAULTS.forEach(function(bm){ if (L.length < MAX && !L.some(function(s){ return s.bm === bm; })) L.push({ bm:bm, fresh:false }); });
+    return L.map(function(s){ s.m = M[s.bm]; s.a = 0; s.o = 0; return s; });
+  }
+
+  /* ── 화면 글 ── */
+  var S = build([]), cur = 0, el = 0;
+  function mk(tag, cls, text){ var e = D.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function render(){
+    var l = li();
+    txts.textContent = ''; dots.textContent = '';
+    dots.setAttribute('role', 'group'); dots.setAttribute('aria-label', UI.dots[l]);
+    S.forEach(function(s, i){
+      var t = mk('div', 'sc-txt'), p = mk('p', 'hero-meta');
+      t.appendChild(mk(i ? 'h2' : 'h1', 'sc-h', say(s, 'titles')));
+      t.appendChild(mk('p', 'sc-k', say(s, 'hooks')));
+      p.appendChild(mk('b', '', s.m.y[l])); p.appendChild(D.createTextNode(' ')); p.appendChild(mk('span', '', '· ' + UI.meta[l]));
+      t.appendChild(p); txts.appendChild(t);
+      var d = mk('button', 'sc-dot'); d.type = 'button'; d.setAttribute('aria-label', (i + 1) + ' / ' + S.length + ' ' + say(s, 'titles'));
+      d.addEventListener('click', function(){ go(i); });
+      dots.appendChild(d);
+    });
+    start.lastElementChild.textContent = UI.open[l];
+    mark();
+  }
+  function mark(){
+    var l = li(), s = S[cur], i, on, h = hrefOf(s.bm), v = hasVideo(s.bm), pre = !v && s.bm === 'exploration-map';
+    for (i = 0; i < S.length; i++){
+      on = i === cur;
+      txts.children[i].classList.toggle('on', on); txts.children[i].setAttribute('aria-hidden', on ? 'false' : 'true');
+      dots.children[i].setAttribute('aria-current', on ? 'true' : 'false');
+    }
+    start.setAttribute('href', h); hit.setAttribute('href', h);
+    start.setAttribute('aria-label', UI.open[l] + ' — ' + say(s, 'titles'));
+    video.classList.toggle('is-video', v); video.classList.toggle('is-wait', !v && !pre);
+    if (v || pre) video.removeAttribute('aria-disabled'); else video.setAttribute('aria-disabled', 'true');
+    video.lastElementChild.textContent = v ? UI.video[l] : pre ? UI.pre[l] : UI.wait[l];
+    badge.classList.toggle('is-new', s.fresh && v);
+    badge.lastElementChild.textContent = s.fresh && v ? UI.fresh[l] : UI.pick[l];
+    hero.setAttribute('aria-label', UI.pick[l]);
+    if (flat) flatShow();
+  }
+  video.addEventListener('click', function(){
+    if (video.getAttribute('aria-disabled') === 'true') return;
+    var c = cardOf(S[cur].bm); if (c && typeof W.__vmOpenCard === 'function') W.__vmOpenCard(c);
+  });
+
+  /* ── 카메라 ── */
+  var RM = W.matchMedia ? W.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
+  var SIDE = W.matchMedia ? W.matchMedia('(orientation:landscape) and (max-height:520px) and (min-width:560px)') : { matches:false };
+  var cam = { lon:0, lat:0, z:1 }, from = null, turn = TURN, drag = 0;
+  function ease(x){ x = x < 0 ? 0 : x > 1 ? 1 : x; return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; }
+  function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function aim(){
+    var m = S[cur].m, d = RM.matches ? 0 : (el - HOLD / 2) * 1.3 / m.z, T = { lon:m.c[0] + d, lat:m.c[1], z:m.z };
+    if (from && turn < TURN){
+      var e = ease(turn / TURN), dl = ((T.lon - from.lon + 540) % 360 + 360) % 360 - 180;
+      cam.lon = from.lon + dl * e; cam.lat = from.lat + (T.lat - from.lat) * e;
+      cam.z = (from.z + (T.z - from.z) * e) * (1 - .17 * Math.sin(PI * e));
+    } else { cam.lon = T.lon; cam.lat = T.lat; cam.z = T.z; }
+    cam.lon -= drag;
+  }
+  function go(i, keep){
+    i = (i % S.length + S.length) % S.length;
+    if (i === cur && !keep){ el = 0; dirty = true; wake(); return; }
+    aim(); from = { lon:cam.lon, lat:cam.lat, z:cam.z }; drag = 0;
+    turn = RM.matches ? TURN : 0; cur = i; el = 0; S[i].o = 0;
+    mark(); dirty = true; wake();
+  }
+
+  /* ── 지구본 ── */
+  var gl = null, U = {}, flat = false, texOk = false, img = null, g2 = ovc.getContext('2d'), VW = 0, VH = 0, d1 = 1, d2 = 1;
+  var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+  var FS = 'precision highp float;uniform vec2 uC;uniform float uR,uD;uniform vec3 uE,uN,uF;uniform sampler2D uT;'
+    + 'float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}'
+    + 'void main(){vec2 q=(gl_FragCoord.xy-uC)/uR;float r=length(q);vec3 bg=vec3(.012,.028,.060);'
+    + 'vec2 g=gl_FragCoord.xy/uD/13.,ig=floor(g);float h=hs(ig);if(h>.86){vec2 c=vec2(hs(ig+3.1),hs(ig+7.7))*.8+.1;bg+=vec3(.75,.82,1.)*(.15+.75*fract(h*57.))*smoothstep(.10,.0,length(fract(g)-c));}'
+    + 'bg+=vec3(.16,.34,.62)*.55*exp(-max(r-1.,0.)*11.)*smoothstep(-1.1,.9,q.y-q.x*.4);'
+    + 'if(r>=1.){gl_FragColor=vec4(bg,1.);return;}'
+    + 'float z=sqrt(1.-r*r);vec3 w=normalize(uE*q.x+uN*q.y+uF*z);'
+    + 'vec2 uv=vec2(atan(w.y,w.x)/6.2831853+.5,clamp(.5-asin(clamp(w.z,-1.,1.))/3.14159265,.002,.998)*.5);'
+    + 'float s=texture2D(uT,uv).r*2.-1.,sh=texture2D(uT,uv+vec2(0.,.5)).r-.5;'
+    + 'float d=sign(s)*s*s*24.*(6.2831853*uR/2048.)/uD;'
+    + 'float ld=smoothstep(-.55,.55,d);float nr=exp(-max(-d,0.)/ (uR/uD*.10));'
+    + 'vec3 sea=mix(vec3(.018,.050,.110),vec3(.050,.155,.270),nr*.85);'
+    + 'vec3 lnd=mix(vec3(.215,.195,.160),vec3(.330,.285,.205),smoothstep(0.,uR/uD*.16,d))*(1.+sh*3.1);'
+    + 'vec3 c=mix(sea,lnd,ld);c+=vec3(.95,.76,.36)*.50*exp(-d*d*1.1);'
+    + 'float lt=.42+.80*max(dot(vec3(q,z),normalize(vec3(-.42,.50,.76))),0.);c*=lt;'
+    + 'c+=vec3(.22,.46,.80)*.62*pow(1.-z,3.2);'
+    + 'float aa=smoothstep(1.,1.-1.6/uR,r);gl_FragColor=vec4(mix(bg,c,aa),1.);}';
+  function initGl(){
+    try { gl = glc.getContext('webgl', { alpha:false, antialias:false, depth:false, stencil:false, powerPreference:'low-power' }); } catch(e){ gl = null; }
+    if (!gl) return false;
+    var hp = gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+    if (!hp || !hp.precision || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 2048){ gl = null; return false; }
+    function sh(t, src){ var o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); return o; }
+    var p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)){ gl = null; return false; }
+    gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); var loc = gl.getAttribLocation(p, 'a');
+    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['uC','uR','uD','uE','uN','uF'].forEach(function(k){ U[k] = gl.getUniformLocation(p, k); });
+    return true;
+  }
+  function upload(){
+    if (!gl || !img) return;
+    try {
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      texOk = true; flat = false; hero.classList.remove('sc-flat'); hero.classList.add('sc-ready'); dirty = true; wake();
+    } catch(e){ goFlat(); }
+  }
+  /* 3D 를 쓸 수 없는 기기: 편마다 준비된 지도 그림으로 부드럽게 바꾼다 */
+  function goFlat(){ flat = true; texOk = false; hero.classList.add('sc-flat'); flatShow(); }
+  function flatShow(){
+    var bm = S[cur].bm, L = media.querySelectorAll('.sc-flatimg'), hitImg = null, i;
+    for (i = 0; i < L.length; i++){ if (L[i].getAttribute('data-bm') === bm) hitImg = L[i]; }
+    if (!hitImg){ hitImg = mk('img', 'sc-flatimg'); hitImg.alt = ''; hitImg.decoding = 'async'; hitImg.setAttribute('data-bm', bm); hitImg.src = './assets/thumbs/' + bm + '.webp'; media.insertBefore(hitImg, glc); void hitImg.offsetWidth; }
+    L = media.querySelectorAll('.sc-flatimg');
+    for (i = 0; i < L.length; i++) L[i].classList.toggle('on', L[i] === hitImg);
+  }
+  glc.addEventListener('webglcontextlost', function(e){ e.preventDefault(); gl = null; goFlat(); });
+  glc.addEventListener('webglcontextrestored', function(){ if (initGl()){ size(); upload(); } });
+
+  function size(){
+    var w = media.clientWidth, h = media.clientHeight; if (!w || !h) return;
+    var dp = W.devicePixelRatio || 1; d1 = Math.min(dp, 1.5); d2 = Math.min(dp, 2); VW = w; VH = h;
+    glc.width = Math.round(w * d1); glc.height = Math.round(h * d1); ovc.width = Math.round(w * d2); ovc.height = Math.round(h * d2);
+    dirty = true; wake();
+  }
+  var G = { x:0, y:0, r:1, e:[0,0,0], n:[0,0,0], f:[0,0,0] };
+  function geom(){
+    var k = clamp((cam.z - 1) / .7), side = SIDE.matches, wide = !side && VW >= 600;
+    G.r = VH * (side ? .47 : wide ? .60 : .56) * cam.z;
+    G.x = VW * (side ? .75 : wide ? .64 : .5); G.y = VH * (side ? .5 : (wide ? .60 : .62) - .13 * k);
+    var a = cam.lon * RAD, b = cam.lat * RAD, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+    G.f = [cb*ca, cb*sa, sb]; G.e = [-sa, ca, 0]; G.n = [-sb*ca, -sb*sa, cb];
+  }
+  function vec(lon, lat){ var a = lon * RAD, b = lat * RAD, c = Math.cos(b); return [c*Math.cos(a), c*Math.sin(a), Math.sin(b)]; }
+  function dot3(a, b){ return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+  function pj(v, up){ var x = dot3(v, G.e), y = dot3(v, G.n), z = dot3(v, G.f), k = up || 1; return [G.x + x*k*G.r, G.y - y*k*G.r, z, (x*x + y*y)*k*k]; }
+  /* 길: 경유지를 촘촘한 점으로 (바닷길은 부드러운 곡선, s=1 은 지구 위로 떠오르는 곡선) */
+  function path(r){
+    if (r.v) return r.v;
+    var P = [], w = r.w, i, j, n, t;
+    if (r.s){
+      var a = vec(w[0], w[1]), b = vec(w[2], w[3]), o = Math.acos(Math.max(-1, Math.min(1, dot3(a, b)))), so = Math.sin(o) || 1;
+      n = Math.max(14, Math.round(o * 46));
+      for (i = 0; i <= n; i++){ t = i / n; var x = Math.sin((1-t)*o)/so, y = Math.sin(t*o)/so; P.push([[a[0]*x+b[0]*y, a[1]*x+b[1]*y, a[2]*x+b[2]*y], 1 + Math.min(.11, o*.16) * Math.sin(PI*t)]); }
+    } else {
+      var q = []; for (i = 0; i < w.length; i += 2) q.push([w[i], w[i+1]]);
+      for (i = 0; i < q.length - 1; i++){
+        var A = q[Math.max(0, i-1)], B = q[i], C = q[i+1], E = q[Math.min(q.length-1, i+2)];
+        for (j = i ? 1 : 0; j <= 14; j++){ t = j / 14; var c = [0, 1].map(function(k){ return .5*((2*B[k]) + (-A[k]+C[k])*t + (2*A[k]-5*B[k]+4*C[k]-E[k])*t*t + (-A[k]+3*B[k]-3*C[k]+E[k])*t*t*t); }); P.push([vec(c[0], c[1]), 1.004]); }
+      }
+    }
+    return (r.v = P);
+  }
+  function line(P, k, w, col){
+    var n = Math.max(1, Math.floor((P.length - 1) * k)), up = false; g2.beginPath();
+    for (var i = 0; i <= n; i++){ var p = pj(P[i][0], P[i][1]); if (p[2] < 0 && p[3] < 1){ up = false; continue; } if (up) g2.lineTo(p[0], p[1]); else g2.moveTo(p[0], p[1]); up = true; }
+    g2.lineWidth = w; g2.strokeStyle = col; g2.stroke();
+  }
+  function glow(x, y, r, a, c){ var g = g2.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + c + ',' + a + ')'); g.addColorStop(1, 'rgba(' + c + ',0)'); g2.fillStyle = g; g2.beginPath(); g2.arc(x, y, r, 0, 7); g2.fill(); }
+  function poly(flatPts, close){
+    var up = false; for (var i = 0; i < flatPts.length; i += 2){ var p = pj(vec(flatPts[i] / 10, flatPts[i+1] / 10)); if (p[2] < 0){ if (!close) up = false; continue; } if (up) g2.lineTo(p[0], p[1]); else g2.moveTo(p[0], p[1]); up = true; }
+    if (close) g2.closePath();
+  }
+  function overlay(s){
+    var m = s.m, a = s.a, u = Math.max(1, Math.min(1.5, VH / 210)), t = RM.matches ? 9 : s.o, i;
+    if (a <= .01) return;
+    g2.globalAlpha = a; g2.lineCap = g2.lineJoin = 'round';
+    if (m.area){
+      /* 사하라 쪽은 경계가 또렷하지 않으므로 남쪽으로 갈수록 옅게 */
+      var n0 = pj(vec(16, 33.5))[1], n1 = pj(vec(16, 27))[1], gr = function(al, c){ var g = g2.createLinearGradient(0, n0, 0, Math.max(n1, n0 + 1)); g.addColorStop(0, 'rgba(' + c + ',' + al + ')'); g.addColorStop(1, 'rgba(' + c + ',0)'); return g; };
+      g2.beginPath(); ROME.forEach(function(r){ poly(r, true); });
+      g2.fillStyle = gr(.42 + .05 * Math.sin(t * 1.6), '232,170,58'); g2.fill();
+      g2.lineWidth = 3.4 * u; g2.strokeStyle = gr(.16, '244,201,93'); g2.stroke(); g2.lineWidth = 1 * u; g2.strokeStyle = gr(.88, '255,224,150'); g2.stroke();
+    }
+    if (m.water) RIVERS.forEach(function(r){ [[4.6,.16],[1.7,.92]].forEach(function(w){ g2.beginPath(); poly(r); g2.lineWidth = w[0] * u; g2.strokeStyle = 'rgba(120,205,240,' + w[1] + ')'; g2.stroke(); }); });
+    (m.r || []).forEach(function(r, j){
+      var P = path(r), k = clamp((t - .55 - j * .22) / 2.1), gold = j % 2 === 0; if (k <= 0) return;
+      k = 1 - Math.pow(1 - k, 2);
+      line(P, k, 4.6 * u, gold ? 'rgba(244,201,93,.17)' : 'rgba(214,230,255,.15)'); line(P, k, 1.45 * u, gold ? 'rgba(250,212,116,.95)' : 'rgba(232,240,255,.90)');
+      var h = P[Math.min(P.length - 1, Math.floor((P.length - 1) * (k < 1 ? k : (t * .16 + j * .31) % 1)))], p = pj(h[0], h[1]);
+      if (p[2] > 0 || p[3] >= 1){ glow(p[0], p[1], 9 * u, .75, '255,232,170'); g2.fillStyle = '#FFF8E4'; g2.beginPath(); g2.arc(p[0], p[1], 1.9 * u, 0, 7); g2.fill(); }
+    });
+    for (i = 0; i < m.p.length; i++){
+      var q = pj(vec(m.p[i][0], m.p[i][1])), f = clamp(q[2] * 6) * clamp((t - .25 - i * .13) / .45); if (f <= 0) continue;
+      g2.globalAlpha = a * f; glow(q[0], q[1], 11 * u, .62, '244,201,93');
+      var z = (t * .42 + i * .27) % 1; g2.globalAlpha = a * f * (1 - z) * .8; g2.lineWidth = 1.1 * u; g2.strokeStyle = '#F4C95D'; g2.beginPath(); g2.arc(q[0], q[1], (3 + 9 * z) * u, 0, 7); g2.stroke();
+      g2.globalAlpha = a * f; g2.fillStyle = '#FFF6DC'; g2.beginPath(); g2.arc(q[0], q[1], 2.3 * u, 0, 7); g2.fill(); g2.lineWidth = 1.1 * u; g2.strokeStyle = '#B9822A'; g2.stroke();
+    }
+    g2.globalAlpha = 1;
+  }
+  function draw(){
+    if (!texOk || !gl || !VW) return;
+    aim(); geom();
+    gl.viewport(0, 0, glc.width, glc.height);
+    gl.uniform2f(U.uC, G.x * d1, glc.height - G.y * d1); gl.uniform1f(U.uR, G.r * d1); gl.uniform1f(U.uD, d1);
+    gl.uniform3fv(U.uE, G.e); gl.uniform3fv(U.uN, G.n); gl.uniform3fv(U.uF, G.f);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    g2.setTransform(d2, 0, 0, d2, 0, 0); g2.clearRect(0, 0, VW, VH);
+    S.forEach(overlay);
+  }
+
+  /* ── 시간: 6초 게이지 · 누르거나 마우스를 올리면 멈춤 · 화면 밖/창/다른 탭이면 쉼 ── */
+  var BLOCK = ['videoModal','mapPreviewModal','aboutModal','noticeModal','guideModal','pwaGuide','ambientOverlay','tourOv','astraSrcModal','usanSplash'];
+  var inView = true, hover = false, press = false, focus = false, dirty = true, raf = 0, last = 0, laps = 0, blockT = 0, blocked = true;
+  function isBlocked(){
+    for (var i = 0; i < BLOCK.length; i++){ var o = $(BLOCK[i]); if (o && !o.hidden && getComputedStyle(o).display !== 'none') return true; }
+    return false;
+  }
+  function asleep(){ return D.hidden || hero.hidden || !inView || !VW; }
+  function held(){ return hover || press || focus; }
+  function wake(){ if (!raf && !asleep()){ last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now){
+    raf = 0; if (asleep()) return;
+    raf = requestAnimationFrame(frame);
+    if (!last){ last = now; return; }
+    if (now - last < 30) return;                       /* 초당 30장이면 충분 — 배터리 절약 */
+    var dt = Math.min(.25, (now - last) / 1000); last = now;
+    if (now - blockT > 250){ blockT = now; blocked = isBlocked(); }
+    if (blocked) return;
+    var run = !held(), i, s, fade = false;
+    if (run && !RM.matches){
+      el += dt;
+      if (el >= HOLD){ if (cur === S.length - 1) laps++; go(cur + 1); }
+    }
+    if (turn < TURN){ turn += dt; dirty = true; }
+    if (drag && !press){ drag = Math.abs(drag) < .05 ? 0 : drag * Math.pow(.004, dt); dirty = true; }
+    for (i = 0; i < S.length; i++){
+      s = S[i]; var g = i === cur ? 1 : 0;
+      if (s.a !== g){ s.a = RM.matches ? g : clamp(s.a + (g ? 1 : -1) * dt / FADE); fade = true; }
+      if (run || turn < TURN || fade) s.o += dt;
+    }
+    bar.style.transform = 'scaleX(' + (RM.matches ? 0 : clamp(el / HOLD)).toFixed(4) + ')';
+    if (run && !RM.matches || dirty || fade){ dirty = false; draw(); }
+  }
+
+  /* ── 손가락 · 마우스 · 키보드 ── */
+  var P0 = null, eat = false;
+  hero.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') hover = true; });
+  hero.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') hover = false; });
+  hero.addEventListener('pointerdown', function(e){
+    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button)) return;
+    P0 = { id:e.pointerId, x:e.clientX, y:e.clientY, t:Date.now(), mv:false }; press = true; eat = false;
+  });
+  W.addEventListener('pointermove', function(e){
+    if (!P0 || e.pointerId !== P0.id) return;
+    var dx = e.clientX - P0.x, dy = e.clientY - P0.y;
+    if (!P0.mv && Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(dy)) P0.mv = true;
+    if (P0.mv && !RM.matches){ drag = Math.max(-26, Math.min(26, dx / (G.r || 200) * 34)); dirty = true; }
+  }, { passive:true });
+  function up(e){
+    if (!P0 || (e.pointerId != null && e.pointerId !== P0.id)) return;
+    var p = P0, dx = e.clientX - p.x, dy = e.clientY - p.y; P0 = null; press = false;
+    if (e.type === 'pointerup' && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2){ eat = true; go(cur + (dx < 0 ? 1 : -1)); }
+    else if (p.mv || (e.pointerType !== 'mouse' && Date.now() - p.t > 450)) eat = true;   /* 길게 눌러 멈춘 뒤 떼면 지도를 열지 않는다 */
+    if (eat) setTimeout(function(){ eat = false; }, 350);
+  }
+  W.addEventListener('pointerup', up); W.addEventListener('pointercancel', up);
+  W.addEventListener('blur', function(){ P0 = null; press = false; hover = false; });
+  hero.addEventListener('click', function(e){ if (eat){ eat = false; e.preventDefault(); e.stopPropagation(); } }, true);
+  hero.addEventListener('dragstart', function(e){ e.preventDefault(); });
+  hit.addEventListener('contextmenu', function(e){ if (press) e.preventDefault(); });
+  hero.addEventListener('focusin', function(e){ var k = false; try { k = e.target.matches(':focus-visible'); } catch(x){} focus = k; });
+  hero.addEventListener('focusout', function(){ focus = false; });
+  hero.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); go(cur + (e.key === 'ArrowRight' ? 1 : -1)); } });
+
+  /* ── 시작 ── */
+  render(); S[0].a = RM.matches ? 1 : 0; aim();
+  size();
+  if (W.ResizeObserver) new ResizeObserver(size).observe(media); else W.addEventListener('resize', size);
+  if (W.IntersectionObserver) new IntersectionObserver(function(en){ inView = en[en.length - 1].isIntersecting; wake(); }, { threshold:.15 }).observe(hero);
+  D.addEventListener('visibilitychange', wake);
+  new MutationObserver(function(){ wake(); }).observe(hero, { attributes:true, attributeFilter:['hidden'] });
+  new MutationObserver(render).observe(D.documentElement, { attributes:true, attributeFilter:['data-lang'] });
+  if (RM.addEventListener) RM.addEventListener('change', function(){ dirty = true; });
+  if (initGl()){
+    img = new Image(); img.decoding = 'async'; img.onload = upload; img.onerror = goFlat; img.src = './assets/hero-globe.webp?v=1';
+  } else goFlat();
+  if (W.fetch) fetch('./assets/yt-links.json', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    if (j && j.slides && typeof j.slides === 'object') COPY = j.slides;
+    var v = parse(j); if (!v.length){ render(); return; }
+    v.forEach(function(o){ if (W.__vmYtSet) W.__vmYtSet(o.bm, { yt:o.id, bili:o.v.bili, voice:o.v.voice, audio:o.v.audio, subs:o.v.subs }); });
+    S = build(v); cur = 0; render(); go(0, true);
+  }).catch(function(){});
+  W.__heroShow = { state:function(){ return { cur:cur, el:+el.toFixed(2), laps:laps, held:held(), blocked:blocked, awake:!!raf, flat:flat, ready:texOk, list:S.map(function(s){ return s.bm + (s.fresh ? '*' : ''); }), cam:[+cam.lon.toFixed(2), +cam.lat.toFixed(2), +cam.z.toFixed(2)] }; }, go:go };
 })();
 </script>
 <script id="usan-6fix-1229-fallback">
