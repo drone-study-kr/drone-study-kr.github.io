@@ -1623,13 +1623,11 @@ html.ux-idle .gold-side, html.ux-idle .gold-chip, html.ux-idle #fsWm{ opacity:0 
 
 /* ── 워터마크: B v4 + 골드 림 미니 우산 ── */
 .wm{ display:inline-flex; align-items:center; gap:4px; }
-.wm svg{ width:17px; height:17px; flex:0 0 17px; display:block; }
 #fsWm{ display:none; position:fixed; z-index:9250;
   right:max(12px, calc(env(safe-area-inset-right, 0px) + 10px));
   bottom:calc(var(--ux-dockh, 56px) + 14px + env(safe-area-inset-bottom, 0px) + var(--side-h, 0px) + 6px);
   align-items:center; gap:5px; padding:2px 4px; font-size:11px; font-weight:800; letter-spacing:-.01em; color:#eef4fb; opacity:.58;
   pointer-events:none; user-select:none; white-space:nowrap; text-shadow:0 1px 2px rgba(0,0,0,.7); transition:opacity .3s ease; }
-#fsWm svg{ width:18px; height:18px; display:block; }
 html.ux-fs #fsWm{ display:inline-flex; }
 html.ux-fs .mapbox .wm{ display:none !important; }
 
@@ -3302,7 +3300,6 @@ html.ux-idle #mapLgBtn, html.ux-idle3 #mapLgBtn, html.ux-idle-hold #mapLgBtn{ op
 .side > .hyb-rs{ padding:0 9px 7px 0 !important; } /* .side 는 테두리 1px 이 없어 상자(#mapbox·#timelinePanel)와 같은 시각 위치로 1px 보정 */
 #mapbox > .hyb-rs svg{ position:static !important; inset:auto !important; }
 /* 지도 안 워터마크: 우산 아이콘·글자 분리(gap) + // 핸들 왼쪽으로 비켜 앉기 */
-#mapbox .wm svg{ position:static !important; inset:auto !important; }
 #mapbox .wm{ display:inline-flex !important; align-items:center !important; gap:5px !important; }
 html:not(.ux-fs) .stage-col .mapbox .wm{ right:42px; }
 
@@ -3745,7 +3742,6 @@ html.ov-on:not(.ov-idle):not(#_) body :is(.gv-edge,.gv-chip){ opacity:1 !importa
    data-at="cam" 과 #fsWm = [자동 카메라 ON] 아래 · 자막 위 · 오른쪽 끝 12px. 자막 높이(--fscap = 자막 높이 + 24)만 따라가므로 5초 뒤 버튼이 사라져도 움직이지 않는다
    data-at="map" = 학습 · 60초 미리보기: 지도 오른쪽 끝에 붙는 불투명한 이름표 */
 html:not(#_) body #mapbox .wm[data-at="cam"], html:not(#_) body #fsWm{ left:auto !important; top:auto !important; right:calc(12px + env(safe-area-inset-right,0px)) !important; height:16px; margin:0; padding:0; font-size:11px; line-height:16px; color:#eef4fb; opacity:.82 !important; pointer-events:none !important; transition:none !important; text-shadow:0 0 2px #050810,0 1px 3px rgba(3,6,12,.95),0 0 8px rgba(3,6,12,.8); }
-html:not(#_) body #mapbox .wm[data-at="cam"] svg, html:not(#_) body #fsWm svg{ width:16px; height:16px; flex:0 0 16px; filter:drop-shadow(0 1px 2px rgba(3,6,12,.9)); }
 html:not(#_) body #mapbox .wm[data-at="cam"]{ bottom:10px !important; z-index:5; }
 html:not(#_):not(.usn-clean) body #mapbox .wm[data-at="cam"]{ visibility:visible !important; }   /* 범례를 펼쳐도 남는다. 촬영 화면(?clean=1)은 그쪽 숨김 규칙을 따른다 */
 html:not(#_).mv-wide body #mapbox .wm[data-at="cam"]{ bottom:16px !important; }
@@ -3761,7 +3757,6 @@ html.ux-fs.gv2.cap-off:not(#_) body :is(#dock,#legend,#speechBar){ translate:0 -
 /* [세로|가로] 버튼은 스크립트가 조작 막대를 재어 이미 따라 올라가므로 그만큼 뺀다 */
 html.ux-fs.gv2:not(.cap-off):not(#_) body #mapCtrl{ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 14px)); }
 /* 노란 우산: 9편의 그림 파일은 그대로 두고 색만 여기서 정한다 */
-html body :is(.wm,#fsWm) svg > path[fill="#0E1E36"]{ fill:#F4C95D; } html body :is(.wm,#fsWm) svg > path[stroke="#FFFFFF"]{ stroke:#F4C95D; } html body :is(.wm,#fsWm) svg > :is(circle,path[stroke="#F4C95D"]){ opacity:0; }
 /* 경계 자료 출처(CC BY 4.0): 하단 바의 재생 바와 버튼 사이 한 줄. 넓은 화면은 버튼과 같은 줄 */
 html:not(#_) body .wm-src:is([data-at="dock"],[data-at="cam"]){ position:absolute; z-index:3; margin:0; font-size:9px; font-weight:500; line-height:9px; letter-spacing:0; white-space:nowrap; color:rgba(238,244,251,.74); pointer-events:none; user-select:none; }
 html:not(#_) body .wm-src[data-at="dock"]{ right:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(62px + env(safe-area-inset-bottom,0px)); }
@@ -3911,7 +3906,7 @@ var HTML=String.raw`<div class="app">
 <button type="button" class="zg-btn" id="zgOut" aria-label="지도 축소">−</button>
 </div>
 <div class="eraTag"><span class="eno" id="tagNo">장면 1 / {{N}}</span><span class="enm" id="tagNm">{{T0}}</span></div>
-<div class="wm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="expWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="expWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#expWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#expWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span>{{CREDITMAP}}</div>
+<div class="wm" aria-hidden="true"><span>usannote.com</span>{{CREDITMAP}}</div>
 </div>
 <div class="legend" id="legend"></div>
 </section>
@@ -4024,7 +4019,7 @@ var HTML=String.raw`<div class="app">
 <div class="sel-def" id="selDef"></div>
 <div class="sel-links" id="selLinks" hidden><a id="selWiki" href="https://ko.wikipedia.org/" target="_blank" rel="noopener">위키백과</a><a id="selGoogle" href="https://www.google.com/" target="_blank" rel="noopener">구글 검색</a></div>
 </div>
-<div id="fsWm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="expFsWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="expFsWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#expFsWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#expFsWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>`;
+<div id="fsWm" aria-hidden="true"><span>usannote.com</span></div>`;
 
 /* ───────── 2D 바탕 지도: map2d.svg 가 없으면 geo 에서 그린다 (3D 를 못 쓰는 기기와 이름표 자리용) ───────── */
 /* 좌표 압축 풀기(zig-zag varint base64). 압축하지 않은 [[[lon,lat,lon,lat,…]]] 배열도 받는다 */
@@ -11736,7 +11731,7 @@ var GL_MDISC_FS='#version 300 es\nprecision highp float;in vec2 vP;uniform vec4 
 function monPx(){ return clamp(Math.min(state.W,state.H*1.15)*.088,34,66); }
 /* 그리기와 이름표가 함께 쓰는 자리표 */
 function monPlan(){ var S=SCENES[state.cur]||{}, L=(MON&&S.landmarks)||[], px=monPx(), o={x:0,y:0,z:0,w:0}, pr=shipProjSetup(), sep=1e9, i, j;
-  MONR=L.map(function(m,k){ var ll=m[1], u=uvec(ll[0],ll[1]); pr(u,o); if(m[0]==='ship'&&window.USAN_SEA){ /* 배 모형은 항구 앞바다에 세운다(핀과 항구 자리는 그대로) */ var SF=m._f||(m._f=USAN_SEA.field([ll])), wq=2*o.w/(FT*Math.max(1,state.VH||state.H)); if(SF&&o.w>.05){ var qs=SF.to(ll[0],ll[1],Math.min(1.6,px*.42*wq/RAD)); u=uvec(qs[0],qs[1]); pr(u,o); } } var pin=-1; (S.pins||[]).forEach(function(p,q){ if(p.ll[0]===ll[0]&&p.ll[1]===ll[1]) pin=q; }); return {kind:m[0],u:u,x:o.x,y:o.y,z:o.z,w:o.w,side:m[2],col:m[3],pin:pin,k:k,vis:o.w>.05?clamp((o.z-1/state.dist-.01)/.05,0,1):0}; });
+  MONR=L.map(function(m,k){ var ll=m[1], u=uvec(ll[0],ll[1]); pr(u,o); if(m[0]==='ship'&&window.USAN_SEA){ /* 배 모형은 항구 앞바다에 세운다(핀과 항구 자리는 그대로) */ var SF=m._f||(m._f=USAN_SEA.field([ll])), wq=2*o.w/(FT*Math.max(1,state.VH||state.H)); if(SF&&o.w>.05){ var qs=SF.to(ll[0],ll[1],Math.min(1.6,px*.42*wq/RAD)); u=uvec(qs[0],qs[1]); pr(u,o); } } var pin=-1; (S.pins||[]).forEach(function(p,q){ if(p.ll[0]===ll[0]&&p.ll[1]===ll[1]) pin=q; }); return {kind:m[0],u:u,x:o.x,y:o.y,z:o.z,w:o.w,side:m[2],col:m[3],pin:pin,k:k,vis:window.USAN_MON&&USAN_MON.covers&&USAN_MON.covers(ll)?0:o.w>.05?clamp((o.z-1/state.dist-.01)/.05,0,1):0}; });
   for(i=0;i<MONR.length;i++) for(j=0;j<i;j++) if(!MONR[i].side&&MONR[i].vis&&MONR[j].vis) sep=Math.min(sep,Math.hypot(MONR[i].x-MONR[j].x,MONR[i].y-MONR[j].y));
   px=Math.min(px,Math.max(30,sep*.62)); MONR.forEach(function(m){ var f=state.fk>=0&&mvStaged()?(m.pin===state.fk?1.16:.92):1; m.px=px*f; m.on=!(state.fk>=0)||m.pin===state.fk; m.cx=m.x+m.side*m.px; m.cy=m.y-m.px*.30; }); return MONR; }
 function monRects(){ if(!MON||state.dbg&&state.dbg.noMon) return []; return monPlan().filter(function(m){ return m.vis>.3; }).map(function(m){ return {x:m.cx-m.px*.62,y:m.cy-m.px*.86,w:m.px*1.24,h:m.px*1.06}; }); }
@@ -12268,8 +12263,8 @@ function unitsBuild(){ var w=showNow(), L={}, SH=[]; UNITS=[]; UOUT=[]; if(!w) r
   var seen=[];
   w.S.fx.forEach(function(o,oi){ var temple=o.type==='monument'&&o.model==='temple', keep=temple||(o.type==='monument'&&o.model==='wall'), a, q=p;
     if(w.sum>0&&!temple) { a=unitAlpha(o,p)*(1-w.sum); } else a=unitAlpha(o,p); if(temple&&w.sum>0) a=Math.max(a,w.sum);
-    if(p<o.s&&!(temple&&w.sum>0)||a<.01) return; var raw=clamp((q-o.s)/((o.e-o.s)||1),0,1); if(temple&&w.sum>0) raw=Math.max(raw,w.sum);
-    if(temple){ o.ll.forEach(function(ll,i){ if(seen.some(function(z){ return Math.hypot(z[0]-ll[0],z[1]-ll[1])<1.4; })) return; seen.push(ll); var P=uvec(ll[0],ll[1]), s=px*(66+50*(o.size-.34))*(full?1.12:1)*(w.sum>0?.8:1-.50*sst(ROME_SHOW.W*(o.k+1)-1,ROME_SHOW.W*(o.k+1)+3,p)), r=clamp(raw*(o.ll.length>1?o.ll.length*.55:1)-i*.35,0,1); P=shift(P,enOf(P),0,s*.42); put('temple',P,[.50,-.866],s,WHITE,a,r); shade(P,s*.62,a*.62*sst(0,.3,r)); UOUT.push({u:P,w:s*.95/wpp,h:s*.80/wpp}); }); return; }
+    if(p<o.s&&!(temple&&w.sum>0)||a<.01) return; var raw=clamp((q-o.s)/(keep||o.type==='settlement'?Math.min(4,(o.e-o.s)||1):(o.e-o.s)||1),0,1); /* 건물은 4% 안에 다 짓는다 */ if(temple&&w.sum>0) raw=Math.max(raw,w.sum);
+    if(temple){ o.ll.forEach(function(ll,i){ if(window.USAN_MON&&USAN_MON.covers&&USAN_MON.covers(ll)) return; if(seen.some(function(z){ return Math.hypot(z[0]-ll[0],z[1]-ll[1])<1.4; })) return; seen.push(ll); var P=uvec(ll[0],ll[1]), s=px*(66+50*(o.size-.34))*(full?1.12:1)*(w.sum>0?.8:1-.50*sst(ROME_SHOW.W*(o.k+1)-1,ROME_SHOW.W*(o.k+1)+3,p)), r=clamp(raw*(o.ll.length>1?o.ll.length*.55:1)-i*.35,0,1); P=shift(P,enOf(P),0,s*.42); put('temple',P,[.50,-.866],s,WHITE,a,r); shade(P,s*.62,a*.62*sst(0,.3,r)); UOUT.push({u:P,w:s*.95/wpp,h:s*.80/wpp}); }); return; }
     if(keep){ var pw=pathOf(o), n=clamp(Math.round(pw.len/(px*11)),6,30), sg=pw.len/n; for(var i=0;i<n;i++){ var z=pathAt(pw,(i+.5)/n), on=clamp(raw*n*1.15-i,0,1); if(on<=0) break; var fd=[-z.t[1],z.t[0]]; put(i%5===2?'tower':'wall',z.p,fd,sg*(i%5===2?.78:1.0),WHITE,a,on); if(i%2===0) shade(z.p,sg*1.0,a*.42*on); } return; }
     if(o.type==='settlement'){ var hn=Math.round(o.count*(full?1:.62)), H0=uvec(o.ll[0][0],o.ll[0][1]), en=enOf(H0); for(var h=0;h<hn;h++){ var r0=Math.sqrt((h+.6)/hn)*o.radius*px*11, an=h*2.39996+hh(h,oi)*.8, Ph=shift(H0,en,Math.cos(an)*r0,Math.sin(an)*r0), on2=clamp(raw*hn*1.15-h,0,1); if(on2<=0) break; var da=hh(h,4)*6.28; put('house',Ph,[Math.sin(da),Math.cos(da)],px*(9+5*hh(h,7)),WHITE,a,1,0,0,0,(on2-1)*.8); if(h%2===0) shade(Ph,px*9,a*.40*on2); } return; }
     if(o.type==='procession'){ var pp=pathOf(o), c=hexRGB(o.color||'#e0b070'), fg=o.figure==='camel'?'camel':(o.figure==='pilgrim'?'pilgrim':'horse'), n3=Math.round(o.count*(full?1:.75)), gap=px*17/pp.len; for(var j=0;j<n3;j++){ var k3=raw*(1+gap*n3*.5)-j*gap; if(k3<0) break; k3=Math.min(k3,1-(j*gap)*.55); var z3=pathAt(pp,k3), P3=shift(z3.p,enOf(z3.p),(hh(j,oi)-.5)*px*7,(hh(j,3)-.5)*px*5); put(fg,P3,z3.t,px*(17+6*(o.size-.5)),c,a,1,j*1.7,0,raw<1?1:0); shade(P3,px*7,a*.42); } return; }

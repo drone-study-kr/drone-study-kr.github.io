@@ -90,7 +90,6 @@ html.ov-on:not(.ov-idle):not(#_) body :is(.gv-edge,.gv-chip){ opacity:1 !importa
    data-at="cam" 과 #fsWm = [자동 카메라 ON] 아래 · 자막 위 · 오른쪽 끝 12px. 자막 높이(--fscap = 자막 높이 + 24)만 따라가므로 5초 뒤 버튼이 사라져도 움직이지 않는다
    data-at="map" = 학습 · 60초 미리보기: 지도 오른쪽 끝에 붙는 불투명한 이름표 */
 html:not(#_) body #mapbox .wm[data-at="cam"], html:not(#_) body #fsWm{ left:auto !important; top:auto !important; right:calc(12px + env(safe-area-inset-right,0px)) !important; height:16px; margin:0; padding:0; font-size:11px; line-height:16px; color:#eef4fb; opacity:.82 !important; pointer-events:none !important; transition:none !important; text-shadow:0 0 2px #050810,0 1px 3px rgba(3,6,12,.95),0 0 8px rgba(3,6,12,.8); }
-html:not(#_) body #mapbox .wm[data-at="cam"] svg, html:not(#_) body #fsWm svg{ width:16px; height:16px; flex:0 0 16px; filter:drop-shadow(0 1px 2px rgba(3,6,12,.9)); }
 html:not(#_) body #mapbox .wm[data-at="cam"]{ bottom:10px !important; z-index:5; }
 html:not(#_):not(.usn-clean) body #mapbox .wm[data-at="cam"]{ visibility:visible !important; }   /* 범례를 펼쳐도 남는다. 촬영 화면(?clean=1)은 그쪽 숨김 규칙을 따른다 */
 html:not(#_).mv-wide body #mapbox .wm[data-at="cam"]{ bottom:16px !important; }
@@ -106,7 +105,6 @@ html.ux-fs.gv2.cap-off:not(#_) body :is(#dock,#legend,#speechBar){ translate:0 -
 /* [세로|가로] 버튼은 스크립트가 조작 막대를 재어 이미 따라 올라가므로 그만큼 뺀다 */
 html.ux-fs.gv2:not(.cap-off):not(#_) body #mapCtrl{ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 14px)); }
 /* 노란 우산: 9편의 그림 파일은 그대로 두고 색만 여기서 정한다 */
-html body :is(.wm,#fsWm) svg > path[fill="#0E1E36"]{ fill:#F4C95D; } html body :is(.wm,#fsWm) svg > path[stroke="#FFFFFF"]{ stroke:#F4C95D; } html body :is(.wm,#fsWm) svg > :is(circle,path[stroke="#F4C95D"]){ opacity:0; }
 /* 경계 자료 출처(CC BY 4.0): 하단 바의 재생 바와 버튼 사이 한 줄. 넓은 화면은 버튼과 같은 줄 */
 html:not(#_) body .wm-src:is([data-at="dock"],[data-at="cam"]){ position:absolute; z-index:3; margin:0; font-size:9px; font-weight:500; line-height:9px; letter-spacing:0; white-space:nowrap; color:rgba(238,244,251,.74); pointer-events:none; user-select:none; }
 html:not(#_) body .wm-src[data-at="dock"]{ right:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(62px + env(safe-area-inset-bottom,0px)); }

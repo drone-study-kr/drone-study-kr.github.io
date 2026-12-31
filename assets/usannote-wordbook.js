@@ -475,7 +475,7 @@ function pkEnd(e){if(!mv||mv.f!=='pk'||e.pointerId!==mv.id)return;var m=mv,M;mv=
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(k){pk.addEventListener(k,pkEnd)});
 pk.addEventListener('click',function(e){if(pk._d&&e.timeStamp-pk._d<400){pk._d=0;return}open(cur);head.focus({preventScroll:true})});
 addEventListener('resize',function(){mv=null;seat()});
-if(MAP){var tw=turned();new MutationObserver(function(){var t=turned();if(t!==tw){tw=t;seat()}}).observe(R,{attributes:true,attributeFilter:['class']})}
+{var tw=turned();new MutationObserver(function(){var t=turned();if(t!==tw){tw=t;seat()}}).observe(R,{attributes:true,attributeFilter:['class']})}
 
 /* ── 바로 가기 ──  지금 보는 편이면 그 자리에서 옮기고, 다른 편이나 다른 언어면 그 주소를 연다 */
 function here(o){return location.pathname.slice(-o.path.length-1)==='/'+o.path&&(o.L==null?lc(o.lang)||LC[li()]:LC[o.L])===LC[li()]}

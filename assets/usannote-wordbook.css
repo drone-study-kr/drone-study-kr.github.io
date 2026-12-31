@@ -265,6 +265,14 @@ html.uwb-4x2 #uwb .uwb-box :is([aria-expanded=true],.uwb-tool[aria-pressed=true]
 @media(hover:hover){html.uwb-4x2 #uwb .uwb-box button:hover{background:rgba(244,201,93,.14);color:#f4c95d}}
 html.uwb-4x2 #uwb .uwb-pop{top:var(--ub-y);max-height:calc(100dvh - var(--ub-y) - 10px)}
 @media(max-height:520px) and (orientation:landscape){html.uwb-4x2 #uwb .uwb-pop{top:4px;right:var(--ub-r);max-height:calc(100dvh - 8px)}}
+/* 90도 돌린 가로 화면(html.ux-land, usannote-hud.js 의 land): 박스와 창도 함께 돌린다. 여기서 100vh 는 가로 폭, 100vw 는 높이다 */
+html.uwb-4x2.ux-land{--ub-k:36px;--ub-t:4px;--ub-r:calc(max(10px,env(safe-area-inset-bottom)) + var(--ub-w) + 12px)}
+html.uwb-4x2.ux-land #uwb{position:fixed;z-index:45;left:100vw;top:0;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0;pointer-events:none}
+html.uwb-4x2.ux-land #uwb>*{pointer-events:auto}
+html.uwb-4x2.ux-land #uwb .uwb-box{right:max(10px,env(safe-area-inset-bottom))}
+html.uwb-4x2.ux-land #uwb .uwb-pop{top:4px;right:var(--ub-r);max-height:calc(100vw - 8px)}
+/* 단어장 창의 판은 이미 돌아간 #uwb 안에 있으므로 다시 돌리지 않는다. 창이 열려 있으면 다른 단추보다 위 */
+html.uwb-4x2.ux-land #uwb>.uwb-lay{left:0;top:0;width:100%;height:100%;transform:none;pointer-events:none}html.uwb-4x2.ux-land:has(#uwb .uwb-dlg[open]) #uwb{z-index:9600}
 /* 조작이 없으면(기본 5초) 언어·설정 창을 연 동안만 빼고 박스 전체가 숨는다. 되살린 그 탭이 단추까지 누르지는 않게 한다 */
 html.uwb-4x2.unh-idle #uwb .uwb-box:not(:has([aria-expanded=true])){opacity:0;pointer-events:none;transition:opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1))}
 html.uwb-4x2.unh-waking #uwb .uwb-box{pointer-events:none}
