@@ -1,4 +1,4 @@
-/* 우산노트 단어장 v1 — 모든 규칙은 #uwb·#uwbPrint 안이거나 html[data-uwb] 아래에만 적용된다 */
+/* 우산노트 단어장 v2 — 모든 규칙은 #uwb·#uwbPrint 안이거나 html[data-uwb] 아래에만 적용된다 */
 html.uwb{--ub-bg:#0c1b31;--ub-bg2:#132745;--ub-ink:#fbf7ee;--ub-dim:#b9c6d8;--ub-line:rgba(251,247,238,.18);--ub-gold:#f4c95d;--ub-on:#0c1b31;--ub-glass:rgba(8,19,37,.9);--uwb-h:64px;--uwb-b:80px;--ub-w:98px;--mu-b:var(--uwb-b);--mu-h:calc(var(--uwb-h) + 28px);--uwb-u:0px}
 html.uwb-light{--ub-bg:#fbf7ee;--ub-bg2:#f0e8d8;--ub-ink:#14243a;--ub-dim:#4c5b70;--ub-line:rgba(20,36,58,.2);--ub-gold:#805400;--ub-on:#fffaf0;--ub-glass:rgba(251,247,238,.95)}
 #uwb,#uwb :where(*:not(svg,svg *)){all:revert;box-sizing:border-box;letter-spacing:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif}
@@ -176,7 +176,10 @@ html.unh-nocap #uwb .uwb-chip{display:none!important}
 
 html[data-uwb=specials] #uwb .uwb-box{position:absolute}
 html[data-uwb=specials] :is(.top,.intro){padding-right:calc(var(--ub-w) + 24px)}
-html[data-uwb=specials] #uwb{--uwb-b:16px;--uwb-h:0px}
+html[data-uwb=specials] #uwb,html[data-uwb=home] #uwb{--uwb-b:16px;--uwb-h:0px}
+/* 메인: 단추는 헤더의 2×2 캡슐(index.html)이 맡고 여기서는 창만 쓴다. 창이 열린 동안 뒤 화면은 멈춘다 */
+html.uwb-open[data-uwb=home]{overflow:hidden}
+html.uwb-tone[data-uwb=home] :is(#heroGl,#heroOv,.c34-thumb>img){filter:var(--uwb-tone)}
 html.uwb-light[data-uwb=specials]{--wall:#fbf7ee;--ink:#14243a;--soft:#4c5b70;--gold:#805400;--line:#ddd2bd}
 
 /* ── 출력: A4 두 단 ── */

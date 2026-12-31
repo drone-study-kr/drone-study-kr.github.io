@@ -4228,6 +4228,42 @@ html[data-lang] body main .card.acc.c34 > .c34-sub > .sig{ min-width:0 !importan
 }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=2">
+<style id="usan-hdr-2x2-1231">
+/* 2026-12-31: 헤더 우측 2×2 [다크 모드 | 단어장 / 언어 | 설정] — 3D 명작관(.uwb-box)과 같은 배열·아이콘. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
+html[data-theme] body header.top #hdrCapsule{ --cs:56px; display:flex!important; flex-direction:column!important; width:var(--cs)!important; min-width:var(--cs)!important; max-width:var(--cs)!important; height:var(--cs)!important; min-height:var(--cs)!important; flex:0 0 var(--cs)!important; margin:-2px 0 -2px 8px!important; border-radius:12px!important; }
+html[data-theme] body header.top #hdrCapsule :is(.hdr-cap-top,.hdr-cap-bot){ display:flex; align-items:stretch; flex:1 1 0!important; height:auto!important; min-height:0!important; }
+html[data-theme] body header.top #hdrCapsule .hdr-cap-div{ flex:0 0 1px; width:1px; height:auto; align-self:stretch; background:rgba(220,232,248,.26); }
+html[data-theme] body header.top #hdrCapsule .hdr-cap-bot :is(.lang-wrap,.theme-gear){ flex:1 1 0; min-width:0; }
+html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn){ position:relative; display:inline-flex; align-items:center; justify-content:center; flex:1 1 0; min-width:0; min-height:0; height:auto; margin:0; padding:0; border:0; background:transparent; color:#EAF0F8; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:background .15s,color .15s; }
+html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn) > svg{ display:block; flex:0 0 auto; width:16px!important; height:16px!important; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; opacity:1; }
+/* 눌리는 자리는 보이는 칸보다 바깥쪽으로 7px 넓다 */
+html body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn)::before{ content:""; position:absolute; inset:0; }
+html body header.top #hdrDark::before{ inset:-7px 0 0 -7px!important; }
+html body header.top #hdrBook::before{ inset:-7px -7px 0 0!important; }
+html body header.top #langPill::before{ inset:0 0 -7px -7px!important; }
+html body header.top #themeGear::before{ inset:0 -7px -7px 0!important; }
+html[data-theme] body header.top #hdrCapsule #hdrDark{ border-radius:11px 0 0 0; }
+html[data-theme] body header.top #hdrCapsule #hdrBook{ border-radius:0 11px 0 0; }
+html[data-theme] body header.top #hdrCapsule #langPill{ border-radius:0 0 0 11px!important; }
+html[data-theme] body header.top #hdrCapsule #themeGear{ border-radius:0 0 11px 0!important; }
+@media (hover:hover){ html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn):hover{ background:rgba(220,232,248,.12); color:#fff; } }
+html[data-theme] body header.top #hdrCapsule :is(.lang-pill,.gear-btn)[aria-expanded="true"]{ background:rgba(220,232,248,.15); color:#fff; }
+html[data-theme] body header.top #hdrCapsule #hdrDark[aria-pressed="true"]{ color:#F4C95D; }
+html[data-theme] body header.top #hdrCapsule #hdrDark[aria-pressed="true"] > svg{ fill:currentColor; }
+html[data-theme] body header.top #hdrCapsule .cap-b:focus-visible{ outline:2px solid rgba(220,232,248,.72); outline-offset:-3px; }
+html body header.top #hdrBook > .uwb-n{ position:absolute; z-index:1; right:-9px; top:-5px; min-width:14px; box-sizing:border-box; padding:0 3px; border-radius:7px; background:#F4C95D; color:#0C1B31; font:700 10px/14px system-ui,sans-serif; text-align:center; pointer-events:none; }
+html body header.top #hdrBook > .uwb-n[hidden]{ display:none; }
+/* 다크 모드에서 분류 탭 띠만 밝게 남던 것 */
+html[data-theme="dark"] nav.gnav.subtabs{ background:#0F1C2C; border-color:#263C55; }
+html[data-theme="dark"] nav.gnav.subtabs > .subtab{ color:#A8BCD4; }
+html[data-theme="dark"] nav.gnav.subtabs > .subtab:is(:hover,[aria-selected="true"],[aria-selected="true"]:hover){ color:#F5F7FA; }
+html[data-theme="dark"] nav.gnav.subtabs > .subtab:focus-visible{ outline-color:#F4C95D; }
+html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit; -webkit-appearance:none; appearance:none; }
+@media (max-width:370px){ html[data-theme] body header.top #hdrCapsule{ --cs:52px; margin:0 0 0 6px!important; } html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:7.5px!important; } }
+@media (max-width:340px){ html[data-theme] body header.top #hdrCapsule{ --cs:48px; } html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:6.5px!important; } }
+@media (min-width:640px){ html[data-theme] body header.top #hdrCapsule{ --cs:60px; margin-left:10px!important; } html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn) > svg{ width:17px!important; height:17px!important; } }
+</style>
 </head>
 <body>
 
@@ -4468,8 +4504,13 @@ html[data-lang] body main .card.acc.c34 > .c34-sub > .sig{ min-width:0 !importan
           <div class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</div>
         </div>
       </div>
-      <div class="hdr-capsule" id="hdrCapsule" role="group" aria-label="멍때리기 · 언어 · 설정">
-        <button type="button" class="amb-pill" id="ambientBtn" aria-label="멍때리기 모드 열기" title="멍때리기 모드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span id="ambientBtnTxt">멍때리기</span></button>
+      <div class="hdr-capsule" id="hdrCapsule" role="group" aria-label="다크 모드 · 단어장 · 언어 · 설정">
+        <!-- 2026-12-31: 3D 명작관과 같은 2×2 [다크 모드 | 단어장 / 언어 | 설정] — 단어장 창·저장은 assets/usannote-wordbook.js(공용), 멍때리기는 설정 안으로 옮김 -->
+        <div class="hdr-cap-top">
+          <button type="button" class="cap-b" id="hdrDark" aria-pressed="false" aria-label="다크 모드" title="다크 모드"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></svg></button>
+          <span class="hdr-cap-div" aria-hidden="true"></span>
+          <button type="button" class="cap-b" id="hdrBook" aria-haspopup="dialog" aria-label="단어장" title="단어장"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.8C10.2 5.3 7.7 4.7 4 4.8v13c3.7-.1 6.2.5 8 2 1.8-1.5 4.3-2.1 8-2v-13c-3.7-.1-6.2.5-8 2zM12 6.8v13"/></svg></button>
+        </div>
         <div class="hdr-cap-bot">
           <div class="lang-wrap">
                 <button type="button" class="lang-pill" id="langPill" aria-label="언어 선택" title="언어 선택" aria-haspopup="true" aria-expanded="false" aria-controls="langPop">
@@ -4523,7 +4564,8 @@ html[data-lang] body main .card.acc.c34 > .c34-sub > .sig{ min-width:0 !importan
             <div class="tp-about-row">
             <a class="tp-about tp-notice" id="noticeOpen" href="#notice"><span class="tp-notice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0E1E36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="tp-notice-lbl" id="noticeLbl">공지사항</span></a>
             <button type="button" class="tp-about tp-guide" id="guideOpen" aria-label="간단 사용법 열기" title="간단 사용법 열기"><span class="tp-notice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10.2 5 7.7 4.5 4.5 4.8v12.9c3.2-.3 5.7.2 7.5 1.7 1.8-1.5 4.3-2 7.5-1.7V4.8c-3.2-.3-5.7.2-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg></span><span class="tp-about-lbl" id="guideLbl">사용법</span></button>
-            <button type="button" class="tp-about tp-report tp-about-wide" id="tpReportBtn" aria-label="오류 제보" title="오류 제보"><span class="tp-notice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.6a2.1 2.1 0 0 1-2.1 2.1H7.4L3.5 20.6V5.2a2.1 2.1 0 0 1 2.1-2.1h12.8a2.1 2.1 0 0 1 2.1 2.1z"/><path d="M12 7v4.6"/><circle cx="12" cy="15.05" r="1.05" fill="currentColor" stroke="none"/></svg></span><span class="tp-about-lbl" id="tpReportLbl">오류 제보</span></button>
+            <button type="button" class="tp-about tp-amb" id="ambientBtn" aria-label="멍때리기 모드 열기" title="멍때리기 모드"><span class="tp-notice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 13a7.5 7.5 0 0 1 15 0c-1.7-1.3-3.4-1.3-5 0-1.6-1.3-3.4-1.3-5 0-1.6-1.3-3.3-1.3-5 0z"/><path d="M12 3.8v1.7M12 13v5.2a1.9 1.9 0 0 1-3.8 0"/></svg></span><span class="tp-about-lbl" id="ambientBtnTxt">멍때리기</span></button>
+            <button type="button" class="tp-about tp-report" id="tpReportBtn" aria-label="오류 제보" title="오류 제보"><span class="tp-notice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.6a2.1 2.1 0 0 1-2.1 2.1H7.4L3.5 20.6V5.2a2.1 2.1 0 0 1 2.1-2.1h12.8a2.1 2.1 0 0 1 2.1 2.1z"/><path d="M12 7v4.6"/><circle cx="12" cy="15.05" r="1.05" fill="currentColor" stroke="none"/></svg></span><span class="tp-about-lbl" id="tpReportLbl">오류 제보</span></button>
             <a class="tp-about tp-about-wide" id="aboutOpen" href="#about"><span class="u-mark tp-about-mark" aria-hidden="true"><svg class="bm-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
           <defs>
             <mask id="bmsMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
@@ -6015,6 +6057,9 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   /* ── 🎨 4색 테마 (화이트 · 다크 · 핑크 · 민트) · localStorage['usan_theme'] ── */
   var THEMES = ['navy', 'light', 'dark', 'pink', 'orange'];
   var THEME_BG = { navy: '#0E1E36', light: '#FAF7F0', dark: '#0b1420', pink: '#fff3f7', orange: '#FCF8F4' };
+  /* 헤더 다크 모드 단추: 다크 ↔ 직전에 쓰던 테마(없으면 딥 네이비) */
+  var lastLit = 'navy';
+  try { var tl0 = localStorage.getItem('usan_theme_lit'); if (tl0 !== 'dark' && THEMES.indexOf(tl0) >= 0) lastLit = tl0; } catch(e){}
   function applyTheme(t, save){
     if (THEMES.indexOf(t) < 0) t = 'navy';
     document.documentElement.setAttribute('data-theme', t);
@@ -6022,13 +6067,17 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       b.setAttribute('aria-pressed', b.getAttribute('data-theme') === t ? 'true' : 'false');
     });
     var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEME_BG[t]);
-    if (save){ try { localStorage.setItem('usan_theme', t); } catch(e){} }
+    var hd = document.getElementById('hdrDark'); if (hd) hd.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+    if (t !== 'dark') lastLit = t;
+    if (save){ try { localStorage.setItem('usan_theme', t); if (t !== 'dark') localStorage.setItem('usan_theme_lit', t); } catch(e){} }
     /* 🎨 내 테마 색이 켜져 있으면 새 테마 배경 기준으로 명암 자동 재계산 */
     try { if (typeof customAccent !== 'undefined' && customAccent && typeof applyCustomAccent === 'function') applyCustomAccent(customAccent, false); else if (typeof syncColorInput === 'function') syncColorInput(); } catch(e){}
   }
   Array.prototype.forEach.call(document.querySelectorAll('.thm'), function(b){
     b.addEventListener('click', function(){ applyTheme(b.getAttribute('data-theme'), true); });
   });
+  var hdrDark = document.getElementById('hdrDark');
+  if (hdrDark) hdrDark.addEventListener('click', function(){ applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? lastLit : 'dark', true); });
   window.addEventListener('storage', function(ev){ if (ev.key === 'usan_theme') applyTheme(ev.newValue || 'navy', false); });
   var bootTheme = 'navy';
   try { var ts = localStorage.getItem('usan_theme'); if (THEMES.indexOf(ts) >= 0) bootTheme = ts; } catch(e){}
@@ -6502,7 +6551,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (!lpOn && !tpOn) return;
     var tg = e.target;
     function inEl(el){ return !!(el && tg && (el === tg || (el.contains && el.contains(tg)))); }
-    if (inEl(langPill) || inEl(langPop) || inEl(gearBtn) || inEl(themePop)) return;
+    if (inEl(langPill) || inEl(langPop) || inEl(gearBtn) || inEl(themePop) || inEl(document.getElementById('hdrDark')) || inEl(document.getElementById('hdrBook'))) return;
     if (lpOn) setPop(langPill, langPop, false);
     if (tpOn) setPop(gearBtn, themePop, false);
     e.stopPropagation();
@@ -8634,35 +8683,35 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
   /* ── ☕ 멍때리기(Ambient) 모드 — 딥 네이비 + bv6 확대 우산(오프스크린 합집합 합성 버퍼 → 교차점 이중 알파 0 · 단일 Path2D 합집합 시침·분침: 분침 4.95vb≈시침 3.2vb의 1.55배·360° 갓 내부) + 보석 10색 0·1 비(3레이어 · 우산 아래 마른 기둥 0 · 공중 충돌은 오직 실제 갓 곡선 getCanopyY(x) 뿐 · 나머지는 하단 바닥면 h*0.78~0.975 착지 후 그 (x, landingY) 1:1 파문 · 허공 파문 0) + 스파크 + 커스텀 설정(양·굵기·속도·색상·우산 크기·시계 크기·시계 스타일) + 잠금화면 1080×2340 PNG 저장(같은 합성 함수) ── */
   var AMB_UI = {
-    ko: { btn:'멍때리기', title:'멍때리기 모드', aria:'멍때리기 모드 열기', hint:'화면을 아무 곳이나 누르면 돌아가요 · ESC', close:'멍때리기 모드 닫기', cOn:'시계 숨기기', cOff:'시계 보여주기', mark:'우산노트 · usannote.com', capAria:'멍때리기 · 언어 · 설정',
+    ko: { btn:'멍때리기', title:'멍때리기 모드', aria:'멍때리기 모드 열기', hint:'화면을 아무 곳이나 누르면 돌아가요 · ESC', close:'멍때리기 모드 닫기', cOn:'시계 숨기기', cOff:'시계 보여주기', mark:'우산노트 · usannote.com', capAria:'다크 모드 · 단어장 · 언어 · 설정',
       ctl:'비 설정', ctlAria:'비 설정 열기', amt:'양', amtLo:'적음', amtHi:'폭우', thick:'굵기', thickLo:'가늘게', thickHi:'두껍게', spd:'속도', spdLo:'느리게', spdHi:'빠르게', color:'색상', cRich:'알록달록', cGold:'골드',
       usz:'우산 크기', csz:'시계 크기', cstyle:'시계 스타일', cBoth:'아날로그+디지털', cAnalog:'아날로그만', cDigital:'디지털만', cNone:'숨김', reset:'기본값 복원',
       lock:'잠금화면 저장', lockAria:'잠금화면 저장 (정지 사진 · 움직이는 영상)', saved:'저장 완료! 갤러리 → 잠금화면으로 설정해 주세요',
       dlAria:'저장 형식 선택', dlPng:'정지 사진 (PNG)', dlVid:'움직이는 영상 (3초)',
       vidSaved:'저장을 시작했어요. 갤러리에서 잠금화면으로 설정해 보세요.',
       vidFail:'영상 저장에 실패했어요. 정지 사진으로 저장해 주세요.', clkDrag:'시계를 끌어서 옮길 수 있어요 · 두 번 탭하면 제자리' },
-    en: { btn:'Ambient', title:'Ambient mode', aria:'Open ambient mode', hint:'Tap anywhere to return · ESC', close:'Close ambient mode', cOn:'Hide clock', cOff:'Show clock', mark:'Usan Note · usannote.com', capAria:'Ambient · Language · Settings',
+    en: { btn:'Ambient', title:'Ambient mode', aria:'Open ambient mode', hint:'Tap anywhere to return · ESC', close:'Close ambient mode', cOn:'Hide clock', cOff:'Show clock', mark:'Usan Note · usannote.com', capAria:'Dark mode · Wordbook · Language · Settings',
       ctl:'Rain settings', ctlAria:'Open rain settings', amt:'Amount', amtLo:'Light', amtHi:'Downpour', thick:'Weight', thickLo:'Thin', thickHi:'Bold', spd:'Speed', spdLo:'Slow', spdHi:'Fast', color:'Color', cRich:'Jewel', cGold:'Gold',
       usz:'Umbrella size', csz:'Clock size', cstyle:'Clock style', cBoth:'Analog+Digital', cAnalog:'Analog only', cDigital:'Digital only', cNone:'Hidden', reset:'Reset to defaults',
       lock:'Save lock screen', lockAria:'Save lock screen (still image · moving video)', saved:'Saved! Set it in Gallery → Lock screen',
       dlAria:'Choose save format', dlPng:'Still image (PNG)', dlVid:'Moving video (3s)',
       vidSaved:'Download started. Set it as your lock screen in Gallery.',
       vidFail:'Couldn’t save the video. Please save a still image instead.', clkDrag:'Drag to move the clock · double-tap to reset' },
-    ja: { btn:'ぼんやり', title:'ぼんやりモード', aria:'ぼんやりモードを開く', hint:'画面のどこかをタップで戻る · ESC', close:'ぼんやりモードを閉じる', cOn:'時計を隠す', cOff:'時計を表示', mark:'Usan Note · usannote.com', capAria:'ぼんやり · 言語 · 設定',
+    ja: { btn:'ぼんやり', title:'ぼんやりモード', aria:'ぼんやりモードを開く', hint:'画面のどこかをタップで戻る · ESC', close:'ぼんやりモードを閉じる', cOn:'時計を隠す', cOff:'時計を表示', mark:'Usan Note · usannote.com', capAria:'ダークモード · 単語帳 · 言語 · 設定',
       ctl:'雨設定', ctlAria:'雨設定を開く', amt:'量', amtLo:'少なめ', amtHi:'大雨', thick:'太さ', thickLo:'細く', thickHi:'太く', spd:'速さ', spdLo:'ゆっくり', spdHi:'速く', color:'色', cRich:'カラフル', cGold:'ゴールド',
       usz:'傘のサイズ', csz:'時計のサイズ', cstyle:'時計スタイル', cBoth:'アナログ+デジタル', cAnalog:'アナログのみ', cDigital:'デジタルのみ', cNone:'非表示', reset:'初期値に戻す',
       lock:'ロック画面を保存', lockAria:'ロック画面を保存 (静止画・動く映像)', saved:'保存完了！ギャラリー → ロック画面に設定してください',
       dlAria:'保存形式を選択', dlPng:'静止画 (PNG)', dlVid:'動く映像 (3秒)',
       vidSaved:'保存を始めました。ギャラリーでロック画面に設定してみてください。',
       vidFail:'映像の保存に失敗しました。静止画で保存してください。', clkDrag:'時計をドラッグで移動 · ダブルタップで元に戻す' },
-    'zh-TW': { btn:'發呆', title:'發呆模式', aria:'開啟發呆模式', hint:'輕觸畫面任一處即可返回 · ESC', close:'關閉發呆模式', cOn:'隱藏時鐘', cOff:'顯示時鐘', mark:'Usan Note · usannote.com', capAria:'發呆 · 語言 · 設定',
+    'zh-TW': { btn:'發呆', title:'發呆模式', aria:'開啟發呆模式', hint:'輕觸畫面任一處即可返回 · ESC', close:'關閉發呆模式', cOn:'隱藏時鐘', cOff:'顯示時鐘', mark:'Usan Note · usannote.com', capAria:'深色模式 · 單字本 · 語言 · 設定',
       ctl:'雨滴設定', ctlAria:'開啟雨滴設定', amt:'數量', amtLo:'少量', amtHi:'大雨', thick:'粗細', thickLo:'纖細', thickHi:'粗厚', spd:'速度', spdLo:'慢', spdHi:'快', color:'顏色', cRich:'多彩', cGold:'金色',
       usz:'雨傘大小', csz:'時鐘大小', cstyle:'時鐘樣式', cBoth:'指針+數字', cAnalog:'僅指針', cDigital:'僅數字', cNone:'隱藏', reset:'恢復預設值',
       lock:'儲存鎖定畫面', lockAria:'儲存鎖定畫面 (靜態圖片 · 動態影片)', saved:'已儲存！請到相簿 → 設為鎖定畫面',
       dlAria:'選擇儲存格式', dlPng:'靜態圖片 (PNG)', dlVid:'動態影片 (3秒)',
       vidSaved:'已開始下載。請到相簿設為鎖定畫面。',
       vidFail:'影片儲存失敗。請改存靜態圖片。', clkDrag:'拖曳移動時鐘 · 連點兩下回到原位' },
-    'zh-CN': { btn:'发呆', title:'发呆模式', aria:'打开发呆模式', hint:'轻触画面任意处即可返回 · ESC', close:'关闭发呆模式', cOn:'隐藏时钟', cOff:'显示时钟', mark:'Usan Note · usannote.com', capAria:'发呆 · 语言 · 设置',
+    'zh-CN': { btn:'发呆', title:'发呆模式', aria:'打开发呆模式', hint:'轻触画面任意处即可返回 · ESC', close:'关闭发呆模式', cOn:'隐藏时钟', cOff:'显示时钟', mark:'Usan Note · usannote.com', capAria:'深色模式 · 单词本 · 语言 · 设置',
       ctl:'雨滴设置', ctlAria:'打开雨滴设置', amt:'数量', amtLo:'少量', amtHi:'大雨', thick:'粗细', thickLo:'纤细', thickHi:'粗厚', spd:'速度', spdLo:'慢', spdHi:'快', color:'颜色', cRich:'多彩', cGold:'金色',
       usz:'雨伞大小', csz:'时钟大小', cstyle:'时钟样式', cBoth:'指针+数字', cAnalog:'仅指针', cDigital:'仅数字', cNone:'隐藏', reset:'恢复默认值',
       lock:'保存锁屏', lockAria:'保存锁屏 (静态图片 · 动态视频)', saved:'已保存！请在相册 → 设为锁屏',
@@ -9758,7 +9807,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     ambSyncCtlUI();
   }
   if (ambOv){
-    if (ambBtn) ambBtn.addEventListener('click', function(){ closePops(); openAmbient(); });
+    if (ambBtn) ambBtn.addEventListener('click', function(){ closePops(); try { gearBtn.focus({ preventScroll: true }); } catch(e){} openAmbient(); });
     if (ambCloseBtn) ambCloseBtn.addEventListener('click', function(e){ e.stopPropagation(); closeAmbient(); });
     if (ambClockBtn) ambClockBtn.addEventListener('click', function(e){
       e.stopPropagation();
@@ -12417,5 +12466,6 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.0"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
+<script src="assets/usannote-wordbook.js?v=2" data-work="home" defer></script>
 </body>
 </html>
