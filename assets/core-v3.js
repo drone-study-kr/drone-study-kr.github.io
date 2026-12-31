@@ -14560,7 +14560,7 @@ mvLayoutOverlay=function(){
 MV_CAND=(function(){ var o=[], R=[11,20,32,46,64,88,112,140,172], i, j; for(i=0;i<R.length;i++) for(j=0;j<12;j++){ var t=j*Math.PI/6; o.push([Math.cos(t),Math.sin(t),R[i]]); } return o; })();
 mvUpdateOverlay=function(){
   var W=state.W, H=state.H; if(W<8||H<8) return;
-  var limb=1/state.dist, KB=window.HIST_BOX?{mons:HIST_BOX.mons,units:HIST_BOX.units.filter(function(b){ return Math.abs(b.p-HIST_BOX.pct)<1.5; })}:{units:[],mons:[]}, obs=(state.obstacles||[]).concat(KB.mons, window.USAN_MON&&USAN_MON.boxes?USAN_MON.boxes():[] /* 경복궁 곁의 숭례문도 피한다 */), placed=[], rects=[], pts=[], leads=[], i, k;
+  var limb=1/state.dist, KB=window.HIST_BOX?{mons:HIST_BOX.mons,units:HIST_BOX.units.filter(function(b){ return Math.abs(b.p-HIST_BOX.pct)<1.5; })}:{units:[],mons:[]}, obs=(state.obstacles||[]).concat(KB.mons, window.USAN_MON&&USAN_MON.boxes?USAN_MON.boxes():[] /* 지명이 숭례문 같은 유적도 경복궁처럼 비켜 간다 */), placed=[], rects=[], pts=[], leads=[], i, k;
   /* 선분(x1,y1→x2,y2)이 사각형을 지나는가 */
   function cross(l,r){ var t0=0,t1=1,dx=l[2]-l[0],dy=l[3]-l[1],p=[-dx,dx,-dy,dy],q=[l[0]-r.x,r.x+r.w-l[0],l[1]-r.y,r.y+r.h-l[1]]; for(var n=0;n<4;n++){ if(p[n]===0){ if(q[n]<0) return false; } else { var t=q[n]/p[n]; if(p[n]<0){ if(t>t1) return false; if(t>t0) t0=t; } else { if(t<t0) return false; if(t<t1) t1=t; } } } return true; }
   function hit(r,q){ return !(r.x+r.w<=q.x||q.x+q.w<=r.x||r.y+r.h<=q.y||q.y+q.h<=r.y); }
