@@ -1025,7 +1025,7 @@ $$('.tab').forEach(function(b){
     c.addEventListener('click',function(){
       var t=document.getElementById(c.getAttribute('data-jump')); if(!t) return;
       apply(t.id); lock=Date.now()+800;
-      t.scrollIntoView({behavior:'smooth',block:'start'});
+      t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     });
   });
   window.addEventListener('scroll',spy,{passive:true});
@@ -1285,7 +1285,7 @@ setTimeout(function(){
   E('circle',{cx:62,cy:26,r:7,fill:'#16263c',stroke:'#a9bdd6','stroke-width':1.2},gPis);
 
   /* ── 상태 ── */
-  var st={mode:'4',playing:true,speed:1,angle:0,flash:0};
+  var st={mode:'4',playing:!matchMedia('(prefers-reduced-motion: reduce)').matches,speed:1,angle:0,flash:0};
   var PH4=[{n:'흡입',c:'#5cc9ff'},{n:'압축',c:'#ffdf5e'},{n:'폭발',c:'#ff7f5f'},{n:'배기',c:'#9ab0cc'}];
   var PH2=[{n:'폭발·팽창',c:'#ff7f5f'},{n:'배기',c:'#9ab0cc'},{n:'소기',c:'#49e3b1'},{n:'압축',c:'#ffdf5e'}];
   var phaseList=$('#phaseList');
@@ -1392,11 +1392,12 @@ setTimeout(function(){
     });
   });
   var play=$('#playBtn');
-  play.addEventListener('click',function(){
-    st.playing=!st.playing;
+  function playLabel(){
     play.textContent=st.playing?'일시정지':'재생';
     play.setAttribute('aria-pressed',st.playing?'true':'false');
-  });
+  }
+  play.addEventListener('click',function(){ st.playing=!st.playing; playLabel(); });
+  playLabel();
   var sp=$('#speedRange');
   sp.addEventListener('input',function(){
     st.speed=parseFloat(sp.value);

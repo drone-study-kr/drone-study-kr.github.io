@@ -522,6 +522,8 @@
     .rpt-choice.correct,.rpt-choice.wrong,mark.hl-y,mark.hl-c,.rpt-idx{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     @page{size:A4;margin:13mm 11mm}
   }
+/* 동작 줄이기 */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body data-view="home">
@@ -2091,7 +2093,7 @@ function sumJump(targetId, chipEl){
   for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i] === chipEl);
   if (chipEl && chipEl.scrollIntoView) chipEl.scrollIntoView({inline:'center', block:'nearest'});
   requestAnimationFrame(function(){
-    sec.scrollIntoView({behavior:'smooth', block:'start'});
+    sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'});
   });
 }
 function sumToggleAll(btn){
