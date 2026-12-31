@@ -4311,7 +4311,7 @@ function info(){
     S.pins.forEach(function(p){ var a=split(p.short), b=el('button'), u=el('u'), s=el('span'), d=el('em'); b.setAttribute('data-id',p.id); if(p.id===sel) b.setAttribute('aria-current','true'); var tg=p.tag?(p.tag[L]||''):''; u.textContent=p.n; s.textContent=a[0]+(tg?' '+tg:''); d.textContent=a[1]||(OWN.years&&p.year)||''; b.appendChild(u); b.appendChild(s); b.appendChild(d); var q=el('li'); q.appendChild(b); ol.appendChild(q); }); }
   root.classList.toggle('mv-pin',!!sel);
 }
-function syncAuto(){ if(!ui.auto) return; var fr=G()?G().free():false, t=T(fr?'camOff':'camOn'); if(ui.auto.textContent!==t) ui.auto.textContent=t; ui.auto.setAttribute('aria-pressed',fr?'false':'true'); ui.auto.setAttribute('title',t); later(); }
+function syncAuto(){ if(!ui.auto) return; var fr=G()?G().free()&&!(window.USAN_KEEP&&USAN_KEEP.held()):false, t=T(fr?'camOff':'camOn'); if(ui.auto.textContent!==t) ui.auto.textContent=t; ui.auto.setAttribute('aria-pressed',fr?'false':'true'); ui.auto.setAttribute('title',t); later(); }
 function syncTg(){ [['cap','#tgCap'],['voc','#tgVoc']].forEach(function(p){ var t=$(p[1]), on=!!t&&t.getAttribute('aria-checked')==='true', b=ui[p[0]]; b.setAttribute('aria-pressed',on?'true':'false'); b.setAttribute('aria-label',T(p[0])); b.title=T(p[0]); }); }
 function texts(){
   if(OWN.years) years(); syncSegs(); ui.count.textContent=T('scenes').replace('{n}',ROME.N); $('h3',ui.quick).textContent=T('quick'); $('.mv-more',ui.quick).innerHTML=T('full')+svg('r'); $('.mv-x',ui.quick).setAttribute('aria-label',T('close'));
@@ -17865,7 +17865,9 @@ function ev(e){ var t=e.target, on=t&&t.closest&&t.closest('#uxPgHit');
   if(e.type==='pointerdown'){ if(!on||drag||(e.pointerType==='mouse'&&e.button!==0)) return; e.preventDefault(); e.stopImmediatePropagation(); try{ tl.hit.setPointerCapture(e.pointerId); }catch(x){} var g0=dg(); drag={id:e.pointerId,was:playing(),run:!!(g0&&g0.playing)||!!(siege()&&siege().on()&&siege().state().playing)}; if(siege()) siege().grab(); tl.g.classList.add('dragging'); root.classList.add('tl-drag'); move(e); return; }
   if(!drag||e.pointerId!==drag.id) return; e.preventDefault(); e.stopImmediatePropagation();
   if(e.type==='pointermove') move(e); else { var q=e.type==='pointerup'?ratio(e):drag.r, was=drag.was, run=drag.run; drag=null; clearTimeout(tl.t); tl.g.classList.remove('dragging'); root.classList.remove('tl-drag'); if(tl.tip) tl.tip.hidden=true; finish(q,was); if(siege()) siege().drop(); /* 재생 중에 옮겼으면 옮긴 장면에서도 잇는다 */ if(run) setTimeout(function(){ var g=dg(), s=siege(); if(drag) return; if(g){ if(g.on&&!g.playing) USAN_DGATE.play(); } else if(s&&s.on()) s.play(); },60); draw(); } }
-function move(e){ var r=drag.r=ratio(e), p=at(r); paint(r); aria(r,p); tip(r,p); live(p,false); }
+function move(e){ var r=drag.r=ratio(e), p=at(r); if(window.USAN_ERA) USAN_ERA.set(p.i,'bar'); paint(r); aria(r,p); tip(r,p); live(p,false); }
+/* 위쪽 칩을 누르면 장면 전환을 기다리지 않고 바를 그 칸 첫머리로 옮긴다 (era-panel.js) */
+window.USAN_TL={ jump:function(i){ if(!tl.g||drag) return; var c=cells(), x=c.filter(function(q){ return q.i===i; })[0]; if(x){ paint(x.a); aria(x.a,{i:i,k:x.k,n:c.length,f:0}); } } };
 
 /* ═ 이어재생 ═  1453 이 끝까지 재생되면(끌어서 100% 로 간 것은 제외) 결과를 잠깐 보여 준 뒤 다음 장면으로. 탐험 모드는 넘기지 않는다 */
 var nT=0, NEXT=1800; function stay(){ clearTimeout(nT); nT=0; }
@@ -17904,7 +17906,7 @@ function caption(){ var c=doc.getElementById('gvCap'), m=doc.getElementById('gvC
 /* 시간은 assets/hud-config.json(공용 HUD)에서 받는다 */
 function ovMs(){ return window.UsannoteHUD?window.UsannoteHUD.fadeMs():5000; } function ovWake(){ return (window.UsannoteHUD?window.UsannoteHUD.config.wakeTransitionMs:180)+80; }
 var ov={last:Date.now(),t:0,wt:0,hid:false,down:null,mx:-1,my:-1};
-var OV_T='.gv-edge,.gv-chip,#tgPill', OV_POP='#vocPanel,.gold-pop,.sel-pop,#uxPop,.ux-pop,[role="dialog"]', OV_PANEL='#timelinePanel,.side,#card';   /* 단어집은 사용자가 열 때만 있으므로 자리와 상관없이 '열림'이다 */
+var OV_T='.gv-edge,.gv-chip,#tgPill', OV_POP='#vocPanel,.gold-pop,.sel-pop,#uxPop,.ux-pop,[role="dialog"]', OV_PANEL='.side,#card';   /* 단어집은 사용자가 열 때만 있으므로 자리와 상관없이 '열림'이다 */
 function seen(e){ return shown(e)&&+getComputedStyle(e).opacity>.05; }
 /* 지도와 24px 넘게 겹쳐야 '지도 위에 열린 패널'로 본다. 학습 모드처럼 지도 밖에 늘 놓여 있는 연표·설명은 해당하지 않는다 */
 function overMap(e){ var m=$('#mapbox'); if(!m||!seen(e)) return false; var a=m.getBoundingClientRect(), r=e.getBoundingClientRect(); return Math.min(a.right,r.right)-Math.max(a.left,r.left)>24&&Math.min(a.bottom,r.bottom)-Math.max(a.top,r.top)>24; }

@@ -238,7 +238,7 @@ function info(){
     S.pins.forEach(function(p){ var a=split(p.short), b=el('button'), u=el('u'), s=el('span'), d=el('em'); b.setAttribute('data-id',p.id); if(p.id===sel) b.setAttribute('aria-current','true'); var tg=p.tag?(p.tag[L]||''):''; u.textContent=p.n; s.textContent=a[0]+(tg?' '+tg:''); d.textContent=a[1]; b.appendChild(u); b.appendChild(s); b.appendChild(d); var q=el('li'); q.appendChild(b); ol.appendChild(q); }); }
   root.classList.toggle('mv-pin',!!sel);
 }
-function syncAuto(){ if(!ui.auto) return; var fr=G()?G().free():false, t=T(fr?'camOff':'camOn'); if(ui.auto.textContent!==t) ui.auto.textContent=t; ui.auto.setAttribute('aria-pressed',fr?'false':'true'); ui.auto.setAttribute('title',t); later(); }
+function syncAuto(){ if(!ui.auto) return; var fr=G()?G().free()&&!(window.USAN_KEEP&&USAN_KEEP.held()):false, t=T(fr?'camOff':'camOn'); if(ui.auto.textContent!==t) ui.auto.textContent=t; ui.auto.setAttribute('aria-pressed',fr?'false':'true'); ui.auto.setAttribute('title',t); later(); }
 function syncTg(){ [['cap','#tgCap'],['voc','#tgVoc']].forEach(function(p){ var t=$(p[1]), on=!!t&&t.getAttribute('aria-checked')==='true', b=ui[p[0]]; b.setAttribute('aria-pressed',on?'true':'false'); b.setAttribute('aria-label',T(p[0])); b.title=T(p[0]); }); }
 function texts(){
   syncSegs(); ui.count.textContent=T('scenes').replace('{n}',ROME.N); $('h3',ui.quick).textContent=T('quick'); $('.mv-more',ui.quick).innerHTML=T('full')+svg('r'); $('.mv-x',ui.quick).setAttribute('aria-label',T('close'));

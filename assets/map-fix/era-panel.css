@@ -1,0 +1,70 @@
+/* 우산노트 지도 9편 공용 — '시대의 흐름' 패널 (2026-12-31). 짝: era-panel.js
+   ep-pin 고정 ON · ep-float 떼어 놓은 상태 · ep-row 낮은 가로 화면(한 줄) · ep-busy 끄는 중 · ep-fit1·2 자리가 모자랄 때 접는 줄 */
+html body #timelinePanel#timelinePanel{ -webkit-backdrop-filter:none !important; backdrop-filter:none !important; background:#0d1b2c !important; box-sizing:border-box; }
+/* 지도 위에 떠 있을 때는 자막·지명이 비치지 않게 창 진하기에 12%를 더한다(기본 88% → 100%) */
+html.ep-float body #timelinePanel#timelinePanel{ box-shadow:0 6px 16px rgba(0,0,0,.42) !important; opacity:calc(var(--ux-tl-op,1) + .12) !important; }
+
+/* 손잡이: 브라우저 스크롤 대신 끌기 */
+#timelinePanel#timelinePanel .tl-top{ touch-action:none !important; cursor:grab; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; flex:0 0 auto; min-width:0; }
+html.ep-drag #timelinePanel#timelinePanel .tl-top{ cursor:grabbing; }
+#timelinePanel#timelinePanel .tl-top .lbl{ flex:0 1 auto !important; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#timelinePanel#timelinePanel .tl-top > :is(button,.hseg){ flex:0 0 auto; }
+
+/* 고정 ON/OFF */
+#epPin{ all:unset; box-sizing:border-box; position:relative; flex:0 0 auto; height:24px; padding:0 8px; border-radius:12px; border:1px solid rgba(224,238,252,.3); color:#b9cde2; font-size:10.5px; font-weight:800; line-height:22px; letter-spacing:-.01em; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+#epPin::before{ content:""; position:absolute; inset:-8px -2px; }
+#epPin[aria-checked="true"]{ background:#F2C94C; border-color:#F2C94C; color:#14202e; }
+#epPin:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+
+/* 고정 ON: 어떤 자동 숨김에도 남는다. 연표를 끈 상태(ux-tl-off)는 그대로 따른다 */
+html.ep-pin:not(.ux-tl-off) body #timelinePanel#timelinePanel{ opacity:1 !important; visibility:visible !important; pointer-events:auto !important; }
+html.ep-pin:not(.ux-tl-off) body #timelinePanel#timelinePanel :is(.tl-top,button,input,.flow,.hyb-era-wrap,.ux-era-bar,.ux-era-legend,.hyb-rs){ pointer-events:auto !important; }
+/* 고정 OFF: 떼어 놓은 패널은 지도 위 덮개와 같은 5초 규칙으로 숨고, 한 번 탭하면 돌아온다 */
+html.ep-float.ov-idle:not(.ep-pin) body #timelinePanel#timelinePanel, html.ep-float.ov-idle:not(.ep-pin) body #timelinePanel#timelinePanel *{ pointer-events:none !important; }
+html.ep-float.ov-idle:not(.ep-pin) body #timelinePanel#timelinePanel{ opacity:0 !important; transition:opacity .4s ease !important; }
+
+/* 지금 장면 칩: 위 칩과 아래 장면 칩이 같은 번호를 쓴다 */
+#timelinePanel#timelinePanel .flow .f.f, html.mv-sc body #dock #steps .step.step{ box-sizing:border-box; }
+#timelinePanel#timelinePanel .flow .f.f{ border-width:2px !important; padding-top:1px !important; padding-bottom:1px !important; transition:none !important; }
+#timelinePanel#timelinePanel .flow .f.f.ep-cur{ border:2px solid #F2C94C !important; }
+html.mv-sc body #dock #steps .step.step.ep-cur{ border:2px solid #F2C94C !important; transition:none !important; }
+html.mv-sc.ep-on body #dock #steps .step.step:not(.ep-cur){ border-color:rgba(148,188,228,.22) !important; box-shadow:none !important; }
+#scenePick button.ep-cur{ border:2px solid #F2C94C !important; }
+#timelinePanel#timelinePanel .flow{ touch-action:pan-x !important; }
+
+/* 끄는 동안: 부드러운 스크롤·전환·흐림을 모두 쉰다 */
+html.ep-busy :is(#flow,#steps){ scroll-behavior:auto !important; scroll-snap-type:none !important; }
+html.ep-busy #timelinePanel#timelinePanel, html.ep-busy #timelinePanel#timelinePanel *, html.ep-busy #steps .step{ transition:none !important; animation:none !important; }
+html.ep-drag #timelinePanel#timelinePanel{ will-change:transform; }
+
+/* 떼어 놓은 상태 */
+html.ep-float body #timelinePanel#timelinePanel{ position:fixed !important; left:var(--ep-x,8px) !important; top:var(--ep-y,60px) !important; right:auto !important; bottom:auto !important; width:var(--ep-w,374px) !important; max-width:none !important; height:auto !important; min-height:var(--ep-h,0px) !important; max-height:var(--ep-mh,80vh) !important; margin:0 !important; overflow:hidden !important; translate:none !important; z-index:186 !important; }
+html.ux-fs.ep-float body #timelinePanel#timelinePanel{ z-index:9280 !important; }
+html.ep-float:not(.ep-drag) body #tlSpacer{ height:0 !important; min-height:0 !important; margin:0 !important; }
+
+/* 크기 조절 ↘ : 오른쪽 아래 전용 자리. 마지막 줄들은 오른쪽을 비워 글자와 겹치지 않는다 */
+html body #timelinePanel#timelinePanel > .hyb-rs{ display:none !important; }
+html:is(.ep-float,.ep-slot) body #timelinePanel#timelinePanel > .hyb-rs{ display:flex !important; position:absolute !important; left:auto !important; top:auto !important; right:0 !important; bottom:0 !important; width:34px !important; height:30px !important; padding:0 !important; align-items:center !important; justify-content:center !important; border-radius:0 0 12px 0 !important; color:#F2C94C !important; opacity:1 !important; cursor:nwse-resize !important; touch-action:none !important; background:none !important; }
+html body #timelinePanel#timelinePanel > .hyb-rs::before{ display:none !important; }
+html body #timelinePanel#timelinePanel > .hyb-rs svg{ width:16px !important; height:16px !important; transform:none !important; filter:none !important; }
+html:is(.ep-float,.ep-slot):not(.ep-row) body #timelinePanel#timelinePanel :is(.ux-era-legend,.headline){ margin-right:34px !important; }
+html.ep-float:not(.ep-row) body #timelinePanel#timelinePanel:not(.tl-open) .flow{ margin-right:34px !important; }
+html.ep-float.ep-tall:not(.ep-row) body #timelinePanel#timelinePanel .ux-era-legend{ flex-wrap:wrap !important; row-gap:2px !important; overflow:visible !important; -webkit-mask-image:none !important; mask-image:none !important; }
+
+/* 기본 자리에서 아래 버튼 줄([연표] 등)에 걸리는 줄은 접는다. 떼어 놓으면 모두 보인다 */
+html.ep-fit1:not(.ep-float) body #timelinePanel#timelinePanel .headline{ display:none !important; }
+html.ep-fit2:not(.ep-float) body #timelinePanel#timelinePanel .ux-era-legend{ display:none !important; }
+html.ep-fit2:not(.ep-float) body #timelinePanel#timelinePanel > .hyb-rs{ display:none !important; }
+
+html.ep-fit3 body #mapbox#mapbox:not(.hyb-sized){ height:var(--ep-map) !important; min-height:0 !important; aspect-ratio:auto !important; }
+
+/* 낮은 가로 화면: [⠿ 시대의 흐름 | 고정 | 칩 … | ↘] 한 줄 */
+html.ep-row body #timelinePanel#timelinePanel{ display:flex !important; flex-direction:row !important; flex-wrap:nowrap !important; align-items:center !important; gap:6px !important; padding:2px 6px !important; min-height:32px !important; }
+html.ep-row body #timelinePanel#timelinePanel .tl-top{ display:flex !important; align-items:center; gap:5px !important; height:28px !important; min-height:28px !important; max-width:46%; padding:0 2px !important; margin:0 !important; }
+html.ep-row body #timelinePanel#timelinePanel .tl-top :is(.sp,#tlOrder,#tlAlpha,#tlSeg){ display:none !important; }
+html.ep-row body #timelinePanel#timelinePanel .flow{ flex:1 1 0 !important; width:auto !important; min-width:0 !important; margin:0 !important; }
+html.ep-row body #timelinePanel#timelinePanel :is(.ux-era,.headline){ display:none !important; }
+html.ep-row.ep-float body #timelinePanel#timelinePanel > .hyb-rs{ position:static !important; flex:0 0 30px; width:30px !important; height:28px !important; }
+
+/* 학습 모드에서 사건 번호(①②…)는 아래 줄 안에 앉는다. 지도 위 배치용 top 값이 장면 번호를 덮지 않게 한다 */
+html.usn-map.mv-sc:not(.ux-fs) #stagePick#stagePick.in-bar{ top:50% !important; }
