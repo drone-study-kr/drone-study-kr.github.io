@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v3.0 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v3.1 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 서명(H04)은 화면 오른쪽 아래에 고정한다: position:fixed; right:max(12px,env(safe-area-inset-right)); bottom:max(10px,env(safe-area-inset-bottom))
@@ -286,7 +286,7 @@ function toggle(k){
 }
 function paintOff(){ ['tl','lg'].forEach(function(k){ root.classList.toggle('usn-no-'+k,!!off[k]); }); }
 /* 작은 화면의 감상 모드는 범례를 접어 둔다(mv-lg 로 편다) */
-function lgc(){ return has('mv2')&&has('mv-compact')&&!has('mv-land')&&!has('mv-wide')&&!has('ux-fs'); }   /* 가로로 눕힌 감상과 넓은 화면은 범례가 늘 떠 있으므로 범례 켜기·끄기로 접는다 */
+function lgc(){ return has('mv2')&&has('mv-compact')&&(!has('mv-land')||U.slug==='world-civ-map')&&!has('mv-wide')&&!has('ux-fs'); }   /* 가로로 눕힌 감상과 넓은 화면은 범례가 늘 떠 있으므로 범례 켜기·끄기로 접는다. 세계 문명사만 가로 휴대폰에서도 접어 두고 시작한다(episode.json) */
 function state(k){ if(MAP){ if(k==='lg'&&lgc()) return has('mv-lg')&&!has('legend-off'); var t=$(TG[k]); return !!t&&t.getAttribute('aria-checked')==='true'; } return !off[k]; }
 /* 엔진이 화면 크기를 다시 재게 한다 */
 function nudge(){ setTimeout(function(){ w.dispatchEvent(new Event('resize')); place(); },30); }

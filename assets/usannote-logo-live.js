@@ -13,9 +13,9 @@
         선 색은 흰색이고, 흰 바탕의 창에서만 --usan-line 으로 짙은 남색을 준다(흰 바탕에 흰 선은 보이지 않는다)
         작게 보이므로 숫자를 1.8배로 크게, 초당 30장으로 그린다. "once":"이름" 을 주면 같은 탭에서 다시 읽어도 '팡!' 을 되풀이하지 않는다
      ② 상자(홈 헤더 · 푸터 로고만): <span class="hs-stage" data-usan-logo-live>…정적 SVG 우산(64×64)…</span>
-        카테고리 색 60% 연동은 여기에만 있다. UsanLogoLive.setTheme('war') → 배지 · 헤더와 푸터 배경 · 배너의 비가 0.4초 동안 그 카테고리 색으로 바뀐다
+        카테고리 색 60% 연동은 여기에만 있다. UsanLogoLive.setTheme('war') → 배지 · 헤더와 푸터 배경 · 배너의 비 · 고른 탭의 글자와 밑줄이 0.4초 동안 그 카테고리 색으로 바뀐다
           값은 assets/theme-map.json 의 카테고리 이름 · topic · 작품 파일 이름. 'all' 이나 모르는 값은 fallback(딥 네이비). 색 값은 그 JSON 에만 있다
-          배경과 배너의 비는 <html> 의 --usn-band · --usn-rain · --usn-rain-2 로 넘기고 'usannote:theme' 이벤트로 알린다. 먼저 정하려면 window.USAN_LOGO_THEME = 'war'
+          배경과 배너의 비는 <html> 의 --usn-band · --usn-rain · --usn-rain-2 · --usn-cat 으로 넘기고 'usannote:theme' 이벤트로 알린다. 먼저 정하려면 window.USAN_LOGO_THEME = 'war'
      직접 붙이기: UsanLogoLive.mount(el, { bare:true })   끄기: .destroy()
 
    서명은 assets/shell/usn-shell.js 가 붙인다. 로딩 화면(assets/usannote-loader.js)은 가장 먼저 떠야 해서 이 파일을 기다리지 않고 같은 수치를 따로 가진다.
@@ -276,7 +276,7 @@
 
   /* ───── 카테고리 색 ───── 값은 assets/theme-map.json 한 곳에서만 온다 */
   var MAP_URL = null, FADE = .4, map = null, asked = false, want = null, theme = null;   /* theme = { key, bg, dome, on } */
-  try { MAP_URL = new URL('theme-map.json?v=5', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=5'; }
+  try { MAP_URL = new URL('theme-map.json?v=6', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=6'; }
   /* CSS 의 ease = cubic-bezier(.25,.1,.25,1). 배경(CSS)과 비(캔버스)가 같은 순간에 같은 만큼 바뀐다 */
   function ease(x) {
     if (x <= 0) return 0; if (x >= 1) return 1;
@@ -309,10 +309,10 @@
     s.setProperty('--um-bg', theme.bg); s.setProperty('--um-dome', theme.dome); s.setProperty('--um-line', theme.line);
     it.host.setAttribute('data-usan-mark', theme.key);
   }
-  /* 헤더·푸터 배경(band)과 두 배너에 내리는 비(카테고리 색을 흰색에 섞은 파스텔 두 톤). 마크와 같은 순간에 바뀐다 */
+  /* 헤더·푸터 배경(band), 두 배너에 내리는 비(카테고리 색을 흰색에 섞은 파스텔 두 톤), 고른 탭의 글자와 밑줄(color 그대로). 마크와 같은 순간에 바뀐다 */
   function banner(k) {
     var s = D.documentElement.style, c = k === 'all' ? null : map.categories[k], r = c ? [mixHex(c.color, '#FFFFFF', .68), mixHex(c.color, '#FFFFFF', .9)] : [];
-    [['--usn-band', c && c.band], ['--usn-rain', r[0]], ['--usn-rain-2', r[1]]].forEach(function (p) { if (p[1]) s.setProperty(p[0], p[1]); else s.removeProperty(p[0]); });
+    [['--usn-cat', c && c.color], ['--usn-band', c && c.band], ['--usn-rain', r[0]], ['--usn-rain-2', r[1]]].forEach(function (p) { if (p[1]) s.setProperty(p[0], p[1]); else s.removeProperty(p[0]); });
     if (c) D.documentElement.setAttribute('data-usn-cat', k); else D.documentElement.removeAttribute('data-usn-cat');
     try { D.dispatchEvent(new CustomEvent('usannote:theme', { detail: { key: k } })); } catch (e) {}
   }
