@@ -5,7 +5,7 @@
    모든 움직임은 시각 t(초)와 진행률 p(0~1)로만 정해진다. 되감아도 같은 그림이다. */
 (function(){
 'use strict';
-var G=window.USN_FORGE, KW=window.USN_WARCINE.kit(), T=window.THREE, PI=Math.PI, TAU=PI*2, X={version:'1.0'};
+var G=window.USN_FORGE, KW=window.USN_WARCINE.tools(), T=window.THREE, PI=Math.PI, TAU=PI*2, X={version:'1.0'};
 var NOISE=KW.NOISE, SKY=KW.SKY, mix=G.mix;
 function clamp(v,a,b){ a=a==null?0:a; b=b==null?1:b; return v<a?a:v>b?b:v; }
 function ss(a,b,x){ x=clamp((x-a)/((b-a)||1e-9)); return x*x*(3-2*x); }

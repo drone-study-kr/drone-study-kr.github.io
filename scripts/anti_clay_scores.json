@@ -17,17 +17,17 @@
  },
  "crusades-map.html": {
   "verdict": "PASS",
-  "score": 87,
+  "score": 89,
   "hash": "b21b977ba482d4cf",
   "date": "2026-12-31",
   "scenes": [
    92,
-   93,
-   91,
+   96,
+   92,
    96,
    89,
-   92,
-   78
+   93,
+   83
   ],
   "why": []
  },
