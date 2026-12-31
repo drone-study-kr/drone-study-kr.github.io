@@ -1,10 +1,10 @@
-/* 우산노트 '멍 때리기 배경화면' v3.2 (2026-12-31) — 홈(index.html) 전용
+/* 우산노트 '멍 때리기 배경화면' v3.3 (2027-01-01) — 홈(index.html) 전용
 
    1. 비는 입자 하나하나가 실제로 떨어지다 '지금' 우산 지붕 곡선에 부딪힌다. 우산을 옮기거나 키우는 도중에도 같은 판정을 쓴다
    2. 비 색은 골드와 시그니처 5색(세계사·전쟁사·종교·문명·경제사·과학·우주)뿐이다(COL). 3D 명작관 색은 단추에도 순환에도 없다. 순환할 때도 중간색을 만들지 않고 방울마다 차례로 갈아탄다
    3. 저장(PNG·MP4)은 같은 Scene 을 새로 만들어 굽는다. 시계는 화면 전용 함수(paintHands)와 DOM 에만 있고 Scene 에는 없다 → 저장본에 시각이 들어갈 길이 없다
    4. DPR 1.5 이하 · 첫 1.5초가 느리면 DPR 1.0 + 방울 절반 · prefers-reduced-motion 이면 오프닝 없이 멈춘 한 장
-   5. 조작은 오른쪽 위 네모 ⚙ 하나. 누르면 그 자리에서 2×3 큐브(안내·닫기 / 설정·다시 보기 / 시계·저장)로 커진다.
+   5. 조작은 오른쪽 위 네모 ⚙ 하나. 누르면 그 자리에서 2×3 큐브(닫기·⚙ / 안내·다시 보기 / 시계·저장)로 커진다. 펼친 ⚙ 를 한 번 누르면 설정, 두 번 누르면 접힌다.
       움직임·시간·칸 크기는 모두 공용 컴포넌트 USN_GEAR(assets/shell/usn-shell.js)가 맡는다. 저장하는 동안에는 ⚙·시계·안내 글을 화면에서도 숨긴다
    6. 큐브는 3.5초(gearFoldMs) 손대지 않거나 빈 배경을 누르면 ⚙ 로 줄어든 뒤 사라진다. 접힌 ⚙ 도 3.5초(ambientHideMs) 뒤 사라진다(둘 다 assets/hud-config.json).
       다시 부르는 길은 둘이다: 빈 배경을 한 번 누르거나, 우산·시계를 끌었다가 놓는다.
@@ -433,7 +433,7 @@
   function btn(id, ic, x) { return '<button type="button" class="amb-btn" id="' + id + '"' + (x || '') + '>' + svg(ic) + '</button>'; }
   function chips(id, ks, pal) { return '<div class="amb-chips' + (pal ? ' amb-grid' : '') + '" id="' + id + '" role="group">' + ks.map(function (k) { return (k === 'cycle' ? '<hr class="amb-sep" aria-hidden="true">' : '') + '<button type="button" class="amb-chip" data-k="' + k + '" aria-pressed="false">' + (pal ? '<i data-c="' + k + '"></i>' : '') + '<span data-t="' + k + '"></span></button>'; }).join('') + '</div>'; }
   function range(id, k, a, b) { return '<label class="amb-row"><span class="amb-lbl" data-t="' + k + '"></span><input type="range" class="amb-rng" id="' + id + '" min="' + a + '" max="' + b + '" step="1"><output id="' + id + 'V"></output></label>'; }
-  var CUBE = '<div class="amb-cube usn-cube">' + btn('ambHelp', 'help', ' aria-expanded="false" aria-controls="ambTour"') + btn('ambientClose', 'close') + btn('ambientCtlBtn', 'ctl', ' aria-expanded="false" aria-controls="ambientCtl"') + btn('ambReplay', 'replay') + btn('ambientClockBtn', 'clock', ' aria-pressed="true"') + btn('ambientLockBtn', 'save', ' aria-expanded="false" aria-controls="ambientDlMenu"') + '</div>';
+  var CUBE = '<div class="amb-cube usn-cube">' + btn('ambientClose', 'close') + btn('ambientCtlBtn', 'ctl', ' aria-expanded="false" aria-controls="ambientCtl"') + btn('ambHelp', 'help', ' aria-expanded="false" aria-controls="ambTour"') + btn('ambReplay', 'replay') + btn('ambientClockBtn', 'clock', ' aria-pressed="true"') + btn('ambientLockBtn', 'save', ' aria-expanded="false" aria-controls="ambientDlMenu"') + '</div>';
   var ov = d.createElement('div'); ov.id = 'ambientOverlay'; ov.hidden = true; ov.tabIndex = -1; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
   ov.innerHTML = '<div class="amb-bg"></div><div class="amb-bg"></div><canvas class="amb-cv" id="ambientCv" aria-hidden="true"></canvas><i class="amb-gx" aria-hidden="true"></i><i class="amb-gy" aria-hidden="true"></i>' +
     '<div class="amb-surface"></div><button type="button" class="amb-grab" id="ambGrab"></button><div class="amb-clock" id="ambientClock"></div>' +
@@ -444,7 +444,7 @@
   d.body.appendChild(ov);
   function $(s) { return ov.querySelector(s); }
   var gear = w.USN_GEAR({
-    host: ov, panel: CUBE, hideMs: 3500, sheets: [$('.amb-ctl'), $('.amb-dlmenu')],
+    host: ov, panel: CUBE, set: '#ambientCtlBtn', hideMs: 3500, sheets: [$('.amb-ctl'), $('.amb-dlmenu')],
     busy: function () { return np > 0 || !!cd; }, hold: function () { return saving || !tour.hidden; },
     onstate: function (n) { idle = n === 'hidden'; ov.classList.toggle('amb-idle', idle); if (n !== 'box') soften(false); if (n !== 'open' && (!ctl.hidden || !menu.hidden)) panel(null); else if (n !== 'open') refocus(); }
   });
