@@ -1,13 +1,16 @@
-/* 우산노트 공용 로딩 화면 v2.3 (2026-12-31)
+/* 우산노트 공용 로딩 화면 v2.4 (2026-12-31)
    지도 9편 · museum/ 12편 · specials/ 5편이 함께 쓰는 단일 스크립트. 모양은 이 파일에서만 바꾼다.
 
-   · 우산: index.html 헤더의 공식 라인 우산과 같은 path. 홈 첫 화면처럼 금색 네모 테두리 없이 쓴다. 안쪽 면은 카테고리 시그니처 색(색을 못 찾으면 네이비)
+   · 화면에는 마크 하나만 둔다. 어느 언어에서도 이름 글자를 쓰지 않는다. 금색 네모 테두리와 시계 바늘도 없다
+   · 우산: 얇은 한 줄(굵기 1.5). 바깥 둘레는 헤더 우산과 같은 반지름 19.6 이라 튕기는 비의 충돌선과 딱 맞는다. 꼭지는 지붕 선에서 끝나고 안쪽으로 나오지 않는다
+     안쪽 면은 카테고리 시그니처 색(색을 못 찾으면 네이비). 홈 첫 화면(index.html #usanSplash)도 같은 도형이다. 고치면 두 곳을 함께 고친다
    · 우산에 맞고 튕기는 비: 헤더와 같은 assets/usannote-logo-live.js 를 불러 얹는다(v1.0 의 라이브 아이콘을 합침). 못 불러오면 조용한 비만 보인다
    · 배경: 홈 카드 띠와 같은 카테고리 6색의 어두운 그라데이션 + 0 하나, 1 하나씩 드문드문 천천히 떨어지는 비(세로로 줄지어 채우지 않는다). 우산 아래는 비어 있다
+     숫자마다 깊이가 다르다. 먼 것은 작고 옅고 느리며 화면 중간에서, 가까운 것은 크고 진하며 아래쪽에서 끝난다. 끝나는 모습은 톡톡 튀기 · 잔물결 · 공중에서 옅어지기 · 화면 밖으로 나가기 네 가지
      색은 자동으로 정해진다. ① <meta name="usan-theme" content="war"> ② assets/theme-map.json 의 파일 이름
      ③ 홈(index.html) 카드의 data-topic ④ 모두 없으면 딥 네이비. 새 작품은 홈 카드만 올리면 되고 따로 적을 것이 없다
      색 값도 assets/theme-map.json 한 곳에만 있다(이 파일과 index.html 에는 없다)
-   · 홈(index.html)은 이 파일을 data-home 으로 불러 카드 색(--card-accent)만 넣는다. 로딩 화면은 만들지 않는다
+   · 홈(index.html)은 이 파일을 data-home 으로 불러 카드 색(--card-accent)과 첫 화면(#usanSplashRain)의 비만 넣는다. 로딩 화면은 만들지 않는다
    · 막대: 얇은 골드. 실제 전송량이 아니라 시간에 따라 천천히 차오르고, 첫 3D 프레임이 준비되면 끝까지 찬다
    · 첫 3D 프레임 전에는 조작 버튼·usannote.com 을 덮고, 준비되면 장면 → 조작 버튼 순서로 부드럽게 나타난다
 
@@ -31,8 +34,60 @@
     return map;
   }
 
+  /* ───── 비 ───── 홈 첫 화면과 로딩 화면이 함께 쓴다. 놓이는 상자에 --w(우산 폭)가 있어야 한다 */
+  var CYCLE = 24, LAND = .55; /* 한 바퀴(초)와 그중 바닥에 닿는 때. 모두 같은 시간에 떨어지므로 가까운 것일수록 빠르게 보인다 */
+  var RAIN_CSS =
+    '.usl-r{position:absolute;inset:0;overflow:hidden;pointer-events:none}' +
+    '.usl-n{position:absolute;top:-1.2em;width:20px;margin-left:-10px;text-align:center;opacity:0;font:700 var(--f)/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;' +
+      'will-change:transform,opacity;animation:usl-out ' + CYCLE + 's linear var(--s) infinite}' +
+    '.usl-hop{animation-name:usl-hop}.usl-sink{animation-name:usl-sink}.usl-melt{animation-name:usl-melt}' +
+    '.usl-p{position:absolute;top:calc(var(--y) - var(--r)*.16 - 2px);width:var(--r);height:calc(var(--r)*.32);margin-left:calc(var(--r)*-.5);box-sizing:border-box;border:1.2px solid;border-radius:50%;opacity:0;' +
+      'will-change:transform,opacity;animation:usl-ring ' + CYCLE + 's linear var(--s) infinite}' +
+    /* 톡, 톡: 두 번 작게 튀고 사라진다 */
+    '@keyframes usl-hop{0%{transform:none;opacity:0}7%,58%{opacity:var(--a)}55%{transform:translate(0,var(--y));animation-timing-function:cubic-bezier(.2,.6,.4,1)}' +
+      '56.4%{transform:translate(calc(var(--x)*.5),calc(var(--y) - var(--h))) rotate(var(--q));animation-timing-function:cubic-bezier(.6,0,.8,.4)}' +
+      '57.8%{transform:translate(var(--x),var(--y)) rotate(calc(var(--q)*2));animation-timing-function:cubic-bezier(.2,.6,.4,1)}' +
+      '58.7%{transform:translate(calc(var(--x)*1.3),calc(var(--y) - var(--h)*.36)) rotate(calc(var(--q)*2.5));animation-timing-function:cubic-bezier(.6,0,.8,.4)}' +
+      '59.6%{transform:translate(calc(var(--x)*1.6),var(--y)) rotate(calc(var(--q)*3))}61.5%,100%{transform:translate(calc(var(--x)*1.7),var(--y)) rotate(calc(var(--q)*3));opacity:0}}' +
+    /* 수면에 닿아 스며든다. 잔물결은 usl-ring */
+    '@keyframes usl-sink{0%{transform:none;opacity:0}7%,54.8%{opacity:var(--a)}55%{transform:translateY(var(--y))}57%,100%{transform:translateY(calc(var(--y) + 5px));opacity:0}}' +
+    /* 바닥에 닿기 전에 옅어진다 */
+    '@keyframes usl-melt{0%{transform:none;opacity:0}7%,38%{opacity:var(--a)}55%,100%{transform:translateY(var(--y));opacity:0}}' +
+    '@keyframes usl-out{0%{transform:none;opacity:0}7%,68%{opacity:var(--a)}80%,100%{transform:translateY(calc(100vh + 2.4em));opacity:0}}' +
+    '@keyframes usl-ring{0%,54.9%{transform:scale(.15);opacity:0}55.2%{transform:scale(.22);opacity:var(--a);animation-timing-function:cubic-bezier(.15,.6,.4,1)}62%,100%{transform:none;opacity:0}}' +
+    '@media (prefers-reduced-motion:reduce){.usl-n,.usl-p{animation-play-state:paused}}';
+  /* [끝나는 모습, 닿는 높이(vh)] 왼쪽·오른쪽 번갈아 쓴다. 앞의 네 개만으로도 네 가지가 모두 나온다 */
+  var ENDS = [['hop', 61], ['sink', 81], ['out', 100], ['melt', 50], ['sink', 68], ['hop', 86], ['melt', 57], ['hop', 55], ['hop', 77], ['sink', 58], ['sink', 90], ['out', 100]];
+  /* 양옆에만 놓는다. 우산 바로 위의 비는 live() 가 맡고, 우산 아래는 비운다 */
+  function rain() {
+    var seed = 7, wide = innerWidth || 390, high = innerHeight || 844, side = wide / 2 - Math.max(84, Math.min(124, high * .15)) * .66;
+    var per = Math.max(2, Math.min(6, Math.round(side / 95))), n = per * 2, h = '', k, s, end, y, d, at, x, st;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    rnd();
+    for (k = 0; k < n; k++) {
+      s = k % 2 ? 1 : -1; end = ENDS[k][0]; y = ENDS[k][1]; d = (y - 48) / 52;
+      /* 처음 1초 안에 하나는 튀고 하나는 잔물결을 남긴다. 나머지는 한 바퀴에 고르게 나눈다 */
+      at = k < 2 ? .4 + k * .5 : 1 + (k - 1) * (CYCLE - 1) / (n - 1);
+      at -= CYCLE * LAND; if (at > 0) at -= CYCLE;
+      x = (((k >> 1) * (per > 3 ? 5 : 1)) % per + .28 + rnd() * .44) / per;
+      if (per === 5) x = (((k >> 1) * 2) % per + .28 + rnd() * .44) / per;
+      st = 'left:calc(50% ' + (s < 0 ? '-' : '+') + ' (var(--w)*.66 + (50% - var(--w)*.66)*' + x.toFixed(3) + '));--y:' + y + 'vh;--s:' + at.toFixed(2) + 's;color:' + (k % 3 === 1 ? '#F4C95D' : '#E8F0FF') + ';';
+      h += '<i class="usl-n usl-' + end + '" style="' + st + '--f:' + (10.5 + 6 * d).toFixed(1) + 'px;--a:' + (.34 + .3 * d).toFixed(2) + ';--h:' + (9 + 8 * d).toFixed(1) + 'px;--x:' + s * (5 + 4 * d).toFixed(1) + 'px;--q:' + s * 14 + 'deg">' + (k >> 1) % 2 + '</i>';
+      if (end === 'hop' || end === 'sink') h += ring(st, (end === 'hop' ? 18 : 32) + 24 * d, .5 + .3 * d);
+      if (end === 'sink') h += ring(st.replace(/--s:[^;]+/, '--s:' + (at + .28 - (at > -.3 ? CYCLE : 0)).toFixed(2) + 's'), 17 + 14 * d, .44 + .24 * d);
+    }
+    return h;
+  }
+  function ring(st, r, a) { return '<b class="usl-p" style="' + st + '--r:' + r.toFixed(0) + 'px;--a:' + a.toFixed(2) + '"></b>'; }
+
   /* 홈: data-topic 이 같은 카드 모두에 색을 넣는다. data-topic 을 빠뜨린 카드는 링크의 파일 이름으로 찾아 붙인다 */
   if (tag && tag.hasAttribute('data-home')) {
+    /* 첫 화면의 비. 이 파일이 늦게 오면 첫 화면이 이미 끝났을 수 있고, 먼저 오면 첫 화면이 스스로 부른다 */
+    window.UsannoteRain = function () {
+      var box = doc.getElementById('usanSplashRain'), rs; if (!box || box.firstChild) return;
+      rs = doc.createElement('style'); rs.textContent = RAIN_CSS; box.parentNode.appendChild(rs); box.innerHTML = rain();
+    };
+    window.UsannoteRain();
     fetch(new URL('theme-map.json?v=2', BASE).href).then(function (r) { return r.json(); }).then(function (map) {
       learn(map);
       var css = ':root{--card-accent:' + map.fallback + '}', t, st = doc.createElement('style');
@@ -103,16 +158,12 @@
       .then(function (html) { if (!fromMeta()) setTheme(fromHome(html), 'home'); }).catch(function () {});
   }
 
-  /* index.html 헤더 svg.hs-umb 와 같은 도형 */
+  /* index.html #usanSplash 의 우산과 같은 도형 */
   var UMBRELLA = '<svg class="usl-u" viewBox="11 13 42 43" aria-hidden="true" focusable="false">' +
-    '<path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#12294B" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>' +
-    '<path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>' +
-    '<path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>' +
-    '<path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>' +
-    '<path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg>';
+    '<path d="M13.15 38c0-10.47 8.38-18.85 18.85-18.85s18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0z" fill="#12294B" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>' +
+    '<path d="M32 15.15v3.25M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  var CSS =
+  var CSS = RAIN_CSS +
     'html.usl{background:var(--usl-base,#0E1B2B)}' +
     /* 페이지마다 따로 있던 옛 로딩 표시는 이 화면이 끝날 때까지 숨긴다 */
     'html.usl #load,html.usl #boot{opacity:0!important;transition:none!important}' +
@@ -122,9 +173,6 @@
     '#usLoader .usl-th{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}' +
     '#usLoader .usl-u path:first-child{fill:var(--usl-umb,#12294B);transition:fill .4s ease}' +
     '#usLoader .usl-bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.2}' +
-    '#usLoader .usl-n{position:absolute;top:-24px;width:20px;margin-left:-10px;text-align:center;opacity:0;font:700 var(--f)/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;' +
-      'will-change:transform,opacity;animation:usl-fall var(--t) linear var(--s) infinite}' +
-    '@keyframes usl-fall{0%{transform:none;opacity:0}12%,80%{opacity:var(--a)}100%{transform:translateY(calc(100vh + 48px));opacity:0}}' +
     '#usLoader .usl-u{position:absolute;left:50%;top:46%;width:var(--w);height:calc(var(--w)*43/42);margin:calc(var(--w)*-43/84) 0 0 calc(var(--w)*-.5);overflow:visible}' +
     /* 64×64 우산 좌표 상자. 라이브 비가 이 좌표에 맞춰 그려진다 */
     '#usLoader .usl-l{position:absolute!important;left:calc(50% - var(--w)*32/42);top:calc(46% - var(--w)*34.5/42);width:calc(var(--w)*64/42);height:calc(var(--w)*64/42);opacity:.8}' +
@@ -135,21 +183,7 @@
     '#usLoader .usl-b i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#c99a3a,#f4c95d 70%,#ffe6a3);transform-origin:left;transform:scaleX(.03);animation:usl-fill 16s cubic-bezier(.12,.62,.24,1) forwards}' +
     '@keyframes usl-fill{to{transform:scaleX(.94)}}' +
     '#usLoader .usl-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}' +
-    '@media (prefers-reduced-motion:reduce){#usLoader .usl-n{animation-play-state:paused}}' +
     '@media print{#usLoader{display:none}}';
-
-  /* ───── 비 ───── */
-  var seed = 7;
-  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  /* 양옆: 한 자리에 숫자 하나씩, 드문드문 천천히. 우산 바로 위의 비는 live() 가 맡는다 */
-  function rain() {
-    var h = '', wide = Math.max(innerWidth || 0, screen.width || 0), lane = Math.max(36, wide / 22), per = Math.ceil(wide / 2 / lane), k = 0, i;
-    for (i = 0; i < per; i++) [-1, 1].forEach(function (s) {
-      var t = 18 + rnd() * 9, x = (i + .15 + rnd() * .6) * lane;
-      h += '<i class="usl-n" style="left:calc(50% ' + (s < 0 ? '-' : '+') + ' (var(--w)*.66 + ' + x.toFixed(1) + 'px));--f:' + (12 + Math.floor(rnd() * 5)) + 'px;--a:' + (.3 + rnd() * .3).toFixed(2) + ';--t:' + t.toFixed(1) + 's;--s:-' + (rnd() * t).toFixed(1) + 's;color:' + (k % 3 === 1 ? '#F4C95D' : '#E8F0FF') + '">' + (k++ % 2) + '</i>';
-    });
-    return h;
-  }
 
   /* 우산에 맞고 튕기는 비(헤더와 같은 코드). 3D 준비로 바빠도 끊기지 않게 워커가 그린다 */
   function live(me) {
@@ -167,8 +201,9 @@
   function lang() {
     var l = '';
     try { l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('usan_lang') || ''; } catch (e) {}
-    l = (l || root.lang || 'ko').toLowerCase();
-    if (/^zh/.test(l)) return /tw|hk|hant/.test(l) ? 'zh-TW' : 'zh-CN';
+    /* 처음 온 사람은 브라우저 언어를 따른다. 이 파일은 편이 html lang 을 바꾸기 전에 실행된다 */
+    l = (l || navigator.language || root.lang || 'ko').toLowerCase();
+    if (/^zh/.test(l)) return /tw|hk|mo|hant/.test(l) ? 'zh-TW' : 'zh-CN';
     return TXT[l.slice(0, 2)] ? l.slice(0, 2) : 'ko';
   }
   /* 지도에서 보기 방식을 바꿀 때 넘겨받은 직전 지도 그림. 지우는 일은 지도 쪽 us-boot-text 가 한다 */
@@ -181,9 +216,9 @@
   function show() {
     if (el) return;
     if (!style) { style = doc.createElement('style'); style.id = 'usLoaderCss'; style.textContent = CSS; (doc.head || root).appendChild(style); }
-    seed = 7; done = false; bootGone = 0; shownAt = Date.now();
+    done = false; bootGone = 0; shownAt = Date.now();
     el = doc.createElement('div'); el.id = 'usLoader'; el.setAttribute('role', 'status');
-    el.innerHTML = '<div class="usl-th"' + (theme ? ' style="opacity:1;background:' + glow(theme) + '"' : '') + '></div><div class="usl-bg"></div><div aria-hidden="true">' + rain() + '</div><div class="usl-l" aria-hidden="true"></div>' + UMBRELLA + '<div class="usl-b" aria-hidden="true"><i></i></div><span class="usl-t">' + TXT[lang()] + '</span>';
+    el.innerHTML = '<div class="usl-th"' + (theme ? ' style="opacity:1;background:' + glow(theme) + '"' : '') + '></div><div class="usl-bg"></div><div class="usl-r" aria-hidden="true">' + rain() + '</div><div class="usl-l" aria-hidden="true"></div>' + UMBRELLA + '<div class="usl-b" aria-hidden="true"><i></i></div><span class="usl-t">' + TXT[lang()] + '</span>';
     var img = isMap && veil();
     if (img) el.querySelector('.usl-bg').style.backgroundImage = 'url("' + img + '")';
     if (theme) paint();
@@ -263,7 +298,7 @@
     }, FADE + 60);
   }
 
-  window.UsannoteLoader = { version: '2.3', shown: true, theme: '', themeFrom: '' };
+  window.UsannoteLoader = { version: '2.4', shown: true, theme: '', themeFrom: '' };
   findTheme();
   show();
   if (!isMap) addEventListener('error', function (e) { if (!errAt && !done && e.error) errAt = Date.now(); });

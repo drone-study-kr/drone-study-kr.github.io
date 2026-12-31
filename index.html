@@ -35,14 +35,15 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
 <script async src="assets/usannote-logo-live.js?v=1.3"></script>
-<script async src="assets/usannote-loader.js?v=2.3" data-home></script>
+<script async src="assets/usannote-loader.js?v=2.4" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['navy','light','dark','pink','orange'].indexOf(t)<0)t='navy';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','navy');}})();
 </script>
 <script>
-/* 🌐 언어 자동 감지 — localStorage['usan_lang'] 우선, 없으면 navigator.language (en→en · ja→ja · zh→zh-TW · 그 외 ko) */
+/* 🌐 언어 자동 감지 — 공유 링크(?lang=) → localStorage['usan_lang'] → navigator.language (en · ja · zh-TW/HK/MO/Hant → zh-TW · 그 밖의 zh → zh-CN · 그 외 ko) */
 (function(){try{
-  var L=null;try{L=localStorage.getItem('usan_lang');}catch(e){}
+  var L=null,Q=(/[?&]lang=([\w-]+)/.exec(location.search)||[])[1];try{L=localStorage.getItem('usan_lang');}catch(e){}
+  if(Q){Q=Q.replace(/_/g,'-').toLowerCase();Q={ko:'ko',en:'en',ja:'ja','zh-tw':'zh-TW','zh-hant':'zh-TW','zh-hk':'zh-TW',zh:'zh-CN','zh-cn':'zh-CN','zh-hans':'zh-CN'}[Q];if(Q)L=Q;}
   if(['ko','en','ja','zh-TW','zh-CN'].indexOf(L)<0){
     var n=String(navigator.language||'ko').toLowerCase();
     L=(n.indexOf('en')===0)?'en':(n.indexOf('ja')===0)?'ja':(n.indexOf('zh')===0)?(/(tw|hk|mo|hant)/.test(n)?'zh-TW':'zh-CN'):'ko';
@@ -1705,16 +1706,14 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
 #usanSplash{position:fixed;inset:0;z-index:2147483000;display:block;overflow:hidden;background:radial-gradient(circle at 50% 42%,#13284A 0%,#0B172B 70%,#07101F 100%);opacity:1;transition:opacity .42s ease;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Pretendard",sans-serif}
 #usanSplash.usn-out{opacity:0;pointer-events:none}
 #usanSplash[hidden]{display:none!important}
-#usanSplash .usn-cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
-#usanSplash .usn-vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(11,23,43,0) 44%,rgba(7,16,31,.72) 100%)}
-#usanSplash .usn-center{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(-6%);pointer-events:none}
-#usanSplash .usn-umb{position:relative;width:clamp(180px,54vmin,210px);height:clamp(180px,54vmin,210px);display:flex;align-items:center;justify-content:center}
-#usanSplash .usn-umb svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 26px rgba(217,177,84,.18))}
-#usanSplash .usn-brand{margin-top:-14px;font-size:clamp(24px,6.6vmin,26px);font-weight:800;line-height:1.25;letter-spacing:.14em;padding-left:.14em;color:#FBF7EE;text-shadow:0 3px 18px rgba(217,177,84,.20);white-space:nowrap}
+#usanSplash{--w:clamp(84px,15vh,124px)}
+#usanSplash .usn-umb{position:absolute;left:calc(50% - var(--w)*32/42);top:calc(46% - var(--w)*34.5/42);width:calc(var(--w)*64/42);height:calc(var(--w)*64/42);pointer-events:none}
+#usanSplash .usn-umb svg{display:block;width:100%;height:100%;overflow:visible}
+#usanSplash .usn-umb canvas{opacity:.8;-webkit-mask-image:radial-gradient(46% 66% at 50% 80%,#000 28%,rgba(0,0,0,.45) 58%,transparent 100%);mask-image:radial-gradient(46% 66% at 50% 80%,#000 28%,rgba(0,0,0,.45) 58%,transparent 100%)}
 #usanSplash .usn-prog{position:absolute;left:50%;bottom:calc(42px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:74px;height:2.5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;z-index:4;pointer-events:none}
 #usanSplash .usn-prog i{display:block;width:100%;height:100%;border-radius:99px;background:linear-gradient(90deg,#B88B2E,#F2D27B);transform-origin:left center;transform:scaleX(0)}
+#usanSplash.usn-go .usn-prog i{transform:none;transition:transform 1.22s linear}
 #usanSplash .usn-hint{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:4;text-align:center;font-size:10px;font-weight:500;letter-spacing:.02em;color:rgba(159,177,202,.56);pointer-events:none;white-space:nowrap}
-@media (max-height:600px){#usanSplash .usn-center{transform:translateY(-3%)}#usanSplash .usn-umb{width:clamp(160px,48vmin,190px);height:clamp(160px,48vmin,190px)}#usanSplash .usn-brand{font-size:23px}}
 @media (prefers-reduced-motion:reduce){#usanSplash{transition:none}}
 </style>
 <style id="hs-style">
@@ -4210,34 +4209,23 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </head>
 <body>
 
-<!-- 🎬 2026-12-27 v5 인트로 스플래시 (세션 첫 진입 1회) · 0·1 데이터 비(우산 그늘 100% 차단) · 빨간 초침 58→59→12시 → 페이드아웃 -->
-<div id="usanSplash" aria-label="우산노트" data-usn-state="58">
-  <canvas class="usn-cv" id="usanSplashCv" aria-hidden="true"></canvas>
-  <div class="usn-vig" aria-hidden="true"></div>
-  <div class="usn-center" aria-hidden="true">
-    <div class="usn-umb" id="usanSplashUmb" data-usan-logo-live='{"view":[-28,-64,120],"frame":false,"worker":true}'>
-      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-        <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
-        <path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round"/>
-        <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M32 30v-6.2" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
-        <path d="M32 30l5.0 2.7" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
-        <g id="usanSecHand" transform="rotate(-12 32 30)">
-          <path d="M32 32.7V21.6" fill="none" stroke="#E5484D" stroke-opacity="0.30" stroke-width="3.1" stroke-linecap="round"/>
-          <path d="M32 32.7V21.6" fill="none" stroke="#E5484D" stroke-width="1.45" stroke-linecap="round"/>
-        </g>
-        <circle cx="32" cy="30" r="2.0" fill="#F4C95D"/>
-      </svg>
-    </div>
-    <div class="usn-brand" id="usanSplashBrand">우산노트</div>
+<!-- 🎬 2026-12-31 v6 첫 화면 (세션 첫 진입 1회): 얇은 한 줄 우산 마크 하나. 이름 글자·시계 바늘 없음.
+     우산은 assets/usannote-loader.js 의 UMBRELLA 와 같은 도형, 양옆의 비도 그 파일이 넣는다. 우산에 튕기는 비는 assets/usannote-logo-live.js -->
+<div id="usanSplash" aria-label="usannote.com">
+  <div class="usl-r" id="usanSplashRain" aria-hidden="true"></div>
+  <div class="usn-umb" id="usanSplashUmb" aria-hidden="true" data-usan-logo-live='{"view":[-28,-64,120,"calm"],"frame":false,"worker":true}'>
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path d="M13.15 38c0-10.47 8.38-18.85 18.85-18.85s18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0z" fill="#12294B" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M32 15.15v3.25M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
   </div>
   <div class="usn-prog" aria-hidden="true"><i id="usanSplashBar"></i></div>
   <div class="usn-hint" id="usanSplashHint">화면을 터치하면 바로 시작</div>
 </div>
 <noscript><style>#usanSplash{display:none!important}</style></noscript>
 <script>
-/* 🎬 v5 인트로 스플래시: sessionStorage usannote_splash_seen_v1 (세션 첫 진입 1회) · 터치/클릭/ESC 즉시 스킵
-   · prefers-reduced-motion 즉시 숨김 · DOM 제거 후 cancelAnimationFrame(raf 0) */
+/* 🎬 v6 첫 화면: sessionStorage usannote_splash_seen_v1 (세션 첫 진입 1회) · 터치/클릭/ESC 즉시 스킵
+   · prefers-reduced-motion 즉시 숨김 · 움직임은 모두 CSS 와 워커가 맡아 본문을 읽는 동안에도 끊기지 않는다 */
 (function(){
   var KEY='usannote_splash_seen_v1';
   var root=document.getElementById('usanSplash');
@@ -4255,100 +4243,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
   var hintEl=document.getElementById('usanSplashHint');
   if(hintEl) hintEl.textContent=HINT[docEl.getAttribute('data-lang')]||HINT.ko;
 
-  var cv=document.getElementById('usanSplashCv'), ctx=cv.getContext('2d');
-  var umb=document.getElementById('usanSplashUmb'), brand=document.getElementById('usanSplashBrand');
-  var hand=document.getElementById('usanSecHand'), bar=document.getElementById('usanSplashBar');
-
-  /* 타이밍(s): 58초(-12°)=0.00 출발 → 59초(-6°) 틱 0.55 → 12시 정각(0°) 틱 1.14~1.22 → 페이드아웃 0.42s (t0 = 첫 rAF 프레임 시각) */
-  var T1=0.55, T2=1.14, TICK=0.08, ARRIVE=T2+TICK, FADE=420;
-  var t0=0, raf=0, dead=false, out=false, W=0, H=0, DPR=1, G=null, cols=[];
-
-  function rnd(n){ var s=Math.sin(n*12.9898)*43758.5453; return s-Math.floor(s); }
-  function easeOut(p){ p=p<0?0:(p>1?1:p); return 1-(1-p)*(1-p); }
-
-  function measure(){
-    W=window.innerWidth||docEl.clientWidth||390;
-    H=window.innerHeight||docEl.clientHeight||844;
-    DPR=Math.min(window.devicePixelRatio||1, 2.5);
-    cv.width=Math.max(1,Math.round(W*DPR)); cv.height=Math.max(1,Math.round(H*DPR));
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    var r=umb.getBoundingClientRect(), s=r.width/64;
-    var br=brand.getBoundingClientRect();
-    var half=18*s;
-    if(br.width) half=Math.max(half, br.width/2+3);   /* '우산노트' 글씨가 우산 그늘 폭 안에 100% 들도록 */
-    G={ cx:r.left+32*s, top:r.top+20*s, shoulder:r.top+38*s, half:half, s:s, textTop:br.top, textBottom:br.bottom };
-  }
-
-  /* 우산 지붕 곡선 아래 = 비 100% 차단 (경계 박스/선은 그리지 않음) */
-  function inShelter(x,y){
-    if(!G||y<G.top) return false;
-    if(y>=G.shoulder) return Math.abs(x-G.cx) < G.half;
-    var t=(y-G.top)/(G.shoulder-G.top);
-    return Math.abs(x-G.cx) < G.half*Math.sqrt(t>0?t:0);
-  }
-  function blocked(x,y,fs){
-    var w=fs*0.38+1, h=fs*0.42+1;
-    return inShelter(x,y-h)||inShelter(x,y+h)||inShelter(x-w,y-h)||inShelter(x+w,y-h)||inShelter(x-w,y+h)||inShelter(x+w,y+h)||inShelter(x-w,y)||inShelter(x+w,y)||inShelter(x,y);
-  }
-
-  var LAYERS=[
-    { fs:8.5, col:13, gap:11.5, spd:32, a:0.17, rgb:'130,178,232', lead:'rgba(186,218,255,0.34)', tMin:5, tMax:9, gold:false, big:false, seed:11 },
-    { fs:14,  col:21, gap:19,   spd:56, a:0.30, rgb:'138,190,244', lead:'rgba(222,239,255,0.62)', tMin:5, tMax:9, gold:false, big:false, seed:37 },
-    { fs:21,  col:32, gap:28,   spd:88, a:0.44, rgb:'165,210,255', lead:'rgba(226,242,255,0.78)', tMin:4, tMax:7, gold:true,  big:true,  seed:73 }
-  ];
-
-  function build(){
-    cols=[];
-    for(var li=0;li<LAYERS.length;li++){
-      var L=LAYERS[li], n=Math.max(1,Math.round(W/L.col)), arr=[], sp=W/n;
-      for(var i=0;i<n;i++){
-        arr.push({
-          x: i*sp+sp*0.5+(rnd(L.seed+i*3)-0.5)*L.fs*0.7,
-          spd: L.spd*(0.78+0.5*rnd(L.seed+i*17)),
-          off: rnd(L.seed+i*29)*3000,
-          trail: L.tMin+Math.floor(rnd(L.seed+i*41)*(L.tMax-L.tMin+1)),
-          gold: !!L.gold && rnd(L.seed+i*53)<0.5,
-          sd: (i+1)*97+li*131
-        });
-      }
-      cols.push(arr);
-    }
-  }
-
-  function drawRain(t){
-    for(var li=0;li<LAYERS.length;li++){
-      var L=LAYERS[li], arr=cols[li];
-      ctx.font='700 '+L.fs+'px "Courier New",Courier,ui-monospace,monospace';
-      ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-      for(var ci=0;ci<arr.length;ci++){
-        var c=arr[ci], span=H+c.trail*L.gap+24;
-        var head=((t*c.spd+c.off)%span)-c.trail*L.gap;
-        var inBand = L.big && G && Math.abs(c.x-G.cx)<G.half*1.55;
-        for(var k=0;k<c.trail;k++){
-          var y=head-k*L.gap;
-          if(y<-L.gap||y>H+L.gap) continue;
-          if(inBand && y>G.top-116 && y<G.textBottom+76) continue;
-          if(blocked(c.x,y-L.fs*0.34,L.fs)) continue;
-          var slot=Math.round(y/L.gap);
-          var dg=rnd(c.sd+slot*7.31)>0.5?'1':'0';
-          if(k===0){
-            ctx.fillStyle=c.gold?'rgba(242,202,99,0.80)':L.lead;
-          } else {
-            var f=1-k/c.trail;
-            ctx.fillStyle='rgba('+L.rgb+','+(L.a*(0.34+0.95*f)).toFixed(3)+')';
-          }
-          ctx.fillText(dg,c.x,y);
-        }
-      }
-    }
-  }
-  function angleAt(t){
-    if(t<T1) return -12;
-    if(t<T1+TICK) return -12+6*easeOut((t-T1)/TICK);
-    if(t<T2) return -6;
-    if(t<T2+TICK) return -6+6*easeOut((t-T2)/TICK);
-    return 0;
-  }
+  var STAY=1220, FADE=420, dead=false;
 
   function onKey(e){ if(e.key==='Escape'||e.key==='Esc') skip(e); }
   function detach(){
@@ -4359,43 +4254,29 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
   }
   function cleanup(){
     if(dead) return; dead=true;
-    if(raf){ cancelAnimationFrame(raf); raf=0; }
     docEl.classList.remove('usan-splash-lock');
     detach();
     if(root.parentNode) root.parentNode.removeChild(root);
   }
   function skip(e){
     if(e&&e.type==='keydown'&&e.preventDefault) e.preventDefault();
-    if(dead) return;
-    out=true;
-    root.setAttribute('data-usn-state','skip');
     cleanup();
   }
 
-  function frame(now){
-    if(dead) return;
-    var t=(now-t0)/1000; if(t<0) t=0;
-    var a=angleAt(t);
-    hand.setAttribute('transform','rotate('+(Math.round(a*100)/100)+' 32 30)');
-    var st=t<T1+TICK?'58':(t<T2+TICK?'59':'60');
-    if(root.getAttribute('data-usn-state')!==st) root.setAttribute('data-usn-state',st);
-    bar.style.transform='scaleX('+(Math.round(Math.min(1,t/ARRIVE)*1000)/1000)+')';
-    ctx.clearRect(0,0,W,H);
-    drawRain(t);
-    if(t>=ARRIVE&&!out){ out=true; root.classList.add('usn-out'); setTimeout(cleanup,FADE+60); }
-    if(!dead) raf=requestAnimationFrame(frame);
-  }
-
-  measure(); build();
-  if(window.UsanLogoLive) window.UsanLogoLive.scan();   /* 우산에 부딪히는 금빛 비 (늦게 불리면 스크립트가 스스로 붙는다) */
-  window.addEventListener('resize', function(){ if(dead||out) return; measure(); build(); });
+  /* 두 스크립트가 늦게 오면 스스로 붙는다 */
+  if(window.UsannoteRain) window.UsannoteRain();
+  if(window.UsanLogoLive) window.UsanLogoLive.scan();
   root.addEventListener('pointerdown', skip, {passive:true});
   root.addEventListener('touchstart', skip, {passive:true});
   root.addEventListener('click', skip);
   window.addEventListener('keydown', onKey, true);
 
-  /* t0 = 첫 rAF 프레임 시각: 본문 파싱·메인 스크립트가 느려도 58초 출발 장면부터 항상 보이게 */
-  raf=requestAnimationFrame(function(now){ t0=now; frame(now); });
+  /* 첫 프레임이 그려진 때부터 잰다: 본문을 읽는 일이 느려도 첫 화면이 잘리지 않는다 */
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    if(dead) return;
+    root.classList.add('usn-go');
+    setTimeout(function(){ if(dead) return; root.classList.add('usn-out'); setTimeout(cleanup,FADE+60); },STAY);
+  }); });
 })();
 </script>
 
