@@ -4074,8 +4074,16 @@ html .astra-hero .hero-btn-ghost svg{ display:none; flex:0 0 auto; width:17px; h
 html .astra-hero .hero-btn-ghost.is-video{ border-color:rgba(244,201,93,.72); color:#F6D787; font-weight:800; }
 html .astra-hero .hero-btn-ghost.is-video svg{ display:block; }
 html .astra-hero .hero-btn-ghost.is-wait{ cursor:default; border-color:rgba(255,255,255,.13); background:transparent; color:rgba(228,236,247,.62); }
-html .astra-hero .sc-bar{ position:absolute; left:0; right:0; bottom:0; z-index:5; height:3px; background:rgba(244,201,93,.16); pointer-events:none; }
-html .astra-hero .sc-bar i{ display:block; height:100%; background:linear-gradient(90deg,#C9973A,#F4C95D 70%,#FFE7A6); transform:scaleX(0); transform-origin:0 50%; will-change:transform; }
+/* 카드 안쪽 자르기 상자: 지구본·글·버튼·게이지가 모두 이 안에 있다. clip-path 를 카드(section)에 직접 걸면 카드 그림자까지 잘리므로 한 겹 안에 둔다.
+   반경 = 카드 반경 − 테두리 1px (아래 테두리는 0 이라 세로 반경은 그대로) */
+html section.astra-hero{ --sc-r:22px; border-radius:var(--sc-r);
+  --sc-ri:calc(var(--sc-r) - 1px) calc(var(--sc-r) - 1px) calc(var(--sc-r) - 1px) calc(var(--sc-r) - 1px) / calc(var(--sc-r) - 1px) calc(var(--sc-r) - 1px) var(--sc-r) var(--sc-r); }
+html .astra-hero .sc-card{ position:relative; overflow:hidden; isolation:isolate; border-radius:var(--sc-ri); clip-path:inset(0 round var(--sc-ri)); }
+/* 6초 게이지: 높이 3px 막대를 부모가 잘라 주기를 기다리지 않고, 카드와 같은 곡선의 상자 바닥 3px 만 칠한다
+   → 일부 안드로이드 크롬에서 화면 합성 중 부모의 모서리 자르기가 풀려도 직각으로 튀어나올 수 없다. transform · will-change(별도 GPU 층) 를 다시 넣지 말 것 */
+html .astra-hero .sc-bar, html .astra-hero .sc-bar i{ position:absolute; left:0; right:0; bottom:0; height:var(--sc-r); border-radius:0 0 calc(var(--sc-r) - 1px) calc(var(--sc-r) - 1px) / 0 0 var(--sc-r) var(--sc-r); background-position:0 100%; background-repeat:no-repeat; pointer-events:none; }
+html .astra-hero .sc-bar{ z-index:5; background-image:linear-gradient(rgba(244,201,93,.16),rgba(244,201,93,.16)); background-size:100% 3px; }
+html .astra-hero .sc-bar i{ display:block; background-image:linear-gradient(90deg,#C9973A,#F4C95D 70%,#FFE7A6); background-size:0% 3px; }
 /* 6초 게이지는 카드 맨 아래에 붙인다(아래 테두리 1px 대신 게이지가 바닥선) · 버튼 아래는 좁게 */
 html section.astra-hero{ border-bottom-width:0; }
 html .astra-hero .hero-body{ padding-bottom:16px; }
@@ -4102,7 +4110,8 @@ html .astra-hero .hero-btn-ghost.is-video{ border-color:rgba(244,201,93,.72); }
 html .astra-hero .hero-btn-ghost:not(.is-wait):hover{ background:rgba(24,40,66,.55); }
 /* 가로로 눕힌 휴대폰: 글은 왼쪽, 지구본은 오른쪽 — 버튼까지 한 화면에 들어온다 */
 @media (orientation:landscape) and (max-height:520px) and (min-width:560px){
-  html body section.astra-hero{ margin-top:10px; display:flex; align-items:flex-end; min-height:236px; }
+  html body section.astra-hero{ margin-top:10px; display:flex; min-height:236px; }
+  html body .astra-hero .sc-card{ flex:1 1 auto; min-width:0; display:flex; align-items:flex-end; }
   html body .astra-hero .hero-media::after{ background:linear-gradient(90deg,#0C1B31 0%,rgba(12,27,49,.94) 26%,rgba(12,27,49,.40) 48%,rgba(12,27,49,0) 64%); }
   html body .astra-hero .hero-body{ width:54%; margin-top:0; padding:48px 0 14px 22px; box-sizing:border-box; }
   html body .astra-hero .sc-h{ font-size:24px; }
@@ -4529,6 +4538,7 @@ html body .card.acc.c34.is-cat-pick > .c34-thumb::before{
 
   <!-- ══════════ 2026-12-31 메인 히어로 추천 쇼케이스: 5편 · 6초 무한 반복 (글은 아래 usan-hero-show-js 가 언어별로 채움) ══════════ -->
   <section class="astra-hero" id="astraHero" aria-label="에디터 추천">
+    <div class="sc-card">
     <div class="hero-media" id="heroMedia">
       <noscript><img src="./assets/hero-discovery.jpg" width="890" height="500" alt="대항해시대 3D 지구본"></noscript>
       <canvas class="sc-gl" id="heroGl" aria-hidden="true"></canvas>
@@ -4546,6 +4556,7 @@ html body .card.acc.c34.is-cat-pick > .c34-thumb::before{
       </div>
     </div>
     <div class="sc-bar" aria-hidden="true"><i id="heroBar"></i></div>
+    </div>
   </section>
 
   <!-- ══════════ 역사·교양 : 5소탭 (전체 · 세계사(한국사 포함) · 전쟁사 · 종교·문명 · 경제사) ══════════ -->
@@ -11948,7 +11959,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       if (s.a !== g){ s.a = RM.matches ? g : clamp(s.a + (g ? 1 : -1) * dt / FADE); fade = true; }
       if (run || turn < TURN || fade) s.o += dt;
     }
-    bar.style.transform = 'scaleX(' + (RM.matches ? 0 : clamp(el / HOLD)).toFixed(4) + ')';
+    bar.style.backgroundSize = (RM.matches ? 0 : clamp(el / HOLD) * 100).toFixed(2) + '% 3px';   /* 같은 요소의 채움 폭 0→100% 만 바꾼다 */
     if (run && !RM.matches || dirty || fade){ dirty = false; draw(); }
   }
 
