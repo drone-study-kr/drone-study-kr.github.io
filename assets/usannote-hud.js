@@ -363,6 +363,7 @@
       'html.mv2.mv-explore.mv-wide:not(.ux-fs)' + I + ' body #mvStops{padding-top:64px}' +
       'html.mv2.mv-wide:not(.ux-fs)' + I + ' body #tgPill{padding:2px 4px;gap:2px}html.mv2.mv-wide:not(.ux-fs)' + I + ' body #tgPill .tg-grip{display:none!important}html.mv2.mv-wide:not(.ux-fs)' + I + ' body #tgPill .tgb{padding:0 7px!important;font-size:11.5px!important;gap:3px!important}' +
       'html.mv2.mv-quick' + I + ' body #mvQuick{margin-top:100px}' +
+      '@media(max-width:559px) and (orientation:portrait){html.ux-fs:not(.ux-land)' + I + ' body #stagePick{top:152px}html.mv-sc.ux-fs:not(.ux-land):not(.usn-fold):not(.ux-tl-off)' + I + ' body #stagePick{top:308px}}' + /* 단계 탭은 알약·연표 아래 */
       '@media(max-width:559px){html.ux-fs' + I + ' body #tgPill{max-width:calc(100% - 118px)!important;gap:3px!important}html.ux-fs' + I + ' body #tgPill .tg-grip,html.ux-fs' + I + ' body #tgPill .tgb svg{display:none!important}html.ux-fs' + I + ' body #tgPill .tgb{padding:0 9px!important}}' +
       '@media(max-height:520px) and (orientation:landscape){html.mv-sc:not(.ux-fs):not(.usn-fold)' + I + ' body .board{padding-right:92px!important}}' +
       /* 칸 4: 연표·범례·제목·설명 열을 접고 지도를 넓힌다 */
