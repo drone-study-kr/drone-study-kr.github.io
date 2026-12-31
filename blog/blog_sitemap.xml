@@ -1,1203 +1,1324 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- scripts/build_sitemap.py 가 만든 파일입니다. 손으로 고치지 않습니다 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://usannote.com/blog/ko/</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/"/>
-  </url>
-  <url>
     <loc>https://usannote.com/blog/en/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/ja/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-tw/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <loc>https://usannote.com/blog/ko/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/zh-cn/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/ko/world-four-civilizations.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/world-four-civilizations.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/world-four-civilizations.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/world-four-civilizations.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/world-four-civilizations.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/world-four-civilizations.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/bible-map-abraham-to-paul.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/bible-map-abraham-to-paul.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/bible-map-abraham-to-paul.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/roman-empire-map-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/roman-empire-map-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/roman-empire-map-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/crusades-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/crusades-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/crusades-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/crusades-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/crusades-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/crusades-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/age-of-discovery-routes.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/age-of-discovery-routes.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/age-of-discovery-routes.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/age-of-discovery-routes.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/age-of-discovery-routes.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/age-of-discovery-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/history-of-money-lydia-to-gold.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/ww1-causes-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/ww1-causes-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/ww1-causes-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/ww2-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/ww2-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/ww2-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/ww2-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/ww2-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ww2-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/korean-history-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/korean-history-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/korean-history-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/korean-history-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/korean-history-timeline-map.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/korean-history-timeline-map.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/100-inventions-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
+    <loc>https://usannote.com/blog/zh-tw/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/en/100-inventions-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/100-inventions-timeline.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/100-inventions-timeline.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/ja/100-inventions-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/100-inventions-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/100-inventions-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/100-inventions-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/atom-to-universe-scale.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
+    <loc>https://usannote.com/blog/en/age-of-discovery-routes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/en/atom-to-universe-scale.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/atom-to-universe-scale.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/atom-to-universe-scale.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/ja/atom-to-universe-scale.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
+    <loc>https://usannote.com/blog/en/bible-map-abraham-to-paul.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-tw/atom-to-universe-scale.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
+    <loc>https://usannote.com/blog/en/car-maintenance-core.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-cn/atom-to-universe-scale.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/atom-to-universe-scale.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/earth-history-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/earth-history-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/earth-history-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/earth-history-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/earth-history-timeline.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/earth-history-timeline.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
+    <loc>https://usannote.com/blog/en/crusades-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/en/dinosaur-extinction-to-humans.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/ja/dinosaur-extinction-to-humans.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
+    <loc>https://usannote.com/blog/en/drone-flight-principles-airspace.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
+    <loc>https://usannote.com/blog/en/earth-history-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
+    <loc>https://usannote.com/blog/en/electrical-rlc-motor-transformer.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/ko/greatest-naval-battles.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+    <loc>https://usannote.com/blog/en/four-mechanics-formulas.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/en/four-stroke-engine-cycle.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/en/greatest-naval-battles.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/greatest-naval-battles.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/greatest-naval-battles.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/ja/greatest-naval-battles.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+    <loc>https://usannote.com/blog/en/history-of-money-lydia-to-gold.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-tw/greatest-naval-battles.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+    <loc>https://usannote.com/blog/en/korean-history-exam-eras.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-cn/greatest-naval-battles.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/greatest-naval-battles.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+    <loc>https://usannote.com/blog/en/korean-history-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/ko/silk-road-trade-routes.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
+    <loc>https://usannote.com/blog/en/roman-empire-map-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/en/silk-road-trade-routes.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/silk-road-trade-routes.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/silk-road-trade-routes.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/en/ten-great-buildings-structure.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/en/world-four-civilizations.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/en/ww1-causes-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/en/ww2-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/100-inventions-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/age-of-discovery-routes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/atom-to-universe-scale.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/bible-map-abraham-to-paul.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/car-maintenance-core.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/crusades-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/dinosaur-extinction-to-humans.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/drone-flight-principles-airspace.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/earth-history-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/four-mechanics-formulas.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/four-stroke-engine-cycle.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/greatest-naval-battles.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/korean-history-exam-eras.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/korean-history-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/roman-empire-map-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/ja/silk-road-trade-routes.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/silk-road-trade-routes.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/silk-road-trade-routes.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-tw/silk-road-trade-routes.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
+    <loc>https://usannote.com/blog/ja/ten-great-buildings-structure.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-cn/silk-road-trade-routes.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <loc>https://usannote.com/blog/ja/workplace-safety-fall-confined-shock.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/world-four-civilizations.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/ww1-causes-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ja/ww2-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/100-inventions-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/age-of-discovery-routes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/atom-to-universe-scale.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/bible-map-abraham-to-paul.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/car-maintenance-core.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/crusades-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/drone-flight-principles-airspace.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/earth-history-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/four-mechanics-formulas.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/four-stroke-engine-cycle.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/greatest-naval-battles.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/korean-history-exam-eras.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/korean-history-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/roman-empire-map-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/ko/silk-road-trade-routes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/silk-road-trade-routes.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/silk-road-trade-routes.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/silk-road-trade-routes.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/ko/ten-great-buildings-structure.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ten-great-buildings-structure.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/ten-great-buildings-structure.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/ten-great-buildings-structure.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/four-stroke-engine-cycle.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/four-stroke-engine-cycle.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/four-stroke-engine-cycle.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/car-maintenance-core.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/car-maintenance-core.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/car-maintenance-core.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/car-maintenance-core.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/car-maintenance-core.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/ko/workplace-safety-fall-confined-shock.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/workplace-safety-fall-confined-shock.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+    <loc>https://usannote.com/blog/ko/world-four-civilizations.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/ja/workplace-safety-fall-confined-shock.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+    <loc>https://usannote.com/blog/ko/ww1-causes-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+    <loc>https://usannote.com/blog/ko/ww2-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+    <loc>https://usannote.com/blog/zh-cn/100-inventions-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/ko/drone-flight-principles-airspace.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
+    <loc>https://usannote.com/blog/zh-cn/age-of-discovery-routes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/en/drone-flight-principles-airspace.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
+    <loc>https://usannote.com/blog/zh-cn/atom-to-universe-scale.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/ja/drone-flight-principles-airspace.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
+    <loc>https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
+    <loc>https://usannote.com/blog/zh-cn/car-maintenance-core.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/crusades-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/zh-cn/drone-flight-principles-airspace.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/drone-flight-principles-airspace.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/drone-flight-principles-airspace.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
   </url>
   <url>
-    <loc>https://usannote.com/blog/ko/korean-history-exam-eras.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/korean-history-exam-eras.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/korean-history-exam-eras.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/korean-history-exam-eras.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/korean-history-exam-eras.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/korean-history-exam-eras.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/four-mechanics-formulas.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/four-mechanics-formulas.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/four-mechanics-formulas.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/four-mechanics-formulas.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-cn/four-mechanics-formulas.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/en/electrical-rlc-motor-transformer.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
-  </url>
-  <url>
-    <loc>https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html</loc>
-    <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
+    <loc>https://usannote.com/blog/zh-cn/earth-history-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
   </url>
   <url>
     <loc>https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/four-mechanics-formulas.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/greatest-naval-battles.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/korean-history-exam-eras.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/korean-history-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/silk-road-trade-routes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/world-four-civilizations.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-cn/ww2-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/100-inventions-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/100-inventions-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/100-inventions-timeline.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/age-of-discovery-routes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/age-of-discovery-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/age-of-discovery-routes.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/atom-to-universe-scale.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/atom-to-universe-scale.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/atom-to-universe-scale.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/bible-map-abraham-to-paul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/bible-map-abraham-to-paul.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/car-maintenance-core.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/crusades-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/crusades-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/crusades-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/dinosaur-extinction-to-humans.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/dinosaur-extinction-to-humans.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/drone-flight-principles-airspace.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/drone-flight-principles-airspace.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/earth-history-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/earth-history-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/earth-history-timeline.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/four-mechanics-formulas.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/greatest-naval-battles.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/greatest-naval-battles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/greatest-naval-battles.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/history-of-money-lydia-to-gold.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/history-of-money-lydia-to-gold.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/korean-history-exam-eras.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/korean-history-exam-eras.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-exam-eras.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/korean-history-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/korean-history-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/korean-history-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/roman-empire-map-timeline.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/roman-empire-map-timeline.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/silk-road-trade-routes.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/silk-road-trade-routes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/silk-road-trade-routes.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ten-great-buildings-structure.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ten-great-buildings-structure.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/workplace-safety-fall-confined-shock.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/world-four-civilizations.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/world-four-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/world-four-civilizations.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ww1-causes-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww1-causes-timeline-map.html"/>
+  </url>
+  <url>
+    <loc>https://usannote.com/blog/zh-tw/ww2-timeline-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/ww2-timeline-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/ww2-timeline-map.html"/>
   </url>
 </urlset>
