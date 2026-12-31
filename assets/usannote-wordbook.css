@@ -295,7 +295,7 @@ html.uwb-4x2[data-uwb="chibi-battle-3d"] #comp{top:var(--ub-y)}
  html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #brand{flex:1 0 100%}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #brand b{font-size:15.5px!important;line-height:1.3;white-space:nowrap}
  html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #mode button{padding:0 6px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #tbtn{padding:0 8px}
  html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] :is(#mode,#tbtn){font-size:11.5px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] #mode button{padding:0 4px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] #tbtn{padding:0 5px}
- html.uwb-4x2[data-uwb="naval-battles-12-3d"] :is(#pick,#comp){top:calc(var(--ub-y) + 8px)}html.uwb-4x2[data-uwb="naval-battles-12-3d"] :is(#rail,#reset){top:calc(var(--ub-y) + 58px)}}
+ html.uwb-4x2[data-uwb="naval-battles-12-3d"] :is(#pick,#comp){top:calc(var(--ub-y) + 8px)}html.uwb-4x2[data-uwb="naval-battles-12-3d"] :is(#rail,#reset){top:calc(var(--ub-y) + 58px)}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #reset{bottom:auto}}
 @media(max-width:379px) and (orientation:portrait){html.uwb-4x2[data-uwb="naval-battles-12-3d"] body header{gap:5px 4px;padding-left:6px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] #brand b{font-size:13.5px!important}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] :is(#mode,#tbtn){font-size:11px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] #mode button{padding:0 3px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] #tbtn{padding:0 4px}}
 
 /* 페이지마다 따로 있던 소리 단추는 캡슐 하나로 모은다 */
