@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script src="assets/usannote-audio-guard.js?v=1.1"></script>
+<meta charset="utf-8"><script src="assets/usannote-audio-guard.js?v=1.1"></script><script src="assets/usannote-deeplink.js?v=1.0"></script>
 <script id="us-boot-js">/* 첫 그림 전에 실행: 준비되기 전의 옛 화면을 가린다 */(function(){try{var s=location.search;if(/[?&]preview=60(?:&|$)/.test(s))return;document.documentElement.classList.add('us-boot');}catch(e){}})();</script>
 <style id="us-boot-css">
 /* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
@@ -30,7 +30,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 @media (prefers-reduced-motion:reduce){html.us-boot body *{transition:none!important}}
 </style>
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="assets/usannote-loader.js?v=2.0"></script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1420">
 <meta name="description" content="기원전 509년 공화정 출발에서 476년 서로마 멸망까지 — 로마 제국 10장면 인터랙티브 3D 지도와 음성 도슨트">
@@ -54,8 +54,9 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-bv6.png">
 <title>로마 제국 지도 — 우산노트</title>
 <link rel="preload" as="fetch" crossorigin href="episodes/roman-empire/episode.json?v=a1d3faa0">
-<script defer src="assets/usannote-hud.js?v=1.3"></script>
-<script defer src="assets/core-v3.js?v=3.1.0-729e6b2e" data-episode="episodes/roman-empire/episode.json?v=a1d3faa0"></script>
+<script defer src="assets/usannote-hud.js?v=1.4"></script>
+<script defer src="assets/usannote-analytics.js?v=1.0"></script>
+<script defer src="assets/core-v3.js?v=3.1.0-8729bc21" data-episode="episodes/roman-empire/episode.json?v=a1d3faa0"></script>
 <script src="assets/usannote-lang.js?v=1" defer></script>
 </head>
 <body>

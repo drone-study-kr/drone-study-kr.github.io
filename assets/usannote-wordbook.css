@@ -82,6 +82,8 @@ html.uwb-light #uwb .uwb-box{border-color:rgba(128,84,0,.45)}
 #uwb .uwb-body>p{margin:0;font-size:15px;line-height:1.62}#uwb .uwb-body>p+p:not(.uwb-meta){margin-top:8px}
 #uwb .uwb-body>.uwb-meta{margin:0 0 5px;font-size:13.5px;line-height:1.5}
 #uwb .uwb-along>p:not(.uwb-meta):not(.uwb-nowp){color:var(--ub-dim)}
+/* 100대 발명품: 그림과 [사진만 | 함께 | 글만] 전환이 창 안에 붙는다(assets/inventions/figure.js) */
+#uwb .uwb-body>.uwb-hd:empty{display:none}#uwb .uwb-body .uwbf-bar{margin:0 0 8px}#uwb .uwb-body .uwbf-bar button{min-height:36px;font-size:13px}#uwb .uwb-body[data-fig=both] .uwbf{margin-top:4px}
 #uwb .uwb-body .uwb-b{min-height:36px;font-size:13.5px}#uwb .uwb-body h4{margin:12px 0 4px}
 /* 포켓: 화면 옆 탭 */
 #uwb .uwb-pocket{position:fixed;z-index:6;right:0;bottom:calc(var(--uwb-b) + 24px);display:flex;flex-direction:column;align-items:center;gap:8px;width:44px;margin:0;padding:12px 0;border:1px solid rgba(244,201,93,.55);border-right:0;border-radius:14px 0 0 14px;background:var(--ub-glass);color:var(--ub-gold);transition:opacity var(--unh-wake,.18s) ease}
@@ -155,10 +157,10 @@ html.uwb #mu-dock{visibility:hidden;height:var(--uwb-h);width:min(640px,calc(100
 html.uwb .mu-pop{z-index:44}
 /* 좁은 화면의 제목: 캡슐 왼쪽에 두 줄까지, 캡슐과 같은 높이에서 가운데 맞춤 */
 @media(max-width:599px) and (orientation:portrait){
- html:is([data-uwb="100-inventions-3d"],[data-uwb="world-architecture-3d"]) #head,html:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="silkroad-trade-3d"])>body>header,html[data-uwb="earth-time-machine-3d"] #brand{left:16px;right:var(--ub-r);top:max(8px,env(safe-area-inset-top));width:auto;max-width:none;min-height:44px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
- html:is([data-uwb="100-inventions-3d"],[data-uwb="world-architecture-3d"]) #head h1,html:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="silkroad-trade-3d"])>body>header :is(#ttl,h1),html[data-uwb="earth-time-machine-3d"] #t1{margin:0;font-size:16px!important;line-height:1.28;white-space:normal;word-break:keep-all;text-wrap:balance}
+ html:is([data-uwb="100-inventions-3d"],[data-uwb="world-architecture-3d"]) #head,html:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"],[data-uwb="silkroad-trade-3d"])>body>header,html[data-uwb="earth-time-machine-3d"] #brand{left:16px;right:var(--ub-r);top:max(8px,env(safe-area-inset-top));width:auto;max-width:none;min-height:44px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+ html:is([data-uwb="100-inventions-3d"],[data-uwb="world-architecture-3d"]) #head h1,html:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"],[data-uwb="silkroad-trade-3d"])>body>header :is(#ttl,h1),html[data-uwb="earth-time-machine-3d"] #t1{margin:0;font-size:16px!important;line-height:1.28;white-space:normal;word-break:keep-all;text-wrap:balance}
  /* 일본어·중국어는 띄어쓰기가 없어 낱말 단위로 묶으면 줄이 나뉘지 않는다 */
- html:is(:lang(ja),:lang(zh)):is([data-uwb="100-inventions-3d"],[data-uwb="world-architecture-3d"]) #head h1,html:is(:lang(ja),:lang(zh)):is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="silkroad-trade-3d"])>body>header :is(#ttl,h1),html:is(:lang(ja),:lang(zh))[data-uwb="earth-time-machine-3d"] #t1{word-break:normal;overflow-wrap:anywhere;font-size:15px!important}
+ html:is(:lang(ja),:lang(zh)):is([data-uwb="100-inventions-3d"],[data-uwb="world-architecture-3d"]) #head h1,html:is(:lang(ja),:lang(zh)):is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"],[data-uwb="silkroad-trade-3d"])>body>header :is(#ttl,h1),html:is(:lang(ja),:lang(zh))[data-uwb="earth-time-machine-3d"] #t1{word-break:normal;overflow-wrap:anywhere;font-size:15px!important}
  html:lang(en)[data-uwb="earth-at-night-3d"]>body>header :is(#ttl,h1){font-size:13.5px!important}
  @media(max-width:379px){html:lang(en)[data-uwb]>body>header :is(#ttl,h1),html:lang(en)[data-uwb] #head h1,html:lang(en)[data-uwb="earth-time-machine-3d"] #t1{font-size:13px!important}}
  html[data-uwb="cosmic-zoom"] .brand{top:max(8px,env(safe-area-inset-top));right:var(--ub-r);min-height:44px;flex-wrap:wrap;align-content:center;gap:0 .6em;line-height:1.3}
@@ -177,10 +179,10 @@ html.uwb-on[data-uwb="cosmic-zoom"] .tall #shade,html.uwb-on.tall[data-uwb="cosm
 @media(min-width:1180px){html.uwb[data-uwb="cosmic-zoom"] #uw{bottom:22px}}
 
 /* 신작 3편의 왼쪽·오른쪽 계기판: 캡슐이 한 줄이 된 만큼 올린다 */
-@media(max-width:999px),(max-height:520px){html:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"]) #inst{top:62px}}
-@media(min-width:1000px) and (min-height:521px){html:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"]) #inst{top:70px}}
+@media(max-width:999px),(max-height:520px){html:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"]) #inst{top:62px}}
+@media(min-width:1000px) and (min-height:521px){html:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"]) #inst{top:70px}}
 
-html.uwb-on:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"]) body #story{bottom:calc(var(--uwb-b) + var(--uwb-u) + var(--uwb-l) + 12px)}
+html.uwb-on:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"]) body #story{bottom:calc(var(--uwb-b) + var(--uwb-u) + var(--uwb-l) + 12px)}
 
 html.uwb-on[data-uwb="earth-time-machine-3d"] :is(#panel,#pop){display:none!important}
 html.uwb-on[data-uwb="earth-time-machine-3d"]{--mu-h:calc(var(--uwb-h) + var(--uwb-l) + 28px)}

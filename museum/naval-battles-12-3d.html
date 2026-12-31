@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1723"><title>세계 12대 해전 — 우산노트</title>
+<html lang="ko"><head><meta charset="utf-8"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=2.0"></script><meta name="theme-color" content="#0b1723"><title>세계 12대 해전 — 우산노트</title>
 <meta name="description" content="살라미스에서 한산도, 트라팔가르를 거쳐 레이테만까지, 세계 12대 해전의 진형과 결정적 순간을 단계별로 재현한 3D 전술 아카이브. 정사와 전승을 나눠 보는 5개국어 인터랙티브.">
 <link rel="canonical" href="https://usannote.com/museum/naval-battles-12-3d.html">
 <meta property="og:type" content="website">
@@ -121,7 +121,8 @@ body[data-l=en] #mode button{padding:0 9px}
 </style>
 <link rel="stylesheet" href="../assets/museum-ui.css?v=1231a">
 <link rel="stylesheet" href="../assets/usannote-wordbook.css?v=3">
-</head><body data-l="ko"><canvas id="gl"></canvas><div id="labs" aria-hidden="true"></div>
+</head><body data-l="ko">
+<canvas id="gl"></canvas><div id="labs" aria-hidden="true"></div>
 <header><h1 id="brand"><b></b><span></span></h1><div id="mode" role="group"><button data-m="b" type="button"></button><button data-m="h" type="button"></button></div><button id="tbtn" type="button"></button><select id="lang" hidden></select></header>
 <button id="pick" type="button"><i></i><span></span></button><nav id="rail"></nav>
 <div id="comp"><div id="dial"><svg viewBox="-42 -42 84 84" aria-hidden="true"><circle r="40" fill="#13283a" stroke="#4a6475"/><path d="M0-24V-20M0 24V20M24 0H20M-24 0H-20" stroke="#8ba0ac"/><g id="cndl"><path d="M0-22L5-13H-5ZM0-13V18" fill="#8fe3ee" stroke="#8fe3ee" stroke-width="2.4"/></g><g id="ndl"><path d="M0-20L8-4H3V18H-3V-4H-8Z" fill="#ffd35c"/></g></svg><i id="north"></i></div><div><div id="wn" aria-live="polite"></div><div id="cur" hidden><span></span></div></div></div>
@@ -4701,7 +4702,7 @@ function shut(){g.close?g.close():g.removeAttribute('open')}
 b.onclick=open;d.getElementById('uwx').onclick=shut;
 ['pointerdown','pointerup','mousedown','touchstart','wheel','keydown','keyup','click'].forEach(function(k){[b,g].forEach(function(n){n.addEventListener(k,function(e){e.stopPropagation();if(k==='click'&&e.target===g)shut()},{passive:true})})})})();
 </script>
-<script src="../assets/usannote-hud.js?v=1.3" defer></script>
+<script src="../assets/usannote-hud.js?v=1.4" defer></script>
 <script src="../assets/museum-ui.js?v=1231b" data-page="naval" defer></script>
 <script src="../assets/relics/relic-link.js?v=1.0.0" defer></script>
 <script src="../assets/usannote-wordbook.js?v=3" data-work="naval-battles-12-3d"></script>

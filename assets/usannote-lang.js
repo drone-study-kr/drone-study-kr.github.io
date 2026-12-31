@@ -11,8 +11,8 @@
   var NAME = { ko: '언어 선택', en: 'Language', ja: '言語', 'zh-tw': '語言', 'zh-cn': '语言' };
   function lang() { var l = (R.getAttribute('data-lang') || R.lang || 'ko').toLowerCase(); return /^zh/.test(l) ? (/tw|hk|hant/.test(l) ? 'zh-tw' : 'zh-cn') : NAME[l.slice(0, 2)] ? l.slice(0, 2) : 'en'; }
 
-  var MENU = ':is(#langPop#langPop#langPop,.u3d-langmenu.u3d-langmenu.u3d-langmenu,#pv3Menu#pv3Menu,.uln-menu.uln-menu)';
-  var ITEM = ':is(.lng.lng,.lang-opt.lang-opt,.u3d-langitem.u3d-langitem,.uln-item.uln-item,#pv3Menu>button)';
+  var MENU = ':is(#langPop.lang-pop#langPop,.u3d-langmenu.u3d-langmenu.u3d-langmenu,#pv3Menu#pv3Menu,.uln-menu.uln-menu)';
+  var ITEM = ':is(.lng.lng,.u3d-langitem.u3d-langitem,.uln-item.uln-item,#pv3Menu>button)';
   var ON = ':is([aria-pressed=true],[aria-checked=true],[aria-current=true])';
   var css =
     /* 작은 ▾ */
@@ -27,18 +27,20 @@
     '@media(hover:hover){html body ' + MENU + ' ' + ITEM + ':hover{background:#132745!important}}' +
     'html body ' + MENU + ' ' + ITEM + ':focus-visible{outline:2px solid #f4c95d!important;outline-offset:-2px!important}' +
     'html body ' + MENU + ' ' + ITEM + ON + '::after{content:"";flex:none;width:6px;height:11px;margin:-4px 3px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}' +
-    'html body ' + MENU + ' :is(.tp-check,.u3d-dot,.lang-opt>small,.tp-title-lang,#langTitle){display:none!important}' +
+    'html body ' + MENU + ' :is(.tp-check,.u3d-dot,.tp-title-lang){display:none!important}' +
     /* 메인 */
     'html body #langPop.lang-pop{width:172px;min-width:0}html body #langPop .lang-grid{display:grid;gap:0;margin:0;padding:0;border:0}' +
     /* 어느 화면이든 차례는 한국어 · English · 日本語 · 繁體中文 · 简体中文 */
     '.u3d-langmenu [data-code="zh-TW"],.u3d-langmenu [data-lang="zh-TW"],.u3d-langmenu [data-code="zh-tw"],.u3d-langmenu [data-lang="zh-tw"]{order:1}.u3d-langmenu [data-code="zh-CN"],.u3d-langmenu [data-lang="zh-CN"],.u3d-langmenu [data-code="zh-cn"],.u3d-langmenu [data-lang="zh-cn"]{order:2}' +
-    /* 지도: 목록 아래에 자막 언어·글씨 크기가 이어진다 */
-    'html body #langPop.gold-pop{width:228px;max-height:calc(100dvh - 70px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(251,247,238,.25) transparent}' +
-    'html body #langPop .lang-list{gap:0}' +
-    'html body #langPop .cap-set{margin:6px 0 0;padding:8px 8px 4px;border-top:1px solid rgba(251,247,238,.18)}' +
-    'html body #langPop :is(.cap-row,.cap-row>b,.fs-val){color:#fbf7ee!important}html body #langPop .cap-row>b{font-size:13px;font-weight:600}' +
-    'html body #langPop .fs-btn{background:none!important;border:1px solid rgba(251,247,238,.22)!important;color:#fbf7ee!important}' +
-    'html body #langPop .pop-note{margin:4px 8px 4px;color:#b9c6d8!important;border-top:0}' +
+    /* 지도 9편: 2열 창 [화면 언어 | 음성 언어](map-lang-audio.js)의 배치는 그대로 두고 색과 단추 모양만 맞춘다 */
+    'html body #langPop#langPop.gold-pop{border:1px solid rgba(244,201,93,.55)!important;border-radius:14px!important;background:#0c1b31!important;color:#fbf7ee!important;box-shadow:0 14px 40px rgba(0,4,14,.5)!important}' +
+    'html body #langPop.gold-pop h4{color:#f4c95d!important;font-size:12.5px!important;font-weight:700!important}' +
+    'html body #langPop.gold-pop :is(.lang-opt,.aud-opt,.aud-mute){border:0!important;border-radius:9px!important;background:none!important;color:#fbf7ee!important;font-size:14px!important;font-weight:500!important}' +
+    'html body #langPop.gold-pop :is(.lang-opt[aria-checked=true],.aud-opt[aria-checked=true],.aud-mute[aria-pressed=true]){background:rgba(244,201,93,.12)!important;color:#f4c95d!important;font-weight:700!important}' +
+    'html body #langPop.gold-pop .lang-opt>small{display:none!important}' +
+    'html body #langPop.gold-pop .lang-opt[aria-checked=true]::after{content:"";flex:none;width:5px;height:10px;margin:-4px 3px 0 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}' +
+    '@media(hover:hover){html body #langPop.gold-pop :is(.lang-opt,.aud-opt:not([aria-disabled=true]),.aud-mute):hover{background:#132745!important}}' +
+    'html body #langPop.gold-pop :is(.cap-row,.cap-row>b,.fs-val){color:#fbf7ee!important}' +
     /* 새로 만든 단추 */
     'select.uln-src{display:none!important}' +
     '.uln{position:relative;display:inline-block}' +
@@ -47,7 +49,7 @@
     '.uln-btn[aria-expanded=true]{color:#f4c95d}.uln-btn:focus-visible{outline:2px solid #f4c95d;outline-offset:2px}@media(hover:hover){.uln-btn:hover{color:#f4c95d}}' +
     '.uln-menu{position:absolute;z-index:9999;right:0;top:calc(100% + 6px);width:176px}.uln-menu[hidden]{display:none!important}' +
     /* 값이 보이는 단추(자막 언어): 목록이 그 자리에서 펼쳐진다 */
-    '.uln-val{display:block;width:100%}.uln-val .uln-btn{width:100%;height:40px;justify-content:space-between;border-color:rgba(251,247,238,.22);border-radius:9px;background:none}' +
+    '.uln-val{display:block;width:100%}.uln-val .uln-btn{width:100%;height:36px;justify-content:space-between;border-color:rgba(251,247,238,.22);border-radius:9px;background:none}' +
     'html body .uln-val .uln-menu.uln-menu{position:static;width:100%;margin-top:4px;padding:3px!important;border-color:rgba(251,247,238,.22)!important;border-radius:11px!important;background:rgba(251,247,238,.04)!important;box-shadow:none!important}' +
     'html body .uln-val .uln-menu .uln-item.uln-item{min-height:38px!important;font-size:13.5px!important}' +
     '@media(prefers-reduced-motion:reduce){:is(#langPill,#hLang,.u3d-langbtn,.uln-btn)::after{transition:none}}';

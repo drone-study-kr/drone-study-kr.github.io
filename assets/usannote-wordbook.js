@@ -95,7 +95,7 @@ var AD={
  go:function(id){W.INVENT100.select(id)},
  playing:function(){return W.INVENT100.info().playing},pause:function(){W.INVENT100.stop()},play:function(){W.INVENT100.play()},
  off:function(){return $('#x')},
- more:'#card .reach',
+ more:'#card .reach',tall:1,
  again:function(){var b=$('#again');if(b)b.click()}},
 'cosmic-zoom':{canvas:'#c',foot:'.ctl',film:1,
  cur:function(){var A=W.COSMIC;return A&&A.state&&A.stages?{id:A.state().stage}:null},
@@ -276,7 +276,10 @@ function tick(force){
  if(x){var i=li(),l=x.l[i],y=c.y||l.y,rl=$('.usan-relic'),tail=A.more&&$(A.more),k=[i,c.id,c.only,rl?rl.textContent:'',tail?tail.textContent:''].join('|');
   if(cY.textContent!==y)cY.textContent=y;
   if(k!==sig){var fresh=sig.split('|')[1]!==String(c.id);sig=k;kSig='';if(cT.textContent!==l.t)cT.textContent=l.t;tabB.lastChild.textContent=l.t;tabB.setAttribute('aria-label',t('undock')+': '+l.t);tabB.title=t('undock');
-   cB.textContent='';cB.lang=LT[i];blocks(cB,c.only==null?l:{d:l.d.filter(function(z,n){return n===c.only})});if(tail&&tail.textContent.trim())cB.appendChild(el('p',null,tail.textContent.trim()));extras(cB,x,c.id,i);cB.scrollTop=0;cX.hidden=!(A.off&&A.off());
+   cB.textContent='';cB.lang=LT[i];blocks(cB,c.only==null?l:{d:l.d.filter(function(z,n){return n===c.only})});if(tail&&tail.textContent.trim())cB.appendChild(el('p',null,tail.textContent.trim()));extras(cB,x,c.id,i);
+   /* 작품별 그림(assets/inventions/figure.js)이 받는 신호. 단어장 창과 같은 모양의 자리를 내준다 */
+   if(A.tall){cB.classList.add('uwb-now');cB.insertBefore(el('div','uwb-hd'),cB.firstChild);W.dispatchEvent(new CustomEvent('uwb:draw',{detail:{p:SLUG,id:c.id,l:l,lang:i,ui:i,now:cB}}))}
+   cB.scrollTop=0;cX.hidden=!(A.off&&A.off());
    var mm=$('#mu-more>span');if(mm)mm.textContent=i+c.id;if(fresh)peek()}
   follow(c)}
  else sig='';
@@ -295,7 +298,7 @@ function place(){
  /* 자막을 켜면 body 가 자막 띠만큼 짧아진다(usannote-hud.js) */
  var b=Math.max(8,Math.round(F-y+8));
  if(!A.list&&!A.home){
-  maxH=portrait?Math.max(140,Math.min(230,Math.round(F*.25))):kind()==='d'?Math.min(300,Math.round(F*.34)):Math.max(96,Math.min(172,Math.round(F-b-62)));
+  maxH=portrait?Math.max(140,Math.min(A.tall?300:230,Math.round(F*(A.tall?.34:.25)))):kind()==='d'?Math.min(A.tall?430:300,Math.round(F*(A.tall?.48:.34))):Math.max(96,Math.min(172,Math.round(F-b-62)));
   if(place.m!==maxH){place.m=maxH;R.style.setProperty('--uwb-m',maxH+'px')}
   /* 기본 자리에 펴 둔 동안에만 3D 구도가 창 높이를 비켜 간다. 높이는 글 길이와 상관없이 일정해 장면이 바뀌어도 화면이 흔들리지 않는다 */
   var h=!cur||s||P.m==='pocket'||A.noroom||!portrait?0:P.m==='fold'?46:maxH;
@@ -363,7 +366,9 @@ function draw(){
   var l=x.l[L],hd=el('div','uwb-hd'),tt=el('div'),s=el('button','uwb-star');tt.appendChild(el('h3',null,l.t));tt.appendChild(el('p','uwb-yr',l.y));s.innerHTML=svg('star')+'<span></span>';s.lastChild.textContent=t('book');star(s,shown.p,shown.id);s.addEventListener('click',function(){toggle(shown.p,shown.id)});
   hd.appendChild(tt);hd.appendChild(s);now.appendChild(hd);blocks(now,l);
   if(shown.p===SLUG)extras(now,x,shown.id,L,true);
-  var v=el('div','uwb-five');var vh=el('h4',null,t('five'));vh.lang=LT[i];v.appendChild(vh);var dl=el('dl');x.l.forEach(function(m,k){var a=el('dt',null,LN[k]),b=el('dd');a.lang=b.lang=LT[k];b.appendChild(el('b',null,m.t));b.appendChild(el('span',null,m.y));dl.appendChild(a);dl.appendChild(b)});v.appendChild(dl);now.appendChild(v)}}
+  var v=el('div','uwb-five');var vh=el('h4',null,t('five'));vh.lang=LT[i];v.appendChild(vh);var dl=el('dl');x.l.forEach(function(m,k){var a=el('dt',null,LN[k]),b=el('dd');a.lang=b.lang=LT[k];b.appendChild(el('b',null,m.t));b.appendChild(el('span',null,m.y));dl.appendChild(a);dl.appendChild(b)});v.appendChild(dl);now.appendChild(v);
+  /* 작품별 덧붙임(assets/inventions/figure.js 등)이 받는 신호. 듣는 곳이 없으면 아무 일도 없다 */
+  W.dispatchEvent(new CustomEvent('uwb:draw',{detail:{p:shown.p,id:shown.id,l:l,lang:L,ui:i,now:now}}))}}
  mine.textContent='';var mh=el('h3',null,t('mine',book.length));mh.lang=LT[i];if(!A.home||book.length||!words().length)mine.appendChild(mh);
  if(!book.length&&!(A.home&&words().length)){var e=el('p','uwb-empty',t(A.home?'emptyHome':'empty'));e.lang=LT[i];mine.appendChild(e)}
  groups().forEach(function(g){var a=el('a','uwb-w',g[0].w[L]);a.href=ROOT+g[0].d+'/'+g[0].p+'.html?lang='+LC[i];mine.appendChild(a);var ul=el('ul');
