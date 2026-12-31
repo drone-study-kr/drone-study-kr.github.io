@@ -1901,7 +1901,7 @@ function uxQuoteInit(){
   }
   function syncLabels(){
     var p = sb.querySelector('#uxQuotePin'), ok = sb.querySelector('#uxQuoteOk'); var tt = T2();
-    if (p){ p.innerHTML = (pinned ? '📌 ' : '') + tt[0]; p.setAttribute('aria-pressed', pinned ? 'true' : 'false'); p.setAttribute('aria-label', pinned ? '인용 자막 고정 해제' : '인용 자막 고정 — 끝까지 읽기'); }
+    if (p){ p.innerHTML = (pinned ? '<svg class="ua-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></svg> ' : '') + tt[0]; p.setAttribute('aria-pressed', pinned ? 'true' : 'false'); p.setAttribute('aria-label', pinned ? '인용 자막 고정 해제' : '인용 자막 고정 — 끝까지 읽기'); }
     if (ok){ ok.textContent = tt[1]; ok.setAttribute('aria-label', '읽음 확인 — 인용 자막 닫기'); }
   }
   function setHold(on){
