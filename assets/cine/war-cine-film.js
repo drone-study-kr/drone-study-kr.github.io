@@ -1,4 +1,4 @@
-/* 우산노트 · war-cine-film.js v1.1 — 영상 보기(ww2-3d · crusades-3d)에 3D 무대(war-cine.js)를 장면으로 끼워 넣는다
+/* 우산노트 · war-cine-film.js v1.2 — 영상 보기(ww2-3d · crusades-3d)에 3D 무대(war-cine.js)를 장면으로 끼워 넣는다
    · 영상 엔진의 시각 t 하나로만 그림이 정해진다. 되감기·건너뛰기·한 장씩 녹화해도 같은 그림이다
    · 무대는 자막·연도보다 아래, 지도와 말보다 위에 놓인다. 소리와 해설 일정은 건드리지 않는다
    · 모형과 three.js 는 그 장면이 가까워졌을 때 처음 한 번만 내려받는다. 느리거나 실패하면 지도 연출만 남는다 */
@@ -7,7 +7,7 @@
 var doc=document, BASE=(doc.currentScript&&doc.currentScript.src||'').replace(/[^\/]*$/,'');
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); } function sm(x){ x=clamp(x,0,1); return x*x*(3-2*x); }
 function load(u){ return load[u]||(load[u]=new Promise(function(ok,no){ var s=doc.createElement('script'); s.src=u; s.onload=ok; s.onerror=function(){ load[u]=null; no(new Error(u)); }; doc.head.appendChild(s); })); }
-function lib(kind){ return Promise.all([window.THREE?0:load(BASE+'../vendor/three-r170.iife.min.js'),window.USN_FORGE?0:load(BASE+'geo-forge.js?v=1.0')]).then(function(){ return window.USN_WARCINE?0:load(BASE+'war-cine.js?v=1.1'); }).then(function(){ return kind!=='siege'||USN_WARCINE.siege?0:load(BASE+'war-siege.js?v=1.0'); }).then(function(){ return USN_WARCINE.load?USN_WARCINE.load(kind):0; }); }
+function lib(kind){ return Promise.all([window.THREE?0:load(BASE+'../vendor/three-r170.iife.min.js'),window.USN_FORGE?0:load(BASE+'geo-forge.js?v=1.0')]).then(function(){ return window.USN_WARCINE?0:load(BASE+'war-cine.js?v=1.2'); }).then(function(){ return kind!=='siege'||USN_WARCINE.siege?0:load(BASE+'war-siege.js?v=1.0'); }).then(function(){ return USN_WARCINE.load?USN_WARCINE.load(kind):0; }); }
 var LITE=Math.min(screen.width||999,screen.height||999)<620||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4, Q=/[?&]film=(full|off)/.exec(location.search); if(Q&&Q[1]==='full') LITE=false;
 /* L: [{a,b 시각, kind, preset, p:[시작,끝], clock:[시작,끝], cam:[[..],[..]] 또는 없음}] · isPlaying(): 재생 중인지 */
 window.USN_FILM=function(gl,L,H,isPlaying,redraw){ var FULL=Q&&Q[1]==='full', st=null, cv=null, at=-1, busy=-1, dead={}, tok=0, sig='', last=0, slow=0, n=0, h=Math.min(H,LITE?540:900), tx=null, pr=null, uA=null, cur=0, late=-1, warm=0, off=(Q&&Q[1]==='off')||(!Q&&matchMedia('(prefers-reduced-motion: reduce)').matches);
