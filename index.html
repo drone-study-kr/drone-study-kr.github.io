@@ -34,7 +34,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="/manifest.json">
-<script async src="assets/usannote-logo-live.js?v=2.5.1"></script>
+<script async src="assets/usannote-logo-live.js?v=2.6.1"></script>
 <script async src="assets/usannote-loader.js?v=3.0.1" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
@@ -3028,7 +3028,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
 /* 헤더 배지 배경 (비는 assets/usannote-logo-live.js). 여기 색은 첫 그림용 기본값이고, 탭에 따라 바뀌는 색은 UsanLogoLive.setTheme 이 assets/theme-map.json 에서 읽어 넣는다 */
 html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ background:#0E1B2B; }
 /* 접힌 우산이 펴지기 전(공용 파일이 붙기 전)에 펴진 우산이 잠깐 보이지 않게 한다. 2.5초 안에 붙지 않으면 스스로 풀린다 */
-.hs-stage[data-usan-fold] > svg > :not(rect){ visibility:hidden; }
+.hs-stage[data-usan-fold] > svg{ visibility:hidden; }
 /* 카테고리 탭: 헤더·푸터 배경과 두 배너의 0·1 비 = 그 카테고리 색 (2026-12-31)
    값은 assets/theme-map.json 의 band·color → UsanLogoLive.setTheme 이 우산 마크와 같은 순간에 --usn-band · --usn-rain · --usn-rain-2 와 data-usn-cat 을 <html> 에 넣는다
    '전체' 탭은 변수가 비어 아래의 기본값(원래 헤더 색 --hdr-bg · 원래 푸터 그라데이션 · 원래 비 다섯 색)이 그대로 나온다. 비를 그리는 캔버스는 --r0 ~ --r4 를 읽는다 */
@@ -3051,6 +3051,16 @@ html[data-usn-cat] footer#astraFooter .ft-copy{ color:rgba(226,234,246,.62); }
 html body footer#astraFooter .ft-logo{ display:block!important; padding:0!important; }
 html body footer#astraFooter .ft-logo > .hs-stage{ position:relative; display:block; width:100%; height:100%; border-radius:12px; overflow:hidden; isolation:isolate; background:#0E1B2B; }
 html body footer#astraFooter .ft-logo > .hs-stage > svg.hs-umb{ position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
+/* 금테: 상자 자신의 안쪽 그림자로 그린다. 바깥 곡선에서 굵기만큼 뺀 것이 안쪽 곡선이라 직선과 모서리의 굵기가 언제나 같고, 화면 위치가 소수점이어도 한쪽으로 밀리지 않는다
+   굵기는 --rim 한 곳. 카테고리 탭에서는 바로 안쪽에 가는 어두운 선(--um-line, usannote-logo-live.js 가 넣는다)이 같은 곡선으로 붙는다. SVG 로 금테를 따로 그리지 않는다 */
+html[data-theme] body header.top .brandrow .brand-mark.hs-mark,
+html[data-theme] body footer#astraFooter .ft-logo{ border-radius:26.875%!important; overflow:visible!important; }
+html[data-theme] body :is(header.top .brandrow .brand-mark.hs-mark,footer#astraFooter .ft-logo) > .hs-stage{ border-radius:26.875%!important; box-sizing:border-box; padding:1px; background-clip:content-box!important; }
+html[data-theme] body header.top .brandrow .brand-mark.hs-mark > .hs-stage{ --rim:2.75px; }
+html[data-theme] body footer#astraFooter .ft-logo > .hs-stage{ --rim:2.33px; }
+@media (min-width:640px){ html[data-theme] body header.top .brandrow .brand-mark.hs-mark > .hs-stage{ --rim:2.96px; } }
+.hs-stage[data-usan-logo-live]::after{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 var(--rim) #E5B94C,inset 0 0 0 calc(var(--rim) + 1px) var(--um-line,transparent); transition:box-shadow .4s ease; }
+@media (prefers-reduced-motion:reduce){ .hs-stage[data-usan-logo-live]::after{ transition:none; } }
 </style>
 <style id="usan-astra-4up-1229">
 /* ═══════════════════════════════════════════════════════════════════════
@@ -4364,7 +4374,6 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
         <span class="hs-stage" data-usan-logo-live>
           <!-- 2026-12-31: 우산·시계바늘은 이 SVG, 떨어지고 튕기는 0·1 비와 첫 진입 '팡!' 은 assets/usannote-logo-live.js (푸터 마크와 같은 코드) -->
           <svg class="hs-umb bm-badge" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/>
   <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1B2B" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>
@@ -5497,7 +5506,6 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
     <div class="ft-brand">
       <span class="ft-logo" aria-hidden="true"><span class="hs-stage" data-usan-logo-live>
   <svg class="hs-umb" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/>
   <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1B2B" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>
@@ -5551,6 +5559,31 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
 <button type="button" class="astra-top" id="toTopBtn" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M5.5 11.5 12 5l6.5 6.5"/></svg></button>
 
 <div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
+
+<!-- 📴 오프라인 상태 배지: 연결이 끊긴 동안만 왼쪽 아래에 뜬다 (5개국어 · 누르는 것이 없고 화면을 가리지 않는다) -->
+<style id="usan-net-css">
+.net-badge{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 10px));z-index:44;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 92px);padding:8px 13px;border:1px solid rgba(242,201,94,.6);border-radius:999px;background:#0E1B2B;color:#FBF7EE;font-size:13px;font-weight:700;line-height:1.35;pointer-events:none}
+.net-badge[hidden]{display:none}
+.net-badge i{flex:none;width:8px;height:8px;border-radius:50%;background:#F2C95E}
+.net-badge.on i{background:#62D69A}
+</style>
+<div class="net-badge" id="netBadge" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><span id="netBadgeTxt"></span></div>
+<script id="usan-net-js">
+(function(){
+  var b=document.getElementById('netBadge'), t=document.getElementById('netBadgeTxt'), R=document.documentElement, off=false, tm=0;
+  var T={ko:['오프라인 · 열어 본 작품만 볼 수 있습니다','다시 연결되었습니다'],en:['Offline · only works you have opened','Back online'],ja:['オフライン · 開いたことのある作品のみ','再接続しました'],'zh-TW':['離線 · 僅能觀看開啟過的作品','已重新連線'],'zh-CN':['离线 · 仅可观看打开过的作品','已重新连接']};
+  function say(i){ t.textContent=(T[R.getAttribute('data-lang')]||T.ko)[i]; b.classList.toggle('on',i===1); b.hidden=false; }
+  function set(){
+    clearTimeout(tm);
+    if(navigator.onLine===false){ off=true; say(0); }
+    else if(off){ off=false; say(1); tm=setTimeout(function(){ b.hidden=true; },2600); }
+    else b.hidden=true;
+  }
+  window.addEventListener('offline',set); window.addEventListener('online',set);
+  new MutationObserver(function(){ if(!b.hidden) say(off?0:1); }).observe(R,{attributes:true,attributeFilter:['data-lang']});
+  set();
+})();
+</script>
 
 <!-- 📲 홈 화면에 추가 안내 모달 (iOS·Android · 4개국어) -->
 <div class="pg-ov" id="pwaGuide" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" hidden>
