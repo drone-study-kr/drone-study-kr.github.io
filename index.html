@@ -4115,6 +4115,67 @@ html .astra-hero .hero-btn-ghost:not(.is-wait):hover{ background:rgba(24,40,66,.
   html .astra-hero .sc-txt, html .astra-hero .sc-txt.on, html .astra-hero .sc-gl, html .astra-hero .sc-ov{ transition:none; transform:none; }
 }
 </style>
+<style id="usan-cat-featured">
+/* 2026-12-31: 카테고리 탭(세계사·전쟁사·종교·문명·경제사) 전용 에디터 추천 슬림 카드 — 높이 180px(폰) · 190px(태블릿·PC) 고정
+   추천작 바꾸기: 아래 usan-cat-featured-js 의 CATEGORY_FEATURED 한 곳 */
+html section.cat-feat{
+  position:relative; box-sizing:border-box; width:100%; max-width:760px; height:180px; margin:14px auto 0; overflow:hidden; isolation:isolate; text-align:left;
+  border-radius:20px; border:1px solid rgba(244,201,93,.24); background:#0C1B31;
+  box-shadow:0 10px 22px rgba(14,30,54,.18), 0 2px 5px rgba(14,30,54,.10);
+}
+html section.cat-feat[hidden]{ display:none !important; }
+html section.cat-feat:not([hidden]) + .plainbar{ margin-top:16px; }
+html .cat-feat .cf-img{ position:absolute; z-index:0; top:0; right:0; bottom:40px; width:min(68%,430px); }  /* 버튼 줄 위까지만 → 그림의 핵심이 버튼에 가리지 않음 */
+html .cat-feat .cf-img img{ display:block; width:100%; height:100%; object-fit:cover; object-position:var(--cf-pos,50% 50%); border:0; }
+html .cat-feat .cf-img::after{
+  content:""; position:absolute; inset:0 0 -1px -1px;
+  background:linear-gradient(90deg,#0C1B31 0%,rgba(12,27,49,.70) 22%,rgba(12,27,49,.08) 52%,rgba(12,27,49,0) 100%),
+             linear-gradient(180deg,rgba(12,27,49,0) 50%,rgba(12,27,49,.42) 76%,rgba(12,27,49,.86) 93%,#0C1B31 100%);
+}
+html .cat-feat .cf-hit{ position:absolute; inset:0; z-index:2; display:block; -webkit-tap-highlight-color:transparent; }
+html .cat-feat .cf-chip{
+  position:absolute; top:12px; left:13px; z-index:3; pointer-events:none; display:inline-flex; align-items:center; gap:6px;
+  padding:5px 10px 5px 9px; border-radius:10px; border:1px solid rgba(244,201,93,.58); background:rgba(7,18,34,.66);
+  color:#F6D787; font-family:var(--sans); font-size:10.5px; font-weight:700; line-height:1.2; white-space:nowrap;
+}
+html .cat-feat .cf-chip i{ flex:0 0 auto; width:5px; height:5px; border-radius:50%; background:#F4C95D; box-shadow:0 0 0 2.5px rgba(244,201,93,.22); }
+html .cat-feat .cf-body{ position:absolute; left:16px; right:14px; bottom:13px; z-index:3; pointer-events:none; font-family:var(--sans); }
+html .cat-feat .cf-h, html .cat-feat .cf-k, html .cat-feat .cf-y{ margin:0; padding:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html .cat-feat .cf-h{ font-family:var(--sans); font-size:21px; font-weight:800; line-height:1.32; letter-spacing:-.025em; color:#FBF7EE; text-shadow:0 2px 10px rgba(4,10,20,.6); }
+html .cat-feat .cf-k{ margin-top:2px; font-size:13px; font-weight:600; line-height:1.45; letter-spacing:-.015em; color:rgba(240,245,252,.92); text-shadow:0 1px 8px rgba(4,10,20,.7); }
+html .cat-feat .cf-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+html .cat-feat .cf-y{ min-width:0; font-size:11.5px; font-weight:800; line-height:1.4; color:#EFD48C; }
+html .cat-feat .cf-open{
+  position:relative; pointer-events:auto; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box;
+  min-width:88px; height:36px; padding:0 18px; border-radius:11px; border:1px solid rgba(255,255,255,.30); background:#F4C95D; color:#132340;
+  font-size:13.5px; font-weight:900; line-height:1; letter-spacing:-.02em; text-decoration:none; white-space:nowrap;
+  box-shadow:0 6px 16px rgba(244,201,93,.20), inset 0 1px 0 rgba(255,255,255,.5); -webkit-tap-highlight-color:transparent;
+}
+html .cat-feat .cf-open::before{ content:""; position:absolute; inset:-5px; }  /* 손가락 누름 영역 46px */
+html .cat-feat .cf-open:hover, html .cat-feat .cf-open:active{ color:#132340; text-decoration:none; filter:brightness(1.05); }
+html .cat-feat .cf-open:focus-visible{ outline:2px solid #F4C95D; outline-offset:2px; }
+html[data-lang="ja"] .cat-feat .cf-h, html[data-lang="en"] .cat-feat .cf-h, html[data-lang^="zh"] .cat-feat .cf-h{ letter-spacing:-.01em; }
+html[data-lang="en"] .cat-feat .cf-k{ font-size:12.5px; }
+@media (max-width:374px){
+  html .cat-feat .cf-k{ font-size:12px; letter-spacing:-.03em; }
+  html[data-lang="en"] .cat-feat .cf-k{ font-size:11.5px; }
+}
+@media (min-width:640px){
+  html section.cat-feat{ height:190px; }
+  html .cat-feat .cf-chip{ top:15px; left:18px; font-size:11px; }
+  html .cat-feat .cf-body{ left:22px; right:20px; bottom:16px; }
+  html .cat-feat .cf-h{ font-size:25px; }
+  html .cat-feat .cf-k, html[data-lang="en"] .cat-feat .cf-k{ font-size:15px; }
+  html .cat-feat .cf-y{ font-size:12.5px; }
+  html .cat-feat .cf-open{ min-width:104px; }
+}
+@media (min-width:900px){ html body section.cat-feat{ max-width:100%; } }
+/* 아래 목록의 같은 작품: 썸네일 왼쪽 위에 작은 골드 '추천' 표시 */
+html body .card.acc.c34.is-cat-pick > .c34-thumb::before{
+  content:var(--cf-pick,"추천"); position:absolute; top:4px; left:4px; z-index:1; padding:2px 6px; border-radius:6px;
+  background:#F4C95D; color:#132340; font-family:var(--sans); font-size:9.5px; font-weight:900; line-height:1.3; letter-spacing:-.01em; white-space:nowrap;
+}
+</style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
 </head>
 <body>
@@ -5224,6 +5285,74 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
   </section>
 
 </main>
+
+<script id="usan-cat-featured-js">
+/* 2026-12-31: 카테고리 탭 전용 에디터 추천 슬림 카드
+   ── 추천작은 여기 한 곳만 바꾸면 된다: map = 목록 카드의 data-bm, pos = (선택) 썸네일에서 보여 줄 위치 "가로% 세로%"
+      · 해당 탭에 작품이 MIN_WORKS(2)편 이상일 때만 나온다 → 경제사는 지금 1편이라 숨김, 2편째 카드를 넣으면 저절로 나타난다
+      · 적은 작품이 그 탭에 없으면 목록 첫 작품을 대신 보여 준다
+      · 제목·한 줄 요약·연도는 전체 탭 히어로와 같은 글(usan-hero-show-js 의 M · yt-links.json)을 쓰고, 없으면 목록 카드 글을 쓴다 */
+(function(){
+  'use strict';
+  var CATEGORY_FEATURED = {
+    world:    { map:'roman-empire-map', pos:'50% 42%' },   /* 세계사 */
+    wars:     { map:'ww2-map',          pos:'50% 86%' },   /* 전쟁사 */
+    religion: { map:'bible-map',        pos:'50% 50%' },   /* 종교·문명 */
+    economy:  { map:'money-power-map',  pos:'50% 50%' }    /* 경제사 */
+  };
+  var MIN_WORKS = 2;
+
+  var D = document, W = window, LANGS = ['ko','en','ja','zh-TW','zh-CN'];
+  var UI = {
+    chip: ['에디터 추천','Editor’s Pick','編集者おすすめ','編輯推薦','编辑推荐'],
+    pick: ['추천','Pick','おすすめ','推薦','推荐'],
+    open: ['열기','Open','開く','開啟','打开']
+  };
+  function mk(tag, cls, up){ var e = D.createElement(tag); e.className = cls; if (up) up.appendChild(e); return e; }
+  function txt(c, q){ var e = c.querySelector(q); return e ? e.textContent.trim() : ''; }
+  function set(e, v){ if (e.textContent !== v) e.textContent = v; }
+
+  function build(sp){
+    var s = mk('section', 'cat-feat'), v = { el:s }, chip, body, row;
+    v.box = mk('div', 'cf-img', s); v.box.setAttribute('aria-hidden', 'true');
+    v.hit = mk('a', 'cf-hit', s); v.hit.tabIndex = -1; v.hit.setAttribute('aria-hidden', 'true'); v.hit.draggable = false;
+    chip = mk('span', 'cf-chip', s); mk('i', '', chip).setAttribute('aria-hidden', 'true'); v.chip = mk('span', '', chip);
+    body = mk('div', 'cf-body', s); v.h = mk('h2', 'cf-h', body); v.k = mk('p', 'cf-k', body);
+    row = mk('div', 'cf-row', body); v.y = mk('p', 'cf-y', row); v.open = mk('a', 'cf-open', row);
+    sp.insertBefore(s, sp.firstChild);
+    return v;
+  }
+  var view = {};
+  /* final=false: 화면 자리만 먼저 잡는다(글·사진은 히어로 스크립트가 준비되면 채움 → 화면 밀림 없음) */
+  function render(final){
+    var lang = D.documentElement.getAttribute('data-lang'), l = Math.max(0, LANGS.indexOf(lang));
+    Object.keys(CATEGORY_FEATURED).forEach(function(sub){
+      var sp = D.getElementById('subpanel-' + sub); if (!sp) return;
+      var cards = [].filter.call(sp.querySelectorAll('.card.acc.c34[data-bm]'), function(c){
+        var a = c.getAttribute('data-langs'); return !a || a.split(',').indexOf(LANGS[l]) >= 0;
+      });
+      var v = view[sub] || (view[sub] = build(sp)), cf = CATEGORY_FEATURED[sub], show = cards.length >= MIN_WORKS;
+      var c = cards.filter(function(x){ return x.getAttribute('data-bm') === cf.map; })[0], own = !!c;
+      c = c || cards[0];
+      v.el.hidden = !show;
+      [].forEach.call(sp.querySelectorAll('.card.is-cat-pick'), function(x){ if (!show || x !== c) x.classList.remove('is-cat-pick'); });
+      if (!show || !final) return;
+      var bm = c.getAttribute('data-bm'), t = (W.__heroCopy && W.__heroCopy(bm)) || {}, title = t.title || txt(c, 'h3'), im = c.querySelector('.c34-thumb img');
+      var href = t.href || c.getAttribute('data-href') || './' + bm + '.html', src = im ? im.getAttribute('src') : './assets/thumbs/' + bm + '.webp', p = v.box.firstChild;
+      set(v.chip, UI.chip[l]); set(v.h, title); set(v.k, t.hook || txt(c, '.sig')); set(v.y, t.year || txt(c, '.meta')); set(v.open, UI.open[l]);
+      v.el.setAttribute('aria-label', UI.chip[l]); v.open.setAttribute('aria-label', UI.open[l] + ' — ' + title);
+      v.hit.setAttribute('href', href); v.open.setAttribute('href', href);
+      v.el.style.setProperty('--cf-pos', (own && cf.pos) || '50% 50%');
+      if (!p){ p = new Image(); p.alt = ''; p.decoding = 'async'; p.loading = 'lazy'; p.draggable = false; v.box.appendChild(p); }
+      if (p.getAttribute('src') !== src) p.src = src;
+      c.classList.add('is-cat-pick'); c.style.setProperty('--cf-pick', '"' + UI.pick[l] + '"');
+    });
+  }
+  W.__catFeatured = function(){ render(true); };   /* 히어로 스크립트가 글 준비·언어 전환 때마다 부른다 */
+  render(false);
+  D.addEventListener('DOMContentLoaded', function(){ render(true); });
+})();
+</script>
 
 <!-- ══════════ 2026-12-29 Astra 리뉴얼 · 뮤지엄 딥네이비 푸터 (12px 라운드 스퀘어 통일 · 찐맛집/초대 문구 없음) ══════════ -->
 <footer class="trust" id="astraFooter" aria-label="자료 출처와 검수 정보">
@@ -11596,7 +11725,14 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     });
     start.lastElementChild.textContent = UI.open[l];
     mark();
+    if (W.__catFeatured) W.__catFeatured();
   }
+  /* 카테고리 탭 추천 카드(usan-cat-featured-js)가 같은 글을 쓰도록 공유 */
+  W.__heroCopy = function(bm){
+    if (!Object.prototype.hasOwnProperty.call(M, bm)) return null;
+    var s = { bm:bm, m:M[bm] };
+    return { title:say(s, 'titles'), hook:say(s, 'hooks'), year:s.m.y[li()], href:hrefOf(bm) };
+  };
   function mark(){
     var l = li(), s = S[cur], i, on, h = hrefOf(s.bm), v = hasVideo(s.bm), pre = !v && s.bm === 'exploration-map';
     for (i = 0; i < S.length; i++){
