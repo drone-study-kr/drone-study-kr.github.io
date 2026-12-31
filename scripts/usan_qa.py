@@ -1072,7 +1072,7 @@ def measure(f):
 
 def is_slot(rel):
     """완성본을 기다리는 0바이트 자리표시(설계상). STATUS.md 의 음성 슬롯 규칙"""
-    return bool(re.search(r'/(?:ko|en|ja|zh-tw|zh-cn)/(?:scene-01|narration|ch01)\.mp3$|^audio/narration/', rel))
+    return bool(re.search(r'/(?:ko|en|ja|zh-tw|zh-cn)/(?:scene-01|narration|ch01)\.mp3$|^audio/narration/|^audio/museum/[^/]+/(?:ko|en|ja|zh-TW|zh-CN)\.mp3$', rel))
 
 
 def check_audio(R, root, pages, store, base, scope, only):
