@@ -361,7 +361,7 @@ class Gemini:
                 m['style'] = u.get('style') or s.cfg['cast'][u['who']]['style']
             T.append({'type': 'text', 'text': u['say'] + (' <long pause>' if k < len(U) - 1 else ''), 'annotations': [m]})
         voice = lambda w: s.cfg['cast'][w]['voice']
-        sc = [{'voice': voice(who[0])}] if len(who) == 1 else {'mode': 'conversational', 'speakers': [{'speaker': w.title(), 'voice': voice(w)} for w in who]}
+        sc = [{'voice': voice(who[0])}] if len(who) == 1 else {'speakers': [{'speaker': w.title(), 'voice': voice(w)} for w in who]}
         return {'model': s.cfg['model'], 'input': [{'type': 'user_input', 'content': T}], 'response_format': {'type': 'audio'}, 'generation_config': {'speech_config': sc}}
 
     def call(s, body):
