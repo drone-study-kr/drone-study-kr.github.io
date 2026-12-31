@@ -46,6 +46,7 @@ EXEMPT = [
     ('E02', 'cosmic-zoom', '384×192', '달 표면 그림. 화면에서 수십 픽셀 이하라 큰 그림으로 바꿔도 차이가 없다'),
 ]
 NO_PLAY = {'museum/world-architecture-3d.html'}     # 재생이 없는 전시형 작품(설계상)
+NO_BOX = {'specials/stardust-3d.html'}              # 화면을 통째로 90도 돌리는 편이라 2×2 배치를 아직 맞추지 않았다
 CATS = ['링크', '실행', '넘침', '깜빡임', '화질', 'UX', '규격', '자막', '음성']
 
 # 기준값은 여기서만 바꾼다
@@ -81,12 +82,12 @@ SPEC = {
     'S05': ('재생 단추 있음(지도는 탐험 모드도)', r'재생 단추|재생이 없는'),
     'S06': ('가로 넘침 0', r'가로 (?:넘침|스크롤)'),
     'S07': ('내부 개발 수치 노출 0', r'내부 개발 수치'),
-    'S08': ('지도 9편 오른쪽 아래 2×2: 세로·가로 전체화면 / 범례 · 화면 잠금', r'^S08'),
-    'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
+    'S08': ('지도·명작관·스페셜 오른쪽 아래 2×2: 세로·가로 전체화면 / 범례 또는 패널 · 화면 잠금', r'^S08'),
     'T01': ('우주·천문·지질 규모는 풀 숫자, 그 밖은 자연스러운 표기(K·M·B 축약 금지)', r'^숫자 줄임|^천 단위'),
     'T02': ('5개국어 빈칸·언어 섞임(번체·간체 포함) 0', r'^빈칸|^언어 섞임'),
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
     'A02': ('낭독 MP3 48 kHz 모노 128 kbps · 타임코드 오차 0.1초 · 훅과 엔딩 잘림 0 · audioOffset 일치', r'^A02'),
+    'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
 }
 
 
@@ -416,6 +417,10 @@ PAGE_JS = r"""
   // 지도의 2×2(.usn-quad): 네 칸이 두 줄로 서고 화면 안에 있는지
   const q4 = [...document.querySelectorAll('.usn-quad button')].filter(box).map(e => ({ k: e.dataset.k, r: e.getBoundingClientRect() }));
   out.quad = q4.map(q => q.k).join() === 'port,wide,up,lock' && Math.abs(q4[0].r.top - q4[1].r.top) < 2 && Math.abs(q4[2].r.top - q4[3].r.top) < 2 && q4[2].r.top > q4[0].r.top + 20 && q4[1].r.right <= W && q4[3].r.bottom <= innerHeight;
+  // 명작관·스페셜의 2×2(assets/usannote-hud.js). 5초 뒤 옅어져도 자리는 그대로라 칸의 위치로 본다
+  const mh = document.querySelector('#museum-hud'), wb = mh && mh.shadowRoot ? mh.shadowRoot.querySelector('.m') : document.querySelector('#usnHud');
+  const w4 = wb ? [...wb.querySelectorAll('button')].filter(box).map(e => ({ k: e.dataset.k, r: e.getBoundingClientRect() })) : [];
+  out.wquad = w4.map(q => q.k).join() === 'port,land,panel,lock' && Math.abs(w4[0].r.top - w4[1].r.top) < 2 && Math.abs(w4[2].r.top - w4[3].r.top) < 2 && w4[2].r.top > w4[0].r.top + 20 && w4[0].r.left > W * .4 && w4[1].r.right <= W && w4[3].r.bottom <= innerHeight;
   out.select = [...document.querySelectorAll('select')].filter(vis).map(name);
   // 구형 마크: 옛 우산 지붕(M14 38c… · M32 20c…)을 노랗게 채운 SVG. 공용 서명(.usn-wm)은 도형이 다르다
   out.oldmark = [...document.querySelectorAll('svg path')].filter(e => /^M(14 38c0-10 8-18|32 20c10 0 18 8)/.test(e.getAttribute('d') || '')).filter(e => { const c = (getComputedStyle(e).fill.match(/[\d.]+/g) || []).map(Number); return c.length >= 3 && (c[3] ?? 1) > .1 && c[0] > 190 && c[1] > 140 && c[2] < 150 && c[0] - c[2] > 70; })
@@ -709,10 +714,11 @@ def judge_page(R, pg, S):
     miss = [(v, x) for v, x in views if not x['d'][key]]
     R.add('UX', YEL if miss else GRN, tag, '우측 상단 %s 없음: %s' % (what, ', '.join(lab[v] for v, _ in miss)) if miss else '우측 상단 %s 있음' % what,
           '' if miss else ' · '.join(views[0][1]['d'][key]), shot=(miss[0][1] if miss else views[0][1])['shot'])
-    if pg['kind'] == 'map':
-        noq = [lab[v] for v, x in views if not x['d']['quad']]
+    if pg['kind'] != 'main' and pg['path'] not in NO_BOX:
+        key = 'quad' if pg['kind'] == 'map' else 'wquad'
+        noq = [lab[v] for v, x in views if not x['d'][key]]
         if noq:
-            R.add('규격', RED, tag, 'S08 오른쪽 아래 2×2 없음: ' + ', '.join(noq), '세로 전체화면 · 가로 전체화면 / 범례 · 화면 잠금(assets/shell/usn-shell.js)', shot=views[0][1]['shot'])
+            R.add('규격', RED, tag, 'S08 오른쪽 아래 2×2 없음: ' + ', '.join(noq), '세로 전체화면 · 가로 전체화면 / 범례 또는 패널 · 화면 잠금(assets/shell/usn-shell.js · assets/usannote-hud.js)', shot=views[0][1]['shot'])
     old = list(dict.fromkeys(o for _, x in views for o in x['d']['oldmark']))
     if old:
         R.add('규격', RED, tag, 'H04 구형 노란 채움 우산 %d곳' % len(old), '우산 마크는 공용 파일의 새 모양만 씁니다.', old, shot=views[0][1]['shot'])
@@ -1696,7 +1702,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
     want = {'404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
-            '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S08': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음',
+            '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 1곳', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 180px', 'M04': r'\[M04\].*설정값 20초',
