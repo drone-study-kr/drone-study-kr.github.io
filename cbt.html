@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<script src="assets/shell/usn-head.js?v=1.4"></script>
+<script src="assets/shell/usn-head.js?v=1.5"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -62,6 +62,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  :is(a,button,input,summary,[tabindex]):focus-visible{outline:3px solid #2563eb;outline-offset:2px}
   body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}  /* 가로 화면의 노치 */
   html{-webkit-text-size-adjust:100%; -webkit-print-color-adjust:exact; print-color-adjust:exact}
   body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
@@ -1284,7 +1285,7 @@ function setCardHTML(k){
     barW = 0; barCls = '';
     progText = '40문항 · 50분 · 70점 합격' + (s.best != null ? ' · 최고 ' + fmtScore(s.best) + '점' : '');
   }
-  return '<button class="setcard" data-act="openSet" data-set="' + k + '" aria-label="' + k + '회차 응시하기">' +
+  return '<button class="setcard" data-act="openSet" data-set="' + k + '" title="' + k + '회차 응시하기">' +
     '<div class="setcard-top">' +
       '<div class="setbadge">' + k + '</div>' +
       '<div class="setinfo"><div class="settitle">' + esc(meta.title) + '</div><div class="setdesc">' + esc(meta.desc) + '</div></div>' +
@@ -1310,7 +1311,7 @@ function renderHome(){
       '<div class="dday-col"><div class="dday"><b>' + dd.label + '</b><span>' + dd.sub + '</span></div>' +
       '<button class="ddayset" data-act="openSettings" aria-label="시험일·목표 점수 설정">⚙ 설정</button></div>' +
     '</div>' +
-    '<button class="hero-goal' + (goal.cat === 'final' ? ' final' : '') + '" data-act="nav" data-nav="progress" aria-label="오늘의 권장 진도 — 진도 플래너 열기"><b>' + dd.label + '</b><span>' + esc(goal.text) + '</span><i>›</i></button>' +
+    '<button class="hero-goal' + (goal.cat === 'final' ? ' final' : '') + '" data-act="nav" data-nav="progress" title="진도 플래너 열기"><b>' + dd.label + '</b><span>' + esc(goal.text) + '</span><i>›</i></button>' +
     '<div class="hero-chips"><span class="hchip">1~2회차 핵심 1회전</span><span class="hchip">3~4회차 함정 변형</span><span class="hchip">5회차 실전 파이널</span></div>' +
   '</section>' +
   '<section class="tiles" aria-label="학습 현황">' +

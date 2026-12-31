@@ -5493,7 +5493,7 @@ html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
       <div class="ft-row">
         <div class="ft-acts" role="group" aria-label="이 페이지 도구">
           <button type="button" class="ft-act" id="pwaBtn" aria-label="홈 화면에 추가"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.6" y="2.4" width="10.8" height="19.2" rx="2.6"/><path d="M7.6 18.5h2.8"/><path d="M17.9 13.6v5.6M15.1 16.4h5.6"/></svg><span id="pwaBtnTxt" hidden style="display:none">홈 화면에 추가</span><span class="ft-act-lbl" id="ftAddLbl">추가</span></button>
-          <button type="button" class="ft-act" id="shareBtn" aria-label="이 페이지 공유하기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.6 13.15 15.4 17.35M15.4 6.65 8.6 10.85"/></svg><span class="ft-act-lbl" id="ftShareLbl">공유</span></button>
+          <button type="button" class="ft-act" id="shareBtn" aria-label="이 페이지 공유"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.6 13.15 15.4 17.35M15.4 6.65 8.6 10.85"/></svg><span class="ft-act-lbl" id="ftShareLbl">공유</span></button>
         </div>
         <span class="ft-div" aria-hidden="true"></span>
         <div class="ft-sns" role="group" aria-label="우산노트 공식 소셜 미디어">
@@ -6202,7 +6202,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     'zh-CN': { toTop:'返回顶部', snsGrp:'Usan Note 官方社交媒体', snsYt:'Usan Note 官方 YouTube（在新窗口打开）', snsIg:'Usan Note 官方 Instagram（在新窗口打开）', snsTh:'Usan Note 官方 Threads（在新窗口打开）', snsX:'Usan Note 官方 X（在新窗口打开）', usanNote:'「Usan（우산）」是韩语的“伞”——象征在信息洪流中为你守护时间的伞。', tm:'商标申请 第40-2026-0288067号' }
   };
   var SHARE_UI = {
-    ko: { btn:'공유하기', aria:'이 페이지 공유하기', copied:'링크가 복사됐어요', copyFail:'주소창의 링크를 복사해 주세요' },
+    ko: { btn:'공유하기', aria:'이 페이지 공유', copied:'링크가 복사됐어요', copyFail:'주소창의 링크를 복사해 주세요' },
     en: { btn:'Share', aria:'Share this page', copied:'Link copied', copyFail:'Copy the link from the address bar' },
     ja: { btn:'共有', aria:'このページを共有', copied:'リンクをコピーしました', copyFail:'アドレスバーのリンクをコピーしてください' },
     'zh-TW': { btn:'分享', aria:'分享此頁面', copied:'已複製連結', copyFail:'請從網址列複製連結' },
@@ -9215,6 +9215,11 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
     draw();
   })();
+  /* ── ⌨ Esc: 열린 창이 없으면 펼친 ⚙ 를 접는다(다른 쪽은 assets/shell/usn-head.js 가 맡는다) ── */
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('.uwb-pop:not([hidden]),dialog[open],.usn-menu,.usn-set,#langPop:not([hidden]),#themePop:not([hidden])')) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.usn-morph'), function(b){ var g = b.usnGear; if (g && g.state() === 'open') g.fold(); });
+  });
   /* ── ↑ 맨 위로 (2026-12-27): smooth 스크롤 · prefers-reduced-motion이면 즉시 이동 ── */
   var toTopBtn = document.getElementById('toTopBtn');
   if (toTopBtn) toTopBtn.addEventListener('click', function(){
