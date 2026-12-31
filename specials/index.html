@@ -2,6 +2,7 @@
 <html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="../assets/shell/usn-head.js?v=1.0"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>3D 스페셜 — 우산노트</title>
 <meta name="description" content="적벽대전 야간 리플레이와 신곡, 서유기, 해저 2만 리 수면 여행. 우산노트의 3D 스페셜 네 편을 5개 국어로 봅니다.">
@@ -62,8 +63,8 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .top{display:flex;align-items:center;justify-content:space-between;padding:max(8px,env(safe-area-inset-top)) var(--pad) 0}
 .home{display:flex;align-items:center;gap:10px;min-height:44px;font:400 17px/1 var(--title)}
 .home img{width:28px;height:28px;display:block}
-select{appearance:none;-webkit-appearance:none;height:44px;padding:0 24px 0 10px;margin-right:-4px;border:0;border-radius:0;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b9c4d4' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 4px center/11px}
-select option{background:var(--wall);color:var(--ink)}
+usn-select{appearance:none;-webkit-appearance:none;height:44px;padding:0 24px 0 10px;margin-right:-4px;border:0;border-radius:0;color:var(--ink);font:inherit;font-size:15px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23b9c4d4' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 4px center/11px}
+usn-select option{background:var(--wall);color:var(--ink)}
 .intro{padding:20px var(--pad) 24px}
 h1{font:400 38px/1.2 var(--title)}
 .intro p{margin-top:8px;color:var(--soft);max-width:44em;text-wrap:pretty}
@@ -77,7 +78,7 @@ ul{list-style:none}
 .k{margin-top:5px;color:var(--gold);font-size:15px}
 .d{margin-top:7px;color:var(--soft);font-size:15.5px;text-wrap:pretty;max-width:40em}
 .note{margin-top:auto;padding:16px var(--pad) max(22px,env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--soft);font-size:14.5px}
-a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+a:focus-visible,usn-select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .w:focus-visible{outline-offset:-2px}
 @media(min-width:560px) and (max-width:899px){ul{display:grid;grid-template-columns:1fr 1fr}}
 @media(min-width:900px){
@@ -95,10 +96,10 @@ a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offse
 @media(hover:hover){.w:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--gold)}}
 </style>
 <link rel="stylesheet" href="../assets/usannote-wordbook.css?v=2">
-</head>
+<style>usn-select#lang{background-image:none;padding-right:4px}</style></head>
 <body>
 <header class="top"><a class="home" id="home" href="../"><img src="../icons/favicon-bv6.svg" width="28" height="28" alt=""><span id="homeT">우산노트</span></a>
-<select id="lang" aria-label="언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-TW" lang="zh-Hant">繁體中文</option><option value="zh-CN" lang="zh-Hans">简体中文</option></select></header>
+<usn-select id="lang" aria-label="언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-TW" lang="zh-Hant">繁體中文</option><option value="zh-CN" lang="zh-Hans">简体中文</option></usn-select></header>
 <main>
 <div class="intro"><h1 id="h">3D 스페셜</h1><p id="lead">적벽의 밤 전투 한 편과, 잠들기 전에 보는 고전 여행 세 편입니다.</p></div>
 <ul>
@@ -107,11 +108,11 @@ a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offse
     <span class="cap"><strong>적벽대전</strong><span class="k">3D 야간 리플레이, 2분 30초</span><span class="d">서기 208년 장강의 밤. 대치에서 퇴각까지 여섯 단계를, 정사와 소설을 견주며 봅니다.</span></span>
   </a></li>
   <li><a class="w" data-i="1" href="./divine-comedy-3d.html">
-    <picture><source media="(min-width:900px)" type="image/webp" srcset="./img/comedy-card-960.webp?v=20261231-1604 960w, ./img/comedy-card.webp?v=20261231-1604 1920w" sizes="clamp(605px, calc(177.8vh - 740px), 1280px)" width="1920" height="1080"><source type="image/webp" srcset="./img/comedy-hero-960.webp?v=20261231-1604 960w, ./img/comedy-hero.webp?v=20261231-1604 1920w" sizes="(min-width:560px) 50vw, 100vw" width="1920" height="1080"><img src="./img/comedy-hero.jpg?v=20261231-1604" width="1920" height="1080" alt="" decoding="async" loading="lazy"></picture>
+    <picture><source media="(min-width:900px)" type="image/webp" srcset="./img/comedy-card-960.webp?v=20261231-1612 960w, ./img/comedy-card.webp?v=20261231-1612 1920w" sizes="clamp(605px, calc(177.8vh - 740px), 1280px)" width="1920" height="1080"><source type="image/webp" srcset="./img/comedy-hero-960.webp?v=20261231-1612 960w, ./img/comedy-hero.webp?v=20261231-1612 1920w" sizes="(min-width:560px) 50vw, 100vw" width="1920" height="1080"><img src="./img/comedy-hero.jpg?v=20261231-1612" width="1920" height="1080" alt="" decoding="async" loading="lazy"></picture>
     <span class="cap"><strong>단테 신곡</strong><span class="k">3D 수면 여행, 43분 55초</span><span class="d">어두운 숲에서 지옥과 연옥산을 지나 천국의 흰 장미까지 천천히 올라갑니다.</span></span>
   </a></li>
   <li><a class="w" data-i="2" href="./journey-to-the-west-3d.html">
-    <picture><source media="(min-width:900px)" type="image/webp" srcset="./img/xiyouji-card-960.webp?v=20261231-1604 960w, ./img/xiyouji-card.webp?v=20261231-1604 1920w" sizes="clamp(605px, calc(177.8vh - 740px), 1280px)" width="1920" height="1080"><source type="image/webp" srcset="./img/xiyouji-hero-960.webp?v=20261231-1604 960w, ./img/xiyouji-hero.webp?v=20261231-1604 1920w" sizes="(min-width:560px) 50vw, 100vw" width="1920" height="1080"><img src="./img/xiyouji-hero.jpg?v=20261231-1604" width="1920" height="1080" alt="" decoding="async" loading="lazy"></picture>
+    <picture><source media="(min-width:900px)" type="image/webp" srcset="./img/xiyouji-card-960.webp?v=20261231-1612 960w, ./img/xiyouji-card.webp?v=20261231-1612 1920w" sizes="clamp(605px, calc(177.8vh - 740px), 1280px)" width="1920" height="1080"><source type="image/webp" srcset="./img/xiyouji-hero-960.webp?v=20261231-1612 960w, ./img/xiyouji-hero.webp?v=20261231-1612 1920w" sizes="(min-width:560px) 50vw, 100vw" width="1920" height="1080"><img src="./img/xiyouji-hero.jpg?v=20261231-1612" width="1920" height="1080" alt="" decoding="async" loading="lazy"></picture>
     <span class="cap"><strong>서유기</strong><span class="k">3D 수면 여행, 19분 40초</span><span class="d">등불 하나를 따라 장안에서 영취산까지 여덟 곳을 지납니다.</span></span>
   </a></li>
   <li><a class="w" data-i="3" href="./20000-leagues-3d.html">

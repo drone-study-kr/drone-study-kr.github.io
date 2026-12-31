@@ -1,6 +1,6 @@
-/*! usannote-quiz-share.js v1.0.1 (2026-12-31) — 지도 끝 3문제 퀴즈 · 점수 공유 이미지 · 다음 지도 연결
+/*! usannote-quiz-share.js v1.0.2 (2026-12-31) — 지도 끝 3문제 퀴즈 · 점수 공유 이미지 · 다음 지도 연결
    붙이는 법: 지도 html 의 </body> 바로 앞에 한 줄
-     <script src="assets/usannote-quiz-share.js?v=1.0.1" defer></script>
+     <script src="assets/usannote-quiz-share.js?v=1.0.2" defer></script>
    지도 코드는 고치지 않는다. window.ROME · window.USAN_DGATE · #docentAudio 를 읽기만 한다.
    바깥 서버 호출 0. 점 지구본의 해안선 자료: Natural Earth(공개 도메인) */
 (function (w, d) {
@@ -94,7 +94,13 @@ function pageSlug() { var p = location.pathname.split('/').pop().replace(/\.html
 function mapUrl(slug) { return new URL(slug + '.html', OPT.mapBase || location.href.split(/[?#]/)[0]).href; }
 function thumbUrl(slug) { var m = mapOf(slug); if (m && m.thumb) return m.thumb; return (OPT.thumbs && OPT.thumbs !== '0') ? OPT.thumbs.replace('{slug}', slug) : new URL('assets/thumbs/' + slug + '.webp', OPT.mapBase || location.href.split(/[?#]/)[0]).href; }
 /* 공유 주소는 언제나 공개 주소. 어느 버튼에서 왔는지 ref 로만 남긴다 */
-function shareUrl(ch) { return (OPT.shareBase || 'https://usannote.com/') + S.slug + '.html?ref=quiz-' + ch; }
+function shareUrl(ch) {
+  var q = '', p = w.USN_LINK && S.slug === pageSlug() ? w.USN_LINK.params() : {}; p.lang = lang();   /* 지금 보던 해 · 언어로 열린다 */
+  ['year', 'scene', 'lang'].forEach(function (k) { if (p[k]) q += k + '=' + enc(p[k]) + '&'; });
+  return (OPT.shareBase || 'https://usannote.com/') + S.slug + '.html?' + q + 'ref=quiz-' + ch;
+}
+/* 공유 버튼을 누른 순간을 알린다(실제로 공유를 마쳤을 때의 'share' 와 따로) */
+function tap(ch, fn) { return function () { emit('share_tap', { channel: ch }); fn(); }; }
 
 /* ───────── 상태 ───────── */
 var S = { slug: '', lang: '', view: '', i: 0, set: [], hits: [], picked: -1, reason: '', shape: '', blob: null, imgUrl: '', job: 0 };
@@ -181,6 +187,7 @@ var CSS = [
 '@container wrap (max-width:559px){.box,.box.res{width:100%;max-height:calc(100% - 28px);border-radius:16px 16px 0 0;border-left:0;border-right:0;border-bottom:0;align-self:flex-end}.top{padding:14px 8px 0 20px}.body{padding:8px 20px calc(20px + env(safe-area-inset-bottom,0px))}.go .pri{width:100%}.shot.tall{height:360px}}',
 /* 가로 휴대폰: 문제와 보기를 좌우로 */
 '@container wrap (max-height:480px) and (min-width:560px){.box{width:min(860px,calc(100% - 24px));max-height:calc(100% - 16px)}.top{padding:6px 8px 0 20px}.ttl p{display:none}.ttl h2{font-size:17px}.body{padding:2px 20px 14px}.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"l r" "f r";grid-template-rows:auto 1fr;column-gap:24px;align-items:start}.l{grid-area:l}.r{grid-area:r}.f{grid-area:f}.route{height:40px;margin:0 0 4px}.ask{font-size:19px;margin:0}.opts{gap:7px}.opt{min-height:44px;padding:7px 14px;font-size:16px}.why{margin-top:8px}.why p{font-size:14.5px;line-height:1.5}.go{margin-top:8px;justify-content:flex-start}.go .pri{min-height:44px}.shot.tall{height:300px}}',
+'@container wrap (max-height:480px) and (min-width:560px){.box{width:min(620px,calc(100% - 24px));max-width:620px}.top{padding:4px 6px 0 16px}.ttl h2{font-size:15px}.body{padding:0 16px 12px}.quiz{display:block}.route{height:26px;margin:0 0 2px}.ask{font-size:16px;line-height:1.4;margin:0 0 8px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}.opt{min-height:44px;padding:6px 12px;font-size:14.5px;line-height:1.3}.why{margin-top:7px}.why p{font-size:13.5px;line-height:1.45}.go{margin-top:7px;justify-content:flex-end}}',
 '@media (prefers-reduced-motion:reduce){.wrap,.box,.toast,.opt{transition:none}.box{transform:none}}'
 ].join('\n');
 
@@ -289,12 +296,12 @@ function drawResult() {
   ['wide', 'tall'].forEach(function (k) { var b = btn('', t(k), function () { if (S.shape !== k) { S.shape = k; draw(); } }); b.setAttribute('aria-pressed', S.shape === k ? 'true' : 'false'); seg.appendChild(b); });
   bar.appendChild(seg); A.appendChild(bar);
   var g = el('div', 'acts'), files = canFiles();
-  if (files) g.appendChild(btn('act pri', t('send'), function () { shareSheet('sheet'); }));
-  g.appendChild(btn('act', t('kakao'), kakao));
-  g.appendChild(btn('act', 'Threads', function () { popup('threads', 'https://www.threads.com/intent/post?text=' + enc(shareText()) + '&url=' + enc(shareUrl('threads'))); }));
-  g.appendChild(btn('act', 'X', function () { popup('x', 'https://x.com/intent/tweet?text=' + enc(shareText()) + '&url=' + enc(shareUrl('x'))); }));
-  g.appendChild(btn('act half', t('save'), save));
-  g.appendChild(btn('act half', t('copy'), function () { copy(shareUrl('link'), t('copied'), 'link'); }));
+  if (files) g.appendChild(btn('act pri', t('send'), tap('sheet', function () { shareSheet('sheet'); })));
+  g.appendChild(btn('act', t('kakao'), tap('kakao', kakao)));
+  g.appendChild(btn('act', 'Threads', tap('threads', function () { popup('threads', 'https://www.threads.com/intent/post?text=' + enc(shareText()) + '&url=' + enc(shareUrl('threads'))); })));
+  g.appendChild(btn('act', 'X', tap('x', function () { popup('x', 'https://x.com/intent/tweet?text=' + enc(shareText()) + '&url=' + enc(shareUrl('x'))); })));
+  g.appendChild(btn('act half', t('save'), tap('save', save)));
+  g.appendChild(btn('act half', t('copy'), tap('link', function () { copy(shareUrl('link'), t('copied'), 'link'); })));
   A.appendChild(g);
   if (touch()) A.appendChild(el('p', 'hint', t('hold')));
   /* 오른쪽: 다음 지도 */
@@ -444,7 +451,8 @@ var W = { prev: null, seen: {}, used: false, wait: 0, down: false, idle: Date.no
 function R() { return w.ROME && w.ROME.cur && w.ROME.seq ? w.ROME : null; }
 function lastScene() { var s = R().seq(); return s[s.length - 1]; }
 function gate() { try { var g = w.USAN_DGATE; return g && g.state ? g.state() : null; } catch (e) { return null; } }
-function hit(reason) { if (W.used || W.wait || host) return; W.reason = reason; W.wait = Date.now() + (+OPT.delay || 1600); }
+function off() { try { return localStorage.getItem('usannote_quiz_off_v1:' + S.slug) === '1'; } catch (e) { return false; } }
+function hit(reason) { if (W.used || W.wait || host || off()) return; W.reason = reason; W.wait = Date.now() + (+OPT.delay || 1600); }
 function tick() {
   var r = R(); if (!r || W.used) return;
   var cur = r.cur(), g = gate(), p = W.prev, now = Date.now(), voice = d.getElementById('docentAudio');
@@ -454,6 +462,7 @@ function tick() {
   if (!W.wait) return;
   /* 기다리는 사이 다시 재생하거나 다른 장면으로 가면 띄우지 않는다 */
   if (g && g.playing || voice && !voice.paused && !voice.ended || cur !== lastScene()) { W.wait = 0; return; }
+  if (off()) { W.wait = 0; return; }
   if (now < W.wait || W.down || d.hidden) return;
   W.used = true; W.wait = 0; keep(S.slug, function (m) { m.seen = 1; m.at = now; }); open({ reason: W.reason });
 }
@@ -481,7 +490,7 @@ function fromBank(bank, slug, more) {
 
 /* ───────── 시작 ───────── */
 S.slug = pageSlug();
-w.USANQuiz = { version: '1.0.1', open: open, close: function () { close('api'); }, isOpen: function () { return !!host; }, register: register, fromBank: fromBank, picks: picks, drawGlobe: globe, render: function (o) { S.lang = o.lang ? norm(o.lang) : S.lang; return render(o); }, data: function () { return DATA; }, reset: function () { try { localStorage.removeItem(STORE); } catch (e) {} },
+w.USANQuiz = { version: '1.0.2', open: open, close: function () { close('api'); }, isOpen: function () { return !!host; }, register: register, fromBank: fromBank, picks: picks, drawGlobe: globe, render: function (o) { S.lang = o.lang ? norm(o.lang) : S.lang; return render(o); }, data: function () { return DATA; }, reset: function () { try { localStorage.removeItem(STORE); } catch (e) {} },
   setMap: function (slug) { if (!mapOf(slug)) return false; S.slug = slug; W.used = false; W.wait = 0; W.prev = null; W.seen = {}; return true; },
   state: function () { return { map: S.slug, view: host ? S.view : '', i: S.i, hits: S.hits.slice(), reason: S.reason, used: W.used, image: S.blob ? S.blob.size : 0 }; } };
 new MutationObserver(function () { if (host) draw(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });

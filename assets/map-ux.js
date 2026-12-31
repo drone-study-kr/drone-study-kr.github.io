@@ -249,7 +249,7 @@ function poke(){
   if (downCount > 0 || idleHold) return;
   armIdle();
 }
-function onAct(){ poke(); }
+function onAct(ev){ if (ev && (ev.isTrusted === false || ev.type === "scroll")) return; /* 자동 재생이 누른 장면 이동은 막대를 띄우지 않는다 */ poke(); }
 ['pointerdown','pointerup','mousedown','touchstart','touchend','click','keydown','wheel','scroll'].forEach(function(t){
   doc.addEventListener(t, onAct, { capture: true, passive: true });
 });

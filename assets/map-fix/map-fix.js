@@ -23,26 +23,18 @@ function safe(f){ try{ f(); }catch(e){ if(window.console) console.warn('[map-fix
 /* ═ ① 연출 품질 ═  지도 위에는 두지 않는다. 상단은 [▶|🧭|📖|🌐|⚙] 하나이고, 고르는 자리는 ⚙ 설정의 한 줄이다 (2026-12-31, 9편 공용)
    다른 장면·다른 지도도 USAN_FX.add({scene, get, set, words}) 한 번이면 같은 줄에 나온다 */
 var fx={list:[],el:null};
-window.USAN_FX={ add:function(o){ fx.list=fx.list.filter(function(x){ return x.scene!==o.scene; }); fx.list.push(o); fxSync(); }, sync:function(){ fxSync(); } };
+window.USAN_FX={ add:function(o){ fx.list=fx.list.filter(function(x){ return x.scene!==o.scene; }); fx.list.push(o); fxSync(); }, sync:function(){ fxSync(); }, now:function(){ return fxNow(); } };
 function fxNow(){ if(has('pv60')) return null; var c=cur(); return fx.list.filter(function(o){ return o.scene===c; })[0]||null; }
-function fxBuild(set){ var d=doc.createElement('div'); d.id='fxRow'; d.className='hyb-row col'; d.innerHTML='<span id="fxRowL"></span><div class="hyb-seg hyb-fill" role="radiogroup" aria-labelledby="fxRowL"><button type="button" role="radio" data-q="std"></button><button type="button" role="radio" data-q="full"></button></div><small hidden></small>';
-  function pick(q){ var o=fxNow(); if(o) o.set(q); fxSync(); }
-  d.addEventListener('click',function(e){ var b=e.target.closest('[data-q]'); if(b) pick(b.getAttribute('data-q')); });
-  d.addEventListener('keydown',function(e){ if(!/^Arrow/.test(e.key)) return; e.preventDefault(); e.stopPropagation(); var o=fxNow(); if(!o) return; pick(o.get()==='full'?'std':'full'); var f=$('[aria-checked="true"]',d); if(f) f.focus(); });
-  return fx.el=d; }
-function fxSync(){ var o=fxNow(), set=$('.hyb-set-b'); if(!set||(!o&&!fx.el)) return; var d=fx.el||fxBuild(set);
-  /* 감상·탐험은 '그래픽 품질' 설명 바로 아래, 학습은 설정 맨 위 */
-  var note=$('#mvSet > .mv-note',set); if(note?note.nextSibling!==d:!set.contains(d)){ if(note) note.parentNode.insertBefore(d,note.nextSibling); else set.insertBefore(d,set.firstChild); }
-  if(d.hidden!==!o) d.hidden=!o; if(!o) return;
-  var w=o.words(), q=o.get(), l=$('span',d), t=w.q||T('q'), n=$('small',d), ex=has('mv-explore'); if(l.textContent!==t) l.textContent=t;
-  $$('button',d).forEach(function(b){ var k=b.getAttribute('data-q'), on=k===q, v=on?'true':'false'; if(b.textContent!==w[k]) b.textContent=w[k]; if(b.getAttribute('aria-checked')!==v) b.setAttribute('aria-checked',v); b.tabIndex=on?0:-1; });
-  if(n.hidden!==!ex) n.hidden=!ex; if(ex&&n.textContent!==T('later')) n.textContent=T('later'); }
+function fxSync(){ var o=fxNow(); root.classList.toggle('fx-on',!!o); if(window.USHELL&&USHELL.fx) USHELL.fx(); }
 
-/* ═ ⑩ 출처 표시 ═  지도를 확대하면 화면이 모두 대륙이라 지도 안에는 겹치지 않는 자리가 없다. 재생 바의 오른쪽 빈 띠로 옮긴다
-   재생 바에 빈 띠가 없는 화면(학습 · 낮은 가로 화면 · 전체화면)은 지도 오른쪽 끝에 불투명한 이름표로 붙인다. 모양은 map-fix.css ⑩ */
-var wmEl=null; function wmPlace(){ var box=$('#mapbox'), dock=doc.getElementById('dock'); wmEl=wmEl||$('#mapbox .wm'); if(!wmEl||!box) return;
-  var bar=!!dock&&has('mv2')&&!has('ux-fs')&&(has('mv-watch')||has('mv-explore'))&&(has('mv-port')||has('mv-wide'))&&!has('pv60'), to=bar?dock:box, at=bar?'dock':'map';
-  if(wmEl.parentNode!==to) to.appendChild(wmEl); if(wmEl.getAttribute('data-at')!==at) wmEl.setAttribute('data-at',at); }
+/* ═ ⑩ 출처 표시 ═  감상·탐험에서는 하단 재생 바와 떼어, 지도 오른쪽 끝의 [자동 카메라 ON] 바로 아래·자막 바로 위에 둔다 (2026-12-31)
+   data-at="cam" = 감상·탐험 · "map" = 학습과 60초 미리보기. 전체화면은 #fsWm 이 같은 자리를 맡는다. 자리는 map-fix.css ⑩
+   경계 자료 출처(.wm-src, CC BY 4.0)는 별개 표시라 감상·탐험에서는 떼어 내 하단 바에 남긴다. 낮은 가로 화면은 하단 바에 빈 띠가 없어 지도 오른쪽에 둔다 */
+var wmEl=null, srcEl=null; function wmPlace(){ var box=$('#mapbox'), dock=doc.getElementById('dock'); wmEl=wmEl||$('#mapbox .wm'); if(!wmEl||!box) return; srcEl=srcEl||$('.wm-src',wmEl);
+  var cam=has('mv2')&&!has('ux-fs')&&(has('mv-watch')||has('mv-explore'))&&!has('pv60'), at=cam?'cam':'map';
+  if(wmEl.getAttribute('data-at')!==at) wmEl.setAttribute('data-at',at); if(!srcEl) return;
+  var bar=cam&&!!dock&&(has('mv-port')||has('mv-wide')), to=!cam?wmEl:bar?dock:box, sa=!cam?'wm':bar?'dock':'cam';
+  if(srcEl.parentNode!==to) to.appendChild(srcEl); if(srcEl.getAttribute('data-at')!==sa){ srcEl.setAttribute('data-at',sa); srcEl.setAttribute('aria-hidden','true'); } }
 
 /* ═ ② 하단 4색 바 ═  장면마다 같은 너비의 한 칸(1/8). 칸 안은 그 장면의 재생 위치다.
    1453 은 SIEGE1453, 2~8장면은 USAN_DGATE(discovery-gate.js)가 재생을 맡고, 여기서는 하나의 시간축으로 이어 준다 */
