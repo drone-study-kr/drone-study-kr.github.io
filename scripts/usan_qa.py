@@ -1090,7 +1090,7 @@ def measure(f):
 def is_slot(rel, root):
     """완성본을 기다리는 0바이트 자리표시(설계상). 언어 폴더 전체가 비었거나, 파일 이름이 언어인 칸.
     같은 언어 폴더에 완성본이 섞여 있으면 빠뜨린 파일이므로 자리표시가 아니다."""
-    L = r'(?:ko|en|ja|zh-tw|zh-cn)'
+    L = r'(?i:ko|en|ja|zh-tw|zh-cn)'
     if re.search(r'^audio/narration/|/' + L + r'\.mp3$', rel):
         return True
     return bool(re.search('/' + L + r'/[^/]+\.mp3$', rel)) and not any(os.path.getsize(f) for f in glob.glob(os.path.join(root, os.path.dirname(rel), '*.mp3')))
@@ -1114,7 +1114,7 @@ def check_audio(R, root, pages, store, base, scope, only):
     if set(zero) - set(slots):
         R.add('음성', RED, '사이트 전체', '0바이트 MP3 %d개' % (len(zero) - len(slots)), '재생해도 소리가 나지 않습니다.', sorted(set(zero) - set(slots)))
     if slots:
-        by = Counter(re.sub(r'/(?:ko|en|ja|zh-tw|zh-cn)(?:/[^/]+|\.mp3)$', '', f) if '/narration/' not in f else 'audio/narration' for f in slots)
+        by = Counter(re.sub(r'(?i)/(?:ko|en|ja|zh-tw|zh-cn)(?:/[^/]+|\.mp3)$', '', f) if '/narration/' not in f else 'audio/narration' for f in slots)
         R.add('음성', YEL, '사이트 전체', '음성 준비 중 자리표시 %d개' % len(slots), '고장이 아니라 완성 MP3를 기다리는 빈 파일입니다. 화면에는 "준비 중"으로 나옵니다.', ['%s: %d개' % x for x in sorted(by.items())])
     gone = [f for f in owner if not os.path.exists(os.path.join(root, f))]
     if gone:

@@ -1,6 +1,7 @@
-/* 우산노트 언어 단추 v1 (2026-12-31) — 메인·지도 9편·3D 영상 지도·문의/약관이 함께 쓴다
+/* 우산노트 언어 단추 v1.1 (2026-12-31) — 메인·지도 9편·3D 영상 지도·문의/약관이 함께 쓴다
    모양은 어디서나 같다: 지구본 선 그림 + 작은 ▾, 누르면 딥 네이비·골드 5개국어 목록. 명작관·스페셜은 같은 모양을 usannote-wordbook.css 가 그린다
    1) 이미 있는 언어 단추(#langPill · #hLang · .u3d-langbtn)와 목록은 동작을 그대로 두고 모양만 맞춘다
+   · 메인 헤더 2×2 칸의 #langPill 은 ▾ 없이 지구본만 칸 한가운데에 둔다(v1.1)
    0) 지도·명작관·스페셜의 캡슐은 공용 셸(assets/shell)이 같은 모양으로 그린다
    2) 브라우저 기본 <select> 는 화면에서 숨기고 값만 맡긴다. 보이는 단추와 목록은 여기서 만든다
       #lang → 지구본 단추, #capLangSel · #capLang2Sel(지도 자막 언어) → 지금 값이 보이는 단추 */
@@ -17,10 +18,9 @@
   var ON = ':is([aria-pressed=true],[aria-checked=true],[aria-current=true])';
   var css =
     /* 작은 ▾ */
-    ':is(#langPill,#hLang,.u3d-langbtn,.uln-btn)::after{content:"";flex:none;width:0;height:0;margin-left:3px;border:3.5px solid transparent;border-top:4.5px solid currentColor;border-bottom:0;opacity:.85;transition:transform .16s}' +
-    ':is(#langPill,#hLang,.u3d-langbtn,.uln-btn)[aria-expanded=true]::after{transform:rotate(180deg)}' +
-    '#langPill#langPill::after{margin-left:2px;border-width:3px;border-top-width:4px}' +
-    '#hLang .lp-caret,#langPill .lp-caret{display:none}' +
+    ':is(#hLang,.u3d-langbtn,.uln-btn)::after{content:"";flex:none;width:0;height:0;margin-left:3px;border:3.5px solid transparent;border-top:4.5px solid currentColor;border-bottom:0;opacity:.85;transition:transform .16s}' +
+    ':is(#hLang,.u3d-langbtn,.uln-btn)[aria-expanded=true]::after{transform:rotate(180deg)}' +
+    '#hLang .lp-caret{display:none}' +
     /* 목록 */
     'html body ' + MENU + '{box-sizing:border-box;padding:6px!important;border:1px solid rgba(244,201,93,.55)!important;border-radius:14px!important;background:#0c1b31!important;color:#fbf7ee!important;box-shadow:0 14px 40px rgba(0,4,14,.5)!important}' +
     'html body ' + MENU + ' ' + ITEM + '{display:flex!important;align-items:center;justify-content:space-between;gap:10px;box-sizing:border-box;width:100%!important;height:auto!important;min-height:42px!important;margin:0!important;padding:0 14px!important;border:0!important;border-radius:9px!important;background:none!important;color:#fbf7ee!important;font-size:14.5px!important;font-weight:500!important;letter-spacing:0!important;line-height:1.2;text-align:left;cursor:pointer}' +
@@ -53,7 +53,7 @@
     '.uln-val{display:block;width:100%}.uln-val .uln-btn{width:100%;height:36px;justify-content:space-between;border-color:rgba(251,247,238,.22);border-radius:9px;background:none}' +
     'html body .uln-val .uln-menu.uln-menu{position:static;width:100%;margin-top:4px;padding:3px!important;border-color:rgba(251,247,238,.22)!important;border-radius:11px!important;background:rgba(251,247,238,.04)!important;box-shadow:none!important}' +
     'html body .uln-val .uln-menu .uln-item.uln-item{min-height:38px!important;font-size:13.5px!important}' +
-    '@media(prefers-reduced-motion:reduce){:is(#langPill,#hLang,.u3d-langbtn,.uln-btn)::after{transition:none}}';
+    '@media(prefers-reduced-motion:reduce){:is(#hLang,.u3d-langbtn,.uln-btn)::after{transition:none}}';
   var st = D.createElement('style'); st.id = 'usnLangCss'; st.textContent = css; (D.head || R).appendChild(st);
 
   function enhance(sel) {
@@ -96,7 +96,7 @@
     [].forEach.call(D.querySelectorAll('select#lang,usn-select#lang,select#capLangSel,select#capLang2Sel'), enhance);
     return !!D.querySelector('.uln');
   }
-  window.UsannoteLang = { version: '1.0', enhance: enhance, scan: scan };
+  window.UsannoteLang = { version: '1.1', enhance: enhance, scan: scan };
   /* 지도는 화면 틀을 스크립트가 나중에 그린다 */
   var n = 0; (function wait() { if (!scan() && n++ < 200) setTimeout(wait, 100); })();
 })();
