@@ -61,12 +61,12 @@ function md(X){
 /* ── Word .doc ── 워드가 여는 HTML */
 var HTMLF=['Malgun Gothic','Calibri','Yu Gothic','Microsoft JhengHei','Microsoft YaHei'];
 function doc(X){
- var o=['<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="'+X.html[X.main]+'"><head><meta charset="utf-8"><title>'+esc(X.head)+'</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>@page{size:595.3pt 841.9pt;margin:51pt}body{font-family:"'+HTMLF[X.main]+'",sans-serif;font-size:10.5pt;line-height:150%}h1{font-size:20pt}h2{font-size:14pt;margin:18pt 0 6pt}h3{font-size:12pt;margin:12pt 0 4pt}table{border-collapse:collapse;width:100%}td,th{border:.75pt solid #999;padding:4pt 6pt;vertical-align:top;text-align:left}th{background:#eeeae0}p{margin:0 0 4pt}</style></head><body><h1>'+esc(X.head)+'</h1>'];
+ var o=['<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="'+X.html[X.main]+'"><head><meta charset="utf-8"><title>'+esc(X.head)+'</title><!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]--><style>@page{size:595.3pt 841.9pt;margin:51pt}body,h1,h2,h3,p,td,th{font-family:"'+HTMLF[X.main]+'",sans-serif}body{font-size:10.5pt;line-height:150%}h1{font-size:20pt}h2{font-size:14pt;margin:18pt 0 6pt}h3{font-size:12pt;margin:12pt 0 4pt}table{border-collapse:collapse;width:100%}td,th{border:.75pt solid #999;padding:4pt 6pt;vertical-align:top;text-align:left}th{background:#eeeae0}p{margin:0 0 4pt}</style></head><body><h1>'+esc(X.head)+'</h1>'];
  table(X,{
   h2:function(s){o.push('<h2>'+esc(s)+'</h2>')},h3:function(s){o.push('<h3>'+esc(s)+'</h3>')},
-  open:function(h){o.push('<table><thead><tr>'+h.map(function(s,n){return'<th width="'+[22,20,58][n]+'%">'+esc(s)+'</th>'}).join('')+'</tr></thead><tbody>')},
-  row:function(c,k){o.push('<tr>'+c.map(function(ps){return'<td lang="'+X.html[k]+'" style="font-family:\''+HTMLF[k]+'\',sans-serif">'+ps.map(function(p){var h=esc(p.s).replace(/\r?\n/g,'<br>');return'<p>'+(p.u?'<a href="'+esc(p.u)+'">'+h+'</a>':p.b?'<b>'+h+'</b>':h)+'</p>'}).join('')+'</td>'}).join('')+'</tr>')},
-  close:function(){o.push('</tbody></table>')}});
+  open:function(h){o.push('<table border="1" bordercolor="#999999" cellspacing="0" cellpadding="6" width="100%"><tr>'+h.map(function(s,n){return'<th width="'+[22,20,58][n]+'%">'+esc(s)+'</th>'}).join('')+'</tr>')},
+  row:function(c,k){o.push('<tr>'+c.map(function(ps){return'<td valign="top" lang="'+X.html[k]+'" style="font-family:\''+HTMLF[k]+'\',sans-serif">'+ps.map(function(p){var h=esc(p.s).replace(/\r?\n/g,'<br>');return'<p>'+(p.u?'<a href="'+esc(p.u)+'">'+h+'</a>':p.b?'<b>'+h+'</b>':h)+'</p>'}).join('')+'</td>'}).join('')+'</tr>')},
+  close:function(){o.push('</table>')}});
  o.push('<p style="margin-top:14pt">usannote.com</p></body></html>');
  return new Blob(['\ufeff'+o.join('')],{type:'application/msword'})}
 /* .doc 과 .docx 가 함께 쓰는 표의 차례. 한 언어: 작품마다 표 하나(제목·연도·설명). 다섯 언어: 단어마다 표 하나(언어·제목과 연도·설명) */
@@ -102,7 +102,7 @@ function docx(X){
   row:function(c,k){b.push('<w:tr>'+c.map(function(p,n){return cell(p,k,n)}).join('')+'</w:tr>')},
   close:function(){b.push('</w:tbl><w:p><w:pPr><w:pStyle w:val="Cell"/></w:pPr></w:p>')}});
  b.push(para('usannote.com',1,'Cell'));
- function st(id,n,sz,bf,af,x,base){return'<w:style w:type="paragraph" w:styleId="'+id+'"'+(id==='Normal'?' w:default="1"':'')+'><w:name w:val="'+n+'"/>'+(id==='Normal'?'':'<w:basedOn w:val="Normal"/>')+'<w:qFormat/><w:pPr>'+(x?'<w:keepNext/>':'')+'<w:spacing w:before="'+bf+'" w:after="'+af+'" w:line="300" w:lineRule="auto"/>'+(base!=null?'<w:outlineLvl w:val="'+base+'"/>':'')+'</w:pPr><w:rPr>'+(x?'<w:b/>':'')+'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/></w:rPr></w:style>'}
+ function st(id,n,sz,bf,af,x,base){return'<w:style w:type="paragraph" w:styleId="'+id+'"'+(id==='Normal'?' w:default="1"':'')+'><w:name w:val="'+n+'"/>'+(id==='Normal'?'':'<w:basedOn w:val="Normal"/>')+'<w:qFormat/><w:pPr>'+(x?'<w:keepNext/>':'')+'<w:autoSpaceDE w:val="0"/><w:autoSpaceDN w:val="0"/><w:spacing w:before="'+bf+'" w:after="'+af+'" w:line="300" w:lineRule="auto"/>'+(base!=null?'<w:outlineLvl w:val="'+base+'"/>':'')+'</w:pPr><w:rPr>'+(x?'<w:b/>':'')+'<w:sz w:val="'+sz+'"/><w:szCs w:val="'+sz+'"/></w:rPr></w:style>'}
  var T='application/vnd.openxmlformats-officedocument.wordprocessingml.',P='application/vnd.openxmlformats-package.',O='http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
  return zip([
   ['[Content_Types].xml',X0+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="'+P+'relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="'+T+'document.main+xml"/><Override PartName="/word/styles.xml" ContentType="'+T+'styles+xml"/><Override PartName="/docProps/core.xml" ContentType="'+P+'core-properties+xml"/></Types>'],
@@ -125,7 +125,7 @@ function pdf(X,step){
  /* 줄 나누기: 한국어·영어는 낱말, 일본어·중국어는 글자 단위(줄 첫머리에 올 수 없는 부호는 앞줄에 붙인다) */
  function wrap(s,w,k){
   var out=[];String(s).split(/\r?\n/).forEach(function(par){
-   var u=k<2?par.match(/\s+|[^\s]+/g)||[]:(par.match(/[A-Za-z0-9À-ɏ.,:%–-]+|\s+|[\s\S]/gu)||[]),line='';
+   var u=k<2?par.match(/\s+|[^\s?&]+|[?&][^\s?&]*/g)||[]:(par.match(/[A-Za-z0-9À-ɏ.,:%–-]+|\s+|[\s\S]/gu)||[]),line='';
    if(k>1)for(var n=1;n<u.length;n++)if(NOHEAD.indexOf(u[n].charAt(0))>=0||NOTAIL.indexOf(u[n-1].slice(-1))>=0){u[n-1]+=u[n];u.splice(n,1);n--}
    u.forEach(function(x){if(c.measureText(line+x.trimEnd()).width<=w){line+=x;return}
     if(line.trim())out.push(line.trimEnd());line='';x=x.trimStart();

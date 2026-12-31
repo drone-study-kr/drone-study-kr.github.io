@@ -132,7 +132,7 @@ html.uwb-see #uwb .uwb-dlg{text-shadow:0 0 3px var(--ub-bg),0 0 7px var(--ub-bg)
 #uwb dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0;border-top:1px solid var(--ub-line)}
 #uwb dt,#uwb dd{margin:0;padding:7px 0;border-bottom:1px solid var(--ub-line);font-size:14px}#uwb dt{padding-right:16px;color:var(--ub-dim)}#uwb dd span{display:block;color:var(--ub-dim);font-size:13px}
 #uwb .uwb-now:not([hidden])+.uwb-mine{margin-top:26px;padding-top:18px;border-top:4px solid var(--ub-bg2)}
-#uwb .uwb-mine h3{margin:0;font-size:16px;font-weight:700}#uwb .uwb-mine .uwb-exh{margin-top:22px}#uwb .uwb-empty{margin:8px 0 0;color:var(--ub-dim)}
+#uwb .uwb-mine h3{margin:0;font-size:16px;font-weight:700}#uwb .uwb-mine .uwb-exh{margin-top:22px}#uwb .uwb-mine .uwb-exh:first-child{margin-top:0}#uwb .uwb-empty{margin:8px 0 0;color:var(--ub-dim)}
 #uwb .uwb-w{display:block;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--ub-dim);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ub-line)}
 #uwb ul{margin:4px 0 0;padding:0;list-style:none}
 #uwb .uwb-mine li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;padding:10px 0;border-bottom:1px solid var(--ub-line)}
