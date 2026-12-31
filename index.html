@@ -37,7 +37,7 @@
 <script async src="assets/usannote-logo-live.js?v=1.9"></script>
 <script async src="assets/usannote-loader.js?v=3.0" data-home></script>
 <script>
-(function(){try{var t=localStorage.getItem('usan_theme');if(['navy','light','dark','pink','orange'].indexOf(t)<0)t='navy';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','navy');}})();
+(function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
 <script>
 /* 🌐 언어 자동 감지 — 공유 링크(?lang=) → localStorage['usan_lang'] → navigator.language (en · ja · zh-TW/HK/MO/Hant → zh-TW · 그 밖의 zh → zh-CN · 그 외 ko) */
@@ -1318,9 +1318,6 @@ html[data-lang="ko"] .d-sum,html[data-lang="en"] .d-sum{word-break:keep-all}
 .theme-pop .thm-grid .thm + .thm{margin-top:0}
 .theme-pop .thm-grid .thm[data-theme="light"]{--thm-bg:#FAF6EE;--thm-ink:#0E1E36;--thm-bd:#D8CEBC}
 .theme-pop .thm-grid .thm[data-theme="dark"]{--thm-bg:#162235;--thm-ink:#F5F7FA;--thm-bd:#2D405C}
-.theme-pop .thm-grid .thm[data-theme="pink"]{--thm-bg:#FCE8EE;--thm-ink:#4A1828;--thm-bd:#E7B7C5}
-.theme-pop .thm-grid .thm[data-theme="orange"]{--thm-bg:#A6654C;--thm-ink:#FFFFFF;--thm-bd:#8F513B}
-.theme-pop .thm-grid .thm[data-theme="orange"][aria-pressed="true"]{border-color:#8F513B;box-shadow:0 0 0 1px #8F513B}
 .theme-pop .thm-grid .thm .tp-lbl{flex:0 1 auto;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .theme-pop .thm-grid .thm .tp-check{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:11.5px;font-weight:900;color:var(--thm-ink)}
 .theme-pop .thm-grid .thm:hover{filter:brightness(.975)}
@@ -1898,8 +1895,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
 <style id="usan-opus-1228">
 /* ══════════════════════════════════════════════════════════════════
    🏛 Opus v2 museum editorial × live 기능 합체 (2026-12-28)
-   · 기본 테마 = 딥 네이비(navy) — Opus v2 박물관 에디토리얼 톤
-   · 아이보리(light)·다크·핑크·오렌지 기존 테마 그대로 동작
+   · 고를 수 있는 테마 = 아이보리(light, 기본) · 다크 (2026-12-31). navy·pink·orange 규칙은 남아 있지만 쓰지 않는다
    ══════════════════════════════════════════════════════════════════ */
 :root{
   --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR','Apple Myungjo','Noto Serif JP','Noto Serif TC','Noto Serif SC',Georgia,serif;
@@ -2121,8 +2117,6 @@ html[data-theme="navy"] footer .foot-ask{color:var(--ftr-dim)}
 html[data-theme="navy"] footer .foot-invite{color:var(--ftr-dim)}
 
 /* ── 9) 설정 팝오버 — 딥 네이비 테마 버튼 ──────────────────────── */
-.theme-pop .thm-grid .thm[data-theme="navy"]{--thm-bg:#0E1E36;--thm-ink:#F2EFE6;--thm-bd:#D9B154}
-.theme-pop .thm-grid .thm[data-theme="navy"][aria-pressed="true"]{border-color:#F4C95D;box-shadow:0 0 0 1px #F4C95D}
 html[data-theme="navy"] .theme-pop{border-color:rgba(242,239,230,.16);box-shadow:0 18px 40px rgba(0,0,0,.55)}
 html[data-theme="navy"] .theme-pop .thm[aria-pressed="true"],html[data-theme="navy"] .theme-pop .lng[aria-pressed="true"]{border-color:var(--now);background:rgba(244,201,93,.10)}
 html[data-theme="navy"] .theme-pop .tp-check{color:var(--now)}
@@ -4428,11 +4422,8 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
               <span class="tp-title-tools"><input type="color" class="tp-color" id="tpCustomColor" value="#3c5a78" aria-label="커스텀 색" title="커스텀 색"><button type="button" class="tp-ico-btn tp-color-reset" id="tpCustomReset" aria-label="기본색 복원" title="기본색 복원" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button></span>
             </div>
             <div class="thm-grid" role="group" aria-label="테마 선택">
-            <button type="button" class="thm" data-theme="navy" aria-pressed="true"><span class="tp-lbl">딥 네이비</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="light" aria-pressed="false"><span class="tp-lbl">아이보리</span><span class="tp-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="thm" data-theme="light" aria-pressed="true"><span class="tp-lbl">아이보리</span><span class="tp-check" aria-hidden="true">✓</span></button>
             <button type="button" class="thm" data-theme="dark" aria-pressed="false"><span class="tp-lbl">다크</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="pink" aria-pressed="false"><span class="tp-lbl">핑크</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="orange" aria-pressed="false"><span class="tp-lbl">오렌지</span><span class="tp-check" aria-hidden="true">✓</span></button>
             </div>
             <div class="tp-order" id="tpOrder">
               <div class="tp-title-row tp-title-row-order">
@@ -5959,8 +5950,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
 <script>
 (function(){
-  /* ── 🎨 4색 테마 (화이트 · 다크 · 핑크 · 민트) · localStorage['usan_theme'] ── */
-  var THEMES = ['navy', 'light', 'dark', 'pink', 'orange'];
+  /* ── 🎨 2색 테마 (아이보리 기본 · 다크) · localStorage['usan_theme'] · 없앤 딥 네이비·핑크·오렌지가 저장돼 있으면 아이보리로 연다 ── */
+  var THEMES = ['light', 'dark'];
   var THEME_BG = { navy: '#0E1E36', light: '#FAF7F0', dark: '#0b1420', pink: '#fff3f7', orange: '#FCF8F4' };
   /* 휴대폰 주소창 색. 헤더와 같은 색을 쓰던 딥 네이비·커스텀 색에서는 탭에 따라 바뀌는 헤더 색(--usn-band)을 따라간다 */
   var barBase = '';
@@ -5970,7 +5961,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   }
   document.addEventListener('usannote:theme', function(){ setBar(); });
   function applyTheme(t, save){
-    if (THEMES.indexOf(t) < 0) t = 'navy';
+    if (THEMES.indexOf(t) < 0) t = 'light';
     document.documentElement.setAttribute('data-theme', t);
     Array.prototype.forEach.call(document.querySelectorAll('.thm'), function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-theme') === t ? 'true' : 'false');
@@ -5983,8 +5974,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   Array.prototype.forEach.call(document.querySelectorAll('.thm'), function(b){
     b.addEventListener('click', function(){ applyTheme(b.getAttribute('data-theme'), true); });
   });
-  window.addEventListener('storage', function(ev){ if (ev.key === 'usan_theme') applyTheme(ev.newValue || 'navy', false); });
-  var bootTheme = 'navy';
+  window.addEventListener('storage', function(ev){ if (ev.key === 'usan_theme') applyTheme(ev.newValue || 'light', false); });
+  var bootTheme = 'light';
   try { var ts = localStorage.getItem('usan_theme'); if (THEMES.indexOf(ts) >= 0) bootTheme = ts; } catch(e){}
   applyTheme(bootTheme, false);
 
