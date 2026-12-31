@@ -6635,7 +6635,7 @@ var last = -1;
 window.USAN_STAGE = {
   on:function(i){ last = i; return on(i); },
   wave:function(){ return { o:[0,0,1], r:0, k:0 }; }, passed:function(){ return 1; },
-  region:function(n, key){ return true; },
+  terr:function(n, key){ return { a:key, b:key, k:1 }; }, region:function(){ return true; },
   lane:function(ai){ var L = line(last).lanes, q = L && L[ai], p = pct(last); if (!q) return { a:1, h:1 }; var h = clamp((p - q[0]) / (q[1] - q[0]), 0, 1); return h <= 0 ? { a:0, h:0 } : { a:1, h:h }; },
   front:function(){ return 1; }, flabel:function(){ return true; },
   alabel:function(ai){ var q = (line(last).lanes || [])[ai]; return !q || pct(last) >= q[1] - 4; }
@@ -11983,10 +11983,10 @@ if(TL){
     var t=Math.min(1,rv.h), nk=ar.solid?Math.min(t,12*wpp/ar.path.len):0, hr=7*clamp(Math.sqrt(Math.min(state.W||400,(state.H||400)*1.25)/560),.72,1.4);   /* t: 이 장의 진행률 하나 */
     use('rline'); camU(); [[6.4,[.02,.035,.06,.62]],[3.3,[c_[0],c_[1],c_[2],.98]],[1.05,[1,.97,.86,.55]]].forEach(function(z){ set('uWidth',z[0]*kw*wpp); set('uPx',z[0]*kw); set('uDash',0); set('uC',[z[1][0],z[1][1],z[1][2],z[1][3]*rv.a]); set('uTl',-1); set('uHd',t>=1&&!nk?2:t-nk); bindRib(ar.ribbon); gl.drawArrays(gl.TRIANGLES,0,ar.ribbonN); if(nk){ set('uTl',t-nk); set('uHd',t>=1?2:t); bindRib(ar.solid); gl.drawArrays(gl.TRIANGLES,0,ar.solidN); } });
     if(!DBG.noArrow) tips.push(function(){ use('arrow'); camU(); set('uC',[c_[0],c_[1],c_[2],rv.a]); set('uRd',hr); set('uGl',t<1&&rv.a>.6?.34:0); set('uWidth',wpp*GX.grow(ar.path,t,wpp,hr*2.4)); var gz=hr*2.6; bindTip(ar.path,t,wpp,[[-gz,-gz],[gz,-gz],[gz,gz],[-gz,-gz],[gz,gz],[-gz,gz]],hr*2.4); gl.drawArrays(gl.TRIANGLES,0,6); }); }); use('rline'); camU(); set('uTl',-1); set('uHd',2);
-  gl.bindVertexArray(null); if(MON) monDraw(); fleetDraw(); unitsDraw();
+  gl.bindVertexArray(null); fleetDraw(); unitsDraw();
   if(tips.length){ gl.bindVertexArray(dynVAO); gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); tips.forEach(function(f){ f(); }); gl.bindVertexArray(null); }
 } else {
-  gl.bindVertexArray(null); fleetDraw();
+  gl.bindVertexArray(null); if(MON) monDraw(); fleetDraw();
 }
   blit2(T2.fms,T2.fin); gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.disable(gl.BLEND); gl.bindVertexArray(emptyVAO); gl.viewport(0,0,cw,ch); use('copy'); tex('uX',T2.fin.t,0); gl.drawArrays(gl.TRIANGLES,0,3);
   gl.bindVertexArray(null);
