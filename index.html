@@ -34,10 +34,10 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
-<script async src="assets/usannote-logo-live.js?v=1.7"></script>
+<script async src="assets/usannote-logo-live.js?v=2.1"></script>
 <script async src="assets/usannote-loader.js?v=3.0" data-home></script>
 <script>
-(function(){try{var t=localStorage.getItem('usan_theme');if(['navy','light','dark','pink','orange'].indexOf(t)<0)t='navy';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','navy');}})();
+(function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
 <script>
 /* 🌐 언어 자동 감지 — 공유 링크(?lang=) → localStorage['usan_lang'] → navigator.language (en · ja · zh-TW/HK/MO/Hant → zh-TW · 그 밖의 zh → zh-CN · 그 외 ko) */
@@ -1318,9 +1318,6 @@ html[data-lang="ko"] .d-sum,html[data-lang="en"] .d-sum{word-break:keep-all}
 .theme-pop .thm-grid .thm + .thm{margin-top:0}
 .theme-pop .thm-grid .thm[data-theme="light"]{--thm-bg:#FAF6EE;--thm-ink:#0E1E36;--thm-bd:#D8CEBC}
 .theme-pop .thm-grid .thm[data-theme="dark"]{--thm-bg:#162235;--thm-ink:#F5F7FA;--thm-bd:#2D405C}
-.theme-pop .thm-grid .thm[data-theme="pink"]{--thm-bg:#FCE8EE;--thm-ink:#4A1828;--thm-bd:#E7B7C5}
-.theme-pop .thm-grid .thm[data-theme="orange"]{--thm-bg:#A6654C;--thm-ink:#FFFFFF;--thm-bd:#8F513B}
-.theme-pop .thm-grid .thm[data-theme="orange"][aria-pressed="true"]{border-color:#8F513B;box-shadow:0 0 0 1px #8F513B}
 .theme-pop .thm-grid .thm .tp-lbl{flex:0 1 auto;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .theme-pop .thm-grid .thm .tp-check{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:11.5px;font-weight:900;color:var(--thm-ink)}
 .theme-pop .thm-grid .thm:hover{filter:brightness(.975)}
@@ -1898,8 +1895,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
 <style id="usan-opus-1228">
 /* ══════════════════════════════════════════════════════════════════
    🏛 Opus v2 museum editorial × live 기능 합체 (2026-12-28)
-   · 기본 테마 = 딥 네이비(navy) — Opus v2 박물관 에디토리얼 톤
-   · 아이보리(light)·다크·핑크·오렌지 기존 테마 그대로 동작
+   · 고를 수 있는 테마 = 아이보리(light, 기본) · 다크 (2026-12-31). navy·pink·orange 규칙은 남아 있지만 쓰지 않는다
    ══════════════════════════════════════════════════════════════════ */
 :root{
   --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR','Apple Myungjo','Noto Serif JP','Noto Serif TC','Noto Serif SC',Georgia,serif;
@@ -2121,8 +2117,6 @@ html[data-theme="navy"] footer .foot-ask{color:var(--ftr-dim)}
 html[data-theme="navy"] footer .foot-invite{color:var(--ftr-dim)}
 
 /* ── 9) 설정 팝오버 — 딥 네이비 테마 버튼 ──────────────────────── */
-.theme-pop .thm-grid .thm[data-theme="navy"]{--thm-bg:#0E1E36;--thm-ink:#F2EFE6;--thm-bd:#D9B154}
-.theme-pop .thm-grid .thm[data-theme="navy"][aria-pressed="true"]{border-color:#F4C95D;box-shadow:0 0 0 1px #F4C95D}
 html[data-theme="navy"] .theme-pop{border-color:rgba(242,239,230,.16);box-shadow:0 18px 40px rgba(0,0,0,.55)}
 html[data-theme="navy"] .theme-pop .thm[aria-pressed="true"],html[data-theme="navy"] .theme-pop .lng[aria-pressed="true"]{border-color:var(--now);background:rgba(244,201,93,.10)}
 html[data-theme="navy"] .theme-pop .tp-check{color:var(--now)}
@@ -2210,8 +2204,6 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
 header.top .brandrow .brandcol{height:auto;min-height:56px;justify-content:space-between;gap:2px}
 header.top .brandtop{align-items:baseline;width:auto;min-width:0}
 header.top .brandtop .brand-name,header.top html:not([data-lang="ko"]) .brandtop .brand-name{font:800 25px/1.05 var(--sans);letter-spacing:-.025em;color:var(--hdr-ink);white-space:nowrap}
-header.top .brand-local{display:block;flex:0 0 auto;min-height:0;font:500 12px/1.25 var(--sans);letter-spacing:-.01em;color:var(--hdr-sub);white-space:nowrap}
-header.top .brand-local:empty{display:none}
 header.top .brandbot{align-items:flex-start;display:flex;flex:0 0 auto}
 header.top .brandcol .brand-sub,header.top html:not([data-lang="ko"]) .brandcol .brand-sub{display:block;max-width:none;margin:0;font:500 10px/1.3 var(--sans);letter-spacing:-.02em;color:var(--hdr-ink);opacity:.88;white-space:nowrap;word-break:keep-all;overflow:visible;text-overflow:clip}
 html[data-lang="ko"] header.top .brandcol .brand-sub{letter-spacing:-.02em}
@@ -2232,7 +2224,6 @@ html[data-lang="zh-TW"] header.top .brandcol .brand-sub{font-size:11px;letter-sp
   html[data-lang="zh-TW"] header.top .brandcol .brand-sub{font-size:12px}
   header.top .brandrow .brandcol{min-height:60px;gap:3px}
   header.top .brandtop .brand-name,header.top html:not([data-lang="ko"]) .brandtop .brand-name{font-size:28px}
-  header.top .brand-local{font-size:12.5px}
   header.top .brandcol .brand-sub,header.top html:not([data-lang="ko"]) .brandcol .brand-sub{font-size:11.5px}
 }
 
@@ -2907,7 +2898,6 @@ html body header.top .brandrow{ align-items:center!important; }
 html body header.top .brandrow .brandcol{ min-height:52px!important; height:52px!important; justify-content:center!important; gap:1px!important; }
 html body header.top .brandtop .brand-name,
 html body header.top html:not([data-lang="ko"]) .brandtop .brand-name{ font:800 22px/1.05 var(--sans)!important; letter-spacing:-.025em!important; }
-html body header.top .brand-local{ font:500 10.5px/1.2 var(--sans)!important; }
 html body header.top .brandcol .brand-sub,
 html body header.top html:not([data-lang="ko"]) .brandcol .brand-sub{ font-size:8.8px!important; line-height:1.25!important; }
 html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:7.8px!important; }
@@ -2947,7 +2937,6 @@ html body header.top .hdr-capsule .hdr-cap-bot .gear-btn{ border-radius:0 0 10px
   html body header.top .brandrow .brandcol{ min-height:56px!important; height:56px!important; gap:1px!important; }
   html body header.top .brandtop .brand-name,
   html body header.top html:not([data-lang="ko"]) .brandtop .brand-name{ font-size:24px!important; }
-  html body header.top .brand-local{ font-size:11.5px!important; }
   html body header.top .brandcol .brand-sub,
   html body header.top html:not([data-lang="ko"]) .brandcol .brand-sub{ font-size:10.5px!important; }
   html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:9.5px!important; }
@@ -3038,6 +3027,8 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
 /* ☔ 2026-12-29 메인 헤더·푸터 로고: 0·1 비 흐름 + 황금빛 우산 튕김 복구 (단일 금테 유지 · index.html only) */
 /* 헤더 배지 배경 (비는 assets/usannote-logo-live.js). 여기 색은 첫 그림용 기본값이고, 탭에 따라 바뀌는 색은 UsanLogoLive.setTheme 이 assets/theme-map.json 에서 읽어 넣는다 */
 html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ background:#0E1B2B; }
+/* 접힌 우산이 펴지기 전(공용 파일이 붙기 전)에 펴진 우산이 잠깐 보이지 않게 한다. 2.5초 안에 붙지 않으면 스스로 풀린다 */
+.hs-stage[data-usan-fold] > svg > :not(rect){ visibility:hidden; }
 /* 카테고리 탭: 헤더·푸터 배경과 두 배너의 0·1 비 = 그 카테고리 색 (2026-12-31)
    값은 assets/theme-map.json 의 band·color → UsanLogoLive.setTheme 이 우산 마크와 같은 순간에 --usn-band · --usn-rain · --usn-rain-2 와 data-usn-cat 을 <html> 에 넣는다
    '전체' 탭은 변수가 비어 아래의 기본값(원래 헤더 색 --hdr-bg · 원래 푸터 그라데이션 · 원래 비 다섯 색)이 그대로 나온다. 비를 그리는 캔버스는 --r0 ~ --r4 를 읽는다 */
@@ -4227,7 +4218,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=6">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=8">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.1">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [멍 때리기 배경화면 | 단어장 / 언어 | 설정]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
@@ -4371,7 +4362,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
     <div class="brandrow">
       <a class="brand-mark hs-mark" href="./" aria-label="우산노트 홈">
         <span class="hs-stage" data-usan-logo-live>
-          <!-- 2026-12-31: 우산·시계바늘은 이 SVG, 떨어지고 튕기는 0·1 비는 assets/usannote-logo-live.js -->
+          <!-- 2026-12-31: 우산·시계바늘은 이 SVG, 떨어지고 튕기는 0·1 비와 첫 진입 '팡!' 은 assets/usannote-logo-live.js (푸터 마크와 같은 코드) -->
           <svg class="hs-umb bm-badge" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/>
   <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1B2B" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -4382,11 +4373,11 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </svg>
         </span>
       </a>
+      <script>(function(s){ var m=window.matchMedia; if(!s||(m&&m('(prefers-reduced-motion: reduce)').matches)) return; s.setAttribute('data-usan-fold',''); setTimeout(function(){ s.removeAttribute('data-usan-fold'); },2500); if(window.UsanLogoLive) window.UsanLogoLive.scan(); })(document.querySelector('.hs-mark .hs-stage'));</script>
       <div class="brandcol">
         <div class="brandtop">
           <div class="brand-name">Usan Note</div>
         </div>
-        <div class="brand-local" id="brandLocal">우산노트</div>
         <div class="brandbot">
           <div class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</div>
         </div>
@@ -4428,11 +4419,8 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
               <span class="tp-title-tools"><input type="color" class="tp-color" id="tpCustomColor" value="#3c5a78" aria-label="커스텀 색" title="커스텀 색"><button type="button" class="tp-ico-btn tp-color-reset" id="tpCustomReset" aria-label="기본색 복원" title="기본색 복원" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button></span>
             </div>
             <div class="thm-grid" role="group" aria-label="테마 선택">
-            <button type="button" class="thm" data-theme="navy" aria-pressed="true"><span class="tp-lbl">딥 네이비</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="light" aria-pressed="false"><span class="tp-lbl">아이보리</span><span class="tp-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="thm" data-theme="light" aria-pressed="true"><span class="tp-lbl">아이보리</span><span class="tp-check" aria-hidden="true">✓</span></button>
             <button type="button" class="thm" data-theme="dark" aria-pressed="false"><span class="tp-lbl">다크</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="pink" aria-pressed="false"><span class="tp-lbl">핑크</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="orange" aria-pressed="false"><span class="tp-lbl">오렌지</span><span class="tp-check" aria-hidden="true">✓</span></button>
             </div>
             <div class="tp-order" id="tpOrder">
               <div class="tp-title-row tp-title-row-order">
@@ -4885,8 +4873,8 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
           <li data-topic="masterworks" data-bm="human-migration-3d"><a href="./museum/human-migration-3d.html"><img src="./museum/img/human-migration-3d-thumb.webp?v=20261231-1609" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">인류 대이동 70,000년</span><span data-l="en">70,000 Years of Human Migration</span><span data-l="ja">人類の大移動 70,000年</span><span data-l="zh-TW">人類大遷徙 70,000年</span><span data-l="zh-CN">人类大迁徙 70,000年</span></h3><p><span data-l="ko">빙하기 바다를 건너 여섯 대륙으로 퍼진 길</span><span data-l="en">The paths across ice-age seas to six continents</span><span data-l="ja">氷期の海を越え、六つの大陸へ広がった道</span><span data-l="zh-TW">越過冰期海洋，走向六大洲的路</span><span data-l="zh-CN">越过冰期海洋，走向六大洲的路</span></p></a></li>
           <li data-topic="masterworks" data-bm="first-ocean-crossings-3d"><a href="./museum/first-ocean-crossings-3d.html"><img src="./museum/img/first-ocean-crossings-3d-thumb.webp?v=20261231-1609" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">인류 최초의 대양 횡단</span><span data-l="en">The First Ocean Crossings</span><span data-l="ja">人類初の大洋横断</span><span data-l="zh-TW">人類最初的跨洋航行</span><span data-l="zh-CN">人类最初的跨洋航行</span></h3><p><span data-l="ko">뗏목에서 범선까지, 바다를 건넌 열 번의 첫 항해</span><span data-l="en">Ten first voyages, from raft to sailing ship</span><span data-l="ja">いかだから帆船まで、海を越えた十の初航海</span><span data-l="zh-TW">從木筏到帆船，越過大海的十次首航</span><span data-l="zh-CN">从木筏到帆船，越过大海的十次首航</span></p></a></li>
           <li data-topic="masterworks" data-bm="earth-at-night-3d"><a href="./museum/earth-at-night-3d.html"><img src="./museum/img/earth-at-night-3d-thumb.webp?v=20261231-1609" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">전기가 세상을 바꾼 밤</span><span data-l="en">The Night Electricity Changed</span><span data-l="ja">電気が世界を変えた夜</span><span data-l="zh-TW">電力改變世界的夜晚</span><span data-l="zh-CN">电力改变世界的夜晚</span></h3><p><span data-l="ko">전구 하나에서 빛나는 대륙까지, 지구 야경의 진화</span><span data-l="en">From one bulb to glowing continents: Earth’s night lights</span><span data-l="ja">電球ひとつから輝く大陸まで、地球の夜景の進化</span><span data-l="zh-TW">從一顆燈泡到發光的大陸，地球夜景的演變</span><span data-l="zh-CN">从一颗灯泡到发光的大陆，地球夜景的演变</span></p></a></li>
-          <li data-topic="masterworks" data-bm="mass-extinctions-3d"><a href="./museum/mass-extinctions-3d.html"><img src="./museum/img/mass-extinctions-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">5대 대멸종 타임머신</span><span data-l="en">Time Machine: Five Mass Extinctions</span><span data-l="ja">五大絶滅タイムマシン</span><span data-l="zh-TW">五次大滅絕時光機</span><span data-l="zh-CN">五次大灭绝时光机</span></h3><p><span data-l="ko">빙하, 용암, 소행성이 생명을 지운 다섯 번</span><span data-l="en">Ice, lava and an asteroid: five times life was nearly erased</span><span data-l="ja">氷河、溶岩、小惑星が命を消した五度の時</span><span data-l="zh-TW">冰川、熔岩與小行星，五次抹去生命的時刻</span><span data-l="zh-CN">冰川、熔岩与小行星，五次抹去生命的时刻</span></p></a></li>
-          <li data-topic="masterworks" data-bm="lost-cities-10-3d"><a href="./museum/lost-cities-10-3d.html"><img src="./museum/img/lost-cities-10-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">사라진 고대 도시 10선</span><span data-l="en">Ten Lost Cities</span><span data-l="ja">消えた古代都市10選</span><span data-l="zh-TW">十座消失的古城</span><span data-l="zh-CN">十座消失的古城</span></h3><p><span data-l="ko">번성하던 날과 오늘의 유적을 겹쳐 보는 도시 모형</span><span data-l="en">City models that overlay their heyday and today’s ruins</span><span data-l="ja">栄えた日と今の遺跡を重ねて見る都市模型</span><span data-l="zh-TW">對照繁盛之日與今日遺跡的城市模型</span><span data-l="zh-CN">对照繁盛之日与今日遗迹的城市模型</span></p></a></li>
+          <li data-topic="masterworks" data-bm="mass-extinctions-3d"><a href="./museum/mass-extinctions-3d.html"><img src="./museum/img/mass-extinctions-3d-thumb.webp?v=20261231-2058" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">5대 대멸종 타임머신</span><span data-l="en">Time Machine: Five Mass Extinctions</span><span data-l="ja">五大絶滅タイムマシン</span><span data-l="zh-TW">五次大滅絕時光機</span><span data-l="zh-CN">五次大灭绝时光机</span></h3><p><span data-l="ko">빙하, 용암, 소행성이 생명을 지운 다섯 번</span><span data-l="en">Ice, lava and an asteroid: five times life was nearly erased</span><span data-l="ja">氷河、溶岩、小惑星が命を消した五度の時</span><span data-l="zh-TW">冰川、熔岩與小行星，五次抹去生命的時刻</span><span data-l="zh-CN">冰川、熔岩与小行星，五次抹去生命的时刻</span></p></a></li>
+          <li data-topic="masterworks" data-bm="lost-cities-10-3d"><a href="./museum/lost-cities-10-3d.html"><img src="./museum/img/lost-cities-10-3d-thumb.webp?v=20261231-2058" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">사라진 고대 도시 10선</span><span data-l="en">Ten Lost Cities</span><span data-l="ja">消えた古代都市10選</span><span data-l="zh-TW">十座消失的古城</span><span data-l="zh-CN">十座消失的古城</span></h3><p><span data-l="ko">번성하던 날과 오늘의 유적을 겹쳐 보는 도시 모형</span><span data-l="en">City models that overlay their heyday and today’s ruins</span><span data-l="ja">栄えた日と今の遺跡を重ねて見る都市模型</span><span data-l="zh-TW">對照繁盛之日與今日遺跡的城市模型</span><span data-l="zh-CN">对照繁盛之日与今日遗迹的城市模型</span></p></a></li>
           <li data-topic="masterworks" data-bm="specials-3d"><a href="./specials/"><img src="./museum/img/specials-thumb.webp?v=20261231-1612" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">3D 스페셜 4종</span><span data-l="en">Four 3D Specials</span><span data-l="ja">3Dスペシャル4編</span><span data-l="zh-TW">3D 特輯四部</span><span data-l="zh-CN">3D 特辑四部</span></h3><p><span data-l="ko">적벽대전, 신곡, 서유기, 노틸러스호 항해</span><span data-l="en">Red Cliffs, The Divine Comedy, Journey to the West, the Nautilus</span><span data-l="ja">赤壁の戦い、神曲、西遊記、ノーチラス号の航海</span><span data-l="zh-TW">赤壁之戰、神曲、西遊記、鸚鵡螺號之旅</span><span data-l="zh-CN">赤壁之战、神曲、西游记、鹦鹉螺号之旅</span></p></a></li>
         </ul>
         <a class="mw3-all" id="mw3All" href="#history/museum"><span data-l="ko">3D 명작관 전체보기</span><span data-l="en">View all of 3D Museum</span><span data-l="ja">3Dミュージアムをすべて見る</span><span data-l="zh-TW">查看 3D 博物館全部作品</span><span data-l="zh-CN">查看 3D 博物馆全部作品</span><i aria-hidden="true">→</i></a>
@@ -5959,8 +5947,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
 <script>
 (function(){
-  /* ── 🎨 4색 테마 (화이트 · 다크 · 핑크 · 민트) · localStorage['usan_theme'] ── */
-  var THEMES = ['navy', 'light', 'dark', 'pink', 'orange'];
+  /* ── 🎨 2색 테마 (아이보리 기본 · 다크) · localStorage['usan_theme'] · 없앤 딥 네이비·핑크·오렌지가 저장돼 있으면 아이보리로 연다 ── */
+  var THEMES = ['light', 'dark'];
   var THEME_BG = { navy: '#0E1E36', light: '#FAF7F0', dark: '#0b1420', pink: '#fff3f7', orange: '#FCF8F4' };
   /* 휴대폰 주소창 색. 헤더와 같은 색을 쓰던 딥 네이비·커스텀 색에서는 탭에 따라 바뀌는 헤더 색(--usn-band)을 따라간다 */
   var barBase = '';
@@ -5970,7 +5958,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   }
   document.addEventListener('usannote:theme', function(){ setBar(); });
   function applyTheme(t, save){
-    if (THEMES.indexOf(t) < 0) t = 'navy';
+    if (THEMES.indexOf(t) < 0) t = 'light';
     document.documentElement.setAttribute('data-theme', t);
     Array.prototype.forEach.call(document.querySelectorAll('.thm'), function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-theme') === t ? 'true' : 'false');
@@ -5983,8 +5971,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   Array.prototype.forEach.call(document.querySelectorAll('.thm'), function(b){
     b.addEventListener('click', function(){ applyTheme(b.getAttribute('data-theme'), true); });
   });
-  window.addEventListener('storage', function(ev){ if (ev.key === 'usan_theme') applyTheme(ev.newValue || 'navy', false); });
-  var bootTheme = 'navy';
+  window.addEventListener('storage', function(ev){ if (ev.key === 'usan_theme') applyTheme(ev.newValue || 'light', false); });
+  var bootTheme = 'light';
   try { var ts = localStorage.getItem('usan_theme'); if (THEMES.indexOf(ts) >= 0) bootTheme = ts; } catch(e){}
   applyTheme(bootTheme, false);
 
@@ -6350,11 +6338,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       var v = (lang === 'ko') ? null : dict[key];
       el.innerHTML = (v !== undefined && v !== null) ? v : src;
     });
-    /* 2026-12-29: 헤더 현지명 보조줄 (영어는 Usan Note와 겹치므로 생략) */
-    try {
-      var blEl = document.getElementById('brandLocal');
-      if (blEl){ blEl.textContent = '우산노트'; }
-    } catch(e){}
     /* 📝 #40823: 요약 박스(→·—··) 줄바꿈 조각을 언어 적용 직후 다시 정돈 */
     try { if (typeof tidySummaryScope === 'function') tidySummaryScope(document); } catch(e){}
     /* 🎨 #40917: 내 테마 색 컨트롤 라벨 5개국어 */
@@ -6999,7 +6982,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
      · 영상 1개(assets/previews/exploration-map.mp4?v=clean1229 · 무자막·무음 720p 60.0s) 위에 현재 사이트 언어 자막만 오버레이
      · 컷 9개 = discovery timeline highlight(scene guide §7) · 자막 16줄 = 공식 5개국어 SRT(128큐)에서 해당 구간만 재매핑
      · 대항해시대만 1.0× 재생(자막 가독) — 다른 8개 지도는 기존 2.0× 미리보기 100% 유지 */
-  var MP_SUB = {"exploration-map":{"ko":[{"a":0.0,"b":3.0,"c":1,"t":"누가 바닷길을 차지했을까?"},{"a":3.0,"b":4.6,"c":2,"t":"리스본에서 출항"},{"a":4.75,"b":9.313,"c":4,"t":"1415년 8월 21일, 포르투갈이 세우타를 점령했다"},{"a":9.4,"b":13.573,"c":24,"t":"1488년, 폭풍에 밀린 배가 남쪽 끝을 돌았다"},{"a":13.693,"b":17.0,"c":25,"t":"돌아오는 길에 희망봉을 보았다"},{"a":17.0,"b":20.328,"c":29,"t":"9월 6일, 라고메라를 떠났다"},{"a":20.448,"b":24.232,"c":30,"t":"36일 뒤인 10월 12일, 육지가 보였다"},{"a":24.4,"b":27.615,"c":46,"t":"1498년 5월 20일, 함대가 칼리컷 앞바다에 닿았다"},{"a":27.735,"b":31.0,"c":47,"t":"“우리는 기독교인과 향신료를 찾으러 왔다”","s":"원정대 사절의 대답 · 「호토이루」"},{"a":31.0,"b":33.697,"c":97,"t":"1573년, 마닐라 갈레온 무역이 자리를 잡았다"},{"a":33.817,"b":37.763,"c":98,"t":"아메리카의 은이 중국의 비단과 맞바뀌었다"},{"a":37.8,"b":41.651,"c":109,"t":"1588년 8월 7일 밤, 불붙은 배 여덟 척이 다가왔다"},{"a":42.651,"b":44.551,"c":110,"t":"대형이 무너졌다"},{"a":45.351,"b":48.551,"c":111,"t":"스페인 함대는 닻줄을 끊고 흩어졌다"},{"a":48.8,"b":53.297,"c":127,"t":"그 대가는 원주민과 아프리카 사람들이 치렀다"},{"a":54.367,"b":60.0,"c":128,"t":"바다는 하나였다"}],"en":[{"a":0.0,"b":3.0,"c":1,"t":"Who would claim the sea routes?"},{"a":3.0,"b":4.6,"c":2,"t":"Sailing from Lisbon"},{"a":4.75,"b":9.313,"c":4,"t":"On August 21, 1415, Portugal seized Ceuta."},{"a":9.4,"b":13.573,"c":24,"t":"In 1488, driven by storms, his ship rounded the southern tip."},{"a":13.693,"b":17.0,"c":25,"t":"On the way home, he sighted the Cape of Good Hope."},{"a":17.0,"b":20.328,"c":29,"t":"On September 6, they left La Gomera."},{"a":20.448,"b":24.232,"c":30,"t":"Thirty-six days later, on October 12, land was sighted."},{"a":24.4,"b":27.615,"c":46,"t":"On May 20, 1498, the fleet reached the waters off Calicut."},{"a":27.735,"b":31.0,"c":47,"t":"“We have come in search of Christians and spices.”","s":"reply of the expedition’s envoys · the Roteiro"},{"a":31.0,"b":33.697,"c":97,"t":"In 1573, the Manila galleon trade took hold."},{"a":33.817,"b":37.763,"c":98,"t":"American silver was exchanged for Chinese silk."},{"a":37.8,"b":41.651,"c":109,"t":"On the night of August 7, 1588, eight blazing ships bore down on them."},{"a":42.651,"b":44.551,"c":110,"t":"The formation broke"},{"a":45.351,"b":48.551,"c":111,"t":"The Spanish fleet cut its anchor cables and scattered."},{"a":48.8,"b":53.297,"c":127,"t":"The cost was paid by Indigenous peoples and Africans."},{"a":54.367,"b":60.0,"c":128,"t":"The seas became one."}],"ja":[{"a":0.0,"b":3.0,"c":1,"t":"だれが海路を手にするのか？"},{"a":3.0,"b":4.6,"c":2,"t":"リスボンより出航"},{"a":4.75,"b":9.313,"c":4,"t":"1415年8月21日、ポルトガルがセウタを占領した"},{"a":9.4,"b":13.573,"c":24,"t":"1488年、嵐に押された船が南端を回った"},{"a":13.693,"b":17.0,"c":25,"t":"帰路の途中で喜望峰を見た"},{"a":17.0,"b":20.328,"c":29,"t":"9月6日、ラ・ゴメラ島を出た"},{"a":20.448,"b":24.232,"c":30,"t":"36日後の10月12日、陸が見えた"},{"a":24.4,"b":27.615,"c":46,"t":"1498年5月20日、艦隊はカリカット沖に達した"},{"a":27.735,"b":31.0,"c":47,"t":"「われわれはキリスト教徒と香辛料を求めて来た」","s":"遠征隊使節の返答 · 『ロテイロ』"},{"a":31.0,"b":33.697,"c":97,"t":"1573年、マニラ・ガレオン貿易が定着した"},{"a":33.817,"b":37.763,"c":98,"t":"アメリカの銀が中国の絹と交換された"},{"a":37.8,"b":41.651,"c":109,"t":"1588年8月7日の夜、火を放った8隻の船が迫った"},{"a":42.651,"b":44.551,"c":110,"t":"陣形が崩れた"},{"a":45.351,"b":48.551,"c":111,"t":"スペイン艦隊は錨綱を切って散り散りになった"},{"a":48.8,"b":53.297,"c":127,"t":"その代償は先住民とアフリカの人々が払った"},{"a":54.367,"b":60.0,"c":128,"t":"海はひとつだった"}],"zh-TW":[{"a":0.0,"b":3.0,"c":1,"t":"誰將掌控海路？"},{"a":3.0,"b":4.6,"c":2,"t":"自里斯本出航"},{"a":4.75,"b":9.313,"c":4,"t":"1415年8月21日，葡萄牙佔領休達。"},{"a":9.4,"b":13.573,"c":24,"t":"1488年，被風暴吹送的船隻繞過了南端。"},{"a":13.693,"b":17.0,"c":25,"t":"返航途中，他們看到了好望角。"},{"a":17.0,"b":20.328,"c":29,"t":"9月6日，船隊離開拉戈梅拉島。"},{"a":20.448,"b":24.232,"c":30,"t":"36天後的10月12日，陸地出現在眼前。"},{"a":24.4,"b":27.615,"c":46,"t":"1498年5月20日，船隊抵達卡利卡特近海。"},{"a":27.735,"b":31.0,"c":47,"t":"「我們是為尋找基督徒和香料而來。」","s":"遠征隊使節的回答 · 《羅特伊羅》"},{"a":31.0,"b":33.697,"c":97,"t":"1573年，馬尼拉大帆船貿易站穩了腳跟。"},{"a":33.817,"b":37.763,"c":98,"t":"美洲的白銀換來了中國的絲綢。"},{"a":37.8,"b":41.651,"c":109,"t":"1588年8月7日夜，八艘燃火的船逼近了。"},{"a":42.651,"b":44.551,"c":110,"t":"陣形瓦解了"},{"a":45.351,"b":48.551,"c":111,"t":"西班牙艦隊砍斷錨纜，四散而去。"},{"a":48.8,"b":53.297,"c":127,"t":"其代價由原住民和非洲人承擔。"},{"a":54.367,"b":60.0,"c":128,"t":"大海本為一體"}],"zh-CN":[{"a":0.0,"b":3.0,"c":1,"t":"谁将掌控海路？"},{"a":3.0,"b":4.6,"c":2,"t":"自里斯本出航"},{"a":4.75,"b":9.313,"c":4,"t":"1415年8月21日，葡萄牙占领休达。"},{"a":9.4,"b":13.573,"c":24,"t":"1488年，被风暴吹送的船只绕过了南端。"},{"a":13.693,"b":17.0,"c":25,"t":"返航途中，他们看到了好望角。"},{"a":17.0,"b":20.328,"c":29,"t":"9月6日，船队离开拉戈梅拉岛。"},{"a":20.448,"b":24.232,"c":30,"t":"36天后的10月12日，陆地出现在眼前。"},{"a":24.4,"b":27.615,"c":46,"t":"1498年5月20日，船队抵达卡利卡特近海。"},{"a":27.735,"b":31.0,"c":47,"t":"“我们是为寻找基督徒和香料而来。”","s":"远征队使节的回答 · 《罗特伊罗》"},{"a":31.0,"b":33.697,"c":97,"t":"1573年，马尼拉大帆船贸易站稳了脚跟。"},{"a":33.817,"b":37.763,"c":98,"t":"美洲的白银换来了中国的丝绸。"},{"a":37.8,"b":41.651,"c":109,"t":"1588年8月7日夜，八艘燃火的船逼近了。"},{"a":42.651,"b":44.551,"c":110,"t":"阵形瓦解了"},{"a":45.351,"b":48.551,"c":111,"t":"西班牙舰队砍断锚缆，四散而去。"},{"a":48.8,"b":53.297,"c":127,"t":"其代价由原住民和非洲人承担。"},{"a":54.367,"b":60.0,"c":128,"t":"大海本为一体"}]}};
+  var MP_SUB = {"exploration-map":{"ko":[{"a":0.0,"b":3.0,"c":1,"t":"누가 바닷길을 차지했을까?"},{"a":3.0,"b":4.6,"c":2,"t":"리스본에서 출항"},{"a":4.75,"b":9.313,"c":4,"t":"1415년 8월 21일, 포르투갈이 세우타를 점령했다"},{"a":9.4,"b":13.573,"c":24,"t":"1488년, 폭풍에 밀린 배가 남쪽 끝을 돌았다"},{"a":13.693,"b":17.0,"c":25,"t":"돌아오는 길에 희망봉을 보았다"},{"a":17.0,"b":20.328,"c":29,"t":"9월 6일, 라고메라를 떠났다"},{"a":20.448,"b":24.232,"c":30,"t":"36일 뒤인 10월 12일, 육지가 보였다"},{"a":24.4,"b":27.615,"c":46,"t":"1498년 5월 20일, 함대가 칼리컷 앞바다에 닿았다"},{"a":27.735,"b":31.0,"c":47,"t":"“우리는 기독교인과 향신료를 찾으러 왔다”","s":"다 가마가 뭍에 보낸 죄수의 대답 · 『호테이루』"},{"a":31.0,"b":33.697,"c":97,"t":"1573년, 마닐라 갈레온 무역이 자리를 잡았다"},{"a":33.817,"b":37.763,"c":98,"t":"아메리카의 은이 중국의 비단과 맞바뀌었다"},{"a":37.8,"b":41.651,"c":109,"t":"1588년 8월 7일 밤, 불붙은 배 여덟 척이 다가왔다"},{"a":42.651,"b":44.551,"c":110,"t":"대형이 무너졌다"},{"a":45.351,"b":48.551,"c":111,"t":"스페인 함대는 닻줄을 끊고 흩어졌다"},{"a":48.8,"b":53.297,"c":127,"t":"그 대가는 원주민과 아프리카 사람들이 치렀다"},{"a":54.367,"b":60.0,"c":128,"t":"바다는 하나였다"}],"en":[{"a":0.0,"b":3.0,"c":1,"t":"Who would claim the sea routes?"},{"a":3.0,"b":4.6,"c":2,"t":"Sailing from Lisbon"},{"a":4.75,"b":9.313,"c":4,"t":"On August 21, 1415, Portugal seized Ceuta."},{"a":9.4,"b":13.573,"c":24,"t":"In 1488, driven by storms, his ship rounded the southern tip."},{"a":13.693,"b":17.0,"c":25,"t":"On the way home, he sighted the Cape of Good Hope."},{"a":17.0,"b":20.328,"c":29,"t":"On September 6, they left La Gomera."},{"a":20.448,"b":24.232,"c":30,"t":"Thirty-six days later, on October 12, land was sighted."},{"a":24.4,"b":27.615,"c":46,"t":"On May 20, 1498, the fleet reached the waters off Calicut."},{"a":27.735,"b":31.0,"c":47,"t":"“We have come in search of Christians and spices.”","s":"reply of a convict da Gama sent ashore · the Roteiro"},{"a":31.0,"b":33.697,"c":97,"t":"In 1573, the Manila galleon trade took hold."},{"a":33.817,"b":37.763,"c":98,"t":"American silver was exchanged for Chinese silk."},{"a":37.8,"b":41.651,"c":109,"t":"On the night of August 7, 1588, eight blazing ships bore down on them."},{"a":42.651,"b":44.551,"c":110,"t":"The formation broke"},{"a":45.351,"b":48.551,"c":111,"t":"The Spanish fleet cut its anchor cables and scattered."},{"a":48.8,"b":53.297,"c":127,"t":"The cost was paid by Indigenous peoples and Africans."},{"a":54.367,"b":60.0,"c":128,"t":"The seas became one."}],"ja":[{"a":0.0,"b":3.0,"c":1,"t":"だれが海路を手にするのか？"},{"a":3.0,"b":4.6,"c":2,"t":"リスボンより出航"},{"a":4.75,"b":9.313,"c":4,"t":"1415年8月21日、ポルトガルがセウタを占領した"},{"a":9.4,"b":13.573,"c":24,"t":"1488年、嵐に押された船が南端を回った"},{"a":13.693,"b":17.0,"c":25,"t":"帰路の途中で喜望峰を見た"},{"a":17.0,"b":20.328,"c":29,"t":"9月6日、ラ・ゴメラ島を出た"},{"a":20.448,"b":24.232,"c":30,"t":"36日後の10月12日、陸が見えた"},{"a":24.4,"b":27.615,"c":46,"t":"1498年5月20日、艦隊はカリカット沖に達した"},{"a":27.735,"b":31.0,"c":47,"t":"「われわれはキリスト教徒と香辛料を求めて来た」","s":"ダ・ガマが上陸させた囚人の返答 · 『ロテイロ』"},{"a":31.0,"b":33.697,"c":97,"t":"1573年、マニラ・ガレオン貿易が定着した"},{"a":33.817,"b":37.763,"c":98,"t":"アメリカの銀が中国の絹と交換された"},{"a":37.8,"b":41.651,"c":109,"t":"1588年8月7日の夜、火を放った8隻の船が迫った"},{"a":42.651,"b":44.551,"c":110,"t":"陣形が崩れた"},{"a":45.351,"b":48.551,"c":111,"t":"スペイン艦隊は錨綱を切って散り散りになった"},{"a":48.8,"b":53.297,"c":127,"t":"その代償は先住民とアフリカの人々が払った"},{"a":54.367,"b":60.0,"c":128,"t":"海はひとつだった"}],"zh-TW":[{"a":0.0,"b":3.0,"c":1,"t":"誰將掌控海路？"},{"a":3.0,"b":4.6,"c":2,"t":"自里斯本出航"},{"a":4.75,"b":9.313,"c":4,"t":"1415年8月21日，葡萄牙佔領休達。"},{"a":9.4,"b":13.573,"c":24,"t":"1488年，被風暴吹送的船隻繞過了南端。"},{"a":13.693,"b":17.0,"c":25,"t":"返航途中，他們看到了好望角。"},{"a":17.0,"b":20.328,"c":29,"t":"9月6日，船隊離開拉戈梅拉島。"},{"a":20.448,"b":24.232,"c":30,"t":"36天後的10月12日，陸地出現在眼前。"},{"a":24.4,"b":27.615,"c":46,"t":"1498年5月20日，船隊抵達卡利卡特近海。"},{"a":27.735,"b":31.0,"c":47,"t":"「我們是為尋找基督徒和香料而來。」","s":"達伽馬派上岸的囚犯的回答 · 《羅特伊羅》"},{"a":31.0,"b":33.697,"c":97,"t":"1573年，馬尼拉大帆船貿易站穩了腳跟。"},{"a":33.817,"b":37.763,"c":98,"t":"美洲的白銀換來了中國的絲綢。"},{"a":37.8,"b":41.651,"c":109,"t":"1588年8月7日夜，八艘燃火的船逼近了。"},{"a":42.651,"b":44.551,"c":110,"t":"陣形瓦解了"},{"a":45.351,"b":48.551,"c":111,"t":"西班牙艦隊砍斷錨纜，四散而去。"},{"a":48.8,"b":53.297,"c":127,"t":"其代價由原住民和非洲人承擔。"},{"a":54.367,"b":60.0,"c":128,"t":"大海本為一體"}],"zh-CN":[{"a":0.0,"b":3.0,"c":1,"t":"谁将掌控海路？"},{"a":3.0,"b":4.6,"c":2,"t":"自里斯本出航"},{"a":4.75,"b":9.313,"c":4,"t":"1415年8月21日，葡萄牙占领休达。"},{"a":9.4,"b":13.573,"c":24,"t":"1488年，被风暴吹送的船只绕过了南端。"},{"a":13.693,"b":17.0,"c":25,"t":"返航途中，他们看到了好望角。"},{"a":17.0,"b":20.328,"c":29,"t":"9月6日，船队离开拉戈梅拉岛。"},{"a":20.448,"b":24.232,"c":30,"t":"36天后的10月12日，陆地出现在眼前。"},{"a":24.4,"b":27.615,"c":46,"t":"1498年5月20日，船队抵达卡利卡特近海。"},{"a":27.735,"b":31.0,"c":47,"t":"“我们是为寻找基督徒和香料而来。”","s":"达·伽马派上岸的囚犯的回答 · 《罗特伊罗》"},{"a":31.0,"b":33.697,"c":97,"t":"1573年，马尼拉大帆船贸易站稳了脚跟。"},{"a":33.817,"b":37.763,"c":98,"t":"美洲的白银换来了中国的丝绸。"},{"a":37.8,"b":41.651,"c":109,"t":"1588年8月7日夜，八艘燃火的船逼近了。"},{"a":42.651,"b":44.551,"c":110,"t":"阵形瓦解了"},{"a":45.351,"b":48.551,"c":111,"t":"西班牙舰队砍断锚缆，四散而去。"},{"a":48.8,"b":53.297,"c":127,"t":"其代价由原住民和非洲人承担。"},{"a":54.367,"b":60.0,"c":128,"t":"大海本为一体"}]}};
   var USN_SUB_STATE = { mp:'', vm:'' };
   function mpRateFor(slug){ return (slug === 'exploration-map') ? 1.0 : MP_VIDEO_RATE; }
   var MP_VIDEO_V = { 'exploration-map':'clean1229', 'ww2-map':'20261231-1730', 'crusades-map':'20261231-1730' };
@@ -10898,8 +10881,8 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
-<script src="assets/usannote-wordbook.js?v=5" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=1.9" defer></script>
+<script src="assets/usannote-wordbook.js?v=7" data-work="home" defer></script>
+<script src="assets/shell/usn-shell.js?v=2.2" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.1" defer></script>
 </body>
 </html>

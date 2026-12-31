@@ -1623,13 +1623,11 @@ html.ux-idle .gold-side, html.ux-idle .gold-chip, html.ux-idle #fsWm{ opacity:0 
 
 /* ── 워터마크: B v4 + 골드 림 미니 우산 ── */
 .wm{ display:inline-flex; align-items:center; gap:4px; }
-.wm svg{ width:17px; height:17px; flex:0 0 17px; display:block; }
 #fsWm{ display:none; position:fixed; z-index:9250;
   right:max(12px, calc(env(safe-area-inset-right, 0px) + 10px));
   bottom:calc(var(--ux-dockh, 56px) + 14px + env(safe-area-inset-bottom, 0px) + var(--side-h, 0px) + 6px);
   align-items:center; gap:5px; padding:2px 4px; font-size:11px; font-weight:800; letter-spacing:-.01em; color:#eef4fb; opacity:.58;
   pointer-events:none; user-select:none; white-space:nowrap; text-shadow:0 1px 2px rgba(0,0,0,.7); transition:opacity .3s ease; }
-#fsWm svg{ width:18px; height:18px; display:block; }
 html.ux-fs #fsWm{ display:inline-flex; }
 html.ux-fs .mapbox .wm{ display:none !important; }
 
@@ -3302,7 +3300,6 @@ html.ux-idle #mapLgBtn, html.ux-idle3 #mapLgBtn, html.ux-idle-hold #mapLgBtn{ op
 .side > .hyb-rs{ padding:0 9px 7px 0 !important; } /* .side 는 테두리 1px 이 없어 상자(#mapbox·#timelinePanel)와 같은 시각 위치로 1px 보정 */
 #mapbox > .hyb-rs svg{ position:static !important; inset:auto !important; }
 /* 지도 안 워터마크: 우산 아이콘·글자 분리(gap) + // 핸들 왼쪽으로 비켜 앉기 */
-#mapbox .wm svg{ position:static !important; inset:auto !important; }
 #mapbox .wm{ display:inline-flex !important; align-items:center !important; gap:5px !important; }
 html:not(.ux-fs) .stage-col .mapbox .wm{ right:42px; }
 
@@ -3366,6 +3363,7 @@ html.desc-fold .side{ border-radius:14px !important; }
 .speechbar .pt{ width:48px; min-width:48px; height:60px; flex:0 0 48px; border-radius:7px; overflow:hidden;
   border:1px solid rgba(233,189,108,.72); background:#0b1728; box-shadow:0 4px 12px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.05); }
 .speechbar .pt img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
+.speechbar .pt:empty{ display:none; }   /* 512px 초상화 원본을 구하기 전의 명언은 글만 보인다 */
 
 /* ═══ [2026-12-29 #59507·#59518] 지도 좌하단 한 덩어리 캡슐 [세로폰 | 가로폰 | ▲] — 슬레이트 글래스 · 12px 라운드 · 1px 세로 헤어라인 ═══ */
 #mapCtrl{
@@ -3745,7 +3743,6 @@ html.ov-on:not(.ov-idle):not(#_) body :is(.gv-edge,.gv-chip){ opacity:1 !importa
    data-at="cam" 과 #fsWm = [자동 카메라 ON] 아래 · 자막 위 · 오른쪽 끝 12px. 자막 높이(--fscap = 자막 높이 + 24)만 따라가므로 5초 뒤 버튼이 사라져도 움직이지 않는다
    data-at="map" = 학습 · 60초 미리보기: 지도 오른쪽 끝에 붙는 불투명한 이름표 */
 html:not(#_) body #mapbox .wm[data-at="cam"], html:not(#_) body #fsWm{ left:auto !important; top:auto !important; right:calc(12px + env(safe-area-inset-right,0px)) !important; height:16px; margin:0; padding:0; font-size:11px; line-height:16px; color:#eef4fb; opacity:.82 !important; pointer-events:none !important; transition:none !important; text-shadow:0 0 2px #050810,0 1px 3px rgba(3,6,12,.95),0 0 8px rgba(3,6,12,.8); }
-html:not(#_) body #mapbox .wm[data-at="cam"] svg, html:not(#_) body #fsWm svg{ width:16px; height:16px; flex:0 0 16px; filter:drop-shadow(0 1px 2px rgba(3,6,12,.9)); }
 html:not(#_) body #mapbox .wm[data-at="cam"]{ bottom:10px !important; z-index:5; }
 html:not(#_):not(.usn-clean) body #mapbox .wm[data-at="cam"]{ visibility:visible !important; }   /* 범례를 펼쳐도 남는다. 촬영 화면(?clean=1)은 그쪽 숨김 규칙을 따른다 */
 html:not(#_).mv-wide body #mapbox .wm[data-at="cam"]{ bottom:16px !important; }
@@ -3761,7 +3758,6 @@ html.ux-fs.gv2.cap-off:not(#_) body :is(#dock,#legend,#speechBar){ translate:0 -
 /* [세로|가로] 버튼은 스크립트가 조작 막대를 재어 이미 따라 올라가므로 그만큼 뺀다 */
 html.ux-fs.gv2:not(.cap-off):not(#_) body #mapCtrl{ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 14px)); }
 /* 노란 우산: 9편의 그림 파일은 그대로 두고 색만 여기서 정한다 */
-html body :is(.wm,#fsWm) svg > path[fill="#0E1E36"]{ fill:#F4C95D; } html body :is(.wm,#fsWm) svg > path[stroke="#FFFFFF"]{ stroke:#F4C95D; } html body :is(.wm,#fsWm) svg > :is(circle,path[stroke="#F4C95D"]){ opacity:0; }
 /* 경계 자료 출처(CC BY 4.0): 하단 바의 재생 바와 버튼 사이 한 줄. 넓은 화면은 버튼과 같은 줄 */
 html:not(#_) body .wm-src:is([data-at="dock"],[data-at="cam"]){ position:absolute; z-index:3; margin:0; font-size:9px; font-weight:500; line-height:9px; letter-spacing:0; white-space:nowrap; color:rgba(238,244,251,.74); pointer-events:none; user-select:none; }
 html:not(#_) body .wm-src[data-at="dock"]{ right:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(62px + env(safe-area-inset-bottom,0px)); }
@@ -3911,7 +3907,7 @@ var HTML=String.raw`<div class="app">
 <button type="button" class="zg-btn" id="zgOut" aria-label="지도 축소">−</button>
 </div>
 <div class="eraTag"><span class="eno" id="tagNo">장면 1 / {{N}}</span><span class="enm" id="tagNm">{{T0}}</span></div>
-<div class="wm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="expWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="expWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#expWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#expWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span>{{CREDITMAP}}</div>
+<div class="wm" aria-hidden="true"><span>usannote.com</span>{{CREDITMAP}}</div>
 </div>
 <div class="legend" id="legend"></div>
 </section>
@@ -4024,7 +4020,7 @@ var HTML=String.raw`<div class="app">
 <div class="sel-def" id="selDef"></div>
 <div class="sel-links" id="selLinks" hidden><a id="selWiki" href="https://ko.wikipedia.org/" target="_blank" rel="noopener">위키백과</a><a id="selGoogle" href="https://www.google.com/" target="_blank" rel="noopener">구글 검색</a></div>
 </div>
-<div id="fsWm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="expFsWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="expFsWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#expFsWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#expFsWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>`;
+<div id="fsWm" aria-hidden="true"><span>usannote.com</span></div>`;
 
 /* ───────── 2D 바탕 지도: map2d.svg 가 없으면 geo 에서 그린다 (3D 를 못 쓰는 기기와 이름표 자리용) ───────── */
 /* 좌표 압축 풀기(zig-zag varint base64). 압축하지 않은 [[[lon,lat,lon,lat,…]]] 배열도 받는다 */
@@ -6055,15 +6051,16 @@ if (dAudio){
 /* ── 위인 명대사 초상화 · 자막 바 ── */
 var STAR = 'M0 -2.6 L0.76 -0.8 L2.7 -0.8 L1.15 0.4 L1.7 2.3 L0 1.1 L-1.7 2.3 L-1.15 0.4 L-2.7 -0.8 L-0.76 -0.8 Z';
 var PORTRAIT = EP.quoteArt || {};
-var sPreview = false, sHideT = 0, sFadeT = 0;
+var sQuiet = false, sPreview = false, sHideT = 0, sFadeT = 0;
 function hideSpeech(now){
   clearTimeout(sHideT); sHideT = 0; clearTimeout(sFadeT); sFadeT = 0;
   var sb = $('#speechBar'); if (!sb) return;
   sb.classList.remove('on'); sb.setAttribute('aria-hidden', 'true');
   var qb = document.getElementById('quoteBtn'); if (qb) qb.setAttribute('aria-pressed', 'false');
-  sPreview = false;
+  sPreview = sQuiet = false;
 }
 function renderSpeech(S){
+  if (sQuiet && !(S && S.quote)) S = mergedScene(cur, I18N.cap || I18N.ui, true);   /* 재생 중에는 카드 글에서 명언이 빠져 있다 */
   var sb = $('#speechBar'), q = S && S.quote;
   if (!q){ sb.innerHTML = ''; return; }
   sb.innerHTML = '<div class="pt" data-sheet="' + q.sheet + '">' + (FIGURES[q.sheet] ? '<img src="' + USN.url(FIGURES[q.sheet].img) + '" alt="" width="320" height="400" decoding="async">' : (PORTRAIT[q.sheet] || '')) + '</div>'
@@ -6117,6 +6114,21 @@ function syncSpeechState(){
   var playingThis = (dPlayingEra === cur && dAudio && !dAudio.paused);
   if (playingThis) speechTick(); else if ($('#speechBar').classList.contains('on') && !sPreview) showSpeech(false);
 }
+
+/* 해설 녹음에 없는 명언(quote 에 t0 이 없음): 감상 모드에서 장면 재생이 끝나 갈 때 자막 바로 한 번 보여 준다. 소리는 나지 않는다 */
+var QUIET_AT = 80, quietDone = -1;
+setInterval(function(){
+  var S = SCENES[cur], q = S && S.quote;
+  if (!q || q.t0 != null || sPreview || !document.documentElement.classList.contains('mv-watch')) return;
+  var voice = dPlayingEra === cur && dAudio && !dAudio.paused && dAudio.duration > 0, d = !voice && window.USAN_DGATE && USAN_DGATE.state(), p = null;
+  if (voice) p = dAudio.currentTime / dAudio.duration * 100; else if (d && d.scene === cur && d.playing) p = d.pct;
+  if (p == null) return;
+  if (p < QUIET_AT){ quietDone = -1; return; }
+  if (quietDone === cur) return;
+  quietDone = cur; sQuiet = true; renderSpeech(null);
+  sPreview = true; showSpeech(true); clearTimeout(sHideT);
+  sHideT = setTimeout(function(){ if (sPreview) hideSpeech(true); }, 6500);
+}, 400);
 
 (function bindDocentBar(){
   var db = document.getElementById('docentBtn'); if (db) db.addEventListener('click', function(){ toggleDoc(cur); });
