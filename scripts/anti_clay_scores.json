@@ -253,14 +253,17 @@
  },
  "museum/silkroad-trade-3d.html": {
   "verdict": "PASS",
-  "score": 91,
-  "hash": "aaaa8c30b9c89700",
-  "date": "2026-12-31",
+  "score": 86,
+  "hash": "981aa74327c7240f",
+  "date": "2027-01-01",
   "scenes": [
-   92,
-   92,
+   91,
+   91,
    89,
-   92
+   93,
+   81,
+   87,
+   86
   ],
   "why": []
  },

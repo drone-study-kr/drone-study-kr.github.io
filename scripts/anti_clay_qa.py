@@ -46,7 +46,7 @@ FLOOR = dict(mosaic=1.5,              # 격자 계단: 대항해시대 1.01, 이
 EXTRA = ['korea-3d-hub.html']         # usan_qa.discover() 목록에 없는 3D 쪽
 # 주소로 장면을 고르는 방식이 다른 편. 나머지는 ?t=초 (엔진이 알려 주는 전체 길이의 비율)
 SCENES = {
-    'museum/silkroad-trade-3d.html': ['', '&scene=1', '&scene=4', '&scene=7'],
+    'museum/silkroad-trade-3d.html': ['', '&scene=1', '&scene=4', '&scene=7', '&ground=desert', '&ground=changan', '&ground=samarkand'],   # 뒤의 셋은 지상 무대
     'museum/naval-battles-12-3d.html': ['', '&t=30', '&battle=trafalgar&t=20', '&battle=midway&t=20'],
     'museum/world-architecture-3d.html': ['', '&t=8', '&t=20', '&t=32', '&t=44'],
     'specials/stardust-3d.html': [''],

@@ -67,6 +67,7 @@
 | 명작관·스페셜의 본문 | `assets/wordbook/`의 같은 편 JSON |
 | `assets/map-fix/`, `assets/map-ux.js`, `assets/usannote-quiz-share.js`, `assets/discovery-3d-embed/usannote-gfx-v2.js` | `assets/core-v3.js` 안의 같은 부분 |
 | JS, CSS, JSON, 그림 파일 | 그 파일을 부르는 모든 주소의 `?v=` 값 |
+| `museum/silkroad/models.js` | `museum/silkroad/tools/bake_ao.js`로 `ao.bin`을 다시 굽는다. 무대 그림이 달라지면 `still-*.webp`도 |
 | 대표 그림 | 이전 그림을 `_backup/`에 보관 |
 | 저장하거나 수집하는 정보 | `privacy.html` 5개국어 문장을 먼저 |
 
