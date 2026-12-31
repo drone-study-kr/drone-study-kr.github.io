@@ -204,6 +204,7 @@ function lay(o, E) {
   var w = clamp(5.4 * o.size * E.s, E.W < 520 ? 19 : 26, E.W < 520 ? 34 : 50), gs = clamp(w * .78 / Math.max(1, (o.gap || w / E.s) * .55 * E.s), 1, 2.6), mx = 0, mz = 0, jump = o._p == null || Math.abs(E.pct - o._p) > 1.2; if (jump || !o._off) o._off = {};
   for (i = 0; i < o.count; i++) { var q = F.navalPos(o, i, E.pct); N.push({ i: i, q: q }); mx += q.x / o.count; mz += q.z / o.count; }
   N.forEach(function (n) { var x = mx + (n.q.x - mx) * gs, z = mz + (n.q.z - mz) * gs, l = st.ll(x, z), r = w * .72 / ppd, t = toSea(l[0], l[1], r), f = o._off[n.i], dx = t[0] - l[0], dy = t[1] - l[1]; if (f) { /* 밀려나는 양은 부드럽게 바꾸되, 그 사이에도 땅에는 오르지 않는다 */ var ax = mix(f[0], dx, .16), ay = mix(f[1], dy, .16); if (depth(l[0] + ax, l[1] + ay) >= r * .8) { dx = ax; dy = ay; } } o._off[n.i] = [dx, dy]; n.ll = [l[0] + dx, l[1] + dy]; var v = st.xz(n.ll[0], n.ll[1]), P = E.at(v[0], v[1]), A = E.at(v[0] + n.q.tx * 2, v[1] + n.q.tz * 2); n.x = P[0]; n.y = P[1]; n.d = A[0] - P[0] >= 0 ? 1 : -1; });
+  if (root.__SEALOG) N.forEach(function (n) { root.__SEALOG.push({ k: 'fleet' + o.i + '/' + n.i, d: +depth(n.ll[0], n.ll[1]).toFixed(3) }); });
   N.w = w; o._Q = N; o._t = E.T; o._p = E.pct; o._w = E.W; return N;
 }
 function fleet(c, o, E, I) {
