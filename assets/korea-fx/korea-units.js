@@ -126,6 +126,20 @@ function sprite(kind, col, st) {
 function put(c, kind, col, st, x, y, H, dir, rot, al) { var s = sprite(kind, col, st), k = H / 100; c.save(); c.globalAlpha *= al; c.translate(x, y); if (rot) c.rotate(rot); c.scale(dir * k, k); c.drawImage(s.c, -s.ax, -s.ay); c.restore(); }
 function flag(c, x, y, H, col, T, dir) { var w = H * .46, h = H * .7, y0 = y - H * 1.95, j; line(c, '#0a111b', H * .11, [x, y, x, y0]); line(c, '#d9c08a', H * .055, [x, y, x, y0]); c.beginPath(); c.moveTo(x, y0); for (j = 0; j <= 5; j++) c.lineTo(x - dir * w * j / 5, y0 + Math.sin(T * 4 - j) * H * .035 * j / 5); for (j = 5; j >= 0; j--) c.lineTo(x - dir * w * j / 5, y0 + h + Math.sin(T * 4 - j) * H * .035 * j / 5 + (j % 2 ? H * .07 : 0)); c.closePath(); c.fillStyle = col; c.fill(); c.strokeStyle = '#0a111b'; c.lineWidth = Math.max(1, H * .04); c.stroke(); oval(c, 'rgba(255,248,226,.92)', x - dir * w * .5, y0 + h * .46, H * .1); }
 
+/* ═ 병사는 땅 위로만 ═  부대가 바다에 걸치면 먼저 부대를 통째로 가까운 땅으로 옮기고, 그래도 물에 선 병사는 한 명씩 뭍으로 올린다.
+   가까운 땅이 없는 바다 한가운데(배로 건너는 구간)에서는 그리지 않는다. 돌려주는 값은 진하기 0~1 */
+function ashore(o, E, B, G, H) {
+  if (!B.length || !root.HIST_SEA || !root.HIST_SEA.ready()) return 1; var st = E.st, a = st.ll(0, 0), P0 = E.at(0, 0), v = st.xz(a[0] + .2, a[1]), w = st.xz(a[0], a[1] + .2), g = st.xz(a[0], a[1]), P1 = E.at(v[0], v[1]), P2 = E.at(w[0], w[1]); P0 = E.at(g[0], g[1]);
+  var ax = (P1[0] - P0[0]) * 5, ay = (P1[1] - P0[1]) * 5, bx = (P2[0] - P0[0]) * 5, by = (P2[1] - P0[1]) * 5, D0 = ax * by - ay * bx; if (Math.abs(D0) < 1e-6) return 1;
+  function wet(x, y) { x -= P0[0]; y -= P0[1]; var d = depth(a[0] + (x * by - y * bx) / D0, a[1] + (y * ax - x * ay) / D0); return d === 9 ? -1 : d; /* 9 = 자료 바깥(만주·연해주 내륙) */ }
+  var ppd = Math.max(1, Math.hypot(bx, by)), need = -Math.min(.05, H * .16 / ppd), i, r, n, bad = function (dx, dy) { var z = 0; for (i = 0; i < B.length; i++) { var d = wet(B[i].x + dx, B[i].y + dy); if (d > need) z += Math.min(1, .35 + (d - need) * ppd / H); } return z / B.length; };
+  var best = [0, 0], b0 = bad(0, 0), bc = b0, jump = o._gp == null || Math.abs(E.pct - o._gp) > 1.2; if (b0 > .01) { var pv = o._go || [0, 0]; for (r = 1; r <= 15; r++) for (n = 0; n < 20; n++) { var x = Math.cos(n * .31416) * r * H * .3, y = Math.sin(n * .31416) * r * H * .3, c = bad(x, y) + r * .022 + (jump ? 0 : Math.hypot(x - pv[0], y - pv[1]) / H * .02); if (c < bc) { bc = c; best = [x, y]; } } }
+  var f = o._go, k = jump || !f ? 1 : .14; f = o._go = f ? [mix(f[0], best[0], k), mix(f[1], best[1], k)] : best; o._gp = E.pct; var out = 0;
+  B.forEach(function (b) { b.x += f[0]; b.y += f[1]; if (wet(b.x, b.y) <= need * .4) return; for (var R = H * .2; R < H * 2.6; R += H * .2) for (var j = 0; j < 16; j++) { var x = b.x + Math.cos(j * .3927) * R, y = b.y + Math.sin(j * .3927) * R; if (wet(x, y) <= need) { b.x = x; b.y = y; return; } } b.off = 1; out++; });
+  for (i = B.length; i--;) if (B[i].off) B.splice(i, 1); G[0] += f[0]; G[1] += f[1];
+  if (root.__SEALOG) root.__SEALOG.push({ k: 'army' + (o.id || o.i), n: B.length, sea: B.filter(function (b) { return wet(b.x, b.y) > .004; }).length, out: out });
+  return clamp(1.6 - out / (out + B.length) * 1.6);
+}
 function army(c, o, E) {
   var f = F.fieldFrame(o, E.pct), m = f.m, P = E.at(m.x, m.z), W = E.W, cav = o.unit === 'cavalry', L = o._lk || (o._lk = looks(o)), small = o.size < .75 && o.size > .62 ? 1 : 1;
   if (P[0] < -120 || P[1] < -120 || P[0] > W + 120 || P[1] > E.H + 120) return;
@@ -146,8 +160,9 @@ function army(c, o, E) {
     if (run) { x += (hash(i, 6) - .5) * H * 2.6 * kf; y += (hash(i, 7) - .5) * H * 1.5 * kf; }
     B.push({ i: i, x: x, y: y, st: st, dead: dead, bob: bob });
   }
+  var sunk = ashore(o, E, B, G, H); if (sunk <= .02) return;
   B.sort(function (a, b) { return a.y - b.y; });
-  var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, base = c.globalAlpha * (o.a == null ? 1 : o.a) * (run ? 1 - ss(.65, 1, kf) : 1), mid = Math.floor(B.length / 2); c.globalAlpha = base;
+  var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, base = c.globalAlpha * sunk * (o.a == null ? 1 : o.a) * (run ? 1 - ss(.65, 1, kf) : 1), mid = Math.floor(B.length / 2); c.globalAlpha = base;
   B.forEach(function (b) { c.fillStyle = 'rgba(4,8,14,.38)'; c.beginPath(); c.ellipse(b.x, b.y, H * (cav ? .55 : .27), H * .1, 0, 0, 7); c.fill(); });
   if ((cav || run) && (f.mv > 0 || run)) for (i = 0; i < 14; i++) { var z = (E.T * .9 + hash(i, 9)) % 1, w = B[i % B.length]; if (!w) break; c.fillStyle = 'rgba(222,200,160,' + (.3 * (1 - z)).toFixed(3) + ')'; c.beginPath(); c.arc(w.x - dir * H * (.5 + z * .8), w.y - H * .05 - z * H * .16, H * (.08 + .2 * z), 0, 7); c.fill(); }
   B.forEach(function (b, j) {

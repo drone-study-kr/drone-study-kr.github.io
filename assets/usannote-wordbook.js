@@ -1,4 +1,4 @@
-/* 우산노트 상단 캡슐·설명 창·단어장 v4 — 메인(index.html)·지도 9편·museum 전편·specials 전편 공통
+/* 우산노트 상단 캡슐·설명 창·단어장 v5 — 메인(index.html)·지도 9편·museum 전편·specials 전편 공통
    · 오른쪽 위 1줄 캡슐: [지구본▾ | 단어장 | 소리 | 자막 | 전체화면 | 설정]. 다크 모드와 화면 회전은 설정 안에 있다
      소리·자막·전체화면·회전의 목록과 동작은 assets/usannote-hud.js 의 UsannoteHUD.tools 가 내준다(hud-config.json 의 buttons 로 켜고 끔)
    · 공용 셸(assets/shell)이 붙은 편에서는 셸의 캡슐이 이 캡슐을 대신한다. 상태와 동작은 여기 것을 그대로 쓴다
@@ -6,7 +6,7 @@
      5초 동안 조작이 없으면 캡슐과 함께 옅어지고(시간·곡선은 hud-config.json), 장면이 바뀌면 다시 나온다. 창을 만지며 읽는 동안에는 사라지지 않는다
    · 단어장 담기(별)는 캡슐의 단어장 창 한 곳에만 있다
    · 단어장 창은 떠 있는 창이다: 머리줄로 옮기고, 왼쪽 아래 손잡이로 크기를 바꾸고, 화면 옆으로 밀면 얇은 탭으로 들어간다. 자리·크기는 화면 종류마다 따로 남는다
-   · 담을 때 그 자리의 주소(sourceUrl · year · scene · itemId · lang)를 함께 남기고 [바로 가기]로 그 장면을 연다. 명작관·스페셜의 ?scene= ?item= ?year= 도 이 파일이 읽는다(지도는 usannote-deeplink.js)
+   · 담을 때 그 자리의 주소(sourceUrl · year · scene · itemId · lang)를 함께 남기고 [바로 가기]로 그 장면을 연다. 명작관·스페셜의 ?scene= ?item= ?year= 도 이 파일이 읽고, 앞서 나간 ?at=항목 주소도 그대로 열린다(지도는 usannote-deeplink.js)
    · 내려받기 파일은 assets/usannote-wordbook-export.js 가 브라우저 안에서 만든다
    · 지도 9편은 단어집 창(#vocPanel) 안의 단추로 연다. 캡슐과 설명 창은 붙이지 않는다
    · 메인은 헤더에 이미 있는 2×2 단추(#hdrBook)에 창만 붙인다. 지도 용어 5개국어는 assets/wordbook/maps.json
@@ -17,7 +17,7 @@
 var D=document,R=D.documentElement,W=window,Q=null;
 try{Q=new URLSearchParams(location.search)}catch(e){}
 if(Q&&(Q.get('clean')==='1'||Q.has('card')||Q.get('preview')==='60'))return;
-var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=1',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=1',ME.src).href;
+var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=1',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=2',ME.src).href;
 var K={book:'usannote_wordbook_v1',maps:'usannote_vocab_v1',view:'usannote_wordbook_view_v1',theme:'usannote_wordbook_theme_v1',desc:'usannote_desc_v1',win:'usannote_wordbook_win_v1'};
 var LN=['한국어','English','日本語','繁體中文','简体中文'],LC=['ko','en','ja','zh-tw','zh-cn'],LT=['ko','en','ja','zh-Hant','zh-Hans'];
 var T={
@@ -247,11 +247,12 @@ function tonePanel(ks,names){
 var ui=el('div');ui.id='uwb';
 var box=el('div','uwb-box'),bDark,bBook=A.home?$('#hdrBook'):ibtn('book','book'),bLang=ibtn('lang','lang'),bSet=ibtn('gear','set'),badge=el('i','uwb-n');
 if(!bBook)return;
-/* 캡슐 차례: 언어 · 단어장 · (소리 · 자막 · 전체화면) · 설정. 다크 모드와 회전은 설정 안 */
+/* 작품(명작관·스페셜)은 4×2 박스: 다크 · 단어장 · 언어 · 설정 / 전체화면 · 회전 · 소리 · 자막. 목록 쪽은 캡슐: 언어 · 단어장 · 설정(다크 모드는 설정 안) */
+var four=!A.home&&!A.list;if(four)R.classList.add('uwb-4x2');
 var tools=el('span','uwb-tools'),bRot=null;tools.hidden=true;
-box.setAttribute('role','toolbar');bBook.appendChild(badge);if(!A.home)[bLang,bBook,tools,bSet].forEach(function(b){box.appendChild(b)});
+box.setAttribute('role','toolbar');bBook.appendChild(badge);if(!A.home)(four?[bBook,bLang,bSet,tools]:[bLang,bBook,tools,bSet]).forEach(function(b){box.appendChild(b)});
 bLang.className='uwb-lang';
-/* 공용 셸(assets/shell/usn-shell.js)이 있으면 위쪽 캡슐은 셸 것 하나만 보이고, 셸이 이 이름표로 찾아 대신 눌러 준다 */
+/* 공용 셸(assets/shell/usn-shell.js)이 이 이름표로 단추를 찾는다 */
 if(!A.home){bLang.setAttribute('data-u','lang');bBook.setAttribute('data-u','book');bSet.setAttribute('data-u','set')}
 bBook.setAttribute('aria-haspopup','dialog');bLang.setAttribute('aria-haspopup','menu');bLang.setAttribute('aria-expanded','false');bSet.setAttribute('aria-expanded','false');
 var pLang=el('div','uwb-pop uwb-langs'),pSet=el('div','uwb-pop uwb-set');pLang.hidden=pSet.hidden=true;
@@ -260,7 +261,8 @@ LN.forEach(function(n,i){var b=el('button','uwb-li',n);b.lang=LT[i];b.setAttribu
 /* 설정 맨 위: 다크 모드 · 화면 회전 */
 function rowBtn(n,k){var b=el('button','uwb-row'),i=el('i'),x=el('span');i.innerHTML=svg(n);x._k=k;b.appendChild(i);b.appendChild(x);return b}
 bDark=rowBtn('moon','dark');bDark.setAttribute('data-u','dark');bRot=el('button','uwb-row');bRot.innerHTML='<i>'+svg('rotate')+'</i><span></span>';bRot.hidden=true;bRot.setAttribute('data-u','rotate');
-var rows=el('div','uwb-rows');rows.appendChild(bDark);rows.appendChild(bRot);pSet.appendChild(rows);
+if(four){bDark=ibtn('moon','dark');bDark.setAttribute('data-u','dark');box.insertBefore(bDark,bBook)}
+else{var rows=el('div','uwb-rows');rows.appendChild(bDark);rows.appendChild(bRot);pSet.appendChild(rows)}
 bRot.addEventListener('click',function(){pop(null);var T0=hudTools();if(T0)T0.act('rotate')});
 var h3=el('h3');h3._k='view';pSet.appendChild(h3);pSet.appendChild(tonePanel(['sat','bri','con']));
 var slot=el('div','uwb-slot');pSet.appendChild(slot);
@@ -281,7 +283,7 @@ hT.id='uwbH';dlg.setAttribute('aria-labelledby','uwbH');head.appendChild(hT);hea
 LN.forEach(function(n,i){var b=el('button',null,n);b.setAttribute('role','tab');b.setAttribute('aria-controls','uwbMain');b.lang=LT[i];b.addEventListener('click',function(){tab=i;picked=true;draw()});tabs.appendChild(b)});
 tabs.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?4:0;if(!d)return;e.preventDefault();tab=(tab+d)%5;picked=true;draw();tabs.children[tab].focus()});
 /* 아래 줄: 크기 손잡이 · [화면 조절] · [내려받기와 출력]. 펼친 칸은 줄 위로 열린다 */
-var bar=el('div','uwb-bar'),pTone=el('div','uwb-pn'),pOut=el('div','uwb-pn'),FMT=[['txt','TXT','txt'],['csv','CSV','csv'],['docx','Word .docx','docx'],['doc','Word .doc','doc'],['pdf','PDF','pdf'],['anki','Anki','tsv'],['md','Markdown','md']],five=false,addr=true,outB=[];
+var bar=el('div','uwb-bar'),pTone=el('div','uwb-pn'),pOut=el('div','uwb-pn'),FMT=[['txt','TXT','txt'],['csv','CSV','csv'],['docx','Word .docx','docx'],['doc','Word .doc','doc'],['xlsx','Excel','xlsx'],['pdf','PDF','pdf'],['anki','Anki','tsv'],['md','Markdown','md']],five=false,addr=true,outB=[];
 function fold(k,p){var b=el('button','uwb-fd'),n=el('span');n._k=k;b.innerHTML=svg('tri');b.appendChild(n);p.hidden=true;b.setAttribute('aria-expanded','false');b.addEventListener('click',function(){var on=p.hidden;[].forEach.call(bar.querySelectorAll('.uwb-fd'),function(x){x.setAttribute('aria-expanded',x===b&&on?'true':'false')});pTone.hidden=pOut.hidden=true;p.hidden=!on});bar.appendChild(b)}
 bar.appendChild(grip);fold('view',pTone);fold('out',pOut);
 pTone.appendChild(tonePanel(['sat','con','op'],{con:'shade'}));
@@ -300,26 +302,29 @@ D.addEventListener('pointerdown',function(e){if(!(e.target.closest&&e.target.clo
 
 var tS=0;function say(m){toast.textContent=m;toast.classList.add('on');lay.appendChild(toast);clearTimeout(tS);tS=setTimeout(function(){toast.classList.remove('on')},2600)}
 function pop(p){[[pLang,bLang],[pSet,bSet]].forEach(function(x){var on=x[0]===p&&x[0].hidden;x[0].hidden=!on;x[1].setAttribute('aria-expanded',on?'true':'false')});if(p===pSet&&A.panel)A.panel(slot)}
-bLang.addEventListener('click',function(){pop(pLang)});bSet.addEventListener('click',function(){pop(pSet)});
+bLang.addEventListener('click',function(){pop(pLang)});/* ⚙ 는 연표·범례·화질이 든 공용 셸의 설정 창을 열고, 화면 색 조절·자료 출처 창은 그 안에서 연다 */
+var SH=four&&W.USHELL;if(SH)SH.picture=function(){pop(pSet)};
+bSet.addEventListener('click',function(){if(SH&&SH.settings&&pSet.hidden){pop(null);SH.settings(bSet)}else pop(pSet)});
+tools.addEventListener('click',function(){pop(null)});
 
 /* ── 테마 ── */
-function theme(){var l=A.home?R.getAttribute('data-theme')!=='dark':get(K.theme,'dark')==='light';R.classList.toggle('uwb-light',l);if(A.home)return;bDark.setAttribute('aria-pressed',l?'false':'true');bDark.firstChild.innerHTML=svg(l?'sun':'moon')}
-if(!A.home)bDark.addEventListener('click',function(){var l=!R.classList.contains('uwb-light');if(!put(K.theme,l?'light':'dark')){R.classList.toggle('uwb-light',l);bDark.setAttribute('aria-pressed',l?'false':'true');bDark.firstChild.innerHTML=svg(l?'sun':'moon')}else theme()});
+function theme(){var l=A.home?R.getAttribute('data-theme')!=='dark':get(K.theme,'dark')==='light';R.classList.toggle('uwb-light',l);if(A.home)return;bDark.setAttribute('aria-pressed',l?'false':'true');(four?bDark:bDark.firstChild).innerHTML=svg(l?'sun':'moon')}
+if(!A.home)bDark.addEventListener('click',function(){var l=!R.classList.contains('uwb-light');if(!put(K.theme,l?'light':'dark')){R.classList.toggle('uwb-light',l);bDark.setAttribute('aria-pressed',l?'false':'true');(four?bDark:bDark.firstChild).innerHTML=svg(l?'sun':'moon')}else theme()});
 
 /* ── 캡슐의 소리 · 자막 · 전체화면 (usannote-hud.js) ── */
 function hudTools(){var H=W.UsannoteHUD;return H&&H.tools?H.tools():null}
 var tSig='';
 function paintTools(){
  var X=hudTools();if(!X||A.home)return;
- var L=X.list.filter(function(x){return x.k!=='rotate'}),r=X.list.filter(function(x){return x.k==='rotate'})[0],order=['audio','cc','fullscreen'],k;
+ var L=X.list.filter(function(x){return four||x.k!=='rotate'}),r=X.list.filter(function(x){return x.k==='rotate'})[0],order=four?['fullscreen','rotate','audio','cc']:['audio','cc','fullscreen'],k;
  L.sort(function(a,b){return order.indexOf(a.k)-order.indexOf(b.k)});
  bRot.hidden=!r;if(r)bRot.lastChild.textContent=r.label;
  k=L.map(function(x){return x.k}).join();
  if(k!==tSig){tSig=k;tools.textContent='';L.forEach(function(x){var b=el('button','uwb-tool');b.setAttribute('data-k',x.k);b.innerHTML=svg(x.k);b.addEventListener('click',function(){var Y=hudTools();if(Y)Y.act(x.k)});tools.appendChild(b)});tools.hidden=!L.length;measure()}
- L.forEach(function(x,i){var b=tools.children[i];if(b.title!==x.label){b.title=x.label;b.setAttribute('aria-label',x.label)}b.setAttribute('aria-pressed',x.on?'true':'false')})}
+ L.forEach(function(x,i){var b=tools.children[i];if(b.title!==x.label){b.title=x.label;b.setAttribute('aria-label',x.label)}if(x.on!==null)b.setAttribute('aria-pressed',x.on?'true':'false')})}
 addEventListener('usannote:hud-tools',paintTools);
 /* 캡슐 폭을 재서 제목이 겹치지 않게 비워 둔다 */
-function measure(){if(R.hasAttribute('data-usn')){if(measure.w){measure.w='';R.style.removeProperty('--ub-w')}return}var w=box.offsetWidth+'px';if(w!==measure.w&&box.offsetWidth){measure.w=w;R.style.setProperty('--ub-w',w)}}
+function measure(){if(four)return;if(R.hasAttribute('data-usn')){if(measure.w){measure.w='';R.style.removeProperty('--ub-w')}return}var w=box.offsetWidth+'px';if(w!==measure.w&&box.offsetWidth){measure.w=w;R.style.setProperty('--ub-w',w)}}
 if(!A.home)addEventListener('resize',measure);
 
 /* ── 설명 창 ── */
@@ -453,7 +458,8 @@ head.addEventListener('pointermove',function(e){var d=moved(e),M,q,x,o;if(!d||mv
 grip.addEventListener('pointerdown',function(e){if(e.button||mv)return;track(e,'size')});
 grip.addEventListener('pointermove',function(e){var d=moved(e);if(!d)return;dlg.classList.add('uwb-mv');lay1(grow(mv.q,d.x,d.y))});
 function grow(q,dx,dy){var M=room(),r=q.x+q.w,w=mid(Math.min(MINW,r-M.l),q.w-dx,Math.min(960,r-M.l)),h=mid(Math.min(MINH,M.H-M.b-q.y),q.h+dy,M.H-M.b-q.y);return{x:r-w,y:q.y,w:w,h:h}}
-function done(e){if(!mv||e.pointerId!==mv.id)return;var m=mv;mv=null;dlg.classList.remove('uwb-mv','uwb-tuck');if(!m.go)return;if(m.side&&e.type==='pointerup'){lay1(m.q);stow(m.side,true);return}keep(m.side?m.q:box4())}
+function done(e){if(!mv||e.pointerId!==mv.id)return;var m=mv;mv=null;dlg.classList.remove('uwb-mv','uwb-tuck');if(!m.go)return;/* 가장자리에서는 기기의 뒤로 가기 동작이 끌기를 끊기도 한다(pointercancel). 그때도 옆으로 넣은 것으로 본다 */
+ if(m.side){lay1(m.q);stow(m.side,true);return}keep(box4())}
 [head,grip].forEach(function(x){['pointerup','pointercancel','lostpointercapture'].forEach(function(k){x.addEventListener(k,done)})});
 function first(){delete G.at[wkind(room())];put(K.win,G);seat()}
 head.addEventListener('dblclick',function(e){if(!e.target.closest('button'))first()});
@@ -481,7 +487,7 @@ function hop(o){
  if(!A.go)return false;var id=o.item||DB[SLUG]&&DB[SLUG].items[o.scene-1]&&DB[SLUG].items[o.scene-1].id;if(!id||!item(SLUG,id))return false;try{A.go(id)}catch(e){return false}sig='';setTimeout(function(){tick(true)},60);return true}
 /* 주소의 장면으로 열기. 엔진이 준비되면 옮기고, 그 항목이 실제로 나온 것을 두 번 확인할 때까지 다시 맞춘다. 방문자가 먼저 만지면 멈춘다 */
 function arrive(){
- if(!Q||!A.go)return;var f=DB[SLUG],id=Q.get('item'),n=Q.get('scene'),y=Q.get('year'),up=false,ok=0,n0=0,stop=false;
+ if(!Q||!A.go)return;var f=DB[SLUG],id=Q.get('item')||Q.get('at'),n=Q.get('scene'),y=Q.get('year'),up=false,ok=0,n0=0,stop=false;
  if(id&&!/^[\w-]{1,40}$/.test(id))id=null;
  if(id&&!f.map[id]&&fileOf(SLUG,id)===SLUG)id=null;
  if(!id&&/^\d{1,4}$/.test(n||'')&&f.items[n-1])id=f.items[n-1].id;

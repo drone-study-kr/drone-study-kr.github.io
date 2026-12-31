@@ -1,14 +1,15 @@
-/* USANNOTE · monuments v1.1.0 (2026-12-31)
+/* USANNOTE · monuments v1.2.0 (2026-12-31)
    지도 9편과 실크로드 3D 에 세우는 유적·유물. 쓰는 법: <script src="assets/monuments/monuments.js?v=1.0.0" defer></script> 한 줄.
    · 장면의 재생 막대(0~100%)가 그대로 건설 진행률이다. 25% 기초 · 65% 골조와 비계 · 95% 지붕·돔 · 100% 완공 광택. 되감으면 역순으로 분해된다
-   · 모형 칸은 지명·핀·자막·단추와 겹치지 않는 빈자리에 먼저 놓인다(앞 자리)
-   · 빈자리가 없으면 실제 위치에 서되 지명과 핀보다 아래 층에 살짝 어둡게 그린다(뒷자리). 지도를 돌리면 그 자리에 붙어 움직이고, 단추·자막·다른 유적과는 뒷자리에서도 겹치지 않는다
+   · 유적은 언제나 실제 위치에 선다. 빈자리를 찾아 다른 곳(바다·이웃 나라)에 짓지 않는다. 화면 밖에 있으면 그 자리가 보일 때까지 그리지 않는다
+   · 이웃한 유적·단추를 피해 옮기는 거리는 휴대폰 34px·큰 화면 48px 까지다. 배는 가장 가까운 앞바다에 띄운다
+   · 지도와 병사를 가리지 않게 작게(휴대폰 약 50px), 지명과 핀보다 아래 층에 그린다. 지도를 돌리면 그 자리에 붙어 움직인다
    · 누르면 한 줄 해설(5개국어). 장소·연도·해설은 data/<페이지>.json, 모형은 monuments-models.js, 그리기는 monuments-gl.js
    · 지구본이 준비되고 그 장면에 세울 것이 있을 때만 나머지 파일을 내려받는다. ?clean=1(촬영)과 ?preview=60 에서는 붙지 않는다 */
 (function () {
 'use strict';
 if (window.USAN_MON || /[?&](clean=1|preview=60)(&|$)/.test(location.search)) return;
-var D = document, R = D.documentElement, ME = D.currentScript, BASE = new URL('.', ME.src).href, V = '1.1.0';
+var D = document, R = D.documentElement, ME = D.currentScript, BASE = new URL('.', ME.src).href, V = '1.2.0';
 var page = (ME.getAttribute('data-page') || location.pathname.split('/').pop() || '').replace(/\.html$/, ''), SILK = page === 'silkroad-trade-3d';
 var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], GAP = 8, reduce = false;
 try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -39,7 +40,7 @@ var CSS = '.mon-l{position:absolute;inset:0;overflow:hidden;pointer-events:none;
 '.mon.on{opacity:1;visibility:visible;transition:opacity .3s ease-out}.mon.cut{transition:none}.mon canvas{display:block;margin:0 auto;pointer-events:none}' +
 '.mon b,.mon i{display:block;font-style:normal;white-space:nowrap;text-shadow:0 1px 2px #04080f,0 0 6px rgba(4,8,15,.9);font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;letter-spacing:0}' +
 '.mon b{font-size:12px;line-height:16px;font-weight:700;color:#f6eeda}.mon i{font-size:11px;line-height:14px;font-weight:600;color:#e7c777}.mon:focus-visible{outline:2px solid #ffe2a0;outline-offset:2px;border-radius:8px}' +
-'.mon-ul{position:absolute;inset:0;overflow:hidden;pointer-events:none}.mon-ul.mon-fix{position:fixed}.mon-u{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transition:opacity .22s ease-out,visibility 0s .22s}.mon-u.on{opacity:1;visibility:visible;transition:opacity .3s ease-out}.mon-u.cut{transition:none}.mon-u canvas{display:block;filter:brightness(.66) saturate(.92)}.mon-u.hi canvas{filter:none}.mon.back{pointer-events:none}.mon.nolab b,.mon.nolab i{visibility:hidden}' +
+'.mon-ul{position:absolute;inset:0;overflow:hidden;pointer-events:none}.mon-ul.mon-fix{position:fixed}.mon-u{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transition:opacity .22s ease-out,visibility 0s .22s}.mon-u.on{opacity:1;visibility:visible;transition:opacity .3s ease-out}.mon-u.cut{transition:none}.mon-u canvas{display:block;filter:brightness(.94)}.mon-u.hi canvas{filter:none}.mon.back{pointer-events:none}.mon.nolab b,.mon.nolab i{visibility:hidden}' +
 '.mon-lead{position:absolute;left:0;top:0;height:0;border-top:1.5px dashed rgba(240,212,143,.75);transform-origin:0 0;opacity:0;transition:opacity .2s}.mon-lead.on{opacity:1}.mon-dot{position:absolute;left:-4px;top:-4px;width:8px;height:8px;box-sizing:border-box;border:1.5px solid #f0d48f;border-radius:50%;background:rgba(8,14,25,.6);opacity:0;transition:opacity .2s}.mon-dot.on{opacity:1}' +
 '.mon-tip{position:absolute;left:0;top:0;box-sizing:border-box;max-width:calc(100% - 16px);padding:7px 12px;border:1px solid rgba(240,212,143,.55);border-radius:9px;background:rgba(8,14,25,.93);color:#f7f0df;font:500 13px/19px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;letter-spacing:0;white-space:nowrap;word-break:keep-all;opacity:0;visibility:hidden;transition:opacity .18s;pointer-events:auto;cursor:pointer}.mon-tip.on{opacity:1;visibility:visible}.mon-tip.cover{background:#080e19}' +
 'html[lang^=zh] .mon-tip,html[lang^=ja] .mon-tip{word-break:normal}@media(prefers-reduced-motion:reduce){.mon,.mon-u,.mon-tip,.mon-lead,.mon-dot{transition:none!important}}@media print{.mon-l,.mon-ul{display:none}}';
@@ -47,7 +48,7 @@ var CSS = '.mon-l{position:absolute;inset:0;overflow:hidden;pointer-events:none;
 /* ── 피해야 할 것들 ── */
 var vis = Element.prototype.checkVisibility ? function (e, o) { return e.checkVisibility(o ? { opacityProperty: true, visibilityProperty: true } : { visibilityProperty: true }); } : function (e, o) { var s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && (!o || +s.opacity > .02); };
 var A = { left: 0, top: 0, width: 1, height: 1 }, hud = [], hudEl = [], hudAt = 0, layer = null, under = null;
-var PANELS = 'header,#legend,#stagePick,.ux-sp-card,.utg-bar,.utg-next,.usan-bar,[role=dialog],[role=alertdialog],.pan,.usn-cap,.usn-chips,.usn-wm,#flow,#eraFlow,.era-panel,.flow-panel', KEEP = '#mvAuto,#mapCtrl,.usn-cap,.usn-chips,.usn-wm';
+var PANELS = 'header,#legend,#stagePick,.ux-sp-card,.utg-bar,.utg-next,.usan-bar,[role=dialog],[role=alertdialog],.pan,.usn-cap,.usn-chips,.usn-quad,.usn-wm,#flow,#eraFlow,.era-panel,.flow-panel', KEEP = '#mvAuto,#mapCtrl,.usn-cap,.usn-chips,.usn-quad,.usn-wm';
 function rel(r) { return [r.left - A.left, r.top - A.top, r.right - A.left, r.bottom - A.top]; }
 function inside(r) { return r[2] > 0 && r[3] > 0 && r[0] < A.width && r[1] < A.height && r[2] - r[0] > 1 && r[3] - r[1] > 1; }
 function big(r) { return (Math.min(r[2], A.width) - Math.max(r[0], 0)) * (Math.min(r[3], A.height) - Math.max(r[1], 0)) > A.width * A.height * .55; }
@@ -58,12 +59,12 @@ function scanHud() {
     if (e.matches(PANELS)) return 1; if (e.checkVisibility ? !e.checkVisibility() : !e.offsetParent && getComputedStyle(e).display === 'none') return 2; return 1; } }), e;
   while ((e = w.nextNode())) {
     var btn = /^(BUTTON|INPUT|SELECT|IMG|VIDEO)$/.test(e.tagName), own = btn || e.matches(PANELS); if (!own) for (var c = e.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && /\S/.test(c.data)) { own = true; break; } if (!own) continue;
-    out.push([e, btn, !!e.closest(KEEP), !!e.closest('#mvAuto,#mapCtrl,.usn-chips')]);
+    out.push([e, btn, !!e.closest(KEEP), !!e.closest('#mvAuto,#mapCtrl,.usn-chips,.usn-quad')]);
   }
   hudEl = out; hudAt = performance.now();
 }
 /* 한국사 지도가 스스로 세우는 유적과 부대 */
-function own() { var K = window.HIST_BOX; return K ? K.mons.concat(K.units).filter(function (b) { return b.w > 0; }).map(function (b) { return [b.x, b.y, b.x + b.w, b.y + b.h]; }) : []; }
+function own() { var K = window.HIST_BOX; return K ? K.mons.filter(function (b) { return b.w > 0; }).map(function (b) { return [b.x, b.y, b.x + b.w, b.y + b.h]; }) : []; }
 function readHud() { hud = own(); for (var i = 0; i < hudEl.length; i++) { var e = hudEl[i][0], r = rel(e.getBoundingClientRect()); if (hudEl[i][3]) { /* 자막이 한 줄↔두 줄로 바뀌면 이 단추들이 위아래로 밀린다 */ r[1] -= 30; r[3] += 30; } if (e.id === 'gvCapMain' && r[3] - r[1] < 34) r[1] -= 24; if (e.id === 'stagePick') r[2] = Math.min(A.width, Math.max(r[2], r[0] + 260)); if (inside(r) && !big(r) && (hudEl[i][2] || vis(e, !hudEl[i][1]))) hud.push(r); } }
 /* 지명·핀: 지구본이 돌면 매 프레임 움직이므로 매번 읽는다 */
 function labels() { var o = [], ov = map.overlay(); if (!ov) return o; for (var e = ov.firstElementChild; e; e = e.nextElementSibling) { if (/^(svg|CANVAS)$/i.test(e.tagName)) continue; var r = rel(e.getBoundingClientRect()); if (!inside(r)) continue; if ((r[2] - r[0]) * (r[3] - r[1]) > A.width * A.height * .3) continue; if (!vis(e, true)) continue; r.pin = /\bgpin\b/.test(e.className); o.push(r); if (r.pin && !SILK) { /* 핀 위에 지도가 직접 그리는 작은 그림(신전·깃발·군대) 자리 */ var u = (A.width > 700 ? 1.2 : 1) * (/mv-prev/.test(e.className) ? .62 : 1), x = (r[0] + r[2]) / 2, y = (r[1] + r[3]) / 2, z = [x - 44 * u, y - 84 * u, x + 44 * u, y + 14 * u]; z.fx = true; o.push(z); } } return o; }
@@ -82,33 +83,27 @@ function landMap() {
 function landAt(lo, la) { var d = landMap().d; if (!d) return false; lo = ((lo + 180) % 360 + 360) % 360; return !!d[clamp(Math.floor((90 - la) * 4), 0, 719) * 1440 + Math.floor(lo * 4) % 1440]; }
 /* 화면의 한 점 → 경도·위도 (지구본 밖이면 null) */
 function unproj(x, y) { var v = EXPLORATION_GLOBE.state().view, a = v.lon, b = v.lat, h = .02; for (var i = 0; i < 12; i++) { var p = map.proj([a, b]), ex = x - p.x, ey = y - p.y; if (!p.f) return null; if (ex * ex + ey * ey < 1) return [a, b]; var u = map.proj([a + h, b]), w = map.proj([a, b + h]), m = (u.x - p.x) / h, n = (w.x - p.x) / h, q = (u.y - p.y) / h, r = (w.y - p.y) / h, t = m * r - n * q; if (Math.abs(t) < 1e-9) return null; var da = (ex * r - ey * n) / t, db = (ey * m - ex * q) / t, k = Math.min(1, 14 / Math.max(Math.abs(da), Math.abs(db), 1e-6)); a += da * k; b = clamp(b + db * k, -88, 88); } return null; }
-/* 화면을 18px 칸으로 나눠 육지인 칸을 적어 둔다 */
-function landCells() { var o = [], g = 18; if (SILK || !landMap().d) return o; for (var y = g / 2; y < A.height; y += g) for (var x = g / 2; x < A.width; x += g) { var q = unproj(x, y); if (q && landAt(q[0], q[1])) o.push([x, y]); } return o; }
-function onLand(b, h, cells) { var y0 = b[3] - 31 - h * .42, y1 = b[3] - 31; for (var i = 0; i < cells.length; i++) { var c = cells[i]; if (c[0] > b[0] + 8 && c[0] < b[2] - 8 && c[1] > y0 && c[1] < y1) return true; } return false; }
-
-/* 빈자리 찾기. at(실제 위치)이 보이면 그 곁, 아니면 가장자리. 점수가 낮을수록 좋다 */
+/* 해설 창의 빈자리 찾기. at(유적 자리)이 보이면 그 곁, 아니면 가장자리. 점수가 낮을수록 좋다 */
 function score(x, y, w, h, x1, at, soft) {
   var c = 0; if (at) { if (at[0] > x - 9 && at[0] < x + w + 9 && at[1] > y - 9 && at[1] < y + h + 9) return 1e9; var dx = Math.max(x - at[0], 0, at[0] - x - w), dy = Math.max(y - at[1], 0, at[1] - y - h); c = Math.abs(Math.hypot(dx, dy) - 20) + (y + h / 2 > at[1] ? 14 : 0); } else c = 60 + Math.min(x, x1 - x) * .55 + y * .28;
   for (var i = 0; i < soft.length; i++) { var s = soft[i]; if (s[0] > x - 46 && s[0] < x + w + 46 && s[1] > y - 26 && s[1] < y + h + 26) c += 45; } return c;
 }
 function blocked(x, y, at, obs) { for (var i = 0; i < obs.length; i++) { var r = obs[i]; if (r.fx || at[0] > r[0] - 6 && at[0] < r[2] + 6 && at[1] > r[1] - 6 && at[1] < r[3] + 6) continue; if (cross(x, y, at[0], at[1], r, 1)) return true; } return false; }
-function place(w, h, obs, at, soft, prev, gap, cells) {
+function place(w, h, obs, at, soft, prev, gap) {
   gap = gap || GAP; var best = null, bc = 1e9, st = gap < GAP ? 5 : A.width > 700 ? 14 : 10, x1 = A.width - GAP - w, y1 = A.height - GAP - h; if (x1 < GAP || y1 < GAP) return null;
   for (var y = GAP; ; y = Math.min(y + st, y1)) { for (var x = GAP; ; x = Math.min(x + st, x1)) {
     var c = score(x, y, w, h, x1, at, soft) + (prev ? Math.hypot(x - prev[0], y - prev[1]) * .12 : 0), b = [x, y, x + w, y + h];
-    if (c < bc && free(b, obs, gap) && !(cells && onLand(b, h - 31, cells))) { if (at && blocked(x + w / 2, y + h / 2, at, obs)) c += 40; if (c < bc) { bc = c; best = b; } }
+    if (c < bc && free(b, obs, gap)) { if (at && blocked(x + w / 2, y + h / 2, at, obs)) c += 40; if (c < bc) { bc = c; best = b; } }
     if (x >= x1) break; } if (y >= y1) break; }
   if (best) best.cost = bc; return best;
 }
-/* 크기까지 함께 고른다: 멀리 크게 놓느니 제자리 가까이에 조금 작게 */
-var SIZES = [[1, 0], [.84, 22], [.70, 50], [.58, 90]];
-function penalty(k) { for (var i = 0; i < SIZES.length; i++) if (SIZES[i][0] === k) return SIZES[i][1]; return 0; }
-function choose(m, obs, at, soft, prev) { var best = null, cells = m.ship ? (m.cells = landCells()) : null; SIZES.forEach(function (q) { if (best && best.cost <= q[1]) return; m.fit(q[0]); var b = place(m.w, m.h, obs, at, soft, prev, 0, cells); if (b && (!best || b.cost + q[1] < best.cost)) { b.cost += q[1]; b.k = q[0]; best = b; } }); m.fit(best ? best.k : m.kk || 1); return best; }
-
-/* 뒷자리 찾기: 실제 위치에 가깝고, 지명을 덜 깔고 앉는 곳. 단추·자막·다른 유적(hard)과는 겹치지 않는다 */
+/* 제자리: 받침이 실제 위치에 닿게 세우고, 단추·자막·다른 유적(hard)과 겹칠 때만 조금 비킨다. 지명은 이 위에 그려지므로 덜 가리는 쪽을 고른다 */
 function behind(m, hard, names, at) {
-  var best = null, bc = 1e9, cells = m.ship ? landCells() : null; [[.84, 0], [.70, 14], [.58, 30]].forEach(function (q) { m.fit(q[0]); var w = m.cw, h = m.ch, x1 = A.width - 4 - w, y1 = A.height - 4 - h; if (x1 < 4 || y1 < 4) return;
-    for (var y = 4; ; y = Math.min(y + 9, y1)) { for (var x = 4; ; x = Math.min(x + 9, x1)) { var c = q[1] + (at ? Math.hypot(x + w / 2 - at[0], y + h * .80 - at[1]) : 0); if (c < bc && !(at && c - q[1] > 120)) { /* 실제 위치에서 120px 넘게 벗어나면 세우지 않는다 */ var b = [x, y, x + w, y + h]; if (free(b, hard, 3) && !(cells && onLand([x, y, x + w, y + h + 31], h, cells))) { var cov = 0; for (var i = 0; i < names.length; i++) { var n = names[i]; cov += Math.max(0, Math.min(b[2], n[2]) - Math.max(x, n[0])) * Math.max(0, Math.min(b[3], n[3]) - Math.max(y, n[1])); } c += cov / (w * h) * (at ? 70 : 300); if (c < bc) { bc = c; best = b; best.k = q[0]; } } } if (x >= x1) break; } if (y >= y1) break; } });
+  if (!at) return null; var best = null, bc = 1e9, far = m.ship ? 120 : A.width > 700 ? 48 : 34, sea = m.ship && !SILK && landMap().d;
+  [[1, 0], [.82, 10], [.66, 22]].forEach(function (q) { m.fit(q[0]); var w = m.cw, h = m.ch;
+    for (var oy = -far; oy <= far; oy += 6) for (var ox = -far; ox <= far; ox += 6) { var d = Math.hypot(ox, oy); if (d > far) continue; var x = at[0] + ox - w / 2, y = at[1] + oy - h * .84, c = q[1] + d; if (c >= bc || x < 2 || y < 2 || x + w > A.width - 2 || y + h > A.height - 2) continue; var b = [x, y, x + w, y + h]; if (!free(b, hard, 2)) continue;
+      if (sea) { var dry = [[0, 0], [-.42, 0], [.42, 0], [0, .1], [0, -.16]].some(function (z) { var g = unproj(x + w / 2 + z[0] * w, y + h * .84 + z[1] * h); return !g || landAt(g[0], g[1]); }); if (dry) continue; }
+      var cov = 0; for (var i = 0; i < names.length; i++) { var n = names[i]; cov += Math.max(0, Math.min(b[2], n[2]) - Math.max(x, n[0])) * Math.max(0, Math.min(b[3], n[3]) - Math.max(y, n[1])); } c += cov / (w * h) * 26; if (c < bc) { bc = c; best = b; best.k = q[0]; } } });
   if (best) m.fit(best.k); return best;
 }
 
@@ -127,10 +122,10 @@ function Mon(it) {
   b.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); toggle(me); }); ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'dblclick'].forEach(function (k) { b.addEventListener(k, function (e) { e.stopPropagation(); }, { passive: true }); });
 }
 Mon.prototype.words = function () { var i = li(); this.nm.textContent = this.it.n[i]; this.yr.textContent = when(this.it); this.el.setAttribute('aria-label', this.it.n[i] + ', ' + when(this.it) + '. ' + UI.more[i]); this.tw = 0; };
-Mon.prototype.fit = function (k) { var lod = this.lod = low(), z = GL.size(this.it.m, lod), S = clamp(Math.min(A.width * .31, A.height * .30), 70, 172) * k, u = S / 1.18, w = Math.round(z.w * u), h = Math.round(z.h * u), dpr = Math.min(devicePixelRatio || 1, window.USHELL && USHELL.eco ? 1 : 1.5); this.k = k; this.cv.style.width = w + 'px'; this.cv.style.height = h + 'px'; if (this.cv.width !== Math.round(w * dpr)) { this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); this.key = ''; } if (!this.tw) this.tw = Math.ceil(Math.max(this.nm.scrollWidth, wide(this.nm), wide(this.yr))) + 2; this.w = Math.max(w, this.tw); this.h = h + 31; this.cw = w; this.ch = h; if (!this.bk) { this.el.style.width = this.w + 'px'; this.el.style.height = this.h + 'px'; } };
+Mon.prototype.fit = function (k) { var lod = this.lod = low(), z = GL.size(this.it.m, lod), S = clamp(Math.min(A.width * .15, A.height * .14), 44, 84) * k, u = S / 1.18, w = Math.round(z.w * u), h = Math.round(z.h * u), dpr = Math.min(devicePixelRatio || 1, window.USHELL && USHELL.eco ? 1 : 1.5); this.k = k; this.cv.style.width = w + 'px'; this.cv.style.height = h + 'px'; if (this.cv.width !== Math.round(w * dpr)) { this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr); this.key = ''; } if (!this.tw) this.tw = Math.ceil(Math.max(this.nm.scrollWidth, wide(this.nm), wide(this.yr))) + 2; this.w = Math.max(w, this.tw); this.h = h + 31; this.cw = w; this.ch = h; if (!this.bk) { this.el.style.width = this.w + 'px'; this.el.style.height = this.h + 'px'; } };
 function wide(e) { var r = D.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().width; }
 Mon.prototype.show = function (on) { if (this.seen === on) return; this.seen = on; this.el.classList.toggle('cut', !on); this.el.classList.toggle('on', on); this.ub.classList.toggle('cut', !on); this.ub.classList.toggle('on', on && this.bk); this.el.tabIndex = on ? 0 : -1; if (!on) { this.ld.classList.remove('on'); this.dt.classList.remove('on'); } };
-/* 앞 자리 ↔ 뒷자리: 뒷자리에서는 그림만 지명 아래 층으로 옮기고, 이름표는 빈자리가 있을 때만 위층에 남긴다 */
+/* 그림은 지명 아래 층에 두고, 이름표는 빈자리가 있을 때만 위층에 남긴다 */
 Mon.prototype.mode = function (bk) { if (this.bk === bk) return; this.bk = bk; this.el.classList.toggle('back', bk); if (bk) this.ub.append(this.cv); else { this.el.prepend(this.cv); this.el.classList.remove('nolab'); this.el.style.width = this.w + 'px'; this.el.style.height = this.h + 'px'; } this.lb = null; };
 Mon.prototype.put = function () { var b = this.box, t = function (x, y) { return 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }; if (this.bk) this.ub.style.transform = t(b[0], b[1]); else this.el.style.transform = t(b[0], b[1]); };
 Mon.prototype.label = function (obs) { var b = this.box, c = (b[0] + b[2]) / 2, w = this.tw, q = [[c - w / 2, b[3] - 4], [c - w / 2, b[1] - 30], [b[2] + 2, (b[1] + b[3]) / 2 - 15], [b[0] - w - 2, (b[1] + b[3]) / 2 - 15]], i = this.li || 0, L = null; for (var n = 0; n < 5 && !L; n++) { var k = n ? n - 1 : i, r = [q[k][0], q[k][1], q[k][0] + w, q[k][1] + 30]; if (r[0] > 2 && r[1] > 2 && r[2] < A.width - 2 && r[3] < A.height - 2 && free(r, obs, n ? 5 : 1)) { L = r; this.li = k; } } this.lb = L; this.el.classList.toggle('nolab', !L); var e = L || [b[0], b[1], b[2], b[3]]; this.el.style.width = Math.round(e[2] - e[0]) + 'px'; this.el.style.height = Math.round(e[3] - e[1]) + 'px'; this.el.style.transform = 'translate(' + e[0].toFixed(1) + 'px,' + e[1].toFixed(1) + 'px)'; };
@@ -162,15 +157,15 @@ function step(now) {
   live.forEach(function (m) {
     var q = map.proj(m.it.ll), at = q.f && q.x > 6 && q.y > 6 && q.x < A.width - 6 && q.y < A.height - 6 ? [q.x, q.y] : null, all = obs.concat(used), plan = fut.concat(used);
     var hard = hud.concat(used), drop = function (t) { m.prev = m.bk ? null : m.box; m.box = null; m.show(false); m.back = now + t; };
-    if (m.box && m.bk) { /* 뒷자리: 지도에 붙어 함께 움직인다 */
-      if (m.at && !at || !m.at && at) drop(60); else { if (at) { var w = m.cw, h = m.ch, x = at[0] + m.off[0], y = at[1] + m.off[1]; m.box = [x, y, x + w, y + h]; } if (m.box[0] < 0 || m.box[1] < 0 || m.box[2] > A.width || m.box[3] > A.height || !free(m.box, hard, 0)) drop(60); } }
+    if (m.box && m.bk) { /* 지도에 붙어 함께 움직인다 */
+      if (!at) drop(60); else { { var w = m.cw, h = m.ch, x = at[0] + m.off[0], y = at[1] + m.off[1]; m.box = [x, y, x + w, y + h]; } if (m.box[0] < 0 || m.box[1] < 0 || m.box[2] > A.width || m.box[3] > A.height || !free(m.box, hard, 0)) drop(60); } }
     else if (m.box && !free(m.box, all, 1)) { m.fb = now + 4000; drop(90); }
     if (m.box && m.ship && !SILK && now > (m.sea || 0)) { m.sea = now + 120; var sb = m.box[3] - (m.bk ? 0 : 31), sh = m.ch; for (var i = 0; i < 5 && m.box; i++) { var g = unproj((m.box[0] + m.box[2]) / 2 + [0, -.3, .3, 0, 0][i] * (m.box[2] - m.box[0]), sb - sh * [.2, .2, .2, .08, .34][i]); if (g && landAt(g[0], g[1])) drop(130); } }
     if (m.box && !m.bk && at && at[0] > m.box[0] - 2 && at[0] < m.box[2] + 2 && at[1] > m.box[1] - 2 && at[1] < m.box[3] + 2) drop(90);
-    /* 카메라가 멈췄을 때 1.6초마다 한 번: 앞 자리는 지금보다 확실히(60점) 나을 때만 옮기고, 뒷자리는 앞에 빈자리가 났는지 본다 */
-    if (m.box && now > m.chk) { m.chk = now + 1600; if (!moving && !tipFor) { var k0 = m.k, alt; if (m.bk) { if (now > (m.fb || 0)) { alt = choose(m, all, at, soft, null); m.fit(k0); if (alt) drop(120); } } else { var c0 = score(m.box[0], m.box[1], m.w, m.h, A.width - GAP - m.w, at, soft) + penalty(m.kk) + (at && blocked(m.box[0] + m.w / 2, m.box[1] + m.h / 2, at, all) ? 40 : 0); k0 = m.kk; alt = choose(m, all, at, soft, null); if (alt && alt.cost < c0 - 60) { drop(160); m.prev = null; } else { m.kk = k0; m.fit(k0); } } } }
+    /* 비켜 서 있던 유적은 1.6초마다 제자리가 비었는지 보고, 확실히(10px) 가까워질 때만 옮긴다 */
+    if (m.box && at && now > m.chk) { m.chk = now + 1600; if (!moving && !tipFor) { var k0 = m.k, d0 = Math.hypot(m.off[0] + m.cw / 2, m.off[1] + m.ch * .84), b1 = d0 > 10 ? behind(m, hard, ov.filter(function (o) { return !o.fx && !o.pin; }), at) : null; if (b1 && Math.hypot(b1[0] + m.cw / 2 - at[0], b1[1] + m.ch * .84 - at[1]) < d0 - 10) { m.box = b1; m.off = [b1[0] - at[0], b1[1] - at[1]]; } else if (b1) m.fit(k0); } }
     if (!m.box && now > m.back && now > still) {
-      var nb = now > (m.fb || 0) || !m.bk ? choose(m, plan, at, soft, m.prev) : null, bb = null; if (!nb) { bb = behind(m, hard, ov.filter(function (o) { return !o.fx && !o.pin; }), at); if (!bb && moving) nb = choose(m, all, at, soft, m.prev); }
+      var nb = null, bb = behind(m, hard, ov.filter(function (o) { return !o.fx && !o.pin; }), at);
       if (nb || bb) { m.mode(!nb); m.box = nb || bb; m.kk = nb ? nb.k : m.k; m.chk = now + 1600; m.at = !!at; if (bb && at) m.off = [bb[0] - at[0], bb[1] - at[1]]; m.put(); } else m.back = now + 240; }
     if (m.box && m.bk) { m.put(); m.label(obs.filter(function (o) { return !o.fx; }).concat(used)); }
     m.show(!!m.box && m.p > .004); if (m.box) { used.push(m.box); if (m.bk && m.lb) used.push(m.lb); } if (m.bk) { m.ub.classList.toggle('hi', tipFor === m); m.ld.classList.remove('on'); m.dt.classList.remove('on'); } else m.line(at, obs.concat(used.filter(function (u) { return u !== m.box; })));

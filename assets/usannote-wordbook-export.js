@@ -1,5 +1,5 @@
-/* 우산노트 단어장 내려받기 v1.0 (2026-12-31) — assets/usannote-wordbook.js 가 단어장 창을 열 때 불러온다
-   서버 없이 브라우저 안에서만 파일을 만든다: TXT · CSV(UTF-8 BOM) · Word(.docx / .doc) · PDF(A4 두 단) · Anki(.tsv) · Markdown(.md)
+/* 우산노트 단어장 내려받기 v2.0 (2026-12-31) — assets/usannote-wordbook.js 가 단어장 창을 열 때 불러온다
+   서버 없이 브라우저 안에서만 파일을 만든다: TXT · CSV(UTF-8 BOM) · Word(.docx / .doc) · Excel(.xlsx) · PDF(A4 두 단) · Anki(.tsv) · Markdown(.md)
    쓰는 법: USAN_WB_EXPORT(종류, 자료) → Promise<Blob>
      자료 = { head:제목, langs:[언어 번호], main:언어 번호, html:['ko',…], names:['한국어',…], tx:{wk,ti,yr,co,tx,ln,go:[5개국어]},
               groups:[{ slug, t:[5], items:[{ t:[5], y:[5], s:[5], d:[5] 문단 배열, u:[5] 주소 }] }] }
@@ -26,14 +26,17 @@ function txt(X){
  o.push('usannote.com');
  return new Blob(['\ufeff'+o.join('\n').replace(/\r?\n/g,'\r\n')],{type:'text/plain;charset=utf-8'})}
 
-/* ── CSV ── */
-function csv(X){
- var q=function(s){s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'},h=[],o=[],any=false;
+/* ── CSV · Excel ── 언어마다 [작품 · 제목 · 연도 · 핵심 · 설명 · 바로 가기] 묶음을 옆으로 놓은 표 */
+function rowsOf(X){
+ var h=[],o=[],any=false;
  each(X,function(i){if(i&&i.u)any=true});
  X.langs.forEach(function(k){['wk','ti','yr','co','tx'].concat(any?['go']:[]).forEach(function(c){h.push(X.tx[c][X.main]+(multi(X)?' ('+X.names[k]+')':''))})});
- o.push(h.map(q).join(','));
- each(X,function(i,g){if(!i)return;var r=[];X.langs.forEach(function(k){var on=!!i.t[k];r.push(on?g.t[k]:'',i.t[k],i.y[k],i.s[k],on?(i.d[k]||[]).join('\n'):'');if(any)r.push(on?link(i,k):'')});o.push(r.map(q).join(','))});
- return new Blob(['\ufeff'+o.join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'})}
+ o.push(h);
+ each(X,function(i,g){if(!i)return;var r=[];X.langs.forEach(function(k){var on=!!i.t[k];r.push(on?g.t[k]:'',i.t[k],i.y[k],i.s[k],on?(i.d[k]||[]).join('\n'):'');if(any)r.push(on?link(i,k):'')});o.push(r)});
+ return{rows:o,wide:any?[20,22,20,40,70,44]:[20,22,20,40,70]}}
+function csv(X){
+ var q=function(s){s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+ return new Blob(['\ufeff'+rowsOf(X).rows.map(function(r){return r.map(q).join(',')}).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'})}
 
 /* ── Anki ── 앞면 = 제목, 뒷면 = 연도·뜻·다른 언어. 같은 제목이 둘이면 연도를 붙여 서로 덮어쓰지 않게 한다. BOM 을 넣으면 첫 줄 지시문이 깨지므로 넣지 않는다 */
 function anki(X){
@@ -113,6 +116,18 @@ function docx(X){
   ['word/_rels/document.xml.rels',X0+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="'+O+'styles" Target="styles.xml"/>'+rel.map(function(u,n){return'<Relationship Id="rId'+(n+2)+'" Type="'+O+'hyperlink" Target="'+esc(u)+'" TargetMode="External"/>'}).join('')+'</Relationships>']
  ],'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
 
+/* ── Excel .xlsx ── 칸은 모두 글자로 넣는다(= 로 시작해도 계산되지 않는다). 한 칸은 32,767자까지다 */
+function xlsx(X){
+ var R=rowsOf(X),H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',OD='http://schemas.openxmlformats.org/officeDocument/2006/relationships',PK='http://schemas.openxmlformats.org/package/2006/',ns='xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"',SM='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ function col(n){var s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s}
+ function rels(a){return H+'<Relationships xmlns="'+PK+'relationships">'+a.map(function(r,i){return'<Relationship Id="rId'+(i+1)+'" Type="'+OD+'/'+r[0]+'" Target="'+r[1]+'"/>'}).join('')+'</Relationships>'}
+ var body=R.rows.map(function(r,i){return'<row r="'+(i+1)+'">'+r.map(function(v,j){return v===''||v==null?'':'<c r="'+col(j)+(i+1)+'" t="inlineStr" s="'+(i?1:2)+'"><is><t xml:space="preserve">'+esc(String(v).slice(0,32767))+'</t></is></c>'}).join('')+'</row>'}).join('');
+ return zip([['[Content_Types].xml',H+'<Types xmlns="'+PK+'content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="'+SM+'sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="'+SM+'worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="'+SM+'styles+xml"/></Types>'],
+  ['_rels/.rels',rels([['officeDocument','xl/workbook.xml']])],['xl/_rels/workbook.xml.rels',rels([['worksheet','worksheets/sheet1.xml'],['styles','styles.xml']])],
+  ['xl/workbook.xml',H+'<workbook '+ns+' xmlns:r="'+OD+'"><sheets><sheet name="'+esc(X.head.replace(/[\\\/?*\[\]:]/g,' ').slice(0,31))+'" sheetId="1" r:id="rId1"/></sheets></workbook>'],
+  ['xl/styles.xml',H+'<styleSheet '+ns+'><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+  ['xl/worksheets/sheet1.xml',H+'<worksheet '+ns+'><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>'+R.rows[0].map(function(_,i){return'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+R.wide[i%R.wide.length]+'" customWidth="1"/>'}).join('')+'</cols><sheetData>'+body+'</sheetData></worksheet>']],SM+'sheet')}
+
 /* ── PDF ── A4 두 단. 방문자 기기의 글꼴로 캔버스에 그린 쪽 그림 위에 보이지 않는 글을 겹쳐, 다섯 언어 모두 찾기·복사가 되고 주소는 눌린다 */
 var FONT=[z64('eNqFUj1LA0EUnL09oxFRkWC9BAs7QUUsBCWIpUokdVzimYPcXUI+JDaSMo3gD7H2F1iksPAnKFjcH7ATztm9IxqDOrCzb2bfvff2WAgA8xhAQp2cbWweJkcBINbpntdC3cICOtR31Nv14PoSFuLJkO/pi+rqwQvje64dn4YsyiLjN641P+z2ZWzzh6Rc0Kzp7PtHo0Pdb7GvQz1HrSIdercPwwL1M/VNq9np8pxwTs05zKxcW6Orj+rS3jtkWv0X2MppOwqV7JLjL2cCwjrOWDvT1WTMvzADF/9jovo+YadXUtlCCqMf+erbZGlvc+sCWdjdNRlk12qVJCknr1P3MMjhOPMF8uNpHMxSiSwjb3sI1zgrWM5iB4soZnHO+JWOjkqBjhplr94LdBsVvgaNCCUEdm+gDA919KxuZ5P/gU/3cT+X'),z64('eNrtwgEJAAAAAqD6fzpoh2gaAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgBsA/wAQ')],FLEN=624;
 function z64(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
@@ -183,6 +198,6 @@ function pdf(X,step){
   raw('trailer\n<</Size '+(no+1)+'/Root '+cat+' 0 R/Info '+info+' 0 R>>\nstartxref\n'+x+'\n%%EOF\n');cv.width=cv.height=1;
   return new Blob(parts,{type:'application/pdf'})})}
 
-var K={txt:txt,csv:csv,anki:anki,md:md,doc:doc,docx:docx,pdf:pdf};
+var K={txt:txt,csv:csv,anki:anki,md:md,doc:doc,docx:docx,xlsx:xlsx,pdf:pdf};
 W.USAN_WB_EXPORT=function(kind,X,step){return new Promise(function(ok){ok(K[kind](X,step))})};
 })(window,document);

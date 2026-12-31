@@ -1,0 +1,4 @@
+{
+ "_": "위인 초상화 512×512 (webp). scripts/quotes_manager.py portrait 로만 추가한다. 파일마다 작가·연도·소장처·주소·권리와 kind(ok 당대 초상 · im 상상화)를 적는다. ../discovery/ 의 21장은 320×400 이라 늘리지 않고, 512px 이상 원본을 구한 사람부터 옮긴다.",
+ "portraits": {}
+}
