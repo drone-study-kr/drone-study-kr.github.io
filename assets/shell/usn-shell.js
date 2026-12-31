@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v3.0 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v3.1 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 우측 하단 서명은 슬림한 한 줄 우산 + usannote.com 하나만 쓴다. 우산은 채우지 않고, 알약 테두리와 떨어지는 숫자도 두지 않는다. 글자 크기는 그 편의 원래 크기
@@ -122,13 +122,13 @@ function genre(){
     if(!map) return; var k=find(want), c=map.categories[k], v={};
     if(!k&&!home&&/\/(museum|specials)\//.test(location.pathname)) c=map.categories[k='museum'];
     if(c){ var cat=rgb(c.color), deep=rgb(c.band||map.fallback), p=mix(deep,cat,.9), p2=mix(deep,cat,.76), a=cat, l=.5; while(ratio(a,p2)<5.5&&l<.95){ a=light(cat,l); l+=.01; }
-      v={cat:css(cat),accent:css(a),panel:css(p),'panel-a':css(p,.9),'panel-s':css(p,.96),'panel-2':css(p2),edge:css(cat,.42),hair:css(cat,.28),soft:css(a,.18)}; }
+      v={cat:c.color,accent:css(a),panel:css(p),'panel-a':css(p,.9),'panel-s':css(p,.96),'panel-2':css(p2),edge:css(cat,.42),hair:css(cat,.28),soft:css(a,.18)}; }
     TOK.forEach(function(n){ if(v[n]) R.style.setProperty('--usn-'+n,v[n]); else R.style.removeProperty('--usn-'+n); });
     if(c) R.setAttribute('data-usn-genre',k); else R.removeAttribute('data-usn-genre');
   }
   if(home) d.addEventListener('usannote:theme',function(e){ want=e.detail&&e.detail.key||''; wear(); });
   else { var m=d.querySelector('meta[name="usan-theme"]'); want=m&&m.content||(location.pathname.split('/').pop()||'').replace(/\.html$/,''); }
-  try{ fetch(new URL('../theme-map.json?v=5',URL0).href).then(function(r){ return r.json(); }).then(function(j){ map=j; wear(); }).catch(function(){}); }catch(e){}
+  try{ fetch(new URL('../theme-map.json?v=6',URL0).href).then(function(r){ return r.json(); }).then(function(j){ map=j; wear(); }).catch(function(){}); }catch(e){}
 }
 /* 접힘·펼침·숨김과 시간. 새로 만든 상자와 이미 있는 상자가 함께 쓴다. v={el:상태 이름을 붙일 요소, b:⚙ 단추, box:펼친 상자, set:⚙ 가 대신하는 설정 칸, lock(접혔는지):안쪽 단추를 못 누르게, measure} */
 function brain(o,v){
@@ -342,7 +342,7 @@ function toggle(k){
 }
 function paintOff(){ ['tl','lg'].forEach(function(k){ root.classList.toggle('usn-no-'+k,!!off[k]); }); }
 /* 작은 화면의 감상 모드는 범례를 접어 둔다(mv-lg 로 편다) */
-function lgc(){ return has('mv2')&&has('mv-compact')&&!has('mv-land')&&!has('mv-wide')&&!has('ux-fs'); }   /* 가로로 눕힌 감상과 넓은 화면은 범례가 늘 떠 있으므로 범례 켜기·끄기로 접는다 */
+function lgc(){ return has('mv2')&&has('mv-compact')&&(!has('mv-land')||U.slug==='world-civ-map')&&!has('mv-wide')&&!has('ux-fs'); }   /* 가로로 눕힌 감상과 넓은 화면은 범례가 늘 떠 있으므로 범례 켜기·끄기로 접는다. 세계 문명사만 가로 휴대폰에서도 접어 두고 시작한다(episode.json) */
 function state(k){ if(MAP){ if(k==='lg'&&lgc()) return has('mv-lg')&&!has('legend-off'); var t=$(TG[k]); return !!t&&t.getAttribute('aria-checked')==='true'; } return !off[k]; }
 /* 엔진이 화면 크기를 다시 재게 한다 */
 function nudge(){ setTimeout(function(){ w.dispatchEvent(new Event('resize')); place(); },30); }

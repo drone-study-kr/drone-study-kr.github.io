@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><script src="../assets/shell/usn-head.js?v=1.7"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=2.7"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.0"></script>
+<html lang="ko"><head><meta charset="utf-8"><script src="../assets/shell/usn-head.js?v=1.7"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=2.7"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.0.1"></script>
 <title>별의 먼지 — 우산노트 번외 01</title><script defer src="../assets/usannote-hud.js?v=1.8"></script>
 <meta name="description" content="빅뱅에서 당신의 손끝까지, 13,800,000,000년을 7분 25초에 담은 3D 타임라인. 장면 10개를 눌러 바로 이동하고 5개국어 자막으로 봅니다.">
 <link rel="canonical" href="https://usannote.com/specials/stardust-3d.html">
@@ -15,7 +15,7 @@
 <link rel="icon" type="image/svg+xml" href="../icons/favicon-bv6.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-bv6.png">
 <style>
-:root{--ink:#f6f1e6;--mut:#b9c0cf;--gold:#f4c95d;--sci:#46858C;--bg:#05070f;--ln:rgba(246,241,230,.16);--t:env(safe-area-inset-top,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px)}
+:root{--ink:#f6f1e6;--mut:#b9c0cf;--gold:#f4c95d;--sci:#84709A;--bg:#05070f;--ln:rgba(246,241,230,.16);--t:env(safe-area-inset-top,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 15px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
 html:lang(ja) body{font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;word-break:normal;line-break:strict}
@@ -38,7 +38,7 @@ header{display:flex;align-items:center;gap:8px;height:calc(var(--ub-y,60px) + 2p
 #stage{position:relative;width:100%;aspect-ratio:16/9;background:#000;flex:none;overflow:hidden}
 #c,#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}#c{cursor:pointer}
 /* 연도·장면: 왼쪽 5px 띠 = 과학·우주 분류색 */
-#info{position:relative;margin:14px 14px 0;padding:2px 0 2px 15px}#info::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:3px;background:#46858C}
+#info{position:relative;margin:14px 14px 0;padding:2px 0 2px 15px}#info::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:3px;background:var(--sci)}
 #yr{font-size:clamp(19px,5.9cqw,27px);line-height:1.25;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.01em;min-height:1.25em}
 #since{font-size:12.5px;line-height:1.45;color:var(--mut);min-height:1.45em;font-variant-numeric:tabular-nums}
 #sc{font-size:16.5px;line-height:1.4;font-weight:700;margin-top:5px;min-height:1.4em}
@@ -51,9 +51,9 @@ html.usn-hide #cap{translate:0 var(--usn-fh,0px)}
 footer{padding:0 0 calc(8px + var(--b));z-index:5;--pk:84px}
 #chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:4px calc(14px + var(--r)) 4px calc(14px + var(--l));overscroll-behavior-x:contain;transition:translate .25s ease}#chips::-webkit-scrollbar{display:none}
 #chips button{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px 0 10px;border:1px solid var(--ln);border-radius:10px;background:rgba(12,20,38,.78);font-size:13.5px;white-space:nowrap;color:var(--mut)}
-#chips i{font-style:normal;font-weight:700;font-size:12px;color:#8fc3c9;font-variant-numeric:tabular-nums}#chips button[aria-current="true"]{background:#46858C;border-color:#46858C;color:#fff;font-weight:700}#chips button[aria-current="true"] i{color:#fff}
+#chips i{font-style:normal;font-weight:700;font-size:12px;color:#c4b6d3;font-variant-numeric:tabular-nums}#chips button[aria-current="true"]{background:var(--sci);border-color:var(--sci);color:#fff;font-weight:700}#chips button[aria-current="true"] i{color:#fff}
 #tr{position:relative;height:30px;margin:4px calc(16px + var(--r)) 0 calc(16px + var(--l))}
-#seg{position:absolute;left:0;right:0;top:12px;height:6px;display:flex;gap:2px;pointer-events:none}#seg u{display:block;height:100%;background:rgba(246,241,230,.2);border-radius:2px;overflow:hidden}#seg s{display:block;height:100%;width:0;background:#46858C}
+#seg{position:absolute;left:0;right:0;top:12px;height:6px;display:flex;gap:2px;pointer-events:none}#seg u{display:block;height:100%;background:rgba(246,241,230,.2);border-radius:2px;overflow:hidden}#seg s{display:block;height:100%;width:0;background:var(--sci)}
 #seek{-webkit-appearance:none;appearance:none;position:absolute;left:-8px;width:calc(100% + 16px);top:0;height:30px;margin:0;background:none;cursor:pointer}
 #seek::-webkit-slider-runnable-track{background:none;height:30px}#seek::-moz-range-track{background:none}
 #seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(5,7,15,.6)}#seek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--gold)}
@@ -62,9 +62,9 @@ footer{padding:0 0 calc(8px + var(--b));z-index:5;--pk:84px}
 #ctl #play{width:50px;height:50px;border-radius:50%;background:var(--gold);color:#0b1222}#play .b,.on#play .a{display:none}.on#play .b{display:block}
 #tm{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 8px;order:-1;flex:1 1 0}#sp{flex:1 1 0}/* 재생 단추는 지도와 같이 가운데 */
 .wide #sp{display:none}.wide #vs{flex:1 1 0;text-align:right}
-.vs{font-size:12.5px;line-height:1.4;color:var(--mut);white-space:nowrap;padding-right:8px}.vs.ok{color:#9fd4da}#vs2{text-align:right;padding:0 16px 3px}
+.vs{font-size:12.5px;line-height:1.4;color:var(--mut);white-space:nowrap;padding-right:8px}.vs.ok{color:#d0c4dd}#vs2{text-align:right;padding:0 16px 3px}
 html:not(.wide) #vs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(hover:hover){#ctl button:not(#play):hover,#home:hover{background:rgba(246,241,230,.1)}#chips button:not([aria-current="true"]):hover{color:var(--ink);border-color:#46858C}}
+@media(hover:hover){#ctl button:not(#play):hover,#home:hover{background:rgba(246,241,230,.1)}#chips button:not([aria-current="true"]):hover{color:var(--ink);border-color:var(--sci)}}
 /* 장면이 저절로 넘어갈 때는 장면 줄만 맨 아래에 잠깐 비춘다 · 연표 한 줄만 보기 · 연표 끄기(⚙) */
 :is(#tr,#ctl,#vs2){transition:opacity .25s ease}
 html.usn-hide :is(#tr,#ctl,#vs2){opacity:0;pointer-events:none}html.usn-hide.usn-peek-on #chips{translate:0 var(--pk)}html.usn-hide #chips{pointer-events:none}
@@ -119,6 +119,6 @@ window.USANNOTE_WORK={canvas:'#c',film:1,foot:function(){return innerHeight-docu
 window.USHELL_PAGE={foot:'#ft',line:'#chips',obst:'#cap',nopinch:1,ch:function(){return USANNOTE_WORK.scene?USANNOTE_WORK.scene():0;}};
 </script>
 <script src="stardust/player.js?v=3" defer></script>
-<script src="../assets/usannote-wordbook.js?v=10" data-work="stardust-3d"></script>
-<script src="../assets/shell/usn-shell.js?v=3.0" defer></script>
+<script src="../assets/usannote-wordbook.js?v=11" data-work="stardust-3d"></script>
+<script src="../assets/shell/usn-shell.js?v=3.1" defer></script>
 </body></html>
