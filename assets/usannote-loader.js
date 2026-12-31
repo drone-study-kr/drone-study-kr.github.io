@@ -1,4 +1,4 @@
-/* 우산노트 공용 로딩 화면 v2.3 (2026-12-31)
+/* 우산노트 공용 로딩 화면 v2.4 (2026-12-31)
    지도 9편 · museum/ 12편 · specials/ 5편이 함께 쓰는 단일 스크립트. 모양은 이 파일에서만 바꾼다.
 
    · 우산: index.html 헤더의 공식 라인 우산과 같은 path. 홈 첫 화면처럼 금색 네모 테두리 없이 쓴다. 안쪽 면은 카테고리 시그니처 색(색을 못 찾으면 네이비)
@@ -51,7 +51,7 @@
 
   if (/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
 
-  var LIVE_URL = new URL('usannote-logo-live.js?v=1.3', BASE).href;
+  var LIVE_URL = new URL('usannote-logo-live.js?v=1.4', BASE).href;
   var FADE = 700, HUD_DELAY = 380, HUD_FADE = 520;
   var isMap = /-map(\.html)?$/.test(location.pathname);
   var TXT = { ko: '불러오는 중', en: 'Loading', ja: '読み込み中', 'zh-TW': '載入中', 'zh-CN': '加载中' };
@@ -105,8 +105,7 @@
 
   /* index.html 헤더 svg.hs-umb 와 같은 도형 */
   var UMBRELLA = '<svg class="usl-u" viewBox="11 13 42 43" aria-hidden="true" focusable="false">' +
-    '<path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#12294B" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>' +
-    '<path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#12294B" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>' +
     '<path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
     '<circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>' +
     '<path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>' +
@@ -263,7 +262,7 @@
     }, FADE + 60);
   }
 
-  window.UsannoteLoader = { version: '2.3', shown: true, theme: '', themeFrom: '' };
+  window.UsannoteLoader = { version: '2.4', shown: true, theme: '', themeFrom: '' };
   findTheme();
   show();
   if (!isMap) addEventListener('error', function (e) { if (!errAt && !done && e.error) errAt = Date.now(); });

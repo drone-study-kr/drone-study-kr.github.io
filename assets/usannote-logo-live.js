@@ -1,4 +1,4 @@
-/* 우산노트 라이브 아이콘 v1.3 (2026-12-31)
+/* 우산노트 라이브 아이콘 v1.4 (2026-12-31)
    비의 모양은 기존 헤더 마크 그대로(차분한 파란 0·1 아홉 줄)이고, 지붕에 닿은 숫자가 금빛으로 튕기거나 곡면을 타고 흘러내린다.
    6초마다 이음매 없이 반복.
 
@@ -11,6 +11,8 @@
    · 궤적은 처음 한 번 계산해 두고 화면마다 읽기만 한다 → 매 프레임 물리 계산 없음
    · 모든 아이콘이 requestAnimationFrame 하나를 같이 쓰고, 화면 밖·탭 비활성이면 멈춘다
    · prefers-reduced-motion: reduce 이면 부딪히는 순간의 정지 화면 한 장만 그린다
+   · 우산 꼭지: 좌우 지붕 선과 꼭지가 모두 정점 (32, 20) 한 점에서 시작하는 한 path 를 한 번만 긋는다. 굵기가 같아 꼭지의 둥근 끝이 지붕 선 밖으로 나올 수 없다
+     같은 도형: index.html 의 우산 5곳 · usannote-loader.js · ambient-studio.js. 꼭지 길이를 바꾸면 여기 TOP 도 함께 바꾼다
    · 우산 안쪽과 그 아래는 궤적에서 피하고 한 번 더 오려 내므로 비가 한 픽셀도 들어가지 않는다 */
 (function (W) {
   'use strict';
@@ -24,7 +26,7 @@
     var COL = [[8, 7], [4, 31], [8, 53], [4, 19], [8, 44], [4, 9], [8, 27], [4, 58], [8, 36]];   /* [3초에 내려가는 칸 수, 시작 위치] */
     var ORDER = [4, 3, 0, 5, 2, 6, 1], SOFT = [232, 240, 255];                            /* 잔잔한 비(calm): 일곱 자리에 6초마다 숫자 하나씩, 저마다 다른 높이에서 따로 떨어진다 */
     var LOOP = 6, HZ = 60, N = LOOP * HZ, PI = Math.PI;
-    var CX = 32, CY = 38, OUT = 19.6, TOP = 14.4;          /* 지붕은 반지름 18 의 반원 + 선 두께 절반 1.6, 꼭지 끝 14.4 */
+    var CX = 32, CY = 38, OUT = 19.6, TOP = 15.6;          /* 지붕은 반지름 18 의 반원 + 선 두께 절반 1.6, 꼭지 끝 = 17.2 - 1.6 */
     var RG = FS * .42;                                     /* 숫자 한 개의 반지름 */
     var STILL = 345 / HZ, cache = {};                      /* 양쪽 어깨에서 함께 튀는 순간(정지 화면·아이콘용) */
     function rnd(n) { var s = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); }
@@ -154,8 +156,8 @@
       g.stroke(new Path2D('M16.3 2.1H47.7A14.2 14.2 0 0 1 61.9 16.3V47.7A14.2 14.2 0 0 1 47.7 61.9H16.3A14.2 14.2 0 0 1 2.1 47.7V16.3A14.2 14.2 0 0 1 16.3 2.1Z'));
     }
     g.strokeStyle = '#fff'; g.lineWidth = 3.2; g.fillStyle = '#0E1E36';
-    var dome = new Path2D('M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z');
-    g.fill(dome); g.stroke(dome); g.stroke(new Path2D('M32 16v4M32 38v11a4.5 4.5 0 0 1-9 0'));
+    var dome = new Path2D('M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8');
+    g.fill(dome); g.stroke(dome); g.stroke(new Path2D('M32 38v11a4.5 4.5 0 0 1-9 0'));
     g.strokeStyle = g.fillStyle = '#F4C95D'; g.lineWidth = 2.7; g.stroke(new Path2D('M32 29.5v-6M32 29.5l4.8 2.6')); g.beginPath(); g.arc(32, 29.5, 1.9, 0, 6.2832); g.fill(); g.restore();
   }
 
@@ -224,7 +226,7 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '1.3', LOOP: LOOP, STILL: C.STILL, mount: mount, scan: scan, badge: badge,
+    version: '1.4', LOOP: LOOP, STILL: C.STILL, mount: mount, scan: scan, badge: badge,
     draw: function (g, px, t, view, frame) { C.draw(g, px, t, view || [0, 0, 64], frame !== false); },
     build: C.build,
     freeze: function (t) { frozen = t; sync(); }, resume: function () { frozen = null; sync(); },
