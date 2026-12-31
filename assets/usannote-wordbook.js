@@ -291,7 +291,7 @@ function follow(c){
  a.concat(b).forEach(function(p){p.classList.toggle('uwb-nowp',p===e)});cB.classList.toggle('uwb-along',!!e);
  if(e&&!hold)cB.scrollTop=e===a[0]?0:Math.max(0,e.offsetTop-6)}
 /* 조작 막대가 숨어 있는 동안 장면이 바뀌면 설명만 잠깐 나왔다가 다시 옅어진다 */
-function peek(){var ms=W.UsannoteHUD&&W.UsannoteHUD.fadeMs?W.UsannoteHUD.fadeMs():5000;clearTimeout(peekT);if(!isFinite(ms))return;chip.classList.add('uwb-peek');peekT=setTimeout(function(){chip.classList.remove('uwb-peek')},ms)}
+function peek(){var U=W.UsannoteHUD;if(U&&U.afterLoad&&R.classList.contains('usl'))U.afterLoad(peek);var ms=W.UsannoteHUD&&W.UsannoteHUD.fadeMs?W.UsannoteHUD.fadeMs():5000;clearTimeout(peekT);if(!isFinite(ms))return;chip.classList.add('uwb-peek');peekT=setTimeout(function(){chip.classList.remove('uwb-peek')},ms)}
 function limits(){var w=chip.offsetWidth,h=chip.offsetHeight,F=floorY(),top=box.getBoundingClientRect().bottom+6;if(box.offsetParent===null&&!box.offsetHeight)top=8;return{x0:8,x1:Math.max(8,innerWidth-w-8),y0:Math.min(top,F-h-8),y1:Math.max(8,F-h-8)}}
 function place(){
  var f=A.foot,y=typeof f==='function'?f():($(f)||D.body).getBoundingClientRect().top,F=floorY(),s=spotOf(),portrait=kind()==='s',maxH;

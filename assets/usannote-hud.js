@@ -72,9 +72,16 @@
   var timer = 0, down = {}, selectAt = 0, startX = 0, startY = 0, wakeTap = false, mx = null, my = null, wakeT = 0;
   function mapIdle() { return root.classList.contains('ux-idle') || root.classList.contains('ux-idle3') || root.classList.contains('ux-idle-hold'); }
   function isIdle() { return isMap ? mapIdle() : root.classList.contains('unh-idle'); }
+  /* 로딩 화면(usannote-loader.js)이 덮고 있는 동안은 세지 않고, 걷힌 순간부터 5초를 센다 */
+  function loading() { return root.classList.contains('usl'); }
+  function afterLoad(fn) {
+    if (!loading()) return;
+    var o = new MutationObserver(function () { if (!loading()) { o.disconnect(); fn(); } });
+    o.observe(root, { attributes: true, attributeFilter: ['class'] });
+  }
   function busy() {
     for (var k in down) return true;
-    if ($('dialog[open]')) return true;
+    if ($('dialog[open]') || loading()) return true;
     if (selectAt && Date.now() - selectAt < 30000) return true;
     return false;
   }
@@ -388,13 +395,13 @@
       .catch(function () { apply(DEFAULTS); });
   }
 
-  var api = window.UsannoteHUD = { version: '1.4', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load, hasAudio: hasAudio };
+  var api = window.UsannoteHUD = { version: '1.4', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load, hasAudio: hasAudio, loading: loading, afterLoad: afterLoad };
   if (!isMap && !isMuseum && !page) return;
   root.classList.add('unh');
   root.setAttribute('data-unh', name);
   var st = doc.createElement('style'); st.id = 'usnHudCss'; st.textContent = css(); doc.head.appendChild(st);
   if (!isMuseum) watchWake();
-  if (page && !clean) watchPage();
+  if (page && !clean) { watchPage(); afterLoad(wake); }
   if (page && page.slot) watchSlot();
   if (isMap) watchVoice();
   if (doc.body) load(); else doc.addEventListener('DOMContentLoaded', load);
@@ -705,6 +712,7 @@
 
   /* ── 5초 뒤 사라지고 누르면 0.18초 만에 돌아오기 ── */
   function sleep() {
+    if (HUD.loading()) { idleT = setTimeout(sleep, 1000); return; }
     awake = false; bar.classList.remove('on'); H.classList.add('unh-idle'); hideTip();
     if (R.activeElement) R.activeElement.blur();
   }
@@ -927,7 +935,7 @@
     paint(); layout();
     var was = null; try { was = localStorage.getItem(KEY); } catch (e) {}
     if (was === '1') setCc(true, true);
-    configure(); checkVoice();
+    configure(); checkVoice(); HUD.afterLoad(wake);
     if (amb()) new MutationObserver(tell).observe(amb(), { attributes: true });
     window.addEventListener('usannote:hud-config', configure);
     new MutationObserver(relang).observe(H, { attributes: true, attributeFilter: ['lang'] });
