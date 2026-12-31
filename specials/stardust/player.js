@@ -1,22 +1,27 @@
 /* 별의 먼지 v3.1 웹 플레이어 — 타임라인 · 장면 칩 · 5개국어 자막(.srt) · 낭독 MP3
+   언어·전체화면·회전·소리·자막·설정 단추와 5초 자동 숨김은 전편 공용 것을 쓴다(assets/usannote-wordbook.js · usannote-hud.js · shell/usn-shell.js)
+   배치는 이 파일이 html 에 붙이는 wide(가로) · low(낮은 가로) 이름표를 따른다. 90도 돌린 화면(html.ux-land)도 가로로 본다
    기계음은 쓰지 않는다. 낭독은 stardust/audio/<언어>/narration.mp3 가 진짜 파일(200바이트 이상)일 때만 자동 재생하고,
    아니면 무음 + "음성 준비 중". 영상 자리는 stardust/media.json */
 (function(){
 'use strict';
-var D=document,R=D.documentElement,$=function(i){return D.getElementById(i);},BASE='stardust/',V='?v=1';
-var LANGS=['ko','en','ja','zh-TW','zh-CN'],NAME={ko:'한국어',en:'English',ja:'日本語','zh-TW':'繁體中文','zh-CN':'简体中文'},CODE={ko:'KO',en:'EN',ja:'JA','zh-TW':'繁中','zh-CN':'简中'};
+var D=document,R=D.documentElement,$=function(i){return D.getElementById(i);},BASE='stardust/',V='?v=2';
+var LANGS=['ko','en','ja','zh-TW','zh-CN'],VOICE={ko:'ko',en:'en',ja:'ja','zh-TW':'zh-tw','zh-CN':'zh-cn'};
 var TX={
- ko:{ser:'번외 01',page:'별의 먼지 — 우산노트 번외 01',lang:'언어',home:'과학·우주 목록으로',play:'재생',pause:'일시정지',prev:'이전 장면',next:'다음 장면',seek:'재생 위치',scenes:'장면',cc:'자막',fs:'전체화면',vid:'영상 보기',soon:'음성 준비 중',tap:'화면을 누르면 소리가 나와요',on:'음성 켬',off:'음성 끔',ago:'년 전',ahead:'년 뒤',s:'초',m:'분',y:'년',bb:function(x){return'빅뱅 후 '+x;},fail:'이 기기에서는 3D 화면을 열 수 없어 그림과 자막으로 보여 드립니다.'},
- en:{ser:'Special 01',page:'Stardust — Usan Note Special 01',lang:'Language',home:'Back to Science',play:'Play',pause:'Pause',prev:'Previous scene',next:'Next scene',seek:'Position',scenes:'Scenes',cc:'Captions',fs:'Full screen',vid:'Watch video',soon:'Narration coming soon',tap:'Tap the screen for sound',on:'Narration on',off:'Narration off',ago:' years ago',ahead:' years from now',s:' second',m:' minutes',y:' years',bb:function(x){return x+' after the Big Bang';},fail:'3D is not available on this device, so a still picture and captions are shown.'},
- ja:{ser:'番外 01',page:'星の塵 — Usan Note 番外 01',lang:'言語',home:'科学・宇宙の一覧へ',play:'再生',pause:'一時停止',prev:'前の場面',next:'次の場面',seek:'再生位置',scenes:'場面',cc:'字幕',fs:'全画面',vid:'動画を見る',soon:'音声は準備中',tap:'画面を押すと音が出ます',on:'音声オン',off:'音声オフ',ago:'年前',ahead:'年後',s:'秒',m:'分',y:'年',bb:function(x){return'ビッグバンから'+x;},fail:'この端末では3D画面を開けないため、静止画と字幕で表示します。'},
- 'zh-TW':{ser:'番外 01',page:'星塵 — Usan Note 番外 01',lang:'語言',home:'回到科學・宇宙',play:'播放',pause:'暫停',prev:'上一個場景',next:'下一個場景',seek:'播放位置',scenes:'場景',cc:'字幕',fs:'全螢幕',vid:'觀看影片',soon:'語音準備中',tap:'點一下畫面即可開啟聲音',on:'語音開啟',off:'語音關閉',ago:'年前',ahead:'年後',s:'秒',m:'分鐘',y:'年',bb:function(x){return'大霹靂後'+x;},fail:'此裝置無法開啟 3D 畫面，改以圖片與字幕顯示。'},
- 'zh-CN':{ser:'番外 01',page:'星尘 — Usan Note 番外 01',lang:'语言',home:'回到科学·宇宙',play:'播放',pause:'暂停',prev:'上一个场景',next:'下一个场景',seek:'播放位置',scenes:'场景',cc:'字幕',fs:'全屏',vid:'观看视频',soon:'语音准备中',tap:'点一下画面即可开启声音',on:'语音开启',off:'语音关闭',ago:'年前',ahead:'年后',s:'秒',m:'分钟',y:'年',bb:function(x){return'大爆炸后'+x;},fail:'此设备无法打开 3D 画面，改以图片和字幕显示。'}
+ ko:{ser:'번외 01',page:'별의 먼지 — 우산노트 번외 01',home:'과학·우주 목록으로',play:'재생',pause:'일시정지',prev:'이전 장면',next:'다음 장면',seek:'재생 위치',scenes:'장면',vid:'영상 보기',soon:'음성 준비 중',tap:'화면을 누르면 소리가 나와요',on:'음성 켬',off:'음성 끔',ago:'년 전',ahead:'년 뒤',s:'초',m:'분',y:'년',bb:function(x){return'빅뱅 후 '+x;},fail:'이 기기에서는 3D 화면을 열 수 없어 그림과 자막으로 보여 드립니다.'},
+ en:{ser:'Special 01',page:'Stardust — Usan Note Special 01',home:'Back to Science',play:'Play',pause:'Pause',prev:'Previous scene',next:'Next scene',seek:'Position',scenes:'Scenes',vid:'Watch video',soon:'Narration coming soon',tap:'Tap the screen for sound',on:'Narration on',off:'Narration off',ago:' years ago',ahead:' years from now',s:' second',m:' minutes',y:' years',bb:function(x){return x+' after the Big Bang';},fail:'3D is not available on this device, so a still picture and captions are shown.'},
+ ja:{ser:'番外 01',page:'星の塵 — Usan Note 番外 01',home:'科学・宇宙の一覧へ',play:'再生',pause:'一時停止',prev:'前の場面',next:'次の場面',seek:'再生位置',scenes:'場面',vid:'動画を見る',soon:'音声は準備中',tap:'画面を押すと音が出ます',on:'音声オン',off:'音声オフ',ago:'年前',ahead:'年後',s:'秒',m:'分',y:'年',bb:function(x){return'ビッグバンから'+x;},fail:'この端末では3D画面を開けないため、静止画と字幕で表示します。'},
+ 'zh-TW':{ser:'番外 01',page:'星塵 — Usan Note 番外 01',home:'回到科學・宇宙',play:'播放',pause:'暫停',prev:'上一個場景',next:'下一個場景',seek:'播放位置',scenes:'場景',vid:'觀看影片',soon:'語音準備中',tap:'點一下畫面即可開啟聲音',on:'語音開啟',off:'語音關閉',ago:'年前',ahead:'年後',s:'秒',m:'分鐘',y:'年',bb:function(x){return'大霹靂後'+x;},fail:'此裝置無法開啟 3D 畫面，改以圖片與字幕顯示。'},
+ 'zh-CN':{ser:'番外 01',page:'星尘 — Usan Note 番外 01',home:'回到科学·宇宙',play:'播放',pause:'暂停',prev:'上一个场景',next:'下一个场景',seek:'播放位置',scenes:'场景',vid:'观看视频',soon:'语音准备中',tap:'点一下画面即可开启声音',on:'语音开启',off:'语音关闭',ago:'年前',ahead:'年后',s:'秒',m:'分钟',y:'年',bb:function(x){return'大爆炸后'+x;},fail:'此设备无法打开 3D 画面，改以图片和字幕显示。'}
 };
 var QS=new URLSearchParams(location.search),CLEAN=QS.get('clean')==='1',CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 function norm(x){x=String(x||'').replace(/_/g,'-').toLowerCase();if(/^zh/.test(x))return/tw|hk|mo|hant/.test(x)?'zh-TW':'zh-CN';x=x.slice(0,2);return LANGS.indexOf(x)>=0?x:'';}
 var lang=norm(QS.get('lang'))||norm(store('usan_lang'))||norm(navigator.language)||'en';
 R.lang=lang;if(CLEAN)R.classList.add('clean');
+/* 화면 모양 */
+function shape(){var L=R.classList.contains('ux-land'),w=L?innerHeight:innerWidth,h=L?innerWidth:innerHeight,x=w>=h;R.classList.toggle('wide',x);R.classList.toggle('low',x&&h<=520);}
+shape();addEventListener('resize',shape);
 
 /* ───── 여는 화면: 우산 위로 내리는 0·1 비 ───── */
 var rain=(function(){
@@ -31,7 +36,7 @@ var rain=(function(){
 })();
 
 /* ───── 자료 ───── */
-var CH,DUR=445,WORDS={},MEDIA={youtube:{},drive:{},audioOffset:{}},SUB=[],SUBS={},FADE=5000;
+var CH,DUR=445,WORDS={},MEDIA={youtube:{},drive:{},audioOffset:{}},SUB=[],SUBS={};
 function get(f,json){return fetch(BASE+f+V).then(function(r){if(!r.ok)throw new Error(f+' '+r.status);return json?r.json():r.text();});}
 function parse(s,off){return s.replace(/\r/g,'').replace(/^\ufeff/,'').split(/\n{2,}/).map(function(b){var L=b.trim().split('\n'),i=L[0].indexOf('-->')<0?1:0,m=/(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)/.exec(L[i]||'');
   if(!m)return null;var n=function(j){return +m[j]*3600+ +m[j+1]*60+ +m[j+2]+ +m[j+3]/1000-off;};return{a:n(1),b:n(5),t:L.slice(i+1).join('\n')};}).filter(Boolean);}
@@ -51,7 +56,7 @@ function draw(dt){if(gl)window.__frame(t,dt||0);paint();}
 function auPlay(){if(!hasAu())return;au.muted=muted;try{au.currentTime=Math.max(0,t+off());}catch(e){}var p=au.play(),mine=au;
   if(p&&p.then)p.then(function(){if(mine===au){need=false;voice();}},function(e){if(mine===au&&e&&e.name==='NotAllowedError'){need=true;voice();}});}
 function play(){if(playing)return;if(t>=DUR-.05)t=0;playing=true;last=performance.now();auPlay();requestAnimationFrame(loop);state();}
-function pause(){playing=false;if(au)au.pause();state();wake();}
+function pause(){playing=false;if(au)au.pause();state();if(t>=DUR)R.classList.remove('unh-idle');}
 function toggle(){playing?pause():play();}
 function seek(x){t=Math.max(0,Math.min(DUR,x));if(hasAu()){try{au.currentTime=t+off();}catch(e){}}draw(0);}
 function sceneAt(x){for(var i=CH.chapters.length-1;i>=0;i--)if(x>=CH.chapters[i].start-1e-3)return i;return -1;}
@@ -61,7 +66,7 @@ function fwd(){var i=sceneAt(t);i+1<CH.chapters.length?jump(i+1):seek(DUR);}
 
 /* ───── 낭독: 실제 MP3 가 있는 언어만 ───── */
 function findVoice(){
-  var l=lang,my=++seqL,u=BASE+'audio/'+l.toLowerCase()+'/narration.mp3';
+  var l=lang,my=++seqL,u=BASE+'audio/'+VOICE[l]+'/narration.mp3';
   if(au){au.pause();au.removeAttribute('src');au=null;auLang='';}need=false;voice();
   fetch(u,{method:'HEAD',cache:'no-cache'}).then(function(r){var n=r.headers.get('content-length');return r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')&&n!==null&&+n>=200;}).catch(function(){return false;}).then(function(ok){
     if(my!==seqL||!ok)return;var a=new Audio();a.preload='auto';a.src=u;au=a;auLang=l;
@@ -103,11 +108,10 @@ function state(){var p=$('play'),T=TX[lang];p.classList.toggle('on',playing);p.s
 function label(id,s){$(id).setAttribute('aria-label',s);$(id).title=s;}
 function video(){var y=(MEDIA.youtube||{})[lang],d=(MEDIA.drive||{})[lang],u=/^[\w-]{11}$/.test(y||'')?'https://www.youtube.com/watch?v='+y:d&&d.public===true&&/^[\w-]{20,}$/.test(d.id||'')?'https://drive.google.com/file/d/'+d.id+'/view':'';$('vid').hidden=!u;if(u)$('vid').href=u;}
 function words(){
-  var T=TX[lang],w=WORDS[lang];R.lang=lang;D.title=T.page;$('ser').textContent=T.ser;$('h1').textContent=w.title;$('lc').textContent=CODE[lang];
-  label('lb',T.lang+': '+NAME[lang]);label('home',T.home);label('prev',T.prev);label('next',T.next);label('cc',T.cc);label('fs',T.fs);label('vid',T.vid);
+  var T=TX[lang],w=WORDS[lang];R.lang=lang;D.title=T.page;$('ser').textContent=T.ser;$('h1').textContent=w.title;if($('lang').value!==lang)$('lang').value=lang;
+  label('home',T.home);label('prev',T.prev);label('next',T.next);label('vid',T.vid);
   $('seek').setAttribute('aria-label',T.seek);$('chips').setAttribute('aria-label',T.scenes);$('c').setAttribute('aria-label',w.title+' — '+w.subtitle);
   [].forEach.call($('chips').children,function(b,i){b.lastChild.textContent=w.scenes[i].title;});
-  [].forEach.call($('lm').querySelectorAll('button'),function(b){b.setAttribute('aria-checked',String(b.dataset.l===lang));});
   state();voice();video();
 }
 function setLang(l,save){
@@ -116,55 +120,55 @@ function setLang(l,save){
 }
 var tipT;function tip(s){$('tip').textContent=s;$('tip').classList.add('on');clearTimeout(tipT);tipT=setTimeout(function(){$('tip').classList.remove('on');},2400);}
 
-/* ───── 가로 화면 자동 숨김 (시간은 전편 공용 assets/hud-config.json) ───── */
-var hid;function wake(){D.body.classList.remove('idle');clearTimeout(hid);if(FADE>0)hid=setTimeout(function(){if(playing&&$('lm').hidden&&!dragging)D.body.classList.add('idle');else if(playing)wake();},FADE);}
-
 /* ───── 조작 ───── */
-function menu(o){$('lm').hidden=!o;$('lb').setAttribute('aria-expanded',String(o));if(o){var c=$('lm').querySelector('[aria-checked="true"]');if(c)c.focus({preventScroll:true});}}
 function build(){
   CH.chapters.forEach(function(c,i){var b=D.createElement('button');b.type='button';var n=D.createElement('i');n.textContent=c.no;b.append(n,D.createElement('span'));b.onclick=function(){jump(i);if(!playing)play();};$('chips').appendChild(b);});
   [[0,3]].concat(CH.chapters.map(function(c){return[c.start,c.end];}),[[CH.chapters[9].end,DUR]]).forEach(function(r){var u=D.createElement('u');u.style.flex=(r[1]-r[0])+' 0 0';u.dataset.a=r[0];u.dataset.b=r[1];u.appendChild(D.createElement('s'));$('seg').appendChild(u);});
-  LANGS.forEach(function(l){var li=D.createElement('li'),b=D.createElement('button');li.setAttribute('role','none');b.type='button';b.setAttribute('role','menuitemradio');b.dataset.l=l;b.lang=l;b.textContent=NAME[l];b.onclick=function(){menu(false);$('lb').focus({preventScroll:true});setLang(l,true);};li.appendChild(b);$('lm').appendChild(li);});
-  $('lb').onclick=function(){menu($('lm').hidden);};
-  addEventListener('pointerdown',function(e){if(!$('lm').hidden&&!$('lang').contains(e.target))menu(false);},true);
+  $('lang').addEventListener('change',function(){setLang($('lang').value,true);});
   $('play').onclick=function(){if(!justWoke())toggle();};$('prev').onclick=back;$('next').onclick=fwd;
-  $('c').onclick=$('poster').onclick=function(){if(justWoke())return;if(D.body.classList.contains('idle'))return wake();toggle();};
+  /* 조작이 숨어 있을 때 첫 탭은 조작을 불러오기만 한다 */
+  var asleep=false;addEventListener('pointerdown',function(e){asleep=e.pointerType!=='mouse'&&R.classList.contains('unh-idle');},true);
+  $('c').onclick=$('poster').onclick=function(){if(justWoke()||asleep)return;toggle();};
   $('snd').onclick=function(){if(!hasAu())return tip(TX[lang].soon);if(justWoke())return;muted=!muted;store('usannote_stardust_mute',muted?'1':'0');au.muted=muted;if(!muted&&playing&&au.paused)auPlay();voice();};
-  var cc=store('usannote_stardust_cc')!=='0';function ccs(){D.body.classList.toggle('nocc',!cc);$('cc').setAttribute('aria-pressed',String(cc));}
-  $('cc').onclick=function(){cc=!cc;store('usannote_stardust_cc',cc?'1':'0');ccs();};ccs();
+  /* 자막 켬·끔(공용 단추)을 이 편에서 기억한다 */
+  if(!CLEAN){R.classList.toggle('unh-nocap',store('usannote_stardust_cc')==='0');var ccw=R.classList.contains('unh-nocap');new MutationObserver(function(){var n=R.classList.contains('unh-nocap');if(n!==ccw){ccw=n;store('usannote_stardust_cc',n?'0':'1');}}).observe(R,{attributes:true,attributeFilter:['class']});}
   var sk=$('seek');sk.max=DUR;sk.addEventListener('input',function(){dragging=true;seek(+sk.value);});['change','pointerup','pointercancel'].forEach(function(n){sk.addEventListener(n,function(){dragging=false;});});
-  var fe=function(){return D.fullscreenElement||D.webkitFullscreenElement;};
-  if(D.fullscreenEnabled||D.webkitFullscreenEnabled){$('fs').hidden=false;$('fs').onclick=function(){if(fe())return(D.exitFullscreen||D.webkitExitFullscreen).call(D);var p=(R.requestFullscreen||R.webkitRequestFullscreen).call(R);if(p&&p.then)p.then(function(){if(matchMedia('(pointer:coarse)').matches&&screen.orientation&&screen.orientation.lock)return screen.orientation.lock('landscape');}).catch(function(){});};}
-  addEventListener('keydown',function(e){wake();if(e.altKey||e.ctrlKey||e.metaKey)return;var k=e.key,on=e.target.closest&&e.target.closest('button,a');
-    if(k==='Escape'){if(!$('lm').hidden){menu(false);$('lb').focus();}return;}
-    if(!$('lm').hidden){var L=[].slice.call($('lm').querySelectorAll('button')),i=L.indexOf(D.activeElement);if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();L[(i+(k==='ArrowDown'?1:L.length-1))%L.length].focus();}return;}
+  addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;var k=e.key,on=e.target.closest&&e.target.closest('button,a');
     if(k===' '&&!on){e.preventDefault();if(!e.repeat&&!justWoke())toggle();}
     else if((k==='ArrowRight'||k==='ArrowLeft')&&e.target!==sk){e.preventDefault();seek(t+(k==='ArrowRight'?5:-5));}
     else if(/^[0-9]$/.test(k))jump(k==='0'?9:+k-1);});
-  ['pointermove','pointerdown','touchstart','focusin'].forEach(function(n){addEventListener(n,function(e){if(n==='pointerdown'&&e.target===$('c'))return;if(n==='touchstart'&&e.target===$('c'))return;if(n==='pointermove'&&e.pointerType!=='mouse')return;wake();},{passive:true});});
   var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){fit();C0.chip=null;paint();},180);});
 }
-/* 그림 높이: 화면에 보이는 크기 × 화소 비율(최대 1.5) */
-var curH=0;
-function want(){var b=$('stage').getBoundingClientRect(),h=Math.min(b.height,b.width*9/16)*Math.min(devicePixelRatio||1,1.5);return h<=560?540:h<=740?720:h<=920?900:1080;}
-function fit(){var h=want();if(gl&&h!==curH){curH=h;window.__resize(h);if(!playing)draw(0);}}
+/* 그림 크기: 화면에 보이는 크기 × 화소 비율(최대 1.5). 16:9 보다 넓은 화면은 양옆을 더 그려 꽉 채운다 */
+var curH=0,curA=0;
+function want(){var b=$('stage'),w=b.clientWidth||16,h=b.clientHeight||9,a=CLEAN?16/9:Math.max(16/9,Math.min(2.4,w/h));return{h:Math.min(1080,Math.max(240,Math.floor(Math.min(h,w/a)*Math.min(devicePixelRatio||1,1.5)/2)*2)),a:a};}
+/* 그림 안의 원소 카드·주기율표·이름표가 왼쪽 글·자막·단추를 비켜 설 자리(1920x1080 기준) */
+function safe(){
+  if(CLEAN||!R.classList.contains('wide')){window.__SAFE=null;return;}
+  var S=$('stage'),w=S.clientWidth,h=S.clientHeight,u=1080/Math.min(h,w/curA),I=$('info'),K=$('cap'),cs=getComputedStyle(K),lh=parseFloat(cs.lineHeight)||26;
+  var X=function(x){return 960+(x-w/2)*u;},Y=function(y){return 540+(y-h/2)*u;};
+  window.__SAFE={l:X(I.offsetLeft+I.offsetWidth+8),r:X(w-54),b:Y(K.offsetTop+K.offsetHeight-parseFloat(cs.paddingBottom)-lh*2-8),i:Y(I.offsetTop+(R.classList.contains('low')?130:170))};
+}
+function fit(){var x=want(),n=x.h!==curH||Math.abs(x.a-curA)>.004;curH=x.h;curA=x.a;safe();if(!gl)return;if(n)window.__resize(x.h,x.a);if(!playing)draw(0);}
 
 /* 화면을 벗어나면 전편 공용 assets/usannote-audio-guard.js 가 이 고리로 멈춘다 (돌아와도 멈춘 채, 누르면 그 자리부터) */
-window.USANNOTE_WORK={playing:function(){return playing;},pause:pause};
+var WK=window.USANNOTE_WORK||(window.USANNOTE_WORK={});WK.playing=function(){return playing;};WK.pause=pause;WK.play=play;
+/* 단어장 창이 보여 줄 지금 장면 */
+WK.scene=function(){return CH?Math.max(0,sceneAt(t)):-1;};WK.go=function(id){for(var i=0;CH&&i<CH.chapters.length;i++)if(CH.chapters[i].id===id)jump(i);};WK.cur=function(){return CH?{id:CH.chapters[WK.scene()].id}:null;};
 
 /* ───── 시작 ───── */
-Promise.all([get('chapters.json',true),get('timeline.json',true),get('media.json',true).catch(function(){return MEDIA;}),fetch('../assets/hud-config.json').then(function(r){return r.json();}).catch(function(){return{};})].concat(LANGS.map(function(l){return get('i18n-'+l+'.json',true);}))).then(function(a){
-  CH=a[0];DUR=CH.duration;MEDIA=a[2];if(typeof a[3].fadeOutMs==='number')FADE=a[3].fadeOutMs;LANGS.forEach(function(l,i){WORDS[l]=a[4+i];});
+Promise.all([get('chapters.json',true),get('timeline.json',true),get('media.json',true).catch(function(){return MEDIA;})].concat(LANGS.map(function(l){return get('i18n-'+l+'.json',true);}))).then(function(a){
+  CH=a[0];DUR=CH.duration;MEDIA=a[2];LANGS.forEach(function(l,i){WORDS[l]=a[3+i];});
   window.__SCENE_TIMELINE=a[1];window.__I18N=WORDS;
   build();var s=+QS.get('scene'),q=QS.get('t');t=q!==null&&isFinite(+q)?Math.max(0,Math.min(DUR,+q)):s>=1&&s<=10?CH.chapters[s-1].start+.01:0;
   return setLang(lang,false);
 }).then(function(){
   return new Promise(function(done){
-    curH=want();
-    window.STARDUST={h:curH,t:t,onready:function(){gl=true;done();},onfail:function(m){if(window.console)console.warn('3D: '+m);gl=false;$('c').hidden=true;$('poster').src='img/stardust-og.jpg';$('poster').hidden=false;tip(TX[lang].fail);done();}};
+    fit();
+    window.STARDUST={h:curH,a:curA,t:t,credit:CLEAN?1:0,onready:function(){gl=true;done();},onfail:function(m){if(window.console)console.warn('3D: '+m);gl=false;$('c').hidden=true;$('poster').src='img/stardust-og.jpg';$('poster').hidden=false;tip(TX[lang].fail);done();}};
     /* 비 화면이 먼저 그려진 다음에 무거운 준비를 시작한다 */
     requestAnimationFrame(function(){setTimeout(function(){var x=D.createElement('script');x.src=BASE+'engine.js'+V;x.onerror=function(){window.STARDUST.onfail('engine.js');};D.head.appendChild(x);},60);});
   });
-}).then(function(){rain.stop();paint(true);wake();if(!CLEAN&&!CALM&&QS.get('paused')!=='1')play();else state();window.__PLAYER={ready:true,get t(){return t;},get playing(){return playing;},get audio(){return au;},seek:seek,play:play,pause:pause};})
+}).then(function(){rain.stop();fit();paint(true);D.body.classList.add('ready');if(!CLEAN&&!CALM&&QS.get('paused')!=='1')play();else state();window.__PLAYER={ready:true,get t(){return t;},get playing(){return playing;},get audio(){return au;},seek:seek,play:play,pause:pause};})
 .catch(function(e){if(window.console)console.error(e);rain.stop();});
 })();
