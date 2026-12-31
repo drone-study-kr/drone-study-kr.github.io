@@ -35,6 +35,13 @@ RANK = {RED: 0, YEL: 1, GRN: 2}
 LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN']
 LANG_KO = {'ko': '한국어', 'en': '영어', 'ja': '일본어', 'zh-TW': '번체', 'zh-CN': '간체'}
 VIEWS = [('mobile', 390, 844), ('desktop', 1440, 900)]
+# T01: 우주·천문·지질 규모를 다루는 편. 억·조·million·10⁸ 없이 쉼표가 든 풀 숫자만 쓴다. 이런 새 편을 만들면 여기와 CLAUDE.md 2장에 이름을 더한다
+COSMIC = {'stardust-3d', 'cosmic-zoom', 'impact-to-humans-3d', 'earth-time-machine-3d', 'mass-extinctions-3d'}
+# 사람이 승인한 검사 예외. CLAUDE.md 8장의 예외 표와 함께 고친다: (번호, 파일, 걸리는 글, 이유)
+EXEMPT = [
+    ('E01', 'history-map', '李勣', '당나라 장수 이적의 이름. 규범자 𪟝 은 구형 기기에서 빈 네모로 보일 수 있어 그대로 둔다'),
+    ('E02', 'cosmic-zoom', '384×192', '달 표면 그림. 화면에서 수십 픽셀 이하라 큰 그림으로 바꿔도 차이가 없다'),
+]
 NO_PLAY = {'museum/world-architecture-3d.html'}     # 재생이 없는 전시형 작품(설계상)
 CATS = ['링크', '실행', '넘침', '깜빡임', '화질', 'UX', '규격', '자막', '음성']
 
@@ -73,7 +80,7 @@ SPEC = {
     'S06': ('가로 넘침 0', r'가로 (?:넘침|스크롤)'),
     'S07': ('내부 개발 수치 노출 0', r'내부 개발 수치'),
     'S08': ('지도 9편 오른쪽 아래 2×2: 세로·가로 전체화면 / 범례 · 화면 잠금', r'^S08'),
-    'T01': ('숫자를 줄이지 않고 끝까지 씀', r'^숫자 줄임|^천 단위'),
+    'T01': ('우주·천문·지질 규모는 풀 숫자, 그 밖은 자연스러운 표기(K·M·B 축약 금지)', r'^숫자 줄임|^천 단위'),
     'T02': ('5개국어 빈칸·언어 섞임(번체·간체 포함) 0', r'^빈칸|^언어 섞임'),
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
     'A02': ('낭독 MP3 48 kHz 모노 128 kbps · 타임코드 오차 0.1초 · 훅과 엔딩 잘림 0 · audioOffset 일치', r'^A02'),
@@ -92,7 +99,8 @@ def check_sync(root):
     """CLAUDE.md 8장 표의 번호와 SPEC 의 번호가 같은지"""
     t = open(os.path.join(root, 'CLAUDE.md'), encoding='utf-8').read()
     doc = set(re.findall(r'^\| ([A-Z]\d\d) \|', t, flags=re.M))
-    return sorted(set(SPEC) - doc), sorted(doc - set(SPEC))
+    have = set(SPEC) | {e[0] for e in EXEMPT}
+    return sorted(have - doc), sorted(doc - have)
 
 
 # ────────────────────────────── 결과 모음 ──────────────────────────────
@@ -767,6 +775,10 @@ def judge_page(R, pg, S):
     elif clay['near']:
         info += ' · NearestFilter %d장(맞춤 셰이더의 지역 번호표로 보임)' % len(clay['near'])
     warn += ['1024px 미만 전체 지도형(2:1) 텍스처: ' + ', '.join(clay['small'][:4])] if clay['small'] else []
+    ok = [e for e in EXEMPT if e[0] == 'E02' and e[1] in pg['path']]
+    if clay['small'] and all(any(e[2] in t for e in ok) for t in clay['small']):
+        warn = [w for w in warn if '전체 지도형' not in w]
+        info += ' · 승인된 예외 E02'
     if clay['score'] >= CLAY_WARN and pg['kind'] != 'map':       # 지도는 면을 평평하게 칠하는 도해라 점수만 적는다
         warn.append('점토 느낌 의심(%d점 이상)' % CLAY_WARN)
     R.add('화질', YEL if warn else GRN, tag, '화질 개선 후보 %d건 · 점토 %d점' % (len(warn), clay['score']) if warn else '점토 %d점 · 저해상도 늘림 0' % clay['score'], info, warn, shot=x['shot'])
@@ -1212,7 +1224,10 @@ def numbers(s):
     return out
 
 
-def text_rules(recs, zh):
+BIGYEAR = re.compile(r'(?:억|조|億|亿|兆|billion|trillion)\s?(?:년|광년|年|光年|歲|岁|歳|years?|light)', re.I)
+
+
+def text_rules(recs, zh, cosmic=False, skip=()):
     """{규칙: [(심각도, 설명)]}"""
     out = defaultdict(list)
     simp, trad = set(zh['simplified_only']), set(zh['traditional_only'])
@@ -1234,6 +1249,8 @@ def text_rules(recs, zh):
                 continue
             body = '\n'.join(x for x in s.split('\n') if x.strip() not in ko_lines)
             core = paren(body)
+            for w in skip:                                       # 승인된 예외(인명)
+                core = core.replace(w, '')
             if HANGUL.search(core):
                 out['언어 섞임'].append((RED, '%s · %s에 한글: %s' % (key, LANG_KO[l], short(body))))
             elif l == 'en' and (HAN.search(core) or KANA.search(core)):
@@ -1251,9 +1268,13 @@ def text_rules(recs, zh):
         ab = {}
         full, t = t, {l: '\n'.join(x for x in (v or '').split('\n') if x.strip() not in ko_lines) for l, v in t.items()}      # 원문 인용 줄은 고치지 않는다
         for l in LANGS:
-            m = re.search(NUM + r'(?:만(?!수라)|억|万|萬|億|亿|兆|조(?=\s?(?:원|달러|엔)))|(?<![\w.,\d])\d[\d,.]*(?:K|k|M|bn|mn)\b(?!/)', t.get(l) or '')
-            m = m or (l == 'en' and re.search(r'(?i)\b(?:\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|half a)[\s-](?:million|billion|trillion)\b', t.get(l) or ''))
-            m = m or (l in ('ja', 'zh-TW', 'zh-CN') and re.search(r'(?<![千百数數])[一二兩两三四五六七八九十][一二三四五六七八九十百千]*(?:多|餘|余)?[萬万億亿](?!里|歲|岁|国|國|物|一|能|神)', t.get(l) or ''))
+            x = t.get(l) or ''
+            # 모든 편: 영문 축약(5M · 20k · 4.6B · 13.8 Gyr)은 쓰지 않는다
+            m = re.search(r'(?<![\w.,\d])\d[\d,.]*(?:(?:K|k|M|B|bn|mn)\b(?!/)|\s?(?:[GMB]yr|Gya|Mya)\b)', x)
+            if cosmic or BIGYEAR.search(x):                      # 우주·천문·지질 규모: 풀 숫자만
+                m = m or re.search(NUM + r'(?:만(?!수라)|억|万|萬|億|亿|兆|조(?=\s?(?:원|달러|엔|년|개|km|K|도))|경(?=\s?(?:년|개|km|K|톤)))|\d\s?[×x]\s?10[⁰¹²³⁴-⁹]+|(?<!\d)10[⁴-⁹][⁰-⁹]*', x)
+                m = m or (l == 'en' and re.search(r'(?i)\b(?:\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|half a)[\s-](?:million|billion|trillion)\b', x))
+                m = m or (l in ('ja', 'zh-TW', 'zh-CN') and re.search(r'(?<![千百数數])[一二兩两三四五六七八九十][一二三四五六七八九十百千]*(?:多|餘|余)?[萬万億亿](?!里|歲|岁|国|國|物|一|能|神)', x))
             if m and not re.search(r'해저 2만 리|海底\s*(?:2|二|兩|两)[万萬]', t[l]):
                 ab[l] = m.group(0)
         if ab:
@@ -1357,11 +1378,11 @@ def check_subs(R, root, pages, store):
                 if h not in seen:
                     seen.add(h); uniq.append((k, t))
             total += len(uniq)
-            res = text_rules(uniq, zh)
+            res = text_rules(uniq, zh, slug in COSMIC, [e[2] for e in EXEMPT if e[0] != 'E02' and e[1] == slug])
             for rule, v in res.items():
                 v = list(dict.fromkeys(v))
                 R.add('자막', min((s for s, _ in v), key=RANK.get), who, '%s %d건' % (rule, len(v)), {
-                    '숫자 줄임': '사이트 규칙은 숫자를 끝까지 풀어 쓰는 것입니다(예: 830,000).', '숫자 불일치': '1,000 이상인 수를 한국어와 비교했습니다.'}.get(rule, ''),
+                    '숫자 줄임': '우주·천문·지질 규모는 풀 숫자(13,800,000,000)로, 그 밖은 자연스러운 표기로 쓰되 K·M·B 축약은 쓰지 않습니다.', '숫자 불일치': '1,000 이상인 수를 한국어와 비교했습니다.'}.get(rule, ''),
                     [m for _, m in sorted(v, key=lambda z: RANK[z[0]])], shot=shot if who == tag else None)
             if not uniq:
                 R.add('자막', YEL, who, '5개국어 글을 찾지 못함', '글 저장 형식이 바뀌었을 수 있습니다. scripts/usan_qa.py 의 records_static 을 확인하세요.', shot=shot)
@@ -1667,6 +1688,7 @@ def run(args):
         loader_spec(root, R)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
+    R.add('규격', GRN, '사이트 전체', '사람이 승인한 검사 예외 %d건' % len(EXEMPT), 'CLAUDE.md 8장', ['%s %s %s: %s' % e for e in EXEMPT])
     print('④ 음성', flush=True)
     audio = check_audio(R, root, pages, store, base, args.scope, args.only)
     if srv:
@@ -1713,6 +1735,12 @@ window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.
     ff('specials/bad/audio/en/narration.mp3', '-f', 'lavfi', '-i', 'sine=440:duration=6', '-ar', '44100')
     w('specials/bad/en.srt', '1\n00:00:01,000 --> 00:00:04,000\nLine\n')
     w('specials/bad/media.json', '{"audioOffset":{"en":2.4}}')
+    COSMIC.add('bad-3d')
+    zh = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usan_qa_zh.json'), encoding='utf-8'))
+    one = lambda s, **k: bool(text_rules([('k', {'ko': s, 'en': s})], zh, **k).get('숫자 줄임'))
+    t01 = [one('별동대 30만 5천 명') is False, one('Casualties passed 5 million') is False, one('인구 5M') is True, one('20k 병력') is True, one('13.8 Gyr') is True,
+           one('38만 년 전', cosmic=True) is True, one('138억 년 전') is True, one('3×10⁸ m', cosmic=True) is True, one('13,800,000,000년', cosmic=True) is False]
+    name = text_rules([('k', {'ko': '이적', 'zh-CN': '唐朝李勣'})], zh), text_rules([('k', {'ko': '이적', 'zh-CN': '唐朝李勣'})], zh, skip=['李勣'])
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
@@ -1725,7 +1753,11 @@ window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0'}
     miss = [k for k, rx in want.items() if not re.search(rx, txt)]
-    if check_sync(d) != (['H05'], ['H99']):
+    if not all(t01):
+        miss.append('T01 규모별 숫자 규칙 %s' % t01)
+    if not name[0] or name[1]:
+        miss.append('승인된 예외 처리')
+    if check_sync(d) != (['E01', 'E02', 'H05'], ['H99']):
         miss.append('규격 번호 동기화 검사')
     for bad in check_sync(os.path.abspath(args.root)):
         if bad:

@@ -1,4 +1,4 @@
-/* 우산노트 라이브 아이콘 v1.8 (2026-12-31)
+/* 우산노트 라이브 아이콘 v1.9 (2026-12-31)
    비 = 첫 헤더 마크(2026-12-27)의 정갈한 0·1 아홉 줄 그대로: 글자 6.4 · 굵기 800 · 세로 간격 8 · #8FD7FF · 줄마다 5.4~6.9초에 한 바퀴
         글자 대부분은 농도 18% 로 옅게 깔리고, 밝은 무리만 줄마다 저마다의 때에 한 번씩 내려와 드문드문 보인다
    물리 = 지붕에 닿은 숫자가 금빛으로 튕기거나 곡면을 타고 흘러내린다(중력 · 되튐 · 스플래시 값은 v1.7 과 같다)
@@ -306,7 +306,7 @@
   }
   function mixHex(a, b, t) { return '#' + [1, 3, 5].map(function (i) { return ('0' + Math.round(parseInt(a.substr(i, 2), 16) * t + parseInt(b.substr(i, 2), 16) * (1 - t)).toString(16)).slice(-2); }).join(''); }
   function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
-  /* 바탕 = 카테고리 색, 우산 안쪽 = 그 색을 딥 네이비에 섞은 어두운 색(흰 선·금빛 시곗바늘이 또렷하다), 금테 안쪽에는 가는 어두운 선 */
+  /* 바탕 = 카테고리 색, 우산 안쪽 = 그 색 60% + 딥 네이비 40%(탭마다 색이 보이면서도 흰 선·금빛 시곗바늘이 또렷하다), 금테 안쪽에는 가는 어두운 선 */
   function skin() {
     if (D.getElementById('usanMarkCss')) return; var st = D.createElement('style'); st.id = 'usanMarkCss';
     st.textContent = '[data-usan-mark]{background-color:var(--um-bg)!important;transition:background-color .4s ease}' +
@@ -331,7 +331,7 @@
   function dress() {
     var k = findKey(want); if (theme && theme.key === k) return;
     var base = map.fallback, c = k === 'all' ? base : map.categories[k].color;
-    theme = { key: k, bg: c, dome: mixHex(c, base, .28), line: base, on: k === 'all' ? 0 : 1 };
+    theme = { key: k, bg: c, dome: mixHex(c, base, .6), line: base, on: k === 'all' ? 0 : 1 };
     /* 비: '전체'는 원래 하늘색, 카테고리는 theme-map.json 의 color 를 밝힌 파스텔(그 색 바탕 위에서도 또렷하게) */
     theme.tone = { rain: k === 'all' ? C.RAIN : rgb(mixHex(c, '#FFFFFF', .16)), k: theme.on };
     skin(); list.forEach(function (it) { wear(it); }); banner(k); sync();
@@ -384,7 +384,7 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '1.8', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge,
+    version: '1.9', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge,
     draw: function (g, px, t, view, frame, u) { C.draw(g, px, t, view || [0, 0, 64], frame !== false, null, u >= 0 ? C.intro(u) : null); },
     build: C.build, shape: C.shape, intro: C.intro,
     /* 검사용: freeze(비의 시각, '팡!'이 시작된 뒤의 초) · replay() = 다시 펴기 */

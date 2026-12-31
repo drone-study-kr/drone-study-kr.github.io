@@ -34,7 +34,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
-<script async src="assets/usannote-logo-live.js?v=1.8"></script>
+<script async src="assets/usannote-logo-live.js?v=1.9"></script>
 <script async src="assets/usannote-loader.js?v=3.0" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
@@ -2204,8 +2204,6 @@ html[data-theme="navy"] .btn.go{background:#F2C94C;color:#2A2200}
 header.top .brandrow .brandcol{height:auto;min-height:56px;justify-content:space-between;gap:2px}
 header.top .brandtop{align-items:baseline;width:auto;min-width:0}
 header.top .brandtop .brand-name,header.top html:not([data-lang="ko"]) .brandtop .brand-name{font:800 25px/1.05 var(--sans);letter-spacing:-.025em;color:var(--hdr-ink);white-space:nowrap}
-header.top .brand-local{display:block;flex:0 0 auto;min-height:0;font:500 12px/1.25 var(--sans);letter-spacing:-.01em;color:var(--hdr-sub);white-space:nowrap}
-header.top .brand-local:empty{display:none}
 header.top .brandbot{align-items:flex-start;display:flex;flex:0 0 auto}
 header.top .brandcol .brand-sub,header.top html:not([data-lang="ko"]) .brandcol .brand-sub{display:block;max-width:none;margin:0;font:500 10px/1.3 var(--sans);letter-spacing:-.02em;color:var(--hdr-ink);opacity:.88;white-space:nowrap;word-break:keep-all;overflow:visible;text-overflow:clip}
 html[data-lang="ko"] header.top .brandcol .brand-sub{letter-spacing:-.02em}
@@ -2226,7 +2224,6 @@ html[data-lang="zh-TW"] header.top .brandcol .brand-sub{font-size:11px;letter-sp
   html[data-lang="zh-TW"] header.top .brandcol .brand-sub{font-size:12px}
   header.top .brandrow .brandcol{min-height:60px;gap:3px}
   header.top .brandtop .brand-name,header.top html:not([data-lang="ko"]) .brandtop .brand-name{font-size:28px}
-  header.top .brand-local{font-size:12.5px}
   header.top .brandcol .brand-sub,header.top html:not([data-lang="ko"]) .brandcol .brand-sub{font-size:11.5px}
 }
 
@@ -2901,7 +2898,6 @@ html body header.top .brandrow{ align-items:center!important; }
 html body header.top .brandrow .brandcol{ min-height:52px!important; height:52px!important; justify-content:center!important; gap:1px!important; }
 html body header.top .brandtop .brand-name,
 html body header.top html:not([data-lang="ko"]) .brandtop .brand-name{ font:800 22px/1.05 var(--sans)!important; letter-spacing:-.025em!important; }
-html body header.top .brand-local{ font:500 10.5px/1.2 var(--sans)!important; }
 html body header.top .brandcol .brand-sub,
 html body header.top html:not([data-lang="ko"]) .brandcol .brand-sub{ font-size:8.8px!important; line-height:1.25!important; }
 html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:7.8px!important; }
@@ -2941,7 +2937,6 @@ html body header.top .hdr-capsule .hdr-cap-bot .gear-btn{ border-radius:0 0 10px
   html body header.top .brandrow .brandcol{ min-height:56px!important; height:56px!important; gap:1px!important; }
   html body header.top .brandtop .brand-name,
   html body header.top html:not([data-lang="ko"]) .brandtop .brand-name{ font-size:24px!important; }
-  html body header.top .brand-local{ font-size:11.5px!important; }
   html body header.top .brandcol .brand-sub,
   html body header.top html:not([data-lang="ko"]) .brandcol .brand-sub{ font-size:10.5px!important; }
   html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:9.5px!important; }
@@ -4380,7 +4375,6 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
         <div class="brandtop">
           <div class="brand-name">Usan Note</div>
         </div>
-        <div class="brand-local" id="brandLocal">우산노트</div>
         <div class="brandbot">
           <div class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</div>
         </div>
@@ -6341,11 +6335,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       var v = (lang === 'ko') ? null : dict[key];
       el.innerHTML = (v !== undefined && v !== null) ? v : src;
     });
-    /* 2026-12-29: 헤더 현지명 보조줄 (영어는 Usan Note와 겹치므로 생략) */
-    try {
-      var blEl = document.getElementById('brandLocal');
-      if (blEl){ blEl.textContent = '우산노트'; }
-    } catch(e){}
     /* 📝 #40823: 요약 박스(→·—··) 줄바꿈 조각을 언어 적용 직후 다시 정돈 */
     try { if (typeof tidySummaryScope === 'function') tidySummaryScope(document); } catch(e){}
     /* 🎨 #40917: 내 테마 색 컨트롤 라벨 5개국어 */
