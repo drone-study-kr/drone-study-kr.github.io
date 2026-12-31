@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""지도 9편의 명언과 위인 초상화를 관리한다. 명언 원본은 episodes/<편>/episode.json 한 곳이다.
+"""명언과 위인 초상화를 관리한다. 원본은 지도 = episodes/<편>/episode.json 의 quote, 명작관·스페셜 = assets/wordbook/<작품>.json 항목의 q 이다.
 
   python3 scripts/quotes_manager.py list                     지금 들어 있는 명언 표
   python3 scripts/quotes_manager.py check                    필수 항목·5개국어·초상화 점검 (형식 오류가 있으면 1)
@@ -15,6 +15,7 @@
 
 후보.json: [{"id":"a1","ep":"ww1","scene":1,"sheet":"grey","source":"출처","year":"1914","url":"확인한 주소",
             "text":{"ko":{"who":"","role":"","date":"","cap":"","lines":[""]},"en":{…},"ja":{…},"zh-TW":{…},"zh-CN":{…}},"orig":"원문"}]
+명작관은 scene·sheet 대신 "item":"항목 id", text 는 언어마다 {"who":"","text":"","cap":""}
 """
 import argparse, copy, json, os, re, sys
 
@@ -44,12 +45,24 @@ def quotes():
                 yield slug, s.get('no', i + 1), i, q, miss
 
 
+def work_path(slug): return os.path.join(ROOT, 'assets', 'wordbook', slug + '.json')
+def is_work(c): return 'item' in c
+
+
+def work_quotes():
+    d = os.path.join(ROOT, 'assets', 'wordbook')
+    for f in sorted(os.listdir(d)):
+        j = load(os.path.join(d, f)) if f.endswith('.json') else {}
+        for x in j.get('items', []) if 'slug' in j else []:
+            if x.get('q'): yield j['slug'], x['id'], x['q']
+
+
 def cell(x): return str(x or '—').replace('|', '\\|').replace('\n', ' ')
 def table(rows, head): return '\n'.join(['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)] + ['| ' + ' | '.join(map(cell, r)) + ' |' for r in rows])
 
 
 def cmd_list(_):
-    print(table([(e, n, q['who'], ' '.join(q['lines']), q.get('cap') or q.get('role'), q.get('date')) for e, n, _, q, _ in quotes()],
+    print(table([(e, n, q['who'], ' '.join(q['lines']), q.get('cap') or q.get('role'), q.get('date')) for e, n, _, q, _ in quotes()] + [(e, i, q[0]['who'], q[0]['text'], q[0]['cap'], '') for e, i, q in work_quotes()],
                 ['편', '장면', '인물', '문구', '출처', '연도']))
     return 0
 
@@ -80,6 +93,9 @@ def cmd_check(_):
         if not q.get('cap'): warn.append(f'{at}: 출처 칸이 비어 있음')
         if miss: warn.append(f'{at}: 번역 없음 ({", ".join(miss)})')
         if q.get('sheet') not in have: warn.append(f'{at}: 512×512 초상화 없음')
+    for e, i, q in work_quotes():
+        total += 1
+        if len(q) != 5 or any(not (t.get('who') and t.get('text') and t.get('cap')) for t in q): bad.append(f'{e} {i}: 5개국어 가운데 빈칸')
     bad += check_portraits()
     for x in warn: print('확인', x)
     for x in bad: print('오류', x)
@@ -88,6 +104,14 @@ def cmd_check(_):
 
 
 def problems(c):
+    if is_work(c):
+        out = [f'{k} 없음' for k in ('id', 'ep', 'item', 'source', 'year', 'url', 'orig') if not c.get(k)]
+        if not os.path.isfile(work_path(c.get('ep') or '-')): out.append(f'작품 이름이 틀림: {c.get("ep")}')
+        for l in LANGS:
+            t = (c.get('text') or {}).get(l) or {}
+            out += [f'{l} {f} 없음' for f in ('who', 'text', 'cap') if not t.get(f)]
+            if SHORT.search(t.get('text') or ''): out.append(f'{l}: 줄인 숫자')
+        return out
     out = [f'{k} 없음' for k in ('id', 'ep', 'scene', 'sheet', 'source', 'year', 'url', 'orig') if not c.get(k)]
     if c.get('ep') and not os.path.isfile(ep_path(c['ep'])): out.append(f'편 이름이 틀림: {c["ep"]}')
     for l in LANGS:
@@ -99,7 +123,7 @@ def problems(c):
 
 def cmd_propose(a):
     cs = load(a.file)
-    print(table([(c.get('id'), c.get('ep'), c.get('scene'), c['text']['ko'].get('who'), ' '.join(c['text']['ko'].get('lines') or []), c.get('source'), c.get('year')) for c in cs],
+    print(table([(c.get('id'), c.get('ep'), c.get('scene') or c.get('item'), c['text']['ko'].get('who'), c['text']['ko'].get('text') or ' '.join(c['text']['ko'].get('lines') or []), c.get('source'), c.get('year')) for c in cs],
                 ['번호', '편', '장면', '인물', '문구', '출처', '연도']))
     for c in cs:
         for p in problems(c): print(f'확인 {c.get("id")}: {p}')
@@ -159,6 +183,14 @@ def apply_one(t, c, replace):
     return new
 
 
+def apply_work(t, c, replace):
+    d = json.loads(t); x = next((i for i in d['items'] if i['id'] == c['item']), None)
+    if not x: raise ValueError(f'{c["ep"]} 에 {c["item"]} 항목이 없음')
+    if x.get('q') and not replace: raise ValueError(f'{c["ep"]} {c["item"]} 에 이미 명언이 있음 (바꾸려면 --replace)')
+    x['q'] = [{'who': c['text'][l]['who'], 'text': c['text'][l]['text'], 'cap': c['text'][l]['cap']} for l in LANGS]
+    return json.dumps(d, ensure_ascii=False, separators=(',', ':')) + ('\n' if t.endswith('\n') else '')
+
+
 def cmd_apply(a):
     ids = [x.strip() for x in a.approve.split(',') if x.strip()]; cs = {c.get('id'): c for c in load(a.file)}
     miss = [x for x in ids if x not in cs]
@@ -168,10 +200,10 @@ def cmd_apply(a):
     out = {}
     try:
         for x in ids:
-            p = ep_path(cs[x]['ep'])
+            w = is_work(cs[x]); p = (work_path if w else ep_path)(cs[x]['ep'])
             if p not in out:
                 with open(p, encoding='utf-8', newline='') as f: out[p] = f.read()
-            out[p] = apply_one(out[p], cs[x], a.replace)
+            out[p] = (apply_work if w else apply_one)(out[p], cs[x], a.replace)
     except (ValueError, KeyError) as e: print('넣지 않음:', e); return 1
     for p, t in out.items():
         with open(p, 'w', encoding='utf-8', newline='') as f: f.write(t)
@@ -217,6 +249,9 @@ def cmd_selftest(_):
             try: apply_one(t, {**c, 'ep': slug, 'scene': s.get('no', i + 1)}, True); n += 1
             except Exception as e: ok.append((f'{slug} {i + 1}장면 넣기: {e!r}', False))
     ok.append((f'모든 장면({n}개)에 다른 자리 변화 없이 넣기', n > 0))
+    m = {'id': 't', 'ep': 'naval-battles-12-3d', 'item': 'salamis', 'source': 's', 'year': '1', 'url': 'u', 'orig': 'o', 'text': {l: {'who': 'w', 'text': 't', 'cap': 'c'} for l in LANGS}}
+    t = open(work_path(m['ep']), encoding='utf-8', newline='').read(); y = json.loads(apply_work(t, m, True)); [i.pop('q', None) for i in y['items']]; z = json.loads(t); [i.pop('q', None) for i in z['items']]
+    ok.append(('명작관 항목에 다른 자리 변화 없이 넣기', y == z and not problems(m))); ok.append(('명작관 빈칸을 잡음', bool(problems({**m, 'item': ''}))))
     h = open(ep_path('ww2'), encoding='utf-8', newline='').read()
     try: apply_one(h, {**c, 'ep': 'ww2', 'scene': 2}, False); ok.append(('기존 명언 보호', False))
     except ValueError: ok.append(('기존 명언 보호', True))

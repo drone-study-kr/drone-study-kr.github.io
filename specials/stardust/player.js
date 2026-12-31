@@ -147,7 +147,7 @@ function safe(){
   if(CLEAN||!R.classList.contains('wide')){window.__SAFE=null;return;}
   var S=$('stage'),w=S.clientWidth,h=S.clientHeight,u=1080/Math.min(h,w/curA),I=$('info'),K=$('cap'),cs=getComputedStyle(K),lh=parseFloat(cs.lineHeight)||26;
   var X=function(x){return 960+(x-w/2)*u;},Y=function(y){return 540+(y-h/2)*u;};
-  window.__SAFE={l:X(I.offsetLeft+I.offsetWidth+8),r:X(w-54),b:Y(K.offsetTop+K.offsetHeight-parseFloat(cs.paddingBottom)-lh*2-8),i:Y(I.offsetTop+(R.classList.contains('low')?130:170))};
+  window.__SAFE={l:X(I.offsetLeft+I.offsetWidth+8),r:X(w-54-Math.max(0,(parseFloat(getComputedStyle($('tr')).marginRight)||16)-16)/* 노치 쪽 여백 */),b:Y(K.offsetTop+K.offsetHeight-parseFloat(cs.paddingBottom)-lh*2-8),i:Y(I.offsetTop+(R.classList.contains('low')?130:170))};
 }
 function fit(){var x=want(),n=x.h!==curH||Math.abs(x.a-curA)>.004;curH=x.h;curA=x.a;safe();if(!gl)return;if(n)window.__resize(x.h,x.a);if(!playing)draw(0);}
 
