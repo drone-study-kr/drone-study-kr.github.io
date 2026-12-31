@@ -1,5 +1,5 @@
 {
-  "_": "2+1 대화 대본 시안(앞 30초, en·ko). scripts/build_narration.py --engine gemini-2p1 이 읽는다. guest 묻고 반응 · host 대답 · recap 핵심 정리. keep 은 원래 자막을 그대로 읽는다. 사실은 en.srt·ko.srt 의 2~7번 자막에 있는 것만 쓴다. 전편은 모든 사건을 채우고 승인을 받은 뒤 만든다",
+  "_": "2+1 대화 대본(앞 30초 en·ko 는 2026-12-31 승인). scripts/build_narration.py --engine gemini-2p1 이 읽는다. guest 묻고 반응 · host 대답 · recap 핵심 정리. keep 은 원래 자막을 그대로 읽는다. 사실은 en.srt·ko.srt 의 2~7번 자막에 있는 것만 쓴다. 전편은 모든 사건을 채우고 승인을 받은 뒤 만든다",
   "blocks": [
     { "t": [2.4, 5.32], "keep": true },
     { "t": [7.95, 15.2], "turns": [
