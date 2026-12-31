@@ -1,0 +1,15 @@
+// ao in.bin out.u8 rays maxd : in = u32 nv, nt, nq | f32 v*3 | u32 t*3 | q: f32 p*3 n*3
+#include <cstdio>
+#include <cstdlib>
+#include <cmath>
+#include <vector>
+#include <algorithm>
+#include <thread>
+using namespace std; typedef float F; struct V{F x,y,z;}; V operator-(V a,V b){return{a.x-b.x,a.y-b.y,a.z-b.z};} V cr(V a,V b){return{a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};} F dt(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;}
+struct N{F lo[3],hi[3];int a,n;}; vector<N> B; vector<int> I; vector<V> P; vector<unsigned> T; vector<V> C;
+void fit(N&n,int s,int e){for(int k=0;k<3;k++){n.lo[k]=1e9;n.hi[k]=-1e9;}for(int i=s;i<e;i++)for(int j=0;j<3;j++){F*p=&P[T[I[i]*3+j]].x;for(int k=0;k<3;k++){n.lo[k]=min(n.lo[k],p[k]);n.hi[k]=max(n.hi[k],p[k]);}}}
+int build(int s,int e){int id=B.size();B.push_back({});N n;fit(n,s,e);n.a=s;n.n=e-s;if(e-s>4){int k=0;F d=0;for(int j=0;j<3;j++)if(n.hi[j]-n.lo[j]>d){d=n.hi[j]-n.lo[j];k=j;}int m=(s+e)/2;nth_element(I.begin()+s,I.begin()+m,I.begin()+e,[&](int a,int b){return (&C[a].x)[k]<(&C[b].x)[k];});n.n=0;B[id]=n;build(s,m);n.a=build(m,e);}B[id]=n;return id;}
+F hit(V o,V d,F mx){F iv[3]={1/d.x,1/d.y,1/d.z};int st[64],sp=0;st[sp++]=0;F best=mx;while(sp){int id=st[--sp];N&n=B[id];F t0=0,t1=best;F*op=&o.x;for(int k=0;k<3;k++){F a=(n.lo[k]-op[k])*iv[k],b=(n.hi[k]-op[k])*iv[k];if(a>b)swap(a,b);t0=max(t0,a);t1=min(t1,b);}if(t0>t1)continue;if(n.n){for(int i=n.a;i<n.a+n.n;i++){unsigned*t=&T[I[i]*3];V e1=P[t[1]]-P[t[0]],e2=P[t[2]]-P[t[0]],h=cr(d,e2);F a=dt(e1,h);if(fabs(a)<1e-9)continue;F f=1/a;V s=o-P[t[0]];F u=f*dt(s,h);if(u<0||u>1)continue;V q=cr(s,e1);F v=f*dt(d,q);if(v<0||u+v>1)continue;F w=f*dt(e2,q);if(w>1e-4&&w<best)best=w;}}else{st[sp++]=id+1;st[sp++]=n.a;}}return best;}
+int main(int c,char**a){FILE*f=fopen(a[1],"rb");unsigned h[3];if(fread(h,4,3,f)!=3)return 1;P.resize(h[0]);T.resize(h[1]*3);vector<F>Q(h[2]*6);size_t r=fread(P.data(),12,h[0],f)+fread(T.data(),12,h[1],f)+fread(Q.data(),24,h[2],f);(void)r;int R=atoi(a[3]);F mx=atof(a[4]);C.resize(h[1]);I.resize(h[1]);for(unsigned i=0;i<h[1];i++){I[i]=i;V&x=P[T[i*3]],&y=P[T[i*3+1]],&z=P[T[i*3+2]];C[i]={x.x+y.x+z.x,x.y+y.y+z.y,x.z+y.z+z.z};}B.reserve(h[1]*2);build(0,h[1]);vector<unsigned char>O(h[2]);
+auto job=[&](unsigned s,unsigned e){for(unsigned i=s;i<e;i++){V p={Q[i*6],Q[i*6+1],Q[i*6+2]},n={Q[i*6+3],Q[i*6+4],Q[i*6+5]};V u=fabs(n.y)<.9?cr(n,{0,1,0}):cr(n,{1,0,0});F l=sqrt(dt(u,u));u={u.x/l,u.y/l,u.z/l};V w=cr(n,u);F ep=mx*.0025;V o={p.x+n.x*ep,p.y+n.y*ep,p.z+n.z*ep};F s=0;for(int k=0;k<R;k++){F x=(k+.5f)/R,ph=k*2.399963f+i*.71f,sr=sqrt(x),cz=sqrt(1-x);V d={u.x*sr*cos(ph)+w.x*sr*sin(ph)+n.x*cz,u.y*sr*cos(ph)+w.y*sr*sin(ph)+n.y*cz,u.z*sr*cos(ph)+w.z*sr*sin(ph)+n.z*cz};F t;if(d.y<-.001f&&(t=-(o.y)/d.y)>0&&t<mx)t=mx*(.35f+.65f*min(1.f,t/mx));else t=mx;F g=hit(o,d,t);s+=pow(min(g/mx,1.f),.75f);}O[i]=(unsigned char)(255*min(1.f,s/R)+.5f);}};
+vector<thread>t;int nt=2;for(int k=0;k<nt;k++)t.emplace_back(job,(size_t)h[2]*k/nt,(size_t)h[2]*(k+1)/nt);for(auto&x:t)x.join();f=fopen(a[2],"wb");fwrite(O.data(),1,h[2],f);fclose(f);}
