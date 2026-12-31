@@ -110,6 +110,18 @@
 - 규격을 바꾸거나 없앨 때도 두 곳을 함께 고친다. 번호는 다시 쓰지 않는다.
 - 검사를 통과시키려고 기준을 느슨하게 고치지 않는다. 기준을 바꾸는 것은 사람이 정한다.
 
+**규격 색인.** 번호의 첫 글자가 분야다. 자세한 내용은 아래 표에 있다.
+
+| 첫 글자 | 분야 | 번호 | 검사 명령 |
+|---|---|---|---|
+| H | 홈과 로딩 화면 | 01~08 | `python3 scripts/usan_qa.py --local --spec` |
+| M | 지도 위의 배, 병사, 유적 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>` |
+| S | 화면 조작과 배치 | 01~11 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. S09·S10과 대표 작품의 S11은 `--spec`에도 들어 있다 |
+| T | 숫자 표기와 5개국어 | 01~02 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict` |
+| A | 해설, 낭독, 자막 | 01~03 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
+| W | 탈점토 화질 | 03 | `python3 scripts/anti_clay_qa.py --only <파일 이름>` |
+| P | 설치, 사이트맵, 링크 | 01~03 | `--spec`에 포함. 따로는 `python3 scripts/build_sitemap.py --check`, `python3 scripts/check_assets.py --strict` |
+
 | 번호 | 규격 |
 |---|---|
 | H01 | 홈과 로딩 화면에 한글 `우산노트` 워드마크 0건. 어느 언어에서도 마크만 쓴다 |
