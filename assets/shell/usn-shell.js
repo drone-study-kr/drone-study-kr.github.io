@@ -7,7 +7,8 @@
       공유는 선 아이콘 하나다. 기기의 공유 창을 열고, 없으면 지금 해·장면·언어가 붙은 주소를 복사한다. 목록 카드에는 공유 버튼을 두지 않는다
       museum · specials = 우측 상단 4×2 박스(assets/usannote-wordbook.js): 다크 · 단어장 · 언어 · 설정 / 전체화면 · 회전 · 소리 · 자막. 연표 · 범례 · 화질은 설정 안에 둔다
       화질 토글이나 권장 배지를 따로 띄우지 않는다. 그 편에 없는 항목은 만들지 않는다
-      지도 9편은 오른쪽 아래(거리 칩 위)에 2×2 단추를 더 둔다: 세로 전체화면 · 가로 전체화면 / 범례 ▲ · 화면 잠금. 잠그면 재생은 이어지고 터치·글쇠만 막는다. 길게 눌러 푼다
+      지도 9편은 오른쪽 아래(거리 칩 위)에 2×2 단추를 더 둔다: 세로 전체화면 · 가로 전체화면 / 범례 ▲ · 화면 잠금. 잠그면 재생은 이어지고 터치만 막는다. 구석의 [해제] 칩을 한 번 누르거나 0.6초 누르면 풀린다
+      museum · specials 에도 같은 모양의 2×2 상자(범례 자리는 설명 패널 ▲)와 같은 잠금이 있다. 자리는 assets/usannote-hud.js 가 겹치지 않는 곳으로 정한다
    4. 화질(자동 권장 · 울트라 · 표준 · 절약)과 퀴즈 켜기/끄기는 설정 안에 둔다. 퀴즈는 편별로 기억한다
    5. 조작 막대는 assets/hud-config.json 의 시간(5초) 뒤 사라지고, 자막은 막대를 따라 0.25초 동안 오르내린다. 겹침 0px
    6. 자동 재생이 다음 장면으로 넘어갈 때는 연표 한 줄만 잠깐 비춘다. 재생 버튼은 띄우지 않는다
@@ -139,7 +140,7 @@ var TX={
  src:['자료 출처','Sources and credits','出典','資料來源','资料来源'],
  quad:['화면 크기 · 범례 · 잠금','Screen size, legend and lock','画面サイズ・凡例・ロック','畫面大小・圖例・鎖定','画面大小·图例·锁定'],
  port:['세로 전체화면','Portrait full screen','縦の全画面','直向全螢幕','竖屏全屏'], wide:['가로 전체화면','Landscape full screen','横の全画面','橫向全螢幕','横屏全屏'], quit:['전체화면 끝내기','Exit full screen','全画面を終了','結束全螢幕','退出全屏'],
- lock:['화면 잠금','Lock the screen','画面をロック','鎖定畫面','锁定屏幕'], hold:['길게 눌러 잠금 해제','Press and hold to unlock','長押しでロック解除','長按解除鎖定','长按解除锁定'], locked:['화면을 잠갔습니다. 재생은 그대로 이어집니다.','Screen locked. Playback carries on.','画面をロックしました。再生はそのまま続きます。','畫面已鎖定，播放會繼續。','屏幕已锁定，播放会继续。']
+ lock:['화면 잠금','Lock the screen','画面をロック','鎖定畫面','锁定屏幕']
 };
 function T(k){ return TX[k][li()]; }
 
@@ -213,7 +214,7 @@ function toggle(k){
 }
 function paintOff(){ ['tl','lg'].forEach(function(k){ root.classList.toggle('usn-no-'+k,!!off[k]); }); }
 /* 작은 화면의 감상 모드는 범례를 접어 둔다(mv-lg 로 편다) */
-function lgc(){ return has('mv2')&&has('mv-compact')&&!has('ux-fs'); }
+function lgc(){ return has('mv2')&&has('mv-compact')&&!has('mv-land')&&!has('mv-wide')&&!has('ux-fs'); }   /* 가로로 눕힌 감상과 넓은 화면은 범례가 늘 떠 있으므로 범례 켜기·끄기로 접는다 */
 function state(k){ if(MAP){ if(k==='lg'&&lgc()) return has('mv-lg')&&!has('legend-off'); var t=$(TG[k]); return !!t&&t.getAttribute('aria-checked')==='true'; } return !off[k]; }
 /* 엔진이 화면 크기를 다시 재게 한다 */
 function nudge(){ setTimeout(function(){ w.dispatchEvent(new Event('resize')); place(); },30); }
@@ -319,7 +320,7 @@ function autoOn(){ var gg=glb(); if(MAP) return !(gg&&gg.v2&&gg.v2.free()&&!(w.U
 function setAuto(on){ if(MAP){ var gg=glb(); if(!gg||!gg.v2) return; if(w.USAN_KEEP) USAN_KEEP.drop(); if(on) gg.v2.follow(); else gg.v2.stop(); } else { U.auto=on; redraw(); } U.put('autocam_v1:'+U.slug,on?null:'0'); sync(); }
 
 /* ═ 지도 2×2 ═  세로 전체화면 · 가로 전체화면 / 범례 · 화면 잠금. 전체화면은 지도의 기존 단추(#mapCtrl)를 대신 눌러 준다 */
-var quad=null, Q={}, lk=null;
+var quad=null, Q={};
 if(MAP&&$('#mapFsPort')){
   quad=el('div','usn-quad'); quad.setAttribute('role','group');
   ['port','wide','up','lock'].forEach(function(k){ var b=el('button','',svg(k)); b.setAttribute('data-k',k); b.addEventListener('click',function(e){ e.stopPropagation(); if(k==='lock'){ lockOn(); return; } if(k==='up') toggle('lg'); else tap($(k==='port'?'#mapFsPort':'#mapFsLand')); wake(); setTimeout(sync,0); setTimeout(sync,260); setTimeout(sync,900); }); quad.appendChild(b); Q[k]=b; });
@@ -328,21 +329,8 @@ if(MAP&&$('#mapFsPort')){
 function quadSync(){ if(!quad) return; quad.setAttribute('aria-label',T('quad'));
   var fs=has('ux-fs'), lan=has('ux-land')||innerWidth>innerHeight, on={port:fs&&!lan,wide:fs&&lan,up:state('lg')}, t={port:T(on.port?'quit':'port'),wide:T(on.wide?'quit':'wide'),up:T('lg'),lock:T('lock')};
   Object.keys(Q).forEach(function(k){ if(k in on) Q[k].setAttribute('aria-pressed',on[k]?'true':'false'); if(Q[k].title!==t[k]){ Q[k].title=t[k]; Q[k].setAttribute('aria-label',t[k]); } }); }
-/* 잠금: 화면 전체를 덮는 투명한 막이 터치·휠·글쇠를 받아 흘려보내지 않는다. 화면을 누르면 자물쇠가 3초 보이고, 0.8초 길게 누르면 풀린다(글쇠는 Enter·Space·Esc) */
-function lockOn(){
-  if(lk) return; closeSet(); U.closeMenu();
-  var o=el('div','usn-lock'), b=el('button','','<i></i>'+svg('lock')+'<span></span>'), hT=0, sT=0, t0=T('hold'), back=d.activeElement; $('span',b).textContent=t0; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label',T('lock')); o.lang=root.lang; o.appendChild(b); d.body.appendChild(o); root.classList.add('usn-locked');
-  function show(){ o.classList.add('on'); clearTimeout(sT); sT=setTimeout(function(){ if(!hT) o.classList.remove('on'); },3000); }
-  function off(){ clearTimeout(hT); clearTimeout(sT); ['wheel','keydown','keyup'].forEach(function(n){ w.removeEventListener(n,eat,true); }); o.remove(); lk=null; root.classList.remove('usn-locked'); if(Q.lock) Q.lock.focus({preventScroll:true}); wake(); sync(); }
-  function up(){ clearTimeout(hT); hT=0; o.classList.remove('hold'); }
-  function eat(e){ if(e.ctrlKey||e.metaKey||e.altKey) return; e.stopImmediatePropagation(); if(e.cancelable) e.preventDefault(); if(e.type==='keydown'){ if(e.repeat) return; if(o.classList.contains('on')&&(e.key==='Enter'||e.key===' '||e.key==='Escape')) off(); else show(); } }
-  ['pointerdown','pointermove','pointerup','pointercancel','click','dblclick','contextmenu','touchstart','touchmove','touchend'].forEach(function(n){ o.addEventListener(n,function(e){ e.stopPropagation(); if(e.cancelable&&n!=='pointerdown') e.preventDefault(); },{passive:false}); });
-  o.addEventListener('pointerdown',show); b.addEventListener('pointerdown',function(e){ if(e.button) return; up(); o.classList.add('hold'); hT=setTimeout(off,800); }); ['pointerup','pointercancel','pointerleave'].forEach(function(n){ b.addEventListener(n,up); });
-  /* 화면 읽어 주기로 누르면 길게 누르기가 되지 않으므로 누름 하나로 푼다 */
-  b.addEventListener('click',function(e){ if(e.detail===0) off(); });
-  ['wheel','keydown','keyup'].forEach(function(n){ w.addEventListener(n,eat,{capture:true,passive:false}); });
-  lk={off:off}; b.focus({preventScroll:true}); show(); toast(T('locked'));
-}
+/* 잠금은 전편이 공용 HUD 의 것 하나를 쓴다(assets/usannote-hud.js 의 UsannoteHUD.lock): 구석의 [해제] 칩을 한 번 누르거나 0.6초 누르면 풀린다 */
+function lockOn(){ var H=w.UsannoteHUD; if(!H||!H.lock) return; closeSet(); U.closeMenu(); H.lock.set(true); }
 
 /* 두 손가락·휠: 자동 카메라를 끄지 않고 배율만 바꾼다. 손가락 하나는 그대로 엔진이 받는다 */
 var pt={}, pin=null;
@@ -416,7 +404,9 @@ function place(){
     if(fs){ v('--usn-wb',base); v('--usn-xb',base+wh+6); LEG=base+wh+6+hh+8; v('--usn-lb',wide?base:LEG); }
     else { var a=hitY(rr-ww,rr,wh,base,O); v('--usn-wb',a); v('--usn-xb',hitY(rr-cw,rr,hh,a+wh+6,O)); }
     /* 2×2 는 거리 칩 위에 선다. 낮은 전체화면(가로로 누운 폰)은 위아래가 모자라므로 칩을 2×2 왼쪽으로 비켜 나란히 둔다 */
-    if(quad){ var qw=quad.offsetWidth, qh=quad.offsetHeight, side=fs&&H<=520, qx=parseFloat(css['--usn-xb'])||0; v('--usn-xr',side?qw+8:0); v('--usn-qb',side?qx:hitY(rr-qw,rr,qh,qx+hh+8,O.concat(fs?rects('#legend'):[]))); }
+    if(quad){ var qw=quad.offsetWidth, qh=quad.offsetHeight, side=fs&&H<=520, qx=parseFloat(css['--usn-xb'])||0; v('--usn-xr',side?qw+8:0); var qn=side?qx:hitY(rr-qw,rr,qh,qx+hh+8,O.concat(fs?rects('#legend'):[])), qk=[W,H,fs,has('mv-watch'),has('mv-explore')].join(), qo=parseFloat(css['--usn-qb'])||0;
+      /* 자막이 1~3줄로 바뀔 때마다 오르내리면 누르는 순간 옆 칸이 눌린다. 더 높이 서야 할 때만 올라가고, 조금(110px 안) 내려올 수 있는 정도로는 움직이지 않는다. 처음부터 자막 상자가 3줄로 꽉 찼을 때의 자리에 앉는다 */
+      if(qk===quad._k&&qn<=qo&&qo-qn<110) qn=qo; else if(!fs&&H>520){ var ct=txt('#gvCap'); if(ct.length) qn+=Math.max(0,Math.round(Math.min.apply(0,ct.map(function(r){ return r.t; }))-box(gc).t)); } quad._k=qk; v('--usn-qb',qn); }
     /* 명언 자막 바: 자막 글, 서명, 거리 칩, 2×2 와 겹치지 않는 첫 자리에 앉힌다 */
     var sb=$('#speechBar'), s0=sb&&box(sb); root.classList.toggle('usn-sbup',!!sb);
     /* 낮은 화면에 오른쪽 판이 있으면(폰 가로 탐험) 위로 쌓을 높이가 없다. 지도 안, 2×2 왼쪽에 폭을 맞춰 앉힌다 */
@@ -477,6 +467,6 @@ function boot(){ veil(); sync(); fitCap(); place(); var n=0; (function wt(){ var
   if(MAP&&U.get('autocam_v1:'+U.slug,'1')==='0') try{ glb().v2.stop(); }catch(e){}
   if(U.gfx!=='auto') apply(); else measure(500); if(U.z!==1) redraw(); sync(); fitCap(); place(); })(); setInterval(tick,300); w.addEventListener('usannote:hud-config',function(){ setTimeout(sync,80); }); d.addEventListener('close',sync,true); }
 if(d.readyState==='complete') boot(); else w.addEventListener('load',boot);
-U.state=function(){ return {slug:U.slug,z:U.z,zt:U.zt,eco:U.eco,gfx:U.gfx,fps:U.fps,hid:hid,slim:slim,auto:autoOn(),locked:!!lk}; };
+U.state=function(){ return {slug:U.slug,z:U.z,zt:U.zt,eco:U.eco,gfx:U.gfx,fps:U.fps,hid:hid,slim:slim,auto:autoOn(),locked:!!(w.UsannoteHUD&&UsannoteHUD.lock&&UsannoteHUD.lock.on())}; };
 }
 })(window,document);
