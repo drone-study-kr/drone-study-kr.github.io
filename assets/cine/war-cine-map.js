@@ -13,7 +13,7 @@ var PLANS={
  'alexander-map':{3:[[58,74,'isle','tyre',14]],5:[[40,57,'field','gaugamela',15]],6:[[14.5,29,'palace','persepolis',13]]}
 };
 /* 무대를 따로 가진 편: 공용 도우미(war-cine.js) 다음에 이 파일을 이어서 부른다 */
-var MORE={'alexander-map':'../alexander-fx/alexander-cine.js?v=1.0'};
+var MORE={'alexander-map':'../alexander-fx/alexander-cine.js?v=2.0'};
 var slug=(location.pathname.match(/([\w-]+-map)(?:\.html)?$/)||[])[1], PLAN=PLANS[slug]; if(!PLAN) return;
 var NOTE={ko:'장면을 이해하기 위한 모식 재현',en:'Schematic reconstruction',ja:'場面を理解するための模式再現','zh-TW':'為理解場面所做的示意重現','zh-CN':'为理解场面所做的示意重现'};
 var S={i:-1,w:-1,on:false,busy:false,tok:0,dead:{},cov:false,sig:'',slow:0,n:0,dpr:Math.min(window.devicePixelRatio||1,1.5)}, lay=null, st=null, cv=null;
