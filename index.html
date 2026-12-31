@@ -2620,7 +2620,7 @@ html nav.gnav.subtabs > .subtab[aria-selected="true"]::after{
   content:""; position:absolute; left:50%; bottom:7px; transform:translateX(-50%);
   width:20px; height:2.5px; border-radius:2px; background:var(--user-accent,#C8931E); transition:background-color .25s ease;
 }
-/* 탭 밑줄은 모두 사용자가 고른 테마 색(--user-accent)을 따른다. 3D 명작관만 제 골드(#9A7B45)를 지킨다
+/* 7개 탭 밑줄은 모두 사용자가 고른 테마 색(--user-accent)을 따른다
    · 기본(딥 네이비·아이보리·다크) = 골드 #C8931E · 핑크·오렌지 = 그 테마의 --accent · 커스텀 색 = --ua-ac-tab(메뉴 바탕과 3:1 자동 보정) */
 html{ --user-accent:#C8931E; }
 html:is([data-theme="pink"],[data-theme="orange"]){ --user-accent:var(--accent); }
@@ -4244,12 +4244,11 @@ html[data-theme="dark"] nav.gnav.subtabs > .subtab{ color:#A8BCD4; }
 html[data-theme="dark"] nav.gnav.subtabs > .subtab:is(:hover,[aria-selected="true"],[aria-selected="true"]:hover){ color:#F5F7FA; }
 html[data-theme="dark"] nav.gnav.subtabs > .subtab:focus-visible{ outline-color:#F4C95D; }
 /* ═══ 분류 메뉴 최종안(2026-12-31): … 과학·우주 │ 3D 명작관 ═══
-   · 3D 명작관은 고르지 않았을 때도 골드(#9A7B45 = assets/theme-map.json 의 museum), 고르면 같은 골드 밑줄
+   · 3D 명작관은 글자가 늘 골드(#9A7B45 = assets/theme-map.json 의 museum), 밑줄은 다른 탭과 같은 테마 색
    · 세로 구분선(.gnav-sep)은 3D 명작관 바로 앞을 따라다닌다(설정에서 순서를 바꾸거나 숨겨도)
    · 폰: 다 들어가면 한눈에, 넘치면 가로 스크롤. 더 있는 쪽 끝만 흐려진다(.more-l · .more-r 은 usan-gnav-edge-js) */
 html[data-theme] nav.gnav.subtabs > .subtab[data-sub="museum"],
 html[data-theme] nav.gnav.subtabs > .subtab[data-sub="museum"]:is(:hover,[aria-selected="true"],[aria-selected="true"]:hover){ color:#9A7B45; }
-html nav.gnav.subtabs > .subtab[data-sub="museum"][aria-selected="true"]::after{ background:#9A7B45; }
 /* 3D 명작관은 글자 사이만 좁혀 가로 폭을 줄이고, 구분선은 양옆 빈칸을 줄여 그 자리를 앞 메뉴에 준다 */
 html nav.gnav.subtabs > .subtab[data-sub="museum"]{ font-size:calc(var(--gnav-fs) * .925); letter-spacing:-.07em; word-spacing:.08em; }
 html:not([data-lang="ko"]) nav.gnav.subtabs > .subtab[data-sub="museum"]{ letter-spacing:-.055em; }
