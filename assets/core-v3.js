@@ -208,6 +208,10 @@ var USN=window.USN={ version:VERSION, clean:CLEAN, rs:'loading', errors:[], numb
   yearText:function(y){ return y<0?'BC '+(-y):String(y); },
   url:function(p){ return /^(?:[a-z]+:|\/)/i.test(p)?p:new URL(p,EPURL).href; },
   /* 낭독 MP3 슬롯. {nn}=두 자리 장면 번호, {n}=번호, {lang}=언어. 언어 칸이 없으면 "*" 칸을 쓴다 */
+  /* 녹음이 실제로 말한 문장과 그 시각(EP.audio.cues.ko[장면] = [[시작,끝,한,영,일,번,간], …]). 자막과 지점 넘김이 이 표를 따른다. 표가 없는 편은 문장 수로 고르게 나눈다(규격 A03) */
+  cues:function(i){ var c=EP.audio&&EP.audio.cues&&EP.audio.cues.ko, a=document.getElementById('docentAudio'); c=c&&c[i]; return c&&c.length&&a&&a.getAttribute('src')===USN.slot(i,'ko')?c:null; },
+  cueAt:function(c,t){ var k=0; while(k+1<c.length&&c[k+1][0]<=t+.06) k++; return k; },
+  cueText:function(c,k,l){ return c[k][2+Math.max(0,['ko','en','ja','zh-TW','zh-CN'].indexOf(l))]||c[k][2]; },
   slot:function(i,l){ var n=(EP.audio&&EP.audio.narration)||{}, t=n[l]!==undefined?n[l]:n['*']; if(!t) return ''; if(Array.isArray(t)) return t[i]?USN.url(t[i]):''; return USN.url(t.replace(/\{nn\}/g,('0'+(i+1)).slice(-2)).replace(/\{n\}/g,i+1).replace(/\{lang\}/g,l)); },
   /* 언어 읽기·쓰기. 촬영 화면과 ?lang= 은 저장하지 않는다 */
   lang:function(v){ if(v===undefined){ if(cleanLang&&LANGS.indexOf(cleanLang)>=0) return cleanLang; try{ return localStorage.getItem('usan_lang'); }catch(e){ return null; } } if(CLEAN) return v; cleanLang=null; try{ localStorage.setItem('usan_lang',v); }catch(e){} return v; },
@@ -4263,17 +4267,17 @@ function applyOrder(){
 }
 
 /* ───────── 항해 단계: 소리가 나오면 해설에 맞추고, 아니면 스스로 한 단계씩 ───────── */
-var tT=0, partStage=null, partScene=-1, STEP=3800;
+var tT=0, partStage=null, partCue=null, partScene=-1, STEP=3800;
 function parts(t){ var s=String(t||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(), m=s?s.replace(/(\d)\.(?=\d)/g,'$1\u0002').match(/[^.!?。！？]+[.!?。！？]?/g)||[s]:[]; return m.map(function(x){ return x.replace(/\u0002/g,'.').trim(); }).filter(Boolean); }
 function buildParts(i){
-  var S=ROME.SCENES[i], P=parts(S.lede); (S.points||[]).forEach(function(p){ P=P.concat(parts(p)); }); P=P.concat(parts(S.exam));
+  var S=ROME.SCENES[i], P=parts(S.lede), C=USN.cues(i); (S.points||[]).forEach(function(p){ P=P.concat(parts(p)); }); P=P.concat(parts(S.exam)); if(C) P=C.map(function(c){ return c[2]; });
   var first=S.pins.map(function(p){ return p.short.split(/\s/)[0]; }), tail=S.pins.map(function(p){ var m=/(\d+\.\d+)$/.exec(p.short); return m?m[1]:''; });
   var keys=S.pins.map(function(p){ return p.short.replace(/[\d.~\-–]+/g,' ').split(/[\s·]+/).filter(function(w){ return w.length>=2; }); }), cur=0;
   partStage=P.map(function(t,n){
     var best=cur; keys.forEach(function(w,k){ if(k>cur && w.length && t.indexOf(w[0])>=0 && (first.indexOf(first[k])===k || (tail[k]&&t.indexOf(tail[k])>=0))) best=Math.max(best,k); });
     if(n===P.length-1) best=keys.length-1; return (cur=best);
   });
-  partScene=i;
+  partScene=i; partCue=C;
 }
 function audio(){ return $('#docentAudio'); }
 function speaking(){ var a=audio(), b=$('#docentBtn'); return !!(a&&!a.paused&&!a.ended&&b&&b.getAttribute('data-state')==='playing'); }
@@ -4295,7 +4299,7 @@ function tour(){
 function audioStage(){
   var a=audio(), g=G(); if(!g||views[mode]==='all'||!speaking()||!a.duration||!isFinite(a.duration)) return;
   clearTimeout(tT); if(partScene!==ROME.cur()) buildParts(ROME.cur());
-  var f=Math.min(.9999,a.currentTime/a.duration), k=partStage[Math.min(partStage.length-1,Math.floor(f*partStage.length))];
+  var f=Math.min(.9999,a.currentTime/a.duration), k=partStage[partCue?USN.cueAt(partCue,a.currentTime):Math.min(partStage.length-1,Math.floor(f*partStage.length))];
   if(k!==undefined&&k!==g.stage()) setStage(k);
 }
 
@@ -10441,6 +10445,7 @@ ready(function(){
     return parts;
   }
   function gvCapSummary(parts){ if (!parts || !parts.length) return ''; var s = parts[0]; if (s.length < 34 && parts[1]) s = s + ' ' + parts[1]; return s; }
+  var gvCueT = 0;
   function gvCapUpdate(){
     if (!gvCapEl) return;
     gvCapEl.hidden = !captionOn;
@@ -10455,8 +10460,9 @@ ready(function(){
       var gvA = document.getElementById('docentAudio'), gvDb = document.getElementById('docentBtn');
       var gvSt = gvDb ? gvDb.getAttribute('data-state') : '';
       var playing = (gvSt === 'playing' && gvA && !gvA.paused && !gvA.ended && gvA.duration && isFinite(gvA.duration));
+      var VC = gvA && !gvA.paused && !gvA.ended && USN.cues(i); if (VC) playing = true;   /* 길이를 아직 몰라도 첫 문장부터 맞춘다 */
       var idx = 0;
-      if (playing){ var frac = clamp(gvA.currentTime / gvA.duration, 0, 0.9999); idx = Math.min(parts.length - 1, Math.floor(frac * parts.length)); }
+      if (playing && !VC){ var frac = clamp(gvA.currentTime / gvA.duration, 0, 0.9999); idx = Math.min(parts.length - 1, Math.floor(frac * parts.length)); }
       var main = '', sub = '';
       var onChip = document.querySelector('#card .pinbar .pchip.on');
       var selId = onChip ? (onChip.getAttribute('data-id') || '') : '';
@@ -10464,6 +10470,8 @@ ready(function(){
         (S.pins || []).forEach(function(q){ if (q.id === selId) main = gvFirstSentence(gvCapStrip(q.exam)); });
         if (S2) (S2.pins || []).forEach(function(q){ if (q.id === selId) sub = gvFirstSentence(gvCapStrip(q.exam)); });
       }
+      if (VC){ var vt = gvA.currentTime, vk = USN.cueAt(VC, vt); main = USN.cueText(VC, vk, langMain); if (S2) sub = USN.cueText(VC, vk, lang2);
+        clearTimeout(gvCueT); if (VC[vk + 1]) gvCueT = setTimeout(gvCapUpdate, Math.max(20, (VC[vk + 1][0] - .05 - vt) * 1000 / (gvA.playbackRate || 1))); }
       if (!main) main = playing ? (parts[idx] || '') : gvCapSummary(parts);
       if (!main && S.headline) main = gvCapStrip(S.headline);
       if (S2){
@@ -10471,7 +10479,7 @@ ready(function(){
         if (!sub && S2.headline) sub = gvCapStrip(S2.headline);
       }
       /* 순차 공개 중에는 지금 단계의 설명을 두 줄씩 */
-      if (window.USAN_DGATE && USAN_DGATE.cap){ var gc = USAN_DGATE.cap(langMain); if (gc != null && !(selId && !playing)){ main = gc; if (S2) sub = USAN_DGATE.cap(lang2) || ''; } else { var gf = playing ? clamp(gvA.currentTime / gvA.duration, 0, .9999) * parts.length % 1 : null; main = USAN_DGATE.fit(main, gf, langMain); if (sub) sub = USAN_DGATE.fit(sub, gf == null ? 0 : gf, lang2); } }
+      if (!VC && window.USAN_DGATE && USAN_DGATE.cap){ var gc = USAN_DGATE.cap(langMain); if (gc != null && !(selId && !playing)){ main = gc; if (S2) sub = USAN_DGATE.cap(lang2) || ''; } else { var gf = playing ? clamp(gvA.currentTime / gvA.duration, 0, .9999) * parts.length % 1 : null; main = USAN_DGATE.fit(main, gf, langMain); if (sub) sub = USAN_DGATE.fit(sub, gf == null ? 0 : gf, lang2); } }
       var sig = main + '\u0001' + sub;
       if (sig !== gvCapLast){
         gvCapLast = sig;
@@ -10521,6 +10529,7 @@ ready(function(){
     if (gvAudio){
       gvAudio.addEventListener('timeupdate', function(){ if (captionOn) gvCapUpdate(); });
       gvAudio.addEventListener('ended', function(){ setTimeout(gvCapUpdate, 30); });
+      ['playing', 'seeked', 'ratechange'].forEach(function(e){ gvAudio.addEventListener(e, function(){ if (captionOn) gvCapUpdate(); }); });
       gvAudio.addEventListener('play', function(){ setTimeout(gvCapUpdate, 30); });
       gvAudio.addEventListener('pause', function(){ setTimeout(gvCapUpdate, 30); });
     }
@@ -13527,7 +13536,7 @@ function mvObstacles(){
   var mb=mapbox.getBoundingClientRect(), arr=[], sy=window.pageYOffset||0, fs=root.classList.contains('ux-fs');
   function add(sel,pad,fixed){
     var el=document.querySelector(sel); if(!el) return;
-    var cs=getComputedStyle(el); if(cs.display==='none'||cs.visibility==='hidden') return;
+    var cs=getComputedStyle(el); if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity<.05) return;
     var r=el.getBoundingClientRect(); if(r.width<2||r.height<2) return;
     var x=r.left-mb.left, y=r.top-mb.top-(fixed&&!fs?sy:0);
     if(x+r.width<0||y+r.height<0||x>state.W||y>state.H) return;
@@ -13536,10 +13545,15 @@ function mvObstacles(){
   if(root.classList.contains('ux-land')){ state.obstacles=[{x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70}]; return; }
   add('#sgStage.on-map',4);
   add('#stagePick',4); add('.top',2,true); add('#mvTabs',5); add('#mapCtrl',5); add('#usnRoot .usn-quad',5); add('#mvAuto',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('.stage-col .wm-src',2); add('#globeStatus.on',2);
+  add('#usnRoot .usn-cap',3); add('#usnRoot .usn-chips',3); add('#usnRoot .usn-wm',2); add('#speechBar.on',3);   /* 공용 셸의 상단 캡슐·거리 칩·서명, 명대사 */
   add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3);
-  if(fs) add('#gvFooter',4);
+  if(fs){ add('#gvFooter',4); add('#dock',2); }
   state.obstacles=arr;
 }
+/* 자막 줄 수, 숨는 단추, 서명처럼 지도 위 물건이 움직이면 이름표 자리를 다시 고른다. 좁은 지역 무대(camera "region")는 아래에 자기 것이 있다 */
+function obsCheck(){ if(document.hidden||state.mode!=='3d'||!mv()||EP.globe.camera==='region') return; var g=['#gvCap','#gvCapMain','#dock','#legend','#stagePick','#speechBar.on','#timelinePanel','#vocPanel','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-wm'].map(function(d){ var e=document.querySelector(d), o=e&&getComputedStyle(e); if(!e||o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '-'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(v){ return Math.round(v/3); }).join(); }).join('|');
+  if(g===state.obS) return; state.obS=g; mvObstacles(); mvReplace=true; try{ mvUpdateOverlay(); }catch(e){} mvReplace=true; state.overlayDirty=true; state.dirty=true; }
+setInterval(function(){ obsCheck(); if(!state.capMO){ var m=document.getElementById('gvCapMain'); if(m){ state.capMO=new MutationObserver(obsCheck); state.capMO.observe(m,{childList:true,characterData:true,subtree:true}); } } },150);
 function mvLayoutOverlay(){
   mvFrame();
   state.dotD=13; state.dotR=6.5;

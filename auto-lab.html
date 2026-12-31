@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우산노트">
 <meta name="color-scheme" content="dark">
 <title>자동차정비 눈으로 보기 · 우산노트</title>
 <meta name="description" content="자동차정비 원리를 눈으로 보는 실험실 — 엔진·과급, 시동·클러치, 변속기·디퍼런셜, 전기·에어컨을 부품을 눌러 움직여 보며 익히는 인터랙티브 학습.">
@@ -48,6 +52,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}  /* 가로 화면의 노치 */
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{
   font-family:var(--sans); color:var(--ink); line-height:1.5; font-size:15.5px;

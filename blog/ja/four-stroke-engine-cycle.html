@@ -2,15 +2,19 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Usan Note">
 <title>4サイクルエンジンの仕組み：吸入・圧縮・燃焼・排気とバルブ時期</title>
 <meta name="description" content="4サイクルエンジンの作動順序、クランク軸とカム軸の回転比、バルブオーバーラップ、圧縮比と排気量の計算を表と例題で整理します。">
 <link rel="canonical" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html">
 <link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html">
 <link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html">
 <link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html">
-<link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html">
-<link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html">
 <link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="4サイクルエンジンの仕組み：吸入・圧縮・燃焼・排気とバルブ時期">
@@ -21,11 +25,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="../assets/blog.css">
+<link rel="stylesheet" href="../assets/blog.css?v=1.1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "4サイクルエンジンの仕組み：吸入・圧縮・燃焼・排気とバルブ時期", "description": "4サイクルエンジンの作動順序、クランク軸とカム軸の回転比、バルブオーバーラップ、圧縮比と排気量の計算を表と例題で整理します。", "inLanguage": "ja", "image": ["https://usannote.com/usanspec/assets/og-auto-4stroke.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "publisher": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "mainEntityOfPage": "https://usannote.com/blog/ja/four-stroke-engine-cycle.html", "keywords": "4サイクルエンジン 仕組み, 吸入 圧縮 燃焼 排気, バルブオーバーラップ, 圧縮比 計算, 排気量 計算, 点火順序"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://usannote.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://usannote.com/blog/ja/"}, {"@type": "ListItem", "position": 3, "name": "4サイクルエンジンの仕組み：吸入・圧縮・燃焼・排気とバルブ時期", "item": "https://usannote.com/blog/ja/four-stroke-engine-cycle.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "クランク軸が3,000 rpmのとき、カム軸は何rpmですか？", "acceptedAnswer": {"@type": "Answer", "text": "半分の1,500 rpmです。バルブは720°に一度だけ開けばよいためです。"}}, {"@type": "Question", "name": "4気筒エンジンは何度ごとに燃焼しますか？", "acceptedAnswer": {"@type": "Answer", "text": "720°を4で割った180°ごとです。代表的な点火順序は1-3-4-2です。"}}, {"@type": "Question", "name": "圧縮比は高いほどよいのですか？", "acceptedAnswer": {"@type": "Answer", "text": "理論上の効率は上がりますが、ガソリンエンジンではノッキングが起きやすくなるため限界があります。"}}]}]}</script>
 </head>
 <body>
-<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="ほかの言語"><a href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/four-stroke-engine-cycle.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="ほかの言語"><a href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/four-stroke-engine-cycle.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html" hreflang="zh-TW" lang="zh-Hant">繁體中文</a><a href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html" hreflang="zh-CN" lang="zh-Hans">简体中文</a></nav></div></header>
 <main>
 <nav class="crumb"><a href="https://usannote.com/">ホーム</a><span aria-hidden="true">/</span><a href="https://usannote.com/blog/ja/">ブログ</a></nav>
 <article>

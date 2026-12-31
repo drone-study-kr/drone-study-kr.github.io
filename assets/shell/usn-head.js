@@ -1,17 +1,18 @@
-/* 우산노트 공용 셸 · 머리 스크립트 v1.2 (2027-01-01)
+/* 우산노트 공용 셸 · 머리 스크립트 v1.3 (2027-01-01)
    페이지 <head> 에서 가장 먼저 동기 실행한다. 엔진보다 먼저 있어야 하는 다섯 가지만 담는다.
    ① USHELL.alt / USHELL.zd  카메라 거리에 사용자 배율(userZoomScale)을 곱한다. 자동 카메라가 정한 기본 거리는 건드리지 않는다
    ② USHELL.cap           화질 단계에 맞춘 DPR 상한 (절약 1.0)
    ③ 절약 단계의 점 입자 절반
    ④ <usn-select>      네이티브 <select> 를 대신하는 요소. 안드로이드 기본 선택 창이 뜨지 않는다
-   ⑤ 설치 정보          <link rel="manifest"> 가 없는 페이지(명작관·스페셜 본편)에 /manifest.json 을 이어 준다. 화면에는 아무것도 그리지 않는다 */
+   ⑤ 설치 정보          <link rel="manifest"> 가 없는 페이지(명작관·스페셜 본편)에 /manifest.json 을, 모든 본편에 iOS 홈 화면 정보를 이어 준다. 화면에는 아무것도 그리지 않는다 */
 (function(w,d){
 'use strict';
 if(w.USHELL) return;
 /* ⑤ 설치 정보 */
 if(w.top===w) d.addEventListener('DOMContentLoaded',function(){
-  if(d.querySelector('link[rel="manifest"]')) return;
-  var l=d.createElement('link'); l.rel='manifest'; l.href='/manifest.json'; d.head.appendChild(l);
+  function add(tag,sel,at){ if(d.querySelector(sel)) return; var e=d.createElement(tag),k; for(k in at) e.setAttribute(k,at[k]); d.head.appendChild(e); }
+  add('link','link[rel="manifest"]',{rel:'manifest',href:'/manifest.json'});
+  [['mobile-web-app-capable','yes'],['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-status-bar-style','black'],['apple-mobile-web-app-title','우산노트']].forEach(function(m){ add('meta','meta[name="'+m[0]+'"]',{name:m[0],content:m[1]}); });
 });
 var U=w.USHELL={v:'1.0', z:1, zt:1, eco:false, auto:true, gfx:'auto', dirty:null, onq:null}, root=d.documentElement;
 var ZMIN=.45, ZMAX=2.5;

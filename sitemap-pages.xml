@@ -1,51 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- scripts/build_sitemap.py 가 만든 파일입니다. 손으로 고치지 않습니다 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://usannote.com/</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/cbt.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://usannote.com/auto-lab.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/cbt.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usannote.com/firing-dial.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usannote.com/auto-engine-v2.pdf</loc>
     <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usannote.com/drone-study-guide-12p.pdf</loc>
     <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/mock-exam-200.pdf</loc>
-    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usannote.com/mech-core-7p.pdf</loc>
     <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/mock-exam-200.pdf</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usannote.com/pdf/kr-history-timeline-a3.pdf</loc>
     <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/privacy.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/terms.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://usannote.com/contact.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/privacy.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/terms.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>

@@ -2,15 +2,19 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Usan Note">
 <title>四大力學公式整理：熱、流體、材料、動力學重點與陷阱</title>
 <meta name="description" content="用例題整理機械類考試常見的四大力學公式：卡諾效率、白努利方程式、樑的撓度、自然頻率與雷諾數。">
 <link rel="canonical" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html">
 <link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html">
 <link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html">
 <link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html">
-<link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html">
-<link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html">
+<link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html">
+<link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html">
 <link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="四大力學公式整理：熱、流體、材料、動力學重點與陷阱">
@@ -21,11 +25,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="../assets/blog.css">
+<link rel="stylesheet" href="../assets/blog.css?v=1.1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "四大力學公式整理：熱、流體、材料、動力學重點與陷阱", "description": "用例題整理機械類考試常見的四大力學公式：卡諾效率、白努利方程式、樑的撓度、自然頻率與雷諾數。", "inLanguage": "zh-Hant", "image": ["https://usannote.com/usanspec/assets/og-mech4.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "publisher": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "mainEntityOfPage": "https://usannote.com/blog/zh-tw/four-mechanics-formulas.html", "keywords": "四大力學公式, 卡諾效率公式, 白努利方程式, 樑撓度公式, 自然頻率公式, 雷諾數"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://usannote.com/"}, {"@type": "ListItem", "position": 2, "name": "部落格", "item": "https://usannote.com/blog/zh-tw/"}, {"@type": "ListItem", "position": 3, "name": "四大力學公式整理：熱、流體、材料、動力學重點與陷阱", "item": "https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "奧托循環的效率由什麼決定？", "acceptedAnswer": {"@type": "Answer", "text": "壓縮比與比熱比。比熱比1.4、壓縮比8時，理論效率約56.5%，增加燃料也不會改變這個數值。"}}, {"@type": "Question", "name": "層流與紊流怎麼區分？", "acceptedAnswer": {"@type": "Answer", "text": "在圓管中，雷諾數約2,100以下視為層流，4,000以上視為紊流。"}}, {"@type": "Question", "name": "塔科馬吊橋是因為共振而倒塌嗎？", "acceptedAnswer": {"@type": "Answer", "text": "教科書常拿它當共振的例子，但更準確的說法是空氣彈性顫振，也就是風與橋的運動互相助長。"}}]}]}</script>
 </head>
 <body>
-<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="其他語言"><a href="https://usannote.com/blog/ko/four-mechanics-formulas.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/four-mechanics-formulas.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/four-mechanics-formulas.html" hreflang="ja" lang="ja">日本語</a><a href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a><a href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="其他語言"><a href="https://usannote.com/blog/ko/four-mechanics-formulas.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/four-mechanics-formulas.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/four-mechanics-formulas.html" hreflang="ja" lang="ja">日本語</a><a href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html" hreflang="zh-TW" lang="zh-Hant" aria-current="true">繁體中文</a><a href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html" hreflang="zh-CN" lang="zh-Hans">简体中文</a></nav></div></header>
 <main>
 <nav class="crumb"><a href="https://usannote.com/">首頁</a><span aria-hidden="true">/</span><a href="https://usannote.com/blog/zh-tw/">部落格</a></nav>
 <article>
