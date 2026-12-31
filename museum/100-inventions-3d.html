@@ -127,6 +127,7 @@ h3{font-size:13.5px;font-weight:600;color:var(--pd);margin:20px 0 6px}
 #uw{top:max(28px,env(safe-area-inset-top));right:138px}@media(max-width:760px){#uw{top:max(6px,env(safe-area-inset-top));right:92px}}
 </style>
 <link rel="stylesheet" href="../assets/museum-ui.css?v=1231a">
+<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=1">
 </head><body data-l="ko">
 <canvas id="c"></canvas><div id="labels" aria-hidden="true"></div>
 <header id="head"><h1>인류 100대 발명품</h1><p></p></header>
@@ -4015,7 +4016,8 @@ function shut(){g.close?g.close():g.removeAttribute('open')}
 b.onclick=open;d.getElementById('uwx').onclick=shut;
 ['pointerdown','pointerup','mousedown','touchstart','wheel','keydown','keyup','click'].forEach(function(k){[b,g].forEach(function(n){n.addEventListener(k,function(e){e.stopPropagation();if(k==='click'&&e.target===g)shut()},{passive:true})})})})();
 </script>
-<script src="../assets/usannote-hud.js?v=1.0.1" defer></script>
-<script src="../assets/museum-ui.js?v=1231a" data-page="inventions" defer></script>
+<script src="../assets/usannote-hud.js?v=1.1.1" defer></script>
+<script src="../assets/museum-ui.js?v=1231b" data-page="inventions" defer></script>
 <script src="../assets/relics/relic-link.js?v=1.0.0" defer></script>
+<script src="../assets/usannote-wordbook.js?v=1" data-work="100-inventions-3d"></script>
 </body></html>

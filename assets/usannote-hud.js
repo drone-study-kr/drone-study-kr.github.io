@@ -564,7 +564,7 @@
   }
   function blocks() {
     var o = [];
-    [].forEach.call(D.querySelectorAll(P.ui), function (e) { var r = seen(e); if (r) o.push([r.left, r.top, r.right, r.bottom]); });
+    [].forEach.call(D.querySelectorAll(P.ui + ',.uwb-box,.uwb-chip,.uwb-pop'), function (e) { var r = seen(e); if (r) o.push([r.left, r.top, r.right, r.bottom]); });
     return o;
   }
   function hit(x, y, w, h, o, g) {
@@ -723,7 +723,8 @@
   function caption() {
     for (var i = 0; i < P.cap.length; i++) {
       var c = P.cap[i], a = [], w;
-      if (c.when && !((w = D.querySelector(c.when)) && seen(w))) continue;
+      /* 단어장(uwb-on)이 켜지면 원래 카드는 요약 칩으로 바뀌어 보이지 않지만 글은 그대로 갱신된다 */
+      if (c.when && !((w = D.querySelector(c.when)) && (seen(w) || (H.classList.contains('uwb-on') && !w.hidden)))) continue;
       if (c.each) {
         [].forEach.call(D.querySelectorAll(c.each), function (s) {
           var tag = s.querySelector('em'), p = s.querySelector('p');

@@ -175,7 +175,7 @@
   }
   addEventListener('pointerdown', function (e) { if (pop && !pop.contains(e.target) && !popOf.b.contains(e.target)) closePop(); }, true);
   addEventListener('keydown', function (e) { if (e.key === 'Escape' && pop) { e.stopPropagation(); closePop(true); } }, true);
-  addEventListener('resize', function () { seat(); if (pop) place(); });
+  addEventListener('resize', function () { if (!R.classList.contains('uwb')) seat(); if (pop) place(); });
   var pf = 0; function soonFace() { if (!pf) pf = requestAnimationFrame(function () { pf = 0; face(); }); }
   function filters() {
     if (!P.filters) return; var m = q(P.mount); if (!m) return;
@@ -189,6 +189,16 @@
   }
 
   function start() {
+    /* 단어장 v1(usannote-wordbook.js)이 있으면 칩·모달·워터마크는 그쪽이 맡고, 여기서는 드롭다운만 만든다.
+       빈 #mu-dock 은 3D 구도가 칩 자리를 비켜 가도록 재는 자리표시다 */
+    if (R.classList.contains('uwb')) {
+      dock.textContent = ''; dock.setAttribute('aria-hidden', 'true');
+      /* 유물 3D 단추(relic-link.js)는 #mu-more 의 변화를 보고 붙는다. 단어장이 항목을 바꿀 때마다 이 글자를 고친다 */
+      more.textContent = ''; more.append(el('span')); dock.append(more); D.body.append(dock); filters(); relayout();
+      new MutationObserver(soonFace).observe(R, { attributes: true, attributeFilter: ['lang', 'data-lang'] });
+      new MutationObserver(soonFace).observe(D.body, { attributes: true, attributeFilter: ['class'] });
+      return;
+    }
     D.body.append(dock, voc); mark(); wide.addEventListener ? wide.addEventListener('change', mark) : wide.addListener(mark); filters(); adopt(); paint(); seat(); relayout();
     new MutationObserver(function () { soon(); soonFace(); if (voc.open) list(); }).observe(R, { attributes: true, attributeFilter: ['lang', 'data-lang'] });
     new MutationObserver(soon).observe(D.body, { attributes: true, attributeFilter: ['class'] });
