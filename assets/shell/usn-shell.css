@@ -67,6 +67,9 @@ html.usn-peek-on .usn-peek{ opacity:1; transform:none; }
 
 /* ════════ 지도 9편 ════════ */
 /* 캡슐이 대신하는 것들. 눌러 주는 원본이라 지우지 않고 감춘다 */
+/* 넓은 화면 재생 줄: 자막·단어 단추가 캡슐로 가면서 오른쪽 정렬 기준이 사라져 배속이 장면 글자를 덮던 것 */
+html.usn-map.mv2.mv-wide:not(.ux-fs):not(.mv-explore) body #dock #bar > #docentRateBtn{ margin-left:auto !important; }
+html.usn-map.mv2.mv-wide:not(.ux-fs):not(.mv-explore) body #dock #bar > #uxAudioBtn{ margin-left:0 !important; }
 html.usn-map body :is(#tgPill,.tg-pill,#mvCap,#mvVoc,#mvAuto,#gRot,#gLang,#fsWm,#zoomGauge,.ux-footline){ display:none !important; }
 html.usn-map body .mapbox .wm, html.usn-map body .top :is(#hLang,#hybSetBtn){ display:none !important; }
 html.usn-map body #mapCtrl :is(#mapFsLand,#mapLgBtn){ display:none !important; } html.usn-map.ux-fs body #mapCtrl{ display:none !important; }
