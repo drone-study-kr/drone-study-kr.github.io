@@ -199,7 +199,7 @@
 
   /* ───── 카테고리 색 ───── 값은 assets/theme-map.json 한 곳에서만 온다 */
   var MAP_URL = null, FADE = .4, map = null, asked = false, want = null, theme = null;   /* theme = { key, bg, dome, on } */
-  try { MAP_URL = new URL('theme-map.json?v=4', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=4'; }
+  try { MAP_URL = new URL('theme-map.json?v=5', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=5'; }
   function lift(it) { var z = Math.min(1, Math.max(0, (now() - it.l0) / FADE)); return it.lf + (it.lt - it.lf) * z * z * (3 - 2 * z); }
   function findKey(k) {
     k = String(k || ''); var c = map.categories, n; if (c.hasOwnProperty(k)) return k;

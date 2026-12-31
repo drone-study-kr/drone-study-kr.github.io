@@ -1,0 +1,88 @@
+/* 우산노트 · 3D 영상 지도: 배는 바다 위에만, 병사는 땅 위에만 (v1.1)
+   영상이 실제로 그리는 해안선(landPolys)으로 해안까지의 거리를 재고, 배 한 척마다 지나갈 길을 다시 만들어 육지를 비켜 가게 한다.
+   쓰는 법  엔진의 put_() 이 받은 목록에서 배만 골라  USN_FILMSEA.fix(목록, {polys, rows, pn})  — 새 길을 rows 에 더하고 o.row·o.lat·o.size 를 고친다.
+   바다가 배보다 좁으면 배를 줄인다(가장 작게 0.55배). 육지를 지나는 것이 사실인 장면은 배우 줄에 "overland":1 을 적는다.
+   병사  march(행군)는 길을, battle(전투)은 무대를 미리 뭍으로 옮기고(pre), 그 밖의 포위·전선·깃발은 줄을 통째로 뭍에 올린다(land) */
+window.USN_FILMSEA=(function(){
+'use strict';
+var RAD=Math.PI/180, MEMO={}, N=512;
+function cl(x,a,b){ return x<a?a:x>b?b:x; }
+function edt(f,n){ var d=new Float32Array(n), v=new Int32Array(n), z=new Float32Array(n+1), k=0, q, s; z[0]=-1e20; z[1]=1e20; for(q=1;q<n;q++){ s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]); while(s<=z[k]){ k--; s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]); } k++; v[k]=q; z[k]=s; z[k+1]=1e20; } k=0; for(q=0;q<n;q++){ while(z[k+1]<q) k++; d[q]=(q-v[k])*(q-v[k])+f[v[k]]; } return d; }
+function dist(a,W,H,on){ var g=new Float32Array(W*H), c=new Float32Array(H), i, x, y, r; for(i=0;i<W*H;i++) g[i]=a[i]===on?0:1e9; for(x=0;x<W;x++){ for(y=0;y<H;y++) c[y]=g[y*W+x]; r=edt(c,H); for(y=0;y<H;y++) g[y*W+x]=r[y]; } for(y=0;y<H;y++) g.set(edt(g.slice(y*W,y*W+W),W),y*W); return g; }
+/* 해안까지의 거리(도). 바다 +, 육지 − */
+function field(polys,x0,y0,x1,y1){
+  var q=Math.pow(2,Math.ceil(Math.log2(Math.max(x1-x0,y1-y0,.02)/4))); x0=Math.floor(x0/q)*q; y0=Math.max(-88,Math.floor(y0/q)*q); x1=Math.ceil(x1/q)*q; y1=Math.min(88,Math.ceil(y1/q)*q);
+  var key=[x0,y0,x1,y1].join(); if(MEMO[key]) return MEMO[key];
+  var k=Math.max(.2,Math.cos((y0+y1)/2*RAD)), s=Math.max((x1-x0)*k,y1-y0)/N, W=Math.max(8,Math.ceil((x1-x0)*k/s)), H=Math.max(8,Math.ceil((y1-y0)/s)), cv=document.createElement('canvas'), c, i; cv.width=W; cv.height=H; c=cv.getContext('2d',{willReadFrequently:true}); c.fillStyle='#fff';
+  function ring(r,o){ for(var j=0;j<r.length;j+=2){ var X=(r[j]+o-x0)*k/s, Y=(y1-r[j+1])/s; j?c.lineTo(X,Y):c.moveTo(X,Y); } c.closePath(); }
+  polys.forEach(function(P){ [-360,0,360].forEach(function(o){ var b=P.b; if(b[2]+o<x0||b[0]+o>x1||b[3]<y0||b[1]>y1) return; c.beginPath(); [P.r].concat(P.h||[]).forEach(function(r){ ring(r,o); }); c.fill('evenodd'); }); });
+  var I=c.getImageData(0,0,W,H).data, a=new Uint8Array(W*H), n=0; for(i=0;i<W*H;i++){ a[i]=I[i*4+3]>110?1:0; n+=a[i]; }
+  var D=new Float32Array(W*H), A, B; if(n){ A=dist(a,W,H,1); B=n<W*H?dist(a,W,H,0):null; } for(i=0;i<W*H;i++) D[i]=!n?99:a[i]?(B?-Math.sqrt(B[i])*s:-99):Math.sqrt(A[i])*s;
+  return MEMO[key]={k:k,s:s,d:function(lon,lat){ var x=cl((lon-x0)*k/s-.5,0,W-1.001), y=cl((y1-lat)/s-.5,0,H-1.001), i=Math.floor(x), j=Math.floor(y), u=x-i, v=y-j, o=j*W+i; return (D[o]*(1-u)+D[o+1]*u)*(1-v)+(D[Math.min(o+W,W*H-2)]*(1-u)+D[Math.min(o+W+1,W*H-1)]*u)*v; }};
+}
+/* 가장 가까운, 해안에서 r 만큼 떨어진 자리. 없으면 둘레에서 가장 트인 자리 */
+function to(F,lon,lat,r){ var d0=F.d(lon,lat); if(d0>=r) return [0,0]; var best=[0,0], bd=d0, R, n; for(R=r*.2;R<r*6;R*=1.18){ var hit=null; for(n=0;n<32;n++){ var a=n*Math.PI/16, x=Math.cos(a)*R/F.k, y=Math.sin(a)*R, d=F.d(lon+x,lat+y); if(d>bd){ bd=d; best=[x,y]; } if(d>=r&&(!hit||d>hit[2])) hit=[x,y,d]; } if(hit) return hit; if(R>r*2.6&&bd>r*.55) break; } return best; }
+function un(p,ref){ var lo=Math.atan2(p[0],p[2])/RAD; if(ref!=null){ while(lo-ref>180) lo-=360; while(lo-ref<-180) lo+=360; } return [lo,Math.asin(cl(p[1],-1,1))/RAD]; }
+function nm(v){ var l=Math.hypot(v[0],v[1],v[2])||1; return [v[0]/l,v[1]/l,v[2]/l]; }
+function cr(a,b){ return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]; }
+function fix(list,E){
+  list.forEach(function(o){
+    var R=E.rows[o.row], P=[], i, ref=null, x0=1e9,x1=-1e9,y0=1e9,y1=-1e9, r=o.size/RAD*(o.icon===E.small?.10:.40), a=cl(Math.min(o.s0,o.s1),0,1), b=cl(Math.max(o.s0,o.s1),0,1), M=E.pn-1;
+    for(i=0;i<=M;i++){ var p=R[i], q=R[Math.min(M,i+3)], w=R[Math.max(0,i-3)], n=o.lat?cr(p,nm([q[0]-w[0],q[1]-w[1],q[2]-w[2]])):[0,0,0], g=un(nm([p[0]+n[0]*o.lat,p[1]+n[1]*o.lat,p[2]+n[2]*o.lat]),ref); ref=g[0]; P.push(g); if(i/M>=a-.02&&i/M<=b+.02){ x0=Math.min(x0,g[0]); x1=Math.max(x1,g[0]); y0=Math.min(y0,g[1]); y1=Math.max(y1,g[1]); } }
+    var pad=r*7, ky=Math.max(.2,Math.cos((y0+y1)/2*RAD)), F=field(E.polys,x0-pad/ky,y0-pad,x1+pad/ky,y1+pad), lo=9, need=0;
+    for(i=0;i<=M;i++) if(i/M>=a-.005&&i/M<=b+.005){ var d=F.d(P[i][0],P[i][1]); lo=Math.min(lo,d); }
+    var before=lo, z=1, off=[], mv=0, inl=0, cnt=0; for(i=0;i<=M;i++) if(i/M>=a-.005&&i/M<=b+.005){ cnt++; if(F.d(P[i][0],P[i][1])<-r*1.5) inl++; }
+    if(o.size<.0006||inl>cnt*.7) return;   /* 강을 오르내리는 배(나일강)와 보이지 않는 표시는 그대로 */
+    if(lo<r&&!E.dry&&!window.__SEADRY){
+      for(i=0;i<=M;i++) off.push(i/M>=a-.06&&i/M<=b+.06?to(F,P[i][0],P[i][1],r):[0,0]);
+      /* 비키는 양을 앞뒤로 고르게 섞어 미끄러지듯 지나가게 한다. 섞은 뒤 육지에 닿으면 덜 섞는다 */
+      [9,4,1,0].some(function(h){ var Q=P.map(function(p,i){ var x=0,y=0,w=0,j; for(j=-h;j<=h;j++){ var t=off[cl(i+j,0,M)], g=h+1-Math.abs(j); x+=t[0]*g; y+=t[1]*g; w+=g; } return [p[0]+x/w,p[1]+y/w]; }), m=9; Q.forEach(function(q,i){ if(i/M>=a-.005&&i/M<=b+.005) m=Math.min(m,F.d(q[0],q[1])); }); if(!h||m>=r*.55){ need=m; off=Q; return true; } });
+      off.forEach(function(q,i){ mv=Math.max(mv,Math.hypot((q[0]-P[i][0])*F.k,q[1]-P[i][1])); });
+      /* 내륙 도시까지 이어진 길이면 바다인 구간만 다닌다 */
+      if(need<r*.3){ var bs=0,be=-1,cs=-1; for(i=0;i<=M+1;i++){ var ok=i<=M&&i/M>=a-.005&&i/M<=b+.005&&F.d(off[i][0],off[i][1])>=r*.3; if(ok&&cs<0) cs=i; if(!ok&&cs>=0){ if(i-1-cs>be-bs){ bs=cs; be=i-1; } cs=-1; } } if(be>bs){ var A0=bs/M, B0=be/M; o.s0=cl(o.s0,A0,B0); o.s1=cl(o.s1,A0,B0); need=9; for(i=bs;i<=be;i++) need=Math.min(need,F.d(off[i][0],off[i][1])); } }
+      var N2=off.map(function(q){ var u=q[0]*RAD, v=q[1]*RAD, c=Math.cos(v); return [c*Math.sin(u),Math.sin(v),c*Math.cos(u)]; }); N2.len=R.len; E.rows.push(N2); o.row=E.rows.length-1; o.lat=0; z=cl(need/r,.55,1); o.size*=z; lo=need;
+    }
+    if(window.__SEALOG) window.__SEALOG.push({t:+Math.max(o.w[0],o.t0).toFixed(1),u:+o.w[3].toFixed(1),icon:o.icon,r:+r.toFixed(3),b:+before.toFixed(3),d:+lo.toFixed(3),z:+z.toFixed(2),mv:+(mv/r).toFixed(2),act:o.act,at:P[Math.round((a+b)/2*M)].map(function(v){ return +v.toFixed(2); })});
+  });
+}
+/* 해전 무대: 두 함대가 서는 자리를 통째로 가장 가까운 트인 바다로 옮긴다. 돌려주는 값은 새 중심 [경도, 위도] */
+function at(a,px,E){
+  var pts=[], sz=(a.size||62)*.4, i, j, W, Y0, Y1; if(!a.at) return a.at;
+  var g=1; if(a.type==='battle'){ g=-1; sz=(a.size||30)*.35; W=((a.cols||8)-1)/2*(a.gap||(a.size||30)*.86); Y1=(a.size||30)*(.62+.8*Math.max((a.a||{}).ranks||2,(a.b||{}).ranks||2)); Y0=-Y1; }
+  else if(a.type==='naval'){ W=(Math.max(a.a.n||5,a.b.n||5)-1)/2*(a.gap||42); Y1=a.phase?(a.far||210)+20:190; Y0=-Y1; }
+  else if(a.type==='fireraid'){ W=(Math.max(a.a.n,a.b.n)-1)/2*(a.gap||62); Y0=-(a.far||250)-40; Y1=230; }
+  else return a.at;
+  for(i=-2;i<=2;i++) for(j=0;j<=4;j++) pts.push([W*i/2,Y0+(Y1-Y0)*j/4]);
+  var dg=(a.face==null?(a.type==='naval'?90:0):a.face)*RAD, c=Math.cos(dg), s=Math.sin(dg), k=px/RAD, ky=Math.max(.2,Math.cos(a.at[1]*RAD)), Q=pts.map(function(p){ return [(p[0]*c+p[1]*s)*k,(-p[0]*s+p[1]*c)*k]; }), H=Math.max(W,Y1,-Y0)*k*3.2, F=field(E.polys,a.at[0]-H/ky,a.at[1]-H,a.at[0]+H/ky,a.at[1]+H), r=sz*k;
+  function sc(x,y){ var bad=0; Q.forEach(function(q){ var d=g*F.d(a.at[0]+(x+q[0])/ky,a.at[1]+y+q[1]); if(d<r) bad+=Math.min(2,(r-d)/r); }); return bad; }
+  var best=[0,0], b=sc(0,0); if(b<.01||window.__SEADRY) return a.at; var cost=b, lim=g<0?9:22, wt=g<0?.3:.10; for(i=1;i<=lim;i++) for(j=0;j<32;j++){ var R=i*12*k, x=Math.cos(j*Math.PI/16)*R, y=Math.sin(j*Math.PI/16)*R, v=sc(x,y)+i*wt; if(v<cost){ cost=v; best=[x,y]; } }
+  if(window.__SEALOG) (window.__SEAAT=window.__SEAAT||[]).push({t:a.type,at:a.at,to:[+(a.at[0]+best[0]/ky).toFixed(2),+(a.at[1]+best[1]).toFixed(2)],px:Math.round(Math.hypot(best[0],best[1])/k),b:+b.toFixed(1),a:+sc(best[0],best[1]).toFixed(1)});
+  return [a.at[0]+best[0]/ky,a.at[1]+best[1]];
+}
+/* 병사: 가장 가까운 땅으로. 해안에서 넉넉히 떨어진 먼 땅(바다 건너)보다 바로 곁의 좁은 땅이 먼저다 */
+function ground(F,lon,lat,r){ var d0=-F.d(lon,lat); if(d0>=r) return [0,0]; var best=[0,0], bc=d0>r*.15?(r-d0)*1.4:1e9, R, n; for(R=r*.15;R<r*22&&R<bc;R*=1.14) for(n=0;n<32;n++){ var a=n*Math.PI/16, x=Math.cos(a)*R/F.k, y=Math.sin(a)*R, d=-F.d(lon+x,lat+y); if(d<r*.15) continue; var c=R+Math.max(0,r-d)*1.4; if(c<bc){ bc=c; best=[x,y]; } } return best; }
+/* 길을 뭍으로: P 는 [경도, 위도] 목록, r 은 해안에서 떨어질 거리(도). 고친 길과 가장 얕은 곳의 깊이를 돌려준다 */
+function inland(E,P,r,a,b){
+  var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9, M=P.length-1, i, lo=9; P.forEach(function(g){ x0=Math.min(x0,g[0]); x1=Math.max(x1,g[0]); y0=Math.min(y0,g[1]); y1=Math.max(y1,g[1]); });
+  var pad=Math.max(r*23,.05), ky=Math.max(.2,Math.cos((y0+y1)/2*RAD)), F=field(E.polys,x0-pad/ky,y0-pad,x1+pad/ky,y1+pad); function on(i){ return i/M>=a-.005&&i/M<=b+.005; }
+  for(i=0;i<=M;i++) if(on(i)) lo=Math.min(lo,-F.d(P[i][0],P[i][1])); if(lo>=r*.55||window.__SEADRY) return {P:null,d:lo,b:lo};
+  var off=P.map(function(p){ return ground(F,p[0],p[1],r); }), out=null, md=0; [6,2,0].some(function(h){ var m=9, Q=P.map(function(p,i){ var x=0,y=0,w=0; for(var j=-h;j<=h;j++){ var t=off[cl(i+j,0,M)], g=h+1-Math.abs(j); x+=t[0]*g; y+=t[1]*g; w+=g; } return [p[0]+x/w,p[1]+y/w]; }); Q.forEach(function(q,i){ if(on(i)) m=Math.min(m,-F.d(q[0],q[1])); }); if(!h||m>=r*.3){ out=Q; md=m; return true; } });
+  return {P:out,d:md,b:lo};
+}
+function log(act,b,d,r,n,t){ if(window.__SEALOG) (window.__LANDLOG=window.__LANDLOG||[]).push({act:act,b:+b.toFixed(3),d:+d.toFixed(3),r:+r.toFixed(3),n:n,t:t}); }
+/* 배우를 부르기 전에: 행군 길과 전투 무대 */
+function pre(a,c,E){
+  if(a.type==='battle'&&a.at) a.at=at(a,c.px,E);
+  if(a.type!=='march'||!a.path||a.path.length<2) return; var w=0, u=a.units||[]; u.forEach(function(q){ var z=q.size||26; w=Math.max(w,((q.files||1)-1)/2*(q.side||z*.62)+z*.3); }); var r=w*c.px/RAD, p=a.path, n=p.length, P=[], i, j;
+  for(i=0;i<n-1;i++){ var A=p[Math.max(0,i-1)], B=p[i], C=p[i+1], D=p[Math.min(n-1,i+2)], k=Math.max(4,Math.round(60/(n-1))); for(j=0;j<k;j++){ var t=j/k; P.push([0,1].map(function(x){ return .5*(2*B[x]+(C[x]-A[x])*t+(2*A[x]-5*B[x]+4*C[x]-D[x])*t*t+(3*B[x]-A[x]-3*C[x]+D[x])*t*t*t); })); } } P.push(p[n-1].slice(0,2));
+  var z=inland(E,P,r,0,1); if(z.P) a.path=z.P; log('march',z.b,z.d,r,u.length,+c.a.toFixed(1));
+}
+/* 배우를 부른 뒤: 병사가 선 줄을 뭍으로 올린다. 같은 줄에 선 병사는 함께 옮긴다 */
+function land(list,E,tag){
+  var G={}; list.forEach(function(o){ (G[o.row]=G[o.row]||[]).push(o); });
+  Object.keys(G).forEach(function(k){ var L=G[k], R=E.rows[k], w=0, a=1, b=0, ref=null; L.forEach(function(o){ w=Math.max(w,Math.abs(o.lat||0)+o.size*.22); a=Math.min(a,o.s0,o.s1); b=Math.max(b,o.s0,o.s1); }); a=cl(a,0,1); b=cl(b,0,1); if(b-a<.02) a=Math.max(0,b-.02);
+    var P=R.map(function(p){ var g=un(p,ref); ref=g[0]; return g; }), r=w/RAD, z=inland(E,P,r,a,b), d=z.d; if(z.P){ var N2=z.P.map(function(q){ var u=q[0]*RAD, v=q[1]*RAD, c=Math.cos(v); return [c*Math.sin(u),Math.sin(v),c*Math.cos(u)]; }); N2.len=R.len; E.rows.push(N2); L.forEach(function(o){ o.row=E.rows.length-1; }); }
+    if(d<r) L.forEach(function(o){ if(o.lat) o.lat*=cl(d/r,.2,1); }); log(tag,z.b,d,r,L.length,+L[0].w[0].toFixed(1)); });
+}
+return {fix:fix,at:at,pre:pre,land:land,field:field};
+})();
