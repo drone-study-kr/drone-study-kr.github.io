@@ -31,6 +31,7 @@
   "tour": {"ko": ["지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.", "감상은 진군로를 자동으로 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설 카드를 함께 봅니다.", "오른쪽 위 네모 상자에서 화면 회전, 전체화면, 자동 카메라, 연표 접기를 고릅니다.", "소리는 처음에 꺼져 있습니다. 스피커를 누르면 켜집니다."], "en": ["Drag to turn the globe and pinch to zoom.", "Watch follows the campaigns for you, Explore lets you pick places, and Study adds text cards.", "The box at the top right rotates the screen, opens full screen, turns the auto camera on or off, and folds the timeline.", "Sound starts off. Tap the speaker to turn it on."], "ja": ["ドラッグで地球儀が回り、2本指で拡大できます。", "鑑賞は進軍路を自動で追い、探検は地点を選び、学習は解説カードを一緒に見ます。", "右上の四角い枠で、画面の回転、全画面、自動カメラ、年表の開閉を選べます。", "音声は最初オフです。スピーカーを押すとオンになります。"], "zh-TW": ["拖曳可轉動地球儀，雙指可縮放。", "觀賞會自動跟隨進軍路線，探索可自選地點，學習則搭配解說卡片。", "右上角的方框可旋轉畫面、開啟全螢幕、切換自動鏡頭、收合年表。", "聲音預設關閉，點一下喇叭即可開啟。"], "zh-CN": ["拖动可转动地球仪，双指可缩放。", "观赏会自动跟随进军路线，探索可自选地点，学习则搭配解说卡片。", "右上角的方框可旋转画面、打开全屏、切换自动镜头、收起年表。", "声音默认关闭，点一下喇叭即可开启。"]},
   "mapAria": "십자군 전쟁 지도",
   "keyTakeaways": "핵심 정리",
+  "tapHint": "지도의 번호 핀을 누르면 사건 설명이 열려요",
   "canvasAria": {"ko": "십자군 전쟁 3D 지구본. 끌어서 돌리고 두 손가락이나 휠로 확대합니다.", "en": "3D globe of the Crusades. Drag to turn, pinch or scroll to zoom.", "ja": "十字軍戦争の3D地球儀。ドラッグで回転、ピンチやホイールで拡大します。", "zh-TW": "十字軍戰爭3D地球儀。拖曳可轉動，雙指或滾輪可縮放。", "zh-CN": "十字军战争3D地球仪。拖动可转动，双指或滚轮可缩放。"}
  },
  "audio": {

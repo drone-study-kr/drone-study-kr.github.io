@@ -1,0 +1,1018 @@
+{
+ "about": "인류 100대 발명품 설명 패널 그림의 출처와 라이선스. kind=illustration 은 우산노트가 직접 그린 그림(원본 svg/), kind=photo 는 Wikimedia Commons 원문 쪽에서 라이선스를 확인한 사진만 넣는다.",
+ "photoFields": {
+  "kind": "photo",
+  "src": "img/<id>.webp",
+  "w": "<=480",
+  "h": "",
+  "title": "File:… (Commons)",
+  "author": "",
+  "license": "PD | CC0 | CC BY x.0 | CC BY-SA x.0",
+  "licenseUrl": "",
+  "source": "https://commons.wikimedia.org/wiki/File:…",
+  "verified": "YYYY-MM-DD",
+  "changes": "크기 조정, WebP 변환"
+ },
+ "items": {
+  "fire": {
+   "kind": "illustration",
+   "src": "img/fire.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/fire.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "cave": {
+   "kind": "illustration",
+   "src": "img/cave.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/cave.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "surgery": {
+   "kind": "illustration",
+   "src": "img/surgery.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/surgery.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "tally": {
+   "kind": "illustration",
+   "src": "img/tally.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/tally.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "pottery": {
+   "kind": "illustration",
+   "src": "img/pottery.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/pottery.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "farming": {
+   "kind": "illustration",
+   "src": "img/farming.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/farming.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "canoe": {
+   "kind": "illustration",
+   "src": "img/canoe.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/canoe.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "sail": {
+   "kind": "illustration",
+   "src": "img/sail.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/sail.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "copper": {
+   "kind": "illustration",
+   "src": "img/copper.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/copper.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "wheel": {
+   "kind": "illustration",
+   "src": "img/wheel.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/wheel.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "writing": {
+   "kind": "illustration",
+   "src": "img/writing.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/writing.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "abacus": {
+   "kind": "illustration",
+   "src": "img/abacus.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/abacus.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "sewer": {
+   "kind": "illustration",
+   "src": "img/sewer.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/sewer.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "road": {
+   "kind": "illustration",
+   "src": "img/road.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/road.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "iron": {
+   "kind": "illustration",
+   "src": "img/iron.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/iron.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "alphabet": {
+   "kind": "illustration",
+   "src": "img/alphabet.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/alphabet.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "medpapyrus": {
+   "kind": "illustration",
+   "src": "img/medpapyrus.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/medpapyrus.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "nose": {
+   "kind": "illustration",
+   "src": "img/nose.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/nose.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "waterwheel": {
+   "kind": "illustration",
+   "src": "img/waterwheel.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/waterwheel.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "antikythera": {
+   "kind": "illustration",
+   "src": "img/antikythera.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/antikythera.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "paper": {
+   "kind": "illustration",
+   "src": "img/paper.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/paper.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "stirrup": {
+   "kind": "illustration",
+   "src": "img/stirrup.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/stirrup.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "zero": {
+   "kind": "illustration",
+   "src": "img/zero.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/zero.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "woodblock": {
+   "kind": "illustration",
+   "src": "img/woodblock.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/woodblock.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "hospital": {
+   "kind": "illustration",
+   "src": "img/hospital.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/hospital.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "algebra": {
+   "kind": "illustration",
+   "src": "img/algebra.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/algebra.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "gunpowder": {
+   "kind": "illustration",
+   "src": "img/gunpowder.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/gunpowder.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "windmill": {
+   "kind": "illustration",
+   "src": "img/windmill.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/windmill.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "compass": {
+   "kind": "illustration",
+   "src": "img/compass.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/compass.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "clock": {
+   "kind": "illustration",
+   "src": "img/clock.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/clock.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "glasses": {
+   "kind": "illustration",
+   "src": "img/glasses.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/glasses.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "metaltype": {
+   "kind": "illustration",
+   "src": "img/metaltype.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/metaltype.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "caravel": {
+   "kind": "illustration",
+   "src": "img/caravel.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/caravel.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "press": {
+   "kind": "illustration",
+   "src": "img/press.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/press.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "variolation": {
+   "kind": "illustration",
+   "src": "img/variolation.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/variolation.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "newspaper": {
+   "kind": "illustration",
+   "src": "img/newspaper.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/newspaper.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "microscope": {
+   "kind": "illustration",
+   "src": "img/microscope.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/microscope.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "pascaline": {
+   "kind": "illustration",
+   "src": "img/pascaline.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/pascaline.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "binary": {
+   "kind": "illustration",
+   "src": "img/binary.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/binary.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "steam": {
+   "kind": "illustration",
+   "src": "img/steam.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/steam.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "chronometer": {
+   "kind": "illustration",
+   "src": "img/chronometer.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/chronometer.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "watt": {
+   "kind": "illustration",
+   "src": "img/watt.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/watt.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "balloon": {
+   "kind": "illustration",
+   "src": "img/balloon.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/balloon.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "vaccine": {
+   "kind": "illustration",
+   "src": "img/vaccine.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/vaccine.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "battery": {
+   "kind": "illustration",
+   "src": "img/battery.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/battery.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "locomotive": {
+   "kind": "illustration",
+   "src": "img/locomotive.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/locomotive.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "jacquard": {
+   "kind": "illustration",
+   "src": "img/jacquard.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/jacquard.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "steamship": {
+   "kind": "illustration",
+   "src": "img/steamship.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/steamship.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "bicycle": {
+   "kind": "illustration",
+   "src": "img/bicycle.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/bicycle.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "photo": {
+   "kind": "illustration",
+   "src": "img/photo.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/photo.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "generator": {
+   "kind": "illustration",
+   "src": "img/generator.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/generator.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "analytical": {
+   "kind": "illustration",
+   "src": "img/analytical.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/analytical.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "telegraph": {
+   "kind": "illustration",
+   "src": "img/telegraph.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/telegraph.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "anaesthesia": {
+   "kind": "illustration",
+   "src": "img/anaesthesia.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/anaesthesia.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "cable": {
+   "kind": "illustration",
+   "src": "img/cable.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/cable.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "oil": {
+   "kind": "illustration",
+   "src": "img/oil.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/oil.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "antisepsis": {
+   "kind": "illustration",
+   "src": "img/antisepsis.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/antisepsis.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "telephone": {
+   "kind": "illustration",
+   "src": "img/telephone.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/telephone.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "ice": {
+   "kind": "illustration",
+   "src": "img/ice.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/ice.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "bulb": {
+   "kind": "illustration",
+   "src": "img/bulb.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/bulb.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "transformer": {
+   "kind": "illustration",
+   "src": "img/transformer.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/transformer.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "car": {
+   "kind": "illustration",
+   "src": "img/car.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/car.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "tabulator": {
+   "kind": "illustration",
+   "src": "img/tabulator.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/tabulator.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "radio": {
+   "kind": "illustration",
+   "src": "img/radio.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/radio.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "xray": {
+   "kind": "illustration",
+   "src": "img/xray.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/xray.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "cinema": {
+   "kind": "illustration",
+   "src": "img/cinema.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/cinema.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "aspirin": {
+   "kind": "illustration",
+   "src": "img/aspirin.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/aspirin.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "airplane": {
+   "kind": "illustration",
+   "src": "img/airplane.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/airplane.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "tube": {
+   "kind": "illustration",
+   "src": "img/tube.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/tube.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "ammonia": {
+   "kind": "illustration",
+   "src": "img/ammonia.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/ammonia.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "insulin": {
+   "kind": "illustration",
+   "src": "img/insulin.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/insulin.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "tv": {
+   "kind": "illustration",
+   "src": "img/tv.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/tv.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "rocket": {
+   "kind": "illustration",
+   "src": "img/rocket.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/rocket.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "penicillin": {
+   "kind": "illustration",
+   "src": "img/penicillin.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/penicillin.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "turing": {
+   "kind": "illustration",
+   "src": "img/turing.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/turing.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "jet": {
+   "kind": "illustration",
+   "src": "img/jet.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/jet.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "reactor": {
+   "kind": "illustration",
+   "src": "img/reactor.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/reactor.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "kidney": {
+   "kind": "illustration",
+   "src": "img/kidney.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/kidney.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "eniac": {
+   "kind": "illustration",
+   "src": "img/eniac.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/eniac.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "transistor": {
+   "kind": "illustration",
+   "src": "img/transistor.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/transistor.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "solar": {
+   "kind": "illustration",
+   "src": "img/solar.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/solar.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "container": {
+   "kind": "illustration",
+   "src": "img/container.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/container.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "satellite": {
+   "kind": "illustration",
+   "src": "img/satellite.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/satellite.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "ic": {
+   "kind": "illustration",
+   "src": "img/ic.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/ic.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "commsat": {
+   "kind": "illustration",
+   "src": "img/commsat.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/commsat.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "hsr": {
+   "kind": "illustration",
+   "src": "img/hsr.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/hsr.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "fibre": {
+   "kind": "illustration",
+   "src": "img/fibre.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/fibre.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "internet": {
+   "kind": "illustration",
+   "src": "img/internet.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/internet.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "ct": {
+   "kind": "illustration",
+   "src": "img/ct.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/ct.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "microproc": {
+   "kind": "illustration",
+   "src": "img/microproc.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/microproc.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "mobile": {
+   "kind": "illustration",
+   "src": "img/mobile.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/mobile.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "pc": {
+   "kind": "illustration",
+   "src": "img/pc.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/pc.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "gps": {
+   "kind": "illustration",
+   "src": "img/gps.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/gps.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "pcr": {
+   "kind": "illustration",
+   "src": "img/pcr.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/pcr.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "liion": {
+   "kind": "illustration",
+   "src": "img/liion.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/liion.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "www": {
+   "kind": "illustration",
+   "src": "img/www.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/www.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "smartphone": {
+   "kind": "illustration",
+   "src": "img/smartphone.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/smartphone.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "crispr": {
+   "kind": "illustration",
+   "src": "img/crispr.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/crispr.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "mrna": {
+   "kind": "illustration",
+   "src": "img/mrna.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/mrna.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  },
+  "ai": {
+   "kind": "illustration",
+   "src": "img/ai.webp",
+   "w": 480,
+   "h": 360,
+   "original": "svg/ai.svg",
+   "author": "Usan Note",
+   "license": "own work",
+   "source": null
+  }
+ }
+}

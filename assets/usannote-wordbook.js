@@ -270,7 +270,9 @@ function draw(){
   if(A.again&&x.rel&&x.rel[0].concat(x.rel[1]).length){var ag=el('button','uwb-b uwb-ag',t('again'));ag.lang=LT[i];ag.addEventListener('click',function(){shut();A.again()});now.appendChild(ag)}
   /* 유물 3D 단추(relic-link.js)는 숨은 원래 카드 안에 붙으므로 여기로 불러낸다 */
   var rl=$('.usan-relic');if(rl&&cur&&cur.id===shown.id&&shown.p===SLUG){var rg=el('div','uwb-rel');rg.lang=LT[i];rg.appendChild(el('h4',null,(rl.querySelector('span')||rl).textContent));[].forEach.call(rl.querySelectorAll('button'),function(o){var b=el('button','uwb-b',o.textContent);b.addEventListener('click',function(){shut();o.click()});rg.appendChild(b)});now.appendChild(rg)}
-  var v=el('div','uwb-five');var vh=el('h4',null,t('five'));vh.lang=LT[i];v.appendChild(vh);var dl=el('dl');x.l.forEach(function(m,k){var a=el('dt',null,LN[k]),b=el('dd');a.lang=b.lang=LT[k];b.appendChild(el('b',null,m.t));b.appendChild(el('span',null,m.y));dl.appendChild(a);dl.appendChild(b)});v.appendChild(dl);now.appendChild(v)}}
+  var v=el('div','uwb-five');var vh=el('h4',null,t('five'));vh.lang=LT[i];v.appendChild(vh);var dl=el('dl');x.l.forEach(function(m,k){var a=el('dt',null,LN[k]),b=el('dd');a.lang=b.lang=LT[k];b.appendChild(el('b',null,m.t));b.appendChild(el('span',null,m.y));dl.appendChild(a);dl.appendChild(b)});v.appendChild(dl);now.appendChild(v);
+  /* 작품별 덧붙임(assets/inventions/figure.js 등)이 받는 신호. 듣는 곳이 없으면 아무 일도 없다 */
+  W.dispatchEvent(new CustomEvent('uwb:draw',{detail:{p:shown.p,id:shown.id,l:l,lang:L,ui:i,now:now}}))}}
  mine.textContent='';var mh=el('h3',null,t('mine',book.length));mh.lang=LT[i];if(!A.home||book.length||!words().length)mine.appendChild(mh);
  if(!book.length&&!(A.home&&words().length)){var e=el('p','uwb-empty',t(A.home?'emptyHome':'empty'));e.lang=LT[i];mine.appendChild(e)}
  groups().forEach(function(g){var a=el('a','uwb-w',g[0].w[L]);a.href=ROOT+g[0].d+'/'+g[0].p+'.html?lang='+LC[i];mine.appendChild(a);var ul=el('ul');

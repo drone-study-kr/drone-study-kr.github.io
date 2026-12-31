@@ -345,8 +345,7 @@
       'html' + I + ' body :is(#mapCtrl,#mvAuto,#gFs,#fsClose2){display:none!important}' +
       /* 화면을 90도 돌리면 하단 바가 #gvFooter 밖으로 나와 감춰 둔 예전 단추가 되살아난다 */
       'html.ux-fs' + I + ' body #dock #bar > #gRot,html.mv2.ux-fs' + I + ' body #dock #bar > :is(#gOp,#gLang,#dockCollapseBtn,#docentBtn,#docentAllBtn,#docentReplayBtn,.ctl-sp,.zoomrow,#bigBtn,#wideBtn){display:none!important}' +
-      /* 가로 전체화면의 출처 표시는 상자 왼쪽 */
-      'html.ux-fs.ux-lland' + I + ' body #fsWm{right:106px!important;border-radius:9px}html.ux-fs.ux-lland' + I + ' body #legend.legend{right:auto!important;width:max-content!important;max-width:calc(100% - 270px)!important}' +
+      'html.ux-fs.ux-lland' + I + ' body #legend.legend{right:auto!important;width:max-content!important;max-width:calc(100% - 270px)!important}' +
       /* 알약에 자막·단어집이 있는 화면에서는 하단 바의 같은 버튼을 감춘다 */
       'html.mv2:is(.mv-land,.mv-wide,.ux-fs)' + I + ' body #dock #bar > :is(#mvCap,#mvVoc){display:none!important}' +
       'html.mv2.mv-wide:not(.ux-fs)' + I + ' body #dock #bar > #docentRateBtn{margin-left:auto!important}html.mv2.mv-wide.mv-explore:not(.ux-fs)' + I + ' body #dock #bar > #uxAudioBtn{margin-left:auto!important}' +
@@ -357,6 +356,7 @@
       'html.mv2.mv-land:not(.ux-fs)' + I + ' body #legend.legend{max-width:calc(100% - 230px)!important}' +
       'html[data-unh^="ww"].mv2.mv-land:not(.ux-fs)' + I + ' body #legend.legend{right:106px!important}' + /* 1·2차 대전은 범례가 오른쪽 끝에 붙는다 */
       'html.ux-fs' + I + ' body #mapbox .wm{display:none!important}' + /* 전체화면의 출처 표시는 #fsWm 하나 */
+      'html.mv2.mv-land.mv-watch' + I + ' body .wm-src[data-at="cam"]{bottom:32px}' + /* 자동 카메라 버튼이 비운 자리로 */
       'html.mv2.mv-explore:is(.mv-wide,.mv-land):not(.ux-fs)' + I + ' body #mvStops{padding-top:12px}' +
       'html.mv2.mv-explore:is(.mv-wide,.mv-land):not(.ux-fs)' + I + ' body #mvStops :is(.mv-k,h2){margin-right:92px}' +
       'html.mv2.mv-explore:is(.mv-wide,.mv-land):not(.ux-fs)' + I + ' body #mvStops h2{min-height:58px}' +
@@ -461,6 +461,8 @@
       try { g.full(); } catch (e) {}
       return true;
     }
+    /* 언어 창의 음성 열(map-lang-audio.js)에서 소리를 켰을 때. 스피커 버튼과 같게 움직인다 */
+    api.startVoice = function () { var g = !narrating() && gate(); if (g) { pressed = true; start(g); } };
     addEventListener('click', function (e) {
       if (!e.isTrusted || !e.target.closest) return;
       var amb = window.USAN_AMBIENCE, s = amb && amb.state();

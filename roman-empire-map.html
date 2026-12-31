@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script src="assets/usannote-audio-guard.js?v=1.0"></script>
+<meta charset="utf-8"><script src="assets/usannote-audio-guard.js?v=1.0"></script><script src="assets/usannote-deeplink.js?v=1.0"></script>
 <script id="us-boot-js">/* 첫 그림 전에 실행: 준비되기 전의 옛 화면을 가린다 */(function(){try{var s=location.search;if(/[?&]preview=60(?:&|$)/.test(s))return;document.documentElement.classList.add('us-boot');}catch(e){}})();</script>
 <style id="us-boot-css">
 /* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
@@ -55,7 +55,8 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <title>로마 제국 지도 — 우산노트</title>
 <link rel="preload" as="fetch" crossorigin href="episodes/roman-empire/episode.json?v=a1d3faa0">
 <script defer src="assets/usannote-hud.js?v=2.0"></script>
-<script defer src="assets/core-v3.js?v=3.1.0-f3b0a2c4" data-episode="episodes/roman-empire/episode.json?v=24220afe"></script>
+<script defer src="assets/usannote-analytics.js?v=1.0"></script>
+<script defer src="assets/core-v3.js?v=3.1.0-7a6e70aa" data-episode="episodes/roman-empire/episode.json?v=24220afe"></script>
 </head>
 <body>
 <div id="usBoot" role="status">
@@ -63,6 +64,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
   <div class="ub-map"><p>지도를 준비하고 있습니다</p></div>
   <div class="ub-bar" aria-hidden="true"><div class="ub-line"></div><div class="ub-play"><svg viewBox="0 0 24 24"><path d="M19 5v14L8.5 12zM5 5h2v14H5z"/></svg><i><svg viewBox="0 0 24 24"><path d="M7.5 4.5v15L20 12z"/></svg></i><svg viewBox="0 0 24 24"><path d="M5 5v14l10.5-7zM17 5h2v14h-2z"/></svg></div></div>
 </div>
+<script src="assets/usannote-logo-live.js?v=1.0"></script><script src="assets/usannote-loader.js?v=1.0"></script>
 <script id="us-boot-text">/* 첫 화면의 언어·모드, 그리고 모드를 바꿀 때 넘겨받은 직전 지도 그림 */(function(){
 var b=document.getElementById('usBoot'), T={"en": "Roman Empire", "ja": "ローマ帝国", "zh-TW": "羅馬帝國", "zh-CN": "罗马帝国"}, W={en:['Preparing the map','Switching view'],ja:['地図を準備しています','表示を切り替えています'],'zh-TW':['正在準備地圖','正在切換檢視'],'zh-CN':['正在准备地图','正在切换视图']}, L='ko', m='', v=null;
 try{ L=localStorage.getItem('usan_lang')||'ko'; m=localStorage.getItem('usannote_mv2_mode_v1')||''; v=JSON.parse(sessionStorage.getItem('usannote_veil')||'null'); sessionStorage.removeItem('usannote_veil'); }catch(e){}

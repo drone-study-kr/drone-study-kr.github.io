@@ -162,8 +162,8 @@ html[data-uwb="world-architecture-3d"] #ctl{top:58px;right:calc(var(--uq) + 10px
 @media(max-width:999px) and (orientation:landscape) and (max-height:520px){html.uwb-on[data-uwb="world-architecture-3d"] #sheet{top:auto;right:calc(var(--uq) + 6px);padding-top:10px}html.uwb-on[data-uwb="world-architecture-3d"] #uwb .uwb-chip{left:12px;transform:none;width:calc(100vw - 354px - var(--uq));grid-template-columns:minmax(0,1fr) auto;padding-bottom:7px}html.uwb-on[data-uwb="world-architecture-3d"] #uwb .uwb-a{grid-column:2;grid-row:1}html.uwb-on[data-uwb="world-architecture-3d"] #uwb .uwb-s{grid-column:1/-1}html.uwb[data-uwb="world-architecture-3d"] #uw{right:calc(342px + var(--uq));bottom:calc(var(--uwb-b) + var(--uwb-u) + 5px)}}
 
 /* 신작 3편: 가로와 넓은 화면은 시계판을 상자 왼쪽에 둔다 */
-@media(min-aspect-ratio:9/10){html.uwb:is([data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="earth-at-night-3d"]) body #inst{top:58px;right:calc(var(--uq) + 10px)}}
-@media(max-aspect-ratio:9/10){html.uwb:is([data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="earth-at-night-3d"]) body header{right:16px}}
+@media(min-aspect-ratio:9/10){html.uwb:is([data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="earth-at-night-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"]) body #inst{top:58px;right:calc(var(--uq) + 10px)}}
+@media(max-aspect-ratio:9/10){html.uwb:is([data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="earth-at-night-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"]) body header{right:16px}}
 
 html.uwb-on:is([data-uwb="20000-leagues-3d"],[data-uwb="divine-comedy-3d"],[data-uwb="journey-to-the-west-3d"],[data-uwb="chibi-battle-3d"]) #card{left:0;right:auto;width:0;min-width:0;padding:0;border:0;overflow:hidden;opacity:0!important;pointer-events:none}
 @media(max-width:760px){html.uwb-on:is([data-uwb="20000-leagues-3d"],[data-uwb="divine-comedy-3d"],[data-uwb="journey-to-the-west-3d"],[data-uwb="chibi-battle-3d"]) #card{left:10px;right:10px;width:auto;top:auto;bottom:var(--uwb-b);height:var(--uwb-h);max-height:none}
