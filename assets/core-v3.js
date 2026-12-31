@@ -12601,6 +12601,11 @@ if(TL){
 /* ═══ 6. 카메라·장면 포커스 ═══ */
 /* v2.1 · subtitle-safe framing, common to every episode */
 var SAFE_MIN=.17, KEYP={};
+/* 하단 안전 여백: 지도 위에 덧세운 유적(assets/monuments)이 자막·단추에 걸리면 자동 카메라가 정한 목표만 올리거나 한 걸음 물린다.
+   유적의 경도·위도는 건드리지 않는다. fn(장면, 목표{lon,lat,dist}, 투영) 이 목표를 고치면 그 값으로 날아간다 */
+function kept(i,t,up){ if(!state.keep||state.W<8||state.H<8) return t; var s=[state.lon,state.lat,state.bdist,state.safe,state.padE], o=[t.lon,t.lat,t.dist];
+  try{ state.keep(i,t,function(ll){ state.lon=t.lon; state.lat=t.lat; state.bdist=t.dist; if(up!=null) state.safe=up; state.padE=null; return window.EXPLORATION_GLOBE.sg.proj(ll[0],ll[1]); }); }catch(e){ state.keep=null; t.lon=o[0]; t.lat=o[1]; t.dist=o[2]; }
+  state.lon=s[0]; state.lat=s[1]; state.bdist=s[2]; state.safe=s[3]; state.padE=s[4]; return t; }
 function safeStrip(){ var c=document.getElementById('gvCap'), f=SAFE_MIN, H=state.H; if(c&&H>8&&!c.hidden&&c.offsetHeight>2){ var y=0, e=c; while(e&&e!==mapbox){ y+=e.offsetTop; e=e.offsetParent; } if(e===mapbox) f=1-y/H+.012; } return clamp(f,SAFE_MIN,.42); }
 /* what must never be covered: pins, lanes, and the coasts inside the scene's own frame (Antarctica left out) */
 /* 전역 무대: 사건과 진격로를 모두 담는 가장 작은 원 */
@@ -12667,7 +12672,7 @@ function focusScene(i, instant, keep){
   /* [2026-12-29b] 장면 비행 시작 시 관성 즉시 취소 */
   state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0;
   if(!keep) state.tsafe=safeStrip(); state.userCam=0;
-  var wd=(SCENES[i]||{}).wide?(state.stage<((SCENES[i].foc||[]).length)?state.stage:0):null, t=sceneTarget(i,wd), tl=t.lon;   /* wide: 지구 반대편까지 걸친 장면은 학습 화면에서도 사건을 따라간다 */ state.tup=t.up; if(instant) state.safe=t.up;
+  var wd=(SCENES[i]||{}).wide?(state.stage<((SCENES[i].foc||[]).length)?state.stage:0):null, t=sceneTarget(i,wd), tl=kept(i,t,t.up).lon;   /* wide: 지구 반대편까지 걸친 장면은 학습 화면에서도 사건을 따라간다 */ state.tup=t.up; if(instant) state.safe=t.up;
   while(tl-state.lon>180) tl-=360;
   while(tl-state.lon<-180) tl+=360;
   state.tlon=tl; state.tlat=t.lat; state.tdist=t.dist;
@@ -13695,7 +13700,7 @@ function mvAim(instant){
   mvFrame(true);
   var P=mvPoints(); if(!P.length){ mvFrame(); return; }
   var pad0=state.pad, stu=EPG.stageStudy&&!mv(); if(stu){ state.pad=stPad(); var pm=(state.pad.t+state.pad.b)/2; state.tup=clamp((state.pad.b-state.pad.t)/state.H,-.3,.34); if(instant||state.reduce) state.safe=state.tup; state.pad.t=state.pad.b=pm; }
-  var t=mvSolve(P), tl=t.lon; state.pad=pad0; while(tl-state.lon>180) tl-=360; while(tl-state.lon<-180) tl+=360;
+  var t=mvSolve(P), tl; state.pad=pad0; tl=kept(state.cur,t,mv()?null:state.tup).lon; while(tl-state.lon>180) tl-=360; while(tl-state.lon<-180) tl+=360;
   state.inertia=false; state.vlon=0; state.vlat=0;
   state.tlon=tl; state.tlat=t.lat; state.tdist=t.dist; state.camTau=state.view==='auto'?(TL?760:620):300;
   if(instant||state.reduce){ state.lon=tl; state.lat=t.lat; state.bdist=t.dist; state.padE=null; }
@@ -13739,6 +13744,8 @@ var MV2API={
   focus:function(k,box,riv){ state.fk=k; state.look=box||null; state.voice=!box; state.friv=riv||null; if(k>=0) state.stage=clamp(k,0,Math.max(0,mvN()-1)); else if(box&&state.view!=='all'&&!(window.USAN_STAGE&&USAN_STAGE.on(state.cur))) state.stage=Math.max(0,mvN()-1);
     if(state.mode==='3d'&&mv()){ mvClasses(); mvMeasure(); mvReplace=true; mvUpdateOverlay(); mvReplace=true; if(state.view==='auto'&&!state.camFree) mvAim(false); } else if(state.mode==='3d'&&!state.userCam) focusScene(state.cur,false,true); state.dirty=true; state.animUntil=nowMs()+6000; },
   pad:function(p){ if(STEP&&state.H>8&&state.H<320&&!root.classList.contains('ux-land')) p={t:p.t,r:p.r,b:Math.min(p.b,30),l:p.l}; /* 낮은 화면은 자막 뒤까지 쓴다 */ var o=state.pad; if(o.t!==p.t||o.r!==p.r||o.b!==p.b||o.l!==p.l){ state.pad=p; if(state.mode==='3d') mvLayoutOverlay(); } },
+  keep:function(fn){ state.keep=fn||null; },
+  reframe:function(){ if(state.mode==='3d'){ if(mv()||stFollow(state.cur)) mvAim(false); else focusScene(state.cur,false,true); } },
   look:function(){ mvAim(false); }, aim:function(now){ if(!state.camFree) mvAim(!!now); },
   follow:function(){ state.camFree=false; mvAim(false); mvEmit(); return state.camFree; },
   /* [2026-12-30] 지금 시점에 그대로 붙들기 — 대기 중인 비행·관성·타이머를 손대는 즉시 0 으로 (드래그 중 화면 튕김·고정 방지) */
@@ -14509,7 +14516,7 @@ mvLayoutOverlay=function(){
 MV_CAND=(function(){ var o=[], R=[11,20,32,46,64,88,112,140,172], i, j; for(i=0;i<R.length;i++) for(j=0;j<12;j++){ var t=j*Math.PI/6; o.push([Math.cos(t),Math.sin(t),R[i]]); } return o; })();
 mvUpdateOverlay=function(){
   var W=state.W, H=state.H; if(W<8||H<8) return;
-  var limb=1/state.dist, KB=window.HIST_BOX?{mons:HIST_BOX.mons,units:HIST_BOX.units.filter(function(b){ return Math.abs(b.p-HIST_BOX.pct)<1.5; })}:{units:[],mons:[]}, obs=(state.obstacles||[]).concat(KB.mons), placed=[], rects=[], pts=[], leads=[], i, k;
+  var limb=1/state.dist, KB=window.HIST_BOX?{mons:HIST_BOX.mons,units:HIST_BOX.units.filter(function(b){ return Math.abs(b.p-HIST_BOX.pct)<1.5; })}:{units:[],mons:[]}, obs=(state.obstacles||[]).concat(KB.mons, window.USAN_MON&&USAN_MON.boxes?USAN_MON.boxes():[] /* 경복궁 곁의 숭례문도 피한다 */), placed=[], rects=[], pts=[], leads=[], i, k;
   /* 선분(x1,y1→x2,y2)이 사각형을 지나는가 */
   function cross(l,r){ var t0=0,t1=1,dx=l[2]-l[0],dy=l[3]-l[1],p=[-dx,dx,-dy,dy],q=[l[0]-r.x,r.x+r.w-l[0],l[1]-r.y,r.y+r.h-l[1]]; for(var n=0;n<4;n++){ if(p[n]===0){ if(q[n]<0) return false; } else { var t=q[n]/p[n]; if(p[n]<0){ if(t>t1) return false; if(t>t0) t0=t; } else { if(t<t0) return false; if(t<t1) t1=t; } } } return true; }
   function hit(r,q){ return !(r.x+r.w<=q.x||q.x+q.w<=r.x||r.y+r.h<=q.y||q.y+q.h<=r.y); }
@@ -14621,7 +14628,7 @@ mvAim=function(instant){
   if(state.W<8||state.H<8){ state.aimWait=true; return; }
   state.aimWait=false; mvFrame(true);
   var P=mvPoints(); if(!P.length){ mvFrame(); return; }
-  var t=mvSolve(P), tl=t.lon; while(tl-state.lon>180) tl-=360; while(tl-state.lon<-180) tl+=360;
+  var t=mvSolve(P), tl=kept(state.cur,t).lon; while(tl-state.lon>180) tl-=360; while(tl-state.lon<-180) tl+=360;
   state.inertia=false; state.vlon=0; state.vlat=0;
   state.tlon=tl; state.tlat=t.lat; state.tdist=t.dist; state.camTau=state.view==='auto'?620:300;
   if(instant||state.reduce){ state.lon=tl; state.lat=t.lat; state.bdist=t.dist; state.padE=null; }
@@ -14644,6 +14651,8 @@ MV2API={
   stage:function(){ var D=DIR(); return D?Math.max(0,D.shown()-1):Math.max(0,mvN()-1); },
   count:function(){ var D=DIR(); return D?Math.max(1,D.shown()):mvN(); },
   pad:function(p){ var o=state.pad; if(o.t!==p.t||o.r!==p.r||o.b!==p.b||o.l!==p.l){ state.pad=p; if(state.mode==='3d') mvLayoutOverlay(); } },
+  keep:function(fn){ state.keep=fn||null; },
+  reframe:function(){ if(state.mode==='3d') mvAim(false); },
   follow:function(){ state.camFree=false; state.camKey=''; mvAim(false); mvEmit(); return state.camFree; },
   hold:function(){ mvHold(); return state.camFree; },
   setFree:function(v){ if(v) mvUser(); else { state.camFree=false; mvEmit(); } return state.camFree; },
