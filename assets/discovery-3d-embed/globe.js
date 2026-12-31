@@ -48,7 +48,7 @@ function T(k){ var l=document.documentElement.getAttribute('lang')||'ko'; var d=
 var state={
   mode:'2d', can3d:true, glDead:false, hasStencil:false, fallbackCount:0, fallbackReason:'', renderer:'',
   safe:.17, tsafe:.17, tup:.17, userCam:0,
-  lon:0, lat:0, dist:4.4, tlon:0, tlat:0, tdist:4.4,
+  lon:0, lat:0, bdist:4.4, get dist(){ return window.USHELL?USHELL.alt(this.bdist,1.06):this.bdist; }, tlon:0, tlat:0, tdist:4.4,
   cur:-1, W:0, H:0, dpr:1, dirty:true, overlayDirty:true,
   raf:0, running:false, lastT:0,
   pins:[], labels:[], obstacles:[], selId:null, dotD:24, dotR:12, pinFont:17, offScale:1,
@@ -1113,7 +1113,7 @@ function focusScene(i, instant, keep){
   while(tl-state.lon>180) tl-=360;
   while(tl-state.lon<-180) tl+=360;
   state.tlon=tl; state.tlat=t.lat; state.tdist=t.dist;
-  if(instant){ state.lon=tl; state.lat=t.lat; state.dist=t.dist; }
+  if(instant){ state.lon=tl; state.lat=t.lat; state.bdist=t.dist; }
   state.dirty=true;
 }
 
@@ -1125,7 +1125,7 @@ function attachCanvas(){
   function pinchInfo(){ var xs=[],ys=[]; for(var k in st.pts){ xs.push(st.pts[k].x); ys.push(st.pts[k].y); } return {d:Math.hypot(xs[0]-xs[1], ys[0]-ys[1])}; }
   layer.addEventListener('pointerdown', function(e){
     if(state.mode!=='3d') return;
-    if(mv()) mvUser();
+    
     if(e.pointerType==='mouse' && e.button!==0) return;
     /* [2026-12-29b] 새 터치/마우스가 닿으면 진행 중인 관성을 즉시 멈춘다 */
     state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0;
@@ -1157,7 +1157,7 @@ function attachCanvas(){
     if(st.drag && st.id===e.pointerId){
       if(!st.moved){
         if(Math.hypot(e.clientX-st.dx0, e.clientY-st.dy0) < 6) return;
-        st.moved=true;
+        st.moved=true; if(mv()) mvUser();
         try{ layer.setPointerCapture(e.pointerId); }catch(err){}
       }
       var sdx=e.clientX-st.x, sdy=e.clientY-st.y; st.x=e.clientX; st.y=e.clientY;
@@ -1848,7 +1848,7 @@ function stepRoutes(dt){
     if(v.h<t.h){ v.h=Math.min(t.h, v.h+dt/1900); ch=true; } else if(v.h>t.h){ v.h=t.h; ch=true; }
   }
   if(ch) state.dirty=true;
-  var mvg=Math.abs(state.tlon-state.lon)>.05||Math.abs(state.tlat-state.lat)>.05||Math.abs(state.tdist-state.dist)>.003;
+  var mvg=Math.abs(state.tlon-state.lon)>.05||Math.abs(state.tlat-state.lat)>.05||Math.abs(state.tdist-state.bdist)>.003;
   if(mvMoving && !mvg){ mvReplace=true; state.dirty=true; }
   mvMoving=mvg;
 }
@@ -2074,7 +2074,7 @@ function mvAim(instant){
   var t=mvSolve(P), tl=t.lon; while(tl-state.lon>180) tl-=360; while(tl-state.lon<-180) tl+=360;
   state.inertia=false; state.vlon=0; state.vlat=0;
   state.tlon=tl; state.tlat=t.lat; state.tdist=t.dist; state.camTau=state.view==='auto'?620:300;
-  if(instant||state.reduce){ state.lon=tl; state.lat=t.lat; state.dist=t.dist; state.padE=null; }
+  if(instant||state.reduce){ state.lon=tl; state.lat=t.lat; state.bdist=t.dist; state.padE=null; }
   mvFrame();
   state.dirty=true; state.animUntil=nowMs()+6000;
 }
@@ -2092,7 +2092,7 @@ function mvFocus(i, instant, force){
 }
 /* 지금 보이는 시점에 카메라를 그대로 멈춘다 — 진행 중인 비행(mvAim)·관성·드래그 속도까지 즉시 0 */
 function mvHold(){
-  state.camTau=120; state.tlon=state.lon; state.tlat=state.lat; state.tdist=state.dist;
+  state.camTau=120; state.tlon=state.lon; state.tlat=state.lat; state.tdist=state.bdist;
   state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0;
   state.dirty=true;
 }
@@ -2122,6 +2122,7 @@ var MV2API={
     pins:state.pins.map(function(p){return [p.n,p.vis,!!(p.vis&&p.el.style.display!=='none')];}),rects:state.labelRects,obs:state.obstacles,free:state.camFree}; }
 };
 
+if(window.USHELL) USHELL.dirty=function(){ state.dirty=true; state.overlayDirty=true; };
 window.EXPLORATION_GLOBE={
   /* siege-1453 이 쓰는 통로: 좌표 투영 · 화면 크기 · 핀 다시 만들기 · 렌더 쉬게 하기 */
   sg:{ dirty:function(){ state.dirty=true; }, proj:function(lon,lat){ var o={x:0,y:0,z:0,w:0}; shipProjSetup()(uvec(lon,lat),o); return {x:o.x,y:o.y,f:o.w>.02&&o.z>1/state.dist?1:0}; },
@@ -2137,7 +2138,7 @@ window.EXPLORATION_GLOBE={
   safe:function(){ var K=keyPoints(state.cur); return {strip:+state.tsafe.toFixed(4), up:+state.tup.toFixed(4), lowest:+lowest(K,state.tlon,state.tlat,state.tdist,state.tup).toFixed(4), top:+lowest((SCENES[state.cur].pins||[]).map(function(p){ return uvec(p.ll[0],p.ll[1]); }),state.tlon,state.tlat,state.tdist,state.tup,true).toFixed(4), points:K.length}; },
   quality:function(n){ if(n) quality(n,true); return {name:Q2.name, auto:Q2.auto, scale:Q2.scale, fps:+Q2.fps.toFixed(1), px:[canvasL.width,canvasL.height], tris:TRI2, ships:SHIPS2.length, textures:Q2.res, relief:Q2.relW, had:Q2.had, earth:Q2.k}; },
   /* tests and film: fixed time and camera, drawn at once */
-  still:function(o){ if(o.safe!=null) state.safe=state.tup=o.safe; if(o.lock!=null){ Q2.lock=o.lock; } if(o.cam){ state.lon=state.tlon=o.cam[0]; state.lat=state.tlat=o.cam[1]; state.dist=state.tdist=o.cam[2]; } if(o.stop) stopLoop(); if(o.t!=null){ state.time=o.t; state.shipBase=o.base||0; if(o.dt!=null) state.shipEt=((window.performance&&performance.now)?performance.now():0)-o.dt*1000; drawShips(o.t); render(); updateOverlay(); } return true; },
+  still:function(o){ if(o.safe!=null) state.safe=state.tup=o.safe; if(o.lock!=null){ Q2.lock=o.lock; } if(o.cam){ state.lon=state.tlon=o.cam[0]; state.lat=state.tlat=o.cam[1]; state.bdist=state.tdist=o.cam[2]; } if(o.stop) stopLoop(); if(o.t!=null){ state.time=o.t; state.shipBase=o.base||0; if(o.dt!=null) state.shipEt=((window.performance&&performance.now)?performance.now():0)-o.dt*1000; drawShips(o.t); render(); updateOverlay(); } return true; },
   routes:function(){ return SCENES.map(function(S){ return (S.arrows||[]).map(function(a){ var o=evenly(arcSamples(a.ll,.65),256), n=evenly(laneOf(SCENES.indexOf(S),S.arrows.indexOf(a)),256); function bend(r){ var m=0; for(var i=4;i<252;i++){ var u=[0,1,2].map(function(k){return r[i][k]-r[i-4][k];}), v=[0,1,2].map(function(k){return r[i+4][k]-r[i][k];}); m=Math.max(m,Math.acos(clamp((u[0]*v[0]+u[1]*v[1]+u[2]*v[2])/(Math.hypot(u[0],u[1],u[2])*Math.hypot(v[0],v[1],v[2])||1),-1,1))/RAD); } return +m.toFixed(1); } var dev=0; a.ll.forEach(function(p){ var u=uvec(p[0],p[1]), m=9; n.forEach(function(q){ m=Math.min(m,Math.acos(clamp(u[0]*q[0]+u[1]*q[1]+u[2]*q[2],-1,1))/RAD); }); dev=Math.max(dev,m); }); return [a.ll.length,+wet2(o).toFixed(3),+wet2(n).toFixed(3),bend(o),bend(n),+dev.toFixed(2)]; }); }); },
   mode:function(){ return state.mode; },
   setMode:function(m){ setMode(m, true); },

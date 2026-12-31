@@ -29,7 +29,8 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 @media (prefers-reduced-motion:reduce){html.us-boot body *{transition:none!important}}
 </style>
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
-<meta charset="utf-8"><script src="assets/usannote-audio-guard.js?v=1.0"></script><script src="assets/usannote-deeplink.js?v=1.0"></script>
+<meta charset="utf-8">
+<script src="assets/shell/usn-head.js?v=1.0"></script><link rel="stylesheet" href="assets/shell/usn-shell.css?v=1.0"><script src="assets/usannote-audio-guard.js?v=1.0"></script><script src="assets/usannote-deeplink.js?v=1.0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="assets/usannote-loader.js?v=2.0"></script>
 <script defer src="assets/usannote-hud.js?v=1.3"></script>
 <script defer src="assets/usannote-analytics.js?v=1.0"></script>
@@ -3043,8 +3044,8 @@ if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
       <button type="button" class="aud-mute" id="audMute" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg><span>음소거</span></button></div>
   </div>
   <div class="cap-set cap-duo">
-    <label class="cap-row" for="capLangSel"><b id="capLangLbl">자막 언어</b><select id="capLangSel"></select></label>
-    <label class="cap-row" for="capLang2Sel"><b id="capLang2Lbl">보조 자막</b><select id="capLang2Sel"></select></label>
+    <label class="cap-row" for="capLangSel"><b id="capLangLbl">자막 언어</b><usn-select id="capLangSel"></usn-select></label>
+    <label class="cap-row" for="capLang2Sel"><b id="capLang2Lbl">보조 자막</b><usn-select id="capLang2Sel"></usn-select></label>
   </div>
   <div class="cap-set fs-set">
     <div class="cap-row"><b id="fsLbl">글씨 크기</b>
@@ -3072,7 +3073,7 @@ if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
 
 <div id="fsWm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="ww2FsWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="ww2FsWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#ww2FsWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#ww2FsWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>
 
-<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=23"></script>
+<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=23u"></script>
 <script>
 (function(){
 'use strict';
@@ -4417,7 +4418,7 @@ window.WW2_FX = (function(){
   return { draw:draw };
 })();
 </script>
-<script src="assets/map-ux.js?v=1231a" defer></script>
+<script src="assets/map-ux.js?v=1231au" defer></script>
 <script id="rome-gold-js">
 /* ═══════════════════════════════════════════════════════════════════
    🏛️ 로마 제국 — 황금 틀 UX 스크립트 (roman-empire-map.html 전용)
@@ -6561,7 +6562,7 @@ ready(function(){
   }
 
   /* ───── 자동 숨김 통일 (2026-12-28) — 전체화면 4초 · 일반 10초 무터치 시 #gvFooter 전체가 한 몸으로 사라지고 1탭에 함께 복귀 ───── */
-  var lastAct = Date.now(), IDLE_NORMAL = 10000, IDLE_FS = 4000;
+  var lastAct = Date.now(), IDLE_NORMAL = 10000, IDLE_FS = 5000;
   function idleLimit(){
     if (window.UsannoteHUD) return window.UsannoteHUD.fadeMs(); /* 공용 설정 assets/hud-config.json */
     if (isFs()) return IDLE_FS;
@@ -6575,7 +6576,8 @@ ready(function(){
     if (h === 0) return Infinity;
     return Math.max(1000, h * 1000);
   }
-  function resetIdle(){
+  function resetIdle(ev){
+    if (ev && (ev.isTrusted === false || (ev.type === 'scroll' && isFs()))) return;   /* 자동 재생이 만든 클릭·스크롤은 막대를 깨우지 않는다 */
     lastAct = Date.now();
     root.classList.remove('ux-idle', 'tgl-idle');
   }
@@ -8085,7 +8087,7 @@ function T(k){ var l=document.documentElement.getAttribute('lang')||'ko'; var d=
 var state={
   mode:'2d', can3d:true, glDead:false, hasStencil:false, fallbackCount:0, fallbackReason:'', renderer:'',
   safe:.17, tsafe:.17, tup:.17, userCam:0,
-  lon:0, lat:0, dist:4.4, tlon:0, tlat:0, tdist:4.4,
+  lon:0, lat:0, bdist:4.4, get dist(){ return window.USHELL?USHELL.alt(this.bdist,1.06):this.bdist; }, tlon:0, tlat:0, tdist:4.4,
   cur:-1, W:0, H:0, dpr:1, dirty:true, overlayDirty:true,
   raf:0, running:false, lastT:0,
   pins:[], labels:[], obstacles:[], selId:null, dotD:24, dotR:12, pinFont:17, offScale:1,
@@ -9134,7 +9136,7 @@ function focusScene(i, instant, keep){
   while(tl-state.lon>180) tl-=360;
   while(tl-state.lon<-180) tl+=360;
   state.tlon=tl; state.tlat=t.lat; state.tdist=t.dist;
-  if(instant){ state.lon=tl; state.lat=t.lat; state.dist=t.dist; }
+  if(instant){ state.lon=tl; state.lat=t.lat; state.bdist=t.dist; }
   state.dirty=true;
 }
 
@@ -9146,7 +9148,7 @@ function attachCanvas(){
   function pinchInfo(){ var xs=[],ys=[]; for(var k in st.pts){ xs.push(st.pts[k].x); ys.push(st.pts[k].y); } return {d:Math.hypot(xs[0]-xs[1], ys[0]-ys[1])}; }
   layer.addEventListener('pointerdown', function(e){
     if(state.mode!=='3d') return;
-    if(mv()) mvUser();
+    
     if(e.pointerType==='mouse' && e.button!==0) return;
     /* [2026-12-29b] 새 터치/마우스가 닿으면 진행 중인 관성을 즉시 멈춘다 */
     state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0;
@@ -9178,7 +9180,7 @@ function attachCanvas(){
     if(st.drag && st.id===e.pointerId){
       if(!st.moved){
         if(Math.hypot(e.clientX-st.dx0, e.clientY-st.dy0) < 6) return;
-        st.moved=true;
+        st.moved=true; if(mv()) mvUser();
         try{ layer.setPointerCapture(e.pointerId); }catch(err){}
       }
       var sdx=e.clientX-st.x, sdy=e.clientY-st.y; st.x=e.clientX; st.y=e.clientY;
@@ -9862,7 +9864,7 @@ function stepRoutes(dt){
     if(v.h<t.h){ v.h=Math.min(t.h, v.h+dt/1900); ch=true; } else if(v.h>t.h){ v.h=t.h; ch=true; }
   }
   if(ch) state.dirty=true;
-  var mvg=Math.abs(state.tlon-state.lon)>.05||Math.abs(state.tlat-state.lat)>.05||Math.abs(state.tdist-state.dist)>.003;
+  var mvg=Math.abs(state.tlon-state.lon)>.05||Math.abs(state.tlat-state.lat)>.05||Math.abs(state.tdist-state.bdist)>.003;
   if(mvMoving && !mvg){ mvReplace=true; state.dirty=true; }
   mvMoving=mvg;
 }
@@ -10090,7 +10092,7 @@ function mvAim(instant){
   var t=mvSolve(P), tl=t.lon; while(tl-state.lon>180) tl-=360; while(tl-state.lon<-180) tl+=360;
   state.inertia=false; state.vlon=0; state.vlat=0;
   state.tlon=tl; state.tlat=t.lat; state.tdist=t.dist; state.camTau=state.view==='auto'?620:300;
-  if(instant||state.reduce){ state.lon=tl; state.lat=t.lat; state.dist=t.dist; state.padE=null; }
+  if(instant||state.reduce){ state.lon=tl; state.lat=t.lat; state.bdist=t.dist; state.padE=null; }
   mvFrame();
   state.dirty=true; state.animUntil=nowMs()+6000;
 }
@@ -10110,7 +10112,7 @@ function mvFocus(i, instant, force){
 }
 /* 지금 보이는 시점에 카메라를 그대로 멈춘다 — 진행 중인 비행(mvAim)·관성·드래그 속도까지 즉시 0 */
 function mvHold(){
-  state.camTau=120; state.tlon=state.lon; state.tlat=state.lat; state.tdist=state.dist;
+  state.camTau=120; state.tlon=state.lon; state.tlat=state.lat; state.tdist=state.bdist;
   state.inertia=false; state.vlon=0; state.vlat=0; state.lastInT=0;
   state.dirty=true;
 }
@@ -10140,6 +10142,7 @@ var MV2API={
     pins:state.pins.map(function(p){return [p.n,p.vis,!!(p.vis&&p.el.style.display!=='none')];}),rects:state.labelRects,obs:state.obstacles,free:state.camFree}; }
 };
 
+if(window.USHELL) USHELL.dirty=function(){ state.dirty=true; state.overlayDirty=true; };
 window.EXPLORATION_GLOBE={
   /* 순차 공개가 쓰는 통로: 좌표 투영 · 화면 크기 · 핀 다시 만들기 · 렌더 쉬게 하기 */
   sg:{ states:REG_STATE, uv:uvec, reach:function(nm,o){ var r=CPU&&CPU.regions[nm], m=0; if(!r) return .4; var f=r.fill2[0], u=uvec(o[0],o[1]); for(var k=0;k<f.length;k+=2){ var q=uvec(f[k],f[k+1]); m=Math.max(m,Math.hypot(q[0]-u[0],q[1]-u[1],q[2]-u[2])); } return m||.4; }, dirty:function(){ state.dirty=true; }, proj:function(lon,lat){ var o={x:0,y:0,z:0,w:0}; shipProjSetup()(uvec(lon,lat),o); return {x:o.x,y:o.y,f:o.w>.02&&o.z>1/state.dist?1:0}; },
@@ -10155,7 +10158,7 @@ window.EXPLORATION_GLOBE={
   safe:function(){ var K=keyPoints(state.cur); return {strip:+state.tsafe.toFixed(4), up:+state.tup.toFixed(4), lowest:+lowest(K,state.tlon,state.tlat,state.tdist,state.tup).toFixed(4), top:+lowest((SCENES[state.cur].pins||[]).map(function(p){ return uvec(p.ll[0],p.ll[1]); }),state.tlon,state.tlat,state.tdist,state.tup,true).toFixed(4), points:K.length}; },
   quality:function(n){ if(n) quality(n,true); return {name:Q2.name, auto:Q2.auto, scale:Q2.scale, fps:+Q2.fps.toFixed(1), px:[canvasL.width,canvasL.height], tris:TRI2, ships:SHIPS2.length, textures:Q2.res, relief:Q2.relW, had:Q2.had, earth:Q2.k}; },
   /* tests and film: fixed time and camera, drawn at once */
-  still:function(o){ if(o.safe!=null) state.safe=state.tup=o.safe; if(o.lock!=null){ Q2.lock=o.lock; } if(o.cam){ state.lon=state.tlon=o.cam[0]; state.lat=state.tlat=o.cam[1]; state.dist=state.tdist=o.cam[2]; } if(o.stop) stopLoop(); if(o.t!=null){ state.time=o.t; state.shipBase=o.base||0; if(o.dt!=null) state.shipEt=((window.performance&&performance.now)?performance.now():0)-o.dt*1000; drawShips(o.t); render(); updateOverlay(); } return true; },
+  still:function(o){ if(o.safe!=null) state.safe=state.tup=o.safe; if(o.lock!=null){ Q2.lock=o.lock; } if(o.cam){ state.lon=state.tlon=o.cam[0]; state.lat=state.tlat=o.cam[1]; state.bdist=state.tdist=o.cam[2]; } if(o.stop) stopLoop(); if(o.t!=null){ state.time=o.t; state.shipBase=o.base||0; if(o.dt!=null) state.shipEt=((window.performance&&performance.now)?performance.now():0)-o.dt*1000; drawShips(o.t); render(); updateOverlay(); } return true; },
   routes:function(){ return SCENES.map(function(S){ return (S.arrows||[]).map(function(a){ var o=evenly(arcSamples(a.ll,.65),256), n=evenly(laneOf(SCENES.indexOf(S),S.arrows.indexOf(a)),256); function bend(r){ var m=0; for(var i=4;i<252;i++){ var u=[0,1,2].map(function(k){return r[i][k]-r[i-4][k];}), v=[0,1,2].map(function(k){return r[i+4][k]-r[i][k];}); m=Math.max(m,Math.acos(clamp((u[0]*v[0]+u[1]*v[1]+u[2]*v[2])/(Math.hypot(u[0],u[1],u[2])*Math.hypot(v[0],v[1],v[2])||1),-1,1))/RAD); } return +m.toFixed(1); } var dev=0; a.ll.forEach(function(p){ var u=uvec(p[0],p[1]), m=9; n.forEach(function(q){ m=Math.min(m,Math.acos(clamp(u[0]*q[0]+u[1]*q[1]+u[2]*q[2],-1,1))/RAD); }); dev=Math.max(dev,m); }); return [a.ll.length,+wet2(o).toFixed(3),+wet2(n).toFixed(3),bend(o),bend(n),+dev.toFixed(2)]; }); }); },
   mode:function(){ return state.mode; },
   setMode:function(m){ setMode(m, true); },
@@ -10192,7 +10195,7 @@ document.addEventListener('click', function(e){
     var m=36, ok=it.vis&&it.sx>m&&it.sx<state.W-m&&it.sy>m&&it.sy<state.H*.72; if(ok) return;
     var tl=it.ll[0]; while(tl-state.lon>180) tl-=360; while(tl-state.lon<-180) tl+=360;
     state.inertia=false; state.vlon=0; state.vlat=0; state.camTau=420; state.userCam=1; state.tlon=tl; state.tlat=clamp(it.ll[1],-60,60);
-    if(!mv()) state.tdist=Math.max(state.dist,2.2);
+    if(!mv()) state.tdist=Math.max(state.bdist,2.2);
     state.dirty=true; state.animUntil=nowMs()+5000;
   }, 80);
 }, true);
@@ -10490,7 +10493,7 @@ function setRate(v){
 var hideLastAct = Date.now(), hideBusy = false;
 function initAutoHide(){
   ['pointerdown','pointerup','mousedown','touchstart','touchend','click','keydown','wheel','scroll','input'].forEach(function(ev){
-    doc.addEventListener(ev, function(){ hideLastAct = Date.now(); }, { capture: true, passive: true });
+    doc.addEventListener(ev, function(e){ if (e && (e.isTrusted === false || e.type === 'scroll')) return; hideLastAct = Date.now(); }, { capture: true, passive: true });
   });
   doc.addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse') hideLastAct = Date.now(); }, { capture: true, passive: true });
   function strip(){ if (root.classList.contains('ux-idle3')) root.classList.remove('ux-idle3'); if (root.classList.contains('ux-idle')) root.classList.remove('ux-idle'); }
@@ -12033,10 +12036,11 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   var n = 0; (function w(){ var m = doc.getElementById('gvCapMain'); if (!m){ if (n++ < 800) setTimeout(w, 25); return; } fit(); new MutationObserver(fit).observe(m, { childList:true, characterData:true, subtree:true }); window.addEventListener('resize', function(){ setTimeout(fit, 60); }); setInterval(function(){ if (!doc.hidden) fit(); }, 500); })();
 })();
 </script>
-<script src="assets/map-fix/map-fix.js?v=10" defer></script>
+<script src="assets/map-fix/map-fix.js?v=10u" defer></script>
 <script src="assets/page-i18n.js?v=1.1"></script>
 <script src="assets/battle-ambience/battle-ambience.js?v=1.0" defer></script>
 <script src="assets/battle-ambience/ambience-ui.js?v=1.1" defer></script>
-<script src="assets/usannote-quiz-share.js?v=1.0.2" defer></script>
+<script src="assets/usannote-quiz-share.js?v=1.0.2u" defer></script>
+<script src="assets/shell/usn-shell.js?v=1.0" defer></script>
 </body>
 </html>

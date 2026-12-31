@@ -23,20 +23,9 @@ function safe(f){ try{ f(); }catch(e){ if(window.console) console.warn('[map-fix
 /* ═ ① 연출 품질 ═  지도 위에는 두지 않는다. 상단은 [▶|🧭|📖|🌐|⚙] 하나이고, 고르는 자리는 ⚙ 설정의 한 줄이다 (2026-12-31, 9편 공용)
    다른 장면·다른 지도도 USAN_FX.add({scene, get, set, words}) 한 번이면 같은 줄에 나온다 */
 var fx={list:[],el:null};
-window.USAN_FX={ add:function(o){ fx.list=fx.list.filter(function(x){ return x.scene!==o.scene; }); fx.list.push(o); fxSync(); }, sync:function(){ fxSync(); } };
+window.USAN_FX={ add:function(o){ fx.list=fx.list.filter(function(x){ return x.scene!==o.scene; }); fx.list.push(o); fxSync(); }, sync:function(){ fxSync(); }, now:function(){ return fxNow(); } };
 function fxNow(){ if(has('pv60')) return null; var c=cur(); return fx.list.filter(function(o){ return o.scene===c; })[0]||null; }
-function fxBuild(set){ var d=doc.createElement('div'); d.id='fxRow'; d.className='hyb-row col'; d.innerHTML='<span id="fxRowL"></span><div class="hyb-seg hyb-fill" role="radiogroup" aria-labelledby="fxRowL"><button type="button" role="radio" data-q="std"></button><button type="button" role="radio" data-q="full"></button></div><small hidden></small>';
-  function pick(q){ var o=fxNow(); if(o) o.set(q); fxSync(); }
-  d.addEventListener('click',function(e){ var b=e.target.closest('[data-q]'); if(b) pick(b.getAttribute('data-q')); });
-  d.addEventListener('keydown',function(e){ if(!/^Arrow/.test(e.key)) return; e.preventDefault(); e.stopPropagation(); var o=fxNow(); if(!o) return; pick(o.get()==='full'?'std':'full'); var f=$('[aria-checked="true"]',d); if(f) f.focus(); });
-  return fx.el=d; }
-function fxSync(){ var o=fxNow(), set=$('.hyb-set-b'); if(!set||(!o&&!fx.el)) return; var d=fx.el||fxBuild(set);
-  /* 감상·탐험은 '그래픽 품질' 설명 바로 아래, 학습은 설정 맨 위 */
-  var note=$('#mvSet > .mv-note',set); if(note?note.nextSibling!==d:!set.contains(d)){ if(note) note.parentNode.insertBefore(d,note.nextSibling); else set.insertBefore(d,set.firstChild); }
-  if(d.hidden!==!o) d.hidden=!o; if(!o) return;
-  var w=o.words(), q=o.get(), l=$('span',d), t=w.q||T('q'), n=$('small',d), ex=has('mv-explore'); if(l.textContent!==t) l.textContent=t;
-  $$('button',d).forEach(function(b){ var k=b.getAttribute('data-q'), on=k===q, v=on?'true':'false'; if(b.textContent!==w[k]) b.textContent=w[k]; if(b.getAttribute('aria-checked')!==v) b.setAttribute('aria-checked',v); b.tabIndex=on?0:-1; });
-  if(n.hidden!==!ex) n.hidden=!ex; if(ex&&n.textContent!==T('later')) n.textContent=T('later'); }
+function fxSync(){ var o=fxNow(); root.classList.toggle('fx-on',!!o); if(window.USHELL&&USHELL.fx) USHELL.fx(); }
 
 /* ═ ⑩ 출처 표시 ═  감상·탐험에서는 하단 재생 바와 떼어, 지도 오른쪽 끝의 [자동 카메라 ON] 바로 아래·자막 바로 위에 둔다 (2026-12-31)
    data-at="cam" = 감상·탐험 · "map" = 학습과 60초 미리보기. 전체화면은 #fsWm 이 같은 자리를 맡는다. 자리는 map-fix.css ⑩

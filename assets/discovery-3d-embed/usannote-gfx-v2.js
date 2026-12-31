@@ -307,10 +307,10 @@ function fly(S,dt,tau,o){
   var F=S.fl||(S.fl={v:[0,0,0,0,0]}),V=F.v,w=1.58/tau,e=Math.exp(-w*dt),ep=o.eps,mv=false,ch=false;
   function go(i,x,to){var d=x-to,m=(V[i]+w*d)*dt;V[i]=(V[i]-w*m)*e;return to+(d+m)*e;}
   if(F.lon!==S.lon||F.lat!==S.lat||(S.tlon===S.lon&&S.tlat===S.lat))V[0]=V[1]=0;
-  if(F.dist!==S.dist||S.tdist===S.dist)V[2]=0;
+  if(F.dist!==S.bdist||S.tdist===S.bdist)V[2]=0;
   if(Math.abs(S.tlon-S.lon)>ep||Math.abs(S.tlat-S.lat)>ep||Math.abs(V[0])+Math.abs(V[1])>ep/16){S.lon=go(0,S.lon,S.tlon);S.lat=Math.max(-85,Math.min(85,go(1,S.lat,S.tlat)));mv=true;}else V[0]=V[1]=0;
-  if(Math.abs(S.tdist-S.dist)>ep*.027||Math.abs(V[2])>ep*.0017){if(o.log&&S.dist>1&&S.tdist>1)S.dist=1+Math.exp(go(2,Math.log(S.dist-1),Math.log(S.tdist-1)));else S.dist=go(2,S.dist,S.tdist);mv=true;}else V[2]=0;
-  F.lon=S.lon;F.lat=S.lat;F.dist=S.dist;
+  if(Math.abs(S.tdist-S.bdist)>ep*.027||Math.abs(V[2])>ep*.0017){if(o.log&&S.bdist>1&&S.tdist>1)S.bdist=1+Math.exp(go(2,Math.log(S.bdist-1),Math.log(S.tdist-1)));else S.bdist=go(2,S.bdist,S.tdist);mv=true;}else V[2]=0;
+  F.lon=S.lon;F.lat=S.lat;F.dist=S.bdist;
   var p=o.pad,z=S.W+'x'+S.H;
   if(p){if(!S.padE||F.z!==z||S.reduce){V[3]=V[4]=0;S.padE={t:p.t,b:p.b};F.z=z;}
     else if(Math.abs(S.padE.t-p.t)>.2||Math.abs(S.padE.b-p.b)>.2){S.padE={t:go(3,S.padE.t,p.t),b:go(4,S.padE.b,p.b)};ch=true;}
