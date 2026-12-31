@@ -1,4 +1,4 @@
-/* 우산노트 라이브 아이콘 v1.6.1 (2026-12-31)
+/* 우산노트 라이브 아이콘 v1.7 (2026-12-31)
    비의 모양은 기존 헤더 마크 그대로(차분한 파란 0·1 아홉 줄)이고, 지붕에 닿은 숫자가 금빛으로 튕기거나 곡면을 타고 흘러내린다.
    6초마다 이음매 없이 반복.
 
@@ -6,9 +6,10 @@
      <span class="hs-stage" data-usan-logo-live> …정적 SVG 우산(64×64)… </span>   → 자동으로 비가 붙는다
      UsanLogoLive.mount(el, { view:[x,y,size], frame:false, worker:true })          → 직접 붙이기 / .destroy()
        view 는 64×64 우산 좌표에서 비를 그릴 범위. 네 번째 값에 'calm' 을 주면 우산 위에만 숫자가 하나씩 천천히 떨어진다(로딩 화면). frame:false 는 금테 없는 우산(스플래시)
-     UsanLogoLive.setTheme('war')                                                   → 금테 배지의 색을 그 카테고리 색으로 0.3초 동안 바꾼다
+     UsanLogoLive.setTheme('war')                                                   → 금테 배지·헤더 배경·푸터 배경·두 배너의 0·1 비를 그 카테고리 색으로 0.4초 동안 한꺼번에 바꾼다
        값은 assets/theme-map.json 의 카테고리 이름(war) · topic(masterworks) · 작품 파일 이름(ww2-map) 중 아무거나. 'all' 이나 모르는 값은 fallback(딥 네이비)
        색 값은 이 파일에 없다. JSON 은 setTheme 을 처음 부를 때만 읽으므로 부르지 않는 페이지는 아무것도 달라지지 않는다
+       배경과 배너의 비는 <html> 의 CSS 변수 --usn-band · --usn-rain · --usn-rain-2 로 넘기고 'usannote:theme' 이벤트로 알린다. '전체'에서는 변수를 비워 홈의 기본 모습(화면 테마의 헤더 색 · 네이비 푸터 · 다섯 색 비)으로 돌아간다
        이 파일보다 먼저 정해지면 window.USAN_LOGO_THEME = 'war' 로 적어 둔다(불러오면서 읽는다). 금테 없는 우산(스플래시·로딩)은 바뀌지 않는다
    우산은 항상 SVG 가 그린다(이 파일이 없어도 아이콘은 보인다). 여기서는 비와 반짝임만 캔버스에 그린다.
 
@@ -197,8 +198,8 @@
   }
 
   /* ───── 카테고리 색 ───── 값은 assets/theme-map.json 한 곳에서만 온다 */
-  var MAP_URL = null, FADE = .3, map = null, asked = false, want = null, theme = null;   /* theme = { key, bg, dome, on } */
-  try { MAP_URL = new URL('theme-map.json?v=4', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=4'; }
+  var MAP_URL = null, FADE = .4, map = null, asked = false, want = null, theme = null;   /* theme = { key, bg, dome, on } */
+  try { MAP_URL = new URL('theme-map.json?v=5', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=5'; }
   function lift(it) { var z = Math.min(1, Math.max(0, (now() - it.l0) / FADE)); return it.lf + (it.lt - it.lf) * z * z * (3 - 2 * z); }
   function findKey(k) {
     k = String(k || ''); var c = map.categories, n; if (c.hasOwnProperty(k)) return k;
@@ -209,9 +210,9 @@
   /* 바탕 = 카테고리 색, 우산 안쪽 = 그 색을 딥 네이비에 섞은 어두운 색(흰 선·금빛 시곗바늘이 또렷하다), 금테 안쪽에는 가는 어두운 선 */
   function skin() {
     if (D.getElementById('usanMarkCss')) return; var st = D.createElement('style'); st.id = 'usanMarkCss';
-    st.textContent = '[data-usan-mark]{background-color:var(--um-bg)!important;transition:background-color .3s ease}' +
-      '[data-usan-mark]>svg>path:first-of-type{fill:var(--um-dome);transition:fill .3s ease}' +
-      '[data-usan-mark]::after{content:"";position:absolute;inset:5.9%;border-radius:19.5%;box-shadow:inset 0 0 0 1px var(--um-line);opacity:var(--um-on);transition:opacity .3s ease;pointer-events:none}' +
+    st.textContent = '[data-usan-mark]{background-color:var(--um-bg)!important;transition:background-color .4s ease}' +
+      '[data-usan-mark]>svg>path:first-of-type{fill:var(--um-dome);transition:fill .4s ease}' +
+      '[data-usan-mark]::after{content:"";position:absolute;inset:5.9%;border-radius:19.5%;box-shadow:inset 0 0 0 1px var(--um-line);opacity:var(--um-on);transition:opacity .4s ease;pointer-events:none}' +
       '@media (prefers-reduced-motion:reduce){[data-usan-mark],[data-usan-mark]>svg>path:first-of-type,[data-usan-mark]::after{transition:none}}';
     D.head.appendChild(st);
   }
@@ -221,11 +222,18 @@
     s.setProperty('--um-bg', theme.bg); s.setProperty('--um-dome', theme.dome); s.setProperty('--um-line', theme.line); s.setProperty('--um-on', theme.on);
     it.host.setAttribute('data-usan-mark', theme.key);
   }
+  /* 헤더·푸터 배경(band)과 두 배너에 내리는 비(카테고리 색을 흰색에 섞은 파스텔 두 톤). 마크와 같은 순간에 바뀐다 */
+  function banner(k) {
+    var s = D.documentElement.style, c = k === 'all' ? null : map.categories[k], r = c ? [mixHex(c.color, '#FFFFFF', .68), mixHex(c.color, '#FFFFFF', .9)] : [];
+    [['--usn-band', c && c.band], ['--usn-rain', r[0]], ['--usn-rain-2', r[1]]].forEach(function (p) { if (p[1]) s.setProperty(p[0], p[1]); else s.removeProperty(p[0]); });
+    if (c) D.documentElement.setAttribute('data-usn-cat', k); else D.documentElement.removeAttribute('data-usn-cat');
+    try { D.dispatchEvent(new CustomEvent('usannote:theme', { detail: { key: k } })); } catch (e) {}
+  }
   function dress() {
     var k = findKey(want); if (theme && theme.key === k) return;
     var base = map.fallback, c = k === 'all' ? base : map.categories[k].color;
     theme = { key: k, bg: c, dome: mixHex(c, base, .28), line: base, on: k === 'all' ? 0 : 1 };
-    skin(); list.forEach(function (it) { wear(it); }); sync();
+    skin(); list.forEach(function (it) { wear(it); }); banner(k); sync();
   }
   function setTheme(k) {
     want = k; if (map) return dress(); if (asked) return; asked = true;
@@ -269,7 +277,7 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '1.6.1', LOOP: LOOP, STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge,
+    version: '1.7', LOOP: LOOP, STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge,
     draw: function (g, px, t, view, frame) { C.draw(g, px, t, view || [0, 0, 64], frame !== false); },
     build: C.build,
     freeze: function (t) { frozen = t; sync(); }, resume: function () { frozen = null; sync(); },
