@@ -113,6 +113,22 @@
         "zh-CN": "十字军为何近两百年不断东征？"
       }
     },
+    "islamic-golden-age-map": {
+      "titles": {
+        "ko": "이슬람 제국과 황금기",
+        "en": "Islamic Empires & Golden Age",
+        "ja": "イスラム帝国と黄金期",
+        "zh-TW": "伊斯蘭帝國與黃金時代",
+        "zh-CN": "伊斯兰帝国与黄金时代"
+      },
+      "hooks": {
+        "ko": "아랍어로 모인 지식은 어떻게 유럽에 닿았는가",
+        "en": "How Learning Gathered in Arabic Reached Europe",
+        "ja": "アラビア語に集まった知は、どうヨーロッパに届いたのか",
+        "zh-TW": "以阿拉伯語匯集的知識，如何傳到歐洲？",
+        "zh-CN": "用阿拉伯语汇集的知识，如何传到欧洲？"
+      }
+    },
     "bible-map": {
       "titles": {
         "ko": "성경의 역사",
