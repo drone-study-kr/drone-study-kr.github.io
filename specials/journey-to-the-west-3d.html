@@ -79,7 +79,7 @@ footer button{flex:none;width:44px;height:44px;border:0;background:none;display:
 @media(min-width:1600px) and (min-height:860px){#seal{font-size:25px;right:36px;top:34px;padding:9px 7px 8px}#place,#where,#when{padding-right:66px}}
 @media(max-width:760px){#seal{font-size:16px;right:18px;top:16px;padding:5px 4px}}
 </style>
-<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=8">
+<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=9">
 </head>
 <body><div id="boot" aria-hidden="true"></div><main id="stage"><canvas id="gl"></canvas><div id="labels" aria-hidden="true"></div></main>
 <header><a id="usnBack" href="./" aria-label="스페셜 목록으로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1 id="name"></h1><button id="sound" type="button" aria-pressed="false"><span></span></button><button id="voice" type="button" aria-pressed="false" hidden><span></span></button><usn-select id="lang"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-tw">繁體中文</option><option value="zh-cn">简体中文</option></usn-select></header>
@@ -4047,6 +4047,6 @@ three/build/three.module.js:
 <script>(function(){var a=document.getElementById('usnBack'),s=document.getElementById('lang'),T={"ko": "스페셜 목록으로", "en": "Back to all specials", "ja": "スペシャル一覧へ", "zh-tw": "返回特輯列表", "zh-cn": "返回特辑列表"};function u(){var l=(s&&s.value||'ko').toLowerCase();if(!T[l])l='ko';a.setAttribute('aria-label',T[l]);a.href='./?lang='+l.replace(/-(..)$/,function(m){return m.toUpperCase()})}
 if(s)s.addEventListener('change',u);a.addEventListener('pointerdown',u);a.addEventListener('focus',u);addEventListener('load',u);if(window.MutationObserver){var o=new MutationObserver(u);o.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});o.observe(document.body,{attributes:true,attributeFilter:['data-l']})}u()})();</script>
 <script src="../assets/usannote-wordbook.js?v=7" data-work="journey-to-the-west-3d"></script>
-<script src="../assets/shell/usn-shell.js?v=2.1" defer></script>
+<script src="../assets/shell/usn-shell.js?v=2.2" defer></script>
 </body>
 </html>

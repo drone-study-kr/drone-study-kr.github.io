@@ -1,14 +1,15 @@
-/* 우산노트 라이브 아이콘 v2.2 (2026-12-31)
+/* 우산노트 라이브 아이콘 v2.5 (2026-12-31)
    비 = 0·1 이 하나씩, 저마다 다른 때 · 자리 · 크기 · 빠르기로 운석처럼 꼬리를 끌며 떨어진다. 줄도 없고 되풀이되는 주기도 없다
-   우산 위: 지붕에 맞은 숫자는 금빛으로 물들며 살짝 튀고 곡면을 따라 또르륵 흘러 처마 밖으로 떨어진다(한 번에 셋까지)
+   우산 위: 지붕에 맞은 숫자는 사라지거나 옆으로 튀지 않는다. 납작하게 살짝 튄 뒤 곡면에 붙어 또르르 굴러(비탈이 가파를수록 빨라진다) 물결 끝단까지 가서, 거기서 아래로 뚝 떨어진다
    우산 옆: 바닥에 똑 떨어져 작게 튀고 납작한 물결을 남긴다.   우산 밑: 비가 오지 않는다
    펴질 때 둘레로 퍼지는 고리 · 점 무리 · 번지는 빛은 그리지 않는다
 
-   처음 한 번 (헤더 · 푸터가 같은 코드, 합쳐 2.6초)
+   처음 한 번 (헤더 · 푸터가 같은 코드, 합쳐 2.8초)
      빈 하늘 → 접힌 우산 둘레로 비가 조금씩 떨어짐(0.95초) → 0.35초 올라옴 → easeOutBack 으로 활짝, 둘레와 밑에 있던 비를 옆으로 털어 내고 좌우로 한 번 턺
+     → 9시에 있던 분침이 딱 · 딱 · 딱 세 번 움직여 12시에 멈춤
      마크가 화면에 처음 들어올 때 한 번만 재생한다(IntersectionObserver). 홈 첫 화면(#usanSplash)이 덮고 있으면 걷히기 시작할 때까지 접힌 채 기다린다
      크기를 늘리지 않고 path 의 점을 옮기므로 선 굵기(3.2)와 꼭지 정점(돌출 0px)은 모든 프레임에서 같다
-     그 뒤로는 setTheme 으로 색이 바뀔 때마다(홈의 탭) 보이는 마크가 0.26초 동안 접혔다가 바로 다시 펴지며 비를 털어 낸다. 접히는 중에 또 누르면 색만 바뀌고 이어서 한 번만 펴진다
+     펴는 것은 이때 한 번뿐이다. 그 뒤로는 다시 접지 않는다. setTheme(홈의 탭)은 색만 바꾼다
      prefers-reduced-motion: reduce 이면 처음부터 펴진 우산. 끄려면 data-usan-logo-live='{"intro":false}'
 
    쓰는 법
@@ -36,8 +37,9 @@
     var PI = Math.PI, FONT = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace', RAIN = [143, 215, 255], GOLD = [244, 201, 93], GOLD2 = [255, 234, 168];
     var CX = 32, CY = 38, OUT = 19.6, TOP = 15.6;          /* 지붕은 반지름 18 의 반원 + 선 두께 절반 1.6, 꼭지 끝 = 17.2 - 1.6 */
     var RG = 2.35, MID = .36;                              /* 숫자의 반지름 · 글자 크기에 곱하면 가운데에서 밑줄까지 */
+    var G = 88;                                            /* 비탈을 구르는 중력(끝단까지 1초 안팎) */
     var TAIL = .42;                                        /* 꼬리 = 지나온 0.42초의 길. 빠를수록 길고, 지붕에서는 곡면을 따라 휜다 */
-    var ROLL = 3, STILL = 29.6;                            /* 한 번에 구르는 숫자는 셋까지 · 정지 화면의 시각 */
+    var STILL = 9.7;                            /* 정지 화면의 시각 */
     function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
     function blend(a, b, k) { return k ? [0, 1, 2].map(function (z) { return Math.round(a[z] + (b[z] - a[z]) * k); }) : a; }
     function ink(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + clamp(a, 0, 1).toFixed(3) + ')'; }
@@ -57,46 +59,70 @@
       return [d + 'zM32 ' + (20 + dy).toFixed(3) + 'v-2.8', 'M32 ' + (45 - 7 * k + dy).toFixed(3) + 'V' + (49 + dy).toFixed(3) + 'a4.5 4.5 0 0 1-9 0'];
     }
 
-    /* ───── 우산의 움직임 ───── { k: 펴진 정도, dy: 위아래, hand: 시곗바늘 크기, rot: 기울기(도), tau: 펴지기 시작한 뒤의 초(접혀 있으면 음수) }. 다 끝나면 null */
-    var WET = .95, RISE = .35, POP = .5, FOLD = .26, DONE = 1.3;      /* 접힌 채 비를 맞는 시간 · 올라오는 시간 · 펴지는 시간 · 접히는 시간 · 펴지기 시작해 끝날 때까지 */
+    /* ───── 우산의 움직임 ───── { k: 펴진 정도, dy: 위아래, hand: 시곗바늘 크기, min: 분침의 각도(도, 0 = 12시), rot: 기울기(도), tau: 펴지기 시작한 뒤의 초(접혀 있으면 음수) }. 다 끝나면 null */
+    var WET = .95, RISE = .35, POP = .5, HOP = .17, DONE = 1.45;      /* 접힌 채 비를 맞는 시간 · 올라오는 시간 · 펴지는 시간 · 지붕에 앉는 시간 · 펴지기 시작해 끝날 때까지 */
     function back(z) { z = clamp(z, 0, 1) - 1; return 1 + 2.70158 * z * z * z + 1.70158 * z * z; }
+    /* 분침: 9시 → 10시 → 11시 → 12시. 한 칸마다 살짝 지나쳤다가 멎는다 */
+    var TICK = [.56, .84, 1.12];
+    function minute(tau) { for (var a = -90, i = 0; i < 3; i++) if (tau > TICK[i]) a += 30 * back((tau - TICK[i]) / .16); return a; }
     function opening(tau) {
       if (tau >= DONE) return null; var k = back(tau / POP), s = clamp((tau - .22) / .85, 0, 1);
-      return { k: k, dy: -3 * (1 - k), hand: back((tau - .14) / .36), rot: 6 * Math.sin(2 * PI * (tau - .22) / .34) * Math.pow(1 - s, 1.6) * (s > 0 ? 1 : 0), tau: tau };      /* 펴자마자 좌우로 털기 */
+      return { k: k, dy: -3 * (1 - k), hand: back((tau - .14) / .36), min: minute(tau), rot: 6 * Math.sin(2 * PI * (tau - .22) / .34) * Math.pow(1 - s, 1.6) * (s > 0 ? 1 : 0), tau: tau };      /* 펴자마자 좌우로 털기 */
     }
-    function first(u) { if (u >= WET + RISE) return opening(u - WET - RISE); var r = 1 - clamp((u - WET) / RISE, 0, 1); return { k: 0, dy: 4 - 7 * (1 - r * r * r), hand: 0, rot: 0, tau: -1 }; }
-    function refold(u, f) {
-      if (u >= FOLD) return opening(u - FOLD); var z = clamp(u / FOLD, 0, 1); z = z * z * (3 - 2 * z);
-      return { k: f.k * (1 - z), dy: f.dy + (-3 - f.dy) * z, hand: Math.max(0, f.hand * (1 - 1.5 * z)), rot: f.rot * (1 - z), tau: -1 };
-    }
+    function first(u) { if (u >= WET + RISE) return opening(u - WET - RISE); var r = 1 - clamp((u - WET) / RISE, 0, 1); return { k: 0, dy: 4 - 7 * (1 - r * r * r), hand: 0, min: -90, rot: 0, tau: -1 }; }
 
     /* ───── 비 ───── 숫자마다 태어나는 때 · 자리 · 크기 · 빠르기가 다르다. 줄도 주기도 없다
-         fall  꼬리를 끌며 떨어진다 → 지붕에 닿으면 roll 또는 melt, 바닥에 닿으면 land
-         roll  금빛으로 물들며 살짝 튀고 곡면을 따라 또르륵 → 처마 밖 → 바닥
+         fall  꼬리를 끌며 떨어진다 → 지붕에 닿으면 slide, 바닥에 닿으면 land
+         slide 지붕 바깥선 위에 붙어 구른다. th = 꼭대기에서 잰 각도(0 ~ 90도), om = 각속도. 가속 = 중력 × sin(th). 끝단(90도)에서 drip
+         drip  끝단에서 아래로 뚝. 바깥으로는 아주 조금만 밀린다 → 바닥의 물결
          sweep 우산이 펴질 때 그 밑에 있던 숫자가 옆으로 밀려 금테 밖으로 나간다
          toss  지붕 둘레에서 털려 나간 숫자. 바깥으로 날아가고, 덜 날아간 것은 우산 옆 바닥에 떨어진다
          land  바닥에 '똑': 작게 한 번 튀고 납작한 물결을 남기며 사라진다 */
     function World(seed, open) {
-      var t = 0, next = .02, drops = [], rips = [], ph = open ? null : { f: first, t0: 0 }, pose = ph && first(0), shaken = !ph, lastX = 0;
+      var t = 0, next = .02, drops = [], rips = [], busy = !open, pose = busy ? first(0) : null, shaken = !busy, lastX = 0, made = 0;
       function rnd() { seed = (seed + 0x6D2B79F5) | 0; var a = Math.imul(seed ^ seed >>> 15, 1 | seed); a = a + Math.imul(a ^ a >>> 7, 61 | a) ^ a; return ((a ^ a >>> 14) >>> 0) / 4294967296; }
       function R(a, b) { return a + (b - a) * rnd(); }
-      function spawn() {
-        var x, i, z = rnd(), v = 27 + 13 * z, early = !shaken && t < WET + RISE, side = rnd() < (early ? .22 : .3), ahead;
-        for (i = 0; i < 6; i++) {
-          x = side ? CX + (rnd() < .5 ? -1 : 1) * R(23.4, 25.4) : CX + R(-19, 19);
-          if (!shaken && Math.abs(x - CX) < 6) x += x < CX ? -7 : 7;                                      /* 접힌 우산 뒤에 숨지 않게 */
-          if (Math.abs(x - lastX) > 7 && !drops.some(function (d) { return Math.abs(d.x - x) < 5 && d.y < 16; })) break;
-        }
-        if (early) v = 42 + 14 * z;                                                                        /* 처음 비는 펴지기 전에 우산 옆과 밑까지 내려온다 */
-        ahead = drops.filter(function (d) { return d.m === 'fall' && Math.abs(d.x - x) < 5; });              /* 같은 길의 앞 숫자를 앞지르거나 바짝 붙지 않는다 */
-        if (ahead.some(function (d) { return d.y < 17; })) return; ahead.forEach(function (d) { v = Math.min(v, d.vy); });
-        if (Math.abs(x - CX) > 22 && drops.some(function (d) { return d.m === 'roll' && (d.x - CX) * (x - CX) > 0 && d.y < 36; })) return;
-        lastX = x; drops.push({ x: x, y: early ? 1 : -3, vx: 0, vy: v, fs: 5.3 + 1.5 * z, al: .66 + .34 * z, ch: rnd() < .5 ? '0' : '1', m: 'fall', gold: 0, rot: 0, w: 0, a: 1, n: 0, age: 0, h: [] });
+      /* 지붕으로 가는(또는 구르는) 숫자가 T초 뒤에 있을 각도. 왼쪽은 음수, 이미 끝단을 떠났으면 null */
+      function later(o, T) {
+        var side, th, om, r = OUT + 2.3, wait = 0, u;
+        if (o.m === 'slide') { side = o.side; th = o.th; om = o.om; } else if (o.m === 'fall' && Math.abs(o.x - CX) < 22) { side = o.x < CX ? -1 : 1; th = Math.max(.18, Math.asin(Math.min(1, Math.abs(o.x - CX) / r))); om = .4; wait = (roof(o.x) - o.y) / o.vy; } else return null;
+        for (u = wait + .08; u < T; u += .04) { om += (G / r * Math.sin(th) - .9 * om) * .04; th += om * .04; if (th > PI / 2) return null; }
+        return side * th;
       }
-      /* 우산 옆은 숫자 한 개 폭이다. 그 길이 비어 있을 때만 굴러 내려온다(아니면 지붕에서 스러진다) */
-      function clear(s) {
-        var n = 0, busy = drops.some(function (o) { var here = (o.x - CX) * s > 0; if (o.m === 'roll') { n++; return here && o.y < 40; } return here && o.m === 'fall' && Math.abs(o.x - CX) > 22 && o.y < 20; });
-        return !busy && n < ROLL;
+      function room(x, v, y) {      /* 도착할 자리와 그 조금 뒤까지 비어 있는가 */
+        var T = (roof(x) - y) / v, me = { m: 'fall', x: x, y: y, vy: v };
+        return drops.every(function (o) { return [T, T + .25, T + .5].every(function (u) { var a = later(o, u), b = later(me, u); return a === null || b === null || Math.abs(a - b) * 22 > 9; }); });
+      }
+      function spawn() {
+        var x, i, z = rnd(), v = 27 + 13 * z, early = !shaken && t < WET + RISE, side = rnd() < (early ? .22 : .3);
+        if (early) v = 42 + 14 * z;                                                                        /* 처음 비는 펴지기 전에 우산 옆과 밑까지 내려온다 */
+        for (i = 0; i < 10; i++) {
+          x = side ? CX + (rnd() < .5 ? -1 : 1) * R(24.9, 25.5) : CX + R(-19, 19);
+          if (!shaken && Math.abs(x - CX) < 6) x += x < CX ? -7 : 7;                                      /* 접힌 우산 뒤에 숨지 않게 */
+          if (Math.abs(x - lastX) > (side ? 0 : 5) && !drops.some(function (d) { return Math.abs(d.x - x) < 5 && d.y < 17; }) && (side || early || room(x, v, -3))) break;
+        }
+        if (i === 10) return;                                                                               /* 빈자리가 없으면 이번에는 거른다 */
+        drops.forEach(function (d) { if (d.m === 'fall' && Math.abs(d.x - x) < 5) v = Math.min(v, d.vy); });      /* 같은 길의 앞 숫자를 앞지르지 않는다 */
+        lastX = x; drops.push({ id: ++made, x: x, y: early ? 1 : -3, vx: 0, vy: v, fs: 5.3 + 1.5 * z, al: .66 + .34 * z, ch: rnd() < .5 ? '0' : '1', m: 'fall', gold: 0, rot: 0, w: 0, a: 1, n: 0, age: 0, h: [] });
+      }
+      function arc(d) { return OUT * Math.max(1, pose ? pose.k : 1) + d.fs * MID + .15; }                  /* 숫자 가운데가 지나는 원의 반지름: 지붕 선에 딱 붙는다 */
+      function sit(d) {      /* 닿은 자리의 왼쪽 · 오른쪽 비탈을 고르고 곡면에 앉힌다. 꼭지 위에 떨어진 것은 꼭지 옆으로 내려앉는다 */
+        var r = arc(d); d.side = d.x < CX - .3 ? -1 : d.x > CX + .3 ? 1 : rnd() < .5 ? -1 : 1;
+        d.th = Math.max(Math.asin(clamp(Math.abs(d.x - CX) / r, 0, 1)), (3.7 + d.fs * .1) / r); d.x0 = d.x; d.y0 = d.y; d.om = R(.3, .5); d.m = 'slide'; d.age = 0; d.w = 0; d.rot = 0;
+      }
+      /* 비탈을 구르기. 앞 숫자를 앞지르지 않고, 겹치면 앞은 밀고 뒤는 기다린다 */
+      function slide(d, h) {
+        var r = arc(d), z = Math.min(1, d.age / HOP), lead = 9, push = 0;
+        drops.forEach(function (o) { if (o === d || o.m !== 'slide' || o.side !== d.side) return; var gap = (o.th - d.th) * r; if (gap > 0 || (gap === 0 && drops.indexOf(o) < drops.indexOf(d))) lead = Math.min(lead, gap); else push = Math.max(push, 5.4 + gap); });
+        d.om += (G / r * Math.sin(d.th) - .9 * d.om) * h * z;
+        if (lead < 5.4) d.om = Math.min(d.om, .12 + lead * .06);
+        d.th += (d.om + Math.max(0, push) * .35) * h * (.25 + .75 * z);
+        var e = 1.5 * Math.sin(PI * z), q = z * z * (3 - 2 * z), x = CX + d.side * Math.sin(d.th) * (r + e), y = CY - Math.cos(d.th) * (r + e);
+        d.x = d.x0 + (x - d.x0) * q; d.y = d.y0 + (y - d.y0) * q - e * (1 - q);                              /* 아주 작게 한 번 튀며 자리를 잡는다 */
+        d.flat = z < 1 ? .34 * Math.max(0, 1 - z * 2.6) + .14 * Math.max(0, 1 - Math.abs(z - 1) * 5) : 0;    /* 닿을 때 납작해졌다 돌아온다 */
+        d.rot = d.side * (d.th * q + .16 * Math.sin(d.th * r * .75) * z);                                  /* 비탈에 맞춰 기울고, 구르며 살짝 흔들린다 */
+        d.gold = Math.min(1, d.gold + h / .14);
+        if (d.th >= PI / 2) { d.m = 'drip'; d.age = 0; d.x = CX + d.side * r; d.y = CY; d.vy = Math.min(16, d.om * r * .5); d.vx = d.side * R(.6, 1.6); d.w = -d.side * 2.2; d.flat = 0; }
       }
       function dry() { return !pose || pose.tau > .2; }                                                    /* 지붕이 비를 막고 있다 */
       function toss(d) {
@@ -104,8 +130,8 @@
         if (d.y > 29) { d.m = 'sweep'; d.x0 = d.x; d.x1 = CX + s * R(32, 38); d.y0 = d.y; d.up = R(1, 5); }
         else { d.m = 'toss'; d.vx = s * R(24, 44); d.vy = -R(9, 19); d.n = 1; }
       }
-      function land(d) { d.m = 'land'; d.age = 0; d.y = floor(d.x) - d.fs * MID; d.vy = -R(11, 15); d.vx = (d.x < CX ? 1 : -1) * R(-1.5, 1.5); d.w *= .3; rips.push({ x: d.x, y: floor(d.x), t: 0, gold: d.gold, al: d.al }); }
-      function fly(d, h) {                                                                                 /* 구르거나 털려 나가는 숫자: 중력 62, 지붕과 꼭지에 부딪힌다 */
+      function land(d) { var drip = d.m === 'drip'; d.m = 'land'; d.age = 0; d.y = floor(d.x) - d.fs * MID; d.vy = drip ? -5 : -R(11, 15); d.quick = drip ? .16 : 0; d.vx = (d.x < CX ? 1 : -1) * R(-1.5, 1.5); d.w *= .3; rips.push({ x: d.x, y: floor(d.x), t: 0, gold: d.gold, al: d.al }); }
+      function fly(d, h) {                                                                                 /* 털려 나가는 숫자: 중력 62, 지붕과 꼭지에 부딪힌다 */
         var k = pose ? pose.k : 1, s = d.side, C = [[CX, CY, OUT * k + RG], [CX, TOP + 1.6, 1.6 + RG]], q, dx, dy, r;
         if (k > .35) for (q = 0; q < 2; q++) {
           dx = d.x - C[q][0]; dy = d.y - C[q][1]; r = Math.sqrt(dx * dx + dy * dy) || 1; if (r > C[q][2] + .02 || (q === 0 && dy > 0)) continue;
@@ -114,38 +140,35 @@
           d.n++; vt = vt * .985 + .35; d.vx = tx * vt - nx * vn * e; d.vy = ty * vt - ny * vn * e;
         }
         var lim = OUT + 1.7; if (k > .9 && d.y > CY - 1 && Math.abs(d.x - CX) < lim) { d.x = CX + s * lim; if (d.vx * s < 0) d.vx = 0; }
-        if (d.m === 'roll' && Math.abs(d.x - CX) > 25.2) { d.x = CX + (d.x < CX ? -25.2 : 25.2); d.vx *= .2; }
         d.vy = Math.min(d.vy + 62 * h, 46); d.x += d.vx * h; d.y += d.vy * h;
       }
       function step(h) {
-        var i, d, z; t += h; if (ph) { pose = ph.f(t - ph.t0, ph.from); if (!pose) ph = null; }
-        if (t >= next) { spawn(); next = t + (shaken ? R(.06, .34) : R(.07, .17)); }                          /* 고르지 않은 간격 */
+        var i, d, z; t += h; if (busy) { pose = first(t); busy = !!pose; }
+        if (t >= next) { spawn(); next = t + (shaken ? R(.05, .29) : R(.05, .12)); }                          /* 고르지 않은 간격 */
         if (!shaken && (!pose || pose.tau > .04)) { shaken = true; drops.forEach(function (d) { if (Math.abs(d.x - CX) < 22 && d.y > 7) toss(d); }); }      /* 활짝: 둘레의 비를 모두 털어 낸다 */
         for (i = drops.length - 1; i >= 0; i--) {
-          d = drops[i]; d.age += h; d.rot += d.w * h;
+          d = drops[i]; d.age += h; if (d.m !== 'slide' && d.m !== 'drip') d.rot += d.w * h;
           if (d.m === 'fall') {
             d.y += d.vy * h;
             if (shaken && d.y >= roof(d.x)) {
               if (!dry()) toss(d);
-              else { d.y = roof(d.x); d.age = 0; d.side = d.x < CX - .3 ? -1 : d.x > CX + .3 ? 1 : rnd() < .5 ? -1 : 1; if (Math.abs(d.x - CX) < .1) d.x += d.side * .4;
-                if (clear(d.side)) { d.m = 'roll'; d.vy = 26; } else d.m = 'melt'; }
+              else { d.y = roof(d.x); sit(d); }
             } else if (d.y >= floor(d.x) - d.fs * MID) land(d);
           } else if (d.m === 'sweep') {
             z = Math.min(1, d.age / .3); d.x = d.x0 + (d.x1 - d.x0) * (1 - Math.pow(1 - z, 3)); d.y = d.y0 - d.up * Math.sin(z * PI / 2);
             if (z >= 1) { drops.splice(i, 1); continue; }
-          } else if (d.m === 'melt') { d.a = 1 - d.age / .14; if (d.a <= 0) { drops.splice(i, 1); continue; } }
-          else if (d.m === 'land') { d.vy += 62 * h; d.x += d.vx * h; d.y = Math.min(d.y + d.vy * h, floor(d.x) - d.fs * MID); d.a = clamp((.4 - d.age) / .26, 0, 1); if (d.a <= 0) { drops.splice(i, 1); continue; } }
-          else { if (d.m === 'roll') d.gold = Math.min(1, d.gold + h / .1); fly(d, h); if (Math.abs(d.x - CX) > 32) { drops.splice(i, 1); continue; } if (d.y >= floor(d.x) - d.fs * MID) land(d); }
-          d.h.push([d.x, d.y, t]); while (d.h[0][2] < t - TAIL) d.h.shift();
+          } else if (d.m === 'slide') slide(d, h);
+          else if (d.m === 'drip') { d.vy = Math.min(d.vy + 95 * h, 58); d.vx *= 1 - 1.5 * h; d.x += d.vx * h; d.y += d.vy * h; d.rot += d.w * h; if (d.y >= floor(d.x) - d.fs * MID) land(d); }
+          else if (d.m === 'land') { d.vy += 62 * h; d.x += d.vx * h; d.y = Math.min(d.y + d.vy * h, floor(d.x) - d.fs * MID); d.a = clamp((.4 - d.quick - d.age) / .24, 0, 1); if (d.a <= 0) { drops.splice(i, 1); continue; } }
+          else { fly(d, h); if (Math.abs(d.x - CX) > 32) { drops.splice(i, 1); continue; } if (d.y >= floor(d.x) - d.fs * MID) land(d); }
+          var on = d.m === 'slide' && d.age > HOP; if (on || d.m !== 'slide') d.h.push(on ? [CX + d.side * Math.sin(d.th) * (arc(d) - d.fs * .2), CY - Math.cos(d.th) * (arc(d) - d.fs * .2), t, 1] : [d.x, d.y, t, 0]); while (d.h.length && d.h[0][2] < t - TAIL) d.h.shift();
         }
         for (i = rips.length - 1; i >= 0; i--) if ((rips[i].t += h) > .55) rips.splice(i, 1);
       }
       this.run = function (dt) { for (dt = Math.min(dt, 60); dt > 1e-6; dt -= 1 / 60) step(Math.min(dt, 1 / 60)); return this; };
       this.pose = function () { return pose; };
-      this.busy = function () { return !!ph; };
-      /* 접었다가 다시 편다. 이미 접히는 중이면 그대로 둔다 */
-      this.flap = function () { if (ph && ph.f === refold && t - ph.t0 < FOLD) return; ph = { f: refold, t0: t, from: pose || { k: 1, dy: 0, hand: 1, rot: 0 } }; shaken = false; };
-      this.list = function () { return drops.map(function (d) { return { m: d.m, x: d.x, y: d.y, ch: d.ch }; }); };
+      this.busy = function () { return busy; };
+      this.list = function () { return drops.map(function (d) { return { m: d.m, x: d.x, y: d.y, ch: d.ch, fs: d.fs, th: d.th, id: d.id }; }); };
       this.draw = function (g, px, tone) { paint(g, px, tone, pose, drops, rips, t); };
     }
 
@@ -162,11 +185,11 @@
         d = drops[i]; c = blend(rain, gold, d.gold); a = d.al * d.a * (d.gold ? 1 - .12 * d.gold : 1);
         /* 꼬리: 머리 쪽은 굵고 밝고, 끝으로 갈수록 가늘고 옅다 */
         for (j = d.h.length - 1; j > 0; j -= 2) {
-          p = d.h[j]; q = d.h[Math.max(0, j - 2)]; z = (t - p[2]) / (d.m === 'sweep' ? .13 : TAIL); if (z >= 1) break; g.strokeStyle = ink(c, .62 * a * Math.pow(1 - z, 1.5)); g.lineWidth = d.fs * ((.36 - .12 * d.gold) * (1 - z) + .04);
+          p = d.h[j]; q = d.h[Math.max(0, j - 2)]; z = (t - p[2]) / (d.m === 'sweep' ? .13 : TAIL); if (z >= 1) break; g.strokeStyle = ink(c, .62 * a * Math.pow(1 - z, 1.5)); g.lineWidth = d.fs * ((p[3] ? .17 : .36 - .12 * d.gold) * (1 - z) + .04);
           g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke();
         }
         g.font = (d.gold > .5 ? '600 ' : '800 ') + (d.fs - .5 * d.gold).toFixed(2) + 'px ' + FONT; g.fillStyle = ink(c, a);
-        if (d.rot) { g.save(); g.translate(d.x, d.y); g.rotate(d.rot); g.fillText(d.ch, 0, d.fs * MID); g.restore(); } else g.fillText(d.ch, d.x, d.y + d.fs * MID);
+        if (d.rot || d.flat) { g.save(); g.translate(d.x, d.y); g.rotate(d.rot); if (d.flat) g.scale(1 + d.flat * .8, 1 - d.flat); g.fillText(d.ch, 0, d.fs * MID); g.restore(); } else g.fillText(d.ch, d.x, d.y + d.fs * MID);
       }
       if (o) {      /* 지금 우산이 차지한 자리를 지운다. 우산은 SVG 가 그린다 */
         var s = shape(o.k, o.dy), dome = new Path2D(s[0]); g.translate(CX, 44); g.rotate(o.rot * PI / 180); g.translate(-CX, -44);
@@ -211,8 +234,6 @@
     if (it.wait) { if (!it.met || !live() || covered()) return; it.wait = false; it.last = t; }
     if (live()) it.world.run(Math.min(.1, Math.max(0, t - it.last))); it.last = t;
   }
-  /* 색이 바뀔 때: 보이는 마크를 접었다가 다시 편다. 처음 펴지기를 기다리는 마크와 화면 밖의 마크는 그대로 둔다 */
-  function flap(it) { if (it.parts && it.seen && !it.wait && live() && !covered()) it.world.flap(); }
   /* SVG 우산의 점을 옮긴다. o 가 null 이면 원래 도형으로 되돌린다 */
   function pose(it, o) {
     var p = it.parts, d, r; if (!p || (!o && !it.posed)) return; it.posed = !!o;
@@ -220,12 +241,12 @@
     r = o && o.rot ? 'rotate(' + o.rot.toFixed(2) + ' 32 44)' : ''; [p.dome, p.stem].forEach(function (e) { if (r) e.setAttribute('transform', r); else e.removeAttribute('transform'); });
     p.hands.forEach(function (h) {
       if (!o) { h.removeAttribute('transform'); h.style.opacity = ''; return; }
-      h.setAttribute('transform', r + 'translate(32 ' + (29.5 + o.dy).toFixed(3) + ') scale(' + Math.max(0, o.hand).toFixed(3) + ') translate(-32 -29.5)'); h.style.opacity = Math.min(1, Math.max(0, o.hand * 1.6)).toFixed(2);
+      h.setAttribute('transform', r + 'translate(32 ' + (29.5 + o.dy).toFixed(3) + ') scale(' + Math.max(0, o.hand).toFixed(3) + ') ' + (h === p.minute ? 'rotate(' + o.min.toFixed(2) + ') ' : '') + 'translate(-32 -29.5)'); h.style.opacity = Math.min(1, Math.max(0, o.hand * 1.6)).toFixed(2);
     });
   }
   function anatomy(host) {
     var p = host.querySelectorAll('svg > path'), c = host.querySelector('svg > circle'); if (p.length !== 4 || !c) return null;
-    return { dome: p[0], stem: p[1], hands: [c, p[2], p[3]], d: [p[0].getAttribute('d'), p[1].getAttribute('d')] };
+    return { dome: p[0], stem: p[1], hands: [c, p[2], p[3]], minute: p[2], d: [p[0].getAttribute('d'), p[1].getAttribute('d')] };
   }
   function paint(it, t) {
     var w = it.world; if (reduced) { it.wait = false; if (w.pose()) w = it.world = new C.World(1, true); w = still(C.STILL, true); } else if (frozen !== null) w = still(frozen, !it.parts); else advance(it, t);
@@ -294,12 +315,12 @@
     try { D.dispatchEvent(new CustomEvent('usannote:theme', { detail: { key: k } })); } catch (e) {}
   }
   function dress() {
-    var k = findKey(want), again = !!theme; if (theme && theme.key === k) return;
+    var k = findKey(want); if (theme && theme.key === k) return;
     var base = map.fallback, c = k === 'all' ? base : map.categories[k].color;
     theme = { key: k, bg: c, dome: mixHex(c, base, .6), line: base, on: k === 'all' ? 0 : 1 };
     /* 비: '전체'는 원래 하늘색, 카테고리는 theme-map.json 의 color 를 밝힌 파스텔(그 색 바탕 위에서도 또렷하게) */
     theme.tone = { rain: k === 'all' ? C.RAIN : rgb(mixHex(c, '#FFFFFF', .16)), k: theme.on };
-    skin(); list.forEach(function (it) { wear(it); if (again) flap(it); }); banner(k); sync();
+    skin(); list.forEach(function (it) { wear(it); }); banner(k); sync();
   }
   function setTheme(k) {
     want = k; if (map) return dress(); if (asked) return; asked = true;
@@ -337,7 +358,7 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '2.2', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge, World: C.World, shape: C.shape,
+    version: '2.5', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge, World: C.World, shape: C.shape,
     /* 검사용: freeze(초) = 펴기 시작한 지 그만큼 지난 그림(같은 값이면 늘 같다) · replay() = 처음부터 다시 */
     freeze: function (t) { frozen = t; sync(); }, resume: function () { frozen = null; sync(); },
     replay: function () { if (!reduced) list.forEach(function (it) { if (it.parts) { it.world = new C.World(Math.random() * 1e9 | 0); it.wait = true; } }); sync(); },
