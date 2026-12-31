@@ -52,10 +52,10 @@ var CSS=[
 '.usn-cube>button::before{content:"";position:absolute;inset:0 -7px 0 0}.usn-cube>button:nth-child(odd)::before{inset:0 0 0 -7px}.usn-cube>button:nth-child(1)::before{inset:-7px 0 0 -7px}.usn-cube>button:nth-child(2)::before{inset:-7px -7px 0 0}.usn-cube>button:nth-last-child(2)::before{bottom:-7px}.usn-cube>button:nth-last-child(1)::before{bottom:-7px}',
 '.usn-cube>button:nth-child(1){border-radius:11px 0 0 0}.usn-cube>button:nth-child(2){border-radius:0 11px 0 0}.usn-cube>button:nth-last-child(2){border-radius:0 0 0 11px}.usn-cube>button:nth-last-child(1){border-radius:0 0 11px 0}',
 '.usn-gear button:focus-visible{outline:2px solid var(--gear-ink);outline-offset:-3px}.usn-gear .usn-gear-b:focus-visible{outline-offset:2px}',
-/* 상자에서 여는 판 */
-'.usn-sheet{transform-origin:top right;scale:1;transition:opacity .28s ease,scale var(--gear-ms,'+MS+'ms) cubic-bezier(.22,1,.36,1),visibility 0s}.usn-sheet[hidden]{display:block;opacity:0;visibility:hidden;pointer-events:none;scale:.94;transition:opacity .24s ease,scale '+MS+'ms cubic-bezier(.22,1,.36,1),visibility 0s .24s}',
+/* 상자에서 여는 판. 다 옅어지면 display:none 이 된다. allow-discrete 를 모르는 브라우저에서는 바로 열리고 닫힌다 */
+'.usn-sheet{transform-origin:top right;transition:opacity .28s ease,scale '+MS+'ms cubic-bezier(.22,1,.36,1),display .28s allow-discrete}@starting-style{.usn-sheet{opacity:0;scale:.94}}.usn-sheet[hidden]{display:none;opacity:0;scale:.94;pointer-events:none}',
 /* 동작 줄이기: 크기는 그대로 두고 옅어지고 짙어지기만 한다 */
-'@media(prefers-reduced-motion:reduce){.usn-gear .usn-gear-p,.usn-gear.is-open .usn-gear-p{transform:none;border-radius:12px;transition:opacity .3s ease,visibility 0s}.usn-gear:not(.is-open) .usn-gear-p{transition:opacity .3s ease,visibility 0s .3s}.usn-gear .usn-gear-c,.usn-gear.is-open .usn-gear-c{opacity:1;transition:none}.usn-gear .usn-gear-b{transition:opacity .3s ease,visibility 0s}.usn-gear.is-open .usn-gear-b{transition:opacity .3s ease,visibility 0s .3s}.usn-sheet,.usn-sheet[hidden]{scale:1}}'
+'@media(prefers-reduced-motion:reduce){.usn-gear .usn-gear-p,.usn-gear.is-open .usn-gear-p{transform:none;border-radius:12px;transition:opacity .3s ease,visibility 0s}.usn-gear:not(.is-open) .usn-gear-p{transition:opacity .3s ease,visibility 0s .3s}.usn-gear .usn-gear-c,.usn-gear.is-open .usn-gear-c{opacity:1;transition:none}.usn-gear .usn-gear-b{transition:opacity .3s ease,visibility 0s}.usn-gear.is-open .usn-gear-b{transition:opacity .3s ease,visibility 0s .3s}.usn-sheet,.usn-sheet[hidden]{scale:1}@starting-style{.usn-sheet{scale:1}}}'
 ].join('\n');
 function mk(t,c){ var e=d.createElement(t); e.className=c; return e; }
 function setup(){
