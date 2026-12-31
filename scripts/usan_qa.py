@@ -46,7 +46,6 @@ EXEMPT = [
     ('E02', 'cosmic-zoom', '384×192', '달 표면 그림. 화면에서 수십 픽셀 이하라 큰 그림으로 바꿔도 차이가 없다'),
 ]
 NO_PLAY = {'museum/world-architecture-3d.html'}     # 재생이 없는 전시형 작품(설계상)
-NO_BOX = {'specials/stardust-3d.html'}              # 화면을 통째로 90도 돌리는 편이라 2×2 배치를 아직 맞추지 않았다
 SPEC_WORK = 'museum/100-inventions-3d.html'          # --spec 이 S11 를 재는 대표 작품. 전편은 전체 검사가 본다
 CATS = ['링크', '실행', '넘침', '깜빡임', '화질', 'UX', '규격', '자막', '음성']
 
@@ -76,17 +75,18 @@ SPEC = {
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
     'M03': ('유적은 실제 위치에 작게(건물 60px·배 84px 안)', r'^M03'),
     'M04': ('유적은 화면에 들어온 뒤 2초 안에 완공', r'^M04'),
-    'S01': ('위쪽 조작: 접힌 ⚙ → 홈 2×2 · 지도 캡슐 한 줄(가로·세로 단추 0개) · 명작관과 스페셜 4×2', r'^우측 상단|^S01'),
+    'S01': ('위쪽 조작: 접힌 ⚙ → 홈 2×2 · 지도와 명작관·스페셜은 4×2 칸과 보조 옵션 줄이 있는 패널', r'^우측 상단|^S01'),
     'S02': ('usannote.com 서명 보임', r'usannote\.com 워터마크'),
     'S03': ('네이티브 select 0개', r'^S03'),
     'S04': ('브라우저 기계음(speechSynthesis) 0회', r'^S04'),
     'S05': ('재생 단추 있음(지도는 탐험 모드도)', r'재생 단추|재생이 없는'),
     'S06': ('가로 넘침 0', r'가로 (?:넘침|스크롤)'),
     'S07': ('내부 개발 수치 노출 0', r'내부 개발 수치'),
-    'S08': ('지도·명작관·스페셜 오른쪽 아래 2×2: 세로·가로 전체화면 / 범례 또는 패널 · 화면 잠금', r'^S08'),
+    'S08': ('전체화면·범례 또는 설명 창·화면 잠금·카메라 고정·배율은 ⚙ 패널 안에만 있고 화면 위에 따로 떠 있지 않음', r'^S08'),
     'S09': ('지도 9편 하단 재생 바: 세 화면 × 영상·탐험·학습 × 접기 3단계에서 ▶ 가 보이고(28px 이상, 화면 안) 모양이 같음', r'^S09'),
     'S10': ('지도 9편 상단 바 접기·펼치기: 세 화면 × 영상·탐험·학습', r'^S10'),
-    'S11': ('명작관·스페셜 상단 압축: 제목 + 네모 ⚙ 28~32px(누르는 자리 44px), 필터는 바로 아래, 누르면 4×2 로 커지고 3.5초 뒤 접힘', r'^S11'),
+    'S11': ('명작관·스페셜 상단 압축: 제목 + 네모 ⚙ 28~32px(누르는 자리 44px), 필터는 바로 아래, 누르면 패널로 커지고 3.5초 뒤 접힘', r'^S11'),
+    'S12': ('⚙ 자리: 3D 화면 오른쪽 위에서 위 = 오른쪽 = 12px(세로·가로 같음). 펼쳐도 같은 자리·모양, 1탭 펼침, 두 번 탭 접기, 반시계로 열리고 시계로 닫힘', r'^S12'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
     'P03': ('깨진 내부 링크·없는 파일 참조·JSON 문법 오류 0건(scripts/check_assets.py)', r'^P03'),
@@ -396,7 +396,7 @@ GL_HOOK = r"""
 # 접힌 ⚙(assets/shell/usn-shell.js 의 USN_GEAR.dress): 한 칸짜리 정사각형만 있고 나머지 단추는 눌리지 않는지 본 뒤 펼친다
 GEAR_JS = r"""
 () => {
-  const m = document.querySelector('.usn-morph'), b = m && m.querySelector(':scope > .usn-gear-b'); if (!b) return false;
+  const m = document.querySelector('.usn-morph,.usn-cap.usn-gear'), b = m && m.querySelector(':scope > .usn-gear-b'); if (!b) return false;
   const r = b.getBoundingClientRect(), rest = [...m.querySelectorAll('button')].filter(e => e !== b && e.getClientRects().length);
   const ok = !m.classList.contains('is-open') && r.width >= 22 && r.width <= 34 && Math.abs(r.width - r.height) < 1 && r.right <= innerWidth && r.top >= 0 && rest.length > 1 && rest.every(e => e.closest('[inert]'));
   b.click(); return ok;
@@ -425,22 +425,22 @@ PAGE_JS = r"""
       out.grid = [a, b, c, d].map(z => z.l || z.n); }
   // 공용 셸의 캡슐 한 줄(assets/shell/usn-shell.js). 5초 뒤 숨은 상태여도 자리가 있으면 있는 것으로 본다
   const box = e => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.right > 0 && r.left < W && r.bottom > 0 && r.top < innerHeight; };
-  const cap = [...document.querySelectorAll('.usn-cap button:not(.usn-gear-b)')].filter(box).map(e => (e.getAttribute('aria-label') || e.textContent || '').trim());
+  const cap = [...document.querySelectorAll('.usn-cap .usn-cells button, .usn-cap > button:not(.usn-gear-b)')].filter(box).map(e => (e.getAttribute('aria-label') || e.textContent || '').trim());
   out.bar = cap.length >= 3 ? cap : null;
   out.caprot = [...document.querySelectorAll('.usn-cap button')].filter(e => e.dataset.k === 'rot' || /가로.?세로|회전|rotate/i.test(e.getAttribute('aria-label') || '')).length;
   // 명작관·스페셜의 4×2 박스
-  const tools = [...document.querySelectorAll('#uwb .uwb-box button:not(.usn-gear-b)')].filter(box).map(e => ({ l: e.getAttribute('aria-label') || '', r: e.getBoundingClientRect() }));
+  const tools = [...document.querySelectorAll('#uwb .uwb-box button:not(.usn-gear-b)')].filter(e => !e.closest('.usn-opts')).filter(box).map(e => ({ l: e.getAttribute('aria-label') || '', r: e.getBoundingClientRect() }));
   const row = [...new Set(tools.map(t => Math.round(t.r.top / 8)))];
   out.box42 = tools.length === 8 && row.length === 2 && row.every(y => tools.filter(t => Math.round(t.r.top / 8) === y).length === 4) ? tools.map(t => t.l) : null;
-  // 지도의 2×2(.usn-quad): 네 칸이 두 줄로 서고 화면 안에 있는지
-  const q4 = [...document.querySelectorAll('.usn-quad button')].filter(box).map(e => ({ k: e.dataset.k, r: e.getBoundingClientRect() }));
-  out.quad = q4.map(q => q.k).join() === 'port,wide,up,lock' && Math.abs(q4[0].r.top - q4[1].r.top) < 2 && Math.abs(q4[2].r.top - q4[3].r.top) < 2 && q4[2].r.top > q4[0].r.top + 20 && q4[1].r.right <= W && q4[3].r.bottom <= innerHeight;
-  // 명작관·스페셜의 2×2(assets/usannote-hud.js). 5초 뒤 옅어져도 자리는 그대로라 칸의 위치로 본다
-  const mh = document.querySelector('#museum-hud'), wb = mh && mh.shadowRoot ? mh.shadowRoot.querySelector('.m') : document.querySelector('#usnHud');
-  const w4 = wb ? [...wb.querySelectorAll('button')].filter(box).map(e => ({ k: e.dataset.k, r: e.getBoundingClientRect() })) : [];
-  out.wquad = w4.map(q => q.k).join() === 'port,land,panel,lock' && Math.abs(w4[0].r.top - w4[1].r.top) < 2 && Math.abs(w4[2].r.top - w4[3].r.top) < 2 && w4[2].r.top > w4[0].r.top + 20 && w4[0].r.left > W * .4 && w4[1].r.right <= W && w4[3].r.bottom <= innerHeight;
+  // 보조 조작은 ⚙ 패널 안에만 있다(S08). 패널에 있어야 할 것과, 화면 위에 따로 떠 있는 것
+  const P = document.querySelector('.usn-cap.usn-gear') || document.querySelector('#uwb .uwb-box'), has = q => !!P && !!P.querySelector(q), lack = [];
+  if (P && P.matches('.usn-cap')) { if (!has('[data-k=port]') || !has('[data-k=wide]')) lack.push('전체화면'); if (!has('[data-k=lg]')) lack.push('범례'); if (!has('.usn-ends button')) lack.push('화면 잠금'); }
+  else if (P) { if (!has('[data-k=fullscreen]')) lack.push('전체화면'); if (!has('[data-k=lock]')) lack.push('화면 잠금'); }
+  for (const [q, n] of [['gfx', '그래픽'], ['cap', '자막'], ['csz', '자막 크기'], ['zoom', '배율']]) if (!has('.usn-opts [data-o=' + q + ']')) lack.push(n);
+  const mh = document.querySelector('#museum-hud'), loose = [...document.querySelectorAll('.usn-quad,.usn-chips,#usnHud,#mapCtrl,#mvAuto,#zoomGauge')].concat(mh && mh.shadowRoot ? [mh.shadowRoot.querySelector('#b')] : []).filter(e => e && box(e) && alpha(e) > .05 && getComputedStyle(e).visibility !== 'hidden');
+  out.panel = P ? lack : ['⚙ 패널']; out.loose = loose.map(name);
   out.select = [...document.querySelectorAll('select')].filter(vis).map(name);
-  // 구형 마크: 옛 우산 지붕(M14 38c… · M32 20c…)과 옛 서명 우산(M3 24C3 15…)을 노랗게 채운 SVG. 지금 서명(.usn-wm)은 채우지 않은 한 줄 우산이다
+  // 구형 마크: 옛 우산 지붕(M14 38c… · M32 20c…)과 옛 서명 우산(M3 24C3 15…)을 노랗게 채운 SVG. 지금 서명(.usn-wm)은 안쪽을 장르 색 60%(네이비와 섞은 어두운 색)로 칠하므로 여기 걸리지 않는다
   out.oldmark = [...document.querySelectorAll('svg path')].filter(e => /^M(14 38c0-10 8-18|32 20c10 0 18 8|3 24C3 15)/.test(e.getAttribute('d') || '')).filter(e => { const c = (getComputedStyle(e).fill.match(/[\d.]+/g) || []).map(Number); return c.length >= 3 && (c[3] ?? 1) > .1 && c[0] > 190 && c[1] > 140 && c[2] < 150 && c[0] - c[2] > 70; })
     .map(e => { const g = e.closest('svg'), h = g.id || g.getAttribute('class') ? g : g.parentElement; return name(h) + (vis(g) && alpha(g) > .05 ? ' (화면에 보임)' : ' (숨겨져 있지만 코드에 남음)'); });
   // 재생 단추(자동 숨김은 자리로 판단)
@@ -731,21 +731,21 @@ def judge_page(R, pg, S):
         miss = [(v, x) for v, x in views if not [m for m in x['d']['mark'] if m['o'] >= .3]]
         R.add('UX', YEL if miss else GRN, tag, 'usannote.com 워터마크 안 보임: ' + ', '.join(lab[v] for v, _ in miss) if miss else 'usannote.com 워터마크 보임', '',
               shot=(miss[0][1] if miss else views[0][1])['shot'])
-    # 위쪽 조작(CLAUDE.md 3장): 접힌 ⚙ 하나 → 홈 2×2 · 지도 캡슐 한 줄 · 명작관과 스페셜 4×2
+    # 위쪽 조작(CLAUDE.md 3장): 접힌 ⚙ 하나 → 홈 2×2 · 지도 패널 · 명작관과 스페셜 4×2 패널
     nog = [(v, x) for v, x in views if not x['d'].get('gear')]
     if nog:
-        R.add('UX', YEL, tag, '우측 상단 접힌 ⚙ 없음: ' + ', '.join(lab[v] for v, _ in nog), '처음에는 네모 ⚙ 하나만 보이고 나머지 단추는 접혀 있어야 합니다(assets/shell/usn-shell.js 의 USN_GEAR.dress).', shot=nog[0][1]['shot'])
-    key, what = {'main': ('grid', '2×2 단추'), 'map': ('bar', '캡슐 한 줄')}.get(pg['kind'], ('box42', '4×2 박스'))
+        R.add('UX', YEL, tag, '우측 상단 접힌 ⚙ 없음: ' + ', '.join(lab[v] for v, _ in nog), '처음에는 네모 ⚙ 하나만 보이고 나머지 단추는 접혀 있어야 합니다(assets/shell/usn-shell.js 의 USN_GEAR).', shot=nog[0][1]['shot'])
+    key, what = {'main': ('grid', '2×2 단추'), 'map': ('bar', '패널')}.get(pg['kind'], ('box42', '4×2 박스'))
     miss = [(v, x) for v, x in views if not x['d'][key]]
     R.add('UX', YEL if miss else GRN, tag, '우측 상단 %s 없음: %s' % (what, ', '.join(lab[v] for v, _ in miss)) if miss else '우측 상단 %s 있음' % what,
           '' if miss else ' · '.join(views[0][1]['d'][key]), shot=(miss[0][1] if miss else views[0][1])['shot'])
     if pg['kind'] == 'map' and any(x['d']['caprot'] for _, x in views):
-        R.add('규격', RED, tag, 'S01 위쪽 캡슐에 가로·세로 단추가 있음', '가로·세로 전환은 오른쪽 아래 2×2 에만 둡니다.', shot=views[0][1]['shot'])
-    if pg['kind'] != 'main' and pg['path'] not in NO_BOX:
-        key = 'quad' if pg['kind'] == 'map' else 'wquad'
-        noq = [lab[v] for v, x in views if not x['d'][key]]
-        if noq:
-            R.add('규격', RED, tag, 'S08 오른쪽 아래 2×2 없음: ' + ', '.join(noq), '세로 전체화면 · 가로 전체화면 / 범례 또는 패널 · 화면 잠금(assets/shell/usn-shell.js · assets/usannote-hud.js)', shot=views[0][1]['shot'])
+        R.add('규격', RED, tag, 'S01 위쪽 캡슐에 가로·세로 단추가 있음', '세로 화면 · 가로 화면 두 칸을 씁니다. 하나로 합친 전환 단추는 두지 않습니다.', shot=views[0][1]['shot'])
+    if pg['kind'] != 'main':
+        lack = ['%s: %s' % (lab[v], ', '.join(x['d']['panel'])) for v, x in views if x['d']['panel']]
+        loose = ['%s: %s' % (lab[v], ', '.join(x['d']['loose'])) for v, x in views if x['d']['loose']]
+        if lack or loose:
+            R.add('규격', RED, tag, 'S08 ' + ' · '.join((['⚙ 패널에 없는 옵션'] if lack else []) + (['화면 위에 따로 떠 있는 보조 단추'] if loose else [])), '보조 옵션은 모두 ⚙ 패널 안에 둡니다(assets/shell/usn-shell.js 의 rowsInit).', lack + loose, shot=views[0][1]['shot'])
     old = list(dict.fromkeys(o for _, x in views for o in x['d']['oldmark']))
     if old:
         R.add('규격', RED, tag, 'H04 구형 노란 채움 우산 %d곳' % len(old), '우산 마크는 공용 파일의 새 모양만 씁니다.', old, shot=views[0][1]['shot'])
@@ -972,6 +972,19 @@ async def home_spec(pw, args, R, base):
                 for m in [re.search(r'id="%s"[^>]*>\s*(?:<span[^>]*>)?\s*(\d+[^<]*)' % i, raw)] if m]
         put('H03', (bad or hard) and '편수 %s %d곳' % ('불일치' if bad else '자동 계산 아님', len(bad or hard)), '편수 자동 계산 = 실제 카드 수', bad + hard,
             '' if bad or hard else ' · '.join('%s %d편' % (n, c) for n, _, c in rows))
+    gears = []
+    b2 = await pw.chromium.launch(args=['--mute-audio'], executable_path=args.chrome or None)
+    try:
+        for w, h in ((390, 844), (844, 390)):
+            c = await b2.new_context(viewport=dict(width=w, height=h), locale='ko-KR', is_mobile=True, has_touch=True)
+            p = await c.new_page()
+            await p.goto(base.rstrip('/') + '/', wait_until='load', timeout=120000)
+            await p.wait_for_timeout(4500)
+            gears += ['%d×%d: %s' % (w, h, x) for x in await gear_spec(p)]
+            await c.close()
+    finally:
+        await b2.close()
+    gear_row(R, tag, gears)
     put('H05', H['arrow'] and '2×2 언어 칸에 ▾ %d곳' % len(H['arrow']) if H['pill'] else '언어 칸(#langPill)을 찾지 못함', '2×2 언어 칸 ▾ 0', H['arrow'])
     put('H06', H['share'] and '목록 카드에 공유 버튼 %d개' % len(H['share']), '목록 카드 공유 버튼 0', H['share'], '' if H['share'] else '카드 %d장' % H['cards'])
     put('H07', clock and '멍 때리기 시계 단추 잘림 %d건' % len(clock), '멍 때리기 시계 단추 4개 잘림 0px', clock, '360×780, 설정을 연 직후 스크롤 없이 보이는지 5개국어로 잽니다.', cs)
@@ -1055,10 +1068,63 @@ BAR_JS = """() => { const out = {}, W = innerWidth, H = innerHeight;
   out.shape = ['#gvFooter', '.usn-now', '#steps', '#uxPlayGauge', '#uxAudioBtn', '#gvPrev', '#gvPlay', '#gvNext', '#docentRateBtn', '.usn-dfold'].map(k => { const x = q(k); return k + ' ' + (x && x.v ? x.box.join(',') : '없음'); }); return out; }"""
 
 
+# S12. 자리(위 = 오른쪽 = 12px) → 1탭 펼침(같은 자리·모양, 톱니 반시계) → 두 번 탭 접기(시계). 손가락 터치로 누른다
+GEAR_POS_JS = r"""() => { const b = [...document.querySelectorAll('.usn-gear-b')].find(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden'); if (!b) return null;
+  const m = b.parentElement, r = b.getBoundingClientRect(), t = /matrix\(([^)]+)/.exec(getComputedStyle(b.querySelector('svg')).transform), a = t ? t[1].split(',').map(Number) : [1, 0], mb = document.querySelector('#mapbox'); let top = 0;
+  if (mb) { top = Math.max(0, mb.getBoundingClientRect().top); const h = document.querySelector('.top'); if (h && getComputedStyle(h).visibility !== 'hidden') top = Math.max(top, h.getBoundingClientRect().bottom); }
+  return { right: Math.round((innerWidth - r.right) * 10) / 10, top: Math.round((r.top - top) * 10) / 10, w: Math.round(r.width), x: r.left + r.width / 2, y: r.top + r.height / 2, deg: Math.round(Math.atan2(a[1], a[0]) * 180 / Math.PI), open: m.classList.contains('is-open'), op: +getComputedStyle(b).opacity }; }"""
+
+
+async def gear_spec(p):
+    bad, a = [], None
+    for _ in range(20):                                           # 앞 검사에서 펼쳐 둔 것이 접힐 때까지
+        a = await p.evaluate(GEAR_POS_JS)
+        if a and not a['open']:
+            break
+        await p.wait_for_timeout(300)
+    if not a:
+        return ['⚙ 가 없음']
+    if abs(a['right'] - 12) > .6 or abs(a['top'] - 12) > .6:
+        bad.append('⚙ 여백이 위 %s · 오른쪽 %s (둘 다 12px 이어야 함)' % (a['top'], a['right']))
+    if a['open'] or not hasattr(p, 'touchscreen'):
+        return bad + ['처음부터 펼쳐져 있음']
+
+    async def until(f, n=24):
+        o = None
+        for _ in range(n):
+            await p.wait_for_timeout(150)
+            o = await p.evaluate(GEAR_POS_JS)
+            if o and f(o):
+                break
+        return o
+    await p.touchscreen.tap(a['x'], a['y'])
+    o = await until(lambda o: o['open'] and abs(o['deg'] + 120) < 2)
+    if not o or not o['open']:
+        return bad + ['한 번 눌러도 펼쳐지지 않음']
+    if abs(o['deg'] + 120) >= 2:
+        bad.append('펼칠 때 톱니가 반시계로 돌지 않음(%d도)' % o['deg'])
+    if abs(o['x'] - a['x']) > .6 or abs(o['y'] - a['y']) > .6 or o['w'] != a['w'] or o['op'] < .99:
+        bad.append('펼치면 ⚙ 의 자리나 모양이 바뀜')
+    await p.wait_for_timeout(350)
+    await p.touchscreen.tap(a['x'], a['y'])
+    await p.wait_for_timeout(90)
+    await p.touchscreen.tap(a['x'], a['y'])
+    o = await until(lambda o: not o['open'] and o['deg'] == 0, 14)
+    if not o or o['open']:
+        bad.append('두 번 눌러도 접히지 않음')
+    elif o['deg']:
+        bad.append('접은 뒤 톱니가 제자리로 돌아오지 않음(%d도)' % o['deg'])
+    return bad
+
+
+def gear_row(R, tag, bad):
+    R.add('규격', RED if bad else GRN, tag, 'S12 ⚙ 자리·동작 위반 %d건' % len(bad) if bad else 'S12 ⚙ 위·오른쪽 12px, 1탭 펼침 · 두 번 탭 접기 정상', '', bad)
+
+
 async def bar_spec(pw, args, R, base, pg):
     """S09 · S10. 예전에 저장된 접기 값(재생 단추를 통째로 숨기던 값)을 일부러 심고 연다"""
     tag = '%s (%s)' % (pg['name'], pg['path'])
-    lost, diff, tops, shape, shots = [], [], [], {}, 0
+    lost, diff, tops, gears, shape, shots = [], [], [], [], {}, 0
     b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
     try:
         for mode, ko in BAR_MODES:
@@ -1094,16 +1160,22 @@ async def bar_spec(pw, args, R, base, pg):
                 if not (d['top'] and d['top']['v']):
                     tops.append('%s: 상단 접기 단추가 없음' % at)
                     continue
+                # 접으면 머리글과 접기 단추가 함께 사라지고 ⚙ 만 남는다. 다시 펼 때는 ⚙ 패널의 '상단 바'
                 for want in (False, True):
-                    await p.click('.usn-tfold')
+                    if want:
+                        await p.evaluate("() => document.querySelector('.usn-opts [data-o=head] .usn-sw').click()")
+                    else:
+                        await p.click('.usn-tfold')
                     for t in range(8):
                         await p.wait_for_timeout(250)
                         d = await p.evaluate(BAR_JS)
-                        got = [bool(d[n] and d[n]['v']) for n in ('head', 'cap')]
+                        got = [bool(d[n] and d[n]['v']) for n in ('head', 'top')]
                         if got == [want, want]:
                             break
-                    if got != [want, want] or not d['top']['v'] or not d['play']['v']:
+                    if got != [want, want] or not (d['cap'] and d['cap']['v']) or not d['play']['v']:
                         tops.append('%s: %s' % (at, '펼쳐지지 않음' if want else '접히지 않음'))
+                if mode == 'watch' and w < 1000:
+                    gears += ['%d×%d: %s' % (w, h, x) for x in await gear_spec(p)]
             await c.close()
     finally:
         await b.close()
@@ -1117,6 +1189,7 @@ async def bar_spec(pw, args, R, base, pg):
     if diff:
         R.add('규격', RED, tag, 'S09 하단 바 모양이 모드마다 다름 %d곳' % len(diff), '세 모드가 assets/shell/usn-shell.css 의 규칙 하나를 함께 씁니다.', diff)
     R.add('규격', RED if tops else GRN, tag, 'S10 상단 바 접기가 동작하지 않음 %d곳' % len(tops) if tops else 'S10 상단 바 접기·펼치기 정상', '', tops)
+    gear_row(R, tag, gears)
 
 
 # 명작관·스페셜 상단 압축(S11). 접힌 모습 → ⚙ 가장자리를 눌러 펼침 → 손대지 않고 접힐 때까지. ⚙ 를 입힌 상자는 USN_GEAR.dress 가 만든다
@@ -1133,7 +1206,7 @@ async def work_spec(pw, args, R, base, pg):
     """명작관·스페셜 확정 규격 S11. 390×844"""
     tag = '%s (%s)' % (pg['name'], pg['path'])
     b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
-    bad, note = [], ''
+    bad, note, gears = [], '', []
     try:
         c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR', is_mobile=True, has_touch=True)
         p = await c.new_page()
@@ -1167,7 +1240,7 @@ async def work_spec(pw, args, R, base, pg):
                 if o['box'] and o['p']['w'] >= o['w'] - 1:
                     break
             if not (o['box'] and o['p']['l'] >= 0 and o['p']['r'] <= 390 and o['p']['w'] > 120):
-                bad.append('⚙ 를 눌러도 4×2 박스가 화면 안에 펼쳐지지 않음')
+                bad.append('⚙ 를 눌러도 패널이 화면 안에 펼쳐지지 않음')
             mv = [k for (k, t), (k2, t2) in zip(a['row'], o['row']) if k == k2 and abs(t - t2) > 1]
             if mv:
                 bad.append('펼칠 때 아래 줄이 밀림: ' + ', '.join(mv))
@@ -1183,9 +1256,15 @@ async def work_spec(pw, args, R, base, pg):
             await p.emulate_media(reduced_motion='reduce')
             if any(float(x) for x in re.findall(r'[\d.]+', await p.evaluate("() => getComputedStyle(document.querySelector('#uwb .usn-gear-plate')).transitionDuration"))):
                 bad.append('동작 줄이기에서 바로 펼쳐지지 않음')
+            await p.emulate_media(reduced_motion='no-preference')
+        for w, h in ((390, 844), (844, 390)):
+            await p.set_viewport_size(dict(width=w, height=h))
+            await p.wait_for_timeout(1500)
+            gears += ['%d×%d: %s' % (w, h, x) for x in await gear_spec(p)]
     finally:
         await b.close()
-    R.add('규격', RED if bad else GRN, tag, 'S11 상단 압축 위반 %d건' % len(bad) if bad else 'S11 상단 압축 정상', note or '제목 + 네모 ⚙ → 누르면 4×2', bad)
+    R.add('규격', RED if bad else GRN, tag, 'S11 상단 압축 위반 %d건' % len(bad) if bad else 'S11 상단 압축 정상', note or '제목 + 네모 ⚙ → 누르면 패널', bad)
+    gear_row(R, tag, gears)
 
 
 async def run_browser(R, args, base, pages):
@@ -2065,7 +2144,7 @@ def selftest(args):
 <div id="sci3"><ul>''' + li('dup1') + li('b') + '</ul></div><span id="sci3N">7편</span><div id="mus3"><ul>' + li('dup1') + '</ul></div><span id="mus3N">1편</span><span id="mw3N">1</span>' + '''
 <button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
     scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
-    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
+    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><div class="usn-quad" style="position:fixed;right:10px;bottom:90px;width:80px;height:80px">2×2</div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
 <svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg><svg id="oldsign" width="30" height="30" viewBox="0 0 34 36"><path style="fill:#EDBE4F" d="M3 24C3 15.5 9 10.5 17 10.5S31 15.5 31 24z"/></svg>
 <div id="box" style="position:fixed;inset:60px 0 0;background:#aab"></div><script>
 try{speechSynthesis.speak(new SpeechSynthesisUtterance('x'))}catch(e){}
@@ -2079,7 +2158,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     w('sw.js', "var MEDIA = /\\.(mp4)$/i; self.addEventListener('install', function () {});")      # P01: mp3 를 빼먹은 서비스 워커. manifest.json 과 사이트맵은 일부러 두지 않는다
     w('favicon.ico', b'', 'wb')                                 # 일반 크롬은 스스로 찾는다. 없으면 정상 페이지에 404 가 찍힌다
     w('favicon.ico', '')   # 크롬이 스스로 찾는 파일. 없으면 정상 페이지가 가끔 404 로 잡힌다
-    w('specials/bad-3d.html', head % '나쁜 스페셜' + '<button id="play" aria-label="재생">재생</button><div id="uwb"><div class="uwb-box usn-morph is-open" style="position:fixed;top:40px;right:60px;width:160px;height:90px"><button class="usn-gear-b" style="position:absolute;top:0;right:0;width:52px;height:52px">⚙</button><i class="usn-gear-plate" style="display:block;width:160px;height:90px"></i></div></div><div id="filters" style="position:fixed;top:180px">시대</div><small style="position:fixed;right:8px;bottom:8px">usannote.com</small></body></html>')
+    w('specials/bad-3d.html', head % '나쁜 스페셜' + '<button id="play" aria-label="재생">재생</button><div id="uwb"><div class="uwb-box usn-morph is-open" style="position:fixed;top:40px;right:60px;width:160px;height:90px"><button class="usn-gear-b" style="position:absolute;top:0;right:0;width:52px;height:52px"><svg width="16" height="16"></svg></button><i class="usn-gear-plate" style="display:block;width:160px;height:90px"></i></div></div><div id="filters" style="position:fixed;top:180px">시대</div><small style="position:fixed;right:8px;bottom:8px">usannote.com</small></body></html>')
     for l in LANGS:
         w('specials/bad/%s.srt' % l, '1\n00:00:01,000 --> 00:00:04,000\n%s\n\n2\n00:00:03,000 --> 00:00:05,000\n%s\n' % (({'ko': '첫 줄', 'en': 'Line'}.get(l, '一行目です' if l == 'ja' else '第一行'),) * 2))
     ff = lambda f, *a: (os.makedirs(os.path.dirname(os.path.join(d, f)), exist_ok=True), subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a, os.path.join(d, f)], check=True))
@@ -2107,7 +2186,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
     want = {'404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
-            '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음',
+            '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S12 홈': r'메인.*\[S12\].*⚙ 가 없음', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', 'S12': r'나쁜 스페셜.*\[S12\].*위 40 · 오른쪽 60', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 180px', 'M04': r'\[M04\].*설정값 20초',
@@ -2155,7 +2234,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 지도 9편 재생 바 S09·S10, 대표 작품의 S11, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 지도 9편 재생 바 S09·S10, ⚙ 자리 S12, 대표 작품의 S11·S12, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     args = a.parse_args()
     if args.selftest:
         return selftest(args)

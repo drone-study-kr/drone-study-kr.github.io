@@ -1,4 +1,4 @@
-/* 우산노트 '멍 때리기 배경화면' v3.2 (2026-12-31) — 홈(index.html) 전용
+/* 우산노트 '멍 때리기 배경화면' v3.3 (2027-01-01) — 홈(index.html) 전용
 
    1. 비는 입자 하나하나가 실제로 떨어지다 '지금' 우산 지붕 곡선에 부딪힌다. 우산을 옮기거나 키우는 도중에도 같은 판정을 쓴다
    2. 비 색은 골드와 시그니처 5색(세계사·전쟁사·종교·문명·경제사·과학·우주)뿐이다(COL). 3D 명작관 색은 단추에도 순환에도 없다. 순환할 때도 중간색을 만들지 않고 방울마다 차례로 갈아탄다
@@ -433,7 +433,7 @@
   function btn(id, ic, x) { return '<button type="button" class="amb-btn" id="' + id + '"' + (x || '') + '>' + svg(ic) + '</button>'; }
   function chips(id, ks, pal) { return '<div class="amb-chips' + (pal ? ' amb-grid' : '') + '" id="' + id + '" role="group">' + ks.map(function (k) { return (k === 'cycle' ? '<hr class="amb-sep" aria-hidden="true">' : '') + '<button type="button" class="amb-chip" data-k="' + k + '" aria-pressed="false">' + (pal ? '<i data-c="' + k + '"></i>' : '') + '<span data-t="' + k + '"></span></button>'; }).join('') + '</div>'; }
   function range(id, k, a, b) { return '<label class="amb-row"><span class="amb-lbl" data-t="' + k + '"></span><input type="range" class="amb-rng" id="' + id + '" min="' + a + '" max="' + b + '" step="1"><output id="' + id + 'V"></output></label>'; }
-  var CUBE = '<div class="amb-cube usn-cube">' + btn('ambHelp', 'help', ' aria-expanded="false" aria-controls="ambTour"') + btn('ambientClose', 'close') + btn('ambientCtlBtn', 'ctl', ' aria-expanded="false" aria-controls="ambientCtl"') + btn('ambReplay', 'replay') + btn('ambientClockBtn', 'clock', ' aria-pressed="true"') + btn('ambientLockBtn', 'save', ' aria-expanded="false" aria-controls="ambientDlMenu"') + '</div>';
+  var CUBE = '<div class="amb-cube usn-cube">' + btn('ambHelp', 'help', ' aria-expanded="false" aria-controls="ambTour"') + btn('ambientCtlBtn', 'ctl', ' aria-expanded="false" aria-controls="ambientCtl"') + btn('ambientClose', 'close') + btn('ambReplay', 'replay') + btn('ambientClockBtn', 'clock', ' aria-pressed="true"') + btn('ambientLockBtn', 'save', ' aria-expanded="false" aria-controls="ambientDlMenu"') + '</div>';
   var ov = d.createElement('div'); ov.id = 'ambientOverlay'; ov.hidden = true; ov.tabIndex = -1; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
   ov.innerHTML = '<div class="amb-bg"></div><div class="amb-bg"></div><canvas class="amb-cv" id="ambientCv" aria-hidden="true"></canvas><i class="amb-gx" aria-hidden="true"></i><i class="amb-gy" aria-hidden="true"></i>' +
     '<div class="amb-surface"></div><button type="button" class="amb-grab" id="ambGrab"></button><div class="amb-clock" id="ambientClock"></div>' +
@@ -444,7 +444,7 @@
   d.body.appendChild(ov);
   function $(s) { return ov.querySelector(s); }
   var gear = w.USN_GEAR({
-    host: ov, panel: CUBE, hideMs: 3500, sheets: [$('.amb-ctl'), $('.amb-dlmenu')],
+    host: ov, panel: CUBE, hideMs: 3500, settings: function () { $('#ambientCtlBtn').click(); },      /* 오른쪽 위 칸은 ⚙ 가 대신한다 */ sheets: [$('.amb-ctl'), $('.amb-dlmenu')],
     busy: function () { return np > 0 || !!cd; }, hold: function () { return saving || !tour.hidden; },
     onstate: function (n) { idle = n === 'hidden'; ov.classList.toggle('amb-idle', idle); if (n !== 'box') soften(false); if (n !== 'open' && (!ctl.hidden || !menu.hidden)) panel(null); else if (n !== 'open') refocus(); }
   });
