@@ -8,248 +8,141 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="우산노트">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0E1E36">
-<title>페이지를 찾을 수 없습니다 — 우산노트</title>
+<meta name="theme-color" content="#0E1B2B">
+<title>페이지를 찾을 수 없습니다 — usannote.com</title>
+<meta name="description" content="찾는 페이지가 없을 때 보이는 안내입니다. 분야별 작품과 홈으로 가는 길을 보여 줍니다.">
 <link rel="icon" type="image/svg+xml" href="/icons/favicon-bv6.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32-bv6.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-bv6.png">
 <link rel="manifest" href="/manifest.json">
+<!-- 어느 깊이의 주소에서도 열리므로 모든 주소를 / 로 시작한다. 띠 색은 assets/theme-map.json 의 분류 색과 같다 -->
 <style>
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));position:relative;background:#0E1E36;background-image:radial-gradient(circle at 50% 36%,#17335C 0%,#0E1E36 54%,#07101F 100%);color:#FBF7EE;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-/* ── 🌧️ 2026-12-27 0·1 원근감 비 배경 (v5 인트로 스플래시와 동일한 3단계 데이터 레인) ── */
-#nfRain{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
-.nf-vig{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(7,16,31,0) 42%,rgba(7,16,31,.60) 100%)}
-/* 카드 = 우산 그늘: 반투명 딥 네이비 + 블러로 뒤의 비를 은은하게만 남기고 글씨 대비를 지킨다 */
-.nf-card{position:relative;z-index:2;width:100%;max-width:400px;padding:30px 24px 24px;border-radius:26px;border:1.5px solid #D9B154;background:linear-gradient(180deg,rgba(19,42,76,.82) 0%,rgba(10,23,43,.88) 100%);-webkit-backdrop-filter:blur(6px) saturate(1.08);backdrop-filter:blur(6px) saturate(1.08);box-shadow:0 0 0 4px rgba(217,177,84,.13),0 26px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.10);text-align:center}
-@supports not ((-webkit-backdrop-filter:blur(6px)) or (backdrop-filter:blur(6px))){.nf-card{background:linear-gradient(180deg,rgba(19,42,76,.95) 0%,rgba(10,23,43,.97) 100%)}}
-.nf-umb{width:104px;height:104px;margin:0 auto 12px;border-radius:24px;border:2px solid #D9A726;overflow:hidden;background:#0E1E36;box-shadow:0 0 0 4px rgba(244,201,93,.12),0 10px 26px rgba(0,0,0,.42)}
-.nf-umb img{display:block;width:100%;height:100%}
-.nf-brand{font-size:15px;font-weight:800;letter-spacing:.14em;padding-left:.14em;color:#FBF7EE;line-height:1.3}
-html:not([data-lang="ko"]) .nf-brand{letter-spacing:.06em;padding-left:.06em}
-.nf-code{display:inline-block;margin-top:12px;padding:3px 11px;border-radius:999px;background:#F4C95D;color:#0E1E36;font-size:11px;font-weight:900;letter-spacing:.16em;padding-left:calc(11px + .16em);line-height:1.5}
-.nf-title{margin:12px 0 0;font-size:23px;font-weight:900;line-height:1.32;letter-spacing:-.02em;color:#FBF7EE;word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(4,10,20,.45)}
-html:not([data-lang="ko"]) .nf-title{letter-spacing:0;font-size:21px}
-.nf-body{margin:10px 0 0;font-size:13px;font-weight:500;line-height:1.6;letter-spacing:-.01em;color:#C7D5E6;word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 2px rgba(4,10,20,.45)}
-html:not([data-lang="ko"]) .nf-body{letter-spacing:0}
-.nf-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:20px;min-height:48px;padding:0 26px;border-radius:999px;background:linear-gradient(135deg,#F4CD60 0%,#DCAC3E 100%);color:#0E1E36;font-size:15px;font-weight:900;letter-spacing:-.01em;text-decoration:none;box-shadow:0 8px 20px rgba(242,201,76,.26)}
-html:not([data-lang="ko"]) .nf-btn{letter-spacing:0;font-size:14px}
-.nf-btn:hover{filter:brightness(1.05)}
-.nf-btn:focus-visible{outline:2px solid #F4C95D;outline-offset:3px}
-.nf-site{margin:16px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:rgba(184,199,220,.78)}
-@media (max-height:560px){.nf-card{padding:20px 20px 18px}.nf-umb{width:84px;height:84px;margin-bottom:8px}.nf-title{font-size:20px;margin-top:8px}.nf-btn{margin-top:14px}}
+html{-webkit-text-size-adjust:100%;background:#0E1B2B}
+body{margin:0;padding:max(28px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(28px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#FBF7EE;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans SC","Segoe UI",Roboto,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+:lang(ja),:lang(zh){word-break:normal}
+main{max-width:880px;margin:0 auto}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:is(a,button,input):focus-visible{outline:2px solid #F2C95E;outline-offset:2px}
+.hd{text-align:center}
+.hd svg{display:block;width:76px;height:76px;margin:0 auto 10px}
+.no{margin:0;color:#F2C95E;font-size:14px;font-weight:800;letter-spacing:.08em}
+h1{margin:4px 0 0;font-size:23px;line-height:1.35;text-wrap:balance}
+.hd p.b{margin:8px auto 0;max-width:34em;color:#C7D5E6;font-size:15px;text-wrap:balance}
+.go{display:flex;flex-wrap:wrap;gap:10px;max-width:520px;margin:20px auto 0}
+.go>*{min-height:48px;border-radius:12px;font:inherit;font-size:16px}
+#q{flex:1 1 200px;min-width:0;padding:0 16px;border:1px solid #3A5272;background:#14263B;color:#FBF7EE;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#9FB1CA;opacity:1}
+#home{flex:1 1 130px;display:flex;align-items:center;justify-content:center;padding:0 20px;background:#F2C95E;color:#0E1B2B;font-weight:800}
+.sec{margin:26px 0 0}
+.sec h2{margin:0;font-size:15px;font-weight:700;color:#C7D5E6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:26px}
+.cat{padding:12px 6px 8px 14px;border-left:5px solid var(--c);border-radius:12px;background:#14263B}
+.cat h2{margin:0;font-size:15px;line-height:1.4;font-weight:800;color:#C7D5E6}
+ul{list-style:none;margin:0;padding:0}
+li a{display:flex;align-items:center;min-height:44px;padding:4px 8px 4px 0;font-weight:600}
+li a:hover{color:#F2C95E}
+li a.all{color:#F2C95E}
+#res li a{padding-left:14px;border-left:5px solid var(--c);border-radius:12px;background:#14263B;margin-top:8px;min-height:48px}
+#none{margin:12px 0 0;color:#C7D5E6}
+[hidden]{display:none!important}
+.site{margin:30px 0 0;text-align:center;font-size:13px;color:#9FB1CA}
 </style>
 </head>
 <body>
-<canvas id="nfRain" aria-hidden="true"></canvas>
-<div class="nf-vig" aria-hidden="true"></div>
-<main class="nf-card">
-  <div class="nf-umb"><img src="/icons/icon-bv6.svg" alt="" width="104" height="104"></div>
-  <div class="nf-brand" id="nfBrand">우산노트</div>
-  <div class="nf-code" aria-hidden="true">404</div>
-  <h1 class="nf-title" id="nfTitle">페이지를 찾을 수 없습니다</h1>
-  <p class="nf-body" id="nfBody">주소가 바뀌었거나 삭제된 페이지입니다. 우산노트 홈에서 원하는 지도를 찾아보세요.</p>
-  <a class="nf-btn" id="nfBtn" href="/">우산노트 홈으로 →</a>
-  <p class="nf-site">usannote.com</p>
+<main>
+  <header class="hd">
+    <svg viewBox="8 12 48 48" aria-hidden="true" focusable="false"><path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 29.5v-6M32 29.5l4.8 2.6" fill="none" stroke="#F2C95E" stroke-width="2.7" stroke-linecap="round"/></svg>
+    <p class="no">404</p>
+    <h1 id="h">페이지를 찾을 수 없습니다</h1>
+    <p class="b" id="b">주소가 바뀌었거나 없는 페이지입니다. 작품 이름으로 찾거나 아래에서 골라 주세요.</p>
+    <form class="go" id="f" role="search"><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="작품 찾기" aria-label="작품 찾기"><a id="home" href="/">홈으로</a></form>
+  </header>
+  <section class="sec" id="found" aria-live="polite" hidden><h2 id="fh"></h2><ul id="res"></ul><p id="none" hidden></p></section>
+  <div class="grid" id="grid">
+    <noscript><section class="cat" style="--c:#56779B"><ul><li><a href="/exploration-map.html">대항해시대</a></li><li><a href="/roman-empire-map.html">로마 제국</a></li><li><a href="/history-map.html">한국사</a></li><li><a href="/specials/">3D 스페셜</a></li></ul></section></noscript>
+  </div>
+  <p class="site">usannote.com</p>
 </main>
 <script>
 (function(){
-  var T = {
-    ko: { title:'페이지를 찾을 수 없습니다 — 우산노트', brand:'우산노트', h:'페이지를 찾을 수 없습니다', p:'주소가 바뀌었거나 삭제된 페이지입니다. 우산노트 홈에서 원하는 지도를 찾아보세요.', b:'우산노트 홈으로 →' },
-    en: { title:'Page not found — Usan Note', brand:'Usan Note', h:'Page not found', p:'The address may have changed or the page was removed. Find the map you want from the Usan Note home.', b:'Back to Usan Note home →' },
-    ja: { title:'ページが見つかりません — Usan Note', brand:'Usan Note', h:'ページが見つかりません', p:'アドレスが変わったか、削除されたページです。Usan Note ホームから見たい地図をお探しください。', b:'Usan Note ホームへ →' },
-    'zh-TW': { title:'找不到此頁面 — Usan Note', brand:'Usan Note', h:'找不到此頁面', p:'網址可能已變更或頁面已移除。請從 Usan Note 首頁尋找想要的地圖。', b:'回到 Usan Note 首頁 →' },
-    'zh-CN': { title:'找不到此页面 — Usan Note', brand:'Usan Note', h:'找不到此页面', p:'网址可能已变更或页面已移除。请从 Usan Note 首页寻找想要的地图。', b:'回到 Usan Note 首页 →' }
+  /* 제목 · 안내 · 찾기 · 홈 · 찾은 작품 · 없음 · 비슷한 주소 · 전체보기 */
+  var T={
+    ko:['페이지를 찾을 수 없습니다','주소가 바뀌었거나 없는 페이지입니다. 작품 이름으로 찾거나 아래에서 골라 주세요.','작품 찾기','홈으로','찾은 작품','맞는 작품이 없습니다. 다른 낱말로 찾아 보세요.','혹시 이 작품을 찾으셨나요?','전체보기'],
+    en:['Page not found','The address has changed or never existed. Search for a work by name, or pick one below.','Find a work','Home','Matching works','No matching work. Try another word.','Were you looking for this?','View all'],
+    ja:['ページが見つかりません','アドレスが変わったか、存在しないページです。作品名で探すか、下からお選びください。','作品を探す','ホームへ','見つかった作品','該当する作品がありません。別の言葉でお試しください。','お探しの作品はこちらですか？','すべて見る'],
+    'zh-TW':['找不到此頁面','網址已變更，或頁面不存在。請用作品名稱搜尋，或從下方挑選。','搜尋作品','回首頁','找到的作品','沒有符合的作品，請換個詞再試。','您要找的是這部作品嗎？','查看全部'],
+    'zh-CN':['找不到此页面','网址已变更，或页面不存在。请用作品名称搜索，或从下方挑选。','搜索作品','回首页','找到的作品','没有符合的作品，请换个词再试。','您要找的是这部作品吗？','查看全部']
   };
-  var L = null;
-  try { L = localStorage.getItem('usan_lang'); } catch(e){}
-  if (!L || !T[L]){
-    var n = String(navigator.language || 'ko').toLowerCase();
-    if (n.indexOf('en') === 0) L = 'en';
-    else if (n.indexOf('ja') === 0) L = 'ja';
-    else if (n.indexOf('zh') === 0) L = /(tw|hk|mo|hant)/.test(n) ? 'zh-TW' : 'zh-CN';
-    else L = 'ko';
-  }
-  var t = T[L] || T.ko;
-  var root = document.documentElement;
-  root.setAttribute('data-lang', L);
-  root.setAttribute('lang', L === 'zh-TW' ? 'zh-Hant' : (L === 'zh-CN' ? 'zh-Hans' : L));
-  document.title = t.title;
-  document.getElementById('nfBrand').textContent = t.brand;
-  document.getElementById('nfTitle').textContent = t.h;
-  document.getElementById('nfBody').textContent = t.p;
-  document.getElementById('nfBtn').textContent = t.b;
-})();
-</script>
-<script>
-/* 🌧️ 404 0·1 원근감 비 — index.html v5 인트로 스플래시(#usanSplash)의 0·1 데이터 레인 로직·색상 그대로 이식
-   · 3단계 원근감 레이어(작고 느리고 흐린 먼 비 → 크고 빠르고 선명한 가까운 비, 가까운 층 헤드는 금색 0·1)
-   · 카드(우산 그늘) 안쪽은 0.32배로 은은하게(블러 유리 뒤), 카드 밖 FEATHER px 안에서 부드럽게 원래 밝기로
-   · 우산 돔·기둥 아래(|x-cx|<half)는 100% 차단 · 카드 상단 골드 림에 닿은 빗방울은 금색 0·1 방울로 튀어 오름
-   · prefers-reduced-motion:reduce → 정적 프레임 1장만 그려 CPU/배터리 절약 */
-(function(){
-  var cv=document.getElementById('nfRain'); if(!cv||!cv.getContext) return;
-  var ctx=cv.getContext('2d');
-  var cardEl=document.querySelector('.nf-card'), umbEl=document.querySelector('.nf-umb');
-  var docEl=document.documentElement;
-
-  var W=0,H=0,DPR=1,G=null,C=null,cols=[],roofs=[],raf=0,t0=0,rm=false;
-  var CARD_DIM=0.32, FEATHER=26, RADIUS=26, STILL_T=2.65;
-
-  function rnd(n){ var s=Math.sin(n*12.9898)*43758.5453; return s-Math.floor(s); }
-
-  /* v5 스플래시와 동일한 3단계 레이어: { 글자크기, 가로 열 간격, 세로 글자 간격, 속도, 본문 투명도, 청회색, 머리색 } */
-  var LAYERS=[
-    { fs:8.5, col:13, gap:11.5, spd:32, a:0.17, rgb:'130,178,232', lead:'rgba(186,218,255,0.34)', tMin:5, tMax:9, gold:false, seed:11 },
-    { fs:14,  col:21, gap:19,   spd:56, a:0.30, rgb:'138,190,244', lead:'rgba(222,239,255,0.62)', tMin:5, tMax:9, gold:false, seed:37 },
-    { fs:21,  col:32, gap:28,   spd:88, a:0.44, rgb:'165,210,255', lead:'rgba(226,242,255,0.78)', tMin:4, tMax:7, gold:true,  seed:73 }
+  var K=['ko','en','ja','zh-TW','zh-CN'];
+  /* 분류: [색, 홈 주소, 이름 5개, [작품 주소, 이름 5개] …]. 명작관은 앞의 네 편만 보이고 나머지는 찾기에 나온다 */
+  var C=[
+    ['#56779B','/#history/world',['세계사','World','世界史','世界史','世界史'],[
+      ['/exploration-map.html','대항해시대','Age of Exploration','大航海時代','大航海時代','大航海时代'],
+      ['/roman-empire-map.html','로마 제국','Roman Empire','ローマ帝国','羅馬帝國','罗马帝国'],
+      ['/world-civ-map.html','세계 4대 문명','Four Great Civilizations','世界四大文明','世界四大文明','世界四大文明'],
+      ['/history-map.html','한국사','Korean History','韓国史','韓國史','韩国史']]],
+    ['#A3625A','/#history/wars',['전쟁사','Wars','戦争史','戰爭史','战争史'],[
+      ['/crusades-map.html','십자군 전쟁','The Crusades','十字軍遠征','十字軍東征','十字军东征'],
+      ['/ww1-map.html','1차 세계대전','World War I','第一次世界大戦','第一次世界大戰','第一次世界大战'],
+      ['/ww2-map.html','2차 세계대전','World War II','第二次世界大戦','第二次世界大戰','第二次世界大战']]],
+    ['#84709A','/#history/religion',['종교·문명','Religion','宗教・文明','宗教・文明','宗教・文明'],[
+      ['/bible-map.html','성경의 역사','History of the Bible','聖書の歴史','聖經的歷史','圣经的历史']]],
+    ['#5C8468','/#history/economy',['경제사','Economy','経済史','經濟史','经济史'],[
+      ['/money-power-map.html','돈의 권력 이동사','Money & Power','お金の権力','金錢與權力','金钱与权力']]],
+    ['#46858C','/#history/science',['과학·우주','Science & Space','科学・宇宙','科學・宇宙','科学・宇宙'],[
+      ['/specials/stardust-3d.html','별의 먼지','Stardust','星の塵','星塵','星尘']]],
+    ['#A67C1A','/#history/museum',['3D 명작관','3D Museum','3Dミュージアム','3D 博物館','3D 博物馆'],[
+      ['/museum/100-inventions-3d.html','인류 100대 발명품','100 Inventions of Humankind','人類の100大発明','人類百大發明','人类百大发明'],
+      ['/museum/cosmic-zoom.html','원자에서 우주까지','From an Atom to the Universe','原子から宇宙まで','從原子到宇宙','从原子到宇宙'],
+      ['/museum/world-architecture-3d.html','세계 10대 건축물','Ten Great Buildings, Cut Open','世界の名建築10','世界十大建築','世界十大建筑'],
+      ['/specials/','3D 스페셜','3D Specials','3Dスペシャル','3D 特輯','3D 特辑'],
+      ['/museum/impact-to-humans-3d.html','충돌에서 인류까지','From Impact to Humankind','衝突から人類へ','從撞擊到人類','从撞击到人类'],
+      ['/museum/naval-battles-12-3d.html','세계 12대 해전','Twelve Great Sea Battles','世界12大海戦','世界十二大海戰','世界十二大海战'],
+      ['/museum/silkroad-trade-3d.html','실크로드 3D 교역','Silk Road Trade in 3D','シルクロード3D交易','絲路 3D 貿易','丝路 3D 贸易'],
+      ['/museum/earth-time-machine-3d.html','지구 타임머신','Earth Time Machine','地球タイムマシン','地球時光機','地球时光机'],
+      ['/museum/human-migration-3d.html','인류 대이동 70,000년','70,000 Years of Human Migration','人類の大移動 70,000年','人類大遷徙 70,000年','人类大迁徙 70,000年'],
+      ['/museum/first-ocean-crossings-3d.html','인류 최초의 대양 횡단','The First Ocean Crossings','人類初の大洋横断','人類最初的跨洋航行','人类最初的跨洋航行'],
+      ['/museum/earth-at-night-3d.html','전기가 세상을 바꾼 밤','The Night Electricity Changed','電気が世界を変えた夜','電力改變世界的夜晚','电力改变世界的夜晚'],
+      ['/museum/mass-extinctions-3d.html','5대 대멸종 타임머신','Time Machine: Five Mass Extinctions','五大絶滅タイムマシン','五次大滅絕時光機','五次大灭绝时光机'],
+      ['/museum/lost-cities-10-3d.html','사라진 고대 도시 10선','Ten Lost Cities','消えた古代都市10選','十座消失的古城','十座消失的古城'],
+      ['/specials/chibi-battle-3d.html','적벽대전','Red Cliffs','赤壁の戦い','赤壁之戰','赤壁之战'],
+      ['/specials/divine-comedy-3d.html','단테 신곡','The Divine Comedy','ダンテ 神曲','但丁神曲','但丁神曲'],
+      ['/specials/journey-to-the-west-3d.html','서유기','Journey to the West','西遊記','西遊記','西游记'],
+      ['/specials/20000-leagues-3d.html','해저 2만 리','Twenty Thousand Leagues Under the Seas','海底二万里','海底兩萬里','海底两万里']]]
   ];
-
-  function measure(){
-    W=window.innerWidth||docEl.clientWidth||390;
-    H=window.innerHeight||docEl.clientHeight||844;
-    DPR=Math.min(window.devicePixelRatio||1,2.5);
-    cv.width=Math.max(1,Math.round(W*DPR)); cv.height=Math.max(1,Math.round(H*DPR));
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    var cr=cardEl.getBoundingClientRect();
-    C={l:cr.left,r:cr.right,t:cr.top,b:cr.bottom,w:cr.width,h:cr.height,cx:cr.left+cr.width/2,cy:cr.top+cr.height/2};
-    var ur=umbEl.getBoundingClientRect(), s=ur.width/64;
-    G={cx:ur.left+ur.width/2,top:ur.top+20*s,shoulder:ur.top+38*s,half:18*s,s:s,bot:cr.bottom};
+  var L=null,q0=(/[?&]lang=([\w-]+)/.exec(location.search)||[])[1];
+  try{ L=localStorage.getItem('usan_lang'); }catch(e){}
+  if(q0) L={ko:'ko',en:'en',ja:'ja','zh-tw':'zh-TW','zh-hant':'zh-TW','zh-hk':'zh-TW',zh:'zh-CN','zh-cn':'zh-CN','zh-hans':'zh-CN'}[q0.replace(/_/g,'-').toLowerCase()]||L;
+  if(!T[L]){ var n=String(navigator.language||'ko').toLowerCase(); L=n.indexOf('en')===0?'en':n.indexOf('ja')===0?'ja':n.indexOf('zh')===0?(/(tw|hk|mo|hant)/.test(n)?'zh-TW':'zh-CN'):'ko'; }
+  var t=T[L],li=K.indexOf(L),R=document.documentElement,$=function(i){return document.getElementById(i);};
+  R.setAttribute('data-lang',L); R.lang=L==='zh-TW'?'zh-Hant':L==='zh-CN'?'zh-Hans':L;
+  document.title=t[0]+' — usannote.com';
+  $('h').textContent=t[0]; $('b').textContent=t[1]; $('q').placeholder=t[2]; $('q').setAttribute('aria-label',t[2]); $('home').textContent=t[3]; $('none').textContent=t[5];
+  function item(w,c){ var l=document.createElement('li'),a=document.createElement('a'); a.href=w[0]; a.textContent=w[li+1]; l.style.setProperty('--c',c); l.appendChild(a); return l; }
+  var all=[],grid=$('grid'); grid.textContent='';
+  C.forEach(function(c){
+    var s=document.createElement('section'),h=document.createElement('h2'),u=document.createElement('ul'); s.className='cat'; s.style.setProperty('--c',c[0]); h.textContent=c[2][li]; s.appendChild(h);
+    c[3].forEach(function(w,i){ all.push([w,c]); if(i<4) u.appendChild(item(w,c[0])); });
+    if(c[3].length>4){ var m=item([c[1],t[7]+' →',t[7]+' →',t[7]+' →',t[7]+' →',t[7]+' →'],c[0]); m.firstChild.className='all'; u.appendChild(m); }
+    s.appendChild(u); grid.appendChild(s);
+  });
+  function show(list,title){ var u=$('res'); u.textContent=''; list.forEach(function(x){ u.appendChild(item(x[0],x[1][0])); }); $('fh').textContent=title; $('found').hidden=false; }
+  /* 잘못 적힌 주소와 낱말이 겹치는 작품을 먼저 권한다: /roman-map → 로마 제국 */
+  var tok=function(s){ return s.toLowerCase().split(/[^a-z0-9]+/).filter(function(x){ return x.length>1&&!/^(3d|map|html?|museum|specials|index|the|to|en|ko|ja|zh|tw|cn|php)$/.test(x); }); };
+  var path=''; try{ path=decodeURIComponent(location.pathname); }catch(e){ path=location.pathname; }
+  var want=tok(path),near=all.map(function(x){ var k=tok(x[0][0]+' '+x[0][2]); return [x,want.filter(function(w){ return k.some(function(y){ return y===w||(w.length>3&&y.indexOf(w)===0)||(y.length>3&&w.indexOf(y)===0); }); }).length]; })
+    .filter(function(x){ return x[1]; }).sort(function(a,b){ return b[1]-a[1]; }).slice(0,2).map(function(x){ return x[0]; });
+  function idle(){ grid.hidden=false; $('none').hidden=true; if(near.length) show(near,t[6]); else $('found').hidden=true; }
+  var norm=function(s){ return s.toLowerCase().replace(/[\s·・,.:]/g,''); };
+  function find(){
+    var v=norm($('q').value); if(!v){ idle(); return; }
+    var hit=all.filter(function(x){ return x[0].slice(1).concat(x[1][2]).some(function(s){ return norm(s).indexOf(v)>=0; }); });
+    show(hit,t[4]+' '+hit.length); $('none').hidden=!!hit.length; grid.hidden=!!hit.length;
   }
-
-  /* 우산 지붕 곡선 아래 = 비 100% 차단 (v5 스플래시와 동일 — 기둥은 카드 하단까지만 이어짐) */
-  function inShelter(x,y){
-    if(!G||y<G.top||y>G.bot+6) return false;
-    if(y>=G.shoulder) return Math.abs(x-G.cx)<G.half;
-    var t=(y-G.top)/(G.shoulder-G.top);
-    return Math.abs(x-G.cx)<G.half*Math.sqrt(t>0?t:0);
-  }
-  function blocked(x,y,fs){
-    var w=fs*0.38+1, h=fs*0.42+1;
-    return inShelter(x,y-h)||inShelter(x,y+h)||inShelter(x-w,y-h)||inShelter(x+w,y-h)||inShelter(x-w,y+h)||inShelter(x+w,y+h)||inShelter(x-w,y)||inShelter(x+w,y)||inShelter(x,y);
-  }
-
-  /* 카드(우산 그늘) 안쪽 = CARD_DIM배로 은은하게, 카드 밖 FEATHER px 안에서 부드럽게 원래 밝기로 (라운드 사각형 SDF) */
-  function shadeAt(x,y){
-    if(!C) return 1;
-    var qx=Math.abs(x-C.cx)-(C.w/2-RADIUS), qy=Math.abs(y-C.cy)-(C.h/2-RADIUS);
-    var ox=qx>0?qx:0, oy=qy>0?qy:0, mm=Math.max(qx,qy);
-    var sd=Math.sqrt(ox*ox+oy*oy)+(mm<0?mm:0)-RADIUS;
-    if(sd<=0) return CARD_DIM;
-    if(sd>=FEATHER) return 1;
-    var p=sd/FEATHER; p=p*p*(3-2*p);
-    return CARD_DIM+(1-CARD_DIM)*p;
-  }
-
-  function build(){
-    cols=[];
-    for(var li=0;li<LAYERS.length;li++){
-      var L=LAYERS[li], n=Math.max(1,Math.round(W/L.col)), arr=[], sp=W/n;
-      for(var i=0;i<n;i++){
-        arr.push({
-          x: i*sp+sp*0.5+(rnd(L.seed+i*3)-0.5)*L.fs*0.7,
-          spd: L.spd*(0.78+0.5*rnd(L.seed+i*17)),
-          off: rnd(L.seed+i*29)*3000,
-          trail: L.tMin+Math.floor(rnd(L.seed+i*41)*(L.tMax-L.tMin+1)),
-          gold: !!L.gold&&rnd(L.seed+i*53)<0.5,
-          sd: (i+1)*97+li*131
-        });
-      }
-      cols.push(arr);
-    }
-    /* 카드 상단 골드 림(우산노트 지붕)에 닿은 빗방울이 금색 #D9B154 0·1 방울로 튀어 오름 */
-    roofs=[];
-    if(C){
-      var span=C.w-56, rn=Math.max(5,Math.round(span/34));
-      for(var ri=0;ri<rn;ri++){
-        var rp=0.78+0.62*rnd(ri*7.3+2);
-        roofs.push({
-          x: C.l+28+((ri+0.5)/rn)*span+(rnd(ri*13.7+5)-0.5)*18,
-          ch: rnd(ri*3.1+9)>0.5?'1':'0',
-          ph: rnd(ri*5.7+1)*rp, period: rp,
-          life: 0.46+0.18*rnd(ri*11.1+4),
-          amp: 9+10*rnd(ri*17.3+6),
-          drift: (rnd(ri*19.7+8)-0.5)*22,
-          sz: 9.5+2.5*rnd(ri*23.9+3)
-        });
-      }
-    }
-  }
-
-  function drawRain(t){
-    for(var li=0;li<LAYERS.length;li++){
-      var L=LAYERS[li], arr=cols[li];
-      ctx.font='700 '+L.fs+'px "Courier New",Courier,ui-monospace,monospace';
-      ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-      for(var ci=0;ci<arr.length;ci++){
-        var c=arr[ci], span=H+c.trail*L.gap+24;
-        var head=((t*c.spd+c.off)%span)-c.trail*L.gap;
-        for(var k=0;k<c.trail;k++){
-          var y=head-k*L.gap;
-          if(y<-L.gap||y>H+L.gap) continue;
-          var fy=y-L.fs*0.34;
-          if(blocked(c.x,fy,L.fs)) continue;
-          var f=shadeAt(c.x,fy);
-          if(f<0.03) continue;
-          var slot=Math.round(y/L.gap);
-          var dg=rnd(c.sd+slot*7.31)>0.5?'1':'0';
-          ctx.globalAlpha=f;
-          if(k===0){ ctx.fillStyle=c.gold?'rgba(242,202,99,0.80)':L.lead; }
-          else { var ff=1-k/c.trail; ctx.fillStyle='rgba('+L.rgb+','+(L.a*(0.34+0.95*ff)).toFixed(3)+')'; }
-          ctx.fillText(dg,c.x,y);
-        }
-      }
-    }
-    ctx.globalAlpha=1;
-  }
-
-  function drawRoofSparks(t){
-    if(!C||!roofs.length) return;
-    ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-    for(var i=0;i<roofs.length;i++){
-      var r=roofs[i], lt=(t+r.ph)%r.period;
-      if(lt>r.life) continue;
-      var p=lt/r.life;
-      var al=0.88*Math.pow(1-p,0.55)*Math.min(1,p*7+0.35);
-      ctx.font='700 '+r.sz.toFixed(1)+'px "Courier New",Courier,ui-monospace,monospace';
-      ctx.fillStyle='rgba(217,177,84,'+al.toFixed(3)+')';
-      ctx.fillText(r.ch, r.x+r.drift*p, C.t-3-4*r.amp*p*(1-p));
-    }
-  }
-
-  function paint(t){
-    ctx.globalAlpha=1;
-    ctx.clearRect(0,0,W,H);
-    drawRain(t);
-    drawRoofSparks(t);
-  }
-
-  function frame(now){
-    raf=0;
-    if(rm) return;
-    if(!t0) t0=now;
-    var t=(now-t0)/1000; if(t<0) t=0;
-    paint(t);
-    raf=requestAnimationFrame(frame);
-  }
-  function start(){ if(raf||rm) return; t0=0; raf=requestAnimationFrame(frame); }
-  function stop(){ if(raf){ cancelAnimationFrame(raf); raf=0; } t0=0; }
-
-  var mq=null;
-  try{ mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null; }catch(e){}
-  rm=!!(mq&&mq.matches);
-
-  function applyMotion(){
-    cv.setAttribute('data-rain', rm?'static':'on');
-    if(rm){ stop(); paint(STILL_T); } else { start(); }
-  }
-  function onMq(){ rm=!!(mq&&mq.matches); applyMotion(); }
-  if(mq){ if(mq.addEventListener) mq.addEventListener('change', onMq); else if(mq.addListener) mq.addListener(onMq); }
-
-  measure(); build(); applyMotion();
-  window.addEventListener('resize', function(){ measure(); build(); if(rm) paint(STILL_T); });
-  document.addEventListener('visibilitychange', function(){ if(!document.hidden){ t0=0; if(rm) paint(STILL_T); } });
+  $('q').addEventListener('input',find);
+  $('f').addEventListener('submit',function(e){ e.preventDefault(); var a=$('q').value.trim()&&$('res').querySelector('a'); if(a) location.href=a.href; });
+  idle();
 })();
 </script>
 </body>
