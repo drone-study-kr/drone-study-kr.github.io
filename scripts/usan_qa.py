@@ -1253,7 +1253,7 @@ TURN_JS = """async (tap) => { const m = document.querySelector('#uwb .uwb-box.us
     ms: c.transitionDuration, prop: c.transitionProperty, mid: Math.abs(at[0] - parseFloat(c.width) / 2) < 1 && Math.abs(at[1] - parseFloat(c.height) / 2) < 1 }; }""".replace('TEXT', r"""() => {
     const cv = document.createElement('canvas'); cv.width = cv.height = 1; const x = cv.getContext('2d', { willReadFrequently: true }), px = v => { x.clearRect(0, 0, 1, 1); x.fillStyle = v; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data]; };
     const lum = v => { const f = u => { u /= 255; return u <= .03928 ? u / 12.92 : ((u + .055) / 1.055) ** 2.4; }; return .2126 * f(v[0]) + .7152 * f(v[1]) + .0722 * f(v[2]); }, W = document.querySelector('.theme-pop:not([hidden]), .usn-set, .uwb-pop:not([hidden])'); if (!W) return null; let low = [99, ''];
-    for (const e of W.querySelectorAll('*')) { const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.data.trim()).join(''); if (!/[\\p{L}\\d]/u.test(t) || !e.getClientRects().length || e.closest('[disabled],.is-off')) continue;
+    for (const e of W.querySelectorAll('*')) { const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.data.trim()).join(''); if (!/[\p{L}\d]/u.test(t) || !e.getClientRects().length || e.closest('[disabled],.is-off')) continue;
       let bg = null; for (let n = e; n && !bg; n = n.parentElement) { const v = px(getComputedStyle(n).backgroundColor); if (v[3] > 200 || n === W) bg = v; } const a = lum(px(getComputedStyle(e).color)), z = lum(bg), k = (Math.max(a, z) + .05) / (Math.min(a, z) + .05); if (k < low[0]) low = [k, t.slice(0, 16)]; }
     return low; }""")
 
@@ -1261,7 +1261,10 @@ TURN_JS = """async (tap) => { const m = document.querySelector('#uwb .uwb-box.us
 async def gear_turn(p):
     """⚙ 자리 · 누르기 · 회전 위반 목록과 설정 창 글자의 가장 낮은 명암비. 끝나면 동작 줄이기를 되돌린다"""
     bad = []
-    t = await p.evaluate(TURN_JS, True)
+    for _ in range(3):                                           # 그림이 몇 초씩 멈추는 검사 서버에서는 3.5초 접힘이 재는 도중에 끼어든다. 세 번 모두 안 되면 진짜다
+        t = await p.evaluate(TURN_JS, True)
+        if not t or t['opened'] and t['set'] and not t['left']:
+            break
     if not t:
         return ['⚙ 를 잴 수 없음: 공용 네모 ⚙ 가 없음'], None
     ok = lambda L, end: abs(L[-1] - end) < .6 and all(-90.6 < x < .6 for x in L)
@@ -1305,9 +1308,9 @@ def genre_bad(root, g, key):
     far = lambda v, w: len(v.split(',')) != 3 or any(abs(int(a) - b) > 2 for a, b in zip(v.split(','), w))
     out = ['장르가 %s 이어야 하는데 %s' % (key, g['k'] or '없음')] if g['k'] != key else []
     if far(g['edge'], c):
-        out.append('%s: ⚙ 테두리가 장르 색 %s 이 아님(%s)' % (C['name'], C['color'], g['edge'] or '없음'))
+        out.append('%s: ⚙ 테두리가 장르 색 %s 이 아님(%s)' % (C.get('name', key), C['color'], g['edge'] or '없음'))
     if far(g['bg'], [d[i] * .9 + c[i] * .1 for i in range(3)]):
-        out.append('%s: 펼친 상자 바탕이 장르 딥 틴트가 아님(%s)' % (C['name'], g['bg'] or '없음'))
+        out.append('%s: 펼친 상자 바탕이 장르 딥 틴트가 아님(%s)' % (C.get('name', key), g['bg'] or '없음'))
     return out
 
 
