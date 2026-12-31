@@ -1,12 +1,12 @@
 {
  "bible-map.html": {
   "verdict": "PASS",
-  "score": 87,
-  "hash": "c96e203bae0826b6",
+  "score": 86,
+  "hash": "40b6c5dc0522b886",
   "date": "2026-12-31",
   "scenes": [
-   89,
-   89,
+   88,
+   90,
    88,
    82,
    88,
@@ -18,13 +18,13 @@
  "crusades-map.html": {
   "verdict": "PASS",
   "score": 87,
-  "hash": "b21b977ba482d4cf",
+  "hash": "6ea229d21acf5437",
   "date": "2026-12-31",
   "scenes": [
-   92,
-   93,
    91,
-   96,
+   93,
+   92,
+   95,
    89,
    92,
    78
@@ -34,7 +34,7 @@
  "exploration-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "d94aa290e84e88df",
+  "hash": "6cafdb1c30348261",
   "date": "2026-12-31",
   "scenes": [
    96,
@@ -50,7 +50,7 @@
  "history-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "f5e2909e46efc86a",
+  "hash": "0e72751d1fdd7441",
   "date": "2026-12-31",
   "scenes": [
    96,
@@ -78,11 +78,11 @@
  },
  "money-power-map.html": {
   "verdict": "PASS",
-  "score": 87,
-  "hash": "1e0bdda446bdc8de",
+  "score": 86,
+  "hash": "3ea02b52f4ddd045",
   "date": "2026-12-31",
   "scenes": [
-   93,
+   92,
    93,
    95,
    88,
@@ -281,7 +281,7 @@
  "roman-empire-map.html": {
   "verdict": "PASS",
   "score": 93,
-  "hash": "a4a8081ae62a9f29",
+  "hash": "5048a86eb92144bf",
   "date": "2026-12-31",
   "scenes": [
    92,
@@ -290,7 +290,7 @@
    95,
    94,
    94,
-   95
+   94
   ],
   "why": []
  },
@@ -379,7 +379,7 @@
  "world-civ-map.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "2874f5599d6ccce2",
+  "hash": "b9d8a3dafae00335",
   "date": "2026-12-31",
   "scenes": [
    85,
@@ -394,8 +394,8 @@
  },
  "ww1-map.html": {
   "verdict": "PASS",
-  "score": 89,
-  "hash": "2eefdadb5e8ddc46",
+  "score": 90,
+  "hash": "d04c7f9b8359bbaf",
   "date": "2026-12-31",
   "scenes": [
    96,
@@ -410,15 +410,15 @@
  },
  "ww2-map.html": {
   "verdict": "PASS",
-  "score": 86,
-  "hash": "1e1fd8038ef60b72",
+  "score": 85,
+  "hash": "b6efe109d5fc1fb2",
   "date": "2026-12-31",
   "scenes": [
    90,
    95,
    91,
    90,
-   94,
+   93,
    76,
    87
   ],

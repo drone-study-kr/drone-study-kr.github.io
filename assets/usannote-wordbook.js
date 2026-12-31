@@ -475,6 +475,8 @@ function pkEnd(e){if(!mv||mv.f!=='pk'||e.pointerId!==mv.id)return;var m=mv,M;mv=
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(k){pk.addEventListener(k,pkEnd)});
 pk.addEventListener('click',function(e){if(pk._d&&e.timeStamp-pk._d<400){pk._d=0;return}open(cur);head.focus({preventScroll:true})});
 addEventListener('resize',function(){mv=null;seat()});
+/* 서명·거리 칩은 자막과 막대를 따라 오르내린다. 옆 탭이 나와 있는 동안 자리를 다시 잰다. 막대가 숨은 동안에는 그대로 둔다(다시 나올 때 겹치지 않게) */
+setInterval(function(){if(!pk.hidden&&!mv&&!D.hidden&&!/(^| )(unh-idle|usn-quiet|usn-hide|ux-idle\S*|ov-idle)( |$)/.test(R.className))seatPk()},400);
 {var tw=turned();new MutationObserver(function(){var t=turned();if(t!==tw){tw=t;seat()}}).observe(R,{attributes:true,attributeFilter:['class']})}
 
 /* ── 바로 가기 ──  지금 보는 편이면 그 자리에서 옮기고, 다른 편이나 다른 언어면 그 주소를 연다 */

@@ -112,6 +112,8 @@ html.ux-land.land-ccw #uwb .uwb-lay{left:0;top:100vh;transform:rotate(-90deg)}
 html.uwb-light #uwb .uwb-dlg{border-color:rgba(128,84,0,.4)}
 html.uwb-see #uwb .uwb-dlg{text-shadow:0 0 3px var(--ub-bg),0 0 7px var(--ub-bg)}html.uwb-see #uwb .uwb-dlg .uwb-p{text-shadow:none}
 #uwb .uwb-dlg[open]{display:flex;flex-direction:column}
+/* 로딩 화면이 걷힐 때 #uwb 가 서서히 나타나는 동안에는 새 겹이 생겨 다른 단추가 창 위로 올라온다. 창이 열려 있으면 바로 보인다 */
+#uwb:has(.uwb-dlg[open]){opacity:1!important;transition:none!important;animation:none!important}
 #uwb .uwb-dlg.uwb-mv{border-color:var(--ub-gold);box-shadow:0 24px 60px rgba(0,4,14,.6);-webkit-user-select:none;user-select:none}#uwb .uwb-dlg.uwb-tuck{opacity:.5}
 #uwb .uwb-dlg>.uwb-top{display:flex;align-items:center;padding:3px 6px 0 18px;flex:none;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 #uwb .uwb-dlg.uwb-mv>.uwb-top{cursor:grabbing}#uwb .uwb-dlg>.uwb-top:focus-visible{outline-offset:-3px;border-radius:15px}
