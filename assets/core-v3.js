@@ -4,7 +4,7 @@
 
    쓰는 법   <script src="assets/core-v3.js" data-episode="episodes/이름/episode.json" defer></script>   (한 페이지에 이 한 줄)
              전편 공용 조작 막대 assets/usannote-hud.js 는 이 파일보다 먼저 부른다(설정은 assets/hud-config.json)
-   주소 옵션 ?clean=1 촬영 화면 · ?scene=3 시작 장면 · ?lint=1 숫자 약어 검사표 · ?lang=en 언어
+   주소 옵션 ?clean=1 촬영 화면 · ?scene=3 시작 장면 · ?year=117 그해의 장면(assets/usannote-deeplink.js) · ?lint=1 숫자 약어 검사표 · ?lang=en 언어
    검사      node core-v3.js check episode.json   (형식 오류와 숫자 약어를 줄 단위로 알려 준다)
 
    고칠 때   조명·바다·지형 → gfx, shaders, globe    자막·카드·패널 → shell, adapter    3모드·안내 → museum
@@ -198,7 +198,7 @@ var HTML_BOOT=String.raw`<div id="usBoot" role="status">
 </div>`;
 (function(){ var s=doc.createElement('style'); s.textContent=CSS_BOOT; (doc.head||root).appendChild(s); })();
 function A(p){ return BASE+p; }
-var EP=null, EPURL='', dclQ=[], loadQ=[], cleanLang=CLEAN?'en':(QS.get('lang')||null);
+var EP=null, EPURL='', dclQ=[], loadQ=[], cleanLang=CLEAN?'en':((window.USN_LINK&&USN_LINK.link.lang)||QS.get('lang')||null);
 var USN=window.USN={ version:VERSION, clean:CLEAN, rs:'loading', errors:[], numbers:{found:0,expanded:0}, start:null,
   years:years, year:year, sceneYear:sceneYear, decode:function(s){ return typeof s==='string'?decodeGeom(s):s; }, abbr:abbr, expand:expand, check:check,
   yearText:function(y){ return y<0?'BC '+(-y):String(y); },
@@ -19081,7 +19081,13 @@ function pageSlug() { return EP.slug; }
 function mapUrl(slug) { return new URL(slug + '.html', OPT.mapBase || location.href.split(/[?#]/)[0]).href; }
 function thumbUrl(slug) { var m = mapOf(slug); if (m && m.thumb) return m.thumb; return (OPT.thumbs && OPT.thumbs !== '0') ? OPT.thumbs.replace('{slug}', slug) : new URL('assets/thumbs/' + slug + '.webp', OPT.mapBase || location.href.split(/[?#]/)[0]).href; }
 /* 공유 주소는 언제나 공개 주소. 어느 버튼에서 왔는지 ref 로만 남긴다 */
-function shareUrl(ch) { return (OPT.shareBase || 'https://usannote.com/') + S.slug + '.html?ref=quiz-' + ch; }
+function shareUrl(ch) {
+  var q = '', p = w.USN_LINK && S.slug === pageSlug() ? w.USN_LINK.params() : {}; p.lang = lang();   /* 지금 보던 해 · 언어로 열린다 */
+  ['year', 'scene', 'lang'].forEach(function (k) { if (p[k]) q += k + '=' + enc(p[k]) + '&'; });
+  return (OPT.shareBase || 'https://usannote.com/') + S.slug + '.html?' + q + 'ref=quiz-' + ch;
+}
+/* 공유 버튼을 누른 순간을 알린다(실제로 공유를 마쳤을 때의 'share' 와 따로) */
+function tap(ch, fn) { return function () { emit('share_tap', { channel: ch }); fn(); }; }
 
 /* ───────── 상태 ───────── */
 var S = { slug: '', lang: '', view: '', i: 0, set: [], hits: [], picked: -1, reason: '', shape: '', blob: null, imgUrl: '', job: 0 };
@@ -19276,12 +19282,12 @@ function drawResult() {
   ['wide', 'tall'].forEach(function (k) { var b = btn('', t(k), function () { if (S.shape !== k) { S.shape = k; draw(); } }); b.setAttribute('aria-pressed', S.shape === k ? 'true' : 'false'); seg.appendChild(b); });
   bar.appendChild(seg); A.appendChild(bar);
   var g = el('div', 'acts'), files = canFiles();
-  if (files) g.appendChild(btn('act pri', t('send'), function () { shareSheet('sheet'); }));
-  g.appendChild(btn('act', t('kakao'), kakao));
-  g.appendChild(btn('act', 'Threads', function () { popup('threads', 'https://www.threads.com/intent/post?text=' + enc(shareText()) + '&url=' + enc(shareUrl('threads'))); }));
-  g.appendChild(btn('act', 'X', function () { popup('x', 'https://x.com/intent/tweet?text=' + enc(shareText()) + '&url=' + enc(shareUrl('x'))); }));
-  g.appendChild(btn('act half', t('save'), save));
-  g.appendChild(btn('act half', t('copy'), function () { copy(shareUrl('link'), t('copied'), 'link'); }));
+  if (files) g.appendChild(btn('act pri', t('send'), tap('sheet', function () { shareSheet('sheet'); })));
+  g.appendChild(btn('act', t('kakao'), tap('kakao', kakao)));
+  g.appendChild(btn('act', 'Threads', tap('threads', function () { popup('threads', 'https://www.threads.com/intent/post?text=' + enc(shareText()) + '&url=' + enc(shareUrl('threads'))); })));
+  g.appendChild(btn('act', 'X', tap('x', function () { popup('x', 'https://x.com/intent/tweet?text=' + enc(shareText()) + '&url=' + enc(shareUrl('x'))); })));
+  g.appendChild(btn('act half', t('save'), tap('save', save)));
+  g.appendChild(btn('act half', t('copy'), tap('link', function () { copy(shareUrl('link'), t('copied'), 'link'); })));
   A.appendChild(g);
   if (touch()) A.appendChild(el('p', 'hint', t('hold')));
   /* 오른쪽: 다음 지도 */
@@ -19468,7 +19474,7 @@ function fromBank(bank, slug, more) {
 
 /* ───────── 시작 ───────── */
 S.slug = pageSlug();
-w.USANQuiz = { version: '1.0.1', open: open, close: function () { close('api'); }, isOpen: function () { return !!host; }, register: register, fromBank: fromBank, picks: picks, drawGlobe: globe, render: function (o) { S.lang = o.lang ? norm(o.lang) : S.lang; return render(o); }, data: function () { return DATA; }, reset: function () { try { localStorage.removeItem(STORE); } catch (e) {} },
+w.USANQuiz = { version: '1.0.2', open: open, close: function () { close('api'); }, isOpen: function () { return !!host; }, register: register, fromBank: fromBank, picks: picks, drawGlobe: globe, render: function (o) { S.lang = o.lang ? norm(o.lang) : S.lang; return render(o); }, data: function () { return DATA; }, reset: function () { try { localStorage.removeItem(STORE); } catch (e) {} },
   setMap: function (slug) { if (!mapOf(slug)) return false; S.slug = slug; W.used = false; W.wait = 0; W.prev = null; W.seen = {}; return true; },
   state: function () { return { map: S.slug, view: host ? S.view : '', i: S.i, hits: S.hits.slice(), reason: S.reason, used: W.used, image: S.blob ? S.blob.size : 0 }; } };
 new MutationObserver(function () { if (host) draw(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
@@ -19584,7 +19590,7 @@ function boot(){
     var c=check(EP); USN.report=c; if(c.errors.length){ fail('episode.json 을 고쳐야 합니다 ('+c.errors.length+'곳)',c.errors); return; }
     if(EP.numbers==='full'||QS.get('lint')==='1'){ USN.source=JSON.parse(JSON.stringify(EP,function(k,v){ return k==='geo'||k==='map2d'||k==='reveal'?undefined:v; })); USN.numbers.found=lintEpisode(USN.source).length; } if(EP.numbers==='full') USN.numbers.expanded=expandEpisode(EP);
     defaults(); window.__EP_GEO__=EP.geo; if(EP.geo.extra) window.USAN_1453_REGIONS=EP.geo.extra; if(EP.reveal.type==='show') window.ROME_SHOW=EP.reveal;
-    var q=parseInt(QS.get('scene'),10); if(q>=1&&q<=EP.scenes.length) USN.start=q-1; else if(CLEAN&&EP.clean&&EP.clean.startScene) USN.start=EP.clean.startScene-1;
+    var lk=window.USN_LINK?USN_LINK.start(EP.scenes):null, q=parseInt(QS.get('scene'),10); if(lk!=null) USN.start=lk; else if(q>=1&&q<=EP.scenes.length) USN.start=q-1; else if(CLEAN&&EP.clean&&EP.clean.startScene) USN.start=EP.clean.startScene-1;
     USN.ran=[]; if((USN.lang()||'ko')!=='ko') root.classList.add('i18n-pending'); meta(); css();
     MOD.filter(function(m){ return m.head; }).forEach(run); html(); MOD.filter(function(m){ return !m.head; }).forEach(function(m){ if(m.id==='map-ux') USN.rs='interactive'; run(m); });
     USN.rs='interactive'; dclQ.splice(0).forEach(function(f){ try{ f(); }catch(e){ USN.errors.push(String(e&&e.stack||e)); setTimeout(function(){ throw e; },0); } }); USN.rs='complete';
