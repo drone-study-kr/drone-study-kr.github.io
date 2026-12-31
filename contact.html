@@ -2,18 +2,29 @@
 <html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
-<script src="assets/shell/usn-head.js?v=1.2"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/shell/usn-head.js?v=1.4"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우산노트">
 <meta name="theme-color" content="#0B1830">
 <title>문의 — 우산노트</title>
 <meta name="description" content="우산노트 오류 제보, 저작권, 제휴, 개인정보 문의 안내.">
 <link rel="canonical" href="https://usannote.com/contact.html">
+<!-- USN-SCHEMA:START --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://usannote.com/#organization","name":"우산노트","alternateName":"Usan Note","url":"https://usannote.com/","logo":{"@type":"ImageObject","url":"https://usannote.com/icons/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@usannote","https://www.instagram.com/usannote/","https://www.threads.net/@usannote","https://x.com/usannote"]},{"@type":"WebSite","@id":"https://usannote.com/#website","url":"https://usannote.com/","name":"우산노트","alternateName":"Usan Note","inLanguage":["ko","en","ja","zh-Hant","zh-Hans"],"publisher":{"@id":"https://usannote.com/#organization"}},{"@type":"ContactPage","@id":"https://usannote.com/contact.html#webpage","url":"https://usannote.com/contact.html","name":"문의 — 우산노트","description":"우산노트 오류 제보, 저작권, 제휴, 개인정보 문의 안내.","inLanguage":["ko","en","ja","zh-Hant","zh-Hans"],"isPartOf":{"@id":"https://usannote.com/#website"},"publisher":{"@id":"https://usannote.com/#organization"},"datePublished":"2026-12-31T07:50:19+09:00","dateModified":"2027-01-01T01:16:01+09:00","primaryImageOfPage":{"@type":"ImageObject","url":"https://usannote.com/assets/brand/og-bv6-1200x630.png"},"breadcrumb":{"@id":"https://usannote.com/contact.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://usannote.com/contact.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"우산노트","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"문의","item":"https://usannote.com/contact.html"}]}]}</script><!-- USN-SCHEMA:END -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="우산노트">
 <meta property="og:title" content="문의 — 우산노트">
 <meta property="og:description" content="우산노트 오류 제보, 저작권, 제휴, 개인정보 문의 안내.">
 <meta property="og:url" content="https://usannote.com/contact.html">
 <meta property="og:image" content="https://usannote.com/assets/brand/og-bv6-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="문의 — 우산노트">
+<meta name="twitter:description" content="우산노트 오류 제보, 저작권, 제휴, 개인정보 문의 안내.">
+<meta name="twitter:image" content="https://usannote.com/assets/brand/og-bv6-1200x630.png">
 <link rel="icon" type="image/svg+xml" href="/icons/favicon-bv6.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32-bv6.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-bv6.png">
@@ -22,11 +33,11 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;background:#0B1830;color:#E9EEF6;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:16px 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:max(16px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 16px max(20px,env(safe-area-inset-left,0px))}
 .home{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#FBF7EE;font-weight:800;text-decoration:none}
 .home img{display:block;width:32px;height:32px;border-radius:8px}
 usn-select{min-height:44px;max-width:150px;padding:0 12px;border-radius:12px;border:1px solid rgba(236,242,250,.28);background:#132A4C;color:#FBF7EE;font:inherit;font-size:14px}
-main{max-width:760px;margin:0 auto;padding:20px 20px 64px;border-top:1px solid rgba(217,177,84,.45)}
+main{max-width:760px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right,0px)) calc(64px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));border-top:1px solid rgba(217,177,84,.45)}
 article{display:none;word-break:keep-all;overflow-wrap:anywhere}
 html[data-lang="ko"] [data-l="ko"],html[data-lang="en"] [data-l="en"],html[data-lang="ja"] [data-l="ja"],html[data-lang="zh-TW"] [data-l="zh-TW"],html[data-lang="zh-CN"] [data-l="zh-CN"]{display:block}
 [data-l="ja"],[data-l="zh-TW"],[data-l="zh-CN"]{word-break:normal}
