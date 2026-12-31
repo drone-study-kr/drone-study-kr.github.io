@@ -1,10 +1,13 @@
-/* 우산노트 '멍 때리기 배경화면' v2.3 (2026-12-31) — 홈(index.html) 전용
+/* 우산노트 '멍 때리기 배경화면' v3.0 (2026-12-31) — 홈(index.html) 전용
 
    1. 비는 입자 하나하나가 실제로 떨어지다 '지금' 우산 지붕 곡선에 부딪힌다. 우산을 옮기거나 키우는 도중에도 같은 판정을 쓴다
    2. 비 색은 골드와 시그니처 5색(세계사·전쟁사·종교·문명·경제사·과학·우주)뿐이다(COL). 3D 명작관 색은 단추에도 순환에도 없다. 순환할 때도 중간색을 만들지 않고 방울마다 차례로 갈아탄다
    3. 저장(PNG·MP4)은 같은 Scene 을 새로 만들어 굽는다. 시계는 화면 전용 함수(paintHands)와 DOM 에만 있고 Scene 에는 없다 → 저장본에 시각이 들어갈 길이 없다
    4. DPR 1.5 이하 · 첫 1.5초가 느리면 DPR 1.0 + 방울 절반 · prefers-reduced-motion 이면 오프닝 없이 멈춘 한 장
-   5. 저장하는 값: localStorage usannote_ambient_rain_v1(설정) · usannote_ambient_clockpos_v1(시계 위치) */
+   5. 조작은 오른쪽 위 큐브 한 상자(맨 위 안내·닫기 + 2×2 설정·다시 보기·시계·저장). 저장하는 동안에는 큐브·시계·안내 글을 화면에서도 숨긴다
+   6. 설정·안내 창이 닫혀 있고 assets/hud-config.json 의 ambientHideMs(3초) 동안 손대지 않으면 큐브와 안내 글이 사라진다.
+      다시 부르는 길은 빈 배경을 한 번 누르는 것뿐이다(우산·시계를 만지거나 끄는 동안에는 나타나지 않는다. 키보드는 Tab)
+   7. 저장하는 값: localStorage usannote_ambient_rain_v1(설정) · usannote_ambient_clockpos_v1(시계 위치) · usannote_ambient_tour_v1(안내를 봤는지) */
 (function (w, d) {
   'use strict';
   if (w.UsanAmbient) return;
@@ -38,7 +41,14 @@
     btn: ['멍때리기', 'Daydream', 'ぼんやり', '發呆', '发呆'],
     close: ['닫기', 'Close', '閉じる', '關閉', '关闭'], replay: ['오프닝 다시 보기', 'Replay the opening', 'オープニングをもう一度', '重播開場', '重播开场'],
     ctl: ['배경화면 설정', 'Wallpaper settings', '壁紙の設定', '桌布設定', '壁纸设置'],
-    hint: ['우산을 끌어 옮기고 두 손가락으로 크기 조절 · 빈 곳을 누르면 닫혀요', 'Drag the umbrella, pinch to resize · tap an empty spot to close', '傘をドラッグ、2本指で大きさ調整 · 空いた所をタップで閉じる', '拖曳雨傘移動、雙指縮放 · 點空白處關閉', '拖动雨伞移动、双指缩放 · 点空白处关闭'],
+    hint: ['빈 곳을 누르면 단추가 사라지고 다시 나타나요', 'Tap an empty spot to hide or show the buttons', '空いた所をタップするとボタンが消えたり現れたりします', '點空白處可隱藏或顯示按鈕', '点空白处可隐藏或显示按钮'],
+    help: ['사용 안내', 'How it works', '使い方', '使用說明', '使用说明'], skip: ['건너뛰기', 'Skip', 'スキップ', '略過', '跳过'], next: ['다음', 'Next', '次へ', '下一步', '下一步'], go: ['시작하기', 'Start', 'はじめる', '開始', '开始'],
+    t1: ['우산을 마음대로 놓아 보세요', 'Put the umbrella anywhere', '傘を好きな場所へ', '把雨傘放在任何地方', '把雨伞放在任何地方'],
+    b1: ['우산을 끌면 어디로든 옮겨져요. 가운데에 가까워지면 저절로 맞춰지고, 두 손가락이나 설정의 슬라이더로 크기를 바꿔요.', 'Drag the umbrella wherever you like. It snaps into place near the center. Pinch, or use the slider in settings, to change its size.', '傘はドラッグで自由に動かせます。中央に近づくとぴたりと合い、2本指か設定のスライダーで大きさを変えられます。', '拖曳雨傘即可移到任何位置，靠近中央時會自動對齊。用雙指或設定中的滑桿可調整大小。', '拖动雨伞即可移到任何位置，靠近中央时会自动对齐。用双指或设置中的滑块可调整大小。'],
+    t2: ['배경과 비 색을 골라요', 'Pick the backdrop and rain color', '背景と雨の色を選ぶ', '挑選背景與雨的顏色', '挑选背景与雨的颜色'],
+    b2: ['설정에서 배경과 비 색을 각각 여섯 가지 중에 골라요. ‘이동 시 시그니처 순환’을 고르면 우산을 옮길 때마다 비 색이 바뀌어요.', 'In settings, choose one of six backdrops and one of six rain colors. Pick “Change as it moves” and the rain changes color whenever you move the umbrella.', '設定で、背景と雨の色をそれぞれ6種類から選べます。「動かすと色が巡る」を選ぶと、傘を動かすたびに雨の色が変わります。', '在設定中，背景與雨的顏色各有六種可選。選「移動時輪換」，每次移動雨傘，雨的顏色就會改變。', '在设置中，背景与雨的颜色各有六种可选。选“移动时轮换”，每次移动雨伞，雨的颜色就会改变。'],
+    t3: ['그대로 배경화면으로 저장해요', 'Save it as your wallpaper', 'そのまま壁紙に保存', '直接存成桌布', '直接存成壁纸'],
+    b3: ['시계는 켜고 끌 수 있어요. 저장본에는 시계와 단추 없이 우산과 비만 담겨요. 가만히 두면 단추가 사라지고, 빈 곳을 한 번 누르면 다시 나타나요.', 'Turn the clock on or off. Saved files hold only the umbrella and the rain, with no clock or buttons. Leave the screen alone and the buttons fade; tap an empty spot once to bring them back.', '時計は表示と非表示を切り替えられます。保存した画像や映像には時計もボタンも入りません。しばらく触らないとボタンが消え、空いた所を1回タップすると戻ります。', '時鐘可以開關。存下的檔案只有雨傘和雨，沒有時鐘和按鈕。靜置片刻按鈕會消失，點一下空白處就會再出現。', '时钟可以开关。保存的文件只有雨伞和雨，没有时钟和按钮。静置片刻按钮会消失，点一下空白处就会再出现。'],
     grab: ['우산 옮기기: 방향키, 크기: + −', 'Move the umbrella: arrow keys, size: + −', '傘の移動: 矢印キー、大きさ: + −', '移動雨傘：方向鍵，大小：+ −', '移动雨伞：方向键，大小：+ −'],
     cOn: ['시계 숨기기', 'Hide clock', '時計を隠す', '隱藏時鐘', '隐藏时钟'], cOff: ['시계 보이기', 'Show clock', '時計を表示', '顯示時鐘', '显示时钟'],
     cDrag: ['시계를 끌어 옮기기 · 두 번 누르면 우산 아래로', 'Drag to move the clock · double-tap to put it back under the umbrella', '時計をドラッグで移動 · ダブルタップで傘の下へ', '拖曳移動時鐘 · 連點兩下回到傘下', '拖动移动时钟 · 双击回到伞下'],
@@ -361,12 +371,12 @@
   function give(blob, name) { var a = d.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; d.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }
   function canvas(W, H) { var c = d.createElement('canvas'); c.width = W; c.height = H; return c; }
   function savePng() {
-    if (busy) return Promise.resolve(null); busy = true;
+    if (busy) return Promise.resolve(null); busy = true; hush(true);
     var o = outSpec('png'), c = snapCfg(), mk = function () { return new Scene(o.w, o.h, copy(c), { den: o.k, base: o.base, seed: 7117 }); }, s = mk(), i, best = 0, bi = 0, q, cv = canvas(o.W, o.H), x = cv.getContext('2d');
     for (i = 0; i < 180; i++) { s.step(1 / 60); q = s.frags.length * .4 + s.rips.length * .5 + s.flash.length * 2 + s.beads.length; if (q > best) { best = q; bi = i; } }   /* 물방울이 가장 많이 튀는 순간 */
     s = mk(); for (i = 0; i <= bi; i++) s.step(1 / 60);
     paintBg(x, o.W, o.H, c.bg); x.scale(o.k, o.k); s.draw(x);
-    return new Promise(function (ok) { cv.toBlob(function (b) { busy = false; if (b) { give(b, 'usannote-wallpaper.png'); toast(T('saved')); } else toast(T('fail')); ok(lastSave = { kind: 'png', w: o.W, h: o.H, blob: b, cfg: c }); }, 'image/png'); });
+    return new Promise(function (ok) { cv.toBlob(function (b) { busy = false; setTimeout(function () { hush(false); }, 350); if (b) { give(b, 'usannote-wallpaper.png'); toast(T('saved')); } else toast(T('fail')); ok(lastSave = { kind: 'png', w: o.W, h: o.H, blob: b, cfg: c }); }, 'image/png'); });
   }
   var FPS = 60, SEC = 6, PRE = 30;   /* 앞 1.3초 오프닝 → 비 → 끝 0.5초는 오프닝 직전의 비로 겹쳐 넘어가 이음매 없이 반복 */
   function encoderFor(o) {
@@ -378,7 +388,7 @@
   /* 영상 만들기를 지원하지 않는 브라우저: 지금 비 색의 3초 반복 영상(색별 1개, 이름은 RAIN 과 같다) */
   function basicVideo() { var a = d.createElement('a'), n = RAIN[live ? live.ca : 0]; a.href = './assets/ambient/usannote-rain-3s-' + n + '-1080x1920-60fps.mp4'; a.download = 'usannote-rain-3s-' + n + '.mp4'; d.body.appendChild(a); a.click(); a.remove(); toast(T('basic')); return lastSave = { kind: 'basic', color: n }; }
   function saveMp4() {
-    if (busy) return Promise.resolve(null); busy = true;
+    if (busy) return Promise.resolve(null); busy = true; hush(true);
     var o = outSpec('mp4'), c = snapCfg(), t0 = performance.now(); toast(T('making') + ' 0%', true);
     return encoderFor(o).then(function (ec) {
       if (!ec) return basicVideo();
@@ -403,14 +413,14 @@
         }
         run();
       }).then(function () { enc.close(); if (err || !desc || out.length !== N) throw err || new Error('frames ' + out.length); var b = mp4(o.W, o.H, FPS, desc, out); give(b, 'usannote-wallpaper.mp4'); toast(T('saved')); return lastSave = { kind: 'mp4', w: o.W, h: o.H, frames: N, ms: Math.round(performance.now() - t0), blob: b, cfg: c }; });
-    }).catch(function (e) { if (isOpen()) toast(T('fail')); return lastSave = { kind: 'fail', err: String(e) }; }).then(function (r) { busy = false; return r; });
+    }).catch(function (e) { if (isOpen()) toast(T('fail')); return lastSave = { kind: 'fail', err: String(e) }; }).then(function (r) { busy = false; hush(false); return r; });
   }
 
   /* ───── 화면 ───── */
   var IC = {
     ctl: '<path d="M4 7h8M16 7h4M4 12h3M11 12h9M4 17h10M18 17h2"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="17" r="2"/>', replay: '<path d="M4.500 12a7.500 7.500 0 1 0 2.400-5.500"/><path d="M4.200 3.800v4.200h4.200"/><path d="M10.300 9.200v5.600l4.500-2.800z"/>',
     clock: '<circle cx="12" cy="12" r="8.600"/><path d="M12 7.400V12l3.100 2"/>', save: '<path d="M12 4v10.500M7.800 10.800l4.200 4.200 4.200-4.200M5 19.200h14"/>', close: '<path d="M6 6l12 12M18 6 6 18"/>',
-    png: '<rect x="3.500" y="5" width="17" height="14" rx="2.400"/><circle cx="8.600" cy="10" r="1.500"/><path d="M4.500 16.600l4.600-4.200 3.400 3.100 2.600-2.200 4.400 3.900"/>', mp4: '<rect x="3.500" y="5.500" width="17" height="13" rx="2.400"/><path d="M10.200 9.200v5.600l4.800-2.800z"/>'
+    help: '<path d="M8.500 9a3.500 3.500 0 1 1 5.200 3.050c-1.050.6-1.700 1.250-1.700 2.450v.3"/><path d="M12 18.200v.01"/>', png: '<rect x="3.500" y="5" width="17" height="14" rx="2.400"/><circle cx="8.600" cy="10" r="1.500"/><path d="M4.500 16.600l4.600-4.200 3.400 3.100 2.600-2.200 4.400 3.900"/>', mp4: '<rect x="3.500" y="5.500" width="17" height="13" rx="2.400"/><path d="M10.200 9.200v5.600l4.800-2.800z"/>'
   };
   function svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + IC[n] + '</svg>'; }
   function btn(id, ic, x) { return '<button type="button" class="amb-btn" id="' + id + '"' + (x || '') + '>' + svg(ic) + '</button>'; }
@@ -420,16 +430,18 @@
   ov.innerHTML = '<div class="amb-bg"></div><div class="amb-bg"></div><canvas class="amb-cv" id="ambientCv" aria-hidden="true"></canvas><i class="amb-gx" aria-hidden="true"></i><i class="amb-gy" aria-hidden="true"></i>' +
     '<div class="amb-surface"></div><button type="button" class="amb-grab" id="ambGrab"></button><div class="amb-clock" id="ambientClock"></div>' +
     '<div class="amb-foot"><p class="amb-mark">usannote.com</p><p class="amb-hint" data-t="hint"></p></div>' +
-    '<div class="amb-top">' + btn('ambientCtlBtn', 'ctl', ' aria-expanded="false" aria-controls="ambientCtl"') + btn('ambReplay', 'replay') + btn('ambientClockBtn', 'clock', ' aria-pressed="true"') + btn('ambientLockBtn', 'save', ' aria-expanded="false" aria-controls="ambientDlMenu"') + btn('ambientClose', 'close') + '</div>' +
+    '<div class="amb-cube" role="group">' + btn('ambHelp', 'help', ' aria-expanded="false" aria-controls="ambTour"') + btn('ambientClose', 'close') + btn('ambientCtlBtn', 'ctl', ' aria-expanded="false" aria-controls="ambientCtl"') + btn('ambReplay', 'replay') + btn('ambientClockBtn', 'clock', ' aria-pressed="true"') + btn('ambientLockBtn', 'save', ' aria-expanded="false" aria-controls="ambientDlMenu"') + '</div>' +
     '<div class="amb-dlmenu" id="ambientDlMenu" role="group" hidden><div class="amb-seg"><button type="button" class="amb-chip" id="ambTall" data-t="tall"></button><button type="button" class="amb-chip" id="ambWide" data-t="wide"></button></div><button type="button" class="amb-dlopt" id="ambientDlPng">' + svg('png') + '<span data-t="png"></span></button><button type="button" class="amb-dlopt" id="ambientDlVid">' + svg('mp4') + '<span data-t="mp4"></span></button><p data-t="noclk"></p></div>' +
     '<div class="amb-ctl" id="ambientCtl" role="group" hidden>' + range('ambU', 'usz', 40, 200) + '<div class="amb-sec"><span class="amb-lbl" data-t="bg"></span>' + chips('ambBg', ['navy'].concat(CATS), 1) + '</div><div class="amb-sec"><span class="amb-lbl" data-t="rain"></span>' + chips('ambRain', ['gold'].concat(CATS, 'cycle'), 1) + '</div>' +
-    range('ambD', 'amt', 0, 100) + range('ambK', 'thick', 0, 100) + range('ambV', 'spd', 0, 100) + '<div class="amb-row amb-wrap"><span class="amb-lbl" data-t="clk"></span>' + chips('ambSt', STY) + '</div>' + range('ambCs', 'csz', 70, 140) + '<div class="amb-end"><button type="button" class="amb-chip" id="ambCtlReset" data-t="reset"></button></div></div><div class="amb-toast" role="status" aria-live="polite" hidden></div>';
+    range('ambD', 'amt', 0, 100) + range('ambK', 'thick', 0, 100) + range('ambV', 'spd', 0, 100) + '<div class="amb-row amb-wrap"><span class="amb-lbl" data-t="clk"></span>' + chips('ambSt', STY) + '</div>' + range('ambCs', 'csz', 70, 140) + '<div class="amb-end"><button type="button" class="amb-chip" id="ambCtlReset" data-t="reset"></button></div></div><div class="amb-tour" id="ambTour" role="group" hidden><div class="amb-pic" aria-hidden="true"></div><h2 id="ambTourT"></h2><p id="ambTourB" aria-live="polite"></p><div class="amb-tnav"><button type="button" class="amb-chip" id="ambSkip"></button><span class="amb-dots" aria-hidden="true"><i></i><i></i><i></i></span><button type="button" class="amb-chip amb-main" id="ambNext"></button></div></div><div class="amb-toast" role="status" aria-live="polite" hidden></div>';
   d.body.appendChild(ov);
   function $(s) { return ov.querySelector(s); }
   function each(s, f) { Array.prototype.forEach.call(ov.querySelectorAll(s), f); }
-  var cv = $('.amb-cv'), ctx = cv.getContext('2d'), surf = $('.amb-surface'), grab = $('.amb-grab'), clk = $('.amb-clock'), ctl = $('.amb-ctl'), menu = $('.amb-dlmenu'), toastEl = $('.amb-toast'), bgs = ov.querySelectorAll('.amb-bg'), gx = $('.amb-gx'), gy = $('.amb-gy');
+  var cv = $('.amb-cv'), ctx = cv.getContext('2d'), surf = $('.amb-surface'), grab = $('.amb-grab'), clk = $('.amb-clock'), ctl = $('.amb-ctl'), menu = $('.amb-dlmenu'), cube = $('.amb-cube'), tour = $('.amb-tour'), saving = false, idle = false, idleTm = 0, IDLE = 3000, at = 0, toastEl = $('.amb-toast'), bgs = ov.querySelectorAll('.amb-bg'), gx = $('.amb-gx'), gy = $('.amb-gy');
   var live = null, raf = 0, lastT = 0, dpr = 1, slow = false, meter = null, iv = 0, prevFocus = null, frozen = false, clkA = 1, toastTm = 0, stat = { n: 0, max: 0, long: 0 };
   function isOpen() { return !ov.hidden; }
+  /* 저장하는 동안: 큐브·시계(숫자·바늘)·안내 글을 숨기고, 빈 곳을 눌러도 닫히지 않게 한다(ESC 는 취소) */
+  function hush(on) { saving = on; ov.classList.toggle('amb-saving', on); if (live && !raf) paint(); if (!on) arm(); }
 
   function swatches() { each('[data-c]', function (e) { var k = e.getAttribute('data-c'); e.style.background = k === 'cycle' ? 'conic-gradient(' + CSSC.map(function (c, i) { return c + ' ' + (i / NC * 100).toFixed(1) + '% ' + ((i + 1) / NC * 100).toFixed(1) + '%'; }).join(',') + ')' : HEX[k] || HEX.navy; }); }
   function toast(m, stay) { toastEl.textContent = m; toastEl.hidden = false; void toastEl.offsetWidth; toastEl.classList.add('on'); clearTimeout(toastTm); if (!stay) toastTm = setTimeout(function () { toastEl.classList.remove('on'); toastTm = setTimeout(function () { toastEl.hidden = true; }, 320); }, 3400); }
@@ -439,7 +451,9 @@
     var W = ov.clientWidth || innerWidth, H = ov.clientHeight || innerHeight; dpr = Math.min(w.devicePixelRatio || 1, slow ? 1 : 1.5);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); return [W, H];
   }
-  function build(opening) { var z = size(); live = new Scene(z[0], z[1], cfg, { den: dpr, opening: opening, half: slow }); if (opening) { live.pre = 0; live.t = 0; live.pose(); } clkA = opening ? 0 : 1; paint(); }
+  var cubeL = 1e9, cubeB = 0;
+  function measureCube() { var r = cube.getBoundingClientRect(), o = ov.getBoundingClientRect(); cubeL = r.left - o.left; cubeB = r.bottom - o.top; }
+  function build(opening) { var z = size(); measureCube(); live = new Scene(z[0], z[1], cfg, { den: dpr, opening: opening, half: slow }); if (opening) { live.pre = 0; live.t = 0; live.pose(); } clkA = opening ? 0 : 1; paint(); }
   function paint() { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, live.W, live.H); live.draw(ctx); paintHands(); placeClock(); }
 
   /* 시계 — 화면에만. 바늘은 우산 안, 숫자는 우산 바로 아래(자리가 없으면 위) */
@@ -454,7 +468,7 @@
     c.strokeStyle = '#FFF3D0'; c.lineWidth = HAND.mw * s; c.stroke(); c.beginPath(); c.arc(x, y, HAND.hub * s, 0, TAU); c.fill();
   }
   function paintHands() {
-    if (clkA <= 0 || cfg.st === 'none' || cfg.st === 'digital') return;
+    if (saving || clkA <= 0 || cfg.st === 'none' || cfg.st === 'digital') return;
     var t = new Date(), m = t.getMinutes() * Math.PI / 30, h = (t.getHours() % 12 + t.getMinutes() / 60) * Math.PI / 6, s = live.sc;
     ctx.save(); ctx.globalAlpha = clkA; drawHands(ctx, live.left + 32 * s, live.top + HAND.y * s, s * Math.min(cfg.cs / 100, 1), m, h); ctx.restore();
   }
@@ -475,7 +489,8 @@
     if (clkOn()) {
       var hh = HALF_H * live.sc;
       if (cp) { cx = cp.fx * live.W; cy = cp.fy * live.H; } else { cx = live.px; cy = live.py + hh + ch * .85; if (cy + ch / 2 > live.H - 54) cy = live.py - hh - ch * .85; }
-      cx = clamp(cx, Math.min(cw / 2 + 6, live.W / 2), Math.max(live.W - cw / 2 - 6, live.W / 2)); cy = clamp(cy, 62 + ch / 2, live.H - 50 - ch / 2);
+      cx = clamp(cx, Math.min(cw / 2 + 6, live.W / 2), Math.max(live.W - cw / 2 - 6, live.W / 2)); cy = clamp(cy, 12 + ch / 2, live.H - 50 - ch / 2);
+      if (cx + cw / 2 > cubeL - 8 && cy - ch / 2 < cubeB + 8) cy = cubeB + 8 + ch / 2;   /* 큐브와 겹치지 않는다 */
       var s = 'translate(' + (cx - cw / 2).toFixed(2) + 'px,' + (cy - ch / 2).toFixed(2) + 'px)'; if (s !== clkAt) clk.style.transform = clkAt = s; clk.style.opacity = clkA;
     }
     var g = 40 * live.sc; grab.style.width = grab.style.height = g.toFixed(1) + 'px'; grab.style.transform = 'translate(' + (live.px - g / 2).toFixed(1) + 'px,' + (live.py - g / 2).toFixed(1) + 'px)';
@@ -499,21 +514,47 @@
   function open() {
     if (isOpen()) return; if (!known) { wantOpen = true; return; } try { if (w.__usanClosePops) w.__usanClosePops(); } catch (e) { }
     prevFocus = d.activeElement; ov.hidden = false; d.body.style.overflow = 'hidden'; frozen = false; panel(null); sync(); setBg(); clockTick();
-    build(!reduced()); sizeClock(); placeClock(); meter = slow || reduced() ? null : { t: 0, n: 0 }; stat = { n: 0, max: 0, long: 0 }; openedAt = performance.now();
+    build(!reduced()); sizeClock(); placeClock(); meter = slow || reduced() ? null : { t: 0, n: 0 }; stat = { n: 0, max: 0, long: 0 }; openedAt = performance.now(); idle = false; ov.classList.remove('amb-idle'); arm(); clearTimeout(tourTm); if (fresh()) tourTm = setTimeout(function () { if (isOpen() && !paneled() && !saving && !np) { wake(); panel('tour'); } }, reduced() ? 300 : 1700);
     clearInterval(iv); iv = setInterval(clockTick, 1000); try { ov.focus({ preventScroll: true }); } catch (e) { } start();
   }
-  function replay() { if (!live) return; panel(null); if (reduced()) return; stop(); build(true); start(); }
-  function close() { if (!isOpen()) return; stop(); panel(null); clearInterval(iv); ov.hidden = true; toastEl.hidden = true; d.body.style.overflow = ''; save(); live = null; try { if (prevFocus && prevFocus.offsetParent) prevFocus.focus({ preventScroll: true }); } catch (e) { } }
+  function replay() { if (!live) return; panel(null); arm(); if (reduced()) return; stop(); build(true); start(); }
+  function close() { if (!isOpen()) return; stop(); panel(null); clearTimeout(idleTm); clearTimeout(tourTm); clearInterval(iv); ov.hidden = true; toastEl.hidden = true; d.body.style.overflow = ''; save(); live = null; try { if (prevFocus && prevFocus.offsetParent) prevFocus.focus({ preventScroll: true }); } catch (e) { } }
   function panel(which) {
-    ctl.hidden = which !== 'ctl'; menu.hidden = which !== 'menu'; $('#ambientCtlBtn').setAttribute('aria-expanded', String(!ctl.hidden)); $('#ambientLockBtn').setAttribute('aria-expanded', String(!menu.hidden)); ov.classList.toggle('amb-paneled', !ctl.hidden);
+    if (!tour.hidden && which !== 'tour') seen();
+    ctl.hidden = which !== 'ctl'; menu.hidden = which !== 'menu'; tour.hidden = which !== 'tour';
+    [['#ambientCtlBtn', ctl], ['#ambientLockBtn', menu], ['#ambHelp', tour]].forEach(function (a) { $(a[0]).setAttribute('aria-expanded', String(!a[1].hidden)); }); ov.classList.toggle('amb-paneled', !ctl.hidden || !tour.hidden);
     if (which === 'menu') { if (wideOut === null) wideOut = innerWidth > innerHeight; marks(); }
+    if (which === 'tour') step(0);
+    if (isOpen() && (!ov.contains(d.activeElement) || d.activeElement.offsetParent === null)) try { ov.focus({ preventScroll: true }); } catch (e) { }   /* 닫힌 창의 단추에 있던 초점을 거둬 ESC·방향키가 이어지게 한다 */
+    arm();
+  }
+  function paneled() { return !ctl.hidden || !menu.hidden || !tour.hidden; }
+
+  /* ── 자동 숨김 ── arm: 3초를 새로 잰다(이미 숨었으면 아무것도 하지 않는다) · sleep: 숨긴다 · wake: 빈 배경 한 번 누름과 Tab 만 부른다 */
+  function arm() { clearTimeout(idleTm); if (isOpen() && !idle && !saving && !paneled()) idleTm = setTimeout(sleep, IDLE); }
+  function sleep() { clearTimeout(idleTm); if (!isOpen() || saving || paneled()) return; idle = true; ov.classList.add('amb-idle'); if (cube.contains(d.activeElement)) try { ov.focus({ preventScroll: true }); } catch (e) { } }
+  function wake() { idle = false; ov.classList.remove('amb-idle'); arm(); }
+
+  /* ── 사용 안내 3스텝 ── 처음 한 번만 스스로 열리고, 이후에는 ? 로 연다 */
+  var LST = 'usannote_ambient_tour_v1';
+  function seen() { try { localStorage.setItem(LST, '1'); } catch (e) { } }
+  function fresh() { try { return !localStorage.getItem(LST); } catch (e) { return false; } }
+  var U = '<path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.600-2.700-7.200-2.700-9 0-2.700-2.700-6.300-2.700-9 0-2.700-2.700-6.300-2.700-9 0-1.800-2.700-5.400-2.700-9 0z"/><path d="M32 16v3.400M32 38.800V49a4.500 4.500 0 0 1-9 0"/>';
+  function pic(n) {
+    if (n === 0) return '<svg viewBox="0 0 150 64"><g transform="translate(43 0)" stroke-width="3">' + U + '</g><g stroke-width="2"><path d="M26 34H8M13 29l-5 5 5 5M124 34h18M137 29l5 5-5 5"/><path d="M75 1v7M75 58v5" stroke-dasharray="2 3"/></g></svg>';
+    if (n === 1) return '<svg viewBox="0 0 150 64"><g stroke="none">' + RAIN.map(function (k, i) { return '<rect x="' + (12 + i % 3 * 22) + '" y="' + (11 + (i / 3 | 0) * 22) + '" width="18" height="18" rx="5" fill="' + (HEX[k] || HEX.navy) + '"/>'; }).join('') + '</g><g transform="translate(80 0)" stroke-width="3">' + U + '</g><g stroke="none">' + [0, 1, 3, 5].map(function (i, n) { return '<rect x="' + (93 + n * 12) + '" y="' + (n % 2 ? 3 : 8) + '" width="2.500" height="7" rx="1.250" fill="' + CSSC[i] + '"/>'; }).join('') + '</g></svg>';
+    return '<svg viewBox="0 0 150 64"><g stroke-width="2.600"><circle cx="30" cy="32" r="17"/><path d="M30 21v11l7.500 4.500"/></g><path d="M58 32h14M67 27l5 5-5 5" stroke-width="2"/><rect x="86" y="3" width="32" height="58" rx="6" stroke-width="2.400"/><g transform="translate(82.500 11) scale(.61)" stroke-width="3.600">' + U + '</g></svg>';
+  }
+  function step(n) {
+    at = n; $('.amb-pic').innerHTML = pic(n); $('#ambTourT').textContent = T('t' + (n + 1)); $('#ambTourB').textContent = T('b' + (n + 1)); $('#ambSkip').textContent = T('skip'); $('#ambSkip').style.visibility = n === 2 ? 'hidden' : ''; $('#ambNext').textContent = T(n === 2 ? 'go' : 'next');
+    each('.amb-dots i', function (e, i) { e.className = i === n ? 'on' : ''; });
   }
 
   function sync(lang) {
     lang = lang || root.getAttribute('data-lang') || 'ko'; li = Math.max(0, L5.indexOf(lang)); ov.classList.toggle('amb-long', li === 1 || li === 2); each('[data-t]', function (e) { e.textContent = T(e.getAttribute('data-t')); });
     function lab(e, k) { if (e) { e.setAttribute('aria-label', T(k)); e.title = T(k); } }
     lab(d.getElementById('hdrAmb'), 'title'); lab(d.getElementById('ambientBtn'), 'title'); var t = d.getElementById('ambientBtnTxt'); if (t) t.textContent = T('btn');
-    ov.setAttribute('aria-label', T('title')); lab($('#ambientCtlBtn'), 'ctl'); lab($('#ambReplay'), 'replay'); lab($('#ambientLockBtn'), 'save'); lab($('#ambientClose'), 'close'); ctl.setAttribute('aria-label', T('ctl')); menu.setAttribute('aria-label', T('save')); grab.setAttribute('aria-label', T('grab')); clk.title = T('cDrag');
+    ov.setAttribute('aria-label', T('title')); lab($('#ambientCtlBtn'), 'ctl'); lab($('#ambReplay'), 'replay'); lab($('#ambientLockBtn'), 'save'); lab($('#ambientClose'), 'close'); lab($('#ambHelp'), 'help'); tour.setAttribute('aria-label', T('help')); if (!tour.hidden) step(at); cube.setAttribute('aria-label', T('title')); ctl.setAttribute('aria-label', T('ctl')); menu.setAttribute('aria-label', T('save')); grab.setAttribute('aria-label', T('grab')); clk.title = T('cDrag');
     $('#ambBg').setAttribute('aria-label', T('bg')); $('#ambRain').setAttribute('aria-label', T('rain')); $('#ambSt').setAttribute('aria-label', T('clk')); marks();
   }
   function marks() {
@@ -530,13 +571,14 @@
   [['U', 'u'], ['D', 'd'], ['K', 'k'], ['V', 'v'], ['Cs', 'cs']].forEach(function (a) { on($('#amb' + a[0]), 'input', function () { cfg[a[1]] = +this.value; changed(a[1]); }); });
   on($('#ambientCtlBtn'), 'click', function () { panel(ctl.hidden ? 'ctl' : null); }); on($('#ambientLockBtn'), 'click', function () { panel(menu.hidden ? 'menu' : null); });
   on($('#ambientClockBtn'), 'click', function () { cfg.st = cfg.st === 'none' ? stLast : 'none'; changed('st'); });
-  on($('#ambReplay'), 'click', replay); on($('#ambientClose'), 'click', close);
+  on($('#ambReplay'), 'click', replay); on($('#ambHelp'), 'click', function () { panel(tour.hidden ? 'tour' : null); }); on($('#ambSkip'), 'click', function () { panel(null); }); on($('#ambNext'), 'click', function () { if (at < 2) step(at + 1); else panel(null); });
+  ['pointerdown', 'pointermove', 'click'].forEach(function (t) { on(cube, t, arm); }); on($('#ambientClose'), 'click', close);
   on($('#ambTall'), 'click', function () { wideOut = false; marks(); }); on($('#ambWide'), 'click', function () { wideOut = true; marks(); });
   on($('#ambientDlPng'), 'click', function () { panel(null); savePng(); }); on($('#ambientDlVid'), 'click', function () { panel(null); saveMp4(); });
   on($('#ambCtlReset'), 'click', function () { for (var k in DEF) cfg[k] = DEF[k]; stLast = 'both'; cp = null; try { localStorage.removeItem(LSC); } catch (e) { } if (live) { live.sp = {}; live.fill(); live.target(); live.pt = 0; } setBg(); changed('st'); });
 
   /* ───── 손짓 ───── 끌기 · 꾹 누르기 · 두 손가락 · 휠 · 방향키 */
-  var SNAP = 12, pts = {}, np = 0, drag = null, pinch = null, press = 0, acted = false, openedAt = 0, gTm = 0, snapX = false, snapY = false;
+  var SNAP = 12, pts = {}, np = 0, drag = null, pinch = null, press = 0, acted = false, openedAt = 0, tourTm = 0, gTm = 0, snapX = false, snapY = false;
   function guide(x, y) { clearTimeout(gTm); gx.className = 'amb-gx' + (x ? ' on' : '') + (snapX ? ' snap' : ''); gy.className = 'amb-gy' + (y ? ' on' : '') + (snapY ? ' snap' : ''); }
   function hideGuide(ms) { clearTimeout(gTm); gTm = setTimeout(function () { gx.className = 'amb-gx'; gy.className = 'amb-gy'; }, ms); }
   function onUmb(x, y) { var s = live.sc, p = Math.max(12, 26 - 18 * s); return Math.abs(x - live.px) < HALF_W * s + p && Math.abs(y - live.py) < HALF_H * s + p; }
@@ -546,11 +588,11 @@
     if (sx && !snapX || sy && !snapY) { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { } }
     snapX = sx; snapY = sy; cfg.x = p[0] / live.W; cfg.y = p[1] / live.H; live.target(); guide(sx || held, sy || held); if (!raf) still();
   }
-  var held = false;
+  var held = false, down0 = [0, 0];
   function pos(e) { var r = ov.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
   function two() { var k = Object.keys(pts), a = pts[k[0]], b = pts[k[1]]; return { d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; }
   on(surf, 'pointerdown', function (e) {
-    if (!live || e.pointerType === 'mouse' && e.button) return; var p = pos(e); if (!np) acted = false; pts[e.pointerId] = p; np = Object.keys(pts).length; try { surf.setPointerCapture(e.pointerId); } catch (x) { }
+    if (!live || e.pointerType === 'mouse' && e.button) return; var p = pos(e); arm(); if (!np) { acted = false; down0 = p; } pts[e.pointerId] = p; np = Object.keys(pts).length; try { surf.setPointerCapture(e.pointerId); } catch (x) { }
     if (np === 1 && onUmb(p[0], p[1])) {
       drag = { id: e.pointerId, ox: live.tx - p[0], oy: live.ty - p[1], x: p[0], y: p[1], mv: false }; acted = true; ov.classList.add('amb-dragging');
       snapX = Math.abs(live.tx - live.W / 2) < .6; snapY = Math.abs(live.ty - live.H / 2) < .6; clearTimeout(press); press = setTimeout(function () { if (drag) { held = true; guide(true, true); try { if (navigator.vibrate) navigator.vibrate(6); } catch (x) { } } }, 380);
@@ -559,7 +601,7 @@
   on(surf, 'pointermove', function (e) {
     if (!live) return; var p = pos(e);
     if (!pts[e.pointerId]) { surf.style.cursor = onUmb(p[0], p[1]) ? 'grab' : ''; return; }
-    pts[e.pointerId] = p;
+    pts[e.pointerId] = p; if (!drag && !pinch && Math.hypot(p[0] - down0[0], p[1] - down0[1]) > 10) acted = true;   /* 빈 배경을 문지른 것은 '한 번 누름'이 아니다 */
     if (pinch && np >= 2) { var t = two(); cfg.u = Math.round(clamp(pinch.u * t.d / pinch.d, 40, 200)); put(pinch.px + t.x - pinch.x, pinch.py + t.y - pinch.y); marks(); return; }
     if (!drag || drag.id !== e.pointerId) return;
     if (!drag.mv && Math.hypot(p[0] - drag.x, p[1] - drag.y) < 4) return; if (!drag.mv) { drag.mv = true; if (!held) clearTimeout(press); }
@@ -568,35 +610,37 @@
   function up(e) {
     if (!pts[e.pointerId]) return; delete pts[e.pointerId]; np = Object.keys(pts).length; clearTimeout(press);
     if (pinch && np < 2) { pinch = null; if (np === 1 && live) { var k = Object.keys(pts)[0], p = pts[k]; drag = { id: +k, ox: live.tx - p[0], oy: live.ty - p[1], x: p[0], y: p[1], mv: true }; } }
-    if (!np) { drag = null; held = false; ov.classList.remove('amb-dragging'); hideGuide(450); save(); }
+    if (!np) { drag = null; held = false; ov.classList.remove('amb-dragging'); hideGuide(450); save(); arm(); }
   }
   on(surf, 'pointerup', up); on(surf, 'pointercancel', up); on(surf, 'contextmenu', function (e) { e.preventDefault(); });
-  on(surf, 'click', function () { if (acted) { acted = false; return; } if (!ctl.hidden || !menu.hidden) { panel(null); return; } if (performance.now() - openedAt > 500) close(); });
+  on(surf, 'click', function () { if (acted) { acted = false; return; } if (saving || performance.now() - openedAt < 400) return; if (paneled()) panel(null); else if (idle) wake(); else sleep(); });
   on(surf, 'wheel', function (e) { e.preventDefault(); if (!live) return; cfg.u = Math.round(clamp(cfg.u * Math.exp(-clamp(e.deltaY, -120, 120) * .0016), 40, 200)); changed('u'); }, { passive: false });
-  on(ov, 'keydown', function (e) {
-    if (e.key === 'Escape' || e.key === 'Esc') { e.stopPropagation(); if (!ctl.hidden || !menu.hidden) panel(null); else close(); return; }
-    if (e.key === 'Tab') { var f = Array.prototype.filter.call(ov.querySelectorAll('button,input'), function (b) { return b.offsetParent; }), a = f[0], z = f[f.length - 1]; if (e.shiftKey && (d.activeElement === a || d.activeElement === ov)) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && d.activeElement === z) { e.preventDefault(); a.focus(); } return; }
-    if (!live || d.activeElement !== grab && d.activeElement !== ov) return; var s = e.shiftKey ? 48 : 16, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
+  on(d, 'keydown', function (e) {
+    if (!isOpen()) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.stopPropagation(); if (paneled()) panel(null); else close(); return; }
+    if (e.key === 'Tab') { if (idle) wake(); else arm(); var f = Array.prototype.filter.call(ov.querySelectorAll('button,input'), function (b) { return b.offsetParent; }), a = f[0], z = f[f.length - 1]; if (e.shiftKey && (d.activeElement === a || d.activeElement === ov)) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && d.activeElement === z) { e.preventDefault(); a.focus(); } return; }
+    if (!live || d.activeElement !== grab && d.activeElement !== ov && d.activeElement !== d.body) return; var s = e.shiftKey ? 48 : 16, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key];
     if (m) { e.preventDefault(); snapX = snapY = false; put(live.tx + m[0], live.ty + m[1], true); snapX = Math.abs(live.tx - live.W / 2) < 1; snapY = Math.abs(live.ty - live.H / 2) < 1; guide(snapX, snapY); hideGuide(700); save(); }
     else if (e.key === '+' || e.key === '=' || e.key === '-') { cfg.u = clamp(cfg.u + (e.key === '-' ? -5 : 5), 40, 200); changed('u'); }
   });
   /* 숫자 시계 끌기: 우산과 같은 자석 정렬(화면 정중앙 X/Y ±12px) + 우산 가운데 축에도 붙는다 */
   var cd = null, tap = 0;
-  on(clk, 'pointerdown', function (e) { if (!live || e.pointerType === 'mouse' && e.button) return; cd = { x: cx - e.clientX, y: cy - e.clientY, sx: e.clientX, sy: e.clientY, mv: false, hold: false }; snapX = Math.abs(cx - live.W / 2) < .6; snapY = Math.abs(cy - live.H / 2) < .6; try { clk.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(press); press = setTimeout(function () { if (cd) { cd.hold = true; guide(true, true); } }, 380); });
+  on(clk, 'pointerdown', function (e) { arm(); if (!live || e.pointerType === 'mouse' && e.button) return; cd = { x: cx - e.clientX, y: cy - e.clientY, sx: e.clientX, sy: e.clientY, mv: false, hold: false }; snapX = Math.abs(cx - live.W / 2) < .6; snapY = Math.abs(cy - live.H / 2) < .6; try { clk.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(press); press = setTimeout(function () { if (cd) { cd.hold = true; guide(true, true); } }, 380); });
   on(clk, 'pointermove', function (e) {
     if (!cd || !live) return; if (!cd.mv && Math.hypot(e.clientX - cd.sx, e.clientY - cd.sy) < 4) return; if (!cd.mv) { cd.mv = true; if (!cd.hold) clearTimeout(press); }
     var x = e.clientX + cd.x, y = e.clientY + cd.y, a = Math.abs(x - live.W / 2) <= SNAP, b = Math.abs(y - live.H / 2) <= SNAP; if (a) x = live.W / 2; else if (Math.abs(x - live.px) <= 8) x = live.px; if (b) y = live.H / 2;
     if (a && !snapX || b && !snapY) { try { if (navigator.vibrate) navigator.vibrate(8); } catch (q) { } } snapX = a; snapY = b; guide(a || cd.hold, b || cd.hold); cp = { fx: clamp(x / live.W, 0, 1), fy: clamp(y / live.H, 0, 1) }; placeClock();
   });
-  function cup() { if (!cd) return; clearTimeout(press); hideGuide(450); var now = Date.now(); if (!cd.mv) { if (now - tap < 340) { cp = null; if (live) placeClock(); } tap = now; } else cp = { fx: cx / live.W, fy: cy / live.H }; cd = null; try { if (!cp) localStorage.removeItem(LSC); else localStorage.setItem(LSC, JSON.stringify(cp)); } catch (x) { } }
+  function cup() { if (!cd) return; arm(); clearTimeout(press); hideGuide(450); var now = Date.now(); if (!cd.mv) { if (now - tap < 340) { cp = null; if (live) placeClock(); } tap = now; } else cp = { fx: cx / live.W, fy: cy / live.H }; cd = null; try { if (!cp) localStorage.removeItem(LSC); else localStorage.setItem(LSC, JSON.stringify(cp)); } catch (x) { } }
   on(clk, 'pointerup', cup); on(clk, 'pointercancel', cup);
 
-  on(w, 'resize', function () { if (!live) return; var z = size(), kx = z[0] / live.W, ky = z[1] / live.H; live.W = z[0]; live.H = z[1]; live.den = dpr; live.sp = {}; live.base = baseSize(z[0], z[1]); live.drops.forEach(function (p) { p.x *= kx; p.y *= ky; p.gy *= ky; }); live.frags = []; live.rips = []; live.drips = []; live.fill(); live.target(true); live.pose(); sizeClock(); if (reduced()) still(); else paint(); });
+  on(w, 'resize', function () { if (!live) return; var z = size(), kx = z[0] / live.W, ky = z[1] / live.H; live.W = z[0]; live.H = z[1]; live.den = dpr; live.sp = {}; live.base = baseSize(z[0], z[1]); live.drops.forEach(function (p) { p.x *= kx; p.y *= ky; p.gy *= ky; }); live.frags = []; live.rips = []; live.drips = []; live.fill(); live.target(true); live.pose(); measureCube(); sizeClock(); if (reduced()) still(); else paint(); });
   on(d, 'visibilitychange', function () { if (!isOpen()) return; if (d.hidden) stop(); else start(); });
   ['hdrAmb', 'ambientBtn'].forEach(function (id) { var b = d.getElementById(id); if (b) on(b, 'click', open); });
 
   w.UsanAmbient = { open: open, close: close, sync: sync };
   sync();
+  fetch(new URL('../hud-config.json', BASE).href, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (c) { if (c.ambientHideMs >= 1000) IDLE = c.ambientHideMs; }).catch(function () { });   /* 숨김 시간은 공용 설정 한 곳에서 */
   function ready(map) { if (known) return; learn(map); known = true; swatches(); if (wantOpen) { wantOpen = false; open(); } }
   try { fetch(new URL('../theme-map.json?v=2', BASE).href).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(ready).catch(function () { ready(null); }); setTimeout(function () { ready(null); }, 4000); } catch (e) { ready(null); }
 
@@ -604,7 +648,7 @@
   w.__amb = {
     hex: function () { return copy(HEX); }, open: open, close: close, replay: replay, isOpen: isOpen, cfg: function () { return copy(cfg); }, set: function (o) { for (var k in o) cfg[k] = o[k]; if (live) { live.sp = {}; live.fill(); live.target(); } setBg(); changed('st'); },
     freeze: function (t) { frozen = true; stop(); if (t != null) { build(true); while (live.t !== null && live.t < t - 1e-6) live.step(1 / 60); } clkA = t != null ? seg(t, 1, 1.4) : 1; paint(); }, run: function (n) { while (n--) live.step(1 / 60); paint(); }, resume: function () { frozen = false; start(); },
-    clock: function () { return { x: cx, y: cy, w: cw, h: ch, free: !!cp }; }, geo: function () { return live && { W: live.W, H: live.H, x: live.px, y: live.py, s: live.sc, cL: live.cL, cR: live.cR, t: live.t, sh: live.sh, dpr: dpr, slow: slow, drops: live.drops.length, beads: live.beads.length, frags: live.frags.length, ca: live.ca, cb: live.cb, cf: live.cf }; },
+    saving: function () { return saving; }, ui: function () { return { idle: idle, ms: IDLE, tour: !tour.hidden, step: at, seen: !fresh() }; }, clock: function () { return { x: cx, y: cy, w: cw, h: ch, free: !!cp }; }, geo: function () { return live && { W: live.W, H: live.H, x: live.px, y: live.py, s: live.sc, cL: live.cL, cR: live.cR, t: live.t, sh: live.sh, dpr: dpr, slow: slow, drops: live.drops.length, beads: live.beads.length, frags: live.frags.length, ca: live.ca, cb: live.cb, cf: live.cf }; },
     colors: function () { var o = {}; live.drops.forEach(function (p) { if (!(p.wait > 0)) o[HEX[RAIN[p.ci]]] = (o[HEX[RAIN[p.ci]]] || 0) + 1; }); return o; },
     stats: function (r) { var s = copy(stat); if (r) stat = { n: 0, max: 0, long: 0 }; return s; }, last: function () { return lastSave; }, savePng: savePng, saveMp4: saveMp4, wide: function (v) { wideOut = v; }, noSlow: function () { meter = null; },
     handFit: function () {   /* 1° 씩 돌려 바늘과 흰 우산 선이 겹치는 픽셀을 센다 */

@@ -1,5 +1,6 @@
 {
   "fadeOutMs": 5000,
+  "ambientHideMs": 3000,
   "wakeTransitionMs": 180,
   "fadeTransitionMs": 1050,
   "fadeEasing": "cubic-bezier(0.22,1,0.36,1)",
