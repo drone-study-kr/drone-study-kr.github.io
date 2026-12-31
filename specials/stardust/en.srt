@@ -1,7 +1,7 @@
 1
 00:00:02,400 --> 00:00:05,320
 The hydrogen in your fingertip
-is 13.8 billion years old
+is 13,800,000,000 years old
 
 2
 00:00:07,950 --> 00:00:11,762
@@ -16,7 +16,7 @@ from, and no outside
 4
 00:00:15,670 --> 00:00:19,260
 One second later, all of space
-is at about 10 billion degrees
+is at about 10,000,000,000 degrees
 
 5
 00:00:19,380 --> 00:00:22,920
@@ -49,7 +49,7 @@ cooled to −270 °C
 
 11
 00:00:38,830 --> 00:00:42,347
-For more than 100 million
+For more than 100,000,000
 years, nothing shines
 
 12
@@ -69,7 +69,7 @@ helium and a trace of lithium
 
 15
 00:00:56,670 --> 00:01:00,027
-Past about 10 million degrees,
+Past about 10,000,000 degrees,
 hydrogen starts to burn
 
 16
@@ -80,7 +80,7 @@ weight, so the star keeps shrinking
 17
 00:01:04,390 --> 00:01:08,053
 The shrinking star steadies when
-its core nears 100 million degrees
+its core nears 100,000,000 degrees
 
 18
 00:01:08,173 --> 00:01:11,640
@@ -263,7 +263,7 @@ again to form the Moon
 54
 00:03:33,830 --> 00:03:37,825
 Clues suggest water already
-existed about 4.4 billion years ago
+existed about 4,400,000,000 years ago
 
 55
 00:03:37,945 --> 00:03:41,080
@@ -273,7 +273,7 @@ on the cooling ground
 56
 00:03:43,950 --> 00:03:48,518
 Traces of life in the sea
-go back about 3.5 billion years
+go back about 3,500,000,000 years
 
 57
 00:03:48,638 --> 00:03:53,130
@@ -366,8 +366,8 @@ comes from the Big Bang
 
 75
 00:05:11,031 --> 00:05:14,518
-Its nuclei crossed 13.8
-billion years to reach you
+Its nuclei crossed 13,800,000,000
+years to reach you
 
 76
 00:05:14,988 --> 00:05:17,980
@@ -415,7 +415,7 @@ of the history of the universe
 
 85
 00:05:46,950 --> 00:05:51,000
-In about 5 billion years,
+In about 5,000,000,000 years,
 the Sun’s core runs out of hydrogen
 
 86
@@ -514,7 +514,7 @@ hydrogen and star-made carbon
 
 105
 00:07:14,477 --> 00:07:19,080
-A journey of 13.8 billion years
+A journey of 13,800,000,000 years
 has just reached your fingertip
 
 106
