@@ -1,7 +1,7 @@
-/* 우산노트 '멍 때리기 배경화면' v2.2 (2026-12-31) — 홈(index.html) 전용
+/* 우산노트 '멍 때리기 배경화면' v2.3 (2026-12-31) — 홈(index.html) 전용
 
    1. 비는 입자 하나하나가 실제로 떨어지다 '지금' 우산 지붕 곡선에 부딪힌다. 우산을 옮기거나 키우는 도중에도 같은 판정을 쓴다
-   2. 비 색은 골드와 시그니처 6색뿐이다(COL). 순환할 때도 중간색을 만들지 않고 방울마다 차례로 갈아탄다
+   2. 비 색은 골드와 시그니처 5색(세계사·전쟁사·종교·문명·경제사·과학·우주)뿐이다(COL). 3D 명작관 색은 단추에도 순환에도 없다. 순환할 때도 중간색을 만들지 않고 방울마다 차례로 갈아탄다
    3. 저장(PNG·MP4)은 같은 Scene 을 새로 만들어 굽는다. 시계는 화면 전용 함수(paintHands)와 DOM 에만 있고 Scene 에는 없다 → 저장본에 시각이 들어갈 길이 없다
    4. DPR 1.5 이하 · 첫 1.5초가 느리면 DPR 1.0 + 방울 절반 · prefers-reduced-motion 이면 오프닝 없이 멈춘 한 장
    5. 저장하는 값: localStorage usannote_ambient_rain_v1(설정) · usannote_ambient_clockpos_v1(시계 위치) */
@@ -18,10 +18,8 @@
   function reduced() { try { return w.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 
   /* ───── 색 ───── 카테고리 색은 assets/theme-map.json 한 곳에서 읽는다(아래 learn). 여기 적는 것은 특별 옵션 골드뿐이다 */
-  var CATS = ['world', 'war', 'religion', 'economy', 'science', 'museum'];
-  var HEX = { gold: '#F4C95D', navy: '#0E1B2B' }, RAIN = ['gold'].concat(CATS), COL = [], CSSC = [];
-  /* 설정 판에서 고르는 5색. 3D 명작관은 단추가 없고 '이동 시 시그니처 순환'에서만 나온다. 예전에 골라 저장한 값은 load() 가 딥 네이비·골드 비로 바꾼다 */
-  var PICK = CATS.filter(function (k) { return k !== 'museum'; });
+  var CATS = ['world', 'war', 'religion', 'economy', 'science'];
+  var HEX = { gold: '#F4C95D', navy: '#0E1B2B' }, RAIN = ['gold'].concat(CATS), NC = RAIN.length, COL = [], CSSC = [];
   function learn(map) {
     var k, c = map && map.categories || {}; if (map && map.fallback) HEX.navy = map.fallback;
     for (k in c) HEX[c[k].topic === 'masterworks' ? 'museum' : c[k].topic] = c[k].color;
@@ -47,7 +45,7 @@
     bg: ['배경', 'Backdrop', '背景', '背景', '背景'], rain: ['비 색', 'Rain color', '雨の色', '雨的顏色', '雨的颜色'],
     navy: ['딥 네이비', 'Deep Navy', 'ディープネイビー', '深海軍藍', '深海军蓝'], gold: ['골드 비', 'Gold rain', 'ゴールドの雨', '金色雨', '金色雨'],
     world: ['세계사', 'World', '世界史', '世界史', '世界史'], war: ['전쟁사', 'Wars', '戦争史', '戰爭史', '战争史'], religion: ['종교·문명', 'Religion', '宗教・文明', '宗教・文明', '宗教・文明'],
-    economy: ['경제사', 'Economy', '経済史', '經濟史', '经济史'], science: ['과학·우주', 'Science & Space', '科学・宇宙', '科學與宇宙', '科学与宇宙'], museum: ['3D 명작관', '3D Museum', '3Dミュージアム', '3D 博物館', '3D 博物馆'],
+    economy: ['경제사', 'Economy', '経済史', '經濟史', '经济史'], science: ['과학·우주', 'Science & Space', '科学・宇宙', '科學與宇宙', '科学与宇宙'],
     cycle: ['이동 시 시그니처 순환', 'Change as it moves', '動かすと色が巡る', '移動時輪換', '移动时轮换'],
     usz: ['우산 크기', 'Umbrella', '傘の大きさ', '雨傘大小', '雨伞大小'], amt: ['비 양', 'Amount', '雨の量', '雨量', '雨量'], thick: ['굵기', 'Weight', '太さ', '粗細', '粗细'], spd: ['속도', 'Speed', '速さ', '速度', '速度'],
     clk: ['시계', 'Clock', '時計', '時鐘', '时钟'], csz: ['시계 크기', 'Clock size', '時計の大きさ', '時鐘大小', '时钟大小'],
@@ -73,9 +71,9 @@
     try { o = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { }
     if (!o || typeof o !== 'object') return c;
     function num(k, a, b) { if (typeof o[k] === 'number' && isFinite(o[k])) c[k] = clamp(o[k], a, b); }
-    num('d', 0, 100); num('k', 0, 100); num('v', 0, 100); num('u', 40, 200); num('x', 0, 1); num('y', 0, 1); num('cs', 70, 140); num('ph', 0, 6);
-    if (PICK.indexOf(o.bg) >= 0) c.bg = o.bg;   /* 그 밖의 값(3D 명작관 포함)은 기본값 딥 네이비 */
-    if (o.rc === 'cycle' || PICK.indexOf(o.rc) >= 0) c.rc = o.rc; else if (o.rc || o.c === 'gold') c.rc = 'gold';   /* 3D 명작관·모르는 값·예전 '골드' 설정은 골드 비 */
+    num('d', 0, 100); num('k', 0, 100); num('v', 0, 100); num('u', 40, 200); num('x', 0, 1); num('y', 0, 1); num('cs', 70, 140); num('ph', 0, NC - 1);
+    if (CATS.indexOf(o.bg) >= 0) c.bg = o.bg;   /* 그 밖의 값(3D 명작관 포함)은 기본값 딥 네이비 */
+    if (o.rc === 'cycle' || CATS.indexOf(o.rc) >= 0) c.rc = o.rc; else if (o.rc || o.c === 'gold') c.rc = 'gold';   /* 3D 명작관·모르는 값·예전 '골드' 설정은 골드 비 */
     if (STY.indexOf(o.st) >= 0) c.st = o.st;
     return c;
   }
@@ -116,7 +114,7 @@
   function Scene(W, H, c, o) {
     this.W = W; this.H = H; this.c = c; this.den = o.den || 1; this.base = o.base || baseSize(W, H); this.half = !!o.half;
     this.s = o.seed || 20261231; this.sp = {}; this.hv = 0; this.en = 0; this.idle = 9;
-    this.ca = this.cb = c.rc === 'cycle' ? Math.round(c.ph) % 7 : RAIN.indexOf(c.rc); this.cf = 0; this.ph = this.pt = this.ca;
+    this.ca = this.cb = c.rc === 'cycle' ? Math.round(c.ph) % NC : RAIN.indexOf(c.rc); this.cf = 0; this.ph = this.pt = this.ca;
     this.target(true);
     this.t = o.opening ? -(o.pre || 0) : null;      /* null = 오프닝이 끝난 평상시 */
     this.pre = o.pre || 0;
@@ -193,8 +191,8 @@
       if (this.idle > .5) this.pt += (Math.round(this.pt) - this.pt) * (1 - Math.exp(-dt * 2.2));   /* 손을 떼면 한 색으로 모인다 */
       this.ph += (this.pt - this.ph) * (1 - Math.exp(-dt * 5));
       if (Math.abs(this.ph - Math.round(this.ph)) < .004) this.ph = Math.round(this.ph);
-      if (this.ph >= 7 && this.pt >= 7) { this.ph -= 7; this.pt -= 7; }
-      this.ca = Math.floor(this.ph) % 7; this.cb = (this.ca + 1) % 7; this.cf = this.ph - Math.floor(this.ph); this.c.ph = Math.round(this.ph) % 7;
+      if (this.ph >= NC && this.pt >= NC) { this.ph -= NC; this.pt -= NC; }
+      this.ca = Math.floor(this.ph) % NC; this.cb = (this.ca + 1) % NC; this.cf = this.ph - Math.floor(this.ph); this.c.ph = Math.round(this.ph) % NC;
     } else {
       var k = RAIN.indexOf(this.c.rc);
       if (k !== this.cb && k !== this.ca) { if (this.cf > .5) this.ca = this.cb; this.cb = k; this.cf = 0; }
@@ -359,7 +357,7 @@
     var same = live && (live.W > live.H) === wide;   /* 보던 화면과 방향이 같으면 우산 비율도 그대로 */
     return { W: W, H: H, k: k, w: lw, h: lh, base: same ? live.base / Math.min(live.W, live.H) * Math.min(lw, lh) : baseSize(lw, lh) };
   }
-  function snapCfg() { var c = copy(cfg); if (live) c.ph = Math.round(live.ph) % 7; return c; }
+  function snapCfg() { var c = copy(cfg); if (live) c.ph = Math.round(live.ph) % NC; return c; }
   function give(blob, name) { var a = d.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; d.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }
   function canvas(W, H) { var c = d.createElement('canvas'); c.width = W; c.height = H; return c; }
   function savePng() {
@@ -377,7 +375,7 @@
     function next() { if (i >= list.length) return null; var c = { codec: list[i++], width: o.W, height: o.H, bitrate: 12e6, framerate: FPS, avc: { format: 'avc' } }; return VideoEncoder.isConfigSupported(c).then(function (r) { return r.supported ? c : next(); }, next); }
     return Promise.resolve(next());
   }
-  /* 영상 만들기를 지원하지 않는 브라우저: 지금 비 색의 3초 반복 영상(색별 7개, 이름은 RAIN 과 같다) */
+  /* 영상 만들기를 지원하지 않는 브라우저: 지금 비 색의 3초 반복 영상(색별 1개, 이름은 RAIN 과 같다) */
   function basicVideo() { var a = d.createElement('a'), n = RAIN[live ? live.ca : 0]; a.href = './assets/ambient/usannote-rain-3s-' + n + '-1080x1920-60fps.mp4'; a.download = 'usannote-rain-3s-' + n + '.mp4'; d.body.appendChild(a); a.click(); a.remove(); toast(T('basic')); return lastSave = { kind: 'basic', color: n }; }
   function saveMp4() {
     if (busy) return Promise.resolve(null); busy = true;
@@ -424,7 +422,7 @@
     '<div class="amb-foot"><p class="amb-mark">usannote.com</p><p class="amb-hint" data-t="hint"></p></div>' +
     '<div class="amb-top">' + btn('ambientCtlBtn', 'ctl', ' aria-expanded="false" aria-controls="ambientCtl"') + btn('ambReplay', 'replay') + btn('ambientClockBtn', 'clock', ' aria-pressed="true"') + btn('ambientLockBtn', 'save', ' aria-expanded="false" aria-controls="ambientDlMenu"') + btn('ambientClose', 'close') + '</div>' +
     '<div class="amb-dlmenu" id="ambientDlMenu" role="group" hidden><div class="amb-seg"><button type="button" class="amb-chip" id="ambTall" data-t="tall"></button><button type="button" class="amb-chip" id="ambWide" data-t="wide"></button></div><button type="button" class="amb-dlopt" id="ambientDlPng">' + svg('png') + '<span data-t="png"></span></button><button type="button" class="amb-dlopt" id="ambientDlVid">' + svg('mp4') + '<span data-t="mp4"></span></button><p data-t="noclk"></p></div>' +
-    '<div class="amb-ctl" id="ambientCtl" role="group" hidden>' + range('ambU', 'usz', 40, 200) + '<div class="amb-sec"><span class="amb-lbl" data-t="bg"></span>' + chips('ambBg', ['navy'].concat(PICK), 1) + '</div><div class="amb-sec"><span class="amb-lbl" data-t="rain"></span>' + chips('ambRain', ['gold'].concat(PICK, 'cycle'), 1) + '</div>' +
+    '<div class="amb-ctl" id="ambientCtl" role="group" hidden>' + range('ambU', 'usz', 40, 200) + '<div class="amb-sec"><span class="amb-lbl" data-t="bg"></span>' + chips('ambBg', ['navy'].concat(CATS), 1) + '</div><div class="amb-sec"><span class="amb-lbl" data-t="rain"></span>' + chips('ambRain', ['gold'].concat(CATS, 'cycle'), 1) + '</div>' +
     range('ambD', 'amt', 0, 100) + range('ambK', 'thick', 0, 100) + range('ambV', 'spd', 0, 100) + '<div class="amb-row amb-wrap"><span class="amb-lbl" data-t="clk"></span>' + chips('ambSt', STY) + '</div>' + range('ambCs', 'csz', 70, 140) + '<div class="amb-end"><button type="button" class="amb-chip" id="ambCtlReset" data-t="reset"></button></div></div><div class="amb-toast" role="status" aria-live="polite" hidden></div>';
   d.body.appendChild(ov);
   function $(s) { return ov.querySelector(s); }
@@ -433,7 +431,7 @@
   var live = null, raf = 0, lastT = 0, dpr = 1, slow = false, meter = null, iv = 0, prevFocus = null, frozen = false, clkA = 1, toastTm = 0, stat = { n: 0, max: 0, long: 0 };
   function isOpen() { return !ov.hidden; }
 
-  function swatches() { each('[data-c]', function (e) { var k = e.getAttribute('data-c'); e.style.background = k === 'cycle' ? 'conic-gradient(' + CSSC.map(function (c, i) { return c + ' ' + (i / 7 * 100).toFixed(1) + '% ' + ((i + 1) / 7 * 100).toFixed(1) + '%'; }).join(',') + ')' : HEX[k] || HEX.navy; }); }
+  function swatches() { each('[data-c]', function (e) { var k = e.getAttribute('data-c'); e.style.background = k === 'cycle' ? 'conic-gradient(' + CSSC.map(function (c, i) { return c + ' ' + (i / NC * 100).toFixed(1) + '% ' + ((i + 1) / NC * 100).toFixed(1) + '%'; }).join(',') + ')' : HEX[k] || HEX.navy; }); }
   function toast(m, stay) { toastEl.textContent = m; toastEl.hidden = false; void toastEl.offsetWidth; toastEl.classList.add('on'); clearTimeout(toastTm); if (!stay) toastTm = setTimeout(function () { toastEl.classList.remove('on'); toastTm = setTimeout(function () { toastEl.hidden = true; }, 320); }, 3400); }
   function setBg() { var s = bgStops(cfg.bg), g = 'radial-gradient(circle farthest-corner at 50% 44%,' + s[0] + ' 0,' + s[1] + ' 54%,' + s[2] + ' 100%)', on = bgs[0].classList.contains('on') ? 0 : 1; if (bgs[on].getAttribute('data-g') === g) return; var n = bgs[1 - on]; n.style.background = g; n.setAttribute('data-g', g); n.classList.add('on'); bgs[on].classList.remove('on'); }
 
