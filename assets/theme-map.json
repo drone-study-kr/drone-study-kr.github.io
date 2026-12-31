@@ -6,7 +6,7 @@
     "war": { "name": "전쟁사", "color": "#A3625A", "topic": "war", "works": ["crusades-map", "ww1-map", "ww2-map"] },
     "religion_civ": { "name": "종교·문명", "color": "#84709A", "topic": "religion", "works": ["bible-map"] },
     "economy": { "name": "경제사", "color": "#5C8468", "topic": "economy", "works": ["money-power-map"] },
-    "science_space": { "name": "과학·우주", "color": "#46858C", "topic": "science", "works": ["100-inventions-3d", "cosmic-zoom", "impact-to-humans-3d", "earth-time-machine-3d", "stardust-3d", "human-migration-3d", "earth-at-night-3d"] },
-    "museum": { "name": "3D 명작관·스페셜", "color": "#A67C1A", "loader": { "dark": 0.87, "sat": 1.2, "rain": "#DCAC38" }, "topic": "masterworks", "works": ["world-architecture-3d", "naval-battles-12-3d", "silkroad-trade-3d", "first-ocean-crossings-3d", "mass-extinctions-3d", "lost-cities-10-3d", "chibi-battle-3d", "divine-comedy-3d", "journey-to-the-west-3d", "20000-leagues-3d"] }
+    "science_space": { "name": "과학·우주", "color": "#46858C", "topic": "science", "works": ["stardust-3d"] },
+    "museum": { "name": "3D 명작관·스페셜", "color": "#A67C1A", "loader": { "dark": 0.87, "sat": 1.2, "rain": "#DCAC38" }, "topic": "masterworks", "works": ["100-inventions-3d", "cosmic-zoom", "impact-to-humans-3d", "earth-time-machine-3d", "human-migration-3d", "earth-at-night-3d", "world-architecture-3d", "naval-battles-12-3d", "silkroad-trade-3d", "first-ocean-crossings-3d", "mass-extinctions-3d", "lost-cities-10-3d", "chibi-battle-3d", "divine-comedy-3d", "journey-to-the-west-3d", "20000-leagues-3d"] }
   }
 }
