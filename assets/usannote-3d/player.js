@@ -32,19 +32,28 @@
   /* ── 클린 오디오 (roman-empire-3d.html 만: window.__U3D_PAGE.audio) ──
      · 소리는 기본 ON. 브라우저 자동재생 정책에 막히면(NotAllowedError) 안내 알약을 띄우고
        첫 탭/키 입력에서 즉시 언락·동기 재생 (다른 8편은 P.audio 가 없어 Audio 객체조차 만들지 않음 → 404 없음)
+     · 페이지 언어가 English 이고 P.audioEn 이 있으면 영어 파일을 쓴다(없으면 P.audio 그대로)
      · 재생/일시정지·스크럽·1×/2× 배속·클린 토글 리로드(?clean=1&t=..) 모두 엔진 시계 window.__U3D.time 과 동기 */
   var audioSrc = (typeof P.audio === 'string' && P.audio) ? P.audio : null;
+  try { if (audioSrc && typeof P.audioEn === 'string' && P.audioEn && (W.U3DLang && W.U3DLang.cur) === 'en') audioSrc = P.audioEn; } catch (e) {}
   var audio = null, sndBtn = D.getElementById('u3dSound'), sndHint = D.getElementById('u3dSoundHint');
   var soundOn = true, audioBlocked = false, audioDead = false, audioFail = false, lastPlayTry = 0, loadTry = 0;
-  /* ── 한국어 나레이션 슬롯 (narration.js 의 window.USAN_NARRATION[페이지 이름]) ──
+  /* ── 나레이션 슬롯 (narration.js 의 window.USAN_NARRATION[페이지 이름] · 영어는 window.USAN_NARRATION_EN) ──
      · 실제 mp3 가 있는 편에만 🔊 버튼이 보인다. 자리표시(0바이트) 파일이면 숨긴 채 두고 내려받지도 않는다
-     · 기본 OFF. 켜기 전에는 파일을 내려받지 않는다. 켜면 엔진 시계에 맞춰 그 자리부터 나온다 */
-  var NARR = null, narrWait = false;
+     · 기본 OFF. 켜기 전에는 파일을 내려받지 않는다. 켜면 엔진 시계에 맞춰 그 자리부터 나온다
+     · 페이지 언어가 English 이고 영어 주소가 있으면 영어 파일을 먼저 찾는다. 없거나 못 받으면 한국어 파일로 돌아간다 */
+  var NARR = null, narrWait = false, narrLang = 'ko', narrFallback = null;
   if (!audioSrc) {
-    var slot = (W.USAN_NARRATION || {})[(location.pathname.split('/').pop() || '').replace(/\.html$/, '')];
+    var slug = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+    var slot = (W.USAN_NARRATION || {})[slug];
+    var pageCur = ''; try { pageCur = (W.U3DLang && W.U3DLang.cur) || ''; } catch (e) {}
+    if ((!slot || typeof slot !== 'string') && pageCur === 'en') {
+      var enSlot = (W.USAN_NARRATION_EN || {})[slug];
+      if (typeof enSlot === 'string' && enSlot) { slot = enSlot; narrLang = 'en'; narrFallback = 'audio/narration/' + slug + '-ko.mp3'; narrWait = true; }
+    }
     if (typeof slot === 'string') {
       /* 빈 칸이면 정해진 자리(audio/narration/<페이지 이름>-ko.mp3)를 본다. 실제 파일이 있을 때만 버튼이 나온다 */
-      if (!slot) { slot = 'audio/narration/' + (location.pathname.split('/').pop() || '').replace(/\.html$/, '') + '-ko.mp3'; narrWait = true; }
+      if (!slot) { slot = 'audio/narration/' + slug + '-ko.mp3'; narrWait = true; narrLang = 'ko'; narrFallback = null; }
       NARR = slot; audioSrc = slot; soundOn = false;
     }
   }
@@ -52,7 +61,11 @@
     ko: ['한국어 나레이션 켜기', '한국어 나레이션 끄기', '음성을 불러오지 못했습니다. 자막으로 이어지며, 누르면 다시 시도합니다'], en: ['Turn on Korean narration', 'Turn off Korean narration', 'Narration could not be loaded. Captions continue; press to try again'], ja: ['韓国語ナレーションをオン', '韓国語ナレーションをオフ', '音声を読み込めませんでした。字幕で続きます。押すと再試行します'],
     'zh-tw': ['開啟韓語旁白', '關閉韓語旁白', '無法載入語音，將以字幕繼續；點一下可重試'], 'zh-cn': ['开启韩语旁白', '关闭韩语旁白', '无法加载语音，将以字幕继续；点一下可重试']
   };
-  function narrLabel() { var t = NT[(D.documentElement.lang || 'ko').toLowerCase()] || NT.ko; return audioFail ? t[2] : soundOn ? t[1] : t[0]; }
+  var NE = {
+    ko: ['영어 나레이션 켜기', '영어 나레이션 끄기', '음성을 불러오지 못했습니다. 자막으로 이어지며, 누르면 다시 시도합니다'], en: ['Turn on English narration', 'Turn off English narration', 'Narration could not be loaded. Captions continue; press to try again'], ja: ['英語ナレーションをオン', '英語ナレーションをオフ', '音声を読み込めませんでした。字幕で続きます。押すと再試行します'],
+    'zh-tw': ['開啟英語旁白', '關閉英語旁白', '無法載入語音，將以字幕繼續；點一下可重試'], 'zh-cn': ['开启英语旁白', '关闭英语旁白', '无法加载语音，将以字幕继续；点一下可重试']
+  };
+  function narrLabel() { var table = narrLang === 'en' ? NE : NT, t = table[(D.documentElement.lang || 'ko').toLowerCase()] || (narrLang === 'en' ? NE.ko : NT.ko); return audioFail ? t[2] : soundOn ? t[1] : t[0]; }
   if (NARR && !sndBtn) {
     sndBtn = D.createElement('button');
     sndBtn.type = 'button'; sndBtn.id = 'u3dSound'; sndBtn.className = 'u3d-btn u3d-sound';
@@ -387,6 +400,11 @@
         fetch(NARR, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
           var n = r.headers.get('content-length');
           if (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') && (n === null || +n >= 200)) { audioDead = false; paintSound(); }
+          else if (narrFallback) {                   /* 영어 파일이 없으면 한국어 파일로 돌아간다 */
+            var fb = narrFallback; narrFallback = null; narrLang = 'ko'; NARR = fb; audioSrc = fb;
+            if (audio) { try { audio.src = fb; } catch (e) {} }
+            look(left);
+          }
         }).catch(function () {                       /* 파일이 없는 것과 연결이 끊긴 것은 다르다. 끊긴 것이면 다시 본다 */
           if (left > 0) setTimeout(function () { look(left - 1); }, 2500); else W.addEventListener('online', function () { look(1); }, { once: true });
         });
