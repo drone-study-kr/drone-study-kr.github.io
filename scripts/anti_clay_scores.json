@@ -177,7 +177,7 @@
  "museum/human-migration-3d.html": {
   "verdict": "PASS",
   "score": 90,
-  "hash": "966766eef1809009",
+  "hash": "201a84612919d35c",
   "date": "2026-12-31",
   "scenes": [
    84,
@@ -186,7 +186,7 @@
    94,
    94,
    94,
-   92
+   93
   ],
   "why": []
  },
