@@ -4,6 +4,6 @@
   "war": ["crusades-map", "ww1-map", "ww2-map"],
   "religion_civ": ["bible-map"],
   "economy": ["money-power-map"],
-  "science_space": ["100-inventions-3d", "cosmic-zoom", "impact-to-humans-3d", "earth-time-machine-3d", "stardust-3d"],
-  "museum": ["world-architecture-3d", "naval-battles-12-3d", "silkroad-trade-3d", "human-migration-3d", "first-ocean-crossings-3d", "earth-at-night-3d", "mass-extinctions-3d", "lost-cities-10-3d", "chibi-battle-3d", "divine-comedy-3d", "journey-to-the-west-3d", "20000-leagues-3d"]
+  "science_space": ["100-inventions-3d", "cosmic-zoom", "impact-to-humans-3d", "earth-time-machine-3d", "stardust-3d", "human-migration-3d", "earth-at-night-3d"],
+  "museum": ["world-architecture-3d", "naval-battles-12-3d", "silkroad-trade-3d", "first-ocean-crossings-3d", "mass-extinctions-3d", "lost-cities-10-3d", "chibi-battle-3d", "divine-comedy-3d", "journey-to-the-west-3d", "20000-leagues-3d"]
 }
