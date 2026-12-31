@@ -246,5 +246,57 @@ function thin(p,tol){if(p.length<3)return p;var keep=new Uint8Array(p.length),st
 /* the same fact twice: one full date in both, or the same words in another order */
 function sameFact(a,b){function dt(s){return(String(s).match(/\d{3,4}\.\d{1,2}(?:\.\d{1,2})?/g)||[]);}function wd(s){return String(s).toLowerCase().split(/[\s·,()~→\-–—]+/).filter(Boolean).sort().join('|');}
   var x=dt(a),y=dt(b);return wd(a)===wd(b)||x.some(function(v){return y.indexOf(v)>=0;});}
-window.USAN_GFX={version:'2.1',lane:lane,runs:runs,thin:thin,sameFact:sameFact,PRESETS:PRESETS,ORDER:['eco','normal','high','ultra'],REL:REL,shaders:shaders,ship:ship,curve:curve,soften:soften};
+/* ── v2.2 · 경로 하나에 진행률 하나 ──
+   몸통 리본을 만들 때 쓴 꼭짓점 표(x,y,z,s)를 화살촉도 그대로 읽는다. 셰이더가 몸통을 자르는 값과 같은 t 를 넣으면
+   몸통 끝과 촉의 중심이 같은 점이다. getPointAt(t) · getTangentAt(t) 의 t 는 길이 비율(0~1) */
+function path(rows,len){
+  var n=rows.length/4;
+  function at(t){var a=0,b=n-1,m;while(b-a>1){m=(a+b)>>1;if(rows[m*4+3]<=t)a=m;else b=m;}var p=a*4,q=b*4,d=rows[q+3]-rows[p+3],k=d>0?Math.max(0,Math.min(1,(t-rows[p+3])/d)):1;return[rows[p]+(rows[q]-rows[p])*k,rows[p+1]+(rows[q+1]-rows[p+1])*k,rows[p+2]+(rows[q+2]-rows[p+2])*k];}
+  /* span: 촉이 덮는 길이. 그 길이만큼의 방향이라 꺾인 길에서도 촉이 떨지 않는다 */
+  function tan(t,span){span=Math.max(1e-4,Math.min(1,span||.01));var a=Math.max(0,Math.min(1-span,t-span)),p=at(a),q=at(a+span),d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],l=Math.hypot(d[0],d[1],d[2])||1;return[d[0]/l,d[1]/l,d[2]/l];}
+  return{len:len||1,getPointAt:at,getTangentAt:tan};
+}
+/* 화살촉 정점: 중심(3) 옆(3) 앞(3) uv(2). w = 촉 1칸의 크기, uv = 촉의 꼭짓점들 */
+function head(P,t,w,uv,long){
+  var c=P.getPointAt(t),f=P.getTangentAt(t,long*w/P.len),r=c[0]*c[0]+c[1]*c[1]+c[2]*c[2],k=(f[0]*c[0]+f[1]*c[1]+f[2]*c[2])/r,l,s,o=new Float32Array(uv.length*11);
+  f=[f[0]-c[0]*k,f[1]-c[1]*k,f[2]-c[2]*k];l=Math.hypot(f[0],f[1],f[2])||1;f=[f[0]/l,f[1]/l,f[2]/l];
+  s=[c[1]*f[2]-c[2]*f[1],c[2]*f[0]-c[0]*f[2],c[0]*f[1]-c[1]*f[0]];l=Math.hypot(s[0],s[1],s[2])||1;s=[s[0]/l,s[1]/l,s[2]/l];
+  for(var i=0;i<uv.length;i++)o.set([c[0],c[1],c[2],s[0],s[1],s[2],f[0],f[1],f[2],uv[i][0],uv[i][1]],i*11);
+  return o;
+}
+/* 막 출발한 길에서는 촉이 몸통보다 길지 않다 */
+function grow(P,t,w,long){return Math.max(.001,Math.min(1,t*P.len/(long*w)));}
+/* 화면 좌표로 그리는 화살표(1·2차 대전): 길이 비율 t 까지의 몸통, 그 끝점, 끝점의 방향. neck = 점선이어도 촉에 이어 붙일 실선 길이 */
+function cut(r,t,span,neck){
+  var L=[0],i,n=r.length;for(i=1;i<n;i++)L.push(L[i-1]+Math.hypot(r[i][0]-r[i-1][0],r[i][1]-r[i-1][1]));
+  var T=L[n-1],x=T*Math.max(0,Math.min(1,t));if(!(T>0)||!(x>0))return null;
+  function at(d){for(var j=1;j<n-1&&L[j]<d;)j++;var k=Math.max(0,Math.min(1,(d-L[j-1])/((L[j]-L[j-1])||1)));return[r[j-1][0]+(r[j][0]-r[j-1][0])*k,r[j-1][1]+(r[j][1]-r[j-1][1])*k];}
+  function part(a,b){var o=[at(a)];for(var j=0;j<n;j++)if(L[j]>a&&L[j]<b)o.push(r[j]);o.push(at(b));return o;}
+  span=Math.min(T,span);var a=Math.max(0,Math.min(T-span,x-span)),p=at(a),q=at(a+span),m=Math.max(0,x-(neck||0));
+  return{pts:part(0,x),p:at(x),ang:Math.atan2(q[1]-p[1],q[0]-p[0]),len:x,body:m>0?part(0,m):null,neck:part(m,x)};
+}
+/* ── v2.2 · 카메라 비행 ──
+   임계 감쇠 스프링의 정확한 해. 프레임 간격(dt)이 들쭉날쭉해도 같은 곡선을 지나고, 출발할 때 튀지 않으며, 비행 중 목표가 바뀌어도 속도가 이어진다.
+   손으로 돌리거나 즉시 옮긴 축은 남은 속도를 버린다. o.log = 고도를 로그로, o.eps = 멈춤 문턱(도), o.pad = 자막·버튼 여백의 목표 */
+function fly(S,dt,tau,o){
+  var F=S.fl||(S.fl={v:[0,0,0,0,0]}),V=F.v,w=1.58/tau,e=Math.exp(-w*dt),ep=o.eps,mv=false,ch=false;
+  function go(i,x,to){var d=x-to,m=(V[i]+w*d)*dt;V[i]=(V[i]-w*m)*e;return to+(d+m)*e;}
+  if(F.lon!==S.lon||F.lat!==S.lat||(S.tlon===S.lon&&S.tlat===S.lat))V[0]=V[1]=0;
+  if(F.dist!==S.dist||S.tdist===S.dist)V[2]=0;
+  if(Math.abs(S.tlon-S.lon)>ep||Math.abs(S.tlat-S.lat)>ep||Math.abs(V[0])+Math.abs(V[1])>ep/16){S.lon=go(0,S.lon,S.tlon);S.lat=Math.max(-85,Math.min(85,go(1,S.lat,S.tlat)));mv=true;}else V[0]=V[1]=0;
+  if(Math.abs(S.tdist-S.dist)>ep*.027||Math.abs(V[2])>ep*.0017){if(o.log&&S.dist>1&&S.tdist>1)S.dist=1+Math.exp(go(2,Math.log(S.dist-1),Math.log(S.tdist-1)));else S.dist=go(2,S.dist,S.tdist);mv=true;}else V[2]=0;
+  F.lon=S.lon;F.lat=S.lat;F.dist=S.dist;
+  var p=o.pad,z=S.W+'x'+S.H;
+  if(p){if(!S.padE||F.z!==z||S.reduce){V[3]=V[4]=0;S.padE={t:p.t,b:p.b};F.z=z;}
+    else if(Math.abs(S.padE.t-p.t)>.2||Math.abs(S.padE.b-p.b)>.2){S.padE={t:go(3,S.padE.t,p.t),b:go(4,S.padE.b,p.b)};ch=true;}
+    else if(S.padE.t!==p.t||S.padE.b!==p.b){V[3]=V[4]=0;S.padE={t:p.t,b:p.b};ch=true;}}
+  /* 비행 중에만 60fps. 기기가 따라오지 못하면 고르게 30fps 로 돌아가고, 30초·1분·2분… 간격으로만 다시 시도한다 */
+  if(mv&&S.flying&&!slow(S)){F.n=(F.n||0)+1;if(dt>24)F.bad=(F.bad||0)+1;if(F.n>=24){if(F.bad>F.n*.3){S.back=Math.min(240,(S.back||15)*2);S.no60=performance.now()+S.back*1000;}F.n=F.bad=0;}}
+  S.flying=mv;return mv||ch;
+}
+function slow(S){return S.no60>performance.now();}
+function rate(S,preset){return S.flying&&!slow(S)&&preset.q>0?Math.max(60,preset.fps):preset.fps;}
+/* 9편 공통: 화면 배율은 1.5 까지만 쓴다. 이 파일 뒤에 만들어지는 모든 캔버스에 적용된다 */
+(function(){try{var d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio'),g=d&&d.get;if(g&&d.configurable)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return Math.min(1.5,g.call(window)||1);}});}catch(e){}})();
+window.USAN_GFX={version:'2.2',path:path,head:head,grow:grow,cut:cut,fly:fly,rate:rate,lane:lane,runs:runs,thin:thin,sameFact:sameFact,PRESETS:PRESETS,ORDER:['eco','normal','high','ultra'],REL:REL,shaders:shaders,ship:ship,curve:curve,soften:soften};
 })();

@@ -172,7 +172,7 @@ i{font-style:normal}
 .arw.dash{stroke-width:3.6;stroke-dasharray:.03 .022;stroke-dashoffset:0;animation:fadein .55s ease both;animation-delay:calc(var(--i,0)*.14s + .3s)}
 .albl{font-size:15px;font-weight:800;fill:var(--ct);paint-order:stroke;stroke:#0a1420;stroke-width:4.4;stroke-linejoin:round;
   letter-spacing:-.01em;opacity:0;animation:fadein .4s ease forwards;animation-delay:calc(var(--i,0)*.14s + .5s);pointer-events:none}
-@keyframes draw{0%{opacity:0}12%{opacity:1}99%{stroke-dasharray:1}100%{stroke-dasharray:none;stroke-dashoffset:0;opacity:1}}
+@keyframes draw{0%{opacity:0;marker-end:none}12%{opacity:1}99%{stroke-dasharray:1;marker-end:none}100%{stroke-dasharray:none;stroke-dashoffset:0;opacity:1}}
 @media(prefers-reduced-motion:reduce){#map .arw:not(.dash):not(.road){stroke-dasharray:none}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 
@@ -2852,7 +2852,7 @@ if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
 
 <div id="fsWm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="cruFsWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="cruFsWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#cruFsWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#cruFsWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>
 
-<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=21"></script>
+<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=22"></script>
 <script>
 (function(){
 'use strict';
@@ -7856,7 +7856,7 @@ RibAcc.prototype.seg=function(C,S,P,i,j){
   w.vert(ci,si,-1,pi); w.vert(cj,sj,-1,pj); w.vert(cj,sj,1,pj);
 };
 RibAcc.prototype.strip=function(C,S,P,idx){ for(var k=0;k<idx.length-1;k++) this.seg(C,S,P,idx[k],idx[k+1]); };
-RibAcc.prototype.add=function(us, r, closed, dash){
+RibAcc.prototype.add=function(us, r, closed, dash, s0, s1){
   /* 링·호의 인접 점 사이 각도가 2.5°를 넘으면 그 구간(대권)을 잘게 나눠
      구면 위에서 현(chord)이 지구 표면 안으로 꺼지지 않게 한다 */
   var ex=[], i0, n0=us.length, stepMax=2.5*RAD;
@@ -7879,7 +7879,7 @@ RibAcc.prototype.add=function(us, r, closed, dash){
     accL+=Math.acos(dl); P[i]=accL;
   }
   var totL=accL||1;
-  for(i=0;i<n;i++) P[i]=P[i]/totL;
+  for(i=0;i<n;i++) P[i]=s1===undefined?P[i]/totL:s0+(s1-s0)*P[i]/totL;
   for(i=0;i<n;i++){
     var u=us[i];
     var up=closed?us[(i-1+n)%n]:us[i>0?i-1:i];
@@ -7889,6 +7889,7 @@ RibAcc.prototype.add=function(us, r, closed, dash){
     var sl=Math.sqrt(sx*sx+sy*sy+sz*sz)||1;
     C[i]=[u[0]*r,u[1]*r,u[2]*r]; S[i]=[sx/sl,sy/sl,sz/sl];
   }
+  if(this.cv) for(i=0;i<n;i++) this.cv.push(C[i][0],C[i][1],C[i][2],P[i]);
   var segs=n-1+(closed?1:0);
   if(!dash){ for(i=0;i<segs;i++) this.seg(C,S,P,i,(i+1)%n); return; }
   var onLen=dash[0], offLen=dash[1], period=onLen+offLen, ac=0, strip=null;
@@ -8032,26 +8033,12 @@ function buildCPU(){
         totL+=Math.acos(dd);
       }
       var dash=a.dash?[Math.max(0.012,totL*0.030), Math.max(0.008,totL*0.022)]:null;
-      var ra=new RibAcc();
+      var ra=new RibAcc(), so=null, cu=[0]; ra.cv=[];   /* cu: 구간을 나눠 그려도 진행률은 길 전체에서 하나 */
+      for(k=1;k<us3.length;k++) cu.push(cu[k-1]+Math.acos(clamp(us3[k-1][0]*us3[k][0]+us3[k-1][1]*us3[k][1]+us3[k-1][2]*us3[k][2],-1,1)));
       if(!a.sea) ra.add(us3, 1.0032, false, dash);
-      else { var q0=0, qn; for(qn=1;qn<=us3.length;qn++) if(qn===us3.length||(LN.road[qn]===1)!==(LN.road[q0]===1)){ var rd=LN.road[q0]===1; ra.add(us3.slice(Math.max(0,q0-1),qn), 1.0032, false, rd?[.0045,.0085]:dash); q0=qn; } }
-      /* 화살촉 */
-      var nU=us3.length, end=us3[nU-1], prev=us3[Math.max(0,nU-(a.sea?Math.max(6,Math.round(.9*RAD/(totL/nU||1))):6))];
-      var tx=end[0]-prev[0], ty=end[1]-prev[1], tz=end[2]-prev[2];
-      var tl=Math.sqrt(tx*tx+ty*ty+tz*tz)||1; tx/=tl; ty/=tl; tz/=tl;
-      var sx=end[1]*tz-end[2]*ty, sy=end[2]*tx-end[0]*tz, sz=end[0]*ty-end[1]*tx;
-      var sl=Math.sqrt(sx*sx+sy*sy+sz*sz)||1; sx/=sl; sy/=sl; sz/=sl;
-      var aw=new F32W(), cen=[end[0]*1.0032,end[1]*1.0032,end[2]*1.0032];
-      var UVC=[[-3.6,-1.6],[3.6,-1.6],[0,8.6]], q, v;
-      for(q=0;q<3;q++){
-        v=UVC[q]; aw.need(11); var ab=aw.buf, an2=aw.n;
-        ab[an2]=cen[0];ab[an2+1]=cen[1];ab[an2+2]=cen[2];
-        ab[an2+3]=sx;ab[an2+4]=sy;ab[an2+5]=sz;
-        ab[an2+6]=tx;ab[an2+7]=ty;ab[an2+8]=tz;
-        ab[an2+9]=v[0];ab[an2+10]=v[1];
-        aw.n=an2+11;
-      }
-      al.push({ribbon:ra.flush(), heads:[aw.out(), 3], color:a.color||'latin', x:!!a.x, dash:!!a.dash, flow:Math.max(1, Math.round(totL/1.1))});
+      else { var q0=0, qn; for(qn=1;qn<=us3.length;qn++) if(qn===us3.length||(LN.road[qn]===1)!==(LN.road[q0]===1)){ var rd=LN.road[q0]===1; if(rd) so=1; ra.add(us3.slice(Math.max(0,q0-1),qn), 1.0032, false, rd?[.0045,.0085]:dash, cu[Math.max(0,q0-1)]/(totL||1), cu[qn-1]/(totL||1)); q0=qn; } }
+      if(so||dash){ so=new RibAcc(); so.add(us3, 1.0032, false, null); so=so.flush(); }   /* 점선 길에서 촉 바로 뒤를 잇는 실선 */
+      al.push({ribbon:ra.flush(), path:GX.path(ra.cv,totL), solid:so, color:a.color||'latin', x:!!a.x, dash:!!a.dash, flow:Math.max(1, Math.round(totL/1.1))});
     }
     CPU.arcs.push(al);
 
@@ -8111,10 +8098,10 @@ var GL_RLINE_FS='#version 300 es\nprecision highp float;precision highp int;\n'+
 /* 황금 항로 (discovery-3d lane: 코어 + 헤일로 + 따라 흐르는 혜성 빛살) — 가산 혼합 */
 var GL_LANE_FS='#version 300 es\nprecision highp float;precision highp int;\n'+
 'in float vX;in float vS;in float vF;\n'+
-'uniform vec3 uE;uniform vec4 uC;uniform float uT,uFlow,uSp,uDash,uHd;\n'+
+'uniform vec3 uE;uniform vec4 uC;uniform float uT,uFlow,uSp,uDash,uHd,uTl;\n'+
 'out vec4 o;\n'+
 /* v2: a fine line of old gold. The route colour stays readable, the glow is a breath. [mv2] uHd = staged reveal head */
-'void main(){if(vF<0.||vS>uHd)discard;float f=smoothstep(0.,min(.30,(length(uE)-1.)*.9),vF);'+
+'void main(){if(vF<0.||vS>uHd||vS<uTl)discard;float f=smoothstep(0.,min(.30,(length(uE)-1.)*.9),vF);'+
 'float x=abs(vX);float core=exp(-x*x*7.),halo=.045*exp(-x*2.2);'+
 'float ph=fract(vS*uFlow*.6-uT*uSp*.55),cm=pow(ph,9.)*smoothstep(1.,.93,ph);'+
 'vec3 g=mix(uC.rgb,vec3(.898,.725,.298),.26);vec3 k=g*g*(core*(.50+.55*cm)+halo*(1.+1.2*cm))*smoothstep(0.,.02,vS)*uC.a*f;o=vec4(k,0.);}';
@@ -8250,7 +8237,7 @@ function initGL(){
   var i, j, arr, o;
   for(i=0;i<C.arcs.length;i++){
     arr=C.arcs[i]; o=[];
-    for(j=0;j<arr.length;j++) o.push({ribbon:makeBuf(arr[j].ribbon[0], true), ribbonN:arr[j].ribbon[1], heads:makeBuf(arr[j].heads[0], true), color:arr[j].color, dash:arr[j].dash, x:arr[j].x, flow:arr[j].flow});
+    for(j=0;j<arr.length;j++) o.push({ribbon:makeBuf(arr[j].ribbon[0], true), ribbonN:arr[j].ribbon[1], path:arr[j].path, solid:arr[j].solid?makeBuf(arr[j].solid[0], true):null, solidN:arr[j].solid?arr[j].solid[1]:0, color:arr[j].color, dash:arr[j].dash, x:arr[j].x, flow:arr[j].flow});
     B.arcs.push(o);
   }
   for(i=0;i<C.fronts.length;i++){
@@ -8378,6 +8365,9 @@ function bindRib(buf){
   gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 32, 24);
   gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 32, 28);
 }
+/* 촉의 정점은 매 장 다시 만든다. 몸통을 자른 것과 같은 t 로 경로에서 바로 읽는다 */
+function bindTip(P,t,w,uv,long){ var b=state.buf; if(!b.tip) b.tip=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b.tip); gl.bufferData(gl.ARRAY_BUFFER,GX.head(P,t,w,uv,long),gl.DYNAMIC_DRAW); bindArrow(b.tip); }
+var TIP_UV=[[-3.6,-1.6],[3.6,-1.6],[0,8.6]];
 function bindArrow(buf){
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 44, 0);
@@ -8462,13 +8452,13 @@ function render(){
       var ar=aArr[ai], ac=(PAL[ar.color]||[.95,.77,.42]).slice();
       ac=[Math.min(1,ac[0]*1.05+.02), Math.min(1,ac[1]*1.05+.02), Math.min(1,ac[2]*1.05+.02)];
       use('lane'); camU();
-      set('uC', [ac[0],ac[1],ac[2], rvA.a]); set('uHd', rvA.h>=1?2:rvA.h);
+      set('uC', [ac[0],ac[1],ac[2], rvA.a]); var hT=Math.min(1,rvA.h), nk=ar.solid?Math.min(hT,12*wpp/ar.path.len):0; set('uTl', -1); set('uHd', hT>=1&&!nk?2:hT-nk);   /* hT: 이 장의 진행률 하나. 몸통도 촉도 이것만 쓴다 */
       set('uFlow', ar.flow||1); set('uSp', 0.16); set('uDash', 0);
       set('uWidth', (DBG.laneW||3.0)*wpp); set('uPx', 3.0);
-      if(!DBG.noLane){ bindRib(ar.ribbon); gl.drawArrays(gl.TRIANGLES, 0, ar.ribbonN); }
-      if(!DBG.noArrow && rvA.h>.985){ use('arrow'); camU();
-      set('uC', [ac[0],ac[1],ac[2], rvA.a]); set('uWidth', (DBG.arrowW||1.15)*wpp);
-      bindArrow(ar.heads); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+      if(!DBG.noLane){ bindRib(ar.ribbon); gl.drawArrays(gl.TRIANGLES, 0, ar.ribbonN); if(nk){ set('uTl', hT-nk); set('uHd', hT>=1?2:hT); bindRib(ar.solid); gl.drawArrays(gl.TRIANGLES, 0, ar.solidN); } }
+      if(!DBG.noArrow){ var tw=(DBG.arrowW||1.15)*wpp; use('arrow'); camU();
+      set('uC', [ac[0],ac[1],ac[2], rvA.a]); set('uWidth', tw*GX.grow(ar.path,hT,tw,8.6));
+      bindTip(ar.path,hT,tw,TIP_UV,8.6); gl.drawArrays(gl.TRIANGLES, 0, 3); }
     }
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
@@ -8941,7 +8931,7 @@ function renewCanvas(){
 function frame(ts){
   if(state.mode!=='3d'){ state.running=false; return; }
   state.raf=requestAnimationFrame(frame);
-  if(document.hidden) return; if(state.lastT&&ts-state.lastT<1000/PSET().fps-3) return; adapt2(ts);
+  if(document.hidden) return; if(state.lastT&&ts-state.lastT<1000/GX.rate(state,PSET())-3) return; adapt2(ts);
   var dt=state.lastT?Math.min(60, ts-state.lastT):16; state.lastT=ts;
   var k=1-Math.exp(-dt/(mv()?state.camTau:120));
   if(mv()) stepRoutes(dt);
@@ -8949,10 +8939,7 @@ function frame(ts){
   if(ts-(state.safeT||0)>400){ state.safeT=ts; var sf=safeStrip(), sk=state.cur+'|'+state.W+'x'+state.H; if(sk!==state.safeK||sf>state.tsafe+.012){ var chg=state.safeK&&Math.abs(sf-state.tsafe)>.012; state.safeK=sk; if(chg||sf>state.tsafe+.012){ state.tsafe=sf; if(!state.userCam) focusScene(state.cur,false,true); state.dirty=true; } } }
   if(Math.abs(state.tup-state.safe)>.0005){ state.safe+=(state.tup-state.safe)*k; state.dirty=true; }
   }
-  var dlon=state.tlon-state.lon, dlat=state.tlat-state.lat, dd=state.tdist-state.dist;
-  if(Math.abs(dlon)>0.015||Math.abs(dlat)>0.015||Math.abs(dd)>0.0004){
-    state.lon+=dlon*k; state.lat+=dlat*k; state.dist+=dd*k; state.dirty=true;
-  }
+  if(GX.fly(state,dt,mv()?state.camTau:120,{eps:.008*clamp((state.dist-1)/1.2,.12,1),log:false,pad:mv()?state.pad:null})) state.dirty=true;
   /* 박물관 지구본의 숨결 — 항로 혜성·바다 윤슬·별 반짝임. 진입/조작 직후 6초는 20fps, 그 뒤엔 1.5초에 한 장(배터리·발열 배려).
      prefers-reduced-motion 이면 정지 화면(uT 고정). */
   if(!state.reduce){
@@ -8988,7 +8975,7 @@ function frame(ts){
   /* v2: hulls are part of the globe picture (see below) */ /* [2026-12-29] 황금 범선·항적·비컨 (2D 오버레이, 30fps 스로틀) */
 }
 /* resolution follows the measured frame time; only in automatic mode does the preset itself step down */
-function adapt2(ts){ var step=1000/PSET().fps, d=Q2.last?ts-Q2.last:step; Q2.last=ts; if(d>250||state.reduce) return; Q2.n++; Q2.ema=Q2.ema?Q2.ema*.92+d*.08:d; Q2.fps=1000/Q2.ema; if(Q2.n<20||Q2.lock) return;
+function adapt2(ts){ var step=1000/PSET().fps, d=Q2.last?ts-Q2.last:step; Q2.last=ts; if(d>250||state.reduce||state.flying) return; /* 비행 중에는 해상도를 바꾸지 않는다 */ Q2.n++; Q2.ema=Q2.ema?Q2.ema*.92+d*.08:d; Q2.fps=1000/Q2.ema; if(Q2.n<20||Q2.lock) return;
   Q2.slow=Q2.ema>step*1.30?Q2.slow+1:0; Q2.fast=Q2.ema<step*1.10?Q2.fast+1:0;
   function apply(){ Q2.n=Q2.ema=Q2.slow=Q2.fast=0; if(resizeCanvas()){ layoutOverlay(); state.dirty=true; paintNow(); } }
   if(Q2.slow>24){ if(Q2.scale>.55){ Q2.ceil=Q2.scale; Q2.ceilT=ts; Q2.scale=Math.max(.55,Q2.scale*.84); apply(); } else if(Q2.auto){ var i=GX.ORDER.indexOf(Q2.name); if(i>0){ Q2.scale=.8; quality(GX.ORDER[i-1]); } else Q2.slow=0; } else Q2.slow=0; }
@@ -9486,8 +9473,8 @@ function mvPt(u, cam){
   return {x:state.W/2+k*x1/w, y:state.oy+state.VH/2-k*y2/w, z:z2, w:w};
 }
 /* 머리글·하단 버튼을 뺀 '안전 영역' 한가운데에 지구본 중심이 오도록 가상 높이를 잡는다 */
-function mvFrame(){
-  var H=state.H, p=state.pad;
+function mvFrame(goal){
+  var H=state.H, p=goal||!state.padE?state.pad:state.padE;
   if(!mv()){ state.VH=H; state.oy=0; return; }
   var yc=clamp((p.t+H-p.b)/2, H*.25, H*.75);
   state.VH=2*Math.max(yc,H-yc); state.oy=yc-state.VH/2;
@@ -9578,7 +9565,7 @@ function mvClasses(){
   });
 }
 function mvMeasure(){
-  state.pins.forEach(function(it){ it.el.style.fontSize=''; it.el.style.display='flex'; it.w=it.el.offsetWidth; it.h=it.el.offsetHeight; });
+  state.pins.forEach(function(it){ it.el.style.fontSize=''; it.el.style.display='flex'; }); state.pins.forEach(function(it){ it.w=it.el.offsetWidth; it.h=it.el.offsetHeight; });
 }
 function mvObstacles(){
   var mb=mapbox.getBoundingClientRect(), arr=[], sy=window.pageYOffset||0, fs=root.classList.contains('ux-fs');
@@ -9603,12 +9590,13 @@ function mvLayoutOverlay(){
   var W=state.W, big=root.classList.contains('mv-explore');
   state.labels.forEach(function(it){
     var fs=it.kind==='lab'?clamp(it.base*W/760,11,17):(it.kind==='seal'?clamp(it.base*W/760,10,15):clamp(W/40,11,13));
-    it.el.style.fontSize=fs.toFixed(1)+'px'; it.el.style.display='block'; it.w=it.el.offsetWidth+4; it.h=it.el.offsetHeight+2;
+    it.el.style.fontSize=fs.toFixed(1)+'px'; it.el.style.display='block';
     it.use = it.kind==='flbl' || (big && !(it.kind==='albl' && mvStaged()));
   });
+  state.labels.forEach(function(it){ it.w=it.el.offsetWidth+4; it.h=it.el.offsetHeight+2; });
   mvObstacles(); mvReplace=true; state.overlayDirty=true;
   var sig=state.cur+'|'+state.W+'x'+state.H+'|'+[state.pad.t,state.pad.r,state.pad.b,state.pad.l].join();
-  if(sig!==mvSig){ var first=mvSig.split('|')[0]!==String(state.cur); mvSig=sig; if(!state.camFree && !first) mvAim(true); }
+  if(sig!==mvSig){ var was=mvSig.split('|'), first=was[0]!==String(state.cur), snap=was[1]!==state.W+'x'+state.H||(state.renderCount||0)<45; mvSig=sig; if(!state.camFree && !first) mvAim(snap); }   /* 자막 높이만 바뀐 때는 순간 이동하지 않고 이어서 움직인다 */
   if(state.aimWait) mvAim(true);
   mvUpdateOverlay(); mvReplace=true;   /* 크기를 재려고 켠 라벨을 같은 순간에 제자리로 */
 }
@@ -9754,12 +9742,13 @@ function mvAim(instant){
   if(state.mode!=='3d') return;
   if(state.W<8||state.H<8){ state.aimWait=true; return; }   /* 지도 크기가 아직 0 이면 구도가 NaN 이 된다. 크기가 잡힌 뒤 한 번 맞춘다(탐험 모드 첫 화면이 검게 남던 문제) */
   state.aimWait=false;
-  mvFrame();
-  var P=mvPoints(); if(!P.length) return;
+  mvFrame(true);
+  var P=mvPoints(); if(!P.length){ mvFrame(); return; }
   var t=mvSolve(P), tl=t.lon; while(tl-state.lon>180) tl-=360; while(tl-state.lon<-180) tl+=360;
   state.inertia=false; state.vlon=0; state.vlat=0;
   state.tlon=tl; state.tlat=t.lat; state.tdist=t.dist; state.camTau=state.view==='auto'?620:300;
-  if(instant||state.reduce){ state.lon=tl; state.lat=t.lat; state.dist=t.dist; }
+  if(instant||state.reduce){ state.lon=tl; state.lat=t.lat; state.dist=t.dist; state.padE=null; }
+  mvFrame();
   state.dirty=true; state.animUntil=nowMs()+6000;
 }
 /* [2026-12-29 자동 카메라 버그]
