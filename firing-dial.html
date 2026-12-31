@@ -76,7 +76,8 @@ svg{display:block}
 .top{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px}
 .brand{min-width:0;flex:1 1 auto}
 .homeback{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel-solid);color:var(--ink);font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;transition:border-color .15s,color .15s}
-.homeback:hover,.homeback:focus-visible{border-color:var(--yellow);color:var(--yellow);outline:none}
+.homeback:hover,.homeback:focus-visible{border-color:var(--yellow);color:var(--yellow)}
+.homeback:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 .logo{
   flex:0 0 auto;width:42px;height:42px;border-radius:13px;border:1px solid var(--line2);
   background:linear-gradient(160deg,#16273d,#0b1524);display:grid;place-items:center;color:var(--yellow);
@@ -236,7 +237,7 @@ main{display:flex;flex-direction:column;gap:10px;padding:0 14px calc(84px + env(
       <h1>점화순서 원판</h1>
       <p>4·6기통 4행정 — 크랭크 720°를 돌려 보는 3초 공식</p>
     </div>
-    <a class="homeback" href="./" aria-label="우산노트 홈으로">← 우산노트 홈</a>
+    <a class="homeback" href="./">← 우산노트 홈</a>
   </header>
 
   <main>
