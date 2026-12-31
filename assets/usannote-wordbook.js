@@ -194,11 +194,12 @@ function tonePanel(){
 var ui=el('div');ui.id='uwb';
 var box=el('div','uwb-box'),bDark,bBook=A.home?$('#hdrBook'):ibtn('book','book'),bLang=ibtn('lang','lang'),bSet=ibtn('gear','set'),badge=el('i','uwb-n');
 if(!bBook)return;
-/* 캡슐 차례: 언어 · 단어장 · (소리 · 자막 · 전체화면) · 설정. 다크 모드와 회전은 설정 안 */
+/* 작품(명작관·스페셜)은 4×2 박스: 다크 · 단어장 · 언어 · 설정 / 전체화면 · 회전 · 소리 · 자막. 목록 쪽은 캡슐: 언어 · 단어장 · 설정(다크 모드는 설정 안) */
+var four=!A.home&&!A.list;if(four)R.classList.add('uwb-4x2');
 var tools=el('span','uwb-tools'),bRot=null;tools.hidden=true;
-box.setAttribute('role','toolbar');bBook.appendChild(badge);if(!A.home)[bLang,bBook,tools,bSet].forEach(function(b){box.appendChild(b)});
+box.setAttribute('role','toolbar');bBook.appendChild(badge);if(!A.home)(four?[bBook,bLang,bSet,tools]:[bLang,bBook,tools,bSet]).forEach(function(b){box.appendChild(b)});
 bLang.className='uwb-lang';
-/* 공용 셸(assets/shell/usn-shell.js)이 있으면 위쪽 캡슐은 셸 것 하나만 보이고, 셸이 이 이름표로 찾아 대신 눌러 준다 */
+/* 공용 셸(assets/shell/usn-shell.js)이 이 이름표로 단추를 찾는다 */
 if(!A.home){bLang.setAttribute('data-u','lang');bBook.setAttribute('data-u','book');bSet.setAttribute('data-u','set')}
 bBook.setAttribute('aria-haspopup','dialog');bLang.setAttribute('aria-haspopup','menu');bLang.setAttribute('aria-expanded','false');bSet.setAttribute('aria-expanded','false');
 var pLang=el('div','uwb-pop uwb-langs'),pSet=el('div','uwb-pop uwb-set');pLang.hidden=pSet.hidden=true;
@@ -207,7 +208,8 @@ LN.forEach(function(n,i){var b=el('button','uwb-li',n);b.lang=LT[i];b.setAttribu
 /* 설정 맨 위: 다크 모드 · 화면 회전 */
 function rowBtn(n,k){var b=el('button','uwb-row'),i=el('i'),x=el('span');i.innerHTML=svg(n);x._k=k;b.appendChild(i);b.appendChild(x);return b}
 bDark=rowBtn('moon','dark');bDark.setAttribute('data-u','dark');bRot=el('button','uwb-row');bRot.innerHTML='<i>'+svg('rotate')+'</i><span></span>';bRot.hidden=true;bRot.setAttribute('data-u','rotate');
-var rows=el('div','uwb-rows');rows.appendChild(bDark);rows.appendChild(bRot);pSet.appendChild(rows);
+if(four){bDark=ibtn('moon','dark');bDark.setAttribute('data-u','dark');box.insertBefore(bDark,bBook)}
+else{var rows=el('div','uwb-rows');rows.appendChild(bDark);rows.appendChild(bRot);pSet.appendChild(rows)}
 bRot.addEventListener('click',function(){pop(null);var T0=hudTools();if(T0)T0.act('rotate')});
 var h3=el('h3');h3._k='view';pSet.appendChild(h3);pSet.appendChild(tonePanel());
 var slot=el('div','uwb-slot');pSet.appendChild(slot);
@@ -237,26 +239,29 @@ D.addEventListener('pointerdown',function(e){if(!(e.target.closest&&e.target.clo
 
 var tS=0;function say(m){toast.textContent=m;toast.classList.add('on');(dlg.open?dlg:ui).appendChild(toast);clearTimeout(tS);tS=setTimeout(function(){toast.classList.remove('on')},2600)}
 function pop(p){[[pLang,bLang],[pSet,bSet]].forEach(function(x){var on=x[0]===p&&x[0].hidden;x[0].hidden=!on;x[1].setAttribute('aria-expanded',on?'true':'false')});if(p===pSet&&A.panel)A.panel(slot)}
-bLang.addEventListener('click',function(){pop(pLang)});bSet.addEventListener('click',function(){pop(pSet)});
+bLang.addEventListener('click',function(){pop(pLang)});/* ⚙ 는 연표·범례·화질이 든 공용 셸의 설정 창을 열고, 화면 색 조절·자료 출처 창은 그 안에서 연다 */
+var SH=four&&W.USHELL;if(SH)SH.picture=function(){pop(pSet)};
+bSet.addEventListener('click',function(){if(SH&&SH.settings&&pSet.hidden){pop(null);SH.settings(bSet)}else pop(pSet)});
+tools.addEventListener('click',function(){pop(null)});
 
 /* ── 테마 ── */
-function theme(){var l=A.home?R.getAttribute('data-theme')!=='dark':get(K.theme,'dark')==='light';R.classList.toggle('uwb-light',l);if(A.home)return;bDark.setAttribute('aria-pressed',l?'false':'true');bDark.firstChild.innerHTML=svg(l?'sun':'moon')}
-if(!A.home)bDark.addEventListener('click',function(){var l=!R.classList.contains('uwb-light');if(!put(K.theme,l?'light':'dark')){R.classList.toggle('uwb-light',l);bDark.setAttribute('aria-pressed',l?'false':'true');bDark.firstChild.innerHTML=svg(l?'sun':'moon')}else theme()});
+function theme(){var l=A.home?R.getAttribute('data-theme')!=='dark':get(K.theme,'dark')==='light';R.classList.toggle('uwb-light',l);if(A.home)return;bDark.setAttribute('aria-pressed',l?'false':'true');(four?bDark:bDark.firstChild).innerHTML=svg(l?'sun':'moon')}
+if(!A.home)bDark.addEventListener('click',function(){var l=!R.classList.contains('uwb-light');if(!put(K.theme,l?'light':'dark')){R.classList.toggle('uwb-light',l);bDark.setAttribute('aria-pressed',l?'false':'true');(four?bDark:bDark.firstChild).innerHTML=svg(l?'sun':'moon')}else theme()});
 
 /* ── 캡슐의 소리 · 자막 · 전체화면 (usannote-hud.js) ── */
 function hudTools(){var H=W.UsannoteHUD;return H&&H.tools?H.tools():null}
 var tSig='';
 function paintTools(){
  var X=hudTools();if(!X||A.home)return;
- var L=X.list.filter(function(x){return x.k!=='rotate'}),r=X.list.filter(function(x){return x.k==='rotate'})[0],order=['audio','cc','fullscreen'],k;
+ var L=X.list.filter(function(x){return four||x.k!=='rotate'}),r=X.list.filter(function(x){return x.k==='rotate'})[0],order=four?['fullscreen','rotate','audio','cc']:['audio','cc','fullscreen'],k;
  L.sort(function(a,b){return order.indexOf(a.k)-order.indexOf(b.k)});
  bRot.hidden=!r;if(r)bRot.lastChild.textContent=r.label;
  k=L.map(function(x){return x.k}).join();
  if(k!==tSig){tSig=k;tools.textContent='';L.forEach(function(x){var b=el('button','uwb-tool');b.setAttribute('data-k',x.k);b.innerHTML=svg(x.k);b.addEventListener('click',function(){var Y=hudTools();if(Y)Y.act(x.k)});tools.appendChild(b)});tools.hidden=!L.length;measure()}
- L.forEach(function(x,i){var b=tools.children[i];if(b.title!==x.label){b.title=x.label;b.setAttribute('aria-label',x.label)}b.setAttribute('aria-pressed',x.on?'true':'false')})}
+ L.forEach(function(x,i){var b=tools.children[i];if(b.title!==x.label){b.title=x.label;b.setAttribute('aria-label',x.label)}if(x.on!==null)b.setAttribute('aria-pressed',x.on?'true':'false')})}
 addEventListener('usannote:hud-tools',paintTools);
 /* 캡슐 폭을 재서 제목이 겹치지 않게 비워 둔다 */
-function measure(){if(R.hasAttribute('data-usn')){if(measure.w){measure.w='';R.style.removeProperty('--ub-w')}return}var w=box.offsetWidth+'px';if(w!==measure.w&&box.offsetWidth){measure.w=w;R.style.setProperty('--ub-w',w)}}
+function measure(){if(four)return;if(R.hasAttribute('data-usn')){if(measure.w){measure.w='';R.style.removeProperty('--ub-w')}return}var w=box.offsetWidth+'px';if(w!==measure.w&&box.offsetWidth){measure.w=w;R.style.setProperty('--ub-w',w)}}
 if(!A.home)addEventListener('resize',measure);
 
 /* ── 설명 창 ── */

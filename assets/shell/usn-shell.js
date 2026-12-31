@@ -3,7 +3,9 @@
    영구 규칙 (새 편도 그대로 따른다)
    1. 우측 하단 서명은 노란 우산 + 떨어지는 0·1 + usannote.com 하나만 쓴다. 글자 크기는 그 편의 원래 크기. 움직임은 CSS 만 쓰고 prefers-reduced-motion 이면 멈춘다
    2. 네이티브 <select> 를 쓰지 않는다. <usn-select> 또는 USHELL.menu 를 쓴다
-   3. 위쪽 조작은 캡슐 한 줄: 연표 · 단어집 · 범례 · 자막 · 가로/세로 · 언어 · 설정. 화질 토글이나 권장 배지를 따로 띄우지 않는다. 그 편에 없는 항목은 만들지 않는다
+   3. 위쪽 조작은 한 덩어리로 모은다. 지도 9편 = 캡슐 한 줄: 연표 · 단어집 · 범례 · 자막 · 가로/세로 · 언어 · 설정
+      museum · specials = 우측 상단 4×2 박스(assets/usannote-wordbook.js): 다크 · 단어장 · 언어 · 설정 / 전체화면 · 회전 · 소리 · 자막. 연표 · 범례 · 화질은 설정 안에 둔다
+      화질 토글이나 권장 배지를 따로 띄우지 않는다. 그 편에 없는 항목은 만들지 않는다
    4. 화질(자동 권장 · 울트라 · 표준 · 절약)과 퀴즈 켜기/끄기는 설정 안에 둔다. 퀴즈는 편별로 기억한다
    5. 조작 막대는 assets/hud-config.json 의 시간(5초) 뒤 사라지고, 자막은 막대를 따라 0.25초 동안 오르내린다. 겹침 0px
    6. 자동 재생이 다음 장면으로 넘어갈 때는 연표 한 줄만 잠깐 비춘다. 재생 버튼은 띄우지 않는다
@@ -40,9 +42,7 @@ var TX={
  nowOk:['이 기기에 맞춰 화질을 정합니다.','Quality is matched to this device.','この端末に合わせて画質を決めます。','依此裝置決定畫質。','按此设备决定画质。'],
  quiz:['끝 퀴즈','End quiz','最後のクイズ','結尾測驗','结尾测验'], quizN:['끄면 이 편에서는 다시 나오지 않습니다.','When off, it stays off for this episode.','オフにすると、この回では表示されません。','關閉後，本集不再出現。','关闭后，本集不再出现。'],
  cam:['자동 카메라','Auto camera','自動カメラ','自動鏡頭','自动镜头'], on:['켜짐','On','オン','開','开'], off:['꺼짐','Off','オフ','關','关'],
- amb:['현장음','Ambient sound','現場音','現場音效','现场音效'],
- voice:['음성 해설','Narration','音声解説','語音解說','语音解说'],
- dark:['단어장 어두운 화면','Dark wordbook','単語帳を暗く表示','單字本深色顯示','单词本深色显示'], view:['화면 색 조절 · 자료 출처','Picture and sources','画面の調整・出典','畫面調整・資料來源','画面调整·资料来源'],
+ view:['화면 색 조절 · 자료 출처','Picture and sources','画面の調整・出典','畫面調整・資料來源','画面调整·资料来源'],
  all:['전체 설정','All settings','すべての設定','全部設定','全部设置'],
  zin:['가까이','Closer','近づく','拉近','拉近'], zout:['멀리','Farther','遠ざかる','拉遠','拉远'], zre:['거리를 처음으로','Reset distance','距離を元に戻す','重設距離','重置距离'],
  fold:['연표 한 줄만 보기','Show the timeline line only','年表1行だけにする','只顯示一行年表','只显示一行年表'], unfold:['전체 조작 막대 보기','Show all controls','すべての操作を表示','顯示全部操作','显示全部操作'],
@@ -61,7 +61,7 @@ var NEW={foot:'#bar',line:'#bar > #rail',obst:CH+',#inst,#story',side:'#inst',ch
 var PAGES={
  '100-inventions-3d':{foot:'#foot',line:'#track',lg:'#filters',obst:CH+',#hint',ch:function(){ return g('INVENT100')?INVENT100.info().sel:0; },auto:1},
  'cosmic-zoom':{foot:'.ctl',line:'.rule',obst:CH+',.hint',side:'.rule,.dm',ch:function(){ var i=$('.cardx .dom i'); return i?i.textContent:0; },nopinch:1},
- 'earth-time-machine-3d':{foot:'#ctl',line:'#bar',lg:'click:#lay',obst:CH+',#year,#pop,#cv0,#cv1,#cv2',ch:function(){ return ($('#ch')||{}).textContent; },auto:1},
+ 'earth-time-machine-3d':{foot:'#ctl',line:'#bar',menu:'#menu',obst:CH+',#year,#pop,#cv0,#cv1,#cv2',ch:function(){ return ($('#ch')||{}).textContent; },auto:1},
  'impact-to-humans-3d':{foot:'footer',line:'#core',obst:CH+',#card,#cover',ch:function(){ return ($('#ch')||{}).textContent; },auto:1},
  'naval-battles-12-3d':{foot:'footer',line:'#track',obst:CH+',#chart,#rail > *',side:'#rail button',ch:function(){ return ($('#name')||{}).textContent+($('#pn')||{}).textContent; },auto:1},
  'silkroad-trade-3d':{foot:'#bar',line:'#yr',lg:'#side,#leg',obst:CH+',#card,#side,#leg',ch:function(){ return g('SR')?SR.st.sc:0; },auto:1},
@@ -107,67 +107,64 @@ var cap=el('div','usn-cap'), B={}, bar=null; cap.setAttribute('role','toolbar');
 function btn(k,txt,fn){ var b=el('button','',(txt?'<span></span>':'')+svg(k)); b.setAttribute('data-k',k); b.addEventListener('click',function(e){ e.stopPropagation(); fn(b); wake(); setTimeout(sync,0); setTimeout(sync,260); }); cap.appendChild(b); B[k]=b; return b; }
 var TG={tl:'#tgTl',voc:'#tgVoc',lg:'#tgLg',cap:'#tgCap'};
 var off={}; try{ off=JSON.parse(U.get('view_v1:'+U.slug,'{}'))||{}; }catch(e){}
-/* 자막·회전·음성·단어장은 이미 있는 공용 HUD(assets/usannote-hud.js)와 단어장(assets/usannote-wordbook.js)의 버튼을 대신 눌러 준다. 막대는 캡슐 하나만 보인다 */
-/* 단어장·설명 창(assets/usannote-wordbook.js)의 단추: 0 다크 모드 · 1 단어장 · 2 언어 · 3 설정 */
-function uwb(i){ return $('#uwb [data-u="'+['dark','book','lang','set'][i]+'"]'); }
-function hud(k){ var h=$('#museum-hud'), b=h&&h.shadowRoot&&h.shadowRoot.querySelector('[data-k="'+({fullscreen:'fs',rotate:'ro',audio:'vo',cc:'cc'})[k]+'"]'); return b||$('#uwb .uwb-tool[data-k="'+k+'"]')||(k==='rotate'?$('#uwb [data-u="rotate"]:not([hidden])'):null)||$('#usnHud [data-k="'+k+'"]'); }
-/* 소리: 낭독 MP3 가 있으면 낭독, 없으면 그 편의 현장음(기본 꺼짐), 둘 다 없으면 항목 자체가 없다 */
-function snd(){ var H=w.UsannoteHUD, t=!MAP&&H&&H.tools?H.tools():null; return t?t.list.filter(function(x){ return x.k==='audio'; })[0]:null; }
-function quietHud(){ var h=$('#museum-hud'), q=h&&h.shadowRoot; if(q&&!q.querySelector('#usnOff')){ var y=el('style'); y.id='usnOff'; y.textContent='#b{display:none!important}'; q.appendChild(y); } }
 function toggle(k){
   if(MAP){ if(k==='lg'&&lgc()) root.classList.toggle('mv-lg'); if(k==='lg'&&lgc()&&!(has('mv-lg')&&has('legend-off'))) return; var t=$(TG[k]); if(t) t.click(); return; }
-  if(k==='lg'&&/^click:/.test(P.lg)){ $(P.lg.slice(6)).click(); return; }
-  if(k==='cap'){ tap(hud('cc')); return; } if(k==='voc'){ tap(uwb(1)); return; }
   off[k]=off[k]?0:1;
   U.put('view_v1:'+U.slug,JSON.stringify(off)); paintOff(); nudge();
 }
 function paintOff(){ ['tl','lg'].forEach(function(k){ root.classList.toggle('usn-no-'+k,!!off[k]); }); }
 /* 작은 화면의 감상 모드는 범례를 접어 둔다(mv-lg 로 편다) */
 function lgc(){ return has('mv2')&&has('mv-compact')&&!has('ux-fs'); }
-function state(k){ if(MAP){ if(k==='lg'&&lgc()) return has('mv-lg')&&!has('legend-off'); var t=$(TG[k]); return !!t&&t.getAttribute('aria-checked')==='true'; } if(k==='lg'&&/^click:/.test(P.lg)) return $(P.lg.slice(6)).getAttribute('aria-expanded')==='true'; if(k==='cap'){ var h=hud('cc'); return !!h&&h.getAttribute('aria-pressed')==='true'; } if(k==='voc') return !!$('#uwb .uwb-dlg[open]'); return !off[k]; }
+function state(k){ if(MAP){ if(k==='lg'&&lgc()) return has('mv-lg')&&!has('legend-off'); var t=$(TG[k]); return !!t&&t.getAttribute('aria-checked')==='true'; } return !off[k]; }
 /* 엔진이 화면 크기를 다시 재게 한다 */
 function nudge(){ setTimeout(function(){ w.dispatchEvent(new Event('resize')); place(); },30); }
-['tl','voc','lg','cap'].forEach(function(k){ if(MAP?!$(TG[k]):(k==='voc'&&!uwb(1)||k==='lg'&&!P.lg)) return; btn(k,1,function(){ toggle(k); }).setAttribute('aria-pressed','true'); });
+if(MAP){
+['tl','voc','lg','cap'].forEach(function(k){ if(!$(TG[k])) return; btn(k,1,function(){ toggle(k); }).setAttribute('aria-pressed','true'); });
 btn('rot',0,rotate); btn('lang',0,langMenu); btn('set',0,function(b){ openSet(b); });
 B.lang.setAttribute('aria-haspopup','listbox'); B.set.setAttribute('aria-haspopup','dialog');
+} else { /* 4×2 박스의 ⚙. 단어장이 USHELL.settings 를 불러 아래 설정 창을 연다 */ B.set=$('#uwb [data-u="set"]'); if(B.set) U.settings=openSet; }
 
-/* 가로·세로: 지도는 기존 전체화면 엔진을, 나머지 편은 브라우저 전체화면 + 방향 잠금을 쓴다 */
+/* 가로·세로: 지도의 기존 전체화면 엔진을 쓴다 */
 function rotate(){
-  if(MAP){ var fs=has('ux-fs'), p=$('#mapFsPort'), l=$('#mapFsLand'), lan=has('ux-land')||innerWidth>innerHeight; tap(fs?(lan?p:l):l); return; }
-  var c=matchMedia('(pointer:coarse)').matches; tap(c&&hud('rotate')||hud('fullscreen')||hud('rotate'));
+  var fs=has('ux-fs'), p=$('#mapFsPort'), l=$('#mapFsLand'), lan=has('ux-land')||innerWidth>innerHeight; tap(fs?(lan?p:l):l);
 }
 function tap(e){ if(e) e.click(); }
 var toastT=0, ts=null; function toast(t){ if(!ts){ ts=el('div','usn-toast'); ts.setAttribute('role','status'); R.appendChild(ts); } ts.textContent=t; ts.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){ ts.classList.remove('on'); },2600); }
 
-function selEl(){ return $('usn-select#lang,usn-select.langsel'); }
 function langMenu(b){
   /* 지도의 언어 창(화면 언어 | 음성 언어 · 음소거)은 있는 것을 그대로 연다. 여는 버튼이 감춰져 있으므로 자리만 캡슐 밑으로 잡아 준다 */
-  if(MAP){ var pop=$('#langPop'); tap($('#hLang')||$('#gLang')); if(!pop||pop.hidden) return; var st=pop.style; ['right','bottom'].forEach(function(k){ st.setProperty(k,'auto','important'); });
+  var pop=$('#langPop'); tap($('#hLang')||$('#gLang')); if(!pop||pop.hidden) return; var st=pop.style; ['right','bottom'].forEach(function(k){ st.setProperty(k,'auto','important'); });
     if(land()&&pop.parentElement&&pop.closest('#landWrap')){ var q=box(b), S=size(); st.transform='none'; st.setProperty('left',clamp(q.r-pop.offsetWidth,8,S[0]-pop.offsetWidth-8)+'px','important'); st.setProperty('top',Math.max(8,Math.min(q.b+8,S[1]-pop.offsetHeight-8))+'px','important'); }
-    else { st.removeProperty('left'); st.removeProperty('top'); U.place(pop,b); } return; }
-  var s=selEl(); if(s) U.menu(b,s._items(),s.value,function(v){ s._pick(v); },T('lang'));
+    else { st.removeProperty('left'); st.removeProperty('top'); U.place(pop,b); }
 }
 
 /* ═ 4. 설정 ═ */
 var set=null;
 function closeSet(){ if(!set) return; var s=set; set=null; d.removeEventListener('pointerdown',s.out,true); w.removeEventListener('keydown',s.key,true); s.el.remove(); B.set.setAttribute('aria-expanded','false'); }
+/* 4×2 박스에서는 박스 아래(가로로 누운 폰은 박스 왼쪽)에 둔다 */
+function setAt(x,b){ if(MAP){ U.place(x,b); return; } var q=b.parentNode.getBoundingClientRect(), low=innerHeight<=520;
+  x.style.maxHeight=(low?innerHeight-16:innerHeight-q.bottom-16)+'px'; x.style.left=Math.max(8,(low?q.left-8:q.right)-x.offsetWidth)+'px'; x.style.top=(low?8:q.bottom+8)+'px'; }
 function openSet(b){
   if(set){ closeSet(); return; } U.closeMenu();
   var x=el('div','usn-set'); x.setAttribute('role','dialog'); x.setAttribute('aria-label',T('set'));
   function row(t,note){ var r=el('div','usn-row'); r.appendChild(el('b')).textContent=t; if(note){ var n=el('small'); n.textContent=note; r.appendChild(n); } x.appendChild(r); return r; }
   function sw(t,note,on,fn){ var r=row(t,note), s=el('button','usn-sw','<i></i>'); r.classList.add('usn-r2'); s.setAttribute('role','switch'); s.setAttribute('aria-label',t); s.setAttribute('aria-checked',on()?'true':'false'); s.addEventListener('click',function(){ fn(!on()); s.setAttribute('aria-checked',on()?'true':'false'); sync(); }); r.insertBefore(s,r.firstChild.nextSibling); return s; }
+  if(!MAP){
+    /* 연표 · 범례는 켜고 끄기로 여기에 모은다. 지구 타임머신은 '보기 설정' 메뉴의 항목(경로·사건·이름표 등)도 함께 보여 준다 */
+    sw(T('tl'),'',function(){ return state('tl'); },function(){ toggle('tl'); });
+    if(P.lg) sw(T('lg'),'',function(){ return state('lg'); },function(){ toggle('lg'); });
+    if(P.menu) $$(P.menu+' label').forEach(function(l){ var q=$('input',l); sw(l.textContent.trim(),'',function(){ return q.checked; },function(){ q.click(); }); });
+  }
   var r=row(T('gfx')), seg=el('div','usn-seg'), note=el('small'); seg.setAttribute('role','radiogroup'); seg.setAttribute('aria-label',T('gfx'));
   ['auto','ultra','std','eco'].forEach(function(k){ var o=el('button'); o.setAttribute('role','radio'); o.setAttribute('data-v',k); o.innerHTML='<span></span>'+(k==='ultra'?'<span class="usn-sub"></span>':''); $('span',o).textContent=T(k); if(k==='ultra') $('.usn-sub',o).textContent=T('full'); o.addEventListener('click',function(){ setGfx(k,true); paint(); }); seg.appendChild(o); });
   function paint(){ $$('button',seg).forEach(function(o){ o.setAttribute('aria-checked',o.getAttribute('data-v')===U.gfx?'true':'false'); }); note.textContent=U.gfx==='auto'?T(U.eco?'nowEco':'nowOk'):''; note.hidden=!note.textContent; }
   r.appendChild(seg); r.appendChild(note); paint();
   if(w.USANQuiz) sw(T('quiz'),T('quizN'),function(){ return U.get('quiz_off_v1:'+U.slug,'0')!=='1'; },function(on){ U.put('quiz_off_v1:'+U.slug,on?null:'1'); });
   if(P.auto) sw(T('cam'),'',autoOn,setAuto);
-  if(snd()) sw(T(snd().amb?'amb':'voice'),'',function(){ return !!snd().on; },function(){ w.UsannoteHUD.tools().act('audio'); });
-  if(uwb(0)) sw(T('dark'),'',function(){ return uwb(0).getAttribute('aria-pressed')!=='false'; },function(){ tap(uwb(0)); });
-  if(uwb(3)){ var a3=el('button','usn-all'); a3.textContent=T('view'); a3.addEventListener('click',function(){ closeSet(); tap(uwb(3)); }); x.appendChild(a3); }
+  if(U.picture){ var a3=el('button','usn-all'); a3.textContent=T('view'); a3.addEventListener('click',function(){ closeSet(); U.picture(); }); x.appendChild(a3); }
   if(MAP&&$('#hybSetBtn')){ var a=el('button','usn-all'); a.textContent=T('all'); a.addEventListener('click',function(){ closeSet(); var m=$('#mvQuick .mv-more'); tap(has('mv2')&&m?m:$('#hybSetBtn')); }); x.appendChild(a); }
   ['pointerdown','pointerup','click','touchstart','wheel'].forEach(function(t){ x.addEventListener(t,function(e){ e.stopPropagation(); },{passive:true}); });
-  d.body.appendChild(x); U.place(x,b); b.setAttribute('aria-expanded','true');
+  d.body.appendChild(x); setAt(x,b); b.setAttribute('aria-expanded','true');
   set={el:x,out:function(e){ if(!x.contains(e.target)&&!b.contains(e.target)) closeSet(); },key:function(e){ if(e.key==='Escape'){ e.preventDefault(); e.stopImmediatePropagation(); closeSet(); b.focus(); } else if(x.contains(d.activeElement)&&e.key!=='Tab'&&e.key!=='Enter'&&e.key!==' '){ if(/^Arrow/.test(e.key)&&d.activeElement.parentNode===seg){ var q=$$('button',seg), i=q.indexOf(d.activeElement)+(/Right|Down/.test(e.key)?1:-1); q[(i+4)%4].focus(); q[(i+4)%4].click(); e.preventDefault(); } e.stopPropagation(); } else if(x.contains(d.activeElement)&&e.key===' ') e.stopPropagation(); }};
   d.addEventListener('pointerdown',set.out,true); w.addEventListener('keydown',set.key,true);
   var f=$('[aria-checked="true"]',seg); if(f) f.focus({preventScroll:true});
@@ -240,7 +237,7 @@ function follow(){ hide(idleNow()); root.classList.toggle('usn-quiet',quiet()); 
 function wake(){ root.classList.remove('usn-quiet'); }
 var ch0=null;
 function tick(){
-  if(d.hidden) return; veil(); if(!MAP) quietHud(); follow();
+  if(d.hidden) return; veil(); follow();
   var c=null; try{ c=MAP?(w.ROME?ROME.cur():null):P.ch(); }catch(e){}
   if(c!==ch0){ if(ch0!==null&&hid) peek(); ch0=c; }
   place();
@@ -304,7 +301,7 @@ function capPos(W,H,fs){
   var mt=box($('#mapbox')).t, cb=inTop?box(top).b:box(cap).b, gt=$('#goldChip'), pkr=$('#stagePick'); if(fs&&gt&&shown(gt)&&!hid) cb=Math.max(cb,box(gt).b);
   v('--usn-ct',cb-mt+8); v('--usn-pk',pkr&&shown(pkr)?pkr.offsetHeight+8:0);
 }
-function fitCap(){ cap.classList.remove('ic'); var W=cap.classList.contains('in-top')?size()[0]*.52:size()[0]-(MAP?20:(P.eng?66:20)); if(cap.scrollWidth>W) cap.classList.add('ic'); root.style.setProperty('--usn-cw',cap.offsetWidth+'px'); }
+function fitCap(){ if(!MAP) return; cap.classList.remove('ic'); var W=cap.classList.contains('in-top')?size()[0]*.52:size()[0]-20; if(cap.scrollWidth>W) cap.classList.add('ic'); root.style.setProperty('--usn-cw',cap.offsetWidth+'px'); }
 
 /* ═ 글자·상태 ═ */
 function sync(){
@@ -313,16 +310,18 @@ function sync(){
   if(P.auto){ var on=autoOn(), n=T('cam')+' '+(on?'ON':'OFF'); $('span',Z.auto).textContent=n; Z.auto.setAttribute('aria-pressed',on?'true':'false'); }
   Z.in.setAttribute('aria-label',T('zin')); Z.out.setAttribute('aria-label',T('zout')); label(); paintSlim();
 }
-if(!MAP){ R.appendChild(cap); paintOff(); }
+if(!MAP) paintOff();
 function relang(){ sync(); fitCap(); setTimeout(place,60); }
 new MutationObserver(relang).observe(root,{attributes:true,attributeFilter:['lang']});
 var cl=root.className; new MutationObserver(function(){ if(root.className===cl) return; cl=root.className; follow(); cl=root.className; place(); }).observe(root,{attributes:true,attributeFilter:['class']});
-w.addEventListener('resize',function(){ closeSet(); fitCap(); place(); setTimeout(function(){ fitCap(); place(); },260); });
+/* 연표·화질을 바꾸면 엔진에 크기를 다시 재라는 resize 를 스스로 보낸다. 그때는 설정 창을 닫지 않는다 */
+var sz=innerWidth+'x'+innerHeight;
+w.addEventListener('resize',function(){ var n=innerWidth+'x'+innerHeight; if(n!==sz){ sz=n; closeSet(); } fitCap(); place(); setTimeout(function(){ fitCap(); place(); },260); });
 ['fullscreenchange','mv2:cam','mv2:user'].forEach(function(t){ d.addEventListener(t,function(){ setTimeout(sync,0); setTimeout(function(){ fitCap(); place(); },300); }); });
 if(MAP) Object.keys(TG).forEach(function(k){ var t=$(TG[k]); if(t) new MutationObserver(function(){ sync(); place(); }).observe(t,{attributes:true,attributeFilter:['aria-checked']}); });
 
 /* 지도: 저장해 둔 자동 카메라 OFF 되살리기 */
-function boot(){ veil(); if(!MAP) quietHud(); sync(); fitCap(); place(); var n=0; (function wt(){ var ok=MAP?!!(glb()&&glb().v2&&(has('mv-ready')||has('mv-sc-ready')||n>60)):(d.body.classList.contains('ready')||has('ready')||n>60); if(!ok&&n++<100){ setTimeout(wt,150); return; }
+function boot(){ veil(); sync(); fitCap(); place(); var n=0; (function wt(){ var ok=MAP?!!(glb()&&glb().v2&&(has('mv-ready')||has('mv-sc-ready')||n>60)):(d.body.classList.contains('ready')||has('ready')||n>60); if(!ok&&n++<100){ setTimeout(wt,150); return; }
   if(MAP&&U.get('autocam_v1:'+U.slug,'1')==='0') try{ glb().v2.stop(); }catch(e){}
   if(U.gfx!=='auto') apply(); else measure(500); if(U.z!==1) redraw(); sync(); fitCap(); place(); })(); setInterval(tick,300); w.addEventListener('usannote:hud-config',function(){ setTimeout(sync,80); }); d.addEventListener('close',sync,true); }
 if(d.readyState==='complete') boot(); else w.addEventListener('load',boot);

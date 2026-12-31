@@ -12,7 +12,7 @@
    설정 파일을 읽지 못하면 아래 DEFAULTS 로 움직인다.
    1부 공통(설정·기계음 차단·지도 연결·스페셜 4편 버튼)  2부 박물관 7편 버튼과 자막 띠(옛 assets/museum-hud.js 를 합침)
    지도는 이미 있는 버튼·자막·자동 숨김을 그대로 쓰고 시간과 표시 여부만 여기서 받는다.
-   명작관·스페셜의 버튼은 오른쪽 위 1줄 캡슐(assets/usannote-wordbook.js)이 그린다. 여기서는 상태와 동작만 내준다: UsannoteHUD.tools
+   명작관·스페셜의 버튼은 오른쪽 위 4×2 박스 둘째 줄(assets/usannote-wordbook.js)이 그린다. 여기서는 상태와 동작만 내준다: UsannoteHUD.tools
    지도 ⚙ 설정에서 방문자가 직접 고른 자동 숨김 시간이 있으면 그 기기에서는 그 값이 먼저다. */
 (function () {
   'use strict';
@@ -136,11 +136,11 @@
     cc: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 11h4M13.5 11H17M7 15h7M16.5 15h.5"/></svg>'
   };
   var TX = {
-    ko: { bar: '화면 조작', fullscreen: '전체화면', rotate: '화면 회전', audio: '소리', cc: '설명 자막', turn: '이 기기에서는 자동 회전이 되지 않습니다. 휴대폰을 직접 돌려 주세요.' },
-    en: { bar: 'View controls', fullscreen: 'Full screen', rotate: 'Rotate screen', audio: 'Sound', cc: 'Captions', turn: 'This device cannot rotate the screen for you. Please turn your phone.' },
-    ja: { bar: '画面の操作', fullscreen: '全画面', rotate: '画面の回転', audio: '音', cc: '字幕', turn: 'この端末では自動で回転できません。本体を回してください。' },
-    'zh-tw': { bar: '畫面操作', fullscreen: '全螢幕', rotate: '旋轉畫面', audio: '聲音', cc: '字幕', turn: '此裝置無法自動旋轉，請直接轉動手機。' },
-    'zh-cn': { bar: '画面操作', fullscreen: '全屏', rotate: '旋转画面', audio: '声音', cc: '字幕', turn: '此设备无法自动旋转，请直接转动手机。' }
+    ko: { bar: '화면 조작', fullscreen: '전체화면', rotate: '화면 회전', audio: '소리', cc: '설명 자막', turn: '이 기기에서는 자동 회전이 되지 않습니다. 휴대폰을 직접 돌려 주세요.', nofs: '이 브라우저는 전체화면을 지원하지 않아 조작 단추만 숨깁니다. 화면을 누르면 돌아옵니다.' },
+    en: { bar: 'View controls', fullscreen: 'Full screen', rotate: 'Rotate screen', audio: 'Sound', cc: 'Captions', turn: 'This device cannot rotate the screen for you. Please turn your phone.', nofs: 'This browser has no full screen, so the controls are hidden instead. Tap to bring them back.' },
+    ja: { bar: '画面の操作', fullscreen: '全画面', rotate: '画面の回転', audio: '音', cc: '字幕', turn: 'この端末では自動で回転できません。本体を回してください。', nofs: 'このブラウザーは全画面に対応していないため、操作ボタンだけを隠します。画面を押すと戻ります。' },
+    'zh-tw': { bar: '畫面操作', fullscreen: '全螢幕', rotate: '旋轉畫面', audio: '聲音', cc: '字幕', turn: '此裝置無法自動旋轉，請直接轉動手機。', nofs: '此瀏覽器不支援全螢幕，因此只隱藏操作按鈕。點一下畫面即可恢復。' },
+    'zh-cn': { bar: '画面操作', fullscreen: '全屏', rotate: '旋转画面', audio: '声音', cc: '字幕', turn: '此设备无法自动旋转，请直接转动手机。', nofs: '此浏览器不支持全屏，因此只隐藏操作按钮。点一下画面即可恢复。' }
   };
   function tx() {
     var l = (root.lang || 'ko').toLowerCase();
@@ -158,15 +158,18 @@
   }
   var ACT = {
     fullscreen: function () {
-      if (fsEl()) (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc);
-      else enterFs().catch(function () {});
+      if (fsEl()) return (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc);
+      if (canFs()) return enterFs().catch(function () {});
+      toast(tx().nofs); clearTimeout(timer); root.classList.add('unh-idle');
     },
     rotate: function () {
-      var o = screen.orientation, to = innerWidth > innerHeight ? 'portrait' : 'landscape';
-      (fsEl() ? Promise.resolve() : enterFs()).then(function () {
-        if (!o || !o.lock) throw 0;
-        return o.lock(to);
-      }).catch(function () { toast(tx().turn); });
+      var o = screen.orientation, to = innerWidth > innerHeight ? 'portrait' : 'landscape', mine = !fsEl() && canFs();
+      if (!o || !o.lock || !matchMedia('(pointer:coarse)').matches) return toast(tx().turn);
+      /* 안드로이드 크롬은 전체화면일 때만 돌려 준다. 실패하면 원래 화면으로 되돌린다 */
+      (mine ? enterFs() : Promise.resolve()).then(function () { return o.lock(to); }).catch(function () {
+        if (mine && fsEl()) (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc);
+        toast(tx().turn);
+      });
     },
     audio: function () { var b = sndBtn(); if (b) b.click(); },
     cc: function () { root.classList.toggle('unh-nocap'); }
@@ -193,7 +196,7 @@
   function tools() {
     var t = tx();
     return {
-      list: cfg.buttons.filter(function (k) { return ACT[k] && usable(k); }).map(function (k) { return { k: k, label: t[k], on: pressed(k), amb: k === 'audio' && !voiceOn() }; }),
+      list: cfg.buttons.filter(function (k) { return ACT[k]; }).map(function (k) { return { k: k, label: t[k], on: pressed(k), amb: k === 'audio' && !voiceOn() }; }),
       act: function (k) { if (ACT[k]) { ACT[k](); setTimeout(tell, 60); } }
     };
   }
@@ -400,7 +403,7 @@
   root.classList.add('unh');
   root.setAttribute('data-unh', name);
   var st = doc.createElement('style'); st.id = 'usnHudCss'; st.textContent = css(); doc.head.appendChild(st);
-  if (!isMuseum) watchWake();
+  watchWake();
   if (page && !clean) { watchPage(); afterLoad(wake); }
   if (page && page.slot) watchSlot();
   if (isMap) watchVoice();
@@ -413,7 +416,7 @@
    음성:  assets/audio/museum/<slug>/<lang>.mp3 를 올리면 코드 수정 없이 바로 켜진다.
           slug = HTML 파일 이름(확장자 제외), lang = ko · en · ja · zh-TW · zh-CN
           지금은 0바이트 자리표시 파일이라 음성 버튼이 숨어 있다(404 도 나지 않는다). 같은 이름의 완성 MP3 로 덮어쓰면 저절로 나타난다.
-          녹음이 없는 언어에서는 이 버튼이 그 편의 현장음(#snd)을 켜고 끈다. 현장음도 없으면 버튼 자체가 없다.
+          녹음이 없는 언어에서는 이 버튼이 그 편의 현장음(#snd)을 켜고 끈다. 현장음도 없으면 '음성 준비 중'만 알린다.
           다른 주소를 쓰려면 MuseumHud.audioTracks = { ko: '주소', en: '주소' }
           녹음 파일만 재생한다. 브라우저 음성 합성은 쓰지 않는다.
    자막:  각 편 화면에 이미 있는 5개국어 해설을 읽어 1~2줄로 나눠 보여 준다(자막 원고를 따로 두지 않음).
@@ -664,7 +667,7 @@
     if (!full) { at = p; move(bar, p); }
   }
 
-  /* ── 1줄 캡슐(usannote-wordbook.js)에 내주는 목록 ── */
+  /* ── 4×2 박스(usannote-wordbook.js)에 내주는 목록 ── 소리는 낭독 → 현장음 순서이고, 둘 다 없는 편은 '음성 준비 중'을 알린다 */
   function merged() { return H.classList.contains('uwb'); }
   function amb() { return D.getElementById('snd'); }
   function ambOn() { var b = amb(); return !!b && (b.getAttribute('aria-pressed') === 'true' || b.getAttribute('data-on') === '1' || b.classList.contains('on')); }
@@ -673,11 +676,11 @@
   function tell() { try { window.dispatchEvent(new Event('usannote:hud-tools')); } catch (e) {} }
   function tools() {
     return {
-      list: HUD.config.buttons.filter(function (k) { return NAME[k] && (k !== 'audio' || hasVoice || amb()) && (k !== 'rotate' || matchMedia('(pointer:coarse)').matches); }).map(function (k) {
-        var a = k === 'audio' && !hasVoice;
-        return { k: k, amb: a, label: a ? TA[ambOn() ? 1 : 0][li] : btn[NAME[k]].getAttribute('aria-label'), on: k === 'fullscreen' ? !!fsEl() || immersive : k === 'cc' ? cc : k === 'audio' ? (a ? ambOn() : voice) : null };
+      list: HUD.config.buttons.filter(function (k) { return NAME[k]; }).map(function (k) {
+        var a = k === 'audio' && !hasVoice && !!amb(), none = k === 'audio' && !hasVoice && !a;
+        return { k: k, amb: a, label: none ? t('sayV') : a ? TA[ambOn() ? 1 : 0][li] : btn[NAME[k]].getAttribute('aria-label'), on: k === 'fullscreen' ? !!fsEl() || immersive : k === 'cc' ? cc : k === 'audio' ? (a ? ambOn() : voice) : null };
       }),
-      act: function (k) { if (k === 'audio' && !hasVoice) { amb().click(); setTimeout(tell, 60); } else if (NAME[k]) act[NAME[k]](); }
+      act: function (k) { if (k === 'audio' && !hasVoice) { if (amb()) amb().click(); else toast(t('sayV')); setTimeout(tell, 60); } else if (NAME[k]) act[NAME[k]](); }
     };
   }
   var hasVoice = false, voiceSeq = 0;
