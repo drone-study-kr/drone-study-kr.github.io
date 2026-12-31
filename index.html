@@ -34,7 +34,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
-<script async src="assets/usannote-logo-live.js?v=1.7"></script>
+<script async src="assets/usannote-logo-live.js?v=1.8"></script>
 <script async src="assets/usannote-loader.js?v=2.8" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['navy','light','dark','pink','orange'].indexOf(t)<0)t='navy';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','navy');}})();
@@ -3039,6 +3039,8 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
 /* ☔ 2026-12-29 메인 헤더·푸터 로고: 0·1 비 흐름 + 황금빛 우산 튕김 복구 (단일 금테 유지 · index.html only) */
 /* 헤더 배지 배경 (비는 assets/usannote-logo-live.js). 여기 색은 첫 그림용 기본값이고, 탭에 따라 바뀌는 색은 UsanLogoLive.setTheme 이 assets/theme-map.json 에서 읽어 넣는다 */
 html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ background:#0E1B2B; }
+/* 접힌 우산이 펴지기 전(공용 파일이 붙기 전)에 펴진 우산이 잠깐 보이지 않게 한다. 2.5초 안에 붙지 않으면 스스로 풀린다 */
+.hs-stage[data-usan-fold] > svg > :not(rect){ visibility:hidden; }
 /* 카테고리 탭: 헤더·푸터 배경과 두 배너의 0·1 비 = 그 카테고리 색 (2026-12-31)
    값은 assets/theme-map.json 의 band·color → UsanLogoLive.setTheme 이 우산 마크와 같은 순간에 --usn-band · --usn-rain · --usn-rain-2 와 data-usn-cat 을 <html> 에 넣는다
    '전체' 탭은 변수가 비어 아래의 기본값(원래 헤더 색 --hdr-bg · 원래 푸터 그라데이션 · 원래 비 다섯 색)이 그대로 나온다. 비를 그리는 캔버스는 --r0 ~ --r4 를 읽는다 */
@@ -4368,7 +4370,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
     <div class="brandrow">
       <a class="brand-mark hs-mark" href="./" aria-label="우산노트 홈">
         <span class="hs-stage" data-usan-logo-live>
-          <!-- 2026-12-31: 우산·시계바늘은 이 SVG, 떨어지고 튕기는 0·1 비는 assets/usannote-logo-live.js -->
+          <!-- 2026-12-31: 우산·시계바늘은 이 SVG, 떨어지고 튕기는 0·1 비와 첫 진입 '팡!' 은 assets/usannote-logo-live.js (푸터 마크와 같은 코드) -->
           <svg class="hs-umb bm-badge" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/>
   <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1B2B" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -4379,6 +4381,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </svg>
         </span>
       </a>
+      <script>(function(s){ var m=window.matchMedia; if(!s||(m&&m('(prefers-reduced-motion: reduce)').matches)) return; s.setAttribute('data-usan-fold',''); setTimeout(function(){ s.removeAttribute('data-usan-fold'); },2500); if(window.UsanLogoLive) window.UsanLogoLive.scan(); })(document.querySelector('.hs-mark .hs-stage'));</script>
       <div class="brandcol">
         <div class="brandtop">
           <div class="brand-name">Usan Note</div>
