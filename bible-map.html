@@ -30,7 +30,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 @media (prefers-reduced-motion:reduce){html.us-boot body *{transition:none!important}}
 </style>
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="assets/usannote-loader.js?v=2.0"></script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1420">
 <meta name="description" content="아브라함에서 사도 바울까지 — 성경 지도 8장면 인터랙티브 지도와 음성 도슨트">
@@ -64,7 +64,6 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
   <div class="ub-map"><p>지도를 준비하고 있습니다</p></div>
   <div class="ub-bar" aria-hidden="true"><div class="ub-line"></div><div class="ub-play"><svg viewBox="0 0 24 24"><path d="M19 5v14L8.5 12zM5 5h2v14H5z"/></svg><i><svg viewBox="0 0 24 24"><path d="M7.5 4.5v15L20 12z"/></svg></i><svg viewBox="0 0 24 24"><path d="M5 5v14l10.5-7zM17 5h2v14h-2z"/></svg></div></div>
 </div>
-<script src="assets/usannote-logo-live.js?v=1.0"></script><script src="assets/usannote-loader.js?v=1.0"></script>
 <script id="us-boot-text">/* 첫 화면의 언어·모드, 그리고 모드를 바꿀 때 넘겨받은 직전 지도 그림 */(function(){
 var b=document.getElementById('usBoot'), T={"en": "Bible Map", "ja": "聖書地図", "zh-TW": "聖經地圖", "zh-CN": "圣经地图"}, W={en:['Preparing the map','Switching view'],ja:['地図を準備しています','表示を切り替えています'],'zh-TW':['正在準備地圖','正在切換檢視'],'zh-CN':['正在准备地图','正在切换视图']}, L='ko', m='', v=null;
 try{ L=localStorage.getItem('usan_lang')||'ko'; m=localStorage.getItem('usannote_mv2_mode_v1')||''; v=JSON.parse(sessionStorage.getItem('usannote_veil')||'null'); sessionStorage.removeItem('usannote_veil'); }catch(e){}
