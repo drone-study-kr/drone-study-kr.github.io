@@ -2,8 +2,12 @@
 <html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
-<script src="assets/shell/usn-head.js?v=1.2"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/shell/usn-head.js?v=1.3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우산노트">
 <meta name="theme-color" content="#0B1830">
 <title>개인정보처리방침 — 우산노트</title>
 <meta name="description" content="우산노트가 이용자 정보를 다루는 방식, 브라우저 저장 항목, 외부 서비스와 광고 쿠키 안내.">
@@ -22,11 +26,11 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;background:#0B1830;color:#E9EEF6;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:16px 20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:max(16px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 16px max(20px,env(safe-area-inset-left,0px))}
 .home{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#FBF7EE;font-weight:800;text-decoration:none}
 .home img{display:block;width:32px;height:32px;border-radius:8px}
 usn-select{min-height:44px;max-width:150px;padding:0 12px;border-radius:12px;border:1px solid rgba(236,242,250,.28);background:#132A4C;color:#FBF7EE;font:inherit;font-size:14px}
-main{max-width:760px;margin:0 auto;padding:20px 20px 64px;border-top:1px solid rgba(217,177,84,.45)}
+main{max-width:760px;margin:0 auto;padding:20px max(20px,env(safe-area-inset-right,0px)) calc(64px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));border-top:1px solid rgba(217,177,84,.45)}
 article{display:none;word-break:keep-all;overflow-wrap:anywhere}
 html[data-lang="ko"] [data-l="ko"],html[data-lang="en"] [data-l="en"],html[data-lang="ja"] [data-l="ja"],html[data-lang="zh-TW"] [data-l="zh-TW"],html[data-lang="zh-CN"] [data-l="zh-CN"]{display:block}
 [data-l="ja"],[data-l="zh-TW"],[data-l="zh-CN"]{word-break:normal}
@@ -62,7 +66,7 @@ a:focus-visible,usn-select:focus-visible{outline:2px solid #F4C95D;outline-offse
 <ul>
 <li>언어, 화면 색, 글자 크기, 지도와 자막의 배치</li>
 <li>멍 때리기 배경화면 설정(배경색, 비, 우산과 시계의 위치와 크기, 사용 안내를 봤는지)</li>
-<li>즐겨찾기, 카드 순서, 소리 설정</li>
+<li>즐겨찾기, 카드 순서, 소리 설정, 홈 화면 추가 안내를 닫았는지</li>
 <li>단어장에 담은 항목, 단어장과 설명 창의 위치와 크기, 화면 조절값(채도, 밝기, 대비)</li>
 <li>끝까지 본 지도와 퀴즈 최고 점수</li>
 <li>지도 이용 기록(이 브라우저에만 저장, 외부 전송 없음)</li>
@@ -97,7 +101,7 @@ a:focus-visible,usn-select:focus-visible{outline:2px solid #F4C95D;outline-offse
 <ul>
 <li>Language, color theme, text size, and the layout of maps and captions</li>
 <li>Daydream wallpaper settings (backdrop, rain, and the position and size of the umbrella and clock, and whether the guide has been shown)</li>
-<li>Bookmarks, card order and sound settings</li>
+<li>Bookmarks, card order, sound settings, and whether you closed the add-to-home-screen note</li>
 <li>Items saved in your wordbook, the position and size of the wordbook and description windows, and picture settings (saturation, brightness, contrast)</li>
 <li>Maps you have finished and your best quiz scores</li>
 <li>Map usage history (stored only in this browser, never sent externally)</li>
@@ -132,7 +136,7 @@ a:focus-visible,usn-select:focus-visible{outline:2px solid #F4C95D;outline-offse
 <ul>
 <li>言語、画面の色、文字の大きさ、地図と字幕の配置</li>
 <li>ぼんやり壁紙の設定（背景色、雨、傘と時計の位置と大きさ、使い方の案内を見たかどうか）</li>
-<li>お気に入り、カードの順番、音の設定</li>
+<li>お気に入り、カードの順番、音の設定、ホーム画面への追加案内を閉じたかどうか</li>
 <li>単語帳に保存した項目、単語帳と説明ウィンドウの位置と大きさ、画面調整の値（彩度、明るさ、コントラスト）</li>
 <li>最後まで見た地図とクイズの最高点</li>
 <li>地図の利用記録（このブラウザにのみ保存、外部送信なし）</li>
@@ -167,7 +171,7 @@ a:focus-visible,usn-select:focus-visible{outline:2px solid #F4C95D;outline-offse
 <ul>
 <li>語言、畫面配色、字體大小、地圖與字幕的位置</li>
 <li>發呆桌布的設定（背景色、雨、雨傘與時鐘的位置和大小、是否已看過使用說明）</li>
-<li>書籤、卡片順序、聲音設定</li>
+<li>書籤、卡片順序、聲音設定、是否已關閉加入主畫面的提示</li>
 <li>單字本收藏的項目、單字本與說明視窗的位置和大小、畫面調整值（飽和度、亮度、對比）</li>
 <li>已看完的地圖與測驗最高分</li>
 <li>地圖使用紀錄（僅儲存在此瀏覽器，不會傳送至外部）</li>
@@ -202,7 +206,7 @@ a:focus-visible,usn-select:focus-visible{outline:2px solid #F4C95D;outline-offse
 <ul>
 <li>语言、界面配色、字体大小、地图与字幕的位置</li>
 <li>发呆壁纸的设置（背景色、雨、雨伞与时钟的位置和大小、是否已看过使用说明）</li>
-<li>收藏、卡片顺序、声音设置</li>
+<li>收藏、卡片顺序、声音设置、是否已关闭添加到主屏幕的提示</li>
 <li>单词本收藏的项目、单词本与说明窗口的位置和大小、画面调整值（饱和度、亮度、对比度）</li>
 <li>已看完的地图与测验最高分</li>
 <li>地图使用记录（仅保存在此浏览器，不会发送到外部）</li>
