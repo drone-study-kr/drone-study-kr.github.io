@@ -61,6 +61,10 @@ SPEC = {
     'H06': ('홈 목록 카드의 공유 버튼 0건', r'^H06'),
     'H07': ('멍 때리기 시계 단추 4개 360×780 잘림 0px', r'^H07'),
     'H08': ('로딩 화면은 승인한 확정본(assets/usannote-loader.js v3.0) 그대로', r'^H08'),
+    'M01': ('지도와 3D 영상 지도: 육지 위의 배 0척', r'^M01'),
+    'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
+    'M03': ('유적은 실제 위치에 작게(건물 60px·배 84px 안)', r'^M03'),
+    'M04': ('유적은 화면에 들어온 뒤 2초 안에 완공', r'^M04'),
     'S01': ('위쪽 조작: 홈 2×2 · 지도 캡슐 한 줄 · 명작관과 스페셜 4×2', r'^우측 상단'),
     'S02': ('usannote.com 서명 보임', r'usannote\.com 워터마크'),
     'S03': ('네이티브 select 0개', r'^S03'),
@@ -77,7 +81,7 @@ SPEC = {
 
 
 def spec_id(r):
-    m = re.match(r'([HSA]\d\d) ', r['title'])
+    m = re.match(r'([HSAM]\d\d) ', r['title'])
     if m:
         return m.group(1)
     cat = {'S': ('UX', '넘침'), 'T': ('자막',), 'A': ('음성',)}
@@ -934,6 +938,72 @@ async def home_spec(pw, args, R, base):
     put('H07', clock and '멍 때리기 시계 단추 잘림 %d건' % len(clock), '멍 때리기 시계 단추 4개 잘림 0px', clock, '360×780, 설정을 연 직후 스크롤 없이 보이는지 5개국어로 잽니다.', cs)
 
 
+# 지도 9편의 짝인 3D 영상 지도(같은 이름이 아닌 것만 적는다)
+FILM = {'exploration': 'discovery', 'history': 'korea', 'money-power': 'moneypower', 'world-civ': 'worldciv'}
+MAP_JS = """() => { const L = window.__SEALOG || [], T = window.__LANDLOG || [], arm = x => /^(army|siege|battle)/.test(x.k || ''), bad = x => arm(x) ? (x.sea > 0 || x.d < 0) : x.d < 0;
+  const u = f => [...new Set(L.filter(f).map(x => x.k || x.act || '배'))], S = L.filter(x => !arm(x)), A = L.filter(arm);
+  const M = window.USAN_MON && USAN_MON.state ? USAN_MON.state() : null, o = { ships: S.length, shipBad: u(x => !arm(x) && bad(x)), troops: A.length + T.length, troopBad: u(x => arm(x) && bad(x)).concat([...new Set(T.filter(x => x.d < 0).map(x => (x.act || '병사') + ' ' + x.t + '초'))]),
+    mons: M ? (M.list || []).filter(m => m.on) : [], build: window.USAN_MON ? USAN_MON.build || 0 : null };
+  if (window.__SEALOG) window.__SEALOG.length = 0; return o; }"""
+
+
+async def map_spec(pw, args, R, base, pg):
+    """지도 확정 규격 M01~M04. 390×844 에서 모든 장면의 30%·75% 를 본다. 배와 병사 자리는 지도가 스스로 적는 기록(__SEALOG)으로 잰다"""
+    slug = os.path.basename(pg['path'])[:-len('-map.html')]
+    tag = '%s (%s)' % (pg['name'], pg['path'])
+    b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+    ship, troop, far, slow, n, seen, film = [], [], [], [], [0, 0], set(), ''
+    try:
+        c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR', is_mobile=True, has_touch=True)
+        await c.add_init_script("window.__SEALOG=[];try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usan_lang','ko')}catch(e){}")
+        p = await c.new_page()
+        await p.goto(base.rstrip('/') + '/' + pg['path'], wait_until='load', timeout=180000)
+        await p.wait_for_function("window.USAN_MON && window.USAN_MON.items !== null && (window.__qaStub || window.USAN_DGATE && document.documentElement.classList.contains('mv-ready'))", timeout=180000)
+        await p.wait_for_timeout(2000)
+        eras = await p.evaluate("() => [...document.querySelectorAll('#steps .step[data-era]')].map(e => e.dataset.era)") or ['']
+        for e in eras:
+            if e:
+                await p.evaluate("e => document.querySelector('#steps .step[data-era=\"' + e + '\"]').click()", e)
+                await p.wait_for_timeout(800)
+            for q in (30, 75):
+                await p.evaluate("q => { if (window.USAN_DGATE) { USAN_DGATE.seek(q); USAN_DGATE.play(); } }", q)
+                await p.wait_for_timeout(700)
+                await p.evaluate("() => { if (window.USAN_DGATE) USAN_DGATE.pause(); if (window.__SEALOG) __SEALOG.length = 0; }")
+                await p.wait_for_timeout(2600)
+                d = await p.evaluate(MAP_JS)
+                at = '%s장면 %d%%' % (int(e) + 1, q) if e else '첫 화면'
+                n[0] += d['ships']; n[1] += d['troops']
+                ship += ['%s: %s' % (at, ', '.join(d['shipBad'][:6]))] if d['shipBad'] else []
+                troop += ['%s: %s' % (at, ', '.join(d['troopBad'][:6]))] if d['troopBad'] else []
+                for m in d['mons']:
+                    seen.add(m['id'])
+                    if (m.get('far') or 0) > (84 if m.get('ship') else 60) or max(m.get('w') or 0, m.get('h') or 0) > 84:
+                        far.append('%s: %s 제자리에서 %dpx · 크기 %d×%d' % (at, m['id'], m.get('far') or 0, m.get('w') or 0, m.get('h') or 0))
+                    if m.get('sec') is None or m['sec'] > 2:          # 화면에 들어와 짓기 시작한 때부터 잰 시간
+                        slow.append('%s: %s %s초에 %d%% 지어짐' % (at, m['id'], m.get('sec', '?'), (m.get('p') or 0) * 100))
+                if d['build'] is not None and not 0 < d['build'] <= 2 and not any('설정값' in x for x in slow):
+                    slow.append('짓는 시간 설정값 %s초(2초 이하여야 함)' % d['build'])
+        rel = FILM.get(slug, slug) + '-3d.html'
+        if http_get(base.rstrip('/') + '/' + rel)[0] == 200:           # 짝이 되는 3D 영상 지도: 켜질 때 모든 배와 병사의 길을 한 번에 적는다
+            film = rel
+            f = await c.new_page()
+            await f.goto(base.rstrip('/') + '/' + rel + '?t=30', wait_until='load', timeout=180000)
+            await f.wait_for_function('window.__READY', timeout=180000)
+            d = await f.evaluate(MAP_JS)
+            n[0] += d['ships']; n[1] += d['troops']
+            ship += ['%s: %s' % (rel, ', '.join(d['shipBad'][:6]))] if d['shipBad'] else []
+            troop += ['%s: %s' % (rel, ', '.join(d['troopBad'][:6]))] if d['troopBad'] else []
+    finally:
+        await b.close()
+
+    def put(i, bad, title, ok, note):
+        R.add('규격', RED if bad else GRN, tag, '%s %s' % (i, (title % len(bad)) if bad else ok), note, bad)
+    put('M01', ship, '육지 위에 배가 있는 구간 %d곳', '육지 위의 배 0', '배 자리 %d번 확인%s' % (n[0], ' · ' + film if film else ''))
+    put('M02', troop, '바다 위에 병사가 있는 구간 %d곳', '바다 위의 병사 0', '병사 자리 %d번 확인' % n[1])
+    put('M03', far, '제자리를 벗어나거나 너무 큰 유적 %d건', '유적이 모두 실제 위치에 있음', '화면에 나온 유적 %d종' % len(seen))
+    put('M04', slow, '2초 안에 다 짓지 못한 유적 %d건', '유적이 모두 2초 안에 완공', '')
+
+
 async def run_browser(R, args, base, pages):
     from playwright.async_api import async_playwright
     store, sem = {}, asyncio.Semaphore(args.workers)
@@ -962,6 +1032,16 @@ async def run_browser(R, args, base, pages):
                         store.setdefault(k, {}).update(x)
                 done[0] += 1
                 print('  [%d/%d] %s %s' % (done[0], len(pages) * len(VIEWS), pg['path'], v[0]), flush=True)
+        async def mspec(pg):
+            async with sem:
+                T = Report()
+                try:
+                    await asyncio.wait_for(map_spec(pw, args, T, base, pg), 1500)
+                    R.rows += T.rows
+                except Exception as e:
+                    R.add('규격', YEL, '%s (%s)' % (pg['name'], pg['path']), '지도 규격 M01~M04 를 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+                print('  지도 규격 %s' % pg['path'], flush=True)
+
         async def home():
             async with sem:
                 T = Report()
@@ -970,7 +1050,7 @@ async def run_browser(R, args, base, pages):
                     R.rows += T.rows; R.img.update(T.img)
                 except Exception as e:
                     R.add('규격', YEL, '메인 (index.html)', '홈 규격 H01~H07 을 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS]))
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map']))
         if args.spec:
             return {}
     for pg in pages:
@@ -1618,7 +1698,7 @@ def selftest(args):
 try{speechSynthesis.speak(new SpeechSynthesisUtterance('x'))}catch(e){}
 var n=0;setInterval(function(){n++;document.getElementById('box').style.background=n%8===0?'#000':(n%2?'#aab':'#aac')},130);
 window.ROME={SCENES:[''' + scene + '''],scene:function(i,l){return l==='ko'?this.SCENES[0]:l==='en'?{title:'Scene',lede:'한국어 그대로'}:l==='ja'?{title:'',lede:'シーンです'}:{title:'场景',lede:'这个场景说明'}}};
-window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.mp3'}};setTimeout(function(){throw new Error('심은 오류')},50);console.error('심은 콘솔 오류')</script></body></html>''')
+window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.mp3'}};window.__qaStub=1;setInterval(function(){window.__SEALOG&&__SEALOG.push({k:'fleet1/0',d:-1},{k:'army2',n:5,sea:2})},200);window.USAN_MON={items:[],build:20,state:function(){return{list:[{id:'badtower',on:true,p:.4,far:180,w:63,h:60,ship:false}]}}};setTimeout(function(){throw new Error('심은 오류')},50);console.error('심은 콘솔 오류')</script></body></html>''')
     w('museum/bad-3d.html', head % '나쁜 작품' + '<canvas id="c" width="300" height="300"></canvas><script>var a=[["배 800만 척","8 million ships","船8,000,000隻です","船8,000,000艘","船8,000,000艘"],["군사 83만 명","830,000 men","兵 820,000 人","軍隊830,000人","军队830,000人"]];</script></body></html>')
     w('specials/bad-3d.html', head % '나쁜 스페셜' + '<button id="play" aria-label="재생">재생</button><small style="position:fixed;right:8px;bottom:8px">usannote.com</small></body></html>')
     for l in LANGS:
@@ -1637,6 +1717,7 @@ window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S08': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 1곳', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
+            'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 180px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0'}
