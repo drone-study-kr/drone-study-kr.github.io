@@ -48,7 +48,7 @@ var CSS = '.mon-l{position:absolute;inset:0;overflow:hidden;pointer-events:none;
 /* ── 피해야 할 것들 ── */
 var vis = Element.prototype.checkVisibility ? function (e, o) { return e.checkVisibility(o ? { opacityProperty: true, visibilityProperty: true } : { visibilityProperty: true }); } : function (e, o) { var s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && (!o || +s.opacity > .02); };
 var A = { left: 0, top: 0, width: 1, height: 1 }, hud = [], hudEl = [], hudAt = 0, layer = null, under = null;
-var PANELS = 'header,#legend,#stagePick,.ux-sp-card,.utg-bar,.utg-next,.usan-bar,[role=dialog],[role=alertdialog],.pan,.usn-cap,.usn-chips,.usn-wm,#flow,#eraFlow,.era-panel,.flow-panel', KEEP = '#mvAuto,#mapCtrl,.usn-cap,.usn-chips,.usn-wm';
+var PANELS = 'header,#legend,#stagePick,.ux-sp-card,.utg-bar,.utg-next,.usan-bar,[role=dialog],[role=alertdialog],.pan,.usn-cap,.usn-chips,.usn-quad,.usn-wm,#flow,#eraFlow,.era-panel,.flow-panel', KEEP = '#mvAuto,#mapCtrl,.usn-cap,.usn-chips,.usn-quad,.usn-wm';
 function rel(r) { return [r.left - A.left, r.top - A.top, r.right - A.left, r.bottom - A.top]; }
 function inside(r) { return r[2] > 0 && r[3] > 0 && r[0] < A.width && r[1] < A.height && r[2] - r[0] > 1 && r[3] - r[1] > 1; }
 function big(r) { return (Math.min(r[2], A.width) - Math.max(r[0], 0)) * (Math.min(r[3], A.height) - Math.max(r[1], 0)) > A.width * A.height * .55; }
@@ -59,7 +59,7 @@ function scanHud() {
     if (e.matches(PANELS)) return 1; if (e.checkVisibility ? !e.checkVisibility() : !e.offsetParent && getComputedStyle(e).display === 'none') return 2; return 1; } }), e;
   while ((e = w.nextNode())) {
     var btn = /^(BUTTON|INPUT|SELECT|IMG|VIDEO)$/.test(e.tagName), own = btn || e.matches(PANELS); if (!own) for (var c = e.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && /\S/.test(c.data)) { own = true; break; } if (!own) continue;
-    out.push([e, btn, !!e.closest(KEEP), !!e.closest('#mvAuto,#mapCtrl,.usn-chips')]);
+    out.push([e, btn, !!e.closest(KEEP), !!e.closest('#mvAuto,#mapCtrl,.usn-chips,.usn-quad')]);
   }
   hudEl = out; hudAt = performance.now();
 }
