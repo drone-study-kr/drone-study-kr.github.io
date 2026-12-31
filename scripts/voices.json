@@ -1,5 +1,5 @@
 {
-  "_": "낭독 성우 한 곳 고정. 언어마다 1명, 속도(rate)·피치(pitch)도 여기서만 바꾼다. 기본 엔진(edge-tts)은 scripts/build_narration.py 에 고정되어 있고 키가 필요 없다. 다른 엔진은 engines 에 항목만 추가하고 --engine 이름 으로 부른다. 키는 환경 변수 이름(key_env)만 적고 값은 절대 적지 않는다(공개 저장소). type = edge | http | command. test:true 인 엔진의 결과는 사이트 파일을 덮어쓰지 않는다",
+  "_": "낭독 성우 한 곳 고정. 언어마다 1명, 속도(rate)·피치(pitch)도 여기서만 바꾼다. 기본 엔진(edge-tts)은 scripts/build_narration.py 에 고정되어 있고 키가 필요 없다. 다른 엔진은 engines 에 항목만 추가하고 --engine 이름 으로 부른다. 키는 환경 변수 이름(key_env)만 적고 값은 절대 적지 않는다(공개 저장소). type = edge | http | command | gemini-2p1(대화형, 대본은 specials/<작품>/dialogue.json). test:true 인 엔진의 결과는 사이트 파일을 덮어쓰지 않는다",
   "engines": {
     "edge-tts": {
       "type": "edge",
@@ -9,6 +9,18 @@
         "ja": { "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+0Hz" },
         "zh-TW": { "voice": "zh-TW-YunJheNeural", "rate": "+0%", "pitch": "+0Hz" },
         "zh-CN": { "voice": "zh-CN-YunyangNeural", "rate": "+0%", "pitch": "+0Hz" }
+      }
+    },
+    "gemini-2p1": {
+      "type": "gemini-2p1",
+      "key_env": "GEMINI_API_KEY",
+      "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+      "model": "gemini-3.8-flash-tts",
+      "per_minute": 3,
+      "cast": {
+        "guest": { "voice": "Kore", "style": "curious and lively, reacting naturally in conversation" },
+        "host": { "voice": "Charon", "style": "warm and relaxed, quick conversational replies" },
+        "recap": { "voice": "Orus", "style": "calm and clear, unhurried" }
       }
     },
     "elevenlabs": {

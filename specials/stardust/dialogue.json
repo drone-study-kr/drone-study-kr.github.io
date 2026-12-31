@@ -1,0 +1,21 @@
+{
+  "_": "2+1 대화 대본 시안(앞 30초, en·ko). scripts/build_narration.py --engine gemini-2p1 이 읽는다. guest 묻고 반응 · host 대답 · recap 핵심 정리. keep 은 원래 자막을 그대로 읽는다. 사실은 en.srt·ko.srt 의 2~7번 자막에 있는 것만 쓴다. 전편은 모든 사건을 채우고 승인을 받은 뒤 만든다",
+  "blocks": [
+    { "t": [2.4, 5.32], "keep": true },
+    { "t": [7.95, 15.2], "turns": [
+      { "who": "guest", "ko": "빅뱅은 어디서 터졌어요?", "en": "Where did the Big Bang burst from?" },
+      { "who": "host", "ko": "중심도 없고, 바깥도 없어요", "en": "Nowhere special. No center, no outside" },
+      { "who": "recap", "ko": "우주 공간 전체가 팽창하기 시작한 겁니다", "en": "All of space began to expand" }
+    ] },
+    { "t": [15.67, 22.92], "turns": [
+      { "who": "guest", "ko": "1초 뒤엔 얼마나 뜨거웠죠?", "en": "How hot was it one second later?" },
+      { "who": "host", "ko": "어디나 약 10,000,000,000도요", "en": "About 10,000,000,000 degrees, everywhere" },
+      { "who": "recap", "ko": "수소의 원자핵인 양성자도 이미 있었습니다", "en": "Protons, the nuclei of hydrogen, already existed" }
+    ] },
+    { "t": [23.39, 30.64], "turns": [
+      { "who": "guest", "ko": "그럼 헬륨은 별이 만들었어요?", "en": "So did stars make the helium?" },
+      { "who": "host", "ko": "대부분은 몇 분 만에 생겼어요", "en": "Mostly no. It formed within minutes" },
+      { "who": "recap", "ko": "수소와 헬륨은 대부분 빅뱅에서 왔습니다", "en": "Most hydrogen and helium came from the Big Bang" }
+    ] }
+  ]
+}
