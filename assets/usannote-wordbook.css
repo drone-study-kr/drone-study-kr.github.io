@@ -136,7 +136,10 @@ html.uwb-see #uwb .uwb-dlg{text-shadow:0 0 3px var(--ub-bg),0 0 7px var(--ub-bg)
 #uwb .uwb-rel{display:flex;flex-wrap:wrap;gap:6px}#uwb .uwb-rel h4{width:100%;margin-bottom:0}#uwb .uwb-ag{margin-top:14px}
 #uwb dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0;border-top:1px solid var(--ub-line)}
 #uwb dt,#uwb dd{margin:0;padding:7px 0;border-bottom:1px solid var(--ub-line);font-size:14px}#uwb dt{padding-right:16px;color:var(--ub-dim)}#uwb dd span{display:block;color:var(--ub-dim);font-size:13px}
-#uwb .uwb-now:not([hidden])+.uwb-mine{margin-top:26px;padding-top:18px;border-top:4px solid var(--ub-bg2)}
+#uwb .uwb-now:not([hidden])+.uwb-find:not([hidden]),#uwb .uwb-now:not([hidden])+.uwb-find[hidden]+.uwb-mine{margin-top:26px;padding-top:18px;border-top:4px solid var(--ub-bg2)}
+#uwb .uwb-find{display:grid;gap:8px;margin-bottom:16px}#uwb .uwb-find[hidden],#uwb .uwb-chips[hidden]{display:none}
+#uwb .uwb-find input{box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:0 12px;border:1px solid var(--ub-line);border-radius:9px;background:var(--ub-bg2);color:var(--ub-ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}#uwb .uwb-find input::placeholder{color:var(--ub-dim);opacity:1}#uwb .uwb-find input:focus-visible{outline:2px solid var(--ub-gold);outline-offset:1px}
+#uwb .uwb-chips{display:flex;flex-wrap:wrap;gap:6px}#uwb .uwb-cp{min-height:36px;margin:0;padding:4px 12px;border:1px solid var(--ub-line);border-radius:9px;background:none;color:var(--ub-ink);font-size:13.5px;line-height:1.3;text-align:left}#uwb .uwb-cp[aria-pressed=true]{border-color:var(--ub-gold);color:var(--ub-gold);font-weight:700}#uwb .uwb-hits{margin:0;font-size:13.5px;color:var(--ub-dim)}#uwb .uwb-hits:empty{display:none}
 #uwb .uwb-mine h3{margin:0;font-size:16px;font-weight:700}#uwb .uwb-mine .uwb-exh{margin-top:22px}#uwb .uwb-mine .uwb-exh:first-child{margin-top:0}#uwb .uwb-empty{margin:8px 0 0;color:var(--ub-dim)}
 #uwb .uwb-w{display:block;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--ub-dim);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ub-line)}
 #uwb ul{margin:4px 0 0;padding:0;list-style:none}

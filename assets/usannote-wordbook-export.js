@@ -1,4 +1,4 @@
-/* 우산노트 단어장 내려받기 v2.0 (2026-12-31) — assets/usannote-wordbook.js 가 단어장 창을 열 때 불러온다
+/* 우산노트 단어장 내려받기 v2.1 (2027-01-01) — assets/usannote-wordbook.js 가 단어장 창을 열 때 불러온다
    서버 없이 브라우저 안에서만 파일을 만든다: TXT · CSV(UTF-8 BOM) · Word(.docx / .doc) · Excel(.xlsx) · PDF(A4 두 단) · Anki(.tsv) · Markdown(.md)
    쓰는 법: USAN_WB_EXPORT(종류, 자료) → Promise<Blob>
      자료 = { head:제목, langs:[언어 번호], main:언어 번호, html:['ko',…], names:['한국어',…], tx:{wk,ti,yr,co,tx,ln,go:[5개국어]},
@@ -38,7 +38,7 @@ function csv(X){
  var q=function(s){s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
  return new Blob(['\ufeff'+rowsOf(X).rows.map(function(r){return r.map(q).join(',')}).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'})}
 
-/* ── Anki ── 앞면 = 제목, 뒷면 = 연도·뜻·다른 언어. 같은 제목이 둘이면 연도를 붙여 서로 덮어쓰지 않게 한다. BOM 을 넣으면 첫 줄 지시문이 깨지므로 넣지 않는다 */
+/* ── Anki ── 앞면 = 제목, 뒷면 = 연도·뜻·다른 언어. 같은 제목이 둘이면 연도를 붙여 서로 덮어쓰지 않게 한다. # 로 시작하는 줄은 Anki 가 설명 줄로 보고 버리므로 바꿔 적는다. BOM 을 넣으면 첫 줄 지시문이 깨지므로 넣지 않는다 */
 function anki(X){
  var n={},o=['#separator:tab','#html:true','#columns:Front\tBack\tTags','#tags column:3'],br=function(s){return esc(s).replace(/\s*\r?\n\s*/g,'<br>').replace(/\t/g,' ')};
  each(X,function(i){if(i){var k=i.t[X.main]?X.main:langsOf(X,i)[0];if(k!=null)n[i.t[k]]=(n[i.t[k]]||0)+1}});
@@ -46,7 +46,7 @@ function anki(X){
   var b=[];if(i.y[k])b.push('<b>'+br(i.y[k])+'</b>');body(i,k).forEach(function(p){b.push(br(p))});
   L.forEach(function(m){if(m!==k)b.push(br(X.names[m]+': '+i.t[m]+(i.y[m]?' ('+i.y[m]+')':'')))});
   if(link(i,k))b.push('<a href="'+esc(link(i,k))+'">'+esc(X.tx.go[k])+'</a>');
-  o.push([br(i.t[k])+(n[i.t[k]]>1&&i.y[k]?'<br><small>'+br(i.y[k])+'</small>':''),b.join('<br>'),'usannote'+(g.slug?' usannote::'+g.slug:'')].join('\t'))});
+  o.push([br(i.t[k]).replace(/^#/,'&#35;')+(n[i.t[k]]>1&&i.y[k]?'<br><small>'+br(i.y[k])+'</small>':''),b.join('<br>'),'usannote'+(g.slug?' usannote::'+g.slug:'')].join('\t'))});
  return new Blob([o.join('\n')+'\n'],{type:'text/tab-separated-values;charset=utf-8'})}
 
 /* ── Markdown ── */
