@@ -108,11 +108,13 @@ function brain(o,v){
   /* 바깥은 '한 번 누름'만 접는다. 끌거나 스크롤하는 동안에는 접지도 않는다 */
   function down(e){ if(st!=='open') return; if(inside(e.target)){ arm(); return; } away={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}; }
   function lift(e){ if(pressed){ pressed=false; arm(); } if(!away||e.pointerId!==away.id) return; var a=away; away=null; if(e.type==='pointerup'&&Math.hypot(e.clientX-a.x,e.clientY-a.y)<10&&performance.now()-a.t<600) fold(); else arm(); }
-  w.addEventListener('pointerup',lift,true); w.addEventListener('pointercancel',lift,true); if(o.outside) w.addEventListener('pointerdown',down,true);
+  /* 떼는 신호를 기기가 삼켜도 '누르는 중'으로 잠겨 접히지 않는 일이 없게 한다 */
+  function letGo(e){ if(e.touches&&e.touches.length||!pressed&&!away) return; pressed=false; away=null; arm(); }
+  w.addEventListener('pointerup',lift,true); w.addEventListener('pointercancel',lift,true); w.addEventListener('touchend',letGo,{passive:true}); w.addEventListener('touchcancel',letGo,{passive:true}); w.addEventListener('blur',letGo); if(o.outside) w.addEventListener('pointerdown',down,true);
   function label(t){ if(b.title===t) return; b.setAttribute('aria-label',t); b.title=t; } label(o.label||'Menu');
   return { el:el, btn:b, panel:box, show:show, open:open, fold:fold, hide:function(){ go('hidden'); }, arm:arm, measure:v.measure, label:label,
     state:function(){ return st; }, ms:function(){ return {fold:foldMs,hide:hideMs,morph:MS}; }, hideMs:function(x){ hideMs=x; arm(); },
-    stop:function(){ clearTimeout(tm); clearTimeout(after); w.removeEventListener('pointerup',lift,true); w.removeEventListener('pointercancel',lift,true); w.removeEventListener('pointerdown',down,true); } };
+    stop:function(){ clearTimeout(tm); clearTimeout(after); w.removeEventListener('pointerup',lift,true); w.removeEventListener('pointercancel',lift,true); w.removeEventListener('pointerdown',down,true); w.removeEventListener('touchend',letGo); w.removeEventListener('touchcancel',letGo); w.removeEventListener('blur',letGo); } };
 }
 function px(e,k){ return parseFloat(getComputedStyle(e)[k])||0; }   /* 줄여 둔 상태에서도 원래 크기(소수점까지)를 준다 */
 function gearBtn(){ var b=mk('button','usn-gear-b'); b.type='button'; b.innerHTML=COG; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-haspopup','true'); return b; }
