@@ -5,14 +5,14 @@
    아니면 무음 + "음성 준비 중". 영상 자리는 stardust/media.json */
 (function(){
 'use strict';
-var D=document,R=D.documentElement,$=function(i){return D.getElementById(i);},BASE='stardust/',V='?v=2';
+var D=document,R=D.documentElement,$=function(i){return D.getElementById(i);},BASE='stardust/',V='?v=3';
 var LANGS=['ko','en','ja','zh-TW','zh-CN'],VOICE={ko:'ko',en:'en',ja:'ja','zh-TW':'zh-tw','zh-CN':'zh-cn'};
 var TX={
- ko:{ser:'번외 01',page:'별의 먼지 — 우산노트 번외 01',home:'과학·우주 목록으로',play:'재생',pause:'일시정지',prev:'이전 장면',next:'다음 장면',seek:'재생 위치',scenes:'장면',vid:'영상 보기',soon:'음성 준비 중',tap:'화면을 누르면 소리가 나와요',on:'음성 켬',off:'음성 끔',ago:'년 전',ahead:'년 뒤',s:'초',m:'분',y:'년',bb:function(x){return'빅뱅 후 '+x;},fail:'이 기기에서는 3D 화면을 열 수 없어 그림과 자막으로 보여 드립니다.'},
- en:{ser:'Special 01',page:'Stardust — Usan Note Special 01',home:'Back to Science',play:'Play',pause:'Pause',prev:'Previous scene',next:'Next scene',seek:'Position',scenes:'Scenes',vid:'Watch video',soon:'Narration coming soon',tap:'Tap the screen for sound',on:'Narration on',off:'Narration off',ago:' years ago',ahead:' years from now',s:' second',m:' minutes',y:' years',bb:function(x){return x+' after the Big Bang';},fail:'3D is not available on this device, so a still picture and captions are shown.'},
- ja:{ser:'番外 01',page:'星の塵 — Usan Note 番外 01',home:'科学・宇宙の一覧へ',play:'再生',pause:'一時停止',prev:'前の場面',next:'次の場面',seek:'再生位置',scenes:'場面',vid:'動画を見る',soon:'音声は準備中',tap:'画面を押すと音が出ます',on:'音声オン',off:'音声オフ',ago:'年前',ahead:'年後',s:'秒',m:'分',y:'年',bb:function(x){return'ビッグバンから'+x;},fail:'この端末では3D画面を開けないため、静止画と字幕で表示します。'},
- 'zh-TW':{ser:'番外 01',page:'星塵 — Usan Note 番外 01',home:'回到科學・宇宙',play:'播放',pause:'暫停',prev:'上一個場景',next:'下一個場景',seek:'播放位置',scenes:'場景',vid:'觀看影片',soon:'語音準備中',tap:'點一下畫面即可開啟聲音',on:'語音開啟',off:'語音關閉',ago:'年前',ahead:'年後',s:'秒',m:'分鐘',y:'年',bb:function(x){return'大霹靂後'+x;},fail:'此裝置無法開啟 3D 畫面，改以圖片與字幕顯示。'},
- 'zh-CN':{ser:'番外 01',page:'星尘 — Usan Note 番外 01',home:'回到科学·宇宙',play:'播放',pause:'暂停',prev:'上一个场景',next:'下一个场景',seek:'播放位置',scenes:'场景',vid:'观看视频',soon:'语音准备中',tap:'点一下画面即可开启声音',on:'语音开启',off:'语音关闭',ago:'年前',ahead:'年后',s:'秒',m:'分钟',y:'年',bb:function(x){return'大爆炸后'+x;},fail:'此设备无法打开 3D 画面，改以图片和字幕显示。'}
+ ko:{ser:'번외 01',page:'별의 먼지 — 우산노트 번외 01',home:'과학·우주 목록으로',play:'재생',pause:'일시정지',prev:'이전 장면',next:'다음 장면',seek:'재생 위치',scenes:'장면',vid:'영상 보기',soon:'음성 준비 중',tap:'화면을 누르면 소리가 나와요',on:'음성 켬',off:'음성 끔',bad:'음성을 불러오지 못했습니다. 자막으로 이어집니다',again:'음성을 다시 불러옵니다',ago:'년 전',ahead:'년 뒤',s:'초',m:'분',y:'년',bb:function(x){return'빅뱅 후 '+x;},fail:'이 기기에서는 3D 화면을 열 수 없어 그림과 자막으로 보여 드립니다.'},
+ en:{ser:'Special 01',page:'Stardust — Usan Note Special 01',home:'Back to Science',play:'Play',pause:'Pause',prev:'Previous scene',next:'Next scene',seek:'Position',scenes:'Scenes',vid:'Watch video',soon:'Narration coming soon',tap:'Tap the screen for sound',on:'Narration on',off:'Narration off',bad:'Narration could not be loaded. Captions continue',again:'Loading the narration again',ago:' years ago',ahead:' years from now',s:' second',m:' minutes',y:' years',bb:function(x){return x+' after the Big Bang';},fail:'3D is not available on this device, so a still picture and captions are shown.'},
+ ja:{ser:'番外 01',page:'星の塵 — Usan Note 番外 01',home:'科学・宇宙の一覧へ',play:'再生',pause:'一時停止',prev:'前の場面',next:'次の場面',seek:'再生位置',scenes:'場面',vid:'動画を見る',soon:'音声は準備中',tap:'画面を押すと音が出ます',on:'音声オン',off:'音声オフ',bad:'音声を読み込めませんでした。字幕で続きます',again:'音声を再読み込みしています',ago:'年前',ahead:'年後',s:'秒',m:'分',y:'年',bb:function(x){return'ビッグバンから'+x;},fail:'この端末では3D画面を開けないため、静止画と字幕で表示します。'},
+ 'zh-TW':{ser:'番外 01',page:'星塵 — Usan Note 番外 01',home:'回到科學・宇宙',play:'播放',pause:'暫停',prev:'上一個場景',next:'下一個場景',seek:'播放位置',scenes:'場景',vid:'觀看影片',soon:'語音準備中',tap:'點一下畫面即可開啟聲音',on:'語音開啟',off:'語音關閉',bad:'無法載入語音，將以字幕繼續',again:'正在重新載入語音',ago:'年前',ahead:'年後',s:'秒',m:'分鐘',y:'年',bb:function(x){return'大霹靂後'+x;},fail:'此裝置無法開啟 3D 畫面，改以圖片與字幕顯示。'},
+ 'zh-CN':{ser:'番外 01',page:'星尘 — Usan Note 番外 01',home:'回到科学·宇宙',play:'播放',pause:'暂停',prev:'上一个场景',next:'下一个场景',seek:'播放位置',scenes:'场景',vid:'观看视频',soon:'语音准备中',tap:'点一下画面即可开启声音',on:'语音开启',off:'语音关闭',bad:'无法加载语音，将以字幕继续',again:'正在重新加载语音',ago:'年前',ahead:'年后',s:'秒',m:'分钟',y:'年',bb:function(x){return'大爆炸后'+x;},fail:'此设备无法打开 3D 画面，改以图片和字幕显示。'}
 };
 var QS=new URLSearchParams(location.search),CLEAN=QS.get('clean')==='1',CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
@@ -43,12 +43,13 @@ function parse(s,off){return s.replace(/\r/g,'').replace(/^\ufeff/,'').split(/\n
 function subs(l){return SUBS[l]||(SUBS[l]=get(l+'.srt').then(function(s){return parse(s,CH.srtOffset);}).catch(function(e){SUBS[l]=null;throw e;}));}
 
 /* ───── 재생 ───── */
-var t=0,playing=false,last=0,gl=false,au=null,auLang='',need=false,gestureAt=0,muted=store('usannote_stardust_mute')==='1',seqL=0;
+var t=0,playing=false,last=0,gl=false,au=null,auLang='',need=false,bad=false,stall=0,gestureAt=0,muted=store('usannote_stardust_mute')==='1',seqL=0;
 function off(){return +(MEDIA.audioOffset||{})[lang]||0;}
 function hasAu(){return!!au&&auLang===lang;}
 function loop(now){
   if(!playing)return;var real=Math.max(0,(now-last)/1000),dt=Math.min(.1,real);last=now;
-  if(hasAu()&&!au.paused){if(!au.seeking&&au.readyState>2){var d=au.currentTime-off()-t;t=Math.abs(d)>.25?au.currentTime-off():t+dt+d*.08;}}else t+=dt;
+  if(hasAu()&&!au.paused){if(!au.seeking&&au.readyState>2){if(stall>4){try{au.currentTime=t+off();}catch(e){}}else{var d=au.currentTime-off()-t;t=Math.abs(d)>.25?au.currentTime-off():t+dt+d*.08;}stall=0;}
+    else if((stall+=dt)>4)t+=dt;}else t+=dt;                 /* 음성을 받느라 4초 넘게 멈추면 화면과 자막은 먼저 간다. 다 받으면 그 자리부터 소리가 붙는다 */
   if(t>=DUR){t=DUR;pause();}
   draw(real);if(playing)requestAnimationFrame(loop);
 }
@@ -65,18 +66,20 @@ function back(){var i=sceneAt(t);if(i<0)return seek(0);t-CH.chapters[i].start>3|
 function fwd(){var i=sceneAt(t);i+1<CH.chapters.length?jump(i+1):seek(DUR);}
 
 /* ───── 낭독: 실제 MP3 가 있는 언어만 ───── */
-function findVoice(){
-  var l=lang,my=++seqL,u=BASE+'audio/'+VOICE[l]+'/narration.mp3';
-  if(au){au.pause();au.removeAttribute('src');au=null;auLang='';}need=false;voice();
-  fetch(u,{method:'HEAD',cache:'no-cache'}).then(function(r){var n=r.headers.get('content-length');return r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')&&n!==null&&+n>=200;}).catch(function(){return false;}).then(function(ok){
-    if(my!==seqL||!ok)return;var a=new Audio();a.preload='auto';a.src=u;au=a;auLang=l;
-    a.addEventListener('error',function(){if(a!==au)return;au=null;auLang='';need=false;voice();});
+/* 파일이 없으면 '준비 중', 있는데 못 받으면 1.5·4초 뒤 두 번 더 받고, 그래도 안 되면 자막만으로 이어 간다. 소리 단추를 누르거나 연결이 돌아오면 다시 받는다 */
+function findVoice(n){
+  var l=lang,my=++seqL,again=function(){if(my!==seqL)return;n=n||0;if(n<2)setTimeout(function(){if(my===seqL)findVoice(n+1);},n?4000:1500);else{bad=true;voice();if(playing)tip(TX[lang].bad);}},u=BASE+'audio/'+VOICE[l]+'/narration.mp3';
+  if(au){au.pause();au.removeAttribute('src');au=null;auLang='';}need=false;bad=false;stall=0;voice();
+  fetch(u,{method:'HEAD',cache:'no-cache'}).then(function(r){var n=r.headers.get('content-length');return r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')&&n!==null&&+n>=200;}).catch(function(){return null;}).then(function(ok){
+    if(my!==seqL)return;if(ok===null)return again();if(!ok)return;var a=new Audio();a.preload='auto';a.src=u;au=a;auLang=l;
+    a.addEventListener('error',function(){if(a!==au)return;au=null;auLang='';need=false;voice();again();});
     voice();if(playing)auPlay();});
 }
 function voice(){var T=TX[lang],h=hasAu(),b=$('snd');b.classList.toggle('on',h&&!muted&&!need);b.classList.toggle('off0',!h);
-  var s=!h?T.soon:need&&!muted?T.tap:muted?T.off:T.on;['vs','vs2'].forEach(function(i){$(i).textContent=s;$(i).className=h?'vs ok':'vs';});b.setAttribute('aria-label',s);b.title=s;h?b.setAttribute('aria-pressed',String(!muted&&!need)):b.removeAttribute('aria-pressed');}
+  var s=!h?(bad?T.bad:T.soon):need&&!muted?T.tap:muted?T.off:T.on;['vs','vs2'].forEach(function(i){$(i).textContent=s;$(i).className=h?'vs ok':'vs';});b.setAttribute('aria-label',s);b.title=s;h?b.setAttribute('aria-pressed',String(!muted&&!need)):b.removeAttribute('aria-pressed');}
 /* 브라우저가 소리 자동 재생을 막으면 첫 손짓에서 켠다 */
 ['click','keydown','touchend'].forEach(function(n){addEventListener(n,function(){if(need&&playing&&!muted&&hasAu()){gestureAt=performance.now();need=false;auPlay();}},true);});
+addEventListener('online',function(){if(bad)findVoice();});
 function justWoke(){return performance.now()-gestureAt<400&&gestureAt>0;}
 
 /* ───── 글자 ───── */
@@ -129,7 +132,7 @@ function build(){
   /* 조작이 숨어 있을 때 첫 탭은 조작을 불러오기만 한다 */
   var asleep=false;addEventListener('pointerdown',function(e){asleep=e.pointerType!=='mouse'&&R.classList.contains('unh-idle');},true);
   $('c').onclick=$('poster').onclick=function(){if(justWoke()||asleep)return;toggle();};
-  $('snd').onclick=function(){if(!hasAu())return tip(TX[lang].soon);if(justWoke())return;muted=!muted;store('usannote_stardust_mute',muted?'1':'0');au.muted=muted;if(!muted&&playing&&au.paused)auPlay();voice();};
+  $('snd').onclick=function(){if(!hasAu()){if(!bad)return tip(TX[lang].soon);muted=false;store('usannote_stardust_mute','0');findVoice();return tip(TX[lang].again);}if(justWoke())return;muted=!muted;store('usannote_stardust_mute',muted?'1':'0');au.muted=muted;if(!muted&&playing&&au.paused)auPlay();voice();};
   /* 자막 켬·끔(공용 단추)을 이 편에서 기억한다 */
   if(!CLEAN){R.classList.toggle('unh-nocap',store('usannote_stardust_cc')==='0');var ccw=R.classList.contains('unh-nocap');new MutationObserver(function(){var n=R.classList.contains('unh-nocap');if(n!==ccw){ccw=n;store('usannote_stardust_cc',n?'0':'1');}}).observe(R,{attributes:true,attributeFilter:['class']});}
   var sk=$('seek');sk.max=DUR;sk.addEventListener('input',function(){dragging=true;seek(+sk.value);});['change','pointerup','pointercancel'].forEach(function(n){sk.addEventListener(n,function(){dragging=false;});});
