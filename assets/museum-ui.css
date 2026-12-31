@@ -90,3 +90,4 @@
 @media(max-width:999px) and (orientation:landscape) and (max-height:520px){[data-mu=architecture] #ctl{align-content:start}}
 /* 자막을 켠 동안에는 칩의 한 줄 요약을 뺀다(같은 문장이 두 번 보이지 않게) */
 .mhud-cc #mu-dock .mu-sum{display:none}
+@media (prefers-reduced-motion:reduce){:is([id^="mu-"],[class^="mu-"],[class*=" mu-"]){transition-duration:.01ms!important;animation-duration:.01ms!important}}

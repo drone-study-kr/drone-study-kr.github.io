@@ -54,6 +54,7 @@
   setTimeout(function(){document.documentElement.classList.remove('i18n-wait');},2500);
 }catch(e){}})();
 </script>
+<script>/* 부드러운 스크롤: 동작 줄이기를 켠 기기에서는 바로 옮긴다 */window.usanSmooth=function(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';}catch(e){return 'auto';}};</script>
 <style>
 /* ── 🎨 4색 테마 (화이트·다크·핑크·민트) — WCAG AA 대비 ── */
 :root, html[data-theme="light"]{
@@ -5529,6 +5530,11 @@ html footer#astraFooter .ft-links.ft-legal .ft-link::after{inset:-3px 0 -17px}
 @media (max-width:480px){html footer#astraFooter .ft-id{flex:1 1 0;min-width:0}html footer#astraFooter .ft-tag{white-space:normal;text-wrap:balance}html footer#astraFooter .ft-check{flex:none}}
 .gnav>.subtab{position:relative}.gnav>.subtab::before{inset:0 -4px}
 </style>
+<!-- 🔍 밝은 테마의 작은 골드 글자: 분류 색은 그대로 두고 글자만 어둡게 섞어 대비 4.5:1 을 넘긴다(단추 바탕·띠·테두리는 바꾸지 않는다) -->
+<style id="usan-contrast-css">
+html:not([data-theme="dark"]){--gold-ink:color-mix(in srgb,var(--cat-museum) 77%,#000)}
+html:not([data-theme="dark"]) nav.gnav.subtabs > .subtab[data-sub="museum"]:is(.subtab.subtab.subtab,:hover),html:not([data-theme="dark"]) #mw3 :is(.mw3-eb,h2 sup),html:not([data-theme="dark"]) .plainbar .eyebrow{color:var(--gold-ink)}
+</style>
 <!-- 📴 오프라인 상태 배지: 연결이 끊긴 동안만 왼쪽 아래에 뜬다 (5개국어 · 누르는 것이 없고 화면을 가리지 않는다) -->
 <style id="usan-net-css">
 .net-badge{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 10px));z-index:44;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 92px);padding:8px 13px;border:1px solid rgba(242,201,94,.6);border-radius:999px;background:#0E1B2B;color:#FBF7EE;font-size:13px;font-weight:700;line-height:1.35;pointer-events:none}
@@ -6704,11 +6710,11 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     tourTick = requestAnimationFrame(function(){ tourTick = 0; tourLayout(); });
   }
   function tourScrollTo(step){
-    if (step === 1 || step === 0){ try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){ window.scrollTo(0, 0); } return; }
+    if (step === 1 || step === 0){ try { window.scrollTo({ top: 0, behavior:usanSmooth() }); } catch(e){ window.scrollTo(0, 0); } return; }
     var els = tourTargets(step);
     if (!els.length) return;
     var el = els[els.length - 1];
-    try { el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' }); } catch(e){ try { el.scrollIntoView(); } catch(_){} }
+    try { el.scrollIntoView({ block: 'center', inline: 'nearest', behavior:usanSmooth() }); } catch(e){ try { el.scrollIntoView(); } catch(_){} }
   }
   function tourShow(step){
     tourIdx = Math.max(0, Math.min(2, step));
@@ -6878,10 +6884,10 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (active && active.scrollIntoView) active.scrollIntoView({inline:'center', block:'nearest'});
   }
   tabs.forEach(function(t){
-    t.addEventListener('click', function(){ activate(t.dataset.panel, true); window.scrollTo({top:0, behavior:'smooth'}); });
+    t.addEventListener('click', function(){ activate(t.dataset.panel, true); window.scrollTo({top:0, behavior:usanSmooth()}); });
   });
   subtabs.forEach(function(t){
-    t.addEventListener('click', function(){ activateSub(t.dataset.sub, true); window.scrollTo({top:0, behavior:'smooth'}); });
+    t.addEventListener('click', function(){ activateSub(t.dataset.sub, true); window.scrollTo({top:0, behavior:usanSmooth()}); });
   });
   /* 전체 탭 맨 아래 [3D 명작관 전체보기 →]: 3D 명작관 탭을 누른 것과 같다(새 탭으로 열기는 주소 #history/museum 그대로) */
   var mwAll = document.getElementById('mw3All');
@@ -6895,7 +6901,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (!a) return;
     e.preventDefault();
     activate(a.dataset.goto, true);
-    window.scrollTo({top:0, behavior:'smooth'});
+    window.scrollTo({top:0, behavior:usanSmooth()});
   });
   function applyHash(){
     var raw = (location.hash || '').replace(/^#/, '');
@@ -6978,11 +6984,11 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
         var v = detail.querySelector('video');
         if (v){
           if (v.paused){ try { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){} }
-          try { v.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){}
+          try { v.scrollIntoView({behavior:usanSmooth(), block:'nearest'}); } catch(e){}
           return;
         }
         var first = detail.querySelector('.lec .llink.play');
-        if (first){ first.click(); try { first.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){} }
+        if (first){ first.click(); try { first.scrollIntoView({behavior:usanSmooth(), block:'nearest'}); } catch(e){} }
       });
     }
   });
@@ -8645,7 +8651,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (guideOkBtn) guideOkBtn.addEventListener('click', closeGuide);
     if (guideMoreBtn) guideMoreBtn.addEventListener('click', function(){
       guideSetDeep(!guideDeepOpen);
-      if (guideDeepOpen) setTimeout(function(){ try { guideDeepEl.scrollIntoView({ block:'nearest', behavior:'smooth' }); } catch(e){} }, 30);
+      if (guideDeepOpen) setTimeout(function(){ try { guideDeepEl.scrollIntoView({ block:'nearest', behavior:usanSmooth() }); } catch(e){} }, 30);
     });
     guideModal.addEventListener('click', function(e){ if (e.target === guideModal) closeGuide(); });
     document.addEventListener('keydown', function(e){
