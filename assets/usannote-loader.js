@@ -1,4 +1,4 @@
-/* 우산노트 공용 로딩 화면 v2.1 (2026-12-31)
+/* 우산노트 공용 로딩 화면 v2.2 (2026-12-31)
    지도 9편 · museum/ 12편 · specials/ 5편이 함께 쓰는 단일 스크립트. 모양은 이 파일에서만 바꾼다.
 
    · 우산: index.html 헤더의 공식 라인 우산과 같은 path. 홈 첫 화면처럼 금색 네모 테두리 없이 쓴다
@@ -6,6 +6,8 @@
    · 배경: 홈 카드 띠와 같은 카테고리 6색의 어두운 그라데이션 + 은은한 노랑·흰색 0·1 비. 우산 아래는 비어 있다
      색은 자동으로 정해진다. ① <meta name="usan-theme" content="war"> ② assets/theme-map.json 의 파일 이름
      ③ 홈(index.html) 카드의 data-topic ④ 모두 없으면 딥 네이비. 새 작품은 홈 카드만 올리면 되고 따로 적을 것이 없다
+     색 값도 assets/theme-map.json 한 곳에만 있다(이 파일과 index.html 에는 없다)
+   · 홈(index.html)은 이 파일을 data-home 으로 불러 카드 색(--card-accent)만 넣는다. 로딩 화면은 만들지 않는다
    · 막대: 얇은 골드. 실제 전송량이 아니라 시간에 따라 천천히 차오르고, 첫 3D 프레임이 준비되면 끝까지 찬다
    · 첫 3D 프레임 전에는 조작 버튼·usannote.com 을 덮고, 준비되면 장면 → 조작 버튼 순서로 부드럽게 나타난다
 
@@ -17,19 +19,44 @@
   if (window.UsannoteLoader) return;
 
   var doc = document, root = doc.documentElement;
+  var tag = doc.currentScript, BASE = (tag && tag.src) || new URL('/assets/', location.href).href;
+
+  /* ───── 카테고리 색 ───── assets/theme-map.json 한 곳에서 읽는다 */
+  var THEMES = {}, TOPIC = {}, WORKS = {}; /* 이름 → 색 · 홈 카드의 data-topic → 이름 · 파일 이름 → 이름 */
+  function known(n) { n = (n || '').trim(); n = TOPIC[n] || n; return THEMES.hasOwnProperty(n) ? n : ''; }
+  function fileName(u) { return u.replace(/^.*\//, '').replace(/\.html$/, ''); }
+  function learn(map) {
+    var c = map.categories, k;
+    for (k in c) if (/^#[0-9a-f]{6}$/i.test(c[k].color)) { THEMES[k] = c[k].color; TOPIC[c[k].topic] = k; (c[k].works || []).forEach(function (f) { WORKS[fileName(f)] = k; }); }
+    return map;
+  }
+
+  /* 홈: data-topic 이 같은 카드 모두에 색을 넣는다. data-topic 을 빠뜨린 카드는 링크의 파일 이름으로 찾아 붙인다 */
+  if (tag && tag.hasAttribute('data-home')) {
+    fetch(new URL('theme-map.json?v=2', BASE).href).then(function (r) { return r.json(); }).then(function (map) {
+      learn(map);
+      var css = ':root{--card-accent:' + map.fallback + '}', t, st = doc.createElement('style');
+      for (t in TOPIC) css += '[data-topic="' + t + '"],[data-topic="' + TOPIC[t] + '"]{--card-accent:' + THEMES[TOPIC[t]] + '}';
+      st.id = 'usanCardAccent'; st.textContent = css; doc.head.appendChild(st);
+      function fill() {
+        [].forEach.call(doc.querySelectorAll('.card.acc.c34:not([data-topic]),#mw3 li:not([data-topic]),#sci3 li:not([data-topic]),#mus3 li:not([data-topic])'), function (e) {
+          var a = e.querySelector('a[href]'), n = WORKS[fileName(e.getAttribute('data-href') || (a && a.getAttribute('href')) || '')];
+          if (n) e.setAttribute('data-topic', n);
+        });
+      }
+      if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', fill); else fill();
+    }).catch(function () {});
+    return;
+  }
+
   if (/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
 
-  var BASE = (doc.currentScript && doc.currentScript.src) || new URL('/assets/', location.href).href;
   var LIVE_URL = new URL('usannote-logo-live.js?v=1.2', BASE).href;
   var FADE = 700, HUD_DELAY = 380, HUD_FADE = 520;
   var isMap = /-map(\.html)?$/.test(location.pathname);
   var TXT = { ko: '불러오는 중', en: 'Loading', ja: '読み込み中', 'zh-TW': '載入中', 'zh-CN': '加载中' };
 
-  /* ───── 카테고리 색 ───── index.html 의 --cat-* 과 같은 값 */
-  var THEMES = { world_history: '#56779B', war: '#A3625A', religion_civ: '#84709A', economy: '#5C8468', science_space: '#46858C', museum: '#9A7B45' };
-  var TOPIC = { world: 'world_history', religion: 'religion_civ', science: 'science_space', masterworks: 'museum' }; /* 홈 카드의 data-topic 이름 */
   var theme = '', themeFrom = '';
-  function known(n) { n = (n || '').trim(); n = TOPIC[n] || n; return THEMES.hasOwnProperty(n) ? n : ''; }
   /* 어둡게 하면 색끼리 비슷해져, 채도를 조금 올린 뒤 어둡게 한다 */
   function shade(hex, k) {
     var c = [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); }), l = c[0] * .299 + c[1] * .587 + c[2] * .114;
@@ -61,18 +88,17 @@
     return byDir;
   }
   function findTheme() {
-    if (fromMeta() || !window.fetch) return;
+    /* 첫 그림부터 제 색이어야 한다. 무거운 편은 본문 스크립트가 몇 초씩 스레드를 잡아 비동기 응답이 그 뒤로 밀리므로(건축물 5초),
+       2KB 인 이 파일만 바로 읽는다. 홈을 거쳐 오면 이미 브라우저 캐시에 있다 */
+    try { var x = new XMLHttpRequest(); x.open('GET', new URL('theme-map.json?v=2', BASE).href, false); x.send(); if (x.status === 200) learn(JSON.parse(x.responseText)); } catch (e) {}
+    if (fromMeta()) return;
     /* 이 스크립트보다 뒤에 적힌 meta 도 우선한다 */
     doc.addEventListener('DOMContentLoaded', fromMeta);
-    var name = pathKey(location.href).split('/').pop();
-    function get(u, as) { return fetch(new URL(u, BASE).href).then(function (r) { if (!r.ok) throw 0; return r[as](); }); }
-    get('theme-map.json', 'json').then(function (map) {
-      for (var k in map) if (known(k) && [].concat(map[k]).some(function (f) { return String(f).replace(/^.*\//, '').replace(/\.html$/, '') === name; })) return known(k);
-    }).catch(function () {}).then(function (n) {
-      if (fromMeta()) return;
-      if (n) return setTheme(n, 'map');
-      return get('../', 'text').then(function (html) { if (!fromMeta()) setTheme(fromHome(html), 'home'); });
-    }).catch(function () {}); /* 못 찾으면 딥 네이비 그대로 */
+    var n = known(WORKS[pathKey(location.href).split('/').pop()]);
+    if (n) return setTheme(n, 'map');
+    /* 목록에 없는 새 작품: 홈 카드에서 찾는다. 못 찾으면 딥 네이비 그대로 */
+    if (window.fetch) fetch(new URL('../', BASE).href).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (html) { if (!fromMeta()) setTheme(fromHome(html), 'home'); }).catch(function () {});
   }
 
   /* index.html 헤더 svg.hs-umb 와 같은 도형 */
@@ -252,9 +278,9 @@
     }, FADE + 60);
   }
 
-  window.UsannoteLoader = { version: '2.1.1', shown: true, theme: '', themeFrom: '' };
-  show();
+  window.UsannoteLoader = { version: '2.2', shown: true, theme: '', themeFrom: '' };
   findTheme();
+  show();
   if (!isMap) addEventListener('error', function (e) { if (!errAt && !done && e.error) errAt = Date.now(); });
   /* 지도에서 보기 방식을 바꾸면 us-boot 가 다시 붙고 새로 읽는다. 그 순간부터 같은 화면으로 덮는다 */
   if (isMap) new MutationObserver(function () {

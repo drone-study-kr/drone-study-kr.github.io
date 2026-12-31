@@ -35,6 +35,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
 <script async src="assets/usannote-logo-live.js?v=1.2"></script>
+<script async src="assets/usannote-loader.js?v=2.2" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['navy','light','dark','pink','orange'].indexOf(t)<0)t='navy';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','navy');}})();
 </script>
@@ -3167,16 +3168,11 @@ html:not([data-theme="navy"]) body .card.acc.c34 > .c34-thumb{ width:52px; heigh
 }
 
 /* ② 카테고리별 고정 단색 — 2026-12-31: 편마다 달랐던 색을 6개 카테고리 1색씩으로 통일 (좌측 5px 띠 + 연도 칩) */
-html{ --cat-world:#56779B; --cat-war:#A3625A; --cat-religion:#84709A; --cat-economy:#5C8468; --cat-science:#46858C; --cat-masterworks:#9A7B45; }
-[data-topic="world"]{ --topic:var(--cat-world); }              /* 세계사(한국사 포함) 청회 */
-[data-topic="war"]{ --topic:var(--cat-war); }                  /* 전쟁사 벽돌 */
-[data-topic="religion"]{ --topic:var(--cat-religion); }        /* 종교·문명 자회 */
-[data-topic="economy"]{ --topic:var(--cat-economy); }          /* 경제사 세이지 */
-[data-topic="science"]{ --topic:var(--cat-science); }          /* 과학·우주 청록 */
-[data-topic="masterworks"]{ --topic:var(--cat-masterworks); }  /* 명작관 황토 */
+/* 색 값은 assets/theme-map.json 한 곳에만 있다. usannote-loader.js(data-home)가 카드의 data-topic 을 보고 --card-accent 를 넣는다 */
+[data-topic],.card.acc.c34{ --topic:var(--card-accent,#0E1B2B); }
 html body .card.acc.c34::before{
   content:""; position:absolute; left:0; top:0; bottom:0; width:5px; border-radius:12px 0 0 12px;
-  background:var(--topic,#56779B); pointer-events:none;
+  background:var(--topic,#0E1B2B); pointer-events:none;
 }
 /* 즐겨찾기 카드도 띠는 카테고리 색 그대로 (즐겨찾기 표시는 별 + 옅은 배경) */
 html body .card.acc.c34.is-fav,html body .card.acc.c34.is-fav:hover{ border-left-width:1px; border-left-color:transparent; }
@@ -4232,6 +4228,22 @@ html[data-lang] body main .card.acc.c34 > .c34-sub > .sig{ min-width:0 !importan
 @media (max-width:380px){
   html[data-lang="en"] body main .card.acc.c34 > .c34-head > h3{ font-size:14.5px !important; }  /* 가장 긴 영어 제목 한 줄 유지 */
 }
+</style>
+<style id="usan-card-accent-1231">
+/* ═══ 2026-12-31 카드 시그니처 색 3곳 = --card-accent (assets/theme-map.json 에서 자동으로 들어온다) ═══
+   ① [열기] ② '인터랙티브' 배지 ③ '한눈에 보는 흐름' 박스(딥 톤·테두리) + 아래 ✓ */
+html[data-lang][data-theme] body main .card.acc.c34 > .c34-sub > .c34-open{
+  background:var(--card-accent,#0E1B2B) !important; border-color:var(--card-accent,#0E1B2B) !important; border-left-color:rgba(255,255,255,.28) !important; color:#FFFFFF !important;
+}
+html[data-lang][data-theme] body main .card.acc.c34 > .c34-sub > .c34-open:hover{ filter:brightness(.9) !important; }
+html[data-theme] body main .card.acc.c34 .d-tags .tag.live{ background:var(--card-accent,#0E1B2B); border-color:transparent; color:#FFFFFF; }
+html[data-theme] body main .card.acc.c34 .d-sum > .card-gauge{
+  background:linear-gradient(180deg,#112440 0%,#0B182B 100%);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--card-accent,#0E1B2B) 46%,#0B1626) 0%,color-mix(in srgb,var(--card-accent,#0E1B2B) 27%,#0A1422) 100%);
+  border-color:var(--card-accent,#0E1B2B);
+}
+html[data-theme] body main .card.acc.c34 .card-gauge .mp-g-ticks{ color:#CBD5E1; }
+html[data-theme] body main .card.acc.c34 .d-points li::before{ color:var(--card-accent,#0E1B2B); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
 <link rel="stylesheet" href="assets/usannote-wordbook.css?v=2">
