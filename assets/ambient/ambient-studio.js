@@ -1,4 +1,4 @@
-/* 우산노트 '멍 때리기 배경화면' v3.1 (2026-12-31) — 홈(index.html) 전용
+/* 우산노트 '멍 때리기 배경화면' v3.2 (2026-12-31) — 홈(index.html) 전용
 
    1. 비는 입자 하나하나가 실제로 떨어지다 '지금' 우산 지붕 곡선에 부딪힌다. 우산을 옮기거나 키우는 도중에도 같은 판정을 쓴다
    2. 비 색은 골드와 시그니처 5색(세계사·전쟁사·종교·문명·경제사·과학·우주)뿐이다(COL). 3D 명작관 색은 단추에도 순환에도 없다. 순환할 때도 중간색을 만들지 않고 방울마다 차례로 갈아탄다
@@ -6,9 +6,12 @@
    4. DPR 1.5 이하 · 첫 1.5초가 느리면 DPR 1.0 + 방울 절반 · prefers-reduced-motion 이면 오프닝 없이 멈춘 한 장
    5. 조작은 오른쪽 위 네모 ⚙ 하나. 누르면 그 자리에서 2×3 큐브(안내·닫기 / 설정·다시 보기 / 시계·저장)로 커진다.
       움직임·시간·칸 크기는 모두 공용 컴포넌트 USN_GEAR(assets/shell/usn-shell.js)가 맡는다. 저장하는 동안에는 ⚙·시계·안내 글을 화면에서도 숨긴다
-   6. 큐브는 3.5초(gearFoldMs) 손대지 않거나 빈 배경을 누르면 ⚙ 로 줄어든 뒤 사라진다. 접힌 ⚙ 는 3초(ambientHideMs) 뒤 사라진다(둘 다 assets/hud-config.json).
-      다시 부르는 길은 빈 배경을 한 번 누르는 것뿐이다. 우산·시계를 끄는 동안에는 보이던 ⚙ 도 물러나고, 열리거나 나타나지 않는다. 키보드는 Tab
-   7. 저장하는 값: localStorage usannote_ambient_rain_v1(설정) · usannote_ambient_clockpos_v1(시계 위치) · usannote_ambient_tour_v1(안내를 봤는지) */
+   6. 큐브는 3.5초(gearFoldMs) 손대지 않거나 빈 배경을 누르면 ⚙ 로 줄어든 뒤 사라진다. 접힌 ⚙ 도 3.5초(ambientHideMs) 뒤 사라진다(둘 다 assets/hud-config.json).
+      다시 부르는 길은 둘이다: 빈 배경을 한 번 누르거나, 우산·시계를 끌었다가 놓는다.
+      끄는 동안에는 ⚙·큐브·설정·저장 창이 모두 물러나고, 손을 떼면 ⚙ 만 옅게(amb-soft) 돌아온다. 창은 닫힌 채다. 키보드는 Tab
+   7. 저장하는 값: localStorage usannote_ambient_rain_v1(설정) · usannote_ambient_clockpos_v1(시계 위치) · usannote_ambient_tour_v1(안내를 봤는지)
+   8. 열 때 방문 기록을 한 칸 쌓는다. 뒤로 가기는 사이트를 나가지 않고 이 화면만 닫아 홈으로 돌아간다. ✕·ESC 로 닫으면 쌓은 칸을 되감는다.
+      index.html#ambient 로 바로 들어와도 밑에는 홈이 깔린다 */
 (function (w, d) {
   'use strict';
   if (w.UsanAmbient) return;
@@ -441,9 +444,9 @@
   d.body.appendChild(ov);
   function $(s) { return ov.querySelector(s); }
   var gear = w.USN_GEAR({
-    host: ov, panel: CUBE, hideMs: 3000, sheets: [$('.amb-ctl'), $('.amb-dlmenu')],
+    host: ov, panel: CUBE, hideMs: 3500, sheets: [$('.amb-ctl'), $('.amb-dlmenu')],
     busy: function () { return np > 0 || !!cd; }, hold: function () { return saving || !tour.hidden; },
-    onstate: function (n) { idle = n === 'hidden'; ov.classList.toggle('amb-idle', idle); if (n !== 'open' && (!ctl.hidden || !menu.hidden)) panel(null); else if (n !== 'open') refocus(); }
+    onstate: function (n) { idle = n === 'hidden'; ov.classList.toggle('amb-idle', idle); if (n !== 'box') soften(false); if (n !== 'open' && (!ctl.hidden || !menu.hidden)) panel(null); else if (n !== 'open') refocus(); }
   });
   function each(s, f) { Array.prototype.forEach.call(ov.querySelectorAll(s), f); }
   var cv = $('.amb-cv'), ctx = cv.getContext('2d'), surf = $('.amb-surface'), grab = $('.amb-grab'), clk = $('.amb-clock'), ctl = $('.amb-ctl'), menu = $('.amb-dlmenu'), cube = $('.amb-cube'), tour = $('.amb-tour'), saving = false, idle = true, at = 0, toastEl = $('.amb-toast'), bgs = ov.querySelectorAll('.amb-bg'), gx = $('.amb-gx'), gy = $('.amb-gy');
@@ -523,11 +526,24 @@
   function open() {
     if (isOpen()) return; if (!known) { wantOpen = true; return; } try { if (w.__usanClosePops) w.__usanClosePops(); } catch (e) { }
     prevFocus = d.activeElement; ov.hidden = false; d.body.style.overflow = 'hidden'; frozen = false; panel(null); sync(); setBg(); clockTick();
-    build(!reduced()); sizeClock(); placeClock(); meter = slow || reduced() ? null : { t: 0, n: 0 }; stat = { n: 0, max: 0, long: 0 }; openedAt = performance.now(); np = 0; pts = {}; cd = null; gear.hide(); gear.show(); clearTimeout(tourTm); if (fresh()) tourTm = setTimeout(function () { if (isOpen() && !paneled() && !saving && !np) { gear.show(); panel('tour'); } }, reduced() ? 300 : 1700);
+    build(!reduced()); sizeClock(); placeClock(); meter = slow || reduced() ? null : { t: 0, n: 0 }; stat = { n: 0, max: 0, long: 0 }; openedAt = performance.now(); forget(); histPush(); gear.hide(); gear.show(); clearTimeout(tourTm); if (fresh()) tourTm = setTimeout(function () { if (isOpen() && !paneled() && !saving && !np) { gear.show(); panel('tour'); } }, reduced() ? 300 : 1700);
     clearInterval(iv); iv = setInterval(clockTick, 1000); try { ov.focus({ preventScroll: true }); } catch (e) { } start();
   }
   function replay() { if (!live) return; panel(null); if (reduced()) return; stop(); build(true); start(); }
-  function close() { if (!isOpen()) return; stop(); panel(null); gear.hide(); clearTimeout(tourTm); clearInterval(iv); ov.hidden = true; toastEl.hidden = true; d.body.style.overflow = ''; save(); live = null; try { if (prevFocus && prevFocus.offsetParent) prevFocus.focus({ preventScroll: true }); } catch (e) { } }
+  /* ── 방문 기록 ── 홈의 다른 창(index.html 의 usanHist)과 같은 usanOverlay 표시를 쓴다 → 새로 고침 뒤 남은 표시도 그쪽에서 함께 지운다 */
+  var stacked = false, skipPop = 0;
+  function inHist() { try { return !!history.state && history.state.usanOverlay === 'ambient'; } catch (e) { return false; } }
+  function histPush() { try { history.pushState({ usanOverlay: 'ambient' }, ''); stacked = true; } catch (e) { stacked = false; } }
+  function histDrop(byBack) { var s = stacked; stacked = false; if (s && !byBack && inHist()) { skipPop++; try { history.back(); } catch (e) { skipPop--; } } }
+  on(w, 'popstate', function () {
+    if (skipPop) { skipPop--; if (isOpen() && !inHist()) histPush(); return; }   /* ✕ 로 닫으며 스스로 되감은 칸. 그새 다시 열었으면 새로 쌓는다 */
+    if (isOpen() && !inHist()) close(true);
+  });
+  /* 주소로 바로 들어온 경우: 지금 칸을 홈 주소로 바꾸고 그 위에 연다 */
+  function direct() { if (location.hash !== '#ambient') return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } open(); }
+  on(w, 'hashchange', direct);
+
+  function close(byBack) { if (!isOpen()) return; histDrop(byBack === true); forget(); stop(); panel(null); gear.hide(); clearTimeout(tourTm); clearInterval(iv); ov.hidden = true; toastEl.hidden = true; d.body.style.overflow = ''; save(); live = null; try { if (prevFocus && prevFocus.offsetParent) prevFocus.focus({ preventScroll: true }); } catch (e) { } }
   function panel(which) {
     if (!tour.hidden && which !== 'tour') seen();
     ctl.hidden = which !== 'ctl'; menu.hidden = which !== 'menu'; tour.hidden = which !== 'tour';
@@ -582,7 +598,7 @@
   on($('#ambCtlReset'), 'click', function () { for (var k in DEF) cfg[k] = DEF[k]; stLast = 'both'; cp = null; try { localStorage.removeItem(LSC); } catch (e) { } if (live) { live.sp = {}; live.fill(); live.target(); live.pt = 0; } setBg(); changed('st'); });
 
   /* ───── 손짓 ───── 끌기 · 꾹 누르기 · 두 손가락 · 휠 · 방향키 */
-  var SNAP = 12, pts = {}, np = 0, drag = null, pinch = null, press = 0, acted = false, openedAt = 0, tourTm = 0, gTm = 0, snapX = false, snapY = false;
+  var SNAP = 12, pts = {}, np = 0, drag = null, pinch = null, press = 0, acted = false, grabbed = false, openedAt = 0, tourTm = 0, gTm = 0, snapX = false, snapY = false;
   function guide(x, y) { clearTimeout(gTm); gx.className = 'amb-gx' + (x ? ' on' : '') + (snapX ? ' snap' : ''); gy.className = 'amb-gy' + (y ? ' on' : '') + (snapY ? ' snap' : ''); }
   function hideGuide(ms) { clearTimeout(gTm); gTm = setTimeout(function () { gx.className = 'amb-gx'; gy.className = 'amb-gy'; }, ms); }
   function onUmb(x, y) { var s = live.sc, p = Math.max(12, 26 - 18 * s); return Math.abs(x - live.px) < HALF_W * s + p && Math.abs(y - live.py) < HALF_H * s + p; }
@@ -596,11 +612,12 @@
   function pos(e) { var r = ov.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
   function two() { var k = Object.keys(pts), a = pts[k[0]], b = pts[k[1]]; return { d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; }
   on(surf, 'pointerdown', function (e) {
-    if (!live || e.pointerType === 'mouse' && e.button) return; var p = pos(e); if (!np) { acted = false; down0 = p; } pts[e.pointerId] = p; np = Object.keys(pts).length; try { surf.setPointerCapture(e.pointerId); } catch (x) { }
+    if (!live || e.pointerType === 'mouse' && e.button) return; var p = pos(e); if (np && e.isPrimary) letGo();   /* 첫 손가락이 새로 닿았는데 남아 있는 손가락은 떼는 신호를 놓친 것이다 */
+    if (!np) { acted = false; down0 = p; } pts[e.pointerId] = p; np = Object.keys(pts).length; try { surf.setPointerCapture(e.pointerId); } catch (x) { }
     if (np === 1 && onUmb(p[0], p[1])) {
-      drag = { id: e.pointerId, ox: live.tx - p[0], oy: live.ty - p[1], x: p[0], y: p[1], mv: false }; acted = true; ov.classList.add('amb-dragging');
+      drag = { id: e.pointerId, ox: live.tx - p[0], oy: live.ty - p[1], x: p[0], y: p[1], mv: false }; acted = grabbed = true; ov.classList.add('amb-dragging');
       snapX = Math.abs(live.tx - live.W / 2) < .6; snapY = Math.abs(live.ty - live.H / 2) < .6; clearTimeout(press); press = setTimeout(function () { if (drag) { held = true; guide(true, true); try { if (navigator.vibrate) navigator.vibrate(6); } catch (x) { } } }, 380);
-    } else if (np === 2) { clearTimeout(press); var t = two(); pinch = { d: t.d, u: cfg.u, x: t.x, y: t.y, px: live.tx, py: live.ty, mv: !!drag }; drag = null; acted = true; }
+    } else if (np === 2) { clearTimeout(press); var t = two(); pinch = { d: t.d, u: cfg.u, x: t.x, y: t.y, px: live.tx, py: live.ty, mv: !!drag }; drag = null; acted = grabbed = true; }
   });
   on(surf, 'pointermove', function (e) {
     if (!live) return; var p = pos(e);
@@ -611,14 +628,24 @@
     if (!drag.mv && Math.hypot(p[0] - drag.x, p[1] - drag.y) < 4) return; if (!drag.mv) { drag.mv = true; aside(); if (!held) clearTimeout(press); }
     put(p[0] + drag.ox, p[1] + drag.oy);
   });
-  function aside() { if (gear.state() === 'box') gear.hide(); }   /* 끌기 시작하면 접혀 있던 ⚙ 는 물러난다. 펼쳐 둔 큐브·설정은 그대로 두고 손을 뗀 뒤부터 시간을 잰다 */
+  /* 끌기 시작하면 ⚙·큐브·설정·저장 창이 모두 물러난다(읽는 중인 사용 안내만 남는다) */
+  function aside() { ov.classList.add('amb-dragging'); gear.hide(); }
+  function soften(v) { ov.classList.toggle('amb-soft', v); }
+  /* 손을 떼면 ⚙ 만 옅게 돌아온다. 창은 닫힌 채이고, 다시 손대지 않으면 ambientHideMs 뒤 사라진다 */
+  function comeBack() { if (!live || saving) return; if (gear.state() === 'hidden') { soften(true); gear.show(); } else gear.arm(); }
+  function forget() { pts = {}; np = 0; drag = pinch = cd = null; held = grabbed = false; clearTimeout(press); ov.classList.remove('amb-dragging'); }
+  function done() { var g = grabbed; forget(); hideGuide(450); save(); if (g) comeBack(); else gear.arm(); }
+  /* 떼는 신호(pointerup·pointercancel)를 기기가 삼켜도 '끄는 중'으로 잠기지 않게 한다 */
+  function letGo() { if (cd) cup(); if (np) done(); }
   function up(e) {
     if (!pts[e.pointerId]) return; delete pts[e.pointerId]; np = Object.keys(pts).length; clearTimeout(press);
     if (pinch && np < 2) { pinch = null; if (np === 1 && live) { var k = Object.keys(pts)[0], p = pts[k]; drag = { id: +k, ox: live.tx - p[0], oy: live.ty - p[1], x: p[0], y: p[1], mv: true }; } }
-    if (!np) { drag = null; held = false; ov.classList.remove('amb-dragging'); hideGuide(450); save(); gear.arm(); }
+    if (!np) done();
   }
-  on(surf, 'pointerup', up); on(surf, 'pointercancel', up); on(surf, 'contextmenu', function (e) { e.preventDefault(); });
-  on(surf, 'click', function () { if (acted) { acted = false; return; } if (saving || performance.now() - openedAt < 400) return; var wasTour = !tour.hidden; if (wasTour) panel(null); if (gear.state() === 'open') gear.fold(); else if (idle) gear.show(); else if (!wasTour) gear.hide(); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { on(surf, t, up); if (t !== 'lostpointercapture') on(w, t, up, true); });
+  ['touchend', 'touchcancel'].forEach(function (t) { on(w, t, function (e) { if (!e.touches.length) letGo(); }, { capture: true, passive: true }); }); on(w, 'blur', letGo);
+  on(surf, 'contextmenu', function (e) { e.preventDefault(); });
+  on(surf, 'click', function () { if (acted) { acted = false; return; } if (saving || performance.now() - openedAt < 400) return; var wasTour = !tour.hidden; if (wasTour) panel(null); if (gear.state() === 'open') gear.fold(); else if (idle) gear.show(); else if (ov.classList.contains('amb-soft')) { soften(false); gear.arm(); } else if (!wasTour) gear.hide(); });
   on(surf, 'wheel', function (e) { e.preventDefault(); if (!live) return; cfg.u = Math.round(clamp(cfg.u * Math.exp(-clamp(e.deltaY, -120, 120) * .0016), 40, 200)); changed('u'); }, { passive: false });
   on(d, 'keydown', function (e) {
     if (!isOpen()) return;
@@ -630,19 +657,20 @@
   });
   /* 숫자 시계 끌기: 우산과 같은 자석 정렬(화면 정중앙 X/Y ±12px) + 우산 가운데 축에도 붙는다 */
   var cd = null, tap = 0;
-  on(clk, 'pointerdown', function (e) { if (!live || e.pointerType === 'mouse' && e.button) return; cd = { x: cx - e.clientX, y: cy - e.clientY, sx: e.clientX, sy: e.clientY, mv: false, hold: false }; snapX = Math.abs(cx - live.W / 2) < .6; snapY = Math.abs(cy - live.H / 2) < .6; try { clk.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(press); press = setTimeout(function () { if (cd) { cd.hold = true; guide(true, true); } }, 380); });
+  on(clk, 'pointerdown', function (e) { if (!live || e.pointerType === 'mouse' && e.button) return; cd = { id: e.pointerId, x: cx - e.clientX, y: cy - e.clientY, sx: e.clientX, sy: e.clientY, mv: false, hold: false }; snapX = Math.abs(cx - live.W / 2) < .6; snapY = Math.abs(cy - live.H / 2) < .6; try { clk.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(press); press = setTimeout(function () { if (cd) { cd.hold = true; guide(true, true); } }, 380); });
   on(clk, 'pointermove', function (e) {
-    if (!cd || !live) return; if (!cd.mv && Math.hypot(e.clientX - cd.sx, e.clientY - cd.sy) < 4) return; if (!cd.mv) { cd.mv = true; aside(); if (!cd.hold) clearTimeout(press); }
+    if (!cd || !live || e.pointerId !== cd.id) return; if (!cd.mv && Math.hypot(e.clientX - cd.sx, e.clientY - cd.sy) < 4) return; if (!cd.mv) { cd.mv = true; aside(); if (!cd.hold) clearTimeout(press); }
     var x = e.clientX + cd.x, y = e.clientY + cd.y, a = Math.abs(x - live.W / 2) <= SNAP, b = Math.abs(y - live.H / 2) <= SNAP; if (a) x = live.W / 2; else if (Math.abs(x - live.px) <= 8) x = live.px; if (b) y = live.H / 2;
     if (a && !snapX || b && !snapY) { try { if (navigator.vibrate) navigator.vibrate(8); } catch (q) { } } snapX = a; snapY = b; guide(a || cd.hold, b || cd.hold); cp = { fx: clamp(x / live.W, 0, 1), fy: clamp(y / live.H, 0, 1) }; placeClock();
   });
-  function cup() { if (!cd) return; clearTimeout(press); hideGuide(450); var now = Date.now(); if (!cd.mv) { if (now - tap < 340) { cp = null; if (live) placeClock(); } tap = now; } else cp = { fx: cx / live.W, fy: cy / live.H }; cd = null; gear.arm(); try { if (!cp) localStorage.removeItem(LSC); else localStorage.setItem(LSC, JSON.stringify(cp)); } catch (x) { } }
-  on(clk, 'pointerup', cup); on(clk, 'pointercancel', cup);
+  function cup(e) { if (!cd || e && e.pointerId !== cd.id) return; clearTimeout(press); hideGuide(450); var now = Date.now(); if (!cd.mv) { if (now - tap < 340) { cp = null; if (live) placeClock(); } tap = now; } else cp = { fx: cx / live.W, fy: cy / live.H }; cd = null; if (!np) ov.classList.remove('amb-dragging'); comeBack(); try { if (!cp) localStorage.removeItem(LSC); else localStorage.setItem(LSC, JSON.stringify(cp)); } catch (x) { } }
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { on(clk, t, cup); });
 
   on(w, 'resize', function () { if (!live) return; var z = size(), kx = z[0] / live.W, ky = z[1] / live.H; live.W = z[0]; live.H = z[1]; live.den = dpr; live.sp = {}; live.base = baseSize(z[0], z[1]); live.drops.forEach(function (p) { p.x *= kx; p.y *= ky; p.gy *= ky; }); live.frags = []; live.rips = []; live.drips = []; live.fill(); live.target(true); live.pose(); gear.measure(); measureCube(); sizeClock(); if (reduced()) still(); else paint(); });
-  on(d, 'visibilitychange', function () { if (!isOpen()) return; if (d.hidden) stop(); else start(); });
+  on(d, 'visibilitychange', function () { if (!isOpen()) return; if (d.hidden) { letGo(); stop(); } else start(); });
   ['hdrAmb', 'ambientBtn'].forEach(function (id) { var b = d.getElementById(id); if (b) on(b, 'click', open); });
 
+  direct();
   w.UsanAmbient = { open: open, close: close, sync: sync };
   sync();
   fetch(new URL('../hud-config.json', BASE).href, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (c) { if (c.ambientHideMs >= 1000) gear.hideMs(c.ambientHideMs); }).catch(function () { });   /* 숨김 시간은 공용 설정 한 곳에서 */
