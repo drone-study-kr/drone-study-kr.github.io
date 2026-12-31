@@ -120,7 +120,8 @@ var AD={
  playing:function(){return W.CHIBI.playing},pause:function(){W.CHIBI.pause()},play:function(){W.CHIBI.play()}},
 'specials':{list:1}
 };
-var A=AD[SLUG];if(!A)return;
+/* 새 작품은 페이지가 스스로 연결 정보를 준다: window.USANNOTE_WORK = { canvas, foot, cur, playing, pause, play } */
+var A=AD[SLUG]||W.USANNOTE_WORK;if(!A)return;
 R.setAttribute('data-uwb',SLUG);R.classList.add('uwb');
 
 /* ── 자료 ── */

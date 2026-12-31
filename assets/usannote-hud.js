@@ -462,7 +462,8 @@
       fix: '@media(max-width:999px) and (orientation:landscape) and (max-height:520px){#uw{top:auto;right:auto;left:8px;bottom:68px}}'
     }
   };
-  var P = PAGES[SLUG] || { ui: 'header,footer,nav,button,select,#uw', at: { s: [['tr', 12, 66]], l: [['tr', 14, 64]], d: [['tr', 28, 80]] }, cap: [] };
+  /* 새 편은 페이지가 스스로 자리 정보를 준다: window.USANNOTE_HUD_PAGE = { ui, at, cap, hide, trim, fix } */
+  var P = PAGES[SLUG] || window.USANNOTE_HUD_PAGE || { ui: 'header,footer,nav,button,select,#uw', at: { s: [['tr', 12, 66]], l: [['tr', 14, 64]], d: [['tr', 28, 80]] }, cap: [] };
   /* 명작관 공용 UI(assets/museum-ui.js)의 하단 칩·단어장·드롭다운도 피한다 */
   P.ui += ',#mu-dock .mu-chip,#mu-dock .mu-book,.mu-dd>button,.mu-pop';
 
