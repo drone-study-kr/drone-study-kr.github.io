@@ -5514,6 +5514,21 @@ html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
 
 <div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
 
+<!-- 👆 누름 영역 넓히기: 보이는 크기는 그대로 두고 ::before·::after 로 44px 에 맞춘다. 이웃한 단추끼리는 사이의 절반까지만 넓혀 서로 겹치지 않는다 -->
+<style id="usan-hit-css">
+.c34 :is(.acc-more,.c34-3d,.c34-open),.fav-btn,.trk-btn,.flt-wrap>button,button[id^="filterBtn"],.ft-link,.ft-act,.ft-sns-a{position:relative}
+.c34 :is(.acc-more,.c34-3d,.c34-open)::before,.trk-btn::before,.fav-btn::before,button[id^="filterBtn"]::before,.ft-link::after,.ft-act::after,.ft-sns-a::after,.gnav>.subtab::before{content:"";position:absolute;inset:-11px 0}
+.c34 :is(.acc-more,.c34-3d,.c34-open)::before{inset:-11px 0 -9px}
+.c34 .acc-more::before{left:-10px}.c34 .c34-open::before{right:-10px}
+html footer#astraFooter .ft-links:not(.ft-legal) .ft-link::after{inset:-15px 0 -5px}
+html footer#astraFooter .ft-links.ft-legal .ft-link::after{inset:-3px 0 -17px}
+.ft-act::after{inset:-3px 0}.ft-sns-a::after{inset:-5px -3px}
+/* 맨 아래까지 내렸을 때 ↑ 단추(36px)가 저작권 줄과 소셜 단추를 덮지 않게 그만큼 비운다. 900px 이상은 위쪽 규칙이 맡는다 */
+@media (max-width:899.98px){html body footer#astraFooter .ft-in{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}}
+/* 좁은 화면: 긴 소개 글(영어)이 검수 날짜 칩 밑으로 들어가지 않고 두 줄로 접힌다 */
+@media (max-width:480px){html footer#astraFooter .ft-id{flex:1 1 0;min-width:0}html footer#astraFooter .ft-tag{white-space:normal;text-wrap:balance}html footer#astraFooter .ft-check{flex:none}}
+.gnav>.subtab{position:relative}.gnav>.subtab::before{inset:0 -4px}
+</style>
 <!-- 📴 오프라인 상태 배지: 연결이 끊긴 동안만 왼쪽 아래에 뜬다 (5개국어 · 누르는 것이 없고 화면을 가리지 않는다) -->
 <style id="usan-net-css">
 .net-badge{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 10px));z-index:44;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 92px);padding:8px 13px;border:1px solid rgba(242,201,94,.6);border-radius:999px;background:#0E1B2B;color:#FBF7EE;font-size:13px;font-weight:700;line-height:1.35;pointer-events:none}
