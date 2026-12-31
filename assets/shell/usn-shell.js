@@ -1,11 +1,13 @@
-/* 우산노트 공용 셸 v2.6 (2026-12-31) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v2.8 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 우측 하단 서명은 슬림한 한 줄 우산 + usannote.com 하나만 쓴다. 우산은 채우지 않고, 알약 테두리와 떨어지는 숫자도 두지 않는다. 글자 크기는 그 편의 원래 크기
    2. 네이티브 <select> 를 쓰지 않는다. <usn-select> 또는 USHELL.menu 를 쓴다
    3. 위쪽 조작은 한 덩어리로 모은다. 지도 9편 = 캡슐 한 줄: 연표 · 단어집 · 범례 · 자막 · 공유 · 언어 · 설정 (가로·세로는 오른쪽 아래 2×2 에만 둔다)
       공유는 선 아이콘 하나다. 기기의 공유 창을 열고, 없으면 지금 해·장면·언어가 붙은 주소를 복사한다. 목록 카드에는 공유 버튼을 두지 않는다
-      museum · specials = 우측 상단 4×2 박스(assets/usannote-wordbook.js): 다크 · 단어장 · 언어 · 설정 / 전체화면 · 회전 · 소리 · 자막. 연표 · 범례 · 화질은 설정 안에 둔다
+      museum · specials = 1줄: 제목 + 오른쪽 끝 네모 ⚙ 한 칸(보이는 크기 28~32px, 누르는 자리 44px 이상). 필터·분류 줄은 제목 바로 아래(--ub-y)에 붙이고 남는 높이는 3D 화면에 준다(규격 S11)
+      펼친 모양은 4×2 박스(assets/usannote-wordbook.js)이고 아래 줄을 밀지 않고 덮는다: 다크 · 단어장 · 언어 · 설정 / 전체화면 · 회전 · 소리 · 자막. 연표 · 범례 · 화질은 설정 안에 둔다
+      화면을 끌거나 돌리는 동안에는 접히고 ⚙ 도 물러났다가 손을 떼면 돌아온다. 자리와 크기는 assets/usannote-wordbook.css 의 '상단 압축'
       화질 토글이나 권장 배지를 따로 띄우지 않는다. 그 편에 없는 항목은 만들지 않는다
       지도 9편은 오른쪽 아래(거리 칩 위)에 2×2 단추를 더 둔다: 세로 전체화면 · 가로 전체화면 / 범례 ▲ · 화면 잠금. 잠그면 재생은 이어지고 터치만 막는다. 구석의 [해제] 칩을 한 번 누르거나 0.6초 누르면 풀린다
       museum · specials 에도 같은 모양의 2×2 상자(범례 자리는 설명 패널 ▲)와 같은 잠금이 있다. 자리는 assets/usannote-hud.js 가 겹치지 않는 곳으로 정한다
@@ -33,7 +35,7 @@
      sheets  [요소…] 상자에서 여는 판(class="usn-sheet", 열고 닫기는 hidden). 판을 만지는 동안에는 접지 않는다
      busy()  끌고 있는 중인지. true 인 동안 열리지도 나타나지도 접히지도 않는다      hold()  읽는 중인지. true 인 동안 저절로 접히거나 숨지 않는다
      onstate(지금,이전)
-   이미 자리를 잡고 있는 상자(홈 #hdrCapsule · 지도 .usn-cap · 명작관과 스페셜 .uwb-box)에는 USN_GEAR.dress(상자,{center}) 로 ⚙ 만 입힌다. 상자의 자리·크기·단추는 그대로라 겹침 계산이 바뀌지 않는다.
+   이미 자리를 잡고 있는 상자(홈 #hdrCapsule · 지도 .usn-cap · 명작관과 스페셜 .uwb-box)에는 USN_GEAR.dress(상자,{center,aside}) 로 ⚙ 만 입힌다. aside 는 화면을 끄는 동안 ⚙ 까지 숨긴다(명작관 · 스페셜). 상자의 자리·크기·단추는 그대로라 겹침 계산이 바뀌지 않는다.
      상자에서 연 창(DRESS_POPS)이 떠 있는 동안에는 접지 않는다. 붙이는 곳은 아래 '붙이는 곳' 한 군데(지도는 캡슐을 만드는 자리)다
    칸 크기는 홈 헤더 2×2(index.html 의 #hdrCapsule)와 같다. 홈을 바꾸면 --gear-k · --gear-i 도 함께 바꾼다. 색은 --gear-bg · --gear-line · --gear-ink
    접히는 시간은 assets/hud-config.json 의 gearFoldMs(3.5초) 한 곳에서 바꾼다 */
@@ -138,20 +140,29 @@ var DRESS_POPS='.uwb-pop:not([hidden]),dialog[open],.usn-menu,.usn-set,#langPop:
 var LAB=['메뉴 열기','Open the menu','メニューを開く','開啟選單','打开菜单'];
 function lab(){ var l=(d.documentElement.getAttribute('data-lang')||d.documentElement.lang||'ko').toLowerCase(); return LAB[/^ko/.test(l)?0:/^ja/.test(l)?2:/^zh/.test(l)?(/tw|hk|hant/.test(l)?3:4):1]; }
 w.USN_GEAR.dress=function(box,o){
-  if(!box||box.usnGear) return box&&box.usnGear; setup(); o=o||{};
+  if(!box||box.usnGear) return box&&box.usnGear; setup(); o=o||{}; var drag=false;
   var b=gearBtn(), plate=mk('i','usn-gear-plate'); plate.setAttribute('aria-hidden','true');
   box.classList.add('usn-morph','usn-still'); box.appendChild(plate); box.appendChild(b);
   function kids(){ return [].filter.call(box.children,function(e){ return e!==b&&e!==plate; }); }
   function measure(){ var W=box.offsetWidth, H=box.offsetHeight, k=px(b,'width'); if(!W||!H||!k) return; var y=o.center&&o.center()?Math.max(0,(H-k)/2):0; box.style.setProperty('--gx',(k/W).toFixed(4)); box.style.setProperty('--gy',(k/H).toFixed(4)); box.style.setProperty('--gear-y',y+'px'); }
-  var g=brain({outside:true,pops:DRESS_POPS,label:lab(),hold:o.hold,busy:o.busy,onstate:o.onstate},{el:box,b:b,box:box,measure:measure,lock:function(on){ kids().forEach(function(e){ e.inert=on; }); }});
+  var g=brain({outside:true,pops:DRESS_POPS,label:lab(),hold:o.hold,busy:function(){ return drag||!!(o.busy&&o.busy()); },onstate:o.onstate},{el:box,b:b,box:box,measure:measure,lock:function(on){ kids().forEach(function(e){ e.inert=on; }); }});
   box.usnGear=g; g.show(); if(w.ResizeObserver) new ResizeObserver(measure).observe(box); w.addEventListener('resize',measure);
   box.addEventListener('keydown',function(e){ if(e.key==='Escape'&&g.state()==='open'&&!d.querySelector(DRESS_POPS)){ e.stopPropagation(); g.fold(); } });
+  if(o.aside) (function(){
+    var at={}, back=0;
+    function end(id){ if(id==null) at={}; else delete at[id]; if(!drag||Object.keys(at).length) return; drag=false; clearTimeout(back); back=setTimeout(g.show,180); }
+    w.addEventListener('pointerdown',function(e){ var t=e.target; if(e.button||box.contains(t)||t&&t.closest&&t.closest(DRESS_POPS)) return; at[e.pointerId]=[e.clientX,e.clientY]; },{capture:true,passive:true});
+    w.addEventListener('pointermove',function(e){ var a=at[e.pointerId]; if(!a||drag) return; if(e.pointerType==='mouse'&&!e.buttons){ delete at[e.pointerId]; return; } if(Math.hypot(e.clientX-a[0],e.clientY-a[1])>=10){ drag=true; clearTimeout(back); g.hide(); } },{capture:true,passive:true});
+    ['pointerup','pointercancel'].forEach(function(n){ w.addEventListener(n,function(e){ if(e.isTrusted||n==='pointerup') end(e.pointerId); },{capture:true,passive:true}); });
+    ['touchend','touchcancel'].forEach(function(n){ w.addEventListener(n,function(e){ if(!e.touches.length) end(); },{capture:true,passive:true}); }); w.addEventListener('blur',function(){ end(); });
+    w.addEventListener('keydown',function(e){ if(e.key==='Escape'&&g.state()==='open'&&!d.querySelector(DRESS_POPS)){ e.stopPropagation(); g.fold(); b.focus({preventScroll:true}); } },true);
+  })();
   new MutationObserver(function(){ g.label(lab()); }).observe(d.documentElement,{attributes:true,attributeFilter:['lang','data-lang']});
   requestAnimationFrame(function(){ requestAnimationFrame(function(){ measure(); box.classList.remove('usn-still'); }); });
   return g;
 };
-/* ═ 붙이는 곳 ═  홈 2×2 · 명작관과 스페셜 4×2 · 스페셜 목록 캡슐. 지도 캡슐은 아래에서 만들자마자 붙인다. ⚙ 의 자동 숨김은 그 화면의 조작 막대(hud-config.json fadeOutMs)를 그대로 따른다 */
-(function put(n){ var a=['#hdrCapsule','#uwb .uwb-box'].map(function(q){ return w.USN_GEAR.dress(d.querySelector(q)); }); if(!a[0]&&!a[1]&&n<20) setTimeout(put,150,n+1); })(d.querySelector('script[data-work],#hdrCapsule')?0:99);
+/* ═ 붙이는 곳 ═  홈 2×2 · 명작관과 스페셜 4×2 · 스페셜 목록 캡슐. 지도 캡슐은 아래에서 만들자마자 붙인다. ⚙ 의 자동 숨김은 그 화면의 조작 막대(hud-config.json fadeOutMs)를 그대로 따르고, 명작관과 스페셜에서는 숨지 않고 옅어진다 */
+(function put(n){ var a=['#hdrCapsule','#uwb .uwb-box'].map(function(q){ return w.USN_GEAR.dress(d.querySelector(q),{aside:d.documentElement.classList.contains('uwb-4x2')}); }); if(!a[0]&&!a[1]&&n<20) setTimeout(put,150,n+1); })(d.querySelector('script[data-work],#hdrCapsule')?0:99);
 })(window,document);
 
 (function(w,d){
@@ -208,7 +219,7 @@ var PAGES={
  '100-inventions-3d':{foot:'#foot',line:'#track',lg:'#filters',obst:CH+',#hint',ch:function(){ return g('INVENT100')?INVENT100.info().sel:0; },auto:1},
  'cosmic-zoom':{foot:'.ctl',line:'.rule',obst:CH+',.hint',side:'.rule,.dm',ch:function(){ var i=$('.cardx .dom i'); return i?i.textContent:0; },nopinch:1},
  'earth-time-machine-3d':{foot:'#ctl',line:'#bar',menu:'#menu',obst:CH+',#year,#pop,#cv0,#cv1,#cv2',ch:function(){ return ($('#ch')||{}).textContent; },auto:1},
- 'impact-to-humans-3d':{foot:'footer',line:'#core',obst:CH+',#card,#cover',ch:function(){ return ($('#ch')||{}).textContent; },auto:1},
+ 'impact-to-humans-3d':{ttl:'#t1',foot:'footer',line:'#core',obst:CH+',#card,#cover',ch:function(){ return ($('#ch')||{}).textContent; },auto:1},
  'naval-battles-12-3d':{foot:'footer',line:'#track',obst:CH+',#chart,#rail > *',side:'#rail button',ch:function(){ return ($('#name')||{}).textContent+($('#pn')||{}).textContent; },auto:1},
  'silkroad-trade-3d':{foot:'#bar',line:'#yr',lg:'#side,#leg',obst:CH+',#card,#side,#leg',ch:function(){ return g('SR')?SR.st.sc:0; },auto:1},
  'world-architecture-3d':{foot:'#lineup',line:'#lineup',obst:CH+',#sheet,#ctl',still:1,ch:function(){ return ($('#name')||{}).textContent; }},
@@ -277,6 +288,8 @@ btn('share',0,share); btn('lang',0,langMenu); btn('set',0,function(b){ openSet(b
 B.lang.setAttribute('aria-haspopup','listbox'); B.set.setAttribute('aria-haspopup','dialog');
 w.USN_GEAR.dress(cap,{center:function(){ return cap.classList.contains('in-top'); }});
 } else { /* 4×2 박스의 ⚙. 단어장이 USHELL.settings 를 불러 아래 설정 창을 연다 */ B.set=$('#uwb [data-u="set"]'); if(B.set) U.settings=openSet; }
+/* 머리줄에 제목이 없는 편은 여는 화면의 제목을 옮겨 적는다(언어를 바꾸면 따라간다) */
+if(P.ttl&&$('header')&&$(P.ttl)) (function(){ var s=$(P.ttl), t=el('b','usn-ttl'); function f(){ t.textContent=s.textContent; } f(); $('header').insertBefore(t,$('header').firstChild); new MutationObserver(f).observe(s,{childList:true,characterData:true,subtree:true}); })();
 
 function tap(e){ if(e) e.click(); }
 var toastT=0, ts=null; function toast(t){ if(!ts){ ts=el('div','usn-toast'); ts.setAttribute('role','status'); R.appendChild(ts); } ts.textContent=t; ts.style.top=Math.max(8,box(cap).b+10)+'px'; ts.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){ ts.classList.remove('on'); },2600); }
@@ -498,9 +511,11 @@ function place(){
     /* 명언 자막 바: 자막 글, 서명, 거리 칩, 2×2 와 겹치지 않는 첫 자리에 앉힌다 */
     var sb=$('#speechBar'), s0=sb&&box(sb); root.classList.toggle('usn-sbup',!!sb);
     /* 낮은 화면에 오른쪽 판이 있으면(폰 가로 탐험) 위로 쌓을 높이가 없다. 지도 안, 2×2 왼쪽에 폭을 맞춰 앉힌다 */
-    var sm=box(mb), nar=!!(sb&&quad&&!fs&&H<=520&&sm.r<W-60); root.classList.toggle('usn-sbside',nar);
+    var sm=box(mb), nar=!!(sb&&quad&&!fs&&H<=520&&sm.r<W-60), low=!!(sb&&!nar&&!fs&&H<=520&&W>=700); root.classList.toggle('usn-sbside',nar||low);
     if(nar){ var sl=sm.l+10, sr=rr-quad.offsetWidth-10; v('--usn-sw',sr-sl); v('--usn-sx',(sl+sr)/2); s0=box(sb); }
-    if(s0&&s0.r-s0.l>120){ var at=function(e,x,y){ var ew=e.offsetWidth, eh=e.offsetHeight, yb=H-(parseFloat(css[y])||0); return {l:rr-x-ew-4,r:rr-x+4,t:yb-eh,b:yb}; }, xr=parseFloat(css['--usn-xr'])||0, seat=[at(wm,0,'--usn-wb')].concat(nar?[]:[at(chip,xr,'--usn-xb')],quad?[at(quad,0,'--usn-qb')]:[],txt('#gvCap'));
+    /* 판이 없는 낮은 화면은 서명·2×2 왼쪽에 앉힌다(거리 칩은 카드가 떠 있는 동안 비킨다). 위로 쌓으면 위쪽 조작에 닿는다 */
+    if(low){ var lr=rr-Math.max(ww,quad?quad.offsetWidth:0)-10, ll=Math.max(12,lr-640); v('--usn-sw',lr-ll); v('--usn-sx',(ll+lr)/2); s0=box(sb); }
+    if(s0&&s0.r-s0.l>120){ var at=function(e,x,y){ var ew=e.offsetWidth, eh=e.offsetHeight, yb=H-(parseFloat(css[y])||0); return {l:rr-x-ew-4,r:rr-x+4,t:yb-eh,b:yb}; }, xr=parseFloat(css['--usn-xr'])||0, seat=[at(wm,0,'--usn-wb')].concat(nar||low?[]:[at(chip,xr,'--usn-xb')],quad?[at(quad,0,'--usn-qb')]:[],txt('#gvCap'),fs||nar||low?[]:rects('#legend').filter(function(o){ return o.t>H*.6; }));
       v('--usn-sb',hitY(s0.l,s0.r,sb.offsetHeight,fs||ft>=H?base:H-ft+8,seat)); }
     capPos(W,H,fs); return;
   }

@@ -136,7 +136,10 @@ html.uwb-see #uwb .uwb-dlg{text-shadow:0 0 3px var(--ub-bg),0 0 7px var(--ub-bg)
 #uwb .uwb-rel{display:flex;flex-wrap:wrap;gap:6px}#uwb .uwb-rel h4{width:100%;margin-bottom:0}#uwb .uwb-ag{margin-top:14px}
 #uwb dl{display:grid;grid-template-columns:auto 1fr;gap:0;margin:0;border-top:1px solid var(--ub-line)}
 #uwb dt,#uwb dd{margin:0;padding:7px 0;border-bottom:1px solid var(--ub-line);font-size:14px}#uwb dt{padding-right:16px;color:var(--ub-dim)}#uwb dd span{display:block;color:var(--ub-dim);font-size:13px}
-#uwb .uwb-now:not([hidden])+.uwb-mine{margin-top:26px;padding-top:18px;border-top:4px solid var(--ub-bg2)}
+#uwb .uwb-now:not([hidden])+.uwb-find:not([hidden]),#uwb .uwb-now:not([hidden])+.uwb-find[hidden]+.uwb-mine{margin-top:26px;padding-top:18px;border-top:4px solid var(--ub-bg2)}
+#uwb .uwb-find{display:grid;gap:8px;margin-bottom:16px}#uwb .uwb-find[hidden],#uwb .uwb-chips[hidden]{display:none}
+#uwb .uwb-find input{box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:0 12px;border:1px solid var(--ub-line);border-radius:9px;background:var(--ub-bg2);color:var(--ub-ink);font:inherit;font-size:16px;-webkit-appearance:none;appearance:none}#uwb .uwb-find input::placeholder{color:var(--ub-dim);opacity:1}#uwb .uwb-find input:focus-visible{outline:2px solid var(--ub-gold);outline-offset:1px}
+#uwb .uwb-chips{display:flex;flex-wrap:wrap;gap:6px}#uwb .uwb-cp{min-height:36px;margin:0;padding:4px 12px;border:1px solid var(--ub-line);border-radius:9px;background:none;color:var(--ub-ink);font-size:13.5px;line-height:1.3;text-align:left}#uwb .uwb-cp[aria-pressed=true]{border-color:var(--ub-gold);color:var(--ub-gold);font-weight:700}#uwb .uwb-hits{margin:0;font-size:13.5px;color:var(--ub-dim)}#uwb .uwb-hits:empty{display:none}
 #uwb .uwb-mine h3{margin:0;font-size:16px;font-weight:700}#uwb .uwb-mine .uwb-exh{margin-top:22px}#uwb .uwb-mine .uwb-exh:first-child{margin-top:0}#uwb .uwb-empty{margin:8px 0 0;color:var(--ub-dim)}
 #uwb .uwb-w{display:block;margin-top:16px;font-size:13.5px;font-weight:700;color:var(--ub-dim);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--ub-line)}
 #uwb ul{margin:4px 0 0;padding:0;list-style:none}
@@ -258,53 +261,83 @@ html.uwb-on:is([data-uwb="20000-leagues-3d"],[data-uwb="divine-comedy-3d"],[data
 html[data-uwb="chibi-battle-3d"] #comp{top:76px}
 @media(max-width:480px){html[data-uwb="chibi-battle-3d"]:not([data-usn]) header #brand{font-size:13.5px;word-break:normal;overflow:visible;text-wrap:balance}}
 
-/* ── 4×2 박스(명작관 · 스페셜) ── 칸 크기 --ub-k 만 바꾸면 폭 --ub-w · 높이 --ub-th · 박스 아래 첫 자리 --ub-y 가 따라온다. 폰은 최소 터치 크기 36px */
-html.uwb-4x2{--ub-k:40px;--ub-t:max(8px,env(safe-area-inset-top));--ub-w:calc(var(--ub-k)*4 + 8px);--ub-th:calc(var(--ub-k)*2 + 8px);--ub-y:calc(var(--ub-t) + var(--ub-th) + 8px)}
+/* ── 상단 압축(명작관 · 스페셜) ── 평소에는 제목 옆에 네모 ⚙ 한 칸만 보이고, 누르면 그 자리에서 4×2 박스로 커져 아래 줄을 밀지 않고 덮는다(규격 S11)
+   움직임·3.5초 접힘은 공용 USN_GEAR.dress(assets/shell/usn-shell.js), 자리와 크기는 여기 한 곳
+     --ub-g  ⚙ 의 보이는 크기(28~32px). 누르는 자리는 사방 8px 넓어 44px 이상     --ub-k  펼친 박스의 칸(폰 36px)
+     --ub-y  제목 줄 바로 아래 = 필터 줄이 시작하는 자리                            --ub-w · --ub-r  제목이 비워 둘 폭(⚙ 몫)
+     --ub-pw · --ub-ph · --ub-py  펼친 박스의 폭 · 높이 · 바로 아래(언어·설정 창이 서는 자리) */
+html.uwb-4x2{--ub-k:40px;--ub-g:30px;--ub-t:max(8px,env(safe-area-inset-top));--ub-w:var(--ub-g);--ub-th:var(--ub-g);--ub-y:calc(var(--ub-t) + var(--ub-g) + 8px);--ub-pw:calc(var(--ub-k)*4 + 8px);--ub-ph:calc(var(--ub-k)*2 + 12px);--ub-py:calc(var(--ub-t) + var(--ub-ph) + 8px)}
 @media(max-width:480px),(max-height:520px){html.uwb-4x2{--ub-k:36px}}
-@media(max-height:520px) and (orientation:landscape){html.uwb-4x2{--ub-t:max(4px,env(safe-area-inset-top));--ub-th:calc(var(--ub-k)*2 + 8px)}}
-html.uwb-4x2 #uwb .uwb-box{top:var(--ub-t);width:var(--ub-w);height:var(--ub-th);display:grid;grid-template:repeat(2,var(--ub-k))/repeat(4,var(--ub-k));padding:3px;border:1px solid rgba(244,201,93,.34);border-radius:14px;background:rgba(8,20,44,.74);color:#f6ead0}
+html.uwb-4x2 #uwb .uwb-box{top:var(--ub-t);width:var(--ub-pw);height:var(--ub-ph);display:grid;grid-template:repeat(2,var(--ub-k))/repeat(4,var(--ub-k));padding:5px 3px;border:1px solid rgba(244,201,93,.34);border-radius:14px;background:rgba(8,20,44,.74);color:#f6ead0}
+html.uwb-4x2 #uwb .usn-morph{--gear-k:calc(var(--ub-g) - 2px);--gear-i:17px;--gear-line:rgba(244,201,93,.4)}
+html.uwb-4x2 #uwb .usn-morph.is-open{--gear-bg:rgba(8,20,44,.985)}
+html.uwb-4x2 #uwb .usn-morph.is-hidden>.usn-gear-b{opacity:0!important;pointer-events:none!important}
+@media(hover:hover){html.uwb-4x2 #uwb .usn-gear-b:hover{color:#f4c95d!important}}
+/* 화면을 보는 동안(5초 뒤)에도 ⚙ 는 남고 조금 옅어진다. 그때도 한 번에 열린다 */
+html.uwb-4x2.unh-idle #uwb .uwb-box.uwb-box{opacity:1!important}
+html.uwb-4x2.unh-idle #uwb .usn-morph:not(.is-open,.is-hidden)>.usn-gear-b:not(:focus-visible){opacity:.62!important}
+html.uwb-4x2:is(.unh-idle,.unh-waking,.usn-hide) #uwb .usn-morph:not(.is-open,.is-hidden)>.usn-gear-b.usn-gear-b.usn-gear-b{pointer-events:auto!important}
 html.uwb-4x2 #uwb .uwb-tools{display:contents}
 html.uwb-4x2 #uwb .uwb-box button{display:grid;width:100%;height:100%;padding:0;border-radius:10px}
 html.uwb-4x2 #uwb .uwb-lang::after{display:none}
 html.uwb-4x2 #uwb .uwb-box :is([aria-expanded=true],.uwb-tool[aria-pressed=true]){background:rgba(244,201,93,.2);color:#f4c95d}
 @media(hover:hover){html.uwb-4x2 #uwb .uwb-box button:hover{background:rgba(244,201,93,.14);color:#f4c95d}}
-html.uwb-4x2 #uwb .uwb-pop{top:var(--ub-y);max-height:calc(100dvh - var(--ub-y) - 10px)}
-@media(max-height:520px) and (orientation:landscape){html.uwb-4x2 #uwb .uwb-pop{top:4px;right:var(--ub-r);max-height:calc(100dvh - 8px)}}
+html.uwb-4x2 #uwb .uwb-pop{top:var(--ub-py);max-height:calc(100dvh - var(--ub-py) - 10px)}
+@media(max-height:520px) and (orientation:landscape){html.uwb-4x2 #uwb .uwb-pop{top:4px;right:calc(max(10px,env(safe-area-inset-right)) + var(--ub-pw) + 8px);max-height:calc(100dvh - 8px)}}
 /* 90도 돌린 가로 화면(html.ux-land, usannote-hud.js 의 land): 박스와 창도 함께 돌린다. 여기서 100vh 는 가로 폭, 100vw 는 높이다 */
-html.uwb-4x2.ux-land{--ub-k:36px;--ub-t:4px;--ub-r:calc(max(10px,env(safe-area-inset-bottom)) + var(--ub-w) + 12px)}
+html.uwb-4x2.ux-land{--ub-k:36px;--ub-t:8px;--ub-r:calc(max(10px,env(safe-area-inset-bottom)) + var(--ub-w) + 12px)}
 html.uwb-4x2.ux-land #uwb{position:fixed;z-index:45;left:100vw;top:0;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0;pointer-events:none}
 html.uwb-4x2.ux-land #uwb>*{pointer-events:auto}
 html.uwb-4x2.ux-land #uwb .uwb-box{right:max(10px,env(safe-area-inset-bottom))}
-html.uwb-4x2.ux-land #uwb .uwb-pop{top:4px;right:var(--ub-r);max-height:calc(100vw - 8px)}
+html.uwb-4x2.ux-land #uwb .uwb-pop{top:4px;right:calc(max(10px,env(safe-area-inset-bottom)) + var(--ub-pw) + 8px);max-height:calc(100vw - 8px)}
 /* 단어장 창의 판은 이미 돌아간 #uwb 안에 있으므로 다시 돌리지 않는다. 창이 열려 있으면 다른 단추보다 위 */
 html.uwb-4x2.ux-land #uwb>.uwb-lay{left:0;top:0;width:100%;height:100%;transform:none;pointer-events:none}html.uwb-4x2.ux-land:has(#uwb .uwb-dlg[open]) #uwb{z-index:9600}
-/* 조작이 없으면(기본 5초) 언어·설정 창을 연 동안만 빼고 박스 전체가 숨는다. 되살린 그 탭이 단추까지 누르지는 않게 한다 */
-html.uwb-4x2.unh-idle #uwb .uwb-box:not(:has([aria-expanded=true])){opacity:0;pointer-events:none;transition:opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1))}
-html.uwb-4x2.unh-waking #uwb .uwb-box{pointer-events:none}
-/* 박스 아래로 비켜 서는 것들 */
+/* ── 1줄: 제목 ── ⚙ 와 가운데를 맞춘다. 넓은 화면은 제목이 커서 --ub-t 를 16px 로 내려 맞춘다 */
+@media(min-width:600px) and (min-height:521px){html.uwb-4x2{--ub-t:max(16px,env(safe-area-inset-top))}
+ html.uwb-4x2:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"],[data-uwb="silkroad-trade-3d"])>body>header{top:calc(var(--ub-t) - 1px)}
+ html.uwb-4x2[data-uwb="100-inventions-3d"] #head{top:calc(var(--ub-t) - 5px)}html.uwb-4x2[data-uwb="earth-time-machine-3d"] #brand{top:calc(var(--ub-t) - 1px)}
+ html.uwb-4x2[data-uwb="world-architecture-3d"] #head{top:var(--ub-t);min-height:var(--ub-g)}html.uwb-4x2[data-uwb="cosmic-zoom"] .brand{top:calc(var(--ub-t) + 4px)}}
+@media(max-width:599px),(max-height:520px){
+ html.uwb-4x2:is([data-uwb="100-inventions-3d"],[data-uwb="world-architecture-3d"]) #head,html.uwb-4x2:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"],[data-uwb="silkroad-trade-3d"])>body>header,html.uwb-4x2[data-uwb="earth-time-machine-3d"] #brand{top:var(--ub-t);min-height:var(--ub-g);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+ html.uwb-4x2[data-uwb="cosmic-zoom"] .brand{top:var(--ub-t);min-height:var(--ub-g);align-items:center}html.uwb-4x2[data-uwb="cosmic-zoom"] .num{top:var(--ub-y)}}
+@media(max-width:599px) and (orientation:portrait){html.uwb-4x2:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"])>body>header{right:var(--ub-r)!important}html.uwb-4x2[data-uwb="earth-time-machine-3d"] body:not(.clean) #brand{display:flex}}
+/* 스페셜 3편: 폰 세로에서 비워 두었던 제목을 뒤로 가기 옆에 보인다 */
+@media(max-width:760px){html.uwb-4x2:is([data-uwb="20000-leagues-3d"],[data-uwb="divine-comedy-3d"],[data-uwb="journey-to-the-west-3d"])>body>header{padding-top:calc(var(--ub-t) + var(--ub-g)/2 - 22px);padding-bottom:4px;justify-content:flex-start}
+ html.uwb-4x2:is([data-uwb="20000-leagues-3d"],[data-uwb="divine-comedy-3d"],[data-uwb="journey-to-the-west-3d"]) #usnBack{margin:0 0 0 -10px}html.uwb-4x2:is([data-uwb="20000-leagues-3d"],[data-uwb="divine-comedy-3d"],[data-uwb="journey-to-the-west-3d"]) #name{position:static;flex:1;width:auto;height:auto;clip-path:none;font-size:15px;line-height:1.3}
+ html.uwb-4x2:lang(en)[data-uwb="20000-leagues-3d"] #name{font-size:min(14px,3.65vw)}}
+@media(max-height:520px){html.uwb-4x2:is([data-uwb="20000-leagues-3d"],[data-uwb="divine-comedy-3d"],[data-uwb="journey-to-the-west-3d"])>body>header{padding-top:calc(var(--ub-t) + var(--ub-g)/2 - 22px)}}
+@media(orientation:portrait){html.uwb-4x2[data-uwb="chibi-battle-3d"] header{height:calc(var(--ub-t)*2 + var(--ub-g))}html.uwb-4x2[data-uwb="chibi-battle-3d"] #mode{top:calc(var(--ub-y) - 6px)}}
+html.uwb-4x2 .usn-ttl{flex:1;min-width:0;overflow:hidden;font-family:var(--serif,inherit);font-size:17px;font-weight:600;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}html.uwb-4x2[data-uwb="impact-to-humans-3d"] header{padding-top:var(--ub-t);min-height:calc(var(--ub-t) + var(--ub-g));justify-content:flex-start!important}
+
+/* ── 2줄부터: 필터 · 분류 · 계기판은 제목 줄 바로 아래(--ub-y)에 붙는다 ── */
 @media(max-width:899px) and (max-aspect-ratio:115/100){html.uwb-4x2[data-uwb="100-inventions-3d"] #filters{top:var(--ub-y)}}
+@media(min-width:900px){html.uwb-4x2[data-uwb="100-inventions-3d"] #head{width:max-content;max-width:calc(100vw - var(--ub-r) - 36px)}html.uwb-4x2[data-uwb="100-inventions-3d"] #head :is(h1,p){max-width:none;text-wrap:nowrap}html.uwb-4x2[data-uwb="100-inventions-3d"] #filters{top:calc(var(--ub-t) + 88px)}}
+@media(min-width:900px) and (max-height:860px){html.uwb-4x2[data-uwb="100-inventions-3d"] #filters{top:calc(var(--ub-t) + 68px)}}
+@media(min-width:900px) and (max-height:620px){html.uwb-4x2[data-uwb="100-inventions-3d"] #filters{top:calc(var(--ub-y) + 4px)}}
 /* 가로로 누운 폰: 설명 창 자리표시를 실제 창 폭에 맞춰 지구본이 오른쪽 끝으로 밀리지 않게 한다 */
 @media(max-height:520px) and (orientation:landscape){html.uwb-4x2[data-uwb="100-inventions-3d"] #mu-dock{width:min(400px,47vw)}}
-html.uwb-4x2[data-uwb="cosmic-zoom"] .rule{top:max(15vh,calc(var(--ub-y) + 20px))}
-@media(max-height:520px) and (min-aspect-ratio:115/100){html.uwb-4x2[data-uwb="cosmic-zoom"] .rule{top:calc(var(--ub-y) + 12px)}}
-@media(orientation:landscape){html.uwb-4x2:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"]) #inst{top:var(--ub-y)}}
-@media(max-width:480px) and (orientation:portrait){html.uwb-4x2[data-uwb="human-migration-3d"]>body>header{right:var(--ub-r)!important}html.uwb-4x2[data-uwb="human-migration-3d"] #gen{max-width:calc(100vw - var(--ub-w) - 106px)}html.uwb-4x2[data-uwb="lost-cities-10-3d"] #inst{width:calc(100vw - var(--ub-w) - 34px)}}
+html.uwb-4x2[data-uwb="cosmic-zoom"] .rule{top:max(15vh,calc(var(--ub-y) + 20px))}@media(orientation:portrait),(max-height:520px){html.uwb-4x2[data-uwb="cosmic-zoom"] .rule{top:calc(var(--ub-y) + 20px)}}
+html.uwb-4x2:is([data-uwb="earth-at-night-3d"],[data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="mass-extinctions-3d"],[data-uwb="lost-cities-10-3d"]) #inst{top:var(--ub-y)}
+@media(max-width:480px) and (orientation:portrait){html.uwb-4x2[data-uwb="human-migration-3d"] #gen{max-width:calc(100vw - 106px)}html.uwb-4x2[data-uwb="lost-cities-10-3d"] #inst{width:calc(100vw - 34px)}}
 html.uwb-4x2[data-usn][data-uwb="earth-time-machine-3d"] :is(#top,#menu){display:none!important}
 @media(max-aspect-ratio:1/1){html.uwb-4x2[data-uwb="earth-time-machine-3d"] #view{top:var(--ub-y)}}
 html.uwb-4x2[data-uwb="silkroad-trade-3d"] #side{top:var(--ub-y)}
 html.uwb-4x2[data-uwb="world-architecture-3d"] #ctl{top:var(--ub-y)}@media(min-width:1000px){html.uwb-4x2[data-uwb="world-architecture-3d"] #ctl{max-height:calc(100vh - var(--ub-y) - 150px)}}
+html.uwb-4x2[data-uwb="world-architecture-3d"] .mu-arch{top:var(--ub-y)}
 html.uwb-4x2[data-uwb="chibi-battle-3d"] #comp{top:var(--ub-y)}
-@media(max-width:760px){html.uwb-4x2[data-uwb="divine-comedy-3d"] #gauge{top:calc(var(--ub-y) + 10px)}}
-@media(min-width:1101px) and (min-height:641px){html.uwb-4x2[data-uwb="naval-battles-12-3d"] #rail{top:var(--ub-y)}}
-@media(max-width:1100px),(max-height:640px){html.uwb-4x2[data-uwb="naval-battles-12-3d"] #comp{top:var(--ub-y)}}
-/* 해전 좁은 세로 화면: 제목 한 줄, 단추 한 줄로 나눠 박스와 같은 높이에 맞춘다 */
+@media(max-width:760px){html.uwb-4x2[data-uwb="divine-comedy-3d"] #gauge{top:calc(var(--ub-y) + 6px)}}
+/* 해전: 머리 막대(60px) 바로 아래 */
+@media(min-width:1101px) and (min-height:641px){html.uwb-4x2[data-uwb="naval-battles-12-3d"] #rail{top:60px}}
+@media(max-width:1100px),(max-height:640px){html.uwb-4x2[data-uwb="naval-battles-12-3d"] #comp{top:max(var(--ub-y),60px)}}
+/* 해전 좁은 세로 화면: 제목과 단추 셋이 한 줄, 그 바로 아래 해전 고르기. 영어와 380px 미만은 단추가 둘째 줄로 내려간다(--nv-h 머리 막대 높이) */
 @media(max-width:560px) and (orientation:portrait){
- html.uwb-4x2[data-uwb="naval-battles-12-3d"] body header{height:var(--ub-y);flex-wrap:wrap;align-content:center;gap:5px 6px;padding-left:10px;padding-right:calc(var(--ub-r) - 6px)}
- html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #brand{flex:1 0 100%}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #brand b{font-size:15.5px!important;line-height:1.3;white-space:nowrap}
+ html.uwb-4x2[data-uwb="naval-battles-12-3d"]{--nv-h:var(--ub-y)}html.uwb-4x2[data-uwb="naval-battles-12-3d"]:lang(en){--nv-h:calc(var(--ub-y) + 36px)}
+ html.uwb-4x2[data-uwb="naval-battles-12-3d"] body header{height:var(--nv-h);flex-wrap:wrap;align-content:flex-start;gap:6px;padding:calc(var(--ub-t) - 2px) calc(var(--ub-r) - 4px) 0 10px}
+ html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #brand{flex:1 0 auto;min-height:34px;display:flex;align-items:center}html.uwb-4x2[data-uwb="naval-battles-12-3d"]:lang(en) body #brand{flex:1 0 100%}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #brand b{font-size:15.5px!important;line-height:1.3;white-space:nowrap}
  html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #mode button{padding:0 6px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #tbtn{padding:0 8px}
- html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] :is(#mode,#tbtn){font-size:11.5px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] #mode button{padding:0 4px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] #tbtn{padding:0 5px}
- html.uwb-4x2[data-uwb="naval-battles-12-3d"] :is(#pick,#comp){top:calc(var(--ub-y) + 8px)}html.uwb-4x2[data-uwb="naval-battles-12-3d"] :is(#rail,#reset){top:calc(var(--ub-y) + 58px)}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #reset{bottom:auto}}
-@media(max-width:379px) and (orientation:portrait){html.uwb-4x2[data-uwb="naval-battles-12-3d"] body header{gap:5px 4px;padding-left:6px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] #brand b{font-size:13.5px!important}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] :is(#mode,#tbtn){font-size:11px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] #mode button{padding:0 3px}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] #tbtn{padding:0 4px}}
+ html.uwb-4x2[data-uwb="naval-battles-12-3d"] body[data-l=en] :is(#mode,#tbtn){font-size:11.5px}
+ html.uwb-4x2[data-uwb="naval-battles-12-3d"] :is(#pick,#comp){top:calc(var(--nv-h) + 6px)}html.uwb-4x2[data-uwb="naval-battles-12-3d"] :is(#rail,#reset){top:calc(var(--nv-h) + 56px)}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #reset{bottom:auto}}
+@media(max-width:379px) and (orientation:portrait){html.uwb-4x2[data-uwb="naval-battles-12-3d"]{--nv-h:calc(var(--ub-y) + 36px)}html.uwb-4x2[data-uwb="naval-battles-12-3d"] body #brand{flex:1 0 100%}}
 
 /* 페이지마다 따로 있던 소리 단추는 캡슐 하나로 모은다 */
 html.uwb :is(#snd,#sound,#voice){display:none!important}
@@ -336,4 +369,4 @@ html.uwb-light[data-uwb=specials]{--wall:#fbf7ee;--ink:#14243a;--soft:#4c5b70;--
  #uwbPrint .uwb-yr{font-weight:600;break-after:avoid}#uwbPrint .uwb-meta{color:#444}#uwbPrint .uwb-meta span+span::before{content:" · "}
  #uwbPrint .uwb-lb b{display:block;font-size:9pt}#uwbPrint .uwb-u{font-size:8pt;color:#1f4e9e;overflow-wrap:anywhere}#uwbPrint .uwb-site{margin-top:5mm;color:#444;font-size:9pt}
 }
-@media(prefers-reduced-motion:reduce){#uwb :not(.usn-gear-b,.usn-gear-plate,.usn-morph>*,.uwb-tools>*){transition:none!important}}
+@media(prefers-reduced-motion:reduce){#uwb :not(.usn-gear-b,.usn-gear-plate,.usn-morph>*,.uwb-tools>*){transition:none!important}html.uwb-4x2 #uwb .uwb-box.usn-morph>*,html.uwb-4x2 #uwb .uwb-box.usn-morph .uwb-tools>*{transition:none!important}}

@@ -35,7 +35,7 @@
      · 재생/일시정지·스크럽·1×/2× 배속·클린 토글 리로드(?clean=1&t=..) 모두 엔진 시계 window.__U3D.time 과 동기 */
   var audioSrc = (typeof P.audio === 'string' && P.audio) ? P.audio : null;
   var audio = null, sndBtn = D.getElementById('u3dSound'), sndHint = D.getElementById('u3dSoundHint');
-  var soundOn = true, audioBlocked = false, audioDead = false, lastPlayTry = 0, loadTry = 0;
+  var soundOn = true, audioBlocked = false, audioDead = false, audioFail = false, lastPlayTry = 0, loadTry = 0;
   /* ── 한국어 나레이션 슬롯 (narration.js 의 window.USAN_NARRATION[페이지 이름]) ──
      · 실제 mp3 가 있는 편에만 🔊 버튼이 보인다. 자리표시(0바이트) 파일이면 숨긴 채 두고 내려받지도 않는다
      · 기본 OFF. 켜기 전에는 파일을 내려받지 않는다. 켜면 엔진 시계에 맞춰 그 자리부터 나온다 */
@@ -49,10 +49,10 @@
     }
   }
   var NT = {
-    ko: ['한국어 나레이션 켜기', '한국어 나레이션 끄기'], en: ['Turn on Korean narration', 'Turn off Korean narration'], ja: ['韓国語ナレーションをオン', '韓国語ナレーションをオフ'],
-    'zh-tw': ['開啟韓語旁白', '關閉韓語旁白'], 'zh-cn': ['开启韩语旁白', '关闭韩语旁白']
+    ko: ['한국어 나레이션 켜기', '한국어 나레이션 끄기', '음성을 불러오지 못했습니다. 자막으로 이어지며, 누르면 다시 시도합니다'], en: ['Turn on Korean narration', 'Turn off Korean narration', 'Narration could not be loaded. Captions continue; press to try again'], ja: ['韓国語ナレーションをオン', '韓国語ナレーションをオフ', '音声を読み込めませんでした。字幕で続きます。押すと再試行します'],
+    'zh-tw': ['開啟韓語旁白', '關閉韓語旁白', '無法載入語音，將以字幕繼續；點一下可重試'], 'zh-cn': ['开启韩语旁白', '关闭韩语旁白', '无法加载语音，将以字幕继续；点一下可重试']
   };
-  function narrLabel() { var t = NT[(D.documentElement.lang || 'ko').toLowerCase()] || NT.ko; return soundOn ? t[1] : t[0]; }
+  function narrLabel() { var t = NT[(D.documentElement.lang || 'ko').toLowerCase()] || NT.ko; return audioFail ? t[2] : soundOn ? t[1] : t[0]; }
   if (NARR && !sndBtn) {
     sndBtn = D.createElement('button');
     sndBtn.type = 'button'; sndBtn.id = 'u3dSound'; sndBtn.className = 'u3d-btn u3d-sound';
@@ -78,11 +78,11 @@
     var need = !!(audio && soundOn && audioBlocked && !audioDead);
     if (ui) { if (need) ui.classList.add('u3d-need-sound'); else ui.classList.remove('u3d-need-sound'); }
     if (!sndBtn) return;
-    sndBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    sndBtn.setAttribute('aria-pressed', soundOn && !audioFail ? 'true' : 'false');
     sndBtn.setAttribute('data-blocked', need ? '1' : '0');
     var label = !soundOn ? '소리 켜기' : (need ? '소리 켜기 (탭하면 소리가 켜집니다)' : '소리 끄기');
     if (NARR) { label = narrLabel(); }
-    sndBtn.hidden = audioDead; sndBtn.style.display = audioDead ? 'none' : ''; /* .u3d-btn 의 display 가 hidden 을 이기므로 같이 적는다 */
+    sndBtn.hidden = audioDead && !audioFail; sndBtn.style.display = audioDead && !audioFail ? 'none' : ''; /* .u3d-btn 의 display 가 hidden 을 이기므로 같이 적는다 */
     sndBtn.setAttribute('aria-label', label);
     sndBtn.title = label;
   }
@@ -96,7 +96,7 @@
       if (forcePlay !== false && soundOn && !audioBlocked) {
         var pr = audio.play();
         if (pr && typeof pr.catch === 'function') pr.catch(function (err) {
-          if (err && err.name === 'AbortError') return;
+          if (err && (err.name === 'AbortError' || err.name === 'NotSupportedError')) return;   /* 못 받은 것은 error 처리기가 맡는다. 막힘(NotAllowedError)과 섞지 않는다 */
           audioBlocked = true; paintSound();
         });
       }
@@ -348,6 +348,11 @@
     });
     if (sndBtn) sndBtn.addEventListener('click', function (e) {
       e.stopPropagation();
+      if (audio && audioFail) {                    /* 다시 시도: 누른 순간이 사용자 조작이므로 받는 대로 바로 이어진다 */
+        audioFail = audioDead = audioBlocked = false; loadTry = 0; soundOn = true; paintSound(); audio.load();
+        var g = hook(); if (g && g.playing) syncAudioTo(+g.time || 0, true);
+        return;
+      }
       if (!audio || audioDead) return;
       var h = hook(), t = h ? +h.time || 0 : 0;
       if (!soundOn) {
@@ -367,17 +372,26 @@
       var h = hook(), t = h ? +h.time || 0 : 0;
       if (h && !audioOver(t) && Math.abs((+audio.currentTime || 0) - t) > 0.25) { try { audio.currentTime = t; } catch (e) {} }
     });
-    /* 받다가 끊기면 두 번까지 다시 받고, 그래도 안 되면 소리 버튼을 거둔다 */
+    /* 받다가 끊기거나 처음부터 못 받으면 두 번까지 다시 받는다. 그래도 안 되면 영상과 자막만 이어 가고, 소리 단추를 '다시 시도'로 바꾼다 */
     audio.addEventListener('error', function () {
-      if (audio.error && audio.error.code === 2 && loadTry < 2) { loadTry++; setTimeout(function () { audio.load(); }, 1500 * loadTry); return; }
-      audioDead = true; audioBlocked = false; paintSound();
+      if (audio.error && (audio.error.code === 2 || audio.error.code === 4) && loadTry < 2) {
+        loadTry++;
+        setTimeout(function () { audio.load(); var h = hook(); if (h && h.playing && soundOn && !audioBlocked) syncAudioTo(+h.time || 0, true); }, 1500 * loadTry);
+        return;
+      }
+      audioDead = true; audioBlocked = false; audioFail = !!NARR; paintSound();
     });
     if (narrWait) {
       audioDead = true;
-      fetch(NARR, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
-        var n = r.headers.get('content-length');
-        if (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') && (n === null || +n >= 200)) { audioDead = false; paintSound(); }
-      }).catch(function () {});
+      var look = function (left) {
+        fetch(NARR, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+          var n = r.headers.get('content-length');
+          if (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') && (n === null || +n >= 200)) { audioDead = false; paintSound(); }
+        }).catch(function () {                       /* 파일이 없는 것과 연결이 끊긴 것은 다르다. 끊긴 것이면 다시 본다 */
+          if (left > 0) setTimeout(function () { look(left - 1); }, 2500); else W.addEventListener('online', function () { look(1); }, { once: true });
+        });
+      };
+      look(2);
     }
   } else if (sndBtn) {
     sndBtn.hidden = true;

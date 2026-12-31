@@ -54,6 +54,7 @@
   setTimeout(function(){document.documentElement.classList.remove('i18n-wait');},2500);
 }catch(e){}})();
 </script>
+<script>/* 부드러운 스크롤: 동작 줄이기를 켠 기기에서는 바로 옮긴다 */window.usanSmooth=function(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';}catch(e){return 'auto';}};</script>
 <style>
 /* ── 🎨 4색 테마 (화이트·다크·핑크·민트) — WCAG AA 대비 ── */
 :root, html[data-theme="light"]{
@@ -4228,7 +4229,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=10">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=12">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.2">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [멍 때리기 배경화면 | 단어장 / 언어 | 설정]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
@@ -4681,7 +4682,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
               <div class="res-row is-ready">
                 <span class="res-k">PDF</span>
                 <span class="res-t" data-rui="pdfTimeline">한국사 한 장 연표 (A3) · 인쇄용</span>
-                <a class="res-go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener" data-rui="view">보기 →</a>
+                <a class="res-go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener noreferrer" data-rui="view">보기 →</a>
               </div>
             </div>
             <div class="d-tags"><span class="tag live">인터랙티브</span><span class="tag live">인쇄용 PDF</span></div>
@@ -5055,7 +5056,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
                 <div class="res-row is-ready">
                   <span class="res-k">PDF</span>
                   <span class="res-t" data-rui="pdfTimeline">한국사 한 장 연표 (A3) · 인쇄용</span>
-                  <a class="res-go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener" data-rui="view">보기 →</a>
+                  <a class="res-go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener noreferrer" data-rui="view">보기 →</a>
                 </div>
               </div>
               <div class="d-tags"><span class="tag live">인터랙티브</span><span class="tag live">인쇄용 PDF</span></div>
@@ -5593,6 +5594,11 @@ html footer#astraFooter .ft-links.ft-legal .ft-link::after{inset:-3px 0 -17px}
 @media (max-width:480px){html footer#astraFooter .ft-id{flex:1 1 0;min-width:0}html footer#astraFooter .ft-tag{white-space:normal;text-wrap:balance}html footer#astraFooter .ft-check{flex:none}}
 .gnav>.subtab{position:relative}.gnav>.subtab::before{inset:0 -4px}
 </style>
+<!-- 🔍 밝은 테마의 작은 골드 글자: 분류 색은 그대로 두고 글자만 어둡게 섞어 대비 4.5:1 을 넘긴다(단추 바탕·띠·테두리는 바꾸지 않는다) -->
+<style id="usan-contrast-css">
+html:not([data-theme="dark"]){--gold-ink:color-mix(in srgb,var(--cat-museum) 77%,#000)}
+html:not([data-theme="dark"]) nav.gnav.subtabs > .subtab[data-sub="museum"]:is(.subtab.subtab.subtab,:hover),html:not([data-theme="dark"]) #mw3 :is(.mw3-eb,h2 sup),html:not([data-theme="dark"]) .plainbar .eyebrow{color:var(--gold-ink)}
+</style>
 <!-- 📴 오프라인 상태 배지: 연결이 끊긴 동안만 왼쪽 아래에 뜬다 (5개국어 · 누르는 것이 없고 화면을 가리지 않는다) -->
 <style id="usan-net-css">
 .net-badge{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 10px));z-index:44;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 92px);padding:8px 13px;border:1px solid rgba(242,201,94,.6);border-radius:999px;background:#0E1B2B;color:#FBF7EE;font-size:13px;font-weight:700;line-height:1.35;pointer-events:none}
@@ -6014,8 +6020,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       </div>
       <div class="mp-frame" id="mpFrame">
         <iframe class="pv3-frame" id="mpPvFrame" title="" hidden allow="autoplay; fullscreen" tabindex="-1"></iframe>
-        <img id="mpImg" class="mp-im mp-im-a" alt="" decoding="async">
-        <img id="mpImgB" class="mp-im mp-im-b" alt="" aria-hidden="true" decoding="async">
+        <img id="mpImg" class="mp-im mp-im-a" width="1280" height="720" alt="" decoding="async">
+        <img id="mpImgB" class="mp-im mp-im-b" width="1280" height="720" alt="" aria-hidden="true" decoding="async">
         <video class="mp-vid" id="mpVideo" muted autoplay loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
         <span class="mp-load" id="mpLoad" aria-hidden="true"><i></i></span>
         <div class="pv3-load" id="mpPvLoad" aria-hidden="true"><i></i><span id="mpPvLoadTxt">3D 지구본을 불러오는 중…</span></div>
@@ -6050,7 +6056,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
         <video class="vm-vid" id="vmVideo" muted loop playsinline preload="none" disablepictureinpicture></video>
         <button type="button" class="vm-play" id="vmPlayBtn" aria-label="재생" title="재생"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 5.6v12.8L17.7 12z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button>
         <div class="vm-lite" id="vmLite" hidden>
-          <img id="vmLiteImg" alt="" decoding="async">
+          <img id="vmLiteImg" width="480" height="360" alt="" decoding="async">
           <span class="vm-lite-src" id="vmLiteSrc">YouTube</span>
           <button type="button" class="vm-lite-play" id="vmLitePlay" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 5.6v12.8L17.7 12z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button>
         </div>
@@ -6768,11 +6774,11 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     tourTick = requestAnimationFrame(function(){ tourTick = 0; tourLayout(); });
   }
   function tourScrollTo(step){
-    if (step === 1 || step === 0){ try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){ window.scrollTo(0, 0); } return; }
+    if (step === 1 || step === 0){ try { window.scrollTo({ top: 0, behavior:usanSmooth() }); } catch(e){ window.scrollTo(0, 0); } return; }
     var els = tourTargets(step);
     if (!els.length) return;
     var el = els[els.length - 1];
-    try { el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' }); } catch(e){ try { el.scrollIntoView(); } catch(_){} }
+    try { el.scrollIntoView({ block: 'center', inline: 'nearest', behavior:usanSmooth() }); } catch(e){ try { el.scrollIntoView(); } catch(_){} }
   }
   function tourShow(step){
     tourIdx = Math.max(0, Math.min(2, step));
@@ -6942,10 +6948,10 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (active && active.scrollIntoView) active.scrollIntoView({inline:'center', block:'nearest'});
   }
   tabs.forEach(function(t){
-    t.addEventListener('click', function(){ activate(t.dataset.panel, true); window.scrollTo({top:0, behavior:'smooth'}); });
+    t.addEventListener('click', function(){ activate(t.dataset.panel, true); window.scrollTo({top:0, behavior:usanSmooth()}); });
   });
   subtabs.forEach(function(t){
-    t.addEventListener('click', function(){ activateSub(t.dataset.sub, true); window.scrollTo({top:0, behavior:'smooth'}); });
+    t.addEventListener('click', function(){ activateSub(t.dataset.sub, true); window.scrollTo({top:0, behavior:usanSmooth()}); });
   });
   /* 전체 탭 맨 아래 [3D 명작관 전체보기 →]: 3D 명작관 탭을 누른 것과 같다(새 탭으로 열기는 주소 #history/museum 그대로) */
   var mwAll = document.getElementById('mw3All');
@@ -6959,7 +6965,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (!a) return;
     e.preventDefault();
     activate(a.dataset.goto, true);
-    window.scrollTo({top:0, behavior:'smooth'});
+    window.scrollTo({top:0, behavior:usanSmooth()});
   });
   function applyHash(){
     var raw = (location.hash || '').replace(/^#/, '');
@@ -7042,11 +7048,11 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
         var v = detail.querySelector('video');
         if (v){
           if (v.paused){ try { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } catch(e){} }
-          try { v.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){}
+          try { v.scrollIntoView({behavior:usanSmooth(), block:'nearest'}); } catch(e){}
           return;
         }
         var first = detail.querySelector('.lec .llink.play');
-        if (first){ first.click(); try { first.scrollIntoView({behavior:'smooth', block:'nearest'}); } catch(e){} }
+        if (first){ first.click(); try { first.scrollIntoView({behavior:usanSmooth(), block:'nearest'}); } catch(e){} }
       });
     }
   });
@@ -8709,7 +8715,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (guideOkBtn) guideOkBtn.addEventListener('click', closeGuide);
     if (guideMoreBtn) guideMoreBtn.addEventListener('click', function(){
       guideSetDeep(!guideDeepOpen);
-      if (guideDeepOpen) setTimeout(function(){ try { guideDeepEl.scrollIntoView({ block:'nearest', behavior:'smooth' }); } catch(e){} }, 30);
+      if (guideDeepOpen) setTimeout(function(){ try { guideDeepEl.scrollIntoView({ block:'nearest', behavior:usanSmooth() }); } catch(e){} }, 30);
     });
     guideModal.addEventListener('click', function(e){ if (e.target === guideModal) closeGuide(); });
     document.addEventListener('keydown', function(e){
@@ -9309,7 +9315,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var reportBtn = document.getElementById('reportBtn');
   if (reportBtn) reportBtn.addEventListener('click', function(){
     var url = window.USANNOTE_REPORT_URL;
-    if (url){ try { window.open(url, '_blank', 'noopener'); } catch(e){ location.href = url; } return; }
+    if (url){ try { window.open(url, '_blank', 'noopener,noreferrer'); } catch(e){ location.href = url; } return; }
     showSiteToast(UI[curLang()].reportSoon);
   });
 })();
@@ -11046,8 +11052,9 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
-<script src="assets/usannote-wordbook.js?v=9" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=2.7" defer></script>
+<script src="assets/usannote-wordbook.js?v=10" data-work="home" defer></script>
+<script src="assets/shell/usn-shell.js?v=2.9" defer></script>
+<script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.2" defer></script>
 </body>
 </html>

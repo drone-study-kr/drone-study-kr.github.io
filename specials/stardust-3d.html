@@ -30,8 +30,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .ux-land{--t:env(safe-area-inset-right,0px);--l:env(safe-area-inset-top,0px);--r:env(safe-area-inset-bottom,0px);--b:env(safe-area-inset-left,0px)}
 .ux-land #app{inset:auto;left:100vw;top:0;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}
 .ux-land :is(.usn-wm,.usn-chips){margin-right:env(safe-area-inset-bottom,0px)}
-/* 머리줄: 오른쪽은 공용 4×2 박스 자리 */
-header{display:flex;align-items:center;gap:8px;min-height:var(--ub-y,60px);padding:max(6px,var(--t)) calc(var(--ub-r,12px) + 2px) 6px calc(6px + var(--l));z-index:5}
+/* 머리줄: 오른쪽은 공용 네모 ⚙ 한 칸 자리 */
+header{display:flex;align-items:center;gap:8px;height:calc(var(--ub-y,60px) + 2px);padding:calc(var(--ub-t,8px) - 7px) calc(var(--ub-r,12px) + 2px) 1px calc(6px + var(--l));z-index:5}
 #home{width:44px;height:44px;display:grid;place-items:center;flex:none}#home svg{width:22px;height:22px}
 #ttl{flex:1;min-width:0}#ser{display:block;font-size:12px;line-height:1.35;color:var(--mut)}h1{font-size:17px;line-height:1.3;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 화면 */
@@ -80,21 +80,21 @@ html[data-usn] .usn-zoom,html[data-uwb] #uwb :is(.uwb-chip,.uwb-pocket){display:
 @media(min-width:700px){html:not(.wide) #cap{font-size:27px}html:not(.wide) #yr{font-size:36px}html:not(.wide) #sc{font-size:22px}html:not(.wide) #bt{font-size:17px}html:not(.wide) #info{margin:24px 28px 0}html:not(.wide) h1{font-size:20px}}
 /* 가로 화면·PC: 화면을 가득 채우고 글자를 위에 얹는다 */
 .wide #stage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
-.wide header{position:absolute;left:0;right:0;top:0;min-height:0;padding:max(16px,var(--t)) calc(var(--ub-r,22px) + 8px) 0 calc(14px + var(--l))}.wide h1{font-size:21px}
-.wide #info{position:absolute;left:calc(24px + var(--l));top:88px;margin:0;width:min(330px,30cqw);z-index:3;text-shadow:0 0 14px #03060e,0 0 4px #03060e;transition:opacity var(--unh-wake,.18s) ease}
+.wide header{position:absolute;left:0;right:0;top:0;height:auto;padding:max(9px,var(--t)) calc(var(--ub-r,22px) + 8px) 0 calc(14px + var(--l))}.wide h1{font-size:21px}
+.wide #info{position:absolute;left:calc(24px + var(--l));top:calc(var(--ub-y,60px) + 14px);margin:0;width:min(330px,30cqw);z-index:3;text-shadow:0 0 14px #03060e,0 0 4px #03060e;transition:opacity var(--unh-wake,.18s) ease}
 .wide #yr{font-size:clamp(20px,1.9cqw,30px);white-space:nowrap;width:max-content}.wide #sc{font-size:18px}
 .wide #cap{position:absolute;left:0;right:0;bottom:calc(158px + var(--b));padding:0 170px;font-size:clamp(20px,1.9cqw,30px);line-height:1.45;pointer-events:none;z-index:3;text-shadow:0 0 16px #03060e,0 0 6px #03060e,0 1px 3px #03060e}
 .wide footer{position:absolute;left:0;right:0;bottom:0;padding:34px 12px calc(10px + var(--b));background:linear-gradient(transparent,rgba(5,7,15,.86) 42%)}
 .wide #vs2{display:none}html.wide.unh-idle #info{opacity:0;transition:opacity var(--unh-fade,1.05s) var(--unh-ease,ease)}html.wide.unh-idle #c{cursor:none}
 .wide #load #umb{width:128px;height:128px}
-.low header{padding-top:max(5px,var(--t))}.low h1{font-size:16px}.low #ser{font-size:11.5px}
-.low #info{top:56px;left:calc(16px + var(--l));width:min(236px,28cqw)}.low #yr{font-size:16px}.low #since{font-size:11.5px}.low #sc{font-size:13.5px;margin-top:2px}.low #bt{font-size:12px;min-height:0}
+.low header{padding-top:max(1px,var(--t))}.low h1{font-size:16px}.low #ser{font-size:11.5px}
+.low #info{top:calc(var(--ub-y,46px) + 4px);left:calc(16px + var(--l));width:min(236px,28cqw)}.low #yr{font-size:16px}.low #since{font-size:11.5px}.low #sc{font-size:13.5px;margin-top:2px}.low #bt{font-size:12px;min-height:0}
 .low #cap{bottom:calc(110px + var(--b));padding:0 136px;font-size:17px;line-height:1.35}
 .low footer{--pk:62px;padding:16px 4px calc(2px + var(--b))}.low #chips{padding-top:0;padding-bottom:0}.low #chips button{min-height:36px;font-size:12.5px}.low #tr{height:20px;margin-top:2px}.low #seg{top:8px;height:5px}.low #seek{height:20px}.low #seek::-webkit-slider-runnable-track{height:20px}.low #seek::-webkit-slider-thumb{margin-top:2px}
 .low :is(#ctl button,#vid){height:40px}.low #ctl #play{width:40px;height:40px}
 .clean header,.clean #info,.clean #cap,.clean footer,.clean #load{display:none!important}.clean #stage{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><link rel="stylesheet" href="../assets/usannote-wordbook.css?v=10"></head>
+</style><link rel="stylesheet" href="../assets/usannote-wordbook.css?v=12"></head>
 <body>
 <div id="app">
  <header><a id="home" href="../#history/science"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
@@ -119,6 +119,6 @@ window.USANNOTE_WORK={canvas:'#c',film:1,foot:function(){return innerHeight-docu
 window.USHELL_PAGE={foot:'#ft',line:'#chips',obst:'#cap',nopinch:1,ch:function(){return USANNOTE_WORK.scene?USANNOTE_WORK.scene():0;}};
 </script>
 <script src="stardust/player.js?v=3" defer></script>
-<script src="../assets/usannote-wordbook.js?v=9" data-work="stardust-3d"></script>
-<script src="../assets/shell/usn-shell.js?v=2.7" defer></script>
+<script src="../assets/usannote-wordbook.js?v=10" data-work="stardust-3d"></script>
+<script src="../assets/shell/usn-shell.js?v=2.9" defer></script>
 </body></html>

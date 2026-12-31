@@ -7,6 +7,7 @@
    · 단어장 담기(별)는 캡슐의 단어장 창 한 곳에만 있다
    · 단어장 창은 떠 있는 창이다: 머리줄로 옮기고, 왼쪽 아래 손잡이로 크기를 바꾸고, 화면 옆으로 밀면 얇은 탭으로 들어간다. 자리·크기는 화면 종류마다 따로 남는다
    · 담을 때 그 자리의 주소(sourceUrl · year · scene · itemId · lang)를 함께 남기고 [바로 가기]로 그 장면을 연다. 명작관·스페셜의 ?scene= ?item= ?year= 도 이 파일이 읽고, 앞서 나간 ?at=항목 주소도 그대로 열린다(지도는 usannote-deeplink.js)
+   · 두 개 이상 담으면 찾기·작품별 보기·정렬 줄이 나온다. 찾기는 보이는 언어와 상관없이 다섯 언어의 제목·연도·설명을 함께 본다. 내려받기와 출력은 늘 담은 것 전부다
    · 내려받기 파일은 assets/usannote-wordbook-export.js 가 브라우저 안에서 만든다
    · 지도 9편은 assets/core-v3.js 가 이 파일을 부르고, 단어집 창(#vocPanel) 안의 단추로 연다. 캡슐과 설명 창은 붙이지 않는다
    · 메인은 헤더에 이미 있는 2×2 단추(#hdrBook)에 창만 붙인다. 지도 용어 5개국어는 assets/wordbook/maps.json
@@ -17,7 +18,7 @@
 var D=document,R=D.documentElement,W=window,Q=null;
 try{Q=new URLSearchParams(location.search)}catch(e){}
 if(Q&&(Q.get('clean')==='1'||Q.has('card')||Q.get('preview')==='60'))return;
-var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=2',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=2',ME.src).href;
+var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=3',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=3',ME.src).href;
 var K={book:'usannote_wordbook_v1',maps:'usannote_vocab_v1',view:'usannote_wordbook_view_v1',theme:'usannote_wordbook_theme_v1',desc:'usannote_desc_v1',win:'usannote_wordbook_win_v1'};
 var LN=['한국어','English','日本語','繁體中文','简体中文'],LC=['ko','en','ja','zh-tw','zh-cn'],LT=['ko','en','ja','zh-Hant','zh-Hans'];
 var T={
@@ -68,6 +69,12 @@ var T={
  emptyHome:['아직 담은 항목이 없습니다. 지도나 3D 작품에서 별을 누르면 여기에 모입니다.','Nothing saved yet. Tap the star in any map or 3D work and it will appear here.','まだ保存した項目がありません。地図や3D作品で星を押すと、ここに集まります。','尚未收藏任何項目。在地圖或 3D 作品中點星號，就會集中到這裡。','还没有收藏任何项目。在地图或 3D 作品中点星号，就会集中到这里。'],
  scene:['장면 {n}','Scene {n}','シーン {n}','場景 {n}','场景 {n}'],
  full:['저장 공간이 없어 담지 못했습니다.','Could not save: browser storage is unavailable.','保存領域が使えないため、保存できませんでした。','瀏覽器無法儲存，未能收藏。','浏览器无法存储，未能收藏。'],
+ find:['단어장에서 찾기','Search the wordbook','単語帳を検索','搜尋單字本','搜索单词本'],
+ allw:['전체','All','すべて','全部','全部'],
+ mapw:['지도 단어','Map words','地図の単語','地圖詞語','地图词语'],
+ s0:['담은 순','Saved order','保存順','收藏順序','收藏顺序'],s1:['이름순','By name','名前順','依名稱','按名称'],s2:['연도순','By date','年代順','依年代','按年代'],
+ hits:['{n}개 찾음','{n} found','{n}件','找到{n}項','找到{n}项'],
+ nohit:['맞는 항목이 없습니다. 다른 낱말이나 다른 언어로 찾아 보세요.','No matches. Try another word or another language.','一致する項目がありません。別の言葉や別の言語でお試しください。','沒有符合的項目，請換個詞或換種語言再試。','没有符合的项目，请换个词或换种语言再试。'],
  ln:['언어','Language','言語','語言','语言'],
  ti:['제목','Title','題名','標題','标题'],yr:['연도','Date','年代','年代','年代'],co:['핵심','Key point','要点','重點','要点'],tx:['설명','Description','説明','說明','说明'],wk:['작품','Work','作品','作品','作品']
 };
@@ -185,7 +192,7 @@ function item(p,id){var f=DB[fileOf(p,id)];return f&&f.map[id]||null}
 /* ── 단어장 저장 ── */
 var book=norm(get(K.book,[]));
 /* 지도 9편의 단어장(usannote_vocab_v1)과 이어 쓴다: 여기서 담으면 지도에도 보이고, 지도에서 담은 단어는 아래 묶음에 함께 보인다 */
-function words(){var a=get(K.maps,[]);return Array.isArray(a)?a.filter(function(x){return x&&typeof x.t==='string'}):[]}
+function words(){var a=get(K.maps,[]);return Array.isArray(a)?a.filter(function(x){return x&&typeof x.t==='string'&&x.t&&(x.d==null||typeof x.d==='string')}):[]}
 function names(l){return l.map(function(x){return x.t})}
 /* 지도 단어는 담은 언어의 글만 남는다. 지도에 실린 용어면 maps.json 에서 다섯 언어를 찾아 잇고, 직접 고치거나 위키에서 온 뜻은 담은 그대로 둔다 */
 var GL=null,glW=null;
@@ -199,7 +206,8 @@ function extra(){
 function word(x,L){var g=x.g;return g?{t:g.t[L],d:g.d[L],ctx:GL.maps[g.m][L]+' · '+T.scene[L].replace('{n}',g.n)}:x.w}
 function putWords(a){put(K.maps,a);W.dispatchEvent(new CustomEvent('usannote:vocab',{detail:'book'}))}
 function dropWord(ts){putWords(words().filter(function(w){return ts.indexOf(w.t)<0}))}
-function norm(a){return Array.isArray(a)?a.filter(function(x){return x&&x.p&&x.id&&Array.isArray(x.l)&&x.l.length===5&&Array.isArray(x.w)&&/^(museum|specials)$/.test(x.d)&&/^[\w-]+$/.test(x.p)}):[]}
+/* 저장된 값이 깨졌거나(가져오기·다른 도구) 같은 항목이 두 번 있어도 창이 열리게, 모양이 맞는 것만 받는다 */
+function norm(a){var seen={};return Array.isArray(a)?a.filter(function(x){var s=function(v){return typeof v==='string'},k=x&&x.p+'/'+x.id;if(!(x&&s(x.p)&&s(x.id)&&Array.isArray(x.l)&&x.l.length===5&&x.l.every(function(l){return l&&s(l.t)&&l.t})&&Array.isArray(x.w)&&x.w.length===5&&x.w.every(s)&&/^(museum|specials)$/.test(x.d)&&/^[\w-]+$/.test(x.p))||seen[k])return false;seen[k]=1;x.l.forEach(function(l){if(!s(l.y))l.y='';if(!s(l.s))l.s=''});return true}):[]}
 function at(p,id){for(var i=0;i<book.length;i++)if(book[i].p===p&&book[i].id===id)return i;return-1}
 /* ── 바로 가기 주소 ──  ?year=그해&scene=장면 번호(1부터)&lang=언어. 번호로 못 찾는 항목(사건)만 item 을 붙인다
    해는 달력의 해만 적고 기원전은 음수, "몇 년 전"은 숫자 뒤에 BP 를 붙인다: year=-480 · year=1969 · year=66000000BP */
@@ -293,7 +301,12 @@ segT._k='span';seg.appendChild(segT);[['cur1',false],['all5',true]].forEach(func
 ckI.type='checkbox';ckI.checked=true;ckI.addEventListener('change',function(){addr=ckI.checked});ckT._k='url';ck.appendChild(ckI);ck.appendChild(ckT);
 FMT.forEach(function(x){var b=el('button','uwb-b',x[1]);b.setAttribute('data-x',x[0]);b.addEventListener('click',function(){take(x,b)});grid.appendChild(b);outB.push(b)});
 var bP=el('button','uwb-b uwb-p');bP._k='print';grid.appendChild(bP);outB.push(bP);note0._k='none';[seg,ck,note0,grid].forEach(function(x){pOut.appendChild(x)});
-main.appendChild(now);main.appendChild(mine);foot.appendChild(pTone);foot.appendChild(pOut);foot.appendChild(bar);[head,tabs,main,foot].forEach(function(x){dlg.appendChild(x)});
+/* 찾기 · 작품별 보기 · 정렬: 목록을 새로 그려도 그대로 남아 있어 글자를 치는 동안 초점과 한글 조합이 끊기지 않는다 */
+var fnd=el('div','uwb-find'),fI=el('input'),fC=el('div','uwb-chips'),fS=el('div','uwb-chips'),fN=el('p','uwb-hits'),qs='',only='',sort=0;fnd.hidden=true;
+fI.type='search';fI.setAttribute('enterkeyhint','search');fI.autocomplete='off';fI.addEventListener('input',function(){qs=fI.value;draw()});fN.setAttribute('role','status');fN.setAttribute('aria-live','polite');
+[0,1,2].forEach(function(k){var b=el('button','uwb-cp');b._k='s'+k;b.setAttribute('aria-pressed',k?'false':'true');b.addEventListener('click',function(){sort=k;[].forEach.call(fS.children,function(c,n){c.setAttribute('aria-pressed',n===k?'true':'false')});draw()});fS.appendChild(b)});
+[fI,fC,fS,fN].forEach(function(x){fnd.appendChild(x)});
+main.appendChild(now);main.appendChild(fnd);main.appendChild(mine);foot.appendChild(pTone);foot.appendChild(pOut);foot.appendChild(bar);[head,tabs,main,foot].forEach(function(x){dlg.appendChild(x)});
 var toast=el('p','uwb-toast');toast.setAttribute('role','status');
 lay.appendChild(dlg);lay.appendChild(pk);
 (A.home||MAP?[lay,toast]:[box,pLang,pSet,chip,tabB,lay,toast]).forEach(function(x){ui.appendChild(x)});(MAP?R:D.body).appendChild(ui);
@@ -521,8 +534,28 @@ function extras(to,x,id,L,inDlg){
  if(A.again&&x.rel&&x.rel[0].concat(x.rel[1]).length){var ag=el('button','uwb-b uwb-ag',t('again'));ag.lang=LT[i];ag.addEventListener('click',function(){if(inDlg)shut();A.again()});to.appendChild(ag)}
  /* 유물 3D 단추(relic-link.js)는 숨은 원래 카드 안에 붙으므로 여기로 불러낸다 */
  var rl=$('.usan-relic');if(rl&&cur&&cur.id===id){var rg=el('div','uwb-rel');rg.lang=LT[i];rg.appendChild(el('h4',null,(rl.querySelector('span')||rl).textContent));[].forEach.call(rl.querySelectorAll('button'),function(o){var b=el('button','uwb-b',o.textContent);b.addEventListener('click',function(){if(inDlg)shut();o.click()});rg.appendChild(b)});to.appendChild(rg)}}
+/* ── 찾기 · 정렬 ── */
+function flat(s){s=String(s||'');try{s=s.normalize('NFKC')}catch(e){}return s.toLowerCase().replace(/[\s,.·・'’"“”()\[\]「」『』、。:：;!?~–—-]+/g,'')}
+function hay(b){var x=item(b.p,b.id),a=[b.w.join(' ')];b.l.forEach(function(l,k){a.push(l.t,l.y,l.s,x?paras(x.l[k]).join(' '):'')});return flat(a.join('|'))}
+function hayW(x){var g=x.g;return flat(g?g.t.concat(g.d).join('|'):x.w.t+'|'+(x.w.d||'')+'|'+(x.w.ctx||''))}
+function when(b){var y=b.l[0].y,m,n=num(b.year!=null&&b.year!==''?b.year:yearKey(y));if(n==null&&(m=/(기원전\s*)?(\d{1,2})\s*세기/.exec(y)))n=m[1]?-(m[2]*100-50):m[2]*100-50;return n==null?Infinity:n}
+function byName(a,b,L){try{return a.localeCompare(b,LT[L],{numeric:true})}catch(e){return a<b?-1:a>b?1:0}}
+function pick(L){
+ var q=flat(qs),ex=extra(),gs=groups(),all=book.length+ex.length,on=all>1;
+ if(!on){qs=fI.value='';q='';only='';sort=0}
+ if(only&&only!=='*'&&!at0(only)||only==='*'&&!ex.length)only='';
+ fnd.hidden=!on;if(on){fI.placeholder=t('find');fI.setAttribute('aria-label',t('find'));fC.textContent='';fC.lang=LT[L];
+  var c=[['',t('allw')]].concat(gs.map(function(g){return[g[0].p,g[0].w[L]]}),ex.length&&gs.length?[['*',t('mapw')]]:[]);fC.hidden=c.length<3;
+  c.forEach(function(x){var b=el('button','uwb-cp',x[1]);if(x[0]===''||x[0]==='*')b.lang=LT[li()];b.setAttribute('aria-pressed',only===x[0]?'true':'false');b.addEventListener('click',function(){only=x[0];draw();var f=fC.querySelector('[aria-pressed=true]');if(f)f.focus({preventScroll:true})});fC.appendChild(b)})}
+ gs=gs.map(function(g){if(only&&g[0].p!==only)return[];g=q?g.filter(function(b){return hay(b).indexOf(q)>=0}):g.slice();
+  if(sort===1)g.sort(function(a,b){return byName(a.l[L].t,b.l[L].t,L)});if(sort===2)g.sort(function(a,b){var x=when(a),y=when(b);return x===y?0:x<y?-1:1});return g}).filter(function(g){return g.length});
+ if(sort===1)gs.sort(function(a,b){return byName(a[0].w[L],b[0].w[L],L)});if(sort===2)gs.sort(function(a,b){var x=when(a[0]),y=when(b[0]);return x===y?0:x<y?-1:1});
+ ex=only&&only!=='*'?[]:q?ex.filter(function(x){return hayW(x).indexOf(q)>=0}):ex;if(sort===1)ex=ex.slice().sort(function(a,b){return byName(word(a,L).t,word(b,L).t,L)});
+ var n=gs.reduce(function(s,g){return s+g.length},0)+ex.length;fN.textContent=on&&(q||only)?n?t('hits',n):t('nohit'):'';fN.lang=LT[li()];
+ return{gs:gs,ex:ex}}
+function at0(p){return book.some(function(b){return b.p===p})}
 function draw(){
- var L=tab,i=li();hT.textContent=t('book');
+ var L=tab,i=li(),V=pick(L);hT.textContent=t('book');
  [].forEach.call(tabs.children,function(b,k){var on=k===L;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});
  now.textContent='';now.lang=mine.lang=LT[L];now.hidden=!shown;
  if(shown){var x=item(shown.p,shown.id),f=DB[fileOf(shown.p,shown.id)];if(x){
@@ -534,15 +567,15 @@ function draw(){
   W.dispatchEvent(new CustomEvent('uwb:draw',{detail:{p:shown.p,id:shown.id,l:l,lang:L,ui:i,now:now}}))}}
  mine.textContent='';var mh=el('h3',null,t('mine',book.length));mh.lang=LT[i];if(!A.home&&!MAP||book.length||!words().length)mine.appendChild(mh);
  if(!book.length&&!((A.home||MAP)&&words().length)){var e=el('p','uwb-empty',t(A.home||MAP?'emptyHome':'empty'));e.lang=LT[i];mine.appendChild(e)}
- groups().forEach(function(g){var a=el('a','uwb-w',g[0].w[L]);a.href=ROOT+g[0].d+'/'+g[0].p+'.html?lang='+LC[picked?L:i];mine.appendChild(a);var ul=el('ul');
+ V.gs.forEach(function(g){var a=el('a','uwb-w',g[0].w[L]);a.href=ROOT+g[0].d+'/'+g[0].p+'.html?lang='+LC[picked?L:i];mine.appendChild(a);var ul=el('ul');
   g.forEach(function(b){var li2=el('li'),q=el('div'),z=el('div','uwb-ra'),m=el('button','uwb-more'),d=el('button','uwb-star'),key=b.p+'/'+b.id,l=b.l[L],on=!!opened[key];
    q.appendChild(el('b',null,l.t));q.appendChild(el('span','uwb-yr',l.y));q.appendChild(el('p',null,l.s));q.appendChild(jumpBtn(linkOf(b),l.t));
    m.textContent=t(on?'less':'more');m.lang=LT[i];m.setAttribute('aria-expanded',on?'true':'false');m.setAttribute('aria-label',l.t+', '+t(on?'less':'more'));m.addEventListener('click',function(){opened[key]=!on;loadFile(fileOf(b.p,b.id)).then(function(j){if(!j){opened[key]=false;say(t('fail'))}draw()})});
    d.innerHTML=svg('star');star(d,b.p,b.id);d.setAttribute('aria-label',l.t+', '+t('del'));d.addEventListener('click',function(){toggle(b.p,b.id)});
    z.appendChild(d);z.appendChild(m);li2.appendChild(q);li2.appendChild(z);
    if(on){var X=item(b.p,b.id);if(X){var w=el('div','uwb-full');blocks(w,X.l[L]);li2.appendChild(w)}}ul.appendChild(li2)});mine.appendChild(ul)});
- var ex=extra();if(ex.length){var eh=el('h3','uwb-exh',t('maps',ex.length));eh.lang=LT[i];mine.appendChild(eh);var eu=el('ul');ex.forEach(function(x){var w=word(x,L),e=el('li'),q=el('div'),z=el('div','uwb-ra'),d=el('button','uwb-star');q.appendChild(el('b',null,w.t));if(w.ctx)q.appendChild(el('span','uwb-yr',w.ctx));if(w.d)q.appendChild(el('p',null,w.d));var jb=jumpBtn(wordLink(x),w.t);if(jb)q.appendChild(jb);d.innerHTML=svg('star');d.setAttribute('aria-pressed','true');d.setAttribute('aria-label',w.t+', '+t('del'));d.addEventListener('click',function(){dropWord(x.ts);sync()});z.appendChild(d);e.appendChild(q);e.appendChild(z);eu.appendChild(e)});mine.appendChild(eu)}
- var no=!book.length&&!ex.length;outB.forEach(function(b){b.disabled=no||making});note0.hidden=!no}
+ var ex=V.ex;if(ex.length){var eh=el('h3','uwb-exh',t('maps',ex.length));eh.lang=LT[i];mine.appendChild(eh);var eu=el('ul');ex.forEach(function(x){var w=word(x,L),e=el('li'),q=el('div'),z=el('div','uwb-ra'),d=el('button','uwb-star');q.appendChild(el('b',null,w.t));if(w.ctx)q.appendChild(el('span','uwb-yr',w.ctx));if(w.d)q.appendChild(el('p',null,w.d));var jb=jumpBtn(wordLink(x),w.t);if(jb)q.appendChild(jb);d.innerHTML=svg('star');d.setAttribute('aria-pressed','true');d.setAttribute('aria-label',w.t+', '+t('del'));d.addEventListener('click',function(){dropWord(x.ts);sync()});z.appendChild(d);e.appendChild(q);e.appendChild(z);eu.appendChild(e)});mine.appendChild(eu)}
+ var no=!book.length&&!extra().length;outB.forEach(function(b){b.disabled=no||making});note0.hidden=!no}
 function groups(){var o={},r=[];book.forEach(function(b){if(!o[b.p]){o[b.p]=[];r.push(o[b.p])}o[b.p].push(b)});return r}
 function sync(){tick(true);var n=book.length+extra().length;badge.textContent=n||'';badge.hidden=!n;pk.lastChild.textContent=t('book');pk.title=t('untuck');pk.setAttribute('aria-label',t('untuck')+', '+t('mine',n));bBook.setAttribute('aria-label',t('book')+', '+t('mine',n));if(dlg.open)draw()}
 

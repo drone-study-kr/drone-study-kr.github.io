@@ -86,21 +86,23 @@ def priority(f):
     return '0.7'
 
 
-def scan():
+def scan(root=ROOT):
     """[(파일, 주소, 언어별 주소)], [뺀 파일과 이유]"""
     rows, left = [], []
-    for f in git('ls-files', '-co', '--exclude-standard', '*.html').split('\n'):
-        if not f or f.startswith(SKIP) or not os.path.exists(os.path.join(ROOT, f)):
+    r = subprocess.run(['git', '-c', 'core.quotepath=false', 'ls-files', '-co', '--exclude-standard', '*.html'], cwd=root, capture_output=True, text=True)
+    fs = r.stdout.split('\n') if r.returncode == 0 else [os.path.relpath(os.path.join(d, f), root) for d, _, ff in os.walk(root) for f in ff if f.endswith('.html')]
+    for f in fs:
+        if not f or f.startswith(SKIP) or not os.path.exists(os.path.join(root, f)):
             continue
         h = Head()
-        h.feed(open(os.path.join(ROOT, f), encoding='utf-8').read().split('</head>', 1)[0])
+        h.feed(open(os.path.join(root, f), encoding='utf-8').read().split('</head>', 1)[0])
         if 'noindex' in h.robots:
             continue
         if h.canon != url_of(f):
             left.append('%s: %s' % (f, 'canonical 이 다른 주소 ' + h.canon if h.canon else 'canonical 없음'))
             continue
         rows.append((f, h.canon, h.alt))
-    rows += [(f, SITE + f, {}) for f in PDF if os.path.exists(os.path.join(ROOT, f))]
+    rows += [(f, SITE + f, {}) for f in PDF if os.path.exists(os.path.join(root, f))]
     g = ['pages', 'maps', 'specials', 'blog']
     rows.sort(key=lambda r: (g.index(group(r[0])), r[0] != 'index.html', -float(priority(r[0])), r[0]))
     return rows, left
@@ -120,12 +122,12 @@ def xml(rows, days):
 FILES = {'sitemap.xml': None, 'sitemap-pages.xml': 'pages', 'sitemap-maps.xml': 'maps', 'sitemap-specials.xml': 'specials', 'blog/blog_sitemap.xml': 'blog'}
 
 
-def drift(rows):
+def drift(rows, root=ROOT):
     """지금 파일과 저장소의 차이. usan_qa.py 도 이 함수를 쓴다"""
     bad = []
     for name, g in FILES.items():
         try:
-            have = re.findall(r'<loc>\s*([^<\s]+)', open(os.path.join(ROOT, name), encoding='utf-8').read())
+            have = re.findall(r'<loc>\s*([^<\s]+)', open(os.path.join(root, name), encoding='utf-8').read())
         except OSError:
             bad.append('%s: 파일 없음' % name)
             continue
