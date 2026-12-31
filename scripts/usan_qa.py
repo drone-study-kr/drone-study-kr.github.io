@@ -60,7 +60,7 @@ SPEC = {
     'H05': ('홈 헤더 2×2 언어 칸의 ▾ 0건', r'^H05'),
     'H06': ('홈 목록 카드의 공유 버튼 0건', r'^H06'),
     'H07': ('멍 때리기 시계 단추 4개 360×780 잘림 0px', r'^H07'),
-    'S01': ('위쪽 조작: 홈 2×2 · 지도 캡슐 한 줄 · 명작관과 스페셜 4×2', r'^우측 상단'),
+    'S01': ('위쪽 조작: 홈 2×2 · 지도 캡슐 한 줄(가로·세로 단추 0개) · 명작관과 스페셜 4×2', r'^우측 상단|^S01'),
     'S02': ('usannote.com 서명 보임', r'usannote\.com 워터마크'),
     'S03': ('네이티브 select 0개', r'^S03'),
     'S04': ('브라우저 기계음(speechSynthesis) 0회', r'^S04'),
@@ -387,6 +387,7 @@ PAGE_JS = r"""
   const box = e => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.right > 0 && r.left < W && r.bottom > 0 && r.top < innerHeight; };
   const cap = [...document.querySelectorAll('.usn-cap button')].filter(box).map(e => (e.getAttribute('aria-label') || e.textContent || '').trim());
   out.bar = cap.length >= 3 ? cap : null;
+  out.caprot = [...document.querySelectorAll('.usn-cap button')].filter(e => e.dataset.k === 'rot' || /가로.?세로|회전|rotate/i.test(e.getAttribute('aria-label') || '')).length;
   // 명작관·스페셜의 4×2 박스
   const tools = [...document.querySelectorAll('#uwb .uwb-box button')].filter(box).map(e => ({ l: e.getAttribute('aria-label') || '', r: e.getBoundingClientRect() }));
   const row = [...new Set(tools.map(t => Math.round(t.r.top / 8)))];
@@ -707,6 +708,8 @@ def judge_page(R, pg, S):
     R.add('UX', YEL if miss else GRN, tag, '우측 상단 %s 없음: %s' % (what, ', '.join(lab[v] for v, _ in miss)) if miss else '우측 상단 %s 있음' % what,
           '' if miss else ' · '.join(views[0][1]['d'][key]), shot=(miss[0][1] if miss else views[0][1])['shot'])
     if pg['kind'] == 'map':
+        if any(x['d']['caprot'] for _, x in views):
+            R.add('규격', RED, tag, 'S01 위쪽 캡슐에 가로·세로 단추가 있음', '가로·세로 전환은 오른쪽 아래 2×2 에만 둡니다.', shot=views[0][1]['shot'])
         noq = [lab[v] for v, x in views if not x['d']['quad']]
         if noq:
             R.add('규격', RED, tag, 'S08 오른쪽 아래 2×2 없음: ' + ', '.join(noq), '세로 전체화면 · 가로 전체화면 / 범례 · 화면 잠금(assets/shell/usn-shell.js)', shot=views[0][1]['shot'])
@@ -1582,7 +1585,7 @@ def selftest(args):
 <div id="sci3"><ul>''' + li('dup1') + li('b') + '</ul></div><span id="sci3N">7편</span><div id="mus3"><ul>' + li('dup1') + '</ul></div><span id="mus3N">1편</span><span id="mw3N">1</span>' + '''
 <button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
     scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
-    w('bad-map.html', head % '나쁜 지도' + '''<button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생">재생</button>
+    w('bad-map.html', head % '나쁜 지도' + '''<div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생">재생</button>
 <svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg>
 <div id="box" style="position:fixed;inset:60px 0 0;background:#aab"></div><script>
 try{speechSynthesis.speak(new SpeechSynthesisUtterance('x'))}catch(e){}
@@ -1601,7 +1604,7 @@ window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
     want = {'404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
-            '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S08': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음',
+            '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 1곳', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',

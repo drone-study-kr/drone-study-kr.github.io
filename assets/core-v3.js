@@ -3366,6 +3366,7 @@ html.desc-fold .side{ border-radius:14px !important; }
 .speechbar .pt{ width:48px; min-width:48px; height:60px; flex:0 0 48px; border-radius:7px; overflow:hidden;
   border:1px solid rgba(233,189,108,.72); background:#0b1728; box-shadow:0 4px 12px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.05); }
 .speechbar .pt img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
+.speechbar .pt:empty{ display:none; }   /* 512px 초상화 원본을 구하기 전의 명언은 글만 보인다 */
 
 /* ═══ [2026-12-29 #59507·#59518] 지도 좌하단 한 덩어리 캡슐 [세로폰 | 가로폰 | ▲] — 슬레이트 글래스 · 12px 라운드 · 1px 세로 헤어라인 ═══ */
 #mapCtrl{
@@ -6055,15 +6056,16 @@ if (dAudio){
 /* ── 위인 명대사 초상화 · 자막 바 ── */
 var STAR = 'M0 -2.6 L0.76 -0.8 L2.7 -0.8 L1.15 0.4 L1.7 2.3 L0 1.1 L-1.7 2.3 L-1.15 0.4 L-2.7 -0.8 L-0.76 -0.8 Z';
 var PORTRAIT = EP.quoteArt || {};
-var sPreview = false, sHideT = 0, sFadeT = 0;
+var sQuiet = false, sPreview = false, sHideT = 0, sFadeT = 0;
 function hideSpeech(now){
   clearTimeout(sHideT); sHideT = 0; clearTimeout(sFadeT); sFadeT = 0;
   var sb = $('#speechBar'); if (!sb) return;
   sb.classList.remove('on'); sb.setAttribute('aria-hidden', 'true');
   var qb = document.getElementById('quoteBtn'); if (qb) qb.setAttribute('aria-pressed', 'false');
-  sPreview = false;
+  sPreview = sQuiet = false;
 }
 function renderSpeech(S){
+  if (sQuiet && !(S && S.quote)) S = mergedScene(cur, I18N.cap || I18N.ui, true);   /* 재생 중에는 카드 글에서 명언이 빠져 있다 */
   var sb = $('#speechBar'), q = S && S.quote;
   if (!q){ sb.innerHTML = ''; return; }
   sb.innerHTML = '<div class="pt" data-sheet="' + q.sheet + '">' + (FIGURES[q.sheet] ? '<img src="' + USN.url(FIGURES[q.sheet].img) + '" alt="" width="320" height="400" decoding="async">' : (PORTRAIT[q.sheet] || '')) + '</div>'
@@ -6117,6 +6119,21 @@ function syncSpeechState(){
   var playingThis = (dPlayingEra === cur && dAudio && !dAudio.paused);
   if (playingThis) speechTick(); else if ($('#speechBar').classList.contains('on') && !sPreview) showSpeech(false);
 }
+
+/* 해설 녹음에 없는 명언(quote 에 t0 이 없음): 감상 모드에서 장면 재생이 끝나 갈 때 자막 바로 한 번 보여 준다. 소리는 나지 않는다 */
+var QUIET_AT = 80, quietDone = -1;
+setInterval(function(){
+  var S = SCENES[cur], q = S && S.quote;
+  if (!q || q.t0 != null || sPreview || !document.documentElement.classList.contains('mv-watch')) return;
+  var voice = dPlayingEra === cur && dAudio && !dAudio.paused && dAudio.duration > 0, d = !voice && window.USAN_DGATE && USAN_DGATE.state(), p = null;
+  if (voice) p = dAudio.currentTime / dAudio.duration * 100; else if (d && d.scene === cur && d.playing) p = d.pct;
+  if (p == null) return;
+  if (p < QUIET_AT){ quietDone = -1; return; }
+  if (quietDone === cur) return;
+  quietDone = cur; sQuiet = true; renderSpeech(null);
+  sPreview = true; showSpeech(true); clearTimeout(sHideT);
+  sHideT = setTimeout(function(){ if (sPreview) hideSpeech(true); }, 6500);
+}, 400);
 
 (function bindDocentBar(){
   var db = document.getElementById('docentBtn'); if (db) db.addEventListener('click', function(){ toggleDoc(cur); });
