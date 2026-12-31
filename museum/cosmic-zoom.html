@@ -90,6 +90,7 @@ h1{font-size:clamp(30px,3.5vw,60px);line-height:1.14;font-weight:700;letter-spac
 @media print{#uw{display:none}}
 #uw{top:62px;right:34px}.tall #uw{top:42px;right:8px;padding:3px 8px}.brand span{display:none!important}
 </style>
+<link rel="stylesheet" href="../assets/museum-ui.css?v=1231a">
 </head>
 <body>
 <canvas id="c"></canvas><div id="shade"></div><div id="lb" aria-hidden="true"></div><main id="hud"></main>
@@ -4426,6 +4427,7 @@ function shut(){g.close?g.close():g.removeAttribute('open')}
 b.onclick=open;d.getElementById('uwx').onclick=shut;
 ['pointerdown','pointerup','mousedown','touchstart','wheel','keydown','keyup','click'].forEach(function(k){[b,g].forEach(function(n){n.addEventListener(k,function(e){e.stopPropagation();if(k==='click'&&e.target===g)shut()},{passive:true})})})})();
 </script>
-<script src="../assets/usannote-hud.js?v=1.0" defer></script>
+<script src="../assets/usannote-hud.js?v=1.0.1" defer></script>
+<script src="../assets/museum-ui.js?v=1231a" data-page="cosmic" defer></script>
 </body>
 </html>

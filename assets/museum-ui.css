@@ -1,0 +1,92 @@
+/* 3D 명작관 공용 UI v1 (2026-12-31): 1줄 드롭다운 · 슬림 하단 칩 · 단어장 모달 · 우측 하단 워터마크
+   색과 글자는 페이지 글꼴 서브셋에 기대지 않도록 시스템 글꼴을 쓴다. ?clean=1 에서는 붙지 않는다. */
+#mu-dock,#mu-dock>.mu-row *,#mu-dock .mu-head *,.mu-dd,.mu-dd *,.mu-pop,.mu-pop *,#mu-voc,#mu-voc *{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","PingFang SC",sans-serif;letter-spacing:0;box-sizing:border-box}
+#mu-dock{--g:#f4c95d;--n:rgba(10,22,44,.94);--l:rgba(180,200,240,.26);--t:#fbf7ee;--d:#b7c3da;position:fixed;z-index:30;left:50%;bottom:var(--mu-b,70px);width:min(620px,calc(100vw - 16px));transform:translateX(-50%);color:var(--t);font-size:14px;line-height:1.4;text-align:left;text-shadow:none;pointer-events:none;word-break:keep-all}
+#mu-dock button{pointer-events:auto;font-size:13px;line-height:1.2;color:var(--t);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#mu-dock button:focus-visible,.mu-dd button:focus-visible,.mu-pop button:focus-visible,#mu-voc button:focus-visible{outline:2px solid #f4c95d;outline-offset:2px}
+#mu-dock .mu-row{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:36px}
+#mu-dock .mu-book{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 11px;border:1px solid var(--l);border-radius:16px;background:var(--n);font-weight:600;white-space:nowrap}
+#mu-dock .mu-book b{min-width:1.2em;color:var(--g);font-weight:700;font-variant-numeric:tabular-nums}#mu-dock .mu-book b:empty{display:none}
+#mu-dock #uw{position:static!important;inset:auto!important;transform:none!important;margin:0 0 0 auto!important;padding:6px 9px!important;border-radius:8px;background:rgba(6,14,30,.62)!important;font-size:12.5px!important;color:#f4c95d;font-weight:600;opacity:1;white-space:nowrap}
+#mu-dock .mu-chip{border:1px solid var(--l);border-radius:12px;background:var(--n);padding:7px 7px 7px 13px;box-shadow:0 8px 26px rgba(0,4,16,.45);pointer-events:auto}
+#mu-dock .mu-chip[hidden],#mu-dock [hidden]{display:none!important}
+#mu-dock .mu-head{display:flex;align-items:center;gap:6px}
+#mu-dock .mu-ttl{flex:1;min-width:0;font-size:15.5px;font-weight:700;line-height:1.3;color:var(--t);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+#mu-dock .mu-head button{flex:none;min-height:34px;padding:0 10px;border:1px solid var(--l);border-radius:8px;background:rgba(255,255,255,.05);font-weight:600;white-space:nowrap;position:relative}
+#mu-dock .mu-head button::after{content:"";position:absolute;inset:-5px -2px}
+#mu-dock .mu-star[aria-pressed=true]{border-color:var(--g);color:var(--g)}
+#mu-dock .mu-det{background:var(--g)!important;border-color:var(--g)!important;color:#0c1b31!important}
+#mu-dock .mu-x{width:30px;padding:0!important;border-color:transparent!important;background:none!important;font-size:17px!important;color:var(--d)!important}
+#mu-dock .mu-sum{margin:2px 6px 1px 0;font-size:13px;line-height:1.45;color:var(--d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mu-dock .mu-sum b{color:var(--g);font-weight:600}
+#mu-dock.more .mu-sum{display:none}
+#mu-more{display:none;max-height:min(46vh,430px);overflow:auto;overscroll-behavior:contain;margin-top:7px;padding:2px 8px 6px 0;border-top:1px solid var(--l);scrollbar-width:thin;scrollbar-color:#5b719f transparent;color:var(--t)}
+#mu-dock.more #mu-more{display:block}
+#mu-more>*{position:static!important;inset:auto!important;transform:none!important;display:block!important;visibility:visible!important;opacity:1!important;width:auto!important;min-width:0!important;max-width:none!important;max-height:none!important;height:auto!important;margin:0!important;padding:10px 0 0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;pointer-events:auto!important;animation:none!important}
+/* 드롭다운 */
+.mu-dd{display:flex;flex-wrap:nowrap;gap:6px;pointer-events:auto}
+.mu-dd>button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:40px;padding:0 12px;border:1px solid rgba(180,200,240,.3);border-radius:9px;background:rgba(10,22,44,.88);color:#fbf7ee;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.mu-dd>button::after{content:"";width:6px;height:6px;margin:-3px 1px 0 2px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);flex:none}
+.mu-dd>button[aria-expanded=true]{border-color:#f4c95d}.mu-dd>button[aria-expanded=true]::after{transform:rotate(225deg);margin-top:3px}
+.mu-dd>button.on{border-color:#f4c95d;color:#f4c95d}.mu-dd>button i{font-style:normal;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#f4c95d;color:#0c1b31;font-size:11.5px;line-height:18px;font-weight:700;text-align:center}
+.mu-pop{position:fixed;z-index:60;min-width:212px;max-width:calc(100vw - 16px);overflow:auto;overscroll-behavior:contain;padding:5px;border:1px solid rgba(180,200,240,.32);border-radius:12px;background:#0b1830;box-shadow:0 16px 44px rgba(0,3,14,.66);scrollbar-width:thin;scrollbar-color:#5b719f transparent;text-shadow:none}
+.mu-pop button{display:grid;grid-template-columns:18px auto 1fr auto;gap:9px;align-items:center;width:100%;min-height:42px;padding:5px 12px 5px 9px;border:0;border-radius:8px;background:none;color:#fbf7ee;font-size:14.5px;font-weight:500;line-height:1.3;text-align:left;cursor:pointer;touch-action:manipulation}
+.mu-pop button>i{width:16px;height:16px;border:1.5px solid rgba(180,200,240,.5);border-radius:4px;display:grid;place-items:center;font:700 12px/1 system-ui,sans-serif;color:transparent}.mu-pop.one button>i{border-radius:50%}
+.mu-pop [aria-checked=true]>i{background:#f4c95d;border-color:#f4c95d;color:#0c1b31}.mu-pop [aria-checked=true]{color:#f4c95d;font-weight:700}
+.mu-pop u{width:10px;height:10px;border-radius:3px;background:var(--c,transparent);text-decoration:none}.mu-pop u.no{display:none}.mu-pop span{grid-column:3;overflow-wrap:anywhere}.mu-pop em{font-style:normal;font-size:13px;color:#a9b8d6;font-variant-numeric:tabular-nums}.mu-pop button.zero{opacity:.42}
+.mu-pop .mu-all{border-bottom:1px solid rgba(180,200,240,.18);border-radius:8px 8px 0 0}
+@media(hover:hover){.mu-pop button:hover{background:rgba(158,186,240,.14)}}
+.mu-src{display:none!important}
+/* 단어장 모달 */
+#mu-voc{width:min(460px,calc(100vw - 24px));max-height:min(620px,calc(100dvh - 48px));margin:auto;padding:0;border:1px solid rgba(244,201,93,.45);border-radius:14px;background:#0c1b31;color:#fbf7ee;overflow:hidden;font-size:14px;line-height:1.5;text-align:left;text-shadow:none}
+#mu-voc:not([open]){display:none}#mu-voc[open]{display:flex;flex-direction:column}#mu-voc::backdrop{background:rgba(2,6,14,.6)}
+#mu-voc header{all:revert;display:flex;align-items:center;gap:8px;padding:12px 10px 10px 18px;border-bottom:1px solid rgba(251,247,238,.14)}
+#mu-voc h2{all:revert;flex:1;margin:0;font-size:17px;font-weight:700;line-height:1.3;color:#fbf7ee;font-family:inherit}
+#mu-voc .mu-list{overflow:auto;padding:4px 18px 18px;overscroll-behavior:contain}
+#mu-voc h3{all:revert;margin:14px 0 2px;font-size:13px;font-weight:700;color:#f4c95d;font-family:inherit}
+#mu-voc .w{display:grid;grid-template-columns:1fr 44px;gap:6px;padding:9px 0;border-bottom:1px solid rgba(251,247,238,.1)}
+#mu-voc .w b{font-size:15px;font-weight:700;color:#fbf7ee}#mu-voc .w p{margin:2px 0 0;font-size:13.5px;line-height:1.55;color:#dfe5ee;overflow-wrap:anywhere}#mu-voc .w small{display:block;margin-top:2px;font-size:12px;color:#9fb0cc}
+#mu-voc button{min-width:44px;min-height:44px;border:0;background:none;color:#f4c95d;font-size:20px;line-height:1;cursor:pointer}
+#mu-voc .none{padding:12px 0;color:#a9b8d6}
+@media print{#mu-dock,.mu-dd{display:none}}
+@media(max-height:520px) and (orientation:landscape){#mu-dock{left:max(10px,env(safe-area-inset-left));transform:none;width:min(430px,46vw)}#mu-more{max-height:44vh}}
+
+/* ── 편별 자리 맞춤 ── */
+/* 인류 100대 발명품 */
+[data-mu=inventions] #filters .mu-dd{margin-bottom:8px}
+[data-mu=inventions] #hint{position:fixed;left:50%;top:auto;transform:translateX(-50%);width:max-content;max-width:min(88vw,560px);text-align:center;bottom:calc(var(--mu-b,70px) + 40px);text-shadow:0 0 6px #040a1a}
+[data-mu=inventions] #mu-more h2,[data-mu=inventions] #mu-more .when,[data-mu=inventions] #mu-more .where,[data-mu=inventions] #mu-more .x{display:none}
+[data-mu=inventions] #mu-more .scroll{padding:0!important;overflow:visible!important}[data-mu=inventions] #mu-more #card::before{display:none}
+[data-mu=inventions] #mu-more .lk,[data-mu=inventions] #mu-more .again{color:#f3ead6}
+@media(min-width:900px){[data-mu=inventions] #filters{width:auto}[data-mu=inventions] #count{justify-content:flex-start}}
+@media(max-width:899px){[data-mu=inventions] #filters .mu-dd{padding:3px 12px;margin:0}[data-mu=inventions] #filters .mu-dd>button{flex:1 1 0;padding:0 8px}}
+@media(max-width:899px) and (min-aspect-ratio:115/100){[data-mu=inventions] #count{position:static!important}}
+/* 지구 타임머신 · 충돌에서 인류까지: 큰 연도 숫자는 칩 바로 위로 */
+[data-mu=earth] #year{bottom:calc(var(--mu-b,70px) + var(--mu-h,110px) + 2px)!important}
+[data-mu=impact] body>#card{bottom:calc(var(--mu-b,70px) + var(--mu-h,110px) + 4px)!important}
+[data-mu=impact] #cover,[data-mu=impact] #end{bottom:calc(var(--mu-b,70px) + 64px)!important}
+.mu-open[data-mu=earth] #year,.mu-open[data-mu=impact] body>#card{display:none!important}
+[data-mu=earth] #mu-more #ch,[data-mu=impact] #mu-more #ch,[data-mu=cosmic] #mu-more h1,[data-mu=silkroad] #mu-more #st,[data-mu=architecture] #mu-more #name,[data-mu=naval] #mu-more :is(#sh,#fold){display:none!important}
+[data-mu=earth] #mu-more #card{opacity:1!important;transform:none!important}
+:is([data-mu=earth],[data-mu=impact]) #mu-more #cap,[data-mu=cosmic] #mu-more .desc{font-size:15.5px!important;line-height:1.65!important;min-height:0!important;margin:0!important;color:#e9edf5}
+[data-mu=cosmic] #mu-more .size{font-size:15px!important;margin:4px 0!important}[data-mu=cosmic] #mu-more .dom{font-size:13px;margin:0}
+/* 세계 12대 해전 */
+[data-mu=naval] #mu-more #name{font-size:20px}[data-mu=naval] #mu-more #yr{font-size:18px}[data-mu=naval] #mu-more #card.folded>*{display:revert}[data-mu=naval] #mu-more #force,[data-mu=naval] #mu-more #rows{display:grid!important}[data-mu=naval] #mu-more #hd{display:flex!important}
+/* 실크로드 */
+[data-mu=silkroad] #bar .mu-dd{margin-bottom:2px}[data-mu=silkroad] #bar .mu-dd>button{min-height:36px}
+/* 세계 10대 건축물: 휴대폰 세로에서는 옆으로 잘리던 건물 줄을 드롭다운으로 */
+.mu-arch{display:none}
+[data-mu=architecture] #mu-more{--ink:#fbf1e6;--ink2:#e6d3c4;--line:rgba(251,241,230,.3)}
+[data-mu=architecture] #mu-more>*{color:var(--ink)}[data-mu=architecture] #mu-more #long{display:block!important}[data-mu=architecture] #mu-more #facts{margin:4px 0 10px}[data-mu=architecture] #mu-more .xtra{padding-bottom:6px!important}
+@media(max-width:999px){[data-mu=architecture] #more{display:none!important}[data-mu=architecture] #mu-more #facts{display:grid;grid-template-columns:1fr;gap:0}[data-mu=architecture] #mu-more #facts span{display:block}}
+@media(max-width:999px) and (min-height:521px){.mu-arch{display:flex;position:fixed;z-index:20;left:16px;top:calc(max(10px,env(safe-area-inset-top)) + 52px)}[data-mu=architecture] #lineup{display:none}[data-mu=architecture] #sheet{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}}
+[data-mu=architecture] #mu-more #place{margin:0!important;color:#f4c95d}
+/* PC: 워터마크는 화면 오른쪽 아래 모서리 */
+@media(min-width:900px) and (min-height:561px){
+ #uw.mu-uw{top:auto!important;left:auto!important;right:24px!important;bottom:var(--mu-b,70px)!important;transform:none!important;margin:0!important;padding:6px 9px!important;border-radius:8px;background:rgba(6,14,30,.62)!important;z-index:29;opacity:1}
+ [data-mu=cosmic] #uw.mu-uw{bottom:22px!important}[data-mu=naval] #reset{bottom:156px}
+ [data-mu=inventions] #hint{bottom:calc(var(--mu-b,70px) + 8px);max-width:400px}
+}
+@media(min-width:1000px) and (min-height:561px){[data-mu=architecture] #uw.mu-uw{bottom:6px!important}[data-mu=architecture] #lineup .row{padding-right:130px}}
+@media(max-width:999px) and (orientation:landscape) and (max-height:520px){[data-mu=architecture] #ctl{align-content:start}}
+/* 자막을 켠 동안에는 칩의 한 줄 요약을 뺀다(같은 문장이 두 번 보이지 않게) */
+.mhud-cc #mu-dock .mu-sum{display:none}

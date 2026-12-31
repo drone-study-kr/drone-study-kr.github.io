@@ -332,8 +332,8 @@
   var PAGES = {
     '100-inventions-3d': {
       ui: '#head h1,#head p,#filters button,#hint,#count,#lang,#uw,.open #card,#foot',
-      at: { s: [['tr', 12, 154], ['tr', 12, 196], ['tl', 12, 196]], l: [['tl', 14, 46], ['tl', 14, 96]], d: [['left', '#uw'], ['tc', 26]] },
-      cap: [{ when: '.open #card', of: ['#card h2', '#card .desc', '#card .reach'] }, { of: ['#head p', '#hint'] }],
+      at: { s: [['tr', 12, 154], ['tr', 12, 196], ['tl', 12, 196]], l: [['tl', 14, 46], ['tl', 14, 96]], d: [['left', '#lang'], ['tc', 26]] },
+      cap: [{ when: '.open #mu-dock,.open #card', of: ['#card h2', '#card .desc', '#card .reach'] }, { of: ['#head p', '#hint'] }],
       hide: '#hint',
       fix: '@media(max-width:899px) and (min-aspect-ratio:115/100){#uw{top:auto;right:auto;left:8px;bottom:58px}}@media(max-width:430px){body[data-l=en] #head h1{font-size:18.5px}}'
     },
@@ -366,19 +366,21 @@
     },
     'silkroad-trade-3d': {
       ui: '#ttl,#sub,#lang,#story,#side,#leg,#card,#bar,#uw',
-      at: { s: [['tr', 16, 116], ['tr', 16, 262]], l: [['left', '#uw'], ['left', '#lang'], ['tc', 8]], d: [['left', '#uw'], ['tc', 24]] },
+      at: { s: [['tr', 16, 116], ['tr', 16, 262]], l: [['left', '#lang'], ['tc', 8]], d: [['left', '#lang'], ['tc', 24]] },
       cap: [{ when: '#card', of: ['#card h2', '#card p:not(.kd):not(.er):not(.gs)'] }, { of: ['#st', '#cap'] }],
       trim: '#story'
     },
     'world-architecture-3d': {
       ui: '#head h1,#lang,#info,#ctl,#sheet,#lineup,#uw',
-      at: { s: [['tr', 14, 94], ['tl', 14, 60]], l: [['tl', 14, 50], ['tl', 14, 96]], d: [['left', '#uw'], ['tc', 18]] },
+      at: { s: [['tr', 14, 94], ['tl', 14, 60]], l: [['tl', 14, 50], ['tl', 14, 96]], d: [['left', '#lang'], ['tc', 18]] },
       cap: [{ of: ['#desc', '#note'] }, { of: ['#name', '#place'] }],
       trim: '#info,#ctl,#sheet',
       fix: '@media(max-width:999px) and (orientation:landscape) and (max-height:520px){#uw{top:auto;right:auto;left:8px;bottom:68px}}'
     }
   };
   var P = PAGES[SLUG] || { ui: 'header,footer,nav,button,select,#uw', at: { s: [['tr', 12, 66]], l: [['tr', 14, 64]], d: [['tr', 28, 80]] }, cap: [] };
+  /* 명작관 공용 UI(assets/museum-ui.js)의 하단 칩·단어장·드롭다운도 피한다 */
+  P.ui += ',#mu-dock .mu-chip,#mu-dock .mu-book,.mu-dd>button,.mu-pop';
 
   /* ── 상태 ── */
   var li = 0, cc = false, voice = false, immersive = false, awake = false, idleT = 0, toastT = 0, tipFor = null;

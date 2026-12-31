@@ -160,6 +160,7 @@ button,select{font:inherit;color:inherit;background:none;border:0;padding:0;curs
 @media print{#uw{display:none}}
 #uw{top:30px;right:264px}@media(max-width:900px),(max-aspect-ratio:1/1){#uw{top:max(12px,env(safe-area-inset-top));right:auto;left:8px}}
 </style>
+<link rel="stylesheet" href="../assets/museum-ui.css?v=1231a">
 </head>
 <body>
 <canvas id="gl"></canvas><div id="shade"></div>
@@ -4769,6 +4770,7 @@ function shut(){g.close?g.close():g.removeAttribute('open')}
 b.onclick=open;d.getElementById('uwx').onclick=shut;
 ['pointerdown','pointerup','mousedown','touchstart','wheel','keydown','keyup','click'].forEach(function(k){[b,g].forEach(function(n){n.addEventListener(k,function(e){e.stopPropagation();if(k==='click'&&e.target===g)shut()},{passive:true})})})})();
 </script>
-<script src="../assets/usannote-hud.js?v=1.0" defer></script>
+<script src="../assets/usannote-hud.js?v=1.0.1" defer></script>
+<script src="../assets/museum-ui.js?v=1231a" data-page="earth" defer></script>
 </body>
 </html>
