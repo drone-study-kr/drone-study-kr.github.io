@@ -6,6 +6,6 @@
   "fadeTransitionMs": 1050,
   "fadeEasing": "cubic-bezier(0.22,1,0.36,1)",
   "subtitlePosition": "bottom",
-  "buttons": ["fullscreen", "rotate", "audio", "cc"],
+  "buttons": ["fullscreen", "rotate", "panel", "lock", "audio", "cc"],
   "allowSpeechSynthesis": false
 }
