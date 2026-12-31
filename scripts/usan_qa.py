@@ -21,7 +21,7 @@
 
 새 작품은 *-map.html, museum/*.html, specials/*-3d.html 로 올리면 자동으로 목록에 들어온다.
 """
-import argparse, asyncio, base64, functools, glob, hashlib, html, http.server, io, json, os, re, shutil
+import argparse, asyncio, base64, functools, glob, hashlib, html, http.server, io, json, math, os, re, shutil
 import subprocess, sys, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -87,6 +87,7 @@ SPEC = {
     'T02': ('5개국어 빈칸·언어 섞임(번체·간체 포함) 0', r'^빈칸|^언어 섞임'),
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
     'A02': ('낭독 MP3 48 kHz 모노 128 kbps · 타임코드 오차 0.1초 · 훅과 엔딩 잘림 0 · audioOffset 일치', r'^A02'),
+    'A03': ('지도 해설 자막이 실제 말과 0.5초 넘게 어긋나지 않음', r'^A03'),
     'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
 }
 
@@ -1385,6 +1386,127 @@ def measure(f):
                 sil=[(max(0, a), en[i] if i < len(en) else dur) for i, a in enumerate(st)], err=len(re.findall(r'Error|Invalid data|Header missing', p)))
 
 
+# A03 지도 해설 자막 ↔ 실제 목소리.
+#   episodes/<편>/episode.json 의 audio.cues.ko[장면] = [[시작, 끝, 한, 영, 일, 번, 간], …]  녹음이 말한 문장과 그 시각
+#   audio.cues.md5[장면] = 그 표를 만든 MP3 의 md5 앞 8자. 녹음만 바꾸고 표를 그대로 두면 여기서 걸린다
+SYNC_YEL, SYNC_RED = 0.5, 1.0                                    # 초
+SYNC_LV = (-40, -34, -30, -26, -22, -18)                         # 배경음이 깔린 녹음도 있어 여러 기준으로 쉼을 찾는다
+
+
+def speech_starts(f):
+    """기준(dB)마다 [말이 다시 시작한 시각들]"""
+    out = []
+    for n in SYNC_LV:
+        p = subprocess.run(['ffmpeg', '-hide_banner', '-nostdin', '-nostats', '-i', f, '-af', 'highpass=f=150,silencedetect=noise=%ddB:d=0.08' % n, '-f', 'null', '-'],
+                           capture_output=True, text=True, errors='replace').stderr
+        out.append([float(x) for x in re.findall(r'silence_end: ([\d.]+)', p)])
+    return out
+
+
+def ko_len(t):
+    """소리 내어 읽을 때의 글자 수(숫자는 한국어로 읽은 길이)"""
+    n = 0
+    for m in re.findall(r'[가-힣]|\d[\d,]*', re.sub(r'<[^>]+>', '', t)):
+        if not m[0].isdigit():
+            n += 1; continue
+        v, k = int(m.replace(',', '') or 0), 0
+        while v:
+            g = str(v % 10000)
+            k += sum(1 if i == 0 else 1 + (c != '1') for i, c in enumerate(reversed(g)) if c != '0')
+            v //= 10000
+            k += bool(v)
+        n += max(1, k)
+    return n
+
+
+def cue_drift(rows, ons, dur):
+    """[(문장 번호 또는 0=장면 전체, 밀린 초, 설명)], 잴 수 있었는지. 밀린 초가 +면 자막이 목소리보다 늦다"""
+    bad = []
+    if rows[-1][1] > dur + .3 or any(b[0] < a[0] for a, b in zip(rows, rows[1:])):
+        bad.append((0, max(.5, rows[-1][1] - dur), '시각표가 녹음 길이 %.1f초를 넘거나 순서가 뒤바뀜' % dur))
+    S = [(k + 1, r[0]) for k, (a, r) in enumerate(zip(rows, rows[1:]), 1) if r[0] - a[1] >= .12 or re.search(r'[.?!…]$', a[2])]
+    if len(S) < 2:
+        return bad, False
+    D = [k / 20 for k in range(-80, 81)]
+    hit = lambda O, t: max((math.exp(-((o - t) / .12) ** 2) for o in O if abs(o - t) < .5), default=0)
+    T = dict.fromkeys(D, 0.)
+    for O in ons:
+        if len(O) >= 3:
+            raw = {d: sum(hit(O, s + d) for _, s in S) / len(S) for d in D}
+            m = sum(raw.values()) / len(D)
+            for d in D:
+                T[d] += raw[d] - m
+    b = max(D, key=lambda d: T[d])
+    if T[b] < .6:                                                 # 배경음 때문에 쉼이 안 들리는 녹음
+        return bad, False
+    if abs(b) >= SYNC_YEL and T[b] - T[0.0] >= .4:
+        return bad + [(0, -b, '장면 전체')], True
+    if T[b] >= 3:                                                 # 쉼이 또렷한 녹음은 문장마다 잰다
+        for k, s in S:
+            near = sorted(min((o - s for o in O), key=abs) for O in ons if len(O) >= 3)
+            x = near[len(near) // 2]
+            if abs(x) >= SYNC_YEL and min(map(abs, near)) >= SYNC_YEL:
+                bad.append((k, -x, '“%s”' % rows[k - 1][2][:18]))
+    return bad, True
+
+
+def check_sync_voice(R, root, pages):
+    zh = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usan_qa_zh.json'), encoding='utf-8'))
+    for pg in pages:
+        if pg['kind'] != 'map':
+            continue
+        m = re.search(r'data-episode="([^"?]+)', open(os.path.join(root, pg['path']), encoding='utf-8').read())
+        if not m or not os.path.exists(os.path.join(root, m.group(1))):
+            continue
+        ep = json.load(open(os.path.join(root, m.group(1)), encoding='utf-8'))
+        au, tag = ep.get('audio') or {}, '%s (%s)' % (pg['name'], pg['path'])
+        tpl = (au.get('narration') or {}).get('*')
+        if not isinstance(tpl, str):
+            continue
+        cues, md5 = (au.get('cues') or {}).get('ko') or [], (au.get('cues') or {}).get('md5') or []
+        bad, guess, dim, ok, recs = [], [], [], 0, []
+        def one(i):
+            f = os.path.normpath(os.path.join(root, os.path.dirname(m.group(1)), tpl.replace('{nn}', '%02d' % (i + 1)).replace('{n}', str(i + 1))))
+            if not os.path.exists(f) or not os.path.getsize(f):
+                return None
+            rows = cues[i] if i < len(cues) else None
+            return f, measure(f)['dur'], rows, speech_starts(f) if rows else None
+        with ThreadPoolExecutor(max(2, os.cpu_count() or 2)) as ex:
+            got = list(ex.map(one, range(len(ep['scenes']))))
+        for i, g in enumerate(got):
+            if not g:
+                continue
+            f, dur, rows, ons = g
+            if rows:
+                recs += [('%d장면 %d번째 해설 자막' % (i + 1, k + 1), dict(zip(LANGS, r[2:]))) for k, r in enumerate(rows)]
+                if i >= len(md5) or md5[i] != hashlib.md5(open(f, 'rb').read()).hexdigest()[:8]:
+                    bad.append((RED, '%d장면: 녹음(%s)이 바뀌었는데 시각표는 옛 녹음의 것' % (i + 1, os.path.basename(f))))
+                B, sure = cue_drift(rows, ons, dur)
+                bad += [(RED if abs(x) >= SYNC_RED else YEL, '%d장면%s: 자막이 목소리보다 %.1f초 %s · %s' % (i + 1, ' %d번째 문장' % k if k else '', abs(x), '늦음' if x > 0 else '빠름', why)) for k, x, why in B]
+                ok += not B
+                if not sure:
+                    dim.append(str(i + 1))
+                continue
+            # 시각표가 없으면 화면은 문장 수로 시간을 똑같이 나눈다. 글자 수로 어림한 말의 위치와 견준다
+            s = ep['scenes'][i]
+            cut = lambda t: [x for x in re.findall(r'[^.!?。]+[.!?。]?', re.sub(r'(\d)\.(?=\d)', r'\1', re.sub(r'<[^>]+>', '', t or ''))) if x.strip()]
+            L = [ko_len(x) for t in [s.get('lede')] + list(s.get('points') or []) + [s.get('exam')] for x in cut(t)]
+            tot, acc, x = sum(L) or 1, 0, 0
+            for k, n in enumerate(L):
+                x = max(x, abs(k / len(L) - acc / tot) * dur); acc += n
+            if x >= SYNC_YEL:
+                guess.append((RED if x >= SYNC_RED else YEL, '%d장면: 최대 약 %.1f초(글자 수로 어림)%s' % (i + 1, x, ' · 녹음이 화면 글과 다른 대본으로 보임(초당 %.1f자)' % (tot / dur) if not 4 <= tot / dur <= 8 else '')))
+        W = text_rules(recs, zh)
+        bad += [(sev, '%s: %s' % (rule, msg)) for rule, L in W.items() for sev, msg in L]
+        note = '배경음 때문에 쉼이 들리지 않아 목소리와 견주지 못한 장면: %s' % ', '.join(dim) if dim else ''
+        if guess:
+            R.add('음성', min((a for a, _ in guess), key=RANK.get), tag, 'A03 시각표가 없어 자막이 녹음과 따로 넘어감 %d장면' % len(guess), '문장 수로 시간을 똑같이 나눈다. episode.json 의 audio.cues 에 녹음이 말한 문장과 시각을 넣으면 맞는다.', [t for _, t in guess])
+        if bad:
+            R.add('음성', min((a for a, _ in bad), key=RANK.get), tag, 'A03 자막과 목소리가 어긋남 %d건' % len(bad), note, [t for _, t in bad])
+        elif ok:
+            R.add('음성', GRN, tag, 'A03 자막과 목소리 어긋남 0 (%d장면, 문장 %d개)' % (ok, len(recs)), note)
+
+
 def is_slot(rel, root):
     """완성본을 기다리는 0바이트 자리표시(설계상). 언어 폴더 전체가 비었거나, 파일 이름이 언어인 칸.
     같은 언어 폴더에 완성본이 섞여 있으면 빠뜨린 파일이므로 자리표시가 아니다."""
@@ -1469,6 +1591,7 @@ def check_audio(R, root, pages, store, base, scope, only):
         for m in nar:
             bad = build_narration.audit(root, m.group(1), low.get(m.group(2), m.group(2)))
             R.add('음성', RED if bad else GRN, m.group(0), 'A02 낭독 규격 위반 %d건' % len(bad) if bad else 'A02 낭독 규격 통과', '', bad)
+    check_sync_voice(R, root, pages)
     # 통합본 영상 길이와 낭독 MP3
     if scope != 'works' and not only:
         for f in sorted(glob.glob(os.path.join(root, '*-3d.html'))):
@@ -1595,6 +1718,26 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def do_GET(self):
+        """MP3 를 중간부터 재생하려면 Range 요청에 206 으로 답해야 한다(실제 서버와 같다)"""
+        m, f = re.match(r'bytes=(\d+)-(\d*)$', self.headers.get('Range') or ''), self.translate_path(self.path)
+        if not m or not os.path.isfile(f):
+            return super().do_GET()
+        n = os.path.getsize(f)
+        a, b = int(m[1]), min(int(m[2] or n - 1), n - 1)
+        if a > b:
+            self.send_error(416); return
+        self.send_response(206)
+        for k, v in (('Content-Type', self.guess_type(f)), ('Content-Range', 'bytes %d-%d/%d' % (a, b, n)), ('Accept-Ranges', 'bytes'), ('Content-Length', str(b - a + 1))):
+            self.send_header(k, v)
+        self.end_headers()
+        with open(f, 'rb') as h:
+            h.seek(a)
+            try:
+                self.wfile.write(h.read(b - a + 1))
+            except OSError:
+                pass
+
 
 def serve(root):
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=root))
@@ -1690,7 +1833,7 @@ def selftest(args):
 <div id="sci3"><ul>''' + li('dup1') + li('b') + '</ul></div><span id="sci3N">7편</span><div id="mus3"><ul>' + li('dup1') + '</ul></div><span id="mus3N">1편</span><span id="mw3N">1</span>' + '''
 <button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
     scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
-    w('bad-map.html', head % '나쁜 지도' + '''<div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생">재생</button>
+    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생">재생</button>
 <svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg><svg id="oldsign" width="30" height="30" viewBox="0 0 34 36"><path style="fill:#EDBE4F" d="M3 24C3 15.5 9 10.5 17 10.5S31 15.5 31 24z"/></svg>
 <div id="box" style="position:fixed;inset:60px 0 0;background:#aab"></div><script>
 try{speechSynthesis.speak(new SpeechSynthesisUtterance('x'))}catch(e){}
@@ -1713,6 +1856,14 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     ff('specials/bad/audio/en/narration.mp3', '-f', 'lavfi', '-i', 'sine=440:duration=6', '-ar', '44100')
     w('specials/bad/en.srt', '1\n00:00:01,000 --> 00:00:04,000\nLine\n')
     w('specials/bad/media.json', '{"audioOffset":{"en":2.4}}')
+    # A03: 네 장면. 1 맞음 · 2 시각표가 1.2초 늦음 · 3 녹음만 바뀜 · 4 시각표 없음
+    burst = [(0, 1.4), (2.1, 3.0), (3.9, 6.2), (6.8, 7.5), (8.3, 10.1), (10.6, 11.4)]
+    for i in range(4):
+        ff('audio/badmap/scene-%02d.mp3' % (i + 1), '-f', 'lavfi', '-i', 'sine=%d:duration=11.5' % (300 + 40 * i), '-af', "volume='if(%s,1,0)':eval=frame" % '+'.join('between(t,%s,%s)' % b for b in burst))
+    row = [[a, b, '이 문장은 %s 번째 말입니다.' % n, 'This is line %s.' % e, 'これは%sの文です。' % j, '這是%s句話。' % c, '这是%s句话。' % c] for (a, b), n, e, j, c in zip(burst, '첫 두 세 네 다섯 여섯'.split(), 'one two three four five six'.split(), '一つ目 二つ目 三つ目 四つ目 五つ目 六つ目'.split(), '第一 第二 第三 第四 第五 第六'.split())]
+    hsh = [hashlib.md5(open(os.path.join(d, 'audio/badmap/scene-%02d.mp3' % (i + 1)), 'rb').read()).hexdigest()[:8] for i in range(4)]
+    w('episodes/badmap/episode.json', json.dumps(dict(audio=dict(narration={'*': '../../audio/badmap/scene-{nn}.mp3'}, cues=dict(ko=[row, [[r[0] + 1.2, r[1] + 1.2] + r[2:] for r in row][:5], row], md5=[hsh[0], hsh[1], '00000000'])),
+                                                   scenes=[dict(lede='짧다. 이 문장은 앞 문장보다 훨씬 길어서 읽는 데 시간이 오래 걸린다.', points=['끝.'], exam='')] * 4), ensure_ascii=False))
     COSMIC.add('bad-3d')
     zh = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usan_qa_zh.json'), encoding='utf-8'))
     one = lambda s, **k: bool(text_rules([('k', {'ko': s, 'en': s})], zh, **k).get('숫자 줄임'))
@@ -1729,7 +1880,8 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 180px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
-            'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0', 'W03': r'red\|점토 작품.*\[W03\].*BLOCK'}
+            'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
+            'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'A03 시각표 없음': r'\[A03\] 시각표가 없어.* 1장면.*4장면: 최대 약', 'W03': r'red\|점토 작품.*\[W03\].*BLOCK'}
     miss = [k for k, rx in want.items() if not re.search(rx, txt)]
     if not all(t01):
         miss.append('T01 규모별 숫자 규칙 %s' % t01)

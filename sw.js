@@ -1,16 +1,18 @@
-/* 우산노트 서비스 워커 v7 (2027-01-01)
+/* 우산노트 서비스 워커 v7.1 (2027-01-01)
    ① HTML            Network-First: 늘 새 화면을 먼저 받고, 끊겼을 때만 저장해 둔 화면을 보여 준다
    ② JS·CSS·그림·글꼴  Stale-While-Revalidate: 저장본을 바로 쓰고 뒤에서 새로 받아 바꿔 둔다. ?v= 값이 다르면 새 파일이다
    ③ JSON·SRT 등 자료  Network-First: 본문과 짝이 맞아야 하므로 저장본은 끊겼을 때만 쓴다
    ④ 소리·영상        손대지 않는다: 저장하지 않고 브라우저가 직접 받는다(구간 요청 포함)
    ⑤ 다른 저장소(/usanspec/)의 파일은 저장하지 않는다
-   고치는 법: 저장 방식을 바꾸면 VERSION 을 올린다. 새 워커가 켜질 때 이름이 다른 옛 저장소는 모두 지운다 */
+   고치는 법: 저장 방식을 바꾸면 VERSION 을 올린다. 새 워커가 켜질 때 이름이 다른 옛 저장소는 모두 지운다
+   저장해 둔 화면도 없으면 offline.html(5개국어)을 보여 준다. 주소는 그대로라 다시 연결하면 가려던 곳이 열린다 */
 'use strict';
-var VERSION = '7.0';
+var VERSION = '7.1';
 var PAGES = 'usan-pages-' + VERSION, ASSETS = 'usan-assets-' + VERSION, DATA = 'usan-data-' + VERSION;
 var LIMIT = {}; LIMIT[PAGES] = 16; LIMIT[ASSETS] = 320; LIMIT[DATA] = 120;   // 넘치면 오래된 것부터 지운다
 var MAX_BYTES = 8 * 1024 * 1024;                                              // 이보다 큰 응답은 저장하지 않는다
-var PRECACHE = ['/', '/manifest.json', '/icons/icon-192-bv6.png'];
+var OFFLINE = '/offline.html';
+var PRECACHE = ['/', OFFLINE, '/manifest.json', '/icons/icon-192-bv6.png'];
 
 var MEDIA = /\.(mp3|mp4|m4a|m4v|ogg|wav|webm|mov|pdf|zip)$/i;
 var STATIC = /\.(js|mjs|css|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf|otf)$/i;
@@ -79,8 +81,14 @@ self.addEventListener('fetch', function (event) {
   if (req.method !== 'GET' || req.headers.has('range')) return;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin || url.pathname === '/sw.js' || MEDIA.test(url.pathname)) return;
-  if (url.pathname.indexOf('/usanspec/') === 0) return;
-  if (req.mode === 'navigate') { event.respondWith(networkFirst(event, PAGES)); return; }
+  var other = url.pathname.indexOf('/usanspec/') === 0;
+  if (req.mode === 'navigate') {
+    event.respondWith((other ? fetch(req) : networkFirst(event, PAGES)).catch(function (err) {
+      return caches.match(OFFLINE).then(function (r) { if (r) return r; throw err; });
+    }));
+    return;
+  }
+  if (other) return;
   if (STATIC.test(url.pathname)) { event.respondWith(staleWhileRevalidate(event)); return; }
   event.respondWith(networkFirst(event, DATA));
 });

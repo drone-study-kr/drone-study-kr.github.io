@@ -71,6 +71,7 @@ html.usn-hide .usn-cap{ opacity:0; visibility:hidden; pointer-events:none; trans
 .usn-peek li::before{ content:""; position:absolute; left:0; right:0; top:4px; height:1px; background:rgba(201,164,84,.35); } .usn-peek li::after{ content:""; position:absolute; left:50%; top:1px; width:7px; height:7px; margin-left:-3.500px; border-radius:50%; background:#4A5466; }
 .usn-peek li.past::after{ background:#94783F; } .usn-peek li.on{ color:var(--usn-gold2); } .usn-peek li.on::after{ top:-1px; width:11px; height:11px; margin-left:-5.500px; background:var(--usn-gold); }
 html.usn-peek-on .usn-peek{ opacity:1; transform:none; }
+html.usn-snap :is(.usn-wm,.usn-chips,.usn-quad){ transition:none !important; }   /* 자막 줄 수가 바뀔 때는 미끄러지지 않고 바로 비킨다 */
 @media (prefers-reduced-motion:reduce){ .usn-peek,.usn-chips,.usn-quad,.usn-wm,.usn-cap{ transition:none !important; } }
 
 /* ════════ 지도 9편 ════════ */
@@ -85,7 +86,7 @@ html.usn-map .hyb-set-b #v2RowQ, html.usn-map :is(#mvQ1,#mvQ2,#mvSet .mv-note){ 
 html.usn-away :is(.usn-wm,.usn-chips,.usn-quad){ visibility:hidden; }
 html.usn-map .top{ overflow:visible; }
 html.usn-map:not(.ux-fs) #stagePick{ top:var(--usn-ct,60px) !important; } html.usn-map.ux-fs #stagePick{ top:var(--usn-ct,60px) !important; }
-html.usn-map.mv2:not(.ux-fs) body #legend.legend{ top:calc(var(--usn-ct,8px) + var(--usn-pk,0px)) !important; bottom:auto !important; right:auto !important; max-width:calc(100% - 24px) !important; }
+html.usn-map.mv2:not(.ux-fs) body #legend.legend, html.usn-map.mv2.mv-port:not(.ux-fs) body #legend.legend{ top:calc(var(--usn-ct,8px) + var(--usn-pk,0px)) !important; bottom:auto !important; right:auto !important; max-width:calc(100% - 24px) !important; }
 html.usn-map.mv2.mv-wide:not(.ux-fs) body #legend.legend{ top:auto !important; bottom:14px !important; }
 /* 전체화면: 막대가 맨 아래, 그 위에 자막, 그 위에 서명과 칩 */
 html.usn-map.ux-fs.gv2 body :is(#dock,#legend,#speechBar){ translate:none !important; }
