@@ -34,8 +34,8 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
-<script async src="assets/usannote-logo-live.js?v=1.6"></script>
-<script async src="assets/usannote-loader.js?v=2.7" data-home></script>
+<script async src="assets/usannote-logo-live.js?v=1.7"></script>
+<script async src="assets/usannote-loader.js?v=2.8" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['navy','light','dark','pink','orange'].indexOf(t)<0)t='navy';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','navy');}})();
 </script>
@@ -3095,6 +3095,7 @@ html:not([data-theme="navy"]) body .card.acc.c34 > .c34-thumb{ width:52px; heigh
 /* ② 카테고리별 고정 단색 — 2026-12-31: 편마다 달랐던 색을 6개 카테고리 1색씩으로 통일 (좌측 3.5px 띠 + 연도 칩) */
 /* 색 값은 assets/theme-map.json 한 곳에만 있다. usannote-loader.js(data-home)가 카드의 data-topic 을 보고 --card-accent 를 넣는다 */
 [data-topic],.card.acc.c34{ --topic:var(--card-accent,#0E1B2B); }
+html{ --cat-museum:#A67C1A; }   /* 첫 그림용 값. 곧바로 theme-map.json 의 museum 색이 덮는다 */
 html body .card.acc.c34::before{
   content:""; position:absolute; left:0; top:0; bottom:0; width:3.5px; border-radius:12px 0 0 12px;
   background:var(--topic,#0E1B2B); pointer-events:none;
@@ -4261,11 +4262,11 @@ html[data-theme="dark"] nav.gnav.subtabs > .subtab{ color:#A8BCD4; }
 html[data-theme="dark"] nav.gnav.subtabs > .subtab:is(:hover,[aria-selected="true"],[aria-selected="true"]:hover){ color:#F5F7FA; }
 html[data-theme="dark"] nav.gnav.subtabs > .subtab:focus-visible{ outline-color:#F4C95D; }
 /* ═══ 분류 메뉴 최종안(2026-12-31): … 과학·우주 │ 3D 명작관 ═══
-   · 3D 명작관은 글자가 늘 골드(#9A7B45 = assets/theme-map.json 의 museum), 밑줄은 다른 탭과 같은 테마 색
+   · 3D 명작관은 글자가 늘 골드(--cat-museum = assets/theme-map.json 의 museum), 밑줄은 다른 탭과 같은 테마 색
    · 세로 구분선(.gnav-sep)은 3D 명작관 바로 앞을 따라다닌다(설정에서 순서를 바꾸거나 숨겨도)
    · 폰: 다 들어가면 한눈에, 넘치면 가로 스크롤. 더 있는 쪽 끝만 흐려진다(.more-l · .more-r 은 usan-gnav-edge-js) */
 html[data-theme] nav.gnav.subtabs > .subtab[data-sub="museum"],
-html[data-theme] nav.gnav.subtabs > .subtab[data-sub="museum"]:is(:hover,[aria-selected="true"],[aria-selected="true"]:hover){ color:#9A7B45; }
+html[data-theme] nav.gnav.subtabs > .subtab[data-sub="museum"]:is(:hover,[aria-selected="true"],[aria-selected="true"]:hover){ color:var(--cat-museum); }
 /* 3D 명작관은 글자 사이만 좁혀 가로 폭을 줄이고, 구분선은 양옆 빈칸을 줄여 그 자리를 앞 메뉴에 준다 */
 html nav.gnav.subtabs > .subtab[data-sub="museum"]{ font-size:calc(var(--gnav-fs) * .925); letter-spacing:-.07em; word-spacing:.08em; }
 html:not([data-lang="ko"]) nav.gnav.subtabs > .subtab[data-sub="museum"]{ letter-spacing:-.055em; }
@@ -4862,10 +4863,10 @@ html:not([data-lang="ko"]):not([data-lang="en"]) body :is(#mw3,#sci3,#mus3) h3{w
 /* 별 하나만 있는 탭(과학·우주 · 3D 명작관)의 도구 칸: 늘어나지 않게 별 너비로 */
 html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52px;min-width:52px;max-width:52px}html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions .fav-btn{flex:1 1 auto;width:100%;border-radius:999px}
 /* 전체 탭의 대표작 4편 섹션: MUSEUM 라벨 · 제목 옆 위첨자 편수 · 맨 아래 전체보기 버튼 하나 */
-#mw3 .mw3-eb{display:block;margin:0 0 3px;color:#A87F28;font-family:var(--sans);font-size:9.5px;font-weight:800;letter-spacing:.18em;line-height:1.2}html[data-theme="dark"] #mw3 .mw3-eb{color:#E2BE6A}
-#mw3 h2{white-space:nowrap}#mw3 h2 sup{display:inline-block;margin-left:4px;color:#9A7B45;font-size:.58em;font-weight:800;line-height:1;letter-spacing:0;vertical-align:.72em;font-variant-numeric:tabular-nums}html[data-theme="dark"] #mw3 h2 sup{color:#E2BE6A}
-#mw3 .mw3-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:24px auto 0;padding:0 18px;box-sizing:border-box;border:1px solid #9A7B45;border-radius:12px;color:var(--ink);font-family:var(--sans);font-size:14.5px;font-weight:800;line-height:1.2;white-space:nowrap}#mw3 .mw3-all::before{content:none}#mw3 .mw3-all i{color:#9A7B45;font-style:normal}html[data-theme="dark"] #mw3 .mw3-all i{color:#E2BE6A}
-#mw3 .mw3-all:active{background:rgba(154,123,69,.14)}@media(hover:hover){#mw3 .mw3-all:hover{background:rgba(154,123,69,.10)}}
+#mw3 .mw3-eb{display:block;margin:0 0 3px;color:var(--cat-museum);font-family:var(--sans);font-size:9.5px;font-weight:800;letter-spacing:.18em;line-height:1.2}html[data-theme="dark"] #mw3 .mw3-eb{color:#E2BE6A}
+#mw3 h2{white-space:nowrap}#mw3 h2 sup{display:inline-block;margin-left:4px;color:var(--cat-museum);font-size:.58em;font-weight:800;line-height:1;letter-spacing:0;vertical-align:.72em;font-variant-numeric:tabular-nums}html[data-theme="dark"] #mw3 h2 sup{color:#E2BE6A}
+#mw3 .mw3-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:24px auto 0;padding:0 18px;box-sizing:border-box;border:1px solid var(--cat-museum);border-radius:12px;color:var(--ink);font-family:var(--sans);font-size:14.5px;font-weight:800;line-height:1.2;white-space:nowrap}#mw3 .mw3-all::before{content:none}#mw3 .mw3-all i{color:var(--cat-museum);font-style:normal}html[data-theme="dark"] #mw3 .mw3-all i{color:#E2BE6A}
+#mw3 .mw3-all:active{background:color-mix(in srgb,var(--cat-museum) 14%,transparent)}@media(hover:hover){#mw3 .mw3-all:hover{background:color-mix(in srgb,var(--cat-museum) 10%,transparent)}}
 @media(max-width:380px){#mw3 .mw3-lead{font-size:13.5px;letter-spacing:-.01em}}@media(min-width:900px){#mw3 .mw3-all{width:auto;max-width:340px;margin-top:30px}}</style>
         <span class="mw3-eb" aria-hidden="true">MUSEUM</span>
         <h2 id="mw3T"><span data-l="ko">3D 명작관</span><span data-l="en">3D Museum</span><span data-l="ja">3Dミュージアム</span><span data-l="zh-TW">3D 博物館</span><span data-l="zh-CN">3D 博物馆</span><sup id="mw3N"></sup></h2>
