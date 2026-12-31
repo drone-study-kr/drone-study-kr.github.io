@@ -6,7 +6,7 @@
  "docTitle": {"ko": "성경 지도 — 우산노트", "en": "Bible Map — Usan Note", "ja": "聖書地図 — Usan Note", "zh-TW": "聖經地圖 — Usan Note", "zh-CN": "圣经地图 — Usan Note"},
  "description": "아브라함에서 사도 바울까지 — 성경 지도 8장면 인터랙티브 지도와 음성 도슨트",
  "canonical": "https://usannote.com/bible-map.html",
- "ogImage": "https://usannote.com/assets/og/bible-map.jpg",
+ "ogImage": "https://usannote.com/assets/og/bible-map.jpg?v=20270101-cut",
  "yearRange": {"start": "BC 2091", "end": "AD 100"},
  "numbers": "full",
  "projection": {"width": 1000, "height": 625, "lon0": 10, "lat0": 46, "lonSpan": 40, "latSpan": 25, "captionPad": 0.83, "fixed": true, "aspect": "xMidYMid slice"},
