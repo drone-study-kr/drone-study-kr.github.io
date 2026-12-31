@@ -25,7 +25,7 @@
    · 모든 아이콘이 requestAnimationFrame 하나를 같이 쓰고, 화면 밖·탭 비활성이면 멈춘다
    · prefers-reduced-motion: reduce 이면 부딪히는 순간의 정지 화면 한 장만 그린다
    · 우산 꼭지: 좌우 지붕 선과 꼭지가 모두 정점 (32, 20) 한 점에서 시작하는 한 path 를 한 번만 긋는다. 굵기가 같아 꼭지의 둥근 끝이 지붕 선 밖으로 나올 수 없다
-     DOME[1](펴진 우산)과 같은 도형: index.html 의 우산 5곳 · usannote-loader.js · ambient-studio.js. 꼭지 길이를 바꾸면 여기 TOP 도 함께 바꾼다
+     DOME[1](펴진 우산)과 같은 도형: index.html 의 헤더·푸터 마크 · ambient-studio.js. 꼭지 길이를 바꾸면 여기 TOP 도 함께 바꾼다
    · 우산 안쪽과 그 아래는 궤적에서 피하고 한 번 더 오려 내므로 비가 한 픽셀도 들어가지 않는다 */
 (function (W) {
   'use strict';

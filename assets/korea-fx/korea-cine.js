@@ -171,7 +171,7 @@ function monuments(i, p, live, W, H, cu, co, t) {
     var a = m.at[i], on = !live || (p >= a[0] - 3 && p < a[1]); if (!on) return; var o = HOLD[m.id];
     if (!o) { o = HOLD[m.id] = {}; model(m).then(function (q) { o.q = q; o.born = performance.now(); q.g.visible = false; stage.add(q.g); }, function () { o.bad = 1; }); }
     if (!o.q) return; var s = proj(m.ll); if (!s.f || (live && p < a[0])) { o.q.g.visible = false; return; }
-    var rise = live ? ss(0, 1, (p - a[0]) / 5) : 1, out = live && a[1] < 100 ? 1 - ss(a[1] - 3, a[1], p) : 1, hero = live && a.length > 2 ? ss(a[2], a[2] + 5, p) * (1 - ss(a[3] - 1, a[3] + 5, p)) : 0;
+    var rise = live ? ss(0, 1, (p - a[0]) / 2.5) : 1, out = live && a[1] < 100 ? 1 - ss(a[1] - 3, a[1], p) : 1, hero = live && a.length > 2 ? ss(a[2], a[2] + 5, p) * (1 - ss(a[3] - 1, a[3] + 5, p)) : 0;
     var h = mix(m.h, Math.min(m.H, H * .36), hero) * small * out; if (o.q.w * h > W * .86) h = W * .86 / o.q.w; if (h < 4) { o.q.g.visible = false; return; }
     if (s.x < -80 || s.x > W + 80 || s.y < -20 || s.y > H + 120) { o.q.g.visible = false; return; }
     if (hero > 0) { var top = Math.max(8, (padT || 0) + 6), room = (s.y - top) / (o.q.parts ? .98 : 1.06); if (h > room) h = Math.max(m.h * .8, room); }
