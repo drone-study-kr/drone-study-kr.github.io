@@ -116,5 +116,6 @@
 | T01 | 숫자를 줄이지 않는다. 영어 `million`과 한자 숫자(`三百多萬`)도 해당한다 |
 | T02 | 5개국어 빈칸 0, 번체와 간체를 포함한 언어 섞임 0 |
 | A01 | 해설 MP3 -14 LUFS ±1, 최대 피크 -1.5 dBTP 이하, 무음과 0바이트 없음 |
+| A02 | 낭독 `specials/<작품>/audio/<언어>/narration.mp3`는 `scripts/build_narration.py`로 만든다. 48 kHz 모노 128 kbps, -14 LUFS ±0.5, 자막과 오차 0.1초 이내, 0~3초 훅과 엔딩 잘림 0, `media.json`의 `audioOffset` 일치 |
 
 홈 카드의 여백과 띠 규격은 `scripts/card_check.py`가 검사한다. 사실 확인, 승인, 상투어, 번역의 자연스러움, 실제 휴대폰의 속도와 발열은 자동으로 볼 수 없으므로 사람이 확인한다.

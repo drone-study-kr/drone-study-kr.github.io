@@ -71,11 +71,12 @@ SPEC = {
     'T01': ('숫자를 줄이지 않고 끝까지 씀', r'^숫자 줄임|^천 단위'),
     'T02': ('5개국어 빈칸·언어 섞임(번체·간체 포함) 0', r'^빈칸|^언어 섞임'),
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
+    'A02': ('낭독 MP3 48 kHz 모노 128 kbps · 타임코드 오차 0.1초 · 훅과 엔딩 잘림 0 · audioOffset 일치', r'^A02'),
 }
 
 
 def spec_id(r):
-    m = re.match(r'([HS]\d\d) ', r['title'])
+    m = re.match(r'([HSA]\d\d) ', r['title'])
     if m:
         return m.group(1)
     cat = {'S': ('UX', '넘침'), 'T': ('자막',), 'A': ('음성',)}
@@ -1365,6 +1366,15 @@ def check_audio(R, root, pages, store, base, scope, only):
             R.add('음성', min((s for s, _ in bad), key=RANK.get), g, '음성 확인 필요 %d건' % len(bad), info, [x for _, x in sorted(bad, key=lambda z: RANK[z[0]])])
         else:
             R.add('음성', GRN, g, 'MP3 %d개 정상' % len(L), info)
+    # A02 낭독 제작 규격. 기준과 재는 코드는 scripts/build_narration.py 한 곳에 있다
+    nar = [m for m in (re.fullmatch(r'specials/([\w-]+)/audio/([\w-]+)/narration\.mp3', f.replace(os.sep, '/')) for f in real) if m]
+    if nar:
+        sys.dont_write_bytecode = True
+        import build_narration
+        low = {l.lower(): l for l in LANGS}
+        for m in nar:
+            bad = build_narration.audit(root, m.group(1), low.get(m.group(2), m.group(2)))
+            R.add('음성', RED if bad else GRN, m.group(0), 'A02 낭독 규격 위반 %d건' % len(bad) if bad else 'A02 낭독 규격 통과', '', bad)
     # 통합본 영상 길이와 낭독 MP3
     if scope != 'works' and not only:
         for f in sorted(glob.glob(os.path.join(root, '*-3d.html'))):
@@ -1597,6 +1607,9 @@ window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.
     ff('audio/bad/s-01.mp3', '-f', 'lavfi', '-i', 'sine=440:duration=6', '-af', "volume=8,volume=0:enable='between(t,2,5)'")
     ff('audio/bad/mute.mp3', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', '4')
     w('audio/bad/zero.mp3', b'', 'wb')
+    ff('specials/bad/audio/en/narration.mp3', '-f', 'lavfi', '-i', 'sine=440:duration=6', '-ar', '44100')
+    w('specials/bad/en.srt', '1\n00:00:01,000 --> 00:00:04,000\nLine\n')
+    w('specials/bad/media.json', '{"audioOffset":{"en":2.4}}')
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
@@ -1605,7 +1618,8 @@ window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 1곳', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
-            '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99'}
+            '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
+            'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0'}
     miss = [k for k, rx in want.items() if not re.search(rx, txt)]
     if check_sync(d) != (['H05'], ['H99']):
         miss.append('규격 번호 동기화 검사')

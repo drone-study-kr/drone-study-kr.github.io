@@ -1,0 +1,32 @@
+{
+  "_": "낭독 성우 한 곳 고정. 언어마다 1명, 속도(rate)·피치(pitch)도 여기서만 바꾼다. 기본 엔진(edge-tts)은 scripts/build_narration.py 에 고정되어 있고 키가 필요 없다. 다른 엔진은 engines 에 항목만 추가하고 --engine 이름 으로 부른다. 키는 환경 변수 이름(key_env)만 적고 값은 절대 적지 않는다(공개 저장소). type = edge | http | command. test:true 인 엔진의 결과는 사이트 파일을 덮어쓰지 않는다",
+  "engines": {
+    "edge-tts": {
+      "type": "edge",
+      "voices": {
+        "ko": { "voice": "ko-KR-HyunsuMultilingualNeural", "rate": "+0%", "pitch": "+0Hz" },
+        "en": { "voice": "en-US-AndrewNeural", "rate": "-5%", "pitch": "+0Hz" },
+        "ja": { "voice": "ja-JP-KeitaNeural", "rate": "+0%", "pitch": "+0Hz" },
+        "zh-TW": { "voice": "zh-TW-YunJheNeural", "rate": "+0%", "pitch": "+0Hz" },
+        "zh-CN": { "voice": "zh-CN-YunyangNeural", "rate": "+0%", "pitch": "+0Hz" }
+      }
+    },
+    "elevenlabs": {
+      "type": "http",
+      "key_env": "ELEVENLABS_API_KEY",
+      "url": "https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128",
+      "headers": { "xi-api-key": "{key}" },
+      "body": { "text": "{text}", "model_id": "eleven_v3" },
+      "voices": { "*": { "voice": "JBFqnCBsd6RMkjVDRZzb" } }
+    },
+    "espeak": {
+      "type": "command",
+      "test": true,
+      "cmd": ["espeak-ng", "-v", "{voice}", "-s", "{rate}", "-w", "{out}", "-f", "{text_file}"],
+      "voices": {
+        "ko": { "voice": "ko", "rate": "230" }, "en": { "voice": "en-us", "rate": "175" }, "ja": { "voice": "ja", "rate": "340" },
+        "zh-TW": { "voice": "cmn", "rate": "230" }, "zh-CN": { "voice": "cmn", "rate": "230" }
+      }
+    }
+  }
+}
