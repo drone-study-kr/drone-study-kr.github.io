@@ -1,14 +1,15 @@
-/* 우산노트 라이브 아이콘 v2.2 (2026-12-31)
+/* 우산노트 라이브 아이콘 v2.3 (2026-12-31)
    비 = 0·1 이 하나씩, 저마다 다른 때 · 자리 · 크기 · 빠르기로 운석처럼 꼬리를 끌며 떨어진다. 줄도 없고 되풀이되는 주기도 없다
    우산 위: 지붕에 맞은 숫자는 금빛으로 물들며 살짝 튀고 곡면을 따라 또르륵 흘러 처마 밖으로 떨어진다(한 번에 셋까지)
    우산 옆: 바닥에 똑 떨어져 작게 튀고 납작한 물결을 남긴다.   우산 밑: 비가 오지 않는다
    펴질 때 둘레로 퍼지는 고리 · 점 무리 · 번지는 빛은 그리지 않는다
 
-   처음 한 번 (헤더 · 푸터가 같은 코드, 합쳐 2.6초)
+   처음 한 번 (헤더 · 푸터가 같은 코드, 합쳐 2.8초)
      빈 하늘 → 접힌 우산 둘레로 비가 조금씩 떨어짐(0.95초) → 0.35초 올라옴 → easeOutBack 으로 활짝, 둘레와 밑에 있던 비를 옆으로 털어 내고 좌우로 한 번 턺
+     → 9시에 있던 분침이 딱 · 딱 · 딱 세 번 움직여 12시에 멈춤
      마크가 화면에 처음 들어올 때 한 번만 재생한다(IntersectionObserver). 홈 첫 화면(#usanSplash)이 덮고 있으면 걷히기 시작할 때까지 접힌 채 기다린다
      크기를 늘리지 않고 path 의 점을 옮기므로 선 굵기(3.2)와 꼭지 정점(돌출 0px)은 모든 프레임에서 같다
-     그 뒤로는 setTheme 으로 색이 바뀔 때마다(홈의 탭) 보이는 마크가 0.26초 동안 접혔다가 바로 다시 펴지며 비를 털어 낸다. 접히는 중에 또 누르면 색만 바뀌고 이어서 한 번만 펴진다
+     그 뒤로는 setTheme 으로 색이 바뀔 때마다(홈의 탭) 보이는 마크가 0.26초 동안 접혔다가 바로 다시 펴지며 비를 털어 낸다(분침도 다시 세 번). 한 번에 한 번만: 움직이는 동안 또 누르면 색만 바뀐다
      prefers-reduced-motion: reduce 이면 처음부터 펴진 우산. 끄려면 data-usan-logo-live='{"intro":false}'
 
    쓰는 법
@@ -37,7 +38,7 @@
     var CX = 32, CY = 38, OUT = 19.6, TOP = 15.6;          /* 지붕은 반지름 18 의 반원 + 선 두께 절반 1.6, 꼭지 끝 = 17.2 - 1.6 */
     var RG = 2.35, MID = .36;                              /* 숫자의 반지름 · 글자 크기에 곱하면 가운데에서 밑줄까지 */
     var TAIL = .42;                                        /* 꼬리 = 지나온 0.42초의 길. 빠를수록 길고, 지붕에서는 곡면을 따라 휜다 */
-    var ROLL = 3, STILL = 29.6;                            /* 한 번에 구르는 숫자는 셋까지 · 정지 화면의 시각 */
+    var ROLL = 3, STILL = 20.3;                            /* 한 번에 구르는 숫자는 셋까지 · 정지 화면의 시각 */
     function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
     function blend(a, b, k) { return k ? [0, 1, 2].map(function (z) { return Math.round(a[z] + (b[z] - a[z]) * k); }) : a; }
     function ink(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + clamp(a, 0, 1).toFixed(3) + ')'; }
@@ -57,17 +58,20 @@
       return [d + 'zM32 ' + (20 + dy).toFixed(3) + 'v-2.8', 'M32 ' + (45 - 7 * k + dy).toFixed(3) + 'V' + (49 + dy).toFixed(3) + 'a4.5 4.5 0 0 1-9 0'];
     }
 
-    /* ───── 우산의 움직임 ───── { k: 펴진 정도, dy: 위아래, hand: 시곗바늘 크기, rot: 기울기(도), tau: 펴지기 시작한 뒤의 초(접혀 있으면 음수) }. 다 끝나면 null */
-    var WET = .95, RISE = .35, POP = .5, FOLD = .26, DONE = 1.3;      /* 접힌 채 비를 맞는 시간 · 올라오는 시간 · 펴지는 시간 · 접히는 시간 · 펴지기 시작해 끝날 때까지 */
+    /* ───── 우산의 움직임 ───── { k: 펴진 정도, dy: 위아래, hand: 시곗바늘 크기, min: 분침의 각도(도, 0 = 12시), rot: 기울기(도), tau: 펴지기 시작한 뒤의 초(접혀 있으면 음수) }. 다 끝나면 null */
+    var WET = .95, RISE = .35, POP = .5, FOLD = .26, DONE = 1.45;      /* 접힌 채 비를 맞는 시간 · 올라오는 시간 · 펴지는 시간 · 접히는 시간 · 펴지기 시작해 끝날 때까지 */
     function back(z) { z = clamp(z, 0, 1) - 1; return 1 + 2.70158 * z * z * z + 1.70158 * z * z; }
+    /* 분침: 9시 → 10시 → 11시 → 12시. 한 칸마다 살짝 지나쳤다가 멎는다 */
+    var TICK = [.56, .84, 1.12];
+    function minute(tau) { for (var a = -90, i = 0; i < 3; i++) if (tau > TICK[i]) a += 30 * back((tau - TICK[i]) / .16); return a; }
     function opening(tau) {
       if (tau >= DONE) return null; var k = back(tau / POP), s = clamp((tau - .22) / .85, 0, 1);
-      return { k: k, dy: -3 * (1 - k), hand: back((tau - .14) / .36), rot: 6 * Math.sin(2 * PI * (tau - .22) / .34) * Math.pow(1 - s, 1.6) * (s > 0 ? 1 : 0), tau: tau };      /* 펴자마자 좌우로 털기 */
+      return { k: k, dy: -3 * (1 - k), hand: back((tau - .14) / .36), min: minute(tau), rot: 6 * Math.sin(2 * PI * (tau - .22) / .34) * Math.pow(1 - s, 1.6) * (s > 0 ? 1 : 0), tau: tau };      /* 펴자마자 좌우로 털기 */
     }
-    function first(u) { if (u >= WET + RISE) return opening(u - WET - RISE); var r = 1 - clamp((u - WET) / RISE, 0, 1); return { k: 0, dy: 4 - 7 * (1 - r * r * r), hand: 0, rot: 0, tau: -1 }; }
+    function first(u) { if (u >= WET + RISE) return opening(u - WET - RISE); var r = 1 - clamp((u - WET) / RISE, 0, 1); return { k: 0, dy: 4 - 7 * (1 - r * r * r), hand: 0, min: -90, rot: 0, tau: -1 }; }
     function refold(u, f) {
       if (u >= FOLD) return opening(u - FOLD); var z = clamp(u / FOLD, 0, 1); z = z * z * (3 - 2 * z);
-      return { k: f.k * (1 - z), dy: f.dy + (-3 - f.dy) * z, hand: Math.max(0, f.hand * (1 - 1.5 * z)), rot: f.rot * (1 - z), tau: -1 };
+      return { k: f.k * (1 - z), dy: f.dy + (-3 - f.dy) * z, hand: Math.max(0, f.hand * (1 - 1.5 * z)), min: f.min, rot: f.rot * (1 - z), tau: -1 };
     }
 
     /* ───── 비 ───── 숫자마다 태어나는 때 · 자리 · 크기 · 빠르기가 다르다. 줄도 주기도 없다
@@ -119,7 +123,7 @@
       }
       function step(h) {
         var i, d, z; t += h; if (ph) { pose = ph.f(t - ph.t0, ph.from); if (!pose) ph = null; }
-        if (t >= next) { spawn(); next = t + (shaken ? R(.06, .34) : R(.07, .17)); }                          /* 고르지 않은 간격 */
+        if (t >= next) { spawn(); next = t + (shaken ? R(.03, .2) : R(.05, .12)); }                          /* 고르지 않은 간격 */
         if (!shaken && (!pose || pose.tau > .04)) { shaken = true; drops.forEach(function (d) { if (Math.abs(d.x - CX) < 22 && d.y > 7) toss(d); }); }      /* 활짝: 둘레의 비를 모두 털어 낸다 */
         for (i = drops.length - 1; i >= 0; i--) {
           d = drops[i]; d.age += h; d.rot += d.w * h;
@@ -143,8 +147,8 @@
       this.run = function (dt) { for (dt = Math.min(dt, 60); dt > 1e-6; dt -= 1 / 60) step(Math.min(dt, 1 / 60)); return this; };
       this.pose = function () { return pose; };
       this.busy = function () { return !!ph; };
-      /* 접었다가 다시 편다. 이미 접히는 중이면 그대로 둔다 */
-      this.flap = function () { if (ph && ph.f === refold && t - ph.t0 < FOLD) return; ph = { f: refold, t0: t, from: pose || { k: 1, dy: 0, hand: 1, rot: 0 } }; shaken = false; };
+      /* 접었다가 다시 편다. 이미 움직이는 중이면 다시 시작하지 않는다 */
+      this.flap = function () { if (ph) return; ph = { f: refold, t0: t, from: { k: 1, dy: 0, hand: 1, min: 0, rot: 0 } }; shaken = false; };
       this.list = function () { return drops.map(function (d) { return { m: d.m, x: d.x, y: d.y, ch: d.ch }; }); };
       this.draw = function (g, px, tone) { paint(g, px, tone, pose, drops, rips, t); };
     }
@@ -220,12 +224,12 @@
     r = o && o.rot ? 'rotate(' + o.rot.toFixed(2) + ' 32 44)' : ''; [p.dome, p.stem].forEach(function (e) { if (r) e.setAttribute('transform', r); else e.removeAttribute('transform'); });
     p.hands.forEach(function (h) {
       if (!o) { h.removeAttribute('transform'); h.style.opacity = ''; return; }
-      h.setAttribute('transform', r + 'translate(32 ' + (29.5 + o.dy).toFixed(3) + ') scale(' + Math.max(0, o.hand).toFixed(3) + ') translate(-32 -29.5)'); h.style.opacity = Math.min(1, Math.max(0, o.hand * 1.6)).toFixed(2);
+      h.setAttribute('transform', r + 'translate(32 ' + (29.5 + o.dy).toFixed(3) + ') scale(' + Math.max(0, o.hand).toFixed(3) + ') ' + (h === p.minute ? 'rotate(' + o.min.toFixed(2) + ') ' : '') + 'translate(-32 -29.5)'); h.style.opacity = Math.min(1, Math.max(0, o.hand * 1.6)).toFixed(2);
     });
   }
   function anatomy(host) {
     var p = host.querySelectorAll('svg > path'), c = host.querySelector('svg > circle'); if (p.length !== 4 || !c) return null;
-    return { dome: p[0], stem: p[1], hands: [c, p[2], p[3]], d: [p[0].getAttribute('d'), p[1].getAttribute('d')] };
+    return { dome: p[0], stem: p[1], hands: [c, p[2], p[3]], minute: p[2], d: [p[0].getAttribute('d'), p[1].getAttribute('d')] };
   }
   function paint(it, t) {
     var w = it.world; if (reduced) { it.wait = false; if (w.pose()) w = it.world = new C.World(1, true); w = still(C.STILL, true); } else if (frozen !== null) w = still(frozen, !it.parts); else advance(it, t);
@@ -337,7 +341,7 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '2.2', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge, World: C.World, shape: C.shape,
+    version: '2.3', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge, World: C.World, shape: C.shape,
     /* 검사용: freeze(초) = 펴기 시작한 지 그만큼 지난 그림(같은 값이면 늘 같다) · replay() = 처음부터 다시 */
     freeze: function (t) { frozen = t; sync(); }, resume: function () { frozen = null; sync(); },
     replay: function () { if (!reduced) list.forEach(function (it) { if (it.parts) { it.world = new C.World(Math.random() * 1e9 | 0); it.wait = true; } }); sync(); },
