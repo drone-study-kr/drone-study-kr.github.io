@@ -1,5 +1,6 @@
 # 우산노트 전편 자동 QA. Actions → Usan QA → Run workflow 를 누르면 끝.
 # 결과: 실행 화면의 요약 표 + Artifacts 의 qa_report.html (누르면 브라우저에서 바로 열림)
+# GPU 없는 서버라 3D 가 느려서 9개로 나눠 동시에 돌리고 마지막에 하나로 합친다.
 name: Usan QA
 
 on:
@@ -21,16 +22,18 @@ concurrency:
   group: usan-qa
   cancel-in-progress: false
 
+env:
+  SCOPE: ${{ inputs.scope == '지도만' && 'maps' || inputs.scope == '명작관·스페셜만' && 'works' || 'all' }}
+
 jobs:
-  qa:
-    name: 전편 검사
+  selftest:
+    name: 검사기 자가 점검
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
-    steps:
+    timeout-minutes: 15
+    steps: &setup
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-
       - name: 도구 설치 (크롬 · ffmpeg · 한중일 글꼴)
         run: |
           sudo apt-get update -qq
@@ -38,32 +41,72 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/v"
           "$RUNNER_TEMP/v/bin/pip" install -q playwright==1.63.0 pillow numpy
           "$RUNNER_TEMP/v/bin/playwright" install --with-deps chromium >/dev/null
-
-      - name: 검사기 자가 점검 (심어 둔 버그를 모두 잡는지)
-        run: '"$RUNNER_TEMP/v/bin/python" scripts/usan_qa.py --selftest'
-
-      - name: 라이브 전편 검사
+          echo "$RUNNER_TEMP/v/bin" >> "$GITHUB_PATH"
+      - name: 실행
         env:
-          SCOPE: ${{ inputs.scope }}
+          PART: ${{ matrix.part }}
         run: |
-          case "$SCOPE" in
-            지도만) s=maps ;;
-            명작관·스페셜만) s=works ;;
-            *) s=all ;;
-          esac
-          "$RUNNER_TEMP/v/bin/python" -u scripts/usan_qa.py --scope "$s" --out qa_out
-          cat qa_out/qa_summary.md >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$PART" ]; then python -u scripts/usan_qa.py --selftest
+          else python -u scripts/usan_qa.py --scope "$SCOPE" --shard "$PART/9" --out part; fi
+      - name: 묶음 결과 보관
+        if: matrix.part
+        uses: actions/upload-artifact@v7
+        with:
+          name: part-${{ matrix.part }}
+          path: part/
+          retention-days: 1
 
+  browser:
+    name: 화면 검사
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps: *setup
+
+  report:
+    name: 링크 · 자막 · 음성 + 리포트
+    needs: [selftest, browser]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: write   # 합친 뒤 임시 묶음(part-*)을 지우는 데만 쓴다
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: 도구 설치
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg >/dev/null
+          python3 -m venv "$RUNNER_TEMP/v"
+          "$RUNNER_TEMP/v/bin/pip" install -q pillow numpy
+      - name: 합치기
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p 'part-*' -D parts
+          t=$(date -d "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)" +%s)
+          "$RUNNER_TEMP/v/bin/python" -u scripts/usan_qa.py --scope "$SCOPE" --merge parts --started "$t" --out qa_out
+          cat qa_out/qa_summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: 리포트 올리기 (누르면 바로 열림)
         uses: actions/upload-artifact@v7
         with:
           path: qa_out/qa_report.html
           archive: false
           retention-days: 30
-
       - name: 요약 JSON · 캡처 원본 올리기
         uses: actions/upload-artifact@v7
         with:
           name: qa_all
           path: qa_out/
           retention-days: 30
+      - name: 임시 묶음 지우기
+        continue-on-error: true
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?per_page=100" --jq '.artifacts[]|select(.name|startswith("part-"))|.id' |
+            while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done

@@ -478,7 +478,7 @@ async def one_view(pw, args, R, base, pg, view, store):
                 pass
         await cdp.send('Page.startScreencast', dict(format='jpeg', quality=60, maxWidth=W, maxHeight=H, everyNthFrame=1))
         t1 = time.time()
-        while time.time() - t1 < 2.0 or (len(frames) < 10 and time.time() - t1 < 9.0):
+        while time.time() - t1 < 2.0 or (len(frames) < 10 and time.time() - t1 < 12.0):
             await p.wait_for_timeout(120)
         await cdp.send('Page.stopScreencast')
         flicker(R, tag, vlab, frames, key)
@@ -676,7 +676,7 @@ def judge_page(R, pg, S):
     elif clay['near']:
         info += ' · NearestFilter %d장(맞춤 셰이더의 지역 번호표로 보임)' % len(clay['near'])
     warn += ['1024px 미만 전체 지도형(2:1) 텍스처: ' + ', '.join(clay['small'][:4])] if clay['small'] else []
-    if clay['score'] >= CLAY_WARN:
+    if clay['score'] >= CLAY_WARN and pg['kind'] != 'map':       # 지도는 면을 평평하게 칠하는 도해라 점수만 적는다
         warn.append('점토 느낌 의심(%d점 이상)' % CLAY_WARN)
     R.add('화질', YEL if warn else GRN, tag, '화질 개선 후보 %d건 · 점토 %d점' % (len(warn), clay['score']) if warn else '점토 %d점 · 저해상도 늘림 0' % clay['score'], info, warn, shot=x['shot'])
 
@@ -1277,18 +1277,40 @@ def run(args):
     pages = discover(root, args.scope, args.only)
     if not pages:
         sys.exit('검사할 페이지가 없습니다: --scope %s --only %s' % (args.scope, args.only))
+    if args.shard:                                               # 1/9 … 9/9: 브라우저 검사만 나눠서
+        i, n = map(int, args.shard.split('/'))
+        pages = pages[i - 1::n]
     srv = None
     base = args.base.rstrip('/')
     if args.local:
         srv, base = serve(root)
     R = Report()
     print('대상 %d편 · %s' % (len(pages), base), flush=True)
+    if args.shard:
+        store = asyncio.run(run_browser(R, args, base, pages)) if pages else {}
+        os.makedirs(args.out, exist_ok=True)
+        json.dump(dict(rows=R.rows, sheet=R.sheet, store={k: dict(data=v.get('data'), clay=v.get('clay'), mobile=dict(shot=v.get('mobile', {}).get('shot'))) for k, v in store.items()},
+                       img={k: base64.b64encode(v).decode() for k, v in R.img.items()}),
+                  open(os.path.join(args.out, 'part_%d.json' % i), 'w', encoding='utf-8'), ensure_ascii=False)
+        if srv:
+            srv.shutdown()
+        return R, Counter(x['sev'] for x in R.rows)
     links = {}
     if not args.only:
         print('① 링크', flush=True)
         links = check_links(R, base, root, pages, args.scope, args.local)
     print('② 브라우저', flush=True)
-    store = asyncio.run(run_browser(R, args, base, pages))
+    if args.merge:
+        store = {}
+        for f in sorted(glob.glob(os.path.join(args.merge, '**', 'part_*.json'), recursive=True)):
+            d = json.load(open(f, encoding='utf-8'))
+            R.rows += d['rows']; R.sheet += d['sheet']; store.update(d['store'])
+            R.img.update({k: base64.b64decode(v) for k, v in d['img'].items()})
+        for pg in pages:
+            if pg['path'] not in store:
+                R.add('실행', RED, '%s (%s)' % (pg['name'], pg['path']), '브라우저 검사 결과가 없음', '이 편을 맡은 작업이 중간에 끝났습니다. 다시 실행해 보세요.')
+    else:
+        store = asyncio.run(run_browser(R, args, base, pages))
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
     print('④ 음성', flush=True)
@@ -1299,7 +1321,7 @@ def run(args):
                 scope=args.scope, scope_ko={'all': '전체', 'maps': '지도만', 'works': '명작관·스페셜만'}[args.scope] + (' · ' + args.only if args.only else ''),
                 pages=len(pages), links=links, subs=subs, audio={k: v for k, v in audio.items() if k != 'loudness'}, loudness=audio.get('loudness', {}),
                 clay={p['path']: (store.get(p['path'], {}).get('clay') or {}).get('score') for p in pages},
-                page_order=['%s (%s)' % (p['name'], p['path']) for p in pages], seconds=int(time.time() - t0))
+                page_order=['%s (%s)' % (p['name'], p['path']) for p in pages], seconds=int(time.time() - (args.started or t0)))
     cnt = write_report(R, args.out, meta)
     print('🔴 %d · 🟡 %d · 🟢 %d · %d초 → %s/qa_report.html' % (cnt[RED], cnt[YEL], cnt[GRN], meta['seconds'], args.out), flush=True)
     return R, cnt
@@ -1326,7 +1348,7 @@ window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.
     ff('audio/bad/s-01.mp3', '-f', 'lavfi', '-i', 'sine=440:duration=6', '-af', "volume=8,volume=0:enable='between(t,2,5)'")
     ff('audio/bad/mute.mp3', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', '4')
     w('audio/bad/zero.mp3', b'', 'wb')
-    a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
+    a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
     want = {'404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
@@ -1365,7 +1387,10 @@ def main():
     a.add_argument('--only', default='')
     a.add_argument('--out', default='qa_out')
     a.add_argument('--workers', type=int, default=2)
+    a.add_argument('--started', type=float, default=0, help='나눠 돌릴 때 전체가 시작된 시각(초)')
     a.add_argument('--chrome', default=os.environ.get('USAN_QA_CHROME', ''))
+    a.add_argument('--shard', default='', help='i/n: 페이지를 n묶음으로 나눠 i번째 묶음의 브라우저 검사만 하고 part_i.json 으로 저장')
+    a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
     args = a.parse_args()
