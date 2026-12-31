@@ -1,0 +1,1380 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""우산노트 전편 자동 QA  (GitHub → Actions → Usan QA → Run workflow)
+
+한 번 실행으로 아래를 모두 검사하고 qa_report.html · qa_summary.json 을 만든다.
+  링크    모든 페이지·그림·MP3·JS·CSS·초상화의 HTTP 상태
+  실행    콘솔 에러, pageerror, 가로 넘침 (390×844 · 1440×900)
+  깜빡임  재생 중 2초 연속 프레임의 밝기 급락·검은 타일
+  화질    점토 느낌 점수, NearestFilter, 1024px 미만 늘림, MeshBasicMaterial 비율
+  UX      재생 단추, 탐험 모드 재생 단추, 우측 상단 공용 단추, usannote.com, 내부 개발 수치 노출
+  자막    5개국어 빈칸, 언어 섞임, 약어·숫자, 언어별 숫자 불일치, 타임코드 겹침
+  음성    MP3 존재, 0바이트, 무음, 장면 길이 불일치, 라우드니스(-14 LUFS / -1.5 dBTP)
+
+쓰는 법
+  python scripts/usan_qa.py                       라이브(https://usannote.com) 전체
+  python scripts/usan_qa.py --local               저장소 파일을 로컬 서버로 띄워 검사(배포 전)
+  python scripts/usan_qa.py --scope maps|works    지도만 | 명작관·스페셜만
+  python scripts/usan_qa.py --only roman          이름에 roman 이 들어간 편만
+  python scripts/usan_qa.py --selftest            일부러 넣은 버그를 검사기가 모두 잡는지 확인
+필요한 것: playwright(크롬), pillow, numpy, ffmpeg
+
+새 작품은 *-map.html, museum/*.html, specials/*-3d.html 로 올리면 자동으로 목록에 들어온다.
+"""
+import argparse, asyncio, base64, functools, glob, hashlib, html, http.server, io, json, os, re, shutil
+import subprocess, sys, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+
+VERSION = '1.0'
+LIVE = 'https://usannote.com'
+KST = timezone(timedelta(hours=9))
+RED, YEL, GRN = 'red', 'yellow', 'green'
+RANK = {RED: 0, YEL: 1, GRN: 2}
+LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN']
+LANG_KO = {'ko': '한국어', 'en': '영어', 'ja': '일본어', 'zh-TW': '번체', 'zh-CN': '간체'}
+VIEWS = [('mobile', 390, 844), ('desktop', 1440, 900)]
+NO_PLAY = {'museum/world-architecture-3d.html'}     # 재생이 없는 전시형 작품(설계상)
+CATS = ['링크', '실행', '넘침', '깜빡임', '화질', 'UX', '자막', '음성']
+
+# 기준값은 여기서만 바꾼다
+LUFS, LUFS_TOL, TP_MAX, TP_TOL = -14.0, 1.0, -1.5, 0.1   # TP_TOL: 재는 도구의 반올림 오차
+SILENCE_DB, SILENCE_SEC = -50, 1.5
+FILM_TOL = 1.5            # 통합본 영상 길이와 MP3 길이의 허용 차이(초)
+RATE_TOL = 0.60           # 같은 편 안에서 글자 수 대비 낭독 길이가 이만큼 벗어나면 장면이 뒤바뀐 의심
+LOAD_LIMIT = 75           # 로딩 화면이 이 시간 안에 끝나야 한다(초, 소프트웨어 렌더러 기준)
+DROP, RECOVER = 0.60, 0.85
+CLAY_WARN = 70
+EXPLORER = 'https://usannote.com'
+
+
+# ────────────────────────────── 결과 모음 ──────────────────────────────
+class Report:
+    def __init__(self):
+        self.rows, self.img, self.sheet = [], {}, []
+
+    def add(self, cat, sev, page, title, detail='', items=None, shot=None):
+        items = [str(x) for x in (items or [])]
+        self.rows.append(dict(cat=cat, sev=sev, page=page, title=title, detail=str(detail),
+                              items=items[:40], more=max(0, len(items) - 40), shot=shot))
+
+    def image(self, im, width=None, q=58):
+        if width and im.width > width:
+            im = im.resize((width, round(im.height * width / im.width)))
+        b = io.BytesIO()
+        im.convert('RGB').save(b, 'JPEG', quality=q, optimize=True)
+        k = 'i' + hashlib.md5(b.getvalue()).hexdigest()[:10]
+        self.img[k] = b.getvalue()
+        return k
+
+
+# ────────────────────────────── 대상 페이지 ──────────────────────────────
+def title_of(path):
+    try:
+        s = open(path, encoding='utf-8').read(20000)
+    except OSError:
+        return os.path.basename(path)
+    m = re.search(r'<title>([^<]+)</title>', s)
+    t = html.unescape(m.group(1)) if m else os.path.basename(path)
+    return re.split(r'\s+[—|·-]\s+', t)[0].strip()[:40]
+
+
+def discover(root, scope, only):
+    out = []
+    def put(kind, rel):
+        out.append(dict(kind=kind, path=rel, url='' if rel == 'index.html' else rel,
+                        name='메인' if rel == 'index.html' else title_of(os.path.join(root, rel))))
+    if scope == 'all':
+        put('main', 'index.html')
+    if scope in ('all', 'maps'):
+        for f in sorted(glob.glob(os.path.join(root, '*-map.html'))):
+            put('map', os.path.relpath(f, root))
+    if scope in ('all', 'works'):
+        for f in sorted(glob.glob(os.path.join(root, 'museum', '*.html'))):
+            put('museum', os.path.relpath(f, root))
+        for f in sorted(glob.glob(os.path.join(root, 'specials', '*-3d.html'))):
+            put('special', os.path.relpath(f, root))
+    return [p for p in out if not only or only in p['path']]
+
+
+# ────────────────────────────── HTTP ──────────────────────────────
+def http_get(url, method='GET', tries=3):
+    err = 0
+    for k in range(tries):
+        try:
+            rq = urllib.request.Request(url, method=method, headers={
+                'User-Agent': 'UsanQA/' + VERSION, 'Accept-Encoding': 'identity', 'Cache-Control': 'no-cache'})
+            with urllib.request.urlopen(rq, timeout=40) as r:
+                body = r.read() if method == 'GET' else b''
+                n = r.headers.get('content-length')
+                return r.status, body, int(n) if n and n.isdigit() else (len(body) if body else None)
+        except urllib.error.HTTPError as e:
+            if e.code < 500 and e.code != 429:
+                return e.code, b'', None
+            err = e.code
+        except Exception as e:                                   # 시간 초과·연결 끊김
+            err = 'ERR ' + type(e).__name__
+        time.sleep(1.5 * (k + 1))
+    return err, b'', None
+
+
+ASSET = r'(?:html|js|mjs|css|json|png|jpe?g|webp|avif|gif|svg|ico|mp3|m4a|ogg|wav|mp4|webm|woff2?|ttf|otf|pdf|xml|webmanifest|srt|vtt|glb|gltf|bin|wasm|hdr|ktx2)'
+
+
+def refs_in_html(s):
+    """HTML 태그가 가리키는 주소. <script> 안의 글은 따로 다룬다."""
+    out = []
+    bare = re.sub(r'(<script\b[^>]*>).*?</script>', r'\1</script>', s, flags=re.S | re.I)
+    bare = re.sub(r'<!--.*?-->', '', bare, flags=re.S)
+    styles = re.findall(r'<style\b[^>]*>(.*?)</style>', bare, flags=re.S | re.I)
+    bare = re.sub(r'<style\b[^>]*>.*?</style>', '', bare, flags=re.S | re.I)
+    for tag in re.findall(r'<[a-zA-Z][^>]*>', bare):
+        for m in re.finditer(r'\b(?:href|src|poster|data-src|data-poster|data-href)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')', tag):
+            v = m.group(1) or m.group(2) or ''
+            if m.group(0).startswith('data-') and not re.search(r'[./]', v):     # data-src="refs" 같은 이름표
+                continue
+            out.append(v)
+        for m in re.finditer(r'\bsrcset\s*=\s*"([^"]*)"', tag):
+            out += [x.strip().split(' ')[0] for x in m.group(1).split(',') if not x.strip().startswith('data:')]
+        m = re.search(r'(?:property|name)="(?:og:image|twitter:image|og:video)"[^>]*content="([^"]+)"', tag)
+        if m:
+            out.append(m.group(1))
+        out += css_urls(tag)
+    for st in styles:
+        out += css_urls(st)
+    return [html.unescape(x).strip() for x in out]
+
+
+def css_urls(s):
+    s = re.sub(r'/\*.*?\*/', '', s, flags=re.S)
+    return [m.group(2) for m in re.finditer(r'url\(\s*(["\']?)([^"\')]{1,400})\1\s*\)', s) if not m.group(2).startswith(('data:', '#', '%23'))]
+
+
+def refs_in_code(s):
+    """JS·JSON 문자열 속 파일 주소. 뒤에 글자를 이어 붙이는 조각은 뺀다."""
+    out = set()
+    s = re.sub(r'/\*.*?\*/', '', s, flags=re.S)
+    for m in re.finditer(r'(["\'`])((?:https://usannote\.com/|\.{0,2}/)?[\w][\w\-./]*/[\w\-.]+\.' + ASSET + r')(?:\?[\w=.\-]*)?\1', s):
+        tail = s[max(0, m.start() - 12):m.start()].rstrip()
+        if not tail.endswith('+') and '...' not in m.group(2) and not re.search(r'[가-힣]', m.group(2)):
+            out.add(m.group(2))
+    return out
+
+
+def check_links(R, base, root, pages, scope, local):
+    origin = base.rstrip('/')
+    host = urllib.parse.urlparse(origin).netloc
+    ok_hosts = {host, 'usannote.com', 'www.usannote.com'}
+    seen, src, bad = {}, defaultdict(set), []
+
+    def norm(u, page):
+        if not u or u.startswith(('#', 'data:', 'javascript:', 'mailto:', 'tel:', 'blob:', 'about:')) or '${' in u or '{{' in u:
+            return None
+        a = urllib.parse.urlparse(urllib.parse.urljoin(origin + '/' + page, u))
+        if a.scheme not in ('http', 'https') or a.netloc not in ok_hosts:
+            return None
+        if local and a.path.startswith('/usanspec'):             # 다른 저장소라 로컬에는 없다
+            return None
+        return urllib.parse.quote(urllib.parse.unquote(a.path.lstrip('/')), safe="/~!$&'()*+,;=:@")
+
+    start = [p['url'] for p in pages]
+    if scope == 'all':
+        for sm in glob.glob(os.path.join(root, 'sitemap*.xml')) + glob.glob(os.path.join(root, 'blog', '*.xml')):
+            rel = os.path.relpath(sm, root)
+            start.append(rel)
+            for loc in re.findall(r'<loc>\s*([^<\s]+)', open(sm, encoding='utf-8').read()):
+                v = norm(loc, '')
+                if v is not None:
+                    src[v].add(rel); start.append(v)
+        start += ['404.html', 'robots.txt', 'sw.js', 'manifest.webmanifest']
+    todo = list(dict.fromkeys(start))
+    code = defaultdict(set)
+
+    def visit(u):
+        parse = u == '' or u.endswith(('/', '.html', '.css', '.js', '.json', '.webmanifest'))
+        st, body, n = http_get(origin + '/' + u, 'GET' if parse else 'HEAD')
+        return u, st, body, n
+
+    with ThreadPoolExecutor(12) as ex:
+        while todo:
+            nxt = []
+            for u, st, body, n in ex.map(visit, todo):
+                seen[u] = (st, n)
+                if st != 200:
+                    bad.append(u); continue
+                if not body or u.startswith('usanspec/'):
+                    continue
+                s = body.decode('utf-8', 'replace')
+                found = []
+                if u == '' or u.endswith(('/', '.html')):
+                    if scope != 'all' and u not in start:
+                        continue
+                    found = refs_in_html(s)
+                    for c in refs_in_code('\n'.join(re.findall(r'<script\b(?![^>]*\bsrc=)[^>]*>(.*?)</script>', s, flags=re.S | re.I))):
+                        code[c].add(u)
+                elif u.endswith('.css'):
+                    found = css_urls(s)
+                elif u.endswith('.webmanifest'):
+                    found = re.findall(r'"src"\s*:\s*"([^"]+)"', s)
+                else:
+                    for c in refs_in_code(s):
+                        code[c].add(u)
+                for f in found:
+                    v = norm(f, u)
+                    if v is None:
+                        continue
+                    src[v].add(u or 'index.html')
+                    if v not in seen and v not in nxt and v not in todo:
+                        nxt.append(v)
+            todo = list(dict.fromkeys(nxt))
+
+        # 코드 안에 글자로만 적힌 주소: 페이지·루트·파일 기준 중 하나라도 열리면 정상
+        def probe(c):
+            cand = []
+            for b in list(code[c])[:4]:
+                for d in (b, '', 'museum/x', 'specials/x', 'assets/x'):
+                    v = norm(c, d)
+                    if v is not None and v not in cand:
+                        cand.append(v)
+            for v in cand:
+                st = seen.get(v, (None,))[0] or http_get(origin + '/' + v, 'HEAD', 2)[0]
+                seen.setdefault(v, (st, None))
+                if st == 200:
+                    return None
+            return c if cand else None
+        soft = [c for c in ex.map(probe, sorted(code)) if c]
+
+        # 저장소에 있는 파일이 라이브에도 같은 크기로 올라가 있는지(배포 지연·누락)
+        stale = []
+        if not local:
+            files = subprocess.run(['git', 'ls-files', '-z'], cwd=root, capture_output=True, text=True).stdout.split('\0')
+            files = [f for f in files if f and not f.startswith(('.', '_', 'scripts/')) and '/_backup/' not in f and f not in ('CNAME',)
+                     and (scope == 'all' or f in {p['path'] for p in pages} or f.startswith(('assets/', 'audio/')))]
+            def same(f):
+                st, _, n = http_get(origin + '/' + urllib.parse.quote(f), 'HEAD', 2)
+                z = os.path.getsize(os.path.join(root, f))
+                return None if st == 200 and (n is None or n == z) else '%s: %s, 라이브 %s B / 저장소 %d B' % (f, st, n, z)
+            stale = [x for x in ex.map(same, files) if x]
+
+    n_ok = sum(1 for v in seen.values() if v[0] == 200)
+    by = defaultdict(list)
+    for u in bad:
+        st = seen[u][0]
+        by['5xx' if isinstance(st, int) and st >= 500 else '연결 실패' if isinstance(st, str) else str(st)].append(
+            '%s  %s  ← %s' % (st, u or '/', ', '.join(sorted(src[u])[:3]) or '사이트맵·목록'))
+    for k, v in sorted(by.items()):
+        R.add('링크', RED, '사이트 전체', 'HTTP %s %d개' % (k, len(v)), '페이지가 실제로 가리키는 주소가 열리지 않습니다.', sorted(v))
+    if not bad:
+        R.add('링크', GRN, '사이트 전체', '주소 %d개 모두 HTTP 200' % n_ok, '페이지·그림·MP3·JS·CSS·사이트맵')
+    if soft:
+        R.add('링크', YEL, '사이트 전체', '코드 안에 적힌 주소 %d개를 찾지 못함' % len(soft),
+              '실제로 쓰이는 주소인지 확인이 필요합니다(옛 코드일 수 있음).', ['%s  ← %s' % (c, ', '.join(sorted(x or 'index.html' for x in code[c])[:2])) for c in soft])
+    if stale:
+        R.add('링크', YEL, '사이트 전체', '라이브와 저장소가 다른 파일 %d개' % len(stale), '방금 푸시했다면 배포가 끝난 뒤 다시 실행하세요.', stale)
+    elif not local:
+        R.add('링크', GRN, '사이트 전체', '라이브 파일 = 저장소 파일', '크기까지 일치')
+    return dict(checked=len(seen), ok=n_ok, bad=len(bad), code_missing=len(soft), stale=len(stale))
+
+
+# ────────────────────────────── 브라우저 ──────────────────────────────
+GL_HOOK = r"""
+(() => {
+  const S = window.__usanQA = { prog: {}, tex: [], big: 0 };
+  const meta = new WeakMap(), pinfo = new WeakMap(), tinfo = new WeakMap();
+  for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
+    if (!C) continue;
+    const P = C.prototype, own = k => typeof P[k] === 'function';
+    const wrap = (k, f) => { if (!own(k)) return; const o = P[k]; P[k] = function (...a) { try { f.call(this, a); } catch (e) {} return o.apply(this, a); }; };
+    wrap('shaderSource', a => { meta.set(a[0], a[1]); });
+    wrap('attachShader', a => {
+      const s = meta.get(a[1]) || '', p = pinfo.get(a[0]) || { type: 'raw', f: {} };
+      const m = /#define SHADER_TYPE (\w+)/.exec(s); if (m) p.type = m[1];
+      for (const k of ['MAP', 'NORMALMAP', 'BUMPMAP', 'ENVMAP', 'ROUGHNESSMAP', 'SHADOWMAP']) if (s.includes('#define USE_' + k + '\n')) p.f[k] = 1;
+      pinfo.set(a[0], p);
+    });
+    wrap('useProgram', function (a) { this.__qp = a[0] ? pinfo.get(a[0]) : null; });
+    const draw = (n, c) => function (a) {
+      const p = this.__qp; if (!p) return;
+      const cnt = a[n] | 0, k = p.type + '|' + Object.keys(p.f).sort().join(',');
+      const e = S.prog[k] || (S.prog[k] = { draws: 0, mesh: 0 });
+      e.draws++; if (cnt > 6 && a[0] === 4) e.mesh++;
+    };
+    wrap('drawArrays', draw(2)); wrap('drawElements', draw(1)); wrap('drawArraysInstanced', draw(2)); wrap('drawElementsInstanced', draw(1));
+    wrap('activeTexture', function (a) { this.__qu = a[0]; });
+    wrap('bindTexture', function (a) { (this.__qt || (this.__qt = {}))[(this.__qu || 33984) + ':' + a[0]] = a[1]; });
+    const cur = (g, t) => { const x = (g.__qt || {})[(g.__qu || 33984) + ':' + t]; if (!x) return null; let i = tinfo.get(x); if (!i) { i = { w: 0, h: 0, src: '', near: false }; tinfo.set(x, i); S.tex.push(i); } return i; };
+    const upload = function (a) {
+      const s = a[a.length - 1]; if (!s || typeof s !== 'object' || ArrayBuffer.isView(s)) return;
+      const n = s.constructor && s.constructor.name, i = cur(this, a[0]); if (!i || a[1] !== 0) return;
+      i.w = Math.max(i.w, s.naturalWidth || s.videoWidth || s.width || 0); i.h = Math.max(i.h, s.naturalHeight || s.videoHeight || s.height || 0);
+      i.src = n; if (s.currentSrc || s.src) i.url = String(s.currentSrc || s.src).slice(0, 160);
+    };
+    wrap('texImage2D', upload); wrap('texSubImage2D', upload);
+    wrap('texParameteri', function (a) { if (a[1] === 10240 || a[1] === 10241) { const i = cur(this, a[0]); if (i && a[1] === 10240) i.near = a[2] === 9728; } });
+  }
+})();
+"""
+
+PAGE_JS = r"""
+(W) => {
+  const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
+    if (!(r.width > 4 && r.height > 4) || s.visibility === 'hidden' || s.display === 'none') return false;
+    return r.right > 0 && r.left < W && r.bottom > 0 && r.top < innerHeight; };
+  const alpha = e => { let o = 1; for (; e && e.nodeType === 1; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; };
+  const name = e => (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '')).slice(0, 60);
+  const root = document.scrollingElement || document.documentElement;
+  const out = { sw: Math.max(root.scrollWidth, document.documentElement.scrollWidth), iw: W };
+  const clipped = e => { for (let p = e.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) { const s = getComputedStyle(p); if (s.overflowX !== 'visible' || s.position === 'fixed') return true; } return false; };
+  out.wide = out.sw > W + 1 ? [...document.querySelectorAll('html *')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right + scrollX > W + 1 && getComputedStyle(e).position !== 'fixed' && !clipped(e); })
+    .sort((a, b) => b.getBoundingClientRect().right - a.getBoundingClientRect().right).slice(0, 5).map(e => name(e) + ' 오른쪽 끝 ' + Math.round(e.getBoundingClientRect().right + scrollX) + 'px') : [];
+  // 워터마크
+  out.mark = [...document.querySelectorAll('html *')].filter(e => !e.closest('#usLoader') && [...e.childNodes].some(n => n.nodeType === 3 && /usannote\.com/i.test(n.data)) && vis(e)).map(e => ({ n: name(e), o: +alpha(e).toFixed(2) }));
+  // 우측 상단 2×2
+  const B = [...document.querySelectorAll('button,a,[role=button]')].filter(e => vis(e) && e.getBoundingClientRect().top < 190 && e.getBoundingClientRect().left > W * .5)
+    .map(e => { const r = e.getBoundingClientRect(); return { n: name(e), l: (e.getAttribute('aria-label') || e.textContent || '').trim().slice(0, 14), x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; });
+  out.grid = null;
+  for (const a of B) for (const b of B) { if (out.grid || !(b.x - a.x > 12 && b.x - a.x < 80 && Math.abs(a.y - b.y) < 5 && Math.abs(a.w - b.w) < 6)) continue;
+    for (const c of B) for (const d of B) if (!out.grid && c.y - a.y > 12 && c.y - a.y < 80 && Math.abs(c.x - a.x) < 5 && Math.abs(d.x - b.x) < 5 && Math.abs(d.y - c.y) < 5 && Math.abs(c.w - a.w) < 6)
+      out.grid = [a, b, c, d].map(z => z.l || z.n); }
+  // 공용 셸의 캡슐 한 줄(assets/shell/usn-shell.js). 5초 뒤 숨은 상태여도 자리가 있으면 있는 것으로 본다
+  const box = e => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.right > 0 && r.left < W && r.bottom > 0 && r.top < innerHeight; };
+  const cap = [...document.querySelectorAll('.usn-cap button')].filter(box).map(e => (e.getAttribute('aria-label') || e.textContent || '').trim());
+  out.bar = cap.length >= 3 ? cap : null;
+  // 재생 단추(자동 숨김은 자리로 판단)
+  const PLAY = /^(재생(?! ?속도)|일시 ?정지|일시 ?멈춤|멈춤|음성 설명|영화 모드|이야기 (재생|시작)|Play|Pause)/;
+  const pl = [...document.querySelectorAll('#gvPlay,#play,#playBtn,button,[role=button]')].filter(e => box(e) && (/^(gvPlay|play|playBtn|pl)$/i.test(e.id) || PLAY.test((e.getAttribute('aria-label') || e.textContent || '').trim())));
+  out.play = pl.length ? { n: name(pl[0]), l: (pl[0].getAttribute('aria-label') || pl[0].textContent || '').trim().slice(0, 24) } : null;
+  out.explore = document.documentElement.classList.contains('mv-explore');
+  // 그림 늘림(화면 표시 크기 > 원본)
+  out.up = [...document.images].filter(i => i.complete && i.naturalWidth > 1 && vis(i) && !/\.svg|^data:image\/svg/.test(i.currentSrc || '')).map(i => { const r = i.getBoundingClientRect(), f = getComputedStyle(i).objectFit, z = f === 'contain' ? Math.min(r.width / i.naturalWidth, r.height / i.naturalHeight) : Math.max(r.width / i.naturalWidth, r.height / i.naturalHeight); return { u: (i.currentSrc || '').slice(0, 5) === 'data:' ? 'data:' : (i.currentSrc || '').split('/').slice(-2).join('/'), w: i.naturalWidth, r: Math.round(r.width), z: +(z * Math.min(devicePixelRatio, 2)).toFixed(2) }; }).filter(i => i.z > 1.6 && i.r > 90);
+  out.broken = [...document.images].filter(i => i.complete && !i.naturalWidth && i.getAttribute('src')).map(i => (i.currentSrc || i.src).slice(0, 120));
+  // 글 전체(접힌 창 포함)
+  const w = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_TEXT, { acceptNode: n => /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE)$/.test(n.parentElement.tagName) ? 2 : 1 });
+  const T = []; let n; while ((n = w.nextNode())) { const s = n.data.trim(); if (s.length > 1) T.push([s.slice(0, 400), n.parentElement.offsetParent !== null || getComputedStyle(n.parentElement).position === 'fixed' ? 1 : 0]); }
+  out.text = T;
+  return out;
+}
+"""
+
+# 자막·장면 글과 타임코드를 페이지가 실제로 쓰는 값에서 읽는다
+DATA_JS = r"""
+() => {
+  const L = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], out = { rec: [], cues: [], audio: [] };
+  const R = window.ROME, C = window.USANNOTE_HYBRID_CONFIG;
+  if (R && R.scene && R.SCENES) {
+    const strip = s => typeof s === 'string' ? s.replace(/<[^>]+>/g, '').trim() : '';
+    for (let i = 0; i < R.SCENES.length; i++) {
+      const S = L.map(l => { try { return R.scene(i, l) || {}; } catch (e) { return {}; } });
+      const put = (k, f) => { const t = {}; L.forEach((l, j) => { let v; try { v = f(S[j]); } catch (e) {} t[l] = strip(v); }); if (t.ko) out.rec.push(['장면 ' + (i + 1) + ' ' + k, t]); };
+      for (const k of ['title', 'chip', 'headline', 'lede', 'exam', 'link', 'step', 'tagYear']) put(k, s => s[k]);
+      (S[0].points || []).forEach((_, p) => put('points ' + (p + 1), s => s.points[p]));
+      (S[0].pins || []).forEach((_, p) => ['name', 'short', 'yearTxt', 'place', 'lede', 'exam'].forEach(k => put('핀 ' + (p + 1) + ' ' + k, s => s.pins[p][k])));
+      const q = R.SCENES[i].quote;
+      let u = '';
+      try { u = window.USN && USN.slot ? USN.slot(i, 'ko') : ''; } catch (e) {}
+      if (!u && C && C.audio) u = new URL((C.audio.base || '') + (C.audio.prefix || '') + String(i + 1).padStart(C.audio.pad || 2, '0') + (C.audio.ext || '.mp3'), location.href).href;
+      const s0 = S[0];
+      out.audio.push({ i, u, chars: [s0.headline, s0.lede].concat(s0.points || []).map(strip).join('').replace(/\s/g, '').length, q: q && q.t1 != null ? [q.t0, q.t1] : null });
+    }
+  }
+  const chap = (n, A) => { const c = []; A.chapters.forEach((x, i) => (x.cues || []).forEach((t, k) => c.push([(x.id || i) + '·' + (k + 1), t, x.ends && x.ends[k] != null ? x.ends[k] : null]))); out.cues.push({ n, d: A.duration, c }); };
+  for (const n of ['NAUTILUS', 'COMEDY', 'XIYOUJI']) try { if (window[n] && window[n].chapters) chap(n, window[n]); } catch (e) {}
+  try { if (window.CHIBI && CHIBI.phases) out.cues.push({ n: 'CHIBI', d: CHIBI.duration, c: CHIBI.phases.map(p => [p.id, p.start, p.end]) }); } catch (e) {}
+  try { if (window.IMPACT && IMPACT.chapters) { const c = []; IMPACT.chapters.forEach(x => x.lines.forEach((t, k) => c.push([x.id + '·' + (k + 1), t, null]))); out.cues.push({ n: 'IMPACT', d: IMPACT.duration, c }); } } catch (e) {}
+  try { if (window.__S && __S.starts) out.cues.push({ n: 'scenes', d: typeof __S.total === 'number' ? __S.total : null, c: __S.starts.map((t, i) => ['장면 ' + (i + 1), t, null]) }); } catch (e) {}
+  return out;
+}
+"""
+
+DEV_WORDS = [
+    (RED, r'\b(?:CLS|LCP|INP|FCP|TBT)\b'), (RED, r'\b(?:PASS|FAIL(?:ED)?)\b'), (RED, r'pageerror|콘솔 에러|console error'),
+    (RED, r'커밋 [0-9a-f]{7}|commit [0-9a-f]{7}'), (RED, r'잘림 0|겹침 0|넘침 0'), (YEL, r'(?<![\d\w])[-−–]\s?\d+(?:\.\d+)?\s?%'),
+]
+
+
+async def one_view(pw, args, R, base, pg, view, store):
+    from PIL import Image
+    vname, W, H = view
+    tag = '%s (%s)' % (pg['name'], pg['path'])
+    vlab = '390×844' if vname == 'mobile' else '1440×900'
+    b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
+                                       '--autoplay-policy=no-user-gesture-required', '--mute-audio', '--disable-dev-shm-usage'],
+                                 executable_path=args.chrome or None)
+    try:
+        ctx = await b.new_context(viewport=dict(width=W, height=H), locale='ko-KR', timezone_id='Asia/Seoul',
+                                  is_mobile=vname == 'mobile', has_touch=vname == 'mobile', device_scale_factor=1)
+        await ctx.add_init_script(GL_HOOK)
+        p = await ctx.new_page()
+        host = urllib.parse.urlparse(base).netloc
+        cons, perr, bad, ext = [], [], [], []
+
+        def on_console(m):
+            if m.type != 'error':
+                return
+            u = (m.location or {}).get('url', '')
+            foreign = u and urllib.parse.urlparse(u).netloc not in ('', host)
+            (ext if foreign and 'Failed to load' in m.text else cons).append(m.text[:300] + (' @' + u[-90:] if u else ''))
+        p.on('console', on_console)
+        p.on('pageerror', lambda e: perr.append(str(e)[:400]))
+        p.on('response', lambda r: bad.append('%d %s' % (r.status, r.url[:160])) if r.status >= 400 and urllib.parse.urlparse(r.url).netloc == host else None)
+        crashed = []
+        p.on('crash', lambda *_: crashed.append(1))
+        t0 = time.time()
+        await p.goto(base.rstrip('/') + '/' + pg['url'], wait_until='load', timeout=120000)
+        stuck = False
+        try:
+            await p.wait_for_function("!document.getElementById('usLoader') && !document.documentElement.classList.contains('us-boot')", timeout=LOAD_LIMIT * 1000)
+        except Exception:
+            stuck = True
+        load = time.time() - t0
+        await p.wait_for_timeout(1800)
+        for sel in ('#gvTutSkip',):                              # 첫 방문 안내 닫기
+            try:
+                if await p.locator(sel).first.is_visible():
+                    await p.locator(sel).first.click(timeout=2500)
+                    await p.wait_for_timeout(500)
+            except Exception:
+                pass
+
+        async def shot():
+            return Image.open(io.BytesIO(await p.screenshot(type='jpeg', quality=80, timeout=60000))).convert('RGB')
+        im = await shot()
+        key = R.image(im, 390 if vname == 'mobile' else 860)
+        R.sheet.append(dict(page=pg['name'], path=pg['path'], view=vlab, img=key))
+        d = await p.evaluate(PAGE_JS, W)
+        S = store.setdefault(pg['path'], {})
+        S[vname] = dict(d=d, shot=key, load=round(load, 1))
+
+        # ① 실행
+        if stuck:
+            R.add('실행', RED, tag, '%s 로딩 화면이 %d초 안에 끝나지 않음' % (vlab, LOAD_LIMIT), '', shot=key)
+
+        # ② 재생 → 2초 연속 캡처
+        frames = []
+        cdp = await ctx.new_cdp_session(p)
+
+        def on_frame(e):
+            frames.append((e['metadata'].get('timestamp', time.time()), e['data']))
+            asyncio.ensure_future(ack(e['sessionId']))
+
+        async def ack(i):
+            try:
+                await cdp.send('Page.screencastFrameAck', dict(sessionId=i))
+            except Exception:
+                pass
+        cdp.on('Page.screencastFrame', on_frame)
+
+        async def press_play():
+            return await p.evaluate(r"""() => { const v = e => { const r = e.getBoundingClientRect(); return r.width > 4 && getComputedStyle(e).visibility !== 'hidden'; };
+              const b = [...document.querySelectorAll('#gvPlay,#play,#playBtn,button')].filter(e => v(e) && (/^(gvPlay|play|playBtn)$/i.test(e.id) || /^(재생(?! ?속도)|Play|이야기 (재생|시작)|영화 모드 재생|음성 설명 재생)/.test((e.getAttribute('aria-label') || e.textContent || '').trim())))[0];
+              if (!b) return ''; const l = (b.getAttribute('aria-label') || '').trim();
+              if (/정지|멈춤|Pause/.test(l)) return 'playing'; b.click(); return 'clicked'; }""")
+        played = ''
+        if pg['kind'] != 'main':
+            try:
+                played = await press_play()
+            except Exception:
+                pass
+        await cdp.send('Page.startScreencast', dict(format='jpeg', quality=60, maxWidth=W, maxHeight=H, everyNthFrame=1))
+        t1 = time.time()
+        while time.time() - t1 < 2.0 or (len(frames) < 10 and time.time() - t1 < 9.0):
+            await p.wait_for_timeout(120)
+        await cdp.send('Page.stopScreencast')
+        flicker(R, tag, vlab, frames, key)
+        S[vname]['frames'] = len(frames)
+
+        # ③ 탐험 모드 재생 단추 (지도)
+        if pg['kind'] == 'map':
+            try:
+                found = await p.evaluate("""() => { const b = [...document.querySelectorAll('button')].find(e => /탐험 모드/.test(e.getAttribute('aria-label') || '') && e.getBoundingClientRect().width > 4); if (b) b.click(); return !!b; }""")
+                await p.wait_for_timeout(1500)
+                e = await p.evaluate(PAGE_JS, W)
+                k2 = R.image(await shot(), 390 if vname == 'mobile' else 860)
+                S[vname]['explore'] = (found, e['play'], k2)
+            except Exception as e:
+                R.add('UX', YEL, tag, '%s 탐험 모드 확인 실패' % vlab, str(e)[:160], shot=key)
+
+        # ④ 자막·타임코드·화질 자료
+        S[vname]['gl'] = await p.evaluate('() => window.__usanQA && { prog: __usanQA.prog, tex: __usanQA.tex.filter(t => t.src).slice(0, 400) }')
+        if vname == 'mobile':
+            q = p
+            try:
+                if pg['kind'] == 'map':                          # 번역 묶음은 외국어 화면에서만 내려받는다
+                    c2 = await b.new_context(viewport=dict(width=W, height=H), locale='ko-KR', is_mobile=True, has_touch=True)
+                    await c2.add_init_script("try{localStorage.setItem('usan_lang','en')}catch(e){}")
+                    q = await c2.new_page()
+                    await q.goto(base.rstrip('/') + '/' + pg['url'], wait_until='load', timeout=120000)
+                    try:
+                        await q.wait_for_function("window.ROME && ROME.scene && !/[가-힣]/.test(ROME.scene(0, 'en').title)", timeout=45000)
+                    except Exception:
+                        R.add('자막', RED, tag, '영어로 열어도 장면 제목이 한국어', '번역 파일을 읽지 못했거나 연결이 끊겼습니다.', shot=key)
+                S['data'] = await q.evaluate(DATA_JS)
+            except Exception as e:
+                R.add('자막', YEL, tag, '장면 자료를 읽지 못함', str(e)[:200])
+        S[vname]['clay_img'] = flat_ratio(im)
+
+        # 정리: 실행 결과
+        errs = perr + cons
+        if crashed:
+            R.add('실행', RED, tag, '%s 페이지가 멈춤(크래시)' % vlab, '', shot=key)
+        if errs or bad:
+            c = Counter(errs + ['HTTP ' + x for x in bad])
+            R.add('실행', RED, tag, '%s 오류 %d건 (pageerror %d · 콘솔 %d · HTTP 4xx/5xx %d)' % (vlab, len(errs) + len(bad), len(perr), len(cons), len(bad)),
+                  '', ['%s%s' % (k, ' ×%d' % n if n > 1 else '') for k, n in c.most_common()], shot=key)
+        elif not stuck and not crashed:
+            R.add('실행', GRN, tag, '%s 오류 0' % vlab, '첫 화면까지 %.1f초(소프트웨어 렌더러)' % load, shot=key)
+        if ext and not args.local:
+            R.add('실행', YEL, tag, '%s 바깥 서버 파일 %d개를 못 받음' % (vlab, len(ext)), '', sorted(set(ext)), shot=key)
+        if d['broken']:
+            R.add('실행', RED, tag, '%s 깨진 그림 %d장' % (vlab, len(d['broken'])), '', d['broken'], shot=key)
+        # 넘침
+        if d['sw'] > W + 1:
+            R.add('넘침', RED, tag, '%s 가로 스크롤 %dpx 넘침' % (vlab, d['sw'] - W), 'scrollWidth %d > %d' % (d['sw'], W), d['wide'], shot=key)
+        else:
+            R.add('넘침', GRN, tag, '%s 가로 넘침 0' % vlab, '', shot=key)
+    finally:
+        try:
+            await asyncio.wait_for(b.close(), 20)
+        except Exception:
+            pass
+
+
+def flat_ratio(im):
+    """밝은데 무늬가 전혀 없는 칸의 비율. 점토·플라스틱처럼 보이는 면이 많을수록 크다."""
+    import numpy as np
+    a = np.asarray(im.convert('L'), dtype=float)
+    h, w = a.shape
+    a = a[int(h * .14):int(h * .72), int(w * .06):int(w * .94)]
+    k = 16
+    a = a[:a.shape[0] // k * k, :a.shape[1] // k * k].reshape(a.shape[0] // k, k, -1, k).swapaxes(1, 2)
+    m = a.mean((2, 3))
+    y, x = np.mgrid[0:k, 0:k] - (k - 1) / 2.0                    # 음영(완만한 기울기)은 빼고 남는 무늬만 본다
+    q = (x * x).sum()
+    gx, gy = (a * x).sum((2, 3)) / q, (a * y).sum((2, 3)) / q
+    s = (a - m[..., None, None] - gx[..., None, None] * x - gy[..., None, None] * y).std((2, 3))
+    lit = m > 70
+    return float(((s < 1.5) & lit).sum() / max(1, lit.sum())) if lit.mean() > .05 else 0.0
+
+
+def analyse_frames(ims, times):
+    """[(심각도, 설명, 프레임 번호)]. 밝기가 뚝 떨어졌다가 곧 돌아오면 깜빡임, 장면 전환(돌아오지 않음)은 아니다."""
+    import numpy as np
+    n = len(ims)
+    if n < 3:
+        return []
+    G = [np.asarray(i.convert('L').resize((96, 192)), dtype=float) for i in ims]
+    zones = {'상단': slice(int(192 * .08), int(192 * .34)), '중앙': slice(int(192 * .34), int(192 * .68))}
+    out = []
+    for z, s in zones.items():
+        L = [g[s].mean() for g in G]
+        for i in range(1, n - 1):
+            a = max(L[max(0, i - 2):i])
+            if a > 14 and L[i] < a * DROP:
+                back = [j for j in range(i + 1, min(n, i + 4)) if L[j] > a * RECOVER and times[j] - times[i] < 0.9]
+                if back:
+                    out.append((RED, '%s 밝기 %.0f → %.0f → %.0f (%.2f초)' % (z, a, L[i], L[back[0]], times[back[0]] - times[i - 1]), i))
+    T = np.stack([g[:192, :96].reshape(12, 16, 6, 16).mean((1, 3)) for g in G])     # 12×6 칸
+    for i in range(1, n - 1):
+        pre = T[i - 1]
+        for j in range(i + 1, min(n, i + 4)):
+            hit = (pre > 32) & (T[i] < 9) & (T[j] > pre * RECOVER) & (T[j] < pre * 1.25)
+            if hit.sum() >= 2 and times[j] - times[i] < 0.9:
+                out.append((RED, '검은 타일 %d칸이 나타났다 사라짐' % hit.sum(), i)); break
+    return out
+
+
+def flicker(R, tag, vlab, frames, key):
+    from PIL import Image
+    if len(frames) < 3:
+        R.add('깜빡임', GRN, tag, '%s 정지 화면(프레임 %d장)' % (vlab, len(frames)), '2초 동안 바뀐 화면이 거의 없어 깜빡임 없음', shot=key)
+        return
+    ims = [Image.open(io.BytesIO(base64.b64decode(d))).convert('RGB') for _, d in frames[:150]]
+    ts = [t for t, _ in frames[:150]]
+    hits = analyse_frames(ims, ts)
+    if hits:
+        i = hits[0][2]
+        pick = ims[max(0, i - 1):i + 3]
+        h = 420
+        pick = [x.resize((round(x.width * h / x.height), h)) for x in pick]
+        strip = Image.new('RGB', (sum(x.width for x in pick) + 8 * (len(pick) - 1), h), '#ff3b30')
+        x = 0
+        for q in pick:
+            strip.paste(q, (x, 0)); x += q.width + 8
+        R.add('깜빡임', hits[0][0], tag, '%s 깜빡임 의심 %d회 / %d프레임' % (vlab, len(hits), len(ims)),
+              '캡처는 문제 순간 앞뒤 프레임을 왼쪽부터 이어 붙인 것입니다.', ['프레임 %d: %s' % (i + 1, m) for _, m, i in hits], shot=R.image(strip, 1000))
+    else:
+        R.add('깜빡임', GRN, tag, '%s %d프레임 밝기 급락 0' % (vlab, len(ims)), '%.1f초 연속 캡처' % (ts[-1] - ts[0]), shot=key)
+
+
+def judge_page(R, pg, S):
+    """두 화면을 함께 보는 UX·화질 판정"""
+    tag = '%s (%s)' % (pg['name'], pg['path'])
+    views = [(v, S[v]) for v in ('mobile', 'desktop') if v in S]
+    if not views:
+        return
+    lab = {'mobile': '390×844', 'desktop': '1440×900'}
+    if pg['kind'] != 'main':
+        lost = [(v, x) for v, x in views if not x['d']['play'] and not x['d']['explore']]
+        shot = (lost[0][1] if lost else views[0][1])['shot']
+        if pg['path'] in NO_PLAY:
+            R.add('UX', GRN, tag, '재생이 없는 전시형 작품(설계상)', '', shot=shot)
+        else:
+            R.add('UX', RED if lost else GRN, tag, '재생 단추 없음: ' + ', '.join(lab[v] for v, _ in lost) if lost else '재생 단추 있음', '', shot=shot)
+        ex = [(v, x['explore']) for v, x in views if 'explore' in x]
+        if ex:
+            nob = [(v, e) for v, e in ex if not e[0]]
+            nop = [(v, e) for v, e in ex if e[0] and not e[1]]
+            if nob:
+                R.add('UX', YEL, tag, '탐험 모드 단추를 찾지 못함: ' + ', '.join(lab[v] for v, _ in nob), '', shot=nob[0][1][2])
+            if nop:
+                R.add('UX', RED, tag, '탐험 모드에 재생 단추가 없음: ' + ', '.join(lab[v] for v, _ in nop), '감상 모드로 바꿔야만 재생할 수 있습니다.', shot=nop[0][1][2])
+            if not nob and not nop:
+                R.add('UX', GRN, tag, '탐험 모드 재생 단추 있음', '', shot=ex[0][1][2])
+        miss = [(v, x) for v, x in views if not [m for m in x['d']['mark'] if m['o'] >= .3]]
+        R.add('UX', YEL if miss else GRN, tag, 'usannote.com 워터마크 안 보임: ' + ', '.join(lab[v] for v, _ in miss) if miss else 'usannote.com 워터마크 보임', '',
+              shot=(miss[0][1] if miss else views[0][1])['shot'])
+    # 홈은 2×2, 작품은 2×2 또는 공용 셸의 캡슐 한 줄(CLAUDE.md 3장)
+    has = lambda x: x['d']['grid'] or (pg['kind'] != 'main' and x['d']['bar'])
+    miss = [(v, x) for v, x in views if not has(x)]
+    what = '2×2 단추' if pg['kind'] == 'main' else '공용 단추(캡슐 한 줄 또는 2×2)'
+    R.add('UX', YEL if miss else GRN, tag, '우측 상단 %s 없음: %s' % (what, ', '.join(lab[v] for v, _ in miss)) if miss else '우측 상단 %s 있음' % ('2×2 단추' if views[0][1]['d']['grid'] else '캡슐 한 줄'),
+          '' if miss else ' · '.join(has(views[0][1])), shot=(miss[0][1] if miss else views[0][1])['shot'])
+    # 내부 개발 수치
+    hit = {}
+    for v, x in views:
+        for t, on in x['d']['text']:
+            for sev, rx in DEV_WORDS:
+                m = re.search(rx, t)
+                if m:
+                    s = sev if on else YEL
+                    k = m.group(0) + ' … ' + t[max(0, m.start() - 24):m.end() + 24].replace('\n', ' ')
+                    if k not in hit or RANK[s] < RANK[hit[k][0]]:
+                        hit[k] = (s, on)
+    if hit:
+        R.add('UX', min((s for s, _ in hit.values()), key=RANK.get), tag, '내부 개발 수치로 보이는 글 %d건' % len(hit),
+              '역사·과학 수치라면 정상입니다.', ['%s%s' % (k, '' if on else ' (접힌 글)') for k, (s, on) in hit.items()], shot=views[0][1]['shot'])
+    else:
+        R.add('UX', GRN, tag, '내부 개발 수치 노출 0', 'CLS · PASS · -% 등', shot=views[0][1]['shot'])
+    # 화질
+    up = {(i['u'], i['w']): i for _, x in views for i in x['d']['up']}
+    if up:
+        R.add('화질', YEL, tag, '원본보다 크게 늘린 그림 %d장' % len(up), '', ['%s 원본 %dpx → 화면 %dpx (%.1f배)' % (i['u'], i['w'], i['r'], i['z']) for i in up.values()], shot=views[-1][1]['shot'])
+    x = views[0][1]
+    clay = clay_score(x)
+    S['clay'] = clay
+    if not clay:
+        return
+    info = '점토 점수 %d/100(낮을수록 실제 질감) · 무늬 없는 면 %d%%' % (clay['score'], clay['flat'])
+    info += ' · 맞춤 셰이더 위주라 재질 설정은 점수에 넣지 않음' if clay['custom'] >= 95 else ' · 조명 없는 재질 %d%% · 노멀맵 %d%% · 환경 반사 %d%% · 그림자 %d%% · 맞춤 셰이더 %d%%' % (
+        clay['basic'], clay['normal'], clay['env'], clay['shadow'], clay['custom'])
+    warn = []
+    if clay['basic'] > 60 and clay['custom'] < 50:
+        warn.append('조명을 받지 않는 MeshBasicMaterial 이 %d%%' % clay['basic'])
+    if clay['near'] and clay['custom'] < 95:
+        warn.append('NearestFilter(계단 현상) 그림 텍스처 %d장: %s' % (len(clay['near']), ', '.join(clay['near'][:4])))
+    elif clay['near']:
+        info += ' · NearestFilter %d장(맞춤 셰이더의 지역 번호표로 보임)' % len(clay['near'])
+    warn += ['1024px 미만 전체 지도형(2:1) 텍스처: ' + ', '.join(clay['small'][:4])] if clay['small'] else []
+    if clay['score'] >= CLAY_WARN:
+        warn.append('점토 느낌 의심(%d점 이상)' % CLAY_WARN)
+    R.add('화질', YEL if warn else GRN, tag, '화질 개선 후보 %d건 · 점토 %d점' % (len(warn), clay['score']) if warn else '점토 %d점 · 저해상도 늘림 0' % clay['score'], info, warn, shot=x['shot'])
+
+
+def clay_score(x):
+    g = x.get('gl') or {}
+    prog = g.get('prog') or {}
+    lit = Counter(); basic = custom = total = 0
+    for k, v in prog.items():
+        t, f = k.split('|')
+        n = v['mesh']
+        total += n
+        if t in ('MeshBasicMaterial',):
+            basic += n
+        elif re.match(r'Mesh(Standard|Physical|Phong|Lambert|Toon|Matcap)Material', t):
+            lit['all'] += n
+            f = f.split(',')
+            lit['normal'] += n if 'NORMALMAP' in f or 'BUMPMAP' in f else 0
+            lit['env'] += n if 'ENVMAP' in f else 0
+            lit['shadow'] += n if 'SHADOWMAP' in f else 0
+            lit['map'] += n if 'MAP' in f else 0
+        else:
+            custom += n
+    b, a = basic + lit['all'], max(1, lit['all'])
+    fr = lambda k: lit[k] / a
+    mat = 100 * (.30 * basic / max(1, b) + (lit['all'] / max(1, b)) * (.25 * (1 - fr('normal')) + .15 * (1 - fr('env')) + .15 * (1 - fr('shadow')) + .15 * (1 - fr('map')))) if b else 0
+    share = b / max(1, total)
+    flat = min(1, x.get('clay_img', 0) / .45)
+    score = round((.55 * share * mat + 45 * flat) / (.55 * share + .45))
+    tex = [t for t in g.get('tex') or [] if max(t['w'], t['h']) >= 64]
+    nm = lambda t: '%s %d×%d' % ((t.get('url') or t['src']).split('/')[-1][:40] if not (t.get('url') or '').startswith(('data:', 'blob:')) else '내장 그림', t['w'], t['h'])
+    return dict(score=min(100, score), basic=round(100 * basic / max(1, b)), custom=round(100 * custom / total) if total else 100, flat=round(100 * x.get('clay_img', 0)),
+                normal=round(100 * fr('normal')), env=round(100 * fr('env')), shadow=round(100 * fr('shadow')),
+                near=[nm(t) for t in tex if t['near']],
+                small=[nm(t) for t in tex if t['src'] in ('HTMLImageElement', 'ImageBitmap') and t['w'] < 1024 and t['w'] >= 128 and abs(t['w'] / max(1, t['h']) - 2) < .03])
+
+
+async def run_browser(R, args, base, pages):
+    from playwright.async_api import async_playwright
+    store, sem = {}, asyncio.Semaphore(args.workers)
+    done = [0]
+    async with async_playwright() as pw:
+        async def job(pg, v):
+            async with sem:
+                last = None
+                for k in range(2):
+                    n0 = len(R.rows), len(R.sheet)
+                    try:
+                        await asyncio.wait_for(one_view(pw, args, R, base, pg, v, store), 300)
+                        last = None
+                        break
+                    except Exception as e:
+                        last = '%s: %s' % (type(e).__name__, str(e)[:300])
+                        tag = '%s (%s)' % (pg['name'], pg['path'])       # 반쯤 끝난 이 편·이 화면의 기록은 지우고 다시
+                        vl = '390×844' if v[0] == 'mobile' else '1440×900'
+                        R.rows[:] = R.rows[:n0[0]] + [r for r in R.rows[n0[0]:] if not (r['page'] == tag and r['title'].startswith(vl))]
+                        R.sheet[:] = R.sheet[:n0[1]] + [s for s in R.sheet[n0[1]:] if not (s['path'] == pg['path'] and s['view'] == vl)]
+                if last:
+                    R.add('실행', RED, '%s (%s)' % (pg['name'], pg['path']), '%s 검사를 끝내지 못함(2회)' % ('390×844' if v[0] == 'mobile' else '1440×900'), last)
+                done[0] += 1
+                print('  [%d/%d] %s %s' % (done[0], len(pages) * len(VIEWS), pg['path'], v[0]), flush=True)
+        await asyncio.gather(*[job(p, v) for p in pages for v in VIEWS])
+    for pg in pages:
+        judge_page(R, pg, store.get(pg['path'], {}))
+    return store
+
+
+# ────────────────────────────── 자막 ──────────────────────────────
+STR = r'(?:"((?:[^"\\\n]|\\.)*)"|\'((?:[^\'\\\n]|\\.)*)\')'
+FIVE = re.compile(r'\[\s*' + r'\s*,\s*'.join([STR] * 5) + r'\s*\]')
+OBJ = re.compile(r'["\']?ko["\']?\s*:\s*' + STR + r'\s*,\s*["\']?en["\']?\s*:\s*' + STR + r'\s*,\s*["\']?ja["\']?\s*:\s*' + STR +
+                 r'\s*,\s*["\']?zh-?tw["\']?\s*:\s*' + STR + r'\s*,\s*["\']?zh-?cn["\']?\s*:\s*' + STR, re.I)
+HANGUL, KANA, HAN = re.compile(r'[가-힣]'), re.compile(r'[ぁ-ゖァ-ヺ]'), re.compile(r'[一-鿿]')
+
+
+def unq(s):
+    if s is None:
+        return ''
+    try:
+        s = re.sub(r"\\'", "'", s)
+        return json.loads('"' + re.sub(r'\\x([0-9a-fA-F]{2})', r'\\u00\1', re.sub(r'(?<!\\)"', r'\\"', s)) + '"') if '\\' in s else s
+    except ValueError:
+        return s
+
+
+def strip_tags(s):
+    return re.sub(r'<[^>]+>', '', s or '').strip()
+
+
+def rec5(vals):
+    return {l: strip_tags(v) for l, v in zip(LANGS, vals)}
+
+
+def records_static(root, pg):
+    """페이지에 박힌 5개국어 묶음 + 단어장 JSON"""
+    recs = []
+    p = os.path.join(root, pg['path'])
+    s = open(p, encoding='utf-8').read()
+    code = '\n'.join(x for x in re.findall(r'<script\b[^>]*>(.*?)</script>', s, flags=re.S | re.I))
+    for rx in (FIVE, OBJ):
+        for m in rx.finditer(code):
+            g = m.groups()
+            v = [unq(g[i] if g[i] is not None else g[i + 1]) for i in range(0, 10, 2)]
+            if HANGUL.search(v[0]) and not all(HANGUL.search(x) for x in v[1:]):     # 한국어 낱말 다섯 개짜리 목록은 번역 묶음이 아니다
+                recs.append(('본문 "%s"' % v[0][:18], rec5(v)))
+    slug = os.path.basename(pg['path'])[:-5]
+    for f in sorted(glob.glob(os.path.join(root, 'assets', 'wordbook', slug + '*.json'))):
+        for it in json.load(open(f, encoding='utf-8')).get('items', []):
+            L = it.get('l') or []
+            if len(L) != 5:
+                recs.append(('단어장 %s' % it.get('id'), rec5(([x.get('t', '') for x in L] + [''] * 5)[:5]))); continue
+            for k in ('t', 'y', 's'):
+                if any(x.get(k) for x in L):
+                    recs.append(('단어장 %s %s' % (it['id'], k), rec5([x.get(k) or '' for x in L])))
+            n = [len(x.get('d') or []) for x in L]
+            for j in range(max(n) if n else 0):
+                flat = [(lambda d: ' '.join(d) if isinstance(d, list) else d)((x.get('d') or [])[j]) if j < len(x.get('d') or []) else '' for x in L]
+                recs.append(('단어장 %s 설명 %d' % (it['id'], j + 1), rec5(flat)))
+    return recs
+
+
+def film_records(root, slug):
+    """지도 3D 영상(*-timeline.json + assets/i18n/3d/*.json)의 자막"""
+    f = os.path.join(root, slug + ('-empire-3d.html' if slug == 'roman' else '-timeline.json'))
+    t = os.path.join(root, 'assets', 'i18n', '3d', slug + '.json')
+    if not (os.path.exists(f) and os.path.exists(t)):
+        return []
+    raw = open(f, encoding='utf-8').read()
+    if f.endswith('.html'):                                      # 로마 영상은 자료가 페이지 안에 있다
+        k = raw.find('"hook":{"dur"')
+        k = max(raw.rfind('{"version"', 0, k), raw.rfind('{"lang"', 0, k)) if k > 0 else -1
+        if k < 0:
+            return []
+        raw = json.JSONDecoder().raw_decode(raw[k:])[0]
+    d, tr = raw if isinstance(raw, dict) else json.loads(raw), json.load(open(t, encoding='utf-8')).get('langs', {})
+    recs, seen = [], set()
+
+    def walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get('ko'), str):
+                put(o['ko'], o.get('en'))
+            else:
+                for k, v in o.items():
+                    if k in ('captions', 'title', 'text', 'name', 'label', 'range', 'sub') and isinstance(v, (str, list)):
+                        for x in ([v] if isinstance(v, str) else v):
+                            put(x, None) if isinstance(x, str) else walk(x)
+                    else:
+                        walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+
+    def put(ko, en):
+        if ko in seen or not HANGUL.search(ko):
+            return
+        seen.add(ko)
+        g = lambda l: tr.get(l, {}).get(ko)
+        recs.append(('3D 자막 "%s"' % ko[:18], {'ko': ko, 'en': g('en') or en or '', 'ja': g('ja') or '', 'zh-TW': g('zh-TW') or '', 'zh-CN': g('zh-CN') or ''}))
+    walk({k: d.get(k) for k in ('hook', 'scenes', 'end')})
+    return recs
+
+
+def parallel_records(root, fs, keys, label):
+    """언어마다 파일이 따로 있는 자료(대항해시대 영상, 별의 먼지)를 같은 자리끼리 묶는다"""
+    if not all(os.path.exists(os.path.join(root, f)) for f in fs):
+        return []
+    D = [json.load(open(os.path.join(root, f), encoding='utf-8')) for f in fs]
+    recs = []
+
+    def walk(ns, path):
+        a = ns[0]
+        if isinstance(a, dict):
+            for k in a:
+                walk([n.get(k) if isinstance(n, dict) else None for n in ns], path + [k])
+        elif isinstance(a, list):
+            for i in range(len(a)):
+                walk([n[i] if isinstance(n, list) and i < len(n) else None for n in ns], path + [str(i)])
+        elif isinstance(a, str) and HANGUL.search(a):
+            recs.append((label + ' ' + '.'.join(path[:6]), rec5([n if isinstance(n, str) else '' for n in ns])))
+    walk([{k: d.get(k) for k in keys if k in d} for d in D], [])
+    return recs
+
+
+def parse_srt(path):
+    out = []
+    for blk in re.split(r'\n\s*\n', open(path, encoding='utf-8-sig').read().replace('\r', '').strip()):
+        m = re.search(r'(\d+):(\d+):(\d+)[,.](\d+)\s*-->\s*(\d+):(\d+):(\d+)[,.](\d+)\s*\n?(.*)', blk, flags=re.S)
+        if m:
+            v = list(map(int, m.groups()[:8]))
+            sec = lambda a: a[0] * 3600 + a[1] * 60 + a[2] + a[3] / 1000
+            out.append((sec(v[:4]), sec(v[4:]), m.group(9).strip()))
+        else:
+            out.append((None, None, blk[:60]))
+    return out
+
+
+UNIT = {'천만': 1e7, '백만': 1e6, '천억': 1e11, '千万': 1e7, '千萬': 1e7, '百万': 1e6, '百萬': 1e6, '千億': 1e11, '千亿': 1e11, '만': 1e4, '억': 1e8, '조': 1e12, '万': 1e4, '萬': 1e4, '億': 1e8, '亿': 1e8, '兆': 1e12, '천': 1e3, '千': 1e3, '백': 100, '百': 100,
+        'thousand': 1e3, 'million': 1e6, 'billion': 1e9, 'trillion': 1e12}
+NUM = r'\d[\d,]*(?:\.\d+)?'
+# '8조법' '1479 조약' '3. 만을' 은 숫자 단위가 아니다. 조는 화폐 앞에서만, 만·억은 띄어 쓰지 않은 것만 센다
+KUNIT = r'(?:천만|백만|천억|千[万萬億亿]|百[万萬]|만(?![가-힣]*(?:수라|주))|억|조(?=\s?(?:원|달러|엔|유로|개))|万|萬|億|亿|兆|천(?!문|체|주|안|국|연|천)|千(?!禧|米|克|瓦|公)|백(?=\s*(?:여\s*)?(?:명|척|년))|百(?=\s*(?:人|名|隻|艘|年)))'
+COMPOUND = re.compile(r'(?<![\d.,])(?:' + NUM + KUNIT + r'\s*)+(?:여\s*)?(?:(?<=[만万萬])\d[\d,]*(?![\d,.]|\s*(?:천|千|백|百))|(?<=\s)\d[\d,]*(?![\d,.年년월日月]|\s*(?:천|千|백|百)))?|(?<![\d.,])' + NUM + r'(?:\s+(?:thousand|million|billion|trillion)\b)?')
+
+
+def numbers(s):
+    """글 속의 수. '30만 5천' 과 '305,000' 과 '305 thousand' 를 같은 수로 본다."""
+    out = set()
+    for m in COMPOUND.finditer(s.replace('，', ',')):
+        tot = 0
+        for a, u in re.findall(r'(' + NUM + r')\s*(' + '|'.join(UNIT) + r')?', m.group(0)):
+            try:
+                tot += float(a.rstrip(',').replace(',', '')) * UNIT.get(u, 1)
+            except ValueError:
+                pass
+        out.add(round(tot, 3))
+    return out
+
+
+def text_rules(recs, zh):
+    """{규칙: [(심각도, 설명)]}"""
+    out = defaultdict(list)
+    simp, trad = set(zh['simplified_only']), set(zh['traditional_only'])
+    short = lambda s: s.replace('\n', ' ')[:46]
+    paren = lambda s: re.sub(r'\([^)]*\)|（[^）]*）|『[^』]*』|「[^」]*」|《[^》]*》|“[^”]*”|"[^"]*"', '', s)
+    for key, t in recs:
+        ko = t.get('ko', '')
+        if not ko or (len(ko) <= 6 and not t.get('en') and all(t.get(l) for l in LANGS[2:])):    # '기원전 ' 처럼 앞에 붙는 조각
+            continue
+        # 여러 줄이면 원문 인용 줄(번역문이 아닌 한문)은 언어 판정에서 뺀다
+        ko_lines = set(x.strip() for x in ko.split('\n') if not HANGUL.search(x))
+        for l in LANGS[1:]:
+            if l not in t:
+                continue
+            s = t[l]
+            if not s:
+                if len(ko) > 1:
+                    out['빈칸'].append((RED, '%s · %s 없음 (한국어: %s)' % (key, LANG_KO[l], short(ko))))
+                continue
+            body = '\n'.join(x for x in s.split('\n') if x.strip() not in ko_lines)
+            core = paren(body)
+            if HANGUL.search(core):
+                out['언어 섞임'].append((RED, '%s · %s에 한글: %s' % (key, LANG_KO[l], short(body))))
+            elif l == 'en' and (HAN.search(core) or KANA.search(core)):
+                out['언어 섞임'].append((YEL, '%s · 영어에 한자·가나: %s' % (key, short(body))))
+            elif l in ('zh-TW', 'zh-CN') and KANA.search(core):
+                out['언어 섞임'].append((RED, '%s · %s에 가나: %s' % (key, LANG_KO[l], short(body))))
+            elif l == 'zh-TW' and set(core) & simp:
+                out['언어 섞임'].append((YEL, '%s · 번체에 간체 글자 %s: %s' % (key, ''.join(sorted(set(core) & simp)), short(body))))
+            elif l == 'zh-CN' and set(core) & trad:
+                out['언어 섞임'].append((YEL, '%s · 간체에 번체 글자 %s: %s' % (key, ''.join(sorted(set(core) & trad)), short(body))))
+            elif l == 'ja' and not KANA.search(core) and re.search('[這这們们嗎吗您]', core):
+                out['언어 섞임'].append((YEL, '%s · 일본어 자리에 중국어: %s' % (key, short(body))))
+            elif l != 'en' and len(core) > 16 and not HAN.search(core) and not KANA.search(core) and len(re.findall(r'[A-Za-z]{3,}', core)) >= 4:
+                out['언어 섞임'].append((RED, '%s · %s 번역 없이 영어 그대로: %s' % (key, LANG_KO[l], short(body))))
+        ab = {}
+        for l in LANGS:
+            m = re.search(NUM + r'(?:만(?!수라)|억|万|萬|億|亿|兆|조(?=\s?(?:원|달러|엔)))|(?<![\w.,\d])\d[\d,.]*(?:K|k|M|bn|mn)\b(?!/)', t.get(l) or '')
+            if m and not re.search(r'해저 2만 리|海底\s*(?:2|二)[万萬]', t[l]):
+                ab[l] = m.group(0)
+        if ab:
+            l = next(iter(ab))
+            out['숫자 줄임'].append((YEL, '%s · %s: %s' % (key, ', '.join('%s "%s"' % (LANG_KO[k], v) for k, v in ab.items()), short(t[l]))))
+        for l in LANGS:
+            s = t.get(l) or ''
+            m = re.search(r'(?<![\d,.])\d{5,}(?![\d,]*[年년])(?!\.\d)', s)
+            if m and int(m.group(0)) % 10 == 0:
+                out['천 단위 쉼표'].append((YEL, '%s · %s "%s"' % (key, LANG_KO[l], m.group(0))))
+            m = re.search(r'\b(?:approx|govt|dept|yrs?|hrs?|mins?|sq\.? ?km|km2|km\^2)\b\.?', s) if l == 'en' else None
+            if m:
+                out['약어'].append((YEL, '%s · 영어 약어 "%s": %s' % (key, m.group(0), short(s))))
+        # 언어끼리 큰 수가 서로 다른지(연도·인원). 말로 푼 작은 수는 비교하지 않는다
+        N = {l: numbers(t.get(l) or '') for l in LANGS if t.get(l)}
+        big = {l: {x for x in v if x >= 1000 and x != 10000} for l, v in N.items()}
+        for l in LANGS[1:]:
+            if l not in N:
+                continue
+            a, b = big['ko'] - N[l], big[l] - N['ko']
+            near = lambda x, Y: any(abs(x - y) <= max(x, y) * .002 for y in Y)
+            a, b = {x for x in a if not near(x, N[l])}, {x for x in b if not near(x, N['ko'])}
+            if a and b:
+                f = lambda z: ', '.join('{:,.10g}'.format(x) for x in sorted(z)[:3])
+                out['숫자 불일치'].append((YEL, '%s · 한국어 %s ↔ %s %s' % (key, f(a), LANG_KO[l], f(b))))
+    return out
+
+
+def time_rules(name, cues, dur):
+    bad = []
+    for i, (n, s, e) in enumerate(cues):
+        if s is None:
+            bad.append((RED, '%s %s: 타임코드를 읽을 수 없음' % (name, n))); continue
+        if e is not None and e <= s:
+            bad.append((RED, '%s %s: 끝(%.2f)이 시작(%.2f)보다 빠름' % (name, n, e, s)))
+        if i and cues[i - 1][1] is not None:
+            p = cues[i - 1]
+            if s <= p[1]:
+                bad.append((RED, '%s %s: 시작 %.2f초가 앞 자막 시작 %.2f초보다 늦지 않음' % (name, n, s, p[1])))
+            elif p[2] is not None and p[2] - s > .02:
+                bad.append((RED, '%s %s: 앞 자막과 %.2f초 겹침 (%.2f < %.2f)' % (name, n, p[2] - s, s, p[2])))
+        if dur and s > dur + .05:
+            bad.append((RED, '%s %s: 작품 길이 %.1f초를 넘어 시작(%.1f)' % (name, n, dur, s)))
+    return bad
+
+
+def check_subs(R, root, pages, store):
+    zh = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usan_qa_zh.json'), encoding='utf-8'))
+    film = {'roman-empire-map': 'roman', 'bible-map': 'bible', 'crusades-map': 'crusades', 'history-map': 'korea', 'money-power-map': 'moneypower', 'world-civ-map': 'worldciv', 'ww1-map': 'ww1', 'ww2-map': 'ww2'}
+    total = 0
+    for pg in pages:
+        if pg['kind'] == 'main':
+            continue
+        tag, slug = '%s (%s)' % (pg['name'], pg['path']), os.path.basename(pg['path'])[:-5]
+        data = store.get(pg['path'], {}).get('data') or {}
+        recs = [(k, t) for k, t in data.get('rec', [])]
+        recs += records_static(root, pg)
+        extra = []
+        if slug in film:
+            extra = film_records(root, film[slug])
+        if slug == 'exploration-map':
+            extra = parallel_records(root, ['discovery-timeline-v2%s.json' % x for x in ('', '.en', '.ja', '.zh-tw', '.zh-cn')], ('hook', 'scenes', 'end'), '3D 자막')
+        ft = '%s 영상판 (%s-3d.html)' % (pg['name'], {'exploration-map': 'discovery', 'roman-empire-map': 'roman-empire'}.get(slug, film.get(slug, '')))
+        # SRT
+        cues, sdir = [], os.path.join(root, os.path.dirname(pg['path']), slug[:-3] if slug.endswith('-3d') else slug)
+        srt = {l: os.path.join(sdir, l + '.srt') for l in LANGS}
+        have = {l: parse_srt(f) for l, f in srt.items() if os.path.exists(f)}
+        tb = []
+        if have:
+            for l in LANGS:
+                if l not in have:
+                    tb.append((RED, 'SRT %s 파일 없음' % LANG_KO[l]))
+            recs += parallel_records(root, [os.path.relpath(os.path.join(sdir, 'i18n-%s.json' % l), root) for l in LANGS], ('title', 'subtitle', 'hook', 'clock', 'subs', 'scenes', 'end'), '장면 글')
+            n = {l: len(v) for l, v in have.items()}
+            if len(set(n.values())) > 1:
+                for l, v in have.items():                        # 줄을 나누는 자리가 언어마다 달라 한 줄씩 짝지을 수 없다
+                    recs += [('SRT %s %d번' % (LANG_KO[l], i + 1), {'ko': 'SRT', l: x[2]}) for i, x in enumerate(v) if l != 'ko']
+                last = {l: max(x[1] or 0 for x in v) for l, v in have.items()}
+                if max(last.values()) - min(last.values()) > 6:
+                    tb.append((YEL, 'SRT 마지막 자막이 끝나는 시각이 언어마다 다름: ' + ', '.join('%s %.0f초' % (LANG_KO[l], x) for l, x in last.items())))
+            else:
+                for i in range(next(iter(n.values()))):
+                    recs.append(('SRT %d번' % (i + 1), {l: have[l][i][2] for l in have}))
+            for l, v in have.items():
+                for i, (a, b, x) in enumerate(v):
+                    if not x:
+                        tb.append((RED, 'SRT %s %d번: 글이 비어 있음' % (LANG_KO[l], i + 1)))
+                tb += time_rules('SRT ' + LANG_KO[l], [('%d번' % (i + 1), a, b) for i, (a, b, _) in enumerate(v)], None)
+        ncue = sum(len(v) for v in have.values())
+        for c in data.get('cues', []):
+            tb += time_rules(c['n'], [tuple(x) for x in c['c']], c['d'])
+            ncue += len(c['c'])
+        shot = store.get(pg['path'], {}).get('mobile', {}).get('shot')
+        for who, rr in ((tag, recs), (ft, extra)):
+            if who == ft and not rr:
+                continue
+            uniq, seen = [], set()                               # 같은 글이 본문·단어장에 겹치면 한 번만
+            for k, t in rr:
+                h = json.dumps(t, ensure_ascii=False, sort_keys=True)
+                if h not in seen:
+                    seen.add(h); uniq.append((k, t))
+            total += len(uniq)
+            res = text_rules(uniq, zh)
+            for rule, v in res.items():
+                v = list(dict.fromkeys(v))
+                R.add('자막', min((s for s, _ in v), key=RANK.get), who, '%s %d건' % (rule, len(v)), {
+                    '숫자 줄임': '사이트 규칙은 숫자를 끝까지 풀어 쓰는 것입니다(예: 830,000).', '숫자 불일치': '1,000 이상인 수를 한국어와 비교했습니다.'}.get(rule, ''),
+                    [m for _, m in sorted(v, key=lambda z: RANK[z[0]])], shot=shot if who == tag else None)
+            if not uniq:
+                R.add('자막', YEL, who, '5개국어 글을 찾지 못함', '글 저장 형식이 바뀌었을 수 있습니다. scripts/usan_qa.py 의 records_static 을 확인하세요.', shot=shot)
+            elif not res:
+                R.add('자막', GRN, who, '5개국어 %d묶음 빈칸·섞임·숫자 이상 0' % len(uniq), '', shot=shot if who == tag else None)
+        if tb:
+            R.add('자막', min((s for s, _ in tb), key=RANK.get), tag, '타임코드 문제 %d건' % len(tb), '', [m for _, m in tb], shot=shot)
+        elif ncue:
+            R.add('자막', GRN, tag, '타임코드 %d개 겹침 0' % ncue, '', shot=shot)
+    return dict(records=total)
+
+
+# ────────────────────────────── 음성 ──────────────────────────────
+def measure(f):
+    p = subprocess.run(['ffmpeg', '-hide_banner', '-nostdin', '-nostats', '-i', f, '-af',
+                        'silencedetect=noise=%ddB:d=%s,ebur128=peak=true' % (SILENCE_DB, SILENCE_SEC), '-f', 'null', '-'],
+                       capture_output=True, text=True, errors='replace').stderr
+    num = lambda x: float('-inf') if x == '-inf' else float(x)
+    I, T = re.findall(r'\bI:\s+(-?[\d.]+|-inf|nan) LUFS', p), re.findall(r'\bPeak:\s+(-?[\d.]+|-inf) dBFS', p)
+    D = re.search(r'Duration: (\d+):(\d+):([\d.]+)', p)
+    tm = re.findall(r'\btime=(\d+):(\d+):([\d.]+)', p)
+    sec = lambda a: int(a[0]) * 3600 + int(a[1]) * 60 + float(a[2])
+    st = [float(x) for x in re.findall(r'silence_start: (-?[\d.]+)', p)]
+    en = [float(x) for x in re.findall(r'silence_end: ([\d.]+)', p)]
+    dur = sec(D.groups()) if D else 0
+    return dict(dur=dur, dec=sec(tm[-1]) if tm else dur, I=num(I[-1]) if I and I[-1] != 'nan' else None, TP=num(T[-1]) if T else None,
+                sil=[(max(0, a), en[i] if i < len(en) else dur) for i, a in enumerate(st)], err=len(re.findall(r'Error|Invalid data|Header missing', p)))
+
+
+def is_slot(rel):
+    """완성본을 기다리는 0바이트 자리표시(설계상). STATUS.md 의 음성 슬롯 규칙"""
+    return bool(re.search(r'/(?:ko|en|ja|zh-tw|zh-cn)/(?:scene-01|narration|ch01)\.mp3$|^audio/narration/', rel))
+
+
+def check_audio(R, root, pages, store, base, scope, only):
+    if not shutil.which('ffmpeg'):
+        R.add('음성', RED, '사이트 전체', 'ffmpeg 가 없어 음성을 검사하지 못함'); return {}
+    fs = sorted(os.path.relpath(f, root) for f in glob.glob(os.path.join(root, '**', '*.mp3'), recursive=True) if '/_backup/' not in f)
+    kinds = {p['kind'] for p in pages}
+    owner = {}                                                   # 파일 → 편
+    for pg in pages:
+        for a in ((store.get(pg['path'], {}).get('data') or {}).get('audio') or []):
+            if a['u']:
+                owner[urllib.parse.unquote(urllib.parse.urlparse(a['u']).path.lstrip('/'))] = (pg, a)
+    group = lambda f: '%s (%s)' % (owner[f][0]['name'], owner[f][0]['path']) if f in owner else os.path.dirname(f) + '/'
+    if scope != 'all' or only:
+        fs = [f for f in fs if f in owner or ('museum' in kinds or 'special' in kinds) and f.startswith(('museum/', 'specials/'))]
+    zero = [f for f in fs if os.path.getsize(os.path.join(root, f)) == 0]
+    slots = [f for f in zero if is_slot(f)]
+    if set(zero) - set(slots):
+        R.add('음성', RED, '사이트 전체', '0바이트 MP3 %d개' % (len(zero) - len(slots)), '재생해도 소리가 나지 않습니다.', sorted(set(zero) - set(slots)))
+    if slots:
+        by = Counter(re.sub(r'/(?:ko|en|ja|zh-tw|zh-cn)/[^/]+$', '', f) if '/narration/' not in f else 'audio/narration' for f in slots)
+        R.add('음성', YEL, '사이트 전체', '음성 준비 중 자리표시 %d개' % len(slots), '고장이 아니라 완성 MP3를 기다리는 빈 파일입니다. 화면에는 "준비 중"으로 나옵니다.', ['%s: %d개' % x for x in sorted(by.items())])
+    gone = [f for f in owner if not os.path.exists(os.path.join(root, f))]
+    if gone:
+        R.add('음성', RED, '사이트 전체', '장면이 부르는 MP3 %d개가 없음' % len(gone), '', sorted(gone))
+    real = [f for f in fs if f not in zero]
+    with ThreadPoolExecutor(max(2, os.cpu_count() or 2)) as ex:
+        M = dict(zip(real, ex.map(lambda f: measure(os.path.join(root, f)), real)))
+    G = defaultdict(list)
+    for f in real:
+        G[group(f)].append(f)
+    for g, L in sorted(G.items()):
+        bad = []
+        for f in L:
+            m, n = M[f], os.path.basename(f)
+            if m['dur'] <= 0 or m['I'] is None:
+                bad.append((RED, '%s: 소리 파일로 읽히지 않음' % n)); continue
+            if m['I'] < -60 or sum(b - a for a, b in m['sil']) > m['dur'] * .9:
+                bad.append((RED, '%s: 전체가 무음' % n)); continue
+            if abs(m['I'] - LUFS) > LUFS_TOL:
+                bad.append((YEL, '%s: %.1f LUFS (기준 %.0f ±%.0f)' % (n, m['I'], LUFS, LUFS_TOL)))
+            if m['TP'] is not None and m['TP'] > TP_MAX + TP_TOL:
+                bad.append((RED if m['TP'] > 0 else YEL, '%s: 최대 피크 %.1f dBTP (기준 %.1f 이하)' % (n, m['TP'], TP_MAX)))
+            for a, b in m['sil']:
+                where = '앞' if a < .3 else '끝' if b > m['dur'] - .3 else '중간'
+                if where == '끝' and b - a < 3:                   # 마무리 여운
+                    continue
+                bad.append((YEL, '%s: %s 무음 %.1f초 (%.1f초부터)' % (n, where, b - a, a)))
+            if abs(m['dec'] - m['dur']) > 1:
+                bad.append((RED, '%s: 표시 길이 %.1f초인데 실제 소리는 %.1f초' % (n, m['dur'], m['dec'])))
+        # 장면 길이: 인용 자막 시각이 MP3 안에 있는지 + 글자 수 대비 낭독 길이
+        own = [(f, owner[f][1]) for f in L if f in owner and M[f]['dur'] > 0]
+        for f, a in own:
+            if a['q'] and a['q'][1] > M[f]['dur'] + .1:
+                bad.append((RED, '%s: 인용 자막이 %.1f초에 끝나는데 MP3는 %.1f초' % (os.path.basename(f), a['q'][1], M[f]['dur'])))
+        rate = sorted(M[f]['dur'] / a['chars'] for f, a in own if a['chars'] > 40)
+        if len(rate) >= 5:
+            mid = rate[len(rate) // 2]
+            for f, a in own:
+                if a['chars'] > 40 and abs(M[f]['dur'] / a['chars'] / mid - 1) > RATE_TOL:
+                    bad.append((YEL, '%s: 장면 글 %d자에 %.1f초, 같은 편 평균 속도라면 약 %.0f초' % (os.path.basename(f), a['chars'], M[f]['dur'], a['chars'] * mid)))
+        I = [M[f]['I'] for f in L if M[f]['I'] is not None]
+        P = [M[f]['TP'] for f in L if M[f]['TP'] is not None]
+        info = '%d개 · 평균 %.1f LUFS · 최대 피크 %.1f dBTP · 합계 %d분 %d초' % (len(L), sum(I) / max(1, len(I)), max(P or [0]), *divmod(int(sum(M[f]['dur'] for f in L)), 60))
+        if bad:
+            R.add('음성', min((s for s, _ in bad), key=RANK.get), g, '음성 확인 필요 %d건' % len(bad), info, [x for _, x in sorted(bad, key=lambda z: RANK[z[0]])])
+        else:
+            R.add('음성', GRN, g, 'MP3 %d개 정상' % len(L), info)
+    # 통합본 영상 길이와 낭독 MP3
+    if scope != 'works' and not only:
+        for f in sorted(glob.glob(os.path.join(root, '*-3d.html'))):
+            s = open(f, encoding='utf-8').read()
+            m = re.search(r'__U3D_PAGE\s*=\s*\{[^}]*"audio"\s*:\s*"([^"]+\.mp3)"', s)
+            if not m or m.group(1) not in M:
+                continue
+            d = [float(x) for x in re.findall(r'"hook":\{"dur":([\d.]+)|\{"id":"[\w-]+","dur":([\d.]+)|"end":\{"dur":([\d.]+)', s) for x in x if x]
+            n = os.path.basename(f)
+            if d:
+                ok = abs(sum(d) - M[m.group(1)]['dur']) <= FILM_TOL
+                R.add('음성', GRN if ok else YEL, n, '영상 %.1f초 · 낭독 %.1f초%s' % (sum(d), M[m.group(1)]['dur'], '' if ok else ' 길이가 다름'), m.group(1))
+    return dict(files=len(fs), measured=len(real), placeholders=len(slots), zero=len(zero) - len(slots),
+                loudness={f: dict(lufs=m['I'], tp=m['TP'], sec=round(m['dur'], 2)) for f, m in M.items() if m['I'] not in (None, float('-inf'))})
+
+
+# ────────────────────────────── 리포트 ──────────────────────────────
+def write_report(R, out, meta):
+    os.makedirs(os.path.join(out, 'captures'), exist_ok=True)
+    R.rows.sort(key=lambda r: (RANK[r['sev']], CATS.index(r['cat']), r['page']))
+    cnt = Counter(r['sev'] for r in R.rows)
+    meta['counts'] = {k: cnt.get(k, 0) for k in (RED, YEL, GRN)}
+    mat = defaultdict(dict)
+    for r in R.rows:
+        c = mat[r['page']]
+        if r['cat'] not in c or RANK[r['sev']] < RANK[c[r['cat']]]:
+            c[r['cat']] = r['sev']
+    order = meta['page_order'] + sorted(set(mat) - set(meta['page_order']))
+    for s in R.sheet:
+        with open(os.path.join(out, 'captures', '%s_%s.jpg' % (s['path'].replace('/', '_')[:-5], s['view'].replace('×', 'x'))), 'wb') as f:
+            f.write(R.img[s['img']])
+    json.dump(dict(meta=meta, matrix={p: mat[p] for p in order if p in mat},
+                   findings=[{k: r[k] for k in ('sev', 'cat', 'page', 'title', 'detail', 'items', 'more')} for r in R.rows]),
+              open(os.path.join(out, 'qa_summary.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    R.sheet.sort(key=lambda s: (meta['page_order'].index('%s (%s)' % (s['page'], s['path'])), s['view'] != '390×844'))
+    js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/')
+    h = TEMPLATE.replace('/*DATA*/', 'const META=%s,ROWS=%s,MAT=%s,SHEET=%s,CATS=%s,IMG=%s;' % (
+        js(meta), js(R.rows), js([[p, mat[p]] for p in order if p in mat]), js(R.sheet), js(CATS),
+        js({k: 'data:image/jpeg;base64,' + base64.b64encode(v).decode() for k, v in R.img.items()})))
+    open(os.path.join(out, 'qa_report.html'), 'w', encoding='utf-8').write(h)
+    # Job Summary
+    dot = {RED: '🔴', YEL: '🟡', GRN: '🟢'}
+    esc = lambda s: html.escape(str(s), quote=False).replace('|', '\\|').replace('\n', ' ')
+    md = ['## 우산노트 자동 QA', '', '**🔴 심각 %d · 🟡 개선 %d · 🟢 정상 %d**  ' % (cnt[RED], cnt[YEL], cnt[GRN]),
+          '%s · %s · 범위 %s · %d분 %d초' % (meta['time'], meta['base'], meta['scope_ko'], *divmod(meta['seconds'], 60)), '',
+          '캡처가 붙은 전체 표: 이 화면 아래 **Artifacts → qa_report.html** 을 누르면 브라우저에서 바로 열립니다.', '',
+          '| 편 | ' + ' | '.join(CATS) + ' |', '|---|' + ':-:|' * len(CATS)]
+    md += ['| %s | %s |' % (esc(p), ' | '.join(dot.get(mat[p].get(c), '') for c in CATS)) for p in order if p in mat]
+    for sev, name in ((RED, '🔴 심각'), (YEL, '🟡 개선')):
+        L = [r for r in R.rows if r['sev'] == sev]
+        if not L:
+            continue
+        md += ['', '### %s %d건' % (name, len(L)), '', '| 항목 | 편 | 내용 | 예 |', '|---|---|---|---|']
+        md += ['| %s | %s | %s | %s |' % (r['cat'], esc(r['page']), esc(r['title']), esc((r['items'] or [r['detail']])[0])[:160]) for r in L[:120]]
+    open(os.path.join(out, 'qa_summary.md'), 'w', encoding='utf-8').write('\n'.join(md) + '\n')
+    return cnt
+
+
+TEMPLATE = r"""<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>우산노트 자동 QA</title>
+<style>
+:root{--bg:#f5f3ee;--card:#fff;--ink:#17243a;--sub:#5d6778;--line:#dcd8ce;--red:#c62f2a;--yellow:#a86a00;--green:#2c7a4b;--redb:#fbe9e7;--yellowb:#fbf0d9;--greenb:#e4f2e9}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1524;--card:#132036;--ink:#eee9dd;--sub:#a3afc0;--line:#263650;--red:#ff8078;--yellow:#f0bb55;--green:#74cd97;--redb:#3b1c22;--yellowb:#352a16;--greenb:#16301f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 80px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:36px 0 10px}.sub{color:var(--sub);font-size:13.5px;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;display:flex;flex-wrap:wrap;gap:8px}
+button,input,select{font:inherit;color:inherit}.f{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 13px;min-height:42px;cursor:pointer;font-weight:600}
+.f[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-2px}.f.red{color:var(--red)}.f.yellow{color:var(--yellow)}.f.green{color:var(--green)}
+input,select{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 11px;min-height:42px}input{flex:1 1 170px;min-width:0}
+:focus-visible{outline:2px solid #3d7bd9;outline-offset:2px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}tr:last-child td{border-bottom:0}th{font-size:12.5px;color:var(--sub);white-space:nowrap}
+#mat td:not(:first-child),#mat th:not(:first-child){text-align:center}#mat td:first-child{min-width:190px}@media(max-width:720px){#mat th,#mat td{padding:7px 1px}#mat td:first-child,#mat th:first-child{padding-left:10px;min-width:104px;font-size:13px}#mat th{font-size:11px}#mat .d{padding:2px;font-size:12px}#mat small{display:none}}#mat small,.pg small{display:block;color:var(--sub);font-size:12px}
+.d{border:0;background:none;padding:2px 6px;cursor:pointer;font-size:15px}
+.sev{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:700;white-space:nowrap}.sev.red{background:var(--redb);color:var(--red)}.sev.yellow{background:var(--yellowb);color:var(--yellow)}.sev.green{background:var(--greenb);color:var(--green)}
+#rows b{font-weight:650}#rows .det{color:var(--sub);font-size:13.5px}#rows ul{margin:6px 0 0;padding-left:17px;font-size:13.5px}details summary{cursor:pointer;color:var(--sub);font-size:13.5px;padding:4px 0}
+.th{border:1px solid var(--line);border-radius:6px;padding:0;background:none;cursor:zoom-in;display:block;overflow:hidden;width:96px;height:96px}.th img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+#sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}#sheet figure{margin:0}#sheet .th{width:100%;height:200px}#sheet figcaption{font-size:12.5px;color:var(--sub);margin-top:4px}
+#big{border:0;padding:0;background:#000;max-width:96vw;max-height:96vh}#big::backdrop{background:rgba(0,0,0,.8)}#big img{display:block;max-width:96vw;max-height:92vh}#empty{padding:24px;color:var(--sub)}
+@media(max-width:720px){#rows thead{display:none}#rows tr{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px;border-bottom:1px solid var(--line)}#rows td{border:0;padding:0}#rows td.tx{grid-column:1/-1}#rows td.pic{grid-column:2;grid-row:1/3}#rows .th{width:72px;height:72px}}
+</style></head><body><main>
+<h1>우산노트 자동 QA</h1><p class="sub" id="meta"></p>
+<div class="bar" role="group" aria-label="거르기"><button class="f red" data-s="red" aria-pressed="true"></button><button class="f yellow" data-s="yellow" aria-pressed="true"></button><button class="f green" data-s="green" aria-pressed="false"></button>
+<select id="cat" aria-label="항목"><option value="">모든 항목</option></select><input id="q" type="search" placeholder="편 이름·내용 찾기" aria-label="찾기"></div>
+<div class="scroll"><table id="rows"><thead><tr><th>등급</th><th>항목</th><th>편</th><th>내용</th><th>캡처</th></tr></thead><tbody></tbody></table><div id="empty" hidden>조건에 맞는 결과가 없습니다.</div></div>
+<h2>편별 한눈에</h2><div class="scroll"><table id="mat"><thead></thead><tbody></tbody></table></div>
+<h2>캡처 시트</h2><div id="sheet"></div>
+<h2>읽는 법</h2><p class="sub">🔴 심각: 열리지 않음·오류·겹침처럼 바로 고칠 것. 🟡 개선: 규칙과 다르거나 사람이 확인할 것. 화면은 GPU 없는 서버(소프트웨어 렌더러)에서 찍으므로 실제 휴대폰의 속도·발열·터치감과 특정 GPU에서만 생기는 타일 깜빡임은 여기서 나오지 않을 수 있습니다. 점토 점수는 재질 설정과 무늬 없는 면의 비율로 낸 참고값입니다.</p>
+<dialog id="big"><img alt=""></dialog>
+</main><script>
+/*DATA*/
+const $=s=>document.querySelector(s),N={red:'심각',yellow:'개선',green:'정상'},D={red:'🔴',yellow:'🟡',green:'🟢'},on=new Set(['red','yellow']);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const page=p=>{const m=/^(.*) \((.+)\)$/.exec(p),d=el('span','pg');if(m){d.append(m[1],el('small','',m[2]))}else d.textContent=p;return d};
+const thumb=(k,a)=>{const b=el('button','th'),i=el('img');i.src=IMG[k];i.alt=a;i.loading='lazy';b.append(i);b.setAttribute('aria-label',a+' 크게 보기');b.onclick=()=>{$('#big img').src=IMG[k];$('#big').showModal()};return b};
+$('#big').onclick=()=>$('#big').close();
+$('#meta').textContent=`${META.time} · ${META.base} · 범위 ${META.scope_ko} · ${META.pages}편 × 2화면 · 주소 ${META.links.checked??0}개 · MP3 ${META.audio.files??0}개 · 자막 ${(META.subs.records??0).toLocaleString()}묶음`;
+CATS.forEach(c=>$('#cat').append(new Option(c,c)));
+function draw(){const q=$('#q').value.trim().toLowerCase(),c=$('#cat').value,tb=$('#rows tbody');tb.textContent='';let n=0;
+ for(const r of ROWS){if(!on.has(r.sev)||c&&r.cat!==c||q&&!(r.page+r.title+r.detail+r.items.join()).toLowerCase().includes(q))continue;n++;
+  const tr=el('tr'),a=el('td'),b=el('td','',r.cat),p=el('td'),t=el('td','tx'),s=el('td','pic');a.append(el('span','sev '+r.sev,D[r.sev]+' '+N[r.sev]));p.append(page(r.page));t.append(el('b','',r.title));
+  if(r.detail)t.append(el('div','det',r.detail));
+  if(r.items.length){const u=el('ul');r.items.forEach(x=>u.append(el('li','',x)));if(r.more)u.append(el('li','','그 밖에 '+r.more+'건'));if(r.items.length>3){const d=el('details');d.append(el('summary','','자세히 '+(r.items.length+r.more)+'건'),u);t.append(d)}else t.append(u)}
+  if(r.shot)s.append(thumb(r.shot,r.page));tr.append(a,b,p,t,s);tb.append(tr)}
+ $('#empty').hidden=n>0}
+document.querySelectorAll('.f').forEach(b=>{const s=b.dataset.s;b.textContent=`${D[s]} ${N[s]} ${META.counts[s]}`;b.onclick=()=>{on.has(s)?on.delete(s):on.add(s);b.setAttribute('aria-pressed',on.has(s));draw()}});
+$('#q').oninput=$('#cat').onchange=draw;draw();
+{const h=el('tr');h.append(el('th','','편'));CATS.forEach(c=>h.append(el('th','',c)));$('#mat thead').append(h);
+ for(const[p,m]of MAT){const tr=el('tr'),a=el('td');a.append(page(p));tr.append(a);CATS.forEach(c=>{const d=el('td');if(m[c]){const b=el('button','d',D[m[c]]);b.setAttribute('aria-label',c+' '+N[m[c]]);b.onclick=()=>{on.add(m[c]);document.querySelector(`.f[data-s=${m[c]}]`).setAttribute('aria-pressed','true');$('#q').value=p;$('#cat').value=c;draw();scrollTo({top:0})};d.append(b)}tr.append(d)});$('#mat tbody').append(tr)}}
+SHEET.forEach(s=>{const f=el('figure');f.append(thumb(s.img,s.page+' '+s.view),el('figcaption','',s.page+' · '+s.view));$('#sheet').append(f)});
+</script></body></html>
+"""
+
+
+# ────────────────────────────── 실행 ──────────────────────────────
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+
+    def log_message(self, *a):
+        pass
+
+
+def serve(root):
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=root))
+    srv.daemon_threads = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, 'http://127.0.0.1:%d' % srv.server_port
+
+
+def run(args):
+    t0 = time.time()
+    root = os.path.abspath(args.root)
+    pages = discover(root, args.scope, args.only)
+    if not pages:
+        sys.exit('검사할 페이지가 없습니다: --scope %s --only %s' % (args.scope, args.only))
+    srv = None
+    base = args.base.rstrip('/')
+    if args.local:
+        srv, base = serve(root)
+    R = Report()
+    print('대상 %d편 · %s' % (len(pages), base), flush=True)
+    links = {}
+    if not args.only:
+        print('① 링크', flush=True)
+        links = check_links(R, base, root, pages, args.scope, args.local)
+    print('② 브라우저', flush=True)
+    store = asyncio.run(run_browser(R, args, base, pages))
+    print('③ 자막', flush=True)
+    subs = check_subs(R, root, pages, store)
+    print('④ 음성', flush=True)
+    audio = check_audio(R, root, pages, store, base, args.scope, args.only)
+    if srv:
+        srv.shutdown()
+    meta = dict(version=VERSION, time=datetime.now(KST).strftime('%Y-%m-%d %H:%M KST'), base='저장소 파일(배포 전 로컬)' if args.local else base,
+                scope=args.scope, scope_ko={'all': '전체', 'maps': '지도만', 'works': '명작관·스페셜만'}[args.scope] + (' · ' + args.only if args.only else ''),
+                pages=len(pages), links=links, subs=subs, audio={k: v for k, v in audio.items() if k != 'loudness'}, loudness=audio.get('loudness', {}),
+                clay={p['path']: (store.get(p['path'], {}).get('clay') or {}).get('score') for p in pages},
+                page_order=['%s (%s)' % (p['name'], p['path']) for p in pages], seconds=int(time.time() - t0))
+    cnt = write_report(R, args.out, meta)
+    print('🔴 %d · 🟡 %d · 🟢 %d · %d초 → %s/qa_report.html' % (cnt[RED], cnt[YEL], cnt[GRN], meta['seconds'], args.out), flush=True)
+    return R, cnt
+
+
+def selftest(args):
+    """버그를 일부러 심은 작은 사이트를 만들어 검사기가 모두 잡는지 본다. 하나라도 놓치면 실패."""
+    from PIL import Image
+    d = tempfile.mkdtemp(prefix='usanqa_')
+    w = lambda p, s, m='w': (os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True), open(os.path.join(d, p), m, **({} if 'b' in m else {'encoding': 'utf-8'})).write(s))
+    head = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s — 우산노트</title><style>body{margin:0;background:#445;color:#fff}</style></head><body>'
+    w('index.html', head % '메인' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
+    scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
+    w('bad-map.html', head % '나쁜 지도' + '''<button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생">재생</button>
+<div id="box" style="position:fixed;inset:60px 0 0;background:#aab"></div><script>
+var n=0;setInterval(function(){n++;document.getElementById('box').style.background=n%8===0?'#000':(n%2?'#aab':'#aac')},130);
+window.ROME={SCENES:[''' + scene + '''],scene:function(i,l){return l==='ko'?this.SCENES[0]:l==='en'?{title:'Scene',lede:'한국어 그대로'}:l==='ja'?{title:'',lede:'シーンです'}:{title:'场景',lede:'这个场景说明'}}};
+window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.mp3'}};setTimeout(function(){throw new Error('심은 오류')},50);console.error('심은 콘솔 오류')</script></body></html>''')
+    w('museum/bad-3d.html', head % '나쁜 작품' + '<canvas id="c" width="300" height="300"></canvas><script>var a=[["군사 83만 명","830,000 men","兵 820,000 人","軍隊830,000人","军队830,000人"]];</script></body></html>')
+    w('specials/bad-3d.html', head % '나쁜 스페셜' + '<button id="play" aria-label="재생">재생</button><small style="position:fixed;right:8px;bottom:8px">usannote.com</small></body></html>')
+    for l in LANGS:
+        w('specials/bad/%s.srt' % l, '1\n00:00:01,000 --> 00:00:04,000\n%s\n\n2\n00:00:03,000 --> 00:00:05,000\n%s\n' % (({'ko': '첫 줄', 'en': 'Line'}.get(l, '一行目です' if l == 'ja' else '第一行'),) * 2))
+    ff = lambda f, *a: (os.makedirs(os.path.dirname(os.path.join(d, f)), exist_ok=True), subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a, os.path.join(d, f)], check=True))
+    ff('audio/bad/s-01.mp3', '-f', 'lavfi', '-i', 'sine=440:duration=6', '-af', "volume=8,volume=0:enable='between(t,2,5)'")
+    ff('audio/bad/mute.mp3', '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=mono', '-t', '4')
+    w('audio/bad/zero.mp3', b'', 'wb')
+    a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
+    R, _ = run(a2)
+    txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
+    want = {'404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
+            '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', '공용 단추 없음': r'나쁜 작품.*공용 단추.*없음', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
+            '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
+            '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99'}
+    miss = [k for k, rx in want.items() if not re.search(rx, txt)]
+    clean = [r for r in R.rows if r['page'].startswith('나쁜 스페셜') and r['cat'] in ('깜빡임', '실행', '넘침') and r['sev'] != GRN]
+    # 장면 전환(밝기가 돌아오지 않음)을 깜빡임으로 잘못 잡지 않는지
+    g = lambda v: Image.new('RGB', (96, 192), (v,) * 3)
+    if analyse_frames([g(150), g(150), g(40), g(40), g(40)], [0, .1, .2, .3, .4]):
+        miss.append('장면 전환 오탐')
+    # 점토 점수: 음영만 있는 매끈한 공은 높게, 결이 있는 같은 공은 낮게
+    import numpy as np
+    y, x = np.mgrid[0:844, 0:390]
+    ball = np.clip(230 - np.hypot(x - 150, y - 330) * .45, 75, 255)
+    grain = np.random.default_rng(1).normal(0, 9, ball.shape)
+    f = [flat_ratio(Image.fromarray(np.clip(b, 0, 255).astype('uint8')).convert('RGB')) for b in (ball, ball + grain)]
+    if not (f[0] > .8 and f[1] < .1):
+        miss.append('점토 판정 %.2f/%.2f' % tuple(f))
+    if clean:
+        miss.append('정상 페이지 오탐 %d' % len(clean))
+    shutil.rmtree(d, ignore_errors=True)
+    if miss:
+        print(txt)
+        sys.exit('자가 점검 실패: ' + ', '.join(miss))
+    print('자가 점검 통과: 심어 둔 버그 %d종 모두 검출, 오탐 0' % len(want))
+
+
+def main():
+    a = argparse.ArgumentParser(description='우산노트 전편 자동 QA')
+    a.add_argument('--base', default=LIVE)
+    a.add_argument('--local', action='store_true', help='저장소 파일을 로컬 서버로 검사')
+    a.add_argument('--root', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+    a.add_argument('--scope', choices=['all', 'maps', 'works'], default='all')
+    a.add_argument('--only', default='')
+    a.add_argument('--out', default='qa_out')
+    a.add_argument('--workers', type=int, default=2)
+    a.add_argument('--chrome', default=os.environ.get('USAN_QA_CHROME', ''))
+    a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
+    a.add_argument('--selftest', action='store_true')
+    args = a.parse_args()
+    if args.selftest:
+        return selftest(args)
+    _, cnt = run(args)
+    if args.fail_on_red and cnt[RED]:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

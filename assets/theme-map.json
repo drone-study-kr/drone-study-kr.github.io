@@ -1,9 +1,12 @@
 {
-  "_": "로딩 화면 배경색(assets/usannote-loader.js). 카테고리마다 파일 이름만 적는다. 여기 없는 작품은 홈 카드의 data-topic 을 읽어 자동으로 정해지므로 새 작품을 꼭 적을 필요는 없다(적으면 색이 조금 더 빨리 나온다).",
-  "world_history": ["exploration-map", "roman-empire-map", "world-civ-map", "history-map"],
-  "war": ["crusades-map", "ww1-map", "ww2-map"],
-  "religion_civ": ["bible-map"],
-  "economy": ["money-power-map"],
-  "science_space": ["100-inventions-3d", "cosmic-zoom", "impact-to-humans-3d", "earth-time-machine-3d", "stardust-3d"],
-  "museum": ["world-architecture-3d", "naval-battles-12-3d", "silkroad-trade-3d", "human-migration-3d", "first-ocean-crossings-3d", "earth-at-night-3d", "mass-extinctions-3d", "lost-cities-10-3d", "chibi-battle-3d", "divine-comedy-3d", "journey-to-the-west-3d", "20000-leagues-3d"]
+  "_": "카테고리 시그니처 색은 이 파일 한 곳에서만 바꾼다. 로딩 화면 26편과 홈 카드가 함께 읽는다(둘 다 assets/usannote-loader.js). topic = 홈 카드의 data-topic 값, works = 파일 이름. 여기 없는 작품은 홈 카드의 data-topic 을 읽어 자동으로 정해지므로 새 작품을 꼭 적을 필요는 없다(적으면 첫 그림부터 제 색이 나온다). 어디에도 없으면 fallback.",
+  "fallback": "#0E1B2B",
+  "categories": {
+    "world_history": { "name": "세계사", "color": "#56779B", "topic": "world", "works": ["exploration-map", "roman-empire-map", "world-civ-map", "history-map"] },
+    "war": { "name": "전쟁사", "color": "#A3625A", "topic": "war", "works": ["crusades-map", "ww1-map", "ww2-map"] },
+    "religion_civ": { "name": "종교·문명", "color": "#84709A", "topic": "religion", "works": ["bible-map"] },
+    "economy": { "name": "경제사", "color": "#5C8468", "topic": "economy", "works": ["money-power-map"] },
+    "science_space": { "name": "과학·우주", "color": "#46858C", "topic": "science", "works": ["100-inventions-3d", "cosmic-zoom", "impact-to-humans-3d", "earth-time-machine-3d", "stardust-3d", "human-migration-3d", "earth-at-night-3d"] },
+    "museum": { "name": "3D 명작관·스페셜", "color": "#9A7B45", "topic": "masterworks", "works": ["world-architecture-3d", "naval-battles-12-3d", "silkroad-trade-3d", "first-ocean-crossings-3d", "mass-extinctions-3d", "lost-cities-10-3d", "chibi-battle-3d", "divine-comedy-3d", "journey-to-the-west-3d", "20000-leagues-3d"] }
+  }
 }

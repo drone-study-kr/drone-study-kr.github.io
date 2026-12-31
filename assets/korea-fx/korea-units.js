@@ -159,11 +159,56 @@ function army(c, o, E) {
   if (clash) for (i = 0; i < 6; i++) { var zz = (E.T * 1.7 + hash(i, 6)) % 1, R = H * .22 * (1 - zz), sx = G[0] + dir * per * gx2 * .5 + (hash(i, 12) - .5) * H * .7, sy = G[1] - H * .5 + (hash(i, 13) - .5) * H * 1.1; line(c, 'rgba(255,236,180,' + (1 - zz) + ')', 1.6, [sx - R, sy - R, sx + R, sy + R]); line(c, 'rgba(255,236,180,' + (1 - zz) + ')', 1.6, [sx + R, sy - R, sx - R, sy + R]); }
 }
 
-/* ═ 배 ═  ships.webp: 가로 5종(판옥선·거북선·안택선·관선·정크) × 세로 2(오른쪽·왼쪽), 한 칸 192×160, 물에 닿는 점 (96,118) */
-var IMG = null, CELL = [192, 160], KIND = { panok: 0, turtle: 1, atake: 2, seki: 3, junk: 4 };
-function img() { if (!IMG) { IMG = new Image(); IMG.src = BASE + 'ships.webp?v=1.0'; } return IMG.complete && IMG.naturalWidth ? IMG : null; }
-function shipOf(o, i) { var w = who(o.color); if (o.ship === 'turtle') return 'turtle'; if (w === 'joseon') return 'panok'; if (w === 'japan') return i % 3 ? 'seki' : 'atake'; return 'junk'; }
-function shipPos(o, i, p) { return F.navalPos(o, i, p); }
+/* ═ 바다 ═  배는 육지 위에 서지 않는다.
+   지도가 실제로 그리는 해안선(window.HIST_LAND)으로 해안까지의 거리 자료를 만들고, 모든 배의 자리를 여기에 비추어 바다로 밀어낸다.
+   새 해전을 넣을 때도 따로 할 일은 없다. 다만 항로 자체를 트인 바다로 잡아야 편대 모양이 흐트러지지 않는다 */
+var SEA = null, SB = { x: 119, y: 31.6, w: 14, h: 10.4, s: .0125, k: .8 };
+function edt(f, n) { var d = new Float32Array(n), v = new Int32Array(n), z = new Float32Array(n + 1), k = 0, q, s; v[0] = 0; z[0] = -1e20; z[1] = 1e20; for (q = 1; q < n; q++) { s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); while (s <= z[k]) { k--; s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); } k++; v[k] = q; z[k] = s; z[k + 1] = 1e20; } k = 0; for (q = 0; q < n; q++) { while (z[k + 1] < q) k++; d[q] = (q - v[k]) * (q - v[k]) + f[v[k]]; } return d; }
+function dist2(on, W, H) { var g = new Float32Array(W * H), i, x, y; for (i = 0; i < W * H; i++) g[i] = on[i] ? 0 : 1e9; for (x = 0; x < W; x++) { var c = new Float32Array(H); for (y = 0; y < H; y++) c[y] = g[y * W + x]; c = edt(c, H); for (y = 0; y < H; y++) g[y * W + x] = c[y]; } for (y = 0; y < H; y++) g.set(edt(g.slice(y * W, y * W + W), W), y * W); return g; }
+function sea() {
+  if (SEA) return SEA; var L = root.HIST_LAND; if (!L) return null;
+  /* 가로는 위도 36.5° 의 비율(0.8)로 줄여 가로세로 거리가 같은 격자를 쓴다 */ var W = Math.round(SB.w * SB.k / SB.s), H = Math.round(SB.h / SB.s), cv = D.createElement('canvas'); cv.width = W; cv.height = H; var c = cv.getContext('2d', { willReadFrequently: true }), i; c.fillStyle = '#fff';
+  L.forEach(function (P) { c.beginPath(); P.forEach(function (r) { for (i = 0; i < r.length; i += 2) { var x = (r[i] - SB.x) * SB.k / SB.s, y = (SB.y + SB.h - r[i + 1]) / SB.s; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.closePath(); }); c.fill('evenodd'); });
+  var I = c.getImageData(0, 0, W, H).data, a = new Uint8Array(W * H), b = new Uint8Array(W * H); for (i = 0; i < W * H; i++) { a[i] = I[i * 4 + 3] > 90 ? 1 : 0; b[i] = 1 - a[i]; } var da = dist2(a, W, H), db = dist2(b, W, H), d = new Float32Array(W * H); for (i = 0; i < W * H; i++) d[i] = (a[i] ? -Math.sqrt(db[i]) : Math.sqrt(da[i])) * SB.s; return SEA = { d: d, W: W, H: H };
+}
+/* 해안까지의 거리(위도 기준 도). 바다는 +, 육지는 - */
+function depth(lon, lat) { var S = sea(); if (!S) return 9; var x = (lon - SB.x) * SB.k / SB.s - .5, y = (SB.y + SB.h - lat) / SB.s - .5; if (x < 1 || y < 1 || x > S.W - 3 || y > S.H - 3) return 9; var i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, o = j * S.W + i, d = S.d; return (d[o] * (1 - u) + d[o + 1] * u) * (1 - v) + (d[o + S.W] * (1 - u) + d[o + S.W + 1] * u) * v; }
+/* 해안에서 r 도 넘게 떨어진 가장 가까운 바다로 */
+function toSea(lon, lat, r) { for (var n = 0; n < 60; n++) { var d = depth(lon, lat); if (d >= r) break; var e = .02, gx = (depth(lon + e / SB.k, lat) - depth(lon - e / SB.k, lat)), gy = (depth(lon, lat + e) - depth(lon, lat - e)), l = Math.hypot(gx, gy); if (l < 1e-5) { gx = -.4; gy = -1; l = 1.08; } var st = Math.max(.008, Math.min(.05, (r - d) * .7)); lon += gx / l * st / SB.k; lat += gy / l * st; }
+  /* 만이나 섬 사이에 갇히면 둘레를 돌며 가장 가까운 트인 바다를 찾는다 */ if (depth(lon, lat) < r * .7) for (var R = .04; R < 2.4; R += .04) for (n = 0; n < 28; n++) { var x = lon + Math.cos(n / 28 * 6.283) * R / SB.k, y = lat + Math.sin(n / 28 * 6.283) * R; if (depth(x, y) >= r) return [x, y]; }
+  return [lon, lat]; }
+root.HIST_SEA = { depth: depth, toSea: toSea, ready: function () { return !!sea(); } };
+
+/* ═ 배 ═  ships.webp: 가로 7종(판옥선·거북선·안택선·관선·정크·서양 군함·구축함) × 세로 2(오른쪽·왼쪽), 한 칸 192×160, 물에 닿는 점 (96,118) */
+var FL = {}, IMG = null, CELL = [192, 160], KIND = { panok: 0, turtle: 1, atake: 2, seki: 3, junk: 4, sol: 5, dd: 6 }, WIDE = { sol: 1.25, dd: 1.6, junk: 1.2 };
+function img() { if (!IMG) { IMG = new Image(); IMG.src = BASE + 'ships.webp?v=1.1'; } return IMG.complete && IMG.naturalWidth ? IMG : null; }
+function shipOf(o, i) { var w = who(o.color); if (o.ship === 'turtle') return 'turtle'; if (o.ship === 'destroyer' || o.ship === 'battleship') return 'dd'; if (o.ship === 'line') return 'sol'; if (w === 'joseon') return 'panok'; if (w === 'japan') return i % 3 ? 'seki' : 'atake'; return 'junk'; }
+/* 편대의 자리: 겹치지 않게 간격을 벌리고, 하나씩 바다로 옮긴 뒤 화면 좌표로 돌려준다 */
+function lay(o, E) {
+  if (o._t === E.T && o._p === E.pct && o._w === E.W && o._Q) return o._Q; var st = E.st, N = [], i, P0 = E.at(0, 0), a = st.ll(0, 0), b = st.xz(a[0], a[1] + .1), P1 = E.at(b[0], b[1]), ppd = Math.max(1, Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) * 10);
+  var w = clamp(5.4 * o.size * E.s, E.W < 520 ? 19 : 26, E.W < 520 ? 34 : 50), gs = clamp(w * .78 / Math.max(1, (o.gap || w / E.s) * .55 * E.s), 1, 2.6), mx = 0, mz = 0, jump = o._p == null || Math.abs(E.pct - o._p) > 1.2; if (jump || !o._off) o._off = {};
+  for (i = 0; i < o.count; i++) { var q = F.navalPos(o, i, E.pct); N.push({ i: i, q: q }); mx += q.x / o.count; mz += q.z / o.count; }
+  N.forEach(function (n) { var x = mx + (n.q.x - mx) * gs, z = mz + (n.q.z - mz) * gs, l = st.ll(x, z), r = w * .72 / ppd, t = toSea(l[0], l[1], r), f = o._off[n.i], dx = t[0] - l[0], dy = t[1] - l[1]; if (f) { /* 밀려나는 양은 부드럽게 바꾸되, 그 사이에도 땅에는 오르지 않는다 */ var ax = mix(f[0], dx, .16), ay = mix(f[1], dy, .16); if (depth(l[0] + ax, l[1] + ay) >= r * .8) { dx = ax; dy = ay; } } o._off[n.i] = [dx, dy]; n.ll = [l[0] + dx, l[1] + dy]; var v = st.xz(n.ll[0], n.ll[1]), P = E.at(v[0], v[1]), A = E.at(v[0] + n.q.tx * 2, v[1] + n.q.tz * 2); n.x = P[0]; n.y = P[1]; n.d = A[0] - P[0] >= 0 ? 1 : -1; });
+  N.w = w; o._Q = N; o._t = E.T; o._p = E.pct; o._w = E.W; return N;
+}
+function fleet(c, o, E, I) {
+  var Q = lay(o, E), w = Q.w; FL[o.id || 'f' + o.i] = { p: E.pct, w: w, q: Q, o: o }; var base = c.globalAlpha * (o.a == null ? 1 : o.a);
+  Q.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (b) {
+    if (b.x < -80 || b.y < -80 || b.x > E.W + 80 || b.y > E.H + 80 || b.q.sink >= 1) return; var k = shipOf(o, b.i), z = WIDE[k] || 1, ww = w * 1.55 * z, h = ww * CELL[1] / CELL[0], q = b.q, bob = Math.sin(E.T * 1.8 + b.i * 1.3) * w * .02; c.globalAlpha = base * (1 - ss(.6, 1, q.sink));
+    if (q.v > .05) { c.strokeStyle = 'rgba(224,244,250,.5)'; c.lineWidth = 1.2; [0, 1].forEach(function (k) { c.beginPath(); c.moveTo(b.x + b.d * w * .3, b.y + 1 + k * 2); c.quadraticCurveTo(b.x - b.d * w * .3, b.y + 3 + k * 3, b.x - b.d * w * (1 + k * .15), b.y + 2 + k * 4); c.stroke(); }); }
+    c.fillStyle = 'rgba(214,238,246,.3)'; c.beginPath(); c.ellipse(b.x, b.y + 1, w * .5, w * .09, 0, 0, 7); c.fill();
+    c.save(); c.translate(b.x, b.y + bob); if (q.sink > 0) { c.beginPath(); c.rect(-ww, -h, ww * 2, h + w * .06); c.clip(); c.translate(0, q.sink * h * .5); c.rotate(b.d * q.sink * .5); }
+    c.drawImage(I, KIND[k] * CELL[0], (b.d > 0 ? 0 : 1) * CELL[1], CELL[0], CELL[1], -ww * .5, -h * 118 / 160, ww, h); c.restore();
+    if (q.burn > .02) for (var j = 0; j < 6; j++) { var y = (E.T * .5 + j / 6) % 1; c.globalAlpha = base * q.burn * (1 - y) * .7; c.fillStyle = j % 2 ? '#5b5552' : '#ff8a3a'; c.beginPath(); c.arc(b.x + (hash(j, 3) - .5) * w * .4 + y * w * .3, b.y - w * .2 - y * w * .7, w * (.07 + .16 * y), 0, 7); c.fill(); }
+  });
+}
+/* 포격: 옮겨진 배의 자리에서 쏘고 옮겨진 배의 둘레에 떨어진다 */
+function barrage(c, o, E) {
+  var A = lay(o.A, E), B = lay(o.B, E), w = A.w, n = Math.min(26, Math.max(8, Math.round(o.count / 4))), live = B.filter(function (b) { return b.q.sink < .5; }), al = c.globalAlpha * (o.a == null ? 1 : o.a); if (!live.length) return;
+  for (var i = 0; i < n; i++) { var t = E.T * .55 + hash(i, 31), m = Math.floor(t), z = t - m, a = A[Math.floor(hash(i, m % 97 + 3) * A.length)], b = live[Math.floor(hash(i, m % 89 + 7) * live.length)], x1 = b.x + (hash(i, m % 83) - .5) * w * 1.3, y1 = b.y + (hash(i, m % 79 + 1) - .5) * w * .7, x0 = a.x + a.d * w * .1, y0 = a.y - w * .2, r = z / .45; c.globalAlpha = al;
+    if (z < .12) { c.fillStyle = 'rgba(255,206,110,' + (1 - z / .12) + ')'; c.beginPath(); c.arc(x0, y0, w * .24, 0, 7); c.fill(); } if (z < .6) { c.fillStyle = 'rgba(232,228,220,' + (.34 * (1 - z / .6)).toFixed(3) + ')'; c.beginPath(); c.arc(x0, y0 - z * w * .4, w * (.12 + .5 * z), 0, 7); c.fill(); }
+    if (r < 1) { c.fillStyle = '#ffe9b8'; c.beginPath(); c.arc(mix(x0, x1, r), mix(y0, y1, r) - Math.sin(r * Math.PI) * w * 1.1, 1.7, 0, 7); c.fill(); } else if (z < .68) { var e = (z - .45) / .23; c.strokeStyle = 'rgba(236,250,255,' + (1 - e) + ')'; c.lineWidth = 1.5; c.beginPath(); c.ellipse(x1, y1, w * .45 * e, w * .24 * e, 0, 0, 7); c.stroke(); } }
+}
 
 /* 원래 모듈이 등록될 때 표준 그리기만 갈아 끼운다 */
 var reg = F.register;
@@ -172,24 +217,10 @@ F.register = function (name, def) {
   if (name === 'field') { var old = T.army.draw2d, fn = function (c, o, E) { if (F.fieldFrame) army(c, o, E); else old(c, o, E); }; T.army.draw2d = fn; T.charge.draw2d = fn; }
   if (name === 'naval') {
     var fl = T.fleet.draw2d, ba = T.barrage.draw2d, hid = function (o) { return o.cine && root.HIST_CINE && root.HIST_CINE.covers(o.cine); };
-    T.fleet.draw2d = function (c, o, E) {
-      if (hid(o)) return; var I = img(); if (o.ship !== 'junk' && o.ship !== 'turtle' || !I) return fl(c, o, E);
-      var Q = [], i; for (i = 0; i < o.count; i++) { var q = shipPos(o, i, E.pct), P = E.at(q.x, q.z), A = E.at(q.x + q.tx * 2, q.z + q.tz * 2); if (P[0] < -60 || P[1] < -60 || P[0] > E.W + 60 || P[1] > E.H + 60) continue; Q.push({ i: i, q: q, x: P[0], y: P[1], d: A[0] - P[0] >= 0 ? 1 : -1 }); }
-      var base = c.globalAlpha * (o.a == null ? 1 : o.a);
-      var w = clamp(5.4 * o.size * E.s, E.W < 520 ? 19 : 26, E.W < 520 ? 40 : 56), h = w * CELL[1] / CELL[0] * 1.55, ww = w * 1.55;
-      /* 좁은 바다에서 배가 포개지지 않게 편대 한가운데를 기준으로 간격을 벌린다 */ var gs = clamp(w * .72 / Math.max(1, (o.gap || w / E.s) * .55 * E.s), 1, 2.3), mx = 0, my = 0; Q.forEach(function (b) { mx += b.x / Q.length; my += b.y / Q.length; }); Q.forEach(function (b) { b.x = mx + (b.x - mx) * gs; b.y = my + (b.y - my) * gs; }); Q.sort(function (a, b) { return a.y - b.y; });
-      Q.forEach(function (b) {
-        var q = b.q, bob = Math.sin(E.T * 1.8 + b.i * 1.3) * w * .02; c.globalAlpha = base * (1 - ss(.6, 1, q.sink));
-        if (q.v > .05) { c.strokeStyle = 'rgba(224,244,250,.5)'; c.lineWidth = 1.2; [0, 1].forEach(function (k) { c.beginPath(); c.moveTo(b.x + b.d * w * .3, b.y + 1 + k * 2); c.quadraticCurveTo(b.x - b.d * w * .3, b.y + 3 + k * 3, b.x - b.d * w * (1 + k * .15), b.y + 2 + k * 4); c.stroke(); }); }
-        c.fillStyle = 'rgba(214,238,246,.3)'; c.beginPath(); c.ellipse(b.x, b.y + 1, w * .5, w * .09, 0, 0, 7); c.fill();
-        c.save(); c.translate(b.x, b.y + bob); if (q.sink > 0) { c.beginPath(); c.rect(-ww, -h, ww * 2, h + w * .06); c.clip(); c.translate(0, q.sink * h * .5); c.rotate(b.d * q.sink * .5); }
-        c.drawImage(I, KIND[shipOf(o, b.i)] * CELL[0], (b.d > 0 ? 0 : 1) * CELL[1], CELL[0], CELL[1], -ww * .5, -h * 118 / 160, ww, h); c.restore();
-        if (q.burn > .02) for (var j = 0; j < 6; j++) { var z = (E.T * .5 + j / 6) % 1; c.globalAlpha = base * q.burn * (1 - z) * .7; c.fillStyle = j % 2 ? '#5b5552' : '#ff8a3a'; c.beginPath(); c.arc(b.x + (hash(j, 3) - .5) * w * .4 + z * w * .3, b.y - w * .2 - z * w * .7, w * (.07 + .16 * z), 0, 7); c.fill(); }
-      });
-    };
-    T.barrage.draw2d = function (c, o, E) { if (!hid(o)) ba(c, o, E); };
+    T.fleet.draw2d = function (c, o, E) { if (hid(o)) return; var I = img(); if (I) fleet(c, o, E, I); };
+    T.barrage.draw2d = function (c, o, E) { if (hid(o)) return; if (o.A && o.B) barrage(c, o, E); else ba(c, o, E); };
   }
   reg(name, def);
 };
-root.HIST_UNITS = { sprite: sprite, foot: Object.keys(FOOT), horse: Object.keys(HORSE), img: img };
+root.HIST_UNITS = { fleets: FL, sprite: sprite, foot: Object.keys(FOOT), horse: Object.keys(HORSE), img: img };
 })(window);

@@ -26,9 +26,9 @@ var ATLAS={
   relief:'.50',               /* 산맥 음영의 세기. 1 = 원래 지형 */
   cloud:.45,                  /* 옅은 구름 */
   rim:.55,                    /* 지구 가장자리 푸른 빛 */
-  coast:[.80,.76,.64,.46],    /* 해안선 1px 림라이트 (표시 sRGB + 알파) */
+  get coast(){return std()?[.93,.88,.74,.62]:[.80,.76,.64,.46];},    /* 해안선 1px (표시 sRGB + 알파). 표준 = 도해 아틀라스의 상아색 잉크 선 */
   fill:.70,                   /* 영토 면의 불투명도 배율 */
-  edge:1.22                   /* 영토 외곽선 굵기 배율 */
+  get edge(){return std()?.62:1.22;}   /* 영토 외곽선 굵기 배율. 표준 = 가늘고 또렷하게 */
 };
 /* 영토 면: 편마다 다르던 밝기를 하나로 맞추고 반투명하게 깐다 */
 function terr(src){
@@ -36,8 +36,16 @@ function terr(src){
   rp(/clamp\(rl\.x,\.36,1\.95\)\*mix\([\d.]+,[\d.]+,smoothstep\(-\.16,\.62,dot\(P,uS\)\)\)/,'mix(1.,clamp(rl.x,.36,1.95),.62)*mix(.34,.68,smoothstep(-.16,.62,dot(P,uS)))');
   rp(/o=vec4\(\(k\*uLit\+gw\)\*al,al\);/,'al*='+ATLAS.fill.toFixed(2)+';o=vec4((k*uLit+gw)*al,al);');
   return src; }
+/* ── 표준 모드 = 도해 아틀라스 (2026-12-31) ──
+   설정의 그래픽이 '울트라(풀 연출)'가 아니면 표준이다(공용 셸 USHELL.gfx, 셸이 없으면 usannote_mv2_quality_v1). 얇은 경계선, 약한 빛 번짐, 멈춘 고리. 화면 요소는 assets/atlas-std.css 가 html.atlas-std 로 맡는다 */
+var SQ={t:-1e9,v:true};
+function std(){ var n=performance.now(); if(n-SQ.t>300){ var q=null; try{ q=localStorage.getItem('usannote_mv2_quality_v1'); }catch(e){} SQ.t=n; var h=window.USHELL; SQ.v=h&&h.gfx?h.gfx!=='ultra':!(q==='high'||q==='ultra'); document.documentElement.classList.toggle('atlas-std',SQ.v); } return SQ.v; }
+std();
+/* 지도 위 2D 캔버스의 원형 빛 번짐(rgba 정지점)만 표준에서 0.32배. 그림 자체(불투명 색)는 그대로 */
+(function(){ var P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype, o=P&&P.createRadialGradient; if(!o) return;
+  P.createRadialGradient=function(){ var g=o.apply(this,arguments), a; if(std()&&this.canvas&&this.canvas.closest&&this.canvas.closest('#mapbox')){ a=g.addColorStop; g.addColorStop=function(k,c){ return a.call(g,k,String(c).replace(/^rgba\(([^,]+,[^,]+,[^,]+),\s*([\d.]+)\)$/,function(_,r,v){ return 'rgba('+r+','+(v*.32).toFixed(3)+')'; })); }; } return g; }; })();
 /* 영토 외곽선: 같은 색상을 밝게, 거의 불투명하게 */
-function edge(l){ return [l[0]*.90+.10,l[1]*.90+.10,l[2]*.90+.10,Math.min(1,l[3]*1.10)]; }
+function edge(l){ if(std()) return [l[0]*.94+.03,l[1]*.94+.03,l[2]*.94+.03,Math.min(1,l[3]*1.18)]; return [l[0]*.90+.10,l[1]*.90+.10,l[2]*.90+.10,Math.min(1,l[3]*1.10)]; }
 
 /* texture lookup that does not break at the antimeridian */
 var TG='vec4 tg(sampler2D s,vec2 u){vec2 a=dFdx(u),b=dFdy(u);a.x-=round(a.x);b.x-=round(b.x);return textureGrad(s,u,a,b);}\n';
@@ -323,5 +331,5 @@ function slow(S){return S.no60>performance.now();}
 function rate(S,preset){return S.flying&&!slow(S)&&preset.q>0?Math.max(60,preset.fps):preset.fps;}
 /* 9편 공통: 화면 배율은 1.5 까지만 쓴다. 이 파일 뒤에 만들어지는 모든 캔버스에 적용된다 */
 (function(){try{var d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio'),g=d&&d.get;if(g&&d.configurable)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return Math.min(1.5,g.call(window)||1);}});}catch(e){}})();
-window.USAN_GFX={version:'2.3',ATLAS:ATLAS,terr:terr,edge:edge,path:path,head:head,grow:grow,cut:cut,fly:fly,rate:rate,lane:lane,runs:runs,thin:thin,sameFact:sameFact,PRESETS:PRESETS,ORDER:['eco','normal','high','ultra'],REL:REL,shaders:shaders,ship:ship,curve:curve,soften:soften};
+window.USAN_GFX={version:'2.4',std:std,ATLAS:ATLAS,terr:terr,edge:edge,path:path,head:head,grow:grow,cut:cut,fly:fly,rate:rate,lane:lane,runs:runs,thin:thin,sameFact:sameFact,PRESETS:PRESETS,ORDER:['eco','normal','high','ultra'],REL:REL,shaders:shaders,ship:ship,curve:curve,soften:soften};
 })();

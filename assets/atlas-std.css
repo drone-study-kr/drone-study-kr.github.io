@@ -1,0 +1,42 @@
+/* 우산노트 · 지도 9편 도해 아틀라스 (2026-12-31)
+   ① 라인 아이콘은 모든 모드 공통  ② 크기 조절 손잡이와 자막 분리  ③ 표준 모드(html.atlas-std)만: 빛 번짐·깜빡임을 걷고 또렷한 선과 번호 핀
+   표준 모드 클래스는 usannote-gfx-v2.js 의 std() 가 붙인다 */
+
+/* ① 라인 아이콘 */
+html{font-variant-emoji:text}
+.ua-ic{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.24em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+html body .gv-edge .gv-edge-ic{color:#f2cf86!important;filter:none!important;line-height:0!important}
+html body .gv-edge .gv-edge-ic .ua-ic{width:20px;height:20px;vertical-align:0}
+html body .gv-edge .gv-edge-tx{color:#fbf7ee!important}
+html body .gv-chip .ua-ic{width:17px;height:17px;color:#f2cf86}
+
+/* ② 크기 조절 손잡이 ///: 폰에서는 숨기고, 넓은 화면에서는 자막이 손잡이 자리를 비켜 간다 */
+@media (max-width:959px){
+  html body :is(#mapbox,#timelinePanel,.side)>.hyb-rs{display:none!important}
+}
+@media (min-width:960px){
+  html:not(.mv2):not(.ux-fs):not(#_):not(#_) body #gvCap{left:76px!important;right:76px!important;max-width:none!important}
+}
+
+/* ③ 표준 모드 */
+/* 번호 핀: 감상 모드의 번쩍이는 점 대신 번호가 든 원 */
+html.atlas-std .globe-overlay .gpin::after{animation:none!important}
+html.atlas-std.mv2 .globe-overlay .gpin:is(.mv-cur,.sel)::before{box-shadow:0 0 0 1.5px #0b121c!important}
+html.atlas-std.mv2.mv-watch .globe-overlay .gpin::before{inset:-4px;background:#0b121c;border:1.75px solid #f2cf86;box-shadow:0 0 0 1px rgba(11,18,28,.7)!important}
+html.atlas-std.mv2.mv-watch .globe-overlay .gpin b{display:grid!important;place-items:center;position:absolute;inset:0;font:700 12.5px/1 var(--num);color:#f2cf86}
+html.atlas-std.mv2.mv-watch .globe-overlay .gpin:is(.mv-cur,.sel)::before{inset:-4px;background:#f2cf86;border-color:#f2cf86}
+html.atlas-std.mv2.mv-watch .globe-overlay .gpin:is(.mv-cur,.sel) b{color:#141a26}
+html.atlas-std:not(.mv2) .globe-overlay .gpin{box-shadow:0 0 0 1px rgba(11,18,28,.7)!important;border-width:1.75px}
+/* 글자 둘레의 번짐을 얇은 테두리로 */
+html.atlas-std .globe-overlay :is(.gpin-lbl,.gpin-lbl small){text-shadow:-1px -1px 0 #0a1420,1px -1px 0 #0a1420,-1px 1px 0 #0a1420,1px 1px 0 #0a1420,0 0 2px #0a1420!important}
+/* 깜빡임 멈춤 */
+html.atlas-std :is(.part-glow,#uxAudioBtn,#card.is-speaking .ctitle){animation:none!important}
+html.atlas-std svg .part-glow{filter:none!important}
+html.atlas-std #hybRainCv{display:none!important}
+/* 학습 모드의 토글: 형광 노랑 + 번짐 → 골드 라인. 켜짐 = 금색 테두리·글자, 꺼짐 = 회색 */
+html.atlas-std:not(.mv2) body #tgPill .tgb:is([aria-checked="true"],[aria-pressed="true"]){background:rgba(242,207,134,.13)!important;border-color:#e2bd72!important;color:#f7dfa8!important;box-shadow:none!important}
+html.atlas-std:not(.mv2) body #tgPill .tgb:is([aria-checked="false"],[aria-pressed="false"]){border-color:rgba(200,214,232,.26)!important;color:#a9b9cc!important;box-shadow:none!important}
+html.atlas-std:not(.mv2) body #tgPill .tgb:is([aria-checked="true"],[aria-pressed="true"]):not(#_) :is(b,span,svg){color:#f7dfa8!important}
+html.atlas-std:not(.mv2) body #bar #gvPlay:not(#_){background:#d9b066!important;border-color:#e2bd72!important;box-shadow:none!important;color:#141a26!important}
+/* 지구본 안내 문구는 자막 위쪽에: 같은 자리에 겹쳐 뜨던 것을 분리 */
+html body #mapbox .globe-status{bottom:148px!important}
