@@ -125,7 +125,7 @@ button{font:inherit}
   .cat{flex:1 1 0;justify-content:center;min-width:0;padding:0 6px;gap:4px;font-size:13px;letter-spacing:-.03em}
 }
 
-/* ── 📚 역사·교양 5소탭 (🗂️ 전체 · 🇰🇷 한국사 · 🌍 세계사 · ⚔️ 전쟁사 · ✝️ 종교·문명) ── */
+/* ── 📚 역사·교양 5소탭 (전체 · 세계사(한국사 포함) · 전쟁사 · 종교·문명 · 경제사) ── */
 .subtabs{display:flex;gap:6px;margin-top:14px;padding:5px;border-radius:999px;
   border:1px solid var(--line);background:var(--soft)}
 .subtab{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:40px;
@@ -2978,7 +2978,7 @@ html .card.acc.c34 .c34-sub > .c34-open{ line-height: 1; white-space: nowrap; }
    ② 헤더·푸터 정품 단선 황금 마크 (#E5B94C · 이중 테두리/후광 0)
    ③ 헤더 높이 −20% (390px: 85px → 68px)
    ④ 카드 미니 썸네일 (실제 지도 56×42 · 9px 라운드 · 골드 헤어라인)
-   ⑤ 한국어 연도 표기 · 언어별 한국사 탭 (script)
+   ⑤ 한국어 연도 표기 (script)
    ══════════════════════════════════════════════════════════════════════ */
 
 /* ── ② 정품 단선 마크: 헤더 ── */
@@ -3149,21 +3149,20 @@ html:not([data-theme="navy"]) body .card.acc.c34 > .c34-thumb{ width:52px; heigh
   html body .card.acc.c34 .c34-head h3{ font-size:14px!important; letter-spacing:-.04em!important; }
 }
 
-/* ② 주제별 은은한 포인트 컬러 — 왼쪽 5px 엣지 선 + 연도 칩만 (카드 배경 유지) */
-html body .card.acc.c34[data-bm="exploration-map"]{ --topic:#1E5E76; }   /* 대항해 청금 */
-html body .card.acc.c34[data-bm="roman-empire-map"]{ --topic:#B0812A; }   /* 로마 골드 */
-html body .card.acc.c34[data-bm="world-civ-map"]{ --topic:#4A7A63; }      /* 문명 청동 녹청 */
-html body .card.acc.c34[data-bm="history-map"]{ --topic:#2E5E8E; }        /* 한국사 쪽빛 */
-html body .card.acc.c34[data-bm="bible-map"]{ --topic:#8A6A3A; }          /* 성경 고대 브론즈 */
-html body .card.acc.c34[data-bm="crusades-map"]{ --topic:#6A4A86; }       /* 십자군 자색 */
-html body .card.acc.c34[data-bm="ww1-map"]{ --topic:#96412F; }            /* 1차대전 다크 테라코타 레드 */
-html body .card.acc.c34[data-bm="ww2-map"]{ --topic:#7A1F2D; }            /* 2차대전 딥 크림슨 */
-html body .card.acc.c34[data-bm="money-power-map"]{ --topic:#1F6F54; }    /* 경제사 에메랄드 */
+/* ② 카테고리별 고정 단색 — 2026-12-31: 편마다 달랐던 색을 6개 카테고리 1색씩으로 통일 (좌측 5px 띠 + 연도 칩) */
+html{ --cat-world:#56779B; --cat-war:#A3625A; --cat-religion:#84709A; --cat-economy:#5C8468; --cat-science:#46858C; --cat-masterworks:#9A7B45; }
+[data-topic="world"]{ --topic:var(--cat-world); }              /* 세계사(한국사 포함) 청회 */
+[data-topic="war"]{ --topic:var(--cat-war); }                  /* 전쟁사 벽돌 */
+[data-topic="religion"]{ --topic:var(--cat-religion); }        /* 종교·문명 자회 */
+[data-topic="economy"]{ --topic:var(--cat-economy); }          /* 경제사 세이지 */
+[data-topic="science"]{ --topic:var(--cat-science); }          /* 과학·우주 청록 */
+[data-topic="masterworks"]{ --topic:var(--cat-masterworks); }  /* 명작관 황토 */
 html body .card.acc.c34::before{
   content:""; position:absolute; left:0; top:0; bottom:0; width:5px; border-radius:12px 0 0 12px;
-  background:var(--topic,#B3821F); opacity:.92; pointer-events:none;
+  background:var(--topic,#56779B); pointer-events:none;
 }
-html[data-theme="navy"] .card.acc.c34.is-fav::before{ display:none; }
+/* 즐겨찾기 카드도 띠는 카테고리 색 그대로 (즐겨찾기 표시는 별 + 옅은 배경) */
+html body .card.acc.c34.is-fav,html body .card.acc.c34.is-fav:hover{ border-left-width:1px; border-left-color:transparent; }
 html body .card.acc.c34 .c34-head .meta,
 html[data-theme="navy"] body .card.acc.c34 .c34-head .meta{
   background:#F7F1E4;
@@ -4439,11 +4438,10 @@ html .astra-hero .hero-body{ padding-bottom:16px; }
   </div>
 </header>
 
-<!-- ══════════ 2026-12-29 Astra 리뉴얼 · 순수 역사·지식 6탭 (샌드 밴드 #ECE6D8 · 활성 골드 헤어라인) ══════════ -->
+<!-- ══════════ 2026-12-29 Astra 리뉴얼 · 순수 역사·지식 5탭 (샌드 밴드 #ECE6D8 · 활성 골드 헤어라인) ══════════ -->
 <nav class="gnav subtabs" id="gnav" role="tablist" aria-label="역사·지식 분류">
   <button type="button" class="subtab" role="tab" id="subtab-all" aria-controls="subpanel-all" aria-selected="true" data-sub="all" data-langs="ko,en,ja,zh-TW,zh-CN">전체</button>
   <button type="button" class="subtab" role="tab" id="subtab-world" aria-controls="subpanel-world" aria-selected="false" data-sub="world" data-langs="ko,en,ja,zh-TW,zh-CN">세계사</button>
-  <button type="button" class="subtab" role="tab" id="subtab-korea" aria-controls="subpanel-korea" aria-selected="false" data-sub="korea" data-langs="ko,en,ja,zh-TW,zh-CN">한국사</button>
   <button type="button" class="subtab" role="tab" id="subtab-wars" aria-controls="subpanel-wars" aria-selected="false" data-sub="wars" data-langs="ko,en,ja,zh-TW,zh-CN">전쟁사</button>
   <button type="button" class="subtab" role="tab" id="subtab-religion" aria-controls="subpanel-religion" aria-selected="false" data-sub="religion" data-langs="ko,en,ja,zh-TW,zh-CN">종교·문명</button>
   <button type="button" class="subtab" role="tab" id="subtab-economy" aria-controls="subpanel-economy" aria-selected="false" data-sub="economy" data-langs="ko,en,ja,zh-TW,zh-CN">경제사</button>
@@ -4472,7 +4470,7 @@ html .astra-hero .hero-body{ padding-bottom:16px; }
     <div class="sc-bar" aria-hidden="true"><i id="heroBar"></i></div>
   </section>
 
-  <!-- ══════════ 역사·교양 : 5소탭 (🗂️ 전체 · 🇰🇷 한국사 · 🌍 세계사 · ⚔️ 전쟁사 · ✝️ 종교·문명) ══════════ -->
+  <!-- ══════════ 역사·교양 : 5소탭 (전체 · 세계사(한국사 포함) · 전쟁사 · 종교·문명 · 경제사) ══════════ -->
   <section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history">
     <!-- ── 🗂️ 전체 소탭 (대표 로마 제국 + 연도순 7편 · BC 3500 → 1945) ── -->
     <div class="subpanel" id="subpanel-all" role="tabpanel" aria-labelledby="subtab-all">
@@ -4500,7 +4498,7 @@ html .astra-hero .hero-body{ padding-bottom:16px; }
       <div class="cards acc">
 
         <!-- 대항해시대 (최상단 · 우선 반영) · AD 1453 ~ AD 17C -->
-        <article class="card acc c34" id="card-exploration-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./exploration-map.html" data-tags="world global americas" data-bm="exploration-map">
+        <article class="card acc c34" id="card-exploration-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./exploration-map.html" data-tags="world global americas" data-bm="exploration-map" data-topic="world">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5L16 8z"/></svg></span>
             <button type="button" class="bm-btn" data-bm="exploration-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4532,7 +4530,7 @@ html .astra-hero .hero-body{ padding-bottom:16px; }
         </article>
 
         <!-- 로마 제국 (일반 카드) · BC 509 ~ AD 476 -->
-        <article class="card acc c34" id="card-roman-empire-all" data-kind="map" data-langs="ko,en,ja,zh-TW,zh-CN" data-href="./roman-empire-map.html" data-tags="world europe" data-bm="roman-empire-map">
+        <article class="card acc c34" id="card-roman-empire-all" data-kind="map" data-langs="ko,en,ja,zh-TW,zh-CN" data-href="./roman-empire-map.html" data-tags="world europe" data-bm="roman-empire-map" data-topic="world">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9l9-5 9 5H3z"/><path d="M5 9v10M9 9v10M15 9v10M19 9v10M3 19h18"/></svg></span>
             <button type="button" class="bm-btn" data-bm="roman-empire-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4564,7 +4562,7 @@ html .astra-hero .hero-body{ padding-bottom:16px; }
         </article>
 
         <!-- ① 세계 4대 문명 2.0 · BC 3500 ~ BC 1200 -->
-        <article class="card acc c34" id="card-world-civ-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./world-civ-map.html" data-tags="world civ east-asia me-africa" data-bm="world-civ-map">
+        <article class="card acc c34" id="card-world-civ-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./world-civ-map.html" data-tags="world civ east-asia me-africa" data-bm="world-civ-map" data-topic="world">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4L3 19h18L12 4z"/><path d="M12 4v15M7.5 11.5h9"/></svg></span>
             <button type="button" class="bm-btn" data-bm="world-civ-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4596,7 +4594,7 @@ html .astra-hero .hero-body{ padding-bottom:16px; }
         </article>
 
         <!-- ② 한국사 통합 지도 · 전승 BC 2333 ~ 1953 -->
-        <article class="card acc c34" id="card-history-map-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./history-map.html" data-href-ko="./korea-3d-hub.html" data-tags="world east-asia" data-bm="history-map">
+        <article class="card acc c34" id="card-history-map-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./history-map.html" data-href-ko="./korea-3d-hub.html" data-tags="world east-asia korea" data-bm="history-map" data-topic="world">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6-2V6z"/><path d="M9 4v14M15 6v14"/></svg></span>
             <button type="button" class="bm-btn" data-bm="history-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4636,7 +4634,7 @@ html .astra-hero .hero-body{ padding-bottom:16px; }
         </article>
 
 <!-- ④ 성경 지도 8장면 · BC 2000 ~ AD 60 -->
-        <article class="card acc c34" id="card-bible-map-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./bible-map.html" data-tags="religion" data-bm="bible-map">
+        <article class="card acc c34" id="card-bible-map-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./bible-map.html" data-tags="religion" data-bm="bible-map" data-topic="religion">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M7 8h10M4 17c2.5 2 5 2 8 2s5.5 0 8-2"/></svg></span>
             <button type="button" class="bm-btn" data-bm="bible-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4670,7 +4668,7 @@ html .astra-hero .hero-body{ padding-bottom:16px; }
 
 
 <!-- ⑦ 십자군 전쟁 · 1095 ~ 1291 -->
-        <article class="card acc c34" id="card-crusades-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./crusades-map.html" data-tags="war europe mideast" data-bm="crusades-map">
+        <article class="card acc c34" id="card-crusades-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./crusades-map.html" data-tags="war europe mideast" data-bm="crusades-map" data-topic="war">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M12 8v8M9 11h6"/></svg></span>
             <button type="button" class="bm-btn" data-bm="crusades-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4707,7 +4705,7 @@ html .astra-hero .hero-body{ padding-bottom:16px; }
         </aside>
 
                 <!-- ⑨ 1차 세계대전 · 1914 ~ 1919 -->
-        <article class="card acc c34" id="card-ww1-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./ww1-map.html" data-tags="war global europe mideast" data-bm="ww1-map">
+        <article class="card acc c34" id="card-ww1-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./ww1-map.html" data-tags="war global europe mideast" data-bm="ww1-map" data-topic="war">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
             <button type="button" class="bm-btn" data-bm="ww1-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4739,7 +4737,7 @@ html .astra-hero .hero-body{ padding-bottom:16px; }
         </article>
 
         <!-- ⑩ 2차 세계대전 · 1939 ~ 1945 -->
-        <article class="card acc c34" id="card-ww2-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./ww2-map.html" data-tags="war global europe east-asia" data-bm="ww2-map">
+        <article class="card acc c34" id="card-ww2-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./ww2-map.html" data-tags="war global europe east-asia" data-bm="ww2-map" data-topic="war">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="13" r="7.4"/><path d="M3.6 13h14.8M11 5.6c-2.6 2.6-2.6 12.2 0 14.8M11 5.6c2.6 2.6 2.6 12.2 0 14.8"/><path d="M18.6 2.6l.85 1.95 1.95.85-1.95.85-.85 1.95-.85-1.95-1.95-.85 1.95-.85z" fill="currentColor" stroke="none"/></svg></span>
             <button type="button" class="bm-btn" data-bm="ww2-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4777,6 +4775,7 @@ html .astra-hero .hero-body{ padding-bottom:16px; }
 #mw3 h2{margin:0;font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}#mw3 .mw3-lead{margin:4px 0 16px;font-size:14px;line-height:1.5;color:var(--muted)}
 #mw3 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:0;padding:0;list-style:none}#mw3 li{margin:0;padding:0}
 #mw3 a{display:block;color:inherit;text-decoration:none;border-radius:12px}#mw3 a:focus-visible{outline:2px solid #C8962E;outline-offset:4px}
+#mw3 li{display:flex}#mw3 a{position:relative;flex:1 1 auto;min-width:0;padding-left:12px}#mw3 a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:12px 0 0 12px;background:var(--topic)}
 #mw3 img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#0c1b31}
 #mw3 h3{margin:10px 0 0;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}#mw3 li p{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--muted);text-wrap:pretty}
 html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow-wrap:break-word}html:not([data-lang="ko"]) #mw3 :is(h2,h3){letter-spacing:0}
@@ -4785,14 +4784,14 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
         <h2 id="mw3T"><span data-l="ko">3D 명작관</span><span data-l="en">3D Masterworks</span><span data-l="ja">3D名作館</span><span data-l="zh-TW">3D 名作館</span><span data-l="zh-CN">3D 名作馆</span></h2>
         <p class="mw3-lead"><span data-l="ko">돌려 보고, 잘라 보고, 시간을 거슬러 보는 여덟 편</span><span data-l="en">Eight pieces to turn, cut open and travel through time</span><span data-l="ja">回して、切って、時をさかのぼる8編</span><span data-l="zh-TW">轉動、剖開、回溯時光的八部作品</span><span data-l="zh-CN">转动、剖开、回溯时光的八部作品</span></p>
         <ul>
-          <li><a href="./museum/100-inventions-3d.html"><img src="./museum/img/100-inventions-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">인류 100대 발명품</span><span data-l="en">100 Inventions of Humankind</span><span data-l="ja">人類の100大発明</span><span data-l="zh-TW">人類百大發明</span><span data-l="zh-CN">人类百大发明</span></h3><p><span data-l="ko">불에서 인공 지능까지, 발명이 발명을 낳은 길</span><span data-l="en">From fire to AI, how each invention led to the next</span><span data-l="ja">火から人工知能まで、発明が発明を生んだ道</span><span data-l="zh-TW">從火到人工智慧，一項發明催生下一項發明</span><span data-l="zh-CN">从火到人工智能，一项发明催生下一项发明</span></p></a></li>
-          <li><a href="./museum/cosmic-zoom.html"><img src="./museum/img/cosmic-zoom-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">원자에서 우주까지</span><span data-l="en">From an Atom to the Universe</span><span data-l="ja">原子から宇宙まで</span><span data-l="zh-TW">從原子到宇宙</span><span data-l="zh-CN">从原子到宇宙</span></h3><p><span data-l="ko">탄소 원자에서 우주 끝까지, 52단계 줌아웃</span><span data-l="en">52 steps from a carbon atom to the edge of the universe</span><span data-l="ja">炭素原子から宇宙の果てまで、52段階のズームアウト</span><span data-l="zh-TW">從碳原子到宇宙邊緣，52 個階段一路拉遠</span><span data-l="zh-CN">从碳原子到宇宙边缘，52 个阶段一路拉远</span></p></a></li>
-          <li><a href="./museum/impact-to-humans-3d.html"><img src="./museum/img/impact-to-humans-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">충돌에서 인류까지</span><span data-l="en">From Impact to Humankind</span><span data-l="ja">衝突から人類へ</span><span data-l="zh-TW">從撞擊到人類</span><span data-l="zh-CN">从撞击到人类</span></h3><p><span data-l="ko">소행성이 비운 자리, 빙하가 연 길</span><span data-l="en">A world emptied by an asteroid, a path opened by ice</span><span data-l="ja">小惑星が空けた場所、氷がひらいた道</span><span data-l="zh-TW">小行星清空的世界，冰河開啟的路</span><span data-l="zh-CN">小行星清空的世界，冰川打开的路</span></p></a></li>
-          <li><a href="./museum/world-architecture-3d.html"><img src="./museum/img/world-architecture-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">세계 10대 건축물</span><span data-l="en">Ten Great Buildings, Cut Open</span><span data-l="ja">世界の名建築10</span><span data-l="zh-TW">世界十大建築</span><span data-l="zh-CN">世界十大建筑</span></h3><p><span data-l="ko">자르고 벌려 속을 보는 3D 단면 박물관</span><span data-l="en">Slice them, pull them apart and look inside</span><span data-l="ja">切って開いて中を見る3D断面博物館</span><span data-l="zh-TW">切開、拉開，看見內部的 3D 剖面博物館</span><span data-l="zh-CN">切开、拉开，看见内部的 3D 剖面博物馆</span></p></a></li>
-          <li><a href="./museum/naval-battles-12-3d.html"><img src="./museum/img/naval-battles-12-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">세계 12대 해전</span><span data-l="en">Twelve Great Sea Battles</span><span data-l="ja">世界12大海戦</span><span data-l="zh-TW">世界十二大海戰</span><span data-l="zh-CN">世界十二大海战</span></h3><p><span data-l="ko">살라미스에서 레이테만까지, 승부를 가른 진형</span><span data-l="en">From Salamis to Leyte Gulf, the formations that decided them</span><span data-l="ja">サラミスからレイテ沖まで、勝敗を分けた陣形</span><span data-l="zh-TW">從薩拉米斯到雷伊泰灣，決定勝負的陣形</span><span data-l="zh-CN">从萨拉米斯到莱特湾，决定胜负的阵形</span></p></a></li>
-          <li><a href="./museum/silkroad-trade-3d.html"><img src="./museum/img/silkroad-trade-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">실크로드 3D 교역</span><span data-l="en">Silk Road Trade in 3D</span><span data-l="ja">シルクロード3D交易</span><span data-l="zh-TW">絲路 3D 貿易</span><span data-l="zh-CN">丝路 3D 贸易</span></h3><p><span data-l="ko">비단과 향신료, 계절풍이 정한 바닷길</span><span data-l="en">Silk, spices and sea lanes timed by the monsoon</span><span data-l="ja">絹と香辛料、季節風が決めた海の道</span><span data-l="zh-TW">絲綢與香料，由季風決定的海路</span><span data-l="zh-CN">丝绸与香料，由季风决定的海路</span></p></a></li>
-          <li><a href="./museum/earth-time-machine-3d.html"><img src="./museum/img/earth-time-machine-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">지구 타임머신</span><span data-l="en">Earth Time Machine</span><span data-l="ja">地球タイムマシン</span><span data-l="zh-TW">地球時光機</span><span data-l="zh-CN">地球时光机</span></h3><p><span data-l="ko">4,600,000,000년 전부터 2026년까지 한 번에</span><span data-l="en">4,600,000,000 years up to 2026, in one journey</span><span data-l="ja">4,600,000,000年前から2026年までをひと続きに</span><span data-l="zh-TW">從 4,600,000,000 年前一口氣走到 2026 年</span><span data-l="zh-CN">从 4,600,000,000 年前一口气走到 2026 年</span></p></a></li>
-          <li><a href="./specials/"><img src="./museum/img/specials-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">3D 스페셜 4종</span><span data-l="en">Four 3D Specials</span><span data-l="ja">3Dスペシャル4編</span><span data-l="zh-TW">3D 特輯四部</span><span data-l="zh-CN">3D 特辑四部</span></h3><p><span data-l="ko">적벽대전, 신곡, 서유기, 노틸러스호 항해</span><span data-l="en">Red Cliffs, The Divine Comedy, Journey to the West, the Nautilus</span><span data-l="ja">赤壁の戦い、神曲、西遊記、ノーチラス号の航海</span><span data-l="zh-TW">赤壁之戰、神曲、西遊記、鸚鵡螺號之旅</span><span data-l="zh-CN">赤壁之战、神曲、西游记、鹦鹉螺号之旅</span></p></a></li>
+          <li data-topic="science"><a href="./museum/100-inventions-3d.html"><img src="./museum/img/100-inventions-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">인류 100대 발명품</span><span data-l="en">100 Inventions of Humankind</span><span data-l="ja">人類の100大発明</span><span data-l="zh-TW">人類百大發明</span><span data-l="zh-CN">人类百大发明</span></h3><p><span data-l="ko">불에서 인공 지능까지, 발명이 발명을 낳은 길</span><span data-l="en">From fire to AI, how each invention led to the next</span><span data-l="ja">火から人工知能まで、発明が発明を生んだ道</span><span data-l="zh-TW">從火到人工智慧，一項發明催生下一項發明</span><span data-l="zh-CN">从火到人工智能，一项发明催生下一项发明</span></p></a></li>
+          <li data-topic="science"><a href="./museum/cosmic-zoom.html"><img src="./museum/img/cosmic-zoom-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">원자에서 우주까지</span><span data-l="en">From an Atom to the Universe</span><span data-l="ja">原子から宇宙まで</span><span data-l="zh-TW">從原子到宇宙</span><span data-l="zh-CN">从原子到宇宙</span></h3><p><span data-l="ko">탄소 원자에서 우주 끝까지, 52단계 줌아웃</span><span data-l="en">52 steps from a carbon atom to the edge of the universe</span><span data-l="ja">炭素原子から宇宙の果てまで、52段階のズームアウト</span><span data-l="zh-TW">從碳原子到宇宙邊緣，52 個階段一路拉遠</span><span data-l="zh-CN">从碳原子到宇宙边缘，52 个阶段一路拉远</span></p></a></li>
+          <li data-topic="science"><a href="./museum/impact-to-humans-3d.html"><img src="./museum/img/impact-to-humans-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">충돌에서 인류까지</span><span data-l="en">From Impact to Humankind</span><span data-l="ja">衝突から人類へ</span><span data-l="zh-TW">從撞擊到人類</span><span data-l="zh-CN">从撞击到人类</span></h3><p><span data-l="ko">소행성이 비운 자리, 빙하가 연 길</span><span data-l="en">A world emptied by an asteroid, a path opened by ice</span><span data-l="ja">小惑星が空けた場所、氷がひらいた道</span><span data-l="zh-TW">小行星清空的世界，冰河開啟的路</span><span data-l="zh-CN">小行星清空的世界，冰川打开的路</span></p></a></li>
+          <li data-topic="masterworks"><a href="./museum/world-architecture-3d.html"><img src="./museum/img/world-architecture-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">세계 10대 건축물</span><span data-l="en">Ten Great Buildings, Cut Open</span><span data-l="ja">世界の名建築10</span><span data-l="zh-TW">世界十大建築</span><span data-l="zh-CN">世界十大建筑</span></h3><p><span data-l="ko">자르고 벌려 속을 보는 3D 단면 박물관</span><span data-l="en">Slice them, pull them apart and look inside</span><span data-l="ja">切って開いて中を見る3D断面博物館</span><span data-l="zh-TW">切開、拉開，看見內部的 3D 剖面博物館</span><span data-l="zh-CN">切开、拉开，看见内部的 3D 剖面博物馆</span></p></a></li>
+          <li data-topic="masterworks"><a href="./museum/naval-battles-12-3d.html"><img src="./museum/img/naval-battles-12-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">세계 12대 해전</span><span data-l="en">Twelve Great Sea Battles</span><span data-l="ja">世界12大海戦</span><span data-l="zh-TW">世界十二大海戰</span><span data-l="zh-CN">世界十二大海战</span></h3><p><span data-l="ko">살라미스에서 레이테만까지, 승부를 가른 진형</span><span data-l="en">From Salamis to Leyte Gulf, the formations that decided them</span><span data-l="ja">サラミスからレイテ沖まで、勝敗を分けた陣形</span><span data-l="zh-TW">從薩拉米斯到雷伊泰灣，決定勝負的陣形</span><span data-l="zh-CN">从萨拉米斯到莱特湾，决定胜负的阵形</span></p></a></li>
+          <li data-topic="masterworks"><a href="./museum/silkroad-trade-3d.html"><img src="./museum/img/silkroad-trade-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">실크로드 3D 교역</span><span data-l="en">Silk Road Trade in 3D</span><span data-l="ja">シルクロード3D交易</span><span data-l="zh-TW">絲路 3D 貿易</span><span data-l="zh-CN">丝路 3D 贸易</span></h3><p><span data-l="ko">비단과 향신료, 계절풍이 정한 바닷길</span><span data-l="en">Silk, spices and sea lanes timed by the monsoon</span><span data-l="ja">絹と香辛料、季節風が決めた海の道</span><span data-l="zh-TW">絲綢與香料，由季風決定的海路</span><span data-l="zh-CN">丝绸与香料，由季风决定的海路</span></p></a></li>
+          <li data-topic="science"><a href="./museum/earth-time-machine-3d.html"><img src="./museum/img/earth-time-machine-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">지구 타임머신</span><span data-l="en">Earth Time Machine</span><span data-l="ja">地球タイムマシン</span><span data-l="zh-TW">地球時光機</span><span data-l="zh-CN">地球时光机</span></h3><p><span data-l="ko">4,600,000,000년 전부터 2026년까지 한 번에</span><span data-l="en">4,600,000,000 years up to 2026, in one journey</span><span data-l="ja">4,600,000,000年前から2026年までをひと続きに</span><span data-l="zh-TW">從 4,600,000,000 年前一口氣走到 2026 年</span><span data-l="zh-CN">从 4,600,000,000 年前一口气走到 2026 年</span></p></a></li>
+          <li data-topic="masterworks"><a href="./specials/"><img src="./museum/img/specials-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">3D 스페셜 4종</span><span data-l="en">Four 3D Specials</span><span data-l="ja">3Dスペシャル4編</span><span data-l="zh-TW">3D 特輯四部</span><span data-l="zh-CN">3D 特辑四部</span></h3><p><span data-l="ko">적벽대전, 신곡, 서유기, 노틸러스호 항해</span><span data-l="en">Red Cliffs, The Divine Comedy, Journey to the West, the Nautilus</span><span data-l="ja">赤壁の戦い、神曲、西遊記、ノーチラス号の航海</span><span data-l="zh-TW">赤壁之戰、神曲、西遊記、鸚鵡螺號之旅</span><span data-l="zh-CN">赤壁之战、神曲、西游记、鹦鹉螺号之旅</span></p></a></li>
         </ul>
       </section>
       <!-- 3D 명작관 끝 -->
@@ -4804,12 +4803,12 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
         <div class="pb-top">
           <div class="pb-main">
             <span class="eyebrow" aria-hidden="true">LIBRARY</span>
-            <div class="lib-title"><h1>세계사 영토 · 문명 지도</h1><span class="cnt" data-cnt="world">3편</span></div>
+            <div class="lib-title"><h1>세계사 영토 · 문명 지도</h1><span class="cnt" data-cnt="world">4편</span></div>
             <div class="pb-en" lang="en">World History Territory &amp; Civilization Map</div>
           </div>
           <div class="pb-actions">
             <button type="button" class="fav-btn" data-fav-toggle aria-pressed="false" aria-label="즐겨찾기한 지도만 보기" title="즐겨찾기한 지도만 보기"><svg class="fav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
-            <div class="filter-wrap"><button type="button" class="filter-btn" id="filterBtn-world" data-filtertab="world" aria-haspopup="true" aria-expanded="false" aria-controls="filterPop-world"><span class="fb-lbl">필터</span><span class="fb-cnt"></span><span class="fb-caret" aria-hidden="true">▾</span></button><div class="filter-pop" id="filterPop-world" role="group" aria-label="분류 필터" data-filtertab="world" hidden><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="east-asia"><span class="fopt-lbl">동아시아</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="europe"><span class="fopt-lbl">유럽</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="me-africa"><span class="fopt-lbl">중동·아프리카</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="americas"><span class="fopt-lbl">아메리카</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="global"><span class="fopt-lbl">글로벌</span></label></div></div><button type="button" class="trk-btn" aria-expanded="false" aria-controls="trackPanel" aria-label="연표 보기" title="연표 보기"><svg class="trk-mini" viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect x="1" y="2" width="9" height="3.2" rx="1.2" fill="#E06D53"/><rect x="6" y="6.4" width="10" height="3.2" rx="1.2" fill="#D9A043"/><rect x="11" y="10.8" width="10" height="3.2" rx="1.2" fill="#4E90C8"/><rect x="16" y="15.2" width="11" height="3.2" rx="1.2" fill="#5BAE7F"/></svg></button>
+            <div class="filter-wrap"><button type="button" class="filter-btn" id="filterBtn-world" data-filtertab="world" aria-haspopup="true" aria-expanded="false" aria-controls="filterPop-world"><span class="fb-lbl">필터</span><span class="fb-cnt"></span><span class="fb-caret" aria-hidden="true">▾</span></button><div class="filter-pop" id="filterPop-world" role="group" aria-label="분류 필터" data-filtertab="world" hidden><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="korea"><span class="fopt-lbl">한국사</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="east-asia"><span class="fopt-lbl">동아시아</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="europe"><span class="fopt-lbl">유럽</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="me-africa"><span class="fopt-lbl">중동·아프리카</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="americas"><span class="fopt-lbl">아메리카</span></label><label class="fopt"><input type="checkbox" class="fopt-chk" data-tag="global"><span class="fopt-lbl">글로벌</span></label></div></div><button type="button" class="trk-btn" aria-expanded="false" aria-controls="trackPanel" aria-label="연표 보기" title="연표 보기"><svg class="trk-mini" viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect x="1" y="2" width="9" height="3.2" rx="1.2" fill="#E06D53"/><rect x="6" y="6.4" width="10" height="3.2" rx="1.2" fill="#D9A043"/><rect x="11" y="10.8" width="10" height="3.2" rx="1.2" fill="#4E90C8"/><rect x="16" y="15.2" width="11" height="3.2" rx="1.2" fill="#5BAE7F"/></svg></button>
           </div>
         </div>
       </div>
@@ -4817,7 +4816,7 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
       <div class="cards acc">
 
         <!-- 대항해시대 (최상단 · 우선 반영) · AD 1453 ~ AD 17C -->
-        <article class="card acc c34" id="card-exploration" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./exploration-map.html" data-tags="world global americas" data-bm="exploration-map">
+        <article class="card acc c34" id="card-exploration" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./exploration-map.html" data-tags="world global americas" data-bm="exploration-map" data-topic="world">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5L16 8z"/></svg></span>
             <button type="button" class="bm-btn" data-bm="exploration-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4849,7 +4848,7 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
         </article>
 
         <!-- 로마 제국 (일반 카드 · 미니 지도 썸네일) -->
-        <article class="card acc c34" id="card-roman-empire" data-kind="map" data-langs="ko,en,ja,zh-TW,zh-CN" data-href="./roman-empire-map.html" data-tags="world europe" data-bm="roman-empire-map">
+        <article class="card acc c34" id="card-roman-empire" data-kind="map" data-langs="ko,en,ja,zh-TW,zh-CN" data-href="./roman-empire-map.html" data-tags="world europe" data-bm="roman-empire-map" data-topic="world">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9l9-5 9 5H3z"/><path d="M5 9v10M9 9v10M15 9v10M19 9v10M3 19h18"/></svg></span>
             <button type="button" class="bm-btn" data-bm="roman-empire-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4881,7 +4880,7 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
         </article>
 
         <!-- ① 세계 4대 문명 2.0 -->
-        <article class="card acc c34" id="card-world-civ" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./world-civ-map.html" data-tags="world civ east-asia me-africa" data-bm="world-civ-map">
+        <article class="card acc c34" id="card-world-civ" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./world-civ-map.html" data-tags="world civ east-asia me-africa" data-bm="world-civ-map" data-topic="world">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4L3 19h18L12 4z"/><path d="M12 4v15M7.5 11.5h9"/></svg></span>
             <button type="button" class="bm-btn" data-bm="world-civ-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4912,26 +4911,8 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
           </div>
         </article>
 
-
-              </div>
-      <div class="fempty" hidden></div>
-    </div>
-
-    <!-- ── 🇰🇷 한국사 소탭 ── -->
-    <div class="subpanel" id="subpanel-korea" role="tabpanel" aria-labelledby="subtab-korea" hidden>
-      <div class="plainbar">
-        <div class="pb-top">
-          <div class="pb-main">
-            <span class="eyebrow" aria-hidden="true">LIBRARY</span>
-            <div class="lib-title"><h1>한국사 지도</h1><span class="cnt" data-cnt="korea">1편</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="cards acc">
-
-        <!-- 한국사 통합 지도 (한국사 탭) -->
-  <article class="card acc c34" id="card-history-map-kr" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./history-map.html" data-href-ko="./korea-3d-hub.html" data-tags="world east-asia" data-bm="history-map">
+        <!-- 한국사 통합 지도 · 2026-12-31 한국사 탭을 세계사 탭으로 통합 -->
+      <article class="card acc c34" id="card-history-map-kr" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./history-map.html" data-href-ko="./korea-3d-hub.html" data-tags="world east-asia korea" data-bm="history-map" data-topic="world">
             <div class="c34-head">
               <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6-2V6z"/><path d="M9 4v14M15 6v14"/></svg></span>
               <button type="button" class="bm-btn" data-bm="history-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -4970,7 +4951,8 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
             </div>
           </article>
 
-      </div>
+
+              </div>
       <div class="fempty" hidden></div>
     </div>
 
@@ -4992,7 +4974,7 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
       <div class="cards acc">
 
         <!-- ① 십자군 전쟁 (NEW) -->
-        <article class="card acc c34" id="card-crusades" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./crusades-map.html" data-tags="war europe mideast" data-bm="crusades-map">
+        <article class="card acc c34" id="card-crusades" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./crusades-map.html" data-tags="war europe mideast" data-bm="crusades-map" data-topic="war">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M12 8v8M9 11h6"/></svg></span>
             <button type="button" class="bm-btn" data-bm="crusades-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -5024,7 +5006,7 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
         </article>
 
         <!-- ② 1차 세계대전 -->
-        <article class="card acc c34" id="card-ww1" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./ww1-map.html" data-tags="war global europe mideast" data-bm="ww1-map">
+        <article class="card acc c34" id="card-ww1" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./ww1-map.html" data-tags="war global europe mideast" data-bm="ww1-map" data-topic="war">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></span>
             <button type="button" class="bm-btn" data-bm="ww1-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -5056,7 +5038,7 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
         </article>
 
         <!-- ③ 2차 세계대전 (NEW) -->
-        <article class="card acc c34" id="card-ww2" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./ww2-map.html" data-tags="war global europe east-asia" data-bm="ww2-map">
+        <article class="card acc c34" id="card-ww2" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./ww2-map.html" data-tags="war global europe east-asia" data-bm="ww2-map" data-topic="war">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="13" r="7.4"/><path d="M3.6 13h14.8M11 5.6c-2.6 2.6-2.6 12.2 0 14.8M11 5.6c2.6 2.6 2.6 12.2 0 14.8"/><path d="M18.6 2.6l.85 1.95 1.95.85-1.95.85-.85 1.95-.85-1.95-1.95-.85 1.95-.85z" fill="currentColor" stroke="none"/></svg></span>
             <button type="button" class="bm-btn" data-bm="ww2-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -5108,7 +5090,7 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
 
       <div class="cards acc">
 
-        <article class="card acc c34" id="card-world-civ-religion" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./world-civ-map.html" data-tags="world civ east-asia me-africa" data-bm="world-civ-map">
+        <article class="card acc c34" id="card-world-civ-religion" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./world-civ-map.html" data-tags="world civ east-asia me-africa" data-bm="world-civ-map" data-topic="religion">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4L3 19h18L12 4z"/><path d="M12 4v15M7.5 11.5h9"/></svg></span>
             <button type="button" class="bm-btn" data-bm="world-civ-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -5140,7 +5122,7 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
         </article>
 
         <!-- 성경 지도 8장면 -->
-        <article class="card acc c34" id="card-bible-map" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./bible-map.html" data-tags="religion" data-bm="bible-map">
+        <article class="card acc c34" id="card-bible-map" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./bible-map.html" data-tags="religion" data-bm="bible-map" data-topic="religion">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M7 8h10M4 17c2.5 2 5 2 8 2s5.5 0 8-2"/></svg></span>
             <button type="button" class="bm-btn" data-bm="bible-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -5188,7 +5170,7 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
 
       <div class="cards acc">
 
-            <article class="card acc c34" id="card-money-power" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./money-power-map.html" data-tags="economy" data-bm="money-power-map">
+            <article class="card acc c34" id="card-money-power" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./money-power-map.html" data-tags="economy" data-bm="money-power-map" data-topic="economy">
               <div class="c34-head">
                 <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span>
                 <h3>돈의 권력 이동사</h3>
@@ -6622,7 +6604,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
   var subtabs = Array.prototype.slice.call(document.querySelectorAll('.subtab[data-sub]'));
   var subpanels = Array.prototype.slice.call(document.querySelectorAll('.subpanel'));
-  var SUB_ORDER = ['all', 'world', 'korea', 'wars', 'religion', 'economy'];
+  var SUB_ORDER = ['all', 'world', 'wars', 'religion', 'economy'];
   function pauseAllMedia(){
     /* 탭 전환 시 재생 중인 모든 영상·오디오 즉시 일시정지 (재생 위치는 유지 → 돌아오면 이어보기) */
     Array.prototype.forEach.call(document.querySelectorAll('video, audio'), function(m){
@@ -6697,7 +6679,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (!raw) return;
     var parts = raw.split('/');
     var p = parts[0], sub = parts[1] || '';
-    if (p === 'history'){ if (sub === 'kr' || sub === 'korea') sub = 'korea'; activateSub(sub || 'all', false); return; }
+    if (p === 'history'){ if (sub === 'kr' || sub === 'korea') sub = 'world'; /* 옛 한국사 탭 주소 → 세계사 */ activateSub(sub || 'all', false); return; }
+    if (p === 'korea'){ activateSub('world', false); return; }
     if (p === 'economy'){ activateSub('economy', false); return; }
     if (SUB_ORDER.indexOf(p) >= 0){ activateSub(p, false); return; }
     if (p === 'drone' || p === 'auto'){ activateSub('all', false); return; }
@@ -9839,7 +9822,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
   /* ── ⚙ 설정: 역사·교양 소탭 메뉴 순서 커스텀 (↑/↓ · 기본순 복원 · localStorage['usannote_subtab_order_v1']) ── */
   var ORDER_LS = 'usannote_subtab_order_v1';
-  var ORDER_DEFAULT = ['all', 'world', 'korea', 'wars', 'religion', 'economy'];
+  var ORDER_DEFAULT = ['all', 'world', 'wars', 'religion', 'economy'];
   var subtabBox = document.querySelector('.subtabs');
   var orderList = document.getElementById('orderList');
   var orderState = null, orderInit = false;
@@ -9849,7 +9832,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     for (var i = 0; i < arr.length; i++){ if (ORDER_DEFAULT.indexOf(arr[i]) < 0 || seen[arr[i]]) return false; seen[arr[i]] = true; }
     return true;
   }
-  function orderLoad(){ try { var v = JSON.parse(localStorage.getItem(ORDER_LS) || 'null'); if (orderValid(v)) return v; } catch(e){} return ORDER_DEFAULT.slice(); }
+  function orderLoad(){ try { var v = JSON.parse(localStorage.getItem(ORDER_LS) || 'null'); if (Array.isArray(v)) v = v.filter(function(x){ return x !== 'korea'; }); /* 옛 6탭 순서 호환 */ if (orderValid(v)) return v; } catch(e){} return ORDER_DEFAULT.slice(); }
   function orderSave(){ try { if (orderState.join(',') === ORDER_DEFAULT.join(',')) localStorage.removeItem(ORDER_LS); else localStorage.setItem(ORDER_LS, JSON.stringify(orderState)); } catch(e){} }
   function orderApply(){
     if (!subtabBox) return;
@@ -9910,27 +9893,27 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
      localStorage: usannote_filters_v1 · usannote_bookmarks_v1 · usannote_subtab_hidden_v1
      ══════════════════════════════════════════════════════════════════ */
   var UX_LBL = {
-    ko: { tags:{world:'세계사',war:'전쟁사',religion:'종교',civ:'문명','east-asia':'동아시아','europe':'유럽','me-africa':'중동·아프리카','americas':'아메리카','global':'글로벌','mideast':'중동'},
+    ko: { tags:{world:'세계사',war:'전쟁사',religion:'종교',civ:'문명',korea:'한국사','east-asia':'동아시아','europe':'유럽','me-africa':'중동·아프리카','americas':'아메리카','global':'글로벌','mideast':'중동'},
       fav:'즐겨찾기', favOnly:'즐겨찾기한 지도만 보기', filter:'필터', filterAria:'분류 필터', bm:'즐겨찾기', bmAdded:'즐겨찾기에 추가했어요', bmRemoved:'즐겨찾기에서 뺐어요',
       footFilter:'욕설·비방 및 근거 없는 편향된 주장은 자동 필터링됩니다.',
       footAi:'역사는 사람의 주관이 들어갈 수 있기에,<br>이를 걸러 내기 위해 다중 AI 교차검증을 거쳐 반영합니다.',       romeNotice:'초기 버전 · 모든 업데이트는 대항해시대부터 반영됩니다.', subAllMeta:'대표 로마 제국 + 연도순 {k}편 · 음성: 한국어 (KO)', subWorldMeta:'{n}편 · 음성: 한국어 (KO)', pwaHome:'홈 화면에 추가', pwaHomeAria:'홈 화면에 추가', pwaBm:'북마크에 추가', pwaBmAria:'브라우저 북마크에 추가', pwaAdded:'추가됨', pwaAddedAria:'이미 추가됨', pgTitle:'홈 화면에 추가', pgIos:'Safari 하단 공유 버튼 → "홈 화면에 추가"', pgAnd:'우측 메뉴(⋮) → "홈 화면에 추가"', pgClose:'닫기', pwaBmToast:'Ctrl + D 를 눌러 북마크에 추가하세요', pwaBmToastMac:'⌘ + D 를 눌러 북마크에 추가하세요',
       empty:'조건에 맞는 지도가 없어요. 필터를 풀어 보세요.', emptyFav:'아직 즐겨찾기한 지도가 없어요. 카드의 별을 눌러 저장해 보세요.' },
-    en: { tags:{world:'World',war:'Wars',religion:'Religion',civ:'Civilization','east-asia':'East Asia',europe:'Europe','me-africa':'Middle East·Africa',americas:'Americas',global:'Global',mideast:'Middle East'},
+    en: { tags:{world:'World',war:'Wars',religion:'Religion',civ:'Civilization',korea:'Korean History','east-asia':'East Asia',europe:'Europe','me-africa':'Middle East·Africa',americas:'Americas',global:'Global',mideast:'Middle East'},
       fav:'Favorites', favOnly:'Show bookmarked maps only', filter:'Filter', filterAria:'Category filter', bm:'Bookmark', bmAdded:'Added to favorites', bmRemoved:'Removed from favorites',
       footFilter:'Abusive language, defamation, and unsupported biased claims are filtered automatically.',
       footAi:'Because history can carry human subjectivity, content is reflected after multi-AI cross-verification.',       romeNotice:'Early version · Updates prioritize the Age of Exploration map.', subAllMeta:'Featured Roman Empire + {k} chronological map{m} · Audio: Korean (KO)', subWorldMeta:'{n} map{m} · Audio: Korean (KO)', pwaHome:'Add to Home Screen', pwaHomeAria:'Add to Home Screen', pwaBm:'Add to Bookmarks', pwaBmAria:'Add this page to bookmarks', pwaAdded:'Added', pwaAddedAria:'Already added', pgTitle:'Add to Home Screen', pgIos:'Safari Share button at the bottom → "Add to Home Screen"', pgAnd:'Menu (⋮) at top right → "Add to Home screen"', pgClose:'Close', pwaBmToast:'Press Ctrl + D to bookmark this page', pwaBmToastMac:'Press ⌘ + D to bookmark this page',
       empty:'No maps match these filters. Try clearing them.', emptyFav:'No bookmarks yet. Tap the star on a card to save it here.' },
-    ja: { tags:{world:'世界史',war:'戦争史',religion:'宗教',civ:'文明','east-asia':'東アジア',europe:'ヨーロッパ','me-africa':'中東・アフリカ',americas:'アメリカ大陸',global:'グローバル',mideast:'中東'},
+    ja: { tags:{world:'世界史',war:'戦争史',religion:'宗教',civ:'文明',korea:'韓国史','east-asia':'東アジア',europe:'ヨーロッパ','me-africa':'中東・アフリカ',americas:'アメリカ大陸',global:'グローバル',mideast:'中東'},
       fav:'お気に入り', favOnly:'お気に入りのみ表示', filter:'絞込', filterAria:'カテゴリフィルター', bm:'お気に入り', bmAdded:'お気に入りに追加しました', bmRemoved:'お気に入りから外しました',
       footFilter:'暴言・誹謗中傷、根拠のない偏った主張は自動的にフィルタリングされます。',
       footAi:'歴史には人の主観が入り得るため、複数のAIによる交差検証を経て反映しています。',       romeNotice:'初期版 · 更新は大航海時代マップに優先反映します。', subAllMeta:'代表ローマ帝国＋年代順{k}編 · 音声: 韓国語 (KO)', subWorldMeta:'{n}編 · 音声: 韓国語 (KO)', pwaHome:'ホーム画面に追加', pwaHomeAria:'ホーム画面に追加', pwaBm:'ブックマークに追加', pwaBmAria:'ブックマークに追加', pwaAdded:'追加済み', pwaAddedAria:'追加済み', pgTitle:'ホーム画面に追加', pgIos:'Safari 下部の共有ボタン →「ホーム画面に追加」', pgAnd:'右上のメニュー（⋮）→「ホーム画面に追加」', pgClose:'閉じる', pwaBmToast:'Ctrl + D でブックマークに追加', pwaBmToastMac:'⌘ + D でブックマークに追加',
       empty:'条件に合う地図がありません。フィルターを外してみてください。', emptyFav:'お気に入りはまだありません。カードの星を押して保存できます。' },
-    'zh-TW': { tags:{world:'世界史',war:'戰爭史',religion:'宗教',civ:'文明','east-asia':'東亞',europe:'歐洲','me-africa':'中東・非洲',americas:'美洲',global:'全球',mideast:'中東'},
+    'zh-TW': { tags:{world:'世界史',war:'戰爭史',religion:'宗教',civ:'文明',korea:'韓國史','east-asia':'東亞',europe:'歐洲','me-africa':'中東・非洲',americas:'美洲',global:'全球',mideast:'中東'},
       fav:'收藏', favOnly:'只顯示收藏的地圖', filter:'篩選', filterAria:'分類篩選', bm:'收藏', bmAdded:'已加入收藏', bmRemoved:'已移除收藏',
       footFilter:'辱罵、誹謗及缺乏依據的偏頗主張將被自動過濾。',
       footAi:'歷史可能帶有人的主觀，因此內容皆經過多重 AI 交叉驗證後才予收錄。',       romeNotice:'初期版本 · 所有更新均以大航海時代地圖為優先。', subAllMeta:'代表羅馬帝國＋依年代排序{k}篇 · 語音：韓語 (KO)', subWorldMeta:'{n}篇 · 語音：韓語 (KO)', pwaHome:'加入主畫面', pwaHomeAria:'加入主畫面', pwaBm:'加入書籤', pwaBmAria:'將此頁加入書籤', pwaAdded:'已加入', pwaAddedAria:'已加入', pgTitle:'加入主畫面', pgIos:'Safari 底部分享按鈕 →「加入主畫面」', pgAnd:'右上選單（⋮）→「加入主畫面」', pgClose:'關閉', pwaBmToast:'按 Ctrl + D 即可加入書籤', pwaBmToastMac:'按 ⌘ + D 即可加入書籤',
       empty:'沒有符合條件的地圖，請清除篩選再試。', emptyFav:'還沒有收藏。點卡片上的星形即可加入收藏。' },
-    'zh-CN': { tags:{world:'世界史',war:'战争史',religion:'宗教',civ:'文明','east-asia':'东亚',europe:'欧洲','me-africa':'中东·非洲','americas':'美洲',global:'全球',mideast:'中东'},
+    'zh-CN': { tags:{world:'世界史',war:'战争史',religion:'宗教',civ:'文明',korea:'韩国史','east-asia':'东亚',europe:'欧洲','me-africa':'中东·非洲','americas':'美洲',global:'全球',mideast:'中东'},
       fav:'收藏', favOnly:'只显示收藏的地图', filter:'筛选', filterAria:'分类筛选', bm:'收藏', bmAdded:'已加入收藏', bmRemoved:'已移除收藏',
       footFilter:'辱骂、诽谤及缺乏依据的偏颇主张将被自动过滤。',
       footAi:'历史可能带有人的主观，因此内容皆经过多重 AI 交叉验证后才予收录。', pwaHome:'加入主画面', pwaHomeAria:'加入主画面', pwaBm:'加入书签', pwaBmAria:'将此页加入书签', pwaAdded:'已加入', pwaAddedAria:'已加入', pgTitle:'加入主画面', pgIos:'Safari 底部分享按钮 →「加入主画面」', pgAnd:'右上菜单（⋮）→「加入主画面」', pgClose:'关闭', pwaBmToast:'按 Ctrl + D 即可加入书签', pwaBmToastMac:'按 ⌘ + D 即可加入书签', romeNotice:'初期版本 · 所有更新均以大航海时代地图为优先。', subAllMeta:'代表罗马帝国＋依年代排序{k}篇 · 语音：韩语 (KO)', subWorldMeta:'{n}篇 · 语音：韩语 (KO)',
@@ -9957,7 +9940,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
   /* ── 🗂 체크 필터 ── */
   var FILTER_LS = 'usannote_filters_v1';
-  var FILTER_TAGS = { all: ['world','war','religion','civ'], world: ['east-asia','europe','me-africa','americas','global'], wars: ['europe','east-asia','mideast','global'], religion: ['religion','civ'] };
+  var FILTER_TAGS = { all: ['world','war','religion','civ'], world: ['korea','east-asia','europe','me-africa','americas','global'], wars: ['europe','east-asia','mideast','global'], religion: ['religion','civ'] };
   var filterState = { all: [], world: [], wars: [], religion: [], fav: false };
   (function loadFilters(){
     try {
@@ -10120,7 +10103,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (fv){
       filterState.fav = !filterState.fav;
       saveFilters();
-      ['all', 'world', 'korea', 'wars', 'religion', 'economy'].forEach(applyFilter);
+      ['all', 'world', 'wars', 'religion', 'economy'].forEach(applyFilter);
     }
   });
   document.addEventListener('change', function(e){
@@ -10203,7 +10186,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     var pgc = document.getElementById('pwaGuideClose'); if (pgc) pgc.setAttribute('aria-label', L.pgClose);
     var pgo = document.getElementById('pwaGuideOk'); if (pgo) pgo.textContent = L.pgClose;
     try { pwaLabelSet(); } catch(e){}
-    ['all', 'world', 'korea', 'wars', 'religion', 'economy'].forEach(applyFilter);
+    ['all', 'world', 'wars', 'religion', 'economy'].forEach(applyFilter);
     /* KO 전용 자격증 대탭: KO에서만 표시, EN/JA/ZH-TW에서는 숨김 */
     var kos = document.querySelectorAll('.cat[data-ko-only]');
     for (var q = 0; q < kos.length; q++) kos[q].hidden = (lang !== 'ko');
@@ -10225,7 +10208,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   }
 
   /* 초기 적용 */
-  ['all', 'world', 'korea', 'wars', 'religion', 'economy'].forEach(applyFilter);
+  ['all', 'world', 'wars', 'religion', 'economy'].forEach(applyFilter);
   bmSync();
 
   window.__usanEnhLang = enhLangSync;
@@ -11203,8 +11186,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       srcRestoreT:'지도 복원 기준',
       srcRestore:'국경과 항로는 해당 시대의 사료와 통설을 기준으로 복원하되, 추정이 필요한 부분은 추정임을 밝힙니다. 현대의 국경선은 참고용으로만 표시하며, 장면마다 연도와 출처를 함께 남깁니다.',
       aboutOk:'닫기',
-      cnt:function(n){ return n + '편'; },
-      tabKorea:'한국사'
+      cnt:function(n){ return n + '편'; }
     },
     en: {
       badge:"Editor's Pick · Latest Interactive",
@@ -11223,8 +11205,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       srcRestoreT:'Map Reconstruction Standards',
       srcRestore:'Borders and routes are reconstructed from period sources and accepted scholarship; where inference is needed, it is marked as such. Modern borders appear for orientation only, and each scene carries its year and source.',
       aboutOk:'Close',
-      cnt:function(n){ return n + (n === 1 ? ' map' : ' maps'); },
-      tabKorea:'Korea'
+      cnt:function(n){ return n + (n === 1 ? ' map' : ' maps'); }
     },
     ja: {
       badge:'編集者おすすめ · 最新インタラクティブ',
@@ -11243,8 +11224,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       srcRestoreT:'地図復元の基準',
       srcRestore:'国境と航路は当該時代の史料と通説を基準に復元し、推定が必要な部分は推定であることを明記します。現代の国境線は参考用としてのみ示し、場面ごとに年と出典を併記します。',
       aboutOk:'閉じる',
-      cnt:function(n){ return n + '編'; },
-      tabKorea:'韓国史'
+      cnt:function(n){ return n + '編'; }
     },
     'zh-TW': {
       badge:'編輯推薦 · 最新互動',
@@ -11263,8 +11243,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       srcRestoreT:'地圖復原標準',
       srcRestore:'國界與航路以該時代的史料與通說為基準復原，需要推測之處會明確標示為推測。現代國界僅作參考，每個場景皆附年份與出處。',
       aboutOk:'關閉',
-      cnt:function(n){ return n + '篇'; },
-      tabKorea:'韓國史'
+      cnt:function(n){ return n + '篇'; }
     },
     'zh-CN': {
       badge:'编辑推荐 · 最新互动',
@@ -11283,8 +11262,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       srcRestoreT:'地图复原标准',
       srcRestore:'国界与航线以该时代的史料与通说为基准复原，需要推测之处会明确标为推测。现代国界仅供参考，每个场景均附年份与出处。',
       aboutOk:'关闭',
-      cnt:function(n){ return n + '篇'; },
-      tabKorea:'韩国史'
+      cnt:function(n){ return n + '篇'; }
     }
   };
   function syncCounts(){
@@ -11306,7 +11284,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       var k = els[i].getAttribute('data-astra');
       if (t[k] != null && typeof t[k] === 'string') els[i].textContent = t[k];
     }
-    var kt = D.getElementById('subtab-korea'); if (kt && t.tabKorea) kt.textContent = t.tabKorea;
     var hb = D.getElementById('astraSrcClose'); if (hb) hb.setAttribute('aria-label', t.srcClose || '닫기');
     syncCounts();
   }
@@ -11381,7 +11358,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 </script>
 
 <script id="usan-main-5pack-1229">
-/* 2026-12-29 5-pack: ④ 카드 미니 썸네일 · ⑤ 한국어 연도 표기 · ⑤ 언어별 한국사 탭 · ① 푸터 라벨 */
+/* 2026-12-29 5-pack: ④ 카드 미니 썸네일 · ⑤ 한국어 연도 표기 · ① 푸터 라벨 */
 (function(){
   'use strict';
   var D = document, W = window;
@@ -11441,14 +11418,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     }
   }
 
-  /* ── ⑤ 언어별 한국사 탭: KO만 표시 · 외국어는 한국사 2편 이상일 때 자동 오픈 ── */
-  var koreaTab = D.getElementById('subtab-korea');
-  var koreaCards = D.querySelector('#subpanel-korea .cards');
-  var worldCards = D.querySelector('#subpanel-world .cards');
-  var histCard = D.getElementById('card-history-map-kr');
-  var histNext = histCard ? histCard.nextSibling : null;
+  /* ── 편수 칩 (언어별 단위) ── */
   var CNT = { ko:function(n){ return n + '편'; }, en:function(n){ return n + (n === 1 ? ' map' : ' maps'); }, ja:function(n){ return n + '編'; }, 'zh-TW':function(n){ return n + '篇'; }, 'zh-CN':function(n){ return n + '篇'; } };
-  function koreaCount(){ return koreaCards ? koreaCards.querySelectorAll(':scope > .card.acc.c34').length : 0; }
   function refreshCounts(lang){
     var f = CNT[lang] || CNT.ko;
     var cns = D.querySelectorAll('.plainbar .cnt[data-cnt]');
@@ -11461,47 +11432,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       cns[i].textContent = f(n);
     }
   }
-  function switchToAll(){
-    var tabs = D.querySelectorAll('#gnav .subtab');
-    for (var i=0;i<tabs.length;i++) tabs[i].setAttribute('aria-selected', tabs[i].id === 'subtab-all' ? 'true' : 'false');
-    var sps = D.querySelectorAll('.subpanel');
-    for (var j=0;j<sps.length;j++) sps[j].hidden = sps[j].id !== 'subpanel-all';
-    var hero = D.getElementById('astraHero'); if (hero) hero.hidden = false;
-    try { history.replaceState(null, '', '#history'); } catch(e){}
-  }
-  function applyKoreaLang(lang){
-    if (!koreaTab || !histCard || !koreaCards || !worldCards) return;
-    var n = koreaCount();
-    var hide = (lang !== 'ko') && (n < 2);
-    var orow = D.querySelector('#orderList .order-item[data-sub="korea"]');
-    if (hide){
-      koreaTab.hidden = true;
-      if (orow) orow.hidden = true;
-      if (histCard.parentNode !== worldCards) worldCards.appendChild(histCard);
-      if (koreaTab.getAttribute('aria-selected') === 'true') switchToAll();
-    } else {
-      if (orow) orow.hidden = false;
-      if (histCard.parentNode !== koreaCards){
-        if (histNext && histNext.parentNode === koreaCards) koreaCards.insertBefore(histCard, histNext);
-        else koreaCards.appendChild(histCard);
-      }
-    }
-    refreshCounts(lang);
-  }
-  /* 다른 코드(소탭 표시/숨김 등)가 한국사 탭을 다시 켜도 외국어에서는 숨김 유지 */
-  try {
-    var gnav = D.getElementById('gnav');
-    if (gnav && W.MutationObserver){
-      var mo = new MutationObserver(function(){
-        if (curLang() !== 'ko' && koreaCount() < 2 && koreaTab && !koreaTab.hidden){
-          koreaTab.hidden = true;
-          if (koreaTab.getAttribute('aria-selected') === 'true') switchToAll();
-        }
-      });
-      mo.observe(gnav, { subtree:true, attributes:true, attributeFilter:['hidden'] });
-    }
-  } catch(e){}
-
   /* ── ① 푸터 1줄 라벨 (추가 / 공유) 5개국어 ── */
   var FT = {
     ko:{ add:'추가', share:'공유', acts:'이 페이지 도구' },
@@ -11521,7 +11451,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
   function syncAll(lang){
     try { applyKoYears(lang); } catch(e){}
-    try { applyKoreaLang(lang); } catch(e){}
+    try { refreshCounts(lang); } catch(e){}
     try { syncFooterLabels(lang); } catch(e){}
   }
   var prev = W.__usanEnhLang;
