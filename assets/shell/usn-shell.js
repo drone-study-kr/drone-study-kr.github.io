@@ -280,7 +280,7 @@ var uw=$('#uw'), old=MAP?$('.wm'):uw||$('#usnWm'), fz=old?parseFloat(getComputed
 /* 명작관의 서명은 자료 출처 창을 여는 버튼이다. 원래 것(#uw)은 감춰 두고 대신 눌러 준다 */
 var wm=el(uw?'button':'span','usn-wm',MARK+'<b>usannote.com</b>'); if(uw){ wm.title=T('src'); wm.addEventListener('click',function(e){ e.stopPropagation(); uw.click(); }); } else wm.setAttribute('aria-hidden','true');
 var cr=MAP&&$('.wm-src'); if(cr){ var sm=el('small'); sm.textContent=cr.textContent; wm.appendChild(sm); } wm.style.fontSize=fz+'px'; R.appendChild(wm);
-(function(){ function go(){ var L=w.UsanLogoLive; if(!L) return; L.setTheme(U.slug); L.mount($('.usn-umb',wm)); } if(w.UsanLogoLive){ go(); return; } var q=el('script'); q.src=new URL('../usannote-logo-live.js?v=2.8',SRC).href; q.onload=go; d.head.appendChild(q); })();
+(function(){ function go(){ var L=w.UsanLogoLive; if(!L) return; L.setTheme(U.slug); L.mount($('.usn-umb',wm)); } if(w.UsanLogoLive){ go(); return; } var q=el('script'); q.src=new URL('../usannote-logo-live.js?v=2.9',SRC).href; q.onload=go; d.head.appendChild(q); })();
 
 /* 캡슐·칩·서명이 대신하는 원래 조작. 원본은 눌러 주는 데 쓰므로 지우지 않고 감춘다 */
 var OLD=['#tgPill','#mvCap','#mvVoc','#mvAuto','#gRot','#gLang','#gFs','#gOp','#fsWm','#zoomGauge','.wm','.wm-src','.ux-footline','.top #hLang','.top #hybSetBtn','#mapCtrl'].join(',');

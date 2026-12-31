@@ -4,5 +4,5 @@
 (function (d) {
 'use strict';
 var R = d.documentElement, S = 'silkroad-trade-3d';
-fetch('../assets/theme-map.json?v=5').then(function (r) { return r.json(); }).then(function (m) { var c = m.categories, k = Object.keys(c).filter(function (x) { return (c[x].works || []).indexOf(S) >= 0; })[0] || 'museum'; R.style.setProperty('--cat', c[k].color); R.style.setProperty('--band', c[k].band); }).catch(function () {});
+fetch('../assets/theme-map.json?v=6').then(function (r) { return r.json(); }).then(function (m) { var c = m.categories, k = Object.keys(c).filter(function (x) { return (c[x].works || []).indexOf(S) >= 0; })[0] || 'museum'; R.style.setProperty('--cat', c[k].color); R.style.setProperty('--band', c[k].band); }).catch(function () {});
 })(document);
