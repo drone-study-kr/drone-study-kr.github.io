@@ -34,7 +34,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="/manifest.json">
-<script async src="assets/usannote-logo-live.js?v=2.6"></script>
+<script async src="assets/usannote-logo-live.js?v=2.7"></script>
 <script async src="assets/usannote-loader.js?v=3.0" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
@@ -2610,7 +2610,7 @@ html nav.gnav.subtabs > .subtab[aria-selected="true"]::after{
   content:""; position:absolute; left:50%; bottom:7px; transform:translateX(-50%);
   width:20px; height:2.5px; border-radius:2px; background:var(--user-accent,#C8931E); transition:background-color .25s ease;
 }
-/* 7개 탭 밑줄은 모두 사용자가 고른 테마 색(--user-accent)을 따른다
+/* '전체' 탭 밑줄은 사용자가 고른 테마 색(--user-accent)을 따른다. 나머지 탭의 글자와 밑줄은 아래 '고른 탭의 색' 참고
    · 기본(딥 네이비·아이보리·다크) = 골드 #C8931E · 핑크·오렌지 = 그 테마의 --accent · 커스텀 색 = --ua-ac-tab(메뉴 바탕과 3:1 자동 보정) */
 html{ --user-accent:#C8931E; }
 html:is([data-theme="pink"],[data-theme="orange"]){ --user-accent:var(--accent); }
@@ -4266,11 +4266,16 @@ html[data-theme="dark"] nav.gnav.subtabs > .subtab{ color:#A8BCD4; }
 html[data-theme="dark"] nav.gnav.subtabs > .subtab:is(:hover,[aria-selected="true"],[aria-selected="true"]:hover){ color:#F5F7FA; }
 html[data-theme="dark"] nav.gnav.subtabs > .subtab:focus-visible{ outline-color:#F4C95D; }
 /* ═══ 분류 메뉴 최종안(2026-12-31): … 과학·우주 │ 3D 명작관 ═══
-   · 3D 명작관은 글자가 늘 골드(--cat-museum = assets/theme-map.json 의 museum), 밑줄은 다른 탭과 같은 테마 색
+   · 3D 명작관은 고르지 않았을 때도 글자가 골드(--cat-museum = assets/theme-map.json 의 museum)
    · 세로 구분선(.gnav-sep)은 3D 명작관 바로 앞을 따라다닌다(설정에서 순서를 바꾸거나 숨겨도)
    · 폰: 다 들어가면 한눈에, 넘치면 가로 스크롤. 더 있는 쪽 끝만 흐려진다(.more-l · .more-r 은 usan-gnav-edge-js) */
 html[data-theme] nav.gnav.subtabs > .subtab[data-sub="museum"],
 html[data-theme] nav.gnav.subtabs > .subtab[data-sub="museum"]:is(:hover,[aria-selected="true"],[aria-selected="true"]:hover){ color:var(--cat-museum); }
+/* 고른 탭의 색: 글자와 밑줄 = 그 카테고리의 color (assets/theme-map.json → UsanLogoLive.setTheme 이 헤더·푸터·우산과 같은 순간에 --usn-cat 과 data-usn-cat 을 <html> 에 넣는다)
+   밑줄은 currentColor 라 바뀌는 동안에도 글자와 늘 같은 색이다. '전체' 는 data-usn-cat 이 없어 위의 기본 남색 글자·금색 밑줄 그대로 */
+html[data-theme][data-usn-cat] nav.gnav.subtabs > .subtab[aria-selected="true"]:is(.subtab,:hover){ color:var(--usn-cat); transition:color .4s ease; }
+html[data-usn-cat] nav.gnav.subtabs > .subtab[aria-selected="true"]::after{ background:currentColor; transition:none; }
+@media (prefers-reduced-motion:reduce){ html[data-theme][data-usn-cat] nav.gnav.subtabs > .subtab[aria-selected="true"]:is(.subtab,:hover){ transition:none; } }
 /* 3D 명작관은 글자 사이만 좁혀 가로 폭을 줄이고, 구분선은 양옆 빈칸을 줄여 그 자리를 앞 메뉴에 준다 */
 html nav.gnav.subtabs > .subtab[data-sub="museum"]{ font-size:calc(var(--gnav-fs) * .925); letter-spacing:-.07em; word-spacing:.08em; }
 html:not([data-lang="ko"]) nav.gnav.subtabs > .subtab[data-sub="museum"]{ letter-spacing:-.055em; }
@@ -5533,7 +5538,7 @@ html footer#astraFooter .ft-links.ft-legal .ft-link::after{inset:-3px 0 -17px}
 <!-- 🔍 밝은 테마의 작은 골드 글자: 분류 색은 그대로 두고 글자만 어둡게 섞어 대비 4.5:1 을 넘긴다(단추 바탕·띠·테두리는 바꾸지 않는다) -->
 <style id="usan-contrast-css">
 html:not([data-theme="dark"]){--gold-ink:color-mix(in srgb,var(--cat-museum) 77%,#000)}
-html:not([data-theme="dark"]) nav.gnav.subtabs > .subtab[data-sub="museum"]:is(.subtab.subtab.subtab,:hover),html:not([data-theme="dark"]) #mw3 :is(.mw3-eb,h2 sup),html:not([data-theme="dark"]) .plainbar .eyebrow{color:var(--gold-ink)}
+html:not([data-theme="dark"]) nav.gnav.subtabs > .subtab[data-sub="museum"]:not([aria-selected="true"]):is(.subtab.subtab.subtab,:hover),html:not([data-theme="dark"]) #mw3 :is(.mw3-eb,h2 sup),html:not([data-theme="dark"]) .plainbar .eyebrow{color:var(--gold-ink)}
 </style>
 <!-- 📴 오프라인 상태 배지: 연결이 끊긴 동안만 왼쪽 아래에 뜬다 (5개국어 · 누르는 것이 없고 화면을 가리지 않는다) -->
 <style id="usan-net-css">
@@ -10983,7 +10988,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=11" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=2.9" defer></script>
+<script src="assets/shell/usn-shell.js?v=3.0" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.2" defer></script>
 </body>
