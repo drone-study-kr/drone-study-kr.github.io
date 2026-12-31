@@ -1,11 +1,11 @@
-/* 우산노트 라이브 아이콘 v1.2 (2026-12-31)
+/* 우산노트 라이브 아이콘 v1.3 (2026-12-31)
    비의 모양은 기존 헤더 마크 그대로(차분한 파란 0·1 아홉 줄)이고, 지붕에 닿은 숫자가 금빛으로 튕기거나 곡면을 타고 흘러내린다.
    6초마다 이음매 없이 반복.
 
    쓰는 법
      <span class="hs-stage" data-usan-logo-live> …정적 SVG 우산(64×64)… </span>   → 자동으로 비가 붙는다
      UsanLogoLive.mount(el, { view:[x,y,size], frame:false, worker:true })          → 직접 붙이기 / .destroy()
-       view 는 64×64 우산 좌표에서 비를 그릴 범위, frame:false 는 금테 없는 우산(스플래시)
+       view 는 64×64 우산 좌표에서 비를 그릴 범위. 네 번째 값에 'calm' 을 주면 우산 위에만 숫자가 하나씩 천천히 떨어진다(로딩 화면). frame:false 는 금테 없는 우산(스플래시)
    우산은 항상 SVG 가 그린다(이 파일이 없어도 아이콘은 보인다). 여기서는 비와 반짝임만 캔버스에 그린다.
 
    · 궤적은 처음 한 번 계산해 두고 화면마다 읽기만 한다 → 매 프레임 물리 계산 없음
@@ -22,6 +22,7 @@
     var FS = 5.6, STEP = 6.4, GAP = 6.15, MID = 2.02, FONT = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
     var RAIN = [127, 178, 223], GOLD = [244, 201, 93], WARM = [235, 198, 105];
     var COL = [[8, 7], [4, 31], [8, 53], [4, 19], [8, 44], [4, 9], [8, 27], [4, 58], [8, 36]];   /* [3초에 내려가는 칸 수, 시작 위치] */
+    var ORDER = [4, 3, 0, 5, 2, 6, 1], SOFT = [232, 240, 255];                            /* 잔잔한 비(calm): 일곱 자리에 6초마다 숫자 하나씩, 저마다 다른 높이에서 따로 떨어진다 */
     var LOOP = 6, HZ = 60, N = LOOP * HZ, PI = Math.PI;
     var CX = 32, CY = 38, OUT = 19.6, TOP = 14.4;          /* 지붕은 반지름 18 의 반원 + 선 두께 절반 1.6, 꼭지 끝 14.4 */
     var RG = FS * .42;                                     /* 숫자 한 개의 반지름 */
@@ -59,21 +60,23 @@
 
     function build(view, frame) {
       var key = view.join() + !!frame; if (cache[key]) return cache[key];
-      var cols = [], drops = [], hits = [], x0 = frame ? 4 : view[0], x1 = frame ? 60 : view[0] + view[2];
+      var cols = [], drops = [], hits = [], calm = view[3] === 'calm', x0 = frame ? 4 : view[0], x1 = frame ? 60 : view[0] + view[2];
       for (var i = Math.ceil((x0 - 7.4) / GAP); 7.4 + i * GAP <= x1; i++) {
-        var d = COL[mod(i, 9)], c = { i: i, x: 7.4 + i * GAP, v: d[0] * STEP / 3, off: d[1], per: d[0] * 2, ch: [], sel: [], stop: 1e9 }, dx = Math.abs(c.x - CX);
+        if (calm && Math.abs(7.4 + i * GAP - CX) >= OUT) continue;
+        var d = calm ? [4, 0] : COL[mod(i, 9)], c = { i: i, x: 7.4 + i * GAP, v: d[0] * STEP / 3, off: d[1], per: d[0] * 2, ch: [], sel: [], on: 0, stop: 1e9 }, dx = Math.abs(c.x - CX);
         if (dx < OUT) c.stop = dx < 1 ? TOP - RG : Math.min(CY - Math.sqrt(Math.pow(OUT + RG, 2) - dx * dx), 1e9);
+        if (calm) c.off = -c.v * LOOP * ORDER[mod(i, 7)] / 7;     /* 높이가 서로 겹치지 않게 고르게 */
         for (var n = 0; n < c.per; n++) {                    /* c.per 칸마다 되풀이 = 6초 */
-          c.ch.push(rnd(i * 31.7 + n * 7.31 + 5) > .5 ? '1' : '0');
-          var hit = c.stop < 1e9, pick = hit && mod(n * 5 + i * 3 + (rnd(i * 2.3 + n) > .5 ? 1 : 0), 5) < 2; c.sel.push(pick);
-          if (!hit) continue;
+          c.ch.push(calm ? String(ORDER[mod(i, 7)] % 2) : rnd(i * 31.7 + n * 7.31 + 5) > .5 ? '1' : '0');
+          var hit = c.stop < 1e9, pick = hit && mod(n * 5 + i * 3 + (rnd(i * 2.3 + n) > .5 ? 1 : 0), 5) < 2; if (calm) pick = n === c.on; c.sel.push(pick);
+          if (!hit || (calm && !pick)) continue;
           var t = mod((c.stop + MID - c.off + n * STEP) / c.v, LOOP), seed = i * 17 + n + 3;   /* 이 칸이 지붕에 닿는 시각 */
           if (pick) { var b = bounce(c.x, c.stop, seed); b.t0 = t; b.c = c.ch[n]; drops.push(b); b.hits.forEach(function (h) { h.t = mod(t + h.f / HZ, LOOP); hits.push(h); }); }
           else { var ax = c.x - CX, r = Math.sqrt(ax * ax + Math.pow(c.stop - CY, 2)), top = dx < 1; hits.push({ t: t, x: top ? CX : c.x - ax / r * RG, y: top ? TOP : c.stop + (CY - c.stop) / r * RG, a: Math.atan2(c.stop - CY, ax), nx: ax / r, ny: (c.stop - CY) / r, p: .28, s: seed }); }
         }
         cols.push(c);
       }
-      return cache[key] = { cols: cols, drops: drops, hits: hits, x0: view[0], y0: view[1], s: view[2] };
+      return cache[key] = { cols: cols, drops: drops, hits: hits, x0: view[0], y0: view[1], s: view[2], calm: calm };
     }
 
     function rr(g, x, y, s, r) { g.moveTo(x + r, y); g.arcTo(x + s, y, x + s, y + s, r); g.arcTo(x + s, y + s, x, y + s, r); g.arcTo(x, y + s, x, y, r); g.arcTo(x, y, x + s, y, r); g.closePath(); }
@@ -93,9 +96,10 @@
         var c = B.cols[i], s = c.off + c.v * T, m = Math.floor((s - B.y0) / STEP), end = Math.min(c.stop, B.y0 + B.s + 4);
         for (j = m; ; j--) {
           var y = s - j * STEP, yc = y - MID; if (yc >= end) break;
-          var n = mod(j, c.per), a = fade(y) * .78, near = c.stop - yc, col = RAIN;
+          var n = mod(j, c.per); if (B.calm && n !== c.on) continue;
+          var base = B.calm ? SOFT : RAIN, a = B.calm ? .74 : fade(y) * .78, near = c.stop - yc, col = base;
           if (a < .015) { if (y > 60) break; continue; }
-          if (c.sel[n] && near < 7) { var q = 1 - near / 7; q *= q; col = [0, 1, 2].map(function (z) { return Math.round(RAIN[z] + (WARM[z] - RAIN[z]) * q); }); a += (.92 - a) * q; }   /* 튕길 숫자는 닿기 직전 금빛으로 */
+          if (c.sel[n] && near < 7) { var q = 1 - near / 7; q *= q; col = [0, 1, 2].map(function (z) { return Math.round(base[z] + (WARM[z] - base[z]) * q); }); a += (.92 - a) * q; }   /* 튕길 숫자는 닿기 직전 금빛으로 */
           else if (near < 1.4) a *= near / 1.4;
           g.fillStyle = ink(col, a); g.fillText(c.ch[n], c.x, y);
         }
@@ -220,7 +224,7 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '1.1', LOOP: LOOP, STILL: C.STILL, mount: mount, scan: scan, badge: badge,
+    version: '1.3', LOOP: LOOP, STILL: C.STILL, mount: mount, scan: scan, badge: badge,
     draw: function (g, px, t, view, frame) { C.draw(g, px, t, view || [0, 0, 64], frame !== false); },
     build: C.build,
     freeze: function (t) { frozen = t; sync(); }, resume: function () { frozen = null; sync(); },
