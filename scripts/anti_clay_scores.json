@@ -2,39 +2,39 @@
  "bible-map.html": {
   "verdict": "PASS",
   "score": 87,
-  "hash": "a93744eea058bb74",
+  "hash": "1c081706471add3d",
   "date": "2027-01-01",
   "scenes": [
    90,
    90,
-   89,
+   88,
    82,
-   89,
+   88,
    84,
-   96
+   95
   ],
   "why": []
  },
  "crusades-map.html": {
   "verdict": "PASS",
-  "score": 90,
-  "hash": "edf8e3f2a4e54d03",
+  "score": 89,
+  "hash": "74abd458eb93d818",
   "date": "2027-01-01",
   "scenes": [
+   91,
    93,
+   92,
    96,
-   93,
-   96,
-   89,
-   93,
-   83
+   90,
+   92,
+   82
   ],
   "why": []
  },
  "exploration-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "2481d484ecb23310",
+  "hash": "69a7e457c864b45e",
   "date": "2027-01-01",
   "scenes": [
    96,
@@ -49,8 +49,8 @@
  },
  "history-map.html": {
   "verdict": "PASS",
-  "score": 96,
-  "hash": "e4493cbc29a9a09f",
+  "score": 95,
+  "hash": "bf2c84796f679c86",
   "date": "2027-01-01",
   "scenes": [
    96,
@@ -58,8 +58,8 @@
    96,
    96,
    96,
-   96,
-   96
+   95,
+   95
   ],
   "why": []
  },
@@ -78,16 +78,16 @@
  },
  "money-power-map.html": {
   "verdict": "PASS",
-  "score": 87,
-  "hash": "1df5d7189ddea3e3",
+  "score": 86,
+  "hash": "304e79f02a18ca75",
   "date": "2027-01-01",
   "scenes": [
    93,
    93,
-   95,
-   88,
-   95,
-   76,
+   94,
+   89,
+   96,
+   73,
    96
   ],
   "why": []
@@ -281,7 +281,7 @@
  "roman-empire-map.html": {
   "verdict": "PASS",
   "score": 93,
-  "hash": "36f6eb8f2503ee20",
+  "hash": "3c8e8cf6b16fe257",
   "date": "2027-01-01",
   "scenes": [
    92,
@@ -290,7 +290,7 @@
    95,
    94,
    94,
-   95
+   94
   ],
   "why": []
  },
@@ -379,13 +379,13 @@
  "world-civ-map.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "542bf6b055b19a5a",
+  "hash": "f02b38e7d2e4bd81",
   "date": "2027-01-01",
   "scenes": [
    85,
    95,
    85,
-   90,
+   91,
    87,
    94,
    95
@@ -395,7 +395,7 @@
  "ww1-map.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "17f2874fbacc84c9",
+  "hash": "ae6f0ee60468477f",
   "date": "2027-01-01",
   "scenes": [
    96,
@@ -411,7 +411,7 @@
  "ww2-map.html": {
   "verdict": "PASS",
   "score": 85,
-  "hash": "bb110929d670fe8b",
+  "hash": "bb194989db228b48",
   "date": "2027-01-01",
   "scenes": [
    90,
