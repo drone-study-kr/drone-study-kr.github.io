@@ -1,4 +1,4 @@
-/* 우산노트 라이브 아이콘 v1.3 (2026-12-31)
+/* 우산노트 라이브 아이콘 v1.5 (2026-12-31)
    비의 모양은 기존 헤더 마크 그대로(차분한 파란 0·1 아홉 줄)이고, 지붕에 닿은 숫자가 금빛으로 튕기거나 곡면을 타고 흘러내린다.
    6초마다 이음매 없이 반복.
 
@@ -6,11 +6,17 @@
      <span class="hs-stage" data-usan-logo-live> …정적 SVG 우산(64×64)… </span>   → 자동으로 비가 붙는다
      UsanLogoLive.mount(el, { view:[x,y,size], frame:false, worker:true })          → 직접 붙이기 / .destroy()
        view 는 64×64 우산 좌표에서 비를 그릴 범위. 네 번째 값에 'calm' 을 주면 우산 위에만 숫자가 하나씩 천천히 떨어진다(로딩 화면). frame:false 는 금테 없는 우산(스플래시)
+     UsanLogoLive.setTheme('war')                                                   → 금테 배지의 색을 그 카테고리 색으로 0.3초 동안 바꾼다
+       값은 assets/theme-map.json 의 카테고리 이름(war) · topic(masterworks) · 작품 파일 이름(ww2-map) 중 아무거나. 'all' 이나 모르는 값은 fallback(딥 네이비)
+       색 값은 이 파일에 없다. JSON 은 setTheme 을 처음 부를 때만 읽으므로 부르지 않는 페이지는 아무것도 달라지지 않는다
+       이 파일보다 먼저 정해지면 window.USAN_LOGO_THEME = 'war' 로 적어 둔다(불러오면서 읽는다). 금테 없는 우산(스플래시·로딩)은 바뀌지 않는다
    우산은 항상 SVG 가 그린다(이 파일이 없어도 아이콘은 보인다). 여기서는 비와 반짝임만 캔버스에 그린다.
 
    · 궤적은 처음 한 번 계산해 두고 화면마다 읽기만 한다 → 매 프레임 물리 계산 없음
    · 모든 아이콘이 requestAnimationFrame 하나를 같이 쓰고, 화면 밖·탭 비활성이면 멈춘다
    · prefers-reduced-motion: reduce 이면 부딪히는 순간의 정지 화면 한 장만 그린다
+   · 우산 꼭지: 좌우 지붕 선과 꼭지가 모두 정점 (32, 20) 한 점에서 시작하는 한 path 를 한 번만 긋는다. 굵기가 같아 꼭지의 둥근 끝이 지붕 선 밖으로 나올 수 없다
+     같은 도형: index.html 의 우산 5곳 · usannote-loader.js · ambient-studio.js. 꼭지 길이를 바꾸면 여기 TOP 도 함께 바꾼다
    · 우산 안쪽과 그 아래는 궤적에서 피하고 한 번 더 오려 내므로 비가 한 픽셀도 들어가지 않는다 */
 (function (W) {
   'use strict';
@@ -21,10 +27,11 @@
     /* 비의 모양은 기존 헤더 마크 값 그대로: 9열 · 글자 5.6 · 세로 간격 6.4 · #7FB2DF · 위아래 농도 곡선 · 열마다 다른 속도 */
     var FS = 5.6, STEP = 6.4, GAP = 6.15, MID = 2.02, FONT = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
     var RAIN = [127, 178, 223], GOLD = [244, 201, 93], WARM = [235, 198, 105];
+    var RAIN2 = [238, 245, 255], GOLD2 = [255, 234, 168];   /* 카테고리 색 위에서 쓰는 밝은 비(파란 비는 대비가 2:1 안팎이라 묻힌다) */
     var COL = [[8, 7], [4, 31], [8, 53], [4, 19], [8, 44], [4, 9], [8, 27], [4, 58], [8, 36]];   /* [3초에 내려가는 칸 수, 시작 위치] */
     var ORDER = [4, 3, 0, 5, 2, 6, 1], SOFT = [232, 240, 255];                            /* 잔잔한 비(calm): 일곱 자리에 6초마다 숫자 하나씩, 저마다 다른 높이에서 따로 떨어진다 */
     var LOOP = 6, HZ = 60, N = LOOP * HZ, PI = Math.PI;
-    var CX = 32, CY = 38, OUT = 19.6, TOP = 14.4;          /* 지붕은 반지름 18 의 반원 + 선 두께 절반 1.6, 꼭지 끝 14.4 */
+    var CX = 32, CY = 38, OUT = 19.6, TOP = 15.6;          /* 지붕은 반지름 18 의 반원 + 선 두께 절반 1.6, 꼭지 끝 = 17.2 - 1.6 */
     var RG = FS * .42;                                     /* 숫자 한 개의 반지름 */
     var STILL = 345 / HZ, cache = {};                      /* 양쪽 어깨에서 함께 튀는 순간(정지 화면·아이콘용) */
     function rnd(n) { var s = Math.sin(n * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); }
@@ -82,8 +89,10 @@
     function rr(g, x, y, s, r) { g.moveTo(x + r, y); g.arcTo(x + s, y, x + s, y + s, r); g.arcTo(x + s, y + s, x, y + s, r); g.arcTo(x, y + s, x, y, r); g.arcTo(x, y, x + s, y, r); g.closePath(); }
     function ink(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + clamp(a, 0, 1).toFixed(3) + ')'; }
 
-    /* g: 2D 컨텍스트, px: 캔버스 한 변(픽셀), t: 초 */
-    function draw(g, px, t, view, frame) {
+    function blend(a, b, k) { return k ? [0, 1, 2].map(function (z) { return Math.round(a[z] + (b[z] - a[z]) * k); }) : a; }
+    /* g: 2D 컨텍스트, px: 캔버스 한 변(픽셀), t: 초, lift: 0 = 기본 비 색 ~ 1 = 카테고리 색 위의 밝은 비 */
+    function draw(g, px, t, view, frame, lift) {
+      var rain = blend(RAIN, RAIN2, lift), gold = blend(GOLD, GOLD2, lift), warm = blend(WARM, GOLD2, lift);
       var B = build(view, frame), k = px / B.s, i, j, T = mod(t, LOOP);
       g.setTransform(k, 0, 0, k, -B.x0 * k, -B.y0 * k);
       g.save(); g.lineCap = g.lineJoin = 'round'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '700 ' + FS + 'px ' + FONT;
@@ -97,9 +106,9 @@
         for (j = m; ; j--) {
           var y = s - j * STEP, yc = y - MID; if (yc >= end) break;
           var n = mod(j, c.per); if (B.calm && n !== c.on) continue;
-          var base = B.calm ? SOFT : RAIN, a = B.calm ? .74 : fade(y) * .78, near = c.stop - yc, col = base;
+          var base = B.calm ? SOFT : rain, a = B.calm ? .74 : fade(y) * .78, near = c.stop - yc, col = base;
           if (a < .015) { if (y > 60) break; continue; }
-          if (c.sel[n] && near < 7) { var q = 1 - near / 7; q *= q; col = [0, 1, 2].map(function (z) { return Math.round(base[z] + (WARM[z] - base[z]) * q); }); a += (.92 - a) * q; }   /* 튕길 숫자는 닿기 직전 금빛으로 */
+          if (c.sel[n] && near < 7) { var q = 1 - near / 7; q *= q; col = blend(base, warm, q); a += (.92 - a) * q; }   /* 튕길 숫자는 닿기 직전 금빛으로 */
           else if (near < 1.4) a *= near / 1.4;
           g.fillStyle = ink(col, a); g.fillText(c.ch[n], c.x, y);
         }
@@ -109,7 +118,7 @@
         var d = B.drops[i], u = mod(T - d.t0, LOOP) * HZ; if (u >= d.len - 1) continue;
         j = Math.floor(u); var f = u - j, al = d.A[j] + (d.A[j + 1] - d.A[j]) * f; if (al < .02) continue;
         g.save(); g.translate(d.X[j] + (d.X[j + 1] - d.X[j]) * f, d.Y[j] + (d.Y[j + 1] - d.Y[j]) * f); g.rotate(d.P[j] + (d.P[j + 1] - d.P[j]) * f);
-        g.fillStyle = ink(GOLD, al); g.fillText(d.c, 0, MID); g.restore();
+        g.fillStyle = ink(gold, al); g.fillText(d.c, 0, MID); g.restore();
       }
       /* 닿는 순간의 미세한 반짝임: 번짐 + 지붕 선을 따라 퍼지는 빛 + 튀는 알갱이 */
       for (i = 0; i < B.hits.length; i++) {
@@ -154,8 +163,8 @@
       g.stroke(new Path2D('M16.3 2.1H47.7A14.2 14.2 0 0 1 61.9 16.3V47.7A14.2 14.2 0 0 1 47.7 61.9H16.3A14.2 14.2 0 0 1 2.1 47.7V16.3A14.2 14.2 0 0 1 16.3 2.1Z'));
     }
     g.strokeStyle = '#fff'; g.lineWidth = 3.2; g.fillStyle = '#0E1E36';
-    var dome = new Path2D('M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z');
-    g.fill(dome); g.stroke(dome); g.stroke(new Path2D('M32 16v4M32 38v11a4.5 4.5 0 0 1-9 0'));
+    var dome = new Path2D('M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8');
+    g.fill(dome); g.stroke(dome); g.stroke(new Path2D('M32 38v11a4.5 4.5 0 0 1-9 0'));
     g.strokeStyle = g.fillStyle = '#F4C95D'; g.lineWidth = 2.7; g.stroke(new Path2D('M32 29.5v-6M32 29.5l4.8 2.6')); g.beginPath(); g.arc(32, 29.5, 1.9, 0, 6.2832); g.fill(); g.restore();
   }
 
@@ -166,7 +175,7 @@
     var w = it.cv.getBoundingClientRect().width || 0, px = Math.max(16, Math.round(w * Math.min(W.devicePixelRatio || 1, 1.5)));
     if (it.px !== px) { it.px = px; if (it.worker) it.worker.postMessage({ px: px }); else it.cv.width = it.cv.height = px; }
   }
-  function paint(it, t) { if (!it.px || it.worker) return; it.g.setTransform(1, 0, 0, 1, 0, 0); it.g.clearRect(0, 0, it.px, it.px); C.draw(it.g, it.px, t, it.view, it.frame); }
+  function paint(it, t) { if (!it.px || it.worker) return; it.g.setTransform(1, 0, 0, 1, 0, 0); it.g.clearRect(0, 0, it.px, it.px); C.draw(it.g, it.px, t, it.view, it.frame, lift(it)); }
   function tick() {
     raf = 0; var t = now(), any = false;
     for (var i = list.length - 1; i >= 0; i--) {
@@ -187,6 +196,42 @@
     if (on && !raf && list.some(function (it) { return it.seen && !it.worker; })) raf = W.requestAnimationFrame(tick);
   }
 
+  /* ───── 카테고리 색 ───── 값은 assets/theme-map.json 한 곳에서만 온다 */
+  var MAP_URL = null, FADE = .3, map = null, asked = false, want = null, theme = null;   /* theme = { key, bg, dome, on } */
+  try { MAP_URL = new URL('theme-map.json?v=2', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=2'; }
+  function lift(it) { var z = Math.min(1, Math.max(0, (now() - it.l0) / FADE)); return it.lf + (it.lt - it.lf) * z * z * (3 - 2 * z); }
+  function findKey(k) {
+    k = String(k || ''); var c = map.categories, n; if (c.hasOwnProperty(k)) return k;
+    for (n in c) if (c[n].topic === k || (c[n].works || []).indexOf(k) >= 0) return n;
+    return 'all';
+  }
+  function mixHex(a, b, t) { return '#' + [1, 3, 5].map(function (i) { return ('0' + Math.round(parseInt(a.substr(i, 2), 16) * t + parseInt(b.substr(i, 2), 16) * (1 - t)).toString(16)).slice(-2); }).join(''); }
+  /* 바탕 = 카테고리 색, 우산 안쪽 = 그 색을 딥 네이비에 섞은 어두운 색(흰 선·금빛 시곗바늘이 또렷하다), 금테 안쪽에는 가는 어두운 선 */
+  function skin() {
+    if (D.getElementById('usanMarkCss')) return; var st = D.createElement('style'); st.id = 'usanMarkCss';
+    st.textContent = '[data-usan-mark]{background-color:var(--um-bg)!important;transition:background-color .3s ease}' +
+      '[data-usan-mark]>svg>path:first-of-type{fill:var(--um-dome);transition:fill .3s ease}' +
+      '[data-usan-mark]::after{content:"";position:absolute;inset:5.9%;border-radius:19.5%;box-shadow:inset 0 0 0 1px var(--um-line);opacity:var(--um-on);transition:opacity .3s ease;pointer-events:none}' +
+      '@media (prefers-reduced-motion:reduce){[data-usan-mark],[data-usan-mark]>svg>path:first-of-type,[data-usan-mark]::after{transition:none}}';
+    D.head.appendChild(st);
+  }
+  function wear(it, quick) {
+    if (!theme || !it.frame) return; var s = it.host.style;
+    it.lf = quick || !live() ? theme.on : lift(it); it.lt = theme.on; it.l0 = now();
+    s.setProperty('--um-bg', theme.bg); s.setProperty('--um-dome', theme.dome); s.setProperty('--um-line', theme.line); s.setProperty('--um-on', theme.on);
+    it.host.setAttribute('data-usan-mark', theme.key);
+  }
+  function dress() {
+    var k = findKey(want); if (theme && theme.key === k) return;
+    var base = map.fallback, c = k === 'all' ? base : map.categories[k].color;
+    theme = { key: k, bg: c, dome: mixHex(c, base, .28), line: base, on: k === 'all' ? 0 : 1 };
+    skin(); list.forEach(function (it) { wear(it); }); sync();
+  }
+  function setTheme(k) {
+    want = k; if (map) return dress(); if (asked) return; asked = true;
+    W.fetch(MAP_URL).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (m) { map = m; dress(); }).catch(function () { asked = false; });   /* 못 읽으면 딥 네이비 그대로, 다음 호출 때 다시 읽는다 */
+  }
+
   /* 로딩 화면용: 3D 준비로 본문이 바빠도 끊기지 않게 워커가 그린다(안 되는 브라우저는 자동으로 일반 방식) */
   function startWorker(cv) {
     if (!cv.transferControlToOffscreen || !W.Worker || !W.Blob) return null;
@@ -201,7 +246,7 @@
 
   function mount(host, o) {
     if (!host || host.__usanLive) return host && host.__usanLive; o = o || {};
-    var it = { host: host, view: o.view || [0, 0, 64], frame: o.frame !== false ? true : 0, seen: true, px: 0 }, cv = it.cv = D.createElement('canvas'), v = it.view;
+    var it = { host: host, view: o.view || [0, 0, 64], frame: o.frame !== false ? true : 0, seen: true, px: 0, lf: 0, lt: 0, l0: 0 }, cv = it.cv = D.createElement('canvas'), v = it.view;
     cv.setAttribute('aria-hidden', 'true'); cv.className = 'usan-live-cv';
     cv.style.cssText = 'position:absolute;display:block;pointer-events:none;max-width:none;left:' + v[0] / .64 + '%;top:' + v[1] / .64 + '%;width:' + v[2] / .64 + '%;height:' + v[2] / .64 + '%';
     if (W.getComputedStyle(host).position === 'static') host.style.position = 'relative';
@@ -210,9 +255,9 @@
     if (wk) { it.worker = wk.w; wk.w.postMessage({ cv: wk.off, view: v, frame: it.frame }, [wk.off]); } else it.g = cv.getContext('2d');
     it.destroy = function () {
       var i = list.indexOf(it); if (i < 0) return; list.splice(i, 1); if (io) io.unobserve(host); if (it.ro) it.ro.disconnect();
-      if (it.worker) { it.worker.terminate(); URL.revokeObjectURL(wk.url); } if (cv.parentNode) cv.parentNode.removeChild(cv); host.removeAttribute('data-usan-live'); host.__usanLive = null;
+      if (it.worker) { it.worker.terminate(); URL.revokeObjectURL(wk.url); } if (cv.parentNode) cv.parentNode.removeChild(cv); host.removeAttribute('data-usan-live'); host.removeAttribute('data-usan-mark'); host.__usanLive = null;
     };
-    host.__usanLive = it; list.push(it); size(it);
+    host.__usanLive = it; list.push(it); size(it); wear(it, true);
     if (W.ResizeObserver) { it.ro = new ResizeObserver(function () { size(it); if (reduced || frozen !== null) sync(); }); it.ro.observe(cv); }
     if (io) io.observe(host);
     sync(); return it;
@@ -224,12 +269,13 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '1.3', LOOP: LOOP, STILL: C.STILL, mount: mount, scan: scan, badge: badge,
+    version: '1.5', LOOP: LOOP, STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge,
     draw: function (g, px, t, view, frame) { C.draw(g, px, t, view || [0, 0, 64], frame !== false); },
     build: C.build,
     freeze: function (t) { frozen = t; sync(); }, resume: function () { frozen = null; sync(); },
-    state: function () { return { reduced: reduced, hidden: D.hidden, running: !!raf, icons: list.map(function (i) { return { state: i.state, px: i.px, worker: !!i.worker }; }) }; }
+    state: function () { return { reduced: reduced, hidden: D.hidden, running: !!raf, theme: theme && theme.key, icons: list.map(function (i) { return { state: i.state, px: i.px, worker: !!i.worker }; }) }; }
   };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', scan);
+  if (W.USAN_LOGO_THEME) setTheme(W.USAN_LOGO_THEME);
   scan();   /* async 로 불려도 이미 있는 아이콘에는 바로 붙는다 */
 })(window);

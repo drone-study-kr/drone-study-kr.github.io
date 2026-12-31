@@ -34,8 +34,8 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
-<script async src="assets/usannote-logo-live.js?v=1.3"></script>
-<script async src="assets/usannote-loader.js?v=2.4" data-home></script>
+<script async src="assets/usannote-logo-live.js?v=1.5"></script>
+<script async src="assets/usannote-loader.js?v=2.5" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['navy','light','dark','pink','orange'].indexOf(t)<0)t='navy';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','navy');}})();
 </script>
@@ -3028,11 +3028,11 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
 </style>
 <style id="usan-logo-rain-1229">
 /* ☔ 2026-12-29 메인 헤더·푸터 로고: 0·1 비 흐름 + 황금빛 우산 튕김 복구 (단일 금테 유지 · index.html only) */
-/* 헤더 배지 배경 (비는 assets/usannote-logo-live.js) */
-html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ background:#0E1E36!important; }
+/* 헤더 배지 배경 (비는 assets/usannote-logo-live.js). 여기 색은 첫 그림용 기본값이고, 탭에 따라 바뀌는 색은 UsanLogoLive.setTheme 이 assets/theme-map.json 에서 읽어 넣는다 */
+html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ background:#0E1B2B; }
 /* 푸터 배지 — .ft-logo 안 .hs-stage */
 html body footer#astraFooter .ft-logo{ display:block!important; padding:0!important; }
-html body footer#astraFooter .ft-logo > .hs-stage{ position:relative; display:block; width:100%; height:100%; border-radius:12px; overflow:hidden; isolation:isolate; background:#0E1E36; }
+html body footer#astraFooter .ft-logo > .hs-stage{ position:relative; display:block; width:100%; height:100%; border-radius:12px; overflow:hidden; isolation:isolate; background:#0E1B2B; }
 html body footer#astraFooter .ft-logo > .hs-stage > svg.hs-umb{ position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
 </style>
 <style id="usan-astra-4up-1229">
@@ -4171,7 +4171,7 @@ html[data-theme] body main .card.acc.c34 .d-points li::before{ color:var(--card-
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
 <link rel="stylesheet" href="assets/usannote-wordbook.css?v=3">
-<link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=2.1">
+<link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=2.2">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [멍 때리기 배경화면 | 단어장 / 언어 | 설정]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
 html[data-theme] body header.top #hdrCapsule{ --cs:56px; display:flex!important; flex-direction:column!important; width:var(--cs)!important; min-width:var(--cs)!important; max-width:var(--cs)!important; height:var(--cs)!important; min-height:var(--cs)!important; flex:0 0 var(--cs)!important; margin:-2px 0 -2px 8px!important; border-radius:12px!important; }
@@ -4235,8 +4235,8 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
   <div class="usl-r" id="usanSplashRain" aria-hidden="true"></div>
   <div class="usn-umb" id="usanSplashUmb" aria-hidden="true" data-usan-logo-live='{"view":[-28,-64,120,"calm"],"frame":false,"worker":true}'>
     <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <path d="M13.15 38c0-10.47 8.38-18.85 18.85-18.85s18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0z" fill="#12294B" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M32 15.15v3.25M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85zM32 19.15v-2.8" fill="#12294B" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </div>
   <div class="usn-prog" aria-hidden="true"><i id="usanSplashBar"></i></div>
@@ -4309,8 +4309,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
           <!-- 2026-12-31: 우산·시계바늘은 이 SVG, 떨어지고 튕기는 0·1 비는 assets/usannote-logo-live.js -->
           <svg class="hs-umb bm-badge" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/>
-  <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1B2B" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>
   <path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
@@ -4414,8 +4413,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
       <g style="--d:-3.1s;--dur:5.9s"><text x="58" y="-64">0</text><text x="58" y="-56">0</text><text x="58" y="-48">1</text><text x="58" y="-40">1</text><text x="58" y="-32">0</text><text x="58" y="-24">1</text><text x="58" y="-16">1</text><text x="58" y="-8">1</text><text x="58" y="0">0</text><text x="58" y="8">0</text><text x="58" y="16">1</text><text x="58" y="24">1</text><text x="58" y="32">0</text><text x="58" y="40">1</text><text x="58" y="48">1</text><text x="58" y="56">1</text><text x="58" y="64">0</text></g>
           </g>
           <!-- Clean umbrella (B v4 exact shape) -->
-          <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-          <path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
           <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
           <!-- Golden clock hands -->
           <circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>
@@ -4434,14 +4432,14 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 
 <!-- ══════════ 2026-12-29 Astra 리뉴얼 · 순수 역사·지식 7탭 (샌드 밴드 #ECE6D8 · 활성 골드 헤어라인) ══════════ -->
 <nav class="gnav subtabs" id="gnav" role="tablist" aria-label="역사·지식 분류">
-  <button type="button" class="subtab" role="tab" id="subtab-all" aria-controls="subpanel-all" aria-selected="true" data-sub="all" data-langs="ko,en,ja,zh-TW,zh-CN">전체</button>
-  <button type="button" class="subtab" role="tab" id="subtab-world" aria-controls="subpanel-world" aria-selected="false" data-sub="world" data-langs="ko,en,ja,zh-TW,zh-CN">세계사</button>
-  <button type="button" class="subtab" role="tab" id="subtab-wars" aria-controls="subpanel-wars" aria-selected="false" data-sub="wars" data-langs="ko,en,ja,zh-TW,zh-CN">전쟁사</button>
-  <button type="button" class="subtab" role="tab" id="subtab-religion" aria-controls="subpanel-religion" aria-selected="false" data-sub="religion" data-langs="ko,en,ja,zh-TW,zh-CN">종교·문명</button>
-  <button type="button" class="subtab" role="tab" id="subtab-economy" aria-controls="subpanel-economy" aria-selected="false" data-sub="economy" data-langs="ko,en,ja,zh-TW,zh-CN">경제사</button>
-  <button type="button" class="subtab" role="tab" id="subtab-science" aria-controls="subpanel-science" aria-selected="false" data-sub="science" data-langs="ko,en,ja,zh-TW,zh-CN">과학·우주</button>
+  <button type="button" class="subtab" role="tab" id="subtab-all" aria-controls="subpanel-all" aria-selected="true" data-sub="all" data-mark-theme="all" data-langs="ko,en,ja,zh-TW,zh-CN">전체</button>
+  <button type="button" class="subtab" role="tab" id="subtab-world" aria-controls="subpanel-world" aria-selected="false" data-sub="world" data-mark-theme="world_history" data-langs="ko,en,ja,zh-TW,zh-CN">세계사</button>
+  <button type="button" class="subtab" role="tab" id="subtab-wars" aria-controls="subpanel-wars" aria-selected="false" data-sub="wars" data-mark-theme="war" data-langs="ko,en,ja,zh-TW,zh-CN">전쟁사</button>
+  <button type="button" class="subtab" role="tab" id="subtab-religion" aria-controls="subpanel-religion" aria-selected="false" data-sub="religion" data-mark-theme="religion_civ" data-langs="ko,en,ja,zh-TW,zh-CN">종교·문명</button>
+  <button type="button" class="subtab" role="tab" id="subtab-economy" aria-controls="subpanel-economy" aria-selected="false" data-sub="economy" data-mark-theme="economy" data-langs="ko,en,ja,zh-TW,zh-CN">경제사</button>
+  <button type="button" class="subtab" role="tab" id="subtab-science" aria-controls="subpanel-science" aria-selected="false" data-sub="science" data-mark-theme="science_space" data-langs="ko,en,ja,zh-TW,zh-CN">과학·우주</button>
   <span class="gnav-sep" aria-hidden="true"></span>
-  <button type="button" class="subtab" role="tab" id="subtab-museum" aria-controls="subpanel-museum" aria-selected="false" data-sub="museum" data-langs="ko,en,ja,zh-TW,zh-CN">3D 명작관</button>
+  <button type="button" class="subtab" role="tab" id="subtab-museum" aria-controls="subpanel-museum" aria-selected="false" data-sub="museum" data-mark-theme="museum" data-langs="ko,en,ja,zh-TW,zh-CN">3D 명작관</button>
 </nav>
 <script id="usan-gnav-edge-js">
 /* 분류 메뉴가 화면보다 길 때만, 더 볼 메뉴가 있는 쪽 끝을 흐리게 한다 */
@@ -5387,8 +5385,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
       <span class="ft-logo" aria-hidden="true"><span class="hs-stage" data-usan-logo-live>
   <svg class="hs-umb" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/>
-  <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1B2B" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>
   <path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
@@ -5483,8 +5480,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
       <g style="--d:-3.1s;--dur:5.9s"><text x="58" y="-64">0</text><text x="58" y="-56">0</text><text x="58" y="-48">1</text><text x="58" y="-40">1</text><text x="58" y="-32">0</text><text x="58" y="-24">1</text><text x="58" y="-16">1</text><text x="58" y="-8">1</text><text x="58" y="0">0</text><text x="58" y="8">0</text><text x="58" y="16">1</text><text x="58" y="24">1</text><text x="58" y="32">0</text><text x="58" y="40">1</text><text x="58" y="48">1</text><text x="58" y="56">1</text><text x="58" y="64">0</text></g>
           </g>
           <!-- Clean umbrella (B v4 exact shape) -->
-          <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-          <path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
           <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
           <!-- Golden clock hands -->
           <circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>
@@ -6749,6 +6745,9 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     subpanels.forEach(function(p){ p.hidden = p.id !== 'subpanel-' + sub; });
     /* 히어로 스포트라이트(대항해시대)는 전체 탭에서만 */
     var hero = document.getElementById('astraHero'); if (hero) hero.hidden = (sub !== 'all');
+    /* 위·아래 브랜드 마크 색 = 탭의 data-mark-theme (assets/theme-map.json 의 카테고리 이름) */
+    window.USAN_LOGO_THEME = (active && active.dataset.markTheme) || 'all';
+    if (window.UsanLogoLive) window.UsanLogoLive.setTheme(window.USAN_LOGO_THEME);
     centerSubTab(active, !!push);
     if (push) writeHash();
   }
@@ -10814,6 +10813,6 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=3" data-work="home" defer></script>
-<script src="assets/ambient/ambient-studio.js?v=2.1.1" defer></script>
+<script src="assets/ambient/ambient-studio.js?v=2.3" defer></script>
 </body>
 </html>

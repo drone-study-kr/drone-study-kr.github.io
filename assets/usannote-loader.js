@@ -1,8 +1,8 @@
-/* 우산노트 공용 로딩 화면 v2.4 (2026-12-31)
+/* 우산노트 공용 로딩 화면 v2.5 (2026-12-31)
    지도 9편 · museum/ 12편 · specials/ 5편이 함께 쓰는 단일 스크립트. 모양은 이 파일에서만 바꾼다.
 
    · 화면에는 마크 하나만 둔다. 어느 언어에서도 이름 글자를 쓰지 않는다. 금색 네모 테두리와 시계 바늘도 없다
-   · 우산: 얇은 한 줄(굵기 1.5). 바깥 둘레는 헤더 우산과 같은 반지름 19.6 이라 튕기는 비의 충돌선과 딱 맞는다. 꼭지는 지붕 선에서 끝나고 안쪽으로 나오지 않는다
+   · 우산: 얇은 한 줄(굵기 1.5). 바깥 둘레는 헤더 우산과 같은 반지름 19.6 이라 튕기는 비의 충돌선과 딱 맞는다. 꼭지는 지붕 선과 같은 정점 한 점에서 시작하는 한 path 라 겹치거나 안쪽으로 나오지 않는다. 끝 높이는 usannote-logo-live.js 의 TOP(15.6)과 같다
      안쪽 면은 카테고리 시그니처 색(색을 못 찾으면 네이비). 홈 첫 화면(index.html #usanSplash)도 같은 도형이다. 고치면 두 곳을 함께 고친다
    · 우산에 맞고 튕기는 비: 헤더와 같은 assets/usannote-logo-live.js 를 불러 얹는다(v1.0 의 라이브 아이콘을 합침). 못 불러오면 조용한 비만 보인다
    · 배경: 홈 카드 띠와 같은 카테고리 6색의 어두운 그라데이션 + 0 하나, 1 하나씩 드문드문 천천히 떨어지는 비(세로로 줄지어 채우지 않는다). 우산 아래는 비어 있다
@@ -106,7 +106,7 @@
 
   if (/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
 
-  var LIVE_URL = new URL('usannote-logo-live.js?v=1.3', BASE).href;
+  var LIVE_URL = new URL('usannote-logo-live.js?v=1.5', BASE).href;
   var FADE = 700, HUD_DELAY = 380, HUD_FADE = 520;
   var isMap = /-map(\.html)?$/.test(location.pathname);
   var TXT = { ko: '불러오는 중', en: 'Loading', ja: '読み込み中', 'zh-TW': '載入中', 'zh-CN': '加载中' };
@@ -160,8 +160,8 @@
 
   /* index.html #usanSplash 의 우산과 같은 도형 */
   var UMBRELLA = '<svg class="usl-u" viewBox="11 13 42 43" aria-hidden="true" focusable="false">' +
-    '<path d="M13.15 38c0-10.47 8.38-18.85 18.85-18.85s18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0z" fill="#12294B" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>' +
-    '<path d="M32 15.15v3.25M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    '<path d="M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85zM32 19.15v-2.8" fill="#12294B" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '<path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var CSS = RAIN_CSS +
     'html.usl{background:var(--usl-base,#0E1B2B)}' +
@@ -298,7 +298,7 @@
     }, FADE + 60);
   }
 
-  window.UsannoteLoader = { version: '2.4', shown: true, theme: '', themeFrom: '' };
+  window.UsannoteLoader = { version: '2.5', shown: true, theme: '', themeFrom: '' };
   findTheme();
   show();
   if (!isMap) addEventListener('error', function (e) { if (!errAt && !done && e.error) errAt = Date.now(); });

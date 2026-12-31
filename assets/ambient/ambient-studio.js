@@ -1,7 +1,7 @@
-/* 우산노트 '멍 때리기 배경화면' v2.1 (2026-12-31) — 홈(index.html) 전용
+/* 우산노트 '멍 때리기 배경화면' v2.3 (2026-12-31) — 홈(index.html) 전용
 
    1. 비는 입자 하나하나가 실제로 떨어지다 '지금' 우산 지붕 곡선에 부딪힌다. 우산을 옮기거나 키우는 도중에도 같은 판정을 쓴다
-   2. 비 색은 골드와 시그니처 6색뿐이다(COL). 순환할 때도 중간색을 만들지 않고 방울마다 차례로 갈아탄다
+   2. 비 색은 골드와 시그니처 5색(세계사·전쟁사·종교·문명·경제사·과학·우주)뿐이다(COL). 3D 명작관 색은 단추에도 순환에도 없다. 순환할 때도 중간색을 만들지 않고 방울마다 차례로 갈아탄다
    3. 저장(PNG·MP4)은 같은 Scene 을 새로 만들어 굽는다. 시계는 화면 전용 함수(paintHands)와 DOM 에만 있고 Scene 에는 없다 → 저장본에 시각이 들어갈 길이 없다
    4. DPR 1.5 이하 · 첫 1.5초가 느리면 DPR 1.0 + 방울 절반 · prefers-reduced-motion 이면 오프닝 없이 멈춘 한 장
    5. 저장하는 값: localStorage usannote_ambient_rain_v1(설정) · usannote_ambient_clockpos_v1(시계 위치) */
@@ -18,8 +18,8 @@
   function reduced() { try { return w.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 
   /* ───── 색 ───── 카테고리 색은 assets/theme-map.json 한 곳에서 읽는다(아래 learn). 여기 적는 것은 특별 옵션 골드뿐이다 */
-  var CATS = ['world', 'war', 'religion', 'economy', 'science', 'museum'];
-  var HEX = { gold: '#F4C95D', navy: '#0E1B2B' }, RAIN = ['gold'].concat(CATS), COL = [], CSSC = [];
+  var CATS = ['world', 'war', 'religion', 'economy', 'science'];
+  var HEX = { gold: '#F4C95D', navy: '#0E1B2B' }, RAIN = ['gold'].concat(CATS), NC = RAIN.length, COL = [], CSSC = [];
   function learn(map) {
     var k, c = map && map.categories || {}; if (map && map.fallback) HEX.navy = map.fallback;
     for (k in c) HEX[c[k].topic === 'masterworks' ? 'museum' : c[k].topic] = c[k].color;
@@ -45,7 +45,7 @@
     bg: ['배경', 'Backdrop', '背景', '背景', '背景'], rain: ['비 색', 'Rain color', '雨の色', '雨的顏色', '雨的颜色'],
     navy: ['딥 네이비', 'Deep Navy', 'ディープネイビー', '深海軍藍', '深海军蓝'], gold: ['골드 비', 'Gold rain', 'ゴールドの雨', '金色雨', '金色雨'],
     world: ['세계사', 'World', '世界史', '世界史', '世界史'], war: ['전쟁사', 'Wars', '戦争史', '戰爭史', '战争史'], religion: ['종교·문명', 'Religion', '宗教・文明', '宗教・文明', '宗教・文明'],
-    economy: ['경제사', 'Economy', '経済史', '經濟史', '经济史'], science: ['과학·우주', 'Science & Space', '科学・宇宙', '科學與宇宙', '科学与宇宙'], museum: ['3D 명작관', '3D Museum', '3Dミュージアム', '3D 博物館', '3D 博物馆'],
+    economy: ['경제사', 'Economy', '経済史', '經濟史', '经济史'], science: ['과학·우주', 'Science & Space', '科学・宇宙', '科學與宇宙', '科学与宇宙'],
     cycle: ['이동 시 시그니처 순환', 'Change as it moves', '動かすと色が巡る', '移動時輪換', '移动时轮换'],
     usz: ['우산 크기', 'Umbrella', '傘の大きさ', '雨傘大小', '雨伞大小'], amt: ['비 양', 'Amount', '雨の量', '雨量', '雨量'], thick: ['굵기', 'Weight', '太さ', '粗細', '粗细'], spd: ['속도', 'Speed', '速さ', '速度', '速度'],
     clk: ['시계', 'Clock', '時計', '時鐘', '时钟'], csz: ['시계 크기', 'Clock size', '時計の大きさ', '時鐘大小', '时钟大小'],
@@ -71,19 +71,21 @@
     try { o = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { }
     if (!o || typeof o !== 'object') return c;
     function num(k, a, b) { if (typeof o[k] === 'number' && isFinite(o[k])) c[k] = clamp(o[k], a, b); }
-    num('d', 0, 100); num('k', 0, 100); num('v', 0, 100); num('u', 40, 200); num('x', 0, 1); num('y', 0, 1); num('cs', 70, 140); num('ph', 0, 6);
-    if (o.bg === 'navy' || CATS.indexOf(o.bg) >= 0) c.bg = o.bg;
-    if (o.rc === 'cycle' || RAIN.indexOf(o.rc) >= 0) c.rc = o.rc; else if (o.c === 'gold') c.rc = 'gold';   /* 예전 '골드' 설정을 이어받는다 */
+    num('d', 0, 100); num('k', 0, 100); num('v', 0, 100); num('u', 40, 200); num('x', 0, 1); num('y', 0, 1); num('cs', 70, 140); num('ph', 0, NC - 1);
+    if (CATS.indexOf(o.bg) >= 0) c.bg = o.bg;   /* 그 밖의 값(3D 명작관 포함)은 기본값 딥 네이비 */
+    if (o.rc === 'cycle' || CATS.indexOf(o.rc) >= 0) c.rc = o.rc; else if (o.rc || o.c === 'gold') c.rc = 'gold';   /* 3D 명작관·모르는 값·예전 '골드' 설정은 골드 비 */
     if (STY.indexOf(o.st) >= 0) c.st = o.st;
     return c;
   }
   var cfg = load(), stLast = cfg.st === 'none' ? 'both' : cfg.st;
   function save() { try { localStorage.setItem(LS, JSON.stringify(cfg)); } catch (e) { } }
 
-  /* ───── 우산 모양 ───── 브랜드 마크와 같은 64×64 좌표. 지붕 곡선은 윗면(선 두께 반폭 1.3 포함) */
-  var P_CAN = new Path2D('M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z');
-  var P_KNOB = new Path2D('M32 16v3.4'), P_HAND = new Path2D('M32 38.8V49a4.5 4.5 0 0 1-9 0');
-  var MIDY = 34.75, HALF_W = 19.3, HALF_H = 20.25, SW = 1.3;
+  /* ───── 우산 모양 ───── 브랜드 마크와 같은 64×64 좌표. 지붕 곡선은 윗면(선 두께 반폭 1.3 포함).
+     좌우 지붕 선과 꼭지는 정점 (32, 20) 한 점에서 시작하고, 한 path 로 묶어 같은 굵기로 한 번만 긋는다
+     → 꼭지 아래의 둥근 끝(반지름 = 선 두께 반폭)은 언제나 지붕 선 안에 있어 겹침 자국도 돌출도 생기지 않는다. 꼭지는 여기 TIP 하나로만 정한다 */
+  var SW = 1.3, APEX = 20, TIP = 17.2, CANOPY = 'M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18z', KNOB = 'M32 ' + APEX + 'V' + TIP, HANDLE = 'M32 38.8V49a4.5 4.5 0 0 1-9 0';
+  var P_CAN = new Path2D(CANOPY), P_TOP = new Path2D(CANOPY + KNOB), P_HAND = new Path2D(HANDLE), P_ALL = new Path2D(CANOPY + KNOB + HANDLE);
+  var MIDY = (TIP - SW + 55) / 2, HALF_W = 19.3, HALF_H = (55 - TIP + SW) / 2;   /* 꼭지 끝부터 손잡이 바닥(55)까지의 가운데 */
   var ARC = (function () { var a = [], i, t, u; for (i = 0; i <= 160; i++) { t = i / 160; u = 1 - t; a.push([u * u * u * 14 + 3 * u * u * t * 14 + 3 * u * t * t * 22 + t * t * t * 32, u * u * u * 38 + 3 * u * u * t * 28 + 3 * u * t * t * 20 + t * t * t * 20]); } for (i = 159; i >= 0; i--) a.push([64 - a[i][0], a[i][1]]); return a; })();
   function roofTable(wx, hy, N) {
     var L = 32 - 18 * wx - SW, R = 64 - L, Y = new Float64Array(N + 1), i, j, x, y, dx, best;
@@ -99,7 +101,7 @@
   var OPEN = roofTable(1, 1, 480);
   function roofVb(T, x, bare) {
     var u = clamp((x - T.L) / (T.R - T.L), 0, 1) * T.N, i = Math.min(T.N - 1, u | 0), y = T.Y[i] + (T.Y[i + 1] - T.Y[i]) * (u - i), k = x - 32;
-    if (!bare && k > -1.5 && k < 1.5) y = Math.min(y, 16 - Math.sqrt(2.25 - k * k));   /* 꼭지 */
+    if (!bare && k > -SW && k < SW) y = Math.min(y, TIP - Math.sqrt(SW * SW - k * k));   /* 꼭지 */
     return y;
   }
 
@@ -112,7 +114,7 @@
   function Scene(W, H, c, o) {
     this.W = W; this.H = H; this.c = c; this.den = o.den || 1; this.base = o.base || baseSize(W, H); this.half = !!o.half;
     this.s = o.seed || 20261231; this.sp = {}; this.hv = 0; this.en = 0; this.idle = 9;
-    this.ca = this.cb = c.rc === 'cycle' ? Math.round(c.ph) % 7 : RAIN.indexOf(c.rc); this.cf = 0; this.ph = this.pt = this.ca;
+    this.ca = this.cb = c.rc === 'cycle' ? Math.round(c.ph) % NC : RAIN.indexOf(c.rc); this.cf = 0; this.ph = this.pt = this.ca;
     this.target(true);
     this.t = o.opening ? -(o.pre || 0) : null;      /* null = 오프닝이 끝난 평상시 */
     this.pre = o.pre || 0;
@@ -189,8 +191,8 @@
       if (this.idle > .5) this.pt += (Math.round(this.pt) - this.pt) * (1 - Math.exp(-dt * 2.2));   /* 손을 떼면 한 색으로 모인다 */
       this.ph += (this.pt - this.ph) * (1 - Math.exp(-dt * 5));
       if (Math.abs(this.ph - Math.round(this.ph)) < .004) this.ph = Math.round(this.ph);
-      if (this.ph >= 7 && this.pt >= 7) { this.ph -= 7; this.pt -= 7; }
-      this.ca = Math.floor(this.ph) % 7; this.cb = (this.ca + 1) % 7; this.cf = this.ph - Math.floor(this.ph); this.c.ph = Math.round(this.ph) % 7;
+      if (this.ph >= NC && this.pt >= NC) { this.ph -= NC; this.pt -= NC; }
+      this.ca = Math.floor(this.ph) % NC; this.cb = (this.ca + 1) % NC; this.cf = this.ph - Math.floor(this.ph); this.c.ph = Math.round(this.ph) % NC;
     } else {
       var k = RAIN.indexOf(this.c.rc);
       if (k !== this.cb && k !== this.ca) { if (this.cf > .5) this.ca = this.cb; this.cb = k; this.cf = 0; }
@@ -268,14 +270,14 @@
   };
   S.aura = function (ci) {   /* 우산 윤곽을 따라 번지는 은은한 빛 */
     var k = 'a' + ci, s = this.sp[k]; if (s) return s; var cv = d.createElement('canvas'), c, q = 3; cv.width = cv.height = 96 * q; c = cv.getContext('2d'); c.scale(q, q); c.translate(16 - 1000, 16); c.shadowColor = CSSC[ci]; c.shadowBlur = 9 * q; c.shadowOffsetX = 1000 * q; c.lineCap = c.lineJoin = 'round';
-    c.lineWidth = 3; c.stroke(P_CAN); c.stroke(P_KNOB); c.stroke(P_HAND); return this.sp[k] = cv;
+    c.lineWidth = 3; c.stroke(P_ALL); return this.sp[k] = cv;
   };
   S.dryPath = function () {   /* 지붕 곡선(처마 끝은 가파르므로 촘촘히) + 꼭지 + 그 아래 기둥 전체 */
     if (this.dry) return this.dry; var P = new Path2D(), x, i, j, N = 120, s = this.sc, m = this.left + 32 * s, h = this.R.R * s + this.left - m, kn = false; P.rect(-9, -9, this.W + 18, this.H + 18);
     P.moveTo(this.cL - 1, this.H + 9);
     for (i = 0; i <= N; i++) {
       x = -h * Math.cos(Math.PI * i / N);
-      if (Math.abs(x) < 1.7 * s) { if (!kn) { kn = true; P.lineTo(m - 1.5 * s - 1, this.roof(m - 1.6 * s, true) - 1); for (j = -8; j <= 8; j++) P.lineTo(m + j / 8 * (1.5 * s + 1), this.top + (16 - Math.sqrt(2.25 - 2.25 * j * j / 64)) * s - 1); P.lineTo(m + 1.5 * s + 1, this.roof(m + 1.6 * s, true) - 1); } continue; }
+      if (Math.abs(x) < (SW + .2) * s) { if (!kn) { kn = true; P.lineTo(m - SW * s - 1, this.roof(m - (SW + .1) * s, true) - 1); for (j = -8; j <= 8; j++) P.lineTo(m + j / 8 * (SW * s + 1), this.top + (TIP - SW * Math.sqrt(1 - j * j / 64)) * s - 1); P.lineTo(m + SW * s + 1, this.roof(m + (SW + .1) * s, true) - 1); } continue; }
       P.lineTo(m + x + x / h, this.roof(m + x, true) - 1);
     }
     P.lineTo(this.cR + 1, this.H + 9); P.closePath(); return this.dry = P;
@@ -315,12 +317,12 @@
     c.restore(); c.globalAlpha = 1;
   };
   S.umbrella = function (c) {
-    if (this.ua <= 0) return; var s = this.sc, wx = this.wx, A, P = P_CAN, H = P_HAND, q, g = (.34 + .5 * this.en) * this.ua, f = this.cf;
+    if (this.ua <= 0) return; var s = this.sc, wx = this.wx, A, P = P_TOP, H = P_HAND, q, g = (.34 + .5 * this.en) * this.ua, f = this.cf;
     c.save(); c.translate(this.left, this.top); c.scale(s, s);
     A = Math.max(.4, wx); c.globalAlpha = g * (1 - f); c.drawImage(this.aura(this.ca), 32 - 48 * A, -16, 96 * A, 96); if (f > .01) { c.globalAlpha = g * f; c.drawImage(this.aura(this.cb), 32 - 48 * A, -16, 96 * A, 96); }
-    if (this.op !== 1) { P = new Path2D(); P.addPath(P_CAN, new DOMMatrix([wx, 0, 0, this.hy, 32 - 32 * wx, 20 - 20 * this.hy])); H = new Path2D('M32 ' + (20.8 + 18 * this.hy) + 'V49a4.5 4.5 0 0 1-9 0'); }
+    if (this.op !== 1) { P = new Path2D(); P.addPath(P_CAN, new DOMMatrix([wx, 0, 0, this.hy, 32 - 32 * wx, APEX - APEX * this.hy])); P.addPath(new Path2D(KNOB)); H = new Path2D('M32 ' + (20.8 + 18 * this.hy) + 'V49a4.5 4.5 0 0 1-9 0'); }
     c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.globalAlpha = this.ua; c.fillStyle = bgStops(this.c.bg)[1]; c.fill(P);
-    c.lineWidth = 3; c.stroke(H); c.stroke(P_KNOB); c.lineWidth = 2.6; c.stroke(P);
+    c.lineWidth = 3; c.stroke(H); c.lineWidth = SW * 2; c.stroke(P);
     if (this.t !== null && this.t > .58 && this.t < 1) {   /* '팡' 퍼지는 얇은 고리 */
       q = seg(this.t, .58, 1); c.globalAlpha = .55 * (1 - q) * (1 - q); c.strokeStyle = CSSC[this.ca]; c.lineWidth = .7 * (1 - q) + .1; c.beginPath(); c.arc(32, 38, 21 + 17 * outCubic(q), Math.PI * 1.03, Math.PI * 1.97); c.stroke();
     }
@@ -355,7 +357,7 @@
     var same = live && (live.W > live.H) === wide;   /* 보던 화면과 방향이 같으면 우산 비율도 그대로 */
     return { W: W, H: H, k: k, w: lw, h: lh, base: same ? live.base / Math.min(live.W, live.H) * Math.min(lw, lh) : baseSize(lw, lh) };
   }
-  function snapCfg() { var c = copy(cfg); if (live) c.ph = Math.round(live.ph) % 7; return c; }
+  function snapCfg() { var c = copy(cfg); if (live) c.ph = Math.round(live.ph) % NC; return c; }
   function give(blob, name) { var a = d.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; d.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }
   function canvas(W, H) { var c = d.createElement('canvas'); c.width = W; c.height = H; return c; }
   function savePng() {
@@ -373,7 +375,7 @@
     function next() { if (i >= list.length) return null; var c = { codec: list[i++], width: o.W, height: o.H, bitrate: 12e6, framerate: FPS, avc: { format: 'avc' } }; return VideoEncoder.isConfigSupported(c).then(function (r) { return r.supported ? c : next(); }, next); }
     return Promise.resolve(next());
   }
-  /* 영상 만들기를 지원하지 않는 브라우저: 지금 비 색의 3초 반복 영상(색별 7개, 이름은 RAIN 과 같다) */
+  /* 영상 만들기를 지원하지 않는 브라우저: 지금 비 색의 3초 반복 영상(색별 1개, 이름은 RAIN 과 같다) */
   function basicVideo() { var a = d.createElement('a'), n = RAIN[live ? live.ca : 0]; a.href = './assets/ambient/usannote-rain-3s-' + n + '-1080x1920-60fps.mp4'; a.download = 'usannote-rain-3s-' + n + '.mp4'; d.body.appendChild(a); a.click(); a.remove(); toast(T('basic')); return lastSave = { kind: 'basic', color: n }; }
   function saveMp4() {
     if (busy) return Promise.resolve(null); busy = true;
@@ -412,7 +414,7 @@
   };
   function svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + IC[n] + '</svg>'; }
   function btn(id, ic, x) { return '<button type="button" class="amb-btn" id="' + id + '"' + (x || '') + '>' + svg(ic) + '</button>'; }
-  function chips(id, ks, pal) { return '<div class="amb-chips" id="' + id + '" role="group">' + ks.map(function (k) { return '<button type="button" class="amb-chip" data-k="' + k + '" aria-pressed="false">' + (pal ? '<i data-c="' + k + '"></i>' : '') + '<span data-t="' + k + '"></span></button>'; }).join('') + '</div>'; }
+  function chips(id, ks, pal) { return '<div class="amb-chips' + (pal ? ' amb-grid' : '') + '" id="' + id + '" role="group">' + ks.map(function (k) { return (k === 'cycle' ? '<hr class="amb-sep" aria-hidden="true">' : '') + '<button type="button" class="amb-chip" data-k="' + k + '" aria-pressed="false">' + (pal ? '<i data-c="' + k + '"></i>' : '') + '<span data-t="' + k + '"></span></button>'; }).join('') + '</div>'; }
   function range(id, k, a, b) { return '<label class="amb-row"><span class="amb-lbl" data-t="' + k + '"></span><input type="range" class="amb-rng" id="' + id + '" min="' + a + '" max="' + b + '" step="1"><output id="' + id + 'V"></output></label>'; }
   var ov = d.createElement('div'); ov.id = 'ambientOverlay'; ov.hidden = true; ov.tabIndex = -1; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
   ov.innerHTML = '<div class="amb-bg"></div><div class="amb-bg"></div><canvas class="amb-cv" id="ambientCv" aria-hidden="true"></canvas><i class="amb-gx" aria-hidden="true"></i><i class="amb-gy" aria-hidden="true"></i>' +
@@ -420,7 +422,7 @@
     '<div class="amb-foot"><p class="amb-mark">usannote.com</p><p class="amb-hint" data-t="hint"></p></div>' +
     '<div class="amb-top">' + btn('ambientCtlBtn', 'ctl', ' aria-expanded="false" aria-controls="ambientCtl"') + btn('ambReplay', 'replay') + btn('ambientClockBtn', 'clock', ' aria-pressed="true"') + btn('ambientLockBtn', 'save', ' aria-expanded="false" aria-controls="ambientDlMenu"') + btn('ambientClose', 'close') + '</div>' +
     '<div class="amb-dlmenu" id="ambientDlMenu" role="group" hidden><div class="amb-seg"><button type="button" class="amb-chip" id="ambTall" data-t="tall"></button><button type="button" class="amb-chip" id="ambWide" data-t="wide"></button></div><button type="button" class="amb-dlopt" id="ambientDlPng">' + svg('png') + '<span data-t="png"></span></button><button type="button" class="amb-dlopt" id="ambientDlVid">' + svg('mp4') + '<span data-t="mp4"></span></button><p data-t="noclk"></p></div>' +
-    '<div class="amb-ctl" id="ambientCtl" role="group" hidden>' + range('ambU', 'usz', 40, 200) + '<div class="amb-row amb-wrap"><span class="amb-lbl" data-t="bg"></span>' + chips('ambBg', ['navy'].concat(CATS), 1) + '</div><div class="amb-row amb-wrap"><span class="amb-lbl" data-t="rain"></span>' + chips('ambRain', RAIN.concat('cycle'), 1) + '</div>' +
+    '<div class="amb-ctl" id="ambientCtl" role="group" hidden>' + range('ambU', 'usz', 40, 200) + '<div class="amb-sec"><span class="amb-lbl" data-t="bg"></span>' + chips('ambBg', ['navy'].concat(CATS), 1) + '</div><div class="amb-sec"><span class="amb-lbl" data-t="rain"></span>' + chips('ambRain', ['gold'].concat(CATS, 'cycle'), 1) + '</div>' +
     range('ambD', 'amt', 0, 100) + range('ambK', 'thick', 0, 100) + range('ambV', 'spd', 0, 100) + '<div class="amb-row amb-wrap"><span class="amb-lbl" data-t="clk"></span>' + chips('ambSt', STY) + '</div>' + range('ambCs', 'csz', 70, 140) + '<div class="amb-end"><button type="button" class="amb-chip" id="ambCtlReset" data-t="reset"></button></div></div><div class="amb-toast" role="status" aria-live="polite" hidden></div>';
   d.body.appendChild(ov);
   function $(s) { return ov.querySelector(s); }
@@ -429,7 +431,7 @@
   var live = null, raf = 0, lastT = 0, dpr = 1, slow = false, meter = null, iv = 0, prevFocus = null, frozen = false, clkA = 1, toastTm = 0, stat = { n: 0, max: 0, long: 0 };
   function isOpen() { return !ov.hidden; }
 
-  function swatches() { each('[data-c]', function (e) { var k = e.getAttribute('data-c'); e.style.background = k === 'cycle' ? 'conic-gradient(' + CSSC.map(function (c, i) { return c + ' ' + (i / 7 * 100).toFixed(1) + '% ' + ((i + 1) / 7 * 100).toFixed(1) + '%'; }).join(',') + ')' : HEX[k] || HEX.navy; }); }
+  function swatches() { each('[data-c]', function (e) { var k = e.getAttribute('data-c'); e.style.background = k === 'cycle' ? 'conic-gradient(' + CSSC.map(function (c, i) { return c + ' ' + (i / NC * 100).toFixed(1) + '% ' + ((i + 1) / NC * 100).toFixed(1) + '%'; }).join(',') + ')' : HEX[k] || HEX.navy; }); }
   function toast(m, stay) { toastEl.textContent = m; toastEl.hidden = false; void toastEl.offsetWidth; toastEl.classList.add('on'); clearTimeout(toastTm); if (!stay) toastTm = setTimeout(function () { toastEl.classList.remove('on'); toastTm = setTimeout(function () { toastEl.hidden = true; }, 320); }, 3400); }
   function setBg() { var s = bgStops(cfg.bg), g = 'radial-gradient(circle farthest-corner at 50% 44%,' + s[0] + ' 0,' + s[1] + ' 54%,' + s[2] + ' 100%)', on = bgs[0].classList.contains('on') ? 0 : 1; if (bgs[on].getAttribute('data-g') === g) return; var n = bgs[1 - on]; n.style.background = g; n.setAttribute('data-g', g); n.classList.add('on'); bgs[on].classList.remove('on'); }
 
@@ -508,7 +510,7 @@
   }
 
   function sync(lang) {
-    lang = lang || root.getAttribute('data-lang') || 'ko'; li = Math.max(0, L5.indexOf(lang)); each('[data-t]', function (e) { e.textContent = T(e.getAttribute('data-t')); });
+    lang = lang || root.getAttribute('data-lang') || 'ko'; li = Math.max(0, L5.indexOf(lang)); ov.classList.toggle('amb-long', li === 1 || li === 2); each('[data-t]', function (e) { e.textContent = T(e.getAttribute('data-t')); });
     function lab(e, k) { if (e) { e.setAttribute('aria-label', T(k)); e.title = T(k); } }
     lab(d.getElementById('hdrAmb'), 'title'); lab(d.getElementById('ambientBtn'), 'title'); var t = d.getElementById('ambientBtnTxt'); if (t) t.textContent = T('btn');
     ov.setAttribute('aria-label', T('title')); lab($('#ambientCtlBtn'), 'ctl'); lab($('#ambReplay'), 'replay'); lab($('#ambientLockBtn'), 'save'); lab($('#ambientClose'), 'close'); ctl.setAttribute('aria-label', T('ctl')); menu.setAttribute('aria-label', T('save')); grab.setAttribute('aria-label', T('grab')); clk.title = T('cDrag');
@@ -606,7 +608,7 @@
     colors: function () { var o = {}; live.drops.forEach(function (p) { if (!(p.wait > 0)) o[HEX[RAIN[p.ci]]] = (o[HEX[RAIN[p.ci]]] || 0) + 1; }); return o; },
     stats: function (r) { var s = copy(stat); if (r) stat = { n: 0, max: 0, long: 0 }; return s; }, last: function () { return lastSave; }, savePng: savePng, saveMp4: saveMp4, wide: function (v) { wideOut = v; }, noSlow: function () { meter = null; },
     handFit: function () {   /* 1° 씩 돌려 바늘과 흰 우산 선이 겹치는 픽셀을 센다 */
-      var q = 20, c = canvas(64 * q, 64 * q), x = c.getContext('2d', { willReadFrequently: true }), U, a, i, d, w0 = 0; x.scale(q, q); x.lineJoin = x.lineCap = 'round'; x.lineWidth = 2.6; x.stroke(P_CAN); x.lineWidth = 3; x.stroke(P_KNOB); x.stroke(P_HAND); U = x.getImageData(0, 0, 64 * q, 64 * q).data;
+      var q = 20, c = canvas(64 * q, 64 * q), x = c.getContext('2d', { willReadFrequently: true }), U, a, i, d, w0 = 0; x.scale(q, q); x.lineJoin = x.lineCap = 'round'; x.lineWidth = SW * 2; x.stroke(P_TOP); x.lineWidth = 3; x.stroke(P_HAND); U = x.getImageData(0, 0, 64 * q, 64 * q).data;
       for (d = 0; d < 360; d++) { x.clearRect(0, 0, 64, 64); drawHands(x, 32, HAND.y, 1, d * Math.PI / 180, d * Math.PI / 180); a = x.getImageData(0, 0, 64 * q, 64 * q).data; for (i = 3; i < a.length; i += 4) if (a[i] > 20 && U[i] > 20) w0++; } return w0;
     },
     audit: function () {
