@@ -87,17 +87,18 @@ C([131.89, 43.12], [21, 21, 1, ['블라디보스토크', 'Vladivostok', 'ウラ�
 C([126.53, 33.50], [10, 16, 2, ['탐라', 'Tamna', '耽羅', '耽羅', '耽罗']], [17, 24, 2, ['제주', 'Jeju', '済州', '濟州', '济州']]);
 
 /* 입체 유적: at {장면:[나타남%, 사라짐%, 크게 보는 구간 시작%, 끝%]}. relic 은 assets/relics 의 유물, own 은 korea-cine.js 의 모형
+   유물은 지도를 가리지 않게 작게 둔다: 보통 때 14~36px, 크게 볼 때도 62px 이하
    h 휴대폰 기준 높이(px) · H 크게 볼 때 높이 · y 세운 해 · pin 이 있으면 이름표는 그 핀이 대신한다 */
 var M = [
-  { id: 'dolmen', relic: 'dolmen', ll: [126.44, 37.77], h: 40, H: 74, at: { 0: [70, 101, 74, 92] }, y: ['청동기 시대', 'Bronze Age', '青銅器時代', '青銅器時代', '青铜器时代'], n: ['강화 고인돌', 'Ganghwa Dolmen', '江華の支石墓', '江華支石墓', '江华支石墓'] },
-  { id: 'stele', relic: 'gwanggaeto_stele', ll: [126.19, 41.13], h: 66, H: 190, at: { 4: [10, 101, 15, 33] }, pin: 1, y: '414', n: ['광개토대왕릉비', 'Gwanggaeto Stele', '広開土王碑', '廣開土大王碑', '广开土大王碑'] },
-  { id: 'crown', relic: 'geumgwan_crown', ll: GJ, h: 48, H: 48, at: { 5: [36, 66] }, y: ['5세기', '5th c.', '5世紀', '5世紀', '5世纪'], n: ['금관총 금관', 'Geumgwanchong Crown', '金冠塚の金冠', '金冠塚金冠', '金冠冢金冠'] },
-  { id: 'cheomseongdae', relic: 'cheomseongdae', ll: GJ, h: 56, H: 56, at: { 8: [4, 101], 10: [72, 101] }, y: ['7세기', '7th c.', '7世紀', '7世紀', '7世纪'], n: ['첨성대', 'Cheomseongdae', '瞻星台', '瞻星臺', '瞻星台'] },
-  { id: 'bulguksa', relic: 'bulguksa_pagodas', ll: [129.33, 35.79], h: 62, H: 128, at: { 11: [35, 101, 40, 64] }, y: '751~', n: ['불국사 석가탑·다보탑', 'Bulguksa Pagodas', '仏国寺の釈迦塔・多宝塔', '佛國寺釋迦塔・多寶塔', '佛国寺释迦塔・多宝塔'] },
-  { id: 'tripitaka', relic: 'tripitaka_block', ll: [128.10, 35.80], h: 25, H: 42, at: { 16: [38, 101, 42, 64] }, y: '1251', n: ['팔만대장경', 'Tripitaka Koreana', '八萬大蔵経', '八萬大藏經', '八万大藏经'] },
-  { id: 'hwaseong', own: 'fortress', ll: [127.01, 37.28], h: 58, H: 122, at: { 20: [2, 17, 4, 14] }, y: '1796', n: ['수원 화성', 'Suwon Hwaseong', '水原華城', '水原華城', '水原华城'] },
-  { id: 'gyeongbokgung', own: 'palace', ll: SE, h: 62, H: 128, at: { 17: [4, 101, 7, 32], 20: [17, 34, 19, 31] }, y: { 17: '1395', 20: ['1868 중건', 'Rebuilt 1868', '1868 再建', '1868 重建', '1868 重建'] }, n: ['경복궁', 'Gyeongbokgung', '景福宮', '景福宮', '景福宫'] },
-  { id: 'dongnimmun', own: 'gate', ll: SE, h: 60, H: 132, at: { 21: [1, 101, 2, 18], 22: [3, 101, 5, 22], 24: [64, 101, 67, 84] }, y: '1897', n: ['독립문', 'Independence Gate', '独立門', '獨立門', '独立门'] }
+  { id: 'dolmen', relic: 'dolmen', ll: [126.44, 37.77], h: 24, H: 34, at: { 0: [70, 101, 74, 92] }, y: ['청동기 시대', 'Bronze Age', '青銅器時代', '青銅器時代', '青铜器时代'], n: ['강화 고인돌', 'Ganghwa Dolmen', '江華の支石墓', '江華支石墓', '江华支石墓'] },
+  { id: 'stele', relic: 'gwanggaeto_stele', ll: [126.19, 41.13], h: 36, H: 62, at: { 4: [10, 101, 15, 33] }, pin: 1, y: '414', n: ['광개토대왕릉비', 'Gwanggaeto Stele', '広開土王碑', '廣開土大王碑', '广开土大王碑'] },
+  { id: 'crown', relic: 'geumgwan_crown', ll: GJ, h: 26, H: 26, at: { 5: [36, 66] }, y: ['5세기', '5th c.', '5世紀', '5世紀', '5世纪'], n: ['금관총 금관', 'Geumgwanchong Crown', '金冠塚の金冠', '金冠塚金冠', '金冠冢金冠'] },
+  { id: 'cheomseongdae', relic: 'cheomseongdae', ll: GJ, h: 30, H: 30, at: { 8: [4, 101], 10: [72, 101] }, y: ['7세기', '7th c.', '7世紀', '7世紀', '7世纪'], n: ['첨성대', 'Cheomseongdae', '瞻星台', '瞻星臺', '瞻星台'] },
+  { id: 'bulguksa', relic: 'bulguksa_pagodas', ll: [129.33, 35.79], h: 30, H: 44, at: { 11: [35, 101, 40, 64] }, y: '751~', n: ['불국사 석가탑·다보탑', 'Bulguksa Pagodas', '仏国寺の釈迦塔・多宝塔', '佛國寺釋迦塔・多寶塔', '佛国寺释迦塔・多宝塔'] },
+  { id: 'tripitaka', relic: 'tripitaka_block', ll: [128.10, 35.80], h: 14, H: 18, at: { 16: [38, 101, 42, 64] }, y: '1251', n: ['팔만대장경', 'Tripitaka Koreana', '八萬大蔵経', '八萬大藏經', '八万大藏经'] },
+  { id: 'hwaseong', own: 'fortress', ll: [127.01, 37.28], h: 28, H: 38, at: { 20: [2, 17, 4, 14] }, y: '1796', n: ['수원 화성', 'Suwon Hwaseong', '水原華城', '水原華城', '水原华城'] },
+  { id: 'gyeongbokgung', own: 'palace', ll: SE, h: 28, H: 38, at: { 17: [4, 101, 7, 32], 20: [17, 34, 19, 31] }, y: { 17: '1395', 20: ['1868 중건', 'Rebuilt 1868', '1868 再建', '1868 重建', '1868 重建'] }, n: ['경복궁', 'Gyeongbokgung', '景福宮', '景福宮', '景福宫'] },
+  { id: 'dongnimmun', own: 'gate', ll: SE, h: 30, H: 42, at: { 21: [1, 101, 2, 18], 22: [3, 101, 5, 22], 24: [64, 101, 67, 84] }, y: '1897', n: ['독립문', 'Independence Gate', '独立門', '獨立門', '独立门'] }
 ];
 function lang() { return Math.max(0, ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'].indexOf(document.documentElement.getAttribute('lang') || 'ko')); }
 function txt(v) { return typeof v === 'string' ? v : v[lang()]; }
