@@ -798,11 +798,8 @@ body.dock-hidden .ux-pop, body.collapsed .ux-pop{ right:auto; left:0; }
 }
 @keyframes uxPinPulse{ 0%{ transform:scale(.68); opacity:.8 } 72%{ transform:scale(1.56); opacity:0 } 100%{ transform:scale(1.56); opacity:0 } }
 
-/* ── ② 하단 푸터: ☂️·⚠️ OS 이모지 → bv6 미니 우산(골드 림) + 단색 라인 경고 아이콘 ── */
-footer.foot .ux-foot-mark{ display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; margin:0 2px 0 1px;
-  border-radius:4.5px; overflow:hidden; border:1px solid #D9A726; background:#0E1E36; box-shadow:0 0 8px rgba(244,201,93,.18);
-  flex:0 0 auto; vertical-align:-3.5px; }
-footer.foot .ux-foot-mark img{ display:block; width:100%; height:100%; }
+/* ── ② 하단 푸터: 투명 라이브 우산(assets/usannote-logo-live.js, 테두리·배경 없음) + 단색 라인 경고 아이콘 ── */
+footer.foot .ux-foot-mark{ --usan-line:currentColor; display:inline-block; width:30px; height:26px; margin:0 1px; flex:0 0 auto; vertical-align:middle; }
 .ux-footline .ux-report-inline{ gap:5px; }
 .ux-footline .ux-report-inline svg, .ux-report svg{ display:block; flex:0 0 auto; width:14px; height:14px; fill:none; stroke:currentColor;
   stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
@@ -3919,7 +3916,7 @@ var HTML=String.raw`<div class="app">
 <article class="card" id="card" aria-live="polite"></article>
 </aside>
 </main>
-<footer class="foot" aria-label="우산노트"><span class="ux-foot-mark" aria-hidden="true"><img src="{{ICON}}" alt="" width="17" height="17"></span> <span id="footLbl">우산노트</span> · <a href="https://usannote.com">usannote.com</a>{{CREDITFOOT}}</footer>
+<footer class="foot" aria-label="우산노트"><span class="ux-foot-mark" aria-hidden="true" data-usan-logo-live='{"bare":true}'></span> <span id="footLbl">우산노트</span> · <a href="https://usannote.com">usannote.com</a>{{CREDITFOOT}}</footer>
 </div>
 <div class="speechbar" id="speechBar" aria-live="polite" aria-hidden="true"></div>
 <div class="widebar" id="wideBar" role="group" aria-label="가로 보기 재생·배속">
@@ -12417,7 +12414,7 @@ function computeObstacles(){
   add(document.getElementById('timelinePanel'), 3);
   add(document.getElementById('vocPanel'), 4);
   add(document.getElementById('zoomGauge'), 3);
-  ['.usn-cap','.usn-chips','.usn-quad','.usn-wm','.usn-tfold'].forEach(function(s){ add(document.querySelector('#usnRoot '+s), 4); });   /* 공용 셸: 캡슐·카메라 단추·2×2·서명과 경계 자료 출처·상단 접기 */
+  ['.usn-cap','.usn-chips','.usn-quad','.usn-src','.usn-wm','.usn-tfold'].forEach(function(s){ add(document.querySelector('#usnRoot '+s), 4); });   /* 공용 셸: 캡슐·카메라 단추·2×2·서명과 경계 자료 출처·상단 접기 */
   state.obstacles=arr;
 }
 function buildOverlay(i){
@@ -13560,15 +13557,15 @@ function mvObstacles(){
   if(root.classList.contains('ux-land')){ state.obstacles=[{x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70}]; return; }
   add('#sgStage.on-map',4);
   add('#stagePick',4); add('.top',2,true); add('#mvTabs',5); add('#mapCtrl',5); add('#usnRoot .usn-quad',5); add('#mvAuto',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('.stage-col .wm-src',2); add('#globeStatus.on',2);
-  add('#usnRoot .usn-cap',4); add('#usnRoot .usn-chips',4); add('#usnRoot .usn-wm',4); add('#usnRoot .usn-tfold',3); add('#speechBar.on',3);   /* 지명이 상단 캡슐·서명과 경계 자료 출처·접기 단추, 명대사에 깔리지 않게 */
+  add('#usnRoot .usn-cap',4); add('#usnRoot .usn-chips',4); add('#usnRoot .usn-src',4); add('#usnRoot .usn-wm',4); add('#usnRoot .usn-tfold',3); add('#speechBar.on',3);   /* 지명이 상단 캡슐·서명과 경계 자료 출처·접기 단추, 명대사에 깔리지 않게 */
   add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3);
   if(fs){ add('#gvFooter',4); add('#dock',2); }
   state.obstacles=arr;
 }
 /* 상단·하단을 접거나 단추가 숨었다 나오면 이름표가 피할 자리도 바뀐다. 자리가 달라진 때만 다시 놓는다. 감상·탐험은 아래 obsCheck 가 맡는다 */
-var obsSig=''; setInterval(function(){ if(document.hidden||state.mode!=='3d'||mv()&&EP.globe.camera!=='region') return; var g=['#gvCap','#legend','#sgStage','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-wm','#usnRoot .usn-tfold'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden') return '0'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(n){ return Math.round(n/3); }).join(); }).join('|'); if(g===obsSig) return; obsSig=g; try{ if(mv()){ mvObstacles(); mvReplace=true; } else computeObstacles(); }catch(e){ return; } state.overlayDirty=true; state.dirty=true; },250);
+var obsSig=''; setInterval(function(){ if(document.hidden||state.mode!=='3d'||mv()&&EP.globe.camera!=='region') return; var g=['#gvCap','#legend','#sgStage','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-src','#usnRoot .usn-wm','#usnRoot .usn-tfold'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden') return '0'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(n){ return Math.round(n/3); }).join(); }).join('|'); if(g===obsSig) return; obsSig=g; try{ if(mv()){ mvObstacles(); mvReplace=true; } else computeObstacles(); }catch(e){ return; } state.overlayDirty=true; state.dirty=true; },250);
 /* 자막 줄 수, 숨는 단추, 서명처럼 지도 위 물건이 움직이면 이름표 자리를 다시 고른다. 좁은 지역 무대(camera "region")는 아래에 자기 것이 있다 */
-function obsCheck(){ if(document.hidden||state.mode!=='3d'||!mv()||EP.globe.camera==='region') return; var g=['#gvCap','#gvCapMain','#dock','#legend','#stagePick','#speechBar.on','#timelinePanel','#vocPanel','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-wm','#usnRoot .usn-tfold','#sgStage'].map(function(d){ var e=document.querySelector(d), o=e&&getComputedStyle(e); if(!e||o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '-'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(v){ return Math.round(v/3); }).join(); }).join('|');
+function obsCheck(){ if(document.hidden||state.mode!=='3d'||!mv()||EP.globe.camera==='region') return; var g=['#gvCap','#gvCapMain','#dock','#legend','#stagePick','#speechBar.on','#timelinePanel','#vocPanel','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-src','#usnRoot .usn-wm','#usnRoot .usn-tfold','#sgStage'].map(function(d){ var e=document.querySelector(d), o=e&&getComputedStyle(e); if(!e||o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '-'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(v){ return Math.round(v/3); }).join(); }).join('|');
   if(g===state.obS) return; state.obS=g; mvObstacles(); mvReplace=true; try{ mvUpdateOverlay(); }catch(e){} mvReplace=true; state.overlayDirty=true; state.dirty=true; }
 setInterval(function(){ obsCheck(); if(!state.capMO){ var m=document.getElementById('gvCapMain'); if(m){ state.capMO=new MutationObserver(obsCheck); state.capMO.observe(m,{childList:true,characterData:true,subtree:true}); } } },150);
 function mvLayoutOverlay(){
@@ -14532,7 +14529,7 @@ mvClasses=function(){
     mvText(it);
   });
 };
-setInterval(function(){ if(document.hidden||state.mode!=='3d') return; var g=spkOn()+['#gvCap','#legend','#dock','#goldChip','#tgPill','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-wm'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '|0'; var q=e.getBoundingClientRect(); return '|'+Math.round(q.left/3)+','+Math.round(q.top/3)+','+Math.round(q.width/3)+','+Math.round(q.height/3); }).join(''); if(g===state.spkS) return; state.spkS=g; mvObstacles(); mvReplace=true; try{ mvUpdateOverlay(); }catch(e){} mvReplace=true; state.dirty=true; },120);
+setInterval(function(){ if(document.hidden||state.mode!=='3d') return; var g=spkOn()+['#gvCap','#legend','#dock','#goldChip','#tgPill','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-src','#usnRoot .usn-wm'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '|0'; var q=e.getBoundingClientRect(); return '|'+Math.round(q.left/3)+','+Math.round(q.top/3)+','+Math.round(q.width/3)+','+Math.round(q.height/3); }).join(''); if(g===state.spkS) return; state.spkS=g; mvObstacles(); mvReplace=true; try{ mvUpdateOverlay(); }catch(e){} mvReplace=true; state.dirty=true; },120);
 spkOn=function(){ var e=document.getElementById('speechBar'); if(!e||!e.firstChild) return 0; var c=getComputedStyle(e); return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.04?Math.round(e.getBoundingClientRect().top)+1e4:0; };
 mvObstacles=function(){
   var mb=mapbox.getBoundingClientRect(), arr=[], sy=window.pageYOffset||0, fs=root.classList.contains('ux-fs'), land=root.classList.contains('ux-land');
@@ -14548,7 +14545,7 @@ mvObstacles=function(){
   if(land) arr.push({x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70});
   add('.top',2,true); add('#mapCtrl',5); add('#usnRoot .usn-quad',5); add('#mvAuto',5); add('#gvCap',9); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
   if(spkOn()) add('#speechBar',3);
-  add('#usnRoot .usn-cap',3); add('#usnRoot .usn-chips',3); add('#usnRoot .usn-wm',4); add('#usnRoot .usn-tfold',3);   /* 공용 셸의 상단 캡슐·카메라 단추·서명 */
+  add('#usnRoot .usn-cap',3); add('#usnRoot .usn-chips',3); add('#usnRoot .usn-src',4); add('#usnRoot .usn-wm',4); add('#usnRoot .usn-tfold',3);   /* 공용 셸의 상단 캡슐·카메라 단추·서명 */
   add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3); add('#sgStage.on-map',3); add('#mapbox > .hyb-rs',2);
   if(fs&&!land&&!root.classList.contains('cap-off')) arr.push({x:0,y:state.H-74,w:state.W,h:74});   /* 하단 바가 사라지면 자막이 이 자리로 내려온다. 옮겨 오는 순간에도 이름표가 없게 늘 비워 둔다 */
   if(fs){ add('#gvFooter',4); add('#dock',2); add('#fsWm',2); add('#tgPill',3); } else if(!mv2()) add('#tgPill',3);
@@ -18222,13 +18219,13 @@ setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
 
 /* ───────────────────────────── ⑧ 2026-12-28 8편 지도 마감 묶음 (?v=1228b) ───────────────────────────── */
 
-/* ⑧-1 하단 푸터: ☂️ → bv6 미니 우산(골드 림), ⚠️ → 단색 라인 경고 아이콘 */
+/* ⑧-1 하단 푸터: 옛 이모지 → 투명 라이브 우산(assets/usannote-logo-live.js), ⚠️ → 단색 라인 경고 아이콘 */
 function uxFooterBrand(){
   var REP_SVG = '<svg class="ux-ico-rep" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6a2.1 2.1 0 0 1-2.1 2.1H7.4L3.5 20.6V5.2a2.1 2.1 0 0 1 2.1-2.1h12.8a2.1 2.1 0 0 1 2.1 2.1z"/><path d="M12 7v4.6"/><circle class="ux-rep-dot" cx="12" cy="15.05" r="1.05"/></svg>';
   function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function footMark(){
     var m = doc.createElement('span'); m.className = 'ux-foot-mark'; m.setAttribute('aria-hidden', 'true');
-    m.innerHTML = '<img src="'+A('../icons/icon-bv6.svg')+'" alt="" width="17" height="17">';
+    m.setAttribute('data-usan-logo-live', '{"bare":true}'); if (window.UsanLogoLive) setTimeout(window.UsanLogoLive.scan, 0);
     return m;
   }
   function fixFoot(){

@@ -348,7 +348,7 @@ var P=get(K.desc,{});if(!P||typeof P!=='object'||Array.isArray(P))P={};
 if(['open','fold','pocket'].indexOf(P.m)<0)P.m='open';if(P.side!=='l')P.side='r';if(!P.at||typeof P.at!=='object')P.at={};
 function kind(){return innerWidth>=1000&&innerHeight>520?'d':innerWidth>innerHeight?'l':'s'}
 function spotOf(){var a=P.at[kind()];return Array.isArray(a)&&a[0]>=0&&a[0]<=1&&a[1]>=0&&a[1]<=1?a:null}
-function floorY(){return R.classList.contains('mhud-cc')?D.body.getBoundingClientRect().bottom:innerHeight}
+function floorY(){return R.classList.contains('mhud-cc')||R.classList.contains('usn-foot')&&!R.classList.contains('ux-land')?D.body.getBoundingClientRect().bottom:innerHeight}
 function setMode(m,side){P.m=m;if(side)P.side=side;put(K.desc,P);mode();place();if(m==='pocket')tabB.focus({preventScroll:true})}
 function mode(){
  var x=!!cur,k=P.m==='pocket';chip.hidden=!x||k;tabB.hidden=!x||!k;
