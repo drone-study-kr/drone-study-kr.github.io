@@ -1,5 +1,6 @@
-/* 한국사 유물 3D 연결 v1 (2026-12-31)
+/* 한국사 유물 3D 연결 v1.1 (2026-12-31)
    쓰는 법: <script src="assets/relics/relic-link.js" defer></script> 한 줄.
+   우산스펙 한능검(usanspec/cert/history)은 같은 주소 안이라 <script src="/assets/relics/relic-link.js" defer></script> 한 줄. 파일은 이 폴더 한 곳에만 둔다.
    · UsanRelics.show('geobukseon')            유물 띄우기 (자리·자동 닫힘은 relic-viewer.js 규칙을 따른다)
    · UsanRelics.show('jikji', { hold: true })  닫을 때까지 유지
    · UsanRelics.hide() / UsanRelics.ids
@@ -19,6 +20,11 @@
   var SCENES = {
     0: ['bipa_dagger', 'misongri_pottery', 'dolmen', 'slender_dagger'], 4: ['gwanggaeto_stele'], 5: ['jinmyosu', 'geumgwan_crown'], 7: ['cheomseongdae'], 8: ['baekje_incense_burner'],
     11: ['bulguksa_pagodas', 'seongdeok_bell'], 15: ['celadon_maebyeong'], 16: ['tripitaka_block', 'jikji'], 17: ['hunminjeongeum', 'cheugugi', 'angbuilgu'], 18: ['geobukseon'], 20: ['daedongyeojido']
+  };
+  /* 우산스펙 한능검 3D 19시대(0부터, #p-line 의 data-e) → 그 시대의 유물. 20종이 모두 한 번 이상 나온다 */
+  var ERAS = {
+    0: ['comb_pottery', 'bipa_dagger', 'dolmen'], 1: ['bipa_dagger', 'misongri_pottery', 'dolmen', 'slender_dagger'], 4: ['gwanggaeto_stele'], 5: ['geumgwan_crown', 'jinmyosu', 'baekje_incense_burner'],
+    6: ['cheomseongdae'], 7: ['bulguksa_pagodas', 'seongdeok_bell'], 10: ['celadon_maebyeong', 'tripitaka_block'], 11: ['jikji'], 12: ['hunminjeongeum', 'cheugugi', 'angbuilgu'], 13: ['geobukseon'], 14: ['daedongyeojido']
   };
   /* 3D 명작관: 지금 보고 있는 항목 이름 → 유물 */
   var MUSEUM = {
@@ -45,14 +51,16 @@
 
   if (/[?&]clean=1/.test(location.search)) return;
   var page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
-  var isMap = page === 'history-map', M = MUSEUM[page];
-  if (!isMap && !M) return;
+  var isMap = page === 'history-map', isExam = /\/cert\/history\/(index\.html)?$/.test(location.pathname), M = MUSEUM[page];
+  if (!isMap && !isExam && !M) return;
+  var BOX = isMap ? '#card' : isExam ? '#p-line' : '#mu-more';
 
   function css() {
     var s = D.createElement('style');
     s.textContent = '.usan-relic{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:14px 0 4px!important;padding:12px 0 0!important;border-top:1px solid rgba(217,180,92,.28)!important;font:600 13px/1.4 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;color:#b7c3da}' +
       '.usan-relic>span{width:100%}.usan-relic :is(button,a){all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgba(217,180,92,.5);border-radius:8px;color:#f0d48f;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}' +
       '.usan-relic a{border-color:transparent;color:#b7c3da;text-decoration:underline;text-underline-offset:3px;padding:0 6px}.usan-relic :is(button,a):focus-visible{outline:2px solid #f4c95d;outline-offset:2px}.usan-relic button[aria-busy=true]{opacity:.55}' +
+      '.evs+.usan-relic{border-top:0!important;padding-top:0!important}' +
       '@media(hover:hover){.usan-relic button:hover{background:rgba(217,180,92,.14)}}@media print{.usan-relic{display:none!important}}';
     D.head.appendChild(s);
   }
@@ -61,6 +69,7 @@
     if (isMap) {
       try { return SCENES[window.HIST_STAGE.state().scene] || []; } catch (e) { return []; }
     }
+    if (isExam) return ERAS[D.querySelector(BOX).dataset.e] || [];
     var e = D.querySelector(M.at), t = e ? e.textContent : '';
     for (var i = 0; i < M.has.length; i++) if (t.indexOf(M.has[i][0]) >= 0) return M.has[i][1];
     return [];
@@ -83,16 +92,19 @@
     return d;
   }
   function paint() {
-    var box = D.querySelector(isMap ? '#card' : '#mu-more'); if (!box) return;
+    var box = D.querySelector(BOX); if (!box) return;
     var ids = box.childElementCount ? now() : [], old = box.querySelector('.usan-relic'), k = ids.join();
-    if (old && old.dataset.k === k && old === box.lastElementChild) return;
+    /* 한능검은 사건 목록 바로 아래(이전·다음 단추 위), 나머지는 카드 맨 끝 */
+    var evs = isExam ? box.querySelector('.evs') : null;
+    if (old && old.dataset.k === k && (evs ? old.previousElementSibling === evs : old === box.lastElementChild)) return;
     if (old) old.remove();
-    if (ids.length) box.appendChild(row(ids));
+    if (!ids.length) return;
+    if (evs) evs.after(row(ids)); else box.appendChild(row(ids));
   }
   var q = 0;
   function soon() { if (!q) q = requestAnimationFrame(function () { q = 0; paint(); }); }
   (function start(n) {
-    var box = D.querySelector(isMap ? '#card' : '#mu-more');
+    var box = D.querySelector(BOX);
     if (!box) { if (n < 600) setTimeout(function () { start(n + 1); }, 100); return; }
     css(); soon();
     new MutationObserver(soon).observe(box, { childList: true, subtree: !isMap, characterData: !isMap });
