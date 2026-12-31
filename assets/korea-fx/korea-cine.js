@@ -209,7 +209,7 @@ function flood(c, c2, p, t) {
 }
 
 /* ═ 한산도 학익진 ═  배의 크기와 간격은 보기 쉽게 키운 모식도다 */
-var FLT = null, HN = { a: 30.5, b: 49.5 };
+var FLT = null, HN = { a: 30.5, b: 51 };
 function fleet() {
   if (FLT) return FLT; FLT = { g: null, L: [] };
   ships().then(function (S) {
@@ -222,8 +222,8 @@ function fleet() {
 }
 function hansan(p, W, H, cu, co, t) {
   if (p < HN.a - 6 || p > HN.b) return false; var F = fleet(); if (!F.g) return false; if (p < HN.a) { F.g.visible = false; return false; }
-  var s = proj([128.5, 34.70]); if (!s.f) { F.g.visible = false; return false; }
-  var A = ss(HN.a, HN.a + 1.6, p) * (1 - ss(HN.b - 1.8, HN.b, p)), cl = 1 - ss(35.2, 37.4, p), wing = ss(37.4, 42, p), R = Math.min(W * .40, H * .44, 230), cx = clamp(s.x, W * .45, W * .5), cy = clamp(s.y + R * .18, H * .38, H * .56), g = F.g;
+  var SC = [128.40, 34.16], s = proj(SC), s1 = proj([SC[0], SC[1] - .2]), ppd = Math.hypot(s1.x - s.x, s1.y - s.y) * 5; if (!s.f) { F.g.visible = false; return false; }
+  var A = ss(HN.a, HN.a + 1.6, p) * (1 - ss(HN.b - 1.8, HN.b, p)), cl = 1 - ss(35.2, 37.4, p), wing = ss(37.4, 42, p), /* 거제도와 대마도 사이 트인 바다(반지름 약 0.5°)를 벗어나지 않는 크기 */ R = Math.min(W * .40, ppd * .47, 230), cx = s.x, cy = s.y, g = F.g;
   g.visible = true; place(g, cx, cy, W, H, .9); g.rotation.set(.62, 0, 0); var ax = .98 - .25 * ss(37, 49, p), sn = Math.sin(ax), cs = Math.cos(ax), k = R / U;   /* 공격 방향: 오른쪽 위 */
   var fire = [], hit = [];
   function screen(x, z, y) { var sy = Math.sin(.62), cy2 = Math.cos(.62); return [cx + x * R, cy - (y || 0) * R * cy2 + z * R * sy]; }
@@ -231,10 +231,10 @@ function hansan(p, W, H, cu, co, t) {
     var X, Z, yaw = ax, L = .3, sink = 0, vis = A, y = 0;
     if (o.side === 0) { var u = o.u, f = mix(-.42 + o.f * -.16, -.40 + Math.pow(Math.abs(u), 1.7) * .92 + (o.f ? -.1 - o.f * .2 : 0), wing), adv = mix(-.32, 0, ss(35.5, 41, p)); f += adv; X = f * sn + u * cs * .92; Z = -f * cs + u * sn * .92; yaw = ax - wing * u * 1.05; L = o.k === 'turtle' ? .26 : .215;
       if (o.hero) { L = mix(L, .98, cl); X = mix(X, -.06, cl); Z = mix(Z, .2, cl); yaw = mix(yaw, 1.98 + Math.sin(t * .5) * .1, cl); } else vis *= 1 - cl; }
-    else { var q = mix(1.5, .34, ss(33, 42, p)) + o.r * .2; X = q * sn + o.c * .2 * cs; Z = -q * cs + o.c * .2 * sn; yaw = ax + PI + (hash(o.i, 4) - .5) * .35; L = o.k === 'atake' ? .26 : .2; vis *= 1 - cl; sink = clamp((p - o.sink) / 5, 0, 1); }
+    else { var q = mix(.86, .34, ss(35, 42, p)) + o.r * .2; X = q * sn + o.c * .2 * cs; Z = -q * cs + o.c * .2 * sn; yaw = ax + PI + (hash(o.i, 4) - .5) * .35; L = o.k === 'atake' ? .26 : .2; vis *= 1 - cl; sink = clamp((p - o.sink) / 5, 0, 1); }
     if (vis < .01) { o.m.visible = false; return; } o.m.visible = true; var w = Math.sin(t * 1.7 + o.i * 1.9); y = w * .008 - sink * .2 * L / .3 * .5;
     o.m.position.set(X * k, y * k, Z * k); o.m.scale.setScalar(L * k * mix(.6, 1, vis)); o.m.rotation.set(w * .03 + sink * .5, -yaw, Math.sin(t * 1.3 + o.i) * .04 + sink * .45, 'YXZ');
-    var P = screen(X, Z), wd = L * R * .62; o.x = P[0]; o.y = P[1]; o.sinkK = sink;
+    var P = screen(X, Z), wd = L * R * .62; o.x = P[0]; o.y = P[1]; o.sinkK = sink; o.wd = vis > .3 ? wd : 0;
     /* 물결 */ cu.save(); cu.globalAlpha = vis * (1 - sink); cu.translate(P[0], P[1]); cu.scale(1, .6); cu.rotate(yaw - PI / 2); cu.fillStyle = 'rgba(3,12,22,.4)'; cu.beginPath(); cu.ellipse(0, 0, wd * .86, wd * .34, 0, 0, 7); cu.fill(); cu.strokeStyle = 'rgba(224,244,250,.55)'; cu.lineWidth = Math.max(1, wd * .035); [-1, 1].forEach(function (d) { cu.beginPath(); cu.moveTo(wd * .82, 0); cu.quadraticCurveTo(wd * .2, d * wd * .36, -wd * 1.35, d * wd * (.5 + .05 * Math.sin(t * 3 + o.i))); cu.stroke(); }); cu.restore();
     if (vis > .5 && sink < .6 && P[0] > -20 && P[0] < W + 20) BOX.mons.push({ id: 'ship', x: P[0] - wd * .75, y: P[1] - L * R * .62, w: wd * 1.5, h: L * R * .98 });
     if (o.side === 0 && p > 39.5 && p < 48.6) fire.push(o); if (o.side && sink < .5) hit.push(o);
@@ -274,5 +274,5 @@ function tick(i, pct, live) {
 }
 /* 다음 장면에 쓸 모형을 미리 짓는다 */
 function warm(i) { if (dead) return; PL.mons(i).forEach(function (m) { model(m).catch(function () {}); }); if (i === 18) ships().catch(function () {}); }
-window.HIST_CINE = { tick: tick, clear: clear, warm: warm, covers: function (k) { return cov === k; }, state: function () { return { gl: !!V, dead: dead, scene: sceneNow, cover: cov, boxes: BOX.mons.length, mons: Object.keys(HOLD).map(function (k) { return k + ':' + (HOLD[k].q ? (HOLD[k].q.g.visible ? 'on' : 'off') : HOLD[k].bad ? 'bad' : 'wait'); }), fleet: !!(FLT && FLT.g) }; }, _v: function () { return { V: V, T: T, ships: ships, stage: stage }; } };
+window.HIST_CINE = { tick: tick, clear: clear, warm: warm, covers: function (k) { return cov === k || (k === 'hansan' && !dead && !!(FLT && FLT.g)); }, state: function () { return { gl: !!V, dead: dead, scene: sceneNow, cover: cov, boxes: BOX.mons.length, mons: Object.keys(HOLD).map(function (k) { return k + ':' + (HOLD[k].q ? (HOLD[k].q.g.visible ? 'on' : 'off') : HOLD[k].bad ? 'bad' : 'wait'); }), fleet: !!(FLT && FLT.g), ships: cov === 'hansan' && FLT ? FLT.L.filter(function (o) { return o.wd; }).map(function (o) { return [o.x, o.y, o.wd]; }) : [] }; }, _v: function () { return { V: V, T: T, ships: ships, stage: stage }; } };
 })();
