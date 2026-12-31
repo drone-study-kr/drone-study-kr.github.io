@@ -2693,7 +2693,7 @@ html.mv2.mv-explore body #sgBar, html.mv2.mv-explore body #sgMsg{ display:none !
 html.ux-fs.gv2.mv2.mv-watch.ux-idle:not(.ux-keep) body #legend{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease; }
 </style>
 
-<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=7">
+<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=8">
 </head>
 <body>
 <div id="usBoot" role="status">
@@ -3093,10 +3093,10 @@ if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
 
 <div id="fsWm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="expFsWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="expFsWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#expFsWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#expFsWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>
 
-<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=22"></script>
+<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=23"></script>
 <script src="assets/fx-modules/discovery-1453-regions.js?v=1.0"></script>
 <script src="assets/siege-1453/siege-geo.js?v=1.1"></script>
-<script src="assets/siege-1453/siege-core.js?v=1231s"></script>
+<script src="assets/siege-1453/siege-core.js?v=1232s"></script>
 <script>
 (function(){
 'use strict';
@@ -7854,7 +7854,7 @@ window.__EXP_GEO__={"land":"wBz1xB3tpjtpfbl2lS1G1i47t8dH10n9x13d85an2rj9hp2fbh5l
    풀 연출(3D)이 끝나면 밑에 깔린 2D 지도가 드러났다. WebGL 이 없는 기기는 지구본 엔진이 스스로 2D 로 연다 */
 (function(){ try { var c = document.documentElement.classList; if (!c.contains('mv-explore')) localStorage.setItem('usannote_exploration_view_mode_v1', '3d'); } catch (e) {} })();
 </script>
-<script id="exploration-globe-js" src="assets/discovery-3d-embed/globe.js?v=2.6"></script>
+<script id="exploration-globe-js" src="assets/discovery-3d-embed/globe.js?v=2.7"></script>
 <script id="globe-study-stage-js">
 /* 2026-12-30 학습 모드(클래식 화면)의 지구본에는 '지금 단계' 표시가 없다. 순차 공개가 단계를 넘기면 핀 이름이 '1undefined' 로 깨지고 깜빡여서 막는다 */
 (function(){
@@ -9667,7 +9667,7 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 /* 2026-12-30 — ?preview=60 일 때만 60초 미리보기 디렉터를 불러온다. 일반 방문에는 요청 0. */
 (function(){ if(!/[?&]preview=60(?:&|$)/.test(location.search)) return; var sc=document.createElement('script'); sc.src='assets/exploration-preview60.js?v=1231a'; document.body.appendChild(sc); })();
 </script>
-<script src="assets/map-fix/map-fix.js?v=7" defer></script>
+<script src="assets/map-fix/map-fix.js?v=8" defer></script>
 <script src="assets/page-i18n.js?v=1.1"></script>
 <script src="assets/battle-ambience/battle-ambience.js?v=1.0" defer></script>
 <script src="assets/battle-ambience/ambience-ui.js?v=1.1" defer></script>

@@ -11,6 +11,34 @@ var PRESETS={
   high:  {q:2,fps:60,dpr:2.0, tex:'4k',rel:8192,msaa:4,cloud:1,  lod:1,aniso:8, name:{ko:'고화질',en:'High',ja:'高画質','zh-tw':'高畫質','zh-cn':'高清'}},
   ultra: {q:3,fps:60,dpr:3.0, tex:'4k',rel:8192,msaa:4,cloud:1,  lod:1,aniso:16,name:{ko:'울트라',en:'Ultra',ja:'ウルトラ','zh-tw':'極致','zh-cn':'极致'}}};
 
+/* ============================================================
+   DARK ATLAS (2026-12-31) · 지도 9편 공용 색조. 바다·대륙·해안선·영토의 색은 여기 한 곳에서만 바꾼다
+   기준 = 대항해시대 지도. 값은 톤 곡선(ACES×1.55) 앞의 선형값, 괄호는 화면에 보이는 sRGB
+   ============================================================ */
+var ATLAS={
+  sea:['.0085,.0198,.0335',   /* 해안 (#11273b) */
+       '.0070,.0163,.0292',   /* 대륙붕 (#0d2136) */
+       '.0060,.0134,.0250',   /* 사면 (#0b1b30) */
+       '.0051,.0108,.0202',   /* 심해 (#091628) */
+       '.0042,.0081,.0153'],  /* 해구 (#07101f) */
+  land:'.0186,.0175,.0153',   /* 대륙 (#25231f), 음영까지 더해 #1f1e1a ~ #2a2822 */
+  peak:'.0330,.0310,.0262',   /* 높은 산 */
+  relief:'.50',               /* 산맥 음영의 세기. 1 = 원래 지형 */
+  cloud:.45,                  /* 옅은 구름 */
+  rim:.55,                    /* 지구 가장자리 푸른 빛 */
+  coast:[.80,.76,.64,.46],    /* 해안선 1px 림라이트 (표시 sRGB + 알파) */
+  fill:.70,                   /* 영토 면의 불투명도 배율 */
+  edge:1.22                   /* 영토 외곽선 굵기 배율 */
+};
+/* 영토 면: 편마다 다르던 밝기를 하나로 맞추고 반투명하게 깐다 */
+function terr(src){
+  function rp(re,b){ if(!re.test(src)){ if(window.console) console.warn('[atlas] territory shader text moved: '+re); return; } src=src.replace(re,b); }
+  rp(/clamp\(rl\.x,\.36,1\.95\)\*mix\([\d.]+,[\d.]+,smoothstep\(-\.16,\.62,dot\(P,uS\)\)\)/,'mix(1.,clamp(rl.x,.36,1.95),.62)*mix(.34,.68,smoothstep(-.16,.62,dot(P,uS)))');
+  rp(/o=vec4\(\(k\*uLit\+gw\)\*al,al\);/,'al*='+ATLAS.fill.toFixed(2)+';o=vec4((k*uLit+gw)*al,al);');
+  return src; }
+/* 영토 외곽선: 같은 색상을 밝게, 거의 불투명하게 */
+function edge(l){ return [l[0]*.90+.10,l[1]*.90+.10,l[2]*.90+.10,Math.min(1,l[3]*1.10)]; }
+
 /* texture lookup that does not break at the antimeridian */
 var TG='vec4 tg(sampler2D s,vec2 u){vec2 a=dFdx(u),b=dFdy(u);a.x-=round(a.x);b.x-=round(b.x);return textureGrad(s,u,a,b);}\n';
 
@@ -46,9 +74,9 @@ sky:[VQ,HEAD+CAMU+NOISE+RAY+SUN+TG+'uniform sampler2D uCoast,uDep,uSea;uniform f
 'vec3 col=sp;\n'+
 'if(cov>0.){vec2 L=geo(N);vec2 u=vec2(L.x/360.+.5,.5-L.y/180.);float alt=length(uE)-1.;'+
 'float dt=tg(uDep,u).r,rl=tg(uSea,u).r*2.-1.004;dt=mix(.72,dt,uEK);rl*=uEK;'+
-/* depth colours: shore turquoise, shelf teal, slope blue, abyss navy (#0E1E36 family) */
-'vec3 w=mix(vec3(.0240,.0800,.0880),vec3(.0105,.0440,.0590),smoothstep(.02,.17,dt));w=mix(w,vec3(.0070,.0250,.0450),smoothstep(.15,.44,dt));w=mix(w,vec3(.0052,.0158,.0325),smoothstep(.42,.72,dt));w=mix(w,vec3(.0034,.0092,.0215),smoothstep(.70,.93,dt));'+
-'w=mix(mix(vec3(dot(w,vec3(.25,.55,.20))),w,.80)*vec3(.40,.44,.62),w,smoothstep(.05,.50,alt)*.88);float det=mix(.45,1.,smoothstep(.10,.55,alt));w*=1.+clamp(rl,-.85,1.)*.50*det*smoothstep(.10,.34,dt);'+
+/* depth colours: midnight navy to obsidian (ATLAS.sea). No turquoise shelf */
+'vec3 w=mix(vec3('+ATLAS.sea[0]+'),vec3('+ATLAS.sea[1]+'),smoothstep(.02,.17,dt));w=mix(w,vec3('+ATLAS.sea[2]+'),smoothstep(.15,.44,dt));w=mix(w,vec3('+ATLAS.sea[3]+'),smoothstep(.42,.72,dt));w=mix(w,vec3('+ATLAS.sea[4]+'),smoothstep(.70,.93,dt));'+
+'float det=mix(.45,1.,smoothstep(.10,.55,alt));w*=1.+clamp(rl,-.85,1.)*.34*det*smoothstep(.10,.34,dt);'+
 'float nv=max(dot(N,-rd),0.),sl=sunl(N);\n'+
 '#if GFXQ>0\n'+
 /* ripple scale follows the camera, so waves are always a few pixels wide and never shimmer */
@@ -68,12 +96,9 @@ sky:[VQ,HEAD+CAMU+NOISE+RAY+SUN+TG+'uniform sampler2D uCoast,uDep,uSea;uniform f
 land:[HEAD+CAMU+'layout(location=0)in vec2 a;out vec2 vL;void main(){vL=a;gl_Position=proj(sph(a));}',
 HEAD+CAMU+NOISE+SUN+REL+'in vec2 vL;uniform sampler2D uCoast,uAlb,uElv;uniform float uLit;out vec4 o;\n'+
 'void main(){vec3 N=sph(vL);if(dot(N,uE)<1.)discard;vec2 rl=relief(vL,1.);vec2 u=vec2(vL.x/360.+.5,.5-vL.y/180.);float alt=length(uE)-1.;'+
-'float dry=smoothstep(35.,27.,vL.y)*smoothstep(8.,16.,vL.y);vec3 k0=mix(vec3(.030,.031,.032),vec3(.050,.040,.029),dry);'+
-/* museum ground: Blue Marble colour, strongly muted so that states and names keep the stage */
-'vec3 al=tg(uAlb,u).rgb;al*=al;float lu=dot(al,vec3(.30,.59,.11));al=mix(vec3(lu),al,.54);al/=1.+lu*3.2;vec3 k=vec3(.0130,.0132,.0128)+al*vec3(.170,.156,.140);k=mix(k0,k,uEK);'+
-'float h=tg(uElv,u).r;h*=h;float la=abs(vL.y);k*=1.+.35*smoothstep(.04,.45,h);'+
-/* snow line falls with latitude: ~5200 m at the equator, ~2700 m in the Alps */
-'float sn=smoothstep(-.03,.10,h-mix(.80,.14,smoothstep(20.,70.,la)))*uEK;sn*=smoothstep(.04,.2,h);k=mix(k,vec3(.175,.182,.195),sn*.50);\n'+
+/* dark atlas ground: one charcoal for every continent. The satellite picture only breathes through as light and shade, never as colour */
+'float lu=dot(tg(uAlb,u).rgb,vec3(.30,.59,.11));vec3 k=vec3('+ATLAS.land+')*mix(1.,.86+.42*lu,uEK);'+
+'float h=tg(uElv,u).r;h*=h;k=mix(k,vec3('+ATLAS.peak+'),smoothstep(.06,.62,h)*.55*uEK);rl.x=mix(1.,rl.x,'+ATLAS.relief+');\n'+
 '#if GFXQ>1\n'+ /* close-up: rock grain follows the slopes, instead of a blurred picture */
 'float nr=smoothstep(.62,.16,alt);if(nr>.01){float g=fbm(N*900.)-.48,g2=vn(N*2600.)-.5;k*=1.+nr*(g*.75+g2*.22)*(.30+2.2*smoothstep(.01,.25,h));}\n#endif\n'+
 'float nv=max(dot(N,normalize(uE-N)),0.);k*=rl.x*mix(vec3(.20,.23,.30),vec3(1.10,1.06,.99),sunl(N))*mix(.62,1.08,smoothstep(0.,.75,nv));'+
@@ -83,15 +108,15 @@ HEAD+CAMU+NOISE+SUN+REL+'in vec2 vL;uniform sampler2D uCoast,uAlb,uElv;uniform f
 cloud:[VQ,HEAD+CAMU+NOISE+RAY+SUN+TG+'uniform sampler2D uCld;uniform float uCa;out vec4 o;\n'+
 'float cl(vec3 n){vec2 L=geo(n);return smoothstep(.10,.92,tg(uCld,vec2(L.x/360.+.5+uWt*.00006,.5-L.y/180.)).r);}\n'+
 'void main(){vec3 rd=ray(),N;float b,tc;tc=-dot(uE,rd);vec3 C=uE+rd*tc;float R=1.0065,d2=dot(C,C);if(d2>=R*R||tc<0.)discard;N=normalize(uE+rd*(tc-sqrt(R*R-d2)));float nv=dot(N,-rd);'+
-'float a=cl(N)*uCa*smoothstep(.02,.35,nv);float sh=0.;\n#if GFXQ>1\nsh=cl(normalize(N+uS*.012))*uCa*.75*smoothstep(.1,.5,nv);\n#endif\n'+
+'float a=cl(N)*uCa*'+ATLAS.cloud+'*smoothstep(.02,.35,nv);float sh=0.;\n#if GFXQ>1\nsh=cl(normalize(N+uS*.012))*uCa*.75*smoothstep(.1,.5,nv);\n#endif\n'+
 'vec3 k=mix(vec3(.030,.038,.056),vec3(.46,.48,.52),sunl(N))*a;o=vec4(k,a+sh*(1.-a));}'],
 
 /* Rayleigh-like rim: inside, blue in-scatter grows toward the limb; outside, two exponential shells. Both follow the sun */
 atm:[VQ,HEAD+CAMU+RAY+'uniform float uRim;out vec4 o;\n'+
 'void main(){vec3 rd=ray(),N;float b,tc;bool hi=hit(rd,N,b,tc);if(tc<0.)discard;float px=tc*uTan.y/uHf.y,mu=dot(N,uS);float s=mix(.10,1.,smoothstep(-.42,.55,mu));'+
 'vec3 A=vec3(.055,.165,.46),B=vec3(.27,.53,.96);'+
-'if(hi){float x=1.-max(dot(N,-rd),0.);float f=.034*x*x+.27*pow(x,5.5);o=vec4(mix(A,B,x*x*x)*f*s*uRim,f*.55);return;}'+
-'float h=b-1.;float e=.34*exp(-h/.0080)+.070*exp(-h/.032);e*=s*uRim*clamp(1.+h/px,0.,1.);if(e<.0015)discard;'+
+'if(hi){float x=1.-max(dot(N,-rd),0.);float f=.034*x*x+.27*pow(x,5.5);f*='+ATLAS.rim+';o=vec4(mix(A,B,x*x*x)*f*s*uRim,f*.55);return;}'+
+'float h=b-1.;float e=.34*exp(-h/.0080)+.070*exp(-h/.032);e*=s*uRim*'+ATLAS.rim+'*clamp(1.+h/px,0.,1.);if(e<.0015)discard;'+
 'vec3 k=mix(A,B,exp(-h/.0075));k=mix(k,vec3(.95,.52,.26),.16*exp(-pow((mu+.06)/.16,2.)));o=vec4(k*e,e*.7);}'],
 
 /* a sea lane is a fine line of old gold: soft shoulder, calm shimmer, a short afterglow behind the ship */
@@ -298,5 +323,5 @@ function slow(S){return S.no60>performance.now();}
 function rate(S,preset){return S.flying&&!slow(S)&&preset.q>0?Math.max(60,preset.fps):preset.fps;}
 /* 9편 공통: 화면 배율은 1.5 까지만 쓴다. 이 파일 뒤에 만들어지는 모든 캔버스에 적용된다 */
 (function(){try{var d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio'),g=d&&d.get;if(g&&d.configurable)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return Math.min(1.5,g.call(window)||1);}});}catch(e){}})();
-window.USAN_GFX={version:'2.2',path:path,head:head,grow:grow,cut:cut,fly:fly,rate:rate,lane:lane,runs:runs,thin:thin,sameFact:sameFact,PRESETS:PRESETS,ORDER:['eco','normal','high','ultra'],REL:REL,shaders:shaders,ship:ship,curve:curve,soften:soften};
+window.USAN_GFX={version:'2.3',ATLAS:ATLAS,terr:terr,edge:edge,path:path,head:head,grow:grow,cut:cut,fly:fly,rate:rate,lane:lane,runs:runs,thin:thin,sameFact:sameFact,PRESETS:PRESETS,ORDER:['eco','normal','high','ultra'],REL:REL,shaders:shaders,ship:ship,curve:curve,soften:soften};
 })();

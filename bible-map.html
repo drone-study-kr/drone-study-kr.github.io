@@ -724,7 +724,7 @@ function pads(){
   if(root.classList.contains('ux-land')){ g.pad({t:0,r:0,b:64,l:0}); g.relayout(); return; }   /* CSS 로 90° 돌린 전체화면 — 화면 좌표를 못 쓰므로 고정 여백 */
   var m=mb.getBoundingClientRect(), sy=isFs()?0:(window.pageYOffset||0), t=0, b=0;
   function rc(s,fix){ var e=$(s); if(!e) return null; var c=getComputedStyle(e); if(c.display==='none'||c.visibility==='hidden') return null; var r=e.getBoundingClientRect(); if(r.height<3||r.right<m.left||r.left>m.right) return null; var y=fix?sy:0; return {t:r.top-m.top-y,b:r.bottom-m.top-y}; }
-  [['.top',1],['#mvTabs',0],['#goldChip',0],['#fxSwitch[data-at="map"]',0],['#legend',0]].forEach(function(s){ var r=rc(s[0],s[1]); if(r&&r.t<m.height*.3) t=Math.max(t,r.b); });
+  [['.top',1],['#mvTabs',0],['#goldChip',0],['#legend',0]].forEach(function(s){ var r=rc(s[0],s[1]); if(r&&r.t<m.height*.3) t=Math.max(t,r.b); });
   var bots=mode==='study'?['#mapCtrl']:['#mapCtrl','#gvCap','#mvAuto']; if(isFs()) bots=mode==='study'?[]:['#gvCap'];   /* 전체화면: 자막만 아래에 고정되고 조작 막대는 잠깐 떴다 사라지므로 구도에 넣지 않는다 */
   if(isFs()) t=0;
   bots.forEach(function(s){ var r=rc(s); if(r&&r.t>m.height*.45&&r.t<m.height) b=Math.max(b,m.height-r.t); });
@@ -3028,7 +3028,7 @@ html.mv2.mv-explore body #sgBar, html.mv2.mv-explore body #sgMsg{ display:none !
 html.ux-fs.gv2.mv2.mv-watch.ux-idle:not(.ux-keep) body #legend{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease; }
 </style>
 
-<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=7">
+<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=8">
 </head>
 <body>
 <div id="usBoot" role="status">
@@ -3218,7 +3218,7 @@ if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
 
 <div id="fsWm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="bibFsWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="bibFsWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#bibFsWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#bibFsWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>
 
-<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=22"></script>
+<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=23"></script>
 <script>
 (function(){
 'use strict';
@@ -8424,7 +8424,7 @@ function programs2(){
   /* 가까운 무대에서는 상세 음영이 있으므로 기준판처럼 음영을 죽이지 않는다. 광역 그림(약 20km 간격)의 얼룩은 줄인다 */
   function closeUp(s){ return s.replace('gain*=mix(.70,1.,smoothstep(.18,.60,length(uE)-1.))*mix(.22,1.,smoothstep(.04,.17,length(uE)-1.));','gain*=mix(.78,1.05,smoothstep(.10,.60,length(uE)-1.))*mix(.72,1.,smoothstep(.02,.14,length(uE)-1.));').replace('float near=mix(.55,1.,smoothstep(.05,.40,length(uE)-1.));','float near=mix(.10,1.,smoothstep(.12,.70,length(uE)-1.));'); }
   ['sky','land','cloud','atm','copy'].forEach(function(k){ n[k]=program(S[k][0],closeUp(S[k][1]),k); });
-  n.terr=program(D_TERR_VS(), closeUp(makeTerrFS()), 'terr');
+  n.terr=program(D_TERR_VS(), GX.terr(closeUp(makeTerrFS())), 'terr');
   n.rline=program(GL_RIB_VS, GL_RLINE_FS, 'rline'); n.lane=program(GL_RIB_VS, GL_LANE_FS, 'lane'); n.arrow=program(GL_ARROW_VS, GL_ARROW_FS, 'arrow');
   n.post=program(DSH.VQ, POST_FS(), 'post'); n.flat2=program(DSH.SH.flat2[0], DSH.SH.flat2[1], 'flat2'); n.blur=program(DSH.SH.blur[0], DSH.SH.blur[1], 'blur');
   PR=n; if(old) Object.keys(old).forEach(function(k){ try{ gl.deleteProgram(old[k].p); }catch(e){} });
@@ -8731,12 +8731,12 @@ function render(){
     if(sgB){ var sgq=SGb.passed(rr.name), sgl=st.line; st={line:sgl.map(function(v,q){ return sgB.line[q]+(v-sgB.line[q])*sgq; }), bw:st.bw}; }
     var useDash=(rr.key==='ott2' && rb.border2N);
     var bn=useDash?rb.border2N:rb.borderN; if(!bn) continue;
-    set('uWidth', st.bw*wpp); set('uPx', st.bw); set('uDash', 0);
-    set('uC', st.line);
+    set('uWidth', st.bw*GX.ATLAS.edge*wpp); set('uPx', st.bw*GX.ATLAS.edge); set('uDash', 0);
+    set('uC', GX.edge(st.line));
     bindRib(useDash?rb.border2:rb.border); gl.drawArrays(gl.TRIANGLES, 0, bn);
   }
   /* 4) 해안선 — discovery-3d 의 따뜻한 흙빛 헤어라인 */
-  if(!DBG.noCoast){ set('uWidth', 1.15*wpp); set('uPx', 1.15); set('uDash', 0); set('uC', [.80,.74,.60,.44]);
+  if(!DBG.noCoast){ set('uWidth', 1.15*wpp); set('uPx', 1.15); set('uDash', 0); set('uC', GX.ATLAS.coast);
   bindRib(B.coast); gl.drawArrays(gl.TRIANGLES, 0, B.coastN); }
 
   /* 4b) 강 — 그 장면의 강은 밝게, 나머지는 물길만 보일 만큼 */
@@ -11820,7 +11820,7 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   requestAnimationFrame(loop);
 })();
 </script>
-<script src="assets/map-fix/map-fix.js?v=7" defer></script>
+<script src="assets/map-fix/map-fix.js?v=8" defer></script>
 <script id="bible-quality-js">
 /* ═══ 상단 [표준 | 풀 연출] = 지구본 화질 ═══
    같은 3D 지구본의 그림 품질만 바꾼다(다른 화면으로 갈아타지 않는다). 풀 연출은 고화질 셰이더·상세 지구 그림을 쓴다. 두 화질 모두 화면 배율은 1.5 이하 */

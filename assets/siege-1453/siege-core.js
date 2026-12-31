@@ -219,7 +219,7 @@ function fdpr(){ return small()?Math.min(devicePixelRatio||1,1.5):DPR; }
 function size(){ if(!box) return; var w=box.clientWidth,h=box.clientHeight,d=Math.min(devicePixelRatio||1,2); if(w<8||h<8) return; var ch=w!==W||h!==H||d!==DPR; W=w;H=h;DPR=d; pos(); if(!ch&&cv.width===Math.round(w*DPR)&&cv.height===Math.round(h*DPR)) return; cv.width=Math.round(w*DPR); cv.height=Math.round(h*DPR); if(S.full) S.full.resize(w,h,fdpr()); S.dirty=true; if(S.ready&&S.scene===SC&&S.gate) tick(); }
 /* 작전도 글자가 비켜야 할 위쪽 자리: 머리글·모드 탭·연표·품질 스위치 아래 */
 function rc(s){ var e=doc.querySelector(s); if(!e) return null; var c=getComputedStyle(e); if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.05) return null; var m=box.getBoundingClientRect(),r=e.getBoundingClientRect(); if(r.height<3||r.right<m.left+20||r.left>m.right-20) return null; return {t:r.top-m.top,b:r.bottom-m.top}; }
-function pos(){ if(!box) return; ui.out=!root.classList.contains('mv2')&&!root.classList.contains('ux-fs'); var t=8; if(!root.classList.contains('ux-land')) ['.top','#mvTabs','#timelinePanel','#goldChip','#fxSwitch'].forEach(function(s){ var r=rc(s); if(r&&r.t<H*.34&&r.b>0&&r.b<H*.5) t=Math.max(t,r.b+8); }); if(t!==ui.top){ ui.top=t; S.dirty=true; } }
+function pos(){ if(!box) return; ui.out=!root.classList.contains('mv2')&&!root.classList.contains('ux-fs'); var t=8; if(!root.classList.contains('ux-land')) ['.top','#mvTabs','#timelinePanel','#goldChip'].forEach(function(s){ var r=rc(s); if(r&&r.t<H*.34&&r.b>0&&r.b<H*.5) t=Math.max(t,r.b+8); }); if(t!==ui.top){ ui.top=t; S.dirty=true; } }
 function topPad(){ return Math.max(0,(ui.top||8)-2); }
 function botPad(){ return root.classList.contains('mv-watch')?130:(root.classList.contains('mv2')?40:54); }
 function texts(){ paint(); }

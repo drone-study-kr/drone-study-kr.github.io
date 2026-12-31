@@ -472,7 +472,7 @@ function POST_FS(){ return DSH.HEAD+GL_TONE+DSH.NOISE+'in vec2 vN;uniform sample
 function programs2(){
   var old=PR, S=GX.shaders(PSET().q,{HEAD:DSH.HEAD,CAMU:CAMU2(),NOISE:DSH.NOISE,RAY:DSH.RAY,VQ:DSH.VQ,PATHU:DSH.PATHU.replace('float x=clamp(s,0.,1.)*511.;float i=min(floor(x),510.);','float pn=float(textureSize(uPath,0).x)-1.;float x=clamp(s,0.,1.)*pn;float i=min(floor(x),pn-1.);')}), n={};
   ['sky','land','cloud','atm','ship','wake','glow','copy'].forEach(function(k){ n[k]=program(S[k][0],S[k][1],k); });
-  n.terr=program(D_TERR_VS(), makeTerrFS(), 'terr');
+  n.terr=program(D_TERR_VS(), GX.terr(makeTerrFS()), 'terr');
   n.rline=program(GL_RIB_VS, GL_RLINE_FS, 'rline'); n.lane=program(GL_RIB_VS, GL_LANE_FS, 'lane'); n.arrow=program(GL_ARROW_VS, GL_ARROW_FS, 'arrow');
   n.post=program(DSH.VQ, POST_FS(), 'post'); n.flat2=program(DSH.SH.flat2[0], DSH.SH.flat2[1], 'flat2'); n.blur=program(DSH.SH.blur[0], DSH.SH.blur[1], 'blur');
   PR=n; if(old) Object.keys(old).forEach(function(k){ try{ gl.deleteProgram(old[k].p); }catch(e){} });
@@ -773,12 +773,12 @@ function render(){
     if(sgB){ var sgq=SGb.passed(rr.name), sgl=st.line; st={line:sgl.map(function(v,q){ return sgB.line[q]+(v-sgB.line[q])*sgq; }), bw:st.bw}; }
     var useDash=(rr.key==='ott2' && rb.border2N);
     var bn=useDash?rb.border2N:rb.borderN; if(!bn) continue;
-    set('uWidth', st.bw*wpp); set('uPx', st.bw); set('uDash', 0);
-    set('uC', st.line);
+    set('uWidth', st.bw*GX.ATLAS.edge*wpp); set('uPx', st.bw*GX.ATLAS.edge); set('uDash', 0);
+    set('uC', GX.edge(st.line));
     bindRib(useDash?rb.border2:rb.border); gl.drawArrays(gl.TRIANGLES, 0, bn);
   }
   /* 4) 해안선 — discovery-3d 의 따뜻한 흙빛 헤어라인 */
-  if(!DBG.noCoast){ set('uWidth', 1.15*wpp); set('uPx', 1.15); set('uDash', 0); set('uC', [.80,.74,.60,.44]);
+  if(!DBG.noCoast){ set('uWidth', 1.15*wpp); set('uPx', 1.15); set('uDash', 0); set('uC', GX.ATLAS.coast);
   bindRib(B.coast); gl.drawArrays(gl.TRIANGLES, 0, B.coastN); }
 
   /* 5) 분계선(토르데시야스·사라고사·교황령) */

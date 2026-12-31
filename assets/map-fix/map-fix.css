@@ -5,23 +5,11 @@
 html.mv2 body .hyb-set-b #hybHdrOrder, .hyb-set-b #hybHdrOrder{ display:inline-block !important; }
 html.mv2 #orderRow{ display:none; }
 .hyb-row[hidden]{ display:none !important; }
-.top :is(#mvHdrModes,#fxSwitch,#hLang,#hybSetBtn){ position:relative; z-index:2; }
+.top :is(#mvHdrModes,#hLang,#hybSetBtn){ position:relative; z-index:2; }
 #mvTabs, .top{ pointer-events:auto; }
-/* ① 품질 스위치 */
-#fxSwitch{ display:none; align-items:center; gap:7px; flex:0 0 auto; font-family:inherit; user-select:none; -webkit-user-select:none; }
-html.fx-on #fxSwitch{ display:flex; }
-#fxSwitch .fx-seg{ display:flex; gap:2px; padding:3px; border:1px solid rgba(224,196,132,.28); border-radius:11px; background:rgba(8,14,25,.78); }
-#fxSwitch button{ min-height:32px; padding:0 11px; border:0; border-radius:8px; background:none; color:#c3bba8; font:600 13px/1 var(--sans,inherit); white-space:nowrap; cursor:pointer; touch-action:manipulation; }
-#fxSwitch button[aria-checked="true"]{ background:#e3b85c; color:#141a26; }
-#fxSwitch button:focus-visible{ outline:2px solid #ffe2a0; outline-offset:2px; }
-#fxSwitch .fx-hint{ font:600 11px/1.2 var(--sans,inherit); color:#cfae66; white-space:nowrap; }
-#fxSwitch[data-at="top"]{ margin:0 10px 0 auto; } .top #fxSwitch[data-at="top"] ~ :is(#mvHdrModes,#hLang){ margin-left:0; }
-#fxSwitch[data-at="map"]{ position:absolute; z-index:9; left:12px; }
-#fxSwitch[data-at="map"] .fx-hint{ padding:4px 7px; border-radius:7px; background:rgba(8,14,25,.7); }
-/* 전체화면: 오른쪽 위 고정 자리. 조작이 멈추면 ⑪ 규칙(5초)으로 사라진다 */
-html.ux-fs #fxSwitch{ z-index:9340; } html.ux-fs #fxSwitch[data-at="map"]{ left:auto; right:calc(12px + env(safe-area-inset-right)); top:calc(16px + env(safe-area-inset-top)); } html.ux-fs #fxSwitch .fx-hint{ display:none; }
-@media (max-width:700px) and (orientation:portrait){ html.ux-fs:not(.ux-land) #fxSwitch[data-at="map"]{ top:calc(136px + env(safe-area-inset-top)); } }
-#fxSwitch[data-say]::after{ content:attr(data-say); position:absolute; z-index:3; left:0; top:calc(100% + 6px); padding:6px 9px; border-radius:8px; background:rgba(8,14,25,.94); color:#f3d590; font:600 12px/1.3 var(--sans,inherit); white-space:nowrap; } html.ux-fs #fxSwitch[data-say]::after{ left:auto; right:0; }
+/* ① 연출 품질: ⚙ 설정 안의 한 줄 */
+#fxRow small{ font-size:12px; line-height:1.5; color:var(--hb-ink2,#a9b6c6); } #fxRow small[hidden]{ display:none; }
+html.mv2 #mvSet #fxRow{ border-top:0; padding:12px 0 2px; min-height:0; } html.mv2 #mvSet #fxRow > span{ font:600 13px/1.3 var(--sans); }
 /* ② 하단 4색 바 */
 html body #dock #uxPlayGauge.tl{ display:block !important; position:relative; }
 html.mv2 body #dock #uxPlayGauge.tl{ margin:0 !important; padding:0 16px !important; }
@@ -42,7 +30,6 @@ html.tl-drag, html.tl-drag *{ cursor:grabbing !important; user-select:none !impo
 html.gv2.cap-wide #mapbox #gvCap.gv-cap{ left:44px !important; right:44px !important; bottom:10px !important; width:auto !important; max-width:none !important; margin:0 !important; box-sizing:border-box; text-align:center; }
 html.gv2.cap-wide #mapbox #gvCap .gv-cap-line{ display:block !important; max-height:none !important; overflow:visible !important; text-overflow:clip !important; white-space:normal !important; -webkit-line-clamp:unset !important; line-clamp:unset !important; font-size:var(--cf,13px); line-height:1.4; text-wrap:balance; }
 html.gv2.cap-wide #mapbox #gvCap .gv-cap-sub{ font-size:calc(var(--cf,13px) - 1px); }
-html.gv2.cap-wide:not(.cap-off) .mapbox .wm{ right:16px !important; bottom:calc(10px + var(--gv-cap-h,0px) + 20px) !important; }
 /* ⑥ 모드 설명 말풍선 */
 #modeTip{ position:fixed; left:0; top:0; z-index:9600; padding:7px 12px; border-radius:9px; background:rgba(10,17,29,.96); border:1px solid rgba(224,196,132,.36); color:#f3ead6; font:600 13px/1.3 var(--sans,inherit); white-space:nowrap; pointer-events:none !important; opacity:0; transform:translateY(-4px); visibility:hidden; transition:opacity .3s ease,transform .3s ease,visibility 0s .3s; }
 #modeTip b{ font-weight:700; color:#f0d491; } #modeTip span{ white-space:pre; }
@@ -56,7 +43,6 @@ html.mv2.mv-wide.mv-explore:not(.ux-fs) body #mvStops{ padding-top:60px; }
 html.ux-fs.ux-lland:not(.mv-explore) body #dock #uxPlayGauge.tl{ display:block !important; }
 @media (max-height:520px) and (orientation:landscape){ html:not(.ux-fs) body #dock #uxPlayGauge.tl{ height:24px !important; min-height:24px !important; } html:not(.ux-fs) body #uxPlayGauge.tl .ux-pg-hit{ margin:-6px 0; z-index:1; } html:not(.ux-fs) body #dock #bar > *{ z-index:2; } html:not(.ux-fs) body #dock #bar > *{ position:relative; } }
 html.ux-fs.ux-lland body #dock #uxPlayGauge.tl{ height:24px !important; min-height:24px !important; } html.ux-fs.ux-lland body #uxPlayGauge.tl .ux-pg-hit{ margin:-6px 0; z-index:1; } html.ux-fs.ux-lland body #dock #bar > *{ position:relative; z-index:2; }
-html.ux-fs.ux-lland #fxSwitch[data-at="map"]{ top:8px; }
 /* 2~8장면 순차 공개(discovery-gate)의 지도 위 재생 바도 쓰지 않는다. 재생·시크는 하단 4색 바와 ▶/|| 하나 */
 html body #dgBar.utg-bar{ display:none !important; } html.dg-on.mv-sc:not(.ux-fs) .foot.foot{ top:0; }
 #sgStage{ max-width:min(46vw,260px); overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; }
@@ -81,22 +67,38 @@ html:not(.ux-fs) body #gvFooter{ -webkit-backdrop-filter:none !important; backdr
    아래쪽 버튼·범례·출처 표시는 자막 높이(--fscap = 자막 높이 + 24, map-ux.js 가 잰다)만큼 위로 비켜 앉는다 */
 html.mv2.gv2:not(.ux-fs) body #mapbox #gvCap.gv-cap{ bottom:10px !important; justify-content:flex-end; }
 html.ux-fs.gv2 body #mapbox #gvCap.gv-cap{ bottom:calc(10px + env(safe-area-inset-bottom, 0px)) !important; justify-content:flex-end; }
-html.mv2.gv2:not(.ux-fs):not(.cap-off) body #mapbox :is(#mapCtrl,#mvAuto,.wm){ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 16px)); }
-html.mv2.gv2.mv-port.mv-watch:not(.ux-fs) body #mapbox .wm{ translate:none !important; }   /* 세로 감상의 출처 표시는 위쪽에 있다 */
+html.mv2.gv2:not(.ux-fs):not(.cap-off) body #mapbox :is(#mapCtrl,#mvAuto){ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 16px)); }
 /* 가로 감상: 지도가 낮으니 올리지 않고, 자막이 양쪽 버튼 사이에 앉는다 */
-html.mv2.gv2.mv-land.mv-watch:not(.ux-fs) body #mapbox :is(#mapCtrl,#mvAuto,.wm){ translate:none !important; }
+html.mv2.gv2.mv-land.mv-watch:not(.ux-fs) body #mapbox :is(#mapCtrl,#mvAuto){ translate:none !important; }
 html.mv2.gv2.mv-land.mv-watch:not(.ux-fs) body #mapbox #gvCap.gv-cap{ left:146px !important; right:146px !important; }
 /* 넓은 화면: 왼쪽 범례·버튼은 위로, 오른쪽 출처·자동 카메라는 그대로 두고 자막 폭을 그 사이로 맞춘다 */
 html.mv2.gv2.mv-wide:not(.ux-fs) body #mapbox #gvCap.gv-cap{ left:0; right:0; width:min(760px, calc(100% - 420px)); margin:0 auto; }
-html.mv2.gv2.mv-wide:not(.ux-fs) body #mapbox :is(#mvAuto,.wm){ translate:none !important; }
+html.mv2.gv2.mv-wide:not(.ux-fs) body #mapbox #mvAuto{ translate:none !important; }
 html.mv2.gv2.mv-wide:not(.ux-fs):not(.cap-off) body #legend.legend{ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 16px)); }
 
 /* ⑪ 지도 위 덮개 5초 자동 숨김 (2026-12-31). 상태 클래스는 map-fix.js ⑨ 가 붙인다
-   대상: 품질 스위치와 [고성능 권장] · 접어 둔 도킹 탭과 칩 전부 · 지도 위에 떠 있을 때의 [연표|단어집|범례|자막] 알약(ov-pill)
+   대상: 접어 둔 도킹 탭과 칩 전부 · 지도 위에 떠 있을 때의 [연표|단어집|범례|자막] 알약(ov-pill)
    :not(#_) 는 기존 ux-idle 규칙(엣지 탭을 1 로 되돌리는 것)보다 우선하기 위한 특이도다 */
-html.ov-idle:not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip), html.ov-idle.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease !important; }
-html.ov-idle:not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip) *, html.ov-idle.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill *{ pointer-events:none !important; }
-html.ov-wake:not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip), html.ov-wake.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ transition:opacity var(--unh-wake,.18s) ease !important; }
+html.ov-idle:not(#_) body :is(.gv-edge,.gv-chip), html.ov-idle.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease !important; }
+html.ov-idle:not(#_) body :is(.gv-edge,.gv-chip) *, html.ov-idle.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill *{ pointer-events:none !important; }
+html.ov-wake:not(#_) body :is(.gv-edge,.gv-chip), html.ov-wake.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ transition:opacity var(--unh-wake,.18s) ease !important; }
 /* 일반 화면의 옛 4초 숨김(ux-idle)은 접힌 탭에 쓰지 않는다. 5초 규칙 하나로 통일 */
 html.ov-on:not(.ov-idle):not(#_) body :is(.gv-edge,.gv-chip){ opacity:1 !important; pointer-events:auto !important; }
-@media (prefers-reduced-motion:reduce){ html:is(.ov-idle,.ov-wake):not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip,#tgPill){ transition:none !important; } }
+@media (prefers-reduced-motion:reduce){ html:is(.ov-idle,.ov-wake):not(#_) body :is(.gv-edge,.gv-chip,#tgPill){ transition:none !important; } }
+
+/* ⑩ 출처 표시(usannote.com · 노란 우산 0·1 비). 9편의 자리와 크기는 여기 한 곳에서만 정한다. 어디에 붙일지는 map-fix.js ⑩ 이 고른다
+   data-at="dock" = 재생 바 오른쪽의 빈 띠(지도 밖) · data-at="map" 과 #fsWm = 지도 오른쪽 끝에 붙는 불투명한 이름표 */
+html:not(#_) body .wm[data-at="dock"]{ position:absolute !important; z-index:3; left:auto !important; top:auto !important; right:calc(16px + env(safe-area-inset-right,0px)) !important; bottom:calc(49px + env(safe-area-inset-bottom,0px)) !important; translate:none !important; height:16px; margin:0; font-size:10.5px; line-height:16px; opacity:.74; visibility:visible !important; pointer-events:none !important; }
+html:not(#_) body .wm[data-at="dock"] svg{ width:16px; height:16px; flex:0 0 16px; }
+html:not(#_).mv-wide body .wm[data-at="dock"]{ right:236px !important; bottom:28px !important; font-size:11px; }
+/* 노란 우산: 9편의 그림 파일은 그대로 두고 색만 여기서 정한다 */
+html body :is(.wm,#fsWm) svg > path[fill="#0E1E36"]{ fill:#F4C95D; } html body :is(.wm,#fsWm) svg > path[stroke="#FFFFFF"]{ stroke:#F4C95D; } html body :is(.wm,#fsWm) svg > :is(circle,path[stroke="#F4C95D"]){ opacity:0; }
+/* 경계 자료 출처: 넓은 화면은 같은 줄 왼쪽, 세로 폰은 바로 윗줄(재생 버튼과 겹치지 않게) */
+html:not(#_) body .wm[data-at="dock"] .wm-src{ right:0; top:auto; bottom:100%; margin:0 0 1px; font-size:9px; line-height:11px; }
+html:not(#_).mv-wide body .wm[data-at="dock"] .wm-src{ right:calc(100% + 10px); bottom:auto; top:0; margin:0; font-size:10px; line-height:16px; }
+html:not(#_) body #mapbox .wm[data-at="map"], html:not(#_) body #fsWm{ right:0 !important; left:auto !important; padding:4px 10px 4px 8px; border-radius:9px 0 0 9px; background:#0a1422; box-shadow:0 0 0 1px rgba(224,196,132,.16); color:rgba(238,244,251,.72); text-shadow:none; }
+html:not(#_):not(.ux-fs) body #mapbox .wm[data-at="map"], html:not(#_):not(.ux-idle) body #fsWm{ opacity:1; }
+html:not(#_).cap-wide:not(.cap-off) body #mapbox .wm[data-at="map"]{ bottom:calc(10px + var(--gv-cap-h,0px) + 20px) !important; }
+html:not(#_) body #mapbox .wm[data-at="map"] .wm-src{ right:0; top:auto; bottom:calc(100% + 3px); transform:none; padding:2px 10px 2px 8px; border-radius:7px 0 0 7px; background:#0a1422; }
+/* 가로 폰 탐험: 자막(--fscap = 자막 높이 + 24) 바로 위 */
+html:not(#_).mv-land.mv-explore:not(.cap-off) body #mapbox .wm[data-at="map"]{ bottom:max(16px, var(--fscap,0px)) !important; }

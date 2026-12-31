@@ -2662,7 +2662,7 @@ html.mv2.mv-explore body #sgBar, html.mv2.mv-explore body #sgMsg{ display:none !
 html.ux-fs.gv2.mv2.mv-watch.ux-idle:not(.ux-keep) body #legend{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease; }
 </style>
 
-<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=7">
+<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=8">
 <style id="civ-globe-css">
 /* ═══ 세계 4대 문명 · 한 몸 3D 지구본 ═══ */
 #mapbox,#globeLayer{overflow:hidden}
@@ -2886,7 +2886,7 @@ if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
 
 <div id="fsWm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="wcvFsWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="expFsWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#wcvFsWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#expFsWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>
 
-<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=22"></script>
+<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=23"></script>
 <script>
 (function(){
 'use strict';
@@ -8099,11 +8099,6 @@ function makeTerrFS(){
 
 /* 강 이름을 놓을 자리 [경도, 위도, 오른쪽 1 / 왼쪽 -1] */
 var RIVLAB={ nile:[[32.6,24.2,1],[30.9,27.8,1],[33.6,19.0,1],[31.2,21.2,-1],[32.9,14.6,1],[30.8,28.8,-1]], euphrates:[[40.4,35.0,-1],[42.6,33.8,-1],[44.2,32.0,-1],[45.6,31.1,-1],[38.6,37.6,-1]], tigris:[[43.4,36.0,1],[44.2,34.4,1],[46.4,32.4,1],[47.4,31.4,1],[42.0,37.4,1]], indus:[[67.9,26.4,-1],[70.6,29.6,-1],[71.2,32.4,-1],[68.4,24.9,1],[73.2,34.8,1]], huang:[[107.0,40.6,1],[104.2,37.4,-1],[111.0,37.6,1],[110.4,39.2,1],[116.6,36.8,1],[101.6,35.6,-1]] };
-/* ═══ 세계 4대 문명 추가분 ⓪: 색 다듬기 ═══ 누런 맨땅을 걷어 내고 짙은 청록 슬레이트 바탕에 능선 음영을 또렷하게. 바다는 한 단계 깊게 */
-var LANDFIX=0;
-function swap1(src,a,b){ if(src.indexOf(a)<0){ if(window.console) console.warn('[civ-globe] shader anchor',a.slice(0,40)); return src; } return src.replace(a,b); }
-function landTone(f){ return swap1(f,'float nv=max(dot(N,normalize(uE-N)),0.);k*=rl.x*','float lk=dot(k,vec3(.30,.59,.11));float gr=clamp((k.g-k.r)*60.+.42,0.,1.);k=mix(k,lk*mix(vec3(.74,1.00,1.16),vec3(.50,1.16,1.00),gr),.84)*.96+vec3(.0008,.0044,.0074);float rc=pow(clamp(rl.x,.05,2.7),1.28);float nz=smoothstep(.85,.18,alt);if(nz>.01){float g1=fbm(N*420.)-.48,g2=vn(N*1900.)-.5;rc*=1.+nz*(g1*.95+g2*.16);}float nv=max(dot(N,normalize(uE-N)),0.);k*=rc*'); }
-function seaTone(f){ return swap1(f,'w=mix(mix(vec3(dot(w,vec3(.25,.55,.20))),w,.80)','w*=vec3(.78,.96,1.16);w=mix(mix(vec3(dot(w,vec3(.25,.55,.20))),w,.94)'); }
 /* ═══ 세계 4대 문명 추가분 ①: 빛나는 4대 강 ═══
    worldciv-geo.js 의 강 중심선(발원지→하구)을 구면 리본으로 만들어 ⓐ 번지는 빛(HDR, 겹쳐도 하얗게 타지 않게 MAX 혼합) ⓑ 어두운 테두리 + 맑은 심선 + 하류로 흐르는 물결로 그린다 */
 var RIVDEF=[['nile','nile',1],['nile','bluenile',.55],['tigris','tigris',.9],['euphrates','euphrates',.95],['indus','indus',1],['indus','chenab',.5],['indus','ravi',.5],['indus','sutlej',.55],['huang','huanghe',1],['huang','wei',.55]];
@@ -8226,11 +8221,9 @@ function mkTarget(w,h,ifmt,ty){ var t=mkTex(w,h,ifmt,ty), f=gl.createFramebuffer
 /* final step: tone curve, a light vignette and dither. No bloom at all */
 function POST_FS(){ return DSH.HEAD+GL_TONE+DSH.NOISE+'in vec2 vN;uniform sampler2D uX;out vec4 o;void main(){vec3 c=texelFetch(uX,ivec2(gl_FragCoord.xy),0).rgb;c*=mix(1.,.62,smoothstep(.75,1.45,length(vN)));c=tone(c);vec3 p=vec3(gl_FragCoord.xy,1.);o=vec4(c+(vec3(h1(p)+h1(p+71.),h1(p+13.)+h1(p+97.),h1(p+29.)+h1(p+131.))-1.)/255.*step(.0004,max(c.r,max(c.g,c.b))),1);}'; }
 function programs2(){
-  LANDFIX=1;
   var old=PR, S=GX.shaders(PSET().q,{HEAD:DSH.HEAD,CAMU:CAMU2(),NOISE:DSH.NOISE,RAY:DSH.RAY,VQ:DSH.VQ,PATHU:DSH.PATHU.replace('float x=clamp(s,0.,1.)*511.;float i=min(floor(x),510.);','float pn=float(textureSize(uPath,0).x)-1.;float x=clamp(s,0.,1.)*pn;float i=min(floor(x),pn-1.);')}), n={};
-  S.land=[S.land[0],landTone(S.land[1])]; S.sky=[S.sky[0],seaTone(S.sky[1])];
   ['sky','land','cloud','atm','ship','wake','glow','copy'].forEach(function(k){ n[k]=program(S[k][0],S[k][1],k); });
-  n.terr=program(D_TERR_VS(), makeTerrFS(), 'terr');
+  n.terr=program(D_TERR_VS(), GX.terr(makeTerrFS()), 'terr');
   n.rline=program(GL_RIB_VS, GL_RLINE_FS, 'rline'); n.lane=program(GL_RIB_VS, GL_LANE_FS, 'lane'); n.arrow=program(GL_ARROW_VS, GL_ARROW_FS, 'arrow');
   n.rglow=program(GL_RIV_VS, GL_RGLOW_FS, 'rglow'); n.rcore=program(GL_RIV_VS, GL_RCORE_FS, 'rcore'); n.mon=program(GL_MON_VS, GL_MON_FS, 'mon'); n.mdisc=program(GL_MDISC_VS, GL_MDISC_FS, 'mdisc');
   n.post=program(DSH.VQ, POST_FS(), 'post'); n.flat2=program(DSH.SH.flat2[0], DSH.SH.flat2[1], 'flat2'); n.blur=program(DSH.SH.blur[0], DSH.SH.blur[1], 'blur');
@@ -8535,12 +8528,12 @@ function render(){
     if(sgB&&sgB.line){ var sgq=SGb.passed(rr.name), sgl=st.line; st={line:sgl.map(function(v,q){ return sgB.line[q]+(v-sgB.line[q])*sgq; }), bw:st.bw}; }
     var useDash=(rr.key==='ott2' && rb.border2N);
     var bn=useDash?rb.border2N:rb.borderN; if(!bn) continue;
-    set('uWidth', st.bw*wpp); set('uPx', st.bw); set('uDash', 0);
-    set('uC', st.line);
+    set('uWidth', st.bw*GX.ATLAS.edge*wpp); set('uPx', st.bw*GX.ATLAS.edge); set('uDash', 0);
+    set('uC', GX.edge(st.line));
     bindRib(useDash?rb.border2:rb.border); gl.drawArrays(gl.TRIANGLES, 0, bn);
   }
   /* 4) 해안선 — discovery-3d 의 따뜻한 흙빛 헤어라인 */
-  if(!DBG.noCoast){ set('uWidth', 1.15*wpp); set('uPx', 1.15); set('uDash', 0); set('uC', [.80,.74,.60,.44]);
+  if(!DBG.noCoast){ set('uWidth', 1.15*wpp); set('uPx', 1.15); set('uDash', 0); set('uC', GX.ATLAS.coast);
   bindRib(B.coast); gl.drawArrays(gl.TRIANGLES, 0, B.coastN); }
 
   rivCore(wpp); use('rline'); camU();
@@ -12121,7 +12114,7 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   requestAnimationFrame(loop);
 })();
 </script>
-<script src="assets/map-fix/map-fix.js?v=7" defer></script>
+<script src="assets/map-fix/map-fix.js?v=8" defer></script>
 <script src="assets/page-i18n.js?v=1.1"></script>
 <script id="civ-tail-js">
 /* 첫 방문 안내와 연표 표시를 이 지도의 말로 바꾼다 */

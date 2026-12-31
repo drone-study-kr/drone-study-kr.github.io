@@ -2628,7 +2628,7 @@ html.mv2.mv-explore body #sgBar, html.mv2.mv-explore body #sgMsg{ display:none !
 html.ux-fs.gv2.mv2.mv-watch.ux-idle:not(.ux-keep) body #legend{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease; }
 </style>
 
-<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=7">
+<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=8">
 <style id="money-one-body-css">
 /* ═══ 돈의 권력 이동사 한 몸 3D ═══ */
 /* 지구본과 연출이 한 겹으로 움직이도록 합성 층을 고정하고, 밖으로 새지 않게 자른다 */
@@ -2872,7 +2872,7 @@ if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
 
 <div id="fsWm" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><mask id="mpFsWmMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect x="0" y="0" width="64" height="64" fill="#fff"/><path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/></mask><linearGradient id="mpFsWmG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64"><stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/><stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/><stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/><stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/></linearGradient></defs><g mask="url(#mpFsWmMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#mpFsWmG)" text-anchor="middle"><text x="10" y="8">0</text><text x="10" y="24">1</text><text x="10" y="40">1</text><text x="10" y="56">0</text><text x="20" y="14">1</text><text x="20" y="30">0</text><text x="20" y="46">1</text><text x="20" y="62">0</text><text x="32" y="8">0</text><text x="32" y="24">1</text><text x="32" y="40">0</text><text x="32" y="56">1</text><text x="44" y="14">1</text><text x="44" y="30">0</text><text x="44" y="46">1</text><text x="44" y="62">0</text><text x="54" y="10">0</text><text x="54" y="26">1</text><text x="54" y="42">1</text><text x="54" y="58">0</text></g><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/><path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/><path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg><span>usannote.com</span></div>
 
-<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=22"></script>
+<script src="assets/discovery-3d-embed/usannote-gfx-v2.js?v=23"></script>
 <script>
 (function(){
 'use strict';
@@ -8244,7 +8244,7 @@ function POST_FS(){ return DSH.HEAD+GL_TONE+DSH.NOISE+'in vec2 vN;uniform sample
 function programs2(){
   var old=PR, S=GX.shaders(PSET().q,{HEAD:DSH.HEAD,CAMU:CAMU2(),NOISE:DSH.NOISE,RAY:DSH.RAY,VQ:DSH.VQ,PATHU:DSH.PATHU.replace('float x=clamp(s,0.,1.)*511.;float i=min(floor(x),510.);','float pn=float(textureSize(uPath,0).x)-1.;float x=clamp(s,0.,1.)*pn;float i=min(floor(x),pn-1.);')}), n={};
   ['sky','land','cloud','atm','ship','wake','glow','copy'].forEach(function(k){ n[k]=program(S[k][0],S[k][1],k); });
-  n.terr=program(D_TERR_VS(), makeTerrFS(), 'terr');
+  n.terr=program(D_TERR_VS(), GX.terr(makeTerrFS()), 'terr');
   n.rline=program(GL_RIB_VS, GL_RLINE_FS, 'rline'); n.lane=program(GL_RIB_VS, GL_LANE_FS, 'lane'); n.arrow=program(GL_ARROW_VS, GL_ARROW_FS, 'arrow');
   n.post=program(DSH.VQ, POST_FS(), 'post'); n.flat2=program(DSH.SH.flat2[0], DSH.SH.flat2[1], 'flat2'); n.blur=program(DSH.SH.blur[0], DSH.SH.blur[1], 'blur');
   PR=n; if(old) Object.keys(old).forEach(function(k){ try{ gl.deleteProgram(old[k].p); }catch(e){} });
@@ -8545,12 +8545,12 @@ function render(){
     if(TB&&TB.k<1){ var la=(REG_STATE[TB.a]||st).line, lb=st.line; st={line:lb.map(function(v,q){ return la[q]+(v-la[q])*TB.k; }), bw:st.bw}; }
     var useDash=(rr.key==='ott2' && rb.border2N);
     var bn=useDash?rb.border2N:rb.borderN; if(!bn) continue;
-    set('uWidth', st.bw*wpp); set('uPx', st.bw); set('uDash', 0);
-    set('uC', st.line);
+    set('uWidth', st.bw*GX.ATLAS.edge*wpp); set('uPx', st.bw*GX.ATLAS.edge); set('uDash', 0);
+    set('uC', GX.edge(st.line));
     bindRib(useDash?rb.border2:rb.border); gl.drawArrays(gl.TRIANGLES, 0, bn);
   }
   /* 4) 해안선 — discovery-3d 의 따뜻한 흙빛 헤어라인 */
-  if(!DBG.noCoast){ set('uWidth', 1.15*wpp); set('uPx', 1.15); set('uDash', 0); set('uC', [.80,.74,.60,.44]);
+  if(!DBG.noCoast){ set('uWidth', 1.15*wpp); set('uPx', 1.15); set('uDash', 0); set('uC', GX.ATLAS.coast);
   bindRib(B.coast); gl.drawArrays(gl.TRIANGLES, 0, B.coastN); }
 
   /* 5) 분계선(토르데시야스·사라고사·교황령) */
@@ -8880,7 +8880,7 @@ function sceneTarget(i){
 }
 function stFollow(i){ var s=window.USAN_STAGE; return !!(s&&s.on(i)&&s.focus(i)); }
 /* 학습 화면: 지도 위에 겹친 연표 판·품질 단추·자막을 뺀 칸 */
-function stPad(){ var m=mapbox.getBoundingClientRect(), t=0, b=0; ['#timelinePanel','#fxSwitch'].forEach(function(s){ var e=document.querySelector(s); if(!e||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden') return; var r=e.getBoundingClientRect(); if(r.right>m.left&&r.left<m.right&&r.top<m.top+m.height*.3&&r.bottom>m.top) t=Math.max(t,r.bottom-m.top); });
+function stPad(){ var m=mapbox.getBoundingClientRect(), t=0, b=0; ['#timelinePanel'].forEach(function(s){ var e=document.querySelector(s); if(!e||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden') return; var r=e.getBoundingClientRect(); if(r.right>m.left&&r.left<m.right&&r.top<m.top+m.height*.3&&r.bottom>m.top) t=Math.max(t,r.bottom-m.top); });
   var c=document.getElementById('gvCap'); if(c&&!c.hidden&&c.getClientRects().length){ var q=c.getBoundingClientRect(); if(q.bottom>m.top+m.height*.5&&q.top<m.bottom) b=m.bottom-q.top; }
   return {t:Math.min(t,m.height*.32), r:0, b:Math.min(b,m.height*.32), l:0}; }
 function focusScene(i, instant, keep){
@@ -11695,7 +11695,7 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   requestAnimationFrame(loop);
 })();
 </script>
-<script src="assets/map-fix/map-fix.js?v=7" defer></script>
+<script src="assets/map-fix/map-fix.js?v=8" defer></script>
 <script src="assets/page-i18n.js?v=1.1" data-dict="assets/i18n/money-power-page.js?v=1.2"></script>
 <script src="assets/usannote-quiz-share.js?v=1.0.1" defer></script>
 </body>
