@@ -19,16 +19,15 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 #usBoot .ub-map{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding:0 16px 28px;background:#0a1727 center/cover no-repeat}
 #usBoot .ub-map::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,14,23,.25),rgba(8,14,23,.62))}
 #usBoot .ub-map p{position:relative;margin:0;font-size:15px;line-height:1.4;color:#d8d3c7;text-align:center;word-break:keep-all}
-#usBoot .ub-bar{flex:0 0 auto;box-sizing:border-box;height:206px;padding:0 16px 6px;border-top:1px solid rgba(210,190,150,.17);display:flex;flex-direction:column;justify-content:flex-end;gap:22px}
+#usBoot .ub-bar{flex:0 0 auto;box-sizing:border-box;height:178px;padding:0 16px 6px;border-top:1px solid rgba(210,190,150,.17);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
 #usBoot .ub-line{height:8px;border-radius:2px;background:linear-gradient(90deg,#3b2430 25%,#3a3323 25% 50%,#1c3150 50% 75%,#1b3b39 75%)}
 #usBoot .ub-play{display:flex;align-items:center;justify-content:center;gap:32px;height:58px}
 #usBoot .ub-play svg{width:20px;height:20px;fill:currentColor}
 #usBoot .ub-play i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#d2ab63;color:#141a26}
 #usBoot .ub-play i svg{width:24px;height:24px}
-#usBoot[data-mode="explore"] .ub-play{visibility:hidden}
 @media (max-width:959px){#usBoot .ub-top{padding-left:17px;gap:14px}}
-@media (min-width:960px) and (min-height:521px){#usBoot .ub-bar{height:178px;gap:26px}}
-@media (max-height:520px){#usBoot .ub-bar{height:92px;gap:8px}#usBoot .ub-play i{width:46px;height:46px}#usBoot .ub-play{height:48px}}
+@media (min-width:960px) and (min-height:521px){#usBoot .ub-bar{height:149px;gap:12px}}
+@media (max-height:520px){#usBoot .ub-bar{height:107px;gap:6px}#usBoot .ub-play i{width:46px;height:46px}#usBoot .ub-play{height:48px}}
 @media (prefers-reduced-motion:reduce){html.us-boot body *{transition:none!important}}
 </style>
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
