@@ -1,4 +1,4 @@
-/* 우산노트 공용 HUD v1.0 (2026-12-31)
+/* 우산노트 공용 HUD v1.1 (2026-12-31)
    지도 9편 · museum/ 7편 · specials/ 4편이 함께 쓰는 단일 스크립트. 설정은 assets/hud-config.json 한 곳에서만 바꾼다.
 
    fadeOutMs             조작이 없을 때 조작 막대를 숨기기까지의 시간(ms). 0 = 숨기지 않음
@@ -23,12 +23,14 @@
   var cfg = assign({}, DEFAULTS);
   var CONFIG_URL = new URL('hud-config.json', (doc.currentScript && doc.currentScript.src) || new URL('/assets/usannote-hud.js', location.href)).href;
 
-  /* 스페셜 4편. fade: 숨길 조작 요소 · cap: 설명(자막) · audio: 페이지가 이미 가진 현장음 버튼 */
+  /* 스페셜 4편. fade: 숨길 조작 요소 · cap: 설명(자막) · audio: 페이지가 이미 가진 현장음 버튼
+     slot: 낭독 MP3 폴더. specials/<slot>/audio/<ko|en|ja|zh-tw|zh-cn>/ch01.mp3 … 가 실제 파일이면 [낭독] 버튼이 저절로 나타난다.
+     지금은 0바이트 자리표시 파일이라 숨어 있다(404 도 나지 않는다). 같은 이름의 완성 MP3 로 덮어쓰면 끝이고 코드는 고치지 않는다 */
   var PAGES = {
-    '20000-leagues-3d':      { fade: 'header,footer', cap: '#card', audio: '#sound' },
-    'chibi-battle-3d':       { fade: 'header,footer,#reset', cap: '#card', audio: '#snd' },
-    'divine-comedy-3d':      { fade: 'header,footer', cap: '#card', audio: '#sound' },
-    'journey-to-the-west-3d':{ fade: 'header,footer', cap: '#card', audio: '#sound' }
+    '20000-leagues-3d':      { fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'nautilus' },
+    'chibi-battle-3d':       { fade: 'header,footer,#reset', cap: '#card', audio: '#snd', slot: 'chibi' },
+    'divine-comedy-3d':      { fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'comedy' },
+    'journey-to-the-west-3d':{ fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'journey' }
   };
   var MAP_BUTTONS = {
     fullscreen: '#mapFsPort', rotate: '#mapFsLand',
@@ -251,6 +253,75 @@
     return s;
   }
 
+  /* ───── 스페셜 [낭독] 버튼: 지금 언어의 1장 MP3 가 실제로 있을 때만 보인다 ───── */
+  function hasAudio(url) {
+    return fetch(url, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+      var n = r.headers.get('content-length');
+      return r.ok && !/text\/html/.test(r.headers.get('content-type') || '') && (n === null || +n >= 200);
+    }).catch(function () { return false; });
+  }
+  function watchSlot() {
+    var b = $('#voice'), seq = 0, last = '';
+    if (!b) return;
+    function check() {
+      var l = (root.lang || 'ko').toLowerCase(), my;
+      l = /^zh/.test(l) ? (/tw|hk|hant/.test(l) ? 'zh-tw' : 'zh-cn') : l.slice(0, 2);
+      if (l === last) return;
+      last = l; my = ++seq;
+      hasAudio(page.slot + '/audio/' + l + '/ch01.mp3').then(function (ok) {
+        if (my !== seq) return;
+        if (!ok && b.getAttribute('aria-pressed') === 'true') b.click();
+        b.hidden = !ok;
+      });
+    }
+    check();
+    new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  /* ───── 지도: 소리가 켜져 있으면 ▶ 가 음성 해설을 재생한다 ─────
+     단계 연출(siege-core.js · discovery-gate.js · 각 지도의 같은 코드)이 ▶ 를 가로채 해설 MP3 가 시작되지 않던 문제를 여기서 푼다.
+     연출은 USAN_VOICE_GATES 에 { on, playing, full } 을 등록한다. full() 은 연출을 멈추고 장면을 완성된 상태로 연다.
+     · 음소거(기본): 예전 그대로 ▶ = 단계 연출
+     · 소리 켬: 스피커를 켜는 순간, 또는 ▶ 를 누르는 순간 바로 해설. 지난번에 소리를 켜 둔 방문자는 첫 ▶ 에서 바로 나온다
+     play() 는 반드시 사용자가 누른 click 안에서 바로 불러야 휴대폰에서 막히지 않는다 */
+  function watchVoice() {
+    var pressed = false;
+    function soundOn() { try { return !!window.USAN_AUDIO_ON(); } catch (e) { return false; } }
+    function narrating() {
+      var a = $('#docentAudio'), b = $('#docentAllBtn');
+      return !!(a && !a.paused && !a.ended) || !!(b && b.getAttribute('data-on') === 'true');
+    }
+    function gate() {
+      var l = window.USAN_VOICE_GATES || [];
+      for (var i = 0; i < l.length; i++) { try { if (l[i].on()) return l[i]; } catch (e) {} }
+      return null;
+    }
+    function start(g) {
+      var b = $('#docentAllBtn');
+      if (!b) return false;
+      window.USAN_VOICE_PASS = true;
+      try { b.click(); } finally { window.USAN_VOICE_PASS = false; }
+      if (!narrating()) return false;
+      try { g.full(); } catch (e) {}
+      return true;
+    }
+    addEventListener('click', function (e) {
+      if (!e.isTrusted || !e.target.closest) return;
+      var amb = window.USAN_AMBIENCE, s = amb && amb.state();
+      if (s && s.want && s.context === 'suspended' && amb.engine._resume) amb.engine._resume();
+      if (e.target.closest('.ux-au,#uxFoldAudio')) {
+        /* 스피커 버튼의 처리가 끝난 바로 뒤. 이미 해설 중이면 소리만 켜지므로 할 일이 없다 */
+        setTimeout(function () { var g = soundOn() && !narrating() && gate(); if (g) { pressed = true; start(g); } }, 0);
+        return;
+      }
+      if (!e.target.closest('#gvPlay,#widePlayBtn,#docentBtn,#docentAllBtn')) return;
+      var g = soundOn() && !narrating() ? gate() : null, was = pressed;
+      pressed = true;
+      if (!g || (was && g.playing())) return;
+      if (start(g)) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+  }
+
   /* ───── 설정 적용 ───── */
   function apply(raw) {
     raw = raw || {};
@@ -273,13 +344,15 @@
       .catch(function () { apply(DEFAULTS); });
   }
 
-  var api = window.UsannoteHUD = { version: '1.0', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load };
+  var api = window.UsannoteHUD = { version: '1.1', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load };
   if (!isMap && !isMuseum && !page) return;
   root.classList.add('unh');
   root.setAttribute('data-unh', name);
   var st = doc.createElement('style'); st.id = 'usnHudCss'; st.textContent = css(); doc.head.appendChild(st);
   if (!isMuseum) watchWake();
   if (page && !clean) watchPage();
+  if (page && page.slot) watchSlot();
+  if (isMap) watchVoice();
   if (doc.body) load(); else doc.addEventListener('DOMContentLoaded', load);
 })();
 

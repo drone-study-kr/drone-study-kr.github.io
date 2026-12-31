@@ -190,7 +190,8 @@ function build(){ box=doc.getElementById('mapbox'); svg=doc.getElementById('map'
   /* v1.2: 지도 위 전용 재생 바는 없앴다. 재생·시크는 하단 4색 바와 ▶/|| 하나, 품질은 상단 공용 스위치(map-fix.js)가 맡는다 */
   ui.msg=mk('div','sgMsg'); ui.msg.setAttribute('role','status'); box.appendChild(ui.msg);
   /* 하단의 큰 ▶ 도 이 장면에서는 0% → 100% 재생을 맡는다. 끝난 뒤에는 원래의 음성 재생으로 돌아간다 */
-  doc.addEventListener('click',function(e){ if(S.scene!==SC||!S.gate||!e.target.closest) return; if(e.target.closest('#gvPlay,#widePlayBtn,#docentBtn,#docentAllBtn')){ e.preventDefault(); e.stopImmediatePropagation(); toggle(); } },true);
+  doc.addEventListener('click',function(e){ if(window.USAN_VOICE_PASS) return; if(S.scene!==SC||!S.gate||!e.target.closest) return; if(e.target.closest('#gvPlay,#widePlayBtn,#docentBtn,#docentAllBtn')){ e.preventDefault(); e.stopImmediatePropagation(); toggle(); } },true);
+  (window.USAN_VOICE_GATES=window.USAN_VOICE_GATES||[]).push({ on:function(){ return S.scene===SC&&S.gate&&!explore(); }, playing:function(){ return S.playing; }, full:function(){ S.playing=false; S.p=1; S.started=true; open(); tick(); } });
   /* 손으로 돌리면 자동 카메라를 놓고, [자동 카메라]를 다시 켜면 따라간다 */
   var gl=doc.getElementById('globeLayer'),px=0,py=0,pd=0; function free(){ if(S.scene===SC&&S.gate&&S.cam){ S.cam=false; } }
   function holdCam(){ if(S.scene===SC&&S.gate){ S.cam=false; } }   /* [2026-12-30] 스크립트 카메라가 손을 이기지 못하게 */

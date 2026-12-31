@@ -31,7 +31,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script defer src="assets/usannote-hud.js?v=1.0"></script>
+<script defer src="assets/usannote-hud.js?v=1.1"></script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1420">
 <meta name="description" content="1095년 클레르몽의 선포부터 1291년 아크레 함락까지 — 십자군 전쟁 8장면 인터랙티브 지도와 음성 도슨트">
@@ -4056,7 +4056,8 @@ function build(){ box=doc.getElementById('mapbox'); var v=G3()&&G3().v2;
     var ov=doc.getElementById('globeOverlay'); if(ov) new MutationObserver(function(m){ if(!has('mv2')&&m.some(function(x){ return x.addedNodes.length; })) G3().sg.paint(); }).observe(ov,{childList:true}); var f0=v.follow; v.follow=function(){ S.cam=''; return f0(); }; }
   make(); S.ready=true; words();
   doc.addEventListener('exp:scene',function(e){ if(S.self) return; enter(e.detail&&typeof e.detail.i==='number'?e.detail.i:ROME.cur()); });
-  doc.addEventListener('click',function(e){ if(!D[S.i]||has('mv-explore')||!e.target.closest||narrating()) return; if(e.target.closest('#gvPlay,#widePlayBtn,#docentBtn')||(on(S.i)&&e.target.closest('#docentAllBtn'))){ e.preventDefault(); e.stopImmediatePropagation(); toggle(); } },true);
+  doc.addEventListener('click',function(e){ if(window.USAN_VOICE_PASS) return; if(!D[S.i]||has('mv-explore')||!e.target.closest||narrating()) return; if(e.target.closest('#gvPlay,#widePlayBtn,#docentBtn')||(on(S.i)&&e.target.closest('#docentAllBtn'))){ e.preventDefault(); e.stopImmediatePropagation(); toggle(); } },true);
+  (window.USAN_VOICE_GATES=window.USAN_VOICE_GATES||[]).push({ on:function(){ return !!D[S.i]&&!has('mv-explore'); }, playing:function(){ return !!gate.S.playing; }, full:function(){ gate.pause(); enter(S.i); } });
   new MutationObserver(function(){ relabel(); apply(true); strips(); tidy(); }).observe(root,{attributes:true,attributeFilter:['lang']});
   var ex=has('mv-explore'); new MutationObserver(function(){ var x=has('mv-explore'); if(x!==ex){ ex=x; if(x) gate.pause(); enter(S.i); S.started=x; } strips(); }).observe(root,{attributes:true,attributeFilter:['class']});
   addEventListener('resize',function(){ setTimeout(strips,60); }); enter(ROME.cur());
@@ -10337,18 +10338,30 @@ function applyEraText(){ var b = $('#uxEraBar'); if (b) b.setAttribute('aria-lab
 /* ───────── 하단 도크 정보 줄 (제목 | n / N 또는 0:00 / 0:34) + 도크 아이콘 ───────── */
 var durCache = {}, probeAudio = null;
 function fmtT(t){ if (!isFinite(t) || t < 0) return '0:00'; t = Math.floor(t); var m = Math.floor(t / 60), s = t % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+/* [2026-12-31] 0.8초마다 다시 불려도 받는 중인 파일은 건드리지 않는다(예전에는 매번 src 를 새로 넣어 느린 망에서 길이를 끝내 읽지 못했다).
+   실패하면 10초 뒤에 다시, 한 장면에 세 번까지만 */
+var probeFail = {};
 function probeDur(i, cb){
   if (durCache[i] != null){ if (cb) cb(durCache[i]); return; }
+  var f = probeFail[i];
+  if (f && (f.n >= 3 || Date.now() - f.t < 10000)) return;
   try {
-    if (!probeAudio){ probeAudio = new Audio(); probeAudio.preload = 'metadata'; }
-    var want = docUrl(i);
-    var onMeta = function(){
-      probeAudio.removeEventListener('loadedmetadata', onMeta);
-      if (probeAudio.__i === i && isFinite(probeAudio.duration) && probeAudio.duration > 0){ durCache[i] = probeAudio.duration; if (cb) cb(probeAudio.duration); }
-    };
-    probeAudio.addEventListener('loadedmetadata', onMeta);
-    probeAudio.__i = i;
-    probeAudio.src = want;
+    if (!probeAudio){
+      probeAudio = new Audio(); probeAudio.preload = 'metadata';
+      probeAudio.addEventListener('loadedmetadata', function(){
+        var k = probeAudio.__i, d = probeAudio.duration, fn = probeAudio.__cb;
+        probeAudio.__busy = false;
+        if (isFinite(d) && d > 0){ durCache[k] = d; if (fn) fn(d); }
+        else probeFail[k] = { n: ((probeFail[k] || {}).n || 0) + 1, t: Date.now() };
+      });
+      probeAudio.addEventListener('error', function(){
+        var k = probeAudio.__i; probeAudio.__busy = false;
+        probeFail[k] = { n: ((probeFail[k] || {}).n || 0) + 1, t: Date.now() };
+      });
+    }
+    if (probeAudio.__busy && probeAudio.__i === i){ probeAudio.__cb = cb; return; }
+    probeAudio.__i = i; probeAudio.__cb = cb; probeAudio.__busy = true;
+    probeAudio.src = docUrl(i);
   } catch (e) {}
 }
 function curStageClass(){ return root.classList.contains('ux-fold-2') ? 2 : root.classList.contains('ux-fold-1') ? 1 : 0; }

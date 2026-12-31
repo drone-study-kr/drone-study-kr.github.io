@@ -127,7 +127,8 @@ function build(){ box=doc.getElementById('mapbox'); svg=doc.getElementById('map'
   if(v&&v.stage){ stage0=v.stage; v.stage=function(k){ return typeof k==='number'&&D[S.i]&&on(S.i)&&!narr(S.i)?stage0():stage0(k); }; }
   make(); S.ready=true;
   doc.addEventListener('exp:scene',function(e){ if(S.self) return; enter(e.detail&&typeof e.detail.i==='number'?e.detail.i:ROME.cur()); });
-  doc.addEventListener('click',function(e){ if(!D[S.i]||!on(S.i)||narrating()||!e.target.closest) return; if(e.target.closest('#gvPlay,#widePlayBtn,#docentBtn,#docentAllBtn')){ e.preventDefault(); e.stopImmediatePropagation(); toggle(); } },true);
+  doc.addEventListener('click',function(e){ if(window.USAN_VOICE_PASS) return; if(!D[S.i]||!on(S.i)||narrating()||!e.target.closest) return; if(e.target.closest('#gvPlay,#widePlayBtn,#docentBtn,#docentAllBtn')){ e.preventDefault(); e.stopImmediatePropagation(); toggle(); } },true);
+  (window.USAN_VOICE_GATES=window.USAN_VOICE_GATES||[]).push({ on:function(){ return on(S.i); }, playing:function(){ return !!gate.S.playing; }, full:function(){ gate.pause(); enter(S.i); } });
   new MutationObserver(function(){ if(!D[S.i]) return; relabel(); apply(true); skipText(); }).observe(root,{attributes:true,attributeFilter:['lang']});
   var ex=root.classList.contains('mv-explore'), d3=is3d(); new MutationObserver(function(){ var x=root.classList.contains('mv-explore'), d=is3d(); if(x!==ex){ ex=x; if(x) gate.pause(); S.started=x; enter(S.i); } else if(d!==d3){ d3=d; if(D[S.i]) apply(true); } }).observe(root,{attributes:true,attributeFilter:['class']});
   addEventListener('resize',pos); enter(ROME.cur());

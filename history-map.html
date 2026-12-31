@@ -31,7 +31,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script defer src="assets/usannote-hud.js?v=1.0"></script>
+<script defer src="assets/usannote-hud.js?v=1.1"></script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1420">
 <meta name="description" content="한국사 영토·전투 3D 지구본 — 고조선부터 현대까지 5챕터 25장면, 음성 도슨트">
@@ -9806,18 +9806,30 @@ function applyEraText(){ var b = $('#uxEraBar'); if (b) b.setAttribute('aria-lab
 /* ───────── 하단 도크 정보 줄 (제목 | n / N 또는 0:00 / 0:34) + 도크 아이콘 ───────── */
 var durCache = {}, probeAudio = null;
 function fmtT(t){ if (!isFinite(t) || t < 0) return '0:00'; t = Math.floor(t); var m = Math.floor(t / 60), s = t % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+/* [2026-12-31] 0.8초마다 다시 불려도 받는 중인 파일은 건드리지 않는다(예전에는 매번 src 를 새로 넣어 느린 망에서 길이를 끝내 읽지 못했다).
+   실패하면 10초 뒤에 다시, 한 장면에 세 번까지만 */
+var probeFail = {};
 function probeDur(i, cb){
   if (durCache[i] != null){ if (cb) cb(durCache[i]); return; }
+  var f = probeFail[i];
+  if (f && (f.n >= 3 || Date.now() - f.t < 10000)) return;
   try {
-    if (!probeAudio){ probeAudio = new Audio(); probeAudio.preload = 'metadata'; }
-    var want = docUrl(i);
-    var onMeta = function(){
-      probeAudio.removeEventListener('loadedmetadata', onMeta);
-      if (probeAudio.__i === i && isFinite(probeAudio.duration) && probeAudio.duration > 0){ durCache[i] = probeAudio.duration; if (cb) cb(probeAudio.duration); }
-    };
-    probeAudio.addEventListener('loadedmetadata', onMeta);
-    probeAudio.__i = i;
-    probeAudio.src = want;
+    if (!probeAudio){
+      probeAudio = new Audio(); probeAudio.preload = 'metadata';
+      probeAudio.addEventListener('loadedmetadata', function(){
+        var k = probeAudio.__i, d = probeAudio.duration, fn = probeAudio.__cb;
+        probeAudio.__busy = false;
+        if (isFinite(d) && d > 0){ durCache[k] = d; if (fn) fn(d); }
+        else probeFail[k] = { n: ((probeFail[k] || {}).n || 0) + 1, t: Date.now() };
+      });
+      probeAudio.addEventListener('error', function(){
+        var k = probeAudio.__i; probeAudio.__busy = false;
+        probeFail[k] = { n: ((probeFail[k] || {}).n || 0) + 1, t: Date.now() };
+      });
+    }
+    if (probeAudio.__busy && probeAudio.__i === i){ probeAudio.__cb = cb; return; }
+    probeAudio.__i = i; probeAudio.__cb = cb; probeAudio.__busy = true;
+    probeAudio.src = docUrl(i);
   } catch (e) {}
 }
 function curStageClass(){ return root.classList.contains('ux-fold-2') ? 2 : root.classList.contains('ux-fold-1') ? 1 : 0; }

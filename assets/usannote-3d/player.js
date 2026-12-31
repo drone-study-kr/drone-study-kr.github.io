@@ -35,14 +35,18 @@
      · 재생/일시정지·스크럽·1×/2× 배속·클린 토글 리로드(?clean=1&t=..) 모두 엔진 시계 window.__U3D.time 과 동기 */
   var audioSrc = (typeof P.audio === 'string' && P.audio) ? P.audio : null;
   var audio = null, sndBtn = D.getElementById('u3dSound'), sndHint = D.getElementById('u3dSoundHint');
-  var soundOn = true, audioBlocked = false, audioDead = false, lastPlayTry = 0;
+  var soundOn = true, audioBlocked = false, audioDead = false, lastPlayTry = 0, loadTry = 0;
   /* ── 한국어 나레이션 슬롯 (narration.js 의 window.USAN_NARRATION[페이지 이름]) ──
-     · mp3 주소가 채워진 편에만 🔊 버튼이 생긴다. 비어 있으면 버튼도 Audio 도 만들지 않아 404 가 없다
+     · 실제 mp3 가 있는 편에만 🔊 버튼이 보인다. 자리표시(0바이트) 파일이면 숨긴 채 두고 내려받지도 않는다
      · 기본 OFF. 켜기 전에는 파일을 내려받지 않는다. 켜면 엔진 시계에 맞춰 그 자리부터 나온다 */
-  var NARR = null;
+  var NARR = null, narrWait = false;
   if (!audioSrc) {
     var slot = (W.USAN_NARRATION || {})[(location.pathname.split('/').pop() || '').replace(/\.html$/, '')];
-    if (typeof slot === 'string' && slot) { NARR = slot; audioSrc = slot; soundOn = false; }
+    if (typeof slot === 'string') {
+      /* 빈 칸이면 정해진 자리(audio/narration/<페이지 이름>-ko.mp3)를 본다. 실제 파일이 있을 때만 버튼이 나온다 */
+      if (!slot) { slot = 'audio/narration/' + (location.pathname.split('/').pop() || '').replace(/\.html$/, '') + '-ko.mp3'; narrWait = true; }
+      NARR = slot; audioSrc = slot; soundOn = false;
+    }
   }
   var NT = {
     ko: ['한국어 나레이션 켜기', '한국어 나레이션 끄기'], en: ['Turn on Korean narration', 'Turn off Korean narration'], ja: ['韓国語ナレーションをオン', '韓国語ナレーションをオフ'],
@@ -77,7 +81,8 @@
     sndBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
     sndBtn.setAttribute('data-blocked', need ? '1' : '0');
     var label = !soundOn ? '소리 켜기' : (need ? '소리 켜기 (탭하면 소리가 켜집니다)' : '소리 끄기');
-    if (NARR) { label = narrLabel(); sndBtn.hidden = audioDead; }
+    if (NARR) { label = narrLabel(); }
+    sndBtn.hidden = audioDead; sndBtn.style.display = audioDead ? 'none' : ''; /* .u3d-btn 의 display 가 hidden 을 이기므로 같이 적는다 */
     sndBtn.setAttribute('aria-label', label);
     sndBtn.title = label;
   }
@@ -101,10 +106,14 @@
     if (!audio || audioDead || !soundOn) return;
     if (sndBtn && e && e.target && sndBtn.contains && sndBtn.contains(e.target)) return; /* 소리 버튼 자체 클릭은 버튼 핸들러가 처리 */
     if (sndHint && e && e.target && sndHint.contains && sndHint.contains(e.target)) return;
+    if (e && e.target && playBtn.contains(e.target)) return; /* 재생 버튼은 아래 click 처리기가 바로 재생한다 */
     if (!audioBlocked) return;
     audioBlocked = false; paintSound();
     var h = hook();
-    if (h && h.playing) syncAudioTo(+h.time || 0, true);
+    if (!h || !h.playing) return;
+    syncAudioTo(+h.time || 0, true);
+    /* 막혀 있던 소리를 켜는 첫 탭이 화면(캔버스)의 일시정지까지 일으키지 않게 한다 */
+    if (e && e.type === 'click' && e.target && e.target.tagName === 'CANVAS') e.stopImmediatePropagation();
   }
 
   function hook() { return W.__U3D || null; }
@@ -157,10 +166,12 @@
   playBtn.addEventListener('click', function () {
     var h = hook();
     if (!h) return;
+    /* 소리 없이 저절로 재생 중일 때의 첫 탭은 멈춤이 아니라 소리 켜기 */
+    if (audio && !audioDead && soundOn && audioBlocked && h.playing) { audioBlocked = false; paintSound(); syncAudioTo(+h.time || 0, true); return; }
     h.toggle();
     paintPlay(!!h.playing);
     if (audio && !audioDead) {
-      if (h.playing) { if (soundOn && !audioBlocked) syncAudioTo(+h.time || 0, true); }
+      if (h.playing) { if (soundOn) { audioBlocked = false; paintSound(); syncAudioTo(+h.time || 0, true); } }
       else { try { audio.pause(); } catch (e) {} }
     }
   });
@@ -325,8 +336,8 @@
 
   /* ── 클린 오디오: 언락(첫 탭/키) · 소리 버튼 · 안내 알약 ── */
   if (audio) {
-    D.addEventListener('pointerdown', unlockSound, true);
-    D.addEventListener('touchstart', unlockSound, true);
+    /* 휴대폰은 손가락이 닿는 순간(pointerdown·touchstart)의 play() 를 사용자 조작으로 인정하지 않는다 → click 에서 푼다 */
+    D.addEventListener('click', unlockSound, true);
     D.addEventListener('keydown', unlockSound, true);
     if (sndHint) sndHint.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
@@ -350,7 +361,24 @@
         try { audio.pause(); } catch (err) {}
       }
     });
-    audio.addEventListener('error', function () { audioDead = true; audioBlocked = false; paintSound(); });
+    /* 길이를 읽기 전에 넣은 위치는 무시될 수 있으므로 읽은 뒤 한 번 더 맞춘다 */
+    audio.addEventListener('loadedmetadata', function () {
+      loadTry = 0;
+      var h = hook(), t = h ? +h.time || 0 : 0;
+      if (h && !audioOver(t) && Math.abs((+audio.currentTime || 0) - t) > 0.25) { try { audio.currentTime = t; } catch (e) {} }
+    });
+    /* 받다가 끊기면 두 번까지 다시 받고, 그래도 안 되면 소리 버튼을 거둔다 */
+    audio.addEventListener('error', function () {
+      if (audio.error && audio.error.code === 2 && loadTry < 2) { loadTry++; setTimeout(function () { audio.load(); }, 1500 * loadTry); return; }
+      audioDead = true; audioBlocked = false; paintSound();
+    });
+    if (narrWait) {
+      audioDead = true;
+      fetch(NARR, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
+        var n = r.headers.get('content-length');
+        if (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') && (n === null || +n >= 200)) { audioDead = false; paintSound(); }
+      }).catch(function () {});
+    }
   } else if (sndBtn) {
     sndBtn.hidden = true;
   }
