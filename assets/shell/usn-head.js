@@ -1,11 +1,12 @@
-/* 우산노트 공용 셸 · 머리 스크립트 v1.5 (2027-01-01)
-   페이지 <head> 에서 가장 먼저 동기 실행한다. 엔진보다 먼저 있어야 하는 여섯 가지만 담는다.
+/* 우산노트 공용 셸 · 머리 스크립트 v1.6 (2027-01-01)
+   페이지 <head> 에서 가장 먼저 동기 실행한다. 엔진보다 먼저 있어야 하는 일곱 가지만 담는다.
    ① USHELL.alt / USHELL.zd  카메라 거리에 사용자 배율(userZoomScale)을 곱한다. 자동 카메라가 정한 기본 거리는 건드리지 않는다
    ② USHELL.cap           화질 단계에 맞춘 DPR 상한 (절약 1.0)
    ③ 절약 단계의 점 입자 절반
    ④ <usn-select>      네이티브 <select> 를 대신하는 요소. 안드로이드 기본 선택 창이 뜨지 않는다
    ⑤ 설치 정보          <link rel="manifest"> 가 없는 페이지(명작관·스페셜 본편)에 /manifest.json 을, 모든 본편에 iOS 홈 화면 정보를, 구조화 데이터가 없는 편에 schema.org 정보를 이어 준다. 화면에는 아무것도 그리지 않는다
-   ⑥ 키보드           지도의 Space = 재생·멈춤, Esc = 펼친 ⚙ 접기, 안내 단추의 포커스 테두리. 열린 창의 Esc 는 그 창이 먼저 받는다 */
+   ⑥ 키보드           지도의 Space = 재생·멈춤, Esc = 펼친 ⚙ 접기, 안내 단추의 포커스 테두리. 열린 창의 Esc 는 그 창이 먼저 받는다
+   ⑦ 바깥 링크         새 창으로 여는 링크는 누르는 순간 rel="noopener noreferrer" 를 갖춘다(본편 안에 적힌 것까지) */
 (function(w,d){
 'use strict';
 if(w.USHELL) return;
@@ -76,6 +77,9 @@ if(!U.film){
   });
   d.addEventListener('DOMContentLoaded',function(){ if(!d.getElementById('gvPlay')&&!/-map(\.html)?$/.test(location.pathname)) return; var t=d.createElement('style'); t.id='usnHeadFocus'; t.textContent='html:not(#_#_) :is(#gvTutSkip,#gvTutNext):focus-visible{outline:2px solid #fbf7ee!important;outline-offset:2px!important}'; d.head.appendChild(t); });
 }
+
+/* ⑦ 바깥 링크 */
+['click','auxclick'].forEach(function(t){ d.addEventListener(t,function(e){ var a=e.target&&e.target.closest&&e.target.closest('a[target="_blank"]'); if(a) a.relList.add('noopener','noreferrer'); },true); });
 
 /* ④ 선택 상자 */
 var menu=null;
