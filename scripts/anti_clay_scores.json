@@ -1,12 +1,12 @@
 {
  "bible-map.html": {
   "verdict": "PASS",
-  "score": 86,
-  "hash": "40b6c5dc0522b886",
+  "score": 87,
+  "hash": "c96e203bae0826b6",
   "date": "2026-12-31",
   "scenes": [
-   88,
-   90,
+   89,
+   89,
    88,
    82,
    88,
@@ -18,13 +18,13 @@
  "crusades-map.html": {
   "verdict": "PASS",
   "score": 87,
-  "hash": "6ea229d21acf5437",
+  "hash": "b21b977ba482d4cf",
   "date": "2026-12-31",
   "scenes": [
-   91,
-   93,
    92,
-   95,
+   93,
+   91,
+   96,
    89,
    92,
    78
@@ -34,7 +34,7 @@
  "exploration-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "6cafdb1c30348261",
+  "hash": "d94aa290e84e88df",
   "date": "2026-12-31",
   "scenes": [
    96,
@@ -50,7 +50,7 @@
  "history-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "0e72751d1fdd7441",
+  "hash": "f5e2909e46efc86a",
   "date": "2026-12-31",
   "scenes": [
    96,
@@ -78,11 +78,11 @@
  },
  "money-power-map.html": {
   "verdict": "PASS",
-  "score": 86,
-  "hash": "3ea02b52f4ddd045",
+  "score": 87,
+  "hash": "1e0bdda446bdc8de",
   "date": "2026-12-31",
   "scenes": [
-   92,
+   93,
    93,
    95,
    88,
@@ -177,7 +177,7 @@
  "museum/human-migration-3d.html": {
   "verdict": "PASS",
   "score": 90,
-  "hash": "966766eef1809009",
+  "hash": "201a84612919d35c",
   "date": "2026-12-31",
   "scenes": [
    84,
@@ -186,7 +186,7 @@
    94,
    94,
    94,
-   92
+   93
   ],
   "why": []
  },
@@ -281,7 +281,7 @@
  "roman-empire-map.html": {
   "verdict": "PASS",
   "score": 93,
-  "hash": "5048a86eb92144bf",
+  "hash": "a4a8081ae62a9f29",
   "date": "2026-12-31",
   "scenes": [
    92,
@@ -290,7 +290,7 @@
    95,
    94,
    94,
-   94
+   95
   ],
   "why": []
  },
@@ -379,7 +379,7 @@
  "world-civ-map.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "b9d8a3dafae00335",
+  "hash": "2874f5599d6ccce2",
   "date": "2026-12-31",
   "scenes": [
    85,
@@ -394,8 +394,8 @@
  },
  "ww1-map.html": {
   "verdict": "PASS",
-  "score": 90,
-  "hash": "d04c7f9b8359bbaf",
+  "score": 89,
+  "hash": "2eefdadb5e8ddc46",
   "date": "2026-12-31",
   "scenes": [
    96,
@@ -411,7 +411,7 @@
  "ww2-map.html": {
   "verdict": "PASS",
   "score": 85,
-  "hash": "b6efe109d5fc1fb2",
+  "hash": "2495d11631d8424b",
   "date": "2026-12-31",
   "scenes": [
    90,
@@ -419,7 +419,7 @@
    91,
    90,
    93,
-   76,
+   75,
    87
   ],
   "why": []

@@ -17,7 +17,7 @@
 var D=document,R=D.documentElement,W=window,Q=null;
 try{Q=new URLSearchParams(location.search)}catch(e){}
 if(Q&&(Q.get('clean')==='1'||Q.has('card')||Q.get('preview')==='60'))return;
-var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=1',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=2',ME.src).href;
+var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=2',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=2',ME.src).href;
 var K={book:'usannote_wordbook_v1',maps:'usannote_vocab_v1',view:'usannote_wordbook_view_v1',theme:'usannote_wordbook_theme_v1',desc:'usannote_desc_v1',win:'usannote_wordbook_win_v1'};
 var LN=['한국어','English','日本語','繁體中文','简体中文'],LC=['ko','en','ja','zh-tw','zh-cn'],LT=['ko','en','ja','zh-Hant','zh-Hans'];
 var T={
@@ -178,7 +178,7 @@ R.setAttribute('data-uwb',MAP?'map':SLUG);R.classList.add(MAP?'uwb-m':'uwb');
 var DB={},WAIT={};
 function loadFile(f){
  if(WAIT[f])return WAIT[f];
- return WAIT[f]=fetch(BASE+f+'.json'+VER).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){j.map={};j.items.forEach(function(x){j.map[x.id]=x});DB[f]=j;return j}).catch(function(){WAIT[f]=null;return null})}
+ return WAIT[f]=fetch(BASE+f+'.json'+VER).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){j.map={};j.items.forEach(function(x){j.map[x.id]=x;/* 명언(항목 q, 5개국어): 설명 창·단어장·내려받기가 같은 것을 쓴다. scripts/quotes_manager.py 로만 넣는다 */if(x.q)x.l.forEach(function(l,k){l.q=x.q[k]})});DB[f]=j;return j}).catch(function(){WAIT[f]=null;return null})}
 function fileOf(p,id){return p==='earth-time-machine-3d'&&/^v\d+$/.test(id)?p+'-events':p}
 function item(p,id){var f=DB[fileOf(p,id)];return f&&f.map[id]||null}
 
@@ -349,7 +349,7 @@ function tick(force){
  if(x){var i=li(),l=x.l[i],y=c.y||l.y,rl=$('.usan-relic'),tail=A.more&&$(A.more),k=[i,c.id,c.only,rl?rl.textContent:'',tail?tail.textContent:''].join('|');
   if(cY.textContent!==y)cY.textContent=y;
   if(k!==sig){var fresh=sig.split('|')[1]!==String(c.id);sig=k;kSig='';if(cT.textContent!==l.t)cT.textContent=l.t;tabB.lastChild.textContent=l.t;tabB.setAttribute('aria-label',t('undock')+': '+l.t);tabB.title=t('undock');
-   cB.textContent='';cB.lang=LT[i];blocks(cB,c.only==null?l:{d:l.d.filter(function(z,n){return n===c.only})});if(tail&&tail.textContent.trim())cB.appendChild(el('p',null,tail.textContent.trim()));extras(cB,x,c.id,i);
+   cB.textContent='';cB.lang=LT[i];blocks(cB,c.only==null?l:{q:l.q,d:l.d.filter(function(z,n){return n===c.only})});if(tail&&tail.textContent.trim())cB.appendChild(el('p',null,tail.textContent.trim()));extras(cB,x,c.id,i);
    /* 작품별 그림(assets/inventions/figure.js)이 받는 신호. 단어장 창과 같은 모양의 자리를 내준다 */
    if(A.tall){cB.classList.add('uwb-now');cB.insertBefore(el('div','uwb-hd'),cB.firstChild);W.dispatchEvent(new CustomEvent('uwb:draw',{detail:{p:SLUG,id:c.id,l:l,lang:i,ui:i,now:cB}}))}
    cB.scrollTop=0;cX.hidden=!(A.off&&A.off());
@@ -420,6 +420,8 @@ function shut(){if(!dlg.open)return;dlg.close?dlg.close():dlg.removeAttribute('o
 /* 창이 닫히거나 옆으로 들어가면 멈춰 둔 장면을 이어 간다 */
 function rest(){if(held){held=false;try{A.play()}catch(e){}}}
 dlg.addEventListener('close',function(){rest();tick()});
+/* 별을 누르면 목록이 새로 그려져 초점이 창 밖으로 나간다. 그때도 Esc 로 닫힌다 */
+D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dlg.open&&D.activeElement===D.body){e.preventDefault();shut();if(bBook.isConnected)bBook.focus({preventScroll:true})}});
 hX.addEventListener('click',function(){shut();if(bBook.isConnected)bBook.focus({preventScroll:true})});
 
 /* ── 떠 있는 단어장 창 ──  자리와 크기는 화면 종류(세로 s · 가로 l · 넓은 화면 d)마다 [가로 비율, 세로 비율, 너비, 높이]로 남긴다 */
@@ -510,7 +512,8 @@ function blocks(to,l){
   if(typeof x!=='string'&&x.length===1){if(!m){m=el('p','uwb-meta');to.appendChild(m)}m.appendChild(el('span',null,x[0]));return}
   m=null;var p=el('p',typeof x==='string'?null:'uwb-lb');
   if(typeof x!=='string'){p.appendChild(el('b',null,x[0]));x=x[1]}
-  x.split('\n').forEach(function(s,k){if(k)p.appendChild(el('br'));p.appendChild(D.createTextNode(s))});to.appendChild(p)})}
+  x.split('\n').forEach(function(s,k){if(k)p.appendChild(el('br'));p.appendChild(D.createTextNode(s))});to.appendChild(p)});
+ if(l.q){var qf=el('figure','uwb-q'),qc=el('figcaption');qf.appendChild(el('blockquote',null,l.q.text));qc.appendChild(el('b',null,l.q.who));qc.appendChild(el('span',null,l.q.cap));qf.appendChild(qc);to.appendChild(qf)}}
 /* 이어진 항목 단추와 유물 3D 단추: 설명 창과 단어장 창이 함께 쓴다 */
 function extras(to,x,id,L,inDlg){
  var i=li(),f=DB[SLUG];
@@ -545,7 +548,7 @@ function sync(){tick(true);var n=book.length+extra().length;badge.textContent=n|
 
 /* ── 내려받기·출력 ── */
 function ready(){var f={};book.forEach(function(b){f[fileOf(b.p,b.id)]=1});var k=Object.keys(f);return Promise.all(k.map(loadFile)).then(function(r){if(r.some(function(x){return!x})){say(t('fail'));throw 0}return loadGloss()})}
-function lines(l){return l.d.map(function(x){return typeof x==='string'?x:x.length===1?x[0]:x[0]+': '+x[1]})}
+function lines(l){return l.d.map(function(x){return typeof x==='string'?x:x.length===1?x[0]:x[0]+': '+x[1]}).concat(l.q?['“'+l.q.text+'” — '+l.q.who+'. '+l.q.cap]:[])}
 function full(b){return item(b.p,b.id)||{l:b.l.map(function(l){return{t:l.t,y:l.y,s:l.s,d:[l.s]}})}}
 function save(name,b){var u=URL.createObjectURL(b),a=el('a');a.href=u;a.download=name;ui.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},60000)}
 var outW=null,making=false;
