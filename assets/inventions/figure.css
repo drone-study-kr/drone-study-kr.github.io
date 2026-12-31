@@ -1,0 +1,21 @@
+/* 인류 100대 발명품 — 설명 패널 그림 + 보기 전환 v1. 색은 단어장(usannote-wordbook.css)의 변수를 따른다 */
+#uwb .uwbf-bar{display:flex;gap:0;margin:12px 0 0;padding:3px;border:1px solid var(--ub-line);border-radius:11px}
+#uwb .uwbf-bar button{flex:1;min-width:0;min-height:44px;margin:0;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--ub-dim);font-size:14px;font-weight:600;white-space:nowrap}
+#uwb .uwbf-bar button[aria-pressed=true]{background:var(--ub-gold);color:var(--ub-on);font-weight:700}
+@media(hover:hover){#uwb .uwbf-bar button[aria-pressed=false]:hover{background:var(--ub-bg2);color:var(--ub-ink)}}
+#uwb .uwbf{margin:12px 0 0}
+#uwb .uwbf-box{border-radius:10px;overflow:hidden;background:#0a1222}
+#uwb .uwbf img{display:block;width:100%;height:auto;max-width:480px;margin:0 auto;aspect-ratio:4/3;object-fit:contain}
+/* 함께: 그림 옆으로 설명이 흐른다. 첫 화면에서 둘 다 보인다 */
+#uwb .uwb-now[data-fig=both] .uwbf{float:left;width:46%;margin:14px 14px 6px 0}
+#uwb .uwb-now[data-fig=both]>:is(.uwb-rel,.uwb-ag,.uwb-five){clear:both}
+#uwb .uwbf figcaption{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--ub-dim)}
+#uwb .uwbf figcaption a{font-size:inherit;color:var(--ub-gold);text-decoration:underline;text-underline-offset:3px}
+#uwb .uwb-now[data-fig=text] .uwbf,#uwb .uwb-now[data-fig=photo]>:not(.uwb-hd,.uwbf-bar,.uwbf){display:none}
+@media(max-height:480px) and (orientation:landscape){
+ #uwb .uwbf-bar{margin-top:8px}#uwb .uwbf-bar button{min-height:40px}
+ /* 가로로 눕힌 폰의 사진만: 왼쪽에 제목·단추, 오른쪽에 그림 */
+ #uwb .uwb-now[data-fig=photo]{display:grid;grid-template-columns:minmax(0,1fr) 262px;grid-template-rows:auto 1fr;gap:0 16px;align-items:start}
+ #uwb .uwb-now[data-fig=photo]>.uwb-hd{flex-wrap:wrap}#uwb .uwb-now[data-fig=photo]>.uwb-hd .uwb-star{margin:0 0 0 -10px}
+ #uwb .uwb-now[data-fig=photo]>.uwbf-bar{flex-direction:column;grid-column:1}#uwb .uwb-now[data-fig=photo]>.uwbf-bar button{flex:none;min-height:38px}
+ #uwb .uwb-now[data-fig=photo]>.uwbf{grid-column:2;grid-row:1/3;margin:0}}
