@@ -1,5 +1,5 @@
-/* USANNOTE · monuments v1.5.0 (2027-01-01)
-   지도 9편과 실크로드 3D 에 세우는 유적·유물. 쓰는 법: <script src="assets/monuments/monuments.js?v=1.5.0" defer></script> 한 줄.
+/* USANNOTE · monuments v1.5.1 (2027-01-01)
+   지도 9편과 실크로드 3D 에 세우는 유적·유물. 쓰는 법: <script src="assets/monuments/monuments.js?v=1.5.1" defer></script> 한 줄.
    · 그 자리가 화면에 들어오면 1.4초 만에 다 짓는다(BUILD): 25% 기초 · 65% 골조와 비계 · 95% 지붕·돔 · 100% 완공 광택. 같은 곳의 핀이 있으면 그 핀이 공개된 뒤에 짓는다
    · 재생 막대를 그 전으로 되감으면 같은 빠르기로 역순 분해된다. 일시정지 중에도 짓던 것은 마저 짓는다
    · 유적은 언제나 실제 위치에 선다. 빈자리를 찾아 다른 곳(바다·이웃 나라)에 짓지 않는다. 화면 밖에 있으면 그 자리가 보일 때까지 그리지 않는다
@@ -12,7 +12,7 @@
 (function () {
 'use strict';
 if (window.USAN_MON || /[?&](clean=1|preview=60)(&|$)/.test(location.search)) return;
-var D = document, R = D.documentElement, ME = D.currentScript, BASE = new URL('.', ME.src).href, V = '1.5.0';
+var D = document, R = D.documentElement, ME = D.currentScript, BASE = new URL('.', ME.src).href, V = '1.5.1';
 var page = (ME.getAttribute('data-page') || location.pathname.split('/').pop() || '').replace(/\.html$/, ''), SILK = page === 'silkroad-trade-3d';
 var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], GAP = 8, BUILD = 1.4, reduce = false;
 try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -176,9 +176,9 @@ function chip(slim) { var i = li(), n = D.createElement('strong'), y = D.createE
 function words() { if (!tip || !tipFor) return; if (mini) return chip(); tip.classList.remove('mini'); tip.textContent = ''; if (tipFor.bk && !tipFor.lb) { var nb = D.createElement('strong'); nb.textContent = tipFor.it.n[li()] + ' · '; nb.style.color = '#f0d48f'; tip.append(nb); } tip.append(tipFor.it.t[li()]); tip.lang = LANGS[li()]; tip.style.whiteSpace = 'nowrap'; tip.style.fontSize = ''; tip.style.lineHeight = ''; tip.style.width = 'max-content'; if (tip.scrollWidth > tip.clientWidth + 1) tip.style.fontSize = '12px'; if (tip.scrollWidth > tip.clientWidth + 1) tip.style.fontSize = '11px'; if (tip.scrollWidth > tip.clientWidth + 1) { tip.style.fontSize = '12px'; tip.style.whiteSpace = 'normal'; } }
 function shut() { tipFor = null; mini = full = false; if (tip) { tip.classList.remove('on'); tip.box = null; tip.tabIndex = -1; } }
 
-/* 경복궁이 조금씩 돌며 칸이 몇 px 넓어지면, 숨었다 다시 나오지 않고 그만큼만 비켜선다. 육지의 유적은 실제 위치에서 14px 을 넘지 않는다 */
+/* 경복궁이 조금씩 돌며 칸이 몇 px 넓어지면, 숨었다 다시 나오지 않고 그만큼만 비켜선다. 육지의 유적은 실제 위치에서 12px 을 넘지 않는다(M03) */
 function nudge(m, hard) {
-  if (!m.at || !m.off || !m.box) return false; var b = m.box, w = m.cw, h = m.ch, lim = m.ship ? 60 : 14, ow = hard.filter(function (r) { return r.own && hit(b, r, 0); }), best = null, bd = 13; if (!ow.length) return false; var r = ow[0];
+  if (!m.at || !m.off || !m.box) return false; var b = m.box, w = m.cw, h = m.ch, lim = m.ship ? 60 : 12, ow = hard.filter(function (r) { return r.own && hit(b, r, 0); }), best = null, bd = 13; if (!ow.length) return false; var r = ow[0];
   [[0, r[1] - 1 - b[3]], [0, r[3] + 1 - b[1]], [r[0] - 1 - b[2], 0], [r[2] + 1 - b[0], 0]].forEach(function (v) { var d = Math.abs(v[0] + v[1]); if (d >= bd || Math.hypot(m.off[0] + v[0] + w / 2, m.off[1] + v[1] + h * .84) > lim) return; var q = [b[0] + v[0], b[1] + v[1], b[2] + v[0], b[3] + v[1]]; if (q[0] < 0 || q[1] < 0 || q[2] > A.width || q[3] > A.height || !free(q, hard, 0)) return; bd = d; best = [v, q]; });
   if (!best) return false; m.off = [m.off[0] + best[0][0], m.off[1] + best[0][1]]; m.box = best[1]; return true;
 }
