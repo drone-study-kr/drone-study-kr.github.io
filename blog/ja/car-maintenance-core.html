@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自動車整備の要点まとめ：シャシー、ブレーキ、CAN、EVの安全</title>
+<meta name="description" content="トルクコンバーター、キャンバー・キャスター・トー、ベーパーロックとフェード、CANの終端抵抗、電気自動車の安全まで、間違えやすい内容を表で整理します。">
+<link rel="canonical" href="https://usannote.com/blog/ja/car-maintenance-core.html">
+<link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html">
+<link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html">
+<link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html">
+<link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="自動車整備の要点まとめ：シャシー、ブレーキ、CAN、EVの安全">
+<meta property="og:description" content="トルクコンバーター、キャンバー・キャスター・トー、ベーパーロックとフェード、CANの終端抵抗、電気自動車の安全まで、間違えやすい内容を表で整理します。">
+<meta property="og:url" content="https://usannote.com/blog/ja/car-maintenance-core.html">
+<meta property="og:image" content="https://usannote.com/usanspec/assets/og-automaster.jpg">
+<meta property="og:site_name" content="usannote.com">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "自動車整備の要点まとめ：シャシー、ブレーキ、CAN、EVの安全", "description": "トルクコンバーター、キャンバー・キャスター・トー、ベーパーロックとフェード、CANの終端抵抗、電気自動車の安全まで、間違えやすい内容を表で整理します。", "inLanguage": "ja", "image": ["https://usannote.com/usanspec/assets/og-automaster.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "publisher": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "mainEntityOfPage": "https://usannote.com/blog/ja/car-maintenance-core.html", "keywords": "自動車整備 基礎, トルクコンバーター ステーター, キャンバー キャスター トー, ベーパーロック フェード 違い, CAN 終端抵抗 60Ω, EV 高電圧 安全"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://usannote.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://usannote.com/blog/ja/"}, {"@type": "ListItem", "position": 3, "name": "自動車整備の要点まとめ：シャシー、ブレーキ、CAN、EVの安全", "item": "https://usannote.com/blog/ja/car-maintenance-core.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CAN配線の抵抗は、なぜ60 Ωが正常なのですか？", "acceptedAnswer": {"@type": "Answer", "text": "両端に120 Ωの抵抗が一つずつあり、並列になっているためです。電源を切って測ります。"}}, {"@type": "Question", "name": "電気自動車のオレンジ色の電線は何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "高電圧の配線です。所定の教育を受けていない人は触ってはいけません。"}}, {"@type": "Question", "name": "サービスプラグを抜いた後、なぜ待つのですか？", "acceptedAnswer": {"@type": "Answer", "text": "インバーター内のコンデンサーに残った電気が抜ける時間が必要です。待ち時間はメーカーの整備書に従います。"}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="ほかの言語"><a href="https://usannote.com/blog/ko/car-maintenance-core.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/car-maintenance-core.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/car-maintenance-core.html" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="https://usannote.com/blog/zh-tw/car-maintenance-core.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="https://usannote.com/blog/zh-cn/car-maintenance-core.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main>
+<nav class="crumb"><a href="https://usannote.com/">ホーム</a><span aria-hidden="true">/</span><a href="https://usannote.com/blog/ja/">ブログ</a></nav>
+<article>
+<h1>自動車整備の要点まとめ：シャシー、ブレーキ、CAN、EVの安全</h1>
+<img class="hero" src="https://usannote.com/usanspec/assets/og-automaster.jpg" width="1200" height="630" alt="自動車整備の要点まとめ：シャシー、ブレーキ、CAN、EVの安全の代表画面">
+<p class="lead">自動車整備の勉強は、部品名の暗記から始めがちです。それよりも、力と信号がどこへ流れるかを追うほうが記憶に残ります。この記事では、変速機、ホイールアライメント、ブレーキ、通信、高電圧の順に、混同しやすい用語を対にして整理します。</p>
+<h2>ステーターは止まっている時に働く</h2>
+<p>トルクコンバーターの中では、ポンプがオイルを送り、タービンがその力を受けます。ステーターは戻ってくるオイルの向きを変え、トルクを大きくします。発進時のように、ポンプとタービンの速度差が大きいほど効果が出ます。速度が近づくとステーターも一緒に回り、トルクはそれ以上大きくなりません。</p>
+<h2>前、横、上から見るタイヤ</h2>
+<p>キャンバーは前から、キャスターは横から、トーは上から見た角度です。キャンバーが過大だとタイヤの片側が先に減ります。キャスターは直進性と、ハンドルが戻る働きを助けます。トーがずれると、タイヤが斜めに引きずられて減ります。</p>
+<h2>ブレーキが効かない時の見分け方</h2>
+<p>ペダルがスポンジのように沈むなら、ブレーキ液が沸いて気泡ができたベーパーロックを疑います。ペダルは固いのに車が止まりにくければ、摩擦面が過熱したフェードかもしれません。長い下り坂ではエンジンブレーキを併用すると、両方を防げます。こうした症状が出たら運転をやめ、点検を受けてください。</p>
+<h2>要点まとめ表</h2>
+<div class="tbl"><table><thead><tr><th scope="col">混同しやすい組</th><th scope="col">見分ける基準</th></tr></thead><tbody><tr><th scope="row">キャンバーとキャスター</th><td>前者は片減り、後者は直進性と復元力</td></tr><tr><th scope="row">ベーパーロックとフェード</th><td>前者はブレーキ液、後者は摩擦面の問題</td></tr><tr><th scope="row">CANの60 Ωと120 Ω</th><td>60 Ωは正常、120 Ωは片側の終端が断線</td></tr><tr><th scope="row">インバーターとコンバーター</th><td>直流を交流に、電圧を上げ下げ</td></tr><tr><th scope="row">回生ブレーキと摩擦ブレーキ</th><td>前者はモーターが発電、後者はパッドの摩擦</td></tr></tbody></table></div>
+<h2>年表</h2>
+<ol class="tl"><li><span class="y">1886年</span><span>ベンツの自動車特許</span></li><li><span class="y">1912年</span><span>キャデラックが電動スターターを採用</span></li><li><span class="y">1939年</span><span>油圧式自動変速機の量産を発表</span></li><li><span class="y">1959年</span><span>ボルボの3点式シートベルト</span></li><li><span class="y">1978年</span><span>電子制御ABSを量産車に採用</span></li><li><span class="y">1986年</span><span>ボッシュがCAN通信を発表</span></li></ol>
+<h2>練習問題で確認</h2>
+<p><strong>クラッチペダルの遊びが小さすぎるときの現象は？</strong><br>レリーズベアリングが常に押され、密着が弱まって滑ります。切れ不良とギヤ音は遊びが大きいときです。</p>
+<p><strong>単純遊星歯車装置で後退（逆転）を得る方法は？</strong><br>キャリアが止まると遊星ピニオンがアイドラーになり、リングギヤが逆に回ります。2要素を一体にすると直結です。</p>
+<p><strong>トルクコンバーターのステーターの役割は？</strong><br>タービンから出たオイルをポンプの回転方向へ戻します。直結はロックアップクラッチの役割です。</p>
+<p><strong>軸距2.5m、外側前輪の切れ角30°、キングピン中心とタイヤ中心の距離0.2mのときの最小回転半径は？</strong><br>2.5 ÷ sin30° + 0.2 = 5.0 + 0.2 = 5.2m。</p>
+<p><strong>長い下り坂でフットブレーキだけを使い続けたらペダルが沈んだ。最も適切な原因は？</strong><br>沸騰したブレーキ液の気泡が縮んで圧力が伝わりません。エンジンブレーキを併用します。</p>
+<p><strong>サーキットテスターの使い方として正しいものは？</strong><br>抵抗モードではテスターが自ら電流を流すため、電源があると誤差や故障の原因になります。レンジは高い方から合わせます。</p>
+<p><strong>満充電の鉛蓄電池の20℃における電解液比重に最も近い値は？</strong><br>満充電で約1.280です。放電すると硫酸が減り、比重は1に近づきます。</p>
+<p><strong>点火コイルの2次コイルに高電圧が生じる瞬間は？</strong><br>電流が急に切れると磁束が急変し、相互誘導で高電圧が生じます。</p>
+<p><strong>60−2のトーンホイールを使うクランク角センサーは、クランク1回転で信号を何回出すか？</strong><br>60か所のうち2歯が欠けているので58回です。欠けた部分が基準位置です。</p>
+<p><strong>回生ブレーキ時の駆動モーターの役割は？</strong><br>車輪がモーターを回して発電し、インバーターが直流に変えて蓄えます。このときの抵抗が制動力です。</p>
+<p><strong>容量72kWhの電気自動車が電費5.0km/kWhで走る。バッテリーの80%を使うと走れる距離は？</strong><br>72 × 0.8 × 5.0 = 288km。360kmは100%使った場合です。</p>
+<p><strong>整備工場で配電盤が燃えた。韓国の分類で火災の等級は？</strong><br>電気火災はC級です。水をかけると感電するため、二酸化炭素や粉末消火器を使います。</p>
+<h2>よくある質問</h2>
+<h3>CAN配線の抵抗は、なぜ60 Ωが正常なのですか？</h3>
+<p>両端に120 Ωの抵抗が一つずつあり、並列になっているためです。電源を切って測ります。</p>
+<h3>電気自動車のオレンジ色の電線は何ですか？</h3>
+<p>高電圧の配線です。所定の教育を受けていない人は触ってはいけません。</p>
+<h3>サービスプラグを抜いた後、なぜ待つのですか？</h3>
+<p>インバーター内のコンデンサーに残った電気が抜ける時間が必要です。待ち時間はメーカーの整備書に従います。</p>
+<aside class="cta"><p>部品を分解して動きを確かめ、模擬試験50問で確認できます。</p><div><a class="btn" href="https://usannote.com/usanspec/cert/automaster/?lang=ja">3D実習を開く</a></div></aside>
+<p class="src">出典：<a href="https://usannote.com/">usannote.com</a></p>
+</article>
+<section class="rel"><h2>続けて読む</h2><ul><li><a href="workplace-safety-fall-confined-shock.html">労働安全の重要数値まとめ：墜落、密閉空間、感電（韓国基準）</a></li><li><a href="drone-flight-principles-airspace.html">ドローンの飛行原理と空域：4つのローター、150 m、管制圏（韓国）</a></li><li><a href="history-of-money-lydia-to-gold.html">お金の歴史まとめ：リディアの硬貨から金兌換の停止まで</a></li></ul></section>
+</main>
+<footer class="foot"><nav><a href="https://usannote.com/">ホーム</a><a href="https://usannote.com/privacy.html">プライバシーポリシー</a><a href="https://usannote.com/terms.html">利用規約</a><a href="https://usannote.com/contact.html">お問い合わせ</a></nav><p>usannote.com</p></footer>
+</body>
+</html>

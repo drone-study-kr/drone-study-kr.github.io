@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汽車維修重點整理：底盤、煞車、CAN與電動車安全</title>
+<meta name="description" content="用表格對照扭力轉換器、外傾角與後傾角、氣阻與熱衰退、CAN終端電阻、電動車高壓安全等容易混淆的概念。">
+<link rel="canonical" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html">
+<link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html">
+<link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html">
+<link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html">
+<link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="汽車維修重點整理：底盤、煞車、CAN與電動車安全">
+<meta property="og:description" content="用表格對照扭力轉換器、外傾角與後傾角、氣阻與熱衰退、CAN終端電阻、電動車高壓安全等容易混淆的概念。">
+<meta property="og:url" content="https://usannote.com/blog/zh-tw/car-maintenance-core.html">
+<meta property="og:image" content="https://usannote.com/usanspec/assets/og-automaster.jpg">
+<meta property="og:site_name" content="usannote.com">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "汽車維修重點整理：底盤、煞車、CAN與電動車安全", "description": "用表格對照扭力轉換器、外傾角與後傾角、氣阻與熱衰退、CAN終端電阻、電動車高壓安全等容易混淆的概念。", "inLanguage": "zh-Hant", "image": ["https://usannote.com/usanspec/assets/og-automaster.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "publisher": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "mainEntityOfPage": "https://usannote.com/blog/zh-tw/car-maintenance-core.html", "keywords": "汽車維修重點, 扭力轉換器定子, 外傾角後傾角前束, 氣阻熱衰退差別, CAN終端電阻60歐姆, 電動車高壓安全"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://usannote.com/"}, {"@type": "ListItem", "position": 2, "name": "部落格", "item": "https://usannote.com/blog/zh-tw/"}, {"@type": "ListItem", "position": 3, "name": "汽車維修重點整理：底盤、煞車、CAN與電動車安全", "item": "https://usannote.com/blog/zh-tw/car-maintenance-core.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CAN線路的電阻為什麼60 Ω才正常？", "acceptedAnswer": {"@type": "Answer", "text": "兩端各有一個120 Ω電阻，兩者並聯所以是60 Ω。量測時要先關閉電源。"}}, {"@type": "Question", "name": "電動車的橘色電線是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "高壓線路。沒有受過規定訓練的人不可以碰觸。"}}, {"@type": "Question", "name": "拔下維修開關後為什麼要等待？", "acceptedAnswer": {"@type": "Answer", "text": "逆變器內電容殘留的電需要時間放掉，等待時間請依車廠維修手冊。"}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="其他語言"><a href="https://usannote.com/blog/ko/car-maintenance-core.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/car-maintenance-core.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/car-maintenance-core.html" hreflang="ja" lang="ja">日本語</a><a href="https://usannote.com/blog/zh-tw/car-maintenance-core.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a><a href="https://usannote.com/blog/zh-cn/car-maintenance-core.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main>
+<nav class="crumb"><a href="https://usannote.com/">首頁</a><span aria-hidden="true">/</span><a href="https://usannote.com/blog/zh-tw/">部落格</a></nav>
+<article>
+<h1>汽車維修重點整理：底盤、煞車、CAN與電動車安全</h1>
+<img class="hero" src="https://usannote.com/usanspec/assets/og-automaster.jpg" width="1200" height="630" alt="汽車維修重點整理：底盤、煞車、CAN與電動車安全代表畫面">
+<p class="lead">剛學汽車維修時，很容易從死背零件名稱開始。其實順著力量與訊號的走向來理解，記得更牢。本文依照變速箱、車輪定位、煞車、通訊、高壓電的順序，把容易混淆的概念成對整理。</p>
+<h2>定子靜止時才在工作</h2>
+<p>在扭力轉換器裡，泵輪把油送出去，渦輪接收這股力量，定子則改變回流油液的方向，使扭力增大。像起步時那樣，泵輪與渦輪轉速差越大，效果越明顯。等兩者轉速接近，定子也會跟著轉，扭力就不再放大。</p>
+<h2>從前面、側面、上面看車輪</h2>
+<p>外傾角從車頭方向看，後傾角從側面看，前束則從上方看。外傾角過大，輪胎會有一側先磨掉。後傾角幫助車子直線行駛，也讓方向盤回正。前束不準時，輪胎會斜著被拖行而磨損。</p>
+<h2>煞車不靈時如何判斷原因</h2>
+<p>踏板像海綿一樣陷下去，可能是煞車油沸騰產生氣泡的氣阻。踏板很硬、車子卻停不太下來，則可能是摩擦面過熱的熱衰退。下長坡時搭配引擎煞車，兩種情況都能預防。一旦出現這些徵兆，請停止行駛並送檢。</p>
+<h2>重點整理表</h2>
+<div class="tbl"><table><thead><tr><th scope="col">容易混淆的組合</th><th scope="col">分辨方式</th></tr></thead><tbody><tr><th scope="row">外傾角與後傾角</th><td>前者影響偏磨，後者影響直進與回正</td></tr><tr><th scope="row">氣阻與熱衰退</th><td>前者問題在煞車油，後者在摩擦面</td></tr><tr><th scope="row">CAN的60 Ω與120 Ω</th><td>60 Ω為正常，120 Ω表示一端終端電阻斷路</td></tr><tr><th scope="row">逆變器與轉換器</th><td>直流變交流；升高或降低電壓</td></tr><tr><th scope="row">再生煞車與摩擦煞車</th><td>前者由馬達發電，後者靠來令片摩擦</td></tr></tbody></table></div>
+<h2>年表</h2>
+<ol class="tl"><li><span class="y">1886年</span><span>賓士取得汽車專利</span></li><li><span class="y">1912年</span><span>凱迪拉克採用電動起動裝置</span></li><li><span class="y">1939年</span><span>宣布量產液壓式自動變速箱</span></li><li><span class="y">1959年</span><span>富豪的三點式安全帶</span></li><li><span class="y">1978年</span><span>電子式ABS用於量產車</span></li><li><span class="y">1986年</span><span>博世發表CAN通訊</span></li></ol>
+<h2>用練習題確認</h2>
+<p><strong>離合器踏板自由行程過小時會發生什麼？</strong><br>釋放軸承持續受壓使壓緊力不足而打滑。分離不良與齒輪聲是行程過大的現象。</p>
+<p><strong>引擎 2,800rpm、一檔變速比 3.5、終傳比 4.0，直行時驅動輪轉速為多少？</strong><br>2,800 ÷ (3.5 × 4.0) = 200rpm。800 是漏算終傳比的結果。</p>
+<p><strong>單組行星齒輪如何得到倒檔（反轉）？</strong><br>行星架固定時行星齒輪成為惰輪，環齒輪反轉。鎖住兩元件則為直接傳動。</p>
+<p><strong>扭力轉換器中定子的作用為何？</strong><br>將渦輪流出的油導回泵輪旋轉方向。直接連接是鎖定離合器的作用。</p>
+<p><strong>設置後傾角的主要目的為何？</strong><br>如同腳踏車前輪，接地點落在轉向軸後方而自行回正。防止外張的是前束。</p>
+<p><strong>軸距 2.5m、外側前輪轉角 30°、大王銷中心至輪胎中心 0.2m，最小迴轉半徑為多少？</strong><br>2.5 ÷ sin30° + 0.2 = 5.0 + 0.2 = 5.2m。</p>
+<p><strong>在截面積 5cm² 的主缸施加 500N，截面積 20cm² 的輪缸產生多大的力？</strong><br>壓力相同，500 × (20 ÷ 5) = 2,000N，但移動距離為 1/4。</p>
+<p><strong>長下坡持續使用腳煞車後踏板下陷，最可能的原因為何？</strong><br>煞車油沸騰產生的氣泡被壓縮，壓力無法傳遞，應搭配引擎煞車。</p>
+<p><strong>車速 80km/h 時輪速降至 64km/h，滑移率為多少？</strong><br>(80 − 64) ÷ 80 = 20%。分母為車速，若除以輪速會得 25%。</p>
+<p><strong>下列三用電表使用方式何者正確？</strong><br>電阻檔由電表自行供電，帶電量測會產生誤差或損壞。檔位應由高至低。</p>
+<p><strong>滿電鉛酸電瓶在 20℃ 時的電解液比重最接近何值？</strong><br>滿電約 1.280，放電時硫酸減少，比重趨近 1。</p>
+<p><strong>說明起動馬達旋轉方向的定則為何？</strong><br>馬達用左手，發電機用右手。</p>
+<p><strong>點火線圈二次側產生高壓的時機為何？</strong><br>電流驟斷使磁通快速變化，經互感產生高壓。</p>
+<p><strong>氧化鋯含氧感知器維持約 0.9V，混合氣狀態為何？</strong><br>廢氣含氧越少電壓越高，濃時約 0.9V，稀時約 0.1V。</p>
+<p><strong>使用 60−2 齒環的曲軸位置感知器，曲軸每轉一圈產生幾個脈波？</strong><br>60 齒缺 2 齒，故為 58。缺齒處為基準位置。</p>
+<p><strong>冷氣冷媒的正確流動順序為何？</strong><br>壓縮後高溫冷媒在冷凝器液化，經膨脹閥降壓後蒸發。</p>
+<p><strong>回生煞車時驅動馬達的作用為何？</strong><br>車輪帶動馬達發電，變頻器轉為直流存入電池，產生的阻力即為制動力。</p>
+<p><strong>電池 72kWh 的電動車電耗里程為 5.0km/kWh，使用 80% 電量可行駛多遠？</strong><br>72 × 0.8 × 5.0 = 288km。360km 為使用 100% 的情況。</p>
+<p><strong>螺栓頭標示 10.9，標稱降伏強度為多少？</strong><br>前數 × 100 為抗拉強度 1,000MPa，其 0.9 倍 900MPa 為降伏強度。</p>
+<p><strong>維修廠配電盤起火，依韓國分類屬於哪一級火災？</strong><br>電氣火災為 C 類。潑水會觸電，應使用二氧化碳或乾粉滅火器。</p>
+<h2>常見問題</h2>
+<h3>CAN線路的電阻為什麼60 Ω才正常？</h3>
+<p>兩端各有一個120 Ω電阻，兩者並聯所以是60 Ω。量測時要先關閉電源。</p>
+<h3>電動車的橘色電線是什麼？</h3>
+<p>高壓線路。沒有受過規定訓練的人不可以碰觸。</p>
+<h3>拔下維修開關後為什麼要等待？</h3>
+<p>逆變器內電容殘留的電需要時間放掉，等待時間請依車廠維修手冊。</p>
+<aside class="cta"><p>拆解零件、確認動作，再用50題模擬考檢查自己。</p><div><a class="btn" href="https://usannote.com/usanspec/cert/automaster/?lang=zh-tw">前往3D實習</a></div></aside>
+<p class="src">資料來源：<a href="https://usannote.com/">usannote.com</a></p>
+</article>
+<section class="rel"><h2>延伸閱讀</h2><ul><li><a href="workplace-safety-fall-confined-shock.html">職場安全關鍵數值整理：墜落、密閉空間、觸電（韓國標準）</a></li><li><a href="drone-flight-principles-airspace.html">無人機飛行原理與空域：四個旋翼、150公尺、管制區（韓國）</a></li><li><a href="history-of-money-lydia-to-gold.html">貨幣的歷史整理：從呂底亞錢幣到停止兌換黃金</a></li></ul></section>
+</main>
+<footer class="foot"><nav><a href="https://usannote.com/">首頁</a><a href="https://usannote.com/privacy.html">隱私權政策</a><a href="https://usannote.com/terms.html">使用條款</a><a href="https://usannote.com/contact.html">聯絡我們</a></nav><p>usannote.com</p></footer>
+</body>
+</html>

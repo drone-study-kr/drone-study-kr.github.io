@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4대 역학 공식 정리: 열, 유체, 재료, 동역학 핵심과 함정</title>
+<meta name="description" content="카르노 효율, 베르누이 방정식, 보의 처짐, 고유진동수까지 기계 분야 필기에 나오는 4대 역학 핵심 공식을 예제와 함께 정리합니다.">
+<link rel="canonical" href="https://usannote.com/blog/ko/four-mechanics-formulas.html">
+<link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-mechanics-formulas.html">
+<link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-mechanics-formulas.html">
+<link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-mechanics-formulas.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html">
+<link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-mechanics-formulas.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="4대 역학 공식 정리: 열, 유체, 재료, 동역학 핵심과 함정">
+<meta property="og:description" content="카르노 효율, 베르누이 방정식, 보의 처짐, 고유진동수까지 기계 분야 필기에 나오는 4대 역학 핵심 공식을 예제와 함께 정리합니다.">
+<meta property="og:url" content="https://usannote.com/blog/ko/four-mechanics-formulas.html">
+<meta property="og:image" content="https://usannote.com/usanspec/assets/og-mech4.jpg">
+<meta property="og:site_name" content="usannote.com">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "4대 역학 공식 정리: 열, 유체, 재료, 동역학 핵심과 함정", "description": "카르노 효율, 베르누이 방정식, 보의 처짐, 고유진동수까지 기계 분야 필기에 나오는 4대 역학 핵심 공식을 예제와 함께 정리합니다.", "inLanguage": "ko", "image": ["https://usannote.com/usanspec/assets/og-mech4.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "우산노트", "url": "https://usannote.com/"}, "publisher": {"@type": "Organization", "name": "우산노트", "url": "https://usannote.com/"}, "mainEntityOfPage": "https://usannote.com/blog/ko/four-mechanics-formulas.html", "keywords": "4대 역학 공식, 카르노 효율 공식, 베르누이 방정식, 보의 처짐 공식, 고유진동수 공식, 레이놀즈수, 일반기계기사"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://usannote.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://usannote.com/blog/ko/"}, {"@type": "ListItem", "position": 3, "name": "4대 역학 공식 정리: 열, 유체, 재료, 동역학 핵심과 함정", "item": "https://usannote.com/blog/ko/four-mechanics-formulas.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "오토 사이클의 효율은 무엇으로 정해지나요?", "acceptedAnswer": {"@type": "Answer", "text": "압축비와 비열비입니다. 비열비 1.4, 압축비 8이면 이론 효율은 약 56.5%입니다. 연료를 더 넣어도 이 값은 바뀌지 않습니다."}}, {"@type": "Question", "name": "층류와 난류는 어떻게 나누나요?", "acceptedAnswer": {"@type": "Answer", "text": "원형 관에서는 레이놀즈수가 약 2,100 이하이면 층류, 4,000 이상이면 난류로 봅니다."}}, {"@type": "Question", "name": "타코마 다리는 공진 때문에 무너졌나요?", "acceptedAnswer": {"@type": "Answer", "text": "교과서에 공진의 예로 자주 나오지만, 바람과 다리의 움직임이 서로를 키운 공력 플러터로 설명하는 것이 더 정확합니다."}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">우산노트</a><nav class="lang" aria-label="다른 언어"><a href="https://usannote.com/blog/ko/four-mechanics-formulas.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="https://usannote.com/blog/en/four-mechanics-formulas.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/four-mechanics-formulas.html" hreflang="ja" lang="ja">日本語</a><a href="https://usannote.com/blog/zh-tw/four-mechanics-formulas.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="https://usannote.com/blog/zh-cn/four-mechanics-formulas.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main>
+<nav class="crumb"><a href="https://usannote.com/">홈</a><span aria-hidden="true">/</span><a href="https://usannote.com/blog/ko/">블로그</a></nav>
+<article>
+<h1>4대 역학 공식 정리: 열, 유체, 재료, 동역학 핵심과 함정</h1>
+<img class="hero" src="https://usannote.com/usanspec/assets/og-mech4.jpg" width="1200" height="630" alt="4대 역학 공식 정리: 열, 유체, 재료, 동역학 핵심과 함정 대표 화면">
+<p class="lead">열역학, 유체역학, 재료역학, 동역학은 따로 외우면 양이 많습니다. 그러나 묻는 것은 비슷합니다. 에너지가 어디로 갔는지, 힘을 받으면 얼마나 변하는지입니다. 과목마다 대표 공식 하나와 틀리기 쉬운 지점 하나씩을 골라 정리합니다.</p>
+<h2>열과 유체: 에너지의 자리 바꾸기</h2>
+<p>카르노 효율은 1 − T_L ÷ T_H이고 온도는 반드시 절대온도로 넣습니다. 327 ℃와 27 ℃는 600 K와 300 K이므로 효율은 50%입니다. 유체에서는 관의 지름이 절반이면 넓이가 4분의 1이라 유속이 4배가 됩니다. 속도 쪽으로 간 에너지만큼 압력이 낮아집니다.</p>
+<h2>재료: 높이가 폭보다 훨씬 중요하다</h2>
+<p>직사각형 보에서 높이를 2배로 하면 응력은 4분의 1, 처짐은 8분의 1이 됩니다. 폭을 2배로 하면 둘 다 절반이 될 뿐입니다. 마루를 받치는 장선을 눕히지 않고 세워 쓰는 이유입니다. 같은 하중이라면 외팔보 끝의 처짐은 단순보 가운데의 16배입니다.</p>
+<h2>동역학: 박자가 맞으면 커진다</h2>
+<p>고유 각진동수는 √(k ÷ m)입니다. 질량이 4배가 되면 4분의 1이 아니라 절반이 됩니다. 밖에서 흔드는 박자가 고유진동수와 같아지면 공진이 일어나고, 감쇠비가 0.1일 때 진폭은 약 5배가 됩니다. 기계를 설계할 때는 두 진동수를 서로 멀리 떼어 놓습니다.</p>
+<h2>핵심 요약표</h2>
+<div class="tbl"><table><thead><tr><th scope="col">과목</th><th scope="col">대표 공식</th><th scope="col">틀리기 쉬운 곳</th></tr></thead><tbody><tr><th scope="row">열역학</th><td>η = 1 − T_L ÷ T_H</td><td>섭씨를 그대로 넣음</td></tr><tr><th scope="row">유체역학</th><td>p + ½ρv² + ρgz = 일정</td><td>앞쪽 유속을 빼먹음</td></tr><tr><th scope="row">재료역학</th><td>δ = PL³ ÷ 48EI(단순보 중앙)</td><td>외팔보의 3EI와 섞음</td></tr><tr><th scope="row">동역학</th><td>ωₙ = √(k ÷ m)</td><td>rad/s와 Hz를 섞음</td></tr></tbody></table></div>
+<h2>연표</h2>
+<ol class="tl"><li><span class="y">1678년</span><span>훅이 용수철의 법칙 발표</span></li><li><span class="y">1687년</span><span>뉴턴의 『프린키피아』</span></li><li><span class="y">1738년</span><span>베르누이의 『유체역학』</span></li><li><span class="y">1824년</span><span>카르노의 열기관 연구</span></li><li><span class="y">1883년</span><span>레이놀즈의 관 속 흐름 실험</span></li><li><span class="y">1940년</span><span>타코마 다리 붕괴</span></li></ol>
+<h2>연습 문제로 확인</h2>
+<p><strong>압축비가 8인 오토 사이클의 이론 열효율은? (비열비 1.4)</strong><br>η = 1 − 8^(−0.4) = 1 − 0.435 = 56.5 %입니다. 43.5 %는 버리는 비율입니다.</p>
+<p><strong>카르노 사이클을 이루는 과정으로 옳은 것은?</strong><br>카르노는 등온 2 + 단열 2입니다. 정적 2 + 단열 2는 오토, 정압 2 + 단열 2는 브레이턴 사이클입니다.</p>
+<p><strong>P-V 선도에서 한 사이클의 곡선이 둘러싼 넓이가 뜻하는 것은?</strong><br>일은 ∫P dV이므로 둘러싼 넓이는 순일입니다. 한 사이클을 돌면 내부에너지 변화는 0입니다.</p>
+<p><strong>유속이 9.8 m/s인 물의 속도수두는? (중력가속도 9.8 m/s²)</strong><br>v² ÷ 2g = 9.8² ÷ (2 × 9.8) = 4.9 m입니다. 에너지선과 수력구배선의 간격이 속도수두입니다.</p>
+<p><strong>베르누이 방정식의 가정이 아닌 것은?</strong><br>베르누이 방정식은 점성을 무시합니다. 마찰이 있으면 손실수두를 더한 식을 써야 합니다.</p>
+<p><strong>지름 100 mm 관에 동점성계수 1 × 10⁻⁶ m²/s인 물이 2 m/s로 흐릅니다. 레이놀즈수와 흐름의 종류는?</strong><br>Re = vD ÷ ν = 2 × 0.1 ÷ 10⁻⁶ = 200,000입니다. 관 흐름은 약 2,100 이하면 층류, 4,000 이상이면 난류입니다.</p>
+<p><strong>길이 2 m인 단순보 중앙에 10 kN의 집중하중이 작용합니다. 최대 굽힘모멘트는?</strong><br>M = PL ÷ 4 = 10 × 2 ÷ 4 = 5 kN·m입니다. 20 kN·m은 외팔보 끝에 실었을 때입니다.</p>
+<p><strong>길이 L인 외팔보의 자유단에 집중하중 P가 작용할 때 최대 처짐은?</strong><br>외팔보 끝 집중하중은 PL³ ÷ 3EI입니다. PL³ ÷ 48EI는 단순보 중앙 집중하중일 때입니다.</p>
+<p><strong>중앙에 집중하중을 받는 단순보의 길이만 2배로 하면 최대 처짐은 몇 배가 됩니까?</strong><br>δ = PL³ ÷ 48EI이므로 2³ = 8배입니다. 등분포하중 w가 일정하면 L⁴에 비례해 16배입니다.</p>
+<p><strong>질량 2 kg이 스프링 상수 200 N/m인 스프링에 달려 있습니다. 고유 각진동수는?</strong><br>ωₙ = √(k ÷ m) = √(200 ÷ 2) = 10 rad/s입니다. 1.6은 Hz로 바꾼 값입니다.</p>
+<p><strong>스프링 상수는 그대로 두고 질량을 4배로 하면 고유진동수는 몇 배가 됩니까?</strong><br>고유진동수는 √(1 ÷ m)에 비례하므로 √(1 ÷ 4) = 1/2배입니다.</p>
+<p><strong>질량 2 kg, 스프링 상수 200 N/m인 진동계의 임계감쇠계수는?</strong><br>c = 2√(mk) = 2√(2 × 200) = 40 N·s/m입니다. 20은 앞의 2를 빠뜨린 값입니다.</p>
+<h2>자주 묻는 질문</h2>
+<h3>오토 사이클의 효율은 무엇으로 정해지나요?</h3>
+<p>압축비와 비열비입니다. 비열비 1.4, 압축비 8이면 이론 효율은 약 56.5%입니다. 연료를 더 넣어도 이 값은 바뀌지 않습니다.</p>
+<h3>층류와 난류는 어떻게 나누나요?</h3>
+<p>원형 관에서는 레이놀즈수가 약 2,100 이하이면 층류, 4,000 이상이면 난류로 봅니다.</p>
+<h3>타코마 다리는 공진 때문에 무너졌나요?</h3>
+<p>교과서에 공진의 예로 자주 나오지만, 바람과 다리의 움직임이 서로를 키운 공력 플러터로 설명하는 것이 더 정확합니다.</p>
+<aside class="cta"><p>숫자를 바꾸며 피스톤, 관, 보, 스프링의 반응을 확인할 수 있습니다.</p><div><a class="btn" href="https://usannote.com/usanspec/cert/mech4/">3D 실습 바로가기</a></div></aside>
+<p class="src">자료 출처: <a href="https://usannote.com/">usannote.com</a></p>
+</article>
+<section class="rel"><h2>이어서 읽기</h2><ul><li><a href="electrical-rlc-motor-transformer.html">전기공학 핵심 정리: RLC 공진, 유도전동기 슬립, 변압기</a></li><li><a href="four-stroke-engine-cycle.html">4행정 엔진 원리 총정리: 흡입, 압축, 폭발, 배기와 밸브 시기</a></li><li><a href="100-inventions-timeline.html">인류 발명품 연표: 불에서 스마트폰까지 순서와 연결 관계</a></li></ul></section>
+</main>
+<footer class="foot"><nav><a href="https://usannote.com/">홈</a><a href="https://usannote.com/privacy.html">개인정보처리방침</a><a href="https://usannote.com/terms.html">이용약관</a><a href="https://usannote.com/contact.html">문의</a></nav><p>usannote.com</p></footer>
+</body>
+</html>

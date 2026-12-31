@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전기공학 핵심 정리: RLC 공진, 유도전동기 슬립, 변압기</title>
+<meta name="description" content="RLC 공진주파수, 3상 회전자계와 슬립, 변압기 권수비를 공식과 예제, 표로 정리합니다. 전기기사 필기에서 자주 틀리는 함정도 함께 짚습니다.">
+<link rel="canonical" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="전기공학 핵심 정리: RLC 공진, 유도전동기 슬립, 변압기">
+<meta property="og:description" content="RLC 공진주파수, 3상 회전자계와 슬립, 변압기 권수비를 공식과 예제, 표로 정리합니다. 전기기사 필기에서 자주 틀리는 함정도 함께 짚습니다.">
+<meta property="og:url" content="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html">
+<meta property="og:image" content="https://usannote.com/usanspec/assets/og-electric.jpg">
+<meta property="og:site_name" content="usannote.com">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "전기공학 핵심 정리: RLC 공진, 유도전동기 슬립, 변압기", "description": "RLC 공진주파수, 3상 회전자계와 슬립, 변압기 권수비를 공식과 예제, 표로 정리합니다. 전기기사 필기에서 자주 틀리는 함정도 함께 짚습니다.", "inLanguage": "ko", "image": ["https://usannote.com/usanspec/assets/og-electric.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "우산노트", "url": "https://usannote.com/"}, "publisher": {"@type": "Organization", "name": "우산노트", "url": "https://usannote.com/"}, "mainEntityOfPage": "https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html", "keywords": "RLC 공진주파수 공식, 유도전동기 슬립, 동기속도 공식, 변압기 권수비, 3상 역회전, 전기기사 필기 정리"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://usannote.com/"}, {"@type": "ListItem", "position": 2, "name": "블로그", "item": "https://usannote.com/blog/ko/"}, {"@type": "ListItem", "position": 3, "name": "전기공학 핵심 정리: RLC 공진, 유도전동기 슬립, 변압기", "item": "https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "3상 전동기를 거꾸로 돌리려면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "3선 가운데 2선을 서로 바꾸면 자기장이 반대로 돕니다. 실제 결선은 전원을 끊고 자격이 있는 사람이 해야 합니다."}}, {"@type": "Question", "name": "저항을 바꾸면 직렬 공진주파수도 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "이상적인 직렬 회로에서는 바뀌지 않습니다. 저항은 곡선이 얼마나 뾰족한지를 정합니다."}}, {"@type": "Question", "name": "회전자계의 크기는 한 상의 몇 배인가요?", "acceptedAnswer": {"@type": "Answer", "text": "평형 3상에서는 한 상 최댓값의 1.5배로 일정합니다."}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">우산노트</a><nav class="lang" aria-label="다른 언어"><a href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html" hreflang="ko" lang="ko" aria-current="true">한국어</a><a href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html" hreflang="ja" lang="ja">日本語</a><a href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main>
+<nav class="crumb"><a href="https://usannote.com/">홈</a><span aria-hidden="true">/</span><a href="https://usannote.com/blog/ko/">블로그</a></nav>
+<article>
+<h1>전기공학 핵심 정리: RLC 공진, 유도전동기 슬립, 변압기</h1>
+<img class="hero" src="https://usannote.com/usanspec/assets/og-electric.jpg" width="1200" height="630" alt="전기공학 핵심 정리: RLC 공진, 유도전동기 슬립, 변압기 대표 화면">
+<p class="lead">전기 문제가 어려운 까닭은 눈에 보이지 않기 때문입니다. 대신 세 장면을 떠올려 보세요. 서로 힘을 지우는 코일과 콘덴서, 원을 그리며 도는 자석의 힘, 철심으로 이어진 두 코일입니다. RLC 공진, 유도전동기, 변압기가 차례로 여기에 해당합니다.</p>
+<h2>공진: 코일과 콘덴서가 서로를 지운다</h2>
+<p>코일은 주파수가 높을수록, 콘덴서는 낮을수록 전류를 막습니다. 두 값이 같아지는 주파수가 f₀ = 1 ÷ (2π√(LC))입니다. L이 100 mH, C가 100 µF이면 약 50.3 Hz입니다. 직렬 회로에서는 이때 저항만 남아 전류가 가장 커지고, 병렬 회로에서는 반대로 가장 작아집니다.</p>
+<h2>전동기: 따라잡으면 힘이 사라진다</h2>
+<p>120°씩 떨어진 세 코일에 3상 전류를 넣으면 자기장이 원을 그리며 돕니다. 4극, 60 Hz라면 동기속도는 120 × 60 ÷ 4 = 1,800 rpm입니다. 회전자는 이보다 조금 늦게 돕니다. 속도가 같아지면 자속을 끊지 못해 전류도 토크도 생기지 않기 때문입니다. 1,728 rpm이면 슬립은 4%입니다.</p>
+<h2>변압기: 전압은 권수대로, 전류는 거꾸로</h2>
+<p>권수비가 5이면 1차 220 V는 2차에서 44 V가 됩니다. 전류는 거꾸로 5배가 됩니다. 들어간 전력과 나온 전력이 같아야 하기 때문입니다. 일정한 직류를 넣으면 자속이 변하지 않아 2차에 전압이 나오지 않고, 1차 권선만 과열될 수 있습니다.</p>
+<h2>핵심 요약표</h2>
+<div class="tbl"><table><thead><tr><th scope="col">주제</th><th scope="col">공식</th><th scope="col">자주 틀리는 곳</th></tr></thead><tbody><tr><th scope="row">공진주파수</th><td>f₀ = 1 ÷ (2π√(LC))</td><td>2π로 나누지 않아 rad/s로 답함</td></tr><tr><th scope="row">동기속도</th><td>Ns = 120f ÷ P</td><td>극수 대신 극쌍수를 넣음</td></tr><tr><th scope="row">슬립</th><td>s = (Ns − N) ÷ Ns</td><td>분모에 회전자 속도를 넣음</td></tr><tr><th scope="row">권수비</th><td>a = N₁ ÷ N₂ = V₁ ÷ V₂ = I₂ ÷ I₁</td><td>전류도 비례한다고 봄</td></tr><tr><th scope="row">저항 환산</th><td>R₁ = a² × R₂</td><td>a를 한 번만 곱함</td></tr></tbody></table></div>
+<h2>연표</h2>
+<ol class="tl"><li><span class="y">1820년</span><span>외르스테드가 전류의 자기 작용 발견</span></li><li><span class="y">1831년</span><span>패러데이의 전자기 유도</span></li><li><span class="y">1885년</span><span>부다페스트에서 실용 변압기 제작</span></li><li><span class="y">1888년</span><span>테슬라의 유도전동기 특허</span></li><li><span class="y">1891년</span><span>라우펜에서 프랑크푸르트까지 3상 송전</span></li></ol>
+<h2>연습 문제로 확인</h2>
+<p><strong>L = 100 mH, C = 100 μF인 직렬 회로의 공진주파수는 약 얼마인가?</strong><br>√(LC) = √(0.1 × 0.0001) = 0.003162이므로 f₀ = 1 ÷ (2π × 0.003162) = 50.3 Hz입니다. 316.2는 각주파수(rad/s)입니다.</p>
+<p><strong>R-L-C 직렬 회로가 공진 상태일 때 옳은 설명은?</strong><br>X_L = X_C로 서로 지워져 Z = R만 남습니다. 임피던스가 최소라 전류는 최대이고 역률은 1입니다.</p>
+<p><strong>R, L, C를 병렬로 연결한 이상적인 회로가 공진할 때 옳은 설명은?</strong><br>코일과 콘덴서의 전류가 크기는 같고 방향이 반대라 전원에서는 지워집니다. 임피던스는 R로 최대, 전체 전류는 최소입니다. 두 소자 사이에는 전류가 계속 돕니다.</p>
+<p><strong>60 Hz, 4극 유도전동기의 동기속도는?</strong><br>N_s = 120 × 60 ÷ 4 = 1,800 rpm입니다. 극쌍수 2를 넣으면 3,600이 되어 틀립니다.</p>
+<p><strong>60 Hz, 4극 유도전동기가 1,728 rpm으로 회전한다. 슬립은?</strong><br>s = (1,800 − 1,728) ÷ 1,800 = 0.04 = 4 %입니다. 1,728로 나누면 4.2 %가 되어 틀립니다.</p>
+<p><strong>3상 유도전동기의 회전 방향을 바꾸는 방법으로 옳은 것은?</strong><br>2선을 바꾸면 상순이 뒤집혀 회전자계가 거꾸로 돕니다. 3선을 모두 옮기면 상순이 그대로라 방향도 그대로입니다.</p>
+<p><strong>유도전동기의 2차 입력이 10,000 W, 슬립이 4 %일 때 2차 동손은?</strong><br>2차 동손 = s × P₂ = 0.04 × 10,000 = 400 W입니다. 9,600 W는 기계적 출력 (1 − s)P₂입니다.</p>
+<p><strong>1차 권수 500회, 2차 권수 100회인 이상 변압기의 1차에 220 V를 가했다. 2차 전압은?</strong><br>a = 500 ÷ 100 = 5이므로 V₂ = 220 ÷ 5 = 44 V입니다. 곱하면 1,100 V가 되어 틀립니다.</p>
+<p><strong>변압기 1차에 크기가 일정한 직류 전압을 계속 가하면 2차 권선은 어떻게 되는가?</strong><br>유도기전력은 자속이 변할 때만 생깁니다. 직류는 자속이 일정해 2차 전압이 0이고, 1차에는 권선 저항만 남아 큰 전류로 과열될 수 있습니다.</p>
+<p><strong>변압기 철심의 와전류손을 줄이는 방법으로 가장 알맞은 것은?</strong><br>와전류손은 강판 두께의 제곱에 비례합니다. 그래서 얇은 강판을 절연해 겹친 성층 철심을 씁니다. 주파수와 자속밀도를 높이면 오히려 늘어납니다.</p>
+<h2>자주 묻는 질문</h2>
+<h3>3상 전동기를 거꾸로 돌리려면 어떻게 하나요?</h3>
+<p>3선 가운데 2선을 서로 바꾸면 자기장이 반대로 돕니다. 실제 결선은 전원을 끊고 자격이 있는 사람이 해야 합니다.</p>
+<h3>저항을 바꾸면 직렬 공진주파수도 바뀌나요?</h3>
+<p>이상적인 직렬 회로에서는 바뀌지 않습니다. 저항은 곡선이 얼마나 뾰족한지를 정합니다.</p>
+<h3>회전자계의 크기는 한 상의 몇 배인가요?</h3>
+<p>평형 3상에서는 한 상 최댓값의 1.5배로 일정합니다.</p>
+<aside class="cta"><p>주파수, 극수, 권수비를 바꾸며 전류와 자기장의 움직임을 볼 수 있습니다.</p><div><a class="btn" href="https://usannote.com/usanspec/cert/electric/">3D 실습 바로가기</a></div></aside>
+<p class="src">자료 출처: <a href="https://usannote.com/">usannote.com</a></p>
+</article>
+<section class="rel"><h2>이어서 읽기</h2><ul><li><a href="four-stroke-engine-cycle.html">4행정 엔진 원리 총정리: 흡입, 압축, 폭발, 배기와 밸브 시기</a></li><li><a href="car-maintenance-core.html">자동차 정비 핵심 정리: 섀시, 브레이크, 전기, 친환경차</a></li><li><a href="silk-road-trade-routes.html">실크로드 경로와 교역품: 오아시스길과 바닷길 한눈에</a></li></ul></section>
+</main>
+<footer class="foot"><nav><a href="https://usannote.com/">홈</a><a href="https://usannote.com/privacy.html">개인정보처리방침</a><a href="https://usannote.com/terms.html">이용약관</a><a href="https://usannote.com/contact.html">문의</a></nav><p>usannote.com</p></footer>
+</body>
+</html>

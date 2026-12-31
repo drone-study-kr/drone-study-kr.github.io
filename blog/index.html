@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>우산노트 블로그</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/blog.css">
+<script>
+/* 언어: 홈에서 고른 usan_lang > 브라우저 언어 */
+(function(){var s=null,A={ko:1,en:1,ja:1,'zh-tw':1,'zh-cn':1};try{s=localStorage.getItem('usan_lang')}catch(e){}
+s=String(s||navigator.language||'ko').toLowerCase();if(!A[s])s=/^zh/.test(s)?(/tw|hk|mo|hant/.test(s)?'zh-tw':'zh-cn'):A[s.slice(0,2)]?s.slice(0,2):'en';
+location.replace(s+'/')})();
+</script>
+</head>
+<body>
+<main><h1>우산노트 블로그</h1><ul><li><a href="ko/">한국어</a></li><li><a href="en/" lang="en">English</a></li><li><a href="ja/" lang="ja">日本語</a></li><li><a href="zh-tw/" lang="zh-Hant">繁體中文</a></li><li><a href="zh-cn/" lang="zh-Hans">简体中文</a></li></ul></main>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時</title>
+<meta name="description" content="用表格與例題整理四行程引擎的作動順序、曲軸與凸輪軸轉速比、氣門重疊、壓縮比與排氣量計算。">
+<link rel="canonical" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時">
+<meta property="og:description" content="用表格與例題整理四行程引擎的作動順序、曲軸與凸輪軸轉速比、氣門重疊、壓縮比與排氣量計算。">
+<meta property="og:url" content="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html">
+<meta property="og:image" content="https://usannote.com/usanspec/assets/og-auto-4stroke.jpg">
+<meta property="og:site_name" content="usannote.com">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時", "description": "用表格與例題整理四行程引擎的作動順序、曲軸與凸輪軸轉速比、氣門重疊、壓縮比與排氣量計算。", "inLanguage": "zh-Hant", "image": ["https://usannote.com/usanspec/assets/og-auto-4stroke.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "publisher": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "mainEntityOfPage": "https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html", "keywords": "四行程引擎原理, 進氣壓縮動力排氣, 氣門重疊, 壓縮比計算, 排氣量計算, 點火順序"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://usannote.com/"}, {"@type": "ListItem", "position": 2, "name": "部落格", "item": "https://usannote.com/blog/zh-tw/"}, {"@type": "ListItem", "position": 3, "name": "四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時", "item": "https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "曲軸3,000 rpm時，凸輪軸是多少rpm？", "acceptedAnswer": {"@type": "Answer", "text": "一半，也就是1,500 rpm，因為氣門每720°只需要開啟一次。"}}, {"@type": "Question", "name": "四缸引擎每隔幾度點火一次？", "acceptedAnswer": {"@type": "Answer", "text": "720°除以4，每180°一次。常見的點火順序是1-3-4-2。"}}, {"@type": "Question", "name": "壓縮比越高越好嗎？", "acceptedAnswer": {"@type": "Answer", "text": "理論效率會提高，但汽油引擎容易爆震，所以有上限。"}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="其他語言"><a href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/four-stroke-engine-cycle.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html" hreflang="ja" lang="ja">日本語</a><a href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a><a href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main>
+<nav class="crumb"><a href="https://usannote.com/">首頁</a><span aria-hidden="true">/</span><a href="https://usannote.com/blog/zh-tw/">部落格</a></nav>
+<article>
+<h1>四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時</h1>
+<img class="hero" src="https://usannote.com/usanspec/assets/og-auto-4stroke.jpg" width="1200" height="630" alt="四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時代表畫面">
+<p class="lead">四行程引擎完成進氣、壓縮、動力、排氣各一次，曲軸要轉2圈，也就是720°。真正產生動力的只有動力行程，而凸輪軸在同一段時間只轉1圈。弄懂這三句話，氣門正時和計算題就容易多了。</p>
+<h2>活塞四次往返之間發生的事</h2>
+<p>進氣時活塞下行，吸入空氣與燃料。壓縮時兩個氣門都關閉，活塞上行，把混合氣壓到約10分之1。快到頂端時火星塞點火，燃燒的氣體推動活塞向下。最後排氣門打開，把燒過的氣體排出去。</p>
+<h2>氣門為什麼要早開晚關</h2>
+<p>空氣開始流動需要時間，所以進氣門會在上死點之前先開，過了下死點才關。排氣末段與進氣初段之間，兩個氣門會同時開啟一小段，這就是氣門重疊。以3D模型的數值計算，15° + 17° = 32°。</p>
+<h2>計算前先統一單位</h2>
+<p>以缸徑86 mm、行程86 mm的四缸引擎為例，先把長度換成公分，再計算0.785 × 8.6 × 8.6 × 8.6 × 4，約為1,998 cc。壓縮比等於1 + 行程容積 ÷ 燃燒室容積。499 cc除以55.5 cc再加1，大約是10。</p>
+<h2>重點整理表</h2>
+<div class="tbl"><table><thead><tr><th scope="col">行程</th><th scope="col">活塞</th><th scope="col">進氣門</th><th scope="col">排氣門</th><th scope="col">曲軸角度</th></tr></thead><tbody><tr><th scope="row">進氣</th><td>下行</td><td>開</td><td>關</td><td>0至180°</td></tr><tr><th scope="row">壓縮</th><td>上行</td><td>關</td><td>關</td><td>180至360°</td></tr><tr><th scope="row">動力</th><td>下行</td><td>關</td><td>關</td><td>360至540°</td></tr><tr><th scope="row">排氣</th><td>上行</td><td>關</td><td>開</td><td>540至720°</td></tr></tbody></table></div>
+<h2>年表</h2>
+<ol class="tl"><li><span class="y">1862年</span><span>博·德羅夏取得四行程原理專利</span></li><li><span class="y">1876年</span><span>奧托製成四行程瓦斯引擎</span></li><li><span class="y">1885年</span><span>戴姆勒與邁巴赫的高速引擎</span></li><li><span class="y">1886年</span><span>賓士取得汽車專利</span></li><li><span class="y">1893年</span><span>狄塞爾取得壓燃引擎專利</span></li></ol>
+<h2>用練習題確認</h2>
+<p><strong>柴油引擎的著火方式為何？</strong><br>只壓縮空氣使其高溫後噴入燃料。預熱塞僅用於輔助冷車起動。</p>
+<p><strong>單缸二行程引擎以 2,000rpm 運轉時，每分鐘做功幾次？</strong><br>二行程每轉一圈做功一次，故為 2,000 次；1,000 次為四行程。</p>
+<p><strong>氣門間隙大於規定值時會發生什麼？</strong><br>凸輪須先消除間隙，故晚開早關並有敲擊聲。關閉不嚴是間隙過小的現象。</p>
+<p><strong>行程容積 450cc、燃燒室容積 50cc 的汽缸，壓縮比為多少？</strong><br>1 + 450 ÷ 50 = 10。忘記加 1 就會誤答 9。</p>
+<p><strong>四行程六缸引擎的點火間隔為曲軸幾度？</strong><br>720° ÷ 6 = 120°。四缸為 180°，八缸為 90°。</p>
+<p><strong>缸徑 80mm、行程 90mm 的四缸引擎，總排氣量為多少？</strong><br>π/4 × 8² × 9 × 4 ≈ 1,810cc。2,304cc 是漏乘 π/4 的結果。</p>
+<p><strong>總排氣量 2,000cc 的四行程引擎，3,000rpm、制動平均有效壓力 1,000kPa 時，制動輸出為多少？</strong><br>1,000 × 0.002 × 3,000 ÷ 120 = 50kW。未除以 2 會得到二行程的 100kW。</p>
+<p><strong>進氣門 BTDC 12° 開啟，排氣門 ATDC 16° 關閉，氣門重疊角為多少？</strong><br>將上死點前後角度相加：12° + 16° = 28°。</p>
+<p><strong>機油變成乳白色，首先應懷疑什麼原因？</strong><br>汽缸床墊片或機油冷卻器洩漏會使水油混合呈乳白色，嚴重污染則為黑色。</p>
+<p><strong>汽油引擎三元觸媒同時減少的三種成分為何？</strong><br>CO 與 HC 氧化為 CO₂ 與 H₂O，NOx 還原為 N₂。</p>
+<p><strong>EGR 裝置主要減少哪種廢氣？</strong><br>引回廢氣降低最高燃燒溫度，減少高溫下生成的 NOx。</p>
+<p><strong>1,200rpm 時點火延遲為 1/600 秒，期間曲軸轉過幾度？</strong><br>6 × 1,200 × 1/600 = 12°，因此須在上死點前點火。</p>
+<p><strong>引擎制動輸出 60kW，每小時耗用低熱值 43,000kJ/kg 的燃料 15kg，制動熱效率為多少？</strong><br>燃料熱量 15 × 43,000 ÷ 3,600 ≈ 179.2kW，60 ÷ 179.2 ≈ 33.5%。</p>
+<p><strong>四行程引擎曲軸轉速 3,000rpm 時，凸輪軸轉速為多少？</strong><br>曲軸轉兩圈，凸輪軸轉一圈。3,000 ÷ 2 = 1,500rpm。</p>
+<p><strong>散熱器採用壓力蓋的主要原因為何？</strong><br>壓力越高沸點越高，因此超過 100℃ 仍不沸騰。</p>
+<h2>各行程重點</h2>
+<ul><li><strong>進氣</strong><br>進氣門開啟，活塞下行，吸入空氣與燃料的混合氣。進氣門在上死點前開啟，在下死點後關閉。本模型為 BTDC 15°、ABDC 53°。</li><li><strong>壓縮</strong><br>兩個氣門關閉後，活塞上行，將混合氣壓縮到約十分之一。壓縮比 = 1 + 行程容積 ÷ 燃燒室容積。本模型為 499cc ÷ 55.5cc，壓縮比 10。</li><li><strong>動力</strong><br>混合氣在上死點前點火燃燒，推動活塞下行。這是唯一產生動力的行程。點火發生在上死點前（本模型 BTDC 20°）。曲軸每轉兩圈，只有一次動力行程。</li><li><strong>排氣</strong><br>排氣門開啟，活塞上行，將燃燒後的氣體推出。兩個氣門同時開啟的區間稱為氣門重疊。本模型為 15° + 17° = 32°。</li></ul>
+<h2>常見問題</h2>
+<h3>曲軸3,000 rpm時，凸輪軸是多少rpm？</h3>
+<p>一半，也就是1,500 rpm，因為氣門每720°只需要開啟一次。</p>
+<h3>四缸引擎每隔幾度點火一次？</h3>
+<p>720°除以4，每180°一次。常見的點火順序是1-3-4-2。</p>
+<h3>壓縮比越高越好嗎？</h3>
+<p>理論效率會提高，但汽油引擎容易爆震，所以有上限。</p>
+<aside class="cta"><p>親手轉動曲軸角度，從剖面觀察氣門與活塞。</p><div><a class="btn" href="https://usannote.com/usanspec/cert/auto-4stroke/?lang=zh-tw">前往3D實習</a></div></aside>
+<p class="src">資料來源：<a href="https://usannote.com/">usannote.com</a></p>
+</article>
+<section class="rel"><h2>延伸閱讀</h2><ul><li><a href="car-maintenance-core.html">汽車維修重點整理：底盤、煞車、CAN與電動車安全</a></li><li><a href="workplace-safety-fall-confined-shock.html">職場安全關鍵數值整理：墜落、密閉空間、觸電（韓國標準）</a></li><li><a href="world-four-civilizations.html">世界四大文明位置與特色整理：年表、比較表、地圖</a></li></ul></section>
+</main>
+<footer class="foot"><nav><a href="https://usannote.com/">首頁</a><a href="https://usannote.com/privacy.html">隱私權政策</a><a href="https://usannote.com/terms.html">使用條款</a><a href="https://usannote.com/contact.html">聯絡我們</a></nav><p>usannote.com</p></footer>
+</body>
+</html>

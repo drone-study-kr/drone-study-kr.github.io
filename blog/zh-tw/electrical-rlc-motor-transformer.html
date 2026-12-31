@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電機工程重點：RLC共振、感應馬達轉差率與變壓器</title>
+<meta name="description" content="用公式、例題與表格整理RLC共振頻率、三相旋轉磁場與轉差率、變壓器匝數比，並指出考試最常犯的錯誤。">
+<link rel="canonical" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html">
+<link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="電機工程重點：RLC共振、感應馬達轉差率與變壓器">
+<meta property="og:description" content="用公式、例題與表格整理RLC共振頻率、三相旋轉磁場與轉差率、變壓器匝數比，並指出考試最常犯的錯誤。">
+<meta property="og:url" content="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html">
+<meta property="og:image" content="https://usannote.com/usanspec/assets/og-electric.jpg">
+<meta property="og:site_name" content="usannote.com">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "電機工程重點：RLC共振、感應馬達轉差率與變壓器", "description": "用公式、例題與表格整理RLC共振頻率、三相旋轉磁場與轉差率、變壓器匝數比，並指出考試最常犯的錯誤。", "inLanguage": "zh-Hant", "image": ["https://usannote.com/usanspec/assets/og-electric.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "publisher": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "mainEntityOfPage": "https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html", "keywords": "RLC共振頻率公式, 感應馬達轉差率, 同步轉速公式, 變壓器匝數比, 三相馬達反轉, 電機工程基礎"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://usannote.com/"}, {"@type": "ListItem", "position": 2, "name": "部落格", "item": "https://usannote.com/blog/zh-tw/"}, {"@type": "ListItem", "position": 3, "name": "電機工程重點：RLC共振、感應馬達轉差率與變壓器", "item": "https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "三相馬達要怎麼反轉？", "acceptedAnswer": {"@type": "Answer", "text": "把三條電源線中的任兩條對調，磁場就會反向旋轉。實際接線必須先斷電，並由合格人員操作。"}}, {"@type": "Question", "name": "改變電阻會影響串聯共振頻率嗎？", "acceptedAnswer": {"@type": "Answer", "text": "在理想的串聯電路中不會，電阻決定的是曲線有多尖銳。"}}, {"@type": "Question", "name": "旋轉磁場的大小是單相的幾倍？", "acceptedAnswer": {"@type": "Answer", "text": "平衡三相時，固定為單相最大值的1.5倍。"}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="其他語言"><a href="https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/electrical-rlc-motor-transformer.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/electrical-rlc-motor-transformer.html" hreflang="ja" lang="ja">日本語</a><a href="https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a><a href="https://usannote.com/blog/zh-cn/electrical-rlc-motor-transformer.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main>
+<nav class="crumb"><a href="https://usannote.com/">首頁</a><span aria-hidden="true">/</span><a href="https://usannote.com/blog/zh-tw/">部落格</a></nav>
+<article>
+<h1>電機工程重點：RLC共振、感應馬達轉差率與變壓器</h1>
+<img class="hero" src="https://usannote.com/usanspec/assets/og-electric.jpg" width="1200" height="630" alt="電機工程重點：RLC共振、感應馬達轉差率與變壓器代表畫面">
+<p class="lead">電之所以難懂，是因為看不見。不妨先想像三個畫面：互相抵消的線圈與電容、繞著圓圈轉動的磁場，以及由鐵芯相連的兩個線圈。它們依序就是RLC共振、感應馬達和變壓器。</p>
+<h2>共振：線圈與電容互相抵消</h2>
+<p>頻率越高，線圈越阻擋電流；頻率越低，電容越阻擋電流。兩者相等的頻率是f₀ = 1 ÷ (2π√(LC))。若L為100 mH、C為100 µF，約為50.3 Hz。串聯電路此時只剩電阻，電流最大；並聯電路則相反，總電流最小。</p>
+<h2>馬達：一旦追上，力量就消失</h2>
+<p>把三相電流送進相隔120°的三組線圈，磁場就會繞著圓圈轉。4極、60 Hz時，同步轉速是120 × 60 ÷ 4 = 1,800 rpm。轉子會轉得稍慢，因為兩者一樣快時就切不到磁通，既沒有電流也沒有轉矩。若轉子是1,728 rpm，轉差率就是4%。</p>
+<h2>變壓器：電壓照匝數，電流反過來</h2>
+<p>匝數比為5時，一次側220 V在二次側會變成44 V，電流則反過來變成5倍，因為輸入與輸出的功率必須相等。若加上固定的直流電，磁通不會變化，二次側沒有電壓，一次繞組還可能過熱。</p>
+<h2>重點整理表</h2>
+<div class="tbl"><table><thead><tr><th scope="col">主題</th><th scope="col">公式</th><th scope="col">常見錯誤</th></tr></thead><tbody><tr><th scope="row">共振頻率</th><td>f₀ = 1 ÷ (2π√(LC))</td><td>忘了除以2π，答成rad/s</td></tr><tr><th scope="row">同步轉速</th><td>Ns = 120f ÷ P</td><td>把極對數當成極數</td></tr><tr><th scope="row">轉差率</th><td>s = (Ns − N) ÷ Ns</td><td>分母放成轉子轉速</td></tr><tr><th scope="row">匝數比</th><td>a = N₁ ÷ N₂ = V₁ ÷ V₂ = I₂ ÷ I₁</td><td>以為電流也成正比</td></tr><tr><th scope="row">電阻換算</th><td>R₁ = a² × R₂</td><td>只乘一次a</td></tr></tbody></table></div>
+<h2>年表</h2>
+<ol class="tl"><li><span class="y">1820年</span><span>厄斯特發現電流的磁效應</span></li><li><span class="y">1831年</span><span>法拉第發現電磁感應</span></li><li><span class="y">1885年</span><span>布達佩斯製成實用變壓器</span></li><li><span class="y">1888年</span><span>特斯拉取得感應馬達專利</span></li><li><span class="y">1891年</span><span>勞芬到法蘭克福的三相輸電</span></li></ol>
+<h2>用練習題確認</h2>
+<p><strong>電阻 30 Ω、感抗 60 Ω、容抗 20 Ω 串聯，電路的阻抗為何？</strong><br>Z = √(30² + (60 − 20)²) = √2,500 = 50 Ω。直接相加得 110 Ω 是陷阱。</p>
+<p><strong>串聯電路 L = 100 mH、C = 100 μF，諧振頻率約為何？</strong><br>√(LC) = √(0.1 × 0.0001) = 0.003162，故 f₀ = 1 ÷ (2π × 0.003162) = 50.3 Hz。316.2 是角頻率（rad/s）。</p>
+<p><strong>串聯諧振電路 R = 10 Ω、L = 100 mH、C = 100 μF，品質因數 Q 約為何？</strong><br>√(L ÷ C) = √(0.1 ÷ 0.0001) = 31.6 Ω，故 Q = 31.6 ÷ 10 = 3.16。倒數 0.32 是誤用並聯公式。</p>
+<p><strong>100 V 電源串聯 R = 10 Ω、X_L = 30 Ω、X_C = 30 Ω，線圈 L 兩端的電壓為何？</strong><br>X_L = X_C，為諧振。I = 100 ÷ 10 = 10 A，V_L = 10 × 30 = 300 V，為電源的 Q = 3 倍。</p>
+<p><strong>100 V 電源並聯 R = 25 Ω、X_L = 20 Ω、X_C = 50 Ω，總電流為何？</strong><br>I_R = 4 A，I_L = 5 A，I_C = 2 A。I = √(4² + (5 − 2)²) = 5 A，並非直接相加的 11 A。</p>
+<p><strong>60 Hz、4 極感應電動機的同步轉速為何？</strong><br>N_s = 120 × 60 ÷ 4 = 1,800 rpm。誤代極對數 2 會得到 3,600。</p>
+<p><strong>60 Hz、6 極感應電動機的轉差率為 5 % 時，轉子轉速為何？</strong><br>N_s = 120 × 60 ÷ 6 = 1,200 rpm，N = (1 − 0.05) × 1,200 = 1,140 rpm。1,710 是 4 極時的值。</p>
+<p><strong>電源 60 Hz、轉差率 4 % 運轉的感應電動機，轉子感應的頻率為何？</strong><br>f₂ = s × f = 0.04 × 60 = 2.4 Hz。57.6 是乘以 (1 − s) 的結果。</p>
+<p><strong>要改變 3 相感應電動機的旋轉方向，下列方法何者正確？</strong><br>對調 2 線會使相序相反，旋轉磁場反向。3 線全部移位時相序不變，方向也不變。</p>
+<p><strong>感應電動機的二次輸入為 10,000 W、轉差率 4 % 時，二次銅損為何？</strong><br>二次銅損 = s × P₂ = 0.04 × 10,000 = 400 W。9,600 W 為機械輸出 (1 − s)P₂。</p>
+<p><strong>匝數比為 5 的理想變壓器，二次側流過 10 A 時，一次電流為何？</strong><br>a = I₂ ÷ I₁，故 I₁ = 10 ÷ 5 = 2 A。電流與電壓相反，與匝數成反比。</p>
+<p><strong>匝數比為 5 的理想變壓器二次側接 4 Ω 電阻，由一次側看入的電阻為何？</strong><br>R₁ = a² × R₂ = 5² × 4 = 100 Ω。只乘一次 a 得 20 Ω 是常見陷阱。</p>
+<p><strong>變壓器一次側持續加上大小固定的直流電壓時，二次繞組會如何？</strong><br>只有磁通變化時才產生感應電動勢。直流的磁通固定，二次電壓為 0，一次側僅剩繞組電阻，可能因大電流而過熱。</p>
+<p><strong>要降低變壓器鐵心的渦流損，下列方法何者最適當？</strong><br>渦流損與鋼片厚度的平方成正比，因此採用絕緣薄鋼片疊成的疊片鐵心。提高頻率或磁通密度反而會增加損耗。</p>
+<h2>常見問題</h2>
+<h3>三相馬達要怎麼反轉？</h3>
+<p>把三條電源線中的任兩條對調，磁場就會反向旋轉。實際接線必須先斷電，並由合格人員操作。</p>
+<h3>改變電阻會影響串聯共振頻率嗎？</h3>
+<p>在理想的串聯電路中不會，電阻決定的是曲線有多尖銳。</p>
+<h3>旋轉磁場的大小是單相的幾倍？</h3>
+<p>平衡三相時，固定為單相最大值的1.5倍。</p>
+<aside class="cta"><p>改變頻率、極數與匝數比，觀察電流與磁場的變化。</p><div><a class="btn" href="https://usannote.com/usanspec/cert/electric/?lang=zh-tw">前往3D實習</a></div></aside>
+<p class="src">資料來源：<a href="https://usannote.com/">usannote.com</a></p>
+</article>
+<section class="rel"><h2>延伸閱讀</h2><ul><li><a href="four-stroke-engine-cycle.html">四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時</a></li><li><a href="car-maintenance-core.html">汽車維修重點整理：底盤、煞車、CAN與電動車安全</a></li><li><a href="silk-road-trade-routes.html">絲路路線與商品：綠洲之路與海上絲路一次看懂</a></li></ul></section>
+</main>
+<footer class="foot"><nav><a href="https://usannote.com/">首頁</a><a href="https://usannote.com/privacy.html">隱私權政策</a><a href="https://usannote.com/terms.html">使用條款</a><a href="https://usannote.com/contact.html">聯絡我們</a></nav><p>usannote.com</p></footer>
+</body>
+</html>

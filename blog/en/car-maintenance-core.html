@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Maintenance Basics: Chassis, Brakes, CAN and EV Safety</title>
+<meta name="description" content="Torque converters, camber, caster and toe, vapor lock vs brake fade, CAN termination and EV high-voltage safety, explained in pairs with a clear table.">
+<link rel="canonical" href="https://usannote.com/blog/en/car-maintenance-core.html">
+<link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html">
+<link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html">
+<link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html">
+<link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Car Maintenance Basics: Chassis, Brakes, CAN and EV Safety">
+<meta property="og:description" content="Torque converters, camber, caster and toe, vapor lock vs brake fade, CAN termination and EV high-voltage safety, explained in pairs with a clear table.">
+<meta property="og:url" content="https://usannote.com/blog/en/car-maintenance-core.html">
+<meta property="og:image" content="https://usannote.com/usanspec/assets/og-automaster.jpg">
+<meta property="og:site_name" content="usannote.com">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Car Maintenance Basics: Chassis, Brakes, CAN and EV Safety", "description": "Torque converters, camber, caster and toe, vapor lock vs brake fade, CAN termination and EV high-voltage safety, explained in pairs with a clear table.", "inLanguage": "en", "image": ["https://usannote.com/usanspec/assets/og-automaster.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "publisher": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "mainEntityOfPage": "https://usannote.com/blog/en/car-maintenance-core.html", "keywords": "car maintenance basics, torque converter stator, camber caster toe, vapor lock vs brake fade, CAN bus 60 ohm, EV high voltage safety"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://usannote.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://usannote.com/blog/en/"}, {"@type": "ListItem", "position": 3, "name": "Car Maintenance Basics: Chassis, Brakes, CAN and EV Safety", "item": "https://usannote.com/blog/en/car-maintenance-core.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is 60 Ω normal on a CAN bus?", "acceptedAnswer": {"@type": "Answer", "text": "There is a 120 Ω resistor at each end, and the two are in parallel. Measure with the power off."}}, {"@type": "Question", "name": "What are the orange cables in an electric car?", "acceptedAnswer": {"@type": "Answer", "text": "High-voltage wiring. Nobody without the proper training should touch it."}}, {"@type": "Question", "name": "Why wait after pulling the service plug?", "acceptedAnswer": {"@type": "Answer", "text": "Capacitors in the inverter need time to discharge. Follow the waiting time in the maker’s manual."}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="Other languages"><a href="https://usannote.com/blog/ko/car-maintenance-core.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/car-maintenance-core.html" hreflang="en" lang="en" aria-current="true">English</a><a href="https://usannote.com/blog/ja/car-maintenance-core.html" hreflang="ja" lang="ja">日本語</a><a href="https://usannote.com/blog/zh-tw/car-maintenance-core.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="https://usannote.com/blog/zh-cn/car-maintenance-core.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main>
+<nav class="crumb"><a href="https://usannote.com/">Home</a><span aria-hidden="true">/</span><a href="https://usannote.com/blog/en/">Blog</a></nav>
+<article>
+<h1>Car Maintenance Basics: Chassis, Brakes, CAN and EV Safety</h1>
+<img class="hero" src="https://usannote.com/usanspec/assets/og-automaster.jpg" width="1200" height="630" alt="Car Maintenance Basics: Chassis, Brakes, CAN and EV Safety: cover image">
+<p class="lead">Beginners often start by memorising part names. It works better to follow where force and signals go. This guide takes the gearbox, wheel alignment, brakes, networks and high voltage in turn, and sets easily confused ideas side by side.</p>
+<h2>The stator works while it stands still</h2>
+<p>Inside a torque converter the pump sends oil out and the turbine takes its force. The stator redirects the returning oil and raises torque. The effect is strongest when pump and turbine speeds differ most, as when pulling away. Once the speeds are close, the stator turns too and torque is no longer multiplied.</p>
+<h2>Three views of a wheel</h2>
+<p>Camber is seen from the front, caster from the side and toe from above. Too much camber wears one side of the tire. Caster helps the car run straight and the steering return to center. Wrong toe drags the tires at an angle and scrubs them.</p>
+<h2>When the brakes do not bite</h2>
+<p>If the pedal sinks like a sponge, suspect vapor lock: the brake fluid has boiled and formed bubbles. If the pedal is firm but the car will not slow, the friction surfaces may have overheated, which is fade. Use engine braking on long descents to prevent both. If you notice either sign, stop driving and have the brakes checked.</p>
+<h2>Summary table</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Easily confused</th><th scope="col">How to tell them apart</th></tr></thead><tbody><tr><th scope="row">Camber and caster</th><td>Uneven wear; straight running and return</td></tr><tr><th scope="row">Vapor lock and fade</th><td>Trouble in the fluid; trouble at the friction surface</td></tr><tr><th scope="row">CAN at 60 Ω and 120 Ω</th><td>Normal; one terminator is open</td></tr><tr><th scope="row">Inverter and converter</th><td>DC to AC; raises or lowers voltage</td></tr><tr><th scope="row">Regenerative and friction braking</th><td>Motor generates power; pads rub</td></tr></tbody></table></div>
+<h2>Timeline</h2>
+<ol class="tl"><li><span class="y">1886</span><span>Benz patents his motor car</span></li><li><span class="y">1912</span><span>Cadillac adopts the electric starter</span></li><li><span class="y">1939</span><span>Hydraulic automatic gearbox announced for production</span></li><li><span class="y">1959</span><span>Volvo’s three-point seat belt</span></li><li><span class="y">1978</span><span>Electronic ABS in a production car</span></li><li><span class="y">1986</span><span>Bosch presents CAN</span></li></ol>
+<h2>Check yourself</h2>
+<p><strong>What happens if the clutch pedal has too little free play?</strong><br>The release bearing stays pressed, so the disc grips weakly and slips. Poor release and grinding come from too much play.</p>
+<p><strong>A distribution panel catches fire in a workshop. What fire class is it in Korea?</strong><br>Electrical fires are class C. Water can electrocute you, so use a CO₂ or dry powder extinguisher.</p>
+<h2>Frequently asked questions</h2>
+<h3>Why is 60 Ω normal on a CAN bus?</h3>
+<p>There is a 120 Ω resistor at each end, and the two are in parallel. Measure with the power off.</p>
+<h3>What are the orange cables in an electric car?</h3>
+<p>High-voltage wiring. Nobody without the proper training should touch it.</p>
+<h3>Why wait after pulling the service plug?</h3>
+<p>Capacitors in the inverter need time to discharge. Follow the waiting time in the maker’s manual.</p>
+<aside class="cta"><p>Take parts apart, watch them work, then test yourself with 50 questions.</p><div><a class="btn" href="https://usannote.com/usanspec/cert/automaster/?lang=en">Open the 3D lab</a></div></aside>
+<p class="src">Source: <a href="https://usannote.com/">usannote.com</a></p>
+</article>
+<section class="rel"><h2>Read next</h2><ul><li><a href="workplace-safety-fall-confined-shock.html">Workplace Safety Numbers: Falls, Confined Spaces and Shock</a></li><li><a href="drone-flight-principles-airspace.html">How Drones Fly, and Where: Quadcopter Physics and Korean Airspace</a></li><li><a href="history-of-money-lydia-to-gold.html">History of Money: From Lydian Coins to the End of Gold Convertibility</a></li></ul></section>
+</main>
+<footer class="foot"><nav><a href="https://usannote.com/">Home</a><a href="https://usannote.com/privacy.html">Privacy Policy</a><a href="https://usannote.com/terms.html">Terms of Use</a><a href="https://usannote.com/contact.html">Contact</a></nav><p>usannote.com</p></footer>
+</body>
+</html>

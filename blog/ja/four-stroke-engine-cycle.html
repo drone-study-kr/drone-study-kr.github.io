@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4サイクルエンジンの仕組み：吸入・圧縮・燃焼・排気とバルブ時期</title>
+<meta name="description" content="4サイクルエンジンの作動順序、クランク軸とカム軸の回転比、バルブオーバーラップ、圧縮比と排気量の計算を表と例題で整理します。">
+<link rel="canonical" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html">
+<link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/four-stroke-engine-cycle.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="4サイクルエンジンの仕組み：吸入・圧縮・燃焼・排気とバルブ時期">
+<meta property="og:description" content="4サイクルエンジンの作動順序、クランク軸とカム軸の回転比、バルブオーバーラップ、圧縮比と排気量の計算を表と例題で整理します。">
+<meta property="og:url" content="https://usannote.com/blog/ja/four-stroke-engine-cycle.html">
+<meta property="og:image" content="https://usannote.com/usanspec/assets/og-auto-4stroke.jpg">
+<meta property="og:site_name" content="usannote.com">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/blog.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "4サイクルエンジンの仕組み：吸入・圧縮・燃焼・排気とバルブ時期", "description": "4サイクルエンジンの作動順序、クランク軸とカム軸の回転比、バルブオーバーラップ、圧縮比と排気量の計算を表と例題で整理します。", "inLanguage": "ja", "image": ["https://usannote.com/usanspec/assets/og-auto-4stroke.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "publisher": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "mainEntityOfPage": "https://usannote.com/blog/ja/four-stroke-engine-cycle.html", "keywords": "4サイクルエンジン 仕組み, 吸入 圧縮 燃焼 排気, バルブオーバーラップ, 圧縮比 計算, 排気量 計算, 点火順序"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://usannote.com/"}, {"@type": "ListItem", "position": 2, "name": "ブログ", "item": "https://usannote.com/blog/ja/"}, {"@type": "ListItem", "position": 3, "name": "4サイクルエンジンの仕組み：吸入・圧縮・燃焼・排気とバルブ時期", "item": "https://usannote.com/blog/ja/four-stroke-engine-cycle.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "クランク軸が3,000 rpmのとき、カム軸は何rpmですか？", "acceptedAnswer": {"@type": "Answer", "text": "半分の1,500 rpmです。バルブは720°に一度だけ開けばよいためです。"}}, {"@type": "Question", "name": "4気筒エンジンは何度ごとに燃焼しますか？", "acceptedAnswer": {"@type": "Answer", "text": "720°を4で割った180°ごとです。代表的な点火順序は1-3-4-2です。"}}, {"@type": "Question", "name": "圧縮比は高いほどよいのですか？", "acceptedAnswer": {"@type": "Answer", "text": "理論上の効率は上がりますが、ガソリンエンジンではノッキングが起きやすくなるため限界があります。"}}]}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="ほかの言語"><a href="https://usannote.com/blog/ko/four-stroke-engine-cycle.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/four-stroke-engine-cycle.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/four-stroke-engine-cycle.html" hreflang="ja" lang="ja" aria-current="true">日本語</a><a href="https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main>
+<nav class="crumb"><a href="https://usannote.com/">ホーム</a><span aria-hidden="true">/</span><a href="https://usannote.com/blog/ja/">ブログ</a></nav>
+<article>
+<h1>4サイクルエンジンの仕組み：吸入・圧縮・燃焼・排気とバルブ時期</h1>
+<img class="hero" src="https://usannote.com/usanspec/assets/og-auto-4stroke.jpg" width="1200" height="630" alt="4サイクルエンジンの仕組み：吸入・圧縮・燃焼・排気とバルブ時期の代表画面">
+<p class="lead">4サイクルエンジンは、吸入、圧縮、燃焼、排気を一度ずつ行う間に、クランク軸が2回転、つまり720°回ります。力が出る行程は燃焼の一つだけです。その間にカム軸は1回転しかしません。この三つを理解すると、バルブ時期や計算問題がやさしくなります。</p>
+<h2>ピストンが4回動く間に起きること</h2>
+<p>吸入ではピストンが下がり、空気と燃料を吸い込みます。圧縮では二つのバルブが閉じ、ピストンが上がって混合気を約10分の1に縮めます。上端に達する直前に火花が飛び、燃えるガスがピストンを押し下げます。最後に排気バルブが開き、燃えたガスを外へ出します。</p>
+<h2>バルブはなぜ早く開き、遅く閉じるのか</h2>
+<p>空気は動き始めるまでに時間がかかります。そのため吸気バルブは上死点の前に開き、下死点を過ぎてから閉じます。排気の終わりと吸入の始めには、両方のバルブが開いた区間ができます。これがバルブオーバーラップです。3Dモデルの値では15° + 17° = 32°です。</p>
+<h2>計算はまず単位をそろえる</h2>
+<p>内径86 mm、行程86 mmの4気筒エンジンで排気量を求めてみましょう。長さをcmに直し、0.785 × 8.6 × 8.6 × 8.6 × 4を計算すると約1,998 ccです。圧縮比は1 + 行程容積 ÷ 燃焼室容積です。499 ccを55.5 ccで割って1を足すと、約10になります。</p>
+<h2>要点まとめ表</h2>
+<div class="tbl"><table><thead><tr><th scope="col">行程</th><th scope="col">ピストン</th><th scope="col">吸気バルブ</th><th scope="col">排気バルブ</th><th scope="col">クランク角</th></tr></thead><tbody><tr><th scope="row">吸入</th><td>下がる</td><td>開</td><td>閉</td><td>0～180°</td></tr><tr><th scope="row">圧縮</th><td>上がる</td><td>閉</td><td>閉</td><td>180～360°</td></tr><tr><th scope="row">燃焼</th><td>下がる</td><td>閉</td><td>閉</td><td>360～540°</td></tr><tr><th scope="row">排気</th><td>上がる</td><td>閉</td><td>開</td><td>540～720°</td></tr></tbody></table></div>
+<h2>年表</h2>
+<ol class="tl"><li><span class="y">1862年</span><span>ボー・ド・ロシャが4サイクルの原理を特許に</span></li><li><span class="y">1876年</span><span>オットーが4サイクルのガスエンジンを製作</span></li><li><span class="y">1885年</span><span>ダイムラーとマイバッハの高速エンジン</span></li><li><span class="y">1886年</span><span>ベンツの自動車特許</span></li><li><span class="y">1893年</span><span>ディーゼルの圧縮着火エンジン特許</span></li></ol>
+<h2>練習問題で確認</h2>
+<p><strong>ディーゼルエンジンの着火方式は？</strong><br>空気だけを高圧に圧縮して高温にし、燃料を噴射します。予熱プラグは冷間始動を助けるだけです。</p>
+<p><strong>バルブすきまが規定より大きいときの現象は？</strong><br>カムがすきまを埋めてから開くため、遅く開き早く閉じて打音が出ます。閉じないのはすきまが小さいときです。</p>
+<p><strong>行程容積450cc、燃焼室容積50ccのシリンダーの圧縮比は？</strong><br>1 + 450 ÷ 50 = 10。1を足し忘れると9になります。</p>
+<p><strong>内径80mm、行程90mmの4気筒エンジンの総排気量は？</strong><br>π/4 × 8² × 9 × 4 ≈ 1,810cc。2,304ccはπ/4を忘れた値です。</p>
+<p><strong>総排気量2,000ccの4サイクルエンジンが3,000rpm、正味平均有効圧1,000kPaで回るときの正味出力は？</strong><br>1,000 × 0.002 × 3,000 ÷ 120 = 50kW。2で割らないと2サイクルの値100kWになります。</p>
+<p><strong>エンジンオイルが乳白色に変わった。最初に疑う原因は？</strong><br>ヘッドガスケットやオイルクーラーが漏れると水と油が混ざり乳白色になります。汚れは黒色です。</p>
+<p><strong>ガソリンエンジンの三元触媒が同時に減らす3成分は？</strong><br>COとHCは酸化されてCO₂とH₂Oに、NOxは還元されてN₂になります。</p>
+<p><strong>1,200rpmで着火遅れが1/600秒なら、その間にクランクが回る角度は？</strong><br>6 × 1,200 × 1/600 = 12°。そのため上死点より前に点火します。</p>
+<p><strong>正味出力60kWのエンジンが低位発熱量43,000kJ/kgの燃料を毎時15kg使う。正味熱効率は？</strong><br>燃料の熱量は15 × 43,000 ÷ 3,600 ≈ 179.2kW、60 ÷ 179.2 ≈ 33.5%です。</p>
+<p><strong>ラジエーターに加圧式キャップを使う最大の理由は？</strong><br>圧力が高いほど沸騰温度が上がるため、100℃を超えても沸騰しません。</p>
+<h2>行程ごとの要点</h2>
+<ul><li><strong>吸気</strong><br>吸気バルブが開き、下がるピストンが空気と燃料の混合気を吸い込みます。吸気バルブは上死点前に開き、下死点後に閉じます。このモデルはBTDC 15°、ABDC 53°です。</li><li><strong>燃焼</strong><br>上死点の直前で点火された混合気が燃え、ピストンを押し下げます。動力を生む唯一の行程です。点火は上死点前に起こります（このモデルはBTDC 20°）。クランク2回転で燃焼は1回です。</li><li><strong>排気</strong><br>排気バルブが開き、上がるピストンが燃焼ガスを押し出します。両方のバルブが開いている区間がバルブオーバーラップです。このモデルは15° + 17° = 32°です。</li></ul>
+<h2>よくある質問</h2>
+<h3>クランク軸が3,000 rpmのとき、カム軸は何rpmですか？</h3>
+<p>半分の1,500 rpmです。バルブは720°に一度だけ開けばよいためです。</p>
+<h3>4気筒エンジンは何度ごとに燃焼しますか？</h3>
+<p>720°を4で割った180°ごとです。代表的な点火順序は1-3-4-2です。</p>
+<h3>圧縮比は高いほどよいのですか？</h3>
+<p>理論上の効率は上がりますが、ガソリンエンジンではノッキングが起きやすくなるため限界があります。</p>
+<aside class="cta"><p>クランク角を自分で動かし、バルブとピストンを断面で見られます。</p><div><a class="btn" href="https://usannote.com/usanspec/cert/auto-4stroke/?lang=ja">3D実習を開く</a></div></aside>
+<p class="src">出典：<a href="https://usannote.com/">usannote.com</a></p>
+</article>
+<section class="rel"><h2>続けて読む</h2><ul><li><a href="car-maintenance-core.html">自動車整備の要点まとめ：シャシー、ブレーキ、CAN、EVの安全</a></li><li><a href="workplace-safety-fall-confined-shock.html">労働安全の重要数値まとめ：墜落、密閉空間、感電（韓国基準）</a></li><li><a href="world-four-civilizations.html">世界四大文明の場所と特徴まとめ：年表・比較表・地図</a></li></ul></section>
+</main>
+<footer class="foot"><nav><a href="https://usannote.com/">ホーム</a><a href="https://usannote.com/privacy.html">プライバシーポリシー</a><a href="https://usannote.com/terms.html">利用規約</a><a href="https://usannote.com/contact.html">お問い合わせ</a></nav><p>usannote.com</p></footer>
+</body>
+</html>
