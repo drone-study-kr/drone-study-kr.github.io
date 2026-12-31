@@ -4110,6 +4110,7 @@ html body .card.acc.c34.is-cat-pick > .c34-thumb::before{
      column-gap 을 쓰면 [도표|▶|열기] 3칸 사이도 벌어지므로 썸네일 칸 폭에 더한다(연도 칩·썸네일 폭은 그대로)
    · ☆ · 제목 · 설명의 왼쪽 끝을 같은 세로선에 맞춘다(☆ 는 버튼 안쪽 여백 4px 만큼 당김) */
 :root{ --mo-tg:12px; }
+@media (min-width:900px){ :root{ --mo-tg:11px; } }  /* PC 2열: 설명 글 폭 유지 */
 html[data-lang] body main .card.acc.c34{
   grid-template-columns:calc(var(--mo-th) + var(--mo-tg)) minmax(0,1fr) repeat(3, var(--mo-u)) !important;
 }
@@ -4169,6 +4170,35 @@ html[data-theme] body main .card.acc.c34 .d-sum > .card-gauge{
 }
 html[data-theme] body main .card.acc.c34 .card-gauge .mp-g-ticks{ color:#CBD5E1; }
 html[data-theme] body main .card.acc.c34 .d-points li::before{ color:var(--card-accent,#0E1B2B); }
+</style>
+<style id="usan-card-spec">
+/* ═══ 목록 카드 공통 규격 (카드 바깥 틀은 여기 한 곳에서만 정한다 · CLAUDE.md 3장) ═══
+   · 새 카드는 class="card acc c34" + data-topic 만 넣으면 이 규격이 그대로 적용된다. 카드마다 따로 덧붙이지 않는다
+   · 색 띠: 카드 바깥선에 0px 로 붙고 모서리는 카드와 같은 곡선이다 (테두리 폭만큼 바깥으로 넓힌 층을 같은 둥글기로 자른다)
+   · 여백: 띠→썸네일 = 위 = 아래 = 오른쪽 = --cs-gap. 테마·즐겨찾기로 테두리 폭이 달라도 같다
+   · 검사: python3 scripts/card_check.py */
+:root{ --cs-bar:5px; --cs-gap:8px; --cs-rad:12px; }
+@media (min-width:640px){ :root{ --cs-gap:10px; } }
+html[data-lang][data-theme] body main .card.acc.c34{
+  --cs-t:1px; --cs-s:1px;   /* 테두리 폭: 위 · 나머지 세 변 */
+  position:relative !important; box-sizing:border-box !important;
+  border-style:solid !important; border-width:var(--cs-t) var(--cs-s) var(--cs-s) !important; border-radius:var(--cs-rad) !important;
+  padding:calc(var(--cs-gap) - var(--cs-t)) calc(var(--cs-gap) - var(--cs-s)) calc(var(--cs-gap) - var(--cs-s)) calc(var(--cs-bar) + var(--cs-gap) - var(--cs-s)) !important;
+}
+html[data-lang][data-theme="navy"] body main .card.acc.c34{ --cs-s:0px; }   /* 기본 테마는 위쪽 선만 있다 */
+html[data-lang][data-theme] body main .card.acc.c34::before{
+  left:calc(-1 * var(--cs-s)) !important; right:calc(-1 * var(--cs-s)) !important;
+  top:calc(-1 * var(--cs-t)) !important; bottom:calc(-1 * var(--cs-s)) !important;
+  width:auto !important; height:auto !important; border-radius:var(--cs-rad) !important;
+  background:linear-gradient(var(--topic,#0E1B2B),var(--topic,#0E1B2B)) left/var(--cs-bar) 100% no-repeat !important;
+}
+/* 3D 명작관·과학 카드(#mw3 · #sci3 · #mus3): 테두리가 없는 카드도 띠의 폭·곡선·간격은 같다 */
+html[data-lang] body main :is(#mw3,#sci3,#mus3) li a{ border-radius:var(--cs-rad); padding-left:calc(var(--cs-bar) + 8px); }
+html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
+  right:0; width:auto; border-radius:var(--cs-rad); pointer-events:none;
+  background:linear-gradient(var(--topic,#0E1B2B),var(--topic,#0E1B2B)) left/var(--cs-bar) 100% no-repeat;
+}
+html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
 <link rel="stylesheet" href="assets/usannote-wordbook.css?v=3">
