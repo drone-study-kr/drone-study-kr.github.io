@@ -125,12 +125,12 @@ function geo(p, n, c, idx, q) { var g = new T.Geo(); g.setAttribute('position', 
 function corners(g) { g.updateMatrixWorld(true); var a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; g.traverse(function (o) { if (!o.isMesh || !o.geometry) return; var G = o.geometry; if (!G.boundingBox) G.computeBoundingBox(); var n = o.isInstancedMesh ? null : G.boundingBox; if (!n) return; for (var i = 0; i < 8; i++) { var e = o.matrixWorld.elements, x = i & 1 ? n.max.x : n.min.x, y = i & 2 ? n.max.y : n.min.y, z = i & 4 ? n.max.z : n.min.z, w = [e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]]; for (var k = 0; k < 3; k++) { a[k] = Math.min(a[k], w[k]); b[k] = Math.max(b[k], w[k]); } } }); return [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return [i & 1 ? b[0] : a[0], i & 2 ? b[1] : a[1], i & 4 ? b[2] : a[2]]; }); }
 function rect(g, Q, W, H) { g.updateMatrixWorld(true); var e = g.matrixWorld.elements, cz = V.cam2.position.z, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; Q.forEach(function (q) { var x = e[0] * q[0] + e[4] * q[1] + e[8] * q[2] + e[12], y = e[1] * q[0] + e[5] * q[1] + e[9] * q[2] + e[13], z = e[2] * q[0] + e[6] * q[1] + e[10] * q[2] + e[14], k = cz / (cz - z) * U, X = W / 2 + x * k, Y = H / 2 - y * k; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); }); return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; }
 /* 유적 하나: {g:묶음, w·h 는 높이 1 기준 폭과 높이, parts} */
-var MODEL = {};
+var MODEL = {}, LINE = Promise.resolve();
 function model(m) {
   if (MODEL[m.id]) return MODEL[m.id];
   return MODEL[m.id] = boot().then(function (v) {
     var g = new T.Group();
-    if (m.relic) return v.load(m.relic).then(function () { var e = v.m; g.add(e.w); var k = 1 / e.H; e.w.scale.multiplyScalar(k); return { g: g, q: corners(g), w: e.R * 2 * k, parts: null, pitch: .2 + e.pitch * .5, yaw: e.yaw }; });
+    if (m.relic) /* 유물은 한 번에 하나씩 받는다. 겹쳐 부르면 다른 유물의 모형이 들어온다 */ return LINE = LINE.catch(function () {}).then(function () { return v.load(m.relic); }).then(function () { var e = v.m; g.add(e.w); var k = 1 / e.H; e.w.scale.multiplyScalar(k); return { g: g, q: corners(g), w: e.R * 2 * k, parts: null, pitch: .2 + e.pitch * .5, yaw: e.yaw }; });
     var o = MAKE[m.own](), k = 1 / o.h, M = mat(), P = o.parts.map(function (q) { var s = new T.Mesh(geo(new Float32Array(q.p), new Float32Array(q.n), new Float32Array(q.c)), M); s.castShadow = s.receiveShadow = true; s.scale.set(k, k, k); g.add(s); return s; });
     return { g: g, q: corners(g), w: o.w * k, parts: P, k: k, pitch: o.pitch, yaw: o.yaw };
   });
