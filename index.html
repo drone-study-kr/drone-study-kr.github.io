@@ -3077,6 +3077,26 @@ html body footer#astraFooter .ft-report-anchor{ display:none!important; }
   html body footer#astraFooter .ft-sns a.ft-sns-a svg{ width:15px!important; height:15px!important; }
   html body footer#astraFooter .ft-div{ height:22px; }
 }
+/* 2026-12-31: PC(900px 이상) 푸터 좌우 2단 — 왼쪽: 로고·추가/공유/소셜·저작권 / 오른쪽(우측 정렬): 최종 검수·SOURCES & TRUST·정책·신뢰 안내.
+   900px 미만은 .ft-trust 가 일반 블록이라 기존 1열 그대로 */
+@media (min-width:900px){
+  html body footer#astraFooter .ft-in{
+    display:grid; grid-template-columns:auto auto; grid-template-rows:auto auto 1fr;
+    grid-template-areas:"brand brand" "band trust" "copy trust";
+    justify-content:space-between; align-items:flex-start; column-gap:32px;
+  }
+  html body footer#astraFooter .ft-brand{ grid-area:brand; }
+  html body footer#astraFooter .ft-trust{ grid-area:trust; min-width:0; text-align:right; }
+  html body footer#astraFooter .ft-trust .ft-links{ justify-content:flex-end; }
+  html body footer#astraFooter .ft-band{ grid-area:band; margin-top:18px; padding-top:0; border-top:0; }
+  html body footer#astraFooter .ft-copy{ grid-area:copy; align-self:end; }
+  html body footer#astraFooter .ft-note{ text-wrap:balance; }
+  html[data-lang="en"] body footer#astraFooter .ft-note{ font-size:10px; }  /* 영어 문구가 가장 길어 980px 이상에서 1줄 유지 */
+}
+/* 우측 열 끝이 ↑ 버튼(우 12 · 하 16 · 36×36) 자리와 만나는 폭에서는 아래 여백으로 비켜 준다 */
+@media (min-width:900px) and (max-width:1059px){
+  html body footer#astraFooter .ft-in{ padding-bottom:calc(60px + env(safe-area-inset-bottom,0px)); }
+}
 
 /* ── ④ 카드 미니 썸네일 ── */
 html body .card.acc.c34{ display:grid; grid-template-columns:52px minmax(0,1fr); column-gap:8px; align-items:center; }
@@ -5389,6 +5409,7 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
       </div>
       <span class="ft-check"><i aria-hidden="true"></i><span data-astra="ftCheck">최종 검수 2026-12-29</span></span>
     </div>
+    <div class="ft-trust">
     <div class="ft-kicker">SOURCES &amp; TRUST</div>
     <nav class="ft-links" aria-label="자료 출처와 검수 안내">
       <button type="button" class="ft-link" data-ft="refs" data-astra="ftRefs">참고 문헌</button>
@@ -5402,6 +5423,7 @@ html[data-lang="ko"] #mw3,html[data-lang="en"] #mw3{word-break:keep-all;overflow
       <a class="ft-link" href="/contact.html" data-astra="ftContact">문의</a>
     </nav>
     <p class="ft-note" data-astra="ftNote">해석이 갈리는 지점은 숨기지 않습니다. 공개 사료와 사료 비판을 바탕으로 복원합니다.</p>
+    </div>
     <div class="ft-band">
       <div class="ft-row">
         <div class="ft-acts" role="group" aria-label="이 페이지 도구">
