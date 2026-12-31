@@ -4156,7 +4156,7 @@ window.MV2={
   /* [2026-12-30] 헤더 모드 스위처가 부르는 공개 전환 함수 (학습=클래식 재적재) */
   mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(SC){ put(K.mode,k); (window.USAN_RELOAD||function(){ location.reload(); })(k); return k; } if(k==='study'){ put(K.mode,'study'); (window.USAN_RELOAD||function(){ location.reload(); })('study'); return 'study'; } setMode(k); return mode; },
   current:function(){ return mode; },
-  tut:{targets:[['#mapbox'],['#mvTabs'],['#mapCtrl'],['#uxAudioBtn']], steps:function(){ return OWN.tour?OWN.tour[li()]:TUT[li()]; }}
+  tut:{targets:[['#mapbox'],['#mvTabs'],['.usn-quad','#mapCtrl'],['#uxAudioBtn']], steps:function(){ return OWN.tour?OWN.tour[li()]:TUT[li()]; }}
 };
 if(!ON||PV60){ if(!PV60) whenReady(addClassicSwitch); return; }
 if(SC){ whenReady(initStudyClassic); return; }
@@ -10375,8 +10375,8 @@ ready(function(){
       }
     } catch (e) {}
     try {
-      if (!isFs() && document.getElementById('mapCtrl')) l = Math.max(l, root.classList.contains('mv2') ? 130 : 186);   /* [2026-12-29 #59518] 캡슐 [세로폰|가로폰|▲] 폭(10+38*3+2+6) · [steer 36613] 클래식은 좌하단 /// 핸들(48px) 오른쪽으로 캡슐이 비켜(62+116+8) */
-      else if (isFs() && document.getElementById('mapCtrl')) l = Math.max(l, 92);
+      if (!isFs() && !root.classList.contains('usn-map') && document.getElementById('mapCtrl')) l = Math.max(l, root.classList.contains('mv2') ? 130 : 186);   /* [2026-12-29 #59518] 캡슐 [세로폰|가로폰|▲] 폭(10+38*3+2+6) · [steer 36613] 클래식은 좌하단 /// 핸들(48px) 오른쪽으로 캡슐이 비켜(62+116+8) */
+      else if (isFs() && !root.classList.contains('usn-map') && document.getElementById('mapCtrl')) l = Math.max(l, 92);
     } catch (e) {}
     var h = Math.round(gvCapEl.offsetHeight || 0);
     var sig = l + ',' + r + ',' + b + ',' + h;
@@ -13491,7 +13491,7 @@ function mvObstacles(){
   }
   if(root.classList.contains('ux-land')){ state.obstacles=[{x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70}]; return; }
   if(TL) add('#sgStage.on-map',4);
-  add('#stagePick',4); add('.top',2,true); add('#mvTabs',5); add('#mapCtrl',5); add('#mvAuto',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('.stage-col .wm-src',2); add('#globeStatus.on',2);
+  add('#stagePick',4); add('.top',2,true); add('#mvTabs',5); add('#mapCtrl',5); add('#usnRoot .usn-quad',5); add('#mvAuto',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('.stage-col .wm-src',2); add('#globeStatus.on',2);
   add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3);
   if(fs) add('#gvFooter',4);
   state.obstacles=arr;
@@ -14454,7 +14454,7 @@ mvClasses=function(){
     mvText(it);
   });
 };
-setInterval(function(){ if(document.hidden||state.mode!=='3d') return; var g=spkOn()+['#gvCap','#legend','#dock','#goldChip','#tgPill','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-wm'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '|0'; var q=e.getBoundingClientRect(); return '|'+Math.round(q.left/3)+','+Math.round(q.top/3)+','+Math.round(q.width/3)+','+Math.round(q.height/3); }).join(''); if(g===state.spkS) return; state.spkS=g; mvObstacles(); mvReplace=true; try{ mvUpdateOverlay(); }catch(e){} mvReplace=true; state.dirty=true; },120);
+setInterval(function(){ if(document.hidden||state.mode!=='3d') return; var g=spkOn()+['#gvCap','#legend','#dock','#goldChip','#tgPill','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-wm'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '|0'; var q=e.getBoundingClientRect(); return '|'+Math.round(q.left/3)+','+Math.round(q.top/3)+','+Math.round(q.width/3)+','+Math.round(q.height/3); }).join(''); if(g===state.spkS) return; state.spkS=g; mvObstacles(); mvReplace=true; try{ mvUpdateOverlay(); }catch(e){} mvReplace=true; state.dirty=true; },120);
 spkOn=function(){ var e=document.getElementById('speechBar'); if(!e||!e.firstChild) return 0; var c=getComputedStyle(e); return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.04?Math.round(e.getBoundingClientRect().top)+1e4:0; };
 mvObstacles=function(){
   var mb=mapbox.getBoundingClientRect(), arr=[], sy=window.pageYOffset||0, fs=root.classList.contains('ux-fs'), land=root.classList.contains('ux-land');
@@ -14468,7 +14468,7 @@ mvObstacles=function(){
     arr.push({x:x-pad,y:y-pad,w:r.width+pad*2,h:r.height+pad*2});
   }
   if(land) arr.push({x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70});
-  add('.top',2,true); add('#mapCtrl',5); add('#mvAuto',5); add('#gvCap',9); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
+  add('.top',2,true); add('#mapCtrl',5); add('#usnRoot .usn-quad',5); add('#mvAuto',5); add('#gvCap',9); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
   if(spkOn()) add('#speechBar',3);
   add('#usnRoot .usn-cap',3); add('#usnRoot .usn-chips',3); add('#usnRoot .usn-wm',2);   /* 공용 셸의 상단 캡슐·카메라 단추·서명 */
   add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3); add('#sgStage.on-map',3); add('#mapbox > .hyb-rs',2);
