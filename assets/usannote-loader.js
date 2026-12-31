@@ -1,9 +1,11 @@
-/* 우산노트 공용 로딩 화면 v2.0 (2026-12-31)
+/* 우산노트 공용 로딩 화면 v2.1 (2026-12-31)
    지도 9편 · museum/ 12편 · specials/ 5편이 함께 쓰는 단일 스크립트. 모양은 이 파일에서만 바꾼다.
 
    · 우산: index.html 헤더의 공식 라인 우산과 같은 path. 홈 첫 화면처럼 금색 네모 테두리 없이 쓴다
    · 우산에 맞고 튕기는 비: 헤더와 같은 assets/usannote-logo-live.js 를 불러 얹는다(v1.0 의 라이브 아이콘을 합침). 못 불러오면 조용한 비만 보인다
-   · 배경: 딥 네이비 + 은은한 노랑·흰색 0·1 비. 우산 아래는 비어 있다
+   · 배경: 홈 카드 띠와 같은 카테고리 6색의 어두운 그라데이션 + 은은한 노랑·흰색 0·1 비. 우산 아래는 비어 있다
+     색은 자동으로 정해진다. ① <meta name="usan-theme" content="war"> ② assets/theme-map.json 의 파일 이름
+     ③ 홈(index.html) 카드의 data-topic ④ 모두 없으면 딥 네이비. 새 작품은 홈 카드만 올리면 되고 따로 적을 것이 없다
    · 막대: 얇은 골드. 실제 전송량이 아니라 시간에 따라 천천히 차오르고, 첫 3D 프레임이 준비되면 끝까지 찬다
    · 첫 3D 프레임 전에는 조작 버튼·usannote.com 을 덮고, 준비되면 장면 → 조작 버튼 순서로 부드럽게 나타난다
 
@@ -17,10 +19,61 @@
   var doc = document, root = doc.documentElement;
   if (/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
 
-  var LIVE_URL = new URL('usannote-logo-live.js?v=1.0', (doc.currentScript && doc.currentScript.src) || new URL('/assets/', location.href)).href;
+  var BASE = (doc.currentScript && doc.currentScript.src) || new URL('/assets/', location.href).href;
+  var LIVE_URL = new URL('usannote-logo-live.js?v=1.0', BASE).href;
   var FADE = 700, HUD_DELAY = 380, HUD_FADE = 520;
   var isMap = /-map(\.html)?$/.test(location.pathname);
   var TXT = { ko: '불러오는 중', en: 'Loading', ja: '読み込み中', 'zh-TW': '載入中', 'zh-CN': '加载中' };
+
+  /* ───── 카테고리 색 ───── index.html 의 --cat-* 과 같은 값 */
+  var THEMES = { world_history: '#56779B', war: '#A3625A', religion_civ: '#84709A', economy: '#5C8468', science_space: '#46858C', museum: '#9A7B45' };
+  var TOPIC = { world: 'world_history', religion: 'religion_civ', science: 'science_space', masterworks: 'museum' }; /* 홈 카드의 data-topic 이름 */
+  var theme = '', themeFrom = '';
+  function known(n) { n = (n || '').trim(); n = TOPIC[n] || n; return THEMES.hasOwnProperty(n) ? n : ''; }
+  /* 어둡게 하면 색끼리 비슷해져, 채도를 조금 올린 뒤 어둡게 한다 */
+  function shade(hex, k) {
+    var c = [1, 3, 5].map(function (i) { return parseInt(hex.substr(i, 2), 16); }), l = c[0] * .299 + c[1] * .587 + c[2] * .114;
+    return 'rgb(' + c.map(function (v) { return Math.round(Math.max(0, Math.min(255, l + (v - l) * 1.5)) * k); }).join(',') + ')';
+  }
+  function glow(n) { var h = THEMES[n]; return 'radial-gradient(120% 80% at 50% 44%,' + shade(h, .56) + ' 0,' + shade(h, .31) + ' 48%,' + shade(h, .14) + ' 100%)'; }
+  function setTheme(n, from) {
+    if (!n || (n === theme && from === themeFrom)) return;
+    theme = n; themeFrom = from;
+    if (window.UsannoteLoader) { window.UsannoteLoader.theme = n; window.UsannoteLoader.themeFrom = from; }
+    if (!el) return;
+    var t = el.querySelector('.usl-th'); t.style.background = glow(n); t.style.opacity = 1;
+    root.style.setProperty('--usl-base', shade(THEMES[n], .31));
+  }
+  function fromMeta() { var m = doc.querySelector('meta[name="usan-theme"]'), n = known(m && m.content); if (n) setTheme(n, 'meta'); return !!n; }
+  /* 주소 → 홈을 기준으로 한 경로. '/museum/cosmic-zoom.html' 과 '/museum/cosmic-zoom' 은 같다 */
+  function pathKey(u) { return new URL(u, new URL('../', BASE)).pathname.replace(/(index)?\.html$/, ''); }
+  /* 홈 카드 중 이 작품을 여는 첫 카드(전체 탭이 먼저). 없으면 이 폴더를 여는 카드(3D 스페셜) */
+  function fromHome(html) {
+    var me = pathKey(location.href), dir = me.replace(/[^\/]*$/, ''), byDir = '', m, h, k, n;
+    var re = /<\w+\b[^>]*\sdata-topic="([\w-]+)"[^>]*>(?:\s*<a\b[^>]*>)?/g;
+    while ((m = re.exec(html))) {
+      h = /\sdata-href="([^"]+)"/.exec(m[0]) || /\shref="([^"]+)"/.exec(m[0]); n = known(m[1]);
+      if (!h || !n) continue;
+      try { k = pathKey(h[1]); } catch (e) { continue; }
+      if (k === me) return n;
+      if (!byDir && k === dir && dir !== pathKey('./')) byDir = n;
+    }
+    return byDir;
+  }
+  function findTheme() {
+    if (fromMeta() || !window.fetch) return;
+    /* 이 스크립트보다 뒤에 적힌 meta 도 우선한다 */
+    doc.addEventListener('DOMContentLoaded', fromMeta);
+    var name = pathKey(location.href).split('/').pop();
+    function get(u, as) { return fetch(new URL(u, BASE).href).then(function (r) { if (!r.ok) throw 0; return r[as](); }); }
+    get('theme-map.json', 'json').then(function (map) {
+      for (var k in map) if (known(k) && [].concat(map[k]).some(function (f) { return String(f).replace(/^.*\//, '').replace(/\.html$/, '') === name; })) return known(k);
+    }).catch(function () {}).then(function (n) {
+      if (fromMeta()) return;
+      if (n) return setTheme(n, 'map');
+      return get('../', 'text').then(function (html) { if (!fromMeta()) setTheme(fromHome(html), 'home'); });
+    }).catch(function () {}); /* 못 찾으면 딥 네이비 그대로 */
+  }
 
   /* index.html 헤더 svg.hs-umb 와 같은 도형 */
   var UMBRELLA = '<svg class="usl-u" viewBox="11 13 42 43" aria-hidden="true" focusable="false">' +
@@ -32,12 +85,13 @@
     '<path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/></svg>';
 
   var CSS =
-    'html.usl{background:#0a1629}' +
+    'html.usl{background:var(--usl-base,#0E1B2B)}' +
     /* 페이지마다 따로 있던 옛 로딩 표시는 이 화면이 끝날 때까지 숨긴다 */
     'html.usl #load,html.usl #boot{opacity:0!important;transition:none!important}' +
     '#usLoader{--w:clamp(84px,15vh,124px);position:fixed;inset:0;z-index:2147483647;overflow:hidden;contain:strict;' +
-      'background:radial-gradient(120% 80% at 50% 44%,#17305a 0,#0e1e36 48%,#081222 100%);transition:opacity ' + FADE + 'ms ease;-webkit-user-select:none;user-select:none}' +
+      'background:radial-gradient(120% 80% at 50% 44%,#1a3150 0,#0E1B2B 48%,#070e18 100%);transition:opacity ' + FADE + 'ms ease;-webkit-user-select:none;user-select:none}' +
     '#usLoader.usl-out{opacity:0;pointer-events:none}' +
+    '#usLoader .usl-th{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}' +
     '#usLoader .usl-bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.2}' +
     '#usLoader .usl-c{position:absolute;top:0;height:100%;width:18px;margin-left:-9px;overflow:hidden}' +
     '#usLoader .usl-d{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;' +
@@ -118,9 +172,10 @@
     if (!style) { style = doc.createElement('style'); style.id = 'usLoaderCss'; style.textContent = CSS; (doc.head || root).appendChild(style); }
     seed = 7; done = false; bootGone = 0; shownAt = Date.now();
     el = doc.createElement('div'); el.id = 'usLoader'; el.setAttribute('role', 'status');
-    el.innerHTML = '<div class="usl-bg"></div><div aria-hidden="true">' + rain() + '</div><div class="usl-l" aria-hidden="true"></div>' + UMBRELLA + '<div class="usl-b" aria-hidden="true"><i></i></div><span class="usl-t">' + TXT[lang()] + '</span>';
+    el.innerHTML = '<div class="usl-th"' + (theme ? ' style="opacity:1;background:' + glow(theme) + '"' : '') + '></div><div class="usl-bg"></div><div aria-hidden="true">' + rain() + '</div><div class="usl-l" aria-hidden="true"></div>' + UMBRELLA + '<div class="usl-b" aria-hidden="true"><i></i></div><span class="usl-t">' + TXT[lang()] + '</span>';
     var img = isMap && veil();
-    if (img) el.firstChild.style.backgroundImage = 'url("' + img + '")';
+    if (img) el.querySelector('.usl-bg').style.backgroundImage = 'url("' + img + '")';
+    if (theme) root.style.setProperty('--usl-base', shade(THEMES[theme], .31));
     root.classList.add('usl');
     root.appendChild(el); /* body 가 만들어지기 전이라 html 바로 아래에 둔다 */
     live(el);
@@ -192,13 +247,14 @@
     setTimeout(function () {
       if (me.usl) me.usl.destroy();
       me.remove(); if (el !== me) return;
-      el = null; root.classList.remove('usl');
+      el = null; root.classList.remove('usl'); root.style.removeProperty('--usl-base');
       window.UsannoteLoader.shown = false;
     }, FADE + 60);
   }
 
-  window.UsannoteLoader = { version: '2.0', shown: true };
+  window.UsannoteLoader = { version: '2.1', shown: true, theme: '', themeFrom: '' };
   show();
+  findTheme();
   if (!isMap) addEventListener('error', function (e) { if (!errAt && !done && e.error) errAt = Date.now(); });
   /* 지도에서 보기 방식을 바꾸면 us-boot 가 다시 붙고 새로 읽는다. 그 순간부터 같은 화면으로 덮는다 */
   if (isMap) new MutationObserver(function () {
