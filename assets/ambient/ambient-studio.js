@@ -373,7 +373,8 @@
     function next() { if (i >= list.length) return null; var c = { codec: list[i++], width: o.W, height: o.H, bitrate: 12e6, framerate: FPS, avc: { format: 'avc' } }; return VideoEncoder.isConfigSupported(c).then(function (r) { return r.supported ? c : next(); }, next); }
     return Promise.resolve(next());
   }
-  function basicVideo() { var a = d.createElement('a'); a.href = './assets/ambient/usannote-rain-3s-1080x1920-60fps.mp4'; a.download = 'usannote-rain-3s.mp4'; d.body.appendChild(a); a.click(); a.remove(); toast(T('basic')); return lastSave = { kind: 'basic' }; }
+  /* 영상 만들기를 지원하지 않는 브라우저: 지금 비 색의 3초 반복 영상(색별 7개, 이름은 RAIN 과 같다) */
+  function basicVideo() { var a = d.createElement('a'), n = RAIN[live ? live.ca : 0]; a.href = './assets/ambient/usannote-rain-3s-' + n + '-1080x1920-60fps.mp4'; a.download = 'usannote-rain-3s-' + n + '.mp4'; d.body.appendChild(a); a.click(); a.remove(); toast(T('basic')); return lastSave = { kind: 'basic', color: n }; }
   function saveMp4() {
     if (busy) return Promise.resolve(null); busy = true;
     var o = outSpec('mp4'), c = snapCfg(), t0 = performance.now(); toast(T('making') + ' 0%', true);
