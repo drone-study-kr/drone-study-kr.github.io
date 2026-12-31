@@ -396,8 +396,8 @@ PAGE_JS = r"""
   const q4 = [...document.querySelectorAll('.usn-quad button')].filter(box).map(e => ({ k: e.dataset.k, r: e.getBoundingClientRect() }));
   out.quad = q4.map(q => q.k).join() === 'port,wide,up,lock' && Math.abs(q4[0].r.top - q4[1].r.top) < 2 && Math.abs(q4[2].r.top - q4[3].r.top) < 2 && q4[2].r.top > q4[0].r.top + 20 && q4[1].r.right <= W && q4[3].r.bottom <= innerHeight;
   out.select = [...document.querySelectorAll('select')].filter(vis).map(name);
-  // 구형 마크: 옛 우산 지붕(M14 38c… · M32 20c…)을 노랗게 채운 SVG. 공용 서명(.usn-wm)은 도형이 다르다
-  out.oldmark = [...document.querySelectorAll('svg path')].filter(e => /^M(14 38c0-10 8-18|32 20c10 0 18 8)/.test(e.getAttribute('d') || '')).filter(e => { const c = (getComputedStyle(e).fill.match(/[\d.]+/g) || []).map(Number); return c.length >= 3 && (c[3] ?? 1) > .1 && c[0] > 190 && c[1] > 140 && c[2] < 150 && c[0] - c[2] > 70; })
+  // 구형 마크: 옛 우산 지붕(M14 38c… · M32 20c…)과 옛 서명 우산(M3 24C3 15…)을 노랗게 채운 SVG. 지금 서명(.usn-wm)은 채우지 않은 한 줄 우산이다
+  out.oldmark = [...document.querySelectorAll('svg path')].filter(e => /^M(14 38c0-10 8-18|32 20c10 0 18 8|3 24C3 15)/.test(e.getAttribute('d') || '')).filter(e => { const c = (getComputedStyle(e).fill.match(/[\d.]+/g) || []).map(Number); return c.length >= 3 && (c[3] ?? 1) > .1 && c[0] > 190 && c[1] > 140 && c[2] < 150 && c[0] - c[2] > 70; })
     .map(e => { const g = e.closest('svg'), h = g.id || g.getAttribute('class') ? g : g.parentElement; return name(h) + (vis(g) && alpha(g) > .05 ? ' (화면에 보임)' : ' (숨겨져 있지만 코드에 남음)'); });
   // 재생 단추(자동 숨김은 자리로 판단)
   const PLAY = /^(재생(?! ?속도)|일시 ?정지|일시 ?멈춤|멈춤|음성 설명|영화 모드|이야기 (재생|시작)|Play|Pause)/;
@@ -834,6 +834,7 @@ def old_mark_static(R, root):
         if rel.startswith(('_backup', 'scripts', '.git')):
             continue
         s = open(f, encoding='utf-8', errors='replace').read()
+        hit += ['%s: 옛 서명 우산' % rel] * len(re.findall(r'M3 24C3 15', s))      # 2026-12-31 에 폐기한 노란 서명. 색을 CSS 로 칠해 도형으로 찾는다
         for m in re.finditer(r'<svg\b[^>]*>(?:(?!</svg>).){0,900}?<path\b([^>]*\bd=\\?["\']M(?:14 38c0-10 8-18|32 20c10 0 18 8)[^>]*)>', s, flags=re.S):
             tag = m.group(0)
             c = re.search(r'fill=\\?["\'](#[0-9a-fA-F]{3,6}|gold|yellow|currentColor)', m.group(1)) or re.search(r'^<svg\b[^>]*fill=\\?["\'](#[0-9a-fA-F]{3,6}|gold|yellow)', tag)
@@ -1593,7 +1594,7 @@ def selftest(args):
 <button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
     scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
     w('bad-map.html', head % '나쁜 지도' + '''<button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생">재생</button>
-<svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg>
+<svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg><svg class="oldsign" width="30" height="30" viewBox="0 0 34 36"><path style="fill:#EDBE4F" d="M3 24C3 15.5 9 10.5 17 10.5S31 15.5 31 24z"/></svg>
 <div id="box" style="position:fixed;inset:60px 0 0;background:#aab"></div><script>
 try{speechSynthesis.speak(new SpeechSynthesisUtterance('x'))}catch(e){}
 var n=0;setInterval(function(){n++;document.getElementById('box').style.background=n%8===0?'#000':(n%2?'#aab':'#aac')},130);
@@ -1615,7 +1616,7 @@ window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
     want = {'404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S08': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음',
-            'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 1곳', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
+            'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',

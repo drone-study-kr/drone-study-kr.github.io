@@ -43,7 +43,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <link rel="stylesheet" href="assets/usannote-3d/lang.css?v=1.0">
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
 <script src="assets/usannote-3d/lang.js?v=1.0" data-film="crusades"></script>
-<script src="assets/cine/war-cine-film.js?v=1.0"></script>
+<script src="assets/cine/war-cine-film.js?v=1.1"></script>
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
 </head>
 <body>
@@ -330,7 +330,7 @@ var PATHU='uniform highp sampler2D uPath;\n'+
 
 /* mountain shading: a shaded-relief picture when geo.relief is given, the procedural ridges otherwise */
 var REL='uniform sampler2D uRel;uniform vec4 uRB;uniform float uRK;\n'+
-'vec2 relief(vec2 L,float gain){gain*=mix(.70,1.,smoothstep(.18,.60,length(uE)-1.))*mix(.22,1.,smoothstep(.04,.17,length(uE)-1.));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
+'vec2 relief(vec2 L,float gain){gain*=mix(.86,1.05,smoothstep(.18,.60,length(uE)-1.))*mix(.80,1.,smoothstep(.04,.17,length(uE)-1.));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
 'if(uRK>.5){float g=(texture(uRel,vec2(q.x,1.-q.y)).r-.502)*m;return vec2(clamp(1.+g*2.6*gain,.30,2.3),clamp(.16+max(g,0.)*2.2,0.,1.));}'+
 'vec4 r=mix(vec4(.5,.5,.18,0),texture(uRel,q),m);vec2 g=(r.xy-.5)*2.;return vec2(clamp(1.+dot(g,vec2(-.72,.70))*1.5*gain,.32,2.1),r.z);}\n';
 var SH={
@@ -570,6 +570,8 @@ src.forEach(function(e){
   var T={id:String(e.t.id),raw:e.t,v0:v0,vn:tv.length/2-v0,rings:rings,polys:polys,k:[{t:-1e6,st:'neutral',O:RP,far:1,dur:1,dir:1}]};TER.push(T);TID[T.id]=T;});
 /* a border is a line between two regions; it is drawn only while different nations hold its two sides */
 (geo.borders||[]).forEach(function(b){var p=decodeRing(b[2],true),b0=bv.length/4;for(var i=2;i<p.length;i+=2)bv.push(p[i-2]/tsc,p[i-1]/tsc,p[i]/tsc,p[i+1]/tsc);if(TID[b[0]])BOR.push({a:TID[b[0]],b:b[1]?TID[b[1]]:null,b0:b0,bn:bv.length/4-b0});});
+/* 차분한 도해: 영토색의 채도를 낮추고 경계선은 상아색을 섞은 옅은 1px 선으로(지도 편의 ATLAS.quiet 와 같은 뜻) */
+Object.keys(STATE).forEach(function(k){var S=STATE[k];['c0','c1'].forEach(function(n){var c=S[n];if(!c)return;var l=(c[0]*.30+c[1]*.55+c[2]*.15);S[n]=c.map(function(v,i){return i<3?(l*[1.12,1.,.86][i]+(v-l*[1.12,1.,.86][i])*.38)*1.14:v;});});if(S.line)S.line=S.line.map(function(v,i){return i<3?(v*.55+[.90,.86,.74][i]*.45)*.58:v*.80;});});
 function nat(T,s){return s+(STATE[s].nat?'/'+(T.raw[STATE[s].nat]||T.id):'');}
 function lineOf(A,sa,B,sb){var x=STATE[sa].line||[0,0,0,0],y=B?STATE[sb].line||[0,0,0,0]:[0,0,0,0];if(B&&nat(A,sa)===nat(B,sb))return[x[0],x[1],x[2],0];return x[3]>=y[3]?x:y;}
 var terVAO=vao(function(){vbo(new Float32Array(tv));attr(0,2,0,0);});
@@ -867,12 +869,12 @@ var FF=(TL.theme&&TL.theme.fonts)||{},SERIF=(FF.serif?'"'+FF.serif+'",':'')+'"Ha
 var tc2=document.createElement('canvas'),cx=tc2.getContext('2d');
 function text(str,o){
   var font=(o.style||'')+' '+(o.weight||500)+' '+o.size+'px '+(o.sans?SANS:SERIF),sp=o.sp||0,pad=Math.ceil(o.size*.5+14),chars=Array.from(str);
-  cx.font=font;var w=sp?chars.reduce(function(s,c){return s+cx.measureText(c).width+sp;},-sp):cx.measureText(str).width;
+  cx.font=font;var mk=o.mark?o.size*1.7+o.size*.36:0,w=mk+(sp?chars.reduce(function(s,c){return s+cx.measureText(c).width+sp;},-sp):cx.measureText(str).width);
   if(o.max&&w>o.max){warn('text shrunk to fit: "'+str+'"');return text(str,Object.assign({},o,{size:Math.floor(o.size*o.max/w),max:0}));}
   if(CLEAN&&HANGUL.test(str)){window.__HANGUL=(window.__HANGUL||0)+1;}
   tc2.width=Math.ceil(w)+pad*2;tc2.height=Math.ceil(o.size*1.35)+pad*2;
   cx.font=font;cx.textBaseline='alphabetic';cx.fillStyle=o.color;var y=pad+o.size;
-  function put(){if(!sp){cx.fillText(str,pad,y);return;}var x=pad;chars.forEach(function(c){cx.fillText(c,x,y);x+=cx.measureText(c).width+sp;});}
+  function put(){if(mk){var z=o.size*1.7/41;cx.save();cx.translate(pad,y-o.size*1.22);cx.scale(z,z);cx.translate(-11.5,-14.5);cx.strokeStyle=o.color;cx.lineWidth=2.6;cx.lineCap=cx.lineJoin='round';cx.stroke(new Path2D(o.mark));cx.restore();}if(!sp){cx.fillText(str,pad+mk,y);return;}var x=pad+mk;chars.forEach(function(c){cx.fillText(c,x,y);x+=cx.measureText(c).width+sp;});}
   cx.shadowColor='rgba(4,8,16,.9)';cx.shadowBlur=o.blur||10;put();put();cx.shadowBlur=4;put();put();cx.shadowColor='transparent';put();
   var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc2);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
@@ -891,7 +893,8 @@ var ST={film:{size:26,sans:1,weight:500,color:PALE,sp:1,blur:10},amb:{size:32,sa
   camp:{size:62,sans:1,weight:600,color:'#ffe9b4',blur:20},campB:{size:62,sans:1,weight:600,color:'#c4f5d6',blur:18},campP:{size:62,sans:1,weight:600,color:'#ecd0ff',blur:18},campS:{size:62,sans:1,weight:600,color:'#d3e4ff',blur:18},snapY:{size:150,weight:600,color:'#fff1cc',sp:3,blur:34},snapT:{size:66,weight:600,color:'#fff8e8',blur:26,max:1640},
   kick:{size:32,sans:1,weight:600,color:GO,sp:4},title:{size:78,weight:600,color:IV,blur:22,max:1200},range:{size:46,sans:1,weight:500,color:PALE,sp:1.5},
   big:{size:74,weight:600,color:'#fff4d8',blur:30,max:1640},bigSub:{size:32,sans:1,weight:500,color:'#e2d4b2',sp:1,blur:14},end:{size:124,weight:600,color:'#f8e6bd',blur:34,max:1600},endSub:{size:29,sans:1,weight:500,color:'#dccfae',sp:2,blur:14}};
-var BRAND=text(L10((TL.meta||{}).brand)||'USANNOTE',{size:20,sans:1,weight:600,color:PALE,sp:6});
+/* 서명: 공용 셸과 같은 슬림 한 줄 우산 + usannote.com (채움·테두리 없음) */
+var BRAND=text('usannote.com',{size:28,sans:1,weight:800,color:'#f3e3b8',mark:'M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85zM32 19.15v-2.8M32 38v11a4.5 4.5 0 0 1-9 0'});
 var DIG=[];for(var q=0;q<10;q++)DIG.push(text(String(q),{size:92,weight:600,color:'#fff1cc',blur:20}));var DOT=text('.',{size:92,weight:600,color:'#e9bd6c',blur:20});
 var DW=Math.max.apply(0,DIG.map(function(d){return d.tw;}))+1;
 
@@ -929,7 +932,7 @@ function boxesAt(t){var v=view(t),B=[];ITEMS.forEach(function(x){if(t<=x.a||t>=x
     else if(x.kind==='camp'){s=project(v,x.P);w=wide(x.text,ST.camp);B.push({k:'camp',t:x.text,b:[s[0]-w/2-8,s[1]-56,s[0]+w/2+8,s[1]+18]});}
     else if(x.kind==='reg'){s=project(v,ll(x.at[0],x.at[1]));w=wide(x.text,x.sz==='s'?ST.regS:ST.reg);B.push({k:'reg',t:x.text,b:[s[0]-w/2-8,s[1]-54,s[0]+w/2+8,s[1]+18]});}
     else if(x.kind==='cap'){w=wide(x.text,ST.cap);B.push({k:'cap',t:x.text,b:[W/2-w/2,H-162,W/2+w/2,H-90]});}});
-  B.push({k:'date',t:'',b:[1330,30,1840,152]},{k:'brand',t:'',b:[W-300,H-76,W-90,H-40]});return B;}
+  B.push({k:'date',t:'',b:[1330,30,1840,152]},{k:'brand',t:'',b:[W-330,H-88,W-90,H-38]});return B;}
 function meetB(a,b){return a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];}
 (function(){var CT=TL.cities||{},ids=Object.keys(CT);if(!ids.length||!AMB.max)return;
   BEATS.forEach(function(q){var b=q.b,most=Math.round(AMB.max+(AMB.close-AMB.max)*clamp((.62-q.dist)/.45,0,1)),want=[].concat(b.anchors||[]),t0=q.t0+q.ar+.45,t1=q.t1-.3,n=Math.max(2,Math.round((t1-t0)/.1)),S=SETS[q.s.i],F=[],i,mine=[];
@@ -1004,11 +1007,11 @@ function render(t){if(FILM)FILM.tick(t);
   if(INF.length){use('infl');camU(v);tex('uRel',rel.t,0);set('uRB',RELB);set('uRK',RELK);gl.bindVertexArray(DISC.v);[[1,.80,0],[0,.13,1]].forEach(function(m){gl.stencilFunc(gl.EQUAL,m[0],255);INF.forEach(function(i){if(f<i.t0||f>i.out+2.2||t<HK.dur)return;if(dot(i.O,v.E)<1.-i.r*1.6)return;var g=ss(i.t0-.4,i.t0+i.d,f),k=1-ss(i.out,i.out+2.2,f),h=i.P.hot||[1.6,.7,.25];
       set('uO',i.O);set('uQe',i.e);set('uQn',i.n);set('uRr',i.r);set('uC0',i.P.c0);set('uC1',i.P.c1);set('uHot',h);set('uK',[g,m[1]*k*(i.P.alpha||1),m[2],i.s]);gl.drawArrays(gl.TRIANGLES,0,DISC.n);});});gl.stencilFunc(gl.EQUAL,1,255);}
   if(RVV){use('line');camU(v);set('uMode',0);set('uLit',1);set('uPx',1.3);set('uC',[.13,.22,.36,.34]);gl.bindVertexArray(RVV);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,RVN);}
-  use('line');camU(v);set('uMode',1);set('uLit',1);set('uPx',1.5);gl.blendEquation(gl.MAX);gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(borVAO);gl.bindBuffer(gl.ARRAY_BUFFER,borBuf);
+  use('line');camU(v);set('uMode',1);set('uLit',1);set('uPx',1.0);gl.blendEquation(gl.MAX);gl.blendFunc(gl.ONE,gl.ONE);gl.bindVertexArray(borVAO);gl.bindBuffer(gl.ARRAY_BUFFER,borBuf);
   BOR.forEach(function(e){var A=held(e.a,f),B=e.b?held(e.b,f):null,W_=B&&B[1].t>A[1].t?B:A,c0=lineOf(e.a,W_===A?A[0].st:A[1].st,e.b,B?(W_===B||Math.abs(B[1].t-A[1].t)<.6?B[0].st:B[1].st):''),c1=lineOf(e.a,A[1].st,e.b,B?B[1].st:'');if(c0[3]<.01&&c1[3]<.01)return;var k=W_[1];
     set('uO',k.O);set('uW',[k.t,k.dir,k.far,k.dur]);set('uKeep',keep.indexOf(k.st)>=0?1:0);set('uC',c0);set('uC2',c1);attr(0,4,0,e.b0*16,1);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,e.bn);});
   gl.blendEquation(gl.FUNC_ADD);gl.disable(gl.STENCIL_TEST);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-  use('line');camU(v);set('uMode',0);set('uLit',1);set('uPx',1.15);set('uC',[.50,.42,.30,.50]);gl.bindVertexArray(coastVAO);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,coastN);
+  use('line');camU(v);set('uMode',0);set('uLit',1);set('uPx',1.0);set('uC',[.46,.41,.32,.42]);gl.bindVertexArray(coastVAO);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,coastN);
   /* lanes add light, so the bloom picks them up */
   gl.blendFunc(gl.ONE,gl.ONE);LANES.forEach(function(L){if(L.win?(t<L.win[0]||t>=L.win[1]):(f<L.t0||t<HK.dur))return;var on=1-ss(L.out-.3,L.out+.45,f),a=L.k*on+(L.dim||0)*(1-on);if(a<.004)return;if(L.on!=null)a*=ss(L.on-.1,L.on+1.1,f);if(a<.004)return;var h=L.s0+(L.s1-L.s0)*ez(clamp((f-L.t0)/(L.t1-L.t0),0,1)),R=ROWS[L.row],g=laneGeo(L.row);
     use('lane');camU(v);set('uPx',L.w*(on>.5?1:.72));set('uC',[L.c[0],L.c[1],L.c[2],a]);set('uH',[L.s0,h,Math.max(1,Math.round(R.len*3.2)),L.dash||0]);set('uSp',.55);gl.bindVertexArray(g.v);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,g.n);});
@@ -1054,7 +1057,7 @@ function render(t){if(FILM)FILM.tick(t);
     else if(x.kind==='title'){put(tx(x.kick,ST.kick),96,106,0,a);put(tx(x.text,ST.title),94,196,0,a);if(x.sub)put(tx(x.sub,ST.range),96,264,0,a);}
     else if(x.kind==='big'){put(tx(x.text,ST.big),W/2,H-(x.sub?168:130),.5,a);if(x.sub)put(tx(x.sub,ST.bigSub),W/2,H-108,.5,a);}
     else if(x.kind==='end'){put(tx(x.text,ST.end),W/2,H/2+18,.5,a);if(x.sub)put(tx(x.sub,ST.endSub),W/2,H/2+92,.5,a);}});
-  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(!NOBRAND)put(BRAND,W-96,H-48,1,hud*.6);
+  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(!NOBRAND)put(BRAND,W-96,H-48,1,hud*.86);
   var yr=dateAt(t);if(hud>.004&&yr){var sY=yr.s,X=W-96;for(var i=sY.length-1;i>=0;i--){var dt=sY[i]==='.',wd=dt?DW*.52:DW;put(dt?DOT:DIG[+sY[i]],X-wd/2,132,.5,hud);X-=wd;}if(yr.era)put(tx(yr.era,ST.era),X-14,130,1,hud);}
   if(EN.dur){var blk=ss(DUR-.9,DUR-.05,t);if(blk>0)sprite(W/2,H/2,W,[0,0,0],blk>.9999?1:blk,2);}
   gl.disable(gl.BLEND);
@@ -1109,7 +1112,7 @@ function start(){
   fetch(new URLSearchParams(location.search).get('timeline')||'crusades-timeline.json?v=20261231-1730').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(tl){return window.U3DLang?U3DLang.load(tl):tl;}).then(run,askFile);
 }
 function run(tl){
-  var g=window.__GEO;msg.style.display='none';if(typeof tl==='string')tl=JSON.parse(tl);
+  var g=window.__GEO;g.relief={bbox:[-14,8,70,62],src:'assets/3d-lite/relief/crusades.e8b11a04.webp'};/* 십자군 무대 둘레만 고해상도 기복 그림을 쓴다 */msg.style.display='none';if(typeof tl==='string')tl=JSON.parse(tl);
   var fonts=(tl.fonts||window.__FONTS||[]).map(function(f){var F=new FontFace(f.family,'url('+f.src+')',{weight:String(f.weight||500),style:f.style||'normal'});return F.load().then(function(x){document.fonts.add(x);});});
   var pic=g.relief&&g.relief.src?new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){no(new Error('relief picture could not be read'));};i.src=g.relief.src;}):Promise.resolve(null);
   var um=new Promise(function(ok,no){(function get(k){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){if(k<2)setTimeout(function(){get(k+1);},400);else no(new Error('모형 그림을 읽지 못했습니다'));};i.src='assets/cine/art/crusades-3d-units.webp?v=20261231-1730'+(k?'&r='+k:'');})(0);});
