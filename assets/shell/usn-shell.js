@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v2.8 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v3.0 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 우측 하단 서명은 슬림한 한 줄 우산 + usannote.com 하나만 쓴다. 우산은 채우지 않고, 알약 테두리와 떨어지는 숫자도 두지 않는다. 글자 크기는 그 편의 원래 크기
@@ -278,7 +278,7 @@ function toggle(k){
 }
 function paintOff(){ ['tl','lg'].forEach(function(k){ root.classList.toggle('usn-no-'+k,!!off[k]); }); }
 /* 작은 화면의 감상 모드는 범례를 접어 둔다(mv-lg 로 편다) */
-function lgc(){ return has('mv2')&&has('mv-compact')&&!has('mv-land')&&!has('mv-wide')&&!has('ux-fs'); }   /* 가로로 눕힌 감상과 넓은 화면은 범례가 늘 떠 있으므로 범례 켜기·끄기로 접는다 */
+function lgc(){ return has('mv2')&&has('mv-compact')&&(!has('mv-land')||U.slug==='world-civ-map')&&!has('mv-wide')&&!has('ux-fs'); }   /* 가로로 눕힌 감상과 넓은 화면은 범례가 늘 떠 있으므로 범례 켜기·끄기로 접는다. 세계 문명사만 가로 휴대폰에서도 접어 두고 시작한다(episode.json) */
 function state(k){ if(MAP){ if(k==='lg'&&lgc()) return has('mv-lg')&&!has('legend-off'); var t=$(TG[k]); return !!t&&t.getAttribute('aria-checked')==='true'; } return !off[k]; }
 /* 엔진이 화면 크기를 다시 재게 한다 */
 function nudge(){ setTimeout(function(){ w.dispatchEvent(new Event('resize')); place(); },30); }
