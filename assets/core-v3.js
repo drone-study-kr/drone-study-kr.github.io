@@ -53,6 +53,7 @@
    40. stage-pick        사건·장면 바로 선택, 긴 자막 맞춤 (ui.stagePick)
    41. ambience-ui       현장음 단추
    42. quiz              지도 끝 퀴즈·점수 공유·다음 지도
+   43. lang-audio        언어 창의 음성 언어 열(assets/map-lang-audio.js)
    ═══════════════════════════════════════════════════════════════════════════ */
 (function(){
 'use strict';
@@ -3961,9 +3962,12 @@ var HTML=String.raw`<div class="app">
 <div class="op-row"><label id="opVocLbl" for="opVoc">단어집 농도 <output id="opVocVal">100%</output></label><input type="range" id="opVoc" min="25" max="100" step="5" value="100" aria-label="단어집 농도 25%에서 100%"></div>
 </div>
 <div class="gold-pop" id="langPop" role="dialog" aria-label="언어" hidden>
-<h4 id="langTitle">언어</h4>
-<div class="lang-list" id="langList" role="radiogroup" aria-label="언어"></div>
-<div class="cap-set">
+<div class="lang-cols">
+<div><h4 id="langTitle">화면 언어</h4><div class="lang-list" id="langList" role="radiogroup" aria-labelledby="langTitle"></div></div>
+<div><h4 id="audTitle">음성 언어</h4><div class="lang-list" id="audList" role="radiogroup"></div>
+<button type="button" class="aud-mute" id="audMute" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg><span>음소거</span></button></div>
+</div>
+<div class="cap-set cap-duo">
 <label class="cap-row" for="capLangSel"><b id="capLangLbl">자막 언어</b><select id="capLangSel"></select></label>
 <label class="cap-row" for="capLang2Sel"><b id="capLang2Lbl">보조 자막</b><select id="capLang2Sel"></select></label>
 </div>
@@ -3976,7 +3980,6 @@ var HTML=String.raw`<div class="app">
 </span>
 </div>
 </div>
-<div class="pop-note"><div class="audio-line">음성: 한국어 (KO)</div><div class="trans-line">장면 본문과 지도 라벨 번역은 다음 단계예요.</div></div>
 </div>
 <div class="gold-pop layout-pop" id="layoutPop" role="dialog" aria-label="화면 순서" hidden>
 <h4 id="layoutTitle">화면 순서</h4>
@@ -5740,7 +5743,8 @@ function togglePlay(){
 /* ── 음성 도슨트 ── */
 var dAudio = $('#docentAudio');
 /* 낭독은 바깥 MP3 슬롯(episode.json audio.narration). 파일을 넣으면 그 자리에서 재생된다 */
-function docSrc(i){ return USN.slot(i, root.getAttribute('lang') || 'ko'); }
+/* 음성 언어는 언어 창의 오른쪽 열(assets/map-lang-audio.js)이 정한다. 없으면 화면 언어 칸 */
+function docSrc(i){ return window.USAN_LANG_AUDIO ? USAN_LANG_AUDIO.url(i, USN.slot(i, 'ko')) : USN.slot(i, root.getAttribute('lang') || 'ko'); }
 var dPlayingEra = -1, dDone = {}, dSeq = 0, dAll = false, dAllAdv = false, dErr = false;
 /* [2026-12-30] 이어 듣기 중 음성을 받다가 끊기면 전체 재생을 끝내지 않고, 끊긴 자리부터 두 번까지 다시 받는다 */
 var dTry = 0, dTryT = 0;
@@ -7078,7 +7082,7 @@ ready(function(){
       glossSub:'이 장면의 핵심 용어', myVocab:'내 단어장', addVocab:'내 단어장에 추가', removeVocab:'내 단어장에서 빼기', emptySaved:'☆를 눌러 저장한 단어가 여기에 모여요', allSaved:'이 장면의 용어를 모두 저장했어요',
       savedToast:'내 단어장에 저장했어요', removedToast:'내 단어장에서 뺐어요',
       opTitle:'불투명도', opTl:'연표 농도', opVoc:'단어집 농도', opAria:'연표·단어집 불투명도 조절',
-      langTitle:'언어', langAria:'언어 선택', audioNote:'음성: 한국어 (KO)', transNote:'장면 본문과 지도 라벨 번역은 다음 단계예요.', langToast:'언어',
+      langTitle:'화면 언어', langAria:'언어 선택', transNote:'장면 본문과 지도 라벨 번역은 다음 단계예요.', langToast:'언어',
       tlOnToast:'연표 표시 ON', tlOffToast:'연표 표시 OFF', vocOnToast:'단어집 표시 ON', vocOffToast:'단어집 표시 OFF', resetToast:'기본 위치로 되돌렸어요',
       tgAria:'연표·단어집·범례 표시 전환', tgName:'토글 스위치', dragHint:'', lgName:'범례', lgCloseAria:'범례 숨기기', lgOffToast:'범례를 숨겼어요 — 토글 스위치로 다시 켤 수 있어요', lgOnToast:'범례 표시 ON',
       searchPh:'단어 검색', addWord:'+ 추가', termPh:'단어', defPh:'뜻 (한 줄 설명)', saveLbl:'저장', cancelLbl:'취소', editAria:'단어 편집', noResult:'검색 결과가 없어요', selNotInDict:'사전에 없는 단어예요 — ☆로 저장하거나 검색해 보세요', wikiLbl:'위키백과', googleLbl:'구글 검색', selPopAria:'선택한 단어' },
@@ -7092,7 +7096,7 @@ ready(function(){
       glossSub:'Key terms in this scene', myVocab:'My Vocabulary', addVocab:'Add to My Vocabulary', removeVocab:'Remove from My Vocabulary', emptySaved:'Tap ☆ to save words here', allSaved:'All terms in this scene are saved',
       savedToast:'Saved to My Vocabulary', removedToast:'Removed from My Vocabulary',
       opTitle:'Opacity', opTl:'Timeline opacity', opVoc:'Glossary opacity', opAria:'Adjust timeline and glossary opacity',
-      langTitle:'Language', langAria:'Select language', audioNote:'Audio: Korean (KO)', transNote:'Scene text and map labels are Korean for now — translation coming next.', langToast:'Language',
+      langTitle:'Language', langAria:'Select language', transNote:'Scene text and map labels are Korean for now — translation coming next.', langToast:'Language',
       tlOnToast:'Timeline ON', tlOffToast:'Timeline OFF', vocOnToast:'Glossary ON', vocOffToast:'Glossary OFF', resetToast:'Back to default position',
       tgAria:'Toggle timeline, glossary and legend', tgName:'Toggle switches', dragHint:'', lgName:'Legend', lgCloseAria:'Hide legend', lgOffToast:'Legend hidden — turn it back on with the toggle switch', lgOnToast:'Legend ON',
       searchPh:'Search words', addWord:'+ Add', termPh:'Word', defPh:'Meaning (one line)', saveLbl:'Save', cancelLbl:'Cancel', editAria:'Edit word', noResult:'No matches', selNotInDict:'Not in the glossary — save with ☆ or search the web', wikiLbl:'Wikipedia', googleLbl:'Google', selPopAria:'Selected word' },
@@ -7106,7 +7110,7 @@ ready(function(){
       glossSub:'この場面の重要用語', myVocab:'マイ単語帳', addVocab:'マイ単語帳に追加', removeVocab:'マイ単語帳から削除', emptySaved:'☆を押して保存した単語がここに集まります', allSaved:'この場面の用語はすべて保存済みです',
       savedToast:'マイ単語帳に保存しました', removedToast:'マイ単語帳から削除しました',
       opTitle:'不透明度', opTl:'年表の濃度', opVoc:'用語集の濃度', opAria:'年表・用語集の不透明度',
-      langTitle:'言語', langAria:'言語を選択', audioNote:'音声：韓国語 (KO)', transNote:'場面本文と地図ラベルの翻訳は次の段階です。', langToast:'言語',
+      langTitle:'画面の言語', langAria:'言語を選択', transNote:'場面本文と地図ラベルの翻訳は次の段階です。', langToast:'言語',
       tlOnToast:'年表 表示 ON', tlOffToast:'年表 表示 OFF', vocOnToast:'用語集 表示 ON', vocOffToast:'用語集 表示 OFF', resetToast:'初期位置に戻しました',
       tgAria:'年表・用語集・凡例の表示切替', tgName:'トグルスイッチ', dragHint:'', lgName:'凡例', lgCloseAria:'凡例を隠す', lgOffToast:'凡例を隠しました — トグルで再表示できます', lgOnToast:'凡例 表示 ON',
       searchPh:'単語検索', addWord:'+ 追加', termPh:'単語', defPh:'意味（一行）', saveLbl:'保存', cancelLbl:'キャンセル', editAria:'単語を編集', noResult:'検索結果がありません', selNotInDict:'用語集にない単語です — ☆で保存するか検索してください', wikiLbl:'ウィキペディア', googleLbl:'Google 検索', selPopAria:'選択した単語' },
@@ -7120,7 +7124,7 @@ ready(function(){
       glossSub:'本場景核心詞彙', myVocab:'我的詞彙本', addVocab:'加入我的詞彙本', removeVocab:'從詞彙本移除', emptySaved:'按 ☆ 儲存的詞彙會集中在這裡', allSaved:'本場景詞彙已全部儲存',
       savedToast:'已存入我的詞彙本', removedToast:'已從詞彙本移除',
       opTitle:'不透明度', opTl:'時間軸濃度', opVoc:'詞彙表濃度', opAria:'調整時間軸與詞彙表不透明度',
-      langTitle:'語言', langAria:'選擇語言', audioNote:'語音：韓語 (KO)', transNote:'場景內文與地圖標籤翻譯為下一階段。', langToast:'語言',
+      langTitle:'畫面語言', langAria:'選擇語言', transNote:'場景內文與地圖標籤翻譯為下一階段。', langToast:'語言',
       tlOnToast:'時間軸 顯示 ON', tlOffToast:'時間軸 顯示 OFF', vocOnToast:'詞彙表 顯示 ON', vocOffToast:'詞彙表 顯示 OFF', resetToast:'已回到預設位置',
       tgAria:'切換時間軸、詞彙表與圖例顯示', tgName:'切換開關', dragHint:'', lgName:'圖例', lgCloseAria:'隱藏圖例', lgOffToast:'已隱藏圖例 — 可用切換開關再次開啟', lgOnToast:'圖例 顯示 ON',
       searchPh:'搜尋詞彙', addWord:'+ 新增', termPh:'詞彙', defPh:'意思（一行）', saveLbl:'儲存', cancelLbl:'取消', editAria:'編輯詞彙', noResult:'找不到結果', selNotInDict:'詞彙表中沒有這個詞 — 可用 ☆ 儲存或搜尋', wikiLbl:'維基百科', googleLbl:'Google 搜尋', selPopAria:'選取的詞彙' },
@@ -7134,7 +7138,7 @@ ready(function(){
       glossSub:'本场景核心词汇', myVocab:'我的词汇本', addVocab:'加入我的词汇本', removeVocab:'从词汇本移除', emptySaved:'按 ☆ 收藏的词汇会集中在这里', allSaved:'本场景词汇已全部收藏',
       savedToast:'已存入我的词汇本', removedToast:'已从词汇本移除',
       opTitle:'不透明度', opTl:'时间轴浓度', opVoc:'词汇表浓度', opAria:'调整时间轴与词汇表不透明度',
-      langTitle:'语言', langAria:'选择语言', audioNote:'语音：韩语 (KO)', transNote:'场景正文与地图标签翻译为下一阶段。', langToast:'语言',
+      langTitle:'界面语言', langAria:'选择语言', transNote:'场景正文与地图标签翻译为下一阶段。', langToast:'语言',
       tlOnToast:'时间轴 显示 ON', tlOffToast:'时间轴 显示 OFF', vocOnToast:'词汇表 显示 ON', vocOffToast:'词汇表 显示 OFF', resetToast:'已回到默认位置',
       tgAria:'切换时间轴、词汇表与图例显示', tgName:'切换开关', dragHint:'', lgName:'图例', lgCloseAria:'隐藏图例', lgOffToast:'已隐藏图例 — 可用切换开关再次开启', lgOnToast:'图例 显示 ON',
       searchPh:'搜索词汇', addWord:'+ 添加', termPh:'词汇', defPh:'意思（一行）', saveLbl:'保存', cancelLbl:'取消', editAria:'编辑词汇', noResult:'没有找到结果', selNotInDict:'词汇表中没有这个词 — 可用 ☆ 收藏或搜索', wikiLbl:'维基百科', googleLbl:'Google 搜索', selPopAria:'选中的词汇' }
@@ -8394,7 +8398,7 @@ ready(function(){
     if (!capLangSel || !capLang2Sel) return;
     var t = T_();
     if (!capLangSel.options.length){
-      var opts = LANGS.map(function(L){ return '<option value="' + L.code + '">' + esc(L.name) + ' (' + L.code + ')</option>'; }).join('');
+      var opts = LANGS.map(function(L){ return '<option value="' + L.code + '">' + esc(L.name) + '</option>'; }).join('');
       capLangSel.innerHTML = opts;
       capLang2Sel.innerHTML = '<option value=""></option>' + opts;
     }
@@ -8533,11 +8537,12 @@ ready(function(){
   function langName(code){ for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i].name; return '한국어'; }
   function langShort(code){ for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i].short; return 'KO'; }
   function buildLangList(){
+    if (langList.firstChild){ $$('.lang-opt', langList).forEach(function(b){ b.setAttribute('aria-checked', b.getAttribute('data-code') === lang ? 'true' : 'false'); }); return; }
     langList.innerHTML = LANGS.map(function(L){
-      return '<button type="button" class="lang-opt" role="radio" data-code="' + L.code + '" aria-checked="' + (L.code === lang ? 'true' : 'false') + '"><span>' + esc(L.name) + '</span><small>' + L.code + '</small></button>';
+      return '<button type="button" class="lang-opt" role="radio" data-code="' + L.code + '" aria-checked="' + (L.code === lang ? 'true' : 'false') + '"><span>' + esc(L.name) + '</span><small>' + ({ 'zh-TW':'繁', 'zh-CN':'简' }[L.code] || L.short) + '</small></button>';
     }).join('');
     $$('.lang-opt', langList).forEach(function(b){
-      b.addEventListener('click', function(){ var c = b.getAttribute('data-code'); setLang(c, true); closePops(); showToast(T_().langToast + ': ' + langName(c)); });
+      b.addEventListener('click', function(){ var c = b.getAttribute('data-code'); setLang(c, true); showToast(T_().langToast + ': ' + langName(c)); });
     });
   }
   function setLang(code, save){
@@ -8556,7 +8561,6 @@ ready(function(){
     scrollFlowToActive(false);
     pushContent();
     try { setTimeout(function(){ gvCapUpdate(); }, 0); } catch (e) {}
-    var dn = $('.pop-note .audio-line', langPop); if (dn) dn.textContent = T_().audioNote;
     layoutPanels();
   }
 
@@ -8644,8 +8648,6 @@ ready(function(){
     var l1 = document.getElementById('opTlLbl'); if (l1) l1.firstChild.textContent = t.opTl + ' ';
     var l2 = document.getElementById('opVocLbl'); if (l2) l2.firstChild.textContent = t.opVoc + ' ';
     var lh = document.getElementById('langTitle'); if (lh) lh.textContent = t.langTitle;
-    var al = $('.audio-line', langPop); if (al) al.textContent = t.audioNote;
-    var tn = $('.trans-line', langPop); if (tn) tn.textContent = t.transNote;
     syncDocent();
     if (vocSearch) vocSearch.placeholder = t.searchPh;
     if (vocAddBtn){ vocAddBtn.textContent = t.addWord; vocAddBtn.setAttribute('aria-label', t.addWord); }
@@ -13562,7 +13564,7 @@ function detectAudio(){
 }
 var AUDIO = detectAudio();
 function docId(i){ var n = i + 1, s = String(n); while (s.length < AUDIO.pad) s = '0' + s; return AUDIO.prefix + s; }
-function docUrl(i){ return AUDIO.base + docId(i) + AUDIO.ext; }
+function docUrl(i){ var u = USN.slot(i, 'ko'); return window.USAN_LANG_AUDIO ? USAN_LANG_AUDIO.url(i, u) : u; }
 function hasGoldFrame(){ return !!(doc.getElementById('timelinePanel') && doc.getElementById('steps') && window.ROME && typeof window.ROME.cur === 'function'); }
 var PROFILE = (U.profile === 'gold' || U.profile === 'lite') ? U.profile : (hasGoldFrame() ? 'gold' : 'lite');
 
@@ -13861,7 +13863,8 @@ function fmtT(t){ if (!isFinite(t) || t < 0) return '0:00'; t = Math.floor(t); v
 /* [2026-12-31] 0.8초마다 다시 불려도 받는 중인 파일은 건드리지 않는다(예전에는 매번 src 를 새로 넣어 느린 망에서 길이를 끝내 읽지 못했다).
    실패하면 10초 뒤에 다시, 한 장면에 세 번까지만 */
 var probeFail = {};
-function probeDur(i, cb){
+function probeDur(scene, cb){
+  var i = docUrl(scene); if (!i) return;  /* 음성 언어마다 길이가 달라 파일 주소로 기억한다 */
   if (durCache[i] != null){ if (cb) cb(durCache[i]); return; }
   var f = probeFail[i];
   if (f && (f.n >= 3 || Date.now() - f.t < 10000)) return;
@@ -13881,7 +13884,7 @@ function probeDur(i, cb){
     }
     if (probeAudio.__busy && probeAudio.__i === i){ probeAudio.__cb = cb; return; }
     probeAudio.__i = i; probeAudio.__cb = cb; probeAudio.__busy = true;
-    probeAudio.src = docUrl(i);
+    probeAudio.src = i;
   } catch (e) {}
 }
 function curStageClass(){ return root.classList.contains('ux-fold-2') ? 2 : root.classList.contains('ux-fold-1') ? 1 : 0; }
@@ -13899,13 +13902,13 @@ function updateDockInfo(){
   if (curStageClass() === 0){ txt = (i + 1) + ' / ' + N; }
   else {
     var a = $('#docentAudio');
-    var key = AUDIO.base + docId(i) + AUDIO.ext, tail = docId(i) + AUDIO.ext;
+    var key = docUrl(i);
     var src = a ? String(a.getAttribute('src') || a.src || '') : '';
-    var isCur = !!(a && src && (src.indexOf(key) >= 0 || src.indexOf(tail) >= 0));
+    var isCur = !!(a && src && key && src.indexOf(key) >= 0);
     if (isCur && isFinite(a.duration) && a.duration > 0) txt = fmtT(a.currentTime) + ' / ' + fmtT(a.duration);
     else {
-      if (durCache[i] == null) probeDur(i, function(){ updateDockInfo(); });
-      txt = '0:00 / ' + (durCache[i] != null ? fmtT(durCache[i]) : '–:––');
+      if (durCache[key] == null) probeDur(i, function(){ updateDockInfo(); });
+      txt = '0:00 / ' + (durCache[key] != null ? fmtT(durCache[key]) : '–:––');
     }
   }
   if (timeEl && timeEl.textContent !== txt) timeEl.textContent = txt;
@@ -18834,6 +18837,12 @@ MOD.push({ id:'clean', when:function(){ return CLEAN; }, run:function(EP,A,USN){
 
 /* ═══════════ [모듈] preview60 — 홈의 60초 미리보기(?preview=60) ═══════════ */
 MOD.push({ id:'preview60', when:function(EP){ return PV60&&!!(EP.ui&&EP.ui.preview60); }, run:function(EP,A){ var s=doc.createElement('script'); s.src=A(EP.ui.preview60); doc.body.appendChild(s); } });
+
+/* ═══════════ [모듈] lang-audio — 언어 창의 오른쪽 '음성 언어' 열 ═══════════
+   코어로 옮기지 않은 지도와 같은 파일을 쓴다. MP3 넣는 곳과 규칙은 assets/map-lang-audio.js 첫머리에 있다 */
+MOD.push({ id:'lang-audio', when:function(){ return !CLEAN&&!window.USAN_LANG_AUDIO; }, run:function(EP,A){
+  var s=doc.createElement('script'); s.src=A('map-lang-audio.js?v=1.0'); doc.head.appendChild(s);
+} });
 
 /* ═══════════ [모듈] lint — ?lint=1 숫자 약어 검사표 ═══════════ */
 MOD.push({ id:'lint', when:function(){ return QS.get('lint')==='1'; }, run:function(EP,A,USN){

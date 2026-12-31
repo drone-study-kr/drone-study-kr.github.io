@@ -1,4 +1,4 @@
-/* 우산노트 공용 HUD v1.2 (2026-12-31)
+/* 우산노트 공용 HUD v1.3 (2026-12-31)
    지도 9편 · museum/ 7편 · specials/ 4편이 함께 쓰는 단일 스크립트. 설정은 assets/hud-config.json 한 곳에서만 바꾼다.
 
    fadeOutMs             조작이 없을 때 조작 막대를 숨기기까지의 시간(ms). 0 = 숨기지 않음
@@ -316,6 +316,8 @@
       try { g.full(); } catch (e) {}
       return true;
     }
+    /* 언어 창의 음성 열(map-lang-audio.js)에서 소리를 켰을 때. 스피커 버튼과 같게 움직인다 */
+    api.startVoice = function () { var g = !narrating() && gate(); if (g) { pressed = true; start(g); } };
     addEventListener('click', function (e) {
       if (!e.isTrusted || !e.target.closest) return;
       var amb = window.USAN_AMBIENCE, s = amb && amb.state();
@@ -355,7 +357,7 @@
       .catch(function () { apply(DEFAULTS); });
   }
 
-  var api = window.UsannoteHUD = { version: '1.2', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load };
+  var api = window.UsannoteHUD = { version: '1.3', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load };
   if (!isMap && !isMuseum && !page) return;
   root.classList.add('unh');
   root.setAttribute('data-unh', name);
