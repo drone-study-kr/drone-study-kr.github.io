@@ -187,6 +187,7 @@ var CSS = [
 '@container wrap (max-width:559px){.box,.box.res{width:100%;max-height:calc(100% - 28px);border-radius:16px 16px 0 0;border-left:0;border-right:0;border-bottom:0;align-self:flex-end}.top{padding:14px 8px 0 20px}.body{padding:8px 20px calc(20px + env(safe-area-inset-bottom,0px))}.go .pri{width:100%}.shot.tall{height:360px}}',
 /* 가로 휴대폰: 문제와 보기를 좌우로 */
 '@container wrap (max-height:480px) and (min-width:560px){.box{width:min(860px,calc(100% - 24px));max-height:calc(100% - 16px)}.top{padding:6px 8px 0 20px}.ttl p{display:none}.ttl h2{font-size:17px}.body{padding:2px 20px 14px}.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"l r" "f r";grid-template-rows:auto 1fr;column-gap:24px;align-items:start}.l{grid-area:l}.r{grid-area:r}.f{grid-area:f}.route{height:40px;margin:0 0 4px}.ask{font-size:19px;margin:0}.opts{gap:7px}.opt{min-height:44px;padding:7px 14px;font-size:16px}.why{margin-top:8px}.why p{font-size:14.5px;line-height:1.5}.go{margin-top:8px;justify-content:flex-start}.go .pri{min-height:44px}.shot.tall{height:300px}}',
+'@container wrap (max-height:480px) and (min-width:560px){.box{width:min(620px,calc(100% - 24px));max-width:620px}.top{padding:4px 6px 0 16px}.ttl h2{font-size:15px}.body{padding:0 16px 12px}.quiz{display:block}.route{height:26px;margin:0 0 2px}.ask{font-size:16px;line-height:1.4;margin:0 0 8px}.opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}.opt{min-height:44px;padding:6px 12px;font-size:14.5px;line-height:1.3}.why{margin-top:7px}.why p{font-size:13.5px;line-height:1.45}.go{margin-top:7px;justify-content:flex-end}}',
 '@media (prefers-reduced-motion:reduce){.wrap,.box,.toast,.opt{transition:none}.box{transform:none}}'
 ].join('\n');
 
@@ -450,7 +451,8 @@ var W = { prev: null, seen: {}, used: false, wait: 0, down: false, idle: Date.no
 function R() { return w.ROME && w.ROME.cur && w.ROME.seq ? w.ROME : null; }
 function lastScene() { var s = R().seq(); return s[s.length - 1]; }
 function gate() { try { var g = w.USAN_DGATE; return g && g.state ? g.state() : null; } catch (e) { return null; } }
-function hit(reason) { if (W.used || W.wait || host) return; W.reason = reason; W.wait = Date.now() + (+OPT.delay || 1600); }
+function off() { try { return localStorage.getItem('usannote_quiz_off_v1:' + S.slug) === '1'; } catch (e) { return false; } }
+function hit(reason) { if (W.used || W.wait || host || off()) return; W.reason = reason; W.wait = Date.now() + (+OPT.delay || 1600); }
 function tick() {
   var r = R(); if (!r || W.used) return;
   var cur = r.cur(), g = gate(), p = W.prev, now = Date.now(), voice = d.getElementById('docentAudio');
@@ -460,6 +462,7 @@ function tick() {
   if (!W.wait) return;
   /* 기다리는 사이 다시 재생하거나 다른 장면으로 가면 띄우지 않는다 */
   if (g && g.playing || voice && !voice.paused && !voice.ended || cur !== lastScene()) { W.wait = 0; return; }
+  if (off()) { W.wait = 0; return; }
   if (now < W.wait || W.down || d.hidden) return;
   W.used = true; W.wait = 0; keep(S.slug, function (m) { m.seen = 1; m.at = now; }); open({ reason: W.reason });
 }

@@ -193,7 +193,7 @@
   function tools() {
     var t = tx();
     return {
-      list: cfg.buttons.filter(function (k) { return ACT[k] && usable(k); }).map(function (k) { return { k: k, label: t[k], on: pressed(k) }; }),
+      list: cfg.buttons.filter(function (k) { return ACT[k] && usable(k); }).map(function (k) { return { k: k, label: t[k], on: pressed(k), amb: k === 'audio' && !voiceOn() }; }),
       act: function (k) { if (ACT[k]) { ACT[k](); setTimeout(tell, 60); } }
     };
   }
@@ -675,7 +675,7 @@
     return {
       list: HUD.config.buttons.filter(function (k) { return NAME[k] && (k !== 'audio' || hasVoice || amb()) && (k !== 'rotate' || matchMedia('(pointer:coarse)').matches); }).map(function (k) {
         var a = k === 'audio' && !hasVoice;
-        return { k: k, label: a ? TA[ambOn() ? 1 : 0][li] : btn[NAME[k]].getAttribute('aria-label'), on: k === 'fullscreen' ? !!fsEl() || immersive : k === 'cc' ? cc : k === 'audio' ? (a ? ambOn() : voice) : null };
+        return { k: k, amb: a, label: a ? TA[ambOn() ? 1 : 0][li] : btn[NAME[k]].getAttribute('aria-label'), on: k === 'fullscreen' ? !!fsEl() || immersive : k === 'cc' ? cc : k === 'audio' ? (a ? ambOn() : voice) : null };
       }),
       act: function (k) { if (k === 'audio' && !hasVoice) { amb().click(); setTimeout(tell, 60); } else if (NAME[k]) act[NAME[k]](); }
     };

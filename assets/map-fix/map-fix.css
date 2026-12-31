@@ -120,20 +120,5 @@ html:not(#_) body #mapbox .wm[data-at="map"]{ right:0 !important; left:auto !imp
 html:not(#_):not(.ux-fs) body #mapbox .wm[data-at="map"]{ opacity:1; }
 html:not(#_).cap-wide:not(.cap-off) body #mapbox .wm[data-at="map"]{ bottom:calc(10px + var(--gv-cap-h,0px) + 20px) !important; }
 html:not(#_) body #mapbox .wm[data-at="map"] .wm-src{ right:0; top:auto; bottom:calc(100% + 3px); transform:none; padding:2px 10px 2px 8px; border-radius:7px 0 0 7px; background:#0a1422; }
-/* ── ⑪ 머리글 1줄 슬림 캡슐 [▶ | 🧭 | 📖 | 지구본▾ | ⚙] (2026-12-31): 명작관 오른쪽 위 캡슐과 같은 테두리·색. 있는 단추끼리만 이어 붙는다 ── */
-html:not(#_#_#_) body .top :is(#mvHdrModes,#hLang,#hybSetBtn){ box-sizing:border-box !important; height:38px !important; min-height:38px !important; margin:0 !important; border:solid rgba(244,201,93,.5) !important; border-width:1px 0 !important; border-radius:0 !important; background:rgba(8,19,37,.72) !important; box-shadow:none !important; }
-html:not(#_#_#_) body .top #mvHdrModes{ margin-left:auto !important; padding-left:4px !important; gap:0 !important; border-left-width:1px !important; border-radius:19px 0 0 19px !important; }
-html:not(#_#_#_) body .top #mvHdrModes .mv-hm{ width:36px !important; min-width:36px !important; height:36px !important; min-height:36px !important; }
-html:not(#_#_#_) body .top #hLang{ display:inline-flex !important; width:46px !important; min-width:46px !important; padding:0 !important; }
-html:not(#_#_#_) body .top:not(:has(#mvHdrModes)) #hLang{ margin-left:auto !important; width:52px !important; padding-left:6px !important; border-left-width:1px !important; border-radius:19px 0 0 19px !important; }
-html:not(#_#_#_) body .top #hybSetBtn{ width:40px !important; min-width:40px !important; padding:0 4px 0 0 !important; border-right-width:1px !important; border-radius:0 19px 19px 0 !important; }
-html:not(#_#_#_) body .top :is(#hLang,#hybSetBtn)[aria-expanded="true"]{ color:#f4c95d !important; }
-html:not(#_#_#_) body .top #hLang svg{ flex:none !important; width:21px !important; height:21px !important; }
-html:not(#_#_#_) body .top{ column-gap:0 !important; } @media (min-width:600px){ html:not(#_#_#_) body .top h1#pageTitle{ margin-right:8px !important; } }
-@media (max-height:520px){ html:not(#_#_#_):not(.mv2) body .top :is(#mvHdrModes,#hLang,#hybSetBtn){ height:28px !important; min-height:28px !important; } html:not(#_#_#_):not(.mv2) body .top #mvHdrModes .mv-hm{ height:26px !important; min-height:26px !important; } }
-/* 손가락이 닿는 높이는 44px 그대로 */
-html:not(#_#_#_) body .top :is(#hLang,#hybSetBtn)::before{ content:""; position:absolute; inset:-4px 0; }
-@media (max-width:360px){ html:not(#_#_#_) body .top #mvHdrModes .mv-hm{ width:32px !important; min-width:32px !important; } html:not(#_#_#_) body .top #hLang{ width:42px !important; min-width:42px !important; } html:not(#_#_#_) body .top #hybSetBtn{ width:36px !important; min-width:36px !important; } }
-html:is([data-hyb-theme="ivory"],[data-hyb-theme="sepia"]):not(#_#_#_):not(.mv2) body .top :is(#mvHdrModes,#hLang,#hybSetBtn){ background:rgba(255,255,255,.45) !important; border-color:rgba(128,84,0,.42) !important; }
 /* 숨을 때는 덮개 전부가 같은 시간·곡선으로 옅어진다(시간은 assets/hud-config.json) */
 html.ux-idle:not(#_#_) body #gvFooter{ transition:opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)),transform var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)) !important; }

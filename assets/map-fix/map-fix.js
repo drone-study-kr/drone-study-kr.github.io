@@ -20,14 +20,12 @@ function cur(){ return window.ROME&&ROME.cur?ROME.cur():0; }
 function land(){ return has('ux-land'); }
 function safe(f){ try{ f(); }catch(e){ if(window.console) console.warn('[map-fix]',e); } }
 
-/* ═ ① 연출 품질 ═  따로 고르는 줄을 두지 않는다. ⚙ 설정의 '그래픽 품질' 하나가 지구본 화질과 연출을 함께 정한다 (2026-12-31, 9편 공용)
-   절전·일반 → 가벼운 2D 연출, 고화질·울트라 → 3D 연출. 다른 장면·다른 지도도 USAN_FX.add({scene, get, set}) 한 번이면 같은 규칙을 따른다 */
-var fx={list:[]};
-window.USAN_FX={ add:function(o){ fx.list=fx.list.filter(function(x){ return x.scene!==o.scene; }); fx.list.push(o); }, sync:function(){} };
-/* 원래 단추의 처리보다 먼저 연출을 맞춘다: 고른 화질이 마지막에 남는다 */
-doc.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#mvQ1 button,#mvQ2 button,#v2RowQ button'); if(!b||has('pv60')) return;
-  var k=b.getAttribute('data-k')||b.getAttribute('data-v')||'', q=/^(high|ultra)$/.test(k)?'full':'std', done=[];
-  fx.list.forEach(function(o){ if(done.indexOf(o.set)<0){ done.push(o.set); safe(function(){ if(o.get()!==q) o.set(q); }); } }); },true);
+/* ═ ① 연출 품질 ═  지도 위에는 두지 않는다. 상단은 [▶|🧭|📖|🌐|⚙] 하나이고, 고르는 자리는 ⚙ 설정의 한 줄이다 (2026-12-31, 9편 공용)
+   다른 장면·다른 지도도 USAN_FX.add({scene, get, set, words}) 한 번이면 같은 줄에 나온다 */
+var fx={list:[],el:null};
+window.USAN_FX={ add:function(o){ fx.list=fx.list.filter(function(x){ return x.scene!==o.scene; }); fx.list.push(o); fxSync(); }, sync:function(){ fxSync(); }, now:function(){ return fxNow(); } };
+function fxNow(){ if(has('pv60')) return null; var c=cur(); return fx.list.filter(function(o){ return o.scene===c; })[0]||null; }
+function fxSync(){ var o=fxNow(); root.classList.toggle('fx-on',!!o); if(window.USHELL&&USHELL.fx) USHELL.fx(); }
 
 /* ═ ⑩ 출처 표시 ═  감상·탐험에서는 하단 재생 바와 떼어, 지도 오른쪽 끝의 [자동 카메라 ON] 바로 아래·자막 바로 위에 둔다 (2026-12-31)
    data-at="cam" = 감상·탐험 · "map" = 학습과 60초 미리보기. 전체화면은 #fsWm 이 같은 자리를 맡는다. 자리는 map-fix.css ⑩
@@ -170,7 +168,7 @@ window.USAN_RELOAD=function(k){ if(going) return; going=1; var b=$('#usBoot'), u
   var n=0; function go(){ if(n++) return; try{ location.reload(); }catch(e){} } requestAnimationFrame(function(){ requestAnimationFrame(go); }); setTimeout(go,300); };
 function reveal(){ if(!has('us-boot')) return; var t0=performance.now(); (function w(){ var ui=has('mv-ready')||has('mv-sc-ready')||!(has('mv2')||has('mv-sc')), t=performance.now()-t0, G=window.EXPLORATION_GLOBE, map=has('globe-on')?!!(G&&G.state&&G.state().renderCount>1):t>900||!!(G&&G.mode&&G.mode()==='2d'&&t>250); if((ui&&(map||t>3500))||t>9000){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove('us-boot'); safe(tipAgain); }); }); return; } setTimeout(w,40); })(); }
 
-function all(){ safe(run); safe(header); safe(wmPlace); safe(badge); safe(caption); safe(capsule); safe(draw); safe(ovSync); }
+function all(){ safe(run); safe(header); safe(fxSync); safe(wmPlace); safe(badge); safe(caption); safe(capsule); safe(draw); safe(ovSync); }
 var q=0; function soon(){ if(!q) q=requestAnimationFrame(function(){ q=0; all(); }); }
 function start(){ safe(reveal); safe(ovInit); var n=0; (function w(){ if(window.ROME&&!tl.g) safe(tlInit); var s=siege(); if(s&&!fx.list.some(function(o){ return o.scene===s.scene; })) USAN_FX.add({scene:s.scene,get:function(){ return s.state().q; },set:function(v){ s.quality(v); },words:s.words}); if((!tl.g||!s)&&n++<400) setTimeout(w,25); else soon(); })();
   doc.addEventListener('siege:state',function(){ safe(draw); safe(badge); safe(caption); });

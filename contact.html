@@ -2,6 +2,7 @@
 <html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
+<script src="assets/shell/usn-head.js?v=1.1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0B1830">
 <title>문의 — 우산노트</title>
@@ -23,7 +24,7 @@ body{margin:0;min-height:100vh;background:#0B1830;color:#E9EEF6;font-family:-app
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto;padding:16px 20px}
 .home{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:#FBF7EE;font-weight:800;text-decoration:none}
 .home img{display:block;width:32px;height:32px;border-radius:8px}
-select{min-height:44px;max-width:150px;padding:0 12px;border-radius:12px;border:1px solid rgba(236,242,250,.28);background:#132A4C;color:#FBF7EE;font:inherit;font-size:14px}
+usn-select{min-height:44px;max-width:150px;padding:0 12px;border-radius:12px;border:1px solid rgba(236,242,250,.28);background:#132A4C;color:#FBF7EE;font:inherit;font-size:14px}
 main{max-width:760px;margin:0 auto;padding:20px 20px 64px;border-top:1px solid rgba(217,177,84,.45)}
 article{display:none;word-break:keep-all;overflow-wrap:anywhere}
 html[data-lang="ko"] [data-l="ko"],html[data-lang="en"] [data-l="en"],html[data-lang="ja"] [data-l="ja"],html[data-lang="zh-TW"] [data-l="zh-TW"],html[data-lang="zh-CN"] [data-l="zh-CN"]{display:block}
@@ -36,7 +37,7 @@ p{margin:10px 0 0}
 ul{margin:10px 0 0;padding-left:20px}
 li{margin:6px 0 0}
 a{color:#F4D488;text-underline-offset:3px}
-a:focus-visible,select:focus-visible{outline:2px solid #F4C95D;outline-offset:3px}
+a:focus-visible,usn-select:focus-visible{outline:2px solid #F4C95D;outline-offset:3px}
 .more{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:44px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:14px}
 .more a{display:inline-flex;align-items:center;min-height:44px}
 .more a[aria-current]{color:#E9EEF6;text-decoration:none}
@@ -46,7 +47,7 @@ a:focus-visible,select:focus-visible{outline:2px solid #F4C95D;outline-offset:3p
 <body>
 <header class="top">
 <a class="home" href="/"><img src="/icons/icon-bv6.svg" alt="" width="32" height="32"><span id="brand">우산노트</span></a>
-<select id="lang" hidden aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option></select>
+<usn-select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option></usn-select>
 </header>
 <main>
 <article data-l="ko" lang="ko">

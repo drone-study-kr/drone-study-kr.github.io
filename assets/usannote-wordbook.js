@@ -1,6 +1,7 @@
 /* 우산노트 상단 캡슐·설명 창·단어장 v3 — 메인(index.html)·museum 10편·specials 전편 공통
    · 오른쪽 위 1줄 캡슐: [지구본▾ | 단어장 | 소리 | 자막 | 전체화면 | 설정]. 다크 모드와 화면 회전은 설정 안에 있다
      소리·자막·전체화면·회전의 목록과 동작은 assets/usannote-hud.js 의 UsannoteHUD.tools 가 내준다(hud-config.json 의 buttons 로 켜고 끔)
+   · 공용 셸(assets/shell)이 붙은 편에서는 셸의 캡슐이 이 캡슐을 대신한다. 상태와 동작은 여기 것을 그대로 쓴다
    · 설명 창: 작품의 원래 설명 전문을 그대로 보여 준다. 머리줄을 끌어 상하좌우로 옮기고, 접거나, 화면 옆 탭(포켓)에 넣을 수 있다
      5초 동안 조작이 없으면 캡슐과 함께 옅어지고(시간·곡선은 hud-config.json), 장면이 바뀌면 다시 나온다. 창을 만지며 읽는 동안에는 사라지지 않는다
    · 단어장 담기(별)는 캡슐의 단어장 창 한 곳에만 있다
@@ -114,7 +115,7 @@ var AD={
   return{id:ch[i].id,y:($('#num').textContent+(li()===1?' ':'')+$('#ago').textContent).trim(),k:ch[i].lines.length?cueAt(ch[i].lines,s):null}},
  playing:function(){return W.IMPACT.state().playing},pause:function(){W.IMPACT.pause()},play:function(){W.IMPACT.play()}},
 'naval-battles-12-3d':{canvas:'#gl',foot:'footer',
- panel:function(box){var n=innerWidth<900,m=$('#mode'),b=$('#tbtn'),h=$('header');if(!m||!b)return;if(n){box.appendChild(m);box.appendChild(b)}else if(m.parentNode!==h){h.appendChild(m);h.appendChild(b)}},
+ panel:function(box){if(R.hasAttribute('data-usn'))return;var n=innerWidth<900,m=$('#mode'),b=$('#tbtn'),h=$('header');if(!m||!b)return;if(n){box.appendChild(m);box.appendChild(b)}else if(m.parentNode!==h){h.appendChild(m);h.appendChild(b)}},
  cur:function(){var A=W.NAVAL;if(!A||!A.DATA||!$('#pn').textContent)return null;var b=A.DATA[A.cur],k=(parseInt($('#pn').textContent,10)||1);
   return{id:b.id,lb:k+'. '}},
  playing:function(){return W.NAVAL.playing},pause:function(){W.NAVAL.pause()},play:function(){W.NAVAL.play()}},
@@ -196,13 +197,16 @@ if(!bBook)return;
 /* 캡슐 차례: 언어 · 단어장 · (소리 · 자막 · 전체화면) · 설정. 다크 모드와 회전은 설정 안 */
 var tools=el('span','uwb-tools'),bRot=null;tools.hidden=true;
 box.setAttribute('role','toolbar');bBook.appendChild(badge);if(!A.home)[bLang,bBook,tools,bSet].forEach(function(b){box.appendChild(b)});
-bLang.className='uwb-lang';bBook.setAttribute('aria-haspopup','dialog');bLang.setAttribute('aria-haspopup','menu');bLang.setAttribute('aria-expanded','false');bSet.setAttribute('aria-expanded','false');
+bLang.className='uwb-lang';
+/* 공용 셸(assets/shell/usn-shell.js)이 있으면 위쪽 캡슐은 셸 것 하나만 보이고, 셸이 이 이름표로 찾아 대신 눌러 준다 */
+if(!A.home){bLang.setAttribute('data-u','lang');bBook.setAttribute('data-u','book');bSet.setAttribute('data-u','set')}
+bBook.setAttribute('aria-haspopup','dialog');bLang.setAttribute('aria-haspopup','menu');bLang.setAttribute('aria-expanded','false');bSet.setAttribute('aria-expanded','false');
 var pLang=el('div','uwb-pop uwb-langs'),pSet=el('div','uwb-pop uwb-set');pLang.hidden=pSet.hidden=true;
 pLang.setAttribute('role','menu');
 LN.forEach(function(n,i){var b=el('button','uwb-li',n);b.lang=LT[i];b.setAttribute('role','menuitemradio');b.addEventListener('click',function(){var s=$('#lang')||$('.langsel');if(s){s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}))}pop(null);setTimeout(relang,30)});pLang.appendChild(b)});
 /* 설정 맨 위: 다크 모드 · 화면 회전 */
 function rowBtn(n,k){var b=el('button','uwb-row'),i=el('i'),x=el('span');i.innerHTML=svg(n);x._k=k;b.appendChild(i);b.appendChild(x);return b}
-bDark=rowBtn('moon','dark');bRot=el('button','uwb-row');bRot.innerHTML='<i>'+svg('rotate')+'</i><span></span>';bRot.hidden=true;
+bDark=rowBtn('moon','dark');bDark.setAttribute('data-u','dark');bRot=el('button','uwb-row');bRot.innerHTML='<i>'+svg('rotate')+'</i><span></span>';bRot.hidden=true;bRot.setAttribute('data-u','rotate');
 var rows=el('div','uwb-rows');rows.appendChild(bDark);rows.appendChild(bRot);pSet.appendChild(rows);
 bRot.addEventListener('click',function(){pop(null);var T0=hudTools();if(T0)T0.act('rotate')});
 var h3=el('h3');h3._k='view';pSet.appendChild(h3);pSet.appendChild(tonePanel());
@@ -252,7 +256,7 @@ function paintTools(){
  L.forEach(function(x,i){var b=tools.children[i];if(b.title!==x.label){b.title=x.label;b.setAttribute('aria-label',x.label)}b.setAttribute('aria-pressed',x.on?'true':'false')})}
 addEventListener('usannote:hud-tools',paintTools);
 /* 캡슐 폭을 재서 제목이 겹치지 않게 비워 둔다 */
-function measure(){var w=box.offsetWidth+'px';if(w!==measure.w&&box.offsetWidth){measure.w=w;R.style.setProperty('--ub-w',w)}}
+function measure(){if(R.hasAttribute('data-usn')){if(measure.w){measure.w='';R.style.removeProperty('--ub-w')}return}var w=box.offsetWidth+'px';if(w!==measure.w&&box.offsetWidth){measure.w=w;R.style.setProperty('--ub-w',w)}}
 if(!A.home)addEventListener('resize',measure);
 
 /* ── 설명 창 ── */
@@ -294,6 +298,7 @@ function follow(c){
 function peek(){var U=W.UsannoteHUD;if(U&&U.afterLoad&&R.classList.contains('usl'))U.afterLoad(peek);var ms=W.UsannoteHUD&&W.UsannoteHUD.fadeMs?W.UsannoteHUD.fadeMs():5000;clearTimeout(peekT);if(!isFinite(ms))return;chip.classList.add('uwb-peek');peekT=setTimeout(function(){chip.classList.remove('uwb-peek')},ms)}
 function limits(){var w=chip.offsetWidth,h=chip.offsetHeight,F=floorY(),top=box.getBoundingClientRect().bottom+6;if(box.offsetParent===null&&!box.offsetHeight)top=8;return{x0:8,x1:Math.max(8,innerWidth-w-8),y0:Math.min(top,F-h-8),y1:Math.max(8,F-h-8)}}
 function place(){
+ if(measure.w&&R.hasAttribute('data-usn'))measure();
  var f=A.foot,y=typeof f==='function'?f():($(f)||D.body).getBoundingClientRect().top,F=floorY(),s=spotOf(),portrait=kind()==='s',maxH;
  /* 자막을 켜면 body 가 자막 띠만큼 짧아진다(usannote-hud.js) */
  var b=Math.max(8,Math.round(F-y+8));

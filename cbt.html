@@ -2,6 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
+<script src="assets/shell/usn-head.js?v=1.1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우산노트 — 드론 지도조종자 CBT 모의고사 200제</title>
 <meta name="description" content="우산노트 — 드론 지도조종자 CBT 모의고사 200제. 40문항 × 5회분 실전 모의고사 · 50분 타이머 · 문제별 통계 · 오답노트 · 1~8장 핵심 요약 내장.">
@@ -1703,7 +1704,7 @@ function filterSelect(selKey, val, allLabel, kind){
   } else {
     META.chapters.forEach(function(c){ opts += '<option value="' + c.ch + '"' + (val === c.ch ? ' selected' : '') + '>' + esc(c.short) + '</option>'; });
   }
-  return '<select class="sel" data-sel="' + selKey + '" aria-label="' + (kind === 'set' ? '회차 필터' : '장 필터') + '">' + opts + '</select>';
+  return '<usn-select class="sel" data-sel="' + selKey + '" aria-label="' + (kind === 'set' ? '회차 필터' : '장 필터') + '">' + opts + '</usn-select>';
 }
 function renderNotes(){
   var a = agg();

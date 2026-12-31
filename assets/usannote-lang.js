@@ -1,6 +1,7 @@
 /* 우산노트 언어 단추 v1 (2026-12-31) — 메인·지도 9편·3D 영상 지도·문의/약관이 함께 쓴다
    모양은 어디서나 같다: 지구본 선 그림 + 작은 ▾, 누르면 딥 네이비·골드 5개국어 목록. 명작관·스페셜은 같은 모양을 usannote-wordbook.css 가 그린다
    1) 이미 있는 언어 단추(#langPill · #hLang · .u3d-langbtn)와 목록은 동작을 그대로 두고 모양만 맞춘다
+   0) 지도·명작관·스페셜의 캡슐은 공용 셸(assets/shell)이 같은 모양으로 그린다
    2) 브라우저 기본 <select> 는 화면에서 숨기고 값만 맡긴다. 보이는 단추와 목록은 여기서 만든다
       #lang → 지구본 단추, #capLangSel · #capLang2Sel(지도 자막 언어) → 지금 값이 보이는 단추 */
 (function () {
@@ -42,7 +43,7 @@
     '@media(hover:hover){html body #langPop.gold-pop :is(.lang-opt,.aud-opt:not([aria-disabled=true]),.aud-mute):hover{background:#132745!important}}' +
     'html body #langPop.gold-pop :is(.cap-row,.cap-row>b,.fs-val){color:#fbf7ee!important}' +
     /* 새로 만든 단추 */
-    'select.uln-src{display:none!important}' +
+    ':is(select,usn-select).uln-src{display:none!important}' +
     '.uln{position:relative;display:inline-block}' +
     '.uln-btn{display:inline-flex;align-items:center;justify-content:center;gap:0;box-sizing:border-box;min-width:56px;height:44px;margin:0;padding:0 12px;border:1px solid rgba(244,201,93,.55);border-radius:22px;background:rgba(8,19,37,.9);color:#fbf7ee;font:600 14px/1 system-ui,-apple-system,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}' +
     '.uln-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}' +
@@ -92,7 +93,7 @@
   var all = [];
   function scan() {
     if (R.classList.contains('uwb') || D.querySelector('script[data-work]:not([data-work="home"])')) return true;
-    [].forEach.call(D.querySelectorAll('select#lang,select#capLangSel,select#capLang2Sel'), enhance);
+    [].forEach.call(D.querySelectorAll('select#lang,usn-select#lang,select#capLangSel,select#capLang2Sel'), enhance);
     return !!D.querySelector('.uln');
   }
   window.UsannoteLang = { version: '1.0', enhance: enhance, scan: scan };
