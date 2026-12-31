@@ -28,10 +28,13 @@ var root = document.documentElement;
 /* ── 60초 타임라인 ───────────────────────────────────────────────
    sub = 공식 5개국어 자막(기존 60초 미리보기 SRT 큐 문장 그대로, 1588 무적함대 컷은 이 지도에 장면이 없어 마젤란 일주(1522)로 대체)
    pin = 지명 콜아웃을 붙일 핀 id (없으면 콜아웃 숨김) · labKey = 지역 라벨 텍스트를 그대로 쓸 때(예: cape → 희망봉/Cape of Good Hope/喜望峰/好望角)
-   cam0→cam1 = 비트 동안의 [경도, 위도, 거리] 카메라 이동 (거리 1=지표, 4.4=전지구) */
+   cam0→cam1 = 비트 동안의 [경도, 위도, 거리] 카메라 이동 (거리 1=지표, 4.4=전지구)
+   wide = 지구본 전체 컷(2026-12-31): 거리 4.58~4.85 → 지구본이 카드 높이의 약 79~84%, 위·아래 잘림 0px.
+          엔진의 하단 안전 여백(지도 자막 바 자리만큼 지구본을 위로 민다)은 이 컷에서 쓰지 않고 WIDE_UP 만큼만 올린다 */
+var WIDE_UP = 0.05;
 var BEATS = [
   { t0:0.0,  t1:4.5,  scene:6, pin:null,  year:'1600',
-    cam0:[-46,15,4.35], cam1:[-14,12,3.95],
+    cam0:[-46,15,4.85], cam1:[-14,12,4.58], wide:1,
     sub:{ ko:'누가 바닷길을 차지했을까?', en:'Who would claim the sea routes?', ja:'だれが海路を手にするのか？', 'zh-TW':'誰將掌控海路？', 'zh-CN':'谁将掌控海路？' } },
   { t0:4.5,  t1:10.5, scene:1, pin:'s2a', year:'1415',
     cam0:[-11.5,36.4,2.05], cam1:[-6.4,35.8,1.72],
@@ -56,7 +59,7 @@ var BEATS = [
     sub:{ ko:'“우리는 기독교인과 향신료를 찾으러 왔다”', en:'“We have come in search of Christians and spices.”', ja:'「われわれはキリスト教徒と香辛料を求めて来た」', 'zh-TW':'「我們是為尋找基督徒和香料而來。」', 'zh-CN':'“我们是为寻找基督徒和香料而来。”' },
           s:{ ko:'원정대 사절의 대답 · 「호토이루」', en:'reply of the expedition’s envoys · the Roteiro', ja:'遠征隊使節の返答 · 『ロテイロ』', 'zh-TW':'遠征隊使節的回答 · 《羅特伊羅》', 'zh-CN':'远征队使节的回答 · 《罗特伊罗》' } },
   { t0:41.0, t1:48.0, scene:5, pin:null, year:'1522',
-    cam0:[72,6,3.7], cam1:[-10,22,3.4],
+    cam0:[72,6,4.85], cam1:[-10,22,4.58], wide:1,
     sub:{ ko:'1522년, 한 척의 배가 처음으로 지구를 한 바퀴 돌았다', en:'In 1522, a single ship completed the first voyage around the world.', ja:'1522年、一隻の船が初めて地球を一周した', 'zh-TW':'1522年，一艘船首次繞行了地球一周。', 'zh-CN':'1522年，一艘船首次环绕地球一周。' } },
   { t0:48.0, t1:51.5, scene:6, pin:'s7d', year:'1573', ease:'out',
     cam0:[-104,16,2.05], cam1:[-235,15,1.95],
@@ -65,14 +68,14 @@ var BEATS = [
     cam0:[-235,15,1.95], cam1:[-244,20,2.3],
     sub:{ ko:'아메리카의 은이 중국의 비단과 맞바꿔졌다', en:'American silver was exchanged for Chinese silk.', ja:'アメリカの銀が中国の絹と交換された', 'zh-TW':'美洲的白銀換來了中國的絲綢。', 'zh-CN':'美洲的白银换来了中国的丝绸。' } },
   { t0:55.5, t1:60.0, scene:7, pin:null, year:null,
-    cam0:[-30,14,3.6], cam1:[12,12,4.3],
+    cam0:[-30,14,4.58], cam1:[12,12,4.85], wide:1,
     sub:{ ko:'바다는 하나였다', en:'The seas became one.', ja:'海はひとつだった', 'zh-TW':'大海本為一體', 'zh-CN':'大海本为一体' } }
 ];
 
 /* 부모 모달의 4색 연표(MP_DATA exploration-map) 시대 구간과 맞춘 재생 시각 경계(초) — 부모가 usan:pvTime 으로 게이지를 채운다 */
 var ERA_SEGS = [[0,30.0],[30.0,48.0],[48.0,55.5],[55.5,60.0]];
 
-var ST = { beat:-1, scene:-1, lang:'', baseT:0, t:0, paused:false, ready:false, failed:false, sent:0, lastT:0 };
+var ST = { tidy:0, up:null, engUp:null, beat:-1, scene:-1, lang:'', baseT:0, t:0, paused:false, ready:false, failed:false, sent:0, lastT:0 };
 
 function post(msg){ try{ (window.parent || window).postMessage(msg, '*'); }catch(e){} }
 function nowMs(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
@@ -178,15 +181,33 @@ function placeCallout(){
   co.classList.add('on');
 }
 
+/* 전체 컷: 자막·오른쪽 위(연도 + 부모의 🌐 버튼) 자리에 걸려 글자가 반쯤 가려지는 지명은 숨긴다 — 0.1초마다 */
+var LAB = '#globeOverlay .glab, #globeOverlay .galbl, #globeOverlay .gflbl, #globeOverlay .gsealab';
+function tidyLabels(on){
+  var L = document.querySelectorAll(LAB), i, r, hide = [];
+  if (on){
+    var W = window.innerWidth || 360, s = subEl && !subEl.classList.contains('off') ? subEl.getBoundingClientRect() : null;
+    for (i = 0; i < L.length; i++){
+      r = L[i].getBoundingClientRect();
+      hide[i] = r.width > 1 && ((r.right > W - 92 && r.top < 36) || (!!s && r.right > s.left && r.left < s.right && r.bottom > s.top + 1));
+    }
+  }
+  for (i = 0; i < L.length; i++) L[i].classList.toggle('pv-hid', !!hide[i]);
+}
+
 function enterBeat(i){
   ST.beat = i;
-  var b = BEATS[i];
-  if (b.scene !== ST.scene){
+  var b = BEATS[i], fresh = b.scene !== ST.scene;
+  if (fresh){
     ST.scene = b.scene;
     var step = document.querySelector('#steps .step[data-era="' + b.scene + '"]');
     if (step){ try{ step.click(); }catch(e){} }
     else { try{ if (window.ROME && ROME.cur && ROME.cur() !== b.scene){ /* no step button — best effort */ } }catch(e){} }
   }
+  /* 전체 컷은 거의 가운데, 확대 컷은 엔진이 정한 높이 그대로 (같은 장면 안에서 건너뛰어도 되돌아온다) */
+  try{ if (fresh || ST.engUp === null) ST.engUp = window.EXPLORATION_GLOBE.safe().up; }catch(e){}
+  ST.up = b.wide ? WIDE_UP : null;
+  if (!b.wide && ST.engUp !== null){ try{ window.EXPLORATION_GLOBE.still({ safe:ST.engUp }); }catch(e){} }
   applyYear(); applySub(); applyCalloutText();
   post({ type:'usan:pvTime', t:+ST.t.toFixed(2), dur:DUR, beat:i, segs:ERA_SEGS });
 }
@@ -227,8 +248,9 @@ function tick(){
     if (L !== ST.lang){ ST.lang = L; applySub(); applyCalloutText(); }
 
     var u = (ST.t - b.t0) / (b.t1 - b.t0);
-    glb.still({ cam: camAt(b, u) });
+    glb.still(ST.up === null ? { cam: camAt(b, u) } : { cam: camAt(b, u), safe: ST.up });
     placeCallout();
+    if (b.wide ? nowMs() - ST.tidy > 100 : ST.tidy){ ST.tidy = b.wide ? nowMs() : 0; tidyLabels(!!b.wide); }
 
     if (ST.t - ST.sent >= 0.2 || ST.t < ST.sent){
       ST.sent = ST.t;
