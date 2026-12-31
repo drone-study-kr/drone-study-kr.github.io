@@ -1,4 +1,4 @@
-/* 우산노트 '멍 때리기 배경화면' v3.1 (2026-12-31) — assets/ambient/ambient-studio.js 와 한 벌 */
+/* 우산노트 '멍 때리기 배경화면' v3.2 (2026-12-31) — assets/ambient/ambient-studio.js 와 한 벌 */
 #ambientOverlay{position:fixed;inset:0;z-index:420;overflow:hidden;background:#0E1B2B;color:#FBF7EE;outline:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans SC",sans-serif;animation:ambIn .22s ease}
 #ambientOverlay[hidden],#ambientOverlay [hidden]:not(.usn-sheet){display:none!important}
 #ambientOverlay :is(.amb-bg,.amb-cv,.amb-surface){position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -30,9 +30,13 @@
 
 /* 오른쪽 위 네모 ⚙ → 2×3 큐브. 크기·움직임은 공용 컴포넌트(assets/shell/usn-shell.js 의 USN_GEAR)가 정하고 여기서는 색만 준다 */
 #ambientOverlay .usn-gear{--gear-bg:rgba(8,16,28,.46);--gear-line:rgba(251,247,238,.26);--gear-ink:#FBF7EE}
+/* 끄는 동안에는 재빨리 물러나고, 손을 떼면 ⚙ 만 옅게 돌아온다. 아래 안내 글은 빈 배경을 눌러 ⚙ 가 또렷해질 때 함께 나온다 */
+#ambientOverlay.amb-dragging .usn-gear.is-hidden{transition:opacity .16s ease,visibility 0s .16s}
+#ambientOverlay.amb-soft .usn-gear:not(.is-hidden,.is-open,:focus-within){opacity:.65}
+@media (hover:hover){#ambientOverlay.amb-soft .usn-gear:not(.is-hidden):hover{opacity:1}}
 #ambientOverlay .amb-btn{transition:background .15s}
 /* 숨은 동안과 저장 중: 안내 글도 함께 지운다 */
-#ambientOverlay:is(.amb-idle,.amb-saving) .amb-foot,#ambientOverlay.amb-saving .amb-clock{opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s .6s}
+#ambientOverlay:is(.amb-idle,.amb-soft,.amb-saving) .amb-foot,#ambientOverlay.amb-saving .amb-clock{opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s .6s}
 #ambientOverlay svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #ambientOverlay .usn-gear svg{width:var(--gear-i);height:var(--gear-i)}
 #ambientOverlay .amb-btn[aria-expanded="true"]{background:rgba(251,247,238,.22)}
