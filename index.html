@@ -5488,6 +5488,31 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
 
 <div class="site-toast" id="siteToast" role="status" aria-live="polite"></div>
 
+<!-- 📴 오프라인 상태 배지: 연결이 끊긴 동안만 왼쪽 아래에 뜬다 (5개국어 · 누르는 것이 없고 화면을 가리지 않는다) -->
+<style id="usan-net-css">
+.net-badge{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:max(16px,calc(env(safe-area-inset-bottom,0px) + 10px));z-index:44;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 92px);padding:8px 13px;border:1px solid rgba(242,201,94,.6);border-radius:999px;background:#0E1B2B;color:#FBF7EE;font-size:13px;font-weight:700;line-height:1.35;pointer-events:none}
+.net-badge[hidden]{display:none}
+.net-badge i{flex:none;width:8px;height:8px;border-radius:50%;background:#F2C95E}
+.net-badge.on i{background:#62D69A}
+</style>
+<div class="net-badge" id="netBadge" role="status" aria-live="polite" hidden><i aria-hidden="true"></i><span id="netBadgeTxt"></span></div>
+<script id="usan-net-js">
+(function(){
+  var b=document.getElementById('netBadge'), t=document.getElementById('netBadgeTxt'), R=document.documentElement, off=false, tm=0;
+  var T={ko:['오프라인 · 열어 본 작품만 볼 수 있습니다','다시 연결되었습니다'],en:['Offline · only works you have opened','Back online'],ja:['オフライン · 開いたことのある作品のみ','再接続しました'],'zh-TW':['離線 · 僅能觀看開啟過的作品','已重新連線'],'zh-CN':['离线 · 仅可观看打开过的作品','已重新连接']};
+  function say(i){ t.textContent=(T[R.getAttribute('data-lang')]||T.ko)[i]; b.classList.toggle('on',i===1); b.hidden=false; }
+  function set(){
+    clearTimeout(tm);
+    if(navigator.onLine===false){ off=true; say(0); }
+    else if(off){ off=false; say(1); tm=setTimeout(function(){ b.hidden=true; },2600); }
+    else b.hidden=true;
+  }
+  window.addEventListener('offline',set); window.addEventListener('online',set);
+  new MutationObserver(function(){ if(!b.hidden) say(off?0:1); }).observe(R,{attributes:true,attributeFilter:['data-lang']});
+  set();
+})();
+</script>
+
 <!-- 📲 홈 화면에 추가 안내 모달 (iOS·Android · 4개국어) -->
 <div class="pg-ov" id="pwaGuide" role="dialog" aria-modal="true" aria-labelledby="pwaGuideTitle" hidden>
   <div class="pg-card">
