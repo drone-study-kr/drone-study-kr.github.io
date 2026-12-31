@@ -138,6 +138,7 @@ def material_metrics(gl):
     tex = [t for t in (gl or {}).get('tex') or [] if max(t['w'], t['h']) >= 64]
     return dict(gl=bool((gl or {}).get('pr')), mat=good / lit_w if lit_w else None, weak=weak / lit_w if lit_w else 0.0, prim=prim / n_lit if n_lit else 0.0,
                 sprite=spr / drawn if drawn else 0.0, tex=max([max(t['w'], t['h']) for t in tex] or [0]), proc=proc,
+                small=sorted({'%d×%d' % (t['w'], t['h']) for t in tex if t['src'] in ('HTMLImageElement', 'ImageBitmap') and 128 <= t['w'] < 1024 and abs(t['w'] / max(1, t['h']) - 2) < .03}),
                 near=sorted({'%d×%d' % (t['w'], t['h']) for t in tex if t['near']}))
 
 
@@ -164,7 +165,7 @@ def judge(scenes):
     score = round(.75 * statistics.mean(tot) + .25 * min(tot))
     med = lambda k, j: statistics.median([x[j][k] for x in scenes if x[j][k] is not None] or [0])
     v = dict({k: med(k, 0) for k in ('rel', 'lap', 'flat', 'color', 'mosaic', 'dark')}, mat=med('mat', 1), weak=statistics.mean(m['weak'] for _, m in scenes),
-             tex=max(m['tex'] for _, m in scenes), near=sorted({n for _, m in scenes for n in m['near']}), prim=statistics.mean(m['prim'] for _, m in scenes))
+             tex=max(m['tex'] for _, m in scenes), near=sorted({n for _, m in scenes for n in m['near']}), small=sorted({n for _, m in scenes for n in m['small']}), prim=statistics.mean(m['prim'] for _, m in scenes))
     why = []
     if v['mosaic'] >= FLOOR['mosaic']:
         why.append('격자 계단 %.2f배 (대항해시대 1.01배, 한도 %.1f배)' % (v['mosaic'], FLOOR['mosaic'])
