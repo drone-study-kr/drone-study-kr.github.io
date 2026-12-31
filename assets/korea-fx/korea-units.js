@@ -1,0 +1,195 @@
+/* 한국사 지도 · 시대별 부대와 배 v1.0 (2026-12-31)
+   fx-field-battle.js · fx-naval.js 의 표준(2D) 그리기만 이 쪽에서 바꾼다. 행군·충돌·패주 일정(진행률)과 화살·포격은 원래 모듈 그대로다.
+   · 병사 수만큼 점을 찍던 것을 부대 몇 명의 옆모습으로 바꾼다. 개마무사·삼국 중장보병·별무반·조선군·의병·독립군·상대 군대
+   · 배는 3D 명작관 12대 해전의 판옥선·거북선·안택선 모형을 찍은 그림(ships.webp)을 쓴다
+   timeline-gate.js → fx-core.js 다음에 불러온다. 다른 지도에는 영향이 없다 */
+(function (root) {
+'use strict';
+var F = root.UsanFX, TG = root.UsanTimelineGate; if (!F || !TG) return;
+var U = TG.util, hash = U.hash, clamp = U.clamp, ss = U.ss, mix = U.mix, D = document, DOC = D.documentElement;
+var BASE = new URL('.', D.currentScript.src).href;
+var BOX = root.HIST_BOX = root.HIST_BOX || { units: [], mons: [] };
+
+/* ═ 나라 → 차림 ═ */
+var WHO = null;
+function who(col) {
+  if (!WHO) { WHO = {}; var cs = getComputedStyle(DOC); ['hubaekje', 'goguryeo', 'baekje', 'silla', 'tang', 'han', 'japan', 'joseon', 'goryeo', 'khitan', 'jurchen', 'mongol', 'qing', 'army', 'dprk', 'rok', 'west', 'gojoseon', 'balhae'].forEach(function (k) { WHO[cs.getPropertyValue('--' + k).trim()] = k; }); }
+  return WHO[col] || 'silla';
+}
+function scene() { try { return root.ROME.cur(); } catch (e) { return 0; } }
+/* 부대 한 줄에 섞이는 차림 */
+function looks(o) {
+  var w = who(o.color), u = o.unit, s = scene(), cav = u === 'cavalry';
+  if (w === 'goguryeo') return cav ? ['gaema'] : u === 'archer' ? ['gog-bow', 'gog-bow', 'gog'] : ['gog'];
+  if (w === 'baekje') return s === 12 ? ['bae', 'bae', 'bae-sw'] : u === 'sword' ? ['bae-sw', 'bae'] : ['bae'];
+  if (w === 'silla') return ['sil'];
+  if (w === 'gojoseon') return ['gjs'];
+  if (w === 'han') return ['han'];
+  if (w === 'tang') return ['tang'];
+  if (w === 'goryeo') return cav ? ['singi'] : s === 15 ? ['sinbo', 'sinbo', 'hangma'] : u === 'archer' ? ['gor-bow', 'gor'] : ['gor'];
+  if (w === 'khitan' || w === 'jurchen' || w === 'mongol' || w === 'qing') return cav ? ['nomad'] : ['nomad-ft'];
+  if (w === 'joseon') return o.id === 'gy' ? ['jos-bow', 'uibyeong', 'jos-bow', 'monk'] : u === 'archer' ? ['jos-bow'] : u === 'musket' ? ['jos-gun'] : ['jos'];
+  if (w === 'japan') return s >= 20 ? ['ija'] : ['ash-gun', 'ash', 'ash-gun', 'samurai'];
+  if (w === 'army') return ['indep', 'indep', 'indep-h'];
+  if (w === 'dprk') return ['modern'];
+  return ['sil'];
+}
+
+/* ═ 그림 ═  바닥 y=100, 오른쪽을 본다 */
+var IRON = '#aeb8c2', DARK = '#3b434d', WOOD = '#7a5630', SKIN = '#e3b48a', GOLD = '#e2b64f', LEA = '#6d4a2c', WHT = '#f1ece0';
+function shade(hex, k) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; function f(v) { return Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k); } return 'rgb(' + f(r) + ',' + f(g) + ',' + f(b) + ')'; }
+function poly(c, col, p) { c.fillStyle = col; c.beginPath(); for (var i = 0; i < p.length; i += 2) i ? c.lineTo(p[i], p[i + 1]) : c.moveTo(p[i], p[i + 1]); c.closePath(); c.fill(); }
+function line(c, col, w, p) { c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); for (var i = 0; i < p.length; i += 2) i ? c.lineTo(p[i], p[i + 1]) : c.moveTo(p[i], p[i + 1]); c.stroke(); }
+function oval(c, col, x, y, rx, ry, a) { c.fillStyle = col; c.beginPath(); c.ellipse(x, y, rx, ry == null ? rx : ry, a || 0, 0, 7); c.fill(); }
+/* 찰갑: 가로로 엮은 미늘 줄 */
+function lamel(c, x0, x1, y0, y1, n, col) { for (var i = 1; i < n; i++) { var y = y0 + (y1 - y0) * i / n; line(c, col, 1.3, [x0, y, x1, y]); } }
+function legs(c, st, cloth, boot) { var a = [[-9, 11], [-2, 5], [7, -7]][st]; [[a[0], .86], [a[1], 1]].forEach(function (q, i) { line(c, i ? cloth : shade2(cloth), 8, [39, 62, 40 + q[0] * .55, 80]); line(c, boot, 7, [40 + q[0] * .55, 80, 40 + q[0], 96]); line(c, boot, 5, [40 + q[0], 97, 45 + q[0], 97]); }); }
+function shade2(c) { return c.charAt(0) === '#' ? shade(c, -.28) : c; }
+function spear(c, lean) { var x = 57 + (lean || 0); line(c, WOOD, 2.6, [50, 92, x, 2]); poly(c, '#e9eef3', [x - 3, 4, x + 1, -13, x + 4, 4]); }
+function torso(c, arm, cloth, long) { poly(c, cloth, [27, 60, 53, 60, 56, long ? 82 : 72, 24, long ? 82 : 72]); poly(c, arm, [30, 33, 50, 33, 54, 64, 26, 64]); lamel(c, 28, 52, 33, 64, 6, 'rgba(20,26,34,.42)'); }
+function face(c) { oval(c, SKIN, 42, 24, 6.6, 7.6); }
+function helmet(c, col, crest, pl) { poly(c, col, [31, 24, 33, 15, 41, 8, 49, 15, 51, 22, 35, 22, 35, 32, 30, 31]); line(c, 'rgba(20,26,34,.45)', 1.2, [41, 9, 41, 21]); line(c, GOLD, 2, [32, 22, 51, 22]); if (crest) { line(c, crest, 3, [41, 9, 41, 1]); if (pl === 'tuft') oval(c, crest, 39, 0, 3.6, 5); if (pl === 'feather') { line(c, crest, 2.6, [39, 10, 31, -5]); line(c, crest, 2.6, [42, 9, 42, -8]); } if (pl === 'disc') { oval(c, GOLD, 41, 2, 5, 4); } } }
+function bow(c) { line(c, SKIN, 5, [45, 40, 62, 38]); c.strokeStyle = LEA; c.lineWidth = 3.4; c.beginPath(); c.moveTo(56, 14); c.quadraticCurveTo(62, 22, 66, 30); c.quadraticCurveTo(71, 38, 66, 46); c.quadraticCurveTo(62, 54, 56, 62); c.stroke(); line(c, '#f3ead2', 1.1, [56, 14, 46, 38, 56, 62]); line(c, '#f3ead2', 1.8, [45, 38, 74, 38]); poly(c, IRON, [73, 35.5, 80, 38, 73, 40.5]); poly(c, LEA, [22, 38, 29, 34, 33, 58, 26, 60]); line(c, WHT, 1.6, [23, 36, 21, 29]); line(c, WHT, 1.6, [27, 34, 26, 27]); }
+function gun(c, len) { line(c, SKIN, 5, [44, 41, 58, 41]); line(c, WOOD, 4.6, [33, 45, 56, 39]); line(c, '#2c3138', 2.8, [52, 39.5, len || 80, 33]); }
+function shield(c, col, h) { poly(c, shade(col, -.32), [44, 36, 63, 38, 63, 36 + h, 53, 42 + h, 44, 35 + h]); poly(c, col, [46, 38.5, 61, 40, 61, 34.5 + h, 53, 39 + h, 46, 33.5 + h]); oval(c, GOLD, 53.5, 38 + h * .45, 3.8); }
+function sabre(c) { line(c, SKIN, 5, [46, 42, 58, 36]); line(c, '#eef3f7', 3.2, [58, 37, 73, 12]); line(c, GOLD, 3, [55, 36, 61, 39]); }
+
+var FOOT = {
+  /* 삼국 중장보병: 찰갑과 투구, 방패와 창 */
+  'gog': function (c, k, s) { legs(c, s, '#5c4a3c', DARK); torso(c, IRON, k); face(c); helmet(c, IRON, '#d8322c', 'tuft'); spear(c, 4); shield(c, k, 36); },
+  'gog-bow': function (c, k, s) { legs(c, s, WHT, DARK); torso(c, k, shade(k, -.3)); lamel(c, 30, 50, 34, 44, 3, 'rgba(255,255,255,.28)'); face(c); poly(c, '#2c2622', [33, 21, 41, 11, 50, 21]); line(c, WHT, 2.4, [38, 15, 31, -2]); line(c, WHT, 2.4, [43, 13, 43, -4]); bow(c); },
+  'bae': function (c, k, s) { legs(c, s, '#6a5638', DARK); torso(c, '#c9b27c', k); face(c); helmet(c, '#c6a75c', GOLD, 'disc'); spear(c, 4); shield(c, k, 32); },
+  'bae-sw': function (c, k, s) { legs(c, s, '#6a5638', DARK); torso(c, '#c9b27c', k); face(c); helmet(c, '#c6a75c', GOLD, 'disc'); shield(c, k, 30); sabre(c); },
+  'sil': function (c, k, s) { legs(c, s, '#4d5a68', DARK); torso(c, IRON, k); face(c); helmet(c, '#c2ccd6', WHT, 'feather'); spear(c, 4); shield(c, k, 34); },
+  'gjs': function (c, k, s) { legs(c, s, '#8b7248', LEA); torso(c, '#8d6a3c', k); face(c); poly(c, '#7d5b32', [33, 22, 35, 13, 47, 12, 50, 22]); oval(c, '#2a211a', 37, 11, 4); shield(c, '#8d6a3c', 28); sabre(c); },
+  'han': function (c, k, s) { legs(c, s, '#5d5470', DARK); torso(c, '#8e98a6', k); face(c); poly(c, '#7b8592', [32, 24, 34, 13, 48, 13, 50, 22, 36, 22, 36, 31, 31, 31]); line(c, k, 3.4, [41, 12, 41, 5]); spear(c, 4); shield(c, k, 30); },
+  'tang': function (c, k, s) { legs(c, s, '#594b72', DARK); torso(c, '#c5b27a', k, 1); oval(c, '#e9ddb0', 40, 44, 6.5); face(c); poly(c, '#c5b27a', [31, 26, 33, 14, 41, 8, 49, 14, 50, 21, 37, 21, 36, 34, 29, 34]); line(c, k, 3.2, [41, 9, 41, 0]); spear(c, 4); },
+  'gor': function (c, k, s) { legs(c, s, '#46624f', DARK); torso(c, '#9aa5ae', k, 1); face(c); poly(c, '#aab4bd', [32, 21, 34, 13, 41, 7, 48, 13, 50, 21]); line(c, DARK, 3, [29, 21.5, 54, 21.5]); line(c, '#d8322c', 3, [41, 8, 41, 0]); spear(c, 4); shield(c, k, 32); },
+  'gor-bow': function (c, k, s) { legs(c, s, '#46624f', DARK); torso(c, k, shade(k, -.35), 1); face(c); poly(c, '#aab4bd', [32, 21, 34, 13, 41, 7, 48, 13, 50, 21]); line(c, DARK, 3, [29, 21.5, 54, 21.5]); bow(c); },
+  /* 별무반: 신보군(보병) · 항마군(승려) */
+  'sinbo': function (c, k, s) { legs(c, s, '#46624f', DARK); torso(c, '#8b96a0', k); face(c); poly(c, '#aab4bd', [32, 21, 34, 13, 41, 7, 48, 13, 50, 21]); line(c, DARK, 3, [29, 21.5, 54, 21.5]); line(c, '#d8322c', 3, [41, 8, 41, 0]); spear(c, 4); shield(c, k, 38); },
+  'hangma': function (c, k, s) { legs(c, s, '#8b8577', LEA); torso(c, '#9a9384', '#b8b09c', 1); line(c, '#b2442c', 6, [31, 36, 53, 62]); face(c); poly(c, SKIN, [35.5, 24, 36, 16, 42, 13, 48, 17, 48.5, 24]); line(c, WOOD, 3.6, [47, 95, 62, 2]); oval(c, GOLD, 62.5, 0, 4.6); },
+  /* 조선 */
+  'jos': function (c, k, s) { legs(c, s, WHT, DARK); torso(c, k, shade(k, -.3), 1); line(c, '#c23b33', 3, [27, 60, 53, 60]); face(c); poly(c, '#23262e', [33, 20, 35, 11, 47, 11, 49, 20]); line(c, '#23262e', 4, [26, 20.5, 57, 20.5]); line(c, '#d8322c', 3.2, [44, 11, 51, 4]); spear(c, 4); },
+  'jos-bow': function (c, k, s) { legs(c, s, WHT, DARK); torso(c, k, shade(k, -.3), 1); line(c, '#c23b33', 3, [27, 60, 53, 60]); face(c); poly(c, '#23262e', [33, 20, 35, 11, 47, 11, 49, 20]); line(c, '#23262e', 4, [26, 20.5, 57, 20.5]); line(c, '#d8322c', 3.2, [44, 11, 51, 4]); bow(c); },
+  'jos-gun': function (c, k, s) { legs(c, s, WHT, DARK); torso(c, k, shade(k, -.3), 1); line(c, '#c23b33', 3, [27, 60, 53, 60]); face(c); poly(c, '#23262e', [33, 20, 35, 11, 47, 11, 49, 20]); line(c, '#23262e', 4, [26, 20.5, 57, 20.5]); line(c, '#d8322c', 3.2, [44, 11, 51, 4]); gun(c); },
+  /* 의병: 흰옷과 머리띠, 죽창 · 승병 */
+  'uibyeong': function (c, k, s) { legs(c, s, '#e8e2d2', LEA); poly(c, WHT, [29, 33, 51, 33, 55, 74, 25, 74]); line(c, '#b9ad93', 1.8, [34, 34, 47, 56]); line(c, k, 3, [27, 57, 53, 57]); face(c); oval(c, '#2a211a', 40, 17, 7, 5); oval(c, '#2a211a', 40, 10, 3.4, 4); line(c, WHT, 3, [34, 20, 49, 20]); line(c, SKIN, 5, [45, 42, 57, 46]); line(c, '#a8b06a', 3.8, [40, 92, 72, 6]); poly(c, '#e4e8b8', [69, 9, 76, -5, 75, 9]); },
+  'monk': function (c, k, s) { legs(c, s, '#8b8577', LEA); torso(c, '#8f8a80', '#a39c8d', 1); line(c, '#b2442c', 6, [31, 36, 53, 62]); face(c); poly(c, '#c9a866', [24, 20, 41, 7, 58, 20]); line(c, WOOD, 3.4, [47, 95, 62, 4]); poly(c, '#e9eef3', [59, 5, 63, -11, 67, 5]); },
+  /* 독립군: 솜옷과 털모자·군모, 소총 */
+  'indep': function (c, k, s) { legs(c, s, '#6b6146', '#c9bd9b'); poly(c, '#8a7b55', [29, 33, 51, 33, 55, 72, 26, 72]); line(c, LEA, 3.4, [27, 57, 54, 57]); line(c, LEA, 3, [31, 35, 50, 57]); [40, 47].forEach(function (y) { line(c, '#5d5138', 1.4, [31, y, 50, y]); }); face(c); poly(c, '#6b6146', [33, 20, 34, 12, 49, 12, 50, 19]); line(c, '#3d3626', 3, [47, 20, 56, 21]); oval(c, k, 46, 15.5, 2.4); gun(c, 84); },
+  'indep-h': function (c, k, s) { legs(c, s, '#d9d1bb', '#c9bd9b'); poly(c, '#e3dcc8', [29, 33, 51, 33, 55, 74, 26, 74]); poly(c, k, [30, 34, 36, 34, 52, 60, 48, 62]); line(c, LEA, 3.4, [27, 57, 54, 57]); face(c); poly(c, '#5b4630', [31, 30, 32, 13, 49, 11, 51, 20, 38, 20, 38, 31]); gun(c, 84); },
+  /* 상대 */
+  'ash': function (c, k, s) { legs(c, s, '#4b4450', '#8d7f63'); torso(c, '#4a2630', k); face(c); poly(c, '#2b2026', [26, 21, 41, 7, 57, 21]); oval(c, k, 41, 15, 2.6); spear(c, 5); },
+  'ash-gun': function (c, k, s) { legs(c, s, '#4b4450', '#8d7f63'); torso(c, '#4a2630', k); face(c); poly(c, '#2b2026', [26, 21, 41, 7, 57, 21]); oval(c, k, 41, 15, 2.6); gun(c); },
+  'samurai': function (c, k, s) { legs(c, s, '#3e3a48', DARK); torso(c, '#5b2434', k); poly(c, k, [22, 34, 32, 34, 30, 50, 20, 48]); face(c); poly(c, '#2b2430', [30, 28, 32, 13, 41, 8, 50, 14, 52, 21, 36, 21, 35, 30, 27, 32]); line(c, GOLD, 2.8, [42, 13, 36, 0]); line(c, GOLD, 2.8, [44, 13, 53, 1]); sabre(c); line(c, '#e9dcc0', 1.6, [27, 40, 25, -8]); poly(c, k, [25, -9, 13, -8, 14, 16, 25, 15]); },
+  'nomad-ft': function (c, k, s) { legs(c, s, '#6b5236', LEA); torso(c, '#7f6847', k, 1); face(c); poly(c, '#5a4228', [32, 21, 35, 11, 47, 11, 50, 21]); line(c, '#8f6d44', 5, [32, 21, 51, 21]); bow(c); },
+  'ija': function (c, k, s) { legs(c, s, '#7c7048', '#5b5236'); poly(c, '#97895a', [29, 33, 51, 33, 54, 70, 27, 70]); line(c, LEA, 3.2, [27, 57, 53, 57]); face(c); poly(c, '#97895a', [33, 19, 34, 11, 49, 11, 50, 19]); line(c, '#c8322c', 2.4, [34, 17, 50, 17]); line(c, '#2d2a20', 3, [47, 20, 56, 21.5]); gun(c, 86); line(c, '#e9eef3', 1.8, [86, 32, 97, 30]); },
+  'modern': function (c, k, s) { legs(c, s, '#6f6a48', '#38352a'); poly(c, '#7f7950', [29, 33, 51, 33, 54, 70, 27, 70]); line(c, '#38352a', 3.2, [27, 57, 53, 57]); poly(c, '#5d5938', [21, 36, 30, 34, 30, 52, 22, 52]); face(c); poly(c, '#5f5b3c', [30, 22, 33, 12, 41, 8, 49, 12, 53, 22]); oval(c, k, 43, 16, 2.8); gun(c, 80); }
+};
+
+/* 말: 바닥 y=100, 폭 140 */
+function horse(c, col, st, mane) {
+  var dk = shade(col, -.35), L = [[[30, -14], [38, 10], [88, 14], [96, -8]], [[30, 8], [38, -6], [88, -8], [96, 14]], [[30, 0], [38, 4], [88, 2], [96, -2]]][st];
+  L.forEach(function (q, i) { var f = q[0], a = q[1], cc = i % 2 ? col : dk; line(c, cc, 8, [f, 58, f + a * .55, 78]); line(c, cc, 5.4, [f + a * .55, 78, f + a, 96]); line(c, '#221a14', 6, [f + a, 98, f + a + 3, 98]); });
+  c.strokeStyle = mane; c.lineWidth = 7; c.beginPath(); c.moveTo(21, 42); c.quadraticCurveTo(8, 48, 9, 74); c.stroke();
+  c.fillStyle = col; c.beginPath(); c.moveTo(18, 52); c.bezierCurveTo(16, 34, 40, 34, 58, 37); c.bezierCurveTo(72, 38, 82, 36, 88, 30); c.bezierCurveTo(94, 18, 100, 8, 108, 3); c.lineTo(112, -4); c.lineTo(115, 3); c.bezierCurveTo(124, 8, 129, 18, 132, 25); c.bezierCurveTo(133, 30, 128, 32, 123, 29); c.bezierCurveTo(116, 25, 112, 27, 108, 34); c.bezierCurveTo(104, 46, 102, 56, 94, 60); c.bezierCurveTo(78, 66, 44, 68, 30, 63); c.bezierCurveTo(22, 60, 19, 58, 18, 52); c.closePath(); c.fill();
+  c.strokeStyle = mane; c.lineWidth = 5; c.beginPath(); c.moveTo(86, 30); c.quadraticCurveTo(94, 10, 107, 2); c.stroke(); oval(c, '#16110d', 117, 12, 1.8);
+}
+function rider(c, arm, cloth, plates) { line(c, cloth, 9, [57, 34, 66, 50]); line(c, DARK, 7, [66, 50, 63, 66]); line(c, DARK, 5, [62, 67, 70, 67]); poly(c, arm, [47, 2, 66, 2, 71, 36, 45, 36]); if (plates) lamel(c, 47, 69, 2, 36, 6, 'rgba(20,26,34,.42)'); }
+function rhead(c, f) { c.save(); c.translate(16, -31); f(); c.restore(); }
+var HORSE = {
+  /* 개마무사: 사람과 말이 모두 찰갑을 두르고 긴 삭을 든다 */
+  'gaema': function (c, k, s) {
+    horse(c, '#4d3a2c', s, '#1d1612');
+    c.fillStyle = '#9aa6b1'; c.beginPath(); c.moveTo(14, 40); c.lineTo(52, 35); c.lineTo(86, 28); c.lineTo(101, 6); c.lineTo(113, 12); c.lineTo(110, 36); c.lineTo(104, 76); for (var i = 0; i <= 8; i++) c.lineTo(104 - i * 10.6 - 2, 76 + (i % 2 ? 0 : 5)); c.lineTo(15, 74); c.closePath(); c.fill();
+    lamel(c, 17, 103, 42, 78, 6, 'rgba(24,32,42,.5)'); line(c, k, 4.4, [17, 77, 103, 77]); line(c, 'rgba(24,32,42,.5)', 1.4, [92, 26, 109, 30]); line(c, 'rgba(24,32,42,.5)', 1.4, [97, 16, 111, 21]);
+    poly(c, '#d3dae1', [106, 0, 114, -3, 126, 8, 132, 20, 129, 27, 118, 20, 108, 12]); oval(c, '#16110d', 117.5, 10.5, 2.1); line(c, '#d8322c', 3.4, [110, 0, 106, -11]);
+    rider(c, '#c1cad3', k, 1); poly(c, k, [45, 34, 71, 34, 73, 46, 43, 46]);
+    rhead(c, function () { face(c); helmet(c, '#c1cad3', '#d8322c', 'tuft'); });
+    line(c, SKIN, 5, [62, 14, 78, 22]); line(c, WOOD, 3.4, [30, 32, 148, 10]); poly(c, '#eef3f7', [146, 6.6, 164, 7, 147, 13.6]); poly(c, '#d8322c', [136, 13, 144, 11.4, 140, 22]);
+  },
+  /* 신기군: 별무반의 기병 */
+  'singi': function (c, k, s) { horse(c, '#7a5636', s, '#2b1c12'); poly(c, k, [40, 36, 78, 34, 80, 52, 38, 54]); line(c, GOLD, 2, [38, 53, 80, 51]); rider(c, '#a9b4bd', '#46624f', 1); rhead(c, function () { face(c); poly(c, '#aab4bd', [32, 21, 34, 13, 41, 7, 48, 13, 50, 21]); line(c, DARK, 3, [29, 21.5, 54, 21.5]); line(c, '#d8322c', 3.4, [41, 8, 41, -1]); }); line(c, SKIN, 5, [62, 14, 80, 18]); line(c, WOOD, 3.2, [44, 34, 128, -4]); poly(c, '#eef3f7', [125, -6.5, 141, -10, 128, .5]); poly(c, k, [110, 4, 124, -2, 118, 12]); },
+  'nomad': function (c, k, s) { horse(c, '#8a6a48', s, '#33241a'); poly(c, shade(k, -.25), [42, 36, 76, 34, 77, 48, 41, 50]); rider(c, '#7a6040', '#5a4630', 1); line(c, k, 4, [46, 29, 70, 29]); rhead(c, function () { face(c); poly(c, '#5a4228', [32, 21, 35, 9, 41, 4, 47, 9, 50, 21]); line(c, '#a07c50', 5, [32, 21, 51, 21]); line(c, k, 3, [41, 5, 41, -4]); }); c.save(); c.translate(14, -28); bow(c); c.restore(); }
+};
+
+/* 한 번 그려 둔 그림을 돌려 쓴다. 어두운 테두리를 둘러 지도 위에서 또렷하게 보인다 */
+var CACHE = {}, TOP = 46;
+function sprite(kind, col, st) {
+  var key = kind + col + st; if (CACHE[key]) return CACHE[key];
+  var hs = HORSE[kind], W = hs ? 176 : 112, H = 100 + TOP + 8, a = D.createElement('canvas'), b = D.createElement('canvas'); a.width = b.width = W; a.height = b.height = H;
+  var c = a.getContext('2d'); c.translate(hs ? 6 : 8, TOP); (hs || FOOT[kind] || FOOT.sil)(c, col, st);
+  var g = b.getContext('2d'); for (var i = 0; i < 12; i++) g.drawImage(a, Math.cos(i * Math.PI / 6) * 3, Math.sin(i * Math.PI / 6) * 3); g.globalCompositeOperation = 'source-in'; g.fillStyle = '#0a111b'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; g.drawImage(a, 0, 0);
+  return CACHE[key] = { c: b, w: W, h: H, ax: hs ? 70 : 48, ay: TOP + 98 };
+}
+function put(c, kind, col, st, x, y, H, dir, rot, al) { var s = sprite(kind, col, st), k = H / 100; c.save(); c.globalAlpha *= al; c.translate(x, y); if (rot) c.rotate(rot); c.scale(dir * k, k); c.drawImage(s.c, -s.ax, -s.ay); c.restore(); }
+function flag(c, x, y, H, col, T, dir) { var w = H * .46, h = H * .7, y0 = y - H * 1.95, j; line(c, '#0a111b', H * .11, [x, y, x, y0]); line(c, '#d9c08a', H * .055, [x, y, x, y0]); c.beginPath(); c.moveTo(x, y0); for (j = 0; j <= 5; j++) c.lineTo(x - dir * w * j / 5, y0 + Math.sin(T * 4 - j) * H * .035 * j / 5); for (j = 5; j >= 0; j--) c.lineTo(x - dir * w * j / 5, y0 + h + Math.sin(T * 4 - j) * H * .035 * j / 5 + (j % 2 ? H * .07 : 0)); c.closePath(); c.fillStyle = col; c.fill(); c.strokeStyle = '#0a111b'; c.lineWidth = Math.max(1, H * .04); c.stroke(); oval(c, 'rgba(255,248,226,.92)', x - dir * w * .5, y0 + h * .46, H * .1); }
+
+function army(c, o, E) {
+  var f = F.fieldFrame(o, E.pct), m = f.m, P = E.at(m.x, m.z), W = E.W, cav = o.unit === 'cavalry', L = o._lk || (o._lk = looks(o)), small = o.size < .75 && o.size > .62 ? 1 : 1;
+  if (P[0] < -120 || P[1] < -120 || P[0] > W + 120 || P[1] > E.H + 120) return;
+  var H = (W < 520 ? 25 : 31) * clamp(Math.sqrt(E.s / 7), .9, 1.18) * (cav ? 1.12 : 1) * small;
+  var n = cav ? clamp(Math.round(Math.sqrt(o.count) * .5), 4, 7) : clamp(Math.round(Math.sqrt(o.count) * .62), 5, 13);
+  var tx = o.face ? o.face[0] : m.tx, tz = o.face ? o.face[1] : m.tz, Q = E.at(m.x + tx * 3, m.z + tz * 3), dx = Q[0] - P[0], dir = Math.abs(dx) < 1.5 ? (o._dir || 1) : (dx > 0 ? 1 : -1); o._dir = dir;
+  var col = o.formation === 'column' && f.mv > 0, clash = E.pct > o.clash && E.pct < (o.breakPct == null ? o.clash + 40 : o.breakPct), run = o.breakPct != null && E.pct > o.breakPct && o.flee, kf = run ? ss(o.breakPct, o.breakPct + 24, E.pct) : 0;
+  if (run && kf >= 1) return;
+  var G = run ? E.at(mix(m.x, o.flee[0], kf), mix(m.z, o.flee[1], kf)) : P; if (run) { var gx = E.at(o.flee[0], o.flee[1])[0] - P[0]; dir = gx >= 0 ? 1 : -1; }
+  var losses = clamp(o.losses || 0), le = o.lossToPct != null ? o.lossToPct : o.breakPct != null ? o.breakPct + 10 : Math.min(100, o.endPct + 20), lk = losses ? clamp((E.pct - o.clash) / Math.max(1, le - o.clash)) * losses : 0;
+  var rows = n <= 5 ? 2 : 3, per = Math.ceil(n / rows), gx2 = H * (cav ? 1.28 : .66), gy = H * (cav ? .5 : .4), B = [], i, q = {};
+  for (i = 0; i < n; i++) {
+    var x, y;
+    if (col) { var back = (Math.floor(i / 2) * H * .82 + H * .2) / E.s, a = o.path.at(clamp(f.k) * o.path.len - back), A = E.at(a.x, a.z); if (clamp(f.k) * o.path.len < back) continue; x = A[0] + (i % 2 ? 1 : -1) * H * .2; y = A[1] + (i % 2 ? 1 : -1) * H * .17; }
+    else { var r = i % rows, k = Math.floor(i / rows) - (per - 1) / 2; x = G[0] + (k + (r % 2 ? .5 : 0) - .2) * gx2 + (hash(i, 3) - .5) * H * .1; y = G[1] + (r - (rows - 1) / 2) * gy + (hash(i, 4) - .5) * H * .06; }
+    var dead = hash(i, 71 + o.i) < lk, st = f.mv > 0 || run ? Math.floor(E.T * (cav ? 7 : 5) + hash(i, 5) * 3) % 2 : 2, bob = f.mv > 0 || run ? Math.abs(Math.sin(E.T * (cav ? 11 : 8) + i)) * H * .05 : 0;
+    if (clash && !dead) x += dir * Math.sin(E.T * 5 + i * 1.7) * H * .07;
+    if (run) { x += (hash(i, 6) - .5) * H * 2.6 * kf; y += (hash(i, 7) - .5) * H * 1.5 * kf; }
+    B.push({ i: i, x: x, y: y, st: st, dead: dead, bob: bob });
+  }
+  B.sort(function (a, b) { return a.y - b.y; });
+  var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, base = c.globalAlpha * (o.a == null ? 1 : o.a) * (run ? 1 - ss(.65, 1, kf) : 1), mid = Math.floor(B.length / 2); c.globalAlpha = base;
+  B.forEach(function (b) { c.fillStyle = 'rgba(4,8,14,.38)'; c.beginPath(); c.ellipse(b.x, b.y, H * (cav ? .55 : .27), H * .1, 0, 0, 7); c.fill(); });
+  if ((cav || run) && (f.mv > 0 || run)) for (i = 0; i < 14; i++) { var z = (E.T * .9 + hash(i, 9)) % 1, w = B[i % B.length]; if (!w) break; c.fillStyle = 'rgba(222,200,160,' + (.3 * (1 - z)).toFixed(3) + ')'; c.beginPath(); c.arc(w.x - dir * H * (.5 + z * .8), w.y - H * .05 - z * H * .16, H * (.08 + .2 * z), 0, 7); c.fill(); }
+  B.forEach(function (b, j) {
+    if (j === mid && !run) flag(c, b.x - dir * H * .3, b.y - 1, H, o.color, E.T, dir);
+    put(c, L[b.i % L.length], o.color, b.st, b.x, b.y - b.bob, H, dir, b.dead ? -dir * 1.35 : 0, b.dead ? .55 : 1);
+    x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x); y0 = Math.min(y0, b.y); y1 = Math.max(y1, b.y);
+  });
+  BOX.units = BOX.units.filter(function (b) { return b.o !== o; }); if (B.length) BOX.units.push({ o: o, p: E.pct, x: x0 - H * .45, y: y0 - H * 1.05, w: x1 - x0 + H * .9, h: y1 - y0 + H * 1.12 });
+  if (clash) for (i = 0; i < 6; i++) { var zz = (E.T * 1.7 + hash(i, 6)) % 1, R = H * .22 * (1 - zz), sx = G[0] + dir * per * gx2 * .5 + (hash(i, 12) - .5) * H * .7, sy = G[1] - H * .5 + (hash(i, 13) - .5) * H * 1.1; line(c, 'rgba(255,236,180,' + (1 - zz) + ')', 1.6, [sx - R, sy - R, sx + R, sy + R]); line(c, 'rgba(255,236,180,' + (1 - zz) + ')', 1.6, [sx + R, sy - R, sx - R, sy + R]); }
+}
+
+/* ═ 배 ═  ships.webp: 가로 5종(판옥선·거북선·안택선·관선·정크) × 세로 2(오른쪽·왼쪽), 한 칸 192×160, 물에 닿는 점 (96,118) */
+var IMG = null, CELL = [192, 160], KIND = { panok: 0, turtle: 1, atake: 2, seki: 3, junk: 4 };
+function img() { if (!IMG) { IMG = new Image(); IMG.src = BASE + 'ships.webp?v=1.0'; } return IMG.complete && IMG.naturalWidth ? IMG : null; }
+function shipOf(o, i) { var w = who(o.color); if (o.ship === 'turtle') return 'turtle'; if (w === 'joseon') return 'panok'; if (w === 'japan') return i % 3 ? 'seki' : 'atake'; return 'junk'; }
+function shipPos(o, i, p) { return F.navalPos(o, i, p); }
+
+/* 원래 모듈이 등록될 때 표준 그리기만 갈아 끼운다 */
+var reg = F.register;
+F.register = function (name, def) {
+  var T = def.types;
+  if (name === 'field') { var old = T.army.draw2d, fn = function (c, o, E) { if (F.fieldFrame) army(c, o, E); else old(c, o, E); }; T.army.draw2d = fn; T.charge.draw2d = fn; }
+  if (name === 'naval') {
+    var fl = T.fleet.draw2d, ba = T.barrage.draw2d, hid = function (o) { return o.cine && root.HIST_CINE && root.HIST_CINE.covers(o.cine); };
+    T.fleet.draw2d = function (c, o, E) {
+      if (hid(o)) return; var I = img(); if (o.ship !== 'junk' && o.ship !== 'turtle' || !I) return fl(c, o, E);
+      var Q = [], i; for (i = 0; i < o.count; i++) { var q = shipPos(o, i, E.pct), P = E.at(q.x, q.z), A = E.at(q.x + q.tx * 2, q.z + q.tz * 2); if (P[0] < -60 || P[1] < -60 || P[0] > E.W + 60 || P[1] > E.H + 60) continue; Q.push({ i: i, q: q, x: P[0], y: P[1], d: A[0] - P[0] >= 0 ? 1 : -1 }); }
+      var base = c.globalAlpha * (o.a == null ? 1 : o.a);
+      var w = clamp(5.4 * o.size * E.s, E.W < 520 ? 19 : 26, E.W < 520 ? 40 : 56), h = w * CELL[1] / CELL[0] * 1.55, ww = w * 1.55;
+      /* 좁은 바다에서 배가 포개지지 않게 편대 한가운데를 기준으로 간격을 벌린다 */ var gs = clamp(w * .72 / Math.max(1, (o.gap || w / E.s) * .55 * E.s), 1, 2.3), mx = 0, my = 0; Q.forEach(function (b) { mx += b.x / Q.length; my += b.y / Q.length; }); Q.forEach(function (b) { b.x = mx + (b.x - mx) * gs; b.y = my + (b.y - my) * gs; }); Q.sort(function (a, b) { return a.y - b.y; });
+      Q.forEach(function (b) {
+        var q = b.q, bob = Math.sin(E.T * 1.8 + b.i * 1.3) * w * .02; c.globalAlpha = base * (1 - ss(.6, 1, q.sink));
+        if (q.v > .05) { c.strokeStyle = 'rgba(224,244,250,.5)'; c.lineWidth = 1.2; [0, 1].forEach(function (k) { c.beginPath(); c.moveTo(b.x + b.d * w * .3, b.y + 1 + k * 2); c.quadraticCurveTo(b.x - b.d * w * .3, b.y + 3 + k * 3, b.x - b.d * w * (1 + k * .15), b.y + 2 + k * 4); c.stroke(); }); }
+        c.fillStyle = 'rgba(214,238,246,.3)'; c.beginPath(); c.ellipse(b.x, b.y + 1, w * .5, w * .09, 0, 0, 7); c.fill();
+        c.save(); c.translate(b.x, b.y + bob); if (q.sink > 0) { c.beginPath(); c.rect(-ww, -h, ww * 2, h + w * .06); c.clip(); c.translate(0, q.sink * h * .5); c.rotate(b.d * q.sink * .5); }
+        c.drawImage(I, KIND[shipOf(o, b.i)] * CELL[0], (b.d > 0 ? 0 : 1) * CELL[1], CELL[0], CELL[1], -ww * .5, -h * 118 / 160, ww, h); c.restore();
+        if (q.burn > .02) for (var j = 0; j < 6; j++) { var z = (E.T * .5 + j / 6) % 1; c.globalAlpha = base * q.burn * (1 - z) * .7; c.fillStyle = j % 2 ? '#5b5552' : '#ff8a3a'; c.beginPath(); c.arc(b.x + (hash(j, 3) - .5) * w * .4 + z * w * .3, b.y - w * .2 - z * w * .7, w * (.07 + .16 * z), 0, 7); c.fill(); }
+      });
+    };
+    T.barrage.draw2d = function (c, o, E) { if (!hid(o)) ba(c, o, E); };
+  }
+  reg(name, def);
+};
+root.HIST_UNITS = { sprite: sprite, foot: Object.keys(FOOT), horse: Object.keys(HORSE), img: img };
+})(window);
