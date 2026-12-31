@@ -440,12 +440,12 @@ function place(){
     }
     if(fs) R.style.setProperty('--usn-r','0px');
     var rr=W-(fs?0:Math.max(0,W-box(mb).r))-12;
-    if(fs){ v('--usn-wb',base); v('--usn-xb',base+wh+6); LEG=base+wh+6+hh+8; v('--usn-lb',wide?base:LEG); }
-    else { var a=hitY(rr-ww,rr,wh,base,O); v('--usn-wb',a); v('--usn-xb',hitY(rr-cw,rr,hh,a+wh+6,O)); }
+    if(fs){ v('--usn-wr',0); v('--usn-wb',base); v('--usn-xb',base+wh+6); LEG=base+wh+6+hh+8; v('--usn-lb',wide?base:LEG); }
+    else { var low=H<=520&&quad, sx=low?quad.offsetWidth+8:0, st=low&&has('mv-sc'), wx=st&&!has('usn-quiet')?sx:0, lgd=st&&$('#legend'), up=H-Math.max(box(mb).t,lgd&&shown(lgd)?box(lgd).b-2:0)-6, a=hitY(rr-wx-ww,rr-wx,wh,base,O), xb=hitY(rr-sx-cw,rr-sx,hh,a+wh+6,O); v('--usn-wr',wx); v('--usn-wb',a); v('--usn-xb',low?Math.min(xb,up-hh):xb); }   /* 낮은 화면에서는 지도 위쪽 밖으로 밀려나지 않는다 */
     /* 2×2 는 거리 칩 위에 선다. 낮은 화면(가로로 누운 폰)은 위아래가 모자라므로 칩을 2×2 왼쪽으로 비켜 나란히 둔다 */
     if(quad){ var qw=quad.offsetWidth, qh=quad.offsetHeight, side=H<=520, qx=parseFloat(css['--usn-xb'])||0; v('--usn-xr',side?qw+8:0); var qn=side?qx:hitY(rr-qw,rr,qh,qx+hh+8,O.concat(fs?rects('#legend'):[])), qk=[W,H,fs,has('mv-watch'),has('mv-explore')].join(), qo=parseFloat(css['--usn-qb'])||0;
       /* 자막이 1~3줄로 바뀔 때마다 오르내리면 누르는 순간 옆 칸이 눌린다. 더 높이 서야 할 때만 올라가고, 조금(110px 안) 내려올 수 있는 정도로는 움직이지 않는다. 처음부터 자막 상자가 3줄로 꽉 찼을 때의 자리에 앉는다 */
-      if(qk===quad._k&&qn<=qo&&qo-qn<110) qn=qo; else if(!fs&&H>520){ var ct=txt('#gvCap'); if(ct.length) qn+=Math.max(0,Math.round(Math.min.apply(0,ct.map(function(r){ return r.t; }))-box(gc).t)); } quad._k=qk; v('--usn-qb',qn); }
+      if(qk===quad._k&&qn<=qo&&qo-qn<110) qn=qo; else if(!fs&&H>520){ var ct=txt('#gvCap'); if(ct.length) qn+=Math.max(0,Math.round(Math.min.apply(0,ct.map(function(r){ return r.t; }))-box(gc).t)); } quad._k=qk; if(!fs&&H<=520) qn=Math.min(qn,up-qh); v('--usn-qb',qn); }
     /* 명언 자막 바: 자막 글, 서명, 거리 칩, 2×2 와 겹치지 않는 첫 자리에 앉힌다 */
     var sb=$('#speechBar'), s0=sb&&box(sb); root.classList.toggle('usn-sbup',!!sb);
     /* 낮은 화면에 오른쪽 판이 있으면(폰 가로 탐험) 위로 쌓을 높이가 없다. 지도 안, 2×2 왼쪽에 폭을 맞춰 앉힌다 */
