@@ -1,40 +1,40 @@
 {
  "bible-map.html": {
   "verdict": "PASS",
-  "score": 87,
-  "hash": "1c081706471add3d",
+  "score": 86,
+  "hash": "a93744eea058bb74",
   "date": "2027-01-01",
   "scenes": [
-   90,
-   90,
+   87,
+   88,
    88,
    82,
    88,
    84,
-   95
+   96
   ],
   "why": []
  },
  "crusades-map.html": {
   "verdict": "PASS",
-  "score": 89,
-  "hash": "74abd458eb93d818",
+  "score": 92,
+  "hash": "edf8e3f2a4e54d03",
   "date": "2027-01-01",
   "scenes": [
-   91,
    93,
-   92,
+   96,
+   93,
    96,
    90,
-   92,
-   82
+   94,
+   89
   ],
   "why": []
  },
  "exploration-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "69a7e457c864b45e",
+  "hash": "2481d484ecb23310",
   "date": "2027-01-01",
   "scenes": [
    96,
@@ -50,7 +50,7 @@
  "history-map.html": {
   "verdict": "PASS",
   "score": 95,
-  "hash": "bf2c84796f679c86",
+  "hash": "e4493cbc29a9a09f",
   "date": "2027-01-01",
   "scenes": [
    96,
@@ -78,16 +78,16 @@
  },
  "money-power-map.html": {
   "verdict": "PASS",
-  "score": 86,
-  "hash": "304e79f02a18ca75",
+  "score": 87,
+  "hash": "1df5d7189ddea3e3",
   "date": "2027-01-01",
   "scenes": [
    93,
-   93,
+   94,
    94,
    89,
    96,
-   73,
+   74,
    96
   ],
   "why": []
@@ -281,16 +281,16 @@
  "roman-empire-map.html": {
   "verdict": "PASS",
   "score": 93,
-  "hash": "3c8e8cf6b16fe257",
+  "hash": "36f6eb8f2503ee20",
   "date": "2027-01-01",
   "scenes": [
    92,
-   92,
+   93,
    94,
    95,
    94,
    94,
-   94
+   95
   ],
   "why": []
  },
@@ -379,13 +379,13 @@
  "world-civ-map.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "f02b38e7d2e4bd81",
+  "hash": "542bf6b055b19a5a",
   "date": "2027-01-01",
   "scenes": [
    85,
    95,
-   85,
-   91,
+   86,
+   90,
    87,
    94,
    95
@@ -395,7 +395,7 @@
  "ww1-map.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "ae6f0ee60468477f",
+  "hash": "17f2874fbacc84c9",
   "date": "2027-01-01",
   "scenes": [
    96,
@@ -411,7 +411,7 @@
  "ww2-map.html": {
   "verdict": "PASS",
   "score": 85,
-  "hash": "bb194989db228b48",
+  "hash": "bb110929d670fe8b",
   "date": "2027-01-01",
   "scenes": [
    90,
