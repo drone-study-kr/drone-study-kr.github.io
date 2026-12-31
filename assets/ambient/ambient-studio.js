@@ -1,4 +1,4 @@
-/* 우산노트 '멍 때리기 배경화면' v2.0 (2026-12-31) — 홈(index.html) 전용
+/* 우산노트 '멍 때리기 배경화면' v2.1 (2026-12-31) — 홈(index.html) 전용
 
    1. 비는 입자 하나하나가 실제로 떨어지다 '지금' 우산 지붕 곡선에 부딪힌다. 우산을 옮기거나 키우는 도중에도 같은 판정을 쓴다
    2. 비 색은 골드와 시그니처 6색뿐이다(COL). 순환할 때도 중간색을 만들지 않고 방울마다 차례로 갈아탄다
@@ -41,7 +41,7 @@
     hint: ['우산을 끌어 옮기고 두 손가락으로 크기 조절 · 빈 곳을 누르면 닫혀요', 'Drag the umbrella, pinch to resize · tap an empty spot to close', '傘をドラッグ、2本指で大きさ調整 · 空いた所をタップで閉じる', '拖曳雨傘移動、雙指縮放 · 點空白處關閉', '拖动雨伞移动、双指缩放 · 点空白处关闭'],
     grab: ['우산 옮기기: 방향키, 크기: + −', 'Move the umbrella: arrow keys, size: + −', '傘の移動: 矢印キー、大きさ: + −', '移動雨傘：方向鍵，大小：+ −', '移动雨伞：方向键，大小：+ −'],
     cOn: ['시계 숨기기', 'Hide clock', '時計を隠す', '隱藏時鐘', '隐藏时钟'], cOff: ['시계 보이기', 'Show clock', '時計を表示', '顯示時鐘', '显示时钟'],
-    cDrag: ['시계를 끌어 옮기기 · 두 번 누르면 제자리', 'Drag to move the clock · double-tap to reset', '時計をドラッグで移動 · ダブルタップで元の位置', '拖曳移動時鐘 · 連點兩下回到原位', '拖动移动时钟 · 双击回到原位'],
+    cDrag: ['시계를 끌어 옮기기 · 두 번 누르면 우산 아래로', 'Drag to move the clock · double-tap to put it back under the umbrella', '時計をドラッグで移動 · ダブルタップで傘の下へ', '拖曳移動時鐘 · 連點兩下回到傘下', '拖动移动时钟 · 双击回到伞下'],
     bg: ['배경', 'Backdrop', '背景', '背景', '背景'], rain: ['비 색', 'Rain color', '雨の色', '雨的顏色', '雨的颜色'],
     navy: ['딥 네이비', 'Deep Navy', 'ディープネイビー', '深海軍藍', '深海军蓝'], gold: ['골드 비', 'Gold rain', 'ゴールドの雨', '金色雨', '金色雨'],
     world: ['세계사', 'World', '世界史', '世界史', '世界史'], war: ['전쟁사', 'Wars', '戦争史', '戰爭史', '战争史'], religion: ['종교·문명', 'Religion', '宗教・文明', '宗教・文明', '宗教・文明'],
@@ -82,7 +82,7 @@
 
   /* ───── 우산 모양 ───── 브랜드 마크와 같은 64×64 좌표. 지붕 곡선은 윗면(선 두께 반폭 1.3 포함) */
   var P_CAN = new Path2D('M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z');
-  var P_KNOB = new Path2D('M32 16v4'), P_HAND = new Path2D('M32 38v11a4.5 4.5 0 0 1-9 0');
+  var P_KNOB = new Path2D('M32 16v3.4'), P_HAND = new Path2D('M32 38.8V49a4.5 4.5 0 0 1-9 0');
   var MIDY = 34.75, HALF_W = 19.3, HALF_H = 20.25, SW = 1.3;
   var ARC = (function () { var a = [], i, t, u; for (i = 0; i <= 160; i++) { t = i / 160; u = 1 - t; a.push([u * u * u * 14 + 3 * u * u * t * 14 + 3 * u * t * t * 22 + t * t * t * 32, u * u * u * 38 + 3 * u * u * t * 28 + 3 * u * t * t * 20 + t * t * t * 20]); } for (i = 159; i >= 0; i--) a.push([64 - a[i][0], a[i][1]]); return a; })();
   function roofTable(wx, hy, N) {
@@ -318,7 +318,7 @@
     if (this.ua <= 0) return; var s = this.sc, wx = this.wx, A, P = P_CAN, H = P_HAND, q, g = (.34 + .5 * this.en) * this.ua, f = this.cf;
     c.save(); c.translate(this.left, this.top); c.scale(s, s);
     A = Math.max(.4, wx); c.globalAlpha = g * (1 - f); c.drawImage(this.aura(this.ca), 32 - 48 * A, -16, 96 * A, 96); if (f > .01) { c.globalAlpha = g * f; c.drawImage(this.aura(this.cb), 32 - 48 * A, -16, 96 * A, 96); }
-    if (this.op !== 1) { P = new Path2D(); P.addPath(P_CAN, new DOMMatrix([wx, 0, 0, this.hy, 32 - 32 * wx, 20 - 20 * this.hy])); H = new Path2D('M32 ' + (20 + 18 * this.hy) + 'V49a4.5 4.5 0 0 1-9 0'); }
+    if (this.op !== 1) { P = new Path2D(); P.addPath(P_CAN, new DOMMatrix([wx, 0, 0, this.hy, 32 - 32 * wx, 20 - 20 * this.hy])); H = new Path2D('M32 ' + (20.8 + 18 * this.hy) + 'V49a4.5 4.5 0 0 1-9 0'); }
     c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.globalAlpha = this.ua; c.fillStyle = bgStops(this.c.bg)[1]; c.fill(P);
     c.lineWidth = 3; c.stroke(H); c.stroke(P_KNOB); c.lineWidth = 2.6; c.stroke(P);
     if (this.t !== null && this.t > .58 && this.t < 1) {   /* '팡' 퍼지는 얇은 고리 */
@@ -416,7 +416,7 @@
   function range(id, k, a, b) { return '<label class="amb-row"><span class="amb-lbl" data-t="' + k + '"></span><input type="range" class="amb-rng" id="' + id + '" min="' + a + '" max="' + b + '" step="1"><output id="' + id + 'V"></output></label>'; }
   var ov = d.createElement('div'); ov.id = 'ambientOverlay'; ov.hidden = true; ov.tabIndex = -1; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
   ov.innerHTML = '<div class="amb-bg"></div><div class="amb-bg"></div><canvas class="amb-cv" id="ambientCv" aria-hidden="true"></canvas><i class="amb-gx" aria-hidden="true"></i><i class="amb-gy" aria-hidden="true"></i>' +
-    '<div class="amb-surface"></div><button type="button" class="amb-grab" id="ambGrab"></button><div class="amb-clock" id="ambientClock"><span>--:--</span></div>' +
+    '<div class="amb-surface"></div><button type="button" class="amb-grab" id="ambGrab"></button><div class="amb-clock" id="ambientClock"></div>' +
     '<div class="amb-foot"><p class="amb-mark">usannote.com</p><p class="amb-hint" data-t="hint"></p></div>' +
     '<div class="amb-top">' + btn('ambientCtlBtn', 'ctl', ' aria-expanded="false" aria-controls="ambientCtl"') + btn('ambReplay', 'replay') + btn('ambientClockBtn', 'clock', ' aria-pressed="true"') + btn('ambientLockBtn', 'save', ' aria-expanded="false" aria-controls="ambientDlMenu"') + btn('ambientClose', 'close') + '</div>' +
     '<div class="amb-dlmenu" id="ambientDlMenu" role="group" hidden><div class="amb-seg"><button type="button" class="amb-chip" id="ambTall" data-t="tall"></button><button type="button" class="amb-chip" id="ambWide" data-t="wide"></button></div><button type="button" class="amb-dlopt" id="ambientDlPng">' + svg('png') + '<span data-t="png"></span></button><button type="button" class="amb-dlopt" id="ambientDlVid">' + svg('mp4') + '<span data-t="mp4"></span></button><p data-t="noclk"></p></div>' +
@@ -425,7 +425,7 @@
   d.body.appendChild(ov);
   function $(s) { return ov.querySelector(s); }
   function each(s, f) { Array.prototype.forEach.call(ov.querySelectorAll(s), f); }
-  var cv = $('.amb-cv'), ctx = cv.getContext('2d'), surf = $('.amb-surface'), grab = $('.amb-grab'), clk = $('.amb-clock'), clkIn = clk.firstChild, ctl = $('.amb-ctl'), menu = $('.amb-dlmenu'), toastEl = $('.amb-toast'), bgs = ov.querySelectorAll('.amb-bg'), gx = $('.amb-gx'), gy = $('.amb-gy');
+  var cv = $('.amb-cv'), ctx = cv.getContext('2d'), surf = $('.amb-surface'), grab = $('.amb-grab'), clk = $('.amb-clock'), ctl = $('.amb-ctl'), menu = $('.amb-dlmenu'), toastEl = $('.amb-toast'), bgs = ov.querySelectorAll('.amb-bg'), gx = $('.amb-gx'), gy = $('.amb-gy');
   var live = null, raf = 0, lastT = 0, dpr = 1, slow = false, meter = null, iv = 0, prevFocus = null, frozen = false, clkA = 1, toastTm = 0, stat = { n: 0, max: 0, long: 0 };
   function isOpen() { return !ov.hidden; }
 
@@ -441,27 +441,44 @@
   function paint() { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, live.W, live.H); live.draw(ctx); paintHands(); placeClock(); }
 
   /* 시계 — 화면에만. 바늘은 우산 안, 숫자는 우산 바로 아래(자리가 없으면 위) */
+  /* 지붕 안쪽에 들어가는 가장 큰 원: 중심 (32, 28.35) 반지름 7.05. 분침 끝(5.95 + .6)이 그 안이라 몇 시 몇 분이든 우산 밖으로 나가지 않는다.
+     길이·굵기가 모두 우산 배율(sc)에 비례한다. 분침은 길고 가늘게, 시침은 짧고 굵게.
+     두 바늘이 겹치는 시각에도 구분되도록 시침은 골드, 분침은 밝은 크림색으로 위에 얹는다 */
+  var HAND = { y: 28.35, ml: 5.95, mw: 1.2, hl: 3.7, hw: 2.2, hub: 1.5 };
+  function drawHands(c, x, y, s, m, h) {
+    c.strokeStyle = c.fillStyle = '#F4C95D'; c.lineCap = 'round';
+    c.lineWidth = HAND.hw * s; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.sin(h) * HAND.hl * s, y - Math.cos(h) * HAND.hl * s); c.stroke();
+    c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.sin(m) * HAND.ml * s, y - Math.cos(m) * HAND.ml * s);
+    c.strokeStyle = '#FFF3D0'; c.lineWidth = HAND.mw * s; c.stroke(); c.beginPath(); c.arc(x, y, HAND.hub * s, 0, TAU); c.fill();
+  }
   function paintHands() {
     if (clkA <= 0 || cfg.st === 'none' || cfg.st === 'digital') return;
-    var t = new Date(), m = t.getMinutes() * Math.PI / 30, h = (t.getHours() % 12 + t.getMinutes() / 60) * Math.PI / 6, s = live.sc, k = Math.min(cfg.cs / 100, 1.18), x = live.left + 32 * s, y = live.top + 28.5 * s;
-    ctx.save(); ctx.globalAlpha = clkA; ctx.strokeStyle = ctx.fillStyle = '#F4C95D'; ctx.lineCap = 'round'; ctx.lineWidth = 1.7 * s * k; ctx.beginPath(); ctx.moveTo(x + Math.sin(m) * 4.95 * s * k, y - Math.cos(m) * 4.95 * s * k); ctx.lineTo(x, y); ctx.lineTo(x + Math.sin(h) * 3.2 * s * k, y - Math.cos(h) * 3.2 * s * k); ctx.stroke(); ctx.beginPath(); ctx.arc(x, y, 1.5 * s * k, 0, TAU); ctx.fill(); ctx.restore();
+    var t = new Date(), m = t.getMinutes() * Math.PI / 30, h = (t.getHours() % 12 + t.getMinutes() / 60) * Math.PI / 6, s = live.sc;
+    ctx.save(); ctx.globalAlpha = clkA; drawHands(ctx, live.left + 32 * s, live.top + HAND.y * s, s * Math.min(cfg.cs / 100, 1), m, h); ctx.restore();
   }
-  var cp = { x: 0, y: 0 }, cw = 0, ch = 0, ink = 0; try { var c0 = JSON.parse(localStorage.getItem(LSC) || 'null'); if (c0 && isFinite(c0.x) && isFinite(c0.y)) cp = { x: +c0.x, y: +c0.y }; } catch (e) { }
+  /* 숫자는 글꼴 대신 우산과 같은 둥근 굵은 선(SVG)이라 어느 기기에서나 같은 모양이고, 좌우 대칭 판 위에 놓여 정확히 가운데에 온다 */
+  var DIG = ['M4 0a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V4a4 4 0 0 1 4-4z', 'M1.8 2.700 5 0v14', 'M.2 3.700A3.900 3.900 0 0 1 8 4c0 2-1.300 3.400-2.900 4.900L0 14h8', 'M.4 2.300A3.800 3.400 0 1 1 3.900 6.700A3.900 3.650 0 1 1 .1 11.300', 'M6 14V0L0 9.700h8.600', 'M7.300 0H1.300L.8 6.300C1.700 5.600 2.800 5.200 4 5.200A4.200 4.400 0 1 1 .1 11.300', 'M6.400 0C3 2.200 0 5.600 0 9.800a4 4.200 0 1 0 8 0a4 4.200 0 0 0-7.900-.9', 'M0 0h8L3.200 14', 'M4 6.500a3.400 3.250 0 1 1 0-6.500a3.400 3.250 0 1 1 0 6.500a4 3.750 0 1 1 0 7.500a4 3.750 0 1 1 0-7.500z'];
+  function digits(h, m) {
+    function g(n, x) { return '<path transform="translate(' + x + ' 0)' + (n === 9 ? ' rotate(180 4 7)' : '') + '" d="' + DIG[n === 9 ? 6 : n] + '"/>'; }
+    return '<svg viewBox="-32.500 -2 65 18" aria-hidden="true">' + g(h / 10 | 0, -30.500) + g(h % 10, -17) + '<path d="M0 4.200v.01M0 9.800v.01" stroke-width="3.600"/>' + g(m / 10 | 0, 9) + g(m % 10, 22.500) + '</svg>';
+  }
+  /* 자리: 기본은 우산 바로 아래를 따라다닌다. 끌어 옮기면 그 자리(화면 비율)에 머물고, 두 번 누르면 다시 우산을 따른다 */
+  var cp = null, cw = 0, ch = 0, cx = 0, cy = 0; try { var c0 = JSON.parse(localStorage.getItem(LSC) || 'null'); if (c0 && c0.fx >= 0 && c0.fx <= 1 && c0.fy >= 0 && c0.fy <= 1) cp = { fx: +c0.fx, fy: +c0.fy }; } catch (e) { }
   var clkOn = function () { return cfg.st === 'both' || cfg.st === 'digital'; };
-  function sizeClock() {
-    clk.style.fontSize = clamp(Math.min(live.W, live.H) * .084, 26, 44) * cfg.cs / 100 + 'px'; clk.style.display = clkOn() ? '' : 'none'; cw = clk.offsetWidth; ch = clk.offsetHeight; ink = 0;
-    try { var q = getComputedStyle(clk), m; ctx.save(); ctx.textAlign = 'left'; ctx.font = q.fontWeight + ' ' + q.fontSize + ' ' + q.fontFamily; if ('letterSpacing' in ctx) { ctx.letterSpacing = q.letterSpacing; m = ctx.measureText(clkIn.textContent); ink = cw / 2 - parseFloat(q.paddingLeft) - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2; } ctx.restore(); if ('letterSpacing' in ctx) ctx.letterSpacing = '0px'; } catch (e) { }
-    clkIn.style.transform = 'translateX(' + (isFinite(ink) ? ink : 0).toFixed(1) + 'px)';
-  }
+  function sizeClock() { ch = live.sc * 9.25 * cfg.cs / 100; cw = ch * 65 / 18; clk.style.width = cw.toFixed(2) + 'px'; clk.style.height = ch.toFixed(2) + 'px'; clk.style.display = clkOn() ? '' : 'none'; clkAt = ''; clkSc = live.sc; }   /* 우산과 같은 비율로 커지고 작아진다 */
+  var clkSc = 0;
   var clkAt = '';
   function placeClock() {
+    if (clkSc !== live.sc) sizeClock();
     if (clkOn()) {
-      var hh = HALF_H * live.sc, y = live.py + hh + ch * .75, x = live.px; if (y + ch / 2 > live.H - 56) y = live.py - hh - ch * .75;
-      x = clamp(x + cp.x, cw / 2 + 6, live.W - cw / 2 - 6); y = clamp(y + cp.y, 66 + ch / 2, live.H - 52 - ch / 2); var s = 'translate(' + (x - cw / 2).toFixed(1) + 'px,' + (y - ch / 2).toFixed(1) + 'px)'; if (s !== clkAt) clk.style.transform = clkAt = s; clk.style.opacity = clkA;
+      var hh = HALF_H * live.sc;
+      if (cp) { cx = cp.fx * live.W; cy = cp.fy * live.H; } else { cx = live.px; cy = live.py + hh + ch * .85; if (cy + ch / 2 > live.H - 54) cy = live.py - hh - ch * .85; }
+      cx = clamp(cx, Math.min(cw / 2 + 6, live.W / 2), Math.max(live.W - cw / 2 - 6, live.W / 2)); cy = clamp(cy, 62 + ch / 2, live.H - 50 - ch / 2);
+      var s = 'translate(' + (cx - cw / 2).toFixed(2) + 'px,' + (cy - ch / 2).toFixed(2) + 'px)'; if (s !== clkAt) clk.style.transform = clkAt = s; clk.style.opacity = clkA;
     }
     var g = 40 * live.sc; grab.style.width = grab.style.height = g.toFixed(1) + 'px'; grab.style.transform = 'translate(' + (live.px - g / 2).toFixed(1) + 'px,' + (live.py - g / 2).toFixed(1) + 'px)';
   }
-  function clockTick() { var t = new Date(), s = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2); if (clkIn.textContent !== s) { clkIn.textContent = s; if (live) sizeClock(); if (live && !raf) paint(); } }
+  function clockTick() { var t = new Date(), h = t.getHours(), m = t.getMinutes(), s = ('0' + h).slice(-2) + ':' + ('0' + m).slice(-2); if (clk.getAttribute('data-now') !== s) { clk.setAttribute('data-now', s); clk.innerHTML = digits(h, m); if (live && !raf) paint(); } }
 
   function tick(now) {
     raf = 0; if (!isOpen() || frozen) return;
@@ -495,7 +512,7 @@
     function lab(e, k) { if (e) { e.setAttribute('aria-label', T(k)); e.title = T(k); } }
     lab(d.getElementById('hdrAmb'), 'title'); lab(d.getElementById('ambientBtn'), 'title'); var t = d.getElementById('ambientBtnTxt'); if (t) t.textContent = T('btn');
     ov.setAttribute('aria-label', T('title')); lab($('#ambientCtlBtn'), 'ctl'); lab($('#ambReplay'), 'replay'); lab($('#ambientLockBtn'), 'save'); lab($('#ambientClose'), 'close'); ctl.setAttribute('aria-label', T('ctl')); menu.setAttribute('aria-label', T('save')); grab.setAttribute('aria-label', T('grab')); clk.title = T('cDrag');
-    $('#ambBg').setAttribute('aria-label', T('bg')); $('#ambRain').setAttribute('aria-label', T('rain')); $('#ambSt').setAttribute('aria-label', T('clk')); marks(); if (live) sizeClock();
+    $('#ambBg').setAttribute('aria-label', T('bg')); $('#ambRain').setAttribute('aria-label', T('rain')); $('#ambSt').setAttribute('aria-label', T('clk')); marks();
   }
   function marks() {
     function set(id, v) { each(id + ' .amb-chip', function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === v)); }); }
@@ -514,7 +531,7 @@
   on($('#ambReplay'), 'click', replay); on($('#ambientClose'), 'click', close);
   on($('#ambTall'), 'click', function () { wideOut = false; marks(); }); on($('#ambWide'), 'click', function () { wideOut = true; marks(); });
   on($('#ambientDlPng'), 'click', function () { panel(null); savePng(); }); on($('#ambientDlVid'), 'click', function () { panel(null); saveMp4(); });
-  on($('#ambCtlReset'), 'click', function () { for (var k in DEF) cfg[k] = DEF[k]; stLast = 'both'; cp = { x: 0, y: 0 }; try { localStorage.removeItem(LSC); } catch (e) { } if (live) { live.sp = {}; live.fill(); live.target(); live.pt = 0; } setBg(); changed('st'); });
+  on($('#ambCtlReset'), 'click', function () { for (var k in DEF) cfg[k] = DEF[k]; stLast = 'both'; cp = null; try { localStorage.removeItem(LSC); } catch (e) { } if (live) { live.sp = {}; live.fill(); live.target(); live.pt = 0; } setBg(); changed('st'); });
 
   /* ───── 손짓 ───── 끌기 · 꾹 누르기 · 두 손가락 · 휠 · 방향키 */
   var SNAP = 12, pts = {}, np = 0, drag = null, pinch = null, press = 0, acted = false, openedAt = 0, gTm = 0, snapX = false, snapY = false;
@@ -561,11 +578,15 @@
     if (m) { e.preventDefault(); snapX = snapY = false; put(live.tx + m[0], live.ty + m[1], true); snapX = Math.abs(live.tx - live.W / 2) < 1; snapY = Math.abs(live.ty - live.H / 2) < 1; guide(snapX, snapY); hideGuide(700); save(); }
     else if (e.key === '+' || e.key === '=' || e.key === '-') { cfg.u = clamp(cfg.u + (e.key === '-' ? -5 : 5), 40, 200); changed('u'); }
   });
-  /* 숫자 시계 끌기 */
+  /* 숫자 시계 끌기: 우산과 같은 자석 정렬(화면 정중앙 X/Y ±12px) + 우산 가운데 축에도 붙는다 */
   var cd = null, tap = 0;
-  on(clk, 'pointerdown', function (e) { if (!live) return; cd = { x: e.clientX - cp.x, y: e.clientY - cp.y, sx: e.clientX, sy: e.clientY, mv: false }; try { clk.setPointerCapture(e.pointerId); } catch (x) { } });
-  on(clk, 'pointermove', function (e) { if (!cd) return; if (!cd.mv && Math.hypot(e.clientX - cd.sx, e.clientY - cd.sy) < 4) return; cd.mv = true; cp.x = e.clientX - cd.x; cp.y = e.clientY - cd.y; if (Math.abs(cp.x) <= 8) cp.x = 0; placeClock(); });
-  function cup() { if (!cd) return; var now = Date.now(); if (!cd.mv) { if (now - tap < 340) { cp = { x: 0, y: 0 }; placeClock(); } tap = now; } cd = null; try { if (!cp.x && !cp.y) localStorage.removeItem(LSC); else localStorage.setItem(LSC, JSON.stringify({ x: Math.round(cp.x), y: Math.round(cp.y) })); } catch (x) { } }
+  on(clk, 'pointerdown', function (e) { if (!live || e.pointerType === 'mouse' && e.button) return; cd = { x: cx - e.clientX, y: cy - e.clientY, sx: e.clientX, sy: e.clientY, mv: false, hold: false }; snapX = Math.abs(cx - live.W / 2) < .6; snapY = Math.abs(cy - live.H / 2) < .6; try { clk.setPointerCapture(e.pointerId); } catch (x) { } clearTimeout(press); press = setTimeout(function () { if (cd) { cd.hold = true; guide(true, true); } }, 380); });
+  on(clk, 'pointermove', function (e) {
+    if (!cd || !live) return; if (!cd.mv && Math.hypot(e.clientX - cd.sx, e.clientY - cd.sy) < 4) return; if (!cd.mv) { cd.mv = true; if (!cd.hold) clearTimeout(press); }
+    var x = e.clientX + cd.x, y = e.clientY + cd.y, a = Math.abs(x - live.W / 2) <= SNAP, b = Math.abs(y - live.H / 2) <= SNAP; if (a) x = live.W / 2; else if (Math.abs(x - live.px) <= 8) x = live.px; if (b) y = live.H / 2;
+    if (a && !snapX || b && !snapY) { try { if (navigator.vibrate) navigator.vibrate(8); } catch (q) { } } snapX = a; snapY = b; guide(a || cd.hold, b || cd.hold); cp = { fx: clamp(x / live.W, 0, 1), fy: clamp(y / live.H, 0, 1) }; placeClock();
+  });
+  function cup() { if (!cd) return; clearTimeout(press); hideGuide(450); var now = Date.now(); if (!cd.mv) { if (now - tap < 340) { cp = null; if (live) placeClock(); } tap = now; } else cp = { fx: cx / live.W, fy: cy / live.H }; cd = null; try { if (!cp) localStorage.removeItem(LSC); else localStorage.setItem(LSC, JSON.stringify(cp)); } catch (x) { } }
   on(clk, 'pointerup', cup); on(clk, 'pointercancel', cup);
 
   on(w, 'resize', function () { if (!live) return; var z = size(), kx = z[0] / live.W, ky = z[1] / live.H; live.W = z[0]; live.H = z[1]; live.den = dpr; live.sp = {}; live.base = baseSize(z[0], z[1]); live.drops.forEach(function (p) { p.x *= kx; p.y *= ky; p.gy *= ky; }); live.frags = []; live.rips = []; live.drips = []; live.fill(); live.target(true); live.pose(); sizeClock(); if (reduced()) still(); else paint(); });
@@ -581,9 +602,13 @@
   w.__amb = {
     hex: function () { return copy(HEX); }, open: open, close: close, replay: replay, isOpen: isOpen, cfg: function () { return copy(cfg); }, set: function (o) { for (var k in o) cfg[k] = o[k]; if (live) { live.sp = {}; live.fill(); live.target(); } setBg(); changed('st'); },
     freeze: function (t) { frozen = true; stop(); if (t != null) { build(true); while (live.t !== null && live.t < t - 1e-6) live.step(1 / 60); } clkA = t != null ? seg(t, 1, 1.4) : 1; paint(); }, run: function (n) { while (n--) live.step(1 / 60); paint(); }, resume: function () { frozen = false; start(); },
-    geo: function () { return live && { W: live.W, H: live.H, x: live.px, y: live.py, s: live.sc, cL: live.cL, cR: live.cR, t: live.t, sh: live.sh, dpr: dpr, slow: slow, drops: live.drops.length, beads: live.beads.length, frags: live.frags.length, ca: live.ca, cb: live.cb, cf: live.cf }; },
+    clock: function () { return { x: cx, y: cy, w: cw, h: ch, free: !!cp }; }, geo: function () { return live && { W: live.W, H: live.H, x: live.px, y: live.py, s: live.sc, cL: live.cL, cR: live.cR, t: live.t, sh: live.sh, dpr: dpr, slow: slow, drops: live.drops.length, beads: live.beads.length, frags: live.frags.length, ca: live.ca, cb: live.cb, cf: live.cf }; },
     colors: function () { var o = {}; live.drops.forEach(function (p) { if (!(p.wait > 0)) o[HEX[RAIN[p.ci]]] = (o[HEX[RAIN[p.ci]]] || 0) + 1; }); return o; },
     stats: function (r) { var s = copy(stat); if (r) stat = { n: 0, max: 0, long: 0 }; return s; }, last: function () { return lastSave; }, savePng: savePng, saveMp4: saveMp4, wide: function (v) { wideOut = v; }, noSlow: function () { meter = null; },
+    handFit: function () {   /* 1° 씩 돌려 바늘과 흰 우산 선이 겹치는 픽셀을 센다 */
+      var q = 20, c = canvas(64 * q, 64 * q), x = c.getContext('2d', { willReadFrequently: true }), U, a, i, d, w0 = 0; x.scale(q, q); x.lineJoin = x.lineCap = 'round'; x.lineWidth = 2.6; x.stroke(P_CAN); x.lineWidth = 3; x.stroke(P_KNOB); x.stroke(P_HAND); U = x.getImageData(0, 0, 64 * q, 64 * q).data;
+      for (d = 0; d < 360; d++) { x.clearRect(0, 0, 64, 64); drawHands(x, 32, HAND.y, 1, d * Math.PI / 180, d * Math.PI / 180); a = x.getImageData(0, 0, 64 * q, 64 * q).data; for (i = 3; i < a.length; i += 4) if (a[i] > 20 && U[i] > 20) w0++; } return w0;
+    },
     audit: function () {
       var c = canvas(Math.round(live.W), Math.round(live.H)), x = c.getContext('2d', { willReadFrequently: true }), a, i, j, n = 0, all = 0, l = Math.ceil(live.cL + 1), r = Math.floor(live.cR - 1), y0; live.rain(x); a = x.getImageData(0, 0, c.width, c.height).data;
       for (i = 0; i < c.width; i++) { y0 = i >= l && i < r ? Math.ceil(Math.max(live.roof(i), live.roof(i + 1)) + .5) : 1e9; for (j = 0; j < c.height; j++) if (a[(j * c.width + i) * 4 + 3] > 6) { all++; if (j >= y0) n++; } } return { dry: n, rain: all };
