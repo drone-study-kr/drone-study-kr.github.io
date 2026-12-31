@@ -20,7 +20,7 @@
   if (/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
 
   var BASE = (doc.currentScript && doc.currentScript.src) || new URL('/assets/', location.href).href;
-  var LIVE_URL = new URL('usannote-logo-live.js?v=1.1', BASE).href;
+  var LIVE_URL = new URL('usannote-logo-live.js?v=1.2', BASE).href;
   var FADE = 700, HUD_DELAY = 380, HUD_FADE = 520;
   var isMap = /-map(\.html)?$/.test(location.pathname);
   var TXT = { ko: '불러오는 중', en: 'Loading', ja: '読み込み中', 'zh-TW': '載入中', 'zh-CN': '加载中' };
@@ -144,7 +144,7 @@
   function live(me) {
     function on() {
       if (el !== me || me.usl || !window.UsanLogoLive) return;
-      me.usl = window.UsanLogoLive.mount(me.querySelector('.usl-l'), { view: [-28, -64, 120], frame: false, worker: true, lod: 'large' });
+      me.usl = window.UsanLogoLive.mount(me.querySelector('.usl-l'), { view: [-28, -64, 120], frame: false, worker: true });
       if (me.usl) me.classList.add('usl-live');
     }
     if (window.UsanLogoLive) return on();
@@ -252,7 +252,7 @@
     }, FADE + 60);
   }
 
-  window.UsannoteLoader = { version: '2.1', shown: true, theme: '', themeFrom: '' };
+  window.UsannoteLoader = { version: '2.1.1', shown: true, theme: '', themeFrom: '' };
   show();
   findTheme();
   if (!isMap) addEventListener('error', function (e) { if (!errAt && !done && e.error) errAt = Date.now(); });
