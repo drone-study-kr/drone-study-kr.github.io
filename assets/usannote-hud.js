@@ -1,4 +1,4 @@
-/* 우산노트 공용 HUD v1.1 (2026-12-31)
+/* 우산노트 공용 HUD v1.2 (2026-12-31)
    지도 9편 · museum/ 7편 · specials/ 4편이 함께 쓰는 단일 스크립트. 설정은 assets/hud-config.json 한 곳에서만 바꾼다.
 
    fadeOutMs             조작이 없을 때 조작 막대를 숨기기까지의 시간(ms). 0 = 숨기지 않음
@@ -209,6 +209,14 @@
     syncBar();
   }
 
+  /* ───── 스페셜 4편: 우측 하단 usannote.com ─────
+     조작 막대가 숨은 뒤에도 남는다. 영상 촬영용(?clean=1)에서는 만들지 않는다.
+     언어 전환(지구본)은 우측 상단 2×2 단추(assets/usannote-wordbook.js)가 맡는다 */
+  function buildMark() {
+    if (!page || clean || !doc.body || $('#usnWm')) return;
+    var w = doc.createElement('div'); w.id = 'usnWm'; w.textContent = 'usannote.com'; doc.body.appendChild(w);
+  }
+
   /* ───── 모양 ───── */
   function css() {
     var s = 'html{--unh-wake:180ms}';
@@ -235,14 +243,17 @@
         '@media(hover:hover){#usnHud button:hover{background:rgba(244,201,93,.14)}}' +
         '#usnHud svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}' +
         '#usnHud button:not([aria-pressed="true"]) .u-on,#usnHud button[aria-pressed="true"] .u-off{display:none}' +
-        '' +
+        '#usnWm{position:fixed;z-index:29;right:max(18px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:600 11.5px/14px system-ui,-apple-system,sans-serif;letter-spacing:.01em;color:#f4c95d;opacity:.82;text-shadow:0 0 5px rgba(3,8,18,.9),0 1px 2px rgba(3,8,18,.9);pointer-events:none;-webkit-user-select:none;user-select:none}' +
+        '@media(min-width:1000px) and (min-height:561px){#usnWm{right:max(28px,env(safe-area-inset-right));bottom:10px;font-size:13px;line-height:16px}}' +
+        '@media print{#usnWm{display:none}}' +
         '#usnHudTip{position:fixed;z-index:60;left:50%;bottom:max(96px,18vh);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);padding:10px 16px;border-radius:10px;background:rgba(9,17,32,.94);color:#f3f1ea;font:500 14px/1.5 system-ui,sans-serif;text-align:center;word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .2s}' +
         '#usnHudTip.on{opacity:1}';
       /* 자리: 세로 = 왼쪽 가장자리, 가로 = 오른쪽 가장자리. 비어 있지 않은 페이지만 아래에서 따로 정한다 */
       s += '#usnHud{right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%)}' +
         '@media(max-aspect-ratio:1/1){#usnHud{right:auto;left:max(10px,env(safe-area-inset-left));top:206px;transform:none}}' +
         '@media(min-aspect-ratio:1/1) and (max-height:520px){#usnHud{top:auto;bottom:66px;transform:none}}';
-      if (name === 'divine-comedy-3d') s += '@media(min-aspect-ratio:1/1){#usnHud{right:130px}}'; /* 오른쪽 끝에 지옥·연옥산·천국 눈금이 있다 */
+      if (name === 'chibi-battle-3d') s += '@media(max-height:560px) and (orientation:landscape){#usnWm{bottom:2px;font-size:10.5px;line-height:12px}}'; /* 재생 막대 아래 장면 이름과 겹치지 않게 */
+      if (name === 'divine-comedy-3d') s += '@media(min-aspect-ratio:1/1){#usnHud{right:200px}}'; /* 오른쪽 끝에 지옥·연옥산·천국 눈금이 있다(가장 긴 이름은 영어 Mount Purgatory) */
       /* 설명 카드를 가로 화면에서도 아래에 붙인다. --h 는 페이지가 글 분량에 맞춰 정하는 카드 높이 */
       if (name !== 'chibi-battle-3d') s += '@media(min-width:761px){html[data-unh-sub="bottom"] body #card{top:auto;translate:0 calc(100% - var(--h,100%));bottom:104px}}' +
         '@media(min-width:761px) and (max-height:700px){html[data-unh-sub="bottom"] body #card{bottom:80px;max-height:calc(100dvh - 148px)}}';
@@ -333,7 +344,7 @@
     root.style.setProperty('--unh-wake', cfg.wakeTransitionMs + 'ms');
     root.setAttribute('data-unh-sub', cfg.subtitlePosition);
     root.setAttribute('data-unh-off', DEFAULTS.buttons.filter(function (k) { return cfg.buttons.indexOf(k) < 0; }).join(' '));
-    buildBar();
+    buildBar(); buildMark();
     if (page) arm();
     try { window.dispatchEvent(new Event('usannote:hud-config')); } catch (e) {}
   }
@@ -344,7 +355,7 @@
       .catch(function () { apply(DEFAULTS); });
   }
 
-  var api = window.UsannoteHUD = { version: '1.1', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load };
+  var api = window.UsannoteHUD = { version: '1.2', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load };
   if (!isMap && !isMuseum && !page) return;
   root.classList.add('unh');
   root.setAttribute('data-unh', name);
