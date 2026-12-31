@@ -34,7 +34,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
-<script async src="assets/usannote-logo-live.js?v=2.3"></script>
+<script async src="assets/usannote-logo-live.js?v=2.5"></script>
 <script async src="assets/usannote-loader.js?v=3.0" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
@@ -4218,7 +4218,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=7">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=8">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.2">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [멍 때리기 배경화면 | 단어장 / 언어 | 설정]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
@@ -4228,6 +4228,9 @@ html[data-theme] body header.top #hdrCapsule .hdr-cap-div{ flex:0 0 1px; width:1
 html[data-theme] body header.top #hdrCapsule .hdr-cap-bot :is(.lang-wrap,.theme-gear){ flex:1 1 0; min-width:0; }
 html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn){ position:relative; display:inline-flex; align-items:center; justify-content:center; flex:1 1 0; min-width:0; min-height:0; height:auto; margin:0; padding:0; border:0; background:transparent; color:#EAF0F8; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:background .15s,color .15s; }
 html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn) > svg{ display:block; flex:0 0 auto; width:16px!important; height:16px!important; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; opacity:1; }
+/* ⚙ 를 입히는 스크립트(usn-shell.js 의 USN_GEAR.dress)가 오기 전에 2×2 가 잠깐 보였다 접히지 않게 비워 둔다. 스크립트가 끝내 오지 않으면 4초 뒤 2×2 를 그대로 보여 준다 */
+html body header.top #hdrCapsule:not(.usn-morph){ opacity:0; animation:capBack 0s 4s forwards; }
+@keyframes capBack{ to{ opacity:1; } }
 /* 언어 칸: 화살표 없이 지구본만 칸 한가운데 (위 칸 우산 아이콘과 같은 세로 중심선) */
 html[data-theme] body header.top #hdrCapsule #langPill{ gap:0; -webkit-appearance:none; appearance:none; background-image:none; }
 html body header.top #hdrCapsule #langPill::-ms-expand{ display:none; }
@@ -6525,23 +6528,23 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var TOUR_UI = {
     ko: { step:'{n} / 3', end:'종료', prev:'이전', next:'다음', done:'완료',
       s1k:'소탭 · 둥근 별 · 필터', s1:'소탭으로 주제를 고르고, 둥근 별로 즐겨찾기한 지도만 모아 보고, 필터 ▾로 분류를 좁힐 수 있어요.',
-      s2k:'언어 · 설정', s2:'오른쪽 위 언어(5개국어)와 ⚙ 설정에서 테마·메뉴 순서·공지사항·우산노트 소개를 열 수 있어요.',
+      s2k:'⚙ 메뉴', s2:'오른쪽 위 ⚙ 를 누르면 언어(5개국어)·단어장·설정이 펼쳐져요. 설정에서 테마·메뉴 순서·공지사항·우산노트 소개를 열 수 있어요.',
       s3k:'대항해시대 카드', s3:'자세히 ▾로 핵심 내용을 펼쳐 보고, 열기 →로 인터랙티브 지도에 들어가요.' },
     en: { step:'{n} / 3', end:'Close', prev:'Back', next:'Next', done:'Done',
       s1k:'Sub-tabs · Favorites · Filter', s1:'Pick a topic with the sub-tabs, tap the round star to show only your favourite maps, and narrow by category with Filter ▾.',
-      s2k:'Language · Settings', s2:'Use the language button (5 languages) at top right and ⚙ Settings for theme, tab order, notices and About Usan Note.',
+      s2k:'⚙ Menu', s2:'Tap ⚙ at top right to open language (5 languages), wordbook and settings. Settings has theme, tab order, notices and About Usan Note.',
       s3k:'Age of Exploration card', s3:'Tap Details ▾ to expand the key points, or Open → to enter the interactive map.' },
     ja: { step:'{n} / 3', end:'終了', prev:'前へ', next:'次へ', done:'完了',
       s1k:'サブタブ・丸い星・フィルター', s1:'サブタブでテーマを選び、丸い星でお気に入りの地図だけを表示、フィルター ▾ で分類を絞れます。',
-      s2k:'言語・設定', s2:'右上の 言語（5言語）と ⚙ 設定から、テーマ・メニュー順・お知らせ・Usan Note 紹介を開けます。',
+      s2k:'⚙ メニュー', s2:'右上の ⚙ をタップすると、言語（5言語）・単語帳・設定が開きます。設定からテーマ・メニュー順・お知らせ・Usan Note 紹介を開けます。',
       s3k:'大航海時代カード', s3:'「詳細 ▾」で要点を開き、「開く →」でインタラクティブ地図へ進みます。' },
     'zh-TW': { step:'{n} / 3', end:'結束', prev:'上一步', next:'下一步', done:'完成',
       s1k:'子分頁 · 圓形星標 · 篩選', s1:'用子分頁選擇主題，按圓形星標只看收藏的地圖，用「篩選 ▾」縮小分類。',
-      s2k:'語言 · 設定', s2:'點右上角 語言（五種語言）與 ⚙ 設定，可開啟主題、選單順序、公告與 Usan Note 介紹。',
+      s2k:'⚙ 選單', s2:'點右上角 ⚙，即可展開語言（五種語言）、單字本與設定。在設定中可開啟主題、選單順序、公告與 Usan Note 介紹。',
       s3k:'大航海時代卡片', s3:'按「詳情 ▾」展開重點，按「開啟 →」進入互動地圖。' },
     'zh-CN': { step:'{n} / 3', end:'结束', prev:'上一步', next:'下一步', done:'完成',
       s1k:'子标签 · 圆形星标 · 筛选', s1:'用子标签选择主题，按圆形星标只看收藏的地图，用「筛选 ▾」缩小分类。',
-      s2k:'语言 · 设置', s2:'点右上角 语言（五种语言）与 ⚙ 设置，可打开主题、菜单顺序、公告与 Usan Note 介绍。',
+      s2k:'⚙ 菜单', s2:'点右上角 ⚙，即可展开语言（五种语言）、单词本与设置。在设置中可打开主题、菜单顺序、公告与 Usan Note 介绍。',
       s3k:'大航海时代卡片', s3:'按「详情 ▾」展开要点，按「打开 →」进入互动地图。' }
   };
   var tourOv = document.getElementById('tourOv');
@@ -6574,6 +6577,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     }
     if (step === 1){
       var out2 = [];
+      var gb = document.querySelector('#hdrCapsule > .usn-gear-b');
+      if (tourVisible(gb)) return [gb];   /* 언어·설정은 접힌 ⚙ 안에 있다 */
       var lp = document.getElementById('langPill'), tg = document.getElementById('themeGear');
       if (tourVisible(lp)) out2.push(lp);
       if (tourVisible(tg)) out2.push(tg);
@@ -10877,7 +10882,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=7" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=2.2" defer></script>
+<script src="assets/shell/usn-shell.js?v=2.3" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.2" defer></script>
 </body>
 </html>

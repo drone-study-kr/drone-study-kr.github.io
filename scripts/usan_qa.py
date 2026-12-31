@@ -75,7 +75,7 @@ SPEC = {
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
     'M03': ('유적은 실제 위치에 작게(건물 60px·배 84px 안)', r'^M03'),
     'M04': ('유적은 화면에 들어온 뒤 2초 안에 완공', r'^M04'),
-    'S01': ('위쪽 조작: 홈 2×2 · 지도 캡슐 한 줄(가로·세로 단추 0개) · 명작관과 스페셜 4×2', r'^우측 상단|^S01'),
+    'S01': ('위쪽 조작: 접힌 ⚙ → 홈 2×2 · 지도 캡슐 한 줄(가로·세로 단추 0개) · 명작관과 스페셜 4×2', r'^우측 상단|^S01'),
     'S02': ('usannote.com 서명 보임', r'usannote\.com 워터마크'),
     'S03': ('네이티브 select 0개', r'^S03'),
     'S04': ('브라우저 기계음(speechSynthesis) 0회', r'^S04'),
@@ -385,6 +385,15 @@ GL_HOOK = r"""
 })();
 """
 
+# 접힌 ⚙(assets/shell/usn-shell.js 의 USN_GEAR.dress): 한 칸짜리 정사각형만 있고 나머지 단추는 눌리지 않는지 본 뒤 펼친다
+GEAR_JS = r"""
+() => {
+  const m = document.querySelector('.usn-morph'), b = m && m.querySelector(':scope > .usn-gear-b'); if (!b) return false;
+  const r = b.getBoundingClientRect(), rest = [...m.querySelectorAll('button')].filter(e => e !== b && e.getClientRects().length);
+  const ok = !m.classList.contains('is-open') && r.width >= 22 && r.width <= 34 && Math.abs(r.width - r.height) < 1 && r.right <= innerWidth && r.top >= 0 && rest.length > 1 && rest.every(e => e.closest('[inert]'));
+  b.click(); return ok;
+}
+"""
 PAGE_JS = r"""
 (W) => {
   const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
@@ -408,11 +417,11 @@ PAGE_JS = r"""
       out.grid = [a, b, c, d].map(z => z.l || z.n); }
   // 공용 셸의 캡슐 한 줄(assets/shell/usn-shell.js). 5초 뒤 숨은 상태여도 자리가 있으면 있는 것으로 본다
   const box = e => { const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.right > 0 && r.left < W && r.bottom > 0 && r.top < innerHeight; };
-  const cap = [...document.querySelectorAll('.usn-cap button')].filter(box).map(e => (e.getAttribute('aria-label') || e.textContent || '').trim());
+  const cap = [...document.querySelectorAll('.usn-cap button:not(.usn-gear-b)')].filter(box).map(e => (e.getAttribute('aria-label') || e.textContent || '').trim());
   out.bar = cap.length >= 3 ? cap : null;
   out.caprot = [...document.querySelectorAll('.usn-cap button')].filter(e => e.dataset.k === 'rot' || /가로.?세로|회전|rotate/i.test(e.getAttribute('aria-label') || '')).length;
   // 명작관·스페셜의 4×2 박스
-  const tools = [...document.querySelectorAll('#uwb .uwb-box button')].filter(box).map(e => ({ l: e.getAttribute('aria-label') || '', r: e.getBoundingClientRect() }));
+  const tools = [...document.querySelectorAll('#uwb .uwb-box button:not(.usn-gear-b)')].filter(box).map(e => ({ l: e.getAttribute('aria-label') || '', r: e.getBoundingClientRect() }));
   const row = [...new Set(tools.map(t => Math.round(t.r.top / 8)))];
   out.box42 = tools.length === 8 && row.length === 2 && row.every(y => tools.filter(t => Math.round(t.r.top / 8) === y).length === 4) ? tools.map(t => t.l) : null;
   // 지도의 2×2(.usn-quad): 네 칸이 두 줄로 서고 화면 안에 있는지
@@ -531,7 +540,11 @@ async def one_view(pw, args, R, base, pg, view, store):
         im = await shot()
         key = R.image(im, 390 if vname == 'mobile' else 860)
         R.sheet.append(dict(page=pg['name'], path=pg['path'], view=vlab, img=key))
+        gear = await p.evaluate(GEAR_JS)
+        if gear:
+            await p.wait_for_timeout(700)
         d = await p.evaluate(PAGE_JS, W)
+        d['gear'] = gear
         S = store.setdefault(pg['path'], {})
         S[vname] = dict(d=d, shot=key, load=round(load, 1))
 
@@ -710,7 +723,10 @@ def judge_page(R, pg, S):
         miss = [(v, x) for v, x in views if not [m for m in x['d']['mark'] if m['o'] >= .3]]
         R.add('UX', YEL if miss else GRN, tag, 'usannote.com 워터마크 안 보임: ' + ', '.join(lab[v] for v, _ in miss) if miss else 'usannote.com 워터마크 보임', '',
               shot=(miss[0][1] if miss else views[0][1])['shot'])
-    # 위쪽 조작(CLAUDE.md 3장): 홈 2×2 · 지도 캡슐 한 줄 · 명작관과 스페셜 4×2
+    # 위쪽 조작(CLAUDE.md 3장): 접힌 ⚙ 하나 → 홈 2×2 · 지도 캡슐 한 줄 · 명작관과 스페셜 4×2
+    nog = [(v, x) for v, x in views if not x['d'].get('gear')]
+    if nog:
+        R.add('UX', YEL, tag, '우측 상단 접힌 ⚙ 없음: ' + ', '.join(lab[v] for v, _ in nog), '처음에는 네모 ⚙ 하나만 보이고 나머지 단추는 접혀 있어야 합니다(assets/shell/usn-shell.js 의 USN_GEAR.dress).', shot=nog[0][1]['shot'])
     key, what = {'main': ('grid', '2×2 단추'), 'map': ('bar', '캡슐 한 줄')}.get(pg['kind'], ('box42', '4×2 박스'))
     miss = [(v, x) for v, x in views if not x['d'][key]]
     R.add('UX', YEL if miss else GRN, tag, '우측 상단 %s 없음: %s' % (what, ', '.join(lab[v] for v, _ in miss)) if miss else '우측 상단 %s 있음' % what,
@@ -1706,7 +1722,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
     want = {'404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
-            '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음',
+            '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 1곳', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 180px', 'M04': r'\[M04\].*설정값 20초',
