@@ -38,7 +38,7 @@ var TX={
  rot:['가로·세로 전환','Rotate the screen','縦横の切り替え','切換橫直','切换横竖'], lang:['언어','Language','言語','語言','语言'], set:['설정','Settings','設定','設定','设置'],
  bar:['보기 조작','View controls','表示の操作','檢視操作','视图操作'],
  gfx:['그래픽','Graphics','画質','畫質','画质'], auto:['자동 권장','Auto','自動（推奨）','自動（建議）','自动（推荐）'], ultra:['울트라','Ultra','ウルトラ','極致','极致'], std:['표준','Standard','標準','標準','标准'], eco:['절약','Saver','省電力','省電','省电'],
- full:['풀 연출','Full effects','フル演出','完整演出','完整演出'],
+ full:['풀 연출','Full effects','フル演出','完整演出','完整演出'], best:['최고 화질','Best quality','最高画質','最高畫質','最高画质'],
  nowEco:['이 기기에 맞춰 절약으로 보여 줍니다.','Running in Saver to suit this device.','この端末に合わせて省電力で表示しています。','依此裝置以省電模式顯示。','按此设备以省电模式显示。'],
  nowOk:['이 기기에 맞춰 화질을 정합니다.','Quality is matched to this device.','この端末に合わせて画質を決めます。','依此裝置決定畫質。','按此设备决定画质。'],
  quiz:['끝 퀴즈','End quiz','最後のクイズ','結尾測驗','结尾测验'], quizN:['끄면 이 편에서는 다시 나오지 않습니다.','When off, it stays off for this episode.','オフにすると、この回では表示されません。','關閉後，本集不再出現。','关闭后，本集不再出现。'],
@@ -56,6 +56,7 @@ var TX={
 function T(k){ return TX[k][li()]; }
 
 /* ═ 편별 설정 ═
+   fx3d 울트라에서 컷신이 3D 로 바뀌는 편. 이 편만 울트라 밑에 '풀 연출', 나머지는 '최고 화질'이라고 적는다
    foot 아래 조작 묶음 · line 연표 줄 · lg 범례 · obst 서명이 피할 것 · ch 지금 장면 · auto 자동 카메라가 있는지 · still 숨지 않는 편 */
 function g(n){ return w[n]; }
 function engCh(){ var E=w[P.eng], L=E&&E.chapters||[], t=E?E.time:0, k=-1; for(var i=0;i<L.length;i++) if(L[i].start<=t) k=i; return k; }
@@ -74,7 +75,8 @@ var PAGES={
  '20000-leagues-3d':{foot:'footer',line:'.rail',ch:engCh,eng:'NAUTILUS'},
  'chibi-battle-3d':{foot:'footer',line:'#track',ch:function(){ return ($('#name')||{}).textContent; },eng:'CHIBI',auto:1},
  'divine-comedy-3d':{foot:'footer',line:'.rail',side:'#gauge,#gauge *',ch:engCh,eng:'COMEDY'},
- 'journey-to-the-west-3d':{foot:'footer',line:'.rail',ch:engCh,eng:'XIYOUJI'}
+ 'journey-to-the-west-3d':{foot:'footer',line:'.rail',ch:engCh,eng:'XIYOUJI'},
+ 'exploration-map':{map:1,auto:1,fx3d:1}   /* 울트라에서 8장면의 컷신이 2D → 3D(siege-full.js · fx-three.js)로 바뀌는 지도 */
 };
 var MAP=!!$('#mapbox')&&/-map$/.test(U.slug), P=w.USHELL_PAGE||PAGES[U.slug]||(MAP?{map:1,auto:1}:$('#bar > #rail')&&w.USANNOTE_WORK?NEW:null); if(!P) return;
 root.classList.add('usn',MAP?'usn-map':'usn-pg');
@@ -164,7 +166,7 @@ function openSet(b){
     if(P.menu) $$(P.menu+' label').forEach(function(l){ var q=$('input',l); sw(l.textContent.trim(),'',function(){ return q.checked; },function(){ q.click(); }); });
   }
   var r=row(T('gfx')), seg=el('div','usn-seg'), note=el('small'); seg.setAttribute('role','radiogroup'); seg.setAttribute('aria-label',T('gfx'));
-  ['auto','ultra','std','eco'].forEach(function(k){ var o=el('button'); o.setAttribute('role','radio'); o.setAttribute('data-v',k); o.innerHTML='<span></span>'+(k==='ultra'?'<span class="usn-sub"></span>':''); $('span',o).textContent=T(k); if(k==='ultra') $('.usn-sub',o).textContent=T('full'); o.addEventListener('click',function(){ setGfx(k,true); paint(); }); seg.appendChild(o); });
+  ['auto','ultra','std','eco'].forEach(function(k){ var o=el('button'); o.setAttribute('role','radio'); o.setAttribute('data-v',k); o.innerHTML='<span></span>'+(k==='ultra'?'<span class="usn-sub"></span>':''); $('span',o).textContent=T(k); if(k==='ultra') $('.usn-sub',o).textContent=T(P.fx3d?'full':'best'); o.addEventListener('click',function(){ setGfx(k,true); paint(); }); seg.appendChild(o); });
   function paint(){ $$('button',seg).forEach(function(o){ o.setAttribute('aria-checked',o.getAttribute('data-v')===U.gfx?'true':'false'); }); note.textContent=U.gfx==='auto'?T(U.eco?'nowEco':'nowOk'):''; note.hidden=!note.textContent; }
   r.appendChild(seg); r.appendChild(note); paint();
   if(w.USANQuiz) sw(T('quiz'),T('quizN'),function(){ return U.get('quiz_off_v1:'+U.slug,'0')!=='1'; },function(on){ U.put('quiz_off_v1:'+U.slug,on?null:'1'); });
@@ -189,8 +191,11 @@ function apply(){
     if(w.SR&&SR.renderer) SR.renderer.setPixelRatio(Math.min(w.devicePixelRatio||1,1.5)); }
   w.dispatchEvent(new Event('resize')); redraw();
 }
-function setGfx(k,user){ U.gfx=k; if(user) U.put('gfx_v1',k==='auto'?null:k); U.eco=k==='eco'; apply(); if(k==='auto') measure(400); }
-U.fx=function(){ if(U.gfx!=='auto') fxSet(FXK[U.gfx]); else if(U.eco) fxSet('std'); };
+/* 울트라에서 자동으로 돌아오면 울트라의 연출(다른 지도와 함께 쓰는 저장값 포함)도 끈다 */
+function setGfx(k,user){ U.gfx=k; if(user) U.put('gfx_v1',k==='auto'?null:k); U.eco=k==='eco'; if(user&&MAP&&k==='auto'){ fxSet('std'); try{ localStorage.removeItem('usannote_siege_quality_v1'); }catch(e){} } apply(); if(k==='auto') measure(400); }
+U.fx=function(){ if(U.gfx!=='auto') fxSet(FXK[U.gfx]); else if(U.eco) fxSet('std');
+  /* 편의 연출 묶음이 늦게 켜지며 지구본을 '고화질'로 낮추면(로마 제국 새로고침) 울트라로 되돌린다 */
+  var gg=glb(); if(U.gfx==='ultra'&&gg&&gg.v2) try{ if(gg.v2.quality()!=='ultra') gg.v2.quality('ultra'); }catch(e){} };
 /* 화면이 처음 그려진 뒤 1.5초 동안 프레임 간격의 가운데 값을 본다 */
 var mz=0;
 function measure(wait){ var id=++mz; setTimeout(function(){ if(id!==mz||U.gfx!=='auto') return; var a=[], t0=0, p=0; (function f(t){ if(id!==mz) return; if(d.hidden){ p=0; t0=0; a=[]; requestAnimationFrame(f); return; } if(!t0) t0=t; if(p) a.push(t-p); p=t; if(t-t0<1500||a.length<6){ requestAnimationFrame(f); return; }
