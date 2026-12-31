@@ -4205,6 +4205,28 @@ html body .card.acc.c34.is-cat-pick > .c34-thumb::before{
   background:#F4C95D; color:#132340; font-family:var(--sans); font-size:9.5px; font-weight:900; line-height:1.3; letter-spacing:-.01em; white-space:nowrap;
 }
 </style>
+<style id="usan-card-gap-1231">
+/* ═══ 2026-12-31 카드 썸네일 ↔ 제목·설명 간격 (전편 공통) ═══
+   · 원인: column-gap 이 0 이라 ☆ 버튼이 없는 카드(경제사 '돈의 권력 이동사')의 제목이 썸네일에 0px 로 붙었다
+   · 간격은 여기 --mo-tg 한 곳에서만 정한다: 전 화면 12px (설명 글 폭이 전과 같아 말줄임이 늘지 않는 값)
+     column-gap 을 쓰면 [도표|▶|열기] 3칸 사이도 벌어지므로 썸네일 칸 폭에 더한다(연도 칩·썸네일 폭은 그대로)
+   · ☆ · 제목 · 설명의 왼쪽 끝을 같은 세로선에 맞춘다(☆ 는 버튼 안쪽 여백 4px 만큼 당김) */
+:root{ --mo-tg:12px; }
+html[data-lang] body main .card.acc.c34{
+  grid-template-columns:calc(var(--mo-th) + var(--mo-tg)) minmax(0,1fr) repeat(3, var(--mo-u)) !important;
+}
+html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn{ margin-left:-4px !important; }
+html[data-lang] body main .card.acc.c34 > .c34-head > h3{ min-width:0 !important; padding-left:22px !important; }
+/* ☆ 가 없는 제목과 설명: overflow:hidden 경계를 글자보다 2px 왼쪽에 두어 첫 획이 잘리지 않게 한다 (글자 위치는 그대로) */
+html[data-lang] body main .card.acc.c34 > .c34-head:not(:has(.bm-btn)) > h3{ margin-left:-2px !important; padding-left:2px !important; }
+html[data-lang] body main .card.acc.c34 > .c34-sub > .sig{ min-width:0 !important; margin-left:-2px !important; padding-left:2px !important; padding-right:0 !important; }
+@media (max-width:380px){
+  html[data-lang="en"] body main .card.acc.c34 > .c34-head > h3{ font-size:14.5px !important; }  /* 가장 긴 영어 제목 한 줄 유지 */
+}
+@media (min-width:640px){
+  html[data-lang] body main .card.acc.c34 > .c34-head:has(.bm-btn) > h3{ padding-left:24px !important; }
+}
+</style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
 </head>
 <body>
