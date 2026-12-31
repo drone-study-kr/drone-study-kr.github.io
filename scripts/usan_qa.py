@@ -87,6 +87,9 @@ SPEC = {
     'S09': ('지도 9편 하단 재생 바: 세 화면 × 영상·탐험·학습 × 접기 3단계에서 ▶ 가 보이고(28px 이상, 화면 안) 모양이 같음', r'^S09'),
     'S10': ('지도 9편 상단 바 접기·펼치기: 세 화면 × 영상·탐험·학습', r'^S10'),
     'S11': ('명작관·스페셜 상단 압축: 제목 + 네모 ⚙ 28~32px(누르는 자리 44px), 필터는 바로 아래, 누르면 4×2 로 커지고 3.5초 뒤 접힘', r'^S11'),
+    'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
+    'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
+    'P03': ('깨진 내부 링크·없는 파일 참조·JSON 문법 오류 0건(scripts/check_assets.py)', r'^P03'),
     'T01': ('우주·천문·지질 규모는 풀 숫자, 그 밖은 자연스러운 표기(K·M·B 축약 금지)', r'^숫자 줄임|^천 단위'),
     'T02': ('5개국어 빈칸·언어 섞임(번체·간체 포함) 0', r'^빈칸|^언어 섞임'),
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
@@ -838,6 +841,59 @@ def old_mark_static(R, root):
             hit.append('%s: fill %s' % (rel, c.group(1)))
     n = Counter(hit)
     R.add('규격', RED if n else GRN, '사이트 전체', 'H04 구형 노란 채움 우산을 직접 칠한 코드 %d곳' % sum(n.values()) if n else 'H04 구형 노란 채움 우산 코드 0', '', ['%s%s' % (k, ' ×%d' % c if c > 1 else '') for k, c in n.items()])
+
+
+def pwa_static(R, root):
+    """P01 · P02 · P03. 브라우저 없이 파일만 읽는다(몇 초)"""
+    bad = []
+    try:
+        m = json.load(open(os.path.join(root, 'manifest.json'), encoding='utf-8'))
+        bad += ['manifest.json: %s 없음' % k for k in ('id', 'name', 'short_name', 'start_url', 'scope', 'theme_color', 'background_color') if not m.get(k)]
+        if m.get('display') != 'standalone':
+            bad.append('manifest.json: display 가 standalone 이 아님')
+        from PIL import Image
+        got = set()
+        for ic in m.get('icons', []):
+            f = os.path.join(root, ic.get('src', '').lstrip('/').split('?')[0])
+            if not os.path.isfile(f):
+                bad.append('manifest.json: 아이콘 없음 ' + ic.get('src', '')); continue
+            if f.endswith('.svg'):
+                continue
+            size = '%dx%d' % Image.open(f).size
+            if size != ic.get('sizes'):
+                bad.append('manifest.json: %s 실제 크기 %s ≠ %s' % (ic['src'], size, ic.get('sizes')))
+            got |= {(size, x) for x in ic.get('purpose', 'any').split()}
+        bad += ['manifest.json: %s %s 아이콘 없음' % x for x in (('192x192', 'any'), ('512x512', 'any'), ('512x512', 'maskable')) if x not in got]
+    except (OSError, ValueError) as e:
+        bad.append('manifest.json 을 읽을 수 없음: %s' % e)
+    home = os.path.join(root, 'index.html')
+    if os.path.exists(home) and not re.search(r'<link rel="manifest" href="/manifest\.json"', open(home, encoding='utf-8').read()):
+        bad.append('index.html: manifest.json 연결 없음')
+    try:
+        sw = open(os.path.join(root, 'sw.js'), encoding='utf-8').read()
+        bad += ['sw.js: %s 없음' % k for k in ("addEventListener('install'", "addEventListener('activate'", "addEventListener('fetch'", 'caches.delete') if k not in sw]
+        skip = re.search(r'MEDIA\s*=\s*/(.+?)/i?;', sw)
+        bad += ['sw.js: .%s 를 저장소에서 빼지 않음' % x for x in ('mp3', 'mp4') if not skip or x not in skip.group(1)]
+        for u in re.findall(r"'(/[\w\-./]*)'", ' '.join(re.findall(r'(?:PRECACHE|OFFLINE)\s*=[^;]+;', sw))):
+            if not os.path.isfile(os.path.join(root, (u + 'index.html' if u.endswith('/') else u).lstrip('/'))):
+                bad.append('sw.js: 미리 저장할 파일 없음 ' + u)
+        if 'offline.html' not in sw:
+            bad.append('sw.js: 오프라인 화면 offline.html 을 쓰지 않음')
+        if shutil.which('node'):
+            p = subprocess.run(['node', '--check', os.path.join(root, 'sw.js')], capture_output=True, text=True)
+            if p.returncode:
+                bad.append('sw.js 문법 오류: ' + ' '.join(p.stderr.split('\n')[1:5])[:200])
+    except OSError as e:
+        bad.append('sw.js 를 읽을 수 없음: %s' % e)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'P01 설치·오프라인 파일 이상 %d건' % len(bad) if bad else 'P01 manifest.json·sw.js 정상', '', bad)
+    import build_sitemap as SM
+    rows, left = SM.scan(root)
+    d = SM.drift(rows, root)
+    R.add('규격', RED if d else GRN, '사이트 전체', 'P02 사이트맵과 공개 페이지가 다름 %d건' % len(d) if d else 'P02 사이트맵 %d개 주소 = 공개 페이지' % len(rows), 'python3 scripts/build_sitemap.py 를 한 번 돌리고 함께 커밋하세요.' if d else '', d)
+    import check_assets as CA
+    r = CA.scan(root)
+    b = ['%s  ← %s' % (k, ', '.join(sorted(v)[:3])) for k, v in sorted(r['bad'].items())]
+    R.add('규격', RED if b else GRN, '사이트 전체', 'P03 깨진 내부 링크·없는 파일 참조 %d건' % len(b) if b else 'P03 내부 주소 %d개 이상 0' % r['refs'], 'python3 scripts/check_assets.py 가 전부 보여 줍니다.' if b else '', b)
 
 
 # 승인한 로딩 화면의 지문. 사람이 새 모양을 승인했을 때만 바꾼다(_backup/loader-v3-approved/ 도 함께)
@@ -1947,6 +2003,7 @@ def run(args):
         asyncio.run(run_browser(R, args, base, [p for p in pages if p['kind'] in ('main', 'map') or p['path'] == SPEC_WORK]))
         old_mark_static(R, root)
         loader_spec(root, R)
+        pwa_static(R, root)
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -1975,6 +2032,7 @@ def run(args):
     if args.scope == 'all' and not args.only:
         old_mark_static(R, root)
         loader_spec(root, R)
+        pwa_static(R, root)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
     R.add('규격', GRN, '사이트 전체', '사람이 승인한 검사 예외 %d건' % len(EXEMPT), 'CLAUDE.md 8장', ['%s %s %s: %s' % e for e in EXEMPT])
@@ -2018,6 +2076,7 @@ window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.
     w('museum/clay-3d.html', head % '점토 작품' + '''<canvas id="g" width="1440" height="900" style="width:100vw;height:100vh"></canvas><script>
 var g=document.getElementById('g').getContext('webgl',{preserveDrawingBuffer:true}),p=g.createProgram();[[35633,'attribute vec2 a;varying vec3 vN;void main(){vN=vec3(a,.5);gl_Position=vec4(a,0.,1.);}'],[35632,'precision mediump float;varying vec3 vN;void main(){gl_FragColor=vec4(vec3(.95,.75,.6)*(.8+.1*dot(vN,vec3(.3,.4,.8))),1.);}']].forEach(function(x){var s=g.createShader(x[0]);g.shaderSource(s,x[1]);g.compileShader(s);g.attachShader(p,s)});
 g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-1,3);g.bindBuffer(34962,g.createBuffer());g.bufferData(34962,new Float32Array(v),35044);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,5126,false,0,0);g.drawArrays(4,0,120)</script></body></html>''')
+    w('sw.js', "var MEDIA = /\\.(mp4)$/i; self.addEventListener('install', function () {});")      # P01: mp3 를 빼먹은 서비스 워커. manifest.json 과 사이트맵은 일부러 두지 않는다
     w('favicon.ico', b'', 'wb')                                 # 일반 크롬은 스스로 찾는다. 없으면 정상 페이지에 404 가 찍힌다
     w('favicon.ico', '')   # 크롬이 스스로 찾는 파일. 없으면 정상 페이지가 가끔 404 로 잡힌다
     w('specials/bad-3d.html', head % '나쁜 스페셜' + '<button id="play" aria-label="재생">재생</button><div id="uwb"><div class="uwb-box usn-morph is-open" style="position:fixed;top:40px;right:60px;width:160px;height:90px"><button class="usn-gear-b" style="position:absolute;top:0;right:0;width:52px;height:52px">⚙</button><i class="usn-gear-plate" style="display:block;width:160px;height:90px"></i></div></div><div id="filters" style="position:fixed;top:180px">시대</div><small style="position:fixed;right:8px;bottom:8px">usannote.com</small></body></html>')
@@ -2051,7 +2110,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 180px', 'M04': r'\[M04\].*설정값 20초',
+            'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 180px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
@@ -2096,7 +2155,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08 과 지도 9편 재생 바 S09·S10, 대표 작품의 S11 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 지도 9편 재생 바 S09·S10, 대표 작품의 S11, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     args = a.parse_args()
     if args.selftest:
         return selftest(args)

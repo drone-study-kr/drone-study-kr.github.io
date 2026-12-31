@@ -4682,7 +4682,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
               <div class="res-row is-ready">
                 <span class="res-k">PDF</span>
                 <span class="res-t" data-rui="pdfTimeline">한국사 한 장 연표 (A3) · 인쇄용</span>
-                <a class="res-go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener" data-rui="view">보기 →</a>
+                <a class="res-go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener noreferrer" data-rui="view">보기 →</a>
               </div>
             </div>
             <div class="d-tags"><span class="tag live">인터랙티브</span><span class="tag live">인쇄용 PDF</span></div>
@@ -5024,7 +5024,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
                 <div class="res-row is-ready">
                   <span class="res-k">PDF</span>
                   <span class="res-t" data-rui="pdfTimeline">한국사 한 장 연표 (A3) · 인쇄용</span>
-                  <a class="res-go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener" data-rui="view">보기 →</a>
+                  <a class="res-go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener noreferrer" data-rui="view">보기 →</a>
                 </div>
               </div>
               <div class="d-tags"><span class="tag live">인터랙티브</span><span class="tag live">인쇄용 PDF</span></div>
@@ -5956,8 +5956,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       </div>
       <div class="mp-frame" id="mpFrame">
         <iframe class="pv3-frame" id="mpPvFrame" title="" hidden allow="autoplay; fullscreen" tabindex="-1"></iframe>
-        <img id="mpImg" class="mp-im mp-im-a" alt="" decoding="async">
-        <img id="mpImgB" class="mp-im mp-im-b" alt="" aria-hidden="true" decoding="async">
+        <img id="mpImg" class="mp-im mp-im-a" width="1280" height="720" alt="" decoding="async">
+        <img id="mpImgB" class="mp-im mp-im-b" width="1280" height="720" alt="" aria-hidden="true" decoding="async">
         <video class="mp-vid" id="mpVideo" muted autoplay loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
         <span class="mp-load" id="mpLoad" aria-hidden="true"><i></i></span>
         <div class="pv3-load" id="mpPvLoad" aria-hidden="true"><i></i><span id="mpPvLoadTxt">3D 지구본을 불러오는 중…</span></div>
@@ -5992,7 +5992,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
         <video class="vm-vid" id="vmVideo" muted loop playsinline preload="none" disablepictureinpicture></video>
         <button type="button" class="vm-play" id="vmPlayBtn" aria-label="재생" title="재생"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 5.6v12.8L17.7 12z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button>
         <div class="vm-lite" id="vmLite" hidden>
-          <img id="vmLiteImg" alt="" decoding="async">
+          <img id="vmLiteImg" width="480" height="360" alt="" decoding="async">
           <span class="vm-lite-src" id="vmLiteSrc">YouTube</span>
           <button type="button" class="vm-lite-play" id="vmLitePlay" aria-label="재생"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 5.6v12.8L17.7 12z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button>
         </div>
@@ -9251,7 +9251,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var reportBtn = document.getElementById('reportBtn');
   if (reportBtn) reportBtn.addEventListener('click', function(){
     var url = window.USANNOTE_REPORT_URL;
-    if (url){ try { window.open(url, '_blank', 'noopener'); } catch(e){ location.href = url; } return; }
+    if (url){ try { window.open(url, '_blank', 'noopener,noreferrer'); } catch(e){ location.href = url; } return; }
     showSiteToast(UI[curLang()].reportSoon);
   });
 })();
