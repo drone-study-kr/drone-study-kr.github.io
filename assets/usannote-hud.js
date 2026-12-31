@@ -1,4 +1,4 @@
-/* 우산노트 공용 HUD v1.7 (2026-12-31)
+/* 우산노트 공용 HUD v1.8 (2026-12-31)
    지도 9편 · museum/ 12편 · specials/ 4편이 함께 쓰는 단일 스크립트. 설정은 assets/hud-config.json 한 곳에서만 바꾼다.
 
    fadeOutMs             조작이 없을 때 조작 막대를 숨기기까지의 시간(ms). 0 = 숨기지 않음
@@ -524,7 +524,9 @@
       s +=
         /* 잠금: 지도 위 조작 요소를 모두 거두고, 지도 밖의 머리글·재생 막대는 흐리게 둔다. 자막과 출처 표시는 재생의 일부라 남긴다 */
         'html.usn-lock:not(#_#_#_) body :is(#mapCtrl,#mvAuto,#legend,#lgX,#stagePick,#tgPill,#zoomGauge,#goldChip,#goldSide,#viewSwitch,#gestureHint,#mapRs,.gv-chip,.gv-edge),html.usn-lock.ux-fs:not(#_#_#_) body :is(#dock,#miniBar,#timelinePanel,#vocPanel,.side,#card){opacity:0!important;pointer-events:none!important;transition:opacity .3s ease!important}' +
-        'html.usn-lock:not(.ux-fs):not(#_#_#_) body :is(.top,#gvFooter,.side,#timelinePanel){opacity:.38!important;transition:opacity .3s ease!important}';
+        'html.usn-lock:not(.ux-fs):not(#_#_#_) body :is(.top,#gvFooter,.side,#timelinePanel){opacity:.38!important;transition:opacity .3s ease!important}' +
+        /* 감상·탐험 화면에서 재생 막대 뒤에 깔린 해설 묶음이 흐려진 막대 사이로 비치지 않게 한다 */
+        'html.usn-lock.mv2:not(.ux-fs):not(#_#_#_) body #usnpp-pack{visibility:hidden!important}';
       s += 'html.unh-waking:not(.ux-idle):not(.ux-idle3):not(.ux-idle-hold) body :is(' + MAP_FADE + '){transition-duration:var(--unh-wake)!important;transition-delay:0s!important}';
       /* 숨을 때: 지도 위 막대·설명·자막 덮개가 모두 같은 시간과 곡선으로 옅어진다 */
       s += 'html:is(.ux-idle,.ux-idle3,.ux-idle-hold) body :is(' + MAP_FADE + '){transition:opacity var(--unh-fade) var(--unh-ease)!important;transition-delay:0s!important}';
@@ -664,7 +666,7 @@
       .catch(function () { apply(DEFAULTS); });
   }
 
-  var api = window.UsannoteHUD = { version: '1.7', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load, hasAudio: hasAudio, loading: loading, afterLoad: afterLoad,
+  var api = window.UsannoteHUD = { version: '1.8', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load, hasAudio: hasAudio, loading: loading, afterLoad: afterLoad,
     lock: lock, box: { icon: ICON, words: tx, look: LOOK, on: CELL_ON, cell: cell, cross: cross, seat: seat, safe: safe, rects: rects, steady: steady, used: used, shell: shell, asleep: asleep, settling: settling, screenTo: screenTo } };
   if (!isMap && !isMuseum && !page) return;
   root.classList.add('unh');
@@ -989,7 +991,9 @@
     clearTimeout(idleT); if (isFinite(ms)) idleT = setTimeout(sleep, ms);
     H.classList.remove('unh-idle');
     if (awake) return;
-    awake = true; place(true); bar.classList.add('on');
+    awake = true;
+    /* 깨어난 순간에는 서명·자막이 아직 숨은 자리(아래)에 있다. 그때 새로 고르면 상자가 아래에 나타났다가 튀어 오르므로 원래 자리를 지킨다 */
+    place(!at || at.W !== W || at.V !== V); bar.classList.add('on');
   }
 
   /* ── 전체화면 ── */
