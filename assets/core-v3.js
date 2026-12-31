@@ -3730,22 +3730,40 @@ html.ov-wake:not(#_) body :is(.gv-edge,.gv-chip), html.ov-wake.ov-pill:not(#_):n
 html.ov-on:not(.ov-idle):not(#_) body :is(.gv-edge,.gv-chip){ opacity:1 !important; pointer-events:auto !important; }
 @media (prefers-reduced-motion:reduce){ html:is(.ov-idle,.ov-wake):not(#_) body :is(.gv-edge,.gv-chip,#tgPill){ transition:none !important; } }
 
-/* ⑩ 출처 표시(usannote.com · 노란 우산 0·1 비). 9편의 자리와 크기는 여기 한 곳에서만 정한다. 어디에 붙일지는 map-fix.js ⑩ 이 고른다
-   data-at="dock" = 재생 바 오른쪽의 빈 띠(지도 밖) · data-at="map" 과 #fsWm = 지도 오른쪽 끝에 붙는 불투명한 이름표 */
-html:not(#_) body .wm[data-at="dock"]{ position:absolute !important; z-index:3; left:auto !important; top:auto !important; right:calc(16px + env(safe-area-inset-right,0px)) !important; bottom:calc(49px + env(safe-area-inset-bottom,0px)) !important; translate:none !important; height:16px; margin:0; font-size:10.5px; line-height:16px; opacity:.74; visibility:visible !important; pointer-events:none !important; }
-html:not(#_) body .wm[data-at="dock"] svg{ width:16px; height:16px; flex:0 0 16px; }
-html:not(#_).mv-wide body .wm[data-at="dock"]{ right:236px !important; bottom:28px !important; font-size:11px; }
+/* ⑩ 출처 표시(usannote.com · 노란 우산 0·1 비). 9편의 자리와 크기는 여기 한 곳에서만 정한다. 어느 자리를 쓸지는 map-fix.js ⑩ 이 고른다
+   data-at="cam" 과 #fsWm = [자동 카메라 ON] 아래 · 자막 위 · 오른쪽 끝 12px. 자막 높이(--fscap = 자막 높이 + 24)만 따라가므로 5초 뒤 버튼이 사라져도 움직이지 않는다
+   data-at="map" = 학습 · 60초 미리보기: 지도 오른쪽 끝에 붙는 불투명한 이름표 */
+html:not(#_) body #mapbox .wm[data-at="cam"], html:not(#_) body #fsWm{ left:auto !important; top:auto !important; right:calc(12px + env(safe-area-inset-right,0px)) !important; height:16px; margin:0; padding:0; font-size:11px; line-height:16px; color:#eef4fb; opacity:.82 !important; pointer-events:none !important; transition:none !important; text-shadow:0 0 2px #050810,0 1px 3px rgba(3,6,12,.95),0 0 8px rgba(3,6,12,.8); }
+html:not(#_) body #mapbox .wm[data-at="cam"] svg, html:not(#_) body #fsWm svg{ width:16px; height:16px; flex:0 0 16px; filter:drop-shadow(0 1px 2px rgba(3,6,12,.9)); }
+html:not(#_) body #mapbox .wm[data-at="cam"]{ bottom:10px !important; z-index:5; }
+html:not(#_):not(.usn-clean) body #mapbox .wm[data-at="cam"]{ visibility:visible !important; }   /* 범례를 펼쳐도 남는다. 촬영 화면(?clean=1)은 그쪽 숨김 규칙을 따른다 */
+html:not(#_).mv-wide body #mapbox .wm[data-at="cam"]{ bottom:16px !important; }
+/* 세로·탐험은 자막 위로 함께 올라간다. 가로 감상과 넓은 화면은 자막이 옆에 있어 그대로 둔다 */
+html:not(#_).gv2:not(.cap-off):not(.mv-wide):not(.mv-land) body #mapbox .wm[data-at="cam"], html:not(#_).gv2:not(.cap-off).mv-land.mv-explore body #mapbox .wm[data-at="cam"]{ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 16px)) !important; }
+/* 버튼은 출처 표시 한 줄(16 + 간격 6)만큼 위에 앉는다 */
+html.mv2.mv-watch:not(.mv-wide):not(.ux-fs) body #mapbox #mvAuto{ bottom:32px; }
+/* 전체화면: 자막과 조작 막대 사이의 한 줄. 조작 막대·범례는 그 줄만큼 더 올라간다 */
+html:not(#_) body #fsWm{ --wmb:max(10px, var(--fscap,0px) - 8px); translate:none !important; bottom:calc(var(--wmb) + env(safe-area-inset-bottom,0px)) !important; }
+html:not(#_).cap-off body #fsWm{ --wmb:10px; }
+html.ux-fs.gv2:not(#_) body :is(#dock,#legend,#speechBar){ translate:0 calc(-1 * max(32px, var(--fscap,0px) + 14px)); }
+html.ux-fs.gv2.cap-off:not(#_) body :is(#dock,#legend,#speechBar){ translate:0 -32px; }
+/* [세로|가로] 버튼은 스크립트가 조작 막대를 재어 이미 따라 올라가므로 그만큼 뺀다 */
+html.ux-fs.gv2:not(.cap-off):not(#_) body #mapCtrl{ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 14px)); }
 /* 노란 우산: 9편의 그림 파일은 그대로 두고 색만 여기서 정한다 */
 html body :is(.wm,#fsWm) svg > path[fill="#0E1E36"]{ fill:#F4C95D; } html body :is(.wm,#fsWm) svg > path[stroke="#FFFFFF"]{ stroke:#F4C95D; } html body :is(.wm,#fsWm) svg > :is(circle,path[stroke="#F4C95D"]){ opacity:0; }
-/* 경계 자료 출처: 넓은 화면은 같은 줄 왼쪽, 세로 폰은 바로 윗줄(재생 버튼과 겹치지 않게) */
-html:not(#_) body .wm[data-at="dock"] .wm-src{ right:0; top:auto; bottom:100%; margin:0 0 1px; font-size:9px; line-height:11px; }
-html:not(#_).mv-wide body .wm[data-at="dock"] .wm-src{ right:calc(100% + 10px); bottom:auto; top:0; margin:0; font-size:10px; line-height:16px; }
-html:not(#_) body #mapbox .wm[data-at="map"], html:not(#_) body #fsWm{ right:0 !important; left:auto !important; padding:4px 10px 4px 8px; border-radius:9px 0 0 9px; background:#0a1422; box-shadow:0 0 0 1px rgba(224,196,132,.16); color:rgba(238,244,251,.72); text-shadow:none; }
-html:not(#_):not(.ux-fs) body #mapbox .wm[data-at="map"], html:not(#_):not(.ux-idle) body #fsWm{ opacity:1; }
+/* 경계 자료 출처(CC BY 4.0): 하단 바의 재생 바와 버튼 사이 한 줄. 넓은 화면은 버튼과 같은 줄 */
+html:not(#_) body .wm-src:is([data-at="dock"],[data-at="cam"]){ position:absolute; z-index:3; margin:0; font-size:9px; font-weight:500; line-height:9px; letter-spacing:0; white-space:nowrap; color:rgba(238,244,251,.74); pointer-events:none; user-select:none; }
+html:not(#_) body .wm-src[data-at="dock"]{ right:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(62px + env(safe-area-inset-bottom,0px)); }
+html:not(#_).mv-explore body .wm-src[data-at="dock"]{ bottom:calc(56px + env(safe-area-inset-bottom,0px)); }
+html:not(#_).mv-wide body .wm-src[data-at="dock"]{ right:236px; bottom:28px; font-size:10px; line-height:16px; }
+/* 낮은 가로 화면: 감상은 [자동 카메라 ON] 위, 탐험은 출처 표시 위 */
+html:not(#_) body .wm-src[data-at="cam"]{ right:calc(12px + env(safe-area-inset-right,0px)); bottom:84px; padding:2px 0; text-shadow:0 0 2px #050810,0 1px 3px rgba(3,6,12,.95); }
+html:not(#_).mv-explore body .wm-src[data-at="cam"]{ bottom:32px; } html:not(#_).gv2.mv-explore:not(.cap-off) body .wm-src[data-at="cam"]{ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 16px)); }
+/* 학습 · 60초 미리보기 */
+html:not(#_) body #mapbox .wm[data-at="map"]{ right:0 !important; left:auto !important; padding:4px 10px 4px 8px; border-radius:9px 0 0 9px; background:#0a1422; box-shadow:0 0 0 1px rgba(224,196,132,.16); color:rgba(238,244,251,.72); text-shadow:none; }
+html:not(#_):not(.ux-fs) body #mapbox .wm[data-at="map"]{ opacity:1; }
 html:not(#_).cap-wide:not(.cap-off) body #mapbox .wm[data-at="map"]{ bottom:calc(10px + var(--gv-cap-h,0px) + 20px) !important; }
-html:not(#_) body #mapbox .wm[data-at="map"] .wm-src{ right:0; top:auto; bottom:calc(100% + 3px); transform:none; padding:2px 10px 2px 8px; border-radius:7px 0 0 7px; background:#0a1422; }
-/* 가로 폰 탐험: 자막(--fscap = 자막 높이 + 24) 바로 위 */
-html:not(#_).mv-land.mv-explore:not(.cap-off) body #mapbox .wm[data-at="map"]{ bottom:max(16px, var(--fscap,0px)) !important; }`;
+html:not(#_) body #mapbox .wm[data-at="map"] .wm-src{ right:0; top:auto; bottom:calc(100% + 3px); transform:none; padding:2px 10px 2px 8px; border-radius:7px 0 0 7px; background:#0a1422; }`;
 /* 겹친 흐림 효과·스크롤 막대 제거, 3D 단일 화면 규칙, 장면 고르기 목록 (ui.oneBody, 기본 켬) */
 var CSS_ONEBODY=String.raw`/* ═══ 로마 제국 · 한 몸 3D ═══
    ① 겹친 흐림 효과(backdrop-filter)는 휴대폰에서 깜빡임을 만든다. 모두 끄고 바탕색을 조금 더 불투명하게 */
@@ -13041,7 +13059,7 @@ function mvObstacles(){
   }
   if(root.classList.contains('ux-land')){ state.obstacles=[{x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70}]; return; }
   if(TL) add('#sgStage.on-map',4);
-  add('#stagePick',4); add('.top',2,true); add('#mvTabs',5); add('#mapCtrl',5); add('#mvAuto',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
+  add('#stagePick',4); add('.top',2,true); add('#mvTabs',5); add('#mapCtrl',5); add('#mvAuto',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('.stage-col .wm-src',2); add('#globeStatus.on',2);
   add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3);
   if(fs) add('#gvFooter',4);
   state.obstacles=arr;
@@ -17533,11 +17551,14 @@ function fxSync(){ var o=fxNow(), set=$('.hyb-set-b'); if(!set||(!o&&!fx.el)) re
   $$('button',d).forEach(function(b){ var k=b.getAttribute('data-q'), on=k===q, v=on?'true':'false'; if(b.textContent!==w[k]) b.textContent=w[k]; if(b.getAttribute('aria-checked')!==v) b.setAttribute('aria-checked',v); b.tabIndex=on?0:-1; });
   if(n.hidden!==!ex) n.hidden=!ex; if(ex&&n.textContent!==T('later')) n.textContent=T('later'); }
 
-/* ═ ⑩ 출처 표시 ═  지도를 확대하면 화면이 모두 대륙이라 지도 안에는 겹치지 않는 자리가 없다. 재생 바의 오른쪽 빈 띠로 옮긴다
-   재생 바에 빈 띠가 없는 화면(학습 · 낮은 가로 화면 · 전체화면)은 지도 오른쪽 끝에 불투명한 이름표로 붙인다. 모양은 map-fix.css ⑩ */
-var wmEl=null; function wmPlace(){ var box=$('#mapbox'), dock=doc.getElementById('dock'); wmEl=wmEl||$('#mapbox .wm'); if(!wmEl||!box) return;
-  var bar=!!dock&&has('mv2')&&!has('ux-fs')&&(has('mv-watch')||has('mv-explore'))&&(has('mv-port')||has('mv-wide'))&&!has('pv60'), to=bar?dock:box, at=bar?'dock':'map';
-  if(wmEl.parentNode!==to) to.appendChild(wmEl); if(wmEl.getAttribute('data-at')!==at) wmEl.setAttribute('data-at',at); }
+/* ═ ⑩ 출처 표시 ═  감상·탐험에서는 하단 재생 바와 떼어, 지도 오른쪽 끝의 [자동 카메라 ON] 바로 아래·자막 바로 위에 둔다 (2026-12-31)
+   data-at="cam" = 감상·탐험 · "map" = 학습과 60초 미리보기. 전체화면은 #fsWm 이 같은 자리를 맡는다. 자리는 map-fix.css ⑩
+   경계 자료 출처(.wm-src, CC BY 4.0)는 별개 표시라 감상·탐험에서는 떼어 내 하단 바에 남긴다. 낮은 가로 화면은 하단 바에 빈 띠가 없어 지도 오른쪽에 둔다 */
+var wmEl=null, srcEl=null; function wmPlace(){ var box=$('#mapbox'), dock=doc.getElementById('dock'); wmEl=wmEl||$('#mapbox .wm'); if(!wmEl||!box) return; srcEl=srcEl||$('.wm-src',wmEl);
+  var cam=has('mv2')&&!has('ux-fs')&&(has('mv-watch')||has('mv-explore'))&&!has('pv60'), at=cam?'cam':'map';
+  if(wmEl.getAttribute('data-at')!==at) wmEl.setAttribute('data-at',at); if(!srcEl) return;
+  var bar=cam&&!!dock&&(has('mv-port')||has('mv-wide')), to=!cam?wmEl:bar?dock:box, sa=!cam?'wm':bar?'dock':'cam';
+  if(srcEl.parentNode!==to) to.appendChild(srcEl); if(srcEl.getAttribute('data-at')!==sa){ srcEl.setAttribute('data-at',sa); srcEl.setAttribute('aria-hidden','true'); } }
 
 /* ═ ② 하단 4색 바 ═  장면마다 같은 너비의 한 칸(1/8). 칸 안은 그 장면의 재생 위치다.
    1453 은 SIEGE1453, 2~8장면은 USAN_DGATE(discovery-gate.js)가 재생을 맡고, 여기서는 하나의 시간축으로 이어 준다 */
