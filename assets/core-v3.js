@@ -6854,7 +6854,7 @@ function make(){
   bar.addEventListener('pointerdown', function(e){ if (tr.contains(e.target)){ S.started = true; if (root.classList.contains('ux-land')){ dn = true; gate.pause(); land(e); e.stopImmediatePropagation(); e.preventDefault(); } } }, true);
   addEventListener('pointermove', function(e){ if (dn) land(e); }, true); ['pointerup','pointercancel'].forEach(function(n){ addEventListener(n, function(){ dn = false; }, true); });
   bar.querySelector('.utg-play').addEventListener('click', function(e){ e.stopImmediatePropagation(); toggle(); }, true);
-  gate.on('tick', function(s){ if (S.i < 0 || S.load) return; P[S.i] = s.pct; gate.rate = rate(); apply(); skipText(); press(); });
+  gate.on('tick', function(s){ if (S.i < 0 || S.load) return; P[S.i] = s.pct; var H = window.USAN_DFX; gate.rate = rate() * (H && H.slow && on(S.i) ? H.slow(S.i, pct(S.i), line(S.i).dur) : 1); /* 컷신이 보일 시간을 준다 */ apply(); skipText(); press(); });
 }
 function rate(){ var r = 1; try { r = parseFloat(localStorage.getItem('docent_rate')) || 1; } catch (e) {} return clamp(r, .5, 2); }
 function enter(i){

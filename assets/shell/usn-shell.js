@@ -197,7 +197,7 @@ var TX={
 function T(k){ return TX[k][li()]; }
 
 /* ═ 편별 설정 ═
-   fx3d 울트라에서 컷신이 3D 로 바뀌는 편. 이 편만 울트라 밑에 '풀 연출', 나머지는 '최고 화질'이라고 적는다
+   fx3d 울트라에서 3D 컷신이 전체 품질로 나오는 편. 이 편만 울트라 밑에 '풀 연출', 나머지는 '최고 화질'이라고 적는다
    foot 아래 조작 묶음 · line 연표 줄 · lg 범례 · obst 서명이 피할 것 · ch 지금 장면 · auto 자동 카메라가 있는지 · still 숨지 않는 편 */
 function g(n){ return w[n]; }
 function engCh(){ var E=w[P.eng], L=E&&E.chapters||[], t=E?E.time:0, k=-1; for(var i=0;i<L.length;i++) if(L[i].start<=t) k=i; return k; }
@@ -217,7 +217,8 @@ var PAGES={
  'chibi-battle-3d':{foot:'footer',line:'#track',ch:function(){ return ($('#name')||{}).textContent; },eng:'CHIBI',auto:1},
  'divine-comedy-3d':{foot:'footer',line:'.rail',side:'#gauge,#gauge *',ch:engCh,eng:'COMEDY'},
  'journey-to-the-west-3d':{foot:'footer',line:'.rail',ch:engCh,eng:'XIYOUJI'},
- 'exploration-map':{map:1,auto:1,fx3d:1}   /* 울트라에서 8장면의 컷신이 2D → 3D(siege-full.js · fx-three.js)로 바뀌는 지도 */
+ 'exploration-map':{map:1,auto:1,fx3d:1},   /* 울트라에서 8장면의 컷신이 2D → 3D(siege-full.js · fx-three.js)로 바뀌는 지도 */
+ 'bible-map':{map:1,auto:1,fx3d:1}, 'world-civ-map':{map:1,auto:1,fx3d:1}   /* 울트라에서 8장면의 3D 컷신(cine/epic-map.js)이 전체 품질로 나오는 지도 */
 };
 var MAP=!!$('#mapbox')&&/-map$/.test(U.slug), P=w.USHELL_PAGE||PAGES[U.slug]||(MAP?{map:1,auto:1}:$('#bar > #rail')&&w.USANNOTE_WORK?NEW:null); if(!P) return;
 root.classList.add('usn',MAP?'usn-map':'usn-pg');

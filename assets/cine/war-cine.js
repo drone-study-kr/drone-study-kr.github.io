@@ -1,11 +1,11 @@
-/* 우산노트 · war-cine.js v1.2 — 전쟁 지도용 시네마틱 3D 무대. 바다 무대와 공용 도우미
+/* 우산노트 · war-cine.js v1.3 — 전쟁 지도용 시네마틱 3D 무대. 바다 무대와 공용 도우미
    sea   : 밤바다의 전함·항모·구축함, 편대 비행, 예광탄·탐조등·레이더 훑기 (제2차 세계대전)
    siege : 석재 성채, 공성탑·투석기, 불화살, 횃불 진군 열 (십자군 전쟁). war-siege.js 에 있다
    three-r170 과 geo-forge.js 를 쓴다. 모든 움직임은 시각 t(초)와 진행률 p(0~1)로 정해져 되감아도 같은 그림이다.
    배치와 수효는 장면을 이해하기 위한 모식 표현이다. */
 (function(){
 'use strict';
-var G=window.USN_FORGE, T, PI=Math.PI, W={version:'1.2'};
+var G=window.USN_FORGE, T, PI=Math.PI, W={version:'1.3'};
 var NOISE=`
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
@@ -88,7 +88,7 @@ function beam(S,r1,h,col,k){ var f=new G.Forge(); f.lathe(0,0,0,[[.12,0],[r1,h]]
 
 /* ── 바다 ── */
 function ocean(S,ships){ var n=S.lite?150:240,g=new T.PlaneGeometry(2,2,n,n),p=g.attributes.position,i; for(i=0;i<p.count;i++){ var x=p.getX(i),y=p.getY(i),sg=function(v){ return Math.sign(v)*Math.pow(Math.abs(v),2.6); }; p.setXYZ(i,sg(x)*620,0,-sg(y)*620); } g.computeBoundingSphere(); var u=Object.assign({uShip:{value:ships.map(function(){ return new T.Vector4(); })},uShD:{value:ships.map(function(){ return new T.Vector4(); })},uLp:{value:S.lp},uLc:{value:S.lc},uFogC:S.uFog,uFogK:{value:S.o.fogK||.0042}},S.sky);
-  var WV='const int NW=6;vec3 wv(vec2 p,float t,out vec2 g){float h=0.;g=vec2(0.);vec2 d=normalize(vec2(.8,.6));float k=.16,a=.34;for(int i=0;i<NW;i++){float s=sqrt(9.8*k)*.42;float f=dot(d,p)*k+t*s;float e=exp(sin(f)-1.);h+=a*e*1.7;g+=d*a*1.7*k*e*cos(f);d=vec2(d.x*.54-d.y*.84,d.x*.84+d.y*.54);k*=1.72;a*=.60;}return vec3(0.,h-.55,0.);}';
+  var WV='const int NW=6;vec3 wv(vec2 p,float t,out vec2 g){float h=0.;g=vec2(0.);vec2 d=normalize(vec2(.8,.6));float k=.16,a='+(.34*(S.o.wave||1)).toFixed(3)+';for(int i=0;i<NW;i++){float s=sqrt(9.8*k)*.42;float f=dot(d,p)*k+t*s;float e=exp(sin(f)-1.);h+=a*e*1.7;g+=d*a*1.7*k*e*cos(f);d=vec2(d.x*.54-d.y*.84,d.x*.84+d.y*.54);k*=1.72;a*=.60;}return vec3(0.,h-.55,0.);}';
   var m=new T.ShaderMaterial({uniforms:u,vertexShader:'uniform float uT;varying vec3 vW;varying float vH;'+WV+'void main(){vec3 w=(modelMatrix*vec4(position,1.)).xyz;vec2 g;float d=distance(w.xz,cameraPosition.xz);float k=1.-smoothstep(60.,260.,d);w.y+=wv(w.xz,uT,g).y*k;vH=w.y;vW=w;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
    fragmentShader:NOISE+SKY+`uniform vec4 uShip[${ships.length}],uShD[${ships.length}];uniform vec3 uLp[4],uLc[4],uFogC;uniform float uFogK;varying vec3 vW;varying float vH;${WV}
    void main(){vec2 p=vW.xz;float z=distance(vW,cameraPosition);vec2 g;wv(p,uT,g);float dt=1./(1.+z*.018);vec2 e=vec2(.09,0.);vec2 q=p*1.35+vec2(uT*.55,uT*.35);float a=fb2(q),b=fb2(q+e.xy),c0=fb2(q+e.yx);vec2 q2=p*4.6-vec2(uT*.9,-uT*.5);float a2=n2(q2),b2=n2(q2+e.xy*2.),c2=n2(q2+e.yx*2.);g+=vec2(b-a,c0-a)*3.3*dt+vec2(b2-a2,c2-a2)*.55*dt;
@@ -147,6 +147,8 @@ W.sea=function(cv,o){ T=window.THREE; var pr=Object.assign({},SEA[o.preset]||SEA
   if(nor){ S.mz=[0,1].map(function(){ var x=new T.Sprite(new T.SpriteMaterial({map:S.puff,color:new T.Color(7,4.2,1.8),blending:T.AdditiveBlending,transparent:true,depthWrite:false,fog:false})); S.scene.add(x); return x; }); }
   return S; };
 
+/* 문명·성경 무대(epic-kit.js)가 하늘·바다·연기·후처리를 그대로 쓰게 내놓는 도구 */
+W.tools=function(){ T=window.THREE; W.uT=W.uT||{value:0}; return {Stage:Stage,ocean:ocean,smoke:smoke,fire:fire,embers:embers,streaks:streaks,bursts:bursts,beam:beam,quads:quads,bg:bg,add:add,path:path,NOISE:NOISE,SKY:SKY,BILL:BILL,uT:W.uT}; };
 /* 공성 무대는 war-siege.js 가 이 도우미로 세운다. mats 는 말 그림을 굽는 tools/ 가 쓴다 */
 W.kit={Stage:Stage,NOISE:NOISE,BILL:BILL,quads:quads,bg:bg,surf:surf,add:add,path:path,embers:embers,streaks:streaks,bursts:bursts,smoke:smoke,fire:fire,ocean:ocean,wall:wall,tower:tower,merlon:merlon,STONE:STONE,WOOD:WOOD,SAND:SAND};
 W.mats=function(){ T=window.THREE; W.uT=W.uT||{value:0}; return {stone:surf('#a39273',.95,0,STONE,{env:.8}),wood:surf('#4d3a28',.95,0,WOOD,{env:.7})}; };
