@@ -1,0 +1,208 @@
+{
+ "id": "special-01-stardust",
+ "version": "3.1",
+ "duration": 445,
+ "srtOffset": 2.4,
+ "chapters": [
+  {
+   "no": 1,
+   "id": "bigbang",
+   "start": 3,
+   "end": 44,
+   "title": {
+    "ko": "시간과 빛이 시작되다",
+    "en": "Time and Light Begin",
+    "ja": "時間と光のはじまり",
+    "zh-TW": "時間與光的開始",
+    "zh-CN": "时间与光的开始"
+   },
+   "beats": [
+    5.4,
+    13.12,
+    20.84,
+    28.56,
+    36.28
+   ]
+  },
+  {
+   "no": 2,
+   "id": "firststars",
+   "start": 44,
+   "end": 85,
+   "title": {
+    "ko": "첫 별이 켜지다",
+    "en": "The First Stars Ignite",
+    "ja": "最初の星が灯る",
+    "zh-TW": "第一批恆星點亮",
+    "zh-CN": "第一批恒星点亮"
+   },
+   "beats": [
+    46.4,
+    54.12,
+    61.84,
+    69.56,
+    77.28
+   ]
+  },
+  {
+   "no": 3,
+   "id": "furnace",
+   "start": 85,
+   "end": 127,
+   "title": {
+    "ko": "수소에서 철까지",
+    "en": "From Hydrogen to Iron",
+    "ja": "水素から鉄まで",
+    "zh-TW": "從氫到鐵",
+    "zh-CN": "从氢到铁"
+   },
+   "beats": [
+    87.4,
+    95.32,
+    103.24,
+    111.16,
+    119.08
+   ]
+  },
+  {
+   "no": 4,
+   "id": "supernova",
+   "start": 127,
+   "end": 178,
+   "title": {
+    "ko": "초신성과 중성자별 병합",
+    "en": "Supernovae and Neutron-Star Mergers",
+    "ja": "超新星と中性子星合体",
+    "zh-TW": "超新星與中子星合併",
+    "zh-CN": "超新星与中子星合并"
+   },
+   "beats": [
+    129.4,
+    137.176,
+    144.952,
+    152.728,
+    160.504,
+    168.28
+   ]
+  },
+  {
+   "no": 5,
+   "id": "solarsystem",
+   "start": 178,
+   "end": 219,
+   "title": {
+    "ko": "태양계의 원반",
+    "en": "A Disk Around the Sun",
+    "ja": "太陽系の円盤",
+    "zh-TW": "太陽系的圓盤",
+    "zh-CN": "太阳系的圆盘"
+   },
+   "beats": [
+    180.4,
+    188.12,
+    195.84,
+    203.56,
+    211.28
+   ]
+  },
+  {
+   "no": 6,
+   "id": "life",
+   "start": 219,
+   "end": 260,
+   "title": {
+    "ko": "바다에서 DNA로, 그리고 우리",
+    "en": "From the Sea to DNA, and to Us",
+    "ja": "海からDNAへ、そして私たち",
+    "zh-TW": "從海洋到DNA，再到我們",
+    "zh-CN": "从海洋到DNA，再到我们"
+   },
+   "beats": [
+    221.4,
+    231.05,
+    240.7,
+    250.35
+   ]
+  },
+  {
+   "no": 7,
+   "id": "bodymap",
+   "start": 260,
+   "end": 303,
+   "title": {
+    "ko": "지금 내 몸의 원소 지도",
+    "en": "The Element Map of My Body",
+    "ja": "今の私の体の元素地図",
+    "zh-TW": "此刻我身體的元素地圖",
+    "zh-CN": "此刻我身体的元素地图"
+   },
+   "beats": [
+    262.4,
+    270.52,
+    278.64,
+    286.76,
+    294.88
+   ]
+  },
+  {
+   "no": 8,
+   "id": "homeland",
+   "start": 303,
+   "end": 342,
+   "title": {
+    "ko": "모든 원자에는 고향이 있다",
+    "en": "Every Atom Has a Home",
+    "ja": "すべての原子に故郷がある",
+    "zh-TW": "每個原子都有故鄉",
+    "zh-CN": "每个原子都有故乡"
+   },
+   "beats": [
+    305.4,
+    312.438,
+    319.477,
+    326.515,
+    334.962
+   ]
+  },
+  {
+   "no": 9,
+   "id": "redgiant",
+   "start": 342,
+   "end": 380,
+   "title": {
+    "ko": "태양의 마지막 불꽃",
+    "en": "The Sun’s Last Fire",
+    "ja": "太陽の最後の炎",
+    "zh-TW": "太陽最後的火焰",
+    "zh-CN": "太阳最后的火焰"
+   },
+   "beats": [
+    344.4,
+    353.3,
+    362.2,
+    371.1
+   ]
+  },
+  {
+   "no": 10,
+   "id": "return",
+   "start": 380,
+   "end": 437,
+   "title": {
+    "ko": "다시 별의 먼지로, 그리고 손끝",
+    "en": "Stardust Again, and Your Fingertip",
+    "ja": "ふたたび星の塵へ、そして指先",
+    "zh-TW": "重歸星塵，直到指尖",
+    "zh-CN": "重归星尘，直到指尖"
+   },
+   "beats": [
+    382.4,
+    391.278,
+    400.156,
+    409.034,
+    417.912,
+    426.79
+   ]
+  }
+ ]
+}
