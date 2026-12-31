@@ -1,4 +1,4 @@
-/* 우산노트 · war-cine.js v1.0 — 전쟁 지도용 시네마틱 3D 무대 두 벌
+/* 우산노트 · war-cine.js v1.1 — 전쟁 지도용 시네마틱 3D 무대 두 벌
    sea   : 밤바다의 전함·항모·구축함, 편대 비행, 예광탄·탐조등·레이더 훑기 (제2차 세계대전)
    siege : 석재 성채, 공성탑·투석기, 불화살, 횃불 진군 열 (십자군 전쟁)
    three-r170 과 geo-forge.js 를 쓴다. 모든 움직임은 시각 t(초)와 진행률 p(0~1)로 정해져 되감아도 같은 그림이다.
@@ -88,7 +88,7 @@ function beam(S,r1,h,col,k){ var f=new G.Forge(); f.lathe(0,0,0,[[.12,0],[r1,h]]
 
 /* ── 바다 ── */
 function ocean(S,ships){ var n=S.lite?150:240,g=new T.PlaneGeometry(2,2,n,n),p=g.attributes.position,i; for(i=0;i<p.count;i++){ var x=p.getX(i),y=p.getY(i),sg=function(v){ return Math.sign(v)*Math.pow(Math.abs(v),2.6); }; p.setXYZ(i,sg(x)*620,0,-sg(y)*620); } g.computeBoundingSphere(); var u=Object.assign({uShip:{value:ships.map(function(){ return new T.Vector4(); })},uShD:{value:ships.map(function(){ return new T.Vector4(); })},uLp:{value:S.lp},uLc:{value:S.lc},uFogC:S.uFog,uFogK:{value:S.o.fogK||.0042}},S.sky);
-  var WV='const int NW=6;vec3 wv(vec2 p,float t,out vec2 g){float h=0.;g=vec2(0.);vec2 d=normalize(vec2(.8,.6));float k=.16,a=.34;for(int i=0;i<NW;i++){float s=sqrt(9.8*k)*.42;float f=dot(d,p)*k+t*s;float e=exp(sin(f)-1.);h+=a*e*1.7;g+=d*a*1.7*k*e*cos(f);d=vec2(d.x*.54-d.y*.84,d.x*.84+d.y*.54);k*=1.72;a*=.60;}return vec3(0.,h-.55,0.);}';
+  var WV='const int NW=6;vec3 wv(vec2 p,float t,out vec2 g){float h=0.;g=vec2(0.);vec2 d=normalize(vec2(.8,.6));float k=.16,a='+(.34*(S.o.wave||1)).toFixed(3)+';for(int i=0;i<NW;i++){float s=sqrt(9.8*k)*.42;float f=dot(d,p)*k+t*s;float e=exp(sin(f)-1.);h+=a*e*1.7;g+=d*a*1.7*k*e*cos(f);d=vec2(d.x*.54-d.y*.84,d.x*.84+d.y*.54);k*=1.72;a*=.60;}return vec3(0.,h-.55,0.);}';
   var m=new T.ShaderMaterial({uniforms:u,vertexShader:'uniform float uT;varying vec3 vW;varying float vH;'+WV+'void main(){vec3 w=(modelMatrix*vec4(position,1.)).xyz;vec2 g;float d=distance(w.xz,cameraPosition.xz);float k=1.-smoothstep(60.,260.,d);w.y+=wv(w.xz,uT,g).y*k;vH=w.y;vW=w;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
    fragmentShader:NOISE+SKY+`uniform vec4 uShip[${ships.length}],uShD[${ships.length}];uniform vec3 uLp[4],uLc[4],uFogC;uniform float uFogK;varying vec3 vW;varying float vH;${WV}
    void main(){vec2 p=vW.xz;float z=distance(vW,cameraPosition);vec2 g;wv(p,uT,g);float dt=1./(1.+z*.018);vec2 e=vec2(.09,0.);vec2 q=p*1.35+vec2(uT*.55,uT*.35);float a=fb2(q),b=fb2(q+e.xy),c0=fb2(q+e.yx);vec2 q2=p*4.6-vec2(uT*.9,-uT*.5);float a2=n2(q2),b2=n2(q2+e.xy*2.),c2=n2(q2+e.yx*2.);g+=vec2(b-a,c0-a)*3.3*dt+vec2(b2-a2,c2-a2)*.55*dt;
@@ -170,5 +170,7 @@ W.siege=function(cv,o){ T=window.THREE; var acre=o.preset==='acre', S=new Stage(
     tb.forEach(function(q,i){ var per=5.2, f=(t/per+i*.27)%1, th=f<.10?f/.10:1, a=f<.10?-1.05+2.35*th*th:(f<.55?1.3:1.3-2.35*((f-.55)/.45)); q.a.rotation.x=-a+PI*0; var k=(f-.09)/.36, b=ball[i], A=[q.q[0],q.y+7.2,q.q[1]-1.5], E=tl[i]; b.visible=k>0&&k<1; if(b.visible){ b.position.set(A[0]+(E[0]-A[0])*k,A[1]+(E[1]-A[1])*k+9*4*k*(1-k)*.62,A[2]+(E[2]-A[2])*k); b.rotation.set(t*3,t*2,0); } var h=(f-.45)/.22; ring[i].material.uniforms.k.value=h>0&&h<1?h:0; ring[i].position.set(E[0],E[1],E[2]+.9); ring[i].visible=h>0&&h<1; ring[i].quaternion.copy(S.cam.quaternion); });
     var fl=.84+.16*Math.sin(t*8.3)*Math.sin(t*5.1+1); S.light(0,8.5,5.4,2.4,3.0*fl,1.1*fl,.28*fl); S.light(1,-8.4,5.4,0,2.6*fl,.92*fl,.22*fl); S.light(2,0,2.2,25,2.1,.88,.26); var e=0,bi=0; tb.forEach(function(q,i){ var f=(t/5.2+i*.27)%1,h=(f-.45)/.2; if(h>0&&h<1&&Math.exp(-h*7)>e){ e=Math.exp(-h*7); bi=i; } }); S.light(3,tl[bi][0],tl[bi][1]+.5,tl[bi][2]+2.2,7*e,3.2*e,1.0*e); S.draw(); };
   return S; };
+/* 다른 무대(epic-kit.js)가 하늘·바다·연기·후처리를 그대로 쓰게 내놓는 도구 */
+W.kit=function(){ T=window.THREE; W.uT=W.uT||{value:0}; return {Stage:Stage,ocean:ocean,smoke:smoke,fire:fire,embers:embers,streaks:streaks,bursts:bursts,beam:beam,quads:quads,bg:bg,add:add,path:path,NOISE:NOISE,SKY:SKY,BILL:BILL,uT:W.uT}; };
 window.USN_WARCINE=W;
 })();

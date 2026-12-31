@@ -17,7 +17,7 @@ var S={i:-1,w:-1,on:false,busy:false,tok:0,dead:{},cov:false,sig:'',slow:0,n:0,d
 var LITE=Math.min(screen.width||999,screen.height||999)<620||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 function load(u){ return load[u]||(load[u]=new Promise(function(ok,no){ var s=doc.createElement('script'); s.src=u; s.onload=ok; s.onerror=function(){ load[u]=null; no(new Error(u)); }; doc.head.appendChild(s); })); }
-function lib(){ return Promise.all([window.THREE?0:load(BASE+'../vendor/three-r170.iife.min.js'),window.USN_FORGE?0:load(BASE+'geo-forge.js?v=1.0')]).then(function(){ return window.USN_WARCINE?0:load(BASE+'war-cine.js?v=1.0'); }); }
+function lib(){ return Promise.all([window.THREE?0:load(BASE+'../vendor/three-r170.iife.min.js'),window.USN_FORGE?0:load(BASE+'geo-forge.js?v=1.0')]).then(function(){ return window.USN_WARCINE?0:load(BASE+'war-cine.js?v=1.1'); }); }
 function cover(b){ if(S.cov===b) return; S.cov=b; var g=window.EXPLORATION_GLOBE; if(window.USAN_STAGE) USAN_STAGE.cover=b; if(g&&g.sg&&g.sg.loop) g.sg.loop(!b); }
 function clear(){ S.tok++; S.busy=false; S.w=-1; S.sig=''; if(S.cov) cover(false); if(st){ try{ st.dispose(); }catch(e){} st=null; } if(lay){ lay.remove(); lay=null; } S.on=false; root.classList.remove('dfx-on'); }
 function fit(){ if(!st||!lay) return; var w=lay.clientWidth,h=lay.clientHeight; if(w<2||h<2) return; var k=w+'x'+h+'@'+S.dpr; if(S.fit!==k){ S.fit=k; st.size(w,h,S.dpr); S.sig=''; } }

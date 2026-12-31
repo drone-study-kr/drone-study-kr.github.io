@@ -7,7 +7,7 @@
 var doc=document, BASE=(doc.currentScript&&doc.currentScript.src||'').replace(/[^\/]*$/,'');
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); } function sm(x){ x=clamp(x,0,1); return x*x*(3-2*x); }
 function load(u){ return load[u]||(load[u]=new Promise(function(ok,no){ var s=doc.createElement('script'); s.src=u; s.onload=ok; s.onerror=function(){ load[u]=null; no(new Error(u)); }; doc.head.appendChild(s); })); }
-function lib(){ return Promise.all([window.THREE?0:load(BASE+'../vendor/three-r170.iife.min.js'),window.USN_FORGE?0:load(BASE+'geo-forge.js?v=1.0')]).then(function(){ return window.USN_WARCINE?0:load(BASE+'war-cine.js?v=1.0'); }); }
+function lib(){ return Promise.all([window.THREE?0:load(BASE+'../vendor/three-r170.iife.min.js'),window.USN_FORGE?0:load(BASE+'geo-forge.js?v=1.0')]).then(function(){ return window.USN_WARCINE?0:load(BASE+'war-cine.js?v=1.1'); }); }
 var LITE=Math.min(screen.width||999,screen.height||999)<620||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4, Q=/[?&]film=(full|off)/.exec(location.search); if(Q&&Q[1]==='full') LITE=false;
 /* L: [{a,b 시각, kind, preset, p:[시작,끝], clock:[시작,끝], cam:[[..],[..]] 또는 없음}] · isPlaying(): 재생 중인지 */
 window.USN_FILM=function(gl,L,H,isPlaying,redraw){ var FULL=Q&&Q[1]==='full', st=null, cv=null, at=-1, busy=-1, dead={}, tok=0, sig='', last=0, slow=0, n=0, h=Math.min(H,LITE?540:900), tx=null, pr=null, uA=null, cur=0, late=-1, warm=0, off=(Q&&Q[1]==='off')||(!Q&&matchMedia('(prefers-reduced-motion: reduce)').matches);
