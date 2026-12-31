@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v2.4 (2026-12-31) — 딥 네이비 + 머스터드 골드 */
+/* 우산노트 공용 셸 v2.5 (2026-12-31) — 딥 네이비 + 머스터드 골드 */
 :root{ --usn-navy:rgba(11,21,38,.86); --usn-line:rgba(201,164,84,.30); --usn-gold:#D2AC5C; --usn-gold2:#E6CC92; --usn-ink:#D9D3C4; --usn-dim:#98A0AE; --usn-r:0px; }
 #usnRoot{ position:fixed; left:0; top:0; width:100vw; height:100vh; height:100dvh; z-index:9500; pointer-events:none; font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; }
 html.ux-land #usnRoot{ width:100vh; height:100vw; left:100vw; transform-origin:0 0; transform:rotate(90deg); }
@@ -12,11 +12,7 @@ html.usn button.usn-wm{ pointer-events:auto; } html.usn button.usn-wm::before{ c
 html.usn button.usn-wm:focus-visible{ outline:2px solid var(--usn-gold); outline-offset:4px; border-radius:4px; }
 .usn-wm b{ font-weight:800; text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.35); }
 html.usn .usn-wm:has(small){ flex-wrap:wrap; justify-content:flex-end; max-width:220px; row-gap:3px; } .usn-wm small{ flex:0 0 100%; text-align:right; font-size:10px; font-weight:500; line-height:1.200; color:#D9D3C4; opacity:.8; text-shadow:0 1px 2px rgba(0,0,0,.8); }
-.usn-umb{ width:1.750em; height:2em; flex:0 0 auto; display:block; overflow:hidden; filter:drop-shadow(0 1px 1.500px rgba(0,0,0,.6)); }
-.usn-can,.usn-rod{ fill:none; stroke:#EDBE4F; stroke-width:3.200; stroke-linecap:round; stroke-linejoin:round; }
-.usn-rain text{ font:800 11px/1 ui-monospace,Menlo,Consolas,monospace; fill:#F6D377; text-anchor:middle; animation:usnRain 2.900s linear infinite; }
-@keyframes usnRain{ 0%{ transform:translateY(-1px); opacity:0 } 18%{ opacity:1 } 62%{ transform:translateY(8px); opacity:.95 } 74%,100%{ transform:translateY(12px); opacity:0 } }
-@media (prefers-reduced-motion:reduce){ .usn-rain text{ animation:none } .usn-rain text:nth-child(1){ transform:translateY(5px) } .usn-rain text:nth-child(2){ transform:translateY(3px) } .usn-rain text:nth-child(3){ transform:translateY(4px) } .usn-rain text:nth-child(4){ transform:translateY(7px) } .usn-rain text:nth-child(n+5){ display:none } }
+.usn-umb{ width:1.700em; height:1.700em; flex:0 0 auto; display:block; overflow:visible; fill:none; stroke:currentColor; stroke-width:2.600; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1.500px rgba(0,0,0,.75)); }
 
 /* 3. 캡슐 */
 .usn-cap{ position:absolute; z-index:3; right:calc(10px + env(safe-area-inset-right,0px)); top:8px; display:flex; align-items:center; gap:1px; box-sizing:border-box; height:42px; padding:3px 4px; border:1px solid var(--usn-line); border-radius:21px; background:var(--usn-navy); box-shadow:0 4px 16px rgba(0,0,0,.28); pointer-events:auto; opacity:1; transition:opacity .25s ease; }

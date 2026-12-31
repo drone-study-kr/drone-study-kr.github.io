@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script src="assets/shell/usn-head.js?v=1.1"></script><link rel="stylesheet" href="assets/shell/usn-shell.css?v=2.4"><link rel="stylesheet" href="assets/map-fix/era-panel.css?v=1"><script src="assets/usannote-audio-guard.js?v=1.1"></script><script src="assets/usannote-deeplink.js?v=1.0"></script>
+<meta charset="utf-8"><script src="assets/shell/usn-head.js?v=1.2"></script><link rel="stylesheet" href="assets/shell/usn-shell.css?v=2.5"><link rel="stylesheet" href="assets/map-fix/era-panel.css?v=1"><script src="assets/usannote-audio-guard.js?v=1.1"></script><script src="assets/usannote-deeplink.js?v=1.0"></script>
 <script id="us-boot-js">/* 첫 그림 전에 실행: 준비되기 전의 옛 화면을 가린다 */(function(){try{var s=location.search;if(/[?&]preview=60(?:&|$)/.test(s))return;document.documentElement.classList.add('us-boot');}catch(e){}})();</script>
 <style id="us-boot-css">
 /* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
@@ -51,11 +51,12 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <meta name="twitter:image" content="https://usannote.com/assets/og/history-map.jpg">
 <link rel="icon" type="image/svg+xml" href="icons/favicon-bv6.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-bv6.png">
+<link rel="manifest" href="/manifest.json">
 <title>한국사 지도 — 우산노트</title>
 <link rel="preload" as="fetch" crossorigin href="episodes/history/episode.json?v=127542ea">
 <script defer src="assets/usannote-hud.js?v=1.7"></script>
 <script defer src="assets/usannote-analytics.js?v=1.0"></script>
-<script defer src="assets/core-v3.js?v=3.1.0-9e8d4fe9" data-episode="episodes/history/episode.json?v=127542ea"></script>
+<script defer src="assets/core-v3.js?v=3.1.0-75ad19c9" data-episode="episodes/history/episode.json?v=127542ea"></script>
 <link rel="stylesheet" href="assets/atlas-std.css?v=5a7ba6f1">
 </head>
 <body>
@@ -77,7 +78,7 @@ if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
 <script src="assets/relics/relic-link.js?v=1.0.0" defer></script>
 <script src="assets/map-fix/era-panel.js?v=1" defer></script>
-<script src="assets/shell/usn-shell.js?v=2.4" defer></script>
+<script src="assets/shell/usn-shell.js?v=2.5" defer></script>
 <script src="assets/monuments/monuments.js?v=1.4.0" defer></script>
 </body>
 </html>

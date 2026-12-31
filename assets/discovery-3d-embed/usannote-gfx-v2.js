@@ -28,7 +28,10 @@ var ATLAS={
   rim:.55,                    /* 지구 가장자리 푸른 빛 */
   get coast(){return std()?[.93,.88,.74,.62]:[.80,.76,.64,.46];},    /* 해안선 1px (표시 sRGB + 알파). 표준 = 도해 아틀라스의 상아색 잉크 선 */
   fill:.70,                   /* 영토 면의 불투명도 배율 */
-  get edge(){return std()?.62:1.22;}   /* 영토 외곽선 굵기 배율. 표준 = 가늘고 또렷하게 */
+  get edge(){return std()?.62:1.22;},   /* 영토 외곽선 굵기 배율. 표준 = 가늘고 또렷하게 */
+  /* 차분한 도해(episode.json globe.atlas:"quiet"): 네온 외곽선 대신 1px 반투명 경계선, 얼룩 대신 고저 기복이 보이는 옅은 영토색
+     px 경계선 굵기(화면 px) · line 경계선 불투명도 · ivory 경계선에 섞는 상아색 · sat 영토 채도 · tone 밝기 · fill 면의 불투명도 배율 · relief 산맥 음영 · coast 해안선 불투명도 배율 · rock 가까이에서 보이는 암반 결 */
+  quiet:{px:1,line:.34,ivory:.45,sat:.48,tone:1.08,fill:.80,coast:.60,relief:1.15,rock:.35}
 };
 /* 영토 면: 편마다 다르던 밝기를 하나로 맞추고 반투명하게 깐다 */
 function terr(src){
@@ -47,6 +50,10 @@ std();
 /* 영토 외곽선: 같은 색상을 밝게, 거의 불투명하게 */
 function edge(l){ if(std()) return [l[0]*.94+.03,l[1]*.94+.03,l[2]*.94+.03,Math.min(1,l[3]*1.18)]; return [l[0]*.90+.10,l[1]*.90+.10,l[2]*.90+.10,Math.min(1,l[3]*1.10)]; }
 
+/* 차분한 도해: 영토 셰이더 끝에서 채도를 낮추고 암반 결을 얹는다. 경계선 색은 영토색에 상아색을 섞은 반투명 선 */
+function quiet(src){ var q=ATLAS.quiet, a='al*='+ATLAS.fill.toFixed(2)+';'; if(src.indexOf(a)<0){ if(window.console) console.warn('[atlas] quiet: territory shader text moved'); return src; }
+  return src.replace('mix(1.,clamp(rl.x,.36,1.95),.62)','mix(1.,clamp(rl.x,.30,2.2),'+q.relief.toFixed(2)+')').replace(a,a+'al*='+q.fill.toFixed(2)+';{float lq=dot(k,vec3(.30,.55,.15));k=mix(vec3(lq)*vec3(1.05,1.,.92),k,'+q.sat.toFixed(2)+')*'+q.tone.toFixed(2)+';float nr=smoothstep(.62,.10,length(uE)-1.);if(nr>.01){float g=fbm(P*950.)-.48,g2=vn(P*2900.)-.5;k*=1.+nr*'+q.rock.toFixed(2)+'*(g*.80+g2*.30)*(.40+1.9*clamp(abs(rl.x-1.),0.,.8));}}'); }
+function quietEdge(l){ var q=ATLAS.quiet, v=[.90,.86,.74]; return [0,1,2].map(function(i){ return l[i]*(1-q.ivory)+v[i]*q.ivory; }).concat(Math.min(1,l[3]*1.1)*q.line); }
 /* texture lookup that does not break at the antimeridian */
 var TG='vec4 tg(sampler2D s,vec2 u){vec2 a=dFdx(u),b=dFdy(u);a.x-=round(a.x);b.x-=round(b.x);return textureGrad(s,u,a,b);}\n';
 
@@ -331,5 +338,5 @@ function slow(S){return S.no60>performance.now();}
 function rate(S,preset){return S.flying&&!slow(S)&&preset.q>0?Math.max(60,preset.fps):preset.fps;}
 /* 9편 공통: 화면 배율은 1.5 까지만 쓴다. 이 파일 뒤에 만들어지는 모든 캔버스에 적용된다 */
 (function(){try{var d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio'),g=d&&d.get;if(g&&d.configurable)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return Math.min(1.5,g.call(window)||1);}});}catch(e){}})();
-window.USAN_GFX={version:'2.4',std:std,ATLAS:ATLAS,terr:terr,edge:edge,path:path,head:head,grow:grow,cut:cut,fly:fly,rate:rate,lane:lane,runs:runs,thin:thin,sameFact:sameFact,PRESETS:PRESETS,ORDER:['eco','normal','high','ultra'],REL:REL,shaders:shaders,ship:ship,curve:curve,soften:soften};
+window.USAN_GFX={version:'2.4',std:std,ATLAS:ATLAS,terr:terr,quiet:quiet,edge:edge,quietEdge:quietEdge,path:path,head:head,grow:grow,cut:cut,fly:fly,rate:rate,lane:lane,runs:runs,thin:thin,sameFact:sameFact,PRESETS:PRESETS,ORDER:['eco','normal','high','ultra'],REL:REL,shaders:shaders,ship:ship,curve:curve,soften:soften};
 })();
