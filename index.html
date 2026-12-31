@@ -2618,15 +2618,14 @@ html nav.gnav.subtabs > .subtab[aria-selected="true"]:hover{
 }
 html nav.gnav.subtabs > .subtab[aria-selected="true"]::after{
   content:""; position:absolute; left:50%; bottom:7px; transform:translateX(-50%);
-  width:20px; height:2.5px; border-radius:2px; background:#C8931E;
+  width:20px; height:2.5px; border-radius:2px; background:var(--user-accent,#C8931E); transition:background-color .25s ease;
 }
-/* '전체' 탭 밑줄만 사용자가 고른 테마 색(--user-accent)을 따른다. 나머지 6개 탭은 그대로
+/* 탭 밑줄은 모두 사용자가 고른 테마 색(--user-accent)을 따른다. 3D 명작관만 제 골드(#9A7B45)를 지킨다
    · 기본(딥 네이비·아이보리·다크) = 골드 #C8931E · 핑크·오렌지 = 그 테마의 --accent · 커스텀 색 = --ua-ac-tab(메뉴 바탕과 3:1 자동 보정) */
 html{ --user-accent:#C8931E; }
 html:is([data-theme="pink"],[data-theme="orange"]){ --user-accent:var(--accent); }
 html[data-ua-accent="1"][data-ua-accent]{ --user-accent:var(--ua-ac-tab,#C8931E); }
-html nav.gnav.subtabs > .subtab[data-sub="all"][aria-selected="true"]::after{ background-color:var(--user-accent); transition:background-color .25s ease; }
-@media (prefers-reduced-motion:reduce){ html nav.gnav.subtabs > .subtab[data-sub="all"][aria-selected="true"]::after{ transition:none; } }
+@media (prefers-reduced-motion:reduce){ html nav.gnav.subtabs > .subtab[aria-selected="true"]::after{ transition:none; } }
 html nav.gnav.subtabs > .subtab:focus-visible{ outline:2px solid #0E1E36; outline-offset:-3px; }
 html nav.gnav.subtabs > .subtab[hidden]{ display:none !important; }
 html:not([data-lang="ko"]) nav.gnav.subtabs > .subtab{ letter-spacing:-.03em; }
@@ -6167,7 +6166,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     root.style.setProperty('--ua-ac-fhbg', _cRgba(ftrLine, .18));
     root.style.setProperty('--ua-ac-hair', _cRgba(hair, .24));
     root.style.setProperty('--ua-ac-gldline', _cRgba(ftrLine, .68));
-    /* 8) '전체' 탭 밑줄: 고른 색 그대로, 메뉴 바탕(샌드 · 다크는 네이비)과 3:1 이 안 되면 그만큼만 보정 */
+    /* 8) 메뉴 탭 밑줄: 고른 색 그대로, 메뉴 바탕(샌드 · 다크는 네이비)과 3:1 이 안 되면 그만큼만 보정 */
     var tabDark = th === 'dark';
     root.style.setProperty('--ua-ac-tab', _cRgb2Hex(_cEnsure(rgb, [tabDark ? [15,28,44] : [236,230,216]], 3, tabDark ? white : [0,0,0])));
     root.setAttribute('data-ua-accent', '1');
