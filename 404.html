@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32-bv6.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon-bv6.png">
 <link rel="manifest" href="/manifest.json">
-<!-- 어느 깊이의 주소에서도 열리므로 모든 주소를 / 로 시작한다. 띠 색은 assets/theme-map.json 의 분류 색과 같다 -->
+<!-- 어느 깊이의 주소에서도 열리므로 모든 주소를 / 로 시작한다. 띠 색은 assets/theme-map.json 의 색과 같다(scripts/usan_qa.py C01 이 확인) -->
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:#0E1B2B}
@@ -75,11 +75,11 @@ li a.all{color:#F2C95E}
     'zh-CN':['找不到此页面','网址已变更，或页面不存在。请用作品名称搜索，或从下方挑选。','搜索作品','回首页','找到的作品','没有符合的作品，请换个词再试。','您要找的是这部作品吗？','查看全部']
   };
   var K=['ko','en','ja','zh-TW','zh-CN'];
-  /* 분류: [색, 홈 주소, 이름 5개, [작품 주소, 이름 5개] …]. 명작관은 앞의 네 편만 보이고 나머지는 찾기에 나온다 */
+  /* 분류: [색, 홈 주소, 이름 5개, [작품 주소, 이름 5개, (분류와 다를 때만) 작품 색] …]. 명작관은 앞의 네 편만 보이고 나머지는 찾기에 나온다 */
   var C=[
     ['#56779B','/#history/world',['세계사','World','世界史','世界史','世界史'],[
       ['/exploration-map.html','대항해시대','Age of Exploration','大航海時代','大航海時代','大航海时代'],
-      ['/roman-empire-map.html','로마 제국','Roman Empire','ローマ帝国','羅馬帝國','罗马帝国'],
+      ['/roman-empire-map.html','로마 제국','Roman Empire','ローマ帝国','羅馬帝國','罗马帝国','#A3625A'],
       ['/world-civ-map.html','세계 4대 문명','Four Great Civilizations','世界四大文明','世界四大文明','世界四大文明'],
       ['/history-map.html','한국사','Korean History','韓国史','韓國史','韩国史']]],
     ['#A3625A','/#history/wars',['전쟁사','Wars','戦争史','戰爭史','战争史'],[
@@ -88,28 +88,28 @@ li a.all{color:#F2C95E}
       ['/ww2-map.html','2차 세계대전','World War II','第二次世界大戦','第二次世界大戰','第二次世界大战']]],
     ['#84709A','/#history/religion',['종교·문명','Religion','宗教・文明','宗教・文明','宗教・文明'],[
       ['/bible-map.html','성경의 역사','History of the Bible','聖書の歴史','聖經的歷史','圣经的历史']]],
-    ['#5C8468','/#history/economy',['경제사','Economy','経済史','經濟史','经济史'],[
+    ['#A67C1A','/#history/economy',['경제사','Economy','経済史','經濟史','经济史'],[
       ['/money-power-map.html','돈의 권력 이동사','Money & Power','お金の権力','金錢與權力','金钱与权力']]],
-    ['#46858C','/#history/science',['과학·우주','Science & Space','科学・宇宙','科學・宇宙','科学・宇宙'],[
+    ['#84709A','/#history/science',['과학·우주','Science & Space','科学・宇宙','科學・宇宙','科学・宇宙'],[
       ['/specials/stardust-3d.html','별의 먼지','Stardust','星の塵','星塵','星尘']]],
     ['#A67C1A','/#history/museum',['3D 명작관','3D Museum','3Dミュージアム','3D 博物館','3D 博物馆'],[
-      ['/museum/100-inventions-3d.html','인류 100대 발명품','100 Inventions of Humankind','人類の100大発明','人類百大發明','人类百大发明'],
-      ['/museum/cosmic-zoom.html','원자에서 우주까지','From an Atom to the Universe','原子から宇宙まで','從原子到宇宙','从原子到宇宙'],
+      ['/museum/100-inventions-3d.html','인류 100대 발명품','100 Inventions of Humankind','人類の100大発明','人類百大發明','人类百大发明','#46858C'],
+      ['/museum/cosmic-zoom.html','원자에서 우주까지','From an Atom to the Universe','原子から宇宙まで','從原子到宇宙','从原子到宇宙','#84709A'],
       ['/museum/world-architecture-3d.html','세계 10대 건축물','Ten Great Buildings, Cut Open','世界の名建築10','世界十大建築','世界十大建筑'],
       ['/specials/','3D 스페셜','3D Specials','3Dスペシャル','3D 特輯','3D 特辑'],
-      ['/museum/impact-to-humans-3d.html','충돌에서 인류까지','From Impact to Humankind','衝突から人類へ','從撞擊到人類','从撞击到人类'],
-      ['/museum/naval-battles-12-3d.html','세계 12대 해전','Twelve Great Sea Battles','世界12大海戦','世界十二大海戰','世界十二大海战'],
+      ['/museum/impact-to-humans-3d.html','충돌에서 인류까지','From Impact to Humankind','衝突から人類へ','從撞擊到人類','从撞击到人类','#5C8468'],
+      ['/museum/naval-battles-12-3d.html','세계 12대 해전','Twelve Great Sea Battles','世界12大海戦','世界十二大海戰','世界十二大海战','#A3625A'],
       ['/museum/silkroad-trade-3d.html','실크로드 3D 교역','Silk Road Trade in 3D','シルクロード3D交易','絲路 3D 貿易','丝路 3D 贸易'],
-      ['/museum/earth-time-machine-3d.html','지구 타임머신','Earth Time Machine','地球タイムマシン','地球時光機','地球时光机'],
+      ['/museum/earth-time-machine-3d.html','지구 타임머신','Earth Time Machine','地球タイムマシン','地球時光機','地球时光机','#5C8468'],
       ['/museum/human-migration-3d.html','인류 대이동 70,000년','70,000 Years of Human Migration','人類の大移動 70,000年','人類大遷徙 70,000年','人类大迁徙 70,000年'],
-      ['/museum/first-ocean-crossings-3d.html','인류 최초의 대양 횡단','The First Ocean Crossings','人類初の大洋横断','人類最初的跨洋航行','人类最初的跨洋航行'],
-      ['/museum/earth-at-night-3d.html','전기가 세상을 바꾼 밤','The Night Electricity Changed','電気が世界を変えた夜','電力改變世界的夜晚','电力改变世界的夜晚'],
-      ['/museum/mass-extinctions-3d.html','5대 대멸종 타임머신','Time Machine: Five Mass Extinctions','五大絶滅タイムマシン','五次大滅絕時光機','五次大灭绝时光机'],
+      ['/museum/first-ocean-crossings-3d.html','인류 최초의 대양 횡단','The First Ocean Crossings','人類初の大洋横断','人類最初的跨洋航行','人类最初的跨洋航行','#46858C'],
+      ['/museum/earth-at-night-3d.html','전기가 세상을 바꾼 밤','The Night Electricity Changed','電気が世界を変えた夜','電力改變世界的夜晚','电力改变世界的夜晚','#5C8468'],
+      ['/museum/mass-extinctions-3d.html','5대 대멸종 타임머신','Time Machine: Five Mass Extinctions','五大絶滅タイムマシン','五次大滅絕時光機','五次大灭绝时光机','#5C8468'],
       ['/museum/lost-cities-10-3d.html','사라진 고대 도시 10선','Ten Lost Cities','消えた古代都市10選','十座消失的古城','十座消失的古城'],
-      ['/specials/chibi-battle-3d.html','적벽대전','Red Cliffs','赤壁の戦い','赤壁之戰','赤壁之战'],
+      ['/specials/chibi-battle-3d.html','적벽대전','Red Cliffs','赤壁の戦い','赤壁之戰','赤壁之战','#A3625A'],
       ['/specials/divine-comedy-3d.html','단테 신곡','The Divine Comedy','神曲','神曲','神曲'],
       ['/specials/journey-to-the-west-3d.html','서유기','Journey to the West','西遊記','西遊記','西游记'],
-      ['/specials/20000-leagues-3d.html','해저 2만 리','Twenty Thousand Leagues Under the Sea','海底二万里','海底兩萬里','海底两万里']]]
+      ['/specials/20000-leagues-3d.html','해저 2만 리','Twenty Thousand Leagues Under the Sea','海底二万里','海底兩萬里','海底两万里','#46858C']]]
   ];
   var L=null,q0=(/[?&]lang=([\w-]+)/.exec(location.search)||[])[1];
   try{ L=localStorage.getItem('usan_lang'); }catch(e){}
@@ -127,7 +127,7 @@ li a.all{color:#F2C95E}
     if(c[3].length>4){ var m=item([c[1],t[7]+' →',t[7]+' →',t[7]+' →',t[7]+' →',t[7]+' →'],c[0]); m.firstChild.className='all'; u.appendChild(m); }
     s.appendChild(u); grid.appendChild(s);
   });
-  function show(list,title){ var u=$('res'); u.textContent=''; list.forEach(function(x){ u.appendChild(item(x[0],x[1][0])); }); $('fh').textContent=title; $('found').hidden=false; }
+  function show(list,title){ var u=$('res'); u.textContent=''; list.forEach(function(x){ u.appendChild(item(x[0],x[0][6]||x[1][0])); }); $('fh').textContent=title; $('found').hidden=false; }
   /* 잘못 적힌 주소와 낱말이 겹치는 작품을 먼저 권한다: /roman-map → 로마 제국 */
   var tok=function(s){ return s.toLowerCase().split(/[^a-z0-9]+/).filter(function(x){ return x.length>1&&!/^(3d|map|html?|museum|specials|index|the|to|en|ko|ja|zh|tw|cn|php)$/.test(x); }); };
   var path=''; try{ path=decodeURIComponent(location.pathname); }catch(e){ path=location.pathname; }
@@ -137,7 +137,7 @@ li a.all{color:#F2C95E}
   var norm=function(s){ return s.toLowerCase().replace(/[\s·・,.:]/g,''); };
   function find(){
     var v=norm($('q').value); if(!v){ idle(); return; }
-    var hit=all.filter(function(x){ return x[0].slice(1).concat(x[1][2]).some(function(s){ return norm(s).indexOf(v)>=0; }); });
+    var hit=all.filter(function(x){ return x[0].slice(1,6).concat(x[1][2]).some(function(s){ return norm(s).indexOf(v)>=0; }); });
     show(hit,t[4]+' '+hit.length); $('none').hidden=!!hit.length; grid.hidden=!!hit.length;
   }
   $('q').addEventListener('input',find);

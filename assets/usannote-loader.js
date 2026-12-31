@@ -233,7 +233,7 @@
       sp.usl = stage(sp, h);
     };
     window.UsannoteRain();
-    fetch(new URL('theme-map.json?v=5', BASE).href).then(function (r) { return r.json(); }).then(function (map) {
+    fetch(new URL('theme-map.json?v=6', BASE).href).then(function (r) { return r.json(); }).then(function (map) {
       learn(map);
       var css = ':root{--card-accent:' + map.fallback + Object.keys(THEMES).map(function (k) { return ';--cat-' + k.replace(/_/g, '-') + ':' + THEMES[k]; }).join('') + '}', t, st = doc.createElement('style');
       for (t in TOPIC) css += '[data-topic="' + t + '"],[data-topic="' + TOPIC[t] + '"]{--card-accent:' + THEMES[TOPIC[t]] + '}';
@@ -294,7 +294,7 @@
   function findTheme() {
     /* 첫 그림부터 제 색이어야 한다. 무거운 편은 본문 스크립트가 몇 초씩 스레드를 잡아 비동기 응답이 그 뒤로 밀리므로(건축물 5초),
        2KB 인 이 파일만 바로 읽는다. 홈을 거쳐 오면 이미 브라우저 캐시에 있다 */
-    try { var x = new XMLHttpRequest(); x.open('GET', new URL('theme-map.json?v=5', BASE).href, false); x.send(); if (x.status === 200) learn(JSON.parse(x.responseText)); } catch (e) {}
+    try { var x = new XMLHttpRequest(); x.open('GET', new URL('theme-map.json?v=6', BASE).href, false); x.send(); if (x.status === 200) learn(JSON.parse(x.responseText)); } catch (e) {}
     if (fromMeta()) return;
     /* 이 스크립트보다 뒤에 적힌 meta 도 우선한다 */
     doc.addEventListener('DOMContentLoaded', fromMeta);

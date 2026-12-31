@@ -115,6 +115,7 @@
 | 첫 글자 | 분야 | 번호 | 검사 명령 |
 |---|---|---|---|
 | H | 홈과 로딩 화면 | 01~08 | `python3 scripts/usan_qa.py --local --spec` |
+| C | 작품 색과 인트로·아웃트로 색 | 01 | `python3 scripts/usan_qa.py --local --spec` |
 | M | 지도 위의 배, 병사, 유적 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>` |
 | S | 화면 조작과 배치 | 01~11 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. S09·S10과 대표 작품의 S11은 `--spec`에도 들어 있다 |
 | T | 숫자 표기와 5개국어 | 01~02 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict` |
@@ -132,6 +133,7 @@
 | H06 | 홈 목록 카드에 공유 버튼 0건. 공유는 작품 안에서만 한다 |
 | H07 | 멍 때리기 시계 단추 4개(바늘+숫자, 바늘만, 숫자만, 숨김)는 `360×780`에서 스크롤 없이 잘림 0px, 5개국어 |
 | H08 | 로딩 화면과 홈 첫 화면은 승인한 확정본(`assets/usannote-loader.js` v3.0) 그대로 쓴다: 꼬리를 끌며 떨어지는 0·1 비, 펴지며 숫자를 털어 내는 굵은 흰 우산, 긴 침이 딱딱 움직이다 완료 때 12시에 맞는 금색 시계(`#F2C95E`), 0.25초 페이드. '확정 모양' 구간은 사람이 승인해야 바꾼다. 원본은 `_backup/loader-v3-approved/` |
+| C01 | 🔴 작품마다 색은 하나다. `assets/theme-map.json` 한 곳에서 정하고, 홈 카드·탭, 로딩 화면, 404, 인트로·아웃트로 영상(`usannote_` 파일 이름의 navy·burgundy·purple·teal·green·gold)이 모두 그 색을 쓴다. navy `#56779B` 메인·세계사 / burgundy `#A3625A` 전쟁사·제국 / purple `#84709A` 종교·문명·우주·천문 / teal `#46858C` 과학·기술·해양 / green `#5C8468` 자연·생명·지구 / gold `#A67C1A` 경제사·3D 명작관·특별편. 홈 탭: 세계사 navy, 전쟁사 burgundy, 종교·문명과 과학·우주 purple, 경제사와 3D 명작관 gold. 홈 우산 안쪽은 탭 색 60%, 전체 탭은 딥 네이비. 작품을 더하거나 색을 바꾸면 `theme-map.json`과 `usan_qa.py`의 `CLIP`을 함께 고치고 `theme-map.json`의 `?v=`를 올린다. 어긋나면 푸시하지 않는다 |
 | M01 | 지도와 3D 영상 지도: 육지 위의 배 0척. 나일강처럼 강을 다니는 배와 실제로 배를 육지로 옮긴 사건은 예외 |
 | M02 | 지도와 3D 영상 지도: 바다 위의 병사 0명 |
 | M03 | 유적은 실제 위치에 작게: `390×844`에서 건물 60px, 배 84px 안에 서고 크기는 84px 이하 |
