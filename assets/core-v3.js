@@ -7379,7 +7379,7 @@ ready(function(){
       prev:'이전 장면', next:'다음 장면', close:'닫기', closeAria:'전체 화면 닫기',
       listenIdle:'듣기', listenPlaying:'정지', listenDone:'다시 듣기', listenErr:'음성 준비 중', allIdle:'전체', allPlaying:'전체 정지', replayAria:'현재 장면 음성 처음부터 다시 듣기',
       zoomIn:'지도 확대', zoomOut:'지도 축소', zoomReset:'확대 원래대로',
-      glossSub:'이 장면의 핵심 용어', myVocab:'내 단어장', addVocab:'내 단어장에 추가', removeVocab:'내 단어장에서 빼기', emptySaved:'☆를 눌러 저장한 단어가 여기에 모여요', allSaved:'이 장면의 용어를 모두 저장했어요',
+      glossSub:'이 장면의 핵심 용어', myVocab:'내 단어장', openBook:'단어장 열기', addVocab:'내 단어장에 추가', removeVocab:'내 단어장에서 빼기', emptySaved:'☆를 눌러 저장한 단어가 여기에 모여요', allSaved:'이 장면의 용어를 모두 저장했어요',
       savedToast:'내 단어장에 저장했어요', removedToast:'내 단어장에서 뺐어요',
       opTitle:'불투명도', opTl:'연표 농도', opVoc:'단어집 농도', opAria:'연표·단어집 불투명도 조절',
       langTitle:'화면 언어', langAria:'언어 선택', transNote:'장면 본문과 지도 라벨 번역은 다음 단계예요.', langToast:'언어',
@@ -7393,7 +7393,7 @@ ready(function(){
       prev:'Previous scene', next:'Next scene', close:'Close', closeAria:'Exit fullscreen',
       listenIdle:'Listen', listenPlaying:'Stop', listenDone:'Replay', listenErr:'Audio soon', allIdle:'All', allPlaying:'Stop all', replayAria:'Replay this scene audio',
       zoomIn:'Zoom in', zoomOut:'Zoom out', zoomReset:'Reset zoom',
-      glossSub:'Key terms in this scene', myVocab:'My Vocabulary', addVocab:'Add to My Vocabulary', removeVocab:'Remove from My Vocabulary', emptySaved:'Tap ☆ to save words here', allSaved:'All terms in this scene are saved',
+      glossSub:'Key terms in this scene', myVocab:'My Vocabulary', openBook:'Open wordbook', addVocab:'Add to My Vocabulary', removeVocab:'Remove from My Vocabulary', emptySaved:'Tap ☆ to save words here', allSaved:'All terms in this scene are saved',
       savedToast:'Saved to My Vocabulary', removedToast:'Removed from My Vocabulary',
       opTitle:'Opacity', opTl:'Timeline opacity', opVoc:'Glossary opacity', opAria:'Adjust timeline and glossary opacity',
       langTitle:'Language', langAria:'Select language', transNote:'Scene text and map labels are Korean for now — translation coming next.', langToast:'Language',
@@ -7407,7 +7407,7 @@ ready(function(){
       prev:'前の場面', next:'次の場面', close:'閉じる', closeAria:'全画面を閉じる',
       listenIdle:'聴く', listenPlaying:'停止', listenDone:'もう一度聴く', listenErr:'音声準備中', allIdle:'全体', allPlaying:'全体停止', replayAria:'この場面の音声を最初から再生',
       zoomIn:'拡大', zoomOut:'縮小', zoomReset:'拡大リセット',
-      glossSub:'この場面の重要用語', myVocab:'マイ単語帳', addVocab:'マイ単語帳に追加', removeVocab:'マイ単語帳から削除', emptySaved:'☆を押して保存した単語がここに集まります', allSaved:'この場面の用語はすべて保存済みです',
+      glossSub:'この場面の重要用語', myVocab:'マイ単語帳', openBook:'単語帳を開く', addVocab:'マイ単語帳に追加', removeVocab:'マイ単語帳から削除', emptySaved:'☆を押して保存した単語がここに集まります', allSaved:'この場面の用語はすべて保存済みです',
       savedToast:'マイ単語帳に保存しました', removedToast:'マイ単語帳から削除しました',
       opTitle:'不透明度', opTl:'年表の濃度', opVoc:'用語集の濃度', opAria:'年表・用語集の不透明度',
       langTitle:'画面の言語', langAria:'言語を選択', transNote:'場面本文と地図ラベルの翻訳は次の段階です。', langToast:'言語',
@@ -7421,7 +7421,7 @@ ready(function(){
       prev:'上一場景', next:'下一場景', close:'關閉', closeAria:'關閉全螢幕',
       listenIdle:'聆聽', listenPlaying:'停止', listenDone:'再聽一次', listenErr:'語音準備中', allIdle:'全部', allPlaying:'全部停止', replayAria:'重播本場景語音',
       zoomIn:'放大', zoomOut:'縮小', zoomReset:'重設縮放',
-      glossSub:'本場景核心詞彙', myVocab:'我的詞彙本', addVocab:'加入我的詞彙本', removeVocab:'從詞彙本移除', emptySaved:'按 ☆ 儲存的詞彙會集中在這裡', allSaved:'本場景詞彙已全部儲存',
+      glossSub:'本場景核心詞彙', myVocab:'我的詞彙本', openBook:'開啟單字本', addVocab:'加入我的詞彙本', removeVocab:'從詞彙本移除', emptySaved:'按 ☆ 儲存的詞彙會集中在這裡', allSaved:'本場景詞彙已全部儲存',
       savedToast:'已存入我的詞彙本', removedToast:'已從詞彙本移除',
       opTitle:'不透明度', opTl:'時間軸濃度', opVoc:'詞彙表濃度', opAria:'調整時間軸與詞彙表不透明度',
       langTitle:'畫面語言', langAria:'選擇語言', transNote:'場景內文與地圖標籤翻譯為下一階段。', langToast:'語言',
@@ -7435,7 +7435,7 @@ ready(function(){
       prev:'上一场景', next:'下一场景', close:'关闭', closeAria:'关闭全屏',
       listenIdle:'听', listenPlaying:'停止', listenDone:'再听一遍', listenErr:'语音准备中', allIdle:'全部', allPlaying:'全部停止', replayAria:'重播本场景语音',
       zoomIn:'放大', zoomOut:'缩小', zoomReset:'重置缩放',
-      glossSub:'本场景核心词汇', myVocab:'我的词汇本', addVocab:'加入我的词汇本', removeVocab:'从词汇本移除', emptySaved:'按 ☆ 收藏的词汇会集中在这里', allSaved:'本场景词汇已全部收藏',
+      glossSub:'本场景核心词汇', myVocab:'我的词汇本', openBook:'打开单词本', addVocab:'加入我的词汇本', removeVocab:'从词汇本移除', emptySaved:'按 ☆ 收藏的词汇会集中在这里', allSaved:'本场景词汇已全部收藏',
       savedToast:'已存入我的词汇本', removedToast:'已从词汇本移除',
       opTitle:'不透明度', opTl:'时间轴浓度', opVoc:'词汇表浓度', opAria:'调整时间轴与词汇表不透明度',
       langTitle:'界面语言', langAria:'选择语言', transNote:'场景正文与地图标签翻译为下一阶段。', langToast:'语言',
@@ -9007,10 +9007,18 @@ ready(function(){
     try {
       var a = JSON.parse(localStorage.getItem(LS_VOC) || '[]');
       if (!Array.isArray(a)) return [];
-      return a.filter(function(x){ return x && typeof x.t === 'string'; }).map(function(x){ return { t: x.t, d: x.d || '', s: x.s || 0, c: x.c ? 1 : 0, ctx: (typeof x.ctx === 'string' ? x.ctx : ''), w: x.w ? 1 : 0, f: (x.f !== undefined ? (x.f ? 1 : 0) : (x.d ? 0 : 1)) }; });
+      return a.filter(function(x){ return x && typeof x.t === 'string'; }).map(function(x){ var o = { t: x.t, d: x.d || '', s: x.s || 0, c: x.c ? 1 : 0, ctx: (typeof x.ctx === 'string' ? x.ctx : ''), w: x.w ? 1 : 0, f: (x.f !== undefined ? (x.f ? 1 : 0) : (x.d ? 0 : 1)) };
+        ['sourceUrl', 'year', 'scene', 'itemId', 'lang'].forEach(function(k){ if (x[k] !== undefined) o[k] = x[k]; }); return o; });
     } catch (e) { return []; }
   }
-  function saveVocab(a){ try { localStorage.setItem(LS_VOC, JSON.stringify(a)); } catch (e) {} }
+  function saveVocab(a){ try { localStorage.setItem(LS_VOC, JSON.stringify(a)); } catch (e) {} try { window.dispatchEvent(new CustomEvent('usannote:vocab', { detail: 'map' })); } catch (e) {} }
+  /* 담은 자리: 단어장(assets/usannote-wordbook.js)의 [바로 가기]가 이 장면을 연다 */
+  function vocAt(item){
+    var i = ROME.cur(), c = window.USN_LINK ? USN_LINK.current() : { year: null }, l = String(lang || 'ko').toLowerCase(), y = c.year == null ? '' : String(c.year);
+    item.year = y; item.scene = i + 1; item.itemId = item.t; item.lang = l;
+    item.sourceUrl = 'https://usannote.com/' + (location.pathname.split('/').pop() || '').replace(/(\.html)?$/, '.html') + '?' + (y ? 'year=' + y + '&' : '') + 'scene=' + (i + 1) + '&lang=' + l;
+    return item;
+  }
   var vocQuery = '', editingTerm = null, selText = '';
   function glossFor(sn){
     var cap = effCapLang();
@@ -9046,7 +9054,7 @@ ready(function(){
     var sc = terms.filter(function(it){ return !savedMap[it[0]] && hit(it[0], it[1]); });
     var h = '';
     var vc = document.getElementById('vocCount'); if (vc) vc.textContent = '· ' + (saved.length + terms.filter(function(x){ return !savedMap[x[0]]; }).length);
-    h += '<div class="voc-sub"><em>★</em><span>' + esc(t.myVocab) + ' (' + saved.length + ')</span></div>';
+    h += '<div class="voc-sub"><em>★</em><span>' + esc(t.myVocab) + ' (' + saved.length + ')</span>' + (window.USANNOTE_WORDBOOK ? '<button type="button" class="voc-book">' + esc(t.openBook) + '</button>' : '') + '</div>';
     if (!saved.length) h += '<div class="voc-empty">' + esc(t.emptySaved) + '</div>';
     else if (!sv.length) h += '<div class="voc-empty">' + esc(t.noResult) + '</div>';
     sv.forEach(function(w){
@@ -9077,7 +9085,7 @@ ready(function(){
     else {
       var def = lookupDef(term);
       var orig = (term === selText && gvSelRaw && gvSelRaw !== term) ? gvSelRaw : '';
-      var item = { t: term, d: def || '', s: 0, c: def ? 0 : 1, ctx: gvCtxFor(term, orig), w: 0, f: 0 };
+      var item = { t: term, d: def || '', s: 0, c: def ? 0 : 1, ctx: gvCtxFor(term, orig), w: 0, f: 0 }; vocAt(item);
       if (!def){
         if (gvSelWiki && gvSelTerm === term){ item.d = gvSelWiki; item.w = 1; item.c = 0; }
         else item.f = 0;   /* 위키 요약 자동 조회 (빈칸 방지) */
@@ -9088,7 +9096,10 @@ ready(function(){
     }
     return added;
   }
+  window.addEventListener('usannote:vocab', function(e){ if (e.detail === 'book') renderVocab(); });
+  window.addEventListener('load', function(){ if (window.USANNOTE_WORDBOOK) renderVocab(); });
   vocBody.addEventListener('click', function(e){
+    if (e.target && e.target.closest && e.target.closest('.voc-book')){ e.stopPropagation(); if (window.USANNOTE_WORDBOOK) USANNOTE_WORDBOOK.open(); return; }
     var ed = e.target && e.target.closest ? e.target.closest('.voc-edit') : null;
     if (ed){
       e.stopPropagation();
@@ -9129,7 +9140,7 @@ ready(function(){
     var idx = -1; saved.forEach(function(w, k){ if (w.t === target) idx = k; });
     if (!def){ def = lookupDef(term); }
     if (idx >= 0){ saved[idx].t = term; saved[idx].d = def || saved[idx].d || ''; saved[idx].c = 1; saved[idx].f = saved[idx].d ? 0 : 1; saved[idx].w = 0; }
-    else { saved.unshift({ t: term, d: def || '', s: 0, c: 1, ctx: gvCtxFor(term, ''), w: 0, f: 0 }); }
+    else { saved.unshift(vocAt({ t: term, d: def || '', s: 0, c: 1, ctx: gvCtxFor(term, ''), w: 0, f: 0 })); }
     saveVocab(saved);
     if (!def && idx < 0) gvWikiFill(term);
     closeVocForm();

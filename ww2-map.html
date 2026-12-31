@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script src="assets/shell/usn-head.js?v=1.1"></script><link rel="stylesheet" href="assets/shell/usn-shell.css?v=1.3">
+<meta charset="utf-8"><script src="assets/shell/usn-head.js?v=1.1"></script><link rel="stylesheet" href="assets/shell/usn-shell.css?v=1.3"><link rel="stylesheet" href="assets/usannote-wordbook.css?v=4">
 <link rel="stylesheet" href="assets/map-fix/era-panel.css?v=1"><script src="assets/usannote-audio-guard.js?v=1.1"></script><script src="assets/usannote-deeplink.js?v=1.0"></script>
 <script id="us-boot-js">/* 첫 그림 전에 실행: 준비되기 전의 옛 화면을 가린다 */(function(){try{var s=location.search;if(/[?&]preview=60(?:&|$)/.test(s))return;document.documentElement.classList.add('us-boot');}catch(e){}})();</script>
 <style id="us-boot-css">
@@ -58,7 +58,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <script defer src="assets/usannote-hud.js?v=1.4"></script>
 <script defer src="assets/usannote-analytics.js?v=1.0"></script>
 <script defer src="assets/cine/war-art.js?v=1.1"></script>
-<script defer src="assets/core-v3.js?v=3.1.0-9654adc6" data-episode="episodes/ww2/episode.json?v=07e8040e"></script>
+<script defer src="assets/core-v3.js?v=3.1.0-wb4" data-episode="episodes/ww2/episode.json?v=07e8040e"></script>
 <script defer src="assets/cine/war-cine-map.js?v=1.0"></script>
 <link rel="stylesheet" href="assets/atlas-std.css?v=5a7ba6f1">
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
@@ -80,6 +80,7 @@ if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
 })();</script>
 <noscript><style>html.us-boot body>:not(#usBoot){opacity:1!important}#usBoot{display:none!important}</style><main><h1>2차 세계대전 지도</h1><p>1939년 폴란드 침공에서 1945년 종전까지 — 2차 세계대전 10장면 인터랙티브 지도와 음성 도슨트</p><h2>폴란드 침공과 제2차 세계대전의 개전 (1939.09)</h2><p>독일 전함 슐레스비히-홀슈타인이 단치히의 베스테르플라테에 포문을 열며 제2차 세계대전이 시작됐다. 독일과 소련은 8월 23일 비밀 의정서대로 폴란드를 동서로 나눠 가졌고, 서쪽 전선은 움직이지 않았다.</p><h2>프랑스 함락과 됭케르크 철수 (1940.05)</h2><p>됭케르크(통용 표기: 덩케르크)는 프랑스 북부의 항구 도시다. 독일 기갑부대가 아르덴 숲을 뚫고 영국해협에 닿자 연합군은 바다로 후퇴했고, 프랑스는 6월 22일 휴전 협정으로 북부 점령지와 남부 자유지대로 갈렸다.</p><h2>영국 본토 항공전 — 하늘에서 막아낸 침공 (1940.07)</h2><p>프랑스를 접수한 독일은 영국 침공(바다사자 작전)을 앞세워 공군으로 남부 기지와 런던을 공격했다. 영국 공군(RAF)은 레이더와 스핏파이어·허리케인으로 막아냈고, 히틀러는 침공을 무기한 미뤘다.</p><h2>바르바로사 작전 — 독소전쟁의 시작 (1941.06)</h2><p>독일은 독·소 불가침 조약을 맺은 지 2년도 안 되어 소련을 침공했다. 소련은 이날부터 연합국 진영에 합류해, 전쟁은 유럽 전역을 아우르는 대규모 지상전으로 번졌다.</p><h2>진주만 공습과 태평양 전쟁 (1941.12)</h2><p>일본 항공기 353대가 하와이 진주만을 기습해 미 태평양함대에 큰 피해를 입혔다. 다음 날 미국은 일본에 선전포고했고, 일본군은 같은 날 아시아 현지 시각으로 말레이·필리핀·홍콩으로 밀고 들어갔다.</p><h2>미드웨이 해전 — 태평양의 전세가 뒤집히다 (1942.06)</h2><p>일본은 태평양 한가운데 미드웨이 환초로 기동부대를 보냈지만, 미국은 암호를 풀고 기다렸다. 단 몇 분의 급강하 폭격으로 일본 항모 3척이 불타며 태평양 전세가 뒤집혔다.</p><h2>스탈린그라드 전투 — 동부전선의 흐름이 뒤집히다 (1942.07)</h2><p>독일 6군이 볼가강의 스탈린그라드에 닿았지만, 소련군은 약한 측면을 뚫고 6군을 통째로 포위했다. 1943년 1월 31일 파울루스 원수가 항복하고, 2월 2일 남은 부대까지 항복하며 동부전선의 흐름이 뒤집혔다.</p><h2>노르망디 상륙작전 — 서부전선의 초석 (1944.06)</h2><p>연합군은 하루 만에 노르망디 다섯 해변에 상륙해 교두보를 세웠다. 오마하 해변에서 가장 큰 피해를 냈지만, 두 달 뒤 파리를 해방하며 독일은 동서 양면에서 밀리기 시작했다.</p><h2>얄타 회담과 독일 항복 — 유럽 전쟁의 끝 (1945.05)</h2><p>루스벨트·처칠·스탈린은 얄타에서 독일의 4개 점령지대 분할과 유엔 창설을 합의했다. 미군과 소련군이 엘베강에서 만나고 베를린이 함락되며, 5월 8일 독일이 무조건 항복했다.</p><h2>히로시마·나가사키 원폭, 광복, 일본 항복과 전후 재편 (1945.08)</h2><p>포츠담 선언을 묵살한 일본에 원자폭탄이 떨어지고 소련이 만주로 들어오자, 8월 15일 천황이 방송으로 항복을 알렸다. 한반도가 해방된 날이며, 9월 2일 미주리함에서 항복 문서에 서명하며 전쟁이 끝났다.</p></main></noscript>
 <script src="assets/map-fix/era-panel.js?v=1" defer></script>
+<script src="assets/usannote-wordbook.js?v=4" data-work="ww2-map" defer></script>
 <script src="assets/shell/usn-shell.js?v=1.2" defer></script><script src="assets/monuments/monuments.js?v=1.1.0" defer></script>
 </body>
 </html>
