@@ -28,12 +28,13 @@
 <meta property="og:url" content="https://usannote.com/">
 <meta name="application-name" content="우산노트">
 <meta name="apple-mobile-web-app-title" content="우산노트">
-<link rel="icon" type="image/svg+xml" href="https://usannote.com/icons/favicon-bv6.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="https://usannote.com/icons/favicon-32-bv6.png">
-<link rel="icon" type="image/png" sizes="192x192" href="https://usannote.com/icons/icon-192-bv6.png">
-<link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png">
+<link rel="icon" type="image/svg+xml" href="https://usannote.com/icons/favicon-bv6.svg?v=42">
+<link rel="icon" type="image/png" sizes="32x32" href="https://usannote.com/icons/favicon-32-bv6.png?v=42">
+<link rel="icon" type="image/png" sizes="192x192" href="https://usannote.com/icons/icon-192-bv6.png?v=42">
+<link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=42">
+<link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=42">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
+<script async src="assets/usannote-logo-live.js?v=1.0"></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['navy','light','dark','pink','orange'].indexOf(t)<0)t='navy';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','navy');}})();
 </script>
@@ -1706,8 +1707,8 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
 #usanSplash .usn-cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
 #usanSplash .usn-vig{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(11,23,43,0) 44%,rgba(7,16,31,.72) 100%)}
 #usanSplash .usn-center{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateY(-6%);pointer-events:none}
-#usanSplash .usn-umb{width:clamp(180px,54vmin,210px);height:clamp(180px,54vmin,210px);display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 26px rgba(217,177,84,.18))}
-#usanSplash .usn-umb svg{display:block;width:100%;height:100%;overflow:visible}
+#usanSplash .usn-umb{position:relative;width:clamp(180px,54vmin,210px);height:clamp(180px,54vmin,210px);display:flex;align-items:center;justify-content:center}
+#usanSplash .usn-umb svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 26px rgba(217,177,84,.18))}
 #usanSplash .usn-brand{margin-top:-14px;font-size:clamp(24px,6.6vmin,26px);font-weight:800;line-height:1.25;letter-spacing:.14em;padding-left:.14em;color:#FBF7EE;text-shadow:0 3px 18px rgba(217,177,84,.20);white-space:nowrap}
 #usanSplash .usn-prog{position:absolute;left:50%;bottom:calc(42px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:74px;height:2.5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;z-index:4;pointer-events:none}
 #usanSplash .usn-prog i{display:block;width:100%;height:100%;border-radius:99px;background:linear-gradient(90deg,#B88B2E,#F2D27B);transform-origin:left center;transform:scaleX(0)}
@@ -1720,7 +1721,6 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
 .brandrow .brand-mark.hs-mark{--ms:70px; --u:calc(var(--ms) / 70); position:relative; display:block; flex:0 0 auto; box-sizing:border-box; padding:0; text-decoration:none}
 .brandrow .brand-mark.hs-mark:focus-visible{outline:2px solid #F4C95D;outline-offset:3px}
 .hs-mark .hs-stage{position:relative; display:block; width:100%; height:100%; border-radius:calc(var(--u) * 17); overflow:hidden; isolation:isolate}
-.hs-mark .hs-stage > canvas.hs-canvas{position:absolute; inset:0; display:block; width:100%; height:100%}
 .hs-mark .hs-stage > svg.hs-umb{position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none}
 @media (min-width:640px){.brandrow .brand-mark.hs-mark{--ms:72px}}
 @media (max-width:370px){.brandrow .brand-mark.hs-mark{--ms:64px}}
@@ -2989,7 +2989,6 @@ html[data-theme="navy"] body header.top .brandrow .brand-mark.hs-mark{
   margin-right:9px!important;
 }
 html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ border-radius:14px!important; overflow:hidden!important; }
-html body header.top .brandrow .brand-mark.hs-mark .hs-stage > canvas.hs-canvas{ display:none!important; }
 html body header.top .brandrow .brand-mark.hs-mark .hs-stage > svg.hs-umb{ display:block!important; position:absolute; inset:0; width:100%; height:100%; }
 /* ── ② 정품 단선 마크: 푸터 ── */
 html body footer#astraFooter .ft-logo{ border:0!important; background:transparent!important; box-shadow:none!important; border-radius:12px!important; overflow:hidden; width:44px; height:44px; }
@@ -3130,13 +3129,11 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
 </style>
 <style id="usan-logo-rain-1229">
 /* ☔ 2026-12-29 메인 헤더·푸터 로고: 0·1 비 흐름 + 황금빛 우산 튕김 복구 (단일 금테 유지 · index.html only) */
-/* 헤더 — 5-pack 이 숨긴 canvas.hs-canvas 재활성 + 배지 배경 */
-html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ background:#0E1E36!important; }
-html body header.top .brandrow .brand-mark.hs-mark .hs-stage > canvas.hs-canvas{ display:block!important; }
-/* 푸터 — .ft-logo 안 .hs-stage + canvas.hs-canvas (hs-script 가 .hs-stage > canvas.hs-canvas 자동 픽업) */
+/* 헤더 배지 배경 (비는 assets/usannote-logo-live.js) */
+html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ background:linear-gradient(#16305A,#0A1730)!important; }
+/* 푸터 배지 — .ft-logo 안 .hs-stage */
 html body footer#astraFooter .ft-logo{ display:block!important; padding:0!important; }
-html body footer#astraFooter .ft-logo > .hs-stage{ position:relative; display:block; width:100%; height:100%; border-radius:12px; overflow:hidden; isolation:isolate; background:#0E1E36; }
-html body footer#astraFooter .ft-logo > .hs-stage > canvas.hs-canvas{ position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
+html body footer#astraFooter .ft-logo > .hs-stage{ position:relative; display:block; width:100%; height:100%; border-radius:12px; overflow:hidden; isolation:isolate; background:linear-gradient(#16305A,#0A1730); }
 html body footer#astraFooter .ft-logo > .hs-stage > svg.hs-umb{ position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
 </style>
 <style id="usan-astra-4up-1229">
@@ -4273,7 +4270,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
   <canvas class="usn-cv" id="usanSplashCv" aria-hidden="true"></canvas>
   <div class="usn-vig" aria-hidden="true"></div>
   <div class="usn-center" aria-hidden="true">
-    <div class="usn-umb" id="usanSplashUmb">
+    <div class="usn-umb" id="usanSplashUmb" data-usan-logo-live='{"view":[-53,-104,170],"frame":false,"worker":true,"lod":"large"}'>
       <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
         <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
         <path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.0" stroke-linecap="round"/>
@@ -4319,7 +4316,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 
   /* 타이밍(s): 58초(-12°)=0.00 출발 → 59초(-6°) 틱 0.55 → 12시 정각(0°) 틱 1.14~1.22 → 페이드아웃 0.42s (t0 = 첫 rAF 프레임 시각) */
   var T1=0.55, T2=1.14, TICK=0.08, ARRIVE=T2+TICK, FADE=420;
-  var t0=0, raf=0, dead=false, out=false, W=0, H=0, DPR=1, G=null, cols=[], sparks=[];
+  var t0=0, raf=0, dead=false, out=false, W=0, H=0, DPR=1, G=null, cols=[];
 
   function rnd(n){ var s=Math.sin(n*12.9898)*43758.5453; return s-Math.floor(s); }
   function easeOut(p){ p=p<0?0:(p>1?1:p); return 1-(1-p)*(1-p); }
@@ -4371,12 +4368,6 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
       }
       cols.push(arr);
     }
-    /* 우산 어깨 근처에서 살짝 튕기는 작은 금색 0·1 방울 4개 */
-    sparks=[];
-    if(G){
-      var sd=[[-1,2,-10,'1'],[1,2,-2,'0'],[-1,9,4,'0'],[1,9,-13,'1']];
-      for(var k=0;k<sd.length;k++) sparks.push({ side:sd[k][0], off:sd[k][1], dy:sd[k][2], ch:sd[k][3], ph:k*0.17, period:0.74, life:0.6 });
-    }
   }
 
   function drawRain(t){
@@ -4406,21 +4397,6 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
       }
     }
   }
-  function drawSparks(t){
-    if(!G) return;
-    ctx.font='700 11.5px "Courier New",Courier,ui-monospace,monospace';
-    ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-    for(var i=0;i<sparks.length;i++){
-      var s=sparks[i], lt=(t+s.ph)%s.period;
-      if(lt>s.life) continue;
-      var x=G.cx+s.side*(G.half+5+s.off)+s.side*(18*lt);
-      var y=G.shoulder+s.dy-20*lt+0.5*64*lt*lt;
-      var al=0.86*Math.sin(Math.PI*Math.min(1,lt/s.life));
-      ctx.fillStyle='rgba(242,202,99,'+al.toFixed(3)+')';
-      ctx.fillText(s.ch,x,y);
-    }
-  }
-
   function angleAt(t){
     if(t<T1) return -12;
     if(t<T1+TICK) return -12+6*easeOut((t-T1)/TICK);
@@ -4460,12 +4436,13 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
     if(root.getAttribute('data-usn-state')!==st) root.setAttribute('data-usn-state',st);
     bar.style.transform='scaleX('+(Math.round(Math.min(1,t/ARRIVE)*1000)/1000)+')';
     ctx.clearRect(0,0,W,H);
-    drawRain(t); drawSparks(t);
+    drawRain(t);
     if(t>=ARRIVE&&!out){ out=true; root.classList.add('usn-out'); setTimeout(cleanup,FADE+60); }
     if(!dead) raf=requestAnimationFrame(frame);
   }
 
   measure(); build();
+  if(window.UsanLogoLive) window.UsanLogoLive.scan();   /* 우산에 부딪히는 금빛 비 (늦게 불리면 스크립트가 스스로 붙는다) */
   window.addEventListener('resize', function(){ if(dead||out) return; measure(); build(); });
   root.addEventListener('pointerdown', skip, {passive:true});
   root.addEventListener('touchstart', skip, {passive:true});
@@ -4482,9 +4459,8 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
   <div class="wrap">
     <div class="brandrow">
       <a class="brand-mark hs-mark" href="./" aria-label="우산노트 홈">
-        <span class="hs-stage">
-          <canvas class="hs-canvas" aria-hidden="true"></canvas>
-          <!-- 2026-12-29: 단일 금테 스쿼클 + 우산·시계바늘(SVG) · 0·1 비 + 황금빛 튕김은 canvas.hs-canvas(hs-script) -->
+        <span class="hs-stage" data-usan-logo-live>
+          <!-- 2026-12-31: 우산·시계바늘은 이 SVG, 떨어지고 튕기는 0·1 비는 assets/usannote-logo-live.js -->
           <svg class="hs-umb bm-badge" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/>
   <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -5489,8 +5465,7 @@ html[data-lang="ko"] :is(#mw3,#sci3),html[data-lang="en"] :is(#mw3,#sci3){word-b
   <canvas class="ft-rain-cv" id="ftrDropCv" aria-hidden="true"></canvas>
   <div class="ft-in">
     <div class="ft-brand">
-      <span class="ft-logo" aria-hidden="true"><span class="hs-stage">
-  <canvas class="hs-canvas" aria-hidden="true"></canvas>
+      <span class="ft-logo" aria-hidden="true"><span class="hs-stage" data-usan-logo-live>
   <svg class="hs-umb" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/>
   <path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -10656,161 +10631,13 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 (function(){
   'use strict';
 
-  var VB = 64;                 // 배지 내부 SVG viewBox 와 같은 64단위 좌표계
-  var LOOP = 3.0;              // 로고 0·1 스파크 무한 루프 주기(초)
-  var STILL_T = 0.34;          // prefers-reduced-motion 정지 프레임 시각(초) — 로고
+  var LOOP = 3.0;              // QA 정지 화면(__hs.freeze) 주기(초)
   var BAND_STILL_T = 2.60;     // prefers-reduced-motion 정지 프레임 시각(초) — 헤더·푸터 배너
   var MONO = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
-  var RAIN = '127,178,223';    // #7FB2DF — 정품 배지 0·1 비 색
-  var GOLD = '244,201,93';     // #F4C95D — 황금빛 스파크 (우산에 튀는 0·1)
-  var DROP = '235,198,105';    // 충돌 직전 낙하 금빛 0·1 방울
 
   function rnd(n){ var s = Math.sin(n*12.9898)*43758.5453; return s - Math.floor(s); }
 
-  /* ════════════════════════════════════════════════════════════════════
-     A. 헤더 로고 배지 — 노란 0·1 튕김 (404.html #D9B154 스파크 물리)
-     ════════════════════════════════════════════════════════════════════ */
-
-  /* ── bmFade 그라디언트(#8FD7FF, userSpace 0→64): 0→.18 · .3→.92 · .78→.6 · 1→0 ── */
-  function fadeAt(y){
-    var u = y / VB;
-    if (u <= 0) return 0.18;
-    if (u < 0.30) return 0.18 + 0.74*(u/0.30);
-    if (u < 0.78) return 0.92 - 0.32*((u-0.30)/0.48);
-    if (u < 1) return 0.60*(1 - (u-0.78)/0.22);
-    return 0;
-  }
-
-  /* ── 0·1 비 기둥: 9열(금테 안쪽 7.4..56.6 균등) · 10행(step 6.4 × 10 = 64) · 기준 이미지(36535) 밀도 ── */
-  var RAIN_FS = 5.6, RAIN_STEP = 6.4, RAIN_N = 10;
-  var RAIN_DEF = [
-    { x:7.4,   shift:8, off:7  },
-    { x:13.55, shift:4, off:31 },
-    { x:19.7,  shift:8, off:53 },
-    { x:25.85, shift:4, off:19 },
-    { x:32.0,  shift:8, off:44 },
-    { x:38.15, shift:4, off:9  },
-    { x:44.3,  shift:8, off:27 },
-    { x:50.45, shift:4, off:58 },
-    { x:56.6,  shift:8, off:36 }
-  ];
-  var COLS = RAIN_DEF.map(function(d, i){
-    var per = d.shift, ch = [];
-    for (var k=0;k<per;k++) ch.push(rnd(i*31.7 + k*7.31 + 5) > 0.5 ? '1' : '0');
-    return { x:d.x, v:d.shift*RAIN_STEP/LOOP, off:d.off, per:per, ch:ch };
-  });
-
-  /* ── 우산 지붕 곡선(흰 아치): P0(14,38) P1(14,28) P2(22,20) P3(32,20) + 좌우 대칭 ── */
-  function roofLeft(t){
-    var u = 1 - t;
-    return {
-      x: u*u*u*14 + 3*u*u*t*14 + 3*u*t*t*22 + t*t*t*32,
-      y: u*u*u*38 + 3*u*u*t*28 + 3*u*t*t*20 + t*t*t*20
-    };
-  }
-  var A_TS = [0.16, 0.40, 0.68, 0.88];                              // 왼쪽 어깨 → 꼭대기 직전
-  var A_PERIOD = [1.5, 1.0, 1.5, 0.75, 1.0, 0.75, 1.5, 1.0, 1.5];   // 9개 충돌점(좌→우) · 3초 루프에 정수 회
-
-  var SPARKS = (function(){
-    var pts = A_TS.map(roofLeft);                                   // 왼쪽 4점(어깨→꼭대기)
-    pts.push({ x:32, y:20 });                                       // 꼭대기 중앙
-    for (var i=A_TS.length-1;i>=0;i--) pts.push({ x:64 - pts[i].x, y:pts[i].y }); // 오른쪽 대칭 4점
-    return pts.map(function(p, j){
-      var ax = p.x, ay = p.y, dxn = Math.abs(ax - 32) / 18, seed = j*11.3 + 7;
-      var sgn = ax < 31.5 ? -1 : (ax > 32.5 ? 1 : (rnd(j*5.9 + 1) > 0.5 ? 1 : -1));
-      var period = A_PERIOD[j];
-      return {
-        ax: ax, ay: ay,
-        ch: (j % 2 === 0) ? '0' : '1',
-        period: period,
-        ph: rnd(seed*4.3) * period,                                 // 위상
-        life: 0.40 + 0.16*rnd(seed*3.1),                            // 스파크 수명(s)
-        amp: 9.4 - 4.4*dxn + 1.7*rnd(seed*1.7),                     // 포물선 최고 높이(u)
-        drift: sgn * (0.9 + 2.7*rnd(seed*2.3)),                     // 바깥쪽으로 튀는 수평 이동(u)
-        sz: 4.6 + 0.9*rnd(seed*5.7),                               // 스파크 글자 크기(u)
-        szD: 5.3 + 0.8*rnd(seed*6.1),                               // 낙하 금빛 방울 크기(u)
-        fall: (ay + 3) / (54 + 16*rnd(seed*7.9))                    // 지붕까지 낙하 시간(s)
-      };
-    });
-  })();
-
-  /* ── 우산 그늘(돔 아치 + 기둥 아래 13..51) = index.html bmMask path 그대로.
-     evenodd 클립으로 0·1 비를 100% 차단 ── */
-  /* 우산 그늘(5-pack 정품 배지 shield path 와 동일) = 비 100% 차단 */
-  var CLIP = new Path2D('M0 0H64V64H0Z M11.5 38.5C11.5 25.8 20.2 17.2 32 17.2C43.8 17.2 52.5 25.8 52.5 38.5L52.5 64L11.5 64Z');
-  /* 금테 안쪽 둥근 사각(4.6..59.4 rx11.6) — 0·1·스파크가 금테 밖으로 새지 않게 */
-  var INNER = (function(){ var q = new Path2D(), x=4.6, y=4.6, w=54.8, h=54.8, r=11.6;
-    q.moveTo(x+r,y); q.lineTo(x+w-r,y); q.arcTo(x+w,y,x+w,y+r,r); q.lineTo(x+w,y+h-r); q.arcTo(x+w,y+h,x+w-r,y+h,r);
-    q.lineTo(x+r,y+h); q.arcTo(x,y+h,x,y+h-r,r); q.lineTo(x,y+r); q.arcTo(x,y,x+r,y,r); q.closePath(); return q; })();
-
-  function drawRain(ctx, t){
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    ctx.font = '700 ' + RAIN_FS + 'px ' + MONO;
-    ctx.fillStyle = 'rgb(' + RAIN + ')';
-    for (var i=0;i<COLS.length;i++){
-      var c = COLS[i], s0 = (t*c.v + c.off) % 64;
-      for (var k=0;k<RAIN_N;k++){
-        var y = s0 + k*RAIN_STEP; if (y >= 64) y -= 64;
-        var a = fadeAt(y) * 0.78;          // 기준 이미지(#7FB2DF · .6) 톤에 맞춘 차분한 그라디언트
-        if (a < 0.015) continue;
-        ctx.globalAlpha = a > 1 ? 1 : a;
-        ctx.fillText(c.ch[k % c.per], c.x, y);
-      }
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function drawSparks(ctx, t){
-    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-    for (var i=0;i<SPARKS.length;i++){
-      var s = SPARKS[i];
-      var q = (t + s.ph) % s.period; if (q < 0) q += s.period;
-      if (q < s.life){
-        /* 404.html 골드 스파크 물리: 포물선 4·amp·p(1−p) + 감쇠 (1−p)^0.55 */
-        var p = q / s.life;
-        var y = s.ay - 1.25 - 4*s.amp*p*(1-p);
-        var x = s.ax + s.drift*p;
-        var al = 0.95 * Math.pow(1-p, 0.55) * Math.min(1, p*7 + 0.35);
-        if (p < 0.30){                                // 지붕에 맞는 순간의 금빛 톡(작은 점)
-          ctx.globalAlpha = 0.85 * (1 - p/0.30);
-          ctx.fillStyle = 'rgb(244,201,93)';
-          ctx.beginPath(); ctx.arc(s.ax, s.ay - 0.4, 1.05, 0, 6.2832); ctx.fill();
-          ctx.globalAlpha = 1;
-        }
-        ctx.font = '700 ' + s.sz.toFixed(2) + 'px ' + MONO;
-        ctx.fillStyle = 'rgba(' + GOLD + ',' + al.toFixed(3) + ')';
-        ctx.fillText(s.ch, x, y);
-      } else {
-        /* 충돌 직전: 위에서 지붕 앵커까지 곧게 떨어지는 금빛 0·1 방울 */
-        var dq = q - (s.period - s.fall);
-        if (dq >= 0){
-          var sp = dq / s.fall;
-          var dy = -3 + sp*(s.ay + 3);
-          ctx.font = '700 ' + s.szD.toFixed(2) + 'px ' + MONO;
-          ctx.fillStyle = 'rgba(' + DROP + ',' + (0.25 + 0.70*sp).toFixed(3) + ')';
-          ctx.fillText(s.ch, s.ax, dy);
-        }
-      }
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function paintLogo(inst, t){
-    var ctx = inst.ctx, cw = inst.canvas.width, ch = inst.canvas.height;
-    ctx.setTransform(1,0,0,1,0,0);
-    ctx.clearRect(0,0,cw,ch);
-    var k = cw / VB;
-    ctx.setTransform(k,0,0,k,0,0);
-    ctx.save();
-    ctx.clip(INNER);                    // 금테 안쪽 둥근 사각만
-    ctx.clip(CLIP, 'evenodd');          // 우산 그늘 아래는 비 100% 차단
-    drawRain(ctx, t);
-    ctx.restore();
-    ctx.save();
-    ctx.clip(INNER);
-    drawSparks(ctx, t);                 // 골드 0·1 포물선 스파크(+낙하 윗방울) — 우산 위 레이어
-    ctx.restore();
-  }
+  /* 로고 배지의 0·1 비는 assets/usannote-logo-live.js 가 맡는다. 여기는 헤더·푸터 배너의 옅은 방울만 */
 
   /* ════════════════════════════════════════════════════════════════════
      B. 헤더 · 푸터 배너 — 초저밀도 보석 5색 0·1 한 방울 낙하 (배경 레이어)
@@ -10938,36 +10765,27 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   }
 
   /* ════════════════════════════════════════════════════════════════════
-     C. 단일 requestAnimationFrame 루프 — 로고 배지 + 헤더 배너 + 푸터 배너
+     C. 단일 requestAnimationFrame 루프 — 헤더 배너 + 푸터 배너
      ════════════════════════════════════════════════════════════════════ */
   var items = [], raf = 0, t0 = 0, frozen = null, rm = false;
 
   function fit(item){
     var r = item.canvas.getBoundingClientRect();
-    if (item.kind === 'logo'){
-      var dpr = Math.min(window.devicePixelRatio || 1, 3);
-      var w = Math.max(8, Math.round(r.width * dpr)), h = Math.max(8, Math.round(r.height * dpr));
-      if (item.canvas.width !== w || item.canvas.height !== h){ item.canvas.width = w; item.canvas.height = h; }
-    } else {
-      var d2 = Math.min(window.devicePixelRatio || 1, 2.5);
-      var w2 = Math.max(8, Math.round(r.width * d2)), h2 = Math.max(8, Math.round(r.height * d2));
-      if (item.canvas.width !== w2 || item.canvas.height !== h2){ item.canvas.width = w2; item.canvas.height = h2; }
-      if (item.slotsH !== r.height || item.slotsW !== r.width){ item.w = r.width; item.h = r.height; buildSlots(item); }
-    }
+    var d2 = Math.min(window.devicePixelRatio || 1, 2.5);
+    var w2 = Math.max(8, Math.round(r.width * d2)), h2 = Math.max(8, Math.round(r.height * d2));
+    if (item.canvas.width !== w2 || item.canvas.height !== h2){ item.canvas.width = w2; item.canvas.height = h2; }
+    if (item.slotsH !== r.height || item.slotsW !== r.width){ item.w = r.width; item.h = r.height; buildSlots(item); }
   }
   function fitAll(){ for (var i=0;i<items.length;i++) fit(items[i]); }
 
   function paintAll(t){
-    var tl = ((t % LOOP) + LOOP) % LOOP;
     for (var i=0;i<items.length;i++){
-      if (items[i].kind === 'logo') paintLogo(items[i], tl);
-      else paintBand(items[i], t);
+      paintBand(items[i], t);
     }
   }
   function paintStill(){
     for (var i=0;i<items.length;i++){
-      if (items[i].kind === 'logo') paintLogo(items[i], STILL_T);
-      else paintBand(items[i], BAND_STILL_T);
+      paintBand(items[i], BAND_STILL_T);
     }
   }
   function repaint(){ if (rm) paintStill(); else if (frozen !== null) paintAll(frozen); }
@@ -10994,8 +10812,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   if (mq){ if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   function init(){
-    var cvs = document.querySelectorAll('.hs-stage > canvas.hs-canvas');
-    for (var i=0;i<cvs.length;i++) items.push({ canvas: cvs[i], ctx: cvs[i].getContext('2d'), kind: 'logo' });
     var bands = [{ id:'hdrDropCv', cfg: BAND_CFG.hdr }, { id:'ftrDropCv', cfg: BAND_CFG.ftr }];
     for (var k=0;k<bands.length;k++){
       var el = document.getElementById(bands[k].id);
@@ -11027,13 +10843,11 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   /* QA/캡처용 훅: __hs.freeze(0.5) → t=500ms 정지 프레임 · __hs.resume() 복귀 */
   window.__hs = {
     LOOP: LOOP,
-    STILL_T: STILL_T,
     BAND_STILL_T: BAND_STILL_T,
     freeze: function(t){ frozen = ((t % LOOP) + LOOP) % LOOP; stop(); paintAll(frozen); return frozen; },
     resume: function(){ frozen = null; t0 = 0; if (rm) paintStill(); else start(); },
     isReduced: function(){ return rm; },
-    count: function(){ var n=0; for (var i=0;i<items.length;i++) if (items[i].kind==='logo') n++; return n; },
-    bandCount: function(){ return items.length - this.count(); },
+    bandCount: function(){ return items.length; },
     stats: function(t){ return bandStats(t); }
   };
 
