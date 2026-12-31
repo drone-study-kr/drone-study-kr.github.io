@@ -151,7 +151,7 @@
   function live() { return !reduced && frozen === null && !D.hidden; }
   function mark(it, s) { if (it.state !== s) { it.state = s; it.host.setAttribute('data-usan-live', s); } }
   function size(it) {
-    var w = it.cv.getBoundingClientRect().width || 0, css = w * 64 / it.view[2], px = Math.max(16, Math.round(w * Math.min(W.devicePixelRatio || 1, 3)));
+    var w = it.cv.getBoundingClientRect().width || 0, css = w * 64 / it.view[2], px = Math.max(16, Math.round(w * Math.min(W.devicePixelRatio || 1, 1.5)));
     it.lod = it.fix || lodOf(css); if (it.px !== px) { it.px = px; if (it.worker) it.worker.postMessage({ px: px, lod: it.lod }); else it.cv.width = it.cv.height = px; }
   }
   function paint(it, t) { if (!it.px || it.worker) return; it.g.setTransform(1, 0, 0, 1, 0, 0); it.g.clearRect(0, 0, it.px, it.px); C.draw(it.g, it.px, t, it.lod, it.view, it.frame); }

@@ -20,7 +20,7 @@
   if (/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
 
   var BASE = (doc.currentScript && doc.currentScript.src) || new URL('/assets/', location.href).href;
-  var LIVE_URL = new URL('usannote-logo-live.js?v=1.0', BASE).href;
+  var LIVE_URL = new URL('usannote-logo-live.js?v=1.1', BASE).href;
   var FADE = 700, HUD_DELAY = 380, HUD_FADE = 520;
   var isMap = /-map(\.html)?$/.test(location.pathname);
   var TXT = { ko: '불러오는 중', en: 'Loading', ja: '読み込み中', 'zh-TW': '載入中', 'zh-CN': '加载中' };
