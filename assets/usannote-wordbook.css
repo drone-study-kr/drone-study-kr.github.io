@@ -140,6 +140,9 @@ html.unh-nocap #uwb :is(.uwb-chip,.uwb-pocket){display:none!important}
 #uwb .uwb-yr{display:block;margin:2px 0 0;color:var(--ub-gold);font-size:14.5px;font-weight:600}
 #uwb .uwb-meta{display:flex;flex-wrap:wrap;gap:2px 14px;margin:8px 0 0;font-size:13.5px;color:var(--ub-dim)}
 #uwb .uwb-now>p:not(.uwb-meta),#uwb .uwb-full>p:not(.uwb-meta){margin:10px 0 0;font-size:15.5px;line-height:1.65}
+/* 명언: 설명 글 끝에 한 번 */
+#uwb .uwb-q{margin:14px 0 2px;padding:10px 14px;border:1px solid rgba(244,201,93,.32);border-radius:10px;background:rgba(244,201,93,.06)}html.uwb-light #uwb .uwb-q{border-color:rgba(128,84,0,.35);background:rgba(128,84,0,.05)}
+#uwb .uwb-q blockquote{margin:0;font-size:16px;font-weight:700;line-height:1.5}#uwb .uwb-q figcaption{margin-top:5px;font-size:13px;line-height:1.5;color:var(--ub-dim)}#uwb .uwb-q figcaption b{margin-right:7px;color:var(--ub-gold);font-weight:700}
 #uwb .uwb-lb b{display:block;font-size:13.5px;font-weight:700;color:var(--ub-dim)}
 #uwb h4{margin:18px 0 6px;font-size:13.5px;font-weight:700;color:var(--ub-dim)}
 #uwb .uwb-rel{display:flex;flex-wrap:wrap;gap:6px}#uwb .uwb-rel h4{width:100%;margin-bottom:0}#uwb .uwb-ag{margin-top:14px}
@@ -316,6 +319,7 @@ html.uwb-light[data-uwb=specials]{--wall:#fbf7ee;--ink:#14243a;--soft:#4c5b70;--
  html.uwb-printing #uwbPrint:lang(zh-Hant){font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;word-break:normal}
  html.uwb-printing #uwbPrint:lang(zh-Hans){font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;word-break:normal}
  #uwbPrint *{box-sizing:border-box;font-family:inherit;color:inherit;letter-spacing:0;text-wrap:wrap}
+ #uwbPrint figure{margin:2mm 0;padding:0 0 0 3mm;border-left:1pt solid #888}#uwbPrint blockquote{margin:0;font-weight:700}#uwbPrint figcaption{font-size:8.5pt}#uwbPrint figcaption b{margin-right:4pt}
  #uwbPrint h1{margin:0 0 5mm;padding:0 0 2mm;border-bottom:1.2pt solid #111;font-size:16pt;line-height:1.3;font-weight:700}
  #uwbPrint .uwb-cols{columns:2;column-gap:8mm;column-rule:.4pt solid #bbb}
  #uwbPrint h2{margin:0 0 2mm;padding:1mm 0;border-bottom:.6pt solid #111;font-size:11pt;line-height:1.35;font-weight:700;break-after:avoid}

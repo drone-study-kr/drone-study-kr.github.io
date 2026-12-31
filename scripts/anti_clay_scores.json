@@ -1,0 +1,427 @@
+{
+ "bible-map.html": {
+  "verdict": "PASS",
+  "score": 87,
+  "hash": "c96e203bae0826b6",
+  "date": "2026-12-31",
+  "scenes": [
+   89,
+   89,
+   88,
+   82,
+   88,
+   84,
+   96
+  ],
+  "why": []
+ },
+ "crusades-map.html": {
+  "verdict": "PASS",
+  "score": 87,
+  "hash": "b21b977ba482d4cf",
+  "date": "2026-12-31",
+  "scenes": [
+   92,
+   93,
+   91,
+   96,
+   89,
+   92,
+   78
+  ],
+  "why": []
+ },
+ "exploration-map.html": {
+  "verdict": "PASS",
+  "score": 96,
+  "hash": "d94aa290e84e88df",
+  "date": "2026-12-31",
+  "scenes": [
+   96,
+   96,
+   96,
+   96,
+   96,
+   96,
+   96
+  ],
+  "why": []
+ },
+ "history-map.html": {
+  "verdict": "PASS",
+  "score": 96,
+  "hash": "f5e2909e46efc86a",
+  "date": "2026-12-31",
+  "scenes": [
+   96,
+   96,
+   96,
+   96,
+   96,
+   96,
+   96
+  ],
+  "why": []
+ },
+ "korea-3d-hub.html": {
+  "verdict": "PASS",
+  "score": 90,
+  "hash": "f921659203c068f0",
+  "date": "2026-12-31",
+  "scenes": [
+   90,
+   90,
+   92,
+   90
+  ],
+  "why": []
+ },
+ "money-power-map.html": {
+  "verdict": "PASS",
+  "score": 87,
+  "hash": "1e0bdda446bdc8de",
+  "date": "2026-12-31",
+  "scenes": [
+   93,
+   93,
+   95,
+   88,
+   96,
+   74,
+   96
+  ],
+  "why": []
+ },
+ "museum/100-inventions-3d.html": {
+  "verdict": "PASS",
+  "score": 88,
+  "hash": "738d71d88b3a58ae",
+  "date": "2026-12-31",
+  "scenes": [
+   88,
+   88,
+   88,
+   88,
+   88,
+   88,
+   88
+  ],
+  "why": []
+ },
+ "museum/cosmic-zoom.html": {
+  "verdict": "PASS",
+  "score": 80,
+  "hash": "a81551ac2a54dc8a",
+  "date": "2026-12-31",
+  "scenes": [
+   84,
+   86,
+   85,
+   74,
+   71,
+   94,
+   84,
+   84,
+   82
+  ],
+  "why": []
+ },
+ "museum/earth-at-night-3d.html": {
+  "verdict": "PASS",
+  "score": 89,
+  "hash": "5cea2602398dc4c3",
+  "date": "2026-12-31",
+  "scenes": [
+   89,
+   89,
+   93,
+   84,
+   93,
+   93,
+   92
+  ],
+  "why": []
+ },
+ "museum/earth-time-machine-3d.html": {
+  "verdict": "PASS",
+  "score": 92,
+  "hash": "788c1529b4e9f5b3",
+  "date": "2026-12-31",
+  "scenes": [
+   97,
+   89,
+   97,
+   93,
+   92,
+   92,
+   94
+  ],
+  "why": []
+ },
+ "museum/first-ocean-crossings-3d.html": {
+  "verdict": "PASS",
+  "score": 86,
+  "hash": "b4f4d92425d043c7",
+  "date": "2026-12-31",
+  "scenes": [
+   81,
+   95,
+   83,
+   83,
+   94,
+   95,
+   82
+  ],
+  "why": []
+ },
+ "museum/human-migration-3d.html": {
+  "verdict": "PASS",
+  "score": 90,
+  "hash": "966766eef1809009",
+  "date": "2026-12-31",
+  "scenes": [
+   84,
+   94,
+   94,
+   94,
+   94,
+   94,
+   92
+  ],
+  "why": []
+ },
+ "museum/impact-to-humans-3d.html": {
+  "verdict": "PASS",
+  "score": 89,
+  "hash": "075c0e7a25b0813a",
+  "date": "2026-12-31",
+  "scenes": [
+   95,
+   94,
+   92,
+   92,
+   90,
+   91,
+   84
+  ],
+  "why": []
+ },
+ "museum/lost-cities-10-3d.html": {
+  "verdict": "PASS",
+  "score": 92,
+  "hash": "bd5885060d155753",
+  "date": "2026-12-31",
+  "scenes": [
+   100,
+   89,
+   93,
+   86,
+   93,
+   100,
+   93
+  ],
+  "why": []
+ },
+ "museum/mass-extinctions-3d.html": {
+  "verdict": "PASS",
+  "score": 96,
+  "hash": "d3f20a0c45192416",
+  "date": "2026-12-31",
+  "scenes": [
+   96,
+   96,
+   96,
+   96,
+   96,
+   96,
+   96
+  ],
+  "why": []
+ },
+ "museum/naval-battles-12-3d.html": {
+  "verdict": "PASS",
+  "score": 96,
+  "hash": "d498e170ba74fbf8",
+  "date": "2026-12-31",
+  "scenes": [
+   99,
+   95,
+   95,
+   98
+  ],
+  "why": []
+ },
+ "museum/silkroad-trade-3d.html": {
+  "verdict": "PASS",
+  "score": 91,
+  "hash": "aaaa8c30b9c89700",
+  "date": "2026-12-31",
+  "scenes": [
+   92,
+   92,
+   89,
+   92
+  ],
+  "why": []
+ },
+ "museum/world-architecture-3d.html": {
+  "verdict": "PASS",
+  "score": 78,
+  "hash": "25897ff3a8a0f453",
+  "date": "2026-12-31",
+  "scenes": [
+   89,
+   78,
+   75,
+   76,
+   75
+  ],
+  "why": []
+ },
+ "roman-empire-map.html": {
+  "verdict": "PASS",
+  "score": 93,
+  "hash": "a4a8081ae62a9f29",
+  "date": "2026-12-31",
+  "scenes": [
+   92,
+   92,
+   94,
+   95,
+   94,
+   94,
+   95
+  ],
+  "why": []
+ },
+ "specials/20000-leagues-3d.html": {
+  "verdict": "PASS",
+  "score": 83,
+  "hash": "7ac80c3befd89e84",
+  "date": "2026-12-31",
+  "scenes": [
+   83,
+   82,
+   82,
+   84,
+   83,
+   82,
+   83
+  ],
+  "why": []
+ },
+ "specials/chibi-battle-3d.html": {
+  "verdict": "PASS",
+  "score": 80,
+  "hash": "e62e14411dfddb95",
+  "date": "2026-12-31",
+  "scenes": [
+   84,
+   77,
+   83,
+   84,
+   83,
+   82,
+   78
+  ],
+  "why": []
+ },
+ "specials/divine-comedy-3d.html": {
+  "verdict": "PASS",
+  "score": 94,
+  "hash": "283365b504390a28",
+  "date": "2026-12-31",
+  "scenes": [
+   94,
+   91,
+   95,
+   95,
+   95,
+   95
+  ],
+  "why": []
+ },
+ "specials/journey-to-the-west-3d.html": {
+  "verdict": "PASS",
+  "score": 92,
+  "hash": "a11b1d95d8df6899",
+  "date": "2026-12-31",
+  "scenes": [
+   96,
+   88,
+   94,
+   92,
+   98,
+   93
+  ],
+  "why": []
+ },
+ "specials/stardust-3d.html": {
+  "verdict": "PASS",
+  "score": 87,
+  "hash": "9a0ce90a52c5fb38",
+  "date": "2026-12-31",
+  "scenes": [
+   87
+  ],
+  "why": []
+ },
+ "specials/storm-sea-showcase-3d.html": {
+  "verdict": "PASS",
+  "score": 85,
+  "hash": "663dfb82fdca042f",
+  "date": "2026-12-31",
+  "scenes": [
+   85
+  ],
+  "why": []
+ },
+ "world-civ-map.html": {
+  "verdict": "PASS",
+  "score": 89,
+  "hash": "2874f5599d6ccce2",
+  "date": "2026-12-31",
+  "scenes": [
+   85,
+   95,
+   85,
+   90,
+   87,
+   94,
+   95
+  ],
+  "why": []
+ },
+ "ww1-map.html": {
+  "verdict": "PASS",
+  "score": 89,
+  "hash": "2eefdadb5e8ddc46",
+  "date": "2026-12-31",
+  "scenes": [
+   96,
+   96,
+   92,
+   93,
+   92,
+   81,
+   96
+  ],
+  "why": []
+ },
+ "ww2-map.html": {
+  "verdict": "PASS",
+  "score": 85,
+  "hash": "2495d11631d8424b",
+  "date": "2026-12-31",
+  "scenes": [
+   90,
+   95,
+   91,
+   90,
+   93,
+   75,
+   87
+  ],
+  "why": []
+ }
+}
