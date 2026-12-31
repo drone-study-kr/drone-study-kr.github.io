@@ -162,7 +162,7 @@
   }
   var poll = 0, wantSound = false;
   /* 소리 켜기 버튼을 눌러 켠 상태가 되었는지 */
-  var SOUND = '#snd,#sound,#ambSw,#usnHud [data-k="audio"]';
+  var SOUND = '#snd,#sound,#ambSw,.uwb-h[data-k="audio"]';
   function soundOn() {
     return ['#snd', '#sound', '#ambSw'].some(function (s) { return attr(s, 'aria-pressed', 'true') || attr(s, 'aria-checked', 'true') || attr(s, 'data-on', '1'); });
   }

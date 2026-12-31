@@ -1,6 +1,6 @@
 /* 우산노트 단어장 v2 — 메인(index.html)·museum 7편·specials 전편 공통
    · 메인은 헤더에 이미 있는 2×2 단추(#hdrBook)에 창만 붙인다. 지도 용어 5개국어는 assets/wordbook/maps.json
-   · 오른쪽 위 2×2 단추: 다크 모드 / 단어장 / 언어 / 설정
+   · 오른쪽 위 통합 박스(4열×2행): 1줄 다크 모드 / 단어장 / 언어 / 설정, 2줄은 usannote-hud.js 가 전체화면 / 회전 / 소리 / 자막을 넣는다(목록 쪽은 1줄 단추만 2×2)
    · 항목을 고르면 큰 설명 카드 대신 아래쪽 요약 칩만 띄우고, 긴 설명은 단어장 창으로 보낸다
    · 단어장·화면 조절·테마는 localStorage 에 남는다. 항목 글은 assets/wordbook/*.json (5개국어)
    · 자료를 읽지 못하면 html.uwb-on 이 붙지 않아 원래 카드가 그대로 보인다. ?clean=1 에서는 아무것도 하지 않는다 */
@@ -99,7 +99,9 @@ var AD={
   var T0=A.state().T,s=A.stops(),j=s.length-1;while(j>0&&s[j].t-.6>T0)j--;
   n=$('#ch').textContent;for(;j>=0;j--){var it=item(SLUG,s[j].id);if(it&&it.l[i].t===n)return{id:s[j].id}}return null},
  playing:function(){return W.GTM.state().playing},pause:function(){W.GTM.pause()},play:function(){W.GTM.play()},
- off:function(){return $('#pop').hidden?null:$('#pc')}},
+ off:function(){return $('#pop').hidden?null:$('#pc')},
+ /* 따로 있던 '보기 설정' 메뉴의 체크 항목은 설정 창으로 옮긴다 */
+ panel:function(box){D.querySelectorAll('#menu label').forEach(function(l){box.appendChild(l)})}},
 'impact-to-humans-3d':{canvas:'#gl',foot:'footer',film:1,
  cur:function(){var A=W.IMPACT,s,i,ch;if(!A||!A.state)return null;s=A.state().story;if(s<9.2)return null;ch=A.chapters;for(i=ch.length-1;i>1&&ch[i].start>s;i--);
   return{id:ch[i].id,y:($('#num').textContent+(li()===1?' ':'')+$('#ago').textContent).trim(),core:function(l,n){return ch[i].lines.length?along(ch[i].lines,s,(ch[i+1]||{start:A.duration}).start,paras(l),n):l.s}}},
@@ -215,6 +217,8 @@ var tS=0;function say(m){toast.textContent=m;toast.classList.add('on');(dlg.open
 function pop(p){[[pLang,bLang],[pSet,bSet]].forEach(function(x){var on=x[0]===p&&x[0].hidden;x[0].hidden=!on;x[1].setAttribute('aria-expanded',on?'true':'false')});if(p===pSet&&A.panel)A.panel(slot)}
 bLang.addEventListener('click',function(){pop(pLang)});bSet.addEventListener('click',function(){pop(pSet)});
 
+box.addEventListener('click',function(e){if(e.target.closest('.uwb-h'))pop(null)});
+
 /* ── 테마 ── */
 function theme(){var l=A.home?R.getAttribute('data-theme')!=='dark':get(K.theme,'dark')==='light';R.classList.toggle('uwb-light',l);bDark.setAttribute('aria-pressed',l?'false':'true');bDark.innerHTML=svg(l?'sun':'moon')}
 bDark.addEventListener('click',function(){var l=!R.classList.contains('uwb-light');if(!put(K.theme,l?'light':'dark')){R.classList.toggle('uwb-light',l);bDark.setAttribute('aria-pressed',l?'false':'true');bDark.innerHTML=svg(l?'sun':'moon')}else theme()});
@@ -234,7 +238,7 @@ function place(){
  if(h&&h!==lastH){lastH=h;R.style.setProperty('--uwb-h',h+'px');later()}
  R.style.setProperty('--uwb-u',(chip.hidden?0:h)+'px');
  y=typeof f==='function'?f(h):($(f)||D.body).getBoundingClientRect().top;
- /* 자막을 켜면 body 가 자막 띠만큼 짧아진다(museum-hud.js) */
+ /* 자막을 켜면 body 가 자막 띠만큼 짧아진다(usannote-hud.js) */
  var bh=R.classList.contains('mhud-cc')?D.body.getBoundingClientRect().bottom:innerHeight,b=Math.max(8,Math.round(bh-y+(SLUG==='world-architecture-3d'&&innerWidth<1000?0:8)))+'px';
  if(b!==place.b){place.b=b;R.style.setProperty('--uwb-b',b)}}
 var lt=0;function later(){clearTimeout(lt);lt=setTimeout(function(){W.dispatchEvent(new Event('resize'))},60)}
