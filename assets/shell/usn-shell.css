@@ -69,10 +69,11 @@ html.ux-land .usn-lock{ width:100vh; height:100vw; left:100vw; transform-origin:
 html.usn-locked :is(.usn-cap,.usn-chips,.usn-quad){ opacity:0 !important; visibility:hidden !important; } html.usn-locked body{ overflow:hidden; }
 /* 숨는 시간과 곡선은 assets/hud-config.json(fadeTransitionMs · fadeEasing) 한 곳에서 정한다. 돌아올 때는 0.25초 */
 html.usn-hide .usn-cap{ opacity:0; visibility:hidden; pointer-events:none; transition:opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)),visibility 0s var(--unh-fade,1.05s); }
-/* 언어: 지구본 옆 작은 ▾, 열면 딥 네이비·골드 목록 */
-.usn-cap button[data-k="lang"]{ gap:4px; min-width:46px; padding:0 7px 0 9px; } .usn-cap button[data-k="lang"]::after{ content:""; flex:none; border:3.5px solid transparent; border-top:4.5px solid currentColor; border-bottom:0; opacity:.85; transition:transform .16s; } .usn-cap button[data-k="lang"][aria-expanded="true"]::after{ transform:rotate(180deg); }
+/* 언어: 지구본만 단추 한가운데에 둔다(▾ 없음, 홈 헤더와 같다). 열면 딥 네이비·골드 목록 */
+.usn-cap button[data-k="lang"]{ -webkit-appearance:none; appearance:none; background-image:none; }
+@media (max-width:349px){ .usn-cap button{ min-width:33px; padding:0 6px; } .usn-cap button[data-k="lang"]{ min-width:40px; padding:0 5px 0 6px; } }
 .usn-menu{ min-width:176px !important; padding:6px !important; border-color:rgba(244,201,93,.55) !important; border-radius:14px !important; background:#0c1b31 !important; } .usn-menu [aria-selected="true"]{ color:#f4c95d !important; font-weight:700; } .usn-menu [aria-selected="true"]::after{ content:""; flex:none; width:6px; height:11px; margin:-4px 3px 0 auto; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
-.usn-toast{ position:absolute; left:50%; top:64px; transform:translateX(-50%); max-width:calc(100% - 32px); padding:10px 16px; border-radius:10px; background:rgba(10,20,37,.96); border:1px solid var(--usn-line); color:#EFE8D6; font-size:14px; font-weight:600; line-height:1.400; opacity:0; transition:opacity .2s ease; } .usn-toast.on{ opacity:1; }
+.usn-toast{ position:absolute; z-index:4; left:50%; top:64px; transform:translateX(-50%); box-sizing:border-box; width:max-content; max-width:calc(100% - 32px); padding:10px 16px; border-radius:10px; background:rgba(10,20,37,.96); border:1px solid var(--usn-line); color:#EFE8D6; font-size:14px; font-weight:600; line-height:1.400; opacity:0; transition:opacity .2s ease; } .usn-toast.on{ opacity:1; }
 
 /* 연표 한 줄 */
 .usn-peek{ position:absolute; left:0; right:0; bottom:0; padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px)); background:linear-gradient(transparent,rgba(6,12,22,.82) 45%); opacity:0; transform:translateY(8px); transition:opacity .35s ease,transform .35s ease; }

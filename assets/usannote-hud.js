@@ -26,14 +26,16 @@
   var cfg = assign({}, DEFAULTS);
   var CONFIG_URL = new URL('hud-config.json', (doc.currentScript && doc.currentScript.src) || new URL('/assets/usannote-hud.js', location.href)).href;
 
-  /* 스페셜 4편. fade: 숨길 조작 요소 · cap: 설명(자막) · audio: 페이지가 이미 가진 현장음 버튼
+  /* 스페셜 4편과 번외 01. land: 1 = 화면 방향을 잠글 수 없는 기기(아이폰 등)에서도 지도 9편처럼 화면을 90도 돌려 가로로 보여 준다(html.ux-land). 그 편의 배치가 html.ux-land 를 따라야 켤 수 있다
+     fade: 숨길 조작 요소 · cap: 설명(자막) · audio: 페이지가 이미 가진 현장음 버튼
      slot: 낭독 MP3 폴더. specials/<slot>/audio/<ko|en|ja|zh-tw|zh-cn>/ch01.mp3 … 가 실제 파일이면 [낭독] 버튼이 저절로 나타난다.
      지금은 0바이트 자리표시 파일이라 숨어 있다(404 도 나지 않는다). 같은 이름의 완성 MP3 로 덮어쓰면 끝이고 코드는 고치지 않는다 */
   var PAGES = {
     '20000-leagues-3d':      { fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'nautilus' },
     'chibi-battle-3d':       { fade: 'header,footer,#reset', cap: '#card', audio: '#snd', slot: 'chibi' },
     'divine-comedy-3d':      { fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'comedy' },
-    'journey-to-the-west-3d':{ fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'journey' }
+    'journey-to-the-west-3d':{ fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'journey' },
+    'stardust-3d':           { fade: 'header,footer', cap: '#cap', audio: '#snd', land: 1 }
   };
   var MAP_BUTTONS = {
     fullscreen: '#mapFsPort', rotate: '#mapFsLand',
@@ -163,6 +165,7 @@
       toast(tx().nofs); clearTimeout(timer); root.classList.add('unh-idle');
     },
     rotate: function () {
+      if (page.land && (laid() || innerHeight > innerWidth)) return turnLand();
       var o = screen.orientation, to = innerWidth > innerHeight ? 'portrait' : 'landscape', mine = !fsEl() && canFs();
       if (!o || !o.lock || !matchMedia('(pointer:coarse)').matches) return toast(tx().turn);
       /* 안드로이드 크롬은 전체화면일 때만 돌려 준다. 실패하면 원래 화면으로 되돌린다 */
@@ -174,6 +177,27 @@
     audio: function () { var b = sndBtn(); if (b) b.click(); },
     cc: function () { root.classList.toggle('unh-nocap'); }
   };
+  /* 세로 → 가로: 전체화면 + 방향 잠금을 먼저 쓰고, 그래도 세로면 화면 전체를 90도 돌린다. 다시 누르면 처음 화면으로 돌아간다 */
+  var landFs = false;
+  function laid() { return root.classList.contains('ux-land'); }
+  function setLand(on) {
+    if (on === laid()) return;
+    root.classList.toggle('ux-land', on);
+    window.dispatchEvent(new Event('resize'));
+    if (!on && landFs) { landFs = false; if (fsEl()) (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc); }
+  }
+  function turnLand() {
+    if (laid()) return setLand(false);
+    var o = screen.orientation, mine = !fsEl() && canFs();
+    (mine ? enterFs() : Promise.resolve()).then(function () { landFs = mine; }, function () {})
+      .then(function () { return o && o.lock ? o.lock('landscape') : 0; }).catch(function () {})
+      .then(function () { setTimeout(function () { if (innerHeight > innerWidth) setLand(true); else landFs = false; }, 260); });
+  }
+  if (page && page.land) {
+    /* 기기를 실제로 눕히거나 전체화면에서 나오면 돌려 둔 것을 푼다 */
+    addEventListener('resize', function () { if (laid() && innerWidth > innerHeight) { landFs = false; setLand(false); } });
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (t) { doc.addEventListener(t, function () { if (!fsEl() && landFs) { landFs = false; setLand(false); } }); });
+  }
   function usable(k) {
     if (k === 'audio') return !!page.audio; /* 소리가 없는 편에는 소리 버튼을 만들지 않는다 */
     if (k === 'cc') return !!page.cap;

@@ -34,10 +34,10 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
-<script async src="assets/usannote-logo-live.js?v=1.6.1"></script>
-<script async src="assets/usannote-loader.js?v=2.7.1" data-home></script>
+<script async src="assets/usannote-logo-live.js?v=1.8"></script>
+<script async src="assets/usannote-loader.js?v=3.0" data-home></script>
 <script>
-(function(){try{var t=localStorage.getItem('usan_theme');if(['navy','light','dark','pink','orange'].indexOf(t)<0)t='navy';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','navy');}})();
+(function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
 <script>
 /* 🌐 언어 자동 감지 — 공유 링크(?lang=) → localStorage['usan_lang'] → navigator.language (en · ja · zh-TW/HK/MO/Hant → zh-TW · 그 밖의 zh → zh-CN · 그 외 ko) */
@@ -1318,9 +1318,6 @@ html[data-lang="ko"] .d-sum,html[data-lang="en"] .d-sum{word-break:keep-all}
 .theme-pop .thm-grid .thm + .thm{margin-top:0}
 .theme-pop .thm-grid .thm[data-theme="light"]{--thm-bg:#FAF6EE;--thm-ink:#0E1E36;--thm-bd:#D8CEBC}
 .theme-pop .thm-grid .thm[data-theme="dark"]{--thm-bg:#162235;--thm-ink:#F5F7FA;--thm-bd:#2D405C}
-.theme-pop .thm-grid .thm[data-theme="pink"]{--thm-bg:#FCE8EE;--thm-ink:#4A1828;--thm-bd:#E7B7C5}
-.theme-pop .thm-grid .thm[data-theme="orange"]{--thm-bg:#A6654C;--thm-ink:#FFFFFF;--thm-bd:#8F513B}
-.theme-pop .thm-grid .thm[data-theme="orange"][aria-pressed="true"]{border-color:#8F513B;box-shadow:0 0 0 1px #8F513B}
 .theme-pop .thm-grid .thm .tp-lbl{flex:0 1 auto;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .theme-pop .thm-grid .thm .tp-check{position:absolute;right:5px;top:50%;transform:translateY(-50%);font-size:11.5px;font-weight:900;color:var(--thm-ink)}
 .theme-pop .thm-grid .thm:hover{filter:brightness(.975)}
@@ -1706,8 +1703,7 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
 #usanSplash{position:fixed;inset:0;z-index:2147483000;display:block;overflow:hidden;background:radial-gradient(circle at 50% 42%,#13284A 0%,#0B172B 70%,#07101F 100%);opacity:1;transition:opacity .42s ease;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Pretendard",sans-serif}
 #usanSplash.usn-out{opacity:0;pointer-events:none}
 #usanSplash[hidden]{display:none!important}
-#usanSplash{--w:clamp(84px,15vh,124px)}
-#usanSplash .usn-umb{position:absolute;left:calc(50% - var(--w)*32/42);top:calc(46% - var(--w)*34.5/42);width:calc(var(--w)*64/42);height:calc(var(--w)*64/42);pointer-events:none}
+#usanSplash .usn-umb{--v:max(.62px,min(100vw / 390,100vh / 800));position:absolute;left:calc(50% - var(--v)*70);top:calc(46.33% - var(--v)*76);width:calc(var(--v)*140);height:calc(var(--v)*145);pointer-events:none;animation:usn-late .15s linear .35s backwards}@keyframes usn-late{from{opacity:0}}
 #usanSplash .usn-umb svg{display:block;width:100%;height:100%;overflow:visible}
 #usanSplash .usn-rain,#usanSplash .usn-rain canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #usanSplash .usn-prog{position:absolute;left:50%;bottom:calc(42px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:74px;height:2.5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;z-index:4;pointer-events:none}
@@ -1899,8 +1895,7 @@ html:not([data-lang="ko"]) .card.acc.c34 .c34-head .meta{width:auto;min-width:11
 <style id="usan-opus-1228">
 /* ══════════════════════════════════════════════════════════════════
    🏛 Opus v2 museum editorial × live 기능 합체 (2026-12-28)
-   · 기본 테마 = 딥 네이비(navy) — Opus v2 박물관 에디토리얼 톤
-   · 아이보리(light)·다크·핑크·오렌지 기존 테마 그대로 동작
+   · 고를 수 있는 테마 = 아이보리(light, 기본) · 다크 (2026-12-31). navy·pink·orange 규칙은 남아 있지만 쓰지 않는다
    ══════════════════════════════════════════════════════════════════ */
 :root{
   --serif:'Hahmlet','Nanum Myeongjo','Noto Serif KR','Apple Myungjo','Noto Serif JP','Noto Serif TC','Noto Serif SC',Georgia,serif;
@@ -2122,8 +2117,6 @@ html[data-theme="navy"] footer .foot-ask{color:var(--ftr-dim)}
 html[data-theme="navy"] footer .foot-invite{color:var(--ftr-dim)}
 
 /* ── 9) 설정 팝오버 — 딥 네이비 테마 버튼 ──────────────────────── */
-.theme-pop .thm-grid .thm[data-theme="navy"]{--thm-bg:#0E1E36;--thm-ink:#F2EFE6;--thm-bd:#D9B154}
-.theme-pop .thm-grid .thm[data-theme="navy"][aria-pressed="true"]{border-color:#F4C95D;box-shadow:0 0 0 1px #F4C95D}
 html[data-theme="navy"] .theme-pop{border-color:rgba(242,239,230,.16);box-shadow:0 18px 40px rgba(0,0,0,.55)}
 html[data-theme="navy"] .theme-pop .thm[aria-pressed="true"],html[data-theme="navy"] .theme-pop .lng[aria-pressed="true"]{border-color:var(--now);background:rgba(244,201,93,.10)}
 html[data-theme="navy"] .theme-pop .tp-check{color:var(--now)}
@@ -2761,7 +2754,7 @@ html[data-theme="dark"] .plainbar .cnt{ background:rgba(244,201,93,.14); border-
 /* ④ 뮤지엄 딥네이비 푸터 — 12px 라운드 스퀘어 시스템 통일 */
 html footer#astraFooter{
   position:relative; margin:24px 0 0; padding:0; width:100%; overflow:hidden; border-radius:0;
-  background:radial-gradient(130% 90% at 88% 0%, rgba(244,201,93,.11) 0%, rgba(244,201,93,0) 52%), linear-gradient(180deg,#0C1C33 0%,#0A1628 100%);
+  background:radial-gradient(130% 90% at 88% 0%, rgba(244,201,93,.11) 0%, rgba(244,201,93,0) 52%), linear-gradient(180deg,var(--ft-a,#0C1C33) 0%,var(--ft-b,#0A1628) 100%);
   border:0; border-top:1px solid rgba(244,201,93,.36); color:#E9EEF6; font-family:var(--sans); font-size:12px; text-align:left;
 }
 html footer#astraFooter canvas.ft-rain-cv{
@@ -3039,6 +3032,26 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
 /* ☔ 2026-12-29 메인 헤더·푸터 로고: 0·1 비 흐름 + 황금빛 우산 튕김 복구 (단일 금테 유지 · index.html only) */
 /* 헤더 배지 배경 (비는 assets/usannote-logo-live.js). 여기 색은 첫 그림용 기본값이고, 탭에 따라 바뀌는 색은 UsanLogoLive.setTheme 이 assets/theme-map.json 에서 읽어 넣는다 */
 html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ background:#0E1B2B; }
+/* 접힌 우산이 펴지기 전(공용 파일이 붙기 전)에 펴진 우산이 잠깐 보이지 않게 한다. 2.5초 안에 붙지 않으면 스스로 풀린다 */
+.hs-stage[data-usan-fold] > svg > :not(rect){ visibility:hidden; }
+/* 카테고리 탭: 헤더·푸터 배경과 두 배너의 0·1 비 = 그 카테고리 색 (2026-12-31)
+   값은 assets/theme-map.json 의 band·color → UsanLogoLive.setTheme 이 우산 마크와 같은 순간에 --usn-band · --usn-rain · --usn-rain-2 와 data-usn-cat 을 <html> 에 넣는다
+   '전체' 탭은 변수가 비어 아래의 기본값(원래 헤더 색 --hdr-bg · 원래 푸터 그라데이션 · 원래 비 다섯 색)이 그대로 나온다. 비를 그리는 캔버스는 --r0 ~ --r4 를 읽는다 */
+@property --ft-a{ syntax:"<color>"; inherits:false; initial-value:#0C1C33; }
+@property --ft-b{ syntax:"<color>"; inherits:false; initial-value:#0A1628; }
+@property --r0{ syntax:"<color>"; inherits:false; initial-value:#F4C95D; }
+@property --r1{ syntax:"<color>"; inherits:false; initial-value:#8FD7FF; }
+@property --r2{ syntax:"<color>"; inherits:false; initial-value:#E8B4B8; }
+@property --r3{ syntax:"<color>"; inherits:false; initial-value:#8ED5C2; }
+@property --r4{ syntax:"<color>"; inherits:false; initial-value:#B9B2F2; }
+html[data-theme] body header.top{ background-color:var(--usn-band,var(--hdr-bg)); transition:background-color .4s ease; }
+html[data-theme]:not([data-theme="navy"]){ background-color:var(--usn-band,var(--hdr-bg)); transition:background-color .4s ease; }
+html footer#astraFooter{ --ft-a:var(--usn-band,#0C1C33); --ft-b:var(--usn-band,#0A1628); transition:--ft-a .4s ease,--ft-b .4s ease; }
+#hdrDropCv,#ftrDropCv{ --r0:var(--usn-rain,#F4C95D); --r1:var(--usn-rain-2,#8FD7FF); --r2:var(--usn-rain,#E8B4B8); --r3:var(--usn-rain-2,#8ED5C2); --r4:var(--usn-rain,#B9B2F2); transition:--r0 .4s ease,--r1 .4s ease,--r2 .4s ease,--r3 .4s ease,--r4 .4s ease; }
+/* 틴트 배경에서 작은 글자 대비 4.5:1 이상 */
+html[data-usn-cat] footer#astraFooter .ft-tag{ color:rgba(228,236,247,.66); }
+html[data-usn-cat] footer#astraFooter .ft-copy{ color:rgba(226,234,246,.62); }
+@media (prefers-reduced-motion:reduce){ html[data-theme]:not([data-theme="navy"]),html[data-theme] body header.top,html footer#astraFooter,#hdrDropCv,#ftrDropCv{ transition:none; } }
 /* 푸터 배지 — .ft-logo 안 .hs-stage */
 html body footer#astraFooter .ft-logo{ display:block!important; padding:0!important; }
 html body footer#astraFooter .ft-logo > .hs-stage{ position:relative; display:block; width:100%; height:100%; border-radius:12px; overflow:hidden; isolation:isolate; background:#0E1B2B; }
@@ -4210,8 +4223,8 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=6">
-<link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.0">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=7">
+<link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.1">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [멍 때리기 배경화면 | 단어장 / 언어 | 설정]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
 html[data-theme] body header.top #hdrCapsule{ --cs:56px; display:flex!important; flex-direction:column!important; width:var(--cs)!important; min-width:var(--cs)!important; max-width:var(--cs)!important; height:var(--cs)!important; min-height:var(--cs)!important; flex:0 0 var(--cs)!important; margin:-2px 0 -2px 8px!important; border-radius:12px!important; }
@@ -4274,14 +4287,15 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </head>
 <body>
 
-<!-- 🎬 2026-12-31 v6 첫 화면 (세션 첫 진입 1회): 얇은 한 줄 우산 마크 하나. 이름 글자·시계 바늘 없음.
-     우산은 assets/usannote-loader.js 의 UMBRELLA 와 같은 도형, 비도 그 파일의 scene() 이 그린다 -->
+<!-- 🎬 2026-12-31 v7 첫 화면 (세션 첫 진입 1회): 전편 로딩 화면과 같은 우산·시계·꼬리 달린 0·1 비. 이름 글자 없음.
+     움직이는 우산과 비는 assets/usannote-loader.js 의 mark()·scene() 이 넣는다. 아래 SVG 는 그 파일이 늦을 때만 보이는 같은 도형 -->
 <div id="usanSplash" aria-label="usannote.com">
   <div class="usn-rain" id="usanSplashRain" aria-hidden="true"><canvas class="usl-cv"></canvas></div>
   <div class="usn-umb" aria-hidden="true">
-    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <path d="M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85zM32 19.15v-2.8" fill="#12294B" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <svg viewBox="-70 315 140 145" aria-hidden="true" focusable="false" fill="none" stroke="#FFFFFF" stroke-width="9.6" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#12294B" d="M-53.7 398.5C-53.7 369.17 -29.66 345.4 0 345.4 29.66 345.4 53.7 369.17 53.7 398.5C45.11 390.7 35.44 390.7 26.85 398.5C18.26 390.7 8.59 390.7 0 398.5C-8.59 390.7 -18.26 390.7 -26.85 398.5C-35.44 390.7 -45.11 390.7 -53.7 398.5Z"/>
+      <path d="M0 373.4L13.9 380.6M0 373.4V356.6" stroke="#F2C95E" stroke-width="8.2"/>
+      <path d="M0 337.2V346M0 397.5V431.2a13.35 13.35 0 0 1-26.7 0"/>
     </svg>
   </div>
   <div class="usn-prog" aria-hidden="true"><i id="usanSplashBar"></i></div>
@@ -4289,7 +4303,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </div>
 <noscript><style>#usanSplash{display:none!important}</style></noscript>
 <script>
-/* 🎬 v6 첫 화면: sessionStorage usannote_splash_seen_v1 (세션 첫 진입 1회) · 터치/클릭/ESC 즉시 스킵
+/* 🎬 v7 첫 화면: sessionStorage usannote_splash_seen_v1 (세션 첫 진입 1회) · 터치/클릭/ESC 즉시 스킵
    · prefers-reduced-motion 즉시 숨김 · 움직임은 모두 CSS 와 워커가 맡아 본문을 읽는 동안에도 끊기지 않는다 */
 (function(){
   var KEY='usannote_splash_seen_v1';
@@ -4350,7 +4364,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
     <div class="brandrow">
       <a class="brand-mark hs-mark" href="./" aria-label="우산노트 홈">
         <span class="hs-stage" data-usan-logo-live>
-          <!-- 2026-12-31: 우산·시계바늘은 이 SVG, 떨어지고 튕기는 0·1 비는 assets/usannote-logo-live.js -->
+          <!-- 2026-12-31: 우산·시계바늘은 이 SVG, 떨어지고 튕기는 0·1 비와 첫 진입 '팡!' 은 assets/usannote-logo-live.js (푸터 마크와 같은 코드) -->
           <svg class="hs-umb bm-badge" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
   <rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/>
   <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1B2B" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
@@ -4361,6 +4375,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </svg>
         </span>
       </a>
+      <script>(function(s){ var m=window.matchMedia; if(!s||(m&&m('(prefers-reduced-motion: reduce)').matches)) return; s.setAttribute('data-usan-fold',''); setTimeout(function(){ s.removeAttribute('data-usan-fold'); },2500); if(window.UsanLogoLive) window.UsanLogoLive.scan(); })(document.querySelector('.hs-mark .hs-stage'));</script>
       <div class="brandcol">
         <div class="brandtop">
           <div class="brand-name">Usan Note</div>
@@ -4407,11 +4422,8 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
               <span class="tp-title-tools"><input type="color" class="tp-color" id="tpCustomColor" value="#3c5a78" aria-label="커스텀 색" title="커스텀 색"><button type="button" class="tp-ico-btn tp-color-reset" id="tpCustomReset" aria-label="기본색 복원" title="기본색 복원" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button></span>
             </div>
             <div class="thm-grid" role="group" aria-label="테마 선택">
-            <button type="button" class="thm" data-theme="navy" aria-pressed="true"><span class="tp-lbl">딥 네이비</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="light" aria-pressed="false"><span class="tp-lbl">아이보리</span><span class="tp-check" aria-hidden="true">✓</span></button>
+            <button type="button" class="thm" data-theme="light" aria-pressed="true"><span class="tp-lbl">아이보리</span><span class="tp-check" aria-hidden="true">✓</span></button>
             <button type="button" class="thm" data-theme="dark" aria-pressed="false"><span class="tp-lbl">다크</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="pink" aria-pressed="false"><span class="tp-lbl">핑크</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            <button type="button" class="thm" data-theme="orange" aria-pressed="false"><span class="tp-lbl">오렌지</span><span class="tp-check" aria-hidden="true">✓</span></button>
             </div>
             <div class="tp-order" id="tpOrder">
               <div class="tp-title-row tp-title-row-order">
@@ -5938,16 +5950,23 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
 <script>
 (function(){
-  /* ── 🎨 4색 테마 (화이트 · 다크 · 핑크 · 민트) · localStorage['usan_theme'] ── */
-  var THEMES = ['navy', 'light', 'dark', 'pink', 'orange'];
+  /* ── 🎨 2색 테마 (아이보리 기본 · 다크) · localStorage['usan_theme'] · 없앤 딥 네이비·핑크·오렌지가 저장돼 있으면 아이보리로 연다 ── */
+  var THEMES = ['light', 'dark'];
   var THEME_BG = { navy: '#0E1E36', light: '#FAF7F0', dark: '#0b1420', pink: '#fff3f7', orange: '#FCF8F4' };
+  /* 휴대폰 주소창 색. 헤더와 같은 색을 쓰던 딥 네이비·커스텀 색에서는 탭에 따라 바뀌는 헤더 색(--usn-band)을 따라간다 */
+  var barBase = '';
+  function setBar(c){
+    var h = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), b = h.style.getPropertyValue('--usn-band').trim();
+    if (c) barBase = c; if (m && barBase) m.setAttribute('content', b && (h.getAttribute('data-theme') === 'navy' || h.getAttribute('data-ua-accent') === '1') ? b : barBase);
+  }
+  document.addEventListener('usannote:theme', function(){ setBar(); });
   function applyTheme(t, save){
-    if (THEMES.indexOf(t) < 0) t = 'navy';
+    if (THEMES.indexOf(t) < 0) t = 'light';
     document.documentElement.setAttribute('data-theme', t);
     Array.prototype.forEach.call(document.querySelectorAll('.thm'), function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-theme') === t ? 'true' : 'false');
     });
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEME_BG[t]);
+    setBar(THEME_BG[t]);
     if (save){ try { localStorage.setItem('usan_theme', t); } catch(e){} }
     /* 🎨 내 테마 색이 켜져 있으면 새 테마 배경 기준으로 명암 자동 재계산 */
     try { if (typeof customAccent !== 'undefined' && customAccent && typeof applyCustomAccent === 'function') applyCustomAccent(customAccent, false); else if (typeof syncColorInput === 'function') syncColorInput(); } catch(e){}
@@ -5955,8 +5974,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   Array.prototype.forEach.call(document.querySelectorAll('.thm'), function(b){
     b.addEventListener('click', function(){ applyTheme(b.getAttribute('data-theme'), true); });
   });
-  window.addEventListener('storage', function(ev){ if (ev.key === 'usan_theme') applyTheme(ev.newValue || 'navy', false); });
-  var bootTheme = 'navy';
+  window.addEventListener('storage', function(ev){ if (ev.key === 'usan_theme') applyTheme(ev.newValue || 'light', false); });
+  var bootTheme = 'light';
   try { var ts = localStorage.getItem('usan_theme'); if (THEMES.indexOf(ts) >= 0) bootTheme = ts; } catch(e){}
   applyTheme(bootTheme, false);
 
@@ -6047,7 +6066,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     var tabDark = th === 'dark';
     root.style.setProperty('--ua-ac-tab', _cRgb2Hex(_cEnsure(rgb, [tabDark ? [15,28,44] : [236,230,216]], 3, tabDark ? white : [0,0,0])));
     root.setAttribute('data-ua-accent', '1');
-    var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute('content', _cRgb2Hex(deep));
+    setBar(_cRgb2Hex(deep));
     if (persist){ try { localStorage.setItem(CUSTOM_ACCENT_LS, customAccent); } catch(e){} }
     var ci = document.getElementById('tpCustomColor'); if (ci) ci.value = customAccent;
     var rs = document.getElementById('tpCustomReset'); if (rs) rs.disabled = false;
@@ -6060,7 +6079,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     UA_AC_KEYS.forEach(function(k){ root.style.removeProperty(k); });
     try { localStorage.removeItem(CUSTOM_ACCENT_LS); } catch(e){}
     var th = root.getAttribute('data-theme');
-    var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute('content', THEME_BG[th] || THEME_BG.light);
+    setBar(THEME_BG[th] || THEME_BG.light);
     syncColorInput();
     var rs = document.getElementById('tpCustomReset'); if (rs) rs.disabled = true;
   }
@@ -6788,7 +6807,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     subpanels.forEach(function(p){ p.hidden = p.id !== 'subpanel-' + sub; });
     /* 히어로 스포트라이트(대항해시대)는 전체 탭에서만 */
     var hero = document.getElementById('astraHero'); if (hero) hero.hidden = (sub !== 'all');
-    /* 위·아래 브랜드 마크 색 = 탭의 data-mark-theme (assets/theme-map.json 의 카테고리 이름) */
+    /* 위·아래 브랜드 마크 · 헤더·푸터 배경 · 배너의 0·1 비 색 = 탭의 data-mark-theme (assets/theme-map.json 의 카테고리 이름) */
     window.USAN_LOGO_THEME = (active && active.dataset.markTheme) || 'all';
     if (window.UsanLogoLive) window.UsanLogoLive.setTheme(window.USAN_LOGO_THEME);
     centerSubTab(active, !!push);
@@ -6830,6 +6849,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (p === 'drone' || p === 'auto'){ activateSub('all', false); return; }
   }
   applyHash();
+  /* 색 지도를 미리 읽어 둔다: 첫 탭을 누를 때도 밑줄과 배경·비·마크가 함께 바뀐다 */
+  if (!window.USAN_LOGO_THEME){ window.USAN_LOGO_THEME = 'all'; if (window.UsanLogoLive) window.UsanLogoLive.setTheme('all'); }
   window.addEventListener('hashchange', applyHash);
 
   /* ── MP3 강의: ▶ 바로 듣기 → 클릭할 때만 인라인 오디오 재생기(preload none) 생성 ── */
@@ -9153,19 +9174,29 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   /* 로고 배지의 0·1 비는 assets/usannote-logo-live.js 가 맡는다. 여기는 헤더·푸터 배너의 옅은 방울만 */
 
   /* ════════════════════════════════════════════════════════════════════
-     B. 헤더 · 푸터 배너 — 초저밀도 보석 5색 0·1 한 방울 낙하 (배경 레이어)
-        · 톤다운 보석 5색(골드·아이스블루·샴페인로즈·에메랄드민트·라벤더) 랜덤
+     B. 헤더 · 푸터 배너 — 초저밀도 0·1 한 방울 낙하 (배경 레이어)
+        · 전체 탭은 톤다운 보석 5색(골드·아이스블루·샴페인로즈·에메랄드민트·라벤더) 랜덤, 카테고리 탭은 그 색의 두 톤(assets/theme-map.json)
         · rgba alpha 0.18~0.38 (글씨 가독성 보호)
         · 1~2px 수직 꼬리(잔상) + 배너 하단 경계선 착지 리플(타원 물결 · 0.5s 페이드아웃)
         · 헤더 동시 4~7방울(pool 7) · 푸터 동시 3~5방울(pool 5)
      ════════════════════════════════════════════════════════════════════ */
+  /* 지금 색. 캔버스의 --r0 ~ --r4 를 읽어 배경과 같은 곡선으로 바뀐다. 전체 탭 = 보석 5색, 카테고리 탭 = 그 색의 두 톤 */
   var JEWEL = [
     [244,201,93],   // 골드 #F4C95D
     [143,215,255],  // 아이스 블루 #8FD7FF
     [232,180,184],  // 샴페인 로즈 #E8B4B8
     [142,213,194],  // 에메랄드 민트 #8ED5C2
     [185,178,242]   // 라벤더 #B9B2F2
-  ];
+  ], toneTill = 0;
+  function rgbOf(c, old){
+    var h = /^\s*#([0-9a-f]{6})\s*$/i.exec(c || ''), m = /rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)/.exec(c || '');
+    return h ? [0,2,4].map(function(i){ return parseInt(h[1].substr(i,2),16); }) : m ? [m[1],m[2],m[3]].map(Math.round) : old;
+  }
+  function readTone(){ if (!items.length) return; var s = getComputedStyle(items[0].canvas); JEWEL = JEWEL.map(function(o, i){ return rgbOf(s.getPropertyValue('--r' + i), o); }); }
+  /* 카테고리 색은 보석 5색보다 어두우므로 그만큼만(최대 1.4배) 진하게 그려 어느 탭에서나 비의 밝기가 같다 */
+  function lift(c){ return Math.min(1.4, Math.max(1, 186 / (c[0]*.299 + c[1]*.587 + c[2]*.114))); }
+  /* 탭이 바뀐 뒤 0.6초 동안만 전환 중인 색을 읽는다 */
+  document.addEventListener('usannote:theme', function(){ toneTill = performance.now() + 600; readTone(); repaint(); setTimeout(function(){ readTone(); repaint(); }, 640); });   /* 그리기가 멈춰 있었어도 마지막 색은 맞춘다 */
   var RIP = 0.5;                     // 착지 리플 수명(초)
   var BAND_CFG = {
     hdr: { id:'hdr', pool:7, speed:[27, 41], gap:[0.18, 1.05], fs:[9.5, 13.0], alpha:[0.18, 0.38], tail:[13, 24], seed:11.3 },
@@ -9218,7 +9249,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       var y = -6 + p * (landY + 6);
       var rgb = JEWEL[d.ci];
       var fadeIn = Math.min(1, p * 9 + 0.15);          // 상단 진입 시 자연스럽게 나타남
-      var al = d.al * fadeIn;
+      var al = d.al * fadeIn * lift(rgb);
       ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
       /* 꼬리(잔상): 글자 뒤 위쪽으로 아주 옅은 1~1.6px 수직 그라디언트 */
       var ty0 = y - d.fs * 0.78 - d.tl, ty1 = y - d.fs * 0.25;
@@ -9243,7 +9274,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       var q = age / RIP;
       var rgb2 = JEWEL[d2.ci];
       var rx = 2.2 + q * 11.5, ry = Math.max(0.6, rx * 0.26);
-      var ra = d2.al * 0.95 * Math.pow(1 - q, 1.5);
+      var ra = d2.al * lift(rgb2) * 0.95 * Math.pow(1 - q, 1.5);
       ctx.strokeStyle = 'rgba(' + rgb2[0] + ',' + rgb2[1] + ',' + rgb2[2] + ',' + ra.toFixed(3) + ')';
       ctx.lineWidth = 1.5 - 0.4 * q;                   // 얇은 타원 물결 1~1.5px
       ctx.beginPath();
@@ -9307,6 +9338,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     raf = 0;
     if (frozen !== null || rm) return;
     if (!t0) t0 = now;
+    if (performance.now() < toneTill) readTone();
     paintAll((now - t0) / 1000);
     raf = requestAnimationFrame(tick);
   }
@@ -9330,7 +9362,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       var el = document.getElementById(bands[k].id);
       if (el) items.push({ canvas: el, ctx: el.getContext('2d'), kind: 'band', cfg: bands[k].cfg, w:0, h:0, slots:null });
     }
-    fitAll();
+    readTone(); fitAll();
     if (window.ResizeObserver){
       var ro = new ResizeObserver(function(){ fitAll(); repaint(); });
       for (var j=0;j<items.length;j++) ro.observe(items[j].canvas);
@@ -10855,7 +10887,8 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
-<script src="assets/usannote-wordbook.js?v=6" data-work="home" defer></script>
-<script src="assets/ambient/ambient-studio.js?v=3.0.2" defer></script>
+<script src="assets/usannote-wordbook.js?v=7" data-work="home" defer></script>
+<script src="assets/shell/usn-shell.js?v=2.0" defer></script>
+<script src="assets/ambient/ambient-studio.js?v=3.1" defer></script>
 </body>
 </html>

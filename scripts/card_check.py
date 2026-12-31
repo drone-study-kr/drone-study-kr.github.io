@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 VIEWS = [(360, 780), (390, 844), (844, 390), (1440, 900)]
-THEMES = ['navy', 'light', 'dark', 'pink', 'orange']
+THEMES = ['light', 'dark']
 LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN']
 
 JS = r'''() => {
@@ -79,7 +79,7 @@ def main():
     base = f'http://127.0.0.1:{srv.server_port}/'
     chrome = os.environ.get('USAN_QA_CHROME') or shutil.which('google-chrome')
     fails, seen, errs = {}, 0, []
-    views, themes, langs = (VIEWS[1:2], ['navy'], ['ko']) if args.selftest else (VIEWS, THEMES, LANGS)
+    views, themes, langs = (VIEWS[1:2], ['light'], ['ko']) if args.selftest else (VIEWS, THEMES, LANGS)
     with sync_playwright() as p:
         br = p.chromium.launch(**({'executable_path': chrome} if chrome else {}))
         for w, h in views:

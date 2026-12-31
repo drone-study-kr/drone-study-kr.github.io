@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우산노트 로딩 화면 6종</title>
+<meta name="claude:search" content="우산노트 로딩 화면 여섯 가지 색을 나란히 재생해 보는 페이지. 0과 1 숫자비가 꼬리를 끌며 떨어지고, 접힌 우산이 펴지면서 숫자가 흩어지고, 시계의 긴 침이 딱딱 움직인다. 로딩 시간을 고르고 칸을 누르면 전체 화면으로 재생된다. 밝은 바탕에 남색, 적갈색, 보라, 초록, 청록, 황토색 화면이 놓여 있다.">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:#F5F4EF;color:#1D2433;font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:22px 16px 48px}
+h1{margin:0;font-size:26px;line-height:1.2}
+p{margin:6px 0 20px;color:#555B68;font-size:15px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #1D2433;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>우산노트 로딩 화면 6종</h1>
+<p>칸을 누르면 전체 화면으로 재생됩니다. 재생 중에 화면을 누르면 로딩이 그 순간 끝납니다.</p>
+<style>
+#grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
+#grid button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.name{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:8px;align-items:center;margin-bottom:10px;font-weight:700;font-size:16px;line-height:1.3}
+.name i{width:20px;height:20px;border-radius:6px}
+.name small{grid-column:2;font-weight:500;font-size:13px;color:#555B68}
+.pane{display:block;position:relative;aspect-ratio:390/844;overflow:hidden}
+@media(min-width:760px){#grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}.name{font-size:19px}}
+#len{margin:0 0 26px;padding:0;border:0}#len legend{padding:0;margin-bottom:8px;font-weight:700;font-size:15px}
+#len div{display:flex;flex-wrap:wrap;gap:8px}
+#len button{min-height:44px;padding:0 14px;border:1px solid #1D243355;border-radius:10px;background:none;font-size:15px;font-weight:600}
+#len button[aria-pressed=true]{background:#1D2433;border-color:#1D2433;color:#fff}
+#full{position:fixed;inset:0;z-index:9;display:none;color:#fff}
+#full.on{display:block}
+#next{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center}
+#next b{font-size:32px;line-height:1.2}#next span{font-size:15px;opacity:.85}
+#next div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+#next button{min-height:46px;padding:0 18px;border:1px solid #ffffff70;border-radius:10px;background:none;font-weight:600}
+#next button:focus-visible{outline-color:#fff}
+#next>*{transition:opacity .2s}#full.play #next>*{opacity:0;visibility:hidden}
+#full.wait #next{visibility:hidden}#load{position:absolute;inset:0}
+</style>
+<fieldset id="len"><legend>전체 화면에서 볼 로딩 시간</legend><div></div></fieldset>
+<div id="grid"></div>
+</main>
+<div id="full" role="dialog" aria-modal="true" aria-label="전체 화면 재생">
+  <div id="next"><b id="nt"></b><span id="ns"></span><div><button id="again" type="button">다시 보기</button><button id="other" type="button">다음 색 보기</button><button id="close" type="button">닫기</button></div></div>
+  <div id="load"></div>
+</div>
+<script src="umbrella-loader.js"></script>
+<script>
+{
+const LIST=[['world','세계사','로마 제국'],['war','전쟁사','2차 세계대전'],['religion','종교·문명','성경의 역사'],['economy','경제사','돈의 권력 이동사'],['science','과학·우주','원자에서 우주까지'],['art','3D 명작관','세계 10대 건축물']];
+const $=i=>document.getElementById(i),U=window.UmbrellaLoader,LOAD=6700,LENS=[[200,'0.2초 (생략)'],[900,'0.9초'],[2000,'2초'],[4000,'4초 (안내)'],[7000,'7초 (12시 완주)']];let len=7000; // 견본의 로딩 시간. 긴 침이 한 바퀴 돌아 12시에 닿는 길이
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('grid').innerHTML=LIST.map(([k,n,d],i)=>`<button type="button" data-i="${i}"><span class="name"><i style="background:${U.themes[k].fill}"></i><span>${n} ${U.themes[k].fill}</span><small>${d}</small></span><span class="pane" style="background:${U.themes[k].bg[8]}"></span></button>`).join('');
+// 작은 칸: 보이는 동안만 되풀이해 재생
+const panes=[...document.querySelectorAll('.pane')].map((el,i)=>({el,k:LIST[i][0],see:false,l:null}));
+let open=false;
+function start(p){p.l=U.mount(p.el,{theme:p.k,still:still?3:0,notes:false});if(!still&&(!p.see||open))p.l.pause();}
+panes.forEach(start);
+const io=new IntersectionObserver(es=>es.forEach(e=>{const p=panes.find(q=>q.el===e.target);p.see=e.isIntersecting;if(p.l&&!still)p.see&&!open?p.l.resume():p.l.pause();}));
+panes.forEach(p=>io.observe(p.el));
+if(!still)setInterval(()=>panes.forEach(p=>{if(p.l&&p.l.time()*1000>=LOAD){const l=p.l;p.l=null;l.finish().then(()=>setTimeout(()=>start(p),350));}}),50);
+// 로딩 시간 고르기
+$('len').lastElementChild.innerHTML=LENS.map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${v===len}">${n}</button>`).join('');
+$('len').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;len=+b.dataset.v;$('len').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+// 전체 화면
+let cur=0,l=null,timer=0,from=null;
+function done(){if(!l)return;clearTimeout(timer);const q=l;l=null;q.finish().then(()=>{$('load').style.display='none';$('full').classList.remove('play','wait');$('again').focus({preventScroll:true});});}
+function play(i){cur=(i+LIST.length)%LIST.length;const [k,n,d]=LIST[cur];if(l){l.destroy();clearTimeout(timer);}
+  $('next').style.background=U.themes[k].fill;$('nt').textContent=d;$('ns').textContent=n+' · 다음 장면이 여기서 시작됩니다';
+  $('full').classList.add('on','play','wait');$('full').style.background=U.themes[k].bg[8];$('load').style.display='block';document.body.style.overflow='hidden';open=true;panes.forEach(p=>p.l&&!still&&p.l.pause());
+  l=U.show($('load'),{theme:k,onShow:()=>$('full').classList.remove('wait')});timer=setTimeout(done,len);}
+function shut(){if(l){l.destroy();l=null;}clearTimeout(timer);$('full').classList.remove('on');document.body.style.overflow='';open=false;if(!still)panes.forEach(p=>p.l&&p.see&&p.l.resume());if(from)from.focus({preventScroll:true});}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){from=b;play(+b.dataset.i);}});
+$('load').addEventListener('click',done);$('again').onclick=()=>play(cur);$('other').onclick=()=>play(cur+1);$('close').onclick=shut;
+addEventListener('keydown',e=>{if(open&&e.key==='Escape')shut();});
+}
+</script>
+</body>
+</html>
