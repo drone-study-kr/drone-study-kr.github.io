@@ -199,8 +199,8 @@ function zoomTo(v,now){ U.zt=U.clampZ(v); if(Math.abs(U.zt-1)<.02) U.zt=1; U.put
 function label(){ var t=(1/U.zt).toFixed(1)+'×'; if(Z.val.textContent!==t) Z.val.textContent=t; Z.val.setAttribute('aria-label',T('zre')+' ('+t+')'); Z.in.disabled=U.zt<=.451; Z.out.disabled=U.zt>=2.499; }
 $('.usn-zoom',chip).addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return; e.stopPropagation(); var k=+b.getAttribute('data-z'); zoomTo(k?U.zt*(k>0?1.18:1/1.18):1); });
 Z.auto.addEventListener('click',function(e){ e.stopPropagation(); setAuto(!autoOn()); wake(); });
-function autoOn(){ var gg=glb(); if(MAP) return !(gg&&gg.v2&&gg.v2.free()); return U.auto; }
-function setAuto(on){ if(MAP){ var gg=glb(); if(!gg||!gg.v2) return; if(on) gg.v2.follow(); else gg.v2.stop(); } else { U.auto=on; redraw(); } U.put('autocam_v1:'+U.slug,on?null:'0'); sync(); }
+function autoOn(){ var gg=glb(); if(MAP) return !(gg&&gg.v2&&gg.v2.free()&&!(w.USAN_KEEP&&USAN_KEEP.held())); return U.auto; } /* 손으로 만지는 동안 잠깐 비켜 있는 것(USAN_KEEP)은 OFF 가 아니다 */
+function setAuto(on){ if(MAP){ var gg=glb(); if(!gg||!gg.v2) return; if(w.USAN_KEEP) USAN_KEEP.drop(); if(on) gg.v2.follow(); else gg.v2.stop(); } else { U.auto=on; redraw(); } U.put('autocam_v1:'+U.slug,on?null:'0'); sync(); }
 
 /* 두 손가락·휠: 자동 카메라를 끄지 않고 배율만 바꾼다. 손가락 하나는 그대로 엔진이 받는다 */
 var pt={}, pin=null;
