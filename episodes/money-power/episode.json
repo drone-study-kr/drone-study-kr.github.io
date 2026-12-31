@@ -96,11 +96,11 @@
    ],
    "arrows": [],
    "fronts": [],
-   "quote": {"sheet": "m1", "who": "헤로도토스", "role": "『역사』 1권 94절", "date": "", "tag": "", "lines": ["“리디아인들은 우리가 아는 한, 처음으로 금화와 은화를 주조해 사용한 사람들이다.”"], "cap": "", "t0": 33.7, "t1": 39.39, "c": "#f3b83f"},
+   "quote": {"sheet": "m1", "who": "헤로도토스", "role": "『역사』 1권 94절", "date": "", "tag": "", "lines": ["“리디아인들은 우리가 아는 한, 처음으로 금화와 은화를 주조해 사용한 사람들이다.”"], "cap": "", "t0": 33.7, "t1": 39.39, "c": "#f3b83f", "fig": "herodotus"},
    "reg": "",
    "vb0": [510, 30, 312, 114],
    "vb": [510, -3.4799999999999898, 312, 180.95999999999998],
-   "endYear": 1024
+   "endYear": 1024, "figures": ["herodotus"]
   },
   {
    "no": 2,
@@ -134,11 +134,11 @@
     {"ll": [[11.25, 43.77], [3.22, 51.21]], "color": "coin", "sea": false, "ship": 0, "label": "환어음", "lx": 7.36, "ly": 47.71, "la": "middle", "st": 3}
    ],
    "fronts": [],
-   "quote": {"sheet": "m2", "who": "토마스 아퀴나스", "role": "『신학대전』 II-II, q.78", "date": "", "tag": "", "lines": ["“돈을 빌려준 대가로 이자를 받는 것은, 그 자체로 부당하다.”"], "cap": "", "t0": 40.42, "t1": 44.02, "c": "#7cc6ff"},
+   "quote": {"sheet": "m2", "who": "토마스 아퀴나스", "role": "『신학대전』 II-II, q.78", "date": "", "tag": "", "lines": ["“돈을 빌려준 대가로 이자를 받는 것은, 그 자체로 부당하다.”"], "cap": "", "t0": 40.42, "t1": 44.02, "c": "#7cc6ff", "fig": "aquinas"},
    "reg": "",
    "vb0": [432, 21, 120, 60],
    "vb": [432, 16.200000000000003, 120, 69.6],
-   "M21": 512
+   "M21": 512, "figures": ["aquinas"]
   },
   {
    "no": 3,
@@ -177,11 +177,11 @@
     {"ll": [[3.22, 51.21], [-0.09, 51.51]], "color": "sky", "sea": false, "ship": 0, "label": "", "lx": 0, "ly": 0, "la": "middle", "st": 5}
    ],
    "fronts": [],
-   "quote": {"sheet": "m3", "who": "코시모 데 메디치", "role": "『피렌체사』 7권 · 마키아벨리 기록", "date": "", "tag": "", "lines": ["“두 자루의 장밋빛 천이면, 신사가 될 수 있다.”"], "cap": "", "t0": 38.01, "t1": 41.32, "c": "#ff8c7e"},
+   "quote": {"sheet": "m3", "who": "코시모 데 메디치", "role": "『피렌체사』 7권 · 마키아벨리 기록", "date": "", "tag": "", "lines": ["“두 자루의 장밋빛 천이면, 신사가 될 수 있다.”"], "cap": "", "t0": 38.01, "t1": 41.32, "c": "#ff8c7e", "fig": "cosimo"},
    "reg": "",
    "vb0": [435, 24, 75, 43.5],
    "vb": [435, 24, 75, 43.5],
-   "M21": 512
+   "M21": 512, "figures": ["cosimo"]
   },
   {
    "no": 4,
@@ -213,11 +213,11 @@
     {"ll": [[4.45, 52.95], [3.5, 52.3], [2.2, 51.4], [1.42, 50.93], [-1.5, 50.1], [-5.9, 48.9], [-10.5, 44], [-12.5, 38], [-15.6, 33.6], [-19.4, 28], [-21.5, 19], [-21.4, 14], [-19.5, 8], [-18, 1], [-22, -8], [-24, -18], [-16, -29], [0, -34.2], [14, -35.4], [20, -36.6], [30, -35.2], [42, -28], [50.5, -25.9], [53, -19], [60, -14.5], [80, -9], [98, -7.6], [104.2, -6.7], [105.6, -6]], "color": "paper", "sea": true, "ship": 1, "label": "", "lx": 0, "ly": 0, "la": "middle", "st": 1}
    ],
    "fronts": [],
-   "quote": {"sheet": "m4", "who": "찰스 맥케이", "role": "『대중의 미친 환상』(1852년판 서문)", "date": "", "tag": "", "lines": ["“사람들은 떼지어 생각하고, 떼지어 미쳐 가며, 제정신은 하나씩 천천히 되찾는다.”"], "cap": "", "t0": 40.94, "t1": 49.01, "c": "#f6c35a"},
+   "quote": {"sheet": "m4", "who": "찰스 맥케이", "role": "『대중의 미친 환상』(1852년판 서문)", "date": "", "tag": "", "lines": ["“사람들은 떼지어 생각하고, 떼지어 미쳐 가며, 제정신은 하나씩 천천히 되찾는다.”"], "cap": "", "t0": 40.94, "t1": 49.01, "c": "#f6c35a", "fig": "mackay"},
    "reg": "",
    "vb0": [354, 6, 468, 306],
    "vb": [354, 6, 468, 306],
-   "M21": 4096
+   "M21": 4096, "figures": ["mackay"]
   },
   {
    "no": 5,
@@ -255,11 +255,11 @@
     {"ll": [[-0.09, 51.51], [151.2, -33.87]], "color": "coin", "sea": false, "ship": 0, "label": "", "lx": 0, "ly": 0, "la": "middle", "st": 4}
    ],
    "fronts": [],
-   "quote": {"sheet": "m5", "who": "애덤 스미스", "role": "『국부론』(1776)", "date": "", "tag": "", "lines": ["“돈은 유통의 큰 수레바퀴요, 상업의 위대한 도구다.”"], "cap": "", "t0": 37.56, "t1": 41.91, "c": "#8ee8cf"},
+   "quote": {"sheet": "m5", "who": "애덤 스미스", "role": "『국부론』(1776)", "date": "", "tag": "", "lines": ["“돈은 유통의 큰 수레바퀴요, 상업의 위대한 도구다.”"], "cap": "", "t0": 37.56, "t1": 41.91, "c": "#8ee8cf", "fig": "smith"},
    "reg": "",
    "vb0": [0, -6, 945, 312],
    "vb": [0, -124.04999999999995, 945, 548.0999999999999],
-   "M21": 512
+   "M21": 512, "figures": ["smith"]
   },
   {
    "no": 6,
@@ -288,10 +288,10 @@
    ],
    "arrows": [],
    "fronts": [],
-   "quote": {"sheet": "m6", "who": "프랭클린 D. 루즈벨트", "role": "1933.3.4 첫 취임 연설", "date": "", "tag": "", "lines": ["“환전상들은 우리 문명의 성전 높은 자리에서 도망쳤습니다.”"], "cap": "", "t0": 37.83, "t1": 42.38, "c": "#9bd8ff"},
+   "quote": {"sheet": "m6", "who": "프랭클린 D. 루즈벨트", "role": "1933.3.4 첫 취임 연설", "date": "", "tag": "", "lines": ["“환전상들은 우리 문명의 성전 높은 자리에서 도망쳤습니다.”"], "cap": "", "t0": 37.83, "t1": 42.38, "c": "#9bd8ff", "fig": "fdr"},
    "reg": "",
    "vb0": [72, 36, 180, 78],
-   "vb": [72, 22.800000000000004, 180, 104.39999999999999]
+   "vb": [72, 22.800000000000004, 180, 104.39999999999999], "figures": ["fdr"]
   },
   {
    "no": 7,
@@ -327,11 +327,11 @@
     {"ll": [[139.69, 35.68], [-77.04, 38.9]], "color": "steel", "sea": false, "ship": 0, "label": "", "lx": 0, "ly": 0, "la": "middle", "st": 1}
    ],
    "fronts": [],
-   "quote": {"sheet": "m7", "who": "리처드 닉슨", "role": "1971.8.15 TV 연설", "date": "", "tag": "", "lines": ["“재무장관에게 미국 달러의 금 태환을 일시적으로 중단하도록 지시했습니다.”"], "cap": "", "t0": 7.01, "t1": 11.86, "c": "#ffd166"},
+   "quote": {"sheet": "m7", "who": "리처드 닉슨", "role": "1971.8.15 TV 연설", "date": "", "tag": "", "lines": ["“재무장관에게 미국 달러의 금 태환을 일시적으로 중단하도록 지시했습니다.”"], "cap": "", "t0": 7.01, "t1": 11.86, "c": "#ffd166", "fig": "nixon"},
    "reg": "",
    "vb0": [0, -6, 945, 252],
    "vb": [0, -154.04999999999995, 945, 548.0999999999999],
-   "M21": 512
+   "M21": 512, "figures": ["nixon"]
   },
   {
    "no": 8,
@@ -366,7 +366,7 @@
     {"ll": [[-74, 40.71], [126.98, 37.57]], "color": "alarm", "sea": false, "ship": 0, "label": "", "lx": 0, "ly": 0, "la": "middle", "st": 1}
    ],
    "fronts": [],
-   "quote": {"sheet": "m8", "who": "워런 버핏", "role": "버크셔 해서웨이 2001년 주주서한", "date": "", "tag": "", "lines": ["“물이 빠져나갈 때가 되어서야, 누가 벌거벗고 있었는지 알게 된다.”"], "cap": "", "t0": 36.11, "t1": 41.26, "c": "#7fd98b"},
+   "quote": {"sheet": "m8", "who": "워런 버핏", "role": "버크셔 해서웨이 2001년 주주서한", "date": "", "tag": "", "lines": ["“물이 빠져나갈 때가 되어서야, 누가 벌거벗고 있었는지 알게 된다.”"], "cap": "", "t0": 36.11, "t1": 41.26, "c": "#7fd98b", "fig": "buffett"},
    "reg": "",
    "vb0": [540, -6, 960, 162],
    "vb": [540, -203.39999999999998, 960, 556.8],
@@ -374,6 +374,16 @@
   }
  ],
  "flow": ["주화·교자", "이자 금지", "메디치", "VOC·튤립", "영란은행", "1929 대공황", "닉슨 쇼크", "IMF·리먼"],
+ "figures": {
+  "herodotus": {"img": "../../assets/portraits/512/herodotus.webp?v=20261231", "n": ["헤로도토스", "Herodotus", "ヘロドトス", "希羅多德", "希罗多德"], "r": ["그리스 역사가 · BC 484년경~BC 425년경", "Greek historian · c.484–c.425 BC", "ギリシャの歴史家 · 紀元前484年頃〜紀元前425年頃", "希臘歷史學家 · 約西元前484–約西元前425", "希腊历史学家 · 约公元前484–约公元前425"], "b": "im"},
+  "aquinas": {"img": "../../assets/portraits/512/aquinas.webp?v=20261231", "n": ["토마스 아퀴나스", "Thomas Aquinas", "トマス・アクィナス", "湯瑪斯·阿奎那", "托马斯·阿奎那"], "r": ["중세 신학자 · 1225년경~1274", "Medieval theologian · c.1225–1274", "中世の神学者 · 1225年頃〜1274", "中世紀神學家 · 約1225–1274", "中世纪神学家 · 约1225–1274"], "b": "im"},
+  "cosimo": {"img": "../../assets/portraits/512/cosimo.webp?v=20261231", "n": ["코시모 데 메디치", "Cosimo de’ Medici", "コジモ・デ・メディチ", "科西莫·德·麥地奇", "科西莫·德·美第奇"], "r": ["피렌체 은행가 · 1389~1464", "Florentine banker · 1389–1464", "フィレンツェの銀行家 · 1389〜1464", "佛羅倫斯銀行家 · 1389–1464", "佛罗伦萨银行家 · 1389–1464"], "b": "im"},
+  "mackay": {"img": "../../assets/portraits/512/mackay.webp?v=20261231", "n": ["찰스 맥케이", "Charles Mackay", "チャールズ・マッケイ", "查爾斯·麥凱", "查尔斯·麦凯"], "r": ["스코틀랜드 작가 · 1814~1889", "Scottish author · 1814–1889", "スコットランドの作家 · 1814〜1889", "蘇格蘭作家 · 1814–1889", "苏格兰作家 · 1814–1889"], "b": "im"},
+  "smith": {"img": "../../assets/portraits/512/smith.webp?v=20261231", "n": ["애덤 스미스", "Adam Smith", "アダム・スミス", "亞當·斯密", "亚当·斯密"], "r": ["경제학자, 『국부론』 저자 · 1723~1790", "Economist, author of The Wealth of Nations · 1723–1790", "経済学者、『国富論』の著者 · 1723〜1790", "經濟學家、《國富論》作者 · 1723–1790", "经济学家、《国富论》作者 · 1723–1790"], "b": "im"},
+  "fdr": {"img": "../../assets/portraits/512/fdr.webp?v=20261231", "n": ["프랭클린 D. 루스벨트", "Franklin D. Roosevelt", "フランクリン・D・ルーズベルト", "富蘭克林·D·羅斯福", "富兰克林·D·罗斯福"], "r": ["미국 제32대 대통령 · 1882~1945", "32nd president of the United States · 1882–1945", "アメリカ合衆国 第32代大統領 · 1882〜1945", "美國第32任總統 · 1882–1945", "美国第32任总统 · 1882–1945"], "b": "im"},
+  "nixon": {"img": "../../assets/portraits/512/nixon.webp?v=20261231", "n": ["리처드 닉슨", "Richard Nixon", "リチャード・ニクソン", "理察·尼克森", "理查德·尼克松"], "r": ["미국 제37대 대통령 · 1913~1994", "37th president of the United States · 1913–1994", "アメリカ合衆国 第37代大統領 · 1913〜1994", "美國第37任總統 · 1913–1994", "美国第37任总统 · 1913–1994"], "b": "im"},
+  "buffett": {"img": "../../assets/portraits/512/buffett.webp?v=20261231", "n": ["워런 버핏", "Warren Buffett", "ウォーレン・バフェット", "華倫·巴菲特", "沃伦·巴菲特"], "r": ["버크셔 해서웨이", "Berkshire Hathaway", "バークシャー・ハサウェイ", "波克夏·海瑟威", "伯克希尔·哈撒韦"]}
+ },
  "quoteArt": {
   "m1": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><defs><clipPath id=\"qcm01\"><circle cx=\"32\" cy=\"32\" r=\"31\"/></clipPath><radialGradient id=\"qgm01\" cx=\"50%\" cy=\"28%\" r=\"78%\"><stop offset=\"0\" stop-color=\"#7a5524\"/><stop offset=\"1\" stop-color=\"#16100a\"/></radialGradient></defs><g clip-path=\"url(#qcm01)\"><rect width=\"64\" height=\"64\" fill=\"url(#qgm01)\"/><circle cx=\"32\" cy=\"28\" r=\"23\" fill=\"#fff\" opacity=\".10\"/><path d=\"M3 66 C6 51 17 45 32 45 C47 45 58 51 61 66 Z\" fill=\"#e9e2d0\" stroke=\"#0a1420\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M20 47 L32 58 L44 47 L48 51 L32 64 L16 51 Z\" fill=\"#b8893a\"/><path d=\"M27 40 H37 V50 C35 52 29 52 27 50 Z\" fill=\"#c9976a\"/><path d=\"M20.5 29 C20.5 20 26 16 32 16 C38 16 43.5 20 43.5 29 C43.5 40 38 46.5 32 47.5 C26 46.5 20.5 40 20.5 29 Z\" fill=\"#e7b98b\" stroke=\"#0a1420\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M20 30 C19 24 20 19 23 16 L21 33 Z\" fill=\"#5a4a3a\"/><path d=\"M44 30 C45 24 44 19 41 16 L43 33 Z\" fill=\"#5a4a3a\"/><path d=\"M21 17 C22 11 27 7 32 7 C37 7 42 11 43 17 L41 21 C38 16 35 15 32 15 C29 15 26 16 23 21 Z\" fill=\"#6a5a48\" stroke=\"#0a1420\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M21.5 18.5 C26 15.5 38 15.5 42.5 18.5 L42 22 C38 19 26 19 22 22 Z\" fill=\"#e0b24c\" stroke=\"#0a1420\" stroke-width=\".7\"/><path d=\"M23.0 27.4 L29.6 29.2\" stroke=\"#4a3a2c\" stroke-width=\"2.4\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M41.0 27.4 L34.4 29.2\" stroke=\"#4a3a2c\" stroke-width=\"2.4\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"26.4\" cy=\"30.9\" rx=\"2.0\" ry=\"1.35\" fill=\"#15110e\"/><ellipse cx=\"37.6\" cy=\"30.9\" rx=\"2.0\" ry=\"1.35\" fill=\"#15110e\"/><circle cx=\"27.0\" cy=\"30.4\" r=\".55\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"38.2\" cy=\"30.4\" r=\".55\" fill=\"#fff\" opacity=\".85\"/><path d=\"M32 31.4 L31 36.4 L33.6 36.8\" fill=\"none\" stroke=\"#a5703f\" stroke-width=\"1.15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22 36 C22 45 26.5 51.5 32 54.5 C37.5 51.5 42 45 42 36 C40 42 37 44 32 44 C27 44 24 42 22 36 Z\" fill=\"#6a5a48\" stroke=\"#0a1420\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M25.5 39.4 C28 36.8 36 36.8 38.5 39.4\" fill=\"none\" stroke=\"#6a5a48\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"30.2\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".14\" stroke-width=\"1.2\"/></g></svg>",
   "m2": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\" focusable=\"false\"><defs><clipPath id=\"qcm02\"><circle cx=\"32\" cy=\"32\" r=\"31\"/></clipPath><radialGradient id=\"qgm02\" cx=\"50%\" cy=\"28%\" r=\"78%\"><stop offset=\"0\" stop-color=\"#1c4f7a\"/><stop offset=\"1\" stop-color=\"#081826\"/></radialGradient></defs><g clip-path=\"url(#qcm02)\"><rect width=\"64\" height=\"64\" fill=\"url(#qgm02)\"/><circle cx=\"32\" cy=\"28\" r=\"23\" fill=\"#fff\" opacity=\".10\"/><path d=\"M3 66 C6 51 17 45 32 45 C47 45 58 51 61 66 Z\" fill=\"#eef1f4\" stroke=\"#0a1420\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M8 66 C10 55 19 49 28 47 L32 58 L36 47 C45 49 54 55 56 66 Z\" fill=\"#1b1e24\" stroke=\"#0a1420\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M28 48 L32 55 L36 48\" fill=\"none\" stroke=\"#eef1f4\" stroke-width=\"2\"/><path d=\"M27 40 H37 V50 C35 52 29 52 27 50 Z\" fill=\"#d9b28c\"/><path d=\"M30 52 C30 56 31 60 32 62 C33 60 34 56 34 52 Z\" fill=\"#cfc7b8\"/><path d=\"M20.5 29 C20.5 20 26 16 32 16 C38 16 43.5 20 43.5 29 C43.5 40 38 46.5 32 47.5 C26 46.5 20.5 40 20.5 29 Z\" fill=\"#f0c9a2\" stroke=\"#0a1420\" stroke-width=\".9\" stroke-linejoin=\"round\"/><path d=\"M20.5 26 C19.5 21 22 17 26 15.5 L24 30 Z\" fill=\"#4a3c2c\"/><path d=\"M43.5 26 C44.5 21 42 17 38 15.5 L40 30 Z\" fill=\"#4a3c2c\"/><path d=\"M24 16 C26 13 30 11.5 32 11.5 C34 11.5 38 13 40 16 C37 14.5 27 14.5 24 16 Z\" fill=\"#4a3c2c\"/><path d=\"M23.0 27.3 L29.6 29.1\" stroke=\"#3a2e22\" stroke-width=\"2.0\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M41.0 27.3 L34.4 29.1\" stroke=\"#3a2e22\" stroke-width=\"2.0\" stroke-linecap=\"round\" fill=\"none\"/><ellipse cx=\"26.4\" cy=\"30.8\" rx=\"1.9\" ry=\"1.2\" fill=\"#15110e\"/><ellipse cx=\"37.6\" cy=\"30.8\" rx=\"1.9\" ry=\"1.2\" fill=\"#15110e\"/><circle cx=\"27.0\" cy=\"30.3\" r=\".55\" fill=\"#fff\" opacity=\".85\"/><circle cx=\"38.2\" cy=\"30.3\" r=\".55\" fill=\"#fff\" opacity=\".85\"/><path d=\"M32 31.4 L31 36.4 L33.6 36.8\" fill=\"none\" stroke=\"#ad7750\" stroke-width=\"1.15\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M29 41.2 Q32 42.0 35 41.2\" fill=\"none\" stroke=\"#8a4c3e\" stroke-width=\"1.25\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"30.2\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".14\" stroke-width=\"1.2\"/></g></svg>",

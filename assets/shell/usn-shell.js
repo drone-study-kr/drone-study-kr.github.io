@@ -498,9 +498,11 @@ function place(){
     /* 명언 자막 바: 자막 글, 서명, 거리 칩, 2×2 와 겹치지 않는 첫 자리에 앉힌다 */
     var sb=$('#speechBar'), s0=sb&&box(sb); root.classList.toggle('usn-sbup',!!sb);
     /* 낮은 화면에 오른쪽 판이 있으면(폰 가로 탐험) 위로 쌓을 높이가 없다. 지도 안, 2×2 왼쪽에 폭을 맞춰 앉힌다 */
-    var sm=box(mb), nar=!!(sb&&quad&&!fs&&H<=520&&sm.r<W-60); root.classList.toggle('usn-sbside',nar);
+    var sm=box(mb), nar=!!(sb&&quad&&!fs&&H<=520&&sm.r<W-60), low=!!(sb&&!nar&&!fs&&H<=520&&W>=700); root.classList.toggle('usn-sbside',nar||low);
     if(nar){ var sl=sm.l+10, sr=rr-quad.offsetWidth-10; v('--usn-sw',sr-sl); v('--usn-sx',(sl+sr)/2); s0=box(sb); }
-    if(s0&&s0.r-s0.l>120){ var at=function(e,x,y){ var ew=e.offsetWidth, eh=e.offsetHeight, yb=H-(parseFloat(css[y])||0); return {l:rr-x-ew-4,r:rr-x+4,t:yb-eh,b:yb}; }, xr=parseFloat(css['--usn-xr'])||0, seat=[at(wm,0,'--usn-wb')].concat(nar?[]:[at(chip,xr,'--usn-xb')],quad?[at(quad,0,'--usn-qb')]:[],txt('#gvCap'));
+    /* 판이 없는 낮은 화면은 서명·2×2 왼쪽에 앉힌다(거리 칩은 카드가 떠 있는 동안 비킨다). 위로 쌓으면 위쪽 조작에 닿는다 */
+    if(low){ var lr=rr-Math.max(ww,quad?quad.offsetWidth:0)-10, ll=Math.max(12,lr-640); v('--usn-sw',lr-ll); v('--usn-sx',(ll+lr)/2); s0=box(sb); }
+    if(s0&&s0.r-s0.l>120){ var at=function(e,x,y){ var ew=e.offsetWidth, eh=e.offsetHeight, yb=H-(parseFloat(css[y])||0); return {l:rr-x-ew-4,r:rr-x+4,t:yb-eh,b:yb}; }, xr=parseFloat(css['--usn-xr'])||0, seat=[at(wm,0,'--usn-wb')].concat(nar||low?[]:[at(chip,xr,'--usn-xb')],quad?[at(quad,0,'--usn-qb')]:[],txt('#gvCap'),fs||nar||low?[]:rects('#legend').filter(function(o){ return o.t>H*.6; }));
       v('--usn-sb',hitY(s0.l,s0.r,sb.offsetHeight,fs||ft>=H?base:H-ft+8,seat)); }
     capPos(W,H,fs); return;
   }

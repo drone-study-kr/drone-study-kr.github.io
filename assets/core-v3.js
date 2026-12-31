@@ -1266,7 +1266,7 @@ html.mv2 #card .fchip{ background:none !important; color:var(--hb-ink2) !importa
 html.mv2 #card .figs-h{ display:none; }
 html.mv2 #card .figs-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:10px !important; }
 html.mv2 #card .fig{ padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; margin:0; }
-html.mv2 #card .fig-frame{ border-radius:0 !important; border:1px solid rgba(210,171,99,.65) !important; padding:3px; background:#17130c; box-shadow:none !important; } html.mv2 #card .fig-frame::after{ display:none; } html.mv2 #card .fig-frame img{ border-radius:0; }
+html.mv2 #card .fig-frame{ background:none; box-shadow:none !important; } html.mv2 #card .fig-frame .mv-bd{ left:50%; bottom:-3px; transform:translateX(-50%); white-space:nowrap; font-size:10.5px; padding:2px 7px; border-radius:99px; }
 html.mv2 #card .fig figcaption{ margin-top:7px; gap:2px; } html.mv2 #card .fig figcaption b{ font-size:13px; font-weight:600; letter-spacing:-.04em; color:var(--hb-ink); word-break:keep-all; } html.mv2 #card .fig figcaption span{ font-size:11.5px; font-weight:500; line-height:1.4; color:var(--hb-ink2); word-break:keep-all; }
 html.mv2:not(.mv-wide) #card figcaption:has(.mv-src) > span:not(.mv-src){ display:none; }
 html.mv2 .mv-bd{ position:absolute; left:6px; bottom:6px; max-width:calc(100% - 12px); padding:3px 7px; border-radius:4px; font:600 11px/1.3 var(--sans); background:rgba(8,14,23,.88); color:#d9d4c8; } html.mv2 .mv-bd.mv-im{ background:var(--mv-brass); color:#1b1408; }
@@ -1333,7 +1333,7 @@ html.mv2 .hyb-set :is(.hyb-seg,.hyb-seg2) button[aria-checked="true"]{ backgroun
 html.mv2:not(.ux-fs) body .speechbar{ bottom:calc(var(--mvf) + 60px); border-color:var(--mv-ring); }
 html.mv2 body .speechbar.on{ opacity:1 !important; background:#0e1723 !important; }
 html.mv2 body #vocPanel{ background:var(--hb-panel-solid) !important; border-color:var(--hb-line) !important; }
-html.mv2 .speechbar .pt{ border-color:rgba(210,171,99,.65); } html.mv2 .speechbar .sbtag{ background:var(--mv-brass); }
+html.mv2 .speechbar .sbtag{ background:var(--mv-brass); }
 
 /* ── 전체화면: 예전 전체화면 구조를 그대로 쓰되 색과 버튼만 맞춘다 ── */
 html.mv2.ux-fs body #gvFooter{ background:linear-gradient(transparent,rgba(5,8,14,.9) 30%) !important; border:0 !important; --hb-ink:#efe9dc; --hb-ink2:#a9adb3; --hb-bg:#080e17; --hb-line:rgba(210,190,150,.2); }
@@ -3354,22 +3354,21 @@ html.desc-fold .side{ border-radius:14px !important; }
 #card .figs-h::after{ content:""; flex:1 1 auto; height:1px; background:linear-gradient(90deg,rgba(233,189,108,.42),rgba(233,189,108,0)); }
 #card .figs-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(112px,1fr)); gap:10px; }
 #card .fig{ margin:0; min-width:0; display:flex; flex-direction:column; gap:5px; }
-#card .fig-frame{ position:relative; display:block; aspect-ratio:4/5; overflow:hidden; border-radius:8px;
-  background:radial-gradient(120% 100% at 50% 0%, #16263d 0%, #0b1728 62%, #071120 100%);
-  border:1px solid rgba(233,189,108,.46);
-  box-shadow:0 6px 16px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.04); }
-#card .fig-frame::after{ content:""; position:absolute; inset:0; pointer-events:none; border-radius:7px;
-  box-shadow:inset 0 0 0 1px rgba(7,17,32,.55), inset 0 0 22px rgba(4,10,20,.45); }
-#card .fig-frame img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
+/* 초상화는 512×512 원형 메달리온(assets/portraits/512). 금테가 그림 안에 있어 액자선을 따로 긋지 않는다 */
+#card .fig-frame{ position:relative; display:block; aspect-ratio:1; border-radius:50%; background:#0b1626; box-shadow:0 6px 16px rgba(0,0,0,.42); }
+#card .fig-frame img{ display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; clip-path:circle(48.7%); }
 #card .fig figcaption{ display:flex; flex-direction:column; gap:1px; min-width:0; }
 #card .fig figcaption b{ font-size:12px; font-weight:800; color:#f4ecd8; line-height:1.25; letter-spacing:-.01em; }
+#card .fig .fig-im{ display:inline-block; margin-left:2px; padding:0 6px; border:1px solid rgba(217,184,108,.55); border-radius:99px; color:#d9b86c; font-style:normal; font-size:10px; font-weight:600; line-height:1.5; letter-spacing:0; white-space:nowrap; vertical-align:1px; }
 #card .fig figcaption span{ font-size:10.5px; font-weight:600; color:#a9b8c9; line-height:1.3; }
 @media (max-width:420px){ #card .figs-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 8px; } }
-/* 명대사 자막 바 초상화 — 44px 원형 → 4:5 뮤지엄 액자(실사 명화) */
-.speechbar .pt{ width:48px; min-width:48px; height:60px; flex:0 0 48px; border-radius:7px; overflow:hidden;
-  border:1px solid rgba(233,189,108,.72); background:#0b1728; box-shadow:0 4px 12px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.05); }
-.speechbar .pt img{ display:block; width:100%; height:100%; object-fit:cover; object-position:center top; }
-.speechbar .pt:empty{ display:none; }   /* 512px 초상화 원본을 구하기 전의 명언은 글만 보인다 */
+/* 명언 카드 초상화 — 9편 공통 60px 원형 메달리온 */
+.speechbar .pt{ width:60px; min-width:60px; height:60px; flex:0 0 60px; border-radius:50%; overflow:hidden; border:0; background:#0b1626; box-shadow:0 4px 12px rgba(0,0,0,.45); }
+.speechbar .pt:empty{ display:none; }   /* 초상이 없는 명언은 글만 보인다 */
+.speechbar .pt img{ display:block; width:100%; height:100%; object-fit:cover; transform:scale(1.03); }
+/* 카드 높이와 비켜 가기는 공용 셸(assets/shell/usn-shell.js 의 --usn-sb)이 맡는다. 여기서는 넓은 화면에서 지도 칸 가운데에 맞추기만 한다 */
+html.usn-map:not(.ux-land) body .speechbar{ left:var(--sb-x,50%); }
+html.usn-map body .speechbar .sbname{ flex-wrap:wrap; white-space:normal; } html.usn-map body .speechbar .sbname :is(b,span){ white-space:normal; min-width:0; overflow:visible; }   /* 긴 직함은 자르지 않고 다음 줄로 */
 
 /* ═══ [2026-12-29 #59507·#59518] 지도 좌하단 한 덩어리 캡슐 [세로폰 | 가로폰 | ▲] — 슬레이트 글래스 · 12px 라운드 · 1px 세로 헤어라인 ═══ */
 #mapCtrl{
@@ -5524,6 +5523,7 @@ function subCaptionHtml(S, p){
 var FIG_LANGS=['ko','en','ja','zh-TW','zh-CN'];
 var FIGURES=EP.figures||{};
 var SCENE_FIGS=SCENES.map(function(S){ return S.figures; });
+var FIG_IM=['상상화','Imagined','想像画','想像畫','想象画'];   /* figures[].b = im : 실제 얼굴 자료가 아니라 새로 빚은 초상 */
 var FIG_UI={ko:'이 장면의 위인', en:'Key figures', ja:'この場面の人物', 'zh-TW':'本場景人物', 'zh-CN':'本场景人物'};
 function figLangIdx(code){ for(var i=0;i<FIG_LANGS.length;i++) if(FIG_LANGS[i]===code) return i; return 0; }
 /* ── 장면 차트(episode.json charts): items[]=SVG, legend[], colors[], tables[], pointer=해설을 따라가는 점 ── */
@@ -5638,18 +5638,18 @@ function goldPtrUpdate(){
 
 if (CHP) (function ptrLoop(){ requestAnimationFrame(ptrLoop); if (dPlayingEra === CHP.scene || ptrS.on) goldPtrUpdate(); })();
 function figureGalleryHtml(sceneIdx, CS){
-  if (CH) return chartHtml(sceneIdx, CS);
-  var list=SCENE_FIGS[sceneIdx]||[]; if(!list.length) return '';
+  var chart=CH?chartHtml(sceneIdx, CS):'';   /* 차트가 있는 편(돈의 권력)은 차트 아래에 위인을 둔다 */
+  var list=SCENE_FIGS[sceneIdx]||[]; if(!list.length) return chart;
   var li=figLangIdx(I18N.ui||'ko');
   var h='<section class="figs" aria-label="'+esc(FIG_UI[FIG_LANGS[li]]||FIG_UI.ko)+'"><div class="figs-h"><span>'+esc(FIG_UI[FIG_LANGS[li]]||FIG_UI.ko)+'</span></div><div class="figs-grid">';
   list.forEach(function(id){
     var f=FIGURES[id]; if(!f) return;
     var nm=f.n[li]||f.n[0], rl=f.r[li]||f.r[0];
-    h+='<figure class="fig"><span class="fig-frame"><img src="'+USN.url(f.img)+'" alt="'+esc(nm)+'" width="320" height="400" loading="lazy" decoding="async">'+(window.MV2_FIG?window.MV2_FIG(id,I18N.ui||'ko','badge'):'')+'</span>'
-      +'<figcaption><b>'+esc(nm)+'</b><span>'+esc(rl)+'</span>'+(window.MV2_FIG?window.MV2_FIG(id,I18N.ui||'ko','src'):'')+'</figcaption></figure>';
+    h+='<figure class="fig"><span class="fig-frame"><img src="'+USN.url(f.img)+'" alt="'+esc(nm)+'" width="512" height="512" loading="lazy" decoding="async">'+(window.MV2_FIG?window.MV2_FIG(id,I18N.ui||'ko','badge'):'')+'</span>'
+      +'<figcaption><b>'+esc(nm)+(f.b==='im'?' <em class="fig-im">'+esc(FIG_IM[li])+'</em>':'')+'</b><span>'+esc(rl)+'</span>'+(window.MV2_FIG?window.MV2_FIG(id,I18N.ui||'ko','src'):'')+'</figcaption></figure>';
   });
   h+='</div></section>';
-  return h;
+  return chart+h;
 }
 /* 비교표(scenes[].table {head[], rows[{f:세력, name, c[]}]}) */
 function sceneTable(T){ return '<div class="cmpwrap"><table class="cmp"><thead><tr>' + T.head.map(function(x, i){ return '<th' + (i === 0 ? ' style="width:24%"' : '') + '>' + x + '</th>'; }).join('') + '</tr></thead><tbody>'
@@ -6064,23 +6064,28 @@ if (dAudio){
 /* ── 위인 명대사 초상화 · 자막 바 ── */
 var STAR = 'M0 -2.6 L0.76 -0.8 L2.7 -0.8 L1.15 0.4 L1.7 2.3 L0 1.1 L-1.7 2.3 L-1.15 0.4 L-2.7 -0.8 L-0.76 -0.8 Z';
 var PORTRAIT = EP.quoteArt || {};
-var sQuiet = false, sPreview = false, sHideT = 0, sFadeT = 0;
+/* 명언 카드는 9편이 이 한 규격을 쓴다: 금테 원형 초상 · 이름 · 직함과 날짜 · 문구 · 출처. 빈 칸은 만들지 않는다.
+   원본은 assets/quotes.json 이고 scripts/quotes_manager.py 가 episode.json 에 옮긴다. quote.fig = 초상화 이름(figures) */
+/* 공개 순서 문(gate)은 카드 글을 진행률만큼만 내주고 명언은 비워 둔다. 명언 카드는 뜨는 때를 스스로 정하므로 문을 거치지 않은 장면에서 읽는다 */
+function quoteScene(i){ return mergedScene(i, I18N.cap || I18N.ui, true); }
+function quoteFig(q){ return FIGURES[q.fig] || FIGURES[q.sheet]; }
+function quoteTime(q){ if (q.t0 != null) return q; var d = dAudio && isFinite(dAudio.duration) ? dAudio.duration : 0; return { t0: d ? d * .8 : 1e9, t1: d ? Math.min(d - .2, d * .8 + 6.5) : 1e9 }; }   /* 해설 녹음에 없는 명언은 장면이 끝나 갈 때 6.5초 보여 준다. 소리는 나지 않는다 */
+var sPreview = false, sHideT = 0, sFadeT = 0;
 function hideSpeech(now){
   clearTimeout(sHideT); sHideT = 0; clearTimeout(sFadeT); sFadeT = 0;
   var sb = $('#speechBar'); if (!sb) return;
   sb.classList.remove('on'); sb.setAttribute('aria-hidden', 'true');
   var qb = document.getElementById('quoteBtn'); if (qb) qb.setAttribute('aria-pressed', 'false');
-  sPreview = sQuiet = false;
+  sPreview = false;
 }
 function renderSpeech(S){
-  if (sQuiet && !(S && S.quote)) S = mergedScene(cur, I18N.cap || I18N.ui, true);   /* 재생 중에는 카드 글에서 명언이 빠져 있다 */
   var sb = $('#speechBar'), q = S && S.quote;
   if (!q){ sb.innerHTML = ''; return; }
-  sb.innerHTML = '<div class="pt" data-sheet="' + q.sheet + '">' + (FIGURES[q.sheet] ? '<img src="' + USN.url(FIGURES[q.sheet].img) + '" alt="" width="320" height="400" decoding="async">' : (PORTRAIT[q.sheet] || '')) + '</div>'
-    + '<div class="sbt"><div class="sbname"><b>' + q.who + '</b><span>' + q.role + ' · ' + q.date + '</span>'
+  sb.innerHTML = '<div class="pt" data-sheet="' + q.sheet + '">' + (quoteFig(q) ? '<img src="' + USN.url(quoteFig(q).img) + '" alt="" width="512" height="512" loading="lazy" decoding="async">' : (PORTRAIT[q.sheet] || '')) + '</div>'
+    + '<div class="sbt"><div class="sbname"><b>' + q.who + '</b><span>' + [q.role, q.date].filter(Boolean).join(' · ') + '</span>'
     + (q.tag ? '<em class="sbtag">' + q.tag + '</em>' : '') + '</div>'
     + '<div class="sbl">' + q.lines.join('<br>') + '</div>'
-    + '<div class="sbc">' + q.cap + '</div></div>';
+    + (q.cap ? '<div class="sbc">' + q.cap + '</div>' : '') + '</div>';
 }
 function showSpeech(on){
   var sb = $('#speechBar');
@@ -6088,7 +6093,7 @@ function showSpeech(on){
   sb.setAttribute('aria-hidden', on ? 'false' : 'true');
 }
 function toggleQuotePreview(){
-  var S = cardScene(cur); if (!S.quote) return;
+  var S = quoteScene(cur); if (!S.quote) return;
   if (sPreview){ hideSpeech(true); return; }
   renderSpeech(S);
   sPreview = true; showSpeech(true);
@@ -6106,42 +6111,49 @@ function speechEndedFade(){
   }
 }
 function speechTick(){
-  var S = cardScene(cur);
+  var S = quoteScene(cur);
   if (!S || !S.quote || sPreview) return;
   var q = S.quote, sb = $('#speechBar');
   var playingThis = (dPlayingEra === cur && dAudio && !dAudio.paused && !dAudio.ended);
   if (!playingThis) return;
-  var t = dAudio.currentTime;
-  if (t >= q.t0 - 0.05 && t <= q.t1 + 0.05){
+  var t = dAudio.currentTime, qt = quoteTime(q);
+  if (t >= qt.t0 - 0.05 && t <= qt.t1 + 0.05){
     clearTimeout(sHideT); sHideT = 0; clearTimeout(sFadeT); sFadeT = 0;
     if (!sb.classList.contains('on')){ renderSpeech(S); showSpeech(true); }
-  } else if (t > q.t1 + 0.05){
+  } else if (t > qt.t1 + 0.05){
     if (sb.classList.contains('on') && !sFadeT){ speechEndedFade(); }
   } else {
     if (sb.classList.contains('on')) hideSpeech(true);
   }
 }
+/* 소리를 끈 재생(첫 방문 기본값)에는 낭독 시각이 없다. 장면 진행률이 clean.quoteAt(기본 60~90%)에 들어오면 같은 카드를 보여 준다.
+   여기서 멈추면 읽을 수 있게 그대로 두고, 촬영 화면(?clean=1)에는 띄우지 않는다 */
+var sQuiet = -1, sQuietDone = -1, sQuietAt = (EP.clean && EP.clean.quoteAt) || [60, 90];
+function quietSpeech(){
+  var G = window.USAN_DGATE, H = document.documentElement.classList, S = SCENES[cur], sb = $('#speechBar');
+  if (!G || !G.state || !sb || sPreview || H.contains('usn-clean')) return;
+  if (sQuiet >= 0 && sQuiet !== cur){ sQuiet = -1; hideSpeech(true); }
+  if (sQuietDone !== cur) sQuietDone = -1;
+  if (!S || !S.quote || (dAudio && !dAudio.paused && !dAudio.ended)) { sQuiet = -1; return; }
+  var g = G.state(), inside = g && g.scene === cur && g.pct >= sQuietAt[0] && g.pct < sQuietAt[1];
+  if (g && g.scene === cur && g.pct < sQuietAt[0]) sQuietDone = -1;
+  if (sQuiet < 0 && inside && g.playing && sQuietDone !== cur){ sQuiet = sQuietDone = cur; renderSpeech(quoteScene(cur)); showSpeech(true); placeSpeech(); }
+  else if (sQuiet === cur && !inside){ sQuiet = -1; showSpeech(false); }
+}
+/* 넓은 화면에서는 카드를 지도 칸 가운데에 둔다 */
+function placeSpeech(){
+  var sb = $('#speechBar'), R = document.documentElement; if (!sb || !sb.classList.contains('on') && !sb.classList.contains('ux-quote-hold') || R.classList.contains('ux-land')) return;
+  var m = $('#mapbox'), k = m && m.getBoundingClientRect(), x = k && k.width > 300 && k.width < innerWidth * .92 ? Math.round(k.left + k.width / 2) + 'px' : '50%';
+  if (sb.style.getPropertyValue('--sb-x') !== x) sb.style.setProperty('--sb-x', x);
+}
+setInterval(function(){ quietSpeech(); placeSpeech(); }, 200);
 function syncSpeechState(){
   var S = SCENES[cur];
-  if (!S || !S.quote || sPreview) return;
+  if (!S || !S.quote || sPreview || sQuiet === cur) return;
   var playingThis = (dPlayingEra === cur && dAudio && !dAudio.paused);
   if (playingThis) speechTick(); else if ($('#speechBar').classList.contains('on') && !sPreview) showSpeech(false);
 }
 
-/* 해설 녹음에 없는 명언(quote 에 t0 이 없음): 감상 모드에서 장면 재생이 끝나 갈 때 자막 바로 한 번 보여 준다. 소리는 나지 않는다 */
-var QUIET_AT = 80, quietDone = -1;
-setInterval(function(){
-  var S = SCENES[cur], q = S && S.quote;
-  if (!q || q.t0 != null || sPreview || !document.documentElement.classList.contains('mv-watch')) return;
-  var voice = dPlayingEra === cur && dAudio && !dAudio.paused && dAudio.duration > 0, d = !voice && window.USAN_DGATE && USAN_DGATE.state(), p = null;
-  if (voice) p = dAudio.currentTime / dAudio.duration * 100; else if (d && d.scene === cur && d.playing) p = d.pct;
-  if (p == null) return;
-  if (p < QUIET_AT){ quietDone = -1; return; }
-  if (quietDone === cur) return;
-  quietDone = cur; sQuiet = true; renderSpeech(null);
-  sPreview = true; showSpeech(true); clearTimeout(sHideT);
-  sHideT = setTimeout(function(){ if (sPreview) hideSpeech(true); }, 6500);
-}, 400);
 
 (function bindDocentBar(){
   var db = document.getElementById('docentBtn'); if (db) db.addEventListener('click', function(){ toggleDoc(cur); });
@@ -6298,7 +6310,7 @@ function refreshAllContent(){
     $('#tagNm').textContent = S.tagYear;
     applyLabels(S); renderLegend(S);
     renderCard();
-    var sb = $('#speechBar'); if (sb && sb.classList.contains('on')) renderSpeech(cardScene(cur));
+    var sb = $('#speechBar'); if (sb && sb.classList.contains('on')) renderSpeech(quoteScene(cur));
   }
   var mapEl = $('#map'); if (mapEl) mapEl.setAttribute('aria-label', UU('mapAria'));
   try { wideRender(); } catch (e) {}
@@ -6326,7 +6338,7 @@ window.ROME = { fsVB: fsVB, SCENES: SCENES_PUB, yearCut: { on: yearCutOn, of: YC
   step: function(d){ var i = seqNext(d); if (i >= 0) setScene(i); return i; },
   rerenderCard: function(){
     renderCard();
-    var sb = $('#speechBar'); if (sb && sb.classList.contains('on')) renderSpeech(cardScene(cur));
+    var sb = $('#speechBar'); if (sb && sb.classList.contains('on')) renderSpeech(quoteScene(cur));
   } };
 })();
 } });
