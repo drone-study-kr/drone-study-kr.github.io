@@ -1,15 +1,15 @@
 {
  "bible-map.html": {
   "verdict": "PASS",
-  "score": 86,
+  "score": 87,
   "hash": "6a70b614e0feb745",
   "date": "2027-01-01",
   "scenes": [
-   87,
-   89,
+   90,
+   90,
    88,
    82,
-   88,
+   89,
    84,
    96
   ],
@@ -49,8 +49,8 @@
  },
  "history-map.html": {
   "verdict": "PASS",
-  "score": 95,
-  "hash": "bf2c84796f679c86",
+  "score": 96,
+  "hash": "777c60ee30051890",
   "date": "2027-01-01",
   "scenes": [
    96,
@@ -58,16 +58,16 @@
    96,
    96,
    96,
-   95,
-   95
+   96,
+   96
   ],
   "why": []
  },
  "korea-3d-hub.html": {
   "verdict": "PASS",
-  "score": 90,
-  "hash": "f921659203c068f0",
-  "date": "2026-12-31",
+  "score": 91,
+  "hash": "f4af1a7ad973f15d",
+  "date": "2027-01-01",
   "scenes": [
    90,
    90,
@@ -254,7 +254,7 @@
  "museum/silkroad-trade-3d.html": {
   "verdict": "PASS",
   "score": 86,
-  "hash": "981aa74327c7240f",
+  "hash": "e3f26754ae4f8162",
   "date": "2027-01-01",
   "scenes": [
    91,
@@ -262,7 +262,7 @@
    89,
    93,
    81,
-   87,
+   86,
    86
   ],
   "why": []
@@ -387,8 +387,8 @@
   "scenes": [
    85,
    95,
-   86,
-   91,
+   85,
+   90,
    87,
    94,
    95
