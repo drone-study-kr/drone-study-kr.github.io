@@ -2624,7 +2624,7 @@ html.mv2.mv-explore body #sgBar, html.mv2.mv-explore body #sgMsg{ display:none !
 /* ④ 전체화면 감상 — 조작이 멈추면 좌하단 범례도 함께 사라져 전장이 넓게 보인다 (1탭에 복귀) */
 html.ux-fs.gv2.mv2.mv-watch.ux-idle:not(.ux-keep) body #legend{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease; }
 </style>
-<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=5">
+<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=6">
 <style id="ww2-globe-css">
 /* ═══ 2차 세계대전 — 한 몸 3D 전용 ═══ */
 /* 지구본 칸: 별도 합성 층으로 고정하고 칸 밖으로 넘치는 그림은 자른다 */
@@ -12018,7 +12018,7 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   var n = 0; (function w(){ var m = doc.getElementById('gvCapMain'); if (!m){ if (n++ < 800) setTimeout(w, 25); return; } fit(); new MutationObserver(fit).observe(m, { childList:true, characterData:true, subtree:true }); window.addEventListener('resize', function(){ setTimeout(fit, 60); }); setInterval(function(){ if (!doc.hidden) fit(); }, 500); })();
 })();
 </script>
-<script src="assets/map-fix/map-fix.js?v=5" defer></script>
+<script src="assets/map-fix/map-fix.js?v=6" defer></script>
 <script src="assets/page-i18n.js?v=1.1"></script>
 <script src="assets/battle-ambience/battle-ambience.js?v=1.0" defer></script>
 <script src="assets/battle-ambience/ambience-ui.js?v=1.1" defer></script>

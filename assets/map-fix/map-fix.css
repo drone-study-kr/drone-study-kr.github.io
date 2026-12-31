@@ -18,9 +18,8 @@ html.fx-on #fxSwitch{ display:flex; }
 #fxSwitch[data-at="top"]{ margin:0 10px 0 auto; } .top #fxSwitch[data-at="top"] ~ :is(#mvHdrModes,#hLang){ margin-left:0; }
 #fxSwitch[data-at="map"]{ position:absolute; z-index:9; left:12px; }
 #fxSwitch[data-at="map"] .fx-hint{ padding:4px 7px; border-radius:7px; background:rgba(8,14,25,.7); }
-/* 전체화면: 오른쪽 위 고정 자리. 조작이 멈춰도 사라지지 않고 옅어지기만 한다 */
-html.ux-fs #fxSwitch{ z-index:9340; } html.ux-fs #fxSwitch[data-at="map"]{ left:auto; right:calc(12px + env(safe-area-inset-right)); top:calc(16px + env(safe-area-inset-top)); transition:opacity .4s ease; } html.ux-fs #fxSwitch .fx-hint{ display:none; }
-html.ux-fs:is(.ux-idle,.ux-idle3) #fxSwitch{ opacity:.55; pointer-events:auto; }
+/* 전체화면: 오른쪽 위 고정 자리. 조작이 멈추면 ⑪ 규칙(5초)으로 사라진다 */
+html.ux-fs #fxSwitch{ z-index:9340; } html.ux-fs #fxSwitch[data-at="map"]{ left:auto; right:calc(12px + env(safe-area-inset-right)); top:calc(16px + env(safe-area-inset-top)); } html.ux-fs #fxSwitch .fx-hint{ display:none; }
 @media (max-width:700px) and (orientation:portrait){ html.ux-fs:not(.ux-land) #fxSwitch[data-at="map"]{ top:calc(136px + env(safe-area-inset-top)); } }
 #fxSwitch[data-say]::after{ content:attr(data-say); position:absolute; z-index:3; left:0; top:calc(100% + 6px); padding:6px 9px; border-radius:8px; background:rgba(8,14,25,.94); color:#f3d590; font:600 12px/1.3 var(--sans,inherit); white-space:nowrap; } html.ux-fs #fxSwitch[data-say]::after{ left:auto; right:0; }
 /* ② 하단 4색 바 */
@@ -39,11 +38,11 @@ html.tl-drag, html.tl-drag *{ cursor:grabbing !important; user-select:none !impo
 /* 제목 줄 오른쪽 빈자리에 띄워 줄 높이에 영향을 주지 않는다 */
 :is(#mvInfo,#mvStops) .mv-k:has(+ #sgStage:not([hidden])){ float:left; margin-right:8px; } :is(#mvInfo,#mvStops) #sgStage:not([hidden]) + h2{ clear:both; padding-top:1px; }
 .hyb-dockinfo:has(#sgStage:not([hidden])){ align-items:center; } .hyb-dockinfo:has(#sgStage:not([hidden])) #hybDockName{ flex:0 1 auto; } .hyb-dockinfo #sgStage + span{ margin-left:auto; }
-/* ⑧ 학습 모드 자막: 지도 아래쪽 가운데 전폭. 오른쪽 아래 크기 손잡이보다 위에 둔다 */
-html.gv2.cap-wide #mapbox #gvCap.gv-cap{ left:16px !important; right:16px !important; bottom:49px !important; width:auto !important; max-width:none !important; margin:0 !important; box-sizing:border-box; text-align:center; }
+/* ⑧ 학습 모드 자막: 지도 맨 아래 가운데. 양쪽 아래 크기 손잡이(34px)는 옆으로 비켜 둔다 */
+html.gv2.cap-wide #mapbox #gvCap.gv-cap{ left:44px !important; right:44px !important; bottom:10px !important; width:auto !important; max-width:none !important; margin:0 !important; box-sizing:border-box; text-align:center; }
 html.gv2.cap-wide #mapbox #gvCap .gv-cap-line{ display:block !important; max-height:none !important; overflow:visible !important; text-overflow:clip !important; white-space:normal !important; -webkit-line-clamp:unset !important; line-clamp:unset !important; font-size:var(--cf,13px); line-height:1.4; text-wrap:balance; }
 html.gv2.cap-wide #mapbox #gvCap .gv-cap-sub{ font-size:calc(var(--cf,13px) - 1px); }
-html.gv2.cap-wide:not(.cap-off) .mapbox .wm{ right:16px !important; bottom:calc(49px + var(--gv-cap-h,0px) + 20px) !important; }
+html.gv2.cap-wide:not(.cap-off) .mapbox .wm{ right:16px !important; bottom:calc(10px + var(--gv-cap-h,0px) + 20px) !important; }
 /* ⑥ 모드 설명 말풍선 */
 #modeTip{ position:fixed; left:0; top:0; z-index:9600; padding:7px 12px; border-radius:9px; background:rgba(10,17,29,.96); border:1px solid rgba(224,196,132,.36); color:#f3ead6; font:600 13px/1.3 var(--sans,inherit); white-space:nowrap; pointer-events:none !important; opacity:0; transform:translateY(-4px); visibility:hidden; transition:opacity .3s ease,transform .3s ease,visibility 0s .3s; }
 #modeTip b{ font-weight:700; color:#f0d491; } #modeTip span{ white-space:pre; }
@@ -77,3 +76,27 @@ html:not(.ux-fs) body #gvFooter{ -webkit-backdrop-filter:none !important; backdr
   html.mv-sc:not(.ux-fs) .summary#timelinePanel .ux-era{ display:none !important; }
   html.mv-sc:not(.ux-fs) .summary#timelinePanel .headline{ flex:1 1 100% !important; margin:0 !important; padding-left:18px; box-sizing:border-box; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left; }
 }
+
+/* ⑫ 자막은 지도 맨 아래 10px (감상·탐험·전체화면, 세로·가로 공통, 2026-12-31). 학습 모드는 ⑧
+   아래쪽 버튼·범례·출처 표시는 자막 높이(--fscap = 자막 높이 + 24, map-ux.js 가 잰다)만큼 위로 비켜 앉는다 */
+html.mv2.gv2:not(.ux-fs) body #mapbox #gvCap.gv-cap{ bottom:10px !important; justify-content:flex-end; }
+html.ux-fs.gv2 body #mapbox #gvCap.gv-cap{ bottom:calc(10px + env(safe-area-inset-bottom, 0px)) !important; justify-content:flex-end; }
+html.mv2.gv2:not(.ux-fs):not(.cap-off) body #mapbox :is(#mapCtrl,#mvAuto,.wm){ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 16px)); }
+html.mv2.gv2.mv-port.mv-watch:not(.ux-fs) body #mapbox .wm{ translate:none !important; }   /* 세로 감상의 출처 표시는 위쪽에 있다 */
+/* 가로 감상: 지도가 낮으니 올리지 않고, 자막이 양쪽 버튼 사이에 앉는다 */
+html.mv2.gv2.mv-land.mv-watch:not(.ux-fs) body #mapbox :is(#mapCtrl,#mvAuto,.wm){ translate:none !important; }
+html.mv2.gv2.mv-land.mv-watch:not(.ux-fs) body #mapbox #gvCap.gv-cap{ left:146px !important; right:146px !important; }
+/* 넓은 화면: 왼쪽 범례·버튼은 위로, 오른쪽 출처·자동 카메라는 그대로 두고 자막 폭을 그 사이로 맞춘다 */
+html.mv2.gv2.mv-wide:not(.ux-fs) body #mapbox #gvCap.gv-cap{ left:0; right:0; width:min(760px, calc(100% - 420px)); margin:0 auto; }
+html.mv2.gv2.mv-wide:not(.ux-fs) body #mapbox :is(#mvAuto,.wm){ translate:none !important; }
+html.mv2.gv2.mv-wide:not(.ux-fs):not(.cap-off) body #legend.legend{ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 16px)); }
+
+/* ⑪ 지도 위 덮개 5초 자동 숨김 (2026-12-31). 상태 클래스는 map-fix.js ⑨ 가 붙인다
+   대상: 품질 스위치와 [고성능 권장] · 접어 둔 도킹 탭과 칩 전부 · 지도 위에 떠 있을 때의 [연표|단어집|범례|자막] 알약(ov-pill)
+   :not(#_) 는 기존 ux-idle 규칙(엣지 탭을 1 로 되돌리는 것)보다 우선하기 위한 특이도다 */
+html.ov-idle:not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip), html.ov-idle.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease !important; }
+html.ov-idle:not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip) *, html.ov-idle.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill *{ pointer-events:none !important; }
+html.ov-wake:not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip), html.ov-wake.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ transition:opacity .18s ease !important; }
+/* 일반 화면의 옛 4초 숨김(ux-idle)은 접힌 탭에 쓰지 않는다. 5초 규칙 하나로 통일 */
+html.ov-on:not(.ov-idle):not(#_) body :is(.gv-edge,.gv-chip){ opacity:1 !important; pointer-events:auto !important; }
+@media (prefers-reduced-motion:reduce){ html:is(.ov-idle,.ov-wake):not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip,#tgPill){ transition:none !important; } }
