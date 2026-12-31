@@ -30,7 +30,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 </style>
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
 <meta charset="utf-8">
-<script src="assets/shell/usn-head.js?v=1.1"></script><link rel="stylesheet" href="assets/shell/usn-shell.css?v=1.2">
+<script src="assets/shell/usn-head.js?v=1.1"></script><link rel="stylesheet" href="assets/shell/usn-shell.css?v=1.3">
 <link rel="stylesheet" href="assets/map-fix/era-panel.css?v=1"><script src="assets/usannote-audio-guard.js?v=1.1"></script><script src="assets/usannote-deeplink.js?v=1.0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="assets/usannote-loader.js?v=2.2"></script>
 <script defer src="assets/usannote-hud.js?v=1.4"></script>
@@ -2676,16 +2676,17 @@ html:not(.mv2):not(.ux-fs) .side > #card{ padding-bottom:54px !important; }
 /* ═══ 2026-12-30 · 3모드 계약 정리 + 무대 고정(깜빡임·뚝뚝 제거) ═══
    ① 감상 = 유튜브처럼 고정된 무대: 자막이 1~2줄로 바뀌어도 자막 바 높이를 2줄분으로 고정해
       지구본이 커졌다 작아졌다 하지 않는다 (pad.b·mvFrame·VH·GL 뷰포트 변화 0).
-   ② 탐험 = 100% 자유 탐험: 영상 재생 조작(재생·이전·다음·배속·4색 게이지)과 자동 카메라 버튼을 숨긴다.
+   ② 탐험 = 100% 자유 탐험: 자동 진행은 없지만 재생·이전·다음·배속 버튼은 다른 모드와 똑같이 둔다(2026-12-31). 4색 게이지와 자동 카메라 버튼만 숨긴다.
    ③ 3D 큐브 토글(#viewSwitch) 제거 — 모든 지도 3D 단일 엔진(기본 3D, 품질은 표준/풀 연출). */
 /* ① 자막 바 높이 고정 — 2줄분 실측 51px. 줄 수 변화 → 높이 변화 0 */
 html.mv2.gv2 body #gvCap{ height:51px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; }
 html.mv2.gv2 body #gvCap .gv-cap-line{ -webkit-line-clamp:2; }
 html.mv2.mv-land.gv2 body #gvCap{ height:46px; }
 html.mv2.gv2 body #gvCap[hidden]{ display:none !important; }
-/* ② 탐험 — 영상 재생 조작·자동 카메라 버튼 숨김 (자막·단어집 토글은 유지) */
-html.mv2.mv-explore body #dock #bar :is(#gvPlay,#gvPrev,#gvNext,#docentRateBtn,#uxPlayGauge,#mvAuto), html.mv2.mv-explore body #dock #uxPlayGauge{ display:none !important; grid-template-columns:none !important; width:0 !important; height:0 !important; min-width:0 !important; min-height:0 !important; padding:0 !important; margin:0 !important; pointer-events:none !important; visibility:hidden !important; }
-html.mv2.mv-explore body #bar{ justify-content:center; }
+/* 가로 폰: ▶ 원이 화면 아래로 잘리지 않는 크기 (1차·2차 세계대전 지도와 같은 값) */
+html.mv2.mv-land:not(.ux-fs) body #dock #bar #gvPlay{ width:34px !important; height:34px !important; min-width:34px !important; min-height:34px !important; }
+/* ② 탐험 — 4색 게이지·자동 카메라 버튼만 숨김 (재생·이전·다음·배속·자막·단어집은 유지) */
+html.mv2.mv-explore body #dock #bar :is(#uxPlayGauge,#mvAuto), html.mv2.mv-explore body #dock #uxPlayGauge{ display:none !important; grid-template-columns:none !important; width:0 !important; height:0 !important; min-width:0 !important; min-height:0 !important; padding:0 !important; margin:0 !important; pointer-events:none !important; visibility:hidden !important; }
 /* ③ 3D 큐브 토글 제거 */
 #viewSwitch{ display:none !important; }
 /* ⑤ 모드 전환 = 헤더 안 3버튼 아이콘 스위처 (지도 밖 · 0겹침) — [재생 프레임|나침반|펼친 책] */
@@ -3516,7 +3517,7 @@ function setVB(target, animate){
   var from = curVB.slice(), to = target.slice(), t0 = performance.now(), dur = 640;
   var fx = from[0] + from[2] / 2, fy = from[1] + from[3] / 2, tx = to[0] + to[2] / 2, ty = to[1] + to[3] / 2;
   function step(now){
-    var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    var k = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - k, 3);   /* 첫 프레임 시각이 t0 보다 앞서면 크기가 음수가 됐다 (core-v3.js 와 같은 규칙) */
     var cx = fx + (tx - fx) * e, cy = fy + (ty - fy) * e, w = from[2] + (to[2] - from[2]) * e, h = from[3] + (to[3] - from[3]) * e;
     var z = 1 + 0.08 * Math.sin(Math.PI * k);
     w *= z; h *= z;

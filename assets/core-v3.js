@@ -3613,16 +3613,17 @@ html.yr-cut #map .yr-off, html.yr-cut #map .terr.ott2{ display:none !important; 
 /* ═══ 2026-12-30 · 3모드 계약 정리 + 무대 고정(깜빡임·뚝뚝 제거) ═══
    ① 감상 = 유튜브처럼 고정된 무대: 자막이 1~2줄로 바뀌어도 자막 바 높이를 2줄분으로 고정해
       지구본이 커졌다 작아졌다 하지 않는다 (pad.b·mvFrame·VH·GL 뷰포트 변화 0).
-   ② 탐험 = 100% 자유 탐험: 영상 재생 조작(재생·이전·다음·배속·4색 게이지)과 자동 카메라 버튼을 숨긴다.
+   ② 탐험 = 100% 자유 탐험: 자동 진행은 없지만 재생·이전·다음·배속 버튼은 다른 모드와 똑같이 둔다(2026-12-31). 4색 게이지와 자동 카메라 버튼만 숨긴다.
    ③ 3D 큐브 토글(#viewSwitch) 제거 — 모든 지도 3D 단일 엔진(기본 3D, 품질은 표준/풀 연출). */
 /* ① 자막 바 높이 고정 — 2줄분 실측 51px. 줄 수 변화 → 높이 변화 0 */
 html.mv2.gv2 body #gvCap{ height:51px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; }
 html.mv2.gv2 body #gvCap .gv-cap-line{ -webkit-line-clamp:2; }
 html.mv2.mv-land.gv2 body #gvCap{ height:46px; }
 html.mv2.gv2 body #gvCap[hidden]{ display:none !important; }
-/* ② 탐험 — 영상 재생 조작·자동 카메라 버튼 숨김 (자막·단어집 토글은 유지) */
-html.mv2.mv-explore body #dock #bar :is(#gvPlay,#gvPrev,#gvNext,#docentRateBtn,#uxPlayGauge,#mvAuto), html.mv2.mv-explore body #dock #uxPlayGauge{ display:none !important; grid-template-columns:none !important; width:0 !important; height:0 !important; min-width:0 !important; min-height:0 !important; padding:0 !important; margin:0 !important; pointer-events:none !important; visibility:hidden !important; }
-html.mv2.mv-explore body #bar{ justify-content:center; }
+/* 가로 폰: ▶ 원이 화면 아래로 잘리지 않는 크기 (1차·2차 세계대전 지도와 같은 값) */
+html.mv2.mv-land:not(.ux-fs) body #dock #bar #gvPlay{ width:34px !important; height:34px !important; min-width:34px !important; min-height:34px !important; }
+/* ② 탐험 — 4색 게이지·자동 카메라 버튼만 숨김 (재생·이전·다음·배속·자막·단어집은 유지) */
+html.mv2.mv-explore body #dock #bar :is(#uxPlayGauge,#mvAuto), html.mv2.mv-explore body #dock #uxPlayGauge{ display:none !important; grid-template-columns:none !important; width:0 !important; height:0 !important; min-width:0 !important; min-height:0 !important; padding:0 !important; margin:0 !important; pointer-events:none !important; visibility:hidden !important; }
 /* ③ 3D 큐브 토글 제거 */
 #viewSwitch{ display:none !important; }
 /* ⑤ 모드 전환 = 헤더 안 3버튼 아이콘 스위처 (지도 밖 · 0겹침) — [재생 프레임|나침반|펼친 책] */
@@ -17934,18 +17935,29 @@ function ovInit(){ root.classList.add('ov-on'); var o={capture:true,passive:true
 window.USAN_OV={why:ovWhy,show:ovShow,hidden:function(){ return ov.hid; }};
 
 /* ═ ⑥ 모드 버튼 ═  눌렀는데 0.15초 안에 바뀌지 않으면 직접 바꾼다(학습 모드는 새로 읽어야 바뀐다) */
-var MODES=['watch','explore','study'], TK='usannote_mode_tip', mt=null, mT=0, mN=0, want=0;
-/* 누른 아이콘 바로 아래 '모드 이름 · 한 줄 설명'. 화면에 그려진 때부터 1.8초 뒤 사라진다. 새로 읽는 전환(학습)은 새 화면에서 이어 보여 준다 */
-function modeTip(k){ var L=[$('#mvHdrModes'),$('#mvTabs')].filter(shown)[0], b=L&&($('[data-m="'+k+'"],[data-k="'+k+'"]',L)||$$('button',L)[MODES.indexOf(k)]); if(!b||!TX[k]) return false;
+var MODES=['watch','explore','study'], TK='usannote_mode_tip', mt=null, mA=null, mT=0, mN=0, want=0;
+/* 누른 아이콘 바로 아래 '모드 이름 · 한 줄 설명'. 탭한 때부터 1.5~1.6초에 사라지기 시작해 2초 안에 없어진다(지도 핀을 가리지 않게). 새로 읽는 전환(학습)은 새 화면에서 이어 보여 준다 */
+function modeTip(k,t0){ var L=[$('#mvHdrModes'),$('#mvTabs')].filter(shown)[0], b=L&&($('[data-m="'+k+'"],[data-k="'+k+'"]',L)||$$('button',L)[MODES.indexOf(k)]); if(!b||!TX[k]) return false;
   if(!mt){ mt=doc.createElement('div'); mt.id='modeTip'; mt.setAttribute('aria-hidden','true'); mt.innerHTML='<i></i><b></b><span></span>'; doc.body.appendChild(mt); }
-  var s=T(k), d=s.indexOf(' · '), my=++mN; $('b',mt).textContent=s.slice(0,d); $('span',mt).textContent=s.slice(d); mt.classList.add('on');
+  var s=T(k), d=s.indexOf(' · '), my=++mN; $('b',mt).textContent=s.slice(0,d); $('span',mt).textContent=s.slice(d); mt.style.visibility=''; mt.classList.add('on');
   function put(){ mt.style.left='0px'; var r=b.getBoundingClientRect(), w=mt.offsetWidth, c=r.left+r.width/2, x=clamp(c-w/2,8,Math.max(8,innerWidth-w-8)); mt.style.left=x.toFixed(1)+'px'; mt.style.top=(r.bottom+8).toFixed(1)+'px'; $('i',mt).style.left=clamp(c-x,12,w-12).toFixed(1)+'px'; }
-  function off(ms){ clearTimeout(mT); mT=setTimeout(function(){ mt.classList.remove('on'); },ms); }
-  /* 모드 전환이 무거운 기기에서도 설명이 짧아지지 않게 첫 그리기 뒤부터 잰다. 화면이 가려져 그리지 못하면 예비 타이머가 닫는다 */
-  put(); off(4000); requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(my===mN){ put(); off(1800); } }); }); return true; }
+  var n0=performance.now(); if(!(t0>0&&t0<=n0&&n0-t0<3000)) t0=n0;
+  /* 사라지는 시각은 탭한 순간에 묶은 브라우저 애니메이션이 맡는다. 무거운 장면을 읽느라 타이머가 밀려도 제때 투명해진다. 타이머는 뒷정리와 예비 */
+  function off(at){ clearTimeout(mT); if(mA){ mA.cancel(); mA=null; } try{ mA=mt.animate([{opacity:1},{opacity:0}],{delay:at,duration:300,fill:'forwards'}); mA.startTime=t0; }catch(e){ mA=null; } mT=setTimeout(function(){ if(mA&&performance.now()<t0+at+300){ mT=setTimeout(end,t0+at+320-performance.now()); return; } end(); },Math.max(0,t0+at-performance.now())); }
+  function end(){ mt.classList.remove('on'); mt.style.visibility='hidden'; if(mA){ mA.cancel(); mA=null; } }
+  /* 탭한 때부터 잰다. 모드 전환이 무거워 늦게 그려진 기기에서만 읽을 시간을 0.1초까지 더 준다 */
+  put(); off(1500); requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(my===mN){ put(); off(clamp(performance.now()-t0+800,1500,1600)); } }); }); return true; }
 function tipAgain(){ var k=null, n=0; try{ k=sessionStorage.getItem(TK); sessionStorage.removeItem(TK); }catch(e){} if(k) (function w(){ if(!modeTip(k)&&n++<40) setTimeout(w,80); })(); }
-doc.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#mvHdrModes button,#mvTabs button'); if(!b) return; var k=b.getAttribute('data-m')||b.getAttribute('data-k'); if(MODES.indexOf(k)<0) k=MODES[$$('button',b.parentNode).indexOf(b)]; if(!k) return; modeTip(k); try{ if((k==='study')!==has('mv-sc')) sessionStorage.setItem(TK,k); }catch(x){}
+doc.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#mvHdrModes button,#mvTabs button'); if(!b) return; var k=b.getAttribute('data-m')||b.getAttribute('data-k'); if(MODES.indexOf(k)<0) k=MODES[$$('button',b.parentNode).indexOf(b)]; if(!k) return; modeTip(k,e.timeStamp); try{ if((k==='study')!==has('mv-sc')) sessionStorage.setItem(TK,k); }catch(x){}
   var my=++want; setTimeout(function(){ if(my!==want) return; var st=has('mv-sc'), ok=st?k==='study':has('mv2')&&has('mv-'+k); if(ok) return; if(!st&&k!=='study'&&window.MV2&&MV2.mode&&has('mv2')){ try{ MV2.mode(k); if(has('mv-'+k)) return; }catch(x){} } try{ localStorage.setItem('usannote_mv2_mode_v1',k); }catch(x){} USAN_RELOAD(k); },150); },true);
+
+/* ═ ⑬ 탐험 모드 재생 ═  들어올 때는 늘 일시정지(▶). 재생 중에 ⏮·⏭ 를 누르면 옮긴 장면에서 그대로 잇고, 멈춘 상태면 장면만 옮긴다 (2026-12-31) */
+function narrOn(){ var a=doc.getElementById('docentAllBtn'), b=doc.getElementById('docentBtn'); return !!(a&&a.getAttribute('aria-pressed')==='true')||!!(b&&b.getAttribute('data-state')==='playing'); }
+function playTap(){ var b=doc.getElementById('gvPlay'); if(b) b.click(); }
+addEventListener('click',function(e){ if(!has('mv-explore')||!e.target.closest||!e.target.closest('#gvPrev,#gvNext,#uxPrev,#uxNext')||!narrOn()) return; var c=cur(); setTimeout(function(){ if(has('mv-explore')&&cur()!==c&&!narrOn()) playTap(); },0); },true);
+/* 장면별 재생(1453 · 순차 공개)이 모드 전환을 끝낸 뒤에 멈춘다. 먼저 누르면 그쪽이 클릭을 가로채 해설이 계속 나온다. 멈춘 뒤에는 버튼 그림도 ▶ 로 맞춘다 */
+function exPause(){ if(!has('mv-explore')) return; if(narrOn()){ var p=window.USAN_VOICE_PASS; window.USAN_VOICE_PASS=true; try{ playTap(); }finally{ window.USAN_VOICE_PASS=p; } } var g=doc.getElementById('gvPlay'); if(g&&!narrOn()&&g.getAttribute('aria-pressed')==='true') g.setAttribute('aria-pressed','false'); }
+var exWas=has('mv-explore'); new MutationObserver(function(){ var x=has('mv-explore'); if(x===exWas) return; exWas=x; if(x) setTimeout(exPause,0); }).observe(root,{attributes:true,attributeFilter:['class']});
 
 /* ═ ⑦ 첫 화면 ═ */
 /* 학습 모드는 화면 구조가 달라 새로 읽어야 한다. 빈 화면이 보이지 않게 첫 화면(제목·재생 바)을 먼저 덮고, 보던 지도 그림을 다음 화면에 넘긴다 */
