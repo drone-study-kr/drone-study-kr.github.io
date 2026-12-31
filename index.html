@@ -4745,7 +4745,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
         </article>
 
         <!-- ② 한국사 통합 지도 · 전승 BC 2333 ~ 1953 -->
-        <article class="card acc c34" id="card-history-map-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./history-map.html" data-href-ko="./korea-3d-hub.html" data-tags="world east-asia korea" data-bm="history-map" data-topic="world">
+        <article class="card acc c34" id="card-history-map-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./history-map.html" data-tags="world east-asia korea" data-bm="history-map" data-topic="world">
           <div class="c34-head">
             <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6-2V6z"/><path d="M9 4v14M15 6v14"/></svg></span>
             <button type="button" class="bm-btn" data-bm="history-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -5070,7 +5070,7 @@ html[data-lang="ko"] :is(#mw3,#sci3),html[data-lang="en"] :is(#mw3,#sci3){word-b
         </article>
 
         <!-- 한국사 통합 지도 · 2026-12-31 한국사 탭을 세계사 탭으로 통합 -->
-      <article class="card acc c34" id="card-history-map-kr" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./history-map.html" data-href-ko="./korea-3d-hub.html" data-tags="world east-asia korea" data-bm="history-map" data-topic="world">
+      <article class="card acc c34" id="card-history-map-kr" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./history-map.html" data-tags="world east-asia korea" data-bm="history-map" data-topic="world">
             <div class="c34-head">
               <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6-2V6z"/><path d="M9 4v14M15 6v14"/></svg></span>
               <button type="button" class="bm-btn" data-bm="history-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -7349,7 +7349,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     }
     mpTimelineStart(card);
   }
-  /* 2026-12-30: [지도 열기 →] 주소 — 한국사는 한국어 화면에서 새 3D 연표 허브(korea-3d-hub.html, 한국어 전용)로, 다른 언어는 기존 5개국어 지도(data-href)로 */
+  /* 2026-12-30: [지도 열기 →] 주소 — 9편 모두 본편 지도(data-href). 2026-12-31: 한국사 한국어 화면도 history-map.html 로 통일(한능검 3D 연표 허브는 우산스펙 cert/history 에서만 연결) */
   function mapOpenHref(card, lang){ return (lang === 'ko' && card.getAttribute('data-href-ko')) || card.getAttribute('data-href') || './'; }
   function renderMapPreview(card){
     if (!mpModal || !card) return;
