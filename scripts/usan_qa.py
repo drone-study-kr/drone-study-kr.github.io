@@ -245,7 +245,7 @@ def check_links(R, base, root, pages, scope, local):
                 v = norm(loc, '')
                 if v is not None:
                     src[v].add(rel); start.append(v)
-        start += ['404.html', 'robots.txt', 'sw.js', 'manifest.webmanifest']
+        start += ['404.html', 'robots.txt', 'sw.js', 'manifest.json', 'manifest.webmanifest']
     todo = list(dict.fromkeys(start))
     code = defaultdict(set)
 
@@ -273,7 +273,7 @@ def check_links(R, base, root, pages, scope, local):
                         code[c].add(u)
                 elif u.endswith('.css'):
                     found = css_urls(s)
-                elif u.endswith('.webmanifest'):
+                elif u.endswith('.webmanifest') or u == 'manifest.json':
                     found = re.findall(r'"src"\s*:\s*"([^"]+)"', s)
                 else:
                     for c in refs_in_code(s):
