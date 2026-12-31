@@ -3719,7 +3719,7 @@ html.mv2.gv2.mv-wide:not(.ux-fs):not(.cap-off) body #legend.legend{ translate:0 
 /* ⑪ 지도 위 덮개 5초 자동 숨김 (2026-12-31). 상태 클래스는 map-fix.js ⑨ 가 붙인다
    대상: 접어 둔 도킹 탭과 칩 전부 · 지도 위에 떠 있을 때의 [연표|단어집|범례|자막] 알약(ov-pill)
    :not(#_) 는 기존 ux-idle 규칙(엣지 탭을 1 로 되돌리는 것)보다 우선하기 위한 특이도다 */
-html.ov-idle:not(#_) body :is(.gv-edge,.gv-chip), html.ov-idle.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease !important; }
+html.ov-idle:not(#_) body :is(.gv-edge,.gv-chip), html.ov-idle.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ opacity:0 !important; pointer-events:none !important; transition:opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)) !important; }
 html.ov-idle:not(#_) body :is(.gv-edge,.gv-chip) *, html.ov-idle.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill *{ pointer-events:none !important; }
 html.ov-wake:not(#_) body :is(.gv-edge,.gv-chip), html.ov-wake.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ transition:opacity var(--unh-wake,.18s) ease !important; }
 /* 일반 화면의 옛 4초 숨김(ux-idle)은 접힌 탭에 쓰지 않는다. 5초 규칙 하나로 통일 */
@@ -3738,6 +3738,24 @@ html:not(#_) body .wm[data-at="dock"] .wm-src{ right:0; top:auto; bottom:100%; m
 html:not(#_).mv-wide body .wm[data-at="dock"] .wm-src{ right:calc(100% + 10px); bottom:auto; top:0; margin:0; font-size:10px; line-height:16px; }
 html:not(#_) body #mapbox .wm[data-at="map"], html:not(#_) body #fsWm{ right:0 !important; left:auto !important; padding:4px 10px 4px 8px; border-radius:9px 0 0 9px; background:#0a1422; box-shadow:0 0 0 1px rgba(224,196,132,.16); color:rgba(238,244,251,.72); text-shadow:none; }
 html:not(#_):not(.ux-fs) body #mapbox .wm[data-at="map"], html:not(#_):not(.ux-idle) body #fsWm{ opacity:1; }
+/* ── ⑪ 머리글 1줄 슬림 캡슐 [▶ | 🧭 | 📖 | 지구본▾ | ⚙] (2026-12-31): 명작관 오른쪽 위 캡슐과 같은 테두리·색. 있는 단추끼리만 이어 붙는다 ── */
+html:not(#_#_#_) body .top :is(#mvHdrModes,#hLang,#hybSetBtn){ box-sizing:border-box !important; height:38px !important; min-height:38px !important; margin:0 !important; border:solid rgba(244,201,93,.5) !important; border-width:1px 0 !important; border-radius:0 !important; background:rgba(8,19,37,.72) !important; box-shadow:none !important; }
+html:not(#_#_#_) body .top #mvHdrModes{ margin-left:auto !important; padding-left:4px !important; gap:0 !important; border-left-width:1px !important; border-radius:19px 0 0 19px !important; }
+html:not(#_#_#_) body .top #mvHdrModes .mv-hm{ width:36px !important; min-width:36px !important; height:36px !important; min-height:36px !important; }
+html:not(#_#_#_) body .top #hLang{ display:inline-flex !important; width:46px !important; min-width:46px !important; padding:0 !important; }
+html:not(#_#_#_) body .top:not(:has(#mvHdrModes)) #hLang{ margin-left:auto !important; width:52px !important; padding-left:6px !important; border-left-width:1px !important; border-radius:19px 0 0 19px !important; }
+html:not(#_#_#_) body .top #hybSetBtn{ width:40px !important; min-width:40px !important; padding:0 4px 0 0 !important; border-right-width:1px !important; border-radius:0 19px 19px 0 !important; }
+html:not(#_#_#_) body .top :is(#hLang,#hybSetBtn)[aria-expanded="true"]{ color:#f4c95d !important; }
+html:not(#_#_#_) body .top #hLang svg{ flex:none !important; width:21px !important; height:21px !important; }
+html:not(#_#_#_) body .top{ column-gap:0 !important; } html:not(#_#_#_) body .top h1#pageTitle{ margin-right:8px !important; }
+@media (max-height:520px){ html:not(#_#_#_):not(.mv2) body .top :is(#mvHdrModes,#hLang,#hybSetBtn){ height:28px !important; min-height:28px !important; } html:not(#_#_#_):not(.mv2) body .top #mvHdrModes .mv-hm{ height:26px !important; min-height:26px !important; } }
+/* 손가락이 닿는 높이는 44px 그대로 */
+html:not(#_#_#_) body .top :is(#hLang,#hybSetBtn)::before{ content:""; position:absolute; inset:-4px 0; }
+@media (max-width:360px){ html:not(#_#_#_) body .top #mvHdrModes .mv-hm{ width:32px !important; min-width:32px !important; } html:not(#_#_#_) body .top #hLang{ width:42px !important; min-width:42px !important; } html:not(#_#_#_) body .top #hybSetBtn{ width:36px !important; min-width:36px !important; } }
+html:is([data-hyb-theme="ivory"],[data-hyb-theme="sepia"]):not(#_#_#_):not(.mv2) body .top :is(#mvHdrModes,#hLang,#hybSetBtn){ background:rgba(255,255,255,.45) !important; border-color:rgba(128,84,0,.42) !important; }
+/* 숨을 때는 덮개 전부가 같은 시간·곡선으로 옅어진다(시간은 assets/hud-config.json) */
+html.ux-idle:not(#_#_) body #gvFooter{ transition:opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)),transform var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)) !important; }
+
 html:not(#_).cap-wide:not(.cap-off) body #mapbox .wm[data-at="map"]{ bottom:calc(10px + var(--gv-cap-h,0px) + 20px) !important; }
 html:not(#_) body #mapbox .wm[data-at="map"] .wm-src{ right:0; top:auto; bottom:calc(100% + 3px); transform:none; padding:2px 10px 2px 8px; border-radius:7px 0 0 7px; background:#0a1422; }
 /* 가로 폰 탐험: 자막(--fscap = 자막 높이 + 24) 바로 위 */
@@ -3841,7 +3859,7 @@ var HTML=String.raw`<div class="app">
 <header class="top">
 <a class="brandback" id="backLink" href="./index.html#history/world" aria-label="우산노트 홈으로 이동"><span id="backLbl">← 우산노트</span></a>
 <h1 id="pageTitle">{{TITLE}}</h1>
-<button type="button" class="h-lang" id="hLang" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택"><span aria-hidden="true">🌐</span> <b id="hLangCode">KO</b> ▾</button>
+<button type="button" class="h-lang" id="hLang" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5s1.2-6.1 3.8-8.5z"/></svg></span> <b id="hLangCode">KO</b></button>
 <span class="topmeta" id="topMeta"><b id="topNo">1</b>/{{N}} · <span id="topYear">{{Y0}}</span></span>
 </header>
 <audio id="docentAudio" preload="none" controlslist="nodownload" playsinline aria-hidden="true"></audio>
@@ -3904,7 +3922,7 @@ var HTML=String.raw`<div class="app">
 <span class="ctl-sp" aria-hidden="true"></span>
 <button type="button" class="db db-ic" id="gFs" aria-label="전체 화면으로 크게 보기"><span aria-hidden="true">⛶</span><b data-k="full">전체</b></button>
 <button type="button" class="db db-ic" id="gRot" aria-pressed="false" aria-label="가로로 크게 보기"><span aria-hidden="true">↻</span><b data-k="rot">가로로</b></button>
-<button type="button" class="db db-ic" id="gLang" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택"><span aria-hidden="true">🌐</span><b id="gLangCode">KO</b></button>
+<button type="button" class="db db-ic" id="gLang" aria-haspopup="true" aria-expanded="false" aria-label="언어 선택"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5s1.2-6.1 3.8-8.5z"/></svg></span><b id="gLangCode">KO</b></button>
 <button type="button" class="db dfc" id="fsClose2" aria-label="전체 화면 닫기"><span class="di" aria-hidden="true">✕</span></button>
 <button type="button" class="db dc" id="dockCollapseBtn" aria-label="하단 바 접기"><span class="di" aria-hidden="true">▾</span><span class="dlbl" data-k="collapse">접기</span></button>
 <div class="zoomrow" id="zoomRow" hidden aria-hidden="true">
@@ -3921,7 +3939,7 @@ var HTML=String.raw`<div class="app">
 <button type="button" class="mb nav" id="mNext" aria-label="다음 장면">▶</button>
 <button type="button" class="mb sw-btn" id="mTl" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span class="mi" aria-hidden="true">🕰️</span><b data-k="tlName">연표</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
 <button type="button" class="mb sw-btn" id="mVoc" role="switch" aria-checked="true" aria-pressed="true"><span class="swl"><span class="mi" aria-hidden="true">📖</span><b data-k="vocName">단어집</b></span><span class="sw" aria-hidden="true"><i></i></span></button>
-<button type="button" class="mb" id="mLang" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌐</span><b id="mLangCode">KO</b> ▾</button>
+<button type="button" class="mb" id="mLang" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5s1.2-6.1 3.8-8.5z"/></svg></span><b id="mLangCode">KO</b> ▾</button>
 <button type="button" class="mb" id="mOp" aria-haspopup="true" aria-expanded="false" aria-label="연표·단어집 불투명도 조절"><span aria-hidden="true">◐</span> <b id="mOpVal">100%</b></button>
 <button type="button" class="mb expand" id="mExpand" aria-label="하단 바 펼치기"><span aria-hidden="true">▲</span> <b data-k="expand">펼치기</b></button>
 <button type="button" class="mb fs-close" id="mClose" aria-label="전체 화면 닫기"><span aria-hidden="true">✕</span> <b data-k="close">닫기</b></button>
@@ -3933,7 +3951,7 @@ var HTML=String.raw`<div class="app">
 <div class="gold-side" id="goldSide" role="group" aria-label="전체 화면 지도 도구">
 <button type="button" class="gb" id="sRot" aria-pressed="false"><span aria-hidden="true">↻</span> <b data-k="rot">가로로</b></button>
 <button type="button" class="gb" id="sOp" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">◐</span> <b data-k="op">100%</b></button>
-<button type="button" class="gb" id="sLang" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true">🌐</span> <b id="sLangCode">KO</b> ▾</button>
+<button type="button" class="gb" id="sLang" aria-haspopup="true" aria-expanded="false"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="1.25em" height="1.25em" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5s1.2-6.1 3.8-8.5z"/></svg></span> <b id="sLangCode">KO</b> ▾</button>
 </div>
 <div class="tg-pill" id="tgPill" role="group" aria-label="연표·단어집 표시 전환">
 <span class="tg-grip" aria-hidden="true">⠿</span>
@@ -6143,7 +6161,7 @@ function create(host,cfg,opt){
   /* 바 */
   var bar,B={}; if(opt.bar!==false){ bar=mk('div','utg-bar',opt.barHost||host); if(opt.barHost) bar.classList.add('utg-out'); bar.setAttribute('role','group');
     B.play=mk('button','utg-play',bar); B.play.type='button'; var mid=mk('div','',bar), top=mk('div','utg-top',mid); B.ph=mk('span','utg-ph',top); B.date=mk('span','utg-date',top); B.pct=mk('span','utg-pct',top); B.track=mk('div','utg-track',mid); B.track.tabIndex=0; B.track.setAttribute('role','slider'); B.track.setAttribute('aria-valuemin','0'); B.track.setAttribute('aria-valuemax','100');
-    B.q=mk('div','utg-q',bar); B.q.setAttribute('role','radiogroup'); ['std','full'].forEach(function(q){ var b=mk('button','',B.q); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('data-q',q); b.onclick=function(){ api.quality(q); }; }); if(opt.quality===false) B.q.style.display='none';
+    /* 화질 고르기는 ⚙ 설정 한 곳에만 둔다: 막대에 붙이지 않는다 */ B.q=doc.createElement('div'); B.q.className='utg-q'; B.q.setAttribute('role','radiogroup'); ['std','full'].forEach(function(q){ var b=mk('button','',B.q); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('data-q',q); b.onclick=function(){ api.quality(q); }; }); 
     if(opt.caption!==false){ B.cap=mk('p','utg-cap',bar); B.cap.setAttribute('aria-live','polite'); }
     B.play.onclick=function(){ api.toggle(); };
     var was=false,drag=false, at=function(e){ var r=B.track.getBoundingClientRect(); if(r.height>r.width*1.5&&B.segs.length>1){ /* 화면을 돌려 보는 가로 모드 */ var y=clamp((e.clientY-r.top)/r.height), up=B.segs[0].parentNode.getBoundingClientRect().top>B.segs[B.segs.length-1].parentNode.getBoundingClientRect().top; return (up?1-y:y)*100; } return clamp((e.clientX-r.left)/r.width)*100; };
@@ -14968,7 +14986,7 @@ var COMMON={"닫기":["Close","閉じる","关闭","關閉"],
 "지도 열기 →":["Open map →","地図を開く →","打开地图 →","開啟地圖 →"],
 "유튜브 본편 곧 공개 · 1분 3D 미리보기":["Full episode on YouTube soon · 1-min 3D preview","YouTube本編は近日公開 · 1分3Dプレビュー","YouTube正片即将上线 · 1分钟3D预览","YouTube正片即將上線 · 1分鐘3D預覽"],
 "미리보기":["Preview","プレビュー","预览","預覽"],
-"🌐 5개국어":["🌐 5 languages","🌐 5言語","🌐 5种语言","🌐 5種語言"],
+"5개국어":["5 languages","5言語","5种语言","5種語言"],
 "테마 설정":["Theme settings","テーマ設定","主题设置","主題設定"],
 "테마 선택":["Choose theme","テーマを選択","选择主题","選擇主題"],
 "역사·교양 소탭 순서":["History and culture tab order","歴史・教養タブの順序","历史人文标签顺序","歷史人文標籤順序"],
@@ -17156,7 +17174,7 @@ if (USN.rs === 'complete') uxBoot1228b(); else USN.dcl( uxBoot1228b);
 /* ═══════════ [모듈] map-fix — 하나의 시간축·이어재생 연결·겹침 정리 ═══════════ */
 MOD.push({ id:'map-fix', when:null, run:function(EP,A,USN,K1,K2){
 /* 우산노트 지도 공통 보강 v1 (2026-12-30)
-   ① 연출 품질 USAN_FX(⚙ 설정 안)   ② 하단 4색 바 = 전체 장면 시크바   ③ 단계 배지
+   ① 그래픽 품질 하나로 연출까지(USAN_FX)   ② 하단 4색 바 = 전체 장면 시크바   ③ 단계 배지
    ④ 머리글 정리(0·1 비, ↕)     ⑤ 학습 모드 [세로폰|가로폰|▾] 자리   ⑥ 모드 버튼 안전망·한 줄 설명   ⑦ 첫 화면 가림 해제   ⑧ 학습 모드 자막   ⑨ 지도 위 덮개 5초 자동 숨김   ⑩ 출처 표시(usannote.com) 자리
    기존 요소의 id 만 쓰므로 HTML 배치가 조금 달라도 동작한다 */
 (function(){
@@ -17177,23 +17195,14 @@ function cur(){ return window.ROME&&ROME.cur?ROME.cur():0; }
 function land(){ return has('ux-land'); }
 function safe(f){ try{ f(); }catch(e){ if(window.console) console.warn('[map-fix]',e); } }
 
-/* ═ ① 연출 품질 ═  지도 위에는 두지 않는다. 상단은 [▶|🧭|📖|🌐|⚙] 하나이고, 고르는 자리는 ⚙ 설정의 한 줄이다 (2026-12-31, 9편 공용)
-   다른 장면·다른 지도도 USAN_FX.add({scene, get, set, words}) 한 번이면 같은 줄에 나온다 */
-var fx={list:[],el:null};
-window.USAN_FX={ add:function(o){ fx.list=fx.list.filter(function(x){ return x.scene!==o.scene; }); fx.list.push(o); fxSync(); }, sync:function(){ fxSync(); } };
-function fxNow(){ if(has('pv60')) return null; var c=cur(); return fx.list.filter(function(o){ return o.scene===c; })[0]||null; }
-function fxBuild(set){ var d=doc.createElement('div'); d.id='fxRow'; d.className='hyb-row col'; d.innerHTML='<span id="fxRowL"></span><div class="hyb-seg hyb-fill" role="radiogroup" aria-labelledby="fxRowL"><button type="button" role="radio" data-q="std"></button><button type="button" role="radio" data-q="full"></button></div><small hidden></small>';
-  function pick(q){ var o=fxNow(); if(o) o.set(q); fxSync(); }
-  d.addEventListener('click',function(e){ var b=e.target.closest('[data-q]'); if(b) pick(b.getAttribute('data-q')); });
-  d.addEventListener('keydown',function(e){ if(!/^Arrow/.test(e.key)) return; e.preventDefault(); e.stopPropagation(); var o=fxNow(); if(!o) return; pick(o.get()==='full'?'std':'full'); var f=$('[aria-checked="true"]',d); if(f) f.focus(); });
-  return fx.el=d; }
-function fxSync(){ var o=fxNow(), set=$('.hyb-set-b'); if(!set||(!o&&!fx.el)) return; var d=fx.el||fxBuild(set);
-  /* 감상·탐험은 '그래픽 품질' 설명 바로 아래, 학습은 설정 맨 위 */
-  var note=$('#mvSet > .mv-note',set); if(note?note.nextSibling!==d:!set.contains(d)){ if(note) note.parentNode.insertBefore(d,note.nextSibling); else set.insertBefore(d,set.firstChild); }
-  if(d.hidden!==!o) d.hidden=!o; if(!o) return;
-  var w=o.words(), q=o.get(), l=$('span',d), t=w.q||T('q'), n=$('small',d), ex=has('mv-explore'); if(l.textContent!==t) l.textContent=t;
-  $$('button',d).forEach(function(b){ var k=b.getAttribute('data-q'), on=k===q, v=on?'true':'false'; if(b.textContent!==w[k]) b.textContent=w[k]; if(b.getAttribute('aria-checked')!==v) b.setAttribute('aria-checked',v); b.tabIndex=on?0:-1; });
-  if(n.hidden!==!ex) n.hidden=!ex; if(ex&&n.textContent!==T('later')) n.textContent=T('later'); }
+/* ═ ① 연출 품질 ═  따로 고르는 줄을 두지 않는다. ⚙ 설정의 '그래픽 품질' 하나가 지구본 화질과 연출을 함께 정한다 (2026-12-31, 9편 공용)
+   절전·일반 → 가벼운 2D 연출, 고화질·울트라 → 3D 연출. 다른 장면·다른 지도도 USAN_FX.add({scene, get, set}) 한 번이면 같은 규칙을 따른다 */
+var fx={list:[]};
+window.USAN_FX={ add:function(o){ fx.list=fx.list.filter(function(x){ return x.scene!==o.scene; }); fx.list.push(o); }, sync:function(){} };
+/* 원래 단추의 처리보다 먼저 연출을 맞춘다: 고른 화질이 마지막에 남는다 */
+doc.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#mvQ1 button,#mvQ2 button,#v2RowQ button'); if(!b||has('pv60')) return;
+  var k=b.getAttribute('data-k')||b.getAttribute('data-v')||'', q=/^(high|ultra)$/.test(k)?'full':'std', done=[];
+  fx.list.forEach(function(o){ if(done.indexOf(o.set)<0){ done.push(o.set); safe(function(){ if(o.get()!==q) o.set(q); }); } }); },true);
 
 /* ═ ⑩ 출처 표시 ═  지도를 확대하면 화면이 모두 대륙이라 지도 안에는 겹치지 않는 자리가 없다. 재생 바의 오른쪽 빈 띠로 옮긴다
    재생 바에 빈 띠가 없는 화면(학습 · 낮은 가로 화면 · 전체화면)은 지도 오른쪽 끝에 불투명한 이름표로 붙인다. 모양은 map-fix.css ⑩ */
@@ -17333,10 +17342,10 @@ window.USAN_RELOAD=function(k){ if(going) return; going=1; var b=$('#usBoot'), u
   var n=0; function go(){ if(n++) return; try{ location.reload(); }catch(e){} } requestAnimationFrame(function(){ requestAnimationFrame(go); }); setTimeout(go,300); };
 function reveal(){ if(!has('us-boot')) return; var t0=performance.now(); (function w(){ var ui=has('mv-ready')||has('mv-sc-ready')||!(has('mv2')||has('mv-sc')), t=performance.now()-t0, G=window.EXPLORATION_GLOBE, map=has('globe-on')?!!(G&&G.state&&G.state().renderCount>1):t>900||!!(G&&G.mode&&G.mode()==='2d'&&t>250); if((ui&&(map||t>3500))||t>9000){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove('us-boot'); safe(tipAgain); }); }); return; } setTimeout(w,40); })(); }
 
-function all(){ safe(run); safe(header); safe(fxSync); safe(wmPlace); safe(badge); safe(caption); safe(capsule); safe(draw); safe(ovSync); }
+function all(){ safe(run); safe(header); safe(wmPlace); safe(badge); safe(caption); safe(capsule); safe(draw); safe(ovSync); }
 var q=0; function soon(){ if(!q) q=requestAnimationFrame(function(){ q=0; all(); }); }
 function start(){ safe(reveal); safe(ovInit); var n=0; (function w(){ if(window.ROME&&!tl.g) safe(tlInit); var s=siege(); if(s&&!fx.list.some(function(o){ return o.scene===s.scene; })) USAN_FX.add({scene:s.scene,get:function(){ return s.state().q; },set:function(v){ s.quality(v); },words:s.words}); if((!tl.g||!s)&&n++<400) setTimeout(w,25); else soon(); })();
-  doc.addEventListener('siege:state',function(){ safe(draw); safe(badge); safe(caption); fxSync(); });
+  doc.addEventListener('siege:state',function(){ safe(draw); safe(badge); safe(caption); });
   ['exp:scene','rome:scene','mv2:cam'].forEach(function(t){ doc.addEventListener(t,function(){ if(t!=='mv2:cam'&&aScene!==cur()&&!playing()) aScene=-1; if(hold&&hold.i!==cur()) hold=null; soon(); }); });
   new MutationObserver(soon).observe(root,{attributes:true,attributeFilter:['class','lang']}); addEventListener('resize',function(){ soon(); setTimeout(soon,250); }); setInterval(function(){ if(!doc.hidden) all(); },500); }
 if(USN.rs==='loading') USN.dcl(start); else start();

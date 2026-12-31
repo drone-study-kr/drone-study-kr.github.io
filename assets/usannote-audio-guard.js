@@ -1,4 +1,4 @@
-/* 우산노트 화면 이탈 자동 일시정지 v1.0 (2026-12-31)
+/* 우산노트 소리 문지기 v1.1 (2026-12-31): 화면 이탈 자동 일시정지 + 현장음 크기 상한
    지도 · museum/ · specials/ 전편이 함께 쓴다. <head> 맨 앞에서 defer 없이 불러야 한다(다른 스크립트보다 먼저 소리를 등록하기 위해).
 
    화면을 벗어날 때(visibilitychange → hidden, pagehide)
@@ -9,6 +9,10 @@
    돌아왔을 때
      화면 그리기만 다시 돌린다. 이야기와 소리는 멈춘 그대로이고, 방문자가 재생이나 소리 켜기를 누르면 멈춘 자리부터 이어진다.
      스크립트가 스스로 부르는 play()·resume() 은 그때까지 받아들이지 않는다.
+
+   현장음 크기 상한(v1.1)
+     WebAudio 로 만드는 현장음은 모두 이 파일의 출구 하나를 지나 나간다. 음량을 끝까지 올려도 출력이 -18 dBFS(최댓값 0.1259)를 넘지 않는다.
+     낭독 MP3 는 <audio> 로 재생하므로 영향을 받지 않는다. 현장음은 언제나 꺼진 채로 시작한다(각 편의 켜기 단추를 눌러야 난다)
 
    이벤트: document 에 'usannote:hold'(멈춤) · 'usannote:release'(방문자가 다시 재생). 상태: USAN_GUARD.state() */
 (function () {
@@ -120,6 +124,36 @@
     W[k] = new Proxy(AC, { construct: function (t, a, n) { return own(Reflect.construct(t, a, n)); } });
   });
 
+  /* ───── 3-1. 현장음 출구: 스피커로 가는 모든 연결을 이 자리로 돌린다 ───── */
+  var CEIL = 0.1258;   /* -18.0 dBFS */
+  var AN = W.AudioNode && W.AudioNode.prototype, link = AN && AN.connect, unlink = AN && AN.disconnect;
+  function outlet(c) {
+    for (var i = 0; i < ctxs.length; i++) if (ctxs[i].c === c) {
+      var it = ctxs[i];
+      if (!it.out) {
+        it.out = c.createWaveShaper();
+        /* 평소에는 9 dB 낮추기만 하고(음색 그대로), 갑자기 큰 소리는 상한 안쪽에서 부드럽게 눌러 어떤 입력에도 넘지 않는다 */
+        var n = 2049, v = new Float32Array(n);
+        for (var j = 0; j < n; j++) v[j] = CEIL * Math.tanh((j / (n - 1) * 2 - 1) * 0.355 / CEIL);
+        it.out.curve = v;
+        link.call(it.out, c.destination);
+      }
+      return it.out;
+    }
+    return null;   /* OfflineAudioContext 등은 건드리지 않는다 */
+  }
+  if (link) {
+    AN.connect = function (to) {
+      var o = to && W.AudioDestinationNode && to instanceof W.AudioDestinationNode ? outlet(to.context) : null;
+      if (!o) return link.apply(this, arguments);
+      link.call(this, o); return to;
+    };
+    AN.disconnect = function (to) {
+      var o = to && W.AudioDestinationNode && to instanceof W.AudioDestinationNode ? outlet(to.context) : null;
+      return o ? unlink.call(this, o) : unlink.apply(this, arguments);
+    };
+  }
+
   /* ───── 4. 화면 그리기 ───── */
   var raf = W.requestAnimationFrame, caf = W.cancelAnimationFrame, wait = [], fake = -1, real = {};
   W.requestAnimationFrame = function (f) {
@@ -162,7 +196,7 @@
   }
   var poll = 0, wantSound = false;
   /* 소리 켜기 버튼을 눌러 켠 상태가 되었는지 */
-  var SOUND = '#snd,#sound,#ambSw,#usnHud [data-k="audio"]';
+  var SOUND = '#snd,#sound,#ambSw,#usnHud [data-k="audio"],#uwb [data-k="audio"]';
   function soundOn() {
     return ['#snd', '#sound', '#ambSw'].some(function (s) { return attr(s, 'aria-pressed', 'true') || attr(s, 'aria-checked', 'true') || attr(s, 'data-on', '1'); });
   }
@@ -190,7 +224,7 @@
   W.addEventListener('pageshow', show, true);
 
   W.USAN_GUARD = {
-    version: '1.0', hold: hold, show: show,
+    version: '1.1', ceiling: CEIL, outlet: function () { return ctxs.map(function (it) { return it.out; }).filter(Boolean); }, hold: hold, show: show,
     state: function () {
       return {
         hidden: hidden, locked: locked, playing: playing(), waitingFrames: wait.length,

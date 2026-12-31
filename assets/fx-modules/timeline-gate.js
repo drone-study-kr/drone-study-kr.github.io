@@ -112,7 +112,7 @@ function create(host,cfg,opt){
   /* 바 */
   var bar,B={}; if(opt.bar!==false){ bar=mk('div','utg-bar',opt.barHost||host); if(opt.barHost) bar.classList.add('utg-out'); bar.setAttribute('role','group');
     B.play=mk('button','utg-play',bar); B.play.type='button'; var mid=mk('div','',bar), top=mk('div','utg-top',mid); B.ph=mk('span','utg-ph',top); B.date=mk('span','utg-date',top); B.pct=mk('span','utg-pct',top); B.track=mk('div','utg-track',mid); B.track.tabIndex=0; B.track.setAttribute('role','slider'); B.track.setAttribute('aria-valuemin','0'); B.track.setAttribute('aria-valuemax','100');
-    B.q=mk('div','utg-q',bar); B.q.setAttribute('role','radiogroup'); ['std','full'].forEach(function(q){ var b=mk('button','',B.q); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('data-q',q); b.onclick=function(){ api.quality(q); }; }); if(opt.quality===false) B.q.style.display='none';
+    /* 화질 고르기는 ⚙ 설정 한 곳에만 둔다: 막대에 붙이지 않는다 */ B.q=doc.createElement('div'); B.q.className='utg-q'; B.q.setAttribute('role','radiogroup'); ['std','full'].forEach(function(q){ var b=mk('button','',B.q); b.type='button'; b.setAttribute('role','radio'); b.setAttribute('data-q',q); b.onclick=function(){ api.quality(q); }; }); 
     if(opt.caption!==false){ B.cap=mk('p','utg-cap',bar); B.cap.setAttribute('aria-live','polite'); }
     B.play.onclick=function(){ api.toggle(); };
     var was=false,drag=false, at=function(e){ var r=B.track.getBoundingClientRect(); if(r.height>r.width*1.5&&B.segs.length>1){ /* 화면을 돌려 보는 가로 모드 */ var y=clamp((e.clientY-r.top)/r.height), up=B.segs[0].parentNode.getBoundingClientRect().top>B.segs[B.segs.length-1].parentNode.getBoundingClientRect().top; return (up?1-y:y)*100; } return clamp((e.clientX-r.left)/r.width)*100; };

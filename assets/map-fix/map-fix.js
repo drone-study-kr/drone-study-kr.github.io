@@ -1,5 +1,5 @@
 /* 우산노트 지도 공통 보강 v1 (2026-12-30)
-   ① 연출 품질 USAN_FX(⚙ 설정 안)   ② 하단 4색 바 = 전체 장면 시크바   ③ 단계 배지
+   ① 그래픽 품질 하나로 연출까지(USAN_FX)   ② 하단 4색 바 = 전체 장면 시크바   ③ 단계 배지
    ④ 머리글 정리(0·1 비, ↕)     ⑤ 학습 모드 [세로폰|가로폰|▾] 자리   ⑥ 모드 버튼 안전망·한 줄 설명   ⑦ 첫 화면 가림 해제   ⑧ 학습 모드 자막   ⑨ 지도 위 덮개 5초 자동 숨김   ⑩ 출처 표시(usannote.com) 자리
    기존 요소의 id 만 쓰므로 HTML 배치가 조금 달라도 동작한다 */
 (function(){
@@ -20,23 +20,14 @@ function cur(){ return window.ROME&&ROME.cur?ROME.cur():0; }
 function land(){ return has('ux-land'); }
 function safe(f){ try{ f(); }catch(e){ if(window.console) console.warn('[map-fix]',e); } }
 
-/* ═ ① 연출 품질 ═  지도 위에는 두지 않는다. 상단은 [▶|🧭|📖|🌐|⚙] 하나이고, 고르는 자리는 ⚙ 설정의 한 줄이다 (2026-12-31, 9편 공용)
-   다른 장면·다른 지도도 USAN_FX.add({scene, get, set, words}) 한 번이면 같은 줄에 나온다 */
-var fx={list:[],el:null};
-window.USAN_FX={ add:function(o){ fx.list=fx.list.filter(function(x){ return x.scene!==o.scene; }); fx.list.push(o); fxSync(); }, sync:function(){ fxSync(); } };
-function fxNow(){ if(has('pv60')) return null; var c=cur(); return fx.list.filter(function(o){ return o.scene===c; })[0]||null; }
-function fxBuild(set){ var d=doc.createElement('div'); d.id='fxRow'; d.className='hyb-row col'; d.innerHTML='<span id="fxRowL"></span><div class="hyb-seg hyb-fill" role="radiogroup" aria-labelledby="fxRowL"><button type="button" role="radio" data-q="std"></button><button type="button" role="radio" data-q="full"></button></div><small hidden></small>';
-  function pick(q){ var o=fxNow(); if(o) o.set(q); fxSync(); }
-  d.addEventListener('click',function(e){ var b=e.target.closest('[data-q]'); if(b) pick(b.getAttribute('data-q')); });
-  d.addEventListener('keydown',function(e){ if(!/^Arrow/.test(e.key)) return; e.preventDefault(); e.stopPropagation(); var o=fxNow(); if(!o) return; pick(o.get()==='full'?'std':'full'); var f=$('[aria-checked="true"]',d); if(f) f.focus(); });
-  return fx.el=d; }
-function fxSync(){ var o=fxNow(), set=$('.hyb-set-b'); if(!set||(!o&&!fx.el)) return; var d=fx.el||fxBuild(set);
-  /* 감상·탐험은 '그래픽 품질' 설명 바로 아래, 학습은 설정 맨 위 */
-  var note=$('#mvSet > .mv-note',set); if(note?note.nextSibling!==d:!set.contains(d)){ if(note) note.parentNode.insertBefore(d,note.nextSibling); else set.insertBefore(d,set.firstChild); }
-  if(d.hidden!==!o) d.hidden=!o; if(!o) return;
-  var w=o.words(), q=o.get(), l=$('span',d), t=w.q||T('q'), n=$('small',d), ex=has('mv-explore'); if(l.textContent!==t) l.textContent=t;
-  $$('button',d).forEach(function(b){ var k=b.getAttribute('data-q'), on=k===q, v=on?'true':'false'; if(b.textContent!==w[k]) b.textContent=w[k]; if(b.getAttribute('aria-checked')!==v) b.setAttribute('aria-checked',v); b.tabIndex=on?0:-1; });
-  if(n.hidden!==!ex) n.hidden=!ex; if(ex&&n.textContent!==T('later')) n.textContent=T('later'); }
+/* ═ ① 연출 품질 ═  따로 고르는 줄을 두지 않는다. ⚙ 설정의 '그래픽 품질' 하나가 지구본 화질과 연출을 함께 정한다 (2026-12-31, 9편 공용)
+   절전·일반 → 가벼운 2D 연출, 고화질·울트라 → 3D 연출. 다른 장면·다른 지도도 USAN_FX.add({scene, get, set}) 한 번이면 같은 규칙을 따른다 */
+var fx={list:[]};
+window.USAN_FX={ add:function(o){ fx.list=fx.list.filter(function(x){ return x.scene!==o.scene; }); fx.list.push(o); }, sync:function(){} };
+/* 원래 단추의 처리보다 먼저 연출을 맞춘다: 고른 화질이 마지막에 남는다 */
+doc.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('#mvQ1 button,#mvQ2 button,#v2RowQ button'); if(!b||has('pv60')) return;
+  var k=b.getAttribute('data-k')||b.getAttribute('data-v')||'', q=/^(high|ultra)$/.test(k)?'full':'std', done=[];
+  fx.list.forEach(function(o){ if(done.indexOf(o.set)<0){ done.push(o.set); safe(function(){ if(o.get()!==q) o.set(q); }); } }); },true);
 
 /* ═ ⑩ 출처 표시 ═  지도를 확대하면 화면이 모두 대륙이라 지도 안에는 겹치지 않는 자리가 없다. 재생 바의 오른쪽 빈 띠로 옮긴다
    재생 바에 빈 띠가 없는 화면(학습 · 낮은 가로 화면 · 전체화면)은 지도 오른쪽 끝에 불투명한 이름표로 붙인다. 모양은 map-fix.css ⑩ */
@@ -176,10 +167,10 @@ window.USAN_RELOAD=function(k){ if(going) return; going=1; var b=$('#usBoot'), u
   var n=0; function go(){ if(n++) return; try{ location.reload(); }catch(e){} } requestAnimationFrame(function(){ requestAnimationFrame(go); }); setTimeout(go,300); };
 function reveal(){ if(!has('us-boot')) return; var t0=performance.now(); (function w(){ var ui=has('mv-ready')||has('mv-sc-ready')||!(has('mv2')||has('mv-sc')), t=performance.now()-t0, G=window.EXPLORATION_GLOBE, map=has('globe-on')?!!(G&&G.state&&G.state().renderCount>1):t>900||!!(G&&G.mode&&G.mode()==='2d'&&t>250); if((ui&&(map||t>3500))||t>9000){ requestAnimationFrame(function(){ requestAnimationFrame(function(){ root.classList.remove('us-boot'); safe(tipAgain); }); }); return; } setTimeout(w,40); })(); }
 
-function all(){ safe(run); safe(header); safe(fxSync); safe(wmPlace); safe(badge); safe(caption); safe(capsule); safe(draw); safe(ovSync); }
+function all(){ safe(run); safe(header); safe(wmPlace); safe(badge); safe(caption); safe(capsule); safe(draw); safe(ovSync); }
 var q=0; function soon(){ if(!q) q=requestAnimationFrame(function(){ q=0; all(); }); }
 function start(){ safe(reveal); safe(ovInit); var n=0; (function w(){ if(window.ROME&&!tl.g) safe(tlInit); var s=siege(); if(s&&!fx.list.some(function(o){ return o.scene===s.scene; })) USAN_FX.add({scene:s.scene,get:function(){ return s.state().q; },set:function(v){ s.quality(v); },words:s.words}); if((!tl.g||!s)&&n++<400) setTimeout(w,25); else soon(); })();
-  doc.addEventListener('siege:state',function(){ safe(draw); safe(badge); safe(caption); fxSync(); });
+  doc.addEventListener('siege:state',function(){ safe(draw); safe(badge); safe(caption); });
   ['exp:scene','rome:scene','mv2:cam'].forEach(function(t){ doc.addEventListener(t,function(){ if(t!=='mv2:cam'&&aScene!==cur()&&!playing()) aScene=-1; if(hold&&hold.i!==cur()) hold=null; soon(); }); });
   new MutationObserver(soon).observe(root,{attributes:true,attributeFilter:['class','lang']}); addEventListener('resize',function(){ soon(); setTimeout(soon,250); }); setInterval(function(){ if(!doc.hidden) all(); },500); }
 if(doc.readyState==='loading') doc.addEventListener('DOMContentLoaded',start); else start();
