@@ -4221,6 +4221,9 @@ html[data-theme] body header.top #hdrCapsule .hdr-cap-div{ flex:0 0 1px; width:1
 html[data-theme] body header.top #hdrCapsule .hdr-cap-bot :is(.lang-wrap,.theme-gear){ flex:1 1 0; min-width:0; }
 html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn){ position:relative; display:inline-flex; align-items:center; justify-content:center; flex:1 1 0; min-width:0; min-height:0; height:auto; margin:0; padding:0; border:0; background:transparent; color:#EAF0F8; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:background .15s,color .15s; }
 html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn) > svg{ display:block; flex:0 0 auto; width:16px!important; height:16px!important; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; opacity:1; }
+/* 언어 칸: 화살표 없이 지구본만 칸 한가운데 (위 칸 우산 아이콘과 같은 세로 중심선) */
+html[data-theme] body header.top #hdrCapsule #langPill{ gap:0; -webkit-appearance:none; appearance:none; background-image:none; }
+html body header.top #hdrCapsule #langPill::-ms-expand{ display:none; }
 /* 눌리는 자리는 보이는 칸보다 바깥쪽으로 7px 넓다 */
 html body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn)::before{ content:""; position:absolute; inset:0; }
 html body header.top #hdrAmb::before{ inset:-7px 0 0 -7px!important; }
@@ -4269,7 +4272,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 @media (max-width:340px){ html[data-theme] body header.top #hdrCapsule{ --cs:48px; } html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:6.5px!important; } }
 @media (min-width:640px){ html[data-theme] body header.top #hdrCapsule{ --cs:60px; margin-left:10px!important; } html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn) > svg{ width:17px!important; height:17px!important; } }
 </style>
-<script src="assets/usannote-lang.js?v=1" defer></script>
+<script src="assets/usannote-lang.js?v=1.1" defer></script>
 </head>
 <body>
 
