@@ -4227,7 +4227,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=3">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=4">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.0">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [멍 때리기 배경화면 | 단어장 / 언어 | 설정]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
@@ -4850,6 +4850,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 html[data-lang="ko"] :is(#mw3,#sci3,#mus3),html[data-lang="en"] :is(#mw3,#sci3,#mus3){word-break:keep-all;overflow-wrap:break-word}html:not([data-lang="ko"]) :is(#mw3,#sci3,#mus3) :is(h2,h3){letter-spacing:0}
 @media(min-width:900px){#mw3{margin-top:40px;padding-top:28px}:is(#mw3,#sci3,#mus3) ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}:is(#mw3,#sci3,#mus3) h2{font-size:23px}:is(#mw3,#sci3,#mus3) h3{font-size:16.5px}:is(#mw3,#sci3,#mus3) li p{font-size:13.5px}}
 /* 과학·우주 탭(#sci3) · 3D 명작관 탭(#mus3): 같은 카드 모양을 그대로 쓰고 여백·칸 수만 다르다 */
+#sci3 ul:has(>li:only-child){grid-template-columns:minmax(0,480px)}
 :is(#sci3,#mus3){max-width:760px;margin:14px auto 34px}:is(#sci3,#mus3) li.is-cat-pick a::after{content:var(--cf-pick,"추천");position:absolute;top:6px;right:6px;padding:2px 6px;border-radius:6px;background:#F4C95D;color:#132340;font-family:var(--sans);font-size:9.5px;font-weight:900;line-height:1.3;white-space:nowrap}
 @media(min-width:900px){:is(#sci3,#mus3){max-width:100%}:is(#sci3,#mus3) ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* 즐겨찾기 별: 모양은 머리말의 '즐겨찾기 별 공용 규격'이 맡고, 여기서는 썸네일 틀의 자리만 정한다. 링크(a) 밖이라 별을 눌러도 작품이 열리지 않는다 */
@@ -5297,13 +5298,13 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
       <div class="fempty" hidden></div>
     </div>
 
-    <!-- ── 과학·우주 소탭 (번외 01 별의 먼지 + 3D 명작관 6편 · 카드 모양은 전체 탭의 3D 명작관과 공용) ── -->
+    <!-- ── 과학·우주 소탭 (번외 01 별의 먼지 단독 · 3D 명작관(#mw3)에 있는 작품은 여기에 다시 넣지 않는다 · 편수는 자동 계산) ── -->
     <div class="subpanel" id="subpanel-science" role="tabpanel" aria-labelledby="subtab-science" hidden>
       <div class="plainbar">
         <div class="pb-top">
           <div class="pb-main">
             <span class="eyebrow" aria-hidden="true">LIBRARY</span>
-            <div class="lib-title"><h1>과학·우주</h1><span class="cnt" id="sci3N"><span data-l="ko">7편</span><span data-l="en">7 works</span><span data-l="ja">7編</span><span data-l="zh-TW">7部</span><span data-l="zh-CN">7部</span></span></div>
+            <div class="lib-title"><h1>과학·우주</h1><span class="cnt" id="sci3N"></span></div>
           </div>
           <div class="pb-actions">
             <button type="button" class="fav-btn" data-fav-toggle aria-pressed="false" aria-label="즐겨찾기한 작품만 보기" title="즐겨찾기한 작품만 보기"><svg class="fav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
@@ -5313,12 +5314,6 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
       <div id="sci3">
         <ul>
           <li data-topic="science" data-bm="stardust-3d"><a href="./specials/stardust-3d.html"><img src="./specials/img/stardust-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">별의 먼지</span><span data-l="en">Stardust</span><span data-l="ja">星の塵</span><span data-l="zh-TW">星塵</span><span data-l="zh-CN">星尘</span></h3><p><span data-l="ko">빅뱅에서 당신의 손끝까지, 13,800,000,000년</span><span data-l="en">From the Big Bang to your fingertip, 13,800,000,000 years</span><span data-l="ja">ビッグバンからあなたの指先まで、13,800,000,000年</span><span data-l="zh-TW">從大霹靂到你的指尖，13,800,000,000 年</span><span data-l="zh-CN">从大爆炸到你的指尖，13,800,000,000 年</span></p></a></li>
-          <li data-topic="science" data-bm="cosmic-zoom"><a href="./museum/cosmic-zoom.html"><img src="./museum/img/cosmic-zoom-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">원자에서 우주까지</span><span data-l="en">From an Atom to the Universe</span><span data-l="ja">原子から宇宙まで</span><span data-l="zh-TW">從原子到宇宙</span><span data-l="zh-CN">从原子到宇宙</span></h3><p><span data-l="ko">탄소 원자에서 우주 끝까지, 52단계 줌아웃</span><span data-l="en">52 steps from a carbon atom to the edge of the universe</span><span data-l="ja">炭素原子から宇宙の果てまで、52段階のズームアウト</span><span data-l="zh-TW">從碳原子到宇宙邊緣，52 個階段一路拉遠</span><span data-l="zh-CN">从碳原子到宇宙边缘，52 个阶段一路拉远</span></p></a></li>
-          <li data-topic="science" data-bm="impact-to-humans-3d"><a href="./museum/impact-to-humans-3d.html"><img src="./museum/img/impact-to-humans-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">충돌에서 인류까지</span><span data-l="en">From Impact to Humankind</span><span data-l="ja">衝突から人類へ</span><span data-l="zh-TW">從撞擊到人類</span><span data-l="zh-CN">从撞击到人类</span></h3><p><span data-l="ko">소행성이 비운 자리, 빙하가 연 길</span><span data-l="en">A world emptied by an asteroid, a path opened by ice</span><span data-l="ja">小惑星が空けた場所、氷がひらいた道</span><span data-l="zh-TW">小行星清空的世界，冰河開啟的路</span><span data-l="zh-CN">小行星清空的世界，冰川打开的路</span></p></a></li>
-          <li data-topic="science" data-bm="earth-time-machine-3d"><a href="./museum/earth-time-machine-3d.html"><img src="./museum/img/earth-time-machine-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">지구 타임머신</span><span data-l="en">Earth Time Machine</span><span data-l="ja">地球タイムマシン</span><span data-l="zh-TW">地球時光機</span><span data-l="zh-CN">地球时光机</span></h3><p><span data-l="ko">4,600,000,000년 전부터 2026년까지 한 번에</span><span data-l="en">4,600,000,000 years up to 2026, in one journey</span><span data-l="ja">4,600,000,000年前から2026年までをひと続きに</span><span data-l="zh-TW">從 4,600,000,000 年前一口氣走到 2026 年</span><span data-l="zh-CN">从 4,600,000,000 年前一口气走到 2026 年</span></p></a></li>
-          <li data-topic="science" data-bm="100-inventions-3d"><a href="./museum/100-inventions-3d.html"><img src="./museum/img/100-inventions-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">인류 100대 발명품</span><span data-l="en">100 Inventions of Humankind</span><span data-l="ja">人類の100大発明</span><span data-l="zh-TW">人類百大發明</span><span data-l="zh-CN">人类百大发明</span></h3><p><span data-l="ko">불에서 인공 지능까지, 발명이 발명을 낳은 길</span><span data-l="en">From fire to artificial intelligence, how each invention led to the next</span><span data-l="ja">火から人工知能まで、発明が発明を生んだ道</span><span data-l="zh-TW">從火到人工智慧，一項發明催生下一項發明</span><span data-l="zh-CN">从火到人工智能，一项发明催生下一项发明</span></p></a></li>
-          <li data-topic="science" data-bm="human-migration-3d"><a href="./museum/human-migration-3d.html"><img src="./museum/img/human-migration-3d-thumb.webp?v=20261231-1609" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">인류 대이동 70,000년</span><span data-l="en">70,000 Years of Human Migration</span><span data-l="ja">人類の大移動 70,000年</span><span data-l="zh-TW">人類大遷徙 70,000年</span><span data-l="zh-CN">人类大迁徙 70,000年</span></h3><p><span data-l="ko">빙하기 바다를 건너 여섯 대륙으로 퍼진 길</span><span data-l="en">The paths across ice-age seas to six continents</span><span data-l="ja">氷期の海を越え、六つの大陸へ広がった道</span><span data-l="zh-TW">越過冰期海洋，走向六大洲的路</span><span data-l="zh-CN">越过冰期海洋，走向六大洲的路</span></p></a></li>
-          <li data-topic="science" data-bm="earth-at-night-3d"><a href="./museum/earth-at-night-3d.html"><img src="./museum/img/earth-at-night-3d-thumb.webp?v=20261231-1609" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">전기가 세상을 바꾼 밤</span><span data-l="en">The Night Electricity Changed</span><span data-l="ja">電気が世界を変えた夜</span><span data-l="zh-TW">電力改變世界的夜晚</span><span data-l="zh-CN">电力改变世界的夜晚</span></h3><p><span data-l="ko">전구 하나에서 빛나는 대륙까지, 지구 야경의 진화</span><span data-l="en">From one bulb to glowing continents: Earth’s night lights</span><span data-l="ja">電球ひとつから輝く大陸まで、地球の夜景の進化</span><span data-l="zh-TW">從一顆燈泡到發光的大陸，地球夜景的演變</span><span data-l="zh-CN">从一颗灯泡到发光的大陆，地球夜景的演变</span></p></a></li>
         </ul>
       </div>
       <div class="fempty" hidden></div>
@@ -5350,7 +5345,8 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
       if (!src || !box) return;
       box.appendChild(src.cloneNode(true));
       var c = src.children.length, T = { ko:'편', en:' works', ja:'編', 'zh-TW':'部', 'zh-CN':'部' };
-      Object.keys(T).forEach(function(l){ var e = D.createElement('span'); e.setAttribute('data-l', l); e.textContent = c + T[l]; n.appendChild(e); });
+      function count(box, c){ if (box) Object.keys(T).forEach(function(l){ var e = D.createElement('span'); e.setAttribute('data-l', l); e.textContent = c + (l === 'en' && c === 1 ? ' work' : T[l]); box.appendChild(e); }); }
+      count(n, c); count(D.getElementById('sci3N'), D.querySelectorAll('#sci3 li[data-bm]').length);
       var sup = D.getElementById('mw3N'); if (sup) sup.textContent = c;
       /* 대표작을 앞으로 옮기고 나머지는 접어 둔다(data-more). '즐겨찾기만 보기'를 켜면 접어 둔 작품도 나온다(applyFilter) */
       var all = [].slice.call(src.children), top = MUSEUM_FEATURED.map(function(k){ return all.filter(function(li){ return li.getAttribute('data-bm') === k; })[0]; }).filter(function(li, i, a){ return li && a.indexOf(li) === i; });
@@ -5369,7 +5365,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
 <script id="usan-cat-featured-js">
 /* 2026-12-31: 카테고리 탭 전용 에디터 추천 슬림 카드
    ── 추천작은 여기 한 곳만 바꾸면 된다: map = 목록 카드의 data-bm, pos = (선택) 썸네일에서 보여 줄 위치 "가로% 세로%", hook = (선택) 한 줄 요약이 폰에서 잘리는 언어만 짧은 글
-      · 해당 탭에 작품이 MIN_WORKS(2)편 이상일 때만 나온다 → 경제사는 지금 1편이라 숨김, 2편째 카드를 넣으면 저절로 나타난다
+      · 해당 탭에 작품이 MIN_WORKS(2)편 이상일 때만 나온다 → 경제사와 과학·우주는 지금 1편이라 숨김, 2편째 카드를 넣으면 저절로 나타난다
       · 적은 작품이 그 탭에 없으면 목록 첫 작품을 대신 보여 준다
       · 제목·한 줄 요약·연도는 전체 탭 히어로와 같은 글(usan-hero-show-js 의 M · yt-links.json)을 쓰고, 없으면 목록 카드 글을 쓴다 */
 (function(){
@@ -5379,7 +5375,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
     wars:     { map:'ww2-map',          pos:'50% 86%' },   /* 전쟁사 */
     religion: { map:'bible-map',        pos:'50% 50%' },   /* 종교·문명 */
     economy:  { map:'money-power-map',  pos:'50% 50%' },   /* 경제사 */
-    science:  { map:'cosmic-zoom',      pos:'50% 50%', hook:{ en:'52 steps from a carbon atom to the cosmos' } },   /* 과학·우주 (목록이 3D 명작관 카드 li[data-bm]) */
+    science:  { map:'stardust-3d',      pos:'50% 50%' },   /* 과학·우주 (지금 1편이라 숨김) */
     museum:   { map:'naval-battles-12-3d', pos:'50% 50%', hook:{ en:'Twelve battles, from Salamis to Leyte Gulf' } }    /* 3D 명작관 */
   };
   var MIN_WORKS = 2;
@@ -10896,7 +10892,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
-<script src="assets/usannote-wordbook.js?v=3" data-work="home" defer></script>
+<script src="assets/usannote-wordbook.js?v=4" data-work="home" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.1" defer></script>
 </body>
 </html>

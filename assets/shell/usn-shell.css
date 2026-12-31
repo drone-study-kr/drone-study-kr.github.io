@@ -96,12 +96,10 @@ html.usn-map.usn-slim:is(.ux-fs,.mv2) body #dock :is(#dockIn,#steps){ display:fl
 /* ════════ museum · specials ════════ */
 html.usn-pg :is(usn-select#lang,.langsel,#langbox,.lang){ display:none !important; }
 html.usn-pg #hud .lang{ display:none !important; }
-html.usn-pg .usn-cap{ top:calc(8px + env(safe-area-inset-top,0px)); }
 /* 자막은 조작 막대를 따라 움직인다 */
 html[data-usn] :is(#card,#year,#hint,#cover){ transition:translate .25s ease,opacity .25s ease; }
-/* 공용 HUD 막대와 단어장 줄은 캡슐이 대신한다 */
-html[data-usn] body :is(#usnHud,#usnWm,#uw,#uwb .uwb-box){ display:none !important; }
-html.uwb[data-usn]{ --ub-w:var(--usn-cw,220px); } html[data-usn] #uwb .uwb-pop{ top:calc(58px + env(safe-area-inset-top,0px)); right:10px; }
+/* 서명은 하나만 */
+html[data-usn] body :is(#usnHud,#usnWm,#uw){ display:none !important; }
 html[data-usn] #uwb .uwb-chip{ transition:translate .25s ease,opacity var(--unh-wake,.18s) ease; } html.usn-hide[data-usn] #uwb .uwb-chip{ transition:translate .25s ease,opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)); }
 html[data-usn] #uwb .uwb-chip.uwb-drag{ transition:none; } html.usn-hide[data-usn] #uwb .uwb-chip.uwb-free{ translate:none !important; }
 html.usn-hide[data-usn] #uwb .uwb-chip, html.usn-hide[data-usn] :is(#hint,#basis), html.usn-hide[data-usn="earth-time-machine-3d"] #year, html.usn-hide[data-usn="impact-to-humans-3d"] body > #card, html.usn-hide:is([data-usn="20000-leagues-3d"],[data-usn="divine-comedy-3d"],[data-usn="journey-to-the-west-3d"]) #card, html.usn-hide[data-usn="chibi-battle-3d"] #card{ translate:0 var(--usn-fh,0px); }
@@ -120,33 +118,9 @@ html.usn-no-tl[data-usn] :is(.rail,#track,#core,.rule,input#yr,#bar > #rail){ vi
 html.usn-no-lg[data-usn="100-inventions-3d"] #filters, html.usn-no-lg[data-usn="silkroad-trade-3d"] #side{ display:none !important; }
 html[data-usn="world-architecture-3d"] .usn-fold{ display:none; }
 
-/* ── 위쪽 자리: 캡슐이 첫 줄, 각 편의 제목·조작은 그 아래 ── */
-html[data-usn="100-inventions-3d"] #head{ max-width:calc(100vw - var(--usn-cw,320px) - 24px); }
-html[data-usn="earth-time-machine-3d"] #top{ top:calc(58px + env(safe-area-inset-top,0px)) !important; } html[data-usn="earth-time-machine-3d"] :is(#top,#menu){ right:calc(12px + env(safe-area-inset-right,0px)) !important; } html[data-usn="earth-time-machine-3d"] #lay{ display:none !important; }
-html[data-usn="earth-time-machine-3d"] #menu{ top:calc(58px + env(safe-area-inset-top,0px)) !important; }
-@media (max-width:899px) and (orientation:portrait){
-  html[data-usn]:not([data-uwb="20000-leagues-3d"],[data-uwb="chibi-battle-3d"],[data-uwb="divine-comedy-3d"],[data-uwb="journey-to-the-west-3d"]){ --ub-w:0px; }
-  html:is([data-usn="human-migration-3d"],[data-usn="earth-at-night-3d"],[data-usn="first-ocean-crossings-3d"],.usn-new) header{ top:calc(60px + env(safe-area-inset-top,0px)) !important; max-width:none !important; } html:is([data-usn="human-migration-3d"],[data-usn="earth-at-night-3d"],[data-usn="first-ocean-crossings-3d"],.usn-new) #inst{ top:calc(100px + env(safe-area-inset-top,0px)) !important; }
-  html[data-usn="100-inventions-3d"] #head{ top:56px !important; max-width:none; } html[data-usn="100-inventions-3d"] #filters{ top:104px !important; }
-  html[data-usn="cosmic-zoom"] .brand{ top:62px !important; } html[data-usn="cosmic-zoom"] .num{ top:92px !important; }
-  html[data-usn="naval-battles-12-3d"] header{ top:52px !important; } html[data-usn="naval-battles-12-3d"] :is(#pick,#comp){ top:112px !important; }
-  html[data-usn="silkroad-trade-3d"] header{ top:58px !important; } html[data-usn="silkroad-trade-3d"] #side{ top:112px !important; }
-  html[data-usn="world-architecture-3d"] #head{ top:56px !important; } html[data-usn="world-architecture-3d"] .mu-arch{ top:88px !important; }
-}
-/* specials: 첫 줄은 뒤로 가기와 캡슐, 소리 버튼은 둘째 줄 */
-html:is([data-usn="20000-leagues-3d"],[data-usn="chibi-battle-3d"],[data-usn="divine-comedy-3d"],[data-usn="journey-to-the-west-3d"]) header :is(#sound,#snd,#voice){ position:absolute !important; top:50px; }
-html:is([data-usn="20000-leagues-3d"],[data-usn="chibi-battle-3d"],[data-usn="divine-comedy-3d"],[data-usn="journey-to-the-west-3d"]) header :is(#sound,#snd){ right:78px; } html:is([data-usn="20000-leagues-3d"],[data-usn="chibi-battle-3d"],[data-usn="divine-comedy-3d"],[data-usn="journey-to-the-west-3d"]) header #voice{ right:8px; }
-html[data-usn="chibi-battle-3d"] #comp{ top:104px !important; }
-@media (max-width:599px){ html[data-usn="chibi-battle-3d"] #brand{ max-width:calc(100vw - var(--usn-cw,220px) - 58px); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } }
-@media (min-width:600px) and (orientation:landscape){
-  html[data-usn="naval-battles-12-3d"] header{ padding-right:calc(var(--usn-cw,300px) + 20px) !important; } html[data-usn="chibi-battle-3d"] header{ padding-right:calc(var(--usn-cw,300px) + 20px) !important; } html[data-usn="chibi-battle-3d"] #mode{ right:calc(var(--usn-cw,300px) + 20px) !important; }
-  html[data-usn="silkroad-trade-3d"] #side{ margin-top:10px; }
-}
-@media (max-width:1099px) and (orientation:landscape){ html[data-usn="100-inventions-3d"] #filters{ right:calc(var(--usn-cw,300px) + 20px) !important; left:150px !important; width:auto !important; } html[data-usn="100-inventions-3d"] #filters fieldset{ max-width:100%; } }
+/* 위쪽 자리(제목·필터·나침반이 4×2 박스를 비켜 서는 규칙)는 assets/usannote-wordbook.css 의 '4×2 박스'에 있다 */
 html.usn-map.ux-fs body #sgStage.on-map{ bottom:calc(var(--usn-xb,60px) + 2px) !important; }
 html[data-usn]:not([data-usn="cosmic-zoom"]) :is(canvas,#stage,#labels,#labs){ touch-action:none; }
-@media (max-width:700px) and (orientation:portrait){ html[data-usn="divine-comedy-3d"] header #sound{ right:104px; } html[data-usn="divine-comedy-3d"] header #voice{ right:34px; } }
-html[data-usn] header:has(#voice[hidden]) :is(#sound,#snd){ right:14px !important; }
 html.usn-pg.usn-peek-on[data-usn] body :is(footer,#foot,#bar){ opacity:1 !important; visibility:visible !important; }
 /* 학습 모드(창을 옮기는 화면) */
 html.usn-map.ux-fs body #timelinePanel{ translate:0 var(--usn-tl,0px); } html.mv-sc:not(.ux-fs) .usn-fold{ display:none; }
