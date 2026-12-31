@@ -180,3 +180,4 @@
   | 18 | 내 데이터 백업 | 완료 | 72781ac | 실기기 확인 |
   | 19 | 단어장 | 완료 | 3182c01 | 실기기 확인 |
   | 20 | 문서 정리 | 완료 | 이 커밋 | 없음 |
+- [완료] 2027-01-01 · 승인된 명언·표기 교정 5건 (episodes/history·money-power/episode.json · assets/quotes.json · assets/wordbook/maps.json · blog/zh-tw/korean-history-timeline-map.html · 번역 원본 2개): ① 맥아더 출처 '회고록 Reminiscences(1964)' 5개국어로 넣음(원문 미대조 메모는 quotes.json 의 note) ② 을지문덕 시를 받은 사람 번체·간체 宇文述 → 于仲文 ③ 이순신 영어 출처 난중일기 → 이충무공전서 ④ 코시모 '장밋빛 천 두 야드' 5개국어 ⑤ 번체 高國原王 → 故國原王. 같은 문구가 남아 있던 단어장·블로그·번역 원본도 함께 고침. 이승만 1953년 담화는 원문 미대조로 두고 문구 유지. quotes_manager check BLOCK 0. 명언 카드 5개국어 × 390×844 와 한국어 844×390(한국사·돈의 권력)·1440×900(돈의 권력) 겹침·잘림·pageerror 0. 확인하지 못한 것: 코시모 한국어 해설 녹음이 새 문구와 같은지 · 실기기 확인 필요
