@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v1.1 (2026-12-31) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v1.2 (2026-12-31) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 우측 하단 서명은 노란 우산 + 떨어지는 0·1 + usannote.com 하나만 쓴다. 글자 크기는 그 편의 원래 크기. 움직임은 CSS 만 쓰고 prefers-reduced-motion 이면 멈춘다
@@ -14,7 +14,7 @@
    6. 자동 재생이 다음 장면으로 넘어갈 때는 연표 한 줄만 잠깐 비춘다. 재생 버튼은 띄우지 않는다
    7. 카메라 거리 = 자동 카메라 기본 거리 × userZoomScale(0.45 ~ 2.5). 편별로 기억한다
    8. 첫 1.5초의 화면 속도를 재어 느린 기기는 DPR 1.0 · 입자 절반 · 후처리 끔
-   9. 네모 ⚙ 모핑 패널은 바로 아래 USN_GEAR 하나만 쓴다. 편마다 따로 만들지 않는다. 지금 쓰는 곳은 홈의 멍 때리기 모드이고, 다른 편에는 승인받은 뒤 붙인다
+   9. 위쪽 조작은 어디서나 접힌 네모 ⚙ 하나로 시작한다. 누르면 홈 2×2 · 지도 캡슐 한 줄 · 명작관과 스페셜 4×2 · 멍 때리기 2×3 으로 커진다. 움직임과 시간은 바로 아래 USN_GEAR 하나만 쓰고 편마다 따로 만들지 않는다
 
    새 편 붙이는 법
      <head> 맨 앞  <script src="../assets/shell/usn-head.js"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css">
@@ -31,6 +31,8 @@
      sheets  [요소…] 상자에서 여는 판(class="usn-sheet", 열고 닫기는 hidden). 판을 만지는 동안에는 접지 않는다
      busy()  끌고 있는 중인지. true 인 동안 열리지도 나타나지도 접히지도 않는다      hold()  읽는 중인지. true 인 동안 저절로 접히거나 숨지 않는다
      onstate(지금,이전)
+   이미 자리를 잡고 있는 상자(홈 #hdrCapsule · 지도 .usn-cap · 명작관과 스페셜 .uwb-box)에는 USN_GEAR.dress(상자,{center}) 로 ⚙ 만 입힌다. 상자의 자리·크기·단추는 그대로라 겹침 계산이 바뀌지 않는다.
+     상자에서 연 창(DRESS_POPS)이 떠 있는 동안에는 접지 않는다. 붙이는 곳은 아래 '붙이는 곳' 한 군데(지도는 캡슐을 만드는 자리)다
    칸 크기는 홈 헤더 2×2(index.html 의 #hdrCapsule)와 같다. 홈을 바꾸면 --gear-k · --gear-i 도 함께 바꾼다. 색은 --gear-bg · --gear-line · --gear-ink
    접히는 시간은 assets/hud-config.json 의 gearFoldMs(3.5초) 한 곳에서 바꾼다 */
 (function(w,d){
@@ -40,7 +42,8 @@ var MS=420, GUARD=320, foldMs=3500, asked=false, URL0=(d.currentScript&&d.curren
 var COG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.4a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.09A1.7 1.7 0 0 0 10.13 2.5V3a2 2 0 1 1 4 0v.09c0 .68.4 1.29 1.03 1.56.63.27 1.35.14 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.09c.27.63.88 1.03 1.56 1.03H21a2 2 0 1 1 0 4h-.09c-.68 0-1.29.4-1.56 1.03Z"/></svg>';
 var CSS=[
 '.usn-gear{--gear-k:26.5px;--gear-i:16px;--gear-ms:'+MS+'ms;--gear-ease:cubic-bezier(.22,1,.36,1);--gear-bg:rgba(11,21,38,.86);--gear-line:rgba(201,164,84,.34);--gear-ink:#F6EAD0;position:absolute;z-index:3;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:calc(var(--gear-k) + 2px);height:calc(var(--gear-k) + 2px);color:var(--gear-ink);pointer-events:auto;transition:opacity .3s ease,visibility 0s}',
-'@media(max-width:370px){.usn-gear{--gear-k:24.5px}}@media(max-width:340px){.usn-gear{--gear-k:22.5px}}@media(min-width:640px){.usn-gear{--gear-k:28.5px;--gear-i:17px}}',
+'.usn-morph{--gear-k:26.5px;--gear-i:16px;--gear-ms:'+MS+'ms;--gear-ease:cubic-bezier(.22,1,.36,1)}',
+'@media(max-width:370px){.usn-gear,.usn-morph{--gear-k:24.5px}}@media(max-width:340px){.usn-gear,.usn-morph{--gear-k:22.5px}}@media(min-width:640px){.usn-gear,.usn-morph{--gear-k:28.5px;--gear-i:17px}}',
 '.usn-gear.is-hidden{opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}.usn-gear.is-hidden,.usn-gear.is-hidden *{pointer-events:none!important}',
 '.usn-gear button{position:relative;box-sizing:border-box;display:grid;place-items:center;min-width:0;min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}',
 '.usn-gear button svg{display:block;width:var(--gear-i);height:var(--gear-i);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}',
@@ -55,53 +58,98 @@ var CSS=[
 '.usn-cube>button::before{content:"";position:absolute;inset:0 -7px 0 0}.usn-cube>button:nth-child(odd)::before{inset:0 0 0 -7px}.usn-cube>button:nth-child(1)::before{inset:-7px 0 0 -7px}.usn-cube>button:nth-child(2)::before{inset:-7px -7px 0 0}.usn-cube>button:nth-last-child(2)::before{bottom:-7px}.usn-cube>button:nth-last-child(1)::before{bottom:-7px}',
 '.usn-cube>button:nth-child(1){border-radius:11px 0 0 0}.usn-cube>button:nth-child(2){border-radius:0 11px 0 0}.usn-cube>button:nth-last-child(2){border-radius:0 0 0 11px}.usn-cube>button:nth-last-child(1){border-radius:0 0 11px 0}',
 '.usn-gear button:focus-visible{outline:2px solid var(--gear-ink);outline-offset:-3px}.usn-gear .usn-gear-b:focus-visible{outline-offset:2px}',
+/* 이미 있는 상자에 입힌 ⚙: 상자 자신은 투명한 자리만 지키고, 바탕(.usn-gear-plate)이 ⚙ 크기에서 상자 크기로 커진다. 페이지마다 단추 규칙이 강해 크기·자리는 !important 로 지킨다 */
+'.usn-morph{isolation:isolate;overflow:visible!important;background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.usn-morph:not(.is-open){pointer-events:none!important}',
+imp('.usn-gear-plate{position:absolute!important;z-index:-1;inset:-1px;box-sizing:border-box;width:auto;height:auto;margin:0;border:1px solid var(--gear-line);border-radius:calc(9px / var(--gx,.5)) / calc(9px / var(--gy,.5));background:var(--gear-bg);transform-origin:top right;transform:translateY(var(--gear-y,0px)) scale(var(--gx,.5),var(--gy,.5));opacity:0;visibility:hidden;pointer-events:none;transition:transform var(--gear-ms) var(--gear-ease),border-radius var(--gear-ms) var(--gear-ease),opacity .18s linear .24s,visibility 0s var(--gear-ms)!important}'+
+'.usn-morph.is-open>.usn-gear-plate{transform:none;border-radius:var(--gear-r,12px);opacity:1;visibility:inherit;transition:transform var(--gear-ms) var(--gear-ease),border-radius var(--gear-ms) var(--gear-ease),opacity .1s linear,visibility 0s!important}'+
+'.usn-morph>button.usn-gear-b.usn-gear-b{position:absolute!important;inset:calc(var(--gear-y,0px) - 1px) -1px auto auto!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;flex:none!important;width:calc(var(--gear-k) + 2px)!important;height:calc(var(--gear-k) + 2px)!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid var(--gear-line)!important;border-radius:9px!important;background:var(--gear-bg)!important;color:var(--gear-ink,currentColor)!important;cursor:pointer;pointer-events:auto!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent;opacity:1;transition:opacity .22s ease .18s,visibility 0s!important}'+
+'.usn-morph>button.usn-gear-b.usn-gear-b::before{content:""!important;position:absolute!important;inset:-9px!important;background:none!important}.usn-morph>button.usn-gear-b.usn-gear-b>svg{display:block!important;width:var(--gear-i)!important;height:var(--gear-i)!important;fill:none!important;stroke:currentColor!important;stroke-width:1.7!important;stroke-linecap:round;stroke-linejoin:round;opacity:1!important}.usn-morph>.usn-gear-b:focus-visible{outline:2px solid #F4C95D!important;outline-offset:2px!important}'+
+'.usn-morph.is-open>button.usn-gear-b.usn-gear-b{opacity:0;visibility:hidden;pointer-events:none!important;transition:opacity .14s ease,visibility 0s .14s!important}html:is(.unh-idle,.unh-waking,.usn-hide,.usn-lock) .usn-morph>button.usn-gear-b.usn-gear-b{pointer-events:none!important}'+
+'.usn-morph>:not(.usn-gear-b,.usn-gear-plate),.usn-morph>.uwb-tools>*{transition:opacity .16s ease,background-color .15s ease,color .15s ease!important}.usn-morph.is-open>:not(.usn-gear-b,.usn-gear-plate),.usn-morph.is-open>.uwb-tools>*{transition:opacity .3s ease .12s,background-color .15s ease,color .15s ease!important}.usn-morph:not(.is-open)>:not(.usn-gear-b,.usn-gear-plate),.usn-morph:not(.is-open)>.uwb-tools>*{opacity:0!important}'),
+'.usn-morph.usn-still,.usn-morph.usn-still *{transition:none!important}',
+/* 상자마다 다른 것은 색과 모서리뿐이다 */
+'#hdrCapsule.usn-morph{--gear-bg:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.032));--gear-line:rgba(220,232,248,.26);--gear-ink:#EAF0F8;--gear-r:12px}',
+'.usn-cap.usn-morph{--gear-bg:var(--usn-navy);--gear-line:var(--usn-line);--gear-ink:var(--usn-ink);--gear-r:21px}.usn-cap.in-top.usn-morph{--gear-bg:rgba(11,21,38,.55)}.usn-cap.sm.usn-morph{--gear-r:14px;--gear-k:26px}',
+'.uwb-box.usn-morph{--gear-bg:var(--ub-glass);--gear-line:rgba(244,201,93,.55);--gear-r:21px}html.uwb-light .uwb-box.usn-morph{--gear-line:rgba(128,84,0,.45)}html.uwb-4x2 .uwb-box.usn-morph{--gear-bg:rgba(8,20,44,.74);--gear-line:rgba(244,201,93,.34);--gear-ink:#f6ead0;--gear-r:14px}',
 /* 상자에서 여는 판. 다 옅어지면 display:none 이 된다. allow-discrete 를 모르는 브라우저에서는 바로 열리고 닫힌다 */
 '.usn-sheet{transform-origin:top right;transition:opacity .28s ease,scale '+MS+'ms cubic-bezier(.22,1,.36,1),display .28s allow-discrete}@starting-style{.usn-sheet{opacity:0;scale:.94}}.usn-sheet[hidden]{display:none;opacity:0;scale:.94;pointer-events:none}',
 /* 동작 줄이기: 크기는 그대로 두고 옅어지고 짙어지기만 한다 */
-'@media(prefers-reduced-motion:reduce){.usn-gear .usn-gear-p,.usn-gear.is-open .usn-gear-p{transform:none;border-radius:12px;transition:opacity .3s ease,visibility 0s}.usn-gear:not(.is-open) .usn-gear-p{transition:opacity .3s ease,visibility 0s .3s}.usn-gear .usn-gear-c,.usn-gear.is-open .usn-gear-c{opacity:1;transition:none}.usn-gear .usn-gear-b{transition:opacity .3s ease,visibility 0s}.usn-gear.is-open .usn-gear-b{transition:opacity .3s ease,visibility 0s .3s}.usn-sheet,.usn-sheet[hidden]{scale:1}@starting-style{.usn-sheet{scale:1}}}'
+'@media(prefers-reduced-motion:reduce){.usn-gear .usn-gear-p,.usn-gear.is-open .usn-gear-p{transform:none;border-radius:12px;transition:opacity .3s ease,visibility 0s}.usn-gear:not(.is-open) .usn-gear-p{transition:opacity .3s ease,visibility 0s .3s}.usn-gear .usn-gear-c,.usn-gear.is-open .usn-gear-c{opacity:1;transition:none}.usn-gear .usn-gear-b{transition:opacity .3s ease,visibility 0s}.usn-gear.is-open .usn-gear-b{transition:opacity .3s ease,visibility 0s .3s}'+imp('.usn-morph.usn-morph>.usn-gear-plate{transform:none;border-radius:var(--gear-r,12px);transition:opacity .3s ease,visibility 0s!important}.usn-morph:not(.is-open)>.usn-gear-plate{transition:opacity .3s ease,visibility 0s .3s!important}')+'.usn-sheet,.usn-sheet[hidden]{scale:1}@starting-style{.usn-sheet{scale:1}}}'
 ].join('\n');
+function imp(c){ return c.replace(/([^{};!]+):([^{};!]+)(?=[;}])/g,'$1:$2!important'); }   /* 명작관의 #uwb 는 안쪽 요소의 모양을 모두 되돌린다(all:revert). 거기서도 남도록 한 번에 붙인다 */
 function mk(t,c){ var e=d.createElement(t); e.className=c; return e; }
 function setup(){
   if(asked) return; asked=true; var s=d.createElement('style'); s.id='usn-gear-css'; s.textContent=CSS; d.head.insertBefore(s,d.head.firstChild);   /* 맨 앞에 두어 화면마다 색을 덧씌울 수 있다 */
   try{ fetch(new URL('../hud-config.json',URL0).href,{cache:'no-cache'}).then(function(r){ return r.json(); }).then(function(c){ if(c.gearFoldMs>=1000) foldMs=c.gearFoldMs; }).catch(function(){}); }catch(e){}
 }
-w.USN_GEAR=function(o){
-  setup();
-  var host=o.host||d.body, el=mk('div','usn-gear is-hidden'), b=mk('button','usn-gear-b'), p=mk('div','usn-gear-p'), c=mk('div','usn-gear-c');
-  var st='hidden', tm=0, after=0, born=0, pressed=false, hideMs=o.hideMs||0, sheets=o.sheets||[];
-  b.type='button'; b.innerHTML=COG; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-haspopup','true'); p.setAttribute('role','group'); p.inert=true;
-  if(typeof o.panel==='string') c.innerHTML=o.panel; else if(o.panel) c.appendChild(o.panel);
-  p.appendChild(c); el.appendChild(b); el.appendChild(p); host.appendChild(el);
+/* 접힘·펼침·숨김과 시간. 새로 만든 상자와 이미 있는 상자가 함께 쓴다. v={el:상태 이름을 붙일 요소, b:⚙ 단추, box:펼친 상자, lock(접혔는지):안쪽 단추를 못 누르게, measure} */
+function brain(o,v){
+  var el=v.el, b=v.b, box=v.box, st='hidden', tm=0, after=0, born=0, pressed=false, away=null, hideMs=o.hideMs||0, sheets=o.sheets||[], pops=o.pops||'';
   function busy(){ return !!(o.busy&&o.busy()); }
-  function held(){ return pressed||busy()||!!(o.hold&&o.hold()); }
-  function px(e,k){ return parseFloat(getComputedStyle(e)[k])||0; }   /* 줄여 둔 상태에서도 원래 크기(소수점까지)를 준다 */
-  function measure(){ var W=px(p,'width'), H=px(p,'height'); if(!p.offsetWidth||!W||!H) return; p.style.setProperty('--gx',(px(el,'width')/W).toFixed(4)); p.style.setProperty('--gy',(px(el,'height')/H).toFixed(4)); host.style.setProperty('--gear-b',el.offsetTop+H+'px'); }   /* --gear-b: 펼친 상자의 아래 끝. 판은 그 밑에 둔다 */
+  function popped(){ return !!pops&&[].some.call(d.querySelectorAll(pops),function(e){ return e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'; }); }
+  function held(){ return pressed||!!away||busy()||!!(o.hold&&o.hold())||popped(); }
   function arm(){ clearTimeout(tm); var ms=st==='open'?foldMs:st==='box'?hideMs:0; if(ms) tm=setTimeout(function(){ if(held()) arm(); else if(st==='open') fold(); else go('hidden'); },ms); }
   function go(n){
-    if(st===n){ arm(); return; } var was=st; st=n; clearTimeout(after); measure();
-    var back=was==='open'&&!hideMs&&p.contains(d.activeElement);
-    el.classList.toggle('is-open',n==='open'); el.classList.toggle('is-hidden',n==='hidden'); b.setAttribute('aria-expanded',String(n==='open')); b.inert=n==='open'; p.inert=n!=='open';
+    if(st===n){ arm(); return; } var was=st; st=n; clearTimeout(after); v.measure();
+    var back=was==='open'&&!hideMs&&box.contains(d.activeElement);
+    el.classList.toggle('is-open',n==='open'); el.classList.toggle('is-hidden',n==='hidden'); b.setAttribute('aria-expanded',String(n==='open')); b.inert=n==='open'; v.lock(n!=='open');
     if(back) b.focus({preventScroll:true}); if(o.onstate) o.onstate(n,was); arm();
   }
-  function open(kb){ if(st!=='box'||busy()) return; born=performance.now(); go('open'); if(kb){ var f=p.querySelector('button,a,input'); if(f) f.focus({preventScroll:true}); } }
+  function open(kb){ if(st!=='box'||busy()) return; born=performance.now(); go('open'); if(kb){ var f=[].filter.call(box.querySelectorAll('button,a,input'),function(e){ return e!==b&&e.offsetParent; })[0]; if(f) f.focus({preventScroll:true}); } }
   function fold(){ if(st!=='open') return; go('box'); if(hideMs) after=setTimeout(function(){ if(st==='box'&&!held()) go('hidden'); },MS+160); }   /* 다 줄어든 다음에 옅어진다 */
   function show(){ if(st==='hidden'&&!busy()) go('box'); }
   b.addEventListener('click',function(e){ e.stopPropagation(); open(e.detail===0); });
   /* ⚙ 를 두 번 눌렀을 때 그 자리에 막 나온 단추까지 눌리지 않게 한다 */
-  p.addEventListener('click',function(e){ if(performance.now()-born<GUARD&&e.detail){ e.stopPropagation(); e.preventDefault(); } },true);
+  box.addEventListener('click',function(e){ if(performance.now()-born<GUARD&&e.detail&&!b.contains(e.target)){ e.stopPropagation(); e.preventDefault(); } },true);
   [el].concat(sheets).forEach(function(x){
     ['pointerdown','pointermove','click','keydown','input','wheel','scroll'].forEach(function(t){ x.addEventListener(t,function(){ if(t==='pointerdown') pressed=true; if(st!=='hidden') arm(); },{passive:true,capture:t==='scroll'}); });
   });
-  function lift(){ if(pressed){ pressed=false; arm(); } }
-  function out(e){ if(st!=='open'||el.contains(e.target)||sheets.some(function(x){ return x.contains(e.target); })) return; fold(); }
-  w.addEventListener('pointerup',lift,true); w.addEventListener('pointercancel',lift,true); if(o.outside) d.addEventListener('pointerdown',out,true);
+  function inside(t){ return el.contains(t)||sheets.some(function(x){ return x.contains(t); })||!!(pops&&t&&t.closest&&t.closest(pops)); }
+  /* 바깥은 '한 번 누름'만 접는다. 끌거나 스크롤하는 동안에는 접지도 않는다 */
+  function down(e){ if(st!=='open') return; if(inside(e.target)){ arm(); return; } away={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}; }
+  function lift(e){ if(pressed){ pressed=false; arm(); } if(!away||e.pointerId!==away.id) return; var a=away; away=null; if(e.type==='pointerup'&&Math.hypot(e.clientX-a.x,e.clientY-a.y)<10&&performance.now()-a.t<600) fold(); else arm(); }
+  /* 떼는 신호를 기기가 삼켜도 '누르는 중'으로 잠겨 접히지 않는 일이 없게 한다 */
+  function letGo(e){ if(e.touches&&e.touches.length||!pressed&&!away) return; pressed=false; away=null; arm(); }
+  w.addEventListener('pointerup',lift,true); w.addEventListener('pointercancel',lift,true); w.addEventListener('touchend',letGo,{passive:true}); w.addEventListener('touchcancel',letGo,{passive:true}); w.addEventListener('blur',letGo); if(o.outside) w.addEventListener('pointerdown',down,true);
+  function label(t){ if(b.title===t) return; b.setAttribute('aria-label',t); b.title=t; } label(o.label||'Menu');
+  return { el:el, btn:b, panel:box, show:show, open:open, fold:fold, hide:function(){ go('hidden'); }, arm:arm, measure:v.measure, label:label,
+    state:function(){ return st; }, ms:function(){ return {fold:foldMs,hide:hideMs,morph:MS}; }, hideMs:function(x){ hideMs=x; arm(); },
+    stop:function(){ clearTimeout(tm); clearTimeout(after); w.removeEventListener('pointerup',lift,true); w.removeEventListener('pointercancel',lift,true); w.removeEventListener('pointerdown',down,true); w.removeEventListener('touchend',letGo); w.removeEventListener('touchcancel',letGo); w.removeEventListener('blur',letGo); } };
+}
+function px(e,k){ return parseFloat(getComputedStyle(e)[k])||0; }   /* 줄여 둔 상태에서도 원래 크기(소수점까지)를 준다 */
+function gearBtn(){ var b=mk('button','usn-gear-b'); b.type='button'; b.innerHTML=COG; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-haspopup','true'); return b; }
+w.USN_GEAR=function(o){
+  setup();
+  var host=o.host||d.body, el=mk('div','usn-gear is-hidden'), b=gearBtn(), p=mk('div','usn-gear-p'), c=mk('div','usn-gear-c');
+  p.setAttribute('role','group'); p.inert=true;
+  if(typeof o.panel==='string') c.innerHTML=o.panel; else if(o.panel) c.appendChild(o.panel);
+  p.appendChild(c); el.appendChild(b); el.appendChild(p); host.appendChild(el);
+  function measure(){ var W=px(p,'width'), H=px(p,'height'); if(!p.offsetWidth||!W||!H) return; p.style.setProperty('--gx',(px(el,'width')/W).toFixed(4)); p.style.setProperty('--gy',(px(el,'height')/H).toFixed(4)); host.style.setProperty('--gear-b',el.offsetTop+H+'px'); }   /* --gear-b: 펼친 상자의 아래 끝. 판은 그 밑에 둔다 */
+  var g=brain(o,{el:el,b:b,box:p,measure:measure,lock:function(on){ p.inert=on; }});
   var ro=w.ResizeObserver?new ResizeObserver(measure):null; if(ro){ ro.observe(p); ro.observe(el); }
-  function label(t){ b.setAttribute('aria-label',t); b.title=t; } label(o.label||'Menu');
-  return { el:el, btn:b, panel:p, show:show, open:open, fold:fold, hide:function(){ go('hidden'); }, arm:arm, measure:measure, label:label,
-    state:function(){ return st; }, ms:function(){ return {fold:foldMs,hide:hideMs,morph:MS}; }, hideMs:function(v){ hideMs=v; arm(); },
-    rect:function(){ return {l:el.offsetLeft+el.offsetWidth-p.offsetWidth,t:el.offsetTop,b:el.offsetTop+p.offsetHeight}; },   /* 펼쳤을 때 차지하는 자리 */
-    destroy:function(){ clearTimeout(tm); clearTimeout(after); w.removeEventListener('pointerup',lift,true); w.removeEventListener('pointercancel',lift,true); d.removeEventListener('pointerdown',out,true); if(ro) ro.disconnect(); el.remove(); } };
+  g.rect=function(){ return {l:el.offsetLeft+el.offsetWidth-p.offsetWidth,t:el.offsetTop,b:el.offsetTop+p.offsetHeight}; };   /* 펼쳤을 때 차지하는 자리 */
+  g.destroy=function(){ g.stop(); if(ro) ro.disconnect(); el.remove(); };
+  return g;
 };
+/* 상자에서 여는 창들. 떠 있는 동안에는 접지 않고, 만지면 시간을 새로 잰다 */
+var DRESS_POPS='.uwb-pop:not([hidden]),dialog[open],.usn-menu,.usn-set,#langPop:not([hidden]),#themePop:not([hidden])';
+var LAB=['메뉴 열기','Open the menu','メニューを開く','開啟選單','打开菜单'];
+function lab(){ var l=(d.documentElement.getAttribute('data-lang')||d.documentElement.lang||'ko').toLowerCase(); return LAB[/^ko/.test(l)?0:/^ja/.test(l)?2:/^zh/.test(l)?(/tw|hk|hant/.test(l)?3:4):1]; }
+w.USN_GEAR.dress=function(box,o){
+  if(!box||box.usnGear) return box&&box.usnGear; setup(); o=o||{};
+  var b=gearBtn(), plate=mk('i','usn-gear-plate'); plate.setAttribute('aria-hidden','true');
+  box.classList.add('usn-morph','usn-still'); box.appendChild(plate); box.appendChild(b);
+  function kids(){ return [].filter.call(box.children,function(e){ return e!==b&&e!==plate; }); }
+  function measure(){ var W=box.offsetWidth, H=box.offsetHeight, k=px(b,'width'); if(!W||!H||!k) return; var y=o.center&&o.center()?Math.max(0,(H-k)/2):0; box.style.setProperty('--gx',(k/W).toFixed(4)); box.style.setProperty('--gy',(k/H).toFixed(4)); box.style.setProperty('--gear-y',y+'px'); }
+  var g=brain({outside:true,pops:DRESS_POPS,label:lab(),hold:o.hold,busy:o.busy,onstate:o.onstate},{el:box,b:b,box:box,measure:measure,lock:function(on){ kids().forEach(function(e){ e.inert=on; }); }});
+  box.usnGear=g; g.show(); if(w.ResizeObserver) new ResizeObserver(measure).observe(box); w.addEventListener('resize',measure);
+  box.addEventListener('keydown',function(e){ if(e.key==='Escape'&&g.state()==='open'&&!d.querySelector(DRESS_POPS)){ e.stopPropagation(); g.fold(); } });
+  new MutationObserver(function(){ g.label(lab()); }).observe(d.documentElement,{attributes:true,attributeFilter:['lang','data-lang']});
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ measure(); box.classList.remove('usn-still'); }); });
+  return g;
+};
+/* ═ 붙이는 곳 ═  홈 2×2 · 명작관과 스페셜 4×2 · 스페셜 목록 캡슐. 지도 캡슐은 아래에서 만들자마자 붙인다. ⚙ 의 자동 숨김은 그 화면의 조작 막대(hud-config.json fadeOutMs)를 그대로 따른다 */
+(function put(n){ var a=['#hdrCapsule','#uwb .uwb-box'].map(function(q){ return w.USN_GEAR.dress(d.querySelector(q)); }); if(!a[0]&&!a[1]&&n<20) setTimeout(put,150,n+1); })(d.querySelector('script[data-work],#hdrCapsule')?0:99);
 })(window,document);
 
 (function(w,d){
@@ -222,6 +270,7 @@ if(MAP){
 ['tl','voc','lg','cap'].forEach(function(k){ if(!$(TG[k])) return; btn(k,1,function(){ toggle(k); }).setAttribute('aria-pressed','true'); });
 btn('share',0,share); btn('lang',0,langMenu); btn('set',0,function(b){ openSet(b); });
 B.lang.setAttribute('aria-haspopup','listbox'); B.set.setAttribute('aria-haspopup','dialog');
+w.USN_GEAR.dress(cap,{center:function(){ return cap.classList.contains('in-top'); }});
 } else { /* 4×2 박스의 ⚙. 단어장이 USHELL.settings 를 불러 아래 설정 창을 연다 */ B.set=$('#uwb [data-u="set"]'); if(B.set) U.settings=openSet; }
 
 function tap(e){ if(e) e.click(); }
@@ -436,7 +485,7 @@ function capPos(W,H,fs){
     else { ['.top','#mvTabs'].forEach(function(s){ var e=$(s); if(!shown(e)) return; var q=box(e); if(q.b>0&&q.t<H*.3) y=Math.max(y,q.b+8); }); var mb=box($('#mapbox')); y=Math.max(y,mb.t+8); if(mb.b<y+60) cap.classList.add('gone'); else cap.classList.remove('gone'); }
     cap.style.top=y+'px'; }
   cap.classList.toggle('in-top',!!inTop);
-  cap.classList.toggle('sm',!!inTop&&top.offsetHeight<42);
+  cap.classList.toggle('sm',!!inTop&&top.offsetHeight<42); if(cap.usnTop!==!!inTop){ cap.usnTop=!!inTop; if(cap.usnGear) cap.usnGear.measure(); }
   /* 전체화면의 연표 창이 캡슐 밑에 깔리면 그만큼 내린다 */
   var tp=$('#timelinePanel'), sh=0; if(fs&&tp&&shown(tp)){ var q0=box(tp), was=parseFloat(css['--usn-tl'])||0, kb=box(cap); if(q0.r>kb.l&&q0.l<kb.r&&q0.t-was<kb.b+8&&q0.t-was<H*.4) sh=kb.b+8-(q0.t-was); } v('--usn-tl',sh);
   var mt=box($('#mapbox')).t, cb=inTop?box(top).b:box(cap).b, gt=$('#goldChip'), pkr=$('#stagePick'); if(fs&&gt&&shown(gt)&&!hid) cb=Math.max(cb,box(gt).b);
