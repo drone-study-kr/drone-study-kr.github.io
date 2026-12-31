@@ -136,6 +136,9 @@
 | A02 | 낭독 `specials/<작품>/audio/<언어>/narration.mp3`는 `scripts/build_narration.py`로 만든다. 48 kHz 모노 128 kbps, -14 LUFS ±0.5, 자막과 오차 0.1초 이내, 0~3초 훅과 엔딩 잘림 0, `media.json`의 `audioOffset` 일치 |
 | A03 | 지도 해설 자막은 녹음이 실제로 말한 문장을 말하는 시각에 띄운다. 어긋남 0.5초 미만(0.5초부터 🟡, 1초부터 🔴). 시각표는 `episodes/<편>/episode.json`의 `audio.cues`에 5개국어로 두고, 녹음을 바꾸면 시각표와 `md5`를 함께 고친다 |
 | W03 | 지도·명작관·스페셜의 탈점토 점수(`clay_score`, 높을수록 좋음) 70점 이상. 하한선은 대항해시대 지도의 다크 아틀라스다. 작품을 고치면 `python3 scripts/anti_clay_qa.py --only <파일 이름>`을 돌리고 `scripts/anti_clay_scores.json`을 함께 커밋한다 |
+| P01 | 설치와 오프라인: `manifest.json`의 필수 값과 192·512·maskable 아이콘이 실제 크기와 같고, `sw.js`는 문법 오류가 없으며 옛 저장소를 지우고, 소리와 영상을 저장하지 않고, 끊겼을 때 `offline.html`을 보여 준다. 저장 방식을 바꾸면 `sw.js`의 `VERSION`을 올린다 |
+| P02 | 사이트맵의 주소 = canonical이 있는 공개 페이지. 페이지를 더하거나 지우면 `python3 scripts/build_sitemap.py`를 한 번 돌리고 함께 커밋한다 |
+| P03 | 깨진 내부 링크, 없는 그림·JSON·SRT·MP3 참조, JSON 문법 오류 0건(`scripts/check_assets.py`) |
 
 사람이 승인한 검사 예외. 검사기의 `EXEMPT`와 함께 고친다.
 
