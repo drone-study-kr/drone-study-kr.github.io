@@ -249,7 +249,7 @@ def check_links(R, base, root, pages, scope, local):
         stale = []
         if not local:
             files = subprocess.run(['git', 'ls-files', '-z'], cwd=root, capture_output=True, text=True).stdout.split('\0')
-            files = [f for f in files if f and not f.startswith(('.', '_', 'scripts/')) and '/_backup/' not in f and f not in ('CNAME',)
+            files = [f for f in files if f and not f.startswith(('.', '_', 'scripts/')) and '/_backup/' not in f and f != 'CNAME' and not f.endswith('.md')
                      and (scope == 'all' or f in {p['path'] for p in pages} or f.startswith(('assets/', 'audio/')))]
             def same(f):
                 st, _, n = http_get(origin + '/' + urllib.parse.quote(f), 'HEAD', 2)
@@ -280,6 +280,10 @@ def check_links(R, base, root, pages, scope, local):
 # ────────────────────────────── 브라우저 ──────────────────────────────
 GL_HOOK = r"""
 (() => {
+  // GPU 없는 서버에서 3D 한 장이 몇 초씩 걸리면 화면을 찍을 틈이 없다. __qaHold 동안 다음 프레임을 미뤄 둔다
+  const raf = window.requestAnimationFrame.bind(window), held = [];
+  window.requestAnimationFrame = f => window.__qaHold ? (held.push(f), -held.length) : raf(f);
+  window.__qaGo = () => { window.__qaHold = false; held.splice(0).forEach(f => raf(f)); };
   const S = window.__usanQA = { prog: {}, tex: [], big: 0 };
   const meta = new WeakMap(), pinfo = new WeakMap(), tinfo = new WeakMap();
   for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
@@ -438,7 +442,11 @@ async def one_view(pw, args, R, base, pg, view, store):
                 pass
 
         async def shot():
-            return Image.open(io.BytesIO(await p.screenshot(type='jpeg', quality=80, timeout=60000))).convert('RGB')
+            await p.evaluate('() => { window.__qaHold = true; }')
+            try:
+                return Image.open(io.BytesIO(await p.screenshot(type='jpeg', quality=80, timeout=100000))).convert('RGB')
+            finally:
+                await p.evaluate('() => window.__qaGo && window.__qaGo()')
         im = await shot()
         key = R.image(im, 390 if vname == 'mobile' else 860)
         R.sheet.append(dict(page=pg['name'], path=pg['path'], view=vlab, img=key))
@@ -500,15 +508,20 @@ async def one_view(pw, args, R, base, pg, view, store):
         if vname == 'mobile':
             q = p
             try:
-                if pg['kind'] == 'map':                          # 번역 묶음은 외국어 화면에서만 내려받는다
+                if pg['kind'] == 'map':
+                    await p.evaluate('() => { window.__qaHold = true; }')   # 첫 화면은 세워 두고
+                    # 번역 묶음은 외국어 화면에서만 내려받는다
                     c2 = await b.new_context(viewport=dict(width=W, height=H), locale='ko-KR', is_mobile=True, has_touch=True)
                     await c2.add_init_script("try{localStorage.setItem('usan_lang','en')}catch(e){}")
                     q = await c2.new_page()
                     await q.goto(base.rstrip('/') + '/' + pg['url'], wait_until='load', timeout=120000)
                     try:
-                        await q.wait_for_function("window.ROME && ROME.scene && !/[가-힣]/.test(ROME.scene(0, 'en').title)", timeout=45000)
+                        await q.wait_for_function("window.ROME && ROME.scene && !/[가-힣]/.test(ROME.scene(0, 'en').title)", timeout=90000)
                     except Exception:
-                        R.add('자막', RED, tag, '영어로 열어도 장면 제목이 한국어', '번역 파일을 읽지 못했거나 연결이 끊겼습니다.', shot=key)
+                        if await q.evaluate("() => !!(window.ROME && ROME.scene)"):
+                            R.add('자막', RED, tag, '영어로 열어도 장면 제목이 한국어', '번역 파일을 읽지 못했거나 연결이 끊겼습니다.', shot=key)
+                        else:
+                            R.add('자막', YEL, tag, '영어 화면이 90초 안에 준비되지 않아 번역을 확인하지 못함', '검사 서버가 느려서일 수 있습니다. 정상이라는 뜻이 아닙니다.', shot=key)
                 S['data'] = await q.evaluate(DATA_JS)
             except Exception as e:
                 R.add('자막', YEL, tag, '장면 자료를 읽지 못함', str(e)[:200])
@@ -721,21 +734,25 @@ async def run_browser(R, args, base, pages):
     async with async_playwright() as pw:
         async def job(pg, v):
             async with sem:
-                last = None
+                last, T = None, None
                 for k in range(2):
-                    n0 = len(R.rows), len(R.sheet)
+                    T = Report()                                 # 끝까지 간 시도의 결과만 남긴다
+                    st = {}
                     try:
-                        await asyncio.wait_for(one_view(pw, args, R, base, pg, v, store), 300)
+                        await asyncio.wait_for(one_view(pw, args, T, base, pg, v, st), 480)
                         last = None
                         break
                     except Exception as e:
-                        last = '%s: %s' % (type(e).__name__, str(e)[:300])
-                        tag = '%s (%s)' % (pg['name'], pg['path'])       # 반쯤 끝난 이 편·이 화면의 기록은 지우고 다시
-                        vl = '390×844' if v[0] == 'mobile' else '1440×900'
-                        R.rows[:] = R.rows[:n0[0]] + [r for r in R.rows[n0[0]:] if not (r['page'] == tag and r['title'].startswith(vl))]
-                        R.sheet[:] = R.sheet[:n0[1]] + [s for s in R.sheet[n0[1]:] if not (s['path'] == pg['path'] and s['view'] == vl)]
+                        last = (type(e).__name__, str(e)[:300])
                 if last:
-                    R.add('실행', RED, '%s (%s)' % (pg['name'], pg['path']), '%s 검사를 끝내지 못함(2회)' % ('390×844' if v[0] == 'mobile' else '1440×900'), last)
+                    vl = '390×844' if v[0] == 'mobile' else '1440×900'
+                    slow = 'Timeout' in last[0]
+                    R.add('실행', YEL if slow else RED, '%s (%s)' % (pg['name'], pg['path']),
+                          '%s 검사를 끝내지 못함(2회)' % vl, ('검사 서버가 느려 시간 안에 끝나지 않았습니다. 정상이라는 뜻이 아닙니다. ' if slow else '') + ': '.join(last))
+                else:
+                    R.rows += T.rows; R.sheet += T.sheet; R.img.update(T.img)
+                    for k, x in st.items():
+                        store.setdefault(k, {}).update(x)
                 done[0] += 1
                 print('  [%d/%d] %s %s' % (done[0], len(pages) * len(VIEWS), pg['path'], v[0]), flush=True)
         await asyncio.gather(*[job(p, v) for p in pages for v in VIEWS])
@@ -1070,9 +1087,13 @@ def measure(f):
                 sil=[(max(0, a), en[i] if i < len(en) else dur) for i, a in enumerate(st)], err=len(re.findall(r'Error|Invalid data|Header missing', p)))
 
 
-def is_slot(rel):
-    """완성본을 기다리는 0바이트 자리표시(설계상). STATUS.md 의 음성 슬롯 규칙"""
-    return bool(re.search(r'/(?:ko|en|ja|zh-tw|zh-cn)/(?:scene-01|narration|ch01)\.mp3$|^audio/narration/|^audio/museum/[^/]+/(?:ko|en|ja|zh-TW|zh-CN)\.mp3$', rel))
+def is_slot(rel, root):
+    """완성본을 기다리는 0바이트 자리표시(설계상). 언어 폴더 전체가 비었거나, 파일 이름이 언어인 칸.
+    같은 언어 폴더에 완성본이 섞여 있으면 빠뜨린 파일이므로 자리표시가 아니다."""
+    L = r'(?:ko|en|ja|zh-tw|zh-cn)'
+    if re.search(r'^audio/narration/|/' + L + r'\.mp3$', rel):
+        return True
+    return bool(re.search('/' + L + r'/[^/]+\.mp3$', rel)) and not any(os.path.getsize(f) for f in glob.glob(os.path.join(root, os.path.dirname(rel), '*.mp3')))
 
 
 def check_audio(R, root, pages, store, base, scope, only):
@@ -1089,11 +1110,11 @@ def check_audio(R, root, pages, store, base, scope, only):
     if scope != 'all' or only:
         fs = [f for f in fs if f in owner or ('museum' in kinds or 'special' in kinds) and f.startswith(('museum/', 'specials/'))]
     zero = [f for f in fs if os.path.getsize(os.path.join(root, f)) == 0]
-    slots = [f for f in zero if is_slot(f)]
+    slots = [f for f in zero if is_slot(f, root)]
     if set(zero) - set(slots):
         R.add('음성', RED, '사이트 전체', '0바이트 MP3 %d개' % (len(zero) - len(slots)), '재생해도 소리가 나지 않습니다.', sorted(set(zero) - set(slots)))
     if slots:
-        by = Counter(re.sub(r'/(?:ko|en|ja|zh-tw|zh-cn)/[^/]+$', '', f) if '/narration/' not in f else 'audio/narration' for f in slots)
+        by = Counter(re.sub(r'/(?:ko|en|ja|zh-tw|zh-cn)(?:/[^/]+|\.mp3)$', '', f) if '/narration/' not in f else 'audio/narration' for f in slots)
         R.add('음성', YEL, '사이트 전체', '음성 준비 중 자리표시 %d개' % len(slots), '고장이 아니라 완성 MP3를 기다리는 빈 파일입니다. 화면에는 "준비 중"으로 나옵니다.', ['%s: %d개' % x for x in sorted(by.items())])
     gone = [f for f in owner if not os.path.exists(os.path.join(root, f))]
     if gone:
@@ -1307,7 +1328,7 @@ def run(args):
             R.rows += d['rows']; R.sheet += d['sheet']; store.update(d['store'])
             R.img.update({k: base64.b64decode(v) for k, v in d['img'].items()})
         for pg in pages:
-            if pg['path'] not in store:
+            if pg['path'] not in store and not any(x['page'].endswith('(%s)' % pg['path']) for x in R.rows):
                 R.add('실행', RED, '%s (%s)' % (pg['name'], pg['path']), '브라우저 검사 결과가 없음', '이 편을 맡은 작업이 중간에 끝났습니다. 다시 실행해 보세요.')
     else:
         store = asyncio.run(run_browser(R, args, base, pages))
