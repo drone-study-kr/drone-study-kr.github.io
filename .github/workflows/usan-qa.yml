@@ -92,7 +92,7 @@ jobs:
           gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p 'part-*' -D parts
           t=$(date -d "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .run_started_at)" +%s)
           "$RUNNER_TEMP/v/bin/python" -u scripts/usan_qa.py --scope "$SCOPE" --merge parts --started "$t" --out qa_out
-          cat qa_out/qa_summary.md >> "$GITHUB_STEP_SUMMARY"
+          cat qa_out/qa_summary.md | tee -a "$GITHUB_STEP_SUMMARY"   # 로그에도 남긴다
       - name: 리포트 올리기 (누르면 바로 열림)
         uses: actions/upload-artifact@v7
         with:
