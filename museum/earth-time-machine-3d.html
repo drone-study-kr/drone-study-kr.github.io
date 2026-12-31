@@ -4769,6 +4769,6 @@ function shut(){g.close?g.close():g.removeAttribute('open')}
 b.onclick=open;d.getElementById('uwx').onclick=shut;
 ['pointerdown','pointerup','mousedown','touchstart','wheel','keydown','keyup','click'].forEach(function(k){[b,g].forEach(function(n){n.addEventListener(k,function(e){e.stopPropagation();if(k==='click'&&e.target===g)shut()},{passive:true})})})})();
 </script>
-<script src="../assets/museum-hud.js" defer></script>
+<script src="../assets/usannote-hud.js?v=1.0" defer></script>
 </body>
 </html>

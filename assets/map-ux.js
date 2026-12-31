@@ -19,7 +19,8 @@ if (!mapbox) return;
 var svg = mapbox.querySelector('svg');
 if (!svg) return;
 
-var IDLE_MS = 3000;
+/* 자동 숨김 시간은 assets/hud-config.json(공용 HUD)에서 받는다. 공용 스크립트가 없을 때만 3초 */
+function idleMs(){ return window.UsannoteHUD ? window.UsannoteHUD.fadeMs() : 3000; }
 /* 2026-12-28 ⑥ 마이너스 축척 — 최소 50%까지 줌아웃(광역 지도를 한눈에) */
 var MIN_ZOOM = 0.5, MAX_ZOOM = 4;
 var LS_ON = 'usannote_map_timeline_on';
@@ -234,8 +235,9 @@ function wakeUI(){
   if (root.classList.contains('ux-idle-hold')) root.classList.remove('ux-idle-hold');
   idleHold = false;
 }
+function armIdle(){ var ms = idleMs(); clearTimeout(idleT); if (isFinite(ms)) idleT = setTimeout(idleCheck, ms); }
 function idleCheck(){
-  if (downCount > 0 || idleHold || anyFloatOpen() || window.isSliderDragging){ idleT = setTimeout(idleCheck, IDLE_MS); return; }
+  if (downCount > 0 || idleHold || anyFloatOpen() || window.isSliderDragging){ armIdle(); return; }
   if (!root.classList.contains('ux-fs')) return; /* ?v=1228d: 일반 화면은 idle 없음 — 절대 숨기지 않는다 */
   if (root.classList.contains('gv2')) root.classList.add('ux-idle3');
   else root.classList.add('ux-idle');
@@ -245,7 +247,7 @@ function poke(){
   if (!idleHold) wakeUI();
   else { if (root.classList.contains('ux-idle')) root.classList.remove('ux-idle'); if (root.classList.contains('ux-idle3')) root.classList.remove('ux-idle3'); }
   if (downCount > 0 || idleHold) return;
-  idleT = setTimeout(idleCheck, IDLE_MS);
+  armIdle();
 }
 function onAct(){ poke(); }
 ['pointerdown','pointerup','mousedown','touchstart','touchend','click','keydown','wheel','scroll'].forEach(function(t){
@@ -271,6 +273,7 @@ doc.addEventListener('pointerdown', function(ev){
   }, true);
 });
 poke();
+window.addEventListener('usannote:hud-config', poke);
 
 /* ───────────────────────────── ① 전체화면 + 가로/세로 토글 ───────────────────────────── */
 function parseVB(str){

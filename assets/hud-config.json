@@ -1,0 +1,7 @@
+{
+  "fadeOutMs": 5000,
+  "wakeTransitionMs": 180,
+  "subtitlePosition": "bottom",
+  "buttons": ["fullscreen", "rotate", "audio", "cc"],
+  "allowSpeechSynthesis": false
+}

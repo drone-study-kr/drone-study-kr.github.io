@@ -31,6 +31,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script defer src="assets/usannote-hud.js?v=1.0"></script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1420">
 <meta name="description" content="한국사 영토·전투 3D 지구본 — 고조선부터 현대까지 5챕터 25장면, 음성 도슨트">
@@ -2715,7 +2716,7 @@ html.ux-fs.gv2.mv2.mv-watch.ux-idle:not(.ux-keep) body #legend{ opacity:0 !impor
   html:not(.ux-fs) > body:not(.fs-open):has(> section.usnpp) > .app{ height:calc(100dvh - var(--dockh,64px)); }
 }
 </style>
-<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=6">
+<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=7">
 <style id="hist-one-body-css">
 /* ═══ 2026-12-30 · 한국사 한 몸 3D 승격 ═══ */
 /* 무대: 지도·캔버스는 자르고, 굴림 막대는 보이지 않게. 캔버스는 따로 합성 */
@@ -4078,7 +4079,7 @@ window.ROME = { SCENES: SCENES, FLOW: FLOW, N: N, cur: function(){ return cur; }
   } };
 })();
 </script>
-<script src="assets/map-ux.js?v=1230a" defer></script>
+<script src="assets/map-ux.js?v=1231a" defer></script>
 <script id="rome-gold-js">
 /* ═══════════════════════════════════════════════════════════════════
    🏛️ 로마 제국 — 황금 틀 UX 스크립트 (roman-empire-map.html 전용)
@@ -6226,6 +6227,7 @@ ready(function(){
   /* ───── 자동 숨김 통일 (2026-12-28) — 전체화면 4초 · 일반 10초 무터치 시 #gvFooter 전체가 한 몸으로 사라지고 1탭에 함께 복귀 ───── */
   var lastAct = Date.now(), IDLE_NORMAL = 10000, IDLE_FS = 4000;
   function idleLimit(){
+    if (window.UsannoteHUD) return window.UsannoteHUD.fadeMs(); /* 공용 설정 assets/hud-config.json */
     if (isFs()) return IDLE_FS;
     /* [2026-12-29] 일반 모드도 사용자가 설정한 자동 숨김(3·5·10초 / 끔)을 그대로 따른다 — #mapFsBtn·▼/▲ 토글이 그 시간에 함께 사라짐 */
     var h = 3;
@@ -9537,6 +9539,10 @@ var CFG = {
 if ([0, 3, 5, 10].indexOf(CFG.hide) < 0) CFG.hide = 3;
 /* [2026-12-29] 자동 숨김 초(0=끔·3·5·10)를 다른 스크립트(일반 모드 ux-idle 타이머)가 읽을 수 있게 노출 */
 window.__romanHideSec = function(){ return CFG.hide; };
+/* 방문자가 이 설정을 직접 고른 적이 있을 때만 그 값, 아니면 null = 공용 설정(assets/hud-config.json)을 따른다 */
+var hideOwn = read(K.hide, null) !== null;
+window.__usnHideOwnSec = function(){ return hideOwn ? CFG.hide : null; };
+function hideShown(){ return !hideOwn && window.UsannoteHUD ? window.UsannoteHUD.config.fadeOutMs / 1000 : CFG.hide; }
 if (['auto', 'on', 'off'].indexOf(CFG.zoomg) < 0) CFG.zoomg = 'auto';
 if (['off', 'soft', 'full'].indexOf(CFG.motion) < 0) CFG.motion = 'full';
 if (['navy', 'ivory', 'dark', 'sepia'].indexOf(CFG.theme) < 0) CFG.theme = 'navy';
@@ -9601,8 +9607,9 @@ function initAutoHide(){
   function tick(){
     if (hideBusy) return;
     if (!root.classList.contains('ux-fs')) return;
-    var h = parseInt(CFG.hide, 10) || 0;
-    if (h === 3) return;                    /* 기본 3초는 골드 규칙 그대로 */
+    var hud = window.UsannoteHUD, h = hud ? hud.fadeMs() / 1000 : (parseInt(CFG.hide, 10) || 0);
+    if (h === Infinity) h = 0;
+    if (!hud && h === 3) return;                    /* 기본 3초는 골드 규칙 그대로 */
     var hasPop = !!doc.querySelector('.gold-pop:not([hidden]), .sel-pop:not([hidden]), #hybSet:not([hidden]), #uxPop:not([hidden])');
     if (hasPop) hideLastAct = Date.now();
     var idle = Date.now() - hideLastAct;
@@ -10204,8 +10211,9 @@ function build(){
       cb(b.getAttribute('data-v'), b);
     });
   }
+  window.addEventListener('usannote:hud-config', function(){ try { sync(); } catch (e) {} }); /* 공용 설정값을 자동 숨김 표시에 반영 */
   segPick(hideSeg, function(v){
-    CFG.hide = parseInt(v, 10) || 0; store(K.hide, CFG.hide); hideLastAct = Date.now();
+    CFG.hide = parseInt(v, 10) || 0; hideOwn = true; store(K.hide, CFG.hide); hideLastAct = Date.now();
     try { if (window.__romeIdleReset) window.__romeIdleReset(); } catch (er) {}
     sync();
   });
@@ -10332,7 +10340,7 @@ function sync(){
     if (_dsR && window.__expOp){ var _dv = window.__expOp.getDesc(); if (+_dsR.value !== _dv) _dsR.value = String(_dv); if (_dsO) _dsO.textContent = _dv + '%'; }
   } catch (e) {}
   /* 자동 숨김 · 지도 · 확대 눈금 */
-  if (hideSeg) $$('button[data-v]', hideSeg).forEach(function(b){ b.setAttribute('aria-checked', String(+b.getAttribute('data-v') === CFG.hide)); });
+  if (hideSeg) $$('button[data-v]', hideSeg).forEach(function(b){ b.setAttribute('aria-checked', String(+b.getAttribute('data-v') === hideShown())); });
   var is3d = root.classList.contains('globe-on');
   $$('button[data-v]', viewSeg).forEach(function(b){ b.setAttribute('aria-checked', String((b.getAttribute('data-v') === '3d') === is3d)); });
   if (zoomSeg) $$('button[data-v]', zoomSeg).forEach(function(b){ b.setAttribute('aria-checked', String(b.getAttribute('data-v') === CFG.zoomg)); });
@@ -11290,7 +11298,7 @@ window.HIST_STAGE={ spec:sp, state:function(){ return {scene:cur(),pct:pct(),liv
 })();
 </script>
 
-<script src="assets/map-fix/map-fix.js?v=6" defer></script>
+<script src="assets/map-fix/map-fix.js?v=7" defer></script>
 <script src="assets/page-i18n.js?v=1.1"></script>
 <script src="assets/usannote-quiz-share.js?v=1.0.1" defer></script>
 </body>

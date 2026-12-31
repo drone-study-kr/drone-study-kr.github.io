@@ -96,7 +96,7 @@ html.mv2.gv2.mv-wide:not(.ux-fs):not(.cap-off) body #legend.legend{ translate:0 
    :not(#_) 는 기존 ux-idle 규칙(엣지 탭을 1 로 되돌리는 것)보다 우선하기 위한 특이도다 */
 html.ov-idle:not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip), html.ov-idle.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ opacity:0 !important; pointer-events:none !important; transition:opacity .4s ease !important; }
 html.ov-idle:not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip) *, html.ov-idle.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill *{ pointer-events:none !important; }
-html.ov-wake:not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip), html.ov-wake.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ transition:opacity .18s ease !important; }
+html.ov-wake:not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip), html.ov-wake.ov-pill:not(#_):not(.ux-fs) body #gvFooter #tgPill{ transition:opacity var(--unh-wake,.18s) ease !important; }
 /* 일반 화면의 옛 4초 숨김(ux-idle)은 접힌 탭에 쓰지 않는다. 5초 규칙 하나로 통일 */
 html.ov-on:not(.ov-idle):not(#_) body :is(.gv-edge,.gv-chip){ opacity:1 !important; pointer-events:auto !important; }
 @media (prefers-reduced-motion:reduce){ html:is(.ov-idle,.ov-wake):not(#_) body :is(#fxSwitch,.gv-edge,.gv-chip,#tgPill){ transition:none !important; } }

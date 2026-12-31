@@ -1,7 +1,291 @@
-/* usannote.com 3D 명작관 공용 HUD v1.0 (museum/*.html 전용)
+/* 우산노트 공용 HUD v1.0 (2026-12-31)
+   지도 9편 · museum/ 7편 · specials/ 4편이 함께 쓰는 단일 스크립트. 설정은 assets/hud-config.json 한 곳에서만 바꾼다.
+
+   fadeOutMs             조작이 없을 때 조작 막대를 숨기기까지의 시간(ms). 0 = 숨기지 않음
+   wakeTransitionMs      화면을 한 번 탭했을 때 조작 막대가 돌아오는 시간(ms)
+   subtitlePosition      "bottom" = 자막·설명을 가로·세로 모두 아래쪽에 고정 (다른 값이면 스페셜 설명 카드만 원래 자리로)
+   buttons               보여 줄 공용 버튼. 이름을 빼면 전편에서 그 버튼이 사라진다
+   allowSpeechSynthesis  false = 브라우저 기계음(speechSynthesis) 차단
+
+   설정 파일을 읽지 못하면 아래 DEFAULTS 로 움직인다.
+   1부 공통(설정·기계음 차단·지도 연결·스페셜 4편 버튼)  2부 박물관 7편 버튼과 자막 띠(옛 assets/museum-hud.js 를 합침)
+   지도는 이미 있는 버튼·자막·자동 숨김을 그대로 쓰고 시간과 표시 여부만 여기서 받는다.
+   지도 ⚙ 설정에서 방문자가 직접 고른 자동 숨김 시간이 있으면 그 기기에서는 그 값이 먼저다. */
+(function () {
+  'use strict';
+  if (window.UsannoteHUD) return;
+
+  var doc = document, root = doc.documentElement;
+  var DEFAULTS = {
+    fadeOutMs: 5000, wakeTransitionMs: 180, subtitlePosition: 'bottom',
+    buttons: ['fullscreen', 'rotate', 'audio', 'cc'], allowSpeechSynthesis: false
+  };
+  var cfg = assign({}, DEFAULTS);
+  var CONFIG_URL = new URL('hud-config.json', (doc.currentScript && doc.currentScript.src) || new URL('/assets/usannote-hud.js', location.href)).href;
+
+  /* 스페셜 4편. fade: 숨길 조작 요소 · cap: 설명(자막) · audio: 페이지가 이미 가진 현장음 버튼 */
+  var PAGES = {
+    '20000-leagues-3d':      { fade: 'header,footer', cap: '#card', audio: '#sound' },
+    'chibi-battle-3d':       { fade: 'header,footer,#reset', cap: '#card', audio: '#snd' },
+    'divine-comedy-3d':      { fade: 'header,footer', cap: '#card', audio: '#sound' },
+    'journey-to-the-west-3d':{ fade: 'header,footer', cap: '#card', audio: '#sound' }
+  };
+  var MAP_BUTTONS = {
+    fullscreen: '#mapFsPort', rotate: '#mapFsLand',
+    audio: '#uxAudioBtn,#uxAudioFs,#uxFoldAudio', cc: '#tgCap,#mvCap'
+  };
+  var MAP_FADE = '#gvFooter,#dock,#miniBar,.tg-pill,#zoomGauge,#timelinePanel,#vocPanel,#legend,#goldSide,#goldChip,#fsWm,.wm,.gv-chip,.gv-edge,#mapCtrl,#mapCtrl > button,#mvTabs,#mvAuto,#viewSwitch,.side,#card';
+
+  var name = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  var isMap = /-map$/.test(name), isMuseum = /\/museum\//.test(location.pathname);
+  var page = isMap || isMuseum ? null : PAGES[name];
+  var clean = /[?&](clean|shorts|still|notext)\b/.test(location.search);
+
+  function assign(a, b) { for (var k in b) if (Object.prototype.hasOwnProperty.call(b, k)) a[k] = b[k]; return a; }
+  function $(s) { return doc.querySelector(s); }
+  function num(v, d, max) { return typeof v === 'number' && isFinite(v) && v >= 0 ? Math.min(v, max) : d; }
+
+  /* ───── 기계음 차단 ───── */
+  (function () {
+    var P = window.SpeechSynthesis && window.SpeechSynthesis.prototype;
+    if (!P || !P.speak) return;
+    var speak = P.speak;
+    P.speak = function (u) {
+      if (cfg.allowSpeechSynthesis === true) return speak.call(this, u);
+      setTimeout(function () { try { u.dispatchEvent(new Event('end')); } catch (e) {} }, 0);
+    };
+  })();
+
+  /* ───── 자동 숨김 ───── */
+  function fadeMs() {
+    if (isMap && typeof window.__usnHideOwnSec === 'function') {
+      var own = window.__usnHideOwnSec();
+      if (own !== null) return own > 0 ? own * 1000 : Infinity;
+    }
+    return cfg.fadeOutMs > 0 ? cfg.fadeOutMs : Infinity;
+  }
+  var timer = 0, down = {}, selectAt = 0, startX = 0, startY = 0, wakeTap = false, mx = null, my = null, wakeT = 0;
+  function mapIdle() { return root.classList.contains('ux-idle') || root.classList.contains('ux-idle3') || root.classList.contains('ux-idle-hold'); }
+  function isIdle() { return isMap ? mapIdle() : root.classList.contains('unh-idle'); }
+  function busy() {
+    for (var k in down) return true;
+    if ($('dialog[open]')) return true;
+    if (selectAt && Date.now() - selectAt < 30000) return true;
+    return false;
+  }
+  function arm() {
+    clearTimeout(timer);
+    var ms = fadeMs();
+    if (page && !clean && isFinite(ms)) timer = setTimeout(function () { if (busy()) arm(); else root.classList.add('unh-idle'); }, ms);
+  }
+  function wake() { root.classList.remove('unh-idle'); arm(); }
+  function watchPage() {
+    var opt = { capture: true, passive: true };
+    addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.buttons) down[e.pointerId] = 1;
+      selectAt = e.target && e.target.closest && e.target.closest('select') ? Date.now() : 0;
+      startX = e.clientX; startY = e.clientY; wakeTap = isIdle();
+      if (!wakeTap || e.pointerType === 'mouse') wake();
+    }, opt);
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'mouse') {
+        if (e.clientX === mx && e.clientY === my) return;
+        mx = e.clientX; my = e.clientY; wake();
+      } else if (wakeTap) {
+        /* 숨은 상태에서 장면을 끌어 돌리는 동안에는 막대를 띄우지 않는다 (지도와 같은 규칙) */
+        if (Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY) > 8) wakeTap = false;
+      } else if (!isIdle()) arm();
+    }, opt);
+    addEventListener('pointerup', function (e) { delete down[e.pointerId]; if (wakeTap || !isIdle()) wake(); wakeTap = false; }, opt);
+    addEventListener('pointercancel', function (e) { delete down[e.pointerId]; wakeTap = false; if (!isIdle()) arm(); }, opt);
+    ['keydown', 'wheel', 'focusin'].forEach(function (t) { addEventListener(t, wake, opt); });
+    addEventListener('change', function () { selectAt = 0; wake(); }, opt);
+    addEventListener('blur', function () { down = {}; });
+  }
+  /* 복귀 속도(wakeTransitionMs)는 숨는 순간에 미리 걸어 두고, 돌아온 뒤에 푼다.
+     깨어날 때 걸면 다른 스크립트가 먼저 화면을 계산해 원래 속도(0.32초)로 시작하는 경우가 있다. */
+  function watchWake() {
+    var was = isIdle();
+    new MutationObserver(function () {
+      var now = isIdle();
+      if (now === was) return;
+      was = now;
+      clearTimeout(wakeT);
+      if (now) root.classList.add('unh-waking');
+      else wakeT = setTimeout(function () { root.classList.remove('unh-waking'); }, cfg.wakeTransitionMs + 120);
+    }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  /* ───── 공용 버튼 (지도는 원래 버튼을 쓴다) ───── */
+  var ICON = {
+    fullscreen: '<svg viewBox="0 0 24 24" class="u-off"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg viewBox="0 0 24 24" class="u-on"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>',
+    rotate: '<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 7a6 6 0 0 1 10-2.5M17.5 1.5v3.4h-3.4"/></svg>',
+    audio: '<svg viewBox="0 0 24 24" class="u-on"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><svg viewBox="0 0 24 24" class="u-off"><path d="M4 9.5v5h3.5L12 18.5V5.5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg>',
+    cc: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 11h4M13.5 11H17M7 15h7M16.5 15h.5"/></svg>'
+  };
+  var TX = {
+    ko: { bar: '화면 조작', fullscreen: '전체화면', rotate: '화면 회전', audio: '소리', cc: '설명 자막', turn: '이 기기에서는 자동 회전이 되지 않습니다. 휴대폰을 직접 돌려 주세요.' },
+    en: { bar: 'View controls', fullscreen: 'Full screen', rotate: 'Rotate screen', audio: 'Sound', cc: 'Captions', turn: 'This device cannot rotate the screen for you. Please turn your phone.' },
+    ja: { bar: '画面の操作', fullscreen: '全画面', rotate: '画面の回転', audio: '音', cc: '字幕', turn: 'この端末では自動で回転できません。本体を回してください。' },
+    'zh-tw': { bar: '畫面操作', fullscreen: '全螢幕', rotate: '旋轉畫面', audio: '聲音', cc: '字幕', turn: '此裝置無法自動旋轉，請直接轉動手機。' },
+    'zh-cn': { bar: '画面操作', fullscreen: '全屏', rotate: '旋转画面', audio: '声音', cc: '字幕', turn: '此设备无法自动旋转，请直接转动手机。' }
+  };
+  function tx() {
+    var l = (root.lang || 'ko').toLowerCase();
+    if (/^zh/.test(l)) return TX[/tw|hk|hant/.test(l) ? 'zh-tw' : 'zh-cn'];
+    return TX[l.slice(0, 2)] || TX.en;
+  }
+  var bar = null, tip = null, tipT = 0;
+  function fsEl() { return doc.fullscreenElement || doc.webkitFullscreenElement; }
+  function canFs() { return !!(doc.fullscreenEnabled || doc.webkitFullscreenEnabled); }
+  function enterFs() { var f = root.requestFullscreen || root.webkitRequestFullscreen; return f ? Promise.resolve(f.call(root)) : Promise.reject(); }
+  function toast(s) {
+    if (!tip) { tip = doc.createElement('div'); tip.id = 'usnHudTip'; tip.setAttribute('role', 'status'); doc.body.appendChild(tip); }
+    tip.textContent = s; tip.classList.add('on');
+    clearTimeout(tipT); tipT = setTimeout(function () { tip.classList.remove('on'); }, 3200);
+  }
+  var ACT = {
+    fullscreen: function () {
+      if (fsEl()) (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc);
+      else enterFs().catch(function () {});
+    },
+    rotate: function () {
+      var o = screen.orientation, to = innerWidth > innerHeight ? 'portrait' : 'landscape';
+      (fsEl() ? Promise.resolve() : enterFs()).then(function () {
+        if (!o || !o.lock) throw 0;
+        return o.lock(to);
+      }).catch(function () { toast(tx().turn); });
+    },
+    audio: function () { var b = $(page.audio); if (b) b.click(); },
+    cc: function () { root.classList.toggle('unh-nocap'); }
+  };
+  function usable(k) {
+    if (k === 'audio') return !!page.audio; /* 소리가 없는 편에는 소리 버튼을 만들지 않는다 */
+    if (k === 'cc') return !!page.cap;
+    if (k === 'fullscreen') return canFs();
+    if (k === 'rotate') return matchMedia('(pointer:coarse)').matches; /* 컴퓨터 모니터는 돌릴 수 없다 */
+    return false;
+  }
+  function pressed(k) {
+    if (k === 'fullscreen') return !!fsEl();
+    if (k === 'cc') return !root.classList.contains('unh-nocap');
+    if (k === 'audio') { var b = $(page.audio); return !!b && (b.getAttribute('aria-pressed') === 'true' || b.getAttribute('data-on') === '1'); }
+    return null;
+  }
+  function syncBar() {
+    if (!bar) return;
+    var t = tx();
+    bar.setAttribute('aria-label', t.bar);
+    [].forEach.call(bar.children, function (b) {
+      var k = b.getAttribute('data-k'), p = pressed(k);
+      if (b.title !== t[k]) { b.title = t[k]; b.setAttribute('aria-label', t[k]); }
+      if (p !== null) b.setAttribute('aria-pressed', String(p));
+    });
+  }
+  function buildBar() {
+    if (!page || clean || !doc.body) return;
+    var list = cfg.buttons.filter(function (k) { return ACT[k] && usable(k); });
+    if (cfg.buttons.indexOf('cc') < 0) root.classList.remove('unh-nocap');
+    if (!bar) {
+      bar = doc.createElement('div'); bar.id = 'usnHud'; bar.setAttribute('role', 'group');
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        ACT[b.getAttribute('data-k')](); setTimeout(syncBar, 60);
+      });
+      /* 버튼 조작이 뒤쪽 3D 장면의 드래그·단축키로 새지 않게 한다 */
+      ['pointerdown', 'pointerup', 'mousedown', 'touchstart', 'wheel', 'keydown', 'keyup', 'click'].forEach(function (t) {
+        bar.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+      });
+      doc.body.appendChild(bar);
+      ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (t) { doc.addEventListener(t, syncBar); });
+      new MutationObserver(syncBar).observe(root, { attributes: true, attributeFilter: ['lang'] });
+      var a = page.audio && $(page.audio);
+      if (a) new MutationObserver(syncBar).observe(a, { attributes: true, attributeFilter: ['aria-pressed', 'data-on'] });
+    }
+    bar.innerHTML = list.map(function (k) { return '<button type="button" data-k="' + k + '">' + ICON[k] + '</button>'; }).join('');
+    bar.hidden = !list.length;
+    syncBar();
+  }
+
+  /* ───── 모양 ───── */
+  function css() {
+    var s = 'html{--unh-wake:180ms}';
+    if (isMap) {
+      s += 'html.unh-waking:not(.ux-idle):not(.ux-idle3):not(.ux-idle-hold) body :is(' + MAP_FADE + '){transition-duration:var(--unh-wake)!important;transition-delay:0s!important}';
+      Object.keys(MAP_BUTTONS).forEach(function (k) {
+        /* #_ 네 번: 지도 쪽 display 규칙(!important)보다 항상 앞서게 하는 자리표시 */
+        s += 'html[data-unh-off~="' + k + '"] body :is(' + MAP_BUTTONS[k] + ',#_#_#_#_){display:none!important}';
+      });
+    } else if (page) {
+      var f = ':is(' + page.fade + ',#usnHud)', S = 'html[data-unh-sub="bottom"][data-unh="';
+      s += 'html.unh body ' + f + '{transition:opacity var(--unh-wake) ease}' +
+        'html.unh.unh-idle body ' + f + '{opacity:0!important;pointer-events:none!important;transition:opacity .5s ease}' + /* visibility 는 건드리지 않는다: 키보드 초점이 살아 있어야 다음 키에 바로 이어진다 */
+        'html.unh.unh-idle body ' + f + ' *{pointer-events:none!important}' +
+        /* 예전에 페이지마다 따로 돌던 반투명 처리는 쓰지 않는다 */
+        'html.unh:not(.unh-idle) :is(.idle,body.idle) :is(header,footer),html.unh.idle:not(.unh-idle) :is(header,footer){opacity:1}' +
+        'html.unh-nocap body :is(' + page.cap + '){display:none!important}' +
+        '#usnHud{position:fixed;z-index:30;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(244,201,93,.62);border-radius:12px;background:rgba(8,20,44,.74)}' +
+        '#usnHud[hidden]{display:none}' +
+        '#usnHud button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:42px;height:42px;color:#f4d58a;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}' +
+        '#usnHud button+button{border-top:1px solid rgba(244,201,93,.24)}' +
+        '#usnHud button[aria-pressed="true"]{background:rgba(244,201,93,.24);color:#fff3cf}' +
+        '#usnHud button:focus-visible{outline:2px solid #fff;outline-offset:-3px;border-radius:10px}' +
+        '@media(hover:hover){#usnHud button:hover{background:rgba(244,201,93,.14)}}' +
+        '#usnHud svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}' +
+        '#usnHud button:not([aria-pressed="true"]) .u-on,#usnHud button[aria-pressed="true"] .u-off{display:none}' +
+        '' +
+        '#usnHudTip{position:fixed;z-index:60;left:50%;bottom:max(96px,18vh);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);padding:10px 16px;border-radius:10px;background:rgba(9,17,32,.94);color:#f3f1ea;font:500 14px/1.5 system-ui,sans-serif;text-align:center;word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .2s}' +
+        '#usnHudTip.on{opacity:1}';
+      /* 자리: 세로 = 왼쪽 가장자리, 가로 = 오른쪽 가장자리. 비어 있지 않은 페이지만 아래에서 따로 정한다 */
+      s += '#usnHud{right:max(16px,env(safe-area-inset-right));top:50%;transform:translateY(-50%)}' +
+        '@media(max-aspect-ratio:1/1){#usnHud{right:auto;left:max(10px,env(safe-area-inset-left));top:206px;transform:none}}' +
+        '@media(min-aspect-ratio:1/1) and (max-height:520px){#usnHud{top:auto;bottom:66px;transform:none}}';
+      if (name === 'divine-comedy-3d') s += '@media(min-aspect-ratio:1/1){#usnHud{right:130px}}'; /* 오른쪽 끝에 지옥·연옥산·천국 눈금이 있다 */
+      /* 설명 카드를 가로 화면에서도 아래에 붙인다. --h 는 페이지가 글 분량에 맞춰 정하는 카드 높이 */
+      if (name !== 'chibi-battle-3d') s += '@media(min-width:761px){html[data-unh-sub="bottom"] body #card{top:auto;translate:0 calc(100% - var(--h,100%));bottom:104px}}' +
+        '@media(min-width:761px) and (max-height:700px){html[data-unh-sub="bottom"] body #card{bottom:80px;max-height:calc(100dvh - 148px)}}';
+    } else if (isMuseum) {
+      /* '충돌에서 인류까지'에 따로 있던 3.5초 반투명 처리도 공용 시간에 맞춘다 */
+      s += 'html:not(.unh-idle) .idle :is(header,footer),html.idle:not(.unh-idle) :is(header,footer){opacity:1}';
+    }
+    return s;
+  }
+
+  /* ───── 설정 적용 ───── */
+  function apply(raw) {
+    raw = raw || {};
+    cfg.fadeOutMs = num(raw.fadeOutMs, DEFAULTS.fadeOutMs, 3600000);
+    cfg.wakeTransitionMs = num(raw.wakeTransitionMs, DEFAULTS.wakeTransitionMs, 5000);
+    cfg.subtitlePosition = typeof raw.subtitlePosition === 'string' ? raw.subtitlePosition : DEFAULTS.subtitlePosition;
+    cfg.buttons = Array.isArray(raw.buttons) ? raw.buttons.slice() : DEFAULTS.buttons.slice();
+    cfg.allowSpeechSynthesis = raw.allowSpeechSynthesis === true;
+    root.style.setProperty('--unh-wake', cfg.wakeTransitionMs + 'ms');
+    root.setAttribute('data-unh-sub', cfg.subtitlePosition);
+    root.setAttribute('data-unh-off', DEFAULTS.buttons.filter(function (k) { return cfg.buttons.indexOf(k) < 0; }).join(' '));
+    buildBar();
+    if (page) arm();
+    try { window.dispatchEvent(new Event('usannote:hud-config')); } catch (e) {}
+  }
+  function load() {
+    return fetch(CONFIG_URL, { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) { apply(j); api.loaded = true; })
+      .catch(function () { apply(DEFAULTS); });
+  }
+
+  var api = window.UsannoteHUD = { version: '1.0', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load };
+  if (!isMap && !isMuseum && !page) return;
+  root.classList.add('unh');
+  root.setAttribute('data-unh', name);
+  var st = doc.createElement('style'); st.id = 'usnHudCss'; st.textContent = css(); doc.head.appendChild(st);
+  if (!isMuseum) watchWake();
+  if (page && !clean) watchPage();
+  if (doc.body) load(); else doc.addEventListener('DOMContentLoaded', load);
+})();
+
+/* ═════════════ 2부. 3D 명작관(museum/) 7편 ═════════════
    버튼 4개: 전체화면 · 가로/세로 · 음성 · 자막(CC)
 
-   연결:  </body> 바로 앞에 <script src="../assets/museum-hud.js" defer></script> 1줄
    음성:  assets/audio/museum/<slug>/<lang>.mp3 를 올리면 코드 수정 없이 바로 켜진다.
           slug = HTML 파일 이름(확장자 제외), lang = ko · en · ja · zh-TW · zh-CN
           다른 주소를 쓰려면 MuseumHud.audioTracks = { ko: '주소', en: '주소' }
@@ -14,12 +298,12 @@
   'use strict';
   if (window.MuseumHud) return;
   var D = document, H = D.documentElement;
-  if (new URLSearchParams(location.search).get('clean') === '1') return;
+  if (!/\/museum\//.test(location.pathname) || new URLSearchParams(location.search).get('clean') === '1') return;
 
-  var ME = D.currentScript && D.currentScript.src || new URL('../assets/museum-hud.js', location.href).href;
+  var ME = D.currentScript && D.currentScript.src || new URL('../assets/usannote-hud.js', location.href).href;
   var SLUG = decodeURIComponent(location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
   var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
-  var IDLE = 5000, KEY = 'usan_museum_cc';
+  var HUD = window.UsannoteHUD, KEY = 'usan_museum_cc';
 
   /* ── 문구 ── */
   var T = {
@@ -122,7 +406,7 @@
     '#r:lang(zh-CN){font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}' +
     '#b,#o,#p{position:fixed;left:0;top:0;border:1px solid rgba(244,201,93,.62);background:rgba(8,20,44,.74)}' +
     '#b{display:flex;border-radius:12px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s .6s}' +
-    '#b.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .18s ease,visibility 0s}' +
+    '#b.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity var(--unh-wake,.18s) ease,visibility 0s}' +
     '#b.full{opacity:0;visibility:hidden;pointer-events:none}' +
     'button{width:43px;height:42px;display:grid;place-items:center;border:0;background:none;color:#f4d58a;cursor:pointer;font:700 13px/1 inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}' +
     'button+button{border-left:1px solid rgba(244,201,93,.24)}' +
@@ -276,12 +560,14 @@
 
   /* ── 5초 뒤 사라지고 누르면 0.18초 만에 돌아오기 ── */
   function sleep() {
-    awake = false; bar.classList.remove('on'); hideTip();
+    awake = false; bar.classList.remove('on'); H.classList.add('unh-idle'); hideTip();
     if (R.activeElement) R.activeElement.blur();
   }
   function wake() {
     if (!host.isConnected) return;
-    clearTimeout(idleT); idleT = setTimeout(sleep, IDLE);
+    var ms = HUD.fadeMs();
+    clearTimeout(idleT); if (isFinite(ms)) idleT = setTimeout(sleep, ms);
+    H.classList.remove('unh-idle');
     if (awake) return;
     awake = true; place(true); bar.classList.add('on');
   }
@@ -473,6 +759,17 @@
     set audioTracks(v) { tracks = v || {}; auKey = ''; if (voice) playVoice(); }
   };
 
+  /* 공용 설정: 보여 줄 버튼과 순서, 숨김 시간 */
+  function configure() {
+    var K = { fullscreen: 'fs', rotate: 'ro', audio: 'vo', cc: 'cc' };
+    var list = HUD.config.buttons.map(function (k) { return btn[K[k]]; }).filter(Boolean);
+    bar.textContent = '';
+    list.forEach(function (b) { bar.appendChild(b); });
+    bar.style.display = list.length ? '' : 'none';
+    if (cc && list.indexOf(btn.cc) < 0) setCc(false, true);
+    awake = false; wake();
+  }
+
   function start() {
     li = readLang();
     D.head.appendChild(css); H.appendChild(host);
@@ -480,7 +777,8 @@
     paint(); layout();
     var was = null; try { was = localStorage.getItem(KEY); } catch (e) {}
     if (was === '1') setCc(true, true);
-    place(true); wake();
+    configure();
+    window.addEventListener('usannote:hud-config', configure);
     new MutationObserver(relang).observe(H, { attributes: true, attributeFilter: ['lang'] });
     setInterval(function () { if (D.hidden) return; tickCap(false); if (awake) place(false); }, 250);
   }

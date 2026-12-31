@@ -118,7 +118,9 @@ function caption(){ var c=doc.getElementById('gvCap'), m=doc.getElementById('gvC
 
 /* ═ ⑨ 지도 위 덮개 5초 자동 숨김 ═  들어온 뒤 또는 마지막 조작 뒤 5초. 한 번 탭(마우스는 움직이기만 해도)하면 0.18초에 돌아오고 다시 5초를 잰다
    스크립트가 만든 클릭·키(자동 장면 넘김)는 조작으로 치지 않는다. 지도를 끄는 동작은 시간만 다시 재고, 이미 숨은 것을 깨우지는 않는다 */
-var OV_MS=5000, ov={last:Date.now(),t:0,wt:0,hid:false,down:null,mx:-1,my:-1};
+/* 시간은 assets/hud-config.json(공용 HUD)에서 받는다 */
+function ovMs(){ return window.UsannoteHUD?window.UsannoteHUD.fadeMs():5000; } function ovWake(){ return (window.UsannoteHUD?window.UsannoteHUD.config.wakeTransitionMs:180)+80; }
+var ov={last:Date.now(),t:0,wt:0,hid:false,down:null,mx:-1,my:-1};
 var OV_T='#fxSwitch,.gv-edge,.gv-chip,#tgPill', OV_POP='#vocPanel,.gold-pop,.sel-pop,#uxPop,.ux-pop,[role="dialog"]', OV_PANEL='#timelinePanel,.side,#card';   /* 단어집은 사용자가 열 때만 있으므로 자리와 상관없이 '열림'이다 */
 function seen(e){ return shown(e)&&+getComputedStyle(e).opacity>.05; }
 /* 지도와 24px 넘게 겹쳐야 '지도 위에 열린 패널'로 본다. 학습 모드처럼 지도 밖에 늘 놓여 있는 연표·설명은 해당하지 않는다 */
@@ -130,9 +132,9 @@ function paused(){ if(has('mv-explore')) return false; var s=siege(), st=s&&s.sc
 function ovWhy(){ if(has('us-boot')) return 'boot'; if(has('ux-spot-on')) return 'guide'; if(ov.down||drag) return 'press'; if(paused()) return 'paused';
   if($$(OV_POP).some(seen)||$$(OV_PANEL).some(overMap)) return 'panel';
   var f=doc.activeElement, T=$$(OV_T); try{ if(f&&T.some(function(e){ return e.contains(f); })&&f.matches(':focus-visible')) return 'focus'; if(matchMedia('(hover:hover)').matches&&T.some(function(e){ return e.matches(':hover'); })) return 'hover'; }catch(e){} return ''; }
-function ovShow(){ ov.last=Date.now(); if(ov.hid){ ov.hid=false; root.classList.add('ov-wake'); root.classList.remove('ov-idle'); clearTimeout(ov.wt); ov.wt=setTimeout(function(){ root.classList.remove('ov-wake'); },260); } ovArm(OV_MS); }
-function ovArm(ms){ clearTimeout(ov.t); ov.t=setTimeout(ovCheck,Math.max(30,ms)); }
-function ovCheck(){ if(ovWhy()){ ov.last=Date.now(); ovArm(400); return; } var left=ov.last+OV_MS-Date.now(); if(left>15){ ovArm(left); return; } ov.hid=true; clearTimeout(ov.wt); root.classList.toggle('ov-pill',!has('ux-fs')&&overMap($('#tgPill'))&&!$('#tgPill').classList.contains('tg-bottom')); root.classList.remove('ov-wake'); root.classList.add('ov-idle'); }
+function ovShow(){ ov.last=Date.now(); if(ov.hid){ ov.hid=false; root.classList.add('ov-wake'); root.classList.remove('ov-idle'); clearTimeout(ov.wt); ov.wt=setTimeout(function(){ root.classList.remove('ov-wake'); },ovWake()); } ovArm(ovMs()); }
+function ovArm(ms){ clearTimeout(ov.t); if(isFinite(ms)) ov.t=setTimeout(ovCheck,Math.max(30,ms)); }
+function ovCheck(){ if(ovWhy()){ ov.last=Date.now(); ovArm(400); return; } var left=ov.last+ovMs()-Date.now(); if(left>15){ ovArm(left); return; } ov.hid=true; clearTimeout(ov.wt); root.classList.toggle('ov-pill',!has('ux-fs')&&overMap($('#tgPill'))&&!$('#tgPill').classList.contains('tg-bottom')); root.classList.remove('ov-wake'); root.classList.add('ov-idle'); }
 function ovSync(){ if(ov.hid&&/^(paused|panel|focus|guide)$/.test(ovWhy())) ovShow(); }   /* 숨은 사이에 멈추거나 패널이 열리면 바로 보인다 */
 function ovInit(){ root.classList.add('ov-on'); var o={capture:true,passive:true};
   addEventListener('pointerdown',function(e){ if(!e.isTrusted) return; ov.down={id:e.pointerId,x:e.clientX,y:e.clientY,mv:false}; },o);
@@ -143,7 +145,7 @@ function ovInit(){ root.classList.add('ov-on'); var o={capture:true,passive:true
   addEventListener('pointerup',up,o); addEventListener('pointercancel',up,o);
   addEventListener('wheel',function(e){ if(e.isTrusted&&!ov.hid) ovShow(); },o);
   addEventListener('keydown',function(e){ if(e.isTrusted) ovShow(); },o);
-  addEventListener('blur',function(){ ov.down=null; }); ovShow(); }
+  addEventListener('blur',function(){ ov.down=null; }); addEventListener('usannote:hud-config',ovShow); ovShow(); }
 window.USAN_OV={why:ovWhy,show:ovShow,hidden:function(){ return ov.hid; }};
 
 /* ═ ⑥ 모드 버튼 ═  눌렀는데 0.15초 안에 바뀌지 않으면 직접 바꾼다(학습 모드는 새로 읽어야 바뀐다) */
