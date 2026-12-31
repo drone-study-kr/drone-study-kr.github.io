@@ -35,7 +35,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
 <script async src="assets/usannote-logo-live.js?v=1.6.1"></script>
-<script async src="assets/usannote-loader.js?v=2.7.1" data-home></script>
+<script async src="assets/usannote-loader.js?v=3.0" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['navy','light','dark','pink','orange'].indexOf(t)<0)t='navy';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','navy');}})();
 </script>
@@ -1706,8 +1706,7 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
 #usanSplash{position:fixed;inset:0;z-index:2147483000;display:block;overflow:hidden;background:radial-gradient(circle at 50% 42%,#13284A 0%,#0B172B 70%,#07101F 100%);opacity:1;transition:opacity .42s ease;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Pretendard",sans-serif}
 #usanSplash.usn-out{opacity:0;pointer-events:none}
 #usanSplash[hidden]{display:none!important}
-#usanSplash{--w:clamp(84px,15vh,124px)}
-#usanSplash .usn-umb{position:absolute;left:calc(50% - var(--w)*32/42);top:calc(46% - var(--w)*34.5/42);width:calc(var(--w)*64/42);height:calc(var(--w)*64/42);pointer-events:none}
+#usanSplash .usn-umb{--v:max(.62px,min(100vw / 390,100vh / 800));position:absolute;left:calc(50% - var(--v)*70);top:calc(46.33% - var(--v)*76);width:calc(var(--v)*140);height:calc(var(--v)*145);pointer-events:none;animation:usn-late .15s linear .35s backwards}@keyframes usn-late{from{opacity:0}}
 #usanSplash .usn-umb svg{display:block;width:100%;height:100%;overflow:visible}
 #usanSplash .usn-rain,#usanSplash .usn-rain canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #usanSplash .usn-prog{position:absolute;left:50%;bottom:calc(42px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:74px;height:2.5px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;z-index:4;pointer-events:none}
@@ -4274,14 +4273,15 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </head>
 <body>
 
-<!-- 🎬 2026-12-31 v6 첫 화면 (세션 첫 진입 1회): 얇은 한 줄 우산 마크 하나. 이름 글자·시계 바늘 없음.
-     우산은 assets/usannote-loader.js 의 UMBRELLA 와 같은 도형, 비도 그 파일의 scene() 이 그린다 -->
+<!-- 🎬 2026-12-31 v7 첫 화면 (세션 첫 진입 1회): 전편 로딩 화면과 같은 우산·시계·꼬리 달린 0·1 비. 이름 글자 없음.
+     움직이는 우산과 비는 assets/usannote-loader.js 의 mark()·scene() 이 넣는다. 아래 SVG 는 그 파일이 늦을 때만 보이는 같은 도형 -->
 <div id="usanSplash" aria-label="usannote.com">
   <div class="usn-rain" id="usanSplashRain" aria-hidden="true"><canvas class="usl-cv"></canvas></div>
   <div class="usn-umb" aria-hidden="true">
-    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <path d="M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85zM32 19.15v-2.8" fill="#12294B" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <svg viewBox="-70 315 140 145" aria-hidden="true" focusable="false" fill="none" stroke="#FFFFFF" stroke-width="9.6" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#12294B" d="M-53.7 398.5C-53.7 369.17 -29.66 345.4 0 345.4 29.66 345.4 53.7 369.17 53.7 398.5C45.11 390.7 35.44 390.7 26.85 398.5C18.26 390.7 8.59 390.7 0 398.5C-8.59 390.7 -18.26 390.7 -26.85 398.5C-35.44 390.7 -45.11 390.7 -53.7 398.5Z"/>
+      <path d="M0 373.4L13.9 380.6M0 373.4V356.6" stroke="#F2C95E" stroke-width="8.2"/>
+      <path d="M0 337.2V346M0 397.5V431.2a13.35 13.35 0 0 1-26.7 0"/>
     </svg>
   </div>
   <div class="usn-prog" aria-hidden="true"><i id="usanSplashBar"></i></div>
@@ -4289,7 +4289,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </div>
 <noscript><style>#usanSplash{display:none!important}</style></noscript>
 <script>
-/* 🎬 v6 첫 화면: sessionStorage usannote_splash_seen_v1 (세션 첫 진입 1회) · 터치/클릭/ESC 즉시 스킵
+/* 🎬 v7 첫 화면: sessionStorage usannote_splash_seen_v1 (세션 첫 진입 1회) · 터치/클릭/ESC 즉시 스킵
    · prefers-reduced-motion 즉시 숨김 · 움직임은 모두 CSS 와 워커가 맡아 본문을 읽는 동안에도 끊기지 않는다 */
 (function(){
   var KEY='usannote_splash_seen_v1';
