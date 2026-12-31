@@ -8,7 +8,7 @@
    · 단어장 창은 떠 있는 창이다: 머리줄로 옮기고, 왼쪽 아래 손잡이로 크기를 바꾸고, 화면 옆으로 밀면 얇은 탭으로 들어간다. 자리·크기는 화면 종류마다 따로 남는다
    · 담을 때 그 자리의 주소(sourceUrl · year · scene · itemId · lang)를 함께 남기고 [바로 가기]로 그 장면을 연다. 명작관·스페셜의 ?scene= ?item= ?year= 도 이 파일이 읽고, 앞서 나간 ?at=항목 주소도 그대로 열린다(지도는 usannote-deeplink.js)
    · 내려받기 파일은 assets/usannote-wordbook-export.js 가 브라우저 안에서 만든다
-   · 지도 9편은 단어집 창(#vocPanel) 안의 단추로 연다. 캡슐과 설명 창은 붙이지 않는다
+   · 지도 9편은 assets/core-v3.js 가 이 파일을 부르고, 단어집 창(#vocPanel) 안의 단추로 연다. 캡슐과 설명 창은 붙이지 않는다
    · 메인은 헤더에 이미 있는 2×2 단추(#hdrBook)에 창만 붙인다. 지도 용어 5개국어는 assets/wordbook/maps.json
    · 단어장·화면 조절·테마·설명 창 자리는 localStorage 에 남는다. 항목 글은 assets/wordbook/*.json (5개국어)
    · 자료를 읽지 못하면 html.uwb-on 이 붙지 않아 원래 카드가 그대로 보인다. ?clean=1 에서는 아무것도 하지 않는다 */
@@ -582,6 +582,7 @@ if(A.home){new MutationObserver(theme).observe(R,{attributes:true,attributeFilte
 theme();relang();if(!A.list)measure();
 if(G.m==='side'){pk.hidden=false;seatPk();setTimeout(seat,1500)}
 W.USANNOTE_WORDBOOK={open:function(){open(cur)},current:function(){return cur},size:function(){return book.length+extra().length}};
+W.dispatchEvent(new CustomEvent('usannote:wordbook-ready'));
 if(A.list)return;
 loadFile(SLUG).then(function(j){if(!j)return;R.classList.add('uwb-on');tick(true);arrive();later();setInterval(tick,200);addEventListener('resize',function(){place()})});
 })();
