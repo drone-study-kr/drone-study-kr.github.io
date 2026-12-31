@@ -43,6 +43,7 @@ var T={
  shade:['명암','Contrast','明暗','明暗','明暗'],
  op:['투명도','Transparency','透明度','透明度','透明度'],
  jump:['바로 가기','Jump there','その場面へ','直接前往','直接前往'],
+ save:['내려받기','Download','ダウンロード','下載','下载'],
  span:['담을 언어','Languages','入れる言語','包含語言','包含语言'],
  cur1:['이 언어','This language','この言語','此語言','此语言'],
  all5:['5개국어','All five','5か国語','五種語言','五种语言'],
@@ -279,13 +280,13 @@ if(!A.film)cT.setAttribute('aria-live','polite');
 /* 단어장 창 */
 var dlg=el('dialog','uwb-dlg'),head=el('div','uwb-top'),hT=el('h2'),hX=ibtn('x','close','uwb-x'),tabs=el('div','uwb-tabs'),main=el('div','uwb-main'),now=el('article','uwb-now'),mine=el('section','uwb-mine'),foot=el('div','uwb-ft');
 var lay=el('div','uwb-lay'),bTuck=ibtn('dock','tuck','uwb-x'),grip=ibtn('grip','size','uwb-grip'),pk=el('button','uwb-pk'),picked=false;pk.innerHTML=svg('book')+'<span></span>';pk.hidden=true;
-hT.id='uwbH';dlg.setAttribute('aria-labelledby','uwbH');head.appendChild(hT);head.appendChild(bTuck);head.appendChild(hX);head.tabIndex=0;head.setAttribute('role','group');tabs.setAttribute('role','tablist');main.id='uwbMain';main.setAttribute('role','tabpanel');main.tabIndex=-1;
+hT.id='uwbH';dlg.setAttribute('aria-labelledby','uwbH');head.appendChild(hT);head.appendChild(bTuck);head.appendChild(hX);hX.setAttribute('autofocus','');head.tabIndex=0;head.setAttribute('role','group');tabs.setAttribute('role','tablist');main.id='uwbMain';main.setAttribute('role','tabpanel');main.tabIndex=-1;
 LN.forEach(function(n,i){var b=el('button',null,n);b.setAttribute('role','tab');b.setAttribute('aria-controls','uwbMain');b.lang=LT[i];b.addEventListener('click',function(){tab=i;picked=true;draw()});tabs.appendChild(b)});
 tabs.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?4:0;if(!d)return;e.preventDefault();tab=(tab+d)%5;picked=true;draw();tabs.children[tab].focus()});
 /* 아래 줄: 크기 손잡이 · [화면 조절] · [내려받기와 출력]. 펼친 칸은 줄 위로 열린다 */
 var bar=el('div','uwb-bar'),pTone=el('div','uwb-pn'),pOut=el('div','uwb-pn'),FMT=[['txt','TXT','txt'],['csv','CSV','csv'],['docx','Word .docx','docx'],['doc','Word .doc','doc'],['xlsx','Excel','xlsx'],['pdf','PDF','pdf'],['anki','Anki','tsv'],['md','Markdown','md']],five=false,addr=true,outB=[];
 function fold(k,p){var b=el('button','uwb-fd'),n=el('span');n._k=k;b.innerHTML=svg('tri');b.appendChild(n);p.hidden=true;b.setAttribute('aria-expanded','false');b.addEventListener('click',function(){var on=p.hidden;[].forEach.call(bar.querySelectorAll('.uwb-fd'),function(x){x.setAttribute('aria-expanded',x===b&&on?'true':'false')});pTone.hidden=pOut.hidden=true;p.hidden=!on});bar.appendChild(b)}
-bar.appendChild(grip);fold('view',pTone);fold('out',pOut);
+bar.appendChild(grip);fold('view',pTone);fold('save',pOut);
 pTone.appendChild(tonePanel(['sat','con','op'],{con:'shade'}));
 var seg=el('div','uwb-seg'),segT=el('span'),note0=el('p','uwb-none'),grid=el('div','uwb-acts'),ck=el('label','uwb-ck'),ckI=el('input'),ckT=el('span');
 segT._k='span';seg.appendChild(segT);[['cur1',false],['all5',true]].forEach(function(x){var b=el('button');b._k=x[0];b.setAttribute('aria-pressed',x[1]===five?'true':'false');b.addEventListener('click',function(){five=x[1];[].forEach.call(seg.querySelectorAll('button'),function(c){c.setAttribute('aria-pressed',c===b?'true':'false')})});seg.appendChild(b)});
