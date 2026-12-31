@@ -34,7 +34,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="./manifest-bv6.webmanifest">
-<script async src="assets/usannote-logo-live.js?v=1.6.1"></script>
+<script async src="assets/usannote-logo-live.js?v=1.7"></script>
 <script async src="assets/usannote-loader.js?v=3.0" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['navy','light','dark','pink','orange'].indexOf(t)<0)t='navy';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','navy');}})();
@@ -2760,7 +2760,7 @@ html[data-theme="dark"] .plainbar .cnt{ background:rgba(244,201,93,.14); border-
 /* ④ 뮤지엄 딥네이비 푸터 — 12px 라운드 스퀘어 시스템 통일 */
 html footer#astraFooter{
   position:relative; margin:24px 0 0; padding:0; width:100%; overflow:hidden; border-radius:0;
-  background:radial-gradient(130% 90% at 88% 0%, rgba(244,201,93,.11) 0%, rgba(244,201,93,0) 52%), linear-gradient(180deg,#0C1C33 0%,#0A1628 100%);
+  background:radial-gradient(130% 90% at 88% 0%, rgba(244,201,93,.11) 0%, rgba(244,201,93,0) 52%), linear-gradient(180deg,var(--ft-a,#0C1C33) 0%,var(--ft-b,#0A1628) 100%);
   border:0; border-top:1px solid rgba(244,201,93,.36); color:#E9EEF6; font-family:var(--sans); font-size:12px; text-align:left;
 }
 html footer#astraFooter canvas.ft-rain-cv{
@@ -3038,6 +3038,24 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
 /* ☔ 2026-12-29 메인 헤더·푸터 로고: 0·1 비 흐름 + 황금빛 우산 튕김 복구 (단일 금테 유지 · index.html only) */
 /* 헤더 배지 배경 (비는 assets/usannote-logo-live.js). 여기 색은 첫 그림용 기본값이고, 탭에 따라 바뀌는 색은 UsanLogoLive.setTheme 이 assets/theme-map.json 에서 읽어 넣는다 */
 html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ background:#0E1B2B; }
+/* 카테고리 탭: 헤더·푸터 배경과 두 배너의 0·1 비 = 그 카테고리 색 (2026-12-31)
+   값은 assets/theme-map.json 의 band·color → UsanLogoLive.setTheme 이 우산 마크와 같은 순간에 --usn-band · --usn-rain · --usn-rain-2 와 data-usn-cat 을 <html> 에 넣는다
+   '전체' 탭은 변수가 비어 아래의 기본값(원래 헤더 색 --hdr-bg · 원래 푸터 그라데이션 · 원래 비 다섯 색)이 그대로 나온다. 비를 그리는 캔버스는 --r0 ~ --r4 를 읽는다 */
+@property --ft-a{ syntax:"<color>"; inherits:false; initial-value:#0C1C33; }
+@property --ft-b{ syntax:"<color>"; inherits:false; initial-value:#0A1628; }
+@property --r0{ syntax:"<color>"; inherits:false; initial-value:#F4C95D; }
+@property --r1{ syntax:"<color>"; inherits:false; initial-value:#8FD7FF; }
+@property --r2{ syntax:"<color>"; inherits:false; initial-value:#E8B4B8; }
+@property --r3{ syntax:"<color>"; inherits:false; initial-value:#8ED5C2; }
+@property --r4{ syntax:"<color>"; inherits:false; initial-value:#B9B2F2; }
+html[data-theme] body header.top{ background-color:var(--usn-band,var(--hdr-bg)); transition:background-color .4s ease; }
+html[data-theme]:not([data-theme="navy"]){ background-color:var(--usn-band,var(--hdr-bg)); transition:background-color .4s ease; }
+html footer#astraFooter{ --ft-a:var(--usn-band,#0C1C33); --ft-b:var(--usn-band,#0A1628); transition:--ft-a .4s ease,--ft-b .4s ease; }
+#hdrDropCv,#ftrDropCv{ --r0:var(--usn-rain,#F4C95D); --r1:var(--usn-rain-2,#8FD7FF); --r2:var(--usn-rain,#E8B4B8); --r3:var(--usn-rain-2,#8ED5C2); --r4:var(--usn-rain,#B9B2F2); transition:--r0 .4s ease,--r1 .4s ease,--r2 .4s ease,--r3 .4s ease,--r4 .4s ease; }
+/* 틴트 배경에서 작은 글자 대비 4.5:1 이상 */
+html[data-usn-cat] footer#astraFooter .ft-tag{ color:rgba(228,236,247,.66); }
+html[data-usn-cat] footer#astraFooter .ft-copy{ color:rgba(226,234,246,.62); }
+@media (prefers-reduced-motion:reduce){ html[data-theme]:not([data-theme="navy"]),html[data-theme] body header.top,html footer#astraFooter,#hdrDropCv,#ftrDropCv{ transition:none; } }
 /* 푸터 배지 — .ft-logo 안 .hs-stage */
 html body footer#astraFooter .ft-logo{ display:block!important; padding:0!important; }
 html body footer#astraFooter .ft-logo > .hs-stage{ position:relative; display:block; width:100%; height:100%; border-radius:12px; overflow:hidden; isolation:isolate; background:#0E1B2B; }
@@ -5941,13 +5959,20 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   /* ── 🎨 4색 테마 (화이트 · 다크 · 핑크 · 민트) · localStorage['usan_theme'] ── */
   var THEMES = ['navy', 'light', 'dark', 'pink', 'orange'];
   var THEME_BG = { navy: '#0E1E36', light: '#FAF7F0', dark: '#0b1420', pink: '#fff3f7', orange: '#FCF8F4' };
+  /* 휴대폰 주소창 색. 헤더와 같은 색을 쓰던 딥 네이비·커스텀 색에서는 탭에 따라 바뀌는 헤더 색(--usn-band)을 따라간다 */
+  var barBase = '';
+  function setBar(c){
+    var h = document.documentElement, m = document.querySelector('meta[name="theme-color"]'), b = h.style.getPropertyValue('--usn-band').trim();
+    if (c) barBase = c; if (m && barBase) m.setAttribute('content', b && (h.getAttribute('data-theme') === 'navy' || h.getAttribute('data-ua-accent') === '1') ? b : barBase);
+  }
+  document.addEventListener('usannote:theme', function(){ setBar(); });
   function applyTheme(t, save){
     if (THEMES.indexOf(t) < 0) t = 'navy';
     document.documentElement.setAttribute('data-theme', t);
     Array.prototype.forEach.call(document.querySelectorAll('.thm'), function(b){
       b.setAttribute('aria-pressed', b.getAttribute('data-theme') === t ? 'true' : 'false');
     });
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEME_BG[t]);
+    setBar(THEME_BG[t]);
     if (save){ try { localStorage.setItem('usan_theme', t); } catch(e){} }
     /* 🎨 내 테마 색이 켜져 있으면 새 테마 배경 기준으로 명암 자동 재계산 */
     try { if (typeof customAccent !== 'undefined' && customAccent && typeof applyCustomAccent === 'function') applyCustomAccent(customAccent, false); else if (typeof syncColorInput === 'function') syncColorInput(); } catch(e){}
@@ -6047,7 +6072,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     var tabDark = th === 'dark';
     root.style.setProperty('--ua-ac-tab', _cRgb2Hex(_cEnsure(rgb, [tabDark ? [15,28,44] : [236,230,216]], 3, tabDark ? white : [0,0,0])));
     root.setAttribute('data-ua-accent', '1');
-    var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute('content', _cRgb2Hex(deep));
+    setBar(_cRgb2Hex(deep));
     if (persist){ try { localStorage.setItem(CUSTOM_ACCENT_LS, customAccent); } catch(e){} }
     var ci = document.getElementById('tpCustomColor'); if (ci) ci.value = customAccent;
     var rs = document.getElementById('tpCustomReset'); if (rs) rs.disabled = false;
@@ -6060,7 +6085,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     UA_AC_KEYS.forEach(function(k){ root.style.removeProperty(k); });
     try { localStorage.removeItem(CUSTOM_ACCENT_LS); } catch(e){}
     var th = root.getAttribute('data-theme');
-    var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute('content', THEME_BG[th] || THEME_BG.light);
+    setBar(THEME_BG[th] || THEME_BG.light);
     syncColorInput();
     var rs = document.getElementById('tpCustomReset'); if (rs) rs.disabled = true;
   }
@@ -6788,7 +6813,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     subpanels.forEach(function(p){ p.hidden = p.id !== 'subpanel-' + sub; });
     /* 히어로 스포트라이트(대항해시대)는 전체 탭에서만 */
     var hero = document.getElementById('astraHero'); if (hero) hero.hidden = (sub !== 'all');
-    /* 위·아래 브랜드 마크 색 = 탭의 data-mark-theme (assets/theme-map.json 의 카테고리 이름) */
+    /* 위·아래 브랜드 마크 · 헤더·푸터 배경 · 배너의 0·1 비 색 = 탭의 data-mark-theme (assets/theme-map.json 의 카테고리 이름) */
     window.USAN_LOGO_THEME = (active && active.dataset.markTheme) || 'all';
     if (window.UsanLogoLive) window.UsanLogoLive.setTheme(window.USAN_LOGO_THEME);
     centerSubTab(active, !!push);
@@ -6830,6 +6855,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (p === 'drone' || p === 'auto'){ activateSub('all', false); return; }
   }
   applyHash();
+  /* 색 지도를 미리 읽어 둔다: 첫 탭을 누를 때도 밑줄과 배경·비·마크가 함께 바뀐다 */
+  if (!window.USAN_LOGO_THEME){ window.USAN_LOGO_THEME = 'all'; if (window.UsanLogoLive) window.UsanLogoLive.setTheme('all'); }
   window.addEventListener('hashchange', applyHash);
 
   /* ── MP3 강의: ▶ 바로 듣기 → 클릭할 때만 인라인 오디오 재생기(preload none) 생성 ── */
@@ -9153,19 +9180,29 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   /* 로고 배지의 0·1 비는 assets/usannote-logo-live.js 가 맡는다. 여기는 헤더·푸터 배너의 옅은 방울만 */
 
   /* ════════════════════════════════════════════════════════════════════
-     B. 헤더 · 푸터 배너 — 초저밀도 보석 5색 0·1 한 방울 낙하 (배경 레이어)
-        · 톤다운 보석 5색(골드·아이스블루·샴페인로즈·에메랄드민트·라벤더) 랜덤
+     B. 헤더 · 푸터 배너 — 초저밀도 0·1 한 방울 낙하 (배경 레이어)
+        · 전체 탭은 톤다운 보석 5색(골드·아이스블루·샴페인로즈·에메랄드민트·라벤더) 랜덤, 카테고리 탭은 그 색의 두 톤(assets/theme-map.json)
         · rgba alpha 0.18~0.38 (글씨 가독성 보호)
         · 1~2px 수직 꼬리(잔상) + 배너 하단 경계선 착지 리플(타원 물결 · 0.5s 페이드아웃)
         · 헤더 동시 4~7방울(pool 7) · 푸터 동시 3~5방울(pool 5)
      ════════════════════════════════════════════════════════════════════ */
+  /* 지금 색. 캔버스의 --r0 ~ --r4 를 읽어 배경과 같은 곡선으로 바뀐다. 전체 탭 = 보석 5색, 카테고리 탭 = 그 색의 두 톤 */
   var JEWEL = [
     [244,201,93],   // 골드 #F4C95D
     [143,215,255],  // 아이스 블루 #8FD7FF
     [232,180,184],  // 샴페인 로즈 #E8B4B8
     [142,213,194],  // 에메랄드 민트 #8ED5C2
     [185,178,242]   // 라벤더 #B9B2F2
-  ];
+  ], toneTill = 0;
+  function rgbOf(c, old){
+    var h = /^\s*#([0-9a-f]{6})\s*$/i.exec(c || ''), m = /rgba?\(([\d.]+)[, ]+([\d.]+)[, ]+([\d.]+)/.exec(c || '');
+    return h ? [0,2,4].map(function(i){ return parseInt(h[1].substr(i,2),16); }) : m ? [m[1],m[2],m[3]].map(Math.round) : old;
+  }
+  function readTone(){ if (!items.length) return; var s = getComputedStyle(items[0].canvas); JEWEL = JEWEL.map(function(o, i){ return rgbOf(s.getPropertyValue('--r' + i), o); }); }
+  /* 카테고리 색은 보석 5색보다 어두우므로 그만큼만(최대 1.4배) 진하게 그려 어느 탭에서나 비의 밝기가 같다 */
+  function lift(c){ return Math.min(1.4, Math.max(1, 186 / (c[0]*.299 + c[1]*.587 + c[2]*.114))); }
+  /* 탭이 바뀐 뒤 0.6초 동안만 전환 중인 색을 읽는다 */
+  document.addEventListener('usannote:theme', function(){ toneTill = performance.now() + 600; readTone(); repaint(); setTimeout(function(){ readTone(); repaint(); }, 640); });   /* 그리기가 멈춰 있었어도 마지막 색은 맞춘다 */
   var RIP = 0.5;                     // 착지 리플 수명(초)
   var BAND_CFG = {
     hdr: { id:'hdr', pool:7, speed:[27, 41], gap:[0.18, 1.05], fs:[9.5, 13.0], alpha:[0.18, 0.38], tail:[13, 24], seed:11.3 },
@@ -9218,7 +9255,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       var y = -6 + p * (landY + 6);
       var rgb = JEWEL[d.ci];
       var fadeIn = Math.min(1, p * 9 + 0.15);          // 상단 진입 시 자연스럽게 나타남
-      var al = d.al * fadeIn;
+      var al = d.al * fadeIn * lift(rgb);
       ctx.fillStyle = 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
       /* 꼬리(잔상): 글자 뒤 위쪽으로 아주 옅은 1~1.6px 수직 그라디언트 */
       var ty0 = y - d.fs * 0.78 - d.tl, ty1 = y - d.fs * 0.25;
@@ -9243,7 +9280,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       var q = age / RIP;
       var rgb2 = JEWEL[d2.ci];
       var rx = 2.2 + q * 11.5, ry = Math.max(0.6, rx * 0.26);
-      var ra = d2.al * 0.95 * Math.pow(1 - q, 1.5);
+      var ra = d2.al * lift(rgb2) * 0.95 * Math.pow(1 - q, 1.5);
       ctx.strokeStyle = 'rgba(' + rgb2[0] + ',' + rgb2[1] + ',' + rgb2[2] + ',' + ra.toFixed(3) + ')';
       ctx.lineWidth = 1.5 - 0.4 * q;                   // 얇은 타원 물결 1~1.5px
       ctx.beginPath();
@@ -9307,6 +9344,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     raf = 0;
     if (frozen !== null || rm) return;
     if (!t0) t0 = now;
+    if (performance.now() < toneTill) readTone();
     paintAll((now - t0) / 1000);
     raf = requestAnimationFrame(tick);
   }
@@ -9330,7 +9368,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       var el = document.getElementById(bands[k].id);
       if (el) items.push({ canvas: el, ctx: el.getContext('2d'), kind: 'band', cfg: bands[k].cfg, w:0, h:0, slots:null });
     }
-    fitAll();
+    readTone(); fitAll();
     if (window.ResizeObserver){
       var ro = new ResizeObserver(function(){ fitAll(); repaint(); });
       for (var j=0;j<items.length;j++) ro.observe(items[j].canvas);
@@ -10856,6 +10894,6 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=5" data-work="home" defer></script>
-<script src="assets/ambient/ambient-studio.js?v=3.0.2" defer></script>
+<script src="assets/ambient/ambient-studio.js?v=3.1" defer></script>
 </body>
 </html>
