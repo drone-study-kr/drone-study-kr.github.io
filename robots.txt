@@ -1,4 +1,9 @@
+# usannote.com
 User-agent: *
 Allow: /
+# 작업용 사본과 도구. 화면을 그리는 데 쓰는 파일은 막지 않는다
+Disallow: /_backup/
+Disallow: /scripts/
+Disallow: /assets/cine/tools/
 
 Sitemap: https://usannote.com/sitemap-index.xml

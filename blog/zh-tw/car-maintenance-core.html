@@ -2,15 +2,19 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Usan Note">
 <title>汽車維修重點整理：底盤、煞車、CAN與電動車安全</title>
 <meta name="description" content="用表格對照扭力轉換器、外傾角與後傾角、氣阻與熱衰退、CAN終端電阻、電動車高壓安全等容易混淆的概念。">
 <link rel="canonical" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html">
 <link rel="alternate" hreflang="ko" href="https://usannote.com/blog/ko/car-maintenance-core.html">
 <link rel="alternate" hreflang="en" href="https://usannote.com/blog/en/car-maintenance-core.html">
 <link rel="alternate" hreflang="ja" href="https://usannote.com/blog/ja/car-maintenance-core.html">
-<link rel="alternate" hreflang="zh-Hant" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html">
-<link rel="alternate" hreflang="zh-Hans" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html">
+<link rel="alternate" hreflang="zh-TW" href="https://usannote.com/blog/zh-tw/car-maintenance-core.html">
+<link rel="alternate" hreflang="zh-CN" href="https://usannote.com/blog/zh-cn/car-maintenance-core.html">
 <link rel="alternate" hreflang="x-default" href="https://usannote.com/blog/en/car-maintenance-core.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="汽車維修重點整理：底盤、煞車、CAN與電動車安全">
@@ -21,16 +25,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="../assets/blog.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "汽車維修重點整理：底盤、煞車、CAN與電動車安全", "description": "用表格對照扭力轉換器、外傾角與後傾角、氣阻與熱衰退、CAN終端電阻、電動車高壓安全等容易混淆的概念。", "inLanguage": "zh-Hant", "image": ["https://usannote.com/usanspec/assets/og-automaster.jpg"], "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "publisher": {"@type": "Organization", "name": "Usan Note", "url": "https://usannote.com/"}, "mainEntityOfPage": "https://usannote.com/blog/zh-tw/car-maintenance-core.html", "keywords": "汽車維修重點, 扭力轉換器定子, 外傾角後傾角前束, 氣阻熱衰退差別, CAN終端電阻60歐姆, 電動車高壓安全"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首頁", "item": "https://usannote.com/"}, {"@type": "ListItem", "position": 2, "name": "部落格", "item": "https://usannote.com/blog/zh-tw/"}, {"@type": "ListItem", "position": 3, "name": "汽車維修重點整理：底盤、煞車、CAN與電動車安全", "item": "https://usannote.com/blog/zh-tw/car-maintenance-core.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CAN線路的電阻為什麼60 Ω才正常？", "acceptedAnswer": {"@type": "Answer", "text": "兩端各有一個120 Ω電阻，兩者並聯所以是60 Ω。量測時要先關閉電源。"}}, {"@type": "Question", "name": "電動車的橘色電線是什麼？", "acceptedAnswer": {"@type": "Answer", "text": "高壓線路。沒有受過規定訓練的人不可以碰觸。"}}, {"@type": "Question", "name": "拔下維修開關後為什麼要等待？", "acceptedAnswer": {"@type": "Answer", "text": "逆變器內電容殘留的電需要時間放掉，等待時間請依車廠維修手冊。"}}]}]}</script>
+<link rel="stylesheet" href="../assets/blog.css?v=1.1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"汽車維修重點整理：底盤、煞車、CAN與電動車安全","description":"用表格對照扭力轉換器、外傾角與後傾角、氣阻與熱衰退、CAN終端電阻、電動車高壓安全等容易混淆的概念。","inLanguage":"zh-Hant","image":["https://usannote.com/usanspec/assets/og-automaster.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"publisher":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"mainEntityOfPage":"https://usannote.com/blog/zh-tw/car-maintenance-core.html","keywords":"汽車維修重點, 扭力轉換器定子, 外傾角後傾角前束, 氣阻熱衰退差別, CAN終端電阻60歐姆, 電動車高壓安全"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://usannote.com/blog/zh-tw/"},{"@type":"ListItem","position":3,"name":"汽車維修重點整理：底盤、煞車、CAN與電動車安全","item":"https://usannote.com/blog/zh-tw/car-maintenance-core.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"CAN線路的電阻為什麼60 Ω才正常？","acceptedAnswer":{"@type":"Answer","text":"兩端各有一個120 Ω電阻，兩者並聯所以是60 Ω。量測時要先關閉電源。"}},{"@type":"Question","name":"電動車的橘色電線是什麼？","acceptedAnswer":{"@type":"Answer","text":"高壓線路。沒有受過規定訓練的人不可以碰觸。"}},{"@type":"Question","name":"拔下維修開關後為什麼要等待？","acceptedAnswer":{"@type":"Answer","text":"逆變器內電容殘留的電需要時間放掉，等待時間請依車廠維修手冊。"}}]}]}</script>
 </head>
 <body>
-<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="其他語言"><a href="https://usannote.com/blog/ko/car-maintenance-core.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/car-maintenance-core.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/car-maintenance-core.html" hreflang="ja" lang="ja">日本語</a><a href="https://usannote.com/blog/zh-tw/car-maintenance-core.html" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a><a href="https://usannote.com/blog/zh-cn/car-maintenance-core.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<header class="top"><div class="in"><a class="brand" href="https://usannote.com/">Usan Note</a><nav class="lang" aria-label="其他語言"><a href="https://usannote.com/blog/ko/car-maintenance-core.html" hreflang="ko" lang="ko">한국어</a><a href="https://usannote.com/blog/en/car-maintenance-core.html" hreflang="en" lang="en">English</a><a href="https://usannote.com/blog/ja/car-maintenance-core.html" hreflang="ja" lang="ja">日本語</a><a href="https://usannote.com/blog/zh-tw/car-maintenance-core.html" hreflang="zh-TW" lang="zh-Hant" aria-current="true">繁體中文</a><a href="https://usannote.com/blog/zh-cn/car-maintenance-core.html" hreflang="zh-CN" lang="zh-Hans">简体中文</a></nav></div></header>
 <main>
 <nav class="crumb"><a href="https://usannote.com/">首頁</a><span aria-hidden="true">/</span><a href="https://usannote.com/blog/zh-tw/">部落格</a></nav>
 <article>
 <h1>汽車維修重點整理：底盤、煞車、CAN與電動車安全</h1>
-<img class="hero" src="https://usannote.com/usanspec/assets/og-automaster.jpg" width="1200" height="630" alt="汽車維修重點整理：底盤、煞車、CAN與電動車安全代表畫面">
+<img class="hero" fetchpriority="high" src="https://usannote.com/usanspec/assets/og-automaster.jpg" width="1200" height="630" alt="汽車維修重點整理：底盤、煞車、CAN與電動車安全代表畫面">
 <p class="lead">剛學汽車維修時，很容易從死背零件名稱開始。其實順著力量與訊號的走向來理解，記得更牢。本文依照變速箱、車輪定位、煞車、通訊、高壓電的順序，把容易混淆的概念成對整理。</p>
 <h2>定子靜止時才在工作</h2>
 <p>在扭力轉換器裡，泵輪把油送出去，渦輪接收這股力量，定子則改變回流油液的方向，使扭力增大。像起步時那樣，泵輪與渦輪轉速差越大，效果越明顯。等兩者轉速接近，定子也會跟著轉，扭力就不再放大。</p>

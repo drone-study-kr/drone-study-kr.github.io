@@ -1,75 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- scripts/build_sitemap.py 가 만든 파일입니다. 손으로 고치지 않습니다 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://usannote.com/specials/</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/specials/chibi-battle-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/specials/divine-comedy-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/specials/journey-to-the-west-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/specials/20000-leagues-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
     <loc>https://usannote.com/museum/100-inventions-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://usannote.com/museum/cosmic-zoom.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/museum/impact-to-humans-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/museum/world-architecture-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/museum/naval-battles-12-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/museum/silkroad-trade-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/museum/earth-time-machine-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/museum/lost-cities-10-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://usannote.com/museum/mass-extinctions-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://usannote.com/museum/earth-at-night-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/museum/earth-time-machine-3d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://usannote.com/museum/first-ocean-crossings-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://usannote.com/museum/human-migration-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/museum/impact-to-humans-3d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/museum/lost-cities-10-3d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/museum/mass-extinctions-3d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/museum/naval-battles-12-3d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/museum/silkroad-trade-3d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/museum/world-architecture-3d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/specials/20000-leagues-3d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/specials/chibi-battle-3d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/specials/divine-comedy-3d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/specials/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/specials/journey-to-the-west-3d.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://usannote.com/specials/stardust-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/assets/relics/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

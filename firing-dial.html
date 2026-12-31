@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우산노트">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#060b14">
 <title>점화순서 원판 시뮬레이터 — 우산노트</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="description" content="4기통·6기통 4행정 엔진의 점화순서를 크랭크 720° 원판을 직접 돌려 보며 익히는 시뮬레이터 — 폭발·배기·흡입·압축 행정과 짝 실린더까지 한눈에.">
 <link rel="canonical" href="https://usannote.com/firing-dial.html">
+<!-- USN-SCHEMA:START --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://usannote.com/#organization","name":"우산노트","alternateName":"Usan Note","url":"https://usannote.com/","logo":{"@type":"ImageObject","url":"https://usannote.com/icons/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@usannote","https://www.instagram.com/usannote/","https://www.threads.net/@usannote","https://x.com/usannote"]},{"@type":"WebSite","@id":"https://usannote.com/#website","url":"https://usannote.com/","name":"우산노트","alternateName":"Usan Note","inLanguage":["ko","en","ja","zh-Hant","zh-Hans"],"publisher":{"@id":"https://usannote.com/#organization"}},{"@type":"WebPage","@id":"https://usannote.com/firing-dial.html#webpage","url":"https://usannote.com/firing-dial.html","name":"점화순서 원판 시뮬레이터 — 우산노트","description":"4기통·6기통 4행정 엔진의 점화순서를 크랭크 720° 원판을 직접 돌려 보며 익히는 시뮬레이터 — 폭발·배기·흡입·압축 행정과 짝 실린더까지 한눈에.","inLanguage":"ko","isPartOf":{"@id":"https://usannote.com/#website"},"publisher":{"@id":"https://usannote.com/#organization"},"datePublished":"2026-12-26T19:54:33+09:00","dateModified":"2027-01-01T01:16:01+09:00","primaryImageOfPage":{"@type":"ImageObject","url":"https://usannote.com/assets/og/firing-dial.jpg"},"breadcrumb":{"@id":"https://usannote.com/firing-dial.html#breadcrumb"},"mainEntity":{"@id":"https://usannote.com/firing-dial.html#learning"}},{"@type":"LearningResource","@id":"https://usannote.com/firing-dial.html#learning","url":"https://usannote.com/firing-dial.html","name":"점화순서 원판 시뮬레이터","description":"4기통·6기통 4행정 엔진의 점화순서를 크랭크 720° 원판을 직접 돌려 보며 익히는 시뮬레이터 — 폭발·배기·흡입·압축 행정과 짝 실린더까지 한눈에.","image":"https://usannote.com/assets/og/firing-dial.jpg","learningResourceType":"시뮬레이터","inLanguage":"ko","isAccessibleForFree":true,"provider":{"@id":"https://usannote.com/#organization"},"mainEntityOfPage":{"@id":"https://usannote.com/firing-dial.html#webpage"}},{"@type":"BreadcrumbList","@id":"https://usannote.com/firing-dial.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"우산노트","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"점화순서 원판 시뮬레이터","item":"https://usannote.com/firing-dial.html"}]}]}</script><!-- USN-SCHEMA:END -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="우산노트">
 <meta property="og:title" content="점화순서 원판 시뮬레이터 — 우산노트">
@@ -43,6 +48,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}  /* 가로 화면의 노치 */
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{
   font-family:var(--sans); color:var(--ink); line-height:1.5; font-size:15px;
@@ -69,8 +75,9 @@ svg{display:block}
 .app{position:relative;z-index:1;max-width:1060px;margin:0 auto}
 .top{display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 16px 12px}
 .brand{min-width:0;flex:1 1 auto}
-.homeback{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel-solid);color:var(--ink);font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;transition:border-color .15s,color .15s}
-.homeback:hover,.homeback:focus-visible{border-color:var(--yellow);color:var(--yellow);outline:none}
+.homeback{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--panel-solid);color:var(--ink);font-size:12.5px;font-weight:800;text-decoration:none;white-space:nowrap;transition:border-color .15s,color .15s}
+.homeback:hover,.homeback:focus-visible{border-color:var(--yellow);color:var(--yellow)}
+.homeback:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 .logo{
   flex:0 0 auto;width:42px;height:42px;border-radius:13px;border:1px solid var(--line2);
   background:linear-gradient(160deg,#16273d,#0b1524);display:grid;place-items:center;color:var(--yellow);
@@ -204,7 +211,7 @@ main{display:flex;flex-direction:column;gap:10px;padding:0 14px calc(84px + env(
 .howto .hl{color:var(--yellow);font-weight:800}
 .howto .note{margin:0 0 12px;font-size:12px;color:var(--dim2);line-height:1.55}
 
-.foot{padding:0 16px 26px;text-align:center;font-size:11.5px;color:var(--dim2)}
+.foot{padding:0 16px max(26px,calc(env(safe-area-inset-bottom,0px) + 6px));text-align:center;font-size:11.5px;color:var(--dim2)}
 
 /* ── 넓은 화면: 원판 왼쪽, 조작 오른쪽 ── */
 @media (min-width: 900px){
@@ -218,6 +225,8 @@ main{display:flex;flex-direction:column;gap:10px;padding:0 14px calc(84px + env(
   .sum-line{font-size:17px}
   .summary{padding:10px 12px 0}
 }
+/* 동작 줄이기 */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -230,7 +239,7 @@ main{display:flex;flex-direction:column;gap:10px;padding:0 14px calc(84px + env(
       <h1>점화순서 원판</h1>
       <p>4·6기통 4행정 — 크랭크 720°를 돌려 보는 3초 공식</p>
     </div>
-    <a class="homeback" href="./" aria-label="우산노트 홈으로">← 우산노트 홈</a>
+    <a class="homeback" href="./">← 우산노트 홈</a>
   </header>
 
   <main>

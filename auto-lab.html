@@ -3,10 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우산노트">
 <meta name="color-scheme" content="dark">
 <title>자동차정비 눈으로 보기 · 우산노트</title>
 <meta name="description" content="자동차정비 원리를 눈으로 보는 실험실 — 엔진·과급, 시동·클러치, 변속기·디퍼런셜, 전기·에어컨을 부품을 눌러 움직여 보며 익히는 인터랙티브 학습.">
 <link rel="canonical" href="https://usannote.com/auto-lab.html">
+<!-- USN-SCHEMA:START --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://usannote.com/#organization","name":"우산노트","alternateName":"Usan Note","url":"https://usannote.com/","logo":{"@type":"ImageObject","url":"https://usannote.com/icons/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@usannote","https://www.instagram.com/usannote/","https://www.threads.net/@usannote","https://x.com/usannote"]},{"@type":"WebSite","@id":"https://usannote.com/#website","url":"https://usannote.com/","name":"우산노트","alternateName":"Usan Note","inLanguage":["ko","en","ja","zh-Hant","zh-Hans"],"publisher":{"@id":"https://usannote.com/#organization"}},{"@type":"WebPage","@id":"https://usannote.com/auto-lab.html#webpage","url":"https://usannote.com/auto-lab.html","name":"자동차정비 눈으로 보기 · 우산노트","description":"자동차정비 원리를 눈으로 보는 실험실 — 엔진·과급, 시동·클러치, 변속기·디퍼런셜, 전기·에어컨을 부품을 눌러 움직여 보며 익히는 인터랙티브 학습.","inLanguage":"ko","isPartOf":{"@id":"https://usannote.com/#website"},"publisher":{"@id":"https://usannote.com/#organization"},"datePublished":"2026-12-26T15:46:15+09:00","dateModified":"2027-01-01T01:16:01+09:00","primaryImageOfPage":{"@type":"ImageObject","url":"https://usannote.com/assets/og/auto-lab.jpg"},"breadcrumb":{"@id":"https://usannote.com/auto-lab.html#breadcrumb"},"mainEntity":{"@id":"https://usannote.com/auto-lab.html#learning"}},{"@type":"LearningResource","@id":"https://usannote.com/auto-lab.html#learning","url":"https://usannote.com/auto-lab.html","name":"자동차정비 눈으로 보기","description":"자동차정비 원리를 눈으로 보는 실험실 — 엔진·과급, 시동·클러치, 변속기·디퍼런셜, 전기·에어컨을 부품을 눌러 움직여 보며 익히는 인터랙티브 학습.","image":"https://usannote.com/assets/og/auto-lab.jpg","learningResourceType":"인터랙티브 실험실","inLanguage":"ko","isAccessibleForFree":true,"provider":{"@id":"https://usannote.com/#organization"},"mainEntityOfPage":{"@id":"https://usannote.com/auto-lab.html#webpage"}},{"@type":"BreadcrumbList","@id":"https://usannote.com/auto-lab.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"우산노트","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"자동차정비 눈으로 보기","item":"https://usannote.com/auto-lab.html"}]}]}</script><!-- USN-SCHEMA:END -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="우산노트">
 <meta property="og:title" content="자동차정비 눈으로 보기 · 우산노트">
@@ -48,6 +53,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}  /* 가로 화면의 노치 */
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{
   font-family:var(--sans); color:var(--ink); line-height:1.5; font-size:15.5px;
@@ -184,7 +190,7 @@ input[type=range]::-webkit-slider-thumb{
 }
 input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#24374f}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--yellow);border:3px solid #0a1220}
-input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
 input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(255,223,94,.35)}
 
 .reads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
@@ -323,7 +329,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
   transition:color .15s,background .15s,border-color .15s;
 }
 .subchip small{font-family:var(--mono);font-size:10.5px;font-weight:700;color:var(--dim2);opacity:.9}
-.subchip:hover,.subchip:focus-visible{color:var(--ink);border-color:var(--line2);outline:none}
+.subchip:hover,.subchip:focus-visible{color:var(--ink);border-color:var(--line2)}
+.subchip:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 .subchip[data-jump="grp-elec"][aria-pressed="true"]{background:var(--yellow);color:var(--yellow-ink);border-color:var(--yellow)}
 .subchip[data-jump="grp-elec"][aria-pressed="true"] small{color:var(--yellow-ink);opacity:.7}
 .subchip[data-jump="grp-ac"][aria-pressed="true"]{background:var(--sky);color:#03202e;border-color:var(--sky)}
@@ -339,7 +346,8 @@ input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(
 .hubback{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 12px;border-radius:10px;
   border:1px solid var(--line2);background:rgba(13,24,40,.8);color:var(--dim);font-size:12.5px;font-weight:700;
   text-decoration:none;white-space:nowrap;transition:color .15s,border-color .15s}
-.hubback:hover,.hubback:focus-visible{color:var(--yellow);border-color:var(--yellow);outline:none}
+.hubback:hover,.hubback:focus-visible{color:var(--yellow);border-color:var(--yellow)}
+.hubback:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){
@@ -390,6 +398,8 @@ svg .part-glow{ animation:docentSvgPulse 1.2s ease-in-out infinite; }
   .card.is-speaking .chead h3{ box-shadow:inset 0 -2px 0 rgba(253,224,71,.9); }
   .part-glow{ box-shadow:0 0 0 1.5px rgba(253,224,71,.8); }
 }
+/* 손가락으로 쓰는 기기: 누르는 높이 44px */
+@media (pointer:coarse){.partchips button,.seg button,.dlisten,.drate,.btn.sm,.hubback{min-height:44px}.field input[type=range]{height:44px}}
 </style>
 </head>
 <body>
@@ -1015,7 +1025,7 @@ $$('.tab').forEach(function(b){
     c.addEventListener('click',function(){
       var t=document.getElementById(c.getAttribute('data-jump')); if(!t) return;
       apply(t.id); lock=Date.now()+800;
-      t.scrollIntoView({behavior:'smooth',block:'start'});
+      t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     });
   });
   window.addEventListener('scroll',spy,{passive:true});
@@ -1275,7 +1285,7 @@ setTimeout(function(){
   E('circle',{cx:62,cy:26,r:7,fill:'#16263c',stroke:'#a9bdd6','stroke-width':1.2},gPis);
 
   /* ── 상태 ── */
-  var st={mode:'4',playing:true,speed:1,angle:0,flash:0};
+  var st={mode:'4',playing:!matchMedia('(prefers-reduced-motion: reduce)').matches,speed:1,angle:0,flash:0};
   var PH4=[{n:'흡입',c:'#5cc9ff'},{n:'압축',c:'#ffdf5e'},{n:'폭발',c:'#ff7f5f'},{n:'배기',c:'#9ab0cc'}];
   var PH2=[{n:'폭발·팽창',c:'#ff7f5f'},{n:'배기',c:'#9ab0cc'},{n:'소기',c:'#49e3b1'},{n:'압축',c:'#ffdf5e'}];
   var phaseList=$('#phaseList');
@@ -1382,11 +1392,12 @@ setTimeout(function(){
     });
   });
   var play=$('#playBtn');
-  play.addEventListener('click',function(){
-    st.playing=!st.playing;
+  function playLabel(){
     play.textContent=st.playing?'일시정지':'재생';
     play.setAttribute('aria-pressed',st.playing?'true':'false');
-  });
+  }
+  play.addEventListener('click',function(){ st.playing=!st.playing; playLabel(); });
+  playLabel();
   var sp=$('#speedRange');
   sp.addEventListener('input',function(){
     st.speed=parseFloat(sp.value);

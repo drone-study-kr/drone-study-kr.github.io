@@ -1,17 +1,17 @@
 {
  "bible-map.html": {
   "verdict": "PASS",
-  "score": 87,
-  "hash": "1c081706471add3d",
+  "score": 86,
+  "hash": "6a70b614e0feb745",
   "date": "2027-01-01",
   "scenes": [
-   90,
-   90,
+   87,
+   89,
    88,
    82,
    88,
    84,
-   95
+   96
   ],
   "why": []
  },
@@ -89,22 +89,6 @@
    96,
    73,
    96
-  ],
-  "why": []
- },
- "mongol-empire-map.html": {
-  "verdict": "PASS",
-  "score": 76,
-  "hash": "08d44088b7219e92",
-  "date": "2027-01-01",
-  "scenes": [
-   91,
-   66,
-   76,
-   86,
-   80,
-   82,
-   77
   ],
   "why": []
  },
@@ -269,14 +253,17 @@
  },
  "museum/silkroad-trade-3d.html": {
   "verdict": "PASS",
-  "score": 91,
-  "hash": "aaaa8c30b9c89700",
-  "date": "2026-12-31",
+  "score": 86,
+  "hash": "981aa74327c7240f",
+  "date": "2027-01-01",
   "scenes": [
-   92,
-   92,
+   91,
+   91,
    89,
-   92
+   93,
+   81,
+   87,
+   86
   ],
   "why": []
  },
@@ -395,12 +382,12 @@
  "world-civ-map.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "f02b38e7d2e4bd81",
+  "hash": "9b938dedbc223478",
   "date": "2027-01-01",
   "scenes": [
    85,
    95,
-   85,
+   86,
    91,
    87,
    94,

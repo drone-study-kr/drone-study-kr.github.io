@@ -1,17 +1,33 @@
-/* 우산노트 공용 셸 · 머리 스크립트 v1.2 (2027-01-01)
-   페이지 <head> 에서 가장 먼저 동기 실행한다. 엔진보다 먼저 있어야 하는 다섯 가지만 담는다.
+/* 우산노트 공용 셸 · 머리 스크립트 v1.6 (2027-01-01)
+   페이지 <head> 에서 가장 먼저 동기 실행한다. 엔진보다 먼저 있어야 하는 일곱 가지만 담는다.
    ① USHELL.alt / USHELL.zd  카메라 거리에 사용자 배율(userZoomScale)을 곱한다. 자동 카메라가 정한 기본 거리는 건드리지 않는다
    ② USHELL.cap           화질 단계에 맞춘 DPR 상한 (절약 1.0)
    ③ 절약 단계의 점 입자 절반
    ④ <usn-select>      네이티브 <select> 를 대신하는 요소. 안드로이드 기본 선택 창이 뜨지 않는다
-   ⑤ 설치 정보          <link rel="manifest"> 가 없는 페이지(명작관·스페셜 본편)에 /manifest.json 을 이어 준다. 화면에는 아무것도 그리지 않는다 */
+   ⑤ 설치 정보          <link rel="manifest"> 가 없는 페이지(명작관·스페셜 본편)에 /manifest.json 을, 모든 본편에 iOS 홈 화면 정보를, 구조화 데이터가 없는 편에 schema.org 정보를 이어 준다. 화면에는 아무것도 그리지 않는다
+   ⑥ 키보드           지도의 Space = 재생·멈춤, Esc = 펼친 ⚙ 접기, 안내 단추의 포커스 테두리. 열린 창의 Esc 는 그 창이 먼저 받는다
+   ⑦ 바깥 링크         새 창으로 여는 링크는 누르는 순간 rel="noopener noreferrer" 를 갖춘다(본편 안에 적힌 것까지) */
 (function(w,d){
 'use strict';
 if(w.USHELL) return;
 /* ⑤ 설치 정보 */
 if(w.top===w) d.addEventListener('DOMContentLoaded',function(){
-  if(d.querySelector('link[rel="manifest"]')) return;
-  var l=d.createElement('link'); l.rel='manifest'; l.href='/manifest.json'; d.head.appendChild(l);
+  function add(tag,sel,at){ if(d.querySelector(sel)) return; var e=d.createElement(tag),k; for(k in at) e.setAttribute(k,at[k]); d.head.appendChild(e); }
+  add('link','link[rel="manifest"]',{rel:'manifest',href:'/manifest.json'});
+  [['mobile-web-app-capable','yes'],['apple-mobile-web-app-capable','yes'],['apple-mobile-web-app-status-bar-style','black'],['apple-mobile-web-app-title','우산노트']].forEach(function(m){ add('meta','meta[name="'+m[0]+'"]',{name:m[0],content:m[1]}); });
+  /* 본문에 구조화 데이터가 없는 편(명작관 본편 등)은 그 페이지의 공유 정보로 만들어 넣는다. 화면에는 보이지 않는다 */
+  var g=function(k){ var e=d.querySelector('meta[property="'+k+'"],meta[name="'+k+'"]'); return e?e.content:''; }, c=d.querySelector('link[rel="canonical"]'), H='https://usannote.com/';
+  if(c&&g('og:title')&&!/noindex/.test(g('robots'))&&!d.querySelector('script[type="application/ld+json"]')){
+    var u=c.href, n=g('og:title').replace(/\s*[—|·-]\s*우산노트.*$/,''), up=/\/specials\//.test(u)?['3D 스페셜',H+'specials/']:null, L=['ko','en','ja','zh-Hant','zh-Hans'], org={'@id':H+'#organization'},
+      li=[['우산노트',H]].concat(up?[up]:[],[[n,u]]).map(function(x,i){ return {'@type':'ListItem',position:i+1,name:x[0],item:x[1]}; }), j=d.createElement('script');
+    j.type='application/ld+json';
+    j.textContent=JSON.stringify({'@context':'https://schema.org','@graph':[
+      {'@type':['Organization','EducationalOrganization'],'@id':org['@id'],name:'우산노트',alternateName:'Usan Note',url:H,logo:{'@type':'ImageObject',url:H+'icons/icon-512.png',width:512,height:512}},
+      {'@type':'WebSite','@id':H+'#website',url:H,name:'우산노트',alternateName:'Usan Note',inLanguage:L,publisher:org},
+      {'@type':'LearningResource','@id':u+'#learning',url:u,name:n,description:g('og:description')||g('description'),image:g('og:image'),learningResourceType:'3D 체험',inLanguage:L,isAccessibleForFree:true,isPartOf:{'@id':H+'#website'},provider:org},
+      {'@type':'BreadcrumbList','@id':u+'#breadcrumb',itemListElement:li}]});
+    d.head.appendChild(j);
+  }
 });
 var U=w.USHELL={v:'1.0', z:1, zt:1, eco:false, auto:true, gfx:'auto', dirty:null, onq:null}, root=d.documentElement;
 var ZMIN=.45, ZMAX=2.5;
@@ -45,6 +61,25 @@ if(U.gfx==='eco'&&!U.film) U.eco=true;
   var P=w[n]&&w[n].prototype; if(!P||!P.drawArrays) return; var f=P.drawArrays;
   P.drawArrays=function(m,a,c){ return f.call(this,m,a,U.eco&&m===0&&c>600?c>>1:c); };
 });
+
+/* ⑥ 키보드 */
+if(!U.film){
+  d.addEventListener('keydown',function(e){
+    if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||root.classList.contains('usn-lock')) return;
+    if(e.key==='Escape'){
+      if(d.querySelector('.uwb-pop:not([hidden]),dialog[open],.usn-menu,.usn-set,#langPop:not([hidden]),#themePop:not([hidden])')) return;
+      Array.prototype.forEach.call(d.querySelectorAll('.usn-morph'),function(b){ var g=b.usnGear; if(g&&g.state()==='open') g.fold(); });
+    } else if((e.key===' '||e.key==='Spacebar')&&!e.repeat){
+      var a=d.activeElement, p=d.getElementById('gvPlay');
+      if(!p||p.disabled||!p.getClientRects().length||(a&&a!==d.body&&a.matches('a[href],button,input,textarea,select,summary,usn-select,[role],[tabindex],[contenteditable]'))) return;
+      e.preventDefault(); p.click();
+    }
+  });
+  d.addEventListener('DOMContentLoaded',function(){ if(!d.getElementById('gvPlay')&&!/-map(\.html)?$/.test(location.pathname)) return; var t=d.createElement('style'); t.id='usnHeadFocus'; t.textContent='html:not(#_#_) :is(#gvTutSkip,#gvTutNext):focus-visible{outline:2px solid #fbf7ee!important;outline-offset:2px!important}'; d.head.appendChild(t); });
+}
+
+/* ⑦ 바깥 링크 */
+['click','auxclick'].forEach(function(t){ d.addEventListener(t,function(e){ var a=e.target&&e.target.closest&&e.target.closest('a[target="_blank"]'); if(a) a.relList.add('noopener','noreferrer'); },true); });
 
 /* ④ 선택 상자 */
 var menu=null;

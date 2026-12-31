@@ -31,7 +31,7 @@ function fill(fig,id,l,L){
  if(photo){
   cap.appendChild(D.createTextNode(T.photoBy[L]+': '+c.author+' · '));
   var a=el('a',null,c.license);a.href=http(c.licenseUrl)?c.licenseUrl:c.source;var b=el('a',null,'Wikimedia Commons');b.href=c.source;
-  [a,b].forEach(function(x){x.target='_blank';x.rel='noopener'});cap.appendChild(a);cap.appendChild(D.createTextNode(' · '));cap.appendChild(b);
+  [a,b].forEach(function(x){x.target='_blank';x.rel='noopener noreferrer'});cap.appendChild(a);cap.appendChild(D.createTextNode(' · '));cap.appendChild(b);
  }else cap.textContent=T.own[L];
  fig.appendChild(cap)}
 addEventListener('uwb:draw',function(e){

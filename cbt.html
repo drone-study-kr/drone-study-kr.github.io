@@ -2,11 +2,16 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<script src="assets/shell/usn-head.js?v=1.2"></script>
+<script src="assets/shell/usn-head.js?v=1.6"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우산노트">
 <title>우산노트 — 드론 지도조종자 CBT 모의고사 200제</title>
 <meta name="description" content="우산노트 — 드론 지도조종자 CBT 모의고사 200제. 40문항 × 5회분 실전 모의고사 · 50분 타이머 · 문제별 통계 · 오답노트 · 1~8장 핵심 요약 내장.">
 <link rel="canonical" href="https://usannote.com/cbt.html">
+<!-- USN-SCHEMA:START --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","EducationalOrganization"],"@id":"https://usannote.com/#organization","name":"우산노트","alternateName":"Usan Note","url":"https://usannote.com/","logo":{"@type":"ImageObject","url":"https://usannote.com/icons/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@usannote","https://www.instagram.com/usannote/","https://www.threads.net/@usannote","https://x.com/usannote"]},{"@type":"WebSite","@id":"https://usannote.com/#website","url":"https://usannote.com/","name":"우산노트","alternateName":"Usan Note","inLanguage":["ko","en","ja","zh-Hant","zh-Hans"],"publisher":{"@id":"https://usannote.com/#organization"}},{"@type":"WebPage","@id":"https://usannote.com/cbt.html#webpage","url":"https://usannote.com/cbt.html","name":"우산노트 — 드론 지도조종자 CBT 모의고사 200제","description":"우산노트 — 드론 지도조종자 CBT 모의고사 200제. 40문항 × 5회분 실전 모의고사 · 50분 타이머 · 문제별 통계 · 오답노트 · 1~8장 핵심 요약 내장.","inLanguage":"ko","isPartOf":{"@id":"https://usannote.com/#website"},"publisher":{"@id":"https://usannote.com/#organization"},"datePublished":"2026-12-26T13:41:16+09:00","dateModified":"2027-01-01T01:16:01+09:00","primaryImageOfPage":{"@type":"ImageObject","url":"https://usannote.com/assets/og/cbt.jpg"},"breadcrumb":{"@id":"https://usannote.com/cbt.html#breadcrumb"},"mainEntity":{"@id":"https://usannote.com/cbt.html#learning"}},{"@type":"LearningResource","@id":"https://usannote.com/cbt.html#learning","url":"https://usannote.com/cbt.html","name":"드론 CBT 모의고사","description":"우산노트 — 드론 지도조종자 CBT 모의고사 200제. 40문항 × 5회분 실전 모의고사 · 50분 타이머 · 문제별 통계 · 오답노트 · 1~8장 핵심 요약 내장.","image":"https://usannote.com/assets/og/cbt.jpg","learningResourceType":"모의고사","inLanguage":"ko","isAccessibleForFree":true,"provider":{"@id":"https://usannote.com/#organization"},"mainEntityOfPage":{"@id":"https://usannote.com/cbt.html#webpage"}},{"@type":"BreadcrumbList","@id":"https://usannote.com/cbt.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"우산노트","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"드론 CBT 모의고사","item":"https://usannote.com/cbt.html"}]}]}</script><!-- USN-SCHEMA:END -->
 <meta property="og:image" content="https://usannote.com/assets/og/cbt.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -57,6 +62,8 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  :is(a,button,input,summary,[tabindex]):focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+  body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}  /* 가로 화면의 노치 */
   html{-webkit-text-size-adjust:100%; -webkit-print-color-adjust:exact; print-color-adjust:exact}
   body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
        background:var(--bg);color:var(--text);line-height:1.5;font-size:16px;min-height:100vh}
@@ -515,6 +522,8 @@
     .rpt-choice.correct,.rpt-choice.wrong,mark.hl-y,mark.hl-c,.rpt-idx{-webkit-print-color-adjust:exact;print-color-adjust:exact}
     @page{size:A4;margin:13mm 11mm}
   }
+/* 동작 줄이기 */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body data-view="home">
@@ -523,11 +532,11 @@
     <section class="view" id="view-home" aria-label="홈"></section>
     <section class="view" id="view-progress" aria-label="진도·목표 플래너"></section>
     <section class="view" id="view-summary" aria-label="1~8장 핵심 요약">
-      <div class="viewhead sticky"><button class="iconbtn" data-act="goHome" aria-label="홈으로">←</button><div class="vhtitle">📘 1~8장 핵심 요약</div><a class="chip chip-link" href="https://usannote.com/" target="_blank" rel="noopener">← 우산노트 허브</a></div>
+      <div class="viewhead sticky"><button class="iconbtn" data-act="goHome" aria-label="홈으로">←</button><div class="vhtitle">📘 1~8장 핵심 요약</div><a class="chip chip-link" href="https://usannote.com/" target="_blank" rel="noopener noreferrer">← 우산노트 허브</a></div>
       <div class="sumtop">
         <div class="sumtop-row">
           <button class="btn primary" data-act="downloadSummary" id="btnSummaryDownload">⬇ 요약본 HTML 저장</button>
-          <a class="btn ghost" href="https://usannote.com/" target="_blank" rel="noopener">📄 PDF · 강의 받기</a>
+          <a class="btn ghost" href="https://usannote.com/" target="_blank" rel="noopener noreferrer">📄 PDF · 강의 받기</a>
         </div>
         <p class="sumnote">시험 직전 3분 퀵카드 → 1~8장 → 헷갈리는 18쌍 → 숫자만 암기표 순서로 훑어보세요. 저장한 HTML에는 인쇄 버튼이 들어 있어 바로 인쇄·PDF 저장할 수 있어요.</p>
       </div>
@@ -1278,7 +1287,7 @@ function setCardHTML(k){
     barW = 0; barCls = '';
     progText = '40문항 · 50분 · 70점 합격' + (s.best != null ? ' · 최고 ' + fmtScore(s.best) + '점' : '');
   }
-  return '<button class="setcard" data-act="openSet" data-set="' + k + '" aria-label="' + k + '회차 응시하기">' +
+  return '<button class="setcard" data-act="openSet" data-set="' + k + '" title="' + k + '회차 응시하기">' +
     '<div class="setcard-top">' +
       '<div class="setbadge">' + k + '</div>' +
       '<div class="setinfo"><div class="settitle">' + esc(meta.title) + '</div><div class="setdesc">' + esc(meta.desc) + '</div></div>' +
@@ -1292,7 +1301,7 @@ function renderHome(){
   var goal = todayGoal();
   var html =
   '<div class="viewhead homehead">' +
-    '<div><a class="hublink" href="' + HUB_URL + '" target="_blank" rel="noopener">← 우산노트 허브</a>' +
+    '<div><a class="hublink" href="' + HUB_URL + '" target="_blank" rel="noopener noreferrer">← 우산노트 허브</a>' +
     '<div class="brandkick">우산노트 · ' + esc(META.examName) + '</div><h1 class="brandtitle">드론 지도조종자 CBT 모의고사</h1></div>' +
     '<span class="chip chip-count">200제 · 5회분</span>' +
   '</div>' +
@@ -1304,7 +1313,7 @@ function renderHome(){
       '<div class="dday-col"><div class="dday"><b>' + dd.label + '</b><span>' + dd.sub + '</span></div>' +
       '<button class="ddayset" data-act="openSettings" aria-label="시험일·목표 점수 설정">⚙ 설정</button></div>' +
     '</div>' +
-    '<button class="hero-goal' + (goal.cat === 'final' ? ' final' : '') + '" data-act="nav" data-nav="progress" aria-label="오늘의 권장 진도 — 진도 플래너 열기"><b>' + dd.label + '</b><span>' + esc(goal.text) + '</span><i>›</i></button>' +
+    '<button class="hero-goal' + (goal.cat === 'final' ? ' final' : '') + '" data-act="nav" data-nav="progress" title="진도 플래너 열기"><b>' + dd.label + '</b><span>' + esc(goal.text) + '</span><i>›</i></button>' +
     '<div class="hero-chips"><span class="hchip">1~2회차 핵심 1회전</span><span class="hchip">3~4회차 함정 변형</span><span class="hchip">5회차 실전 파이널</span></div>' +
   '</section>' +
   '<section class="tiles" aria-label="학습 현황">' +
@@ -2084,7 +2093,7 @@ function sumJump(targetId, chipEl){
   for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i] === chipEl);
   if (chipEl && chipEl.scrollIntoView) chipEl.scrollIntoView({inline:'center', block:'nearest'});
   requestAnimationFrame(function(){
-    sec.scrollIntoView({behavior:'smooth', block:'start'});
+    sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth', block:'start'});
   });
 }
 function sumToggleAll(btn){
