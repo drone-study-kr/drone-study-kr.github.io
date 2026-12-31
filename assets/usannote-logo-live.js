@@ -1,4 +1,4 @@
-/* 우산노트 라이브 아이콘 v1.5 (2026-12-31)
+/* 우산노트 라이브 아이콘 v1.6 (2026-12-31)
    비의 모양은 기존 헤더 마크 그대로(차분한 파란 0·1 아홉 줄)이고, 지붕에 닿은 숫자가 금빛으로 튕기거나 곡면을 타고 흘러내린다.
    6초마다 이음매 없이 반복.
 
@@ -198,7 +198,7 @@
 
   /* ───── 카테고리 색 ───── 값은 assets/theme-map.json 한 곳에서만 온다 */
   var MAP_URL = null, FADE = .3, map = null, asked = false, want = null, theme = null;   /* theme = { key, bg, dome, on } */
-  try { MAP_URL = new URL('theme-map.json?v=2', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=2'; }
+  try { MAP_URL = new URL('theme-map.json?v=3', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=3'; }
   function lift(it) { var z = Math.min(1, Math.max(0, (now() - it.l0) / FADE)); return it.lf + (it.lt - it.lf) * z * z * (3 - 2 * z); }
   function findKey(k) {
     k = String(k || ''); var c = map.categories, n; if (c.hasOwnProperty(k)) return k;
@@ -269,7 +269,7 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '1.5', LOOP: LOOP, STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge,
+    version: '1.6', LOOP: LOOP, STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge,
     draw: function (g, px, t, view, frame) { C.draw(g, px, t, view || [0, 0, 64], frame !== false); },
     build: C.build,
     freeze: function (t) { frozen = t; sync(); }, resume: function () { frozen = null; sync(); },
