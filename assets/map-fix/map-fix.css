@@ -67,13 +67,10 @@ html:not(.ux-fs) body #gvFooter{ -webkit-backdrop-filter:none !important; backdr
    아래쪽 버튼·범례·출처 표시는 자막 높이(--fscap = 자막 높이 + 24, map-ux.js 가 잰다)만큼 위로 비켜 앉는다 */
 html.mv2.gv2:not(.ux-fs) body #mapbox #gvCap.gv-cap{ bottom:10px !important; justify-content:flex-end; }
 html.ux-fs.gv2 body #mapbox #gvCap.gv-cap{ bottom:calc(10px + env(safe-area-inset-bottom, 0px)) !important; justify-content:flex-end; }
-html.mv2.gv2:not(.ux-fs):not(.cap-off) body #mapbox :is(#mapCtrl,#mvAuto){ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 16px)); }
-/* 가로 감상: 지도가 낮으니 올리지 않고, 자막이 양쪽 버튼 사이에 앉는다 */
-html.mv2.gv2.mv-land.mv-watch:not(.ux-fs) body #mapbox :is(#mapCtrl,#mvAuto){ translate:none !important; }
-html.mv2.gv2.mv-land.mv-watch:not(.ux-fs) body #mapbox #gvCap.gv-cap{ left:146px !important; right:146px !important; }
+/* 지도 아래쪽 버튼은 우측 상단 상자로 옮겼다(usannote-hud.js) → 자막이 폭을 다 쓴다 */
+html.mv2.gv2.mv-land.mv-watch:not(.ux-fs) body #mapbox #gvCap.gv-cap{ left:16px !important; right:16px !important; }
 /* 넓은 화면: 왼쪽 범례·버튼은 위로, 오른쪽 출처·자동 카메라는 그대로 두고 자막 폭을 그 사이로 맞춘다 */
 html.mv2.gv2.mv-wide:not(.ux-fs) body #mapbox #gvCap.gv-cap{ left:0; right:0; width:min(760px, calc(100% - 420px)); margin:0 auto; }
-html.mv2.gv2.mv-wide:not(.ux-fs) body #mapbox #mvAuto{ translate:none !important; }
 html.mv2.gv2.mv-wide:not(.ux-fs):not(.cap-off) body #legend.legend{ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 16px)); }
 
 /* ⑪ 지도 위 덮개 5초 자동 숨김 (2026-12-31). 상태 클래스는 map-fix.js ⑨ 가 붙인다

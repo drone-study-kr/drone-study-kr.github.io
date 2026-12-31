@@ -3707,13 +3707,10 @@ html:not(.ux-fs) body #gvFooter{ -webkit-backdrop-filter:none !important; backdr
    아래쪽 버튼·범례·출처 표시는 자막 높이(--fscap = 자막 높이 + 24, map-ux.js 가 잰다)만큼 위로 비켜 앉는다 */
 html.mv2.gv2:not(.ux-fs) body #mapbox #gvCap.gv-cap{ bottom:10px !important; justify-content:flex-end; }
 html.ux-fs.gv2 body #mapbox #gvCap.gv-cap{ bottom:calc(10px + env(safe-area-inset-bottom, 0px)) !important; justify-content:flex-end; }
-html.mv2.gv2:not(.ux-fs):not(.cap-off) body #mapbox :is(#mapCtrl,#mvAuto){ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 16px)); }
-/* 가로 감상: 지도가 낮으니 올리지 않고, 자막이 양쪽 버튼 사이에 앉는다 */
-html.mv2.gv2.mv-land.mv-watch:not(.ux-fs) body #mapbox :is(#mapCtrl,#mvAuto){ translate:none !important; }
-html.mv2.gv2.mv-land.mv-watch:not(.ux-fs) body #mapbox #gvCap.gv-cap{ left:146px !important; right:146px !important; }
+/* 지도 아래쪽 버튼은 우측 상단 상자로 옮겼다(usannote-hud.js) → 자막이 폭을 다 쓴다 */
+html.mv2.gv2.mv-land.mv-watch:not(.ux-fs) body #mapbox #gvCap.gv-cap{ left:16px !important; right:16px !important; }
 /* 넓은 화면: 왼쪽 범례·버튼은 위로, 오른쪽 출처·자동 카메라는 그대로 두고 자막 폭을 그 사이로 맞춘다 */
 html.mv2.gv2.mv-wide:not(.ux-fs) body #mapbox #gvCap.gv-cap{ left:0; right:0; width:min(760px, calc(100% - 420px)); margin:0 auto; }
-html.mv2.gv2.mv-wide:not(.ux-fs) body #mapbox #mvAuto{ translate:none !important; }
 html.mv2.gv2.mv-wide:not(.ux-fs):not(.cap-off) body #legend.legend{ translate:0 calc(-1 * max(0px, var(--fscap,0px) - 16px)); }
 
 /* ⑪ 지도 위 덮개 5초 자동 숨김 (2026-12-31). 상태 클래스는 map-fix.js ⑨ 가 붙인다
@@ -4106,17 +4103,17 @@ window.MV2_FIG=function(id,lang,part){
 
 /* ───────── 첫 방문 안내 (박물관 화면용 문구·대상) ───────── */
 var TUT=[
- ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 항해를 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설과 초상을 함께 봅니다.','휴대폰 모양 두 개는 세로·가로 전체화면, 삼각형은 범례를 켜고 끕니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
- ['Drag to turn the globe and pinch to zoom.','Watch follows the voyage for you, Explore lets you pick places, and Study adds text and portraits.','The two phone icons open portrait and landscape full screen. The triangle shows or hides the legend.','Sound starts off. Tap the speaker to turn it on.'],
- ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は航海を自動で追い、探検は地点を選び、学習は解説と肖像を一緒に見ます。','2つのスマホの形は縦・横の全画面、三角形は凡例の表示切替です。','音声は最初オフです。スピーカーを押すとオンになります。'],
- ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨航程，探索可自選地點，學習則搭配解說與肖像。','兩個手機圖示是直向與橫向全螢幕，三角形可開關圖例。','聲音預設關閉，點一下喇叭即可開啟。'],
- ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随航程，探索可自选地点，学习则搭配解说与肖像。','两个手机图标是竖屏与横屏全屏，三角形可开关图例。','声音默认关闭，点一下喇叭即可开启。']];
+ ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 항해를 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설과 초상을 함께 봅니다.','오른쪽 위 네모 상자에서 화면 회전, 전체화면, 자동 카메라, 연표 접기를 고릅니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
+ ['Drag to turn the globe and pinch to zoom.','Watch follows the voyage for you, Explore lets you pick places, and Study adds text and portraits.','The box at the top right rotates the screen, opens full screen, turns the auto camera on or off, and folds the timeline.','Sound starts off. Tap the speaker to turn it on.'],
+ ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は航海を自動で追い、探検は地点を選び、学習は解説と肖像を一緒に見ます。','右上の四角い枠で、画面の回転、全画面、自動カメラ、年表の開閉を選べます。','音声は最初オフです。スピーカーを押すとオンになります。'],
+ ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨航程，探索可自選地點，學習則搭配解說與肖像。','右上角的方框可旋轉畫面、開啟全螢幕、切換自動鏡頭、收合年表。','聲音預設關閉，點一下喇叭即可開啟。'],
+ ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随航程，探索可自选地点，学习则搭配解说与肖像。','右上角的方框可旋转画面、打开全屏、切换自动镜头、收起年表。','声音默认关闭，点一下喇叭即可开启。']];
 window.MV2={
   on:function(){ return root.classList.contains('mv2'); },
   /* [2026-12-30] 헤더 모드 스위처가 부르는 공개 전환 함수 (학습=클래식 재적재) */
   mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(SC){ put(K.mode,k); (window.USAN_RELOAD||function(){ location.reload(); })(k); return k; } if(k==='study'){ put(K.mode,'study'); (window.USAN_RELOAD||function(){ location.reload(); })('study'); return 'study'; } setMode(k); return mode; },
   current:function(){ return mode; },
-  tut:{targets:[['#mapbox'],['#mvTabs'],['#mapCtrl'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
+  tut:{targets:[['#mapbox'],['#mvTabs'],['#usnQuad'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
 };
 if(!ON||PV60){ if(!PV60) whenReady(addClassicSwitch); return; }
 if(SC){ whenReady(initStudyClassic); return; }
@@ -4305,7 +4302,7 @@ function pads(){
   var m=mb.getBoundingClientRect(), sy=isFs()?0:(window.pageYOffset||0), t=0, b=0;
   function rc(s,fix){ var e=$(s); if(!e) return null; var c=getComputedStyle(e); if(c.display==='none'||c.visibility==='hidden') return null; var r=e.getBoundingClientRect(); if(r.height<3||r.right<m.left||r.left>m.right) return null; var y=fix?sy:0; return {t:r.top-m.top-y,b:r.bottom-m.top-y}; }
   [['.top',1],['#mvTabs',0],['#goldChip',0]].forEach(function(s){ var r=rc(s[0],s[1]); if(r&&r.t<m.height*.3) t=Math.max(t,r.b); });
-  var bots=mode==='study'?['#mapCtrl']:['#mapCtrl','#gvCap','#mvAuto']; if(isFs()) bots=mode==='study'?[]:['#gvCap'];   /* 전체화면: 자막만 아래에 고정되고 조작 막대는 잠깐 떴다 사라지므로 구도에 넣지 않는다 */
+  var bots=mode==='study'?[]:['#gvCap']; if(isFs()) bots=mode==='study'?[]:['#gvCap'];   /* 전체화면: 자막만 아래에 고정되고 조작 막대는 잠깐 떴다 사라지므로 구도에 넣지 않는다 */
   if(isFs()) t=0;
   bots.forEach(function(s){ var r=rc(s); if(r&&r.t>m.height*.45&&r.t<m.height) b=Math.max(b,m.height-r.t); });
   g.pad({t:Math.round(Math.max(0,t)),r:0,b:Math.round(b),l:0}); g.relayout();
@@ -7129,7 +7126,14 @@ ready(function(){
         maxL = Math.min(maxL, Math.max(8, gs.left - 8 - w));
       }
     }
+    var q = quadRect();
+    if (q && top < q.bottom + 8 && top + h > q.top - 8) maxL = Math.min(maxL, Math.max(8, q.left - 8 - w));
     return maxL;
+  }
+  /* 우측 상단 2×2 상자(assets/usannote-hud.js). 떠 있는 알약·연표·단어집·설명 열이 이 자리를 비켜 앉는다 */
+  function quadRect(){
+    var q = document.getElementById('usnQuad'); if (!q) return null;
+    var r = stageRect(q); return r && r.height > 4 ? r : null;
   }
   function isFlow(){
     if (isFs()) return false;
@@ -7154,6 +7158,7 @@ ready(function(){
       /* 회전(가로) 중: 알약이 연표 1줄 바와 겹치지 않게 안전 여백 (#40899) */
       if (tr.height > 4 && tr.top < top + 70 && tr.left < 18 + Math.min(430, vw - 36)) top = Math.max(top, tr.bottom + 10);
       if (vw < 560 && tr.height > 4) top = Math.max(top, tr.bottom + 10);
+      var qd = quadRect(); if (qd && !isLLand() && 18 + Math.min(430, vw - 36) > qd.left - 8) top = Math.max(top, qd.bottom + 8);
       /* [2026-12-29b] 가로 전체화면: 1줄 칩 스트립(폭 340)으로 컴팩트하게 — 지구본 가림 최소 */
       if (isLLand()) return { left: 18, top: Math.max(72, Math.min(top, 80)), width: Math.min(340, Math.max(220, vw - 40)) };
       return { left: 18, top: Math.max(70, top), width: Math.min(430, vw - 36) };
@@ -7174,14 +7179,14 @@ ready(function(){
     var vw = VW(), vh = VH(), dh = dockH();
     if (isFs()){
       var side = goldSide.offsetWidth || 96;
-      if (isLLand()) return { left: Math.max(18, vw - w - 12), top: 70 };
+      if (isLLand()) return { left: Math.max(18, vw - w - 106), top: 70 };
       if (vw > vh) return { left: Math.max(18, vw - side - 30 - w), top: 74 };
       var lh = (legendOn && legendEl ? stageRect(legendEl).height + 8 : 0);
       return { left: 18, top: Math.max(80, vh - dh - 14 - lh - h) };
     }
     if (vw >= 960) return { left: vw - 24 - w, top: Math.max(70, vh - dh - 16 - h) };
     var hb = stageRect($('.top')).bottom;
-    if (vw > vh) return { left: Math.max(8, vw - 8 - w), top: hb + 6 };
+    if (vw > vh) return { left: Math.max(8, vw - 106 - w), top: hb + 6 };
     var mb = stageRect(mapbox);
     return { left: Math.max(8, vw - 8 - w), top: Math.max(60, mb.bottom + 8) };
   }
@@ -7262,6 +7267,8 @@ ready(function(){
       if (prR.height > 4 && srR && srR.width > 4 && prR.right > srR.left + 2 && prR.left < srR.right && prR.top < brR.top + 140){
         reservePx = Math.max(0, Math.ceil(prR.bottom + 10 - brR.top));
       }
+      var qR = quadRect();
+      if (qR && srR && srR.width > 4 && qR.right > srR.left + 2 && qR.left < srR.right) reservePx = Math.max(reservePx, Math.ceil(qR.bottom + 8 - brR.top));
     }
     root.style.setProperty('--tg-reserve', reservePx + 'px');
     /* 2) 연표 — 세로 일반 모드(flow): 문서 흐름 배치 또는 떼어낸 플로팅 카드(#41341) */
@@ -9829,8 +9836,7 @@ ready(function(){
       }
     } catch (e) {}
     try {
-      if (!isFs() && document.getElementById('mapCtrl')) l = Math.max(l, root.classList.contains('mv2') ? 130 : 186);   /* [2026-12-29 #59518] 캡슐 [세로폰|가로폰|▲] 폭(10+38*3+2+6) · [steer 36613] 클래식은 좌하단 /// 핸들(48px) 오른쪽으로 캡슐이 비켜(62+116+8) */
-      else if (isFs() && document.getElementById('mapCtrl')) l = Math.max(l, 92);
+      if (!isFs() && !root.classList.contains('mv2')) l = Math.max(l, 62);   /* 클래식: 좌하단 /// 핸들(48px) 옆 */
     } catch (e) {}
     var h = Math.round(gvCapEl.offsetHeight || 0);
     var sig = l + ',' + r + ',' + b + ',' + h;
@@ -12733,7 +12739,7 @@ function mvObstacles(){
   }
   if(root.classList.contains('ux-land')){ state.obstacles=[{x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70}]; return; }
   if(TL) add('#sgStage.on-map',4);
-  add('.top',2,true); add('#mvTabs',5); add('#mapCtrl',5); add('#mvAuto',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
+  add('.top',2,true); add('#mvTabs',5); add('#usnQuad',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
   add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3);
   if(fs) add('#gvFooter',4);
   state.obstacles=arr;
@@ -14843,11 +14849,11 @@ MOD.push({ id:'generic-text', when:function(EP,has){ return !(EP.ui&&EP.ui.voyag
   var doc=document, root=doc.documentElement, LI=['ko','en','ja','zh-TW','zh-CN'];
   function li(){ return Math.max(0,LI.indexOf(root.getAttribute('lang')||'ko')); }
   var STEP=[
-    ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 장면을 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설 카드를 함께 봅니다.','휴대폰 모양 두 개는 세로·가로 전체화면, 삼각형은 범례를 켜고 끕니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
-    ['Drag to turn the globe and pinch to zoom.','Watch follows the scene for you, Explore lets you pick places, and Study adds the reading cards.','The two phone icons open portrait and landscape full screen. The triangle shows or hides the legend.','Sound starts off. Tap the speaker to turn it on.'],
-    ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は場面を自動で追い、探検は地点を選び、学習は解説カードを一緒に見ます。','2つのスマホの形は縦・横の全画面、三角形は凡例の表示切替です。','音声は最初オフです。スピーカーを押すとオンになります。'],
-    ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨場景，探索可自選地點，學習則搭配解說卡片。','兩個手機圖示是直向與橫向全螢幕，三角形可開關圖例。','聲音預設關閉，點一下喇叭即可開啟。'],
-    ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随场景，探索可自选地点，学习则搭配解说卡片。','两个手机图标是竖屏与横屏全屏，三角形可开关图例。','声音默认关闭，点一下喇叭即可开启。']];
+    ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 장면을 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설 카드를 함께 봅니다.','오른쪽 위 네모 상자에서 화면 회전, 전체화면, 자동 카메라, 연표 접기를 고릅니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
+    ['Drag to turn the globe and pinch to zoom.','Watch follows the scene for you, Explore lets you pick places, and Study adds the reading cards.','The box at the top right rotates the screen, opens full screen, turns the auto camera on or off, and folds the timeline.','Sound starts off. Tap the speaker to turn it on.'],
+    ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は場面を自動で追い、探検は地点を選び、学習は解説カードを一緒に見ます。','右上の四角い枠で、画面の回転、全画面、自動カメラ、年表の開閉を選べます。','音声は最初オフです。スピーカーを押すとオンになります。'],
+    ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨場景，探索可自選地點，學習則搭配解說卡片。','右上角的方框可旋轉畫面、開啟全螢幕、切換自動鏡頭、收合年表。','聲音預設關閉，點一下喇叭即可開啟。'],
+    ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随场景，探索可自选地点，学习则搭配解说卡片。','右上角的方框可旋转画面、打开全屏、切换自动镜头、收起年表。','声音默认关闭，点一下喇叭即可开启。']];
   if (window.MV2 && MV2.tut) MV2.tut.steps=function(){ return STEP[li()]; };
   var AR=['장면의 지점','Places in this scene','この場面の地点','本場景地點','本场景地点'], RE=/^(.*?\S)\s+((?:BC|AD|紀元[前後]|西元前?|公元前?)\s?\d[\d.~\-–—\/·]*年?|\d[\d.~\-–—\/·]*年)$/;
   function fix(){ var ol=doc.querySelector('#mvStops ol'); if(!ol) return; if(ol.getAttribute('aria-label')!==AR[li()]) ol.setAttribute('aria-label',AR[li()]);

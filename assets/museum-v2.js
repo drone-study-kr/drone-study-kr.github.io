@@ -69,17 +69,17 @@ window.MV2_FIG=function(id,lang,part){
 
 /* ───────── 첫 방문 안내 (박물관 화면용 문구·대상) ───────── */
 var TUT=[
- ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 항해를 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설과 초상을 함께 봅니다.','휴대폰 모양 두 개는 세로·가로 전체화면, 삼각형은 범례를 켜고 끕니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
- ['Drag to turn the globe and pinch to zoom.','Watch follows the voyage for you, Explore lets you pick places, and Study adds text and portraits.','The two phone icons open portrait and landscape full screen. The triangle shows or hides the legend.','Sound starts off. Tap the speaker to turn it on.'],
- ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は航海を自動で追い、探検は地点を選び、学習は解説と肖像を一緒に見ます。','2つのスマホの形は縦・横の全画面、三角形は凡例の表示切替です。','音声は最初オフです。スピーカーを押すとオンになります。'],
- ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨航程，探索可自選地點，學習則搭配解說與肖像。','兩個手機圖示是直向與橫向全螢幕，三角形可開關圖例。','聲音預設關閉，點一下喇叭即可開啟。'],
- ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随航程，探索可自选地点，学习则搭配解说与肖像。','两个手机图标是竖屏与横屏全屏，三角形可开关图例。','声音默认关闭，点一下喇叭即可开启。']];
+ ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 항해를 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설과 초상을 함께 봅니다.','오른쪽 위 네모 상자에서 화면 회전, 전체화면, 자동 카메라, 연표 접기를 고릅니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
+ ['Drag to turn the globe and pinch to zoom.','Watch follows the voyage for you, Explore lets you pick places, and Study adds text and portraits.','The box at the top right rotates the screen, opens full screen, turns the auto camera on or off, and folds the timeline.','Sound starts off. Tap the speaker to turn it on.'],
+ ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は航海を自動で追い、探検は地点を選び、学習は解説と肖像を一緒に見ます。','右上の四角い枠で、画面の回転、全画面、自動カメラ、年表の開閉を選べます。','音声は最初オフです。スピーカーを押すとオンになります。'],
+ ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨航程，探索可自選地點，學習則搭配解說與肖像。','右上角的方框可旋轉畫面、開啟全螢幕、切換自動鏡頭、收合年表。','聲音預設關閉，點一下喇叭即可開啟。'],
+ ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随航程，探索可自选地点，学习则搭配解说与肖像。','右上角的方框可旋转画面、打开全屏、切换自动镜头、收起年表。','声音默认关闭，点一下喇叭即可开启。']];
 window.MV2={
   on:function(){ return root.classList.contains('mv2'); },
   /* [2026-12-30] 헤더 모드 스위처가 부르는 공개 전환 함수 (학습=클래식 재적재) */
   mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(SC){ put(K.mode,k); (window.USAN_RELOAD||function(){ location.reload(); })(k); return k; } if(k==='study'){ put(K.mode,'study'); (window.USAN_RELOAD||function(){ location.reload(); })('study'); return 'study'; } setMode(k); return mode; },
   current:function(){ return mode; },
-  tut:{targets:[['#mapbox'],['#mvTabs'],['#mapCtrl'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
+  tut:{targets:[['#mapbox'],['#mvTabs'],['#usnQuad'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
 };
 if(!ON||PV60){ if(!PV60) whenReady(addClassicSwitch); return; }
 if(SC){ whenReady(initStudyClassic); return; }
@@ -268,7 +268,7 @@ function pads(){
   var m=mb.getBoundingClientRect(), sy=isFs()?0:(window.pageYOffset||0), t=0, b=0;
   function rc(s,fix){ var e=$(s); if(!e) return null; var c=getComputedStyle(e); if(c.display==='none'||c.visibility==='hidden') return null; var r=e.getBoundingClientRect(); if(r.height<3||r.right<m.left||r.left>m.right) return null; var y=fix?sy:0; return {t:r.top-m.top-y,b:r.bottom-m.top-y}; }
   [['.top',1],['#mvTabs',0],['#goldChip',0]].forEach(function(s){ var r=rc(s[0],s[1]); if(r&&r.t<m.height*.3) t=Math.max(t,r.b); });
-  var bots=mode==='study'?['#mapCtrl']:['#mapCtrl','#gvCap','#mvAuto']; if(isFs()) bots=mode==='study'?[]:['#gvCap'];   /* 전체화면: 자막만 아래에 고정되고 조작 막대는 잠깐 떴다 사라지므로 구도에 넣지 않는다 */
+  var bots=mode==='study'?[]:['#gvCap']; if(isFs()) bots=mode==='study'?[]:['#gvCap'];   /* 전체화면: 자막만 아래에 고정되고 조작 막대는 잠깐 떴다 사라지므로 구도에 넣지 않는다 */
   if(isFs()) t=0;
   bots.forEach(function(s){ var r=rc(s); if(r&&r.t>m.height*.45&&r.t<m.height) b=Math.max(b,m.height-r.t); });
   g.pad({t:Math.round(Math.max(0,t)),r:0,b:Math.round(b),l:0}); g.relayout();

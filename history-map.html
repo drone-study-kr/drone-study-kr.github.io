@@ -31,7 +31,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
 <meta charset="utf-8"><script src="assets/usannote-audio-guard.js?v=1.0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script defer src="assets/usannote-hud.js?v=1.2.2"></script>
+<script defer src="assets/usannote-hud.js?v=2.0"></script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1420">
 <meta name="description" content="한국사 영토·전투 3D 지구본 — 고조선부터 현대까지 5챕터 25장면, 음성 도슨트">
@@ -536,7 +536,7 @@ svg .part-glow .dot{stroke:var(--gold);stroke-width:3}
 </style>
 <link rel="stylesheet" href="assets/map-ux.css?v=1230a">
 <link rel="stylesheet" href="assets/museum-v2.css?v=2.2">
-<script src="assets/museum-v2.js?v=2.4"></script>
+<script src="assets/museum-v2.js?v=2.5"></script>
 <style id="rome-gold-css">
 /* ═══════════════════════════════════════════════════════════════════
    🏛️ 로마 제국 — 황금 틀(Gold Standard) UX · roman-empire-map.html 전용
@@ -2716,7 +2716,7 @@ html.ux-fs.gv2.mv2.mv-watch.ux-idle:not(.ux-keep) body #legend{ opacity:0 !impor
   html:not(.ux-fs) > body:not(.fs-open):has(> section.usnpp) > .app{ height:calc(100dvh - var(--dockh,64px)); }
 }
 </style>
-<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=8">
+<link rel="stylesheet" href="assets/map-fix/map-fix.css?v=9">
 <style id="hist-one-body-css">
 /* ═══ 2026-12-30 · 한국사 한 몸 3D 승격 ═══ */
 /* 무대: 지도·캔버스는 자르고, 굴림 막대는 보이지 않게. 캔버스는 따로 합성 */
@@ -4427,7 +4427,14 @@ ready(function(){
         maxL = Math.min(maxL, Math.max(8, gs.left - 8 - w));
       }
     }
+    var q = quadRect();
+    if (q && top < q.bottom + 8 && top + h > q.top - 8) maxL = Math.min(maxL, Math.max(8, q.left - 8 - w));
     return maxL;
+  }
+  /* 우측 상단 2×2 상자(assets/usannote-hud.js). 떠 있는 알약·연표·단어집·설명 열이 이 자리를 비켜 앉는다 */
+  function quadRect(){
+    var q = document.getElementById('usnQuad'); if (!q) return null;
+    var r = stageRect(q); return r && r.height > 4 ? r : null;
   }
   function isFlow(){
     if (isFs()) return false;
@@ -4452,6 +4459,7 @@ ready(function(){
       /* 회전(가로) 중: 알약이 연표 1줄 바와 겹치지 않게 안전 여백 (#40899) */
       if (tr.height > 4 && tr.top < top + 70 && tr.left < 18 + Math.min(430, vw - 36)) top = Math.max(top, tr.bottom + 10);
       if (vw < 560 && tr.height > 4) top = Math.max(top, tr.bottom + 10);
+      var qd = quadRect(); if (qd && !isLLand() && 18 + Math.min(430, vw - 36) > qd.left - 8) top = Math.max(top, qd.bottom + 8);
       /* [2026-12-29b] 가로 전체화면: 1줄 칩 스트립(폭 340)으로 컴팩트하게 — 지구본 가림 최소 */
       if (isLLand()) return { left: 18, top: Math.max(72, Math.min(top, 80)), width: Math.min(340, Math.max(220, vw - 40)) };
       return { left: 18, top: Math.max(70, top), width: Math.min(430, vw - 36) };
@@ -4472,14 +4480,14 @@ ready(function(){
     var vw = VW(), vh = VH(), dh = dockH();
     if (isFs()){
       var side = goldSide.offsetWidth || 96;
-      if (isLLand()) return { left: Math.max(18, vw - w - 12), top: 70 };
+      if (isLLand()) return { left: Math.max(18, vw - w - 106), top: 70 };
       if (vw > vh) return { left: Math.max(18, vw - side - 30 - w), top: 74 };
       var lh = (legendOn && legendEl ? stageRect(legendEl).height + 8 : 0);
       return { left: 18, top: Math.max(80, vh - dh - 14 - lh - h) };
     }
     if (vw >= 960) return { left: vw - 24 - w, top: Math.max(70, vh - dh - 16 - h) };
     var hb = stageRect($('.top')).bottom;
-    if (vw > vh) return { left: Math.max(8, vw - 8 - w), top: hb + 6 };
+    if (vw > vh) return { left: Math.max(8, vw - 106 - w), top: hb + 6 };
     var mb = stageRect(mapbox);
     return { left: Math.max(8, vw - 8 - w), top: Math.max(60, mb.bottom + 8) };
   }
@@ -4560,6 +4568,8 @@ ready(function(){
       if (prR.height > 4 && srR && srR.width > 4 && prR.right > srR.left + 2 && prR.left < srR.right && prR.top < brR.top + 140){
         reservePx = Math.max(0, Math.ceil(prR.bottom + 10 - brR.top));
       }
+      var qR = quadRect();
+      if (qR && srR && srR.width > 4 && qR.right > srR.left + 2 && qR.left < srR.right) reservePx = Math.max(reservePx, Math.ceil(qR.bottom + 8 - brR.top));
     }
     root.style.setProperty('--tg-reserve', reservePx + 'px');
     /* 2) 연표 — 세로 일반 모드(flow): 문서 흐름 배치 또는 떼어낸 플로팅 카드(#41341) */
@@ -7128,8 +7138,7 @@ ready(function(){
       }
     } catch (e) {}
     try {
-      if (!isFs() && document.getElementById('mapCtrl')) l = Math.max(l, root.classList.contains('mv2') ? 130 : 186);   /* [2026-12-29 #59518] 캡슐 [세로폰|가로폰|▲] 폭(10+38*3+2+6) · [steer 36613] 클래식은 좌하단 /// 핸들(48px) 오른쪽으로 캡슐이 비켜(62+116+8) */
-      else if (isFs() && document.getElementById('mapCtrl')) l = Math.max(l, 92);
+      if (!isFs() && !root.classList.contains('mv2')) l = Math.max(l, 62);   /* 클래식: 좌하단 /// 핸들(48px) 옆 */
     } catch (e) {}
     var h = Math.round(gvCapEl.offsetHeight || 0);
     var sig = l + ',' + r + ',' + b + ',' + h;
@@ -9151,7 +9160,7 @@ function mvObstacles(){
     arr.push({x:x-pad,y:y-pad,w:r.width+pad*2,h:r.height+pad*2});
   }
   if(root.classList.contains('ux-land')){ state.obstacles=[{x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70}]; return; }
-  add('.top',2,true); add('#mapCtrl',5); add('#mvAuto',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
+  add('.top',2,true); add('#usnQuad',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
   add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3); add('#sgStage.on-map',3); add('#mapbox > .hyb-rs',2);
   if(fs){ add('#gvFooter',4); add('#fsWm',2); add('#tgPill',3); } else if(!mv2()) add('#tgPill',3);
   state.obstacles=arr;
@@ -11029,11 +11038,11 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
 <script id="hist-museum-text-js">
 /* 첫 방문 안내: 항해 이야기 대신 한국사에 맞는 말로 */
 (function(){ var L=['ko','en','ja','zh-TW','zh-CN'], X=[
- ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 1장면부터 25장면까지 저절로 이어지고, 탐험은 지점을 직접 고르고, 학습은 해설과 카드를 함께 봅니다.','휴대폰 모양 두 개는 세로·가로 전체화면, 삼각형은 범례를 켜고 끕니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 해설 음성이 지금 장면부터 나옵니다.'],
- ['Drag to turn the globe and pinch to zoom.','Watch plays scenes 1 to 25 in a row, Explore lets you pick places, and Study adds notes and cards.','The two phone icons open portrait and landscape full screen. The triangle shows or hides the legend.','Sound starts off. Tap the speaker to hear the Korean narration from the current scene.'],
- ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は1場面から25場面まで続けて再生し、探検は地点を選び、学習は解説とカードを一緒に見ます。','2つのスマホの形は縦・横の全画面、三角形は凡例の表示切替です。','音声は最初オフです。スピーカーを押すと今の場面から韓国語の解説が流れます。'],
- ['拖曳可轉動地球儀，雙指可縮放。','觀賞會從第1個場景連續播放到第25個，探索可自選地點，學習則搭配解說與卡片。','兩個手機圖示是直向與橫向全螢幕，三角形可開關圖例。','聲音預設關閉，點一下喇叭，會從目前場景播放韓語解說。'],
- ['拖动可转动地球仪，双指可缩放。','观赏会从第1个场景连续播放到第25个，探索可自选地点，学习则搭配解说与卡片。','两个手机图标是竖屏与横屏全屏，三角形可开关图例。','声音默认关闭，点一下喇叭，会从当前场景播放韩语解说。']];
+ ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 1장면부터 25장면까지 저절로 이어지고, 탐험은 지점을 직접 고르고, 학습은 해설과 카드를 함께 봅니다.','오른쪽 위 네모 상자에서 화면 회전, 전체화면, 자동 카메라, 연표 접기를 고릅니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 해설 음성이 지금 장면부터 나옵니다.'],
+ ['Drag to turn the globe and pinch to zoom.','Watch plays scenes 1 to 25 in a row, Explore lets you pick places, and Study adds notes and cards.','The box at the top right rotates the screen, opens full screen, turns the auto camera on or off, and folds the timeline.','Sound starts off. Tap the speaker to hear the Korean narration from the current scene.'],
+ ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は1場面から25場面まで続けて再生し、探検は地点を選び、学習は解説とカードを一緒に見ます。','右上の四角い枠で、画面の回転、全画面、自動カメラ、年表の開閉を選べます。','音声は最初オフです。スピーカーを押すと今の場面から韓国語の解説が流れます。'],
+ ['拖曳可轉動地球儀，雙指可縮放。','觀賞會從第1個場景連續播放到第25個，探索可自選地點，學習則搭配解說與卡片。','右上角的方框可旋轉畫面、開啟全螢幕、切換自動鏡頭、收合年表。','聲音預設關閉，點一下喇叭，會從目前場景播放韓語解說。'],
+ ['拖动可转动地球仪，双指可缩放。','观赏会从第1个场景连续播放到第25个，探索可自选地点，学习则搭配解说与卡片。','右上角的方框可旋转画面、打开全屏、切换自动镜头、收起年表。','声音默认关闭，点一下喇叭，会从当前场景播放韩语解说。']];
  if(window.MV2&&MV2.tut) MV2.tut.steps=function(){ return X[Math.max(0,L.indexOf(document.documentElement.getAttribute('lang')||'ko'))]; }; })();
 </script>
 <script id="hist-stage-js">

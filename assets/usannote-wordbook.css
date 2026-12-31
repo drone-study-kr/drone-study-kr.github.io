@@ -1,5 +1,5 @@
 /* 우산노트 단어장 v2 — 모든 규칙은 #uwb·#uwbPrint 안이거나 html[data-uwb] 아래에만 적용된다 */
-html.uwb{--ub-bg:#0c1b31;--ub-bg2:#132745;--ub-ink:#fbf7ee;--ub-dim:#b9c6d8;--ub-line:rgba(251,247,238,.18);--ub-gold:#f4c95d;--ub-on:#0c1b31;--ub-glass:rgba(8,19,37,.9);--uwb-h:64px;--uwb-b:80px;--ub-w:98px;--mu-b:var(--uwb-b);--mu-h:calc(var(--uwb-h) + 28px);--uwb-u:0px}
+html.uwb{--ub-bg:#0c1b31;--ub-bg2:#132745;--ub-ink:#fbf7ee;--ub-dim:#b9c6d8;--ub-line:rgba(251,247,238,.18);--ub-gold:#f4c95d;--ub-on:#0c1b31;--ub-glass:rgba(8,19,37,.9);--uwb-h:64px;--uwb-b:80px;--ub-w:86px;--uq:calc(max(10px,env(safe-area-inset-right)) + var(--ub-w));--mu-b:var(--uwb-b);--mu-h:calc(var(--uwb-h) + 28px);--uwb-u:0px}
 html.uwb-light{--ub-bg:#fbf7ee;--ub-bg2:#f0e8d8;--ub-ink:#14243a;--ub-dim:#4c5b70;--ub-line:rgba(20,36,58,.2);--ub-gold:#805400;--ub-on:#fffaf0;--ub-glass:rgba(251,247,238,.95)}
 #uwb,#uwb :where(*:not(svg,svg *)){all:revert;box-sizing:border-box;letter-spacing:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif}
 #uwb:lang(ja),#uwb :lang(ja){font-family:system-ui,-apple-system,"Hiragino Sans","Yu Gothic UI","Noto Sans JP","Noto Sans CJK JP",sans-serif}
@@ -12,7 +12,9 @@ html.uwb-light{--ub-bg:#fbf7ee;--ub-bg2:#f0e8d8;--ub-ink:#14243a;--ub-dim:#4c5b7
 #uwb button,#uwb a{color:inherit;font-size:14px;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 #uwb :focus-visible{outline:2px solid var(--ub-gold);outline-offset:2px}
 
-/* 2×2 단추 */
+/* 단추 상자. 작품 11편에서는 assets/usannote-hud.js 의 우측 상단 상자(quadCss)가 자리와 모양을 정하고 단추 4개를 더 넣는다.
+   아래 규칙은 상자가 준비되기 전과 스페셜 목록 쪽에 쓴다 */
+html[data-uwb]:not([data-uwb=specials],.unh-q) #uwb .uwb-box{animation:uwb-wait 3s step-end}@keyframes uwb-wait{from,to{visibility:hidden}}
 #uwb .uwb-box{position:fixed;z-index:45;top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:var(--ub-w);display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:3px;border:1px solid var(--ub-line);border-radius:12px;background:var(--ub-glass);transition:opacity .4s}
 #uwb .uwb-box button{position:relative;display:grid;place-items:center;height:44px;margin:0;padding:0;border:0;border-radius:9px;background:none}
 #uwb .uwb-box button:hover,#uwb .uwb-box [aria-expanded=true]{background:var(--ub-bg2);color:var(--ub-gold)}
@@ -98,7 +100,7 @@ html.uwb-light{--ub-bg:#fbf7ee;--ub-bg2:#f0e8d8;--ub-ink:#14243a;--ub-dim:#4c5b7
 #uwb .uwb-tone-d .uwb-tones{padding-bottom:12px}
 #uwb .uwb-acts{display:flex;gap:8px}#uwb .uwb-acts .uwb-b{flex:1;padding:6px;font-size:13.5px}#uwb .uwb-p{background:var(--ub-gold);border-color:var(--ub-gold);color:var(--ub-on)}#uwb .uwb-p:hover{background:var(--ub-gold)}
 @media(max-height:480px) and (orientation:landscape){
- html.uwb{--ub-w:88px}#uwb .uwb-box{top:max(4px,env(safe-area-inset-top))}#uwb .uwb-box button{height:39px}
+ #uwb .uwb-box{top:max(4px,env(safe-area-inset-top))}#uwb .uwb-box button{height:39px}
  #uwb .uwb-pop{top:4px;right:calc(max(10px,env(safe-area-inset-right)) + 96px);max-height:calc(100dvh - 8px)}#uwb .uwb-li{min-height:40px}
  #uwb .uwb-chip{padding:0 4px 0 14px}#uwb .uwb-t{max-width:200px;font-size:15px}#uwb .uwb-s{font-size:14px}#uwb .uwb-star,#uwb .uwb-more{min-height:40px}#uwb .uwb-x{height:40px}
  #uwb .uwb-dlg>header{padding-top:0;padding-bottom:0}#uwb .uwb-tabs button{min-height:38px}#uwb .uwb-main{padding-top:10px}#uwb .uwb-dlg>footer{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding-bottom:6px}#uwb .uwb-tone-d[open]{width:100%}#uwb .uwb-tones label{min-height:32px}#uwb summary{min-height:38px;padding:8px 0}#uwb .uwb-acts{flex:1}
@@ -112,6 +114,7 @@ html.uwb :is(#lang,#langbox,.langsel,.lang){display:none!important}
 /* 워터마크는 오른쪽 아래: 넓은 화면은 칩 옆, 좁은 화면은 칩 바로 위 */
 html.uwb #uw{top:auto;left:auto;right:max(12px,env(safe-area-inset-right));bottom:calc(var(--uwb-b) + var(--uwb-u) + 5px);transform:none;padding:5px 8px;border-radius:8px;background:rgba(6,14,30,.62);font-size:12.5px;opacity:1;z-index:5}
 @media(min-width:1180px){html.uwb #uw{right:24px;bottom:calc(var(--uwb-b) + 12px)}}
+@media(max-height:480px) and (orientation:landscape){html.uwb #uw{right:calc(var(--uq) + 8px)}}
 /* 드롭다운(museum-ui.js)이 재는 자리표시 */
 html.uwb #mu-dock{visibility:hidden;height:var(--uwb-u);width:min(860px,calc(100vw - 32px))}
 html.uwb .mu-pop{z-index:44}
@@ -120,19 +123,19 @@ html.uwb-on[data-uwb="100-inventions-3d"] #card{display:none}
 @media(max-width:899px){
  html[data-uwb="100-inventions-3d"] #filters{right:112px}
  html.uwb-on[data-uwb="100-inventions-3d"] #card{display:flex;visibility:hidden!important;opacity:0!important;min-height:0;height:var(--uwb-h);max-height:none;overflow:hidden;pointer-events:none}}
-@media(max-width:899px) and (min-aspect-ratio:115/100){html[data-uwb="100-inventions-3d"] #filters{right:112px}html.uwb-on[data-uwb="100-inventions-3d"] #card{display:none}
+@media(max-width:899px) and (min-aspect-ratio:115/100){html[data-uwb="100-inventions-3d"] #filters{right:12px}html.uwb-on[data-uwb="100-inventions-3d"] #card{display:none}
  html.uwb[data-uwb="100-inventions-3d"] #mu-dock,html[data-uwb="100-inventions-3d"] #uwb .uwb-chip{left:max(10px,env(safe-area-inset-left));transform:none;width:min(430px,48vw)}
  html[data-uwb="100-inventions-3d"] #uwb .uwb-chip{grid-template-columns:minmax(0,1fr) auto;padding-bottom:7px}html[data-uwb="100-inventions-3d"] #uwb .uwb-a{grid-column:2;grid-row:1}html[data-uwb="100-inventions-3d"] #uwb .uwb-s{grid-column:1/-1}html[data-uwb="100-inventions-3d"] #uwb .uwb-t{max-width:none}
  html[data-uwb="100-inventions-3d"] #uw{bottom:var(--uwb-b)}}
 
 html.uwb-on[data-uwb="cosmic-zoom"] .cardx{visibility:hidden}
-html[data-uwb="cosmic-zoom"] .rule{top:max(15vh,140px)}
+html[data-uwb="cosmic-zoom"] .rule{top:max(15vh,240px)}
 html.uwb-on[data-uwb="cosmic-zoom"] .tall #shade,html.uwb-on.tall[data-uwb="cosmic-zoom"] #shade{background:linear-gradient(0deg,rgba(2,4,12,.8) 0,rgba(2,4,12,0) 22%),linear-gradient(180deg,rgba(2,4,12,.72) 0,rgba(2,4,12,0) 20%)}
-@media(max-height:520px) and (min-aspect-ratio:115/100){html[data-uwb="cosmic-zoom"] .rule{top:108px}html[data-uwb="cosmic-zoom"] #uwb .uwb-chip{left:16px;transform:none;width:calc(100vw - 176px)}html.uwb[data-uwb="cosmic-zoom"] #uw{right:160px}}
+@media(max-height:520px) and (min-aspect-ratio:115/100){html[data-uwb="cosmic-zoom"] .rule{top:60px;right:calc(var(--uq) + 12px)}html[data-uwb="cosmic-zoom"] #uwb .uwb-chip{left:16px;transform:none;width:calc(100vw - var(--uq) - 134px)}html.uwb[data-uwb="cosmic-zoom"] #uw{right:calc(var(--uq) + 120px)}}
 @media(min-width:1180px){html.uwb[data-uwb="cosmic-zoom"] #uw{bottom:22px}}
 
 html.uwb-on[data-uwb="earth-time-machine-3d"] :is(#panel,#pop){display:none!important}
-html[data-uwb="earth-time-machine-3d"] #top{top:max(10px,env(safe-area-inset-top));right:calc(max(10px,env(safe-area-inset-right)) + var(--ub-w) + 8px)}
+html[data-uwb="earth-time-machine-3d"] #top{top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
 html[data-uwb="earth-time-machine-3d"] #menu{top:64px;right:calc(max(10px,env(safe-area-inset-right)) + var(--ub-w) + 8px)}
 html.uwb-on[data-uwb="earth-time-machine-3d"] #year{top:auto;bottom:calc(var(--uwb-b) + var(--uwb-h) + 34px)}
 html.uwb-on[data-uwb="earth-time-machine-3d"] #basis{bottom:calc(var(--uwb-b) + var(--uwb-h) + 12px)}
@@ -140,41 +143,42 @@ html.uwb-on[data-uwb="earth-time-machine-3d"] #basis{bottom:calc(var(--uwb-b) + 
 @media(max-height:480px) and (orientation:landscape){html[data-uwb="earth-time-machine-3d"] #top{top:4px}}
 
 html.uwb-on[data-uwb="impact-to-humans-3d"] #card{display:none}
-html[data-uwb="impact-to-humans-3d"] header{padding-right:calc(max(10px,env(safe-area-inset-right)) + var(--ub-w) + 12px)}
 
 html.uwb-on[data-uwb="naval-battles-12-3d"] #card{display:none}
-html[data-uwb="naval-battles-12-3d"] header{padding-right:calc(max(10px,env(safe-area-inset-right)) + var(--ub-w) + 12px)}
-html[data-uwb="naval-battles-12-3d"] #rail{top:114px}
+html[data-uwb="naval-battles-12-3d"] #rail{top:234px;justify-content:flex-start}@media(min-width:1101px) and (min-height:641px){html[data-uwb="naval-battles-12-3d"] header{height:56px}html[data-uwb="naval-battles-12-3d"] #rail button{min-height:36px}}
 html.uwb-on[data-uwb="naval-battles-12-3d"] :is(#nb,#reset){bottom:calc(var(--uwb-b) + var(--uwb-h) + 12px)}
-@media(max-width:1100px),(max-height:640px){html[data-uwb="naval-battles-12-3d"] #rail{top:104px}html[data-uwb="naval-battles-12-3d"] #comp{top:114px}}
+@media(max-width:1100px),(max-height:640px){html[data-uwb="naval-battles-12-3d"] #rail{top:104px}html[data-uwb="naval-battles-12-3d"] #comp{top:112px;right:calc(var(--uq) + 10px)}}
 @media(max-width:1100px) and (orientation:portrait){html[data-uwb="naval-battles-12-3d"] #reset{top:112px;bottom:auto}html[data-uwb="naval-battles-12-3d"] #rail{top:110px}html.uwb-on[data-uwb="naval-battles-12-3d"] #nb{bottom:calc(var(--uwb-b) + var(--uwb-h) + 12px);top:auto}}
-@media(max-height:640px) and (orientation:landscape){html[data-uwb="naval-battles-12-3d"] #rail{top:92px}html[data-uwb="naval-battles-12-3d"] #comp{top:104px}}
-
-@media(max-width:480px){html[data-uwb="naval-battles-12-3d"] #brand b{font-size:12.5px!important;line-height:1.22;white-space:normal}html[data-uwb="naval-battles-12-3d"] #brand{flex:1 1 0;min-width:0}html[data-uwb="naval-battles-12-3d"] #mode{flex:none}html[data-uwb="naval-battles-12-3d"] body[data-l=en] header{gap:5px;padding-left:4px;padding-right:calc(max(10px,env(safe-area-inset-right)) + var(--ub-w) + 4px)}html[data-uwb="naval-battles-12-3d"] body[data-l=en] #brand{flex:0 0 0;overflow:hidden}html[data-uwb="naval-battles-12-3d"] body[data-l=en] #brand b{display:none}html[data-uwb="naval-battles-12-3d"] body[data-l=en] #mode{font-size:11.5px}html[data-uwb="naval-battles-12-3d"] body[data-l=en] #mode button{padding:0 5px}html[data-uwb="naval-battles-12-3d"] body[data-l=en] #tbtn{padding:0 7px;font-size:12px}}
+@media(max-height:640px) and (orientation:landscape){html[data-uwb="naval-battles-12-3d"] #rail{top:92px}html[data-uwb="naval-battles-12-3d"] #comp{top:58px}}
 
 html.uwb-on[data-uwb="silkroad-trade-3d"] :is(#story,#card){display:none}
-html[data-uwb="silkroad-trade-3d"] #side{top:118px}
-@media(max-width:599px),(max-width:759px) and (min-height:481px){html[data-uwb="silkroad-trade-3d"] #side{top:calc(max(12px,env(safe-area-inset-top)) + 54px)}}
-@media(max-height:480px) and (min-width:600px){html[data-uwb="silkroad-trade-3d"] #side{top:96px}html[data-uwb="silkroad-trade-3d"] #uwb .uwb-chip{left:16px;transform:none;width:calc(100vw - 206px)}html.uwb[data-uwb="silkroad-trade-3d"] #uw{right:190px}}
+html[data-uwb="silkroad-trade-3d"] #side{top:58px;right:calc(var(--uq) + 10px)}
+@media(max-width:599px),(max-width:759px) and (min-height:481px){html[data-uwb="silkroad-trade-3d"] #side{top:calc(max(12px,env(safe-area-inset-top)) + 54px);right:auto}}
+@media(max-height:480px) and (min-width:600px){html[data-uwb="silkroad-trade-3d"] #side{top:58px}html[data-uwb="silkroad-trade-3d"] #uwb .uwb-chip{left:16px;transform:none;width:calc(100vw - var(--uq) - 194px)}html.uwb[data-uwb="silkroad-trade-3d"] #uw{right:calc(var(--uq) + 178px)}}
 
-html[data-uwb="world-architecture-3d"] #head{right:calc(max(10px,env(safe-area-inset-right)) + var(--ub-w) + 12px)}
 html.uwb-on[data-uwb="world-architecture-3d"] :is(#info,#more){display:none}
-html[data-uwb="world-architecture-3d"] #ctl{top:118px;max-height:calc(100vh - 118px - 150px)}html.uwb[data-uwb="world-architecture-3d"] #uw{bottom:calc(var(--uwb-b) + var(--uwb-u) + 20px)}@media(min-width:1000px){html.uwb[data-uwb="world-architecture-3d"] #uw{bottom:6px}}
+html[data-uwb="world-architecture-3d"] #ctl{top:58px;right:calc(var(--uq) + 10px);max-height:calc(100vh - 58px - 150px)}html.uwb[data-uwb="world-architecture-3d"] #uw{bottom:calc(var(--uwb-b) + var(--uwb-u) + 20px)}@media(min-width:1000px){html.uwb[data-uwb="world-architecture-3d"] #uw{bottom:6px}}
 @media(max-width:999px){html[data-uwb="world-architecture-3d"] #ctl{max-height:none}html.uwb-on[data-uwb="world-architecture-3d"] #sheet{padding-top:calc(var(--uwb-h) + 24px)}}
-@media(max-width:999px) and (orientation:landscape) and (max-height:520px){html.uwb-on[data-uwb="world-architecture-3d"] #sheet{top:auto;padding-top:10px}html.uwb-on[data-uwb="world-architecture-3d"] #uwb .uwb-chip{left:12px;transform:none;width:calc(100vw - 354px);grid-template-columns:minmax(0,1fr) auto;padding-bottom:7px}html.uwb-on[data-uwb="world-architecture-3d"] #uwb .uwb-a{grid-column:2;grid-row:1}html.uwb-on[data-uwb="world-architecture-3d"] #uwb .uwb-s{grid-column:1/-1}html.uwb[data-uwb="world-architecture-3d"] #uw{right:344px;bottom:calc(var(--uwb-b) + var(--uwb-u) + 5px)}}
+@media(max-width:999px) and (orientation:landscape) and (max-height:520px){html.uwb-on[data-uwb="world-architecture-3d"] #sheet{top:auto;right:calc(var(--uq) + 6px);padding-top:10px}html.uwb-on[data-uwb="world-architecture-3d"] #uwb .uwb-chip{left:12px;transform:none;width:calc(100vw - 354px - var(--uq));grid-template-columns:minmax(0,1fr) auto;padding-bottom:7px}html.uwb-on[data-uwb="world-architecture-3d"] #uwb .uwb-a{grid-column:2;grid-row:1}html.uwb-on[data-uwb="world-architecture-3d"] #uwb .uwb-s{grid-column:1/-1}html.uwb[data-uwb="world-architecture-3d"] #uw{right:calc(342px + var(--uq));bottom:calc(var(--uwb-b) + var(--uwb-u) + 5px)}}
 
-html:is([data-uwb="20000-leagues-3d"],[data-uwb="divine-comedy-3d"],[data-uwb="journey-to-the-west-3d"],[data-uwb="chibi-battle-3d"]) header{padding-right:calc(max(10px,env(safe-area-inset-right)) + var(--ub-w) + 10px)}
+/* 신작 3편: 가로와 넓은 화면은 시계판을 상자 왼쪽에 둔다 */
+@media(min-aspect-ratio:9/10){html.uwb:is([data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="earth-at-night-3d"]) body #inst{top:58px;right:calc(var(--uq) + 10px)}}
+@media(max-aspect-ratio:9/10){html.uwb:is([data-uwb="human-migration-3d"],[data-uwb="first-ocean-crossings-3d"],[data-uwb="earth-at-night-3d"]) body header{right:16px}}
+
 html.uwb-on:is([data-uwb="20000-leagues-3d"],[data-uwb="divine-comedy-3d"],[data-uwb="journey-to-the-west-3d"],[data-uwb="chibi-battle-3d"]) #card{left:0;right:auto;width:0;min-width:0;padding:0;border:0;overflow:hidden;opacity:0!important;pointer-events:none}
 @media(max-width:760px){html.uwb-on:is([data-uwb="20000-leagues-3d"],[data-uwb="divine-comedy-3d"],[data-uwb="journey-to-the-west-3d"],[data-uwb="chibi-battle-3d"]) #card{left:10px;right:10px;width:auto;top:auto;bottom:var(--uwb-b);height:var(--uwb-h);max-height:none}
- html[data-uwb="divine-comedy-3d"] #gauge{top:126px}}
-html[data-uwb="chibi-battle-3d"] #comp{top:118px}
+}
+/* 신곡 눈금: 가로는 상자 왼쪽, 세로는 상자 아래 */
+html[data-uwb="divine-comedy-3d"] #gauge{right:calc(var(--uq) + 22px)}@media(max-width:760px) and (max-aspect-ratio:1/1){html[data-uwb="divine-comedy-3d"] #gauge{right:22px;top:240px;height:26vh}}
+html[data-uwb="chibi-battle-3d"] #comp{right:calc(var(--uq) + 12px)}
 
 /* 특집 4편의 공용 조작 막대(usannote-hud.js)와 맞춘다: 함께 숨고, 자막 끄기에는 칩도 따른다 */
 html.unh-idle[data-unh][data-uwb]:not([data-mu]) #uwb .uwb-box:not(:focus-within){opacity:0;pointer-events:none}
 html.unh-nocap #uwb .uwb-chip{display:none!important}
-@media(min-aspect-ratio:1/1) and (max-height:520px){html.uwb-on[data-uwb] #usnHud{left:max(16px,env(safe-area-inset-left));right:auto;top:auto;bottom:calc(var(--uwb-b) + var(--uwb-h) + 10px)}}
 
-html[data-uwb=specials] #uwb .uwb-box{position:absolute}
+html[data-uwb=specials]{--ub-w:98px}html[data-uwb=specials] #uwb .uwb-box{position:absolute}
+/* 작품 11편: 언어·설정 창은 상자 왼쪽에 연다 */
+html:not([data-uwb=specials]) #uwb .uwb-pop{top:max(58px,calc(env(safe-area-inset-top) + 8px));right:calc(var(--uq) + 8px);max-height:calc(100dvh - 70px)}html:not([data-uwb=specials]) #uwb .uwb-set{width:min(300px,calc(100vw - var(--uq) - 18px))}
 html[data-uwb=specials] :is(.top,.intro){padding-right:calc(var(--ub-w) + 24px)}
 html[data-uwb=specials] #uwb,html[data-uwb=home] #uwb{--uwb-b:16px;--uwb-h:0px}
 /* 메인: 단추는 헤더의 2×2 캡슐(index.html)이 맡고 여기서는 창만 쓴다. 창이 열린 동안 뒤 화면은 멈춘다 */

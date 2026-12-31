@@ -1,6 +1,6 @@
 /* 우산노트 단어장 v2 — 메인(index.html)·museum 7편·specials 전편 공통
    · 메인은 헤더에 이미 있는 2×2 단추(#hdrBook)에 창만 붙인다. 지도 용어 5개국어는 assets/wordbook/maps.json
-   · 오른쪽 위 2×2 단추: 다크 모드 / 단어장 / 언어 / 설정
+   · 오른쪽 위 단추: 다크 모드 / 단어장 / 언어 / 설정 (자리와 모양, 나머지 단추 4개는 usannote-hud.js)
    · 항목을 고르면 큰 설명 카드 대신 아래쪽 요약 칩만 띄우고, 긴 설명은 단어장 창으로 보낸다
    · 단어장·화면 조절·테마는 localStorage 에 남는다. 항목 글은 assets/wordbook/*.json (5개국어)
    · 자료를 읽지 못하면 html.uwb-on 이 붙지 않아 원래 카드가 그대로 보인다. ?clean=1 에서는 아무것도 하지 않는다 */
@@ -184,7 +184,7 @@ var ui=el('div');ui.id='uwb';
 var box=el('div','uwb-box'),bDark=ibtn('moon','dark'),bBook=A.home?$('#hdrBook'):ibtn('book','book'),bLang=ibtn('lang','lang'),bSet=ibtn('gear','set'),badge=el('i','uwb-n');
 if(!bBook)return;
 box.setAttribute('role','toolbar');bBook.appendChild(badge);if(!A.home)[bDark,bBook,bLang,bSet].forEach(function(b){box.appendChild(b)});
-bBook.setAttribute('aria-haspopup','dialog');bLang.setAttribute('aria-expanded','false');bSet.setAttribute('aria-expanded','false');
+bBook.setAttribute('aria-haspopup','dialog');bLang.setAttribute('aria-haspopup','true');bSet.setAttribute('aria-haspopup','true');bDark.setAttribute('data-u','');bLang.setAttribute('aria-expanded','false');bSet.setAttribute('aria-expanded','false');
 var pLang=el('div','uwb-pop'),pSet=el('div','uwb-pop uwb-set');pLang.hidden=pSet.hidden=true;
 LN.forEach(function(n,i){var b=el('button','uwb-li',n);b.lang=LT[i];b.addEventListener('click',function(){var s=$('#lang')||$('.langsel');if(s){s.selectedIndex=i;s.dispatchEvent(new Event('change',{bubbles:true}))}pop(null);setTimeout(relang,30)});pLang.appendChild(b)});
 var h3=el('h3');h3._k='view';pSet.appendChild(h3);pSet.appendChild(tonePanel());
