@@ -1,4 +1,4 @@
-/* 우산노트 라이브 아이콘 v1.7 (2026-12-31)
+/* 우산노트 라이브 아이콘 v1.8 (2026-12-31)
    비의 모양은 기존 헤더 마크 그대로(차분한 파란 0·1 아홉 줄)이고, 지붕에 닿은 숫자가 금빛으로 튕기거나 곡면을 타고 흘러내린다.
    6초마다 이음매 없이 반복.
 
@@ -207,7 +207,7 @@
     return 'all';
   }
   function mixHex(a, b, t) { return '#' + [1, 3, 5].map(function (i) { return ('0' + Math.round(parseInt(a.substr(i, 2), 16) * t + parseInt(b.substr(i, 2), 16) * (1 - t)).toString(16)).slice(-2); }).join(''); }
-  /* 바탕 = 카테고리 색, 우산 안쪽 = 그 색을 딥 네이비에 섞은 어두운 색(흰 선·금빛 시곗바늘이 또렷하다), 금테 안쪽에는 가는 어두운 선 */
+  /* 바탕 = 카테고리 색, 우산 안쪽 = 그 색 60% + 딥 네이비 40%(탭마다 색이 보이면서도 흰 선·금빛 시곗바늘이 또렷하다), 금테 안쪽에는 가는 어두운 선 */
   function skin() {
     if (D.getElementById('usanMarkCss')) return; var st = D.createElement('style'); st.id = 'usanMarkCss';
     st.textContent = '[data-usan-mark]{background-color:var(--um-bg)!important;transition:background-color .4s ease}' +
@@ -232,7 +232,7 @@
   function dress() {
     var k = findKey(want); if (theme && theme.key === k) return;
     var base = map.fallback, c = k === 'all' ? base : map.categories[k].color;
-    theme = { key: k, bg: c, dome: mixHex(c, base, .28), line: base, on: k === 'all' ? 0 : 1 };
+    theme = { key: k, bg: c, dome: mixHex(c, base, .6), line: base, on: k === 'all' ? 0 : 1 };
     skin(); list.forEach(function (it) { wear(it); }); banner(k); sync();
   }
   function setTheme(k) {
@@ -277,7 +277,7 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '1.7', LOOP: LOOP, STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge,
+    version: '1.8', LOOP: LOOP, STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge,
     draw: function (g, px, t, view, frame) { C.draw(g, px, t, view || [0, 0, 64], frame !== false); },
     build: C.build,
     freeze: function (t) { frozen = t; sync(); }, resume: function () { frozen = null; sync(); },
