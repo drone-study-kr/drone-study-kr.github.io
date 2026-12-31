@@ -66,7 +66,7 @@ SPEC = {
     'H01': ('홈·로딩 화면에 한글 우산노트 워드마크 0건', r'^H01'),
     'H02': ('과학·우주와 3D 명작관 목록의 작품 중복 0건', r'^H02'),
     'H03': ('목록에 적힌 편수 = 실제 카드 수', r'^H03'),
-    'H04': ('구형 노란 채움 우산 마크 참조 0건', r'^H04'),
+    'H04': ('구형 노란 채움 우산 마크 참조 0건(usannote.com 서명 포함)', r'^H04'),
     'H05': ('홈 헤더 2×2 언어 칸의 ▾ 0건', r'^H05'),
     'H06': ('홈 목록 카드의 공유 버튼 0건', r'^H06'),
     'H07': ('멍 때리기 시계 단추 4개 360×780 잘림 0px', r'^H07'),
@@ -83,6 +83,8 @@ SPEC = {
     'S06': ('가로 넘침 0', r'가로 (?:넘침|스크롤)'),
     'S07': ('내부 개발 수치 노출 0', r'내부 개발 수치'),
     'S08': ('지도·명작관·스페셜 오른쪽 아래 2×2: 세로·가로 전체화면 / 범례 또는 패널 · 화면 잠금', r'^S08'),
+    'S09': ('지도 9편 하단 재생 바: 세 화면 × 영상·탐험·학습 × 접기 3단계에서 ▶ 가 보이고(28px 이상, 화면 안) 모양이 같음', r'^S09'),
+    'S10': ('지도 9편 상단 바 접기·펼치기: 세 화면 × 영상·탐험·학습', r'^S10'),
     'T01': ('우주·천문·지질 규모는 풀 숫자, 그 밖은 자연스러운 표기(K·M·B 축약 금지)', r'^숫자 줄임|^천 단위'),
     'T02': ('5개국어 빈칸·언어 섞임(번체·간체 포함) 0', r'^빈칸|^언어 섞임'),
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
@@ -983,6 +985,82 @@ async def map_spec(pw, args, R, base, pg):
     put('M04', slow, '2초 안에 다 짓지 못한 유적 %d건', '유적이 모두 2초 안에 완공', '')
 
 
+BAR_VIEWS = [(390, 844), (844, 390), (1440, 900)]
+BAR_MODES = [('watch', '영상'), ('explore', '탐험'), ('study', '학습')]
+BAR_FOLD = ['풀', '간단', '최소']
+BAR_JS = """() => { const out = {}, W = innerWidth, H = innerHeight;
+  const see = e => { if (!e) return null; const r = e.getBoundingClientRect(); let v = r.width > 0 && r.height > 0, o = 1; for (let n = e; n; n = n.parentElement) { const c = getComputedStyle(n); o *= +c.opacity; if (c.display === 'none' || c.visibility === 'hidden') v = false; }
+    v = v && o > .5; const t = v && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    return { v, h: r.height, hit: !!t && (e === t || e.contains(t)), inside: r.left >= -1 && r.top >= -1 && r.right <= W + 1 && r.bottom <= H + 1, box: [r.x, r.y, r.width, r.height].map(Math.round) }; };
+  const q = s => see(document.querySelector(s));
+  out.play = q('#gvPlay'); out.fold = q('.usn-dfold'); out.top = q('.usn-tfold'); out.head = q('.top'); out.cap = q('.usn-cap');
+  out.shape = ['#gvFooter', '.usn-now', '#steps', '#uxPlayGauge', '#uxAudioBtn', '#gvPrev', '#gvPlay', '#gvNext', '#docentRateBtn', '.usn-dfold'].map(k => { const x = q(k); return k + ' ' + (x && x.v ? x.box.join(',') : '없음'); }); return out; }"""
+
+
+async def bar_spec(pw, args, R, base, pg):
+    """S09 · S10. 예전에 저장된 접기 값(재생 단추를 통째로 숨기던 값)을 일부러 심고 연다"""
+    tag = '%s (%s)' % (pg['name'], pg['path'])
+    lost, diff, tops, shape, shots = [], [], [], {}, 0
+    b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+    try:
+        for mode, ko in BAR_MODES:
+            c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR', is_mobile=True, has_touch=True)
+            await c.add_init_script("try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usan_lang','ko');localStorage.setItem('usannote_mv2_mode_v1','%s');localStorage.setItem('usannote_barmode_v1','line');localStorage.setItem('usannote_dock_fold_v1','2')}catch(e){}" % mode)
+            p = await c.new_page()
+            await p.goto(base.rstrip('/') + '/' + pg['path'], wait_until='load', timeout=180000)
+            await p.wait_for_function("window.__qaStub || /(^| )mv-(sc-)?ready( |$)/.test(document.documentElement.className) && !document.documentElement.classList.contains('us-boot')", timeout=180000)
+            await p.wait_for_timeout(1200)
+            for w, h in BAR_VIEWS:
+                await p.set_viewport_size(dict(width=w, height=h))
+                await p.wait_for_timeout(900)
+                for k, name in enumerate(BAR_FOLD):
+                    at = '%d×%d %s %s' % (w, h, ko, name)
+                    for t in range(6):                             # 느린 검사 서버: 배치가 끝날 때까지 잠깐 기다린다
+                        d = await p.evaluate(BAR_JS)
+                        x = d['play']
+                        ok = x and x['v'] and x['h'] >= 28 and x['inside'] and x['hit']
+                        if ok and d['fold'] and d['fold']['v']:
+                            break
+                        await p.wait_for_timeout(300)
+                    shots += 1
+                    if not ok:
+                        lost.append('%s: %s' % (at, '▶ 가 없음' if not x or not x['v'] else '높이 %dpx' % x['h'] if x['h'] < 28 else '화면 밖' if not x['inside'] else '다른 것에 가림'))
+                    if not (d['fold'] and d['fold']['v'] and d['fold']['inside'] and d['fold']['hit'] and d['fold']['box'][0] + d['fold']['box'][2] > w - 12 and d['fold']['box'][1] + d['fold']['box'][3] > h - 12):
+                        lost.append('%s: 접기 단추가 오른쪽 아래 모서리에 없음' % at)
+                        continue
+                    shape.setdefault((w, h, name), {})[ko] = d['shape']
+                    await p.click('.usn-dfold')
+                    await p.wait_for_timeout(420)
+                # 상단 접기
+                at = '%d×%d %s' % (w, h, ko)
+                if not (d['top'] and d['top']['v']):
+                    tops.append('%s: 상단 접기 단추가 없음' % at)
+                    continue
+                for want in (False, True):
+                    await p.click('.usn-tfold')
+                    for t in range(8):
+                        await p.wait_for_timeout(250)
+                        d = await p.evaluate(BAR_JS)
+                        got = [bool(d[n] and d[n]['v']) for n in ('head', 'cap')]
+                        if got == [want, want]:
+                            break
+                    if got != [want, want] or not d['top']['v'] or not d['play']['v']:
+                        tops.append('%s: %s' % (at, '펼쳐지지 않음' if want else '접히지 않음'))
+            await c.close()
+    finally:
+        await b.close()
+    for (w, h, name), m in shape.items():
+        a = list(m.items())
+        for ko, v in a[1:]:
+            bad = [x + ' ↔ ' + y for x, y in zip(a[0][1], v) if x != y]
+            if bad:
+                diff.append('%d×%d %s: %s ↔ %s %s' % (w, h, name, a[0][0], ko, ' / '.join(bad[:3])))
+    R.add('규격', RED if lost else GRN, tag, 'S09 ▶ 재생 단추나 접기 단추가 보이지 않음 %d곳' % len(lost) if lost else 'S09 ▶ 재생 단추가 모든 모드·단계에서 보임', '세 화면 × 영상·탐험·학습 × 풀·간단·최소 = %d번 확인' % shots, lost)
+    if diff:
+        R.add('규격', RED, tag, 'S09 하단 바 모양이 모드마다 다름 %d곳' % len(diff), '세 모드가 assets/shell/usn-shell.css 의 규칙 하나를 함께 씁니다.', diff)
+    R.add('규격', RED if tops else GRN, tag, 'S10 상단 바 접기가 동작하지 않음 %d곳' % len(tops) if tops else 'S10 상단 바 접기·펼치기 정상', '', tops)
+
+
 async def run_browser(R, args, base, pages):
     from playwright.async_api import async_playwright
     store, sem = {}, asyncio.Semaphore(args.workers)
@@ -1021,6 +1099,20 @@ async def run_browser(R, args, base, pages):
                     R.add('규격', YEL, '%s (%s)' % (pg['name'], pg['path']), '지도 규격 M01~M04 를 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
                 print('  지도 규격 %s' % pg['path'], flush=True)
 
+        async def bspec(pg):
+            async with sem:
+                T = Report()
+                for k in range(2):
+                    T = Report()
+                    try:
+                        await asyncio.wait_for(bar_spec(pw, args, T, base, pg), 900)
+                        break
+                    except Exception as e:                       # 확인하지 못한 것도 막는다: 푸시 전 차단 검사
+                        T = Report()
+                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S09 하단 재생 바를 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+                R.rows += T.rows
+                print('  하단 바 %s' % pg['path'], flush=True)
+
         async def clay(pg):
             async with sem:
                 try:
@@ -1039,7 +1131,7 @@ async def run_browser(R, args, base, pages):
                     R.rows += T.rows; R.img.update(T.img)
                 except Exception as e:
                     R.add('규격', YEL, '메인 (index.html)', '홈 규격 H01~H07 을 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']))
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']))
         if args.spec:
             return {}
     for pg in pages:
@@ -1771,14 +1863,14 @@ def run(args):
             srv.shutdown()
         return R, Counter(x['sev'] for x in R.rows)
     if args.spec:
-        asyncio.run(run_browser(R, args, base, [p for p in pages if p['kind'] == 'main']))
+        asyncio.run(run_browser(R, args, base, [p for p in pages if p['kind'] in ('main', 'map')]))
         old_mark_static(R, root)
         loader_spec(root, R)
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
         for x in sorted(R.rows, key=lambda x: x['title']):
-            print('%s %s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], ''.join('\n      ' + i for i in x['items'][:12])))
+            print('%s %s%s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], ' · ' + x['page'] if re.match(r'S\d\d ', x['title']) else '', ''.join('\n      ' + i for i in x['items'][:12])))
         print('CLAUDE.md 8장과 번호 일치' if not miss and not extra else '🔴 CLAUDE.md 에 없는 번호 %s · 검사기에 없는 번호 %s' % (miss, extra))
         if any(x['sev'] == RED for x in R.rows) or miss or extra:
             sys.exit(1)
@@ -1826,6 +1918,7 @@ def selftest(args):
     w = lambda p, s, m='w': (os.makedirs(os.path.dirname(os.path.join(d, p)), exist_ok=True), open(os.path.join(d, p), m, **({} if 'b' in m else {'encoding': 'utf-8'})).write(s))
     head = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s — 우산노트</title><style>body{margin:0;background:#445;color:#fff}</style></head><body>'
     w('CLAUDE.md', '\n'.join('| %s | x |' % k for k in SPEC if k != 'H05') + '\n| H99 | x |\n')
+    w('favicon.ico', b'', 'wb')                                   # 크롬이 스스로 찾는 파일. 없으면 정상 페이지에 404 가 찍힌다
     w('assets/usannote-loader.js', '/* ▼ 확정 모양 v3.0 */ var tail = 0; /* ▲ 확정 모양 v3.0 */')
     li = lambda n: '<li data-bm="%s"><a href="%s.html"><h3>%s</h3></a></li>' % (n, n, n)
     w('index.html', head % '메인' + '''<div id="brandLocal">우산노트</div><button id="langPill"><style>#langPill::after{content:"";width:0;height:0;border:4px solid transparent;border-top:5px solid #000}</style>언어</button>
@@ -1833,7 +1926,7 @@ def selftest(args):
 <div id="sci3"><ul>''' + li('dup1') + li('b') + '</ul></div><span id="sci3N">7편</span><div id="mus3"><ul>' + li('dup1') + '</ul></div><span id="mus3N">1편</span><span id="mw3N">1</span>' + '''
 <button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
     scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
-    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생">재생</button>
+    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
 <svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg><svg id="oldsign" width="30" height="30" viewBox="0 0 34 36"><path style="fill:#EDBE4F" d="M3 24C3 15.5 9 10.5 17 10.5S31 15.5 31 24z"/></svg>
 <div id="box" style="position:fixed;inset:60px 0 0;background:#aab"></div><script>
 try{speechSynthesis.speak(new SpeechSynthesisUtterance('x'))}catch(e){}
@@ -1877,7 +1970,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 180px', 'M04': r'\[M04\].*설정값 20초',
+            'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 180px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
@@ -1922,7 +2015,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08 과 지도 9편 재생 바 S09·S10 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     args = a.parse_args()
     if args.selftest:
         return selftest(args)

@@ -1582,7 +1582,8 @@ function uxFoldInit(){
   var dock = doc.getElementById('dock'); if (!dock) return;
   var LS_FOLD = 'usannote_dock_fold_v1';
   var stage = 0;
-  try { var fv = parseInt(localStorage.getItem(LS_FOLD), 10); if (fv >= 0 && fv <= 2) stage = fv; } catch (e) {}
+  /* 2026-12-31 S09: 3단계 접기는 공용 셸(assets/shell/usn-shell.js) 하나가 맡는다. 예전 단계는 늘 0 이고, 저장돼 있던 값은 지운다(재생 단추가 사라진 채로 열리던 원인) */
+  try { localStorage.removeItem(LS_FOLD); } catch (e) {}
   var COLL = { ko: '접기', en: 'Hide', ja: '閉じる', 'zh-TW': '收合', 'zh-CN': '收起' };
   var MORE = { ko: '더 접기', en: 'More', ja: 'さらに', 'zh-TW': '再收合', 'zh-CN': '再收起' };
   var EXPD = { ko: '펼치기', en: 'Show', ja: '開く', 'zh-TW': '展開', 'zh-CN': '展开' };
@@ -1626,7 +1627,7 @@ function uxFoldInit(){
     obsBusy = false;
   }
   function applyStage(s, save){
-    stage = Math.max(0, Math.min(2, s));
+    stage = 0; save = false;
     root.classList.remove('ux-fold-0', 'ux-fold-1', 'ux-fold-2');
     root.classList.add('ux-fold-' + stage);
     syncing = true;
