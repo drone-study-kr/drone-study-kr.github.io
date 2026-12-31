@@ -1,4 +1,4 @@
-/* 우산노트 · war-cine-map.js v1.0 — 전쟁 지도 하이라이트: 정한 구간에서만 3D 무대(war-cine.js)를 지도 위에 덮는다
+/* 우산노트 · war-cine-map.js v1.1 — 전쟁 지도 하이라이트: 정한 구간에서만 3D 무대(war-cine.js)를 지도 위에 덮는다
    · 순차 공개(USAN_DGATE)의 진행률을 그대로 따라간다. 되감거나 건너뛰어도 같은 그림이고, 소리·자막·핀 일정은 건드리지 않는다
    · 모형과 three.js 는 그 장면이 가까워졌을 때 처음 한 번만 내려받는다
    · 탐험 모드, 음성 해설 중, 60초 미리보기, '동작 줄이기'에서는 끼어들지 않는다. 실패하면 조용히 지도 연출만 남는다 */
@@ -17,12 +17,12 @@ var S={i:-1,w:-1,on:false,busy:false,tok:0,dead:{},cov:false,sig:'',slow:0,n:0,d
 var LITE=Math.min(screen.width||999,screen.height||999)<620||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 function load(u){ return load[u]||(load[u]=new Promise(function(ok,no){ var s=doc.createElement('script'); s.src=u; s.onload=ok; s.onerror=function(){ load[u]=null; no(new Error(u)); }; doc.head.appendChild(s); })); }
-function lib(){ return Promise.all([window.THREE?0:load(BASE+'../vendor/three-r170.iife.min.js'),window.USN_FORGE?0:load(BASE+'geo-forge.js?v=1.0')]).then(function(){ return window.USN_WARCINE?0:load(BASE+'war-cine.js?v=1.0'); }); }
+function lib(kind){ return Promise.all([window.THREE?0:load(BASE+'../vendor/three-r170.iife.min.js'),window.USN_FORGE?0:load(BASE+'geo-forge.js?v=1.0')]).then(function(){ return window.USN_WARCINE?0:load(BASE+'war-cine.js?v=1.1'); }).then(function(){ return kind!=='siege'||USN_WARCINE.siege?0:load(BASE+'war-siege.js?v=1.0'); }).then(function(){ return USN_WARCINE.load?USN_WARCINE.load(kind):0; }); }
 function cover(b){ if(S.cov===b) return; S.cov=b; var g=window.EXPLORATION_GLOBE; if(window.USAN_STAGE) USAN_STAGE.cover=b; if(g&&g.sg&&g.sg.loop) g.sg.loop(!b); }
 function clear(){ S.tok++; S.busy=false; S.w=-1; S.sig=''; if(S.cov) cover(false); if(st){ try{ st.dispose(); }catch(e){} st=null; } if(lay){ lay.remove(); lay=null; } S.on=false; root.classList.remove('dfx-on'); }
 function fit(){ if(!st||!lay) return; var w=lay.clientWidth,h=lay.clientHeight; if(w<2||h<2) return; var k=w+'x'+h+'@'+S.dpr; if(S.fit!==k){ S.fit=k; st.size(w,h,S.dpr); S.sig=''; } }
 function prepare(i,k){ if(S.busy||(S.w===k&&st)||S.dead[i+'/'+k]) return; clear(); var me=S.tok, box=doc.getElementById('mapbox'), W=PLAN[i][k]; if(!box) return; S.busy=true; S.w=k;
-  lib().then(function(){ if(me!==S.tok) return; lay=doc.createElement('div'); lay.className='wcine-lay'; lay.setAttribute('aria-hidden','true'); cv=doc.createElement('canvas'); lay.appendChild(cv); var n=doc.createElement('span'); n.textContent=NOTE[root.getAttribute('lang')]||NOTE.ko; lay.appendChild(n); box.appendChild(lay); st=USN_WARCINE[W[2]](cv,{preset:W[3],lite:LITE}); S.fit=''; fit(); st.render(0,14); S.busy=false; })
+  lib(W[2]).then(function(){ if(me!==S.tok) return; lay=doc.createElement('div'); lay.className='wcine-lay'; lay.setAttribute('aria-hidden','true'); cv=doc.createElement('canvas'); lay.appendChild(cv); var n=doc.createElement('span'); n.textContent=NOTE[root.getAttribute('lang')]||NOTE.ko; lay.appendChild(n); box.appendChild(lay); st=USN_WARCINE[W[2]](cv,{preset:W[3],lite:LITE}); S.fit=''; fit(); st.render(0,14); S.busy=false; })
   .catch(function(e){ if(window.console) console.info('[war-cine]',e&&e.message||e); if(me!==S.tok) return; S.dead[i+'/'+k]=1; clear(); }); }
 /* 느린 기기: 해상도를 두 번 낮춰 보고, 그래도 느리면 이 구간은 지도 연출만 쓴다 */
 function pace(ms){ S.n++; S.slow+=((ms>70?1:0)-S.slow)*.12; if(S.n>12&&S.slow>.75){ S.n=0; S.slow=0; if(S.dpr>.55){ S.dpr*=.68; S.fit=''; } else if(ms>220){ S.dead[S.i+'/'+S.w]=1; clear(); } } }

@@ -17,17 +17,17 @@
  },
  "crusades-map.html": {
   "verdict": "PASS",
-  "score": 87,
+  "score": 89,
   "hash": "b21b977ba482d4cf",
   "date": "2026-12-31",
   "scenes": [
    92,
-   93,
-   91,
+   96,
+   92,
    96,
    89,
-   92,
-   78
+   93,
+   83
   ],
   "why": []
  },
@@ -95,15 +95,15 @@
  "mongol-empire-map.html": {
   "verdict": "PASS",
   "score": 76,
-  "hash": "97e7bab012290056",
+  "hash": "08d44088b7219e92",
   "date": "2027-01-01",
   "scenes": [
    91,
    66,
    76,
-   85,
+   86,
    80,
-   82,
+   80,
    78
   ],
   "why": []
@@ -297,8 +297,8 @@
  "roman-empire-map.html": {
   "verdict": "PASS",
   "score": 93,
-  "hash": "a4a8081ae62a9f29",
-  "date": "2026-12-31",
+  "hash": "3c8e8cf6b16fe257",
+  "date": "2027-01-01",
   "scenes": [
    92,
    92,
@@ -306,7 +306,7 @@
    95,
    94,
    94,
-   95
+   94
   ],
   "why": []
  },

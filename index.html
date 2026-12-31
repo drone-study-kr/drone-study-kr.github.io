@@ -33,7 +33,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="https://usannote.com/icons/icon-192-bv6.png?v=43">
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
-<link rel="manifest" href="./manifest-bv6.webmanifest">
+<link rel="manifest" href="/manifest.json">
 <script async src="assets/usannote-logo-live.js?v=2.5.1"></script>
 <script async src="assets/usannote-loader.js?v=3.0.1" data-home></script>
 <script>
@@ -9219,7 +9219,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   if (pwaBtnEl) pwaBtnEl.addEventListener('click', pwaTrigger);
   var tpPwaBtnEl = document.getElementById('tpPwaBtn');
   if (tpPwaBtnEl) tpPwaBtnEl.addEventListener('click', pwaTrigger);
-  /* ── 설치 가능 조건: fetch 핸들러가 있는 서비스 워커(캐시 없음 통과형) — beforeinstallprompt 원탭 설치 팝업용 ── */
+  /* ── 서비스 워커(sw.js): 설치 가능 조건 + 오프라인 저장(HTML 은 새 화면 먼저, 정적 파일은 저장본 먼저) ── */
   try {
     if ('serviceWorker' in navigator){
       window.addEventListener('load', function(){
@@ -10976,7 +10976,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=7" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=2.2" defer></script>
+<script src="assets/shell/usn-shell.js?v=2.3" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.2.1" defer></script>
 </body>
 </html>

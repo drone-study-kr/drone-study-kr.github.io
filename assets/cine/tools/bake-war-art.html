@@ -4,7 +4,7 @@
 /* 지도 위 작은 말(배·비행기·성채·병사)을 3D 모형에서 구워 내는 작업용 쪽. 결과: ../art/war-art.webp + war-art.json */
 (function(){ var T=THREE,G=USN_FORGE,W=USN_WARCINE,PI=Math.PI; W.uT={value:0};
 /* war-cine 의 재질 코드를 빌리려고 작은 무대를 한 번 세운다 */
-var tmp=document.createElement('canvas'), St=W.siege(tmp,{lite:true,preset:'jerusalem'}), mats={}; St.scene.traverse(function(o){ if(o.material&&o.material.color){ var h=o.material.customProgramCacheKey&&o.material.customProgramCacheKey(); if(/rw,3/.test(h)) mats.stone=o.material; else if(/pl=smoothstep/.test(h)) mats.wood=o.material; } }); var Sea=W.sea(document.createElement('canvas'),{lite:true,preset:'midway'}); Sea.scene.traverse(function(o){ if(o.material&&o.material.customProgramCacheKey){ var h=o.material.customProgramCacheKey(); if(/vec2\(1.7,4.4\)/.test(h)) mats.steel=o.material; } });
+var mats=W.mats(); var Sea=W.sea(document.createElement('canvas'),{lite:true,preset:'midway'}); Sea.scene.traverse(function(o){ if(o.material&&o.material.customProgramCacheKey){ var h=o.material.customProgramCacheKey(); if(/vec2\(1.7,4.4\)/.test(h)) mats.steel=o.material; } });
 var R=new T.WebGLRenderer({canvas:document.getElementById('c'),alpha:true,antialias:true,preserveDrawingBuffer:true}); R.setClearColor(0,0); R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=1.25; R.shadowMap.enabled=true; R.shadowMap.type=T.PCFSoftShadowMap;
 function bg(f){ var o=f.out(),g=new T.BufferGeometry(); g.setAttribute('position',new T.BufferAttribute(o.p,3)); g.setAttribute('normal',new T.BufferAttribute(o.n,3)); g.setAttribute('uv',new T.BufferAttribute(o.u,2)); g.setAttribute('color',new T.BufferAttribute(o.c,3)); return g; }
 function bd(f){ var g=bg(f),a=g.attributes.color.array; for(var i=0;i<a.length;i++) a[i]=Math.pow(a[i],2.1); return g; }

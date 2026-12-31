@@ -1,7 +1,7 @@
 /* 우산노트 공용 셸 v1.2 (2026-12-31) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
-   1. 우측 하단 서명은 노란 우산 + 떨어지는 0·1 + usannote.com 하나만 쓴다. 글자 크기는 그 편의 원래 크기. 움직임은 CSS 만 쓰고 prefers-reduced-motion 이면 멈춘다
+   1. 우측 하단 서명은 슬림한 한 줄 우산 + usannote.com 하나만 쓴다. 우산은 채우지 않고, 알약 테두리와 떨어지는 숫자도 두지 않는다. 글자 크기는 그 편의 원래 크기
    2. 네이티브 <select> 를 쓰지 않는다. <usn-select> 또는 USHELL.menu 를 쓴다
    3. 위쪽 조작은 한 덩어리로 모은다. 지도 9편 = 캡슐 한 줄: 연표 · 단어집 · 범례 · 자막 · 공유 · 언어 · 설정 (가로·세로는 오른쪽 아래 2×2 에만 둔다)
       공유는 선 아이콘 하나다. 기기의 공유 창을 열고, 없으면 지금 해·장면·언어가 붙은 주소를 복사한다. 목록 카드에는 공유 버튼을 두지 않는다
@@ -239,8 +239,8 @@ function size(){ return land()?[innerHeight,innerWidth]:[innerWidth,innerHeight]
 function box(e){ var r=e.getBoundingClientRect(); if(!land()) return {l:r.left,t:r.top,r:r.right,b:r.bottom}; if(has('land-ccw')) return {l:innerHeight-r.bottom,t:r.left,r:innerHeight-r.top,b:r.right}; return {l:r.top,t:innerWidth-r.right,r:r.bottom,b:innerWidth-r.left}; }
 
 /* ═ 1. 서명 ═ */
-var DROPS=[[6,0,'1'],[13,1.1,'0'],[20,.45,'1'],[27,1.7,'0'],[10,2.1,'0'],[23.500,2.5,'1']];
-var MARK='<svg class="usn-umb" viewBox="0 0 34 36" aria-hidden="true"><g class="usn-rain">'+DROPS.map(function(x){ return '<text x="'+x[0]+'" y="0" style="animation-delay:-'+x[1]+'s">'+x[2]+'</text>'; }).join('')+'</g><path class="usn-can" d="M3 24C3 15.500 9 10.500 17 10.500S31 15.500 31 24c-2.500-2.100-5.200-2.100-7 0-2.100-2.100-4.900-2.100-7 0-2.100-2.100-4.900-2.100-7 0-1.800-2.100-4.500-2.100-7 0z"/><path class="usn-rod" d="M17 8v2.500M17 24v7a3 3 0 0 1-6 0"/></svg>';
+/* 홈 헤더의 공식 우산과 같은 한 줄 도형(index.html · usannote-loader.js). 채움·테두리·떨어지는 숫자는 쓰지 않는다 */
+var MARK='<svg class="usn-umb" viewBox="11.5 14.5 41 41" aria-hidden="true"><path d="M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85zM32 19.15v-2.8M32 38v11a4.5 4.5 0 0 1-9 0"/></svg>';
 var uw=$('#uw'), old=MAP?$('.wm'):uw||$('#usnWm'), fz=old?parseFloat(getComputedStyle(old).fontSize):0; fz=fz>8?fz:12;
 /* 명작관의 서명은 자료 출처 창을 여는 버튼이다. 원래 것(#uw)은 감춰 두고 대신 눌러 준다 */
 var wm=el(uw?'button':'span','usn-wm',MARK+'<b>usannote.com</b>'); if(uw){ wm.title=T('src'); wm.addEventListener('click',function(e){ e.stopPropagation(); uw.click(); }); } else wm.setAttribute('aria-hidden','true');
