@@ -5143,7 +5143,7 @@ function labProj(k){ return 'world'; }
 var SCENES = DATA.scenes.map(function(S){
   /* captionPad: 지역 장면의 2D 구도를 자막 높이만큼 아래로 넓힌다 */
   var vb0 = S.vb0 || S.vb || [0, 0, W0, H0], z = PJ.captionPad && vb0[2] < W0 * .9375 ? 1 / PJ.captionPad : 1, vbS = z === 1 ? vb0 : [vb0[0] - vb0[2] * (z - 1) / 2, vb0[1], vb0[2] * z, vb0[3] * z];
-  if (S.vb0) vbS = S.vb;   /* 2D 칸을 따로 정한 장면 */
+  if (S.vb0) vbS = S.vb; else if (EP.globe.region) vbS = [0, 0, W0, H0];   /* 2D 칸을 따로 정한 장면 */
   /* v2.1: 핀과 같은 날짜·같은 말을 되풀이하는 항로 라벨은 그리지 않는다 */
   (S.arrows || []).forEach(function(a, k, all){ a.dup = !!a.label && ((S.pins || []).some(function(p){ return USAN_GFX.sameFact(a.label, p.short); }) || all.some(function(b, m){ return m < k && b.label && USAN_GFX.sameFact(a.label, b.label); })); });
   return { no: S.no, year: S.year, step: S.step, stepYear: S.stepYear, tint: S.tint, reg: S.reg || '',
@@ -5154,12 +5154,24 @@ var SCENES = DATA.scenes.map(function(S){
 });
 /* 3D 를 못 쓰는 기기에서만: 평면 지도에 땅과 경계가 없으면 geo 에서 그린다 */
 window.USAN_FLAT = function(){
+  document.documentElement.classList.add('no-webgl');   /* 평면 지도를 감춰 두는 편(1차·2차 세계대전)도 이때는 보여 준다 */
   var G = window.__EP_GEO__, g = document.getElementById('regions'), b = document.getElementById('bases'); if (!G || !g || !b || g.firstChild || b.firstChild) return;
   function d(str){ return USN.decode(str).map(function(p){ return p.map(function(r){ var o = ''; for (var i = 0; i < r.length; i += 2){ var q = PROJ('', r[i], r[i + 1]); o += (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); } return o + 'Z'; }).join(''); }).join(''); }
   b.appendChild(el('path', { class:'base', d:d(G.land) }));
   Object.keys(G.regions).forEach(function(k){ g.appendChild(el('path', { class:'terr hidden', 'data-region':k, 'fill-rule':'evenodd', d:d(G.regions[k]) })); });
+  var RG = EP.globe.region; if (RG){   /* 좁은 지역 무대: 강과 그 장면의 나라·도시·강 이름도 함께 그린다 */
+    (G.rivers || []).forEach(function(r){ b.appendChild(el('path', { d:r.map(function(p, i){ var q = PROJ('', p[0], p[1]); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(''), fill:'none', stroke:'#4a8cc2', 'stroke-width':2.4, 'stroke-linecap':'round', opacity:.6 })); });
+    var n = el('g', { id:'flatNames' }); g.parentNode.insertBefore(n, document.getElementById('fronts'));
+  }
   if (cur >= 0) applyMap(SCENES[cur]);
 };
+function flatNames(S0){
+  var n = document.getElementById('flatNames'), RG = EP.globe.region; if (!n) return; var S = mergedScene(SCENES.indexOf(S0), I18N.ui), P = packOf(I18N.ui) || {}; n.textContent = '';
+  function put(t, lon, lat, a){ var q = PROJ('', lon, lat); a.x = q[0].toFixed(1); a.y = q[1].toFixed(1); a.stroke = '#0b1828'; a['stroke-width'] = 5; a['stroke-linejoin'] = 'round'; a.style = 'paint-order:stroke;font-weight:700'; n.appendChild(el('text', a)).textContent = t; }
+  (RG.rivers || []).forEach(function(w, i){ if ((S0.hideWater || []).indexOf(w[0]) < 0) put((P.riverlabs && P.riverlabs[i]) || w[0], w[1], w[2], { fill:'#6ea7d3', 'font-size':18, 'text-anchor':w[3] || 'middle' }); });
+  (S0.cities || []).forEach(function(c){ var p = RG.cities[c], q = PROJ('', p[0], p[1]); n.appendChild(el('circle', { cx:q[0].toFixed(1), cy:q[1].toFixed(1), r:4.6, fill:'#f3f8fe', stroke:'#0a1420' })); put('\u00a0\u00a0' + ((P.cities && P.cities[c]) || c), p[0], p[1] - .06, { fill:'#cbdcf0', 'font-size':19, 'text-anchor':'start' }); });
+  (S0.labs || []).forEach(function(l){ put((S.labTxt && S.labTxt[l[0]]) || faName(l[0]), l[1], l[2], { fill:'var(--' + l[0] + '-t)', 'font-size':l[3] ? 20 : 30, 'text-anchor':'middle' }); });
+}
 var LAB = DATA.labels;
 var N = SCENES.length;
 var FLOW = DATA.flow;
@@ -5315,6 +5327,7 @@ function refreshSealabTexts(){
     if (!t.getAttribute('data-river')) return; if (!t.getAttribute('data-ko')) t.setAttribute('data-ko', t.textContent.trim());
     t.textContent = (P && P.riverlabs && P.riverlabs[i]) || t.getAttribute('data-ko');
   });
+  if (cur >= 0) flatNames(SCENES[cur]);
 }
 function refreshArrowTexts(){
   $$('#map .albl, #map .flbl').forEach(function(t){
@@ -5783,6 +5796,7 @@ function applyMap(S){
   mb.style.aspectRatio = PJ.fixed ? (PJ.fixed === true ? W0 + ' / ' + H0 : PJ.fixed) : vb[2] + ' / ' + vb[3];
   $$('#map .river').forEach(function(e){ e.classList.toggle('hl', S.rivers.indexOf(e.getAttribute('data-river')) >= 0); });
   $$('#map .riverlab').forEach(function(e){ var r = e.getAttribute('data-river'); if (!r) return; var h = S.hideLab.indexOf(r) >= 0; e.classList.toggle('off', h); e.classList.toggle('on', !h && S.rivers.indexOf(r) >= 0); });
+  flatNames(S);
 }
 function applyLabels(S){
   var k = (S.vb ? S.vb[2] : W0) / WORLD_W;
@@ -14291,7 +14305,7 @@ failSafe=function(kind, err){
   var t=nowMs(); if(t-state.retryAt>60000) state.retry=0; state.retryAt=t;
   if(state.retry++<3){ showStatus(T('again'),2500); setTimeout(open3d, 250*state.retry); } else { state.can3d=false; flat(); }
 };
-flat=function(){ stopLoop(); state.mode='2d'; root.classList.remove('globe-on'); showStatus(T('noGL'),9000); try{ window.dispatchEvent(new Event('resize')); }catch(e){} };
+flat=function(){ if(window.USAN_FLAT) USAN_FLAT(); stopLoop(); state.mode='2d'; root.classList.remove('globe-on'); showStatus(T('noGL'),9000); try{ window.dispatchEvent(new Event('resize')); }catch(e){} };
 open3d=function(){
   if(!state.can3d||!ensureGL()){ state.can3d=false; flat(); return; }
   state.mode='3d'; root.classList.add('globe-on'); resizeCanvas();
