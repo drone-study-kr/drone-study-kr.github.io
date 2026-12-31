@@ -1,4 +1,4 @@
-/* 우산노트 라이브 아이콘 v1.9 (2026-12-31)
+/* 우산노트 라이브 아이콘 v2.0 (2026-12-31)
    비 = 첫 헤더 마크(2026-12-27)의 정갈한 0·1 아홉 줄 그대로: 글자 6.4 · 굵기 800 · 세로 간격 8 · #8FD7FF · 줄마다 5.4~6.9초에 한 바퀴
         글자 대부분은 농도 18% 로 옅게 깔리고, 밝은 무리만 줄마다 저마다의 때에 한 번씩 내려와 드문드문 보인다
    물리 = 지붕에 닿은 숫자가 금빛으로 튕기거나 곡면을 타고 흘러내린다(중력 · 되튐 · 스플래시 값은 v1.7 과 같다)
@@ -8,6 +8,7 @@
      접힌 슬림 우산이 0.35초 동안 올라옴 → easeOutBack 으로 활짝 → 사방으로 0·1 스플래시, 우산 아래의 비가 위에서부터 걷힘 → 기본 반복(합쳐 1.85초)
      마크가 화면에 처음 들어올 때 한 번만 재생한다(IntersectionObserver). 홈 첫 화면(#usanSplash)이 덮고 있으면 걷히기 시작할 때까지 접힌 채 기다린다
      크기를 늘리지 않고 path 의 점을 옮기므로 선 굵기(3.2)와 꼭지 정점(돌출 0px)은 모든 프레임에서 같다
+     그 뒤로는 setTheme 으로 색이 바뀔 때마다(홈의 탭) 보이는 마크가 0.26초 동안 접혔다가 바로 다시 '팡!' 펴진다. 접히는 중에 또 누르면 색만 바뀌고 이어서 한 번만 펴진다
      prefers-reduced-motion: reduce 이면 처음부터 펴진 우산. 끄려면 data-usan-logo-live='{"intro":false}'
 
    쓰는 법
@@ -139,12 +140,24 @@
       return { k: k, dy: u < RISE ? 4 - 7 * (1 - r * r * r) : -3 * (1 - k), hand: back((u - RISE - .14) / .36), tau: u - RISE };
     }
 
+    /* ───── 접었다 다시 펴기 ───── u: 접기 시작한 뒤의 초, f: 접기 시작할 때의 모습. 다 접히면 올라오는 동작 없이 곧바로 intro() 의 '팡!' 으로 이어진다
+       wet: 0 = 지붕이 비를 막고 있음 ~ 1 = 다 접혀 비가 우산 자리를 그대로 지나감 */
+    var FOLD = .26;
+    function refold(u, f) {
+      if (u >= FOLD) return intro(RISE + u - FOLD);
+      var z = clamp(u / FOLD, 0, 1); z = z * z * (3 - 2 * z);
+      return { k: f.k * (1 - z), dy: f.dy + (-3 - f.dy) * z, hand: Math.max(0, f.hand * (1 - 1.5 * z)), tau: -1, wet: f.wet + (1 - f.wet) * z };
+    }
+    /* 펴지는 도중에 다시 접을 때 이어받을 모습 */
+    function now(o) { return o ? { k: o.k, dy: o.dy, hand: o.hand, wet: o.wet >= 0 ? o.wet : 1 - clamp((o.tau - CAUGHT + .1) / .95, 0, 1) } : { k: 1, dy: 0, hand: 1, wet: 0 }; }
+
     /* g: 2D 컨텍스트, px: 캔버스 한 변(픽셀), t: 초, tone: { rain: 비 색, k: 0 = 기본 금빛 ~ 1 = 카테고리 색 위의 밝은 금빛 }, o: intro() 의 값(펴지는 중일 때만) */
     function draw(g, px, t, view, frame, tone, o) {
       var lift = tone ? tone.k : 0, rain = tone ? tone.rain : RAIN, gold = blend(GOLD, GOLD2, lift), warm = blend(WARM, GOLD2, lift);
       var B = build(view, frame), k = px / B.s, i, j, big = '800 ' + RFS + 'px ' + FONT;
       var held = o ? o.tau - CAUGHT : 1e9;                   /* 지붕이 비를 막기 시작한 뒤의 초. 음수면 아직 접혀 있어 비가 그대로 지나간다 */
-      var dim = o ? .5 * (1 - clamp(held, 0, 1)) : 0;        /* 펴지는 동안은 걷히는 비가 보이게 조금 진하게 */
+      var wet = o && o.wet >= 0 ? o.wet : null;              /* 접히는 중 */
+      var dim = o ? .5 * (1 - clamp(held, 0, 1)) * (wet === null ? 1 : wet) : 0;        /* 펴지는 동안은 걷히는 비가 보이게 조금 진하게 */
       g.setTransform(k, 0, 0, k, -B.x0 * k, -B.y0 * k);
       g.save(); g.lineCap = g.lineJoin = 'round'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
       if (frame) { g.beginPath(); rr(g, 4.6, 4.6, 54.8, 11.6); g.clip(); }
@@ -161,16 +174,17 @@
           var n = mod(j, c.per); if (B.calm && n !== c.on) continue;
           var base = B.calm ? SOFT : rain, a = B.calm ? .74 : Math.max(wave(y, mod(s, 64), c.v), dim), near = c.stop - yc, col = base, q = 0;
           if (a < .015) { if (y > 60) break; continue; }
-          if (near <= 0) { if (held > -.1) a *= clamp((yc - c.stop + 4 - 62 * Math.pow((held + .1) / .95, 1.3)) / 9, 0, 1); }   /* 이미 지나간 비는 위에서부터 걷힌다 */
-          else if (held + near / c.v > 0) {
-            if (c.sel[n] && near < 7) { q = 1 - near / 7; q *= q * clamp((held + .3) / .3, 0, 1); col = blend(base, warm, q); a += (.92 - a) * q; }   /* 튕길 숫자는 닿기 직전 금빛으로 */
-            else if (near < 1.4) a *= near / 1.4;
+          if (near <= 0) { if (wet !== null) a *= clamp((62 * wet - (yc - c.stop)) / 9, 0, 1); else if (held > -.1) a *= clamp((yc - c.stop + 4 - 62 * Math.pow((held + .1) / .95, 1.3)) / 9, 0, 1); }   /* 이미 지나간 비는 위에서부터 걷힌다 */
+          else if (wet !== null || held + near / c.v > 0) {
+            if (c.sel[n] && near < 7) { q = 1 - near / 7; q *= q * (wet === null ? clamp((held + .3) / .3, 0, 1) : 1 - wet); col = blend(base, warm, q); a += (.92 - a) * q; }   /* 튕길 숫자는 닿기 직전 금빛으로 */
+            else if (near < 1.4) a *= wet === null ? near / 1.4 : near / 1.4 + (1 - near / 1.4) * wet;
           }
           if (a < .015) continue;
           g.font = q ? '800 ' + (RFS + (FS - RFS) * q).toFixed(2) + 'px ' + FONT : big; g.fillStyle = ink(col, a); g.fillText(c.ch[n], c.x, y - (RMID - MID) * q);
         }
       }
       g.font = '700 ' + FS + 'px ' + FONT;
+      if (wet !== null) { held = 1e9; g.globalAlpha = 1 - wet; }   /* 접히는 동안 튕기던 숫자와 빛은 옅어진다 */
       /* 지붕에 맞고 튕겨 흘러내리는 숫자 */
       for (i = 0; i < B.drops.length; i++) {
         var d = B.drops[i], u = mod(t - d.t0, d.L) * HZ; if (u >= d.len - 1 || u > held * HZ) continue;
@@ -192,6 +206,7 @@
           g.fillStyle = ink([255, 226, 150], w * 1.2); g.beginPath(); g.arc(h.x + Math.cos(an) * sp * v, h.y + Math.sin(an) * sp * v + 26 * v * v, .5 * (1 - .5 * z), 0, 2 * PI); g.fill();
         }
       }
+      g.globalAlpha = 1;
       if (o) {
         if (o.tau > .1) splash(g, o.tau - .1, rain, gold);
         /* 지금 우산이 차지한 자리를 지운다. 우산은 SVG 가 그린다 */
@@ -210,7 +225,7 @@
         g.restore();
       }
     }
-    return { STILL: STILL, RAIN: RAIN, draw: draw, build: build, shape: shape, intro: intro, DONE: DONE };
+    return { STILL: STILL, RAIN: RAIN, draw: draw, build: build, shape: shape, intro: intro, refold: refold, now: now, FOLD: FOLD, DONE: DONE };
   }
 
   var C = core(), STILL = -2;
@@ -245,9 +260,16 @@
   function step(it, t) {
     if (reduced) { it.intro = null; return null; }                                   /* 동작 줄이기: 처음부터 펴진 우산 */
     if (frozen !== null) return frozenU === null || !it.parts ? null : C.intro(frozenU);
+    if (it.fold !== null) { var f = C.refold(t - it.fold, it.from); if (!f) it.fold = null; return f; }
     if (it.intro === null) return null;
     if (it.intro === 'wait') { if (!it.met || !live() || covered()) return C.intro(0); it.intro = t; }
     var o = C.intro(t - it.intro); if (!o) it.intro = null; return o;
+  }
+  /* 색이 바뀔 때: 보이는 마크를 접었다가 다시 편다. 처음 펴지기를 기다리는 마크와 화면 밖의 마크는 그대로 둔다 */
+  function flap(it) {
+    var t = now(); if (!it.parts || !it.seen || it.intro === 'wait' || !live() || covered()) return;
+    if (it.fold !== null && t - it.fold < C.FOLD) return;
+    it.from = C.now(step(it, t)); it.intro = null; it.fold = t;
   }
   /* SVG 우산의 점을 옮긴다. o 가 null 이면 원래 도형으로 되돌린다 */
   function pose(it, o) {
@@ -329,12 +351,12 @@
     try { D.dispatchEvent(new CustomEvent('usannote:theme', { detail: { key: k } })); } catch (e) {}
   }
   function dress() {
-    var k = findKey(want); if (theme && theme.key === k) return;
+    var k = findKey(want), again = !!theme; if (theme && theme.key === k) return;
     var base = map.fallback, c = k === 'all' ? base : map.categories[k].color;
     theme = { key: k, bg: c, dome: mixHex(c, base, .6), line: base, on: k === 'all' ? 0 : 1 };
     /* 비: '전체'는 원래 하늘색, 카테고리는 theme-map.json 의 color 를 밝힌 파스텔(그 색 바탕 위에서도 또렷하게) */
     theme.tone = { rain: k === 'all' ? C.RAIN : rgb(mixHex(c, '#FFFFFF', .16)), k: theme.on };
-    skin(); list.forEach(function (it) { wear(it); }); banner(k); sync();
+    skin(); list.forEach(function (it) { wear(it); if (again) flap(it); }); banner(k); sync();
   }
   function setTheme(k) {
     want = k; if (map) return dress(); if (asked) return; asked = true;
@@ -355,7 +377,7 @@
 
   function mount(host, o) {
     if (!host || host.__usanLive) return host && host.__usanLive; o = o || {};
-    var it = { host: host, view: o.view || [0, 0, 64], frame: o.frame !== false ? true : 0, seen: true, met: false, intro: null, px: 0, l0: 0 }, cv = it.cv = D.createElement('canvas'), v = it.view;
+    var it = { host: host, view: o.view || [0, 0, 64], frame: o.frame !== false ? true : 0, seen: true, met: false, intro: null, fold: null, from: null, px: 0, l0: 0 }, cv = it.cv = D.createElement('canvas'), v = it.view;
     it.a = it.b = { rain: C.RAIN, k: 0 };
     cv.setAttribute('aria-hidden', 'true'); cv.className = 'usan-live-cv';
     cv.style.cssText = 'position:absolute;display:block;pointer-events:none;max-width:none;left:' + v[0] / .64 + '%;top:' + v[1] / .64 + '%;width:' + v[2] / .64 + '%;height:' + v[2] / .64 + '%';
@@ -384,13 +406,13 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '1.9', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge,
+    version: '2.0', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge,
     draw: function (g, px, t, view, frame, u) { C.draw(g, px, t, view || [0, 0, 64], frame !== false, null, u >= 0 ? C.intro(u) : null); },
-    build: C.build, shape: C.shape, intro: C.intro,
+    build: C.build, shape: C.shape, intro: C.intro, refold: C.refold,
     /* 검사용: freeze(비의 시각, '팡!'이 시작된 뒤의 초) · replay() = 다시 펴기 */
     freeze: function (t, u) { frozen = t; frozenU = u >= 0 ? u : null; sync(); }, resume: function () { frozen = frozenU = null; sync(); },
-    replay: function () { if (!reduced) list.forEach(function (it) { if (it.parts) it.intro = 'wait'; }); sync(); },
-    state: function () { return { reduced: reduced, hidden: D.hidden, running: !!raf, theme: theme && theme.key, icons: list.map(function (i) { return { state: i.state, px: i.px, worker: !!i.worker, intro: i.intro }; }) }; }
+    replay: function () { if (!reduced) list.forEach(function (it) { if (it.parts) { it.fold = null; it.intro = 'wait'; } }); sync(); },
+    state: function () { return { reduced: reduced, hidden: D.hidden, running: !!raf, theme: theme && theme.key, icons: list.map(function (i) { return { state: i.state, px: i.px, worker: !!i.worker, intro: i.intro, fold: i.fold }; }) }; }
   };
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', scan);
   if (W.USAN_LOGO_THEME) setTheme(W.USAN_LOGO_THEME);
