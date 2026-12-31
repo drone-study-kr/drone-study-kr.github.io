@@ -1,9 +1,9 @@
-/* 우산노트 공용 로딩 화면 v2.2 (2026-12-31)
+/* 우산노트 공용 로딩 화면 v2.3 (2026-12-31)
    지도 9편 · museum/ 12편 · specials/ 5편이 함께 쓰는 단일 스크립트. 모양은 이 파일에서만 바꾼다.
 
-   · 우산: index.html 헤더의 공식 라인 우산과 같은 path. 홈 첫 화면처럼 금색 네모 테두리 없이 쓴다
+   · 우산: index.html 헤더의 공식 라인 우산과 같은 path. 홈 첫 화면처럼 금색 네모 테두리 없이 쓴다. 안쪽 면은 카테고리 시그니처 색(색을 못 찾으면 네이비)
    · 우산에 맞고 튕기는 비: 헤더와 같은 assets/usannote-logo-live.js 를 불러 얹는다(v1.0 의 라이브 아이콘을 합침). 못 불러오면 조용한 비만 보인다
-   · 배경: 홈 카드 띠와 같은 카테고리 6색의 어두운 그라데이션 + 은은한 노랑·흰색 0·1 비. 우산 아래는 비어 있다
+   · 배경: 홈 카드 띠와 같은 카테고리 6색의 어두운 그라데이션 + 0 하나, 1 하나씩 드문드문 천천히 떨어지는 비(세로로 줄지어 채우지 않는다). 우산 아래는 비어 있다
      색은 자동으로 정해진다. ① <meta name="usan-theme" content="war"> ② assets/theme-map.json 의 파일 이름
      ③ 홈(index.html) 카드의 data-topic ④ 모두 없으면 딥 네이비. 새 작품은 홈 카드만 올리면 되고 따로 적을 것이 없다
      색 값도 assets/theme-map.json 한 곳에만 있다(이 파일과 index.html 에는 없다)
@@ -51,7 +51,7 @@
 
   if (/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
 
-  var LIVE_URL = new URL('usannote-logo-live.js?v=1.2', BASE).href;
+  var LIVE_URL = new URL('usannote-logo-live.js?v=1.3', BASE).href;
   var FADE = 700, HUD_DELAY = 380, HUD_FADE = 520;
   var isMap = /-map(\.html)?$/.test(location.pathname);
   var TXT = { ko: '불러오는 중', en: 'Loading', ja: '読み込み中', 'zh-TW': '載入中', 'zh-CN': '加载中' };
@@ -63,13 +63,15 @@
     return 'rgb(' + c.map(function (v) { return Math.round(Math.max(0, Math.min(255, l + (v - l) * 1.5)) * k); }).join(',') + ')';
   }
   function glow(n) { var h = THEMES[n]; return 'radial-gradient(120% 80% at 50% 44%,' + shade(h, .56) + ' 0,' + shade(h, .31) + ' 48%,' + shade(h, .14) + ' 100%)'; }
+  /* 바탕색과 우산 안쪽 색 */
+  function paint() { root.style.setProperty('--usl-base', shade(THEMES[theme], .31)); root.style.setProperty('--usl-umb', THEMES[theme]); }
   function setTheme(n, from) {
     if (!n || (n === theme && from === themeFrom)) return;
     theme = n; themeFrom = from;
     if (window.UsannoteLoader) { window.UsannoteLoader.theme = n; window.UsannoteLoader.themeFrom = from; }
     if (!el) return;
     var t = el.querySelector('.usl-th'); t.style.background = glow(n); t.style.opacity = 1;
-    root.style.setProperty('--usl-base', shade(THEMES[n], .31));
+    paint();
   }
   function fromMeta() { var m = doc.querySelector('meta[name="usan-theme"]'), n = known(m && m.content); if (n) setTheme(n, 'meta'); return !!n; }
   /* 주소 → 홈을 기준으로 한 경로. '/museum/cosmic-zoom.html' 과 '/museum/cosmic-zoom' 은 같다 */
@@ -118,59 +120,42 @@
       'background:radial-gradient(120% 80% at 50% 44%,#1a3150 0,#0E1B2B 48%,#070e18 100%);transition:opacity ' + FADE + 'ms ease;-webkit-user-select:none;user-select:none}' +
     '#usLoader.usl-out{opacity:0;pointer-events:none}' +
     '#usLoader .usl-th{position:absolute;inset:0;opacity:0;transition:opacity .4s ease}' +
+    '#usLoader .usl-u path:first-child{fill:var(--usl-umb,#12294B);transition:fill .4s ease}' +
     '#usLoader .usl-bg{position:absolute;inset:0;background:center/cover no-repeat;opacity:.2}' +
-    '#usLoader .usl-c{position:absolute;top:0;height:100%;width:18px;margin-left:-9px;overflow:hidden}' +
-    '#usLoader .usl-d{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;' +
-      'font:700 var(--f)/1.24 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;will-change:transform;animation:usl-fall var(--t) linear var(--s) infinite}' +
-    '#usLoader .usl-d i{font-style:normal}' +
-    '@keyframes usl-fall{from{transform:translateY(-100%)}to{transform:translateY(190px)}}' +
+    '#usLoader .usl-n{position:absolute;top:-24px;width:20px;margin-left:-10px;text-align:center;opacity:0;font:700 var(--f)/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;' +
+      'will-change:transform,opacity;animation:usl-fall var(--t) linear var(--s) infinite}' +
+    '@keyframes usl-fall{0%{transform:none;opacity:0}12%,80%{opacity:var(--a)}100%{transform:translateY(calc(100vh + 48px));opacity:0}}' +
     '#usLoader .usl-u{position:absolute;left:50%;top:46%;width:var(--w);height:calc(var(--w)*43/42);margin:calc(var(--w)*-43/84) 0 0 calc(var(--w)*-.5);overflow:visible}' +
     /* 64×64 우산 좌표 상자. 라이브 비가 이 좌표에 맞춰 그려진다 */
     '#usLoader .usl-l{position:absolute!important;left:calc(50% - var(--w)*32/42);top:calc(46% - var(--w)*34.5/42);width:calc(var(--w)*64/42);height:calc(var(--w)*64/42);opacity:.8}' +
     /* 우산에서 멀어질수록 옅어져 뒤쪽 비와 이어진다 */
     '#usLoader .usl-l canvas{-webkit-mask-image:radial-gradient(46% 66% at 50% 80%,#000 28%,rgba(0,0,0,.45) 58%,transparent 100%);mask-image:radial-gradient(46% 66% at 50% 80%,#000 28%,rgba(0,0,0,.45) 58%,transparent 100%);animation:usl-in .6s ease backwards}' +
     '@keyframes usl-in{from{opacity:0}}' +
-    '#usLoader .usl-roof{transition:opacity .5s}#usLoader.usl-live .usl-roof{opacity:0}' +
     '#usLoader .usl-b{position:absolute;left:50%;top:calc(46% + var(--w)*.512 + 34px);width:132px;height:2px;margin-left:-66px;border-radius:2px;background:rgba(244,201,93,.2);overflow:hidden}' +
     '#usLoader .usl-b i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#c99a3a,#f4c95d 70%,#ffe6a3);transform-origin:left;transform:scaleX(.03);animation:usl-fill 16s cubic-bezier(.12,.62,.24,1) forwards}' +
     '@keyframes usl-fill{to{transform:scaleX(.94)}}' +
     '#usLoader .usl-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}' +
-    '@media (prefers-reduced-motion:reduce){#usLoader .usl-d{animation-play-state:paused}}' +
+    '@media (prefers-reduced-motion:reduce){#usLoader .usl-n{animation-play-state:paused}}' +
     '@media print{#usLoader{display:none}}';
 
   /* ───── 비 ───── */
   var seed = 7;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  function column(left, height, size, alpha) {
-    var n = 6 + Math.floor(rnd() * 5), gold = rnd() < .45, h = '', dur = 5.5 + rnd() * 5, i;
-    for (i = 0; i < n; i++) {
-      /* 아래쪽(앞머리)이 가장 밝고 위로 갈수록 옅다 */
-      var a = alpha * Math.pow((i + 1) / n, 1.5);
-      h += '<i style="color:rgba(' + (gold ? '244,201,93' : '232,240,255') + ',' + a.toFixed(3) + ')">' + (rnd() < .5 ? 0 : 1) + '</i>';
-    }
-    return '<div class="usl-c" style="left:' + left + (height ? ';height:' + height : '') + '"><div class="usl-d" style="--f:' + size + 'px;--t:' + dur.toFixed(2) + 's;--s:-' + (rnd() * dur).toFixed(2) + 's">' + h + '</div></div>';
-  }
+  /* 양옆: 한 자리에 숫자 하나씩, 드문드문 천천히. 우산 바로 위의 비는 live() 가 맡는다 */
   function rain() {
-    var h = '', per = Math.min(44, Math.ceil(Math.max(innerWidth || 0, screen.width || 0) / 2 / 25)), i, x, y;
+    var h = '', wide = Math.max(innerWidth || 0, screen.width || 0), lane = Math.max(36, wide / 22), per = Math.ceil(wide / 2 / lane), k = 0, i;
     for (i = 0; i < per; i++) [-1, 1].forEach(function (s) {
-      var gap = i * 25 + rnd() * 8;
-      h += column('calc(50% ' + (s < 0 ? '-' : '+') + ' (var(--w)*.58 + ' + gap.toFixed(1) + 'px))', '', 11 + Math.floor(rnd() * 6), .3 + rnd() * .32);
+      var t = 18 + rnd() * 9, x = (i + .15 + rnd() * .6) * lane;
+      h += '<i class="usl-n" style="left:calc(50% ' + (s < 0 ? '-' : '+') + ' (var(--w)*.66 + ' + x.toFixed(1) + 'px));--f:' + (12 + Math.floor(rnd() * 5)) + 'px;--a:' + (.3 + rnd() * .3).toFixed(2) + ';--t:' + t.toFixed(1) + 's;--s:-' + (rnd() * t).toFixed(1) + 's;color:' + (k % 3 === 1 ? '#F4C95D' : '#E8F0FF') + '">' + (k++ % 2) + '</i>';
     });
-    h += '<div class="usl-roof">';
-    /* 라이브 비가 올 때까지 우산 위로 떨어지는 비: 갓 곡선(중심 32, 반지름 18) 바로 안쪽에서 끝나 갓 뒤로 숨는다 */
-    for (x = 17; x <= 47; x += 5) {
-      if (x === 32) continue;
-      y = 38 - 18 * Math.sqrt(1 - Math.pow((x - 32) / 18, 2)) + 1;
-      h += column('calc(50% + var(--w)*' + ((x - 32) / 42).toFixed(4) + ')', 'calc(46% - var(--w)*' + ((43 / 2 - (y - 13)) / 42).toFixed(4) + ')', 11, .3 + rnd() * .3);
-    }
-    return h + '</div>';
+    return h;
   }
 
   /* 우산에 맞고 튕기는 비(헤더와 같은 코드). 3D 준비로 바빠도 끊기지 않게 워커가 그린다 */
   function live(me) {
     function on() {
       if (el !== me || me.usl || !window.UsanLogoLive) return;
-      me.usl = window.UsanLogoLive.mount(me.querySelector('.usl-l'), { view: [-28, -64, 120], frame: false, worker: true });
+      me.usl = window.UsanLogoLive.mount(me.querySelector('.usl-l'), { view: [-28, -64, 120, 'calm'], frame: false, worker: true });
       if (me.usl) me.classList.add('usl-live');
     }
     if (window.UsanLogoLive) return on();
@@ -201,7 +186,7 @@
     el.innerHTML = '<div class="usl-th"' + (theme ? ' style="opacity:1;background:' + glow(theme) + '"' : '') + '></div><div class="usl-bg"></div><div aria-hidden="true">' + rain() + '</div><div class="usl-l" aria-hidden="true"></div>' + UMBRELLA + '<div class="usl-b" aria-hidden="true"><i></i></div><span class="usl-t">' + TXT[lang()] + '</span>';
     var img = isMap && veil();
     if (img) el.querySelector('.usl-bg').style.backgroundImage = 'url("' + img + '")';
-    if (theme) root.style.setProperty('--usl-base', shade(THEMES[theme], .31));
+    if (theme) paint();
     root.classList.add('usl');
     root.appendChild(el); /* body 가 만들어지기 전이라 html 바로 아래에 둔다 */
     live(el);
@@ -273,12 +258,12 @@
     setTimeout(function () {
       if (me.usl) me.usl.destroy();
       me.remove(); if (el !== me) return;
-      el = null; root.classList.remove('usl'); root.style.removeProperty('--usl-base');
+      el = null; root.classList.remove('usl'); root.style.removeProperty('--usl-base'); root.style.removeProperty('--usl-umb');
       window.UsannoteLoader.shown = false;
     }, FADE + 60);
   }
 
-  window.UsannoteLoader = { version: '2.2', shown: true, theme: '', themeFrom: '' };
+  window.UsannoteLoader = { version: '2.3', shown: true, theme: '', themeFrom: '' };
   findTheme();
   show();
   if (!isMap) addEventListener('error', function (e) { if (!errAt && !done && e.error) errAt = Date.now(); });

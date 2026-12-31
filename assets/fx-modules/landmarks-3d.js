@@ -1,4 +1,4 @@
-/* USANNOTE · landmarks-3d v1.0.0
+/* USANNOTE · landmarks-3d v1.1.0
    Twenty low-poly landmark miniatures, built from code only (no model, texture or font files).
    Shared by every episode: no episode data in here.
 
@@ -771,10 +771,12 @@ function create(THREE, o) {
 }
 
 root.USANNOTE_LANDMARKS = {
-  version: '1.0.0', create: create, load: load, validate: validate, stateAt: stateAt, formatYear: formatYear,
+  version: '1.1.0', create: create, load: load, validate: validate, stateAt: stateAt, formatYear: formatYear,
   isMobile: isMobile, pixelRatio: pixelRatio, createRenderer: createRenderer, ids: function () { return Object.keys(B); },
   /* add your own: register('id', function (k) { k.box(w,h,d, x,y,z, k.C.gold) }) */
-  register: function (id, fn) { B[id] = fn; }, palette: C
+  register: function (id, fn) { B[id] = fn; }, palette: C,
+  /* v1.1.0: the kit and the builders, for renderers without three.js (assets/monuments/) */
+  Kit: Kit, builders: B, mix: mixc, rnd: rnd
 };
 K.C = C;
 })(typeof globalThis !== 'undefined' ? globalThis : window);
