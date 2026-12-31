@@ -281,8 +281,8 @@
  "roman-empire-map.html": {
   "verdict": "PASS",
   "score": 93,
-  "hash": "a4a8081ae62a9f29",
-  "date": "2026-12-31",
+  "hash": "3c8e8cf6b16fe257",
+  "date": "2027-01-01",
   "scenes": [
    92,
    92,
@@ -290,7 +290,7 @@
    95,
    94,
    94,
-   95
+   94
   ],
   "why": []
  },
