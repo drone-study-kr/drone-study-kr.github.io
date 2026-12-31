@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v1.1 (2026-12-31) — 지도 9 · museum 12 · specials 4 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v1.1 (2026-12-31) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 우측 하단 서명은 노란 우산 + 떨어지는 0·1 + usannote.com 하나만 쓴다. 글자 크기는 그 편의 원래 크기. 움직임은 CSS 만 쓰고 prefers-reduced-motion 이면 멈춘다
@@ -258,6 +258,8 @@ var set=null;
 function closeSet(){ if(!set) return; var s=set; set=null; d.removeEventListener('pointerdown',s.out,true); w.removeEventListener('keydown',s.key,true); s.el.remove(); B.set.setAttribute('aria-expanded','false'); }
 /* 4×2 박스에서는 박스 아래(가로로 누운 폰은 박스 왼쪽)에 둔다 */
 function setAt(x,b){ if(MAP){ U.place(x,b); return; } var q=b.parentNode.getBoundingClientRect(), low=innerHeight<=520;
+  /* 90도 돌린 화면(html.ux-land): 설정 창도 같이 돌려 박스 왼쪽에 둔다 */
+  if(land()){ x.style.maxHeight=(innerWidth-16)+'px'; x.style.transformOrigin='0 0'; x.style.transform='rotate(90deg)'; x.style.left=(innerWidth-8)+'px'; x.style.top=Math.max(8,q.top-8-x.offsetWidth)+'px'; return; }
   x.style.maxHeight=(low?innerHeight-16:innerHeight-q.bottom-16)+'px'; x.style.left=Math.max(8,(low?q.left-8:q.right)-x.offsetWidth)+'px'; x.style.top=(low?8:q.bottom+8)+'px'; }
 function openSet(b){
   if(set){ closeSet(); return; } U.closeMenu();
