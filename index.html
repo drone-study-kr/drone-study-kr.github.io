@@ -1195,7 +1195,7 @@ header.top{border-bottom:1px solid var(--hdr-line);padding-bottom:9px}
   --hdr-pill-obg:rgba(244,201,93,.20); --hdr-pill-obd:rgba(244,201,93,.74); --hdr-pill-oink:#FFE9A8;
   --hdr-mark-glow:rgba(244,201,93,.20); --hdr-mark-sh:rgba(0,0,0,.42);
   --tab-track:#F6F2E9; --tab-idle:#5E584B; --sbt-bd:#D8D0BE; --sbt-active-bd:#D9A726; --sbt-active-bg:#FFF6DC;
-  --fav-star:#E5A817; --fav-star-bd:#C58F0C; --fav-card-bg:#FFF7DF; --fav-card-bd:#E8C055; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.20);
+  --fav-star:#D4AF37; --fav-star-bd:#B8922B; --fav-card-bg:#FFF7DF; --fav-card-bd:#E8C055; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.20);
 }
 html[data-theme="dark"]{
   --hdr-bg:#07111e; --hdr-ink:#F4F8FF; --hdr-sub:rgba(255,255,255,.72);
@@ -1204,7 +1204,7 @@ html[data-theme="dark"]{
   --hdr-pill-obg:rgba(244,201,93,.18); --hdr-pill-obd:rgba(244,201,93,.72); --hdr-pill-oink:#FFE9A8;
   --hdr-mark-glow:rgba(244,201,93,.18); --hdr-mark-sh:rgba(0,0,0,.55);
   --tab-track:#0d1929; --tab-idle:#b6c7dc; --sbt-bd:#2f4660; --sbt-active-bd:#F4C95D; --sbt-active-bg:#3a3420;
-  --fav-star:#E5A817; --fav-star-bd:#C58F0C; --fav-card-bg:#2A2514; --fav-card-bd:#8a6a1c; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.14);
+  --fav-star:#D4AF37; --fav-star-bd:#B8922B; --fav-card-bg:#2A2514; --fav-card-bd:#8a6a1c; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.14);
 }
 html[data-theme="pink"]{
   --hdr-bg:#8E1747; --hdr-ink:#FFFFFF; --hdr-sub:rgba(255,255,255,.80);
@@ -1213,7 +1213,7 @@ html[data-theme="pink"]{
   --hdr-pill-obg:rgba(244,201,93,.22); --hdr-pill-obd:rgba(244,201,93,.78); --hdr-pill-oink:#FFE9A8;
   --hdr-mark-glow:rgba(244,201,93,.22); --hdr-mark-sh:rgba(60,0,20,.45);
   --tab-track:#fff4f9; --tab-idle:#7a4a61; --sbt-bd:#eabfd2; --sbt-active-bd:#D9A726; --sbt-active-bg:#FFF6DC;
-  --fav-star:#E5A817; --fav-star-bd:#C58F0C; --fav-card-bg:#FFF7E2; --fav-card-bd:#E8C055; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.18);
+  --fav-star:#D4AF37; --fav-star-bd:#B8922B; --fav-card-bg:#FFF7E2; --fav-card-bd:#E8C055; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.18);
 }
 html[data-theme="orange"]{
   --hdr-bg:#8F513B; --hdr-ink:#FFFFFF; --hdr-sub:rgba(255,255,255,.94);
@@ -1222,7 +1222,7 @@ html[data-theme="orange"]{
   --hdr-pill-obg:rgba(244,201,93,.22); --hdr-pill-obd:rgba(244,201,93,.80); --hdr-pill-oink:#FFE9A8;
   --hdr-mark-glow:rgba(244,201,93,.22); --hdr-mark-sh:rgba(46,20,12,.45);
   --tab-track:#EFE5DC; --tab-idle:#6E4B3A; --sbt-bd:#DDCCC0; --sbt-active-bd:#D9A726; --sbt-active-bg:#FFF6DC;
-  --fav-star:#E5A817; --fav-star-bd:#C58F0C; --fav-card-bg:#FFF7E2; --fav-card-bd:#E8C055; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.18);
+  --fav-star:#D4AF37; --fav-star-bd:#B8922B; --fav-card-bg:#FFF7E2; --fav-card-bd:#E8C055; --fav-bar:#E5A817; --fav-glow:rgba(229,168,23,.18);
 }
 
 /* ① 브랜드 헤더 — 딥 네이비 밴드 (좌측 18px 기준선은 .wrap 그대로 유지) */
@@ -1289,7 +1289,7 @@ html:not([data-lang="ko"]) .subtab{min-height:34px;padding:0 10px;font-size:12px
 /* ── ⭐ 즐겨찾기 활성화 시각화 (#40815) — 별 골드 채움 + 팝 · 카드 좌측 골드 바 · 상단 별 필터 힌트 ── */
 .bm-btn[aria-pressed="true"]{background:var(--gold-soft);border-radius:8px}
 .bm-btn[aria-pressed="true"] svg path{fill:var(--fav-star);stroke:var(--fav-star-bd)}
-.bm-btn.bm-pop svg{animation:bmPop .2s cubic-bezier(.34,1.56,.64,1)}
+.bm-btn.bm-pop svg{animation:bmPop .15s cubic-bezier(.34,1.56,.64,1)}
 @keyframes bmPop{0%{transform:scale(.8)}55%{transform:scale(1.38) rotate(-8deg)}100%{transform:scale(1) rotate(0)}}
 @media (prefers-reduced-motion:reduce){.bm-btn.bm-pop svg{animation:none}}
 .card.acc.c34.is-fav,.card.acc.c34.is-rome.is-fav{
@@ -1945,7 +1945,7 @@ html[data-theme="navy"] header.top{
   --hdr-pill-obg:rgba(244,201,93,.18); --hdr-pill-obd:rgba(244,201,93,.70); --hdr-pill-oink:#FFE9A8;
   --hdr-mark-glow:rgba(244,201,93,.16); --hdr-mark-sh:rgba(0,0,0,.5);
   --tab-track:transparent; --tab-idle:#B9C2CF; --sbt-bd:rgba(242,239,230,.18); --sbt-active-bd:#F4C95D; --sbt-active-bg:rgba(244,201,93,.14);
-  --fav-star:#F4C95D; --fav-star-bd:#D9A726; --fav-card-bg:rgba(244,201,93,.07); --fav-card-bd:rgba(244,201,93,.55); --fav-bar:#F4C95D; --fav-glow:rgba(244,201,93,.12);
+  --fav-star:#D4AF37; --fav-star-bd:#B8922B; --fav-card-bg:rgba(244,201,93,.07); --fav-card-bd:rgba(244,201,93,.55); --fav-bar:#F4C95D; --fav-glow:rgba(244,201,93,.12);
   --hdr-line:rgba(242,239,230,.12); --nav-bg:transparent; --nav-bd:rgba(242,239,230,.12);
   --ftr-top-line:rgba(242,239,230,.12); --ftr-ink:#F2EFE6; --ftr-sub:#B9C2CF; --ftr-dim:#8E9AB0; --ftr-gold:#F4C95D; --ftr-gold-hi:#F4C95D;
   --ftr-chip-bg:rgba(242,239,230,.04); --ftr-chip-bd:rgba(242,239,230,.16); --ftr-chip-hbg:rgba(244,201,93,.14);
@@ -3066,11 +3066,11 @@ html:not([data-theme="navy"]) body .card.acc.c34 > .c34-thumb{ width:52px; heigh
   html body .card.acc.c34 .c34-head h3{ font-size:14px!important; letter-spacing:-.04em!important; }
 }
 
-/* ② 카테고리별 고정 단색 — 2026-12-31: 편마다 달랐던 색을 6개 카테고리 1색씩으로 통일 (좌측 5px 띠 + 연도 칩) */
+/* ② 카테고리별 고정 단색 — 2026-12-31: 편마다 달랐던 색을 6개 카테고리 1색씩으로 통일 (좌측 3.5px 띠 + 연도 칩) */
 /* 색 값은 assets/theme-map.json 한 곳에만 있다. usannote-loader.js(data-home)가 카드의 data-topic 을 보고 --card-accent 를 넣는다 */
 [data-topic],.card.acc.c34{ --topic:var(--card-accent,#0E1B2B); }
 html body .card.acc.c34::before{
-  content:""; position:absolute; left:0; top:0; bottom:0; width:5px; border-radius:12px 0 0 12px;
+  content:""; position:absolute; left:0; top:0; bottom:0; width:3.5px; border-radius:12px 0 0 12px;
   background:var(--topic,#0E1B2B); pointer-events:none;
 }
 /* 즐겨찾기 카드도 띠는 카테고리 색 그대로 (즐겨찾기 표시는 별 + 옅은 배경) */
@@ -3119,8 +3119,8 @@ html body .card.acc.c34 .c34-head .meta{ max-width:min(180px,100%); box-sizing:b
 html body .card.acc.c34 .c34-sub .sig{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
 html body .card.acc.c34 > .c34-thumb{ flex:0 0 auto; max-width:100%; }
 
-/* ③ 좌측 주제별 포인트 바 3px → 5px (카드 12px 라운드에 맞춰 좌측 둥글게) */
-html body .card.acc.c34::before{ width:5px; border-radius:12px 0 0 12px; }
+/* ③ 좌측 주제별 포인트 바 3.5px (2026-12-31: 5px 에서 30% 얇게. 카드 12px 라운드에 맞춰 좌측 둥글게) */
+html body .card.acc.c34::before{ width:3.5px; border-radius:12px 0 0 12px; }
 
 /* ④ ↑ 맨 위로 — 슬림 36×36 · 11px 라운드 · 반투명 글래스 · right 12 / bottom 16 · scrollY>220 상시 노출 */
 html #toTopBtn.astra-top{
@@ -4112,15 +4112,40 @@ html body .card.acc.c34.is-cat-pick > .c34-thumb::before{
 html[data-lang] body main .card.acc.c34{
   grid-template-columns:calc(var(--mo-th) + var(--mo-tg)) minmax(0,1fr) repeat(3, var(--mo-u)) !important;
 }
-/* 즐겨찾기 별은 썸네일 왼쪽 위(2026-12-31). 제목은 별이 있던 자리까지 넓게 쓴다 */
-html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn{
-  grid-column:1 !important; grid-row:1 !important; justify-self:start !important; align-self:start !important;
-  width:28px !important; height:28px !important; min-width:28px !important; margin:5px 0 -28px 5px !important; border-radius:50% !important;
-  background:rgba(10,20,36,.66) !important;
+/* ═══ 즐겨찾기 별 공용 규격(2026-12-31) — 지도 · 명작관 · 앞으로 나올 과학·문학·자격증 카드가 모두 이 한 곳을 쓴다 ═══
+   자리 썸네일 왼쪽 위 6px · 동그라미 28px 딥 네이비 50% · 별 17px, 테두리 1.5px · 빈 별 흰색, 등록 #D4AF37 채움(--fav-star, 위쪽 '즐겨찾기만 보기' 별과 같은 색) · 누르는 범위 44×44px · 전환 150ms
+   새 카드 붙이는 법: 썸네일과 같은 크기의 <span class="bm-slot">(누름 통과) 안에 .bm-btn[data-bm] 을 넣는다. 5개국어·모든 화면에서 자리가 같다 */
+html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn,
+html[data-lang] body main .bm-slot > .bm-btn{
+  width:28px !important; height:28px !important; min-width:28px !important; padding:0 !important; border-radius:50% !important;
+  background:rgba(14,30,54,.5) !important; pointer-events:auto; transition:background-color .15s ease,transform .15s ease;
 }
-html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn svg{ width:16px; height:16px; }
-html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn svg path{ stroke:#fff; }
-html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn[aria-pressed="true"] svg path{ fill:#F4C95D; stroke:#F4C95D; }
+html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn::after,
+html[data-lang] body main .bm-slot > .bm-btn::after{ content:""; position:absolute; inset:-8px; border-radius:50%; }
+html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn svg,
+html[data-lang] body main .bm-slot > .bm-btn svg{ width:17px; height:17px; filter:drop-shadow(0 0 1px rgba(14,30,54,.75)); }
+html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn svg path,
+html[data-lang] body main .bm-slot > .bm-btn svg path{ fill:transparent; stroke:#fff; stroke-width:1.5px; vector-effect:non-scaling-stroke; transition:fill .15s ease,stroke .15s ease; }
+html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn[aria-pressed="true"] svg path,
+html[data-lang] body main .bm-slot > .bm-btn[aria-pressed="true"] svg path{ fill:#D4AF37; stroke:#D4AF37; }
+@media (hover:hover){
+html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn:hover,
+html[data-lang] body main .bm-slot > .bm-btn:hover{ background:rgba(14,30,54,.72) !important; }
+}
+@media (prefers-reduced-motion:reduce){
+html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn,
+html[data-lang] body main .bm-slot > .bm-btn,
+html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn svg path,
+html[data-lang] body main .bm-slot > .bm-btn svg path{ transition:none; }
+}
+/* 위쪽 '즐겨찾기만 보기' 별: 켜졌을 때 카드의 별과 같은 색 */
+html[data-lang] body main .plainbar .pb-actions .fav-btn[aria-pressed="true"] svg path{ fill:var(--fav-star); stroke:var(--fav-star); }
+/* 즐겨찾기한 지도 카드: 왼쪽 선은 카테고리 색 하나만(금색 선을 겹치지 않는다). 표시는 별과 옅은 바탕이 맡는다 */
+html[data-theme] body main .card.acc.c34.is-fav{ border-left:0 !important; }
+.bm-slot{ position:absolute; pointer-events:none; }
+html[data-lang] body main .bm-slot > .bm-btn{ position:absolute; left:6px; top:6px; margin:0; }
+/* 지도 카드는 격자 칸에 놓는다: 아래 여백 -28px 은 제목 줄 높이를 늘리지 않기 위한 값 */
+html[data-lang] body main .card.acc.c34 > .c34-head > .bm-btn{ grid-column:1 !important; grid-row:1 !important; justify-self:start !important; align-self:start !important; margin:6px 0 -28px 6px !important; }
 /* 제목·설명: overflow:hidden 경계를 글자보다 2px 왼쪽에 두어 첫 획이 잘리지 않게 한다 (글자 위치는 그대로) */
 html[data-lang] body main .card.acc.c34 > .c34-head > h3{ min-width:0 !important; margin-left:-2px !important; padding-left:2px !important; }
 html[data-lang] body main .card.acc.c34 > .c34-sub > .sig{ min-width:0 !important; margin-left:-2px !important; padding-left:2px !important; padding-right:0 !important; }
@@ -4845,7 +4870,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 :is(#mw3,#sci3,#mus3) h2{margin:0;font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--ink)}:is(#mw3,#sci3,#mus3) .mw3-lead{margin:4px 0 16px;font-size:14px;line-height:1.5;color:var(--muted)}
 :is(#mw3,#sci3,#mus3) ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;margin:0;padding:0;list-style:none}:is(#mw3,#sci3,#mus3) li{margin:0;padding:0}
 :is(#mw3,#sci3,#mus3) a{display:block;color:inherit;text-decoration:none;border-radius:12px}:is(#mw3,#sci3,#mus3) a:focus-visible{outline:2px solid #C8962E;outline-offset:4px}
-:is(#mw3,#sci3,#mus3) li{display:flex}:is(#mw3,#sci3,#mus3) a{position:relative;flex:1 1 auto;min-width:0;padding-left:12px}:is(#mw3,#sci3,#mus3) a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:12px 0 0 12px;background:var(--topic)}
+:is(#mw3,#sci3,#mus3) li{display:flex}:is(#mw3,#sci3,#mus3) a{position:relative;flex:1 1 auto;min-width:0;padding-left:12px}:is(#mw3,#sci3,#mus3) a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.5px;border-radius:12px 0 0 12px;background:var(--topic)}
 :is(#mw3,#sci3,#mus3) img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#0c1b31}
 :is(#mw3,#sci3,#mus3) h3{margin:10px 0 0;font-size:15.5px;font-weight:800;line-height:1.35;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}:is(#mw3,#sci3,#mus3) li p{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--muted);text-wrap:pretty}
 html[data-lang="ko"] :is(#mw3,#sci3,#mus3),html[data-lang="en"] :is(#mw3,#sci3,#mus3){word-break:keep-all;overflow-wrap:break-word}html:not([data-lang="ko"]) :is(#mw3,#sci3,#mus3) :is(h2,h3){letter-spacing:0}
@@ -4853,12 +4878,9 @@ html[data-lang="ko"] :is(#mw3,#sci3,#mus3),html[data-lang="en"] :is(#mw3,#sci3,#
 /* 과학·우주 탭(#sci3) · 3D 명작관 탭(#mus3): 같은 카드 모양을 그대로 쓰고 여백·칸 수만 다르다 */
 :is(#sci3,#mus3){max-width:760px;margin:14px auto 34px}:is(#sci3,#mus3) li.is-cat-pick a::after{content:var(--cf-pick,"추천");position:absolute;top:6px;right:6px;padding:2px 6px;border-radius:6px;background:#F4C95D;color:#132340;font-family:var(--sans);font-size:9.5px;font-weight:900;line-height:1.3;white-space:nowrap}
 @media(min-width:900px){:is(#sci3,#mus3){max-width:100%}:is(#sci3,#mus3) ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* 명작관 카드의 즐겨찾기 별: 사진 왼쪽 위의 작은 동그라미(지도 카드와 같은 모양). .bm-slot 은 사진과 같은 크기의 빈 틀(누름 통과)이고,
-   링크(a) 밖이라 별을 눌러도 작품이 열리지 않는다. 누르는 범위는 보이는 동그라미까지만 */
+/* 즐겨찾기 별: 모양은 머리말의 '즐겨찾기 별 공용 규격'이 맡고, 여기서는 썸네일 틀의 자리만 정한다. 링크(a) 밖이라 별을 눌러도 작품이 열리지 않는다 */
 :is(#mw3,#sci3,#mus3) li{position:relative}:is(#mw3,#sci3,#mus3) li[hidden],#mw3[hidden]{display:none}
-:is(#mw3,#sci3,#mus3) .bm-slot{position:absolute;left:12px;right:0;top:0;aspect-ratio:16/9;pointer-events:none}
-:is(#mw3,#sci3,#mus3) .bm-btn{position:absolute;left:6px;top:6px;width:30px;height:30px;margin:0;border-radius:50%;background:rgba(10,20,36,.66);pointer-events:auto}
-:is(#mw3,#sci3,#mus3) .bm-btn svg{width:17px;height:17px}:is(#mw3,#sci3,#mus3) .bm-btn svg path{stroke:#fff}:is(#mw3,#sci3,#mus3) .bm-btn[aria-pressed="true"] svg path{fill:#F4C95D;stroke:#F4C95D}
+:is(#mw3,#sci3,#mus3) .bm-slot{left:12px;right:0;top:0;aspect-ratio:16/9}
 /* 폰 2칸(전 언어): 제목이 되도록 한 줄에 들어가게 글자를 칸 폭에 맞춘다. --ttl = 그 언어의 가장 긴 제목 길이 ÷ 글자 크기. 더 긴 제목을 넣으면 이 값만 키운다. 영어는 가장 긴 제목이 두 줄이 되는 값 */
 html:not([data-lang="ko"]):not([data-lang="en"]) body :is(#mw3,#sci3,#mus3) h3{word-break:normal;overflow-wrap:anywhere}
 @media(max-width:560px){html body :is(#mw3,#sci3,#mus3) h3{font-size:clamp(12px,calc((50vw - 37px)/var(--ttl,9.6)),15.5px)}html[data-lang="en"] :is(#mw3,#sci3,#mus3){--ttl:10.5}html[data-lang="ja"] :is(#mw3,#sci3,#mus3){--ttl:11.1}html:is([data-lang="zh-TW"],[data-lang="zh-CN"]) :is(#mw3,#sci3,#mus3){--ttl:10.1}}
