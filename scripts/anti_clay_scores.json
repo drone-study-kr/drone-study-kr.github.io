@@ -2,16 +2,16 @@
  "bible-map.html": {
   "verdict": "PASS",
   "score": 87,
-  "hash": "1c081706471add3d",
+  "hash": "9b2a097212e7f0ad",
   "date": "2027-01-01",
   "scenes": [
-   90,
+   89,
    90,
    88,
    82,
-   88,
+   89,
    84,
-   95
+   96
   ],
   "why": []
  },
@@ -379,13 +379,13 @@
  "world-civ-map.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "f02b38e7d2e4bd81",
+  "hash": "fa5395a903c981fc",
   "date": "2027-01-01",
   "scenes": [
    85,
    95,
    85,
-   91,
+   90,
    87,
    94,
    95
