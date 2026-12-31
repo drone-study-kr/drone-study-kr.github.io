@@ -723,6 +723,8 @@
     })();
   }
   function stopVoice() { voice = false; if (au) au.pause(); paint(); }
+  /* 화면을 벗어나면(usannote-audio-guard.js) 버튼도 꺼짐으로 되돌린다. 다시 누르면 멈춘 자리부터 */
+  D.addEventListener('usannote:hold', function () { if (voice) stopVoice(); });
 
   /* ── 자막 ── */
   var srcText = '', parts = [], pi = 0, partAt = 0, partFor = 0;

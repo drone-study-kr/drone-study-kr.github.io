@@ -29,9 +29,9 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 @media (prefers-reduced-motion:reduce){html.us-boot body *{transition:none!important}}
 </style>
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="assets/usannote-audio-guard.js?v=1.0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script defer src="assets/usannote-hud.js?v=1.1"></script>
+<script defer src="assets/usannote-hud.js?v=1.2.2"></script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1420">
 <meta name="description" content="1939년 폴란드 침공에서 1945년 종전까지 — 2차 세계대전 10장면 인터랙티브 지도와 음성 도슨트">
@@ -12029,7 +12029,7 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   var n = 0; (function w(){ var m = doc.getElementById('gvCapMain'); if (!m){ if (n++ < 800) setTimeout(w, 25); return; } fit(); new MutationObserver(fit).observe(m, { childList:true, characterData:true, subtree:true }); window.addEventListener('resize', function(){ setTimeout(fit, 60); }); setInterval(function(){ if (!doc.hidden) fit(); }, 500); })();
 })();
 </script>
-<script src="assets/map-fix/map-fix.js?v=8" defer></script>
+<script src="assets/map-fix/map-fix.js?v=9" defer></script>
 <script src="assets/page-i18n.js?v=1.1"></script>
 <script src="assets/battle-ambience/battle-ambience.js?v=1.0" defer></script>
 <script src="assets/battle-ambience/ambience-ui.js?v=1.1" defer></script>

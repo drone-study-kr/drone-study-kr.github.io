@@ -1,0 +1,202 @@
+/* 우산노트 화면 이탈 자동 일시정지 v1.0 (2026-12-31)
+   지도 · museum/ · specials/ 전편이 함께 쓴다. <head> 맨 앞에서 defer 없이 불러야 한다(다른 스크립트보다 먼저 소리를 등록하기 위해).
+
+   화면을 벗어날 때(visibilitychange → hidden, pagehide)
+     1) 재생 중인 이야기·이어 듣기·장면 넘김을 각 편의 일시정지로 멈춘다 → 버튼도 ▶ 로 바뀐다
+     2) 모든 <audio>/<video>(문서에 붙지 않은 new Audio() 포함)를 pause()
+     3) 모든 AudioContext 를 suspend()
+     4) requestAnimationFrame 을 세워 둔다
+   돌아왔을 때
+     화면 그리기만 다시 돌린다. 이야기와 소리는 멈춘 그대로이고, 방문자가 재생이나 소리 켜기를 누르면 멈춘 자리부터 이어진다.
+     스크립트가 스스로 부르는 play()·resume() 은 그때까지 받아들이지 않는다.
+
+   이벤트: document 에 'usannote:hold'(멈춤) · 'usannote:release'(방문자가 다시 재생). 상태: USAN_GUARD.state() */
+(function () {
+  'use strict';
+  if (window.USAN_GUARD) return;
+  var W = window, D = document;
+  var hidden = false;     /* 화면을 벗어나 있다 */
+  var locked = false;     /* 돌아왔지만 아직 재생을 누르지 않았다 */
+  var tapAt = -1e9;       /* 방문자가 마지막으로 누른 시각 */
+  var TAP = 1000;
+  var media = [], ctxs = [], resumeAt = null;
+
+  function add(list, x) { if (list.indexOf(x) < 0) list.push(x); }
+  function tapped() { return !hidden && performance.now() - tapAt < TAP; }
+  function $(s) { return D.querySelector(s); }
+  function attr(s, k, v) { var e = $(s); return !!e && e.getAttribute(k) === v; }
+  function quiet(p) { if (p && p.catch) p.catch(function () {}); return p; }
+
+  /* ───── 1. 편별 재생 상태와 일시정지 ───── */
+  function film(n) { return { on: function () { return !!W[n].playing; }, stop: function () { W[n].pause(); } }; }
+  function state(n, k) { return { on: function () { return !!W[n].state()[k]; }, stop: function () { W[n].pause(); } }; }
+  var MAP = {
+    on: function () {
+      var a = $('#docentAudio');
+      return !!(a && !a.paused && !a.ended) || attr('#docentAllBtn', 'data-on', 'true') || attr('#docentBtn', 'data-state', 'playing') || attr('#play', 'data-on', 'true') || gates().some(function (g) { return g.state().playing; });
+    },
+    stop: function () {
+      var a = $('#docentAudio'), src = a && a.src;
+      if (a && src && !a.paused && !a.ended && a.currentTime > 0) resumeAt = { el: a, src: src, t: a.currentTime };
+      gates().forEach(function (g) { if (g.pause && g.state().playing) g.pause(); });
+      /* 연출(단계 공개)이 버튼을 가로채지 않게 하고 원래 버튼의 '정지'를 그대로 쓴다 */
+      var pass = W.USAN_VOICE_PASS; W.USAN_VOICE_PASS = true;
+      try {
+        if (attr('#docentAllBtn', 'data-on', 'true')) $('#docentAllBtn').click();
+        else if (attr('#docentBtn', 'data-state', 'playing')) $('#docentBtn').click();
+        if (attr('#play', 'data-on', 'true')) $('#play').click();
+      } finally { W.USAN_VOICE_PASS = pass; }
+      if (a && !a.paused) a.pause();   /* 한국사 지도의 재생 시계는 요소에 따로 만든 pause() 를 쓴다 */
+    }
+  };
+  function gates() { return [W.USAN_DGATE, W.SIEGE1453].filter(function (g) { return g && g.state; }); }
+  var PAGE = {
+    '100-inventions-3d': { on: function () { return !!W.INVENT100.info().playing; }, stop: function () { W.INVENT100.stop(); } },
+    'cosmic-zoom': state('COSMIC', 'play'),
+    'earth-time-machine-3d': state('GTM', 'playing'),
+    'impact-to-humans-3d': state('IMPACT', 'playing'),
+    'naval-battles-12-3d': film('NAVAL'),
+    'silkroad-trade-3d': { on: function () { return !!W.SR.st.play; }, stop: function () { $('#play').click(); } },
+    /* world-architecture-3d 는 이야기 재생과 소리가 없다. 화면 그리기만 세운다 */
+    '20000-leagues-3d': film('NAUTILUS'), 'chibi-battle-3d': film('CHIBI'),
+    'divine-comedy-3d': film('COMEDY'), 'journey-to-the-west-3d': film('XIYOUJI')
+  };
+  var name = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  /* 목록에 없는 새 작품은 페이지가 내보내는 window.USANNOTE_WORK = { playing, pause, … } 를 그대로 쓴다 */
+  var WORK = { on: function () { return !!W.USANNOTE_WORK.playing(); }, stop: function () { W.USANNOTE_WORK.pause(); } };
+  var page = /-map$/.test(name) ? MAP : PAGE[name] || WORK;
+  /* 아직 준비 중이라 API 가 없으면 재생 중이 아닌 것으로 본다 */
+  function playing() { try { return page.on(); } catch (e) { return false; } }
+  function stopPage() { if (playing()) { try { page.stop(); } catch (e) {} } }
+
+  /* ───── 2. <audio> · <video> ───── */
+  var MP = W.HTMLMediaElement && W.HTMLMediaElement.prototype, play = MP && MP.play;
+  if (play) MP.play = function () {
+    add(media, this);
+    if (!this.muted && (hidden || locked)) {
+      if (!tapped()) return Promise.reject(new DOMException('화면을 벗어나 일시정지된 상태입니다', 'AbortError'));
+      release();
+    }
+    var r = resumeAt, el = this;
+    if (r && r.el === el) {
+      resumeAt = null;
+      /* 같은 장면을 다시 틀면 처음이 아니라 멈춘 자리부터 */
+      if (r.src === el.src && Math.abs(el.currentTime - r.t) > 0.3) {
+        var seek = function () { try { el.currentTime = r.t; } catch (e) {} };
+        if (el.readyState > 0) seek(); else el.addEventListener('loadedmetadata', seek, { once: true });
+      }
+    }
+    return play.apply(this, arguments);
+  };
+  /* 멈춰 있는 동안 진행 바를 끌어 옮겼으면 옮긴 자리부터 */
+  D.addEventListener('seeking', function (e) { if (resumeAt && resumeAt.el === e.target) resumeAt.t = e.target.currentTime; }, true);
+  function stopMedia() {
+    [].forEach.call(D.querySelectorAll('audio,video'), function (m) { add(media, m); });
+    media.forEach(function (m) { try { if (!m.paused) m.pause(); } catch (e) {} });
+  }
+
+  /* ───── 3. AudioContext ───── */
+  function own(c) {
+    var it = { c: c, want: false, resume: c.resume, suspend: c.suspend };
+    ctxs.push(it);
+    c.resume = function () {
+      if (hidden || locked) { it.want = true; return Promise.resolve(); }
+      return it.resume.apply(c, arguments);
+    };
+    c.suspend = function () { it.want = false; return it.suspend.apply(c, arguments); };
+    /* 전화·다른 앱 때문에 끊겼던 소리를 브라우저가 스스로 되살리는 경우까지 막는다 */
+    c.addEventListener('statechange', function () {
+      if (c.state === 'closed') ctxs.splice(ctxs.indexOf(it), 1);
+      else if ((hidden || locked) && c.state === 'running') sleep(it);
+    });
+    if (hidden || locked) sleep(it);
+    return c;
+  }
+  function sleep(it) { it.want = true; try { quiet(it.suspend.call(it.c)); } catch (e) {} }
+  function stopContexts() { ctxs.forEach(function (it) { if (it.c.state === 'running') sleep(it); }); }
+  ['AudioContext', 'webkitAudioContext'].forEach(function (k) {
+    var AC = W[k];
+    if (!AC || !W.Proxy || !W.Reflect) return;
+    W[k] = new Proxy(AC, { construct: function (t, a, n) { return own(Reflect.construct(t, a, n)); } });
+  });
+
+  /* ───── 4. 화면 그리기 ───── */
+  var raf = W.requestAnimationFrame, caf = W.cancelAnimationFrame, wait = [], fake = -1, real = {};
+  W.requestAnimationFrame = function (f) {
+    if (!hidden) return raf.call(W, f);
+    wait.push({ id: fake, f: f });
+    return fake--;
+  };
+  W.cancelAnimationFrame = function (id) {
+    if (id >= 0 || id === undefined || id === null) return caf.call(W, id);
+    wait = wait.filter(function (w) { return w.id !== id; });
+    if (real[id]) { caf.call(W, real[id]); delete real[id]; }
+  };
+  function wakeFrames() {
+    var list = wait; wait = [];
+    list.forEach(function (w) { real[w.id] = raf.call(W, function (t) { delete real[w.id]; run(w.f, t); }); });
+  }
+  /* 이미 예약돼 있던 한 장은 그대로 그려지고, 그 안에서 다시 예약하는 것부터 세워 둔다 */
+  function run(f, t) { if (hidden) wait.push({ id: fake--, f: f }); else f(t); }
+
+  /* ───── 5. 멈춤 · 복귀 · 다시 재생 ───── */
+  function tell(n) { try { D.dispatchEvent(new Event('usannote:' + n)); } catch (e) {} }
+  function hold() {
+    if (hidden) return;
+    hidden = locked = true; tapAt = -1e9;
+    stopPage(); stopMedia(); stopContexts();
+    tell('hold');
+  }
+  function show() {
+    if (!hidden || D.visibilityState === 'hidden') return;
+    /* 벗어나 있는 동안 준비가 끝나 스스로 시작한 재생도 멈춘 채로 보여 준다 */
+    stopPage(); stopMedia(); stopContexts();
+    hidden = false;
+    wakeFrames();
+  }
+  function release() {
+    if (!locked || hidden) return;
+    locked = false;
+    ctxs.forEach(function (it) { if (it.want) { it.want = false; quiet(it.resume.call(it.c)); } });
+    tell('release');
+  }
+  var poll = 0, wantSound = false;
+  /* 소리 켜기 버튼을 눌러 켠 상태가 되었는지 */
+  var SOUND = '#snd,#sound,#ambSw,#usnHud [data-k="audio"]';
+  function soundOn() {
+    return ['#snd', '#sound', '#ambSw'].some(function (s) { return attr(s, 'aria-pressed', 'true') || attr(s, 'aria-checked', 'true') || attr(s, 'data-on', '1'); });
+  }
+  function onTap(e) {
+    if (!locked || hidden || !e.isTrusted) return;
+    tapAt = performance.now();
+    if (e.type === 'click' && e.target && e.target.closest && e.target.closest(SOUND)) wantSound = true;
+    /* 화면을 한 번 눌러 재생하는 지도(0.4초 뒤), 장면을 옮긴 뒤 저절로 시작하는 연출, 받아 오는 데 시간이 걸리는 장면까지 잠깐 지켜본다 */
+    clearInterval(poll);
+    var n = 0;
+    poll = setInterval(look, 250);
+    setTimeout(look, 0);
+    function look() {
+      if (locked && !hidden && (playing() || (wantSound && soundOn()))) release();
+      wantSound = false;
+      if (!locked || hidden || ++n > 24) clearInterval(poll);
+    }
+  }
+  W.addEventListener('click', onTap, true);
+  W.addEventListener('pointerup', onTap, true);
+  W.addEventListener('keydown', onTap, true);
+
+  D.addEventListener('visibilitychange', function () { if (D.hidden) hold(); else show(); }, true);
+  W.addEventListener('pagehide', hold, true);
+  W.addEventListener('pageshow', show, true);
+
+  W.USAN_GUARD = {
+    version: '1.0', hold: hold, show: show,
+    state: function () {
+      return {
+        hidden: hidden, locked: locked, playing: playing(), waitingFrames: wait.length,
+        media: media.map(function (m) { return { src: m.currentSrc || m.src, paused: m.paused, muted: m.muted, t: m.currentTime }; }),
+        contexts: ctxs.map(function (it) { return it.c.state; })
+      };
+    }
+  };
+})();

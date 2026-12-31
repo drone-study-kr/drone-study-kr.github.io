@@ -94,7 +94,7 @@ doc.addEventListener('siege:end',function(){ stay(); if(has('mv-explore')||!sieg
   /* 다음 장면부터는 원래의 '전체 재생'이 끝까지 잇는다. 한 번도 화면을 누르지 않은 방문에는 브라우저가 소리를 막으므로 장면만 넘긴다 */
   /* 2~8장면은 순차 공개가 스스로 시작한다. 재생 버튼을 또 누르면 도리어 멈춘다 */ if(window.USAN_DGATE) return;
   setTimeout(function(){ var ua=navigator.userActivation; if(cur()!==n||playing()||has('mv-explore')||(ua&&!ua.hasBeenActive)) return; var b=doc.getElementById('docentAllBtn')||doc.getElementById('gvPlay'); if(b&&b.getAttribute('aria-pressed')!=='true') b.click(); },700); },NEXT); });
-doc.addEventListener('pointerdown',stay,true); doc.addEventListener('keydown',stay,true); doc.addEventListener('exp:scene',function(){ if(siege()&&cur()!==siege().scene) stay(); });
+doc.addEventListener('usannote:hold',stay); doc.addEventListener('pointerdown',stay,true); doc.addEventListener('keydown',stay,true); doc.addEventListener('exp:scene',function(){ if(siege()&&cur()!==siege().scene) stay(); });
 
 /* ═ ③ 단계 배지 ═  장면 제목 곁의 한 줄 */
 var bd=null; function badge(){ var s=siege(), g=dg(), ph=g&&g.on?$('#dgBar .utg-ph'):null, on=!has('mv-explore')&&((!!s&&s.on())||!!(ph&&ph.textContent)); if(!on){ if(bd) bd.hidden=true; return; } if(!bd){ bd=doc.createElement('span'); bd.id='sgStage'; }

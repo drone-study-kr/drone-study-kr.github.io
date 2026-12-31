@@ -29,9 +29,9 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 @media (prefers-reduced-motion:reduce){html.us-boot body *{transition:none!important}}
 </style>
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="assets/usannote-audio-guard.js?v=1.0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script defer src="assets/usannote-hud.js?v=1.1"></script>
+<script defer src="assets/usannote-hud.js?v=1.2.2"></script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1420">
 <meta name="description" content="아브라함에서 사도 바울까지 — 성경 지도 8장면 인터랙티브 지도와 음성 도슨트">
@@ -11820,7 +11820,7 @@ else window.addEventListener('load', function(){ setTimeout(boot, 60); });
   requestAnimationFrame(loop);
 })();
 </script>
-<script src="assets/map-fix/map-fix.js?v=8" defer></script>
+<script src="assets/map-fix/map-fix.js?v=9" defer></script>
 <script id="bible-quality-js">
 /* ═══ 상단 [표준 | 풀 연출] = 지구본 화질 ═══
    같은 3D 지구본의 그림 품질만 바꾼다(다른 화면으로 갈아타지 않는다). 풀 연출은 고화질 셰이더·상세 지구 그림을 쓴다. 두 화질 모두 화면 배율은 1.5 이하 */
