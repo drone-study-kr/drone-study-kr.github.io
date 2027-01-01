@@ -1,0 +1,296 @@
+{
+ "atlas": {
+  "ko": "문학 지도",
+  "en": "Literary Atlas",
+  "ja": "文学の地図",
+  "zh-TW": "文學地圖",
+  "zh-CN": "文学地图"
+ },
+ "desc": {
+  "ko": "읽은 만큼 안개가 걷히는 3D 문학 지도입니다.",
+  "en": "A 3D atlas of books whose fog lifts only as far as you have read.",
+  "ja": "読んだところまで霧が晴れる3D文学地図です。",
+  "zh-TW": "讀到哪裡，迷霧就散到哪裡的3D文學地圖。",
+  "zh-CN": "读到哪里，迷雾就散到哪里的3D文学地图。"
+ },
+ "books": {
+  "ko": "책 고르기",
+  "en": "Choose a book",
+  "ja": "本を選ぶ",
+  "zh-TW": "選擇書籍",
+  "zh-CN": "选择书籍"
+ },
+ "close": {
+  "ko": "닫기",
+  "en": "Close",
+  "ja": "閉じる",
+  "zh-TW": "關閉",
+  "zh-CN": "关闭"
+ },
+ "real": {
+  "ko": "실제 지리",
+  "en": "Real",
+  "ja": "実在の地理",
+  "zh-TW": "真實地理",
+  "zh-CN": "真实地理"
+ },
+ "inferred": {
+  "ko": "추정 경로",
+  "en": "Inferred",
+  "ja": "推定の経路",
+  "zh-TW": "推定路線",
+  "zh-CN": "推定路线"
+ },
+ "imagined": {
+  "ko": "상상 세계",
+  "en": "Imagined",
+  "ja": "想像の世界",
+  "zh-TW": "想像世界",
+  "zh-CN": "想象世界"
+ },
+ "real_d": {
+  "ko": "지금의 지도에서 확인되는 곳입니다. 땅에 꽂힌 핀과 이어진 선으로 그립니다.",
+  "en": "Can be checked on a modern map. Drawn as a pin in the ground and an unbroken line.",
+  "ja": "現在の地図で確かめられる場所です。地面に立つピンと、つながった線で描きます。",
+  "zh-TW": "可在今天的地圖上核實。以插在地面的圖釘和連續的線表示。",
+  "zh-CN": "可在今天的地图上核实。以插在地面的图钉和连续的线表示。"
+ },
+ "inferred_d": {
+  "ko": "책이 정확히 적지 않아 전승이나 연구를 따라 놓은 자리입니다. 끊긴 고리와 끊긴 선으로 그립니다.",
+  "en": "The book is not exact, so tradition or scholarship supplies the position. Drawn as a broken ring and a dashed line.",
+  "ja": "本に正確な記述がなく、伝承や研究に従って置いた位置です。途切れた輪と破線で描きます。",
+  "zh-TW": "書中沒有確切寫明，依傳說或研究標出的位置。以斷開的圓環和虛線表示。",
+  "zh-CN": "书中没有确切写明，依传说或研究标出的位置。以断开的圆环和虚线表示。"
+ },
+ "imagined_d": {
+  "ko": "세상에 좌표가 없는 곳입니다. 땅에 닿지 않고 떠 있는 섬과 점선으로 그립니다.",
+  "en": "Has no coordinates in the world. Drawn as an island floating clear of the ground and a dotted line.",
+  "ja": "この世に座標のない場所です。地面に触れずに浮かぶ島と点線で描きます。",
+  "zh-TW": "世上沒有座標的地方。以懸在空中的島嶼和點線表示。",
+  "zh-CN": "世上没有坐标的地方。以悬在空中的岛屿和点线表示。"
+ },
+ "story": {
+  "ko": "이야기로 돌아가기",
+  "en": "Back to the story",
+  "ja": "物語に戻る",
+  "zh-TW": "回到故事",
+  "zh-CN": "回到故事"
+ },
+ "slider": {
+  "ko": "읽은 곳",
+  "en": "How far you have read",
+  "ja": "読んだところ",
+  "zh-TW": "讀到的位置",
+  "zh-CN": "读到的位置"
+ },
+ "prev": {
+  "ko": "이전 장면",
+  "en": "Previous scene",
+  "ja": "前の場面",
+  "zh-TW": "上一個場景",
+  "zh-CN": "上一个场景"
+ },
+ "next": {
+  "ko": "다음 장면 열기",
+  "en": "Open the next scene",
+  "ja": "次の場面を開く",
+  "zh-TW": "開啟下一個場景",
+  "zh-CN": "打开下一个场景"
+ },
+ "play": {
+  "ko": "이어서 넘기기",
+  "en": "Turn pages automatically",
+  "ja": "自動でめくる",
+  "zh-TW": "自動翻頁",
+  "zh-CN": "自动翻页"
+ },
+ "pause": {
+  "ko": "멈추기",
+  "en": "Pause",
+  "ja": "止める",
+  "zh-TW": "暫停",
+  "zh-CN": "暂停"
+ },
+ "snd": {
+  "ko": "배경 소리 켜기",
+  "en": "Turn background sound on",
+  "ja": "背景音をオンにする",
+  "zh-TW": "開啟背景聲",
+  "zh-CN": "打开背景声"
+ },
+ "mute": {
+  "ko": "배경 소리 끄기",
+  "en": "Turn background sound off",
+  "ja": "背景音をオフにする",
+  "zh-TW": "關閉背景聲",
+  "zh-CN": "关闭背景声"
+ },
+ "night": {
+  "ko": "밤의 서재",
+  "en": "Night library",
+  "ja": "夜の書斎",
+  "zh-TW": "夜間書房",
+  "zh-CN": "夜间书房"
+ },
+ "day": {
+  "ko": "낮으로",
+  "en": "Back to day",
+  "ja": "昼に戻る",
+  "zh-TW": "回到白天",
+  "zh-CN": "回到白天"
+ },
+ "jump": {
+  "ko": "{n}장면까지 읽으셨나요? 사이의 장면이 모두 열립니다.",
+  "en": "Have you read as far as scene {n}? Every scene in between will open.",
+  "ja": "{n}場面まで読みましたか。間の場面もすべて開きます。",
+  "zh-TW": "已經讀到第{n}個場景了嗎？中間的場景也會全部開啟。",
+  "zh-CN": "已经读到第{n}个场景了吗？中间的场景也会全部打开。"
+ },
+ "jumpY": {
+  "ko": "{n}장면까지 열기",
+  "en": "Open up to scene {n}",
+  "ja": "{n}場面まで開く",
+  "zh-TW": "開啟到第{n}個場景",
+  "zh-CN": "打开到第{n}个场景"
+ },
+ "jumpN": {
+  "ko": "다음 장면만 열기",
+  "en": "Open only the next one",
+  "ja": "次の場面だけ開く",
+  "zh-TW": "只開啟下一個",
+  "zh-CN": "只打开下一个"
+ },
+ "lang": {
+  "ko": "언어",
+  "en": "Language",
+  "ja": "言語",
+  "zh-TW": "語言",
+  "zh-CN": "语言"
+ },
+ "bright": {
+  "ko": "밤 밝기",
+  "en": "Night brightness",
+  "ja": "夜の明るさ",
+  "zh-TW": "夜間亮度",
+  "zh-CN": "夜间亮度"
+ },
+ "timer": {
+  "ko": "잠들기 시간",
+  "en": "Sleep timer",
+  "ja": "おやすみタイマー",
+  "zh-TW": "睡眠定時",
+  "zh-CN": "睡眠定时"
+ },
+ "tOff": {
+  "ko": "끔",
+  "en": "Off",
+  "ja": "オフ",
+  "zh-TW": "關",
+  "zh-CN": "关"
+ },
+ "min": {
+  "ko": "{n}분",
+  "en": "{n} min",
+  "ja": "{n}分",
+  "zh-TW": "{n}分鐘",
+  "zh-CN": "{n}分钟"
+ },
+ "onward": {
+  "ko": "밤에 새 장면도 열기",
+  "en": "Open new scenes at night",
+  "ja": "夜に新しい場面も開く",
+  "zh-TW": "夜間也開啟新場景",
+  "zh-CN": "夜间也打开新场景"
+ },
+ "onwardN": {
+  "ko": "끄면 읽은 데까지만 돌아봅니다.",
+  "en": "When off, it only revisits what you have read.",
+  "ja": "オフにすると、読んだところだけを巡ります。",
+  "zh-TW": "關閉後，只重遊已讀過的地方。",
+  "zh-CN": "关闭后，只重游已读过的地方。"
+ },
+ "auto": {
+  "ko": "자동 카메라",
+  "en": "Automatic camera",
+  "ja": "自動カメラ",
+  "zh-TW": "自動鏡頭",
+  "zh-CN": "自动镜头"
+ },
+ "size": {
+  "ko": "글자 크기",
+  "en": "Text size",
+  "ja": "文字サイズ",
+  "zh-TW": "文字大小",
+  "zh-CN": "文字大小"
+ },
+ "home": {
+  "ko": "기본 구도",
+  "en": "Default view",
+  "ja": "基本の構図",
+  "zh-TW": "預設構圖",
+  "zh-CN": "默认构图"
+ },
+ "again": {
+  "ko": "이 책 처음부터 (안개 되돌리기)",
+  "en": "Start this book over (bring back the fog)",
+  "ja": "この本を最初から（霧を戻す）",
+  "zh-TW": "從頭讀這本書（讓迷霧重現）",
+  "zh-CN": "从头读这本书（让迷雾重现）"
+ },
+ "voice": {
+  "ko": "낭독",
+  "en": "Narration",
+  "ja": "朗読",
+  "zh-TW": "朗讀",
+  "zh-CN": "朗读"
+ },
+ "soon": {
+  "ko": "준비 중",
+  "en": "In preparation",
+  "ja": "準備中",
+  "zh-TW": "準備中",
+  "zh-CN": "准备中"
+ },
+ "cast": {
+  "ko": "인물",
+  "en": "Characters",
+  "ja": "人物",
+  "zh-TW": "人物",
+  "zh-CN": "人物"
+ },
+ "scene": {
+  "ko": "{n}장면",
+  "en": "Scene {n}",
+  "ja": "{n}場面",
+  "zh-TW": "第{n}個場景",
+  "zh-CN": "第{n}个场景"
+ },
+ "count": {
+  "ko": "{t}장면 가운데 {n}장면",
+  "en": "Scene {n} of {t}",
+  "ja": "全{t}場面中{n}場面",
+  "zh-TW": "共{t}個場景，第{n}個",
+  "zh-CN": "共{t}个场景，第{n}个"
+ },
+ "fail": {
+  "ko": "지도를 불러오지 못했습니다. 연결을 확인한 뒤 다시 열어 주세요.",
+  "en": "The map could not be loaded. Check your connection and open it again.",
+  "ja": "地図を読み込めませんでした。接続を確認して、もう一度開いてください。",
+  "zh-TW": "無法載入地圖。請檢查網路後重新開啟。",
+  "zh-CN": "无法载入地图。请检查网络后重新打开。"
+ },
+ "nogl": {
+  "ko": "이 기기에서는 3D 지도를 그릴 수 없어 글만 보여 드립니다.",
+  "en": "This device cannot draw the 3D map, so only the text is shown.",
+  "ja": "この端末では3D地図を描けないため、文章だけを表示します。",
+  "zh-TW": "此裝置無法繪製3D地圖，僅顯示文字。",
+  "zh-CN": "此设备无法绘制3D地图，仅显示文字。"
+ },
+ "credit": {
+  "ko": "해안선·지형: Natural Earth, NASA",
+  "en": "Coastlines and relief: Natural Earth, NASA",
+  "ja": "海岸線・地形：Natural Earth、NASA",
+  "zh-TW": "海岸線與地形：Natural Earth、NASA",
+  "zh-CN": "海岸线与地形：Natural Earth、NASA"
+ }
+}

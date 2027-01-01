@@ -1,0 +1,1211 @@
+{
+ "id": "odyssey",
+ "version": 1,
+ "projection": "flat",
+ "box": [
+  -10,
+  29,
+  38,
+  47.5
+ ],
+ "geo": "geo/odyssey.webp",
+ "ambience": "sea",
+ "narration": null,
+ "title": {
+  "ko": "오디세이아",
+  "en": "The Odyssey",
+  "ja": "オデュッセイア",
+  "zh-TW": "奧德賽",
+  "zh-CN": "奥德赛"
+ },
+ "author": {
+  "ko": "호메로스",
+  "en": "Homer",
+  "ja": "ホメロス",
+  "zh-TW": "荷馬",
+  "zh-CN": "荷马"
+ },
+ "about": {
+  "ko": "지중해를 떠돈 10년",
+  "en": "Ten years adrift in the Mediterranean",
+  "ja": "地中海をさまよった10年",
+  "zh-TW": "漂泊地中海的十年",
+  "zh-CN": "漂泊地中海的十年"
+ },
+ "note": {
+  "ko": "책이 들려주는 차례대로 열립니다. 6장면부터는 오디세우스가 지난 일을 직접 이야기합니다.",
+  "en": "Scenes open in the order the poem tells them. From scene 6, Odysseus himself recounts what came before.",
+  "ja": "物語が語る順に開きます。6場面からはオデュッセウス自身が過去を語ります。",
+  "zh-TW": "按書中講述的順序展開。從第6個場景起，由奧德修斯親口講述往事。",
+  "zh-CN": "按书中讲述的顺序打开。从第6个场景起，由奥德修斯亲口讲述往事。"
+ },
+ "cast": {
+  "tel": {
+   "name": {
+    "ko": "텔레마코스",
+    "en": "Telemachus",
+    "ja": "テレマコス",
+    "zh-TW": "忒勒瑪科斯",
+    "zh-CN": "忒勒玛科斯"
+   },
+   "mark": {
+    "ko": "텔",
+    "en": "Te",
+    "ja": "テ",
+    "zh-TW": "忒",
+    "zh-CN": "忒"
+   }
+  },
+  "pen": {
+   "name": {
+    "ko": "페넬로페",
+    "en": "Penelope",
+    "ja": "ペネロペ",
+    "zh-TW": "珀涅羅珀",
+    "zh-CN": "珀涅罗珀"
+   },
+   "mark": {
+    "ko": "페",
+    "en": "Pe",
+    "ja": "ペ",
+    "zh-TW": "珀",
+    "zh-CN": "珀"
+   }
+  },
+  "ath": {
+   "name": {
+    "ko": "아테나",
+    "en": "Athena",
+    "ja": "アテナ",
+    "zh-TW": "雅典娜",
+    "zh-CN": "雅典娜"
+   },
+   "mark": {
+    "ko": "아",
+    "en": "At",
+    "ja": "ア",
+    "zh-TW": "雅",
+    "zh-CN": "雅"
+   }
+  },
+  "nes": {
+   "name": {
+    "ko": "네스토르",
+    "en": "Nestor",
+    "ja": "ネストル",
+    "zh-TW": "涅斯托耳",
+    "zh-CN": "涅斯托耳"
+   },
+   "mark": {
+    "ko": "네",
+    "en": "Ne",
+    "ja": "ネ",
+    "zh-TW": "涅",
+    "zh-CN": "涅"
+   }
+  },
+  "men": {
+   "name": {
+    "ko": "메넬라오스",
+    "en": "Menelaus",
+    "ja": "メネラオス",
+    "zh-TW": "墨涅拉俄斯",
+    "zh-CN": "墨涅拉俄斯"
+   },
+   "mark": {
+    "ko": "메",
+    "en": "Me",
+    "ja": "メ",
+    "zh-TW": "墨",
+    "zh-CN": "墨"
+   }
+  },
+  "ody": {
+   "name": {
+    "ko": "오디세우스",
+    "en": "Odysseus",
+    "ja": "オデュッセウス",
+    "zh-TW": "奧德修斯",
+    "zh-CN": "奥德修斯"
+   },
+   "mark": {
+    "ko": "오",
+    "en": "Od",
+    "ja": "オ",
+    "zh-TW": "奧",
+    "zh-CN": "奥"
+   }
+  },
+  "cal": {
+   "name": {
+    "ko": "칼립소",
+    "en": "Calypso",
+    "ja": "カリュプソ",
+    "zh-TW": "卡呂普索",
+    "zh-CN": "卡吕普索"
+   },
+   "mark": {
+    "ko": "칼",
+    "en": "Ca",
+    "ja": "カ",
+    "zh-TW": "卡",
+    "zh-CN": "卡"
+   }
+  },
+  "nau": {
+   "name": {
+    "ko": "나우시카",
+    "en": "Nausicaa",
+    "ja": "ナウシカア",
+    "zh-TW": "瑙西卡",
+    "zh-CN": "瑙西卡"
+   },
+   "mark": {
+    "ko": "나",
+    "en": "Na",
+    "ja": "ナ",
+    "zh-TW": "瑙",
+    "zh-CN": "瑙"
+   }
+  },
+  "pol": {
+   "name": {
+    "ko": "폴리페모스",
+    "en": "Polyphemus",
+    "ja": "ポリュペモス",
+    "zh-TW": "波呂斐摩斯",
+    "zh-CN": "波吕斐摩斯"
+   },
+   "mark": {
+    "ko": "폴",
+    "en": "Po",
+    "ja": "ポ",
+    "zh-TW": "波",
+    "zh-CN": "波"
+   }
+  },
+  "aeo": {
+   "name": {
+    "ko": "아이올로스",
+    "en": "Aeolus",
+    "ja": "アイオロス",
+    "zh-TW": "埃俄羅斯",
+    "zh-CN": "埃俄罗斯"
+   },
+   "mark": {
+    "ko": "올",
+    "en": "Ae",
+    "ja": "風",
+    "zh-TW": "埃",
+    "zh-CN": "埃"
+   }
+  },
+  "cir": {
+   "name": {
+    "ko": "키르케",
+    "en": "Circe",
+    "ja": "キルケ",
+    "zh-TW": "喀耳刻",
+    "zh-CN": "喀耳刻"
+   },
+   "mark": {
+    "ko": "키",
+    "en": "Ci",
+    "ja": "キ",
+    "zh-TW": "喀",
+    "zh-CN": "喀"
+   }
+  },
+  "tei": {
+   "name": {
+    "ko": "테이레시아스",
+    "en": "Tiresias",
+    "ja": "テイレシアス",
+    "zh-TW": "忒瑞西阿斯",
+    "zh-CN": "忒瑞西阿斯"
+   },
+   "mark": {
+    "ko": "테",
+    "en": "Ti",
+    "ja": "予",
+    "zh-TW": "瑞",
+    "zh-CN": "瑞"
+   }
+  },
+  "eur": {
+   "name": {
+    "ko": "에우릴로코스",
+    "en": "Eurylochus",
+    "ja": "エウリュロコス",
+    "zh-TW": "歐律洛科斯",
+    "zh-CN": "欧律洛科斯"
+   },
+   "mark": {
+    "ko": "에",
+    "en": "Eu",
+    "ja": "エ",
+    "zh-TW": "歐",
+    "zh-CN": "欧"
+   }
+  }
+ },
+ "places": {
+  "ithaca": {
+   "lon": 20.68,
+   "lat": 38.4,
+   "tier": "real",
+   "name": {
+    "ko": "이타카",
+    "en": "Ithaca",
+    "ja": "イタカ",
+    "zh-TW": "伊薩卡",
+    "zh-CN": "伊萨卡"
+   },
+   "basis": {
+    "ko": "지금의 그리스 이타키섬으로 보는 견해가 가장 널리 받아들여집니다.",
+    "en": "Most widely identified with the modern Greek island of Ithaki.",
+    "ja": "現在のギリシャ・イタキ島とする見方が最も広く受け入れられています。",
+    "zh-TW": "最普遍的看法是今天希臘的伊薩基島。",
+    "zh-CN": "最普遍的看法是今天希腊的伊萨基岛。"
+   }
+  },
+  "pylos": {
+   "lon": 21.69,
+   "lat": 37.03,
+   "tier": "real",
+   "name": {
+    "ko": "필로스",
+    "en": "Pylos",
+    "ja": "ピュロス",
+    "zh-TW": "皮洛斯",
+    "zh-CN": "皮洛斯"
+   },
+   "basis": {
+    "ko": "그리스 남서쪽의 실제 지역입니다. 호라 근처에서 미케네 시대 궁전 터가 나왔습니다.",
+    "en": "A real region in southwestern Greece. A Mycenaean palace was excavated near Chora.",
+    "ja": "ギリシャ南西部に実在する地域です。ホラ近郊でミケーネ時代の宮殿跡が見つかりました。",
+    "zh-TW": "希臘西南部的真實地區。在霍拉附近發掘出了邁錫尼時代的宮殿遺址。",
+    "zh-CN": "希腊西南部的真实地区。在霍拉附近发掘出了迈锡尼时代的宫殿遗址。"
+   }
+  },
+  "sparta": {
+   "lon": 22.43,
+   "lat": 37.08,
+   "tier": "real",
+   "name": {
+    "ko": "스파르타",
+    "en": "Sparta",
+    "ja": "スパルタ",
+    "zh-TW": "斯巴達",
+    "zh-CN": "斯巴达"
+   },
+   "basis": {
+    "ko": "펠로폰네소스 남쪽, 에우로타스강 가의 실제 도시입니다.",
+    "en": "A real city on the Eurotas River in the southern Peloponnese.",
+    "ja": "ペロポネソス半島南部、エウロタス川沿いに実在する都市です。",
+    "zh-TW": "伯羅奔尼撒半島南部、歐羅塔斯河畔的真實城市。",
+    "zh-CN": "伯罗奔尼撒半岛南部、欧罗塔斯河畔的真实城市。"
+   }
+  },
+  "ogygia": {
+   "lon": 14.25,
+   "lat": 36.05,
+   "tier": "inferred",
+   "name": {
+    "ko": "오기기아",
+    "en": "Ogygia",
+    "ja": "オギュギア",
+    "zh-TW": "俄古癸亞",
+    "zh-CN": "俄古癸亚"
+   },
+   "basis": {
+    "ko": "몰타의 고조섬이라는 오랜 전승을 따랐습니다. 고대에도 반론이 있었습니다.",
+    "en": "Placed by the old tradition of Gozo, Malta. Ancient writers already disputed it.",
+    "ja": "マルタのゴゾ島とする古い伝承に従いました。古代から異論がありました。",
+    "zh-TW": "依照馬耳他戈佐島的古老傳說。古代就已有人反對。",
+    "zh-CN": "依照马耳他戈佐岛的古老传说。古代就已有人反对。"
+   }
+  },
+  "scheria": {
+   "lon": 19.75,
+   "lat": 39.62,
+   "tier": "inferred",
+   "name": {
+    "ko": "스케리아",
+    "en": "Scheria",
+    "ja": "スケリア",
+    "zh-TW": "斯刻里亞",
+    "zh-CN": "斯刻里亚"
+   },
+   "basis": {
+    "ko": "고대부터 코르푸섬으로 여겨 왔지만 증거는 없습니다.",
+    "en": "Linked to Corfu since antiquity, though without proof.",
+    "ja": "古代からコルフ島とされてきましたが、証拠はありません。",
+    "zh-TW": "自古被認為是科孚島，但沒有證據。",
+    "zh-CN": "自古被认为是科孚岛，但没有证据。"
+   }
+  },
+  "troy": {
+   "lon": 26.24,
+   "lat": 39.96,
+   "tier": "real",
+   "name": {
+    "ko": "트로이",
+    "en": "Troy",
+    "ja": "トロイア",
+    "zh-TW": "特洛伊",
+    "zh-CN": "特洛伊"
+   },
+   "basis": {
+    "ko": "튀르키예 히사를리크 언덕의 유적이 트로이로 인정됩니다.",
+    "en": "The ruins on Hisarlik hill in Türkiye are accepted as Troy.",
+    "ja": "トルコのヒサルルクの丘の遺跡がトロイアと認められています。",
+    "zh-TW": "土耳其希薩利克山丘的遺址被公認為特洛伊。",
+    "zh-CN": "土耳其希萨利克山丘的遗址被公认为特洛伊。"
+   }
+  },
+  "ismaros": {
+   "lon": 25.53,
+   "lat": 40.88,
+   "tier": "inferred",
+   "name": {
+    "ko": "이스마로스",
+    "en": "Ismaros",
+    "ja": "イスマロス",
+    "zh-TW": "伊斯馬洛斯",
+    "zh-CN": "伊斯马洛斯"
+   },
+   "basis": {
+    "ko": "트라키아 해안의 마로네이아 근처로 봅니다. 정확한 자리는 정해지지 않았습니다.",
+    "en": "Thought to lie near Maroneia on the Thracian coast. The exact site is unsettled.",
+    "ja": "トラキア沿岸のマロネイア付近とされます。正確な位置は決まっていません。",
+    "zh-TW": "一般認為在色雷斯海岸的馬羅尼亞附近，確切位置尚無定論。",
+    "zh-CN": "一般认为在色雷斯海岸的马罗尼亚附近，确切位置尚无定论。"
+   }
+  },
+  "malea": {
+   "lon": 23.2,
+   "lat": 36.43,
+   "tier": "real",
+   "name": {
+    "ko": "말레아곶",
+    "en": "Cape Malea",
+    "ja": "マレア岬",
+    "zh-TW": "馬勒亞角",
+    "zh-CN": "马勒亚角"
+   },
+   "basis": {
+    "ko": "펠로폰네소스 남동쪽 끝의 실제 곶입니다. 여기까지가 지도에서 확인되는 마지막 바다입니다.",
+    "en": "A real cape at the southeastern tip of the Peloponnese, and the last point that can be checked on a map.",
+    "ja": "ペロポネソス半島南東端の実在する岬です。地図で確かめられる海はここまでです。",
+    "zh-TW": "伯羅奔尼撒半島東南端的真實海角。能在地圖上核實的海域到此為止。",
+    "zh-CN": "伯罗奔尼撒半岛东南端的真实海角。能在地图上核实的海域到此为止。"
+   }
+  },
+  "lotus": {
+   "lon": 10.9,
+   "lat": 33.8,
+   "tier": "inferred",
+   "name": {
+    "ko": "로토스 먹는 이들의 땅",
+    "en": "Land of the Lotus-Eaters",
+    "ja": "ロートス食いの地",
+    "zh-TW": "食蓮人之地",
+    "zh-CN": "食莲人之地"
+   },
+   "basis": {
+    "ko": "고대부터 튀니지의 제르바섬이 후보로 꼽혔습니다.",
+    "en": "Djerba, in Tunisia, has been the usual candidate since antiquity.",
+    "ja": "古代からチュニジアのジェルバ島が候補とされてきました。",
+    "zh-TW": "自古以來，突尼西亞的傑爾巴島就是主要候選地。",
+    "zh-CN": "自古以来，突尼斯的杰尔巴岛就是主要候选地。"
+   }
+  },
+  "cyclops": {
+   "lon": 15.05,
+   "lat": 37.62,
+   "tier": "inferred",
+   "name": {
+    "ko": "키클롭스의 동굴",
+    "en": "Cave of the Cyclops",
+    "ja": "キュクロプスの洞窟",
+    "zh-TW": "獨眼巨人的洞穴",
+    "zh-CN": "独眼巨人的洞穴"
+   },
+   "basis": {
+    "ko": "시칠리아 동쪽 해안이라는 후대 전승을 따랐습니다. 시에는 섬 이름이 나오지 않습니다.",
+    "en": "Follows a later tradition placing it on the east coast of Sicily. The poem never names the land.",
+    "ja": "シチリア東岸とする後世の伝承に従いました。詩には地名が出てきません。",
+    "zh-TW": "依照後世所傳的西西里東海岸。詩中並未寫出地名。",
+    "zh-CN": "依照后世所传的西西里东海岸。诗中并未写出地名。"
+   }
+  },
+  "aeolia": {
+   "lon": 14.3,
+   "lat": 38.95,
+   "tier": "imagined",
+   "name": {
+    "ko": "아이올리아",
+    "en": "Aeolia",
+    "ja": "アイオリア",
+    "zh-TW": "埃俄利亞",
+    "zh-CN": "埃俄利亚"
+   },
+   "basis": {
+    "ko": "물 위를 떠다니는 섬이라고 적혀 있어 좌표를 둘 수 없습니다. 에올리에 제도의 이름이 여기서 왔습니다.",
+    "en": "The poem calls it a floating island, so it has no coordinates. The Aeolian Islands take their name from it.",
+    "ja": "海に浮かび漂う島と書かれており、座標を置けません。エオリア諸島の名はここから来ています。",
+    "zh-TW": "書中說它是漂浮的島，因此沒有座標。埃奧利群島由此得名。",
+    "zh-CN": "书中说它是漂浮的岛，因此没有坐标。埃奥利群岛由此得名。"
+   }
+  },
+  "laes": {
+   "lon": 7.2,
+   "lat": 40.9,
+   "tier": "imagined",
+   "name": {
+    "ko": "라이스트리고네스의 항구",
+    "en": "Harbor of the Laestrygonians",
+    "ja": "ライストリュゴネスの港",
+    "zh-TW": "萊斯特律戈涅斯人的港灣",
+    "zh-CN": "莱斯特律戈涅斯人的港湾"
+   },
+   "basis": {
+    "ko": "낮과 밤의 길이 맞닿는 곳이라고만 적혀 있습니다. 지도에 맞는 자리가 없습니다.",
+    "en": "Described only as a place where the paths of night and day meet. Nothing on the map fits.",
+    "ja": "昼と夜の道が触れ合う場所とだけ書かれています。地図に当てはまる場所はありません。",
+    "zh-TW": "只寫著那裡晝與夜的道路相接。地圖上沒有相符的地方。",
+    "zh-CN": "只写着那里昼与夜的道路相接。地图上没有相符的地方。"
+   }
+  },
+  "aeaea": {
+   "lon": 13.05,
+   "lat": 41.24,
+   "tier": "inferred",
+   "name": {
+    "ko": "아이아이에",
+    "en": "Aeaea",
+    "ja": "アイアイエ",
+    "zh-TW": "埃埃亞",
+    "zh-CN": "埃埃亚"
+   },
+   "basis": {
+    "ko": "로마 시대부터 이탈리아의 치르체오곶으로 여겨 왔습니다.",
+    "en": "Identified with Monte Circeo, Italy, since Roman times.",
+    "ja": "ローマ時代からイタリアのチルチェオ岬とされてきました。",
+    "zh-TW": "自羅馬時代起被認為是義大利的奇爾切奧山。",
+    "zh-CN": "自罗马时代起被认为是意大利的奇尔切奥山。"
+   }
+  },
+  "hades": {
+   "lon": -8.2,
+   "lat": 37.6,
+   "tier": "imagined",
+   "name": {
+    "ko": "저승의 문턱",
+    "en": "The Edge of the Underworld",
+    "ja": "冥界の入り口",
+    "zh-TW": "冥界的邊緣",
+    "zh-CN": "冥界的边缘"
+   },
+   "basis": {
+    "ko": "세상을 두른 강 오케아노스의 끝입니다. 상상 속의 자리라 지도 서쪽 끝 공중에 띄웠습니다.",
+    "en": "The far shore of Oceanus, the river around the world. It is imagined, so it floats beyond the western edge of the map.",
+    "ja": "世界を取り巻く大河オケアノスの果てです。想像の場所なので、地図の西の端の空に浮かべました。",
+    "zh-TW": "環繞世界的大河俄刻阿諾斯的盡頭。這是想像之地，因此讓它浮在地圖西端的空中。",
+    "zh-CN": "环绕世界的大河俄刻阿诺斯的尽头。这是想象之地，因此让它浮在地图西端的空中。"
+   }
+  },
+  "sirens": {
+   "lon": 14.43,
+   "lat": 40.58,
+   "tier": "inferred",
+   "name": {
+    "ko": "세이렌의 바위",
+    "en": "Rocks of the Sirens",
+    "ja": "セイレンの岩",
+    "zh-TW": "塞壬的岩島",
+    "zh-CN": "塞壬的岩岛"
+   },
+   "basis": {
+    "ko": "아말피 해안 앞 리 갈리 제도라는 전승을 따랐습니다.",
+    "en": "Follows the tradition of the Li Galli islets off the Amalfi Coast.",
+    "ja": "アマルフィ海岸沖のリ・ガッリ諸島とする伝承に従いました。",
+    "zh-TW": "依照阿馬爾菲海岸外利加利群島的傳說。",
+    "zh-CN": "依照阿马尔菲海岸外利加利群岛的传说。"
+   }
+  },
+  "scylla": {
+   "lon": 15.66,
+   "lat": 38.26,
+   "tier": "inferred",
+   "name": {
+    "ko": "스킬라와 카리브디스",
+    "en": "Scylla and Charybdis",
+    "ja": "スキュラとカリュブディス",
+    "zh-TW": "斯庫拉與卡律布狄斯",
+    "zh-CN": "斯库拉与卡律布狄斯"
+   },
+   "basis": {
+    "ko": "메시나 해협으로 보는 견해가 고대부터 이어집니다. 실제로 물살이 센 곳입니다.",
+    "en": "Placed in the Strait of Messina since antiquity, where the currents really are strong.",
+    "ja": "古代からメッシーナ海峡とされてきました。実際に潮の流れが強い場所です。",
+    "zh-TW": "自古被認為是墨西拿海峽，那裡的海流確實很急。",
+    "zh-CN": "自古被认为是墨西拿海峡，那里的海流确实很急。"
+   }
+  },
+  "thrin": {
+   "lon": 15.32,
+   "lat": 37.95,
+   "tier": "inferred",
+   "name": {
+    "ko": "트리나키아",
+    "en": "Thrinacia",
+    "ja": "トリナキア",
+    "zh-TW": "特里那喀亞",
+    "zh-CN": "特里那喀亚"
+   },
+   "basis": {
+    "ko": "세 모서리 섬이라는 이름 때문에 시칠리아와 이어져 왔습니다.",
+    "en": "Tied to Sicily because the name suggests a three-cornered island.",
+    "ja": "三つの岬の島を思わせる名から、シチリアと結び付けられてきました。",
+    "zh-TW": "因名字讓人聯想到三角之島，一直與西西里有關聯。",
+    "zh-CN": "因名字让人联想到三角之岛，一直与西西里相联系。"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "ref": {
+    "ko": "제1권",
+    "en": "Book 1",
+    "ja": "第1歌",
+    "zh-TW": "第1卷",
+    "zh-CN": "第1卷"
+   },
+   "clock": {
+    "ko": "귀향 10년째",
+    "en": "Year 10 of the voyage home",
+    "ja": "帰郷の旅 10年目",
+    "zh-TW": "歸途第10年",
+    "zh-CN": "归途第10年"
+   },
+   "title": {
+    "ko": "주인 없는 집",
+    "en": "A House Without Its Master",
+    "ja": "主のいない館",
+    "zh-TW": "沒有主人的家",
+    "zh-CN": "没有主人的家"
+   },
+   "text": {
+    "ko": "왕이 돌아오지 않는 집에서 구혼자들이 날마다 잔치를 벌입니다. 나그네로 모습을 바꾼 아테나가 아들 텔레마코스에게 아버지의 소식을 찾아 떠나라고 권합니다.",
+    "en": "Suitors feast day after day in the house of a king who has not come home. Athena, disguised as a traveler, urges his son Telemachus to go and seek news of his father.",
+    "ja": "王が帰らない館で、求婚者たちが毎日宴を開いています。旅人に姿を変えたアテナが、息子テレマコスに父の消息を尋ねる旅を勧めます。",
+    "zh-TW": "國王遲遲未歸，求婚者們天天在他家中宴飲。雅典娜化身旅人，勸王子忒勒瑪科斯出門打聽父親的消息。",
+    "zh-CN": "国王迟迟未归，求婚者们天天在他家中宴饮。雅典娜化身旅人，劝王子忒勒玛科斯出门打听父亲的消息。"
+   },
+   "place": "ithaca",
+   "also": [],
+   "cast": [
+    "tel",
+    "pen",
+    "ath"
+   ],
+   "path": []
+  },
+  {
+   "n": 2,
+   "ref": {
+    "ko": "제3–4권",
+    "en": "Books 3–4",
+    "ja": "第3–4歌",
+    "zh-TW": "第3–4卷",
+    "zh-CN": "第3–4卷"
+   },
+   "clock": {
+    "ko": "귀향 10년째",
+    "en": "Year 10 of the voyage home",
+    "ja": "帰郷の旅 10年目",
+    "zh-TW": "歸途第10年",
+    "zh-CN": "归途第10年"
+   },
+   "title": {
+    "ko": "아버지를 아는 사람들",
+    "en": "Those Who Knew His Father",
+    "ja": "父を知る人々",
+    "zh-TW": "認識父親的人們",
+    "zh-CN": "认识父亲的人们"
+   },
+   "text": {
+    "ko": "텔레마코스는 배를 타고 필로스의 네스토르를 찾고, 다시 마차로 스파르타에 갑니다. 메넬라오스는 그의 아버지가 어느 섬에 붙잡혀 있다는 이야기를 전합니다.",
+    "en": "Telemachus sails to Nestor at Pylos, then goes on by chariot to Sparta. Menelaus tells him that his father is said to be held on an island.",
+    "ja": "テレマコスは船でピュロスのネストルを訪ね、さらに馬車でスパルタへ向かいます。メネラオスは、父がある島に引き留められているという話を伝えます。",
+    "zh-TW": "忒勒瑪科斯乘船拜訪皮洛斯的涅斯托耳，再駕馬車前往斯巴達。墨涅拉俄斯告訴他，聽說他的父親被困在一座島上。",
+    "zh-CN": "忒勒玛科斯乘船拜访皮洛斯的涅斯托耳，再驾马车前往斯巴达。墨涅拉俄斯告诉他，听说他的父亲被困在一座岛上。"
+   },
+   "place": "sparta",
+   "also": [
+    "pylos"
+   ],
+   "cast": [
+    "tel",
+    "nes",
+    "men"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[20.78, 38.33], [20.86, 38.05], [20.9, 37.55], [21.25, 37.25], [21.62, 36.98]]
+    },
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[21.69, 37.03], [22.05, 37.03], [22.43, 37.08]]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "ref": {
+    "ko": "제5권",
+    "en": "Book 5",
+    "ja": "第5歌",
+    "zh-TW": "第5卷",
+    "zh-CN": "第5卷"
+   },
+   "clock": {
+    "ko": "귀향 10년째",
+    "en": "Year 10 of the voyage home",
+    "ja": "帰郷の旅 10年目",
+    "zh-TW": "歸途第10年",
+    "zh-CN": "归途第10年"
+   },
+   "title": {
+    "ko": "바다의 배꼽",
+    "en": "The Navel of the Sea",
+    "ja": "海のへそ",
+    "zh-TW": "大海的肚臍",
+    "zh-CN": "大海的肚脐"
+   },
+   "text": {
+    "ko": "오디세우스는 칼립소의 섬에서 일곱 해를 보냈습니다. 신들의 뜻이 전해지자 그는 나무를 베어 뗏목을 짓습니다.",
+    "en": "Odysseus has spent seven years on Calypso’s island. When word comes from the gods, he fells trees and builds a raft.",
+    "ja": "オデュッセウスはカリュプソの島で7年を過ごしました。神々の意志が伝えられると、木を切って筏を組みます。",
+    "zh-TW": "奧德修斯在卡呂普索的島上度過了七年。眾神的旨意傳來，他伐木造起了木筏。",
+    "zh-CN": "奥德修斯在卡吕普索的岛上度过了七年。众神的旨意传来，他伐木造起了木筏。"
+   },
+   "place": "ogygia",
+   "also": [],
+   "cast": [
+    "ody",
+    "cal"
+   ],
+   "path": []
+  },
+  {
+   "n": 4,
+   "ref": {
+    "ko": "제5–6권",
+    "en": "Books 5–6",
+    "ja": "第5–6歌",
+    "zh-TW": "第5–6卷",
+    "zh-CN": "第5–6卷"
+   },
+   "clock": {
+    "ko": "귀향 10년째",
+    "en": "Year 10 of the voyage home",
+    "ja": "帰郷の旅 10年目",
+    "zh-TW": "歸途第10年",
+    "zh-CN": "归途第10年"
+   },
+   "title": {
+    "ko": "강어귀의 아침",
+    "en": "Morning at the River Mouth",
+    "ja": "河口の朝",
+    "zh-TW": "河口的清晨",
+    "zh-CN": "河口的清晨"
+   },
+   "text": {
+    "ko": "열일곱 날을 항해한 뒤 폭풍이 뗏목을 부숩니다. 이틀 밤낮을 헤엄쳐 닿은 강가에서, 빨래하러 나온 공주 나우시카가 그를 발견합니다.",
+    "en": "After seventeen days at sea, a storm breaks the raft. He swims for two days and nights to a river mouth, where the princess Nausicaa, out washing clothes, finds him.",
+    "ja": "17日の航海の後、嵐が筏を砕きます。二日二晩泳いでたどり着いた川辺で、洗濯に来た王女ナウシカアが彼を見つけます。",
+    "zh-TW": "航行十七天後，風暴擊碎了木筏。他游了兩天兩夜來到河口，被前來洗衣的公主瑙西卡發現。",
+    "zh-CN": "航行十七天后，风暴击碎了木筏。他游了两天两夜来到河口，被前来洗衣的公主瑙西卡发现。"
+   },
+   "place": "scheria",
+   "also": [],
+   "cast": [
+    "ody",
+    "nau"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[14.38, 36.02], [15.6, 36.15], [17.4, 36.9], [18.9, 38.3], [19.45, 39.35]]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "ref": {
+    "ko": "제9권",
+    "en": "Book 9",
+    "ja": "第9歌",
+    "zh-TW": "第9卷",
+    "zh-CN": "第9卷"
+   },
+   "clock": {
+    "ko": "귀향 1년째",
+    "en": "Year 1 of the voyage home",
+    "ja": "帰郷の旅 1年目",
+    "zh-TW": "歸途第1年",
+    "zh-CN": "归途第1年"
+   },
+   "title": {
+    "ko": "열두 척의 배",
+    "en": "Twelve Ships",
+    "ja": "十二隻の船",
+    "zh-TW": "十二艘船",
+    "zh-CN": "十二艘船"
+   },
+   "text": {
+    "ko": "궁전의 잔치 자리에서 오디세우스가 이름을 밝히고 지난 일을 꺼냅니다. 트로이를 떠난 열두 척은 먼저 이스마로스에 내렸고, 거기서 첫 동료들을 잃었습니다.",
+    "en": "At the palace feast, Odysseus gives his name and begins his story. The twelve ships that left Troy landed first at Ismaros, and there he lost the first of his men.",
+    "ja": "宮殿の宴で、オデュッセウスは名を明かし、過去を語り始めます。トロイアを発った十二隻はまずイスマロスに上陸し、そこで最初の仲間を失いました。",
+    "zh-TW": "在王宮的宴席上，奧德修斯說出姓名，開始講述往事。離開特洛伊的十二艘船先在伊斯馬洛斯登陸，在那裡失去了第一批同伴。",
+    "zh-CN": "在王宫的宴席上，奥德修斯说出姓名，开始讲述往事。离开特洛伊的十二艘船先在伊斯马洛斯登陆，在那里失去了第一批同伴。"
+   },
+   "place": "troy",
+   "also": [
+    "ismaros"
+   ],
+   "cast": [
+    "ody"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[26.12, 40.0], [25.95, 40.25], [25.75, 40.62], [25.53, 40.86]]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "ref": {
+    "ko": "제9권",
+    "en": "Book 9",
+    "ja": "第9歌",
+    "zh-TW": "第9卷",
+    "zh-CN": "第9卷"
+   },
+   "clock": {
+    "ko": "귀향 1년째",
+    "en": "Year 1 of the voyage home",
+    "ja": "帰郷の旅 1年目",
+    "zh-TW": "歸途第1年",
+    "zh-CN": "归途第1年"
+   },
+   "title": {
+    "ko": "잊게 하는 열매",
+    "en": "The Fruit of Forgetting",
+    "ja": "忘れさせる実",
+    "zh-TW": "令人遺忘的果實",
+    "zh-CN": "令人遗忘的果实"
+   },
+   "text": {
+    "ko": "말레아곶을 돌던 배들은 북풍에 밀려 아흐레를 떠내려갑니다. 열매를 맛본 이들이 돌아갈 일을 잊자, 오디세우스는 우는 동료들을 끌고 배로 돌아옵니다.",
+    "en": "Rounding Cape Malea, the ships are driven off by a north wind for nine days. Men who taste the fruit forget about going home, and Odysseus drags them weeping back to the ships.",
+    "ja": "マレア岬を回る船団は、北風に九日間流されます。実を味わった者が帰ることを忘れると、オデュッセウスは泣く仲間を船へ引き戻します。",
+    "zh-TW": "船隊繞過馬勒亞角時，被北風吹走，漂了九天。嘗過果實的人忘了回家，奧德修斯把哭泣的同伴拖回船上。",
+    "zh-CN": "船队绕过马勒亚角时，被北风吹走，漂了九天。尝过果实的人忘了回家，奥德修斯把哭泣的同伴拖回船上。"
+   },
+   "place": "lotus",
+   "also": [
+    "malea"
+   ],
+   "cast": [
+    "ody"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[25.5, 40.8], [25.1, 40.25], [24.95, 39.3], [24.8, 38.5], [24.72, 38.1], [24.2, 37.45], [23.75, 36.9], [23.28, 36.33], [22.9, 36.0]]
+    },
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[22.9, 36.0], [19.5, 35.0], [15.5, 34.2], [12.3, 34.1], [11.15, 33.95]]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "ref": {
+    "ko": "제9권",
+    "en": "Book 9",
+    "ja": "第9歌",
+    "zh-TW": "第9卷",
+    "zh-CN": "第9卷"
+   },
+   "clock": {
+    "ko": "귀향 1년째",
+    "en": "Year 1 of the voyage home",
+    "ja": "帰郷の旅 1年目",
+    "zh-TW": "歸途第1年",
+    "zh-CN": "归途第1年"
+   },
+   "title": {
+    "ko": "아무도 아닌 자",
+    "en": "Nobody",
+    "ja": "誰でもない者",
+    "zh-TW": "無人",
+    "zh-CN": "无人"
+   },
+   "text": {
+    "ko": "외눈박이 폴리페모스가 동굴 입구를 바위로 막습니다. 자기 이름을 ‘아무도 아님’이라고 둘러댄 오디세우스는 양의 배 밑에 매달려 빠져나옵니다.",
+    "en": "One-eyed Polyphemus seals the cave with a boulder. Odysseus, who has given his name as Nobody, slips out clinging beneath a ram.",
+    "ja": "一つ目のポリュペモスが洞窟の口を岩でふさぎます。自分の名を「誰でもない」と告げたオデュッセウスは、羊の腹にしがみついて抜け出します。",
+    "zh-TW": "獨眼的波呂斐摩斯用巨石封住洞口。奧德修斯謊稱自己名叫「無人」，抓著公羊的肚腹逃了出來。",
+    "zh-CN": "独眼的波吕斐摩斯用巨石封住洞口。奥德修斯谎称自己名叫“无人”，抓着公羊的肚腹逃了出来。"
+   },
+   "place": "cyclops",
+   "also": [],
+   "cast": [
+    "ody",
+    "pol"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[11.15, 33.95], [12.6, 34.6], [14.6, 35.5], [15.6, 36.5], [15.5, 37.3], [15.22, 37.58]]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "ref": {
+    "ko": "제10권",
+    "en": "Book 10",
+    "ja": "第10歌",
+    "zh-TW": "第10卷",
+    "zh-CN": "第10卷"
+   },
+   "clock": {
+    "ko": "귀향 1년째",
+    "en": "Year 1 of the voyage home",
+    "ja": "帰郷の旅 1年目",
+    "zh-TW": "歸途第1年",
+    "zh-CN": "归途第1年"
+   },
+   "title": {
+    "ko": "바람을 담은 자루",
+    "en": "The Bag of Winds",
+    "ja": "風の袋",
+    "zh-TW": "裝風的口袋",
+    "zh-CN": "装风的口袋"
+   },
+   "text": {
+    "ko": "아이올로스는 거친 바람을 가죽 자루에 묶어 건넵니다. 열흘째에 이타카의 불빛이 보였지만, 동료들이 자루를 풀자 배는 다시 떠밀려 갑니다.",
+    "en": "Aeolus ties the rough winds into a leather bag and hands it over. On the tenth day the fires of Ithaca are in sight, but the crew open the bag and the ships are blown back.",
+    "ja": "アイオロスは荒い風を革袋に縛って渡します。十日目にイタカの火が見えますが、仲間が袋を開けると船は吹き戻されます。",
+    "zh-TW": "埃俄羅斯把狂風裝進皮袋交給他。第十天已能望見伊薩卡的火光，同伴卻解開了口袋，船又被吹了回去。",
+    "zh-CN": "埃俄罗斯把狂风扎进皮袋交给他。第十天已能望见伊萨卡的火光，同伴却解开了口袋，船又被吹了回去。"
+   },
+   "place": "aeolia",
+   "also": [],
+   "cast": [
+    "ody",
+    "aeo"
+   ],
+   "path": [
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[15.22, 37.58], [16.3, 37.9], [15.6, 38.7], [14.3, 38.95]]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "ref": {
+    "ko": "제10권",
+    "en": "Book 10",
+    "ja": "第10歌",
+    "zh-TW": "第10卷",
+    "zh-CN": "第10卷"
+   },
+   "clock": {
+    "ko": "귀향 1년째",
+    "en": "Year 1 of the voyage home",
+    "ja": "帰郷の旅 1年目",
+    "zh-TW": "歸途第1年",
+    "zh-CN": "归途第1年"
+   },
+   "title": {
+    "ko": "한 척만 남다",
+    "en": "One Ship Left",
+    "ja": "残った一隻",
+    "zh-TW": "只剩一艘",
+    "zh-CN": "只剩一艘"
+   },
+   "text": {
+    "ko": "절벽에 둘러싸인 잔잔한 항구에서 거인들이 바위를 던집니다. 안쪽에 매어 둔 열한 척이 부서지고, 바깥에 있던 오디세우스의 배만 벗어납니다.",
+    "en": "In a calm harbor ringed by cliffs, giants hurl rocks. The eleven ships moored inside are smashed, and only the ship of Odysseus, tied up outside, gets away.",
+    "ja": "崖に囲まれた静かな港で、巨人たちが岩を投げつけます。内側につないだ十一隻は砕かれ、外にいたオデュッセウスの船だけが逃れます。",
+    "zh-TW": "在懸崖環繞的平靜港灣裡，巨人們投下岩石。停在裡面的十一艘船全被砸碎，只有停在外面的奧德修斯的船脫身。",
+    "zh-CN": "在悬崖环绕的平静港湾里，巨人们投下岩石。停在里面的十一艘船全被砸碎，只有停在外面的奥德修斯的船脱身。"
+   },
+   "place": "laes",
+   "also": [],
+   "cast": [
+    "ody"
+   ],
+   "path": [
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[14.3, 38.95], [11.6, 39.6], [9.0, 40.6], [7.2, 40.9]]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "ref": {
+    "ko": "제10권",
+    "en": "Book 10",
+    "ja": "第10歌",
+    "zh-TW": "第10卷",
+    "zh-CN": "第10卷"
+   },
+   "clock": {
+    "ko": "귀향 1–2년째",
+    "en": "Year 1–2 of the voyage home",
+    "ja": "帰郷の旅 1–2年目",
+    "zh-TW": "歸途第1–2年",
+    "zh-CN": "归途第1–2年"
+   },
+   "title": {
+    "ko": "키르케의 집",
+    "en": "The House of Circe",
+    "ja": "キルケの館",
+    "zh-TW": "喀耳刻的家",
+    "zh-CN": "喀耳刻的家"
+   },
+   "text": {
+    "ko": "키르케가 내민 음식을 먹은 동료들이 돼지로 변합니다. 약초의 도움으로 마법을 이겨 낸 오디세우스는 그들을 되돌리고, 한 해를 이 섬에서 머뭅니다.",
+    "en": "Men who eat what Circe offers are turned into pigs. Protected by an herb, Odysseus withstands her magic, wins them back, and stays a year on the island.",
+    "ja": "キルケの料理を食べた仲間が豚に変わります。薬草の助けで魔法に耐えたオデュッセウスは彼らを元に戻し、一年をこの島で過ごします。",
+    "zh-TW": "同伴們吃下喀耳刻的食物，變成了豬。奧德修斯靠草藥抵住魔法，救回眾人，在島上住了一年。",
+    "zh-CN": "同伴们吃下喀耳刻的食物，变成了猪。奥德修斯靠草药抵住魔法，救回众人，在岛上住了一年。"
+   },
+   "place": "aeaea",
+   "also": [],
+   "cast": [
+    "ody",
+    "cir",
+    "eur"
+   ],
+   "path": [
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[7.2, 40.9], [9.5, 41.9], [11.5, 41.5], [13.05, 41.24]]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "ref": {
+    "ko": "제11권",
+    "en": "Book 11",
+    "ja": "第11歌",
+    "zh-TW": "第11卷",
+    "zh-CN": "第11卷"
+   },
+   "clock": {
+    "ko": "귀향 2년째",
+    "en": "Year 2 of the voyage home",
+    "ja": "帰郷の旅 2年目",
+    "zh-TW": "歸途第2年",
+    "zh-CN": "归途第2年"
+   },
+   "title": {
+    "ko": "그림자들의 이야기",
+    "en": "What the Shades Said",
+    "ja": "影たちの語り",
+    "zh-TW": "亡魂的話語",
+    "zh-CN": "亡魂的话语"
+   },
+   "text": {
+    "ko": "해가 비치지 않는 땅에서 오디세우스는 죽은 이들을 만납니다. 예언자 테이레시아스는 태양신의 소를 건드리지 말라고 일러 줍니다.",
+    "en": "In a land the sun never reaches, Odysseus meets the dead. The seer Tiresias warns him not to touch the cattle of the Sun.",
+    "ja": "日の差さない地で、オデュッセウスは死者たちに会います。予言者テイレシアスは、太陽神の牛に触れるなと告げます。",
+    "zh-TW": "在陽光照不到的地方，奧德修斯見到了死者。先知忒瑞西阿斯告誡他，不要碰太陽神的牛。",
+    "zh-CN": "在阳光照不到的地方，奥德修斯见到了死者。先知忒瑞西阿斯告诫他，不要碰太阳神的牛。"
+   },
+   "place": "hades",
+   "also": [],
+   "cast": [
+    "ody",
+    "tei"
+   ],
+   "path": [
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[13.05, 41.24], [8.5, 40.2], [3.0, 39.0], [-3.5, 37.6], [-8.2, 37.6]]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "ref": {
+    "ko": "제12권",
+    "en": "Book 12",
+    "ja": "第12歌",
+    "zh-TW": "第12卷",
+    "zh-CN": "第12卷"
+   },
+   "clock": {
+    "ko": "귀향 2년째",
+    "en": "Year 2 of the voyage home",
+    "ja": "帰郷の旅 2年目",
+    "zh-TW": "歸途第2年",
+    "zh-CN": "归途第2年"
+   },
+   "title": {
+    "ko": "노래와 소용돌이",
+    "en": "The Song and the Whirlpool",
+    "ja": "歌と渦",
+    "zh-TW": "歌聲與漩渦",
+    "zh-CN": "歌声与漩涡"
+   },
+   "text": {
+    "ko": "동료들은 밀랍으로 귀를 막고, 오디세우스는 돛대에 묶여 세이렌의 노래를 듣습니다. 이어진 좁은 해협에서는 머리 여섯 달린 스킬라가 여섯 사람을 낚아챕니다.",
+    "en": "The crew stop their ears with wax while Odysseus, bound to the mast, hears the Sirens sing. In the narrow strait beyond, six-headed Scylla snatches six men.",
+    "ja": "仲間は蜜蝋で耳をふさぎ、オデュッセウスは帆柱に縛られてセイレンの歌を聞きます。続く狭い海峡では、六つ頭のスキュラが六人をさらいます。",
+    "zh-TW": "同伴們用蠟封住耳朵，奧德修斯被綁在桅杆上聆聽塞壬的歌聲。接著在狹窄的海峽裡，六頭的斯庫拉抓走了六個人。",
+    "zh-CN": "同伴们用蜡封住耳朵，奥德修斯被绑在桅杆上聆听塞壬的歌声。接着在狭窄的海峡里，六头的斯库拉抓走了六个人。"
+   },
+   "place": "scylla",
+   "also": [
+    "sirens"
+   ],
+   "cast": [
+    "ody",
+    "eur"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[13.0, 41.18], [13.5, 40.95], [14.1, 40.55], [14.4, 40.5]]
+    },
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[14.4, 40.5], [14.9, 39.7], [15.5, 38.7], [15.66, 38.3], [15.6, 38.12]]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "ref": {
+    "ko": "제12권",
+    "en": "Book 12",
+    "ja": "第12歌",
+    "zh-TW": "第12卷",
+    "zh-CN": "第12卷"
+   },
+   "clock": {
+    "ko": "귀향 2년째",
+    "en": "Year 2 of the voyage home",
+    "ja": "帰郷の旅 2年目",
+    "zh-TW": "歸途第2年",
+    "zh-CN": "归途第2年"
+   },
+   "title": {
+    "ko": "바람에 묶인 한 달",
+    "en": "A Month of Contrary Winds",
+    "ja": "風に縛られたひと月",
+    "zh-TW": "被風困住的一個月",
+    "zh-CN": "被风困住的一个月"
+   },
+   "text": {
+    "ko": "한 달 동안 바람에 발이 묶인 동료들이 굶주림 끝에 태양신의 소를 잡습니다. 다시 바다로 나가자 벼락이 배를 부수고, 홀로 남은 오디세우스는 아흐레 뒤 오기기아에 닿습니다.",
+    "en": "Held by the winds for a month, the starving crew slaughter the cattle of the Sun. Back at sea, lightning breaks the ship, and Odysseus alone drifts nine days to Ogygia.",
+    "ja": "一か月風に足止めされた仲間は、飢えの末に太陽神の牛を殺します。再び海に出ると雷が船を砕き、ただ一人残ったオデュッセウスは九日後にオギュギアへ流れ着きます。",
+    "zh-TW": "被風困住一個月後，飢餓的同伴宰殺了太陽神的牛。再度出海時，雷電擊碎了船，只剩奧德修斯一人，九天後漂到俄古癸亞。",
+    "zh-CN": "被风困住一个月后，饥饿的同伴宰杀了太阳神的牛。再度出海时，雷电击碎了船，只剩奥德修斯一人，九天后漂到俄古癸亚。"
+   },
+   "place": "thrin",
+   "also": [],
+   "cast": [
+    "ody",
+    "eur"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[15.6, 38.12], [15.5, 37.98], [15.4, 37.93]]
+    },
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[15.4, 37.93], [15.9, 37.0], [15.5, 36.2], [14.45, 35.98]]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "ref": {
+    "ko": "제13권",
+    "en": "Book 13",
+    "ja": "第13歌",
+    "zh-TW": "第13卷",
+    "zh-CN": "第13卷"
+   },
+   "clock": {
+    "ko": "귀향 10년째",
+    "en": "Year 10 of the voyage home",
+    "ja": "帰郷の旅 10年目",
+    "zh-TW": "歸途第10年",
+    "zh-CN": "归途第10年"
+   },
+   "title": {
+    "ko": "잠든 채 돌아온 섬",
+    "en": "Carried Home Asleep",
+    "ja": "眠ったまま帰った島",
+    "zh-TW": "在睡夢中歸來",
+    "zh-CN": "在睡梦中归来"
+   },
+   "text": {
+    "ko": "이야기를 들은 파이아케스인들은 그를 배에 태우고, 잠든 그를 이타카의 바닷가에 내려놓습니다. 집 안에서 벌어지는 일은 13권부터 24권까지 이어집니다.",
+    "en": "Having heard his story, the Phaeacians carry him by ship and set him down, still asleep, on the shore of Ithaca. What happens inside the house fills Books 13 to 24.",
+    "ja": "話を聞いたパイアケス人は彼を船に乗せ、眠ったままの彼をイタカの浜に下ろします。館の中の出来事は第13歌から第24歌まで続きます。",
+    "zh-TW": "聽完故事的費埃克斯人用船送他，把熟睡的他放在伊薩卡的海岸上。家中發生的事從第13卷一直講到第24卷。",
+    "zh-CN": "听完故事的费埃克斯人用船送他，把熟睡的他放在伊萨卡的海岸上。家中发生的事从第13卷一直讲到第24卷。"
+   },
+   "place": "ithaca",
+   "also": [],
+   "cast": [
+    "ody",
+    "ath"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[20.02, 39.35], [20.2, 39.1], [20.45, 38.85], [20.53, 38.55], [20.6, 38.42]]
+    }
+   ]
+  }
+ ]
+}

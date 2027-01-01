@@ -1,0 +1,1191 @@
+{
+ "id": "eighty-days",
+ "version": 1,
+ "projection": "globe",
+ "box": [
+  -180,
+  -90,
+  180,
+  90
+ ],
+ "geo": "geo/eighty-days.webp",
+ "ambience": "night",
+ "narration": null,
+ "title": {
+  "ko": "80일간의 세계일주",
+  "en": "Around the World in Eighty Days",
+  "ja": "八十日間世界一周",
+  "zh-TW": "環遊世界八十天",
+  "zh-CN": "八十天环游地球"
+ },
+ "author": {
+  "ko": "쥘 베른",
+  "en": "Jules Verne",
+  "ja": "ジュール・ヴェルヌ",
+  "zh-TW": "儒勒·凡爾納",
+  "zh-CN": "儒勒·凡尔纳"
+ },
+ "about": {
+  "ko": "1872년, 동쪽으로 한 바퀴",
+  "en": "1872, once around to the east",
+  "ja": "1872年、東回りの一周",
+  "zh-TW": "1872年，向東繞行一圈",
+  "zh-CN": "1872年，向东绕行一圈"
+ },
+ "note": {
+  "ko": "날짜는 모두 소설에 적힌 대로입니다.",
+  "en": "All dates are as given in the novel.",
+  "ja": "日付はすべて小説の記述どおりです。",
+  "zh-TW": "日期均依小說所寫。",
+  "zh-CN": "日期均依小说所写。"
+ },
+ "cast": {
+  "fog": {
+   "name": {
+    "ko": "필리어스 포그",
+    "en": "Phileas Fogg",
+    "ja": "フィリアス・フォッグ",
+    "zh-TW": "菲利亞斯·福格",
+    "zh-CN": "菲利亚斯·福格"
+   },
+   "mark": {
+    "ko": "포",
+    "en": "Fo",
+    "ja": "フ",
+    "zh-TW": "福",
+    "zh-CN": "福"
+   }
+  },
+  "pas": {
+   "name": {
+    "ko": "파스파르투",
+    "en": "Passepartout",
+    "ja": "パスパルトゥー",
+    "zh-TW": "路路通",
+    "zh-CN": "路路通"
+   },
+   "mark": {
+    "ko": "파",
+    "en": "Pa",
+    "ja": "パ",
+    "zh-TW": "路",
+    "zh-CN": "路"
+   }
+  },
+  "fix": {
+   "name": {
+    "ko": "픽스 형사",
+    "en": "Detective Fix",
+    "ja": "フィックス刑事",
+    "zh-TW": "菲克斯偵探",
+    "zh-CN": "菲克斯侦探"
+   },
+   "mark": {
+    "ko": "픽",
+    "en": "Fi",
+    "ja": "刑",
+    "zh-TW": "克",
+    "zh-CN": "克"
+   }
+  },
+  "aou": {
+   "name": {
+    "ko": "아우다",
+    "en": "Aouda",
+    "ja": "アウダ",
+    "zh-TW": "艾娥達",
+    "zh-CN": "艾娥达"
+   },
+   "mark": {
+    "ko": "우",
+    "en": "Ao",
+    "ja": "ア",
+    "zh-TW": "艾",
+    "zh-CN": "艾"
+   }
+  },
+  "cro": {
+   "name": {
+    "ko": "크로마티 경",
+    "en": "Sir Francis Cromarty",
+    "ja": "クロマティ卿",
+    "zh-TW": "克羅馬蒂爵士",
+    "zh-CN": "克罗马蒂爵士"
+   },
+   "mark": {
+    "ko": "크",
+    "en": "Cr",
+    "ja": "ク",
+    "zh-TW": "爵",
+    "zh-CN": "爵"
+   }
+  },
+  "bun": {
+   "name": {
+    "ko": "존 번스비",
+    "en": "John Bunsby",
+    "ja": "ジョン・バンズビー",
+    "zh-TW": "約翰·邦斯比",
+    "zh-CN": "约翰·邦斯比"
+   },
+   "mark": {
+    "ko": "번",
+    "en": "Bu",
+    "ja": "バ",
+    "zh-TW": "邦",
+    "zh-CN": "邦"
+   }
+  },
+  "spe": {
+   "name": {
+    "ko": "스피디 선장",
+    "en": "Captain Speedy",
+    "ja": "スピーディ船長",
+    "zh-TW": "斯皮迪船長",
+    "zh-CN": "斯皮迪船长"
+   },
+   "mark": {
+    "ko": "스",
+    "en": "Sp",
+    "ja": "ス",
+    "zh-TW": "船",
+    "zh-CN": "船"
+   }
+  }
+ },
+ "places": {
+  "london": {
+   "lon": -0.13,
+   "lat": 51.51,
+   "tier": "real",
+   "name": {
+    "ko": "런던",
+    "en": "London",
+    "ja": "ロンドン",
+    "zh-TW": "倫敦",
+    "zh-CN": "伦敦"
+   },
+   "basis": {
+    "ko": "내기가 벌어진 리폼 클럽은 지금도 폴몰 거리에 있습니다.",
+    "en": "The Reform Club, where the wager is made, still stands on Pall Mall.",
+    "ja": "賭けが行われたリフォーム・クラブは、今もペルメル街にあります。",
+    "zh-TW": "打賭所在的改良俱樂部，如今仍在蓓爾美爾街。",
+    "zh-CN": "打赌所在的改良俱乐部，如今仍在蓓尔美尔街。"
+   }
+  },
+  "brindisi": {
+   "lon": 17.94,
+   "lat": 40.64,
+   "tier": "real",
+   "name": {
+    "ko": "브린디시",
+    "en": "Brindisi",
+    "ja": "ブリンディジ",
+    "zh-TW": "布林底希",
+    "zh-CN": "布林迪西"
+   },
+   "basis": {
+    "ko": "인도로 가는 우편선이 떠나던 이탈리아 남쪽의 실제 항구입니다.",
+    "en": "A real port in southern Italy from which the India mail steamers sailed.",
+    "ja": "インド行きの郵便船が出ていた、南イタリアの実在する港です。",
+    "zh-TW": "義大利南部的真實港口，當年開往印度的郵船由此出發。",
+    "zh-CN": "意大利南部的真实港口，当年开往印度的邮轮由此出发。"
+   }
+  },
+  "suez": {
+   "lon": 32.55,
+   "lat": 29.97,
+   "tier": "real",
+   "name": {
+    "ko": "수에즈",
+    "en": "Suez",
+    "ja": "スエズ",
+    "zh-TW": "蘇伊士",
+    "zh-CN": "苏伊士"
+   },
+   "basis": {
+    "ko": "소설보다 3년 앞선 1869년에 운하가 열린 실제 항구입니다.",
+    "en": "A real port. The canal had opened in 1869, three years before the story.",
+    "ja": "実在する港です。運河は物語の3年前、1869年に開通しました。",
+    "zh-TW": "真實的港口。運河於1869年開通，比故事早三年。",
+    "zh-CN": "真实的港口。运河于1869年开通，比故事早三年。"
+   }
+  },
+  "aden": {
+   "lon": 45.03,
+   "lat": 12.79,
+   "tier": "real",
+   "name": {
+    "ko": "아덴",
+    "en": "Aden",
+    "ja": "アデン",
+    "zh-TW": "亞丁",
+    "zh-CN": "亚丁"
+   },
+   "basis": {
+    "ko": "증기선이 석탄을 싣던 실제 항구입니다.",
+    "en": "A real port where steamers took on coal.",
+    "ja": "蒸気船が石炭を積んだ実在の港です。",
+    "zh-TW": "汽船加煤的真實港口。",
+    "zh-CN": "汽船加煤的真实港口。"
+   }
+  },
+  "bombay": {
+   "lon": 72.84,
+   "lat": 18.94,
+   "tier": "real",
+   "name": {
+    "ko": "봄베이",
+    "en": "Bombay",
+    "ja": "ボンベイ",
+    "zh-TW": "孟買",
+    "zh-CN": "孟买"
+   },
+   "basis": {
+    "ko": "지금의 뭄바이입니다.",
+    "en": "Today’s Mumbai.",
+    "ja": "現在のムンバイです。",
+    "zh-TW": "即今天的孟買。",
+    "zh-CN": "即今天的孟买。"
+   }
+  },
+  "kholby": {
+   "lon": 81.05,
+   "lat": 24.95,
+   "tier": "imagined",
+   "name": {
+    "ko": "콜비",
+    "en": "Kholby",
+    "ja": "コルビー",
+    "zh-TW": "科爾比",
+    "zh-CN": "科尔比"
+   },
+   "basis": {
+    "ko": "소설에만 나오는 마을입니다. 실제 철도는 1870년에 이미 이어져 있었습니다.",
+    "en": "A village found only in the novel. The real railway had already been joined up in 1870.",
+    "ja": "小説にだけ出てくる村です。実際の鉄道は1870年にすでにつながっていました。",
+    "zh-TW": "只存在於小說中的村莊。現實中的鐵路在1870年已經貫通。",
+    "zh-CN": "只存在于小说中的村庄。现实中的铁路在1870年已经贯通。"
+   }
+  },
+  "pillaji": {
+   "lon": 81.5,
+   "lat": 25.2,
+   "tier": "imagined",
+   "name": {
+    "ko": "필라지 사원",
+    "en": "Temple of Pillaji",
+    "ja": "ピラジの寺院",
+    "zh-TW": "皮拉吉神廟",
+    "zh-CN": "皮拉吉神庙"
+   },
+   "basis": {
+    "ko": "소설이 지어낸 사원입니다. 숲의 위치도 어림한 것입니다.",
+    "en": "A temple invented by the novel. Even the position of its forest is a guess.",
+    "ja": "小説が作り出した寺院です。森の位置もおおよそのものです。",
+    "zh-TW": "小說虛構的神廟，森林的位置也只是大致推想。",
+    "zh-CN": "小说虚构的神庙，森林的位置也只是大致推想。"
+   }
+  },
+  "calcutta": {
+   "lon": 88.36,
+   "lat": 22.57,
+   "tier": "real",
+   "name": {
+    "ko": "캘커타",
+    "en": "Calcutta",
+    "ja": "カルカッタ",
+    "zh-TW": "加爾各答",
+    "zh-CN": "加尔各答"
+   },
+   "basis": {
+    "ko": "지금의 콜카타입니다.",
+    "en": "Today’s Kolkata.",
+    "ja": "現在のコルカタです。",
+    "zh-TW": "即今天的加爾各答。",
+    "zh-CN": "即今天的加尔各答。"
+   }
+  },
+  "singapore": {
+   "lon": 103.85,
+   "lat": 1.27,
+   "tier": "real",
+   "name": {
+    "ko": "싱가포르",
+    "en": "Singapore",
+    "ja": "シンガポール",
+    "zh-TW": "新加坡",
+    "zh-CN": "新加坡"
+   },
+   "basis": {
+    "ko": "배가 석탄을 싣느라 몇 시간 머문 실제 항구입니다.",
+    "en": "A real port, where the steamer stops a few hours for coal.",
+    "ja": "船が石炭を積むため数時間寄った、実在の港です。",
+    "zh-TW": "真實的港口，輪船在此停靠數小時加煤。",
+    "zh-CN": "真实的港口，轮船在此停靠数小时加煤。"
+   }
+  },
+  "hongkong": {
+   "lon": 114.16,
+   "lat": 22.28,
+   "tier": "real",
+   "name": {
+    "ko": "홍콩",
+    "en": "Hong Kong",
+    "ja": "香港",
+    "zh-TW": "香港",
+    "zh-CN": "香港"
+   },
+   "basis": {
+    "ko": "당시 영국이 다스리던 실제 항구입니다.",
+    "en": "A real port, then under British rule.",
+    "ja": "当時イギリスが統治していた実在の港です。",
+    "zh-TW": "真實的港口，當時由英國統治。",
+    "zh-CN": "真实的港口，当时由英国统治。"
+   }
+  },
+  "shanghai": {
+   "lon": 122.1,
+   "lat": 31.15,
+   "tier": "real",
+   "name": {
+    "ko": "상하이 앞바다",
+    "en": "Off Shanghai",
+    "ja": "上海沖",
+    "zh-TW": "上海外海",
+    "zh-CN": "上海外海"
+   },
+   "basis": {
+    "ko": "양쯔강 어귀 바깥의 실제 바다입니다. 배가 만난 정확한 지점은 적혀 있지 않습니다.",
+    "en": "The real waters off the Yangtze mouth. The novel does not fix the exact meeting point.",
+    "ja": "長江河口の外の実在する海です。船が出会った正確な地点は書かれていません。",
+    "zh-TW": "長江口外的真實海域。兩船相遇的確切地點書中沒有寫明。",
+    "zh-CN": "长江口外的真实海域。两船相遇的确切地点书中没有写明。"
+   }
+  },
+  "yokohama": {
+   "lon": 139.65,
+   "lat": 35.45,
+   "tier": "real",
+   "name": {
+    "ko": "요코하마",
+    "en": "Yokohama",
+    "ja": "横浜",
+    "zh-TW": "橫濱",
+    "zh-CN": "横滨"
+   },
+   "basis": {
+    "ko": "1859년에 열린 실제 항구입니다.",
+    "en": "A real port, opened in 1859.",
+    "ja": "1859年に開かれた実在の港です。",
+    "zh-TW": "1859年開港的真實港口。",
+    "zh-CN": "1859年开港的真实港口。"
+   }
+  },
+  "sf": {
+   "lon": -122.41,
+   "lat": 37.79,
+   "tier": "real",
+   "name": {
+    "ko": "샌프란시스코",
+    "en": "San Francisco",
+    "ja": "サンフランシスコ",
+    "zh-TW": "舊金山",
+    "zh-CN": "旧金山"
+   },
+   "basis": {
+    "ko": "대륙횡단철도가 시작되는 실제 도시입니다. 기차는 맞은편 오클랜드에서 떠납니다.",
+    "en": "A real city at the end of the transcontinental railroad. The train leaves from Oakland across the bay.",
+    "ja": "大陸横断鉄道の起点となる実在の都市です。列車は対岸のオークランドから出ます。",
+    "zh-TW": "橫貫大陸鐵路起點的真實城市。火車從對岸的奧克蘭出發。",
+    "zh-CN": "横贯大陆铁路起点的真实城市。火车从对岸的奥克兰出发。"
+   }
+  },
+  "medicine": {
+   "lon": -106.2,
+   "lat": 41.9,
+   "tier": "inferred",
+   "name": {
+    "ko": "메디신보의 다리",
+    "en": "Bridge at Medicine Bow",
+    "ja": "メディシンボウの橋",
+    "zh-TW": "梅迪辛博的橋",
+    "zh-CN": "梅迪辛博的桥"
+   },
+   "basis": {
+    "ko": "메디신보는 와이오밍의 실제 지명이지만, 무너진 현수교는 소설의 장면입니다.",
+    "en": "Medicine Bow is a real place in Wyoming, but the collapsing suspension bridge belongs to the novel.",
+    "ja": "メディシンボウはワイオミングの実在する地名ですが、崩れるつり橋は小説の場面です。",
+    "zh-TW": "梅迪辛博是懷俄明的真實地名，但坍塌的吊橋是小說裡的情節。",
+    "zh-CN": "梅迪辛博是怀俄明的真实地名，但坍塌的吊桥是小说里的情节。"
+   }
+  },
+  "kearney": {
+   "lon": -99.0,
+   "lat": 40.65,
+   "tier": "real",
+   "name": {
+    "ko": "커니 요새",
+    "en": "Fort Kearny",
+    "ja": "カーニー砦",
+    "zh-TW": "卡尼堡",
+    "zh-CN": "卡尼堡"
+   },
+   "basis": {
+    "ko": "네브래스카에 있던 실제 요새입니다. 육군은 1871년에 이곳을 떠났습니다.",
+    "en": "A real fort in Nebraska. The army had left it in 1871.",
+    "ja": "ネブラスカに実在した砦です。陸軍は1871年に引き揚げました。",
+    "zh-TW": "內布拉斯加的真實要塞。軍隊已於1871年撤離。",
+    "zh-CN": "内布拉斯加的真实要塞。军队已于1871年撤离。"
+   }
+  },
+  "ny": {
+   "lon": -74.03,
+   "lat": 40.72,
+   "tier": "real",
+   "name": {
+    "ko": "뉴욕",
+    "en": "New York",
+    "ja": "ニューヨーク",
+    "zh-TW": "紐約",
+    "zh-CN": "纽约"
+   },
+   "basis": {
+    "ko": "대서양 여객선이 떠나던 허드슨강 부두입니다.",
+    "en": "The Hudson River piers, where the Atlantic liners sailed.",
+    "ja": "大西洋航路の客船が出ていたハドソン川の埠頭です。",
+    "zh-TW": "大西洋客輪出發的哈德遜河碼頭。",
+    "zh-CN": "大西洋客轮出发的哈德逊河码头。"
+   }
+  },
+  "queenstown": {
+   "lon": -8.29,
+   "lat": 51.85,
+   "tier": "real",
+   "name": {
+    "ko": "퀸스타운",
+    "en": "Queenstown",
+    "ja": "クイーンズタウン",
+    "zh-TW": "昆士敦",
+    "zh-CN": "昆斯敦"
+   },
+   "basis": {
+    "ko": "지금의 아일랜드 코브입니다. 우편물을 먼저 내리던 항구였습니다.",
+    "en": "Today’s Cobh, Ireland, where the mail was landed first.",
+    "ja": "現在のアイルランドのコーヴです。郵便物を先に降ろす港でした。",
+    "zh-TW": "即今天愛爾蘭的科夫，當年郵件在此先行卸下。",
+    "zh-CN": "即今天爱尔兰的科夫，当年邮件在此先行卸下。"
+   }
+  },
+  "liverpool": {
+   "lon": -3.0,
+   "lat": 53.41,
+   "tier": "real",
+   "name": {
+    "ko": "리버풀",
+    "en": "Liverpool",
+    "ja": "リヴァプール",
+    "zh-TW": "利物浦",
+    "zh-CN": "利物浦"
+   },
+   "basis": {
+    "ko": "런던까지 기차로 여섯 시간이 걸린다고 소설에 적혀 있습니다.",
+    "en": "The novel puts it six hours from London by rail.",
+    "ja": "ロンドンまで列車で6時間と小説に書かれています。",
+    "zh-TW": "小說寫道，從這裡乘火車到倫敦要六個小時。",
+    "zh-CN": "小说写道，从这里乘火车到伦敦要六个小时。"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "ref": {
+    "ko": "제1–4장",
+    "en": "Chapters 1–4",
+    "ja": "第1–4章",
+    "zh-TW": "第1–4章",
+    "zh-CN": "第1–4章"
+   },
+   "clock": {
+    "ko": "1872년 10월 2일",
+    "en": "October 2, 1872",
+    "ja": "1872年10月2日",
+    "zh-TW": "1872年10月2日",
+    "zh-CN": "1872年10月2日"
+   },
+   "title": {
+    "ko": "리폼 클럽의 내기",
+    "en": "The Wager at the Reform Club",
+    "ja": "リフォーム・クラブの賭け",
+    "zh-TW": "改良俱樂部的賭約",
+    "zh-CN": "改良俱乐部的赌约"
+   },
+   "text": {
+    "ko": "카드를 치던 포그는 여든 날이면 세계를 돈다는 데 2만 파운드를 겁니다. 그날 아침 일을 시작한 하인 파스파르투는 저녁 기차에 올라 있습니다.",
+    "en": "Over cards, Fogg stakes twenty thousand pounds that he can circle the world in eighty days. Passepartout, hired that morning, finds himself on the evening train.",
+    "ja": "カードをしていたフォッグは、80日で世界を回れると2万ポンドを賭けます。その朝雇われたパスパルトゥーは、夜にはもう列車の中です。",
+    "zh-TW": "福格在牌桌上押下兩萬英鎊，賭自己八十天能環繞世界。當天早上才受僱的路路通，傍晚已經坐在火車上。",
+    "zh-CN": "福格在牌桌上押下两万英镑，赌自己八十天能环绕世界。当天早上才受雇的路路通，傍晚已经坐在火车上。"
+   },
+   "place": "london",
+   "also": [],
+   "cast": [
+    "fog",
+    "pas"
+   ],
+   "path": []
+  },
+  {
+   "n": 2,
+   "ref": {
+    "ko": "제5–8장",
+    "en": "Chapters 5–8",
+    "ja": "第5–8章",
+    "zh-TW": "第5–8章",
+    "zh-CN": "第5–8章"
+   },
+   "clock": {
+    "ko": "1872년 10월 9일",
+    "en": "October 9, 1872",
+    "ja": "1872年10月9日",
+    "zh-TW": "1872年10月9日",
+    "zh-CN": "1872年10月9日"
+   },
+   "title": {
+    "ko": "부두에 선 형사",
+    "en": "A Detective on the Quay",
+    "ja": "埠頭の刑事",
+    "zh-TW": "碼頭上的偵探",
+    "zh-CN": "码头上的侦探"
+   },
+   "text": {
+    "ko": "몽골리아호가 제시간에 들어옵니다. 은행털이를 쫓던 픽스 형사는 여권에 도장을 받으러 온 신사를 범인이라고 믿습니다.",
+    "en": "The Mongolia comes in on time. Detective Fix, hunting a bank robber, decides that the gentleman having his passport stamped is his man.",
+    "ja": "モンゴリア号が定刻に入港します。銀行強盗を追うフィックス刑事は、旅券に印をもらいに来た紳士を犯人だと思い込みます。",
+    "zh-TW": "「蒙古號」準時進港。追查銀行劫案的偵探菲克斯，認定前來在護照上蓋章的紳士就是罪犯。",
+    "zh-CN": "“蒙古号”准时进港。追查银行劫案的侦探菲克斯，认定前来在护照上盖章的绅士就是罪犯。"
+   },
+   "place": "suez",
+   "also": [
+    "brindisi"
+   ],
+   "cast": [
+    "fog",
+    "pas",
+    "fix"
+   ],
+   "path": [
+    {
+     "mode": "rail",
+     "tier": "real",
+     "pts": [[-0.13, 51.51], [1.35, 51.1], [1.85, 50.95], [2.35, 48.86], [5.0, 46.9], [6.7, 45.2], [7.68, 45.07], [11.3, 44.5], [13.45, 43.5], [13.8, 42.9], [14.1, 42.4], [14.85, 41.95], [15.54, 41.46], [16.8, 41.05], [17.94, 40.64]]
+    },
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[18.05, 40.66], [18.75, 40.3], [19.0, 39.2], [20.3, 36.9], [22.8, 35.95], [23.1, 34.6], [27.5, 33.1], [31.8, 31.75], [32.35, 31.35]]
+    },
+    {
+     "mode": "canal",
+     "tier": "real",
+     "pts": [[32.35, 31.35], [32.32, 30.6], [32.55, 29.95]]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "ref": {
+    "ko": "제9–10장",
+    "en": "Chapters 9–10",
+    "ja": "第9–10章",
+    "zh-TW": "第9–10章",
+    "zh-CN": "第9–10章"
+   },
+   "clock": {
+    "ko": "1872년 10월 20일",
+    "en": "October 20, 1872",
+    "ja": "1872年10月20日",
+    "zh-TW": "1872年10月20日",
+    "zh-CN": "1872年10月20日"
+   },
+   "title": {
+    "ko": "이틀을 벌다",
+    "en": "Two Days Gained",
+    "ja": "二日の得",
+    "zh-TW": "贏得兩天",
+    "zh-CN": "赢得两天"
+   },
+   "text": {
+    "ko": "순풍을 만난 배가 예정보다 이틀 먼저 닿습니다. 사원에 신발을 신고 들어간 파스파르투는 신발을 빼앗긴 채 기차로 뛰어듭니다.",
+    "en": "With fair winds, the steamer arrives two days early. Passepartout, who walked into a pagoda with his shoes on, runs for the train without them.",
+    "ja": "順風を受けた船は予定より二日早く着きます。靴のまま寺院に入ったパスパルトゥーは、靴を奪われたまま列車に駆け込みます。",
+    "zh-TW": "輪船一路順風，比預定早到兩天。穿鞋走進寺廟的路路通丟了鞋，光著腳跑上火車。",
+    "zh-CN": "轮船一路顺风，比预定早到两天。穿鞋走进寺庙的路路通丢了鞋，光着脚跑上火车。"
+   },
+   "place": "bombay",
+   "also": [
+    "aden"
+   ],
+   "cast": [
+    "fog",
+    "pas",
+    "fix"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[32.56, 29.8], [33.1, 28.6], [34.6, 26.8], [37.6, 22.0], [40.2, 17.5], [42.6, 13.7], [43.4, 12.4], [45.0, 12.4]]
+    },
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[45.0, 12.4], [52.0, 13.2], [62.0, 15.9], [72.6, 18.85]]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "ref": {
+    "ko": "제11–13장",
+    "en": "Chapters 11–13",
+    "ja": "第11–13章",
+    "zh-TW": "第11–13章",
+    "zh-CN": "第11–13章"
+   },
+   "clock": {
+    "ko": "1872년 10월 22일",
+    "en": "October 22, 1872",
+    "ja": "1872年10月22日",
+    "zh-TW": "1872年10月22日",
+    "zh-CN": "1872年10月22日"
+   },
+   "title": {
+    "ko": "철길이 끊긴 숲",
+    "en": "Where the Rails Stop",
+    "ja": "線路の途切れた森",
+    "zh-TW": "鐵軌中斷的森林",
+    "zh-CN": "铁轨中断的森林"
+   },
+   "text": {
+    "ko": "콜비에서 철길이 끝나자 포그는 코끼리를 삽니다. 일행은 밤의 사원에서 장례 불길에 던져질 뻔한 아우다를 구해 냅니다.",
+    "en": "The track ends at Kholby, so Fogg buys an elephant. At a temple by night, the party rescues Aouda, who was to be burned on a funeral pyre.",
+    "ja": "コルビーで線路が途切れると、フォッグは象を買います。一行は夜の寺院で、火葬の炎に投じられるところだったアウダを救い出します。",
+    "zh-TW": "鐵軌在科爾比中斷，福格買下一頭大象。一行人在夜晚的神廟裡，救出了險些被投入葬火的艾娥達。",
+    "zh-CN": "铁轨在科尔比中断，福格买下一头大象。一行人在夜晚的神庙里，救出了险些被投入葬火的艾娥达。"
+   },
+   "place": "pillaji",
+   "also": [
+    "kholby"
+   ],
+   "cast": [
+    "fog",
+    "pas",
+    "cro",
+    "aou"
+   ],
+   "path": [
+    {
+     "mode": "rail",
+     "tier": "real",
+     "pts": [[72.84, 18.94], [73.8, 20.0], [76.2, 21.3], [77.8, 22.6], [79.95, 23.2], [80.8, 24.55]]
+    },
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[80.8, 24.55], [81.05, 24.95], [81.5, 25.2]]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "ref": {
+    "ko": "제14–15장",
+    "en": "Chapters 14–15",
+    "ja": "第14–15章",
+    "zh-TW": "第14–15章",
+    "zh-CN": "第14–15章"
+   },
+   "clock": {
+    "ko": "1872년 10월 25일",
+    "en": "October 25, 1872",
+    "ja": "1872年10月25日",
+    "zh-TW": "1872年10月25日",
+    "zh-CN": "1872年10月25日"
+   },
+   "title": {
+    "ko": "법정에서 나온 신발",
+    "en": "The Shoes in Court",
+    "ja": "法廷に出てきた靴",
+    "zh-TW": "出現在法庭上的鞋",
+    "zh-CN": "出现在法庭上的鞋"
+   },
+   "text": {
+    "ko": "벌어 둔 이틀은 숲에서 모두 썼습니다. 봄베이 사원의 일로 재판을 받게 되자 포그는 보석금을 내고 정오의 배에 오릅니다.",
+    "en": "The two days in hand were spent in the forest. Brought to court over the Bombay pagoda, Fogg puts up bail and boards the noon steamer.",
+    "ja": "得ていた二日は森で使い切りました。ボンベイの寺院の件で裁判にかけられると、フォッグは保釈金を払い、正午の船に乗ります。",
+    "zh-TW": "贏來的兩天都花在了森林裡。因孟買寺廟一事受審後，福格交了保釋金，登上中午的輪船。",
+    "zh-CN": "赢来的两天都花在了森林里。因孟买寺庙一事受审后，福格交了保释金，登上中午的轮船。"
+   },
+   "place": "calcutta",
+   "also": [],
+   "cast": [
+    "fog",
+    "pas",
+    "aou",
+    "fix"
+   ],
+   "path": [
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[81.5, 25.2], [81.85, 25.44]]
+    },
+    {
+     "mode": "rail",
+     "tier": "real",
+     "pts": [[81.85, 25.44], [83.0, 25.3], [85.1, 25.6], [87.0, 24.9], [88.36, 22.57]]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "ref": {
+    "ko": "제16–17장",
+    "en": "Chapters 16–17",
+    "ja": "第16–17章",
+    "zh-TW": "第16–17章",
+    "zh-CN": "第16–17章"
+   },
+   "clock": {
+    "ko": "1872년 10월 31일",
+    "en": "October 31, 1872",
+    "ja": "1872年10月31日",
+    "zh-TW": "1872年10月31日",
+    "zh-CN": "1872年10月31日"
+   },
+   "title": {
+    "ko": "몇 시간의 산책",
+    "en": "A Few Hours Ashore",
+    "ja": "数時間の散歩",
+    "zh-TW": "幾小時的漫步",
+    "zh-CN": "几小时的漫步"
+   },
+   "text": {
+    "ko": "랑군호는 석탄을 싣는 동안만 머뭅니다. 포그와 아우다는 마차로 섬을 둘러보고, 픽스는 멀찍이서 뒤를 밟습니다.",
+    "en": "The Rangoon stops only long enough to take on coal. Fogg and Aouda tour the island by carriage while Fix follows at a distance.",
+    "ja": "ラングーン号は石炭を積む間だけ停泊します。フォッグとアウダは馬車で島を巡り、フィックスは離れて後をつけます。",
+    "zh-TW": "「仰光號」只在加煤時停靠。福格和艾娥達乘馬車環遊小島，菲克斯遠遠跟在後面。",
+    "zh-CN": "“仰光号”只在加煤时停靠。福格和艾娥达乘马车环游小岛，菲克斯远远跟在后面。"
+   },
+   "place": "singapore",
+   "also": [],
+   "cast": [
+    "fog",
+    "pas",
+    "aou",
+    "fix"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[88.1, 21.4], [88.9, 18.5], [91.5, 14.3], [94.7, 9.0], [95.0, 6.4], [97.4, 5.9], [100.0, 3.6], [101.6, 2.45], [103.2, 1.2], [103.84, 1.2]]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "ref": {
+    "ko": "제18–20장",
+    "en": "Chapters 18–20",
+    "ja": "第18–20章",
+    "zh-TW": "第18–20章",
+    "zh-CN": "第18–20章"
+   },
+   "clock": {
+    "ko": "1872년 11월 6일",
+    "en": "November 6, 1872",
+    "ja": "1872年11月6日",
+    "zh-TW": "1872年11月6日",
+    "zh-CN": "1872年11月6日"
+   },
+   "title": {
+    "ko": "떠나 버린 카르나틱호",
+    "en": "The Carnatic Has Sailed",
+    "ja": "出てしまったカルナティック号",
+    "zh-TW": "已經開走的「卡納蒂克號」",
+    "zh-CN": "已经开走的“卡纳蒂克号”"
+   },
+   "text": {
+    "ko": "폭풍으로 하루가 늦었지만 갈아탈 배도 수리 때문에 남아 있었습니다. 그러나 픽스의 꾀로 파스파르투가 소식을 전하지 못했고, 배는 저녁에 먼저 떠났습니다.",
+    "en": "Storms cost a day, but the connecting ship had also been held for repairs. Then, through a trick by Fix, Passepartout fails to pass on the news, and the ship leaves early that evening.",
+    "ja": "嵐で一日遅れましたが、乗り継ぐ船も修理で残っていました。ところがフィックスの企みでパスパルトゥーは知らせを伝えられず、船は夕方に先に出てしまいました。",
+    "zh-TW": "風暴耽誤了一天，好在換乘的船也因維修而滯留。但菲克斯使了計，路路通沒能傳回消息，船在傍晚提前開走了。",
+    "zh-CN": "风暴耽误了一天，好在换乘的船也因维修而滞留。但菲克斯使了计，路路通没能传回消息，船在傍晚提前开走了。"
+   },
+   "place": "hongkong",
+   "also": [],
+   "cast": [
+    "fog",
+    "pas",
+    "aou",
+    "fix"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[103.84, 1.2], [104.6, 1.5], [106.5, 5.0], [110.2, 11.0], [112.5, 17.0], [114.2, 22.1]]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "ref": {
+    "ko": "제20–21장",
+    "en": "Chapters 20–21",
+    "ja": "第20–21章",
+    "zh-TW": "第20–21章",
+    "zh-CN": "第20–21章"
+   },
+   "clock": {
+    "ko": "1872년 11월 11일",
+    "en": "November 11, 1872",
+    "ja": "1872年11月11日",
+    "zh-TW": "1872年11月11日",
+    "zh-CN": "1872年11月11日"
+   },
+   "title": {
+    "ko": "반기를 올린 작은 배",
+    "en": "A Small Boat at Half-Mast",
+    "ja": "半旗を掲げた小舟",
+    "zh-TW": "降半旗的小船",
+    "zh-CN": "降半旗的小船"
+   },
+   "text": {
+    "ko": "포그는 길잡이배 탕카데르호를 빌려 태풍을 뚫고 북쪽으로 갑니다. 항구를 눈앞에 두고 미국 여객선이 나오자, 깃발을 반만 올리고 대포를 쏘아 배를 세웁니다.",
+    "en": "Fogg hires the pilot boat Tankadere and drives north through a typhoon. With the harbor in sight, the American steamer is already coming out, so they fly the flag at half-mast and fire the gun to stop her.",
+    "ja": "フォッグは水先船タンカデール号を借り、台風を突いて北へ向かいます。港を目前にアメリカの客船が出てくると、半旗を掲げて大砲を鳴らし、船を止めます。",
+    "zh-TW": "福格租下引水船「唐卡德爾號」，冒著颱風北上。港口在望時，美國客輪已經駛出，他們降半旗、鳴炮，讓船停下。",
+    "zh-CN": "福格租下引水船“唐卡德尔号”，冒着台风北上。港口在望时，美国客轮已经驶出，他们降半旗、鸣炮，让船停下。"
+   },
+   "place": "shanghai",
+   "also": [],
+   "cast": [
+    "fog",
+    "aou",
+    "fix",
+    "bun"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[114.25, 22.1], [116.5, 22.5], [118.9, 24.1], [120.6, 26.5], [122.6, 29.3], [122.7, 30.6], [122.35, 31.1]]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "ref": {
+    "ko": "제22–24장",
+    "en": "Chapters 22–24",
+    "ja": "第22–24章",
+    "zh-TW": "第22–24章",
+    "zh-CN": "第22–24章"
+   },
+   "clock": {
+    "ko": "1872년 11월 14일",
+    "en": "November 14, 1872",
+    "ja": "1872年11月14日",
+    "zh-TW": "1872年11月14日",
+    "zh-CN": "1872年11月14日"
+   },
+   "title": {
+    "ko": "긴 코의 피라미드",
+    "en": "The Pyramid of Long Noses",
+    "ja": "長い鼻のピラミッド",
+    "zh-TW": "長鼻子金字塔",
+    "zh-CN": "长鼻子金字塔"
+   },
+   "text": {
+    "ko": "빈손으로 먼저 도착한 파스파르투는 곡예단에 들어가 있었습니다. 객석에서 주인을 본 그가 자리를 뛰쳐나오자 인간 피라미드가 무너집니다.",
+    "en": "Passepartout arrived first, penniless, and joined a troupe of acrobats. Seeing his master in the audience, he leaps out of place and the human pyramid comes down.",
+    "ja": "一文なしで先に着いたパスパルトゥーは、曲芸団に入っていました。客席に主人を見つけて飛び出すと、人間ピラミッドが崩れます。",
+    "zh-TW": "身無分文先到一步的路路通加入了雜技團。他在觀眾席中看見主人，衝了出去，疊起的人塔隨之倒塌。",
+    "zh-CN": "身无分文先到一步的路路通加入了杂技团。他在观众席中看见主人，冲了出去，叠起的人塔随之倒塌。"
+   },
+   "place": "yokohama",
+   "also": [],
+   "cast": [
+    "fog",
+    "pas",
+    "aou",
+    "fix"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[122.35, 31.1], [126.0, 31.0], [130.0, 30.2], [134.0, 32.3], [138.6, 34.2], [139.72, 34.95], [139.72, 35.36]]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "ref": {
+    "ko": "제24–25장",
+    "en": "Chapters 24–25",
+    "ja": "第24–25章",
+    "zh-TW": "第24–25章",
+    "zh-CN": "第24–25章"
+   },
+   "clock": {
+    "ko": "1872년 12월 3일",
+    "en": "December 3, 1872",
+    "ja": "1872年12月3日",
+    "zh-TW": "1872年12月3日",
+    "zh-CN": "1872年12月3日"
+   },
+   "title": {
+    "ko": "태평양을 건너",
+    "en": "Across the Pacific",
+    "ja": "太平洋を渡って",
+    "zh-TW": "橫渡太平洋",
+    "zh-CN": "横渡太平洋"
+   },
+   "text": {
+    "ko": "제너럴그랜트호가 태평양을 무사히 건넙니다. 배에서 마주친 픽스는 이제부터 여행을 돕겠다고 말하고, 파스파르투는 그를 믿지 않기로 합니다.",
+    "en": "The General Grant crosses the Pacific without trouble. Fix, met again on board, says that from now on he will help the journey along. Passepartout decides not to trust him.",
+    "ja": "ゼネラル・グラント号は太平洋を無事に渡ります。船で再会したフィックスはこれからは旅を助けると言い、パスパルトゥーは信用しないことにします。",
+    "zh-TW": "「格蘭特將軍號」平安橫渡太平洋。船上重逢的菲克斯說，從現在起會幫他們趕路，路路通決定不相信他。",
+    "zh-CN": "“格兰特将军号”平安横渡太平洋。船上重逢的菲克斯说，从现在起会帮他们赶路，路路通决定不相信他。"
+   },
+   "place": "sf",
+   "also": [],
+   "cast": [
+    "fog",
+    "pas",
+    "aou",
+    "fix"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[139.72, 35.36], [140.2, 34.7], [150.0, 37.2], [165.0, 40.0], [180.0, 41.0], [195.0, 41.0], [215.0, 40.0], [230.0, 38.6], [237.3, 37.78]]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "ref": {
+    "ko": "제26–28장",
+    "en": "Chapters 26–28",
+    "ja": "第26–28章",
+    "zh-TW": "第26–28章",
+    "zh-CN": "第26–28章"
+   },
+   "clock": {
+    "ko": "1872년 12월 7일",
+    "en": "December 7, 1872",
+    "ja": "1872年12月7日",
+    "zh-TW": "1872年12月7日",
+    "zh-CN": "1872年12月7日"
+   },
+   "title": {
+    "ko": "무너지는 다리",
+    "en": "The Falling Bridge",
+    "ja": "崩れる橋",
+    "zh-TW": "坍塌的橋",
+    "zh-CN": "坍塌的桥"
+   },
+   "text": {
+    "ko": "금이 간 다리 앞에서 기관사는 전속력으로 건너자고 합니다. 기차가 반대편에 닿자마자 다리는 강으로 떨어집니다.",
+    "en": "Facing a cracked bridge, the engineer proposes crossing at full speed. The train is barely over when the bridge drops into the river.",
+    "ja": "ひびの入った橋を前に、機関士は全速力で渡ろうと言います。列車が向こう岸に着くやいなや、橋は川へ落ちます。",
+    "zh-TW": "面對開裂的橋，司機提議全速衝過去。火車剛到對岸，橋就墜入河中。",
+    "zh-CN": "面对开裂的桥，司机提议全速冲过去。火车刚到对岸，桥就坠入河中。"
+   },
+   "place": "medicine",
+   "also": [],
+   "cast": [
+    "fog",
+    "pas",
+    "aou",
+    "fix"
+   ],
+   "path": [
+    {
+     "mode": "rail",
+     "tier": "real",
+     "pts": [[-122.2, 37.8], [-121.5, 38.6], [-119.8, 39.5], [-116.0, 40.8], [-112.0, 41.25], [-110.0, 41.4], [-107.2, 41.8], [-106.2, 41.9]]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "ref": {
+    "ko": "제29–31장",
+    "en": "Chapters 29–31",
+    "ja": "第29–31章",
+    "zh-TW": "第29–31章",
+    "zh-CN": "第29–31章"
+   },
+   "clock": {
+    "ko": "1872년 12월 11일",
+    "en": "December 11, 1872",
+    "ja": "1872年12月11日",
+    "zh-TW": "1872年12月11日",
+    "zh-CN": "1872年12月11日"
+   },
+   "title": {
+    "ko": "눈 위의 돛단배",
+    "en": "A Sledge Under Sail",
+    "ja": "雪上の帆",
+    "zh-TW": "雪地上的帆",
+    "zh-CN": "雪地上的帆"
+   },
+   "text": {
+    "ko": "습격당한 기차에서 끌려간 파스파르투를 구하느라 하루를 잃습니다. 돛을 단 썰매로 오마하까지 달렸지만, 뉴욕의 여객선은 45분 전에 떠났습니다.",
+    "en": "A day is lost rescuing Passepartout, carried off when the train was attacked. A sledge under sail gets them to Omaha, but in New York the liner left forty-five minutes before.",
+    "ja": "襲われた列車から連れ去られたパスパルトゥーを救うため、一日を失います。帆を張ったそりでオマハまで走りましたが、ニューヨークの客船は45分前に出ていました。",
+    "zh-TW": "火車遇襲，為救被擄走的路路通，耽誤了一天。他們乘掛帆的雪橇趕到奧馬哈，但紐約的客輪已在45分鐘前開走。",
+    "zh-CN": "火车遇袭，为救被掳走的路路通，耽误了一天。他们乘挂帆的雪橇赶到奥马哈，可纽约的客轮已在45分钟前开走。"
+   },
+   "place": "ny",
+   "also": [
+    "kearney"
+   ],
+   "cast": [
+    "fog",
+    "pas",
+    "aou",
+    "fix"
+   ],
+   "path": [
+    {
+     "mode": "rail",
+     "tier": "real",
+     "pts": [[-106.2, 41.9], [-104.8, 41.14], [-101.5, 41.1], [-99.0, 40.65]]
+    },
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[-99.0, 40.65], [-97.3, 41.4], [-95.94, 41.26]]
+    },
+    {
+     "mode": "rail",
+     "tier": "real",
+     "pts": [[-95.94, 41.26], [-91.0, 41.6], [-87.63, 41.88], [-84.0, 41.0], [-80.0, 40.5], [-76.5, 40.3], [-74.03, 40.72]]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "ref": {
+    "ko": "제32–33장",
+    "en": "Chapters 32–33",
+    "ja": "第32–33章",
+    "zh-TW": "第32–33章",
+    "zh-CN": "第32–33章"
+   },
+   "clock": {
+    "ko": "1872년 12월 21일",
+    "en": "December 21, 1872",
+    "ja": "1872年12月21日",
+    "zh-TW": "1872年12月21日",
+    "zh-CN": "1872年12月21日"
+   },
+   "title": {
+    "ko": "배를 태워 배를 몰다",
+    "en": "Burning the Ship to Drive It",
+    "ja": "船を燃やして船を走らせる",
+    "zh-TW": "燒船行船",
+    "zh-CN": "烧船行船"
+   },
+   "text": {
+    "ko": "석탄이 떨어지자 포그는 헨리에타호를 사서 갑판과 돛대까지 태웁니다. 런던까지 여섯 시간을 남긴 리버풀에서 픽스가 그를 체포합니다.",
+    "en": "When the coal runs out, Fogg buys the Henrietta and burns her down to decks and masts. In Liverpool, six hours from London, Fix arrests him.",
+    "ja": "石炭が尽きると、フォッグはヘンリエッタ号を買い取り、甲板や帆柱まで燃やします。ロンドンまで6時間のリヴァプールで、フィックスが彼を逮捕します。",
+    "zh-TW": "煤燒完了，福格買下「亨利埃塔號」，把甲板和桅杆都拿來燒。在距倫敦只有六小時路程的利物浦，菲克斯逮捕了他。",
+    "zh-CN": "煤烧完了，福格买下“亨利埃塔号”，把甲板和桅杆都拿来烧。在距伦敦只有六小时路程的利物浦，菲克斯逮捕了他。"
+   },
+   "place": "liverpool",
+   "also": [
+    "queenstown"
+   ],
+   "cast": [
+    "fog",
+    "pas",
+    "aou",
+    "fix",
+    "spe"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-73.95, 40.45], [-70.0, 40.5], [-52.0, 42.6], [-35.0, 47.0], [-18.0, 50.7], [-10.0, 51.1], [-8.27, 51.7]]
+    },
+    {
+     "mode": "rail",
+     "tier": "real",
+     "pts": [[-8.29, 51.85], [-8.47, 52.1], [-7.5, 52.9], [-6.26, 53.35]]
+    },
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-6.0, 53.35], [-4.8, 53.6], [-3.35, 53.5], [-3.07, 53.45]]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "ref": {
+    "ko": "제34–37장",
+    "en": "Chapters 34–37",
+    "ja": "第34–37章",
+    "zh-TW": "第34–37章",
+    "zh-CN": "第34–37章"
+   },
+   "clock": {
+    "ko": "1872년 12월 21일",
+    "en": "December 21, 1872",
+    "ja": "1872年12月21日",
+    "zh-TW": "1872年12月21日",
+    "zh-CN": "1872年12月21日"
+   },
+   "title": {
+    "ko": "하루가 남았다",
+    "en": "One Day to Spare",
+    "ja": "一日残っていた",
+    "zh-TW": "多出來的一天",
+    "zh-CN": "多出来的一天"
+   },
+   "text": {
+    "ko": "5분 늦었다고 믿은 포그는 집에 머뭅니다. 목사를 부르러 간 파스파르투가 오늘이 토요일임을 알아내고, 동쪽으로 돌며 얻은 하루 덕분에 포그는 8시 45분에 클럽 문을 엽니다.",
+    "en": "Believing he is five minutes late, Fogg stays at home. Sent to fetch a clergyman, Passepartout learns that today is Saturday. Going east has gained them a day, and at 8:45 Fogg opens the club door.",
+    "ja": "5分遅れたと信じたフォッグは家にこもります。牧師を呼びに行ったパスパルトゥーが、今日は土曜日だと知ります。東回りで得た一日のおかげで、フォッグは8時45分にクラブの扉を開けます。",
+    "zh-TW": "福格以為自己遲了五分鐘，待在家中。去請牧師的路路通發現今天才是星期六。向東繞行多出了一天，福格在八點四十五分推開了俱樂部的門。",
+    "zh-CN": "福格以为自己迟了五分钟，待在家中。去请牧师的路路通发现今天才是星期六。向东绕行多出了一天，福格在八点四十五分推开了俱乐部的门。"
+   },
+   "place": "london",
+   "also": [],
+   "cast": [
+    "fog",
+    "pas",
+    "aou"
+   ],
+   "path": [
+    {
+     "mode": "rail",
+     "tier": "real",
+     "pts": [[-3.0, 53.41], [-2.2, 53.0], [-1.5, 52.4], [-0.13, 51.51]]
+    }
+   ]
+  }
+ ]
+}

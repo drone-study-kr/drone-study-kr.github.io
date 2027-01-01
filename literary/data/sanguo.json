@@ -1,0 +1,927 @@
+{
+ "id": "sanguo",
+ "version": 1,
+ "projection": "flat",
+ "box": [
+  109.5,
+  28.2,
+  118.5,
+  33.4
+ ],
+ "geo": "geo/sanguo.webp",
+ "ambience": "river",
+ "narration": null,
+ "title": {
+  "ko": "삼국지연의",
+  "en": "Romance of the Three Kingdoms",
+  "ja": "三国志演義",
+  "zh-TW": "三國演義",
+  "zh-CN": "三国演义"
+ },
+ "author": {
+  "ko": "나관중",
+  "en": "Luo Guanzhong",
+  "ja": "羅貫中",
+  "zh-TW": "羅貫中",
+  "zh-CN": "罗贯中"
+ },
+ "about": {
+  "ko": "장판에서 적벽까지, 208년",
+  "en": "From Changban to Red Cliffs, 208",
+  "ja": "長坂から赤壁まで、208年",
+  "zh-TW": "從長坂到赤壁，208年",
+  "zh-CN": "从长坂到赤壁，208年"
+ },
+ "note": {
+  "ko": "소설의 장면과 정사의 기록을 나누어 적었습니다. 물길은 지금의 강을 단순하게 그린 것으로, 그때와 다릅니다.",
+  "en": "Scenes from the novel are kept apart from the historical record. The rivers are simplified from today’s courses and differ from those of the time.",
+  "ja": "小説の場面と正史の記録を分けて記しました。川筋は現在の流れを簡略にしたもので、当時とは異なります。",
+  "zh-TW": "小說情節與正史記載分開標註。河道按今天的水系簡化繪製，與當時不同。",
+  "zh-CN": "小说情节与正史记载分开标注。河道按今天的水系简化绘制，与当时不同。"
+ },
+ "cast": {
+  "liu": {
+   "name": {
+    "ko": "유비",
+    "en": "Liu Bei",
+    "ja": "劉備",
+    "zh-TW": "劉備",
+    "zh-CN": "刘备"
+   },
+   "mark": {
+    "ko": "유",
+    "en": "LB",
+    "ja": "劉",
+    "zh-TW": "劉",
+    "zh-CN": "刘"
+   }
+  },
+  "zhu": {
+   "name": {
+    "ko": "제갈량",
+    "en": "Zhuge Liang",
+    "ja": "諸葛亮",
+    "zh-TW": "諸葛亮",
+    "zh-CN": "诸葛亮"
+   },
+   "mark": {
+    "ko": "제",
+    "en": "ZL",
+    "ja": "諸",
+    "zh-TW": "諸",
+    "zh-CN": "诸"
+   }
+  },
+  "cao": {
+   "name": {
+    "ko": "조조",
+    "en": "Cao Cao",
+    "ja": "曹操",
+    "zh-TW": "曹操",
+    "zh-CN": "曹操"
+   },
+   "mark": {
+    "ko": "조",
+    "en": "CC",
+    "ja": "曹",
+    "zh-TW": "曹",
+    "zh-CN": "曹"
+   }
+  },
+  "gua": {
+   "name": {
+    "ko": "관우",
+    "en": "Guan Yu",
+    "ja": "関羽",
+    "zh-TW": "關羽",
+    "zh-CN": "关羽"
+   },
+   "mark": {
+    "ko": "관",
+    "en": "GY",
+    "ja": "関",
+    "zh-TW": "關",
+    "zh-CN": "关"
+   }
+  },
+  "zfe": {
+   "name": {
+    "ko": "장비",
+    "en": "Zhang Fei",
+    "ja": "張飛",
+    "zh-TW": "張飛",
+    "zh-CN": "张飞"
+   },
+   "mark": {
+    "ko": "장",
+    "en": "ZF",
+    "ja": "張",
+    "zh-TW": "張",
+    "zh-CN": "张"
+   }
+  },
+  "zyu": {
+   "name": {
+    "ko": "조운",
+    "en": "Zhao Yun",
+    "ja": "趙雲",
+    "zh-TW": "趙雲",
+    "zh-CN": "赵云"
+   },
+   "mark": {
+    "ko": "운",
+    "en": "Yu",
+    "ja": "雲",
+    "zh-TW": "雲",
+    "zh-CN": "云"
+   }
+  },
+  "sun": {
+   "name": {
+    "ko": "손권",
+    "en": "Sun Quan",
+    "ja": "孫権",
+    "zh-TW": "孫權",
+    "zh-CN": "孙权"
+   },
+   "mark": {
+    "ko": "손",
+    "en": "SQ",
+    "ja": "孫",
+    "zh-TW": "孫",
+    "zh-CN": "孙"
+   }
+  },
+  "lus": {
+   "name": {
+    "ko": "노숙",
+    "en": "Lu Su",
+    "ja": "魯粛",
+    "zh-TW": "魯肅",
+    "zh-CN": "鲁肃"
+   },
+   "mark": {
+    "ko": "노",
+    "en": "LS",
+    "ja": "魯",
+    "zh-TW": "魯",
+    "zh-CN": "鲁"
+   }
+  },
+  "zho": {
+   "name": {
+    "ko": "주유",
+    "en": "Zhou Yu",
+    "ja": "周瑜",
+    "zh-TW": "周瑜",
+    "zh-CN": "周瑜"
+   },
+   "mark": {
+    "ko": "주",
+    "en": "ZY",
+    "ja": "周",
+    "zh-TW": "周",
+    "zh-CN": "周"
+   }
+  },
+  "hga": {
+   "name": {
+    "ko": "황개",
+    "en": "Huang Gai",
+    "ja": "黄蓋",
+    "zh-TW": "黃蓋",
+    "zh-CN": "黄盖"
+   },
+   "mark": {
+    "ko": "황",
+    "en": "HG",
+    "ja": "黄",
+    "zh-TW": "黃",
+    "zh-CN": "黄"
+   }
+  }
+ },
+ "places": {
+  "xinye": {
+   "lon": 112.36,
+   "lat": 32.52,
+   "tier": "real",
+   "name": {
+    "ko": "신야",
+    "en": "Xinye",
+    "ja": "新野",
+    "zh-TW": "新野",
+    "zh-CN": "新野"
+   },
+   "basis": {
+    "ko": "지금의 허난성 신예현입니다. 유비가 머문 것은 정사에 있고, 성을 태운 싸움은 소설의 이야기입니다.",
+    "en": "Today’s Xinye County, Henan. Liu Bei’s stay is in the histories; the burning of the town is from the novel.",
+    "ja": "現在の河南省新野県です。劉備の駐屯は正史にあり、城を焼く戦いは小説の話です。",
+    "zh-TW": "即今河南省新野縣。劉備駐紮見於正史，火燒新野是小說情節。",
+    "zh-CN": "即今河南省新野县。刘备驻扎见于正史，火烧新野是小说情节。"
+   }
+  },
+  "xiangyang": {
+   "lon": 112.15,
+   "lat": 31.99,
+   "tier": "real",
+   "name": {
+    "ko": "양양",
+    "en": "Xiangyang",
+    "ja": "襄陽",
+    "zh-TW": "襄陽",
+    "zh-CN": "襄阳"
+   },
+   "basis": {
+    "ko": "한수 남쪽의 실제 성입니다. 강 건너 북쪽이 번성입니다.",
+    "en": "A real walled city south of the Han River, facing Fancheng on the north bank.",
+    "ja": "漢水の南にある実在の城です。対岸の北側が樊城です。",
+    "zh-TW": "漢水南岸的真實城池，對岸北側是樊城。",
+    "zh-CN": "汉水南岸的真实城池，对岸北侧是樊城。"
+   }
+  },
+  "changban": {
+   "lon": 111.82,
+   "lat": 30.84,
+   "tier": "inferred",
+   "name": {
+    "ko": "장판파",
+    "en": "Changban Slope",
+    "ja": "長坂坡",
+    "zh-TW": "長坂坡",
+    "zh-CN": "长坂坡"
+   },
+   "basis": {
+    "ko": "당양의 장판에서 따라잡혔다고 정사에 적혀 있습니다. 비탈의 정확한 자리는 전승입니다.",
+    "en": "The histories say Liu Bei was overtaken at Changban in Dangyang. The exact slope rests on tradition.",
+    "ja": "当陽の長坂で追いつかれたと正史にあります。坂の正確な場所は伝承です。",
+    "zh-TW": "正史記載劉備在當陽長坂被追上。坡地的確切位置出自傳說。",
+    "zh-CN": "正史记载刘备在当阳长坂被追上。坡地的确切位置出自传说。"
+   }
+  },
+  "bridge": {
+   "lon": 111.93,
+   "lat": 30.74,
+   "tier": "inferred",
+   "name": {
+    "ko": "장판교",
+    "en": "Changban Bridge",
+    "ja": "長坂橋",
+    "zh-TW": "長坂橋",
+    "zh-CN": "长坂桥"
+   },
+   "basis": {
+    "ko": "장비가 물을 끼고 다리를 끊었다는 기록은 정사에 있습니다. 다리의 자리는 알 수 없습니다.",
+    "en": "The histories do record Zhang Fei holding the river and breaking the bridge. Where it stood is unknown.",
+    "ja": "張飛が川を盾に橋を断ったことは正史にあります。橋の位置は分かりません。",
+    "zh-TW": "張飛據水斷橋見於正史，橋的位置已不可知。",
+    "zh-CN": "张飞据水断桥见于正史，桥的位置已不可知。"
+   }
+  },
+  "hanjin": {
+   "lon": 112.56,
+   "lat": 30.84,
+   "tier": "inferred",
+   "name": {
+    "ko": "한진",
+    "en": "Hanjin",
+    "ja": "漢津",
+    "zh-TW": "漢津",
+    "zh-CN": "汉津"
+   },
+   "basis": {
+    "ko": "한수의 나루입니다. 지금의 사양 부근으로 보지만 여러 설이 있습니다.",
+    "en": "A ferry crossing on the Han River. Often placed near today’s Shayang, though accounts vary.",
+    "ja": "漢水の渡し場です。現在の沙洋付近とされますが、諸説あります。",
+    "zh-TW": "漢水上的渡口。一般認為在今沙洋附近，說法不一。",
+    "zh-CN": "汉水上的渡口。一般认为在今沙洋附近，说法不一。"
+   }
+  },
+  "xiakou": {
+   "lon": 114.3,
+   "lat": 30.53,
+   "tier": "real",
+   "name": {
+    "ko": "하구",
+    "en": "Xiakou",
+    "ja": "夏口",
+    "zh-TW": "夏口",
+    "zh-CN": "夏口"
+   },
+   "basis": {
+    "ko": "한수가 장강과 만나는 곳, 지금의 우한입니다.",
+    "en": "Where the Han meets the Yangtze, in today’s Wuhan.",
+    "ja": "漢水が長江に注ぐ所、現在の武漢です。",
+    "zh-TW": "漢水匯入長江之處，即今武漢。",
+    "zh-CN": "汉水汇入长江之处，即今武汉。"
+   }
+  },
+  "chaisang": {
+   "lon": 115.93,
+   "lat": 29.68,
+   "tier": "real",
+   "name": {
+    "ko": "시상",
+    "en": "Chaisang",
+    "ja": "柴桑",
+    "zh-TW": "柴桑",
+    "zh-CN": "柴桑"
+   },
+   "basis": {
+    "ko": "지금의 장시성 주장 부근입니다.",
+    "en": "Near today’s Jiujiang, Jiangxi.",
+    "ja": "現在の江西省九江の付近です。",
+    "zh-TW": "在今江西省九江附近。",
+    "zh-CN": "在今江西省九江附近。"
+   }
+  },
+  "arrows": {
+   "lon": 113.78,
+   "lat": 29.95,
+   "tier": "imagined",
+   "name": {
+    "ko": "안개 낀 강",
+    "en": "The River in Fog",
+    "ja": "霧の長江",
+    "zh-TW": "大霧中的江面",
+    "zh-CN": "大雾中的江面"
+   },
+   "basis": {
+    "ko": "짚을 실은 배로 화살을 얻은 이야기는 소설이 지어낸 것입니다. 정사에는 없습니다.",
+    "en": "The boats of straw that gather arrows are the novel’s invention. The histories have no such event.",
+    "ja": "わら束の船で矢を得る話は小説の創作です。正史にはありません。",
+    "zh-TW": "草船借箭是小說的虛構，正史沒有記載。",
+    "zh-CN": "草船借箭是小说的虚构，正史没有记载。"
+   }
+  },
+  "altar": {
+   "lon": 113.66,
+   "lat": 29.8,
+   "tier": "imagined",
+   "name": {
+    "ko": "칠성단",
+    "en": "Altar of the Seven Stars",
+    "ja": "七星壇",
+    "zh-TW": "七星壇",
+    "zh-CN": "七星坛"
+   },
+   "basis": {
+    "ko": "남병산에 제단을 쌓고 바람을 빌었다는 장면은 소설의 상상입니다.",
+    "en": "Raising an altar on Nanping Hill to call the wind is the novel’s imagining.",
+    "ja": "南屏山に壇を築いて風を祈る場面は、小説の想像です。",
+    "zh-TW": "在南屏山築壇祭風的場面出自小說的想像。",
+    "zh-CN": "在南屏山筑坛祭风的场面出自小说的想象。"
+   }
+  },
+  "chibi": {
+   "lon": 113.62,
+   "lat": 29.87,
+   "tier": "inferred",
+   "name": {
+    "ko": "적벽",
+    "en": "Red Cliffs",
+    "ja": "赤壁",
+    "zh-TW": "赤壁",
+    "zh-CN": "赤壁"
+   },
+   "basis": {
+    "ko": "지금의 후베이성 츠비시로 보는 견해가 많습니다. 다른 후보지도 여러 곳입니다.",
+    "en": "Most often placed at today’s Chibi, Hubei. Several other sites have been proposed.",
+    "ja": "現在の湖北省赤壁市とする見方が有力です。ほかにも候補地があります。",
+    "zh-TW": "多認為在今湖北省赤壁市，另有數處候選地。",
+    "zh-CN": "多认为在今湖北省赤壁市，另有数处候选地。"
+   }
+  },
+  "wulin": {
+   "lon": 113.52,
+   "lat": 29.97,
+   "tier": "inferred",
+   "name": {
+    "ko": "오림",
+    "en": "Wulin",
+    "ja": "烏林",
+    "zh-TW": "烏林",
+    "zh-CN": "乌林"
+   },
+   "basis": {
+    "ko": "적벽 맞은편 북쪽 기슭입니다. 조조의 배가 모여 있던 곳으로 전합니다.",
+    "en": "The north bank facing Red Cliffs, where Cao Cao’s fleet is said to have gathered.",
+    "ja": "赤壁の対岸、北側の岸です。曹操の船団が集まっていた所と伝わります。",
+    "zh-TW": "赤壁對面的北岸，相傳是曹操戰船集結之處。",
+    "zh-CN": "赤壁对面的北岸，相传是曹操战船集结之处。"
+   }
+  },
+  "huarong": {
+   "lon": 112.95,
+   "lat": 29.95,
+   "tier": "inferred",
+   "name": {
+    "ko": "화용도",
+    "en": "Huarong Trail",
+    "ja": "華容道",
+    "zh-TW": "華容道",
+    "zh-CN": "华容道"
+   },
+   "basis": {
+    "ko": "조조가 이 길로 물러난 것은 기록에 있습니다. 관우가 길을 막았다가 놓아준 일은 소설의 이야기입니다.",
+    "en": "Cao Cao’s retreat by this road is recorded. Guan Yu blocking the way and letting him pass is from the novel.",
+    "ja": "曹操がこの道で退いたことは記録にあります。関羽が道をふさぎ、見逃す話は小説のものです。",
+    "zh-TW": "曹操由此路撤退見於記載。關羽攔路又放行，是小說情節。",
+    "zh-CN": "曹操由此路撤退见于记载。关羽拦路又放行，是小说情节。"
+   }
+  },
+  "jiangling": {
+   "lon": 112.19,
+   "lat": 30.36,
+   "tier": "real",
+   "name": {
+    "ko": "강릉",
+    "en": "Jiangling",
+    "ja": "江陵",
+    "zh-TW": "江陵",
+    "zh-CN": "江陵"
+   },
+   "basis": {
+    "ko": "지금의 후베이성 징저우입니다.",
+    "en": "Today’s Jingzhou, Hubei.",
+    "ja": "現在の湖北省荊州です。",
+    "zh-TW": "即今湖北省荊州。",
+    "zh-CN": "即今湖北省荆州。"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "ref": {
+    "ko": "제40회",
+    "en": "Chapter 40",
+    "ja": "第40回",
+    "zh-TW": "第40回",
+    "zh-CN": "第40回"
+   },
+   "clock": {
+    "ko": "208년 가을",
+    "en": "Autumn 208",
+    "ja": "208年秋",
+    "zh-TW": "208年秋",
+    "zh-CN": "208年秋"
+   },
+   "title": {
+    "ko": "비워 둔 성",
+    "en": "The Emptied Town",
+    "ja": "空けておいた城",
+    "zh-TW": "空下來的城",
+    "zh-CN": "空下来的城"
+   },
+   "text": {
+    "ko": "조조의 대군이 남쪽으로 내려옵니다. 제갈량은 백성을 먼저 강 건너로 보내고, 빈 성에 불을 놓을 준비를 합니다.",
+    "en": "Cao Cao’s great army is coming south. Zhuge Liang sends the people across the river first and prepares to set the empty town alight.",
+    "ja": "曹操の大軍が南下してきます。諸葛亮は民を先に川の向こうへ送り、空いた城に火を放つ支度をします。",
+    "zh-TW": "曹操大軍南下。諸葛亮先把百姓送過河去，準備在空城裡放火。",
+    "zh-CN": "曹操大军南下。诸葛亮先把百姓送过河去，准备在空城里放火。"
+   },
+   "place": "xinye",
+   "also": [],
+   "cast": [
+    "liu",
+    "zhu",
+    "cao"
+   ],
+   "path": []
+  },
+  {
+   "n": 2,
+   "ref": {
+    "ko": "제41회",
+    "en": "Chapter 41",
+    "ja": "第41回",
+    "zh-TW": "第41回",
+    "zh-CN": "第41回"
+   },
+   "clock": {
+    "ko": "208년 가을",
+    "en": "Autumn 208",
+    "ja": "208年秋",
+    "zh-TW": "208年秋",
+    "zh-CN": "208年秋"
+   },
+   "title": {
+    "ko": "열리지 않는 성문",
+    "en": "The Gate That Stayed Shut",
+    "ja": "開かない城門",
+    "zh-TW": "不開的城門",
+    "zh-CN": "不开的城门"
+   },
+   "text": {
+    "ko": "유비는 따라나선 백성들과 함께 강을 건너 양양에 닿지만 성문은 열리지 않습니다. 버리고 가라는 말에도 그는 백성과 함께 남쪽으로 향합니다.",
+    "en": "Liu Bei crosses the river with the people who follow him, but the gates of Xiangyang stay shut. Told to leave them behind, he goes on southward with them.",
+    "ja": "劉備は付き従う民とともに川を渡り襄陽に着きますが、城門は開きません。置いて行けと言われても、民とともに南へ向かいます。",
+    "zh-TW": "劉備帶著追隨的百姓渡河來到襄陽，城門卻不開。有人勸他丟下百姓，他仍與眾人一同南行。",
+    "zh-CN": "刘备带着追随的百姓渡河来到襄阳，城门却不开。有人劝他丢下百姓，他仍与众人一同南行。"
+   },
+   "place": "xiangyang",
+   "also": [],
+   "cast": [
+    "liu",
+    "zhu",
+    "zfe",
+    "zyu"
+   ],
+   "path": [
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[112.36, 32.52], [112.25, 32.25], [112.16, 32.09]]
+    },
+    {
+     "mode": "ferry",
+     "tier": "inferred",
+     "pts": [[112.16, 32.09], [112.15, 31.99]]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "ref": {
+    "ko": "제41회",
+    "en": "Chapter 41",
+    "ja": "第41回",
+    "zh-TW": "第41回",
+    "zh-CN": "第41回"
+   },
+   "clock": {
+    "ko": "208년 가을",
+    "en": "Autumn 208",
+    "ja": "208年秋",
+    "zh-TW": "208年秋",
+    "zh-CN": "208年秋"
+   },
+   "title": {
+    "ko": "홀로 말을 달리다",
+    "en": "One Rider Turns Back",
+    "ja": "ただ一騎",
+    "zh-TW": "單騎",
+    "zh-CN": "单骑"
+   },
+   "text": {
+    "ko": "가벼운 기병에게 따라잡혀 행렬이 흩어집니다. 조운은 홀로 적진을 오가며 갑옷 안에 어린 유선을 품고 돌아옵니다.",
+    "en": "Fast cavalry overtake the column and scatter it. Zhao Yun rides alone back and forth through the enemy and returns with the infant Liu Shan inside his armor.",
+    "ja": "軽騎兵に追いつかれ、行列は散り散りになります。趙雲はただ一騎で敵中を駆け、鎧の内に幼い劉禅を抱いて戻ります。",
+    "zh-TW": "輕騎追到，隊伍四散。趙雲單騎往來敵陣，把幼小的劉禪護在甲中帶了回來。",
+    "zh-CN": "轻骑追到，队伍四散。赵云单骑往来敌阵，把幼小的刘禅护在甲中带了回来。"
+   },
+   "place": "changban",
+   "also": [],
+   "cast": [
+    "liu",
+    "zyu",
+    "cao"
+   ],
+   "path": [
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[112.15, 31.99], [112.1, 31.6], [112.0, 31.2], [111.82, 30.84]]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "ref": {
+    "ko": "제42회",
+    "en": "Chapter 42",
+    "ja": "第42回",
+    "zh-TW": "第42回",
+    "zh-CN": "第42回"
+   },
+   "clock": {
+    "ko": "208년 가을",
+    "en": "Autumn 208",
+    "ja": "208年秋",
+    "zh-TW": "208年秋",
+    "zh-CN": "208年秋"
+   },
+   "title": {
+    "ko": "다리 위의 고함",
+    "en": "A Roar on the Bridge",
+    "ja": "橋の上の大喝",
+    "zh-TW": "橋上一聲吼",
+    "zh-CN": "桥上一声吼"
+   },
+   "text": {
+    "ko": "장비가 다리에 홀로 서서 고함을 지르자 추격하던 군사들이 물러섭니다. 그가 다리를 끊자 조조는 군사가 없음을 알아채고 다시 뒤쫓습니다.",
+    "en": "Zhang Fei stands alone on the bridge and roars, and the pursuers draw back. When he breaks the bridge, Cao Cao sees that he has no troops and takes up the chase again.",
+    "ja": "張飛が橋に一人立って大喝すると、追っ手は退きます。彼が橋を断つと、曹操は兵がいないと見抜き、再び追います。",
+    "zh-TW": "張飛獨立橋頭大吼，追兵退卻。他拆斷橋後，曹操看出他沒有兵馬，再度追趕。",
+    "zh-CN": "张飞独立桥头大吼，追兵退却。他拆断桥后，曹操看出他没有兵马，再度追赶。"
+   },
+   "place": "bridge",
+   "also": [],
+   "cast": [
+    "zfe",
+    "zyu",
+    "cao"
+   ],
+   "path": [
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[111.82, 30.84], [111.93, 30.74]]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "ref": {
+    "ko": "제42회",
+    "en": "Chapter 42",
+    "ja": "第42回",
+    "zh-TW": "第42回",
+    "zh-CN": "第42回"
+   },
+   "clock": {
+    "ko": "208년 가을",
+    "en": "Autumn 208",
+    "ja": "208年秋",
+    "zh-TW": "208年秋",
+    "zh-CN": "208年秋"
+   },
+   "title": {
+    "ko": "나루에 온 배",
+    "en": "Boats at the Ferry",
+    "ja": "渡し場に来た船",
+    "zh-TW": "渡口來船",
+    "zh-CN": "渡口来船"
+   },
+   "text": {
+    "ko": "한진에서 길이 막혔을 때 관우의 배들이 나타납니다. 일행은 한수를 따라 하구로 내려가고, 강동에서 온 노숙이 찾아옵니다.",
+    "en": "Trapped at Hanjin, they see Guan Yu’s boats arrive. The party goes down the Han to Xiakou, where Lu Su comes to call from the east.",
+    "ja": "漢津で行き詰まったとき、関羽の船団が現れます。一行は漢水を下って夏口へ向かい、江東から魯粛が訪ねてきます。",
+    "zh-TW": "在漢津走投無路時，關羽的船隊出現了。一行人沿漢水到達夏口，魯肅從江東前來拜訪。",
+    "zh-CN": "在汉津走投无路时，关羽的船队出现了。一行人沿汉水到达夏口，鲁肃从江东前来拜访。"
+   },
+   "place": "xiakou",
+   "also": [
+    "hanjin"
+   ],
+   "cast": [
+    "liu",
+    "zhu",
+    "gua",
+    "lus"
+   ],
+   "path": [
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[111.93, 30.74], [112.2, 30.76], [112.5, 30.85]]
+    },
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[112.5, 30.92], [112.508, 30.874], [112.524, 30.827], [112.544, 30.782], [112.567, 30.739], [112.59, 30.7], [112.612, 30.665], [112.634, 30.633], [112.659, 30.603], [112.687, 30.576], [112.72, 30.55], [112.759, 30.525], [112.804, 30.502], [112.852, 30.48], [112.901, 30.463], [112.95, 30.45], [112.998, 30.445], [113.048, 30.446], [113.098, 30.45], [113.148, 30.453], [113.2, 30.45], [113.254, 30.437], [113.311, 30.416], [113.368, 30.394], [113.421, 30.38], [113.47, 30.38], [113.512, 30.4], [113.548, 30.435], [113.582, 30.476], [113.615, 30.517], [113.65, 30.55], [113.687, 30.575], [113.723, 30.598], [113.76, 30.617], [113.799, 30.632], [113.84, 30.64], [113.885, 30.64], [113.934, 30.633], [113.984, 30.622], [114.034, 30.61], [114.08, 30.6], [114.126, 30.592], [114.172, 30.584], [114.216, 30.576], [114.253, 30.57], [114.28, 30.565]]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "ref": {
+    "ko": "제43–44회",
+    "en": "Chapters 43–44",
+    "ja": "第43–44回",
+    "zh-TW": "第43–44回",
+    "zh-CN": "第43–44回"
+   },
+   "clock": {
+    "ko": "208년 겨울",
+    "en": "Winter 208",
+    "ja": "208年冬",
+    "zh-TW": "208年冬",
+    "zh-CN": "208年冬"
+   },
+   "title": {
+    "ko": "잘라 낸 책상 모서리",
+    "en": "The Corner of the Desk",
+    "ja": "切り落とされた机の角",
+    "zh-TW": "砍下的案角",
+    "zh-CN": "砍下的案角"
+   },
+   "text": {
+    "ko": "제갈량은 항복을 말하는 강동의 선비들과 홀로 맞서 논쟁합니다. 마음을 정한 손권은 칼로 책상 모서리를 베어 냅니다.",
+    "en": "Alone, Zhuge Liang debates the scholars of the east who speak of surrender. His mind made up, Sun Quan cuts the corner from his desk with a sword.",
+    "ja": "諸葛亮は降伏を説く江東の士人たちと一人で論じ合います。心を決めた孫権は、剣で机の角を切り落とします。",
+    "zh-TW": "諸葛亮獨自與主張投降的江東文士辯論。孫權下定決心，拔劍砍下案角。",
+    "zh-CN": "诸葛亮独自与主张投降的江东文士辩论。孙权下定决心，拔剑砍下案角。"
+   },
+   "place": "chaisang",
+   "also": [],
+   "cast": [
+    "zhu",
+    "lus",
+    "sun",
+    "zho"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[114.29, 30.55], [114.332, 30.582], [114.378, 30.613], [114.427, 30.638], [114.475, 30.655], [114.52, 30.66], [114.563, 30.649], [114.604, 30.624], [114.644, 30.592], [114.683, 30.559], [114.72, 30.53], [114.754, 30.508], [114.785, 30.489], [114.815, 30.47], [114.846, 30.447], [114.88, 30.42], [114.917, 30.386], [114.955, 30.347], [114.994, 30.306], [115.036, 30.263], [115.08, 30.22], [115.127, 30.176], [115.178, 30.131], [115.23, 30.085], [115.281, 30.04], [115.33, 30.0], [115.373, 29.963], [115.41, 29.929], [115.448, 29.897], [115.493, 29.867], [115.55, 29.84], [115.626, 29.814], [115.716, 29.788], [115.812, 29.766], [115.903, 29.749], [115.98, 29.74]]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "ref": {
+    "ko": "제46회",
+    "en": "Chapter 46",
+    "ja": "第46回",
+    "zh-TW": "第46回",
+    "zh-CN": "第46回"
+   },
+   "clock": {
+    "ko": "208년 겨울",
+    "en": "Winter 208",
+    "ja": "208年冬",
+    "zh-TW": "208年冬",
+    "zh-CN": "208年冬"
+   },
+   "title": {
+    "ko": "안개 속의 화살",
+    "en": "Arrows in the Fog",
+    "ja": "霧の中の矢",
+    "zh-TW": "霧中取箭",
+    "zh-CN": "雾中取箭"
+   },
+   "text": {
+    "ko": "주유는 열흘 안에 화살 10만 개를 만들라고 하고, 제갈량은 사흘이면 된다고 답합니다. 셋째 날 새벽, 짚을 세운 스무 척이 안개 낀 강으로 나갑니다.",
+    "en": "Zhou Yu asks for a hundred thousand arrows in ten days. Zhuge Liang says three will do. Before dawn on the third day, twenty boats lined with straw slip out into the fog.",
+    "ja": "周瑜は十日で矢を十万本作れと言い、諸葛亮は三日で足りると答えます。三日目の夜明け前、わら束を並べた二十隻が霧の川へ出ます。",
+    "zh-TW": "周瑜要他十天內造出十萬支箭，諸葛亮答說三天足夠。第三天凌晨，二十艘扎滿草束的船駛入大霧。",
+    "zh-CN": "周瑜要他十天内造出十万支箭，诸葛亮答说三天足够。第三天凌晨，二十艘扎满草束的船驶入大雾。"
+   },
+   "place": "arrows",
+   "also": [],
+   "cast": [
+    "zhu",
+    "lus",
+    "zho"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[115.98, 29.74], [115.903, 29.749], [115.812, 29.766], [115.716, 29.788], [115.626, 29.814], [115.55, 29.84], [115.493, 29.867], [115.448, 29.897], [115.41, 29.929], [115.373, 29.963], [115.33, 30.0], [115.281, 30.04], [115.23, 30.085], [115.178, 30.131], [115.127, 30.176], [115.08, 30.22], [115.036, 30.263], [114.994, 30.306], [114.955, 30.347], [114.917, 30.386], [114.88, 30.42], [114.846, 30.447], [114.815, 30.47], [114.785, 30.489], [114.754, 30.508], [114.72, 30.53], [114.683, 30.559], [114.644, 30.592], [114.604, 30.624], [114.563, 30.649], [114.52, 30.66], [114.475, 30.655], [114.427, 30.638], [114.378, 30.613], [114.332, 30.582], [114.29, 30.55], [114.252, 30.513], [114.217, 30.469], [114.185, 30.422], [114.156, 30.378], [114.13, 30.34], [114.111, 30.309], [114.098, 30.283], [114.087, 30.259], [114.072, 30.239], [114.05, 30.22], [114.014, 30.206], [113.968, 30.197], [113.919, 30.189], [113.877, 30.178], [113.85, 30.16], [113.846, 30.132], [113.86, 30.097], [113.879, 30.058], [113.89, 30.021], [113.88, 29.99]]
+    },
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[113.88, 29.99], [113.84, 29.99], [113.78, 29.95]]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "ref": {
+    "ko": "제49회",
+    "en": "Chapter 49",
+    "ja": "第49回",
+    "zh-TW": "第49回",
+    "zh-CN": "第49回"
+   },
+   "clock": {
+    "ko": "208년 겨울",
+    "en": "Winter 208",
+    "ja": "208年冬",
+    "zh-TW": "208年冬",
+    "zh-CN": "208年冬"
+   },
+   "title": {
+    "ko": "바람을 기다리는 제단",
+    "en": "An Altar Waiting for Wind",
+    "ja": "風を待つ祭壇",
+    "zh-TW": "等風的祭壇",
+    "zh-CN": "等风的祭坛"
+   },
+   "text": {
+    "ko": "불을 쓸 준비는 끝났지만 겨울 강에는 북서풍만 붑니다. 제갈량은 남병산에 제단을 쌓고, 한밤중에 깃발이 북서쪽으로 나부끼기 시작합니다.",
+    "en": "Everything is ready for fire, but on the winter river only the northwest wind blows. Zhuge Liang raises an altar on Nanping Hill, and at midnight the banners begin to stream toward the northwest.",
+    "ja": "火を使う支度は整いましたが、冬の川には北西の風しか吹きません。諸葛亮は南屏山に壇を築き、真夜中、旗が北西へなびき始めます。",
+    "zh-TW": "火攻已準備就緒，冬天的江上卻只刮西北風。諸葛亮在南屏山築壇，半夜時分，旗幟開始向西北飄動。",
+    "zh-CN": "火攻已准备就绪，冬天的江上却只刮西北风。诸葛亮在南屏山筑坛，半夜时分，旗帜开始向西北飘动。"
+   },
+   "place": "altar",
+   "also": [],
+   "cast": [
+    "zhu",
+    "zho",
+    "hga"
+   ],
+   "path": [
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[113.78, 29.95], [113.72, 29.86], [113.66, 29.8]]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "ref": {
+    "ko": "제49–50회",
+    "en": "Chapters 49–50",
+    "ja": "第49–50回",
+    "zh-TW": "第49–50回",
+    "zh-CN": "第49–50回"
+   },
+   "clock": {
+    "ko": "208년 겨울",
+    "en": "Winter 208",
+    "ja": "208年冬",
+    "zh-TW": "208年冬",
+    "zh-CN": "208年冬"
+   },
+   "title": {
+    "ko": "강 위의 불",
+    "en": "Fire on the River",
+    "ja": "川の上の火",
+    "zh-TW": "江上之火",
+    "zh-CN": "江上之火"
+   },
+   "text": {
+    "ko": "황개의 배들이 항복하는 척 다가가 불을 붙입니다. 사슬로 묶인 배들은 흩어지지 못하고, 불은 강 건너 오림의 진영까지 옮겨붙습니다.",
+    "en": "Huang Gai’s boats draw near as if to surrender, then are set ablaze. The chained ships cannot scatter, and the fire spreads to the camp at Wulin.",
+    "ja": "黄蓋の船が投降を装って近づき、火を放ちます。鎖でつながれた船は散ることができず、火は烏林の陣営にまで燃え移ります。",
+    "zh-TW": "黃蓋的船假裝投降，靠近後點火。鐵索相連的戰船無法散開，火一直燒到對岸的烏林營寨。",
+    "zh-CN": "黄盖的船假装投降，靠近后点火。铁索相连的战船无法散开，火一直烧到对岸的乌林营寨。"
+   },
+   "place": "chibi",
+   "also": [
+    "wulin"
+   ],
+   "cast": [
+    "zho",
+    "hga",
+    "cao"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[113.6, 29.89], [113.57, 29.87], [113.53, 29.85]]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "ref": {
+    "ko": "제50회",
+    "en": "Chapter 50",
+    "ja": "第50回",
+    "zh-TW": "第50回",
+    "zh-CN": "第50回"
+   },
+   "clock": {
+    "ko": "208년 겨울",
+    "en": "Winter 208",
+    "ja": "208年冬",
+    "zh-TW": "208年冬",
+    "zh-CN": "208年冬"
+   },
+   "title": {
+    "ko": "진흙 길의 옛정",
+    "en": "An Old Debt on a Muddy Road",
+    "ja": "泥道の旧恩",
+    "zh-TW": "泥濘路上的舊情",
+    "zh-CN": "泥泞路上的旧情"
+   },
+   "text": {
+    "ko": "진흙에 빠지며 달아나던 조조 앞을 관우가 막아섭니다. 지난날의 은혜를 떠올린 관우는 말머리를 돌리고, 조조는 강릉에 닿습니다.",
+    "en": "Floundering through mud, Cao Cao finds Guan Yu barring the road. Remembering past kindness, Guan Yu turns his horse aside, and Cao Cao reaches Jiangling.",
+    "ja": "泥にはまりながら逃げる曹操の前に、関羽が立ちはだかります。かつての恩を思い出した関羽は馬首を返し、曹操は江陵にたどり着きます。",
+    "zh-TW": "曹操在泥濘中逃命，關羽攔住去路。關羽念及舊日恩情，撥轉馬頭，曹操得以到達江陵。",
+    "zh-CN": "曹操在泥泞中逃命，关羽拦住去路。关羽念及旧日恩情，拨转马头，曹操得以到达江陵。"
+   },
+   "place": "huarong",
+   "also": [
+    "jiangling"
+   ],
+   "cast": [
+    "cao",
+    "gua"
+   ],
+   "path": [
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[113.52, 29.97], [113.3, 30.02], [112.95, 29.95]]
+    },
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[112.95, 29.95], [112.7, 30.15], [112.45, 30.3], [112.19, 30.36]]
+    }
+   ]
+  }
+ ]
+}
