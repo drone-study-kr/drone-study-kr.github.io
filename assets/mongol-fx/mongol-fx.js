@@ -1,4 +1,4 @@
-/* 우산노트 · mongol-fx.js v2.0 (2027-01-01) — 몽골 제국 편 전용 지도 위 연출. 엔진(assets/core-v3.js)은 고치지 않는다
+/* 우산노트 · mongol-fx.js v2.1 (2027-01-01) — 몽골 제국 편 전용 지도 위 연출. 엔진(assets/core-v3.js)은 고치지 않는다
    쓰는 법   tone.js → core-v3.js → mongol-gl.js → mongol-fx.js 차례로 둔다
    하는 일   엔진의 무대 그리기(USAN_STAGE.draw) 바로 앞에 한 겹을 더 그린다. 같은 카메라·같은 진행률(USAN_DGATE)이라 되감아도 같은 그림이다
              기병·보병·성은 mongol-gl.js 가 3D 메시로 그린다. 발자국은 길 위의 정해진 자리에 찍히고, 흙먼지는 말 뒤로 흩어진다
@@ -99,7 +99,7 @@ var n=0; (function wait(){ var s=window.USAN_STAGE; if(!s||!s.draw||!window.USAN
 (function(){ var H=[], hAt=0, css=document.createElement('style'); css.textContent='.mfx-under{opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:none!important;animation:none!important}'; document.head.appendChild(css);
   function shown(e){ var o=1, x=e; if(e.checkVisibility&&!e.checkVisibility({visibilityProperty:true})) return false; for(;x&&x!==document.body&&x.nodeType===1;x=x.parentElement) o*=+getComputedStyle(x).opacity; return o>.12; }
   function text(e){ var g=document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); }
-  function hud(){ var L=[]; ['.usn-cap','.usn-chips>*','.usn-quad','.usn-wm','header.top','#mapbox .wm','#legend>*'].forEach(function(q){ Array.prototype.forEach.call(document.querySelectorAll(q),function(e){ if(shown(e)) L.push(e.getBoundingClientRect()); }); }); ['#gvCapMain','.wm-src'].forEach(function(q){ Array.prototype.forEach.call(document.querySelectorAll(q),function(e){ if(shown(e)) L.push(text(e)); }); }); H=L.filter(function(r){ return r.width>2&&r.height>2; }); }
+  function hud(){ var L=[]; ['.usn-cap','.usn-chips>*','.usn-gear','.usn-find-b','.usn-wm','header.top','#mapbox .wm','#legend>*'].forEach(function(q){ Array.prototype.forEach.call(document.querySelectorAll(q),function(e){ if(shown(e)) L.push(e.getBoundingClientRect()); }); }); ['#gvCapMain','.wm-src'].forEach(function(q){ Array.prototype.forEach.call(document.querySelectorAll(q),function(e){ if(shown(e)) L.push(text(e)); }); }); H=L.filter(function(r){ return r.width>2&&r.height>2; }); }
   function under(r){ return H.some(function(h){ return r.right>h.left-2&&r.left<h.right+2&&r.bottom>h.top-2&&r.top<h.bottom+2; }); }
   function check(){ var jobs=[], A=document.querySelectorAll('.gpin'), B=document.querySelectorAll('.gpin-lbl'), pin=[]; Array.prototype.forEach.call(A,function(e){ var r=e.getBoundingClientRect(); pin.push(r.width>0&&under(r)); });
     /* 핀이 가려지면 그 이름표도 함께 감춘다 */
@@ -124,6 +124,4 @@ var n=0; (function wait(){ var s=window.USAN_STAGE; if(!s||!s.draw||!window.USAN
 /* ── 옛 우산 도형 치우기 ──  엔진에 숨은 채 남아 있는 옛 서명 그림을 지운다. 서명은 공용 셸의 새 우산 하나만 쓴다 */
 (function(){ var n=0; (function wait(){ Array.prototype.forEach.call(document.querySelectorAll('#mapbox .wm svg,#fsWm svg'),function(e){ if(!e.closest('.usn-wm')) e.remove(); }); if(n++<40) setTimeout(wait,250); })(); })();
 
-/* ── 낮은 화면에서 2×2 단추가 위쪽 막대에 닿지 않게 ──  공용 셸은 자막이 가장 길었던 때의 높이를 기억한다. 첫 화면의 긴 소개글 때문에 막대까지 올라갔으면 막대 아래로 내린다 */
-setInterval(function(){ var q=document.querySelector('.usn-quad'), h=document.querySelector('header.top'), r=document.documentElement, b, t, v; if(!q||!h||innerHeight>520||r.classList.contains('ux-fs')) return; t=q.getBoundingClientRect(); b=h.getBoundingClientRect(); if(!t.height||!b.height||b.bottom<=0||t.top>=b.bottom+3) return; v=parseFloat(r.style.getPropertyValue('--usn-qb')); if(isFinite(v)) r.style.setProperty('--usn-qb',Math.round(v-(b.bottom+6-t.top))+'px'); },400);
 })();
