@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><script src="../assets/shell/usn-back.js?v=1.0"></script><script src="../assets/shell/usn-head.js?v=1.8"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=3.6"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.0.4"></script>
+<title>등반의 역사 3D — 우산노트</title><script defer src="../assets/usannote-hud.js?v=2.0"></script>
+<meta name="description" content="1786년 몽블랑, 1924년과 1953년 에베레스트, 1950년 안나푸르나와 1954년 K2. 실제 표고를 바탕으로 만든 3D 설산에서 네 번의 오름과 눈보라 속 FPV 비행을 봅니다. 5개국어 자막.">
+<link rel="canonical" href="https://usannote.com/specials/mountaineering-3d.html">
+<meta name="theme-color" content="#0b1512">
+<meta property="og:type" content="website"><meta property="og:site_name" content="우산노트">
+<meta property="og:title" content="등반의 역사 3D — 우산노트">
+<meta property="og:description" content="몽블랑에서 K2까지, 실제 표고로 만든 3D 설산에서 보는 네 번의 오름. 5개국어 자막.">
+<meta property="og:url" content="https://usannote.com/specials/mountaineering-3d.html">
+<meta property="og:image" content="https://usannote.com/specials/img/mountaineering-og.jpg?v=1">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="등반의 역사 3D — 우산노트">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon-bv6.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-bv6.png">
+<style>
+:root{--ink:#f6f1e6;--mut:#b9c0cf;--gold:#f4c95d;--sci:#5C8468;--bg:#0b1512;--ln:rgba(246,241,230,.16);--t:env(safe-area-inset-top,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:400 15px/1.55 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+html:lang(ja) body{font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;word-break:normal;line-break:strict}
+html:lang(zh-TW) body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;word-break:normal;line-break:strict}
+html:lang(zh-CN) body{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;word-break:normal;line-break:strict}
+button,a{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+/* 배치 기준: html.wide = 가로(90도 돌린 화면 html.ux-land 포함), html.low = 높이 520px 이하 가로. player.js 가 붙인다. 폭 단위는 돌린 화면에서도 맞는 cqw 를 쓴다 */
+#app{container-type:size}
+.ux-land{--t:env(safe-area-inset-right,0px);--l:env(safe-area-inset-top,0px);--r:env(safe-area-inset-bottom,0px);--b:env(safe-area-inset-left,0px)}
+.ux-land #app{inset:auto;left:100vw;top:0;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}
+.ux-land :is(.usn-wm,.usn-chips){margin-right:env(safe-area-inset-bottom,0px)}
+/* 머리줄: 오른쪽은 공용 네모 ⚙ 한 칸 자리 */
+header{display:flex;align-items:center;gap:8px;height:calc(var(--ub-y,60px) + 2px);padding:calc(var(--ub-t,8px) - 7px) calc(var(--ub-r,12px) + 2px) 1px calc(6px + var(--l));z-index:5}
+#home{width:44px;height:44px;display:grid;place-items:center;flex:none}#home svg{width:22px;height:22px}
+#ttl{flex:1;min-width:0}#ser{display:block;font-size:12px;line-height:1.35;color:var(--mut)}h1{font-size:17px;line-height:1.3;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 화면 */
+#stage{position:relative;width:100%;aspect-ratio:16/11;background:#0b1512;flex:none;overflow:hidden}
+#c,#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}#c{cursor:grab;touch-action:pan-y}#c:active{cursor:grabbing}#busy{position:absolute;left:50%;top:50%;translate:-50% -50%;width:30px;height:30px;border-radius:50%;border:3px solid rgba(246,241,230,.25);border-top-color:var(--gold);animation:bz 1s linear infinite}@keyframes bz{to{rotate:1turn}}
+/* 날짜·장면: 왼쪽 5px 띠 = 자연·생명·지구 분류색 */
+#info{position:relative;margin:14px 14px 0;padding:2px 0 2px 15px}#info::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;border-radius:3px;background:var(--sci)}
+#yr{font-size:clamp(19px,5.9cqw,27px);line-height:1.25;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;letter-spacing:-.01em;min-height:1.25em}
+#since{font-size:12.5px;line-height:1.45;color:var(--mut);min-height:1.45em;font-variant-numeric:tabular-nums}
+#sc{font-size:16.5px;line-height:1.4;font-weight:700;margin-top:5px;min-height:1.4em}
+#bt{font-size:14px;line-height:1.5;color:var(--mut);min-height:3em;margin-top:2px}#bt b{display:block;color:var(--ink);font-weight:600}
+#cap{flex:1 1 0;min-height:0;display:grid;place-items:start center;padding:12px 18px 4px;text-align:center;font-size:19px;line-height:1.5;font-weight:600;white-space:pre-line;text-wrap:balance;transition:translate .25s ease}
+html.unh-nocap[data-usn] body #cap{display:grid!important;visibility:hidden}
+/* 조작 막대가 숨으면 자막이 그 자리로 내려가고, 다시 나오면 함께 올라온다 */
+html.usn-hide #cap{translate:0 var(--usn-fh,0px)}
+/* 조작 */
+footer{padding:0 0 calc(8px + var(--b));z-index:5;--pk:84px}
+#chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:4px calc(14px + var(--r)) 4px calc(14px + var(--l));overscroll-behavior-x:contain;transition:translate .25s ease}#chips::-webkit-scrollbar{display:none}
+#chips button{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px 0 10px;border:1px solid var(--ln);border-radius:10px;background:rgba(12,20,38,.78);font-size:13.5px;white-space:nowrap;color:var(--mut)}
+#chips i{font-style:normal;font-weight:700;font-size:12px;color:#b9d3c2;font-variant-numeric:tabular-nums}#chips button[aria-current="true"]{background:var(--sci);border-color:var(--sci);color:#fff;font-weight:700}#chips button[aria-current="true"] i{color:#fff}
+#tr{position:relative;height:30px;margin:4px calc(16px + var(--r)) 0 calc(16px + var(--l))}
+#seg{position:absolute;left:0;right:0;top:12px;height:6px;display:flex;gap:2px;pointer-events:none}#seg u{display:block;height:100%;background:rgba(246,241,230,.2);border-radius:2px;overflow:hidden}#seg s{display:block;height:100%;width:0;background:var(--sci)}
+#seek{-webkit-appearance:none;appearance:none;position:absolute;left:-8px;width:calc(100% + 16px);top:0;height:30px;margin:0;background:none;cursor:pointer}
+#seek::-webkit-slider-runnable-track{background:none;height:30px}#seek::-moz-range-track{background:none}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(5,7,15,.6)}#seek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--gold)}
+#ctl{display:flex;align-items:center;gap:2px;padding:0 calc(8px + var(--r)) 0 calc(8px + var(--l))}
+#ctl button,#vid{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;flex:none}#ctl svg{width:22px;height:22px}#ctl .f{fill:currentColor;stroke:none}
+#ctl #play{width:50px;height:50px;border-radius:50%;background:var(--gold);color:#0b1222}#play .b,.on#play .a{display:none}.on#play .b{display:block}
+#tm{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 8px;order:-1;flex:1 1 0}#sp{flex:1 1 0}/* 재생 단추는 지도와 같이 가운데 */
+.wide #sp{display:none}.wide #vs{flex:1 1 0;text-align:right}
+.vs{font-size:12.5px;line-height:1.4;color:var(--mut);white-space:nowrap;padding-right:8px}.vs.ok{color:#bfd8c8}#vs2{text-align:right;padding:0 16px 3px}
+html:not(.wide) #vs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(hover:hover){#ctl button:not(#play):hover,#home:hover{background:rgba(246,241,230,.1)}#chips button:not([aria-current="true"]):hover{color:var(--ink);border-color:var(--sci)}}
+/* 장면이 저절로 넘어갈 때는 장면 줄만 맨 아래에 잠깐 비춘다 · 연표 한 줄만 보기 · 연표 끄기(⚙) */
+:is(#tr,#ctl,#vs2){transition:opacity .25s ease}
+html.usn-hide :is(#tr,#ctl,#vs2){opacity:0;pointer-events:none}html.usn-hide.usn-peek-on #chips{translate:0 var(--pk)}html.usn-hide #chips{pointer-events:none}
+html.usn-slim :is(#tr,#ctl,#vs2),html.usn-no-tl #chips{display:none}
+/* FPV 켜기는 ⚙ 설정 창에 공용 셸이 옮겨 보여 준다 */
+#menu{display:none}
+html.fpv #c{cursor:default}
+/* 이 편에는 카메라 거리 조절과 따로 뜨는 설명 창이 없다(해설은 자막과 왼쪽 글이 맡는다). 장면 글은 단어장에서 담을 수 있다 */
+html[data-usn] .usn-zoom,html[data-uwb] #uwb :is(.uwb-chip,.uwb-pocket){display:none!important}
+#tip{position:absolute;left:50%;bottom:calc(150px + var(--b));transform:translateX(-50%);z-index:20;max-width:calc(100% - 40px);width:max-content;padding:10px 16px;border-radius:10px;background:rgba(9,17,32,.96);border:1px solid var(--ln);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}#tip.on{opacity:1}
+@media(max-height:800px){html:not(.wide) #info{margin-top:8px}html:not(.wide) #bt{min-height:1.5em;font-size:13px}html:not(.wide) #since{display:none}html:not(.wide) #cap{font-size:16.5px;line-height:1.42}
+ /* 낮은 세로 화면: 자막 자리를 비우려고 서명은 그림 오른쪽 아래에 두고, 접기 단추와 음성 안내 줄은 뺀다 */
+ html[data-usn]:not(.wide) .usn-wm{top:calc(var(--ub-y) + 68.75vw - 32px);bottom:auto!important}html[data-usn]:not(.wide) .usn-chips,html:not(.wide) #vs2{display:none}}
+/* 세로 휴대폰: 오른쪽 2×2 단추 자리(폭 92px)를 비우고 왼쪽 글 줄에 맞춘다 */
+@media(min-height:801px) and (max-width:699px){html:not(.wide) #cap{place-items:start;text-align:left;padding:12px 100px 4px 18px;font-size:18px}}
+@media(min-width:700px){html:not(.wide) #cap{font-size:27px}html:not(.wide) #yr{font-size:36px}html:not(.wide) #sc{font-size:22px}html:not(.wide) #bt{font-size:17px}html:not(.wide) #info{margin:24px 28px 0}html:not(.wide) h1{font-size:20px}}
+/* 가로 화면·PC: 화면을 가득 채우고 글자를 위에 얹는다 */
+.wide #stage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.wide{--mut:#dbe3e6}.wide #stage::after{content:"";position:absolute;inset:0;background:linear-gradient(118deg,rgba(6,15,14,.66),rgba(6,15,14,.30) 21%,transparent 40%);pointer-events:none;transition:opacity var(--unh-wake,.18s) ease}html.wide.unh-idle #stage::after,.clean #stage::after{opacity:0}
+.wide header{position:absolute;left:0;right:0;top:0;height:auto;padding:max(9px,var(--t)) calc(var(--ub-r,22px) + 8px) 0 calc(14px + var(--l))}.wide h1{font-size:21px}
+.wide #info{position:absolute;left:calc(24px + var(--l));top:calc(var(--ub-y,60px) + 14px);margin:0;width:min(330px,30cqw);z-index:3;text-shadow:0 0 14px #03060e,0 0 4px #03060e;transition:opacity var(--unh-wake,.18s) ease}
+.wide #yr{font-size:clamp(20px,1.9cqw,30px);white-space:nowrap;width:max-content}.wide #sc{font-size:18px}
+.wide #cap{place-items:center;position:absolute;left:0;right:0;bottom:calc(158px + var(--b));padding:0 170px;font-size:clamp(20px,1.9cqw,30px);line-height:1.45;pointer-events:none;z-index:3;text-shadow:0 0 16px #03060e,0 0 6px #03060e,0 1px 3px #03060e}
+.wide footer{position:absolute;left:0;right:0;bottom:0;padding:34px 12px calc(10px + var(--b));background:linear-gradient(transparent,rgba(5,7,15,.86) 42%)}
+.wide #vs2{display:none}html.wide.unh-idle #info{opacity:0;transition:opacity var(--unh-fade,1.05s) var(--unh-ease,ease)}html.wide.unh-idle #c{cursor:none}
+.low header{padding-top:max(1px,var(--t))}.low h1{font-size:16px}.low #ser{font-size:11.5px}
+.low #info{top:calc(var(--ub-y,46px) + 4px);left:calc(16px + var(--l));width:min(236px,28cqw)}.low #yr{font-size:16px}.low #since{font-size:11.5px}.low #sc{font-size:13.5px;margin-top:2px}.low #bt{font-size:12px;min-height:0}
+.low #cap{bottom:calc(110px + var(--b));padding:0 136px;font-size:17px;line-height:1.35}
+.low footer{--pk:62px;padding:16px 4px calc(2px + var(--b))}.low #chips{padding-top:0;padding-bottom:0}.low #chips button{min-height:36px;font-size:12.5px}.low #tr{height:20px;margin-top:2px}.low #seg{top:8px;height:5px}.low #seek{height:20px}.low #seek::-webkit-slider-runnable-track{height:20px}.low #seek::-webkit-slider-thumb{margin-top:2px}
+.low :is(#ctl button,#vid){height:40px}.low #ctl #play{width:40px;height:40px}
+.clean header,.clean #info,.clean #cap,.clean footer{display:none!important}.clean #stage{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#busy{animation-duration:4s}}
+</style><link rel="stylesheet" href="../assets/usannote-wordbook.css?v=18"></head>
+<body>
+<div id="app">
+ <header><a id="home" href="../#history/museum"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div id="ttl"><span id="ser"></span><h1 id="h1"></h1></div>
+  <usn-select id="lang" aria-label="언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="ja" lang="ja">日本語</option><option value="zh-TW" lang="zh-Hant">繁體中文</option><option value="zh-CN" lang="zh-Hans">简体中文</option></usn-select></header>
+ <main id="stage"><canvas id="c" role="img"></canvas><img id="poster" alt="" hidden><i id="busy" hidden></i></main>
+ <section id="info"><p id="yr"></p><h2 id="sc"></h2><p id="bt"></p><p id="since"></p></section>
+ <p id="cap"></p>
+ <footer><div id="ft"><p id="vs2" class="vs" aria-hidden="true"></p><nav id="chips"></nav>
+  <div id="tr"><div id="seg"></div><input id="seek" type="range" min="0" max="124" step="0.1" value="0"></div>
+  <div id="ctl"><button id="prev" type="button"><svg class="f" viewBox="0 0 24 24"><path d="M18 5v14L8 12zM5 5h2.2v14H5z"/></svg></button><button id="play" type="button"><svg class="f a" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg class="f b" viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><button id="next" type="button"><svg class="f" viewBox="0 0 24 24"><path d="M6 5v14l10-7zM16.8 5H19v14h-2.2z"/></svg></button>
+   <span id="tm"></span><span id="sp"></span><span id="vs" class="vs" role="status"></span>
+   <button id="snd" type="button"><svg class="y" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><svg class="n" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+   <a id="vid" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path class="f" d="M10 9l5 3-5 3z"/></svg></a></div></div></footer>
+<div id="menu"><label><input type="checkbox" id="fpv"><span></span></label></div>
+<div id="tip" role="status"></div>
+</div>
+<script>
+/* 전편 공용 상단 4×2 박스(단어장)와 공용 셸에 이 편의 자리를 알려 준다. 재생 상태와 지금 장면은 player.js 가 채운다 */
+window.USANNOTE_WORK={canvas:'#c',film:1,foot:function(){return innerHeight-document.getElementById('ft').offsetHeight;},cur:function(){return null;}};
+window.USHELL_PAGE={foot:'#ft',line:'#chips',obst:'#cap',menu:'#menu',nopinch:1,ch:function(){return USANNOTE_WORK.scene?USANNOTE_WORK.scene():0;}};
+</script>
+<script src="../assets/alpine-engine/alpine-shaders.js?v=1.0" defer></script>
+<script src="../assets/alpine-engine/alpine-engine.js?v=1.0" defer></script>
+<script src="mountaineering/film.js?v=1" defer></script>
+<script src="mountaineering/player.js?v=1" defer></script>
+<script src="../assets/usannote-wordbook.js?v=18" data-work="mountaineering-3d"></script>
+<script src="../assets/shell/usn-shell.js?v=3.8" defer></script>
+</body></html>

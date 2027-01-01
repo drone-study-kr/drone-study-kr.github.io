@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<script src="../assets/shell/usn-back.js?v=1.0"></script><script src="../assets/shell/usn-head.js?v=1.8"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=3.5"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.0.3"></script><title>실크로드 3D 교역 — 우산노트</title>
+<script src="../assets/shell/usn-back.js?v=1.0"></script><script src="../assets/shell/usn-head.js?v=1.8"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=3.6"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.0.4"></script><title>실크로드 3D 교역 — 우산노트</title>
 <meta name="description" content="기원전 138년부터 1498년까지 비단, 향신료, 은, 도자기가 오간 육로와 바닷길. 달에 따라 바뀌는 계절풍까지 움직이는 3D 실크로드 교역 시뮬레이터. 5개국어 인터랙티브.">
 <link rel="canonical" href="https://usannote.com/museum/silkroad-trade-3d.html">
 <meta property="og:type" content="website">
@@ -117,7 +117,7 @@ h1{font:700 27px/1.25 var(--serif);text-wrap:balance}#sub{color:var(--mut);font-
 #uw{top:26px;right:150px}@media(max-width:759px){#uw{top:calc(max(12px,env(safe-area-inset-top)) + 25px);right:auto;left:8px;padding:4px 8px}}@media(max-height:480px) and (min-width:600px){#uw{top:8px;right:134px;left:auto;padding:10px 8px}}
 </style>
 <link rel="stylesheet" href="../assets/museum-ui.css?v=1231a">
-<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=17">
+<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=18">
 <style id="sg-css">
 /* ═ 3D 명작관 테마 ═ 값은 assets/theme-map.json(museum)에서 온다. 여기 적은 것은 읽기 전 첫 그림용 */
 @property --cat{syntax:'<color>';inherits:true;initial-value:#A67C1A}@property --band{syntax:'<color>';inherits:true;initial-value:#221C11}
@@ -6717,11 +6717,11 @@ function shut(){g.close?g.close():g.removeAttribute('open')}
 b.onclick=open;d.getElementById('uwx').onclick=shut;
 ['pointerdown','pointerup','mousedown','touchstart','wheel','keydown','keyup','click'].forEach(function(k){[b,g].forEach(function(n){n.addEventListener(k,function(e){e.stopPropagation();if(k==='click'&&e.target===g)shut()},{passive:true})})})})();
 </script>
-<script src="../assets/usannote-hud.js?v=1.9" defer></script>
+<script src="../assets/usannote-hud.js?v=2.0" defer></script>
 <script src="../assets/museum-ui.js?v=1231b" data-page="silkroad" defer></script>
 <script src="../assets/relics/relic-link.js?v=1.0.0" defer></script>
-<script src="../assets/usannote-wordbook.js?v=17" data-work="silkroad-trade-3d"></script>
-<script src="../assets/shell/usn-shell.js?v=3.7" defer></script>
+<script src="../assets/usannote-wordbook.js?v=18" data-work="silkroad-trade-3d"></script>
+<script src="../assets/shell/usn-shell.js?v=3.8" defer></script>
 <script src="../assets/monuments/monuments.js?v=1.5.2" defer></script>
-<script src="silkroad/ui.js?v=1.0.2" defer></script>
+<script src="silkroad/ui.js?v=1.0.3" defer></script>
 </body></html>

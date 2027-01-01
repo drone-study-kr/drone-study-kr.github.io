@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""USAN_ALPINE 등반가·장비 굽기 → assets/alpine-engine/climbers.bin   (python3 bake_climbers.py --out ../climbers.bin)
+
+거리 함수(SDF)로 몸·옷·장비를 부드럽게 이어 붙이고 marching cubes 로 면을 뽑는다. 특정 사진이나 인물을 본뜨지 않은, 시대 복장의 일반 등반가다.
+단위 m, 앞 = -z, 발바닥 y=0. 한 점 16바이트: 자리 i16×3(±4 m) · 다리 흔들림 i16 / 법선 i8×3 · 광택 i8 / 색 u8×3 · 그늘 u8
+파일 = 'ALP1' + 길이 u32 + JSON{parts:[{id,v0,nv,i0,ni}]} + 압축(deflate)(점, u32 색인)
+"""
+import argparse, json, struct, zlib
+import numpy as np
+from skimage import measure
+
+V = lambda *a: np.array(a, 'f8')
+
+
+class Body:
+    def __init__(s, lo, hi, d=.020):
+        s.lo, s.d = V(*lo), d; n = np.ceil((V(*hi) - s.lo) / d).astype(int); s.P = np.stack(np.meshgrid(*[s.lo[i] + np.arange(n[i]) * d for i in range(3)], indexing='ij'), -1); s.f = np.full(n, 9.); s.c = np.zeros((*n, 3)); s.w = np.zeros(n); s.g = np.zeros(n)
+
+    def add(s, d, col, k=.03, w=0., gl=.1):
+        """k = 이어 붙는 부드러움"""
+        h = np.clip(.5 + .5 * (s.f - d) / max(k, 1e-6), 0, 1); near = d < s.f; s.f = s.f + (d - s.f) * h - k * h * (1 - h)
+        m = near[..., None]; s.c = np.where(m, col, s.c); s.w = np.where(near, w, s.w); s.g = np.where(near, gl, s.g)
+
+    def cone(s, a, b, r0, r1, col, flat=1., **kw):
+        a, b = V(*a), V(*b); q = s.P - a; ab = b - a; t = np.clip((q @ ab) / (ab @ ab), 0, 1); v = q - t[..., None] * ab; v = v * V(1, 1, 1 / flat); s.add(np.sqrt((v * v).sum(-1)) - (r0 + (r1 - r0) * t), col, **kw)
+
+    def ell(s, c, r, col, **kw):
+        q = (s.P - V(*c)) / V(*r); n = np.sqrt((q * q).sum(-1)); s.add((n - 1) * min(r), col, **kw)
+
+    def box(s, c, r, col, rd=.02, tilt=0., **kw):
+        q = s.P - V(*c); ca, sa = np.cos(tilt), np.sin(tilt); q = np.stack([q[..., 0], q[..., 1] * ca - q[..., 2] * sa, q[..., 1] * sa + q[..., 2] * ca], -1); q = np.abs(q) - (V(*r) - rd); s.add(np.sqrt((np.maximum(q, 0) ** 2).sum(-1)) + np.minimum(q.max(-1), 0) - rd, col, **kw)
+
+    def folds(s, amp, y0, y1):
+        x, y, z = s.P[..., 0], s.P[..., 1], s.P[..., 2]; m = np.clip((y - y0) / .08, 0, 1) * np.clip((y1 - y) / .08, 0, 1); a = np.arctan2(x, z)
+        s.f = s.f + m * amp * (np.sin(a * 7 + y * 9 + np.sin(y * 23) * .8) * .6 + np.sin(y * 46 + np.sin(a * 3 + y * 8) * 2.2) * .5)
+
+    def mesh(s):
+        v, t, n, _ = measure.marching_cubes(s.f, 0, spacing=(s.d,) * 3, gradient_direction='ascent'); i = np.clip(np.round(v / s.d).astype(int), 0, V(*s.f.shape).astype(int) - 1); ix = tuple(i.T); p = v + s.lo; ao = np.ones(len(p))
+        g = np.stack(np.gradient(s.f, s.d), -1)[ix]; g /= np.linalg.norm(g, axis=1, keepdims=True) + 1e-9
+        for k, r in enumerate((.04, .09, .17)):
+            j = np.clip(np.round((v + g * r) / s.d).astype(int), 0, V(*s.f.shape).astype(int) - 1); ao -= np.clip(1 - s.f[tuple(j.T)] / r, 0, 1) * (.42, .30, .2)[k]
+        return p, g, s.c[ix], s.g[ix], s.w[ix], np.clip(ao, .12, 1), t
+
+
+def tube(a, b, r0, r1, col, gl=.3, n=8, w=0.):
+    a, b = V(*a), V(*b); d = (b - a) / np.linalg.norm(b - a); u = np.cross(d, V(0, 1, 0) if abs(d[1]) < .9 else V(1, 0, 0)); u /= np.linalg.norm(u); q = np.cross(d, u); an = np.arange(n) * 2 * np.pi / n
+    o = np.cos(an)[:, None] * u + np.sin(an)[:, None] * q; p = np.vstack([a + o * r0, b + o * r1, [a], [b]]); g = np.vstack([o, o, [-d], [d]]); t = []
+    for i in range(n):
+        j = (i + 1) % n; t += [(i, j, n + i), (j, n + j, n + i), (2 * n, j, i), (2 * n + 1, n + i, n + j)]
+    k = len(p); return p, g, np.tile(col, (k, 1)).astype('f8'), np.full(k, gl), np.full(k, w), np.ones(k), np.array(t)
+
+
+def slab(c, r, col, gl=.3, ax=None):
+    c, r = V(*c), V(*r); P, G, T = [], [], []; R = np.eye(3) if ax is None else ax
+    for a in range(3):
+        for s in (-1, 1):
+            e = np.zeros(3); e[a] = s; u, v = np.eye(3)[(a + 1) % 3], np.eye(3)[(a + 2) % 3]; b = len(P); P += [(R @ ((e + x * u + y * v) * r)) + c for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; G += [R @ e] * 4; T += [(b, b + 1, b + 2), (b, b + 2, b + 3)] if s > 0 else [(b, b + 2, b + 1), (b, b + 3, b + 2)]
+    k = len(P); return np.array(P), np.array(G), np.tile(col, (k, 1)).astype('f8'), np.full(k, gl), np.zeros(k), np.ones(k), np.array(T)
+
+
+def join(*M):
+    o = [[] for _ in range(7)]; b = 0
+    for m in M:
+        for i in range(6):
+            o[i].append(m[i])
+        o[6].append(m[6] + b); b += len(m[0])
+    return [np.concatenate(x) for x in o]
+
+
+SKIN = (150, 104, 80)
+
+
+def person(coat, legs, boots, hat, glove, bulk=1., hood=None, skirt=0., pack=None, o2=0, lean=.16, step=.25, hands=((-.30, 1.02, -.34), (.34, 1.20, -.34)), scarf=None, goggles=True, leftuf=0.):
+    """기울여 오르는 자세. 왼발이 앞(위)"""
+    B = Body((-.62, -.03, -.72), (.62, 2.02, .66)); L = lambda y: -lean * max(0, y - .9) / .6        # 허리 위로 앞으로 숙임
+    hip = .93
+    for sx, fz, fy, w in ((-1, -step, .17, 1.), (1, step * .75, 0., -1.)):
+        knee = (sx * .11, .50 + fy * .55, fz * .5 - .09); foot = (sx * .115, .09 + fy, fz)
+        B.cone((sx * .09, hip, 0), knee, .100 * bulk, .074 * bulk, legs, w=w * .45, k=.04); B.cone(knee, foot, .070 * bulk, .052 * bulk, legs, w=w, k=.03)
+        B.ell((foot[0], foot[1] - .03, foot[2] - .06), (.062, .062, .150), boots, w=w, k=.02, gl=.35); B.cone((foot[0], foot[1] + .10, foot[2]), foot, .062, .060, boots, w=w, k=.02, gl=.35)
+    B.ell((0, hip, 0), (.165 * bulk, .12, .125 * bulk), coat, k=.05)
+    B.cone((0, hip + .04, 0), (0, 1.38, L(1.38)), .145 * bulk, .175 * bulk, coat, flat=.78, k=.06)
+    B.cone((-.155, 1.42, L(1.42)), (.155, 1.42, L(1.42)), .085 * bulk, .085 * bulk, coat, k=.06)
+    if skirt:
+        x, y, z = B.P[..., 0], B.P[..., 1], B.P[..., 2]; t = np.clip((1.02 - y) / skirt, 0, 1); r = .175 + .10 * t; q = np.sqrt((x / 1.) ** 2 + ((z - .02) / .95) ** 2) + np.sin(np.arctan2(x, z) * 9) * .007 * t
+        d = np.maximum(np.abs(q - r) - .027, np.maximum(y - 1.04, (1.02 - skirt) - y)); front = (z < -.05) & (np.abs(x) < .045 + .09 * t); B.add(np.where(front, .1, d), coat, k=.03, w=.0)
+    for i, sx in enumerate((-1, 1)):
+        h = V(*hands[i]); sh = V(sx * .20, 1.40, L(1.40)); el = (sh + h) / 2 + V(sx * .07, -.09, .05); B.cone(sh, el, .068 * bulk, .056 * bulk, coat, k=.05); B.cone(el, h, .056 * bulk, .046 * bulk, coat, k=.03); B.ell(h, (.05, .055, .055), glove, k=.015)
+    hz = L(1.62) - .02; B.cone((0, 1.44, L(1.44)), (0, 1.56, hz), .062, .058, scarf or coat, k=.03); B.ell((0, 1.655, hz), (.088, .115, .102), SKIN, k=.01)
+    if hood:
+        B.ell((0, 1.675, hz + .018), (.125, .145, .130), hood, k=.02); q = B.P - V(0, 1.645, hz - .12); d = np.sqrt((q * q / V(.07, .085, .06) ** 2).sum(-1)); B.f = np.maximum(B.f, -(d - 1) * .06); B.ell((0, 1.645, hz - .035), (.075, .095, .075), SKIN, k=.004)
+    if goggles:
+        B.ell((0, 1.675, hz - .088), (.068, .027, .030), (20, 22, 26), k=.004, gl=.95)
+    if hat == 'tricorn':
+        q = B.P - V(0, 1.735, hz); r = np.hypot(q[..., 0], q[..., 2] * .95); an = np.arctan2(q[..., 0], -q[..., 2]); up = .030 + .075 * np.clip(r / .2, 0, 1) ** 2 * (np.cos(an * 3 + np.pi) * .5 + .5); B.add(np.maximum(np.abs(q[..., 1] - up + .03) - .019, r - .205 - .022 * np.cos(an * 3)), (34, 28, 25), k=.01, gl=.15); B.ell((0, 1.765, hz), (.098, .085, .108), (34, 28, 25), k=.02)
+        B.ell((0, 1.60, hz + .105), (.030, .075, .030), (70, 52, 38), k=.02)
+    elif hat == 'brim':
+        q = B.P - V(0, 1.725, hz); r = np.hypot(q[..., 0], q[..., 2] * .95); B.add(np.maximum(np.abs(q[..., 1] + .10 * (r / .2) ** 2 * .35) - .019, r - .215), (58, 44, 32), k=.012, gl=.1); B.ell((0, 1.745, hz), (.105, .088, .115), (58, 44, 32), k=.015)
+    elif hat == 'cap':
+        B.ell((0, 1.70, hz + .012), (.110, .105, .122), (84, 66, 46), k=.012); B.cone((-.095, 1.66, hz + .01), (-.085, 1.56, hz), .034, .03, (84, 66, 46), k=.02); B.cone((.095, 1.66, hz + .01), (.085, 1.56, hz), .034, .03, (84, 66, 46), k=.02)
+    if pack:
+        B.box((0, 1.24, L(1.24) + .225), (.155, .20, .085), pack, rd=.05, tilt=.12, k=.02); B.box((0, 1.47, L(1.47) + .20), (.15, .045, .08), pack, rd=.04, k=.02)
+    for i in range(o2):
+        x = (i - (o2 - 1) / 2) * .115; B.cone((x, 1.02, L(1.0) + .215), (x, 1.50, L(1.50) + .215), .047, .047, (142, 150, 156) if o2 > 2 else (62, 92, 120), k=.004, gl=.8); B.cone((x, 1.52, L(1.52) + .215), (x, 1.57, L(1.57) + .215), .018, .018, (120, 110, 80), k=.01, gl=.8)
+    if o2:
+        B.ell((0, 1.60, hz - .105), (.042, .045, .040), (52, 50, 48), k=.006, gl=.4); B.cone((0, 1.57, hz - .11), (.16, 1.30, L(1.3) - .14), .017, .017, (58, 54, 50), k=.006); B.cone((.16, 1.30, L(1.3) - .14), (.21, 1.05, .14), .017, .017, (58, 54, 50), k=.006)
+    B.folds(.0065 * bulk, .25, 1.47); return B.mesh()
+
+
+def axe(h, up=(0, 1, .12), long=.92, grip=.62):
+    d = V(*up); d /= np.linalg.norm(d); a = V(*h) - d * long * grip; b = V(*h) + d * long * (1 - grip); f = V(0, d[2], -d[1]); f /= np.linalg.norm(f)
+    return [tube(a, b, .013, .016, (122, 84, 48), .3), tube(a - d * .06, a, .002, .013, (150, 154, 160), .9), tube(b, b + f * .17 - d * .035, .013, .004, (150, 154, 160), .9, 6), tube(b, b - f * .11, .012, .020, (150, 154, 160), .9, 6)]
+
+
+def ladder(n=3, sec=1.83, w=.36):
+    """1.83 m 짜리 금속 사다리를 이어 묶은 다리. 길이는 z 방향, 가운데가 원점"""
+    L = n * sec; M = []; col = (176, 182, 188)
+    for sx in (-1, 1):
+        M.append(slab((sx * w / 2, 0, 0), (.012, .032, L / 2), col, .85))
+    for i in range(int(L / .30)):
+        z = -L / 2 + .15 + i * .30; M.append(tube((-w / 2, 0, z), (w / 2, 0, z), .014, .014, col, .85, 6))
+    for i in range(1, n):
+        for sx in (-1, 1):
+            M.append(slab((sx * w / 2, 0, -L / 2 + i * sec), (.03, .045, .09), (108, 92, 66), .2))
+    return join(*M)
+
+
+def lantern(h):
+    x, y, z = h; y -= .17
+    return [tube((x, y - .085, z), (x, y - .060, z), .052, .052, (60, 50, 36), .6, 10), tube((x, y - .060, z), (x, y + .050, z), .040, .040, (255, 214, 140), 1.27, 10), tube((x, y + .050, z), (x, y + .095, z), .054, .018, (60, 50, 36), .6, 10), tube((x, y + .09, z), (x, y + .17, z), .004, .004, (60, 50, 36), .6, 5)] + \
+           [tube((x + .043 * np.cos(a), y - .06, z + .043 * np.sin(a)), (x + .043 * np.cos(a), y + .05, z + .043 * np.sin(a)), .004, .004, (60, 50, 36), .6, 4) for a in (0, 1.57, 3.14, 4.71)]
+
+
+def parts():
+    hR = (.36, 1.24, -.34); pole = [tube((.40, .0, -.52), (.345, 2.15, -.22), .017, .014, (112, 78, 46), .25), tube((.40, -.07, -.535), (.40, .0, -.52), .003, .016, (120, 122, 126), .8)]
+    yield 'guide1786', join(person((74, 48, 34), (104, 92, 74), (44, 32, 24), 'brim', (92, 66, 46), skirt=.30, pack=(86, 72, 52), goggles=False, hands=((-.28, 1.00, -.30), hR), scarf=(150, 140, 120)), *pole)
+    yield 'doctor1786', join(person((46, 54, 78), (126, 116, 98), (38, 28, 22), 'tricorn', (70, 56, 46), skirt=.44, goggles=False, hands=((-.28, 1.00, -.30), hR), scarf=(176, 170, 156), pack=(70, 50, 36), lean=.12), *pole)
+    hA = (.33, 1.02, -.36)
+    yield 'climber1924', join(person((132, 118, 84), (112, 98, 70), (58, 42, 30), 'cap', (88, 70, 50), bulk=1.06, o2=3, scarf=(120, 92, 66), skirt=.16, hands=((-.30, 1.06, -.32), hA)), *axe(hA))
+    yield 'climber1953', join(person((54, 68, 92), (62, 74, 94), (76, 72, 66), '', (52, 50, 52), bulk=1.24, hood=(54, 68, 92), o2=2, skirt=.14, hands=((-.32, 1.06, -.34), hA)), *axe(hA))
+    yield 'climber1953b', join(person((116, 66, 50), (88, 78, 66), (76, 72, 66), '', (52, 50, 52), bulk=1.24, hood=(116, 66, 50), o2=2, skirt=.14, lean=.10, step=.20, hands=((-.34, 1.10, -.30), (.34, 1.14, -.34))), *axe((.34, 1.14, -.34)))
+    yield 'climber1950s', join(person((120, 94, 48), (74, 70, 64), (70, 62, 54), '', (52, 46, 42), bulk=1.18, hood=(120, 94, 48), pack=(92, 88, 70), skirt=.16, hands=((-.32, 1.04, -.34), hA)), *axe(hA))
+    hL = (-.40, 1.20, -.40)
+    yield 'lantern', join(person((88, 62, 44), (66, 62, 58), (60, 52, 46), '', (52, 46, 42), bulk=1.2, hood=(88, 62, 44), pack=(80, 74, 60), skirt=.16, hands=(hL, hA)), *axe(hA), *lantern(hL))
+    yield 'ladder', ladder()
+
+
+def main():
+    p = argparse.ArgumentParser(); p.add_argument('--out', required=True); a = p.parse_args(); vb, ib, head, nv, ni = [], [], [], 0, 0
+    for n, (q, g, c, gl, w, ao, t) in parts():
+        o = np.zeros(len(q), dtype=[('p', '<i2', 3), ('w', '<i2'), ('n', 'i1', 3), ('g', 'i1'), ('c', 'u1', 3), ('a', 'u1')]); o['p'] = np.round(q / 4 * 32767); o['w'] = np.round(w * 32767); o['n'] = np.round(g * 127); o['g'] = np.clip(np.round(gl * 100), 0, 127); o['c'] = c; o['a'] = np.round(ao * 255)
+        vb.append(o.tobytes()); ib.append((t[:, [0, 1, 2]]).astype('<u4').tobytes()); head.append(dict(id=n, v0=nv, nv=len(q), i0=ni, ni=int(t.size))); nv += len(q); ni += int(t.size); print('%-13s 점 %6d  삼각형 %6d' % (n, len(q), len(t)))
+    j = json.dumps(dict(v=1, parts=head), separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); z = zlib.compress(b''.join(vb) + b''.join(ib), 9); open(a.out, 'wb').write(b'ALP1' + struct.pack('<I', len(j)) + j + z); print(len(z) // 1024, 'KB')
+
+
+if __name__ == '__main__':
+    main()

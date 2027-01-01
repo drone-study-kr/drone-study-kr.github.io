@@ -1,4 +1,4 @@
-/* 우산노트 공용 HUD v1.9 (2027-01-01)
+/* 우산노트 공용 HUD v2.0 (2027-01-01: 등반의 역사 3D 등록)
    지도 9편 · museum/ 12편 · specials/ 4편이 함께 쓰는 단일 스크립트. 설정은 assets/hud-config.json 한 곳에서만 바꾼다.
 
    fadeOutMs             조작이 없을 때 조작 막대를 숨기기까지의 시간(ms). 0 = 숨기지 않음
@@ -43,7 +43,8 @@
     'chibi-battle-3d':       { fade: 'header,footer,#reset', cap: '#card', audio: '#snd', slot: 'chibi' },
     'divine-comedy-3d':      { fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'comedy' },
     'journey-to-the-west-3d':{ fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'journey' },
-    'stardust-3d':           { fade: 'header,footer', cap: '#cap', audio: '#snd', land: 1, nobox: 1 }
+    'stardust-3d':           { fade: 'header,footer', cap: '#cap', audio: '#snd', land: 1, nobox: 1 },
+    'mountaineering-3d':     { fade: 'header,footer', cap: '#cap', audio: '#snd' }
   };
   var MAP_BUTTONS = {
     fullscreen: '.usn-cells [data-k=port]', rotate: '.usn-cells [data-k=wide]',
