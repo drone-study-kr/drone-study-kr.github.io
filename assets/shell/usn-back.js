@@ -143,7 +143,7 @@ if(!framed&&rep1) H.replaceState=function(s,t,u){
 function soon(){ setTimeout(sync,0); setTimeout(sync,140); }
 function hand(){ touched=true; soon(); }
 if(!framed){
-  ['click','pointerup','keyup','change'].forEach(function(n){ w.addEventListener(n,hand,{capture:true,passive:true}); });
+  ['click','pointerup','touchend','keyup','change'].forEach(function(n){ w.addEventListener(n,hand,{capture:true,passive:true}); });
   ['close','cancel','fullscreenchange'].forEach(function(n){ d.addEventListener(n,soon,true); });
   w.addEventListener('popstate',onpop);
   w.addEventListener('click',function(e){ var a=e.target&&e.target.closest&&e.target.closest('a[href]'); if(a&&a.hash&&a.href.split('#')[0]===location.href.split('#')[0]) jump=Date.now()+300; },{capture:true,passive:true});
