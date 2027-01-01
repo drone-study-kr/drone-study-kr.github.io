@@ -148,3 +148,28 @@ flowchart LR
 - `event_schema_v1`의 사건 `id`가 아직 정해지지 않아 `event` 칸에는 임시 번호를 적었다.
 
 three r188 다시 만들기: `npm i three@0.188.0 esbuild` 뒤 `export * from 'three'`(three.js)와 `export * from 'three/webgpu'` + `export { bloom } from 'three/addons/tsl/display/BloomNode.js'`(three-webgpu.js)를 `esbuild --bundle --splitting --format=esm --minify --target=es2022 --chunk-names=three-core`로 묶는다.
+
+## 7. 프리셋과 카메라 모드 (2027-01-02, 시범: 해저 2만 리)
+
+| 파일 | 하는 일 |
+|---|---|
+| `assets/usan-world/presets/<id>.json` | 분야별 기본값 6종: `warfare` `civilization` `economy` `cosmos` `literature` `expedition`. 쓸 수 있는 카메라와 한도, 부를 팩(`planned`는 아직 없는 팩), 지킬 규격. 작품 이름과 색은 적지 않는다 |
+| `assets/usan-world/camera.js` | 카메라 모드 6종의 셈. 그래픽 라이브러리에 기대지 않고, 같은 시각이면 같은 구도다 |
+| `assets/usan-world/stages/story.js` | 이야기 작품에 Story FPV, 밤의 서재, 15초 루프를 얹는 연결부. 작품 이름이 없다 |
+| `specials/nautilus/story.js`, `story-path.json` | 작품 쪽: 책과 수면, 길, 밤의 자리 |
+| `scripts/test_camera.js` | `node scripts/test_camera.js`. 프리셋 모양, 모드 분리, 길의 한도(몇 초) |
+
+| 모드 | 기기 | 움직임 | 한도 |
+|---|---|---|---|
+| `documentary` | 화면 | 작품이 정한 자동 카메라 | 사용자 배율 0.45~2.5 |
+| `fpv` | 화면 | 정해 둔 길 | 회전 16도/초, 기울기 3도, 화각 1~1.5배 |
+| `explore` | 화면 | 사람이 끌고 벌림 | 내려다보는 각 4~80도, 놓으면 바로 멎음 |
+| `literary-atlas` | 화면 | 지도 위 장소를 차례로 | 회전 6도/초, 기울기 0 |
+| `night-library` | 화면 | 닫힌 고리를 느리게 | 0.1~0.6m/초, 밝기 25~40%, 15~60분, 섬광·급음량 0 |
+| `webxr` | 머리에 쓰는 기기 | 사람의 머리만 | 스스로 움직임 0. 순간 이동 2m, 30~45도씩 돌기 |
+
+- **`fpv`와 `webxr`는 서로 바꿔 쓸 수 없다.** 기기가 다르면 `make()`가 오류를 던지고, `webxr`에 길·기울임·화각을 주어도 오류다. 프리셋은 한도를 좁힐 수만 있다.
+- 기본은 늘 `documentary`이다. 켜기 전에는 `USAN_STORY.view()`가 `null`이라 그림이 달라지지 않는다.
+- 작품에 붙이기: 엔진이 한 장 그릴 때마다 `USAN_STORY.view(초)`를 부르고 돌려받은 `cam`(구도), `t`(대신 쓸 시각), `drift`(물결·물고기만 더 흐른 시간), `roll`, `lens`, `veil`을 쓴다. 길 자료의 칸은 `story-path.json` 첫머리에 있다.
+- 15초 루프: `?story=loop`(서명 있음), `?story=loop&clean=1`(편집용 원본). `USAN_STORY.loopAt(초)`로 한 장씩 뽑는다. 처음과 끝은 어두운 화면으로 이어진다.
+- 아직 어느 작품에도 연결하지 않은 것: `explore`, `literary-atlas`, `webxr`. 셈과 한도만 있다.
