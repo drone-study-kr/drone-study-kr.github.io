@@ -211,7 +211,7 @@ var USN=window.USN={ version:VERSION, clean:CLEAN, rs:'loading', errors:[], numb
   url:function(p){ return /^(?:[a-z]+:|\/)/i.test(p)?p:new URL(p,EPURL).href; },
   /* 낭독 MP3 슬롯. {nn}=두 자리 장면 번호, {n}=번호, {lang}=언어. 언어 칸이 없으면 "*" 칸을 쓴다 */
   /* 녹음이 실제로 말한 문장과 그 시각(EP.audio.cues.ko[장면] = [[시작,끝,한,영,일,번,간,(핀 번호)], …]). 자막과 지점 넘김이 이 표를 따른다. 표가 없는 편은 문장 수로 고르게 나눈다(규격 A03) */
-  cues:function(i){ var c=EP.audio&&EP.audio.cues&&EP.audio.cues.ko, a=document.getElementById('docentAudio'); c=c&&c[i]; return c&&c.length&&a&&a.getAttribute('src')===USN.slot(i,'ko')?c:null; },
+  cues:function(i){ var c=EP.audio&&EP.audio.cues&&EP.audio.cues.ko, a=document.getElementById('docentAudio'); c=c&&c[i]; return c&&c.length&&a&&(a.getAttribute('src')||a.src)===USN.slot(i,'ko')?c:null; },
   cueAt:function(c,t){ var k=0; while(k+1<c.length&&c[k+1][0]<=t+.06) k++; return k; },
   cueText:function(c,k,l){ return c[k][2+Math.max(0,['ko','en','ja','zh-TW','zh-CN'].indexOf(l))]||c[k][2]; },
   slot:function(i,l){ var n=(EP.audio&&EP.audio.narration)||{}, t=n[l]!==undefined?n[l]:n['*']; if(!t) return ''; if(Array.isArray(t)) return t[i]?USN.url(t[i]):''; return USN.url(t.replace(/\{nn\}/g,('0'+(i+1)).slice(-2)).replace(/\{n\}/g,i+1).replace(/\{lang\}/g,l)); },

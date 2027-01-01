@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script src="assets/shell/usn-back.js?v=1.0"></script>
+<meta charset="utf-8"><script src="assets/shell/usn-back.js?v=1.1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우산노트 — 역사·경제 인터랙티브 지도</title>
 <meta name="description" content="쏟아지는 정보, 꼭 필요한 것만 걸러내는 우산. 한국사·세계사·종교·경제의 흐름을 인터랙티브 지도와 음성 해설로 한눈에.">
@@ -4263,11 +4263,11 @@ html body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn)::before{ conte
 html body header.top #hdrBook::before{ inset:-7px 0 0 -7px!important; }
 html body header.top #themeGear::before{ inset:-7px -7px 0 0!important; }
 html body header.top #hdrAmb::before{ inset:0 0 -7px -7px!important; }
-html body header.top #langPill::before{ inset:0 -7px -7px 0!important; }
+html body header.top #langPill::before{ inset:0 0 -7px 0!important; }
 html[data-theme] body header.top #hdrCapsule #hdrBook{ border-radius:11px 0 0 0; }
 html[data-theme] body header.top #hdrCapsule #themeGear{ border-radius:0 11px 0 0!important; }
 html[data-theme] body header.top #hdrCapsule #hdrAmb{ border-radius:0 0 0 11px; }
-html[data-theme] body header.top #hdrCapsule #langPill{ border-radius:0 0 11px 0!important; }
+html[data-theme] body header.top #hdrCapsule #langPill{ border-radius:0!important; }   /* 오른쪽에 × 가 선다(S26) */
 @media (hover:hover){ html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn):hover{ background:rgba(220,232,248,.12); color:#fff; } }
 html[data-theme] body header.top #hdrCapsule :is(.lang-pill,.gear-btn)[aria-expanded="true"]{ background:rgba(220,232,248,.15); color:#fff; }
 html[data-theme] body header.top #hdrCapsule .cap-b:focus-visible{ outline:2px solid rgba(220,232,248,.72); outline-offset:-3px; }
@@ -4414,7 +4414,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
         </div>
       </div>
       <div class="hdr-capsule" id="hdrCapsule" role="group" aria-label="단어장 · 설정 · 멍 때리기 배경화면 · 언어">
-        <!-- 2026-12-31: 2×2 [단어장 | ⚙ 설정 / 멍 때리기 배경화면 | 언어] — ⚙ 는 접혀도 펼쳐도 오른쪽 위에 고정한다(CLAUDE.md S11). 단어장은 assets/usannote-wordbook.js(공용), 멍 때리기는 assets/ambient/ambient-studio.js. 다크 모드는 ⚙ 설정의 테마 선택에만 둔다(달 아이콘을 헤더에 두지 않는다) -->
+        <!-- 2026-12-31: 2×2 [단어장 | ⚙ 설정 / 멍 때리기 배경화면 | 언어] — 평소에는 ⚙ 한 칸이고, 펼치면 ⚙ 가 오른쪽 위 칸에 서고 오른쪽 끝에 두 줄 높이 × 가 붙는다(CLAUDE.md S26, usn-shell.js 의 dress). 단어장은 assets/usannote-wordbook.js(공용), 멍 때리기는 assets/ambient/ambient-studio.js. 다크 모드는 ⚙ 설정의 테마 선택에만 둔다(달 아이콘을 헤더에 두지 않는다) -->
         <div class="hdr-cap-top">
           <button type="button" class="cap-b" id="hdrBook" aria-haspopup="dialog" aria-label="단어장" title="단어장"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.8C10.2 5.3 7.7 4.7 4 4.8v13c3.7-.1 6.2.5 8 2 1.8-1.5 4.3-2.1 8-2v-13c-3.7-.1-6.2.5-8 2zM12 6.8v13"/></svg></button>
           <span class="hdr-cap-div" aria-hidden="true"></span>
@@ -6579,7 +6579,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (!lpOn && !tpOn && !was) return;
     var tg = e.target;
     function inEl(el){ return !!(el && tg && (el === tg || (el.contains && el.contains(tg)))); }
-    if (inEl(langPill) || inEl(langPop) || inEl(gearBtn) || inEl(themePop) || inEl(document.getElementById('hdrAmb')) || inEl(document.getElementById('hdrBook'))) return;
+    if (inEl(langPill) || inEl(langPop) || inEl(gearBtn) || inEl(themePop) || inEl(document.getElementById('hdrAmb')) || inEl(document.getElementById('hdrBook')) || inEl(document.querySelector('#hdrCapsule > .usn-gear-x'))) return;
     if (lpOn) setPop(langPill, langPop, false);
     if (tpOn) setPop(gearBtn, themePop, false);
     e.stopPropagation();
@@ -6664,23 +6664,23 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var TOUR_UI = {
     ko: { step:'{n} / 3', end:'종료', prev:'이전', next:'다음', done:'완료',
       s1k:'소탭 · 둥근 별 · 필터', s1:'소탭으로 주제를 고르고, 둥근 별로 즐겨찾기한 지도만 모아 보고, 필터 ▾로 분류를 좁힐 수 있어요.',
-      s2k:'⚙ 메뉴', s2:'오른쪽 위 ⚙ 를 누르면 언어(5개국어)·단어장이 펼쳐져요. 한 번 더 누르면 설정이 열리고, 빠르게 두 번 누르면 접혀요. 설정에서 테마·메뉴 순서·공지사항·우산노트 소개를 열 수 있어요.',
+      s2k:'⚙ 메뉴', s2:'오른쪽 위 ⚙ 를 누르면 언어(5개국어)·단어장이 펼쳐져요. 한 번 더 누르면 설정이 열리고, 오른쪽 끝 × 를 누르면 접혀요. 설정에서 테마·메뉴 순서·공지사항·우산노트 소개를 열 수 있어요.',
       s3k:'대항해시대 카드', s3:'자세히 ▾로 핵심 내용을 펼쳐 보고, 열기 →로 인터랙티브 지도에 들어가요.' },
     en: { step:'{n} / 3', end:'Close', prev:'Back', next:'Next', done:'Done',
       s1k:'Sub-tabs · Favorites · Filter', s1:'Pick a topic with the sub-tabs, tap the round star to show only your favourite maps, and narrow by category with Filter ▾.',
-      s2k:'⚙ Menu', s2:'Tap ⚙ at top right to open language (5 languages) and the wordbook. Tap it again for settings, or double-tap to fold it. Settings has theme, tab order, notices and About Usan Note.',
+      s2k:'⚙ Menu', s2:'Tap ⚙ at top right to open language (5 languages) and the wordbook. Tap it again for settings, or tap × on the right to close it. Settings has theme, tab order, notices and About Usan Note.',
       s3k:'Age of Exploration card', s3:'Tap Details ▾ to expand the key points, or Open → to enter the interactive map.' },
     ja: { step:'{n} / 3', end:'終了', prev:'前へ', next:'次へ', done:'完了',
       s1k:'サブタブ・丸い星・フィルター', s1:'サブタブでテーマを選び、丸い星でお気に入りの地図だけを表示、フィルター ▾ で分類を絞れます。',
-      s2k:'⚙ メニュー', s2:'右上の ⚙ をタップすると、言語（5言語）・単語帳が開きます。もう一度タップで設定、すばやく2回タップで閉じます。設定からテーマ・メニュー順・お知らせ・Usan Note 紹介を開けます。',
+      s2k:'⚙ メニュー', s2:'右上の ⚙ をタップすると、言語（5言語）・単語帳が開きます。もう一度タップで設定、右端の × をタップすると閉じます。設定からテーマ・メニュー順・お知らせ・Usan Note 紹介を開けます。',
       s3k:'大航海時代カード', s3:'「詳細 ▾」で要点を開き、「開く →」でインタラクティブ地図へ進みます。' },
     'zh-TW': { step:'{n} / 3', end:'結束', prev:'上一步', next:'下一步', done:'完成',
       s1k:'子分頁 · 圓形星標 · 篩選', s1:'用子分頁選擇主題，按圓形星標只看收藏的地圖，用「篩選 ▾」縮小分類。',
-      s2k:'⚙ 選單', s2:'點右上角 ⚙，即可展開語言（五種語言）與單字本。再點一下開啟設定，快速點兩下則收合。在設定中可開啟主題、選單順序、公告與 Usan Note 介紹。',
+      s2k:'⚙ 選單', s2:'點右上角 ⚙，即可展開語言（五種語言）與單字本。再點一下開啟設定，點右側的 × 則收合。在設定中可開啟主題、選單順序、公告與 Usan Note 介紹。',
       s3k:'大航海時代卡片', s3:'按「詳情 ▾」展開重點，按「開啟 →」進入互動地圖。' },
     'zh-CN': { step:'{n} / 3', end:'结束', prev:'上一步', next:'下一步', done:'完成',
       s1k:'子标签 · 圆形星标 · 筛选', s1:'用子标签选择主题，按圆形星标只看收藏的地图，用「筛选 ▾」缩小分类。',
-      s2k:'⚙ 菜单', s2:'点右上角 ⚙，即可展开语言（五种语言）与单词本。再点一下打开设置，快速点两下则收起。在设置中可打开主题、菜单顺序、公告与 Usan Note 介绍。',
+      s2k:'⚙ 菜单', s2:'点右上角 ⚙，即可展开语言（五种语言）与单词本。再点一下打开设置，点右侧的 × 则收起。在设置中可打开主题、菜单顺序、公告与 Usan Note 介绍。',
       s3k:'大航海时代卡片', s3:'按「详情 ▾」展开要点，按「打开 →」进入互动地图。' }
   };
   var tourOv = document.getElementById('tourOv');
@@ -10929,7 +10929,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=20" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=3.9.3" defer></script>
+<script src="assets/shell/usn-shell.js?v=3.10" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.0"><script src="assets/my-timeline/my-timeline.js?v=2.1" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.6" defer></script>
