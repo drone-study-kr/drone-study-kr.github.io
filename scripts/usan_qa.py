@@ -140,6 +140,7 @@ SPEC = {
     'A03': ('지도 해설 자막이 실제 말과 0.5초 넘게 어긋나지 않음', r'^A03'),
     'A04': ('지도 자막·명언과 3D 영상은 audio.currentTime 하나만 따르고, 명언은 말이 시작한 뒤 0.2초 안에 뜸(1.25배속)', r'^A04'),
     'A05': ('대항해시대 3D의 자막과 사건이 녹음이 말하는 시각에 뜸(0.5초 미만), 시각표와 녹음의 md5 일치', r'^A05'),
+    'A06': ('첫 로드 → ▶ 1탭에 바로 소리(자동재생 제한을 켠 브라우저), 스피커 그림 = 실제 소리, 장면을 넘겨도 무음 재생 없음', r'^A06'),
     'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
 }
 
@@ -1419,6 +1420,112 @@ def touch_static(R, root):
             if v:
                 bad.append('%s:%d 누르는 동안 칠함 %s' % (rel, s.count('\n', 0, m.start()) + 1, v.group(0)[:60]))
     R.add('규격', RED if bad else GRN, '사이트 전체', 'S32 누를 때 번쩍임 위반 %d건' % len(bad) if bad else 'S32 누를 때 번쩍임 0: %d쪽' % n, '누른 표시는 눌린 단추 자신의 opacity .78 만 씁니다.' if bad else '', bad)
+
+
+# 첫 ▶ 1탭에 소리(A06). 다른 검사는 자동재생 제한을 끄고 돌아서 이 버그를 볼 수 없다. 여기서는 제한을 켜고, 상태도 '사용자 조작'으로 세지 않는 방법(CDP)으로만 읽는다
+SOUND_INIT = """(() => { if (window.top !== window) return; const P = HTMLMediaElement.prototype, g = k => Object.getOwnPropertyDescriptor(P, k).get, G = { paused: g('paused'), muted: g('muted'), vol: g('volume'), t: g('currentTime') }, L = [], play = P.play; let tap = false, sync = null;
+  ['click', 'touchend'].forEach(k => addEventListener(k, e => { if (e.isTrusted) { tap = true; setTimeout(() => { tap = false; }, 0); } }, true));
+  P.play = function () { if (this.tagName === 'AUDIO') { if (!L.includes(this)) L.push(this); if (sync === null && navigator.userActivation.hasBeenActive) sync = tap; } return play.apply(this, arguments); };
+  window.__qaSound = () => { const q = s => document.querySelector(s), m = q('#uxAudioBtn'), f = q('#u3dSound'), b = m || f, S = window.USAN_SOUND; return { icon: !!b && (m ? m.dataset.on === '1' : f.getAttribute('aria-pressed') === 'true'), voice: m ? !(S && S.state().novoice) : !!f && f.getClientRects().length > 0, sync, els: L.map(e => ({ paused: G.paused.call(e), muted: G.muted.call(e), vol: G.vol.call(e), t: G.t.call(e) })) }; };
+  window.__qaHit = s => { const b = q => document.querySelector(q), e = b(s); if (!e || e.disabled) return null; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, h = document.elementFromPoint(x, y); return r.width > 8 && h && (h === e || e.contains(h)) ? [x, y] : null; }; })();"""
+
+
+def sound_on(a, b):
+    """두 번 읽은 사이에 실제로 소리가 나아갔는지"""
+    return any(not y['paused'] and not y['muted'] and y['vol'] > 0 and y['t'] > x['t'] + .05 for x, y in zip(a['els'], b['els']))
+
+
+def sound_judge(before, steps):
+    """before: 누르기 전 한 번 · steps: [(무엇을 눌렀나, 첫째 값, 둘째 값)] → 위반"""
+    bad = ['누르기 전인데 스피커 그림이 켜짐'] if before['icon'] else []
+    for what, a, b in steps:
+        on = sound_on(a, b)
+        if not b['voice']:
+            if b['icon']:
+                bad.append(what + ': 녹음이 없는데 스피커 그림이 켜짐')
+            continue
+        if not on:
+            bad.append('%s: 소리가 나지 않음%s' % (what, '(그림은 켜짐)' if b['icon'] else ''))
+        elif not b['icon']:
+            bad.append(what + ': 소리가 나는데 그림은 음소거')
+        if b['sync'] is False:
+            bad.append(what + ': play() 를 누른 click 밖에서 부름')
+    return bad
+
+
+async def sound_spec(args, R, base, root):
+    """A06: 지도와 3D 영상 전편. 390×844 손가락, 첫 방문(안내는 본 것으로)"""
+    from playwright.async_api import async_playwright
+    ps = [os.path.basename(f) for f in sorted(glob.glob(os.path.join(root, '*-map.html')) + glob.glob(os.path.join(root, '*-3d.html')))]
+    ps = [p for p in ps if (not args.only or args.only in p) and re.search(r'core-v3\.js|window\.__U3D\b', open(os.path.join(root, p), encoding='utf-8').read())]
+    bad, lost, ok, none = [], [], 0, []
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=document-user-activation-required'], executable_path=args.chrome or None)
+
+        async def one(path):
+            nonlocal ok
+            c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR', is_mobile=True, has_touch=True)
+            try:
+                await c.add_init_script(SOUND_INIT + "try{localStorage.setItem('usannote_map_tut_v1','1')}catch(e){}")
+                p = await c.new_page()
+                cdp = await c.new_cdp_session(p)
+
+                async def ev(x):
+                    r = await cdp.send('Runtime.evaluate', dict(expression=x, returnByValue=True, userGesture=False))
+                    if 'exceptionDetails' in r:
+                        raise RuntimeError(str(r['exceptionDetails'].get('exception', {}).get('description', r['exceptionDetails']))[:160])
+                    return r['result'].get('value')
+
+                async def tap(sel, limit=LOAD_LIMIT):
+                    for _ in range(limit * 2):
+                        at = await ev('window.__qaHit&&!document.documentElement.classList.contains("us-boot")&&__qaHit(%s)' % json.dumps(sel))
+                        if at:
+                            break
+                        await asyncio.sleep(.5)
+                    else:
+                        raise RuntimeError(sel + ' 를 누를 수 없음')
+                    if wait:
+                        await asyncio.sleep(2.5)
+                    was = await ev('__qaSound()')
+                    await cdp.send('Input.dispatchTouchEvent', dict(type='touchStart', touchPoints=[dict(x=at[0], y=at[1])]))
+                    await asyncio.sleep(.06)
+                    await cdp.send('Input.dispatchTouchEvent', dict(type='touchEnd', touchPoints=[]))
+                    return was
+
+                async def read(what):
+                    for _ in range(12):                            # 느린 검사 서버: 9초 안에 한 번이라도 나아가면 된다
+                        await asyncio.sleep(.75)
+                        x = await ev('__qaSound()')
+                        await asyncio.sleep(.5)
+                        y = await ev('__qaSound()')
+                        if not y['voice'] or len(x['els']) == len(y['els']) and sound_on(x, y):
+                            break
+                    return what, x, y
+                await p.goto(base + '/' + path, wait_until='domcontentloaded', timeout=LOAD_LIMIT * 1000)
+                is_map = path.endswith('-map.html')
+                wait = True
+                before = await tap('#gvPlay' if is_map else '#u3dPlay', LOAD_LIMIT if os.path.basename(path) != 'badfilm-3d.html' else 5)
+                steps = [await read('▶ 1탭')]
+                if is_map and steps[0][2]['voice']:
+                    wait = False
+                    await tap('#gvNext', 10)
+                    await asyncio.sleep(1)
+                    steps.append(await read('⏭ 다음 장면'))
+                x = sound_judge(before, steps)
+                bad.extend('%s: %s' % (path, i) for i in x)
+                if not steps[0][2]['voice']:
+                    none.append(path)
+                elif not x:
+                    ok += 1
+            except Exception as e:
+                lost.append('%s: 확인하지 못함 (%s)' % (path, str(e).split('\n')[0][:160]))
+            await c.close()
+        for x in ps:
+            await one(x)
+            print('  첫 ▶ 소리 %s' % x, flush=True)
+        await b.close()
+    bad += lost
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'A06 첫 ▶ 1탭에 소리가 나지 않거나 그림이 다름 %d곳' % len(bad) if bad else 'A06 첫 ▶ 1탭에 바로 소리 (%d편, 녹음 없는 편 %d)' % (ok, len(none)), '자동재생 제한을 켠 브라우저 · 390×844', bad or none)
 
 
 def pwa_static(R, root):
@@ -4789,6 +4896,7 @@ def run(args):
         store = asyncio.run(run_browser(R, args, base, pages)) if pages else {}
         if i == 1 and args.scope == 'all':
             asyncio.run(corner_spec(args, R, base, root))
+            asyncio.run(sound_spec(args, R, base, root))
         os.makedirs(args.out, exist_ok=True)
         json.dump(dict(rows=R.rows, sheet=R.sheet, store={k: dict(data=v.get('data'), clay=v.get('clay'), mobile=dict(shot=v.get('mobile', {}).get('shot'))) for k, v in store.items()},
                        img={k: base64.b64encode(v).decode() for k, v in R.img.items()}),
@@ -4826,6 +4934,7 @@ def run(args):
         films_static(R, root)
         corner_static(R, root)
         asyncio.run(corner_spec(args, R, base, root))
+        asyncio.run(sound_spec(args, R, base, root))
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -4869,6 +4978,7 @@ def run(args):
         corner_static(R, root)
     if not args.merge and (not args.only or args.scope == 'all'):
         asyncio.run(corner_spec(args, R, base, root))
+        asyncio.run(sound_spec(args, R, base, root))
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
     check_timeline(R, root, pages, film_text=False)               # 영상 자막의 5개국어는 바로 위 check_subs 가 이미 봤다
@@ -4944,7 +5054,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     w('episodes/badmap/episode.json', json.dumps(dict(audio=dict(narration={'*': '../../audio/badmap/scene-{nn}.mp3'}, cues=dict(ko=[row, [[r[0] + 1.2, r[1] + 1.2] + r[2:] for r in row][:5], row], md5=[hsh[0], hsh[1], '00000000'])),
                                                    scenes=[dict(lede='짧다. 이 문장은 앞 문장보다 훨씬 길어서 읽는 데 시간이 오래 걸린다.', points=['끝.'], exam='')] * 4), ensure_ascii=False))
     COSMIC.add('bad-3d')
-    w('badfilm-3d.html', head % '나쁜 시계' + '<script>window.__U3D={};function tick(now){ clockT+=1; }</script></body></html>')      # A04: 나레이션을 따르지 않는 영상
+    w('badfilm-3d.html', head % '나쁜 시계' + '<script>window.__U3D={};function tick(now){ clockT+=1; }</script><button id="u3dPlay" style="position:fixed;left:100px;top:300px;width:60px;height:60px" onclick="var a=new Audio(\'audio/badmap/scene-01.mp3\');a.muted=true;a.play();document.getElementById(\'u3dSound\').setAttribute(\'aria-pressed\',\'true\')">▶</button><button id="u3dSound" aria-pressed="false">소리</button></body></html>')      # A04: 나레이션을 따르지 않는 영상 · A06: 그림만 켜지고 무음
     film = lambda d, h, n=2: json.dumps(dict(voice=dict(file='audio/badmap/scene-01.mp3', md5=h), hook=dict(dur=0), scenes=[dict(dur=99, beats=[dict(at=round(r[0] + d - .3, 2), say=[[round(r[0] + d, 2), round(r[1] + d, 2)]], captions=['가'] * (n if k == 1 else 1)) for k, r in enumerate(row[:5])])]))
     for x, t in (('', film(1.2, hsh[0], 1)), ('.en', film(0, '00000000', 1)), ('.ja', film(0, hsh[0], 1)), ('.zh-tw', film(0, hsh[0]))):    # A05: 1.2초 밀림 · 바뀐 녹음 · 같은 녹음인데 다른 시각 · 시각이 모자람
         w('badfilm-timeline-v2%s.json' % x, t)
@@ -5015,7 +5125,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
             'A05 밀림': r'\[A05\].*badfilm-timeline-v2\.json: [^<]*1\.2초 늦음', 'A05 녹음 교체': r'\[A05\].*v2\.en\.json: 녹음\(audio/badmap/scene-01\.mp3\)이 바뀌었는데', 'A05 다른 시각': r'\[A05\].*v2\.ja\.json: 같은 녹음', 'A05 시각 없음': r'\[A05\].*v2\.zh-tw\.json: 1장 2번째 사건의 시각',
-            'A04 영상': r'\[A04\].*badfilm-3d\.html: 영상의 시계가', 'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'T03 미래 연도': r'나쁜 지도.*\[T03\].*미래 도시 · 1400년까지의 카드에 1453년', 'T03 미래의 말': r'\[T03\].*G010 · 1453년 이후의 말 "이스탄불"', 'T03 결과': r'\[T03\].*결과를 미리 말함 "결국 패배"',
+            'A06 무음': r'\[A06\].*badfilm-3d\.html: ▶ 1탭: 소리가 나지 않음\(그림은 켜짐\)', 'A04 영상': r'\[A04\].*badfilm-3d\.html: 영상의 시계가', 'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'T03 미래 연도': r'나쁜 지도.*\[T03\].*미래 도시 · 1400년까지의 카드에 1453년', 'T03 미래의 말': r'\[T03\].*G010 · 1453년 이후의 말 "이스탄불"', 'T03 결과': r'\[T03\].*결과를 미리 말함 "결국 패배"',
             'T04 빈칸': r'\[T04\].*빈칸: 1장면 lede · 영어 없음', 'T04 간체 섞임': r'\[T04\].*언어 섞임: 1장면 lede · 번체에 간체', 'T04 축약': r'\[T04\].*숫자 줄임: 1장면 exam · 영어 "20k"', 'T05 날짜': r'\[T05\].*자막에만 12일 ↔ 녹음에만 11일', 'T05 문장 수': r'\[T05\].*자막 2 ↔ 녹음 1', 'T05 길이': r'\[T05\].*14\.0초 ↔ 지금 녹음 11\.',
             'T06 시작>종료': r'연표\|red\|나쁜 지도.*\[T06\].*시작이 종료보다 늦음 "BC 300~BC 400"', 'T06 서기 누락': r'\[T06\].*서기 표기가 없어 거꾸로 읽힘 "기원전 211 — 330년"', 'T06 언어 사이': r'\[T06\].*영어 연도가 한국어와 다름\(기원전·서기\)', 'T06 기원전 누락': r'\[T06\].*기원전 도시 · 기원전 표기 없는 해 "290년"', 'T06 확정 연도': r'\[T06\].*하틴 전투 · G001 · 1187년 이어야 하는데 1178년', 'T06 차례': r'\[T06\].*재생 1650년 · 바로 앞 글\(1700년\)보다 이른 해',
             'T06 기간 밖': r'\[T06\].*영상 s 1700 가 · 장면 기간 "1600 — 1650년" 밖의 해', 'T06 자막과 숫자': r'\[T06\].*연도 숫자와 자막의 해가 다름', 'T06 같은 사건': r'\[T06\] 편마다.*같은 사건 "가나조약"의 해가 다름', 'T07 범위': r'연표\|red\|나쁜 지도.*\[T07\].*\[25, 130\] 범위 밖 · 경도와 위도가 뒤바뀐 듯', 'T07 바다': r'\[T07\].*내륙 도시 · \[-30, 40\] 해안에서 \d+ km 떨어진 바다', 'T07 육지': r'\[T07\].*먼 해전 · \[20, 40\] 해안에서 \d+ km 안쪽 육지', 'T07 같은 지명': r'\[T07\] 편마다.*같은 지명 "가"의 자리가',
@@ -5032,6 +5142,10 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     old22 = r5(plate=[286, 12, 378, 68], cells=[cell('단어장', 287, 13, 313.5, 39.5), cell('멍 때리기', 287, 40.5, 313.5, 67), cell('언어', 314.5, 40.5, 341, 67), cell('⚙', 312, 12, 342, 42), cell('×', 342, 13, 377, 67)])
     if row_bad(r5()) or len(row_bad(old22)) < 5 or '1.0px' not in ' '.join(row_bad(r5(21))) or '이름' not in ' '.join(row_bad(r5(brand=[['이름', [79, 16, 186, 39]]]))):
         miss.append('S26 한 줄 판정')
+    snd = lambda t, icon=True, sync=True, voice=True, muted=False: dict(icon=icon, sync=sync, voice=voice, els=[dict(paused=False, muted=muted, vol=1, t=t)])
+    off = dict(snd(0), icon=False)
+    if sound_judge(off, [('x', snd(1), snd(2))]) or not all(len(sound_judge(*z)) == 1 for z in ((snd(0), [('x', snd(1), snd(2))]), (off, [('x', snd(1), snd(1))]), (off, [('x', snd(1), snd(2, icon=False))]), (off, [('x', snd(1), snd(2, sync=False))]), (off, [('x', snd(1, voice=False), snd(2, voice=False))]))):
+        miss.append('A06 판정')
     lit = lambda *v: luma_judge([(i, x) for i, x in enumerate(v)])
     if [len(lit(120, 121, 3, 122, 121)), len(lit(60, 61, 30, 60, 61)), len(lit(60, 61, 130, 60, 61)), len(lit(90, 90, 30, 30, 30)), len(lit(60, 66, 73, 80, 74, 66, 60))] != [1, 1, 1, 1, 0]:
         miss.append('V02 검은 프레임·휘도 급변 판정')

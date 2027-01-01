@@ -105,7 +105,7 @@
 
 - 화면 배율은 `DPR ≤ 1.5`이다. 느린 기기는 1.0으로 낮춘다.
 - 녹음 파일만 재생한다. 브라우저 기계음(`speechSynthesis`)은 쓰지 않는다.
-- 첫 방문은 음소거로 시작한다. 화면을 벗어나면 소리와 재생을 멈추고, 돌아와도 스스로 다시 재생하지 않는다.
+- 페이지는 소리 없이 열리고, 첫 `▶` 한 번에 소리가 바로 난다(규격 A06, 2027-01-01 사람의 요청). 스피커로 직접 끈 사람은 다음에도 음소거로 둔다. 화면을 벗어나면 소리와 재생을 멈추고, 돌아와도 스스로 다시 재생하지 않는다.
 - 외국어 음성은 완성된 파일이 있는 언어만 켠다. 없으면 "준비 중"으로 표시한다.
 
 ## 5. 함께 고치는 파일
@@ -165,7 +165,7 @@
 | M | 지도 위의 배, 병사, 유적 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>` |
 | S | 화면 조작과 배치 | 01~36 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09~S11·S14~S22·S30·S31과 서명 고정(H04), 대표 작품의 S11·S14·S16·S18·S19·H04, 홈의 S11·S14·S18, 대항해시대 3D의 S13, 3D 영상 9편의 S12·S25, 홈·한국사 지도·대표 작품의 S23, 홈·지도·대표 작품의 S24, 홈의 S26, 사이트 전체의 S28·S32, 전편의 S29는 `--spec`에도 들어 있다. 지도 전편과 대표 작품의 S33~S36도 같다. S29의 주소만 볼 때는 `node scripts/test_ask.js` |
 | T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~09 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T09는 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
-| A | 해설, 낭독, 자막 | 01~05 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
+| A | 해설, 낭독, 자막 | 01~06 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
 | V | 연속 프레임(검은 프레임, 휘도 급변) | 02 | `python3 scripts/usan_qa.py --local --only exploration-map`. `--spec`에도 들어 있다 |
 | W | 탈점토 화질 | 03 | `python3 scripts/anti_clay_qa.py --only <파일 이름>` |
 | P | 설치, 사이트맵, 링크, 검색 자료 | 01~04 | `--spec`에 포함. 따로는 `python3 scripts/build_sitemap.py --check`, `python3 scripts/check_assets.py --strict`, `python3 scripts/build_search.py --check` |
@@ -222,6 +222,7 @@
 | A03 | 지도 해설 자막은 녹음이 실제로 말한 문장을 말하는 시각에 띄운다. 어긋남 0.5초 미만(0.5초부터 🟡, 1초부터 🔴). 시각표는 `episodes/<편>/episode.json`의 `audio.cues`에 5개국어로 두고, 녹음을 바꾸면 시각표와 `md5`를 함께 고친다 |
 | A04 | 지도의 자막, 명언, 사건 단계는 `audio.currentTime` 하나(`USN.clock`)만 따른다. 해설에 맞출 것을 `setTimeout`으로 예약하지 않는다. 명언은 그 말이 시작한 뒤 0.2초 안에 뜬다(1.25배속에서 확인). 녹음에 없는 명언은 그 인물이나 장소를 말하는 문장에 맞춘다. 3D 영상도 나레이션이 나오는 동안에는 `assets/usannote-3d/player.js`의 `__U3D_CLOCK`(= `audio.currentTime`)을 시계로 쓴다 |
 | A05 | 대항해시대 3D의 자막과 사건은 녹음이 그 문장을 말하는 시각에 뜬다. 시각은 `discovery-timeline-v2*.json`의 사건마다 `say`(문장의 시작과 끝, 장이 시작한 때부터 잰 초)와 `at`(사건이 시작하는 초)에 둔다. 비율(`w`)로 나누지 않는다. 일본어와 중국어는 한국어 녹음을 쓰므로 한국어와 시각이 같다. 녹음을 바꾸면 `say`, `at`, `voice.md5`를 다섯 파일 모두 함께 고치고, `discovery-3d.html`의 `TLFILE`에 적힌 `?v=`를 올린다 |
+| A06 | 🔴 첫 로드 → `▶` 1탭만으로 소리가 난다: 녹음이 있는 지도와 3D 영상에서 `paused === false`, `muted === false`, `volume > 0`, `currentTime` 증가. `play()`와 음소거 풀기는 누른 그 `click` 안에서 바로 부르고 `await`나 `setTimeout` 뒤로 미루지 않는다. 스피커 그림은 실제로 소리가 날 수 있을 때만 켜짐이다: 누르기 전, 브라우저가 막았을 때, 녹음이 없는 편은 음소거 그림이고, `탭하여 소리 켜기` 안내는 한 번만 띄운다. 소리를 켠 채 장면을 넘겨도 소리 없이 재생되지 않는다. 지도는 `assets/core-v3.js`의 `uxAudioManner`(`USAN_SOUND`), 3D 영상은 `assets/usannote-3d/player.js`, `AudioContext` 깨우기는 `assets/usannote-audio-guard.js` 한 곳에서만 바꾼다. 검사는 자동재생 제한을 켠 브라우저에서 한다 |
 | W03 | 지도·명작관·스페셜의 탈점토 점수(`clay_score`, 높을수록 좋음) 70점 이상. 하한선은 대항해시대 지도의 다크 아틀라스다. 작품을 고치면 `python3 scripts/anti_clay_qa.py --only <파일 이름>`을 돌리고 `scripts/anti_clay_scores.json`을 함께 커밋한다 |
 | S20 | 지도 9편의 명언은 머리글 바로 아래의 얇은 배너 한 줄로 띄운다. 머리글과 하단 바 사이에 보이는 지도에서 세로 가운데 60%는 언제나 비운다(가림 0%). 사용자가 직접 옮기거나 키운 명언은 예외다(S33). 배너는 읽을 시간(5.5~12초)이나 그 말이 끝나면 저절로 사라진다. 버튼은 명언집에 담는 별표(☆/★)와 `OFF` 둘만 둔다. `OFF`를 누르면 모든 지도에서 명언이 뜨지 않고, `⚙` 설정의 `명언` 스위치로만 다시 켠다. 날짜와 설명은 글을 누르면 펼쳐진다. 자리는 `assets/shell/usn-shell.js`의 `seatQuote` 한 곳에서만 바꾼다 |
 | S21 | 지도 9편의 장면 전환은 크로스페이드 한 번(0.42초)으로 한다. 지도 캔버스, 머리글, 범례, 자막 칸을 다시 만들지 않고, 새 장면은 첫 문장이 가리키는 지점에서 바로 시작한다. 전환 방식은 `assets/core-v3.js`의 `USN.fade` 한 곳에서만 바꾼다 |

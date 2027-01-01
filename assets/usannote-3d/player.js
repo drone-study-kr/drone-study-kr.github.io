@@ -29,18 +29,21 @@
 
   if (hasLang && lang === 'en') { try { D.documentElement.lang = 'en'; } catch (e) {} }
 
-  /* ── 클린 오디오 (roman-empire-3d.html 만: window.__U3D_PAGE.audio) ──
-     · 소리는 기본 ON. 브라우저 자동재생 정책에 막히면(NotAllowedError) 안내 알약을 띄우고
-       첫 탭/키 입력에서 즉시 언락·동기 재생 (다른 8편은 P.audio 가 없어 Audio 객체조차 만들지 않음 → 404 없음)
+  /* ── 소리 (규격 A06 · 2027-01-01) ──
+     · 영상은 소리 없이 저절로 시작한다(audioBlocked). 첫 ▶ · 화면 탭 · Space 의 그 click 안에서 바로 play() 한다. 이때의 ▶ 는 멈춤이 아니라 소리 켜기다
+     · 단추 그림은 실제로 소리가 날 수 있을 때만 켜짐이다. 막혀 있으면 음소거 그림 + '탭하여 소리 켜기' 안내를 6초 동안 한 번 띄운다
+     · 로마(window.__U3D_PAGE.audio)는 열자마자 한 번 시도하고, 브라우저가 막으면(NotAllowedError) 같은 상태가 된다
      · 페이지 언어가 English 이고 P.audioEn 이 있으면 영어 파일을 쓴다(없으면 P.audio 그대로)
      · 재생/일시정지·스크럽·1×/2× 배속·클린 토글 리로드(?clean=1&t=..) 모두 엔진 시계 window.__U3D.time 과 동기 */
   var audioSrc = (typeof P.audio === 'string' && P.audio) ? P.audio : null;
   try { if (audioSrc && typeof P.audioEn === 'string' && P.audioEn && (W.U3DLang && W.U3DLang.cur) === 'en') audioSrc = P.audioEn; } catch (e) {}
   var audio = null, sndBtn = D.getElementById('u3dSound'), sndHint = D.getElementById('u3dSoundHint');
   var soundOn = true, audioBlocked = false, audioDead = false, audioFail = false, lastPlayTry = 0, loadTry = 0;
+  /* pend = 파일이 있는지 아직 모른다. 그동안 눌러도 그 click 안에서 먼저 play() 를 부른다(나중에 부르면 휴대폰이 막는다) */
+  var pend = false, hintT = 0, hinted = false, hintOn = false;
   /* ── 나레이션 슬롯 (narration.js 의 window.USAN_NARRATION[페이지 이름] · 영어는 window.USAN_NARRATION_EN) ──
      · 실제 mp3 가 있는 편에만 🔊 버튼이 보인다. 자리표시(0바이트) 파일이면 숨긴 채 두고 내려받지도 않는다
-     · 기본 OFF. 켜기 전에는 파일을 내려받지 않는다. 켜면 엔진 시계에 맞춰 그 자리부터 나온다
+     · 첫 탭 전에는 소리 없이 시작하고 길이와 앞부분(약 10초)만 받아 둔다. 첫 ▶ 에서 엔진 시계에 맞춰 그 자리부터 나온다
      · 페이지 언어가 English 이고 영어 주소가 있으면 영어 파일을 먼저 찾는다. 없거나 못 받으면 한국어 파일로 돌아간다 */
   var NARR = null, narrWait = false, narrLang = 'ko', narrFallback = null;
   if (!audioSrc) {
@@ -54,7 +57,7 @@
     if (typeof slot === 'string') {
       /* 빈 칸이면 정해진 자리(audio/narration/<페이지 이름>-ko.mp3)를 본다. 실제 파일이 있을 때만 버튼이 나온다 */
       if (!slot) { slot = 'audio/narration/' + slug + '-ko.mp3'; narrWait = true; narrLang = 'ko'; narrFallback = null; }
-      NARR = slot; audioSrc = slot; soundOn = false;
+      NARR = slot; audioSrc = slot; audioBlocked = true;
     }
   }
   var NT = {
@@ -65,6 +68,8 @@
     ko: ['영어 나레이션 켜기', '영어 나레이션 끄기', '음성을 불러오지 못했습니다. 자막으로 이어지며, 누르면 다시 시도합니다'], en: ['Turn on English narration', 'Turn off English narration', 'Narration could not be loaded. Captions continue; press to try again'], ja: ['英語ナレーションをオン', '英語ナレーションをオフ', '音声を読み込めませんでした。字幕で続きます。押すと再試行します'],
     'zh-tw': ['開啟英語旁白', '關閉英語旁白', '無法載入語音，將以字幕繼續；點一下可重試'], 'zh-cn': ['开启英语旁白', '关闭英语旁白', '无法加载语音，将以字幕继续；点一下可重试']
   };
+  var TAP = { ko: '탭하여 소리 켜기', en: 'Tap to turn on sound', ja: 'タップして音を出す', 'zh-tw': '點一下開啟聲音', 'zh-cn': '点一下打开声音' };
+  function tapText() { return TAP[(D.documentElement.lang || 'ko').toLowerCase()] || TAP.ko; }
   function narrLabel() { var table = narrLang === 'en' ? NE : NT, t = table[(D.documentElement.lang || 'ko').toLowerCase()] || (narrLang === 'en' ? NE.ko : NT.ko); return audioFail ? t[2] : soundOn ? t[1] : t[0]; }
   if (NARR && !sndBtn) {
     sndBtn = D.createElement('button');
@@ -73,6 +78,9 @@
       '<svg class="u3d-ic u3d-ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.6L12 5.6v12.8L7.6 14.5H4zM15.2 9.6l1.4-1.4 2.3 2.3 2.3-2.3 1.4 1.4-2.3 2.3 2.3 2.3-1.4 1.4-2.3-2.3-2.3 2.3-1.4-1.4 2.3-2.3z"/></svg>';
     rateBtn.parentNode.insertBefore(sndBtn, rateBtn.nextSibling);
     try { new MutationObserver(function () { paintSound(); }).observe(D.documentElement, { attributes: true, attributeFilter: ['lang'] }); } catch (e) {}
+  }
+  if (audioSrc && !sndHint) {
+    sndHint = D.createElement('button'); sndHint.type = 'button'; sndHint.id = 'u3dSoundHint'; ui.appendChild(sndHint);
   }
   /* 나레이션이 영상보다 짧으면 끝난 뒤에는 다시 틀지 않는다 */
   function audioOver(t) { return !!(audio && isFinite(audio.duration) && audio.duration > 0 && t >= audio.duration - 0.05); }
@@ -88,13 +96,17 @@
   }
   function rateNow() { var h = hook(); return (h && +h.rate === 2) ? 2 : 1; }
   function paintSound() {
-    var need = !!(audio && soundOn && audioBlocked && !audioDead);
-    if (ui) { if (need) ui.classList.add('u3d-need-sound'); else ui.classList.remove('u3d-need-sound'); }
+    var need = !!(audio && soundOn && audioBlocked && !audioDead), h = hook();
+    /* 안내는 영상이 소리 없이 돌기 시작한 뒤 한 번, 6초 */
+    if (need && !hinted && !cleanState && h && h.playing) { hinted = hintOn = true; clearTimeout(hintT); hintT = setTimeout(function () { hintOn = false; paintSound(); }, 6000); }
+    if (!need) hintOn = false;
+    if (sndHint && sndHint.textContent !== tapText()) sndHint.textContent = tapText();
+    ui.classList.toggle('u3d-need-sound', hintOn);
     if (!sndBtn) return;
-    sndBtn.setAttribute('aria-pressed', soundOn && !audioFail ? 'true' : 'false');
+    sndBtn.setAttribute('aria-pressed', soundOn && !audioFail && !audioBlocked ? 'true' : 'false');
     sndBtn.setAttribute('data-blocked', need ? '1' : '0');
     var label = !soundOn ? '소리 켜기' : (need ? '소리 켜기 (탭하면 소리가 켜집니다)' : '소리 끄기');
-    if (NARR) { label = narrLabel(); }
+    if (NARR) { label = need ? tapText() : narrLabel(); }
     sndBtn.hidden = audioDead && !audioFail; sndBtn.style.display = audioDead && !audioFail ? 'none' : ''; /* .u3d-btn 의 display 가 hidden 을 이기므로 같이 적는다 */
     sndBtn.setAttribute('aria-label', label);
     sndBtn.title = label;
@@ -110,23 +122,29 @@
         var pr = audio.play();
         if (pr && typeof pr.catch === 'function') pr.catch(function (err) {
           if (err && (err.name === 'AbortError' || err.name === 'NotSupportedError')) return;   /* 못 받은 것은 error 처리기가 맡는다. 막힘(NotAllowedError)과 섞지 않는다 */
-          audioBlocked = true; paintSound();
+          audioBlocked = true; hinted = false; paintSound();
         });
       }
     } catch (e) {}
   }
-  function unlockSound(e) {
-    if (!audio || audioDead || !soundOn) return;
-    if (sndBtn && e && e.target && sndBtn.contains && sndBtn.contains(e.target)) return; /* 소리 버튼 자체 클릭은 버튼 핸들러가 처리 */
-    if (sndHint && e && e.target && sndHint.contains && sndHint.contains(e.target)) return;
-    if (e && e.target && playBtn.contains(e.target)) return; /* 재생 버튼은 아래 click 처리기가 바로 재생한다 */
-    if (!audioBlocked) return;
-    audioBlocked = false; paintSound();
+  /* 누른 click · keydown 안에서 바로 부른다(await · setTimeout 뒤로 미루지 않는다) */
+  function wake() {
     var h = hook();
-    if (!h || !h.playing) return;
-    syncAudioTo(+h.time || 0, true);
-    /* 막혀 있던 소리를 켜는 첫 탭이 화면(캔버스)의 일시정지까지 일으키지 않게 한다 */
-    if (e && e.type === 'click' && e.target && e.target.tagName === 'CANVAS') e.stopImmediatePropagation();
+    if (pend) audioDead = false;
+    audioBlocked = false; paintSound();
+    if (h && h.playing) syncAudioTo(+h.time || 0, true);
+  }
+  function waiting() { return !!(audio && soundOn && audioBlocked && (!audioDead || pend)); }
+  function unlockSound(e) {
+    var h = hook(), t = e && e.target;
+    if (!waiting() || !h || !h.playing) return;
+    if (e.type === 'keydown' ? !(e.code === 'Space' || e.key === ' ') : false) return;
+    /* 단추와 입력칸은 제 할 일만 한다. ▶ · 🔊 · 안내는 아래 저마다의 처리기가 맡는다 */
+    if (t && t.closest && t.closest('button,a,input,select,textarea,label,[role="button"],[role="dialog"],usn-select')) return;
+    wake();
+    /* 막혀 있던 소리를 켜는 첫 탭이 화면(캔버스)이나 Space 의 일시정지까지 일으키지 않게 한다 */
+    if (e.type === 'keydown') { e.preventDefault(); e.stopImmediatePropagation(); }
+    else if (t && t.tagName === 'CANVAS') e.stopImmediatePropagation();
   }
 
   /* ── 시계는 하나 (규격 A04) ──  소리가 나오는 동안에는 audio.currentTime 이 영상의 시각이다.
@@ -134,12 +152,13 @@
      소리가 꺼졌거나 막혔거나 끝났으면 null 을 돌려주고, 영상은 제 시계로 간다
      · 건너뛰기(화살표·숫자 키)로 영상 시각이 바뀌면 소리를 그 자리로 옮긴다
      · 소리를 받는 동안은 1.5초까지 화면도 기다린다. 더 늦으면 영상이 먼저 가고, 받은 뒤 지금 자리부터 붙는다 */
+  /* 받는 중에 다시 자리를 옮기면 받던 것을 버리고 처음부터 받아, 느린 통신에서는 소리가 끝내 붙지 않는다. 받는 동안에는 사람이 건너뛴 때(3초 넘게 벌어짐)만 옮기고, 나머지는 다 받은 뒤 한 번 맞춘다 */
   var clkGiven = -1, clkSeek = -1e9, clkWait = 0;
   W.__U3D_CLOCK = function (t) {
     if (!audio || audioDead || !soundOn || audioBlocked || audio.paused || audio.ended || audioOver(t)) { clkGiven = -1; clkWait = 0; return null; }
-    var now = performance.now(), moved = t !== clkGiven;
-    if (moved && Math.abs(audio.currentTime - t) > 0.25 && (clkGiven >= 0 || now - clkSeek > 1500)) { clkSeek = now; try { audio.currentTime = t; } catch (e) {} }
-    if (audio.seeking || audio.readyState < 3) {
+    var now = performance.now(), moved = t !== clkGiven, busy = audio.seeking || audio.readyState < 3;
+    if (moved && Math.abs(audio.currentTime - t) > (busy ? 3 : 0.25) && (clkGiven >= 0 || now - clkSeek > 1500)) { clkSeek = now; try { audio.currentTime = t; } catch (e) {} }
+    if (busy || audio.seeking) {
       if (!clkWait) clkWait = now;
       if (now - clkWait < 1500) return (clkGiven = t);
       clkGiven = -1; return null;
@@ -201,11 +220,11 @@
     var h = hook();
     if (!h) return;
     /* 소리 없이 저절로 재생 중일 때의 첫 탭은 멈춤이 아니라 소리 켜기 */
-    if (audio && !audioDead && soundOn && audioBlocked && h.playing) { audioBlocked = false; paintSound(); syncAudioTo(+h.time || 0, true); return; }
+    if (waiting() && h.playing) { wake(); return; }
     h.toggle();
     paintPlay(!!h.playing);
-    if (audio && !audioDead) {
-      if (h.playing) { if (soundOn) { audioBlocked = false; paintSound(); syncAudioTo(+h.time || 0, true); } }
+    if (audio && (!audioDead || pend)) {
+      if (h.playing) { if (soundOn) wake(); }
       else { try { audio.pause(); } catch (e) {} }
     }
   });
@@ -329,6 +348,7 @@
       paintTime(t);
     }
     paintPlay(!!h.playing);
+    if (!hinted && waiting() && !audioDead) paintSound();
     /* 소리의 켜짐·멈춤을 영상에 맞춘다 */
     if (audio && !audioDead) {
       var r = (+h.rate === 2) ? 2 : 1;
@@ -373,10 +393,7 @@
     D.addEventListener('keydown', unlockSound, true);
     if (sndHint) sndHint.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
-      if (!audio || audioDead || !soundOn) return;
-      audioBlocked = false; paintSound();
-      var h = hook();
-      if (h && h.playing) syncAudioTo(+h.time || 0, true);
+      if (waiting()) wake();
     });
     if (sndBtn) sndBtn.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -386,14 +403,8 @@
         return;
       }
       if (!audio || audioDead) return;
-      var h = hook(), t = h ? +h.time || 0 : 0;
-      if (!soundOn) {
-        soundOn = true; audioBlocked = false; paintSound();
-        if (h && h.playing) syncAudioTo(t, true);
-      } else if (audioBlocked) {
-        audioBlocked = false; paintSound();
-        if (h && h.playing) syncAudioTo(t, true);
-      } else {
+      if (!soundOn || audioBlocked) { soundOn = true; wake(); }
+      else {
         soundOn = false; paintSound();
         try { audio.pause(); } catch (err) {}
       }
@@ -406,6 +417,7 @@
     });
     /* 받다가 끊기거나 처음부터 못 받으면 두 번까지 다시 받는다. 그래도 안 되면 영상과 자막만 이어 가고, 소리 단추를 '다시 시도'로 바꾼다 */
     audio.addEventListener('error', function () {
+      if (pend) { audioDead = true; paintSound(); return; }   /* 있는지 확인하는 중 */
       if (audio.error && (audio.error.code === 2 || audio.error.code === 4) && loadTry < 2) {
         loadTry++;
         setTimeout(function () { audio.load(); var h = hook(); if (h && h.playing && soundOn && !audioBlocked) syncAudioTo(+h.time || 0, true); }, 1500 * loadTry);
@@ -414,16 +426,16 @@
       audioDead = true; audioBlocked = false; audioFail = !!NARR; paintSound();
     });
     if (narrWait) {
-      audioDead = true;
+      audioDead = pend = true;
       var look = function (left) {
         fetch(NARR, { method: 'HEAD', cache: 'no-cache' }).then(function (r) {
           var n = r.headers.get('content-length');
-          if (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') && (n === null || +n >= 200)) { audioDead = false; paintSound(); }
+          if (r.ok && !/text\/html/.test(r.headers.get('content-type') || '') && (n === null || +n >= 200)) { pend = audioDead = false; if (audio.error) audio.load(); else if (audio.paused && audio.readyState < 1) { audio.preload = 'metadata'; audio.load(); } paintSound(); }   /* 길이와 앞부분만 미리 받아 둔다. 첫 ▶ 에서 바로 들린다 */
           else if (narrFallback) {                   /* 영어 파일이 없으면 한국어 파일로 돌아간다 */
             var fb = narrFallback; narrFallback = null; narrLang = 'ko'; NARR = fb; audioSrc = fb;
             if (audio) { try { audio.src = fb; } catch (e) {} }
             look(left);
-          }
+          } else { pend = false; audioDead = true; try { audio.pause(); } catch (e) {} paintSound(); }
         }).catch(function () {                       /* 파일이 없는 것과 연결이 끊긴 것은 다르다. 끊긴 것이면 다시 본다 */
           if (left > 0) setTimeout(function () { look(left - 1); }, 2500); else W.addEventListener('online', function () { look(1); }, { once: true });
         });

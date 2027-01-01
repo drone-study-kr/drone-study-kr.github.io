@@ -1,4 +1,4 @@
-/* 우산노트 소리 문지기 v1.1 (2026-12-31): 화면 이탈 자동 일시정지 + 현장음 크기 상한
+/* 우산노트 소리 문지기 v1.2 (2027-01-01): 화면 이탈 자동 일시정지 + 현장음 크기 상한 + 첫 손짓에 AudioContext 깨우기
    지도 · museum/ · specials/ 전편이 함께 쓴다. <head> 맨 앞에서 defer 없이 불러야 한다(다른 스크립트보다 먼저 소리를 등록하기 위해).
 
    화면을 벗어날 때(visibilitychange → hidden, pagehide)
@@ -13,6 +13,10 @@
    현장음 크기 상한(v1.1)
      WebAudio 로 만드는 현장음은 모두 이 파일의 출구 하나를 지나 나간다. 음량을 끝까지 올려도 출력이 -18 dBFS(최댓값 0.1259)를 넘지 않는다.
      낭독 MP3 는 <audio> 로 재생하므로 영향을 받지 않는다. 현장음은 언제나 꺼진 채로 시작한다(각 편의 켜기 단추를 눌러야 난다)
+
+   첫 손짓에 깨우기(v1.2 · 규격 A06)
+     화면 어디든 누르는 순간(pointerdown · touchstart · touchend · click · keydown) suspended 인 AudioContext 를 그 자리에서 resume() 한다.
+     각 편이 스스로 쉬게 한 것(suspend() 를 부른 것, 예: 현장음 끄기)은 깨우지 않는다. 낭독 <audio> 는 각 편의 ▶ 처리기가 켠다.
 
    이벤트: document 에 'usannote:hold'(멈춤) · 'usannote:release'(방문자가 다시 재생). 상태: USAN_GUARD.state() */
 (function () {
@@ -101,13 +105,14 @@
 
   /* ───── 3. AudioContext ───── */
   function own(c) {
-    var it = { c: c, want: false, resume: c.resume, suspend: c.suspend };
+    var it = { c: c, want: false, off: false, resume: c.resume, suspend: c.suspend };
     ctxs.push(it);
     c.resume = function () {
+      it.off = false;
       if (hidden || locked) { it.want = true; return Promise.resolve(); }
       return it.resume.apply(c, arguments);
     };
-    c.suspend = function () { it.want = false; return it.suspend.apply(c, arguments); };
+    c.suspend = function () { it.want = false; it.off = true; return it.suspend.apply(c, arguments); };
     /* 전화·다른 앱 때문에 끊겼던 소리를 브라우저가 스스로 되살리는 경우까지 막는다 */
     c.addEventListener('statechange', function () {
       if (c.state === 'closed') ctxs.splice(ctxs.indexOf(it), 1);
@@ -123,6 +128,13 @@
     if (!AC || !W.Proxy || !W.Reflect) return;
     W[k] = new Proxy(AC, { construct: function (t, a, n) { return own(Reflect.construct(t, a, n)); } });
   });
+
+  /* 누르는 그 이벤트 안에서 바로 깨운다. 휴대폰은 pointerdown·touchstart 를 사용자 조작으로 치지 않기도 하므로 touchend·click 에서도 다시 본다 */
+  function unlock(e) {
+    if (!e.isTrusted || hidden || locked) return;
+    ctxs.forEach(function (it) { if (!it.off && it.c.state !== 'running' && it.c.state !== 'closed') { try { quiet(it.resume.call(it.c)); } catch (x) {} } });
+  }
+  ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach(function (k) { W.addEventListener(k, unlock, { capture: true, passive: true }); });
 
   /* ───── 3-1. 현장음 출구: 스피커로 가는 모든 연결을 이 자리로 돌린다 ───── */
   var CEIL = 0.1258;   /* -18.0 dBFS */
@@ -224,7 +236,7 @@
   W.addEventListener('pageshow', show, true);
 
   W.USAN_GUARD = {
-    version: '1.1', ceiling: CEIL, outlet: function () { return ctxs.map(function (it) { return it.out; }).filter(Boolean); }, hold: hold, show: show,
+    version: '1.2', ceiling: CEIL, outlet: function () { return ctxs.map(function (it) { return it.out; }).filter(Boolean); }, hold: hold, show: show,
     state: function () {
       return {
         hidden: hidden, locked: locked, playing: playing(), waitingFrames: wait.length,
