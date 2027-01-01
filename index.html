@@ -34,7 +34,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="/manifest.json">
-<script async src="assets/usannote-logo-live.js?v=2.8.2"></script>
+<script async src="assets/usannote-logo-live.js?v=2.9.1"></script>
 <link rel="preload" href="assets/theme-map.json?v=9" as="fetch" crossorigin>
 <script async src="assets/usannote-loader.js?v=3.0.5" data-home></script>
 <script>
@@ -4234,7 +4234,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=15">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=19">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.3">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [단어장 | ⚙ 설정 / 멍 때리기 배경화면 | 언어]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
@@ -4242,6 +4242,8 @@ html[data-theme] body header.top #hdrCapsule{ --cs:56px; display:flex!important;
 html[data-theme] body header.top #hdrCapsule :is(.hdr-cap-top,.hdr-cap-bot){ display:flex; align-items:stretch; flex:1 1 0!important; height:auto!important; min-height:0!important; }
 html[data-theme] body header.top #hdrCapsule .hdr-cap-div{ flex:0 0 1px; width:1px; height:auto; align-self:stretch; background:rgba(220,232,248,.26); }
 html[data-theme] body header.top #hdrCapsule :is(.lang-wrap,.theme-gear){ position:static; display:flex; align-items:stretch; flex:1 1 0; min-width:0; margin:0; }
+/* ⚙ 자리는 전편 공통 위 12px · 오른쪽 12px. 넓은 화면(900px 이상)은 본문 단의 오른쪽 끝에 맞춘 기존 자리 */
+@media (max-width:899px){ html[data-theme] body header.top #hdrCapsule{ position:absolute!important; top:12px; right:max(12px,env(safe-area-inset-right,0px)); margin:0!important; } html[data-theme] body header.top > .wrap{ position:static!important; } html[data-theme] body header.top > #hdrDropCv{ z-index:-1!important; } html[data-theme] body header.top .brandrow{ padding-right:99px; } }
 html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn){ position:relative; display:inline-flex; align-items:center; justify-content:center; flex:1 1 0; min-width:0; min-height:0; height:auto; margin:0; padding:0; border:0; background:transparent; color:#EAF0F8; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:background .15s,color .15s; }
 html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn) > svg{ display:block; flex:0 0 auto; width:16px!important; height:16px!important; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; opacity:1; }
 /* ⚙ 를 입히는 스크립트(usn-shell.js 의 USN_GEAR.dress)가 오기 전에 2×2 가 잠깐 보였다 접히지 않게 비워 둔다. 스크립트가 끝내 오지 않으면 4초 뒤 2×2 를 그대로 보여 준다 */
@@ -11013,10 +11015,10 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
-<script src="assets/usannote-wordbook.js?v=18" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=3.4.1.2" defer></script>
+<script src="assets/usannote-wordbook.js?v=20" data-work="home" defer></script>
+<script src="assets/shell/usn-shell.js?v=3.9.2" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
-<link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.0"><script src="assets/my-timeline/my-timeline.js?v=2.0" defer></script>
-<script src="assets/ambient/ambient-studio.js?v=3.4.2" defer></script>
+<link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.0"><script src="assets/my-timeline/my-timeline.js?v=2.1" defer></script>
+<script src="assets/ambient/ambient-studio.js?v=3.6.1" defer></script>
 </body>
 </html>

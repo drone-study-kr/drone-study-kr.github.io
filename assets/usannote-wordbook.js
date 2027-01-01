@@ -110,6 +110,7 @@ var IC={
  rotate:'<rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 7a6 6 0 0 1 10-2.5M17.5 1.500v3.4h-3.4"/>',
  audio:'<path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path class="uwb-off" d="M16 9.5l5 5M21 9.5l-5 5"/><path class="uwb-yes" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
  cc:'<rect x="2.5" y="5" width="19" height="14" rx="2.6"/><path d="M10.3 10.4a2.3 2.3 0 1 0 0 3.2M17.3 10.4a2.3 2.3 0 1 0 0 3.2"/>',
+ lock:'<rect x="5" y="10.500" width="14" height="10" rx="2.200"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2.200"/>',
  fullscreen:'<path class="uwb-off" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><path class="uwb-yes" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'
 };
 function svg(n){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+IC[n]+'</svg>'}
@@ -342,7 +343,7 @@ function hudTools(){var H=W.UsannoteHUD;return H&&H.tools?H.tools():null}
 var tSig='';
 function paintTools(){
  var X=hudTools();if(!X||A.home)return;
- var L=X.list.filter(function(x){return four||x.k!=='rotate'}),r=X.list.filter(function(x){return x.k==='rotate'})[0],order=four?['fullscreen','rotate','audio','cc']:['audio','cc','fullscreen'],k;
+ var L=X.list.filter(function(x){return four?x.k!=='cc'||!W.USHELL:x.k!=='rotate'&&x.k!=='lock'}),r=X.list.filter(function(x){return x.k==='rotate'})[0],order=four?['fullscreen','rotate','audio','lock','cc']:['audio','cc','fullscreen'],k;
  L.sort(function(a,b){return order.indexOf(a.k)-order.indexOf(b.k)});
  bRot.hidden=!r;if(r)bRot.lastChild.textContent=r.label;
  k=L.map(function(x){return x.k}).join();
@@ -390,7 +391,7 @@ function follow(c){
  if(e&&!hold)cB.scrollTop=e===a[0]?0:Math.max(0,e.offsetTop-6)}
 /* 조작 막대가 숨어 있는 동안 장면이 바뀌면 설명만 잠깐 나왔다가 다시 옅어진다 */
 function peek(){var U=W.UsannoteHUD;if(U&&U.afterLoad&&R.classList.contains('usl'))U.afterLoad(peek);var ms=W.UsannoteHUD&&W.UsannoteHUD.fadeMs?W.UsannoteHUD.fadeMs():5000;clearTimeout(peekT);if(!isFinite(ms))return;chip.classList.add('uwb-peek');peekT=setTimeout(function(){chip.classList.remove('uwb-peek')},ms)}
-function limits(){var w=chip.offsetWidth,h=chip.offsetHeight,F=floorY(),top=box.getBoundingClientRect().bottom+6;if(box.offsetParent===null&&!box.offsetHeight)top=8;return{x0:8,x1:Math.max(8,innerWidth-w-8),y0:Math.min(top,F-h-8),y1:Math.max(8,F-h-8)}}
+function limits(){var w=chip.offsetWidth,h=chip.offsetHeight,F=floorY(),top=(box.usnGear?box.usnGear.btn:box).getBoundingClientRect().bottom+6;if(box.offsetParent===null&&!box.offsetHeight)top=8;return{x0:8,x1:Math.max(8,innerWidth-w-8),y0:Math.min(top,F-h-8),y1:Math.max(8,F-h-8)}}
 function place(){
  if(measure.w&&R.hasAttribute('data-usn'))measure();
  var f=A.foot,y=typeof f==='function'?f():($(f)||D.body).getBoundingClientRect().top,F=floorY(),s=spotOf(),portrait=kind()==='s',maxH;
@@ -515,6 +516,8 @@ function jumpBtn(o,name){
 function hop(o){
  if(MAP){var i=+o.scene-1,s=W.ROME;if(!s||!(i>=0))return false;if(s.cur()===i)return true;var b=D.querySelectorAll('#steps .step')[i];if(b)b.click();return s.cur()===i}
  if(!A.go)return false;var id=o.item||DB[SLUG]&&DB[SLUG].items[o.scene-1]&&DB[SLUG].items[o.scene-1].id;if(!id||!item(SLUG,id))return false;try{A.go(id)}catch(e){return false}sig='';setTimeout(function(){tick(true)},60);return true}
+/* 통합 검색(assets/search/usn-search.js)도 같은 길로 옮긴다: USAN_HOP({scene:번호, item:항목 이름}) → 옮겼으면 true */
+W.USAN_HOP=function(o){try{return hop(o)}catch(e){return false}};
 /* 주소의 장면으로 열기. 엔진이 준비되면 옮기고, 그 항목이 실제로 나온 것을 두 번 확인할 때까지 다시 맞춘다. 방문자가 먼저 만지면 멈춘다 */
 function arrive(){
  if(!Q||!A.go)return;var f=DB[SLUG],id=Q.get('item')||Q.get('at'),n=Q.get('scene'),y=Q.get('year'),up=false,ok=0,n0=0,stop=false;
