@@ -1,7 +1,9 @@
-/* 우산노트 바다 엔진(Ocean Engine) v1.0 · 대항해시대 지도 연결부 (2027-01-01)
+/* 우산노트 바다 엔진(Ocean Engine) v1.1 · 대항해시대 지도 연결부 (2027-01-01)
    · '울트라 · 풀 연출'에서만 나온다. 표준·절약은 원래 바다 연출(fx-modules) 그대로이고, 이때는 엔진을 내려받지도 않는다
    · 순차 공개(USAN_DGATE)의 진행률을 그대로 따라간다. 자막·본문·핀·소리·일정은 건드리지 않고, 구간이 짧으면 그동안 시계만 늦춘다(원래 연출과 같은 방식)
    · 2장면 디아스의 희망봉 길 = 폭풍 / 3장면 콜럼버스 = 자막이 '겨울 폭풍을 뚫고'를 말하는 동안(81~90%)만 폭풍. 그 앞은 산타 마리아호 좌초 자막이라 폭풍을 겹치면 틀린 이야기가 된다 / 5장면 다 가마의 대서양 = 노을, 잔잔한 파도, 흰 항적
+   · v1.1 연출(뱃머리 물보라 · 긴 윤슬 · 등불 반사 · 항적)은 엔진에 fx:true 를 넘겨 켠다. 이 연결부가 울트라에서만 엔진을 부르므로 표준·절약에서는 내려받지도 않는다
+     세 구간이 모두 먼바다라 갈매기는 켜지 않는다. 항구·해안 장면을 더할 때 PLAN 에 mood:'harbor' 또는 gulls:6~15 를 적는다. sky 는 'dawn'|'noon'|'sunset'|'night'
    · WebGPU → WebGL2 → 원래 연출. 첫 장면을 그리고 픽셀을 읽어 본 뒤에만 지도 위로 서서히 올라오므로 검은 화면이 끼지 않는다. 도중에 그래픽이 끊기면 바로 내려가 지도가 보인다
    · 탐험 모드, 음성 해설 중, 60초 미리보기, 촬영 화면(?clean=1), '동작 줄이기'에서는 끼어들지 않는다
    · 이 파일을 부르는 주소의 ?v= 값이 엔진·셰이더·배 자료에도 그대로 붙는다. assets/ocean/ 의 어느 파일을 고쳐도 exploration-map.html 의 ?v= 하나만 올린다
@@ -53,7 +55,7 @@ function prepare(i, k) {
   var me = S.tok, q = PLAN[i][k]; S.busy = true; S.k = k;
   lib().then(function () {
     if (me !== S.tok) return; lay = doc.createElement('div'); lay.className = 'dfx-lay oc-lay'; lay.setAttribute('aria-hidden', 'true'); cvb = doc.createElement('div'); note = doc.createElement('span'); lay.appendChild(cvb); lay.appendChild(note); words(); box.appendChild(lay);
-    job = USN_OCEAN.open({ mood: q.mood, ships: q.ships, seed: q.seed, force: S.gl ? 'webgl' : OPT, w: lay.clientWidth, h: lay.clientHeight, dpr: Math.min(w.devicePixelRatio || 1, 1.5), fresh: function () { cvb.textContent = ''; var c = doc.createElement('canvas'); cvb.appendChild(c); return c; } });
+    job = USN_OCEAN.open({ mood: q.mood, sky: q.sky, gulls: q.gulls || 0, fx: true, ships: q.ships, seed: q.seed, force: S.gl ? 'webgl' : OPT, w: lay.clientWidth, h: lay.clientHeight, dpr: Math.min(w.devicePixelRatio || 1, 1.5), fresh: function () { cvb.textContent = ''; var c = doc.createElement('canvas'); cvb.appendChild(c); return c; } });
     return job.then(function (x) {
       if (me !== S.tok) { x.dispose(); return; } job = null; st = x; S.busy = false; S.u = -1;
       /* 그래픽이 끊기면 그 순간 덮개를 내려 지도를 보이고, 다음부터는 WebGL2 로 연다 */
@@ -93,6 +95,6 @@ function loop(t) { requestAnimationFrame(loop); if (doc.hidden || !w.USAN_DGATE)
 function clock() { var D = dfx(); if (!D || !D.slow || D.slow.ocean) return; var was = D.slow; D.slow = function (i, p, dur) { var q = st && S.i === i && !S.bye && (PLAN[i] || [])[S.k]; return q && p >= q.a && p < q.b ? clamp((q.b - q.a) / 100 * dur / q.sec, .05, 1) : was(i, p, dur); }; D.slow.ocean = 1; }
 var css = doc.createElement('style'); css.textContent = '.oc-lay{background:none!important}.oc-lay>div{position:absolute;inset:0}.oc-lay canvas{display:block;width:100%;height:100%}.oc-lay::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,12,20,.34),rgba(6,12,20,0) 26%,rgba(6,12,20,0) 58%,rgba(6,12,20,.66))}.oc-lay>span{position:absolute;z-index:1;right:12px;top:78px;font-size:11px;letter-spacing:.02em;color:rgba(246,238,220,.92);text-shadow:0 0 2px rgba(6,12,20,.95),0 1px 5px rgba(6,12,20,.9)}@media (max-width:600px){.oc-lay>span{top:160px}}@media print{.oc-lay{display:none}}'; doc.head.appendChild(css);
 new MutationObserver(words).observe(root, { attributes: true, attributeFilter: ['lang'] });
-w.USAN_OCEAN = { version: '1.0', plan: PLAN, state: function () { return { scene: S.i, win: S.k, on: S.on, busy: S.busy, o: S.o, ultra: ultra(), fail: S.fail, bad: Object.keys(S.bad), stage: st ? st.state() : null }; } };
+w.USAN_OCEAN = { version: '1.1', plan: PLAN, state: function () { return { scene: S.i, win: S.k, on: S.on, busy: S.busy, o: S.o, ultra: ultra(), fail: S.fail, bad: Object.keys(S.bad), stage: st ? st.state() : null }; } };
 var n = 0; (function wait() { if (w.USAN_DGATE && dfx()) { clock(); requestAnimationFrame(loop); return; } if (n++ < 900) setTimeout(wait, 50); })();
 })();
