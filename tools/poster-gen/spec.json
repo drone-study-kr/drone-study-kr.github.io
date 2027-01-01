@@ -1,0 +1,22 @@
+{
+  "_": "v5.3 브랜드 문법 상수. 길이는 모두 '짧은 변 = 720' 기준 단위(u)다. 1280×720 에서 1u = 1px, 1080×1920 에서 1.5px, A3 300dpi 에서 4.872px. 카테고리 색은 여기 없고 assets/theme-map.json 에서 읽는다.",
+  "version": "5.3",
+  "seed": 20270101,
+  "title": { "ivory": ["#FBF6EA", "#EADFC8"], "gold": ["#FFE5A3", "#D49A2A"], "gap": 26, "tracking": 0.01 },
+  "rain": { "count": 26, "tail": [34, 62], "digit": [13, 20], "alpha": [0.34, 0.78] },
+  "watermark": { "base": 23, "scale": 0.85 },
+  "badge": { "text": "7:33", "clear": 90, "_sim": "2027-01-02 데스크톱 웹 검색 화면 실측(썸네일 폭 261px): 높이 20, 모서리 여백 8, 폭은 47:23 이 39 → 7:33 은 약 33 (CSS px)", "sim": { "w": 33, "h": 20, "margin": 8 }, "widths": [168, 246, 320, 360, 400, 480, 640] },
+  "formats": {
+    "thumb": { "name": "유튜브 롱폼 썸네일", "w": 1280, "h": 720, "axis": [1, 0], "badge": true,
+      "text": { "x": 60, "w": 516, "cy": 346, "title": [64, 190], "sub": [26, 62] }, "object": [604, 22, 656, 676], "wm": { "right": 35, "bottom": 90 } },
+    "cover": { "name": "쇼츠 0.2초 히어로 커버", "w": 1080, "h": 1920, "axis": [0, 1], "clip": { "fps": 30, "frames": 6 },
+      "_safe": "쇼츠 앱의 위쪽 막대, 오른쪽 단추 줄, 아래쪽 제목 칸을 비킨 자리 [왼쪽, 위, 오른쪽, 아래]. 확정 쇼츠의 제목 블록 자리를 바탕으로 잡은 값이며 공식 수치가 아니다", "safe": [56, 150, 594, 1010],
+      "text": { "x": 64, "w": 528, "cy": 286, "title": [64, 190], "sub": [26, 62] }, "object": [40, 400, 664, 590], "wm": { "right": 128, "bottom": 272 } },
+    "a3": { "name": "A3 전시용 포스터(가로)", "w": 4961, "h": 3508, "axis": [1, 0], "dpi": 300,
+      "text": { "x": 60, "w": 420, "cy": 346, "title": [52, 170], "sub": [22, 54] }, "object": [492, 40, 490, 640], "wm": { "right": 60, "bottom": 60 } }
+  },
+  "fonts": {
+    "title": "SourceSerif4-Bold-latin.woff2", "watermark": "Pretendard-Bold-latin.woff2", "rain": "JetBrainsMono-ExtraBold-01.woff2",
+    "sub": { "en": "SourceSerif4-Bold-latin.woff2", "ko": "NotoSerifKR-Bold.woff2", "ja": "NotoSerifJP-Bold.woff2", "zh-TW": "NotoSerifTC-Bold.woff2", "zh-CN": "NotoSerifSC-Bold.woff2" }
+  }
+}

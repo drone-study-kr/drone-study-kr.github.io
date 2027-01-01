@@ -1,0 +1,13 @@
+{
+  "_": "impact = 왼쪽 영문 1줄(모든 언어 공통), sub = 그 아래 언어별 작품 이름, work = assets/theme-map.json 의 작품 이름(색이 여기서 정해진다), object = 투명 배경 그림 1개",
+  "langs": ["ko", "en", "ja", "zh-TW", "zh-CN"],
+  "formats": ["thumb", "cover", "a3"],
+  "episodes": [
+    { "id": "stardust", "work": "stardust-3d", "impact": "STARDUST", "object": "objects/fingerprint-galaxy.webp",
+      "sub": { "ko": "별의 먼지", "en": "From the Big Bang to Your Fingertip", "ja": "星の塵", "zh-TW": "星塵", "zh-CN": "星尘" } },
+    { "id": "rome", "work": "roman-empire-map", "impact": "ROME", "object": "objects/colosseum.webp",
+      "sub": { "ko": "로마 제국", "en": "Roman Empire", "ja": "ローマ帝国", "zh-TW": "羅馬帝國", "zh-CN": "罗马帝国" } },
+    { "id": "discovery", "work": "exploration-map", "impact": "SET SAIL", "object": "objects/galleon.webp",
+      "sub": { "ko": "대항해시대", "en": "Age of Exploration", "ja": "大航海時代", "zh-TW": "大航海時代", "zh-CN": "大航海时代" } }
+  ]
+}
