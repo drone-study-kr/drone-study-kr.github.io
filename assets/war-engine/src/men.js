@@ -44,7 +44,7 @@ export function plan(o) {
 }
 /* 총 자세: 개머리판 자리와 총구 방향(몸통 좌표). 쥐는 자리는 개머리판에서 잰 거리 */
 const gun = (p, d, roll = 0) => { const f = V(...d).normalize(), u = V(0, 1, 0).addScaledVector(f, -f.y).normalize(), R = new Quaternion().setFromRotationMatrix(new Matrix4().makeBasis(f, u, f.clone().cross(u))); return { p: V(...p), q: R.multiply(new Quaternion().setFromAxisAngle(V(1, 0, 0), roll)) }; };
-const GUN = { port: gun([.17, 1.06, .20], [.20, .88, -.46], .2), high: gun([.20, 1.30, .30], [.30, .52, -.80], .1), low: gun([.10, 1.10, .22], [.90, -.10, -.42], .1), aim: gun([.105, 1.375, .155], [1, 0, -.02]) };
+const GUN = { port: gun([.17, 1.06, .20], [.20, .88, -.46], .2), high: gun([.17, 1.17, .30], [.26, .40, -.88], .1), low: gun([.10, 1.10, .22], [.90, -.10, -.42], .1), aim: gun([.105, 1.375, .155], [1, 0, -.02]) };
 /* 멈춘 자세: 골반 높이와 앞뒤, 숙임, 비틀기. 발은 plan 의 end 가 정한다 */
 export const POSE = {
   kneel: { pel: [-.06, .50, .02], lean: .16, yaw: -.50, tl: .24, ty: -.42, head: .20, feet: { L: [.33, -.13], R: [-.40, .13, -.25] }, toe: [0, 1.05], gun: 'aim', grip: [.34, .56], spl: [.02, .30] },
