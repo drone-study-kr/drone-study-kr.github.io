@@ -63,9 +63,33 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
   .u3d-langmenu{min-width:142px}
   .u3d-langitem{min-height:42px;font-size:13px}
 }
+/* 2027-01-01 · 세계사(navy) 테마 #56779B + 초소형 모핑 ⚙(공용 USN_GEAR). 언어 · 자막 · 연출 품질 · 전체화면을 ⚙ 한 칸에 모은다 */
+#u3d-ui{--u3d-navy:rgba(19,35,54,.86);--u3d-line:rgba(86,119,155,.62)}
+#u3d-ui .u3d-langwrap,#u3d-ui .u3d-mode{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+#u3d-ui .u3d-top{padding-right:calc(58px + env(safe-area-inset-right,0px))}
+#u3d-ui .usn-gear{--gear-bg:rgba(19,35,54,.90);--gear-line:rgba(120,152,188,.62);z-index:6}
+#u3d-ui .usn-cube>button[aria-pressed="true"],#u3d-ui .usn-cube>button[aria-expanded="true"]{color:var(--u3d-gold)}
+#u3d-ui .oe-sheet{position:absolute;z-index:7;top:calc(var(--gear-b,70px) + 8px);right:calc(12px + env(safe-area-inset-right,0px));box-sizing:border-box;min-width:178px;max-width:calc(100vw - 24px);padding:6px;border:1px solid rgba(120,152,188,.62);border-radius:14px;background:rgba(19,35,54,.96);box-shadow:0 14px 34px rgba(0,0,0,.52);pointer-events:auto}
+#u3d-ui .oe-sheet button{position:relative;display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:42px;margin:0;padding:6px 14px 6px 12px;border:0;border-radius:9px;background:none;color:#E9E2D0;font:600 14px/1.3 inherit;font-family:inherit;text-align:left;white-space:nowrap;cursor:pointer}
+#u3d-ui .oe-sheet button::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:transparent}
+#u3d-ui .oe-sheet button[aria-checked="true"]{color:var(--u3d-gold)}#u3d-ui .oe-sheet button[aria-checked="true"]::before{background:var(--u3d-gold)}
+#u3d-ui .oe-sheet button:hover{background:rgba(86,119,155,.28)}
+/* 그래픽 버전 단추: ⚙ 옆(왼쪽 위 '← 우산노트'와 마주 보는 자리). 한 번 누르면 표준 ↔ 울트라 · 풀 연출. 자리는 아래 스크립트의 place() 가 연도 · 제목과 겹치지 않게 정한다 */
+#oeGfx{position:absolute;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));right:calc(50px + env(safe-area-inset-right,0px));display:flex;align-items:center;box-sizing:border-box;height:30px;padding:2px;margin:0;border:1px solid rgba(120,152,188,.62);border-radius:9px;background:rgba(19,35,54,.90);color:#C3CCD8;font-family:inherit;font-size:12px;font-weight:700;line-height:1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+#oeGfx::before{content:"";position:absolute;inset:-8px -4px}
+#oeGfx span{position:relative;display:grid;place-items:center;height:100%;padding:0 9px;border-radius:6px;transition:background .2s,color .2s}#oeGfx i,#oeGfx em{font-style:normal}
+#oeGfx[aria-checked="false"] span:first-child{background:#56779B;color:#fff}#oeGfx[aria-checked="true"] span:last-child{background:#f4c95d;color:#221805}
+#oeGfx:focus-visible{outline:2px solid #fff;outline-offset:2px}#oeGfx[hidden]{display:none}#oeGfx.sm em{display:none}#oeGfx.sm span{padding:0 8px}
+#u3d-ui.gear-open #oeGfx{opacity:0;pointer-events:none}
+#oeTip{position:absolute;z-index:5;left:50%;top:calc(92px + env(safe-area-inset-top,0px));transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;border:1px solid rgba(120,152,188,.62);border-radius:12px;background:rgba(19,35,54,.94);color:#F6EAD0;font-size:13.5px;font-weight:600;line-height:1.5;text-align:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;pointer-events:none}
+#oeTip.on{opacity:1;visibility:visible;transition:opacity .3s}
+@media(prefers-reduced-motion:reduce){#oeGfx,#oeGfx span,#oeTip{transition:none}}
+#u3dWm{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(62px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;color:#F6EAD0;font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.75))}
+#u3dWm svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}#u3dWm svg path:first-child{fill:#56779B;fill-opacity:.6;stroke:none}
+#u3dWm[hidden]{display:none}
 </style>
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a1420">
+<meta name="theme-color" content="#132336">
 <meta name="description" content="1415년 세우타에서 1600년 세계 교역망까지 — 대항해시대를 3D 지구본 위에서 따라가는 10막 인터랙티브 지도.">
 <link rel="canonical" href="https://usannote.com/discovery-3d.html">
 <!-- USN-SCHEMA:START --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://usannote.com/#organization","name":"우산노트","alternateName":"Usan Note","url":"https://usannote.com/","logo":{"@type":"ImageObject","url":"https://usannote.com/icons/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@usannote","https://www.instagram.com/usannote/","https://www.threads.net/@usannote","https://x.com/usannote"]},{"@type":"WebSite","@id":"https://usannote.com/#website","url":"https://usannote.com/","name":"우산노트","alternateName":"Usan Note","inLanguage":["ko","en","ja","zh-Hant","zh-Hans"],"publisher":{"@id":"https://usannote.com/#organization"}},{"@type":"WebPage","@id":"https://usannote.com/discovery-3d.html#webpage","url":"https://usannote.com/discovery-3d.html","name":"대항해시대 3D — 우산노트","description":"1415년 세우타에서 1600년 세계 교역망까지 — 대항해시대를 3D 지구본 위에서 따라가는 10막 인터랙티브 지도.","inLanguage":"ko","isPartOf":{"@id":"https://usannote.com/#website"},"publisher":{"@id":"https://usannote.com/#organization"},"datePublished":"2026-12-29T08:12:32+09:00","dateModified":"2026-12-31T02:28:27+09:00","primaryImageOfPage":{"@type":"ImageObject","url":"https://usannote.com/assets/og/discovery-3d.jpg","width":1200,"height":630},"breadcrumb":{"@id":"https://usannote.com/discovery-3d.html#breadcrumb"},"mainEntity":{"@id":"https://usannote.com/discovery-3d.html#learning"}},{"@type":"LearningResource","@id":"https://usannote.com/discovery-3d.html#learning","url":"https://usannote.com/discovery-3d.html","name":"대항해시대 3D","description":"1415년 세우타에서 1600년 세계 교역망까지 — 대항해시대를 3D 지구본 위에서 따라가는 10막 인터랙티브 지도.","image":"https://usannote.com/assets/og/discovery-3d.jpg","learningResourceType":"3D 인터랙티브 지도","inLanguage":["ko","en","ja","zh-Hant","zh-Hans"],"isAccessibleForFree":true,"provider":{"@id":"https://usannote.com/#organization"},"mainEntityOfPage":{"@id":"https://usannote.com/discovery-3d.html#webpage"},"teaches":["작은 왕국의 첫 항해","희망봉으로 가는 길","서쪽으로 간 콜럼버스","인도로 가는 바닷길","인도양의 포성","마젤란 함대, 세계를 돌다","아스테카와 잉카","은이 바다를 건너다","무적함대, 1588","하나로 이어진 세계"]},{"@type":"BreadcrumbList","@id":"https://usannote.com/discovery-3d.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"우산노트","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"대항해시대 3D","item":"https://usannote.com/discovery-3d.html"}]}]}</script><!-- USN-SCHEMA:END -->
@@ -94,6 +118,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <div id="msg"></div>
 <script src="usannote-fonts.js"></script>
 <script src="discovery-geo.js"></script>
+<script src="assets/ocean-engine/ocean-film.js?v=1.0"></script>
 <script>
 (function(){
 'use strict';
@@ -111,6 +136,7 @@ var CLEAN=window.__CLEAN===true||/^(1|true)$/.test(new URLSearchParams(location.
 /* 2026-12-29 · 5개국어: ?lang=ko|en|ja|zh-cn|zh-tw → discovery-timeline-v2[.<lang>].json (ko 는 기존 원본 파일) */
 var LANG5=(function(){var l=String(new URLSearchParams(location.search).get('lang')||'ko').toLowerCase();return /^(en|ja|zh-cn|zh-tw)$/.test(l)?l:'ko';})();
 var TLFILE=function(l){return 'discovery-timeline-v2'+(l&&l!=='ko'?'.'+l:'')+'.json';};window.__LANG5=LANG5;
+var USN_UMB=window.__UMB=['M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85z','M32 19.15v-2.8M32 38v11a4.5 4.5 0 0 1-9 0'];
 var clamp=function(x,a,b){return x<a?a:x>b?b:x;};
 var ss=function(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*x*(x*(x*6-15)+10);};
 var win=function(t,a,b,c,d){return ss(a,b,t)*(1-ss(c,d,t));};
@@ -926,7 +952,9 @@ var ST={cap:{size:72,weight:600,color:IV,blur:24,max:1720},capLat:{size:44,sans:
   camp:{size:54,sans:1,weight:600,color:'#fff6e0',blur:16},campB:{size:54,sans:1,weight:600,color:'#ffa594',blur:16},snapY:{size:150,weight:600,color:'#fff1cc',sp:3,blur:34},snapT:{size:92,weight:600,color:'#fff8e8',blur:26,max:1640},
   kick:{size:32,sans:1,weight:600,color:GO,sp:4},title:{size:78,weight:600,color:IV,blur:22,max:1200},amb:{size:33,sans:1,weight:500,color:'#ded9cc',blur:9},ambL:{size:20,sans:1,weight:500,color:'#c9c8c4',sp:2.5,blur:7},range:{size:48,sans:1,weight:500,color:PALE,sp:1.5},
   big:{size:74,weight:600,color:'#fff4d8',blur:30,max:1640},bigSub:{size:32,sans:1,weight:500,color:'#e2d4b2',sp:1,blur:14},end:{size:124,weight:600,color:'#f8e6bd',blur:34,max:1600},endSub:{size:29,sans:1,weight:500,color:'#dccfae',sp:2,blur:14}};
-var BRAND=text(L10((TL.meta||{}).brand)||'USANNOTE',{size:20,sans:1,weight:600,color:PALE,sp:6});
+/* 서명: 슬림 라인 우산(안쪽은 세계사 테마색 60%) + usannote.com. 보통 화면은 페이지의 #u3dWm 이, 클린·녹화 화면(?clean=1 · ?wm=1)은 그림 안의 이것이 맡는다 */
+var WMIN=CLEAN||/[?&]wm=1(&|$)/.test(location.search),BRAND=(function(){var F='600 25px '+SANS,s='usannote.com',p=14;cx.font=F;var w=cx.measureText(s).width;tc2.width=Math.ceil(w)+44+p*2;tc2.height=36+p*2;cx.shadowColor='rgba(4,8,16,.8)';cx.shadowBlur=7;cx.save();cx.translate(p,p-1);cx.scale(36/41,36/41);cx.translate(-11.5,-14.5);cx.globalAlpha=.6;cx.fillStyle='#56779B';cx.fill(new Path2D(USN_UMB[0]));cx.globalAlpha=1;cx.strokeStyle='#F6EAD0';cx.lineWidth=1.9;cx.lineCap=cx.lineJoin='round';cx.stroke(new Path2D(USN_UMB[0]+USN_UMB[1]));cx.restore();cx.shadowColor='rgba(4,8,16,.8)';cx.shadowBlur=7;cx.font=F;cx.textBaseline='alphabetic';cx.fillStyle='#F6EAD0';cx.fillText(s,p+43,p+26);cx.shadowColor='transparent';
+  var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc2);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(q){gl.texParameteri(gl.TEXTURE_2D,q[0],q[1]);});return{t:t,w:tc2.width,h:tc2.height,pad:p,tw:w+44,base:p+26};})();
 var DIG=[];for(var q=0;q<10;q++)DIG.push(text(String(q),{size:92,weight:600,color:'#fff1cc',blur:20}));
 var DW=Math.max.apply(0,DIG.map(function(d){return d.tw;}))+1;
 
@@ -1012,12 +1040,16 @@ function stU(p,s){var c0=s.c0,c1=s.c1;set(p+'0',[c0[0],c0[1],c0[2],s.alpha==null
 var HK=TL.hook||{dur:0},EN=TL.end||{dur:0},E0=DUR-(EN.dur||0);
 function alphaOf(x,t){if(x.runs){for(var i=0;i<x.runs.length;i++){var r=x.runs[i];if(t>r[0]&&t<r[1]){var fd=Math.min(.35,(r[1]-r[0])*.3);return win(t,r[0],r[0]+fd,r[1]-fd,r[1]);}}return 0;}if(x.kind==='snap')return 1;if(x.kind==='big')return win(t,x.a,x.a+.12,x.b-.2,x.b);return win(t,x.a,x.a+Math.min(.35,(x.b-x.a)*.3),x.b-Math.min(.35,(x.b-x.a)*.3),x.b);}
 
+/* 2027-01-01 · Ocean Engine v1.0: 울트라에서만 디아스의 희망봉(2막 5번째 사건)과 다 가마의 칼리컷(4막 3번째 사건) 위에 3D 바다를 얹는다. 대본·자막·시각표는 읽기만 한다 */
+var OCEAN=window.USN_OCEANFILM?window.USN_OCEANFILM(gl,[{q:[2,5],kind:'storm',in:2.9,out:.35,fadeIn:.7,fadeOut:.4},{q:[4,3],kind:'dusk',in:2.4,out:.35,fadeIn:.8,fadeOut:.5}].map(function(o){var q=SC[o.q[0]-1].beats[o.q[1]-1];return{kind:o.kind,a:q.t0+o.in,b:q.t1-o.out,fadeIn:o.fadeIn,fadeOut:o.fadeOut};}),PH,function(){return playing;},function(){render(clockT);}):null;window.__OCEAN=OCEAN;
 function render(t){
+  var OK=OCEAN?OCEAN.tick(t):0;
   var f=fz(t),v=view(t),grey=greyAt(t),keep=keepAt(t),end=EN.dur?ss(E0+.1,E0+.9,t):0,gold=goldAt(t);NOW=f;GY=[grey,satAt(t),0,0];
   var G=RP;
   gl.disable(gl.BLEND);gl.disable(gl.STENCIL_TEST);gl.viewport(0,0,PW,PH);
 
   var A=SETS.filter(function(s){return t>=s.a&&t<s.b;});
+  if(OK<.999){/* 바다가 화면을 다 덮은 동안에는 지구본을 그리지 않는다 */
   /* A · globe */
   gl.bindFramebuffer(gl.FRAMEBUFFER,sceneMS);gl.stencilMask(255);gl.clearStencil(0);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
   use('sky');camU(v);tex('uCoast',coastTex,0);set('uLit',1);set('uG',G);set('uGa',1);set('uSeaK',SEAK);quad();
@@ -1048,8 +1080,10 @@ function render(t){
   [[b1,PW/4,PH/4,[1,1.6]],[b2,PW/8,PH/8,[1.2,2.2,3.4]]].forEach(function(e){gl.viewport(0,0,e[1],e[2]);use('blur');
     e[3].forEach(function(r){gl.bindFramebuffer(gl.FRAMEBUFFER,e[0][1].f);tex('uX',e[0][0].t,0);set('uD',[r/e[1],0]);quad();
       gl.bindFramebuffer(gl.FRAMEBUFFER,e[0][0].f);tex('uX',e[0][1].t,0);set('uD',[0,r/e[2]]);quad();});});
+  }
   gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,PW,PH);
   var on=ITEMS.filter(function(x){return t>x.a&&t<x.b;}),cap=0;on.forEach(function(x){if(x.kind==='cap'||x.kind==='big'||x.kind==='snap')cap=Math.max(cap,alphaOf(x,t));});
+  if(OK<.999){
   use('post');tex('uX',scene.t,0);tex('uB1',b1[0].t,1);tex('uB2',b2[0].t,2);set('uEnd',end);set('uCap',cap);set('uGrey',0);quad();
 
   if(t>=HK.dur&&end<1)HUBS.forEach(function(h){if(f<h.t)return;var q=project(v,h.P),k=ss(h.t,h.t+.6,f)*q[2]*(1-end);if(k<.01||q[0]<-30||q[0]>W+30)return;gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);sprite(q[0],q[1],26,[1,.62,.22],.34*k,3);sprite(q[0],q[1],9,[1,.90,.62],.95*k,3);});
@@ -1066,19 +1100,21 @@ function render(t){
     s.spots.forEach(function(r){if(f<r.a||f>r.b)return;var q=project(v,r.P),k=1-ss(r.b-.8,r.b,f),z=1+.10*Math.sin(f*3);sprite(q[0],q[1],r.r*3.4*z,[1,.55,.18],.60*k,3);sprite(q[0],q[1],r.r*1.3*z,[1,.80,.42],.95*k,3);sprite(q[0],q[1],15,[1,.97,.86],k,3);});
     if(s.gw){gl.blendFunc(gl.ONE,gl.ONE);draw3(v,'glow',s.gw,4);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}if(s.un)draw3(v,'unit',s.un,4);if(s.fl)draw3(v,'puff',s.fl,4);if(s.sh)draw3(v,'shot',s.sh,32);});
 
+  }
+  if(OK>0){OCEAN.draw(t,cap);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}
   /* D · reading layer: always the last thing drawn, so nothing can walk over it */
   on.forEach(function(x){var a=alphaOf(x,t),s,T;
     if(x.kind==='pin'&&x.P){s=project(v,x.P);var A2=a*s[2],lx=s[0]+x.dx,ly=s[1]+x.dy,sg=x.dx<0?-1:1;
-      leader(s[0],s[1],lx-sg*2,ly-20,A2);sprite(s[0],s[1],13,[1,.88,.58],A2,1);put(tx(x.text,ST.pin),lx+sg*6,ly,x.dx<0?1:0,A2);if(x.sub)put(tx(x.sub,ST.pinSub),lx+sg*6,ly+56,x.dx<0?1:0,A2*.95);}
-    else if(x.kind==='reg'){s=project(v,ll(x.at[0],x.at[1]));put(tx(x.text,x.sz==='s'?ST.regS:ST.reg),s[0],s[1],.5,a*s[2]*.9);}
-    else if(x.kind==='hub'){s=project(v,x.P);put(tx(x.text,ST.hub),s[0]+(x.side==='l'?-20:x.side==='t'||x.side==='b'?0:20),s[1]+(x.side==='t'?-20:x.side==='b'?46:12),x.side==='l'?1:x.side==='t'||x.side==='b'?.5:0,a*s[2]);}
-    else if(x.kind==='camp'){s=project(v,x.P);put(tx(x.text,x.side==='a'?ST.camp:ST.campB),s[0],s[1],.5,a*s[2]);}
+      if(OK>0){/* 지도의 핀 이름표는 같은 글 · 같은 시각 그대로 왼쪽 위 제목 자리에 놓는다 */put(tx(x.text,ST.pin),96,196,0,a*OK);if(x.sub)put(tx(x.sub,ST.pinSub),96,252,0,a*OK*.95);A2*=1-OK;}leader(s[0],s[1],lx-sg*2,ly-20,A2);sprite(s[0],s[1],13,[1,.88,.58],A2,1);put(tx(x.text,ST.pin),lx+sg*6,ly,x.dx<0?1:0,A2);if(x.sub)put(tx(x.sub,ST.pinSub),lx+sg*6,ly+56,x.dx<0?1:0,A2*.95);}
+    else if(x.kind==='reg'){s=project(v,ll(x.at[0],x.at[1]));put(tx(x.text,x.sz==='s'?ST.regS:ST.reg),s[0],s[1],.5,a*s[2]*.9*(1-OK));}
+    else if(x.kind==='hub'){s=project(v,x.P);put(tx(x.text,ST.hub),s[0]+(x.side==='l'?-20:x.side==='t'||x.side==='b'?0:20),s[1]+(x.side==='t'?-20:x.side==='b'?46:12),x.side==='l'?1:x.side==='t'||x.side==='b'?.5:0,a*s[2]*(1-OK));}
+    else if(x.kind==='camp'){s=project(v,x.P);put(tx(x.text,x.side==='a'?ST.camp:ST.campB),s[0],s[1],.5,a*s[2]*(1-OK));}
     else if(x.kind==='snap'){put(tx(x.text,ST.snapY),W/2,H-248,.5,a);if(x.sub)put(tx(x.sub,ST.snapT),W/2,H-120,.5,a);}
     else if(x.kind==='cap'){var ln=lines(x.text,ST.cap),y0=x.lat?148:100;ln.forEach(function(q,i){put(tx(q,ST.cap),W/2,H-y0-(ln.length-1-i)*90,.5,a);});if(x.lat)put(tx(x.lat,ST.capLat),W/2,H-82,.5,a);}
     else if(x.kind==='title'){put(tx(x.kick,ST.kick),96,106,0,a);put(tx(x.text,ST.title),94,196,0,a);if(x.sub)put(tx(x.sub,ST.range),96,264,0,a);}
     else if(x.kind==='big'){put(tx(x.text,ST.big),W/2,H-(x.sub?168:130),.5,a);if(x.sub)put(tx(x.sub,ST.bigSub),W/2,H-108,.5,a);}
     else if(x.kind==='end'){if(x.text)put(tx(x.text,ST.end),W/2,H/2+18,.5,a);if(x.sub)put(tx(x.sub,ST.endSub),W/2,H/2+92,.5,a);}});
-  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;put(BRAND,W-96,H-48,1,hud*.6);
+  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(WMIN)put(BRAND,W-34,H-26,1,hud*.92);
   var yr=yearAt(t);if(hud>.004&&yr!=null){var sY=String(yr),X=W-96;if(yr<1){sY=String(Math.max(1,-yr));put(tx('BC',ST.kick),X,132,1,hud);X-=66;}for(var i=sY.length-1;i>=0;i--){put(DIG[+sY[i]],X-DW/2,132,.5,hud);X-=DW;}if(yr>0&&yr<1000)put(tx('AD',ST.kick),X-14,132,1,hud);}
   if(EN.dur){var blk=ss(DUR-.9,DUR-.05,t);if(blk>0)sprite(W/2,H/2,W,[0,0,0],blk>.9999?1:blk,2);}
   gl.disable(gl.BLEND);
@@ -1183,6 +1219,9 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
     </div>
     <span class="u3d-gap" aria-hidden="true"></span>
   </header>
+  <button type="button" id="oeGfx" role="switch" aria-checked="false" hidden></button>
+  <div id="oeTip" role="status"></div>
+  <div id="u3dWm" aria-hidden="true"></div>
   <footer class="u3d-bottom" aria-label="재생 컨트롤">
     <button type="button" class="u3d-btn u3d-play" id="u3dPlay" aria-label="재생" title="재생/일시정지 (Space)" disabled>
       <svg class="u3d-ic u3d-ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>
@@ -1196,6 +1235,55 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/narration.js?v=1.2"></script>
 <script src="assets/usannote-3d/player.js?v=1.3"></script>
+<script src="assets/shell/usn-shell.js?v=3.0"></script>
+<script>
+/* 초소형 모핑 ⚙ 와 서명. 언어 · 자막 단추는 원래 것을 대신 눌러 준다(동작과 주소는 그대로) */
+(function(){
+  var D=document,ui=D.getElementById('u3d-ui'),wm=D.getElementById('u3dWm'),qs=new URLSearchParams(location.search),P=window.__UMB||['',''];
+  wm.innerHTML='<svg viewBox="11.5 14.5 41 41"><path d="'+P[0]+'"/><path d="'+P[0]+P[1]+'"/></svg><b>usannote.com</b>';
+  var clean=/^(1|true|yes)$/i.test(qs.get('clean')||'');wm.hidden=clean||qs.get('wm')==='1';
+  if(!window.USN_GEAR)return;
+  var L=['ko','en','ja','zh-cn','zh-tw'],li=Math.max(0,L.indexOf(String(qs.get('lang')||'ko').toLowerCase()));
+  var X={menu:['메뉴 열기','Open the menu','メニューを開く','打开菜单','開啟選單'],lang:['언어','Language','言語','语言','語言'],cap:['자막 끄기','Hide captions','字幕を消す','关闭字幕','關閉字幕'],cap1:['자막 켜기','Show captions','字幕を表示','显示字幕','顯示字幕'],gfx:['그래픽','Graphics','画質','画质','畫質'],std:['표준','Standard','標準','标准','標準'],ultra:['울트라 · 풀 연출','Ultra · Full effects','ウルトラ · フル演出','极致 · 完整演出','極致 · 完整演出'],full:['전체화면','Full screen','全画面','全屏','全螢幕'],u1:['울트라','Ultra','ウルトラ','极致','極致'],u2:[' · 풀 연출',' · Full effects',' · フル演出',' · 完整演出',' · 完整演出'],tip:['3D 바다 장면이 켜졌습니다: ','3D sea scenes are on: ','3Dの海の場面をオンにしました：','已开启3D海洋场景：','已開啟3D海洋場景：'],no:['이 기기에서는 3D 바다 장면을 열 수 없어 지도 연출로 보여 줍니다.','This device cannot open the 3D sea scenes, so the map version plays.','この端末では3Dの海の場面を開けないため、地図の演出で表示します。','此设备无法打开3D海洋场景，将以地图演出显示。','此裝置無法開啟3D海洋場景，將以地圖演出顯示。']};
+  function T(k){return X[k][li];}
+  function ic(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';}
+  var I={lang:'<circle cx="12" cy="12" r="8.2"/><path d="M3.800 12h16.400M12 3.800c2.600 2.400 3.600 5 3.600 8.200s-1 5.800-3.600 8.200c-2.600-2.400-3.600-5-3.600-8.200s1-5.800 3.600-8.200z"/>',cap:'<rect x="3.500" y="5" width="17" height="14" rx="2.200"/><path d="M7 14.800h5M15 14.800h2M7 11.300h2M12 11.300h5"/>',gfx:'<path d="M3 9.200c2.200-2.600 4.300-2.600 6 0s3.800 2.600 6 0 4.300-2.600 6 0M3 15.200c2.200-2.600 4.300-2.600 6 0s3.800 2.600 6 0 4.300-2.600 6 0"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'};
+  var cube=D.createElement('div');cube.className='usn-cube';
+  function btn(k,t){var b=D.createElement('button');b.type='button';b.innerHTML=ic(I[k]);b.title=t;b.setAttribute('aria-label',t);cube.appendChild(b);return b;}
+  var bL=btn('lang',T('lang')),bC=btn('cap',T(clean?'cap1':'cap')),bG=btn('gfx',T('gfx')),bF=D.fullscreenEnabled?btn('full',T('full')):null;
+  bC.setAttribute('aria-pressed',String(!clean));
+  function sheet(l){var s=D.createElement('div');s.className='usn-sheet oe-sheet';s.hidden=true;s.setAttribute('role','radiogroup');s.setAttribute('aria-label',l);ui.appendChild(s);return s;}
+  function opt(s,t,on,f,lang){var b=D.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',String(!!on));b.textContent=t;if(lang)b.lang=lang;b.addEventListener('click',f);s.appendChild(b);return b;}
+  var sL=sheet(T('lang')),sG=sheet(T('gfx')),pair=[[bL,sL],[bG,sG]];
+  function close(){pair.forEach(function(p){p[1].hidden=true;p[0].setAttribute('aria-expanded','false');});}
+  pair.forEach(function(p){p[0].setAttribute('aria-expanded','false');p[0].addEventListener('click',function(){var o=p[1].hidden;close();if(o){p[1].hidden=false;p[0].setAttribute('aria-expanded','true');}});});
+  [].forEach.call(D.querySelectorAll('#u3dLangMenu button[data-lang]'),function(o){var v=o.getAttribute('data-lang');opt(sL,o.textContent.trim(),v===L[li],function(){close();if(v!==L[li])o.click();},o.lang);});
+  function ultra(){var O=window.__OCEAN;if(O)return O.ultra;var q=qs.get('gfx');try{q=q||localStorage.getItem('usannote_gfx_v1');}catch(e){}return q==='ultra';}
+  /* 한 번 누르면 켜지고, 다시 누르면 꺼진다 */
+  var gx=D.getElementById('oeGfx'),tip=D.getElementById('oeTip'),tipT=0;
+  gx.innerHTML='<span>'+T('std')+'</span><span><i>'+T('u1')+'<em>'+T('u2')+'</em></i></span>';gx.setAttribute('aria-label',T('gfx')+': '+T('ultra'));gx.title=T('std')+' / '+T('ultra');gx.hidden=clean;
+  gx.addEventListener('click',function(){pick(!ultra());});
+  function say(s){tip.textContent=s;tip.classList.add('on');clearTimeout(tipT);tipT=setTimeout(function(){tip.classList.remove('on');},4200);}
+  function mmss(t){t=Math.ceil(t);return Math.floor(t/60)+':'+('0'+t%60).slice(-2);}
+  function where(){var O=window.__OCEAN,I=window.__INFO;if(!O||!I)return '';return O.list.map(function(w){var n='';I.scenes.forEach(function(s){s.beats.forEach(function(b){if(w.a>=b.start&&w.a<b.end)n=b.label;});});return mmss(w.a+.8)+' '+n;}).join(' · ');}
+  /* 오른쪽 위 연도(1920×1080 그림의 1555~1824, 62~135)와 제목을 피한다 */
+  function place(){if(gx.hidden)return;var W=innerWidth,H=innerHeight,s=Math.min(W/1920,H/1080),x0=(W-1920*s)/2,y0=(H-1080*s)/2,t=D.querySelector('.u3d-title'),st=gx.style;st.top=st.right='';gx.classList.remove('sm');
+    var r=gx.getBoundingClientRect(),yl=x0+1555*s,yr=x0+1830*s,yt=y0+58*s;if(r.bottom>yt&&r.top<y0+140*s&&r.right>yl&&r.left<yr){st.right=Math.ceil(W-yl+10)+'px';r=gx.getBoundingClientRect();}
+    var tr=0;if(t){var g=D.createRange();g.selectNodeContents(t);tr=g.getBoundingClientRect().right;}
+    if(r.left<tr+12){gx.classList.add('sm');r=gx.getBoundingClientRect();}
+    if(r.left<tr+12||W<=640){st.right='calc(12px + env(safe-area-inset-right,0px))';st.top='calc(52px + env(safe-area-inset-top,0px))';if(W<=640)gx.classList.remove('sm');}}
+  place();addEventListener('resize',place);setTimeout(place,450);setTimeout(place,1500);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(place);
+  var g0=opt(sG,T('std'),0,function(){pick(false);}),g1=opt(sG,T('ultra'),0,function(){pick(true);});
+  function paint(){var u=ultra();g0.setAttribute('aria-checked',String(!u));g1.setAttribute('aria-checked',String(u));bG.setAttribute('aria-pressed',String(u));gx.setAttribute('aria-checked',String(u));}
+  function pick(on){if(window.__OCEAN)window.__OCEAN.set(on,true);else try{localStorage.setItem('usannote_gfx_v1',on?'ultra':'std');}catch(e){}paint();setTimeout(close,260);if(on){say(T('tip')+where());var n=0;(function w(){var O=window.__OCEAN;if(!O||!O.ultra||n++>100)return;if(O.state==='dead')say(T('no'));else if(O.state!=='on')setTimeout(w,400);})();}else tip.classList.remove('on');}
+  paint();
+  bC.addEventListener('click',function(){var b=D.getElementById(clean?'u3dSubsBtn':'u3dCleanBtn');if(b)b.click();});
+  if(bF)bF.addEventListener('click',function(){if(D.fullscreenElement)D.exitFullscreen();else D.documentElement.requestFullscreen().catch(function(){});});
+  var g=window.USN_GEAR({host:ui,panel:cube,label:T('menu'),outside:true,sheets:[sL,sG],hold:function(){return !sL.hidden||!sG.hidden;},onstate:function(n){ui.classList.toggle('gear-open',n==='open');if(n!=='open')close();}});g.show();
+  ui.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!sL.hidden||!sG.hidden)close();else if(g.state()==='open')g.fold();});
+  D.addEventListener('pointerdown',function(e){if(sL.hidden&&sG.hidden||!e.target.closest||e.target.closest('.usn-gear,.oe-sheet'))return;close();},true);
+})();
+</script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script>
 /* 2026-12-29 · 대항해시대 3D 전용 5개국어 스위처 (KO·EN·JA·简·繁) — 🌐 지구본 아이콘 1개 + 플로팅 드롭다운
