@@ -75,7 +75,7 @@
   /* 우산 도형과 비(usannote-logo-live.js)가 없으면 불러온다 */
   function ready() {
     if (W.UsanLogoLive) return Promise.resolve();
-    return wait || (wait = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = new URL('usannote-logo-live.js?v=2.9.1', HERE || W.location.origin + '/assets/').href; s.onload = ok; s.onerror = function () { wait = null; no(new Error('logo')); }; document.head.appendChild(s); }));
+    return wait || (wait = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = new URL('usannote-logo-live.js?v=3.1', HERE || W.location.origin + '/assets/').href; s.onload = ok; s.onerror = function () { wait = null; no(new Error('logo')); }; document.head.appendChild(s); }));
   }
   /* 캔버스에 배율이 걸려 있으면 실제 화소 크기로 그려 우산과 비가 흐려지지 않는다 */
   function stamp(g, c, right, bottom, fs, font) {

@@ -361,7 +361,7 @@ var P=get(K.desc,{});if(!P||typeof P!=='object'||Array.isArray(P))P={};
 if(['open','fold','pocket'].indexOf(P.m)<0)P.m='open';if(P.side!=='l')P.side='r';if(!P.at||typeof P.at!=='object')P.at={};
 function kind(){return innerWidth>=1000&&innerHeight>520?'d':innerWidth>innerHeight?'l':'s'}
 function spotOf(){var a=P.at[kind()];return Array.isArray(a)&&a[0]>=0&&a[0]<=1&&a[1]>=0&&a[1]<=1?a:null}
-function floorY(){return R.classList.contains('mhud-cc')?D.body.getBoundingClientRect().bottom:innerHeight}
+function floorY(){return R.classList.contains('mhud-cc')||R.classList.contains('usn-foot')&&!R.classList.contains('ux-land')?D.body.getBoundingClientRect().bottom:innerHeight}
 function setMode(m,side){P.m=m;if(side)P.side=side;put(K.desc,P);mode();place();if(m==='pocket')tabB.focus({preventScroll:true})}
 function mode(){
  var x=!!cur,k=P.m==='pocket';chip.hidden=!x||k;tabB.hidden=!x||!k;
@@ -660,7 +660,7 @@ function take(x,b){
  if(making)return;making=true;outB.forEach(function(c){c.disabled=true});b.setAttribute('aria-busy','true');if(x[0]==='pdf')say(t('busy'));
  ready().then(function(){return x[0]==='pdf'?seal():0}).then(loadOut).then(function(ok){if(!ok){say(t('fail'));throw 0}return W.USAN_WB_EXPORT(x[0],pack())}).then(function(f){save('usannote-wordbook-'+(five?'5-languages':LC[tab])+(x[0]==='anki'?'-anki':'')+'.'+x[2],f)}).catch(function(e){if(e)say(t('fail'))}).then(function(){making=false;b.removeAttribute('aria-busy');draw()})}
 /* 오른쪽 아래 서명 코드(PDF · 인쇄에서 처음 한 번만 받는다). 못 받으면 서명 없이 이어 간다 */
-function seal(){return new Promise(function(ok){function go(){W.UsanWatermark?W.UsanWatermark.ready().then(ok,ok):ok()}if(W.UsanWatermark)return go();var s=D.createElement('script');s.src=ROOT+'assets/usannote-watermark.js?v=1.1';s.onload=go;s.onerror=ok;D.head.appendChild(s);setTimeout(ok,4000)})}
+function seal(){return new Promise(function(ok){function go(){W.UsanWatermark?W.UsanWatermark.ready().then(ok,ok):ok()}if(W.UsanWatermark)return go();var s=D.createElement('script');s.src=ROOT+'assets/usannote-watermark.js?v=1.2';s.onload=go;s.onerror=ok;D.head.appendChild(s);setTimeout(ok,4000)})}
 var pr=null;function unprint(){R.classList.remove('uwb-printing');if(pr){pr.remove();pr=null}}
 addEventListener('afterprint',unprint);
 bP.addEventListener('click',function(){ready().then(seal).then(function(){unprint();var X=pack(),L=tab;pr=el('div');pr.id='uwbPrint';pr.lang=LT[L];pr.appendChild(el('h1',null,X.head));var c=el('div','uwb-cols'),gs=groups();

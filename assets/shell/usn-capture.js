@@ -113,27 +113,35 @@ function node(g, e, al) {
   c.forEach(function (x) { node(g, x, a); });
   if (vis) pseudo(g, e, '::after', r, z, a); if (cut) g.restore();
 }
+/* 서명 자리에 걸치는 자막과 범례를 얼마나 올릴지. 글의 길이가 아니라 칸으로 재므로 자막이 바뀌어도 높이가 흔들리지 않는다 */
+var up = new Map();
+function lifts(left, floor) {
+  var m = new Map(), y = floor; ['#gvCap', '#speechBar.on', '#legend'].forEach(function (k) { var e = d.querySelector(k); if (!e || !e.offsetWidth || getComputedStyle(e).visibility === 'hidden') return; var r = O.box(e), side = k === '#legend' && y < floor ? M.l : left;
+    if (r.r <= side || r.b <= y || r.t < M.t + (M.b - M.t) * .3) return; m.set(e, r.b - y); y = r.t - (r.b - y) - 4; }); return m;
+}
+function put(g, e) { var n = up.get(e); if (!n) return node(g, e, 1); g.save(); g.translate(0, -n); node(g, e, 1); g.restore(); }
 /* 한 장. out = {W,H} 화소, t = 녹화가 시작된 뒤의 초 */
 function paint(g, out, mark, t) {
   M = O.box(O.map); var W = M.r - M.l, H = M.b - M.t; if (W < 8 || H < 8) return false; K = Math.min(out.W / W, out.H / H);
   var x0 = (out.W - W * K) / 2, y0 = (out.H - H * K) / 2; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingQuality = 'high'; g.fillStyle = '#0B1526'; g.fillRect(0, 0, out.W, out.H);
   g.save(); g.setTransform(K, 0, 0, K, x0 - M.l * K, y0 - M.t * K); g.beginPath(); g.rect(M.l, M.t, W, H); g.clip();
-  ['::before'].concat([].slice.call(O.map.children), '::after').map(function (e, i) { var s = typeof e === 'string' ? getComputedStyle(O.map, e) : getComputedStyle(e); return [s.position === 'static' ? 0 : parseInt(s.zIndex, 10) || 0, i, e]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (q) { if (typeof q[2] === 'string') pseudo(g, O.map, q[2], M, 1, 1); else node(g, q[2], 1); });
-  [].forEach.call(d.querySelectorAll('#legend,#speechBar.on,.usn-scene-note'), function (e) { if (!O.map.contains(e)) node(g, e, 1); });
-  /* 서명과 경계 자료 출처: 화면의 자리 그대로, 지도 상자 밖으로 나가면 안쪽으로 당긴다 */
-  var q = O.box(O.wm), fs = num(getComputedStyle(O.wm).fontSize) || 12, on = q.r - q.l > 20 && q.r <= M.r + 1 && q.b <= M.b + 1 && q.t >= M.t + H * .3, R = on ? q.r : M.r - 12, B = on ? q.b : M.b - 10, s = O.src && O.src.textContent;
-  if (s) { var c = getComputedStyle(O.src), p = O.box(O.src), px = num(c.fontSize) || 10, yb = on && p.r - p.l > 20 ? p.b : B; if (!on) B -= px * 1.2 + 5; g.globalAlpha = .7; g.font = '500 ' + px + 'px ' + c.fontFamily; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.fillStyle = '#D9D3C4'; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 2 * K; g.shadowOffsetY = K; g.fillText(s, R, yb - px * .28); g.shadowColor = 'transparent'; }
+  /* 서명은 화면과 같이 오른쪽 아래(12px · 10px)에 고정하고, 경계 자료 출처는 그 위 줄이다. 그 자리에 걸치는 자막과 범례가 위로 비킨다 */
+  var fs = num(getComputedStyle(O.wm).fontSize) || 12, R = M.r - 12, B = M.b - 10, s = O.src && O.src.textContent, c = s && getComputedStyle(O.src), px = s ? num(c.fontSize) || 10 : 0, top = B - Math.ceil(fs * 2.05) - (s ? px * 1.2 + 4 : 0);
+  up = lifts(R - Math.max(mark.wide(g, fs), s ? O.src.offsetWidth : 0) - 6, top - 4);
+  ['::before'].concat([].slice.call(O.map.children), '::after').map(function (e, i) { var s = typeof e === 'string' ? getComputedStyle(O.map, e) : getComputedStyle(e); return [s.position === 'static' ? 0 : parseInt(s.zIndex, 10) || 0, i, e]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).forEach(function (q) { if (typeof q[2] === 'string') pseudo(g, O.map, q[2], M, 1, 1); else put(g, q[2]); });
+  [].forEach.call(d.querySelectorAll('#legend,#speechBar.on,.usn-scene-note'), function (e) { if (!O.map.contains(e)) put(g, e); });
+  if (s) { g.globalAlpha = .7; g.font = '500 ' + px + 'px ' + c.fontFamily; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.fillStyle = '#D9D3C4'; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 2 * K; g.shadowOffsetY = K; g.fillText(s, R, top + px * .92); g.shadowColor = 'transparent'; }
   last.mark = mark(g, t, R, B, fs); last.color = mark.color; last.k = K; g.restore(); return true;
 }
 
 /* ═ 저장 ═ */
 var last = {}, job = null, busy = false;
 function stamp() { var t = new Date(), p = function (n) { return ('0' + n).slice(-2); }; return t.getFullYear() + p(t.getMonth() + 1) + p(t.getDate()) + '-' + p(t.getHours()) + p(t.getMinutes()) + p(t.getSeconds()); }
-function ready(o) { O = o; return Promise.all([need('../usannote-logo-live.js?v=2.9.1', function () { return !!w.UsanLogoLive; }).then(function () { return need('../usannote-watermark.js?v=1.1', function () { return !!w.UsanWatermark; }); }), need('../ambient/mp4-save.js?v=1.0', function () { return !!w.USN_MP4; }), d.fonts && d.fonts.load ? d.fonts.load('700 24px ' + getComputedStyle(o.wm).fontFamily, 'usannote.com').catch(function () { }) : 0]).then(function () { if (!color()) throw new Error('color'); }); }
+function ready(o) { O = o; return Promise.all([need('../usannote-logo-live.js?v=3.1', function () { return !!w.UsanLogoLive; }).then(function () { return need('../usannote-watermark.js?v=1.2', function () { return !!w.UsanWatermark; }); }), need('../ambient/mp4-save.js?v=1.0', function () { return !!w.USN_MP4; }), d.fonts && d.fonts.load ? d.fonts.load('700 24px ' + getComputedStyle(o.wm).fontFamily, 'usannote.com').catch(function () { }) : 0]).then(function () { if (!color()) throw new Error('color'); }); }
 function signer(still) {      /* 사진은 PNG 공용 도장(stamp, 펴진 우산의 정지 그림), 영상은 움직이는 서명 */
   var c = color(), face = getComputedStyle(O.wm).fontFamily, draw = w.UsanWatermark(c, { font: face });
   var m = function (g, t, right, bottom, fs) { if (still) w.UsanWatermark.stamp(g, c, right, bottom, fs, face); else draw(g, t, right, bottom, fs); var y = bottom - fs * 2.302; return { l: right - draw.width(g, fs), t: y, r: right, b: y + fs * 2.654 }; };
-  m.color = c; return m;
+  m.color = c; m.wide = draw.width; return m;
 }
 function photo(o) {
   if (busy || job) return Promise.resolve(null); busy = true;

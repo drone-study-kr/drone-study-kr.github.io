@@ -375,7 +375,7 @@ function render(o) {
 function signReady() {   /* 서명 코드는 그림을 만들 때 처음 한 번만 받는다. 못 받으면 서명 없이 만든다 */
   return new Promise(function (ok) {
     function go() { window.UsanWatermark ? UsanWatermark.ready().then(ok, ok) : ok(); } if (window.UsanWatermark) return go();
-    var s = d.createElement('script'); s.src = '/assets/usannote-watermark.js?v=1.1'; s.onload = go; s.onerror = ok; d.head.appendChild(s); setTimeout(ok, 4000);
+    var s = d.createElement('script'); s.src = '/assets/usannote-watermark.js?v=1.2'; s.onload = go; s.onerror = ok; d.head.appendChild(s); setTimeout(ok, 4000);
   });
 }
 function fontsReady() {

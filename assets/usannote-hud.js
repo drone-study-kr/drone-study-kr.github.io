@@ -1,4 +1,4 @@
-/* 우산노트 공용 HUD v2.0 (2027-01-01: 등반의 역사 3D 등록)
+/* 우산노트 공용 HUD v2.2 (2027-01-01: 등반의 역사 3D 등록)
    지도 9편 · museum/ 12편 · specials/ 4편이 함께 쓰는 단일 스크립트. 설정은 assets/hud-config.json 한 곳에서만 바꾼다.
 
    fadeOutMs             조작이 없을 때 조작 막대를 숨기기까지의 시간(ms). 0 = 숨기지 않음
@@ -216,7 +216,7 @@
   }
   /* 공용 셸의 캡슐 · 거리 칩 · 서명. 자동 숨김 때 visibility 로 사라지지만 곧 돌아오므로 늘 자리를 비워 둔다 */
   function shell(only) {
-    return [].map.call(doc.querySelectorAll(only || '#usnRoot .usn-cap,#usnRoot .usn-wm'), function (e) { var r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 ? [r.left, r.top, r.right, r.bottom] : null; }).filter(Boolean);
+    return [].map.call(doc.querySelectorAll(only || '#usnRoot .usn-cap,#usnRoot .usn-src,#usnRoot .usn-wm'), function (e) { var r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 ? [r.left, r.top, r.right, r.bottom] : null; }).filter(Boolean);
   }
   /* 조작 요소가 모두 숨은 동안에는 셸이 서명을 아래로 내린다. 그때의 자리에 맞춰 상자를 옮기지 않는다 */
   function asleep() { return ['usn-hide', 'usn-quiet', 'ux-idle', 'ux-idle3', 'ux-idle-hold', 'unh-idle'].some(function (c) { return root.classList.contains(c); }); }
@@ -816,7 +816,7 @@
     '#o{padding:9px 14px;font-size:14.5px;line-height:1.4;background:rgba(8,20,44,.92)}' +
     '#p{padding:6px 10px;font-size:12.5px;line-height:1.35;white-space:nowrap;background:rgba(8,20,44,.94)}' +
     '#o.on,#p.on{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}' +
-    '#s{position:fixed;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;text-align:center;border-top:1px solid rgba(244,201,93,.55);background:rgba(8,20,44,.82);color:#fbf4e2;pointer-events:none;padding:0 max(14px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px,env(safe-area-inset-left))}' +
+    '#s{position:fixed;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;text-align:center;border-top:1px solid rgba(244,201,93,.55);background:rgba(8,20,44,.82);color:#fbf4e2;pointer-events:none;padding:0 max(14px,env(safe-area-inset-right)) var(--ws,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}' +
     '#s.on{display:flex}' +
     '#s span{display:block;max-width:46em;font-weight:500;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;transition:opacity .16s ease}' +
     '#r:lang(ja) #s span,#r:lang(zh) #s span{word-break:normal;line-break:strict}' +
@@ -838,7 +838,7 @@
   var css = D.createElement('style');
   css.textContent =
     'html.mhud-im,html.mhud-im>body{position:fixed!important;left:0;top:0;width:100vw!important;height:100vh!important;height:100dvh!important;margin:0!important;overflow:hidden!important;overscroll-behavior:none}' +
-    'html.mhud-cc{overflow:hidden!important}' +
+    'html.mhud-im.usn-foot:not(.mhud-cc)>body{height:calc(100vh - var(--usn-ws,42px))!important;height:calc(100dvh - var(--usn-ws,42px))!important;overflow:visible!important}html.mhud-cc{overflow:hidden!important}' +
     'html.mhud-cc>body{height:calc(100vh - var(--mhud-strip))!important;height:calc(100dvh - var(--mhud-strip))!important;overflow:visible!important;transform:translateZ(0)}' +
     'html.mhud-cc #c,html.mhud-cc #gl{height:100vh!important;height:100dvh!important}' +
     (P.hide ? 'html.mhud-cc ' + P.hide + '{display:none!important}' : '') + (P.fix || '') +
@@ -858,7 +858,9 @@
     sub.style.fontSize = fs + 'px'; sub.style.lineHeight = lh; line.style.maxWidth = low ? 'none' : '';
     var h = Math.ceil(fs * lh * rows + (low ? 13 : big ? 22 : 18));
     line.dataset.max = Math.ceil(fs * lh * rows) + 2;
-    sub.style.height = 'calc(' + h + 'px + env(safe-area-inset-bottom))';
+    /* 서명은 화면 오른쪽 아래에 고정이다. 자막 글은 서명 높이(--usn-ws)만큼 위에서 끝난다 */
+    var ws = H.style.getPropertyValue('--usn-ws') || 'env(safe-area-inset-bottom)'; sub.style.setProperty('--ws', ws);
+    sub.style.height = 'calc(' + h + 'px + ' + ws + ')';
     return h;
   }
   function layout() {

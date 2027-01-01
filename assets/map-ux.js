@@ -1297,13 +1297,13 @@ setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
 
 /* ───────────────────────────── ⑧ 2026-12-28 8편 지도 마감 묶음 (?v=1228b) ───────────────────────────── */
 
-/* ⑧-1 하단 푸터: ☂️ → bv6 미니 우산(골드 림), ⚠️ → 단색 라인 경고 아이콘 */
+/* ⑧-1 하단 푸터: 옛 이모지 → 투명 라이브 우산(assets/usannote-logo-live.js), ⚠️ → 단색 라인 경고 아이콘 */
 function uxFooterBrand(){
   var REP_SVG = '<svg class="ux-ico-rep" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.6a2.1 2.1 0 0 1-2.1 2.1H7.4L3.5 20.6V5.2a2.1 2.1 0 0 1 2.1-2.1h12.8a2.1 2.1 0 0 1 2.1 2.1z"/><path d="M12 7v4.6"/><circle class="ux-rep-dot" cx="12" cy="15.05" r="1.05"/></svg>';
   function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function footMark(){
     var m = doc.createElement('span'); m.className = 'ux-foot-mark'; m.setAttribute('aria-hidden', 'true');
-    m.innerHTML = '<img src="icons/icon-bv6.svg" alt="" width="17" height="17">';
+    m.setAttribute('data-usan-logo-live', '{"bare":true}'); if (window.UsanLogoLive) setTimeout(window.UsanLogoLive.scan, 0);
     return m;
   }
   function fixFoot(){
