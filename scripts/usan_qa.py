@@ -107,6 +107,7 @@ SPEC = {
     'S22': ('장면 안내 글("모식 재현")은 3D 화면 왼쪽 위: 네 화면 × 5개국어에서 화면 세로 25% 안, ⚙·머리글·지점 단추와 겹침 0, 문구와 모양은 assets/shell/usn-note.js 한 곳', r'^S22'),
     'S23': ('뒤로 가기 = 맨 위 창 하나만 닫기(assets/shell/usn-back.js): 같은 주소 유지, ×·바깥·Esc 로 닫으면 쌓은 칸 정리, 창이 없으면 한 번에 앞 페이지', r'^S23'),
     'S24': ('전편 🔍 바로열기: ⚙ 바로 왼쪽 같은 크기·같은 높이, 누르는 자리 44px. 누르거나 / 를 치면 열리고, 뒤로 가기는 창만 닫으며, 찾기 0.1초 안, 결과는 ?scene= 주소, 머리줄은 장르 색 60%', r'^S24'),
+    'S25': ('AI로 더 묻기: 공개한 모든 작품과 홈이 assets/usannote-ask.js 를 부르고 AI 4종 주소가 맞음(scripts/test_ask.js)', r'^S25'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -933,6 +934,37 @@ def sign_static(R, root):
         R.add('규격', RED if bad else GRN, '사이트 전체', 'S13 대항해시대 3D 오른쪽 위 단추가 빠짐 %d건' % len(bad) if bad else 'S13 대항해시대 3D: ⚙ 와 그래픽 버전 단추 있음', '', bad)
 
 
+def ask_static(R, root):
+    """S25. 작품마다 단추를 부르는지, 버전이 하나인지, 링크 속성과 AI 4종 주소(scripts/test_ask.js)가 맞는지 파일로 본다"""
+    bad, vers = [], {}
+    pages = [p for d, rx in (('', r'(?:[\w-]+-map|[\w-]+-3d|index)\.html$'), ('museum', r'(?:[\w-]+-3d|cosmic-zoom)\.html$'), ('specials', r'(?:[\w-]+-3d|index)\.html$'))
+             for p in sorted(glob.glob(os.path.join(root, d, '*.html'))) if re.match(rx, os.path.basename(p))]
+    for p in pages:
+        s, rel = open(p, encoding='utf-8', errors='replace').read(), os.path.relpath(p, root).replace(os.sep, '/')
+        if re.search(r'<meta[^>]+name="robots"[^>]+noindex', s):   # 공개하지 않은 쪽
+            continue
+        m = re.search(r'<script src="(?:\.\./)?assets/usannote-ask\.js\?v=([\w.]+)" defer></script>', s)
+        if m:
+            vers.setdefault(m.group(1), rel)
+        else:
+            bad.append('%s: 단추를 부르지 않음' % rel)
+    if len(vers) > 1:
+        bad.append('?v= 값이 여러 개: ' + ', '.join('%s(%s)' % x for x in vers.items()))
+    f = os.path.join(root, 'assets', 'usannote-ask.js')
+    if os.path.isfile(f):
+        s = open(f, encoding='utf-8').read()
+        bad += ['usannote-ask.js: %s' % n for n, rx in (('새 탭 링크에 noopener noreferrer 가 없음', r'target="_blank" rel="noopener noreferrer"'), ('공용 뒤로 가기에 연결되지 않음', r"USN_BACK\.add\(\{ id: 'ask'"), ('촬영 화면(clean=1)에서 숨기지 않음', r"get\('clean'\)")) if not re.search(rx, s)]
+        try:
+            t = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_ask.js'), f], capture_output=True, text=True, timeout=60)
+            if t.returncode:
+                bad.append('단위 검사 실패: ' + ' '.join((t.stderr or t.stdout).split())[:300])
+        except (OSError, subprocess.TimeoutExpired) as e:
+            bad.append('단위 검사를 돌리지 못함(node 필요): %s' % e)
+    else:
+        bad.append('assets/usannote-ask.js: 파일 없음')
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S25 AI로 더 묻기 위반 %d건' % len(bad) if bad else 'S25 AI로 더 묻기: %d쪽에 있고 AI 4종 주소 정상' % len(pages), '', bad)
+
+
 def pwa_static(R, root):
     """P01 · P02 · P03. 브라우저 없이 파일만 읽는다(몇 초)"""
     bad = []
@@ -1000,7 +1032,7 @@ CLIP = {
 }
 # 홈 탭(data-sub) → 색 이름. 전체 탭은 기본 딥 네이비(data-mark-theme="all")
 TAB_CLIP = {'world': 'navy', 'wars': 'burgundy', 'religion': 'purple', 'economy': 'gold', 'science': 'purple', 'museum': 'gold'}
-MAP_CALLERS = ['assets/usannote-loader.js', 'assets/usannote-logo-live.js', 'assets/ambient/ambient-studio.js', 'assets/shell/usn-shell.js', 'museum/silkroad/ui.js', 'assets/films/usn-films.js']
+MAP_CALLERS = ['assets/usannote-loader.js', 'assets/usannote-logo-live.js', 'assets/ambient/ambient-studio.js', 'assets/shell/usn-shell.js', 'museum/silkroad/ui.js', 'assets/films/usn-films.js', 'assets/usannote-ask.js']
 
 
 def color_spec(root, R):
@@ -3668,6 +3700,7 @@ def run(args):
         pwa_static(R, root)
         sign_static(R, root)
         back_static(R, root)
+        ask_static(R, root)
         film_clock_static(R, root)
         miss, extra = check_sync(root)
         if srv:
@@ -3702,6 +3735,7 @@ def run(args):
         pwa_static(R, root)
         sign_static(R, root)
         back_static(R, root)
+        ask_static(R, root)
         film_clock_static(R, root)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
@@ -3751,6 +3785,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     # C01: 지도는 세계사에 적고 표에는 전쟁(burgundy), 스페셜은 색 값이 틀림, 점토 작품은 어디에도 없음, 작품은 다른 색 영상을 부름
     CLIP['burgundy'][2].append('bad-map'); CLIP['teal'][2].append('bad-3d')
     w('assets/theme-map.json', json.dumps(dict(categories=dict(world=dict(clip='navy', color='#56779B', band='#132336', topic='world', works=['bad-map']), sci=dict(clip='teal', color='#5C8468', band='#102428', topic='science', works=['bad-3d'])))))
+    w('assets/usannote-ask.js', 'module.exports = {AIS: [], LANGS: []};')   # S25: 주소도 링크 속성도 없는 가짜. 나쁜 쪽들은 부르지도 않는다
     w('sw.js', "var MEDIA = /\\.(mp4)$/i; self.addEventListener('install', function () {});")      # P01: mp3 를 빼먹은 서비스 워커. manifest.json 과 사이트맵은 일부러 두지 않는다
     w('favicon.ico', b'', 'wb')                                 # 일반 크롬은 스스로 찾는다. 없으면 정상 페이지에 404 가 찍힌다
     w('favicon.ico', '')   # 크롬이 스스로 찾는 파일. 없으면 정상 페이지가 가끔 404 로 잡힌다
@@ -3819,7 +3854,8 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'timeline': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
-    want = {'404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
+    want = {'S25': r'\[S25\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
+            '404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S18 홈': r'메인.*\[S18\].*⚙ 가 없음', 'S12 셸': r'\[S12\].*usn-shell\.js: 서명', 'S18 작품': r'나쁜 스페셜.*\[S18\].*위 40 · 오른쪽 60', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
@@ -3884,7 +3920,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, AI로 더 묻기 S25, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     a.add_argument('--events', default='', help='저장소 밖의 사건 연표 JSON 하나만 T08·T09 로 검사(브라우저 없이)')
     a.add_argument('--timeline', action='store_true', help='연표·지도 원본 자료 T03~T07 만 브라우저 없이 빠르게. 심각한 위반이 있으면 종료 코드 1')
     args = a.parse_args()
