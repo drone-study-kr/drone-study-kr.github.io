@@ -1171,21 +1171,16 @@ return render;
    7 · TRANSPORT
    ============================================================ */
 var RATE=1;/* 2026-12-29 웹 배포: 배속(1x/2x) — 전송 계층만 추가 */
-/* 2027-01-01 · 해설 음성과 울트라 명장면을 함께 켤 때(대항해시대 3D 와 같은 방식): 3D 를 세우거나 그리느라 화면이 밀려도 음성은 계속 흐르고, 해설이 나오는 동안에는 음성이 기준이 되어 영상이 따라간다(뒤로는 가지 않는다). 해설을 끄면 예전처럼 한 장에 0.1초까지만 나아간다 */
-function voice(){var v=window.__U3D_AUDIO;return v&&!v.paused&&!v.ended&&!v.seeking&&v.readyState>2?v:null;}
-function lag(now){return Math.min(voice()?8:.1,Math.max(0,(now-lastNow)/1000))*RATE;}
-function flow(now){var s=lag(now),v=voice(),d=v?v.currentTime-clockT-s:0;return s+(Math.abs(d)<.8?Math.max(-.5*s,d*(1-Math.exp(-3*s))):0);}
-function heard(){var t=clockT+lag(performance.now()),v=voice();return Math.min(window.__DURATION||t,v&&Math.abs(v.currentTime-t)<.8?v.currentTime:t);}
 function tick(now){
   if(!playing||!renderFn)return;
   var a=window.__U3D_CLOCK?window.__U3D_CLOCK(clockT):null;   /* 나레이션이 나오는 동안은 audio.currentTime 이 영상의 시계다(player.js, 규격 A04) */
-  clockT=a!=null?a:clockT+flow(now);lastNow=now;
+  clockT=a!=null?a:clockT+Math.min(.1,Math.max(0,(now-lastNow)/1000))*RATE;lastNow=now;
   if(clockT>=DUR){clockT=DUR;playing=false;}
   renderFn(clockT);if(playing)requestAnimationFrame(tick);
 }
 function toggle(){if(!renderFn)return;if(playing){playing=false;return;}if(clockT>=DUR)clockT=0;playing=true;lastNow=performance.now();requestAnimationFrame(tick);}
 function jump(t){if(!renderFn)return;clockT=clamp(t,0,DUR);if(!playing)renderFn(clockT);}
-window.__U3D={get time(){return playing&&voice()?heard():clockT;},get duration(){return window.__DURATION||0;},get playing(){return playing;},get rate(){return RATE;},set rate(v){RATE=((+v===2)?2:1);},toggle:toggle};/* 2026-12-29 웹 배포 훅 — 읽기/배속/토글만 */
+window.__U3D={get time(){return clockT;},get duration(){return window.__DURATION||0;},get playing(){return playing;},get rate(){return RATE;},set rate(v){RATE=((+v===2)?2:1);},toggle:toggle};/* 2026-12-29 웹 배포 훅 — 읽기/배속/토글만 */
 /* a small bar over the player: it is page furniture, never part of the picture */
 function saveSrt(){var r=window.__SRT(),u=URL.createObjectURL(new Blob([r.text],{type:'application/x-subrip;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=r.lang+'.srt';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}
 function flipClean(){var u=new URL(location.href);if(CLEAN)u.searchParams.delete('clean');else u.searchParams.set('clean','1');u.searchParams.set('t',clockT.toFixed(2));location.href=u.href;}
