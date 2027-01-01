@@ -59,7 +59,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <script defer src="assets/usannote-hud.js?v=2.1"></script>
 <script defer src="assets/usannote-analytics.js?v=1.0"></script>
 <script defer src="assets/alexander-fx/alexander-atlas.js?v=6633121d"></script>
-<script defer src="assets/core-v3.js?v=3.1.6-wb21" data-episode="episodes/alexander/episode.json?v=91a426b1"></script>
+<script defer src="assets/core-v3.js?v=3.1.6-wb25" data-episode="episodes/alexander/episode.json?v=91a426b1"></script>
 <script defer src="assets/shell/usn-note.js?v=1.2"></script>
 <script defer src="assets/cine/war-cine-map.js?v=1.7"></script>
 <script defer src="assets/alexander-fx/alexander-fx.js?v=3eeb7ba2"></script>
@@ -75,7 +75,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <script id="us-boot-text">/* 첫 화면의 언어·모드, 그리고 모드를 바꿀 때 넘겨받은 직전 지도 그림 */(function(){
 var b=document.getElementById('usBoot'), T={"en": "Alexander’s Campaigns", "ja": "アレクサンドロス遠征", "zh-TW": "亞歷山大大帝遠征", "zh-CN": "亚历山大大帝远征"}, W={en:['Preparing the map','Switching view'],ja:['地図を準備しています','表示を切り替えています'],'zh-TW':['正在準備地圖','正在切換檢視'],'zh-CN':['正在准备地图','正在切换视图']}, L='ko', m='', v=null;
 try{ L=localStorage.getItem('usan_lang')||'ko'; m=localStorage.getItem('usannote_mv2_mode_v1')||''; v=JSON.parse(sessionStorage.getItem('usannote_veil')||'null'); sessionStorage.removeItem('usannote_veil'); }catch(e){}
-if(!/^(watch|explore|study)$/.test(m)) m=innerWidth>=960&&innerHeight>520?'explore':'watch';
+if(!/^(watch|explore|study)$/.test(m)) m=innerWidth>=960&&innerHeight>520&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!matchMedia('(pointer:coarse)').matches?'explore':'watch';
 b.setAttribute('data-mode',m); var on=v&&Date.now()-v.t<15000;
 if(T[L]) b.querySelector('b').textContent=T[L];
 b.querySelector('p').textContent=(W[L]||['지도를 준비하고 있습니다','화면을 바꾸고 있습니다'])[on?1:0];
