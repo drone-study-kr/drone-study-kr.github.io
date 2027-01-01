@@ -74,6 +74,8 @@ var MAN = { hip: [.085, .88, 0], knee: [.095, .50, .03], ankle: [.095, .095, -.0
 var HUMAN = {
   humanWalk:  { stride: 1.30, duty: .609375, lift: .055, lean: .045, bob: .016, sway: .022, twist: .085, roll: .050, arm: .42, arms: 'swing', push: .62, strike: .30, curl: .18, sink: .012 },
   humanMarch: { stride: 1.16, duty: .625, lift: .070, lean: .060, bob: .015, sway: .020, twist: .060, roll: .045, arm: 0, arms: 'hold', push: .55, strike: .22, curl: .15, sink: .014 },
+  /* 구보: 두 발이 잠깐 함께 뜬다. 지도 위에서 빠르게 움직이는 부대가 쓴다 */
+  humanRun: { run: 1, stride: 2.50, duty: .359375, lift: .17, lean: .190, bob: .028, sway: .014, twist: .110, roll: .030, arm: .80, arms: 'swing', push: .80, strike: .08, curl: .80, sink: .055 },
   humanClimb: { stride: .92, duty: .6875, lift: .150, lean: .215, bob: .020, sway: .040, twist: .075, roll: .070, arm: .30, arms: 'staff', push: .48, strike: .06, curl: .22, sink: .030, ahead: .20, staffDuty: .66 }
 };
 function Human(name, o, rig) {
@@ -85,7 +87,7 @@ function Human(name, o, rig) {
 Human.prototype.pose = function (phase, o) {
   o = o || {}; var G = this, r = G.rig, out = o.out || new Float32Array(G.bones * 12), plant = o.plant || G.flat, f = [0, 1].map(function (i) { return foot(G, i, phase, plant, G.F[i]); }), c1 = cos(TAU * phase), m = cos(TAU * (phase - G.duty / 2)), lean = G.lean + (o.lean || 0);
   /* 골반: 디딘 다리 쪽으로 체중을 옮기고, 앞으로 나간 다리 쪽을 앞으로 비튼다 */
-  var Rp = mm(ry(-G.twist * c1), mm(rz(G.roll * m), rx(lean * .25))), C = [r.pelvis[0] + G.sway * m, r.pelvis[1] - G.sink - G.bob * cos(2 * TAU * (phase - .06)), r.pelvis[2] + lean * .10], top = [C[1]];
+  var Rp = mm(ry(-G.twist * c1), mm(rz(G.roll * m), rx(lean * .25))), C = [r.pelvis[0] + G.sway * m, r.pelvis[1] - G.sink - G.bob * (G.run ? cos(2 * TAU * (phase - .19)) : cos(2 * TAU * (phase - .06))), r.pelvis[2] + lean * .10], top = [C[1]];
   [1, -1].forEach(function (s, i) { /* 두 다리가 모두 닿는 높이까지만 선다 */ var h = add(C, mv(Rp, sub(side(r.hip, s), r.pelvis))), a = at(f[i].bone, G.F[i].ankle), x = a[0] - h[0], z = a[2] - h[2], R = G.leg[i].max * .996; top.push(a[1] + Math.sqrt(Math.max(.01, R * R - x * x - z * z)) - h[1] + C[1]); });
   C[1] = softmin(top); var P = bone(Rp, r.pelvis, C); put(out, 0, P); G.miss = 0;
   [1, -1].forEach(function (s, i) { var L = G.leg[i].solve(at(P, side(r.hip, s)), at(f[i].bone, G.F[i].ankle)); put(out, 3 + i * 3, L[0]); put(out, 4 + i * 3, L[1]); put(out, 5 + i * 3, f[i].bone); if (f[i].down) G.miss = Math.max(G.miss, L.miss); });
@@ -115,8 +117,15 @@ var HORSE = { front: [[.135, 1.10, .46], [.135, .66, .46], [.135, .186, .4775]],
 var GALLOP = { horseGallop: { stride: 3.6, duty: .203125, off: [-.4375, -.546875, 0, -.125], lift: [.34, .26], bounce: .055, pitch: .070, nod: .110, sink: .045, tail: .30,  cape: .12, push: [.75, .80] },
   /* 네 박자 걷기: 왼뒤 → 왼앞 → 오른뒤 → 오른앞. 언제나 두 발이나 세 발이 땅에 있다 */
   horseWalk: { walk: 1, stride: 1.50, duty: .640625, off: [-.25, -.75, 0, -.5], lift: [.115, .085], bounce: .012, pitch: .012, nod: .060, sway: .020, sink: .010, tail: .05, cape: .03, push: [.42, .50], curl: [.62, .34] },
+  /* 속보: 대각선 두 다리가 함께 나간다 */
+  horseTrot: { walk: 1, stride: 2.30, duty: .40625, off: [-.5, 0, 0, -.5], lift: [.20, .15], bounce: .030, pitch: .010, nod: .030, sway: .008, sink: .030, tail: .14, cape: .05, push: [.60, .65], curl: [.80, .46] },
   /* 낙타: 한쪽 앞뒤 다리가 거의 함께 나간다 */
   camelWalk: { walk: 1, stride: 1.95, duty: .625, off: [-.09375, -.59375, 0, -.5], lift: [.13, .10], bounce: .016, pitch: .014, nod: .085, sway: .042, sink: .012, tail: .04, cape: .03, push: [.34, .42], curl: [.50, .30] } };
+/* 네발짐승의 뼈대: q = [어깨높이 h, 몸 반길이 L, 몸통 반지름 b, 목, 코, 다리 굵기] */
+function beast(q, cam) {
+  var h = q[0], L = q[1], b = q[2], cy = h - b * .98, x = b * .56, f = L * .70, a = -L * .78, r = q[5], z1 = f + .018 + r * .5, z2 = a + .010 + r * .5;
+  return { front: [[x, cy - b * .02, f], [x, h * .44, f + .016], [x, h * .085, f + .012]], hind: [[x, cy + b * .05, a + .03], [x, h * .60, a + .050], [x, h * .42, a - .055], [x, h * .085, a + .004]], toeF: [x, 0, z1 + r * 1.2], heelF: [x, 0, z1 - r * 1.2], toeH: [x, 0, z2 + r * 1.2], heelH: [x, 0, z2 - r * 1.2], body: [0, cy, 0], neck: cam ? [0, cy + .10, L * .80] : [0, cy + b * .35, L * .60], head: [0, h + q[3] - .03, (cam ? L * .80 : L * .78) + q[4] - .05], tail: [0, h - b * .25, -L * 1.03], tail2: [0, h * .62, -L * 1.08 - .07] };
+}
 function Horse(name, o, rig) {
   var G = this, r = G.rig = Object.assign({}, HORSE, rig); Object.assign(G, GALLOP[name], o); G.name = name; G.kind = 'horse'; G.bones = 22; G.feet = 4;
   G.leg = [1, -1, 1, -1].map(function (s, i) { return i < 2 ? new Chain(r.front.map(function (p) { return side(p, s); }), [1]) : new Chain(r.hind.map(function (p) { return side(p, s); }), [1, -1.12]); });
@@ -189,6 +198,6 @@ var three = {
   instances: function (T, geo, n) { var a = new T.InstancedBufferAttribute(new Float32Array(n * 2), 2); a.setUsage(T.DynamicDrawUsage); geo.setAttribute('aMo', a); return { set: function (i, ph, sl) { a.array[i * 2] = ph - Math.floor(ph); a.array[i * 2 + 1] = sl || 0; }, done: function () { a.needsUpdate = true; } }; }
 };
 
-var api = { version: '1.1', presets: Object.assign({}, HUMAN, GALLOP), rigs: { man: MAN, horse: HORSE }, gaits: { human: Object.keys(HUMAN), horse: Object.keys(GALLOP) }, make: function (name, o, rig) { if (HUMAN[name]) return new Human(name, o, rig); if (GALLOP[name]) return new Horse(name, o, rig); throw new Error('USAN_MOTION: ' + name); }, walker: walker, ground: ground, clock: clock, offset: offset, three: three, math: { bone: bone, at: at, ss: ss, mix: mix, clamp: clamp } };
+var api = { version: '1.2', presets: Object.assign({}, HUMAN, GALLOP), rigs: { man: MAN, horse: HORSE, beast: beast }, gaits: { human: Object.keys(HUMAN), horse: Object.keys(GALLOP) }, make: function (name, o, rig) { if (HUMAN[name]) return new Human(name, o, rig); if (GALLOP[name]) return new Horse(name, o, rig); throw new Error('USAN_MOTION: ' + name); }, walker: walker, ground: ground, clock: clock, offset: offset, three: three, math: { bone: bone, at: at, ss: ss, mix: mix, clamp: clamp } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.USAN_MOTION = api;
 })(typeof window !== 'undefined' ? window : this);
