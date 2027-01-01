@@ -42,7 +42,8 @@ var AT={
 var at=AT[SLUG]||g('USN_NEXT_AT')||(d.querySelector('#seek')?function(){ return val('#seek'); }:null);
 var P=null, ran=0, hand=0, done=false, wait=0;
 ['pointerdown','keydown','wheel'].forEach(function(n){ w.addEventListener(n,function(){ hand=Date.now(); },{capture:true,passive:true}); });
-function look(){ var n=Date.now(), o; try{ o=at&&at(); }catch(e){} if(!o||!(o.d>0)) return; var dt=P?o.t-P.t:0, on=o.on===undefined?dt>0&&dt<4:!!o.on, near=o.d-o.t<.45||o.t/o.d>.9985;
+function look(){ var n=Date.now(), o; if(root.classList.contains('gt-on')){ P=null; return; }   /* 내 연표 재생 중에는 작품의 끝이 아니다 */
+  try{ o=at&&at(); }catch(e){} if(!o||!(o.d>0)) return; var dt=P?o.t-P.t:0, on=o.on===undefined?dt>0&&dt<4:!!o.on, near=o.d-o.t<.45||o.t/o.d>.9985;
   if(o.last){ if(P&&P.t===o.last&&P.on&&(!o.on||o.t!==o.last)&&n-hand>900&&!done) end(); P={t:o.t,on:o.on}; return; }
   if(o.ring){ if(P&&on&&P.t>2&&o.t===0&&n-hand>900&&!done) end(); P={t:o.t}; return; }
   if(on&&dt>0&&dt<4) ran=n;

@@ -1,4 +1,4 @@
-/* 나만의 커스텀 연표 v2.0 (2027-01-01) — 홈의 통합 연표와 한능검 3D 연표 허브가 함께 쓴다
+/* 나만의 커스텀 연표 v2.2 (2027-01-01) — 홈의 통합 연표와 한능검 3D 연표 허브가 함께 쓴다
    장르 색(--g)은 assets/theme-map.json 의 것을 events.json 에 옮겨 쓰고, 담은 별은 그 색 60%로 채운다 */
 /* --ma 활성 탭 색: 홈은 usn-shell.js 가 넣는 장르 색(--usn-cat), 전체 탭은 딥 네이비 */
 #mtl,#mtx,.mtl-card,.mtl-hubbar{--mb:#FAF7F0;--mc:#FFFFFF;--mi:#16212F;--ms:#5E5A50;--ml:#E3DCCC;--mk:#0F1F33;--mkt:#FFFFFF;--mf:#2B5F96;--mp:#F6F2E8;--ma:color-mix(in srgb,var(--usn-cat,var(--mk)) 84%,#000);--mat:#FFFFFF;--gm:84%;--gx:#000}
@@ -127,6 +127,14 @@ html[data-theme="dark"] :is(#mtl,#mtx,.mtl-card) .mtl-star,#mtl.is-dark .mtl-sta
 .mtl-toast{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:460px;margin:0 auto;padding:6px 8px 6px 14px;min-height:48px;border-radius:12px;background:#0B182C;color:#F6EFDD;border:1px solid rgba(244,201,93,.5);font-size:13.5px;font-weight:600}
 :is(#mtl,#mtx,.mtl-card) .mtl-toast button{flex:none;min-height:40px;padding:0 10px;color:#F4C95D;font-weight:800}
 .mtl-url{width:100%;margin-top:8px}
+
+/* 지구본 재생 */
+:is(#mtl,#mtx,.mtl-card) .mtl-globe{border-color:var(--ma);white-space:nowrap}
+:is(#mtl,#mtx,.mtl-card) .mtl-globe svg{color:color-mix(in srgb,var(--ma) 82%,var(--mi))}
+:is(#mtl,#mtx,.mtl-card) .mtl-globe[aria-disabled="true"]{opacity:.5;border-color:var(--ml);cursor:default}
+@media(hover:hover){:is(#mtl,#mtx,.mtl-card) .mtl-globe:not([aria-disabled="true"]):hover{background:var(--mp)}}
+.mtl-gl{min-width:0;font-size:12.5px;line-height:1.45;color:var(--ms);font-variant-numeric:tabular-nums}
+.mtl-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.mtl-msg .mtl-gl{margin-top:10px!important}
 
 /* 홈 통합 연표 칸 */
 .mtl-card{position:relative;margin:4px 0 12px;padding:10px 12px 8px;border:1px solid var(--ml);border-radius:16px;background:var(--mc);color:var(--mi);font:400 14px/1.5 var(--sans,system-ui,sans-serif);letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}
