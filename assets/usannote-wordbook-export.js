@@ -175,7 +175,7 @@ function pdf(X,step){
  var cat=id(),tree=id(),F0=id(),F1=id(),FD=id(),FT=id(),GM=id(),TU=id(),info=id(),kids=[];
  function draw(p){
   c.setTransform(S,0,0,S,0,0);c.fillStyle='#fff';c.fillRect(0,0,PW,PH);var t='BT 3 Tr\n';
-  if(W.UsanWatermark&&W.UsanLogoLive)W.UsanWatermark.stamp(c,W.UsanWatermark.color(),PW-MX,PH-20,10);   /* 오른쪽 아래 공식 서명(규격 S26) */
+  if(W.UsanWatermark&&W.UsanLogoLive)W.UsanWatermark.stamp(c,W.UsanWatermark.color(),PW-MX,PH-20,10);   /* 오른쪽 아래 공식 서명(규격 S27) */
   p.ops.forEach(function(o){if(o[0]===null){c.fillStyle=o[4]?'#111':'#777';c.fillRect(o[1],o[2],o[3],o[4]||.6);return}
    font(o[3],o[4],o[5]);c.fillStyle=o[6];c.fillText(o[0],o[1],o[2]);var w=c.measureText(o[0]).width;
    t+='/F0 '+f(o[3])+' Tf '+f(w/(o[0].length*o[3])*100)+' Tz 1 0 0 1 '+f(o[1])+' '+f(PH-o[2])+' Tm <'+hex(o[0])+'> Tj\n'});

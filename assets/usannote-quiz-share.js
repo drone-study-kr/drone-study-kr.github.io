@@ -368,7 +368,7 @@ function render(o) {
   /* 아래 문구 */
   f = fit(c, t('card', { t: o.total, n: o.score }), '700 $px ' + sans, tall ? 44 : 34, 22, TW, 1); c.fillStyle = '#eef4fb'; y = tall ? 1194 : 486; c.fillText(f.lines[0], X, y);
   f = fit(c, t('invite'), '400 $px ' + sans, tall ? 36 : 27, 20, TW, 1); c.fillStyle = '#c3cfe2'; c.fillText(f.lines[0], X, y + (tall ? 54 : 42));
-  /* 서명은 늘 오른쪽 아래의 공식 우산 하나(assets/usannote-watermark.js, 규격 S26) */
+  /* 서명은 늘 오른쪽 아래의 공식 우산 하나(assets/usannote-watermark.js, 규격 S27) */
   var U = window.UsanWatermark; if (U && U.stamp && window.UsanLogoLive) U.stamp(c, U.color(), W - (tall ? X : 48), tall ? 1306 : H - 22, tall ? 36 : 28, SANS.en);
   return cv;
 }

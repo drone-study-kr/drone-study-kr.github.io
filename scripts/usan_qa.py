@@ -109,7 +109,7 @@ SPEC = {
     'S23': ('뒤로 가기 = 맨 위 창 하나만 닫기(assets/shell/usn-back.js): 같은 주소 유지, ×·바깥·Esc 로 닫으면 쌓은 칸 정리, 창이 없으면 한 번에 앞 페이지', r'^S23'),
     'S24': ('전편 🔍 바로열기: ⚙ 바로 왼쪽 같은 크기·같은 높이, 누르는 자리 44px. 누르거나 / 를 치면 열리고, 뒤로 가기는 창만 닫으며, 찾기 0.1초 안, 결과는 ?scene= 주소, 머리줄은 장르 색 60%', r'^S24'),
     'S25': ('usannote.com 서명 색: 글씨 연회색 #D3D7DE 50%(45~55%), 우산 선 55%. 3D 영상 9편은 그림 안에서도 한 번 펴지는 우산과 0·1 비(assets/usannote-watermark.js)', r'^S25'),
-    'S26': ('왼쪽 아래 구형 워터마크·옛 우산·글자 표시 0건: 전 쪽 × 세 화면, 퀴즈·단어장 출력물, PDF, 공유 그림. 서명은 오른쪽 아래 하나', r'^S26'),
+    'S27': ('왼쪽 아래 구형 워터마크·옛 우산·글자 표시 0건: 전 쪽 × 세 화면, 퀴즈·단어장 출력물, PDF, 공유 그림. 서명은 오른쪽 아래 하나', r'^S27'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1059,7 +1059,7 @@ def old_og(im, tpl):
 
 
 def corner_static(R, root):
-    """S26 파일 쪽: 서명을 따로 그리는 코드, 왼쪽 아래로 보내는 CSS, PDF, 공유 그림"""
+    """S27 파일 쪽: 서명을 따로 그리는 코드, 왼쪽 아래로 보내는 CSS, PDF, 공유 그림"""
     bad, note, n = [], [], Counter()
     skip = ('_backup', 'scripts', '.git', 'blog', 'docs')
     fs = [os.path.relpath(f, root) for x in ('*.html', '*.js', '*.css') for f in glob.glob(os.path.join(root, '**', x), recursive=True)]
@@ -1103,9 +1103,9 @@ def corner_static(R, root):
                     bad.append('%s: 왼쪽 아래에 옛 글자 표시(닮음 %.2f)' % (os.path.relpath(f, root), k))
     except (ImportError, OSError) as e:
         note.append('공유 그림을 확인하지 못함: %s' % e)
-    R.add('규격', RED if bad else GRN, '사이트 전체', 'S26 왼쪽 아래 구형 표시 %d곳(파일)' % len(bad) if bad else 'S26 왼쪽 아래 구형 표시 0 (코드 %d개 · PDF %d개 · 공유 그림 %d장)' % (n['코드'], n['PDF'], n['그림']), '', bad)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S27 왼쪽 아래 구형 표시 %d곳(파일)' % len(bad) if bad else 'S27 왼쪽 아래 구형 표시 0 (코드 %d개 · PDF %d개 · 공유 그림 %d장)' % (n['코드'], n['PDF'], n['그림']), '', bad)
     if note:
-        R.add('규격', YEL, '사이트 전체', 'S26 확인하지 못한 출력물 %d건' % len(note), '', note)
+        R.add('규격', YEL, '사이트 전체', 'S27 확인하지 못한 출력물 %d건' % len(note), '', note)
 
 
 MARK_JS = r"""() => { const W = innerWidth, H = innerHeight, old = [], ink = [], sign = [];
@@ -1124,7 +1124,7 @@ MARK_JS = r"""() => { const W = innerWidth, H = innerHeight, old = [], ink = [],
 
 
 async def corner_spec(args, R, base, root):
-    """S26 · S25 화면 쪽: 블로그를 뺀 모든 쪽 × 세 화면. 그리기는 기다리지 않고 자리와 색만 본다"""
+    """S27 · S25 화면 쪽: 블로그를 뺀 모든 쪽 × 세 화면. 그리기는 기다리지 않고 자리와 색만 본다"""
     from playwright.async_api import async_playwright
     ps = sorted(os.path.relpath(f, root).replace(os.sep, '/') for x in ('*.html', 'museum/*.html', 'specials/*.html', 'assets/relics/*.html') for f in glob.glob(os.path.join(root, x)))
     if args.only:
@@ -1160,7 +1160,7 @@ async def corner_spec(args, R, base, root):
         await asyncio.gather(*[one(x) for x in ps])
         await b.close()
     bad = old + lost
-    R.add('규격', RED if bad else GRN, '사이트 전체', 'S26 왼쪽 아래 구형 표시 %d곳(화면)' % len(bad) if bad else 'S26 왼쪽 아래 구형 표시 0 (%d쪽 × 세 화면)' % len(ps), '', bad)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S27 왼쪽 아래 구형 표시 %d곳(화면)' % len(bad) if bad else 'S27 왼쪽 아래 구형 표시 0 (%d쪽 × 세 화면)' % len(ps), '', bad)
     R.add('규격', RED if ink else GRN, '사이트 전체', 'S25 화면의 서명 글씨가 규격과 다름 %d곳' % len(ink) if ink else 'S25 화면의 서명 글씨 연회색 50%% (%d곳)' % seen, '', ink)
 
 
@@ -4052,7 +4052,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
           len(tl_load(os.path.join(d, 'tl'))[1]) == 4, tl_load()[1] == []]
     w('discovery-3d.html', head % '나쁜 영상' + '<p>⚙ 도 서명도 없는 영상 쪽</p></body></html>')   # S12·S13
     w('crusades-3d.html', head % '나쁜 십자군 영상' + "<script>var BRAND=text('usannote.com',{size:28,mark:'M32 19.15'});</script></body></html>")   # S12
-    w('assets/relics/index.html', head % '나쁜 유물관' + '<style>#wm{position:fixed;left:212px;bottom:12px;color:#f4c95d}</style><a id="wm">usannote.com</a><div class="usn-wm" style="position:fixed;right:9px;bottom:9px;color:#f3e3b8;opacity:.86"><svg width="9" height="9"></svg><b>usannote.com</b></div></body></html>')   # S25 · S26
+    w('assets/relics/index.html', head % '나쁜 유물관' + '<style>#wm{position:fixed;left:212px;bottom:12px;color:#f4c95d}</style><a id="wm">usannote.com</a><div class="usn-wm" style="position:fixed;right:9px;bottom:9px;color:#f3e3b8;opacity:.86"><svg width="9" height="9"></svg><b>usannote.com</b></div></body></html>')   # S25 · S27
     og = Image.new('RGB', (1200, 630), '#071224')
     og.paste(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qa_rules', 'old_mark_og.png')).crop((0, 0, 191, 22)), (70, 545))
     os.makedirs(os.path.join(d, 'assets/og'), exist_ok=True)
@@ -4080,7 +4080,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H09 화면': r'메인.*\[H09\].*한국어: 막대 bad-map: 색 #123456 ≠ #56779B.*한국어: 이름 잘림 "아주 긴 작품 이름" \d+px.*한국어: 눈금 500', 'H09 자료': r'사이트 전체\|\[H09\].*bad-map: 기간을 찾지 못함',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'\[S25\] 화면의 서명 글씨가.*relics/index\.html 390×844: 글씨 색 rgb\(243, 227, 184\)', 'S26 화면': r'\[S26\].*화면\).*relics/index\.html 1440×900: 글자 "usannote\.com" #wm', 'S26 코드': r'\[S26\].*파일\).*relics/index\.html:\d+ 왼쪽 아래 자리 #wm', 'S26 따로 그림': r'\[S26\].*crusades-3d\.html:\d+ 서명을 따로 그림', 'S26 PDF': r'\[S26\].*old\.pdf: 왼쪽 아래 글자 표시 · 1쪽|\[S26\] 확인하지 못한 출력물.*old\.pdf', 'S26 공유 그림': r'\[S26\].*assets/og/old\.jpg: 왼쪽 아래에 옛 글자 표시', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
+            'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'\[S25\] 화면의 서명 글씨가.*relics/index\.html 390×844: 글씨 색 rgb\(243, 227, 184\)', 'S27 화면': r'\[S27\].*화면\).*relics/index\.html 1440×900: 글자 "usannote\.com" #wm', 'S27 코드': r'\[S27\].*파일\).*relics/index\.html:\d+ 왼쪽 아래 자리 #wm', 'S27 따로 그림': r'\[S27\].*crusades-3d\.html:\d+ 서명을 따로 그림', 'S27 PDF': r'\[S27\].*old\.pdf: 왼쪽 아래 글자 표시 · 1쪽|\[S27\] 확인하지 못한 출력물.*old\.pdf', 'S27 공유 그림': r'\[S27\].*assets/og/old\.jpg: 왼쪽 아래에 옛 글자 표시', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
