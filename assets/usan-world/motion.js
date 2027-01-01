@@ -112,17 +112,21 @@ Human.prototype.pose = function (phase, o) {
 /* ═ 말 ═ 왼앞 오른앞 왼뒤 오른뒤. 뒷발 둘 → 앞발 둘 → 네 발이 모두 뜨는 때(4박자) */
 var HORSE = { front: [[.135, 1.10, .46], [.135, .66, .46], [.135, .186, .4775]], hind: [[.150, 1.16, -.60], [.150, .7765, -.4287], [.150, .4754, -.626], [.150, .1226, -.5545]], toeF: [.135, .012, .655], heelF: [.135, .012, .56], toeH: [.150, -.050, -.385], heelH: [.150, -.050, -.48],
   body: [0, 1.20, -.05], neck: [0, 1.32, .52], head: [0, 1.88, 1.06], tail: [0, 1.33, -.84], tail2: [0, 1.20, -1.22], seat: [0, 1.50, -.12], cape: [0, 2.02, -.20], cape2: [0, 1.86, -.62] };
-var GALLOP = { horseGallop: { stride: 3.6, duty: .203125, off: [-.4375, -.546875, 0, -.125], lift: [.34, .26], bounce: .055, pitch: .070, nod: .110, sink: .045, tail: .30, cape: .12, push: [.75, .80] } };
+var GALLOP = { horseGallop: { stride: 3.6, duty: .203125, off: [-.4375, -.546875, 0, -.125], lift: [.34, .26], bounce: .055, pitch: .070, nod: .110, sink: .045, tail: .30,  cape: .12, push: [.75, .80] },
+  /* 네 박자 걷기: 왼뒤 → 왼앞 → 오른뒤 → 오른앞. 언제나 두 발이나 세 발이 땅에 있다 */
+  horseWalk: { walk: 1, stride: 1.50, duty: .640625, off: [-.25, -.75, 0, -.5], lift: [.115, .085], bounce: .012, pitch: .012, nod: .060, sway: .020, sink: .010, tail: .05, cape: .03, push: [.42, .50], curl: [.62, .34] },
+  /* 낙타: 한쪽 앞뒤 다리가 거의 함께 나간다 */
+  camelWalk: { walk: 1, stride: 1.95, duty: .625, off: [-.09375, -.59375, 0, -.5], lift: [.13, .10], bounce: .016, pitch: .014, nod: .085, sway: .042, sink: .012, tail: .04, cape: .03, push: [.34, .42], curl: [.50, .30] } };
 function Horse(name, o, rig) {
   var G = this, r = G.rig = Object.assign({}, HORSE, rig); Object.assign(G, GALLOP[name], o); G.name = name; G.kind = 'horse'; G.bones = 22; G.feet = 4;
   G.leg = [1, -1, 1, -1].map(function (s, i) { return i < 2 ? new Chain(r.front.map(function (p) { return side(p, s); }), [1]) : new Chain(r.hind.map(function (p) { return side(p, s); }), [1, -1.12]); });
-  G.F = [1, -1, 1, -1].map(function (s, i) { var h = i > 1; return { ankle: side(h ? r.hind[3] : r.front[2], s), heel: side(h ? r.heelH : r.heelF, s), ball: side(h ? r.toeH : r.toeF, s), lift: G.lift[h ? 1 : 0], push: G.push[h ? 1 : 0], strike: 0, curl: h ? .55 : .95, break_: .66 }; });
+  G.F = [1, -1, 1, -1].map(function (s, i) { var h = i > 1; return { ankle: side(h ? r.hind[3] : r.front[2], s), heel: side(h ? r.heelH : r.heelF, s), ball: side(h ? r.toeH : r.toeF, s), lift: G.lift[h ? 1 : 0], push: G.push[h ? 1 : 0], strike: 0, curl: G.curl ? G.curl[h ? 1 : 0] : h ? .55 : .95, break_: .66 }; });
   G.flat = flat(G);
 }
 Horse.prototype.pose = function (phase, o) {
-  o = o || {}; var G = this, r = G.rig, out = o.out || new Float32Array(G.bones * 12), plant = o.plant || G.flat, f = [0, 1, 2, 3].map(function (i) { return foot(G, i, phase, plant, G.F[i]); }), w = function (a) { return cos(TAU * (phase - a)); };
+  o = o || {}; var G = this, r = G.rig, out = o.out || new Float32Array(G.bones * 12), plant = o.plant || G.flat, f = [0, 1, 2, 3].map(function (i) { return foot(G, i, phase, plant, G.F[i]); }), w = function (a) { return cos(TAU * (G.walk ? 2 : 1) * (phase - a)); }, w1 = function (a) { return cos(TAU * (phase - a)); };
   /* 몸통: 네 발이 뜬 때 가장 높고, 뒷발이 받을 때 앞이 들리고 앞발이 받을 때 앞이 숙는다 */
-  var pitch = G.pitch * w(.60) + (o.lean || 0), R = mm(rx(pitch), rz(.018 * w(.3))), C = [r.body[0] + .012 * w(.2), r.body[1] - G.sink + G.bounce * w(.88), r.body[2]], top = [C[1]], roots = [1, -1, 1, -1].map(function (s, i) { return side(i < 2 ? r.front[0] : r.hind[0], s); });
+  var pitch = G.pitch * w(.60) + (o.lean || 0), R = mm(rx(pitch), G.walk ? mm(ry(.025 * w1(.30)), rz(-1.3 * G.sway * w1(.06))) : rz(.018 * w(.3))), C = [r.body[0] + (G.walk ? G.sway * w1(.06) : .012 * w(.2)), r.body[1] - G.sink + G.bounce * w(.88), r.body[2]], top = [C[1]], roots = [1, -1, 1, -1].map(function (s, i) { return side(i < 2 ? r.front[0] : r.hind[0], s); });
   roots.forEach(function (h, i) { var q = add(C, mv(R, sub(h, r.body))), a = at(f[i].bone, G.F[i].ankle), x = a[0] - q[0], z = a[2] - q[2], L = G.leg[i].max * .996, free = f[i].down ? 0 : .6 * ss(0, .22, Math.min(f[i].u - G.duty, 1 - f[i].u)); top.push(a[1] + Math.sqrt(Math.max(.02, L * L - x * x - z * z)) - q[1] + C[1] + free); });
   C[1] = softmin(top); var B = bone(R, r.body, C); put(out, 0, B); G.miss = 0;
   var slot = [5, 8, 11, 15]; roots.forEach(function (h, i) { var q = at(B, h), L = G.leg[i].solve(q, at(f[i].bone, G.F[i].ankle)), n = L.length; L.forEach(function (b, j) { put(out, slot[i] + j, b); }); /* 뜬 발굽은 다리 끝을 따라간다 */ var e = f[i].bone; if (L.miss > 1e-4) { var P = G.leg[i].P, last = at(L[n - 1], P[n]); e = bone(e.R, G.F[i].ankle, last); } put(out, slot[i] + n, e); if (f[i].down) G.miss = Math.max(G.miss, L.miss); });
@@ -160,6 +164,14 @@ function walker(G, P, H, o) {
 function clock(max) { var t = 0, last = null; return { get t() { return t; }, pause: function () { last = null; }, tick: function (now, rate) { var dt = last == null ? 0 : clamp((now - last) / 1000, 0, max || .05) * (rate == null ? 1 : rate); last = now; t += dt; return dt; } }; }
 function offset(i, seed) { var x = sin((i + 1) * 12.9898 + (seed || 0) * 78.233) * 43758.5453; return x - Math.floor(x); }
 
+/* ═ 무리가 딛는 땅 ═ 땅 높이 함수를 칸마다 한 번만 재어 두고 사이를 잇는다. 병사 수백 명이 한 장에 세 번씩 묻기 때문이다 → at(x, z), slope(x, z, yaw, 반 걸음) */
+function ground(H, o) {
+  o = o || {}; var S = o.cell || .4, N = o.n || 512, h = N / 2, A = new Float32Array(N * N).fill(NaN);
+  function g(i, j) { var k = i * N + j, v = A[k]; if (v !== v) v = A[k] = H((i - h) * S, (j - h) * S); return v; }
+  function q(x, z) { var a = x / S + h, b = z / S + h, i = Math.floor(a), j = Math.floor(b); if (i < 0 || j < 0 || i > N - 2 || j > N - 2) return H(x, z); a -= i; b -= j; return (g(i, j) * (1 - a) + g(i + 1, j) * a) * (1 - b) + (g(i, j + 1) * (1 - a) + g(i + 1, j + 1) * a) * b; }
+  return { at: q, slope: function (x, z, yaw, e) { var a = sin(yaw) * e, b = cos(yaw) * e; return clamp((q(x + a, z + b) - q(x - a, z - b)) / (2 * e), -.3, .3); } };
+}
+
 /* ═ three.js 연결 ═ 한 장의 텍스처를 모든 개체가 나눠 쓴다. 메시 속성 aBn(뼈 A, 뼈 B, B 의 몫), 개체 속성 aMo(위상, 비탈) */
 var GLSL = 'attribute vec3 aBn;attribute vec2 aMo;uniform sampler2D uMo;uniform vec4 uMoP;mat3 moR;vec3 moT;\n' +
   'void moBone(float b,float w,int i,int j,float k){int x=int(b+.5)*3;vec4 a=mix(texelFetch(uMo,ivec2(x,i),0),texelFetch(uMo,ivec2(x,j),0),k)*w,c=mix(texelFetch(uMo,ivec2(x+1,i),0),texelFetch(uMo,ivec2(x+1,j),0),k)*w,d=mix(texelFetch(uMo,ivec2(x+2,i),0),texelFetch(uMo,ivec2(x+2,j),0),k)*w;moR+=mat3(a.x,c.x,d.x,a.y,c.y,d.y,a.z,c.z,d.z);moT+=vec3(a.w,c.w,d.w);}\n' +
@@ -177,6 +189,6 @@ var three = {
   instances: function (T, geo, n) { var a = new T.InstancedBufferAttribute(new Float32Array(n * 2), 2); a.setUsage(T.DynamicDrawUsage); geo.setAttribute('aMo', a); return { set: function (i, ph, sl) { a.array[i * 2] = ph - Math.floor(ph); a.array[i * 2 + 1] = sl || 0; }, done: function () { a.needsUpdate = true; } }; }
 };
 
-var api = { version: '1.0', presets: Object.assign({}, HUMAN, GALLOP), rigs: { man: MAN, horse: HORSE }, make: function (name, o, rig) { if (HUMAN[name]) return new Human(name, o, rig); if (GALLOP[name]) return new Horse(name, o, rig); throw new Error('USAN_MOTION: ' + name); }, walker: walker, clock: clock, offset: offset, three: three, math: { bone: bone, at: at, ss: ss, mix: mix, clamp: clamp } };
+var api = { version: '1.1', presets: Object.assign({}, HUMAN, GALLOP), rigs: { man: MAN, horse: HORSE }, gaits: { human: Object.keys(HUMAN), horse: Object.keys(GALLOP) }, make: function (name, o, rig) { if (HUMAN[name]) return new Human(name, o, rig); if (GALLOP[name]) return new Horse(name, o, rig); throw new Error('USAN_MOTION: ' + name); }, walker: walker, ground: ground, clock: clock, offset: offset, three: three, math: { bone: bone, at: at, ss: ss, mix: mix, clamp: clamp } };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.USAN_MOTION = api;
 })(typeof window !== 'undefined' ? window : this);
