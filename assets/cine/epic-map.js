@@ -13,7 +13,7 @@ var PLANS={
  'bible-map':{ 0:[[12,46,'abraham',14]], 1:[[13,38,'redsea',17],[43,63,'sinai',13]], 2:[[50.5,71,'canaan',15]], 3:[[1.5,24,'temple',17]], 4:[[8,35,'exile',13],[39.2,54.6,'babylon',13]], 5:[[53,81,'galilee',13],[84,96.5,'jerusalem',13]], 6:[[8,31,'voyage',14,[35.15,35.3]]], 7:[[66,79.5,'storm',13,[19.4,35.4]],[93.2,96.8,'rome',13]] },
  'world-civ-map':{ 0:[[7.5,25,'rivers',12]], 1:[[23,55,'ziggurat',15]], 2:[[53,86,'hammurabi',14]], 3:[[13,63,'pyramid',18]], 4:[[15,61,'indus',16]], 5:[[17,61.5,'shang',18]], 6:[[37,58,'phoenicia',12,[33.4,34.3]],[61,87,'caravan',12]], 7:[[8,99,'compare',32]] }
 };
-var V={three:'../vendor/three-r170.iife.min.js',forge:'geo-forge.js?v=1.0',war:'war-cine.js?v=1.3',mo:'../usan-world/motion.js?v=1.1',kit:'epic-kit.js?v=1.1',arch:'epic-arch.js?v=1.0',bible:'epic-bible.js?v=1.0',civ:'epic-civ.js?v=1.0',fig:'?v=1.0'};
+var V={three:'../vendor/three-r170.iife.min.js',forge:'geo-forge.js?v=1.0',war:'war-cine.js?v=1.3',mo:'../usan-world/motion.js?v=1.2',kit:'epic-kit.js?v=1.2',arch:'epic-arch.js?v=1.0',bible:'epic-bible.js?v=1.0',civ:'epic-civ.js?v=1.0',fig:'?v=1.0'};
 var slug=(location.pathname.match(/([\w-]+-map)(?:\.html)?$/)||[])[1], PLAN=PLANS[slug]; if(!PLAN) return;
 var S={i:-1,w:-1,on:false,busy:false,tok:0,dead:{},cov:false,sig:'',slow:0,n:0,dpr:Math.min(window.devicePixelRatio||1,1.5),tier:'',figs:{},have:'',t0:0,sea:null}, lay=null, st=null, cv=null, note=null;
 var COARSE=false; try{ COARSE=matchMedia('(pointer:coarse)').matches; }catch(e){} var SMALL=Math.min(screen.width||999,screen.height||999)<620;
