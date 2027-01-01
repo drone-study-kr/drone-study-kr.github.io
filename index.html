@@ -9517,7 +9517,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   function load(){
     var pre = D.querySelector('link[rel="preload"][href*="theme-map.json"]');
     var get = function(u){ return fetch(u).then(function(r){ if (!r.ok) throw 0; return r.json(); }); };
-    return Promise.all([get(pre ? pre.href : 'assets/theme-map.json'), get('assets/home-timeline.json?v=63a01bba')]).then(function(d){ setData(d[0], d[1]); });
+    return Promise.all([get(pre ? pre.href : 'assets/theme-map.json'), get('assets/home-timeline.json?v=4e564e4b')]).then(function(d){ setData(d[0], d[1]); });
   }
 
   /* 시간 자: 최근일수록 넓다. 맨 왼쪽 6%는 BC 3500 보다 앞선 때를 한데 모은 자리 */

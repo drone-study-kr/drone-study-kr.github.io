@@ -43,6 +43,7 @@ SHORT = {
     'impact-to-humans-3d': ['충돌에서 인류까지', 'Impact to Humankind', '衝突から人類へ', '從撞擊到人類', '从撞击到人类'],
     'naval-battles-12-3d': ['세계 12대 해전', 'Twelve Sea Battles', '世界12大海戦', '世界十二大海戰', '世界十二大海战'],
     'world-civ-map': ['세계 4대 문명', 'Four Civilizations', '世界四大文明', '世界四大文明', '世界四大文明'],
+    'mountaineering-3d': ['등반의 역사', 'History of Climbing', '登攀の歴史', '登山史', '登山史'],
     'chibi-battle-3d': ['적벽대전', 'Battle of Red Cliffs', '赤壁の戦い', '赤壁之戰', '赤壁之战'],
 }
 # 연도 앞에 붙는 말: 홈 카드에 '전승'이 적힌 작품
