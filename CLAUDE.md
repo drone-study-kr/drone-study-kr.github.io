@@ -100,6 +100,7 @@
 | `assets/map-fix/`, `assets/map-ux.js`, `assets/usannote-quiz-share.js`, `assets/discovery-3d-embed/usannote-gfx-v2.js` | `assets/core-v3.js` 안의 같은 부분 |
 | JS, CSS, JSON, 그림 파일 | 그 파일을 부르는 모든 주소의 `?v=` 값 |
 | `museum/silkroad/models.js` | `museum/silkroad/tools/bake_ao.js`로 `ao.bin`을 다시 굽는다. 무대 그림이 달라지면 `still-*.webp`도 |
+| 작품을 공개하거나 내림, 홈 카드의 제목·연도 | `python3 scripts/build_home_timeline.py`(홈 통합 연표, H09) |
 | 대표 그림 | 이전 그림을 `_backup/`에 보관 |
 | 저장하거나 수집하는 정보 | `privacy.html` 5개국어 문장을 먼저 |
 
@@ -140,7 +141,7 @@
 
 | 첫 글자 | 분야 | 번호 | 검사 명령 |
 |---|---|---|---|
-| H | 홈과 로딩 화면 | 01~08 | `python3 scripts/usan_qa.py --local --spec` |
+| H | 홈과 로딩 화면 | 01~09 | `python3 scripts/usan_qa.py --local --spec` |
 | C | 작품 색과 인트로·아웃트로 색 | 01 | `python3 scripts/usan_qa.py --local --spec` |
 | M | 지도 위의 배, 병사, 유적 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>` |
 | S | 화면 조작과 배치 | 01~25 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09~S11·S14~S22, 대표 작품의 S11·S14·S16·S18·S19, 홈의 S11·S14·S18, 대항해시대 3D의 S13, 3D 영상 9편의 S12·S25, 홈·한국사 지도·대표 작품의 S23, 홈·지도·대표 작품의 S24는 `--spec`에도 들어 있다 |
@@ -160,6 +161,7 @@
 | H06 | 홈 목록 카드에 공유 버튼 0건. 공유는 작품 안에서만 한다 |
 | H07 | 멍 때리기 시계 단추 4개(바늘+숫자, 바늘만, 숫자만, 숨김)는 `360×780`에서 스크롤 없이 잘림 0px, 5개국어 |
 | H08 | 로딩 화면과 홈 첫 화면은 승인한 확정본(`assets/usannote-loader.js` v3.0) 그대로 쓴다: 꼬리를 끌며 떨어지는 0·1 비, 펴지며 숫자를 털어 내는 굵은 흰 우산, 긴 침이 딱딱 움직이다 완료 때 12시에 맞는 금색 시계(`#F2C95E`), 0.25초 페이드. '확정 모양' 구간은 사람이 승인해야 바꾼다. 원본은 `_backup/loader-v3-approved/` |
+| H09 | 홈 `통합 연표`: 공개된 지도·명작관·스페셜을 모두 싣는다. 자료는 `scripts/build_home_timeline.py`가 작품 쪽에서 읽어 `assets/home-timeline.json`으로 만들고, 연도를 손으로 적지 않는다. 역사 연대가 없는 작품만 그 파일의 `OUT`에 까닭을 적고 뺀다. 막대·칩·안내 아이콘의 색은 `assets/theme-map.json`의 6색이고 색 하나에 칩 하나다. 이름은 5개국어 모두 말줄임표로 자르지 않는다(칸 폭은 가장 긴 이름에 맞추고, 너무 길면 `SHORT`에 짧은 표기). 눈금은 `BC 3500 · BC 500 · AD 500 · AD 1500 · AD 2026`, 연도 글은 언제나 `BC`·`AD`를 앞에 붙인다 |
 | C01 | 🔴 작품마다 색은 하나다. `assets/theme-map.json` 한 곳에서 정하고, 홈 카드·탭, 로딩 화면, 404, 인트로·아웃트로 영상(`usannote_` 파일 이름의 navy·burgundy·purple·teal·green·gold)이 모두 그 색을 쓴다. navy `#56779B` 메인·세계사 / burgundy `#A3625A` 전쟁사·제국 / purple `#84709A` 종교·문명·우주·천문 / teal `#46858C` 과학·기술·해양 / green `#5C8468` 자연·생명·지구 / gold `#A67C1A` 경제사·3D 명작관·특별편. 홈 탭: 세계사 navy, 전쟁사 burgundy, 종교·문명과 과학·우주 purple, 경제사와 3D 명작관 gold. 홈 우산 안쪽은 탭 색 60%, 전체 탭은 딥 네이비. 작품을 더하거나 색을 바꾸면 `theme-map.json`과 `usan_qa.py`의 `CLIP`을 함께 고치고 `theme-map.json`의 `?v=`를 올린다. 어긋나면 푸시하지 않는다 |
 | M01 | 지도와 3D 영상 지도: 육지 위의 배 0척. 나일강처럼 강을 다니는 배와 실제로 배를 육지로 옮긴 사건은 예외 |
 | M02 | 지도와 3D 영상 지도: 바다 위의 병사 0명 |
