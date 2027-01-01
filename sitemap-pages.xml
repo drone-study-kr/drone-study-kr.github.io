@@ -7,6 +7,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://usannote.com/a3-timelines.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://usannote.com/auto-lab.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
@@ -39,6 +44,56 @@
   <url>
     <loc>https://usannote.com/mock-exam-200.pdf</loc>
     <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/pdf/a3/usannote-a3-age-of-exploration-en.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/pdf/a3/usannote-a3-age-of-exploration-ko.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/pdf/a3/usannote-a3-korean-history-en.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/pdf/a3/usannote-a3-korean-history-ko.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/pdf/a3/usannote-a3-mongol-empire-en.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/pdf/a3/usannote-a3-mongol-empire-ko.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/pdf/a3/usannote-a3-roman-empire-en.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/pdf/a3/usannote-a3-roman-empire-ko.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/pdf/a3/usannote-a3-silk-road-en.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://usannote.com/pdf/a3/usannote-a3-silk-road-ko.pdf</loc>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
