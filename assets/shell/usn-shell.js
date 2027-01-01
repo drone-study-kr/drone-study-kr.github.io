@@ -799,3 +799,11 @@ if(d.readyState==='complete') boot(); else w.addEventListener('load',boot);
 U.state=function(){ return {fold:MAP?fold:null,top:!!top,slug:U.slug,z:U.z,zt:U.zt,eco:U.eco,gfx:U.gfx,fps:U.fps,hid:hid,slim:slim,auto:autoOn(),pin:pinned(),locked:!!(w.UsannoteHUD&&UsannoteHUD.lock&&UsannoteHUD.lock.on())}; };
 }
 })(window,document);
+
+/* GA4 방문 통계 (G-197KW0RWWZ) — 이 파일을 읽는 홈·지도·명작관·스페셜 전체를 한 곳에서 덮는다. 다른 로더가 먼저 실렸으면 건너뛴다 */
+(function(w,d){
+if(w.__usnGA) return; w.__usnGA=1;
+w.dataLayer=w.dataLayer||[]; w.gtag=w.gtag||function(){ w.dataLayer.push(arguments); };
+w.gtag('js', new Date()); w.gtag('config','G-197KW0RWWZ');
+var g=d.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=G-197KW0RWWZ'; d.head.appendChild(g);
+})(window,document);
