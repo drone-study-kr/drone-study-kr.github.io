@@ -171,7 +171,7 @@ if(NODE){
 var doc=document, root=doc.documentElement, me=doc.currentScript, BASE=(me&&me.src||location.href).replace(/[?#].*$/,'').replace(/[^\/]*$/,''), QS=new URLSearchParams(location.search), MOD=[], CLEAN=QS.get('clean')==='1', PV60=QS.get('preview')==='60';   /* 홈의 60초 미리보기: ui.preview60 이 있는 편만 */
 if(!PV60) root.classList.add('us-boot');
 /* 공용 단어장(assets/usannote-wordbook.js): 지도 9편은 HTML 이 아니라 여기서 부른다. 단어장을 고치면 아래 WB 값을 함께 올린다 */
-if(!CLEAN&&!PV60) (function(){ var WB='15', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
+if(!CLEAN&&!PV60) (function(){ var WB='16', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
   j=doc.createElement('script'); j.async=false; j.setAttribute('data-work',m[1]); j.src=BASE+'usannote-wordbook.js?v='+WB; doc.head.appendChild(j); })();
 /* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
 var CSS_BOOT=String.raw`/* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
@@ -7292,7 +7292,7 @@ return {
   pins:[{ref:3,startPct:0,coord:[124.03,10.325],side:'top'}]}}],
 /* 7장면 · 포토시 은광 도시 */
 6:[{a:15.3,b:19.7,sec:[8,10],kind:'civilization',amb:'naval',quiet:true,cfg:{
-  stage:{bounds:[-68.4,-21.4,-63.4,-17.6],land:'all',ground:'desert',relief:.8,snow:false,sky:[{atPct:0,preset:'dawn'},{atPct:40,preset:'day'},{atPct:74,preset:'dusk'},{atPct:100,preset:'night'}],
+  stage:{bounds:[-68.4,-21.4,-63.4,-17.6],land:'all',ground:'desert',relief:.8,snow:false,bloom:.5,sky:[{atPct:0,preset:'dawn'},{atPct:40,preset:'day'},{atPct:74,preset:'dusk'},{atPct:100,preset:'night'}],
     peaks:[{coord:[-65.55,-19.95],height:9,radius:11}],
     camera:[{atPct:0,center:[-65.8,-19.6],zoom:2.4,yaw:-30,pitch:24},{atPct:60,center:[-65.85,-19.5],zoom:2.9,yaw:4,pitch:22},{atPct:100,center:[-66,-19.4],zoom:2.0,yaw:16,pitch:32}]},
   effects:[{module:'civilization',type:'settlement',startPct:0,endPct:78,coords:[[-65.95,-19.3]],count:120,radius:13,color:'#c97a4e'},{module:'civilization',type:'citylights',startPct:58,endPct:92,coords:[[-65.95,-19.3]],count:420,radius:12},
@@ -7356,7 +7356,7 @@ function config(i,w){ if(w[4]) return extra(i,w[4]); var L=path(i,w); if(!L) ret
     camera:[{atPct:0,center:at(.02),zoom:1.5*z,yaw:-16,pitch:34},{atPct:46,center:at(.38),zoom:2.4*z,yaw:8,pitch:24},{atPct:100,center:at(.86),zoom:1.7*z,yaw:16,pitch:32}]}, effects:w[3](L)}; }
 
 /* ═ 세우기·치우기 ═ */
-function core(){ return core.p||(core.p=new Promise(function(ok,no){ if(window.UsanFX) return ok(); var s=doc.createElement('script'); s.src=BASE+'fx-core.js?v=1.3'; s.onload=ok; s.onerror=function(){ core.p=null; no(new Error('fx-core.js')); }; doc.head.appendChild(s); })); }
+function core(){ return core.p||(core.p=new Promise(function(ok,no){ if(window.UsanFX) return ok(); var s=doc.createElement('script'); s.src=BASE+'fx-core.js?v=1.4'; s.onload=ok; s.onerror=function(){ core.p=null; no(new Error('fx-core.js')); }; doc.head.appendChild(s); })); }
 function cover(b){ var g=G3(); if(S.cov===b) return; S.cov=b; if(window.USAN_STAGE) USAN_STAGE.cover=b; if(g&&g.sg) g.sg.loop(!b); }
 /* soft: 장면이 바뀔 때. 보이던 연출은 바로 지우지 않고 크로스페이드와 같은 0.42초 동안 걷어 낸다 */
 function clear(soft){ S.tok++; S.busy=false; S.w=-1; if(S.cov) cover(false); var old=soft&&S.on&&lay&&+lay.style.opacity>.05?lay:null; if(old){ old.style.transition='opacity .42s cubic-bezier(.4,0,.3,1)'; old.getBoundingClientRect(); old.style.opacity='0'; lay=null; } if(fx){ var q=fx, kill=function(){ try{ q.destroy(); }catch(e){} }; fx=null; if(old) setTimeout(function(){ kill(); old.remove(); },480); else kill(); } if(lay){ lay.remove(); lay=null; } S.on=false; root.classList.remove('dfx-on'); }
@@ -16683,7 +16683,7 @@ var D=window.USAN_REGION_DIR={
 var lay=null, fx=null, now=-1, tok=0, sig='', bad={};
 function drop(){ tok++; now=-1; sig=''; if(window.HIST_BOX) HIST_BOX.units=[]; if(fx){ try{ fx.destroy(); }catch(e){} fx=null; } if(lay){ lay.remove(); lay=null; } }
 /* 연출 블록(fx-core)과 이 편의 추가 묶음(reveal.libs)을 적은 순서대로 불러온다 */
-var LIB=0; (function(){ var L=['fx-modules/fx-core.js?v=1.3'].concat(EP.reveal.libs||[]), left=L.length; L.forEach(function(u){ var t=document.createElement('script'); t.async=false; t.src=A(u); t.onload=t.onerror=function(){ if(--left) return; LIB=window.UsanFX?1:0; var g=G(); if(g&&g.sg) g.sg.rebuild(); }; document.head.appendChild(t); }); })();
+var LIB=0; (function(){ var L=['fx-modules/fx-core.js?v=1.4'].concat(EP.reveal.libs||[]), left=L.length; L.forEach(function(u){ var t=document.createElement('script'); t.async=false; t.src=A(u); t.onload=t.onerror=function(){ if(--left) return; LIB=window.UsanFX?1:0; var g=G(); if(g&&g.sg) g.sg.rebuild(); }; document.head.appendChild(t); }); })();
 function raise(i){
   drop(); now=i; var s=sp(i), F=window.UsanFX, me=tok, host=document.getElementById('globeLayer'); if(!s||!s.fx||!s.fx.length||!F||!host||bad[i]) return;
   lay=document.createElement('div'); lay.className='region-fx'; lay.setAttribute('aria-hidden','true'); host.insertBefore(lay,document.getElementById('globeLinks'));

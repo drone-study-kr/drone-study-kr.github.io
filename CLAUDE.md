@@ -136,8 +136,9 @@
 | C | 작품 색과 인트로·아웃트로 색 | 01 | `python3 scripts/usan_qa.py --local --spec` |
 | M | 지도 위의 배, 병사, 유적 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>` |
 | S | 화면 조작과 배치 | 01~23 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09·S10·S15~S19·S22와 대표 작품의 S11·S16·S18·S19, 대항해시대 3D의 S12·S13, 십자군 3D의 S12, 홈·지도·대표 작품의 S23은 `--spec`에도 들어 있다 |
-| T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~07 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T07은 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
+| T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~09 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T09는 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
 | A | 해설, 낭독, 자막 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
+| V | 연속 프레임(검은 프레임, 휘도 급변) | 02 | `python3 scripts/usan_qa.py --local --only exploration-map`. `--spec`에도 들어 있다 |
 | W | 탈점토 화질 | 03 | `python3 scripts/anti_clay_qa.py --only <파일 이름>` |
 | P | 설치, 사이트맵, 링크, 검색 자료 | 01~04 | `--spec`에 포함. 따로는 `python3 scripts/build_sitemap.py --check`, `python3 scripts/check_assets.py --strict`, `python3 scripts/build_search.py --check` |
 
@@ -183,6 +184,8 @@
 | T05 | 받아쓰기가 있는 편: 자막과 녹음의 길이(어긋남 0.5초부터 🟡, 1초부터 🔴)·문장 수·날짜와 인원이 같다. 받아쓰기는 `scripts/qa_rules/transcripts/<편>.json`에 둔다 |
 | T06 | 연도: 기원전·서기 표기가 빠지거나 뒤바뀌지 않고, 시작이 종료보다 늦지 않으며, 같은 사건은 모든 편에서 같은 해다 |
 | T07 | 좌표: `[경도, 위도]` 차례, 경도 ±180(날짜변경선을 넘겨 이어 그릴 때만 ±270), 위도 ±90. 바다 사건이 아닌 핀이 해안에서 25km 넘게 바다로 나가면 확인한다 |
+| T08 | 한국어 조사는 받침에 맞춘다: `800명로` → `800명으로`. 수와 단위 뒤는 🔴, 그 밖의 낱말은 🟡. 조사처럼 보이는 낱말(`항로`, `가을`)은 `timeline_checks.json`의 `particles`에 더한다 |
+| T09 | 여러 편의 사건을 모은 연표(지구 타임머신에 압축해 넣은 자료)도 본다: 같은 사건과 같은 지명은 작품이 달라도 좌표가 같고, 수도의 함락과 나라의 멸망을 구분한다(임안 함락 1276년, 남송 멸망 1279년). 목록은 같은 파일의 `same_event`와 `fall_vs_end` |
 | A01 | 해설 MP3 -14 LUFS ±1, 최대 피크 -1.5 dBTP 이하, 무음과 0바이트 없음 |
 | A02 | 낭독 `specials/<작품>/audio/<언어>/narration.mp3`는 `scripts/build_narration.py`로 만든다. 48 kHz 모노 128 kbps, -14 LUFS ±0.5, 자막과 오차 0.1초 이내, 0~3초 훅과 엔딩 잘림 0, `media.json`의 `audioOffset` 일치 |
 | A03 | 지도 해설 자막은 녹음이 실제로 말한 문장을 말하는 시각에 띄운다. 어긋남 0.5초 미만(0.5초부터 🟡, 1초부터 🔴). 시각표는 `episodes/<편>/episode.json`의 `audio.cues`에 5개국어로 두고, 녹음을 바꾸면 시각표와 `md5`를 함께 고친다 |
@@ -191,6 +194,7 @@
 | S20 | 지도 9편의 명언은 머리글 바로 아래의 얇은 배너 한 줄로 띄운다. 머리글과 하단 바 사이에 보이는 지도에서 세로 가운데 60%는 언제나 비운다(가림 0%). 배너는 읽을 시간(5.5~12초)이나 그 말이 끝나면 저절로 사라진다. 버튼은 명언집에 담는 별표(☆/★)와 `OFF` 둘만 둔다. `OFF`를 누르면 모든 지도에서 명언이 뜨지 않고, `⚙` 설정의 `명언` 스위치로만 다시 켠다. 날짜와 설명은 글을 누르면 펼쳐진다. 자리는 `assets/shell/usn-shell.js`의 `seatQuote` 한 곳에서만 바꾼다 |
 | S21 | 지도 9편의 장면 전환은 크로스페이드 한 번(0.42초)으로 한다. 지도 캔버스, 머리글, 범례, 자막 칸을 다시 만들지 않고, 새 장면은 첫 문장이 가리키는 지점에서 바로 시작한다. 전환 방식은 `assets/core-v3.js`의 `USN.fade` 한 곳에서만 바꾼다 |
 | S23 | `🔍` 바로열기(통합 검색): 홈, 지도, 명작관, 스페셜, 대항해시대 3D의 `⚙` 바로 왼쪽에 같은 크기·같은 높이·같은 테두리 색으로 늘 있고, 누르는 자리는 44px 이상이며 `⚙`의 누르는 자리와 겹치지 않는다. 누르거나 `/`를 치면 열리고 입력칸에 초점이 간다. 뒤로 가기는 창만 닫고 주소는 그대로다. 결과는 작품 → 사건/장면 → 명언 → 단어 차례이고 지도 장면은 `?scene=번호&lang=언어` 주소로 연다. 찾기 한 번은 0.1초 안, 머리줄과 고른 줄은 장르 색 60%. 외부 API와 서버를 부르지 않는다. `?clean=1`과 60초 미리보기, 멍 때리기 화면에는 없다 |
+| V02 | 🔴 연속 프레임: `usan_qa.py`의 `BLACKOUT`에 적은 장면(지금은 대항해시대 지도 7장면)을 `울트라 · 풀 연출`로 `390×844`, `844×390`에서 처음부터 끝까지 초당 12장씩 이어서 재어 검은 프레임과 휘도 급변 0건. 아직 나타나지 않은 물체는 0에 가깝게 줄여 두지 말고 그리지 않는다(화소보다 작은 삼각형은 NaN이 되어 빛 번짐을 타고 화면 전체를 검게 만든다). 빛 번짐을 쓰는 3D는 그 앞에서 NaN 화소를 막는다 |
 | P01 | 설치와 오프라인: `manifest.json`의 필수 값과 192·512·maskable 아이콘이 실제 크기와 같고, `sw.js`는 문법 오류가 없으며 옛 저장소를 지우고, 소리와 영상을 저장하지 않고, 끊겼을 때 `offline.html`을 보여 준다. 저장 방식을 바꾸면 `sw.js`의 `VERSION`을 올린다 |
 | P02 | 사이트맵의 주소 = canonical이 있는 공개 페이지. 페이지를 더하거나 지우면 `python3 scripts/build_sitemap.py`를 한 번 돌리고 함께 커밋한다 |
 | P03 | 깨진 내부 링크, 없는 그림·JSON·SRT·MP3 참조, JSON 문법 오류 0건(`scripts/check_assets.py`) |

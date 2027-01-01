@@ -25,7 +25,7 @@ return {
   pins:[{ref:3,startPct:0,coord:[124.03,10.325],side:'top'}]}}],
 /* 7장면 · 포토시 은광 도시 */
 6:[{a:15.3,b:19.7,sec:[8,10],kind:'civilization',amb:'naval',quiet:true,cfg:{
-  stage:{bounds:[-68.4,-21.4,-63.4,-17.6],land:'all',ground:'desert',relief:.8,snow:false,sky:[{atPct:0,preset:'dawn'},{atPct:40,preset:'day'},{atPct:74,preset:'dusk'},{atPct:100,preset:'night'}],
+  stage:{bounds:[-68.4,-21.4,-63.4,-17.6],land:'all',ground:'desert',relief:.8,snow:false,bloom:.5,sky:[{atPct:0,preset:'dawn'},{atPct:40,preset:'day'},{atPct:74,preset:'dusk'},{atPct:100,preset:'night'}],
     peaks:[{coord:[-65.55,-19.95],height:9,radius:11}],
     camera:[{atPct:0,center:[-65.8,-19.6],zoom:2.4,yaw:-30,pitch:24},{atPct:60,center:[-65.85,-19.5],zoom:2.9,yaw:4,pitch:22},{atPct:100,center:[-66,-19.4],zoom:2.0,yaw:16,pitch:32}]},
   effects:[{module:'civilization',type:'settlement',startPct:0,endPct:78,coords:[[-65.95,-19.3]],count:120,radius:13,color:'#c97a4e'},{module:'civilization',type:'citylights',startPct:58,endPct:92,coords:[[-65.95,-19.3]],count:420,radius:12},
