@@ -11,12 +11,12 @@ export function makeSea(U, T, sky, o) {
   const p0 = Fn(() => { const r = exp(positionGeometry.y.mul(6.6)).sub(1).div(Math.exp(6.6) - 1).mul(15000).add(U.near), a = positionGeometry.x.mul(U.spread), f = U.fwd; return U.foot.add(f.mul(cos(a)).add(vec2(f.y.negate(), f.x).mul(sin(a))).mul(r)); })(), P = varying(p0, 'vSeaP');
   /* 해변: 물가까지의 거리(바다 쪽 +) → 깊이 0~1 */
   const shoal = p => U.beach.w.greaterThan(.5).select(sat(dot(p, U.beach.xy).sub(U.beach.z).div(U.beachL)), float(1));
-  mat.positionNode = Fn(() => { const q = p0.toVar(), w = vec3(q.x, 0, q.y).toVar(), d = length(q.sub(U.foot)), sh = shoal(q).toVar(); Loop(8, ({ i }) => { const a = A.element(i), b = B.element(i), k = smoothstep(260, 70, d.mul(a.z)), ph = a.z.mul(dot(a.xy, q)).sub(b.x), am = a.w.mul(k).mul(mix(.22, 1, sh)), c = cos(ph).mul(b.y).mul(am); w.addAssign(vec3(a.x.mul(c), sin(ph).mul(am), a.y.mul(c))); }); return w; })();
+  mat.positionNode = Fn(() => { const q = p0.toVar(), w = vec3(q.x, 0, q.y).toVar(), d = length(q.sub(U.foot)), sh = shoal(q).toVar(); Loop(8, ({ i }) => { const a = A.element(i), b = B.element(i), k = smoothstep(260, 70, d.mul(a.z)), ph = a.z.mul(dot(a.xy, q)).sub(b.x), am = a.w.mul(k).mul(mix(U.shoal, 1, sh)), c = cos(ph).mul(b.y).mul(am); w.addAssign(vec3(a.x.mul(c), sin(ph).mul(am), a.y.mul(c))); }); return w; })();
   const rt = new RenderTarget(16, 9, { type: HalfFloatType, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, samples: 0 }), rT = texture(rt.texture);
   const ggx = (c, r) => { const a = r.mul(r), d = c.mul(c).mul(a.sub(1)).add(1); return a.div(d.mul(d).mul(Math.PI)); };
   mat.colorNode = Fn(() => {
     const W = positionWorld, toW = W.sub(cameraPosition).toVar(), D = length(toW).toVar(), v = toW.div(D).toVar(), q = P.toVar(), fw = max(length(fwidth(q)).mul(.7), 5e-4).toVar(), N = vec3(0, 1, 0).toVar(), jx = float(0).toVar(), jz = float(0).toVar(), jw = float(0).toVar(), sh = shoal(q).toVar();
-    Loop(8, ({ i }) => { const a = A.element(i), b = B.element(i), lod = smoothstep(2.6, .9, a.z.mul(fw)), ph = a.z.mul(dot(a.xy, q)).sub(b.x), ka = a.z.mul(a.w).mul(lod).mul(mix(.22, 1, sh)).toVar(), s = sin(ph), c = cos(ph), j = b.y.mul(ka).mul(s).toVar(); N.subAssign(vec3(a.x.mul(ka).mul(c), j, a.y.mul(ka).mul(c))); jx.addAssign(a.x.mul(a.x).mul(j)); jz.addAssign(a.y.mul(a.y).mul(j)); jw.addAssign(a.x.mul(a.y).mul(j)); });
+    Loop(8, ({ i }) => { const a = A.element(i), b = B.element(i), lod = smoothstep(2.6, .9, a.z.mul(fw)), ph = a.z.mul(dot(a.xy, q)).sub(b.x), ka = a.z.mul(a.w).mul(lod).mul(mix(U.shoal, 1, sh)).toVar(), s = sin(ph), c = cos(ph), j = b.y.mul(ka).mul(s).toVar(); N.subAssign(vec3(a.x.mul(ka).mul(c), j, a.y.mul(ka).mul(c))); jx.addAssign(a.x.mul(a.x).mul(j)); jz.addAssign(a.y.mul(a.y).mul(j)); jw.addAssign(a.x.mul(a.y).mul(j)); });
     const J = float(1).sub(jx).mul(float(1).sub(jz)).sub(jw.mul(jw)).toVar(), g = q.add(U.off), wd = U.wd, x = vec2(dot(g, wd), dot(g, vec2(wd.y.negate(), wd.x))).toVar(), t = U.t;
     const R = (k, r, sp) => texture(T.ripple, (r ? vec2(x.x.mul(r[0]).sub(x.y.mul(r[1])), x.x.mul(r[1]).add(x.y.mul(r[0]))) : x).mul(k).add(vec2(t.mul(sp[0]), t.mul(sp[1]))));
     const a1 = R(.0125, 0, [-.016, 0]), a2 = R(.047, 0, [-.04, .006]), a3 = R(.128, [.8, .6], [-.075, .021]), a4 = R(.41, [.6, -.8], [-.13, -.05]), gust = R(.0031, 0, [-.01, .003]).b.toVar(), ch = U.chop.mul(gust.mul(1.15).add(.42)).toVar(), l1 = smoothstep(26, 5, fw), l2 = smoothstep(7, 1, fw), l3 = smoothstep(.6, .05, fw);
@@ -46,7 +46,7 @@ export function makeSea(U, T, sky, o) {
   })();
   const mesh = new Mesh(grid(o.lite ? 260 : 440, o.lite ? 200 : 340), mat); mesh.frustumCulled = false;
   let W = [], amp = 0; const G = 9.81;
-  return { mesh, mat, rt, H, K,
+  return { mesh, mat, rt, H, K, mirror: rT,
     /* waves: [[파장, 높이, 방향°, 뾰족함]] */
     setup(waves) { amp = 0; W = waves.map((z, i) => { const k = 2 * Math.PI / z[0], a = z[2] * Math.PI / 180, om = Math.sqrt(G * k); amp += z[1]; return { k, a: z[1], x: Math.cos(a), z: Math.sin(a), q: Math.min(1, z[3] / (k * z[1] * 8)), ph: t => om * t + i * 1.913 }; }); W.forEach((w, i) => A.array[i].set(w.x, w.z, w.k, w.a)); U.crest.value = amp * .55; },
     tick(t) { W.forEach((w, i) => B.array[i].set(w.ph(t) % (2 * Math.PI), w.q, 0, 0)); },
