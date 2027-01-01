@@ -7,14 +7,14 @@ html.ux-land.land-ccw #usnRoot{ left:0; top:100vh; transform:rotate(-90deg); }
 .usn-cells svg{ width:20px; height:20px; display:block; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.700; stroke-linecap:round; stroke-linejoin:round; }
 
 /* 1. 서명 */
-html.usn .usn-wm{ position:fixed; inset:auto calc(12px + var(--usn-r) + var(--usn-wr,0px) + env(safe-area-inset-right,0px)) var(--usn-wb,10px) auto; display:inline-flex; align-items:center; gap:5px; width:auto; height:auto; min-width:0; min-height:0; margin:0; padding:0; border:0; background:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; color:#F3E3B8; opacity:.86; line-height:1; letter-spacing:-.01em; white-space:nowrap; user-select:none; -webkit-user-select:none; pointer-events:none; transform:none; transition:bottom .25s ease; }
+html.usn .usn-wm{ position:fixed; inset:auto calc(12px + var(--usn-r) + var(--usn-wr,0px) + env(safe-area-inset-right,0px)) var(--usn-wb,10px) auto; display:inline-flex; align-items:center; gap:5px; width:auto; height:auto; min-width:0; min-height:0; margin:0; padding:0; border:0; background:none; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; color:#D3D7DE; opacity:1; line-height:1; letter-spacing:-.01em; white-space:nowrap; user-select:none; -webkit-user-select:none; pointer-events:none; transform:none; transition:bottom .25s ease; }
 html.usn button.usn-wm{ pointer-events:auto; } html.usn button.usn-wm::before{ content:""; position:absolute; inset:-13px -10px -10px; }
 html.usn button.usn-wm:focus-visible{ outline:2px solid var(--usn-gold); outline-offset:4px; border-radius:4px; }
-.usn-wm b{ font-weight:800; text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.35); }
+.usn-wm b{ font-weight:700; opacity:.5; text-shadow:0 1px 2px rgba(0,0,0,.45); }   /* 연회색 50%(허용 45~55%), 규격 S25 */
 /* 경계 자료 출처: 서명과 따로, 그 아래 줄 */
 .usn-src{ position:fixed; right:calc(12px + var(--usn-r) + var(--usn-wr,0px) + env(safe-area-inset-right,0px)); bottom:var(--usn-srb,10px); max-width:220px; text-align:right; font-size:10px; font-weight:500; line-height:1.200; color:#D9D3C4; opacity:.7; text-shadow:0 1px 2px rgba(0,0,0,.8); white-space:nowrap; pointer-events:none; transition:bottom .25s ease; }
 /* 우산 그림은 64×64 칸이고 둘레에 0·1 비가 내린다. 바깥 여백만큼 당겨 글자와의 간격과 줄 높이는 우산 크기(1.7em)로 잡는다 */
-.usn-umb{ position:relative; width:2.654em; height:2.654em; margin:-.601em -.477em -.352em; flex:0 0 auto; display:block; pointer-events:none; } .usn-umb svg{ display:block; width:100%; height:100%; overflow:visible; fill:none; stroke:currentColor; stroke-width:2.600; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1.500px rgba(0,0,0,.75)); } .usn-umb svg path:first-child{ fill:var(--usn-cat,transparent); fill-opacity:.6; }
+.usn-umb{ position:relative; width:2.654em; height:2.654em; margin:-.601em -.477em -.352em; flex:0 0 auto; display:block; pointer-events:none; } .usn-umb svg{ display:block; width:100%; height:100%; overflow:visible; fill:none; stroke:currentColor; stroke-opacity:.55; stroke-width:2.600; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)); } .usn-umb svg path:first-child{ fill:var(--usn-cat,transparent); fill-opacity:.6; }
 
 /* 3. ⚙ 와 패널 ═ 접힌 ⚙ 의 자리(위 12px · 오른쪽 12px)와 움직임은 usn-shell.js 의 USN_GEAR · capPos 가 정한다. 여기서는 패널 안쪽만 그린다
    색: --usn-panel-s 바탕 · --usn-edge 테두리 · --usn-soft 켜진 칩 바탕 · --usn-accent 켜진 글자 · --usn-cat 스위치. theme-map.json 의 지금 장르에서 온다. 없으면 딥 네이비 */
