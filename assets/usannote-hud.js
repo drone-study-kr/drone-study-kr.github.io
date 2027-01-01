@@ -613,12 +613,30 @@
       for (var i = 0; i < l.length; i++) { try { if (l[i].on()) return l[i]; } catch (e) {} }
       return null;
     }
+    /* 이 장면에 녹음이 실제로 있을 때만 해설로 들어간다. 없는 편에서 들어가면 장면이 끝(100%)으로 튀었다가 되돌아온다(규격 S30) */
+    var dead = {};
+    function src() { try { var i = ROME.cur(), u = USN.slot(i, 'ko'); return window.USAN_LANG_AUDIO && u ? USAN_LANG_AUDIO.url(i, u) : u; } catch (e) { return null; } }
+    function voiced() { var u = src(); return u === null || (!!u && !dead[u]); }
+    function stage() { try { return window.USAN_DGATE ? USAN_DGATE.state() : null; } catch (e) { return null; } }
+    /* 녹음을 받지 못하면(시작도 못 했을 때) 해설을 거두고, 보던 자리에서 소리 없는 단계 재생을 잇는다 */
+    var from = null;
+    document.addEventListener('error', function (e) {
+      var a = e.target, b = $('#docentAllBtn'), z = from;
+      if (!a || a.id !== 'docentAudio' || a.currentTime > .05 || !a.getAttribute('src')) return;
+      dead[a.getAttribute('src')] = 1; if (z === null) return; from = null;
+      if (b && b.getAttribute('data-on') === 'true') { window.USAN_VOICE_PASS = true; try { b.click(); } finally { window.USAN_VOICE_PASS = false; } }
+      try { USAN_DGATE.seek(z); USAN_DGATE.play(); } catch (x) {}
+    }, true);
     function start(g) {
-      var b = $('#docentAllBtn');
-      if (!b) return false;
+      var b = $('#docentAllBtn'), a = $('#docentAudio'), held = !!(window.USN && USN.hold), st = stage(), p = g.pct ? g.pct() : st && typeof st.pct === 'number' ? st.pct : 0;
+      if (!b || !voiced()) return false;
       window.USAN_VOICE_PASS = true;
       try { b.click(); } finally { window.USAN_VOICE_PASS = false; }
       if (!narrating()) return false;
+      if (held) return true;                          /* 멈췄던 해설은 그 자리부터. 장면을 다시 열지 않는다 */
+      from = p;
+      /* 소리 없이 보던 중이면 해설도 그만큼 지난 자리에서 시작한다. 처음으로 되감지 않는다 */
+      if (a && p > 2 && p < 97) { var go = function () { try { if (a.duration && a.currentTime < a.duration * p / 100) a.currentTime = a.duration * p / 100; } catch (e) {} }; if (a.readyState > 0) go(); else { try { var C = USN.cues(ROME.cur()); if (C) a.currentTime = C[C.length - 1][1] * p / 100; } catch (e) {} a.addEventListener('loadedmetadata', go, { once: true }); } }
       try { g.full(); } catch (e) {}
       return true;
     }
@@ -634,9 +652,13 @@
         return;
       }
       if (!e.target.closest('#gvPlay,#widePlayBtn,#docentBtn,#docentAllBtn')) return;
-      var g = soundOn() && !narrating() ? gate() : null, was = pressed;
+      var held = !!(window.USN && USN.hold), a = $('#docentAudio'), on = soundOn(), G = gate();
+      var g = on && !narrating() ? G : null;
       pressed = true;
-      if (!g || (was && g.playing())) return;
+      /* 해설을 멈춘 뒤 소리를 끄고 누르면, 그만큼 지난 자리에서 단계 재생을 잇는다 */
+      if (!on && held && G && a && a.duration && !narrating()) { var at = Math.min(99, a.currentTime / a.duration * 100); try { if (G.seek) G.seek(at); else USAN_DGATE.seek(at); } catch (x) {} if (window.USN) USN.hold = false; return; }
+      /* 재생 중(⏸)에 누르면 언제나 일시정지다 */
+      if (!g || g.playing()) return;
       if (start(g)) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
   }
