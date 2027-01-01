@@ -17,16 +17,16 @@
  },
  "bible-map.html": {
   "verdict": "PASS",
-  "score": 87,
-  "hash": "6a70b614e0feb745",
+  "score": 86,
+  "hash": "7626dc75755a503e",
   "date": "2027-01-01",
   "scenes": [
-   90,
-   90,
    88,
-   82,
+   88,
+   88,
+   81,
    89,
-   84,
+   83,
    96
   ],
   "why": []
@@ -34,16 +34,16 @@
  "crusades-map.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "74abd458eb93d818",
+  "hash": "80e5d30c640dd14f",
   "date": "2027-01-01",
   "scenes": [
-   91,
    93,
-   92,
    96,
-   90,
-   92,
-   82
+   93,
+   96,
+   89,
+   93,
+   83
   ],
   "why": []
  },
@@ -412,15 +412,15 @@
  },
  "world-civ-map.html": {
   "verdict": "PASS",
-  "score": 89,
-  "hash": "9b938dedbc223478",
+  "score": 88,
+  "hash": "f3476892b724d2cf",
   "date": "2027-01-01",
   "scenes": [
-   85,
+   84,
    95,
-   85,
+   84,
    90,
-   87,
+   86,
    94,
    95
   ],

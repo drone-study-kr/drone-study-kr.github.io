@@ -99,7 +99,7 @@
   det.onclick = function () { dock.classList.toggle('more'); paint(); seat(); relayout(); };
   x.onclick = function () { dock.classList.remove('more'); var b = q(P.x); if (b) b.click(); };
   /* 자막(usannote-hud.js)을 켜면 body 가 자막 띠만큼 짧아지고 고정 요소의 기준이 된다 */
-  function floor() { return R.classList.contains('mhud-cc') ? Math.round(D.body.getBoundingClientRect().bottom) : innerHeight; }
+  function floor() { return R.classList.contains('mhud-cc') || R.classList.contains('usn-foot') ? Math.round(D.body.getBoundingClientRect().bottom) : innerHeight; }
   /* 아래 막대 위에 올라앉는다 */
   var seatB = '';
   function seat() {
