@@ -831,7 +831,7 @@ def umbrella_static(R, root):
     if live:
         if re.search(r'\b(?:flap|refold)\b|FOLD\s*=', code):
             bad.append('assets/usannote-logo-live.js: 우산을 다시 접는 코드가 있음(펼치기는 처음 한 번만)')
-        if 'busy = !open' in code and len(re.findall(r'\bbusy = ', code)) > 2:
+        if 'busy = !open' in code and len(re.findall(r'(?<![.\w])busy = ', code)) > 2:
             bad.append('assets/usannote-logo-live.js: 펼치는 동작이 다시 시작될 수 있음')
     if css:
         m = re.search(r'\n(html\.usn \.usn-wm\.usn-wm\{[^}]*\})', css)
@@ -843,7 +843,15 @@ def umbrella_static(R, root):
             rel = os.path.relpath(f, root)
             if rel.startswith(('_backup', '.git')):
                 continue
-            for a in re.findall(r'([^{}]*\.usn-wm(?![\w-])[^{}]*)\{([^{}]*)\}', re.sub(r'/\*.*?\*/', '', open(f, encoding='utf-8', errors='replace').read(), flags=re.S)):
+            t = open(f, encoding='utf-8', errors='replace').read()
+            if '.usn-wm' not in t:
+                continue
+            t, rules = re.sub(r'/\*.*?\*/', '', t, flags=re.S), []
+            for m in re.finditer(r'\.usn-wm(?![\w-])', t):      # 선택자 앞뒤의 괄호까지만 본다. 글꼴이 박힌 큰 파일에서도 빠르다
+                i, j = max(t.rfind(c, 0, m.start()) for c in '{}>'), t.find('{', m.end())
+                if 0 < j < m.end() + 400 and '}' not in t[m.end():j]:
+                    rules.append((t[i + 1:j], t[j + 1:t.find('}', j)]))
+            for a in rules:
                 own = rel == 'assets/shell/usn-shell.css' and '.usn-wm.usn-wm' in a[0]
                 if not own and not re.search(r'\.usn-wm(?::{1,2}[\w-]+|\s+\w)[^,]*$', a[0].strip()) and re.search(r'(?:^|;|\s)(?:position|inset|top|right|bottom|left|margin[\w-]*|transform|translate|background[\w-]*|border[\w-]*|visibility|display)\s*:', a[1]):
                     bad.append('%s: 서명의 자리나 모양을 따로 바꿈 %s' % (rel, a[0].strip()[-60:]))
@@ -924,10 +932,10 @@ def old_mark_static(R, root):
             hit.append('%s: fill %s' % (rel, c.group(1)))
         # 2027-01-01 에 폐기한 모양: 앱 아이콘(금테 상자)을 페이지 안에 그림으로 넣은 것, 금색 손잡이를 단 상자 우산
         if not rel.startswith('icons'):
-            hit += ['%s: 금테 상자 아이콘을 페이지에 넣음' % rel] * len(re.findall(r'<img\b[^>]*src=\\?["\'][^"\']*(?:icon|favicon)(?:-bv\d)?\.svg|<img src="\{\{ICON\}\}"', s))
+            hit += ['%s: 금테 상자 아이콘을 페이지에 넣음' % rel for g in re.findall(r'<img\b[^>]{0,300}', s) if re.search(r'src=\\?["\'](?:[^"\']*(?:icon|favicon)(?:-bv\d)?\.svg|\{\{ICON\}\})|icons/icon', g)]
             hit += ['%s: 옛 변형 우산(손잡이만 금색)' % rel] * len(re.findall(r'M256 116 ?C158 116', s))
             if not rel.startswith(('favicon', 'assets/brand')):
-                hit += ['%s: 테두리 상자를 두른 우산' % rel] * len(re.findall(r'<svg\b[^>]*>(?:(?!</svg>).){0,300}?<rect\b[^>]*rx=[^>]*>(?:(?!</svg>).){0,900}?d=\\?["\']M(?:14 38c0-10|32 20c10 0)', s, flags=re.S))
+                hit += ['%s: 테두리 상자를 두른 우산' % rel for g in re.findall(r'<svg\b.{0,6000}?</svg>', s, flags=re.S) if re.search(r'<rect\b[^>]*\brx=', g) and re.search(r'\bd=\\?["\']M(?:14 38c0-10|32 20c10 0)', g)]
     umbrella_static(R, root)
     n = Counter(hit)
     R.add('규격', RED if n else GRN, '사이트 전체', 'H04 구형 노란 채움 우산을 직접 칠한 코드 %d곳' % sum(n.values()) if n else 'H04 구형 노란 채움 우산 코드 0', '', ['%s%s' % (k, ' ×%d' % c if c > 1 else '') for k, c in n.items()])
