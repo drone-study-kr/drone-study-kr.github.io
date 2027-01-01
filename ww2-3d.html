@@ -1202,9 +1202,9 @@ function start(){
 function run(tl){
   var g=window.__GEO;msg.style.display='none';if(typeof tl==='string')tl=JSON.parse(tl);
   var fonts=(tl.fonts||window.__FONTS||[]).map(function(f){var F=new FontFace(f.family,'url('+f.src+')',{weight:String(f.weight||500),style:f.style||'normal'});return F.load().then(function(x){document.fonts.add(x);});});
-  var pic=g.relief&&g.relief.src?new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){no(new Error('relief picture could not be read'));};i.src=g.relief.src;}):Promise.resolve(null);
-  var um=new Promise(function(ok,no){(function get(k){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){if(k<2)setTimeout(function(){get(k+1);},400);else no(new Error('모형 그림을 읽지 못했습니다'));};i.src='assets/war-engine/units.webp?v=1.0'+(k?'&r='+k:'');})(0);});
-  var so=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src='assets/war-engine/soil.webp?v=1.0';});
+  var pic=g.relief&&g.relief.src?new Promise(function(ok,no){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){ok(i);};i.onerror=function(){no(new Error('relief picture could not be read'));};i.src=g.relief.src;}):Promise.resolve(null);
+  var um=new Promise(function(ok,no){(function get(k){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){ok(i);};i.onerror=function(){if(k<2)setTimeout(function(){get(k+1);},400);else no(new Error('모형 그림을 읽지 못했습니다'));};i.src='assets/war-engine/units.webp?v=1.0'+(k?'&r='+k:'');})(0);});
+  var so=new Promise(function(ok){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src='assets/war-engine/soil.webp?v=1.0';});
   Promise.all([pic,um,so].concat(fonts)).then(function(r){
     renderFn=boot(g,tl,r[0],r[1],r[2]);
     var q=new URLSearchParams(location.search),qt=q.get('t'),sc=+q.get('scene');
