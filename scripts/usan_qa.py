@@ -128,6 +128,7 @@ SPEC = {
     'A02': ('낭독 MP3 48 kHz 모노 128 kbps · 타임코드 오차 0.1초 · 훅과 엔딩 잘림 0 · audioOffset 일치', r'^A02'),
     'A03': ('지도 해설 자막이 실제 말과 0.5초 넘게 어긋나지 않음', r'^A03'),
     'A04': ('지도 자막·명언과 3D 영상은 audio.currentTime 하나만 따르고, 명언은 말이 시작한 뒤 0.2초 안에 뜸(1.25배속)', r'^A04'),
+    'A05': ('대항해시대 3D의 자막과 사건이 녹음이 말하는 시각에 뜸(0.5초 미만), 시각표와 녹음의 md5 일치', r'^A05'),
     'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
 }
 
@@ -2873,6 +2874,49 @@ def cue_drift(rows, ons, dur):
     return bad, True
 
 
+def film_voice_static(R, root):
+    """A05: 3D 영상의 대본(<작품>-timeline-v2*.json)에 적힌 문장 시각(say)이 녹음과 맞는지. voice 는 그 시각을 잰 MP3 와 md5 앞 8자"""
+    bad, n, base, ons = [], 0, {}, {}
+    for f in sorted(glob.glob(os.path.join(root, '*-timeline-v2*.json')), key=lambda f: (os.path.basename(f).count('.'), f)):   # 한국어(.json)가 먼저
+        nm = os.path.basename(f)
+        D = json.load(open(f, encoding='utf-8'))
+        v = D.get('voice') or {}
+        mp3 = os.path.join(root, v.get('file') or '-')
+        if not os.path.isfile(mp3):
+            bad.append('%s: 시각을 잰 녹음(voice)이 없음' % nm)
+            continue
+        if hashlib.md5(open(mp3, 'rb').read()).hexdigest()[:8] != v.get('md5'):
+            bad.append('%s: 녹음(%s)이 바뀌었는데 시각표는 옛 녹음의 것' % (nm, v['file']))
+            continue
+        t, rows, miss = (D.get('hook') or {}).get('dur', 0), [], 0
+        for i, s in enumerate(D['scenes'], 1):
+            for j, b in enumerate(s['beats'], 1):
+                say, cap = b.get('say') or [], b.get('captions') or []
+                if len(say) != len(cap) or any(y <= x for x, y in say) or (say and not 0 <= say[0][0] - b.get('at', -9) <= 1) or (say and say[-1][1] > s['dur']):
+                    bad.append('%s: %d장 %d번째 사건의 시각(say·at)이 없거나 자막 %d개와 맞지 않음' % (nm, i, j, len(cap)))
+                    miss += 1
+                    continue
+                rows += [(t + x, t + y, '%d장 %d번째 사건 %s' % (i, j, c if isinstance(c, str) else '')) for (x, y), c in zip(say, cap)]
+            t += s['dur']
+        if miss or len(rows) < 2:
+            continue
+        n += len(rows)
+        key = (os.path.basename(f).split('-timeline')[0], v['file'])
+        if key in base:                                           # 같은 녹음을 쓰는 언어는 첫 파일과 시각이 같으면 된다
+            if [r[:2] for r in rows] != base[key]:
+                bad.append('%s: 같은 녹음(%s)을 쓰는 다른 언어와 시각이 다름' % (nm, v['file']))
+            continue
+        base[key] = [r[:2] for r in rows]
+        B, sure = cue_drift(rows, speech_starts(mp3), measure(mp3)['dur'])
+        bad += ['%s: %s 자막이 목소리보다 %.1f초 %s · %s' % (nm, rows[k - 1][2].split(' 사건')[0] + ' 사건' if k else '영상', abs(x), '늦음' if x > 0 else '빠름', why) for k, x, why in B]
+        if not sure:
+            bad.append('%s: 녹음에서 쉬는 곳을 찾지 못해 시각을 재지 못함' % nm)
+    if os.path.exists(os.path.join(root, 'discovery-3d.html')) and '.say[' not in open(os.path.join(root, 'discovery-3d.html'), encoding='utf-8').read():
+        bad.append('discovery-3d.html: 자막이 대본의 문장 시각(say)을 쓰지 않음')
+    if n or bad:
+        R.add('규격', RED if bad else GRN, '사이트 전체', 'A05 3D 영상의 자막 시각이 녹음과 다름 %d곳' % len(bad) if bad else 'A05 3D 영상의 자막 %d개가 녹음이 말하는 시각에 뜸' % n, '', bad)
+
+
 def check_sync_voice(R, root, pages):
     zh = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usan_qa_zh.json'), encoding='utf-8'))
     for pg in pages:
@@ -3829,6 +3873,7 @@ def run(args):
         sign_static(R, root)
         back_static(R, root)
         film_clock_static(R, root)
+        film_voice_static(R, root)
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -3864,6 +3909,7 @@ def run(args):
         sign_static(R, root)
         back_static(R, root)
         film_clock_static(R, root)
+        film_voice_static(R, root)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
     check_timeline(R, root, pages, film_text=False)               # 영상 자막의 5개국어는 바로 위 check_subs 가 이미 봤다
@@ -3936,6 +3982,9 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
                                                    scenes=[dict(lede='짧다. 이 문장은 앞 문장보다 훨씬 길어서 읽는 데 시간이 오래 걸린다.', points=['끝.'], exam='')] * 4), ensure_ascii=False))
     COSMIC.add('bad-3d')
     w('badfilm-3d.html', head % '나쁜 시계' + '<script>window.__U3D={};function tick(now){ clockT+=1; }</script></body></html>')      # A04: 나레이션을 따르지 않는 영상
+    film = lambda d, h, n=2: json.dumps(dict(voice=dict(file='audio/badmap/scene-01.mp3', md5=h), hook=dict(dur=0), scenes=[dict(dur=99, beats=[dict(at=round(r[0] + d - .3, 2), say=[[round(r[0] + d, 2), round(r[1] + d, 2)]], captions=['가'] * (n if k == 1 else 1)) for k, r in enumerate(row[:5])])]))
+    for x, t in (('', film(1.2, hsh[0], 1)), ('.en', film(0, '00000000', 1)), ('.ja', film(0, hsh[0], 1)), ('.zh-tw', film(0, hsh[0]))):    # A05: 1.2초 밀림 · 바뀐 녹음 · 같은 녹음인데 다른 시각 · 시각이 모자람
+        w('badfilm-timeline-v2%s.json' % x, t)
     # T03~T07: 일부러 어긴 연표 원본. 육지는 경도 0~40 · 위도 20~60 네모 하나
     A64 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
     def enc(v):
@@ -3991,6 +4040,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
+            'A05 밀림': r'\[A05\].*badfilm-timeline-v2\.json: [^<]*1\.2초 늦음', 'A05 녹음 교체': r'\[A05\].*v2\.en\.json: 녹음\(audio/badmap/scene-01\.mp3\)이 바뀌었는데', 'A05 다른 시각': r'\[A05\].*v2\.ja\.json: 같은 녹음', 'A05 시각 없음': r'\[A05\].*v2\.zh-tw\.json: 1장 2번째 사건의 시각',
             'A04 영상': r'\[A04\].*badfilm-3d\.html: 영상의 시계가', 'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'T03 미래 연도': r'나쁜 지도.*\[T03\].*미래 도시 · 1400년까지의 카드에 1453년', 'T03 미래의 말': r'\[T03\].*G010 · 1453년 이후의 말 "이스탄불"', 'T03 결과': r'\[T03\].*결과를 미리 말함 "결국 패배"',
             'T04 빈칸': r'\[T04\].*빈칸: 1장면 lede · 영어 없음', 'T04 간체 섞임': r'\[T04\].*언어 섞임: 1장면 lede · 번체에 간체', 'T04 축약': r'\[T04\].*숫자 줄임: 1장면 exam · 영어 "20k"', 'T05 날짜': r'\[T05\].*자막에만 12일 ↔ 녹음에만 11일', 'T05 문장 수': r'\[T05\].*자막 2 ↔ 녹음 1', 'T05 길이': r'\[T05\].*14\.0초 ↔ 지금 녹음 11\.',
             'T06 시작>종료': r'연표\|red\|나쁜 지도.*\[T06\].*시작이 종료보다 늦음 "BC 300~BC 400"', 'T06 서기 누락': r'\[T06\].*서기 표기가 없어 거꾸로 읽힘 "기원전 211 — 330년"', 'T06 언어 사이': r'\[T06\].*영어 연도가 한국어와 다름\(기원전·서기\)', 'T06 기원전 누락': r'\[T06\].*기원전 도시 · 기원전 표기 없는 해 "290년"', 'T06 확정 연도': r'\[T06\].*하틴 전투 · G001 · 1187년 이어야 하는데 1178년', 'T06 차례': r'\[T06\].*재생 1650년 · 바로 앞 글\(1700년\)보다 이른 해',
