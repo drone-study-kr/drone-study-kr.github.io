@@ -53,6 +53,9 @@ button:disabled{opacity:.55;cursor:default}
 #tw th,#tw td{padding:6px 8px;text-align:right;white-space:nowrap;border-top:1px solid var(--line)}
 #tw th{color:var(--dim);font-weight:600;border:0}
 #tw :is(th,td):first-child{text-align:left}
+#dev{margin:6px 0 0;font-size:12px;color:var(--dim);overflow-wrap:anywhere}#dev:empty{display:none}
+#raw{width:100%;margin-top:8px;font:12px/1.45 monospace;color:var(--ink);background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:8px;padding:8px}#raw[hidden]{display:none}
+@media (max-width:560px){#tw th,#tw td{padding:6px 5px}#tw :is(th,td):nth-child(n+6){display:none}}
 /* 서명: assets/shell/usn-shell.css '1. 서명' 과 같은 값 */
 #wm{position:fixed;z-index:6;right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:3px;color:#D3D7DE;font-size:12px;line-height:1;pointer-events:none}
 #wm b{opacity:.5;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.45)}
@@ -73,7 +76,7 @@ button:disabled{opacity:.55;cursor:default}
     <div id="ctl"><button id="pp" type="button"></button><input id="bar" type="range" min="0" max="1000" step="1" value="0"><button id="rb" type="button" hidden></button><button id="q" type="button"></button><button id="pf" type="button"></button></div>
     <div id="scenes"></div>
   </section>
-  <section id="perf" hidden><div class="r"><p id="now"></p><button id="px" type="button"></button></div><div id="tw"><table id="tb"></table></div><div class="r" style="margin-top:8px"><button id="run" type="button"></button></div></section>
+  <section id="perf" hidden><div class="r"><p id="now"></p><button id="px" type="button"></button></div><div id="tw"><table id="tb"></table></div><p id="dev"></p><div class="r" style="margin-top:8px"><button id="run" type="button"></button><button id="cp" type="button" hidden></button></div><textarea id="raw" readonly rows="6" aria-label="result" hidden></textarea></section>
 </main>
 <div id="wm" aria-hidden="true"><span id="wmu"></span><b>usannote.com</b></div>
 <script src="../vendor/three-r170.iife.min.js"></script>
@@ -87,6 +90,6 @@ button:disabled{opacity:.55;cursor:default}
 <script src="builds.js?v=1.0"></script>
 <script src="world.js?v=1.0"></script>
 <script src="scenes.js?v=1.0"></script>
-<script src="demo.js?v=1.0"></script>
+<script src="demo.js?v=1.1"></script>
 </body>
 </html>
