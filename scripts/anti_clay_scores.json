@@ -461,14 +461,14 @@
  "ww2-map.html": {
   "verdict": "PASS",
   "score": 85,
-  "hash": "a7439af39ef600ec",
+  "hash": "3ede9dd0b184007d",
   "date": "2027-01-01",
   "scenes": [
    90,
    95,
    91,
    90,
-   94,
+   93,
    75,
    87
   ],
