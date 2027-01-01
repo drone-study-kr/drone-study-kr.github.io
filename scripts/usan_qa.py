@@ -6,6 +6,7 @@
   링크    모든 페이지·그림·MP3·JS·CSS·초상화의 HTTP 상태
   실행    콘솔 에러, pageerror, 가로 넘침 (390×844 · 1440×900)
   깜빡임  재생 중 2초 연속 프레임의 밝기 급락·검은 타일
+          V02 는 정한 장면을 처음부터 끝까지 초당 12장으로 재고, NaN 화소를 일부러 넣어 본다
   화질    원본보다 크게 늘린 그림, W03 탈점토·모자이크 게이트(scripts/anti_clay_qa.py, 70점 미만은 심각)
   UX      재생 단추, 탐험 모드 재생 단추, 우측 상단 공용 단추, usannote.com, 내부 개발 수치 노출
   자막    5개국어 빈칸, 언어 섞임, 약어·숫자, 언어별 숫자 불일치, 타임코드 겹침
@@ -58,6 +59,10 @@ RATE_TOL = 0.60           # 같은 편 안에서 글자 수 대비 낭독 길이
 LOAD_LIMIT = 180          # 로딩 화면이 이 시간 안에 끝나야 한다(초). GPU 없는 GitHub 서버는 PC 화면 3D 가 75초를 넘기도 한다
 DROP, RECOVER = 0.60, 0.85
 EXPLORER = 'https://usannote.com'
+# V02: 처음부터 끝까지 이어서 재는 장면(1부터). 3D 연출이 있는 장면을 고치거나 새로 만들면 여기에 더한다
+BLACKOUT = {'exploration-map': [7]}
+BLACK_VIEWS = [(390, 844), (844, 390)]
+BLACK_FPS = 12
 
 
 # ────────────────────────────── 확정 규격 ──────────────────────────────
@@ -98,6 +103,7 @@ SPEC = {
     'S19': ('usannote.com 서명: 화면 고정, 테두리·바탕 없음, 우산은 안쪽 작품 색 60%, 한 번 펴지고 0·1 비, 경계 자료 출처와 겹침 0', r'^S19'),
     'S20': ('지도 명언은 머리글 바로 아래 얇은 배너: 지도 가운데 60% 를 0% 가림, 버튼은 별표와 OFF', r'^S20'),
     'S21': ('지도 장면 전환은 0.3~0.5초 크로스페이드 한 번: 단계 되돌아감·보이는 카메라 튐·재마운트 0', r'^S21'),
+    'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
     'P03': ('깨진 내부 링크·없는 파일 참조·JSON 문법 오류 0건(scripts/check_assets.py)', r'^P03'),
@@ -1390,6 +1396,109 @@ def gear_bad(g, want=12):
     return [] if g['head'] or abs(g['t'] - want) <= 1 and abs(g['r'] - want) <= 1 else ['여백이 다름: 위 %.0fpx · 오른쪽 %.0fpx (둘 다 %dpx)' % (g['t'], g['r'], want)]
 
 
+# 연속 프레임(V02). 화면 갱신을 한 장씩 직접 밀어, 느린 검사 서버에서도 이야기 시간으로 초당 12장을 빠짐없이 찍는다
+# 밝기만 보면 모자란다: 화소보다 작은 삼각형이 내는 NaN 은 그래픽 장치에 따라 나타나고, 검사 서버의 소프트웨어 렌더러에서는 나타나지 않는다(2027-01-01 포토시).
+# 그래서 ① 찍힌 화면의 밝기 ② 점만 하게 줄인 채 그리는 물체 ③ NaN 화소를 일부러 넣었을 때의 밝기를 함께 본다
+V02_INIT = r"""try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usan_lang','ko');localStorage.setItem('usannote_mv2_mode_v1','watch');localStorage.setItem('usannote_gfx_v1','ultra')}catch(e){}
+(() => { const nat = window.requestAnimationFrame.bind(window), can = window.cancelAnimationFrame.bind(window); let q = [], id = 1e9, hold = false, now = 0, kit;
+  window.requestAnimationFrame = f => { if (!hold) return nat(f); q.push([++id, f]); return id; };
+  window.cancelAnimationFrame = i => { if (i >= 1e9) q = q.filter(x => x[0] !== i); else can(i); };
+  const V = window.__v02 = { hold: () => { hold = true; now = performance.now(); }, step: ms => { now += ms; const b = q; q = []; b.forEach(x => { try { x[1](now); } catch (e) { console.error('V02 ' + e); } }); }, stage: null, lost: 0 };
+  Object.defineProperty(window, 'USAN_FX_THREE', { configurable: true, get: () => kit, set: x => { kit = Object.assign({}, x, { create: (cv, o) => { const u = x.create(cv, o); V.stage = u; V.cv = cv; return u; } }); } });
+  /* 점만 하게(0.003 미만) 줄인 채 시야 안에 그리는 물체 */
+  V.tiny = () => { const u = V.stage; if (!u || !V.cv.isConnected) return 0; let n = 0; u.K.scene.traverse(o => { if (!o.isInstancedMesh || !o.visible || (o.parent && !o.parent.visible)) return; const m = o.instanceMatrix.array;
+    for (let i = 0; i < o.count; i++) { const k = i * 16, L = [0, 4, 8].map(c => Math.hypot(m[k + c], m[k + c + 1], m[k + c + 2])); if (!(Math.min(...L) >= .003) && m[k + 13] > -5000) n++; } }); return n; };
+  /* NaN 화소 2×2 를 장면 안(0)이나 빛 번짐 단계(1)에 넣고 다시 그린 밝기 */
+  V.luma = () => { const c = document.createElement('canvas'); c.width = 32; c.height = 48; const x = c.getContext('2d'); x.drawImage(V.cv, 0, 0, 32, 48); const d = x.getImageData(0, 0, 32, 48).data; let t = 0; for (let i = 0; i < d.length; i += 4) t += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; return t / 1536; };
+  V.poison = p => { const u = V.stage; if (!u || !V.cv.isConnected || V.cv.width < 20) return null; const T = u.THREE, out = []; USAN_DGATE.seek(p); V.step(1); out.push(V.luma());
+    for (const to of [u.K.scene, u.K.after]) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0], 3)); const m = new T.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true, uniforms: { z: { value: 0 } }, vertexShader: 'void main(){gl_Position=vec4(.1,.05,0.,1.);gl_PointSize=2.;}', fragmentShader: 'uniform float z;void main(){gl_FragColor=vec4(vec3(z/z),1.);}' });
+      const o = new T.Points(g, m); o.frustumCulled = false; o.renderOrder = 99; to.add(o); USAN_DGATE.seek(p); V.step(1); out.push(V.luma()); to.remove(o); g.dispose(); m.dispose(); } USAN_DGATE.seek(p); V.step(1); return out; }; })();"""
+
+
+def luma_judge(F):
+    """[(진행률, 밝기)] → 위반 목록. 검은 프레임, 어두워졌다가 곧 돌아옴, 번쩍였다가 곧 돌아옴, 한 장 만에 절반 넘게 바뀜"""
+    L, out = [x[1] for x in F], []
+    for i, v in enumerate(L):
+        near = L[max(0, i - 3):i] + L[i + 1:i + 4]
+        a, z = L[max(0, i - 2):i], L[i + 1:i + 4]
+        at = '%.2f%%: ' % F[i][0]
+        if v < 8:
+            out.append(at + '검은 프레임(밝기 %.1f, 앞뒤 %.0f)' % (v, max(near or [0])))
+        elif a and z and v < max(a) * DROP and max(z) > max(a) * RECOVER:
+            out.append(at + '어두워졌다가 돌아옴 %.0f → %.0f → %.0f' % (max(a), v, max(z)))
+        elif a and z and v > 20 and v * DROP > max(min(a), min(z)):
+            out.append(at + '번쩍임 %.0f → %.0f → %.0f' % (min(a), v, min(z)))
+        elif i and abs(v - L[i - 1]) > .5 * max(v, L[i - 1], 24):
+            out.append(at + '한 장 만에 밝기가 %.0f → %.0f' % (L[i - 1], v))
+    return out
+
+
+async def black_spec(pw, args, R, base, pg):
+    """V02. BLACKOUT 에 적은 장면을 '울트라 · 풀 연출'로 처음부터 끝까지 이어서 찍는다"""
+    import numpy as np
+    from PIL import Image
+    tag, slug = '%s (%s)' % (pg['name'], pg['path']), os.path.basename(pg['path'])[:-5]
+    for w, h in BLACK_VIEWS:
+        for sc in BLACKOUT[slug]:
+            at, bad, F, keep, wins = '%d×%d %d장면' % (w, h, sc), [], [], {}, {}
+            b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+            try:
+                c = await b.new_context(viewport=dict(width=w, height=h), locale='ko-KR', is_mobile=True, has_touch=True)
+                await c.add_init_script(V02_INIT)
+                p = await c.new_page()
+                await p.goto('%s/%s?scene=%d' % (base.rstrip('/'), pg['path'], sc), wait_until='load', timeout=180000)
+                await p.wait_for_function("window.USAN_DGATE && window.USAN_DFX && !document.getElementById('usLoader') && !document.documentElement.classList.contains('us-boot')", timeout=LOAD_LIMIT * 1000)
+                await p.wait_for_timeout(2500)
+                r = await p.evaluate("() => { const r = document.getElementById('mapbox').getBoundingClientRect(); __v02.hold(); USAN_DGATE.seek(0); USAN_DGATE.play(); return [r.left, r.top, r.width, r.height]; }")
+                await p.wait_for_timeout(300)
+                clip = dict(x=max(0, r[0]), y=max(0, r[1]), width=min(r[2], w), height=min(r[3], h - max(0, r[1])), scale=.25)
+                cdp, tiny, tn = await c.new_cdp_session(p), 0, []
+                for n in range(BLACK_FPS * 120):
+                    s = await p.evaluate("ms => { __v02.step(ms); const g = USAN_DGATE.state(), d = USAN_DFX.state(); return [g.scene + 1, g.pct, g.playing, d.win, d.on, !!(d.fx && d.fx.full), d.busy || !!(d.fx && d.fx.busy), __v02.tiny()]; }", 1000 / BLACK_FPS)
+                    if s[0] != sc or s[1] >= 99.95:
+                        break
+                    if s[6]:                                     # 3D 를 세우는 동안은 이야기 시계보다 내려받기가 늦다. 실제 재생처럼 잠깐 기다려 준다
+                        await p.wait_for_timeout(250)
+                    im = Image.open(io.BytesIO(base64.b64decode((await cdp.send('Page.captureScreenshot', dict(format='jpeg', quality=70, clip=clip)))['data']))).convert('RGB')
+                    g = np.asarray(im.convert('L'), dtype=float)
+                    F.append((s[1], g[int(g.shape[0] * .12):int(g.shape[0] * .6)].mean()))
+                    keep[len(F) - 1] = im
+                    if s[7]:
+                        tiny = max(tiny, s[7]); tn.append(s[1])
+                    if s[4] and s[5]:
+                        wins.setdefault(s[3], []).append(s[1])
+                if len(F) < BLACK_FPS * 10 or F[-1][0] < 97:
+                    raise RuntimeError('장면 끝까지 재생하지 못함(%d장, %.0f%%)' % (len(F), F[-1][0] if F else 0))
+                if not wins:
+                    raise RuntimeError('울트라 3D 연출이 한 번도 나오지 않음')
+                bad += luma_judge(F)
+                if tiny:
+                    bad.append('점만 한 물체를 그림: 최대 %d개, %.1f~%.1f%% (화소보다 작은 삼각형은 NaN → 검은 프레임의 원인)' % (tiny, tn[0], tn[-1]))
+                for k, P in wins.items():                        # 3D 구간마다 가운데에서 한 번씩
+                    mid = P[len(P) // 2]
+                    await p.evaluate('p => { USAN_DGATE.seek(p); __v02.step(1); }', mid)
+                    for _ in range(60):
+                        if await p.evaluate("k => { __v02.step(1); const d = USAN_DFX.state(); return d.win === k && d.on && !!(d.fx && d.fx.full) && !d.busy; }", k):
+                            break
+                        await p.wait_for_timeout(500)
+                    v = await p.evaluate('p => __v02.poison(p)', mid)
+                    if not v:
+                        raise RuntimeError('NaN 방어를 확인하지 못함(%.1f%%)' % mid)
+                    bad += ['%.1f%%: NaN 화소 4개를 %s 에 넣으면 화면이 검어짐(밝기 %.0f → %.0f)' % (mid, n, v[0], x) for n, x in zip(('장면', '빛 번짐 단계'), v[1:]) if x < v[0] * .8]
+            finally:
+                await b.close()
+            shot = None
+            i = next((i for i, x in enumerate(F) if bad and bad[0].startswith('%.2f%%' % x[0])), None)
+            if i is not None:
+                P = [keep[j] for j in range(max(0, i - 1), min(len(F), i + 3))]
+                strip = Image.new('RGB', (sum(x.width for x in P) + 6 * (len(P) - 1), P[0].height), '#ff3b30'); x = 0
+                for q in P:
+                    strip.paste(q, (x, 0)); x += q.width + 6
+                shot = R.image(strip, 1000)
+            R.add('규격', RED if bad else GRN, tag, 'V02 %s %s' % (at, '검은 프레임·휘도 급변 %d건' % len(bad) if bad else '검은 프레임 0건 · 휘도 급변 0건'),
+                  '초당 %d장, %d장 연속(%.1f~%.1f%%), 3D 구간 %d곳, 밝기 %.0f~%.0f. 소프트웨어 렌더러' % (BLACK_FPS, len(F), F[0][0], F[-1][0], len(wins), min(x[1] for x in F), max(x[1] for x in F)), bad, shot=shot)
+
+
 async def frame_spec(pw, args, R, base, pg):
     """지도 확정 규격 S15~S19. 학습은 세 화면, 영상·탐험은 390×844 에서 재생하며 장면을 넘긴다. 짝이 되는 3D 영상 지도의 모서리도 본다"""
     tag, slug = '%s (%s)' % (pg['name'], pg['path']), os.path.basename(pg['path'])[:-5]
@@ -1684,6 +1793,20 @@ async def run_browser(R, args, base, pages):
                 R.rows += T.rows
                 print('  화면 틀 %s' % pg['path'], flush=True)
 
+        async def kspec(pg):
+            async with sem:
+                T = Report()
+                for k in range(2):
+                    T = Report()
+                    try:
+                        await asyncio.wait_for(black_spec(pw, args, T, base, pg), 1500)
+                        break
+                    except Exception as e:                       # 확인하지 못한 것도 막는다
+                        T = Report()
+                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'V02 연속 프레임을 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다.', ['%s: %s' % (type(e).__name__, str(e)[:300])])
+                R.rows += T.rows; R.img.update(T.img)
+                print('  연속 프레임 %s' % pg['path'], flush=True)
+
         async def clay(pg):
             async with sem:
                 try:
@@ -1712,7 +1835,7 @@ async def run_browser(R, args, base, pages):
                     R.rows += T.rows; R.img.update(T.img)
                 except Exception as e:
                     R.add('규격', YEL, '메인 (index.html)', '홈 규격 H01~H07 을 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')])
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')])
         if args.spec:
             return {}
     for pg in pages:
@@ -2454,7 +2577,7 @@ def run(args):
         if srv:
             srv.shutdown()
         for x in sorted(R.rows, key=lambda x: x['title']):
-            print('%s %s%s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], ' · ' + x['page'] if re.match(r'S\d\d ', x['title']) else '', ''.join('\n      ' + i for i in x['items'][:12])))
+            print('%s %s%s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], ' · ' + x['page'] if re.match(r'[SV]\d\d ', x['title']) else '', ''.join('\n      ' + i for i in x['items'][:12])))
         print('CLAUDE.md 8장과 번호 일치' if not miss and not extra else '🔴 CLAUDE.md 에 없는 번호 %s · 검사기에 없는 번호 %s' % (miss, extra))
         if any(x['sev'] == RED for x in R.rows) or miss or extra:
             sys.exit(1)
@@ -2575,6 +2698,9 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     ok_q, ok_c = dict(sc=1, on=True, late=.1, box=[8, 58, 342, 106], cover=0, out=False, btn=['ux-q-star', 'ux-q-off']), dict(to=2, st=[0, 1], fade=600, jump=0, remount=[])
     if any(voice_judge([ok_q], [ok_c])) or not all(voice_judge([dict(ok_q, late=.6, box=[7, 337, 383, 442], cover=26.3)], [dict(ok_c, st=[0, 4, 0], fade=0)])):
         miss.append('S20·S21·A04 판정')
+    lit = lambda *v: luma_judge([(i, x) for i, x in enumerate(v)])
+    if [len(lit(120, 121, 3, 122, 121)), len(lit(60, 61, 30, 60, 61)), len(lit(60, 61, 130, 60, 61)), len(lit(90, 90, 30, 30, 30)), len(lit(60, 66, 73, 80, 74, 66, 60))] != [1, 1, 1, 1, 0]:
+        miss.append('V02 검은 프레임·휘도 급변 판정')
     if not name[0] or name[1]:
         miss.append('승인된 예외 처리')
     if check_sync(d) != (['E01', 'E02', 'H05'], ['H99']):
