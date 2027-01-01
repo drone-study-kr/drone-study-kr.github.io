@@ -137,6 +137,7 @@
 | 대표 그림 | 이전 그림을 `_backup/`에 보관 |
 | `assets/monuments/data/`, `assets/wordbook/`의 유적·유물 글, 모형 파일 | `python3 scripts/build_heritage.py`로 유물 팝업 자료를 다시 만든다(S34). 모형을 고쳤으면 `--render`도 |
 | `assets/theme-map.json`의 작품 목록, 홈 카드의 제목 | `python3 scripts/build_next.py`로 다음 추천작 목록을 다시 만든다(S36) |
+| 3D 영상 9편의 `<편>-timeline*.json`·`<편>-geo.js`, `assets/usannote-3d/film-sea.js`·`film-steady.js`, `assets/usan-world/steady.js` | `python3 scripts/build_filmsea.py <편>`로 미리 계산한 뱃길(`assets/usannote-3d/sea/`)을 다시 굽는다. 잊어도 화면은 틀리지 않고 그만큼 늦게 열린다 |
 | 저장하거나 수집하는 정보 | `privacy.html` 5개국어 문장을 먼저 |
 
 자동 숨김 시간은 `assets/hud-config.json`에서만 바꾸고 편마다 따로 덧붙이지 않는다. 로딩 화면(`assets/usannote-loader.js`)은 영구 잠금이라 바꾸지 않는다(3장).

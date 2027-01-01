@@ -1,4 +1,4 @@
-/* 우산노트 · film-steady.js v1.0 — 3D 영상의 지도 위 부대에 안정화(steady.js) · 잔상과 접지 그림자(trail.js)를 잇는 공용 연결
+/* 우산노트 · film-steady.js v1.1 — 3D 영상의 지도 위 부대에 안정화(steady.js) · 잔상과 접지 그림자(trail.js)를 잇는 공용 연결
    쓰는 법: FS = USN_FILMSTEADY(ICON, { 아이콘: [움직임, 잔상, 바닥] })
      · 움직임 steady.js 의 KIND(ship boat tank gun vehicle horse foot plane still) · 잔상 trail.js 의 PRESET 이름(없으면 '') · 바닥 그림의 가장 낮은 점이 땅에 닿게 올리는 값(없으면 그대로)
      FS.shaders(SH, HEAD, CAMU, PATHU)  셰이더를 컴파일하기 전에(USN_WALK.patch 다음)
@@ -19,8 +19,8 @@ w.USN_FILMSTEADY = function (ICON, MAP) {
     if (a) { var q = v.replace(/p\.y\+=([^;]*?);/, 'float fy=$1;' + a + 'p.y+=fy;'); if (q === v) throw new Error('film-steady: foot'); SH.unit = [q, SH.unit[1]]; }
   };
   /* 해안까지의 여유(몸집의 몫). 배는 바다 쪽, 나머지는 땅 쪽이 + */
-  function gap(e) { return function (R, k, sz, a, b) { var at = S.KIND[k].at; if (at === 'air' || !w.USN_FILMSEA) return [1]; var Q = [], x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, ref = null, i; for (i = a; i <= b; i++) { var lo = Math.atan2(R[i][0], R[i][2]) / RAD, la = Math.asin(cl(R[i][1], -1, 1)) / RAD; if (ref != null) { while (lo - ref > 180) lo -= 360; while (lo - ref < -180) lo += 360; } ref = lo; Q.push([lo, la]); x0 = Math.min(x0, lo); x1 = Math.max(x1, lo); y0 = Math.min(y0, la); y1 = Math.max(y1, la); } var pad = Math.max(sz / RAD * 4, .05), G = w.USN_FILMSEA.field(e.polys, x0 - pad, y0 - pad, x1 + pad, y1 + pad), r = sz / RAD * .4; return Q.map(function (q) { return G.d(q[0], q[1]) * (at === 'sea' ? 1 : -1) / r; }); }; }
-  me.run = function (UNO, e) { var g = gap(e), E = { rows: e.rows, pn: e.pn, kind: me.kind, gap: g, clear: function (R, k, sz, a, b) { return Math.min.apply(0, g(R, k, sz, a, b)); }, wide: function () { return 1; }, tall: function () { return .8; } }; S.film.lanes(UNO, E); S.film.space(UNO, E); };
+  function gap(e, min) { return function (R, k, sz, a, b) { var at = S.KIND[k].at; if (at === 'air' || !w.USN_FILMSEA) return min ? 1 : [1]; return w.USN_FILMSEA.gap(e.polys, R, sz, a, b, at === 'sea', min); }; }
+  me.run = function (UNO, e) { var E = { rows: e.rows, pn: e.pn, kind: me.kind, gap: gap(e), clear: gap(e, 1), wide: function () { return 1; }, tall: function () { return .8; } }; S.film.lanes(UNO, E); S.film.space(UNO, E); };
   me.set = function (UNO, g) {
     function inst(d, N) { var v = g.vao(function () { g.vbo(d); for (var i = 0; i < 4; i++) g.attr(i, 4, 64, i * 16, N); }); v.n = d.length / 16 * N; return v; }
     var D = T.film.data(UNO, { preset: function (o) { return P[o.icon]; }, soil: function (o) { var p = g.onRow(o.row, cl((o.s0 + o.s1) / 2, 0, 1)); return T.soil(Math.atan2(p[0], p[2]) / RAD, Math.asin(p[1]) / RAD, o.mon || 0); } });
