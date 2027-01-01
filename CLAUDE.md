@@ -91,7 +91,7 @@
 
 ## 6. 푸시 전 검사
 
-홈, 로딩 화면, 지도, 공용 파일을 고쳤으면 `python3 scripts/usan_qa.py --local --spec`을 먼저 실행한다(지도 9편의 재생 바와 장면 안내 글 검사까지 약 18분). 내가 고친 것 때문에 생긴 위반이 1건이라도 있으면 푸시하지 않는다. 작품을 고쳤으면 `--local --only <파일 이름>`으로 그 편을 검사한다. 전편 검사는 GitHub의 Actions → Usan QA → Run workflow 이다.
+홈, 로딩 화면, 지도, 공용 파일을 고쳤으면 `python3 scripts/usan_qa.py --local --spec`을 먼저 실행한다(지도 9편의 재생 바와 장면 안내 글 검사까지 약 20분). 내가 고친 것 때문에 생긴 위반이 1건이라도 있으면 푸시하지 않는다. 작품을 고쳤으면 `--local --only <파일 이름>`으로 그 편을 검사한다. 전편 검사는 GitHub의 Actions → Usan QA → Run workflow 이다.
 
 세 화면에서 바꾼 페이지와 그 영향을 받는 페이지를 모두 연다.
 
