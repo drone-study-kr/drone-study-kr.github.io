@@ -11,6 +11,7 @@
   UX      재생 단추, 탐험 모드 재생 단추, 우측 상단 공용 단추, usannote.com, 내부 개발 수치 노출
   자막    5개국어 빈칸, 언어 섞임, 약어·숫자, 언어별 숫자 불일치, 타임코드 겹침
   음성    MP3 존재, 0바이트, 무음, 장면 길이 불일치, 라우드니스(-14 LUFS / -1.5 dBTP)
+  해안선  이중 해안선(M06): 영토 테두리가 해안선에서 벗어난 길이와 선 높이
   연표    연도·좌표·스포·5개국어·받아쓰기(T03~T09). 규칙 자료는 scripts/qa_rules/timeline_checks.json 한 곳이며 한 줄씩 더한다
 
 쓰는 법
@@ -31,7 +32,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import play_qa as PLAY, route_qa as ROUTE                        # S37 재생 단추 · M05 길과 화살표
+import play_qa as PLAY, route_qa as ROUTE, view_qa as VIEW         # S37 재생 단추 · M05 길과 화살표 · S38 여러 화면
 import anti_clay_qa as W03                                       # 탈점토·모자이크 게이트. 점토 계산은 그 파일에만 있다
 
 VERSION = '1.0'
@@ -87,6 +88,7 @@ SPEC = {
     'M03': ('유적은 실제 위치에 작게(건물 12px·배 84px 안)', r'^M03'),
     'M04': ('유적은 화면에 들어온 뒤 2초 안에 완공', r'^M04'),
     'M05': ('이어지는 이동 경로는 한 점에서 만나고, 그린 선이 끊기거나 묻히지 않으며, 화살촉은 나아가는 쪽을 향함(scripts/route_qa.py)', r'^M05'),
+    'M06': ('지도의 해안선은 한 줄: 영토 도형이 해안선(geo.land)과 같고, 해안선·국경·영토 면의 높이가 같음(scripts/align_coast.py)', r'^M06'),
     'S01': ('위쪽 조작: 접힌 ⚙(바로 왼쪽에 🔍) → 홈 가로 한 줄 · 지도(칸 6개, 위쪽 캡슐에 화면 전환 단추 없음 · 서명 옆 [전체화면][화면 회전])와 명작관·스페셜(4×2 칸)은 보조 옵션 줄이 있는 패널', r'^우측 상단|^S01'),
     'S02': ('usannote.com 서명 보임', r'usannote\.com 워터마크'),
     'S03': ('네이티브 select 0개', r'^S03'),
@@ -124,6 +126,7 @@ SPEC = {
     'S35': ('자막 이동·크기·팝업을 조작하는 동안 pause() 0회, 재생 시각이 계속 흐름', r'^S35'),
     'S36': ('다음 추천작 카드(assets/shell/usn-next.js): 장르 색, 같은 크기의 닫기, 저절로 넘어가지 않음, 7일 숨김과 설정에서 다시 켜기', r'^S36'),
     'S37': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S37'),
+    'S38': ('여러 화면(태블릿 768×1024·1024×768, 폴드 690×840, 노트북 1280×720, 와이드 1920×1080·2560×1440): 가로 넘침·자막과 단추 겹침·검은 여백·3D 시야 왜곡 0(scripts/view_qa.py)', r'^S38'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -2200,6 +2203,13 @@ async def route_spec(pw, args, R, base, pg):
         R.add('규격', RED if bad else YEL if yel else GRN, '%s (%s)' % (pg['name'], pg['path']), 'M05 그린 길이 끊기거나 촉이 돌아감 %d건' % len(bad) if bad else 'M05 그린 길을 찾지 못함 %d건' % len(yel) if yel else 'M05 그린 길 %d개 끊김 0%s' % (n, tail), '', bad or yel)
 
 
+async def view_spec(pw, args, R, base, pg):
+    """S38. 태블릿 · 폴드 · 노트북 · 와이드 PC 여섯 화면"""
+    red, yel = await VIEW.page_scan(pw, base, pg['path'], args.chrome, beats=2 if args.spec else 3)
+    R.add('규격', RED if red else YEL if yel else GRN, '%s (%s)' % (pg['name'], pg['path']) if pg['kind'] != 'main' else '메인 (index.html)',
+          'S38 여러 화면 위반 %d건' % len(red) if red else 'S38 여러 화면 확인 필요 %d건' % len(yel) if yel else 'S38 여섯 화면에서 넘침·겹침·검은 여백·시야 왜곡 0', '태블릿 · 폴드 · 노트북 · 와이드 PC', red + yel)
+
+
 def route_static(R, root, pages):
     """M05 좌표. 이어지는 길의 끝점과 다음 길의 시작점이 한 점인지 파일로 본다"""
     name = {os.path.basename(p['path'])[:-5]: '%s (%s)' % (p['name'], p['path']) for p in pages if p['kind'] == 'map'}
@@ -3535,7 +3545,7 @@ async def run_browser(R, args, base, pages):
                 R.rows += T.rows
                 print('  사용자 커스텀 %s' % pg['path'], flush=True)
 
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[twice(p, play_spec, 'S37', '재생 단추를', 1700) for p in pages if p['kind'] == 'map'], *[twice(p, route_spec, 'M05', '그린 길을', 900) for p in pages if p['kind'] == 'map'], *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[cspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[cuspec(p) for p in pages if p['kind'] == 'map' or p['kind'] != 'main' and (not args.spec or p['path'] == SPEC_WORK)], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[twice(p, play_spec, 'S37', '재생 단추를', 1700) for p in pages if p['kind'] == 'map'], *[twice(p, route_spec, 'M05', '그린 길을', 900) for p in pages if p['kind'] == 'map'], *[twice(p, view_spec, 'S38', '여러 화면을', 1500) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE, 'exploration-map.html')], *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[cspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[cuspec(p) for p in pages if p['kind'] == 'map' or p['kind'] != 'main' and (not args.spec or p['path'] == SPEC_WORK)], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
         if args.spec:
             return {}
     for pg in pages:
@@ -4367,6 +4377,119 @@ def land_test(root):
     return at
 
 
+def coast_gap(ep):
+    """M06. 영토 테두리 가운데 해안선과 따로 노는 길이(km): {'sea': {영토: 바다로 나간 길이}, 'slit': {영토: 해안 바로 안쪽을 나란히 달리는 길이}}
+    육지와 꼭짓점이 같은 변, 다른 영토와 함께 쓰는 변(국경)은 빼고 잰다"""
+    import numpy as np
+    g = ep.get('geo') or {}; scale = g.get('scale') or .01
+    key = {c: i for i, c in enumerate('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_')}
+
+    def rings(x):
+        for part in re.split('[;|]', x if isinstance(x, str) else ''):
+            v = sh = 0; n = []
+            for ch in part:
+                d = key.get(ch)
+                if d is not None:
+                    v |= (d & 31) << sh; sh += 5
+                    if not d & 32:
+                        n.append((v >> 1) ^ -(v & 1)); v = sh = 0
+            if len(n) >= 6:
+                yield [tuple(q) for q in np.cumsum(np.array(n[:len(n) // 2 * 2]).reshape(-1, 2), axis=0).tolist()]
+
+    def edges(x):
+        return {(a, b) if a < b else (b, a) for r in rings(x) for a, b in zip(r, r[1:] + r[:1]) if a != b}
+    land = edges(g.get('land'))
+    used = {k for S in ep.get('scenes') or [] for k in (S.get('regions') or {})}
+    regs = {k: edges(v) for k, v in (g.get('regions') or {}).items() if k in used}
+    out = dict(sea={}, slit={})
+    if not land or not regs:
+        return out
+    L = np.array(sorted(land), float) * scale                    # [변, 양끝, 경도·위도]
+    band, cell = defaultdict(list), defaultdict(list)
+    for i, ((x0, y0), (x1, y1)) in enumerate(L.tolist()):
+        for b in range(math.floor(min(y0, y1) * 4), math.floor(max(y0, y1) * 4) + 1):
+            band[b].append(i)
+        n = max(1, math.ceil(max(abs(x1 - x0), abs(y1 - y0)) * 4))
+        for c in {(math.floor((x0 + (x1 - x0) * t / n) * 2), math.floor((y0 + (y1 - y0) * t / n) * 2)) for t in range(n + 1)}:
+            cell[c].append(i)
+    many = Counter(e for v in regs.values() for e in v)
+    for k, E in regs.items():
+        P, T, W = [], [], []
+        for e in E:
+            if e in land or many[e] > 1:
+                continue
+            (x0, y0), (x1, y1) = [(a * scale, b * scale) for a, b in e]
+            c = math.cos(math.radians((y0 + y1) / 2)); l = math.hypot((x1 - x0) * c, y1 - y0) * 111.2; n = max(1, int(l / 4))
+            for t in range(n):
+                P.append((x0 + (x1 - x0) * (t + .5) / n, y0 + (y1 - y0) * (t + .5) / n)); T.append((x1 - x0, y1 - y0)); W.append(l / n)
+        by = defaultdict(list)
+        for i, (x, y) in enumerate(P):
+            by[(math.floor(x * 2), math.floor(y * 2))].append(i)
+        sea = slit = 0.
+        for (cx, cy), I in by.items():
+            p, t, w = np.array([P[i] for i in I]), np.array([T[i] for i in I]), np.array([W[i] for i in I]); k_ = np.array([math.cos(math.radians(cy / 2 + .25)), 1])
+            J = sorted({j for a in (-1, 0, 1) for b in (-1, 0, 1) for j in cell.get((cx + a, cy + b), ())})
+            far = np.full(len(I), 99.); par = np.zeros(len(I))
+            if J:
+                a, d = L[J, 0] * k_, (L[J, 1] - L[J, 0]) * k_; q = p * k_
+                u = np.clip(((q[:, None] - a) * d).sum(2) / np.maximum((d * d).sum(1), 1e-12), 0, 1)
+                D = np.hypot(*np.moveaxis(a + u[..., None] * d - q[:, None], 2, 0)); m = D.argmin(1)
+                far = D[np.arange(len(I)), m] * 111.2; f = t * k_
+                par = np.abs((f * d[m]).sum(1)) / np.maximum(np.hypot(*f.T) * np.hypot(*d[m].T), 1e-12)
+            inside = np.zeros(len(I), bool)
+            for i, (x, y) in enumerate(p):
+                B = L[band.get(math.floor(y * 4), [])]
+                if len(B):
+                    c = (B[:, 0, 1] > y) != (B[:, 1, 1] > y); B = B[c]
+                    inside[i] = np.count_nonzero(x < (B[:, 1, 0] - B[:, 0, 0]) * (y - B[:, 0, 1]) / (B[:, 1, 1] - B[:, 0, 1]) + B[:, 0, 0]) % 2 == 1
+            sea += float(w[~inside & (far > 1.5)].sum()); slit += float(w[inside & (far > 1.5) & (far < 5) & (par > .94)].sum())
+        if sea > 1:
+            out['sea'][k] = round(sea)
+        if slit > 1:
+            out['slit'][k] = round(slit)
+    return out
+
+
+SEA_KM, SLIT_KM = 20, 300          # M06: 한 편에서 바다로 나간 영토 테두리 · 해안 안쪽을 나란히 달리는 테두리의 허용 길이(km)
+
+
+def lift_bad(js):
+    """M06. 해안선과 국경을 지표면에서 띄우는 높이(core-v3.js 의 LFT): 서로 다르거나 높으면 시차 때문에 두 줄로 보인다"""
+    m = re.search(r'var LFT=CL\?(\{.*?\}):(\{.*?\});', js)
+    if not m:
+        return ['core-v3.js 에서 선 높이 LFT 를 찾지 못함']
+    bad = []
+    for name, t in (('가까운 카메라', m.group(1)), ('그 밖의 지도', m.group(2))):
+        v = {k: float(x) for k, x in re.findall(r'(\w+):([\d.]+)', t)}
+        if not {'coast', 'bord'} <= set(v) or max(v['coast'], v['bord']) > 1.0003 or abs(v['coast'] - v['bord']) > .00005:
+            bad.append('%s: 해안선 %s · 국경 %s (둘이 같고 1.0003 이하라야 한다)' % (name, v.get('coast'), v.get('bord')))
+    return bad
+
+
+def coast_static(R, root, pages):
+    """M06. 지도의 이중 해안선. 브라우저 없이 자료와 선 높이만 본다"""
+    maps = [p for p in pages if p['kind'] == 'map']
+    if not maps:
+        return
+    f = os.path.join(root, 'assets', 'core-v3.js')
+    bad = lift_bad(open(f, encoding='utf-8').read()) if os.path.exists(f) else []
+    if bad:
+        R.add('규격', RED, '사이트 전체', 'M06 해안선과 국경의 높이가 다름', '선이 영토 면과 어긋나 이중선으로 보입니다.', bad)
+    for pg in maps:
+        slug = os.path.basename(pg['path'])[:-9]; f = os.path.join(root, 'episodes', slug, 'episode.json')
+        if not os.path.exists(f):
+            continue
+        G = coast_gap(json.load(open(f, encoding='utf-8'))); tag = '%s (%s)' % (pg['name'], pg['path'])
+        sea, slit = (sum(G[k].values()) for k in ('sea', 'slit'))
+        top = lambda k: ['%s %s km' % (n, format(v, ',')) for n, v in sorted(G[k].items(), key=lambda q: -q[1])[:8]]
+        if sea > SEA_KM:
+            R.add('규격', RED, tag, 'M06 이중 해안선: 영토 테두리 %s km 가 바다로 나감' % format(sea, ','), 'python3 scripts/align_coast.py %s 로 해안선에 맞춥니다.' % slug, top('sea'))
+        elif slit > SLIT_KM:
+            R.add('규격', YEL, tag, 'M06 해안 바로 안쪽(1.5~5 km)을 나란히 달리는 영토 테두리 %s km' % format(slit, ','), '실제 국경이면 그대로 두고, 아니면 scripts/align_coast.py 로 맞춥니다.', top('slit'))
+        else:
+            R.add('규격', GRN, tag, 'M06 이중 해안선 0', '바다로 나간 테두리 %d km · 해안 안쪽을 나란히 달리는 테두리 %d km' % (sea, slit))
+
+
 def ko_of(v):
     if isinstance(v, dict):
         return ko_of(v.get('ko') or v.get('text') or '')
@@ -4952,6 +5075,7 @@ def run(args):
         return R, Counter(x['sev'] for x in R.rows)
     if args.timeline or args.spec:
         check_timeline(R, root, pages)
+        coast_static(R, root, pages)
         route_static(R, root, pages)
     if args.timeline:
         if srv:
@@ -4959,7 +5083,7 @@ def run(args):
         for x in sorted(R.rows, key=lambda x: (x['page'], x['title'])):
             print('%s %s · %s%s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], x['page'], '\n   (' + x['detail'] + ')' if x['detail'] else '', ''.join('\n      ' + i for i in x['items']) + ('\n      … %d건 더' % x['more'] if x['more'] else '')))
         cnt = Counter(x['sev'] for x in R.rows)
-        print('연표 검사 T03~T09: 🔴 %d · 🟡 %d · 🟢 %d · %.1f초' % (cnt[RED], cnt[YEL], cnt[GRN], time.time() - t0))
+        print('연표 검사 T03~T09 · 해안선 M06: 🔴 %d · 🟡 %d · 🟢 %d · %.1f초' % (cnt[RED], cnt[YEL], cnt[GRN], time.time() - t0))
         if cnt[RED]:
             sys.exit(1)
         return R, cnt
@@ -5029,6 +5153,7 @@ def run(args):
     route_static(R, root, pages)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
+    coast_static(R, root, pages)
     check_timeline(R, root, pages, film_text=False)               # 영상 자막의 5개국어는 바로 위 check_subs 가 이미 봤다
     R.add('규격', GRN, '사이트 전체', '사람이 승인한 검사 예외 %d건' % len(EXEMPT), 'CLAUDE.md 8장', ['%s %s %s: %s' % e for e in EXEMPT])
     print('④ 음성', flush=True)
@@ -5070,7 +5195,7 @@ setInterval(function(){var m=document.getElementById('mapbox');m.style.height=m.
 try{speechSynthesis.speak(new SpeechSynthesisUtterance('x'))}catch(e){}
 var n=0;setInterval(function(){n++;document.getElementById('box').style.background=n%8===0?'#000':(n%2?'#aab':'#aac')},130);
 window.ROME={SCENES:[''' + scene + '''],scene:function(i,l){return l==='ko'?this.SCENES[0]:l==='en'?{title:'Scene',lede:'한국어 그대로'}:l==='ja'?{title:'',lede:'シーンです'}:{title:'场景',lede:'这个场景说明'}}};
-window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.mp3'}};window.__qaStub=1;window.__playBad=''' + json.dumps(PLAY.BAD) + ''';setInterval(function(){window.__SEALOG&&__SEALOG.push({k:'fleet1/0',d:-1},{k:'army2',n:5,sea:2})},200);window.USAN_MON={items:[],build:20,state:function(){return{list:[{id:'badtower',on:true,p:.4,far:20,w:63,h:60,ship:false}]}}};setTimeout(function(){throw new Error('심은 오류')},50);console.error('심은 콘솔 오류')</script></body></html>''')
+window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.mp3'}};window.__qaStub=1;window.__playBad=''' + json.dumps(PLAY.BAD) + ''';window.__viewBad=''' + json.dumps(VIEW.BAD) + ''';setInterval(function(){window.__SEALOG&&__SEALOG.push({k:'fleet1/0',d:-1},{k:'army2',n:5,sea:2})},200);window.USAN_MON={items:[],build:20,state:function(){return{list:[{id:'badtower',on:true,p:.4,far:20,w:63,h:60,ship:false}]}}};setTimeout(function(){throw new Error('심은 오류')},50);console.error('심은 콘솔 오류')</script></body></html>''')
     w('museum/bad-3d.html', head % '나쁜 작품' + '<canvas id="c" width="300" height="300"></canvas><script>var a=[["배 800만 척","8 million ships","船8,000,000隻です","船8,000,000艘","船8,000,000艘"],["군사 83만 명","830,000 men","兵 820,000 人","軍隊830,000人","军队830,000人"]];</script></body></html>')
     w('museum/clay-3d.html', head % '점토 작품' + '''<canvas id="g" width="1440" height="900" style="width:100vw;height:100vh"></canvas><script>
 var g=document.getElementById('g').getContext('webgl',{preserveDrawingBuffer:true}),p=g.createProgram();[[35633,'attribute vec2 a;varying vec3 vN;void main(){vN=vec3(a,.5);gl_Position=vec4(a,0.,1.);}'],[35632,'precision mediump float;varying vec3 vN;void main(){gl_FragColor=vec4(vec3(.95,.75,.6)*(.8+.1*dot(vN,vec3(.3,.4,.8))),1.);}']].forEach(function(x){var s=g.createShader(x[0]);g.shaderSource(s,x[1]);g.compileShader(s);g.attachShader(p,s)});
@@ -5159,7 +5284,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'timeline': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
-    want = {'S37': r'규격\|red\|나쁜 지도.*\[S37\].*되감김 5\.0% → 0\.0%.*지난 자막이 다시.*아이콘이 실제와 다름', 'M05': r'규격\|red\|나쁜 지도.*\[M05\] 이어지는 길이 끊김 1곳.*길 1 → 2', 'S32': r'\[S32\].*bad-map\.html: 누름 강조색을 끄지 않음.*S32\.css:1 누르는 동안 칠함 background:#ff0', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
+    want = {'S38': r'규격\|red\|나쁜 지도.*\[S38\].*가로 넘침: 쪽 너비 900px.*겹침.*시야 왜곡: 그림판 800×300', 'S37': r'규격\|red\|나쁜 지도.*\[S37\].*되감김 5\.0% → 0\.0%.*지난 자막이 다시.*아이콘이 실제와 다름', 'M05': r'규격\|red\|나쁜 지도.*\[M05\] 이어지는 길이 끊김 1곳.*길 1 → 2', 'S32': r'\[S32\].*bad-map\.html: 누름 강조색을 끄지 않음.*S32\.css:1 누르는 동안 칠함 background:#ff0', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
             '404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '홈 한 줄 없음': r'메인.*가로 한 줄 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 화면 전환 단추가 남아 있음', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S18 홈': r'메인.*\[S18\].*⚙ 가 없음', 'S12 셸': r'\[S12\].*usn-shell\.js: 서명', 'S18 작품': r'나쁜 스페셜.*\[S18\].*위 40 · 오른쪽 60', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 언어 칸에 ▾',
@@ -5213,7 +5338,25 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     g = lambda v: Image.new('RGB', (96, 192), (v,) * 3)
     if analyse_frames([g(150), g(150), g(40), g(40), g(40)], [0, .1, .2, .3, .4]):
         miss.append('장면 전환 오탐')
-    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest())) if not ok]
+    # M06: 육지 네모를 0.14도 부풀린 영토는 잡고, 해안에 꼭 맞는 영토와 해안에서 시작하는 국경은 지나친다. 높이가 다른 선도 잡는다
+    def sq(x0, y0, x1, y1):
+        n = lambda v: (v << 1) if v >= 0 else (-v << 1) - 1
+        def one(v):
+            o = ''
+            while True:
+                c = v & 31; v >>= 5; o += '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'[c | (32 if v else 0)]
+                if not v:
+                    return o
+        return ''.join(one(n(v)) for v in (x0, y0, x1 - x0, 0, 0, y1 - y0, x0 - x1, 0))
+    fake = lambda r: coast_gap(dict(geo=dict(land=sq(0, 4000, 1000, 5000), regions=dict(a=r)), scenes=[dict(regions=dict(a='x'))]))
+    if fake(sq(-14, 3986, 1014, 5014))['sea'].get('a', 0) < 3000 or fake(sq(3, 4003, 997, 4997))['slit'].get('a', 0) < 3000:
+        miss.append('M06 이중 해안선')
+    if any(fake(sq(0, 4000, 1000, 5000)).values()) or any(fake(sq(300, 4300, 700, 4700)).values()):
+        miss.append('M06 정상 영토 오탐')
+    lf = 'var LFT=CL?{coast:1.00010,bord:1.00011,arc:1.0}:{coast:%s,bord:%s,arc:1.0032};'
+    if not lift_bad(lf % ('1.0016', '1.0012')) or lift_bad(lf % ('1.0001', '1.0001')):
+        miss.append('M06 선 높이')
+    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('S38 판정', VIEW.selftest())) if not ok]
     if clean:
         miss.append('정상 페이지 오탐 %d' % len(clean))
     shutil.rmtree(d, ignore_errors=True)

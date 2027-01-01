@@ -43,13 +43,13 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <link rel="stylesheet" href="assets/usannote-3d/lang.css?v=1.1">
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
 <script src="assets/usan-world/motion.js?v=1.2"></script>
-<script src="assets/usannote-3d/film-walk.js?v=1.0"></script>
-<script src="assets/usan-world/steady.js?v=1.1"></script>
-<script src="assets/usan-world/trail.js?v=1.1"></script>
+<script src="assets/usannote-3d/film-walk.js?v=1.1"></script>
+<script src="assets/usan-world/steady.js?v=1.2"></script>
+<script src="assets/usan-world/trail.js?v=1.2"></script>
 <script src="assets/usannote-3d/lang.js?v=1.4" data-film="ww2"></script>
 <script src="assets/shell/usn-note.js?v=1.3"></script>
 <script src="assets/cine/war-cine-film.js?v=1.5"></script>
-<script src="assets/war-engine/war-film.js?v=1.1"></script>
+<script src="assets/war-engine/war-film.js?v=1.2"></script>
 <style>
 /* 2027-01-01 · ⚙(공용 USN_GEAR) 한 칸에 언어 · 그래픽(표준/울트라) · 자막 · 전체화면을 모은다. 색은 theme-map.json 의 전쟁사 색을 따른다 */
 #u3d-ui .u3d-langwrap,#u3d-ui .u3d-mode{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
@@ -302,6 +302,11 @@ function fz(t){for(var i=0;i<FRZ.length;i++){var f=FRZ[i],R=f[3];if(t<=f[0])retu
 function greyAt(t){var g=0;FRZ.forEach(function(f){g=Math.max(g,f[2]*win(t,f[0]-.3,f[0],f[1],f[1]+Math.min(1.4,f[3]*.5)));});return g;}
 function keepAt(t){for(var i=0;i<FRZ.length;i++)if(t>FRZ[i][0]-1&&t<FRZ[i][1]+3)return FRZ[i][4];return[];}
 function satAt(t){var s=1;BEATS.forEach(function(q){var l=q.b.look;if(l&&l.sat!=null)s=Math.min(s,1-(1-l.sat)*win(t,q.t0-.5,q.t0+.5,q.t1-.9,q.t1-.1));});((TL.hook||{}).shots||[]).forEach(function(h){if(h.sat!=null&&t>=h.a&&t<h.b)s=h.sat;});return s;}
+/* 연도 자리: 연도는 그림 안 오른쪽 위에 그려진다. 16:9 화면에서 🔍 · ⚙ 가 숫자를 덮으면 덮이는 만큼만 왼쪽으로 옮긴다(그림 1920×1080 의 단위). 단추가 숨었다 나와도 연도가 움직이지 않게 화면 크기마다 비킨 자리를 지킨다. 촬영 화면은 0. AI로 더 묻기는 usannote-ask.js 가 스스로 비킨다 */
+var yrKey='',yrX=0,yrAt=-1e9;
+function yearX(){var now=performance.now();if(now-yrAt<250)return yrX;yrAt=now;if(CLEAN)return yrX=0;var r=cv.getBoundingClientRect(),k=r.width/1920,key=innerWidth+'x'+innerHeight,m=0;if(!k)return yrX;if(key!==yrKey){yrKey=key;yrX=0;}
+  document.querySelectorAll('#u3d-ui .usn-gear-b,#u3d-ui .usn-find-b').forEach(function(e){var q=e.getBoundingClientRect();if(!q.width||q.bottom<r.top+54*k||q.top>r.top+146*k||q.left>r.left+1828*k)return;m=Math.max(m,1838-(q.left-r.left)/k);});
+  if(m>yrX&&m<420)yrX=Math.ceil(m);return yrX;}
 function yearAt(t){for(var i=0;i<BEATS.length;i++)if(t>=BEATS[i].t0-1e-6&&t<BEATS[i].t1-1e-6)return BEATS[i].b.year;return null;}
 function goldAt(t){var g=GOLDK[0]?GOLDK[0][1]:.3;GOLDK.forEach(function(k){g+=(k[1]-g)*ss(k[0]-.2,k[0]+1.6,t);});return g;}
 function camAt(t){ /* monotone cubic: never overshoots a key, whatever the spacing */
@@ -1032,7 +1037,7 @@ ITEMS.forEach(function(x){if(x.kind!=='pin'&&x.kind!=='city')return;x.st=x.kind=
 var CT=(TL.theme&&TL.theme.cities)||[],CO=Object.assign({alpha:.55,min:4,max:6,far:.8,near:.34},(TL.theme&&TL.theme.ambient)||{}),AMB=[];
 function hitQ(a,b,m){return a[0]-m<b[2]&&a[2]+m>b[0]&&a[1]-m<b[3]&&a[3]+m>b[1];}
 /* where the reading layer is at time t, in layout pixels */
-function readBoxes(t,v){var o=[],y=yearAt(t);if(y!=null)o.push([W-96-DW*String(Math.abs(y)).length-12,44,W-76,154]);if(BRAND)o.push([W-96-BRAND.tw-6,H-98,W-84,H-36]);
+function readBoxes(t,v){var o=[],y=yearAt(t);if(y!=null){var yx=yearX();o.push([W-96-yx-DW*String(Math.abs(y)).length-12,44,W-76-yx,154]);}if(BRAND)o.push([W-96-BRAND.tw-6,H-98,W-84,H-36]);
   ITEMS.forEach(function(x){if(t<x.a||t>x.b)return;var s,w;
     if(x.kind==='cap'){w=Math.min(1700,x.cw||(x.cw=wide(x.text,ST.cap)))/2+16;o.push([W/2-w,H-(x.lat?204:172),W/2+w,H-(x.lat?66:78)]);}
     else if(x.kind==='big'){w=Math.min(1640,wide(x.text,ST.big))/2+16;o.push([W/2-w,H-214,W/2+w,H-92]);}
@@ -1169,7 +1174,7 @@ function render(t){var WK=WAR?WAR.tick(t):0,OLD=FILM&&!(WAR&&WAR.owns(t));if(OLD
     else if(x.kind==='big'){put(tx(x.text,ST.big),W/2,H-(x.sub?168:130),.5,a);if(x.sub)put(tx(x.sub,ST.bigSub),W/2,H-108,.5,a);}
     else if(x.kind==='end'){if(x.text)put(tx(x.text,ST.end),W/2,H/2+18,.5,a);if(x.sub)put(tx(x.sub,ST.endSub),W/2,H/2+92,.5,a);}});
   var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(BRAND&&hud>.004)put(BRAND.at(t-(HK.shots?HK.dur-CUT:0)),W-96,H-48,1,hud);
-  var yr=yearAt(t);if(hud>.004&&yr!=null){var sY=String(Math.abs(yr)),X=W-96;if(yr<0||(TL.meta||{}).era){var eT=tx(yr<0?'BC':'AD',ST.era);put(eT,X,132,1,hud);X-=eT.tw+14;}for(var i=sY.length-1;i>=0;i--){put(DIG[+sY[i]],X-DW/2,132,.5,hud);X-=DW;}}
+  var yr=yearAt(t);if(hud>.004&&yr!=null){var sY=String(Math.abs(yr)),X=W-96-yearX();if(yr<0||(TL.meta||{}).era){var eT=tx(yr<0?'BC':'AD',ST.era);put(eT,X,132,1,hud);X-=eT.tw+14;}for(var i=sY.length-1;i>=0;i--){put(DIG[+sY[i]],X-DW/2,132,.5,hud);X-=DW;}}
   if(EN.dur){var blk=ss(DUR-.9,DUR-.05,t);if(blk>0)sprite(W/2,H/2,W,[0,0,0],blk>.9999?1:blk,2);}
   gl.disable(gl.BLEND);
 }
@@ -1189,12 +1194,15 @@ return render;
    7 · TRANSPORT
    ============================================================ */
 var RATE=1;/* 2026-12-29 웹 배포: 배속(1x/2x) — 전송 계층만 추가 */
+var showT=0;
 function tick(now){
   if(!playing||!renderFn)return;
   var a=window.__U3D_CLOCK?window.__U3D_CLOCK(clockT):null;   /* 나레이션이 나오는 동안은 audio.currentTime 이 영상의 시계다(player.js, 규격 A04) */
-  clockT=a!=null?a:clockT+Math.min(.1,Math.max(0,(now-lastNow)/1000))*RATE;lastNow=now;
+  var dt=Math.max(0,(now-lastNow)/1000);lastNow=now;clockT=a!=null?a:clockT+Math.min(.05,dt)*RATE;
+  /* 휴대폰의 audio.currentTime 은 몇 장씩 멎었다 한꺼번에 나아간다. 그림의 시각은 고르게 흐르며 소리를 따라가고, 0.25초 넘게 벌어지면 바로 맞춘다. 뒤로는 가지 않는다 */
+  var nx=showT+Math.min(.25,dt)*RATE,er=clockT-nx;showT=a==null||Math.abs(er)>.25?clockT:Math.max(showT,nx+er*Math.min(1,dt*4));
   if(clockT>=DUR){clockT=DUR;playing=false;}
-  renderFn(clockT);if(playing)requestAnimationFrame(tick);
+  renderFn(showT=Math.min(showT,DUR));if(playing)requestAnimationFrame(tick);
 }
 function toggle(){if(!renderFn)return;if(playing){playing=false;return;}if(clockT>=DUR)clockT=0;playing=true;lastNow=performance.now();requestAnimationFrame(tick);}
 function jump(t){if(!renderFn)return;clockT=clamp(t,0,DUR);if(!playing)renderFn(clockT);}
