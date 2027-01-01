@@ -624,7 +624,12 @@ function qCard(q,L,k){
  f.appendChild(el('span','uwb-qs',q.source[K0]));e=el('div','uwb-qf');if(y)e.appendChild(el('span','uwb-yr',y));
  if(wt&&q.scene)wt+=' · '+T.scene[L].replace('{n}',q.scene);
  if(wt&&k){o=q.item?{path:DB[q.work].dir+'/'+q.work+'.html',scene:sceneNo(q.work,q.item),item:sceneNo(q.work,q.item)?'':q.item}:{path:q.work+'-map.html',scene:q.scene};o=jumpBtn(o,wt);o.lastChild.textContent=wt;o.lang=LT[L];e.appendChild(o)}else if(wt)e.appendChild(el('span','uwb-qw',wt));
- f.appendChild(e);c.appendChild(h);c.appendChild(b);c.appendChild(f);return c}
+ f.appendChild(e);
+ /* 이 명언을 담아 묻기(assets/usannote-ask.js) */
+ if(W.USANNOTE_ASK&&W.USANNOTE_ASK.pill){o=W.USANNOTE_ASK.pill(function(){return{work:wt||q.person[K0],title:q.person[K0],year:y,lines:[qText(q.quote_5lang[K0],L).replace(/\n/g,' '),q.source[K0]],quote:true,url:qUrl(q)}});o.style.marginTop='10px';o.style.display='table';f.appendChild(o)}
+ c.appendChild(h);c.appendChild(b);c.appendChild(f);return c}
+/* 명언이 나오는 자리의 주소 */
+function qUrl(q){var d=q.item&&DB[q.work],n=d&&sceneNo(q.work,q.item);return q.item&&!d?SITE:SITE+rel(q.item?{path:d.dir+'/'+q.work+'.html',scene:n,item:n?'':q.item}:{path:q.work+'-map.html',scene:q.scene})}
 function drawQ(L){
  var i=li(),q=qs.split(/\s+/).map(flat).filter(Boolean),c=qScene(),g=[[],[],[]],n=0;qKey=String(c);
  fnd.hidden=false;fC.hidden=fS.hidden=true;fI.placeholder=t('qfind');fI.setAttribute('aria-label',t('qfind'));fN.lang=LT[i];qbox.lang=LT[L];qbox.textContent='';
@@ -683,7 +688,15 @@ new MutationObserver(relang).observe(R,{attributes:true,attributeFilter:['lang']
 if(A.home){new MutationObserver(theme).observe(R,{attributes:true,attributeFilter:['data-theme']})}
 theme();relang();if(!A.list)measure();
 if(G.m==='side'){pk.hidden=false;seatPk();setTimeout(seat,1500)}
-W.USANNOTE_WORDBOOK={open:function(){open(cur)},current:function(){return cur},size:function(){return book.length+extra().length}};
+/* 지금 보는 항목을 [AI로 더 묻기]에 내준다. lines 는 한 줄 요약과, 그 요약에 없는 첫 문장 */
+function sceneNow(){
+ var f=DB[SLUG],i=li(),x=cur&&item(cur.p,cur.id),l,n,r,a;if(A.list||!f)return null;if(!x)return{work:f.title[i],url:SITE+rel({path:f.dir+'/'+SLUG+'.html'}),lines:[]};
+ l=x.l[i];n=sceneNo(SLUG,cur.id);a=[];l.d.forEach(function(z){if(typeof z!=='string'){if(z.length<2)return;z=z[0]+': '+z[1].replace(/\n/g,' ')}a=a.concat(W.USANNOTE_ASK?W.USANNOTE_ASK.sentences(z):[z])});
+ r=a.filter(function(z){return z.indexOf(l.s)<0&&z.length>8})[0];
+ return{work:f.title[i],no:n,total:f.items.length,title:l.t,year:cY.textContent||l.y,lines:[l.s,r],url:SITE+rel({path:f.dir+'/'+SLUG+'.html',scene:n,item:n?'':cur.id})}}
+/* 설명 카드 머리줄의 [AI로 더 묻기]. 작품은 이 파일이 먼저 실행되므로 단추 스크립트가 온 뒤에 넣는다 */
+if(!A.list)addEventListener('load',function(){var K=W.USANNOTE_ASK;if(!K||!K.pill||K.off)return;var b=K.pill(null,'mini');b.style.flex='none';b.style.margin='0 6px';cH.insertBefore(b,cX)});
+W.USANNOTE_WORDBOOK={scene:sceneNow,open:function(){open(cur)},current:function(){return cur},size:function(){return book.length+extra().length}};
 W.dispatchEvent(new CustomEvent('usannote:wordbook-ready'));
 if(A.list)return;
 loadFile(SLUG).then(function(j){if(!j)return;R.classList.add('uwb-on');tick(true);arrive();later();setInterval(tick,200);addEventListener('resize',function(){place()})});
