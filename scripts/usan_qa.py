@@ -10,20 +10,20 @@
   UX      재생 단추, 탐험 모드 재생 단추, 우측 상단 공용 단추, usannote.com, 내부 개발 수치 노출
   자막    5개국어 빈칸, 언어 섞임, 약어·숫자, 언어별 숫자 불일치, 타임코드 겹침
   음성    MP3 존재, 0바이트, 무음, 장면 길이 불일치, 라우드니스(-14 LUFS / -1.5 dBTP)
-  연표    연도·좌표·스포·5개국어·받아쓰기(T03~T07). 규칙 자료는 scripts/qa_rules/timeline_checks.json 한 곳이며 한 줄씩 더한다
+  연표    연도·좌표·스포·5개국어·받아쓰기(T03~T09). 규칙 자료는 scripts/qa_rules/timeline_checks.json 한 곳이며 한 줄씩 더한다
 
 쓰는 법
   python scripts/usan_qa.py                       라이브(https://usannote.com) 전체
   python scripts/usan_qa.py --local               저장소 파일을 로컬 서버로 띄워 검사(배포 전)
   python scripts/usan_qa.py --scope maps|works    지도만 | 명작관·스페셜만
   python scripts/usan_qa.py --only roman          이름에 roman 이 들어간 편만
-  python scripts/usan_qa.py --timeline            지도와 3D 영상 지도의 연표 자료만 브라우저 없이 몇 초 만에(T03~T07)
+  python scripts/usan_qa.py --timeline            지도와 3D 영상 지도의 연표 자료만 브라우저 없이 몇 초 만에(T03~T09)
   python scripts/usan_qa.py --selftest            일부러 넣은 버그를 검사기가 모두 잡는지 확인
 필요한 것: playwright(크롬), pillow, numpy, ffmpeg
 
 새 작품은 *-map.html, museum/*.html, specials/*-3d.html 로 올리면 자동으로 목록에 들어온다.
 """
-import argparse, asyncio, base64, functools, glob, hashlib, html, http.server, io, json, math, os, re, shutil
+import argparse, asyncio, base64, functools, glob, gzip, hashlib, html, http.server, io, json, math, os, re, shutil
 import subprocess, sys, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -109,6 +109,8 @@ SPEC = {
     'T04': ('지도·영상 원본 자료의 5개국어 빈칸·번체와 간체 섞임·영문 숫자 축약 0건, 확정 금지어 0건', r'^T04'),
     'T05': ('받아쓰기가 있는 편: 자막과 녹음의 길이·문장 수·날짜와 인원이 같음', r'^T05'),
     'T06': ('연도: 기원전·서기 표기 누락과 뒤바뀜, 시작 > 종료, 같은 사건의 다른 연도 0건', r'^T06'),
+    'T08': ('한국어 조사: 받침에 맞는 을/를·과/와·으로/로, 수와 단위 뒤의 조사', r'^한국어 조사|^T08'),
+    'T09': ('여러 편의 사건을 모은 연표(지구 타임머신의 압축 자료): 같은 사건·지명의 좌표가 같고, 수도 함락과 나라 멸망을 구분', r'^T09'),
     'T07': ('좌표: 경도 ±180·위도 ±90, 경도와 위도 뒤바뀜, 바다와 육지가 어긋난 핀 0건', r'^T07'),
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
     'A02': ('낭독 MP3 48 kHz 모노 128 kbps · 타임코드 오차 0.1초 · 훅과 엔딩 잘림 0 · audioOffset 일치', r'^A02'),
@@ -1898,6 +1900,7 @@ def text_rules(recs, zh, cosmic=False, skip=()):
             continue
         # 여러 줄이면 원문 인용 줄(번역문이 아닌 한문)은 언어 판정에서 뺀다
         ko_lines = set(x.strip() for x in ko.split('\n') if HAN.search(x) and not HANGUL.search(x))
+        out['한국어 조사'] += [(v, '%s · "%s": %s' % (key, w, short(ko))) for v, w in particles(ko)]
         for l in LANGS[1:]:
             if l not in t:
                 continue
@@ -1960,6 +1963,25 @@ def text_rules(recs, zh, cosmic=False, skip=()):
             if a and b:
                 f = lambda z: ', '.join('{:,.10g}'.format(x) for x in sorted(z)[:3])
                 out['숫자 불일치'].append((YEL, '%s · 한국어 %s ↔ %s %s' % (key, f(a), LANG_KO[l], f(b))))
+    return {k: v for k, v in out.items() if v}
+
+
+@functools.lru_cache(None)
+def particle_data():
+    return json.load(open(os.path.join(TL_DIR, 'timeline_checks.json'), encoding='utf-8'))['particles']
+
+
+def particles(s):
+    """T08: 받침과 어긋난 조사 [(심각도, 낱말)]. '있는'처럼 어미와 모양이 같은 는·은·이·가 는 수와 단위 뒤에서만 본다"""
+    C, out = particle_data(), []
+    wrong = lambda z, p: {'를': z > 0, '와': z > 0, '는': z > 0, '가': z > 0, '을': z == 0, '과': z == 0, '은': z == 0, '이': z == 0, '로': z not in (0, 8), '으로': z in (0, 8)}[p]
+    jong = lambda w: (ord(w[-1]) - 0xAC00) % 28
+    for m in re.finditer(r'(\d[\d,]*\s*(?:여\s*)?)(%s)(으로|[를와는가을과은이로])(?![가-힣])' % C['units'], s):
+        if wrong(jong(m.group(2)), m.group(3)):
+            out.append((RED, m.group(0)))
+    for m in re.finditer(r'(?<![가-힣\d])([가-힣]+?)(으로|[를와을과로])(?![가-힣])', s):
+        if wrong(jong(m.group(1)), m.group(2)) and not re.fullmatch(C['skip'], m.group(0)):
+            out.append((YEL, m.group(0)))
     return out
 
 
@@ -2293,13 +2315,13 @@ def check_audio(R, root, pages, store, base, scope, only):
                 loudness={f: dict(lufs=m['I'], tp=m['TP'], sec=round(m['dur'], 2)) for f, m in M.items() if m['I'] not in (None, float('-inf'))})
 
 
-# ────────────────────────────── 연표·지도 자료 (T03~T07) ──────────────────────────────
+# ────────────────────────────── 연표·지도 자료 (T03~T09) ──────────────────────────────
 # 지도 편(episodes/<편>/episode.json)과 짝인 3D 영상 지도(*-timeline*.json)의 원본 자료를 브라우저 없이 본다.
 # 기준값·낱말·확정된 사실은 scripts/qa_rules/timeline_checks.json 에만 있다. 새로 확정된 오류는 그 파일의 checks 에 한 줄만 더한다.
 TL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qa_rules')
 TL_NEED = {'fact_year': ('re', 'year'), 'place': ('re', 'll', 'km'), 'future': ('re', 'before'), 'text': ('re', 'lang'), 'number': ('re', 'unit', 'value')}
 TL_RULE = {'fact_year': 'T06', 'place': 'T07', 'future': 'T03', 'text': 'T04', 'number': 'T05'}
-TL_NAME = {'T03': '뒤의 해를 미리 적음', 'T04': '5개국어·숫자 표기', 'T05': '자막과 녹음이 다름', 'T06': '연도 확인 필요', 'T07': '좌표 확인 필요'}
+TL_NAME = {'T03': '뒤의 해를 미리 적음', 'T04': '5개국어·숫자 표기', 'T05': '자막과 녹음이 다름', 'T06': '연도 확인 필요', 'T07': '좌표 확인 필요', 'T08': '한국어 조사가 받침과 어긋남', 'T09': '편마다 다른 자리·함락과 멸망'}
 BC = r'(?:기원전|紀元前|公元前|西元前|(?<![一-鿿])前(?=\s?\d)|B\.?C\.?E?\b)'
 AD = r'(?:기원후|서기|公元[后後]?(?!前)|西元後?(?!前)|西暦|紀元後?(?!前)|A\.?D\.?(?![A-Za-z])|C\.?E\.?\b)'
 ERA_YEAR = re.compile(r'(?:(?P<p>%s|%s)\s*(?:c\.\s*|약\s*|約\s*|约\s*)?)?(?<![\d,.$₩€£])(?P<n>\d{1,4})(?!\d|,\d|\.\d)(?P<c>\s*(?:세기|世紀|世纪|C\b|(?:st|nd|rd|th)(?:[ -][Cc]entur(?:y|ies))?))?(?P<y>\s*[년年])?(?:\s*(?P<s>%s|%s))?' % (BC, AD, BC, AD))
@@ -2694,6 +2716,8 @@ def tl_rules(ep, film, cards, recs, TL, zh, land, only='', skip=(), film_text=Tr
     for rule, v in text_rules([x for x in recs if film_text or not x[0].startswith('3D')], zh, skip=skip).items():
         if rule in ('빈칸', '언어 섞임', '숫자 줄임'):              # 약어와 언어 사이 숫자는 자막 검사가 본다
             out['T04'] += [(s, '%s: %s' % (rule, m)) for s, m in dict.fromkeys(v)]
+        if rule == '한국어 조사':
+            out['T08'] += dict.fromkeys(v)
     # T07 좌표
     pts = geo_points(ep, []) + geo_points(film, [])
     for k, v in ((ep or {}).get('labels') or {}).items():
@@ -2787,6 +2811,67 @@ def voice_check(root, key, ep):
     return bad
 
 
+def timeline_events(root):
+    """공개 페이지에 압축해 넣은 연표(지구 타임머신의 772개 사건). [{id, y, lon, lat, m, t}]"""
+    p = os.path.join(root, 'museum', 'earth-time-machine-3d.html')
+    m = os.path.exists(p) and re.search(r'id="d-hist"[^>]*>([^<]+)<', open(p, encoding='utf-8').read())
+    if not m:
+        return []
+    rec = lambda v: dict(zip(LANGS, v if isinstance(v, list) else [''] * 5))
+    return [dict(id='v%d' % i, y=e[0], lon=e[1], lat=e[2], m=rec(e[4]), t={l: '%s\n%s' % (a, b) for l, a, b in zip(LANGS, e[5], e[6])})
+            for i, e in enumerate(json.loads(gzip.decompress(base64.b64decode(m.group(1))))['ev'])]
+
+
+def timeline_file(path):
+    """저장소 밖에 따로 둔 연표 JSON. --events 로 검사한다"""
+    low = {'zh-TW': 'zh-tw', 'zh-CN': 'zh-cn'}
+    g = lambda d: {l: (lambda v: '\n'.join(v) if isinstance(v, list) else v)((d or {}).get(low.get(l, l)) or '') for l in LANGS}
+    return [dict(id='%s:%s' % (e['l'], e['id']), y=e['hist_year'], lon=e['x'], lat=e['y'], m=g(e.get('m')), t=g(e['t'])) for e in json.load(open(path, encoding='utf-8'))['events']]
+
+
+def event_rules(ev, TL):
+    """T09·T08. 여러 편의 사건을 모은 연표: {번호: [(심각도, 설명)]}"""
+    out, S, F = {'T09': [], 'T08': []}, TL['same_event'], TL['fall_vs_end']
+    sev_of = lambda c: YEL if c.get('sev') == 'yellow' else RED
+    at = lambda e: '%s [%s, %s]' % (e['id'], e['lon'], e['lat'])
+    far = lambda L: max(((geo_km((a['lon'], a['lat']), (b['lon'], b['lat'])), a, b) for i, a in enumerate(L) for b in L[i + 1:]), key=lambda x: x[0], default=(0, 0, 0))
+    place, skip = defaultdict(list), set(S['homonyms']) | {x['place'] for x in S['ok']}
+    for e in ev:
+        e['ko'] = '%s\n%s' % (e['m']['ko'] or '', e['t']['ko'])
+        if e['m']['ko'] and e['m']['ko'] not in skip and not re.search(S['wide'], e['m']['ko']):
+            place[e['m']['ko']].append(e)
+    for n, L in sorted(place.items()):
+        d, a, b = far(L)
+        if d > S['place_km']:
+            out['T09'].append((YEL, '같은 지명 %s: %s ↔ %s %.0f km' % (n, at(a), at(b), d)))
+    for p in S['pairs']:
+        d, a, b = far([e for e in ev if e['y'] == p['year'] and re.search(p.get('place', ''), e['m']['ko'] or '') and all(re.search(w, e['ko']) for w in p['words'])])
+        if d > p['km']:
+            out['T09'].append((p['sev'], '같은 사건 %s(%s): %s ↔ %s %.0f km (허용 %d km)' % (p['id'], ysay(p['year']), at(a), at(b), d, p['km'])))
+    for e in ev:
+        for r in TL['checks']:                                   # 지명 칸은 오늘날 위치를 적기도 해서 제목과 설명만 본다
+            if r['type'] == 'future' and tl_hit(r, text=e['t']['ko'], year=e['y']):
+                out['T09'].append((sev_of(r), '%s %s: %s' % (e['id'], ysay(e['y']), tl_hit(r, text=e['t']['ko'], year=e['y']))))
+            if r['type'] == 'text' and not r.get('only') and tl_hit(r, text=e['t'].get(r['lang']) or ''):
+                out['T09'].append((sev_of(r), '%s %s: %s' % (e['id'], LANG_KO[r['lang']], tl_hit(r, text=e['t'][r['lang']]))))
+        for x in F['states']:
+            if x['end'] == e['y'] or abs(e['y'] - x['end']) > 80 or not re.search(x['state'], e['ko']):
+                continue
+            for s in re.split(r'(?<=[.!?])\s+|\n', e['t']['ko']):
+                if re.search(F['end_words'], s) and not re.search('[가-힣]+ (?:왕조|왕국)', re.sub(x['state'], '', s)):
+                    out['T09'].append((x['sev'], '%s %s: %s 멸망은 %s. %s "%s"' % (e['id'], ysay(e['y']), x['state'], ysay(x['end']), x.get('note', ''), s[:50])))
+        out['T08'] += [(v, '%s: "%s"' % (e['id'], w)) for v, w in particles(e['ko'])]
+    return {k: list(dict.fromkeys(v)) for k, v in out.items()}
+
+
+def check_events(R, ev, TL, page):
+    if not ev:
+        return R.add('연표', YEL, page, 'T09 연표를 읽지 못함', '저장 형식이 바뀌었을 수 있습니다. timeline_events 를 확인하세요.')
+    for k, v in event_rules(ev, TL).items():
+        v.sort(key=lambda z: RANK[z[0]])
+        R.add('연표', v[0][0] if v else GRN, page, '%s %s %d건' % (k, TL_NAME[k], len(v)) if v else '%s 사건 %d개 이상 0' % (k, len(ev)), '', [m for _, m in v])
+
+
 def check_timeline(R, root, pages, film_text=True, folder=TL_DIR):
     """T03~T07. 지도 편마다 규칙별로 한 줄, 편 사이 비교는 '사이트 전체' 에"""
     TL, bad = tl_load(folder)
@@ -2828,6 +2913,9 @@ def check_timeline(R, root, pages, film_text=True, folder=TL_DIR):
         if not any(out.values()):
             R.add('연표', GRN, tag, 'T06 연표 자료 이상 0', '')
         R.rows[-1]['detail'] = '카드 %d장 · 5개국어 %d묶음%s%s' % (len(a + b), len(recs), ' · 날짜변경선을 넘겨 적은 경도 %d곳(정상)' % wrap if wrap else '', '' if land else ' · 육지 윤곽이 없어 바다·육지는 보지 못함')
+    tm = next((p for p in pages if p['path'].endswith('earth-time-machine-3d.html')), None)
+    if tm:
+        check_events(R, timeline_events(root), TL, '%s (%s)' % (tm['name'], tm['path']))
     for rule, v in tl_across(allc, films, TL).items():
         R.add('연표', YEL, '사이트 전체', '%s 편마다 다른 값 %d건' % (rule, len(v)), '', [m for _, m in v])
     if none:
@@ -3004,7 +3092,7 @@ def run(args):
         for x in sorted(R.rows, key=lambda x: (x['page'], x['title'])):
             print('%s %s · %s%s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], x['page'], '\n   (' + x['detail'] + ')' if x['detail'] else '', ''.join('\n      ' + i for i in x['items']) + ('\n      … %d건 더' % x['more'] if x['more'] else '')))
         cnt = Counter(x['sev'] for x in R.rows)
-        print('연표 검사 T03~T07: 🔴 %d · 🟡 %d · 🟢 %d · %.1f초' % (cnt[RED], cnt[YEL], cnt[GRN], time.time() - t0))
+        print('연표 검사 T03~T09: 🔴 %d · 🟡 %d · 🟢 %d · %.1f초' % (cnt[RED], cnt[YEL], cnt[GRN], time.time() - t0))
         if cnt[RED]:
             sys.exit(1)
         return R, cnt
@@ -3148,6 +3236,14 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     one = lambda s, **k: bool(text_rules([('k', {'ko': s, 'en': s})], zh, **k).get('숫자 줄임'))
     t01 = [one('별동대 30만 5천 명') is False, one('Casualties passed 5 million') is False, one('인구 5M') is True, one('20k 병력') is True, one('13.8 Gyr') is True,
            one('38만 년 전', cosmic=True) is True, one('138억 년 전') is True, one('3×10⁸ m', cosmic=True) is True, one('13,800,000,000년', cosmic=True) is False]
+    V = lambda i, y, lon, lat, m, t: dict(id=i, y=y, lon=lon, lat=lat, m=dict.fromkeys(LANGS, m), t=dict.fromkeys(LANGS, t))
+    TL0 = tl_load()[0]
+    tb = {k: ' '.join(m for _, m in v) for k, v in event_rules([
+        V('a', 1258, 44.4, 33.3, '바그다드', '몽골군이 바그다드를 함락했다.'), V('b', 1258, 46.4, 33.3, '이라크 바그다드', '도시가 함락됐다.'), V('c', 166, 107.7, 16.7, '일남', '사절이 왔다.'), V('d', 166, 107.1, 16.7, '일남', '금이 닿았다.'),
+        V('e', 900, 29, 41, '보스포루스', '이스탄불에 상인이 모였다.'), V('f', 1276, 120.2, 30.3, '임안', '임안이 함락되고 남송이 멸망했다.'), V('h', 215, 117.3, 31.9, '합비', '결사대 800명로 흔들었다.')], TL0).items()}
+    fine = event_rules([V('a', 1258, 44.4, 33.3, '바그다드', '몽골군이 바그다드를 함락했다.'), V('b', 1258, 44.5, 33.3, '바그다드', '도시가 함락됐다.'), V('c', -335, 23.3, 38.3, '테베', '가을에 헐렸다.'), V('d', -1274, 32.6, 25.7, '테베', '항로와 마을이 있는 도시.'),
+                        V('e', 900, 29, 41, '콘스탄티노폴리스', '지금의 이스탄불이다.'), V('f', 1279, 113, 22, '애산', '남송이 멸망했다.'), V('g', 1276, 120.2, 30.3, '임안', '남송의 수도 임안이 함락됐다.'), V('h', -338, 22.8, 38.5, '카이로네이아', '카이로네이아에서 기병 2,000명으로 이겼다.')], TL0)
+    t89 = {'T09 자리·이름·멸망': all(x in tb['T09'] for x in ('baghdad-1258', '일남', '이스탄불', '남송 멸망은')), 'T08 조사': '800명로' in tb['T08'] and '한국어 조사' in text_rules([('k', {'ko': '군사 800명로'})], zh), 'T08·T09 오탐': not any(fine.values())}
     name = text_rules([('k', {'ko': '이적', 'zh-CN': '唐朝李勣'})], zh), text_rules([('k', {'ko': '이적', 'zh-CN': '唐朝李勣'})], zh, skip=['李勣'])
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'timeline': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
@@ -3167,6 +3263,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'T06 기간 밖': r'\[T06\].*영상 s 1700 가 · 장면 기간 "1600 — 1650년" 밖의 해', 'T06 자막과 숫자': r'\[T06\].*연도 숫자와 자막의 해가 다름', 'T06 같은 사건': r'\[T06\] 편마다.*같은 사건 "가나조약"의 해가 다름', 'T07 범위': r'연표\|red\|나쁜 지도.*\[T07\].*\[25, 130\] 범위 밖 · 경도와 위도가 뒤바뀐 듯', 'T07 바다': r'\[T07\].*내륙 도시 · \[-30, 40\] 해안에서 \d+ km 떨어진 바다', 'T07 육지': r'\[T07\].*먼 해전 · \[20, 40\] 해안에서 \d+ km 안쪽 육지', 'T07 같은 지명': r'\[T07\] 편마다.*같은 지명 "가"의 자리가',
             'A03 시각표 없음': r'\[A03\] 시각표가 없어.* 1장면.*4장면: 최대 약', 'W03': r'red\|점토 작품.*\[W03\].*BLOCK'}
     miss = [k for k, rx in want.items() if not re.search(rx, txt)]
+    miss += [k for k, v in t89.items() if not v]
     if not all(t01):
         miss.append('T01 규모별 숫자 규칙 %s' % t01)
     ok_q, ok_c = dict(sc=1, on=True, late=.1, box=[8, 58, 342, 106], cover=0, out=False, btn=['ux-q-star', 'ux-q-off']), dict(to=2, st=[0, 1], fade=600, jump=0, remount=[])
@@ -3214,8 +3311,15 @@ def main():
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
     a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--events', default='', help='저장소 밖의 사건 연표 JSON 하나만 T08·T09 로 검사(브라우저 없이)')
     a.add_argument('--timeline', action='store_true', help='연표·지도 원본 자료 T03~T07 만 브라우저 없이 빠르게. 심각한 위반이 있으면 종료 코드 1')
     args = a.parse_args()
+    if args.events:
+        R = Report()
+        check_events(R, timeline_file(args.events), tl_load()[0], os.path.basename(args.events))
+        for r in R.rows:
+            print('%s %s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[r['sev']], r['title'], ''.join('\n      ' + i for i in r['items'])))
+        sys.exit(any(r['sev'] == RED for r in R.rows))
     if args.selftest:
         return selftest(args)
     _, cnt = run(args)
