@@ -1,4 +1,4 @@
-/* 우산노트 라이브 우산 v3.0 (2027-01-01) — 사이트의 모든 우산은 이 파일 하나를 쓴다 (CLAUDE.md 8장 H04)
+/* 우산노트 라이브 우산 v3.1 (2027-01-01) — 사이트의 모든 우산은 이 파일 하나를 쓴다 (CLAUDE.md 8장 H04)
    모양: 흰색 한 줄 우산 + 금색 시곗바늘 + 하늘에서 떨어지는 파란·흰 0·1. 지붕에 맞은 숫자는 살짝 튄 뒤 금빛으로 또르르 굴러 물결 끝단에서 아래로 뚝 떨어진다
    우산 옆에서는 바닥에 똑 떨어져 납작한 물결을 남기고, 우산 밑에는 비가 오지 않는다. 고리 · 점 무리 · 번지는 빛은 그리지 않는다
 
@@ -228,7 +228,7 @@
   /* ───── 언제 펴는가 ───── it.world: 이 마크의 비와 우산. it.wait: 접힌 채 처음 보이기를 기다림(비도 아직 없다) */
   /* 첫 화면이 덮고 있거나 번역을 넣느라 본문을 숨긴 동안에는 시작하지 않는다 */
   function covered() { var s = D.getElementById('usanSplash'), l = D.getElementById('usLoader'); return D.documentElement.classList.contains('i18n-wait') || D.documentElement.classList.contains('us-boot') || !!s && !s.classList.contains('usn-out') || !!l && !l.classList.contains('usl-out'); }
-  function still(it, t, open) { return new it.C.World(7, open).run(t); }      /* 같은 시각이면 언제나 같은 그림 */
+  function still(it, t, open) { for (var w = new it.C.World(7, open); t > 60; t -= 60) w.run(60); return w.run(t); }      /* 같은 시각이면 언제나 같은 그림 */
   function advance(it, t) {
     if (it.wait) { if (!it.met || !live() || covered()) return; it.wait = false; it.last = t; keep(it); }
     if (live()) it.world.run(Math.min(.1, Math.max(0, t - it.last))); it.last = t;
@@ -247,7 +247,7 @@
     });
   }
   function anatomy(host) {
-    var p = host.querySelectorAll('svg > path'), c = host.querySelector('svg > circle');
+    var p = host.querySelectorAll('svg > path'), c = host.querySelector('svg > circle'); if (p.length === 2 && !c) return { dome: p[0], stem: p[1], hands: [], minute: null, d: [p[0].getAttribute('d'), p[1].getAttribute('d')] };      /* 시계 없는 우산: usannote.com 서명(assets/shell/usn-shell.js 의 MARK) */
     if (p.length !== 4 || !c) return null;
     return { dome: p[0], stem: p[1], hands: [c, p[2], p[3]], minute: p[2], d: [p[0].getAttribute('d'), p[1].getAttribute('d')] };
   }
@@ -336,7 +336,7 @@
     if (!D.getElementById('usanBareCss')) {
       var st = D.createElement('style'), q = '.usan-bare[data-usan-logo-live]'; st.id = 'usanBareCss';
       st.textContent = ':where(.usan-bare){position:relative;display:inline-block;flex:none;width:2.667em;height:auto;aspect-ratio:64/56;vertical-align:middle}' + q + '{box-sizing:border-box;padding:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;overflow:visible;line-height:0}' +
-        q + '>svg{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;overflow:visible;fill:none;stroke:var(--usan-line,#fff);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:var(--usan-shade,none)}' +
+        q + '>svg{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;overflow:visible;fill:none;stroke:var(--usan-line,#fff);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:var(--usan-lo,1);filter:var(--usan-shade,none)}' +
         q + '>svg path{fill:none;stroke:var(--usan-line,#fff);stroke-width:var(--usan-w,3.2)}' + q + '>svg path:first-child{fill:var(--usan-fill,none);fill-opacity:.6}' + q + '>svg path.uh{stroke:var(--usan-hand,#F4C95D);stroke-width:2.7}' + q + '>svg circle{fill:var(--usan-hand,#F4C95D);stroke:none}' + q + '>svg :is(.uh,circle){display:var(--usan-hands,inline)}';
       D.head.insertBefore(st, D.head.firstChild);
     }
@@ -375,7 +375,7 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '3.0', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge, World: C.World, shape: C.shape,
+    version: '3.1', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge, World: C.World, shape: C.shape,
     /* 검사용: freeze(초) = 펴기 시작한 지 그만큼 지난 그림(같은 값이면 늘 같다) · replay() = 처음부터 다시 */
     freeze: function (t) { frozen = t; sync(); }, resume: function () { frozen = null; sync(); },
     replay: function () { if (!reduced) list.forEach(function (it) { if (it.parts) { it.world = new it.C.World(Math.random() * 1e9 | 0); it.wait = true; } }); sync(); },

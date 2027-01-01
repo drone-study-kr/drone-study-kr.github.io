@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<script src="../assets/shell/usn-back.js?v=1.0"></script><script src="../assets/shell/usn-head.js?v=1.8"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=3.4"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="usan-theme" content="museum"><script src="../assets/usannote-loader.js?v=3.2"></script>
+<script src="../assets/shell/usn-back.js?v=1.0"></script><script src="../assets/shell/usn-head.js?v=1.8"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=3.7"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="usan-theme" content="museum"><script src="../assets/usannote-loader.js?v=3.2"></script>
 <title>폭풍 바다 — 우산노트</title>
 <!-- 시험 공개: 홈·스페셜 목록·사이트맵에 넣지 않는다. 정식 편입할 때 아래 noindex 를 지운다 -->
 <meta name="robots" content="noindex">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0b141b">
 <link rel="icon" type="image/svg+xml" href="../icons/favicon-bv6.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-bv6.png">
-<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=18">
+<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=19">
 <script>
 /* 언어: 주소의 lang > 홈에서 고른 usan_lang > 브라우저 언어 (museum 편과 같은 순서) */
 (function(){var D=document.documentElement,q=new URLSearchParams(location.search),A=['ko','en','ja','zh-TW','zh-CN'],s=q.get('lang'),k;
@@ -26,16 +26,15 @@ s=String(s||navigator.language||'ko').toLowerCase();k=s.indexOf('en')===0?1:s.in
 html,body{height:100%;margin:0;overflow:hidden;background:#0b141b;color:#E9E2D0;font:400 14px/1.4 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 html:lang(ja) body{font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}html:lang(zh-TW) body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}html:lang(zh-CN) body{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
 #gl,#still{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}#gl{cursor:grab}#gl:active{cursor:grabbing}#gl:focus-visible{outline:2px solid #E3B85C;outline-offset:-3px}
-#still{object-fit:cover;display:none}.nogl #still{display:block}.nogl #gl,.nogl footer,.nogl #badge,.nogl #uwb,.nogl .usn-chips{display:none!important}
+#still{object-fit:cover;display:none}.nogl #still{display:block}.nogl #gl,.nogl footer,.nogl #badge,.nogl #uwb{display:none!important}
 #no{display:none;position:fixed;left:50%;bottom:64px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);margin:0;padding:10px 16px;border-radius:10px;background:rgba(11,21,38,.86);font-size:14px}.nogl #no{display:block}.clean #no{display:none!important}
 h1{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 /* 왼쪽 위: 지금 렌더러와 초당 장면 수 */
 #badge{position:fixed;left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));display:flex;align-items:center;gap:7px;height:26px;padding:0 10px;border:1px solid var(--usn-line);border-radius:13px;background:rgba(11,21,38,.62);color:var(--usn-ink);font-size:12px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;z-index:5}
 #badge[hidden]{display:none}#badge i{width:6px;height:6px;border-radius:50%;background:var(--usn-gold)}#badge b{font-weight:700;color:var(--usn-gold2)}
 /* 오른쪽 위: 공용 4×2 박스의 자리·크기·색을 그대로 쓰고 칸만 [자유 회전 | 자동 카메라] / [재생 · 언어 · 설정 · 전체화면] 으로 나눈다 */
-html.uwb-4x2 #uwb .uwb-box{grid-template:repeat(2,var(--ub-k))/repeat(12,1fr)}
-#uwb .cam{grid-column:span 6;font-size:12px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}#uwb .ic{grid-column:span 3;place-items:center}#uwb .uwb-box:not(:has(#bFs)) #play{grid-column:span 5}#uwb .uwb-box:not(:has(#bFs)) #bLang{grid-column:span 4}#play .p{display:none}#play[aria-pressed=true] .p{display:block}#play[aria-pressed=true] .g{display:none}#uwb #play svg{fill:currentColor;stroke-width:1}
-#uwb .cam[aria-pressed=true]{background:color-mix(in srgb,var(--ub-gold) 20%,transparent);color:var(--ub-gold)}
+html.uwb-4x2 #uwb .uwb-box:not(#_){grid-template-rows:var(--ub-k)}html.uwb-4x2{--ub-ph:calc(var(--ub-k) + 8px)!important}
+#uwb .ic{place-items:center}#uwb #bFs{order:1}#uwb #bSet{order:2}#uwb .usn-opts{order:3}#uwb .uwb-box:not(:has(#bFs)) #bLang{grid-column:span 2}#play .p{display:none}#play[aria-pressed=true] .p{display:block}#play[aria-pressed=true] .g{display:none}#uwb #play svg{fill:currentColor;stroke-width:1}
 #uwb .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#uwb button{font-family:inherit}
 #uwb button:focus-visible{outline:2px solid #E3B85C;outline-offset:-2px}
 /* 아래: 얇은 막대 셋 */
@@ -50,7 +49,7 @@ footer input:focus-visible{outline:2px solid #E3B85C;outline-offset:0;border-rad
 html.unh-idle footer{opacity:0;pointer-events:none;transition:opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1))}
 @media(max-height:520px){footer{padding-top:10px}footer input{height:24px}}
 /* 공용 셸 가운데 이 편에 없는 것: 연표 켜기, 연표 접기, 겹치는 자동 카메라 칩(위 박스에 있다) */
-.usn-fold,.usn-chips .usn-auto,.usn-set>.usn-row:first-child{display:none!important}
+#badge.in{position:static;height:auto;padding:0;border:0;background:none;order:99;z-index:auto}
 #menu{display:none}
 .clean :is(#badge,#uwb,footer,#usnRoot){display:none!important}
 @media(prefers-reduced-motion:reduce){footer{transition:none!important}}
@@ -62,8 +61,7 @@ html.unh-idle footer{opacity:0;pointer-events:none;transition:opacity var(--unh-
 <p id="no"></p>
 <div id="badge" hidden><i></i><b></b><span></span></div>
 <div id="uwb"><div class="uwb-box" role="toolbar">
-<button type="button" class="ic" id="play" aria-pressed="true"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z"/></svg><svg class="p" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.500h3.200v13H7zM13.800 5.500H17v13h-3.200z"/></svg></button><button type="button" class="ic" id="bLang" data-u="lang" aria-haspopup="listbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.600 2.400 3.800 5.300 3.800 8.500s-1.200 6.100-3.800 8.500c-2.600-2.400-3.800-5.300-3.800-8.500s1.200-6.100 3.800-8.500z"/></svg></button><button type="button" class="ic" id="bFs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" class="ic" id="bSet" data-u="set" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.100"/><path d="M10.300 3.600h3.400l.5 2.400 1.700 1 2.300-.8 1.700 2.900-1.800 1.700v2.400l1.800 1.700-1.700 2.900-2.300-.8-1.700 1-.5 2.400h-3.400l-.5-2.400-1.700-1-2.300.8-1.700-2.900 1.800-1.700v-2.400L4.100 9.100l1.700-2.900 2.300.8 1.700-1z"/></svg></button>
-<button type="button" class="cam" id="bFree"></button><button type="button" class="cam" id="bAuto"></button>
+<button type="button" class="ic" id="play" aria-pressed="true"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.500v13l10.500-6.500z"/></svg><svg class="p" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.500h3.200v13H7zM13.800 5.500H17v13h-3.200z"/></svg></button><button type="button" class="ic" id="bLang" data-u="lang" aria-haspopup="listbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c2.600 2.400 3.800 5.300 3.800 8.500s-1.200 6.100-3.800 8.500c-2.600-2.400-3.800-5.300-3.800-8.500s1.200-6.100 3.800-8.500z"/></svg></button><button type="button" class="ic" id="bSet" data-u="set" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.100"/><path d="M10.300 3.600h3.400l.5 2.400 1.700 1 2.300-.8 1.700 2.900-1.800 1.700v2.400l1.800 1.700-1.700 2.900-2.300-.8-1.700 1-.5 2.400h-3.400l-.5-2.400-1.700-1-2.300.8-1.700-2.900 1.800-1.700v-2.400L4.100 9.100l1.700-2.900 2.300.8 1.700-1z"/></svg></button><button type="button" class="ic" id="bFs" data-k="fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div></div>
 <div id="menu"></div>
 <footer><label><span></span><output></output><input type="range" min="0" max="100" value="55" data-k="sea"></label><label><span></span><output></output><input type="range" min="0" max="100" value="60" data-k="wind"></label><label><span></span><output></output><input type="range" min="0" max="100" value="45" data-k="bolt"></label></footer>
@@ -78,7 +76,7 @@ var X={
  t:['폭풍 바다','Storm Sea','嵐の海','暴風雨之海','暴风雨之海'],site:['우산노트','Usan Note','Usan Note','Usan Note','Usan Note'],
  cv:['번개가 치는 폭풍 바다를 지나는 범선. 끌어서 돌려 볼 수 있습니다.','A sailing ship crossing a stormy sea under lightning. Drag to look around.','稲妻の走る嵐の海を進む帆船。ドラッグで見回せます。','帆船航行在閃電交加的暴風雨海面上。拖曳可環顧四周。','帆船航行在电闪雷鸣的暴风雨海面上。拖动可环顾四周。'],
  sea:['파도 높이','Wave height','波の高さ','海浪高度','海浪高度'],wind:['바람/비','Wind & rain','風と雨','風雨','风雨'],bolt:['번개 빈도','Lightning','稲妻の頻度','閃電頻率','闪电频率'],
- free:['자유 회전','Free look','自由回転','自由旋轉','自由旋转'],auto:['자동 카메라','Auto cam','自動カメラ','自動鏡頭','自动镜头'],
+ 
  play:['재생','Play','再生','播放','播放'],pause:['일시정지','Pause','一時停止','暫停','暂停'],
  lang:['언어','Language','言語','語言','语言'],set:['설정','Settings','設定','設定','设置'],full:['전체화면','Full screen','全画面','全螢幕','全屏'],bar:['화면 도구','View controls','表示ツール','畫面工具','画面工具'],
  hi:['고해상도 2.0배','High resolution 2.0×','高解像度 2.0倍','高解析度 2.0 倍','高分辨率 2.0 倍'],
@@ -86,33 +84,32 @@ var X={
 function li(){return Math.max(0,A.indexOf(R.lang))}function t(k){return X[k][li()]}
 function text(){D.title=t('t')+' — '+t('site');$('#h1').textContent=t('t');$('#gl').setAttribute('aria-label',t('cv'));$('#still').alt=t('cv');$('#no').textContent=t('no');$('.uwb-box').setAttribute('aria-label',t('bar'));
  all('footer label').forEach(function(l){var i=l.querySelector('input');l.querySelector('span').textContent=t(i.getAttribute('data-k'))});
- $('#bFree').textContent=t('free');$('#bAuto').textContent=t('auto');[['#bLang','lang'],['#bSet','set'],['#bFs','full']].forEach(function(x){var b=$(x[0]);if(b){b.title=t(x[1]);b.setAttribute('aria-label',t(x[1]))}});play();var h=$('#menu label');if(h)h.lastChild.textContent=t('hi')}
+ [['#bLang','lang'],['#bSet','set'],['#bFs','full']].forEach(function(x){var b=$(x[0]);if(b){b.title=t(x[1]);b.setAttribute('aria-label',t(x[1]))}});play();var h=$('#menu label');if(h)h.lastChild.textContent=t('hi')}
 function play(){var b=$('#play'),on=S.get('play'),n=t(on?'pause':'play');b.setAttribute('aria-pressed',on);b.title=n;b.setAttribute('aria-label',n)}
 function lang(v){R.lang=v;try{localStorage.setItem('usan_lang',v)}catch(e){}var q=new URLSearchParams(location.search);if(q.has('lang')){q.set('lang',v);history.replaceState(null,'',location.pathname+'?'+q+location.hash)}text()}
 text();
 /* 막대 셋 */
 all('footer input').forEach(function(i){function f(){i.style.setProperty('--v',i.value+'%');i.parentNode.querySelector('output').textContent=i.value+'%';S.set(i.getAttribute('data-k'),i.value/100)}i.addEventListener('input',function(){f();wake()});f()});
-/* 자유 회전 | 자동 카메라: 상태는 공용 셸(USHELL.auto)이 갖고 편별로 기억한다 */
-function cam(on){if(W.USHELL&&W.USHELL.auto!==on){var b=$('.usn-auto');if(b)b.click();else W.USHELL.auto=on}paint()}
-var was=null;function paint(){var on=!W.USHELL||W.USHELL.auto;if(on===was)return;was=on;$('#bAuto').setAttribute('aria-pressed',on);$('#bFree').setAttribute('aria-pressed',!on)}
-paint();setInterval(paint,250);$('#bFree').onclick=function(){cam(false)};$('#bAuto').onclick=function(){cam(true)};S.onfree=function(){cam(false)};
+/* 카메라 고정은 공용 셸의 ⚙ 패널에 있다. 여기서는 끌어서 돌린 순간 고정으로 바꾸는 것만 맡는다 */
+function cam(on){var U=W.USHELL;if(U&&U.autocam)U.autocam(on);else if(U)U.auto=on}
+S.onfree=function(){cam(false)};
 $('#gl').parentNode.addEventListener('keydown',function(e){if(e.target.id!=='gl')return;var k={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.06],ArrowDown:[0,-.06]}[e.key];if(k){e.preventDefault();cam(false);S.turn(k[0],k[1])}});
 $('#play').onclick=function(){S.set('play',!S.get('play'));play()};S.onplay=play;
 $('#bLang').onclick=function(){W.USHELL.menu(this,A.map(function(v,i){return{value:v,label:LN[i],lang:v}}),R.lang,lang,t('lang'))};
 $('#bSet').onclick=function(){if(W.USHELL.settings)W.USHELL.settings(this)};
 if(D.fullscreenEnabled)$('#bFs').onclick=function(){if(D.fullscreenElement)D.exitFullscreen();else R.requestFullscreen().catch(function(){})};else $('#bFs').remove();
 /* 렌더러 배지, PC WebGPU 에서만 나오는 고해상도 항목 */
-S.onstat=function(){var b=$('#badge');b.hidden=!S.renderer;b.querySelector('b').textContent=S.renderer;b.querySelector('span').textContent=S.fps?S.fps+' FPS':'';
+S.onstat=function(){var b=$('#badge'),o=$('#uwb .usn-opts');if(o&&b.parentNode!==o){b.className='in';o.appendChild(b)}b.hidden=!S.renderer;b.querySelector('b').textContent=S.renderer;b.querySelector('span').textContent=S.fps?S.fps+' FPS':'';
  if(!S.renderer&&!$('#still').src)$('#still').src='storm-sea/still.jpg?v=1';
  var m=$('#menu'),c=m.querySelector('input');if(S.canHi()&&!c){var l=D.createElement('label');c=D.createElement('input');c.type='checkbox';c.onchange=function(){S.set('hi',c.checked)};l.appendChild(c);l.appendChild(D.createTextNode(t('hi')));m.appendChild(l)}else if(!S.canHi()&&c)m.textContent='';else if(c)c.checked=!!S.get('hi')};
 if(R.classList.contains('nogl'))S.onstat();
 /* 자동 숨김: 시간과 곡선은 공용 설정(assets/hud-config.json)에서 읽는다 */
-var ms=5000,tm=0;function busy(){return!!$('.usn-set,.usn-menu')||S.renderer===''||R.classList.contains('usl')}
+var ms=5000,tm=0;function busy(){return!!$('.usn-morph.is-open,.usn-menu')||S.renderer===''||R.classList.contains('usl')}
 function arm(){clearTimeout(tm);if(ms>0)tm=setTimeout(function(){if(busy())arm();else R.classList.add('unh-idle')},ms)}
 function wake(){R.classList.remove('unh-idle');arm()}
 ['pointerdown','pointermove','keydown','wheel','focusin'].forEach(function(k){addEventListener(k,wake,{capture:true,passive:true})});
 fetch('../assets/hud-config.json').then(function(r){return r.json()}).then(function(c){if(c.fadeOutMs>=0)ms=c.fadeOutMs;R.style.setProperty('--unh-wake',(c.wakeTransitionMs||180)+'ms');R.style.setProperty('--unh-fade',(c.fadeTransitionMs||1050)+'ms');if(/^[\w\-(),. ]+$/.test(c.fadeEasing||''))R.style.setProperty('--unh-ease',c.fadeEasing);arm()}).catch(arm);
 })();
 </script>
-<script src="../assets/shell/usn-shell.js?v=3.7" defer></script>
+<script src="../assets/shell/usn-shell.js?v=4.0" defer></script>
 </body></html>

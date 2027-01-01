@@ -1,4 +1,4 @@
-/* 우산노트 공용 HUD v2.0 (2027-01-01: 등반의 역사 3D 등록)
+/* 우산노트 공용 HUD v2.1 (2027-01-01: 등반의 역사 3D 등록)
    지도 9편 · museum/ 12편 · specials/ 4편이 함께 쓰는 단일 스크립트. 설정은 assets/hud-config.json 한 곳에서만 바꾼다.
 
    fadeOutMs             조작이 없을 때 조작 막대를 숨기기까지의 시간(ms). 0 = 숨기지 않음
@@ -12,10 +12,10 @@
    설정 파일을 읽지 못하면 아래 DEFAULTS 로 움직인다.
    1부 공통(설정·기계음 차단·2×2 조작 상자·화면 잠금·지도 연결·스페셜 4편)  2부 박물관 버튼과 자막 띠(옛 assets/museum-hud.js 를 합침)
 
-   2×2 조작 상자 (전편 공통, 오른쪽 아래 엄지 자리)
+   2×2 조작 상자: 공용 셸(assets/shell)이 있는 편에서는 띄우지 않는다. 네 칸은 모두 오른쪽 위 ⚙ 패널 안에 있다. 셸이 없는 쪽에서만 아래 모양으로 나온다
      [ 세로 전체화면 | 가로 전체화면 ]      fullscreen | rotate
      [ ▲/▾ 패널     | 화면 잠금     ]      panel      | lock
-   지도는 공용 셸의 .usn-quad, 스페셜은 #usnHud, 박물관은 섀도 DOM 안의 #b 다. 크기·선·색은 셋이 같다.
+   스페셜은 #usnHud, 박물관은 섀도 DOM 안의 #b 다. 크기·선·색은 둘이 같다.
    스페셜과 박물관의 자리는 다른 요소와 겹치지 않으면서 오른쪽 아래에 가장 가까운 곳(box.seat)이다.
    화면 잠금(UsannoteHUD.lock)은 25편이 이 파일의 것 하나를 함께 쓴다.
    지도는 이미 있는 버튼·자막·자동 숨김을 그대로 쓰고 시간과 표시 여부만 여기서 받는다.
@@ -47,8 +47,8 @@
     'mountaineering-3d':     { fade: 'header,footer', cap: '#cap', audio: '#snd' }
   };
   var MAP_BUTTONS = {
-    fullscreen: '.usn-quad [data-k=port]', rotate: '.usn-quad [data-k=wide]', panel: '.usn-quad [data-k=up]', lock: '.usn-quad [data-k=lock]',
-    audio: '#uxAudioBtn,#uxAudioFs,#uxFoldAudio', cc: '#tgCap,#mvCap'
+    fullscreen: '.usn-cells [data-k=port]', rotate: '.usn-cells [data-k=wide]',
+    audio: '#uxAudioBtn,#uxAudioFs,#uxFoldAudio', cc: '#tgCap,#mvCap,.usn-opts [data-o=cap]'
   };
   var MAP_FADE = '#gvFooter,#dock,#miniBar,.tg-pill,#zoomGauge,#timelinePanel,#vocPanel,#legend,#goldSide,#goldChip,#fsWm,.wm,.gv-chip,.gv-edge,#mapCtrl,#mapCtrl > button,#mvTabs,#mvAuto,#viewSwitch,.side,#card';
 
@@ -214,11 +214,11 @@
     var c = getComputedStyle(probe);
     return { t: parseFloat(c.paddingTop) || 0, r: parseFloat(c.paddingRight) || 0, b: parseFloat(c.paddingBottom) || 0 };
   }
-  /* 공용 셸의 캡슐 · 거리 칩 · 출처 · 서명. 자동 숨김 때 visibility 로 사라지지만 곧 돌아오므로 늘 자리를 비워 둔다 */
+  /* 공용 셸의 캡슐 · 거리 칩 · 서명. 자동 숨김 때 visibility 로 사라지지만 곧 돌아오므로 늘 자리를 비워 둔다 */
   function shell(only) {
-    return [].map.call(doc.querySelectorAll(only || '#usnRoot .usn-cap,#usnRoot .usn-chips,#usnRoot .usn-src,#usnRoot .usn-wm'), function (e) { var r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 ? [r.left, r.top, r.right, r.bottom] : null; }).filter(Boolean);
+    return [].map.call(doc.querySelectorAll(only || '#usnRoot .usn-cap,#usnRoot .usn-src,#usnRoot .usn-wm'), function (e) { var r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 ? [r.left, r.top, r.right, r.bottom] : null; }).filter(Boolean);
   }
-  /* 조작 요소가 모두 숨은 동안에는 셸이 칩과 출처를 아래로 내린다(서명은 고정). 그때의 자리에 맞춰 상자를 옮기지 않는다 */
+  /* 조작 요소가 모두 숨은 동안에는 셸이 서명을 아래로 내린다. 그때의 자리에 맞춰 상자를 옮기지 않는다 */
   function asleep() { return ['usn-hide', 'usn-quiet', 'ux-idle', 'ux-idle3', 'ux-idle-hold', 'unh-idle'].some(function (c) { return root.classList.contains(c); }); }
   /* 로딩 화면이 걷히고 화면 크기가 정해질 때까지, 그리고 그 뒤 2.5초는 자리를 붙들지 않고 매번 가장 좋은 곳을 다시 고른다 */
   var settleTo = Date.now() + 2500, settleKey = '';
@@ -304,7 +304,7 @@
       if (!e.isTrusted) return;
       var t = e.type, end = /up$|end$|cancel$/.test(t);
       if (!on) {
-        if (Date.now() < quietTo && /^(click|dblclick|mouseup|touchend)$/.test(t) && !(e.target.closest && e.target.closest('.usn-quad,#usnHud,#museum-hud'))) { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); }
+        if (Date.now() < quietTo && /^(click|dblclick|mouseup|touchend)$/.test(t) && !(e.target.closest && e.target.closest('.usn-gear,.usn-morph,#usnHud,#museum-hud'))) { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); }
         return;
       }
       if (end && !mine(e)) return; /* 잠그기 전에 시작한 손가락은 정상적으로 끝나게 둔다 */
@@ -353,7 +353,7 @@
     return [Math.min(a.x, b.x), Math.min(a.y, b.y), Math.max(a.x, b.x), Math.max(a.y, b.y)];
   }
 
-  /* ───── 지도 9편: 상자는 공용 셸(assets/shell/usn-shell.js 의 .usn-quad)이 그린다. 여기서는 잠금 칩 자리(지도의 오른쪽 위 빈 곳)와 풀린 뒤 깨우기만 맡는다 ───── */
+  /* ───── 지도 9편: 조작은 공용 셸(assets/shell/usn-shell.js)의 ⚙ 패널이 맡는다. 여기서는 잠금 칩 자리(지도의 오른쪽 위 빈 곳)와 풀린 뒤 깨우기만 맡는다 ───── */
   function mapLock() {
     api.lockSpot = function (w, h) {
       var m = doc.getElementById('mapbox'), st = stage(), r = m && m.getBoundingClientRect();
@@ -452,7 +452,7 @@
   function tools() {
     var t = tx();
     return {
-      list: cfg.buttons.filter(function (k) { return ACT[k] && k !== 'panel' && k !== 'lock'; /* 이 둘은 오른쪽 아래 2×2 상자에만 */ }).map(function (k) { return { k: k, label: t[k], on: pressed(k), amb: k === 'audio' && !voiceOn() }; }),
+      list: cfg.buttons.filter(function (k) { return ACT[k] && k !== 'panel'; }).map(function (k) { return { k: k, label: t[k], on: pressed(k), amb: k === 'audio' && !voiceOn() }; }),
       act: function (k) { if (ACT[k]) { ACT[k](); setTimeout(tell, 60); } }
     };
   }
@@ -480,7 +480,7 @@
   }
   function buildBar() {
     if (!page || clean || !doc.body) return;
-    var list = page.nobox ? [] : CELLS.filter(function (c) { return cfg.buttons.indexOf(c[1]) >= 0; });
+    var list = page.nobox || merged() ? [] /* ⚙ 패널이 있으면 화면 위에 따로 띄우지 않는다 */ : CELLS.filter(function (c) { return cfg.buttons.indexOf(c[1]) >= 0; });
     if (cfg.buttons.indexOf('cc') < 0 && cfg.buttons.indexOf('panel') < 0) root.classList.remove('unh-nocap');
     if (merged() && !api.tools) {
       api.tools = tools;
@@ -520,7 +520,7 @@
 
   /* ───── 모양 ───── */
   function css() {
-    var s = 'html{--unh-wake:180ms;--unh-fade:1050ms;--unh-ease:cubic-bezier(0.22,1,0.36,1)}html.usn-lock:not(#_#_) :is(.usn-cap,.usn-chips,.usn-quad,.usn-set,.usn-menu,.usn-peek){opacity:0!important;pointer-events:none!important;transition:opacity .3s ease!important}';
+    var s = 'html{--unh-wake:180ms;--unh-fade:1050ms;--unh-ease:cubic-bezier(0.22,1,0.36,1)}html.usn-lock:not(#_#_) :is(.usn-cap,.usn-menu,.usn-peek){opacity:0!important;pointer-events:none!important;transition:opacity .3s ease!important}';
     if (isMap) {
       s +=
         /* 잠금: 지도 위 조작 요소를 모두 거두고, 지도 밖의 머리글·재생 막대는 흐리게 둔다. 자막과 출처 표시는 재생의 일부라 남긴다 */
@@ -667,7 +667,7 @@
       .catch(function () { apply(DEFAULTS); });
   }
 
-  var api = window.UsannoteHUD = { version: '1.8', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load, hasAudio: hasAudio, loading: loading, afterLoad: afterLoad,
+  var api = window.UsannoteHUD = { version: '1.9', config: cfg, loaded: false, fadeMs: fadeMs, isIdle: isIdle, reload: load, hasAudio: hasAudio, loading: loading, afterLoad: afterLoad,
     lock: lock, box: { icon: ICON, words: tx, look: LOOK, on: CELL_ON, cell: cell, cross: cross, seat: seat, safe: safe, rects: rects, steady: steady, used: used, shell: shell, asleep: asleep, settling: settling, screenTo: screenTo } };
   if (!isMap && !isMuseum && !page) return;
   root.classList.add('unh');
@@ -854,7 +854,7 @@
 
   function measureStrip() {
     var low = V <= 480 && W > V, big = W >= 1000 && V >= 700;
-    var fs = low ? 14.5 : big ? 19 : 15.5, rows = low ? 1 : 2, lh = 1.48;
+    var fs = (low ? 14.5 : big ? 19 : 15.5) * (window.USHELL && window.USHELL.cs || 1), rows = low ? 1 : 2, lh = 1.48;
     sub.style.fontSize = fs + 'px'; sub.style.lineHeight = lh; line.style.maxWidth = low ? 'none' : '';
     var h = Math.ceil(fs * lh * rows + (low ? 13 : big ? 22 : 18));
     line.dataset.max = Math.ceil(fs * lh * rows) + 2;
@@ -920,6 +920,7 @@
     if (at) wear(at.shape);
   }
   function place(force) {
+    if (merged() && window.USHELL) { bar.style.display = 'none'; return; }      /* 네 칸은 ⚙ 패널에 있다. 셸이 없는 쪽에서만 상자를 띄운다 */
     if (!force && at && HUD.box.asleep() && at.W === W && at.V === V) return;
     measure();
     var o = blocks(), p = null, b = HUD.box, sf = b.safe(), end = V - strip;
@@ -938,9 +939,9 @@
   function merged() { return H.classList.contains('uwb'); }
   function amb() { return D.getElementById('snd'); }
   function ambOn() { var b = amb(); return !!b && (b.getAttribute('aria-pressed') === 'true' || b.getAttribute('data-on') === '1' || b.classList.contains('on')); }
-  var NAME = { fullscreen: 'fs', rotate: 'ro', audio: 'vo', cc: 'cc' };
+  var NAME = { fullscreen: 'fs', rotate: 'ro', audio: 'vo', cc: 'cc', lock: 'lock' };
   var TF = [['전체화면', 'Full screen', '全画面', '全螢幕', '全屏'], ['전체화면 끝내기', 'Exit full screen', '全画面を終了', '結束全螢幕', '退出全屏'], ['가로로 보기', 'Landscape view', '横向きで見る', '橫向觀看', '横屏观看'], ['세로로 보기', 'Portrait view', '縦向きで見る', '直向觀看', '竖屏观看']];
-  function toolName(k) { return k === 'fullscreen' ? TF[SCREEN.on() ? 1 : 0][li] : k === 'rotate' ? TF[innerWidth > innerHeight ? 3 : 2][li] : btn[NAME[k]].getAttribute('aria-label'); }
+  function toolName(k) { return k === 'lock' ? t('lock') : k === 'fullscreen' ? TF[SCREEN.on() ? 1 : 0][li] : k === 'rotate' ? TF[innerWidth > innerHeight ? 3 : 2][li] : btn[NAME[k]].getAttribute('aria-label'); }
   var TA = [['현장음 켜기', 'Turn on ambient sound', '現場音をオン', '開啟現場音效', '打开现场音效'], ['현장음 끄기', 'Turn off ambient sound', '現場音をオフ', '關閉現場音效', '关闭现场音效']];
   function tell() { try { window.dispatchEvent(new Event('usannote:hud-tools')); } catch (e) {} }
   function tools() {
@@ -949,7 +950,8 @@
         var a = k === 'audio' && !hasVoice && !!amb(), none = k === 'audio' && !hasVoice && !a;
         return { k: k, amb: a, label: none ? t('sayV') : a ? TA[ambOn() ? 1 : 0][li] : toolName(k), on: k === 'fullscreen' ? !!fsEl() || immersive : k === 'cc' ? cc : k === 'audio' ? (a ? ambOn() : voice) : null };
       }),
-      act: function (k) { if (k === 'audio' && !hasVoice) { if (amb()) amb().click(); else toast(t('sayV')); setTimeout(tell, 60); } else if (NAME[k]) act[NAME[k]](); }
+      act: function (k) { if (k === 'audio' && !hasVoice) { if (amb()) amb().click(); else toast(t('sayV')); setTimeout(tell, 60); } else if (NAME[k]) act[NAME[k]](); },
+      panel: { on: !H.classList.contains('usn-fold'), act: function () { fold(); setTimeout(tell, 60); } }
     };
   }
   var hasVoice = false, voiceSeq = 0;

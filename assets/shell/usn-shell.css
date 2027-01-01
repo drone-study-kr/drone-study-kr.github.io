@@ -1,10 +1,10 @@
-/* 우산노트 공용 셸 v3.4 (2027-01-01) — 딥 네이비 + 머스터드 골드 */
+/* 우산노트 공용 셸 v3.7 (2027-01-01) — 딥 네이비 + 머스터드 골드 */
 :root{ --usn-navy:rgba(11,21,38,.86); --usn-line:rgba(201,164,84,.30); --usn-gold:#D2AC5C; --usn-gold2:#E6CC92; --usn-ink:#D9D3C4; --usn-dim:#98A0AE; --usn-r:0px; }
 #usnRoot{ position:fixed; left:0; top:0; width:100vw; height:100vh; height:100dvh; z-index:9500; pointer-events:none; font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; }
 html.ux-land #usnRoot{ width:100vh; height:100vw; left:100vw; transform-origin:0 0; transform:rotate(90deg); }
 html.ux-land.land-ccw #usnRoot{ left:0; top:100vh; transform:rotate(-90deg); }
-#usnRoot button, .usn-cap button, .usn-set button{ font-family:inherit; margin:0; letter-spacing:0; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
-.usn-cap svg,.usn-chips svg{ width:20px; height:20px; display:block; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.700; stroke-linecap:round; stroke-linejoin:round; }
+#usnRoot button, .usn-opts button{ font-family:inherit; margin:0; letter-spacing:0; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.usn-cells svg{ width:20px; height:20px; display:block; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.700; stroke-linecap:round; stroke-linejoin:round; }
 
 /* 1. 서명 (H04) ── 화면 오른쪽 아래에 고정. 자막 · 조작 막대 · 모드가 바뀌어도 0px 움직인다. 테두리 · 배경 · 그림자 상자를 주지 않는다
    자리를 바꾸는 규칙을 다른 곳에 덧붙이지 않는다. 겹치는 쪽이 --usn-ws(높이) · --usn-ww(폭)만큼 비킨다 */
@@ -13,8 +13,8 @@ html.usn .usn-wm.usn-wm{ position:fixed; z-index:6; inset:auto max(12px,env(safe
 html.usn.ux-land .usn-wm.usn-wm{ right:max(12px,env(safe-area-inset-bottom,0px)); bottom:max(10px,env(safe-area-inset-left,0px)); } html.usn.ux-land.land-ccw .usn-wm.usn-wm{ right:max(12px,env(safe-area-inset-top,0px)); bottom:max(10px,env(safe-area-inset-right,0px)); }
 html.usn button.usn-wm{ pointer-events:auto; } html.usn button.usn-wm::before{ content:""; position:absolute; inset:-9px -10px -8px; }
 html.usn button.usn-wm:focus-visible{ outline:2px solid var(--usn-gold); outline-offset:4px; }
-.usn-wm b{ font-weight:700; opacity:.5; text-shadow:0 1px 2px rgba(0,0,0,.45); }   /* 글씨 50%. 부모의 opacity 는 1 로 둔다 */
-.usn-umb{ --usan-fill:var(--usn-cat,transparent); --usan-line:rgba(211,215,222,.55); --usan-w:2.6; --usan-hands:none; --usan-shade:drop-shadow(0 1px 1.500px rgba(0,0,0,.75)); flex:0 0 auto; display:block; width:2.667em; height:2.334em; }   /* 안쪽은 작품 색 60%, 선은 연회색 55%, 바늘 없음(2027-01-01 확정, S12·S19) */
+.usn-wm b{ font-weight:700; opacity:.5; text-shadow:0 1px 2px rgba(0,0,0,.45); }   /* 연회색 50%(허용 45~55%), 규격 S25. 부모의 opacity 는 1 로 둔다 */
+.usn-umb{ --usan-fill:var(--usn-cat,transparent); --usan-line:#D3D7DE; --usan-lo:.55; --usan-w:2.6; --usan-hands:none; --usan-shade:drop-shadow(0 1px 1px rgba(0,0,0,.35)); flex:0 0 auto; display:block; width:2.667em; height:2.334em; }   /* 안쪽은 작품 색 60%, 선은 연회색 55%, 바늘 없음(2027-01-01 확정, S12·S25) */
 .usn-src{ position:absolute; right:calc(12px + var(--usn-r) + var(--usn-wr,0px) + env(safe-area-inset-right,0px)); bottom:var(--usn-wb,60px); max-width:220px; text-align:right; font-size:10px; font-weight:500; line-height:1.200; color:#D9D3C4; opacity:.7; text-shadow:0 1px 2px rgba(0,0,0,.8); white-space:nowrap; pointer-events:none; transition:bottom .25s ease; }
 /* 명작관 · 스페셜: 조작 막대와 자막이 서명 위에서 시작한다. body 를 서명 높이만큼 줄이고 기준 틀로 만들면 position:fixed 요소가 모두 그 위로 올라간다(자막 띠 .mhud-cc 와 같은 방식). 3D 캔버스는 화면 전체를 그대로 쓴다 */
 html.usn-foot:not([data-usn="stardust-3d"],.ux-land){ overflow:hidden; }
@@ -26,45 +26,39 @@ html.usn-foot:not(.usn-hide)[data-usn="naval-battles-12-3d"] body>footer{ box-sh
 @media (orientation:portrait) and (max-width:999px){ html.usn-foot[data-usn="world-architecture-3d"] #sheet{ box-shadow:0 var(--usn-ws,42px) 0 var(--pan); } }
 @media (max-width:759px){ html.usn-foot:not(.usn-hide)[data-usn="silkroad-trade-3d"] #bar{ box-shadow:0 var(--usn-ws,42px) 0 color-mix(in srgb,var(--band,#221C11) 93%,transparent); } }
 
-/* 3. 캡슐 */
-.usn-cap{ position:absolute; z-index:3; right:calc(12px - var(--gear-x,6px) + var(--usn-r) + env(safe-area-inset-right,0px)); top:12px; display:flex; align-items:center; gap:1px; box-sizing:border-box; height:42px; padding:3px 4px; border:1px solid var(--usn-line); border-radius:21px; background:var(--usn-navy); box-shadow:0 4px 16px rgba(0,0,0,.28); pointer-events:auto; opacity:1; transition:opacity .25s ease; }
-.usn-cap.in-top{ position:relative; top:0; right:auto; flex:0 0 auto; align-self:center; margin:0 8px 0 auto; box-shadow:none; background:rgba(11,21,38,.55); z-index:2; }
-.usn-cap.in-top ~ :is(#mvHdrModes,#hLang){ margin-left:0 !important; }
-.usn-cap.gone{ visibility:hidden; }
-.usn-cap button{ display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-width:38px; height:34px; min-height:0; padding:0 9px; border:0; border-radius:17px; background:none; color:var(--usn-ink); font-size:13px; font-weight:600; line-height:1; white-space:nowrap; transition:background .15s ease,color .15s ease; }
-.usn-cap button[data-k="set"]{ min-width:30px; padding:0; }   /* 네모 ⚙ 가 서는 칸. 접힌 ⚙ 가 위 접기 단추와 세로로 나란하도록 캡슐을 오른쪽으로 6px 붙이고 칸을 좁혔다 */
-.usn-cap button span + svg{ display:none; } .usn-cap.ic button span{ display:none; } .usn-cap.ic button span + svg{ display:block; }
-.usn-cap button[aria-pressed]{ color:var(--usn-dim); } .usn-cap button[aria-pressed="true"]{ color:var(--usn-gold2); background:var(--usn-soft,rgba(201,164,84,.17)); }
-.usn-cap button[aria-expanded="true"]{ background:var(--usn-soft,rgba(201,164,84,.17)); color:var(--usn-gold2); }
-@media (hover:hover){ .usn-cap button:hover{ background:var(--usn-soft,rgba(201,164,84,.12)); } .usn-chips button:not(:disabled):hover{ color:var(--usn-gold2); } }
-.usn-cap button:focus-visible,.usn-chips button:focus-visible,.usn-set button:focus-visible{ outline:2px solid var(--usn-gold); outline-offset:1px; }
-
-/* 4. 설정 */
-.usn-set{ position:fixed; z-index:2147482000; box-sizing:border-box; width:316px; max-width:calc(100vw - 16px); max-height:calc(100vh - 16px); overflow:auto; padding:14px; border:1px solid var(--usn-line); border-radius:14px; background:rgba(10,20,37,.97); box-shadow:0 18px 44px rgba(0,0,0,.55); color:var(--usn-ink); font:500 14px/1.450 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; letter-spacing:0; text-align:left; word-break:keep-all; }
-.usn-row{ display:grid; grid-template-columns:minmax(0,1fr); gap:8px; } .usn-row + .usn-row{ margin-top:12px; padding-top:12px; border-top:1px solid var(--usn-hair,rgba(201,164,84,.16)); }
-.usn-row b{ font-size:14px; font-weight:700; color:#EFE8D6; } .usn-row small{ font-size:12.500px; line-height:1.450; color:#A6ADB9; } .usn-row small[hidden]{ display:none; }
-.usn-r2{ grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 12px; } .usn-r2 small{ grid-column:1/-1; }
-.usn-seg{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-.usn-seg button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:44px; padding:5px 8px; border:1px solid var(--usn-hair,rgba(201,164,84,.2)); border-radius:10px; background:rgba(255,255,255,.03); color:var(--usn-ink); font-size:13.500px; font-weight:600; line-height:1.150; }
-.usn-seg .usn-sub{ font-size:11.500px; font-style:normal; font-weight:500; color:#A6ADB9; } .usn-seg button[aria-checked="true"]{ border-color:var(--usn-accent,rgba(210,172,92,.75)); background:var(--usn-soft,rgba(201,164,84,.17)); color:var(--usn-gold2); }
-.usn-sw{ position:relative; width:46px; height:28px; min-height:0; padding:0; border:0; border-radius:14px; background:#3A4658; transition:background .2s ease; } .usn-sw::before{ content:""; position:absolute; inset:-8px; } .usn-sw i{ position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; background:#E9E4D8; transition:transform .2s ease; } .usn-sw[aria-checked="true"]{ background:var(--usn-cat,#B08D42); } .usn-sw[aria-checked="true"] i{ transform:translateX(18px); }
-.usn-set .usn-all{ margin-top:14px; }
-.usn-all{ display:block; width:100%; min-height:44px; margin-top:16px; border:1px solid var(--usn-hair,rgba(201,164,84,.24)); border-radius:10px; background:none; color:var(--usn-ink); font-size:13.500px; font-weight:600; }
-
-/* 7. 거리 칩 · 6. 접기 */
-.usn-chips{ position:absolute; right:calc(10px + var(--usn-r) + var(--usn-xr,0px) + env(safe-area-inset-right,0px)); bottom:var(--usn-xb,40px); display:flex; align-items:center; gap:6px; pointer-events:none; transition:bottom .25s ease,opacity .25s ease; }
-.usn-chips > *{ box-sizing:border-box; height:34px; border:1px solid var(--usn-line); border-radius:17px; background:var(--usn-navy); color:var(--usn-ink); pointer-events:auto; }
-.usn-chips button{ min-height:0; font-size:12.500px; font-weight:600; line-height:1; } .usn-auto{ display:inline-flex; align-items:center; gap:6px; padding:0 12px 0 10px; white-space:nowrap; } .usn-auto i{ width:7px; height:7px; border-radius:50%; background:#6B7485; } .usn-auto[aria-pressed="true"]{ color:var(--usn-gold2); } .usn-auto[aria-pressed="true"] i{ background:var(--usn-gold); }
-.usn-zoom{ display:flex; align-items:center; overflow:hidden; } .usn-zoom button{ height:32px; width:34px; padding:0; border:0; background:none; color:inherit; font-size:18px; font-weight:500; } .usn-zoom button[data-z="0"]{ width:42px; font-size:12.500px; font-weight:700; font-variant-numeric:tabular-nums; } .usn-zoom button:disabled{ opacity:.35; cursor:default; }
-.usn-fold{ position:relative; display:inline-flex; align-items:center; justify-content:center; width:34px; padding:0; } .usn-fold svg{ width:17px; height:17px; transition:transform .2s ease; } html.usn-slim .usn-fold svg{ transform:rotate(180deg); }
-.usn-fold::before,.usn-auto::before{ content:""; position:absolute; inset:-5px 0; } .usn-auto{ position:relative; }
-html:is(.usn-hide,.usn-quiet) .usn-chips{ opacity:0; visibility:hidden; transition:bottom .25s ease,opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)),visibility 0s var(--unh-fade,1.05s); } html:is(.usn-hide,.usn-quiet) .usn-chips *{ pointer-events:none; }
-/* 지도 2×2: 거리 칩 위, 오른쪽 */
-.usn-quad{ --k:40px; position:absolute; right:calc(10px + var(--usn-r) + env(safe-area-inset-right,0px)); bottom:var(--usn-qb,90px); display:grid; grid-template:repeat(2,var(--k))/repeat(2,var(--k)); box-sizing:border-box; overflow:hidden; border:1px solid var(--usn-line); border-radius:13px; background:var(--usn-navy); pointer-events:auto; transition:bottom .25s ease,opacity .25s ease; }
-.usn-quad button{ display:grid; place-items:center; width:100%; height:100%; min-width:0; min-height:0; padding:0; border:0; border-radius:0; background:none; color:var(--usn-ink); } .usn-quad button:nth-child(odd){ border-right:1px solid var(--usn-line); } .usn-quad button:nth-child(-n+2){ border-bottom:1px solid var(--usn-line); }
-.usn-quad button[aria-pressed="true"]{ color:var(--usn-gold2); background:rgba(201,164,84,.2); } .usn-quad [data-k="up"][aria-pressed="true"] svg{ transform:rotate(180deg); }
-.usn-quad svg{ width:21px; height:21px; display:block; fill:none; stroke:currentColor; stroke-width:1.700; stroke-linecap:round; stroke-linejoin:round; } .usn-quad .usn-f{ fill:currentColor; stroke-width:1; }
-.usn-quad button:focus-visible{ outline:2px solid var(--usn-gold); outline-offset:-3px; } @media (hover:hover){ .usn-quad button:hover{ color:var(--usn-gold2); } }
+/* 3. ⚙ 와 패널 ═ 접힌 ⚙ 의 자리(위 12px · 오른쪽 12px)와 움직임은 usn-shell.js 의 USN_GEAR · capPos 가 정한다. 여기서는 패널 안쪽만 그린다
+   색: --usn-panel-s 바탕 · --usn-edge 테두리 · --usn-soft 켜진 칩 바탕 · --usn-accent 켜진 글자 · --usn-cat 스위치. theme-map.json 의 지금 장르에서 온다. 없으면 딥 네이비 */
+.usn-cap.usn-gear{ top:max(var(--usn-gy,12px),env(safe-area-inset-top,0px)); right:calc(max(12px,env(safe-area-inset-right,0px)) + var(--usn-r)); pointer-events:auto; } .usn-cap.gone{ visibility:hidden; }
+.usn-pan{ box-sizing:border-box; width:calc(var(--usn-pw,304px) - 2px); max-height:calc(var(--usn-ph,560px) - 2px); display:flex; flex-direction:column; padding:4px; }
+.usn-cells{ display:grid; flex:none; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px; } .usn-hole{ display:block; }
+.usn-cells button{ display:grid; justify-items:center; align-content:center; gap:4px; min-width:0; height:50px; padding:0; border:0; border-radius:10px; background:none; color:#D9D3C4; }
+.usn-hole{ min-height:50px; } html.uwb-4x2 #uwb .uwb-box:not(#_) button{ grid-auto-flow:row; }
+/* 펼친 패널은 서명·설명 창보다 위에 있다. 거기서 연 창은 그보다 위 */
+html.uwb-4x2 #uwb .uwb-box.is-open:not(#_){ z-index:9550; } html.uwb-4x2 .usn-opts:not(#_#_){ max-height:calc(100dvh - var(--ub-t) - var(--ub-ph) - 18px); } html.uwb-4x2.ux-land .usn-opts:not(#_#_){ max-height:calc(100vw - var(--ub-t) - var(--ub-ph) - 18px); } html.uwb-4x2 #uwb .uwb-pop:not(#_){ z-index:9560; }
+.usn-cells button::after,html.uwb-4x2 #uwb .uwb-box button[data-n]:not(.usn-gear-b,#_)::after{ content:attr(data-n); display:block !important; position:static; width:auto; height:auto; max-width:100%; margin:0; border:0; transform:none; overflow:hidden; font-size:11px; font-weight:600; line-height:1.200; letter-spacing:-.01em; text-overflow:ellipsis; white-space:nowrap; opacity:.92; }
+.usn-cells button[aria-pressed="true"],html.uwb-4x2 #uwb .uwb-box:not(#_) :is([aria-expanded=true],.uwb-tool[aria-pressed=true]):not(.usn-gear-b){ background:var(--usn-soft,rgba(201,164,84,.24)); color:var(--usn-accent,#F1D9A0); }
+@media (hover:hover){ .usn-cells button:hover{ background:rgba(255,255,255,.08); } .usn-cells button[aria-pressed="true"]:hover{ background:var(--usn-soft,rgba(201,164,84,.24)); } }
+/* 줄: 지도는 .usn-pan 안, 명작관 · 스페셜은 #uwb 의 4×2 박스 안(그쪽은 all:revert 라 :not(#_#_) 로 앞선다) */
+.usn-opts:not(#_#_){ grid-column:1/-1; grid-auto-rows:max-content; align-content:start; box-sizing:border-box; min-height:0; margin:4px 0 0; padding:2px 10px 8px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.22) transparent; border-top:1px solid var(--usn-edge,rgba(201,164,84,.3)); color:#E9E2D0; font:500 14px/1.350 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; letter-spacing:0; text-align:left; word-break:keep-all; }
+.usn-opts:not(#_#_) *{ box-sizing:border-box; font-family:inherit; }
+.usn-opts:not(#_#_) .usn-row{ display:grid; grid-template-columns:minmax(0,1fr); gap:7px; min-height:44px; margin:0; padding:7px 0; align-items:center; border-top:1px solid rgba(255,255,255,.08); } .usn-opts:not(#_#_) .usn-row:first-child{ border-top:0; } .usn-opts:not(#_#_) [hidden]{ display:none; }
+.usn-opts:not(#_#_) .usn-row b{ font-size:14px; font-weight:600; line-height:1.300; color:#F0EADB; } .usn-opts:not(#_#_) .usn-row small{ font-size:12px; line-height:1.400; color:rgba(240,234,219,.7); }
+.usn-opts:not(#_#_) .usn-r2{ grid-template-columns:minmax(0,1fr) auto; gap:4px 12px; }
+.usn-opts:not(#_#_) button{ position:relative; margin:0; cursor:pointer; color:#E9E2D0; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; } .usn-opts:not(#_#_) button::after{ content:none; }
+.usn-opts:not(#_#_) button:focus-visible,.usn-cells button:focus-visible{ outline:2px solid var(--usn-accent,#F1D9A0); outline-offset:-2px; }
+.usn-opts:not(#_#_) .usn-seg{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
+.usn-opts:not(#_#_) .usn-seg button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; width:auto; height:auto; min-width:0; min-height:44px; padding:3px 2px; border:1px solid rgba(255,255,255,.16); border-radius:9px; background:rgba(255,255,255,.04); font-size:13px; font-weight:600; line-height:1.150; text-align:center; } .usn-opts:not(#_#_) .usn-sub{ font-size:10.500px; font-weight:500; line-height:1.100; opacity:.8; }
+.usn-opts:not(#_#_) .usn-seg button[aria-checked="true"]{ border-color:var(--usn-edge,rgba(210,172,92,.75)); background:var(--usn-soft,rgba(201,164,84,.24)); color:var(--usn-accent,#F1D9A0); }
+.usn-opts:not(#_#_) .usn-sw{ display:block; width:46px; height:28px; min-height:0; padding:0; border:0; border-radius:14px; background:rgba(255,255,255,.2); transition:background .2s ease; } .usn-opts:not(#_#_) .usn-sw::before{ content:""; position:absolute; inset:-8px; } .usn-opts:not(#_#_) .usn-sw i{ position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; background:#F4EFE3; box-shadow:0 1px 3px rgba(0,0,0,.4); transition:transform .2s ease; } .usn-opts:not(#_#_) .usn-sw[aria-checked="true"]{ background:var(--usn-cat,#B08D42); } .usn-opts:not(#_#_) .usn-sw[aria-checked="true"] i{ transform:translateX(18px); }
+.usn-opts:not(#_#_) .usn-step{ display:flex; border:1px solid rgba(255,255,255,.16); border-radius:9px; overflow:hidden; } .usn-opts:not(#_#_) .usn-step button{ display:grid; place-items:center; width:38px; height:34px; min-height:0; padding:0; border:0; border-radius:0; background:rgba(255,255,255,.04); font-size:18px; font-weight:500; line-height:1; } .usn-opts:not(#_#_) .usn-step button:nth-child(2){ width:46px; background:none; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; } .usn-opts:not(#_#_) .usn-step button:disabled{ opacity:.35; cursor:default; } .usn-opts:not(#_#_) .usn-csz button:nth-child(1){ font-size:12px; font-weight:700; } .usn-opts:not(#_#_) .usn-csz button:nth-child(3){ font-size:17px; font-weight:700; }
+.usn-opts:not(#_#_) .usn-ends{ display:flex; gap:6px; margin-top:8px; } .usn-opts:not(#_#_) .usn-all{ flex:1 1 0; min-width:0; min-height:44px; padding:4px 6px; border:1px solid rgba(255,255,255,.16); border-radius:9px; background:rgba(255,255,255,.04); font-size:13px; font-weight:600; line-height:1.250; text-align:center; }
+@media (hover:hover){ .usn-opts:not(#_#_) :is(.usn-all,.usn-step button:not(:disabled),.usn-seg button:not([aria-checked="true"])):hover{ background:rgba(255,255,255,.1); } }
+/* 낮은 화면(가로로 누운 폰): 줄을 두 칸으로 */
+.usn-cap.flat .usn-opts:not(#_#_){ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 18px; } .usn-cap.flat .usn-opts:not(#_#_) :is([data-o="gfx"],.usn-ends){ grid-column:1/-1; } .usn-cap.flat .usn-opts:not(#_#_) [data-o="gfx"] + .usn-row + .usn-row{ border-top:1px solid rgba(255,255,255,.08); }
+@media (max-height:520px){ html.uwb-4x2:not(.ux-land) .usn-opts:not(#_#_){ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 18px; } html.uwb-4x2:not(.ux-land) .usn-opts:not(#_#_) :is([data-o="gfx"],.usn-ends){ grid-column:1/-1; } }
+/* 자막 크기(U.cs) */
+html.usn-cs body #mapbox #gvCap#gvCap{ zoom:var(--usn-cs,1); } html.usn-cs1.usn-dp.mv2 body #mapbox #gvCap#gvCap{ height:70px !important; } html.usn-cs1.usn-dp.mv2 body #mapbox #gvCap#gvCap .gv-cap-line{ -webkit-line-clamp:3 !important; } html.usn-cs #uwb .uwb-chip .uwb-body{ zoom:var(--usn-cs,1); }
+/* 명언 카드가 낮은 화면에서 설 자리 */
 /* 명언 배너(규격 S20): 머리글 바로 아래의 얇은 한 줄. 자리는 usn-shell.js 의 seatQuote 가 잰다. 저절로 사라지고, 버튼은 명언집 별표 하나다. 글을 누르면 날짜와 설명까지 펼쳐진다 */
 html.usn-map:not(#_) body #speechBar.speechbar{ top:var(--usn-qt,60px) !important; bottom:auto !important; left:var(--usn-ql,8px) !important; right:auto !important; width:var(--usn-qw,320px) !important; min-width:0; max-width:none; min-height:48px; box-sizing:border-box; align-items:center; gap:8px; padding:5px 5px 5px 6px; border:1px solid rgba(210,172,92,.5) !important; border-radius:12px; background:rgba(11,21,38,.9) !important; box-shadow:0 4px 14px rgba(0,0,0,.34) !important; transform:none !important; translate:none !important; transition:opacity .12s linear; }
 html.usn-map:not(#_) body #speechBar.usn-qopen{ border-color:#E6CC92 !important; }
@@ -77,14 +71,9 @@ html.usn-qlg:has(#speechBar.on) body #legend, html.usn-qpk:has(#speechBar.on) bo
 html.usn-qc body #speechBar .sbl{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:var(--usn-qn,2); overflow:hidden; text-wrap:wrap; } html.usn-qc body #speechBar .sbname{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 html.usn-qs body #speechBar :is(.ux-q-star,.ux-q-off){ height:30px; } html.usn-qs body #speechBar :is(.ux-q-star,.ux-q-off)::before{ inset:-7px -2px; }
 html.usn-qs body #speechBar .pt{ width:28px; min-width:28px; height:28px; flex-basis:28px; } html.usn-qs:not(#_) body #speechBar.speechbar{ min-height:0; padding-block:3px; } html.usn-qs body #speechBar .sbl{ font-size:12.5px; line-height:1.25; } html.usn-qs body #speechBar .sbname{ font-size:10px; line-height:1.2; }
-html.ux-land .usn-quad{ --k:36px; } @media (max-height:520px),(max-width:360px){ .usn-quad{ --k:36px; } }
-html:is(.usn-hide,.usn-quiet) .usn-quad{ opacity:0; visibility:hidden; transition:bottom .25s ease,opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)),visibility 0s var(--unh-fade,1.05s); } html:is(.usn-hide,.usn-quiet) .usn-quad *{ pointer-events:none; }
 /* 숨는 시간과 곡선은 assets/hud-config.json(fadeTransitionMs · fadeEasing) 한 곳에서 정한다. 돌아올 때는 0.25초 */
-html.usn-hide .usn-cap{ opacity:0; visibility:hidden; pointer-events:none; transition:opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)),visibility 0s var(--unh-fade,1.05s); }
-/* 언어: 지구본만 단추 한가운데에 둔다(▾ 없음, 홈 헤더와 같다). 열면 딥 네이비·골드 목록 */
-.usn-cap button[data-k="lang"]{ -webkit-appearance:none; appearance:none; background-image:none; }
-@media (max-width:349px){ .usn-cap button{ min-width:33px; padding:0 6px; } .usn-cap button[data-k="lang"]{ min-width:40px; padding:0 5px 0 6px; } }
-.usn-menu{ min-width:176px !important; padding:6px !important; border-color:rgba(244,201,93,.55) !important; border-radius:14px !important; background:#0c1b31 !important; } .usn-menu [aria-selected="true"]{ color:#f4c95d !important; font-weight:700; } .usn-menu [aria-selected="true"]::after{ content:""; flex:none; width:6px; height:11px; margin:-4px 3px 0 auto; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
+html.usn-hide .usn-cap.usn-gear{ opacity:0; visibility:hidden; pointer-events:none; transition:opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)),visibility 0s var(--unh-fade,1.05s); }
+.usn-menu{ min-width:176px !important; padding:6px !important; border-color:var(--usn-edge,rgba(244,201,93,.55)) !important; border-radius:14px !important; background:var(--usn-panel-s,#0c1b31) !important; } .usn-menu [aria-selected="true"]{ color:#f4c95d !important; font-weight:700; } .usn-menu [aria-selected="true"]::after{ content:""; flex:none; width:6px; height:11px; margin:-4px 3px 0 auto; border:solid currentColor; border-width:0 2px 2px 0; transform:rotate(45deg); }
 .usn-toast{ position:absolute; z-index:4; left:50%; top:64px; transform:translateX(-50%); box-sizing:border-box; width:max-content; max-width:calc(100% - 32px); padding:10px 16px; border-radius:10px; background:rgba(10,20,37,.96); border:1px solid var(--usn-line); color:#EFE8D6; font-size:14px; font-weight:600; line-height:1.400; opacity:0; transition:opacity .2s ease; } .usn-toast.on{ opacity:1; }
 
 /* 연표 한 줄 */
@@ -93,8 +82,8 @@ html.usn-hide .usn-cap{ opacity:0; visibility:hidden; pointer-events:none; trans
 .usn-peek li::before{ content:""; position:absolute; left:0; right:0; top:4px; height:1px; background:rgba(201,164,84,.35); } .usn-peek li::after{ content:""; position:absolute; left:50%; top:1px; width:7px; height:7px; margin-left:-3.500px; border-radius:50%; background:#4A5466; }
 .usn-peek li.past::after{ background:#94783F; } .usn-peek li.on{ color:var(--usn-gold2); } .usn-peek li.on::after{ top:-1px; width:11px; height:11px; margin-left:-5.500px; background:var(--usn-gold); }
 html.usn-peek-on .usn-peek{ opacity:1; transform:none; }
-html.usn-snap :is(.usn-src,.usn-chips,.usn-quad){ transition:none !important; }   /* 자막 줄 수가 바뀔 때는 미끄러지지 않고 바로 비킨다 */
-@media (prefers-reduced-motion:reduce){ .usn-peek,.usn-chips,.usn-quad,.usn-src,.usn-cap{ transition:none !important; } }
+html.usn-snap .usn-src{ transition:none !important; }   /* 자막 줄 수가 바뀔 때는 미끄러지지 않고 바로 비킨다 */
+@media (prefers-reduced-motion:reduce){ .usn-peek,.usn-src{ transition:none !important; } }
 
 /* ════════ 지도 9편 ════════ */
 /* 캡슐이 대신하는 것들. 눌러 주는 원본이라 지우지 않고 감춘다 */
@@ -102,12 +91,12 @@ html.usn-map body :is(#tgPill,.tg-pill,#mvCap,#mvVoc,#mvAuto,#gRot,#gLang,#fsWm,
 html.usn-map body .mapbox .wm, html.usn-map body .top :is(#hLang,#hybSetBtn){ display:none !important; }
 html.usn-map body #mapCtrl#mapCtrl{ display:none !important; }
 html.usn-map .hyb-set-b #v2RowQ, html.usn-map :is(#mvQ1,#mvQ2,#mvSet .mv-note){ display:none !important; } html.usn-map #mvQuick > p:first-of-type, html.usn-map #mvSet > p:first-of-type{ display:none !important; }
-html.usn-away :is(.usn-src,.usn-chips,.usn-quad){ visibility:hidden; }
+html.usn-away .usn-src{ visibility:hidden; }
 html.usn-map .top{ overflow:visible; }
 html.usn-map:not(.ux-fs) #stagePick{ top:var(--usn-ct,60px) !important; } html.usn-map.ux-fs #stagePick{ top:var(--usn-ct,60px) !important; }
 html.usn-map.mv2:not(.ux-fs) body #legend#legend.legend{ top:calc(var(--usn-ct,8px) + var(--usn-pk,0px)) !important; bottom:auto !important; right:auto !important; max-width:calc(100% - 24px) !important; }
 html.usn-map.mv2.mv-wide:not(.ux-fs) body #legend#legend.legend{ top:auto !important; bottom:14px !important; }
-/* 전체화면: 막대가 맨 아래, 그 위에 자막, 그 위에 칩. 서명은 오른쪽 아래에 고정 */
+/* 전체화면: 막대가 맨 아래, 그 위에 자막, 그 위에 서명과 칩 */
 html.usn-map.ux-fs.gv2 body :is(#dock,#legend,#speechBar){ translate:none !important; }
 html.usn-map.ux-fs.gv2 body #gvFooter{ bottom:0 !important; }
 html.usn-map.ux-fs.gv2 body #mapbox #gvCap.gv-cap{ bottom:calc(var(--usn-cb,16px) + env(safe-area-inset-bottom,0px)) !important; transition:bottom .25s ease !important; }
@@ -119,10 +108,10 @@ html.usn-map.ux-fs.usn-hide body #dock{ opacity:0 !important; pointer-events:non
    ▶ 는 어느 단계에서도 사라지지 않는다. 접기 단추는 오른쪽 아래 모서리에서 움직이지 않는다
    화면 크기: usn-dp 세로 폰 · usn-dl 낮은 화면 · usn-dw 넓은 화면(assets/shell/usn-shell.js 의 dockSize) */
 html.usn-map{ --dk-low:var(--usn-ws,42px); --dk-fr:4px; --db:56px; --dp:50px; --dg:28px; --dk-bg:var(--hb-footer,#080e17); --dk-ink:var(--hb-ink,#efe9dc); --dk-dim:var(--hb-ink2,#a9adb3); --dk-line:var(--hb-line,rgba(210,190,150,.17)); --dk-gold:#d2ab63; --dk-gold2:#d2ab63; }
-html.usn-map:not([data-hyb-theme="ivory"]):not([data-hyb-theme="sepia"]){ --dk-bg:#080e17; --dk-ink:#efe9dc; --dk-dim:#a9adb3; --dk-line:rgba(210,190,150,.17); }
-html.usn-map:is([data-hyb-theme="ivory"],[data-hyb-theme="sepia"]){ --dk-gold2:#7d5a1b; }
 /* 서명 자리: 세로 폰은 재생 바 아래 한 줄, 낮은 화면과 넓은 화면은 재생 줄의 오른쪽 끝(접기 단추가 그 왼쪽) */
 html.usn-map:is(.usn-dl,.usn-dw){ --dk-low:env(safe-area-inset-bottom,0px); --dk-fr:var(--usn-ww,140px); }
+html.usn-map:not([data-hyb-theme="ivory"]):not([data-hyb-theme="sepia"]){ --dk-bg:#080e17; --dk-ink:#efe9dc; --dk-dim:#a9adb3; --dk-line:rgba(210,190,150,.17); }
+html.usn-map:is([data-hyb-theme="ivory"],[data-hyb-theme="sepia"]){ --dk-gold2:#7d5a1b; }
 html.usn-map.usn-dl{ --db:46px; --dp:40px; --dg:22px; } html.usn-map.usn-dw{ --db:62px; --dp:52px; --dg:28px; }
 html.usn-map:not(.ux-fs) body #gvFooter#gvFooter#gvFooter#gvFooter{ position:fixed !important; inset:auto 0 0 0 !important; display:block !important; width:auto !important; max-width:none !important; height:auto !important; margin:0 !important; padding:0 !important; border:0 !important; border-top:1px solid var(--dk-line) !important; border-radius:0 !important; background:var(--dk-bg) !important; box-shadow:none !important; opacity:1 !important; visibility:visible !important; pointer-events:auto !important; transform:none !important; translate:none !important; z-index:190 !important; }
 /* 넓은 화면은 지도 아래에 자리를 차지하고 선다(지도 높이 = 화면 − 하단 바) */
@@ -174,10 +163,10 @@ html.usn-map body #dock#dock#dock#dock #bar#bar > #uxAudioBtn[data-on="1"]{ colo
 html.usn-map body #dock#dock#dock#dock #bar#bar > :is(#gvPrev,#gvNext) svg{ width:23px !important; height:23px !important; } html.usn-map body #dock#dock#dock#dock #bar#bar > #uxAudioBtn svg{ width:21px !important; height:21px !important; }
 html.usn-map body #dock#dock#dock#dock #bar#bar > #gvPlay{ width:var(--dp) !important; height:var(--dp) !important; border-radius:50% !important; background:var(--dk-gold) !important; color:#1b1408 !important; } html.usn-map body #dock#dock#dock#dock #bar#bar > #gvPlay svg{ width:24px !important; height:24px !important; }
 html.usn-map body #dock#dock#dock#dock #bar#bar > button:focus-visible, .usn-dfold:focus-visible,.usn-tfold:focus-visible{ outline:2px solid var(--usn-gold) !important; outline-offset:1px; }
-html.usn-map.usn-dl:not(.usn-f2) body #dock#dock#dock#dock #bar#bar{ width:min(calc(100% - 104px - var(--dk-fr)),440px) !important; margin:0 max(calc(var(--dk-fr) + 48px),calc((100% - 440px)/2)) 0 auto !important; }   /* 좁은 가로 폰에서는 접기 단추를 비켜 왼쪽으로 */
 /* 전체화면 닫기는 왼쪽 아래 모서리 */
 html.usn-map.ux-fs:not(.usn-f2) body #dock#dock#dock#dock #bar#bar > #fsClose2{ position:absolute !important; left:4px; bottom:calc((var(--db) - 44px)/2 + var(--dk-low)); display:grid !important; place-items:center; box-sizing:border-box; width:44px !important; min-width:0 !important; height:44px !important; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; color:var(--dk-ink) !important; }
 /* 접기 단추: 세 단계 모두 같은 자리 */
+html.usn-map.usn-dl:not(.usn-f2) body #dock#dock#dock#dock #bar#bar{ width:min(calc(100% - 104px - var(--dk-fr)),440px) !important; margin:0 max(calc(var(--dk-fr) + 48px),calc((100% - 440px)/2)) 0 auto !important; }   /* 좁은 가로 폰에서는 접기 단추를 비켜 왼쪽으로 */
 .usn-dfold{ position:absolute; z-index:3; right:var(--dk-fr); bottom:calc((var(--db) - 44px)/2 + var(--dk-low)); display:grid; place-items:center; box-sizing:border-box; width:44px; height:44px; margin:0; padding:0; border:0; border-radius:12px; background:none; color:var(--dk-ink); cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 .usn-dfold::before{ content:""; position:absolute; inset:5px; border:1px solid var(--dk-line); border-radius:10px; } .usn-dfold svg,.usn-tfold svg{ position:relative; width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.900; stroke-linecap:round; stroke-linejoin:round; transition:transform .24s ease; } html.usn-f2 .usn-dfold svg{ transform:rotate(180deg); }
 /* 최소: 한 줄 */
@@ -185,18 +174,17 @@ html.usn-map.usn-f2 body #dock#dock#dock#dock{ grid-template-columns:56px minmax
 @media (prefers-reduced-motion:no-preference){ html.usn-map.usn-fmove body #dock#dock#dock#dock > *, html.usn-map.usn-fmove body #dock#dock#dock#dock > #dockIn > *{ animation:usnFold .24s ease both; } html.usn-map.usn-fmove body #dock#dock#dock#dock > .usn-dfold{ animation:none; } }
 @keyframes usnFold{ from{ opacity:0; translate:0 8px } to{ opacity:1; translate:none } }
 
-/* ── 상단 바 접기 (S10) ──  머리글과 캡슐이 함께 위로 접힌다. 단추는 오른쪽 위 모서리 */
+/* ── 상단 바 접기 (S10) ──  머리글만 위로 접힌다. 접는 단추는 머리글 줄에 있고, 접은 뒤와 전체화면에서는 화면 위에 남기지 않는다. 다시 펼 때는 ⚙ 패널의 '상단 바' */
 .usn-tfold{ position:absolute; z-index:4; right:calc(4px + env(safe-area-inset-right,0px)); top:calc(var(--usn-ty,6px) + env(safe-area-inset-top,0px)); display:grid; place-items:center; box-sizing:border-box; width:40px; height:40px; margin:0; padding:0; border:0; border-radius:12px; background:none; color:var(--usn-ink); pointer-events:auto; transition:opacity .25s ease,background .28s ease; }
 .usn-tfold::before{ content:""; position:absolute; inset:-2px -4px -4px -2px; } .usn-tfold::after{ content:""; position:absolute; inset:4px; border:1px solid var(--usn-line); border-radius:10px; }
-html.usn-tf .usn-tfold::after{ background:var(--usn-navy); z-index:0; } .usn-tfold svg{ z-index:1; transform:rotate(180deg); } html.usn-tf .usn-tfold svg{ transform:none; }
+html:is(.usn-tf,.ux-fs) .usn-tfold{ display:none; } .usn-tfold svg{ z-index:1; transform:rotate(180deg); }
 html.usn-map:not(.ux-fs) body .top.top.top.top{ padding-right:46px !important; transition:translate .28s cubic-bezier(.22,1,.36,1),margin .28s cubic-bezier(.22,1,.36,1),visibility 0s; } .usn-tfold.low{ width:30px; height:30px; } .usn-tfold.low::after{ inset:1px; }
 html.usn-map.usn-tf:not(.ux-fs) body .top.top.top.top{ translate:0 -110%; visibility:hidden; pointer-events:none; transition:translate .28s cubic-bezier(.22,1,.36,1),margin .28s cubic-bezier(.22,1,.36,1),visibility 0s .28s; } html.usn-map.usn-tf.mv-sc:not(.ux-fs) body .top.top.top.top{ margin-bottom:calc(-1*var(--usn-th,52px)) !important; }
-#usnRoot > .usn-cap{ transition:opacity .25s ease,translate .28s cubic-bezier(.22,1,.36,1),visibility 0s; } html.usn-tf #usnRoot > .usn-cap{ opacity:0; visibility:hidden; pointer-events:none; translate:0 -72px; transition:opacity .22s ease,translate .28s cubic-bezier(.22,1,.36,1),visibility 0s .28s; }
 html.usn-map.usn-tf.mv2:is(.mv-land,.mv-wide):not(.ux-fs) body .side.side{ padding-top:8px !important; } html.usn-map.usn-tf.mv2:is(.mv-land,.mv-wide):not(.ux-fs) body .side :is(.mv-k,h2,.krow,.ctitle){ padding-right:44px; }
 /* 접은 상단 단추 자리를 비운다: 학습의 설명 창 머리줄, 탐험의 지점 목록 */
 html.usn-map.usn-tf.mv-sc:is(.usn-dl,.usn-dw):not(.ux-fs) body #descHead#descHead{ padding-right:46px !important; } html.usn-map.usn-tf.mv2:is(.mv-land,.mv-wide):not(.ux-fs) body #mvStops#mvStops{ padding-top:14px !important; }
 html.usn-hide .usn-tfold, html.usn-locked .usn-tfold{ opacity:0; visibility:hidden; pointer-events:none; }
-@media (prefers-reduced-motion:reduce){ html.usn-map body .top.top.top.top,#usnRoot > .usn-cap,.usn-tfold,.usn-tfold svg,.usn-dfold svg{ transition:none !important; } }
+@media (prefers-reduced-motion:reduce){ html.usn-map body .top.top.top.top,.usn-tfold,.usn-tfold svg,.usn-dfold svg{ transition:none !important; } }
 
 /* ── 학습 화면 틀 (S15 · S16) ──  장면·자막·범례가 바뀌어도 지도, 범례 띠, 연표 창, 설명 창, 재생 바는 자리와 크기를 지킨다. 편마다 따로 덧붙이지 않는다
    세로: 지도 45dvh · 범례 두 줄(38px) · 요약 두 줄.   넓은 화면: 지도 = 남는 높이 · 범례 한 줄(30px).   가로로 누운 폰: 지도 폭 = 칸 전체, 범례는 지도 위에 떠 있다 */
@@ -233,17 +221,17 @@ html.usn-hide[data-usn] header:not(#head):not(#brand){ opacity:0; pointer-events
 html.usn-slim[data-usn] :is(footer > button,#bar .mu-dd,#foot > #ctl,.ctl,#bar > #play,#bar > #tp){ display:none !important; } html.usn-slim[data-usn="earth-time-machine-3d"] #ctl{ display:none !important; }
 html.usn-no-tl[data-usn] :is(.rail,#track,#core,.rule,input#yr,#bar > #rail){ visibility:hidden !important; } html.usn-no-tl[data-usn="earth-time-machine-3d"] #bar{ visibility:hidden !important; } html.usn-no-tl[data-usn="world-architecture-3d"] #lineup{ display:none !important; }
 html.usn-no-lg[data-usn="100-inventions-3d"] #filters, html.usn-no-lg[data-usn="silkroad-trade-3d"] #side{ display:none !important; }
-html[data-usn="world-architecture-3d"] .usn-fold{ display:none; }
 
 /* 위쪽 자리(제목·필터·나침반이 4×2 박스를 비켜 서는 규칙)는 assets/usannote-wordbook.css 의 '4×2 박스'에 있다 */
 html.usn-map.ux-fs body #sgStage.on-map{ bottom:calc(var(--usn-xb,60px) + 2px) !important; }
 html.usn-map #stagePick#stagePick{ position:absolute; left:12px; right:auto; transform:none; }
 html.usn-map.mv-sc.usn-dl:not(.legend-off):not(.ux-fs) body #stagePick#stagePick{ top:max(var(--usn-ct,8px),30px) !important; } html.usn-map.mv-sc.usn-dl:not(.ux-fs) body #stagePick#stagePick{ max-width:calc(100% - 104px); overflow:hidden; }
-/* 이 작은 지도에는 거리 칩을 띄우지 않는다. 자동 카메라는 설정에, 확대·축소는 두 손가락과 휠에 있다 */
-html.usn-map.mv-sc.usn-dl:not(.ux-fs) .usn-chips{ display:none; }
 html[data-usn]:not([data-usn="cosmic-zoom"]) :is(canvas,#stage,#labels,#labs){ touch-action:none; }
 html.usn-pg.usn-peek-on[data-usn] body :is(footer,#foot,#bar){ opacity:1 !important; visibility:visible !important; }
 /* 학습 모드(창을 옮기는 화면) */
 html.usn-map.ux-fs body #timelinePanel{ translate:0 var(--usn-tl,0px); }
-.usn-cap.sm{ height:28px; padding:1px 3px; } .usn-cap.sm button{ height:24px; min-width:32px; font-size:12px; } .usn-cap.sm svg{ width:17px; height:17px; }
-html.ux-land:has(#langPop:not([hidden])) :is(.usn-chips,.usn-src){ visibility:hidden; }
+html.ux-land:has(#langPop:not([hidden])) .usn-src{ visibility:hidden; }
+/* 패널에 줄이 더 있으면 아래 끝을 옅게 해 알려 준다 */
+.usn-opts.more:not(#_#_){ -webkit-mask-image:linear-gradient(#000 calc(100% - 34px),rgba(0,0,0,.15)); mask-image:linear-gradient(#000 calc(100% - 34px),rgba(0,0,0,.15)); }
+/* 지도의 전체 설정 창도 장르 색(S14). 밝은 테마(아이보리 · 세피아)를 고른 사람에게는 그 테마 그대로 */
+html.usn-map[data-usn-genre]:not([data-hyb-theme="ivory"],[data-hyb-theme="sepia"]) #hybSet{ --mv-brass:var(--usn-accent); --mv-brass2:var(--usn-accent); --gold:var(--usn-accent); --hb-line:var(--usn-hair); --mv-ring:var(--usn-accent); --mv-on:var(--usn-soft); accent-color:var(--usn-accent); background:var(--usn-panel) !important; border-color:var(--usn-edge) !important; }

@@ -171,7 +171,7 @@ if(NODE){
 var doc=document, root=doc.documentElement, me=doc.currentScript, BASE=(me&&me.src||location.href).replace(/[?#].*$/,'').replace(/[^\/]*$/,''), QS=new URLSearchParams(location.search), MOD=[], CLEAN=QS.get('clean')==='1', PV60=QS.get('preview')==='60';   /* 홈의 60초 미리보기: ui.preview60 이 있는 편만 */
 if(!PV60) root.classList.add('us-boot');
 /* 공용 단어장(assets/usannote-wordbook.js): 지도 9편은 HTML 이 아니라 여기서 부른다. 단어장을 고치면 아래 WB 값을 함께 올린다 */
-if(!CLEAN&&!PV60) (function(){ var WB='19', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
+if(!CLEAN&&!PV60) (function(){ var WB='21', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
   j=doc.createElement('script'); j.async=false; j.setAttribute('data-work',m[1]); j.src=BASE+'usannote-wordbook.js?v='+WB; doc.head.appendChild(j); })();
 /* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
 var CSS_BOOT=String.raw`/* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
@@ -4177,18 +4177,18 @@ window.MV2_FIG=function(id,lang,part){
 
 /* ───────── 첫 방문 안내 (박물관 화면용 문구·대상) ───────── */
 var TUT=[
- ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 항해를 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설과 초상을 함께 봅니다.','휴대폰 모양 두 개는 세로·가로 전체화면, 삼각형은 범례를 켜고 끕니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
- ['Drag to turn the globe and pinch to zoom.','Watch follows the voyage for you, Explore lets you pick places, and Study adds text and portraits.','The two phone icons open portrait and landscape full screen. The triangle shows or hides the legend.','Sound starts off. Tap the speaker to turn it on.'],
- ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は航海を自動で追い、探検は地点を選び、学習は解説と肖像を一緒に見ます。','2つのスマホの形は縦・横の全画面、三角形は凡例の表示切替です。','音声は最初オフです。スピーカーを押すとオンになります。'],
- ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨航程，探索可自選地點，學習則搭配解說與肖像。','兩個手機圖示是直向與橫向全螢幕，三角形可開關圖例。','聲音預設關閉，點一下喇叭即可開啟。'],
- ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随航程，探索可自选地点，学习则搭配解说与肖像。','两个手机图标是竖屏与横屏全屏，三角形可开关图例。','声音默认关闭，点一下喇叭即可开启。']];
+ ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 항해를 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설과 초상을 함께 봅니다.','오른쪽 위 ⚙︎를 누르면 세로·가로 전체화면, 범례, 자막, 그래픽, 카메라 고정이 모두 나옵니다. 두 번 누르면 접힙니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
+ ['Drag to turn the globe and pinch to zoom.','Watch follows the voyage for you, Explore lets you pick places, and Study adds text and portraits.','Tap ⚙︎ at the top right for full screen, legend, captions, graphics and camera lock. Double-tap it to close.','Sound starts off. Tap the speaker to turn it on.'],
+ ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は航海を自動で追い、探検は地点を選び、学習は解説と肖像を一緒に見ます。','右上の⚙︎を押すと、縦・横の全画面、凡例、字幕、画質、カメラ固定がすべて出てきます。2回押すと閉じます。','音声は最初オフです。スピーカーを押すとオンになります。'],
+ ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨航程，探索可自選地點，學習則搭配解說與肖像。','點右上角的⚙︎，可使用直向與橫向全螢幕、圖例、字幕、畫質和固定鏡頭。連按兩下即可收合。','聲音預設關閉，點一下喇叭即可開啟。'],
+ ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随航程，探索可自选地点，学习则搭配解说与肖像。','点右上角的⚙︎，可使用竖屏与横屏全屏、图例、字幕、画质和固定镜头。双击即可收起。','声音默认关闭，点一下喇叭即可开启。']];
 function years(){ $$('#steps .step').forEach(function(b){ var i=+b.getAttribute('data-era'), t=String(ROME.scene(i,undefined,true).stepYear||''); var f=t.split(/\s*[~～–—-]\s*/)[0], n=/\d+/.exec(f), c=/세기|世紀|世纪|century/.exec(f); b.setAttribute('data-y',n?(/BC|前/.test(f)?'BC ':'AD ')+n[0]+(c?(c[0]==='century'?'c':c[0]):''):t); }); }
 window.MV2={
   on:function(){ return root.classList.contains('mv2'); },
   /* [2026-12-30] 헤더 모드 스위처가 부르는 공개 전환 함수 (학습=클래식 재적재) */
   mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(SC){ put(K.mode,k); (window.USAN_RELOAD||function(){ location.reload(); })(k); return k; } if(k==='study'){ put(K.mode,'study'); (window.USAN_RELOAD||function(){ location.reload(); })('study'); return 'study'; } setMode(k); return mode; },
   current:function(){ return mode; },
-  tut:{targets:[['#mapbox'],['#mvTabs'],['.usn-quad','#mapCtrl'],['#uxAudioBtn']], steps:function(){ return OWN.tour?OWN.tour[li()]:TUT[li()]; }}
+  tut:{targets:[['#mapbox'],['#mvTabs'],['.usn-cap','#mapCtrl'],['#uxAudioBtn']], steps:function(){ return OWN.tour?OWN.tour[li()]:TUT[li()]; }}
 };
 if(!ON||PV60){ if(!PV60) whenReady(addClassicSwitch); return; }
 if(SC){ whenReady(initStudyClassic); return; }
@@ -16716,11 +16716,11 @@ MOD.push({ id:'generic-text', when:function(EP,has){ return !(EP.ui&&EP.ui.voyag
   var doc=document, root=doc.documentElement, LI=['ko','en','ja','zh-TW','zh-CN'];
   function li(){ return Math.max(0,LI.indexOf(root.getAttribute('lang')||'ko')); }
   var STEP=[
-    ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 장면을 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설 카드를 함께 봅니다.','휴대폰 모양 두 개는 세로·가로 전체화면, 삼각형은 범례를 켜고 끕니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
-    ['Drag to turn the globe and pinch to zoom.','Watch follows the scene for you, Explore lets you pick places, and Study adds the reading cards.','The two phone icons open portrait and landscape full screen. The triangle shows or hides the legend.','Sound starts off. Tap the speaker to turn it on.'],
-    ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は場面を自動で追い、探検は地点を選び、学習は解説カードを一緒に見ます。','2つのスマホの形は縦・横の全画面、三角形は凡例の表示切替です。','音声は最初オフです。スピーカーを押すとオンになります。'],
-    ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨場景，探索可自選地點，學習則搭配解說卡片。','兩個手機圖示是直向與橫向全螢幕，三角形可開關圖例。','聲音預設關閉，點一下喇叭即可開啟。'],
-    ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随场景，探索可自选地点，学习则搭配解说卡片。','两个手机图标是竖屏与横屏全屏，三角形可开关图例。','声音默认关闭，点一下喇叭即可开启。']];
+    ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 장면을 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설 카드를 함께 봅니다.','오른쪽 위 ⚙︎를 누르면 세로·가로 전체화면, 범례, 자막, 그래픽, 카메라 고정이 모두 나옵니다. 두 번 누르면 접힙니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
+    ['Drag to turn the globe and pinch to zoom.','Watch follows the scene for you, Explore lets you pick places, and Study adds the reading cards.','Tap ⚙︎ at the top right for full screen, legend, captions, graphics and camera lock. Double-tap it to close.','Sound starts off. Tap the speaker to turn it on.'],
+    ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は場面を自動で追い、探検は地点を選び、学習は解説カードを一緒に見ます。','右上の⚙︎を押すと、縦・横の全画面、凡例、字幕、画質、カメラ固定がすべて出てきます。2回押すと閉じます。','音声は最初オフです。スピーカーを押すとオンになります。'],
+    ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨場景，探索可自選地點，學習則搭配解說卡片。','點右上角的⚙︎，可使用直向與橫向全螢幕、圖例、字幕、畫質和固定鏡頭。連按兩下即可收合。','聲音預設關閉，點一下喇叭即可開啟。'],
+    ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随场景，探索可自选地点，学习则搭配解说卡片。','点右上角的⚙︎，可使用竖屏与横屏全屏、图例、字幕、画质和固定镜头。双击即可收起。','声音默认关闭，点一下喇叭即可开启。']];
   if (window.MV2 && MV2.tut) MV2.tut.steps=function(){ return STEP[li()]; };
   var AR=['장면의 지점','Places in this scene','この場面の地点','本場景地點','本场景地点'], RE=/^(.*?\S)\s+((?:BC|AD|紀元[前後]|西元前?|公元前?)\s?\d[\d.~\-–—\/·]*年?|\d[\d.~\-–—\/·]*年)$/;
   function fix(){ var ol=doc.querySelector('#mvStops ol'); if(!ol) return; if(ol.getAttribute('aria-label')!==AR[li()]) ol.setAttribute('aria-label',AR[li()]);
@@ -20719,7 +20719,7 @@ if (window.USANQuiz) { USANQuiz.register(EP.quiz); USANQuiz.setMap(EP.slug); }
 /* ═══════════ [모듈] clean — ?clean=1 촬영 화면 ═══════════
    단추·카드·자막을 모두 감추고 영어 글자 네 칸만 남긴다.
    hook  첫 0~3초 영어 훅(clean.hook, 장면별은 scenes[].hook)      place 지금 핀의 영어 지명과 해
-   quote 명대사가 있는 장면의 영어 명대사(place 자리를 넘겨받음)     brand usannote.com 하나. 다른 표기는 넣지 않는다
+   quote 명대사가 있는 장면의 영어 명대사(place 자리를 넘겨받음)     brand 한 줄 우산 + usannote.com 하나(규격 S25: 안쪽 작품 색 60%, 연회색 글씨 50%, 촬영이 시작될 때 한 번 펴지고 0·1 비). 다른 표기는 넣지 않는다
    hook · place · quote 는 한 번에 하나만 보인다 */
 MOD.push({ id:'clean', when:function(){ return CLEAN; }, run:function(EP,A,USN){
   var C=EP.clean||{}, H=3000, QA=C.quoteAt||[60,90], t0=0, box, el={}, st={hook:'',place:'',quote:''}, last=0, calm=0, up=0;
@@ -20736,10 +20736,16 @@ MOD.push({ id:'clean', when:function(){ return CLEAN; }, run:function(EP,A,USN){
     '#ucHook{top:16%;font-size:clamp(30px,8.6vmin,104px);line-height:1.12;font-weight:700}',
     '#ucPlace{bottom:15%;font-size:clamp(24px,5.6vmin,68px);line-height:1.15;font-weight:700}#ucPlace small{display:block;margin-top:.3em;font:600 .56em/1.2 system-ui,sans-serif;color:#ffd98a;letter-spacing:.02em}',
     '#ucQuote{bottom:14%;font-size:clamp(22px,4.8vmin,58px);line-height:1.28;font-style:italic}#ucQuote small{display:block;margin-top:.5em;font:600 .54em/1.3 system-ui,sans-serif;font-style:normal;color:#ffd98a}',
-    '#usnClean>#ucBrand{bottom:calc(4.5% + env(safe-area-inset-bottom,0px));opacity:.92;font:700 clamp(15px,2.6vmin,32px)/1 system-ui,sans-serif;letter-spacing:.04em}',
+    '#usnClean>#ucBrand{bottom:calc(4.5% + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:.4em;color:#D3D7DE;font:700 clamp(15px,2.6vmin,32px)/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;text-shadow:none}#ucBrand b{opacity:.5;text-shadow:0 1px 2px rgba(0,0,0,.45)}',
+    '#ucBrand i{position:relative;display:block;flex:0 0 auto;width:2.654em;height:2.654em;margin:-.601em -.477em -.352em}#ucBrand svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#ucBrand svg path:first-child{fill:var(--uc-cat,transparent);fill-opacity:.6}',
     /* 세로 촬영(쇼츠) 안전 영역: 1080×1920 기준 글자는 X 110~800 · Y 270~1,248. 제목 270~430, 자막 1,080~1,248 */
-    '@media (max-aspect-ratio:3/4){#usnClean>div{left:10.19%!important;right:25.92%!important}#ucHook{top:14.07%;height:8.32%;display:flex;align-items:center;justify-content:center;font-size:6.1vw;line-height:1.1}#ucPlace,#ucQuote{top:56.26%;bottom:auto;height:8.72%}#ucPlace{font-size:6vw;line-height:1.1}#ucQuote{font-size:4.1vw;line-height:1.16}#ucQuote small{font-size:.62em;margin-top:.25em}#ucPlace small{font-size:.6em;margin-top:.2em}#usnClean>#ucBrand{top:23.6%;bottom:auto;height:1.6%;font-size:2.5vw}}'].join('\n'); doc.head.appendChild(s);
-  root.classList.add('usn-clean'); box=doc.createElement('div'); box.id='usnClean'; box.lang='en'; ['Hook','Place','Quote','Brand'].forEach(function(n){ var d=doc.createElement('div'); d.id='uc'+n; box.appendChild(d); el[n]=d; }); doc.body.appendChild(box); el.Brand.textContent='usannote.com';
+    '@media (max-aspect-ratio:3/4){#usnClean>div{left:10.19%!important;right:25.92%!important}#ucHook{top:14.07%;height:8.32%;display:flex;align-items:center;justify-content:center;font-size:6.1vw;line-height:1.1}#ucPlace,#ucQuote{top:56.26%;bottom:auto;height:8.72%}#ucPlace{font-size:6vw;line-height:1.1}#ucQuote{font-size:4.1vw;line-height:1.16}#ucQuote small{font-size:.62em;margin-top:.25em}#ucPlace small{font-size:.6em;margin-top:.2em}#usnClean>#ucBrand{top:24.2%;bottom:auto;height:1.6%;font-size:2.5vw}}'].join('\n'); doc.head.appendChild(s);
+  root.classList.add('usn-clean'); box=doc.createElement('div'); box.id='usnClean'; box.lang='en'; ['Hook','Place','Quote','Brand'].forEach(function(n){ var d=doc.createElement('div'); d.id='uc'+n; box.appendChild(d); el[n]=d; }); doc.body.appendChild(box);
+  el.Brand.innerHTML='<i><svg viewBox="0 0 64 64"><path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0"/></svg></i><b>usannote.com</b>';
+  fetch(A('theme-map.json?v=8')).then(function(r){ return r.json(); }).then(function(m){ for(var k in m.categories) if(m.categories[k].works.indexOf(EP.slug)>=0) box.style.setProperty('--uc-cat',m.categories[k].color); }).catch(function(){});
+  /* 우산은 촬영이 시작되는 0초(usn:roll)에 펴기 시작한다 */
+  var rolled=false, sign=doc.createElement('script'); function unfurl(){ if(rolled&&(window.UsanLogoLive||sign.failed)){ el.Brand.classList.add('on'); if(window.UsanLogoLive) UsanLogoLive.mount(el.Brand.firstChild); } }
+  sign.onload=unfurl; sign.onerror=function(){ sign.failed=1; unfurl(); }; sign.src=A('usannote-logo-live.js?v=3.1'); doc.head.appendChild(sign); window.addEventListener('usn:roll',function(){ rolled=true; unfurl(); });
   function put(d,on,main,sub){ if(on){ var k=main+'|'+(sub||''); if(d._k!==k){ d._k=k; d.textContent=main; if(sub){ var m=doc.createElement('small'); m.textContent=sub; d.appendChild(m); } fit(d); } } d.classList.toggle('on',!!on); }
   /* 세로 화면: 칸 높이를 넘으면 글자를 조금씩 줄인다. 제목 46px·자막 44px(1080 기준) 아래로는 줄이지 않는다 */
   function fit(d){ d.style.fontSize=''; if(!tall()) return; var u=innerWidth/1080, f=parseFloat(getComputedStyle(d).fontSize), lo=(d===el.Hook?46:44)*u; while(d.scrollHeight>d.clientHeight+1&&f-1>=lo){ f-=1; d.style.fontSize=f+'px'; } }
