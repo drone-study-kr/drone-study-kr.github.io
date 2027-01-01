@@ -191,6 +191,7 @@ export function makeCast(C, L) {
     // Local bound includes the rifle, carried load and outstretched limbs.
     mesh.boundingSphere = new T.Sphere(new T.Vector3(0, 0.87, 0), 1.97);
     mesh.name = 'Landing ' + (i + 1);
+    mesh.renderOrder = -3;
     C.scene.add(mesh);
     let bare = null;
     if (!i) {
@@ -201,6 +202,7 @@ export function makeCast(C, L) {
       bare.layers.enable(C.SHIP);
       bare.boundingSphere = mesh.boundingSphere;
       bare.visible = false;
+      bare.renderOrder = -3;
       C.scene.add(bare);
     }
     return { d, mesh, bare, actor, agent: new Agent(actor), info: {}, C };

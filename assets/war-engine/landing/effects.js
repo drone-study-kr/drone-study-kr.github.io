@@ -249,7 +249,7 @@ export function effects(C, ground) {
       for (const e of steps) {
         const age = t - e.t;
         if (age < 0) break;
-        if (age > 1.3 || e.end) continue;
+        if (age > 1.3 || e.end || Math.abs(e.x) > 9) continue;
         const g = ground(e.x, e.z),
           w = water(e.x, e.z),
           dep = w - g;
@@ -267,7 +267,7 @@ export function effects(C, ground) {
       }
       /* 젖은 옷과 배낭에서 떨어지는 물방울 */
       cast.forEach((a, i) => {
-        if (i > 9) return;
+        if (i > 5) return;
         const wet = a.d.weather.wet,
           m = a.mesh.position;
         for (let k = 0; k < 7; k++) {

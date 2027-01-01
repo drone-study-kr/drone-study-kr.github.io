@@ -182,8 +182,7 @@ export default {
         wet: (f, m, n, p) => smoothstep(0.66, 0.16, p.y.add(m.sub(0.5).mul(0.5))),
         shore: { z: SH, run: 3.2, amp: 1.5, burn, mirror: C.sea.mirror, haze: C.sky.horizon },
       });
-      C.scene.add(
-        field(
+      const near = field(
           X0,
           X1,
           Z0,
@@ -192,8 +191,10 @@ export default {
           NZ,
           (x, z) => H(x, z) + 0.02 * inn(x, z, 0) - 0.16 * (1 - inn(x, z, 0)),
           sand,
-        ),
-      );
+        );
+      /* 병사(-3) → 가까운 모래(-1) → 먼 땅(0): 앞을 먼저 그려 가려질 화소를 셈하지 않는다 */
+      near.renderOrder = -1;
+      C.scene.add(near);
     }
     C.scene.add(
       field(
