@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<script src="../assets/shell/usn-head.js?v=1.1"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=2.6"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.0"></script><title>실크로드 3D 교역 — 우산노트</title>
+<script src="../assets/shell/usn-head.js?v=1.1"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=2.6"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.0.2"></script><title>실크로드 3D 교역 — 우산노트</title>
 <meta name="description" content="기원전 138년부터 1498년까지 비단, 향신료, 은, 도자기가 오간 육로와 바닷길. 달에 따라 바뀌는 계절풍까지 움직이는 3D 실크로드 교역 시뮬레이터. 5개국어 인터랙티브.">
 <link rel="canonical" href="https://usannote.com/museum/silkroad-trade-3d.html">
 <meta property="og:type" content="website">
@@ -157,6 +157,7 @@ html.ux-land body>header{top:4px}
 #stgbar button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 10px;border:1px solid var(--cl);border-radius:18px;background:var(--cb);color:#F6EAD0;font:600 13.5px/1 var(--sans),system-ui,sans-serif;white-space:nowrap;position:relative}
 #stgbar button::after{content:"";position:absolute;inset:-4px 0}#stgbar svg{width:20px;height:20px;fill:none;stroke:var(--ci);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #stgbar .go{border-color:var(--cat);background:color-mix(in srgb,var(--cat) 34%,var(--band))}
+#mon i{font-style:normal}@media(max-width:479px){html[lang=en]:not(.on-ground) #mon i,html[lang=en]:not(.on-ground) #stgbar .go svg{display:none}html[lang=en] #stgbar .go{padding:0 12px}}@media(max-width:379px){html[lang=en] #stgbar .go{padding:0 8px;font-size:13px}} /* 좁은 폰의 영어: 달 이름을 세 글자로 줄여 오른쪽 단추와 겹치지 않게 */
 .on-ground #stgbar{left:max(12px,env(safe-area-inset-left));right:auto;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}#stgbar::-webkit-scrollbar{display:none}
 .on-ground #stgbar button:not(.bk){padding:0 13px}#stgbar button[aria-pressed=true]{background:var(--cat);border-color:var(--cat);color:#FFF8E6}
 @media(min-width:760px){#stgbar{left:28px;right:auto;top:calc(var(--ub-y) + 0px)}.on-ground #stgbar{left:28px}}
@@ -6499,7 +6500,7 @@ void main(){float t=uB*1.1;if(b.x>t||(b.y>.5&&t>.98))discard;vec3 N=normalize(n)
     let X = tu(O.month) + "|" + (Math.abs(P) < 0.55 ? "tr" : P > 0 ? "sw" : "ne") + Pe;
     X !== ai &&
       ((ai = X),
-      (Lt("#mon").textContent = tu(O.month)),
+      (Lt("#mon").innerHTML = Pe === 1 ? tu(O.month).replace(/^(\w{3})(\w+)$/, "$1<i>$2</i>") : tu(O.month)),
       (Lt("#wnd").textContent = en(Math.abs(P) < 0.55 ? "tr" : P > 0 ? "sw" : "ne")),
       (Lt("#wnd").className = Math.abs(P) < 0.55 ? "" : P > 0 ? "sw" : "ne"),
       Lt("#mini").setAttribute("class", Lt("#wnd").className),
@@ -6722,7 +6723,7 @@ b.onclick=open;d.getElementById('uwx').onclick=shut;
 <script src="../assets/museum-ui.js?v=1231b" data-page="silkroad" defer></script>
 <script src="../assets/relics/relic-link.js?v=1.0.0" defer></script>
 <script src="../assets/usannote-wordbook.js?v=11" data-work="silkroad-trade-3d"></script>
-<script src="../assets/shell/usn-shell.js?v=2.9" defer></script>
-<script src="../assets/monuments/monuments.js?v=1.5.0" defer></script>
-<script src="silkroad/ui.js?v=1.0.0" defer></script>
+<script src="../assets/shell/usn-shell.js?v=3.0" defer></script>
+<script src="../assets/monuments/monuments.js?v=1.5.1" defer></script>
+<script src="silkroad/ui.js?v=1.0.1" defer></script>
 </body></html>

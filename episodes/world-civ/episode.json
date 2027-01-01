@@ -6,7 +6,7 @@
  "docTitle": {"ko": "세계 4대 문명 지도 — 우산노트", "en": "World’s Four Great Civilizations Map — Usan Note", "ja": "世界四大文明 地図 — Usan Note", "zh-TW": "世界四大文明 地圖 — Usan Note", "zh-CN": "世界四大文明 地图 — Usan Note"},
  "description": "세계 4대 문명을 8장면 인터랙티브 지도와 음성 도슨트로 — 메소포타미아·이집트·인더스·황하",
  "canonical": "https://usannote.com/world-civ-map.html",
- "ogImage": "https://usannote.com/assets/og/world-civ-map.jpg",
+ "ogImage": "https://usannote.com/assets/og/world-civ-map.jpg?v=20270101-cut",
  "yearRange": {"start": "BC 3500", "end": "BC 1200"},
  "numbers": "full",
  "numbersAllow": ["282조"],
