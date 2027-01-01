@@ -11,6 +11,7 @@
   UX      재생 단추, 탐험 모드 재생 단추, 우측 상단 공용 단추, usannote.com, 내부 개발 수치 노출
   자막    5개국어 빈칸, 언어 섞임, 약어·숫자, 언어별 숫자 불일치, 타임코드 겹침
   음성    MP3 존재, 0바이트, 무음, 장면 길이 불일치, 라우드니스(-14 LUFS / -1.5 dBTP)
+  해안선  이중 해안선(M05): 영토 테두리가 해안선에서 벗어난 길이와 선 높이
   연표    연도·좌표·스포·5개국어·받아쓰기(T03~T09). 규칙 자료는 scripts/qa_rules/timeline_checks.json 한 곳이며 한 줄씩 더한다
 
 쓰는 법
@@ -84,6 +85,7 @@ SPEC = {
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
     'M03': ('유적은 실제 위치에 작게(건물 12px·배 84px 안)', r'^M03'),
     'M04': ('유적은 화면에 들어온 뒤 2초 안에 완공', r'^M04'),
+    'M05': ('지도의 해안선은 한 줄: 영토 도형이 해안선(geo.land)과 같고, 해안선·국경·영토 면의 높이가 같음(scripts/align_coast.py)', r'^M05'),
     'S01': ('위쪽 조작: 접힌 ⚙(바로 왼쪽에 🔍) → 홈 가로 한 줄 · 지도와 명작관·스페셜은 4×2 칸과 보조 옵션 줄이 있는 패널', r'^우측 상단|^S01'),
     'S02': ('usannote.com 서명 보임', r'usannote\.com 워터마크'),
     'S03': ('네이티브 select 0개', r'^S03'),
@@ -3664,6 +3666,119 @@ def land_test(root):
     return at
 
 
+def coast_gap(ep):
+    """M05. 영토 테두리 가운데 해안선과 따로 노는 길이(km): {'sea': {영토: 바다로 나간 길이}, 'slit': {영토: 해안 바로 안쪽을 나란히 달리는 길이}}
+    육지와 꼭짓점이 같은 변, 다른 영토와 함께 쓰는 변(국경)은 빼고 잰다"""
+    import numpy as np
+    g = ep.get('geo') or {}; scale = g.get('scale') or .01
+    key = {c: i for i, c in enumerate('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_')}
+
+    def rings(x):
+        for part in re.split('[;|]', x if isinstance(x, str) else ''):
+            v = sh = 0; n = []
+            for ch in part:
+                d = key.get(ch)
+                if d is not None:
+                    v |= (d & 31) << sh; sh += 5
+                    if not d & 32:
+                        n.append((v >> 1) ^ -(v & 1)); v = sh = 0
+            if len(n) >= 6:
+                yield [tuple(q) for q in np.cumsum(np.array(n[:len(n) // 2 * 2]).reshape(-1, 2), axis=0).tolist()]
+
+    def edges(x):
+        return {(a, b) if a < b else (b, a) for r in rings(x) for a, b in zip(r, r[1:] + r[:1]) if a != b}
+    land = edges(g.get('land'))
+    used = {k for S in ep.get('scenes') or [] for k in (S.get('regions') or {})}
+    regs = {k: edges(v) for k, v in (g.get('regions') or {}).items() if k in used}
+    out = dict(sea={}, slit={})
+    if not land or not regs:
+        return out
+    L = np.array(sorted(land), float) * scale                    # [변, 양끝, 경도·위도]
+    band, cell = defaultdict(list), defaultdict(list)
+    for i, ((x0, y0), (x1, y1)) in enumerate(L.tolist()):
+        for b in range(math.floor(min(y0, y1) * 4), math.floor(max(y0, y1) * 4) + 1):
+            band[b].append(i)
+        n = max(1, math.ceil(max(abs(x1 - x0), abs(y1 - y0)) * 4))
+        for c in {(math.floor((x0 + (x1 - x0) * t / n) * 2), math.floor((y0 + (y1 - y0) * t / n) * 2)) for t in range(n + 1)}:
+            cell[c].append(i)
+    many = Counter(e for v in regs.values() for e in v)
+    for k, E in regs.items():
+        P, T, W = [], [], []
+        for e in E:
+            if e in land or many[e] > 1:
+                continue
+            (x0, y0), (x1, y1) = [(a * scale, b * scale) for a, b in e]
+            c = math.cos(math.radians((y0 + y1) / 2)); l = math.hypot((x1 - x0) * c, y1 - y0) * 111.2; n = max(1, int(l / 4))
+            for t in range(n):
+                P.append((x0 + (x1 - x0) * (t + .5) / n, y0 + (y1 - y0) * (t + .5) / n)); T.append((x1 - x0, y1 - y0)); W.append(l / n)
+        by = defaultdict(list)
+        for i, (x, y) in enumerate(P):
+            by[(math.floor(x * 2), math.floor(y * 2))].append(i)
+        sea = slit = 0.
+        for (cx, cy), I in by.items():
+            p, t, w = np.array([P[i] for i in I]), np.array([T[i] for i in I]), np.array([W[i] for i in I]); k_ = np.array([math.cos(math.radians(cy / 2 + .25)), 1])
+            J = sorted({j for a in (-1, 0, 1) for b in (-1, 0, 1) for j in cell.get((cx + a, cy + b), ())})
+            far = np.full(len(I), 99.); par = np.zeros(len(I))
+            if J:
+                a, d = L[J, 0] * k_, (L[J, 1] - L[J, 0]) * k_; q = p * k_
+                u = np.clip(((q[:, None] - a) * d).sum(2) / np.maximum((d * d).sum(1), 1e-12), 0, 1)
+                D = np.hypot(*np.moveaxis(a + u[..., None] * d - q[:, None], 2, 0)); m = D.argmin(1)
+                far = D[np.arange(len(I)), m] * 111.2; f = t * k_
+                par = np.abs((f * d[m]).sum(1)) / np.maximum(np.hypot(*f.T) * np.hypot(*d[m].T), 1e-12)
+            inside = np.zeros(len(I), bool)
+            for i, (x, y) in enumerate(p):
+                B = L[band.get(math.floor(y * 4), [])]
+                if len(B):
+                    c = (B[:, 0, 1] > y) != (B[:, 1, 1] > y); B = B[c]
+                    inside[i] = np.count_nonzero(x < (B[:, 1, 0] - B[:, 0, 0]) * (y - B[:, 0, 1]) / (B[:, 1, 1] - B[:, 0, 1]) + B[:, 0, 0]) % 2 == 1
+            sea += float(w[~inside & (far > 1.5)].sum()); slit += float(w[inside & (far > 1.5) & (far < 5) & (par > .94)].sum())
+        if sea > 1:
+            out['sea'][k] = round(sea)
+        if slit > 1:
+            out['slit'][k] = round(slit)
+    return out
+
+
+SEA_KM, SLIT_KM = 20, 300          # M05: 한 편에서 바다로 나간 영토 테두리 · 해안 안쪽을 나란히 달리는 테두리의 허용 길이(km)
+
+
+def lift_bad(js):
+    """M05. 해안선과 국경을 지표면에서 띄우는 높이(core-v3.js 의 LFT): 서로 다르거나 높으면 시차 때문에 두 줄로 보인다"""
+    m = re.search(r'var LFT=CL\?(\{.*?\}):(\{.*?\});', js)
+    if not m:
+        return ['core-v3.js 에서 선 높이 LFT 를 찾지 못함']
+    bad = []
+    for name, t in (('가까운 카메라', m.group(1)), ('그 밖의 지도', m.group(2))):
+        v = {k: float(x) for k, x in re.findall(r'(\w+):([\d.]+)', t)}
+        if not {'coast', 'bord'} <= set(v) or max(v['coast'], v['bord']) > 1.0003 or abs(v['coast'] - v['bord']) > .00005:
+            bad.append('%s: 해안선 %s · 국경 %s (둘이 같고 1.0003 이하라야 한다)' % (name, v.get('coast'), v.get('bord')))
+    return bad
+
+
+def coast_static(R, root, pages):
+    """M05. 지도의 이중 해안선. 브라우저 없이 자료와 선 높이만 본다"""
+    maps = [p for p in pages if p['kind'] == 'map']
+    if not maps:
+        return
+    f = os.path.join(root, 'assets', 'core-v3.js')
+    bad = lift_bad(open(f, encoding='utf-8').read()) if os.path.exists(f) else []
+    if bad:
+        R.add('규격', RED, '사이트 전체', 'M05 해안선과 국경의 높이가 다름', '선이 영토 면과 어긋나 이중선으로 보입니다.', bad)
+    for pg in maps:
+        slug = os.path.basename(pg['path'])[:-9]; f = os.path.join(root, 'episodes', slug, 'episode.json')
+        if not os.path.exists(f):
+            continue
+        G = coast_gap(json.load(open(f, encoding='utf-8'))); tag = '%s (%s)' % (pg['name'], pg['path'])
+        sea, slit = (sum(G[k].values()) for k in ('sea', 'slit'))
+        top = lambda k: ['%s %s km' % (n, format(v, ',')) for n, v in sorted(G[k].items(), key=lambda q: -q[1])[:8]]
+        if sea > SEA_KM:
+            R.add('규격', RED, tag, 'M05 이중 해안선: 영토 테두리 %s km 가 바다로 나감' % format(sea, ','), 'python3 scripts/align_coast.py %s 로 해안선에 맞춥니다.' % slug, top('sea'))
+        elif slit > SLIT_KM:
+            R.add('규격', YEL, tag, 'M05 해안 바로 안쪽(1.5~5 km)을 나란히 달리는 영토 테두리 %s km' % format(slit, ','), '실제 국경이면 그대로 두고, 아니면 scripts/align_coast.py 로 맞춥니다.', top('slit'))
+        else:
+            R.add('규격', GRN, tag, 'M05 이중 해안선 0', '바다로 나간 테두리 %d km · 해안 안쪽을 나란히 달리는 테두리 %d km' % (sea, slit))
+
+
 def ko_of(v):
     if isinstance(v, dict):
         return ko_of(v.get('ko') or v.get('text') or '')
@@ -4248,13 +4363,14 @@ def run(args):
         return R, Counter(x['sev'] for x in R.rows)
     if args.timeline or args.spec:
         check_timeline(R, root, pages)
+        coast_static(R, root, pages)
     if args.timeline:
         if srv:
             srv.shutdown()
         for x in sorted(R.rows, key=lambda x: (x['page'], x['title'])):
             print('%s %s · %s%s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], x['page'], '\n   (' + x['detail'] + ')' if x['detail'] else '', ''.join('\n      ' + i for i in x['items']) + ('\n      … %d건 더' % x['more'] if x['more'] else '')))
         cnt = Counter(x['sev'] for x in R.rows)
-        print('연표 검사 T03~T09: 🔴 %d · 🟡 %d · 🟢 %d · %.1f초' % (cnt[RED], cnt[YEL], cnt[GRN], time.time() - t0))
+        print('연표 검사 T03~T09 · 해안선 M05: 🔴 %d · 🟡 %d · 🟢 %d · %.1f초' % (cnt[RED], cnt[YEL], cnt[GRN], time.time() - t0))
         if cnt[RED]:
             sys.exit(1)
         return R, cnt
@@ -4317,6 +4433,7 @@ def run(args):
         asyncio.run(corner_spec(args, R, base, root))
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
+    coast_static(R, root, pages)
     check_timeline(R, root, pages, film_text=False)               # 영상 자막의 5개국어는 바로 위 check_subs 가 이미 봤다
     R.add('규격', GRN, '사이트 전체', '사람이 승인한 검사 예외 %d건' % len(EXEMPT), 'CLAUDE.md 8장', ['%s %s %s: %s' % e for e in EXEMPT])
     print('④ 음성', flush=True)
@@ -4494,6 +4611,24 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     g = lambda v: Image.new('RGB', (96, 192), (v,) * 3)
     if analyse_frames([g(150), g(150), g(40), g(40), g(40)], [0, .1, .2, .3, .4]):
         miss.append('장면 전환 오탐')
+    # M05: 육지 네모를 0.14도 부풀린 영토는 잡고, 해안에 꼭 맞는 영토와 해안에서 시작하는 국경은 지나친다. 높이가 다른 선도 잡는다
+    def sq(x0, y0, x1, y1):
+        n = lambda v: (v << 1) if v >= 0 else (-v << 1) - 1
+        def one(v):
+            o = ''
+            while True:
+                c = v & 31; v >>= 5; o += '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'[c | (32 if v else 0)]
+                if not v:
+                    return o
+        return ''.join(one(n(v)) for v in (x0, y0, x1 - x0, 0, 0, y1 - y0, x0 - x1, 0))
+    fake = lambda r: coast_gap(dict(geo=dict(land=sq(0, 4000, 1000, 5000), regions=dict(a=r)), scenes=[dict(regions=dict(a='x'))]))
+    if fake(sq(-14, 3986, 1014, 5014))['sea'].get('a', 0) < 3000 or fake(sq(3, 4003, 997, 4997))['slit'].get('a', 0) < 3000:
+        miss.append('M05 이중 해안선')
+    if any(fake(sq(0, 4000, 1000, 5000)).values()) or any(fake(sq(300, 4300, 700, 4700)).values()):
+        miss.append('M05 정상 영토 오탐')
+    lf = 'var LFT=CL?{coast:1.00010,bord:1.00011,arc:1.0}:{coast:%s,bord:%s,arc:1.0032};'
+    if not lift_bad(lf % ('1.0016', '1.0012')) or lift_bad(lf % ('1.0001', '1.0001')):
+        miss.append('M05 선 높이')
     miss += ['W03 ' + x for x in W03.selftest()]
     if clean:
         miss.append('정상 페이지 오탐 %d' % len(clean))
