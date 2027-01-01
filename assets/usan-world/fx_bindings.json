@@ -52,7 +52,7 @@
       "kinds": ["orbit", "starfield", "nebula", "impact", "zoom"],
       "rules": ["T01"],
       "from": ["museum/cosmic-zoom.html", "museum/earth-time-machine-3d.html", "museum/impact-to-humans-3d.html", "specials/stardust-3d.html", "assets/fx-modules/fx-nature-cosmos.js"],
-      "note": "종류 이름은 제안. 숫자는 풀 숫자로 쓴다(T01)"
+      "note": "4단계. 종류 이름은 제안. 숫자는 풀 숫자로 쓴다(T01)"
     },
     "human": {
       "status": "planned",
@@ -60,14 +60,14 @@
       "kinds": ["march", "settle", "crowd", "camp"],
       "rules": ["M02"],
       "from": ["museum/human-migration-3d.html", "assets/cine/epic-kit.js", "assets/fx-modules/fx-diffusion.js"],
-      "note": "종류 이름은 제안. 이동 행렬·정착·군중. 병사는 battle 이 맡는다"
+      "note": "4단계. 종류 이름은 제안. 이동 행렬·정착·군중. 병사는 battle 이 맡는다"
     },
     "tech": {
       "status": "planned",
       "name": "기술",
       "kinds": ["machine", "press", "engine", "network"],
       "from": ["museum/100-inventions-3d.html", "assets/inventions/", "assets/relics/relic-viewer.js"],
-      "note": "종류 이름은 제안. 발명품 단품과 움직이는 구조"
+      "note": "4단계. 종류 이름은 제안. 발명품 단품과 움직이는 구조"
     }
   },
   "works": {

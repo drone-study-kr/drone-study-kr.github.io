@@ -79,6 +79,7 @@ USAN_WORLD.register({ id: 'ocean', version: '1.0', load(ctx) {},
 | **1. 코어 + 바다** | 코어 뼈대, 바다 엔진 통합. `exploration-map` → `discovery-3d` | 이름 충돌 0, 두 작품의 바다·자막·음성 시각이 지금과 같음 |
 | **2. 전투 + 유적** | `war-cine`·`epic` 계열과 `USAN_DFX` 통합. 십자군·2차 대전·성경·4대 문명 → 로마·한국사 → 알렉산드로스 | M01~M04 위반 0, W03 점수가 지금 이상 |
 | **3. 설산 + 전체** | `alpine`과 `MARU`, 나머지 작품 이전, `One Earth` | three.js 1개, 시계 1개, 옛 엔진 참조 0 |
+| **4. 우주 · 사람 · 기술** | `space` `human` `tech` 팩(2027-01-01 사람이 3단계 뒤로 결정) | 단계 시작 때 정함 |
 
 - 문제가 생기면 그 편만 옛 엔진으로 되돌린다. `core-v3.js`에 묶인 사본도 같은 작업에서 뺀다.
 - S13 검사는 `WORLD.film(gl,`이라는 글자를, S22 검사는 `USAN_WORLD.mapStage`를 직접 찾는다. 이름을 바꾸면 `usan_qa.py`도 고친다.
