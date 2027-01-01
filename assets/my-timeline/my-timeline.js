@@ -1,5 +1,5 @@
-/* 나만의 커스텀 연표 v2.0 (2027-01-01)
-   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=2.0"> 와 <script src="/assets/my-timeline/my-timeline.js?v=2.1" defer></script>
+/* 나만의 커스텀 연표 v2.2 (2027-01-01)
+   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=2.3"> 와 <script src="/assets/my-timeline/my-timeline.js?v=2.3" defer></script>
    · 홈: 통합 연표(#trackPanel) 네모칸 위에 [통합 | 내 연표 (N)]. 내 연표는 그 칸 안에서 바로 바뀌고, 확장 아이콘을 누르면 큰 창으로 열린다
    · 한능검 3D 연표 허브: 사건 줄마다 ☆, 사건 목록 위에 [내 연표 (N)]
    자료  events.json · text-<언어>.json 은 scripts/build_my_timeline.py 가 만든다. 파일을 고치면 아래 V 와 부르는 쪽의 ?v= 를 함께 올린다
@@ -7,40 +7,46 @@
    색    활성 탭은 usn-shell.js 가 <html> 에 넣는 장르 색(--usn-cat), 사건은 events.json 의 장르 색, 출력 배경은 assets/theme-map.json 에서 읽는다
    저장  localStorage usannote_mytl_v1 = {t: 제목, ids: [사건 ID], c: 비교, h: 가로, v: 홈에서 내 연표를 보던 중, x: {b: 출력 배경, p: 출력 모양, h: 출력 가로}}. 서버로 보내지 않는다. 홈 설정의 내보내기·초기화에 저절로 포함된다
    공유  https://usannote.com/#mytl=ID.ID.ID&t=제목&c=1&h=1. # 뒤라서 서버로 가지 않는다. 받은 연표는 따로 보여 주고 받은 사람의 연표를 덮어쓰지 않는다
+   지구본 재생: 지구 타임머신(/museum/earth-time-machine-3d.html) 주소 뒤에 공유 링크와 같은 # 를 붙여 연다. 비행과 핀은 globe-tour.js 가 맡는다. 좌표(events.json 의 5·6번째 칸)가 없는 사건은 세지 않고 'N / 전체 M건'으로 적는다
    뒤로 가기: 큰 창과 미리보기 팝업 가운데 맨 위의 것 하나만 닫힌다. 방문 기록은 assets/shell/usn-back.js 가 맡는다(규격 S23). 여기서 쌓거나 되감지 않는다
    API   UsanMyTimeline.open('all' | 'mine') · close() · ids() */
 (function () {
   'use strict';
   var D = document, W = window, R = D.documentElement;
   if (W.UsanMyTimeline || !W.HTMLDialogElement || !HTMLDialogElement.prototype.showModal || /[?&]clean=1\b/.test(location.search)) return;   /* 촬영 화면에는 붙지 않는다 */
-  var V = '2.1', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 999, TMAX = 40;
+  var V = '2.3', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 999, TMAX = 40;
   var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
   var T = {
-    ko: { uni: '통합', big: '크게 보기', dl: '저장 · 인쇄 미리보기', toH: '가로로 보기', toV: '세로로 보기', edit: '제목 편집', done: '완료', choose: '사건 고르기', every: '전체', onAll: function (n) { return '보이는 사건 ' + n + '개 모두 담기'; }, offAll: function (n) { return '보이는 사건 ' + n + '개 모두 빼기'; }, put: function (n) { return n + '개를 담았습니다.'; },
+    ko: { globe: '지구본 재생', globeN: function (n, m) { return '지구본에서 재생 가능 ' + n + ' / 전체 ' + m + '건'; }, globe0: '사건을 1개 이상 담으면 지구본에서 재생할 수 있습니다.',
+      uni: '통합', big: '크게 보기', dl: '저장 · 인쇄 미리보기', toH: '가로로 보기', toV: '세로로 보기', edit: '제목 편집', done: '완료', choose: '사건 고르기', every: '전체', onAll: function (n) { return '보이는 사건 ' + n + '개 모두 담기'; }, offAll: function (n) { return '보이는 사건 ' + n + '개 모두 빼기'; }, put: function (n) { return n + '개를 담았습니다.'; },
       all: '전체 연표', mine: '내 연표', got: '받은 연표', close: '닫기', find: '사건 이름, 연도, 설명으로 찾기', any: '전체', work: '작품', genre: '장르', count: function (a, b) { return a === b ? '사건 ' + b + '개' : '사건 ' + b + '개 중 ' + a + '개'; },
       add: '담기', del: '빼기', none: '조건에 맞는 사건이 없습니다.', load: '불러오는 중', fail: '연표를 불러오지 못했습니다. 연결을 확인한 뒤 다시 눌러 주세요.', again: '다시 불러오기', map: '지도에서 보기', title: '연표 제목', hint: '제목 붙이기 (예: 시험 직전 15선)',
       empty: '아직 담은 사건이 없습니다. 사건 옆의 별을 누르면 여기에 연대순으로 모입니다.', cmp: '비교 모드', copy: '링크 복사', copied: '링크를 복사했습니다.', nocopy: '아래 주소를 길게 눌러 복사해 주세요.', wipe: '전체 비우기', sure: '한 번 더 누르면 비웁니다',
       gone: function (n) { return n + '개를 뺐습니다.'; }, undo: '되돌리기', full: '더 담을 수 없습니다.', gotNote: '공유받은 연표입니다. 내 연표는 그대로 있습니다.', keep: '내 연표에 담기', kept: '내 연표에 담았습니다.', lost: function (n) { return '찾을 수 없는 사건 ' + n + '개는 뺐습니다.'; }, bad: '링크에서 사건을 찾지 못했습니다.',
       era: '시대', sum: '합계', list: function (n) { return '사건 ' + n + '개'; }, nosave: '이 브라우저에 저장하지 못했습니다. 창을 닫으면 사라질 수 있습니다.', g: { w: '전쟁', e: '경제', s: '사회', t: '과학', c: '문화' }, cen: function (n, bc) { return (bc ? '기원전 ' : '') + n + '세기'; } },
-    en: { uni: 'Combined', big: 'Open larger', dl: 'Save or print preview', toH: 'Show horizontally', toV: 'Show vertically', edit: 'Edit title', done: 'Done', choose: 'Pick events', every: 'All', onAll: function (n) { return n === 1 ? 'Add the event shown' : 'Add all ' + n + ' events shown'; }, offAll: function (n) { return n === 1 ? 'Remove the event shown' : 'Remove all ' + n + ' events shown'; }, put: function (n) { return n === 1 ? '1 event added.' : n + ' events added.'; },
+    en: { globe: 'Play on globe', globeN: function (n, m) { return 'Playable on the globe: ' + n + ' of ' + m; }, globe0: 'Add at least one event to play your timeline on the globe.',
+      uni: 'Combined', big: 'Open larger', dl: 'Save or print preview', toH: 'Show horizontally', toV: 'Show vertically', edit: 'Edit title', done: 'Done', choose: 'Pick events', every: 'All', onAll: function (n) { return n === 1 ? 'Add the event shown' : 'Add all ' + n + ' events shown'; }, offAll: function (n) { return n === 1 ? 'Remove the event shown' : 'Remove all ' + n + ' events shown'; }, put: function (n) { return n === 1 ? '1 event added.' : n + ' events added.'; },
       all: 'All events', mine: 'My timeline', got: 'Shared', close: 'Close', find: 'Search events, years and notes', any: 'All', work: 'Map', genre: 'Topic', count: function (a, b) { return a === b ? b + ' events' : a + ' of ' + b + ' events'; },
       add: 'Add', del: 'Remove', none: 'No events match.', load: 'Loading', fail: 'The timeline could not be loaded. Check your connection and try again.', again: 'Try again', map: 'See it on the map', title: 'Timeline title', hint: 'Name it (e.g. 15 events before the exam)',
       empty: 'Nothing here yet. Tap the star next to an event and it will appear here in date order.', cmp: 'Compare', copy: 'Copy link', copied: 'Link copied.', nocopy: 'Press and hold the address below to copy it.', wipe: 'Clear all', sure: 'Press again to clear',
       gone: function (n) { return n === 1 ? '1 event removed.' : n + ' events removed.'; }, undo: 'Undo', full: 'No more events can be added.', gotNote: 'This timeline was shared with you. Your own timeline is unchanged.', keep: 'Add to my timeline', kept: 'Added to your timeline.', lost: function (n) { return n === 1 ? '1 event could not be found and was left out.' : n + ' events could not be found and were left out.'; }, bad: 'No events were found in this link.',
       era: 'Era', sum: 'Total', list: function (n) { return n === 1 ? '1 event' : n + ' events'; }, nosave: 'This browser could not save your timeline. It may be lost when you close the page.', g: { w: 'War', e: 'Economy', s: 'Society', t: 'Science', c: 'Culture' }, cen: function (n, bc) { var s = n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'; return n + s + ' century' + (bc ? ' BC' : ''); } },
-    ja: { uni: '統合', big: '大きく表示', dl: '保存・印刷プレビュー', toH: '横向きで表示', toV: '縦向きで表示', edit: 'タイトルを編集', done: '完了', choose: '出来事を選ぶ', every: 'すべて', onAll: function (n) { return '表示中の' + n + '件をすべて追加'; }, offAll: function (n) { return '表示中の' + n + '件をすべて外す'; }, put: function (n) { return n + '件を追加しました。'; },
+    ja: { globe: '地球儀で再生', globeN: function (n, m) { return '地球儀で再生できる出来事 ' + n + ' / 全' + m + '件'; }, globe0: '出来事を1件以上追加すると、地球儀で再生できます。',
+      uni: '統合', big: '大きく表示', dl: '保存・印刷プレビュー', toH: '横向きで表示', toV: '縦向きで表示', edit: 'タイトルを編集', done: '完了', choose: '出来事を選ぶ', every: 'すべて', onAll: function (n) { return '表示中の' + n + '件をすべて追加'; }, offAll: function (n) { return '表示中の' + n + '件をすべて外す'; }, put: function (n) { return n + '件を追加しました。'; },
       all: '全体年表', mine: 'マイ年表', got: '共有年表', close: '閉じる', find: '出来事・年・説明で検索', any: 'すべて', work: '作品', genre: 'ジャンル', count: function (a, b) { return a === b ? b + '件' : b + '件中' + a + '件'; },
       add: '追加', del: '外す', none: '条件に合う出来事がありません。', load: '読み込み中', fail: '年表を読み込めませんでした。接続を確認して、もう一度お試しください。', again: 'もう一度読み込む', map: '地図で見る', title: '年表のタイトル', hint: 'タイトルを付ける（例：試験直前の15選）',
       empty: 'まだ何も追加していません。出来事の横の星を押すと、ここに年代順で並びます。', cmp: '比較モード', copy: 'リンクをコピー', copied: 'リンクをコピーしました。', nocopy: '下のアドレスを長押ししてコピーしてください。', wipe: 'すべて外す', sure: 'もう一度押すと空になります',
       gone: function (n) { return n + '件を外しました。'; }, undo: '元に戻す', full: 'これ以上追加できません。', gotNote: '共有された年表です。ご自分の年表はそのまま残っています。', keep: 'マイ年表に追加', kept: 'マイ年表に追加しました。', lost: function (n) { return '見つからない' + n + '件を除きました。'; }, bad: 'リンクに出来事が見つかりませんでした。',
       era: '時代', sum: '合計', list: function (n) { return n + '件'; }, nosave: 'このブラウザに保存できませんでした。画面を閉じると消えることがあります。', g: { w: '戦争', e: '経済', s: '社会', t: '科学', c: '文化' }, cen: function (n, bc) { return (bc ? '紀元前' : '') + n + '世紀'; } },
-    'zh-TW': { uni: '整合', big: '放大檢視', dl: '儲存・列印預覽', toH: '橫向顯示', toV: '直向顯示', edit: '編輯標題', done: '完成', choose: '挑選事件', every: '全部', onAll: function (n) { return '加入目前顯示的 ' + n + ' 個事件'; }, offAll: function (n) { return '移除目前顯示的 ' + n + ' 個事件'; }, put: function (n) { return '已加入 ' + n + ' 個事件。'; },
+    'zh-TW': { globe: '地球儀播放', globeN: function (n, m) { return '可在地球儀播放 ' + n + ' / 共 ' + m + ' 個事件'; }, globe0: '加入至少 1 個事件，即可在地球儀上播放。',
+      uni: '整合', big: '放大檢視', dl: '儲存・列印預覽', toH: '橫向顯示', toV: '直向顯示', edit: '編輯標題', done: '完成', choose: '挑選事件', every: '全部', onAll: function (n) { return '加入目前顯示的 ' + n + ' 個事件'; }, offAll: function (n) { return '移除目前顯示的 ' + n + ' 個事件'; }, put: function (n) { return '已加入 ' + n + ' 個事件。'; },
       all: '完整年表', mine: '我的年表', got: '收到的年表', close: '關閉', find: '搜尋事件、年份或說明', any: '全部', work: '作品', genre: '類別', count: function (a, b) { return a === b ? '共 ' + b + ' 個事件' : b + ' 個事件中的 ' + a + ' 個'; },
       add: '加入', del: '移除', none: '沒有符合條件的事件。', load: '載入中', fail: '無法載入年表，請確認連線後再試一次。', again: '重新載入', map: '在地圖上查看', title: '年表標題', hint: '取個標題（例：考前必看15則）',
       empty: '還沒有加入任何事件。點選事件旁的星號，就會依年代排列在這裡。', cmp: '比較模式', copy: '複製連結', copied: '已複製連結。', nocopy: '請長按下方網址複製。', wipe: '全部清空', sure: '再按一次即清空',
       gone: function (n) { return '已移除 ' + n + ' 個事件。'; }, undo: '復原', full: '無法再加入更多事件。', gotNote: '這是別人分享的年表，您自己的年表維持不變。', keep: '加入我的年表', kept: '已加入我的年表。', lost: function (n) { return '有 ' + n + ' 個事件找不到，已略過。'; }, bad: '連結中找不到事件。',
       era: '時代', sum: '合計', list: function (n) { return n + ' 個事件'; }, nosave: '此瀏覽器無法儲存年表，關閉頁面後可能會消失。', g: { w: '戰爭', e: '經濟', s: '社會', t: '科學', c: '文化' }, cen: function (n, bc) { return (bc ? '西元前' : '') + n + '世紀'; } },
-    'zh-CN': { uni: '整合', big: '放大查看', dl: '保存 · 打印预览', toH: '横向显示', toV: '纵向显示', edit: '编辑标题', done: '完成', choose: '挑选事件', every: '全部', onAll: function (n) { return '加入当前显示的 ' + n + ' 个事件'; }, offAll: function (n) { return '移除当前显示的 ' + n + ' 个事件'; }, put: function (n) { return '已加入 ' + n + ' 个事件。'; },
+    'zh-CN': { globe: '地球仪播放', globeN: function (n, m) { return '可在地球仪播放 ' + n + ' / 共 ' + m + ' 个事件'; }, globe0: '加入至少 1 个事件，即可在地球仪上播放。',
+      uni: '整合', big: '放大查看', dl: '保存 · 打印预览', toH: '横向显示', toV: '纵向显示', edit: '编辑标题', done: '完成', choose: '挑选事件', every: '全部', onAll: function (n) { return '加入当前显示的 ' + n + ' 个事件'; }, offAll: function (n) { return '移除当前显示的 ' + n + ' 个事件'; }, put: function (n) { return '已加入 ' + n + ' 个事件。'; },
       all: '完整年表', mine: '我的年表', got: '收到的年表', close: '关闭', find: '搜索事件、年份或说明', any: '全部', work: '作品', genre: '类别', count: function (a, b) { return a === b ? '共 ' + b + ' 个事件' : b + ' 个事件中的 ' + a + ' 个'; },
       add: '加入', del: '移除', none: '没有符合条件的事件。', load: '加载中', fail: '无法加载年表，请检查网络连接后重试。', again: '重新加载', map: '在地图上查看', title: '年表标题', hint: '取个标题（例：考前必看15条）',
       empty: '还没有加入任何事件。点按事件旁的星号，就会按年代排列在这里。', cmp: '比较模式', copy: '复制链接', copied: '已复制链接。', nocopy: '请长按下方网址复制。', wipe: '全部清空', sure: '再按一次即清空',
@@ -59,6 +65,7 @@
     edit: svg('<path d="M4 20l1-4.2L16.2 4.6a1.7 1.7 0 0 1 2.4 0l.8.8a1.7 1.7 0 0 1 0 2.4L8.2 19zM14 6.8l3.2 3.2"/>'),
     done: svg('<path d="M5 12.5l4.7 4.7L19 7.5"/>'),
     cmp: svg('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M9.5 4v16M14.75 9.5V20"/>'),
+    globe: svg('<circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.6 2.5 3.9 5.4 3.9 8.6s-1.3 6.1-3.9 8.6c-2.6-2.5-3.9-5.4-3.9-8.6s1.3-6.1 3.9-8.6z"/>'),
     plus: svg('<path d="M12 5v14M5 12h14"/>'),
     x: svg('<path d="M6 6l12 12M18 6L6 18"/>')
   };
@@ -191,6 +198,11 @@
     }
     if (S.tab === 'all') drawAll(S, b); else { drawMine(S, b); loadX().catch(function () {}); }
   }
+  /* 지구본 재생: 담은 것이 없으면 쉬는 모양이고, 눌러도 안내만 한다 */
+  function placed(ids) { return known(ids).filter(function (i) { return data.ev[i].length >= 6; }).length; }
+  function globeUrl(o) { return '/museum/earth-time-machine-3d.html?lang=' + lang().toLowerCase() + hash(o); }
+  function globeBtn(n, cls) { var x = t(); return '<button type="button" class="' + (cls || 'mtl-b') + ' mtl-globe" data-do="globe" aria-label="' + esc(x.globe) + '" title="' + esc(n ? x.globe : x.globe0) + '"' + (n ? '' : ' aria-disabled="true"') + '>' + IC.globe + (cls ? '' : '<span>' + esc(x.globe) + '</span>') + '</button>'; }
+  function globeGo(o) { if (!ready()) return; if (placed(o.ids)) location.href = globeUrl(o); else toast(t().globe0); }
   function ico(d, k, label, cls, more) { return '<button type="button" class="mtl-i' + (cls || '') + '" data-do="' + d + '" aria-label="' + esc(label) + '" title="' + esc(label) + '"' + (more || '') + '>' + IC[k] + '</button>'; }
   /* 공유 · 저장/인쇄 · 세로/가로 · (홈 칸에서만) 크게 보기 · 비우기 */
   function icons(S) {
@@ -270,7 +282,7 @@
     S.edit = false;
     if (!mine) h += '<p class="mtl-note">' + esc(ids.length ? x.gotNote : x.bad) + (o.ids.length > ids.length ? '<br>' + esc(x.lost(o.ids.length - ids.length)) : '') + '</p>';
     if (!ids.length) {
-      b.innerHTML = h + '</div><div class="mtl-msg">' + (mine ? '<p>' + esc(x.empty) + '</p>' : '') + '<button type="button" class="mtl-b is-main" data-tab="all">' + STAR + esc(x.choose) + '</button></div>';
+      b.innerHTML = h + '</div><div class="mtl-msg">' + (mine ? '<p>' + esc(x.empty) + '</p>' : '') + '<div class="mtl-acts"><button type="button" class="mtl-b is-main" data-tab="all">' + STAR + esc(x.choose) + '</button>' + globeBtn(0) + '</div><p class="mtl-gl">' + esc(x.globe0) + '</p></div>';
       return;
     }
     if (mg && !ids.some(function (i) { return data.ev[i][1] === mg; })) mg = '';
@@ -279,6 +291,7 @@
     var act = ico('cmp', 'cmp', x.cmp, '', ' aria-pressed="' + o.c + '"')
       + (mine ? '<button type="button" class="mtl-b" data-tab="all">' + IC.plus + esc(x.choose) + '</button>' : '<button type="button" class="mtl-b is-main" data-do="keep">' + STAR + esc(x.keep) + '</button>');
     h += '<div class="mtl-line"><div class="mtl-ttl">' + (mine ? titleRow(S) : '<h2>' + esc(o.t || x.got) + '</h2>') + '</div>' + (S === big ? icons(S) + '</div><div class="mtl-line"><p class="mtl-num">' + esc(x.list(ids.length)) + '</p>' : '') + act + '</div>'
+      + '<div class="mtl-line mtl-gline">' + globeBtn(placed(ids)) + '<p class="mtl-gl">' + esc(x.globeN(placed(ids), o.ids.length)) + '</p></div>'
       + '<div class="mtl-line mtl-leg">' + chips('mg', x.genre, genreList(), mg, ' is-leg') + (mine ? bulkBtn('*') : '') + '</div></div>';
     b.innerHTML = h + '<div class="mtl-pane" tabindex="0" role="group" aria-label="' + esc(mine ? x.mine : x.got) + '">' + (o.c ? matrix(show) : '') + '<ol class="mtl-list' + (o.h ? ' is-h" tabindex="0' : '') + '">' + show.map(function (i) { return item(i, mine, o.c); }).join('') + '</ol></div>' + (S === inl ? '<p class="mtl-pg" aria-hidden="true"></p>' : '');
     bulks(S);
@@ -321,10 +334,11 @@
   }
 
   /* ── 공유 링크 ── */
-  function link(o) {
+  function hash(o) {
     var s = encodeURIComponent(o.t.trim()).replace(/[!'()*~.]/g, function (c) { return '%' + c.charCodeAt(0).toString(16).toUpperCase(); });
-    return location.origin + '/#mytl=' + sorted(o.ids).join('.') + (s ? '&t=' + s : '') + (o.c ? '&c=1' : '') + (o.h ? '&h=1' : '');
+    return '#mytl=' + sorted(o.ids).join('.') + (s ? '&t=' + s : '') + (o.c ? '&c=1' : '') + (o.h ? '&h=1' : '');
   }
+  function link(o) { return location.origin + '/' + hash(o); }
   function parse() {
     var m = /^#mytl=([^&]*)(.*)$/.exec(location.hash); if (!m) return null;
     var p = new URLSearchParams(m[2].slice(1)), raw = m[1]; try { raw = decodeURIComponent(raw); } catch (e) {}
@@ -355,6 +369,7 @@
     var o = cur(S), x = t(), ids = sorted(o.ids), tx = texts[lang()];
     return { lang: lang(), li: li(), htmlLang: htmlLang(), dark: !R.hasAttribute('data-theme'), title: o.t.trim() || (o === my ? x.mine : x.got), sub: x.list(ids.length), set: my.x, hor: o.h, save: save, close: hidePv,
       genres: GS.map(function (g) { return { k: g, name: x.g[g], color: data.genres[g] }; }), cen: cenName, icon: IC, closeName: x.close,
+      globe: { name: x.globe, note: x.globeN(placed(ids), o.ids.length), n: placed(ids), go: function () { globeGo(o); } },
       cmp: o.c ? { head: x.era, sum: x.sum, m: count(ids) } : null,
       ev: ids.map(function (i) { return { id: i, y: data.ev[i][0], g: data.ev[i][1], c: cenOf(i), t: tx[i][0], w: when(tx[i][1]), n: tx[i][2] || '' }; }) };
   }
@@ -449,6 +464,7 @@
     }
     else if (d === 'copy') { if (ready()) copy(S); }
     else if (d === 'dl') openPv(S);
+    else if (d === 'globe') globeGo(o);
     else if (d === 'undo') { var f = undo; unToast(); if (f) f(); }
     else if (d === 'wipe') {
       if (!b.classList.contains('is-sure')) {

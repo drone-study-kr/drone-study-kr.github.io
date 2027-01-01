@@ -41,6 +41,9 @@ ORDER = {'hj1a': -1000, 'hj1b': -400, 'hj1c': -399, 'hj2b': -190, 'hj2c': -180, 
          'rs10d': 490, 'cs8a': 1200, 'cs8b': 1201, 'cs8c': 1150, 'cs8d': 1202, 'cs8e': 1151, 'cs8f': 1152, 'xs8b': 1550, 'xs8c': 1551, 'xs8e': 1590,
          'os1d': 1907, 'os8d': 1922, 'cs7g': 1291.9, 'ts9d': 1945.353,
          'hc7d': 1950.74, 'hc8b': 1953.58, 'ts10f': 1945.9, 'os8c': 1918.84, 'mm7a': 1944.5, 'mm4c': 1637.083, 'hn3c': 993.9, 'hn6c': 1232.95, 'he8c': 676.9, 'he5a': 645.1}
+# 지구본 재생(assets/my-timeline/globe-tour.js)이 쓰는 좌표 [경도, 위도]. 핀의 ll 과 허브 사건의 좌표를 그대로 읽는다.
+# 좌표가 없는 핀은 그 편의 대표 좌표로 세우고 끝에 1 을 붙인다(화면에 '대표 위치'라고 적힌다). 여기에도 없으면 좌표 없이 두고, 지구본은 그 사건을 건너뛰며 몇 건인지 알린다
+REP = {'history': [127.8, 36.4], 'roman-empire': [12.49, 41.89], 'bible': [35.23, 31.78], 'crusades': [35.23, 31.78]}
 SHORT = {'ts9d'}                                         # 날짜만 있고 해가 없는 글은 핀의 짧은 연도를 쓴다
 
 # 허브 사건: (번호, 연도 글, 제목, 장르, 줄 값, 같은 사건인 지도 핀 또는 '', en, ja, zh-TW, zh-CN)
@@ -250,6 +253,19 @@ def clean(name):
     return YEAR_HEAD.sub('', name).strip()
 
 
+def place(ll, folder):
+    """events.json 의 좌표 칸: [경도, 위도], 대표 좌표면 [경도, 위도, 1], 없으면 []"""
+    near = not ll
+    ll = ll or REP.get(folder)
+    if not ll:
+        return []
+    lon, lat = (float(v) for v in ll)
+    lon = (lon + 180) % 360 - 180                        # 날짜변경선을 넘겨 적은 핀(±270)도 지구본에서는 ±180
+    if not -90 <= lat <= 90:
+        raise SystemExit('좌표 차례가 [경도, 위도] 가 아닙니다: %r' % (ll,))
+    return [round(lon, 2), round(lat, 2)] + ([1] if near else [])
+
+
 def hub_data():
     """korea-3d-hub.html 안의 시대 배열을 읽는다. 겉모양만 보고 글자·숫자·배열을 JSON 으로 바꾼다"""
     s = open(os.path.join(ROOT, 'korea-3d-hub.html'), encoding='utf-8').read()
@@ -274,8 +290,8 @@ def hub_data():
     out = []
     for era in re.split(r'(?<=\})\s*,\s*(?=\{s:")', s[i + 1:j]):
         ev = era[era.index(',ev:[') + 5:]
-        rows = re.findall(r'\["((?:[^"\\]|\\.)*)","((?:[^"\\]|\\.)*)","((?:[^"\\]|\\.)*)",-?[\d.]+,-?[\d.]+,"', ev)
-        out.append([tuple(json.loads('"' + v + '"') for v in r) for r in rows])
+        rows = re.findall(r'\["((?:[^"\\]|\\.)*)","((?:[^"\\]|\\.)*)","((?:[^"\\]|\\.)*)",(-?[\d.]+),(-?[\d.]+),"', ev)
+        out.append([tuple(json.loads('"' + v + '"') for v in r[:3]) + ([float(r[3]), float(r[4])],) for r in rows])
     return out
 
 
@@ -297,7 +313,7 @@ def build():
                 if o is None:
                     raise SystemExit('ORDER 에 줄 세우는 값이 필요합니다: %s %s' % (i, p['name']))
                 era = (PIN_ERA.get(i) or HIST_ERA.get(sc['no'], 'k3')) if folder == 'history' else world_era(o)
-                ev[i] = [o, g.pop(p['id'], base), era, sc['no']]
+                ev[i] = [o, g.pop(p['id'], base), era, sc['no']] + place(p.get('ll'), folder)
                 for l in LANGS:
                     if l == 'ko':
                         x = p
@@ -313,12 +329,12 @@ def build():
         if g:
             raise SystemExit('GENRE 에 없는 핀: %s %s' % (folder, list(g)))
     # 허브
-    have = {(y, t): (n, d) for n, era in enumerate(hub_data()) for y, t, d in era}
+    have = {(y, t): (n, d, ll) for n, era in enumerate(hub_data()) for y, t, d, ll in era}
     alias, left = {}, set(have)
     for no, y, t, g, o, same, en, ja, tw, cn in HUB:
         if (y, t) not in have:
             raise SystemExit('허브에 없는 사건입니다: %s %s' % (y, t))
-        n, desc = have[(y, t)]
+        n, desc, ll = have[(y, t)]
         left.discard((y, t))
         if same:
             if same not in ev:
@@ -327,7 +343,7 @@ def build():
             continue
         i = 'k' + no
         alias[y + '|' + t] = i
-        ev[i] = [o, g, HUB_ERA[n], 0]
+        ev[i] = [o, g, HUB_ERA[n], 0] + place(ll, '')
         for k, l in enumerate(LANGS):
             name = (t, en, ja, tw, cn)[k]
             if not name:
@@ -336,7 +352,7 @@ def build():
     if left:
         raise SystemExit('HUB 에 더할 사건: %s' % sorted(left))
     ids = sorted(ev, key=lambda i: (ev[i][0], i))
-    main = {'_': 'scripts/build_my_timeline.py 가 만든다. 손으로 고치지 않는다. ev = ID: [줄 값, 장르, 시대, 지도 장면 번호]',
+    main = {'_': 'scripts/build_my_timeline.py 가 만든다. 손으로 고치지 않는다. ev = ID: [줄 값, 장르, 시대, 지도 장면 번호, 경도, 위도, 대표 좌표면 1]',
             'genres': {k: theme[v]['color'] for k, v in THEME.items()}, 'eras': ERAS, 'works': works, 'ev': {i: ev[i] for i in ids}, 'hub': alias}
     files = {'events.json': main}
     for l in LANGS:
