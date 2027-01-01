@@ -422,7 +422,7 @@ function drop(e){if(!drag||e.pointerId!==drag.id)return;var d=drag;drag=null;chi
 function park(x,y,L){P.at[kind()]=[L.x1>L.x0?Math.max(0,Math.min(1,(x-L.x0)/(L.x1-L.x0))):0,L.y1>L.y0?Math.max(0,Math.min(1,(y-L.y0)/(L.y1-L.y0))):0];put(K.desc,P);place()}
 ['pointerup','pointercancel','lostpointercapture'].forEach(function(k){cH.addEventListener(k,drop)});
 function homeSpot(){delete P.at[kind()];put(K.desc,P);place()}
-/* 본문을 꾹 눌러 옮기기와 글 크기(assets/shell/usn-caption.js, 규격 S25). 자리는 머리줄로 옮길 때와 같은 곳에 남는다 */
+/* 본문을 꾹 눌러 옮기기와 글 크기(assets/shell/usn-caption.js, 규격 S27). 자리는 머리줄로 옮길 때와 같은 곳에 남는다 */
 W.USN_DESC={el:chip,body:cB,moved:function(){return !!spotOf()},home:function(){P.at={};put(K.desc,P);place()},
  hold:function(){var r=chip.getBoundingClientRect();drag={id:-1};chip.style.width=chip.offsetWidth+'px';chip.classList.add('uwb-free','uwb-drag');chip.style.left=r.left+'px';chip.style.top=r.top+'px'},
  to:function(x,y){var L=limits();chip.style.left=x+'px';chip.style.top=Math.max(L.y0,Math.min(L.y1,y))+'px'},

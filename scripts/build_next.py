@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""다음 추천작 카드(assets/shell/usn-next.js, 규격 S28)의 작품 목록 assets/shell/next-works.json 을 만든다
+"""다음 추천작 카드(assets/shell/usn-next.js, 규격 S30)의 작품 목록 assets/shell/next-works.json 을 만든다
 
   python3 scripts/build_next.py            다시 만든다
   python3 scripts/build_next.py --check    원본과 어긋났는지만 본다

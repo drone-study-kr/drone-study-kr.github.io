@@ -84,7 +84,7 @@ html.usn-map .top{ overflow:visible; }
 html.usn-map:not(.ux-fs) #stagePick{ top:var(--usn-ct,60px) !important; } html.usn-map.ux-fs #stagePick{ top:var(--usn-ct,60px) !important; }
 html.usn-map.mv2:not(.ux-fs) body #legend#legend.legend{ top:calc(var(--usn-ct,8px) + var(--usn-pk,0px)) !important; bottom:auto !important; right:auto !important; max-width:calc(100% - 24px) !important; }
 html.usn-map.mv2.mv-wide:not(.ux-fs) body #legend#legend.legend{ top:auto !important; bottom:14px !important; }
-/* 자막 안전 영역(S25): 지도 바닥에 붙이지 않는다. 전체화면은 usn-shell.js 의 safe0 */
+/* 자막 안전 영역(S27): 지도 바닥에 붙이지 않는다. 전체화면은 usn-shell.js 의 safe0 */
 html.usn-map.gv2:not(.ux-fs):not(#_) body #mapbox #gvCap.gv-cap{ bottom:clamp(16px,3.2vh,28px) !important; }
 /* 전체화면: 막대가 맨 아래, 그 위에 자막, 그 위에 서명과 칩 */
 html.usn-map.ux-fs.gv2 body :is(#dock,#legend,#speechBar){ translate:none !important; }
