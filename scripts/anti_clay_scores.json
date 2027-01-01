@@ -430,7 +430,7 @@
  "ww2-3d.html": {
   "verdict": "PASS",
   "score": 91,
-  "hash": "f579d488c5c59c80",
+  "hash": "053d9a4a859a8f8e",
   "date": "2027-01-01",
   "scenes": [
    92,
@@ -438,17 +438,15 @@
    95,
    94,
    94,
-   94,
    92,
-   87,
-   89
+   87
   ],
   "why": []
  },
  "ww2-map.html": {
   "verdict": "PASS",
   "score": 85,
-  "hash": "bb194989db228b48",
+  "hash": "060270f62d747dd3",
   "date": "2027-01-01",
   "scenes": [
    90,
