@@ -1,0 +1,11 @@
+/* 화면 글 5개국어 */
+export const TXT = {
+  ko: { title: '세 범선의 해전', note: '모식 재현 · 실제로 있었던 전투가 아닙니다', views: { all: '전체', front: '정면', side: '측면', wave: '파도 가까이' }, fire: '일제 포격', wave: '파도', wind: '바람 세기', dir: '바람 방향', ctl: '바다와 포격 조작', aria: '거친 바다에서 피쿼드호, 해적 갤리온, 3단 노선이 항해하며 포격하는 3D 장면. 끌면 돌아보고 두 손가락으로 확대합니다.', nogl: '이 브라우저에서는 3D 화면(WebGL2)을 열 수 없습니다.', fail: '장면을 불러오지 못했습니다. 새로 고침해 주세요.' },
+  en: { title: 'Three Ships in Battle', note: 'Illustrative scene, not a real battle', views: { all: 'All', front: 'Front', side: 'Side', wave: 'Close-up' }, fire: 'Fire all', wave: 'Waves', wind: 'Wind', dir: 'Direction', ctl: 'Sea and gunnery controls', aria: '3D scene of the Pequod, a pirate galleon and a trireme sailing and exchanging fire in rough seas. Drag to look around, pinch to zoom.', nogl: 'This browser cannot open the 3D view (WebGL2).', fail: 'The scene could not be loaded. Please refresh the page.' },
+  ja: { title: '三隻の帆船の海戦', note: '模式再現・実際にあった戦いではありません', views: { all: '全体', front: '正面', side: '側面', wave: '波の近く' }, fire: '一斉砲撃', wave: '波', wind: '風の強さ', dir: '風向き', ctl: '海と砲撃の操作', aria: '荒れた海でピークォド号、海賊ガレオン、三段櫂船が航行しながら砲撃する3Dの場面。ドラッグで見回し、二本指で拡大します。', nogl: 'このブラウザでは3D画面(WebGL2)を開けません。', fail: '場面を読み込めませんでした。再読み込みしてください。' },
+  'zh-TW': { title: '三艘帆船的海戰', note: '模擬示意，並非真實發生的戰役', views: { all: '全景', front: '正面', side: '側面', wave: '貼近海浪' }, fire: '齊射', wave: '海浪', wind: '風力', dir: '風向', ctl: '海面與砲擊操作', aria: '皮廓德號、海盜蓋倫船與三列槳座戰船在洶湧海面上航行並互相砲擊的3D場景。拖曳可環視，雙指可縮放。', nogl: '這個瀏覽器無法開啟3D畫面（WebGL2）。', fail: '無法載入場景，請重新整理。' },
+  'zh-CN': { title: '三艘帆船的海战', note: '模拟示意，并非真实发生的战役', views: { all: '全景', front: '正面', side: '侧面', wave: '贴近海浪' }, fire: '齐射', wave: '海浪', wind: '风力', dir: '风向', ctl: '海面与炮击操作', aria: '裴廓德号、海盗盖伦船与三列桨座战船在汹涌海面上航行并互相炮击的3D场景。拖动可环视，双指可缩放。', nogl: '此浏览器无法打开3D画面（WebGL2）。', fail: '无法加载场景，请刷新页面。' },
+};
+export function pickLang(want) {
+  let s = null; try { s = localStorage.getItem('usannote_lang'); } catch {} const l = (want || s || navigator.language || 'ko'); const e = Object.keys(TXT).find(k => k.toLowerCase() === l.toLowerCase()); if (e) return e; if (/^zh.*(tw|hk|mo|hant)/i.test(l)) return 'zh-TW'; if (/^zh/i.test(l)) return 'zh-CN'; return TXT[l.slice(0, 2)] ? l.slice(0, 2) : 'en';
+}
