@@ -19,7 +19,7 @@ var css=d.createElement('style'); css.id='usn-note-css'; css.textContent=
 '.usn-scene-note.at-top{top:calc(12px + env(safe-area-inset-top,0px))}'+
 /* 영상 지도: 큰 화면에서는 그동안의 글자 크기(1920 기준 26px)를 그대로, 휴대폰에서는 읽히는 11px */
 '.usn-scene-note.film{font-size:max(11px,min(1.354vw,2.407vh));font-weight:500}'+
-'html:has(#usnRoot > .usn-cap.is-open) .usn-scene-note{opacity:0}'+
+'html:has(#usnRoot > .usn-cap.is-open) .usn-scene-note{opacity:0}.usn-scene-note.wait{opacity:0}'+
 'html.usn-map body :is(#stagePick,#legend){transition:margin-top .25s ease}html.usn-noted body #stagePick#stagePick,html.usn-noted:not(.mv-sc) body #legend#legend{margin-top:var(--sn-push,0px) !important}'+
 '@media (prefers-reduced-motion:reduce){.usn-scene-note,html.usn-map body :is(#stagePick,#legend){transition:none}}';
 d.head.appendChild(css);
@@ -41,8 +41,12 @@ function make(host,k,sel){
   var o={ el:e, kind:k,
     /* 그림을 그릴 때마다 불러도 된다. 자리는 0.12초에 한 번만 잰다 */
     place:function(on){ on=on!==false; var t=performance.now(); if(on===seen&&t-at<120) return; at=t; seen=on; if(!on){ push(0); return; }
-      var y=head(host,sel,e); if(y!==last){ last=y; e.style.setProperty('--sn-top',y+'px'); e.classList.toggle('at-top',!y&&box(host).t<2); }
+      var y=head(host,sel,e), q=k==='map'?head(host,'#speechBar.on',e):0;
+      /* 명언 배너가 글 자리에 떠 있으면 그 아래로, 그러면 화면 세로 25% 를 넘는 낮은 화면에서는 배너가 사라질 때까지 물러난다 */
+      var low=box(host).t+q+GAP+e.offsetHeight>(root.classList.contains('ux-land')?innerWidth:innerHeight)*.25; e.classList.toggle('wait',q>y&&low); if(q>y&&!low) y=q;
+      if(y!==last){ last=y; e.style.setProperty('--sn-top',y+'px'); e.classList.toggle('at-top',!y&&box(host).t<2); }
       if(k==='map') push(under(host,e)); },
+    leave:function(){ push(0); live=live.filter(function(x){ return x!==o; }); },   /* 장면 전환: 글은 걷히는 컷신과 함께 옅어진다 */
     remove:function(){ push(0); e.remove(); live=live.filter(function(x){ return x!==o; }); } };
   live.push(o); o.place(false); return o;
 }
