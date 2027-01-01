@@ -1,5 +1,5 @@
-/* USANNOTE · monuments v1.5.2 (2027-01-01)
-   지도 11편과 실크로드 3D 에 세우는 유적·유물. 쓰는 법: <script src="assets/monuments/monuments.js?v=1.5.2" defer></script> 한 줄.
+/* USANNOTE · monuments v1.5.3 (2027-01-01)
+   지도 11편과 실크로드 3D 에 세우는 유적·유물. 쓰는 법: <script src="assets/monuments/monuments.js?v=1.5.3" defer></script> 한 줄.
    · 그 자리가 화면에 들어오면 1.4초 만에 다 짓는다(BUILD): 25% 기초 · 65% 골조와 비계 · 95% 지붕·돔 · 100% 완공 광택. 같은 곳의 핀이 있으면 그 핀이 공개된 뒤에 짓는다
    · 재생 막대를 그 전으로 되감으면 같은 빠르기로 역순 분해된다. 일시정지 중에도 짓던 것은 마저 짓는다
    · 유적은 언제나 실제 위치에 선다. 빈자리를 찾아 다른 곳(바다·이웃 나라)에 짓지 않는다. 화면 밖에 있으면 그 자리가 보일 때까지 그리지 않는다
@@ -12,7 +12,7 @@
 (function () {
 'use strict';
 if (window.USAN_MON || /[?&](clean=1|preview=60)(&|$)/.test(location.search)) return;
-var D = document, R = D.documentElement, ME = D.currentScript, BASE = new URL('.', ME.src).href, V = '1.5.2';
+var D = document, R = D.documentElement, ME = D.currentScript, BASE = new URL('.', ME.src).href, V = '1.5.3';
 var page = (ME.getAttribute('data-page') || location.pathname.split('/').pop() || '').replace(/\.html$/, ''), SILK = page === 'silkroad-trade-3d';
 var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], GAP = 8, BUILD = 1.4, reduce = false;
 try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -52,7 +52,7 @@ var CSS = '.mon-l{position:absolute;inset:0;overflow:hidden;pointer-events:none;
 /* ── 피해야 할 것들 ── */
 var vis = Element.prototype.checkVisibility ? function (e, o) { return e.checkVisibility(o ? { opacityProperty: true, visibilityProperty: true } : { visibilityProperty: true }); } : function (e, o) { var s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && (!o || +s.opacity > .02); };
 var A = { left: 0, top: 0, width: 1, height: 1 }, hud = [], hudEl = [], hudAt = 0, layer = null, under = null;
-var PANELS = 'header,#legend,#stagePick,.ux-sp-card,.utg-bar,.utg-next,.usan-bar,[role=dialog],[role=alertdialog],.pan,.usn-cap,.usn-chips,.usn-quad,.usn-wm,#flow,#eraFlow,.era-panel,.flow-panel', KEEP = '#mvAuto,#mapCtrl,.usn-cap,.usn-chips,.usn-quad,.usn-wm';
+var PANELS = 'header,#legend,#stagePick,.ux-sp-card,.utg-bar,.utg-next,.usan-bar,[role=dialog],[role=alertdialog],.pan,.usn-cap,.usn-chips,.usn-quad,.usn-wm,.usn-src,#flow,#eraFlow,.era-panel,.flow-panel', KEEP = '#mvAuto,#mapCtrl,.usn-cap,.usn-chips,.usn-quad,.usn-wm';
 function rel(r) { return [r.left - A.left, r.top - A.top, r.right - A.left, r.bottom - A.top]; }
 function inside(r) { return r[2] > 0 && r[3] > 0 && r[0] < A.width && r[1] < A.height && r[2] - r[0] > 1 && r[3] - r[1] > 1; }
 function big(r) { return (Math.min(r[2], A.width) - Math.max(r[0], 0)) * (Math.min(r[3], A.height) - Math.max(r[1], 0)) > A.width * A.height * .55; }

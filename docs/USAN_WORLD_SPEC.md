@@ -1,0 +1,123 @@
+# USAN_WORLD 통합 3D 아키텍처 설계서 · 1장
+
+**설계 초안 v0.1** · 2027-01-01 · 기준 커밋 `9cf91e4`. 아래 `USAN_WORLD` API와 `assets/world/`는 아직 없다.
+목표는 편마다 따로 있는 3D 엔진을 **코어 1개 + 갈아 끼우는 팩**으로 모으는 것이다. 새 코어가 같은 그림을 낼 때까지 공개된 화면은 그대로 두고, 한 편씩 바꾼다.
+
+| 지금 부딪치는 곳 | 통합 뒤 |
+|---|---|
+| `assets/ocean/`과 `assets/ocean-engine/`이 둘 다 `window.USN_OCEAN`인데 여는 함수가 다르다(`open` / `create`) | `ocean` 팩 1개 |
+| three.js 사본 22개 파일: r170 11, r180 4, r188 7 | 코어가 1개만 읽음 |
+| 시계 3개: 지도 `USAN_CLOCK`·`USAN_DGATE`(%), 영상 `__U3D`(초) | `world.clock` 1개 |
+| 지도 3D 연결부 `USAN_DFX`를 세 파일이 따로 정의, 화질 저장 이름도 2개 | 코어의 장면 배치 1개, 설정 1개 |
+| `ocean-map.js`처럼 장면 번호와 일정이 엔진 코드에 적혀 있음 | 일정은 작품 데이터에만, 엔진에는 편 이름·장면 번호 0건 |
+
+## 1. 단일 코어
+
+```mermaid
+flowchart TB
+  W["작품 데이터: 지도 · 영상 · One Earth"] --> K
+  subgraph CORE["USAN_WORLD Core"]
+    direction LR
+    K["단일 시계<br/>자막 · 음성"] --> D["장면 배치"] --> R["렌더러<br/>지구본/지형 · 조명/하늘"]
+    C["카메라<br/>일반 · FPV"] --> R
+    S["⚙ 설정 · 테마<br/>Usan QA 훅"] --> R
+  end
+  CORE <--> P1["ocean"]
+  CORE <--> P2["alpine"]
+  CORE <--> P3["ruins"]
+  CORE <--> P4["battle"]
+```
+
+| 모듈 | 규칙 | 출발점 |
+|---|---|---|
+| 렌더러 | 캔버스·깊이·후처리 1벌, DPR ≤ 1.5. 느리면 낮추고, 실패하면 원래 지도 | `war-cine.js`의 `Stage` |
+| 지구본/지형 | 경위도 ↔ 화면, 높이, 해안 거리. 배는 바다, 병사는 땅 판정 | `globe.js`, `usannote-gfx-v2.js`, `film-sea.js` |
+| 조명·하늘 | 해·달·구름·안개를 한 값으로 정해 모든 팩에 전달 | `assets/ocean/`의 하늘 4종 |
+| 카메라 | `일반`: 자동 거리 × 배율 0.45~2.5. `FPV`: 코어가 `{t, 위치, 시선, 기울기, 화각}` 경로를 재생하고, 플립은 진행 축 360° 회전. 기본은 늘 `일반`이며, 동작 줄이기에서는 플립·기울임 없음 | `assets/ocean-engine/`의 FPV |
+| 시계 | 해설이 나오면 **음성 시각이 기준**, 아니면 코어 타이머. 초·%·연도를 여기서만 계산. 느리면 그림만 건너뜀 | `discovery-3d.html` |
+| 자막·음성 | `[시작, 끝, ko, en, ja, zh-TW, zh-CN]`. 음성은 ElevenLabs 등의 완성 MP3만 재생하고, 없는 언어는 "준비 중" + 자막(지금 본편 해설은 한국어와 일부 영어) | `audio.cues` |
+| ⚙·테마 | 공용 셸을 그대로 사용, 색은 `theme-map.json`에서만 | `usn-shell.js` |
+| QA 훅 | `world.qa`가 지금 이름(`__READY`, `__seek`, `__SEALOG`, `__LANDLOG`, `USAN_MON`)으로도 값을 냄 | `scripts/usan_qa.py` |
+
+## 2. 팩 4종 인터페이스
+
+입출력 틀은 모두 같고, `kind`와 `params`만 다르다. 팩은 서로를 부르지 않는다. 함재기가 뜨는 항모 높이처럼 섞이는 값은 코어가 전달한다.
+
+```js
+USAN_WORLD.register({ id: 'ocean', version: '1.0', load(ctx) {},
+  create(ctx, spec) { return { root, update(frame) {}, query: {}, state() {}, dispose() {} }; } });
+```
+
+| 입력 | 출력 |
+|---|---|
+| `ctx`: `THREE`, 공용 재질·입자, 지형 조회 | `root`: 3D 묶음 |
+| `spec`: `{ kind, ll: [경도, 위도], seed, dur, params }` | `query`: 높이, 물체와의 거리(FPV용) |
+| `frame`: `{ t, u 0~1, year, env, cam, quality, calm }` | `state()`: 배·병사·건물의 경위도와 수(QA용), 효과음 시각 |
+
+| 팩 | `kind` | 주요 `params` | 고유 출력 | 지킬 것 |
+|---|---|---|---|---|
+| **ocean** | `calm` `storm` `sunset` `night` `harbor` | 파고, 바람, 비, 번개, 윤슬, 배 종류·수·항로 | `waterAt` | 배는 바다에만(M01), 번개 1초 3회 이하 |
+| **alpine** | `peak` `glacier` `crevasse` `blizzard` `whiteout` | 높이맵, 설선, 눈 깊이, 풍속, 시정, 틈 폭 | `slopeAt`, 등반로 `pathAt` | 실제 산은 실측 높이, 화이트아웃에서도 자막·⚙ 보임 |
+| **ruins** | `wall` `pyramid` `temple` `hall`(전통 건축) `fire` | 양식, 시대, 크기, 완성도, 파손도, 불 세기 | 건설 단계, 불빛 위치 | 실제 위치에만(M03), 2초 안에 완공(M04) |
+| **battle** | `infantry` `cavalry` `chariot` `tank` `airwing` `explosion` `barrage` | 진영 색, 수, 대형, 진로, 충돌 시각, 손실 | 부대 위치, 폭발 시각 | 병사는 땅에만(M02), "모식 재현" 5개국어 표시 |
+
+## 3. 기존 자산 통합 지도
+
+| 지금 있는 것 | 갈 곳 |
+|---|---|
+| `assets/ocean/` v1.1 (지도) | **ocean**의 기준 엔진. 물보라·항적이 흐른 시간을 쌓아 계산되므로 되감아도 같은 그림이 되게 고침 |
+| `assets/ocean-engine/` v1.0, `ocean-film.js` (영상) | 희망봉·칼리컷 장면값은 **ocean**, FPV는 코어 |
+| `specials/storm-sea/`, `war-cine.js`의 `sea`, `fx-naval.js` | 배 모형은 **ocean**, 전함 포격·함재기는 **battle** |
+| `war-siege.js`, `assets/siege-1453/`, `war-units.js`, `fx-field-battle.js`, `fx-modern-war.js`, `assets/korea-fx/` | **battle** (성벽·건물은 **ruins**) |
+| `epic-*.js`, `geo-forge.js`, `fx-civilization.js`, `assets/monuments/`, `landmarks-3d.js` | **ruins** (군중·재질 도구는 코어) |
+| `assets/alexander-fx/` (`alexander-map`) | `field` → **battle**, `palace` → **ruins**, `isle` → 세 팩 조합. PBR 재질은 두 팩 공용 |
+| `fx-nature-cosmos.js`의 `glacier`, `usannote-gfx-v2.js`의 기복 | **alpine**. 지도용 빙하뿐이라 설산·크레바스·눈보라는 새로 제작 |
+| 영상 9편·명작관·스페셜의 페이지 안 엔진 | 3단계에서 코어로. 유물 보기 창 `relic-viewer.js`는 three만 공용 |
+
+| 단계 | 하는 일 | 끝났다고 보는 기준 |
+|---|---|---|
+| **1. 코어 + 바다** | 코어 뼈대, 바다 엔진 통합. `exploration-map` → `discovery-3d` | 이름 충돌 0, 두 작품의 바다·자막·음성 시각이 지금과 같음 |
+| **2. 전투 + 유적** | `war-cine`·`epic` 계열과 `USAN_DFX` 통합. 십자군·2차 대전·성경·4대 문명 → 로마·한국사 → 알렉산드로스 | M01~M04 위반 0, W03 점수가 지금 이상 |
+| **3. 설산 + 전체** | `alpine`과 `MARU`, 나머지 작품 이전, `One Earth` | three.js 1개, 시계 1개, 옛 엔진 참조 0 |
+
+- 문제가 생기면 그 편만 옛 엔진으로 되돌린다. `core-v3.js`에 묶인 사본도 같은 작업에서 뺀다.
+- S13 검사는 `window.USN_OCEANFILM(gl,`이라는 글자를 직접 찾으므로, `discovery-3d`를 옮길 때 `usan_qa.py`도 고친다.
+- `MARU`에서는 높이맵과 모형(glTF)만 받는다. 등반 규칙은 작품 쪽에 두고 팩에 넣지 않는다.
+
+## 4. 확장 규칙과 One Earth 연결
+
+1. **폴더 하나, 등록 한 번:** `assets/world/packs/<id>/`와 `register()`로 끝낸다. 코어와 다른 팩은 고치지 않는다.
+2. **같은 입력이면 같은 그림:** `spec`과 `frame`만으로 그린다. 자기 시계·캔버스·three 사본을 만들지 않는다.
+3. **검사를 통과해야 합류:** 표준·울트라·동작 줄이기, 실제 위치 기록, W03 70점 이상, Usan QA 심각 0.
+
+출발 자산: `desert` ← `museum/silkroad/`, `volcano` ← `fx-nature-cosmos.js`, `deepsea` ← `20000-leagues-3d.html`, `space` ← `cosmic-zoom.html`.
+
+**`event_schema_v1` 연결:** 사건 칸은 바꾸지 않고, 3D 연출은 사건 `id`로 잇는 별도 표 `fx_bindings`(이 문서의 제안)에 적는다. 연결이 없는 사건은 핀과 글만 나온다.
+
+```mermaid
+flowchart LR
+  E["episode.json · 영상 timeline"] --> A["변환기"] --> V["event_schema_v1"]
+  V --> G["연도 · 핀 · 글"]
+  V -- "id" --> B["fx_bindings"] --> P["팩 호출"]
+```
+
+| 칸 | 뜻 → 코어에서 쓰는 곳 |
+|---|---|
+| `id`, `l`, `category` | 사건 번호, 작품, 대분류 → 연결 열쇠, 켜고 끄기 |
+| `hist_year` | 정수 연도(기원전은 음수, 0년 없음) → 시계. 아직 오지 않은 해는 그리지 않음 |
+| `x`, `y`, `np` | 경도, 위도, 핀 없음 표시 → `spec.ll`, 카메라 |
+| `m`, `t` | 지명, [제목, 설명] 5개국어 → 이름표, 자막. `zh-TW`/`zh-tw` 표기는 변환기가 통일 |
+| `origin`, `src`, `edit` | 출처와 글 처리 기록 → 검수용 |
+
+```json
+{ "event": "<사건 id>", "pack": "ocean", "kind": "storm", "seed": 3, "dur": 13, "params": { "ships": 3 } }
+```
+
+## 5. 1단계 전에 정할 것
+
+| 결정 | 추천과 대가 |
+|---|---|
+| 기준 렌더러 | **WebGL2 + three r188.** 전투·유적 엔진이 WebGL용이라 옮길 양이 가장 적다. WebGPU 울트라는 모든 팩이 준비된 뒤 켠다 |
+| 보류 중인 새 지도 | **2단계 전에 최신 `main`과 합치기.** 이슬람·몽골 브랜치가 `war-cine` 파일을 옛 판으로 갖고 있어 늦을수록 충돌이 커진다 |
+
+확인하지 못한 것: 팩을 겹쳤을 때 실제 휴대폰의 속도·발열, r170·r180 작품을 r188로 옮길 때의 색 차이. 1단계 시제품에서 잰다.
