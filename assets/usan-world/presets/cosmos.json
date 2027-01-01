@@ -1,0 +1,52 @@
+{
+  "$about": "USAN_WORLD 공용 프리셋. 읽는 곳은 assets/usan-world/camera.js 의 preset(). 작품 이름과 장면 번호는 적지 않는다. cameras 의 limits 는 camera.js 의 한도를 좁힐 수만 있다. 색은 assets/theme-map.json 에서만 정한다.",
+  "id": "cosmos",
+  "version": "1.0",
+  "name": {
+    "ko": "우주",
+    "en": "Cosmos",
+    "ja": "宇宙",
+    "zh-TW": "宇宙",
+    "zh-CN": "宇宙"
+  },
+  "packs": {
+    "use": [],
+    "planned": ["space"]
+  },
+  "camera": "documentary",
+  "cameras": {
+    "documentary": {
+      "limits": {}
+    },
+    "fpv": {
+      "limits": {
+        "turn": 8,
+        "roll": 0,
+        "lens": [1, 1.25]
+      },
+      "use": "기준이 되는 땅이 없어 어지럽기 쉽다. 기울이지 않고 느리게 돈다"
+    },
+    "explore": {
+      "limits": {}
+    },
+    "night-library": {
+      "limits": {
+        "light": [0.25, 0.35]
+      }
+    },
+    "webxr": {
+      "limits": {
+        "step": [0.5, 1]
+      },
+      "use": "발밑에 늘 보이는 바닥을 둔다"
+    }
+  },
+  "light": {
+    "sky": "night",
+    "fog": 0
+  },
+  "pace": {
+    "shot": [10, 24]
+  },
+  "rules": ["T01"]
+}
