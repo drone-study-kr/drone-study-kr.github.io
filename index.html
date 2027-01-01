@@ -34,7 +34,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="/manifest.json">
-<script async src="assets/usannote-logo-live.js?v=2.7.2"></script>
+<script async src="assets/usannote-logo-live.js?v=2.8"></script>
 <link rel="preload" href="assets/theme-map.json?v=7" as="fetch" crossorigin>
 <script async src="assets/usannote-loader.js?v=3.0.3" data-home></script>
 <script>
@@ -2944,7 +2944,7 @@ html body header.top .hdr-capsule .hdr-cap-bot .gear-btn{ border-radius:0 0 10px
   html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:9.5px!important; }
 }
 
-/* ── ① 푸터 1줄 [추가][공유] | [YT][IG][@][X] ── */
+/* ── ① 푸터 1줄 [공유] | [YT][IG][@][X], 그 아래 조용한 한 줄 링크(홈 화면에 추가) ── */
 html body footer#astraFooter .ft-band{ display:block!important; margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,.10); }
 html body footer#astraFooter .ft-row{ display:flex; align-items:center; gap:8px; width:100%; min-width:0; }
 html body footer#astraFooter .ft-acts{ display:flex; align-items:center; gap:5px; flex:1 1 auto; min-width:0; flex-wrap:nowrap; margin:0; padding:0; }
@@ -2958,6 +2958,9 @@ html body footer#astraFooter .ft-sns a.ft-sns-a svg{ width:17px!important; heigh
 html body footer#astraFooter .ft-sns a.ft-sns-a.sns-th svg,
 html body footer#astraFooter .ft-sns a.ft-sns-a.sns-x svg{ width:15px!important; height:15px!important; }
 html body footer#astraFooter .ft-report-anchor{ display:none!important; }
+html body footer#astraFooter .ft-add{ margin:10px 0 0; padding:0; line-height:1.4; }
+html body footer#astraFooter .ft-add .ft-link{ font-size:11px; font-weight:500; color:rgba(226,234,246,.66); }
+html body footer#astraFooter .ft-add .ft-link:disabled{ opacity:.6; cursor:default; text-decoration:none; }
 /* 2026-12-29 후속: ↑ 버튼 과도한 숨김 제거 — scrollY > 220 이면 항상 노출 (usn-top-scrolling·usn-top-near·usn-footer-near 숨김 규칙 삭제) */
 @media (min-width:640px){
   html body footer#astraFooter .ft-row{ gap:10px; }
@@ -4231,7 +4234,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=14">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=15">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.3">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [단어장 | ⚙ 설정 / 멍 때리기 배경화면 | 언어]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
@@ -5437,15 +5440,8 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
   </section>
 
 </main>
-<!-- 📲 홈 화면 추가 안내: 휴대폰에서만, 본문 끝에 한 줄. 화면을 덮지 않고 두 단추의 크기가 같으며, 닫으면 이 브라우저에서는 다시 나오지 않는다 -->
+<!-- 설치한 앱·노치 화면의 여백. 홈 화면에 추가는 푸터 맨 아래 한 줄 링크와 ⚙ 설정에만 있고, 저절로 뜨는 안내는 두지 않는다 -->
 <style id="usan-install-css">
-.ih{max-width:980px;margin:28px auto 0;padding:0 max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}
-.ih[hidden]{display:none}
-.ih-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
-.ih-in p{flex:1 1 210px;margin:0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
-.ih-act{display:flex;flex:1 1 200px;gap:8px}
-.ih-act button{flex:1 1 0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:700;cursor:pointer}
-.ih-act button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* 상태 표시줄 아래까지 그리는 기기: 헤더 색은 끝까지 채우고 내용만 내린다 */
 html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
 /* 옆으로 돌린 화면의 노치 */
@@ -5454,7 +5450,6 @@ html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
   .wrap,html footer#astraFooter .ft-in{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
 }
 </style>
-<aside class="ih" id="installHint" aria-label="홈 화면에 추가" hidden><div class="ih-in"><p id="ihTxt"></p><div class="ih-act"><button type="button" id="ihGo"></button><button type="button" id="ihNo"></button></div></div></aside>
 
 <script id="usan-cat-featured-js">
 /* 2026-12-31: 카테고리 탭 전용 에디터 추천 슬림 카드
@@ -5567,7 +5562,6 @@ html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
     <div class="ft-band">
       <div class="ft-row">
         <div class="ft-acts" role="group" aria-label="이 페이지 도구">
-          <button type="button" class="ft-act" id="pwaBtn" aria-label="홈 화면에 추가"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.6" y="2.4" width="10.8" height="19.2" rx="2.6"/><path d="M7.6 18.5h2.8"/><path d="M17.9 13.6v5.6M15.1 16.4h5.6"/></svg><span id="pwaBtnTxt" hidden style="display:none">홈 화면에 추가</span><span class="ft-act-lbl" id="ftAddLbl">추가</span></button>
           <button type="button" class="ft-act" id="shareBtn" aria-label="이 페이지 공유"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.6 13.15 15.4 17.35M15.4 6.65 8.6 10.85"/></svg><span class="ft-act-lbl" id="ftShareLbl">공유</span></button>
         </div>
         <span class="ft-div" aria-hidden="true"></span>
@@ -5578,6 +5572,7 @@ html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
           <a class="ft-sns-a sns-x" id="snsX" href="https://x.com/usannote" target="_blank" rel="noopener noreferrer" aria-label="우산노트 X 공식 계정 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
         </div>
       </div>
+      <p class="ft-add"><button type="button" class="ft-link" id="pwaBtn" aria-label="홈 화면에 추가"><span id="pwaBtnTxt">홈 화면에 추가</span></button></p>
       <button type="button" id="reportBtn" class="ft-report-anchor" hidden aria-hidden="true" tabindex="-1"><span id="reportBtnTxt"></span></button>
     </div>
     <p class="ft-copy">© 2026 Usan Note · usannote.com · <span data-astra="ftTm">상표출원 제40-2026-0288067호</span></p>
@@ -9268,30 +9263,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     }
   } catch(e){}
   pwaLabelSet();
-  /* ── 📲 본문 끝의 설치 안내 한 줄: 휴대폰이고, 아직 설치하지 않았고, 닫은 적이 없을 때만 ── */
-  (function(){
-    var box = document.getElementById('installHint'), K = 'usan_install_hint';
-    if (!box) return;
-    var T = {
-      ko: ['우산노트를 홈 화면에 추가하면 앱처럼 바로 열 수 있습니다.', '추가하는 법', '닫기'],
-      en: ['Add Usan Note to your home screen to open it like an app.', 'How to add', 'Close'],
-      ja: ['Usan Note をホーム画面に追加すると、アプリのようにすぐ開けます。', '追加方法', '閉じる'],
-      'zh-TW': ['將 Usan Note 加入主畫面，就能像 App 一樣直接開啟。', '加入方式', '關閉'],
-      'zh-CN': ['将 Usan Note 添加到主屏幕，就能像应用一样直接打开。', '添加方法', '关闭']
-    };
-    function off(){ try { return localStorage.getItem(K) === 'off'; } catch(e){ return false; } }
-    function draw(){
-      var t = T[curLang()] || T.ko;
-      box.hidden = pwaDevice !== 'mobile' || pwaInstalled || off() || box.getAttribute('data-off') === '1';
-      document.getElementById('ihTxt').textContent = t[0]; document.getElementById('ihGo').textContent = t[1]; document.getElementById('ihNo').textContent = t[2];
-      box.setAttribute('aria-label', t[1]);
-    }
-    document.getElementById('ihGo').addEventListener('click', pwaTrigger);
-    document.getElementById('ihNo').addEventListener('click', function(){ try { localStorage.setItem(K, 'off'); } catch(e){} box.setAttribute('data-off', '1'); draw(); });
-    window.addEventListener('appinstalled', function(){ setTimeout(draw, 0); });
-    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
-    draw();
-  })();
   /* ── ⌨ Esc: 열린 창이 없으면 펼친 ⚙ 를 접는다(다른 쪽은 assets/shell/usn-head.js 가 맡는다) ── */
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape' || e.defaultPrevented || document.querySelector('.uwb-pop:not([hidden]),dialog[open],.usn-menu,.usn-set,#langPop:not([hidden]),#themePop:not([hidden])')) return;
@@ -10229,17 +10200,16 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       cns[i].textContent = f(n);
     }
   }
-  /* ── ① 푸터 1줄 라벨 (추가 / 공유) 5개국어 ── */
+  /* ── ① 푸터 1줄 라벨 (공유) 5개국어 ── */
   var FT = {
-    ko:{ add:'추가', share:'공유', acts:'이 페이지 도구' },
-    en:{ add:'Add', share:'Share', acts:'Page tools' },
-    ja:{ add:'追加', share:'共有', acts:'ページツール' },
-    'zh-TW':{ add:'加入', share:'分享', acts:'本頁工具' },
-    'zh-CN':{ add:'添加', share:'分享', acts:'页面工具' }
+    ko:{ share:'공유', acts:'이 페이지 도구' },
+    en:{ share:'Share', acts:'Page tools' },
+    ja:{ share:'共有', acts:'ページツール' },
+    'zh-TW':{ share:'分享', acts:'本頁工具' },
+    'zh-CN':{ share:'分享', acts:'页面工具' }
   };
   function syncFooterLabels(lang){
     var f = FT[lang] || FT.ko;
-    var a = D.getElementById('ftAddLbl'); if (a) a.textContent = f.add;
     var b = D.getElementById('ftShareLbl'); if (b) b.textContent = f.share;
     var g = D.querySelector('footer#astraFooter .ft-acts'); if (g) g.setAttribute('aria-label', f.acts);
   }
@@ -10996,7 +10966,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=13" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=3.1.1" defer></script>
+<script src="assets/shell/usn-shell.js?v=3.2" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.3.1" defer></script>
 </body>

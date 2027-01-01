@@ -1,7 +1,7 @@
 /* 우산노트 · usn-note.js v1.0 — 장면 안내 글("장면을 이해하기 위한 모식 재현")의 문구·모양·자리를 정하는 단 하나의 파일(규격 S20)
    · 자리: 3D 화면 왼쪽 위. 왼쪽 14px, 위 12px. 머리글(전체화면에서는 제목 칩과 장면 이름표)이 떠 있으면 그 바로 아래 12px. 5개국어 · 세로 · 가로 · 전체화면이 모두 같다
    · 폭: calc(100% - 72px). 오른쪽 위 ⚙ 자리를 늘 비운다. 세로 화면에서 ⚙ 를 눌러 캡슐이 글 위로 펼쳐지는 동안에는 물러난다
-   · 왼쪽 위에 이미 있는 지점 단추(#stagePick)와 범례(#legend)는 글이 보이는 동안 글 아래로 비킨다(겹침 0px)
+   · 왼쪽 위에 이미 있는 지점 단추(#stagePick)와 범례(#legend)는 글이 보이는 동안 글 아래로 비킨다(겹침 0px). 학습 모드의 범례 띠는 움직이지 않으므로(규격 S15) 글이 그 아래에 선다
    · 쓰는 곳: 지도 컷신(assets/cine/epic-map.js · war-cine-map.js, assets/ocean/ocean-map.js)과 영상 지도(ww2-3d · crusades-3d). 새 편도 문구를 따로 적지 말고 이것을 부른다
        var n=USN_NOTE(컷신을 담은 요소); n.place(보이는지); n.remove();      영상 지도: USN_NOTE.film(투명도) */
 (function(w,d){
@@ -20,7 +20,7 @@ var css=d.createElement('style'); css.id='usn-note-css'; css.textContent=
 /* 영상 지도: 큰 화면에서는 그동안의 글자 크기(1920 기준 26px)를 그대로, 휴대폰에서는 읽히는 11px */
 '.usn-scene-note.film{font-size:max(11px,min(1.354vw,2.407vh));font-weight:500}'+
 'html:has(#usnRoot > .usn-cap.is-open) .usn-scene-note{opacity:0}'+
-'html.usn-map body :is(#stagePick,#legend){transition:margin-top .25s ease}html.usn-noted body :is(#stagePick#stagePick,#legend#legend){margin-top:var(--sn-push,0px) !important}'+
+'html.usn-map body :is(#stagePick,#legend){transition:margin-top .25s ease}html.usn-noted body #stagePick#stagePick,html.usn-noted:not(.mv-sc) body #legend#legend{margin-top:var(--sn-push,0px) !important}'+
 '@media (prefers-reduced-motion:reduce){.usn-scene-note,html.usn-map body :is(#stagePick,#legend){transition:none}}';
 d.head.appendChild(css);
 function text(k){ return TEXT[k][root.getAttribute('lang')]||TEXT[k].ko; }
@@ -34,19 +34,19 @@ function head(host,sel,me){ var m=box(host), w=me.offsetWidth, y=0;
   return y; }
 /* 글 자리에 이미 있는 지점 단추와 범례를 얼마나 내릴지 */
 function under(host,me){ var m=box(host), n=me.offsetTop+me.offsetHeight+8, R=14+me.offsetWidth+8, k=0;
-  [].forEach.call(d.querySelectorAll('#stagePick,#legend'),function(e){ if(!shown(e)) return; var r=box(e), t=r.t-m.t-(parseFloat(getComputedStyle(e).marginTop)||0); if(r.l-m.l<R&&t<n) k=Math.max(k,n-t); });
+  [].forEach.call(d.querySelectorAll('#stagePick,html:not(.mv-sc) #legend'),function(e){ if(!shown(e)) return; var r=box(e), t=r.t-m.t-(parseFloat(getComputedStyle(e).marginTop)||0); if(r.l-m.l<R&&t<n) k=Math.max(k,n-t); });
   return Math.round(k); }
 function make(host,k,sel){
   var e=d.createElement('span'), last=-1, seen=null, at=0; e.className='usn-scene-note'+(k==='film'?' film':''); e.setAttribute('aria-hidden','true'); e.textContent=text(k); host.appendChild(e);
   var o={ el:e, kind:k,
     /* 그림을 그릴 때마다 불러도 된다. 자리는 0.12초에 한 번만 잰다 */
     place:function(on){ on=on!==false; var t=performance.now(); if(on===seen&&t-at<120) return; at=t; seen=on; if(!on){ push(0); return; }
-      var y=head(host,sel,e); if(y!==last){ last=y; e.style.setProperty('--sn-top',y+'px'); e.classList.toggle('at-top',!y); }
+      var y=head(host,sel,e); if(y!==last){ last=y; e.style.setProperty('--sn-top',y+'px'); e.classList.toggle('at-top',!y&&box(host).t<2); }
       if(k==='map') push(under(host,e)); },
     remove:function(){ push(0); e.remove(); live=live.filter(function(x){ return x!==o; }); } };
   live.push(o); o.place(false); return o;
 }
-w.USN_NOTE=function(host){ return make(host,'map','html:not(.ux-fs):not(.usn-tf) .top,html.ux-fs :is(#goldChip,#sgStage)'); };
+w.USN_NOTE=function(host){ return make(host,'map','html:not(.ux-fs):not(.usn-tf) .top,html.mv-sc:not(.ux-fs) #legend,html.ux-fs :is(#goldChip,#sgStage)'); };
 /* 영상 지도: 재생 화면(#u3d-ui) 위에 글로 띄운다. 재생 화면이 없으면 false 를 돌려주고, 엔진이 그림 안에 직접 적는다 */
 var F=null; w.USN_NOTE.film=function(a){ if(!F){ var ui=d.getElementById('u3d-ui'); if(!ui) return false; F=make(ui,'film','.u3d-back'); } var on=a>.004; F.el.style.opacity=on?a.toFixed(3):0; if(on) F.place(true); return true; };
 w.USN_NOTE.text=text;
