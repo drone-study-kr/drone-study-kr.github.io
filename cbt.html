@@ -2,7 +2,7 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
-<script src="assets/shell/usn-head.js?v=1.8"></script>
+<script src="assets/shell/usn-back.js?v=1.0"></script><script src="assets/shell/usn-head.js?v=1.8"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1086,7 +1086,7 @@ function openModal(opt){
   var m = document.getElementById('modal');
   m.innerHTML = '<div class="modal-card" role="dialog" aria-modal="true" aria-label="' + esc(opt.title) + '">' +
     '<h3>' + esc(opt.title) + '</h3><p>' + esc(opt.msg || '') + '</p>' +
-    '<div class="modal-actions"><button class="btn" data-mact="cancel">' + esc(opt.cancelText || '취소') + '</button>' +
+    '<div class="modal-actions"><button class="btn" data-mact="cancel" data-usn-close>' + esc(opt.cancelText || '취소') + '</button>' +
     '<button class="btn ' + (opt.danger ? 'danger' : 'primary') + '" data-mact="ok">' + esc(opt.okText || '확인') + '</button></div></div>';
   modalOnOk = opt.onOk || null;
   m.hidden = false;
@@ -1410,7 +1410,7 @@ function renderSettingsSheet(){
   var c = cfg();
   var m = document.getElementById('cfgModal');
   m.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-label="시험 설정">' +
-    '<div class="sheet-head"><h3>시험 설정</h3><button class="iconbtn" data-act="closeSettings" aria-label="닫기">✕</button></div>' +
+    '<div class="sheet-head"><h3>시험 설정</h3><button class="iconbtn" data-act="closeSettings" data-usn-close aria-label="닫기">✕</button></div>' +
     '<p class="cfg-info">공유받은 사람마다 이 기기의 브라우저에 따로 저장돼요. 바꾸면 D-day와 권장 일정이 바로 다시 계산됩니다.</p>' +
     '<div class="cfg-field"><label for="cfgDate">시험일</label>' +
       '<input class="cfg-date" type="date" id="cfgDate" value="' + esc(c.dateStr) + '"></div>' +

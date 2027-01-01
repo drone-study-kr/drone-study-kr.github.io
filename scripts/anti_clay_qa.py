@@ -50,6 +50,7 @@ SCENES = {
     'museum/naval-battles-12-3d.html': ['', '&t=30', '&battle=trafalgar&t=20', '&battle=midway&t=20'],
     'museum/world-architecture-3d.html': ['', '&t=8', '&t=20', '&t=32', '&t=44'],
     'specials/stardust-3d.html': [''],
+    'specials/mountaineering-3d.html': ['', '&t=14', '&t=42', '&t=70', '&t=79', '&t=92', '&t=116', '&fpv=1&t=13', '&fpv=1&t=36'],
     'korea-3d-hub.html': ['', '&era=4', '&era=9', '&era=15'],
 }
 FRACTIONS = (.1, .24, .4, .56, .72, .88)

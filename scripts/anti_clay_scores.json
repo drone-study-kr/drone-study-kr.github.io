@@ -50,7 +50,7 @@
  "exploration-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "fdc50a3fc6f5b3d3",
+  "hash": "b3c009183401338f",
   "date": "2027-01-01",
   "scenes": [
    96,
@@ -82,13 +82,13 @@
  "korea-3d-hub.html": {
   "verdict": "PASS",
   "score": 91,
-  "hash": "f4af1a7ad973f15d",
+  "hash": "cc5adfb6cd206cd0",
   "date": "2027-01-01",
   "scenes": [
    90,
    90,
    92,
-   90
+   91
   ],
   "why": []
  },
@@ -110,16 +110,16 @@
  },
  "mongol-empire-map.html": {
   "verdict": "PASS",
-  "score": 90,
-  "hash": "3a3fa88909f76d7a",
+  "score": 89,
+  "hash": "aa4742e74faa5bdb",
   "date": "2027-01-01",
   "scenes": [
    89,
-   87,
+   85,
    94,
    91,
-   89,
-   94,
+   91,
+   91,
    91
   ],
   "why": []
@@ -388,6 +388,21 @@
    92,
    98,
    93
+  ],
+  "why": []
+ },
+ "specials/mountaineering-3d.html": {
+  "verdict": "PASS",
+  "score": 91,
+  "hash": "7b987fc73854b84c",
+  "date": "2027-01-01",
+  "scenes": [
+   91,
+   90,
+   100,
+   90,
+   99,
+   87
   ],
   "why": []
  },

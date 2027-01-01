@@ -6,22 +6,25 @@
   링크    모든 페이지·그림·MP3·JS·CSS·초상화의 HTTP 상태
   실행    콘솔 에러, pageerror, 가로 넘침 (390×844 · 1440×900)
   깜빡임  재생 중 2초 연속 프레임의 밝기 급락·검은 타일
+          V02 는 정한 장면을 처음부터 끝까지 초당 12장으로 재고, NaN 화소를 일부러 넣어 본다
   화질    원본보다 크게 늘린 그림, W03 탈점토·모자이크 게이트(scripts/anti_clay_qa.py, 70점 미만은 심각)
   UX      재생 단추, 탐험 모드 재생 단추, 우측 상단 공용 단추, usannote.com, 내부 개발 수치 노출
   자막    5개국어 빈칸, 언어 섞임, 약어·숫자, 언어별 숫자 불일치, 타임코드 겹침
   음성    MP3 존재, 0바이트, 무음, 장면 길이 불일치, 라우드니스(-14 LUFS / -1.5 dBTP)
+  연표    연도·좌표·스포·5개국어·받아쓰기(T03~T09). 규칙 자료는 scripts/qa_rules/timeline_checks.json 한 곳이며 한 줄씩 더한다
 
 쓰는 법
   python scripts/usan_qa.py                       라이브(https://usannote.com) 전체
   python scripts/usan_qa.py --local               저장소 파일을 로컬 서버로 띄워 검사(배포 전)
   python scripts/usan_qa.py --scope maps|works    지도만 | 명작관·스페셜만
   python scripts/usan_qa.py --only roman          이름에 roman 이 들어간 편만
+  python scripts/usan_qa.py --timeline            지도와 3D 영상 지도의 연표 자료만 브라우저 없이 몇 초 만에(T03~T09)
   python scripts/usan_qa.py --selftest            일부러 넣은 버그를 검사기가 모두 잡는지 확인
 필요한 것: playwright(크롬), pillow, numpy, ffmpeg
 
 새 작품은 *-map.html, museum/*.html, specials/*-3d.html 로 올리면 자동으로 목록에 들어온다.
 """
-import argparse, asyncio, base64, functools, glob, hashlib, html, http.server, io, json, math, os, re, shutil
+import argparse, asyncio, base64, functools, glob, gzip, hashlib, html, http.server, io, json, math, os, re, shutil
 import subprocess, sys, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -48,7 +51,7 @@ EXEMPT = [
 NO_PLAY = {'museum/world-architecture-3d.html'}     # 재생이 없는 전시형 작품(설계상)
 NO_BOX = {'specials/stardust-3d.html'}              # 화면을 통째로 90도 돌리는 편이라 2×2 배치를 아직 맞추지 않았다
 SPEC_WORK = 'museum/100-inventions-3d.html'          # --spec 이 S11 를 재는 대표 작품. 전편은 전체 검사가 본다
-CATS = ['링크', '실행', '넘침', '깜빡임', '화질', 'UX', '규격', '자막', '음성']
+CATS = ['링크', '실행', '넘침', '깜빡임', '화질', 'UX', '규격', '자막', '음성', '연표']
 
 # 기준값은 여기서만 바꾼다
 LUFS, LUFS_TOL, TP_MAX, TP_TOL = -14.0, 1.0, -1.5, 0.1   # TP_TOL: 재는 도구의 반올림 오차
@@ -58,6 +61,10 @@ RATE_TOL = 0.60           # 같은 편 안에서 글자 수 대비 낭독 길이
 LOAD_LIMIT = 180          # 로딩 화면이 이 시간 안에 끝나야 한다(초). GPU 없는 GitHub 서버는 PC 화면 3D 가 75초를 넘기도 한다
 DROP, RECOVER = 0.60, 0.85
 EXPLORER = 'https://usannote.com'
+# V02: 처음부터 끝까지 이어서 재는 장면(1부터). 3D 연출이 있는 장면을 고치거나 새로 만들면 여기에 더한다
+BLACKOUT = {'exploration-map': [7]}
+BLACK_VIEWS = [(390, 844), (844, 390)]
+BLACK_FPS = 12
 
 
 # ────────────────────────────── 확정 규격 ──────────────────────────────
@@ -98,11 +105,21 @@ SPEC = {
     'S19': ('usannote.com 서명: 화면 고정, 테두리·바탕 없음, 우산은 안쪽 작품 색 60%, 한 번 펴지고 0·1 비, 경계 자료 출처와 겹침 0', r'^S19'),
     'S20': ('지도 명언은 머리글 바로 아래 얇은 배너: 지도 가운데 60% 를 0% 가림, 버튼은 별표와 OFF', r'^S20'),
     'S21': ('지도 장면 전환은 0.3~0.5초 크로스페이드 한 번: 단계 되돌아감·보이는 카메라 튐·재마운트 0', r'^S21'),
+    'S22': ('장면 안내 글("모식 재현")은 3D 화면 왼쪽 위: 네 화면 × 5개국어에서 화면 세로 25% 안, ⚙·머리글·지점 단추와 겹침 0, 문구와 모양은 assets/shell/usn-note.js 한 곳', r'^S22'),
+    'S23': ('뒤로 가기 = 맨 위 창 하나만 닫기(assets/shell/usn-back.js): 같은 주소 유지, ×·바깥·Esc 로 닫으면 쌓은 칸 정리, 창이 없으면 한 번에 앞 페이지', r'^S23'),
+    'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
     'P03': ('깨진 내부 링크·없는 파일 참조·JSON 문법 오류 0건(scripts/check_assets.py)', r'^P03'),
     'T01': ('우주·천문·지질 규모는 풀 숫자, 그 밖은 자연스러운 표기(K·M·B 축약 금지)', r'^숫자 줄임|^천 단위'),
     'T02': ('5개국어 빈칸·언어 섞임(번체·간체 포함) 0', r'^빈칸|^언어 섞임'),
+    'T03': ('연표 카드에 그 해보다 뒤의 연도·결과를 미리 적지 않음', r'^T03'),
+    'T04': ('지도·영상 원본 자료의 5개국어 빈칸·번체와 간체 섞임·영문 숫자 축약 0건, 확정 금지어 0건', r'^T04'),
+    'T05': ('받아쓰기가 있는 편: 자막과 녹음의 길이·문장 수·날짜와 인원이 같음', r'^T05'),
+    'T06': ('연도: 기원전·서기 표기 누락과 뒤바뀜, 시작 > 종료, 같은 사건의 다른 연도 0건', r'^T06'),
+    'T08': ('한국어 조사: 받침에 맞는 을/를·과/와·으로/로, 수와 단위 뒤의 조사', r'^한국어 조사|^T08'),
+    'T09': ('여러 편의 사건을 모은 연표(지구 타임머신의 압축 자료): 같은 사건·지명의 좌표가 같고, 수도 함락과 나라 멸망을 구분', r'^T09'),
+    'T07': ('좌표: 경도 ±180·위도 ±90, 경도와 위도 뒤바뀜, 바다와 육지가 어긋난 핀 0건', r'^T07'),
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
     'A02': ('낭독 MP3 48 kHz 모노 128 kbps · 타임코드 오차 0.1초 · 훅과 엔딩 잘림 0 · audioOffset 일치', r'^A02'),
     'A03': ('지도 해설 자막이 실제 말과 0.5초 넘게 어긋나지 않음', r'^A03'),
@@ -855,7 +872,7 @@ def old_mark_static(R, root):
     R.add('규격', RED if n else GRN, '사이트 전체', 'H04 구형 노란 채움 우산을 직접 칠한 코드 %d곳' % sum(n.values()) if n else 'H04 구형 노란 채움 우산 코드 0', '', ['%s%s' % (k, ' ×%d' % c if c > 1 else '') for k, c in n.items()])
 
 
-SIGN_FILL = {'discovery-3d.html': 'world_history'}   # S12 를 적용한 쪽 → theme-map.json 의 분류. 다른 편의 서명에 색을 채우면 여기에 더한다
+SIGN_FILL = {'discovery-3d.html': 'world_history', 'crusades-3d.html': 'war'}   # S12 를 적용한 쪽 → theme-map.json 의 분류. 다른 편의 서명에 색을 채우면 여기에 더한다
 
 
 def sign_static(R, root):
@@ -870,6 +887,12 @@ def sign_static(R, root):
         if not os.path.isfile(f):
             continue
         s, col, bad = open(f, encoding='utf-8', errors='replace').read(), cats.get(cat, {}).get('color', ''), []
+        if rel == 'crusades-3d.html':   # 서명을 영상 그림 안에 그린다. 화면·클린·녹화가 같은 그림이다
+            m = re.search(r"text\('usannote\.com',\{[^\n]*?fill:\['(#[0-9a-fA-F]{6})',([\d.]+)\]", s)
+            if not m or m.group(1).lower() != col.lower() or float(m.group(2)) != .6 or 'cx.globalAlpha=o.fill[1];cx.fillStyle=o.fill[0];cx.fill(' not in s:
+                bad.append('%s: 그림 안 서명 %s ≠ %s 60%%' % (rel, m.groups() if m else '채움 없음', col))
+            R.add('규격', RED if bad else GRN, '십자군 전쟁 3D (%s)' % rel, 'S12 서명 우산 안쪽 색이 다름 1건' if bad else 'S12 서명 우산 안쪽 = 작품 색 60%', '', bad)
+            continue
         m = re.search(r'#u3dWm svg path:first-child\{fill:(#[0-9a-fA-F]{6});fill-opacity:([\d.]+)', s)
         if not m or m.group(1).lower() != col.lower() or float(m.group(2)) != .6:
             bad.append('%s: 화면 서명 %s ≠ %s 60%%' % (rel, m.groups() if m else '채움 없음', col))
@@ -881,7 +904,7 @@ def sign_static(R, root):
     if os.path.isfile(f):
         s = open(f, encoding='utf-8', errors='replace').read()
         bad = [n for n, rx in (('⚙ 없음(USN_GEAR)', r'window\.USN_GEAR\(\{'), ('공용 셸을 부르지 않음', r'<script src="assets/shell/usn-shell\.js'), ('그래픽 버전 단추 없음(#oeGfx)', r'<button[^>]*id="oeGfx"[^>]*role="switch"'),
-                               ('한 번 누름으로 바뀌지 않음', r"gx\.addEventListener\('click',function\(\)\{pick\(!ultra\(\)\);\}\)"), ('바다 장면 연결 없음', r'window\.USN_OCEANFILM\(gl,')) if not re.search(rx, s)]
+                               ('한 번 누름으로 바뀌지 않음', r"gx\.addEventListener\('click',function\(\)\{pick\(!ultra\(\)\);\}\)"), ('바다 장면 연결 없음', r'WORLD\.film\(gl,')) if not re.search(rx, s)]
         R.add('규격', RED if bad else GRN, '사이트 전체', 'S13 대항해시대 3D 오른쪽 위 단추가 빠짐 %d건' % len(bad) if bad else 'S13 대항해시대 3D: ⚙ 와 그래픽 버전 단추 있음', '', bad)
 
 
@@ -944,7 +967,7 @@ CLIP = {
     'burgundy': ('#A3625A', '#2A1716', ['alexander-map', 'crusades-map', 'ww1-map', 'ww2-map', 'roman-empire-map', 'naval-battles-12-3d', 'chibi-battle-3d']),
     'purple': ('#84709A', '#1F1829', ['bible-map', 'stardust-3d', 'cosmic-zoom']),
     'teal': ('#46858C', '#102428', ['100-inventions-3d', 'first-ocean-crossings-3d', '20000-leagues-3d']),
-    'green': ('#5C8468', '#13241B', ['earth-time-machine-3d', 'mass-extinctions-3d', 'impact-to-humans-3d', 'earth-at-night-3d']),
+    'green': ('#5C8468', '#13241B', ['earth-time-machine-3d', 'mass-extinctions-3d', 'impact-to-humans-3d', 'earth-at-night-3d', 'mountaineering-3d']),
     'gold': ('#A67C1A', '#221C11', ['money-power-map', 'human-migration-3d', 'world-architecture-3d', 'silkroad-trade-3d', 'lost-cities-10-3d', 'divine-comedy-3d', 'journey-to-the-west-3d', 'storm-sea-showcase-3d']),
 }
 # 홈 탭(data-sub) → 색 이름. 전체 탭은 기본 딥 네이비(data-mark-theme="all")
@@ -1390,6 +1413,112 @@ def gear_bad(g, want=12):
     return [] if g['head'] or abs(g['t'] - want) <= 1 and abs(g['r'] - want) <= 1 else ['여백이 다름: 위 %.0fpx · 오른쪽 %.0fpx (둘 다 %dpx)' % (g['t'], g['r'], want)]
 
 
+# 연속 프레임(V02). 화면 갱신을 한 장씩 직접 밀어, 느린 검사 서버에서도 이야기 시간으로 초당 12장을 빠짐없이 찍는다
+# 밝기만 보면 모자란다: 화소보다 작은 삼각형이 내는 NaN 은 그래픽 장치에 따라 나타나고, 검사 서버의 소프트웨어 렌더러에서는 나타나지 않는다(2027-01-01 포토시).
+# 그래서 ① 찍힌 화면의 밝기 ② 점만 하게 줄인 채 그리는 물체 ③ NaN 화소를 일부러 넣었을 때의 밝기를 함께 본다
+V02_INIT = r"""try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usan_lang','ko');localStorage.setItem('usannote_mv2_mode_v1','watch');localStorage.setItem('usannote_gfx_v1','ultra')}catch(e){}
+(() => { const nat = window.requestAnimationFrame.bind(window), can = window.cancelAnimationFrame.bind(window); let q = [], id = 1e9, hold = false, now = 0, kit;
+  window.requestAnimationFrame = f => { if (!hold) return nat(f); q.push([++id, f]); return id; };
+  window.cancelAnimationFrame = i => { if (i >= 1e9) q = q.filter(x => x[0] !== i); else can(i); };
+  const V = window.__v02 = { hold: () => { hold = true; now = performance.now(); }, step: ms => { now += ms; const b = q; q = []; b.forEach(x => { try { x[1](now); } catch (e) { console.error('V02 ' + e); } }); }, stage: null, lost: 0 };
+  Object.defineProperty(window, 'USAN_FX_THREE', { configurable: true, get: () => kit, set: x => { kit = Object.assign({}, x, { create: (cv, o) => { const u = x.create(cv, o); V.stage = u; V.cv = cv; return u; } }); } });
+  /* 점만 하게(0.003 미만) 줄인 채 시야 안에 그리는 물체 */
+  V.tiny = () => { const u = V.stage; if (!u || !V.cv.isConnected) return 0; let n = 0; u.K.scene.traverse(o => { if (!o.isInstancedMesh || !o.visible || (o.parent && !o.parent.visible)) return; const m = o.instanceMatrix.array;
+    for (let i = 0; i < o.count; i++) { const k = i * 16, L = [0, 4, 8].map(c => Math.hypot(m[k + c], m[k + c + 1], m[k + c + 2])); if (!(Math.min(...L) >= .003) && m[k + 13] > -5000) n++; } }); return n; };
+  /* NaN 화소 2×2 를 장면 안(0)이나 빛 번짐 단계(1)에 넣고 다시 그린 밝기 */
+  V.luma = () => { const c = document.createElement('canvas'); c.width = 32; c.height = 48; const x = c.getContext('2d'); x.drawImage(V.cv, 0, 0, 32, 48); const d = x.getImageData(0, 0, 32, 48).data; let t = 0; for (let i = 0; i < d.length; i += 4) t += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; return t / 1536; };
+  V.poison = p => { const u = V.stage; if (!u || !V.cv.isConnected || V.cv.width < 20) return null; const T = u.THREE, out = []; USAN_DGATE.seek(p); V.step(1); out.push(V.luma());
+    for (const to of [u.K.scene, u.K.after]) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0], 3)); const m = new T.ShaderMaterial({ depthTest: false, depthWrite: false, transparent: true, uniforms: { z: { value: 0 } }, vertexShader: 'void main(){gl_Position=vec4(.1,.05,0.,1.);gl_PointSize=2.;}', fragmentShader: 'uniform float z;void main(){gl_FragColor=vec4(vec3(z/z),1.);}' });
+      const o = new T.Points(g, m); o.frustumCulled = false; o.renderOrder = 99; to.add(o); USAN_DGATE.seek(p); V.step(1); out.push(V.luma()); to.remove(o); g.dispose(); m.dispose(); } USAN_DGATE.seek(p); V.step(1); return out; }; })();"""
+
+
+def luma_judge(F):
+    """[(진행률, 밝기)] → 위반 목록. 검은 프레임, 어두워졌다가 곧 돌아옴, 번쩍였다가 곧 돌아옴, 한 장 만에 절반 넘게 바뀜"""
+    L, out, was = [x[1] for x in F], [], -9
+    for i, v in enumerate(L):
+        n = len(out)
+        near = L[max(0, i - 3):i] + L[i + 1:i + 4]
+        a, z = L[max(0, i - 2):i], L[i + 1:i + 4]
+        at = '%.2f%%: ' % F[i][0]
+        if v < 8:
+            out.append(at + '검은 프레임(밝기 %.1f, 앞뒤 %.0f)' % (v, max(near or [0])))
+        elif a and z and v < max(a) * DROP and max(z) > max(a) * RECOVER:
+            out.append(at + '어두워졌다가 돌아옴 %.0f → %.0f → %.0f' % (max(a), v, max(z)))
+        elif a and z and v > 20 and v * DROP > max(min(a), min(z)):
+            out.append(at + '번쩍임 %.0f → %.0f → %.0f' % (min(a), v, min(z)))
+        elif i and was != i - 1 and abs(v - L[i - 1]) > .5 * max(v, L[i - 1], 24):   # 바로 앞 장에서 이미 잡은 것은 두 번 세지 않는다
+            out.append(at + '한 장 만에 밝기가 %.0f → %.0f' % (L[i - 1], v))
+        if len(out) > n:
+            was = i
+    return out
+
+
+async def black_spec(pw, args, R, base, pg):
+    """V02. BLACKOUT 에 적은 장면을 '울트라 · 풀 연출'로 처음부터 끝까지 이어서 찍는다"""
+    import numpy as np
+    from PIL import Image
+    tag, slug = '%s (%s)' % (pg['name'], pg['path']), os.path.basename(pg['path'])[:-5]
+    for w, h in BLACK_VIEWS:
+        for sc in BLACKOUT[slug]:
+            at, bad, F, keep, wins = '%d×%d %d장면' % (w, h, sc), [], [], {}, {}
+            b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+            try:
+                c = await b.new_context(viewport=dict(width=w, height=h), locale='ko-KR', is_mobile=True, has_touch=True)
+                await c.add_init_script(V02_INIT)
+                p = await c.new_page()
+                await p.goto('%s/%s?scene=%d' % (base.rstrip('/'), pg['path'], sc), wait_until='load', timeout=180000)
+                await p.wait_for_function("window.USAN_DGATE && window.USAN_DFX && !document.getElementById('usLoader') && !document.documentElement.classList.contains('us-boot')", timeout=LOAD_LIMIT * 1000)
+                await p.wait_for_timeout(2500)
+                r = await p.evaluate("() => { const r = document.getElementById('mapbox').getBoundingClientRect(); __v02.hold(); USAN_DGATE.seek(0); USAN_DGATE.play(); return [r.left, r.top, r.width, r.height]; }")
+                await p.wait_for_timeout(300)
+                clip = dict(x=max(0, r[0]), y=max(0, r[1]), width=min(r[2], w), height=min(r[3], h - max(0, r[1])), scale=.25)
+                cdp, tiny, tn = await c.new_cdp_session(p), 0, []
+                for n in range(BLACK_FPS * 120):
+                    s = await p.evaluate("ms => { __v02.step(ms); const g = USAN_DGATE.state(), d = USAN_DFX.state(); return [g.scene + 1, g.pct, g.playing, d.win, d.on, !!(d.fx && d.fx.full), d.busy || !!(d.fx && d.fx.busy), __v02.tiny()]; }", 1000 / BLACK_FPS)
+                    if s[0] != sc or s[1] >= 99.95:
+                        break
+                    if s[6]:                                     # 3D 를 세우는 동안은 이야기 시계보다 내려받기가 늦다. 실제 재생처럼 잠깐 기다려 준다
+                        await p.wait_for_timeout(250)
+                    im = Image.open(io.BytesIO(base64.b64decode((await cdp.send('Page.captureScreenshot', dict(format='jpeg', quality=70, clip=clip)))['data']))).convert('RGB')
+                    g = np.asarray(im.convert('L'), dtype=float)
+                    F.append((s[1], g[int(g.shape[0] * .12):int(g.shape[0] * .6)].mean()))
+                    keep[len(F) - 1] = im
+                    if s[7]:
+                        tiny = max(tiny, s[7]); tn.append(s[1])
+                    if s[4] and s[5]:
+                        wins.setdefault(s[3], []).append(s[1])
+                if len(F) < BLACK_FPS * 10 or F[-1][0] < 97:
+                    raise RuntimeError('장면 끝까지 재생하지 못함(%d장, %.0f%%)' % (len(F), F[-1][0] if F else 0))
+                if not wins:
+                    raise RuntimeError('울트라 3D 연출이 한 번도 나오지 않음')
+                bad += luma_judge(F)
+                if tiny:
+                    bad.append('점만 한 물체를 그림: 최대 %d개, %.1f~%.1f%% (화소보다 작은 삼각형은 NaN → 검은 프레임의 원인)' % (tiny, tn[0], tn[-1]))
+                for k, P in wins.items():                        # 3D 구간마다 가운데에서 한 번씩
+                    mid = P[len(P) // 2]
+                    await p.evaluate('p => { USAN_DGATE.seek(p); __v02.step(1); }', mid)
+                    for _ in range(60):
+                        if await p.evaluate("k => { __v02.step(1); const d = USAN_DFX.state(); return d.win === k && d.on && !!(d.fx && d.fx.full) && !d.busy; }", k):
+                            break
+                        await p.wait_for_timeout(500)
+                    v = await p.evaluate('p => __v02.poison(p)', mid)
+                    if not v:
+                        raise RuntimeError('NaN 방어를 확인하지 못함(%.1f%%)' % mid)
+                    bad += ['%.1f%%: NaN 화소 4개를 %s 에 넣으면 화면이 검어짐(밝기 %.0f → %.0f)' % (mid, n, v[0], x) for n, x in zip(('장면', '빛 번짐 단계'), v[1:]) if x < v[0] * .8]
+            finally:
+                await b.close()
+            shot = None
+            i = next((i for i, x in enumerate(F) if bad and bad[0].startswith('%.2f%%' % x[0])), None)
+            if i is not None:
+                P = [keep[j] for j in range(max(0, i - 1), min(len(F), i + 3))]
+                strip = Image.new('RGB', (sum(x.width for x in P) + 6 * (len(P) - 1), P[0].height), '#ff3b30'); x = 0
+                for q in P:
+                    strip.paste(q, (x, 0)); x += q.width + 6
+                shot = R.image(strip, 1000)
+            R.add('규격', RED if bad else GRN, tag, 'V02 %s %s' % (at, '검은 프레임·휘도 급변 %d건' % len(bad) if bad else '검은 프레임 0건 · 휘도 급변 0건'),
+                  '초당 %d장, %d장 연속(%.1f~%.1f%%), 3D 구간 %d곳, 밝기 %.0f~%.0f. 소프트웨어 렌더러' % (BLACK_FPS, len(F), F[0][0], F[-1][0], len(wins), min(x[1] for x in F), max(x[1] for x in F)), bad, shot=shot)
+
+
 async def frame_spec(pw, args, R, base, pg):
     """지도 확정 규격 S15~S19. 학습은 세 화면, 영상·탐험은 390×844 에서 재생하며 장면을 넘긴다. 짝이 되는 3D 영상 지도의 모서리도 본다"""
     tag, slug = '%s (%s)' % (pg['name'], pg['path']), os.path.basename(pg['path'])[:-5]
@@ -1607,6 +1736,228 @@ async def work_spec(pw, args, R, base, pg):
         R.add('규격', RED if v else GRN, tag, '%s %s' % (k, '%s %d곳' % (no, len(v)) if v else ok), '', v)
 
 
+# 장면 안내 글(S22). 문구가 적힌 요소를 모양 이름이 아니라 글로 찾는다. 새 편이 따로 만들어 붙여도 잡힌다
+NOTE_FILE = 'assets/shell/usn-note.js'
+NOTE_VIEWS = [(390, 844), (740, 360), (844, 390), (1440, 900)]     # 740×360: 폭 760px 미만인 가로 화면. ⚙ 캡슐이 머리글 아래로 내려와 예전 글이 화면 중간까지 밀리던 자리
+NOTE_TEXT = r'(?:장면을 이해하기 위한 )?모식 재현|Schematic reconstruction|(?:場面を理解するための)?模式再現|(?:為理解場面所做的)?示意重現|(?:为理解场面所做的)?示意重现'
+NOTE_JS = """rx => { const re = new RegExp('^(?:' + rx + ')$'), W = innerWidth, H = innerHeight;
+  const seen = e => { if (!e || !e.getClientRects().length) return false; let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n); o *= +c.opacity; if (c.visibility === 'hidden' || o < .06) return false; } return true; };
+  const box = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+  const note = [...document.querySelectorAll('body *')].filter(e => !/^(SCRIPT|STYLE)$/.test(e.tagName) && re.test([...e.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join('').trim()) && seen(e))[0];
+  if (!note) return null;
+  const list = [['⚙', '.usn-gear-b'], ['머리글', '.top'], ['위쪽 단추', '.u3d-top a, .u3d-top button, .usn-tfold'], ['지점 단추', '#stagePick'], ['범례', '#legend']], out = [];
+  const b = box(note); for (const [k, s] of list) for (const e of document.querySelectorAll(s)) if (seen(e)) { const x = box(e); if (x.l < b.r - .5 && x.r > b.l + .5 && x.t < b.b - .5 && x.b > b.t + .5) out.push(k); }
+  return { b, W, H, text: note.textContent.trim(), cut: note.scrollWidth > note.clientWidth + 1 && getComputedStyle(note).display !== 'inline', hit: [...new Set(out)] }; }"""
+
+
+def note_static(R, root):
+    """S22: 문구를 usn-note.js 밖에 따로 적어 두면 자리도 따로 놀게 된다"""
+    rx, bad = re.compile(r'[\'"`>](?:%s)[\'"`<]' % NOTE_TEXT), []
+    for d, ds, fs in os.walk(root):
+        ds[:] = [x for x in ds if x not in ('.git', '_backup', 'blog', 'scripts', 'node_modules', 'qa_out')]
+        for f in fs:
+            p = os.path.join(d, f)
+            rel = os.path.relpath(p, root).replace(os.sep, '/')
+            if f.endswith(('.html', '.js', '.css')) and rel != NOTE_FILE and rx.search(open(p, encoding='utf-8', errors='ignore').read()):
+                bad.append(rel)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S22 따로 적은 장면 안내 글 %d곳' % len(bad) if bad else 'S22 장면 안내 글은 한 파일에서만 정함', NOTE_FILE + ' 의 USN_NOTE 를 부르세요.', sorted(bad))
+
+
+def note_pages(root, path):
+    """장면 안내 글이 나오는 화면: 지도와 짝이 되는 3D 영상 지도"""
+    slug = os.path.basename(path)[:-len('-map.html')]
+    out = []
+    for rel in (path, FILM.get(slug, slug) + '-3d.html'):
+        f = os.path.join(root, rel)
+        if os.path.exists(f) and re.search(r'usn-note\.js|cine/[\w-]+-map\.js|usan-world/stages/map\.js|' + NOTE_TEXT, open(f, encoding='utf-8', errors='ignore').read()):
+            out.append(rel)
+    return out
+
+
+async def note_spec(pw, args, R, base, pg, rels):
+    """S22. 안내 글이 떠 있는 장면을 한 번 띄우고 네 화면 × 5개국어로 잰다. 장면을 띄우지 못하면 노랑(정상이라는 뜻이 아니다)"""
+    b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+    try:
+        for rel in rels:
+            tag, film, bad, lost, n = '%s (%s)' % (pg['name'], rel), rel.endswith('-3d.html'), [], [], 0
+            for l in LANGS:
+                try:
+                    c = await b.new_context(viewport=dict(width=390, height=844), is_mobile=True, has_touch=True)
+                    await c.add_init_script("try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usan_lang','%s');if(/exploration-map/.test(location.pathname)){localStorage.setItem('usannote_gfx_v1','ultra');localStorage.setItem('usannote_siege_quality_v1','full')}}catch(e){}" % l)   # 대항해시대 지도의 바다 장면은 울트라에서만 나온다
+                    p = await c.new_page()
+                    await p.goto(base.rstrip('/') + '/' + rel + ('?film=full' if film else ''), wait_until='load', timeout=180000)
+                    stub = await p.evaluate('!!window.__qaStub')
+                    if film:
+                        await p.wait_for_function('window.__READY && window.__STAGE', timeout=120000)
+                        await asyncio.wait_for(p.evaluate("() => { const o = __STAGE.list[0], t = (o.a + o.b) / 2; __seek(t); return __STAGE.ready(t).then(() => { __seek(t); }); }"), 120)
+                    elif not stub:
+                        await p.wait_for_function("window.USAN_DGATE && window.USAN_DFX && document.documentElement.classList.contains('mv-ready') && !document.documentElement.classList.contains('us-boot')", timeout=180000)
+                        await p.wait_for_timeout(1500)
+                        await p.evaluate("() => { window.__qaFx = window.USAN_WORLD && USAN_WORLD.mapStage || USAN_DFX; window.__qaAt = Object.keys(__qaFx.plan)[0]; document.querySelector('#steps .step[data-era=\"' + __qaAt + '\"]').click(); }")
+                        await p.wait_for_timeout(900)
+                        await p.evaluate("() => { const w = __qaFx.plan[__qaAt][0], a = 'a' in w ? [w.a, w.b] : w; USAN_DGATE.seek((a[0] + a[1]) / 2); USAN_DGATE.pause(); }")
+                        await p.wait_for_function('__qaFx.state().on', timeout=120000)
+                    for w, h in NOTE_VIEWS:
+                        await p.set_viewport_size(dict(width=w, height=h))
+                        at = '%d×%d %s' % (w, h, LANG_KO[l])
+                        for t in range(40):                       # 화면을 돌린 뒤 자리를 잡는 0.25초와 느린 서버를 기다린다. 명언 배너가 떠 있으면 사라질 때까지(최대 20초)
+                            await p.wait_for_timeout(500)
+                            d = await asyncio.wait_for(p.evaluate(NOTE_JS, NOTE_TEXT), 60)
+                            why = ['안내 글이 보이지 않음'] if not d else [x for x in (
+                                '화면 세로 %.0f%% 자리(25%% 안이어야 함)' % (d['b']['b'] / h * 100) if d['b']['b'] > h * .25 else '',
+                                '왼쪽 끝에서 %.0fpx(14px 이어야 함)' % d['b']['l'] if not 8 <= d['b']['l'] <= 20 else '',
+                                '폭이 넘침' if d['cut'] or d['b']['r'] > w - 56 else '',
+                                ' · '.join(d['hit']) + ' 와 겹침' if d['hit'] else '') if x]
+                            if t and not why or t >= 9 and not await p.evaluate("() => !!document.querySelector('#speechBar.on')"):
+                                break
+                        n += 1
+                        bad += ['%s: %s' % (at, ', '.join(why))] if why else []
+                    await c.close()
+                    if stub:
+                        break
+                except Exception as e:
+                    lost.append('%s: %s %s' % (LANG_KO[l], type(e).__name__, str(e)[:120]))
+            R.add('규격', RED if bad else YEL if lost else GRN, tag, 'S22 장면 안내 글 자리가 어긋남 %d곳' % len(bad) if bad else 'S22 장면 안내 글을 확인하지 못함' if lost else 'S22 장면 안내 글이 왼쪽 위에 있음', '네 화면 × 5개국어 = %d번 확인' % n, bad + lost)
+    finally:
+        await b.close()
+# ────────────────────────────── 뒤로 가기 S23 ──────────────────────────────
+GEAR = """() => { const b = document.querySelector('#hdrCapsule,.usn-cap,#uwb .uwb-box'), g = b.querySelector('.usn-gear-b'), on = b.classList.contains('is-open'); if (!on) g.click(); return on; }"""
+GEAR2 = "() => document.querySelector(':is(#hdrCapsule,.usn-cap,#uwb .uwb-box) .usn-gear-b').click()"
+def _c(q):
+    return "() => document.querySelector('%s').click()" % q
+# (이름, 여는 차례, 쌓이는 창 수, 닫는 길). 닫는 길: 'esc' 는 키보드, 'out' 은 빈 곳을 손가락으로, 나머지는 그 자바스크립트
+BACK = {
+    'main': [('제작 여정', [_c('#growthOpen')], 1, [('×', _c('#growthClose')), ('바깥', _c('#growthModal')), ('Esc', 'esc')]),
+             ('소개 › 제작 여정(겹친 창)', [_c('#aboutOpen'), _c('#aboutGrowthBtn')], 2, []),
+             ('단어장', [GEAR, _c('#hdrBook')], 1, [('×', _c('.uwb-dlg [data-usn-close]')), ('Esc', 'esc')]),
+             ('⚙ 설정', [GEAR, GEAR2], 1, [('바깥', 'out'), ('Esc', 'esc')]),
+             ('언어', [GEAR, _c('#langPill')], 1, [('바깥', 'out')]),
+             ('사용법', [_c('#guideOpen')], 1, [('×', _c('#guideClose'))]),
+             ('나만의 연표', ["() => UsanMyTimeline.open('all')"], 1, [('×', _c('#mtl [data-usn-close]')), ('Esc', 'esc')]),
+             ('멍 때리기', [_c('#hdrAmb')], 1, [('×', _c('#ambientClose'))]),
+             ('영화 예고편', ["() => { const a = document.querySelector('.c34-3d'); a.classList.remove('is-ytlock'); a.click(); }"], 1, [('×', _c('#vmCloseX'))])],
+    'map': [('⚙ 설정', [GEAR, _c('.usn-cap [data-k=set]')], 1, [('바깥', 'out'), ('Esc', 'esc')]),
+            ('언어', [GEAR, _c('.usn-cap [data-k=lang]')], 1, [('Esc', 'esc')]),
+            ('단어집', [GEAR, _c('.usn-cap [data-k=voc]')], 1, [('단추', _c('.usn-cap [data-k=voc]'))]),
+            ('단어장', ['() => USANNOTE_WORDBOOK.open()'], 1, [('×', _c('.uwb-dlg [data-usn-close]'))]),
+            ('전체화면 › 단어장(겹친 창)', [_c('.usn-quad button'), '() => USANNOTE_WORDBOOK.open()'], 2, []),
+            ('추천 영화 › 예고편(겹친 창)', [_c('.usn-films-b'), "() => document.querySelector('#usnFilms').shadowRoot.querySelector('button[data-film]').click()"], 2, [])],
+    'work': [('단어장', [GEAR, _c('#uwb [data-u=book]')], 1, [('×', _c('.uwb-dlg [data-usn-close]')), ('Esc', 'esc')]),
+             ('⚙ 설정', [GEAR, _c('#uwb [data-u=set]')], 1, [('바깥', 'out'), ('Esc', 'esc')]),
+             ('언어', [GEAR, _c('#uwb [data-u=lang]')], 1, [('바깥', 'out')])],
+}
+BACK_PAGE = 'history-map.html'                                   # --spec 이 S23 를 재는 대표 지도. 전편은 전체 검사가 본다
+BACK_N = "n => { const B = window.USN_BACK; return B.list().length === n && B.open().length === n && ((history.state && history.state.usnDepth) || 0) === n; }"
+BACK_SEE = "() => '떠 있는 창 [' + USN_BACK.open() + '] · 쌓인 칸 ' + ((history.state && history.state.usnDepth) || 0)"
+
+
+async def back_spec(pw, args, R, base, pg):
+    """S23. 390×844. 창을 열고 브라우저 back() → 같은 주소 그대로 그 창만 닫히는지, 다른 길로 닫아도 칸이 남지 않는지"""
+    tag, root = '%s (%s)' % (pg['name'], pg['path']), base.rstrip('/') + '/'
+    kind = pg['kind'] if pg['kind'] in BACK else 'work'
+    b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+    bad, good = [], []
+    try:
+        c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR', is_mobile=True, has_touch=True)
+        await c.add_init_script("try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usannote_ambient_tour_v1','1')}catch(e){}")
+        p = await c.new_page()
+        await p.goto(root + 'favicon.ico')                       # 앞 페이지. 마지막에 여기로 한 번에 돌아와야 한다
+        before = p.url
+        await p.goto(root + pg['url'], wait_until='load', timeout=180000)
+        if not await p.evaluate('() => !!window.USN_BACK'):
+            bad.append('공용 뒤로 가기(assets/shell/usn-back.js)를 붙이지 않음')
+        else:
+            await p.wait_for_function("!document.getElementById('usLoader') && !document.getElementById('usanSplash') && !document.documentElement.classList.contains('usl') && !!document.querySelector(':is(#hdrCapsule,.usn-cap,#uwb .uwb-box) .usn-gear-b')", timeout=LOAD_LIMIT * 1000)
+            await p.wait_for_timeout(3000)
+            url = p.url
+
+            async def depth(n):
+                try:
+                    await p.wait_for_function(BACK_N, arg=n, timeout=12000)
+                    return True
+                except Exception:
+                    return False
+
+            async def show(steps):
+                for q in steps:
+                    if await p.evaluate(q) is not True:          # GEAR 는 이미 펼쳐져 있으면 true 를 준다
+                        await p.wait_for_timeout(650)
+            cases = BACK[kind]
+            if kind == 'work' and await p.evaluate("() => !document.querySelector('#uwb [data-u=book]')"):
+                cases = [x for x in cases if x[0] != '단어장']   # 단어장이 없는 편(폭풍 바다 쇼케이스)
+                good.append('단어장 없는 편')
+            if kind == 'map' and await p.evaluate("() => { const F = window.USN_FILMS; return !F || !F.set.some(k => F.films[k].yt); }"):
+                cases = [('추천 영화', [_c('.usn-films-b')], 1, [('Esc', 'esc')]) if x[0].startswith('추천 영화') else x for x in cases]   # 공식 예고편이 없는 편은 목록만 뜬다
+            for name, steps, n, ways in cases:
+                await show(steps)
+                if not await depth(n):
+                    bad.append('%s: 열어도 칸이 쌓이지 않음(%s)' % (name, await p.evaluate(BACK_SEE)))
+                    await p.evaluate('() => { while (USN_BACK.close()) { if (window.__n9 = (window.__n9 || 0) + 1, __n9 % 9 === 0) break; } }')
+                    await depth(0)
+                    continue
+                for k in range(n - 1, -1, -1):
+                    await p.evaluate('() => history.back()')
+                    ok = await depth(k) if p.url == url else False
+                    if p.url != url:
+                        bad.append('%s: 뒤로 가기에 페이지를 떠남 → %s' % (name, p.url))
+                        break
+                    if not ok:
+                        bad.append('%s: 뒤로 가기에 맨 위 창 하나만 닫히지 않음(%s)' % (name, await p.evaluate(BACK_SEE)))
+                if p.url != url:
+                    await p.goto(root + pg['url'], wait_until='load', timeout=180000)
+                    await p.wait_for_timeout(6000)
+                    continue
+                await p.wait_for_timeout(750)
+                for how, q in ways:
+                    await show(steps)
+                    await depth(n)
+                    if q == 'esc':
+                        await p.keyboard.press('Escape')
+                    elif q == 'out':
+                        await p.touchscreen.tap(24, 420)
+                    else:
+                        await p.evaluate(q)
+                    if not await depth(0):
+                        bad.append('%s: %s 로 닫은 뒤 칸이 남음(%s)' % (name, how, await p.evaluate(BACK_SEE)))
+                    if p.url != url:
+                        bad.append('%s: %s 로 닫자 주소가 바뀜 → %s' % (name, how, p.url))
+                        url = p.url
+                good.append(name)
+            try:
+                await p.evaluate('() => history.back()')
+            except Exception:                                    # 떠나는 중이라 대답을 못 받은 것. 아래에서 주소로 판단한다
+                pass
+            for _ in range(40):
+                await p.wait_for_timeout(200)
+                if p.url == before:
+                    break
+            else:
+                bad.append('창을 모두 닫은 뒤 뒤로 가기 한 번에 앞 페이지로 가지 못함')
+    finally:
+        await b.close()
+    R.add('규격', RED if bad else GRN, tag, 'S23 뒤로 가기 위반 %d건' % len(bad) if bad else 'S23 뒤로 가기 = 맨 위 창 하나만 닫기', ' · '.join(good), bad)
+
+
+def back_static(R, root):
+    """S23. 방문 기록은 usn-back.js 한 곳만 다룬다. 창이 있는 쪽은 모두 그 파일을 부른다"""
+    bad = []
+    own = re.compile(r"history\s*\.\s*(?:pushState|back|go|forward)\s*\(|addEventListener\(\s*['\"]popstate|onpopstate")
+    pop = re.compile(r'role="dialog"|<dialog|shell/usn-(?:shell|head)\.js|usannote-3d/player\.js')
+    for dp, dn, fn in os.walk(root):
+        dn[:] = [x for x in dn if x not in ('.git', '_backup', 'scripts', 'vendor', 'node_modules', 'tools', 'qa_out')]
+        for n in fn:
+            rel = os.path.relpath(os.path.join(dp, n), root).replace(os.sep, '/')
+            if not n.endswith(('.html', '.js')) or rel in ('assets/shell/usn-back.js', 'assets/map-ux-v2.js'):   # map-ux-v2.js 는 어느 쪽도 부르지 않는 옛 제안
+                continue
+            s = open(os.path.join(dp, n), encoding='utf-8', errors='replace').read()
+            m = own.search(s)
+            if m:
+                bad.append('%s: 방문 기록을 직접 다룸(%s). usn-back.js 에 맡기세요' % (rel, m.group(0)))
+            if n.endswith('.html') and pop.search(s) and 'shell/usn-back.js' not in s:
+                bad.append('%s: 창이 있는데 usn-back.js 를 부르지 않음' % rel)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S23 뒤로 가기 코드 위반 %d건' % len(bad) if bad else 'S23 방문 기록은 usn-back.js 한 곳, 창이 있는 쪽은 모두 연결', '', bad)
+
+
 async def run_browser(R, args, base, pages):
     from playwright.async_api import async_playwright
     store, sem = {}, asyncio.Semaphore(args.workers)
@@ -1683,6 +2034,29 @@ async def run_browser(R, args, base, pages):
                         T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S15 화면 틀을 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
                 R.rows += T.rows
                 print('  화면 틀 %s' % pg['path'], flush=True)
+        async def nspec(pg, rels):
+            async with sem:
+                T = Report()
+                try:
+                    await asyncio.wait_for(note_spec(pw, args, T, base, pg, rels), 1500)
+                except Exception as e:
+                    T.add('규격', YEL, '%s (%s)' % (pg['name'], pg['path']), 'S22 장면 안내 글을 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+                R.rows += T.rows
+                print('  장면 안내 글 %s' % ' · '.join(rels), flush=True)
+
+        async def kspec(pg):
+            async with sem:
+                T = Report()
+                for k in range(2):
+                    T = Report()
+                    try:
+                        await asyncio.wait_for(black_spec(pw, args, T, base, pg), 1500)
+                        break
+                    except Exception as e:                       # 확인하지 못한 것도 막는다
+                        T = Report()
+                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'V02 연속 프레임을 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다.', ['%s: %s' % (type(e).__name__, str(e)[:300])])
+                R.rows += T.rows; R.img.update(T.img)
+                print('  연속 프레임 %s' % pg['path'], flush=True)
 
         async def clay(pg):
             async with sem:
@@ -1704,6 +2078,19 @@ async def run_browser(R, args, base, pages):
                 except Exception as e:
                     R.add('규격', YEL, '%s (%s)' % (pg['name'], pg['path']), '상단 압축 규격 S11 를 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
 
+        async def bkspec(pg):
+            async with sem:
+                for k in range(2):
+                    T = Report()
+                    try:
+                        await asyncio.wait_for(back_spec(pw, args, T, base, pg), 600)
+                        break
+                    except Exception as e:
+                        T = Report()
+                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S23 뒤로 가기를 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+                R.rows += T.rows
+                print('  뒤로 가기 %s' % pg['path'], flush=True)
+
         async def home():
             async with sem:
                 T = Report()
@@ -1712,7 +2099,7 @@ async def run_browser(R, args, base, pages):
                     R.rows += T.rows; R.img.update(T.img)
                 except Exception as e:
                     R.add('규격', YEL, '메인 (index.html)', '홈 규격 H01~H07 을 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')])
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
         if args.spec:
             return {}
     for pg in pages:
@@ -1774,20 +2161,25 @@ def records_static(root, pg):
     return recs
 
 
+def film_json(f):
+    """3D 영상 지도의 자료. 로마 영상은 자료가 페이지 안에 있다"""
+    raw = open(f, encoding='utf-8').read()
+    if not f.endswith('.html'):
+        return json.loads(raw)
+    k = raw.find('"hook":{"dur"')
+    k = max(raw.rfind('{"version"', 0, k), raw.rfind('{"lang"', 0, k)) if k > 0 else -1
+    return json.JSONDecoder().raw_decode(raw[k:])[0] if k >= 0 else None
+
+
 def film_records(root, slug):
     """지도 3D 영상(*-timeline.json + assets/i18n/3d/*.json)의 자막"""
     f = os.path.join(root, slug + ('-empire-3d.html' if slug == 'roman' else '-timeline.json'))
     t = os.path.join(root, 'assets', 'i18n', '3d', slug + '.json')
     if not (os.path.exists(f) and os.path.exists(t)):
         return []
-    raw = open(f, encoding='utf-8').read()
-    if f.endswith('.html'):                                      # 로마 영상은 자료가 페이지 안에 있다
-        k = raw.find('"hook":{"dur"')
-        k = max(raw.rfind('{"version"', 0, k), raw.rfind('{"lang"', 0, k)) if k > 0 else -1
-        if k < 0:
-            return []
-        raw = json.JSONDecoder().raw_decode(raw[k:])[0]
-    d, tr = raw if isinstance(raw, dict) else json.loads(raw), json.load(open(t, encoding='utf-8')).get('langs', {})
+    d, tr = film_json(f), json.load(open(t, encoding='utf-8')).get('langs', {})
+    if not d:
+        return []
     recs, seen = [], set()
 
     def walk(o):
@@ -1886,6 +2278,7 @@ def text_rules(recs, zh, cosmic=False, skip=()):
             continue
         # 여러 줄이면 원문 인용 줄(번역문이 아닌 한문)은 언어 판정에서 뺀다
         ko_lines = set(x.strip() for x in ko.split('\n') if HAN.search(x) and not HANGUL.search(x))
+        out['한국어 조사'] += [(v, '%s · "%s": %s' % (key, w, short(ko))) for v, w in particles(ko)]
         for l in LANGS[1:]:
             if l not in t:
                 continue
@@ -1948,6 +2341,25 @@ def text_rules(recs, zh, cosmic=False, skip=()):
             if a and b:
                 f = lambda z: ', '.join('{:,.10g}'.format(x) for x in sorted(z)[:3])
                 out['숫자 불일치'].append((YEL, '%s · 한국어 %s ↔ %s %s' % (key, f(a), LANG_KO[l], f(b))))
+    return {k: v for k, v in out.items() if v}
+
+
+@functools.lru_cache(None)
+def particle_data():
+    return json.load(open(os.path.join(TL_DIR, 'timeline_checks.json'), encoding='utf-8'))['particles']
+
+
+def particles(s):
+    """T08: 받침과 어긋난 조사 [(심각도, 낱말)]. '있는'처럼 어미와 모양이 같은 는·은·이·가 는 수와 단위 뒤에서만 본다"""
+    C, out = particle_data(), []
+    wrong = lambda z, p: {'를': z > 0, '와': z > 0, '는': z > 0, '가': z > 0, '을': z == 0, '과': z == 0, '은': z == 0, '이': z == 0, '로': z not in (0, 8), '으로': z in (0, 8)}[p]
+    jong = lambda w: (ord(w[-1]) - 0xAC00) % 28
+    for m in re.finditer(r'(\d[\d,]*\s*(?:여\s*)?)(%s)(으로|[를와는가을과은이로])(?![가-힣])' % C['units'], s):
+        if wrong(jong(m.group(2)), m.group(3)):
+            out.append((RED, m.group(0)))
+    for m in re.finditer(r'(?<![가-힣\d])([가-힣]+?)(으로|[를와을과로])(?![가-힣])', s):
+        if wrong(jong(m.group(1)), m.group(2)) and not re.fullmatch(C['skip'], m.group(0)):
+            out.append((YEL, m.group(0)))
     return out
 
 
@@ -2281,6 +2693,613 @@ def check_audio(R, root, pages, store, base, scope, only):
                 loudness={f: dict(lufs=m['I'], tp=m['TP'], sec=round(m['dur'], 2)) for f, m in M.items() if m['I'] not in (None, float('-inf'))})
 
 
+# ────────────────────────────── 연표·지도 자료 (T03~T09) ──────────────────────────────
+# 지도 편(episodes/<편>/episode.json)과 짝인 3D 영상 지도(*-timeline*.json)의 원본 자료를 브라우저 없이 본다.
+# 기준값·낱말·확정된 사실은 scripts/qa_rules/timeline_checks.json 에만 있다. 새로 확정된 오류는 그 파일의 checks 에 한 줄만 더한다.
+TL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qa_rules')
+TL_NEED = {'fact_year': ('re', 'year'), 'place': ('re', 'll', 'km'), 'future': ('re', 'before'), 'text': ('re', 'lang'), 'number': ('re', 'unit', 'value')}
+TL_RULE = {'fact_year': 'T06', 'place': 'T07', 'future': 'T03', 'text': 'T04', 'number': 'T05'}
+TL_NAME = {'T03': '뒤의 해를 미리 적음', 'T04': '5개국어·숫자 표기', 'T05': '자막과 녹음이 다름', 'T06': '연도 확인 필요', 'T07': '좌표 확인 필요', 'T08': '한국어 조사가 받침과 어긋남', 'T09': '편마다 다른 자리·함락과 멸망'}
+BC = r'(?:기원전|紀元前|公元前|西元前|(?<![一-鿿])前(?=\s?\d)|B\.?C\.?E?\b)'
+AD = r'(?:기원후|서기|公元[后後]?(?!前)|西元後?(?!前)|西暦|紀元後?(?!前)|A\.?D\.?(?![A-Za-z])|C\.?E\.?\b)'
+ERA_YEAR = re.compile(r'(?:(?P<p>%s|%s)\s*(?:c\.\s*|약\s*|約\s*|约\s*)?)?(?<![\d,.$₩€£])(?P<n>\d{1,4})(?!\d|,\d|\.\d)(?P<c>\s*(?:세기|世紀|世纪|C\b|(?:st|nd|rd|th)(?:[ -][Cc]entur(?:y|ies))?))?(?P<y>\s*[년年])?(?:\s*(?P<s>%s|%s))?' % (BC, AD, BC, AD))
+MONTH = r'(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b\.?'
+TO = re.compile(r'^\s*(?:무렵|경|頃|前後)?\s*[~〜～–—-]\s*(?:c\.\s*|약\s*)?$')
+ALSO = re.compile(r'^\s*[·,・、→]\s*$')
+AFTER_DUR = r'(?!\s*(?:동안|간(?![가-힣])|만에|뒤|후|전(?![쟁투])|넘|이상|가까|을 |의 (?:세월|역사)|여 ?년|짜리|이나))'
+SAID_YEAR = re.compile(r'(?:(?P<p>%s|%s)\s*)?(?<![\d,.$₩€£])(?P<n>\d{1,4})년%s|(?P<p2>%s)\s*(?P<n2>\d{1,4})(?![\d,]|\s*세기)|(?<![\d,.$₩€£])(?<![A-Za-z] )(?P<n3>1\d{3}|20[0-3]\d)(?=\s*(?:[~–—)·:]|$)|\s+[가-힣A-Z‘“])(?!\s*(?:명|척|대|문|km|m|톤|개|여|만|억|원|달러))' % (BC, AD, AFTER_DUR, BC))
+ysay = lambda y: '기원전 %d년' % -y if y < 0 else '%d년' % y
+
+
+def undate(s):
+    """월·일을 지운다: '1095.11.18~28' → '1095', '27 November 1095' → '1095'"""
+    s = re.sub(r'<[^>]+>', '', s or '')
+    s = re.sub(r'\d{1,2}\s*[~〜–—-]\s*(?=\d{1,2}\s*[월月日일])', '', s)
+    s = re.sub(r'(?:음력\s*)?\d{1,2}\s*[월月](?:\s*\d{1,2}\s*[일日])?|\d{1,2}\s*[일日]', '', s)
+    s = re.sub(r'\b\d{1,2}(?:\s*[–-]\s*\d{1,2})?\s+(?=' + MONTH + ')', '', s)
+    s = re.sub(MONTH + r'\s*\d{1,2}(?!\d)(?:\s*[~–-]\s*(?:' + MONTH + r'\s*)?\d{1,2}(?!\d))?,?|' + MONTH + r'(?:\s*[~–-]\s*' + MONTH + ')?', '', s)
+    return re.sub(r'(?<!\d)(\d{3,4})(?:\.\d{1,2}){1,2}(?!\d)(?:\s*[~〜–—-]\s*\d{1,2}(?:\.\d{1,2})?(?![\d년年.]))?', r'\1', s)
+
+
+def year_spans(s):
+    """연도 칸의 글 → [(시작, 끝, 원문, 문제)]. 기원전은 음수, 문제는 ''·'ad'(뒤쪽 서기 표기 누락)·'inv'(시작 > 종료)"""
+    s = re.sub(r'[(（](?![^)）]*\d{3})[^)）]*[)）]', '', undate(s))      # '(장수왕 15년)' 같은 재위 햇수
+    T, out, i, prev, at, pv = [], [], 0, None, 0, 0
+    for m in ERA_YEAR.finditer(s):
+        e = m['p'] or m['s']
+        T.append(dict(a=m.start(), b=m.end(), era=('BC' if re.match(BC, e + '1' if e == '前' else e) else 'AD') if e else None, n=int(m['n']), c=bool(m['c']), w=len(m['n']), sure=bool(e or m['c'] or m['y'] or len(m['n']) >= 3)))
+    val = lambda t, e: ((-t['n'] * 100, -(t['n'] - 1) * 100 - 1) if e == 'BC' else ((t['n'] - 1) * 100 + 1, t['n'] * 100)) if t['c'] else (-t['n'] if e == 'BC' else t['n'],) * 2
+    while i < len(T):
+        a = T[i]
+        b = T[i + 1] if i + 1 < len(T) and TO.match(s[a['b']:T[i + 1]['a']]) else None
+        if not a['sure'] and not (b and b['sure']):
+            i += 1; continue
+        why = ''
+        if not b:
+            e = a['era'] or ('BC' if prev == 'BC' and ALSO.match(s[at:a['a']]) and a['n'] < pv else None)      # 'BC 264 · 241'
+            x, y = val(a, e)
+            out.append((x, y, s[a['a']:a['b']].strip(), '')); prev, at, pv = e, a['b'], a['n']; i += 1; continue
+        if b['c'] and not a['c'] and a['n'] <= 30:                # '11~14세기'
+            a['c'] = True
+        if not b['era'] and a['era'] != 'BC' and not b['c'] and a['w'] >= 3 and b['w'] < a['w']:      # '1592–98'
+            b['n'] = int(str(a['n'])[:a['w'] - b['w']] + str(b['n']).zfill(b['w']))
+        ea, eb = a['era'], b['era']
+        if ea == 'BC' and not eb:
+            eb = 'BC' if val(b, 'BC')[1] >= val(a, 'BC')[0] else 'AD'
+            why = 'ad' if eb == 'AD' else ''
+        elif eb == 'BC' and not ea:
+            ea = 'BC'
+        x, y = val(a, ea)[0], val(b, eb)[1]
+        out.append((x, y, s[a['a']:b['b']].strip(), why or ('inv' if x > y else ''))); prev, at, pv = eb, b['b'], b['n']; i += 2
+    return out
+
+
+def said_years(s):
+    """본문에서 말한 연도 → [(연도, 기원전·서기를 적었나, 원문)]. '49년 뒤' '약 200년' 같은 길이와 '(Lybyer 1915)' 같은 책 연도는 뺀다"""
+    s, out = undate(s), []
+    for m in SAID_YEAR.finditer(s):
+        e, n = m['p'] or m['p2'], int(m['n'] or m['n2'] or m['n3'])
+        if re.search(r'(?:약|지난|무려|거의|총|모두)\s*$|재위 [^,·]*$', s[:m.start()]) or not e and n < 100:
+            continue
+        out.append((-n if e and re.match(BC, e + ('1' if e == '前' else '')) else n, bool(e), m.group(0).strip(), m.end()))
+    return [(y, e, r, bool(re.match(r'[^.。]{0,14}이전', s[z:]))) for y, e, r, z in out]
+
+
+HNUM = {c: i for i, c in enumerate('영일이삼사오육칠팔구')}
+NATIVE = {'한': 1, '두': 2, '세': 3, '네': 4, '다섯': 5, '여섯': 6, '일곱': 7, '여덟': 8, '아홉': 9, '열': 10, '스무': 20, '스물': 20, '서른': 30, '마흔': 40, '쉰': 50}
+
+
+def read_korean(s):
+    """받아쓰기의 한글 수를 숫자로: '천사백구십이 년' → '1492 년', '열세 척' → '13 척'"""
+    def sino(m):
+        big = tot = cur = 0
+        for c in m.group(1):
+            if c in HNUM:
+                cur = HNUM[c]
+            elif c in '십백천':
+                tot += (cur or 1) * {'십': 10, '백': 100, '천': 1000}[c]; cur = 0
+            else:
+                big += (tot + cur or 1) * {'만': 10 ** 4, '억': 10 ** 8}[c]; tot = cur = 0
+        return str(big + tot + cur)
+    unit = r'(?=\s*(?:년|월|일(?![가-힣])|일(?=에|이|부터|까지|의|은|,)|명|척|문|대(?![가-힣])))'
+    s = re.sub(r'유월', '6월', re.sub(r'시월', '10월', s))
+    s = re.sub(r'(?<![가-힣\d])([일이삼사오육칠팔구십백천만억]*[십백천만억][일이삼사오육칠팔구십백천만억]*|[일이삼사오육칠팔구](?=\s*[월일년]))' + unit, sino, s)
+    ten, one = '열|스물|서른|마흔|쉰', '한|두|세|네|다섯|여섯|일곱|여덟|아홉'
+    return re.sub(r'(?<![가-힣])(?:(%s)\s?)?(%s|열|스무|서른|마흔|쉰)(?=\s?(?:명|척|대(?![가-힣])))' % (ten, one), lambda m: str(NATIVE.get(m[1], 0) + NATIVE[m[2]]), s)
+
+
+def key_numbers(s):
+    """날짜와 인원처럼 틀리면 안 되는 수 → {(단위, 값)}"""
+    s, out = read_korean(strip_tags(s)), set()
+    for m in re.finditer(r'((?:' + NUM + r'\s?(?:천만|백만|만|억|천|백)?\s?)+)(?:여\s?)?(년|월|일|명|척|문)(?!간)', s):
+        v = sum(float(a.replace(',', '')) * UNIT.get(u, 1) for a, u in re.findall(r'(' + NUM + r')\s?(천만|백만|만|억|천|백)?', m[1]))
+        out.add((m[2], round(v, 3)))
+    return out
+
+
+def tl_hit(c, text=None, ll=None, year=None):
+    """규칙 한 줄이 이 글(또는 좌표)에 걸리는지. 걸리면 까닭을 돌려준다"""
+    k = c['type']
+    if k == 'place':
+        d = geo_km(ll, c['ll'])
+        return '확정 좌표 [%s, %s]에서 %d km' % (*c['ll'], round(d)) if d > c['km'] else ''
+    text = strip_tags(text)
+    if k == 'text':
+        return '"%s" → %s' % (re.search(c['re'], text)[0], c.get('use', '쓰지 않음')) if re.search(c['re'], text) and re.search(c.get('near', ''), text) else ''
+    if k == 'future':
+        t = re.sub(r'(?:지금|오늘날|현재|뒷날|훗날)[^,.()]{0,12}', '', text)
+        return '%s 이후의 말 "%s"' % (ysay(c['before']), re.search(c['re'], t)[0]) if year is not None and year < c['before'] and re.search(c['re'], t) else ''
+    for part in re.split(r'(?<=[가-힣)])[.?!]\s|→|;|\n| — ', text):
+        if not re.search(c['re'], part):
+            continue
+        if k == 'fact_year':
+            Y = said_years(re.sub(r'(?:기원전 |BC )?\d{3,4}년?\s*[~〜–—]\s*\d{3,4}년?', '', part))      # 생몰년과 기간은 사건의 해가 아니다
+            Y = {-y if c['year'] < 0 < y and not e else y for y, e, _, _ in Y}
+            if Y and c['year'] not in Y:
+                return '%s 이어야 하는데 %s' % (ysay(c['year']), '·'.join(ysay(y) for y in sorted(Y)))
+        else:
+            V = {v for u, v in key_numbers(part) if u == c['unit']}
+            if V and c['value'] not in V:
+                return '{:,.10g}{} 이어야 하는데 {}'.format(c['value'], c['unit'], '·'.join('{:,.10g}'.format(v) for v in sorted(V)))
+    return ''
+
+
+def tl_load(folder=TL_DIR):
+    """규칙 자료를 읽고 스스로 점검한다: 형식, 정규식, 겹친 번호, bad 는 걸리고 ok 는 안 걸리는지"""
+    bad, seen, good = [], set(), []
+    try:
+        TL = json.load(open(os.path.join(folder, 'timeline_checks.json'), encoding='utf-8'))
+    except (OSError, ValueError) as e:
+        return None, ['timeline_checks.json 을 읽을 수 없음: %s' % e]
+    for n, c in enumerate(TL.get('checks', []), 1):
+        w = '%d번째 줄 %s' % (n, c.get('id', '(번호 없음)'))
+        try:
+            lack = [k for k in ('id', 'type', 'bad', 'ok', 'src') + TL_NEED.get(c.get('type'), ()) if k not in c]
+            if c.get('type') not in TL_NEED or lack or c['id'] in seen:
+                bad.append('%s: %s' % (w, '번호가 겹침' if not lack and c.get('type') in TL_NEED else '모르는 type %s' % c.get('type') if c.get('type') not in TL_NEED else '빠진 칸 ' + ', '.join(lack))); continue
+            seen.add(c['id'])
+            a = {k: dict(ll=c[k]) if c['type'] == 'place' else dict(text=c[k], year=c.get('before', 0) - 1) for k in ('bad', 'ok')}
+            if not tl_hit(c, **a['bad']) or tl_hit(c, **a['ok']):
+                bad.append('%s: %s' % (w, 'bad 예를 잡지 못함' if not tl_hit(c, **a['bad']) else 'ok 예가 걸림')); continue
+            good.append(c)
+        except (re.error, TypeError, ValueError, KeyError) as e:
+            bad.append('%s: %s %s' % (w, type(e).__name__, e))
+    TL['checks'] = good
+    return TL, bad
+
+
+def geo_km(p, q):
+    dx = ((p[0] - q[0] + 180) % 360 - 180) * math.cos(math.radians((p[1] + q[1]) / 2))
+    return 111.2 * math.hypot(dx, p[1] - q[1])
+
+
+def land_test(root):
+    """저장소에 있는 가장 자세한 세계 육지 윤곽으로 (육지인가, 해안까지 km)를 재는 함수. 압축 풀기는 assets/core-v3.js 의 decodeGeom 과 같다"""
+    import numpy as np
+    best = ''
+    for f in glob.glob(os.path.join(root, 'episodes', '*', 'episode.json')):
+        g = json.load(open(f, encoding='utf-8')).get('geo') or {}
+        if isinstance(g.get('land'), str) and not g.get('scale') and len(g['land']) > len(best):
+            best = g['land']
+    key = {c: i for i, c in enumerate('0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_')}
+    rings = []
+    for part in re.split('[;|]', best):
+        v = sh = 0; n = []
+        for ch in part:
+            d = key.get(ch)
+            if d is None:
+                continue
+            v |= (d & 31) << sh; sh += 5
+            if not d & 32:
+                n.append((v >> 1) ^ -(v & 1)); v = sh = 0
+        if len(n) >= 6:
+            rings.append(np.cumsum(np.array(n[:len(n) // 2 * 2]).reshape(-1, 2), axis=0) * .01)
+    if not rings:
+        return None
+    A, B = np.concatenate(rings), np.concatenate([np.roll(r, -1, 0) for r in rings])
+
+    def at(ll):
+        x, y = (ll[0] + 180) % 360 - 180, ll[1]
+        c = (A[:, 1] > y) != (B[:, 1] > y)
+        inside = np.count_nonzero(c & (x < (B[:, 0] - A[:, 0]) * (y - A[:, 1]) / np.where(c, B[:, 1] - A[:, 1], 1) + A[:, 0])) % 2 == 1
+        k = np.array([math.cos(math.radians(y)), 1]); a, v, p = A * k, (B - A) * k, np.array([x, y]) * k
+        t = np.clip(((p - a) * v).sum(1) / np.maximum((v * v).sum(1), 1e-12), 0, 1)
+        return inside, float(np.sqrt((((a + v * t[:, None]) - p) ** 2).sum(1).min()) * 111.2)
+    return at
+
+
+def ko_of(v):
+    if isinstance(v, dict):
+        return ko_of(v.get('ko') or v.get('text') or '')
+    return ' '.join(filter(None, map(ko_of, v))) if isinstance(v, list) else v if isinstance(v, str) else ''
+
+
+def ep_records(ep):
+    """지도 원본(episode.json)의 5개국어 묶음"""
+    recs, tr = [], ep.get('i18n') or {}
+
+    def pair(ns, path):
+        a = ns[0]
+        if isinstance(a, str):
+            if HANGUL.search(a) and any(x is not None for x in ns[1:]):
+                recs.append((' '.join(path), rec5([x if isinstance(x, str) else '' for x in ns])))
+        elif isinstance(a, dict):
+            for k in a:
+                v = [n.get(k) if isinstance(n, dict) else None for n in ns]
+                if k == 'legend' and isinstance(v[0], list):
+                    v[0] = [x[1] if isinstance(x, list) and len(x) > 1 else x for x in v[0]]
+                if any(x is not None for x in v[1:]):
+                    pair(v, path + [k])
+        elif isinstance(a, list):
+            for i in range(len(a)):
+                pair([n[i] if isinstance(n, list) and i < len(n) else None for n in ns], path[:-1] + ['%s%d' % (path[-1], i + 1)])
+    for i, s in enumerate(ep.get('scenes') or []):
+        sub = [(tr.get(l, {}).get('scenes') or []) for l in LANGS[1:]]
+        pair([s] + [x[i] if i < len(x) else {} for x in sub], ['%d장면' % (i + 1)])
+    for k in ('flow', 'gloss'):
+        pair([ep.get(k)] + [tr.get(l, {}).get(k) for l in LANGS[1:]], [k])
+
+    def five(o, path):
+        if isinstance(o, dict):
+            if all(isinstance(o.get(l), str) for l in LANGS) and HANGUL.search(o['ko']):
+                recs.append((path, {l: strip_tags(o[l]) for l in LANGS})); return
+            for k, v in o.items():
+                five(v, path)
+        elif isinstance(o, list):
+            v = o[2:] if len(o) == 7 and not isinstance(o[0], str) else o
+            if len(v) == 5 and all(isinstance(x, str) for x in v) and HANGUL.search(v[0]) and not all(HANGUL.search(x) for x in v[1:]):
+                recs.append((path, rec5(v))); return
+            for x in o:
+                five(x, path)
+    for k, w in (('reveal', '재생 글'), ('eraBar', '시대 띠'), ('figures', '인물'), ('audio', '해설 자막')):
+        r = ep.get(k)
+        if k == 'reveal' and isinstance(r, dict) and isinstance(r.get('scenes'), list):
+            for i, s in enumerate(r['scenes']):
+                five(s, '%d장면 재생 글' % (i + 1))
+        else:
+            five(r, w)
+    return recs
+
+
+def tl_cards(ep, film):
+    """연도가 붙은 글을 같은 꼴로: dict(w 자리, kind, y (시작, 끝), labels [5개국어 또는 {'ko'}], body [(칸, 글)], tail [(칸, 글)], name, ll)"""
+    out, tr = [], (ep or {}).get('i18n') or {}
+    for i, s in enumerate((ep or {}).get('scenes') or []):
+        T = {l: (tr.get(l, {}).get('scenes') or [{}] * 99)[i] if i < len(tr.get(l, {}).get('scenes') or [{}] * 99) else {} for l in LANGS[1:]}
+        lab = [dict([('ko', s[k])] + [(l, T[l][k]) for l in T if isinstance(T[l].get(k), str) and T[l][k]]) for k in ('year', 'stepYear', 'tagYear') if isinstance(s.get(k), str)]
+        pins = []
+        for j, p in enumerate(s.get('pins') or []):
+            P = {l: (T[l].get('pins') or [])[j] if isinstance(T[l].get('pins'), list) and j < len(T[l]['pins']) else {} for l in T}
+            pl = [dict([('ko', p[k])] + [(l, P[l][k]) for l in P if isinstance(P[l].get(k), str) and P[l][k]]) for k in ('year', 'yearTxt') if isinstance(p.get(k), str)]
+            sp = [x for d in pl for x in year_spans(d['ko'])]
+            pins.append(dict(w='%d장면 핀 %d %s' % (i + 1, j + 1, p.get('short') or p.get('name', '')), kind='pin', y=(min(x[0] for x in sp), max(x[1] for x in sp)) if sp else None, labels=pl, name=p.get('name', ''), ll=p.get('ll'),
+                             body=[(k, p.get(k) or '') for k in ('name', 'exam')], tail=[('link', p.get('link') or '')], sea=' '.join(str(p.get(k) or '') for k in ('name', 'place'))))
+        sp = [x for d in lab for x in year_spans(d['ko'])]
+        ends = [x[1] for x in sp] + [p['y'][1] for p in pins if p['y']] + ([s['endYear']] if s.get('endYear') else [])
+        txt = [(k, s.get(k) or '') for k in ('title', 'chip', 'step', 'headline', 'lede', 'exam')] + [(k, ' '.join(x) if isinstance(x, list) else x) for k in ('points', 'facts') for x in s.get(k) or []]
+        out.append(dict(w='%d장면' % (i + 1), kind='scene', y=(min(x[0] for x in sp), max(ends)) if sp else None, labels=lab, body=txt, tail=[], name=s.get('title', ''), ll=None))
+        out += pins
+    R = ((ep or {}).get('reveal') or {}).get('scenes')
+    for i, s in enumerate(R if isinstance(R, list) else []):
+        for st in s.get('steps') or [] if isinstance(s, dict) else []:
+            sp = year_spans(st[1][0])
+            out.append(dict(w='%d장면 재생 %s' % (i + 1, st[1][0]), kind='step', grp='s%d' % i, y=(sp[0][0], sp[-1][1]) if sp else None, labels=[dict(zip(LANGS, st[1]))], body=[('글', st[2][0])], tail=[], name='', ll=None))
+    F = []
+    for s in (film or {}).get('scenes') or []:
+        g = s.get('range')
+        rng = {'ko': ko_of(g), **({'en': g['en']} if isinstance(g, dict) and g.get('en') else {})}
+        F.append(dict(w='영상 %s 기간' % s.get('id'), kind='range', y=None, labels=[rng], body=[], tail=[], name='', ll=None))
+        for b in s.get('beats') or []:
+            if isinstance(b.get('year'), (int, float)):
+                n = ko_of(b.get('label'))
+                F.append(dict(w='영상 %s %s %s' % (s.get('id'), b.get('year'), n), kind='beat', grp=s.get('id'), rng=rng['ko'], y=(b['year'],) * 2, labels=[], body=[('자막', ' '.join(filter(None, [ko_of(b.get('name'))] + [ko_of(c) + '.' for c in b.get('captions') or [] if ko_of(c)])))],
+                              tail=[], name=ko_of(b.get('name')), place=n, ll=b.get('pin'), sea=' '.join([n, ko_of(b.get('name')), ko_of(b.get('captions'))])))
+    return out, F
+
+
+def geo_points(o, out, key=''):
+    """자료 속의 모든 [경도, 위도]"""
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if k not in ('geo', 'map2d', 'i18n', 'css', 't', 'engines', 'sink', 'arc', 'cam', 'projection'):
+                geo_points(v, out, k if k in ('ll', 'pin', 'at', 'path', 'paths', 'coords', 'from', 'to', 'landmarks') or key not in ('lanes', 'labpos') else key)
+    elif isinstance(o, list):
+        if len(o) == 2 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in o):
+            if key in ('ll', 'pin', 'at', 'path', 'paths', 'coords', 'from', 'to', 'landmarks', 'lanes', 'labpos'):
+                out.append((key, o))
+        else:
+            for v in o:
+                geo_points(v, out, key)
+    return out
+
+
+def tl_rules(ep, film, cards, recs, TL, zh, land, only='', skip=(), film_text=True):
+    """한 편의 T03·T04·T06·T07. 돌려주는 값은 {규칙: [(심각도, 설명)]}"""
+    out, W, L = defaultdict(list), TL['words'], TL['limits']
+    add = lambda r, sev, *a: out[r].append((sev, ' · '.join(str(x) for x in a if x)))
+    cut = lambda s: strip_tags(s).replace('\n', ' ')[:60]
+    C = [c for c in TL['checks'] if c.get('only', '') in only]
+    sev_of = lambda c: YEL if c.get('sev') == 'yellow' else RED
+    last = {}
+    for c in cards:
+        for d in c['labels']:                                     # T06 연도 칸
+            S = {l: year_spans(t) for l, t in d.items()}
+            for l, v in S.items():
+                for a, b, raw, why in v:
+                    if why == 'inv':
+                        add('T06', RED, c['w'], '%s 시작이 종료보다 늦음 "%s"' % (LANG_KO[l], raw))
+                    elif why == 'ad':
+                        add('T06', YEL, c['w'], '%s 뒤쪽 해에 서기 표기가 없어 거꾸로 읽힘 "%s"' % (LANG_KO[l], raw))
+            base = sorted(x[:2] for x in S['ko'])
+            for l, v in S.items():
+                o = sorted(x[:2] for x in v)
+                if base and o != base and not set(o) - set(base):
+                    add('T06', YEL, c['w'], '%s에 빠진 연도가 있음 "%s" ↔ "%s"' % (LANG_KO[l], d['ko'], d[l]))
+                elif base and o != base:
+                    flip = bool(o) and sorted(abs(y) for x in o for y in x) == sorted(abs(y) for x in base for y in x)
+                    add('T06', RED if flip else YEL, c['w'], '%s 연도가 한국어와 다름%s "%s" ↔ "%s"' % (LANG_KO[l], '(기원전·서기)' if flip else '', d['ko'], d[l]))
+        Y = c['y']
+        if c['kind'] == 'pin' and len(c['labels']) == 2:
+            a, b = (year_spans(d['ko']) for d in c['labels'])
+            if a and b and not any(x[0] <= z[1] and z[0] <= x[1] for x in a for z in b):
+                add('T06', YEL, c['w'], '짧은 연도와 자세한 연도가 다름 "%s" ↔ "%s"' % (c['labels'][0]['ko'], c['labels'][1]['ko']))
+        if c.get('grp') and Y:                                    # 같은 장면 안의 차례
+            if c['grp'] in last and Y[1] < last[c['grp']]:
+                add('T06', YEL, c['w'], '바로 앞 글(%s)보다 이른 해' % ysay(last[c['grp']]))
+            last[c['grp']] = Y[0]
+        if c['kind'] == 'beat':
+            g = year_spans(c['rng'])
+            if g and not any(a <= Y[0] <= b for a, b, *_ in g):
+                add('T06', YEL, c['w'], '장면 기간 "%s" 밖의 해' % c['rng'])
+            ty = said_years(c['body'][0][1])
+            if ty and not any(abs(t[0]) == abs(Y[0]) for t in ty):
+                add('T06', YEL, c['w'], '연도 숫자와 자막의 해가 다름', cut(c['body'][0][1]))
+        for k, t in c['body'] + c['tail']:
+            ty = said_years(t)
+            if Y and Y[1] < 0 and ty and not any(x[1] for x in ty) and ty[0][0] <= -Y[0]:
+                add('T06', YEL, c['w'], '기원전 표기 없는 해 "%s"' % ty[0][2], cut(t))
+        for k, t in c['body']:                                    # T03 그 카드가 가리키는 때보다 뒤
+            late = []
+            for y, e, raw, before in said_years(t):
+                if not Y or before:
+                    continue
+                if y > 0 and not e and Y[0] < 0:                  # 한 번 기원전을 적은 뒤 생략한 해
+                    if Y[1] >= 0 and y <= Y[1]:
+                        continue
+                    y = -y if Y[1] < 0 or y <= -Y[0] else y
+                if y > Y[1] and y not in late:
+                    late.append(y)
+            if late:
+                add('T03', YEL, c['w'], '%s까지의 카드에 %s' % (ysay(Y[1]), '·'.join(map(ysay, late))), cut(t))
+            if c['kind'] in ('step', 'beat') and re.search(W['result'], t):
+                add('T03', YEL, c['w'], '결과를 미리 말함 "%s"' % re.search(W['result'], t)[0], cut(t))
+            for r in C:
+                if r['type'] == 'future' and Y and tl_hit(r, text=t, year=Y[1]):
+                    add('T03', sev_of(r), c['w'], r['id'], tl_hit(r, text=t, year=Y[1]))
+        for r in C:                                               # 확정된 사실: 이름이 붙은 핀과 장면
+            if r['type'] == 'fact_year' and Y and c['kind'] in ('pin', 'beat') and re.search(r['re'], c['name']) and not Y[0] <= r['year'] <= Y[1]:
+                add('T06', sev_of(r), c['w'], r['id'], '%s 이어야 하는데 %s' % (ysay(r['year']), ysay(Y[0])))
+            if r['type'] == 'place' and c['ll'] and re.search(r['re'], c.get('place') or c['name']) and tl_hit(r, ll=c['ll']):
+                add('T07', sev_of(r), c['w'], r['id'], '[%s, %s]' % tuple(c['ll']), tl_hit(r, ll=c['ll']))
+    said = set()                                                  # 확정된 사실: 모든 한국어 글
+
+    def walk(o):
+        if isinstance(o, str):
+            if HANGUL.search(o):
+                said.add(o)
+        elif isinstance(o, dict):
+            for k, v in o.items():
+                if k not in ('geo', 'map2d', 'css', 'i18n'):
+                    walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(ep); walk(film)
+    for r in C:
+        if r['type'] in ('fact_year', 'number'):
+            for t in sorted(said):
+                h = tl_hit(r, text=t)
+                if h:
+                    add(TL_RULE[r['type']], sev_of(r), r['id'], h, cut(t))
+    # T04 · T06 언어 사이
+    for k, t in recs:
+        ko = t.get('ko', '')
+        has = {l: bool(re.search(BC, t[l])) for l in LANGS if re.search(r'\d', t.get(l) or '')}
+        if len(set(has.values())) > 1:
+            add('T06', YEL, k, '기원전 표기가 언어마다 다름: 있음 %s / 없음 %s' % tuple(', '.join(LANG_KO[l] for l in has if has[l] == w) for w in (True, False)), cut(ko))
+        for r in C:
+            h = r['type'] == 'text' and t.get(r['lang']) and tl_hit(r, text=t[r['lang']])
+            if h:
+                add('T04', sev_of(r), r['id'], k, LANG_KO[r['lang']], h)
+    for rule, v in text_rules([x for x in recs if film_text or not x[0].startswith('3D')], zh, skip=skip).items():
+        if rule in ('빈칸', '언어 섞임', '숫자 줄임'):              # 약어와 언어 사이 숫자는 자막 검사가 본다
+            out['T04'] += [(s, '%s: %s' % (rule, m)) for s, m in dict.fromkeys(v)]
+        if rule == '한국어 조사':
+            out['T08'] += dict.fromkeys(v)
+    # T07 좌표
+    pts = geo_points(ep, []) + geo_points(film, [])
+    for k, v in ((ep or {}).get('labels') or {}).items():
+        if isinstance(v, list) and len(v) > 2 and all(isinstance(x, (int, float)) for x in v[1:3]):
+            pts.append(('이름표 ' + k, v[1:3]))
+    own = {tuple(c['ll']): c['w'] for c in cards if c['ll']}
+    for k, p in sorted({(own.get(tuple(p), k), tuple(p)) for k, p in pts}):
+        if abs(p[1]) > 90 or abs(p[0]) > L['wrap_lon']:
+            ok = abs(p[0]) <= 90 and abs(p[1]) <= 180
+            add('T07', RED, k, '[%s, %s] 범위 밖' % p + (' · 경도와 위도가 뒤바뀐 듯' if ok and abs(p[1]) > 90 else ''))
+    P = [c for c in cards if c['ll'] and abs(c['ll'][1]) <= 90]
+    gap = lambda p, q: math.hypot((p[0] - q[0] + 180) % 360 - 180, p[1] - q[1])
+    for c in P:
+        p, rest = c['ll'], [x['ll'] for x in P if x['ll'] != c['ll']]
+        if len(rest) >= 3 and abs(p[0]) <= 90 and min(gap(p, q) for q in rest) > L['swap_far_deg'] and min(gap(p[::-1], q) for q in rest) < L['swap_near_deg']:
+            add('T07', RED, c['w'], '[%s, %s] 경도와 위도가 뒤바뀐 듯' % tuple(p)); continue
+        if not land or c['kind'] == 'beat' and not c['place']:    # 이름 없는 전체 보기 화면
+            continue
+        inside, km = land(p)
+        wet = re.search(W['sea'], c.get('sea', ''))
+        if not inside and km > L['sea_km'] and (not wet or re.search(W['land'], c['name'])):
+            add('T07', YEL, c['w'], '[%s, %s] 해안에서 %d km 떨어진 바다' % (*p, round(km)), '바다에서 일어난 일이라는 말이 없음')
+        elif inside and km > L['inland_km'] and re.search('해전|앞바다|해협', c['name']):
+            add('T07', YEL, c['w'], '[%s, %s] 해안에서 %d km 안쪽 육지' % (*p, round(km)), '바다에서 일어난 일')
+    return out, sum(1 for _, p in pts if abs(p[0]) > 180)
+
+
+def tl_across(cards, films, TL):
+    """편과 편 사이: 같은 사건의 다른 연도(T06), 같은 지명의 먼 좌표(T07)"""
+    ev, pl, out = defaultdict(dict), defaultdict(dict), defaultdict(list)
+    E = '(?:' + TL['words']['event'] + ')'
+    name = re.compile(r'(?:제?\d+차 )?[가-힣]{2,}(?: [가-힣]{1,6})? ?' + E + r'(?![가-힣])')
+    for slug, cs in cards.items():
+        for c in cs:
+            if c['y'] and c['kind'] in ('pin', 'beat'):
+                for m in name.finditer(c['name']):
+                    ev[m.group(0).replace(' ', '')]['%s %s' % (slug, c['w'])] = c['y']
+            for k, t in c['body']:
+                for m in re.finditer(r'((?:기원전 |BC )?\d{3,4})년(?: \d+월)?(?: \d+일)? (' + name.pattern + ')', strip_tags(t)):
+                    y = int(re.sub(r'\D', '', m[1])) * (-1 if re.match(BC, m[1]) else 1)
+                    ev[m[2].replace(' ', '')]['%s %s' % (slug, c['w'])] = (y, y)
+            if c.get('place') and c['ll']:
+                pl[c['place']]['%s %s' % (slug, c['w'])] = c['ll']
+    for f, d in films.items():
+        th = d.get('theme') or {}
+        for src in (d.get('cities'), th.get('cities'), th.get('hubs')):
+            for x in (src.values() if isinstance(src, dict) else src or []):
+                for z in x if isinstance(x, list) else [x]:
+                    if isinstance(z, dict) and z.get('at') and ko_of(z.get('name')):
+                        pl[ko_of(z['name'])]['%s 도시' % f] = z['at']
+    for n, v in ev.items():
+        if max(a for a, _ in v.values()) > min(b for _, b in v.values()):
+            out['T06'].append((YEL, '같은 사건 "%s"의 해가 다름: %s' % (n, ' / '.join('%s %s' % (k, ysay(a)) for k, (a, b) in v.items()))))
+    for n, v in pl.items():
+        if n in TL['same_name'] or re.search(TL['words']['sea'], n):
+            continue
+        d, a, b = max(((geo_km(v[a], v[b]), a, b) for a in v for b in v), key=lambda z: z[0])
+        if d > TL['limits']['same_place_km'] and not re.search('해전|환초|급강하|두 함대', a + b) and not any(c['type'] == 'place' and re.search(c['re'], n) for c in TL['checks']):
+            out['T07'].append((YEL, '같은 지명 "%s"의 자리가 %d km 떨어짐: %s %s / %s %s' % (n, round(d), a, v[a], b, v[b])))
+    return out
+
+
+def voice_check(root, key, ep):
+    """T05 받아쓰기(scripts/qa_rules/transcripts/<편>.json)가 있는 편만: 길이, 문장 수, 날짜·인원.
+    {"scenes": [{"no": 3, "duration": 41.2, "caption": ["자막 수정안 문장", …], "heard": ["받아쓰기 문장", …]}]}
+    caption 을 비우면 episode.json 의 audio.cues.ko 를 자막으로 본다. 파일이 없으면 None"""
+    f = os.path.join(root, 'scripts', 'qa_rules', 'transcripts', key + '.json')
+    if not os.path.exists(f):
+        return None
+    bad, au = [], (ep or {}).get('audio') or {}
+    tpl, cues = (au.get('narration') or {}).get('*'), (au.get('cues') or {}).get('ko') or []
+    for s in json.load(open(f, encoding='utf-8')).get('scenes', []):
+        n, w = s['no'], '%d장면' % s['no']
+        mp3 = os.path.normpath(os.path.join(root, 'episodes', key, tpl.replace('{nn}', '%02d' % n).replace('{n}', str(n)))) if tpl else ''
+        if not os.path.isfile(mp3) or not os.path.getsize(mp3):
+            bad.append((YEL, '%s: 녹음 파일이 없어 길이를 견주지 못함' % w))
+        elif s.get('duration'):
+            p = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp3], capture_output=True, text=True).stdout.strip()
+            d = abs(float(p or 0) - s['duration'])
+            if d >= SYNC_YEL:
+                bad.append((RED if d >= SYNC_RED else YEL, '%s: 받아쓴 녹음 %.1f초 ↔ 지금 녹음 %.1f초' % (w, s['duration'], float(p or 0))))
+        cap, heard = s.get('caption') or [r[2] for r in (cues[n - 1] if n <= len(cues) else [])], s.get('heard') or []
+        if not cap or not heard:
+            bad.append((YEL, '%s: %s 글이 없어 견주지 못함' % (w, '자막' if not cap else '받아쓰기'))); continue
+        if len(cap) != len(heard):
+            bad.append((YEL, '%s: 문장 수가 다름 자막 %d ↔ 녹음 %d' % (w, len(cap), len(heard))))
+        a, b = key_numbers('\n'.join(cap)), key_numbers('\n'.join(heard))
+        if a != b:
+            say = lambda z: ', '.join('{:,.10g}{}'.format(v, u) for u, v in sorted(z)) or '없음'
+            bad.append((RED, '%s: 날짜·인원이 다름 자막에만 %s ↔ 녹음에만 %s' % (w, say(a - b), say(b - a))))
+    return bad
+
+
+def timeline_events(root):
+    """공개 페이지에 압축해 넣은 연표(지구 타임머신의 772개 사건). [{id, y, lon, lat, m, t}]"""
+    p = os.path.join(root, 'museum', 'earth-time-machine-3d.html')
+    m = os.path.exists(p) and re.search(r'id="d-hist"[^>]*>([^<]+)<', open(p, encoding='utf-8').read())
+    if not m:
+        return []
+    rec = lambda v: dict(zip(LANGS, v if isinstance(v, list) else [''] * 5))
+    return [dict(id='v%d' % i, y=e[0], lon=e[1], lat=e[2], m=rec(e[4]), t={l: '%s\n%s' % (a, b) for l, a, b in zip(LANGS, e[5], e[6])})
+            for i, e in enumerate(json.loads(gzip.decompress(base64.b64decode(m.group(1))))['ev'])]
+
+
+def timeline_file(path):
+    """저장소 밖에 따로 둔 연표 JSON. --events 로 검사한다"""
+    low = {'zh-TW': 'zh-tw', 'zh-CN': 'zh-cn'}
+    g = lambda d: {l: (lambda v: '\n'.join(v) if isinstance(v, list) else v)((d or {}).get(low.get(l, l)) or '') for l in LANGS}
+    return [dict(id='%s:%s' % (e['l'], e['id']), y=e['hist_year'], lon=e['x'], lat=e['y'], m=g(e.get('m')), t=g(e['t'])) for e in json.load(open(path, encoding='utf-8'))['events']]
+
+
+def event_rules(ev, TL):
+    """T09·T08. 여러 편의 사건을 모은 연표: {번호: [(심각도, 설명)]}"""
+    out, S, F = {'T09': [], 'T08': []}, TL['same_event'], TL['fall_vs_end']
+    sev_of = lambda c: YEL if c.get('sev') == 'yellow' else RED
+    at = lambda e: '%s [%s, %s]' % (e['id'], e['lon'], e['lat'])
+    far = lambda L: max(((geo_km((a['lon'], a['lat']), (b['lon'], b['lat'])), a, b) for i, a in enumerate(L) for b in L[i + 1:]), key=lambda x: x[0], default=(0, 0, 0))
+    place, skip = defaultdict(list), set(S['homonyms']) | {x['place'] for x in S['ok']}
+    for e in ev:
+        e['ko'] = '%s\n%s' % (e['m']['ko'] or '', e['t']['ko'])
+        if e['m']['ko'] and e['m']['ko'] not in skip and not re.search(S['wide'], e['m']['ko']):
+            place[e['m']['ko']].append(e)
+    for n, L in sorted(place.items()):
+        d, a, b = far(L)
+        if d > S['place_km']:
+            out['T09'].append((YEL, '같은 지명 %s: %s ↔ %s %.0f km' % (n, at(a), at(b), d)))
+    for p in S['pairs']:
+        d, a, b = far([e for e in ev if e['y'] == p['year'] and re.search(p.get('place', ''), e['m']['ko'] or '') and all(re.search(w, e['ko']) for w in p['words'])])
+        if d > p['km']:
+            out['T09'].append((p['sev'], '같은 사건 %s(%s): %s ↔ %s %.0f km (허용 %d km)' % (p['id'], ysay(p['year']), at(a), at(b), d, p['km'])))
+    for e in ev:
+        for r in TL['checks']:                                   # 지명 칸은 오늘날 위치를 적기도 해서 제목과 설명만 본다
+            if r['type'] == 'future' and tl_hit(r, text=e['t']['ko'], year=e['y']):
+                out['T09'].append((sev_of(r), '%s %s: %s' % (e['id'], ysay(e['y']), tl_hit(r, text=e['t']['ko'], year=e['y']))))
+            if r['type'] == 'text' and not r.get('only') and tl_hit(r, text=e['t'].get(r['lang']) or ''):
+                out['T09'].append((sev_of(r), '%s %s: %s' % (e['id'], LANG_KO[r['lang']], tl_hit(r, text=e['t'][r['lang']]))))
+        for x in F['states']:
+            if x['end'] == e['y'] or abs(e['y'] - x['end']) > 80 or not re.search(x['state'], e['ko']):
+                continue
+            for s in re.split(r'(?<=[.!?])\s+|\n', e['t']['ko']):
+                if re.search(F['end_words'], s) and not re.search('[가-힣]+ (?:왕조|왕국)', re.sub(x['state'], '', s)):
+                    out['T09'].append((x['sev'], '%s %s: %s 멸망은 %s. %s "%s"' % (e['id'], ysay(e['y']), x['state'], ysay(x['end']), x.get('note', ''), s[:50])))
+        out['T08'] += [(v, '%s: "%s"' % (e['id'], w)) for v, w in particles(e['ko'])]
+    return {k: list(dict.fromkeys(v)) for k, v in out.items()}
+
+
+def check_events(R, ev, TL, page):
+    if not ev:
+        return R.add('연표', YEL, page, 'T09 연표를 읽지 못함', '저장 형식이 바뀌었을 수 있습니다. timeline_events 를 확인하세요.')
+    for k, v in event_rules(ev, TL).items():
+        v.sort(key=lambda z: RANK[z[0]])
+        R.add('연표', v[0][0] if v else GRN, page, '%s %s %d건' % (k, TL_NAME[k], len(v)) if v else '%s 사건 %d개 이상 0' % (k, len(ev)), '', [m for _, m in v])
+
+
+def check_timeline(R, root, pages, film_text=True, folder=TL_DIR):
+    """T03~T07. 지도 편마다 규칙별로 한 줄, 편 사이 비교는 '사이트 전체' 에"""
+    TL, bad = tl_load(folder)
+    if bad:
+        R.add('연표', RED, '사이트 전체', 'T06 규칙 자료 timeline_checks.json 오류 %d건' % len(bad), '이 줄들은 검사에 쓰이지 않았습니다. 고친 뒤 다시 실행하세요.', bad)
+    if not TL:
+        return
+    zh = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usan_qa_zh.json'), encoding='utf-8'))
+    land, allc, films, none, maps = land_test(root), {}, {}, [], [p for p in pages if p['kind'] == 'map']
+    for pg in maps:
+        slug = os.path.basename(pg['path'])[:-5]
+        key = slug[:-4]
+        ep = os.path.join(root, 'episodes', key, 'episode.json')
+        ep = json.load(open(ep, encoding='utf-8')) if os.path.exists(ep) else None
+        fk = {'roman-empire': 'roman', 'exploration': 'discovery'}.get(key, FILM.get(key, key))
+        ff = next((f for f in (os.path.join(root, fk + x) for x in ('-timeline-v2.json', '-timeline.json', '-empire-3d.html')) if os.path.exists(f)), None)
+        film = film_json(ff) if ff else None
+        tag = '%s (%s)' % (pg['name'], pg['path'])
+        if not ep and not film:
+            R.add('연표', YEL, tag, 'T06 연표 자료를 찾지 못해 검사하지 못함', 'episodes/%s/episode.json 이나 3D 영상 자료가 없습니다.' % key); continue
+        recs = ep_records(ep) if ep else []
+        if film:
+            recs += parallel_records(root, ['discovery-timeline-v2%s.json' % x for x in ('', '.en', '.ja', '.zh-tw', '.zh-cn')], ('hook', 'scenes', 'end'), '3D 자막') if fk == 'discovery' else film_records(root, fk)
+        a, b = tl_cards(ep, film)
+        allc[key] = a + b
+        if film:
+            films[key] = film
+        out, wrap = tl_rules(ep, film, a + b, recs, TL, zh, land, slug, [e[2] for e in EXEMPT if e[0] != 'E02' and e[1] == slug], film_text)
+        v = voice_check(root, key, ep)
+        if v is None:
+            if '*' in (((ep or {}).get('audio') or {}).get('narration') or {}):
+                none.append(key)
+        else:
+            out['T05'] += v
+        for rule in sorted(out):
+            v = sorted(dict.fromkeys(out[rule]), key=lambda z: RANK[z[0]])
+            if v:
+                R.add('연표', v[0][0], tag, '%s %s %d건' % (rule, TL_NAME[rule], len(v)), '', [m for _, m in v])
+        if not any(out.values()):
+            R.add('연표', GRN, tag, 'T06 연표 자료 이상 0', '')
+        R.rows[-1]['detail'] = '카드 %d장 · 5개국어 %d묶음%s%s' % (len(a + b), len(recs), ' · 날짜변경선을 넘겨 적은 경도 %d곳(정상)' % wrap if wrap else '', '' if land else ' · 육지 윤곽이 없어 바다·육지는 보지 못함')
+    tm = next((p for p in pages if p['path'].endswith('earth-time-machine-3d.html')), None)
+    if tm:
+        check_events(R, timeline_events(root), TL, '%s (%s)' % (tm['name'], tm['path']))
+    for rule, v in tl_across(allc, films, TL).items():
+        R.add('연표', YEL, '사이트 전체', '%s 편마다 다른 값 %d건' % (rule, len(v)), '', [m for _, m in v])
+    if none:
+        R.add('연표', YEL, '사이트 전체', 'T05 받아쓰기가 없어 녹음과 견주지 못함 %d편' % len(none), '정상이라는 뜻이 아닙니다. scripts/qa_rules/transcripts/<편>.json 을 넣으면 검사합니다.', [', '.join(none)])
+
+
 # ────────────────────────────── 리포트 ──────────────────────────────
 def write_report(R, out, meta):
     os.makedirs(os.path.join(out, 'captures'), exist_ok=True)
@@ -2443,18 +3462,32 @@ def run(args):
         if srv:
             srv.shutdown()
         return R, Counter(x['sev'] for x in R.rows)
+    if args.timeline or args.spec:
+        check_timeline(R, root, pages)
+    if args.timeline:
+        if srv:
+            srv.shutdown()
+        for x in sorted(R.rows, key=lambda x: (x['page'], x['title'])):
+            print('%s %s · %s%s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], x['page'], '\n   (' + x['detail'] + ')' if x['detail'] else '', ''.join('\n      ' + i for i in x['items']) + ('\n      … %d건 더' % x['more'] if x['more'] else '')))
+        cnt = Counter(x['sev'] for x in R.rows)
+        print('연표 검사 T03~T09: 🔴 %d · 🟡 %d · 🟢 %d · %.1f초' % (cnt[RED], cnt[YEL], cnt[GRN], time.time() - t0))
+        if cnt[RED]:
+            sys.exit(1)
+        return R, cnt
     if args.spec:
         asyncio.run(run_browser(R, args, base, [p for p in pages if p['kind'] in ('main', 'map') or p['path'] == SPEC_WORK]))
         old_mark_static(R, root)
+        note_static(R, root)
         loader_spec(root, R)
         color_spec(root, R)
         pwa_static(R, root)
         sign_static(R, root)
+        back_static(R, root)
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
         for x in sorted(R.rows, key=lambda x: x['title']):
-            print('%s %s%s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], ' · ' + x['page'] if re.match(r'S\d\d ', x['title']) else '', ''.join('\n      ' + i for i in x['items'][:12])))
+            print('%s %s%s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], ' · ' + x['page'] if re.match(r'[SV]\d\d |T0[3-7] ', x['title']) else '', ''.join('\n      ' + i for i in x['items'][:12])))
         print('CLAUDE.md 8장과 번호 일치' if not miss and not extra else '🔴 CLAUDE.md 에 없는 번호 %s · 검사기에 없는 번호 %s' % (miss, extra))
         if any(x['sev'] == RED for x in R.rows) or miss or extra:
             sys.exit(1)
@@ -2477,12 +3510,15 @@ def run(args):
         store = asyncio.run(run_browser(R, args, base, pages))
     if args.scope == 'all' and not args.only:
         old_mark_static(R, root)
+        note_static(R, root)
         loader_spec(root, R)
         color_spec(root, R)
         pwa_static(R, root)
         sign_static(R, root)
+        back_static(R, root)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
+    check_timeline(R, root, pages, film_text=False)               # 영상 자막의 5개국어는 바로 위 check_subs 가 이미 봤다
     R.add('규격', GRN, '사이트 전체', '사람이 승인한 검사 예외 %d건' % len(EXEMPT), 'CLAUDE.md 8장', ['%s %s %s: %s' % e for e in EXEMPT])
     print('④ 음성', flush=True)
     audio = check_audio(R, root, pages, store, base, args.scope, args.only)
@@ -2513,7 +3549,7 @@ def selftest(args):
 <div id="sci3"><ul>''' + li('dup1') + li('b') + '</ul></div><span id="sci3N">7편</span><div id="mus3"><ul>' + li('dup1') + '</ul></div><span id="mus3N">1편</span><span id="mw3N">1</span>' + '''
 <button data-sub="wars" data-mark-theme="world" style="display:none">w</button><button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
     scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
-    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
+    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><span style="position:fixed;right:4px;top:400px">장면을 이해하기 위한 모식 재현</span><button class="usn-gear-b" style="position:fixed;right:0;top:396px;width:44px;height:30px">⚙</button><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
 <svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg><svg id="oldsign" width="30" height="30" viewBox="0 0 34 36"><path style="fill:#EDBE4F" d="M3 24C3 15.5 9 10.5 17 10.5S31 15.5 31 24z"/></svg>
 <div id="box" style="position:fixed;inset:60px 0 0;background:#aab"></div><div id="mapbox" style="position:fixed;left:0;top:300px;width:200px;height:90px;border-radius:18px 18px 0 0;pointer-events:none"></div><div id="descHead" style="position:absolute;left:0;top:500px;width:300px"><b>설명</b><button id="descMinus" style="margin-left:150px">−</button><button id="descReset">↺</button><button id="descPlus">+</button></div><b class="usn-wm" style="position:absolute;top:600px;border:1px solid">x</b><script>
 setInterval(function(){var m=document.getElementById('mapbox');m.style.height=m.style.height==='90px'?'130px':'90px'},300);
@@ -2531,7 +3567,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     w('sw.js', "var MEDIA = /\\.(mp4)$/i; self.addEventListener('install', function () {});")      # P01: mp3 를 빼먹은 서비스 워커. manifest.json 과 사이트맵은 일부러 두지 않는다
     w('favicon.ico', b'', 'wb')                                 # 일반 크롬은 스스로 찾는다. 없으면 정상 페이지에 404 가 찍힌다
     w('favicon.ico', '')   # 크롬이 스스로 찾는 파일. 없으면 정상 페이지가 가끔 404 로 잡힌다
-    w('specials/bad-3d.html', head % '나쁜 스페셜' + '<meta name="usan-theme" content="world"><!-- usannote_intro_gold.mp4 --><button id="play" aria-label="재생">재생</button><div id="uwb"><div class="uwb-box usn-morph is-open" style="position:fixed;top:40px;right:60px;width:160px;height:90px"><button class="usn-gear-b" style="position:absolute;top:0;right:0;width:52px;height:52px" onclick="this.n=!this.n;this.firstChild.style.rotate=this.n?&quot;90deg&quot;:&quot;0deg&quot;"><svg style="transition:rotate .42s"></svg></button><i class="usn-gear-plate" style="display:block;width:160px;height:90px"></i></div></div><div id="filters" style="position:fixed;top:180px">시대</div><small style="position:fixed;right:8px;bottom:8px">usannote.com</small></body></html>')
+    w('specials/bad-3d.html', head % '나쁜 스페셜' + '<meta name="usan-theme" content="world"><div role="dialog" hidden></div><script>addEventListener("popstate",function(){})</script><!-- usannote_intro_gold.mp4 --><button id="play" aria-label="재생">재생</button><div id="uwb"><div class="uwb-box usn-morph is-open" style="position:fixed;top:40px;right:60px;width:160px;height:90px"><button class="usn-gear-b" style="position:absolute;top:0;right:0;width:52px;height:52px" onclick="this.n=!this.n;this.firstChild.style.rotate=this.n?&quot;90deg&quot;:&quot;0deg&quot;"><svg style="transition:rotate .42s"></svg></button><i class="usn-gear-plate" style="display:block;width:160px;height:90px"></i></div></div><div id="filters" style="position:fixed;top:180px">시대</div><small style="position:fixed;right:8px;bottom:8px">usannote.com</small></body></html>')
     for l in LANGS:
         w('specials/bad/%s.srt' % l, '1\n00:00:01,000 --> 00:00:04,000\n%s\n\n2\n00:00:03,000 --> 00:00:05,000\n%s\n' % (({'ko': '첫 줄', 'en': 'Line'}.get(l, '一行目です' if l == 'ja' else '第一行'),) * 2))
     ff = lambda f, *a: (os.makedirs(os.path.dirname(os.path.join(d, f)), exist_ok=True), subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a, os.path.join(d, f)], check=True))
@@ -2550,31 +3586,79 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     w('episodes/badmap/episode.json', json.dumps(dict(audio=dict(narration={'*': '../../audio/badmap/scene-{nn}.mp3'}, cues=dict(ko=[row, [[r[0] + 1.2, r[1] + 1.2] + r[2:] for r in row][:5], row], md5=[hsh[0], hsh[1], '00000000'])),
                                                    scenes=[dict(lede='짧다. 이 문장은 앞 문장보다 훨씬 길어서 읽는 데 시간이 오래 걸린다.', points=['끝.'], exam='')] * 4), ensure_ascii=False))
     COSMIC.add('bad-3d')
+    # T03~T07: 일부러 어긴 연표 원본. 육지는 경도 0~40 · 위도 20~60 네모 하나
+    A64 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
+    def enc(v):
+        v, o = v * 2 if v >= 0 else -v * 2 - 1, ''
+        while v > 31:
+            o += A64[v & 31 | 32]; v >>= 5
+        return o + A64[v]
+    five = lambda ko, en, ja, tw, cn: dict(zip(LANGS, (ko, en, ja, tw, cn)))
+    pin = lambda name, year, ll, exam='', txt=None, place='': dict(name=name, short=name, year=year, yearTxt=txt or year, ll=ll, exam=exam, link='', place=place)
+    w('episodes/bad/episode.json', json.dumps(dict(
+        geo=dict(land=''.join(map(enc, (0, 2000, 4000, 0, 0, 4000, -4000, 0)))), audio=dict(narration={'*': '../../audio/badmap/scene-{nn}.mp3'}),
+        scenes=[dict(year='BC 300~BC 400', tagYear='기원전 211 — 330년', title='시험 장면', lede='로마가 이탈리아에서 일어섰다', exam='병사 이야기', pins=[
+            pin('거꾸로 도시', '100', [25, 130]), pin('하틴 전투', '1178', [10, 30], '1178년 하틴 전투가 벌어졌다.'), pin('내륙 도시', '1200', [-30, 40]), pin('먼 해전', '1200', [20, 40]),
+            pin('미래 도시', '1400', [12, 41], '1400년에 세웠고 1453년 이스탄불이 되었다.'), pin('기원전 도시', 'BC 300', [13, 42], '이 도시는 290년에 무너졌다.'), pin('가나 조약', '1500', [14, 43]), pin('정상 도시', '1500~1510', [15, 44], '1500년에 세워 1510년에 커졌다.')]),
+                dict(year='1700', title='다음', pins=[pin('가나 조약', '1520', [14, 43])])],
+        reveal=dict(scenes=[dict(steps=[[0, ['1700년', '1700', '1700年', '1700年', '1700年'], ['첫 글이다.', 'First.', '最初の文です。', '第一句話。', '第一句话。']], [50, ['1650년', '1650', '1650年', '1650年', '1650年'], ['둘째 글이다.', 'Second.', '二つ目の文です。', '第二句話。', '第二句话。']]])]),
+        i18n={l: dict(scenes=[dict(tagYear=t, lede=x, exam=e)]) for l, t, x, e in (('en', '211–330 BC', '', '20k soldiers'), ('ja', '紀元前211〜紀元後330年', 'ローマの始まり', '兵士の話'), ('zh-TW', '西元前211—西元330年', '罗马的开始这里', '士兵的故事'), ('zh-CN', '公元前211—公元330年', '罗马的开始', '士兵的故事'))}), ensure_ascii=False))
+    w('bad-timeline.json', json.dumps(dict(scenes=[dict(id='s', range=dict(ko='1600 — 1650년', en='1600 – 1650'), beats=[dict(year=1610, label=dict(ko='가'), name=dict(ko='정상'), captions=[dict(ko='1610년에 시작했다')], pin=[10, 30]), dict(year=1605, label=dict(ko='나'), name=dict(ko='순서'), captions=[dict(ko='1606년에 결국 패배했다')], pin=[11, 31]), dict(year=1700, label=dict(ko='가'), name=dict(ko='밖'), captions=[], pin=[30, 50])])]), ensure_ascii=False))
+    w('scripts/qa_rules/transcripts/bad.json', json.dumps(dict(scenes=[dict(no=1, duration=14.0, caption=['1492년 10월 12일에 90명이 닿았다.', '끝이다.'], heard=['천사백구십이 년 시월 십일일에 아흔 명이 닿았다.'.replace('아흔', '구십')])])))
+    w('tl/timeline_checks.json', json.dumps(dict(words={}, limits={}, checks=[dict(id='X1', type='fact_year', re='가', year=1, bad='가', ok='가', src='x'), dict(id='X2', type='모름'), dict(id='X3', type='place', re='가'), dict(id='X4', type='text', lang='ko', re='(', bad='(', ok='', src='x')])))
+    sp = lambda t: [x[:2] + (x[3],) for x in year_spans(t)]
+    tl = [sp('BC 4~AD 30') == [(-4, 30, '')], sp('기원전 336~334년') == [(-336, -334, '')], sp('211 BC – AD 330') == [(-211, 330, '')], sp('1592–98') == [(1592, 1598, '')], sp('September 17 – October 6, 1939') == [(1939, 1939, '')], sp('BC 264 · 241') == [(-264, -264, ''), (-241, -241, '')],
+          sp('11~14세기') == [(1001, 1400, '')], sp('기원전 108~1세기') == [(-108, -1, '')], sp('475년 (장수왕 63년)') == [(475, 475, '')], sp('1945年9月2日 午前9時頃') == [(1945, 1945, '')], sp('1095.11.18~28') == [(1095, 1095, '')], sp('1700~1600') == [(1700, 1600, 'inv')], sp('기원전 211 — 330년') == [(-211, 330, 'ad')],
+          said_years('약 200년을 싸웠고 49년 뒤 끝났다(Lybyer 1915)') == [], [x[0] for x in said_years('기원전 509년과 1453년 함락')] == [-509, 1453],
+          key_numbers('천사백구십이 년 시월 십이일, 천이백오십만 명과 열세 척') == {('년', 1492), ('월', 10), ('일', 12), ('명', 12500000), ('척', 13)}, key_numbers('1492년 10월 12일, 1,250만 명과 13척') == {('년', 1492), ('월', 10), ('일', 12), ('명', 12500000), ('척', 13)},
+          tl_hit(dict(type='fact_year', re='귀주대첩', year=1019), text='귀주대첩을 이끈 고려 문신 · 948~1031') == '',
+          len(tl_load(os.path.join(d, 'tl'))[1]) == 4, tl_load()[1] == []]
     w('discovery-3d.html', head % '나쁜 영상' + '<p>⚙ 도 서명도 없는 영상 쪽</p></body></html>')   # S12·S13
+    w('crusades-3d.html', head % '나쁜 십자군 영상' + "<script>var BRAND=text('usannote.com',{size:28,mark:'M32 19.15'});</script></body></html>")   # S12
     zh = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usan_qa_zh.json'), encoding='utf-8'))
     one = lambda s, **k: bool(text_rules([('k', {'ko': s, 'en': s})], zh, **k).get('숫자 줄임'))
     t01 = [one('별동대 30만 5천 명') is False, one('Casualties passed 5 million') is False, one('인구 5M') is True, one('20k 병력') is True, one('13.8 Gyr') is True,
            one('38만 년 전', cosmic=True) is True, one('138억 년 전') is True, one('3×10⁸ m', cosmic=True) is True, one('13,800,000,000년', cosmic=True) is False]
+    V = lambda i, y, lon, lat, m, t: dict(id=i, y=y, lon=lon, lat=lat, m=dict.fromkeys(LANGS, m), t=dict.fromkeys(LANGS, t))
+    TL0 = tl_load()[0]
+    tb = {k: ' '.join(m for _, m in v) for k, v in event_rules([
+        V('a', 1258, 44.4, 33.3, '바그다드', '몽골군이 바그다드를 함락했다.'), V('b', 1258, 46.4, 33.3, '이라크 바그다드', '도시가 함락됐다.'), V('c', 166, 107.7, 16.7, '일남', '사절이 왔다.'), V('d', 166, 107.1, 16.7, '일남', '금이 닿았다.'),
+        V('e', 900, 29, 41, '보스포루스', '이스탄불에 상인이 모였다.'), V('f', 1276, 120.2, 30.3, '임안', '임안이 함락되고 남송이 멸망했다.'), V('h', 215, 117.3, 31.9, '합비', '결사대 800명로 흔들었다.')], TL0).items()}
+    fine = event_rules([V('a', 1258, 44.4, 33.3, '바그다드', '몽골군이 바그다드를 함락했다.'), V('b', 1258, 44.5, 33.3, '바그다드', '도시가 함락됐다.'), V('c', -335, 23.3, 38.3, '테베', '가을에 헐렸다.'), V('d', -1274, 32.6, 25.7, '테베', '항로와 마을이 있는 도시.'),
+                        V('e', 900, 29, 41, '콘스탄티노폴리스', '지금의 이스탄불이다.'), V('f', 1279, 113, 22, '애산', '남송이 멸망했다.'), V('g', 1276, 120.2, 30.3, '임안', '남송의 수도 임안이 함락됐다.'), V('h', -338, 22.8, 38.5, '카이로네이아', '카이로네이아에서 기병 2,000명으로 이겼다.')], TL0)
+    t89 = {'T09 자리·이름·멸망': all(x in tb['T09'] for x in ('baghdad-1258', '일남', '이스탄불', '남송 멸망은')), 'T08 조사': '800명로' in tb['T08'] and '한국어 조사' in text_rules([('k', {'ko': '군사 800명로'})], zh), 'T08·T09 오탐': not any(fine.values())}
     name = text_rules([('k', {'ko': '이적', 'zh-CN': '唐朝李勣'})], zh), text_rules([('k', {'ko': '이적', 'zh-CN': '唐朝李勣'})], zh, skip=['李勣'])
-    a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
+    a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'timeline': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
     want = {'404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'\[S12\].*채움 없음', 'S13': r'\[S13\].*빠짐 5건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
-            'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
+            'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'십자군 전쟁 3D.*\[S12\].*그림 안 서명 채움 없음', 'S13': r'\[S13\].*빠짐 5건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
+            'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
-            'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'A03 시각표 없음': r'\[A03\] 시각표가 없어.* 1장면.*4장면: 최대 약', 'W03': r'red\|점토 작품.*\[W03\].*BLOCK'}
+            'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'T03 미래 연도': r'나쁜 지도.*\[T03\].*미래 도시 · 1400년까지의 카드에 1453년', 'T03 미래의 말': r'\[T03\].*G010 · 1453년 이후의 말 "이스탄불"', 'T03 결과': r'\[T03\].*결과를 미리 말함 "결국 패배"',
+            'T04 빈칸': r'\[T04\].*빈칸: 1장면 lede · 영어 없음', 'T04 간체 섞임': r'\[T04\].*언어 섞임: 1장면 lede · 번체에 간체', 'T04 축약': r'\[T04\].*숫자 줄임: 1장면 exam · 영어 "20k"', 'T05 날짜': r'\[T05\].*자막에만 12일 ↔ 녹음에만 11일', 'T05 문장 수': r'\[T05\].*자막 2 ↔ 녹음 1', 'T05 길이': r'\[T05\].*14\.0초 ↔ 지금 녹음 11\.',
+            'T06 시작>종료': r'연표\|red\|나쁜 지도.*\[T06\].*시작이 종료보다 늦음 "BC 300~BC 400"', 'T06 서기 누락': r'\[T06\].*서기 표기가 없어 거꾸로 읽힘 "기원전 211 — 330년"', 'T06 언어 사이': r'\[T06\].*영어 연도가 한국어와 다름\(기원전·서기\)', 'T06 기원전 누락': r'\[T06\].*기원전 도시 · 기원전 표기 없는 해 "290년"', 'T06 확정 연도': r'\[T06\].*하틴 전투 · G001 · 1187년 이어야 하는데 1178년', 'T06 차례': r'\[T06\].*재생 1650년 · 바로 앞 글\(1700년\)보다 이른 해',
+            'T06 기간 밖': r'\[T06\].*영상 s 1700 가 · 장면 기간 "1600 — 1650년" 밖의 해', 'T06 자막과 숫자': r'\[T06\].*연도 숫자와 자막의 해가 다름', 'T06 같은 사건': r'\[T06\] 편마다.*같은 사건 "가나조약"의 해가 다름', 'T07 범위': r'연표\|red\|나쁜 지도.*\[T07\].*\[25, 130\] 범위 밖 · 경도와 위도가 뒤바뀐 듯', 'T07 바다': r'\[T07\].*내륙 도시 · \[-30, 40\] 해안에서 \d+ km 떨어진 바다', 'T07 육지': r'\[T07\].*먼 해전 · \[20, 40\] 해안에서 \d+ km 안쪽 육지', 'T07 같은 지명': r'\[T07\] 편마다.*같은 지명 "가"의 자리가',
+            'A03 시각표 없음': r'\[A03\] 시각표가 없어.* 1장면.*4장면: 최대 약', 'W03': r'red\|점토 작품.*\[W03\].*BLOCK'}
     miss = [k for k, rx in want.items() if not re.search(rx, txt)]
+    miss += [k for k, v in t89.items() if not v]
     if not all(t01):
         miss.append('T01 규모별 숫자 규칙 %s' % t01)
     ok_q, ok_c = dict(sc=1, on=True, late=.1, box=[8, 58, 342, 106], cover=0, out=False, btn=['ux-q-star', 'ux-q-off']), dict(to=2, st=[0, 1], fade=600, jump=0, remount=[])
     if any(voice_judge([ok_q], [ok_c])) or not all(voice_judge([dict(ok_q, late=.6, box=[7, 337, 383, 442], cover=26.3)], [dict(ok_c, st=[0, 4, 0], fade=0)])):
         miss.append('S20·S21·A04 판정')
+    lit = lambda *v: luma_judge([(i, x) for i, x in enumerate(v)])
+    if [len(lit(120, 121, 3, 122, 121)), len(lit(60, 61, 30, 60, 61)), len(lit(60, 61, 130, 60, 61)), len(lit(90, 90, 30, 30, 30)), len(lit(60, 66, 73, 80, 74, 66, 60))] != [1, 1, 1, 1, 0]:
+        miss.append('V02 검은 프레임·휘도 급변 판정')
+    if not all(tl):
+        miss.append('T03~T07 읽기 규칙 %s' % tl)
+    if re.search(r'나쁜 지도.*\[T0[3-7]\].*(?:정상 도시|영상 s 1610)', txt):
+        miss.append('T03~T07 정상 카드 오탐')
     if not name[0] or name[1]:
         miss.append('승인된 예외 처리')
     if check_sync(d) != (['E01', 'E02', 'H05'], ['H99']):
@@ -2612,8 +3696,16 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--events', default='', help='저장소 밖의 사건 연표 JSON 하나만 T08·T09 로 검사(브라우저 없이)')
+    a.add_argument('--timeline', action='store_true', help='연표·지도 원본 자료 T03~T07 만 브라우저 없이 빠르게. 심각한 위반이 있으면 종료 코드 1')
     args = a.parse_args()
+    if args.events:
+        R = Report()
+        check_events(R, timeline_file(args.events), tl_load()[0], os.path.basename(args.events))
+        for r in R.rows:
+            print('%s %s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[r['sev']], r['title'], ''.join('\n      ' + i for i in r['items'])))
+        sys.exit(any(r['sev'] == RED for r in R.rows))
     if args.selftest:
         return selftest(args)
     _, cnt = run(args)
