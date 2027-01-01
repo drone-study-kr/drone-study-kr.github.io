@@ -1,17 +1,17 @@
-/* 우산노트 바다 엔진(Ocean Engine) v1.1 (2027-01-01) — 바다 작품 공용, 울트라 · 풀 연출 전용 바다
-   · 쓰는 곳: 대항해시대 지도(exploration-map.html). 대항해시대 3D(discovery-3d.html)의 assets/ocean-engine/ 은 three.js 로 만든 다른 엔진이다
+/* 우산노트 바다 팩 · 지도용 바다 (예전 assets/ocean/ocean-engine.js v1.1, 2027-01-01 에 USAN_WORLD 로 옮김. 그림은 그대로)
+   · 부르는 곳은 packs/ocean.js 하나다. 페이지에서 직접 부르지 않는다
    · 렌더러: WebGPU 를 먼저 켜고, 없거나 느리거나 화면이 검으면 WebGL2. 둘 다 안 되면 약속이 깨지고(reject) 부르는 쪽이 원래 연출을 그대로 쓴다
    · 렌더러 두 벌, 거스트너 파도, 번개, 물보라는 specials/storm-sea/engine.js 에서 가져왔다. 여기서는 스스로 돌지 않고 부르는 쪽이 준 진행률만 그린다
-   · 배: 12대 해전 v4 의 갤리온을 구운 galleon-fair.bin · galleon-storm.bin (assets/ocean/tools/bake-galleon.js)
+   · 배: 12대 해전 v4 의 갤리온을 구운 galleon-fair.bin · galleon-storm.bin (tools/bake-galleon.js)
    · 첫 배는 원점에 두고 물이 배의 속도만큼 뒤로 흐른다. 뱃머리는 -z, 단위는 m
-   · v1.1: fx:true 를 준 무대에만 뱃머리 물보라, 갈매기, 긴 윤슬, 별·은하수, 등불 반사가 더해진다. 주지 않으면 v1.0 과 같은 장면이다
-   쓰는 법  USN_OCEAN.open({ fresh, mood:'storm'|'daystorm'|'sunset'|'dawn'|'noon'|'night'|'harbor', sky:''|'dawn'|'noon'|'sunset'|'night'(날씨는 두고 하늘만 바꿈),
-                             fx:true|false, gulls:0~15(없으면 날씨의 값), ships:1~4, seed, force:''|'webgpu'|'webgl' }) → Promise<무대>
+   · fx:true 를 준 무대에만 뱃머리 물보라, 갈매기, 긴 윤슬, 별·은하수, 등불 반사가 더해진다
+   · 물보라와 항적은 흐른 시간을 쌓아 셈한다. 되감으면 warm() 으로 다시 쌓으므로 같은 순간이라도 물보라 모양은 조금 다르다(팩 규칙 2의 남은 일)
+   쓰는 법  open({ fresh, mood:'storm'|'daystorm'|'sunset'|'dawn'|'noon'|'night'|'harbor', sky:''|'dawn'|'noon'|'sunset'|'night'(날씨는 두고 하늘만 바꿈),
+                  fx:true|false, gulls:0~15(없으면 날씨의 값), ships:1~4, seed, force:''|'webgpu'|'webgl' }) → Promise<무대>
             무대.size(폭, 높이, DPR) · 무대.render(u 0~1, 흐른 시간 초) · 무대.pace(ms) · 무대.dispose() · 무대.onlost */
-(function (w, d) {
+USAN_WORLD.part('ocean/map', function (ctx, S) {
 'use strict';
-var S = w.OCEAN_SHADERS, NG = S.NG, TAU = Math.PI * 2, ME = d.currentScript, BASE = new URL('.', ME.src).href, VER = (ME.src.match(/\?.*$/) || [''])[0];
-var MOBILE = matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+var NG = S.NG, TAU = Math.PI * 2, BASE = ctx.base, VER = ctx.ver;
 function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
 function mix(a, b, t) { return a + (b - a) * t; }
 function ss(a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
@@ -86,12 +86,7 @@ var UN = 0, UO = {}; S.UBO.forEach(function (x) { UO[x[0]] = UN; UN += (x[1] ===
 /* ── WebGPU ── */
 function openGPU(cv, data, D) {
   var late = function (ms) { return new Promise(function (_, no) { setTimeout(function () { no(new Error('late')); }, ms); }); };
-  if (!navigator.gpu) return Promise.reject(new Error('none'));
-  return Promise.race([navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }), late(4000)]).then(function (ad) {
-    if (!ad) throw new Error('adapter');
-    /* 저사양 거르기: 소프트웨어 어댑터, 메모리 4GB 이하 휴대폰, 버퍼 한도가 작은 칩 */
-    var soft = ad.isFallbackAdapter || ad.info && ad.info.isFallbackAdapter;
-    if (!data.force && (soft || MOBILE && navigator.deviceMemory && navigator.deviceMemory <= 4 || ad.limits.maxTextureDimension2D < 8192 || (navigator.hardwareConcurrency || 8) < 4)) throw new Error('low');
+  return ctx.gpu({ force: data.force, memory: 4, cores: 4 }).then(function (ad) {
     return Promise.race([ad.requestDevice(), late(6000)]);
   }).then(function (dv) {
     var G = { name: 'WebGPU', lost: null, bad: false }, fmt = navigator.gpu.getPreferredCanvasFormat(), cx = cv.getContext('webgpu'), dead = false;
@@ -523,6 +518,7 @@ function Stage(opt) {
   var slow = 0, cnt = 0; me.pace = function (ms) { cnt++; slow += ((ms > 42 ? 1 : 0) - slow) * .06; if (cnt > 30 && slow > .7) { cnt = 0; slow = 0; if (level < 3) level++; else if (ms > 180) return false; } return true; };
   me.state = function () { return { name: me.name, t: T, u: uu, level: level, w: cv.width, h: cv.height, mist: mist.n, hits: hits, gulls: NG0, ships: n, sea: st.sea, rain: st.rain, flash: flash() }; };
   me.dispose = function () { if (dead) return; dead = true; if (G) G.kill(); G = null; mist.a = []; };
+  me.update = function (f) { me.render(f.u, f.dt || 0); }; me.query = { waterAt: function (x, z) { return sea(x, z); } };
   me.boot = boot; return me;
 }
 
@@ -535,5 +531,5 @@ function open(o) {
   }
   var p = go(0); p.cancel = function () { if (me) me.dispose(); }; return p;
 }
-w.USN_OCEAN = { version: '1.1', open: open, moods: MOODS, skies: SKIES, preload: function (m) { return Promise.all([hull(mood({ mood: m }).rig), mips(navigator.gpu ? 512 : 256)]).catch(function () {}); } };
-})(window, document);
+return { open: open, moods: MOODS, skies: SKIES };
+});

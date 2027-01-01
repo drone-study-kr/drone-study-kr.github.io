@@ -52,6 +52,7 @@ SCENES = {
     'specials/stardust-3d.html': [''],
     # 2차 세계대전 3D: 울트라 명장면 4곳(장면마다 한두 컷)과 부대 마커가 보이는 지구본 2곳
     'ww2-3d.html': [''] + ['&gfx=ultra&war=full&t=%s' % t for t in (84, 295.5, 299.5, 335.3, 431.5, 436.5)] + ['&gfx=std&t=222', '&gfx=std&t=394'],
+    'specials/mountaineering-3d.html': ['', '&t=14', '&t=42', '&t=70', '&t=79', '&t=92', '&t=116', '&fpv=1&t=13', '&fpv=1&t=36'],
     'korea-3d-hub.html': ['', '&era=4', '&era=9', '&era=15'],
 }
 FRACTIONS = (.1, .24, .4, .56, .72, .88)
