@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<script src="../assets/shell/usn-head.js?v=1.1"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=2.6"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.0.3"></script><title>실크로드 3D 교역 — 우산노트</title>
+<script src="../assets/shell/usn-head.js?v=1.7"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=2.7"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.0.3"></script><title>실크로드 3D 교역 — 우산노트</title>
 <meta name="description" content="기원전 138년부터 1498년까지 비단, 향신료, 은, 도자기가 오간 육로와 바닷길. 달에 따라 바뀌는 계절풍까지 움직이는 3D 실크로드 교역 시뮬레이터. 5개국어 인터랙티브.">
 <link rel="canonical" href="https://usannote.com/museum/silkroad-trade-3d.html">
 <meta property="og:type" content="website">
@@ -117,7 +117,7 @@ h1{font:700 27px/1.25 var(--serif);text-wrap:balance}#sub{color:var(--mut);font-
 #uw{top:26px;right:150px}@media(max-width:759px){#uw{top:calc(max(12px,env(safe-area-inset-top)) + 25px);right:auto;left:8px;padding:4px 8px}}@media(max-height:480px) and (min-width:600px){#uw{top:8px;right:134px;left:auto;padding:10px 8px}}
 </style>
 <link rel="stylesheet" href="../assets/museum-ui.css?v=1231a">
-<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=13">
+<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=14">
 <style id="sg-css">
 /* ═ 3D 명작관 테마 ═ 값은 assets/theme-map.json(museum)에서 온다. 여기 적은 것은 읽기 전 첫 그림용 */
 @property --cat{syntax:'<color>';inherits:true;initial-value:#A67C1A}@property --band{syntax:'<color>';inherits:true;initial-value:#221C11}
@@ -132,7 +132,6 @@ html:root{--bg:var(--cb);--line:color-mix(in srgb,var(--cat) 38%,transparent);--
 #load i{background-image:linear-gradient(90deg,transparent,var(--cat),transparent)}
 html #bar .mu-dd>button{background:color-mix(in srgb,var(--band) 80%,#000);border-color:var(--cl)}html .mu-dd>button.on,html .mu-dd>button[aria-expanded=true]{border-color:var(--cat);color:var(--ci)}.mu-pop{background:color-mix(in srgb,var(--band) 96%,transparent)!important;border-color:var(--cl)!important}.mu-pop [aria-checked=true]{color:var(--ci)!important}.mu-pop [aria-checked=true]>i{background:var(--cat)!important;border-color:var(--cat)!important;color:#FFF6DF!important}
 html.uwb:not(.uwb-light){--ub-bg:color-mix(in srgb,var(--band) 97%,#000);--ub-bg2:color-mix(in srgb,var(--band) 80%,var(--cat));--ub-line:color-mix(in srgb,var(--cat) 34%,transparent);--ub-gold:var(--ci);--ub-on:var(--band);--ub-glass:var(--cb);--ub-dim:#CDBFA2}
-.usn-set{background:color-mix(in srgb,var(--band) 97%,#000)!important}
 .g-silk i{background:radial-gradient(circle,#ff5c8a 3.2px,#0000 4px),linear-gradient(#ffd98a,#ffd98a) 50%/100% 2px no-repeat!important}.g-spice i{background:radial-gradient(circle,#ffa319 3.2px,#0000 4px),linear-gradient(#ffd98a,#ffd98a) 50%/100% 2px no-repeat!important}.g-silver i{background:radial-gradient(circle,#eaf4ff 3.2px,#0000 4px),linear-gradient(#ffd98a,#ffd98a) 50%/100% 2px no-repeat!important}.g-porcelain i{background:radial-gradient(circle,#2ff0c8 3.2px,#0000 4px),linear-gradient(#ffd98a,#ffd98a) 50%/100% 2px no-repeat!important}
 .lb{text-shadow:0 0 3px #140e06,0 0 6px #140e06,0 1px 2px #140e06}
 
@@ -140,7 +139,6 @@ html.uwb:not(.uwb-light){--ub-bg:color-mix(in srgb,var(--band) 97%,#000);--ub-bg
 html.uwb-4x2[data-uwb="silkroad-trade-3d"]{--top:max(8px,env(safe-area-inset-top));--ub-y:calc(var(--top) + 42px);--ub-r:calc(max(12px,env(safe-area-inset-right)) + 44px)}
 html[data-uwb="silkroad-trade-3d"]>body>header{left:16px;right:calc(max(12px,env(safe-area-inset-right)) + 46px);top:max(8px,env(safe-area-inset-top));height:30px;min-height:0;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;z-index:4;text-shadow:none}
 html[data-uwb="silkroad-trade-3d"]>body>header :is(#ttl,h1){margin:0 -6px;padding:3px 6px;font-size:20px!important;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;text-shadow:0 1px 3px #140e06cc,0 0 5px #140e0699}body>header #sub{margin:2px 0 0;padding:2px 4px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 3 auto;color:#E6D9BC;text-shadow:0 1px 2px #140e06,0 0 4px #140e06aa}
-html.uwb-4x2 #uwb .uwb-box.usn-morph{--gear-bg:var(--cb);--gear-line:var(--cl);--gear-ink:var(--ci);color:var(--ci)}
 html.uwb-4x2 #uwb .uwb-pop{top:calc(var(--ub-t) + var(--ub-th) + 8px)}
 @media(max-width:759px){html[data-uwb="silkroad-trade-3d"]>body>header{left:14px}html[data-uwb="silkroad-trade-3d"]>body>header :is(#ttl,h1){font-size:17px!important}#sub{display:none}}
 @media(max-height:520px){html[data-uwb="silkroad-trade-3d"]>body>header{top:4px}html[data-uwb="silkroad-trade-3d"]>body>header :is(#ttl,h1){font-size:17px!important}html.uwb-4x2[data-uwb="silkroad-trade-3d"]{--ub-y:calc(max(4px,env(safe-area-inset-top)) + 38px)}}
@@ -6723,7 +6721,7 @@ b.onclick=open;d.getElementById('uwx').onclick=shut;
 <script src="../assets/museum-ui.js?v=1231b" data-page="silkroad" defer></script>
 <script src="../assets/relics/relic-link.js?v=1.0.0" defer></script>
 <script src="../assets/usannote-wordbook.js?v=13" data-work="silkroad-trade-3d"></script>
-<script src="../assets/shell/usn-shell.js?v=3.0" defer></script>
+<script src="../assets/shell/usn-shell.js?v=3.1.1" defer></script>
 <script src="../assets/monuments/monuments.js?v=1.5.1" defer></script>
 <script src="silkroad/ui.js?v=1.0.2" defer></script>
 </body></html>
