@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v4.6 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v4.7 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 서명(H04)은 화면 오른쪽 아래에 고정한다: position:fixed; right:max(12px,env(safe-area-inset-right)); bottom:max(10px,env(safe-area-inset-bottom))
@@ -9,8 +9,9 @@
    3. 위쪽 조작은 네모 ⚙ 와 그 왼쪽의 🔍(16번) 둘이다. 자리는 3D 화면의 오른쪽 위에서 위 12px = 오른쪽 12px(세로 · 가로 · 전체화면 같음), 왼쪽 위 장면 안내 글도 12px · 12px. 펼쳐도 ⚙ 는 같은 자리 같은 모양이다
       1탭 = 펼치기, 펼친 채 1탭 = 설정, 두 번 탭 = 접기. 톱니는 열 때 반시계, 닫을 때 시계 방향. 동작 줄이기에서는 돌지도 커지지도 않고 바로 바뀐다(S11 · S15)
       보조 옵션은 모두 이 패널 안에 둔다. 칸 4×2 와 그 아래 줄(rowsInit)이고, 화면 위에 따로 띄우는 단추나 칩은 만들지 않는다. 그 편에 없는 항목도 만들지 않는다
-        지도 9편: 연표 · 단어집 · 범례 · ⚙ / 공유 · 언어 · 세로 화면 · 가로 화면      명작관 · 스페셜: 다크 · 단어장 · 언어 · ⚙ / 전체화면 · 회전 · 소리 · 잠금
-        줄: AI로 더 묻기(S29, assets/usannote-ask.js) · 그래픽 · 카메라 고정 · 자막 · 자막 크기 · 화면 배율 · (지도) 상단 바 · (명작관) 연표 · 범례 · 설명 창 · 하단 바 한 줄로 · 끝 퀴즈 · 화면 잠금
+        지도 9편: 연표 · 단어집 · 범례 · ⚙ / 공유 · 언어(반폭 두 칸)      명작관 · 스페셜: 다크 · 단어장 · 언어 · ⚙ / 전체화면 · 회전 · 소리 · 잠금
+        지도의 [전체화면] · [화면 회전] 단추는 오른쪽 아래 서명 왼쪽(.usn-wz 안 .usn-wctl, 높이 40px)에 두고, 상단 바는 늘 1열 고정이라 접기 단추(.usn-tfold)와 ⚙ 패널의 '상단 바' 줄을 두지 않는다(S01·S10)
+        줄: AI로 더 묻기(S29, assets/usannote-ask.js) · 그래픽 · (지도) 3D 지구본 회전 · (명작관) 카메라 고정 · 자막 · 자막 크기 · 화면 배율 · (명작관) 연표 · 범례 · 설명 창 · 하단 바 한 줄로 · 끝 퀴즈 · 화면 잠금
       공유는 기기의 공유 창을 열고, 없으면 지금 해·장면·언어가 붙은 주소를 복사한다. 목록 카드에는 공유 버튼을 두지 않는다
       museum · specials = 1줄: 제목 + 🔍 와 ⚙(보이는 크기 28~32px, 누르는 자리 44px 이상). 필터·분류 줄은 제목 바로 아래(--ub-y)에 붙이고 남는 높이는 3D 화면에 준다(규격 S11)
       화면을 끌거나 돌리는 동안에는 접히고 ⚙ 도 물러났다가 손을 떼면 돌아온다. 자리와 크기는 assets/usannote-wordbook.css 의 '상단 압축'
@@ -22,7 +23,7 @@
    9. 위쪽 조작은 어디서나 접힌 네모 ⚙ 하나로 시작한다. 누르면 홈 가로 한 줄 · 지도와 명작관 · 스페셜 패널 · 멍 때리기 2×3 으로 커진다. 움직임과 시간은 바로 아래 USN_GEAR 하나만 쓰고 편마다 따로 만들지 않는다
       홈만 다르다(규격 S26): 펼치면 머리글 안쪽에 가로 한 줄 [단어장 · 멍 때리기 · 언어 · ⚙ · ×] 로 서고 ⚙ 는 반시계로 굴러 × 바로 왼쪽 칸에 선다. 오른쪽 끝의 × 를 한 번 누르면 시계 방향으로 굴러 제자리로 돌아온다. dress(상자,{x:true})
    10. 지도 9편의 하단 바는 영상·탐험·학습에서 똑같다(S09). [🔊 | ⏮ | ▶ | ⏭ | 1.0×] 가 기본이고 접기는 풀 → 간단 → 최소 3단계다. 값은 아래 '6. 접기' 한 곳에서 정하고 세 모드가 함께 쓴다.
-      ▶ 는 최소 단계에서도 보인다. 접기 단추는 늘 오른쪽 아래 모서리. 상단 접기 단추(S10)는 머리글 줄 오른쪽 끝에만 있고, 접은 뒤에는 ⚙ 패널의 '상단 바'로 편다
+      ▶ 는 최소 단계에서도 보인다. 접기 단추는 늘 오른쪽 아래 모서리. 상단 바는 늘 펼친 1열로 고정한다(S10) — 상단 접기 단추와 ⚙ 패널의 '상단 바' 줄은 없다
    11. ⚙ 와 펼친 상자, 거기서 여는 설정·언어 창의 색은 assets/theme-map.json 의 그 편 장르 색을 따른다(바탕 = band, 테두리·선택 = color). 홈은 고른 탭의 색이고 '전체'는 딥 네이비 그대로다. 색은 그 파일에서만 바꾼다(아래 '장르 색')
    12. 장면·자막·범례가 바뀌어도 지도 상자, 범례 띠, 연표 창, 설명 창, 재생 바의 자리와 크기는 그대로다(S15). 넘치는 범례는 띠 안에서 민다. 값은 usn-shell.css 의 '학습 화면 틀' 한 곳
    13. 지도·3D 화면의 아래 모서리는 위 모서리와 같은 라운드다(S16)
@@ -30,7 +31,7 @@
    15. 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다(규격 S23). 방문 기록은 assets/shell/usn-back.js 한 곳만 다룬다. 새 창은 role="dialog" 와 닫기 단추의 data-usn-close 만 붙이면 연결된다
 
    16. ⚙ 바로 왼쪽에는 🔍 바로열기(S24)가 늘 있다. 누르거나 '/' 를 치면 전편 통합 검색이 열린다. 작품이나 장면을 더하면 python3 scripts/build_search.py 를 돌려 검색 자료를 함께 커밋한다
-   17. 지도의 '카메라 고정'(S30): 켠 동안에만 오른쪽 아래 서명 위에 반투명 미니 조이스틱, − +, [↺ 기본 구도]가 나온다. 화면 위에 따로 띄우는 조작은 이것 하나뿐이다. 잡은 구도는 장면이 바뀌어도, 다시 열어도 지킨다
+   17. 지도의 '3D 지구본 회전'(S30)은 ⚙ 패널의 스위치다: 켜면(기본) 3D = 자동 카메라로 지구본이 돌고(setAuto(true) → v2.follow()), 끄면 화면 고정 = setAuto(false) → v2.pin(true) + 오른쪽 아래 서명 위에 반투명 미니 조이스틱, − +, [↺ 기본 구도]가 나온다. 저장값은 usannote_autocam_v1:<slug> 그대로다. 잡은 구도는 장면이 바뀌어도, 다시 열어도 지킨다
    18. 지도의 사진 저장과 녹화(S31)는 ⚙ 패널 안에 둔다. 그리는 일은 assets/shell/usn-capture.js 가 맡고, 서명은 저장본의 모든 장에 들어가며 끄는 길을 만들지 않는다
 
    새 편 붙이는 법
@@ -316,8 +317,8 @@ var TX={
  shotN:['소리 없이 5분까지 녹화합니다. 저장본에는 usannote.com 서명이 들어갑니다.','Records up to 5 minutes without sound. Saved files carry the usannote.com mark.','録画は音声なしで5分まで。保存したファイルには usannote.com の署名が入ります。','錄影沒有聲音，最長 5 分鐘。儲存的檔案會加上 usannote.com 標記。','录像没有声音，最长 5 分钟。保存的文件会加上 usannote.com 标记。'],
  photoOk:['사진을 저장했어요','Photo saved','写真を保存しました','已儲存照片','已保存照片'], recOk:['영상을 저장했어요','Video saved','動画を保存しました','已儲存影片','已保存视频'], capNo:['이 브라우저에서는 저장하지 못했어요','This browser could not save it','このブラウザーでは保存できませんでした','此瀏覽器無法儲存','此浏览器无法保存'],
  cam:['카메라 고정','Lock camera','カメラ固定','固定鏡頭','固定镜头'], csz:['자막 크기','Caption size','字幕サイズ','字幕大小','字幕大小'],
- /* 2027-01-01 시범: ⚙ 안 2D/3D 화면 모드, 서명 구역의 전체화면·화면 회전 */
- mode:['화면 모드','View mode','画面モード','顯示模式','显示模式'], m2d:['2D 모드','2D mode','2Dモード','2D模式','2D模式'], m2dS:['화면 고정','Fixed view','画面固定','畫面固定','画面固定'], m3d:['3D 모드','3D mode','3Dモード','3D模式','3D模式'], m3dS:['지구본 돌리기','Spin the globe','地球儀を回す','轉動地球儀','转动地球仪'],
+ /* 2027-01-01 지도 메뉴 개편: ⚙ 안 3D 온오프 스위치(켜면 지구본 회전 = 3D, 끄면 화면 고정 + 조이스틱), 서명 구역의 전체화면·화면 회전 */
+ g3d:['3D 지구본 회전','3D Globe','3D地球儀','3D地球儀','3D地球仪'], g3dN:['끄면 화면 고정 + 조이스틱','Off: fixed view + joystick','オフ: 画面固定 + スティック','關閉：畫面固定 + 搖桿','关闭：画面固定 + 摇杆'],
  wmfs:['전체화면','Full screen','全画面','全螢幕','全屏'], wmrot:['화면 회전','Rotate','画面回転','旋轉畫面','旋转画面'], rotToP:['세로로 회전','Rotate to portrait','縦に回転','轉為直向','转为竖屏'], rotToL:['가로로 회전','Rotate to landscape','横に回転','轉為橫向','转为横屏'], csD:['자막 작게','Smaller captions','字幕を小さく','縮小字幕','缩小字幕'], csU:['자막 크게','Larger captions','字幕を大きく','放大字幕','放大字幕'],
  zoom:['화면 배율','Zoom','表示倍率','畫面倍率','画面倍率'], desc:['설명 창','Description','説明','說明','说明'], line:['하단 바 한 줄로','One-line bottom bar','下部バーを1行に','底部列收成一行','底部栏收成一行'], head:['상단 바','Top bar','上部バー','頂部列','顶部栏'], on:['켜짐','On','オン','開','开'], off:['꺼짐','Off','オフ','關','关'],
  view:['화면 색 조절 · 자료 출처','Picture and sources','画面の調整・出典','畫面調整・資料來源','画面调整·资料来源'],
@@ -477,7 +478,8 @@ function all(){ paints.forEach(function(f){ f(); }); more(); }
 function more(){ opt.classList.toggle('more',opt.scrollHeight-opt.scrollTop-opt.clientHeight>8); }
 opt.addEventListener('scroll',more,{passive:true}); if(w.ResizeObserver) new ResizeObserver(more).observe(opt);
 function row(t,k){ var r=el('div','usn-row'), b=el('b'); r.setAttribute('data-o',k); r.appendChild(b); paints.push(function(){ var x=typeof t==='function'?t():T(t); if(b.textContent!==x) b.textContent=x; }); opt.appendChild(r); return r; }
-function sw(t,k,on,fn,ok){ var r=row(t,k), s=el('button','usn-sw','<i></i>'); r.classList.add('usn-r2'); s.setAttribute('role','switch'); s.addEventListener('click',function(e){ e.stopPropagation(); fn(!on()); sync(); setTimeout(sync,60); setTimeout(sync,320); }); r.appendChild(s);
+function sw(t,k,on,fn,ok,note){ var r=row(t,k), s=el('button','usn-sw','<i></i>'); r.classList.add('usn-r2'); s.setAttribute('role','switch'); s.addEventListener('click',function(e){ e.stopPropagation(); fn(!on()); sync(); setTimeout(sync,60); setTimeout(sync,320); }); r.appendChild(s);
+  if(note){ var n=el('small','usn-sw-note'); r.appendChild(n); paints.push(function(){ n.textContent=T(note); }); }   /* 라벨 아래 한 줄 보조 설명(3D 스위치) */
   paints.push(function(){ if(ok) r.hidden=!ok(); var v=on()?'true':'false'; if(s.getAttribute('aria-checked')!==v) s.setAttribute('aria-checked',v); s.setAttribute('aria-label',r.firstChild.textContent); }); return r; }
 function step(host,down,val,up,cls){ var z=el('div','usn-step '+cls,'<button type="button">'+down+'</button><button type="button"></button><button type="button">'+up+'</button>'); host.appendChild(z); return $$('button',z); }
 function tool(k){ var H=w.UsannoteHUD, X=H&&H.tools&&H.tools(), L=X&&X.list||[]; for(var i=0;i<L.length;i++) if(L[i].k===k) return {on:L[i].on,act:function(){ X.act(k); }}; return null; }
@@ -494,13 +496,8 @@ function rowsInit(){
   r.appendChild(seg); r.appendChild(note);
   paints.push(function(){ seg.setAttribute('aria-label',T('gfx')); $$('button',seg).forEach(function(o){ var k=o.getAttribute('data-v'), on=k===U.gfx; $('span',o).textContent=T(k); if(k==='ultra') $('.usn-sub',o).textContent=T(P.fx3d?'full':'best'); o.setAttribute('aria-checked',on?'true':'false'); o.tabIndex=on?0:-1; }); note.textContent=U.gfx==='auto'?T(U.eco?'nowEco':'nowOk'):''; note.hidden=!note.textContent; });
   if(P.auto){
-    if(MAP){   /* [2027-01-01 시범] 카메라 고정 스위치 → 2D 모드(화면 고정) · 3D 모드(지구본 돌리기) 두 칸 */
-      var mr=row('mode','mode'), mg=el('div','usn-seg usn-seg2'); mg.setAttribute('role','radiogroup');
-      [['2d','m2d','m2dS'],['3d','m3d','m3dS']].forEach(function(q){ var o=el('button','','<b></b><span class="usn-sub"></span>'); o.setAttribute('role','radio'); o.setAttribute('data-v',q[0]); o.addEventListener('click',function(e){ e.stopPropagation(); setMode2(q[0]==='2d'); all(); wake(); }); mg.appendChild(o); });
-      mg.addEventListener('keydown',function(e){ if(!/^Arrow/.test(e.key)) return; var q=$$('button',mg), i=q.indexOf(d.activeElement); if(i<0) return; e.preventDefault(); e.stopPropagation(); var j=1-i; q[j].click(); q[j].focus(); });
-      mr.appendChild(mg);
-      paints.push(function(){ mg.setAttribute('aria-label',T('mode')); $$('button',mg).forEach(function(o){ var k=o.getAttribute('data-v'), on=(k==='2d')===pinned(); $('b',o).textContent=T(k==='2d'?'m2d':'m3d'); $('.usn-sub',o).textContent=T(k==='2d'?'m2dS':'m3dS'); o.setAttribute('aria-checked',on?'true':'false'); o.tabIndex=on?0:-1; }); });
-    } else sw('cam','cam',function(){ return !autoOn(); },function(on){ setAuto(!on); });
+    if(MAP) sw('g3d','g3d',function(){ return !pinned(); },function(on){ setAuto(on); },null,'g3dN');   /* [2027-01-01] 3D 온오프 스위치: 켜짐 = 3D(지구본 회전, 기본값) · 꺼짐 = 화면 고정 + 조이스틱. 저장값 usannote_autocam_v1:<slug> 그대로 */
+    else sw('cam','cam',function(){ return !autoOn(); },function(on){ setAuto(!on); });
   }
   var cc=MAP?function(){ return $(TG.cap)?{on:state('cap'),act:function(){ toggle('cap'); }}:null; }:function(){ return tool('cc'); };
   sw('cap','cap',function(){ var c=cc(); return !!c&&!!c.on; },function(){ var c=cc(); if(c) c.act(); },function(){ return !!cc(); });
@@ -628,8 +625,6 @@ function wmSync(){ if(!wctl) return; var fs=has('ux-fs'), lan=has('ux-land'), pl
   $('span',rt).textContent=T('wmrot'); var rl=(fs&&(lan||pl))?(coarse?T('rotToP'):(lan?T('rotToP'):T('quit'))):T('rotToL'); rt.title=rl; rt.setAttribute('aria-label',T('wmrot')+' · '+rl); }
 function fsSync(){ if(MAP) wmSync(); if(!MAP||!B.port) return; var fs=has('ux-fs'), lan=has('ux-land')||innerWidth>innerHeight, on={port:fs&&!lan,wide:fs&&lan};
   ['port','wide'].forEach(function(k){ var t=T(on[k]?'quit':k); B[k].setAttribute('aria-pressed',on[k]?'true':'false'); if(B[k].title!==t){ B[k].title=t; B[k].setAttribute('aria-label',t); } }); }
-/* 2D 모드 = 화면 고정(카메라 고정 · 조이스틱), 3D 모드 = 지구본 돌리기(자동 카메라) */
-function setMode2(on){ if(pinned()!==on) setAuto(!on); }
 /* 잠금은 전편이 공용 HUD 의 것 하나를 쓴다(assets/usannote-hud.js 의 UsannoteHUD.lock): 구석의 [해제] 칩을 한 번 누르거나 0.6초 누르면 풀린다 */
 function lockOn(){ var H=w.UsannoteHUD; if(!H||!H.lock) return; closeAll(); H.lock.set(true); }
 
