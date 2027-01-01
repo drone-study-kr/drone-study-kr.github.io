@@ -875,7 +875,7 @@ function text(str,o){
   tc2.width=Math.ceil(w)+pad*2;tc2.height=Math.ceil(o.size*1.35)+pad*2;
   cx.font=font;cx.textBaseline='alphabetic';cx.fillStyle=o.color;var y=pad+o.size;
   function put(){if(mk){var z=o.size*1.7/41;cx.save();cx.translate(pad,y-o.size*1.22);cx.scale(z,z);cx.translate(-11.5,-14.5);cx.strokeStyle=o.line||o.color;cx.lineWidth=2.6;cx.lineCap=cx.lineJoin='round';cx.stroke(new Path2D(o.mark));if(o.hands){cx.strokeStyle=o.hands;cx.lineWidth=2.4;cx.stroke(new Path2D('M32 29.5v-6.2M32 29.5l5 2.7'));}cx.restore();}if(!sp){cx.fillText(str,pad+mk,y);return;}var x=pad+mk;chars.forEach(function(c){cx.fillText(c,x,y);x+=cx.measureText(c).width+sp;});}
-  cx.shadowColor='rgba(4,8,16,.9)';cx.shadowBlur=o.blur||10;put();put();cx.shadowBlur=4;put();put();cx.shadowColor='transparent';put();
+  cx.shadowColor='rgba(4,8,16,.9)';cx.shadowBlur=o.blur||10;put();put();cx.shadowBlur=4;put();put();cx.shadowColor='transparent';if(mk&&o.fill){var fz=o.size*1.7/41;cx.save();cx.translate(pad,y-o.size*1.22);cx.scale(fz,fz);cx.translate(-11.5,-14.5);cx.globalAlpha=o.fill[1];cx.fillStyle=o.fill[0];cx.fill(new Path2D(o.mark.split('z')[0]+'z'));cx.restore();}put();
   var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc2);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -893,8 +893,8 @@ var ST={film:{size:26,sans:1,weight:500,color:PALE,sp:1,blur:10},amb:{size:32,sa
   camp:{size:62,sans:1,weight:600,color:'#ffe9b4',blur:20},campB:{size:62,sans:1,weight:600,color:'#c4f5d6',blur:18},campP:{size:62,sans:1,weight:600,color:'#ecd0ff',blur:18},campS:{size:62,sans:1,weight:600,color:'#d3e4ff',blur:18},snapY:{size:150,weight:600,color:'#fff1cc',sp:3,blur:34},snapT:{size:66,weight:600,color:'#fff8e8',blur:26,max:1640},
   kick:{size:32,sans:1,weight:600,color:GO,sp:4},title:{size:78,weight:600,color:IV,blur:22,max:1200},range:{size:46,sans:1,weight:500,color:PALE,sp:1.5},
   big:{size:74,weight:600,color:'#fff4d8',blur:30,max:1640},bigSub:{size:32,sans:1,weight:500,color:'#e2d4b2',sp:1,blur:14},end:{size:124,weight:600,color:'#f8e6bd',blur:34,max:1600},endSub:{size:29,sans:1,weight:500,color:'#dccfae',sp:2,blur:14}};
-/* 서명: 공용 셸과 같은 흰 한 줄 우산 + 금색 시곗바늘 + usannote.com (채움·테두리·배경 없음). 영상 화면 안에 그리는 정지 그림이다 */
-var BRAND=text('usannote.com',{size:28,sans:1,weight:800,color:'#f3e3b8',line:'#fff',hands:'#F4C95D',mark:'M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85zM32 19.15v-2.8M32 38v11a4.5 4.5 0 0 1-9 0'});
+/* 서명: 흰 한 줄 우산 + 금색 시곗바늘 + usannote.com (테두리·배경 없음, 안쪽만 작품 색 60%). 영상 화면 안에 그리는 정지 그림이다 */
+var BRAND=text('usannote.com',{size:28,sans:1,weight:800,color:'#f3e3b8',line:'#fff',hands:'#F4C95D',fill:['#A3625A',.6]/* 우산 안쪽 = 작품 색(theme-map.json 의 전쟁사) 60%, 규격 S12 */,mark:'M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85zM32 19.15v-2.8M32 38v11a4.5 4.5 0 0 1-9 0'});
 var DIG=[];for(var q=0;q<10;q++)DIG.push(text(String(q),{size:92,weight:600,color:'#fff1cc',blur:20}));var DOT=text('.',{size:92,weight:600,color:'#e9bd6c',blur:20});
 var DW=Math.max.apply(0,DIG.map(function(d){return d.tw;}))+1;
 
