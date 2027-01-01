@@ -92,6 +92,22 @@
   ],
   "why": []
  },
+ "mongol-empire-map.html": {
+  "verdict": "PASS",
+  "score": 90,
+  "hash": "3a3fa88909f76d7a",
+  "date": "2027-01-01",
+  "scenes": [
+   90,
+   86,
+   89,
+   93,
+   93,
+   92,
+   93
+  ],
+  "why": []
+ },
  "museum/100-inventions-3d.html": {
   "verdict": "PASS",
   "score": 88,

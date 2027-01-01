@@ -20,6 +20,7 @@ function mix(a,b,t){ var x=hex(a),y=hex(b); return 'rgb('+[0,1,2].map(function(i
 
 /* ═ 한 겹 그리기 ═ */
 var EP=null, G3=window.USN_MGL, GL=null, asked=false, ST=Math.sin(G3?G3.TILT:.62);
+function warm(){ if(GL||asked||!G3) return; asked=true; G3.common().then(function(g){ GL=g; if(g&&!(window.USHELL&&USHELL.eco)) setTimeout(function(){ if(innerWidth>700) G3.close().then(g.more).catch(function(){}); },4000); }).catch(function(x){ if(window.console) console.warn('[mongol-fx]',x); }); }
 function dust(){ return G3.dust(); }
 var lamp=null; function light(){ if(lamp) return lamp; lamp=doc.createElement('canvas'); lamp.width=lamp.height=128; var c=lamp.getContext('2d'), g=c.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,'rgba(255,250,228,1)'); g.addColorStop(.055,'rgba(255,240,196,1)'); g.addColorStop(.11,'rgba(255,214,132,.62)'); g.addColorStop(.26,'rgba(255,186,90,.27)'); g.addColorStop(.55,'rgba(255,164,62,.085)'); g.addColorStop(1,'rgba(255,150,40,0)'); c.fillStyle=g; c.fillRect(0,0,128,128); return lamp; }
 /* 말발굽 자국: 앞이 둥근 초승달. 파인 그늘과 튀어나온 흙 가장자리 */
@@ -31,7 +32,7 @@ var TAG=[], tagAt=0; function tags(c){ var n=performance.now(); if(n-tagAt<200) 
 function clear(x,y,m){ for(var i=0;i<TAG.length;i++){ var r=TAG[i]; if(x>r[0]-m&&x<r[2]+m&&y>r[1]-m&&y<r[3]+m) return false; } return true; }
 function draw(c,E){
   var st=window.USAN_DGATE&&USAN_DGATE.state(), D=st&&EP.reveal.scenes[st.scene]; if(!D||!USAN_STAGE.on(st.scene)) return;
-  if(!GL&&!asked&&G3){ asked=true; G3.common().then(function(g){ GL=g; if(g&&!(window.USHELL&&USHELL.eco)) setTimeout(function(){ if(innerWidth>700) G3.close().then(g.more).catch(function(){}); },4000); }).catch(function(x){ if(window.console) console.warn('[mongol-fx]',x); }); }
+  warm();
   var p=st.pct, W=E.W, H=E.H, t=E.reduce?0:E.t, full=st.q==='full', eco=window.USHELL&&USHELL.eco, COL=EP.reveal.colors, o={x:0,y:0,z:0,w:0}, DPR=c.canvas.width/W||1;
   var K=clamp(Math.min(W,H*1.25)/560,.80,1.35)*clamp(Math.pow(.34/Math.max(.05,E.dist-1),.30),.62,1.10), S=28*K;   /* S: 1m 가 화면에서 몇 px 인가. 말 한 마리가 휴대폰에서 약 58px, 컴퓨터에서 약 98px */
   var men=[], town=[], over=[];
@@ -70,7 +71,7 @@ function draw(c,E){
       if(!none) town.push({id:f[6]||'isl',x:z.x,y:cy,s:cw/(f[6]==='cn'?84:f[6]==='rus'?80:f[6]==='fort'?84:76),yaw:.42,p:1,a:e*z.v,tilt:G3.TILT,tex:.6}); f._f=pr2>.02?[z.x,cy,cw,pr2*e*z.v]:null; }
   });
   /* 땅 → 그림자 → 성과 병사 → 먼지 → 불과 화살 */
-  if(GL&&!GL.lost&&(men.length||town.length)){ c.globalAlpha=1; GL.begin(W,H,DPR); town.forEach(function(q){ GL.mon(q.id,q,0); }); GL.riders(men,t,0); town.forEach(function(q){ GL.mon(q.id,q,1); }); GL.riders(men,t,1); GL.end(c); }
+  if(GL&&!GL.lost&&(men.length||town.length)){ c.globalAlpha=1; var X0=1e9,Y0=1e9,X1=-1e9,Y1=-1e9; men.forEach(function(q){ var m=q.s; X0=Math.min(X0,q.x-3.2*m); X1=Math.max(X1,q.x+5.2*m); Y0=Math.min(Y0,q.y-4.6*m); Y1=Math.max(Y1,q.y+2.6*m); }); town.forEach(function(q){ var m=q.s*62; X0=Math.min(X0,q.x-m); X1=Math.max(X1,q.x+m*1.3); Y0=Math.min(Y0,q.y-m); Y1=Math.max(Y1,q.y+m); }); GL.begin(W,H,DPR,[X0,Y0,X1,Y1]); town.forEach(function(q){ GL.mon(q.id,q,0); }); GL.riders(men,t,0); town.forEach(function(q){ GL.mon(q.id,q,1); }); GL.riders(men,t,1); GL.end(c); }
   over.forEach(function(q){ puff(q[0],q[1],q[2],q[3]); });
   D.fx.forEach(function(f,fi){ var a=f[1], b=f[2], i; if(p<a||p>b) return;
     if(f[0]==='clash'&&f._a){ var q=f._a, w1=q[3], NA=eco?8:22; c.lineCap='round'; for(i=0;i<NA;i++){ var u2=E.reduce?hash(i,1):(t*1.0+hash(i,1))%1, a1=w1*(3.2+hash(i,2)*2.6)*S, b1=(hash(i,3)-.5)*4*S, a2=-w1*(1.6+hash(i,4)*3)*S, b2=(hash(i,5)-.5)*4*S, x1=q[0]+a1*q[4]-b1*q[5], y1=q[1]+(a1*q[5]+b1*q[4])*ST-S*1.7, x2=q[0]+a2*q[4]-b2*q[5], y2=q[1]+(a2*q[5]+b2*q[4])*ST-S*.6, hh=S*(1.6+hash(i,6)*1.3), P=function(u){ return [x1+(x2-x1)*u,y1+(y2-y1)*u-hh*4*u*(1-u)]; }, A1=P(u2), B1=P(Math.max(0,u2-.055)), C1=P(Math.max(0,u2-.043)); c.globalAlpha=q[2]*Math.min(1,u2*9,(1-u2)*9); c.strokeStyle='#8a6a46'; c.lineWidth=Math.max(.8,.055*S); c.beginPath(); c.moveTo(B1[0],B1[1]); c.lineTo(A1[0],A1[1]); c.stroke(); c.strokeStyle='#efe6d2'; c.lineWidth=Math.max(1.2,.10*S); c.beginPath(); c.moveTo(B1[0],B1[1]); c.lineTo(C1[0],C1[1]); c.stroke(); } }
@@ -91,7 +92,7 @@ function draw(c,E){
     c.restore(); }
 }
 /* 엔진의 무대가 준비되면 그 앞에 한 겹을 끼운다. 실패해도 지도와 엔진의 연출은 그대로 남는다 */
-var n=0; (function wait(){ var s=window.USAN_STAGE; if(!s||!s.draw||!window.USAN_DGATE||!(window.USN&&USN.episode)){ if(n++<1200) setTimeout(wait,50); return; } EP=USN.episode; if(EP.reveal.type!=='stage') return; var base=s.draw, dead=false;
+var n=0; (function wait(){ var s=window.USAN_STAGE; if(!s||!s.draw||!window.USAN_DGATE||!(window.USN&&USN.episode)){ if(n++<1200) setTimeout(wait,50); return; } EP=USN.episode; if(EP.reveal.type!=='stage') return; setTimeout(warm,900); var base=s.draw, dead=false;
   s.draw=function(c,E){ if(!dead) try{ c.save(); draw(c,E); c.restore(); }catch(x){ c.restore(); dead=true; if(window.console) console.warn('[mongol-fx]',x); } base(c,E); }; window.USN_MONGOL_FX={version:'2.0',ok:function(){ return !dead; },ready:function(){ return !!GL; }}; })();
 
 /* ── 지명과 핀이 조작 단추·자막·범례·서명 밑으로 들어가면 그동안만 감춘다(겹침 0px) ── */
