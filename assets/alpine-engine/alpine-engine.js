@@ -157,6 +157,7 @@ function openGPU(cv, data, D, force) {
       return dv.createRenderPipelineAsync(o).then(function (x) { pipes[k] = x; });
     });
     var B = { grid: buf(data.grid.v, 0x20), gridI: buf(data.grid.i, 0x10), fig: buf(data.fig.v, 0x20), figI: buf(data.fig.i, 0x10), ids: buf(new Float32Array(12).map(function (_, i) { return i; }), 0x20) }, msT = null, dpT = null, W = 0, H = 0;
+    G.figs = function (q) { var a = B.fig, b = B.figI; B.fig = buf(q.v, 0x20); B.figI = buf(q.i, 0x10); a.destroy(); b.destroy(); };
     G.max = Math.min(8192, dv.limits.maxTextureDimension2D);
     G.land = function (L) {
       var n = L.lv.length, T = { m: dv.createTexture({ size: [L.n, L.n, n], format: 'rgba8unorm', mipLevelCount: L.mm[0].length, usage: 4 | 2 }), q: dv.createTexture({ size: [L.m, L.m, n], format: 'rgba8unorm', mipLevelCount: L.qq[0].length, usage: 4 | 2 }), h: dv.createTexture({ size: [L.n, L.n, n], format: 'r32float', usage: 4 | 2 }) };
@@ -196,6 +197,7 @@ function openGL(cv, data, D) {
   function vao(p, vb, ib, id, off) { var v = g.createVertexArray(); g.bindVertexArray(v); p.at.forEach(function (a) { var f = FT[a[1]]; g.bindBuffer(g.ARRAY_BUFFER, a[3] ? id : vb); g.enableVertexAttribArray(a[0]); g.vertexAttribPointer(a[0], f[0], f[1], f[2], a[3] ? 4 : p.stride, a[3] ? off : a[2]); if (a[3]) g.vertexAttribDivisor(a[0], 1); }); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, ib); g.bindVertexArray(null); return v; }
   var fv = buf(g.ARRAY_BUFFER, data.fig.v), fi = buf(g.ELEMENT_ARRAY_BUFFER, data.fig.i), ids = buf(g.ARRAY_BUFFER, new Float32Array(12).map(function (_, i) { return i; })), V = { fig: [], none: g.createVertexArray() };
   for (var i = 0; i < 12; i++) V.fig.push(vao(PIPES.fig, fv, fi, ids, i * 4));
+  G.figs = function (q) { g.bindVertexArray(null); g.bindBuffer(g.ARRAY_BUFFER, fv); g.bufferData(g.ARRAY_BUFFER, q.v, g.STATIC_DRAW); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, fi); g.bufferData(g.ELEMENT_ARRAY_BUFFER, q.i, g.STATIC_DRAW); };
   G.grid = function (q) { data.grid = q; if (V.land) g.deleteVertexArray(V.land); V.land = vao(PIPES.land, buf(g.ARRAY_BUFFER, q.v), buf(g.ELEMENT_ARRAY_BUFFER, q.i)); }; G.grid(data.grid);
   function par2(t, mn, mg, wr) { g.texParameteri(t, g.TEXTURE_MIN_FILTER, mn); g.texParameteri(t, g.TEXTURE_MAG_FILTER, mg); g.texParameteri(t, g.TEXTURE_WRAP_S, wr); g.texParameteri(t, g.TEXTURE_WRAP_T, wr); }
   g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.activeTexture(g.TEXTURE0); g.bindTexture(g.TEXTURE_2D, g.createTexture()); data.noise.forEach(function (m, j) { g.texImage2D(g.TEXTURE_2D, j, g.RGBA8, data.N >> j, data.N >> j, 0, g.RGBA, g.UNSIGNED_BYTE, m); }); par2(g.TEXTURE_2D, g.LINEAR_MIPMAP_LINEAR, g.LINEAR, g.REPEAT);
@@ -298,7 +300,10 @@ Stage.prototype.render = function (f) {
   var cv = C.vel || [0, 0, 0], sh = f.shutter === undefined ? .022 : f.shutter, ws = f.flakeV || [wd[0] / wl * wd[2], -1.4, wd[1] / wl * wd[2]]; put('vel', ws[0] - cv[0], ws[1] - cv[1], ws[2] - cv[2], sh); var dr = f.drift || [ws[0] * f.t, ws[1] * f.t, ws[2] * f.t]; put('flk', dr[0], dr[1], dr[2], f.flakes || 0);
   put('pst', K.vig, f.wisp || 0, f.fade || 0, f.wispT || 0); var lp = f.lamp || [0, 0, 0, 0]; put('lmp', lp[0], lp[1], lp[2], lp[3]);
   for (i = 0; i < 4; i++) { var l = L.lv[Math.min(i, L.lv.length - 1)]; put('lv', l.x, l.z, l.c, 0, i); }
-  var draw = [], nb = 0; (f.figs || []).slice(0, 12).forEach(function (o, j) { var p = me.data.fig.id[o.id]; if (!p) return; var j1 = draw.length; draw.push(p); put('fig', o.x, o.y, o.z, o.yaw || 0, j1 * 2); var sl = -1; if (o.bones && nb < 4) { sl = nb++ * 42; skin(U, UO.bon + sl * 4, o.bones, o.face || 0, o.s || 1); } put('fig', o.s || 1, sl, o.lean || 0, o.lit || 0, j1 * 2 + 1); });
+  var dt = ultra(); if (dt && !this.more) { this.more = 1; finer(this); }
+  var draw = [], nb = 0; (f.figs || []).slice(0, 12).forEach(function (o, j) { var p = me.data.fig.id[o.id]; if (!p) return; var j1 = draw.length; draw.push(p); put('fig', o.x, o.y, o.z, o.yaw || 0, j1 * 2); var sl = -1; if (o.bones && nb < 4) { sl = nb++ * 42; skin(U, UO.bon + sl * 4, o.bones, o.face || 0, o.s || 1); } put('fig', o.s || 1, sl, o.lean || 0, o.lit || 0, j1 * 2 + 1);
+    /* 울트라에서 가까운 사람에게만 끈·버클·단추·아이젠을 얹는다: 같은 자세, 같은 자리 */
+    var x = dt && o.bones && sl >= 0 && draw.length < 12 && me.data.fig.id[o.id + '-d']; if (x && Math.hypot(o.x - e[0], o.y + 1 - e[1], o.z - e[2]) * th < 14) { var j2 = draw.length; draw.push(x); put('fig', o.x, o.y, o.z, o.yaw || 0, j2 * 2); put('fig', o.s || 1, sl, o.lean || 0, o.lit || 0, j2 * 2 + 1); } });
   var pf = (f.puffs || []).slice(0, 16); for (i = 0; i < 16; i++) { var w0 = pf[i]; put('puf', w0 ? w0[0] : 0, w0 ? w0[1] : 0, w0 ? w0[2] : 0, w0 ? w0[3] : -1, i); }
   /* 등반가 그림자: 해 쪽에서 내려다본다 */
   var c = f.focus || (f.figs && f.figs[0] ? [f.figs[0].x, f.figs[0].y + 1, f.figs[0].z] : e), r = f.focusR || 9, sx = norm(cross([0, 1, 0], sd)), sy = cross(sd, sx), o = UO.smat, zs = gpu ? .5 : 1, zo = gpu ? .5 : 0, R = r * 2.2 + 30;
@@ -314,6 +319,10 @@ function skin(U, o, B, yaw, s) { var c = Math.cos(yaw) * s, n = Math.sin(yaw) * 
 /* ═ 7. 열기 ═ */
 var figs = null;
 function climbers() { return figs || (figs = bin('climbers.bin').then(unpack).then(function (r) { var P = r.head.parts, last = P[P.length - 1], nv = last.v0 + last.nv, ni = last.i0 + last.ni, v = new Uint8Array(r.data, 0, nv * 16), ix = new Uint32Array(r.data.slice(nv * 16, nv * 16 + ni * 4)), id = {}; P.forEach(function (p) { id[p.id] = p; for (var k = p.i0; k < p.i0 + p.ni; k++) ix[k] += p.v0; }); api.parts = P.map(function (p) { return p.id; }); return { v: v, i: ix, id: id }; })); }
+/* 인물 디테일: 손으로 고른 울트라에서만 climbers-d.bin 을 내려받아 뒤에 잇는다. 다 받으면 다음 장부터 보인다 */
+function ultra() { return !MOBILE && (w.USHELL || {}).gfx === 'ultra'; }
+var figD = null;
+function finer(st) { Promise.all([climbers(), figD || (figD = bin('climbers-d.bin').then(unpack))]).then(function (a) { var b = a[0], R = a[1], P = R.head.parts, last = P[P.length - 1], n = last.v0 + last.nv, m = last.i0 + last.ni, v0 = b.v.length / 16, i0 = b.i.length, v = new Uint8Array((v0 + n) * 16), ix = new Uint32Array(i0 + m), id = Object.assign({}, b.id), q = new Uint32Array(R.data.slice(n * 16, n * 16 + m * 4)); v.set(b.v); v.set(new Uint8Array(R.data, 0, n * 16), v0 * 16); ix.set(b.i); P.forEach(function (p) { for (var k = p.i0; k < p.i0 + p.ni; k++) ix[i0 + k] = q[k] + p.v0 + v0; id[p.id + '-d'] = { ni: p.ni, i0: p.i0 + i0 }; }); var F = { v: v, i: ix, id: id }; st.G.figs(F); st.data.fig = F; }).catch(function (e) { figD = null; if (w.console) console.info('[alpine] ' + (e && e.message || e)); }); }
 /* 바위 세부 그림. WebGL 은 작은 그림들을 스스로 만들고, WebGPU 에는 줄인 그림을 함께 넘긴다. 휴대폰은 1024 로 줄인다 */
 function detail(gpu) { return fetch(BASE + 'detail.webp' + VER).then(function (r) { if (!r.ok) throw new Error('detail ' + r.status); return r.blob(); }).then(function (b) { var N = MOBILE ? 1024 : 2048, L = []; for (var n = N; n >= (gpu ? 1 : N); n >>= 1) L.push(createImageBitmap(b, { resizeWidth: n, resizeHeight: n, resizeQuality: 'high', colorSpaceConversion: 'none', premultiplyAlpha: 'none' })); return Promise.all(L); }); }
 function open(o) {
@@ -323,5 +332,5 @@ function open(o) {
   if (want === 'webgl') return one('webgl');
   return one('webgpu').catch(function (e) { if (w.console && want) console.warn('USAN_ALPINE: ' + e.message); if (want === 'webgpu') throw e; var n = cv.cloneNode(false); if (cv.parentNode) cv.parentNode.replaceChild(n, cv); cv = n; if (o.oncanvas) o.oncanvas(n); return one('webgl'); });
 }
-var api = w.USAN_ALPINE = { version: '1.1', open: open, looks: LOOKS, look: look, blend: blend, path: path, fpv: fpv, aim: aim, parts: [], mobile: MOBILE, math: { clamp: clamp, mix: mix, ss: ss, smooth5: smooth5, sub: sub, add: add, dot: dot, cross: cross, len: len, norm: norm, turn: turn } };
+var api = w.USAN_ALPINE = { version: '1.2', open: open, looks: LOOKS, look: look, blend: blend, path: path, fpv: fpv, aim: aim, parts: [], mobile: MOBILE, math: { clamp: clamp, mix: mix, ss: ss, smooth5: smooth5, sub: sub, add: add, dot: dot, cross: cross, len: len, norm: norm, turn: turn } };
 })(window, document);
