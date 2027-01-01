@@ -1,17 +1,17 @@
 /* 나만의 커스텀 연표 v1.0 (2027-01-01)
-   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=1.0"> 와 <script src="/assets/my-timeline/my-timeline.js?v=1.0" defer></script>
+   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=1.0"> 와 <script src="/assets/my-timeline/my-timeline.js?v=1.1" defer></script>
    · 홈: 통합 연표(#trackPanel) 맨 위에 [☆ 전체 연표에서 고르기] [내 연표 (N)]
    · 한능검 3D 연표 허브: 사건 줄마다 ☆, 사건 목록 위에 [내 연표 (N)]
    자료  events.json · text-<언어>.json 은 scripts/build_my_timeline.py 가 만든다. 파일을 고치면 아래 V 와 부르는 쪽의 ?v= 를 함께 올린다
    저장  localStorage usannote_mytl_v1 = {t: 제목, ids: [사건 ID], c: 비교, h: 가로}. 서버로 보내지 않는다. 홈 설정의 내보내기·초기화에 저절로 포함된다
    공유  https://usannote.com/#mytl=ID.ID.ID&t=제목&c=1&h=1. # 뒤라서 서버로 가지 않는다. 받은 연표는 따로 보여 주고 받은 사람의 연표를 덮어쓰지 않는다
-   뒤로 가기: 창을 열 때 기록 한 칸을 쌓고, 뒤로 가면 창만 닫힌다
+   뒤로 가기: 창만 닫힌다. 방문 기록은 assets/shell/usn-back.js 가 맡는다(규격 S23). 여기서 쌓거나 되감지 않는다
    API   UsanMyTimeline.open('all' | 'mine') · close() · ids() */
 (function () {
   'use strict';
   var D = document, W = window, R = D.documentElement;
   if (W.UsanMyTimeline || !W.HTMLDialogElement || !HTMLDialogElement.prototype.showModal || /[?&]clean=1\b/.test(location.search)) return;   /* 촬영 화면에는 붙지 않는다 */
-  var V = '1.0', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 200, TMAX = 40;
+  var V = '1.1', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 200, TMAX = 40;
   var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
   var T = {
     ko: { all: '전체 연표', mine: '내 연표', got: '받은 연표', pick: '전체 연표에서 고르기', close: '닫기', find: '사건 이름, 연도, 설명으로 찾기', any: '전체', work: '작품', genre: '장르', count: function (a, b) { return a === b ? '사건 ' + b + '개' : '사건 ' + b + '개 중 ' + a + '개'; },
@@ -117,7 +117,7 @@
     box.classList.toggle('is-dark', !R.hasAttribute('data-theme'));
     box.innerHTML = '<div class="mtl-top"><div class="mtl-tabs" role="tablist">' + tabs.map(function (a) {
       return '<button type="button" role="tab" data-tab="' + a[0] + '" aria-selected="' + (a[0] === tab) + '"' + (a[0] === 'mine' ? ' data-mtl-n' : '') + '>' + esc(a[1]) + '</button>';
-    }).join('') + '</div><button type="button" class="mtl-x" data-do="close" aria-label="' + esc(x.close) + '">×</button></div><div class="mtl-body" role="tabpanel" tabindex="-1"></div><p class="mtl-sr" aria-live="polite"></p>';
+    }).join('') + '</div><button type="button" class="mtl-x" data-do="close" data-usn-close aria-label="' + esc(x.close) + '">×</button></div><div class="mtl-body" role="tabpanel" tabindex="-1"></div><p class="mtl-sr" aria-live="polite"></p>';
   }
   function draw() {
     shell();
@@ -258,8 +258,7 @@
   }
   W.addEventListener('beforeprint', sheet);
 
-  /* ── 열기 · 닫기 · 뒤로 가기 ── */
-  function mine() { return !!(history.state && history.state.usnMytl); }
+  /* ── 열기 · 닫기 ── */
   function show(name) {
     tab = name;
     if (!isOpen()) {
@@ -271,7 +270,6 @@
     draw();
   }
   function open(name) {
-    if (!isOpen() && !mine()) { try { history.pushState({ usnMytl: 1 }, ''); } catch (e) {} }
     show(name === 'mine' ? 'mine' : 'all');
   }
   function hide() {
@@ -281,14 +279,9 @@
     var p = D.getElementById('mtlPrint'); if (p) p.remove();
     if (backTo && backTo.isConnected && backTo.focus) backTo.focus({ preventScroll: true });
   }
-  function close() { var b = mine(); hide(); if (b) history.back(); }
-  function fromHash() {
-    var o = parse(); if (!o) return false;
-    /* 주소로 바로 들어온 경우에도 뒤로 가면 창만 닫히도록, 원래 화면을 한 칸 아래에 깔아 둔다 */
-    if (!mine()) { var u = location.href; try { history.replaceState(history.state, '', location.pathname + location.search); history.pushState({ usnMytl: 1 }, '', u); } catch (e) {} }
-    got = o; show('got'); return true;
-  }
-  W.addEventListener('popstate', function () { if (mine()) { if (!isOpen() && !fromHash()) show('mine'); } else hide(); });
+  /* 공유 주소로 들어왔으면 닫을 때 주소의 # 도 지운다. 새로 고쳐도 다시 뜨지 않는다 */
+  function close() { hide(); if (/^#mytl=/.test(location.hash)) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} } }
+  function fromHash() { var o = parse(); if (!o) return false; got = o; show('got'); return true; }
   W.addEventListener('hashchange', function () { if (/^#mytl=/.test(location.hash) && !isOpen()) fromHash(); });
 
   box.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
@@ -371,5 +364,5 @@
   label();
   if (W.MutationObserver) new MutationObserver(function () { label(); stars(); if (isOpen()) draw(); }).observe(R, { attributes: true, attributeFilter: ['data-lang'] });
   W.UsanMyTimeline = { open: open, close: close, ids: function () { return my.ids.slice(); } };
-  if (!fromHash() && mine()) show('mine');
+  fromHash();
 })();
