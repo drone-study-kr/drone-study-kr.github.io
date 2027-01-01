@@ -143,6 +143,8 @@ var AD={
  playing:function(){return W.COSMIC.state().play},pause:function(){W.COSMIC.pause()},play:function(){W.COSMIC.play()}},
 'earth-time-machine-3d':{canvas:'#gl',foot:function(){var a=$('#bar').getBoundingClientRect(),b=$('#ctl').getBoundingClientRect();return Math.min(a.top,b.top)},film:1,
  cur:function(){var A=W.GTM,p=$('#pop'),n,i=li(),d;if(!A||!A.ready)return null;
+  /* 내 연표 재생(assets/my-timeline/globe-tour.js) 중에는 담은 사건을 보여 준다 */
+  if(W.USN_TOUR&&(n=W.USN_TOUR.cur()))return n;
   if(p&&!p.hidden){n=$('#pt').textContent;d=$('#pd').textContent;loadFile('earth-time-machine-3d-events');var F=DB['earth-time-machine-3d-events'];if(!F||!F.items)return null;
    for(var k=0;k<F.items.length;k++){var L=F.items[k].l[i];if(L.t===n&&L.d[L.d.length-1]===d)return{id:F.items[k].id}}return null}
   if(!$('#ch').textContent)return null;
@@ -197,7 +199,7 @@ function loadFile(f){
  if(WAIT[f])return WAIT[f];
  return WAIT[f]=fetch(BASE+f+'.json'+VER).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){j.map={};j.items.forEach(function(x){j.map[x.id]=x;/* 명언(항목 q, 5개국어): 설명 창·단어장·내려받기가 같은 것을 쓴다. scripts/quotes_manager.py 로만 넣는다 */if(x.q)x.l.forEach(function(l,k){l.q=x.q[k]})});DB[f]=j;return j}).catch(function(){WAIT[f]=null;return null})}
 function fileOf(p,id){return p==='earth-time-machine-3d'&&/^v\d+$/.test(id)?p+'-events':p}
-function item(p,id){var f=DB[fileOf(p,id)];return f&&f.map[id]||null}
+function item(p,id){if(W.USN_TOUR&&/^mytl-/.test(id))return W.USN_TOUR.item(id);var f=DB[fileOf(p,id)];return f&&f.map[id]||null}
 
 /* ── 단어장 저장 ── */
 var book=norm(get(K.book,[]));
