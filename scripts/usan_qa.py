@@ -108,6 +108,7 @@ SPEC = {
     'S22': ('장면 안내 글("모식 재현")은 3D 화면 왼쪽 위: 네 화면 × 5개국어에서 화면 세로 25% 안, ⚙·머리글·지점 단추와 겹침 0, 문구와 모양은 assets/shell/usn-note.js 한 곳', r'^S22'),
     'S23': ('뒤로 가기 = 맨 위 창 하나만 닫기(assets/shell/usn-back.js): 같은 주소 유지, ×·바깥·Esc 로 닫으면 쌓은 칸 정리, 창이 없으면 한 번에 앞 페이지', r'^S23'),
     'S24': ('전편 🔍 바로열기: ⚙ 바로 왼쪽 같은 크기·같은 높이, 누르는 자리 44px. 누르거나 / 를 치면 열리고, 뒤로 가기는 창만 닫으며, 찾기 0.1초 안, 결과는 ?scene= 주소, 머리줄은 장르 색 60%', r'^S24'),
+    'S25': ('usannote.com 서명 색: 글씨 연회색 #D3D7DE 50%(45~55%), 우산 선 55%. 3D 영상 9편은 그림 안에서도 한 번 펴지는 우산과 0·1 비(assets/usannote-watermark.js)', r'^S25'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -935,7 +936,9 @@ def old_mark_static(R, root):
     R.add('규격', RED if n else GRN, '사이트 전체', 'H04 구형 노란 채움 우산을 직접 칠한 코드 %d곳' % sum(n.values()) if n else 'H04 구형 노란 채움 우산 코드 0', '', ['%s%s' % (k, ' ×%d' % c if c > 1 else '') for k, c in n.items()])
 
 
-SIGN_FILL = {'discovery-3d.html': 'world_history', 'crusades-3d.html': 'war'}   # S12 를 적용한 쪽 → theme-map.json 의 분류. 다른 편의 서명에 색을 채우면 여기에 더한다
+SIGN_FILL = {'discovery-3d.html': 'world_history', 'worldciv-3d.html': 'world_history', 'korea-3d.html': 'world_history', 'crusades-3d.html': 'war', 'roman-empire-3d.html': 'war', 'ww1-3d.html': 'war', 'ww2-3d.html': 'war',
+             'bible-3d.html': 'religion_civ', 'moneypower-3d.html': 'economy'}   # S12 · S25: 서명을 영상 그림 안에 그리는 3D 영상 쪽 → theme-map.json 의 분류
+SIGN_INK = '#D3D7DE'   # S25 서명의 연회색
 
 
 def film_clock_static(R, root):
@@ -958,30 +961,47 @@ def film_clock_static(R, root):
 
 
 def sign_static(R, root):
-    """S12 · S13. 홈 목록 밖의 3D 영상 쪽이라 브라우저 검사 목록에 없다. 파일의 코드로 본다"""
+    """S12 · S13 · S25. 홈 목록 밖의 3D 영상 쪽이라 브라우저 검사 목록에 없다. 파일의 코드로 본다"""
     cats = {}
+    rd = lambda rel: open(os.path.join(root, rel), encoding='utf-8', errors='replace').read() if os.path.isfile(os.path.join(root, rel)) else ''
     try:
         cats = json.load(open(os.path.join(root, 'assets', 'theme-map.json'), encoding='utf-8')).get('categories', {})
     except (OSError, ValueError):
         pass
+    bad, old, films = [], [], 0
     for rel, cat in SIGN_FILL.items():
-        f = os.path.join(root, rel)
-        if not os.path.isfile(f):
+        s, col = rd(rel), cats.get(cat, {}).get('color', '')
+        if not s:
             continue
-        s, col, bad = open(f, encoding='utf-8', errors='replace').read(), cats.get(cat, {}).get('color', ''), []
-        if rel == 'crusades-3d.html':   # 서명을 영상 그림 안에 그린다. 화면·클린·녹화가 같은 그림이다
-            m = re.search(r"text\('usannote\.com',\{[^\n]*?fill:\['(#[0-9a-fA-F]{6})',([\d.]+)\]", s)
-            if not m or m.group(1).lower() != col.lower() or float(m.group(2)) != .6 or 'cx.globalAlpha=o.fill[1];cx.fillStyle=o.fill[0];cx.fill(' not in s:
-                bad.append('%s: 그림 안 서명 %s ≠ %s 60%%' % (rel, m.groups() if m else '채움 없음', col))
-            R.add('규격', RED if bad else GRN, '십자군 전쟁 3D (%s)' % rel, 'S12 서명 우산 안쪽 색이 다름 1건' if bad else 'S12 서명 우산 안쪽 = 작품 색 60%', '', bad)
-            continue
-        m = re.search(r'#u3dWm svg path:first-child\{fill:(#[0-9a-fA-F]{6});fill-opacity:([\d.]+)', s)
-        if not m or m.group(1).lower() != col.lower() or float(m.group(2)) != .6:
-            bad.append('%s: 화면 서명 %s ≠ %s 60%%' % (rel, m.groups() if m else '채움 없음', col))
-        m = re.search(r"globalAlpha=([\d.]+);cx\.fillStyle='(#[0-9a-fA-F]{6})';cx\.fill\(new Path2D\(USN_UMB", s)
-        if not m or m.group(2).lower() != col.lower() or float(m.group(1)) != .6:
-            bad.append('%s: 클린·녹화 서명 %s ≠ %s 60%%' % (rel, m.groups() if m else '채움 없음', col))
+        films += 1
+        m = re.search(r"BRAND=window\.UsanWatermark&&UsanWatermark\.film\(gl,'(#[0-9a-fA-F]{6})'", s)
+        if not m or m.group(1).lower() != col.lower():
+            bad.append('%s: 그림 안 서명 %s ≠ %s 60%%' % (rel, m.group(1) if m else '채움 없음', col))
+        if rel == 'discovery-3d.html':
+            m = re.search(r'#u3dWm svg path:first-child\{fill:(#[0-9a-fA-F]{6});fill-opacity:([\d.]+)', s)
+            if not m or m.group(1).lower() != col.lower() or float(m.group(2)) != .6:
+                bad.append('%s: 화면 서명 %s ≠ %s 60%%' % (rel, m.groups() if m else '채움 없음', col))
+            m = re.search(r'#u3dWm b\{opacity:([\d.]+)', s)
+            if not m or not .45 <= float(m.group(1)) <= .55 or not re.search(r'#u3dWm\{[^}]*color:' + SIGN_INK, s) or 'UsanLogoLive.mount(wm.firstChild)' not in s:
+                old.append('%s: 화면 서명이 연회색 45~55%%가 아니거나 우산이 움직이지 않음' % rel)
+        src = [s.find(x) for x in ('<script src="assets/usannote-logo-live.js', '<script src="assets/usannote-watermark.js', 'BRAND=')]
+        if min(src) < 0 or src != sorted(src) or not re.search(r'put\(BRAND\.at\(t-\(HK\.shots\?HK\.dur-CUT:0\)\),', s):
+            old.append('%s: 그림 안 서명이 움직이는 공용 서명(usannote-watermark.js)이 아님' % rel)
+    if films:
         R.add('규격', RED if bad else GRN, '사이트 전체', 'S12 서명 우산 안쪽 색이 다름 %d건' % len(bad) if bad else 'S12 서명 우산 안쪽 = 작품 색 60%', '', bad)
+    wm, css = rd('assets/usannote-watermark.js'), rd('assets/shell/usn-shell.css')
+    m = re.search(r"INK = '(#[0-9a-fA-F]{6})', TEXT = ([\d.]+), LINE = ([\d.]+), FILL = ([\d.]+)", wm)
+    if films and (not m or m.group(1).upper() != SIGN_INK or not .45 <= float(m.group(2)) <= .55 or float(m.group(4)) != .6):
+        old.append('assets/usannote-watermark.js: 색이나 투명도가 다름 %s' % (m.groups() if m else '(없음)',))
+    if css:
+        m = re.search(r'\.usn-wm b\{[^}]*opacity:([\d.]+)', css)
+        if not m or not .45 <= float(m.group(1)) <= .55 or not re.search(r'html\.usn \.usn-wm\{[^}]*color:%s; opacity:1;' % SIGN_INK, css) or not re.search(r'\.usn-umb svg\{[^}]*stroke-opacity:\.55', css):
+            old.append('assets/shell/usn-shell.css: 서명 글씨가 %s 45~55%%가 아님' % SIGN_INK)
+    core = rd('assets/core-v3.js')
+    if core and (not re.search(r'#ucBrand\{[^}]*color:%s;' % SIGN_INK, core) or '#ucBrand b{opacity:.5;' not in core or 'UsanLogoLive.mount(el.Brand.firstChild)' not in core):
+        old.append('assets/core-v3.js: 지도 촬영 화면(?clean=1)의 서명이 다름')
+    if films or css or core:
+        R.add('규격', RED if old else GRN, '사이트 전체', 'S25 서명 색이나 움직임이 다름 %d건' % len(old) if old else 'S25 서명: 연회색 글씨 50%, 움직이는 우산', '', old)
     # 공용 셸: 안쪽은 작품 색(--usn-cat, usn-shell.js 의 genre) 60%, 바탕과 테두리는 없다. 화면에 그려진 색은 S19 가 잰다
     sh, lg = (open(os.path.join(root, p), encoding='utf-8', errors='replace').read() if os.path.isfile(os.path.join(root, p)) else '' for p in ('assets/shell/usn-shell.js', 'assets/usannote-logo-live.js'))
     cs = open(os.path.join(root, 'assets/shell/usn-shell.css'), encoding='utf-8', errors='replace').read() if os.path.isfile(os.path.join(root, 'assets/shell/usn-shell.css')) else ''
@@ -1573,7 +1593,7 @@ GEAR_JS = """() => { const g = document.querySelector('.usn-cap .usn-gear-b, #uw
   const top = q ? Math.max(q.top, h && h.getClientRects().length ? h.getBoundingClientRect().bottom : 0) : 0; return { t: r.top - top, r: (q ? q.right : innerWidth) - r.right, head: !!g.closest('.in-top') }; }"""
 SIGN_JS = """() => { const w = document.querySelector('.usn-wm'), out = []; if (!w) return ['서명(.usn-wm)이 없음']; const c = getComputedStyle(w), u = w.querySelector('.usn-umb'), cat = getComputedStyle(document.documentElement).getPropertyValue('--usn-cat').trim(), pa = u && u.querySelector('path'), pc = pa && getComputedStyle(pa), hex = pc && '#' + (pc.fill.match(/\\d+/g) || []).slice(0, 3).map(x => (+x).toString(16).padStart(2, '0')).join(''), s = document.querySelector('.usn-src'), a = w.getBoundingClientRect(), b = s && s.getBoundingClientRect();
   if (c.position !== 'fixed') out.push('position 이 ' + c.position); if (parseFloat(c.borderTopWidth) || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none') out.push('테두리나 바탕이 있음');
-  if (!u || !u.querySelector('canvas') || !/^(on|paused|still)$/.test(u.getAttribute('data-usan-live'))) out.push('우산에 0·1 비가 없음'); if (!cat || hex !== cat.toLowerCase() || Math.abs(pc.fillOpacity - .6) > .01) out.push('우산 안쪽 ' + (hex || '없음') + ' ' + (pc ? pc.fillOpacity : '') + ' ≠ 작품 색 ' + (cat || '없음') + ' 60%'); if (w.querySelector('small')) out.push('경계 자료 출처가 서명 안에 있음');
+  if (!u || !u.querySelector('canvas') || !/^(on|paused|still)$/.test(u.getAttribute('data-usan-live'))) out.push('우산에 0·1 비가 없음'); if (!cat || hex !== cat.toLowerCase() || Math.abs(pc.fillOpacity - .6) > .01) out.push('우산 안쪽 ' + (hex || '없음') + ' ' + (pc ? pc.fillOpacity : '') + ' ≠ 작품 색 ' + (cat || '없음') + ' 60%'); if (w.querySelector('small')) out.push('경계 자료 출처가 서명 안에 있음'); const tx = w.querySelector('b'), tc = tx && getComputedStyle(tx), ta = tc && tc.opacity * c.opacity; if (!tc || tc.color !== 'rgb(211, 215, 222)' || ta < .449 || ta > .551) out.push('글씨가 연회색 45~55%가 아님(' + (tc ? tc.color + ' ' + ta : '없음') + ')');
   if (b && b.width && a.left < b.right && b.left < a.right && a.top < b.bottom - .5 && b.top < a.bottom - .5) out.push('경계 자료 출처와 겹침'); return out; }"""
 
 
@@ -3891,7 +3911,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H09 화면': r'메인.*\[H09\].*한국어: 막대 bad-map: 색 #123456 ≠ #56779B.*한국어: 이름 잘림 "아주 긴 작품 이름" \d+px.*한국어: 눈금 500', 'H09 자료': r'사이트 전체\|\[H09\].*bad-map: 기간을 찾지 못함',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'십자군 전쟁 3D.*\[S12\].*그림 안 서명 채움 없음', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
+            'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
