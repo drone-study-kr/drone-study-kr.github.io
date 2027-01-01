@@ -1,49 +1,49 @@
 {
  "alexander-map.html": {
   "verdict": "PASS",
-  "score": 91,
+  "score": 93,
   "hash": "b04844ce7bbfebcc",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "scenes": [
-   91,
-   98,
-   96,
-   93,
    92,
-   91,
-   88
+   100,
+   98,
+   95,
+   92,
+   92,
+   90
   ],
   "why": []
  },
  "bible-map.html": {
   "verdict": "PASS",
-  "score": 86,
+  "score": 85,
   "hash": "fd7daf4fa3bbb391",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "scenes": [
    89,
+   86,
+   88,
+   81,
    87,
-   87,
-   82,
-   89,
    83,
-   95
+   92
   ],
   "why": []
  },
  "crusades-map.html": {
   "verdict": "PASS",
-  "score": 89,
+  "score": 90,
   "hash": "885fd380a6482352",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "scenes": [
-   91,
-   96,
-   92,
-   96,
-   89,
    94,
-   81
+   96,
+   94,
+   96,
+   88,
+   94,
+   83
   ],
   "why": []
  },
@@ -51,7 +51,7 @@
   "verdict": "PASS",
   "score": 96,
   "hash": "4172ea84b77ed2cf",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "scenes": [
    96,
    96,
@@ -67,7 +67,7 @@
   "verdict": "PASS",
   "score": 95,
   "hash": "9d7053c073fbdbd6",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "scenes": [
    96,
    96,
@@ -82,44 +82,44 @@
  "korea-3d-hub.html": {
   "verdict": "PASS",
   "score": 91,
-  "hash": "0225dd1f73c97939",
-  "date": "2027-01-01",
+  "hash": "5c064ff2fa4d5813",
+  "date": "2027-01-02",
   "scenes": [
    90,
    90,
    93,
-   90
+   93
   ],
   "why": []
  },
  "money-power-map.html": {
   "verdict": "PASS",
-  "score": 86,
+  "score": 85,
   "hash": "607447ec3de2afb8",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "scenes": [
-   93,
-   93,
-   94,
+   91,
+   92,
+   96,
    88,
    96,
-   74,
-   96
+   71,
+   91
   ],
   "why": []
  },
  "mongol-empire-map.html": {
   "verdict": "PASS",
-  "score": 89,
+  "score": 90,
   "hash": "b09623a753876eec",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "scenes": [
-   92,
-   84,
+   88,
+   86,
+   93,
    94,
    91,
-   91,
-   91,
+   94,
    94
   ],
   "why": []
@@ -317,9 +317,9 @@
   "verdict": "PASS",
   "score": 93,
   "hash": "48c1cc21b5892ae5",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "scenes": [
-   92,
+   91,
    92,
    94,
    95,
@@ -394,8 +394,8 @@
  "specials/mountaineering-3d.html": {
   "verdict": "PASS",
   "score": 91,
-  "hash": "90a72e5b784b5c57",
-  "date": "2027-01-01",
+  "hash": "1d06215ad539b377",
+  "date": "2027-01-02",
   "scenes": [
    91,
    90,
@@ -430,11 +430,11 @@
   "verdict": "PASS",
   "score": 88,
   "hash": "ee0819f30f671245",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "scenes": [
+   84,
+   93,
    85,
-   95,
-   86,
    90,
    86,
    92,
@@ -444,23 +444,23 @@
  },
  "ww1-map.html": {
   "verdict": "PASS",
-  "score": 90,
+  "score": 89,
   "hash": "a50f265000460d4a",
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "scenes": [
    96,
    96,
    92,
    93,
    92,
-   81,
+   80,
    95
   ],
   "why": []
  },
  "ww2-3d.html": {
   "verdict": "PASS",
-  "score": 91,
+  "score": 92,
   "hash": "b90ce3c67878cf49",
   "date": "2027-01-02",
   "scenes": [
@@ -476,16 +476,16 @@
  },
  "ww2-map.html": {
   "verdict": "PASS",
-  "score": 85,
-  "hash": "e27d3879a92160d2",
-  "date": "2027-01-01",
+  "score": 86,
+  "hash": "44e52eca520b14a9",
+  "date": "2027-01-02",
   "scenes": [
    90,
    95,
    91,
    90,
-   94,
-   75,
+   95,
+   76,
    87
   ],
   "why": []
