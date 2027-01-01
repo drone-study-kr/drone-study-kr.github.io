@@ -164,7 +164,7 @@ html[data-theme="dark"] :is(#mtl,#mtx,.mtl-card) .mtl-star,#mtl.is-dark .mtl-sta
 #mtl .mtl-chips{flex-wrap:wrap}#mtl :is(.mtl-find,.mtl-leg) .mtl-chips{margin-left:0;margin-right:0;padding:0!important}
 .mtl-cmp{max-width:640px}
 }
-@media (max-width:430px){.mtl-card .mtl-seg button{padding:0 10px}.mtl-card .mtl-bar .mtl-i{width:34px}.mtl-bar{column-gap:2px}}
+@media (max-width:430px){:is(#mtl,#mtx,.mtl-card) .mtl-bar .mtl-seg button{padding:0 10px}:is(#mtl,#mtx,.mtl-card) .mtl-bar .mtl-i{width:34px}.mtl-uni>.axis span{font-size:10.5px}.mtl-uni>.axis span:first-of-type{transform:translateX(-40%)}.mtl-bar{column-gap:0}}
 @media (max-width:389px){:is(#mtl,#mtx,.mtl-card) .mtl-tabs{gap:0}:is(#mtl,#mtx,.mtl-card) .mtl-tabs button{padding:0 7px;font-size:14px}}
 @media (max-height:520px){.mtl-find{position:static}}
 @media (prefers-reduced-motion:reduce){.mtl-star svg,.mtl-i,.mtl-seg button{transition:none!important}}
