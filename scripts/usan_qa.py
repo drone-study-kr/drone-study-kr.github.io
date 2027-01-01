@@ -1042,12 +1042,35 @@ def films_static(R, root):
     if not rows or not sets:
         bad.append('영화 목록을 읽지 못함')
     R.add('규격', RED if bad else GRN, '사이트 전체', 'S27 바로 재생되지 않는 추천 영화 %d건' % len(bad) if bad else 'S27 추천 영화 %d편 모두 팝업에서 바로 재생' % len(rows), '', bad)
+
+
 def ask_static(R, root):
     """S28. 작품마다 단추를 부르는지, 버전이 하나인지, 링크 속성과 AI 4종 주소(scripts/test_ask.js)가 맞는지 파일로 본다"""
+    bad, vers = [], {}
+    pages = [p for d, rx in (('', r'(?:[\w-]+-map|[\w-]+-3d|index)\.html$'), ('museum', r'(?:[\w-]+-3d|cosmic-zoom)\.html$'), ('specials', r'(?:[\w-]+-3d|index)\.html$'))
+             for p in sorted(glob.glob(os.path.join(root, d, '*.html'))) if re.match(rx, os.path.basename(p))]
+    for p in pages:
+        s, rel = open(p, encoding='utf-8', errors='replace').read(), os.path.relpath(p, root).replace(os.sep, '/')
+        if re.search(r'<meta[^>]+name="robots"[^>]+noindex', s):   # 공개하지 않은 쪽
+            continue
         m = re.search(r'<script src="(?:\.\./)?assets/usannote-ask\.js\?v=([\w.]+)" defer></script>', s)
+        if m:
+            vers.setdefault(m.group(1), rel)
+        else:
+            bad.append('%s: 단추를 부르지 않음' % rel)
+    if len(vers) > 1:
+        bad.append('?v= 값이 여러 개: ' + ', '.join('%s(%s)' % x for x in vers.items()))
     f = os.path.join(root, 'assets', 'usannote-ask.js')
+    if os.path.isfile(f):
+        s = open(f, encoding='utf-8').read()
         bad += ['usannote-ask.js: %s' % n for n, rx in (('새 탭 링크에 noopener noreferrer 가 없음', r'target="_blank" rel="noopener noreferrer"'), ('공용 뒤로 가기에 연결되지 않음', r"USN_BACK\.add\(\{ id: 'ask'"), ('촬영 화면(clean=1)에서 숨기지 않음', r"get\('clean'\)")) if not re.search(rx, s)]
+        try:
             t = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_ask.js'), f], capture_output=True, text=True, timeout=60)
+            if t.returncode:
+                bad.append('단위 검사 실패: ' + ' '.join((t.stderr or t.stdout).split())[:300])
+        except (OSError, subprocess.TimeoutExpired) as e:
+            bad.append('단위 검사를 돌리지 못함(node 필요): %s' % e)
+    else:
         bad.append('assets/usannote-ask.js: 파일 없음')
     R.add('규격', RED if bad else GRN, '사이트 전체', 'S28 AI로 더 묻기 위반 %d건' % len(bad) if bad else 'S28 AI로 더 묻기: %d쪽에 있고 AI 4종 주소 정상' % len(pages), '', bad)
 
