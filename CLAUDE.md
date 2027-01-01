@@ -148,7 +148,7 @@
 | M | 지도 위의 배, 병사, 유적 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>` |
 | S | 화면 조작과 배치 | 01~28 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09~S11·S14~S22·S27·S28, 대표 작품의 S11·S14·S16·S18·S19, 홈의 S11·S14·S18, 대항해시대 3D의 S13, 3D 영상 9편의 S12·S25, 홈·한국사 지도·대표 작품의 S23, 홈·지도·대표 작품의 S24, 홈의 S26는 `--spec`에도 들어 있다 |
 | T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~09 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T09는 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
-| A | 해설, 낭독, 자막 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
+| A | 해설, 낭독, 자막 | 01~05 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
 | V | 연속 프레임(검은 프레임, 휘도 급변) | 02 | `python3 scripts/usan_qa.py --local --only exploration-map`. `--spec`에도 들어 있다 |
 | W | 탈점토 화질 | 03 | `python3 scripts/anti_clay_qa.py --only <파일 이름>` |
 | P | 설치, 사이트맵, 링크, 검색 자료 | 01~04 | `--spec`에 포함. 따로는 `python3 scripts/build_sitemap.py --check`, `python3 scripts/check_assets.py --strict`, `python3 scripts/build_search.py --check` |
@@ -160,7 +160,7 @@
 | H03 | 목록에 적힌 편수는 자동으로 계산하고 실제 카드 수와 같다 |
 | H04 | 구형 노란 채움 우산 마크 참조 0건(숨겨 둔 코드 포함). 2026-12-31 까지 쓰던 노란 서명 우산도 해당한다. 서명은 3장의 우산만 쓴다 |
 | H05 | 홈 헤더 2×2의 언어 칸에 `▾` 0건 |
-| H06 | 홈 목록 카드에 공유 버튼 0건. 공유는 작품 안에서만 한다 |
+| H06 | 홈 목록 카드에 공유 버튼 0건. 작품 공유는 작품 안에서, 홈 주소 공유는 헤더 `🔍` 왼쪽의 한 줄 선 아이콘(`#hdrShare`)과 푸터 `공유`에서만 한다 |
 | H07 | 멍 때리기 시계 단추 4개(바늘+숫자, 바늘만, 숫자만, 숨김)는 `360×780`에서 스크롤 없이 잘림 0px, 5개국어 |
 | H08 | 로딩 화면과 홈 첫 화면은 승인한 확정본(`assets/usannote-loader.js` v3.0) 그대로 쓴다: 꼬리를 끌며 떨어지는 0·1 비, 펴지며 숫자를 털어 내는 굵은 흰 우산, 긴 침이 딱딱 움직이다 완료 때 12시에 맞는 금색 시계(`#F2C95E`), 0.25초 페이드. '확정 모양' 구간은 사람이 승인해야 바꾼다. 원본은 `_backup/loader-v3-approved/` |
 | H09 | 홈 `통합 연표`: 공개된 지도·명작관·스페셜을 모두 싣는다. 자료는 `scripts/build_home_timeline.py`가 작품 쪽에서 읽어 `assets/home-timeline.json`으로 만들고, 연도를 손으로 적지 않는다. 역사 연대가 없는 작품만 그 파일의 `OUT`에 까닭을 적고 뺀다. 막대·칩·안내 아이콘의 색은 `assets/theme-map.json`의 6색이고 색 하나에 칩 하나다. 이름은 5개국어 모두 말줄임표로 자르지 않는다(칸 폭은 가장 긴 이름에 맞추고, 너무 길면 `SHORT`에 짧은 표기). 눈금은 `BC 3500 · BC 500 · AD 500 · AD 1500 · AD 2026`, 연도 글은 언제나 `BC`·`AD`를 앞에 붙인다 |
@@ -203,6 +203,7 @@
 | A02 | 낭독 `specials/<작품>/audio/<언어>/narration.mp3`는 `scripts/build_narration.py`로 만든다. 48 kHz 모노 128 kbps, -14 LUFS ±0.5, 자막과 오차 0.1초 이내, 0~3초 훅과 엔딩 잘림 0, `media.json`의 `audioOffset` 일치 |
 | A03 | 지도 해설 자막은 녹음이 실제로 말한 문장을 말하는 시각에 띄운다. 어긋남 0.5초 미만(0.5초부터 🟡, 1초부터 🔴). 시각표는 `episodes/<편>/episode.json`의 `audio.cues`에 5개국어로 두고, 녹음을 바꾸면 시각표와 `md5`를 함께 고친다 |
 | A04 | 지도의 자막, 명언, 사건 단계는 `audio.currentTime` 하나(`USN.clock`)만 따른다. 해설에 맞출 것을 `setTimeout`으로 예약하지 않는다. 명언은 그 말이 시작한 뒤 0.2초 안에 뜬다(1.25배속에서 확인). 녹음에 없는 명언은 그 인물이나 장소를 말하는 문장에 맞춘다. 3D 영상도 나레이션이 나오는 동안에는 `assets/usannote-3d/player.js`의 `__U3D_CLOCK`(= `audio.currentTime`)을 시계로 쓴다 |
+| A05 | 대항해시대 3D의 자막과 사건은 녹음이 그 문장을 말하는 시각에 뜬다. 시각은 `discovery-timeline-v2*.json`의 사건마다 `say`(문장의 시작과 끝, 장이 시작한 때부터 잰 초)와 `at`(사건이 시작하는 초)에 둔다. 비율(`w`)로 나누지 않는다. 일본어와 중국어는 한국어 녹음을 쓰므로 한국어와 시각이 같다. 녹음을 바꾸면 `say`, `at`, `voice.md5`를 다섯 파일 모두 함께 고치고, `discovery-3d.html`의 `TLFILE`에 적힌 `?v=`를 올린다 |
 | W03 | 지도·명작관·스페셜의 탈점토 점수(`clay_score`, 높을수록 좋음) 70점 이상. 하한선은 대항해시대 지도의 다크 아틀라스다. 작품을 고치면 `python3 scripts/anti_clay_qa.py --only <파일 이름>`을 돌리고 `scripts/anti_clay_scores.json`을 함께 커밋한다 |
 | S20 | 지도 9편의 명언은 머리글 바로 아래의 얇은 배너 한 줄로 띄운다. 머리글과 하단 바 사이에 보이는 지도에서 세로 가운데 60%는 언제나 비운다(가림 0%). 배너는 읽을 시간(5.5~12초)이나 그 말이 끝나면 저절로 사라진다. 버튼은 명언집에 담는 별표(☆/★)와 `OFF` 둘만 둔다. `OFF`를 누르면 모든 지도에서 명언이 뜨지 않고, `⚙` 설정의 `명언` 스위치로만 다시 켠다. 날짜와 설명은 글을 누르면 펼쳐진다. 자리는 `assets/shell/usn-shell.js`의 `seatQuote` 한 곳에서만 바꾼다 |
 | S21 | 지도 9편의 장면 전환은 크로스페이드 한 번(0.42초)으로 한다. 지도 캔버스, 머리글, 범례, 자막 칸을 다시 만들지 않고, 새 장면은 첫 문장이 가리키는 지점에서 바로 시작한다. 전환 방식은 `assets/core-v3.js`의 `USN.fade` 한 곳에서만 바꾼다 |
