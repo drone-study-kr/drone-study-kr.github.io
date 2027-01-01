@@ -4,6 +4,7 @@
 A 구조    3권 × 모든 장면 × 5개국어 × 390×844 · 844×390 · 1440×900: 글 넘침, 제목 잘림, 가로 넘침, 겹침, 판의 자리 변화, 오류
 B 스포일러 새로 연 상태에서 아직 열지 않은 장소·인물·장면 제목이 화면과 읽어 주기 글에 없는지, 안개가 덮여 있는지, 건너뛰기 전에 묻는지
 C 밤      밝기 25·30·40 %, 0.033초 사이 밝기 변화, 카메라 빠르기, 소리 크기 변화
+E 여러 화면 태블릿·폴드·노트북·와이드 PC 여섯 크기에서 A 와 같은 검사(한국어·영어)
 D 조작    뒤로 가기, ▶ 한 번에 소리, 촬영 화면, 동작 줄이기
 """
 import json,os,sys,threading,functools,http.server,io
@@ -14,7 +15,7 @@ ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=ROOT));threading.Thread(target=srv.serve_forever,daemon=True).start();URL=f'http://127.0.0.1:{srv.server_port}/literary/'
-LANGS=['ko','en','ja','zh-TW','zh-CN'];SIZES=[(390,844),(844,390),(1440,900)];BOOKS={b:json.load(open(f'{ROOT}/literary/data/{b}.json')) for b in json.load(open(ROOT+'/literary/data/index.json'))['books']}
+LANGS=['ko','en','ja','zh-TW','zh-CN'];SIZES=[(390,844),(844,390),(1440,900)];WIDE=[(768,1024),(1024,768),(690,840),(1280,720),(1920,1080),(2560,1440)];BOOKS={b:json.load(open(f'{ROOT}/literary/data/{b}.json')) for b in json.load(open(ROOT+'/literary/data/index.json'))['books']}
 bad=[];note=[]
 def ng(*a):bad.append(' '.join(map(str,a)))
 def start(pw,w,h,q='',**k):
@@ -26,13 +27,13 @@ LOOK='''()=>{const V=e=>{if(!e)return null;const r=e.getBoundingClientRect(),c=g
 for(const[k,s]of Object.entries({book:'#book',tiers:'#tiers',note:'.usn-scene-note',gear:'.usn-gear-b',find:'.usn-find-b',chips:'#chips',ttl:'#ttl',txt:'#txt',meta:'#meta',rail:'#rail',bar:'#bar',wm:'.usn-wm'}))o[k]=V($(s));
 const t=$('#txt'),h=$('#ttl'),a=document.documentElement,b=$('#bkT');return{box:o,lab:[...document.querySelectorAll('.la-l.on')].map(V).filter(Boolean),over:t.scrollHeight-t.clientHeight,cut:h.scrollWidth-h.clientWidth,bcut:b.scrollWidth-b.clientWidth,wide:Math.max(a.scrollWidth,document.body.scrollWidth)-innerWidth,mcut:$('#meta').scrollWidth-$('#meta').clientWidth,tc:$('#tiers').getBoundingClientRect().right-innerWidth,bw:$('#bar').scrollWidth-$('#bar').clientWidth}}'''
 def hit(a,b):return a and b and min(a[2],b[2])-max(a[0],b[0])>.5 and min(a[3],b[3])-max(a[1],b[1])>.5
-def partA(pw):
+def partA(pw,sizes=SIZES,langs=LANGS,tag='A 구조'):
     n=0;labs=0
-    for w,h in SIZES:
+    for w,h in sizes:
         b,p=start(pw,w,h);p.evaluate('LITERARY.engine.stop()')
         for bk,d in BOOKS.items():
             p.evaluate('b=>LITERARY.read(b,{instant:true})',bk)
-            for l in LANGS:
+            for l in langs:
                 p.evaluate('l=>LITERARY.lang(l)',l);seat=None
                 for i in range(len(d['scenes'])):
                     p.evaluate('i=>{LITERARY.open(i,{instant:true});LITERARY.engine.step(.05);LITERARY.engine.step(1)}',i);p.wait_for_timeout(20);o=p.evaluate(LOOK);n+=1;at=f'{w}×{h} {bk} {l} {i+1}장면'
@@ -55,7 +56,10 @@ def partA(pw):
                     seat=s
                     if w!=844 and (not B['note'] or not B['wm'] or not B['gear'] or not B['find']):ng(at,'안내 글·서명·⚙·🔍 가운데 없는 것이 있음')
         b.close()
-    note.append(f'A 구조: 화면 {n}개, 이름표 {labs}개')
+    note.append(f'{tag}: 화면 {n}개, 이름표 {labs}개')
+def partE(pw):
+    """태블릿·폴드·노트북·와이드 PC. 글이 가장 긴 영어와 한국어로 본다"""
+    partA(pw,WIDE,['ko','en'],'E 여러 화면(S38)')
 def partB(pw):
     b,p=start(pw,390,844,'?lang=ko');n=0;seen=0
     for bk,d in BOOKS.items():
@@ -142,7 +146,7 @@ def partD(pw):
     if a!=c:ng('동작 줄이기에서 카메라가 움직임')
     b.close()
 if __name__=='__main__':
-    only=[x for x in sys.argv[1:] if x in 'ABCD'] or list('ABCD')
+    only=[x for x in sys.argv[1:] if x in 'ABCDE'] or list('ABCDE')
     with sync_playwright() as pw:
         for k in only:globals()['part'+k](pw);print(k,'끝 · 위반',len(bad),flush=True)
     for x in note:print('·',x)
