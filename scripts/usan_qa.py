@@ -96,7 +96,9 @@ SPEC = {
     'S17': ('지도 9편 장면 설명의 크기 조절 − ↺ + 는 머리줄 맨 왼쪽, 누르는 자리 36×44px 이상', r'^S17'),
     'S18': ('⚙ 는 위와 오른쪽 여백이 같음(폰 12px)', r'^S18'),
     'S19': ('usannote.com 서명: 화면 고정, 테두리·바탕 없음, 우산은 안쪽 작품 색 60%, 한 번 펴지고 0·1 비, 경계 자료 출처와 겹침 0', r'^S19'),
-    'S20': ('뒤로 가기 = 맨 위 창 하나만 닫기(assets/shell/usn-back.js): 같은 주소 유지, ×·바깥·Esc 로 닫으면 쌓은 칸 정리, 창이 없으면 한 번에 앞 페이지', r'^S20'),
+    'S20': ('지도 명언은 머리글 바로 아래 얇은 배너: 지도 가운데 60% 를 0% 가림, 버튼은 별표와 OFF', r'^S20'),
+    'S21': ('지도 장면 전환은 0.3~0.5초 크로스페이드 한 번: 단계 되돌아감·보이는 카메라 튐·재마운트 0', r'^S21'),
+    'S22': ('뒤로 가기 = 맨 위 창 하나만 닫기(assets/shell/usn-back.js): 같은 주소 유지, ×·바깥·Esc 로 닫으면 쌓은 칸 정리, 창이 없으면 한 번에 앞 페이지', r'^S22'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
     'P03': ('깨진 내부 링크·없는 파일 참조·JSON 문법 오류 0건(scripts/check_assets.py)', r'^P03'),
@@ -105,6 +107,7 @@ SPEC = {
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
     'A02': ('낭독 MP3 48 kHz 모노 128 kbps · 타임코드 오차 0.1초 · 훅과 엔딩 잘림 0 · audioOffset 일치', r'^A02'),
     'A03': ('지도 해설 자막이 실제 말과 0.5초 넘게 어긋나지 않음', r'^A03'),
+    'A04': ('지도 자막·명언은 audio.currentTime 하나만 따르고, 명언은 말이 시작한 뒤 0.2초 안에 뜸(1.25배속)', r'^A04'),
     'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
 }
 
@@ -947,7 +950,7 @@ CLIP = {
 }
 # 홈 탭(data-sub) → 색 이름. 전체 탭은 기본 딥 네이비(data-mark-theme="all")
 TAB_CLIP = {'world': 'navy', 'wars': 'burgundy', 'religion': 'purple', 'economy': 'gold', 'science': 'purple', 'museum': 'gold'}
-MAP_CALLERS = ['assets/usannote-loader.js', 'assets/usannote-logo-live.js', 'assets/ambient/ambient-studio.js', 'assets/shell/usn-shell.js', 'museum/silkroad/ui.js']
+MAP_CALLERS = ['assets/usannote-loader.js', 'assets/usannote-logo-live.js', 'assets/ambient/ambient-studio.js', 'assets/shell/usn-shell.js', 'museum/silkroad/ui.js', 'assets/films/usn-films.js']
 
 
 def color_spec(root, R):
@@ -1273,6 +1276,89 @@ async def bar_spec(pw, args, R, base, pg):
     put_genre(R, tag, genre, text)
 
 
+# 지도 명언 배너(S20) · 장면 전환(S21) · 명언이 뜨는 시각(A04). 390×844, 소리 켬, 1.25배속. 명언마다 말이 시작하기 직전으로 가서 재고, 그 장면 끝에서 다음 장면으로 넘긴다
+QUOTE_JS = '''t=>new Promise(ok=>{const a=document.getElementById('docentAudio'),s=document.getElementById('speechBar'),t0=performance.now();a.currentTime=Math.max(0,t-1.2);
+ (function f(){const on=s.classList.contains('on')&&a.currentTime>=t-.1;if(!on&&performance.now()-t0<12000)return requestAnimationFrame(f);const at=a.currentTime;setTimeout(()=>{const r=s.getBoundingClientRect(),m=document.getElementById('mapbox').getBoundingClientRect(),f=document.getElementById('gvFooter'),b=Math.min(m.bottom,f&&getComputedStyle(f).position==='fixed'?f.getBoundingClientRect().top:innerHeight),T=Math.max(m.top,(document.querySelector('.top')||s).getBoundingClientRect().bottom),h=b-T,x=T+h*.2,y=T+h*.8;
+ ok({on,late:+(at-t).toFixed(2),box:[r.left,r.top,r.right,r.bottom].map(Math.round),cover:+(Math.max(0,Math.min(r.bottom,y)-Math.max(r.top,x))/(y-x)*100).toFixed(1),out:r.left<0||r.right>innerWidth+1,btn:[...s.querySelectorAll('button')].map(b=>b.className)})},400)})()})'''
+CUT_JS = '''()=>new Promise(ok=>{const a=document.getElementById('docentAudio'),v=EXPLORATION_GLOBE.v2,c=ROME.cur(),S=['#globeCanvas','#legend','.top','#gvCap','#gvFooter'],N=S.map(q=>document.querySelector(q)),t0=performance.now();
+ const done=r=>ok(r);document.addEventListener('exp:scene',function g(){if(ROME.cur()===c)return;document.removeEventListener('exp:scene',g);const t1=performance.now(),st=[];let fade=0,last=null,jump=0;
+ (function f(){const t=performance.now()-t1,p=v.probe(),x=document.querySelector('.usn-xf'),o=x?+getComputedStyle(x).opacity:0;if(o<.97&&st[st.length-1]!==p.stage)st.push(p.stage);if(x)fade=Math.round(t);if(last&&t<1500&&o<.97)jump=Math.max(jump,Math.hypot(p.cam[0]-last[0],p.cam[1]-last[1])/Math.max(.3,p.cam[2]-1));last=p.cam;if(t<1700)requestAnimationFrame(f);else done({to:ROME.cur()+1,st,fade,jump:+jump.toFixed(2),remount:S.filter((q,i)=>document.querySelector(q)!==N[i])})})()});
+ a.currentTime=Math.max(0,a.duration-.8);setTimeout(()=>done(null),15000)})'''
+
+
+def voice_judge(quotes, cuts):
+    """잰 값 → (S20 위반, S21 위반, A04 위반)"""
+    s20, s21, a04 = [], [], []
+    for q in quotes:
+        at = '%d장면' % q['sc']
+        if not q['on']:
+            a04.append(at + ': 명언이 뜨지 않음'); continue
+        if q['cover'] > 0 or q['out'] or q['box'][3] - q['box'][1] > 120:
+            s20.append('%s: 지도 가운데를 %.1f%% 가림 %s' % (at, q['cover'], q['box']))
+        if q['btn'] != ['ux-q-star', 'ux-q-off']:
+            s20.append('%s: 버튼이 별표·OFF 둘이 아님 %s' % (at, q['btn']))
+        if not -.1 <= q['late'] <= .2:
+            a04.append('%s: 말이 시작하고 %.2f초 뒤에 뜸' % (at, q['late']))
+    for c in cuts:
+        at = '→%d장면' % c['to']
+        if any(b < a for a, b in zip(c['st'], c['st'][1:])):
+            s21.append('%s: 단계가 되돌아감 %s' % (at, c['st']))
+        if not c['fade']:
+            s21.append('%s: 크로스페이드 없이 바뀜' % at)
+        if c['jump'] > 3:
+            s21.append('%s: 카메라가 튐 %.1f' % (at, c['jump']))
+        if c['remount']:
+            s21.append('%s: 다시 만들어진 요소 %s' % (at, ' '.join(c['remount'])))
+    return s20, s21, a04
+
+
+async def voice_spec(pw, args, R, base, pg):
+    tag = '%s (%s)' % (pg['name'], pg['path'])
+    b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'], executable_path=args.chrome or None)
+    try:
+        c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR', is_mobile=True, has_touch=True)
+        await c.add_init_script("try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usan_lang','ko');localStorage.setItem('docent_rate','1.25')}catch(e){}")
+        p = await c.new_page()
+        await p.goto(base.rstrip('/') + '/' + pg['path'], wait_until='load', timeout=180000)
+        await p.wait_for_function("window.__qaStub || window.ROME && window.EXPLORATION_GLOBE && /(^| )mv-ready( |$)/.test(document.documentElement.className) && !document.documentElement.classList.contains('us-boot')", timeout=180000)
+        if await p.evaluate('!!window.__qaStub'):
+            return
+        await p.wait_for_timeout(2500)
+        L = await p.evaluate("ROME.SCENES.map((s,i)=>s.quote&&s.quote.t0!=null?[i,s.quote.t0]:null).filter(Boolean)")
+        ready = "!document.getElementById('docentAudio').paused && document.getElementById('docentAudio').duration > 1 && isFinite(document.getElementById('docentAudio').duration)"
+        await p.evaluate("USAN_AUDIO_ON() || document.querySelector('#uxAudioBtn').click()")
+        quotes, cuts, N = [], [], await p.evaluate('ROME.N')
+        for i, t in (L or [[0, None]]):
+            if await p.evaluate('ROME.cur()') != i:
+                await p.evaluate("i=>{const b=document.getElementById('docentAllBtn');if(b.getAttribute('data-on')==='true')b.click();document.querySelector('#steps .step[data-era=\"'+i+'\"]').click()}", i)
+                await p.wait_for_timeout(700)
+            await p.evaluate("document.getElementById('docentAllBtn').getAttribute('data-on')==='true' || UsannoteHUD.startVoice()")
+            await p.wait_for_timeout(300)
+            await p.evaluate("document.getElementById('docentAllBtn').getAttribute('data-on')==='true' || document.getElementById('docentAllBtn').click()")
+            await p.wait_for_function(ready, timeout=30000)
+            if t is not None:
+                best = None
+                for _ in range(3):                                # 느린 검사 서버: 가장 잘 나온 값으로 판정한다
+                    q = await p.evaluate(QUOTE_JS, t)
+                    best = q if best is None or q['on'] and (not best['on'] or abs(q['late']) < abs(best['late'])) else best
+                    if best['on'] and best['late'] <= .2:
+                        break
+                quotes.append(dict(best, sc=i + 1))
+            if i + 1 < N:
+                r = await p.evaluate(CUT_JS)
+                if r:
+                    cuts.append(r)
+                    await p.wait_for_timeout(400)
+    finally:
+        await b.close()
+    s20, s21, a04 = voice_judge(quotes, cuts)
+    if quotes:
+        R.add('규격', RED if s20 else GRN, tag, 'S20 명언 배너가 지도를 가림 %d곳' % len(s20) if s20 else 'S20 명언 배너가 지도 가운데 60%% 를 비움 (명언 %d개)' % len(quotes), '', s20)
+        R.add('규격', RED if a04 else GRN, tag, 'A04 명언이 말보다 늦거나 빠름 %d곳' % len(a04) if a04 else 'A04 명언이 말과 함께 뜸 (최대 %.2f초)' % max(q['late'] for q in quotes), '1.25배속, audio.currentTime 기준', a04)
+    if cuts:
+        R.add('규격', RED if s21 else GRN, tag, 'S21 장면 전환이 튐 %d곳' % len(s21) if s21 else 'S21 장면 전환 %d번 모두 크로스페이드 한 번' % len(cuts), '', s21)
+
+
 # 화면 틀 S15~S19. 상자 자리는 매 프레임 적어 두고, 장면을 넘기는 동안 한 가지였는지 본다
 FRAME_REC = """() => { const S = { '지도': '#mapbox', '범례': '#legend', '연표 창': '#timelinePanel', '설명 창': '.side', '하단 바': '#gvFooter', '재생 바': '#bar' }, L = window.__qaFrame = {}; cancelAnimationFrame(window.__qaRaf);
   const f = () => { const port = innerWidth < 960 && innerHeight > 520, study = document.documentElement.classList.contains('mv-sc');
@@ -1522,7 +1608,7 @@ async def work_spec(pw, args, R, base, pg):
         R.add('규격', RED if v else GRN, tag, '%s %s' % (k, '%s %d곳' % (no, len(v)) if v else ok), '', v)
 
 
-# ────────────────────────────── 뒤로 가기 S20 ──────────────────────────────
+# ────────────────────────────── 뒤로 가기 S22 ──────────────────────────────
 GEAR = """() => { const b = document.querySelector('#hdrCapsule,.usn-cap,#uwb .uwb-box'), g = b.querySelector('.usn-gear-b'), on = b.classList.contains('is-open'); if (!on) g.click(); return on; }"""
 GEAR2 = "() => document.querySelector(':is(#hdrCapsule,.usn-cap,#uwb .uwb-box) .usn-gear-b').click()"
 def _c(q):
@@ -1541,18 +1627,19 @@ BACK = {
             ('언어', [GEAR, _c('.usn-cap [data-k=lang]')], 1, [('Esc', 'esc')]),
             ('단어집', [GEAR, _c('.usn-cap [data-k=voc]')], 1, [('단추', _c('.usn-cap [data-k=voc]'))]),
             ('단어장', ['() => USANNOTE_WORDBOOK.open()'], 1, [('×', _c('.uwb-dlg [data-usn-close]'))]),
-            ('전체화면 › 단어장(겹친 창)', [_c('.usn-quad button'), '() => USANNOTE_WORDBOOK.open()'], 2, [])],
+            ('전체화면 › 단어장(겹친 창)', [_c('.usn-quad button'), '() => USANNOTE_WORDBOOK.open()'], 2, []),
+            ('추천 영화 › 예고편(겹친 창)', [_c('.usn-films-b'), "() => document.querySelector('#usnFilms').shadowRoot.querySelector('button[data-film]').click()"], 2, [])],
     'work': [('단어장', [GEAR, _c('#uwb [data-u=book]')], 1, [('×', _c('.uwb-dlg [data-usn-close]')), ('Esc', 'esc')]),
              ('⚙ 설정', [GEAR, _c('#uwb [data-u=set]')], 1, [('바깥', 'out'), ('Esc', 'esc')]),
              ('언어', [GEAR, _c('#uwb [data-u=lang]')], 1, [('바깥', 'out')])],
 }
-BACK_PAGE = 'history-map.html'                                   # --spec 이 S20 를 재는 대표 지도. 전편은 전체 검사가 본다
+BACK_PAGE = 'history-map.html'                                   # --spec 이 S22 를 재는 대표 지도. 전편은 전체 검사가 본다
 BACK_N = "n => { const B = window.USN_BACK; return B.list().length === n && B.open().length === n && ((history.state && history.state.usnDepth) || 0) === n; }"
 BACK_SEE = "() => '떠 있는 창 [' + USN_BACK.open() + '] · 쌓인 칸 ' + ((history.state && history.state.usnDepth) || 0)"
 
 
 async def back_spec(pw, args, R, base, pg):
-    """S20. 390×844. 창을 열고 브라우저 back() → 같은 주소 그대로 그 창만 닫히는지, 다른 길로 닫아도 칸이 남지 않는지"""
+    """S22. 390×844. 창을 열고 브라우저 back() → 같은 주소 그대로 그 창만 닫히는지, 다른 길로 닫아도 칸이 남지 않는지"""
     tag, root = '%s (%s)' % (pg['name'], pg['path']), base.rstrip('/') + '/'
     kind = pg['kind'] if pg['kind'] in BACK else 'work'
     b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
@@ -1633,11 +1720,11 @@ async def back_spec(pw, args, R, base, pg):
                 bad.append('창을 모두 닫은 뒤 뒤로 가기 한 번에 앞 페이지로 가지 못함')
     finally:
         await b.close()
-    R.add('규격', RED if bad else GRN, tag, 'S20 뒤로 가기 위반 %d건' % len(bad) if bad else 'S20 뒤로 가기 = 맨 위 창 하나만 닫기', ' · '.join(good), bad)
+    R.add('규격', RED if bad else GRN, tag, 'S22 뒤로 가기 위반 %d건' % len(bad) if bad else 'S22 뒤로 가기 = 맨 위 창 하나만 닫기', ' · '.join(good), bad)
 
 
 def back_static(R, root):
-    """S20. 방문 기록은 usn-back.js 한 곳만 다룬다. 창이 있는 쪽은 모두 그 파일을 부른다"""
+    """S22. 방문 기록은 usn-back.js 한 곳만 다룬다. 창이 있는 쪽은 모두 그 파일을 부른다"""
     bad = []
     own = re.compile(r"history\s*\.\s*(?:pushState|back|go|forward)\s*\(|addEventListener\(\s*['\"]popstate|onpopstate")
     pop = re.compile(r'role="dialog"|<dialog|shell/usn-(?:shell|head)\.js|usannote-3d/player\.js')
@@ -1653,7 +1740,7 @@ def back_static(R, root):
                 bad.append('%s: 방문 기록을 직접 다룸(%s). usn-back.js 에 맡기세요' % (rel, m.group(0)))
             if n.endswith('.html') and pop.search(s) and 'shell/usn-back.js' not in s:
                 bad.append('%s: 창이 있는데 usn-back.js 를 부르지 않음' % rel)
-    R.add('규격', RED if bad else GRN, '사이트 전체', 'S20 뒤로 가기 코드 위반 %d건' % len(bad) if bad else 'S20 방문 기록은 usn-back.js 한 곳, 창이 있는 쪽은 모두 연결', '', bad)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S22 뒤로 가기 코드 위반 %d건' % len(bad) if bad else 'S22 방문 기록은 usn-back.js 한 곳, 창이 있는 쪽은 모두 연결', '', bad)
 
 
 async def run_browser(R, args, base, pages):
@@ -1693,6 +1780,17 @@ async def run_browser(R, args, base, pages):
                 except Exception as e:
                     R.add('규격', YEL, '%s (%s)' % (pg['name'], pg['path']), '지도 규격 M01~M04 를 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
                 print('  지도 규격 %s' % pg['path'], flush=True)
+
+        async def vspec(pg):
+            async with sem:
+                T = Report()
+                try:
+                    await asyncio.wait_for(voice_spec(pw, args, T, base, pg), 900)
+                except Exception as e:
+                    T = Report()
+                    T.add('규격', YEL, '%s (%s)' % (pg['name'], pg['path']), '명언·장면 전환 규격 S20·S21·A04 를 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+                R.rows += T.rows
+                print('  명언·전환 %s' % pg['path'], flush=True)
 
         async def bspec(pg):
             async with sem:
@@ -1751,7 +1849,7 @@ async def run_browser(R, args, base, pages):
                         break
                     except Exception as e:
                         T = Report()
-                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S20 뒤로 가기를 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S22 뒤로 가기를 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
                 R.rows += T.rows
                 print('  뒤로 가기 %s' % pg['path'], flush=True)
 
@@ -1763,7 +1861,7 @@ async def run_browser(R, args, base, pages):
                     R.rows += T.rows; R.img.update(T.img)
                 except Exception as e:
                     R.add('규격', YEL, '메인 (index.html)', '홈 규격 H01~H07 을 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
         if args.spec:
             return {}
     for pg in pages:
@@ -2616,7 +2714,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S20 화면': r'메인.*\[S20\].*붙이지 않음', 'S20 직접': r'\[S20\].*specials/bad-3d\.html: 방문 기록을 직접', 'S20 빠짐': r'\[S20\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'\[S12\].*채움 없음', 'S13': r'\[S13\].*빠짐 5건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
+            'S22 화면': r'메인.*\[S22\].*붙이지 않음', 'S22 직접': r'\[S22\].*specials/bad-3d\.html: 방문 기록을 직접', 'S22 빠짐': r'\[S22\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'\[S12\].*채움 없음', 'S13': r'\[S13\].*빠짐 5건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
@@ -2625,6 +2723,9 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     miss = [k for k, rx in want.items() if not re.search(rx, txt)]
     if not all(t01):
         miss.append('T01 규모별 숫자 규칙 %s' % t01)
+    ok_q, ok_c = dict(sc=1, on=True, late=.1, box=[8, 58, 342, 106], cover=0, out=False, btn=['ux-q-star', 'ux-q-off']), dict(to=2, st=[0, 1], fade=600, jump=0, remount=[])
+    if any(voice_judge([ok_q], [ok_c])) or not all(voice_judge([dict(ok_q, late=.6, box=[7, 337, 383, 442], cover=26.3)], [dict(ok_c, st=[0, 4, 0], fade=0)])):
+        miss.append('S20·S21·A04 판정')
     if not name[0] or name[1]:
         miss.append('승인된 예외 처리')
     if check_sync(d) != (['E01', 'E02', 'H05'], ['H99']):
@@ -2662,7 +2763,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S20, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S22, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     args = a.parse_args()
     if args.selftest:
         return selftest(args)

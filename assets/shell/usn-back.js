@@ -1,4 +1,4 @@
-/* 우산노트 공용 뒤로 가기 v1.0 (2027-01-01) — 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다 (규격 S20)
+/* 우산노트 공용 뒤로 가기 v1.0 (2027-01-01) — 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다 (규격 S22)
 
    동작
      창이 열리면   방문 기록에 { usnModal: id, usnDepth: n } 을 한 칸 쌓는다. 주소는 바뀌지 않는다
@@ -49,7 +49,10 @@ var LAYERS=[
  /* 지도. 단어집은 켜진 채로 기억되기도 한다. user: 들어올 때부터 켜져 있던 것은 세지 않고, 이번에 연 것만 센다 */
  {id:'glossary',user:true,sel:'#tgVoc[aria-checked="true"]',on:yes,close:function(e){ e.click(); }},
  {id:'quiz',sel:'usan-quiz',on:yes,close:function(){ if(w.USANQuiz) w.USANQuiz.close(); }},
- {id:'era',sel:'#eraSheet',close:esc}
+ {id:'era',sel:'#eraSheet',close:esc},
+ /* 추천 영화 목록과 그 위의 예고편(섀도 DOM 안이라 겉 요소로 본다) */
+ {id:'films',sel:'#usnFilms:not([hidden])',on:yes,close:function(){ if(w.USN_FILMS) w.USN_FILMS.close(); }},
+ {id:'film',sel:'#usnFilms[data-film]:not([hidden])',on:yes,close:function(){ if(w.USN_FILMS) w.USN_FILMS.closeFilm(); }}
 ];
 function yes(){ return true; }
 function pops(){ if(w.__usanClosePops) w.__usanClosePops(); else esc(d); }
