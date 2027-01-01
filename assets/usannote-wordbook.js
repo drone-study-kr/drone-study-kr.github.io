@@ -640,7 +640,7 @@ setInterval(function(){if(dlg.open&&face==='q'&&QD&&!qs&&!D.hidden&&main.scrollT
 /* 지금 장르 색: 홈은 고른 탭(usannote-logo-live.js 가 알려 준다), 작품은 로딩 화면이 정한 카테고리, 없으면 theme-map.json 의 작품 목록 */
 var TM=null,tmW=null;
 function genre(){
- if(!TM){tmW=tmW||fetch(ROOT+'assets/theme-map.json?v=8').then(function(r){return r.json()}).then(function(j){TM=j;genre()}).catch(function(){tmW=null});return}
+ if(!TM){tmW=tmW||fetch(ROOT+'assets/theme-map.json?v=9').then(function(r){return r.json()}).then(function(j){TM=j;genre()}).catch(function(){tmW=null});return}
  var C=TM.categories,k=A.home?R.getAttribute('data-usn-cat'):W.UsannoteLoader&&W.UsannoteLoader.theme||Object.keys(C).filter(function(n){return C[n].works.indexOf(SLUG)>=0||SLUG==='specials'&&C[n].topic==='masterworks'})[0],c=C[k]&&C[k].color,s=ui.style;
  if(!c){['--ub-cat','--ub-cat-in','--ub-cat-ink'].forEach(function(x){s.removeProperty(x)});return}
  s.setProperty('--ub-cat',c);s.setProperty('--ub-cat-ink','#fff');
