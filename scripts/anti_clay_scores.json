@@ -110,16 +110,16 @@
  },
  "mongol-empire-map.html": {
   "verdict": "PASS",
-  "score": 89,
-  "hash": "aa4742e74faa5bdb",
+  "score": 88,
+  "hash": "342f875cc43447c9",
   "date": "2027-01-01",
   "scenes": [
-   89,
-   85,
+   88,
+   84,
+   87,
+   91,
+   91,
    94,
-   91,
-   91,
-   91,
    91
   ],
   "why": []
