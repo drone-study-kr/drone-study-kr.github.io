@@ -675,7 +675,7 @@
   sync();
   fetch(new URL('../hud-config.json', BASE).href, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (c) { if (c.ambientHideMs >= 1000) gear.hideMs(c.ambientHideMs); }).catch(function () { });   /* 숨김 시간은 공용 설정 한 곳에서 */
   function ready(map) { if (known) return; learn(map); known = true; swatches(); if (wantOpen) { wantOpen = false; open(); } }
-  try { fetch(new URL('../theme-map.json?v=8', BASE).href).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(ready).catch(function () { ready(null); }); setTimeout(function () { ready(null); }, 4000); } catch (e) { ready(null); }
+  try { fetch(new URL('../theme-map.json?v=7', BASE).href).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(ready).catch(function () { ready(null); }); setTimeout(function () { ready(null); }, 4000); } catch (e) { ready(null); }
 
   /* 검사용: 우산 안쪽과 그 아래(마른 구역)에 비가 그려진 픽셀 수를 센다 */
   w.__amb = {
