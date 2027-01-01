@@ -1,0 +1,1795 @@
+{
+ "_": "공장이 쓸 수 있는 검증된 자산의 전부. engine/tools/make_catalog.py 가 만든다. 손으로 고치지 않는다",
+ "version": 1,
+ "assets": {
+  "ship-trireme": {
+   "ko": "삼단노선(고대 지중해 군선)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    42,
+    14,
+    8
+   ],
+   "speed": [
+    0,
+    5
+   ],
+   "max": 10,
+   "spacing": 74,
+   "era": [
+    -600,
+    50
+   ],
+   "file": "ship-trireme",
+   "parts": [
+    "body"
+   ],
+   "double": true,
+   "jitter": 5.04,
+   "hull": [
+    18.5,
+    2.9
+   ],
+   "deck": 0.3,
+   "mat": "sail",
+   "tex": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "sha256": "c517c8e95fe877a0ecbe992799a80415748c81aff17b69b69707ef8766a7413e",
+   "tri": 8831
+  },
+  "ship-louchuan": {
+   "ko": "누선(고대 중국의 다락배)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    42,
+    18,
+    18
+   ],
+   "speed": [
+    0,
+    3
+   ],
+   "max": 8,
+   "spacing": 74,
+   "era": [
+    -200,
+    1279
+   ],
+   "file": "ship-louchuan",
+   "parts": [
+    "body"
+   ],
+   "double": true,
+   "jitter": 5.04,
+   "hull": [
+    18,
+    5
+   ],
+   "deck": 0.25,
+   "mat": "sail",
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    11
+   ],
+   "sha256": "7667961fcffccf2c5f85bc0688a2047478255a23448055cdca665ab847d27126",
+   "tri": 8958
+  },
+  "ship-galley": {
+   "ko": "갤리선(지중해 노선)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    57,
+    23,
+    21
+   ],
+   "speed": [
+    0,
+    5
+   ],
+   "max": 10,
+   "spacing": 100,
+   "era": [
+    1300,
+    1750
+   ],
+   "file": "ship-galley",
+   "parts": [
+    "body"
+   ],
+   "double": true,
+   "jitter": 6.84,
+   "hull": [
+    23,
+    3.4
+   ],
+   "deck": 0.14,
+   "mat": "sail",
+   "cannon": {
+    "kind": "deck",
+    "at": [
+     [
+      22.5,
+      3.3,
+      0
+     ]
+    ],
+    "guns": 3,
+    "r": 1.5,
+    "reload": 6,
+    "splash": 12,
+    "hit": 2
+   },
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    10
+   ],
+   "sha256": "f60b2276fcd3da20c0e8633e97a5e729f40c72647a1410a18e4834fe3ea4f04c",
+   "tri": 9723
+  },
+  "ship-galleon": {
+   "ko": "갤리온(대항해시대 범선)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    65,
+    20,
+    40
+   ],
+   "speed": [
+    0,
+    6
+   ],
+   "max": 10,
+   "spacing": 114,
+   "era": [
+    1540,
+    1750
+   ],
+   "file": "ship-galleon",
+   "parts": [
+    "body"
+   ],
+   "double": true,
+   "jitter": 7.8,
+   "hull": [
+    23,
+    5
+   ],
+   "deck": 0.13,
+   "mat": "sail",
+   "cannon": {
+    "kind": "broadside",
+    "guns": 11,
+    "x": [
+     -13,
+     12
+    ],
+    "y": [
+     3.4,
+     4.8
+    ],
+    "z": 5,
+    "r": 1.5,
+    "reload": 6,
+    "splash": 12,
+    "hit": 2
+   },
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    10
+   ],
+   "sha256": "04ffe9fab62c481cbf2a374db4cb6c716712caf9561798a45060dc744ca99bc3",
+   "tri": 15735
+  },
+  "ship-line": {
+   "ko": "전열함(3층 포갑판 범선)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    98,
+    29,
+    62
+   ],
+   "speed": [
+    0,
+    6
+   ],
+   "max": 10,
+   "spacing": 172,
+   "era": [
+    1650,
+    1860
+   ],
+   "file": "ship-line",
+   "parts": [
+    "body"
+   ],
+   "double": true,
+   "jitter": 11.76,
+   "hull": [
+    32,
+    7.6
+   ],
+   "deck": 0.15,
+   "mat": "sail",
+   "cannon": {
+    "kind": "broadside",
+    "guns": 15,
+    "x": [
+     -23,
+     23
+    ],
+    "y": [
+     4,
+     6,
+     7.8
+    ],
+    "z": 7.7,
+    "r": 1.9,
+    "reload": 6.5,
+    "splash": 15,
+    "hit": 2.4
+   },
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    10,
+    15
+   ],
+   "sha256": "f06c3e47730dea01c3699113823c5f862012718e0f9e749c3d61e24c7a0164e1",
+   "tri": 24189
+  },
+  "ship-panokseon": {
+   "ko": "판옥선(조선 수군)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    32,
+    17,
+    18
+   ],
+   "speed": [
+    0,
+    4
+   ],
+   "max": 12,
+   "spacing": 56,
+   "era": [
+    1555,
+    1800
+   ],
+   "file": "ship-panokseon",
+   "parts": [
+    "body"
+   ],
+   "double": true,
+   "jitter": 3.84,
+   "hull": [
+    15,
+    5
+   ],
+   "deck": 0.33,
+   "mat": "sail",
+   "cannon": {
+    "kind": "broadside",
+    "guns": 6,
+    "x": [
+     -7.2,
+     9
+    ],
+    "y": [
+     5.1
+    ],
+    "z": 5.5,
+    "r": 1.3,
+    "reload": 6,
+    "splash": 10,
+    "hit": 1.8
+   },
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    11
+   ],
+   "sha256": "dc268c65f7df827629fa56d025f4e82b320da61de05c1063fcdf8f2349bcda0b",
+   "tri": 11323
+  },
+  "ship-turtle": {
+   "ko": "거북선(조선 수군)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    35,
+    17,
+    17
+   ],
+   "speed": [
+    0,
+    4
+   ],
+   "max": 4,
+   "spacing": 61,
+   "era": [
+    1592,
+    1800
+   ],
+   "file": "ship-turtle",
+   "parts": [
+    "body"
+   ],
+   "double": true,
+   "jitter": 4.2,
+   "hull": [
+    15,
+    5.2
+   ],
+   "deck": 0.34,
+   "mat": "sail",
+   "cannon": {
+    "kind": "broadside",
+    "guns": 6,
+    "x": [
+     -7.9,
+     7.9
+    ],
+    "y": [
+     3.6
+    ],
+    "z": 5.7,
+    "r": 1.3,
+    "reload": 6,
+    "splash": 10,
+    "hit": 1.8
+   },
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    11
+   ],
+   "sha256": "be686826335a58ac72c766092e86aee6c15512f2ed95d2a706722b7c62cc1bdd",
+   "tri": 36705
+  },
+  "ship-atakebune": {
+   "ko": "아타케부네(일본 전국시대 대형 군선)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    39,
+    16,
+    19
+   ],
+   "speed": [
+    0,
+    4
+   ],
+   "max": 12,
+   "spacing": 68,
+   "era": [
+    1550,
+    1640
+   ],
+   "file": "ship-atakebune",
+   "parts": [
+    "body"
+   ],
+   "double": true,
+   "jitter": 4.68,
+   "hull": [
+    17,
+    5
+   ],
+   "deck": 0.35,
+   "mat": "sail",
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    11
+   ],
+   "sha256": "f4eafb19e4a1d9329720ad19e4e7c0bf8a64cf1482f33db719a3b1ec0c3296cf",
+   "tri": 8189
+  },
+  "ship-ironclad": {
+   "ko": "전함(1900년 전후 강철 전함)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    137,
+    32,
+    57
+   ],
+   "speed": [
+    0,
+    9
+   ],
+   "max": 6,
+   "spacing": 240,
+   "era": [
+    1890,
+    1920
+   ],
+   "file": "ship-ironclad",
+   "parts": [
+    "body"
+   ],
+   "double": true,
+   "jitter": 16.439999999999998,
+   "hull": [
+    65,
+    11
+   ],
+   "deck": 0.14,
+   "mat": "sail",
+   "smoke": [
+    [
+     6,
+     26,
+     0
+    ],
+    [
+     -12,
+     26,
+     0
+    ]
+   ],
+   "cannon": {
+    "kind": "broadside",
+    "guns": 6,
+    "x": [
+     -24,
+     24
+    ],
+    "y": [
+     8
+    ],
+    "z": 10.5,
+    "r": 2.2,
+    "reload": 5,
+    "splash": 24,
+    "hit": 3.2,
+    "v": 420,
+    "glow": 1
+   },
+   "tex": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "sha256": "da38229b578b7aa37d66c4f2d1fd2657f68507fe3f00757f564d30be2a333501",
+   "tri": 11419
+  },
+  "ship-destroyer": {
+   "ko": "구축함(2차 세계대전)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    98,
+    10,
+    30
+   ],
+   "speed": [
+    0,
+    17
+   ],
+   "max": 8,
+   "spacing": 172,
+   "era": [
+    1938,
+    1955
+   ],
+   "file": "destroyer",
+   "parts": [
+    "body"
+   ],
+   "double": false,
+   "jitter": 11.76,
+   "hull": [
+    48,
+    5
+   ],
+   "deck": 0.2,
+   "smoke": [
+    [
+     4,
+     15,
+     0
+    ]
+   ],
+   "speedFoam": 9,
+   "cannon": {
+    "kind": "deck",
+    "at": [
+     [
+      33,
+      8.2,
+      0
+     ],
+     [
+      25,
+      10.5,
+      0
+     ],
+     [
+      -31,
+      8.5,
+      0
+     ]
+    ],
+    "guns": 3,
+    "r": 1.9,
+    "reload": 4,
+    "splash": 20,
+    "hit": 2.6,
+    "v": 480,
+    "glow": 1
+   },
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    7
+   ],
+   "sha256": "b44f8b28a5fa0865c888f6541330957e7a91a497bc67361fcc9cbfecb200cbb1",
+   "tri": 43168
+  },
+  "ship-carrier": {
+   "ko": "항공모함(2차 세계대전)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    255,
+    47,
+    43
+   ],
+   "speed": [
+    0,
+    16
+   ],
+   "max": 4,
+   "spacing": 446,
+   "era": [
+    1938,
+    1955
+   ],
+   "file": "carrier",
+   "parts": [
+    "body"
+   ],
+   "double": false,
+   "jitter": 30.599999999999998,
+   "hull": [
+    122,
+    13
+   ],
+   "deck": 0.48,
+   "speedFoam": 10,
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    7
+   ],
+   "sha256": "34ffcffb50840612bb181369d7fd913b143cfd502806ce9ec3d53fb81d91ea65",
+   "tri": 68438
+  },
+  "boat-landing": {
+   "ko": "상륙정(2차 세계대전)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    12,
+    3.5,
+    3
+   ],
+   "speed": [
+    0,
+    6
+   ],
+   "max": 14,
+   "spacing": 21,
+   "era": [
+    1941,
+    1955
+   ],
+   "file": "lcvp",
+   "parts": [
+    "body",
+    "ramp"
+   ],
+   "double": false,
+   "jitter": 1.44,
+   "hull": [
+    5.6,
+    1.7
+   ],
+   "deck": 0.5,
+   "tex": [
+    0,
+    1,
+    2,
+    5
+   ],
+   "sha256": "eec6ac8b59d337660f46a88d06642dae80faab7922015c902794c88ce24b3bbf",
+   "tri": 11164
+  },
+  "boat-yacht": {
+   "ko": "작은 요트(20세기 초)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    14,
+    4,
+    12
+   ],
+   "speed": [
+    0,
+    4
+   ],
+   "max": 12,
+   "spacing": 24,
+   "era": [
+    1900,
+    1960
+   ],
+   "file": "littleships",
+   "parts": [
+    "yacht"
+   ],
+   "double": true,
+   "jitter": 1.68,
+   "hull": [
+    6.5,
+    1.8
+   ],
+   "deck": 0.1,
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    7
+   ],
+   "sha256": "5d716dd843a49ef72d06078bc876f581f47a126081046076865246d3533cf7d0",
+   "tri": 26750
+  },
+  "boat-drifter": {
+   "ko": "증기 어선(20세기 초)",
+   "domain": "sea",
+   "biome": "sea",
+   "size": [
+    24,
+    6,
+    12
+   ],
+   "speed": [
+    0,
+    5
+   ],
+   "max": 8,
+   "spacing": 42,
+   "era": [
+    1900,
+    1960
+   ],
+   "file": "littleships",
+   "parts": [
+    "drifter"
+   ],
+   "double": true,
+   "jitter": 2.88,
+   "hull": [
+    11.5,
+    3
+   ],
+   "deck": 0.2,
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    7
+   ],
+   "sha256": "5d716dd843a49ef72d06078bc876f581f47a126081046076865246d3533cf7d0",
+   "tri": 26750
+  },
+  "plane-dauntless": {
+   "ko": "던틀리스 급강하폭격기",
+   "domain": "air",
+   "biome": null,
+   "size": [
+    9.5,
+    12.7,
+    3
+   ],
+   "speed": [
+    30,
+    120
+   ],
+   "max": 9,
+   "spacing": 24,
+   "era": [
+    1938,
+    1950
+   ],
+   "file": "dauntless",
+   "rig": "plane",
+   "altitude": [
+    15,
+    400
+   ],
+   "tex": [
+    0,
+    1,
+    7
+   ],
+   "sha256": "38e36b7701d20c07fabb2c02c1089f7c8082a1a8c3c9dc38bee591605478ebe3",
+   "tri": 39350
+  },
+  "plane-spitfire": {
+   "ko": "스핏파이어 전투기",
+   "domain": "air",
+   "biome": null,
+   "size": [
+    9.6,
+    11.2,
+    2.5
+   ],
+   "speed": [
+    30,
+    120
+   ],
+   "max": 9,
+   "spacing": 24,
+   "era": [
+    1938,
+    1950
+   ],
+   "file": "spitfire",
+   "rig": "plane",
+   "altitude": [
+    15,
+    400
+   ],
+   "tex": [
+    0,
+    1,
+    7
+   ],
+   "sha256": "4afa3b294b7d08df664dc2f8a4b147837991121a028dfbd54a5b8d2ca9a1155a",
+   "tri": 23478
+  },
+  "plane-stuka": {
+   "ko": "슈투카 급강하폭격기",
+   "domain": "air",
+   "biome": null,
+   "size": [
+    11,
+    14,
+    4.2
+   ],
+   "speed": [
+    30,
+    120
+   ],
+   "max": 9,
+   "spacing": 24,
+   "era": [
+    1938,
+    1950
+   ],
+   "file": "stuka",
+   "rig": "plane",
+   "altitude": [
+    15,
+    400
+   ],
+   "tex": [
+    0,
+    1,
+    7
+   ],
+   "sha256": "580acfa2a15b75bcb3986f9e9d04f096a09b2c992546af3d7bb78cfa3dc4e09c",
+   "tri": 38336
+  },
+  "tank-t34": {
+   "ko": "T-34 전차",
+   "domain": "land",
+   "biome": "plain",
+   "size": [
+    6.8,
+    3.1,
+    3.5
+   ],
+   "speed": [
+    0,
+    10
+   ],
+   "max": 9,
+   "spacing": 12,
+   "era": [
+    1940,
+    1955
+   ],
+   "file": "t34",
+   "rig": "tank",
+   "jitter": 1.6,
+   "cannon": {
+    "kind": "turret",
+    "guns": 1,
+    "r": 1.5,
+    "reload": 4,
+    "hit": 2.6,
+    "v": 520,
+    "glow": 1
+   },
+   "tex": [
+    0,
+    1,
+    2,
+    7
+   ],
+   "sha256": "4d777ccf4d5ac1116c512a5a149c81c4869f01e6f09cb831484e5a34b0f141ec",
+   "tri": 34528
+  },
+  "tank-pz4": {
+   "ko": "4호 전차",
+   "domain": "land",
+   "biome": "plain",
+   "size": [
+    6.9,
+    2.9,
+    3.5
+   ],
+   "speed": [
+    0,
+    9
+   ],
+   "max": 9,
+   "spacing": 12,
+   "era": [
+    1940,
+    1950
+   ],
+   "file": "pz4",
+   "rig": "tank",
+   "jitter": 1.6,
+   "cannon": {
+    "kind": "turret",
+    "guns": 1,
+    "r": 1.5,
+    "reload": 4,
+    "hit": 2.6,
+    "v": 520,
+    "glow": 1
+   },
+   "tex": [
+    0,
+    1,
+    2,
+    7
+   ],
+   "sha256": "a0395e455a062c5edd87566a388b4d9c5e25e02892d3262c98d0247112bfd473",
+   "tri": 33694
+  },
+  "truck-army": {
+   "ko": "군용 트럭",
+   "domain": "land",
+   "biome": "plain",
+   "size": [
+    5.9,
+    2.3,
+    2.9
+   ],
+   "speed": [
+    0,
+    12
+   ],
+   "max": 12,
+   "spacing": 10,
+   "era": [
+    1935,
+    1955
+   ],
+   "file": "truck",
+   "parts": [
+    "body"
+   ],
+   "tex": [
+    0,
+    1,
+    5,
+    7
+   ],
+   "sha256": "966cf4132761ac4a6a1cd454cb7149c485c3bcc0ea0f43de374f94ecf2bdf17f",
+   "tri": 6443
+  },
+  "bunker": {
+   "ko": "콘크리트 포대",
+   "domain": "land",
+   "biome": "plain",
+   "size": [
+    15,
+    25,
+    6
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 3,
+   "spacing": 40,
+   "era": [
+    1935,
+    1950
+   ],
+   "file": "bunker",
+   "parts": [
+    "body"
+   ],
+   "landmark": 1,
+   "sink": -0.3,
+   "tex": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "sha256": "b16eff23c677c3fe091adec4408815964ad9eea9af322653e63c97bc1f340797",
+   "tri": 15866
+  },
+  "ruin-block-a": {
+   "ko": "무너진 건물(큰 것)",
+   "domain": "land",
+   "biome": "plain",
+   "size": [
+    14,
+    27,
+    17
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 4,
+   "spacing": 34,
+   "era": [
+    1915,
+    1950
+   ],
+   "file": "ruins",
+   "parts": [
+    "blockA"
+   ],
+   "landmark": 1,
+   "sink": -0.3,
+   "tex": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "sha256": "d057103fa13874c3f6286cc3104a70a0510bfed685934b3a645328857169e67b",
+   "tri": 76738
+  },
+  "ruin-corner": {
+   "ko": "무너진 건물 모퉁이",
+   "domain": "land",
+   "biome": "plain",
+   "size": [
+    15,
+    15,
+    14
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 4,
+   "spacing": 34,
+   "era": [
+    1915,
+    1950
+   ],
+   "file": "ruins",
+   "parts": [
+    "corner"
+   ],
+   "landmark": 1,
+   "sink": -0.3,
+   "tex": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "sha256": "d057103fa13874c3f6286cc3104a70a0510bfed685934b3a645328857169e67b",
+   "tri": 76738
+  },
+  "ruin-chimney": {
+   "ko": "홀로 남은 굴뚝",
+   "domain": "land",
+   "biome": "plain",
+   "size": [
+    7,
+    7,
+    34
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 4,
+   "spacing": 34,
+   "era": [
+    1915,
+    1950
+   ],
+   "file": "ruins",
+   "parts": [
+    "chimney"
+   ],
+   "landmark": 1,
+   "sink": -0.3,
+   "tex": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "sha256": "d057103fa13874c3f6286cc3104a70a0510bfed685934b3a645328857169e67b",
+   "tri": 76738
+  },
+  "soldier-marching": {
+   "ko": "행군하는 병사(2차 세계대전 미군)",
+   "domain": "land",
+   "biome": "plain",
+   "size": [
+    0.7,
+    0.7,
+    1.85
+   ],
+   "speed": [
+    0,
+    1.6
+   ],
+   "max": 60,
+   "spacing": 1.7,
+   "era": [
+    1941,
+    1953
+   ],
+   "file": "person-gi",
+   "rig": "person",
+   "gait": "march",
+   "files": 3,
+   "jitter": 0.5,
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    7
+   ],
+   "sha256": "8fd09b8c482f2509818db7ec0e2f008333cddf3af762d2065b321fd05e407205",
+   "tri": 7674
+  },
+  "soldier-standing": {
+   "ko": "서 있는 병사(2차 세계대전 영국군)",
+   "domain": "land",
+   "biome": "plain",
+   "size": [
+    1,
+    1,
+    1.8
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 60,
+   "spacing": 2,
+   "era": [
+    1939,
+    1950
+   ],
+   "file": "soldiers",
+   "parts": [
+    "ukA",
+    "ukB",
+    "ukW",
+    "ukS"
+   ],
+   "people": 1,
+   "files": 4,
+   "jitter": 0.9,
+   "tex": [
+    0,
+    1,
+    2,
+    5,
+    7
+   ],
+   "sha256": "98579e7c2a600444341124b6e65f62b44615b484a50a6c68a84becc3e4df8c9c",
+   "tri": 20292
+  },
+  "camel-caravan": {
+   "ko": "낙타 대상(짐을 실은 쌍봉낙타, 네 마리마다 한 명이 탄다)",
+   "domain": "land",
+   "biome": "desert",
+   "size": [
+    3.3,
+    1.4,
+    2.9
+   ],
+   "speed": [
+    0,
+    1.6
+   ],
+   "max": 30,
+   "spacing": 4.6,
+   "era": [
+    -200,
+    1930
+   ],
+   "file": "camel",
+   "rig": "camel",
+   "jitter": 0.25,
+   "tex": [
+    1,
+    5,
+    14,
+    15
+   ],
+   "sha256": "d868bc3797fc76ee80d59ab1eeaa35821fe31740f27e295ae9cea612236fecab",
+   "tri": 29530
+  },
+  "caravan-walker": {
+   "ko": "대상을 이끄는 사람(걷기)",
+   "domain": "land",
+   "biome": "desert",
+   "size": [
+    0.6,
+    0.6,
+    1.8
+   ],
+   "speed": [
+    0,
+    1.5
+   ],
+   "max": 20,
+   "spacing": 2.6,
+   "era": [
+    -200,
+    1930
+   ],
+   "file": "walker",
+   "rig": "walker",
+   "jitter": 0.5,
+   "tex": [
+    2,
+    5,
+    14
+   ],
+   "sha256": "d13687281cb65823e0f10b1c2fb93fef27b490c9e5b2d66e3f0f601c5568bb41",
+   "tri": 4084
+  },
+  "climber-guide": {
+   "ko": "18세기 산악 안내인",
+   "domain": "land",
+   "biome": "mountain",
+   "size": [
+    0.8,
+    0.8,
+    1.85
+   ],
+   "speed": [
+    0,
+    0.9
+   ],
+   "max": 12,
+   "spacing": 3.2,
+   "era": [
+    1750,
+    1850
+   ],
+   "file": "person-guide1786",
+   "rig": "person",
+   "gait": "climb",
+   "jitter": 0.5,
+   "tex": [
+    1,
+    5
+   ],
+   "sha256": "fa9dab4d26a10dae8a8c88ac1893a6f00879255f6526d08cfbff90f39a9e3e40",
+   "tri": 24694
+  },
+  "climber-1924": {
+   "ko": "1920년대 등반가",
+   "domain": "land",
+   "biome": "mountain",
+   "size": [
+    0.8,
+    0.8,
+    1.85
+   ],
+   "speed": [
+    0,
+    0.9
+   ],
+   "max": 12,
+   "spacing": 3.2,
+   "era": [
+    1900,
+    1940
+   ],
+   "file": "person-climber1924",
+   "rig": "person",
+   "gait": "climb",
+   "jitter": 0.5,
+   "tex": [
+    1,
+    5
+   ],
+   "sha256": "3372f72e9a2a931356423688edf40e1700329e9eeda36b535013e7bd78087991",
+   "tri": 23036
+  },
+  "climber-1953": {
+   "ko": "1950년대 산소통 등반가",
+   "domain": "land",
+   "biome": "mountain",
+   "size": [
+    0.8,
+    0.8,
+    1.85
+   ],
+   "speed": [
+    0,
+    0.9
+   ],
+   "max": 12,
+   "spacing": 3.2,
+   "era": [
+    1945,
+    1975
+   ],
+   "file": "person-climber1953",
+   "rig": "person",
+   "gait": "climb",
+   "jitter": 0.5,
+   "tex": [
+    1,
+    5
+   ],
+   "sha256": "b5c7788c46b77eb6e954cb700a05f2040e5bd18be4878afc3d41ed5c8506c939",
+   "tri": 22260
+  },
+  "explorer": {
+   "ko": "20세기 중반 탐험가",
+   "domain": "land",
+   "biome": "mountain",
+   "size": [
+    0.8,
+    0.8,
+    1.85
+   ],
+   "speed": [
+    0,
+    0.9
+   ],
+   "max": 12,
+   "spacing": 3.2,
+   "era": [
+    1930,
+    1970
+   ],
+   "file": "person-explorer1950",
+   "rig": "person",
+   "gait": "climb",
+   "jitter": 0.5,
+   "tex": [
+    1,
+    5
+   ],
+   "sha256": "63e7c8551767c05be3224e8a4a742d63b8b0fd6fe16ad3418bc6564119818596",
+   "tri": 21656
+  },
+  "explorer-lantern": {
+   "ko": "등불을 든 탐험가",
+   "domain": "land",
+   "biome": "mountain",
+   "size": [
+    0.8,
+    0.8,
+    1.85
+   ],
+   "speed": [
+    0,
+    0.9
+   ],
+   "max": 12,
+   "spacing": 3.2,
+   "era": [
+    1850,
+    1970
+   ],
+   "file": "person-lantern",
+   "rig": "person",
+   "gait": "climb",
+   "jitter": 0.5,
+   "tex": [
+    1,
+    5
+   ],
+   "sha256": "ee3524accbc592a11d6bec4d7533e61e5175b18fe468a50da352d8278aca7e32",
+   "tri": 22298
+  },
+  "city-changan": {
+   "ko": "당나라 장안의 성문과 문루",
+   "domain": "land",
+   "biome": null,
+   "size": [
+    28,
+    151,
+    38
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 1,
+   "spacing": 242,
+   "era": [
+    582,
+    907
+   ],
+   "file": "city-changan",
+   "parts": [
+    "body"
+   ],
+   "landmark": 1,
+   "sink": 0.4,
+   "tex": [
+    1,
+    2,
+    5,
+    8,
+    9,
+    10,
+    11
+   ],
+   "sha256": "8af84b4aceef152484b9ee7a8dc19f34accb19d40fc1fc28f5999c69f193d049",
+   "tri": 35844
+  },
+  "city-samarkand": {
+   "ko": "사마르칸트의 푸른 돔 건축",
+   "domain": "land",
+   "biome": null,
+   "size": [
+    80,
+    104,
+    55
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 1,
+   "spacing": 166,
+   "era": [
+    1370,
+    9999
+   ],
+   "file": "city-samarkand",
+   "parts": [
+    "body"
+   ],
+   "landmark": 1,
+   "sink": 0.5,
+   "tex": [
+    1,
+    2,
+    5,
+    8,
+    9,
+    10,
+    12
+   ],
+   "sha256": "5b4dff2f04807f19b33abaa5579f29a2edec0c277150d78332bbb323c0418de3",
+   "tri": 49778
+  },
+  "palace-korea": {
+   "ko": "조선 궁궐의 정전",
+   "domain": "land",
+   "biome": null,
+   "size": [
+    28,
+    36,
+    25
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 1,
+   "spacing": 58,
+   "era": [
+    1395,
+    9999
+   ],
+   "file": "palace-korea",
+   "parts": [
+    "body"
+   ],
+   "landmark": 1,
+   "tex": [
+    2,
+    5,
+    8,
+    10,
+    11
+   ],
+   "sha256": "8f3cb95d05778f9f5c4f9a8d43a3d6699f721b845b5e940b9e1414a5a6030bad",
+   "tri": 19821
+  },
+  "fortress-korea": {
+   "ko": "조선 후기 성문",
+   "domain": "land",
+   "biome": null,
+   "size": [
+    11,
+    32,
+    18
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 1,
+   "spacing": 51,
+   "era": [
+    1600,
+    9999
+   ],
+   "file": "fortress-korea",
+   "parts": [
+    "body"
+   ],
+   "landmark": 1,
+   "tex": [
+    2,
+    5,
+    8,
+    10,
+    11
+   ],
+   "sha256": "3c8562f5e02457cd32980aa14bda22d29fbaa8fc906bbd30cfe3ab787d7e2bfd",
+   "tri": 10826
+  },
+  "pagoda-korea": {
+   "ko": "신라 삼층석탑",
+   "domain": "land",
+   "biome": null,
+   "size": [
+    4.4,
+    4.4,
+    8.2
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 2,
+   "spacing": 7,
+   "era": [
+    650,
+    9999
+   ],
+   "file": "pagoda-korea",
+   "parts": [
+    "body"
+   ],
+   "landmark": 1,
+   "tex": [
+    10
+   ],
+   "sha256": "c36b1715b37b5f5afcc9a49ef11730cb828c6ae18db733acbacc2608b5a9d598",
+   "tri": 2581
+  },
+  "dolmen": {
+   "ko": "탁자식 고인돌",
+   "domain": "land",
+   "biome": null,
+   "size": [
+    4.1,
+    4.2,
+    2.6
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 6,
+   "spacing": 7,
+   "era": [
+    -1500,
+    9999
+   ],
+   "file": "dolmen",
+   "parts": [
+    "body"
+   ],
+   "landmark": 1,
+   "tex": [
+    7
+   ],
+   "sha256": "c8c556cfe39b19746d08342634c251ed4008b53f43b95707c4fc507d56be2119",
+   "tri": 11199
+  },
+  "planet-earth": {
+   "ko": "지구",
+   "domain": "space",
+   "biome": "space",
+   "size": [
+    120,
+    120,
+    120
+   ],
+   "speed": [
+    0,
+    3
+   ],
+   "max": 1,
+   "spacing": 26,
+   "era": [
+    -9999,
+    9999
+   ],
+   "rig": "planet",
+   "kind": "earth",
+   "altitude": [
+    -150,
+    150
+   ],
+   "jitter": 0,
+   "files": 1,
+   "spin0": 3.9,
+   "tex": [
+    6,
+    7
+   ]
+  },
+  "planet-moon": {
+   "ko": "달",
+   "domain": "space",
+   "biome": "space",
+   "size": [
+    34,
+    34,
+    34
+   ],
+   "speed": [
+    0,
+    3
+   ],
+   "max": 1,
+   "spacing": 26,
+   "era": [
+    -9999,
+    9999
+   ],
+   "rig": "planet",
+   "kind": "moon",
+   "altitude": [
+    -150,
+    150
+   ],
+   "jitter": 0,
+   "files": 1,
+   "tex": [
+    6,
+    7
+   ]
+  },
+  "planet-mars": {
+   "ko": "화성",
+   "domain": "space",
+   "biome": "space",
+   "size": [
+    70,
+    70,
+    70
+   ],
+   "speed": [
+    0,
+    3
+   ],
+   "max": 1,
+   "spacing": 26,
+   "era": [
+    -9999,
+    9999
+   ],
+   "rig": "planet",
+   "kind": "mars",
+   "altitude": [
+    -150,
+    150
+   ],
+   "jitter": 0,
+   "files": 1,
+   "tex": [
+    6,
+    7
+   ]
+  },
+  "planet-saturn": {
+   "ko": "고리 달린 행성(토성)",
+   "domain": "space",
+   "biome": "space",
+   "size": [
+    90,
+    90,
+    90
+   ],
+   "speed": [
+    0,
+    3
+   ],
+   "max": 1,
+   "spacing": 26,
+   "era": [
+    -9999,
+    9999
+   ],
+   "rig": "planet",
+   "kind": "saturn",
+   "altitude": [
+    -150,
+    150
+   ],
+   "jitter": 0,
+   "files": 1,
+   "ring": 2.3,
+   "tex": [
+    6,
+    7
+   ]
+  },
+  "asteroid": {
+   "ko": "소행성",
+   "domain": "space",
+   "biome": "space",
+   "size": [
+    9,
+    9,
+    9
+   ],
+   "speed": [
+    0,
+    12
+   ],
+   "max": 40,
+   "spacing": 26,
+   "era": [
+    -9999,
+    9999
+   ],
+   "rig": "planet",
+   "kind": "asteroid",
+   "altitude": [
+    -150,
+    150
+   ],
+   "jitter": 16,
+   "files": 5,
+   "tex": [
+    6,
+    7
+   ]
+  },
+  "library-room": {
+   "ko": "밤의 서재(책장 · 책상 · 촛불 · 아치 창)",
+   "domain": "indoor",
+   "biome": "library",
+   "size": [
+    9.2,
+    7.2,
+    4.3
+   ],
+   "speed": [
+    0,
+    0
+   ],
+   "max": 1,
+   "spacing": 1,
+   "era": [
+    -9999,
+    9999
+   ],
+   "rig": "library",
+   "tex": [
+    1,
+    2,
+    5,
+    7,
+    10,
+    14
+   ]
+  }
+ },
+ "textures": {
+  "c0": "f675c3ef0558aa0f8a284fa0b9aff7cd229cd5942774858be432018fd50a0ad4",
+  "c1": "f9aa605c578e48fa01501f58783aeb34686d56bd06c9fa558210139b5e86f4f0",
+  "c10": "97cec7fc1d3000e9eb18c5150abe19ba87777e50df04d94c8565aebc51bbfd88",
+  "c11": "5b75218922d95a1a5f82786c9171a5b5cf283687d6d341fbe9c7badd1ee136af",
+  "c12": "845816423e69b48febbecee24b873d9da61601e6fbff5c731c012768d3d28328",
+  "c13": "4302f0e19cffcdc7b22df7c2ec7f897223efdea31bf6c105ee91c44c8f464504",
+  "c14": "54ae03d3b0cc6d1f3403076cf658c2401b11d532017f7158294923a92bb2f4ae",
+  "c15": "3c0882d7288c38010f092625f0abb7a26227ce6a000b52d728f26c9e1b20b526",
+  "c2": "5b93adeec48b67c3383917d32939284ba287e669dfa7ddf66a58c0478ecaa43e",
+  "c3": "b329246178c654f6438870065c1b339da8aa512964a67bec95923be8ef01399b",
+  "c4": "49c0f43062221d2959a642284a1d5b943f30dc7b46e9c0791dcd82e67d7c0584",
+  "c5": "60b212bc883a00bcee2ac454eeeb520443a7a6c79a2926c6b0ec41a733714d60",
+  "c6": "887cb8043624a20e1242aec8dd60e8904aa6bda66fe45e9d615ae10f377dbda1",
+  "c7": "06ea7c96c797901dbbafcc53d047149fb5213b64e9ccc907801d45a6e3144567",
+  "c8": "743cba8f5d5621c52abac3833d8b94ed7e7473a109cca164789a742031e56972",
+  "c9": "35bc5914cd1e74b9442941c2884b41928b4e46958fb3d72aaee2a9da7010a4a3",
+  "earth-c": "d693b68eece4b7211c6de1bea328f17450ace96e024a0f65bedabb1252091180",
+  "earth-cloud": "7f2c7772affc43793ebae5f426b8eb5aa3b6e0211cb7187fcfcaa5ddc1fe6da2",
+  "earth-night": "d6d941caec232dc988a23bd44a27f32a4b407c3500886b7ed000a1a2d7b5dd69",
+  "foam": "4a71bd30f5371776ff0451273348dfb64d79903a5b15877ae10a9e4abd080d2b",
+  "n0": "a2c8d3035ed86b435d68e70df8ec2bf6c5812cbc3badb16743ef70d56e3e7fc7",
+  "n1": "c88f8ad5d0adf97c84e2e8d721113619c9e32fbea3cc2fd327e72d9975fe170f",
+  "n10": "8afb2e0ddb1c652ddcfe39862f66606b252b429cbb1cec8f1787bb1b134e0035",
+  "n11": "ee763983a0edd108cc02f585acedafc4ce59306c94abe465f681a649719c93c1",
+  "n12": "9fd9209cf2a5c8bad5c1d059a8b1194a79d3f27bc53ad186eebc6ac4dd54efc9",
+  "n13": "8ba0b47add41c1454a3ab4fcb98cdeb851996e8432264b9122a824efd548c545",
+  "n14": "186239ad11572f9694b61288313d344136b4a10fe9916185075426fc11b55b5a",
+  "n15": "bf39c9c3287f499464bcbb803631e953dd809e51848d266a8747cb116135238f",
+  "n2": "a7e0f5cd8dac841acec905bed8782c1e732f86c0751d15081af3a1c6b6fb302d",
+  "n3": "0446692041e820698025b66ea5bb70cacec70fc9d246ac7f416e65f735993be1",
+  "n4": "61d313c4aeb1dbe93a0d418a6e21de829b0c56e9465c3145fb6063c39921a977",
+  "n5": "72031872ac42a4653fd1a1d9e702b624a272bb799ba4beeaa20cf9f1dc32638a",
+  "n6": "db5e2fa9fe0e023ab984def2e12c3bd4b81ca8cd36ecf2093614e639e28fab25",
+  "n7": "518c99b01d0dcbef25c688d49106add38217b4bb47fc2c6068e73d7be026d0dc",
+  "n8": "f9bfb8ed4239b89b09afc3f9e7aebce1124242c714e7b41862ce7a06c4cd0c33",
+  "n9": "4d0884e8f64ba82ab437f6db14e9bd522b1ecedb32ce11ab4d1b357de27d7956",
+  "ripple": "6dfa506138fd27b7cb14d3fc3f61a6e54cac2fbc1f44446b120eb4c969edf2c1",
+  "sand": "5517718e1abcc2d4b07e78466ff40346d6d57d5727406a069786ca27280a538e",
+  "sky-dawn": "8c557d3f56d55e5f0fc6a9887c949cdf9ff51b4d14e60715367fa133566467b0",
+  "sky-day": "7807fcf68583779b9816be4d000950a3f70e4762f3a066623647785085fddb18",
+  "sky-dusk": "0f6f44c1e3651c7bc2971801fe160781c392c580b32933132dd525883707886e",
+  "sky-overcast": "da22e99e1e1a7eb2a78e69167987cff2f19a55041eba12fd5ee1b4e836d5662a",
+  "sky-storm": "c105d4d1f4648fad69bd04776761d7e15d40149c748ddd70d75b6d64be1baca5",
+  "sky-winter": "c9641cfdbf587c42185d99bff811059a7dc4587f03a469e84beb55d0f39caf42"
+ }
+}

@@ -1,0 +1,96 @@
+{
+  "theme": "expedition",
+  "timeOfDay": "dusk",
+  "weather": "snow",
+  "cameraPreset": "documentary",
+  "units": [
+    {
+      "id": "camel-caravan",
+      "count": 16,
+      "at": [
+        10,
+        0
+      ],
+      "heading": 285,
+      "speed": 1,
+      "formation": "column"
+    },
+    {
+      "id": "caravan-walker",
+      "count": 3,
+      "at": [
+        24,
+        4
+      ],
+      "heading": 285,
+      "speed": 1,
+      "formation": "column"
+    }
+  ],
+  "events": [
+    {
+      "time": 0,
+      "duration": 7,
+      "at": [
+        -10,
+        8
+      ],
+      "fx": "none",
+      "caption": {
+        "ko": "낙타 열여섯 마리가 모래언덕 사이를 한 줄로 지납니다.",
+        "en": "Sixteen camels pass in single file between the dunes.",
+        "ja": "十六頭のラクダが砂丘の間を一列で進みます。",
+        "zh-TW": "十六頭駱駝排成一列，穿行在沙丘之間。",
+        "zh-CN": "十六头骆驼排成一列，穿行在沙丘之间。"
+      }
+    },
+    {
+      "time": 7,
+      "duration": 7,
+      "at": [
+        0,
+        3
+      ],
+      "fx": "none",
+      "caption": {
+        "ko": "등에는 비단과 향신료, 마실 물을 실었습니다.",
+        "en": "They carry silk, spices and drinking water.",
+        "ja": "背には絹と香辛料、飲み水を積んでいます。",
+        "zh-TW": "駝背上載著絲綢、香料和飲用水。",
+        "zh-CN": "驼背上载着丝绸、香料和饮用水。"
+      }
+    },
+    {
+      "time": 14,
+      "duration": 7,
+      "at": [
+        12,
+        5
+      ],
+      "fx": "none",
+      "caption": {
+        "ko": "이끄는 사람들은 해가 기우는 쪽으로 걷습니다.",
+        "en": "The guides walk on toward the setting sun.",
+        "ja": "案内人たちは、日の沈む方へ歩いていきます。",
+        "zh-TW": "領隊的人朝著夕陽的方向前行。",
+        "zh-CN": "领队的人朝着夕阳的方向前行。"
+      }
+    },
+    {
+      "time": 21,
+      "duration": 8,
+      "at": [
+        -16,
+        8
+      ],
+      "fx": "cannon",
+      "caption": {
+        "ko": "바람이 일자 모래가 발자국을 덮기 시작합니다.",
+        "en": "As the wind rises, sand begins to cover their tracks.",
+        "ja": "風が立つと、砂が足跡を覆い始めます。",
+        "zh-TW": "風一起，沙子便開始掩蓋足跡。",
+        "zh-CN": "风一起，沙子便开始掩盖足迹。"
+      }
+    }
+  ]
+}

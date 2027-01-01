@@ -1,0 +1,78 @@
+[
+ {
+  "file": "01-unknown-asset.json.txt",
+  "why": "목록에 없는 자산 ID, 기본 도형(상자)",
+  "code": [
+   "asset"
+  ]
+ },
+ {
+  "file": "02-bad-coordinate.json.txt",
+  "why": "범위를 벗어난 좌표, 수가 하나뿐인 좌표",
+  "code": [
+   "range",
+   "items"
+  ]
+ },
+ {
+  "file": "03-caption-overlap.json.txt",
+  "why": "자막 두 개가 같은 시간에 뜸",
+  "code": [
+   "caption-overlap"
+  ]
+ },
+ {
+  "file": "04-unknown-parameter.json.txt",
+  "why": "규격에 없는 칸(색 · 도형 · 번짐)",
+  "code": [
+   "unknown"
+  ]
+ },
+ {
+  "file": "05-missing-language.json.txt",
+  "why": "일본어 자막 없음, 번체 칸에 간체 글",
+  "code": [
+   "missing",
+   "lang"
+  ]
+ },
+ {
+  "file": "06-tank-on-the-sea.json.txt",
+  "why": "바다 위의 전차",
+  "code": [
+   "mix"
+  ]
+ },
+ {
+  "file": "07-units-collide.json.txt",
+  "why": "두 함대가 같은 자리에 겹침",
+  "code": [
+   "overlap"
+  ]
+ },
+ {
+  "file": "08-wrong-weather-and-fx.json.txt",
+  "why": "사막의 눈, 대포 없는 포격",
+  "code": [
+   "weather",
+   "fx"
+  ]
+ },
+ {
+  "file": "09-unverified-values.json.txt",
+  "why": "검증 안 된 빠르기, 안 맞는 시대, 상투어, 번체 칸의 간체",
+  "code": [
+   "speed",
+   "era",
+   "caption",
+   "lang"
+  ]
+ },
+ {
+  "file": "10-markdown-and-comment.json.txt",
+  "why": "코드 상자 표시와 설명 글을 붙인 답",
+  "code": [
+   "json"
+  ]
+ }
+]

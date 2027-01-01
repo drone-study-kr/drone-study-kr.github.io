@@ -1,0 +1,96 @@
+{
+  "theme": "warfare",
+  "timeOfDay": "dusk",
+  "weather": "clear",
+  "cameraPreset": "documentary",
+  "units": [
+    {
+      "id": "ship-line",
+      "count": 4,
+      "at": [
+        90,
+        -60
+      ],
+      "heading": 270,
+      "speed": 2.5,
+      "formation": "column"
+    },
+    {
+      "id": "ship-line",
+      "count": 4,
+      "at": [
+        60,
+        -60
+      ],
+      "heading": 90,
+      "speed": 2,
+      "formation": "column"
+    }
+  ],
+  "events": [
+    {
+      "time": 0,
+      "duration": 6,
+      "at": [
+        0,
+        15
+      ],
+      "fx": "none",
+      "caption": {
+        "ko": "해 질 녘, 두 함대가 나란히 줄을 지어 다가섭니다.",
+        "en": "At dusk, two fleets close in, each in a single line.",
+        "ja": "夕暮れ、二つの艦隊が一列になって近づきます。",
+        "zh-TW": "黃昏時分，兩支艦隊各排成一列，逐漸接近。",
+        "zh-CN": "黄昏时分，两支舰队各排成一列，逐渐接近。"
+      }
+    },
+    {
+      "time": 6,
+      "duration": 8,
+      "at": [
+        -70,
+        90
+      ],
+      "fx": "cannon",
+      "caption": {
+        "ko": "남쪽 함대가 먼저 옆면의 대포를 차례로 쏩니다.",
+        "en": "The southern fleet fires first, gun after gun along the hull.",
+        "ja": "南側の艦隊が先に、舷側の大砲を順に撃ちます。",
+        "zh-TW": "南側艦隊率先開火，舷側大炮依次齊射。",
+        "zh-CN": "南侧舰队率先开火，舷侧大炮依次齐射。"
+      }
+    },
+    {
+      "time": 14,
+      "duration": 7,
+      "at": [
+        60,
+        -60
+      ],
+      "fx": "cannon",
+      "caption": {
+        "ko": "북쪽 함대도 맞서 쏘고, 바다에 물기둥이 솟습니다.",
+        "en": "The northern fleet answers, and columns of water rise.",
+        "ja": "北側の艦隊も撃ち返し、海に水柱が上がります。",
+        "zh-TW": "北側艦隊還擊，海面升起一道道水柱。",
+        "zh-CN": "北侧舰队还击，海面升起一道道水柱。"
+      }
+    },
+    {
+      "time": 21,
+      "duration": 8,
+      "at": [
+        -48,
+        90
+      ],
+      "fx": "fire",
+      "caption": {
+        "ko": "앞장선 배에 불이 붙고, 검은 연기가 바람을 탑니다.",
+        "en": "Fire takes hold of the leading ship, and black smoke drifts.",
+        "ja": "先頭の船に火がつき、黒い煙が風に流れます。",
+        "zh-TW": "領頭的船起火，黑煙隨風飄散。",
+        "zh-CN": "领头的船起火，黑烟随风飘散。"
+      }
+    }
+  ]
+}
