@@ -19,9 +19,9 @@ html.usn button.usn-wm:focus-visible{ outline:2px solid var(--usn-gold); outline
 /* 명작관 · 스페셜: 조작 막대와 자막이 서명 위에서 시작한다. body 를 서명 높이만큼 줄이고 기준 틀로 만들면 position:fixed 요소가 모두 그 위로 올라간다(자막 띠 .mhud-cc 와 같은 방식). 3D 캔버스는 화면 전체를 그대로 쓴다 */
 html.usn-foot:not([data-usn="stardust-3d"],.ux-land){ overflow:hidden; }
 html.usn-foot:not([data-usn="stardust-3d"],.ux-land,.mhud-cc)>body{ height:calc(100vh - var(--usn-ws,42px)) !important; height:calc(100dvh - var(--usn-ws,42px)) !important; min-height:0 !important; overflow:visible !important; overflow-x:clip !important; transform:translateZ(0); }   /* 옆으로는 원래처럼 자르고, 아래로는 캔버스가 이어진다 */
-html.usn-foot:not([data-usn="stardust-3d"],.ux-land) :is(#c,#gl,#shade,#scrim,#load,#stg,#fade){ height:100vh !important; height:100dvh !important; }
+html.usn-foot[data-usn="mountaineering-3d"].wide:not(.ux-land) #stage,html.usn-foot:not([data-usn="stardust-3d"],[data-usn="mountaineering-3d"],.ux-land) :is(#c,#gl,#shade,#scrim,#load,#stg,#fade){ height:100vh !important; height:100dvh !important; }
 /* 바탕색이나 그늘이 있는 막대는 바탕만 화면 아래 끝까지 잇는다(단추와 글은 서명 위에 그대로) */
-html:is([data-usn="20000-leagues-3d"],[data-usn="divine-comedy-3d"],[data-usn="journey-to-the-west-3d"]).usn-foot:not(.ux-land) body>footer{ margin-bottom:calc(-1*var(--usn-ws,42px)); border-bottom:var(--usn-ws,42px) solid transparent; background-origin:border-box; }
+html[data-usn="mountaineering-3d"].wide.usn-foot:not(.ux-land) footer,html:is([data-usn="20000-leagues-3d"],[data-usn="divine-comedy-3d"],[data-usn="journey-to-the-west-3d"]).usn-foot:not(.ux-land) body>footer{ margin-bottom:calc(-1*var(--usn-ws,42px)); border-bottom:var(--usn-ws,42px) solid transparent; background-origin:border-box; }
 html.usn-foot:not(.usn-hide)[data-usn="naval-battles-12-3d"] body>footer{ box-shadow:0 var(--usn-ws,42px) 0 #071630f0; } html.usn-foot[data-usn="world-architecture-3d"] #lineup{ box-shadow:0 var(--usn-ws,42px) 0 var(--bar); }
 @media (orientation:portrait) and (max-width:999px){ html.usn-foot[data-usn="world-architecture-3d"] #sheet{ box-shadow:0 var(--usn-ws,42px) 0 var(--pan); } }
 @media (max-width:759px){ html.usn-foot:not(.usn-hide)[data-usn="silkroad-trade-3d"] #bar{ box-shadow:0 var(--usn-ws,42px) 0 color-mix(in srgb,var(--band,#221C11) 93%,transparent); } }

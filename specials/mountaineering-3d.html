@@ -29,7 +29,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 #app{container-type:size}
 .ux-land{--t:env(safe-area-inset-right,0px);--l:env(safe-area-inset-top,0px);--r:env(safe-area-inset-bottom,0px);--b:env(safe-area-inset-left,0px)}
 .ux-land #app{inset:auto;left:100vw;top:0;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}
-.ux-land :is(.usn-wm,.usn-chips){margin-right:env(safe-area-inset-bottom,0px)}
+.ux-land .usn-chips{margin-right:env(safe-area-inset-bottom,0px)}
 /* 머리줄: 오른쪽은 공용 네모 ⚙ 한 칸 자리 */
 header{display:flex;align-items:center;gap:8px;height:calc(var(--ub-y,60px) + 2px);padding:calc(var(--ub-t,8px) - 7px) calc(var(--ub-r,12px) + 2px) 1px calc(6px + var(--l));z-index:5}
 #home{width:44px;height:44px;display:grid;place-items:center;flex:none}#home svg{width:22px;height:22px}
@@ -46,7 +46,7 @@ header{display:flex;align-items:center;gap:8px;height:calc(var(--ub-y,60px) + 2p
 #cap{flex:1 1 0;min-height:0;display:grid;place-items:start center;padding:12px 18px 4px;text-align:center;font-size:19px;line-height:1.5;font-weight:600;white-space:pre-line;text-wrap:balance;transition:translate .25s ease}
 html.unh-nocap[data-usn] body #cap{display:grid!important;visibility:hidden}
 /* 조작 막대가 숨으면 자막이 그 자리로 내려가고, 다시 나오면 함께 올라온다 */
-html.usn-hide #cap{translate:0 var(--usn-fh,0px)}
+html.usn-hide #cap{translate:0 var(--usn-fh,0px)}@media(max-height:800px){html.usn-hide:not(.wide) #cap{translate:0 max(0px,calc(var(--usn-fh,0px) - 26px))}}
 /* 조작 */
 footer{padding:0 0 calc(8px + var(--b));z-index:5;--pk:84px}
 #chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:4px calc(14px + var(--r)) 4px calc(14px + var(--l));overscroll-behavior-x:contain;transition:translate .25s ease}#chips::-webkit-scrollbar{display:none}
@@ -76,8 +76,9 @@ html.fpv #c{cursor:default}
 html[data-usn] .usn-zoom,html[data-uwb] #uwb :is(.uwb-chip,.uwb-pocket){display:none!important}
 #tip{position:absolute;left:50%;bottom:calc(150px + var(--b));transform:translateX(-50%);z-index:20;max-width:calc(100% - 40px);width:max-content;padding:10px 16px;border-radius:10px;background:rgba(9,17,32,.96);border:1px solid var(--ln);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}#tip.on{opacity:1}
 @media(max-height:800px){html:not(.wide) #info{margin-top:8px}html:not(.wide) #bt{min-height:1.5em;font-size:13px}html:not(.wide) #since{display:none}html:not(.wide) #cap{font-size:16.5px;line-height:1.42}
- /* 낮은 세로 화면: 자막 자리를 비우려고 서명은 그림 오른쪽 아래에 두고, 접기 단추와 음성 안내 줄은 뺀다 */
- html[data-usn]:not(.wide) .usn-wm{top:calc(var(--ub-y) + 68.75vw - 32px);bottom:auto!important}html[data-usn]:not(.wide) .usn-chips,html:not(.wide) #vs2{display:none}}
+ /* 낮은 세로 화면: 자막 자리를 비우려고 접기 단추와 음성 안내 줄은 뺀다. 서명은 공용 셸 자리(오른쪽 아래) 그대로 */
+ html[data-usn]:not(.wide) .usn-chips,html:not(.wide) #vs2{display:none}}
+@media(max-height:700px){html:not(.wide) #stage{aspect-ratio:16/9.6}}   /* 서명 높이만큼 그림을 줄여 세 줄 자막이 조작 막대에 닿지 않게 */
 /* 세로 휴대폰: 오른쪽 2×2 단추 자리(폭 92px)를 비우고 왼쪽 글 줄에 맞춘다 */
 @media(min-height:801px) and (max-width:699px){html:not(.wide) #cap{place-items:start;text-align:left;padding:12px 100px 4px 18px;font-size:18px}}
 @media(min-width:700px){html:not(.wide) #cap{font-size:27px}html:not(.wide) #yr{font-size:36px}html:not(.wide) #sc{font-size:22px}html:not(.wide) #bt{font-size:17px}html:not(.wide) #info{margin:24px 28px 0}html:not(.wide) h1{font-size:20px}}
