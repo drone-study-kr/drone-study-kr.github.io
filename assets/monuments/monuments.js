@@ -1,5 +1,5 @@
-/* USANNOTE · monuments v1.5.3 (2027-01-01)
-   지도 9편과 실크로드 3D 에 세우는 유적·유물. 쓰는 법: <script src="assets/monuments/monuments.js?v=1.5.3" defer></script> 한 줄.
+/* USANNOTE · monuments v1.5.4 (2027-01-01)
+   지도 11편과 실크로드 3D 에 세우는 유적·유물. 쓰는 법: <script src="assets/monuments/monuments.js?v=1.5.4" defer></script> 한 줄.
    · 그 자리가 화면에 들어오면 1.4초 만에 다 짓는다(BUILD): 25% 기초 · 65% 골조와 비계 · 95% 지붕·돔 · 100% 완공 광택. 같은 곳의 핀이 있으면 그 핀이 공개된 뒤에 짓는다
    · 재생 막대를 그 전으로 되감으면 같은 빠르기로 역순 분해된다. 일시정지 중에도 짓던 것은 마저 짓는다
    · 유적은 언제나 실제 위치에 선다. 빈자리를 찾아 다른 곳(바다·이웃 나라)에 짓지 않는다. 화면 밖에 있으면 그 자리가 보일 때까지 그리지 않는다
@@ -12,7 +12,7 @@
 (function () {
 'use strict';
 if (window.USAN_MON || /[?&](clean=1|preview=60)(&|$)/.test(location.search)) return;
-var D = document, R = D.documentElement, ME = D.currentScript, BASE = new URL('.', ME.src).href, V = '1.5.3';
+var D = document, R = D.documentElement, ME = D.currentScript, BASE = new URL('.', ME.src).href, V = '1.5.4';
 var page = (ME.getAttribute('data-page') || location.pathname.split('/').pop() || '').replace(/\.html$/, ''), SILK = page === 'silkroad-trade-3d';
 var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], GAP = 8, BUILD = 1.4, reduce = false;
 try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -102,7 +102,7 @@ function ahead(obs, v) { if (Math.abs(v[0]) + Math.abs(v[1]) < 6) return obs; va
 function free(a, obs, m) { for (var i = 0; i < obs.length; i++) if (hit(a, obs[i], m)) return false; return true; }
 function cross(x0, y0, x1, y1, r, m) { var a = 0, b = 1, d = [[x1 - x0, r[0] - m - x0, r[2] + m - x0], [y1 - y0, r[1] - m - y0, r[3] + m - y0]]; for (var i = 0; i < 2; i++) { var q = d[i]; if (Math.abs(q[0]) < 1e-6) { if (q[1] > 0 || q[2] < 0) return false; } else { var u = q[1] / q[0], v = q[2] / q[0]; a = Math.max(a, Math.min(u, v)); b = Math.min(b, Math.max(u, v)); if (a > b) return false; } } return true; }
 /* ── 배는 육지 위에 두지 않는다 ── 지도의 육지 자료로 0.25도 간격의 육지표를 한 번 만들고, 배 모형 받침이 놓일 자리를 대조한다 */
-var SHIP = /^(caravel|nao-santa-maria|nao-victoria|east-indiaman|u-boat|carrier)$/, LAND = null;
+var SHIP = /^(caravel|nao-santa-maria|nao-victoria|east-indiaman|u-boat|carrier|quanzhou-ship)$/, LAND = null;
 function landMap() {
   if (LAND) return LAND; LAND = { d: null }; try { var P = USN.decode(window.__EP_GEO__.land), c = D.createElement('canvas'), W = 1440, H = 720; c.width = W; c.height = H; var x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff';
     P.forEach(function (rings) { x.beginPath(); rings.forEach(function (q) { for (var i = 0; i < q.length; i += 2) x[i ? 'lineTo' : 'moveTo']((q[i] + 180) * 4, (90 - q[i + 1]) * 4); x.closePath(); }); x.fill('evenodd'); });
