@@ -206,7 +206,7 @@ var TX={
  nowEco:['이 기기에 맞춰 절약으로 보여 줍니다.','Running in Saver to suit this device.','この端末に合わせて省電力で表示しています。','依此裝置以省電模式顯示。','按此设备以省电模式显示。'],
  nowOk:['이 기기에 맞춰 화질을 정합니다.','Quality is matched to this device.','この端末に合わせて画質を決めます。','依此裝置決定畫質。','按此设备决定画质。'],
  quiz:['끝 퀴즈','End quiz','最後のクイズ','結尾測驗','结尾测验'], quizN:['끄면 이 편에서는 다시 나오지 않습니다.','When off, it stays off for this episode.','オフにすると、この回では表示されません。','關閉後，本集不再出現。','关闭后，本集不再出现。'],
- cam:['카메라 고정','Lock camera','カメラ固定','固定鏡頭','固定镜头'], csz:['자막 크기','Caption size','字幕の大きさ','字幕大小','字幕大小'], csD:['자막 작게','Smaller captions','字幕を小さく','縮小字幕','缩小字幕'], csU:['자막 크게','Larger captions','字幕を大きく','放大字幕','放大字幕'],
+ cam:['카메라 고정','Lock camera','カメラ固定','固定鏡頭','固定镜头'], csz:['자막 크기','Caption size','字幕サイズ','字幕大小','字幕大小'], csD:['자막 작게','Smaller captions','字幕を小さく','縮小字幕','缩小字幕'], csU:['자막 크게','Larger captions','字幕を大きく','放大字幕','放大字幕'],
  zoom:['화면 배율','Zoom','表示倍率','畫面倍率','画面倍率'], desc:['설명 창','Description','説明','說明','说明'], line:['하단 바 한 줄로','One-line bottom bar','下部バーを1行に','底部列收成一行','底部栏收成一行'], head:['상단 바','Top bar','上部バー','頂部列','顶部栏'], on:['켜짐','On','オン','開','开'], off:['꺼짐','Off','オフ','關','关'],
  view:['화면 색 조절 · 자료 출처','Picture and sources','画面の調整・出典','畫面調整・資料來源','画面调整·资料来源'],
  all:['전체 설정','All settings','すべての設定','全部設定','全部设置'],
@@ -373,7 +373,7 @@ function rowsInit(){
   r=row('csz','csz'); r.classList.add('usn-r2'); var c=step(r,'A','','A','usn-csz'), m;
   [-1,0,1].forEach(function(k,i){ c[i].addEventListener('click',function(e){ e.stopPropagation(); capSize(k?CS[clamp(CS.indexOf(U.cs)+k,0,CS.length-1)]:1); }); });
   paints.push(function(){ c[0].parentNode.parentNode.hidden=!cc(); c[0].setAttribute('aria-label',T('csD')); c[2].setAttribute('aria-label',T('csU')); c[1].textContent=Math.round(U.cs*100)+'%'; c[1].setAttribute('aria-label',T('csz')+' '+c[1].textContent); c[0].disabled=U.cs<=CS[0]; c[2].disabled=U.cs>=CS[CS.length-1]; });
-  r=row('zoom','zoom'); r.classList.add('usn-r2'); m=step(r,'−','','+','usn-zoom'); Z.out=m[0]; Z.val=m[1]; Z.in=m[2];
+  var zr0=row('zoom','zoom'); r=zr0; r.classList.add('usn-r2'); m=step(r,'−','','+','usn-zoom'); Z.out=m[0]; Z.val=m[1]; Z.in=m[2]; paints.push(function(){ if(zr0.isConnected) zr0.hidden=!zr0.hidden&&getComputedStyle(m[0].parentNode).display==='none'||zr0.hidden; });   /* 배율이 없는 편(번외 01)은 .usn-zoom 을 감춰 둔다. 그러면 줄도 만들지 않는다 */
   [1,0,-1].forEach(function(k,i){ m[i].addEventListener('click',function(e){ e.stopPropagation(); zoomTo(k?U.zt*(k>0?1.18:1/1.18):1); }); });
   if(MAP) sw('head','head',function(){ return !top; },function(on){ setTop(!on); },function(){ return !has('ux-fs'); });
   else {

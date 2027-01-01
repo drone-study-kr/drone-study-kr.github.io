@@ -341,7 +341,7 @@ html.uwb-4x2[data-uwb="chibi-battle-3d"] #comp{top:var(--ub-y)}
 html.uwb :is(#snd,#sound,#voice){display:none!important}
 
 html[data-uwb=specials]{--ub-th:36px}html[data-uwb=specials] #uwb .uwb-box{position:absolute;top:12px;right:12px;border-radius:14px}
-html[data-uwb=specials] :is(.top,.intro){padding-right:calc(var(--ub-w) + 24px)}
+html[data-uwb=specials] :is(.top,.intro){padding-right:54px}
 html[data-uwb=specials] #uwb,html[data-uwb=home] #uwb,html[data-uwb=map] #uwb{--uwb-b:16px;--uwb-h:0px}
 /* 메인: 단추는 헤더의 2×2 캡슐(index.html)이 맡고 여기서는 창만 쓴다 */
 html.uwb-tone[data-uwb=home] :is(#heroGl,#heroOv,.c34-thumb>img){filter:var(--uwb-tone)}
