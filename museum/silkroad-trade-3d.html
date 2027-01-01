@@ -6185,16 +6185,18 @@ void main(){float t=uB*1.1;if(b.x>t||(b.y>.5&&t>.98))discard;vec3 N=normalize(n)
             !(Nt[0] < 4 || Nt[2] > v - 4 || Nt[1] < 4 || Nt[3] > w - 4) &&
             !P.some((ie) => ie[4] !== I && Nt[0] < ie[2] && Nt[2] > ie[0] && Nt[1] < ie[3] && Nt[3] > ie[1])
           ) {
-            (P.push(Nt), (I.el.style.transform = `translate(${qt.toFixed(1)}px,${oe.toFixed(1)}px)`), (dt = !0));
+            (P.push(Nt), (I.box = Nt), (I.el.style.transform = `translate(${qt.toFixed(1)}px,${oe.toFixed(1)}px)`), (dt = !0));
             break;
           }
         }
       }
       I.shown !== dt &&
-        ((I.el.style.opacity = dt ? 1 : 0), (I.el.style.pointerEvents = dt ? "auto" : "none"), (I.el.tabIndex = dt ? 0 : -1), (I.shown = dt));
+        ((I.el.style.transition = ""), (I.el.style.opacity = dt ? 1 : 0), (I.el.style.pointerEvents = dt ? "auto" : "none"), (I.el.tabIndex = dt ? 0 : -1), (I.shown = dt));
       let Ot = I.on ? (I.hot ? 1 : I.pr >= 7 || dt ? 0.9 : 0.5) : 0;
       ((nt[it * 2] += (Ot - nt[it * 2]) * (_t ? 1 : 0.15)), (nt[it * 2 + 1] += (I.hot - nt[it * 2 + 1]) * (_t ? 1 : 0.15)));
     }
+    /* 옅어지며 물러나는 이름의 자리에 다른 이름이 들어오면 그 순간 바로 지운다: 바뀌는 동안에도 두 이름이 겹치지 않는다 */
+    for (let I of G) if (!I.shown && I.box && P.some((q) => q[4] !== I && I.box[0] < q[2] && I.box[2] > q[0] && I.box[1] < q[3] && I.box[3] > q[1])) ((I.el.style.transition = "none"), (I.box = null));
     ht.attributes.st.needsUpdate = !0;
     let rt = new Qt();
     (x.forEach((I, it) => {
