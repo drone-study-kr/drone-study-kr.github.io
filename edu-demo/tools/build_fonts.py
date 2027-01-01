@@ -23,7 +23,7 @@ def cut(src, text, out, num=-1, wght=None):
     miss = {c for c in text if ord(c) > 32 and ord(c) not in f.getBestCmap()}
     print(f'{out}: {(OUT/out).stat().st_size//1024} KB, 없는 글자 {"".join(sorted(miss)) or 0}')
 css = ['/* tools/build_fonts.py 가 만든다. 화면에 쓰는 글자만 담았다. Pretendard, Hahmlet, Noto Sans/Serif CJK (SIL OFL 1.1) */']; files = []
-def face(fam, file, w): files.append('fonts/' + file); css.append(f'@font-face{{font-family:"{fam}";src:url("../fonts/{file}?v=1.0") format("woff2");font-weight:{w};font-display:swap}}')
+def face(fam, file, w): files.append('fonts/' + file); css.append(f'@font-face{{font-family:"{fam}";src:url("../fonts/{file}?v=1.1") format("woff2");font-weight:{w};font-display:swap}}')
 ALLNAMES = '한국어English日本語繁體中文简体中文'
 cut(pre, ASCII + body[0] + body[1] + 'āĀ', 'sans-ko.woff2', wght=(400, 800)); face('Edu Ko', 'sans-ko.woff2', '400 800')
 cut(hah, ASCII + head[0] + head[1], 'title-ko.woff2', wght=600); face('Edu Title Ko', 'title-ko.woff2', 600)
@@ -36,7 +36,7 @@ for k, (i, n) in IDX.items():
 css.append(':root{--sans:"Edu Ko","Edu ja","Edu tw","Edu cn",sans-serif;--disp:"Edu Title Ko","Edu Ko",serif}')
 for l, k in (('ja', 'ja'), ('zh-TW', 'tw'), ('zh-CN', 'cn')): css.append(f':lang({l}){{--sans:"Edu Ko Latin","Edu {k}","Edu Ko",sans-serif;--disp:"Edu Title {k}","Edu Title Ko","Edu {k}",serif}}')
 # 일본어·중국어 화면의 숫자와 라틴 글자는 한국어 화면과 같은 글꼴
-css.insert(1, '@font-face{font-family:"Edu Ko Latin";src:url("../fonts/sans-ko.woff2?v=1.0") format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+20-7E,U+B0,U+B1,U+D7,U+2212,U+100-17F}')
+css.insert(1, '@font-face{font-family:"Edu Ko Latin";src:url("../fonts/sans-ko.woff2?v=1.1") format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+20-7E,U+B0,U+B1,U+D7,U+2212,U+100-17F}')
 css.append('body,button,input,.btn[lang]{font-family:var(--sans)}')
 (R / 'css/fonts.css').write_text('\n'.join(css) + '\n')
 s = (R / 'sw.js').read_text(); s = re.sub(r'/\*FONTS\*/.*?\];', '/*FONTS*/ ' + ', '.join(f"'{f}'" for f in sorted(set(files))) + '];', s, flags=re.S); (R / 'sw.js').write_text(s)
