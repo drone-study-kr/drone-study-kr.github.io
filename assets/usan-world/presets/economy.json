@@ -1,0 +1,48 @@
+{
+  "$about": "USAN_WORLD 공용 프리셋. 읽는 곳은 assets/usan-world/camera.js 의 preset(). 작품 이름과 장면 번호는 적지 않는다. cameras 의 limits 는 camera.js 의 한도를 좁힐 수만 있다. 색은 assets/theme-map.json 에서만 정한다.",
+  "id": "economy",
+  "version": "1.0",
+  "name": {
+    "ko": "경제",
+    "en": "Economy",
+    "ja": "経済",
+    "zh-TW": "經濟",
+    "zh-CN": "经济"
+  },
+  "packs": {
+    "use": ["ocean"],
+    "planned": ["human"]
+  },
+  "camera": "documentary",
+  "cameras": {
+    "documentary": {
+      "limits": {}
+    },
+    "fpv": {
+      "limits": {
+        "turn": 12,
+        "roll": 1.5
+      },
+      "use": "무역로를 따라 항구에서 항구로 간다"
+    },
+    "explore": {
+      "limits": {
+        "pitch": [20, 80]
+      }
+    },
+    "literary-atlas": {
+      "limits": {
+        "pitch": [55, 80]
+      },
+      "use": "교역로의 거점을 차례로 짚는다"
+    }
+  },
+  "light": {
+    "sky": "noon",
+    "fog": 0.15
+  },
+  "pace": {
+    "shot": [7, 16]
+  },
+  "rules": ["M01", "T01"]
+}
