@@ -311,23 +311,38 @@ async function bench() {
     height: H,
     samples: 60,
   };
+  /* 구간마다 8장 예열 뒤 60장. 한 장 = 그리기 요청 직전부터 GPU 가 끝낼 때까지 */
   for (const [name, start, end] of [
-    ['sea', 15, 18],
-    ['ramp', 18, 22],
-    ['sand', 22, 26],
-    ['pov', 26, 30],
+    ['earth 0-3', 0, 3],
+    ['europe 3-6', 3, 6],
+    ['fleet 6-9', 6, 9],
+    ['coast 9-12', 9, 12],
+    ['approach 12-15', 12, 15],
+    ['descent 15-18', 15, 18],
+    ['ramp 18-22', 18, 22],
+    ['boots 22-26', 22, 26],
+    ['pov 26-30', 26, 30],
   ]) {
     const samples = [];
     for (let i = -8; i < 60; i++) {
       const tic = performance.now();
-      draw(lerp(start, end, Math.max(0, i) / 60));
+      draw(lerp(start, end, Math.max(0, i) / 60.01));
       await device.queue.onSubmittedWorkDone();
       if (i >= 0) samples.push(performance.now() - tic);
     }
-    samples.sort((a, b) => a - b);
-    out[name] = { meanMs: samples.reduce((s, n) => s + n, 0) / 60, p95Ms: samples[56] };
+    const sum = samples.reduce((m, v) => m + v, 0);
+    samples.sort((m, v) => m - v);
+    out[name] = {
+      meanMs: +(sum / 60).toFixed(2),
+      medianMs: +samples[30].toFixed(2),
+      p95Ms: +samples[56].toFixed(2),
+      maxMs: +samples[59].toFixed(2),
+    };
     $('status').textContent = JSON.stringify(out, null, 2);
+    await new Promise((r) => setTimeout(r));
   }
+  out.done = true;
+  $('status').textContent = JSON.stringify(out, null, 2);
   return out;
 }
 async function init() {
@@ -364,7 +379,7 @@ async function init() {
     },
   };
   if (params.has('bench')) {
-    await bench();
+    window.landing.bench = await bench();
     return;
   }
   $('status').hidden = true;

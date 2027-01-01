@@ -97,7 +97,7 @@ function uniformMaterial(C, faces, patches, tiles) {
   m.metalnessNode = spec.z.mul(mud.oneMinus());
   /* 얇은 옷깃 끝에서 한 화소만 눈부시게 튀는 것을 막는다 */
   const peak = max(max(output.r, output.g), output.b);
-  m.outputNode = vec4(output.rgb.div(max(peak.div(0.62), 1)), C.U.a0 ? C.U.oa : output.a);
+  m.outputNode = vec4(output.rgb.div(max(peak.div(0.44), 1)), C.U.a0 ? C.U.oa : output.a);
   return m;
 }
 /* 같은 부대라도 모직 셔츠의 카키, 새로 받은 짙은 올리브, 오래 빨아 바랜 천이 섞여 있다. 살갗 · 나무 · 쇠는 그대로 둔다 */

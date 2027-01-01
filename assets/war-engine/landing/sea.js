@@ -46,7 +46,7 @@ export function makeSea(U, T, sky, o) {
   })();
   /* 물가: 물이 얕아질수록 옅어져 모래의 물막으로 이어진다. 잘린 종이 같은 경계가 생기지 않는다 */
   const bed = positionWorld.z.sub(U.beach.z), depth = positionWorld.y.add(.05).add(bed.greaterThan(0).select(bed.mul(.034), bed.mul(.028)));
-  mat.opacityNode = mix(1, smoothstep(.004, .15, depth), smoothstep(16, 9, abs(bed)));
+  mat.opacityNode = mix(1, smoothstep(.002, .075, depth), smoothstep(16, 9, abs(bed)));
   const mesh = new Mesh(grid(o.lite ? 260 : 440, o.lite ? 200 : 340), mat); mesh.frustumCulled = false;
   let W = [], amp = 0; const G = 9.81;
   return { mesh, mat, rt, H, K, mirror: rT,
