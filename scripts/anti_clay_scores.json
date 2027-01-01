@@ -2,15 +2,15 @@
  "alexander-map.html": {
   "verdict": "PASS",
   "score": 92,
-  "hash": "e8f83d9deb06a0e8",
+  "hash": "079247b100acc361",
   "date": "2027-01-01",
   "scenes": [
-   92,
-   98,
+   91,
+   99,
    96,
-   94,
    93,
-   93,
+   92,
+   91,
    88
   ],
   "why": []
@@ -378,7 +378,7 @@
  "specials/mountaineering-3d.html": {
   "verdict": "PASS",
   "score": 91,
-  "hash": "7b987fc73854b84c",
+  "hash": "bc2dee1250b6ec1d",
   "date": "2027-01-01",
   "scenes": [
    91,
