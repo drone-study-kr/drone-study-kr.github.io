@@ -375,6 +375,21 @@
   ],
   "why": []
  },
+ "specials/mountaineering-3d.html": {
+  "verdict": "PASS",
+  "score": 91,
+  "hash": "7b987fc73854b84c",
+  "date": "2027-01-01",
+  "scenes": [
+   91,
+   90,
+   100,
+   90,
+   99,
+   87
+  ],
+  "why": []
+ },
  "specials/stardust-3d.html": {
   "verdict": "PASS",
   "score": 87,

@@ -515,6 +515,8 @@ function jumpBtn(o,name){
 function hop(o){
  if(MAP){var i=+o.scene-1,s=W.ROME;if(!s||!(i>=0))return false;if(s.cur()===i)return true;var b=D.querySelectorAll('#steps .step')[i];if(b)b.click();return s.cur()===i}
  if(!A.go)return false;var id=o.item||DB[SLUG]&&DB[SLUG].items[o.scene-1]&&DB[SLUG].items[o.scene-1].id;if(!id||!item(SLUG,id))return false;try{A.go(id)}catch(e){return false}sig='';setTimeout(function(){tick(true)},60);return true}
+/* 통합 검색(assets/search/usn-search.js)도 같은 길로 옮긴다: USAN_HOP({scene:번호, item:항목 이름}) → 옮겼으면 true */
+W.USAN_HOP=function(o){try{return hop(o)}catch(e){return false}};
 /* 주소의 장면으로 열기. 엔진이 준비되면 옮기고, 그 항목이 실제로 나온 것을 두 번 확인할 때까지 다시 맞춘다. 방문자가 먼저 만지면 멈춘다 */
 function arrive(){
  if(!Q||!A.go)return;var f=DB[SLUG],id=Q.get('item')||Q.get('at'),n=Q.get('scene'),y=Q.get('year'),up=false,ok=0,n0=0,stop=false;
@@ -632,7 +634,7 @@ setInterval(function(){if(dlg.open&&face==='q'&&QD&&!qs&&!D.hidden&&main.scrollT
 /* 지금 장르 색: 홈은 고른 탭(usannote-logo-live.js 가 알려 준다), 작품은 로딩 화면이 정한 카테고리, 없으면 theme-map.json 의 작품 목록 */
 var TM=null,tmW=null;
 function genre(){
- if(!TM){tmW=tmW||fetch(ROOT+'assets/theme-map.json?v=7').then(function(r){return r.json()}).then(function(j){TM=j;genre()}).catch(function(){tmW=null});return}
+ if(!TM){tmW=tmW||fetch(ROOT+'assets/theme-map.json?v=8').then(function(r){return r.json()}).then(function(j){TM=j;genre()}).catch(function(){tmW=null});return}
  var C=TM.categories,k=A.home?R.getAttribute('data-usn-cat'):W.UsannoteLoader&&W.UsannoteLoader.theme||Object.keys(C).filter(function(n){return C[n].works.indexOf(SLUG)>=0||SLUG==='specials'&&C[n].topic==='masterworks'})[0],c=C[k]&&C[k].color,s=ui.style;
  if(!c){['--ub-cat','--ub-cat-in','--ub-cat-ink'].forEach(function(x){s.removeProperty(x)});return}
  s.setProperty('--ub-cat',c);s.setProperty('--ub-cat-ink','#fff');

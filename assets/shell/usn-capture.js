@@ -147,7 +147,7 @@ function paint(g, out, mark, t) {
 /* ═ 저장 ═ */
 var last = {}, job = null, busy = false;
 function stamp() { var t = new Date(), p = function (n) { return ('0' + n).slice(-2); }; return t.getFullYear() + p(t.getMonth() + 1) + p(t.getDate()) + '-' + p(t.getHours()) + p(t.getMinutes()) + p(t.getSeconds()); }
-function ready(o) { O = o; return Promise.all([need('../usannote-logo-live.js?v=2.8', function () { return !!w.UsanLogoLive; }), need('../ambient/mp4-save.js?v=1.0', function () { return !!w.USN_MP4; }), d.fonts && d.fonts.load ? d.fonts.load('700 24px ' + getComputedStyle(o.wm).fontFamily, 'usannote.com').catch(function () { }) : 0]).then(function () { if (!color()) throw new Error('color'); }); }
+function ready(o) { O = o; return Promise.all([need('../usannote-logo-live.js?v=2.8.1', function () { return !!w.UsanLogoLive; }), need('../ambient/mp4-save.js?v=1.0', function () { return !!w.USN_MP4; }), d.fonts && d.fonts.load ? d.fonts.load('700 24px ' + getComputedStyle(o.wm).fontFamily, 'usannote.com').catch(function () { }) : 0]).then(function () { if (!color()) throw new Error('color'); }); }
 function signer(still) { var c = color(), m = Mark(c, still, getComputedStyle(O.wm).fontFamily); m.color = c; return m; }
 function photo(o) {
   if (busy || job) return Promise.resolve(null); busy = true;

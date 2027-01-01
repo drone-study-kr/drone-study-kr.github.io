@@ -22,7 +22,7 @@
 
 ## 검사
 
-`python3 scripts/usan_qa.py --local --spec && python3 scripts/card_check.py && python3 scripts/check_i18n.py --strict && python3 scripts/check_assets.py --strict && python3 scripts/build_sitemap.py --check`
+`python3 scripts/usan_qa.py --local --spec && python3 scripts/card_check.py && python3 scripts/check_i18n.py --strict && python3 scripts/check_assets.py --strict && python3 scripts/build_sitemap.py --check && python3 scripts/build_search.py --check`
 
 필요한 것: Python 3, Playwright(크롬), pillow, numpy, ffmpeg.
 
