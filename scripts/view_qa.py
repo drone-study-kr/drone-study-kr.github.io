@@ -9,13 +9,15 @@
 화면마다 다음을 위반으로 본다.
   ① 가로 넘침: 쪽이 화면보다 1px 넘게 넓거나, 화면에 고정한 것이 옆으로 나간다
   ② 겹침: 보이는 자막 글자가 단추·칩·범례 글자와, 단추가 다른 단추와 겹친다(가로·세로 3px 넘게)
+     지도는 모든 장면에서 나라·바다·강·길 이름이 단추에 가려 글자가 잘리지 않는지도 본다(예: 🔍 뒤로 들어간 '러시아')
   ③ 검은 여백: 3D 그림판이 담긴 자리보다 작거나, 그림 가장자리에 아무것도 그리지 않은 띠가 5% 넘게 있다
   ④ 시야 왜곡: 그림판의 픽셀 비율이나 카메라의 가로세로 비율이 화면과 2% 넘게 다르다(원이 타원으로 보인다). 가로 시야가 115° 를 넘으면 가장자리가 늘어나므로 🟡
 usan_qa.py 가 이 파일을 불러 전편 검사와 --spec(대표 작품)에 함께 쓴다."""
 import argparse, asyncio, glob, io, os, sys
 sys.dont_write_bytecode = True
 
-VIEWS = [(768, 1024, '태블릿 세로'), (1024, 768, '태블릿 가로'), (690, 840, '폴드'), (1280, 720, '노트북'), (1920, 1080, '와이드 PC'), (2560, 1440, '와이드 PC')]
+VIEWS = [(768, 1024, '태블릿 세로'), (1024, 768, '태블릿 가로'), (690, 840, '폴드'), (1280, 720, '노트북'), (1440, 900, 'PC'), (1920, 1080, '와이드 PC'), (2560, 1440, '와이드 PC')]
+NAMES = {(1024, 768), (1280, 720), (1440, 900)}                  # 지도 이름이 단추에 가리는지 모든 장면을 넘겨 보는 화면
 OVER, BAND, RATIO, FOV = 3, .05, .02, 115
 
 # 카메라: 셰이더에 넘기는 투영 행렬과 그때의 viewport 를 적는다. three.js 와 직접 짠 WebGL 을 가리지 않는다
@@ -48,6 +50,14 @@ LOOK = r"""() => { const W = innerWidth, H = innerHeight, out = { over: [], lap:
   const c = cs[0]; if (c) { const b = c.e, k = (b.width / b.height) / (c.r.width / c.r.height); out.cv = [c.r.left, c.r.top, c.r.width, c.r.height].map(Math.round).concat([b.width, b.height]); out.rot = D.documentElement.classList.contains('ux-land'); out.k = k;
     const fit = getComputedStyle(b).objectFit; if (/cover|contain/.test(fit)) out.k = 1; const q = b.parentElement.getBoundingClientRect(); out.short = [q.width - c.r.width, q.height - c.r.height].map(Math.round);
     /* 3D 영상은 16:9 한 장면이 정해진 틀이다. 위아래(또는 양옆)에 똑같이 남는 자리는 정상이다 */ if (Math.abs(c.r.width / c.r.height / (16 / 9) - 1) < .01 && Math.abs((c.r.left - q.left) - (q.right - c.r.right)) < 3 && Math.abs((c.r.top - q.top) - (q.bottom - c.r.bottom)) < 3) out.short = [0, 0]; }
+  return out; }""".replace('OVER', str(OVER))
+
+
+# 지도 이름이 단추 뒤로 들어가 글자가 잘리는지. 이름은 단추보다 아래에 그려지므로 겹친 만큼 읽히지 않는다
+HIDDEN = r"""() => { const M = document.getElementById('mapbox'); if (!M) return []; const m = M.getBoundingClientRect(), op = e => { let o = 1; for (; e && e.nodeType === 1; e = e.parentElement) { const c = getComputedStyle(e); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= +c.opacity; } return o; };
+  const B = [...document.querySelectorAll('button')].filter(e => !e.closest('#globeOverlay,.mon-l') && e.getClientRects().length && op(e) > .3).map(e => [e, e.getBoundingClientRect()]), out = [];
+  document.querySelectorAll('#globeOverlay > div:not(.gpin), #globeOverlay .gpin-lbl').forEach(e => { const s = e.textContent.trim(); if (!s || op(e) < .2) return; const g = document.createRange(); g.selectNodeContents(e); for (const r of g.getClientRects()) { if (r.width < 4 || r.right < m.left || r.left > m.right || r.bottom < m.top || r.top > m.bottom) continue;
+      for (const [b, k] of B) { const w = Math.min(r.right, k.right) - Math.max(r.left, k.left), h = Math.min(r.bottom, k.bottom) - Math.max(r.top, k.top); if (w > OVER && h > OVER) { out.push('지도 이름 "' + s.slice(0, 14) + '" 이 단추 ' + (b.id ? '#' + b.id : '.' + String(b.className).trim().split(/\s+/)[0]) + ' 에 가림 ' + Math.round(w) + '×' + Math.round(h) + 'px'); return; } } } });
   return out; }""".replace('OVER', str(OVER))
 
 
@@ -164,6 +174,19 @@ async def page_scan(pw, base, path, chrome='', shot=None, log=None, views=VIEWS,
                     if shot and (r or y):
                         im.convert('RGB').save(os.path.join(shot, '%s_%d_%d.jpg' % (os.path.basename(path)[:-5], w, k)), quality=82)
                     R += r; Y += y
+                if (w, h) in NAMES and await p.evaluate("!!document.getElementById('mapbox') && !!window.ROME"):
+                    for i in range(await p.evaluate('ROME.N')):
+                        await p.evaluate("i => { const s = document.querySelectorAll('#steps .step')[i]; if (s && ROME.cur() !== i) s.click(); }", i)
+                        await p.wait_for_timeout(5200)            # 카메라가 자리 잡고 나라 이름이 모두 나타날 때까지
+                        x = await p.evaluate(HIDDEN)
+                        if x:
+                            await p.wait_for_timeout(1400)
+                            y = await p.evaluate(HIDDEN)
+                            key = lambda v: v.rsplit(' ', 1)[0]
+                            x = [v for v in y if key(v) in {key(z) for z in x}]
+                        R += ['%d장면 %s' % (i + 1, v) for v in x]
+                        if x and shot:
+                            await p.screenshot(path=os.path.join(shot, '%s_%d_s%d.png' % (os.path.basename(path)[:-5], w, i + 1)))
                 R, Y = list(dict.fromkeys(R)), list(dict.fromkeys(Y))
                 red += ['%d×%d %s: %s' % (w, h, ko, x) for x in R]
                 yel += ['%d×%d %s: %s' % (w, h, ko, x) for x in Y]
