@@ -75,7 +75,7 @@ SPEC = {
     'C01': ('작품 색 = 인트로·아웃트로 색: theme-map.json, 홈 카드, 404, 작품 화면, usannote_ 영상 파일 이름', r'^C01'),
     'M01': ('지도와 3D 영상 지도: 육지 위의 배 0척', r'^M01'),
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
-    'M03': ('유적은 실제 위치에 작게(건물 60px·배 84px 안)', r'^M03'),
+    'M03': ('유적은 실제 위치에 작게(건물 12px·배 84px 안)', r'^M03'),
     'M04': ('유적은 화면에 들어온 뒤 2초 안에 완공', r'^M04'),
     'S01': ('위쪽 조작: 접힌 ⚙ → 홈 2×2 · 지도 캡슐 한 줄(가로·세로 단추 0개) · 명작관과 스페셜 4×2', r'^우측 상단|^S01'),
     'S02': ('usannote.com 서명 보임', r'usannote\.com 워터마크'),
@@ -1207,7 +1207,7 @@ async def map_spec(pw, args, R, base, pg):
                 troop += ['%s: %s' % (at, ', '.join(d['troopBad'][:6]))] if d['troopBad'] else []
                 for m in d['mons']:
                     seen.add(m['id'])
-                    if (m.get('far') or 0) > (84 if m.get('ship') else 60) or max(m.get('w') or 0, m.get('h') or 0) > 84:
+                    if (m.get('far') or 0) > (84 if m.get('ship') else 12) or max(m.get('w') or 0, m.get('h') or 0) > 84:
                         far.append('%s: %s 제자리에서 %dpx · 크기 %d×%d' % (at, m['id'], m.get('far') or 0, m.get('w') or 0, m.get('h') or 0))
                     if m.get('sec') is None or m['sec'] > 2:          # 화면에 들어와 짓기 시작한 때부터 잰 시간
                         slow.append('%s: %s %s초에 %d%% 지어짐' % (at, m['id'], m.get('sec', '?'), (m.get('p') or 0) * 100))
@@ -2283,7 +2283,7 @@ def selftest(args):
 try{speechSynthesis.speak(new SpeechSynthesisUtterance('x'))}catch(e){}
 var n=0;setInterval(function(){n++;document.getElementById('box').style.background=n%8===0?'#000':(n%2?'#aab':'#aac')},130);
 window.ROME={SCENES:[''' + scene + '''],scene:function(i,l){return l==='ko'?this.SCENES[0]:l==='en'?{title:'Scene',lede:'한국어 그대로'}:l==='ja'?{title:'',lede:'シーンです'}:{title:'场景',lede:'这个场景说明'}}};
-window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.mp3'}};window.__qaStub=1;setInterval(function(){window.__SEALOG&&__SEALOG.push({k:'fleet1/0',d:-1},{k:'army2',n:5,sea:2})},200);window.USAN_MON={items:[],build:20,state:function(){return{list:[{id:'badtower',on:true,p:.4,far:180,w:63,h:60,ship:false}]}}};setTimeout(function(){throw new Error('심은 오류')},50);console.error('심은 콘솔 오류')</script></body></html>''')
+window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.mp3'}};window.__qaStub=1;setInterval(function(){window.__SEALOG&&__SEALOG.push({k:'fleet1/0',d:-1},{k:'army2',n:5,sea:2})},200);window.USAN_MON={items:[],build:20,state:function(){return{list:[{id:'badtower',on:true,p:.4,far:20,w:63,h:60,ship:false}]}}};setTimeout(function(){throw new Error('심은 오류')},50);console.error('심은 콘솔 오류')</script></body></html>''')
     w('museum/bad-3d.html', head % '나쁜 작품' + '<canvas id="c" width="300" height="300"></canvas><script>var a=[["배 800만 척","8 million ships","船8,000,000隻です","船8,000,000艘","船8,000,000艘"],["군사 83만 명","830,000 men","兵 820,000 人","軍隊830,000人","军队830,000人"]];</script></body></html>')
     w('museum/clay-3d.html', head % '점토 작품' + '''<canvas id="g" width="1440" height="900" style="width:100vw;height:100vh"></canvas><script>
 var g=document.getElementById('g').getContext('webgl',{preserveDrawingBuffer:true}),p=g.createProgram();[[35633,'attribute vec2 a;varying vec3 vN;void main(){vN=vec3(a,.5);gl_Position=vec4(a,0.,1.);}'],[35632,'precision mediump float;varying vec3 vN;void main(){gl_FragColor=vec4(vec3(.95,.75,.6)*(.8+.1*dot(vN,vec3(.3,.4,.8))),1.);}']].forEach(function(x){var s=g.createShader(x[0]);g.shaderSource(s,x[1]);g.compileShader(s);g.attachShader(p,s)});
@@ -2325,7 +2325,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 180px', 'M04': r'\[M04\].*설정값 20초',
+            'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',

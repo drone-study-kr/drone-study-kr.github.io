@@ -18,6 +18,7 @@
      ③ 홈(index.html) 카드의 data-topic ④ 모두 없으면 딥 네이비. 새 작품은 홈 카드만 올리면 되고 따로 적을 것이 없다
      색 값도 assets/theme-map.json 한 곳에만 있다(이 파일과 index.html 에는 없다)
    · 홈(index.html)은 이 파일을 data-home 으로 불러 카드 색(--card-accent)과 첫 화면의 우산·비(같은 mark() 와 scene())를 넣는다. 로딩 화면은 만들지 않는다
+     홈 첫 화면의 색은 theme-map.json 의 6색(clip 이름) 중 하나를 뜰 때마다 무작위로 고르고(tone()), 직전 색은 뺀다. 작품 쪽은 늘 자기 장르 색이다
    · 막대: 얇은 골드. 실제 전송량이 아니라 시간에 따라 천천히 차오르고, 첫 3D 프레임이 준비되면 끝까지 찬다
    · 첫 3D 프레임 전에는 조작 버튼·usannote.com 을 덮고, 준비되면 장면 → 조작 버튼 순서로 부드럽게 나타난다
 
@@ -243,8 +244,24 @@
 
   /* 홈: data-topic 이 같은 카드 모두에 색을 넣는다. data-topic 을 빠뜨린 카드는 링크의 파일 이름으로 찾아 붙인다 */
   if (tag && tag.hasAttribute('data-home')) {
+    /* 첫 화면의 색: 6색 중 무작위 하나. 직전에 보여 준 색의 이름(theme-map.json 의 clip: navy·burgundy·purple·teal·green·gold)을 sessionStorage 에 두고 다음번에는 뺀다.
+       첫 화면을 실제로 띄울 때(index.html 이 usnOn 을 켠다)만 고르고 적는다. 색표가 그보다 늦으면 기본 네이비에서 0.3초에 옮겨 간다 */
+    var LAST = 'usannote_splash_color_v1', HUES = {};      /* 색 이름 → 분류. 골드처럼 두 분류가 함께 쓰는 색도 하나로 친다 */
+    var tone = function () {
+      var sp = doc.getElementById('usanSplash'), n = Object.keys(HUES), last = '', pick, t;
+      if (!sp || !sp.usnOn || sp.usnTone || !n.length || sp.classList.contains('usn-out')) return;
+      try { last = sessionStorage.getItem(LAST) || ''; } catch (e) {}
+      if (n.length > 1) n = n.filter(function (k) { return k !== last; });
+      sp.usnTone = pick = n[Math.floor(Math.random() * n.length)]; theme = HUES[pick];
+      try { sessionStorage.setItem(LAST, pick); } catch (e) {}
+      t = doc.createElement('div'); t.setAttribute('aria-hidden', 'true'); t.style.cssText = 'position:absolute;inset:0;background:' + glow(theme); sp.insertBefore(t, sp.firstChild);
+      if (t.animate && window.performance && performance.getEntriesByName && performance.getEntriesByName('first-paint').length) t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease' });
+      sp.style.setProperty('--usl-umb', THEMES[theme]); sp.style.setProperty('--usl-ink', rain());
+      if (sp.usl) sp.usl.look();
+    };
     /* 첫 화면의 우산과 비. 먼저 온 쪽이 기다리지 않도록 이 파일과 첫 화면 스크립트가 서로 부른다 */
     window.UsannoteRain = function () {
+      tone();
       var sp = doc.getElementById('usanSplash'), u = sp && sp.querySelector('.usn-umb'), st, h; if (!u || sp.usl) return;
       h = +getComputedStyle(u).opacity > 0 ? -1200 : 0;      /* 늦게 왔으면 이미 보이는 펴진 우산에서 이어 간다 */
       st = doc.createElement('style'); st.textContent = '#usanSplash{--h:' + h + 'ms;--u:' + unit(innerWidth, innerHeight).toFixed(4) + 'px}' + look('#usanSplash'); sp.appendChild(st);
@@ -253,7 +270,7 @@
     };
     window.UsannoteRain();
     fetch(new URL('theme-map.json?v=6', BASE).href).then(function (r) { return r.json(); }).then(function (map) {
-      learn(map);
+      learn(map); Object.keys(THEMES).forEach(function (k) { var c = map.categories[k].clip || k; HUES[c] = HUES[c] || k; }); tone();
       var css = ':root{--card-accent:' + map.fallback + Object.keys(THEMES).map(function (k) { return ';--cat-' + k.replace(/_/g, '-') + ':' + THEMES[k]; }).join('') + '}', t, st = doc.createElement('style');
       for (t in TOPIC) css += '[data-topic="' + t + '"],[data-topic="' + TOPIC[t] + '"]{--card-accent:' + THEMES[TOPIC[t]] + '}';
       st.id = 'usanCardAccent'; st.textContent = css; doc.head.appendChild(st);
