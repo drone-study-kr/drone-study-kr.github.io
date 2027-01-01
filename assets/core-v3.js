@@ -11893,7 +11893,7 @@ function POST_FS(){ return DSH.HEAD+GL_TONE+DSH.NOISE+'in vec2 vN;uniform sample
 function programs2(){
   var old=PR, S=GX.shaders(PSET().q,{HEAD:DSH.HEAD,CAMU:CAMU2(),NOISE:DSH.NOISE,RAY:DSH.RAY,VQ:DSH.VQ,PATHU:DSH.PATHU.replace('float x=clamp(s,0.,1.)*511.;float i=min(floor(x),510.);','float pn=float(textureSize(uPath,0).x)-1.;float x=clamp(s,0.,1.)*pn;float i=min(floor(x),pn-1.);')}), n={};
   /* 가까운 무대에서는 상세 음영이 있으므로 음영을 죽이지 않는다. 광역 그림(약 20km 간격)의 얼룩은 줄인다 */
-  function closeUp(s){ return !CL&&!QUIET?s:s.replace('gain*=mix(.70,1.,smoothstep(.18,.60,length(uE)-1.))*mix(.22,1.,smoothstep(.04,.17,length(uE)-1.));','gain*=mix(.78,1.05,smoothstep(.10,.60,length(uE)-1.))*mix(.72,1.,smoothstep(.02,.14,length(uE)-1.));').replace('float near=mix(.55,1.,smoothstep(.05,.40,length(uE)-1.));','float near=mix(.10,1.,smoothstep(.12,.70,length(uE)-1.));'); }
+  function closeUp(s){ return !CL&&!QUIET?s:s.replace('gain*=mix(.70,1.,smoothstep(.18,.60,length(uE)-1.))*mix(.22,1.,smoothstep(.04,.17,length(uE)-1.));','gain*=mix(.70,1.05,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.04)/4.));').replace('float near=mix(.55,1.,smoothstep(.05,.40,length(uE)-1.));','float near=mix(.16,1.,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.10)/3.6));'); }
   ['sky','land','cloud','atm','ship','wake','glow','copy'].forEach(function(k){ n[k]=program(S[k][0],closeUp(S[k][1]),k); });
   n.terr=program(D_TERR_VS(), qs(GX.terr(closeUp(makeTerrFS()))), 'terr');
   if(RVG){ n.rglow=program(GL_RIV_VS, GL_RGLOW_FS, 'rglow'); n.rcore=program(GL_RIV_VS, GL_RCORE_FS, 'rcore'); } if(MON){ n.mon=program(GL_MON_VS, GL_MON_FS, 'mon'); n.mdisc=program(GL_MDISC_VS, GL_MDISC_FS, 'mdisc'); }

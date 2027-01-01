@@ -49,7 +49,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <script src="assets/usannote-3d/lang.js?v=1.4" data-film="ww2"></script>
 <script src="assets/shell/usn-note.js?v=1.2"></script>
 <script src="assets/cine/war-cine-film.js?v=1.5"></script>
-<script src="assets/war-engine/war-film.js?v=1.0"></script>
+<script src="assets/war-engine/war-film.js?v=1.1"></script>
 <style>
 /* 2027-01-01 · ⚙(공용 USN_GEAR) 한 칸에 언어 · 그래픽(표준/울트라) · 자막 · 전체화면을 모은다. 색은 theme-map.json 의 전쟁사 색을 따른다 */
 #u3d-ui .u3d-langwrap,#u3d-ui .u3d-mode{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
@@ -362,8 +362,10 @@ var PATHU='uniform highp sampler2D uPath;\n'+
 /* mountain shading: a shaded-relief picture when geo.relief is given, the procedural ridges otherwise */
 /* 2027-01-01 · 땅결: 영토 색이 한 가지 물감처럼 보이지 않도록 바위 · 흙의 결(soil.webp)로 빛과 그늘을 넣는다. 확대 배율에 맞춰 두 단계를 섞으므로 어느 거리에서도 결의 크기가 같다 */
 var REL='uniform sampler2D uRel;uniform vec4 uRB;uniform float uRK;uniform sampler2D uSoil;\n'+
-'vec3 soil(vec3 k,vec2 L,float st){float alt=max(length(uE)-1.,.01),lv=log2(alt*26.),b=fract(lv),s0=exp2(-floor(lv));vec2 q=vec2(L.x*.66,-L.y);vec3 a=mix(texture(uSoil,q*s0*.50+.37).rgb,texture(uSoil,q*s0*.25+.11).rgb,b),c=texture(uSoil,q*s0*.085+.63).rgb;vec2 n=(a.xy*2.-1.)*.85+(c.xy*2.-1.)*.38;float ao=a.z*.6+c.z*.4,d=dot(n,vec2(-.72,.70));float l=dot(k,vec3(.30,.55,.15));k=mix(vec3(l),k,mix(.78,.96,ao));return k*clamp(1.+d*1.25*st,.40,1.9)*mix(1.,mix(.58,1.22,smoothstep(.25,.75,ao)),st);}\n'+
-'vec2 relief(vec2 L,float gain){gain*=mix(.70,1.,smoothstep(.18,.60,length(uE)-1.))*mix(.22,1.,smoothstep(.04,.17,length(uE)-1.));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
+/* 2027-01-01 · 산맥 울렁거림: 결의 단계마다 자리를 땅에 못 박고(단계 번호로 정한다) 네 단계를 부드러운 창으로 겹친다. 확대해도 같은 바위가 같은 자리에 남고, 단계가 바뀌는 순간의 튐이 없다 */
+'vec3 soilAt(vec2 q,float lv){float b=fract(lv),i0=floor(lv);vec3 r=vec3(0);float w=0.;for(int k=0;k<4;k++){float i=i0+float(k),x=sin((float(k)+1.-b)*.785398);x*=x;r+=x*texture(uSoil,q*exp2(-i)*.50+fract(i*vec2(.618034,.754878))).rgb;w+=x;}return r/w;}\n'+
+'vec3 soil(vec3 k,vec2 L,float st){float lv=log2(max(length(uE)-1.,.01)*26.);vec3 a=soilAt(vec2(L.x*.66,-L.y),lv);vec2 n=(a.xy*2.-1.)*1.28;float ao=clamp(.5+(a.z-.5)*1.35,0.,1.),d=dot(n,vec2(-.72,.70));float l=dot(k,vec3(.30,.55,.15));k=mix(vec3(l),k,mix(.78,.96,ao));return k*clamp(1.+d*1.25*st,.40,1.9)*mix(1.,mix(.58,1.22,smoothstep(.25,.75,ao)),st);}\n'+
+'vec2 relief(vec2 L,float gain){gain*=mix(.66,1.,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.05)/3.6));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
 'if(uRK>.5){float g=(texture(uRel,vec2(q.x,1.-q.y)).r-.502)*m;return vec2(clamp(1.+g*2.6*gain,.30,2.3),clamp(.16+max(g,0.)*2.2,0.,1.));}'+
 'vec4 r=mix(vec4(.5,.5,.18,0),texture(uRel,q),m);vec2 g=(r.xy-.5)*2.;return vec2(clamp(1.+dot(g,vec2(-.72,.70))*1.5*gain,.32,2.1),r.z);}\n';
 var SH={
@@ -956,16 +958,16 @@ gl.uniform4fv(cur.u.uM[0],new Float32Array([].concat.apply([],MT.map(function(m)
 gl.uniform2fv(cur.u.uMh[0],new Float32Array([].concat.apply([],MT.map(function(m){return m.slice(4);}))));
 quad();
 gl.bindTexture(gl.TEXTURE_2D,rel.t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-var af=gl.getExtension('EXT_texture_filter_anisotropic');if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);
+var af=gl.getExtension('EXT_texture_filter_anisotropic');if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,8);
 
 /* the picture of real relief replaces the procedural bake when the package brings one */
 var RELB=[-20,18,80,44],RELK=0;
 if(img){var MX=gl.getParameter(gl.MAX_TEXTURE_SIZE);if(PH<=720)MX=Math.min(MX,/Mobi|Android/i.test(navigator.userAgent)?4096:MX);if(img.width>MX){var sc_=document.createElement('canvas');sc_.width=MX;sc_.height=Math.round(img.height*MX/img.width);sc_.getContext('2d').drawImage(img,0,0,sc_.width,sc_.height);img=sc_;}rel={t:gl.createTexture()};gl.bindTexture(gl.TEXTURE_2D,rel.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);var bb=geo.relief.bbox;RELB=[bb[0],bb[1],bb[2]-bb[0],bb[3]-bb[1]];RELK=1;}
+  if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,8);var bb=geo.relief.bbox;RELB=[bb[0],bb[1],bb[2]-bb[0],bb[3]-bb[1]];RELK=1;}
 var FADE=geo.fade||[24,28,47,50];
 /* 땅결 그림을 못 받으면 고른 회색 한 점(결 없음)으로 둔다 */
-var soilT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,soilT);if(soilI){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,soilI);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);}else{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);}
+var soilT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,soilT);if(soilI){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,soilI);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,8);}else{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);}
 
 /* ============================================================
    5 · TYPE  (drawn once to textures, so it is part of every canvas grab)
