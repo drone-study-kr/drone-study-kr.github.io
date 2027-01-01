@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Normandy · usannote.com</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #030710;
+      color: #e3e8ed;
+      font: 14px system-ui;
+    }
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+    #scene {
+      cursor: grab;
+    }
+    #scene:active {
+      cursor: grabbing;
+    }
+    .playing #scene {
+      cursor: default;
+    }
+    #overlay,
+    #title,
+    #hint {
+      pointer-events: none;
+    }
+    #title,
+    #hint {
+      position: fixed;
+      text-shadow:
+        0 1px 4px #000,
+        0 0 13px #000;
+      letter-spacing: 0.06em;
+    }
+    #title {
+      left: 12px;
+      top: max(12px, env(safe-area-inset-top));
+      white-space: pre;
+      font-weight: 600;
+    }
+    #hint {
+      bottom: calc(114px + env(safe-area-inset-bottom));
+      width: 100%;
+      text-align: center;
+    }
+    #controls:not([hidden]) {
+      position: fixed;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      bottom: calc(54px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(620px, 93%);
+      padding: 3px 17px 3px 5px;
+      border: 1px solid #b6c0cf47;
+      border-radius: 30px;
+      background: #09111ccb;
+      transition: opacity 0.25s;
+    }
+    .playing.quiet #controls:not(:has(:focus-visible)) {
+      opacity: 0;
+      pointer-events: none;
+    }
+    button {
+      border: 0;
+      background: transparent;
+      color: #ffe2a0;
+      cursor: pointer;
+      width: 44px;
+      height: 44px;
+      font: 600 18px system-ui;
+    }
+    input {
+      accent-color: #deb36d;
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      cursor: pointer;
+    }
+    output {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+    #status {
+      position: fixed;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      background: #090e19c9;
+      padding: 1em 2em;
+      max-height: 90vh;
+      overflow: auto;
+    }
+  </style>
+  <canvas id="scene"></canvas
+  ><canvas id="overlay"></canvas>
+  <div id="title"></div>
+  <div id="hint"></div>
+  <pre id="status">…</pre>
+  <div id="controls" hidden>
+    <button id="play">▶</button><input type="range" id="time" min="0" max="30" step=".01" /><output
+      id="clock"
+    ></output>
+  </div>
+  <script src="../usannote-logo-live.js"></script>
+  <script src="../usannote-watermark.js"></script>
+  <script src="../discovery-3d-embed/usannote-earth-4k.js"></script>
+  <script src="normandy-demo.js"></script>
+</html>
