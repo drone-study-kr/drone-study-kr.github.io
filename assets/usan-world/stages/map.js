@@ -52,9 +52,10 @@ function size() { if (!st || !lay) return; var W = lay.clientWidth, H = lay.clie
 function prepare(i, k) {
   if (S.busy || st && S.k === k || S.bad[i + '/' + k] || S.fail > 1) return; clear(); box = doc.getElementById('mapbox'); if (!box) return;
   var me = S.tok, q = PLAN[i][k]; S.busy = true; S.k = k;
-  /* 팩을 받은 다음에 덮개를 만든다 */
-  CORE.pack(q.bind.pack).then(function () {
+  /* 팩의 코드를 다 받은 다음에 덮개를 만들고 크기를 잰다. 지도 상자의 높이가 아직 잡히지 않았으면(첫 화면이 열리는 중) 덮개를 치우고 다음 그림에서 다시 한다 */
+  CORE.pack(q.bind.pack).then(function (k) { return k.ready && k.ready(CORE); }).then(function () {
     if (me !== S.tok) return; lay = doc.createElement('div'); lay.className = 'dfx-lay oc-lay'; lay.setAttribute('aria-hidden', 'true'); cvb = doc.createElement('div'); note = doc.createElement('span'); lay.appendChild(cvb); lay.appendChild(note); words(); box.appendChild(lay);
+    if (lay.clientWidth < 2 || lay.clientHeight < 2) { clear(); return; }
     job = CORE.open(q.bind, { view: 'map', force: S.gl ? 'webgl' : OPT, w: lay.clientWidth, h: lay.clientHeight, dpr: Math.min(w.devicePixelRatio || 1, 1.5), fresh: function () { cvb.textContent = ''; var c = doc.createElement('canvas'); cvb.appendChild(c); return c; } });
     return job.then(function (x) {
       if (me !== S.tok) { x.dispose(); return; } job = null; st = x; S.busy = false; S.u = -1;

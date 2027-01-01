@@ -8,7 +8,8 @@
 USAN_WORLD.register({
   id: 'ocean', version: '1.0', surface: 'own', webgpu: true, kinds: ['storm', 'daystorm', 'sunset', 'dawn', 'calm', 'night', 'harbor'],
   /* 다음 장면이 시작하자마자 바다가 나오는 곳을 위해 지도용 파일만 미리 받아 둔다 */
-  ahead: function (core, b) { var v = core.ver; return core.part('ocean/map-shaders').then(function () { return core.part('ocean/map'); }).then(function () { return fetch(core.base + 'packs/ocean/galleon-' + (/storm/.test(b.kind) ? 'storm' : 'fair') + '.bin' + v); }); },
+  ready: function (core) { return core.part('ocean/map-shaders').then(function () { return core.part('ocean/map'); }); },
+  ahead: function (core, b) { var v = core.ver; return this.ready(core).then(function () { return fetch(core.base + 'packs/ocean/galleon-' + (/storm/.test(b.kind) ? 'storm' : 'fair') + '.bin' + v); }); },
   create: function (ctx, spec, host) {
     var P = spec.params, self = this;
     if (host.view === 'film') {
