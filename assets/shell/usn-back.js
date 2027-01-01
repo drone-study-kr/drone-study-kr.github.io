@@ -1,4 +1,4 @@
-/* 우산노트 공용 뒤로 가기 v1.0 (2027-01-01) — 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다 (규격 S23)
+/* 우산노트 공용 뒤로 가기 v1.1 (2027-01-01) — 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다 (규격 S23)
 
    동작
      창이 열리면   방문 기록에 { usnModal: id, usnDepth: n } 을 한 칸 쌓는다. 주소는 바뀌지 않는다
@@ -14,7 +14,7 @@
      role="dialog" 가 아닌 창(목록 · 서랍)은 요소에 data-usn-modal="이름" 을 붙이거나 아래 LAYERS 에 한 줄 더한다.
      data-usn-modal="off" 는 창이 아니라는 표시다(늘 떠 있는 판).
      스크립트에서는 USN_BACK.add({ id, sel, on(요소), close(요소) }) 도 된다. on 이 없으면 화면에 보이는지로, close 가 없으면 닫기 단추 → dialog.close() → Esc 차례로 닫는다.
-   창이 아닌 것: 펼친 ⚙ 상자(3.5초 뒤 스스로 접힌다), 재생 막대, 늘 떠 있는 연표·범례·해설 카드, 말풍선
+   창이 아닌 것: × 가 없는 펼친 ⚙ 상자(지도·명작관·스페셜. 3.5초 뒤 스스로 접힌다), 재생 막대, 늘 떠 있는 연표·범례·해설 카드, 말풍선
 
    붙이는 법  <script src="…/assets/shell/usn-back.js"></script> 를 다른 스크립트보다 앞에 둔다 */
 (function(w,d){
@@ -30,6 +30,7 @@ var LAYERS=[
  /* 지도 가로·세로 전체화면 */
  {id:'map-fs',sel:'html.ux-fs',on:yes,close:function(){ tap('#uxClose'); try{ if(w.__romeFsUnlock) w.__romeFsUnlock(); }catch(e){} }},
  /* 홈 */
+ {id:'gear-menu',sel:'.usn-morph.has-x.is-open',on:yes,close:function(e){ if(e.usnGear) e.usnGear.fold(); }},   /* × 가 붙는 홈 ⚙ 메뉴(S26) */
  {id:'ambient',sel:'#ambientOverlay',close:function(){ if(w.UsanAmbient) w.UsanAmbient.close(); }},
  {id:'ambient-panel',sel:'#ambientOverlay:not([hidden]) :is(.amb-ctl,.amb-dlmenu,#ambTour):not([hidden])',close:function(){ if(w.UsanAmbient) w.UsanAmbient.panel(null); }},
  {id:'about',sel:'#aboutModal',on:function(e){ return !e.hidden||e.hasAttribute('data-under'); },close:function(){ tap('#aboutClose'); }},   /* data-under: 소개에서 연 제작 여정이 위에 있다 */
@@ -160,7 +161,7 @@ if(!framed){
 /* 열리자마자 쌓는다. 잦으면 30ms 에 한 번 */
 var q=0, last=0; function soon1(){ if(Date.now()-last>30){ last=Date.now(); sync(); } else if(!q) q=setTimeout(function(){ q=0; last=Date.now(); sync(); },30); }
 
-w.USN_BACK={version:'1.0',
+w.USN_BACK={version:'1.1',
   add:function(L){ LAYERS.push(L); soon(); },
   sync:sync,
   list:function(){ return stack.map(function(o){ return o.id; }); },   /* 아래에서 위로 */

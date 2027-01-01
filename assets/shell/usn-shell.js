@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v3.9.5 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v3.10 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 우측 하단 서명은 슬림한 한 줄 우산 + usannote.com 하나만 쓴다. 우산 안쪽은 작품 색 60%(S12)이고 테두리와 바탕은 두지 않는다. 우산은 처음 한 번만 펴지고, 그 둘레로 작은 0·1 비가 계속 내린다(assets/usannote-logo-live.js, 동작 줄이기에서만 멈춘 그림). 글씨는 연회색 #D3D7DE 50%, 우산 선은 55%(S25). 3D 영상 그림 안의 서명은 assets/usannote-watermark.js, 지도 촬영 화면은 assets/core-v3.js 의 clean
@@ -18,6 +18,7 @@
    7. 카메라 거리 = 자동 카메라 기본 거리 × userZoomScale(0.45 ~ 2.5). 편별로 기억한다
    8. 첫 1.5초의 화면 속도를 재어 느린 기기는 DPR 1.0 · 입자 절반 · 후처리 끔
    9. 위쪽 조작은 어디서나 접힌 네모 ⚙ 하나로 시작한다. 누르면 홈 2×2 · 지도와 명작관 · 스페셜 패널 · 멍 때리기 2×3 으로 커진다. 움직임과 시간은 바로 아래 USN_GEAR 하나만 쓰고 편마다 따로 만들지 않는다
+      홈 2×2 만 다르다(규격 S26): 펼치면 ⚙ 가 반시계로 굴러 오른쪽 위 칸(× 바로 왼쪽)에 서고, 오른쪽 끝의 두 줄 높이 × 를 한 번 누르면 시계 방향으로 굴러 제자리로 돌아온다. dress(상자,{x:true})
    10. 지도 9편의 하단 바는 영상·탐험·학습에서 똑같다(S09). [🔊 | ⏮ | ▶ | ⏭ | 1.0×] 가 기본이고 접기는 풀 → 간단 → 최소 3단계다. 값은 아래 '6. 접기' 한 곳에서 정하고 세 모드가 함께 쓴다.
       ▶ 는 최소 단계에서도 보인다. 접기 단추는 늘 오른쪽 아래 모서리. 상단 접기 단추(S10)는 머리글 줄 오른쪽 끝에만 있고, 접은 뒤에는 ⚙ 패널의 '상단 바'로 편다
    11. ⚙ 와 펼친 상자, 거기서 여는 설정·언어 창의 색은 assets/theme-map.json 의 그 편 장르 색을 따른다(바탕 = band, 테두리·선택 = color). 홈은 고른 탭의 색이고 '전체'는 딥 네이비 그대로다. 색은 그 파일에서만 바꾼다(아래 '장르 색')
@@ -94,10 +95,18 @@ imp('.usn-find-b.usn-find-b.usn-find-b{position:absolute;inset:calc(var(--gear-y
 imp(COG_B+'>svg{transform-origin:center;rotate:0deg;transition:rotate var(--gear-ms) cubic-bezier(.4,0,.2,1)}'+COG_B+'[aria-expanded="true"]>svg{rotate:'+TURN+'}'),
 '.usn-morph.usn-still,.usn-morph.usn-still *{transition:none!important}',
 /* 상자마다 다른 것은 색과 모서리뿐이다 */
-'#hdrCapsule.usn-morph{--gear-bg:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.032));--gear-line:rgba(220,232,248,.26);--gear-ink:#EAF0F8;--gear-r:12px}',
+'#hdrCapsule.usn-morph{--gear-bg:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.032));--gear-line:rgba(220,232,248,.26);--gear-ink:#EAF0F8;--gear-r:12px}html:not([data-usn-genre]) #hdrCapsule.usn-morph>.usn-gear-plate{background-color:#13233C!important}',   /* 펼친 상자가 머리글의 글자 위에 얹혀도 비치지 않게 한다 */
 '.uwb-box.usn-morph{--gear-bg:var(--ub-glass);--gear-line:rgba(244,201,93,.55);--gear-r:21px}html.uwb-light .uwb-box.usn-morph{--gear-line:rgba(128,84,0,.45)}html.uwb-4x2 .uwb-box.usn-morph{--gear-bg:rgba(8,20,44,.96);--gear-line:rgba(244,201,93,.34);--gear-ink:#f6ead0;--gear-r:14px}',
-/* 2×2 상자(홈 · 멍 때리기 · 대항해시대 3D)의 펼친 ⚙. 지도의 넓은 패널(.usn-cap)은 접힌 모양 그대로다: 상자 오른쪽 위 칸을 꽉 채운다. 제 테두리를 없애고 상자 안쪽만 칠하며(1px 안), 모서리는 상자의 오른쪽 위(9px)와 같다. 크기와 자리는 그대로라 ⚙ 는 움직이지 않는다 */
-imp('.hdr-capsule.usn-morph.is-open>button.usn-gear-b.usn-gear-b{clip-path:inset(0 0 calc(30.5px - var(--cs,56px)/2) calc(30.5px - var(--cs,56px)/2));padding:1px!important;border:0!important;border-radius:0 9px 0 0!important;background:var(--gear-bg) content-box!important;transition:opacity .22s ease,border-radius var(--gear-ms) var(--gear-ease)!important}'),
+/* 2×2 상자(멍 때리기 · 대항해시대 3D)의 펼친 ⚙. 홈은 바로 아래 has-x. 지도의 넓은 패널(.usn-cap)은 접힌 모양 그대로다: 상자 오른쪽 위 칸을 꽉 채운다. 제 테두리를 없애고 상자 안쪽만 칠하며(1px 안), 모서리는 상자의 오른쪽 위(9px)와 같다. 크기와 자리는 그대로라 ⚙ 는 움직이지 않는다 */
+/* × 가 붙는 상자(has-x, 홈 2×2 · 규격 S26): 접힌 ⚙ 는 그대로 오른쪽 위 모서리에 있고, 펼치면 --gear-xw 만큼 왼쪽으로 굴러가 2×2 의 오른쪽 위 칸에 선다. 비운 오른쪽 끝에는 두 줄 높이의 × 가 선다
+   안쪽 칸은 margin 으로 민다. transform 이나 position 으로 밀면 그 안의 설정 창이 기준을 잃고 따라 움직인다. clip-path 는 30px ⚙ 를 홈의 작은 칸에 맞춘다 */
+'.usn-morph.has-x{--gear-xw:36px}@media(min-width:640px){.usn-morph.has-x{--gear-xw:40px}}'+
+'.usn-morph.has-x>:not(.usn-gear-b,.usn-gear-plate,.usn-find-b,.usn-gear-x){margin-left:calc(0px - var(--gear-xw))!important;margin-right:var(--gear-xw)!important}'+
+'.usn-morph.has-x>.usn-gear-plate.usn-gear-plate{inset:-1px -1px -1px calc(-1px - var(--gear-xw))!important}.usn-morph.has-x.is-open>.usn-gear-plate.usn-gear-plate{border-radius:var(--gear-r,12px)!important}'+
+'.usn-morph.has-x>button.usn-gear-b.usn-gear-b{transition:opacity .22s ease,translate var(--gear-ms) var(--gear-ease),border-radius var(--gear-ms) var(--gear-ease)!important}'+
+'.usn-morph.has-x.is-open>button.usn-gear-b.usn-gear-b{translate:calc(0px - var(--gear-xw));clip-path:inset(0 0 calc(30.5px - var(--cs,56px)/2) calc(30.5px - var(--cs,56px)/2));padding:1px!important;border:0!important;border-radius:0!important;background:var(--gear-bg) content-box!important}'+
+imp('.usn-morph>button.usn-gear-x.usn-gear-x{position:absolute;inset:0 0 0 auto;z-index:1;display:grid;place-items:center;box-sizing:border-box;flex:none;width:calc(var(--gear-xw) - 1px);height:auto;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:0 11px 11px 0;background:rgba(255,255,255,.08);box-shadow:-1px 0 0 var(--gear-line);color:var(--gear-ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none}.usn-morph>button.usn-gear-x.usn-gear-x::before{content:"";position:absolute;inset:-7px -9px -7px 0;background:none}.usn-morph>button.usn-gear-x.usn-gear-x>svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.usn-morph>button.usn-gear-x.usn-gear-x:focus-visible{outline:2px solid var(--usn-accent,#F4C95D);outline-offset:-4px}')+
+'.usn-morph:not(.is-open)>button.usn-gear-x.usn-gear-x{pointer-events:none!important}@media(hover:hover){.usn-morph>button.usn-gear-x.usn-gear-x:hover{background:rgba(255,255,255,.17)!important}}',
 '.usn-gear:not(.usn-cap).is-open .usn-gear-b{padding:1px;border:0;border-radius:0 9px 0 0;background:linear-gradient(var(--gear-line),var(--gear-line)) 0 100%/calc(100% - 1px) 1px no-repeat border-box,var(--gear-bg) content-box;transition:border-radius var(--gear-ms) var(--gear-ease)}',   /* 아래 선은 가려진 설정 칸의 구분선을 대신한다 */
 /* 장르 색: 값은 genre() 가 theme-map.json 에서 셈해 <html> 에 넣는다. :is 안의 #usn-gear-css 두 번은 편마다 적힌 옛 색보다 앞서게 하는 무게일 뿐이다 */
 'html[data-usn-genre] :is(#usn-gear-css#usn-gear-css,.usn-gear,.usn-morph){--gear-bg:var(--usn-panel-a);--gear-line:var(--usn-edge);--gear-edge:var(--usn-cat);--gear-ink:#F7F3EA}html[data-usn-genre] :is(#usn-gear-css#usn-gear-css,.usn-gear-plate,.usn-gear-p,.usn-find-b){-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}',
@@ -146,11 +155,12 @@ function genre(){
 }
 /* 접힘·펼침·숨김과 시간. 새로 만든 상자와 이미 있는 상자가 함께 쓴다. v={el:상태 이름을 붙일 요소, b:⚙ 단추, box:펼친 상자, set:⚙ 가 대신하는 설정 칸, lock(접혔는지):안쪽 단추를 못 누르게, measure} */
 function brain(o,v){
-  var el=v.el, b=v.b, box=v.box, set=v.set, tapAt=-1e4, openAt=-1e4, one=0, was=null, st='hidden', G, tm=0, after=0, born=0, pressed=false, away=null, hideMs=o.hideMs||0, sheets=o.sheets||[], pops=o.pops||'';
+  var el=v.el, b=v.b, box=v.box, set=v.set, tapAt=-1e4, openAt=-1e4, one=0, was=null, st='hidden', G, tm=0, after=0, born=0, pressed=false, away=null, outAt=-1e4, hideMs=o.hideMs||0, sheets=o.sheets||[], pops=o.pops||'';
   function busy(){ return !!(o.busy&&o.busy()); }
   function popped(){ return !!pops&&[].some.call(d.querySelectorAll(pops),function(e){ return e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'; }); }
   function held(){ return pressed||!!away||busy()||!!(o.hold&&o.hold())||popped(); }
-  function arm(){ clearTimeout(tm); var ms=st==='open'?foldMs:st==='box'?hideMs:0; if(ms) tm=setTimeout(function(){ if(held()) arm(); else if(st==='open') fold(); else go('hidden'); },ms); }
+  function arm(){ clearTimeout(tm); var ms=st==='open'?foldMs:st==='box'?hideMs:0; if(ms) tm=setTimeout(function(){ if(held()){ if(o.x) again(); else arm(); } else if(st==='open') fold(); else go('hidden'); },ms); }
+  function again(){ tm=setTimeout(function(){ if(held()) again(); else arm(); },250); }   /* × 가 있는 상자(S26): 거기서 연 창이 닫힌 다음부터 시간을 새로 잰다. 뒤로 가기를 이어 누를 때 메뉴가 먼저 접혀 쪽을 떠나는 일이 없게 한다 */
   function go(n){
     if(st===n){ arm(); return; } var was=st; st=n; clearTimeout(after); v.measure();
     var back=was==='open'&&!hideMs&&box.contains(d.activeElement);
@@ -167,9 +177,11 @@ function brain(o,v){
   function press(to){ if(st!=='open') return; if(G.settings) G.settings(); else if(!set) fold(); else { if(isSet()!==to) set.click(); arm(); } }
   function touch(e){ if(b.contains(e.target)) was=isSet(); }
   function tap(e){
-    if(!b.contains(e.target)) return; e.stopPropagation(); e.preventDefault(); var kb=!e.detail, t=e.timeStamp, to=!(kb||was===null?isSet():was); was=null;
+    if(!b.contains(e.target)){   /* × 가 있는 상자: 접으려고 바깥을 누른 손가락은 닫기만 한다. 그 아래 카드나 단추까지 누르지 않는다 */
+      if(o.x&&e.detail&&performance.now()-outAt<600&&!inside(e.target)){ outAt=-1e4; e.stopPropagation(); e.preventDefault(); if(w.__usanClosePops) w.__usanClosePops(); } return; }
+    e.stopPropagation(); e.preventDefault(); var kb=!e.detail, t=e.timeStamp, to=!(kb||was===null?isSet():was); was=null;
     if(st!=='open'){ tapAt=-1e4; openAt=t; open(kb); return; } arm();
-    if(kb){ press(to); return; } if(t-openAt<MS) return; clearTimeout(one);
+    if(kb){ press(to); return; } if(t-openAt<MS) return; clearTimeout(one); if(o.x){ press(to); return; }   /* × 가 접기를 맡으므로 두 번째 누름을 기다리지 않는다 */
     if(t-tapAt<TWO){ tapAt=-1e4; fold(); return; } tapAt=t; one=setTimeout(function(){ press(to); },ONE);
   }
   w.addEventListener('pointerdown',touch,true); w.addEventListener('click',tap,true);
@@ -182,11 +194,11 @@ function brain(o,v){
   function inside(t){ return el.contains(t)||sheets.some(function(x){ return x.contains(t); })||!!(pops&&t&&t.closest&&t.closest(pops)); }
   /* 바깥은 '한 번 누름'만 접는다. 끌거나 스크롤하는 동안에는 접지도 않는다 */
   function down(e){ if(st!=='open') return; if(inside(e.target)){ arm(); return; } away={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}; }
-  function lift(e){ if(pressed){ pressed=false; arm(); } if(!away||e.pointerId!==away.id) return; var a=away; away=null; if(e.type==='pointerup'&&Math.hypot(e.clientX-a.x,e.clientY-a.y)<10&&performance.now()-a.t<600) fold(); else arm(); }
+  function lift(e){ if(pressed){ pressed=false; arm(); } if(!away||e.pointerId!==away.id) return; var a=away; away=null; if(e.type==='pointerup'&&Math.hypot(e.clientX-a.x,e.clientY-a.y)<10&&performance.now()-a.t<600){ outAt=performance.now(); fold(); } else arm(); }
   /* 떼는 신호를 기기가 삼켜도 '누르는 중'으로 잠겨 접히지 않는 일이 없게 한다 */
   function letGo(e){ if(e.touches&&e.touches.length||!pressed&&!away) return; pressed=false; away=null; arm(); }
   w.addEventListener('pointerup',lift,true); w.addEventListener('pointercancel',lift,true); w.addEventListener('touchend',letGo,{passive:true}); w.addEventListener('touchcancel',letGo,{passive:true}); w.addEventListener('blur',letGo); if(o.outside) w.addEventListener('pointerdown',down,true);
-  function paint(){ var t=st==='open'?OPENED[li()]:lab(); if(b.title===t) return; b.setAttribute('aria-label',t); b.title=t; } paint(); new MutationObserver(paint).observe(d.documentElement,{attributes:true,attributeFilter:['lang','data-lang']});
+  function paint(){ var t=st==='open'?(o.x?SETN:OPENED)[li()]:lab(); if(b.title===t) return; b.setAttribute('aria-label',t); b.title=t; } paint(); new MutationObserver(paint).observe(d.documentElement,{attributes:true,attributeFilter:['lang','data-lang']});
   return G={ settings:o.settings||null, el:el, btn:b, panel:box, show:show, open:open, fold:fold, hide:function(){ go('hidden'); }, arm:arm, measure:v.measure, label:paint,
     state:function(){ return st; }, ms:function(){ return {fold:foldMs,hide:hideMs,morph:MS}; }, hideMs:function(x){ hideMs=x; arm(); },
     stop:function(){ clearTimeout(tm); clearTimeout(after); clearTimeout(one); w.removeEventListener('pointerdown',touch,true); w.removeEventListener('click',tap,true); w.removeEventListener('pointerup',lift,true); w.removeEventListener('pointercancel',lift,true); w.removeEventListener('pointerdown',down,true); w.removeEventListener('touchend',letGo); w.removeEventListener('touchcancel',letGo); w.removeEventListener('blur',letGo); } };
@@ -230,6 +242,7 @@ w.USN_GEAR=function(o){
 /* 상자에서 여는 창들. 떠 있는 동안에는 접지 않고, 만지면 시간을 새로 잰다 */
 var DRESS_POPS='.uwb-pop:not([hidden]),dialog[open],.usn-menu,#langPop:not([hidden]),#themePop:not([hidden])';
 var LAB=['메뉴 열기','Open the menu','メニューを開く','開啟選單','打开菜单'];
+var SETN=['설정','Settings','設定','設定','设置'], SHUT=['메뉴 닫기','Close the menu','メニューを閉じる','關閉選單','关闭菜单'];
 var OPENED=['설정 · 두 번 누르면 접기','Settings · double-tap to fold','設定 · 2回タップで閉じる','設定 · 點兩下收合','设置 · 双击收起'];
 function li(){ var l=(d.documentElement.getAttribute('data-lang')||d.documentElement.lang||'ko').toLowerCase(); return /^ko/.test(l)?0:/^ja/.test(l)?2:/^zh/.test(l)?(/tw|hk|hant/.test(l)?3:4):1; }
 function lab(){ return LAB[li()]; }
@@ -237,11 +250,13 @@ w.USN_GEAR.pops=DRESS_POPS;
 w.USN_GEAR.dress=function(box,o){
   if(!box||box.usnGear) return box&&box.usnGear; setup(); o=o||{}; var drag=false;
   var set=box.querySelector(SETS), b=gearBtn(), plate=mk('i','usn-gear-plate'); plate.setAttribute('aria-hidden','true');
-  box.classList.add('usn-morph','usn-still'); box.appendChild(plate); box.appendChild(b); var fb=findBtn(box);
+  box.classList.add('usn-morph','usn-still'); box.appendChild(plate); box.appendChild(b); var fb=findBtn(box), xb=null;
+  if(o.x){ xb=mk('button','usn-gear-x'); xb.type='button'; xb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>'; box.classList.add('has-x'); box.appendChild(xb); xb.addEventListener('click',function(){ g.fold(); });
+    var xname=function(){ xb.setAttribute('aria-label',SHUT[li()]); xb.title=SHUT[li()]; }; xname(); new MutationObserver(xname).observe(d.documentElement,{attributes:true,attributeFilter:['lang','data-lang']}); }
   function kids(){ return [].filter.call(box.children,function(e){ return e!==b&&e!==plate&&e!==fb; }); }
   /* ⚙ 는 접혀도 펼쳐도 상자의 오른쪽 위 모서리에 선다(화면에서 위 12px · 오른쪽 12px). 상자의 배치가 접힘·펼침에서 같으므로 움직이지 않는다 */
-  function measure(){ var W=box.offsetWidth, H=box.offsetHeight, k=px(b,'width'); if(!W||!H||!k) return; box.style.setProperty('--gx',(k/W).toFixed(4)); box.style.setProperty('--gy',(k/H).toFixed(4)); }
-  var g=brain({outside:true,pops:DRESS_POPS,settings:o.settings,hold:o.hold,busy:function(){ return drag||!!(o.busy&&o.busy()); },onstate:o.onstate},{el:box,b:b,box:box,set:set,measure:measure,lock:function(on){ kids().forEach(function(e){ e.inert=on; }); if(fb) fb.inert=!on; }});
+  function measure(){ var W=box.offsetWidth, H=box.offsetHeight, k=px(b,'width'); if(!W||!H||!k) return; if(xb) W+=px(xb,'width')+1; box.style.setProperty('--gx',(k/W).toFixed(4)); box.style.setProperty('--gy',(k/H).toFixed(4)); }
+  var g=brain({x:!!xb,outside:true,pops:DRESS_POPS,settings:o.settings,hold:o.hold,busy:function(){ return drag||!!(o.busy&&o.busy()); },onstate:function(n,was){ if(xb&&w.USN_BACK) w.USN_BACK.sync(); if(o.onstate) o.onstate(n,was); }},{el:box,b:b,box:box,set:set,measure:measure,lock:function(on){ kids().forEach(function(e){ e.inert=on; }); if(fb) fb.inert=!on; }});
   box.usnGear=g; g.show(); if(w.ResizeObserver) new ResizeObserver(measure).observe(box); w.addEventListener('resize',measure);
   box.addEventListener('keydown',function(e){ if(e.key==='Escape'&&g.state()==='open'&&!d.querySelector(DRESS_POPS)){ e.stopPropagation(); g.fold(); } });
   if(o.aside) (function(){
@@ -257,7 +272,7 @@ w.USN_GEAR.dress=function(box,o){
   return g;
 };
 /* ═ 붙이는 곳 ═  홈 2×2 · 명작관과 스페셜 4×2 · 스페셜 목록 캡슐. 지도는 아래에서 ⚙ 와 패널을 새로 만든다. ⚙ 의 자동 숨김은 그 화면의 조작 막대(hud-config.json fadeOutMs)를 그대로 따르고, 명작관과 스페셜에서는 숨지 않고 옅어진다 */
-(function put(n){ var a=['#hdrCapsule','#uwb .uwb-box'].map(function(q){ return w.USN_GEAR.dress(d.querySelector(q),{aside:d.documentElement.classList.contains('uwb-4x2')}); }); if(!a[0]&&!a[1]&&n<20) setTimeout(put,150,n+1); })(d.querySelector('script[data-work],#hdrCapsule')?0:99);
+(function put(n){ var a=['#hdrCapsule','#uwb .uwb-box'].map(function(q){ return w.USN_GEAR.dress(d.querySelector(q),{x:q==='#hdrCapsule',aside:d.documentElement.classList.contains('uwb-4x2')}); }); if(!a[0]&&!a[1]&&n<20) setTimeout(put,150,n+1); })(d.querySelector('script[data-work],#hdrCapsule')?0:99);
 })(window,document);
 
 (function(w,d){
