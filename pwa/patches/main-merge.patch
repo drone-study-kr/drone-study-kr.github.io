@@ -1,10 +1,10 @@
 diff --git a/assets/shell/usn-shell.js b/assets/shell/usn-shell.js
-index f1b6168..277d3e5 100644
+index 60aa5712..3b8da720 100644
 --- a/assets/shell/usn-shell.js
 +++ b/assets/shell/usn-shell.js
 @@ -1,4 +1,4 @@
 -/* 우산노트 공용 셸 v4.7 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
-+/* 우산노트 공용 셸 v4.8 (2027-01-02) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
++/* 우산노트 공용 셸 v4.9 (2027-01-02) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
  
     영구 규칙 (새 편도 그대로 따른다)
     1. 서명(H04)은 화면 오른쪽 아래에 고정한다: position:fixed; right:max(12px,env(safe-area-inset-right)); bottom:max(10px,env(safe-area-inset-bottom))
@@ -18,7 +18,7 @@ index f1b6168..277d3e5 100644
  /* 지도: 저장해 둔 자동 카메라 OFF 되살리기 */
  function boot(){ veil(); sync(); fitCap(); place(); var n=0; (function wt(){ var ok=MAP?!!(glb()&&glb().v2&&(has('mv-ready')||has('mv-sc-ready')||n>60)):(d.body.classList.contains('ready')||has('ready')||n>60); if(!ok&&n++<100){ setTimeout(wt,150); return; }
 diff --git a/index.html b/index.html
-index 427a59d..7198422 100644
+index 5356acdb..08d56c28 100644
 --- a/index.html
 +++ b/index.html
 @@ -5433,7 +5433,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
@@ -33,7 +33,7 @@ index 427a59d..7198422 100644
 @@ -10933,5 +10933,6 @@ html body .card.acc.c34[hidden]{ display:none !important; }
  <script src="assets/ambient/mp4-save.js?v=1.0" defer></script>
  <script src="assets/ambient/ambient-studio.js?v=3.6.2" defer></script>
- <script src="assets/usannote-ask.js?v=1.0" defer></script>
+ <script src="assets/usannote-ask.js?v=1.0.1" defer></script>
 +<script src="pwa/usan-pwa.js?v=1.0" defer></script>
  </body>
  </html>

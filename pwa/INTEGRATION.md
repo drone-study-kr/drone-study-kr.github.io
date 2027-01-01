@@ -1,6 +1,6 @@
 # 우산노트 PWA 병합 안내
 
-브랜치 `feat/usannote-pwa`, 기준 커밋 `adeccf0`(2027-01-02). 이 브랜치는 `pwa/` 밖의 파일을 하나도 고치지 않았다.
+브랜치 `feat/usannote-pwa`, `main`의 `02fc5844`(2027-01-02)에 맞춰 패치를 만들었다. 이 브랜치는 `pwa/` 밖의 파일을 하나도 고치지 않았다.
 
 | 파일 | 하는 일 |
 |---|---|
@@ -25,7 +25,7 @@
 +<!-- 설치한 앱·노치 화면의 여백. 홈 화면에 추가는 ⚙ 설정과 푸터 위 설치 카드(pwa/usan-pwa.js, 닫으면 30일 숨김)에 있다 -->
 +<script src="pwa/usan-pwa.js?v=1.0" defer></script>
  assets/shell/usn-shell.js
-+/* 우산노트 공용 셸 v4.8 (2027-01-02) …
++/* 우산노트 공용 셸 v4.9 (2027-01-02) …
 +/* 서비스 워커 등록과 오프라인 저장. 화면에는 아무것도 그리지 않는다. 홈은 index.html 이 직접 부른다(pwa/INTEGRATION.md) */
 +if(!d.querySelector('script[src*="usan-pwa.js"]')){ var pw=el('script'); pw.src=new URL('../../pwa/usan-pwa.js?v=1.0',SRC).href; pw.async=true; d.head.appendChild(pw); }
 ```
@@ -36,17 +36,18 @@
 git fetch origin && git merge --no-ff --no-commit origin/feat/usannote-pwa
 git apply --3way pwa/patches/privacy.patch pwa/patches/main-merge.patch
 cp pwa/sw.js sw.js && cp pwa/manifest.webmanifest manifest.json
-git grep -lF 'usn-shell.js?v=4.7' -- '*.html' ':(exclude)_backup/*' | xargs sed -i 's/usn-shell\.js?v=4\.7/usn-shell.js?v=4.8/g'
+git grep -lE 'usn-shell\.js\?v=' -- '*.html' ':(exclude)_backup/*' | xargs sed -i -E 's/usn-shell\.js\?v=[0-9.]+/usn-shell.js?v=4.9/g'
 python3 pwa/test_pwa.py && python3 scripts/usan_qa.py --local --spec
 ```
 
 - 서비스 워커는 자기 폴더 아래만 맡을 수 있고 GitHub Pages는 그 범위를 넓히는 응답 머리글을 줄 수 없다. 그래서 `/sw.js`로 복사해야 한다.
+- `main`이 더 바뀌어 패치가 충돌하면 위 다섯 줄을 손으로 붙인다. 둘째 줄은 `</body>` 바로 앞, 넷째와 다섯째 줄은 `/* 지도: 저장해 둔 자동 카메라 OFF 되살리기 */` 바로 위다.
 - 매니페스트는 여러 쪽과 P01 검사가 `/manifest.json`을 보고 있으므로 이름을 유지한다. `id`가 그대로라 이미 설치한 앱이 이어진다.
-- 넷째 줄은 CLAUDE.md 5장의 `?v=` 규칙이다. 지금 34쪽이 바뀐다. 그사이 `main`의 값이 4.7이 아니면 숫자를 한 칸씩 올려 적는다. W03 해시는 `?v=`를 빼고 계산하므로 다시 잴 필요가 없다.
+- 넷째 줄은 CLAUDE.md 5장의 `?v=` 규칙이다. 지금 34쪽이 바뀐다(`main`에는 4.7이 20쪽, 4.8이 14쪽 섞여 있어 함께 맞춰진다). 그사이 누가 4.9를 먼저 썼으면 패치의 첫 줄과 이 줄을 다음 번호로 올린다. W03 해시는 `?v=`를 빼고 계산하므로 다시 잴 필요가 없다.
 - 푸시하기 전에 `STATUS.md` 맨 아래에 한 줄을 남긴다.
 
 ```text
-- [완료] YYYY-MM-DD · PWA v8 (sw.js v8.0 · manifest.json · pwa/ · usn-shell.js v4.8 · index.html): 정적 파일과 GeoJSON Cache-First, 자주 본 지도와 글 사전 저장, 새 버전 알림, 설치 카드(닫으면 30일 숨김). 실기기 확인 필요
+- [완료] YYYY-MM-DD · PWA v8 (sw.js v8.0 · manifest.json · pwa/ · usn-shell.js v4.9 · index.html): 정적 파일과 GeoJSON Cache-First, 자주 본 지도와 글 사전 저장, 새 버전 알림, 설치 카드(닫으면 30일 숨김). 실기기 확인 필요
 ```
 
 ## 3. 지금 것(v7.1)과 달라지는 점
@@ -129,7 +130,3 @@ python3 pwa/test_pwa.py && python3 scripts/usan_qa.py --local --spec
 - **실기기 확인 필요:** 안드로이드와 삼성 인터넷의 실제 설치 창, iPhone의 홈 화면 추가, 설치한 앱의 오프라인 동작. iPhone의 홈 화면 앱은 Safari와 저장 공간이 따로일 수 있으므로 즐겨찾기와 단어장이 보이는지도 본다.
 - 라이브 주소(`usannote.com`)는 작업 환경에서 열 수 없어 재지 못했다.
 - Lighthouse의 사람 확인 항목 3개.
-
-## 8. 작업 중 찾은 것 (고치지 않음)
-
-- `history-map.html`의 56행 preload는 `episode.json?v=99e4334e`, 59행 본문은 `?v=3ce26db5`로 값이 다르다. 한국사 지도를 처음 열 때 751KB(압축 전) 파일을 두 번 받는다. 56행을 `3ce26db5`로 맞추면 된다.
