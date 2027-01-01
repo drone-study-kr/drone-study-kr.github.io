@@ -1921,11 +1921,11 @@ BACK = {
              ('나만의 연표', ["() => UsanMyTimeline.open('all')"], 1, [('×', _c('#mtl [data-usn-close]')), ('Esc', 'esc')]),
              ('멍 때리기', [_c('#hdrAmb')], 1, [('×', _c('#ambientClose'))]),
              ('영화 예고편', ["() => { const a = document.querySelector('.c34-3d'); a.classList.remove('is-ytlock'); a.click(); }"], 1, [('×', _c('#vmCloseX'))])],
-    'map': [('⚙ 설정', [GEAR, "() => document.querySelector('.usn-cap').usnGear.settings()"], 1, [('바깥', 'out'), ('Esc', 'esc')]),
+    'map': [('⚙ 설정', [GEAR, "() => document.querySelector('.usn-cap').usnGear.settings()"], 1, [('바깥', 'out-top'), ('Esc', 'esc')]),
             ('언어', [GEAR, _c('.usn-cap [data-k=lang]')], 1, [('Esc', 'esc')]),
             ('단어집', [GEAR, _c('.usn-cap [data-k=voc]')], 1, [('단추', _c('.usn-cap [data-k=voc]'))]),
             ('단어장', ['() => USANNOTE_WORDBOOK.open()'], 1, [('×', _c('.uwb-dlg [data-usn-close]'))]),
-            ('전체화면 › 단어장(겹친 창)', [_c('.usn-quad button'), '() => USANNOTE_WORDBOOK.open()'], 2, []),
+            ('전체화면 › 단어장(겹친 창)', [GEAR, _c('.usn-cap [data-k=port]'), '() => USANNOTE_WORDBOOK.open()'], 2, []),
             ('추천 영화 › 예고편(겹친 창)', [_c('.usn-films-b'), "() => document.querySelector('#usnFilms').shadowRoot.querySelector('button[data-film]').click()"], 2, [])],
     'work': [('단어장', [GEAR, _c('#uwb [data-u=book]')], 1, [('×', _c('.uwb-dlg [data-usn-close]')), ('Esc', 'esc')]),
              ('⚙ 설정', [GEAR, _c('#uwb [data-u=set]')], 1, [('바깥', 'out'), ('Esc', 'esc')]),
@@ -1998,8 +1998,8 @@ async def back_spec(pw, args, R, base, pg):
                     await depth(n)
                     if q == 'esc':
                         await p.keyboard.press('Escape')
-                    elif q == 'out':
-                        await p.touchscreen.tap(24, 420)
+                    elif q in ('out', 'out-top'):                 # out-top: 지도의 설정 창은 화면 아래에서 올라와 (24, 420) 이 창 안이다. 창 위의 어두운 바탕을 누른다
+                        await p.touchscreen.tap(24, 420 if q == 'out' else 90)
                     else:
                         await p.evaluate(q)
                     if not await depth(0):
