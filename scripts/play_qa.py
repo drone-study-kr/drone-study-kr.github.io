@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""S30 재생 단추 검사. 지도 전편의 모든 장면에서 소리를 끈 채로, 켠 채로 ▶ 를 눌러 본다.
+"""S32 재생 단추 검사. 지도 전편의 모든 장면에서 소리를 끈 채로, 켠 채로 ▶ 를 눌러 본다.
 
     python3 scripts/play_qa.py --only alexander-map.html      한 편
     python3 scripts/play_qa.py                                지도 전편
@@ -182,7 +182,7 @@ def selftest():
     cases = [('정상', good, None), ('되감김', rew, '되감김'), ('자막 왕복', back, '지난 자막이 다시'), ('멈춘 동안 바뀜', drift, '멈춘 동안 자막이 바뀜'), ('아이콘', icon, '단추 아이콘'), ('건너뜀', [dict(x, at=100) if x['t'] >= 1840 else x for x in good], '건너뜀'),
              ('이름', [dict(x, l='재생') for x in good], '읽어 주는 이름')]
     fail = [n for n, L, w in cases if (bool(judge(L, taps)) if w is None else not any(w in x for x in judge(L, taps)))]
-    print('S30 자가 점검 %s' % ('실패: ' + ', '.join(fail) if fail else '통과 (%d종)' % len(cases)))
+    print('S32 자가 점검 %s' % ('실패: ' + ', '.join(fail) if fail else '통과 (%d종)' % len(cases)))
     return not fail
 
 

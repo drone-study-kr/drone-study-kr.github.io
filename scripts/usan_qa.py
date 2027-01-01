@@ -31,7 +31,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import play_qa as PLAY, route_qa as ROUTE                        # S30 재생 단추 · M05 길과 화살표
+import play_qa as PLAY, route_qa as ROUTE                        # S32 재생 단추 · M05 길과 화살표
 import anti_clay_qa as W03                                       # 탈점토·모자이크 게이트. 점토 계산은 그 파일에만 있다
 
 VERSION = '1.0'
@@ -115,7 +115,7 @@ SPEC = {
     'S27': ('추천 영화는 팝업에서 바로 재생되는 것만 싣는다: 영상 ID 와 채널 이름 없는 영화 0편, YouTube 검색 결과로 나가는 링크 0건(assets/films/usn-films.js)', r'^S27'),
     'S28': ('왼쪽 아래 구형 워터마크·옛 우산·글자 표시 0건: 전 쪽 × 세 화면, 퀴즈·단어장 출력물, PDF, 공유 그림. 서명은 오른쪽 아래 하나', r'^S28'),
     'S29': ('AI로 더 묻기: 공개한 모든 작품과 홈이 assets/usannote-ask.js 를 부르고 AI 4종 주소가 맞음(scripts/test_ask.js)', r'^S29'),
-    'S30': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S30'),
+    'S32': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S32'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1975,9 +1975,9 @@ def luma_judge(F):
 
 
 async def play_spec(pw, args, R, base, pg):
-    """S30. 모든 장면에서 소리를 끈 채로, 켠 채로 ▶ 를 눌러 본다. --spec 은 편마다 네 장면만"""
+    """S32. 모든 장면에서 소리를 끈 채로, 켠 채로 ▶ 를 눌러 본다. --spec 은 편마다 네 장면만"""
     bad, n = await PLAY.page_scan(pw, base, pg['path'], args.chrome, True, few=4 if args.spec else 0)
-    R.add('규격', RED if bad else GRN, '%s (%s)' % (pg['name'], pg['path']), 'S30 재생 단추 위반 %d건' % len(bad) if bad else 'S30 재생 단추: %d번 모두 되감김 0, 아이콘 일치, 자막 잘림 0' % n, '재생 → 1초 → 일시정지 → 재생을 두 번', bad)
+    R.add('규격', RED if bad else GRN, '%s (%s)' % (pg['name'], pg['path']), 'S32 재생 단추 위반 %d건' % len(bad) if bad else 'S32 재생 단추: %d번 모두 되감김 0, 아이콘 일치, 자막 잘림 0' % n, '재생 → 1초 → 일시정지 → 재생을 두 번', bad)
 
 
 async def route_spec(pw, args, R, base, pg):
@@ -2872,7 +2872,7 @@ async def run_browser(R, args, base, pages):
                     R.rows += T.rows; R.img.update(T.img)
                 except Exception as e:
                     R.add('규격', YEL, '메인 (index.html)', '홈 규격 H01~H07 · H09 를 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[twice(p, play_spec, 'S30', '재생 단추를', 1700) for p in pages if p['kind'] == 'map'], *[twice(p, route_spec, 'M05', '그린 길을', 900) for p in pages if p['kind'] == 'map'], *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[twice(p, play_spec, 'S32', '재생 단추를', 1700) for p in pages if p['kind'] == 'map'], *[twice(p, route_spec, 'M05', '그린 길을', 900) for p in pages if p['kind'] == 'map'], *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
         if args.spec:
             return {}
     for pg in pages:
@@ -4488,7 +4488,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'timeline': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
-    want = {'S30': r'규격\|red\|나쁜 지도.*\[S30\].*되감김 5\.0% → 0\.0%.*지난 자막이 다시.*아이콘이 실제와 다름', 'M05': r'규격\|red\|나쁜 지도.*\[M05\] 이어지는 길이 끊김 1곳.*길 1 → 2', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
+    want = {'S32': r'규격\|red\|나쁜 지도.*\[S32\].*되감김 5\.0% → 0\.0%.*지난 자막이 다시.*아이콘이 실제와 다름', 'M05': r'규격\|red\|나쁜 지도.*\[M05\] 이어지는 길이 끊김 1곳.*길 1 → 2', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
             '404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '홈 한 줄 없음': r'메인.*가로 한 줄 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S18 홈': r'메인.*\[S18\].*⚙ 가 없음', 'S12 셸': r'\[S12\].*usn-shell\.js: 서명', 'S18 작품': r'나쁜 스페셜.*\[S18\].*위 40 · 오른쪽 60', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 언어 칸에 ▾',
@@ -4536,7 +4536,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     g = lambda v: Image.new('RGB', (96, 192), (v,) * 3)
     if analyse_frames([g(150), g(150), g(40), g(40), g(40)], [0, .1, .2, .3, .4]):
         miss.append('장면 전환 오탐')
-    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S30 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest())) if not ok]
+    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S32 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest())) if not ok]
     if clean:
         miss.append('정상 페이지 오탐 %d' % len(clean))
     shutil.rmtree(d, ignore_errors=True)

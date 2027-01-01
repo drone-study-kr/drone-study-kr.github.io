@@ -613,7 +613,7 @@
       for (var i = 0; i < l.length; i++) { try { if (l[i].on()) return l[i]; } catch (e) {} }
       return null;
     }
-    /* 이 장면에 녹음이 실제로 있을 때만 해설로 들어간다. 없는 편에서 들어가면 장면이 끝(100%)으로 튀었다가 되돌아온다(규격 S30) */
+    /* 이 장면에 녹음이 실제로 있을 때만 해설로 들어간다. 없는 편에서 들어가면 장면이 끝(100%)으로 튀었다가 되돌아온다(규격 S32) */
     var dead = {};
     function src() { try { var i = ROME.cur(), u = USN.slot(i, 'ko'); return window.USAN_LANG_AUDIO && u ? USAN_LANG_AUDIO.url(i, u) : u; } catch (e) { return null; } }
     function voiced() { var u = src(); return u === null || (!!u && !dead[u]); }
