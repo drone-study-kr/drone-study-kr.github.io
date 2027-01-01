@@ -133,7 +133,7 @@
 | C | 작품 색과 인트로·아웃트로 색 | 01 | `python3 scripts/usan_qa.py --local --spec` |
 | M | 지도 위의 배, 병사, 유적 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>` |
 | S | 화면 조작과 배치 | 01~21 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09·S10·S15~S19과 대표 작품의 S11·S16·S18·S19, 대항해시대 3D의 S12·S13은 `--spec`에도 들어 있다 |
-| T | 숫자 표기와 5개국어 | 01~02 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict` |
+| T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~07 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T07은 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
 | A | 해설, 낭독, 자막 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
 | W | 탈점토 화질 | 03 | `python3 scripts/anti_clay_qa.py --only <파일 이름>` |
 | P | 설치, 사이트맵, 링크 | 01~03 | `--spec`에 포함. 따로는 `python3 scripts/build_sitemap.py --check`, `python3 scripts/check_assets.py --strict` |
@@ -174,6 +174,11 @@
 | S19 | 🔴 `usannote.com` 서명: `position: fixed`, 테두리·바탕 없음, 안쪽이 작품 색 60%이고 한 번 펴지는 우산과 0·1 비, 경계 자료 출처와 겹침 0 |
 | T01 | 우주·천문·지질 규모는 5개국어 모두 풀 숫자. 그 밖은 자연스러운 표기, 영문 축약(`K`·`M`·`B`·`Gyr`) 0건 |
 | T02 | 5개국어 빈칸 0, 번체와 간체를 포함한 언어 섞임 0 |
+| T03 | 연표 스포 방지: 장면·핀·재생 글·영상 카드에 그 카드가 가리키는 때보다 뒤의 연도, 결과를 미리 알리는 말, 아직 없던 이름을 쓰지 않는다. 다음 장면을 알리는 `link`는 예외 |
+| T04 | 지도와 영상의 원본 자료: 5개국어 빈칸, 번체·간체 섞임, `K`·`M` 축약, 확정된 금지어 0건(기준은 T01·T02와 같다) |
+| T05 | 받아쓰기가 있는 편: 자막과 녹음의 길이(어긋남 0.5초부터 🟡, 1초부터 🔴)·문장 수·날짜와 인원이 같다. 받아쓰기는 `scripts/qa_rules/transcripts/<편>.json`에 둔다 |
+| T06 | 연도: 기원전·서기 표기가 빠지거나 뒤바뀌지 않고, 시작이 종료보다 늦지 않으며, 같은 사건은 모든 편에서 같은 해다 |
+| T07 | 좌표: `[경도, 위도]` 차례, 경도 ±180(날짜변경선을 넘겨 이어 그릴 때만 ±270), 위도 ±90. 바다 사건이 아닌 핀이 해안에서 25km 넘게 바다로 나가면 확인한다 |
 | A01 | 해설 MP3 -14 LUFS ±1, 최대 피크 -1.5 dBTP 이하, 무음과 0바이트 없음 |
 | A02 | 낭독 `specials/<작품>/audio/<언어>/narration.mp3`는 `scripts/build_narration.py`로 만든다. 48 kHz 모노 128 kbps, -14 LUFS ±0.5, 자막과 오차 0.1초 이내, 0~3초 훅과 엔딩 잘림 0, `media.json`의 `audioOffset` 일치 |
 | A03 | 지도 해설 자막은 녹음이 실제로 말한 문장을 말하는 시각에 띄운다. 어긋남 0.5초 미만(0.5초부터 🟡, 1초부터 🔴). 시각표는 `episodes/<편>/episode.json`의 `audio.cues`에 5개국어로 두고, 녹음을 바꾸면 시각표와 `md5`를 함께 고친다 |
@@ -184,6 +189,8 @@
 | P01 | 설치와 오프라인: `manifest.json`의 필수 값과 192·512·maskable 아이콘이 실제 크기와 같고, `sw.js`는 문법 오류가 없으며 옛 저장소를 지우고, 소리와 영상을 저장하지 않고, 끊겼을 때 `offline.html`을 보여 준다. 저장 방식을 바꾸면 `sw.js`의 `VERSION`을 올린다 |
 | P02 | 사이트맵의 주소 = canonical이 있는 공개 페이지. 페이지를 더하거나 지우면 `python3 scripts/build_sitemap.py`를 한 번 돌리고 함께 커밋한다 |
 | P03 | 깨진 내부 링크, 없는 그림·JSON·SRT·MP3 참조, JSON 문법 오류 0건(`scripts/check_assets.py`) |
+
+교차검증에서 연표·지명·자막 오류가 새로 확정되면 `scripts/qa_rules/timeline_checks.json`의 `checks`에 한 줄만 더한다. 코드는 고치지 않는다. 사실을 적는 줄은 사람이 확인한 값만 넣고, `bad`(걸려야 하는 예)와 `ok`(걸리면 안 되는 예)를 함께 적는다. 형식이 틀리거나 예가 맞지 않으면 검사가 🔴로 알린다. 연표, 지도, 영상 자료를 고치거나 새로 내기 전에는 `--timeline`을 돌린다.
 
 사람이 승인한 검사 예외. 검사기의 `EXEMPT`와 함께 고친다.
 
