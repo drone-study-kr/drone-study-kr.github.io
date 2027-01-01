@@ -23,7 +23,7 @@ var css=d.createElement('style'); css.id='usn-note-css'; css.textContent=
 'html.usn-map body :is(#stagePick,#legend){transition:margin-top .25s ease}html.usn-noted body #stagePick#stagePick,html.usn-noted:not(.mv-sc) body #legend#legend{margin-top:var(--sn-push,0px) !important}'+
 '@media (prefers-reduced-motion:reduce){.usn-scene-note,html.usn-map body :is(#stagePick,#legend){transition:none}}';
 d.head.appendChild(css);
-function text(k){ return TEXT[k][root.getAttribute('lang')]||TEXT[k].ko; }
+function text(k){ var l=root.getAttribute('lang'); l={'zh-Hant':'zh-TW','zh-Hans':'zh-CN'}[l]||l; return TEXT[k][l]||TEXT[k].ko; }   /* 3D 영상 쪽은 번체·간체를 zh-Hant · zh-Hans 로 적는다 */
 function push(px){ var on=px>0; if(on) root.style.setProperty('--sn-push',px+'px'); if(root.classList.contains('usn-noted')!==on) root.classList.toggle('usn-noted',on); }
 function shown(e){ if(!e||!e.getClientRects().length) return false; for(var n=e;n&&n!==d.body;n=n.parentElement){ var c=getComputedStyle(n); if(c.visibility==='hidden'||+c.opacity<.06) return false; } return true; }
 /* 화면을 눕혀 그린 전체화면(ux-land)에서도 사람이 보는 방향의 좌표로 잰다. usn-shell.js 의 box() 와 같다 */
