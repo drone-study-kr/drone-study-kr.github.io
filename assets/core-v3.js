@@ -210,7 +210,7 @@ var USN=window.USN={ version:VERSION, clean:CLEAN, rs:'loading', errors:[], numb
   yearText:function(y){ return y<0?'BC '+(-y):String(y); },
   url:function(p){ return /^(?:[a-z]+:|\/)/i.test(p)?p:new URL(p,EPURL).href; },
   /* 낭독 MP3 슬롯. {nn}=두 자리 장면 번호, {n}=번호, {lang}=언어. 언어 칸이 없으면 "*" 칸을 쓴다 */
-  /* 녹음이 실제로 말한 문장과 그 시각(EP.audio.cues.ko[장면] = [[시작,끝,한,영,일,번,간], …]). 자막과 지점 넘김이 이 표를 따른다. 표가 없는 편은 문장 수로 고르게 나눈다(규격 A03) */
+  /* 녹음이 실제로 말한 문장과 그 시각(EP.audio.cues.ko[장면] = [[시작,끝,한,영,일,번,간,(핀 번호)], …]). 자막과 지점 넘김이 이 표를 따른다. 표가 없는 편은 문장 수로 고르게 나눈다(규격 A03) */
   cues:function(i){ var c=EP.audio&&EP.audio.cues&&EP.audio.cues.ko, a=document.getElementById('docentAudio'); c=c&&c[i]; return c&&c.length&&a&&a.getAttribute('src')===USN.slot(i,'ko')?c:null; },
   cueAt:function(c,t){ var k=0; while(k+1<c.length&&c[k+1][0]<=t+.06) k++; return k; },
   cueText:function(c,k,l){ return c[k][2+Math.max(0,['ko','en','ja','zh-TW','zh-CN'].indexOf(l))]||c[k][2]; },
@@ -218,6 +218,29 @@ var USN=window.USN={ version:VERSION, clean:CLEAN, rs:'loading', errors:[], numb
   /* 언어 읽기·쓰기. 촬영 화면과 ?lang= 은 저장하지 않는다 */
   lang:function(v){ if(v===undefined){ if(cleanLang&&LANGS.indexOf(cleanLang)>=0) return cleanLang; try{ return localStorage.getItem('usan_lang'); }catch(e){ return null; } } if(CLEAN) return v; cleanLang=null; try{ localStorage.setItem('usan_lang',v); }catch(e){} return v; },
   ready:function(f){ if(USN.rs==='loading') dclQ.push(f); else f(); }, dcl:function(f){ if(USN.rs!=='complete') dclQ.push(f); else f(); }, onload:function(f){ if(!USN.loaded) loadQ.push(f); else f(); },
+  /* 재생 시계: 자막·명언·단계가 모두 이 하나를 듣는다. 소리가 나는 동안 화면을 그릴 때마다 audio.currentTime 을 그대로 넘기므로 배속·탐색·버퍼링에도 어긋나지 않는다.
+     화면이 가려져 그리기가 멈추면 timeupdate 가 잇는다. 해설에 맞춘 것을 setTimeout 으로 예약하지 않는다(규격 A04) */
+  clock:(function(){ var L=[], raf=0, A=null; function fire(){ for(var k=0;k<L.length;k++) try{ L[k](A.currentTime,A); }catch(e){ if(window.console) console.warn('[clock]',e); } }
+    function loop(){ raf=0; fire(); if(!A.paused&&!A.ended) raf=requestAnimationFrame(loop); }
+    return { on:function(f){ L.push(f); }, bind:function(a){ if(!a||A) return; A=a; ['play','playing','seeking','seeked','ratechange','timeupdate','pause','ended'].forEach(function(t){ a.addEventListener(t,function(){ if(raf){ cancelAnimationFrame(raf); raf=0; } loop(); }); }); } }; })(),
+  /* 범례는 지우고 다시 만들지 않는다. 달라진 칸만 그 자리에서 고친다 */
+  legend:function(list){ var lg=doc.getElementById('legend'); if(!lg) return; var old=[].slice.call(lg.querySelectorAll('.li'));
+    list.forEach(function(l,k){ var e=old[k], c='li '+l[0]+(l[2]?' off':''), v='var(--'+l[0]+')'; if(!e){ e=doc.createElement('span'); e.innerHTML='<i class="sw"></i>'; e.appendChild(doc.createTextNode('')); lg.insertBefore(e,lg.querySelector('.lg-x')); }
+      if(e.className!==c) e.className=c; if(e.style.getPropertyValue('--fc')!==v) e.style.setProperty('--fc',v); if(e.lastChild.nodeValue!==l[1]) e.lastChild.nodeValue=l[1]; });
+    old.slice(list.length).forEach(function(e){ e.remove(); }); },
+  /* 장면 전환(규격 S21): 지금 보이는 지도 그림을 그대로 떠서 새 장면 위에 얹고 0.42초 동안 걷어 낸다. 지도 캔버스와 머리글·범례·자막은 다시 만들지 않고, 카메라는 그 밑에서 새 구도에 먼저 가 있다.
+     동작 줄이기에서는 쓰지 않는다 */
+  fade:(function(){ var MS=420, g=null, T=0;
+    function drop(){ clearTimeout(T); if(g){ g.remove(); g=null; } }
+    function grab(){ var G=window.EXPLORATION_GLOBE, L=doc.getElementById('globeLayer'); drop();
+      try{ if(matchMedia('(prefers-reduced-motion: reduce)').matches) return false; }catch(e){}
+      if(doc.hidden||!L||!G||!G.mode||G.mode()!=='3d'||L.clientWidth<8||root.classList.contains('us-boot')) return false;
+      try{ var c=L.cloneNode(true), a=L.querySelectorAll('canvas'), b=c.querySelectorAll('canvas'); g=doc.createElement('div'); g.className='usn-xf'; g.setAttribute('aria-hidden','true'); g.inert=true;
+        [].forEach.call(a,function(v,k){ var w=b[k]; if(!v.width||!v.height||!v.getClientRects().length) return; w.width=v.width; w.height=v.height; w.getContext('2d').drawImage(v,0,0); });
+        [].forEach.call(c.querySelectorAll('[id]'),function(e){ e.classList.add('xf-'+e.id); e.removeAttribute('id'); });
+        while(c.firstChild) g.appendChild(c.firstChild); L.appendChild(g); return true; }catch(e){ drop(); return false; } }
+    function go(){ if(!g) return; var q=g; q.getBoundingClientRect(); requestAnimationFrame(function(){ requestAnimationFrame(function(){ q.classList.add('out'); }); }); T=setTimeout(function(){ if(g===q) drop(); },MS+400); q.addEventListener('transitionend',function(e){ if(e.target===q&&g===q) drop(); }); }
+    return { ms:MS, grab:grab, go:go, drop:drop, on:function(){ return !!g; } }; })(),
   /* 화면에 보이는 글과 원고를 함께 훑는다 */
   lint:function(){ var ep=USN.source?lintEpisode(USN.source):[], dom=[], w=doc.createTreeWalker(doc.body,NodeFilter.SHOW_TEXT), n; while((n=w.nextNode())){ if(n.parentElement.closest('script,style,#usnLint')) continue; abbr(n.data,EP.numbersAllow).forEach(function(x){ dom.push({raw:x.raw,full:x.full,text:n.data.trim().slice(0,80)}); }); } return {episode:ep,screen:dom}; }
 };
@@ -946,8 +969,7 @@ html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #gvFooter
 html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #dock *,
 html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #zoomGauge *{ pointer-events: none !important; }
 /* 자막 바(#gvCap)는 자막 ON 이면 유지 / 위인 인용 자막(#speechBar)은 자동으로 사라질 때까지 유지 */
-html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.on,
-html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.ux-quote-hold{ opacity: 1 !important; pointer-events: auto !important; }
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.on{ opacity: 1 !important; pointer-events: auto !important; }
 /* 인라인 ux-idle 규칙(범례 유지 등)보다 우선해 완전 숨김 유지 */
 html.ux-fs.gv2.ux-idle:not(.ux-keep) body #legend,
 html.ux-fs.gv2.ux-idle:not(.ux-keep) body #dock{ opacity: 0 !important; pointer-events: none !important; }
@@ -1023,16 +1045,17 @@ html.ux-fold-2 .ux-pg.dragging .ux-pg-knob{ transform:translateY(-50%) scale(1.4
 /* ── ④ 드래그 중 텍스트 선택 차단 ── */
 html.ux-dragmove, html.ux-dragmove *{ -webkit-user-select:none !important; user-select:none !important; }
 
-/* ── ⑤ 위인 인용 자막 고정 · ✓ 읽음 닫기 ── */
+/* ── ⑤ 명언 배너의 별표 ── */
 #speechBar{ touch-action:manipulation; }
-.ux-q-ctl{ flex:0 0 auto; display:flex; flex-direction:column; gap:4px; align-items:stretch; margin-left:2px; }
-.ux-q-ctl button{ display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:30px; padding:0 8px; border-radius:9px; border:1px solid rgba(148,188,228,.4); background:rgba(255,255,255,.07); color:#e9f2fc; font:inherit; font-size:11px; font-weight:900; line-height:1; cursor:pointer; white-space:nowrap; }
-.ux-q-ctl button:hover,.ux-q-ctl button:focus-visible{ border-color:#fde047; color:#fde047; outline:none; }
-.ux-q-ctl #uxQuotePin[aria-pressed="true"]{ background:#f2c94c; border-color:#f2c94c; color:#231700; }
-.ux-q-ctl #uxQuoteOk{ border-color:rgba(91,174,127,.75); color:#a9e6c9; }
-#speechBar.ux-quote-pinned{ border-color:#fde047 !important; box-shadow:0 0 0 2px rgba(253,224,71,.55), 0 12px 34px rgba(0,0,0,.5) !important; }
-#speechBar.ux-quote-hold{ transform:translateX(-50%) translateY(0) !important; opacity:1 !important; pointer-events:auto !important; }
-#speechBar.ux-quote-dismissed{ opacity:0 !important; pointer-events:none !important; transform:translateX(-50%) translateY(18px) !important; }
+.ux-q-star{ position:relative; flex:0 0 36px; display:grid; place-items:center; width:36px; height:36px; margin:0; padding:0; border:0; background:none; color:#E6CC92; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ux-q-star::before{ content:""; position:absolute; inset:-4px; }
+.ux-q-star svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; transition:fill .15s ease; }
+.ux-q-star[aria-pressed="true"] svg{ fill:currentColor; }
+.ux-q-off{ position:relative; flex:0 0 40px; display:grid; place-items:center; width:40px; height:36px; margin:0 0 0 -4px; padding:0; border:0; background:none; color:#A6ADB9; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ux-q-off::before{ content:""; position:absolute; inset:-4px -2px; }
+.ux-q-off span{ padding:4px 5px; border:1px solid rgba(166,173,185,.45); border-radius:7px; font:700 10px/1 var(--sans,system-ui,sans-serif); letter-spacing:.02em; }
+.ux-q-star:focus-visible,.ux-q-off:focus-visible{ outline:2px solid #E6CC92; outline-offset:-2px; border-radius:10px; }
+html.usn-noquote #quoteBtn{ display:none !important; }
 
 /* ── ⑥ 3D 전환 스위치 → 비활성 모드 버튼 1개만 (단일 컴팩트) + 전체화면 좌상단(엣지 탭·단어집과 겹침 0) ── */
 html.gv2 #viewSwitch{ padding:2px; }
@@ -3211,6 +3234,17 @@ html.ux-idle #mapFsBtn, html.ux-idle3 #mapFsBtn, html.ux-idle-hold #mapFsBtn{ op
 .desc-head .lbl{ flex:0 0 auto !important; min-width:0 !important; }
 .desc-head .sp{ flex:1 1 0 !important; min-width:0 !important; }
 
+/* 장면 설명의 크기 조절 [ − | ↺ | + ] 는 머리줄 맨 왼쪽, 수납·접기 [ ‹ | ▴ ] 는 오른쪽 끝(규격 S17). 보이는 칸 36×34px, 누르는 자리 36×44px */
+.desc-head .hseg.desc-size{ flex:0 0 110px; width:110px; min-width:110px; height:34px; overflow:visible; order:0; }
+.desc-head .hseg.desc-win{ flex:0 0 74px; width:74px; min-width:74px; height:34px; overflow:visible; }
+.desc-head .hseg > .hseg-b{ position:relative; font-size:17px; }
+.desc-head .hseg > .hseg-b::before{ content:""; position:absolute; inset:-7px 0; }
+.side > #descHead.desc-head{ min-height:47px !important; box-sizing:border-box; }
+.desc-head .hseg > .hseg-b:disabled{ opacity:.36; cursor:default; }
+.desc-head .lbl{ margin-left:5px; }
+.desc-head{ container:usn-dh / inline-size; }
+@container usn-dh (max-width:290px){ .desc-head .lbl{ display:none; } }
+
 /* ⑤ 설명 접기 · 투명도 */
 html:not(.desc-op-off) .side > #card{ opacity:var(--desc-op, 1) !important; }
 html.desc-fold .side > #card, html.desc-fold .side > .hyb-mv-card{ display:none !important; }
@@ -3277,7 +3311,7 @@ html:not(.ux-fs):not(.legend-off) .stage-col > .legend{
   pointer-events:auto; touch-action:auto; cursor:default; z-index:3; }
 html:not(.ux-fs):not(.legend-off) .stage-col > .legend .li{ font-size:10.5px; line-height:1.3; }
 html:not(.ux-fs):not(.legend-off) .stage-col > .legend .lg-x{ position:absolute; right:7px; top:50%; transform:translateY(-50%); margin:0; width:24px; height:24px; }
-html:not(.ux-fs):not(.legend-off) .stage-col > .mapbox{ border-bottom-left-radius:0 !important; border-bottom-right-radius:0 !important; }
+/* 지도의 아래 모서리도 위와 같은 라운드다. 범례 띠는 지도에 붙지 않고 6px 아래에 따로 선다(규격 S15·S16, assets/shell/usn-shell.css '학습 화면 틀') */
 .legend .lg-reset{ display:none !important; }
 html.ux-fs .legend{ padding-right:36px; }
 html.ux-fs .legend .lg-x{ position:absolute; right:6px; top:50%; transform:translateY(-50%); margin:0; }
@@ -3366,9 +3400,10 @@ html.desc-fold .side{ border-radius:14px !important; }
 .speechbar .pt{ width:60px; min-width:60px; height:60px; flex:0 0 60px; border-radius:50%; overflow:hidden; border:0; background:#0b1626; box-shadow:0 4px 12px rgba(0,0,0,.45); }
 .speechbar .pt:empty{ display:none; }   /* 초상이 없는 명언은 글만 보인다 */
 .speechbar .pt img{ display:block; width:100%; height:100%; object-fit:cover; transform:scale(1.03); }
-/* 카드 높이와 비켜 가기는 공용 셸(assets/shell/usn-shell.js 의 --usn-sb)이 맡는다. 여기서는 넓은 화면에서 지도 칸 가운데에 맞추기만 한다 */
-html.usn-map:not(.ux-land) body .speechbar{ left:var(--sb-x,50%); }
-html.usn-map body .speechbar .sbname{ flex-wrap:wrap; white-space:normal; } html.usn-map body .speechbar .sbname :is(b,span){ white-space:normal; min-width:0; overflow:visible; }   /* 긴 직함은 자르지 않고 다음 줄로 */
+/* 지도에서는 머리글 바로 아래의 얇은 배너다. 자리와 모양은 공용 셸(assets/shell/usn-shell.js 의 seatQuote, usn-shell.css 의 '명언 배너') 한 곳에 있다 */
+/* 장면 크로스페이드: 떠 둔 앞 장면 그림 */
+.usn-xf{ position:absolute; inset:0; z-index:30; overflow:hidden; pointer-events:none; opacity:1; transition:opacity .42s cubic-bezier(.4,0,.3,1); } .usn-xf.out{ opacity:0; } .usn-xf *{ pointer-events:none !important; transition:none !important; animation:none !important; }
+.usn-xf > canvas:is(.xf-globeCanvas,.xf-globeShips){ position:absolute; inset:0; width:100%; height:100%; display:block; }
 
 /* ═══ [2026-12-29 #59507·#59518] 지도 좌하단 한 덩어리 캡슐 [세로폰 | 가로폰 | ▲] — 슬레이트 글래스 · 12px 라운드 · 1px 세로 헤어라인 ═══ */
 #mapCtrl{
@@ -3469,9 +3504,9 @@ html.globe-on #globeLayer, html.globe-on #globeCanvas, html.globe-on #globeShips
   html:not(.ux-fs) .stage-col{ grid-column:1; grid-row:2; min-height:0; height:100%; justify-content:center; }
   html:not(.ux-fs) .side, html.gv2:not(.ux-fs) .side{ grid-column:2; grid-row:1 / span 2; min-height:0; height:100%; max-height:none; overflow-y:auto !important; overflow-x:hidden; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--line2) transparent; padding-right:2px; }
   html:not(.ux-fs) .side > #card{ padding:8px 10px !important; border-radius:13px; gap:6px; }
-  html:not(.ux-fs) .side .ctitle{ font-size:15px !important; line-height:1.25 !important; }
-  html:not(.ux-fs) .side .lede{ font-size:11.5px !important; line-height:1.45 !important; }
-  html:not(.ux-fs) .side .kicker{ font-size:10.5px !important; }
+  html:not(.ux-fs) .side .ctitle{ font-size:calc(15px * var(--text-scale)) !important; line-height:1.25 !important; }
+  html:not(.ux-fs) .side .lede{ font-size:calc(11.5px * var(--text-scale)) !important; line-height:1.45 !important; }
+  html:not(.ux-fs) .side .kicker{ font-size:calc(10.5px * var(--text-scale)) !important; }
   html:not(.ux-fs) .stage-col > #legend.legend{ position:absolute !important; left:50% !important; right:auto !important; top:4px !important; bottom:auto !important; transform:translateX(-50%) !important; margin:0 !important; z-index:6; display:flex !important; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; align-items:center; justify-content:center; gap:2px 9px; width:auto !important; max-width:calc(100% - 8px) !important; padding:3px 8px !important; border-radius:9px !important; background:rgba(8,17,29,.72) !important; border:1px solid var(--line) !important; box-shadow:none !important; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); pointer-events:auto; }
   html:not(.ux-fs) .stage-col > #legend.legend::-webkit-scrollbar{ display:none; height:0; }
   html:not(.ux-fs) .stage-col > #legend.legend .li{ flex:0 0 auto; }
@@ -3796,7 +3831,7 @@ html:not(.globe-on) #globeLayer{ contain:none; }
 /* 일본어·중국어 자막은 띄어쓰기가 없으므로 글자 단위로 줄을 바꾼다(구두점 금칙은 지킨다) */
 html #gvCap:is([lang^="ja"],[lang^="zh"]) .gv-cap-line{ word-break:normal !important; line-break:strict; overflow-wrap:anywhere; }
 /* ⑤ 밝은 바다 위에서도 읽히는 이름표와 자막 */
-html.mv2 #globeOverlay .gpin-lbl{ text-shadow:-1px -1px 0 #071423,1px -1px 0 #071423,-1px 1px 0 #071423,1px 1px 0 #071423,0 0 6px rgba(7,20,35,.95),0 0 12px rgba(7,20,35,.7); }
+html.mv2 :is(#globeOverlay,.xf-globeOverlay) .gpin-lbl{ text-shadow:-1px -1px 0 #071423,1px -1px 0 #071423,-1px 1px 0 #071423,1px 1px 0 #071423,0 0 6px rgba(7,20,35,.95),0 0 12px rgba(7,20,35,.7); }
 .gsealab{ color:rgba(214,240,246,.72); text-shadow:0 0 5px rgba(6,24,44,.75); }
 /* 낮은 가로 화면에서는 핀 이름과 같은 말을 되풀이하는 지도 위 단계 배지를 뺀다 */
 html.mv2.mv-land:not(.ux-fs) #sgStage.on-map{ display:none !important; }
@@ -4278,6 +4313,8 @@ function buildParts(i){
     var best=cur; keys.forEach(function(w,k){ if(k>cur && w.length && t.indexOf(w[0])>=0 && (first.indexOf(first[k])===k || (tail[k]&&t.indexOf(tail[k])>=0))) best=Math.max(best,k); });
     if(n===P.length-1) best=keys.length-1; return (cur=best);
   });
+  /* 시각표 8번째 칸(핀 번호)이 있는 장면은 어림하지 않고 그대로 따른다. 비어 있는 문장은 앞 문장의 핀을 잇는다 */
+  if(C&&C.some(function(c){ return c[7]; })){ var pk=0; partStage=C.map(function(c){ return (pk=c[7]?c[7]-1:pk); }); }
   partScene=i; partCue=C;
 }
 function audio(){ return $('#docentAudio'); }
@@ -4298,8 +4335,9 @@ function tour(){
   (function next(){ tT=setTimeout(function(){ if(doc.hidden){ next(); return; } if(speaking()) return; var k=g.stage()+1; if(k<g.count()){ setStage(k); next(); } },STEP); })();
 }
 function audioStage(){
-  var a=audio(), g=G(); if(!g||views[mode]==='all'||!speaking()||!a.duration||!isFinite(a.duration)) return;
+  var a=audio(), g=G(); if(!g||views[mode]==='all'||!speaking()) return;
   clearTimeout(tT); if(partScene!==ROME.cur()) buildParts(ROME.cur());
+  if(!partCue&&(!a.duration||!isFinite(a.duration))) return;   /* 시각표가 있으면 길이를 기다리지 않는다 */
   var f=Math.min(.9999,a.currentTime/a.duration), k=partStage[partCue?USN.cueAt(partCue,a.currentTime):Math.min(partStage.length-1,Math.floor(f*partStage.length))];
   if(k!==undefined&&k!==g.stage()) setStage(k);
 }
@@ -4349,6 +4387,8 @@ function pads(){
   var bots=mode==='study'?['#mapCtrl']:['#mapCtrl','#gvCap','#mvAuto']; if(isFs()) bots=mode==='study'?[]:['#gvCap'];   /* 전체화면: 자막만 아래에 고정되고 조작 막대는 잠깐 떴다 사라지므로 구도에 넣지 않는다 */
   if(isFs()) t=0;
   bots.forEach(function(s){ var r=rc(s); if(r&&r.t>m.height*.45&&r.t<m.height) b=Math.max(b,m.height-r.t); });
+  /* 명언이 있는 장면은 배너가 앉을 줄을 미리 비워, 카메라가 지점을 그 밑에 두지 않게 한다 */
+  var sc=window.ROME&&ROME.SCENES[ROME.cur()], qb=sc&&sc.quote&&!(window.USAN_QUOTES&&USAN_QUOTES.off())&&mode==='watch'&&window.USHELL&&USHELL.quoteBottom?USHELL.quoteBottom()-m.top:0; if(qb>0&&qb<m.height*.3) t=Math.max(t,qb);
   g.pad({t:Math.round(Math.max(0,t)),r:0,b:Math.round(b),l:0}); g.relayout();
 }
 
@@ -4396,8 +4436,10 @@ whenReady(function(){
   /* [2026-12-30] 탐험 모드로 열면 자동 카메라·자동 줌 없이 사용자 시점 그대로 시작 */
   if(mode==='explore'){ try{ if(G()&&!G().free()) G().stop(); }catch(e){} }
   doc.addEventListener('exp:scene',function(){ applyOrder(); info(); syncAuto(); partScene=-1; setTimeout(tour,30); });
+  /* 크로스페이드가 새 구도를 잡기 전에 여백을 맞추고, 이어 듣기라면 첫 문장이 가리키는 지점부터 연다(1단계로 열렸다가 곧바로 다시 날아가지 않게) */
+  USN.prep=function(voice){ pads(); var g=G(); if(!voice||!g||mode!=='watch'||views[mode]==='all') return; buildParts(ROME.cur()); if(partStage[0]!==undefined&&partStage[0]!==g.stage()) g.stage(partStage[0]); };
   doc.addEventListener('mv2:user',syncAuto); doc.addEventListener('mv2:cam',syncAuto);
-  var a=audio(); if(a){ a.addEventListener('timeupdate',audioStage); a.addEventListener('play',function(){ clearTimeout(tT); setTimeout(capReset,60); root.classList.add('mv-playing'); setTimeout(layout,50); }); ['pause','ended'].forEach(function(t){ a.addEventListener(t,function(){ root.classList.remove('mv-playing'); setTimeout(layout,50); }); }); a.addEventListener('ended',function(){ if(G()&&views[mode]!=='all') setStage(G().count()-1); }); }
+  var a=audio(); if(a){ USN.clock.on(audioStage); a.addEventListener('play',function(){ clearTimeout(tT); setTimeout(capReset,60); root.classList.add('mv-playing'); setTimeout(layout,50); }); ['pause','ended'].forEach(function(t){ a.addEventListener(t,function(){ root.classList.remove('mv-playing'); setTimeout(layout,50); }); }); a.addEventListener('ended',function(){ if(a.ended&&G()&&views[mode]!=='all') setStage(G().count()-1); }); }   /* a.ended: 이어 듣기에서는 여기 오기 전에 다음 장면이 시작됐다. 그때 새 장면을 마지막 단계로 보내면 카메라가 끝 지점으로 튀었다가 돌아온다 */
   new MutationObserver(function(){ info(); }).observe($('#card'),{childList:true});
   ['#tgCap','#tgVoc'].forEach(function(s){ var t=$(s); if(t) new MutationObserver(function(){ syncTg(); later(); }).observe(t,{attributes:true,attributeFilter:['aria-checked']}); });
   new MutationObserver(function(){ texts(); setTimeout(texts,400); }).observe(root,{attributes:true,attributeFilter:['lang']});
@@ -4895,6 +4937,9 @@ function applyCam(p){ if(!S.cam||!W) return; var c=camAt(p); c[2]+=c[4]*.26*(1-s
 /* ═ 표준 그림 ═ */
 var C={ott:'#ff6f61',ottD:'#c23a2e',byz:'#b98cff',gold:'#f0c667',ink:'#f3ecdd',nav:'rgba(8,14,26,.86)',sea:'#0b2136'};
 function font(px,w){ cx.font=(w||700)+' '+px+'px "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",system-ui,sans-serif'; }
+/* 지명이 오른쪽 아래 서명(usannote.com)과 경계 자료 출처에 닿으면 그 위로 비켜 앉는다 */
+var SG={t:0,b:null}; function offSign(x,y,hw,px){ var n=performance.now(); if(n-SG.t>250){ SG.t=n; SG.b=null; if(!doc.documentElement.classList.contains('ux-land')&&cx.canvas.getClientRects().length){ var o=cx.canvas.getBoundingClientRect(), l=1e9, r=0, t=1e9, b=0; doc.querySelectorAll('#usnRoot .usn-wm,#usnRoot .usn-src').forEach(function(e){ var q=e.getBoundingClientRect(); if(q.width<2) return; l=Math.min(l,q.left-o.left); r=Math.max(r,q.right-o.left); t=Math.min(t,q.top-o.top); b=Math.max(b,q.bottom-o.top); }); if(b) SG.b=[l,t,r,b]; } }
+  var B=SG.b, h=px*.6+5; return B&&x+hw>B[0]&&x-hw<B[2]&&y+h>B[1]&&y-h<B[3]?B[1]-h:y; }
 function text(s,x,y,px,col,al,w){ font(px,w); cx.textAlign=al||'center'; cx.textBaseline='middle'; cx.lineJoin='round'; cx.lineWidth=px*.30; cx.strokeStyle='rgba(4,8,16,.88)'; cx.strokeText(s,x,y); cx.fillStyle=col||C.ink; cx.fillText(s,x,y); }
 function rr(x,y,w,h,r){ cx.beginPath(); cx.moveTo(x+r,y); cx.arcTo(x+w,y,x+w,y+h,r); cx.arcTo(x+w,y+h,x,y+h,r); cx.arcTo(x,y+h,x,y,r); cx.arcTo(x,y,x+w,y,r); cx.closePath(); }
 function icon(k,x,y,r,col){ cx.save(); cx.translate(x,y); cx.scale(r/10,r/10); cx.strokeStyle=cx.fillStyle=col; cx.lineWidth=1.5; cx.lineCap=cx.lineJoin='round'; cx.beginPath();
@@ -4963,7 +5008,7 @@ function drawTac(p,a){ if(a<=.01) return; geo(); tview(p); var t=T(),m=t.m,u=U()
   /* 함대 */ var FL=[[33,-7],[35,-2],[35,3.5],[40,-9],[41,-3.5],[46,-20],[50,-23],[54,-20]], CS=[[21,-5.6],[18,-6.4],[14.6,-7.2]]; FL.forEach(function(q,i){ var k=tx([q[0],q[1]+Math.sin(T0*1.1+i)*.25]); token('ship',k[0],k[1],(i<5?10:9)*u,C.ott); }); CS.forEach(function(q,i){ var k=tx([q[0],q[1]+Math.sin(T0+i)*.2]); token('ship',k[0],k[1],9.5*u,C.byz); });
   if(p>.585&&p<A3) for(i=0;i<6;i++){ var pr=2.3+hash(i,2),p0=T0/pr+hash(i,9),c5=Math.floor(p0),f2=(p0-c5)*pr; if(f2>1.5) continue; var fr=i<4?FL[i]:CS[i-4],to=i<4?CS[c5%3>=0?(c5+i)%3:0]:FL[(c5+i)%4],A0=tx(fr),A1=tx(to),mm=[(A0[0]+A1[0])/2,(A0[1]+A1[1])/2-Math.hypot(A1[0]-A0[0],A1[1]-A0[1])*.38]; if(f2<.9){ var h=f2/.9; for(j=1;j<8;j++){ var u1=clamp(h-j*.05,0,1),u2=clamp(h-(j-1)*.05,0,1); if(u2<=0) break; var D1=bz(A0,mm,A1,u1),D2=bz(A0,mm,A1,u2); cx.beginPath(); cx.moveTo(D1[0],D1[1]); cx.lineTo(D2[0],D2[1]); cx.lineWidth=2.6*u*(1-j/9); cx.strokeStyle=(i<4?'rgba(255,196,104,':'rgba(206,176,255,')+(.9*(1-j/8))+')'; cx.stroke(); } var d0=bz(A0,mm,A1,h); cx.beginPath(); cx.arc(d0[0],d0[1],3*u,0,7); cx.fillStyle='#fff1cf'; cx.fill(); } else { var e2=(f2-.9)/.6; cx.beginPath(); cx.arc(A1[0],A1[1],14*u*(.3+e2),0,7); cx.lineWidth=2.2*(1-e2); cx.strokeStyle='rgba(190,230,240,'+(1-e2)+')'; cx.stroke(); } }
   /* 육로로 넘는 배 */ if(p>.63){ var HP=curve(GEO.haul.map(tx),10),kh=clamp((p-.650)/.075,0,1); arrow(HP,ss(.632,.672,p),'#f0c667',3*u,[7,6]); for(i=0;i<7;i++){ var ks=clamp(kh*1.55-i*.085,0,1); if(ks>0){ var hq=posAt(HP,ks); token('ship',hq[0],hq[1],9.5*u,C.gold); } } }
-  /* 지명 */ function lb(id,q,px,col,al,on){ if(on<=.01) return; var k=tx(q); font(px*u); var hw=cx.measureText(m[id]).width/2+10; if(id==='con'){ k[0]=clamp(k[0],hw,W-hw-6); k[1]=clamp(k[1],topPad()+20,H-botPad()-14); } else if(k[0]<hw||k[0]>W-hw||k[1]<topPad()+6||k[1]>H-20) return; cx.globalAlpha=a*on; text(m[id],k[0],k[1],px*u,col||C.ink,al||'center'); cx.globalAlpha=a; }
+  /* 지명 */ function lb(id,q,px,col,al,on){ if(on<=.01) return; var k=tx(q); font(px*u); var hw=cx.measureText(m[id]).width/2+10; if(id==='con'){ k[0]=clamp(k[0],hw,W-hw-6); k[1]=clamp(k[1],topPad()+20,H-botPad()-14); } else { k[1]=offSign(k[0],k[1],hw,px*u); if(k[0]<hw||k[0]>W-hw||k[1]<topPad()+6||k[1]>H-20) return; } cx.globalAlpha=a*on; text(m[id],k[0],k[1],px*u,col||C.ink,al||'center'); cx.globalAlpha=a; }
   var wide=ss(24,34,W/2/s); lb('horn',[5.5,-15.2],12.5,'#9fc4e4','center',p<.63||p>.75?.9:.9*(1-ss(.63,.66,p))); lb('bos',[45,-13],13,'#9fc4e4','center',.9); lb('mar',[4,27],14,'#9fc4e4','center',.9); lb('gt',[19,-14.6],12,C.ink,'center',.9); lb('chain',[27.5,-10.8],11.5,'#e9d6a2','center',ss(.585,.61,p)*(1-ss(.70,.74,p))); lb('con',R>50?[1,2]:[1,2],17,R>40?'#ffe0d6':'#eadcff','center',1); lb('wall',wallAt(SB-15,-6.5),11.5,'#ecdcb6','center',ss(.36,.39,p)*(1-ss(.60,.63,p))); lb('urb',wallAt(SB,17),12.5,C.gold,'center',ss(.35,.38,p)*(1-ss(.60,.62,p))+ss(.755,.77,p)*(1-ss(.79,.80,p))); lb('haul',[24,-27.5],13.5,C.gold,'center',ss(.64,.665,p)*(1-ss(.75,.77,p))); lb('camp',wallAt(SB,36),12,'#ffd9d0','center',.95*wide); lb('brk',[BR[0]+7,BR[1]-7],15,'#ffcf8a','center',ss(.762,.775,p)*(1-ss(.84,.86,p)));
   cx.restore(); }
 function bz(a,b,c,t){ var q=1-t; return [q*q*a[0]+2*q*t*b[0]+t*t*c[0],q*q*a[1]+2*q*t*b[1]+t*t*c[1]]; }
@@ -5026,7 +5071,7 @@ function say(s,ms){ ui.msg.textContent=s; ui.msg.classList.toggle('on',!!s); cle
 /* 탐험 모드 오른쪽 열: 지금까지 공개된 일 */
 function log(){ var h=doc.getElementById('mvStops'); if(!h) return; var o=doc.getElementById('sgLog'); if(!o){ o=mk('ol','sgLog'); h.appendChild(o); } o.textContent=''; T().st.slice(0,stepAt(S.p)+1).forEach(function(x,i,a){ var l=mk('li'),b=mk('b'); b.textContent=x[0]; l.appendChild(b); l.appendChild(doc.createTextNode(x[1])); if(i===a.length-1) l.className='on'; o.appendChild(l); }); o.scrollTop=1e5; }
 /* 장면 글 새로 그리기(단계가 바뀔 때만) */
-function refresh(){ S.self=true; log(); try{ ROME.setI18n({}); ['headline','tagNm'].forEach(function(id){ var e=doc.getElementById(id); if(e){ var s=ROME.scene(SC); e.textContent=id==='headline'?s.headline:s.tagYear; } }); var lg=doc.getElementById('legend'); if(lg&&S.gate){ var li=lg.querySelectorAll('.li'),z=ROME.scene(SC).legend; if(li.length!==z.length){ li.forEach(function(e){ e.remove(); }); z.forEach(function(l,i){ var s=doc.createElement('span'); s.className='li '+l[0]; s.style.setProperty('--fc','var(--'+l[0]+')'); s.innerHTML='<i class="sw"></i>'; s.appendChild(doc.createTextNode(l[1])); lg.insertBefore(s,lg.lastElementChild); }); } } doc.dispatchEvent(new CustomEvent('rome:scene',{detail:{i:SC}})); }catch(e){ if(window.console) console.warn('[siege] refresh',e); } S.self=false; capFix(); setTimeout(capFix,45); }
+function refresh(){ S.self=true; log(); try{ ROME.setI18n({}); ['headline','tagNm'].forEach(function(id){ var e=doc.getElementById(id); if(e){ var s=ROME.scene(SC); e.textContent=id==='headline'?s.headline:s.tagYear; } }); if(S.gate) USN.legend(ROME.scene(SC).legend); doc.dispatchEvent(new CustomEvent('rome:scene',{detail:{i:SC}})); }catch(e){ if(window.console) console.warn('[siege] refresh',e); } S.self=false; capFix(); setTimeout(capFix,45); }
 /* 지도 자막은 짧은 문장 뒤에 다음 글을 이어 붙인다. 단계 재생 중에는 지금 문장만 둔다 */
 function capFix(){ if(!S.gate||S.scene!==SC) return; var c=doc.getElementById('gvCap'),m=doc.getElementById('gvCapMain'); if(!c||!m) return; var s=T(c.getAttribute('lang')).st[stepAt(S.p)][1]; if(m.textContent!==s) m.textContent=s; }
 /* 문을 열면 V2.1 원래 장면(핀·항로·범선·범례·설명·자동 카메라)이 그대로 돌아온다 */
@@ -5035,7 +5080,7 @@ function sync(){ var on=S.scene===SC, pre=on&&S.gate; root.classList.toggle('sg-
 function home2(){ if(is3d()||S.scene!==SC) return; var s=ROME.SCENES[SC]; svg.setAttribute('viewBox',(root.classList.contains('ux-fs')&&ROME.fsVB?ROME.fsVB(s):s.vb).join(' ')); }
 function open(){ if(!S.gate) return; S.gate=false; sync(); var g=doc.getElementById('gvPlay'); if(g) g.setAttribute('aria-pressed','false'); refresh(); legendBack(); home2(); S.self=true; doc.dispatchEvent(new CustomEvent('exp:scene',{detail:{i:SC}})); S.self=false; terr2(); }
 function close(){ if(S.gate) return; S.gate=true; S.step=-1; S.cam=true; sync(); if(G3&&G3.sg&&is3d()) G3.sg.rebuild(); }
-function legendBack(){ var lg=doc.getElementById('legend'); if(!lg) return; Array.prototype.forEach.call(lg.querySelectorAll('.li'),function(e){ e.remove(); }); ROME.scene(SC).legend.forEach(function(l){ var s=doc.createElement('span'); s.className='li '+l[0]; s.style.setProperty('--fc','var(--'+l[0]+')'); s.innerHTML='<i class="sw"></i>'; s.appendChild(doc.createTextNode(l[1])); lg.insertBefore(s,lg.lastElementChild); }); }
+function legendBack(){ USN.legend(ROME.scene(SC).legend); }
 /* 2D 지도 영토 */
 function terr2(){ var pre=S.scene===SC&&S.gate; Array.prototype.forEach.call(svg.querySelectorAll('[data-region]'),function(e){ var n=e.getAttribute('data-region'); e.classList.toggle('sg-r',pre); var o=!!ANCH[n]&&keyOf(n)!=='buf'; e.classList.toggle('sg-o',pre&&o); e.classList.toggle('sg-p',pre&&o&&USAN_STAGE.passed(n)>.5); }); }
 function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,2); }
@@ -5482,13 +5527,13 @@ function renderFlow(i){
   });
 }
 function renderLegend(S){
-  var h = '';
-  S.legend.forEach(function(l){
-    h += '<span class="li ' + l[0] + (S.legendOff && S.legendOff.indexOf(l[0]) >= 0 ? ' off' : '') + '" style="--fc:var(--' + l[0] + ')"><i class="sw"></i>' + l[1] + '</span>';
-  });
-  $('#legend').innerHTML = h + '<button type="button" class="lg-x" id="lgX" aria-label="' + esc(UU('legendHide')) + '" title="' + esc(UU('legendHide')) + '">✕</button>';
-  var lx = document.getElementById('lgX');
-  if (lx) lx.addEventListener('click', function(){ try { document.dispatchEvent(new CustomEvent('rome:legend-x')); } catch (e) {} });
+  var lg = $('#legend'), lx = document.getElementById('lgX');
+  if (!lx){
+    lx = document.createElement('button'); lx.type = 'button'; lx.className = 'lg-x'; lx.id = 'lgX'; lx.textContent = '✕'; lg.textContent = ''; lg.appendChild(lx);
+    lx.addEventListener('click', function(){ try { document.dispatchEvent(new CustomEvent('rome:legend-x')); } catch (e) {} });
+  }
+  var t = UU('legendHide'); if (lx.title !== t){ lx.title = t; lx.setAttribute('aria-label', t); }
+  USN.legend(S.legend.map(function(l){ return [l[0], l[1], S.legendOff && S.legendOff.indexOf(l[0]) >= 0]; }));
 }
 function examBox(label, t){ return '<div class="exam"><span>' + label + '</span><p>' + t + '</p></div>'; }
 function titleHtml(t){ var p = String(t).split(' — '); if (p.length < 2) return t; return p.map(function(x, i){ return '<span class="tseg">' + x + (i < p.length - 1 ? ' —' : '') + '</span>'; }).join(' '); }
@@ -5836,6 +5881,7 @@ function setScene(i, opts){
   opts = opts || {};
   i = Math.max(0, Math.min(N - 1, i));
   if (i === cur){ if (opts.reveal) revealCard(); return; }
+  var xf = cur >= 0 && USN.fade.grab();   /* 앞 장면의 그림을 떠 둔다 */
   cur = i; selPin = null;
   var S = mergedScene(i, I18N.ui);
   $('#headline').textContent = S.headline;
@@ -5868,6 +5914,8 @@ function setScene(i, opts){
   try { document.dispatchEvent(new CustomEvent('exp:scene', { detail: { i: i } })); } catch (e) {}
   /* v2: the chip, subtitles, era bar and dock listen for 'rome:scene' (name kept from the Roman episode). It was never sent here, so the top chip stayed at 1 / 8 */
   try { document.dispatchEvent(new CustomEvent('rome:scene', { detail: { i: i } })); } catch (e) {}
+  if (xf){ try { if (USN.prep) USN.prep(dAll); var g3 = window.EXPLORATION_GLOBE; if (g3.v2 && g3.v2.cut) g3.v2.cut(); } catch (e) { if (window.console) console.warn('[scene-fade]', e); } USN.fade.go(); }
+  var fq = S.quote && quoteFig(S.quote); if (fq && fq.img) new Image().src = USN.url(fq.img);   /* 명언 초상화를 미리 받아 둔다 */
   if (playing) schedule();
   if (!opts.auto && window.innerWidth < 960 && window.scrollY > 60) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -6043,15 +6091,17 @@ if (dAudio){
         setScene(nxt, { auto: true });
         dAllAdv = false;
         dPlayScene(cur);
+        /* 재생 시계가 카메라를 이끄는 편은 소리가 새 장면에 붙은 뒤에야 첫 구도를 안다. 떠 둔 그림이 덮고 있는 동안 그 구도로 맞춘다 */
+        if (USN.fade.on()) try { EXPLORATION_GLOBE.v2.cut(); } catch (e) {}
       } else { dStop(); }
       return;
     }
     if (dPlayingEra >= 0) dDone[dPlayingEra] = true;
-    speechEndedFade();
+    if (!sPreview) showSpeech(false);
     dPlayingEra = -1; dGlowOff(); dRenderBtn(); dRenderAll(); updateProg();
   });
+  USN.clock.bind(dAudio);
   dAudio.addEventListener('timeupdate', function(){
-    speechTick();
     if (dPlayingEra >= 0 || cur >= 0) updateProg();
   });
   dAudio.addEventListener('error', function(){
@@ -6068,11 +6118,16 @@ var PORTRAIT = EP.quoteArt || {};
    원본은 assets/quotes.json 이고 scripts/quotes_manager.py 가 episode.json 에 옮긴다. quote.fig = 초상화 이름(figures) */
 /* 공개 순서 문(gate)은 카드 글을 진행률만큼만 내주고 명언은 비워 둔다. 명언 카드는 뜨는 때를 스스로 정하므로 문을 거치지 않은 장면에서 읽는다 */
 function quoteScene(i){ return mergedScene(i, I18N.cap || I18N.ui, true); }
+/* assets/quotes.json 의 id 와 같은 이름: 편 폴더-장면 두 자리-인물 */
+function quoteId(q){ return (/episodes\/([\w-]+)\//.exec(USN.url('x')) || ['', ''])[1] + '-' + ('0' + (cur + 1)).slice(-2) + '-' + (q.fig || q.sheet); }
+/* 배너의 OFF 나 ⚙ 설정에서 껐으면 어떤 경우에도 띄우지 않는다 */
+function quotesOff(){ return !!(window.USAN_QUOTES && USAN_QUOTES.off()); }
+window.addEventListener('usannote:quotes-off', function(e){ if (e.detail.off){ sQuiet = -1; hideSpeech(true); } });
 function quoteFig(q){ return FIGURES[q.fig] || FIGURES[q.sheet]; }
-function quoteTime(q){ if (q.t0 != null) return q; var d = dAudio && isFinite(dAudio.duration) ? dAudio.duration : 0; return { t0: d ? d * .8 : 1e9, t1: d ? Math.min(d - .2, d * .8 + 6.5) : 1e9 }; }   /* 해설 녹음에 없는 명언은 장면이 끝나 갈 때 6.5초 보여 준다. 소리는 나지 않는다 */
-var sPreview = false, sHideT = 0, sFadeT = 0;
+function quoteTime(q){ if (q.t0 != null) return q; var d = dAudio && isFinite(dAudio.duration) ? dAudio.duration : 0; return { t0: d ? d * .8 : 1e9, t1: d ? Math.min(d - .2, d * .8 + 6.5) : 1e9 }; }   /* t0 · t1 은 녹음에서 잰 시각(초). 해설 녹음에 없는 명언은 장면이 끝나 갈 때 6.5초 보여 준다. 소리는 나지 않는다 */
+var sPreview = false, sHideT = 0;
 function hideSpeech(now){
-  clearTimeout(sHideT); sHideT = 0; clearTimeout(sFadeT); sFadeT = 0;
+  clearTimeout(sHideT); sHideT = 0;
   var sb = $('#speechBar'); if (!sb) return;
   sb.classList.remove('on'); sb.setAttribute('aria-hidden', 'true');
   var qb = document.getElementById('quoteBtn'); if (qb) qb.setAttribute('aria-pressed', 'false');
@@ -6081,8 +6136,9 @@ function hideSpeech(now){
 function renderSpeech(S){
   var sb = $('#speechBar'), q = S && S.quote;
   if (!q){ sb.innerHTML = ''; return; }
-  sb.innerHTML = '<div class="pt" data-sheet="' + q.sheet + '">' + (quoteFig(q) ? '<img src="' + USN.url(quoteFig(q).img) + '" alt="" width="512" height="512" loading="lazy" decoding="async">' : (PORTRAIT[q.sheet] || '')) + '</div>'
-    + '<div class="sbt"><div class="sbname"><b>' + q.who + '</b><span>' + [q.role, q.date].filter(Boolean).join(' · ') + '</span>'
+  sb.classList.remove('usn-qopen');
+  sb.innerHTML = '<div class="pt" data-sheet="' + q.sheet + '" data-qid="' + quoteId(q) + '">' + (quoteFig(q) ? '<img src="' + USN.url(quoteFig(q).img) + '" alt="" width="512" height="512" loading="lazy" decoding="async">' : (PORTRAIT[q.sheet] || '')) + '</div>'
+    + '<div class="sbt"><div class="sbname"><b>' + q.who + '</b><span>' + (q.role || q.date || '') + (q.role && q.date ? '<i> · ' + q.date + '</i>' : '') + '</span>'
     + (q.tag ? '<em class="sbtag">' + q.tag + '</em>' : '') + '</div>'
     + '<div class="sbl">' + q.lines.join('<br>') + '</div>'
     + (q.cap ? '<div class="sbc">' + q.cap + '</div>' : '') + '</div>';
@@ -6093,6 +6149,7 @@ function showSpeech(on){
   sb.setAttribute('aria-hidden', on ? 'false' : 'true');
 }
 function toggleQuotePreview(){
+  if (quotesOff()) return;
   var S = quoteScene(cur); if (!S.quote) return;
   if (sPreview){ hideSpeech(true); return; }
   renderSpeech(S);
@@ -6101,52 +6158,32 @@ function toggleQuotePreview(){
   clearTimeout(sHideT);
   sHideT = setTimeout(function(){ if (sPreview){ hideSpeech(true); } }, 6500);
 }
-function speechEndedFade(){
-  var S = SCENES[cur];
-  if (!S || !S.quote) return;
-  var sb = $('#speechBar');
-  if (sb.classList.contains('on') && !sPreview){
-    clearTimeout(sFadeT);
-    sFadeT = setTimeout(function(){ showSpeech(false); }, 1200);
-  }
-}
+/* 명언은 말이 시작하는 순간(t0) 뜨고, 말이 끝나거나(t1) 읽을 시간(초당 5.5자, 최소 5.5초)이 지나면 사라진다. 모두 녹음의 시각으로 잰다 */
+function quoteEnd(q, qt){ var n = q.lines.join('').replace(/\s+/g, '').length; return Math.max(qt.t1 + .6, qt.t0 + Math.min(12, Math.max(5.5, n / 5.5)) * dRate); }
 function speechTick(){
-  var S = quoteScene(cur);
-  if (!S || !S.quote || sPreview) return;
-  var q = S.quote, sb = $('#speechBar');
-  var playingThis = (dPlayingEra === cur && dAudio && !dAudio.paused && !dAudio.ended);
-  if (!playingThis) return;
-  var t = dAudio.currentTime, qt = quoteTime(q);
-  if (t >= qt.t0 - 0.05 && t <= qt.t1 + 0.05){
-    clearTimeout(sHideT); sHideT = 0; clearTimeout(sFadeT); sFadeT = 0;
-    if (!sb.classList.contains('on')){ renderSpeech(S); showSpeech(true); }
-  } else if (t > qt.t1 + 0.05){
-    if (sb.classList.contains('on') && !sFadeT){ speechEndedFade(); }
-  } else {
-    if (sb.classList.contains('on')) hideSpeech(true);
-  }
+  var S = SCENES[cur];
+  if (!S || !S.quote || sPreview || quotesOff()) return;
+  if (!(dPlayingEra === cur && dAudio && !dAudio.paused && !dAudio.ended)) return;
+  var q = S.quote, sb = $('#speechBar'), t = dAudio.currentTime, qt = quoteTime(q), on = sb.classList.contains('on');
+  if (t >= qt.t0 - .03 && t < quoteEnd(q, qt)){ if (!on){ renderSpeech(quoteScene(cur)); showSpeech(true); } }
+  else if (on){ if (t < qt.t0) hideSpeech(true); else showSpeech(false); }
 }
+USN.clock.on(speechTick);
 /* 소리를 끈 재생(첫 방문 기본값)에는 낭독 시각이 없다. 장면 진행률이 clean.quoteAt(기본 60~90%)에 들어오면 같은 카드를 보여 준다.
    여기서 멈추면 읽을 수 있게 그대로 두고, 촬영 화면(?clean=1)에는 띄우지 않는다 */
 var sQuiet = -1, sQuietDone = -1, sQuietAt = (EP.clean && EP.clean.quoteAt) || [60, 90];
 function quietSpeech(){
   var G = window.USAN_DGATE, H = document.documentElement.classList, S = SCENES[cur], sb = $('#speechBar');
-  if (!G || !G.state || !sb || sPreview || H.contains('usn-clean')) return;
+  if (!G || !G.state || !sb || sPreview || H.contains('usn-clean') || quotesOff()) return;
   if (sQuiet >= 0 && sQuiet !== cur){ sQuiet = -1; hideSpeech(true); }
   if (sQuietDone !== cur) sQuietDone = -1;
   if (!S || !S.quote || (dAudio && !dAudio.paused && !dAudio.ended)) { sQuiet = -1; return; }
   var g = G.state(), inside = g && g.scene === cur && g.pct >= sQuietAt[0] && g.pct < sQuietAt[1];
   if (g && g.scene === cur && g.pct < sQuietAt[0]) sQuietDone = -1;
-  if (sQuiet < 0 && inside && g.playing && sQuietDone !== cur){ sQuiet = sQuietDone = cur; renderSpeech(quoteScene(cur)); showSpeech(true); placeSpeech(); }
+  if (sQuiet < 0 && inside && g.playing && sQuietDone !== cur){ sQuiet = sQuietDone = cur; renderSpeech(quoteScene(cur)); showSpeech(true); }
   else if (sQuiet === cur && !inside){ sQuiet = -1; showSpeech(false); }
 }
-/* 넓은 화면에서는 카드를 지도 칸 가운데에 둔다 */
-function placeSpeech(){
-  var sb = $('#speechBar'), R = document.documentElement; if (!sb || !sb.classList.contains('on') && !sb.classList.contains('ux-quote-hold') || R.classList.contains('ux-land')) return;
-  var m = $('#mapbox'), k = m && m.getBoundingClientRect(), x = k && k.width > 300 && k.width < innerWidth * .92 ? Math.round(k.left + k.width / 2) + 'px' : '50%';
-  if (sb.style.getPropertyValue('--sb-x') !== x) sb.style.setProperty('--sb-x', x);
-}
-setInterval(function(){ quietSpeech(); placeSpeech(); }, 200);
+setInterval(quietSpeech, 200);
 function syncSpeechState(){
   var S = SCENES[cur];
   if (!S || !S.quote || sPreview || sQuiet === cur) return;
@@ -6620,7 +6657,7 @@ function flat(i,p){ var free=p===null, L=free?null:lanes(i);
 
 /* ═ 바꿀 것이 생겼을 때만 글·핀을 새로 그린다 ═ */
 function sig(i,p){ if(!on(i)||narr(i)) return i+'|open'; var d=D[i]; return [i,shown(i,p),told(i,p),WR?Object.keys(d.labels||{}).filter(function(n){ return p>=d.labels[n]; }).length+'/'+d.pins.filter(function(x){ return p>=x[2]; }).length+(d.lead?p<d.lead[1]:''):0,d.pins.filter(function(x){ return p>=x[3]; }).length,d.pins.filter(function(x){ return p>=x[4]; }).length,d.points.filter(function(x){ return p>=x; }).length,d.facts.filter(function(x){ return p>=x; }).length,d.legend.filter(function(x){ return p>=x[1]; }).length,d.lines.filter(function(x){ return p>=x[1]; }).length,lanes(i).filter(function(q){ return p>=q.end; }).length,Object.keys(d.base).filter(function(n){ var r=region(i,n,p); return r&&r.key==='buf'; }).length].join('|'); }
-function legend(i){ var lg=doc.getElementById('legend'); if(!lg) return; Array.prototype.forEach.call(lg.querySelectorAll('.li'),function(e){ e.remove(); }); ROME.scene(i).legend.forEach(function(l){ var s=doc.createElement('span'); s.className='li '+l[0]; s.style.setProperty('--fc','var(--'+l[0]+')'); s.innerHTML='<i class="sw"></i>'; s.appendChild(doc.createTextNode(l[1])); lg.insertBefore(s,lg.lastElementChild); }); }
+function legend(i){ USN.legend(ROME.scene(i).legend); }
 function capFix(){ if(!D[S.i]||!on(S.i)||narrating()) return; var c=doc.getElementById('gvCap'), m=doc.getElementById('gvCapMain'); if(!c||!m||c.hidden) return; var s=String(ROME.scene(S.i,c.getAttribute('lang')||undefined).lede).replace(/<[^>]+>/g,''); if($('#card .pchip.on[data-id]:not([data-id=""])')) return; if(m.textContent!==s) m.textContent=s; var z=doc.getElementById('gvCapSub'); if(z&&!z.hidden&&z.textContent===s) z.hidden=true; }
 function apply(force){ var i=S.i; if(!D[i]||!S.ready) return; var p=pct(i), s=sig(i,p)+'|'+(root.getAttribute('lang')||'ko'), g=on(i)&&!narr(i); root.classList.toggle('dg-pre',g);
   if(!is3d()) flat(i,g?p:null); else { if(S.flat!==i+'/'+g){ if(!g) flat(i,null); } var z=G3(); if(z&&z.sg&&z.sg.dirty) z.sg.dirty(); } S.flat=i+'/'+g;
@@ -6972,7 +7009,7 @@ var FT={t:'',at:0}; function fit(t,f,l){ var C=chunks(t,capMax(l||lang(),t)); if
 
 /* ═ 바꿀 것이 생겼을 때만 글·핀을 새로 그린다 ═ */
 function sig(i,p){ if(!live(i)) return i+'|open'; var d=D[i]; return [i,shown(i,p),told(i,p),d.pins.filter(function(x){ return p>=x.link; }).length,Object.keys(d.legend).filter(function(k){ return p>=d.legend[k]; }).length,d.lanes.filter(function(q){ return p>=q.s+(q.e-q.s)*.5; }).length,d.fronts.filter(function(q){ return p>=q.e; }).length].join('|'); }
-function legend(i){ var lg=doc.getElementById('legend'); if(!lg) return; Array.prototype.forEach.call(lg.querySelectorAll('.li'),function(e){ e.remove(); }); ROME.scene(i).legend.forEach(function(l){ var s=doc.createElement('span'); s.className='li '+l[0]; s.style.setProperty('--fc','var(--'+l[0]+')'); s.innerHTML='<i class="sw"></i>'; s.appendChild(doc.createTextNode(l[1])); lg.insertBefore(s,lg.lastElementChild); }); }
+function legend(i){ USN.legend(ROME.scene(i).legend); }
 var capS=''; function capSync(){ var s=S.i+'|'+(live(S.i)?cap()+(doc.getElementById('gvCapMain')||{}).clientWidth:'-'+Math.floor(Math.max(0,now()-FT.at)/4600)); if(s!==capS){ capS=s; if(window.__expCapRefresh) __expCapRefresh(); } }
 function apply(force){ var i=S.i; if(i<0||!S.ready) return; var p=pct(i), s=sig(i,p)+'|'+lang(), g=live(i), z=G3(); root.classList.toggle('dg-pre',g); if(z&&z.sg) z.sg.dirty();
   if(g&&stage0){ var k=target(i,p); if(stage0()!==k) stage0(k); if(z&&z.v2.over) z.v2.over(p<1.2||p>=SH.OVER); }
@@ -7164,7 +7201,7 @@ function dense(ll){ var o=[]; for(var k=1;k<ll.length;k++) for(var j=0;j<40;j++)
 
 /* ═ 바뀐 것이 있을 때만 글·핀을 새로 만든다 ═ */
 function sig(i,p){ if(!on(i)||narr(i)) return i+'|open|'+live(i); return [i,stepAt(i,p),shown(i,p).length,D[i].points.filter(function(x){ return p>=x; }).length,D[i].arr.filter(function(a){ return p>=a[1]; }).length,D[i].fronts.filter(function(a){ return p>=a[1]; }).length,MF?D[i].arr.filter(function(a){ return a[3]&&p>=a[3]+3; }).length:0].join('|'); }
-function legend(i){ var lg=doc.getElementById('legend'); if(!lg) return; Array.prototype.forEach.call(lg.querySelectorAll('.li'),function(e){ e.remove(); }); ROME.scene(i).legend.forEach(function(l){ var s=doc.createElement('span'); s.className='li '+l[0]; s.style.setProperty('--fc','var(--'+l[0]+')'); s.innerHTML='<i class="sw"></i>'; s.appendChild(doc.createTextNode(l[1])); lg.insertBefore(s,lg.lastElementChild); }); }
+function legend(i){ USN.legend(ROME.scene(i).legend); }
 function strip(s){ return String(s).replace(/<[^>]+>/g,''); }
 function capFix(){ var i=S.i; if(!D[i]||narrating()||has('mv-explore')) return; var c=doc.getElementById('gvCap'), m=doc.getElementById('gvCapMain'); if(!c||!m||c.hidden||$('#card .pchip.on[data-id]:not([data-id=""])')) return; var l=c.getAttribute('lang')||lang(), s=strip(line(i,pct(i),l)); if(m.textContent!==s) m.textContent=s; var z=doc.getElementById('gvCapSub'); if(z&&!z.hidden&&z.textContent===s) z.hidden=true; }
 /* 3D 를 못 쓰는 기기의 평면 지도에서도 핀과 길은 재생이 다다른 곳까지만 */
@@ -7321,13 +7358,14 @@ function config(i,w){ if(w[4]) return extra(i,w[4]); var L=path(i,w); if(!L) ret
 /* ═ 세우기·치우기 ═ */
 function core(){ return core.p||(core.p=new Promise(function(ok,no){ if(window.UsanFX) return ok(); var s=doc.createElement('script'); s.src=BASE+'fx-core.js?v=1.3'; s.onload=ok; s.onerror=function(){ core.p=null; no(new Error('fx-core.js')); }; doc.head.appendChild(s); })); }
 function cover(b){ var g=G3(); if(S.cov===b) return; S.cov=b; if(window.USAN_STAGE) USAN_STAGE.cover=b; if(g&&g.sg) g.sg.loop(!b); }
-function clear(){ S.tok++; S.busy=false; S.w=-1; if(S.cov) cover(false); if(fx){ try{ fx.destroy(); }catch(e){} fx=null; } if(lay){ lay.remove(); lay=null; } S.on=false; root.classList.remove('dfx-on'); }
+/* soft: 장면이 바뀔 때. 보이던 연출은 바로 지우지 않고 크로스페이드와 같은 0.42초 동안 걷어 낸다 */
+function clear(soft){ S.tok++; S.busy=false; S.w=-1; if(S.cov) cover(false); var old=soft&&S.on&&lay&&+lay.style.opacity>.05?lay:null; if(old){ old.style.transition='opacity .42s cubic-bezier(.4,0,.3,1)'; old.getBoundingClientRect(); old.style.opacity='0'; lay=null; } if(fx){ var q=fx, kill=function(){ try{ q.destroy(); }catch(e){} }; fx=null; if(old) setTimeout(function(){ kill(); old.remove(); },480); else kill(); } if(lay){ lay.remove(); lay=null; } S.on=false; root.classList.remove('dfx-on'); }
 function prepare(i,k){ if(S.busy||(S.w===k&&fx)||S.dead[i+'/'+k]) return; clear(); var me=S.tok, box=doc.getElementById('mapbox'); if(!box) return; S.busy=true; S.w=k;
   core().then(function(){ if(me!==S.tok) return; var c=config(i,PLAN[i][k]); if(!c) throw new Error('항로를 찾지 못했습니다'); lay=doc.createElement('div'); lay.className='dfx-lay'; lay.setAttribute('aria-hidden','true'); box.appendChild(lay);
     return UsanFX.auto(lay,c,{base:BASE,bar:false,caption:false,autoplay:false,quality:quality(),lang:root.getAttribute('lang')||'ko',scope:lay,dpr:Math.min(window.devicePixelRatio||1,1.5),preserveDrawingBuffer:true}).then(function(x){ if(me!==S.tok){ x.destroy(); return; } fx=x; S.busy=false; /* 크기가 바뀌면 캔버스가 비므로 같은 프레임에 다시 그린다(검은 1프레임 방지) */ x.gate.on('resize',function(){ if(fx===x) x.gate.redraw(); }); x.on('quality',function(q){ if(q==='std'&&quality()==='full') setQuality('std'); }); follow(); }); })
   .catch(function(e){ if(window.console) console.warn('[discovery-fx]',e); if(me!==S.tok) return; S.dead[i+'/'+k]=1; clear(); }); }
 /* 지금 진행률에 맞춰 덮개의 투명도와 연출의 위치를 맞춘다 */
-function follow(){ var d=window.USAN_DGATE&&USAN_DGATE.state(), W=d&&PLAN[d.scene]; if(!W||!d.on){ if(fx||S.busy) clear(); S.i=d?d.scene:-1; return; } if(S.i!==d.scene){ clear(); S.i=d.scene; }
+function follow(){ var d=window.USAN_DGATE&&USAN_DGATE.state(), W=d&&PLAN[d.scene]; if(!W||!d.on){ if(fx||S.busy) clear(true); S.i=d?d.scene:-1; return; } if(S.i!==d.scene){ clear(true); S.i=d.scene; }
   var p=d.pct, k=-1; for(var j=0;j<W.length;j++) if(p<W[j][1]){ k=j; break; } if(k<0){ if(fx) clear(); return; } if(S.w!==k||(!fx&&!S.busy)){ if(p>W[k][0]-24||k===0) prepare(d.scene,k); } if(!fx||!lay||S.w!==k) return;
   var a=W[k][0], b=W[k][1], on=p>=a&&p<b, e=(b-a)*.09, o=on?clamp(Math.min((p-a)/e,(b-p)/e),0,1):0; o=o*o*(3-2*o); if(on||S.on){ fx.gate.seek(clamp((p-a)/(b-a),0,1)*100); lay.style.opacity=o.toFixed(3); lay.style.visibility=on?'visible':'hidden'; cover(o>=.999); if(on!==S.on){ S.on=on; root.classList.toggle('dfx-on',on); } } }
 function loop(){ requestAnimationFrame(loop); if(doc.hidden||!window.USAN_DGATE) return; try{ follow(); }catch(e){ if(window.console) console.warn('[discovery-fx]',e); clear(); S.dead[S.i+'/'+S.w]=1; } }
@@ -7499,35 +7537,35 @@ ready(function(){
             layoutAria:'화면 순서', layoutTitle:'화면 순서', layoutNote:'세로 화면에서 연표·지도·설명의 순서를 바꿔요.',
             layoutNames:['연표 → 지도 → 설명','지도 → 연표 → 설명','설명 → 연표 → 지도','지도 → 설명 → 연표'], layoutToast:'화면 순서를 바꿨어요', brand:'우산노트',
             langSection:'UI·지도 언어', capSection:'자막',
-            fsLabel:'글씨 크기', fsSmaller:'글씨 작게', fsLarger:'글씨 크게', fsToast:'글씨 크기',
+            fsLabel:'글씨 크기', fsSmaller:'글씨 작게', fsLarger:'글씨 크게', fsReset:'크기와 자리를 처음대로', fsToast:'글씨 크기',
             floatToast:'시대의 흐름을 떼어냈어요 — 원위치로 붙이려면 ↺', dockToast:'시대의 흐름을 이 자리에 붙였어요',
             dockPosAria:'하단 바를 위·아래로 옮기기', dockTopToast:'하단 바를 위로 옮겼어요', dockBottomToast:'하단 바를 아래로 내렸어요' },
       en: { capName:'Captions', capOnToast:'Captions ON', capOffToast:'Captions OFF', capLangLbl:'Caption language', capLang2Lbl:'Second captions', capNone:'None', capFollow:'Same as UI', reportErr:'Report an error', tgAria:'Toggle timeline, glossary, legend and captions',
             layoutAria:'Layout order', layoutTitle:'Layout order', layoutNote:'Change the order of timeline, map and text in portrait.',
             layoutNames:['Timeline → Map → Text','Map → Timeline → Text','Text → Timeline → Map','Map → Text → Timeline'], layoutToast:'Layout order changed', brand:'Usan Note',
             langSection:'UI · map language', capSection:'Captions',
-            fsLabel:'Text size', fsSmaller:'Smaller text', fsLarger:'Larger text', fsToast:'Text size',
+            fsLabel:'Text size', fsSmaller:'Smaller text', fsLarger:'Larger text', fsReset:'Reset size and position', fsToast:'Text size',
             floatToast:'Timeline detached — tap ↺ to dock it back', dockToast:'Timeline docked here',
             dockPosAria:'Move the bottom bar up or down', dockTopToast:'Bottom bar moved to top', dockBottomToast:'Bottom bar moved to bottom' },
       ja: { capName:'字幕', capOnToast:'字幕 表示 ON', capOffToast:'字幕 表示 OFF', capLangLbl:'字幕の言語', capLang2Lbl:'補助字幕', capNone:'なし', capFollow:'UI言語と同じ', reportErr:'誤りを報告', tgAria:'年表・用語集・凡例・字幕の表示切替',
             layoutAria:'表示順', layoutTitle:'表示順', layoutNote:'縦画面で年表・地図・解説の順番を変えます。',
             layoutNames:['年表 → 地図 → 解説','地図 → 年表 → 解説','解説 → 年表 → 地図','地図 → 解説 → 年表'], layoutToast:'表示順を変えました', brand:'Usan Note',
             langSection:'UI・地図の言語', capSection:'字幕',
-            fsLabel:'文字サイズ', fsSmaller:'文字を小さく', fsLarger:'文字を大きく', fsToast:'文字サイズ',
+            fsLabel:'文字サイズ', fsSmaller:'文字を小さく', fsLarger:'文字を大きく', fsReset:'大きさと位置を元に戻す', fsToast:'文字サイズ',
             floatToast:'タイムラインを切り離しました — ↺ で元に戻せます', dockToast:'タイムラインをここに固定しました',
             dockPosAria:'下部バーを上下に移動', dockTopToast:'下部バーを上に移動しました', dockBottomToast:'下部バーを下に戻しました' },
       'zh-TW': { capName:'字幕', capOnToast:'字幕 顯示 ON', capOffToast:'字幕 顯示 OFF', capLangLbl:'字幕語言', capLang2Lbl:'輔助字幕', capNone:'無', capFollow:'與 UI 語言相同', reportErr:'回報錯誤', tgAria:'切換時間軸、詞彙表、圖例與字幕顯示',
             layoutAria:'版面順序', layoutTitle:'版面順序', layoutNote:'直向畫面可調整時間軸、地圖與解說的順序。',
             layoutNames:['時間軸 → 地圖 → 解說','地圖 → 時間軸 → 解說','解說 → 時間軸 → 地圖','地圖 → 解說 → 時間軸'], layoutToast:'已更改版面順序', brand:'Usan Note',
             langSection:'UI・地圖語言', capSection:'字幕',
-            fsLabel:'字體大小', fsSmaller:'字體縮小', fsLarger:'字體放大', fsToast:'字體大小',
+            fsLabel:'字體大小', fsSmaller:'字體縮小', fsLarger:'字體放大', fsReset:'將大小與位置還原', fsToast:'字體大小',
             floatToast:'時代脈動已分離 — 按 ↺ 可放回原位', dockToast:'已將時代脈動固定於此',
             dockPosAria:'將底部列上下移動', dockTopToast:'已將底部列移到上方', dockBottomToast:'已將底部列移回下方' },
       'zh-CN': { capName:'字幕', capOnToast:'字幕 显示 ON', capOffToast:'字幕 显示 OFF', capLangLbl:'字幕语言', capLang2Lbl:'辅助字幕', capNone:'无', capFollow:'与 UI 语言相同', reportErr:'报告错误', tgAria:'切换时间轴、词汇表、图例与字幕显示',
             layoutAria:'版面顺序', layoutTitle:'版面顺序', layoutNote:'竖屏时可调整时间轴、地图与解说的顺序。',
             layoutNames:['时间轴 → 地图 → 解说','地图 → 时间轴 → 解说','解说 → 时间轴 → 地图','地图 → 解说 → 时间轴'], layoutToast:'已更改版面顺序', brand:'Usan Note',
             langSection:'UI·地图语言', capSection:'字幕',
-            fsLabel:'字体大小', fsSmaller:'字体缩小', fsLarger:'字体放大', fsToast:'字体大小',
+            fsLabel:'字体大小', fsSmaller:'字体缩小', fsLarger:'字体放大', fsReset:'还原大小和位置', fsToast:'字体大小',
             floatToast:'时代脉络已分离 — 按 ↺ 可放回原位', dockToast:'已将时代脉络固定在此',
             dockPosAria:'将底部栏上下移动', dockTopToast:'已将底部栏移到上方', dockBottomToast:'已将底部栏移回下方' }
     };
@@ -8335,7 +8373,6 @@ ready(function(){
     root.classList.toggle('desc-fold', descFold);
     var fb = document.getElementById('descFold');
     if (fb){ fb.setAttribute('aria-expanded', descFold ? 'false' : 'true'); fb.setAttribute('aria-label', descFold ? '설명 펼치기' : '설명 접기'); fb.title = descFold ? '펼치기' : '접기'; var bb = fb.querySelector('b'); if (bb) bb.textContent = descFold ? '▾' : '▴'; }
-    var mb = document.getElementById('descMin'); if (mb) mb.setAttribute('aria-pressed', descFold ? 'true' : 'false');
     if (save){ try { localStorage.setItem(LS_DESC_FOLD, descFold ? '1' : '0'); } catch (e) {} }
     try { layoutPanels(); } catch (e) {}
   }
@@ -8398,21 +8435,41 @@ ready(function(){
     try { setDescOp(100, true); setDescFold(false, true); } catch (e) {}
     layoutPanels(); showToast(T_().resetToast);
   }
+  /* 장면 설명 글의 크기(90·100·115·130·150%). 설정의 글씨 크기에 곱하고, 설명 창 안에서만 바뀐다 */
+  var LS_DESC_SCALE = 'usannote_desc_scale_v1', descScale = 100;
+  try { var dsv = parseInt(localStorage.getItem(LS_DESC_SCALE), 10); if (FONT_SCALES.indexOf(dsv) >= 0) descScale = dsv; } catch (e) {}
+  function applyDescScale(){
+    if (!sideEl) return; var i = FONT_SCALES.indexOf(descScale), m = document.getElementById('descMinus'), p = document.getElementById('descPlus');
+    if (descScale === 100) sideEl.style.removeProperty('--text-scale'); else sideEl.style.setProperty('--text-scale', (fontScale * descScale / 10000).toFixed(3));
+    if (m) m.disabled = i <= 0; if (p) p.disabled = i >= FONT_SCALES.length - 1;
+  }
+  function stepDescScale(dir){
+    descScale = dir ? FONT_SCALES[clamp(Math.max(0, FONT_SCALES.indexOf(descScale)) + dir, 0, FONT_SCALES.length - 1)] : 100;
+    try { if (descScale === 100) localStorage.removeItem(LS_DESC_SCALE); else localStorage.setItem(LS_DESC_SCALE, String(descScale)); } catch (e) {}
+    applyDescScale(); if (dir) showToast(T_().fsToast + ' ' + descScale + '%');
+  }
   function initDescPanel(){
     if (!sideEl || document.getElementById('descHead')) return;
     var head = document.createElement('div');
     head.className = 'desc-head'; head.id = 'descHead';
-    head.innerHTML = '<span class="tl-grip" aria-hidden="true">⠿</span><span class="lbl" id="descLbl">' + esc(sideEl.getAttribute('aria-label') || '장면 설명') + '</span><span class="sp"></span>' +
+    var tz = T_();
+    head.innerHTML = '<span class="tl-grip" aria-hidden="true">⠿</span>' +
+      '<div class="hseg desc-size" id="descSize" role="group" aria-label="' + esc(tz.fsLabel) + '">' +
+        '<button type="button" class="hseg-b" id="descMinus" aria-label="' + esc(tz.fsSmaller) + '" title="' + esc(tz.fsSmaller) + '">−</button>' +
+        '<button type="button" class="hseg-b" id="descReset" aria-label="' + esc(tz.fsReset) + '" title="' + esc(tz.fsReset) + '">↺</button>' +
+        '<button type="button" class="hseg-b" id="descPlus" aria-label="' + esc(tz.fsLarger) + '" title="' + esc(tz.fsLarger) + '">+</button>' +
+      '</div>' +
+      '<span class="lbl" id="descLbl">' + esc(sideEl.getAttribute('aria-label') || '장면 설명') + '</span><span class="sp"></span>' +
       '<input type="range" id="descAlpha" class="voc-alpha hdr-alpha" min="40" max="100" step="2" aria-label="장면 설명 투명도 조절" title="장면 설명 투명도">' +
-      '<div class="hseg" id="descSeg" role="group" aria-label="장면 설명 창 조작">' +
+      '<div class="hseg desc-win" id="descSeg" role="group" aria-label="장면 설명 창 조작">' +
         '<button type="button" class="hseg-b" id="descDock" aria-label="설명을 가장자리에 수납" title="가장자리에 수납">‹</button>' +
-        '<button type="button" class="hseg-b" id="descMin" aria-label="설명 접기" title="접기">−</button>' +
-        '<button type="button" class="hseg-b" id="descReset" aria-label="설명을 기본 위치로 되돌리기" title="설명을 기본 위치로 되돌리기">↺</button>' +
         '<button type="button" class="hseg-b hseg-fold" id="descFold" aria-expanded="true" aria-label="설명 접기" title="접기"><b>▴</b></button>' +
       '</div>';
     sideEl.insertBefore(head, sideEl.firstChild);
     var resetBtn = document.getElementById('descReset');
-    if (resetBtn) resetBtn.addEventListener('click', function(e){ e.stopPropagation(); resetDesc(); });
+    if (resetBtn) resetBtn.addEventListener('click', function(e){ e.stopPropagation(); stepDescScale(0); resetDesc(); });
+    ['descMinus', 'descPlus'].forEach(function(k, i){ var b = document.getElementById(k); if (b) b.addEventListener('click', function(e){ e.stopPropagation(); stepDescScale(i ? 1 : -1); }); });
+    applyDescScale();
     /* [2026-12-29] 설명 헤더: 노란 투명도 슬라이더 + 글래스 세그먼트 바 [ < | − | ↺ | ▲ ] */
     var descAlphaEl = document.getElementById('descAlpha');
     if (descAlphaEl){
@@ -8424,8 +8481,6 @@ ready(function(){
     if (descDockBtn) descDockBtn.addEventListener('click', function(e){ e.stopPropagation(); try { var r = stageRect(sideEl); var left = (r.left <= VW() * 0.25) || ((r.left + r.width / 2) < VW() / 2); gvDockEdge('desc', left ? 'edgeL' : 'edgeR', Math.round(r.top)); } catch (er) {} });
     var descFoldBtn = document.getElementById('descFold');
     if (descFoldBtn) descFoldBtn.addEventListener('click', function(e){ e.stopPropagation(); try { setDescFold(!descFold, true); } catch (er) {} });
-    var descMinBtn = document.getElementById('descMin');
-    if (descMinBtn) descMinBtn.addEventListener('click', function(e){ e.stopPropagation(); try { setDescFold(!descFold, true); } catch (er) {} });
 
     /* 드래그로 자유 고정 */
     var dragging = false, pid = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
@@ -8802,6 +8857,7 @@ ready(function(){
   function applyFontScale(save){
     var idx = FONT_SCALES.indexOf(fontScale); if (idx < 0){ idx = 1; fontScale = 100; }
     root.style.setProperty('--text-scale', (fontScale / 100).toFixed(2));
+    try { applyDescScale(); } catch (e) {}
     var fv = document.getElementById('fsVal'); if (fv) fv.textContent = fontScale + '%';
     if (fsMinusBtn) fsMinusBtn.disabled = idx <= 0;
     if (fsPlusBtn) fsPlusBtn.disabled = idx >= FONT_SCALES.length - 1;
@@ -8963,6 +9019,7 @@ ready(function(){
     setB('gOp', 'op', tlOp + '%'); if (sOp) { var sb = sOp.querySelector('b'); if (sb) sb.textContent = tlOp + '%'; }
     if (mOpVal) mOpVal.textContent = tlOp + '%';
     var fsLblEl = document.getElementById('fsLbl'); if (fsLblEl) fsLblEl.textContent = t.fsLabel;
+    [['descSize','fsLabel'],['descMinus','fsSmaller'],['descReset','fsReset'],['descPlus','fsLarger']].forEach(function(q){ var b = document.getElementById(q[0]); if (b){ b.setAttribute('aria-label', t[q[1]]); if (q[0] !== 'descSize') b.title = t[q[1]]; } });
     if (fsMinusBtn){ fsMinusBtn.textContent = (lang === 'ko' ? '가−' : 'A−'); fsMinusBtn.setAttribute('aria-label', t.fsSmaller); fsMinusBtn.title = t.fsSmaller; }
     if (fsPlusBtn){ fsPlusBtn.textContent = (lang === 'ko' ? '가+' : 'A+'); fsPlusBtn.setAttribute('aria-label', t.fsLarger); fsPlusBtn.title = t.fsLarger; }
     var fsGroup = document.querySelector('.fs-step'); if (fsGroup) fsGroup.setAttribute('aria-label', t.fsLabel);
@@ -10459,7 +10516,6 @@ ready(function(){
     return parts;
   }
   function gvCapSummary(parts){ if (!parts || !parts.length) return ''; var s = parts[0]; if (s.length < 34 && parts[1]) s = s + ' ' + parts[1]; return s; }
-  var gvCueT = 0;
   function gvCapUpdate(){
     if (!gvCapEl) return;
     gvCapEl.hidden = !captionOn;
@@ -10474,6 +10530,7 @@ ready(function(){
       var gvA = document.getElementById('docentAudio'), gvDb = document.getElementById('docentBtn');
       var gvSt = gvDb ? gvDb.getAttribute('data-state') : '';
       var playing = (gvSt === 'playing' && gvA && !gvA.paused && !gvA.ended && gvA.duration && isFinite(gvA.duration));
+      if (gvA && gvA.ended && !gvA.error && (document.getElementById('docentAllBtn') || gvDb).getAttribute('data-on') === 'true') return;   /* 이어 듣기에서 다음 장면으로 넘어가는 틈: 마지막 문장을 그대로 둔다 */
       var VC = gvA && !gvA.paused && !gvA.ended && USN.cues(i); if (VC) playing = true;   /* 길이를 아직 몰라도 첫 문장부터 맞춘다 */
       var idx = 0;
       if (playing && !VC){ var frac = clamp(gvA.currentTime / gvA.duration, 0, 0.9999); idx = Math.min(parts.length - 1, Math.floor(frac * parts.length)); }
@@ -10484,8 +10541,7 @@ ready(function(){
         (S.pins || []).forEach(function(q){ if (q.id === selId) main = gvFirstSentence(gvCapStrip(q.exam)); });
         if (S2) (S2.pins || []).forEach(function(q){ if (q.id === selId) sub = gvFirstSentence(gvCapStrip(q.exam)); });
       }
-      if (VC){ var vt = gvA.currentTime, vk = USN.cueAt(VC, vt); main = USN.cueText(VC, vk, langMain); if (S2) sub = USN.cueText(VC, vk, lang2);
-        clearTimeout(gvCueT); if (VC[vk + 1]) gvCueT = setTimeout(gvCapUpdate, Math.max(20, (VC[vk + 1][0] - .05 - vt) * 1000 / (gvA.playbackRate || 1))); }
+      if (VC){ var vt = gvA.currentTime, vk = USN.cueAt(VC, vt); main = USN.cueText(VC, vk, langMain); if (S2) sub = USN.cueText(VC, vk, lang2); }
       if (!main) main = playing ? (parts[idx] || '') : gvCapSummary(parts);
       if (!main && S.headline) main = gvCapStrip(S.headline);
       if (S2){
@@ -10541,11 +10597,9 @@ ready(function(){
     gvCapUpdate();
     var gvAudio = document.getElementById('docentAudio');
     if (gvAudio){
-      gvAudio.addEventListener('timeupdate', function(){ if (captionOn) gvCapUpdate(); });
-      gvAudio.addEventListener('ended', function(){ setTimeout(gvCapUpdate, 30); });
-      ['playing', 'seeked', 'ratechange'].forEach(function(e){ gvAudio.addEventListener(e, function(){ if (captionOn) gvCapUpdate(); }); });
-      gvAudio.addEventListener('play', function(){ setTimeout(gvCapUpdate, 30); });
-      gvAudio.addEventListener('pause', function(){ setTimeout(gvCapUpdate, 30); });
+      /* 시각표가 있는 편은 문장이 바뀌는 그 순간에만, 없는 편은 0.12초마다 고쳐 쓴다 */
+      var gvKey = '';
+      USN.clock.on(function(t, a){ if (!captionOn) return; var i = ROME.cur(), C = !a.paused && !a.ended && USN.cues(i), k = a.paused + '|' + a.ended + '|' + i + '|' + (C ? 'c' + USN.cueAt(C, t) : 'f' + Math.floor(t / .12)); if (k !== gvKey){ gvKey = k; gvCapUpdate(); } });
     }
     document.addEventListener('rome:scene', function(){ setTimeout(gvCapUpdate, 30); });
     if (window.MutationObserver){
@@ -12417,7 +12471,7 @@ function computeObstacles(){
   add(document.getElementById('timelinePanel'), 3);
   add(document.getElementById('vocPanel'), 4);
   add(document.getElementById('zoomGauge'), 3);
-  ['.usn-cap','.usn-chips','.usn-quad','.usn-wm','.usn-tfold'].forEach(function(s){ add(document.querySelector('#usnRoot '+s), 4); });   /* 공용 셸: 캡슐·카메라 단추·2×2·서명과 경계 자료 출처·상단 접기 */
+  ['.usn-cap','.usn-chips','.usn-quad','.usn-wm','.usn-src','.usn-tfold'].forEach(function(s){ add(document.querySelector('#usnRoot '+s), 4); });   /* 공용 셸: 캡슐·카메라 단추·2×2·서명과 경계 자료 출처·상단 접기 */
   state.obstacles=arr;
 }
 function buildOverlay(i){
@@ -13560,15 +13614,15 @@ function mvObstacles(){
   if(root.classList.contains('ux-land')){ state.obstacles=[{x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70}]; return; }
   add('#sgStage.on-map',4);
   add('#stagePick',4); add('.top',2,true); add('#mvTabs',5); add('#mapCtrl',5); add('#usnRoot .usn-quad',5); add('#mvAuto',5); add('#gvCap',4); add('#legend',4); add('.stage-col .wm',2); add('.stage-col .wm-src',2); add('#globeStatus.on',2);
-  add('#usnRoot .usn-cap',4); add('#usnRoot .usn-chips',4); add('#usnRoot .usn-wm',4); add('#usnRoot .usn-tfold',3); add('#speechBar.on',3);   /* 지명이 상단 캡슐·서명과 경계 자료 출처·접기 단추, 명대사에 깔리지 않게 */
+  add('#usnRoot .usn-cap',4); add('#usnRoot .usn-chips',4); add('#usnRoot .usn-wm',4); add('#usnRoot .usn-src',4); add('#usnRoot .usn-tfold',3); add('#speechBar.on',3);   /* 지명이 상단 캡슐·서명과 경계 자료 출처·접기 단추, 명대사에 깔리지 않게 */
   add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3);
   if(fs){ add('#gvFooter',4); add('#dock',2); }
   state.obstacles=arr;
 }
 /* 상단·하단을 접거나 단추가 숨었다 나오면 이름표가 피할 자리도 바뀐다. 자리가 달라진 때만 다시 놓는다. 감상·탐험은 아래 obsCheck 가 맡는다 */
-var obsSig=''; setInterval(function(){ if(document.hidden||state.mode!=='3d'||mv()&&EP.globe.camera!=='region') return; var g=['#gvCap','#legend','#sgStage','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-wm','#usnRoot .usn-tfold'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden') return '0'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(n){ return Math.round(n/3); }).join(); }).join('|'); if(g===obsSig) return; obsSig=g; try{ if(mv()){ mvObstacles(); mvReplace=true; } else computeObstacles(); }catch(e){ return; } state.overlayDirty=true; state.dirty=true; },250);
+var obsSig=''; setInterval(function(){ if(document.hidden||state.mode!=='3d'||mv()&&EP.globe.camera!=='region') return; var g=['#gvCap','#legend','#sgStage','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-wm','#usnRoot .usn-src','#usnRoot .usn-tfold'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden') return '0'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(n){ return Math.round(n/3); }).join(); }).join('|'); if(g===obsSig) return; obsSig=g; try{ if(mv()){ mvObstacles(); mvReplace=true; } else computeObstacles(); }catch(e){ return; } state.overlayDirty=true; state.dirty=true; },250);
 /* 자막 줄 수, 숨는 단추, 서명처럼 지도 위 물건이 움직이면 이름표 자리를 다시 고른다. 좁은 지역 무대(camera "region")는 아래에 자기 것이 있다 */
-function obsCheck(){ if(document.hidden||state.mode!=='3d'||!mv()||EP.globe.camera==='region') return; var g=['#gvCap','#gvCapMain','#dock','#legend','#stagePick','#speechBar.on','#timelinePanel','#vocPanel','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-wm','#usnRoot .usn-tfold','#sgStage'].map(function(d){ var e=document.querySelector(d), o=e&&getComputedStyle(e); if(!e||o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '-'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(v){ return Math.round(v/3); }).join(); }).join('|');
+function obsCheck(){ if(document.hidden||state.mode!=='3d'||!mv()||EP.globe.camera==='region') return; var g=['#gvCap','#gvCapMain','#dock','#legend','#stagePick','#speechBar.on','#timelinePanel','#vocPanel','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-wm','#usnRoot .usn-src','#usnRoot .usn-tfold','#sgStage'].map(function(d){ var e=document.querySelector(d), o=e&&getComputedStyle(e); if(!e||o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '-'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(v){ return Math.round(v/3); }).join(); }).join('|');
   if(g===state.obS) return; state.obS=g; mvObstacles(); mvReplace=true; try{ mvUpdateOverlay(); }catch(e){} mvReplace=true; state.overlayDirty=true; state.dirty=true; }
 setInterval(function(){ obsCheck(); if(!state.capMO){ var m=document.getElementById('gvCapMain'); if(m){ state.capMO=new MutationObserver(obsCheck); state.capMO.observe(m,{childList:true,characterData:true,subtree:true}); } } },150);
 function mvLayoutOverlay(){
@@ -13801,6 +13855,8 @@ var MV2API={
     if(state.mode==='3d'&&mv()){ mvClasses(); mvMeasure(); mvReplace=true; mvUpdateOverlay(); mvReplace=true; if(state.view==='auto'&&!state.camFree) mvAim(false); } else if(state.mode==='3d'&&!state.userCam) focusScene(state.cur,false,true); state.dirty=true; state.animUntil=nowMs()+6000; },
   pad:function(p){ if(STEP&&state.H>8&&state.H<320&&!root.classList.contains('ux-land')) p={t:p.t,r:p.r,b:Math.min(p.b,30),l:p.l}; /* 낮은 화면은 자막 뒤까지 쓴다 */ var o=state.pad; if(o.t!==p.t||o.r!==p.r||o.b!==p.b||o.l!==p.l){ state.pad=p; if(state.mode==='3d') mvLayoutOverlay(); } },
   keep:function(fn){ state.keep=fn||null; },
+  /* 장면 크로스페이드용: 지금 목표 구도로 바로 옮겨 한 장 그린다. 사용자가 자동 카메라를 껐으면 시점은 그대로 둔다 */
+  cut:function(){ if(state.mode!=='3d') return; if(!state.camFree||exploring()){ if(mv()||stFollow(state.cur)) mvAim(true); else focusScene(state.cur,true,true); } mvReplace=true; state.dirty=true; state.overlayDirty=true; paintNow(); },
   reframe:function(){ if(state.mode==='3d'){ if(mv()||stFollow(state.cur)) mvAim(false); else focusScene(state.cur,false,true); } },
   look:function(){ mvAim(false); }, aim:function(now){ if(!state.camFree) mvAim(!!now); },
   follow:function(){ state.camFree=false; mvAim(false); mvEmit(); return state.camFree; },
@@ -14532,7 +14588,7 @@ mvClasses=function(){
     mvText(it);
   });
 };
-setInterval(function(){ if(document.hidden||state.mode!=='3d') return; var g=spkOn()+['#gvCap','#legend','#dock','#goldChip','#tgPill','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-wm'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '|0'; var q=e.getBoundingClientRect(); return '|'+Math.round(q.left/3)+','+Math.round(q.top/3)+','+Math.round(q.width/3)+','+Math.round(q.height/3); }).join(''); if(g===state.spkS) return; state.spkS=g; mvObstacles(); mvReplace=true; try{ mvUpdateOverlay(); }catch(e){} mvReplace=true; state.dirty=true; },120);
+setInterval(function(){ if(document.hidden||state.mode!=='3d') return; var g=spkOn()+['#gvCap','#legend','#dock','#goldChip','#tgPill','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-wm','#usnRoot .usn-src'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '|0'; var q=e.getBoundingClientRect(); return '|'+Math.round(q.left/3)+','+Math.round(q.top/3)+','+Math.round(q.width/3)+','+Math.round(q.height/3); }).join(''); if(g===state.spkS) return; state.spkS=g; mvObstacles(); mvReplace=true; try{ mvUpdateOverlay(); }catch(e){} mvReplace=true; state.dirty=true; },120);
 spkOn=function(){ var e=document.getElementById('speechBar'); if(!e||!e.firstChild) return 0; var c=getComputedStyle(e); return c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.04?Math.round(e.getBoundingClientRect().top)+1e4:0; };
 mvObstacles=function(){
   var mb=mapbox.getBoundingClientRect(), arr=[], sy=window.pageYOffset||0, fs=root.classList.contains('ux-fs'), land=root.classList.contains('ux-land');
@@ -14548,7 +14604,7 @@ mvObstacles=function(){
   if(land) arr.push({x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70});
   add('.top',2,true); add('#mapCtrl',5); add('#usnRoot .usn-quad',5); add('#mvAuto',5); add('#gvCap',9); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
   if(spkOn()) add('#speechBar',3);
-  add('#usnRoot .usn-cap',3); add('#usnRoot .usn-chips',3); add('#usnRoot .usn-wm',4); add('#usnRoot .usn-tfold',3);   /* 공용 셸의 상단 캡슐·카메라 단추·서명 */
+  add('#usnRoot .usn-cap',3); add('#usnRoot .usn-chips',3); add('#usnRoot .usn-wm',4); add('#usnRoot .usn-src',4); add('#usnRoot .usn-tfold',3);   /* 공용 셸의 상단 캡슐·카메라 단추·서명 */
   add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3); add('#sgStage.on-map',3); add('#mapbox > .hyb-rs',2);
   if(fs&&!land&&!root.classList.contains('cap-off')) arr.push({x:0,y:state.H-74,w:state.W,h:74});   /* 하단 바가 사라지면 자막이 이 자리로 내려온다. 옮겨 오는 순간에도 이름표가 없게 늘 비워 둔다 */
   if(fs){ add('#gvFooter',4); add('#dock',2); add('#fsWm',2); add('#tgPill',3); } else if(!mv2()) add('#tgPill',3);
@@ -15866,7 +15922,7 @@ function fsDockVar(){
 function resetAll(){
   try {
     Object.keys(localStorage).forEach(function(k){
-      if (/^docent_/.test(k) || (/^usannote_/.test(k) && k !== 'usannote_vocab_v1')) localStorage.removeItem(k);
+      if (/^docent_/.test(k) || (/^usannote_/.test(k) && k !== 'usannote_vocab_v1' && k !== 'usannote_quotes_v1')) localStorage.removeItem(k);
     });
   } catch (e) {}
   location.reload();
@@ -18813,105 +18869,62 @@ function uxTapPlayInit(){
   }, true);
 }
 
-/* ⑨-4 위인 인용 자막 — 최소 5.5초 + 글자수 비례(초당 5.5자, 최대 12초) · 1탭 고정 · ✓ 읽음 닫기 */
+/* ⑨-4 명언 배너의 단추 둘: 별표(명언집에 담기·빼기)와 OFF. 배너는 읽을 시간이 지나면 저절로 사라진다
+   OFF 를 누르면 모든 지도에서 명언이 뜨지 않는다. 다시 켜는 곳은 ⚙ 설정의 '명언' 스위치뿐이다(localStorage 'usannote_quotes_off' = '1')
+   담은 명언은 localStorage 'usannote_quotes_v1' 에 [{ id, at }] 로 남는다. id 는 assets/quotes.json 의 id, at 은 담은 때(ms), 새로 담은 것이 뒤.
+   명언집 화면은 USAN_QUOTES.list() 로 읽고, 바뀌면 window 의 'usannote:quotes' 를 듣는다. 다른 탭에서 바뀐 것은 storage 이벤트로 온다 */
+window.USAN_QUOTES = window.USAN_QUOTES || (function(){
+  var K = 'usannote_quotes_v1';
+  function list(){ try { var a = JSON.parse(localStorage.getItem(K) || '[]'); return Array.isArray(a) ? a.filter(function(x){ return x && typeof x.id === 'string'; }) : []; } catch (e) { return []; } }
+  function has(id){ return list().some(function(x){ return x.id === id; }); }
+  function toggle(id){
+    var a = list(), n = a.filter(function(x){ return x.id !== id; }), on = n.length === a.length;
+    if (on) n.push({ id: id, at: Date.now() });
+    try { localStorage.setItem(K, JSON.stringify(n)); } catch (e) { return !on; }
+    window.dispatchEvent(new CustomEvent('usannote:quotes', { detail: { id: id, on: on } }));
+    return on;
+  }
+  /* off() 는 꺼져 있는지, off(true|false) 는 끄고 켠다 */
+  var O = 'usannote_quotes_off', gone = false; try { gone = localStorage.getItem(O) === '1'; } catch (e) {}
+  function mark(){ document.documentElement.classList.toggle('usn-noquote', gone); }
+  function off(v){
+    if (v === undefined) return gone;
+    if (gone !== !!v){ gone = !!v; try { if (gone) localStorage.setItem(O, '1'); else localStorage.removeItem(O); } catch (e) {} mark(); window.dispatchEvent(new CustomEvent('usannote:quotes-off', { detail: { off: gone } })); }
+    return gone;
+  }
+  window.addEventListener('storage', function(e){ if (e.key === O) off(e.newValue === '1'); });
+  mark();
+  return { key: K, list: list, has: has, toggle: toggle, off: off };
+})();
 function uxQuoteInit(){
   var sb = doc.getElementById('speechBar'); if (!sb) return;
-  var MIN_MS = 5500, MAX_MS = 12000, CPS = 5.5;
-  var shownAt = 0, minMs = MIN_MS, pinned = false, dismissed = false, hold = false, holdT = 0, skipHold = false;
-  var REST = { ko: ['고정', '읽음 ✓'], en: ['Pin', 'Done ✓'], ja: ['固定', '確認 ✓'], 'zh-TW': ['固定', '確認 ✓'], 'zh-CN': ['固定', '确认 ✓'] };
-  function T2(){ return REST[root.getAttribute('lang') || 'ko'] || REST.ko; }
-  function sig(){ var l = sb.querySelector('.sbl'); return l ? (l.textContent || '') : ''; }
-  function calcMinMs(){
-    var chars = sig().replace(/\s+/g, ' ').trim().length;
-    return Math.max(MIN_MS, Math.min(MAX_MS, Math.ceil(chars * 1000 / CPS)));
+  var T2 = { ko: ['명언집에 추가', '명언집에서 빼기'], en: ['Save quote', 'Remove saved quote'], ja: ['名言を保存', '保存した名言を削除'], 'zh-TW': ['收藏名言', '取消收藏'], 'zh-CN': ['收藏名言', '取消收藏'] };
+  var TO = { ko: '명언 끄기', en: 'Turn quotes off', ja: '名言をオフ', 'zh-TW': '關閉名言', 'zh-CN': '关闭名言' };
+  function id(){ var p = sb.querySelector('.pt'); return p ? p.getAttribute('data-qid') || '' : ''; }
+  function paint(){
+    var b = sb.querySelector('.ux-q-star'); if (!b) return;
+    var on = window.USAN_QUOTES.has(id()), t = (T2[root.getAttribute('lang')] || T2.ko)[on ? 1 : 0];
+    b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', t); b.title = t;
+    var o = sb.querySelector('.ux-q-off'), u = TO[root.getAttribute('lang')] || TO.ko; if (o){ o.setAttribute('aria-label', u); o.title = u; }
   }
-  function syncLabels(){
-    var p = sb.querySelector('#uxQuotePin'), ok = sb.querySelector('#uxQuoteOk'); var tt = T2();
-    if (p){ p.innerHTML = (pinned ? '<svg class="ua-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></svg> ' : '') + tt[0]; p.setAttribute('aria-pressed', pinned ? 'true' : 'false'); p.setAttribute('aria-label', pinned ? '인용 자막 고정 해제' : '인용 자막 고정 — 끝까지 읽기'); }
-    if (ok){ ok.textContent = tt[1]; ok.setAttribute('aria-label', '읽음 확인 — 인용 자막 닫기'); }
+  function add(){
+    if (!id() || sb.querySelector('.ux-q-star')) return;
+    var b = doc.createElement('button'); b.type = 'button'; b.className = 'ux-q-star';
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg>';
+    var o = doc.createElement('button'); o.type = 'button'; o.className = 'ux-q-off'; o.innerHTML = '<span>OFF</span>';
+    sb.appendChild(b); sb.appendChild(o); paint();
   }
-  function setHold(on){
-    if (on){ if (!hold){ hold = true; sb.classList.add('ux-quote-hold'); } }
-    else { if (hold){ hold = false; sb.classList.remove('ux-quote-hold'); } clearTimeout(holdT); holdT = 0; }
-  }
-  function injectCtl(){
-    if (sb.querySelector('.ux-q-ctl')) return;
-    var ctl = doc.createElement('div'); ctl.className = 'ux-q-ctl';
-    ctl.innerHTML = '<button type="button" id="uxQuotePin" aria-pressed="false"></button><button type="button" id="uxQuoteOk"></button>';
-    sb.appendChild(ctl);
-    ctl.querySelector('#uxQuotePin').addEventListener('click', function(ev){ ev.stopPropagation(); setPinned(!pinned); });
-    ctl.querySelector('#uxQuoteOk').addEventListener('click', function(ev){ ev.stopPropagation(); dismiss(); });
-    syncLabels();
-  }
-  function scheduleHold(){
-    clearTimeout(holdT); holdT = 0;
-    var left = minMs - (Date.now() - shownAt);
-    if (left <= 0){ if (!pinned && !sb.classList.contains('on')) setHold(false); return; }
-    holdT = setTimeout(function(){ holdT = 0; if (!pinned && !sb.classList.contains('on')) setHold(false); }, left + 40);
-  }
-  function setPinned(v){
-    pinned = !!v;
-    sb.classList.toggle('ux-quote-pinned', pinned);
-    if (pinned){ setHold(true); clearTimeout(holdT); holdT = 0; }
-    else if (!sb.classList.contains('on')){ if (Date.now() - shownAt >= minMs) setHold(false); else scheduleHold(); }
-    syncLabels();
-  }
-  function dismiss(){
-    dismissed = true; pinned = false; sb.classList.remove('ux-quote-pinned');
-    setHold(false); sb.classList.add('ux-quote-dismissed');
-    sb.classList.remove('on'); sb.setAttribute('aria-hidden', 'true');
-    try { var qb = doc.getElementById('quoteBtn'); if (qb) qb.setAttribute('aria-pressed', 'false'); } catch (e) {}
-    syncLabels();
-  }
-  var prevSig = '', prevOn = sb.classList.contains('on');
-  function onNewQuote(){
-    shownAt = Date.now(); minMs = calcMinMs(); pinned = false; dismissed = false;
-    sb.classList.remove('ux-quote-pinned'); sb.classList.remove('ux-quote-dismissed');
-    clearTimeout(holdT); holdT = 0;
-    injectCtl();
-  }
-  function onMutations(){
-    var hasOn = sb.classList.contains('on');
-    var s = sig();
-    if (s && s !== prevSig){ prevSig = s; onNewQuote(); }
-    if (hasOn && !prevOn){
-      if (dismissed){ prevOn = false; sb.classList.remove('on'); sb.setAttribute('aria-hidden', 'true'); return; }
-      shownAt = Date.now(); minMs = calcMinMs(); setHold(false);
-    } else if (!hasOn && prevOn){
-      if (skipHold){ skipHold = false; }
-      else if (!dismissed){
-        if (pinned) setHold(true);
-        else if (Date.now() - shownAt < minMs){ setHold(true); scheduleHold(); }
-      }
-    }
-    prevOn = sb.classList.contains('on');
-  }
-  try { new MutationObserver(onMutations).observe(sb, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true, characterData: true }); } catch (e) {}
-  /* 자막 바 1탭 = 고정 토글 */
+  new MutationObserver(add).observe(sb, { childList: true });
   sb.addEventListener('click', function(ev){
-    if (ev.target && ev.target.closest && ev.target.closest('.ux-q-ctl button')) return;
-    if (!(sb.classList.contains('on') || hold)) return;
+    if (!sb.classList.contains('on')) return;
     ev.preventDefault(); ev.stopPropagation();
-    setPinned(!pinned);
+    if (ev.target.closest('.ux-q-star')){ window.USAN_QUOTES.toggle(id()); paint(); }
+    else if (ev.target.closest('.ux-q-off')) window.USAN_QUOTES.off(true);
+    else sb.classList.toggle('usn-qopen');   /* 글을 누르면 날짜와 설명까지 펼친다 */
   }, true);
-  doc.addEventListener('click', function(ev){
-    var qb = ev.target && ev.target.closest && ev.target.closest('#quoteBtn');
-    if (qb){ skipHold = true; setTimeout(function(){ skipHold = false; }, 450); }
-  }, true);
-  doc.addEventListener('rome:scene', function(){
-    pinned = false; dismissed = false; setHold(false);
-    sb.classList.remove('ux-quote-pinned', 'ux-quote-dismissed');
-    prevSig = sig(); prevOn = sb.classList.contains('on');
-  });
-  /* ✓ 로 닫아 둔 인용도 음성을 다시 재생/탐색하면 다시 보여 준다 */
-  (function(){
-    var au = doc.getElementById('docentAudio');
-    if (!au) return;
-    ['play', 'seeked'].forEach(function(t){
-      au.addEventListener(t, function(){ if (dismissed){ dismissed = false; sb.classList.remove('ux-quote-dismissed'); } });
-    });
-  })();
-  syncLabels();
+  window.addEventListener('usannote:quotes', paint); window.addEventListener('storage', function(e){ if (!e.key || e.key === window.USAN_QUOTES.key) paint(); });
+  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  add();
 }
 
 /* ⑨-5 핀 배지 숫자 정중앙 — CSS transform-box 대신 JS 가 SVG transform 속성(자기 중심 기준 0.82배)으로 적용 */
@@ -19059,7 +19072,7 @@ function stepOf(i){ return $('#steps .step[data-era="'+i+'"]')||$$('#steps .step
 function nameOf(i){ var b=stepOf(i), t=b?[$('b',b),$('span',b)].map(function(e){ return e?e.textContent:''; }).join(' '):''; return t.replace(/\s+/g,' ').trim(); }
 function playing(){ var a=audio(); return !!(a&&!a.paused&&!a.ended); }
 function audioF(){ var a=audio(); return a&&aScene===cur()&&isFinite(a.duration)&&a.duration>0&&(a.currentTime>0||!a.paused)?clamp(a.currentTime/a.duration,0,1):null; }
-function frac(){ var c=cur(), s=siege(), f; if(s&&s.scene===c){ var st=s.state(); if(st.gate) return st.p; f=audioF(); return f==null?1:f; } var g=dg(); if(g&&g.on) return clamp(g.pct/100,0,1); f=audioF(); if(g&&g.pct>=100) return f==null?1:f; return f!=null?f:(hold&&hold.i===c?hold.f:0); }
+function frac(){ var c=cur(), s=siege(), f; if(s&&s.scene===c){ var st=s.state(); if(st.gate) return st.p; f=audioF(); return f==null?1:f; } var g=dg(); if(g&&g.on) return clamp(g.pct/100,0,1); f=audioF(); if(g&&g.pct>=100) return f==null?(($('#docentAllBtn')||{getAttribute:function(){}}).getAttribute('data-on')==='true'?0:1):f; return f!=null?f:(hold&&hold.i===c?hold.f:0); }
 function tlInit(){ var g=doc.getElementById('uxPlayGauge'), h=doc.getElementById('uxPgHit'); if(!g||!h) return false; tl={g:g,hit:h,track:doc.getElementById('uxPgTrack'),tip:doc.getElementById('uxPgTip'),b:$$('.ux-pg-seg b',g),w:$$('.ux-pg-seg',g).map(function(e){ return parseFloat(e.style.flexGrow)||25; })};
   tl.w0=tl.w.reduce(function(a,b){ return a+b; },0); g.classList.add('tl');
   /* 원래의 눌림 처리(구간 첫머리로만 건너뜀)보다 먼저 받는다 */
