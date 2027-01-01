@@ -106,6 +106,8 @@ SPEC = {
     'S20': ('지도 명언은 머리글 바로 아래 얇은 배너: 지도 가운데 60% 를 0% 가림, 버튼은 별표와 OFF', r'^S20'),
     'S21': ('지도 장면 전환은 0.3~0.5초 크로스페이드 한 번: 단계 되돌아감·보이는 카메라 튐·재마운트 0', r'^S21'),
     'S22': ('장면 안내 글("모식 재현")은 3D 화면 왼쪽 위: 네 화면 × 5개국어에서 화면 세로 25% 안, ⚙·머리글·지점 단추와 겹침 0, 문구와 모양은 assets/shell/usn-note.js 한 곳', r'^S22'),
+    'S24': ('지도 카메라 고정: ⚙ 안의 스위치, 켠 동안만 반투명 미니 조이스틱과 ↺ 기본 구도, 장면이 바뀌어도 구도 변화 0px, 서명·자막·안내 글과 겹침 0(세 화면 × 5개국어)', r'^S24'),
+    'S25': ('지도 사진 저장·녹화: ⚙ 안의 단추, 저장본에 조작 단추 0개, usannote.com 서명(작품 색 60% 우산)이 언제나 들어감', r'^S25'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1821,6 +1823,159 @@ async def note_spec(pw, args, R, base, pg, rels):
         await b.close()
 
 
+# 카메라 고정(S24)과 사진 저장·녹화(S25). 단추를 실제로 눌러 구도를 잡고, 저장된 파일의 화소에서 서명을 찾는다
+CAM_TX = dict(zip(LANGS, ('카메라 고정', 'Camera lock', 'カメラ固定', '鏡頭固定', '镜头固定')))
+CAM_SET = "() => { if (!document.querySelector('.usn-set')) document.querySelector('.usn-cap [data-k=\"set\"]').click(); const s = document.querySelector('.usn-set'), wide = e => { const r = document.createRange(); r.selectNodeContents(e); const a = r.getBoundingClientRect(), q = e.closest('button,.usn-row').getBoundingClientRect(); return a.left < q.left - .5 || a.right > q.right + .5; }, b = [...s.querySelectorAll('b,small,span')].filter(e => e.textContent.trim() && wide(e)); const r = s.getBoundingClientRect(); return { sw: [...s.querySelectorAll('.usn-sw')].map(e => e.getAttribute('aria-label')), shoot: s.querySelectorAll('.usn-shoot button').length, cut: b.map(e => e.textContent.trim().slice(0, 20)), out: r.left < -.5 || r.right > innerWidth + .5 || r.bottom > innerHeight + .5 }; }"
+CAM_JOY = """() => { const R = document.documentElement, W = innerWidth, H = innerHeight, j = document.querySelector('.usn-joy'); if (!j) return null;
+  const seen = e => { if (!e.getClientRects().length) return false; let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n); o *= +c.opacity; if (c.visibility === 'hidden' || o < .06) return false; } return true; };
+  const box = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; }, st = j.querySelector('.usn-stick'), hm = j.querySelector('.usn-home'), hit = [];
+  const lines = e => { const o = []; for (const n of [e, ...e.querySelectorAll('*')]) for (const t of n.childNodes) if (t.nodeType === 3 && t.data.trim() && seen(n)) { const r = document.createRange(); r.selectNodeContents(t); for (const q of r.getClientRects()) o.push({ l: q.left, t: q.top, r: q.right, b: q.bottom }); } return o; };
+  const list = [['서명', '.usn-wm'], ['경계 출처', '.usn-src'], ['⚙', '.usn-cap .usn-gear-b'], ['머리글', '.top'], ['안내 글', '.usn-scene-note'], ['명언', '#speechBar.on'], ['범례', '#legend'], ['지점 단추', '#stagePick'], ['거리 칩', '.usn-chips > *'], ['2×2', '.usn-quad'], ['하단 바', '#dock'], ['연표 창', '#timelinePanel'], ['상단 접기', '.usn-tfold']];
+  for (const k of [st, hm]) { const a = box(k); const t = (n, x) => { if (x.l < a.r - .5 && x.r > a.l + .5 && x.t < a.b - .5 && x.b > a.t + .5) hit.push(n); }; for (const [n, q] of list) for (const e of document.querySelectorAll(q)) if (seen(e)) t(n, box(e)); const c = document.querySelector('#gvCap'); if (c) lines(c).forEach(x => t('자막', x)); }
+  const a = box(st), b = box(hm), m = box(document.querySelector('#mapbox'));
+  return { on: seen(st), size: Math.round(a.r - a.l), op: +getComputedStyle(st).opacity, hit: [...new Set(hit)], out: Math.min(a.l, b.l) < m.l || Math.max(a.r, b.r) > m.r + .5 || Math.min(a.t, b.t) < Math.max(0, m.t) || a.b > Math.min(H, m.b) + .5, cut: (q => q.right > b.r - 4 || q.width < 8)(hm.querySelector('span').getBoundingClientRect()), home: hm.textContent.trim(), at: [(a.l + a.r) / 2, (a.t + a.b) / 2] }; }"""
+CAM_AT = "() => { const q = EXPLORATION_GLOBE.sg.proj(__qaLL[0], __qaLL[1]); return [q.x, q.y]; }"
+
+
+def mark_in(im, mark, k, want):
+    """저장된 그림에서 우산 안쪽이 작품 색 60% 인지: 우산 한가운데 = 바탕 40% + 색 60%. 바탕은 우산 바로 왼쪽과 오른쪽 위에서 읽는다"""
+    B = (mark['b'] - mark['t']) * k
+    x, y = mark['l'] * k, mark['t'] * k
+    def px(u, v):
+        q = im.crop([int(x + B * u / 64) - 1, int(y + B * v / 64) - 1, int(x + B * u / 64) + 2, int(y + B * v / 64) + 2]).resize((1, 1)).getpixel((0, 0))
+        return q[:3]
+    c, bg = px(32, 29), [sum(v) / 3 for v in zip(px(8, 30), px(56, 30), px(32, 10))]
+    w = [int(want[i:i + 2], 16) for i in (1, 3, 5)]
+    return max(abs(c[i] - (bg[i] * .4 + w[i] * .6)) for i in range(3))
+
+
+async def cam_spec(pw, args, R, base, pg):
+    """S24 · S25. 한국어는 세 모드를 모두 열고, 다른 언어는 글이 달라지는 영상 모드만 본다"""
+    from PIL import Image
+    tag, bad, cap, n = '%s (%s)' % (pg['name'], pg['path']), [], [], 0
+    C = json.load(open(os.path.join(args.root, 'assets/theme-map.json'), encoding='utf-8'))['categories']
+    want = C.get(genre_of(args.root, pg['path']), {}).get('color', '#000000')
+    b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+    try:
+        for l, (mode, ko) in [('ko', m) for m in BAR_MODES] + [(x, BAR_MODES[0]) for x in LANGS[1:]]:
+            c = await b.new_context(viewport=dict(width=390, height=844), is_mobile=True, has_touch=True)
+            await c.add_init_script("try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usan_lang','%s');localStorage.setItem('usannote_mv2_mode_v1','%s')}catch(e){}" % (l, mode))
+            p = await c.new_page()
+            await p.goto(base.rstrip('/') + '/' + pg['path'], wait_until='load', timeout=180000)
+            if await p.evaluate('!!window.__qaStub') and not await p.evaluate("!!document.querySelector('.usn-joy')"):
+                R.add('규격', RED, tag, 'S24 카메라 고정이 없음', '공용 셸(assets/shell/usn-shell.js)의 카메라 고정을 쓰세요.')
+                R.add('규격', RED, tag, 'S25 사진 저장·녹화가 없음', '공용 셸의 사진 저장과 녹화를 쓰세요.')
+                return
+            await p.wait_for_function("window.EXPLORATION_GLOBE && EXPLORATION_GLOBE.v2 && document.querySelector('.usn-joy') && /(^| )mv-(sc-)?ready( |$)/.test(document.documentElement.className) && !document.documentElement.classList.contains('us-boot')", timeout=180000)
+            await p.wait_for_timeout(1500)
+            where = '%s %s' % (ko, LANG_KO[l])
+            await p.evaluate("() => { window.__qaHush = setInterval(() => { try { if (window.USAN_DGATE && USAN_DGATE.pause) USAN_DGATE.pause(); } catch (e) {} document.querySelectorAll('audio').forEach(a => a.pause()); }, 200); }")      # 재생이 이어지면 3D 컷신이 지도를 덮는 동안 조이스틱이 쉬므로, 재는 동안은 멈춰 둔다
+            if (await p.evaluate(CAM_JOY))['on']:
+                bad.append(where + ': 고정을 켜지 않았는데 조이스틱이 보임')
+            for w, h in BAR_VIEWS:
+                await p.set_viewport_size(dict(width=w, height=h))
+                await p.wait_for_timeout(700)
+                s = await p.evaluate(CAM_SET)
+                at = '%d×%d %s' % (w, h, where)
+                bad += ['%s: 설정에 %s 스위치 없음' % (at, CAM_TX[l])] if CAM_TX[l] not in s['sw'] else []
+                bad += ['%s: 설정 창 글자 잘림 %s' % (at, ', '.join(s['cut']))] if s['cut'] else []
+                bad += [at + ': 설정 창이 화면을 벗어남'] if s['out'] else []
+                cap += [at + ': 설정에 녹화·사진 저장 단추 없음'] if s['shoot'] != 2 else []
+                await p.evaluate(CAM_SET)
+                if (w, h) == BAR_VIEWS[0]:
+                    await p.evaluate("t => document.querySelector('.usn-set .usn-sw[aria-label=\"' + t + '\"]').click()", CAM_TX[l])
+                await p.evaluate("() => document.querySelector('.usn-cap [data-k=\"set\"]').click()")
+                await p.evaluate("() => { scrollTo(0, 0); document.documentElement.classList.remove('usn-quiet', 'ov-idle'); window.dispatchEvent(new Event('resize')); }")
+                for t in range(12):
+                    await p.wait_for_timeout(450)
+                    await p.evaluate("() => document.documentElement.classList.remove('usn-quiet', 'ov-idle')")
+                    await p.wait_for_timeout(50)
+                    d = await p.evaluate(CAM_JOY)
+                    why = [x for x in ('조이스틱이 보이지 않음' if not d['on'] else '', '지름 %dpx(48~72px)' % d['size'] if not 48 <= d['size'] <= 72 else '', '반투명이 아님(%.2f)' % d['op'] if d['op'] > .85 else '',
+                                       '·'.join(d['hit']) + ' 와 겹침' if d['hit'] else '', '지도 밖으로 나감' if d['out'] else '', '글자 잘림' if d['cut'] or not d['home'] else '') if x]
+                    if t and not why:
+                        break
+                n += 1
+                bad += ['%s: %s' % (at, ', '.join(why))] if why else []
+            await p.set_viewport_size(dict(width=390, height=844))
+            await p.wait_for_timeout(800)
+            if l == 'ko':
+                # 조이스틱으로 잡은 구도가 장면을 넘기고 재생해도 그대로인지
+                x, y = 0, 0
+                for t in range(20):                               # 화면 크기를 바꾼 뒤 자리를 잡을 때까지. 마우스를 움직여 숨은 조작부를 깨운다
+                    await p.mouse.move(40 + t % 2 * 9, 300)
+                    await p.wait_for_timeout(300)
+                    d = await p.evaluate(CAM_JOY)
+                    x, y, was = *d['at'], [x, y]
+                    if t > 2 and d['on'] and was == [x, y]:
+                        break
+                v0 = await p.evaluate('EXPLORATION_GLOBE.v2.pose()')
+                await p.mouse.move(x, y); await p.mouse.down(); await p.mouse.move(x + 22, y - 12, steps=3); await p.wait_for_timeout(900); await p.mouse.up()
+                await p.wait_for_timeout(500)
+                v1 = await p.evaluate('EXPLORATION_GLOBE.v2.pose()')
+                if not (v1[0] > v0[0] and v1[1] > v0[1]):
+                    bad.append('%s: 조이스틱을 오른쪽 위로 밀어도 지도가 따라오지 않음(%s → %s)' % (where, [round(q, 2) for q in v0], [round(q, 2) for q in v1]))
+                await p.evaluate('() => { const v = EXPLORATION_GLOBE.v2.pose(); window.__qaLL = [v[0] + 2, v[1] + 2]; }')
+                a = await p.evaluate(CAM_AT)
+                far, seen = 0, set()
+                for e in (1, 2, 0):
+                    await p.evaluate("e => document.querySelector('#steps .step[data-era=\"' + e + '\"]').click()", e)
+                    for _ in range(7):
+                        await p.wait_for_timeout(300)
+                        q = await p.evaluate(CAM_AT)
+                        far = max(far, abs(q[0] - a[0]), abs(q[1] - a[1]))
+                    seen.add(await p.evaluate('ROME.cur()'))
+                if far > 1:
+                    bad.append('%s: 장면을 넘기자 고정한 구도가 %.1fpx 움직임' % (where, far))
+                if len(seen) < 3:
+                    bad.append('%s: 장면이 넘어가지 않아 구도를 확인하지 못함' % where)
+                await p.evaluate("() => document.querySelector('.usn-home').click()")
+                await p.wait_for_timeout(2500)
+                v2 = await p.evaluate("() => ({ p: EXPLORATION_GLOBE.v2.pose(), z: USHELL.zt, on: USHELL.state().pin })")
+                if not v2['on'] or v2['z'] != 1 or max(abs(v2['p'][i] - v1[i]) for i in range(3)) < .05:
+                    bad.append('%s: ↺ 기본 구도가 구도를 되돌리지 않음' % where)
+            if l == 'ko' and mode == 'watch':
+                # 사진 저장과 녹화. 내려받기 대신 파일을 붙들어 화소를 본다
+                await p.evaluate("() => { window.__qaGive = []; let m; Object.defineProperty(window, 'USN_MP4', { configurable: true, get: () => m, set: v => { m = v; m.give = (b, n) => __qaGive.push([b, n]); } }); }")
+                await p.evaluate(CAM_SET)
+                await p.evaluate("() => document.querySelector('.usn-shoot [data-c=\"photo\"]').click()")
+                await p.wait_for_function('window.__qaGive.length > 0', timeout=90000)
+                f = await p.evaluate("async () => { const b = __qaGive[0][0], r = new FileReader(); await new Promise(k => { r.onload = k; r.readAsDataURL(b); }); const s = USN_CAPTURE.state().last, m = document.querySelector('#mapbox').getBoundingClientRect(); return { u: r.result.split(',')[1], n: __qaGive[0][1], m: s.mark, k: s.k, w: m.width, l: m.left, t: m.top }; }")
+                im = Image.open(io.BytesIO(base64.b64decode(f['u']))).convert('RGB')
+                if im.width < f['w'] * 2 or not f['n'].endswith('.png'):
+                    cap.append('사진이 화면의 2배보다 작음: %d×%d' % im.size)
+                m = dict(l=f['m']['l'] - f['l'], t=f['m']['t'] - f['t'], r=f['m']['r'] - f['l'], b=f['m']['b'] - f['t'])
+                off = mark_in(im, m, f['k'], want)
+                if off > 40 or m['r'] * f['k'] < im.width * .8 or m['b'] * f['k'] < im.height * .6:
+                    cap.append('사진 오른쪽 아래에 작품 색 60%% 우산 서명이 없음(색 차이 %.0f)' % off)
+                await p.evaluate(CAM_SET)
+                await p.evaluate("() => document.querySelector('.usn-shoot [data-c=\"rec\"]').click()")
+                await p.wait_for_function('USN_CAPTURE.state().on && USN_CAPTURE.state().frames > 3', timeout=60000)
+                ui = await p.evaluate("() => ['.usn-joy', '.usn-cap', '.usn-chips', '.usn-quad', '.top', '#dock'].filter(q => { const e = document.querySelector(q); return e && e.getClientRects().length && !/opacity\\(0\\)/.test(getComputedStyle(e).filter); }).concat(document.querySelector('.usn-recbar.on') ? [] : ['정지 단추 없음'])")
+                if ui:
+                    cap.append('녹화 중 화면에 남은 조작부: ' + ', '.join(ui))
+                await p.wait_for_timeout(2500)
+                await p.evaluate("() => document.querySelector('.usn-recbar button').click()")
+                await p.wait_for_function('window.__qaGive.length > 1', timeout=90000)
+                f = await p.evaluate("""async () => { const [b, n] = __qaGive[1], v = document.createElement('video'); v.muted = true; v.src = URL.createObjectURL(b); await new Promise((k, x) => { v.onloadeddata = k; v.onerror = () => x(new Error('영상을 열 수 없음')); }); const at = Math.max(0, (isFinite(v.duration) ? v.duration : 2) - .2); await new Promise(k => { v.onseeked = k; v.currentTime = at; }); const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0);
+                  const s = USN_CAPTURE.state().last, m = document.querySelector('#mapbox').getBoundingClientRect(); return { u: c.toDataURL('image/png').split(',')[1], n, size: b.size, m: s.mark, k: s.k, l: m.left, t: m.top, back: !document.documentElement.classList.contains('usn-rec') }; }""")
+                im = Image.open(io.BytesIO(base64.b64decode(f['u']))).convert('RGB')
+                off = mark_in(im, dict(l=f['m']['l'] - f['l'], t=f['m']['t'] - f['t'], b=f['m']['b'] - f['t']), f['k'], want)
+                if off > 48:
+                    cap.append('영상 오른쪽 아래에 작품 색 60%% 우산 서명이 없음(색 차이 %.0f)' % off)
+                if not re.search(r'\.(mp4|webm)$', f['n']) or f['size'] < 10000 or not f['back']:
+                    cap.append('녹화 저장이 끝나지 않음: %s %d바이트' % (f['n'], f['size']))
+            await p.evaluate("() => document.querySelector('.usn-auto') && USHELL.state().pin && document.querySelector('.usn-auto').click()")
+            await p.wait_for_timeout(500)
+            if (await p.evaluate(CAM_JOY))['on']:
+                bad.append(where + ': 고정을 껐는데 조이스틱이 남음')
+            await c.close()
+    finally:
+        await b.close()
+    R.add('규격', RED if bad else GRN, tag, 'S24 카메라 고정이 규격과 다름 %d곳' % len(bad) if bad else 'S24 카메라 고정 정상', '조이스틱 자리 %d번, 장면 전환 3모드 확인' % n, bad)
+    R.add('규격', RED if cap else GRN, tag, 'S25 사진 저장·녹화가 규격과 다름 %d곳' % len(cap) if cap else 'S25 사진 저장·녹화에 서명 있음', '390×844 에서 사진 1장과 짧은 영상 1개를 실제로 저장해 화소를 확인', cap)
+
+
 async def run_browser(R, args, base, pages):
     from playwright.async_api import async_playwright
     store, sem = {}, asyncio.Semaphore(args.workers)
@@ -1907,6 +2062,20 @@ async def run_browser(R, args, base, pages):
                 R.rows += T.rows
                 print('  장면 안내 글 %s' % ' · '.join(rels), flush=True)
 
+        async def cspec(pg):
+            async with sem:
+                T = Report()
+                for k in range(2):
+                    T = Report()
+                    try:
+                        await asyncio.wait_for(cam_spec(pw, args, T, base, pg), 1500)
+                        break
+                    except Exception as e:                       # 확인하지 못한 것도 막는다
+                        T = Report()
+                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S24 카메라 고정을 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다.', ['%s: %s' % (type(e).__name__, str(e)[:300])])
+                R.rows += T.rows
+                print('  카메라 고정 · 저장 %s' % pg['path'], flush=True)
+
         async def kspec(pg):
             async with sem:
                 T = Report()
@@ -1949,7 +2118,7 @@ async def run_browser(R, args, base, pages):
                     R.rows += T.rows; R.img.update(T.img)
                 except Exception as e:
                     R.add('규격', YEL, '메인 (index.html)', '홈 규격 H01~H07 을 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')])
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[cspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')])
         if args.spec:
             return {}
     for pg in pages:
@@ -3484,7 +3653,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'십자군 전쟁 3D.*\[S12\].*그림 안 서명 채움 없음', 'S13': r'\[S13\].*빠짐 5건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
-            'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
+            'S24': r'규격\|red\|나쁜 지도.*\[S24\] 카메라 고정이 없음', 'S25': r'규격\|red\|나쁜 지도.*\[S25\] 사진 저장·녹화가 없음', 'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
@@ -3544,7 +3713,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S24 과 사진·녹화 S25, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     a.add_argument('--events', default='', help='저장소 밖의 사건 연표 JSON 하나만 T08·T09 로 검사(브라우저 없이)')
     a.add_argument('--timeline', action='store_true', help='연표·지도 원본 자료 T03~T07 만 브라우저 없이 빠르게. 심각한 위반이 있으면 종료 코드 1')
     args = a.parse_args()
