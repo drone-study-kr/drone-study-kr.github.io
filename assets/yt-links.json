@@ -6,6 +6,13 @@
       "published": "2027-01-01T17:00:00+09:00",
       "titles": { "ko": "별의 먼지", "en": "Stardust", "ja": "星の塵", "zh-TW": "星塵", "zh-CN": "星尘" },
       "hooks": { "ko": "빅뱅에서 당신의 손끝까지, 13,800,000,000년", "en": "From the Big Bang to your fingertip, 13,800,000,000 years", "ja": "ビッグバンからあなたの指先まで、13,800,000,000年", "zh-TW": "從大霹靂到你的指尖，13,800,000,000 年", "zh-CN": "从大爆炸到你的指尖，13,800,000,000 年" }
+    },
+    {
+      "map": "roman-empire-map",
+      "id": "V11OQj2r8Fk",
+      "published": "2027-01-02T22:00:00+09:00",
+      "titles": { "ko": "로마 제국", "en": "Roman Empire", "ja": "ローマ帝国", "zh-TW": "羅馬帝國", "zh-CN": "罗马帝国" },
+      "hooks": { "ko": "작은 도시 로마는 어떻게 지중해를 품었는가", "en": "How One City Came to Rule the Mediterranean", "ja": "小さな都市ローマはいかに地中海を制したのか", "zh-TW": "小城羅馬如何擁有整片地中海？", "zh-CN": "小城罗马如何拥有整片地中海？" }
     }
   ],
   "slides": {
