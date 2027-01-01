@@ -11,13 +11,13 @@
 /* ═ 낱겹 ═ life 초 · r0→r1 반지름(몸집의 몫) · up 1초에 떠오르는 높이(몸집) · back 뒤로 물러난 자리 · high 처음 높이 · wide 옆으로 퍼짐 · wind 바람에 밀림 · c 색 · a 짙기 · kind 0 연기(섞기) 1 빛(더하기) 2 물거품 · still 1 이면 멈춰 있어도 나온다 */
 var LAYER = {
   dust:     { life: 1.5, r0: .07, r1: .30, up: .07, back: .40, high: .02, wide: .22, wind: .05, c: [.64, .58, .48], a: .30, kind: 0, soil: 1 },
-  dustWide: { life: 2.3, r0: .09, r1: .44, up: .09, back: .42, high: .03, wide: .30, wind: .07, c: [.66, .60, .50], a: .30, kind: 0, soil: 1 },
+  dustWide: { life: 2.4, r0: .11, r1: .42, up: .09, back: .46, high: .03, wide: .24, wind: .07, c: [.66, .60, .50], a: .42, kind: 0, soil: 1 },
   step:     { life: .8,  r0: .03, r1: .13, up: .05, back: .06, high: .00, wide: .10, wind: .03, c: [.64, .58, .48], a: .22, kind: 0, soil: 1 },
   sand:     { life: 2.0, r0: .06, r1: .34, up: .07, back: .28, high: .02, wide: .24, wind: .10, c: [.82, .68, .46], a: .26, kind: 0, soil: 1 },
-  exhaust:  { life: 1.7, r0: .035, r1: .17, up: .20, back: .40, high: .24, wide: .03, wind: .12, c: [.20, .19, .18], a: .26, kind: 0 },
-  foam:     { life: 1.9, r0: .05, r1: .20, up: .00, back: .36, high: .00, wide: .16, wind: .00, c: [.86, .92, .95], a: .30, kind: 2 },
+  exhaust:  { life: 1.7, r0: .035, r1: .17, up: .20, back: .40, high: .24, wide: .03, wind: .12, c: [.20, .19, .18], a: .34, kind: 0 },
+  foam:     { life: 1.9, r0: .09, r1: .17, up: .00, back: .34, high: -.02, wide: .07, wind: .00, c: [.80, .88, .93], a: .34, kind: 2 },
   bow:      { life: .9,  r0: .04, r1: .13, up: .05, back: -.40, high: .02, wide: .12, wind: .00, c: [.90, .95, .97], a: .26, kind: 2 },
-  funnel:   { life: 3.2, r0: .04, r1: .26, up: .10, back: .05, high: .34, wide: .02, wind: .16, c: [.30, .30, .31], a: .24, kind: 0, still: 1 },
+  funnel:   { life: 3.0, r0: .035, r1: .20, up: .10, back: .04, high: .26, wide: .02, wind: .16, c: [.30, .30, .31], a: .24, kind: 0, still: 1 },
   contrail: { life: 2.0, r0: .030, r1: .075, up: .00, back: .42, high: .00, wide: .00, wind: .00, c: [.92, .95, .98], a: .24, kind: 0, twin: .30 },
   steam:    { life: 2.4, r0: .06, r1: .36, up: .26, back: -.34, high: .42, wide: .02, wind: .08, c: [.94, .95, .96], a: .34, kind: 0 },
   wheel:    { life: .9,  r0: .04, r1: .17, up: .03, back: -.10, high: .04, wide: .26, wind: .02, c: [.92, .94, .95], a: .26, kind: 0 },
@@ -51,7 +51,7 @@ var TABLE = table('TA', function (l) { return [l.life, l.r0, l.r1, l.up]; }) + t
 /* 조각: 안쪽이 고르지 않은 뭉게. 늙을수록 가장자리부터 헤어진다 */
 var FRAG = 'in vec2 vP;in vec4 vC;in vec2 vN;flat in float vK;out vec4 o;\n' +
   'float th(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}float tn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(th(i),th(i+vec2(1,0)),f.x),mix(th(i+vec2(0,1)),th(i+vec2(1,1)),f.x),f.y);}\n' +
-  'void main(){float r=dot(vP,vP);if(r>1.)discard;float g;if(vK>.5&&vK<1.5)g=exp(-r*4.5)*(1.-r);else{float n=tn(vP*1.9+vN.x*37.)*.62+tn(vP*4.3+vN.x*91.)*.38;g=smoothstep(1.,.15,r)*smoothstep(vN.y*.62-.05,vN.y*.62+.42,n+.34*(1.-r));}float a=vC.a*g;if(a<.003)discard;o=vec4(vC.rgb*a*(vK>1.5?1.06:1.),vK>.5&&vK<1.5?0.:a);}';
+  'void main(){float r=dot(vP,vP);if(r>1.)discard;float g;if(vK>.5&&vK<1.5)g=exp(-r*4.5)*(1.-r);else if(vK>1.5)g=exp(-r*2.6)*(1.-r);else{float n=tn(vP*1.9+vN.x*37.)*.62+tn(vP*4.3+vN.x*91.)*.38;g=exp(-r*2.1)*(1.-r)*1.35*smoothstep(vN.y*.62-.05,vN.y*.62+.42,n+.34*(1.-r));}float a=vC.a*g;if(a<.003)discard;o=vec4(vC.rgb*a*(vK>1.5?1.06:1.),vK>.5&&vK<1.5?0.:a);}';
 /* m: t0 t1 s0 s1 · k: 줄 옆 몸집 씨앗 · w: 나타남 · c: 겹A 겹B 흙색번호 밝기 */
 function shader(HEAD, CAMU, PATHU) {
   var S = Object.keys(SOIL).map(function (k) { return 'vec3(' + SOIL[k].map(f).join(',') + ')'; });
@@ -60,7 +60,7 @@ function shader(HEAD, CAMU, PATHU) {
     'float hh(float x){return fract(sin(x*78.233)*43758.5453);}\n' +
     'void main(){int n=int(uN+.5),j=gl_InstanceID%n;bool two=c.y>=0.&&(j&1)==1;int L=int((two?c.y:c.x)+.5);float cnt=c.y>=0.?floor(uN*.5):uN,jj=c.y>=0.?float(j>>1):float(j);vec4 A=TA[L],B=TB[L],D=TD[L];vec4 C=TC[L];' +
     'vec2 v2=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;vP=v2;vK=D.x;float sd=k.w*17.+float(j)*1.37;' +
-    'float cyc=uT/A.x+jj/cnt+k.w,u=fract(cyc),id=floor(cyc),te=uT-u*A.x;bool burst=D.y>1.5;if(burst){float g=max(m.y-m.x,.01);u=(uT-m.x-hh(sd)*.05*A.x)/A.x;te=m.x;id=0.;}' +
+    'float ln=texelFetch(uPath,ivec2(0,int(k.x)),0).w,sp=abs(m.w-m.z)*ln/max(m.y-m.x,.01)/k.z;if(D.y<.5)A.x=min(A.x,(D.w>0.?2.4:D.x>1.5?1.5:1.7)/max(sp,.001));float cyc=uT/A.x+jj/cnt+k.w,u=fract(cyc),id=floor(cyc),te=uT-u*A.x;bool burst=D.y>1.5;if(burst){float g=max(m.y-m.x,.01);u=(uT-m.x-hh(sd)*.05*A.x)/A.x;te=m.x;id=0.;}' +
     'float q=clamp((te-m.x)/(m.y-m.x),0.,1.),on=burst?step(0.,u)*step(u,1.):D.y>.5?1.:smoothstep(0.,.05,q)*(1.-smoothstep(.93,1.,q));' +
     'float r1=hh(sd+id*3.1),r2=hh(sd+id*5.7+2.),r3=hh(sd+id*9.1+5.);float s=mix(m.z,m.w,ez(q));vec3 T,P=at(k.x,s,T),N=cross(P,T);' +
     'float side=D.w>0.?((j&2)==2?D.w:-D.w):(r1-.5)*2.*B.z;P=normalize(P+(N*(k.y/k.z+side)-T*(B.x+(r2-.5)*.10))*k.z);' +
@@ -81,7 +81,7 @@ function track(HEAD, CAMU, PATHU) {
   return [HEAD + CAMU + PATHU + 'layout(location=0)in vec4 m;layout(location=1)in vec4 k;layout(location=2)in vec4 w;layout(location=3)in vec4 c;out float vX,vJ,vD;out float vA;\n' +
     'void main(){float sd=(gl_InstanceID&1)==1?1.:-1.;float q=clamp((uT-m.x)/(m.y-m.x),0.,1.),s=mix(m.z,m.w,ez(q)),j=float(gl_VertexID>>1)/20.,len=texelFetch(uPath,ivec2(0,int(k.x)),0).w,z=s-j*c.x*k.z/len,z0=max(min(m.z,m.w),0.);vec3 T,P=at(k.x,max(z,z0),T);float e=float(gl_VertexID&1)*2.-1.;vec3 N=cross(P,T);P=normalize(P+N*(k.y+(sd*c.y+e*c.z)*k.z));' +
     'vX=e;vJ=j;vD=max(z,z0)*len/k.z;vA=c.w*step(z0,z)*smoothstep(w.x,w.y,uT)*(1.-smoothstep(w.z,w.w,uT))*smoothstep(0.,vz(.08),dot(P,uE)-1.);gl_Position=proj(P*1.0001);}',
-    HEAD + 'in float vX,vJ,vD,vA;out vec4 o;void main(){float t=.62+.38*step(.45,fract(vD*17.));float a=vA*(1.-abs(vX)*.55)*t*pow(1.-vJ,1.4)*smoothstep(.0,.06,vJ);if(a<.004)discard;o=vec4(vec3(.05,.045,.04)*a,a);}'];
+    HEAD + 'in float vX,vJ,vD,vA;out vec4 o;void main(){float t=.80+.20*sin(vD*60.);float a=vA*(1.-abs(vX)*.55)*t*pow(1.-vJ,1.4)*smoothstep(.0,.06,vJ);if(a<.004)discard;o=vec4(vec3(.05,.045,.04)*a,a);}'];
 }
 /* 병기 목록 → 인스턴스 자료. E: {preset(아이콘)→이름, soil(병기)→이름, glow} */
 function data(list, E) {

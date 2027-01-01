@@ -73,6 +73,18 @@ function lanes(list, E) {
     F = softFree(F, Math.max(2, Math.round(rate * .25)), 1); R.B = B; R.F = F;
   });
 }
+/* ═ 최소 간격 ═ 밀어내지 않는다. 떠나기 전에 정해 둔 시작·도착 자리만 고친다
+   ① 같은 길의 대열은 앞뒤와 옆 간격을 몸집에 맞춘다 ② 다른 길의 병기와 도착 자리가 겹치면 뒤쪽이 제 차선에서 덜 나아간다 ③ 그래도 비좁으면 대열을 함께 줄인다(0.74배까지)
+   E: {rows, pn, kind, wide(아이콘)→그림의 가로 폭, tall(아이콘)→세로 폭}(몸집의 몫) */
+function space(list, E) {
+  var M = E.pn - 1, G = {}, all = []; function pt(R, s, lat) { var x = cl(s, 0, 1) * M, i = Math.min(Math.floor(x), M - 1), h = x - i, a = R[i], b = R[i + 1], p = unit3([a[0] + (b[0] - a[0]) * h, a[1] + (b[1] - a[1]) * h, a[2] + (b[2] - a[2]) * h]), e = unit3([p[2], 0, -p[0]]), n = [p[1] * e[2] - p[2] * e[1], p[2] * e[0] - p[0] * e[2], p[0] * e[1] - p[1] * e[0]], q = R.B ? sample(R.B, x) : 0, c = Math.cos(q), g = Math.sin(q); return [p[0] + (e[0] * g - n[0] * c) * lat, p[1] + (e[1] * g - n[1] * c) * lat, p[2] + (e[2] * g - n[2] * c) * lat, e, n]; }
+  list.forEach(function (o) { if (E.kind(o.icon) !== 'tank' || o.spaced || Math.abs(o.s1 - o.s0) < .004) return; o.spaced = 1; (G[o.row + '/' + o.t1.toFixed(1)] = G[o.row + '/' + o.t1.toFixed(1)] || []).push(o); });
+  Object.keys(G).forEach(function (k) { var L = G[k], R = E.rows[L[0].row], sz = L[0].size, W = E.wide(L[0].icon) * sz, S = L.map(function (o) { return o.s1; }).sort(function (a, b) { return b - a; }).filter(function (v, i, a) { return !i || a[i - 1] - v > 1e-4; }), n = S.length, gap = n > 1 ? (S[0] - S[n - 1]) / (n - 1) * R.len : W, lo = Math.min.apply(0, L.map(function (o) { return o.s0; })), room = (S[0] - Math.max(0, lo)) * R.len, need = W * 1.02, z = 1;
+    if (n > 1 && need * (n - .4) > room) z = cl(room / (need * (n - .4)), .74, 1); need *= z; var f = n > 1 ? Math.max(1, need / gap) : 1, top = S[0], t0 = Math.max.apply(0, L.map(function (o) { return o.s0; }));
+    L.forEach(function (o) { o.size *= z; o.s1 = Math.max(.01, top - (top - o.s1) * f); o.s0 = Math.min(o.s1 - .008, t0 - (t0 - o.s0) * f); o.lat *= Math.max(1, E.tall(o.icon) * 1.04 / .66) * z; all.push(o); }); });
+  all.sort(function (a, b) { return b.s1 - a.s1; }); var put = [];
+  all.forEach(function (o) { var R = E.rows[o.row], n, p, hit; for (n = 0; n < 26; n++) { p = pt(R, o.s1, o.lat); hit = put.some(function (q) { if (q.o.row === o.row && Math.abs(q.o.s1 - o.s1) * R.len > o.size * .6 || o.w[0] > q.o.w[3] || q.o.w[0] > o.w[3]) return false; var d = [p[0] - q.p[0], p[1] - q.p[1], p[2] - q.p[2]], x = d[0] * q.p[3][0] + d[1] * q.p[3][1] + d[2] * q.p[3][2], y = d[0] * q.p[4][0] + d[1] * q.p[4][1] + d[2] * q.p[4][2], z = (o.size + q.o.size) / 2; return q.o.row !== o.row && Math.abs(x) < E.wide(o.icon) * z * .90 && Math.abs(y) < E.tall(o.icon) * z * .82; }); if (!hit || o.s1 - .03 <= Math.max(.02, o.s0 + .03)) break; o.s1 -= .03; } put.push({ o: o, p: p }); });
+}
 /* 그림 한 칸의 네 번째 값: 첫 칸은 길이(예전 그대로), 나머지는 좌우 0~100 × 64 + (방향 + 32). 다루지 않은 길은 -1 */
 function code(R, i) { return i === 0 ? R.len : !R.B ? -1 : Math.round((cl(R.F[i], -1, 1) + 1) * 50) * 64 + cl(R.B[i], -31, 31) + 32; }
 var HD = 'vec2 stHd(float r,float s){float x=clamp(s,0.,1.)*255.,i=clamp(floor(x),1.,254.),a=texelFetch(uPath,ivec2(int(i),int(r)),0).w,b=texelFetch(uPath,ivec2(int(i)+1,int(r)),0).w;if(a<0.)return vec2(-99.);vec2 f=floor(vec2(a,b)/64.),h=vec2(a,b)-f*64.-32.;return mix(vec2(h.x,f.x/50.-1.),vec2(h.y,f.y/50.-1.),clamp(x-i,0.,1.));}\n';
@@ -109,6 +121,6 @@ function softEnds(P, h) { /* 양 끝도 이웃과 섞는다 */ var X = softFree(
 /* 값 하나를 목표로 천천히: 빠르기 상한 v(1초), 느려지며 닿는다 */
 function glide(a, to, v, dt) { dt = Math.min(dt, .05); var d = (to - a) * (1 - Math.exp(-dt * 3)); return a + cl(d, -v * dt, v * dt); }
 
-root.USAN_STEADY = { version: '1.0', KIND: KIND, near: near, unwrap: unwrap, mix: mix, turn: turn, ease: ease, sway: sway, soft: soft, softFree: softFree, even: even, sample: sample, lane: lane, glide: glide, film: { lanes: lanes, code: code, patch: patch } };
+root.USAN_STEADY = { version: '1.0', KIND: KIND, near: near, unwrap: unwrap, mix: mix, turn: turn, ease: ease, sway: sway, soft: soft, softFree: softFree, even: even, sample: sample, lane: lane, glide: glide, film: { lanes: lanes, space: space, code: code, patch: patch } };
 if (typeof module !== 'undefined' && module.exports) module.exports = root.USAN_STEADY;
 })(typeof window !== 'undefined' ? window : this);

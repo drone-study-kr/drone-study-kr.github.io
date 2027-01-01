@@ -32,9 +32,9 @@ function stamp(c,S,which,x,y,an,z){ var i=((Math.round(an/TAU*N)%N)+N)%N, r=an-i
 var PUFF={}; function puff(col){ if(PUFF[col]) return PUFF[col]; var c=D.createElement('canvas'), g=c.getContext('2d'); c.width=c.height=48; var q=g.createRadialGradient(24,24,0,24,24,24); q.addColorStop(0,'rgba('+col+',.9)'); q.addColorStop(.45,'rgba('+col+',.42)'); q.addColorStop(1,'rgba('+col+',0)'); g.fillStyle=q; g.fillRect(0,0,48,48); return PUFF[col]=c; }
 
 /* ═ 한 대 ═ at(뒤로 물러난 거리) → 지나온 자리 {x,y}. mv 0~1 = 지금 빠르기 */
-function tank(c,S,x,y,an,L,al,mv,at,d,s){ var P=puff('206,184,148'), j, n;
-  if(mv>.02) for(j=Math.floor(d/5),n=0;n<12;n++,j--){ var back=d-j*5, a=back/62, q; if(j<0||a>=1) continue; q=at(back+L*.34); if(!q) continue; var R=L*(.16+.46*a)*(.7+.6*hash(j,s)); c.globalAlpha=al*mv*.5*(1-a)*(.5+.5*hash(j,s+3)); c.drawImage(P,q.x+(hash(j,s+1)-.5)*L*.42*(.5+a)-R,q.y+(hash(j,s+2)-.5)*L*.3-a*L*.16-R,R*2,R*2); }
-  c.globalAlpha=al*.42; stamp(c,S,'sh',x+L*.05,y+L*.09,an,L*1.06); c.globalAlpha=al; stamp(c,S,'c',x,y,an,L*1.04); }
+function tank(c,S,x,y,an,L,al,mv,at,d,s,q){ var TR=W.USAN_TRAIL, M=TR&&TR.map, U=q&&q.tier==='ultra';
+  if(M&&q.tier!=='off'){ if(U) M.track(c,at,d,L,al); /* 먼지와 매연: assets/usan-world/trail.js */ M.trail(c,'dustWide',at,d,L*1.25,al*.72,s,TR.SOIL[q.soil],U?1.5:.9); M.contact(c,x,y+L*.03,an,L,al*.62,.54,.34); }
+  c.globalAlpha=al*.30; stamp(c,S,'sh',x+L*.04,y+L*.06,an,L*1.05); c.globalAlpha=al; stamp(c,S,'c',x,y,an,L*1.04); if(M&&q.tier!=='off'&&mv>.02) M.rise(c,'exhaust',x-Math.cos(an)*L*.40,y-Math.sin(an)*L*.40,L*1.1,q.t,al*mv,s*.37,U?1.2:.6); }
 function plane(c,S,x,y,an,L,al,at,t,s,still){ var k, i;
   /* 땅에 떨어진 그림자가 멀수록 높이 난다 */ c.globalAlpha=al*.30; stamp(c,S,'sh',x+L*.34,y+L*.66,an,L*.84);
   /* 양 날개 끝의 얇은 비행운 */ if(!still){ c.lineWidth=.9; c.lineCap='round'; for(k=-1;k<2;k+=2){ var px=null; for(i=0;i<9;i++){ var q=at(L*.12+i*L*.34); if(!q) break; var X=q.x-Math.sin(an)*k*L*.30, Y=q.y+Math.cos(an)*k*L*.30; if(px){ c.globalAlpha=al*.46*(1-i/9); c.strokeStyle='#e9f1f6'; c.beginPath(); c.moveTo(px[0],px[1]); c.lineTo(X,Y); c.stroke(); } px=[X,Y]; } } }
@@ -68,6 +68,7 @@ function draw(c,E){
   if(snap) ST={}; var u=cl(E.W/820,.86,1.22)*cl(E.H/420,.68,1), lim=1/E.dist+.01, o={x:0,y:0,z:0,w:0}, OB=(E.rects||[]).concat(E.obs||[],chips()), mine=[]; LOG={scene:i,p:p,units:[]};
   function pj(q){ E.proj(uv(q[0],q[1]),o); return o.w>.05&&o.z>lim?[o.x,o.y]:null; }
   Q.forEach(function(U,ui){ var a=AR[U.a]; if(!a||a.off||!win[U.a]) return; var set=U.set||Array.apply(null,Array(U.n||1)).map(function(){ return U.k; }), place=KIND[set[0]][1], w=[win[U.a].k3[0][0],win[U.a].end], R=road(i+'/'+ui,a,U), P=R.P, M=P.length-1;
+    var G0=P[Math.round(M/2)], fxq={t:E.t,tier:still||!W.USAN_TRAIL?'off':USAN_TRAIL.tier(),soil:U.soil||(W.USAN_TRAIL?USAN_TRAIL.soil(G0[0],G0[1],U.month||0):'earth')};
     /* 1) 언제: 길 위의 자리 h(0~M), 짙기 al, 빠르기 mv */
     var h, al=1, mv=0, x, to=U.to==null?1:U.to, from=U.from||0, air=place==='air', beyond=0, t0=U.pre?U.pre.s:w[0], ph=(E.t/9.5+ui*.13)%1, lp=LP.i===i?(E.t-LP.t)/9.5+.90:-1, g; if(lp>=0){ /* 목적지에 선 채 옅어진 다음 처음으로 돌아간다 */ if(lp<1&&!(ST[ui]&&ST[ui].vis>.05)) return; ph=lp%1; }
     if(U.hold){ if(p!==null&&!still){ if(p<w[0]) return; al=ss((p-w[0])/3)*(U.until?1-ss((p-U.until)/4):1); } h=0; }
@@ -103,8 +104,8 @@ function draw(c,E){
     if(still&&!U.hold&&PL>L0*3.4){ var keep=head; head=L0*.55; v=settle(spot(0,0),0); head=keep; S=v&&sheet(v.k,a.color); if(S&&over(v.x,v.y,v.L*.42,OB)<.06) paint(c,S,v,.46,0,0); }
     function paint(c,S,v,fade,mv,n){ var s=ui*7+n, back=function(b){ var q=at(v.d-b), e=q&&at(v.d-b+4)||q; if(!q) return null; var an=Math.atan2(e.y-q.y,e.x-q.x); return {x:q.x-Math.sin(v.an)*v.s+(F?v.x-(v.bx==null?(v.bx=at(v.d).x-Math.sin(v.an)*v.s):v.bx):0),y:q.y+Math.cos(v.an)*v.s+(F?v.y-(v.by==null?(v.by=at(v.d).y+Math.cos(v.an)*v.s):v.by):0)}; };
       if(place==='air'){ plane(c,S,v.x,v.y,v.an,v.L,fade,back,E.t,s,still); if(v.k==='fighter') prop(c,v.x,v.y,v.an,v.L,fade,still?0:E.t); }
-      else if(place==='sea'){ var wl=0; if(mv>.02) for(wl=1;wl>.1;wl-=.18){ var ok=1; for(var m=1;m<=4;m++){ var y=v.L*(.4+1.55*wl*m/4)/ppd; if(F.d(v.ll[0]-Math.cos(v.an)*y/F.k,v.ll[1]+Math.sin(v.an)*y)<0) ok=0; } if(ok) break; } ship(c,S,v.x,v.y,v.an,v.L,fade,mv,wl,E.t,s); }
-      else tank(c,S,v.x,v.y,v.an,v.L,fade,mv,back,v.d,s); }
+      else if(place==='sea'){ var wl=0; if(mv>.02) for(wl=1;wl>.1;wl-=.18){ var ok=1; for(var m=1;m<=4;m++){ var y=v.L*(.4+1.55*wl*m/4)/ppd; if(F.d(v.ll[0]-Math.cos(v.an)*y/F.k,v.ll[1]+Math.sin(v.an)*y)<0) ok=0; } if(ok) break; } ship(c,S,v.x,v.y,v.an,v.L,fade,mv,wl,E.t,s); if(W.USAN_TRAIL&&fxq.tier!=='off'&&!still&&v.k!=='lcvp') USAN_TRAIL.map.rise(c,'funnel',v.x+Math.cos(v.an)*v.L*.04,v.y+Math.sin(v.an)*v.L*.04-v.L*.05,v.L*.8,E.t,fade*.8,s*.37,fxq.tier==='ultra'?1.2:.6); }
+      else tank(c,S,v.x,v.y,v.an,v.L,fade,mv,back,v.d,s,fxq); }
   });
   c.globalAlpha=1;
 }
