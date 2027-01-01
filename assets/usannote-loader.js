@@ -1,20 +1,22 @@
-/* 우산노트 공용 로딩 화면 v3.2 (2027-01-01, 확정본)
+/* 우산노트 공용 로딩 화면 v3.3 (2027-01-01, 확정본)
    지도 9편 · museum/ 12편 · specials/ 5편이 함께 쓰는 단일 스크립트. 모양은 이 파일에서만 바꾼다.
 
-   · 이 모양은 사람이 승인한 확정본이다(CLAUDE.md 8장 H08). '확정 모양' 표시 구간은 승인 없이 고치지 않는다. 원본: _backup/loader-v32-approved/
+   · 이 모양은 사람이 승인한 확정본이다(CLAUDE.md 8장 H08). '확정 모양' 표시 구간은 승인 없이 고치지 않는다. 원본: _backup/loader-v33-approved/
      v3.1: 사람의 지시(2027-01-01)로 우산의 움직임을 전편 단일 기준에 맞췄다. 펴진 뒤 우산과 바늘은 고정, 지붕에 맞은 숫자는 튕겨 나가지 않고 금빛으로 굴러 끝단에서 떨어진다
      v3.2: 사람의 지시(2027-01-01)로 우산 바깥의 둥근 띠(반원 고리, 둘레로 퍼지는 0·1)를 없애고 비를 또렷하게 했다. 비는 똑바로 선 숫자와 가는 꼬리뿐이고 서로 겹치지 않는다
            0 가운데의 점, 겹타원 물결, 물방울 점은 얼룩이나 눈알처럼 보여 쓰지 않는다
+     v3.3: 사람의 지시(2027-01-01)로 v3.2 에서 함께 지워진 물 튀김을 되살렸다. 둥근 띠는 계속 없다. 우산과 바닥에 닿은 비가 튀고(v3.1 의 중력 200과 속도), 우산에 되떨어지면 한 번 더 튕긴다
+           튀는 물은 얇은 선과 작은 0·1 로만 그린다. 점은 쓰지 않는다
    · 가장 먼저 떠야 해서 assets/usannote-logo-live.js 를 기다리지 않는다. 우산 도형과 SLIDE · TICK 은 그 파일의 수치(×2.983)와 같아야 하고 usan_qa.py 의 H04 가 비교한다
    · 우산: 굵은 흰 선, 안쪽 면은 카테고리 시그니처 색(색을 못 찾으면 네이비), 그 안에 금색 시계(#F2C95E). 어느 언어에서도 이름 글자를 쓰지 않는다
    · 시간별 동작(화면이 뜬 때부터). 애니메이션을 보여 주려고 기다리게 하지 않는다. 준비되면 어느 때든 바로 끝낸다
        0.3초 전      어두운 바탕만. 이때 준비되면 우산·비·막대 없이 그대로 작품으로
-       0.3초부터     접힌 우산이 올라와 활짝 펴지고, 시계가 나타난다
+       0.3초부터     접힌 우산이 올라와 활짝 펴지며 물을 털어 내고, 시계가 나타난다
        1.4초부터     긴 침이 9시에서 세 칸 딱딱딱 움직여 12시에 멎는다. 그 뒤로 우산과 바늘은 움직이지 않고 0·1 만 흐른다
        3초부터       막대 아래 작은 안내(5개국어), 5초부터 지연 안내
        준비 완료      막대가 끝까지 차고 금색 시계가 한 번 빛나며, 0.25초 페이드로 작품이 나타난다
    · 큰 퍼센트 숫자·LOADING 문구·로고·소리는 넣지 않는다. 우산·시계·막대는 CSS(transform·opacity), 비는 scene() 이 워커에서 그린다
-   · 비: 카테고리 색 0·1 이 꼬리를 끌며 떨어진다. 바닥에 닿으면 얇은 물결 한 줄이 되고, 우산에 닿으면 살짝 튄 뒤 금빛으로 곡면을 굴러 끝단에서 아래로 떨어진다. 우산 아래는 비어 있다
+   · 비: 카테고리 색 0·1 이 꼬리를 끌며 떨어진다. 바닥에 닿으면 튀면서 얇은 물결 한 줄이 되고, 우산에 닿으면 물이 튀고 숫자는 금빛으로 곡면을 굴러 끝단에서 아래로 떨어진다. 우산 아래는 비어 있다
    · 배경: 홈 카드 띠와 같은 카테고리 6색의 어두운 그라데이션
      색은 자동으로 정해진다. ① <meta name="usan-theme" content="war"> ② assets/theme-map.json 의 파일 이름
      ③ 홈(index.html) 카드의 data-topic ④ 모두 없으면 딥 네이비. 새 작품은 홈 카드만 올리면 되고 따로 적을 것이 없다
@@ -34,8 +36,8 @@
   var doc = document, root = doc.documentElement;
   var tag = doc.currentScript, BASE = (tag && tag.src) || new URL('/assets/', location.href).href;
 
-  /* ▼ 확정 모양 v3.2 — 여기부터 ▲ 까지는 승인본이다. 사람이 승인하지 않으면 바꾸지 않는다.
-     scripts/usan_qa.py 의 H08 이 이 구간의 지문을 확인한다. 원본은 _backup/loader-v32-approved/ */
+  /* ▼ 확정 모양 v3.3 — 여기부터 ▲ 까지는 승인본이다. 사람이 승인하지 않으면 바꾸지 않는다.
+     scripts/usan_qa.py 의 H08 이 이 구간의 지문을 확인한다. 원본은 _backup/loader-v33-approved/ */
   /* 좌표는 390×844 화면 기준, 시간표의 숫자는 기준 영상의 프레임 번호(30fps, 1 = 시작)다 */
   var K = {
     dy: [[1, 30], [2, 26], [4, 15], [5, 8], [6, 4], [7, 1], [8, 0], [10, 0], [11, 2], [12, 5], [13, 9], [14.5, 3], [16, -5], [17, -10], [18, -12], [19, -12], [20.5, -11], [22, -8], [23, -4], [24, 0]],
@@ -106,7 +108,7 @@
       id + ' .usl-r{animation:usl-in .4s ease 700ms backwards;transition:opacity .12s}' + id + '.usl-live .usl-r{opacity:0}' + id + '.usl-live .usl-r *{animation-play-state:paused}' +
       id + ' .usl-r b{position:absolute;opacity:0;animation:usl-fall var(--t) linear var(--s) infinite}' + id + ' .usl-r b::before{content:"";position:absolute;left:calc(50% - .7px);bottom:90%;width:1.4px;height:calc(var(--u)*var(--l));background:linear-gradient(transparent,currentColor)}' +
       '@keyframes usl-fall{0%{transform:translateY(calc(var(--u)*-300));opacity:0}8%{opacity:var(--a)}69%{transform:none;opacity:var(--a)}70%,100%{transform:none;opacity:0}}' +
-      id + ' .usl-r u{position:absolute;left:-6px;top:10px;width:24px;height:8px;border:.8px solid;border-radius:50%;opacity:0;animation:usl-ring var(--t) ease-out var(--s) infinite}@keyframes usl-ring{0%,69%{transform:scale(.4);opacity:0}71%{opacity:calc(var(--a)*.36)}96%,100%{transform:none;opacity:0}}';
+      id + ' .usl-r u{position:absolute;left:-6px;top:10px;width:24px;height:8px;border:solid;border-width:0 .8px;border-radius:50%;opacity:0;animation:usl-ring var(--t) ease-out var(--s) infinite}@keyframes usl-ring{0%,69%{transform:scale(.4);opacity:0}71%{opacity:calc(var(--a)*.36)}96%,100%{transform:none;opacity:0}}';
     return s;
   }
   function spare() {
@@ -122,11 +124,11 @@
   function unit(w, h) { return Math.max(.62, Math.min(w / 390, h / 800)); }
 
   /* ───── 비 ───── 워커 안에서 이 함수가 그대로 돌아간다(바깥 변수를 쓰지 않는다)
-     꼬리를 끌며 떨어지는 0·1. 바닥에 닿으면 물결이 되고, 우산에 닿으면 금빛으로 곡면을 굴러 끝단에서 떨어지고, 우산 아래에는 오지 않는다. 우산은 mark() 가 CSS 로 그린다 */
+     꼬리를 끌며 떨어지는 0·1. 바닥에 닿으면 튀면서 물결이 되고, 우산에 닿으면 물이 튀고 숫자는 금빛으로 곡면을 굴러 끝단에서 떨어지고, 우산 아래에는 오지 않는다. 우산은 mark() 가 CSS 로 그린다 */
   function scene(say) {
-    var c, g, dead = false, W = 0, H = 0, q = 1, s = 1, ox = 0, oy = 0, x0 = 0, x1 = 390, y0 = 0, y1 = 844, still = false, ink = '#F4C95D', at = 0, k = null, OPEN = .5267, gl = null, GOLD = '#F4C95D';
+    var c, g, dead = false, W = 0, H = 0, q = 1, s = 1, ox = 0, oy = 0, x0 = 0, x1 = 390, y0 = 0, y1 = 844, still = false, ink = '#F4C95D', at = 0, k = null, G = 200, OPEN = .5267, gl = null, GOLD = '#F4C95D';
     var SLIDE = { g: 88, drag: .9, hop: .17, fall: 95, k: 2.983 };      /* usannote-logo-live.js 의 구르기와 같은 수치. k = 우산 좌표(64) → 이 화면의 좌표 */
-    var t = 0, last = 0, born = -1, drops = null, rings = [], rolls = [], opened = false, load = 1, seen = 0, sum = 0;
+    var t = 0, last = 0, born = -1, drops = null, rings = [], rolls = [], bits = [], hops = [], shake = 0, opened = false, load = 1, seen = 0, sum = 0;
     function R(a, b) { return a + (b - a) * Math.random(); }
     function key(k, x) { if (x <= k[0][0]) return k[0][1]; for (var i = 1; i < k.length; i++) if (x < k[i][0]) { var a = k[i - 1], b = k[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return k[k.length - 1][1]; }
     /* 숫자끼리, 숫자와 앞 숫자의 꼬리가 겹치면 얼룩처럼 뭉개져 보인다. 같은 길에서는 앞 숫자의 꼬리 위로만 내린다 */
@@ -139,7 +141,7 @@
       return d;
     }
     /* 지붕을 구르거나 끝단에서 떨어지는 숫자에 비가 다가가면 비가 옅어져 비켜 준다. 겹쳐 그리는 일은 없다 */
-    function clear(d) { return rolls.reduce(function (m, o) { return Math.min(m, Math.max(0, Math.max(Math.abs(d.x - o.x) - (d.f + o.f) * .34, o.y - d.y - (d.f + o.f) * .42, d.y - d.tail - o.y - (d.f * .4 + o.f * .42)) / 9)); }, 1); }
+    function clear(d) { return rolls.concat(hops).reduce(function (m, o) { return Math.min(m, Math.max(0, Math.max(Math.abs(d.x - o.x) - (d.f + o.f) * .34, o.y - d.y - (d.f + o.f) * .42, d.y - d.tail - o.y - (d.f * .4 + o.f * .42)) / 9)); }, 1); }
     function fill() {
       var n = Math.round(56 * load * Math.min(4, (x1 - x0) * (y1 - y0) / 329160)); drops = drops || [];
       while (drops.length < n) { var d = drop(true); if (opened && Math.abs(d.x - 195) < 62 && d.y > 330) d = drop(); drops.push(d); } drops.length = n;
@@ -149,33 +151,51 @@
       var fr = t * 30 + 1, hw = key(k.half, fr), b = 398.5 - .42 * (hw - 53.7), u = (x - 195) / (hw + 5); if (Math.abs(u) >= 1) return null;
       return key(k.dy, fr) + b - (b - 340.6) * Math.sqrt(1 - u * u);
     }
+    /* 튀는 물: 우산에서는 지붕의 바깥쪽으로, 바닥에서는 위로 부채꼴로 튄다. 방향을 고르게 나눠 서로 뭉치지 않는다. 우산에서는 다섯에 둘, 바닥에서는 하나가 작은 0·1 이고 나머지는 얇은 선이다 */
+    function spray(x, y, a, n, gold, nx, one) {
+      var i, v, d, up = Math.asin(nx || 0) * .8; if (load < 1) n = Math.ceil(n * .6);
+      for (i = 0; i < n; i++) { d = up + (n > 1 ? (i + .5) / n * 2 - 1 : 0) * .95 + R(-.24, .24); v = one === undefined ? R(50, 100) : R(50, 135); bits.push({ g: (one === undefined ? (n > 4 ? i % 2 : i === 1) : one) ? (Math.random() < .5 ? 0 : 1) : -1, f: R(8.8, 10.4), x: x + Math.sin(d) * 8, y: y - Math.cos(d) * 3, vx: v * Math.sin(d), vy: -v * Math.cos(d), a: a, t: 0, life: R(.5, .8), gold: gold, w: R(-2.5, 2.5), r: 0 }); }
+    }
+    function lean(x) { return Math.max(-1, Math.min(1, (x - 195) / 58.5)); }
+    /* 포물선. 우산 위로 되떨어진 물은 한 번 더 튕긴다 */
+    function fly(o, dt) {
+      var top, n, m, v; o.vy += G * dt; o.x += o.vx * dt; o.y += o.vy * dt; o.r += o.w * dt; o.t += dt;
+      if (!o.hit && o.vy > 0 && o.t > .08 && (top = roof(o.x)) !== null && o.y >= top - 1 && o.y < top + 9) { n = lean(o.x); m = -Math.sqrt(1 - n * n); v = o.vx * n + o.vy * m; o.hit = 1; o.y = top - 1; if (v < 0) { o.vx -= 1.5 * v * n; o.vy -= 1.5 * v * m; } }
+      return o.t < o.life;
+    }
     function step(dt) {
       var i, j, o, d, top, was, off;
       if (!opened && t >= OPEN) {
         opened = true;
         for (i = 0; i < drops.length; i++) { d = drops[i]; if (d.y > 385 && d.y < 520 && Math.abs(d.x - 195) < 50) d.land = Math.min(d.land, d.y + R(0, 25)); }      /* 우산 밑의 비는 그친다 */
+        if (t < OPEN + .3) shake = 11;
       }
+      if (shake && t > OPEN + .06) { shake--; j = 195 + ((shake * 7 % 11 + R(.1, .9)) / 5.5 - 1) * key(k.half, t * 30 + 1); top = roof(j); if (top !== null) spray(j, top - 2, .9, 1, 0, lean(j), shake % 3 === 0); }      /* 펴지며 지붕의 물을 털어 낸다. 둘레를 따라 한꺼번에 나오면 띠로 보이므로 한 방울씩 흩어 낸다 */
       for (i = 0; i < drops.length; i++) {
         d = drops[i]; was = d.y;
         for (j = 0; j < drops.length; j++) { o = drops[j]; if (o !== d && o.v < d.v && o.y > d.y && near(d, o) && gap(d, o) < 4) d.v = o.v; }      /* 앞 숫자를 앞지르지 않는다 */
         d.y += d.v * dt; top = !d.roof && t > OPEN - .1 ? roof(d.x) : null;
         if (top !== null && was + d.f * .36 <= top + 6 && d.y + d.f * .36 >= top) {      /* 우산에 맞는다 */
           off = Math.min(1, Math.abs(d.x - 195) / 58.5);
-          if (t < OPEN + .35 || rolls.some(function (p) { return Math.abs(p.x - d.x) < (p.f + d.f) * .6 && p.y < 400; })) d.roof = top + 4;      /* 펴지는 동안이거나 앞 숫자가 아직 그 자리에 있으면 우산 뒤로 사라진다 */
+          spray(d.x, top - 2, Math.max(.95, d.a), 5, 0, lean(d.x));
+          if (t < OPEN + .35) { j = d.x < 195 ? -1 : 1; hops.push({ g: d.g, f: d.f, x: d.x, y: top - d.f * .36, vx: j * (16 + R(18, 34) * off + R(0, 14)), vy: -R(38, 72), r: 0, w: j * R(1.6, 4.5), a: d.a, t: 0, life: R(.5, .75) }); drops[i] = drop(); continue; }      /* 펴지는 동안에는 숫자째 털려 나간다 */
+          if (rolls.some(function (p) { return Math.abs(p.x - d.x) < (p.f + d.f) * .6 && p.y < 400; })) d.roof = top + 4;      /* 앞 숫자가 아직 그 자리에 있으면 우산 뒤로 사라진다 */
           else { rolls.push({ g: d.g, f: d.f, side: d.x < 195 ? -1 : 1, x0: d.x, y0: top - d.f * .36, x: d.x, y: top - d.f * .36, th: Math.max(Math.asin(off), .2), om: R(.3, .5), r: 0, a: d.a, t: 0, c: 0 }); drops[i] = drop(); continue; }
         }
         if (d.roof) { if (d.y - d.f * .4 - d.tail > d.roof) drops[i] = drop(); }
-        else if (d.y >= d.land) { ripple(d.x, d.land + d.f * .3, 9 + 7 * d.z, .2 + .16 * d.z, .6 + .2 * d.z); drops[i] = drop(); }      /* 바닥에 닿아 잔잔한 물결이 된다 */
+        else if (d.y >= d.land) { ripple(d.x, d.land + d.f * .3, 9 + 8 * d.z, .36 + .3 * d.z, .6 + .2 * d.z); spray(d.x, d.land + d.f * .2, Math.max(.7, d.a), 4); drops[i] = drop(); }      /* 바닥에 닿아 튀며 물결이 된다 */
       }
       function age(o) { o.t += dt; return o.t < o.life; }
-      rolls = rolls.filter(function (o) { return roll(o, dt); }); rings = rings.filter(age);
+      rolls = rolls.filter(function (o) { return roll(o, dt); }); rings = rings.filter(age); function go(o) { return fly(o, dt); } bits = bits.filter(go); hops = hops.filter(go);
+      /* 튀는 작은 숫자가 다른 숫자와 겹치면 선으로 바꾼다. 글자가 뭉개지는 일이 없다 */
+      bits.forEach(function (o, n) { if (o.g >= 0 && (drops.concat(rolls, hops).some(function (d) { return Math.abs(d.x - o.x) < (d.f + o.f) * .3 && o.y > d.y - (d.tail || 0) - (d.f + o.f) * .4 && o.y < d.y + (d.f + o.f) * .4; }) || bits.some(function (d, m) { return m < n && d.g >= 0 && Math.abs(d.x - o.x) < 6.5 && Math.abs(d.y - o.y) < 9; }))) o.g = -1; });
     }
-    /* 물결끼리 겹치면 눈알처럼 보인다. 가까이에 이미 있으면 그리지 않는다 */
+    /* 물결끼리 겹치면 얼룩처럼 보인다. 가까이에 이미 있으면 그리지 않는다 */
     function ripple(x, y, m, a, life, gold) { if (!rings.some(function (r) { return Math.abs(r.x - x) < r.m + m && Math.abs(r.y - y) < 12; })) rings.push({ x: x, y: y, m: m, a: a, t: 0, life: life, gold: gold }); }
     /* 지붕을 구르는 숫자: 살짝 튀며 앉은 뒤 비탈이 가파를수록 빨라지고, 끝단(90도)에서 아래로 뚝 떨어져 물결이 된다 */
     function roll(o, dt) {
       var K = SLIDE.k, r = 58.5 + o.f * .36 + .4, z, q, e, lead = 1e9, x, y; o.t += dt; o.c = Math.min(1, o.c + dt / .14);
-      if (o.vy !== undefined) { o.vy = Math.min(o.vy + SLIDE.fall * K * dt, 173); o.x += o.vx * dt; o.y += o.vy * dt; o.r -= o.side * 2.2 * dt; if (o.y < o.land) return true; ripple(o.x, o.land + o.f * .3, 12, .2 + .16 * o.a, .6, 1); return false; }
+      if (o.vy !== undefined) { o.vy = Math.min(o.vy + SLIDE.fall * K * dt, 173); o.x += o.vx * dt; o.y += o.vy * dt; o.r -= o.side * 2.2 * dt; if (o.y < o.land) return true; ripple(o.x, o.land + o.f * .3, 12, .4 + .25 * o.a, .6, 1); spray(o.x, o.land + o.f * .2, .9, 4, 1); return false; }
       z = Math.min(1, o.t / SLIDE.hop); rolls.forEach(function (p) { if (p !== o && p.vy === undefined && p.side === o.side && p.th > o.th) lead = Math.min(lead, (p.th - o.th) * r); });
       o.om += (SLIDE.g * K / r * Math.sin(o.th) - SLIDE.drag * o.om) * dt * z; if (lead < o.f) o.om = Math.min(o.om, .15); o.th += o.om * dt * (.25 + .75 * z);
       e = 4.5 * Math.sin(Math.PI * z); q = z * z * (3 - 2 * z); x = 195 + o.side * Math.sin(o.th) * (r + e); y = 398.5 - Math.cos(o.th) * (r + e) * .991;
@@ -189,12 +209,18 @@
       var i, o, u, rx, w, b, l;
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(q * s, 0, 0, q * s, q * ox, q * oy); g.fillStyle = g.strokeStyle = ink;
       for (i = 0; i < rings.length; i++) {
-        o = rings[i]; u = o.t / o.life; rx = 5 + (o.m - 5) * (1 - Math.pow(1 - u, 1.7)); g.strokeStyle = o.gold ? GOLD : ink; g.globalAlpha = o.a * (1 - u) * ease; g.lineWidth = Math.min(.8, 1 / s); g.beginPath(); g.ellipse(o.x, o.y, rx, rx * .33, 0, 0, 7); g.stroke();      /* 얇은 타원 한 줄: 화면에서 1px 이하 */
+        o = rings[i]; u = o.t / o.life; rx = 5 + (o.m - 5) * (1 - Math.pow(1 - u, 1.7)); g.strokeStyle = o.gold ? GOLD : ink; g.globalAlpha = o.a * (1 - u) * ease; g.lineWidth = Math.min(.8, 1 / s); g.beginPath(); g.ellipse(o.x, o.y, rx, rx * .3, 0, -.5, .95); g.stroke(); g.beginPath(); g.ellipse(o.x, o.y, rx, rx * .3, 0, 2.19, 3.64); g.stroke();      /* 물결: 좌우로 갈라져 퍼지는 얇은 선, 화면에서 1px 이하. 닫힌 타원이나 아래쪽 호 하나는 튀는 숫자와 어울려 눈이나 얼굴처럼 보인다 */
       }
       for (i = 0; i < drops.length; i++) {      /* 꼬리를 끌며 떨어지는 숫자 */
         o = drops[i]; if (o.y < y0 - 14 || !(u = o.a * ease * clear(o))) continue; b = o.y - o.f * .4; w = 1.1 + .7 * o.z;
         l = g.createLinearGradient(0, b - o.tail, 0, b); l.addColorStop(0, rgba(0)); l.addColorStop(.55, rgba(.4)); l.addColorStop(1, rgba(.85));
         g.globalAlpha = u; g.fillStyle = l; g.fillRect(o.x - w / 2, b - o.tail, w, Math.min(o.tail, o.roof ? o.roof - b + o.tail : o.tail)); g.fillStyle = ink; if (!o.roof || b < o.roof) digit(o.g, o.x, o.y, o.f, 0, u);
+      }
+      for (i = 0; i < hops.length; i++) { o = hops[i]; digit(o.g, o.x, o.y, o.f, o.r, o.a * ease * Math.min(1, 1.25 * (1 - o.t / o.life))); }
+      for (i = 0; i < bits.length; i++) {      /* 튀는 물: 나는 방향으로 누운 얇은 선과 작은 숫자. 선은 느려져도 3.4 아래로 짧아지지 않아 점으로 보이지 않는다 */
+        o = bits[i]; u = o.a * ease * Math.min(1, 2.2 * (1 - o.t / o.life)); g.fillStyle = g.strokeStyle = o.gold ? GOLD : ink;
+        if (o.g < 0) { g.globalAlpha = u; g.lineWidth = Math.min(1.3, 1.3 / s); b = Math.max(.095, 3.4 / (Math.sqrt(o.vx * o.vx + o.vy * o.vy) || 1)); g.beginPath(); g.moveTo(o.x, o.y); g.lineTo(o.x - o.vx * b, o.y - o.vy * b); g.stroke(); }
+        else digit(o.g, o.x, o.y, o.f, o.r, u);
       }
       for (i = 0; i < rolls.length; i++) { o = rolls[i]; if (o.c < 1) { g.fillStyle = ink; digit(o.g, o.x, o.y, o.f, o.r, o.a * (1 - o.c)); } g.fillStyle = GOLD; digit(o.g, o.x, o.y, o.f, o.r, Math.max(.8, o.a) * o.c); }
     }
@@ -213,11 +239,11 @@
         W = m.w; H = m.h; q = m.q; s = m.s; c.width = Math.round(W * q); c.height = Math.round(H * q);
         ox = W / 2 - 195 * s; oy = H * .4633 - 391 * s; x0 = -ox / s; x1 = (W - ox) / s; y0 = -oy / s; y1 = (H - oy) / s; if (drops) fill();
       }
-      if (still) { if (!drops) { t = 3; opened = true; fill(); for (var i = 0; i < 90; i++) step(1 / 30); rolls = []; } draw(1); }      /* 동작 줄이기: 비의 정지 화면 한 장 */
+      if (still) { if (!drops) { t = 3; opened = true; fill(); for (var i = 0; i < 90; i++) step(1 / 30); rolls = []; bits = []; hops = []; } draw(1); }      /* 동작 줄이기: 비의 정지 화면 한 장 */
       else if (m.cv) requestAnimationFrame(frame);
     };
   }
-  /* ▲ 확정 모양 v3.2 */
+  /* ▲ 확정 모양 v3.3 */
 
   /* ───── 카테고리 색 ───── assets/theme-map.json 한 곳에서 읽는다 */
   var THEMES = {}, TOPIC = {}, WORKS = {}, TONE = {}; /* 이름 → 색 · 홈 카드의 data-topic → 이름 · 파일 이름 → 이름 */
@@ -243,7 +269,7 @@
       try { sessionStorage.setItem(LAST, pick); } catch (e) {}
       t = doc.createElement('div'); t.setAttribute('aria-hidden', 'true'); t.style.cssText = 'position:absolute;inset:0;background:' + glow(theme); sp.insertBefore(t, sp.firstChild);
       if (t.animate && window.performance && performance.getEntriesByName && performance.getEntriesByName('first-paint').length) t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease' });
-      sp.style.setProperty('--usl-umb', THEMES[theme]); sp.style.setProperty('--usl-ink', rain());
+      sp.style.setProperty('--usl-umb', dome(theme)); sp.style.setProperty('--usl-ink', rain());
       if (sp.usl) sp.usl.look();
     };
     /* 첫 화면의 우산과 비. 먼저 온 쪽이 기다리지 않도록 이 파일과 첫 화면 스크립트가 서로 부른다 */
@@ -289,7 +315,9 @@
   /* 가운데 은은한 조명은 그대로 두고 둘레만 loader.dark 배로 어둡게 한다(theme-map.json 에 적은 카테고리만) */
   function glow(n) { var h = THEMES[n], d = TONE[n].dark || 1, t = TONE[n].sat; return 'radial-gradient(120% 80% at 50% 44%,' + shade(h, .56, t) + ' 0,' + shade(h, .31 * d, t) + ' 48%,' + shade(h, .14 * d, t) + ' 100%)'; }
   function rain() { return TONE[theme].rain ? shade(TONE[theme].rain, 1, 1) : shade(THEMES[theme], 1.25); }
-  function paint() { root.style.setProperty('--usl-base', shade(THEMES[theme], .31 * (TONE[theme].dark || 1), TONE[theme].sat)); root.style.setProperty('--usl-umb', THEMES[theme]); root.style.setProperty('--usl-ink', rain()); if (el && el.scene) el.scene.look(); }
+  /* 우산 안쪽: 장르 색 60% + 어두운 바탕 40%. 홈 우산(usannote-logo-live.js 의 dome)처럼 섞은 색으로 칠해 뒤의 비가 비치지 않는다 */
+  function dome(n) { var b = shade(THEMES[n], .44, TONE[n].sat).match(/\d+/g); return 'rgb(' + b.map(function (v, i) { return Math.round(parseInt(THEMES[n].substr(1 + i * 2, 2), 16) * .6 + v * .4); }).join(',') + ')'; }
+  function paint() { root.style.setProperty('--usl-base', shade(THEMES[theme], .31 * (TONE[theme].dark || 1), TONE[theme].sat)); root.style.setProperty('--usl-umb', dome(theme)); root.style.setProperty('--usl-ink', rain()); if (el && el.scene) el.scene.look(); }
   function setTheme(n, from) {
     if (!n || (n === theme && from === themeFrom)) return;
     theme = n; themeFrom = from;
@@ -478,7 +506,7 @@
     }, FADE + 40);
   }
 
-  window.UsannoteLoader = { version: '3.2', shown: true, theme: '', themeFrom: '' };
+  window.UsannoteLoader = { version: '3.3', shown: true, theme: '', themeFrom: '' };
   findTheme();
   show();
   if (!isMap) addEventListener('error', function (e) { if (!errAt && !done && e.error) errAt = Date.now(); });

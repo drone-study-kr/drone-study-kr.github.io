@@ -8,7 +8,7 @@
    단추는 재생 표시(조작 막대)가 떠 있을 때만 보인다. 잠금·촬영 화면에는 나오지 않는다
    저장     localStorage usannote_capbox_v1 = { 상자: { k 크기, s 세로 · l 가로 · d 넓은 화면의 [가로 비율, 세로 비율] } }. 전편이 함께 쓴다
             설명 창의 자리는 원래 쓰던 usannote_desc_v1 에 그대로 남는다
-   재생     이 파일은 재생·음성을 멈추거나 다시 시작하지 않는다(규격 S31). 엔진에 resize 도 보내지 않는다
+   재생     이 파일은 재생·음성을 멈추거나 다시 시작하지 않는다(규격 S35). 엔진에 resize 도 보내지 않는다
 
    상자(대상)
      지도          #gvCap 자막 = cap, #speechBar 명언 = quote
@@ -165,7 +165,7 @@ function words(B){ var n=T(B.id); B.bar.setAttribute('aria-label',n); ['less','m
 function used(B){ B.used=Date.now(); }
 /* 재생 표시가 떠 있는지. 지도 usn-quiet · 전체화면 ux-idle*, 명작관과 스페셜 unh-idle */
 function awake(){ return !$('.usn-morph.is-open')&&!has('usn-lock')&&!has('usl')&&!has('us-boot')&&!has('usn-quiet')&&!has('usn-hide')&&!has('unh-idle')&&!has('ux-idle')&&!has('ux-idle3')&&!has('ux-idle-hold')&&!d.getElementById('usLoader'); }
-var BLK='button,a[href],input,[role="slider"],usn-select,#legend,#stagePick,#timelinePanel,#dock,#gvFooter,.top,.usn-cap,.usn-chips,.usn-quad,.usn-wm,.usn-src,.usn-scene-note,.uwb-chip,.uwb-box,#museum-hud,header h1,#inst,#year,#basis,#hint,.hint,.num,#side,#leg,#comp,#card,#sgStage.on-map,#goldChip,.credit,#yr,#st,#t1,#t2,#ttl,#sub,#ch,#cv0,#cv1,#cv2,#cover h1,#cover p,.brand,#name,#pt,#seal,#gauge,#note,#count';
+var BLK='button,a[href],input,[role="slider"],usn-select,#legend,#stagePick,#timelinePanel,#dock,#gvFooter,.top,.usn-cap,.usn-chips,.usn-quad,.usn-wm,.usn-src,.usn-joy,.usn-scene-note,.uwb-chip,.uwb-box,#museum-hud,header h1,#inst,#year,#basis,#hint,.hint,.num,#side,#leg,#comp,#card,#sgStage.on-map,#goldChip,.credit,#yr,#st,#t1,#t2,#ttl,#sub,#ch,#cv0,#cv1,#cv2,#cover h1,#cover p,.brand,#name,#pt,#seal,#gauge,#note,#count';
 function walls(B){ var S=size(), o=[]; [].forEach.call(d.querySelectorAll(BLK),function(e){ if(R.contains(e)||e.closest('.mon-l,.globe-overlay,#globeOverlay,#labels')||!shown(e)) return; var r=box(e); if(r.r-r.l<3||r.b-r.t<3||r.l>=S[0]||r.t>=S[1]||r.r<=0||r.b<=0||(r.r-r.l)*(r.b-r.t)>S[0]*S[1]*.5) return; if(e.matches('.top,#gvFooter,#dock,header')||!e.querySelector||true) o.push(r); });
   var H=w.MuseumHud&&w.MuseumHud.box&&w.MuseumHud.box(); if(H) o.push(turn(H));
   BOX.forEach(function(X){ var e=X.el(); if(e&&X.on(e)) o.push(X.rect(e)); if(X!==B&&X.bar&&!X.bar.classList.contains('off')) o.push(box(X.bar)); }); return o; }
