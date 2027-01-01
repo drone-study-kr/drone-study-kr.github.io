@@ -4,10 +4,10 @@ import { mix, ss, clamp } from '../../assets/characters-aaa/src/math.js'; import
 const L = (a, b) => t => a.map((v, i) => mix(v, b[i], t));
 export const SHOTS = [
   { id: 'wide', len: 12, fov: 25, shadow: 34, pos: L([-7, 4.2, 41], [-2.5, 2.1, 27]), look: L([1.5, 2.9, -14], [2.2, 3.2, -10]) },
-  { id: 'near', len: 11, fov: 27, shadow: 17, pos: L([-4.6, 1.75, 8.8], [-2.9, 1.95, 6.2]), look: L([.35, 1.75, -1.2], [.25, 1.95, -.6]), hand: 1 },
+  { id: 'near', len: 11, fov: 27, shadow: 20, pos: L([-4.6, 1.75, 8.8], [-2.9, 1.95, 6.2]), look: L([.35, 1.75, -1.2], [.25, 1.95, -.6]), hand: 1 },
   { id: 'hoof', len: 9, fov: 36, shadow: 20, pos: L([2.9, .40, 9.6], [1.9, .48, 5.4]), look: L([-.5, .95, -2], [-.1, 1.05, -1]), hand: 1 },
-  { id: 'flag', len: 10, fov: 31, shadow: 18, pos: L([-6.4, 1.5, 5.6], [-5.6, 1.9, 7.6]), look: L([-1.2, 3.1, -3.6], [-.6, 2.9, -3.2]), hand: 1 },
-  { id: 'side', len: 11, fov: 30, shadow: 24, pos: L([-21, 2.3, 9], [-17, 2.6, 15]), look: L([3, 1.9, -7], [4, 1.8, -5]), hand: .6 },
+  { id: 'flag', len: 10, fov: 31, shadow: 22, pos: L([-6.4, 1.5, 5.6], [-5.6, 1.9, 7.6]), look: L([-1.2, 3.1, -3.6], [-.6, 2.9, -3.2]), hand: 1 },
+  { id: 'side', len: 11, fov: 30, shadow: 36, pos: L([-21, 2.3, 9], [-17, 2.6, 15]), look: L([3, 1.9, -7], [4, 1.8, -5]), hand: .6 },
   { id: 'crest', len: 12, fov: 36, shadow: 34, pos: L([-24, 15, 30], [-15, 11.5, 36]), look: L([4, .5, -24], [3, 1, -18]) }
 ];
 /* 언덕 구도: 병력이 언덕 앞을 지날 때만 여섯째 구도를 대신한다 */
