@@ -105,6 +105,7 @@ SPEC = {
     'S19': ('usannote.com 서명: 화면 고정, 테두리·바탕 없음, 우산은 안쪽 작품 색 60%, 한 번 펴지고 0·1 비, 경계 자료 출처와 겹침 0', r'^S19'),
     'S20': ('지도 명언은 머리글 바로 아래 얇은 배너: 지도 가운데 60% 를 0% 가림, 버튼은 별표와 OFF', r'^S20'),
     'S21': ('지도 장면 전환은 0.3~0.5초 크로스페이드 한 번: 단계 되돌아감·보이는 카메라 튐·재마운트 0', r'^S21'),
+    'S22': ('장면 안내 글("모식 재현")은 3D 화면 왼쪽 위: 네 화면 × 5개국어에서 화면 세로 25% 안, ⚙·머리글·지점 단추와 겹침 0, 문구와 모양은 assets/shell/usn-note.js 한 곳', r'^S22'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1732,6 +1733,92 @@ async def work_spec(pw, args, R, base, pg):
         R.add('규격', RED if v else GRN, tag, '%s %s' % (k, '%s %d곳' % (no, len(v)) if v else ok), '', v)
 
 
+# 장면 안내 글(S22). 문구가 적힌 요소를 모양 이름이 아니라 글로 찾는다. 새 편이 따로 만들어 붙여도 잡힌다
+NOTE_FILE = 'assets/shell/usn-note.js'
+NOTE_VIEWS = [(390, 844), (740, 360), (844, 390), (1440, 900)]     # 740×360: 폭 760px 미만인 가로 화면. ⚙ 캡슐이 머리글 아래로 내려와 예전 글이 화면 중간까지 밀리던 자리
+NOTE_TEXT = r'(?:장면을 이해하기 위한 )?모식 재현|Schematic reconstruction|(?:場面を理解するための)?模式再現|(?:為理解場面所做的)?示意重現|(?:为理解场面所做的)?示意重现'
+NOTE_JS = """rx => { const re = new RegExp('^(?:' + rx + ')$'), W = innerWidth, H = innerHeight;
+  const seen = e => { if (!e || !e.getClientRects().length) return false; let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n); o *= +c.opacity; if (c.visibility === 'hidden' || o < .06) return false; } return true; };
+  const box = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+  const note = [...document.querySelectorAll('body *')].filter(e => !/^(SCRIPT|STYLE)$/.test(e.tagName) && re.test([...e.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join('').trim()) && seen(e))[0];
+  if (!note) return null;
+  const list = [['⚙', '.usn-gear-b'], ['머리글', '.top'], ['위쪽 단추', '.u3d-top a, .u3d-top button, .usn-tfold'], ['지점 단추', '#stagePick'], ['범례', '#legend']], out = [];
+  const b = box(note); for (const [k, s] of list) for (const e of document.querySelectorAll(s)) if (seen(e)) { const x = box(e); if (x.l < b.r - .5 && x.r > b.l + .5 && x.t < b.b - .5 && x.b > b.t + .5) out.push(k); }
+  return { b, W, H, text: note.textContent.trim(), cut: note.scrollWidth > note.clientWidth + 1 && getComputedStyle(note).display !== 'inline', hit: [...new Set(out)] }; }"""
+
+
+def note_static(R, root):
+    """S22: 문구를 usn-note.js 밖에 따로 적어 두면 자리도 따로 놀게 된다"""
+    rx, bad = re.compile(r'[\'"`>](?:%s)[\'"`<]' % NOTE_TEXT), []
+    for d, ds, fs in os.walk(root):
+        ds[:] = [x for x in ds if x not in ('.git', '_backup', 'blog', 'scripts', 'node_modules', 'qa_out')]
+        for f in fs:
+            p = os.path.join(d, f)
+            rel = os.path.relpath(p, root).replace(os.sep, '/')
+            if f.endswith(('.html', '.js', '.css')) and rel != NOTE_FILE and rx.search(open(p, encoding='utf-8', errors='ignore').read()):
+                bad.append(rel)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S22 따로 적은 장면 안내 글 %d곳' % len(bad) if bad else 'S22 장면 안내 글은 한 파일에서만 정함', NOTE_FILE + ' 의 USN_NOTE 를 부르세요.', sorted(bad))
+
+
+def note_pages(root, path):
+    """장면 안내 글이 나오는 화면: 지도와 짝이 되는 3D 영상 지도"""
+    slug = os.path.basename(path)[:-len('-map.html')]
+    out = []
+    for rel in (path, FILM.get(slug, slug) + '-3d.html'):
+        f = os.path.join(root, rel)
+        if os.path.exists(f) and re.search(r'usn-note\.js|(?:cine|ocean)/[\w-]+-map\.js|' + NOTE_TEXT, open(f, encoding='utf-8', errors='ignore').read()):
+            out.append(rel)
+    return out
+
+
+async def note_spec(pw, args, R, base, pg, rels):
+    """S22. 안내 글이 떠 있는 장면을 한 번 띄우고 네 화면 × 5개국어로 잰다. 장면을 띄우지 못하면 노랑(정상이라는 뜻이 아니다)"""
+    b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+    try:
+        for rel in rels:
+            tag, film, bad, lost, n = '%s (%s)' % (pg['name'], rel), rel.endswith('-3d.html'), [], [], 0
+            for l in LANGS:
+                try:
+                    c = await b.new_context(viewport=dict(width=390, height=844), is_mobile=True, has_touch=True)
+                    await c.add_init_script("try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usan_lang','%s');if(/exploration-map/.test(location.pathname)){localStorage.setItem('usannote_gfx_v1','ultra');localStorage.setItem('usannote_siege_quality_v1','full')}}catch(e){}" % l)   # 대항해시대 지도의 바다 장면은 울트라에서만 나온다
+                    p = await c.new_page()
+                    await p.goto(base.rstrip('/') + '/' + rel + ('?film=full' if film else ''), wait_until='load', timeout=180000)
+                    stub = await p.evaluate('!!window.__qaStub')
+                    if film:
+                        await p.wait_for_function('window.__READY && window.__STAGE', timeout=120000)
+                        await asyncio.wait_for(p.evaluate("() => { const o = __STAGE.list[0], t = (o.a + o.b) / 2; __seek(t); return __STAGE.ready(t).then(() => { __seek(t); }); }"), 120)
+                    elif not stub:
+                        await p.wait_for_function("window.USAN_DGATE && window.USAN_DFX && document.documentElement.classList.contains('mv-ready') && !document.documentElement.classList.contains('us-boot')", timeout=180000)
+                        await p.wait_for_timeout(1500)
+                        await p.evaluate("() => { window.__qaFx = window.USAN_OCEAN || USAN_DFX; window.__qaAt = Object.keys(__qaFx.plan)[0]; document.querySelector('#steps .step[data-era=\"' + __qaAt + '\"]').click(); }")
+                        await p.wait_for_timeout(900)
+                        await p.evaluate("() => { const w = __qaFx.plan[__qaAt][0], a = 'a' in w ? [w.a, w.b] : w; USAN_DGATE.seek((a[0] + a[1]) / 2); USAN_DGATE.pause(); }")
+                        await p.wait_for_function('__qaFx.state().on', timeout=120000)
+                    for w, h in NOTE_VIEWS:
+                        await p.set_viewport_size(dict(width=w, height=h))
+                        at = '%d×%d %s' % (w, h, LANG_KO[l])
+                        for t in range(40):                       # 화면을 돌린 뒤 자리를 잡는 0.25초와 느린 서버를 기다린다. 명언 배너가 떠 있으면 사라질 때까지(최대 20초)
+                            await p.wait_for_timeout(500)
+                            d = await asyncio.wait_for(p.evaluate(NOTE_JS, NOTE_TEXT), 60)
+                            why = ['안내 글이 보이지 않음'] if not d else [x for x in (
+                                '화면 세로 %.0f%% 자리(25%% 안이어야 함)' % (d['b']['b'] / h * 100) if d['b']['b'] > h * .25 else '',
+                                '왼쪽 끝에서 %.0fpx(14px 이어야 함)' % d['b']['l'] if not 8 <= d['b']['l'] <= 20 else '',
+                                '폭이 넘침' if d['cut'] or d['b']['r'] > w - 56 else '',
+                                ' · '.join(d['hit']) + ' 와 겹침' if d['hit'] else '') if x]
+                            if t and not why or t >= 9 and not await p.evaluate("() => !!document.querySelector('#speechBar.on')"):
+                                break
+                        n += 1
+                        bad += ['%s: %s' % (at, ', '.join(why))] if why else []
+                    await c.close()
+                    if stub:
+                        break
+                except Exception as e:
+                    lost.append('%s: %s %s' % (LANG_KO[l], type(e).__name__, str(e)[:120]))
+            R.add('규격', RED if bad else YEL if lost else GRN, tag, 'S22 장면 안내 글 자리가 어긋남 %d곳' % len(bad) if bad else 'S22 장면 안내 글을 확인하지 못함' if lost else 'S22 장면 안내 글이 왼쪽 위에 있음', '네 화면 × 5개국어 = %d번 확인' % n, bad + lost)
+    finally:
+        await b.close()
+
+
 async def run_browser(R, args, base, pages):
     from playwright.async_api import async_playwright
     store, sem = {}, asyncio.Semaphore(args.workers)
@@ -1808,6 +1895,15 @@ async def run_browser(R, args, base, pages):
                         T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S15 화면 틀을 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
                 R.rows += T.rows
                 print('  화면 틀 %s' % pg['path'], flush=True)
+        async def nspec(pg, rels):
+            async with sem:
+                T = Report()
+                try:
+                    await asyncio.wait_for(note_spec(pw, args, T, base, pg, rels), 1500)
+                except Exception as e:
+                    T.add('규격', YEL, '%s (%s)' % (pg['name'], pg['path']), 'S22 장면 안내 글을 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+                R.rows += T.rows
+                print('  장면 안내 글 %s' % ' · '.join(rels), flush=True)
 
         async def kspec(pg):
             async with sem:
@@ -1851,7 +1947,7 @@ async def run_browser(R, args, base, pages):
                     R.rows += T.rows; R.img.update(T.img)
                 except Exception as e:
                     R.add('규격', YEL, '메인 (index.html)', '홈 규격 H01~H07 을 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')])
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')])
         if args.spec:
             return {}
     for pg in pages:
@@ -3143,6 +3239,7 @@ def run(args):
     if args.spec:
         asyncio.run(run_browser(R, args, base, [p for p in pages if p['kind'] in ('main', 'map') or p['path'] == SPEC_WORK]))
         old_mark_static(R, root)
+        note_static(R, root)
         loader_spec(root, R)
         color_spec(root, R)
         pwa_static(R, root)
@@ -3174,6 +3271,7 @@ def run(args):
         store = asyncio.run(run_browser(R, args, base, pages))
     if args.scope == 'all' and not args.only:
         old_mark_static(R, root)
+        note_static(R, root)
         loader_spec(root, R)
         color_spec(root, R)
         pwa_static(R, root)
@@ -3211,7 +3309,7 @@ def selftest(args):
 <div id="sci3"><ul>''' + li('dup1') + li('b') + '</ul></div><span id="sci3N">7편</span><div id="mus3"><ul>' + li('dup1') + '</ul></div><span id="mus3N">1편</span><span id="mw3N">1</span>' + '''
 <button data-sub="wars" data-mark-theme="world" style="display:none">w</button><button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
     scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
-    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
+    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><span style="position:fixed;right:4px;top:400px">장면을 이해하기 위한 모식 재현</span><button class="usn-gear-b" style="position:fixed;right:0;top:396px;width:44px;height:30px">⚙</button><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
 <svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg><svg id="oldsign" width="30" height="30" viewBox="0 0 34 36"><path style="fill:#EDBE4F" d="M3 24C3 15.5 9 10.5 17 10.5S31 15.5 31 24z"/></svg>
 <div id="box" style="position:fixed;inset:60px 0 0;background:#aab"></div><div id="mapbox" style="position:fixed;left:0;top:300px;width:200px;height:90px;border-radius:18px 18px 0 0;pointer-events:none"></div><div id="descHead" style="position:absolute;left:0;top:500px;width:300px"><b>설명</b><button id="descMinus" style="margin-left:150px">−</button><button id="descReset">↺</button><button id="descPlus">+</button></div><b class="usn-wm" style="position:absolute;top:600px;border:1px solid">x</b><script>
 setInterval(function(){var m=document.getElementById('mapbox');m.style.height=m.style.height==='90px'?'130px':'90px'},300);
@@ -3290,7 +3388,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'십자군 전쟁 3D.*\[S12\].*그림 안 서명 채움 없음', 'S13': r'\[S13\].*빠짐 5건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
-            'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
+            'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
