@@ -28,7 +28,7 @@
 <link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="../assets/blog.css?v=1.3">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"電機工程重點：RLC共振、感應馬達轉差率與變壓器","description":"用公式、例題與表格整理RLC共振頻率、三相旋轉磁場與轉差率、變壓器匝數比，並指出考試最常犯的錯誤。","inLanguage":"zh-Hant","image":["https://usannote.com/usanspec/assets/og-electric.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"publisher":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"mainEntityOfPage":"https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html","keywords":"RLC共振頻率公式, 感應馬達轉差率, 同步轉速公式, 變壓器匝數比, 三相馬達反轉, 電機工程基礎"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://usannote.com/blog/zh-tw/"},{"@type":"ListItem","position":3,"name":"電機工程重點：RLC共振、感應馬達轉差率與變壓器","item":"https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"三相馬達要怎麼反轉？","acceptedAnswer":{"@type":"Answer","text":"把三條電源線中的任兩條對調，磁場就會反向旋轉。實際接線必須先斷電，並由合格人員操作。"}},{"@type":"Question","name":"改變電阻會影響串聯共振頻率嗎？","acceptedAnswer":{"@type":"Answer","text":"在理想的串聯電路中不會，電阻決定的是曲線有多尖銳。"}},{"@type":"Question","name":"旋轉磁場的大小是單相的幾倍？","acceptedAnswer":{"@type":"Answer","text":"平衡三相時，固定為單相最大值的1.5倍。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"電機工程重點：RLC共振、感應馬達轉差率與變壓器","description":"用公式、例題與表格整理RLC共振頻率、三相旋轉磁場與轉差率、變壓器匝數比，並指出考試最常犯的錯誤。","inLanguage":"zh-Hant","image":["https://usannote.com/usanspec/assets/og-electric.jpg"],"datePublished":"2026-12-31","dateModified":"2027-01-02","author":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"publisher":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"mainEntityOfPage":"https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html","keywords":"RLC共振頻率公式, 感應馬達轉差率, 同步轉速公式, 變壓器匝數比, 三相馬達反轉, 電機工程基礎"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://usannote.com/blog/zh-tw/"},{"@type":"ListItem","position":3,"name":"電機工程重點：RLC共振、感應馬達轉差率與變壓器","item":"https://usannote.com/blog/zh-tw/electrical-rlc-motor-transformer.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"三相馬達要怎麼反轉？","acceptedAnswer":{"@type":"Answer","text":"把三條電源線中的任兩條對調，磁場就會反向旋轉。實際接線必須先斷電，並由合格人員操作。"}},{"@type":"Question","name":"改變電阻會影響串聯共振頻率嗎？","acceptedAnswer":{"@type":"Answer","text":"在理想的串聯電路中不會，電阻決定的是曲線有多尖銳。"}},{"@type":"Question","name":"旋轉磁場的大小是單相的幾倍？","acceptedAnswer":{"@type":"Answer","text":"平衡三相時，固定為單相最大值的1.5倍。"}}]}]}</script>
 <script>/* GA4 G-DPLG5FZYPV */if(!window.__usnGA){window.__usnGA=1;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','G-DPLG5FZYPV');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-DPLG5FZYPV';document.head.appendChild(g);}</script>
 </head>
 <body>
@@ -50,18 +50,14 @@
 <h2>年表</h2>
 <ol class="tl"><li><span class="y">1820年</span><span>厄斯特發現電流的磁效應</span></li><li><span class="y">1831年</span><span>法拉第發現電磁感應</span></li><li><span class="y">1885年</span><span>布達佩斯製成實用變壓器</span></li><li><span class="y">1888年</span><span>特斯拉取得感應馬達專利</span></li><li><span class="y">1891年</span><span>勞芬到法蘭克福的三相輸電</span></li></ol>
 <h2>用練習題確認</h2>
-<p><strong>電阻 30 Ω、感抗 60 Ω、容抗 20 Ω 串聯，電路的阻抗為何？</strong><br>Z = √(30² + (60 − 20)²) = √2,500 = 50 Ω。直接相加得 110 Ω 是陷阱。</p>
 <p><strong>串聯電路 L = 100 mH、C = 100 μF，諧振頻率約為何？</strong><br>√(LC) = √(0.1 × 0.0001) = 0.003162，故 f₀ = 1 ÷ (2π × 0.003162) = 50.3 Hz。316.2 是角頻率（rad/s）。</p>
-<p><strong>串聯諧振電路 R = 10 Ω、L = 100 mH、C = 100 μF，品質因數 Q 約為何？</strong><br>√(L ÷ C) = √(0.1 ÷ 0.0001) = 31.6 Ω，故 Q = 31.6 ÷ 10 = 3.16。倒數 0.32 是誤用並聯公式。</p>
-<p><strong>100 V 電源串聯 R = 10 Ω、X_L = 30 Ω、X_C = 30 Ω，線圈 L 兩端的電壓為何？</strong><br>X_L = X_C，為諧振。I = 100 ÷ 10 = 10 A，V_L = 10 × 30 = 300 V，為電源的 Q = 3 倍。</p>
-<p><strong>100 V 電源並聯 R = 25 Ω、X_L = 20 Ω、X_C = 50 Ω，總電流為何？</strong><br>I_R = 4 A，I_L = 5 A，I_C = 2 A。I = √(4² + (5 − 2)²) = 5 A，並非直接相加的 11 A。</p>
+<p><strong>串聯 R-L-C 電路處於諧振時，下列敘述何者正確？</strong><br>X_L = X_C 互相抵消，只剩 Z = R。阻抗最小故電流最大，功率因數為 1。</p>
+<p><strong>理想的 R、L、C 並聯電路諧振時，下列敘述何者正確？</strong><br>線圈與電容器的電流大小相等、方向相反，在電源側互相抵消。阻抗最大為 R，總電流最小。兩元件之間仍有環流。</p>
 <p><strong>60 Hz、4 極感應電動機的同步轉速為何？</strong><br>N_s = 120 × 60 ÷ 4 = 1,800 rpm。誤代極對數 2 會得到 3,600。</p>
-<p><strong>60 Hz、6 極感應電動機的轉差率為 5 % 時，轉子轉速為何？</strong><br>N_s = 120 × 60 ÷ 6 = 1,200 rpm，N = (1 − 0.05) × 1,200 = 1,140 rpm。1,710 是 4 極時的值。</p>
-<p><strong>電源 60 Hz、轉差率 4 % 運轉的感應電動機，轉子感應的頻率為何？</strong><br>f₂ = s × f = 0.04 × 60 = 2.4 Hz。57.6 是乘以 (1 − s) 的結果。</p>
+<p><strong>60 Hz、4 極感應電動機以 1,728 rpm 運轉，轉差率為何？</strong><br>s = (1,800 − 1,728) ÷ 1,800 = 0.04 = 4 %。若除以 1,728 會得到 4.2 % 的錯誤答案。</p>
 <p><strong>要改變 3 相感應電動機的旋轉方向，下列方法何者正確？</strong><br>對調 2 線會使相序相反，旋轉磁場反向。3 線全部移位時相序不變，方向也不變。</p>
 <p><strong>感應電動機的二次輸入為 10,000 W、轉差率 4 % 時，二次銅損為何？</strong><br>二次銅損 = s × P₂ = 0.04 × 10,000 = 400 W。9,600 W 為機械輸出 (1 − s)P₂。</p>
-<p><strong>匝數比為 5 的理想變壓器，二次側流過 10 A 時，一次電流為何？</strong><br>a = I₂ ÷ I₁，故 I₁ = 10 ÷ 5 = 2 A。電流與電壓相反，與匝數成反比。</p>
-<p><strong>匝數比為 5 的理想變壓器二次側接 4 Ω 電阻，由一次側看入的電阻為何？</strong><br>R₁ = a² × R₂ = 5² × 4 = 100 Ω。只乘一次 a 得 20 Ω 是常見陷阱。</p>
+<p><strong>理想變壓器一次 500 匝、二次 100 匝，一次側加 220 V，二次電壓為何？</strong><br>a = 500 ÷ 100 = 5，故 V₂ = 220 ÷ 5 = 44 V。若相乘會得到錯誤的 1,100 V。</p>
 <p><strong>變壓器一次側持續加上大小固定的直流電壓時，二次繞組會如何？</strong><br>只有磁通變化時才產生感應電動勢。直流的磁通固定，二次電壓為 0，一次側僅剩繞組電阻，可能因大電流而過熱。</p>
 <p><strong>要降低變壓器鐵心的渦流損，下列方法何者最適當？</strong><br>渦流損與鋼片厚度的平方成正比，因此採用絕緣薄鋼片疊成的疊片鐵心。提高頻率或磁通密度反而會增加損耗。</p>
 <h2>常見問題</h2>

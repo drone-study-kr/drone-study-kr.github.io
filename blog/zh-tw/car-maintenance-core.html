@@ -28,7 +28,7 @@
 <link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="../assets/blog.css?v=1.3">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"汽車維修重點整理：底盤、煞車、CAN與電動車安全","description":"用表格對照扭力轉換器、外傾角與後傾角、氣阻與熱衰退、CAN終端電阻、電動車高壓安全等容易混淆的概念。","inLanguage":"zh-Hant","image":["https://usannote.com/usanspec/assets/og-automaster.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"publisher":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"mainEntityOfPage":"https://usannote.com/blog/zh-tw/car-maintenance-core.html","keywords":"汽車維修重點, 扭力轉換器定子, 外傾角後傾角前束, 氣阻熱衰退差別, CAN終端電阻60歐姆, 電動車高壓安全"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://usannote.com/blog/zh-tw/"},{"@type":"ListItem","position":3,"name":"汽車維修重點整理：底盤、煞車、CAN與電動車安全","item":"https://usannote.com/blog/zh-tw/car-maintenance-core.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"CAN線路的電阻為什麼60 Ω才正常？","acceptedAnswer":{"@type":"Answer","text":"兩端各有一個120 Ω電阻，兩者並聯所以是60 Ω。量測時要先關閉電源。"}},{"@type":"Question","name":"電動車的橘色電線是什麼？","acceptedAnswer":{"@type":"Answer","text":"高壓線路。沒有受過規定訓練的人不可以碰觸。"}},{"@type":"Question","name":"拔下維修開關後為什麼要等待？","acceptedAnswer":{"@type":"Answer","text":"逆變器內電容殘留的電需要時間放掉，等待時間請依車廠維修手冊。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"汽車維修重點整理：底盤、煞車、CAN與電動車安全","description":"用表格對照扭力轉換器、外傾角與後傾角、氣阻與熱衰退、CAN終端電阻、電動車高壓安全等容易混淆的概念。","inLanguage":"zh-Hant","image":["https://usannote.com/usanspec/assets/og-automaster.jpg"],"datePublished":"2026-12-31","dateModified":"2027-01-02","author":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"publisher":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"mainEntityOfPage":"https://usannote.com/blog/zh-tw/car-maintenance-core.html","keywords":"汽車維修重點, 扭力轉換器定子, 外傾角後傾角前束, 氣阻熱衰退差別, CAN終端電阻60歐姆, 電動車高壓安全"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://usannote.com/blog/zh-tw/"},{"@type":"ListItem","position":3,"name":"汽車維修重點整理：底盤、煞車、CAN與電動車安全","item":"https://usannote.com/blog/zh-tw/car-maintenance-core.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"CAN線路的電阻為什麼60 Ω才正常？","acceptedAnswer":{"@type":"Answer","text":"兩端各有一個120 Ω電阻，兩者並聯所以是60 Ω。量測時要先關閉電源。"}},{"@type":"Question","name":"電動車的橘色電線是什麼？","acceptedAnswer":{"@type":"Answer","text":"高壓線路。沒有受過規定訓練的人不可以碰觸。"}},{"@type":"Question","name":"拔下維修開關後為什麼要等待？","acceptedAnswer":{"@type":"Answer","text":"逆變器內電容殘留的電需要時間放掉，等待時間請依車廠維修手冊。"}}]}]}</script>
 <script>/* GA4 G-DPLG5FZYPV */if(!window.__usnGA){window.__usnGA=1;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','G-DPLG5FZYPV');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-DPLG5FZYPV';document.head.appendChild(g);}</script>
 </head>
 <body>
@@ -52,22 +52,16 @@
 <h2>用練習題確認</h2>
 <p><strong>離合器踏板自由行程過小時會發生什麼？</strong><br>釋放軸承持續受壓使壓緊力不足而打滑。分離不良與齒輪聲是行程過大的現象。</p>
 <p><strong>引擎 2,800rpm、一檔變速比 3.5、終傳比 4.0，直行時驅動輪轉速為多少？</strong><br>2,800 ÷ (3.5 × 4.0) = 200rpm。800 是漏算終傳比的結果。</p>
-<p><strong>單組行星齒輪如何得到倒檔（反轉）？</strong><br>行星架固定時行星齒輪成為惰輪，環齒輪反轉。鎖住兩元件則為直接傳動。</p>
 <p><strong>扭力轉換器中定子的作用為何？</strong><br>將渦輪流出的油導回泵輪旋轉方向。直接連接是鎖定離合器的作用。</p>
 <p><strong>設置後傾角的主要目的為何？</strong><br>如同腳踏車前輪，接地點落在轉向軸後方而自行回正。防止外張的是前束。</p>
-<p><strong>軸距 2.5m、外側前輪轉角 30°、大王銷中心至輪胎中心 0.2m，最小迴轉半徑為多少？</strong><br>2.5 ÷ sin30° + 0.2 = 5.0 + 0.2 = 5.2m。</p>
 <p><strong>在截面積 5cm² 的主缸施加 500N，截面積 20cm² 的輪缸產生多大的力？</strong><br>壓力相同，500 × (20 ÷ 5) = 2,000N，但移動距離為 1/4。</p>
 <p><strong>長下坡持續使用腳煞車後踏板下陷，最可能的原因為何？</strong><br>煞車油沸騰產生的氣泡被壓縮，壓力無法傳遞，應搭配引擎煞車。</p>
-<p><strong>車速 80km/h 時輪速降至 64km/h，滑移率為多少？</strong><br>(80 − 64) ÷ 80 = 20%。分母為車速，若除以輪速會得 25%。</p>
 <p><strong>下列三用電表使用方式何者正確？</strong><br>電阻檔由電表自行供電，帶電量測會產生誤差或損壞。檔位應由高至低。</p>
 <p><strong>滿電鉛酸電瓶在 20℃ 時的電解液比重最接近何值？</strong><br>滿電約 1.280，放電時硫酸減少，比重趨近 1。</p>
-<p><strong>說明起動馬達旋轉方向的定則為何？</strong><br>馬達用左手，發電機用右手。</p>
 <p><strong>點火線圈二次側產生高壓的時機為何？</strong><br>電流驟斷使磁通快速變化，經互感產生高壓。</p>
 <p><strong>氧化鋯含氧感知器維持約 0.9V，混合氣狀態為何？</strong><br>廢氣含氧越少電壓越高，濃時約 0.9V，稀時約 0.1V。</p>
-<p><strong>使用 60−2 齒環的曲軸位置感知器，曲軸每轉一圈產生幾個脈波？</strong><br>60 齒缺 2 齒，故為 58。缺齒處為基準位置。</p>
 <p><strong>冷氣冷媒的正確流動順序為何？</strong><br>壓縮後高溫冷媒在冷凝器液化，經膨脹閥降壓後蒸發。</p>
 <p><strong>回生煞車時驅動馬達的作用為何？</strong><br>車輪帶動馬達發電，變頻器轉為直流存入電池，產生的阻力即為制動力。</p>
-<p><strong>電池 72kWh 的電動車電耗里程為 5.0km/kWh，使用 80% 電量可行駛多遠？</strong><br>72 × 0.8 × 5.0 = 288km。360km 為使用 100% 的情況。</p>
 <p><strong>螺栓頭標示 10.9，標稱降伏強度為多少？</strong><br>前數 × 100 為抗拉強度 1,000MPa，其 0.9 倍 900MPa 為降伏強度。</p>
 <p><strong>維修廠配電盤起火，依韓國分類屬於哪一級火災？</strong><br>電氣火災為 C 類。潑水會觸電，應使用二氧化碳或乾粉滅火器。</p>
 <h2>常見問題</h2>

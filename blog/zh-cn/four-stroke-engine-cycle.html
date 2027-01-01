@@ -28,7 +28,7 @@
 <link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="../assets/blog.css?v=1.3">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"四冲程发动机原理整理：进气、压缩、做功、排气与气门正时","description":"用表格与例题整理四冲程发动机的作动顺序、曲轴与凸轮轴转速比、气门重叠、压缩比与排气量计算。","inLanguage":"zh-Hans","image":["https://usannote.com/usanspec/assets/og-auto-4stroke.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"publisher":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"mainEntityOfPage":"https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html","keywords":"四冲程发动机原理, 进气压缩做功排气, 气门重叠, 压缩比计算, 排气量计算, 点火顺序"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://usannote.com/blog/zh-cn/"},{"@type":"ListItem","position":3,"name":"四冲程发动机原理整理：进气、压缩、做功、排气与气门正时","item":"https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"曲轴3,000 rpm时，凸轮轴是多少rpm？","acceptedAnswer":{"@type":"Answer","text":"一半，也就是1,500 rpm，因为气门每720°只需要开启一次。"}},{"@type":"Question","name":"四缸发动机每隔几度点火一次？","acceptedAnswer":{"@type":"Answer","text":"720°除以4，每180°一次。常见的点火顺序是1-3-4-2。"}},{"@type":"Question","name":"压缩比越高越好吗？","acceptedAnswer":{"@type":"Answer","text":"理论效率会提高，但汽油发动机容易爆震，所以有上限。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"四冲程发动机原理整理：进气、压缩、做功、排气与气门正时","description":"用表格与例题整理四冲程发动机的作动顺序、曲轴与凸轮轴转速比、气门重叠、压缩比与排气量计算。","inLanguage":"zh-Hans","image":["https://usannote.com/usanspec/assets/og-auto-4stroke.jpg"],"datePublished":"2026-12-31","dateModified":"2027-01-02","author":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"publisher":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"mainEntityOfPage":"https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html","keywords":"四冲程发动机原理, 进气压缩做功排气, 气门重叠, 压缩比计算, 排气量计算, 点火顺序"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://usannote.com/blog/zh-cn/"},{"@type":"ListItem","position":3,"name":"四冲程发动机原理整理：进气、压缩、做功、排气与气门正时","item":"https://usannote.com/blog/zh-cn/four-stroke-engine-cycle.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"曲轴3,000 rpm时，凸轮轴是多少rpm？","acceptedAnswer":{"@type":"Answer","text":"一半，也就是1,500 rpm，因为气门每720°只需要开启一次。"}},{"@type":"Question","name":"四缸发动机每隔几度点火一次？","acceptedAnswer":{"@type":"Answer","text":"720°除以4，每180°一次。常见的点火顺序是1-3-4-2。"}},{"@type":"Question","name":"压缩比越高越好吗？","acceptedAnswer":{"@type":"Answer","text":"理论效率会提高，但汽油发动机容易爆震，所以有上限。"}}]}]}</script>
 <script>/* GA4 G-DPLG5FZYPV */if(!window.__usnGA){window.__usnGA=1;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','G-DPLG5FZYPV');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-DPLG5FZYPV';document.head.appendChild(g);}</script>
 </head>
 <body>
@@ -51,22 +51,17 @@
 <ol class="tl"><li><span class="y">1862年</span><span>博·德罗夏取得四冲程原理专利</span></li><li><span class="y">1876年</span><span>奥托制成四冲程燃气发动机</span></li><li><span class="y">1885年</span><span>戴姆勒与迈巴赫的高速发动机</span></li><li><span class="y">1886年</span><span>本茨取得汽车专利</span></li><li><span class="y">1893年</span><span>狄塞尔取得压燃发动机专利</span></li></ol>
 <h2>用练习题确认</h2>
 <p><strong>柴油机的着火方式为何？</strong><br>只压缩空气使其高温后喷入燃料。预热塞仅用于辅助冷车起动。</p>
-<p><strong>单缸二冲程发动机以 2,000rpm 运转时，每分钟做功几次？</strong><br>二冲程每转一圈做功一次，故为 2,000 次；1,000 次为四冲程。</p>
 <p><strong>气门间隙大于规定值时会发生什么？</strong><br>凸轮须先消除间隙，故晚开早关并有敲击声。关闭不严是间隙过小的现象。</p>
 <p><strong>工作容积 450cc、燃烧室容积 50cc 的气缸，压缩比为多少？</strong><br>1 + 450 ÷ 50 = 10。忘记加 1 就会误答 9。</p>
-<p><strong>四冲程六缸发动机的点火间隔为曲轴几度？</strong><br>720° ÷ 6 = 120°。四缸为 180°，八缸为 90°。</p>
 <p><strong>缸径 80mm、行程 90mm 的四缸发动机，总排气量为多少？</strong><br>π/4 × 8² × 9 × 4 ≈ 1,810cc。2,304cc 是漏乘 π/4 的结果。</p>
 <p><strong>总排气量 2,000cc 的四冲程发动机，3,000rpm、制动平均有效压力 1,000kPa 时，制动输出为多少？</strong><br>1,000 × 0.002 × 3,000 ÷ 120 = 50kW。未除以 2 会得到二冲程的 100kW。</p>
-<p><strong>进气门 BTDC 12° 开启，排气门 ATDC 16° 关闭，气门重叠角为多少？</strong><br>将上止点前后角度相加：12° + 16° = 28°。</p>
 <p><strong>机油变成乳白色，首先应怀疑什么原因？</strong><br>气缸垫或机油冷却器泄漏会使水油混合呈乳白色，严重污染则为黑色。</p>
 <p><strong>汽油机三元催化器同时减少的三种成分为何？</strong><br>CO 与 HC 氧化为 CO₂ 与 H₂O，NOx 还原为 N₂。</p>
-<p><strong>EGR 装置主要减少哪种废气？</strong><br>引回废气降低最高燃烧温度，减少高温下生成的 NOx。</p>
 <p><strong>1,200rpm 时点火延迟为 1/600 秒，期间曲轴转过几度？</strong><br>6 × 1,200 × 1/600 = 12°，因此须在上止点前点火。</p>
 <p><strong>发动机制动输出 60kW，每小时耗用低热值 43,000kJ/kg 的燃料 15kg，制动热效率为多少？</strong><br>燃料热量 15 × 43,000 ÷ 3,600 ≈ 179.2kW，60 ÷ 179.2 ≈ 33.5%。</p>
-<p><strong>四冲程发动机曲轴转速 3,000rpm 时，凸轮轴转速为多少？</strong><br>曲轴转两圈，凸轮轴转一圈。3,000 ÷ 2 = 1,500rpm。</p>
 <p><strong>散热器采用压力盖的主要原因为何？</strong><br>压力越高沸点越高，因此超过 100℃ 仍不沸腾。</p>
 <h2>各冲程要点</h2>
-<ul><li><strong>进气</strong><br>进气门打开，活塞下行，吸入空气与燃油的混合气。进气门在上止点前打开，在下止点后关闭。本模型为 BTDC 15°、ABDC 53°。</li><li><strong>压缩</strong><br>两个气门关闭后，活塞上行，将混合气压缩到约十分之一。压缩比 = 1 + 工作容积 ÷ 燃烧室容积。本模型为 499cc ÷ 55.5cc，压缩比 10。</li><li><strong>做功</strong><br>混合气在上止点前点火燃烧，推动活塞下行。这是唯一输出动力的冲程。点火发生在上止点前（本模型 BTDC 20°）。曲轴每转两圈，只有一次做功冲程。</li><li><strong>排气</strong><br>排气门打开，活塞上行，将燃烧后的气体排出。两个气门同时打开的区间称为气门重叠。本模型为 15° + 17° = 32°。</li></ul>
+<ul><li><strong>进气</strong><br>进气门打开，活塞下行，吸入空气与燃油的混合气。进气门在上止点前打开，在下止点后关闭。本模型为 BTDC 15°、ABDC 53°。</li><li><strong>做功</strong><br>混合气在上止点前点火燃烧，推动活塞下行。这是唯一输出动力的冲程。点火发生在上止点前（本模型 BTDC 20°）。曲轴每转两圈，只有一次做功冲程。</li><li><strong>排气</strong><br>排气门打开，活塞上行，将燃烧后的气体排出。两个气门同时打开的区间称为气门重叠。本模型为 15° + 17° = 32°。</li></ul>
 <h2>常见问题</h2>
 <h3>曲轴3,000 rpm时，凸轮轴是多少rpm？</h3>
 <p>一半，也就是1,500 rpm，因为气门每720°只需要开启一次。</p>

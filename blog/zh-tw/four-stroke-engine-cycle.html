@@ -28,7 +28,7 @@
 <link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="../assets/blog.css?v=1.3">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時","description":"用表格與例題整理四行程引擎的作動順序、曲軸與凸輪軸轉速比、氣門重疊、壓縮比與排氣量計算。","inLanguage":"zh-Hant","image":["https://usannote.com/usanspec/assets/og-auto-4stroke.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"publisher":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"mainEntityOfPage":"https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html","keywords":"四行程引擎原理, 進氣壓縮動力排氣, 氣門重疊, 壓縮比計算, 排氣量計算, 點火順序"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://usannote.com/blog/zh-tw/"},{"@type":"ListItem","position":3,"name":"四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時","item":"https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"曲軸3,000 rpm時，凸輪軸是多少rpm？","acceptedAnswer":{"@type":"Answer","text":"一半，也就是1,500 rpm，因為氣門每720°只需要開啟一次。"}},{"@type":"Question","name":"四缸引擎每隔幾度點火一次？","acceptedAnswer":{"@type":"Answer","text":"720°除以4，每180°一次。常見的點火順序是1-3-4-2。"}},{"@type":"Question","name":"壓縮比越高越好嗎？","acceptedAnswer":{"@type":"Answer","text":"理論效率會提高，但汽油引擎容易爆震，所以有上限。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時","description":"用表格與例題整理四行程引擎的作動順序、曲軸與凸輪軸轉速比、氣門重疊、壓縮比與排氣量計算。","inLanguage":"zh-Hant","image":["https://usannote.com/usanspec/assets/og-auto-4stroke.jpg"],"datePublished":"2026-12-31","dateModified":"2027-01-02","author":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"publisher":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"mainEntityOfPage":"https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html","keywords":"四行程引擎原理, 進氣壓縮動力排氣, 氣門重疊, 壓縮比計算, 排氣量計算, 點火順序"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://usannote.com/blog/zh-tw/"},{"@type":"ListItem","position":3,"name":"四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時","item":"https://usannote.com/blog/zh-tw/four-stroke-engine-cycle.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"曲軸3,000 rpm時，凸輪軸是多少rpm？","acceptedAnswer":{"@type":"Answer","text":"一半，也就是1,500 rpm，因為氣門每720°只需要開啟一次。"}},{"@type":"Question","name":"四缸引擎每隔幾度點火一次？","acceptedAnswer":{"@type":"Answer","text":"720°除以4，每180°一次。常見的點火順序是1-3-4-2。"}},{"@type":"Question","name":"壓縮比越高越好嗎？","acceptedAnswer":{"@type":"Answer","text":"理論效率會提高，但汽油引擎容易爆震，所以有上限。"}}]}]}</script>
 <script>/* GA4 G-DPLG5FZYPV */if(!window.__usnGA){window.__usnGA=1;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','G-DPLG5FZYPV');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-DPLG5FZYPV';document.head.appendChild(g);}</script>
 </head>
 <body>
@@ -51,22 +51,17 @@
 <ol class="tl"><li><span class="y">1862年</span><span>博·德羅夏取得四行程原理專利</span></li><li><span class="y">1876年</span><span>奧托製成四行程瓦斯引擎</span></li><li><span class="y">1885年</span><span>戴姆勒與邁巴赫的高速引擎</span></li><li><span class="y">1886年</span><span>賓士取得汽車專利</span></li><li><span class="y">1893年</span><span>狄塞爾取得壓燃引擎專利</span></li></ol>
 <h2>用練習題確認</h2>
 <p><strong>柴油引擎的著火方式為何？</strong><br>只壓縮空氣使其高溫後噴入燃料。預熱塞僅用於輔助冷車起動。</p>
-<p><strong>單缸二行程引擎以 2,000rpm 運轉時，每分鐘做功幾次？</strong><br>二行程每轉一圈做功一次，故為 2,000 次；1,000 次為四行程。</p>
 <p><strong>氣門間隙大於規定值時會發生什麼？</strong><br>凸輪須先消除間隙，故晚開早關並有敲擊聲。關閉不嚴是間隙過小的現象。</p>
 <p><strong>行程容積 450cc、燃燒室容積 50cc 的汽缸，壓縮比為多少？</strong><br>1 + 450 ÷ 50 = 10。忘記加 1 就會誤答 9。</p>
-<p><strong>四行程六缸引擎的點火間隔為曲軸幾度？</strong><br>720° ÷ 6 = 120°。四缸為 180°，八缸為 90°。</p>
 <p><strong>缸徑 80mm、行程 90mm 的四缸引擎，總排氣量為多少？</strong><br>π/4 × 8² × 9 × 4 ≈ 1,810cc。2,304cc 是漏乘 π/4 的結果。</p>
 <p><strong>總排氣量 2,000cc 的四行程引擎，3,000rpm、制動平均有效壓力 1,000kPa 時，制動輸出為多少？</strong><br>1,000 × 0.002 × 3,000 ÷ 120 = 50kW。未除以 2 會得到二行程的 100kW。</p>
-<p><strong>進氣門 BTDC 12° 開啟，排氣門 ATDC 16° 關閉，氣門重疊角為多少？</strong><br>將上死點前後角度相加：12° + 16° = 28°。</p>
 <p><strong>機油變成乳白色，首先應懷疑什麼原因？</strong><br>汽缸床墊片或機油冷卻器洩漏會使水油混合呈乳白色，嚴重污染則為黑色。</p>
 <p><strong>汽油引擎三元觸媒同時減少的三種成分為何？</strong><br>CO 與 HC 氧化為 CO₂ 與 H₂O，NOx 還原為 N₂。</p>
-<p><strong>EGR 裝置主要減少哪種廢氣？</strong><br>引回廢氣降低最高燃燒溫度，減少高溫下生成的 NOx。</p>
 <p><strong>1,200rpm 時點火延遲為 1/600 秒，期間曲軸轉過幾度？</strong><br>6 × 1,200 × 1/600 = 12°，因此須在上死點前點火。</p>
 <p><strong>引擎制動輸出 60kW，每小時耗用低熱值 43,000kJ/kg 的燃料 15kg，制動熱效率為多少？</strong><br>燃料熱量 15 × 43,000 ÷ 3,600 ≈ 179.2kW，60 ÷ 179.2 ≈ 33.5%。</p>
-<p><strong>四行程引擎曲軸轉速 3,000rpm 時，凸輪軸轉速為多少？</strong><br>曲軸轉兩圈，凸輪軸轉一圈。3,000 ÷ 2 = 1,500rpm。</p>
 <p><strong>散熱器採用壓力蓋的主要原因為何？</strong><br>壓力越高沸點越高，因此超過 100℃ 仍不沸騰。</p>
 <h2>各行程重點</h2>
-<ul><li><strong>進氣</strong><br>進氣門開啟，活塞下行，吸入空氣與燃料的混合氣。進氣門在上死點前開啟，在下死點後關閉。本模型為 BTDC 15°、ABDC 53°。</li><li><strong>壓縮</strong><br>兩個氣門關閉後，活塞上行，將混合氣壓縮到約十分之一。壓縮比 = 1 + 行程容積 ÷ 燃燒室容積。本模型為 499cc ÷ 55.5cc，壓縮比 10。</li><li><strong>動力</strong><br>混合氣在上死點前點火燃燒，推動活塞下行。這是唯一產生動力的行程。點火發生在上死點前（本模型 BTDC 20°）。曲軸每轉兩圈，只有一次動力行程。</li><li><strong>排氣</strong><br>排氣門開啟，活塞上行，將燃燒後的氣體推出。兩個氣門同時開啟的區間稱為氣門重疊。本模型為 15° + 17° = 32°。</li></ul>
+<ul><li><strong>進氣</strong><br>進氣門開啟，活塞下行，吸入空氣與燃料的混合氣。進氣門在上死點前開啟，在下死點後關閉。本模型為 BTDC 15°、ABDC 53°。</li><li><strong>動力</strong><br>混合氣在上死點前點火燃燒，推動活塞下行。這是唯一產生動力的行程。點火發生在上死點前（本模型 BTDC 20°）。曲軸每轉兩圈，只有一次動力行程。</li><li><strong>排氣</strong><br>排氣門開啟，活塞上行，將燃燒後的氣體推出。兩個氣門同時開啟的區間稱為氣門重疊。本模型為 15° + 17° = 32°。</li></ul>
 <h2>常見問題</h2>
 <h3>曲軸3,000 rpm時，凸輪軸是多少rpm？</h3>
 <p>一半，也就是1,500 rpm，因為氣門每720°只需要開啟一次。</p>
