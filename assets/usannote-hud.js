@@ -815,12 +815,14 @@
     '#o{padding:9px 14px;font-size:14.5px;line-height:1.4;background:rgba(8,20,44,.92)}' +
     '#p{padding:6px 10px;font-size:12.5px;line-height:1.35;white-space:nowrap;background:rgba(8,20,44,.94)}' +
     '#o.on,#p.on{opacity:1;visibility:visible;transition:opacity .18s ease,visibility 0s}' +
-    '#s{position:fixed;left:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;text-align:center;border-top:1px solid rgba(244,201,93,.55);background:rgba(8,20,44,.82);color:#fbf4e2;pointer-events:none;padding:0 max(14px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(14px,env(safe-area-inset-left))}' +
+    '#s{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(var(--lift,10px) + env(safe-area-inset-bottom));max-width:860px;margin:0 auto;display:none;align-items:center;justify-content:center;text-align:center;border:1px solid rgba(244,201,93,.42);border-radius:12px;background:rgba(8,20,44,.82);color:#fbf4e2;pointer-events:none;padding:0 14px}' +
+    /* 사용자가 옮긴 자막(assets/shell/usn-caption.js): 글 너비만큼만 차지한다 */
+    '#s.free{right:auto;left:8px;bottom:8px;margin:0;width:max-content;max-width:min(84vw,860px)}' +
     '#s.on{display:flex}' +
     '#s span{display:block;max-width:46em;font-weight:500;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;transition:opacity .16s ease}' +
     '#r:lang(ja) #s span,#r:lang(zh) #s span{word-break:normal;line-break:strict}' +
     '#s span.x{opacity:0}' +
-    '@media print{#r{display:none}}' +
+    '#s span::highlight(usn-her){text-decoration:underline dotted #f4c95d 2px;color:#ffe3a0}@media print{#r{display:none}}' +
     '@media(prefers-reduced-motion:reduce){#b,#o,#p,#s span{transition-duration:.01s}}' +
     '</style><div id="r"><div id="s"><span></span></div><div id="b" role="toolbar"><div class="g a">' +
     '<button type="button" data-k="vo" aria-pressed="false">' + svg('<path d="M4 9.500v5h3.300l4.700 4v-13l-4.700 4z"/><path class="y" d="M15.200 9.200a4 4 0 0 1 0 5.600M17.800 6.600a7.600 7.600 0 0 1 0 10.800"/><path class="n" d="M15.800 9.700l4.600 4.600M20.400 9.700l-4.600 4.600"/>') + '</button>' +
@@ -851,19 +853,22 @@
   }
   function settle() { [60, 260, 600, 1100].forEach(function (ms) { setTimeout(kick, ms); }); }
 
+  var capK = 1, capFree = false;   /* 사용자가 정한 글 크기와, 상자를 옮겼는지(assets/shell/usn-caption.js) */
   function measureStrip() {
     var low = V <= 480 && W > V, big = W >= 1000 && V >= 700;
-    var fs = low ? 14.5 : big ? 19 : 15.5, rows = low ? 1 : 2, lh = 1.48;
+    var fs = (low ? 14.5 : big ? 19 : 15.5) * capK, rows = low ? 1 : 2, lh = 1.48;
+    /* 자막 안전 영역: 바닥에 붙이지 않고 화면 높이의 5% 만큼 띄운다 */
+    sub.style.setProperty('--lift', (low ? 10 : Math.round(Math.min(56, V * .05))) + 'px');
     sub.style.fontSize = fs + 'px'; sub.style.lineHeight = lh; line.style.maxWidth = low ? 'none' : '';
     var h = Math.ceil(fs * lh * rows + (low ? 13 : big ? 22 : 18));
     line.dataset.max = Math.ceil(fs * lh * rows) + 2;
-    sub.style.height = 'calc(' + h + 'px + env(safe-area-inset-bottom))';
+    sub.style.height = h + 'px';
     return h;
   }
   function layout() {
     W = innerWidth; V = innerHeight;
     measureStrip();
-    strip = cc ? sub.getBoundingClientRect().height : 0;
+    strip = cc && !capFree ? Math.round(V - sub.offsetTop + 6) : 0;   /* 옮긴 자막은 자리를 비워 둘 것이 없다 */
     H.style.setProperty('--mhud-strip', strip + 'px');
     if (P.trim) [].forEach.call(D.querySelectorAll(P.trim), function (e) {
       e.style.maxHeight = '';
@@ -1117,6 +1122,15 @@
     if (force || s !== srcText) { srcText = s; parts = s ? split(s) : []; show(0); }
     else if (parts.length > 1 && Date.now() - partAt > partFor) show((pi + 1) % parts.length);
   }
+  /* 글 크기만 바뀌었을 때: 읽던 문장을 놓치지 않게 같은 글자가 든 조각부터 이어 보여 준다 */
+  function resize1() {
+    layout(); place(true);
+    if (!cc || !srcText) return;
+    var at0 = parts.slice(0, pi).join('').length, n = 0, i = 0;
+    parts = split(srcText);
+    while (i < parts.length - 1 && n + parts[i].length <= at0) n += parts[i++].length;
+    pi = i; partAt = Date.now(); line.textContent = parts[i] || ''; line.classList.remove('x');
+  }
   function setCc(on, quiet) {
     cc = on;
     if (!quiet) try { localStorage.setItem(KEY, on ? '1' : '0'); } catch (e) {}
@@ -1175,7 +1189,10 @@
   });
 
   window.MuseumHud = {
-    version: '1.1', slug: SLUG,
+    version: '1.2', slug: SLUG,
+    /* 자막 상자를 옮기고 키우는 곳(assets/shell/usn-caption.js)과 유물 이름을 찾는 곳(assets/heritage/usn-heritage.js)에 내준다 */
+    strip: { el: sub, line: line, on: function () { return cc; }, size: function (k) { if (k !== capK) { capK = k; resize1(); } }, free: function (v) { v = !!v; if (v !== capFree) { capFree = v; sub.classList.toggle('free', v); layout(); place(true); } } },
+    box: function () { return at && bar.classList.contains('on') ? bar.getBoundingClientRect() : null; },
     get audioTracks() { return tracks; },
     set audioTracks(v) { tracks = v || {}; auKey = ''; if (voice) playVoice(); }
   };
