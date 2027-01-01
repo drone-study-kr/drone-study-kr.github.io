@@ -108,7 +108,7 @@ html,body{overflow-x:hidden}
   text-shadow:0 1px 6px rgba(0,0,0,.7);
 }
 
-/* ── 클린 오디오: 소리 토글 버튼 · 자동재생 차단 안내 알약 (로마 3D 만) ── */
+/* ── 클린 오디오: 소리 토글 버튼 · '탭하여 소리 켜기' 안내 알약 ── */
 .u3d-sound .u3d-ic-off{display:none}
 .u3d-sound[aria-pressed="false"] .u3d-ic-on{display:none}
 .u3d-sound[aria-pressed="false"] .u3d-ic-off{display:block}
