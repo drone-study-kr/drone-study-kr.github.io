@@ -81,7 +81,7 @@ USAN_WORLD.register({ id: 'ocean', version: '1.0', load(ctx) {},
 | **3. 설산 + 전체** | `alpine`과 `MARU`, 나머지 작품 이전, `One Earth` | three.js 1개, 시계 1개, 옛 엔진 참조 0 |
 
 - 문제가 생기면 그 편만 옛 엔진으로 되돌린다. `core-v3.js`에 묶인 사본도 같은 작업에서 뺀다.
-- S13 검사는 `window.USN_OCEANFILM(gl,`이라는 글자를 직접 찾으므로, `discovery-3d`를 옮길 때 `usan_qa.py`도 고친다.
+- S13 검사는 `WORLD.film(gl,`이라는 글자를, S22 검사는 `USAN_WORLD.mapStage`를 직접 찾는다. 이름을 바꾸면 `usan_qa.py`도 고친다.
 - `MARU`에서는 높이맵과 모형(glTF)만 받는다. 등반 규칙은 작품 쪽에 두고 팩에 넣지 않는다.
 
 ## 4. 확장 규칙과 One Earth 연결
