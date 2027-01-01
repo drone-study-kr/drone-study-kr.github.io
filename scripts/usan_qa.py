@@ -111,6 +111,7 @@ SPEC = {
     'S25': ('usannote.com 서명 색: 글씨 연회색 #D3D7DE 50%(45~55%), 우산 선 55%. 3D 영상 9편은 그림 안에서도 한 번 펴지는 우산과 0·1 비(assets/usannote-watermark.js)', r'^S25'),
     'S26': ('홈 ⚙ 메뉴: 평소에는 ⚙ 한 칸, 한 번 누르면 ⚙ 가 반시계 90도로 굴러 2×2 의 오른쪽 위 칸에 서고 오른쪽 끝에 두 줄 높이 × 하나. × 한 번 · 바깥 · 뒤로 가기로 닫히고 ⚙ 는 시계 방향으로 제자리에', r'^S26'),
     'S27': ('추천 영화는 팝업에서 바로 재생되는 것만 싣는다: 영상 ID 와 채널 이름 없는 영화 0편, YouTube 검색 결과로 나가는 링크 0건(assets/films/usn-films.js)', r'^S27'),
+    'S28': ('왼쪽 아래 구형 워터마크·옛 우산·글자 표시 0건: 전 쪽 × 세 화면, 퀴즈·단어장 출력물, PDF, 공유 그림. 서명은 오른쪽 아래 하나', r'^S28'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1148,6 +1149,152 @@ def films_static(R, root):
     if not rows or not sets:
         bad.append('영화 목록을 읽지 못함')
     R.add('규격', RED if bad else GRN, '사이트 전체', 'S27 바로 재생되지 않는 추천 영화 %d건' % len(bad) if bad else 'S27 추천 영화 %d편 모두 팝업에서 바로 재생' % len(rows), '', bad)
+MARK_WORD = r'(?:usannote(?:\.com)?|usan ?note|우산노트)'
+OLD_PDF = re.compile(r'^\W*' + MARK_WORD, re.I)
+
+
+def pdf_words(f):
+    """PDF 의 낱말 [(쪽, 왼쪽, 위, 오른쪽, 아래) 0~1, 글]. 읽을 도구가 없으면 None"""
+    try:
+        import pymupdf
+        with pymupdf.open(f) as d:
+            return [(i + 1, w[0] / p.rect.width, w[1] / p.rect.height, w[2] / p.rect.width, w[3] / p.rect.height, w[4]) for i, p in enumerate(d) for w in p.get_text('words')]
+    except ImportError:
+        pass
+    if not shutil.which('pdftotext'):
+        return None
+    t, out, n, W, H = subprocess.run(['pdftotext', '-bbox', f, '-'], capture_output=True, text=True, encoding='utf-8', errors='replace').stdout, [], 0, 1, 1
+    for m in re.finditer(r'<page width="([\d.]+)" height="([\d.]+)"|<word xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="([\d.-]+)" yMax="([\d.-]+)">([^<]*)<', t):
+        if m.group(1):
+            n, W, H = n + 1, float(m.group(1)), float(m.group(2))
+        else:
+            x0, y0, x1, y1 = map(float, m.groups()[2:6])
+            out.append((n, x0 / W, y0 / H, x1 / W, y1 / H, m.group(7)))
+    return out
+
+
+def old_og(im, tpl):
+    """공유 그림 왼쪽 아래에 옛 usannote.com 글자가 박혀 있으면 닮은 정도(0~1)"""
+    import numpy as np
+    w = 1200
+    im = im.convert('L').resize((w, max(1, round(im.height * w / im.width))))
+    a = np.asarray(im, dtype=np.float32)[int(im.height * .8):, 40:420]
+    best = 0
+    for t in tpl:
+        if a.shape[0] < t.shape[0]:
+            continue
+        v = np.lib.stride_tricks.sliding_window_view(a, t.shape)
+        z = t - t.mean()
+        num = np.einsum('ijkl,kl->ij', v, z, optimize=True)
+        den = np.sqrt(np.maximum((v.astype(np.float64) ** 2).sum((2, 3)) - v.mean((2, 3)) ** 2 * t.size, 1)) * np.sqrt((z ** 2).sum())
+        best = max(best, float((num / den).max()))
+    return best
+
+
+def corner_static(R, root):
+    """S28 파일 쪽: 서명을 따로 그리는 코드, 왼쪽 아래로 보내는 CSS, PDF, 공유 그림"""
+    bad, note, n = [], [], Counter()
+    skip = ('_backup', 'scripts', '.git', 'blog', 'docs')
+    fs = [os.path.relpath(f, root) for x in ('*.html', '*.js', '*.css') for f in glob.glob(os.path.join(root, '**', x), recursive=True)]
+    for rel in sorted(fs):
+        if rel.startswith(skip) or rel == 'assets/usannote-watermark.js':
+            continue
+        s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
+        n['코드'] += 1
+        for m in re.finditer(r"""fillText\(\s*['"]usannote\.com|ops\.push\(\[['"]usannote\.com|\btext\((?:[^\n;]{0,60}\|\|)?['"](?:usannote\.com|USANNOTE)['"]""", s, re.I):
+            bad.append('%s:%d 서명을 따로 그림 %s' % (rel, s.count('\n', 0, m.start()) + 1, m.group(0)[:50]))
+        for m in re.finditer(r'(?<![\w-])(?:#uw|#wm|#usnWm|#fsWm|#u3dWm|\.wm|\.usn-wm|\.usn-sgn)(?:\[[^\]{}]*\]|\.[\w-]+|:not\([^){}]*\))*\s*\{([^{}]{0,700})\}', s):
+            v = {k: re.findall(r'(?<![\w-])%s\s*:\s*([^;!}]+)' % k, m.group(1)) for k in ('left', 'bottom', 'right')}
+            on = lambda k: bool(v[k]) and v[k][-1].strip() != 'auto'
+            if on('left') and on('bottom') and not on('right'):
+                bad.append('%s:%d 왼쪽 아래 자리 %s' % (rel, s.count('\n', 0, m.start()) + 1, m.group(0)[:90]))
+    for f in sorted(glob.glob(os.path.join(root, '*.pdf')) + glob.glob(os.path.join(root, 'pdf', '**', '*.pdf'), recursive=True)):
+        rel, ws = os.path.relpath(f, root), pdf_words(f)
+        if ws is None:
+            note.append('%s: PDF 를 읽는 도구(pymupdf · pdftotext)가 없어 확인하지 못함' % rel)
+            continue
+        n['PDF'] += 1
+        hit = sorted({p for p, x0, y0, x1, y1, t in ws if y0 > .93 and x0 < .2 and OLD_PDF.match(t)})
+        if hit:
+            bad.append('%s: 왼쪽 아래 글자 표시 · %s쪽' % (rel, ', '.join(map(str, hit[:12]))))
+    tf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qa_rules', 'old_mark_og.png')
+    try:
+        import numpy as np
+        from PIL import Image
+        t = np.asarray(Image.open(tf).convert('L'), dtype=np.float32)
+        tpl = [t[:22], t[22:, :187]]
+        for d in ('assets/og', 'museum/img', 'specials/img', 'img'):
+            for f in sorted(glob.glob(os.path.join(root, d, '*.*'))):
+                if not f.endswith(('.jpg', '.png', '.webp')):
+                    continue
+                with Image.open(f) as im:
+                    if im.width < 600 or im.width < im.height:
+                        continue
+                    n['그림'] += 1
+                    k = old_og(im, tpl)
+                if k > .7:
+                    bad.append('%s: 왼쪽 아래에 옛 글자 표시(닮음 %.2f)' % (os.path.relpath(f, root), k))
+    except (ImportError, OSError) as e:
+        note.append('공유 그림을 확인하지 못함: %s' % e)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S28 왼쪽 아래 구형 표시 %d곳(파일)' % len(bad) if bad else 'S28 왼쪽 아래 구형 표시 0 (코드 %d개 · PDF %d개 · 공유 그림 %d장)' % (n['코드'], n['PDF'], n['그림']), '', bad)
+    if note:
+        R.add('규격', YEL, '사이트 전체', 'S28 확인하지 못한 출력물 %d건' % len(note), '', note)
+
+
+MARK_JS = r"""() => { const W = innerWidth, H = innerHeight, old = [], ink = [], sign = [];
+  const info = e => { let a = 1, fx = false, show = true; for (let p = e; p; p = p.parentElement || (p.getRootNode().host || null)) { if (p.nodeType !== 1) continue; const c = getComputedStyle(p); if (c.display === 'none' || c.visibility === 'hidden') show = false; a *= +c.opacity; if (/fixed|absolute|sticky/.test(c.position)) fx = true; } return { a, fx, show }; };
+  const low = b => b.width > 2 && b.height > 2 && b.bottom > 0 && b.top < H && b.right > 0 && b.left < W && (b.left + b.right) / 2 < W * .42 && (b.top + b.bottom) / 2 > H * .6;
+  const nm = e => e.id ? '#' + e.id : e.getAttribute('class') ? '.' + e.getAttribute('class').split(' ')[0] : e.tagName.toLowerCase();
+  const walk = root => { const t = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT); let n; while ((n = t.nextNode())) {
+    if (n.nodeType === 1) { if (n.shadowRoot) walk(n.shadowRoot); if (n.tagName.toLowerCase() === 'path' && /^M ?(14 38c0-10 8-18|32 (19\.15|20)c1|3 24C3 15)/.test(n.getAttribute('d') || '') && !n.closest('#usLoader,#usanSplash')) { const g = n.ownerSVGElement, i = info(g); if (i.show && i.fx && i.a > .02 && low(g.getBoundingClientRect())) old.push('우산 ' + nm(g.parentElement || g)); } continue; }
+    if (!/^[\s☂️·|©]*(usannote(\.com)?|usan ?note|우산노트)[\s·|]*$/i.test(n.data)) continue; const e = n.parentElement; if (!e || /^(SCRIPT|STYLE|TEMPLATE|NOSCRIPT|TITLE)$/.test(e.tagName) || e.closest('#usLoader,#usanSplash')) continue;
+    const r = document.createRange(); r.selectNodeContents(n); const b = r.getBoundingClientRect(), i = info(e); if (i.show && i.fx && i.a > .02 && low(b)) old.push('글자 "' + n.data.trim() + '" ' + nm(e) + ' (' + Math.round(b.left) + ', ' + Math.round(b.top) + ')'); } };
+  walk(document);
+  for (const w of document.querySelectorAll('.usn-wm,#u3dWm,a#wm')) { const b = w.querySelector('b'), g = w.querySelector('svg'), q = w.getBoundingClientRect(); if (!b || !g || w.hidden) continue; const c = getComputedStyle(b), s = getComputedStyle(g); sign.push([Math.round(q.left), Math.round(q.top)]);
+    if (c.color !== 'rgb(211, 215, 222)') ink.push('글씨 색 ' + c.color); if (+c.opacity < .45 || +c.opacity > .55) ink.push('글씨 불투명도 ' + c.opacity); if (c.fontWeight !== '700') ink.push('글씨 굵기 ' + c.fontWeight); if (+getComputedStyle(w).opacity !== 1 && !w.getAnimations().length) ink.push('서명 전체의 투명도 ' + getComputedStyle(w).opacity); if (s.stroke !== 'rgb(211, 215, 222)' || Math.abs(s.strokeOpacity - .55) > .01) ink.push('우산 선 ' + s.stroke + ' ' + s.strokeOpacity);
+    if (q.width && (q.left + q.right) / 2 < W / 2) old.push('서명이 왼쪽에 있음 (' + Math.round(q.left) + ', ' + Math.round(q.top) + ')'); }
+  return { old, ink, sign }; }"""
+
+
+async def corner_spec(args, R, base, root):
+    """S28 · S25 화면 쪽: 블로그를 뺀 모든 쪽 × 세 화면. 그리기는 기다리지 않고 자리와 색만 본다"""
+    from playwright.async_api import async_playwright
+    ps = sorted(os.path.relpath(f, root).replace(os.sep, '/') for x in ('*.html', 'museum/*.html', 'specials/*.html', 'assets/relics/*.html') for f in glob.glob(os.path.join(root, x)))
+    if args.only:
+        ps = [p for p in ps if args.only in p]
+    old, ink, lost, seen = [], [], [], 0
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+        sem = asyncio.Semaphore(2)
+
+        async def one(path):
+            nonlocal seen
+            async with sem:
+                c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR', has_touch=True)
+                p = await c.new_page()
+                try:
+                    await p.goto(base + '/' + path, wait_until='domcontentloaded', timeout=90000)
+                    if await p.evaluate('!!document.querySelector("script[src*=usn-shell]")'):
+                        try:
+                            await p.wait_for_function("document.querySelector('.usn-wm,#u3dWm')", timeout=30000)
+                        except Exception:
+                            pass                                 # 홈과 목록 쪽에는 서명이 없다
+                    for W, H in ((390, 844), (844, 390), (1440, 900)):
+                        await p.set_viewport_size(dict(width=W, height=H))
+                        await p.wait_for_timeout(900)
+                        r = await p.evaluate(MARK_JS)
+                        at = '%s %d×%d' % (path, W, H)
+                        old.extend('%s: %s' % (at, x) for x in r['old'])
+                        ink.extend('%s: %s' % (at, x) for x in r['ink'])
+                        seen += len(r['sign'])
+                except Exception as e:
+                    lost.append('%s: 확인하지 못함 (%s)' % (path, str(e).split('\n')[0][:120]))
+                await c.close()
+        await asyncio.gather(*[one(x) for x in ps])
+        await b.close()
+    bad = old + lost
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S28 왼쪽 아래 구형 표시 %d곳(화면)' % len(bad) if bad else 'S28 왼쪽 아래 구형 표시 0 (%d쪽 × 세 화면)' % len(ps), '', bad)
+    R.add('규격', RED if ink else GRN, '사이트 전체', 'S25 화면의 서명 글씨가 규격과 다름 %d곳' % len(ink) if ink else 'S25 화면의 서명 글씨 연회색 50%% (%d곳)' % seen, '', ink)
 
 
 def pwa_static(R, root):
@@ -3992,6 +4139,8 @@ def run(args):
     print('대상 %d편 · %s' % (len(pages), base), flush=True)
     if args.shard:
         store = asyncio.run(run_browser(R, args, base, pages)) if pages else {}
+        if i == 1 and args.scope == 'all':
+            asyncio.run(corner_spec(args, R, base, root))
         os.makedirs(args.out, exist_ok=True)
         json.dump(dict(rows=R.rows, sheet=R.sheet, store={k: dict(data=v.get('data'), clay=v.get('clay'), mobile=dict(shot=v.get('mobile', {}).get('shot'))) for k, v in store.items()},
                        img={k: base64.b64encode(v).decode() for k, v in R.img.items()}),
@@ -4024,6 +4173,8 @@ def run(args):
         film_clock_static(R, root)
         film_voice_static(R, root)
         films_static(R, root)
+        corner_static(R, root)
+        asyncio.run(corner_spec(args, R, base, root))
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -4061,6 +4212,9 @@ def run(args):
         film_clock_static(R, root)
         film_voice_static(R, root)
         films_static(R, root)
+        corner_static(R, root)
+    if not args.merge and (not args.only or args.scope == 'all'):
+        asyncio.run(corner_spec(args, R, base, root))
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
     check_timeline(R, root, pages, film_text=False)               # 영상 자막의 5개국어는 바로 위 check_subs 가 이미 봤다
@@ -4168,6 +4322,13 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     w('assets/films/usn-films.js', "var FILMS = {\n  good: { y: 2000, yt: 'abcdefghijk', ch: '공식 채널',\n    t: {} },\n  lost: { y: 1992,\n    t: {} }\n};\nvar SETS = {\n  one: ['good', 'lost', 'gone']\n};\nvar u = 'https://www.youtube.com/results?search_query=';\n")   # S26
     w('discovery-3d.html', head % '나쁜 영상' + '<p>⚙ 도 서명도 없는 영상 쪽</p></body></html>')   # S12·S13
     w('crusades-3d.html', head % '나쁜 십자군 영상' + "<script>var BRAND=text('usannote.com',{size:28,mark:'M32 19.15'});</script></body></html>")   # S12
+    w('assets/relics/index.html', head % '나쁜 유물관' + '<style>#wm{position:fixed;left:212px;bottom:12px;color:#f4c95d}</style><a id="wm">usannote.com</a><div class="usn-wm" style="position:fixed;right:9px;bottom:9px;color:#f3e3b8;opacity:.86"><svg width="9" height="9"></svg><b>usannote.com</b></div></body></html>')   # S25 · S27
+    og = Image.new('RGB', (1200, 630), '#071224')
+    og.paste(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'qa_rules', 'old_mark_og.png')).crop((0, 0, 191, 22)), (70, 545))
+    os.makedirs(os.path.join(d, 'assets/og'), exist_ok=True)
+    og.save(os.path.join(d, 'assets/og/old.jpg'), quality=80)
+    st = b'BT /F0 9 Tf 20 12 Td (USANNOTE | footer) Tj ET'
+    w('old.pdf', b'%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F0 5 0 R>>>>/Contents 4 0 R>>endobj\n4 0 obj<</Length ' + str(len(st)).encode() + b'>>stream\n' + st + b'\nendstream endobj\n5 0 obj<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF\n', 'wb')
     zh = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usan_qa_zh.json'), encoding='utf-8'))
     one = lambda s, **k: bool(text_rules([('k', {'ko': s, 'en': s})], zh, **k).get('숫자 줄임'))
     t01 = [one('별동대 30만 5천 명') is False, one('Casualties passed 5 million') is False, one('인구 5M') is True, one('20k 병력') is True, one('13.8 Gyr') is True,
@@ -4189,7 +4350,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H09 화면': r'메인.*\[H09\].*한국어: 막대 bad-map: 색 #123456 ≠ #56779B.*한국어: 이름 잘림 "아주 긴 작품 이름" \d+px.*한국어: 눈금 500', 'H09 자료': r'사이트 전체\|\[H09\].*bad-map: 기간을 찾지 못함',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S27': r'\[S27\] 바로 재생되지 않는 추천 영화 3건.*lost: 재생할 영상 ID 가 없음.*검색 결과로 나가는 링크.*없는 이름 gone', 'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
+            'S27': r'\[S27\] 바로 재생되지 않는 추천 영화 3건.*lost: 재생할 영상 ID 가 없음.*검색 결과로 나가는 링크.*없는 이름 gone', 'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'\[S25\] 화면의 서명 글씨가.*relics/index\.html 390×844: 글씨 색 rgb\(243, 227, 184\)', 'S28 화면': r'\[S28\].*화면\).*relics/index\.html 1440×900: 글자 "usannote\.com" #wm', 'S28 코드': r'\[S28\].*파일\).*relics/index\.html:\d+ 왼쪽 아래 자리 #wm', 'S28 따로 그림': r'\[S28\].*crusades-3d\.html:\d+ 서명을 따로 그림', 'S28 PDF': r'\[S28\].*old\.pdf: 왼쪽 아래 글자 표시 · 1쪽|\[S28\] 확인하지 못한 출력물.*old\.pdf', 'S28 공유 그림': r'\[S28\].*assets/og/old\.jpg: 왼쪽 아래에 옛 글자 표시', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S26': r'메인.*\[S26\].*× 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',

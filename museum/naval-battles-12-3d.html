@@ -121,7 +121,7 @@ body[data-l=en] #mode button{padding:0 9px}
 #uw{top:12px;left:50%;transform:translateX(-50%)}@media(max-width:1000px),(max-aspect-ratio:1/1){#uw{top:112px;left:10px;transform:none;padding:6px 10px;background:rgba(10,30,50,.82);opacity:.95}}@media(max-width:430px){html:lang(zh-Hans) #brand b,html:lang(zh-Hant) #brand b{font-size:12.5px;letter-spacing:0;white-space:nowrap}}
 </style>
 <link rel="stylesheet" href="../assets/museum-ui.css?v=1231a">
-<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=19">
+<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=26">
 </head><body data-l="ko">
 <canvas id="gl"></canvas><div id="labs" aria-hidden="true"></div>
 <header><h1 id="brand"><b></b><span></span></h1><div id="mode" role="group"><button data-m="b" type="button"></button><button data-m="h" type="button"></button></div><button id="tbtn" type="button"></button><usn-select id="lang"></usn-select></header>
@@ -4703,10 +4703,10 @@ function shut(){g.close?g.close():g.removeAttribute('open')}
 b.onclick=open;d.getElementById('uwx').onclick=shut;
 ['pointerdown','pointerup','mousedown','touchstart','wheel','keydown','keyup','click'].forEach(function(k){[b,g].forEach(function(n){n.addEventListener(k,function(e){e.stopPropagation();if(k==='click'&&e.target===g)shut()},{passive:true})})})})();
 </script>
-<script src="../assets/usannote-hud.js?v=2.1" defer></script>
+<script src="../assets/usannote-hud.js?v=2.2" defer></script>
 <script src="../assets/museum-ui.js?v=0101a" data-page="naval" defer></script>
 <script src="../assets/relics/relic-link.js?v=1.0.0" defer></script>
-<script src="../assets/usannote-wordbook.js?v=25" data-work="naval-battles-12-3d"></script>
+<script src="../assets/usannote-wordbook.js?v=27" data-work="naval-battles-12-3d"></script>
 <script src="../assets/shell/usn-shell.js?v=4.1" defer></script>
 <script src="../assets/films/usn-films.js?v=1.5" data-set="naval" data-work="naval-battles-12-3d" defer></script>
 </body></html>

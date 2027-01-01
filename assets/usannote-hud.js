@@ -1,4 +1,4 @@
-/* 우산노트 공용 HUD v2.1 (2027-01-01: 등반의 역사 3D 등록)
+/* 우산노트 공용 HUD v2.2 (2027-01-01: 등반의 역사 3D 등록)
    지도 9편 · museum/ 12편 · specials/ 4편이 함께 쓰는 단일 스크립트. 설정은 assets/hud-config.json 한 곳에서만 바꾼다.
 
    fadeOutMs             조작이 없을 때 조작 막대를 숨기기까지의 시간(ms). 0 = 숨기지 않음
@@ -731,7 +731,7 @@
       ui: '#head h1,#head p,#filters button,#hint,#count,#lang,#uw,.open #card,#foot',
       cap: [{ when: '.open #mu-dock,.open #card', of: ['#card h2', '#card .desc', '#card .reach'] }, { of: ['#head p', '#hint'] }],
       hide: '#hint',
-      fix: '@media(max-width:899px) and (min-aspect-ratio:115/100){#uw{top:auto;right:auto;left:8px;bottom:58px}}@media(max-width:430px){body[data-l=en] #head h1{font-size:18.5px}}'
+      fix: '@media(max-width:899px) and (min-aspect-ratio:115/100){#uw{top:auto;left:auto;right:8px;bottom:58px}}@media(max-width:430px){body[data-l=en] #head h1{font-size:18.5px}}'
     },
     'cosmic-zoom': {
       ui: '.brand b,.num small,.num b,.num span,.lang button,.langsel,.cardx>*,.ctl button,.hint,.rule,.dm,#uw',
@@ -767,7 +767,7 @@
       ui: '#head h1,#lang,#info,#ctl,#sheet,#lineup,#uw',
       cap: [{ of: ['#desc', '#note'] }, { of: ['#name', '#place'] }],
       trim: '#info,#ctl,#sheet',
-      fix: '@media(max-width:999px) and (orientation:landscape) and (max-height:520px){#uw{top:auto;right:auto;left:8px;bottom:68px}}'
+      fix: '@media(max-width:999px) and (orientation:landscape) and (max-height:520px){#uw{top:auto;left:auto;right:8px;bottom:68px}}'
     }
   };
   /* 새 편은 페이지가 스스로 정보를 준다: window.USANNOTE_HUD_PAGE = { ui, cap, hide, trim, fix, fold, lock }. 예전의 at(자리 목록)은 쓰지 않는다 */
