@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FPV 시리즈 미리보기 (개발용)</title>
+<style>html,*{-webkit-tap-highlight-color:transparent!important}html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;height:100vh;width:auto;max-width:100vw;margin:0 auto;aspect-ratio:9/16;object-fit:contain}</style></head><body><canvas id="c"></canvas>
+<script src="../motion.js"></script><script src="../../mongol-fx/mongol-gl.js"></script>
+<script type="module">
+/* ?film=sail-hard|sail-soft|rome|mongol|normandy|stardust · &w= 가로 화소 · &msaa=0|4 · &t= 멈춘 장면 · &rec=1 이면 스스로 재생하지 않는다 */
+const q = new URLSearchParams(location.search), name = (q.get('film') || 'sail-hard').replace(/[^a-z-]/g, ''), w = Math.min(1080, +q.get('w') || 1080);
+try { const core = await import('./core.js'), film = (await import('./films/' + name.split('-')[0] + '.js')).default(name.split('-')[1]); const S = await core.createStage(document.getElementById('c'), film, { w, h: Math.round(w * 16 / 9), msaa: q.has('msaa') ? +q.get('msaa') : 4 }); window.FPV = S; window.FPV_CORE = core;
+  if (q.has('t')) S.render(+q.get('t')); else if (!q.has('rec')) { const still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) S.render(0); else { const t0 = performance.now(), go = n => { S.render((n - t0) / 1000); requestAnimationFrame(go); }; requestAnimationFrame(go); } } window.READY = 1; } catch (e) { window.FAIL = String(e && e.stack || e); console.error(e); }
+</script></body></html>
