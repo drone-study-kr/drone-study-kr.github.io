@@ -55,13 +55,13 @@
   function need() { var l = li(); return Promise.all([data || get('events.json').then(function (d) { data = d; }), text(l)]); }
 
   /* ── 상태 ── */
-  var on = false, list = [], total = 0, asked = 0, name = '', tau = 0, playing = false, hop = null, speed = 1, drift = 0, pose = [0, 0, 2], filmT = 0;
+  var on = false, list = [], total = 0, asked = 0, name = '', tau = 0, playing = false, hop = null, speed = 1, drift = 0, pose = [0, 0, 2], filmT = 0, veil = 1, ice = 0;
   var G = null, E = null, raw = null, mine = false, dirty = true, raf = 0, last = 0, still = false, shown = -1, lab = -1, ui = null, fl = [], keep = {}, pins = [], drawn = '';
 
   function build(q) {
     var ids = q.ids.filter(function (i) { return has(data.ev, i) && data.ev[i].length >= 6; });
     ids.sort(function (a, b) { return data.ev[a][0] - data.ev[b][0] || (a < b ? -1 : 1); });
-    asked = q.ids.length; name = q.t;
+    asked = q.ids.length; name = q.t; ice = G.tOf(-6000);
     var V = E.cam.position, prev = null, at = 0;
     list = ids.map(function (i) {
       var e = data.ev[i], y = e[0], la = e[5], lo = e[4], r = Math.PI / 180, o = { id: i, la: la, lo: lo, near: e[6] === 1, T: clamp(G.tOf(y < 0 ? y + 1 : y), 0, G.duration()) }, gap = 0;
@@ -85,16 +85,20 @@
   }
   function idx(x) { for (var i = 0; i < list.length - 1 && x >= list[i].e; i++); return i; }
   function high() { return innerWidth < innerHeight ? 1.62 : 1.95; }   /* 세로 화면은 엔진이 카메라를 더 물리므로 그만큼 다가간다 */
+  /* 해가 바뀌는 비행: 수백 년의 영토가 몇 초에 스치면 화면이 깜빡인다. 떠나면서 영토와 나라 이름을 지우고(veil 0), 지워진 사이에 해를 옮긴 뒤, 도착하면서 그해의 것을 띄운다.
+     빙하기를 지나는 비행(기원전 6000년보다 앞)은 얼음과 바다 높이가 여러 번 오르내리므로 가운데에서 한 번에 바꾼다 */
+  function years(a, b, k) { return Math.abs(b - a) < 0.8 ? [a + (b - a) * k, 1] : [Math.min(a, b) < ice ? (k < 0.5 ? a : b) : a + (b - a) * soft((k - 0.3) / 0.4), k < 0.5 ? 1 - soft((k - 0.02) / 0.26) : soft((k - 0.72) / 0.26)]; }
   /* tau → 카메라 · 해 · 보이는 사건(card) · 도착한 사건(reach) */
   function at(x) {
     var i = idx(x), o = list[i], p = list[i - 1], k = soft((x - o.s) / (o.a - o.s)), h = high();
-    if (!p) return { la: o.la * (0.55 + 0.45 * k), lo: o.lo - 38 * (1 - k), D: h + 1.5 * (1 - k), T: o.T, card: 0, reach: x >= o.a - 0.3 ? 0 : -1 };
-    return { la: p.la + (o.la - p.la) * k, lo: p.lo + (o.lo - p.lo) * k, D: h + o.rise * 16 * k * k * (1 - k) * (1 - k), T: p.T + (o.T - p.T) * k, card: k >= 0.5 ? i : i - 1, reach: x >= o.a - 0.3 ? i : i - 1 };
+    if (!p) return { la: o.la * (0.55 + 0.45 * k), lo: o.lo - 38 * (1 - k), D: h + 1.5 * (1 - k), T: o.T, veil: 1, card: 0, reach: x >= o.a - 0.3 ? 0 : -1 };
+    var y = years(p.T, o.T, k);
+    return { la: p.la + (o.la - p.la) * k, lo: p.lo + (o.lo - p.lo) * k, D: h + o.rise * 16 * k * k * (1 - k) * (1 - k), T: y[0], veil: y[1], card: k >= 0.5 ? i : i - 1, reach: x >= o.a - 0.3 ? i : i - 1 };
   }
   function now() {
     if (!hop) return at(tau);
-    var o = list[hop.j], f = hop.from, k = soft(hop.t / hop.d), c = k * (1 - k);
-    return { la: f.la + (o.la - f.la) * k, lo: f.lo + (o.lo - f.lo) * k, D: f.D + (high() - f.D) * k + hop.rise * 16 * c * c, T: f.T + (o.T - f.T) * k, card: hop.j, reach: k > 0.94 ? hop.j : Math.min(hop.j - 1, hop.reach) };
+    var o = list[hop.j], f = hop.from, k = soft(hop.t / hop.d), c = k * (1 - k), y = years(f.T, o.T, k);
+    return { la: f.la + (o.la - f.la) * k, lo: f.lo + (o.lo - f.lo) * k, D: f.D + (high() - f.D) * k + hop.rise * 16 * c * c, T: y[0], veil: k < 0.5 ? Math.min(f.veil, y[1]) : y[1], card: hop.j, reach: k > 0.94 ? hop.j : Math.min(hop.j - 1, hop.reach) };
   }
   /* ◀ ▶: 지금 자리에서 그 사건으로 날아간다. 재생 중이면 도착한 뒤 이어서 재생한다 */
   function go(d) {
@@ -120,21 +124,26 @@
       /* 손으로 돌려 둔 지구본은 손을 떼고 4.5초 뒤, 다음 사건으로 날아가는 중이면 1.2초 뒤에 제자리로 돌아온다 */
       if (S && !S.hold && Math.abs(S.lo) + Math.abs(S.la) + Math.abs(S.z - 1) > 0.001 && ms - S.last > (hop || tau < list[idx(tau)].a ? 1200 : 4500)) { var e = Math.exp(-dt * 1.8); S.lo *= e; S.la *= e; S.z = 1 + (S.z - 1) * e; }
     }
-    if (go0 || dirty) draw();
+    if (go0 || dirty) draw(dt);
   }
-  /* 핀이 머리글과 연도 사이의 가운데에 오도록 카메라를 위아래로 조금 기울인다. 화면 크기가 바뀔 때 한 번만 잰다 */
-  var lift = 0, size = '';
-  function level() {
-    var k = innerWidth + 'x' + innerHeight; if (k === size) return; size = k;
-    var tall = innerWidth < innerHeight, want = tall ? (64 + ui.yr.getBoundingClientRect().top) / 2 + 14 : innerHeight * 0.45, v = list[0].v.clone().set(Math.cos(0.5), Math.sin(0.5), 0).multiplyScalar(1.006), s = W.USHELL.z, S = G.view, was = [S.lo, S.la, S.z], a = 0, b = 0, ya;
-    function y(d) { pose = [0.5 * 180 / Math.PI + d, 0, high()]; raw.render.call(E, list[0].T); return E.pr(v)[1] - want; }
-    W.USHELL.z = 1; S.lo = S.la = 0; S.z = 1;
-    ya = y(0); b = 4; for (var i = 0; i < 4; i++) { var yb = y(b), g = (yb - ya) / (b - a); if (Math.abs(yb) < 2 || !g) break; a = b; ya = yb; b = clamp(b - yb / g, -14, 14); }
-    lift = b; W.USHELL.z = s; S.lo = was[0]; S.la = was[1]; S.z = was[2];
+  /* 핀이 머리글과 연도 사이의 가운데에 오도록 카메라를 위아래로 조금 기울인다. 몇 도에 몇 px 움직이는지는 화면 크기가 바뀔 때 한 번만 재고,
+     설명 창이 늦게 뜨거나 접혀 연도 자리가 바뀌면 그만큼만 부드럽게 따라간다 */
+  var lift = 0, size = '', zero = 0, gain = 0;
+  function spot() { return innerWidth < innerHeight ? (64 + ui.yr.getBoundingClientRect().bottom - 76) / 2 + 14 : innerHeight * 0.45; }
+  function level(dt) {
+    var k = innerWidth + 'x' + innerHeight;
+    if (k !== size) {
+      var v = list[0].v.clone().set(Math.cos(0.5), Math.sin(0.5), 0).multiplyScalar(1.006), z = W.USHELL.z, S = G.view, was = [S.lo, S.la, S.z];
+      var y = function (d) { pose = [0.5 * 180 / Math.PI + d, 0, high()]; raw.render.call(E, list[0].T); return E.pr(v)[1]; };
+      W.USHELL.z = 1; S.lo = S.la = 0; S.z = 1; zero = y(0); gain = (y(5) - zero) / 5 || 1; size = k; dt = 0;
+      W.USHELL.z = z; S.lo = was[0]; S.la = was[1]; S.z = was[2];
+    }
+    var to = clamp((spot() - zero) / gain, -14, 14), d = to - lift;
+    if (!dt || Math.abs(d) < 0.05) lift = to; else { lift += d * (1 - Math.exp(-dt * 2.5)); dirty = true; }
   }
-  function draw() {
-    level(); var n = now(); dirty = false;
-    pose = [n.la + lift + 0.5 * Math.sin(drift * 0.27), n.lo + 1.3 * Math.sin(drift * 0.19), n.D + 0.02 * Math.sin(drift * 0.31)]; filmT = n.T;
+  function draw(dt) {
+    dirty = false; level(dt); var n = now();
+    pose = [n.la + lift + 0.5 * Math.sin(drift * 0.27), n.lo + 1.3 * Math.sin(drift * 0.19), n.D + 0.02 * Math.sin(drift * 0.31)]; filmT = n.T; veil = n.veil; ui.names.style.opacity = veil;
     mine = true; try { raw.seek(filmT); } finally { mine = false; }
     words(n.card); marks(n.reach, n.card === n.reach);
     var k = total ? tau / total : 0; if (hop) k = list[hop.j].a / total;
@@ -201,7 +210,7 @@
   function make() {
     if (ui) return;
     css();
-    ui = { pins: el('div', 'gtPins'), lab: el('div', 'gtLab'), yr: el('div', 'gtYr'), era: el('p', 'gtEra'), y: el('p', 'gtY'), bar: el('div', 'gtBar'), n: el('span', 'gtN'), s: el('button', 'gtS', 'ib'), info: el('p', 'gtInfo'), play: $('#play'), prev: $('#prev'), next: $('#next') };
+    ui = { pins: el('div', 'gtPins'), lab: el('div', 'gtLab'), yr: el('div', 'gtYr'), era: el('p', 'gtEra'), y: el('p', 'gtY'), bar: el('div', 'gtBar'), n: el('span', 'gtN'), s: el('button', 'gtS', 'ib'), info: el('p', 'gtInfo'), play: $('#play'), prev: $('#prev'), next: $('#next'), names: $('#labels') };
     ui.lab.appendChild(el('small')); ui.lab.appendChild(el('b')); ui.pins.appendChild(ui.lab); ui.pins.setAttribute('aria-hidden', 'true');
     $('#hud').insertBefore(ui.pins, $('#labels').nextSibling);
     ui.yr.appendChild(ui.era); ui.yr.appendChild(ui.y); $('#year').appendChild(ui.yr);
@@ -235,6 +244,9 @@
   }
   W.addEventListener('keydown', keys, true);
 
+  var lent = [];
+  function lend(u, f) { var own = u.value; Object.defineProperty(u, 'value', { configurable: true, enumerable: true, get: function () { return f(own); }, set: function (v) { own = v; } }); lent.push(function () { Object.defineProperty(u, 'value', { configurable: true, enumerable: true, writable: true, value: own }); }); }
+
   /* ── 들어가기 · 나가기 ── 본편의 것을 빌려 쓰고, 나갈 때 모두 돌려놓는다 */
   function enter() {
     if (on || !list.length) return; on = true; make(); R.classList.add('gt-on'); ui.q.checked = true;
@@ -242,8 +254,10 @@
     G.state = function () { var s = raw.state(); s.playing = playing; return s; }; G.play = play; G.pause = pause;
     E.render = function (q) { if (mine) raw.render.call(E, q); else dirty = true; };   /* 엔진이 스스로 그리려 하면 다음 장에 한 번만 그린다 */
     W.USHELL.pose = function (k, v) { return raw.pose.call(W.USHELL, k, on ? pose : v); };
-    keep = { ev: G.layers.ev, route: G.layers.route, click: [ui.play.onclick, ui.prev.onclick, ui.next.onclick] };
-    ['ev', 'route'].forEach(function (k) { G.layers[k] = 0; var q = $('#menu input[name="' + k + '"]'); if (q) q.checked = false; });   /* 담은 사건만 보이게 본편의 사건 핀과 항로는 끈다. ⚙ 에서 다시 켤 수 있다 */
+    /* 영토의 진하기에는 veil 을 곱하고, 장면마다 다른 노출 보정은 1 로 둔다(여러 장면의 해를 빠르게 지나면 밝기가 출렁인다) */
+    lend(E.U.uTerr, function (v) { return v * veil; }); lend(E.post.u.uGrade, function () { return 1; });
+    keep = { ev: G.layers.ev, route: G.layers.route, cloud: G.layers.cloud, click: [ui.play.onclick, ui.prev.onclick, ui.next.onclick] };
+    ['ev', 'route', 'cloud'].forEach(function (k) { G.layers[k] = 0; var q = $('#menu input[name="' + k + '"]'); if (q) q.checked = false; });   /* 담은 사건만 보이게 본편의 사건 핀과 항로는 끈다. 구름은 수천 년을 몇 초에 건너면 화면이 깜빡이듯 돌아 함께 끈다. ⚙ 에서 다시 켤 수 있다 */
     $('#pop').hidden = true; ui.play.onclick = function () { playing ? pause() : play(); }; ui.prev.onclick = function () { go(-1); }; ui.next.onclick = function () { go(1); };
     var c = $('#ctl'); [ui.play, ui.prev, ui.n, ui.next, ui.s].forEach(function (b) { c.appendChild(b); });
     scale = 1; size = ''; last = 0; drawn = ''; lab = -1; shown = -1; ticks(); say(); raf = requestAnimationFrame(frame); W.dispatchEvent(new Event('resize'));
@@ -251,7 +265,8 @@
   function leave() {
     if (!on) return; on = false; playing = false; cancelAnimationFrame(raf); fl.forEach(function (f) { f.stop(); });
     G.state = raw.state; G.play = raw.play; G.pause = raw.pause; E.render = raw.render; W.USHELL.pose = raw.pose; E.setScale(1);
-    ['ev', 'route'].forEach(function (k) { G.layers[k] = keep[k]; var q = $('#menu input[name="' + k + '"]'); if (q) q.checked = !!keep[k]; });
+    lent.forEach(function (f) { f(); }); lent = []; veil = 1; ui.names.style.opacity = '';
+    ['ev', 'route', 'cloud'].forEach(function (k) { G.layers[k] = keep[k]; var q = $('#menu input[name="' + k + '"]'); if (q) q.checked = !!keep[k]; });
     ui.play.onclick = keep.click[0]; ui.prev.onclick = keep.click[1]; ui.next.onclick = keep.click[2];
     var c = $('#ctl'); [ui.prev, ui.play, ui.next].forEach(function (b) { b.classList.remove('is-end'); b.removeAttribute('data-t'); c.appendChild(b); }); ui.n.remove(); ui.s.remove();
     R.classList.remove('gt-on'); ui.info.textContent = ''; ui.q.checked = false; G.pause(); G.setLang(G.state().lang); G.seek(filmT); W.dispatchEvent(new Event('resize'));
