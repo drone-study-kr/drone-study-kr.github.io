@@ -11,7 +11,7 @@
    4. 예고편을 열면 작품의 재생과 소리를 멈춘다. 닫아도 스스로 다시 재생하지 않는다
    5. 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(규격 S23): 예고편 → 영화 목록 → 작품 차례로 하나씩 닫힌다. #usnFilms 의 hidden 과 data-film 으로 떠 있는지 알린다
 
-   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.3" data-set="ww2" data-work="ww2-map" defer></script>
+   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.3.1" data-set="ww2" data-work="ww2-map" defer></script>
      data-set  = 아래 SETS 의 이름
      data-work = 색을 가져올 작품 이름(assets/theme-map.json 의 works)
    단추 자리: 공용 셸을 쓰는 편은 거리 칩 줄(.usn-chips) 맨 앞이라 서명·자막·지명이 알아서 비킨다.
@@ -168,7 +168,7 @@ function paint(cat, band) {
   [btn, host].forEach(function (e) { e.style.setProperty('--fc', cat); e.style.setProperty('--f60', s); e.style.setProperty('--fb', band); });
 }
 var URL0 = me.src;
-fetch(new URL('../theme-map.json?v=7', URL0).href).then(function (r) { return r.json(); }).then(function (j) {
+fetch(new URL('../theme-map.json?v=8', URL0).href).then(function (r) { return r.json(); }).then(function (j) {
   var k, c = null; for (k in j.categories) if (j.categories[k].works.indexOf(work) >= 0) c = j.categories[k];
   if (c) paint(c.color, c.band);
 }).catch(function () {});
