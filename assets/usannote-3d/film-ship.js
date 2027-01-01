@@ -18,7 +18,7 @@ function patch(SH) {
   SH.unit = [v, f]; SH.unit.walk = 1;
   /* 항적: ±2 이면 방향을 맞춘 배. 갈라지는 점을 뱃머리로 옮긴다 */
   v = SH.wake[0]; v = rep(v, 'float z=s-d*L/len;', 'float tn=step(1.5,abs(k.w)),sg=sign(k.w);float z=s-(d*L-tn*k.z*.60)/len;');
-  v = rep(v, 'k.w*(k.z*.06+d*L*.15)', 'sg*(k.z*mix(.06,.012,tn)+d*L*mix(.15,.19,tn))'); SH.wake = [v, SH.wake[1]];
+  v = rep(v, 'k.w*(k.z*.06+d*L*.15)', 'sg*(k.z*mix(.06,.012,tn)+d*L*mix(.15,.19,tn))'); /* 그림이 이미 항로를 바라보므로 film-walk.js 가 항적을 선체 쪽으로 돌리는 것은 좌우 그림에만 남긴다 */ if (v.indexOf('float de=atan(') >= 0) v = rep(v, 'float de=atan(', 'float de=step(abs(k.w),1.5)*atan('); SH.wake = [v, SH.wake[1]];
 }
 function load(base) { return Promise.all(ORDER.map(function (k) { return new Promise(function (ok) { var i = new Image(), t = setTimeout(function () { ok(null); }, 8000); i.onload = function () { clearTimeout(t); ok(i); }; i.onerror = function () { clearTimeout(t); ok(null); }; i.src = (base || 'assets/cine/art/turn/') + KIND[k] + '.webp?v=1.0'; }); })).then(function (L) { return L.every(Boolean) ? L : null; }); }
 function make(gl, L) {

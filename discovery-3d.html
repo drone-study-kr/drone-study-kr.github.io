@@ -7,7 +7,10 @@
 <title>대항해시대 3D — 우산노트</title>
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
 <script src="assets/usan-world/motion.js?v=1.2"></script>
-<script src="assets/usannote-3d/film-walk.js?v=1.0"></script>
+<script src="assets/usannote-3d/film-walk.js?v=1.1"></script>
+<script src="assets/usan-world/steady.js?v=1.3"></script>
+<script src="assets/usan-world/trail.js?v=1.3"></script>
+<script src="assets/usannote-3d/film-steady.js?v=1.0"></script>
 <script src="assets/usannote-3d/lang.js?v=1.4" data-film="discovery"></script>
 <!-- 엔진에는 사건 데이터가 없습니다. 대본은 discovery-timeline-v2.json, 지도는 discovery-geo.js, 글꼴은 usannote-fonts.js -->
 <style>
@@ -404,7 +407,7 @@ var PATHU='uniform highp sampler2D uPath;\n'+
 
 /* mountain shading: a shaded-relief picture when geo.relief is given, the procedural ridges otherwise */
 var REL='uniform sampler2D uRel;uniform vec4 uRB;uniform float uRK;\n'+
-'vec2 relief(vec2 L,float gain){gain*=mix(.70,1.,smoothstep(.18,.60,length(uE)-1.))*mix(.22,1.,smoothstep(.04,.17,length(uE)-1.));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
+'vec2 relief(vec2 L,float gain){gain*=mix(.70,1.,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.05)/3.6));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
 'if(uRK>.5){float g=(texture(uRel,vec2(q.x,1.-q.y)).r-.502)*m;return vec2(clamp(1.+g*2.6*gain,.30,2.3),clamp(.16+max(g,0.)*2.2,0.,1.));}'+
 'vec4 r=mix(vec4(.5,.5,.18,0),texture(uRel,q),m);vec2 g=(r.xy-.5)*2.;return vec2(clamp(1.+dot(g,vec2(-.72,.70))*1.5*gain,.32,2.1),r.z);}\n';
 var SH={
@@ -577,7 +580,7 @@ var hdr=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color
 var IF=hdr?gl.RGBA16F:gl.RGBA8,TY=hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE;
 
 var PR={};
-USN_WALK.patch(SH);   /* 걷고 달리는 부대: assets/usannote-3d/film-walk.js */
+USN_WALK.patch(SH);var FS=USN_FILMSTEADY({caravel:0,galleon:1,ship:1,galley:2,junk:3,cavalry:4,infantry:5,flag:6,dot:7},{caravel:['ship','sail'],galleon:['ship','sail'],galley:['ship','boat'],junk:['ship','sail'],cavalry:['horse','horse',.84],infantry:['foot','foot',.84]});FS.shaders(SH,HEAD,CAMU,PATHU);   /* 걷고 달리는 부대: assets/usannote-3d/film-walk.js */
 function compile(type,src,name){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(name+': '+gl.getShaderInfoLog(s));return s;}
 Object.keys(SH).forEach(function(k){
@@ -744,7 +747,7 @@ function route(pts,straight){ /* Catmull-Rom through lon/lat, resampled to equal
   for(i=0;i<PN;i++){var x=T*i/(PN-1);while(k<L.length-1&&L[k]<x)k++;var h=clamp((x-L[k-1])/((L[k]-L[k-1])||1),0,1);r.push(norm(add([d[k-1][0]*(1-h),d[k-1][1]*(1-h),d[k-1][2]*(1-h)],d[k],h)));}
   r.len=T;ROWS.push(r);return ROWS.length-1;}
 function onRow(r,s){var x=clamp(s,0,1)*(PN-1),i=Math.min(Math.floor(x),PN-2),h=x-i,a=ROWS[r][i],b=ROWS[r][i+1];return norm(add([a[0]*(1-h),a[1]*(1-h),a[2]*(1-h)],b,h));}
-function ez(x){return x+(x*x*(3-2*x)-x)*.5;}
+function ez(x){return USAN_STEADY.ease(x);}
 function when(t0,t1,s0,s1,s){var a=0,b=1;for(var i=0;i<30;i++){var m=(a+b)/2;if(s0+(s1-s0)*ez(m)<s)a=m;else b=m;}return t0+(t1-t0)*(a+b)/2;}
 
 var UN=[],WK=[],GLW=[],SHT=[],PUF=[],R3=rng(218);
@@ -868,12 +871,12 @@ embers:function(a,c){var b=a.box||[-9,31,18,54],n=a.n||180,d=[],s=a.on||'',ps=s?
 function still(q,icon,size,color,c,face){var r=route([q,off(q[0],q[1],-.02,.02)],1);put_({row:r,t0:0,t1:1,s0:0,s1:0,size:size*c.px,icon:ICON[icon],w:wind(c.a,c.out),col:col(color),hold:1,face:face,z:icon==='flag'?1:0});}
 /* 배는 바다 위에만, 병사는 땅 위에만: assets/usannote-3d/film-sea.js */
 function seaOnly(a,n0){if(!window.USN_FILMSEA||a.overland)return;var L=UNO.slice(n0).filter(function(o){return [0,1,2,3].indexOf(o.icon)>=0;});var E={polys:landPolys,rows:ROWS,pn:PN},S=a.type==='march'||a.type==='voyage'?[]:UNO.slice(n0).filter(function(o){return [4,5].indexOf(o.icon)>=0;});if(S.length){var K={};S.forEach(function(o){K[o.row]=1;});USN_FILMSEA.land(UNO.slice(n0).filter(function(o){return K[o.row];}),E,a.type);}if(!L.length)return;L.forEach(function(o){o.act=a.type;});USN_FILMSEA.fix(L,{polys:landPolys,rows:ROWS,pn:PN,small:-1});}
-function cast(list,q,end){(list||[]).forEach(function(a){var t=a.t||[.4,7],f=ACT[a.type];if(!f){warn('unknown actor "'+a.type+'"');return;}
-  var T0=q.t0+(a.early?0:q.ar||0),c={a:T0+t[0]*q.k,b:T0+(t[1]==null?t[0]+6:t[1])*q.k,out:a.out==='end'?end:a.out!=null?T0+a.out*q.k:q.t1-.75,px:q.px*((TL.theme&&TL.theme.figure)||1),end:end,at:function(x){return T0+x*q.k;}};if(c.b>c.out)c.b=c.out;var n0=UNO.length;if(window.USN_FILMSEA&&a.at&&!a.sea){a.at=USN_FILMSEA.at(a,c.px,{polys:landPolys});a.sea=1;}if(window.USN_FILMSEA&&!a.overland&&!a.sea2){a.sea2=1;USN_FILMSEA.pre(a,c,{polys:landPolys});}f(a,c);seaOnly(a,n0);});}
-function flush(t0,t1,hard){LANES.forEach(function(L){if(!L.sc){L.sc=1;if(hard)L.win=[t0,t1];}});
+function cast(list,q,end){var MON=FS.month(q.b);(list||[]).forEach(function(a){var t=a.t||[.4,7],f=ACT[a.type];if(!f){warn('unknown actor "'+a.type+'"');return;}
+  var T0=q.t0+(a.early?0:q.ar||0),c={a:T0+t[0]*q.k,b:T0+(t[1]==null?t[0]+6:t[1])*q.k,out:a.out==='end'?end:a.out!=null?T0+a.out*q.k:q.t1-.75,px:q.px*((TL.theme&&TL.theme.figure)||1),end:end,at:function(x){return T0+x*q.k;}};if(c.b>c.out)c.b=c.out;var n0=UNO.length;if(window.USN_FILMSEA&&a.at&&!a.sea){a.at=USN_FILMSEA.at(a,c.px,{polys:landPolys});a.sea=1;}if(window.USN_FILMSEA&&!a.overland&&!a.sea2){a.sea2=1;USN_FILMSEA.pre(a,c,{polys:landPolys});}f(a,c);seaOnly(a,n0);for(var mi=n0;mi<UNO.length;mi++)UNO[mi].mon=MON;});}
+function flush(t0,t1,hard){FS.run(UNO,{rows:ROWS,pn:PN,polys:landPolys});LANES.forEach(function(L){if(!L.sc){L.sc=1;if(hard)L.win=[t0,t1];}});
   UNO.forEach(function(o){o.key=(o.z?-90:0)-Math.asin(onRow(o.row,clamp(o.s1,0,1))[1])/RAD;});UNO.sort(function(a,b){return a.z||b.z?(a.z||0)-(b.z||0):a.key-b.key;});
   UN=[];WK=[];GLW=[];UNO.forEach(unit);
-  SETS.push({a:hard?t0:Math.min.apply(0,[t0-.5].concat(SPOTS.map(function(s){return s.a;}))),b:hard?t1:t1+1.5,gw:GLW.length?inst(GLW,4):null,un:UN.length?inst(UN,5):null,wk:WK.length?inst(WK,3):null,sh:SHT.length?inst(SHT,4):null,pf:PUF.length?inst(PUF,3):null,fl:FLM.length?inst(FLM,3):null,uno:UNO,rings:RINGS,roads:ROADS,arrows:ARROWS,spots:SPOTS,emb:EMB});
+  SETS.push({fs:FS.set(UNO,{attr:attr,vao:vao,vbo:vbo,onRow:onRow}),a:hard?t0:Math.min.apply(0,[t0-.5].concat(SPOTS.map(function(s){return s.a;}))),b:hard?t1:t1+1.5,gw:GLW.length?inst(GLW,4):null,un:UN.length?inst(UN,5):null,wk:WK.length?inst(WK,3):null,sh:SHT.length?inst(SHT,4):null,pf:PUF.length?inst(PUF,3):null,fl:FLM.length?inst(FLM,3):null,uno:UNO,rings:RINGS,roads:ROADS,arrows:ARROWS,spots:SPOTS,emb:EMB});
   UN=[];WK=[];SHT=[];PUF=[];UNO=[];RINGS=[];ROADS=[];ARROWS=[];SPOTS=[];FLM=[];EMB=[];}
 SC.forEach(function(o){R3=rng(1000+o.i*77);o.beats.forEach(function(q){cast(q.b.actors,q,o.t1+.6);
     sfx(q.t0,'year_tick');CUES.push({t:q.t0,kind:'bgm',level:q.b.bgm==null?2:q.b.bgm});(q.b.sfx||[]).forEach(function(s){sfx(q.t0+s[0]*q.k,s[1]);});});
@@ -894,11 +897,11 @@ var DISC=(function(){var v=[],R_=7,S_=40;for(var i=0;i<R_;i++)for(var j=0;j<S_;j
 (function(){var last={};LANES.forEach(function(L){if(L.dim&&!L.win&&(!last[L.row]||L.t0>last[L.row].t0))last[L.row]=L;});Object.keys(last).forEach(function(k){if(last[k].s1<1)last[k].ext=1;});})();
 var LG={};function laneGeo(r){if(LG[r])return LG[r];var d=[],R=ROWS[r];R.forEach(function(p,i){d.push(p[0],p[1],p[2],i/(PN-1));});return LG[r]={n:PN-1,v:vao(function(){vbo(new Float32Array(d));attr(0,4,16,0,1);attr(1,4,16,16,1);})};}
 var HUBS=[];BEATS.forEach(function(q){(q.b.hubs||[]).forEach(function(h){var H_=((TL.theme||{}).hubs||{})[h];if(!H_){warn('unknown hub "'+h+'"');return;}if(!HUBS.some(function(x){return x.id===h;}))HUBS.push({id:h,P:ll(H_.at[0],H_.at[1]),t:q.t0+q.ar+1.2});});});
-var pathTex=(function(){var d=new Float32Array(PN*ROWS.length*4);ROWS.forEach(function(r,j){r.forEach(function(p,i){d.set([p[0],p[1],p[2],r.len],(j*PN+i)*4);});});
+var pathTex=(function(){var d=new Float32Array(PN*ROWS.length*4);ROWS.forEach(function(r,j){r.forEach(function(p,i){d.set([p[0],p[1],p[2],USAN_STEADY.film.code(r,i)],(j*PN+i)*4);});});
   var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,PN,ROWS.length,0,gl.RGBA,gl.FLOAT,d);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);return t;})();
 function inst(data,n){var v=vao(function(){vbo(new Float32Array(data));for(var i=0;i<n;i++)attr(i,4,n*16,i*16,1);});v.n=data.length/(n*4);return v;}
-function draw3(v,name,V,verts){use(name);camU(v);tex('uPath',pathTex,1);if(name==='unit'){tex('uX',atlas,0);WALK.bind(cur.p);}gl.bindVertexArray(V);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,verts,V.n);}
+function draw3(v,name,V,verts){use(name);camU(v);tex('uPath',pathTex,1);if(name==='unit'){tex('uX',atlas,0);WALK.bind(cur.p);}if(name==='trail')set('uN',FS.n);gl.bindVertexArray(V);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,verts,V.n);}
 /* ---- targets ---- */
 var sceneMS=msaa(PW,PH,true),scene=target(PW,PH,IF,TY);
 var b1=[target(PW/4,PH/4,IF,TY),target(PW/4,PH/4,IF,TY)],b2=[target(PW/8,PH/8,IF,TY),target(PW/8,PH/8,IF,TY)];
@@ -926,13 +929,13 @@ gl.uniform4fv(cur.u.uM[0],new Float32Array([].concat.apply([],MT.map(function(m)
 gl.uniform2fv(cur.u.uMh[0],new Float32Array([].concat.apply([],MT.map(function(m){return m.slice(4);}))));
 quad();
 gl.bindTexture(gl.TEXTURE_2D,rel.t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-var af=gl.getExtension('EXT_texture_filter_anisotropic');if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);
+var af=gl.getExtension('EXT_texture_filter_anisotropic');if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,8);
 
 /* the picture of real relief replaces the procedural bake when the package brings one */
 var RELB=[-20,18,80,44],RELK=0;
 if(img){var MX=gl.getParameter(gl.MAX_TEXTURE_SIZE);if(PH<=720)MX=Math.min(MX,/Mobi|Android/i.test(navigator.userAgent)?4096:MX);if(img.width>MX){var sc_=document.createElement('canvas');sc_.width=MX;sc_.height=Math.round(img.height*MX/img.width);sc_.getContext('2d').drawImage(img,0,0,sc_.width,sc_.height);img=sc_;}rel={t:gl.createTexture()};gl.bindTexture(gl.TEXTURE_2D,rel.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);var bb=geo.relief.bbox;RELB=[bb[0],bb[1],bb[2]-bb[0],bb[3]-bb[1]];RELK=1;}
+  if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,8);var bb=geo.relief.bbox;RELB=[bb[0],bb[1],bb[2]-bb[0],bb[3]-bb[1]];RELK=1;}
 var FADE=geo.fade||[24,28,47,50];
 
 /* ============================================================
@@ -1115,7 +1118,7 @@ function render(t){
     s.rings.forEach(function(r){var k=(f-r.t0)/r.d;if(k<=0||k>=1)return;ringAt(v,r.at,r.r0+(r.r1-r.r0)*(1-Math.pow(1-k,3)),r.c,r.a*Math.pow(1-k,.9),r.px);});
     s.arrows.forEach(function(r){arrow(v,r,f);});
     s.spots.forEach(function(r){if(f<r.a||f>r.b)return;var q=project(v,r.P),k=1-ss(r.b-.8,r.b,f),z=1+.10*Math.sin(f*3);sprite(q[0],q[1],r.r*3.4*z,[1,.55,.18],.60*k,3);sprite(q[0],q[1],r.r*1.3*z,[1,.80,.42],.95*k,3);sprite(q[0],q[1],15,[1,.97,.86],k,3);});
-    if(s.gw){gl.blendFunc(gl.ONE,gl.ONE);draw3(v,'glow',s.gw,4);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}if(s.un)draw3(v,'unit',s.un,4);if(s.fl)draw3(v,'puff',s.fl,4);if(s.sh)draw3(v,'shot',s.sh,32);});
+    if(s.gw){gl.blendFunc(gl.ONE,gl.ONE);draw3(v,'glow',s.gw,4);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}FS.draw(v,s.fs,draw3);if(s.un)draw3(v,'unit',s.un,4);if(s.fl)draw3(v,'puff',s.fl,4);if(s.sh)draw3(v,'shot',s.sh,32);});
 
   }
   if(OK>0){OCEAN.draw(t,cap);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}
@@ -1260,7 +1263,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/narration.js?v=1.3"></script>
 <script src="assets/usannote-3d/player.js?v=1.5"></script>
-<script src="assets/shell/usn-shell.js?v=4.7"></script>
+<script src="assets/shell/usn-shell.js?v=4.8"></script>
 <script>
 /* 초소형 모핑 ⚙ 와 서명. 언어 · 자막 단추는 원래 것을 대신 눌러 준다(동작과 주소는 그대로) */
 (function(){
@@ -1398,6 +1401,6 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 })();
 </script>
 <script src="assets/films/usn-films.js?v=1.5.1" data-set="discovery" data-work="exploration-map" defer></script>
-<script src="assets/usannote-ask.js?v=1.0" defer></script>
+<script src="assets/usannote-ask.js?v=1.0.1" defer></script>
 </body>
 </html>

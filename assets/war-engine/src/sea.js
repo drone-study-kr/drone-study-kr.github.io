@@ -3,7 +3,7 @@
 import { Mesh, BufferGeometry, BufferAttribute, MeshBasicNodeMaterial, DoubleSide, RenderTarget, HalfFloatType, LinearMipmapLinearFilter, Vector4, Color } from 'three/webgpu';
 import { Fn, vec2, vec3, vec4, float, uniformArray, texture, positionGeometry, positionWorld, cameraPosition, varying, length, normalize, sin, cos, max, min, abs, clamp, mix, smoothstep, pow, exp, dot, reflect, fwidth, Loop, If } from 'three/tsl';
 import { clamp as cl, ss } from './util.js';
-export const HULLS = 5;
+export const HULLS = 5, CALM = .32;   /* CALM: 배 둘레에서 파도 높이를 남기는 비율 */
 function grid(I, W) { const D = new Float32Array((I + 1) * (W + 1) * 3), X = new Uint32Array(I * W * 6); let z = 0; for (let y = 0; y <= W; y++) for (let x = 0; x <= I; x++) { D[z++] = x / I * 2 - 1; D[z++] = y / W; D[z++] = 0; } z = 0; for (let y = 0; y < W; y++) for (let x = 0; x < I; x++) { const a = x + y * (I + 1), b = a + I + 1; X[z++] = a; X[z++] = a + 1; X[z++] = b; X[z++] = a + 1; X[z++] = b + 1; X[z++] = b; } const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(D, 3)); g.setIndex(new BufferAttribute(X, 1)); return g; }
 export function makeSea(U, T, sky, o) {
   const A = uniformArray(Array.from({ length: 8 }, () => new Vector4()), 'vec4'), B = uniformArray(Array.from({ length: 8 }, () => new Vector4()), 'vec4'), H = uniformArray(Array.from({ length: HULLS }, () => new Vector4(0, 1e5, 1, 0)), 'vec4'), K = uniformArray(Array.from({ length: HULLS }, () => new Vector4(1, 1, 0, 0)), 'vec4');
@@ -11,7 +11,7 @@ export function makeSea(U, T, sky, o) {
   const p0 = Fn(() => { const r = exp(positionGeometry.y.mul(6.6)).sub(1).div(Math.exp(6.6) - 1).mul(15000).add(U.near), a = positionGeometry.x.mul(U.spread), f = U.fwd; return U.foot.add(f.mul(cos(a)).add(vec2(f.y.negate(), f.x).mul(sin(a))).mul(r)); })(), P = varying(p0, 'vSeaP');
   /* 해변: 물가까지의 거리(바다 쪽 +) → 깊이 0~1 */
   const shoal = p => U.beach.w.greaterThan(.5).select(sat(dot(p, U.beach.xy).sub(U.beach.z).div(U.beachL)), float(1));
-  mat.positionNode = Fn(() => { const q = p0.toVar(), w = vec3(q.x, 0, q.y).toVar(), d = length(q.sub(U.foot)), sh = shoal(q).toVar(); Loop(8, ({ i }) => { const a = A.element(i), b = B.element(i), k = smoothstep(260, 70, d.mul(a.z)), ph = a.z.mul(dot(a.xy, q)).sub(b.x), am = a.w.mul(k).mul(mix(U.shoal, 1, sh)), c = cos(ph).mul(b.y).mul(am); w.addAssign(vec3(a.x.mul(c), sin(ph).mul(am), a.y.mul(c))); }); return w; })();
+  mat.positionNode = Fn(() => { const q = p0.toVar(), w = vec3(q.x, 0, q.y).toVar(), d = length(q.sub(U.foot)), sh = shoal(q).toVar(), cm = float(1).toVar(); Loop(HULLS, ({ i }) => { const h = H.element(i), k = K.element(i), e = q.sub(h.xy), u = vec2(e.x.mul(h.z).sub(e.y.mul(h.w)).div(k.x.mul(1.1).add(1)), e.x.mul(h.w).add(e.y.mul(h.z)).div(k.y.mul(1.7).add(1))); cm.assign(min(cm, smoothstep(.95, 2.3, length(u)))); }); const calm = mix(CALM, 1, cm); Loop(8, ({ i }) => { const a = A.element(i), b = B.element(i), k = smoothstep(o.lite ? 130 : 220, o.lite ? 32 : 60, d.mul(a.z)), ph = a.z.mul(dot(a.xy, q)).sub(b.x), am = a.w.mul(k).mul(mix(U.shoal, 1, sh)).mul(calm), c = cos(ph).mul(b.y).mul(am); w.addAssign(vec3(a.x.mul(c), sin(ph).mul(am), a.y.mul(c))); }); return w; })();
   const rt = new RenderTarget(16, 9, { type: HalfFloatType, generateMipmaps: true, minFilter: LinearMipmapLinearFilter, samples: 0 }), rT = texture(rt.texture);
   const ggx = (c, r) => { const a = r.mul(r), d = c.mul(c).mul(a.sub(1)).add(1); return a.div(d.mul(d).mul(Math.PI)); };
   mat.colorNode = Fn(() => {
@@ -51,7 +51,9 @@ export function makeSea(U, T, sky, o) {
     setup(waves) { amp = 0; W = waves.map((z, i) => { const k = 2 * Math.PI / z[0], a = z[2] * Math.PI / 180, om = Math.sqrt(G * k); amp += z[1]; return { k, a: z[1], x: Math.cos(a), z: Math.sin(a), q: Math.min(1, z[3] / (k * z[1] * 8)), ph: t => om * t + i * 1.913 }; }); W.forEach((w, i) => A.array[i].set(w.x, w.z, w.k, w.a)); U.crest.value = amp * .55; },
     tick(t) { W.forEach((w, i) => B.array[i].set(w.ph(t) % (2 * Math.PI), w.q, 0, 0)); },
     height(x, z, t) { let s = 0; for (const w of W) s += Math.sin(w.k * (w.x * x + w.z * z) - w.ph(t)) * w.a; return s; },
-    /* 뱃몸 아래 물 높이를 평균해 자세를 정한다 */
-    pose(x, z, yaw, L, Bm, t) { const c = Math.cos(yaw), s = Math.sin(yaw); let y = 0, p = 0, r = 0, lag = [0, .25, .5]; for (const d of lag) { let a = 0, b = 0, e = 0; for (const u of [-.8, -.4, 0, .4, .8]) for (const v of [-.9, 0, .9]) { const X = u * L, Z = v * Bm, h = this.height(x + c * X + s * Z, z - s * X + c * Z, t - d); a += h / 15; b += h * X; e += h * Z; } y += a; p += b / (L * L * .32 * 15); r += e / (Bm * Bm * .54 * 15); } return { y: y / 3, pitch: Math.atan(p / 3) * .95, roll: -Math.atan(r / 3) * .8 }; },
+    /* 카메라가 타는 긴 너울(30m 이상)만의 높이 */
+    low(x, z, t) { let s = 0; for (const w of W) if (w.k < .21) s += Math.sin(w.k * (w.x * x + w.z * z) - w.ph(t)) * w.a; return s; },
+    /* 뱃몸 아래 긴 너울의 평균. 배보다 짧은 파도는 서로 지워진다 */
+    swell(x, z, yaw, L, Bm, t) { const c = Math.cos(yaw), s = Math.sin(yaw); let y = 0; for (const u of [-.8, -.4, 0, .4, .8]) for (const v of [-.8, .8]) y += this.low(x + c * u * L + s * v * Bm, z - s * u * L + c * v * Bm, t) / 10; return y; },
     hull(i, x, z, yaw, L, b, speed = 0, decay = .22) { H.array[i].set(x, z, Math.cos(yaw), Math.sin(yaw)); K.array[i].set(L, b, speed, decay); }, clear() { for (let i = 0; i < HULLS; i++) this.hull(i, 0, 1e5, 0, 1, 1, 0); }, dispose() { rt.dispose(); mesh.geometry.dispose(); mat.dispose(); } };
 }
