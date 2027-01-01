@@ -1,4 +1,4 @@
-/* 우산노트 · epic-map.js v1.1 — 성경 지도·세계 4대 문명의 8장면 컷신: 정한 구간에서 3D 무대(epic-bible.js · epic-civ.js)를 지도 위에 덮는다
+/* 우산노트 · epic-map.js v1.2 — 성경 지도·세계 4대 문명의 8장면 컷신: 정한 구간에서 3D 무대(epic-bible.js · epic-civ.js)를 지도 위에 덮는다
    · 재생(USAN_DGATE)의 진행률을 그대로 따라간다. 되감거나 건너뛰어도 같은 그림이고, 소리·자막·핀 일정은 건드리지 않는다
    · 모형과 three.js 는 그 장면이 가까워졌을 때 처음 한 번만 내려받는다. 컷신이 준비되지 않았으면 재생 시계가 잠깐 기다린다
    · 화질: 울트라 = 2048 재질 · 그림자 · 물 비침 · 전체 인원 · 화면 배율 1.5 / 자동(빠른 PC) = 울트라와 같음 / 표준·자동(휴대폰) = 가벼운 모형 / 절약 = 지도만
@@ -13,7 +13,7 @@ var PLANS={
  'bible-map':{ 0:[[12,46,'abraham',14]], 1:[[13,38,'redsea',17],[43,63,'sinai',13]], 2:[[50.5,71,'canaan',15]], 3:[[1.5,24,'temple',17]], 4:[[8,35,'exile',13],[39.2,54.6,'babylon',13]], 5:[[53,81,'galilee',13],[84,96.5,'jerusalem',13]], 6:[[8,31,'voyage',14,[35.15,35.3]]], 7:[[66,79.5,'storm',13,[19.4,35.4]],[93.2,96.8,'rome',13]] },
  'world-civ-map':{ 0:[[7.5,25,'rivers',12]], 1:[[23,55,'ziggurat',15]], 2:[[53,86,'hammurabi',14]], 3:[[13,63,'pyramid',18]], 4:[[15,61,'indus',16]], 5:[[17,61.5,'shang',18]], 6:[[37,58,'phoenicia',12,[33.4,34.3]],[61,87,'caravan',12]], 7:[[8,99,'compare',32]] }
 };
-var V={three:'../vendor/three-r170.iife.min.js',forge:'geo-forge.js?v=1.0',war:'war-cine.js?v=1.2',kit:'epic-kit.js?v=1.0',arch:'epic-arch.js?v=1.0',bible:'epic-bible.js?v=1.0',civ:'epic-civ.js?v=1.0',fig:'?v=1.0'};
+var V={three:'../vendor/three-r170.iife.min.js',forge:'geo-forge.js?v=1.0',war:'war-cine.js?v=1.3',kit:'epic-kit.js?v=1.0',arch:'epic-arch.js?v=1.0',bible:'epic-bible.js?v=1.0',civ:'epic-civ.js?v=1.0',fig:'?v=1.0'};
 var slug=(location.pathname.match(/([\w-]+-map)(?:\.html)?$/)||[])[1], PLAN=PLANS[slug]; if(!PLAN) return;
 var S={i:-1,w:-1,on:false,busy:false,tok:0,dead:{},cov:false,sig:'',slow:0,n:0,dpr:Math.min(window.devicePixelRatio||1,1.5),tier:'',figs:{},have:'',t0:0,sea:null}, lay=null, st=null, cv=null, note=null;
 var COARSE=false; try{ COARSE=matchMedia('(pointer:coarse)').matches; }catch(e){} var SMALL=Math.min(screen.width||999,screen.height||999)<620;
