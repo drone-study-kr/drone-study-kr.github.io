@@ -8,7 +8,7 @@ JSON 설정 하나로 유튜브 썸네일 1280×720, 쇼츠 0.2초 커버 1080×
 
 결과: out/<편>/<편>_<규격>_<언어>.png, out/<편>/<편>_cover_<언어>_0.2s.mp4, out/report.json, out/REPORT.md, out/sheet_*.jpg
 저장소의 다른 파일은 읽기만 한다: assets/theme-map.json(색), assets/usannote-logo-live.js · usannote-watermark.js(서명)."""
-import argparse, base64, copy, glob, hashlib, io, json, os, shutil, struct, subprocess, sys, time, zlib
+import argparse, base64, copy, glob, hashlib, io, json, os, shutil, struct, subprocess, sys, tempfile, time, zlib
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from fontTools.ttLib import TTFont
@@ -19,11 +19,12 @@ Image.MAX_IMAGE_PIXELS = None
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN']
 QA = {'QA-01': '규격(크기 · DPI)', 'QA-02': '제목 잘림 0', 'QA-03': '영문 1줄', 'QA-04': '없는 글자 0', 'QA-05': '배지 회피 여백', 'QA-06': '비 26방울 · 수직 · 꼬리', 'QA-07': '카테고리 색',
-      'QA-08': '서명 0.85× · 자리 · 색', 'QA-09': '글자 대비 4.5:1', 'QA-10': '제목과 오브젝트 겹침', 'QA-11': '쇼츠 앱 단추 자리'}
+      'QA-08': '서명 0.85× · 자리 · 색', 'QA-09': '글자 대비 4.5:1', 'QA-10': '제목과 오브젝트 겹침', 'QA-11': '쇼츠 앱 단추 자리',
+      'QA-12': '제목과 실루엣·폭발의 거리', 'QA-13': '인쇄 선명도'}
 
 
 # v5.3 확정 수치. 검사는 spec.json 이 아니라 이 값과 견준다 — 설정을 느슨하게 고쳐도 검사가 함께 느슨해지지 않는다
-V53 = {'size': {'thumb': (1280, 720, None), 'cover': (1080, 1920, None), 'a3': (4961, 3508, 300)}, 'rain': 26, 'tail': (34, 62), 'clear': 140, 'mark': .85, 'contrast': 4.5}
+V53 = {'size': {'thumb': (1280, 720, None), 'cover': (1080, 1920, None), 'a3': (4961, 3508, 300)}, 'rain': 26, 'tail': (34, 62), 'clear': 140, 'mark': .85, 'contrast': 4.5, 'apart': 12, 'zoom': 1.0, 'detail': .95, 'edge': 3.0}
 
 
 def read(p): return json.load(open(p, encoding='utf-8'))
@@ -45,7 +46,8 @@ def check_config(cfg):
         if not t or '\n' in t or not t.isascii(): er.append(f"[{ep.get('id')}] impact 는 영문 1줄이어야 합니다: {t!r}")
         for l in cfg['langs']:
             if not ep.get('sub', {}).get(l, '').strip(): er.append(f"[{ep.get('id')}] sub.{l} 이 비었습니다")
-        if not os.path.exists(os.path.join(HERE, ep.get('object', '?'))): er.append(f"[{ep.get('id')}] 오브젝트 파일이 없습니다: {ep.get('object')}")
+        for f in ([ep['scene'][k].replace('{f}', fk) for k in ('plate', 'mask') for fk in cfg['formats']] if 'scene' in ep else [ep.get('object', '?')]):
+            if not os.path.exists(os.path.join(HERE, f)): er.append(f"[{ep.get('id')}] 그림 파일이 없습니다: {f}")
     return er
 
 
@@ -70,8 +72,8 @@ class Stage:
         fl = [['PG Title', u(F['title']), '700'], ['PG Mark', u(F['watermark']), '700'], ['PG Rain', u(F['rain']), '800'], ['SFMono-Regular', u(F['rain']), '100 900']]
         s.pg.evaluate('([a,b]) => PG.init(a,b)', [spec, fl + [['PG Sub ' + l, u(n), '700'] for l, n in F['sub'].items()]])
     def base(s, fk, ep, th, langs):
-        p = os.path.join(HERE, ep['object']); mime = {'.png': 'image/png', '.webp': 'image/webp'}[os.path.splitext(p)[1].lower()]
-        return s.pg.evaluate('([f,e,t,u,l]) => PG.base(f,e,t,u,l)', [dict(s.spec['formats'][fk], key=fk), ep, th, uri(p, mime), langs])
+        def src(n): p = os.path.join(HERE, n.replace('{f}', fk)); return uri(p, {'.png': 'image/png', '.webp': 'image/webp'}[os.path.splitext(p)[1].lower()])
+        sc = ep.get('scene'); return s.pg.evaluate('([f,e,t,u,l,p]) => PG.base(f,e,t,u,l,p)', [dict(s.spec['formats'][fk], key=fk), ep, th, src(sc['mask'] if sc else ep['object']), langs, src(sc['plate']) if sc else None])
     def png(s, what): return base64.b64decode(s.pg.evaluate('w => PG.png(w)', what))
     def close(s): s.br.close(); s.pw.stop()
 
@@ -129,7 +131,7 @@ def qa_base(spec, F, th, base, final_bg, obj, rain, wm):
     return R
 
 
-def qa_lang(spec, fk, F, base, obj, wm, bg, text, info, png, cover, lang):
+def qa_lang(spec, fk, F, base, obj, wm, bg, text, info, png, cover, lang, scene=False):
     k, W, H, P, R = base['k'], F['w'], F['h'], info['pad'], {}; im = Image.open(io.BytesIO(png)); dpi = im.info.get('dpi', (0, 0))[0]
     z = V53['size'][fk]; R['QA-01'] = (im.size == z[:2] and im.format == 'PNG' and (not z[2] or abs(dpi - z[2]) < 1), f"{im.size[0]}×{im.size[1]}" + (f" @{dpi:.0f}dpi" if 'dpi' in F else ''))
     on = text[..., 3] > 20; inside = on[P:P + H, P:P + W]; out = int(on.sum() - inside.sum()); T = F['text']; b = bbox(inside) or [0, 0, 0, 0]
@@ -150,7 +152,31 @@ def qa_lang(spec, fk, F, base, obj, wm, bg, text, info, png, cover, lang):
     o = int((inside & (obj[..., 3] > 64)).sum()); R['QA-10'] = (o == 0, f"{o}px")
     if 'safe' in F:
         q = [v * k for v in F['safe']]; m = ink.copy(); m[int(q[1]):int(q[3]), int(q[0]):int(q[2])] = False; R['QA-11'] = (not m.any(), f"밖으로 나간 글·서명 {int(m.sum())}px")
+    if scene:
+        f, h = gap(inside, obj, k); R['QA-12'] = (min(f, h) >= V53['apart'], f"실루엣까지 {f:.0f}u, 폭발·해까지 {h:.0f}u(하한 {V53['apart']}u)")
+        if 'dpi' in F: d, e = sharp(bg, text, [int(v) for v in b], obj, P); R['QA-13'] = (base['zoom'] <= V53['zoom'] and d >= V53['detail'] and e <= V53['edge'], f"장면 원본 {base['source'][0]}×{base['source'][1]}(실효 {F['dpi'] / base['zoom']:.0f}dpi), 잔 무늬 {d:.2f}(하한 {V53['detail']}), 글자 가장자리 {e:.0f}px")
     return R, sim
+
+
+def gap(inside, obj, k):
+    """글 화소에서 가장 가까운 병사·상륙정(R)과 폭발·해(G)까지의 거리(u)"""
+    n = max(1, int(k)); t = ndimage.maximum_filter(inside, n)[::n, ::n]; o = []
+    for c in (0, 1):
+        m = (obj[..., 3] > 64) & (obj[..., c] > 127); m = ndimage.maximum_filter(m, n)[::n, ::n]; o.append(float(ndimage.distance_transform_edt(~m)[t].min()) * n / k if m.any() and t.any() else 9e9)
+    return o
+
+
+def sharp(bg, text, box, obj, P):
+    """인쇄 선명도. 늘린 그림은 가장 잔 무늬가 비어 있으므로, 잔 무늬와 그 두 배 크기 무늬의 세기를 견준다(실측: 그대로 그린 장면 1.2, 1.25배 늘리면 0.8, 2배 0.4). 글자는 가장자리가 10%에서 90%로 바뀌는 데 걸리는 화소 수"""
+    y = Image.fromarray((bg[..., :3].astype('f4') @ np.array([.299, .587, .114], 'f4')).astype('f4')); W, H = y.size
+    half, quart = y.resize((W // 2, H // 2), Image.BOX), y.resize((W // 4, H // 4), Image.BOX); a = np.abs(np.asarray(y) - np.asarray(half.resize((W, H), Image.BICUBIC))); b = np.abs(np.asarray(half) - np.asarray(quart.resize(half.size, Image.BICUBIC)))
+    fig = (obj[..., 0] > 127) & (obj[..., 3] > 64); m = ndimage.maximum_filter(fig[::4, ::4], 9) & ~ndimage.minimum_filter(fig[::4, ::4], 9); m = np.repeat(np.repeat(m, 4, 0), 4, 1); m = np.pad(m, ((0, max(0, H - m.shape[0])), (0, max(0, W - m.shape[1]))))[:H, :W]; h = m[::2, ::2][:b.shape[0], :b.shape[1]]
+    d = float(np.percentile(a[m], 99) / max(1e-3, np.percentile(b[:h.shape[0], :h.shape[1]][h], 99)))
+    t = text[P + box[1]:P + box[3], P + box[0]:P + box[2], 3].astype(float) / 255; w = []
+    for r in t[:: max(1, len(t) // 60)]:
+        for i in np.where((r[:-1] < .1) & (r[1:] >= .1))[0]:
+            j = np.where(r[i + 1:i + 40] >= .9)[0]; w += [int(j[0]) + 1] if len(j) else []
+    return d, float(np.median(w)) if w else 99.
 
 
 def clip(png, F, path):
@@ -176,7 +202,7 @@ def run(spec, cfg, out, only=None, fmts=None, langs=None, chrome=None, quiet=Fal
                 for l in cfg['langs']:
                     if langs and l not in langs: continue
                     info = st.pg.evaluate('l => PG.lang(l)', l); png = st.png('final'); png = with_dpi(png, F['dpi']) if 'dpi' in F else png; text = arr(st.png('text'))
-                    q, sim = qa_lang(spec, fk, F, base, obj, wm, bg, text, info, png, cover, l); q.update(common); name = f"{ep['id']}_{fk}_{l}"; row = dict(file=name + '.png', episode=ep['id'], format=fk, lang=l, theme=th['key'], bytes=len(png), sha256=hashlib.sha256(png).hexdigest(), upscale=round(base['zoom'], 2), qa={a: dict(ok=bool(q[a][0]), note=q[a][1]) for a in sorted(q)}, badge_sim=sim)
+                    q, sim = qa_lang(spec, fk, F, base, obj, wm, bg, text, info, png, cover, l, 'scene' in ep); q.update(common); name = f"{ep['id']}_{fk}_{l}"; row = dict(file=name + '.png', episode=ep['id'], format=fk, lang=l, theme=th['key'], bytes=len(png), sha256=hashlib.sha256(png).hexdigest(), upscale=round(base['zoom'], 2), qa={a: dict(ok=bool(q[a][0]), note=q[a][1]) for a in sorted(q)}, badge_sim=sim)
                     if save:
                         p = os.path.join(d, name + '.png'); open(p, 'wb').write(png)
                         if 'clip' in F and shutil.which('ffmpeg'): row['clip'] = clip(p, F, p[:-4] + '_0.2s.mp4'); assert row['clip'].startswith('1080,1920,6'), row['clip']
@@ -198,6 +224,20 @@ def sheets(rep, out, spec):
         for r in rows:
             x, y = 12 + ls.index(r['lang']) * (cw + 12), 12 + eps.index(r['episode']) * (ch + 34); im.paste(Image.open(os.path.join(out, r['episode'], r['file'])).convert('RGB').resize((cw, ch), Image.LANCZOS), (x, y)); g.text((x, y + ch + 6), f"{r['episode']} · {r['lang']}", fill='#aab', font=f)
         im.save(os.path.join(out, f'sheet_{fk}.jpg'), quality=90)
+
+
+def compare(rep, out, spec):
+    """썸네일을 언어끼리 견주는 JPG: 640px 다섯 장과, 휴대폰·추천 목록에서 보이는 크기에 시간 배지를 얹은 줄"""
+    def face(z): p = sorted(glob.glob('/usr/share/fonts/**/NotoSansCJK-Medium.ttc', recursive=True) + glob.glob('/usr/share/fonts/**/NotoSansCJK-Regular.ttc', recursive=True) + glob.glob('/usr/share/fonts/**/DejaVuSans.ttf', recursive=True)); return ImageFont.truetype(p[0], z, index=1 if p[0].endswith('ttc') else 0) if p else ImageFont.load_default()
+    f, s, name = face(20), face(15), {'ko': '한국어', 'en': 'English', 'ja': '日本語', 'zh-TW': '繁體中文', 'zh-CN': '简体中文'}; B = spec['badge']['sim']
+    for e in dict.fromkeys(r['episode'] for r in rep):
+        rows = [r for r in rep if r['episode'] == e and r['format'] == 'thumb']
+        if not rows: continue
+        im = Image.new('RGB', (2 * 640 + 60, 3 * 408 + 210), '#15161a'); g = ImageDraw.Draw(im)
+        for i, r in enumerate(rows):
+            p = Image.open(os.path.join(out, e, r['file'])).convert('RGB'); x, y = 20 + i % 2 * 660, 20 + i // 2 * 408; bad = [a for a in r['qa'] if not r['qa'][a]['ok']]; im.paste(p.resize((640, 360), Image.LANCZOS), (x, y)); g.text((x, y + 364), f"{name[r['lang']]} · {r['lang']}", fill='#dfe3ea', font=f); g.text((x + 640, y + 368), ('불합격 ' + ', '.join(bad)) if bad else f"검사 {len(r['qa'])}건 합격", fill='#e0867a' if bad else '#8fbf9a', font=s, anchor='ra')
+            w = 246; x, y = 20 + i * 264, 3 * 408 + 50; im.paste(p.resize((w, round(w * 9 / 16)), Image.LANCZOS), (x, y)); q = [x + w - B['margin'] - B['w'], y + round(w * 9 / 16) - B['margin'] - B['h'], x + w - B['margin'], y + round(w * 9 / 16) - B['margin']]; g.rounded_rectangle(q, 4, fill='#0c0c0c'); g.text(((q[0] + q[2]) / 2, (q[1] + q[3]) / 2), spec['badge']['text'], fill='#fff', font=face(12), anchor='mm')
+        g.text((20, 3 * 408 + 20), '폭 246px 로 줄이고 재생 시간 배지를 얹은 모습(배지는 모의)', fill='#9aa3b2', font=s); im.save(os.path.join(out, f'compare_{e}_thumb.jpg'), quality=93)
 
 
 def report(rep, out, spec):
@@ -229,6 +269,11 @@ def selftest(spec, cfg, chrome):
              ('커버 글이 단추 자리에', 'QA-11', s(put(['formats', 'cover', 'wm', 'right'], 20)), dict(one(), formats=['cover']))]
     for t, want, sp, c in cases:
         r = run(sp, c, '', chrome=chrome, quiet=True, save=False)[0]['qa']; hit = [a for a in r if not r[a]['ok']]; good = (not hit) if want is None else want in hit; ok &= good; print('✓' if good else '✗', t, '→', ', '.join(hit) or '불합격 0')
+    # 장면을 까는 편: 제목이 실루엣 쪽으로 밀림 · 불꽃 바로 옆 · 작은 그림을 늘려 쓴 A3
+    sc = read(os.path.join(HERE, 'configs', 'normandy.json'))['episodes'][0]; big = dict(one(), episodes=[sc]); low = dict(big, episodes=[dict(sc, scene=dict(sc['scene'], plate='objects/normandy-thumb.webp'))], formats=['a3'])
+    tmp = tempfile.mkdtemp(); p = Image.open(os.path.join(HERE, 'objects', 'normandy-a3.webp')); p.resize((p.width * 2 // 3, p.height * 2 // 3), Image.LANCZOS).resize(p.size, Image.LANCZOS).save(tmp + '/up.webp', quality=93, method=0); fake = dict(big, episodes=[dict(sc, scene=dict(sc['scene'], plate=tmp + '/up.webp'))], formats=['a3'])
+    for t, want, sp, c in [('장면 정상', None, spec, big), ('제목이 병사를 덮음', 'QA-10', s(put(T + ['text', 'x'], 330)), big), ('제목이 불꽃에 붙음', 'QA-12', s(put(T + ['text', 'x'], 112)), big), ('장면 A3 정상', None, spec, dict(big, formats=['a3'])), ('작은 그림을 늘려 쓴 A3', 'QA-13', spec, low), ('미리 1.5배 늘려 저장한 그림', 'QA-13', spec, fake)]:
+        r = run(sp, c, '', chrome=chrome, quiet=True, save=False)[0]['qa']; hit = [a for a in r if not r[a]['ok']]; good = (not hit) if want is None else want in hit; ok &= good; print('✓' if good else '✗', t, '→', ', '.join(hit) or '불합격 0', '·', r.get('QA-13', r['QA-12'])['note'])
     # 색: 검사기가 다른 카테고리의 색을 알아보는가
     tm = read(os.path.join(ROOT, 'assets', 'theme-map.json')); seen = {}
     for key, c in tm['categories'].items():
@@ -244,7 +289,7 @@ def main():
     p.add_argument('--badge-clear', type=int, help='배지 회피 여백(px)을 바꿔 본다. 기본은 spec.json 의 140'); p.add_argument('--chrome', help='크롬 실행 파일(playwright install 을 하지 않은 기기)'); a = p.parse_args(); spec, cfg = read(os.path.join(HERE, 'spec.json')), read(a.config)
     if a.badge_clear: spec['badge']['clear'] = spec['formats']['thumb']['wm']['bottom'] = a.badge_clear
     if a.selftest: sys.exit(0 if selftest(spec, cfg, a.chrome) else 1)
-    os.makedirs(a.out, exist_ok=True); rep = run(spec, cfg, a.out, a.only, a.format, a.lang, a.chrome); sheets(rep, a.out, spec); bad, n = report(rep, a.out, spec); print(f'{len(rep)}장 · 검사 {n}건 · 불합격 {len(bad)}건 → {a.out}/REPORT.md'); sys.exit(1 if bad else 0)
+    os.makedirs(a.out, exist_ok=True); rep = run(spec, cfg, a.out, a.only, a.format, a.lang, a.chrome); sheets(rep, a.out, spec); compare(rep, a.out, spec); bad, n = report(rep, a.out, spec); print(f'{len(rep)}장 · 검사 {n}건 · 불합격 {len(bad)}건 → {a.out}/REPORT.md'); sys.exit(1 if bad else 0)
 
 
 if __name__ == '__main__': main()

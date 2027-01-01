@@ -27,8 +27,18 @@
     }
     g.putImageData(m, 0, 0); return c;
   }
+  /* ── 장면 한 장을 화면 가득 까는 편(ep.scene). 글이 놓이는 쪽은 밝기만 남기고 band 색으로 눌러 글을 읽히게 하고, 장면 쪽은 대비만 조금 올린다 */
+  function stageBack(W, H, axis, band, im, shade) {
+    var c = cv(W, H), g = ctx(c); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, W, H); var m = g.getImageData(0, 0, W, H), d = m.data, top = Math.max.apply(0, band), r = rng(S.spec.seed), x, y, q, i = 0;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++, i += 4) {
+      var t = axis[0] * x / W + axis[1] * y / H, a = 1 - ss(shade[0], shade[1], t), l = (d[i] * .30 + d[i + 1] * .59 + d[i + 2] * .11) / 255, u = x / W * 2 - 1, v = y / H * 2 - 1, z = 1 - .22 * ss(.9, 2, u * u + v * v), e = (r() + r() - 1) * .8, dim = 1 - .62 * a, tone = (16 + 74 * l) / top;
+      for (q = 0; q < 3; q++) { var n = d[i + q] / 255, f = l + (n - l) * 1.16; f = f + (f * f * (3 - 2 * f) - f) * .62; d[i + q] = (f * 255 * dim * (1 - a) + band[q] * tone * a) * z + e; }
+    }
+    g.putImageData(m, 0, 0); return c;
+  }
   /* ── 수직 0·1 비: 숫자 하나와 바로 위로 곧게 뻗은 꼬리. 글, 서명, 오브젝트를 비켜 선다 */
-  function rain(W, H, k, color, avoid, obj) {
+  function rain(W, H, k, color, avoid, obj, lit) {
+    /* lit: 장면을 까는 편의 바탕. 밝은 하늘이나 불빛 위에서는 비가 묻히므로 어두운 자리에만 내린다 */
     var s = S.spec.rain, r = rng(S.spec.seed), c = cv(W, H), g = ctx(c), n = s.count, drops = [], a = ctx(obj).getImageData(0, 0, W, H).data, tone = color.map(function (v) { return Math.round(v * .45 + 255 * .55); }), col = [], i, j;
     for (i = 0; i < n; i++) col.push(i); for (i = n - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); var t = col[i]; col[i] = col[j]; col[j] = t; }
     function R(p) { return p[0] + (p[1] - p[0]) * r(); }
@@ -36,7 +46,7 @@
       var m = 7 * k; if (b[0] < m || b[1] < m || b[2] > W - m || b[3] > H - m) return false;
       if (avoid.some(function (v) { return b[0] < v[2] + m * 2 && b[2] > v[0] - m * 2 && b[1] < v[3] + m * 2 && b[3] > v[1] - m * 2; })) return false;
       if (drops.some(function (o) { var v = o.box; return b[0] < v[2] + m && b[2] > v[0] - m && b[1] < v[3] + m && b[3] > v[1] - m; })) return false;
-      for (var y = b[1]; y < b[3]; y += 2 * k) for (var x = b[0]; x < b[2]; x += 2 * k) if (a[(Math.round(y) * W + Math.round(x)) * 4 + 3] > 24) return false;
+      for (var y = b[1]; y < b[3]; y += 2 * k) for (var x = b[0]; x < b[2]; x += 2 * k) { var at = (Math.round(y) * W + Math.round(x)) * 4; if (a[at + 3] > 24 || lit && lit[at] * .30 + lit[at + 1] * .59 + lit[at + 2] * .11 > 96) return false; }
       return true;
     }
     g.textAlign = 'center'; g.textBaseline = 'alphabetic';
@@ -81,18 +91,20 @@
   window.PG = {
     init: async function (spec, files) { S = { spec: spec }; await fonts(files); },
     /* 언어와 상관없는 겹. 비는 모든 언어의 글 자리를 한꺼번에 비켜 서므로 5개 언어에서 같은 자리에 내린다 */
-    base: async function (F, ep, theme, src, langs) {
+    base: async function (F, ep, theme, src, langs, plate) {
       var W = F.w, H = F.h, k = Math.min(W, H) / 720, im = await image(src), raw = cv(im.naturalWidth, im.naturalHeight); ctx(raw).drawImage(im, 0, 0);
       var b = ink(raw, 40), bw = b[2] - b[0], bh = b[3] - b[1], p = Object.assign({ scale: 1, dx: 0, dy: 0 }, ep.place && ep.place[F.key]), z = Math.min(F.object[2] * k / bw, F.object[3] * k / bh) * p.scale;
       var ox = (F.object[0] + F.object[2] / 2 + p.dx) * k - bw * z / 2, oy = (F.object[1] + F.object[3] / 2 + p.dy) * k - bh * z / 2, obj = cv(W, H), g = ctx(obj); g.imageSmoothingQuality = 'high'; g.drawImage(raw, ox - b[0] * z, oy - b[1] * z, raw.width * z, raw.height * z);
+      /* 장면을 까는 편: src 는 병사 · 상륙정(R)과 폭발(G)의 자리를 적은 판이라 화면에 그대로 겹치고, 그리지는 않는다 */
+      if (plate) { plate = await image(plate); g.clearRect(0, 0, W, H); g.drawImage(raw, 0, 0, W, H); z = W / plate.naturalWidth; ox = b[0] * W / raw.width; oy = b[1] * H / raw.height; }
       var w = S.spec.watermark, mk = mark(theme.color, w.base * w.scale * k), full = mark(theme.color, w.base * k), wx = W - Math.round(F.wm.right * k) - mk.width, wy = H - Math.round(F.wm.bottom * k) - mk.height, wb = [wx, wy, wx + mk.width, wy + mk.height];
       var L = {}; langs.forEach(function (l) { L[l] = layout(F, k, ep, l); });
-      var avoid = langs.map(function (l) { return textBox(L[l], k); }).concat([wb]), box = [ox, oy, ox + bw * z, oy + bh * z]; if (F.badge) avoid.push([W - 200 * k, H - S.spec.badge.clear * k, W, H]);
-      var rn = rain(W, H, k, hex(theme.color), avoid, obj), c = back(W, H, F.axis, hex(theme.band), hex(theme.color), box); g = ctx(c); g.drawImage(rn.c, 0, 0); g.drawImage(obj, 0, 0);
+      var avoid = langs.map(function (l) { return textBox(L[l], k); }).concat([wb]), box = plate ? [ox, oy, b[2] * W / raw.width, b[3] * H / raw.height] : [ox, oy, ox + bw * z, oy + bh * z]; if (F.badge) avoid.push([W - 200 * k, H - S.spec.badge.clear * k, W, H]);
+      var sb = plate && stageBack(W, H, F.axis, hex(theme.band), plate, F.shade), rn = rain(W, H, k, hex(theme.color), avoid, obj, sb && ctx(sb).getImageData(0, 0, W, H).data), c = sb || back(W, H, F.axis, hex(theme.band), hex(theme.color), box); g = ctx(c); g.drawImage(rn.c, 0, 0); if (!plate) g.drawImage(obj, 0, 0);
       /* 서명 뒤의 옅은 어둠: 밝은 돌이나 물결 위에서도 읽히게 한다. 색과 투명도는 규격 그대로 둔다 */
       g.save(); g.translate((wb[0] + wb[2]) / 2, (wb[1] + wb[3]) / 2); g.scale(mk.width * .80, mk.height * 1.7); var q = g.createRadialGradient(0, 0, 0, 0, 0, 1), bd = hex(theme.band).map(function (v) { return Math.round(v * .35); }); q.addColorStop(0, 'rgba(' + bd + ',.52)'); q.addColorStop(.5, 'rgba(' + bd + ',.30)'); q.addColorStop(1, 'rgba(' + bd + ',0)'); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore();
       var wl = cv(W, H); ctx(wl).drawImage(mk, wx, wy); S.b = { F: F, k: k, c: c, obj: obj, rain: rn.c, wm: wl, L: L, color: theme.color };
-      return { k: k, drops: rn.drops, objectBox: box, wmBox: wb, wmRatio: mk.width / full.width, source: [raw.width, raw.height], zoom: z };
+      return { k: k, drops: rn.drops, objectBox: box, wmBox: wb, wmRatio: mk.width / full.width, source: plate ? [plate.naturalWidth, plate.naturalHeight] : [raw.width, raw.height], zoom: z };
     },
     lang: function (l) {
       var b = S.b, W = b.F.w, H = b.F.h, c = cv(W, H), g = ctx(c), L = b.L[l], C = S.spec.title, P = Math.round(Math.min(W, H) * .25), t = cv(W + 2 * P, H + 2 * P), q = ctx(t);

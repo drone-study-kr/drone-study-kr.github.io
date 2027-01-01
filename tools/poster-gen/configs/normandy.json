@@ -1,0 +1,9 @@
+{
+  "_": "가지 feat/normandy-aaa 의 '상륙정 하차' 장면. 그림은 bake/bake_normandy.py 로 굽는다. {f} 는 규격 이름으로 바뀐다",
+  "langs": ["ko", "en", "ja", "zh-TW", "zh-CN"],
+  "formats": ["thumb", "cover", "a3"],
+  "episodes": [
+    { "id": "normandy", "work": "ww2-map", "impact": "D-DAY", "scene": { "plate": "objects/normandy-{f}.webp", "mask": "objects/normandy-{f}-mask.png" },
+      "sub": { "ko": "노르망디 상륙작전", "en": "Normandy Landings", "ja": "ノルマンディー上陸作戦", "zh-TW": "諾曼第登陸", "zh-CN": "诺曼底登陆" } }
+  ]
+}
