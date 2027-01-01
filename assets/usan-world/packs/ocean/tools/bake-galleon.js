@@ -1,12 +1,12 @@
 /* 대항해시대 바다 · 갤리온 굽기
-   node assets/ocean/tools/bake-galleon.js   (저장소 맨 위에서)
+   node assets/usan-world/packs/ocean/tools/bake-galleon.js   (저장소 맨 위에서)
    12대 해전 v4(museum/naval-battles-12-3d.html)의 갤리온 모형 코드를 그대로 불러 두 벌을 굽는다.
      galleon-fair.bin   돛을 모두 편 순항 모습
      galleon-storm.bin  앞돛과 주돛대 가운데돛만 줄여 편 폭풍 모습
    특정 나라로 보이지 않도록 돛의 십자가를 빼고 깃발은 한 가지 바랜 색으로 둔다.
    한 점 16바이트 = 자리 i16×3(÷32000) · 펄럭임 i16 / 법선 i8×3 · 재질×4 i8 / 색 u8×3 · 그늘 u8. 머리 16바이트 = 'USHP' · 점 수 · 번호 수 · 0 */
 'use strict';
-const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '../../..');
+const fs = require('fs'), path = require('path'), ROOT = path.join(__dirname, '../../../../..');
 const src = fs.readFileSync(path.join(ROOT, 'museum/naval-battles-12-3d.html'), 'utf8');
 const c0 = src.indexOf('uc=class{constructor(t){this.hi=t'), i0 = src.lastIndexOf('I={WOOD:0', c0), a = src.lastIndexOf('var ', i0), b = src.indexOf('var gd=Object.keys(md);', c0);
 if (c0 < 0 || i0 < 0 || b < 0) throw new Error('모형 코드를 찾지 못했습니다');
@@ -49,7 +49,7 @@ function build(storm) {
   if (V.length > 65535) throw new Error('점이 65535 개를 넘습니다: ' + V.length);
   const hd = Buffer.alloc(16); hd.write('USHP', 0, 'latin1'); hd.writeUInt32LE(V.length, 4); hd.writeUInt32LE(X.length, 8);
   const ix = Buffer.alloc(X.length * 2); X.forEach((v, k) => ix.writeUInt16LE(v, k * 2));
-  const out = path.join(ROOT, 'assets/ocean/galleon-' + (storm ? 'storm' : 'fair') + '.bin'); fs.writeFileSync(out, Buffer.concat([hd, ...V, ix]));
+  const out = path.join(ROOT, 'assets/usan-world/packs/ocean/galleon-' + (storm ? 'storm' : 'fair') + '.bin'); fs.writeFileSync(out, Buffer.concat([hd, ...V, ix]));
   let lo = [9, 9, 9], hi = [-9, -9, -9]; for (let k = 0; k < P.length; k++) { lo[k % 3] = Math.min(lo[k % 3], P[k]); hi[k % 3] = Math.max(hi[k % 3], P[k]); }
   console.log(path.basename(out), '점', V.length, '삼각형', X.length / 3, 'KB', Math.round(fs.statSync(out).size / 1024), lo.map(v => v.toFixed(3)).join(), hi.map(v => v.toFixed(3)).join());
 }
