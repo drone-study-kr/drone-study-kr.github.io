@@ -205,7 +205,10 @@ var HTML_BOOT=String.raw`<div id="usBoot" role="status">
 (function(){ var s=doc.createElement('style'); s.textContent=CSS_BOOT; (doc.head||root).appendChild(s); })();
 function A(p){ return BASE+p; }
 var EP=null, EPURL='', dclQ=[], loadQ=[], cleanLang=CLEAN?'en':((window.USN_LINK&&USN_LINK.link.lang)||QS.get('lang')||null);
-var USN=window.USN={ version:VERSION, clean:CLEAN, rs:'loading', errors:[], numbers:{found:0,expanded:0}, start:null,
+/* 처음 여는 화면 모드. 넓은 PC 화면만 탐험이고, 휴대폰과 태블릿은 가로로 넓어도 감상이다(탐험에서는 전투·함대 연출이 나오지 않는다).
+   마우스나 키보드 덮개를 단 태블릿, 'PC 버전 보기'로 연 태블릿도 터치 기기로 본다. 사람이 고른 모드는 저장값이 먼저다 */
+function mode0(){ var n=navigator, t=/Android|iPhone|iPad|iPod/i.test(n.userAgent||'')||(n.maxTouchPoints>1&&/Mac|Linux (?:arm|aarch)/i.test(n.platform||'')); try{ t=t||matchMedia('(pointer:coarse)').matches; }catch(e){} return !t&&innerWidth>=960&&innerHeight>520?'explore':'watch'; }
+var USN=window.USN={ version:VERSION, clean:CLEAN, mode0:mode0, rs:'loading', errors:[], numbers:{found:0,expanded:0}, start:null,
   years:years, year:year, sceneYear:sceneYear, decode:function(s){ return typeof s==='string'?decodeGeom(s):s; }, abbr:abbr, expand:expand, check:check,
   yearText:function(y){ return y<0?'BC '+(-y):String(y); },
   url:function(p){ return /^(?:[a-z]+:|\/)/i.test(p)?p:new URL(p,EPURL).href; },
@@ -4128,8 +4131,7 @@ var PV60=/[?&]preview=60(?:&|$)/.test(location.search);
 if(PV60) root.classList.add('pv60');
 var ON=get(K.classic,'0')!=='1';
 var MODES=['watch','explore','study'], VIEWS=['auto','seq','all'], QS=['eco','std','high','ultra'];
-var wide0=window.innerWidth>=960&&window.innerHeight>520;
-var mode=USN.clean?'watch':get(K.mode,wide0?'explore':'watch'), OWN=(EP.ui&&EP.ui.museum)||{};   /* ui.museum: {tour, chron:false(순서 단추 없음), years:true(연표를 해로), legendPad} */ if(MODES.indexOf(mode)<0) mode='watch';
+var mode=USN.clean?'watch':get(K.mode,USN.mode0()), OWN=(EP.ui&&EP.ui.museum)||{};   /* ui.museum: {tour, chron:false(순서 단추 없음), years:true(연표를 해로), legendPad} */ if(MODES.indexOf(mode)<0) mode='watch';
 var fine=false; try{ fine=matchMedia('(pointer:fine)').matches&&!matchMedia('(pointer:coarse)').matches; }catch(e){}
 var quality=get(K.q,fine?'high':'std'); if(QS.indexOf(quality)<0) quality='std';
 var views={watch:'auto',explore:'all',study:'all'};
@@ -20817,7 +20819,7 @@ function tint(h){ var c=h.replace('#',''); if(c.length===3) c=c.replace(/./g,'$&
 function bootScreen(){
   if(CLEAN||PV60){ var ub0=doc.getElementById('usBoot'); if(ub0) ub0.remove(); return; } var W={ko:['지도를 준비하고 있습니다','화면을 바꾸고 있습니다'],en:['Preparing the map','Switching view'],ja:['地図を準備しています','表示を切り替えています'],'zh-TW':['正在準備地圖','正在切換檢視'],'zh-CN':['正在准备地图','正在切换视图']}, m='', v=null;
   if(!doc.getElementById('usBoot')) doc.body.insertAdjacentHTML('afterbegin',HTML_BOOT); var b=doc.getElementById('usBoot'); try{ m=localStorage.getItem('usannote_mv2_mode_v1')||''; v=JSON.parse(sessionStorage.getItem('usannote_veil')||'null'); sessionStorage.removeItem('usannote_veil'); }catch(e){}
-  if(!/^(watch|explore|study)$/.test(m)) m=innerWidth>=960&&innerHeight>520?'explore':'watch'; b.setAttribute('data-mode',m); var on=v&&Date.now()-v.t<15000;
+  if(!/^(watch|explore|study)$/.test(m)) m=mode0(); b.setAttribute('data-mode',m); var on=v&&Date.now()-v.t<15000;
   b.querySelector('b').textContent=doc.title.split(/\s+[—|]\s+/)[0]; b.querySelector('p').textContent=(W[USN.lang()]||W.ko)[on?1:0]; if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')'; }
 function boot(){
   bootScreen();
