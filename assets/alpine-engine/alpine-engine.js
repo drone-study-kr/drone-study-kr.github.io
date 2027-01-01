@@ -10,7 +10,8 @@
      무대.size(폭, 높이, DPR) · 무대.render(장면) · 무대.quality(0~3) · 무대.dispose() · 무대.onlost
      장면 = { t, land:지형, look:{…}, cam:{ eye, fwd, up, fov, near, vel }, figs:[…], ropes:[…], plume:[…], lamp:[x,y,z,세기], wind:[x,z,빠르기,땅눈보라], drift:[x,y,z], flakes, wisp, wispT, fade, probe }   probe:true 면 밝기 평균, 'pixels' 면 그린 화소를 약속으로 돌려준다(검사·정지 그림용)
      look 은 USAN_ALPINE.looks 의 본보기를 섞어(USAN_ALPINE.blend) 쓴다
-     figs = { id:'climber1953', x, y, z, yaw, s, walk, lean, lit }   id 는 climbers.bin 의 이름(USAN_ALPINE.parts)
+     figs = { id:'climber1953', x, y, z, yaw, s, lean, lit, bones, face }   id 는 climbers.bin 의 이름(USAN_ALPINE.parts). bones 는 USAN_MOTION 의 자세(사람은 꼭 있어야 한다, 4명까지), face 는 앞(+z)이 도는 각
+     puffs = [[x, y, z, 나이 0~1], …]  발이 닿은 자리의 눈가루 16곳까지
    FPV 카메라
      USAN_ALPINE.path(점들) → 고르게 나아가는 매끄러운 곡선(Catmull-Rom). at(s 0~1) 자리 · dir(s) 방향 · len 길이
      USAN_ALPINE.fpv({ path, ease, bank, look, lift, flips:[{ at, len, axis:'pitch'|'roll', turns }] }).pose(u) → { eye, fwd, up, vel방향, speed }
@@ -113,14 +114,14 @@ var SM = 1024, FIGA = [[0, 's4', 0], [1, 'b4', 8], [2, 'u4', 12], [3, 'f1', 0, 1
 var PIPES = {
   cast: { s: S.CAST, to: 'shadow', stride: 16, at: FIGA }, fig: { s: S.FIG, stride: 16, at: FIGA, z: 'write' },
   land: { s: S.LAND, stride: 8, at: [[0, 'f2', 0]], z: 'write' }, sky: { s: S.SKY, z: 'le' }, cloud: { s: S.CLOUD, blend: 'pre', z: 'less' },
-  rope: { s: S.ROPE, blend: 'pre', z: 'less' }, plume: { s: S.PLUME, blend: 'pre', z: 'less' }, glow: { s: S.GLOW, blend: 'pre', z: 'less' }, flake: { s: S.FLAKE, blend: 'pre', z: 'less' }, veil: { s: S.VEIL, blend: 'pre', z: 'any' }
+  rope: { s: S.ROPE, blend: 'pre', z: 'less' }, plume: { s: S.PLUME, blend: 'pre', z: 'less' }, puff: { s: S.PUFF, blend: 'pre', z: 'less' }, glow: { s: S.GLOW, blend: 'pre', z: 'less' }, flake: { s: S.FLAKE, blend: 'pre', z: 'less' }, veil: { s: S.VEIL, blend: 'pre', z: 'any' }
 };
 var UN = 0, UO = {}; S.UBO.forEach(function (x) { UO[x[0]] = UN; UN += (x[1] === 'mat4' ? 16 : 4) * (x[2] || 1); });
 function sheet(nx, ny) { var v = new Float32Array((nx + 1) * (ny + 1) * 2), i = new Uint32Array(nx * ny * 6), k = 0, x, y; for (y = 0; y <= ny; y++) for (x = 0; x <= nx; x++) { v[k++] = x / nx * 2 - 1; v[k++] = y / ny; } k = 0; for (y = 0; y < ny; y++) for (x = 0; x < nx; x++) { var a = y * (nx + 1) + x, b = a + nx + 1; i[k++] = a; i[k++] = a + 1; i[k++] = b; i[k++] = a + 1; i[k++] = b + 1; i[k++] = b; } return { v: v, i: i }; }
 /* 한 장면의 순서. G = 렌더러, F = 그릴 수 */
 function order(F, go) {
   F.figs.forEach(function (f, i) { go('fig', f.ni, f.i0, i); });
-  go('land'); go('sky'); if (F.cloud) go('cloud'); if (F.rope) go('rope', 6, 0, 0, F.rope * 16); if (F.plume) go('plume', 6, 0, 0, F.plume); if (F.glow) go('glow', 6, 0, 0, 2); if (F.flake) go('flake', 6, 0, 0, F.flake); if (F.veil) go('veil');
+  go('land'); go('sky'); if (F.cloud) go('cloud'); if (F.rope) go('rope', 6, 0, 0, F.rope * 16); if (F.plume) go('plume', 6, 0, 0, F.plume); if (F.puff) go('puff', 6, 0, 0, F.puff * 14); if (F.glow) go('glow', 6, 0, 0, 2); if (F.flake) go('flake', 6, 0, 0, F.flake); if (F.veil) go('veil');
 }
 
 /* ── WebGPU ── */
@@ -297,14 +298,18 @@ Stage.prototype.render = function (f) {
   var cv = C.vel || [0, 0, 0], sh = f.shutter === undefined ? .022 : f.shutter, ws = f.flakeV || [wd[0] / wl * wd[2], -1.4, wd[1] / wl * wd[2]]; put('vel', ws[0] - cv[0], ws[1] - cv[1], ws[2] - cv[2], sh); var dr = f.drift || [ws[0] * f.t, ws[1] * f.t, ws[2] * f.t]; put('flk', dr[0], dr[1], dr[2], f.flakes || 0);
   put('pst', K.vig, f.wisp || 0, f.fade || 0, f.wispT || 0); var lp = f.lamp || [0, 0, 0, 0]; put('lmp', lp[0], lp[1], lp[2], lp[3]);
   for (i = 0; i < 4; i++) { var l = L.lv[Math.min(i, L.lv.length - 1)]; put('lv', l.x, l.z, l.c, 0, i); }
-  var draw = []; (f.figs || []).slice(0, 12).forEach(function (o, j) { var p = me.data.fig.id[o.id]; if (!p) return; var j1 = draw.length; draw.push(p); put('fig', o.x, o.y, o.z, o.yaw || 0, j1 * 2); put('fig', o.s || 1, o.walk || 0, o.lean || 0, o.lit || 0, j1 * 2 + 1); });
+  var draw = [], nb = 0; (f.figs || []).slice(0, 12).forEach(function (o, j) { var p = me.data.fig.id[o.id]; if (!p) return; var j1 = draw.length; draw.push(p); put('fig', o.x, o.y, o.z, o.yaw || 0, j1 * 2); var sl = -1; if (o.bones && nb < 4) { sl = nb++ * 42; skin(U, UO.bon + sl * 4, o.bones, o.face || 0, o.s || 1); } put('fig', o.s || 1, sl, o.lean || 0, o.lit || 0, j1 * 2 + 1); });
+  var pf = (f.puffs || []).slice(0, 16); for (i = 0; i < 16; i++) { var w0 = pf[i]; put('puf', w0 ? w0[0] : 0, w0 ? w0[1] : 0, w0 ? w0[2] : 0, w0 ? w0[3] : -1, i); }
   /* 등반가 그림자: 해 쪽에서 내려다본다 */
   var c = f.focus || (f.figs && f.figs[0] ? [f.figs[0].x, f.figs[0].y + 1, f.figs[0].z] : e), r = f.focusR || 9, sx = norm(cross([0, 1, 0], sd)), sy = cross(sd, sx), o = UO.smat, zs = gpu ? .5 : 1, zo = gpu ? .5 : 0, R = r * 2.2 + 30;
   for (i = 0; i < 3; i++) { U[o + i * 4] = sx[i] / r; U[o + i * 4 + 1] = sy[i] / r; U[o + i * 4 + 2] = -sd[i] / R * zs; U[o + i * 4 + 3] = 0; } U[o + 12] = -dot(sx, c) / r; U[o + 13] = -dot(sy, c) / r; U[o + 14] = dot(sd, c) / R * zs + zo; U[o + 15] = 1;
   var rp = (f.ropes || []).slice(0, 8); rp.forEach(function (x, j) { put('rop', x.a[0], x.a[1], x.a[2], x.sag || 0, j * 2); put('rop', x.b[0], x.b[1], x.b[2], x.w || .012, j * 2 + 1); });
   var pm = f.plume || []; for (i = 0; i < 16; i++) { var v = pm[i]; put('plm', v ? v[0] : 0, v ? v[1] : 0, v ? v[2] : 0, v ? v[3] : 0, i); }
-  return this.G.frame(U, { figs: draw, cloud: K.sea[3] > 0 && e[1] > K.sea[0] + K.sea[1] + 1, rope: rp.length, plume: pm.length ? Math.round(900 * q.plume) : 0, glow: lp[3] > 0, flake: f.flakes > 0 ? Math.round((gpu ? 15000 : 9000) * q.flake * Math.min(1, .25 + f.flakes)) : 0, veil: true, probe: f.probe }, T);
+  return this.G.frame(U, { figs: draw, cloud: K.sea[3] > 0 && e[1] > K.sea[0] + K.sea[1] + 1, rope: rp.length, plume: pm.length ? Math.round(900 * q.plume) : 0, puff: pf.length, glow: lp[3] > 0, flake: f.flakes > 0 ? Math.round((gpu ? 15000 : 9000) * q.flake * Math.min(1, .25 + f.flakes)) : 0, veil: true, probe: f.probe }, T);
 };
+
+/* 자세(앞 = +z)를 이 모형(앞 = -z)의 꼭짓점에 바로 곱할 수 있게 옮긴다: 세계 = 방위 × 크기 × 뼈 × 반 바퀴 */
+function skin(U, o, B, yaw, s) { var c = Math.cos(yaw) * s, n = Math.sin(yaw) * s; for (var b = 0; b < 14; b++) for (var k = 0; k < 4; k++) { var g = k === 0 || k === 2 ? -1 : 1, i = b * 12, x = B[i + k] * g, y = B[i + 4 + k] * g, z = B[i + 8 + k] * g, q = o + b * 12; U[q + k] = x * c + z * n; U[q + 4 + k] = y * s; U[q + 8 + k] = -x * n + z * c; } }
 
 /* ═ 7. 열기 ═ */
 var figs = null;
@@ -318,5 +323,5 @@ function open(o) {
   if (want === 'webgl') return one('webgl');
   return one('webgpu').catch(function (e) { if (w.console && want) console.warn('USAN_ALPINE: ' + e.message); if (want === 'webgpu') throw e; var n = cv.cloneNode(false); if (cv.parentNode) cv.parentNode.replaceChild(n, cv); cv = n; if (o.oncanvas) o.oncanvas(n); return one('webgl'); });
 }
-var api = w.USAN_ALPINE = { version: '1.0', open: open, looks: LOOKS, look: look, blend: blend, path: path, fpv: fpv, aim: aim, parts: [], mobile: MOBILE, math: { clamp: clamp, mix: mix, ss: ss, smooth5: smooth5, sub: sub, add: add, dot: dot, cross: cross, len: len, norm: norm, turn: turn } };
+var api = w.USAN_ALPINE = { version: '1.1', open: open, looks: LOOKS, look: look, blend: blend, path: path, fpv: fpv, aim: aim, parts: [], mobile: MOBILE, math: { clamp: clamp, mix: mix, ss: ss, smooth5: smooth5, sub: sub, add: add, dot: dot, cross: cross, len: len, norm: norm, turn: turn } };
 })(window, document);

@@ -151,7 +151,7 @@ function walker(G, P, H, o) {
     function local(w, r) { var X = (w[0] - b.x) / S, Z = (w[2] - b.z) / S; return [X * c - Z * s - r[0], (w[1] - y) / S - r[1], X * s + Z * c - r[2]]; }
     function plant(i, k) { var F = G.F[i], r = [F.ball[0], F.ball[1], (F.ball[2] + F.heel[2]) / 2]; return local(spot((k - G.off[i] + G.duty / 2 - off0) * L, r[0], r[2]), r); }
     var st = G.rig.staff, opp = st && (st.hand[0] > 0 ? 1 : 0);
-    var M = G.pose(phase, { lean: clamp(g, -.5, .8) * (o.lean === undefined ? .28 : o.lean), plant: plant, plantStaff: st && function (k) { return local(spot((k - G.off[opp] - .02 + G.staffDuty / 2 - off0) * L + G.ahead * S, st.tip[0], st.tip[2]), st.tip); } });
+    var M = G.pose(phase, { lean: clamp(g, -.5, .8) * (o.lean === undefined ? .28 : o.lean), plant: plant, plantStaff: st && function (k) { return local(spot((k - G.off[opp] - .02 + G.staffDuty / 2 - off0) * L + G.ahead * S, o.staffX === undefined ? st.tip[0] : o.staffX, st.tip[2]), st.tip); } });
     return { x: b.x, y: y, z: b.z, yaw: b.yaw, s: S, phase: phase, bones: M, slope: g, landed: function (i) { var f = G.foot(phase, i), r = G.F[i].ball; return { age: f.age, k: f.k, p: spot((f.k - G.off[i] + G.duty / 2 - off0) * L, r[0], r[2]) }; } };
   };
 }
