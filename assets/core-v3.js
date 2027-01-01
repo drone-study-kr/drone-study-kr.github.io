@@ -11695,7 +11695,7 @@ function nearOf(S,K){ var n=S&&S.near; return n==null?1.6:(typeof n==='number'?n
 /* near: 가까이 다가가는 카메라(좁은 지역 장면) · fleet: 배 {kind, lead, convoy, seaOnly} */
 /* close: 아주 가까운 무대 {min:카메라 최소 거리, relief:{url,box}} · 지평선 여유(nr)는 낮게 내려갈수록 줄인다 */
 var CL=!TL&&EPG.close||null, DMIN=CL?CL.min||1.035:0; function nr(d){ return CL?Math.min(1,(d-1)/.35):1; }
-/* 선을 지표면에서 띄우는 높이(반지름의 배수). 해안선·국경·분계선은 영토 면과 거의 같은 높이라야 한다: 띄우면 눕힌 카메라와 화면 가장자리에서 면과 어긋나 두 줄로 보인다(규격 M05) */
+/* 선을 지표면에서 띄우는 높이(반지름의 배수). 해안선·국경·분계선은 영토 면과 거의 같은 높이라야 한다: 띄우면 눕힌 카메라와 화면 가장자리에서 면과 어긋나 두 줄로 보인다(규격 M06) */
 var LFT=CL?{coast:1.00010,bord:1.00011,arc:1.00016,front:1.00012}:{coast:1.00010,bord:1.00010,arc:1.0032,front:1.00012};
 var QUIET=EPG.atlas==='quiet'; function qs(f){ return QUIET?GX.quiet(f):f; }   /* 차분한 도해 색조. 값은 ATLAS.quiet 한 곳 */
 var NEAR=!TL&&!!EPG.near, FLT=EPG.fleet||null, FCON=FLT&&FLT.convoy||0, WALK=!!FLT&&FLT.kind==='walk';
