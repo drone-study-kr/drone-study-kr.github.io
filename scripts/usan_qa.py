@@ -964,7 +964,7 @@ def sign_static(R, root):
     if os.path.isfile(f):
         s = open(f, encoding='utf-8', errors='replace').read()
         bad = [n for n, rx in (('⚙ 없음(USN_GEAR)', r'window\.USN_GEAR\(\{'), ('공용 셸을 부르지 않음', r'<script src="assets/shell/usn-shell\.js'), ('그래픽 버전 단추 없음(#oeGfx)', r'<button[^>]*id="oeGfx"[^>]*role="switch"'),
-                               ('한 번 누름으로 바뀌지 않음', r"gx\.addEventListener\('click',function\(\)\{pick\(!ultra\(\)\);\}\)"), ('바다 장면 연결 없음', r'window\.USN_OCEANFILM\(gl,')) if not re.search(rx, s)]
+                               ('한 번 누름으로 바뀌지 않음', r"gx\.addEventListener\('click',function\(\)\{pick\(!ultra\(\)\);\}\)"), ('바다 장면 연결 없음', r'WORLD\.film\(gl,')) if not re.search(rx, s)]
         R.add('규격', RED if bad else GRN, '사이트 전체', 'S13 대항해시대 3D 오른쪽 위 단추가 빠짐 %d건' % len(bad) if bad else 'S13 대항해시대 3D: ⚙ 와 그래픽 버전 단추 있음', '', bad)
 
 
@@ -1027,7 +1027,7 @@ CLIP = {
     'burgundy': ('#A3625A', '#2A1716', ['alexander-map', 'crusades-map', 'ww1-map', 'ww2-map', 'roman-empire-map', 'naval-battles-12-3d', 'chibi-battle-3d']),
     'purple': ('#84709A', '#1F1829', ['bible-map', 'stardust-3d', 'cosmic-zoom']),
     'teal': ('#46858C', '#102428', ['100-inventions-3d', 'first-ocean-crossings-3d', '20000-leagues-3d']),
-    'green': ('#5C8468', '#13241B', ['earth-time-machine-3d', 'mass-extinctions-3d', 'impact-to-humans-3d', 'earth-at-night-3d']),
+    'green': ('#5C8468', '#13241B', ['earth-time-machine-3d', 'mass-extinctions-3d', 'impact-to-humans-3d', 'earth-at-night-3d', 'mountaineering-3d']),
     'gold': ('#A67C1A', '#221C11', ['money-power-map', 'human-migration-3d', 'world-architecture-3d', 'silkroad-trade-3d', 'lost-cities-10-3d', 'divine-comedy-3d', 'journey-to-the-west-3d', 'storm-sea-showcase-3d']),
 }
 # 홈 탭(data-sub) → 색 이름. 전체 탭은 기본 딥 네이비(data-mark-theme="all")
@@ -1831,7 +1831,7 @@ def note_pages(root, path):
     out = []
     for rel in (path, FILM.get(slug, slug) + '-3d.html'):
         f = os.path.join(root, rel)
-        if os.path.exists(f) and re.search(r'usn-note\.js|(?:cine|ocean)/[\w-]+-map\.js|' + NOTE_TEXT, open(f, encoding='utf-8', errors='ignore').read()):
+        if os.path.exists(f) and re.search(r'usn-note\.js|cine/[\w-]+-map\.js|usan-world/stages/map\.js|' + NOTE_TEXT, open(f, encoding='utf-8', errors='ignore').read()):
             out.append(rel)
     return out
 
@@ -1855,7 +1855,7 @@ async def note_spec(pw, args, R, base, pg, rels):
                     elif not stub:
                         await p.wait_for_function("window.USAN_DGATE && window.USAN_DFX && document.documentElement.classList.contains('mv-ready') && !document.documentElement.classList.contains('us-boot')", timeout=180000)
                         await p.wait_for_timeout(1500)
-                        await p.evaluate("() => { window.__qaFx = window.USAN_OCEAN || USAN_DFX; window.__qaAt = Object.keys(__qaFx.plan)[0]; document.querySelector('#steps .step[data-era=\"' + __qaAt + '\"]').click(); }")
+                        await p.evaluate("() => { window.__qaFx = window.USAN_WORLD && USAN_WORLD.mapStage || USAN_DFX; window.__qaAt = Object.keys(__qaFx.plan)[0]; document.querySelector('#steps .step[data-era=\"' + __qaAt + '\"]').click(); }")
                         await p.wait_for_timeout(900)
                         await p.evaluate("() => { const w = __qaFx.plan[__qaAt][0], a = 'a' in w ? [w.a, w.b] : w; USAN_DGATE.seek((a[0] + a[1]) / 2); USAN_DGATE.pause(); }")
                         await p.wait_for_function('__qaFx.state().on', timeout=120000)

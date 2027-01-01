@@ -290,7 +290,7 @@
 
   /* ───── 카테고리 색 ───── 값은 assets/theme-map.json 한 곳에서만 온다 */
   var MAP_URL = null, FADE = .4, map = null, asked = false, want = null, theme = null;   /* theme = { key, bg, dome, on } */
-  try { MAP_URL = new URL('theme-map.json?v=7', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=7'; }
+  try { MAP_URL = new URL('theme-map.json?v=8', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=8'; }
   /* CSS 의 ease = cubic-bezier(.25,.1,.25,1). 배경(CSS)과 비(캔버스)가 같은 순간에 같은 만큼 바뀐다 */
   function ease(x) {
     if (x <= 0) return 0; if (x >= 1) return 1;
