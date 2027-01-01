@@ -1673,6 +1673,8 @@ async def back_spec(pw, args, R, base, pg):
             if kind == 'work' and await p.evaluate("() => !document.querySelector('#uwb [data-u=book]')"):
                 cases = [x for x in cases if x[0] != '단어장']   # 단어장이 없는 편(폭풍 바다 쇼케이스)
                 good.append('단어장 없는 편')
+            if kind == 'map' and await p.evaluate("() => { const F = window.USN_FILMS; return !F || !F.set.some(k => F.films[k].yt); }"):
+                cases = [('추천 영화', [_c('.usn-films-b')], 1, [('Esc', 'esc')]) if x[0].startswith('추천 영화') else x for x in cases]   # 공식 예고편이 없는 편은 목록만 뜬다
             for name, steps, n, ways in cases:
                 await show(steps)
                 if not await depth(n):
