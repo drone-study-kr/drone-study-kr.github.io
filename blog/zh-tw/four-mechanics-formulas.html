@@ -28,7 +28,7 @@
 <link rel="icon" href="https://usannote.com/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="/manifest.json">
 <link rel="stylesheet" href="../assets/blog.css?v=1.3">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"四大力學公式整理：熱、流體、材料、動力學重點與陷阱","description":"用例題整理機械類考試常見的四大力學公式：卡諾效率、白努利方程式、樑的撓度、自然頻率與雷諾數。","inLanguage":"zh-Hant","image":["https://usannote.com/usanspec/assets/og-mech4.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"publisher":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"mainEntityOfPage":"https://usannote.com/blog/zh-tw/four-mechanics-formulas.html","keywords":"四大力學公式, 卡諾效率公式, 白努利方程式, 樑撓度公式, 自然頻率公式, 雷諾數"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://usannote.com/blog/zh-tw/"},{"@type":"ListItem","position":3,"name":"四大力學公式整理：熱、流體、材料、動力學重點與陷阱","item":"https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"奧托循環的效率由什麼決定？","acceptedAnswer":{"@type":"Answer","text":"壓縮比與比熱比。比熱比1.4、壓縮比8時，理論效率約56.5%，增加燃料也不會改變這個數值。"}},{"@type":"Question","name":"層流與紊流怎麼區分？","acceptedAnswer":{"@type":"Answer","text":"在圓管中，雷諾數約2,100以下視為層流，4,000以上視為紊流。"}},{"@type":"Question","name":"塔科馬吊橋是因為共振而倒塌嗎？","acceptedAnswer":{"@type":"Answer","text":"教科書常拿它當共振的例子，但更準確的說法是空氣彈性顫振，也就是風與橋的運動互相助長。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"四大力學公式整理：熱、流體、材料、動力學重點與陷阱","description":"用例題整理機械類考試常見的四大力學公式：卡諾效率、白努利方程式、樑的撓度、自然頻率與雷諾數。","inLanguage":"zh-Hant","image":["https://usannote.com/usanspec/assets/og-mech4.jpg"],"datePublished":"2026-12-31","dateModified":"2027-01-02","author":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"publisher":{"@type":["Organization","EducationalOrganization"],"name":"Usan Note","url":"https://usannote.com/","@id":"https://usannote.com/#organization"},"mainEntityOfPage":"https://usannote.com/blog/zh-tw/four-mechanics-formulas.html","keywords":"四大力學公式, 卡諾效率公式, 白努利方程式, 樑撓度公式, 自然頻率公式, 雷諾數"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"部落格","item":"https://usannote.com/blog/zh-tw/"},{"@type":"ListItem","position":3,"name":"四大力學公式整理：熱、流體、材料、動力學重點與陷阱","item":"https://usannote.com/blog/zh-tw/four-mechanics-formulas.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"奧托循環的效率由什麼決定？","acceptedAnswer":{"@type":"Answer","text":"壓縮比與比熱比。比熱比1.4、壓縮比8時，理論效率約56.5%，增加燃料也不會改變這個數值。"}},{"@type":"Question","name":"層流與紊流怎麼區分？","acceptedAnswer":{"@type":"Answer","text":"在圓管中，雷諾數約2,100以下視為層流，4,000以上視為紊流。"}},{"@type":"Question","name":"塔科馬吊橋是因為共振而倒塌嗎？","acceptedAnswer":{"@type":"Answer","text":"教科書常拿它當共振的例子，但更準確的說法是空氣彈性顫振，也就是風與橋的運動互相助長。"}}]}]}</script>
 <script>/* GA4 G-DPLG5FZYPV */if(!window.__usnGA){window.__usnGA=1;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','G-DPLG5FZYPV');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-DPLG5FZYPV';document.head.appendChild(g);}</script>
 </head>
 <body>
@@ -50,22 +50,18 @@
 <h2>年表</h2>
 <ol class="tl"><li><span class="y">1678年</span><span>虎克發表彈簧定律</span></li><li><span class="y">1687年</span><span>牛頓《原理》</span></li><li><span class="y">1738年</span><span>白努利《流體力學》</span></li><li><span class="y">1824年</span><span>卡諾的熱機研究</span></li><li><span class="y">1883年</span><span>雷諾的管流實驗</span></li><li><span class="y">1940年</span><span>塔科馬吊橋倒塌</span></li></ol>
 <h2>用練習題確認</h2>
-<p><strong>卡諾熱機在 600 K 與 300 K 兩熱源間運轉，其熱效率為何？</strong><br>η = 1 − T_L ÷ T_H = 1 − 300 ÷ 600 = 50 %。</p>
-<p><strong>在 500 K 與 300 K 之間運轉的卡諾熱機吸熱 1,000 kJ，排到低溫熱源的熱量為何？</strong><br>Q_L = Q_H × T_L ÷ T_H = 1,000 × 300 ÷ 500 = 600 kJ。400 kJ 是所作的功。</p>
 <p><strong>壓縮比為 8 的奧圖循環，理論熱效率為何？（比熱比 1.4）</strong><br>η = 1 − 8^(−0.4) = 1 − 0.435 = 56.5 %。43.5 % 是排出的比例。</p>
+<p><strong>構成卡諾循環的過程，何者正確？</strong><br>卡諾為2 等溫 + 2 絕熱。2 定容 + 2 絕熱是奧圖，2 定壓 + 2 絕熱是布雷頓循環。</p>
 <p><strong>在 P-V 圖中，一個循環的曲線所圍成的面積代表什麼？</strong><br>功為 ∫P dV，故圍成面積是淨功。完成一個循環後內能變化為 0。</p>
-<p><strong>水在直徑 100 mm 的管中以 2 m/s 流動，直徑縮為 50 mm 處的流速為何？</strong><br>v₂ = v₁ × (D₁ ÷ D₂)² = 2 × 4 = 8 m/s。用面積比，不是直徑比。</p>
 <p><strong>流速 9.8 m/s 的水，其速度水頭為何？（重力加速度 9.8 m/s²）</strong><br>v² ÷ 2g = 9.8² ÷ (2 × 9.8) = 4.9 m，即能量線與水力坡降線的間距。</p>
-<p><strong>水平文丘里管中，水的流速由 2 m/s 增為 8 m/s，兩處壓力差為何？（密度 1,000 kg/m³，無損失）</strong><br>Δp = ρ(v₂² − v₁²) ÷ 2 = 1,000 × (64 − 4) ÷ 2 = 30 kPa。32 kPa 是漏掉 v₁ 的值。</p>
 <p><strong>下列何者不是白努利方程式的假設？</strong><br>白努利方程式忽略黏性。若有摩擦，須使用加入損失水頭的式子。</p>
+<p><strong>運動黏度 1 × 10⁻⁶ m²/s 的水在直徑 100 mm 的管中以 2 m/s 流動，雷諾數與流動型態為何？</strong><br>Re = vD ÷ ν = 2 × 0.1 ÷ 10⁻⁶ = 200,000。管流約2,100 以下為層流，4,000 以上為紊流。</p>
 <p><strong>長 2 m 的簡支梁中央承受 10 kN 集中荷重，最大彎矩為何？</strong><br>M = PL ÷ 4 = 10 × 2 ÷ 4 = 5 kN·m。20 kN·m 是懸臂梁末端受力的值。</p>
-<p><strong>寬 50 mm、高 100 mm 的矩形截面承受 5 kN·m 彎矩，最大彎曲應力為何？</strong><br>Z = 50 × 100² ÷ 6 = 83,333 mm³，σ = 5,000,000 ÷ 83,333 = 60 MPa。120 MPa 是把寬高對調的值。</p>
-<p><strong>矩形截面梁的寬度與彎矩不變，僅高度加倍，最大彎曲應力變為幾倍？</strong><br>σ = 6 × M ÷ bh²，h 加倍時為 1/4。1/8 是撓度的變化。</p>
 <p><strong>長 L 的懸臂梁自由端受集中荷重 P，最大撓度為何？</strong><br>懸臂梁末端集中荷重為 PL³ ÷ 3EI。PL³ ÷ 48EI 是簡支梁中央集中荷重的情況。</p>
 <p><strong>中央受集中荷重的簡支梁，僅長度加倍，最大撓度變為幾倍？</strong><br>δ = PL³ ÷ 48EI，故 2³ = 8 倍。均布荷重 w 不變時與 L⁴ 成正比，為 16 倍。</p>
+<p><strong>質量 2 kg 掛在彈簧常數 200 N/m 的彈簧上，自然角頻率為何？</strong><br>ωₙ = √(k ÷ m) = √(200 ÷ 2) = 10 rad/s。1.6 是換算成 Hz 的值。</p>
 <p><strong>彈簧常數不變、質量變為 4 倍時，自然頻率變為幾倍？</strong><br>自然頻率與 √(1 ÷ m) 成正比，故 √(1 ÷ 4) = 1/2 倍。</p>
 <p><strong>質量 2 kg、彈簧常數 200 N/m 的振動系統，臨界阻尼係數為何？</strong><br>c = 2√(mk) = 2√(2 × 200) = 40 N·s/m。20 是漏掉前面的 2。</p>
-<p><strong>阻尼比 0.1 的振動系統以自然頻率激振時，振幅為靜態變形的幾倍？</strong><br>r = 1 時 M = 1 ÷ 2ζ = 1 ÷ 0.2 = 5 倍。10 倍是漏掉 2 的值。</p>
 <h2>常見問題</h2>
 <h3>奧托循環的效率由什麼決定？</h3>
 <p>壓縮比與比熱比。比熱比1.4、壓縮比8時，理論效率約56.5%，增加燃料也不會改變這個數值。</p>
