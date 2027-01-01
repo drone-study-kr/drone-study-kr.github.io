@@ -1,4 +1,4 @@
-/* 우산노트 사진 저장 · 화면 녹화 v1.0 (2027-01-01) — 지도 전편 공용 (규격 S26)
+/* 우산노트 사진 저장 · 화면 녹화 v1.0 (2027-01-01) — 지도 전편 공용 (규격 S28)
    ⚙ 설정의 [녹화] · [사진 저장]을 처음 누를 때 usn-shell.js 가 부른다. 그 전에는 내려받지 않는다.
 
    · 화면을 찍지 않고 지도를 한 장씩 다시 그린다: 지도 상자(#mapbox) 안의 캔버스 · 핀 · 지명 · 유적 · 자막, 지도 위의 범례, 명언 배너, 장면 안내 글. 단추와 조작 막대는 그리지 않으므로 저장본에 들어갈 수 없다
@@ -15,7 +15,7 @@
 if (w.USN_CAPTURE) return;
 var URL0 = (d.currentScript && d.currentScript.src) || location.origin + '/assets/shell/usn-capture.js';
 var FPS = 30, RATE = 8e6, LIMIT = 300;                       /* 초당 장수 · 비트레이트 · 가장 긴 녹화(초). 메모리에 모았다가 한 번에 저장하므로 길이를 정해 둔다 */
-var FONT = '"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif', INK = '211,215,222';
+var FONT = '"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
 /* 지도 상자 안에 있어도 내용이 아닌 것 */
 var SKIP = '#map,#gestureHint,#globeStatus,#stagePick,#mapCtrl,#mapRs,.wm,.wm-src,.credit,.hyb-rs,.utg-bar,.utg-next,.usan-bar,.ux-sp-card,input,select,usn-select,video,iframe,[role="slider"],[role="dialog"],[role="alertdialog"],button:not(.gpin):not(.gpin-lbl):not(.mon)';
 function need(src, ok) { return ok() ? Promise.resolve() : new Promise(function (go, no) { var s = d.createElement('script'); s.src = new URL(src, URL0).href; s.onload = function () { ok() ? go() : no(new Error(src)); }; s.onerror = function () { no(new Error(src)); }; d.head.appendChild(s); }); }
@@ -23,25 +23,7 @@ function canvas(W, H) { var c = d.createElement('canvas'); c.width = Math.max(1,
 function num(v) { return parseFloat(v) || 0; }
 function clear(c) { return !c || c === 'transparent' || /^rgba\([^)]*,\s*0\)$/.test(c); }
 
-/* ═ 서명 ═  확정 코드. 같은 시각이면 언제나 같은 그림이다 */
-function Mark(color, still, face) {
-  var L = w.UsanLogoLive, rgb = [1, 3, 5].map(function (i) { return parseInt(color.substr(i, 2), 16); }), rain = rgb.map(function (v) { return Math.round(v * .45 + 255 * .55); });
-  var off = canvas(1, 1), o = off.getContext('2d'), world = still ? null : new L.World(7), n = 0;
-  return function (g, t, right, bottom, fs) {      /* right · bottom: 오른쪽 아래 기준점, fs: 글자 크기 */
-    if (world) for (var k = Math.round(t * 60); n < k; n++) world.run(1 / 60);
-    var B = Math.round(fs * 2.654), p = world ? world.pose() : null, s = L.shape(p ? p.k : 1, p ? p.dy : 0);
-    g.save(); g.globalAlpha = 1; g.font = '700 ' + fs + 'px ' + (face || FONT); g.textBaseline = 'middle'; g.textAlign = 'left';
-    var tw = g.measureText('usannote.com').width, x = right - tw - fs * 2.63, y = bottom - fs * 2.302;
-    if (world) { if (off.width !== B) off.width = off.height = B; o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, B, B); world.draw(o, B, { rain: rain, k: 1 }); g.drawImage(off, x, y); }
-    g.fillStyle = 'rgba(' + INK + ',.5)'; g.fillText('usannote.com', x + fs * 2.63, y + fs * 1.451);
-    g.translate(x, y); g.scale(B / 64, B / 64);
-    if (p && p.rot) { g.translate(32, 44); g.rotate(p.rot * Math.PI / 180); g.translate(-32, -44); }
-    g.fillStyle = color; g.globalAlpha = .6; g.fill(new Path2D(s[0]));
-    g.strokeStyle = '#D3D7DE'; g.globalAlpha = .55; g.lineWidth = 2.6; g.lineCap = g.lineJoin = 'round'; g.stroke(new Path2D(s[0] + s[1]));
-    g.restore();
-    return { l: x, t: y, r: right, b: y + B };
-  };
-}
+/* ═ 서명 ═  사이트와 영상이 함께 쓰는 assets/usannote-watermark.js 를 그대로 부른다(규격 S25). 색과 투명도는 여기 적지 않는다 */
 function color() { var c = getComputedStyle(d.documentElement).getPropertyValue('--usn-cat').trim(); return /^#[0-9a-f]{6}$/i.test(c) ? c : ''; }
 
 /* ═ 지도 그리기 ═ */
@@ -147,8 +129,8 @@ function paint(g, out, mark, t) {
 /* ═ 저장 ═ */
 var last = {}, job = null, busy = false;
 function stamp() { var t = new Date(), p = function (n) { return ('0' + n).slice(-2); }; return t.getFullYear() + p(t.getMonth() + 1) + p(t.getDate()) + '-' + p(t.getHours()) + p(t.getMinutes()) + p(t.getSeconds()); }
-function ready(o) { O = o; return Promise.all([need('../usannote-logo-live.js?v=2.8.1', function () { return !!w.UsanLogoLive; }), need('../ambient/mp4-save.js?v=1.0', function () { return !!w.USN_MP4; }), d.fonts && d.fonts.load ? d.fonts.load('700 24px ' + getComputedStyle(o.wm).fontFamily, 'usannote.com').catch(function () { }) : 0]).then(function () { if (!color()) throw new Error('color'); }); }
-function signer(still) { var c = color(), m = Mark(c, still, getComputedStyle(O.wm).fontFamily); m.color = c; return m; }
+function ready(o) { O = o; return Promise.all([need('../usannote-logo-live.js?v=2.9.1', function () { return !!w.UsanLogoLive; }).then(function () { return need('../usannote-watermark.js?v=1.1', function () { return !!w.UsanWatermark; }); }), need('../ambient/mp4-save.js?v=1.0', function () { return !!w.USN_MP4; }), d.fonts && d.fonts.load ? d.fonts.load('700 24px ' + getComputedStyle(o.wm).fontFamily, 'usannote.com').catch(function () { }) : 0]).then(function () { if (!color()) throw new Error('color'); }); }
+function signer(still) { var c = color(), face = getComputedStyle(O.wm).fontFamily, draw = w.UsanWatermark(c, still ? { font: face, rain: false } : { font: face }); var m = function (g, t, right, bottom, fs) { draw(g, still ? 5 : t, right, bottom, fs); var y = bottom - fs * 2.302; return { l: right - draw.width(g, fs), t: y, r: right, b: y + fs * 2.654 }; }; m.color = c; return m; }
 function photo(o) {
   if (busy || job) return Promise.resolve(null); busy = true;
   return ready(o).then(function () {
