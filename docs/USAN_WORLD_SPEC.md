@@ -1,6 +1,6 @@
 # USAN_WORLD 통합 3D 아키텍처 설계서 · 1장
 
-**설계 초안 v0.1** · 2027-01-01 · 기준 커밋 `9cf91e4`. 아래 `USAN_WORLD` API와 `assets/world/`는 아직 없다.
+**설계 v0.2** · 2027-01-01 · 처음 기준 커밋 `9cf91e4`. **1단계(코어 + 바다)는 `assets/usan-world/`에 만들어 두 작품에 연결했다**(6장). 2·3단계는 아직 없다.
 목표는 편마다 따로 있는 3D 엔진을 **코어 1개 + 갈아 끼우는 팩**으로 모으는 것이다. 새 코어가 같은 그림을 낼 때까지 공개된 화면은 그대로 두고, 한 편씩 바꾼다.
 
 | 지금 부딪치는 곳 | 통합 뒤 |
@@ -79,14 +79,15 @@ USAN_WORLD.register({ id: 'ocean', version: '1.0', load(ctx) {},
 | **1. 코어 + 바다** | 코어 뼈대, 바다 엔진 통합. `exploration-map` → `discovery-3d` | 이름 충돌 0, 두 작품의 바다·자막·음성 시각이 지금과 같음 |
 | **2. 전투 + 유적** | `war-cine`·`epic` 계열과 `USAN_DFX` 통합. 십자군·2차 대전·성경·4대 문명 → 로마·한국사 → 알렉산드로스 | M01~M04 위반 0, W03 점수가 지금 이상 |
 | **3. 설산 + 전체** | `alpine`과 `MARU`, 나머지 작품 이전, `One Earth` | three.js 1개, 시계 1개, 옛 엔진 참조 0 |
+| **4. 우주 · 사람 · 기술** | `space` `human` `tech` 팩(2027-01-01 사람이 3단계 뒤로 결정) | 단계 시작 때 정함 |
 
 - 문제가 생기면 그 편만 옛 엔진으로 되돌린다. `core-v3.js`에 묶인 사본도 같은 작업에서 뺀다.
-- S13 검사는 `window.USN_OCEANFILM(gl,`이라는 글자를 직접 찾으므로, `discovery-3d`를 옮길 때 `usan_qa.py`도 고친다.
+- S13 검사는 `WORLD.film(gl,`이라는 글자를, S22 검사는 `USAN_WORLD.mapStage`를 직접 찾는다. 이름을 바꾸면 `usan_qa.py`도 고친다.
 - `MARU`에서는 높이맵과 모형(glTF)만 받는다. 등반 규칙은 작품 쪽에 두고 팩에 넣지 않는다.
 
 ## 4. 확장 규칙과 One Earth 연결
 
-1. **폴더 하나, 등록 한 번:** `assets/world/packs/<id>/`와 `register()`로 끝낸다. 코어와 다른 팩은 고치지 않는다.
+1. **폴더 하나, 등록 한 번:** `assets/usan-world/packs/<id>.js`(큰 조각은 `packs/<id>/`)와 `register()`로 끝낸다. 코어와 다른 팩은 고치지 않는다.
 2. **같은 입력이면 같은 그림:** `spec`과 `frame`만으로 그린다. 자기 시계·캔버스·three 사본을 만들지 않는다.
 3. **검사를 통과해야 합류:** 표준·울트라·동작 줄이기, 실제 위치 기록, W03 70점 이상, Usan QA 심각 0.
 
@@ -120,4 +121,30 @@ flowchart LR
 | 기준 렌더러 | **WebGL2 + three r188.** 전투·유적 엔진이 WebGL용이라 옮길 양이 가장 적다. WebGPU 울트라는 모든 팩이 준비된 뒤 켠다 |
 | 보류 중인 새 지도 | **2단계 전에 최신 `main`과 합치기.** 이슬람·몽골 브랜치가 `war-cine` 파일을 옛 판으로 갖고 있어 늦을수록 충돌이 커진다 |
 
+**2단계 battle 팩 검토 목록에 더한 것:** 대항해시대 지도 1장면(1453 콘스탄티노폴리스)의 오스만 포격과 무너지는 성벽. 이미 `assets/siege-1453/`이 이동 → 포격 → 함락 세 단계를 진행률로 그리고 있으므로 새로 얹지 않고 풀 연출의 그림(`siege-full.js`, three r170 사본을 품은 약 600KB)만 battle + ruins 로 바꾼다. 연결 예정 줄은 `fx_bindings.json`의 `planned` 칸에 있고 코어는 이 칸을 읽지 않는다.
+
 확인하지 못한 것: 팩을 겹쳤을 때 실제 휴대폰의 속도·발열, r170·r180 작품을 r188로 옮길 때의 색 차이. 1단계 시제품에서 잰다.
+
+## 6. 1단계 결과 (2027-01-01)
+
+| 파일 | 하는 일 |
+|---|---|
+| `assets/usan-world/core.js` | 팩 등록·내려받기, WebGPU 감지 → WebGL2, 공용 무대(`surface: 'root'`), 음성 시계, `fx_bindings` 읽기, `qa()` |
+| `assets/usan-world/vendor/three-r188/` | three.js r188 한 벌. WebGL용과 WebGPU용이 `three-core.js`를 나눠 쓴다. 만드는 법은 아래 |
+| `assets/usan-world/packs/ocean.js`, `packs/ocean/` | 바다 팩. 예전 두 엔진이 들어 있고 전역 이름 `USN_OCEAN`은 없다 |
+| `assets/usan-world/packs/_template.js` | 새 팩의 본보기 |
+| `assets/usan-world/stages/map.js`, `film.js` | 지도와 영상에 팩을 얹는 연결부. 편 이름·장면 번호가 없다 |
+| `assets/usan-world/fx_bindings.json` | 사건 ↔ 연출 표 초안. 두 작품의 5건이 실제로 쓰이고, 나머지 팩 6종(`battle` `alpine` `ruins` `space` `human` `tech`)의 종류와 출발 자산이 적혀 있다 |
+| `scripts/three_census.py` | three.js 사본 세기. 지금 코어 1벌 + 파일 안 사본 21개(r170 11, r180 4, r188 6) |
+
+설계와 다르게 한 것과 남긴 것:
+
+- 폴더 이름은 요청에 따라 `assets/world/`가 아니라 `assets/usan-world/`이다.
+- **바다 팩은 부르는 법만 하나이고 그리는 방법은 두 가지다.** 지도용은 three 없이, 영상용은 three r188로 그린다. 하나로 줄이면 그림이 달라지므로 전후 차이 0을 먼저 지켰다. 팩이 자기 캔버스를 갖는 `surface: 'own'`도 이 때문에 둔 예외이며, 새 팩은 `root`로 만든다.
+- 지도용 물보라·항적은 아직 흐른 시간을 쌓아 셈한다(되감으면 모양이 조금 다르다). 고치면 그림이 달라지므로 남겼다.
+- FPV 경로는 배의 움직임으로 셈하므로 아직 바다 팩 안에 있다. 코어는 `cam: 'fpv'`를 전달만 한다.
+- 화질 저장 이름 2개(`usannote_gfx_v1`, `usannote_siege_quality_v1`)는 합치지 않았다. 합치면 지금 쓰는 사람의 설정이 바뀐다.
+- WebGPU는 팩이 `webgpu: true`일 때만 쓴다. 바다 팩은 전부터 두 쪽을 모두 써 왔으므로 켜 두었다.
+- `event_schema_v1`의 사건 `id`가 아직 정해지지 않아 `event` 칸에는 임시 번호를 적었다.
+
+three r188 다시 만들기: `npm i three@0.188.0 esbuild` 뒤 `export * from 'three'`(three.js)와 `export * from 'three/webgpu'` + `export { bloom } from 'three/addons/tsl/display/BloomNode.js'`(three-webgpu.js)를 `esbuild --bundle --splitting --format=esm --minify --target=es2022 --chunk-names=three-core`로 묶는다.

@@ -1,8 +1,8 @@
-/* 우산노트 · usn-note.js v1.0 — 장면 안내 글("장면을 이해하기 위한 모식 재현")의 문구·모양·자리를 정하는 단 하나의 파일(규격 S22)
-   · 자리: 3D 화면 왼쪽 위. 왼쪽 14px, 위 12px. 머리글(전체화면에서는 제목 칩과 장면 이름표)이 떠 있으면 그 바로 아래 12px. 5개국어 · 세로 · 가로 · 전체화면이 모두 같다
-   · 폭: calc(100% - 72px). 오른쪽 위 ⚙ 자리를 늘 비운다. 세로 화면에서 ⚙ 를 눌러 캡슐이 글 위로 펼쳐지는 동안에는 물러난다
+/* 우산노트 · usn-note.js v1.2 — 장면 안내 글("장면을 이해하기 위한 모식 재현")의 문구·모양·자리를 정하는 단 하나의 파일(규격 S22)
+   · 자리: 3D 화면 왼쪽 위. 왼쪽 12px, 위 12px(오른쪽 위 ⚙ 의 12px · 12px 와 대칭). 머리글(전체화면에서는 제목 칩과 장면 이름표)이 떠 있으면 그 바로 아래 12px. 5개국어 · 세로 · 가로 · 전체화면이 모두 같다
+   · 폭: calc(100% - 109px). 오른쪽 위 🔍 와 ⚙ 자리를 늘 비운다. 세로 화면에서 ⚙ 를 눌러 캡슐이 글 위로 펼쳐지는 동안에는 물러난다
    · 왼쪽 위에 이미 있는 지점 단추(#stagePick)와 범례(#legend)는 글이 보이는 동안 글 아래로 비킨다(겹침 0px). 학습 모드의 범례 띠는 움직이지 않으므로(규격 S15) 글이 그 아래에 선다
-   · 쓰는 곳: 지도 컷신(assets/cine/epic-map.js · war-cine-map.js, assets/ocean/ocean-map.js)과 영상 지도(ww2-3d · crusades-3d). 새 편도 문구를 따로 적지 말고 이것을 부른다
+   · 쓰는 곳: 지도 컷신(assets/cine/epic-map.js · war-cine-map.js, assets/usan-world/stages/map.js)과 영상 지도(ww2-3d · crusades-3d). 새 편도 문구를 따로 적지 말고 이것을 부른다
        var n=USN_NOTE(컷신을 담은 요소); n.place(보이는지); n.remove();      영상 지도: USN_NOTE.film(투명도) */
 (function(w,d){
 'use strict';
@@ -14,7 +14,7 @@ var TEXT={
 };
 var GAP=12, live=[];
 var css=d.createElement('style'); css.id='usn-note-css'; css.textContent=
-'.usn-scene-note{position:absolute;z-index:1;top:calc(var(--sn-top,0px) + 12px);left:calc(14px + env(safe-area-inset-left,0px));box-sizing:border-box;max-width:calc(100% - 72px - env(safe-area-inset-left,0px));margin:0;font-size:11px;font-weight:400;line-height:1.5;letter-spacing:.02em;text-align:left;color:rgba(236,226,204,.66);text-shadow:0 1px 2px rgba(4,8,16,.9),0 0 6px rgba(4,8,16,.6);pointer-events:none;transition:opacity .2s ease,top .25s ease}'+
+'.usn-scene-note{position:absolute;z-index:1;top:calc(var(--sn-top,0px) + 12px);left:calc(12px + env(safe-area-inset-left,0px));box-sizing:border-box;max-width:calc(100% - 109px - env(safe-area-inset-left,0px));margin:0;font-size:11px;font-weight:400;line-height:1.5;letter-spacing:.02em;text-align:left;color:rgba(236,226,204,.66);text-shadow:0 1px 2px rgba(4,8,16,.9),0 0 6px rgba(4,8,16,.6);pointer-events:none;transition:opacity .2s ease,top .25s ease}'+
 /* 머리글이 없는 전체화면에서는 노치만큼 더 내린다 */
 '.usn-scene-note.at-top{top:calc(12px + env(safe-area-inset-top,0px))}'+
 /* 영상 지도: 큰 화면에서는 그동안의 글자 크기(1920 기준 26px)를 그대로, 휴대폰에서는 읽히는 11px */
@@ -30,10 +30,10 @@ function shown(e){ if(!e||!e.getClientRects().length) return false; for(var n=e;
 function box(e){ var r=e.getBoundingClientRect(), c=root.classList; if(!c.contains('ux-land')) return {l:r.left,t:r.top,r:r.right,b:r.bottom}; if(c.contains('land-ccw')) return {l:innerHeight-r.bottom,t:r.left,r:innerHeight-r.top,b:r.right}; return {l:r.top,t:innerWidth-r.right,r:r.bottom,b:innerWidth-r.left}; }
 /* 글보다 위에 있어야 하는 것의 아래 끝(host 의 위 끝에서 잰 px). 머리글, 전체화면에서는 제목 칩과 장면 이름표. 없으면 0 */
 function head(host,sel,me){ var m=box(host), w=me.offsetWidth, y=0;
-  [].forEach.call(d.querySelectorAll(sel),function(e){ if(!shown(e)) return; var r=box(e); if(r.b-r.t>4&&r.t-m.t<90&&r.l<m.l+14+w+6&&r.r>m.l+8) y=Math.max(y,Math.round(r.b-m.t)); });
+  [].forEach.call(d.querySelectorAll(sel),function(e){ if(!shown(e)) return; var r=box(e); if(r.b-r.t>4&&r.t-m.t<90&&r.l<m.l+12+w+6&&r.r>m.l+8) y=Math.max(y,Math.round(r.b-m.t)); });
   return y; }
 /* 글 자리에 이미 있는 지점 단추와 범례를 얼마나 내릴지 */
-function under(host,me){ var m=box(host), n=me.offsetTop+me.offsetHeight+8, R=14+me.offsetWidth+8, k=0;
+function under(host,me){ var m=box(host), n=me.offsetTop+me.offsetHeight+8, R=12+me.offsetWidth+8, k=0;
   [].forEach.call(d.querySelectorAll('#stagePick,html:not(.mv-sc) #legend'),function(e){ if(!shown(e)) return; var r=box(e), t=r.t-m.t-(parseFloat(getComputedStyle(e).marginTop)||0); if(r.l-m.l<R&&t<n) k=Math.max(k,n-t); });
   return Math.round(k); }
 function make(host,k,sel){

@@ -1,4 +1,4 @@
-/* 우산노트 추천 영화 + 공식 예고편 팝업 v1.2 (2027-01-01) — 역사 지도 10편 · 역사 3D 9편 · 세계 12대 해전 · 적벽대전이 함께 쓴다
+/* 우산노트 추천 영화 + 공식 예고편 팝업 v1.4 (2027-01-01) — 역사 지도 10편 · 역사 3D 9편 · 세계 12대 해전 · 적벽대전이 함께 쓴다
 
    규칙
    1. 영화 스틸컷·포스터·YouTube 썸네일을 쓰지 않는다. 카드에는 제목 · 개봉연도 · 감독 · 역사 연결 1줄 · 단추만 둔다
@@ -11,10 +11,10 @@
    4. 예고편을 열면 작품의 재생과 소리를 멈춘다. 닫아도 스스로 다시 재생하지 않는다
    5. 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(규격 S23): 예고편 → 영화 목록 → 작품 차례로 하나씩 닫힌다. #usnFilms 의 hidden 과 data-film 으로 떠 있는지 알린다
 
-   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.1" data-set="ww2" data-work="ww2-map" defer></script>
+   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.4" data-set="ww2" data-work="ww2-map" defer></script>
      data-set  = 아래 SETS 의 이름
      data-work = 색을 가져올 작품 이름(assets/theme-map.json 의 works)
-   단추 자리: 공용 셸을 쓰는 편은 거리 칩 줄(.usn-chips) 맨 앞이라 서명·자막·지명이 알아서 비킨다.
+   단추 자리: 공용 셸을 쓰는 편은 ⚙ 패널의 옵션 줄 끝(.usn-ends 바로 위 한 줄)이다. 화면 위에는 따로 띄우지 않는다(규격 S08).
               3D 영상 지도(#u3d-ui)는 넓은 화면에서 위쪽 막대, 좁은 화면에서 아래 막대 바로 위 왼쪽이다 */
 (function (W, D) {
 'use strict';
@@ -54,7 +54,7 @@ var FILMS = {
     t: { ko: '벤허', en: 'Ben-Hur', ja: 'ベン・ハー', 'zh-TW': '賓漢', 'zh-CN': '宾虚' },
     d: { ko: '윌리엄 와일러', en: 'William Wyler', ja: 'ウィリアム・ワイラー', 'zh-TW': '威廉·惠勒', 'zh-CN': '威廉·惠勒' },
     s: { ko: '1세기 로마 지배 아래의 유대를 그린 소설이 원작이며, 전차 경주 장면으로 유명합니다.', en: 'From a novel set in first-century Judea under Roman rule, famous for its chariot race.', ja: '1世紀、ローマ支配下のユダヤを描いた小説が原作。戦車競走の場面で知られます。', 'zh-TW': '改編自小說，背景是1世紀羅馬統治下的猶太，以戰車競賽場面聞名。', 'zh-CN': '改编自小说，背景是1世纪罗马统治下的犹太，以战车竞赛场面闻名。' } },
-  c1492: { y: 1992,
+  c1492: { y: 1992, yt: 'b061n9YMVRI', ch: 'Gaumont',
     t: { ko: '1492 콜럼버스', en: '1492: Conquest of Paradise', ja: '1492 コロンブス', 'zh-TW': '哥倫布傳', 'zh-CN': '1492：征服天堂' },
     d: { ko: '리들리 스콧', en: 'Ridley Scott', ja: 'リドリー・スコット', 'zh-TW': '雷利·史考特', 'zh-CN': '雷德利·斯科特' },
     s: { ko: '콜럼버스의 1492년 첫 항해와 그 뒤의 식민지 통치를 다룹니다.', en: 'Columbus’s first voyage of 1492 and the colonial rule that followed.', ja: 'コロンブスの1492年の最初の航海と、その後の植民地統治を描きます。', 'zh-TW': '講述哥倫布1492年的首次航行，以及之後的殖民統治。', 'zh-CN': '讲述哥伦布1492年的首次航行，以及之后的殖民统治。' } },
@@ -168,7 +168,7 @@ function paint(cat, band) {
   [btn, host].forEach(function (e) { e.style.setProperty('--fc', cat); e.style.setProperty('--f60', s); e.style.setProperty('--fb', band); });
 }
 var URL0 = me.src;
-fetch(new URL('../theme-map.json?v=7', URL0).href).then(function (r) { return r.json(); }).then(function (j) {
+fetch(new URL('../theme-map.json?v=8', URL0).href).then(function (r) { return r.json(); }).then(function (j) {
   var k, c = null; for (k in j.categories) if (j.categories[k].works.indexOf(work) >= 0) c = j.categories[k];
   if (c) paint(c.color, c.band);
 }).catch(function () {});
@@ -177,24 +177,21 @@ fetch(new URL('../theme-map.json?v=7', URL0).href).then(function (r) { return r.
 var css = el('style'); css.id = 'usn-films-css';
 css.textContent = '.usn-films-b.usn-films-b{position:relative;box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0;border:1px solid var(--fc,rgba(220,232,248,.4));background:var(--f60,#24364C);color:#fff;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}' +
   '.usn-films-b svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.usn-films-b:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(hover:hover){.usn-films-b:hover{filter:brightness(1.14)}}' +
-  '.usn-chips>.usn-films-b.usn-films-b{height:34px;padding:0 12px 0 10px;border-radius:17px;font-size:12.5px}.usn-chips>.usn-films-b::before{content:"";position:absolute;inset:-5px 0}.usn-chips>.usn-films-b.ic{width:34px;padding:0}.usn-films-b.ic span{display:none}' +
+  '.usn-opts:not(#_#_) .usn-films-p.usn-films-b{display:flex;grid-column:1/-1;width:100%;min-height:44px;margin:8px 0 0;padding:4px 10px;border:1px solid var(--fc,rgba(220,232,248,.4));border-radius:9px;background:var(--f60,#24364C);font-size:13px}' +
   '#u3d-ui .usn-films-b{min-height:44px;padding:0 14px 0 12px;border-radius:12px;font-family:inherit;font-size:13px}#u3d-ui .u3d-bottom>.usn-films-b{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(100% - 14px)}#u3d-ui.u3d-need-sound .u3d-bottom>.usn-films-b{bottom:calc(100% + 42px)}';
 D.head.appendChild(css);
 var btn = el('button', 'usn-films-b', ICON + '<span></span>'); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog');
 btn.addEventListener('click', function (e) { e.stopPropagation(); openList(); });
 function label() { var t = T(UI.btn), s = btn.lastChild; if (s.textContent !== t) { s.textContent = t; btn.title = t; btn.setAttribute('aria-label', t); } }
-/* 글자까지 한 줄에 들어가지 않는 좁은 화면과, 가로로 누운 폰의 명작관·스페셜(지명이 칩 줄 가까이 온다)에서는 그림만 남긴다 */
-function fit() { var p = btn.parentNode; if (!p || !p.classList.contains('usn-chips')) return; btn.classList.remove('ic'); var w = root.classList.contains('ux-land') ? innerHeight : innerWidth; btn.classList.toggle('ic', p.offsetWidth > w - 20 || (innerHeight <= 480 && !/-map(\.html)?$/.test(location.pathname))); }
 var wide = W.matchMedia('(min-width:700px)'), tries = 0;
 function seat() {
   var ui = D.getElementById('u3d-ui');
   if (ui) { var top = ui.querySelector('.u3d-top'), low = ui.querySelector('.u3d-bottom'), gap = top && top.querySelector('.u3d-gap'); if (!top || !low) return; if (wide.matches) top.insertBefore(btn, gap); else low.appendChild(btn); return; }
-  var chips = D.querySelector('.usn-chips');
-  if (chips) { chips.insertBefore(btn, chips.firstChild); fit(); return; }
-  if (++tries < 120) setTimeout(seat, 250);   /* 공용 셸은 지도가 준비된 뒤에 칩을 만든다 */
+  var ends = D.querySelector('.usn-opts .usn-ends');
+  if (ends) { btn.className = 'usn-films-b usn-films-p'; ends.parentNode.insertBefore(btn, ends); return; }
+  if (++tries < 120) setTimeout(seat, 250);   /* 공용 셸은 지도가 준비된 뒤에 ⚙ 패널을 만든다 */
 }
 if (wide.addEventListener) wide.addEventListener('change', seat);
-W.addEventListener('resize', fit);
 
 /* ── 창: 페이지마다 단추·글자 규칙이 강해 섀도 DOM 안에 그린다 ── */
 var host = el('div'), sh = host.attachShadow({ mode: 'open' }), list = null, film = null, back = null;
@@ -259,7 +256,7 @@ function keys(e) { /* 창이 떠 있는 동안 작품의 단축키(Space · 화�
   if (e.shiftKey ? i <= 0 : i === q.length - 1) { e.preventDefault(); q[e.shiftKey ? q.length - 1 : 0].focus(); }
 }
 
-new MutationObserver(function () { label(); fit(); host.classList.toggle('land', root.classList.contains('ux-land')); if (list && host.lang !== lang()) { host.lang = lang(); if (!film) drawList(); } }).observe(root, { attributes: true, attributeFilter: ['lang', 'data-lang', 'class'] });
+new MutationObserver(function () { label(); host.classList.toggle('land', root.classList.contains('ux-land')); if (list && host.lang !== lang()) { host.lang = lang(); if (!film) drawList(); } }).observe(root, { attributes: true, attributeFilter: ['lang', 'data-lang', 'class'] });
 label(); seat();
-W.USN_FILMS = { version: '1.2', checked: CHECKED, films: FILMS, sets: SETS, set: set, open: openList, close: closeAll, closeFilm: closeFilm };
+W.USN_FILMS = { version: '1.4', checked: CHECKED, films: FILMS, sets: SETS, set: set, open: openList, close: closeAll, closeFilm: closeFilm };
 })(window, document);

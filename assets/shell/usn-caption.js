@@ -1,6 +1,6 @@
-/* 우산노트 · usn-caption.js v1.0 (2027-01-01) — 자막 · 명언 · 설명 창을 사용자가 마음대로 옮기고 크기를 바꾸는 단 하나의 파일 (규격 S24)
+/* 우산노트 · usn-caption.js v1.0 (2027-01-01) — 자막 · 명언 · 설명 창을 사용자가 마음대로 옮기고 크기를 바꾸는 단 하나의 파일 (규격 S25)
 
-   🔒 사용자 커스텀 필수 기능이다. 어떤 개편에서도 지우거나 숨기거나 줄이지 않는다(CLAUDE.md 3장 '사용자 커스텀 보호'). scripts/usan_qa.py 의 S24 가 지킨다
+   🔒 사용자 커스텀 필수 기능이다. 어떤 개편에서도 지우거나 숨기거나 줄이지 않는다(CLAUDE.md 3장 '사용자 커스텀 보호'). scripts/usan_qa.py 의 S25 가 지킨다
 
    옮기기   상자를 꾹 누르면(0.4초) 들리고, 그대로 끌어 화면(지도는 지도 안) 어디든 놓는다. 짧게 누르거나 바로 밀면 지도·3D 가 그대로 받는다
    크기     [− ↺ + ⤡]  −·+ 는 10%씩(70~200%), ⤡ 는 끌어서 늘리고 줄이기. 키보드는 ⤡ 에서 방향키 = 옮기기, +·- = 크기, Home = 처음으로
@@ -8,7 +8,7 @@
    단추는 재생 표시(조작 막대)가 떠 있을 때만 보인다. 잠금·촬영 화면에는 나오지 않는다
    저장     localStorage usannote_capbox_v1 = { 상자: { k 크기, s 세로 · l 가로 · d 넓은 화면의 [가로 비율, 세로 비율] } }. 전편이 함께 쓴다
             설명 창의 자리는 원래 쓰던 usannote_desc_v1 에 그대로 남는다
-   재생     이 파일은 재생·음성을 멈추거나 다시 시작하지 않는다(규격 S26). 엔진에 resize 도 보내지 않는다
+   재생     이 파일은 재생·음성을 멈추거나 다시 시작하지 않는다(규격 S27). 엔진에 resize 도 보내지 않는다
 
    상자(대상)
      지도          #gvCap 자막 = cap, #speechBar 명언 = quote
@@ -45,6 +45,8 @@ function shown(e){ if(!e||!e.isConnected||!e.getClientRects().length) return fal
 
 /* ═ 저장 ═ */
 var DB={}; try{ DB=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){} if(!DB||typeof DB!=='object'||Array.isArray(DB)) DB={};
+/* ⚙ 패널에 따로 남아 있던 자막 크기(usannote_capsize_v1)를 이어받는다 */
+try{ var old0=+localStorage.getItem('usannote_capsize_v1'); if(old0>=.7&&old0<=2&&old0!==1) ['cap','desc'].forEach(function(k){ if(!DB[k]) DB[k]={}; if(!DB[k].k) DB[k].k=old0; }); if(old0){ localStorage.removeItem('usannote_capsize_v1'); setTimeout(save,0); } }catch(e){}
 function rec(id){ var o=DB[id]; return o&&typeof o==='object'?o:(DB[id]={}); }
 function save(){ Object.keys(DB).forEach(function(k){ if(!DB[k]||!Object.keys(DB[k]).length) delete DB[k]; }); try{ if(Object.keys(DB).length) localStorage.setItem(KEY,JSON.stringify(DB)); else localStorage.removeItem(KEY); }catch(e){} }
 function kOf(id){ var k=+rec(id).k; return k>=KMIN&&k<=KMAX?k:1; }
@@ -160,7 +162,7 @@ function nudge(B,x,y){ var e=B.el(); if(!B.on(e)) return; var r=B.rect(e); press
 function words(B){ var n=T(B.id); B.bar.setAttribute('aria-label',n); ['less','more','home'].forEach(function(k){ B[k].setAttribute('aria-label',n+' '+T(k)); B[k].title=T(k); }); B.grip.setAttribute('aria-label',n+' '+T('size')); B.grip.title=T('size'); }
 function used(B){ B.used=Date.now(); }
 /* 재생 표시가 떠 있는지. 지도 usn-quiet · 전체화면 ux-idle*, 명작관과 스페셜 unh-idle */
-function awake(){ return !has('usn-lock')&&!has('usl')&&!has('us-boot')&&!has('usn-quiet')&&!has('usn-hide')&&!has('unh-idle')&&!has('ux-idle')&&!has('ux-idle3')&&!has('ux-idle-hold')&&!d.getElementById('usLoader'); }
+function awake(){ return !$('.usn-morph.is-open')&&!has('usn-lock')&&!has('usl')&&!has('us-boot')&&!has('usn-quiet')&&!has('usn-hide')&&!has('unh-idle')&&!has('ux-idle')&&!has('ux-idle3')&&!has('ux-idle-hold')&&!d.getElementById('usLoader'); }
 var BLK='button,a[href],input,[role="slider"],usn-select,#legend,#stagePick,#timelinePanel,#dock,#gvFooter,.top,.usn-cap,.usn-chips,.usn-quad,.usn-wm,.usn-src,.usn-scene-note,.uwb-chip,.uwb-box,#museum-hud,header h1,#inst,#year,#basis,#hint,.num,#side,#leg,#comp,#card,#sgStage.on-map,#goldChip,.credit,#yr,#st,#t1,#t2,#ttl,#sub,#ch,#cv0,#cv1,#cv2,#cover h1,#cover p,.brand,#name,#pt,#seal,#gauge,#note,#count';
 function walls(B){ var S=size(), o=[]; [].forEach.call(d.querySelectorAll(BLK),function(e){ if(R.contains(e)||e.closest('.mon-l,.globe-overlay,#globeOverlay,#labels')||!shown(e)) return; var r=box(e); if(r.r-r.l<3||r.b-r.t<3||r.l>=S[0]||r.t>=S[1]||r.r<=0||r.b<=0||(r.r-r.l)*(r.b-r.t)>S[0]*S[1]*.5) return; if(e.matches('.top,#gvFooter,#dock,header')||!e.querySelector||true) o.push(r); });
   var H=w.MuseumHud&&w.MuseumHud.box&&w.MuseumHud.box(); if(H) o.push(turn(H));
@@ -194,7 +196,9 @@ setInterval(function(){ if(!d.hidden&&!press) all(); },300);
 
 w.USN_CAP={version:'1.0',key:KEY,hold:HOLD,min:KMIN,max:KMAX,
   busy:function(){ return !!(press&&press.go)||Date.now()<eat; },
-  size:function(id){ return kOf(id); }, moved:function(id){ var B=BOX.filter(function(x){ return x.id===id; })[0]; return !!B&&moved(B); },
+  size:function(id){ return kOf(id); },
+  /* ⚙ 패널의 '자막 크기'. 명언을 뺀 자막과 설명 창을 함께 바꾼다 */
+  all:function(k){ var L=BOX.filter(function(B){ return B.id!=='quote'; }); if(k===undefined){ var v=L.filter(function(B){ var e=B.el(); return e&&B.on(e); })[0]||L[L.length-1]; return kOf(v.id); } L.forEach(function(B){ setK(B,k); tool(B); }); return k; }, moved:function(id){ var B=BOX.filter(function(x){ return x.id===id; })[0]; return !!B&&moved(B); },
   custom:function(){ return BOX.some(function(B){ return kOf(B.id)!==1||moved(B); }); },
   reset:function(){ BOX.forEach(home); },
   keep:function(id,k){ if(Math.abs(k-1)<.005) delete DB[id]; else DB[id]={k:k}; },   /* 유물 팝업의 글씨 크기도 같은 칸에 남는다 */

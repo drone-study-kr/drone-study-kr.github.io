@@ -1,4 +1,4 @@
-/* 우산노트 라이브 아이콘 v2.8 (2027-01-01)
+/* 우산노트 라이브 아이콘 v2.9 (2027-01-01)
    비 = 0·1 이 하나씩, 저마다 다른 때 · 자리 · 크기 · 빠르기로 운석처럼 꼬리를 끌며 떨어진다. 줄도 없고 되풀이되는 주기도 없다
    우산 위: 지붕에 맞은 숫자는 사라지거나 옆으로 튀지 않는다. 납작하게 살짝 튄 뒤 곡면에 붙어 또르르 굴러(비탈이 가파를수록 빨라진다) 물결 끝단까지 가서, 거기서 아래로 뚝 떨어진다
    우산 옆: 바닥에 똑 떨어져 작게 튀고 납작한 물결을 남긴다.   우산 밑: 비가 오지 않는다
@@ -259,8 +259,7 @@
     });
   }
   function anatomy(host) {
-    var p = host.querySelectorAll('svg > path'), c = host.querySelector('svg > circle');
-    if (p.length === 2 && !c) return { dome: p[0], stem: p[1], hands: [], minute: null, d: [p[0].getAttribute('d'), p[1].getAttribute('d')] };      /* 시곗바늘 없는 작은 우산(오른쪽 아래 usannote.com 서명) */
+    var p = host.querySelectorAll('svg > path'), c = host.querySelector('svg > circle'); if (p.length === 2 && !c) return { dome: p[0], stem: p[1], hands: [], minute: null, d: [p[0].getAttribute('d'), p[1].getAttribute('d')] };      /* 시계 없는 우산: usannote.com 서명(assets/shell/usn-shell.js 의 MARK) */
     if (p.length !== 4 || !c) return null;
     return { dome: p[0], stem: p[1], hands: [c, p[2], p[3]], minute: p[2], d: [p[0].getAttribute('d'), p[1].getAttribute('d')] };
   }
@@ -290,7 +289,7 @@
 
   /* ───── 카테고리 색 ───── 값은 assets/theme-map.json 한 곳에서만 온다 */
   var MAP_URL = null, FADE = .4, map = null, asked = false, want = null, theme = null;   /* theme = { key, bg, dome, on } */
-  try { MAP_URL = new URL('theme-map.json?v=7', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=7'; }
+  try { MAP_URL = new URL('theme-map.json?v=8', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=8'; }
   /* CSS 의 ease = cubic-bezier(.25,.1,.25,1). 배경(CSS)과 비(캔버스)가 같은 순간에 같은 만큼 바뀐다 */
   function ease(x) {
     if (x <= 0) return 0; if (x >= 1) return 1;
@@ -373,7 +372,7 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '2.8', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge, World: C.World, shape: C.shape,
+    version: '2.9', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge, World: C.World, shape: C.shape,
     /* 검사용: freeze(초) = 펴기 시작한 지 그만큼 지난 그림(같은 값이면 늘 같다) · replay() = 처음부터 다시 */
     freeze: function (t) { frozen = t; sync(); }, resume: function () { frozen = null; sync(); },
     replay: function () { if (!reduced) list.forEach(function (it) { if (it.parts) { it.world = new C.World(Math.random() * 1e9 | 0); it.wait = true; } }); sync(); },

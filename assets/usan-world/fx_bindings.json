@@ -1,0 +1,95 @@
+{
+  "$about": "사건과 3D 연출을 잇는 표(초안 v0.1, 2027-01-01). 읽는 곳은 assets/usan-world/core.js 의 bindings(). 사건 쪽 자료는 바꾸지 않고, 여기 없는 사건은 지금처럼 핀·글·원래 연출만 나온다. 고치면 부르는 페이지의 core.js ?v= 를 올린다.",
+  "version": "0.1",
+  "$fields": {
+    "event": "사건 번호. event_schema_v1 의 id 가 정해질 때까지 쓰는 임시 번호 '<작품>:<장면>:<이름>'",
+    "pack · kind": "부를 팩과 그 팩의 연출. 아래 packs 에 적힌 것만",
+    "year · ll": "연도(기원전은 음수)와 [경도, 위도]. 지금은 사람이 찾아보는 기록이고, root 팩은 ll 을 spec.ll 로 받는다",
+    "seed · dur · params": "같은 값이면 같은 그림 · 길이(초) · 팩마다 다른 값",
+    "at": "지도 { scene 1부터, pct [시작 %, 끝 %] } · 영상 { act, beat 1부터, trim [앞, 뒤 초] }",
+    "replaces": "지도: 이 구간이 대신하는 원래 연출의 시작 %",
+    "voice": "지도: 언어별로 녹음이 그 장면을 말하는 시각. 녹음을 바꾸면 다시 잰다",
+    "fade": "영상: [나타남, 사라짐] 초"
+  },
+  "packs": {
+    "ocean": {
+      "status": "live",
+      "name": "바다",
+      "version": "1.0",
+      "webgpu": true,
+      "kinds": {
+        "map": ["storm", "daystorm", "sunset", "dawn", "calm", "night", "harbor"],
+        "film": ["storm", "sunset"]
+      },
+      "rules": ["M01"]
+    },
+    "battle": {
+      "status": "planned",
+      "name": "전투",
+      "kinds": ["infantry", "cavalry", "chariot", "tank", "airwing", "explosion", "barrage"],
+      "rules": ["M01", "M02"],
+      "from": ["assets/cine/war-cine.js", "assets/cine/war-units.js", "assets/cine/war-siege.js", "assets/siege-1453/", "assets/korea-fx/", "assets/fx-modules/fx-field-battle.js", "assets/fx-modules/fx-modern-war.js", "assets/fx-modules/fx-naval.js", "assets/alexander-fx/"],
+      "note": "2단계. 배 모형은 ocean, 성벽·건물은 ruins 로 나눈다. '모식 재현' 5개국어 표시"
+    },
+    "ruins": {
+      "status": "planned",
+      "name": "유적",
+      "kinds": ["wall", "pyramid", "temple", "hall", "fire"],
+      "rules": ["M03", "M04"],
+      "from": ["assets/cine/epic-arch.js", "assets/cine/epic-bible.js", "assets/cine/epic-civ.js", "assets/cine/geo-forge.js", "assets/fx-modules/fx-civilization.js", "assets/fx-modules/landmarks-3d.js", "assets/monuments/", "assets/alexander-fx/"],
+      "note": "2단계. 실제 위치에만, 2초 안에 완공"
+    },
+    "alpine": {
+      "status": "planned",
+      "name": "설산",
+      "kinds": ["peak", "glacier", "crevasse", "blizzard", "whiteout"],
+      "from": ["assets/fx-modules/fx-nature-cosmos.js", "assets/discovery-3d-embed/usannote-gfx-v2.js"],
+      "note": "3단계. 지금 있는 것은 지도용 빙하와 기복뿐이라 대부분 새로 만든다"
+    },
+    "space": {
+      "status": "planned",
+      "name": "우주",
+      "kinds": ["orbit", "starfield", "nebula", "impact", "zoom"],
+      "rules": ["T01"],
+      "from": ["museum/cosmic-zoom.html", "museum/earth-time-machine-3d.html", "museum/impact-to-humans-3d.html", "specials/stardust-3d.html", "assets/fx-modules/fx-nature-cosmos.js"],
+      "note": "4단계. 종류 이름은 제안. 숫자는 풀 숫자로 쓴다(T01)"
+    },
+    "human": {
+      "status": "planned",
+      "name": "사람",
+      "kinds": ["march", "settle", "crowd", "camp"],
+      "rules": ["M02"],
+      "from": ["museum/human-migration-3d.html", "assets/cine/epic-kit.js", "assets/fx-modules/fx-diffusion.js"],
+      "note": "4단계. 종류 이름은 제안. 이동 행렬·정착·군중. 병사는 battle 이 맡는다"
+    },
+    "tech": {
+      "status": "planned",
+      "name": "기술",
+      "kinds": ["machine", "press", "engine", "network"],
+      "from": ["museum/100-inventions-3d.html", "assets/inventions/", "assets/relics/relic-viewer.js"],
+      "note": "4단계. 종류 이름은 제안. 발명품 단품과 움직이는 구조"
+    }
+  },
+  "works": {
+    "exploration-map": {
+      "page": "exploration-map.html",
+      "stage": "map",
+      "bindings": [
+        {"event": "exploration:2:cape-1488", "year": 1488, "ll": [18.47, -34.36], "pack": "ocean", "kind": "storm", "seed": 3, "dur": 13, "params": {"ships": 3}, "at": {"scene": 2, "pct": [62, 86]}, "replaces": 62, "voice": {"ko": {"t": [23.6, 29.2], "len": 38.69, "u": [0.24, 0.78]}}, "note": "디아스의 희망봉 길"},
+        {"event": "exploration:3:return-1493", "year": 1493, "pack": "ocean", "kind": "storm", "seed": 23, "dur": 12, "params": {"ships": 1}, "at": {"scene": 3, "pct": [81.2, 89.6]}, "voice": {"ko": {"t": [16.9, 21.3], "len": 38.57, "u": [0.28, 0.74]}}, "note": "자막이 '겨울 폭풍을 뚫고'를 말하는 동안만. 그 앞은 산타 마리아호 좌초라 폭풍을 겹치면 틀린 이야기가 된다"},
+        {"event": "exploration:5:atlantic-1497", "year": 1497, "pack": "ocean", "kind": "sunset", "seed": 5, "dur": 13, "params": {"ships": 4}, "at": {"scene": 5, "pct": [16, 34.6]}, "replaces": 16, "voice": {"ko": {"t": [4.8, 11.1], "len": 39.36, "u": [0.04, 0.62]}}, "note": "다 가마의 대서양. 먼바다라 갈매기는 켜지 않는다"}
+      ],
+      "planned": [
+        {"event": "exploration:1:constantinople-1453", "year": 1453, "ll": [28.95, 41.01], "pack": "battle", "kind": "barrage", "with": {"pack": "ruins", "kind": "wall"}, "at": {"scene": 1, "pct": [33.5, 84.3]}, "replaces": "assets/siege-1453/siege-full.js", "note": "2단계 검토 목록. 오스만 포격과 무너지는 성벽. 지금 있는 풀 연출의 3D 그림만 팩으로 바꾸고, 진행 단계(이동 → 포격 → 함락)와 결과를 미리 보이지 않는 규칙은 siege-core.js 것을 그대로 쓴다. 병사는 motion.js 로 걷는다. 배는 바다 위에만(M01)"}
+      ]
+    },
+    "discovery-3d": {
+      "page": "discovery-3d.html",
+      "stage": "film",
+      "bindings": [
+        {"event": "discovery:2:cape-1488", "year": 1488, "ll": [18.47, -34.36], "pack": "ocean", "kind": "storm", "params": {"fpv": true}, "at": {"act": 2, "beat": 5, "trim": [2.9, 0.35]}, "fade": [0.7, 0.4], "note": "디아스의 희망봉. FPV 6초는 이 장면에서만"},
+        {"event": "discovery:4:calicut-1498", "year": 1498, "ll": [75.77, 11.25], "pack": "ocean", "kind": "sunset", "params": {}, "at": {"act": 4, "beat": 3, "trim": [2.4, 0.35]}, "fade": [0.8, 0.5], "note": "다 가마의 칼리컷"}
+      ]
+    }
+  }
+}
