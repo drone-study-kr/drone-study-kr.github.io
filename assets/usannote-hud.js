@@ -598,8 +598,8 @@
   /* ───── 지도: 소리가 켜져 있으면 ▶ 가 음성 해설을 재생한다 ─────
      단계 연출(siege-core.js · discovery-gate.js · 각 지도의 같은 코드)이 ▶ 를 가로채 해설 MP3 가 시작되지 않던 문제를 여기서 푼다.
      연출은 USAN_VOICE_GATES 에 { on, playing, full } 을 등록한다. full() 은 연출을 멈추고 장면을 완성된 상태로 연다.
-     · 음소거(기본): 예전 그대로 ▶ = 단계 연출
-     · 소리 켬: 스피커를 켜는 순간, 또는 ▶ 를 누르는 순간 바로 해설. 지난번에 소리를 켜 둔 방문자는 첫 ▶ 에서 바로 나온다
+     · 첫 ▶: 누른 click 안에서 USAN_SOUND.arm() 으로 소리를 켜고 바로 해설(규격 A06). 소리 없이 저절로 재생 중이었다면 멈춤이 아니라 소리 켜기다
+     · 스피커로 직접 끈 사람: ▶ = 소리 없는 단계 연출 그대로
      play() 는 반드시 사용자가 누른 click 안에서 바로 불러야 휴대폰에서 막히지 않는다 */
   function watchVoice() {
     var pressed = false;
@@ -642,6 +642,28 @@
     }
     /* 언어 창의 음성 열(map-lang-audio.js)에서 소리를 켰을 때. 스피커 버튼과 같게 움직인다 */
     api.startVoice = function () { var g = !narrating() && gate(); if (g) { pressed = true; start(g); } };
+    /* ▶ 를 눌렀을 때. 여기서 해설을 켰으면 true(원래 단추 처리는 하지 않는다). await 나 setTimeout 뒤로 미루지 않는다 */
+    function press() {
+      var ran = narrating(), held = !!(window.USN && USN.hold), woke = !!(window.USAN_SOUND && window.USAN_SOUND.arm());
+      if (woke && ran) { pressed = true; return true; }
+      var on = soundOn(), G = gate(), a = $('#docentAudio'), g = on && !narrating() ? G : null;
+      pressed = true;
+      /* 해설을 멈춘 뒤 소리를 끄고 누르면, 그만큼 지난 자리에서 단계 재생을 잇는다 */
+      if (!on && held && G && a && a.duration && !narrating()) { var at = Math.min(99, a.currentTime / a.duration * 100); try { if (G.seek) G.seek(at); else USAN_DGATE.seek(at); } catch (x) {} if (window.USN) USN.hold = false; return false; }
+      /* 재생 중(⏸)에 누르면 언제나 일시정지다. 소리 없이 저절로 돌던 것을 처음 누를 때만 소리를 켠다(규격 A06) */
+      if (!g || (!woke && g.playing())) return false;
+      return start(g);
+    }
+    api.pressPlay = press;
+    /* 소리가 켜져 있는데 단계 연출만 소리 없이 도는 일이 없게 한다(멈춘 채 장면을 넘긴 뒤 저절로 시작할 때 등). 해설을 못 켜면 그 장면에서는 다시 해 보지 않는다 */
+    var gaveUp = -1;
+    setInterval(function () {
+      if (document.hidden || !soundOn() || narrating()) return;
+      var g = gate(), i = window.ROME && window.ROME.cur ? window.ROME.cur() : 0;
+      if (!g || !g.playing() || gaveUp === i) return;
+      gaveUp = i; pressed = true; start(g);
+    }, 300);
+    document.addEventListener('exp:scene', function () { gaveUp = -1; });
     addEventListener('click', function (e) {
       if (!e.isTrusted || !e.target.closest) return;
       var amb = window.USAN_AMBIENCE, s = amb && amb.state();
@@ -652,14 +674,7 @@
         return;
       }
       if (!e.target.closest('#gvPlay,#widePlayBtn,#docentBtn,#docentAllBtn')) return;
-      var held = !!(window.USN && USN.hold), a = $('#docentAudio'), on = soundOn(), G = gate();
-      var g = on && !narrating() ? G : null;
-      pressed = true;
-      /* 해설을 멈춘 뒤 소리를 끄고 누르면, 그만큼 지난 자리에서 단계 재생을 잇는다 */
-      if (!on && held && G && a && a.duration && !narrating()) { var at = Math.min(99, a.currentTime / a.duration * 100); try { if (G.seek) G.seek(at); else USAN_DGATE.seek(at); } catch (x) {} if (window.USN) USN.hold = false; return; }
-      /* 재생 중(⏸)에 누르면 언제나 일시정지다 */
-      if (!g || g.playing()) return;
-      if (start(g)) { e.preventDefault(); e.stopImmediatePropagation(); }
+      if (press()) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
   }
 

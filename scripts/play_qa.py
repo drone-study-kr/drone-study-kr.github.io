@@ -114,7 +114,7 @@ async def page_scan(pw, base, path, chrome='', quick=False, log=None, scene=0, f
     try:
         for sound in (0, 1):
             c = await b.new_context(viewport=dict(width=VIEWS[0][0], height=VIEWS[0][1]), locale='ko-KR', is_mobile=True, has_touch=True)
-            await c.add_init_script("try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usan_lang','ko');localStorage.setItem('usannote_mv2_mode_v1','watch')}catch(e){}")
+            await c.add_init_script("try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usan_lang','ko');localStorage.setItem('usannote_mv2_mode_v1','watch');localStorage.setItem('usannote_audio_on_v1','%d')}catch(e){}" % sound)      # 0 = 스피커로 직접 끈 사람. 처음 누를 때 소리가 켜지는 것은 A06 이 본다
             p = await c.new_page()
             p.set_default_timeout(60000)
             await p.goto(base.rstrip('/') + '/' + path, wait_until='load', timeout=180000)
