@@ -878,10 +878,14 @@ SIGN_JS = r"""() => { const s = document.querySelector('.usn-wm'); if (!s) retur
       const p = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2); if (p && !s.contains(p) && !p.contains(e) && !e.contains(p) && getComputedStyle(e).pointerEvents !== 'none') continue;      /* 막대 뒤로 지나가는 본문 */
       hit.push((e.id ? '#' + e.id : e.tagName.toLowerCase()) + ' ' + (e.textContent || '').trim().slice(0, 14)); break; } }
   const rings = [a.left, a.top, a.right, a.bottom].map(v => Math.round(v * 10) / 10); return { at: rings, r: W - a.right, b: H - a.bottom, pos: c.position, seen: op(s), rain: u ? u.getAttribute('data-usan-live') : '', hit: [...new Set(hit)].slice(0, 4) }; }"""
-# 재생 중인 작품은 자막을 곧 다시 쓰므로, 재는 동안 글이 바뀌면 화면에 그려지기 전에 시험 글로 되돌린다(MutationObserver). 돌려주는 값은 자막 상자의 높이(줄 수가 정말 바뀌었는지 본다)
-SIGN_CAP = """async n => { if (window.__sgT) __sgT.disconnect(); if (n === null) return 0; const t = n ? '자막이 길어져도 서명은 움직이지 않습니다. '.repeat(n * 2) : '짧은 자막', Q = '#gvCapMain,#cap,#card p,#card .desc,.cardx .desc,#hint,.uwb-chip p';
-  const put = () => document.querySelectorAll(Q).forEach(e => { if (e.getClientRects().length && e.textContent !== t) e.textContent = t; }); put(); window.__sgT = new MutationObserver(put); document.querySelectorAll('#gvCap,#cap,#card,.cardx,#hint,.uwb-chip').forEach(e => __sgT.observe(e, { childList: true, characterData: true, subtree: true })); await new Promise(r => setTimeout(r, 60));
-  const c = document.querySelector('#gvCapMain,#cap'); if (!c || !c.getClientRects().length) return 0; const g = document.createRange(); g.selectNodeContents(c); return Math.round(g.getBoundingClientRect().height); }"""
+# 재생 중인 작품은 자막을 곧 다시 쓴다. 지도는 원래 자막 글(#gvCapMain)을 잠깐 감추고 같은 자리에 같은 글꼴의 시험 글을 세운다.
+# 그 밖의 편은 글이 바뀌면 시험 글로 되돌리되, 서로 끝없이 되쓰지 않게 50ms 에 40번까지만 한다. 돌려주는 값은 자막의 높이(줄 수가 정말 바뀌었는지 본다)
+SIGN_CAP = """async n => { if (window.__sgT) { __sgT.disconnect(); clearInterval(window.__sgI); } const m = document.querySelector('#gvCapMain'), old = document.querySelector('#sgCap'); if (old) old.remove(); if (m) m.style.removeProperty('display'); if (n === null) return 0;
+  const t = n ? '자막이 길어져도 서명은 움직이지 않습니다. '.repeat(n * 2) : '짧은 자막', Q = '#cap,#card p,#card .desc,.cardx .desc,#hint,.uwb-chip p'; let left = 40, c = document.querySelector('#cap');
+  if (m && m.getClientRects().length) { const k = getComputedStyle(m); c = document.createElement('div'); c.id = 'sgCap'; c.textContent = t; c.style.cssText = 'display:block;font:' + k.font + ';text-align:' + k.textAlign + ';word-break:' + k.wordBreak; m.after(c); m.style.setProperty('display', 'none', 'important'); }
+  const put = () => left-- > 0 && document.querySelectorAll(Q).forEach(e => { if (e.getClientRects().length && e.textContent !== t) e.textContent = t; }); put(); window.__sgI = setInterval(() => { left = 40; put(); }, 50);
+  window.__sgT = new MutationObserver(put); document.querySelectorAll('#cap,#card,.cardx,#hint,.uwb-chip').forEach(e => __sgT.observe(e, { childList: true, characterData: true, subtree: true })); await new Promise(r => setTimeout(r, 60));
+  if (!c || !c.getClientRects().length) return 0; const g = document.createRange(); g.selectNodeContents(c); return Math.round(g.getBoundingClientRect().height); }"""
 
 
 async def sign_check(p, at, out):
