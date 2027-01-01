@@ -106,7 +106,7 @@ SPEC = {
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
     'A02': ('낭독 MP3 48 kHz 모노 128 kbps · 타임코드 오차 0.1초 · 훅과 엔딩 잘림 0 · audioOffset 일치', r'^A02'),
     'A03': ('지도 해설 자막이 실제 말과 0.5초 넘게 어긋나지 않음', r'^A03'),
-    'A04': ('지도 자막·명언은 audio.currentTime 하나만 따르고, 명언은 말이 시작한 뒤 0.2초 안에 뜸(1.25배속)', r'^A04'),
+    'A04': ('지도 자막·명언과 3D 영상은 audio.currentTime 하나만 따르고, 명언은 말이 시작한 뒤 0.2초 안에 뜸(1.25배속)', r'^A04'),
     'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
 }
 
@@ -856,6 +856,25 @@ def old_mark_static(R, root):
 
 
 SIGN_FILL = {'discovery-3d.html': 'world_history'}   # S12 를 적용한 쪽 → theme-map.json 의 분류. 다른 편의 서명에 색을 채우면 여기에 더한다
+
+
+def film_clock_static(R, root):
+    """A04: 나레이션이 나오는 동안 3D 영상의 시각은 audio.currentTime 이다. tick 이 player.js 의 __U3D_CLOCK 을 묻는지 본다"""
+    bad, n = [], 0
+    for f in sorted(glob.glob(os.path.join(root, '*-3d.html'))):
+        t = open(f, encoding='utf-8').read()
+        if 'window.__U3D=' not in t:
+            continue
+        n += 1
+        m = re.search(r'function tick\(now\)\s*\{.*?\n?\}', t, re.S)
+        if not m or '__U3D_CLOCK(clockT)' not in m.group(0):
+            bad.append('%s: 영상의 시계가 나레이션(__U3D_CLOCK)을 따르지 않음' % os.path.basename(f))
+    p = os.path.join(root, 'assets/usannote-3d/player.js')
+    if os.path.exists(p):
+        m = re.search(r'W\.__U3D_CLOCK = function.*?\n  \};', open(p, encoding='utf-8').read(), re.S)
+        if not m or 'audio.currentTime' not in m.group(0):
+            bad.append('assets/usannote-3d/player.js: __U3D_CLOCK 이 audio.currentTime 을 돌려주지 않음')
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'A04 3D 영상이 나레이션의 시각을 따르지 않음 %d곳' % len(bad) if bad else 'A04 3D 영상 %d편의 시계가 audio.currentTime 하나' % n, '', bad)
 
 
 def sign_static(R, root):
@@ -2450,6 +2469,7 @@ def run(args):
         color_spec(root, R)
         pwa_static(R, root)
         sign_static(R, root)
+        film_clock_static(R, root)
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -2481,6 +2501,7 @@ def run(args):
         color_spec(root, R)
         pwa_static(R, root)
         sign_static(R, root)
+        film_clock_static(R, root)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
     R.add('규격', GRN, '사이트 전체', '사람이 승인한 검사 예외 %d건' % len(EXEMPT), 'CLAUDE.md 8장', ['%s %s %s: %s' % e for e in EXEMPT])
@@ -2550,6 +2571,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     w('episodes/badmap/episode.json', json.dumps(dict(audio=dict(narration={'*': '../../audio/badmap/scene-{nn}.mp3'}, cues=dict(ko=[row, [[r[0] + 1.2, r[1] + 1.2] + r[2:] for r in row][:5], row], md5=[hsh[0], hsh[1], '00000000'])),
                                                    scenes=[dict(lede='짧다. 이 문장은 앞 문장보다 훨씬 길어서 읽는 데 시간이 오래 걸린다.', points=['끝.'], exam='')] * 4), ensure_ascii=False))
     COSMIC.add('bad-3d')
+    w('badfilm-3d.html', head % '나쁜 시계' + '<script>window.__U3D={};function tick(now){ clockT+=1; }</script></body></html>')      # A04: 나레이션을 따르지 않는 영상
     w('discovery-3d.html', head % '나쁜 영상' + '<p>⚙ 도 서명도 없는 영상 쪽</p></body></html>')   # S12·S13
     zh = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usan_qa_zh.json'), encoding='utf-8'))
     one = lambda s, **k: bool(text_rules([('k', {'ko': s, 'en': s})], zh, **k).get('숫자 줄임'))
@@ -2568,7 +2590,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
-            'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'A03 시각표 없음': r'\[A03\] 시각표가 없어.* 1장면.*4장면: 최대 약', 'W03': r'red\|점토 작품.*\[W03\].*BLOCK'}
+            'A04 영상': r'\[A04\].*badfilm-3d\.html: 영상의 시계가', 'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'A03 시각표 없음': r'\[A03\] 시각표가 없어.* 1장면.*4장면: 최대 약', 'W03': r'red\|점토 작품.*\[W03\].*BLOCK'}
     miss = [k for k, rx in want.items() if not re.search(rx, txt)]
     if not all(t01):
         miss.append('T01 규모별 숫자 규칙 %s' % t01)
