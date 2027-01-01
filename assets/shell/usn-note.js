@@ -2,7 +2,7 @@
    · 자리: 3D 화면 왼쪽 위. 왼쪽 14px, 위 12px. 머리글(전체화면에서는 제목 칩과 장면 이름표)이 떠 있으면 그 바로 아래 12px. 5개국어 · 세로 · 가로 · 전체화면이 모두 같다
    · 폭: calc(100% - 109px). 오른쪽 위 🔍 와 ⚙ 자리를 늘 비운다. 세로 화면에서 ⚙ 를 눌러 캡슐이 글 위로 펼쳐지는 동안에는 물러난다
    · 왼쪽 위에 이미 있는 지점 단추(#stagePick)와 범례(#legend)는 글이 보이는 동안 글 아래로 비킨다(겹침 0px). 학습 모드의 범례 띠는 움직이지 않으므로(규격 S15) 글이 그 아래에 선다
-   · 쓰는 곳: 지도 컷신(assets/cine/epic-map.js · war-cine-map.js, assets/ocean/ocean-map.js)과 영상 지도(ww2-3d · crusades-3d). 새 편도 문구를 따로 적지 말고 이것을 부른다
+   · 쓰는 곳: 지도 컷신(assets/cine/epic-map.js · war-cine-map.js, assets/usan-world/stages/map.js)과 영상 지도(ww2-3d · crusades-3d). 새 편도 문구를 따로 적지 말고 이것을 부른다
        var n=USN_NOTE(컷신을 담은 요소); n.place(보이는지); n.remove();      영상 지도: USN_NOTE.film(투명도) */
 (function(w,d){
 'use strict';
