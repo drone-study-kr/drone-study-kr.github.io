@@ -516,6 +516,8 @@ function jumpBtn(o,name){
 function hop(o){
  if(MAP){var i=+o.scene-1,s=W.ROME;if(!s||!(i>=0))return false;if(s.cur()===i)return true;var b=D.querySelectorAll('#steps .step')[i];if(b)b.click();return s.cur()===i}
  if(!A.go)return false;var id=o.item||DB[SLUG]&&DB[SLUG].items[o.scene-1]&&DB[SLUG].items[o.scene-1].id;if(!id||!item(SLUG,id))return false;try{A.go(id)}catch(e){return false}sig='';setTimeout(function(){tick(true)},60);return true}
+/* 통합 검색(assets/search/usn-search.js)도 같은 길로 옮긴다: USAN_HOP({scene:번호, item:항목 이름}) → 옮겼으면 true */
+W.USAN_HOP=function(o){try{return hop(o)}catch(e){return false}};
 /* 주소의 장면으로 열기. 엔진이 준비되면 옮기고, 그 항목이 실제로 나온 것을 두 번 확인할 때까지 다시 맞춘다. 방문자가 먼저 만지면 멈춘다 */
 function arrive(){
  if(!Q||!A.go)return;var f=DB[SLUG],id=Q.get('item')||Q.get('at'),n=Q.get('scene'),y=Q.get('year'),up=false,ok=0,n0=0,stop=false;

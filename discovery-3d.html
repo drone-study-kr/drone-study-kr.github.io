@@ -67,7 +67,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 /* 2027-01-01 · 세계사(navy) 테마 #56779B + 초소형 모핑 ⚙(공용 USN_GEAR). 언어 · 자막 · 연출 품질 · 전체화면을 ⚙ 한 칸에 모은다 */
 #u3d-ui{--u3d-navy:rgba(19,35,54,.86);--u3d-line:rgba(86,119,155,.62)}
 #u3d-ui .u3d-langwrap,#u3d-ui .u3d-mode{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
-#u3d-ui .u3d-top{padding-right:calc(58px + env(safe-area-inset-right,0px))}
+#u3d-ui .u3d-top{padding-right:calc(95px + env(safe-area-inset-right,0px))}
 #u3d-ui .usn-gear{--gear-bg:rgba(19,35,54,.98);--gear-line:rgba(133,157,183,.6);z-index:6}
 #u3d-ui .usn-cube>button[aria-pressed="true"],#u3d-ui .usn-cube>button[aria-expanded="true"]{color:var(--u3d-gold)}
 #u3d-ui .oe-sheet{position:absolute;z-index:7;top:calc(var(--gear-b,70px) + 8px);right:calc(12px + env(safe-area-inset-right,0px));box-sizing:border-box;max-width:calc(100vw - 24px);padding:6px;border:1px solid var(--usn-edge,rgba(120,152,188,.62));border-radius:14px;background:var(--usn-panel-s,rgba(19,35,54,.96));box-shadow:0 14px 34px rgba(0,0,0,.52);pointer-events:auto}
@@ -81,8 +81,8 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 #u3d-ui .usn-cube:has(>.oe-fpv:nth-child(5))>button:nth-child(4){border-radius:0;box-shadow:0 1px 0 var(--gear-line)}
 #u3d-ui .usn-cube:has(>.oe-fpv:nth-child(5))>button:nth-child(4)::before{bottom:0}
 #u3d-ui .usn-cube>button.oe-fpv[aria-busy="true"]{opacity:.55}
-/* 그래픽 버전 단추: ⚙ 옆(왼쪽 위 '← 우산노트'와 마주 보는 자리). 한 번 누르면 표준 ↔ 울트라 · 풀 연출. 자리는 아래 스크립트의 place() 가 연도 · 제목과 겹치지 않게 정한다 */
-#oeGfx{position:absolute;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));right:calc(50px + env(safe-area-inset-right,0px));display:flex;align-items:center;box-sizing:border-box;height:30px;padding:2px;margin:0;border:1px solid rgba(120,152,188,.62);border-radius:9px;background:rgba(19,35,54,.90);color:#C3CCD8;font-family:inherit;font-size:12px;font-weight:700;line-height:1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+/* 그래픽 버전 단추: ⚙ · 🔍 옆(왼쪽 위 '← 우산노트'와 마주 보는 자리). 한 번 누르면 표준 ↔ 울트라 · 풀 연출. 자리는 아래 스크립트의 place() 가 연도 · 제목과 겹치지 않게 정한다 */
+#oeGfx{position:absolute;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));right:calc(87px + env(safe-area-inset-right,0px));display:flex;align-items:center;box-sizing:border-box;height:30px;padding:2px;margin:0;border:1px solid rgba(120,152,188,.62);border-radius:9px;background:rgba(19,35,54,.90);color:#C3CCD8;font-family:inherit;font-size:12px;font-weight:700;line-height:1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
 #oeGfx::before{content:"";position:absolute;inset:-8px -4px}
 #oeGfx span{position:relative;display:grid;place-items:center;height:100%;padding:0 9px;border-radius:6px;transition:background .2s,color .2s}#oeGfx i,#oeGfx em{font-style:normal}
 #oeGfx[aria-checked="false"] span:first-child{background:#56779B;color:#fff}#oeGfx[aria-checked="true"] span:last-child{background:#f4c95d;color:#221805}
@@ -1251,7 +1251,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/narration.js?v=1.2"></script>
 <script src="assets/usannote-3d/player.js?v=1.4"></script>
-<script src="assets/shell/usn-shell.js?v=3.8"></script>
+<script src="assets/shell/usn-shell.js?v=3.9"></script>
 <script>
 /* 초소형 모핑 ⚙ 와 서명. 언어 · 자막 단추는 원래 것을 대신 눌러 준다(동작과 주소는 그대로) */
 (function(){
@@ -1301,7 +1301,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
   paint();
   bC.addEventListener('click',function(){var b=D.getElementById(clean?'u3dSubsBtn':'u3dCleanBtn');if(b)b.click();});
   if(bF)bF.addEventListener('click',function(){if(D.fullscreenElement)D.exitFullscreen();else D.documentElement.requestFullscreen().catch(function(){});});
-  var g=window.USN_GEAR({host:ui,panel:cube,set:'[data-k="set"]',label:T('menu'),outside:true,sheets:[sL,sG],hold:function(){return !sL.hidden||!sG.hidden;},onstate:function(n){ui.classList.toggle('gear-open',n==='open');if(n!=='open')close();}});g.show();
+  var g=window.USN_GEAR({host:ui,panel:cube,set:'[data-k="set"]',label:T('menu'),outside:true,find:true,sheets:[sL,sG],hold:function(){return !sL.hidden||!sG.hidden;},onstate:function(n){ui.classList.toggle('gear-open',n==='open');if(n!=='open')close();}});g.show();
   ui.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!sL.hidden||!sG.hidden)close();else if(g.state()==='open')g.fold();});
   D.addEventListener('pointerdown',function(e){if(sL.hidden&&sG.hidden||!e.target.closest||e.target.closest('.usn-gear,.oe-sheet'))return;close();},true);
 })();
