@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v3.3 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v3.4 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 우측 하단 서명은 슬림한 한 줄 우산 + usannote.com 하나만 쓴다. 우산 안쪽은 작품 색 60%(S12)이고 테두리와 바탕은 두지 않는다. 우산은 처음 한 번만 펴지고, 그 둘레로 작은 0·1 비가 계속 내린다(assets/usannote-logo-live.js, 동작 줄이기와 촬영 화면에서는 멈춘 그림)
@@ -26,9 +26,10 @@
    12. 장면·자막·범례가 바뀌어도 지도 상자, 범례 띠, 연표 창, 설명 창, 재생 바의 자리와 크기는 그대로다(S15). 넘치는 범례는 띠 안에서 민다. 값은 usn-shell.css 의 '학습 화면 틀' 한 곳
    13. 지도·3D 화면의 아래 모서리는 위 모서리와 같은 라운드다(S16)
    14. 지도와 명작관의 ⚙ 는(폰) 화면 위와 오른쪽에서 12px 씩 떨어진다(S18)
+   15. 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다(규격 S23). 방문 기록은 assets/shell/usn-back.js 한 곳만 다룬다. 새 창은 role="dialog" 와 닫기 단추의 data-usn-close 만 붙이면 연결된다
 
    새 편 붙이는 법
-     <head> 맨 앞  <script src="../assets/shell/usn-head.js"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css">
+     <head> 맨 앞  <script src="../assets/shell/usn-back.js"></script><script src="../assets/shell/usn-head.js"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css">
      </body> 앞    <script src="../assets/shell/usn-shell.js" defer></script>
      window.USHELL_PAGE={…} 로 아래 PAGES 와 같은 모양의 설정을 준다 */
 
@@ -135,7 +136,7 @@ function genre(){
   }
   if(home) d.addEventListener('usannote:theme',function(e){ want=e.detail&&e.detail.key||''; wear(); });
   else { var m=d.querySelector('meta[name="usan-theme"]'); want=m&&m.content||(location.pathname.split('/').pop()||'').replace(/\.html$/,''); }
-  try{ fetch(new URL('../theme-map.json?v=7',URL0).href).then(function(r){ return r.json(); }).then(function(j){ map=j; wear(); }).catch(function(){}); }catch(e){}
+  try{ fetch(new URL('../theme-map.json?v=8',URL0).href).then(function(r){ return r.json(); }).then(function(j){ map=j; wear(); }).catch(function(){}); }catch(e){}
 }
 /* 접힘·펼침·숨김과 시간. 새로 만든 상자와 이미 있는 상자가 함께 쓴다. v={el:상태 이름을 붙일 요소, b:⚙ 단추, box:펼친 상자, set:⚙ 가 대신하는 설정 칸, lock(접혔는지):안쪽 단추를 못 누르게, measure} */
 function brain(o,v){
@@ -339,7 +340,7 @@ var cr=MAP&&$('.wm-src'), src=null; if(cr){ src=el('small','usn-src'); src.textC
 /* 우산: 처음 한 번 펴지고 0·1 비가 계속 내린다. 홈의 마크와 같은 코드(usannote-logo-live.js)를 쓴다. 촬영 화면(?clean=1 등)에는 붙이지 않는다 */
 if(!/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) (function(){ var h=$('.usn-umb',wm), n=0;
   function go(){ if(w.UsanLogoLive) UsanLogoLive.mount(h); }
-  if(w.UsanLogoLive){ go(); return; } var s=el('script'); s.src=U0('../usannote-logo-live.js?v=2.8'); s.async=true; s.onload=go; d.head.appendChild(s); })();
+  if(w.UsanLogoLive){ go(); return; } var s=el('script'); s.src=U0('../usannote-logo-live.js?v=2.8.1'); s.async=true; s.onload=go; d.head.appendChild(s); })();
 
 /* 캡슐·칩·서명이 대신하는 원래 조작. 원본은 눌러 주는 데 쓰므로 지우지 않고 감춘다 */
 var OLD=['#tgPill','#mvCap','#mvVoc','#mvAuto','#gRot','#gLang','#gFs','#gOp','#fsWm','#zoomGauge','.wm','.wm-src','.ux-footline','.top #hLang','.top #hybSetBtn','#mapCtrl'].join(',');
@@ -430,6 +431,7 @@ function openSet(b){
   d.addEventListener('pointerdown',set.out,true); w.addEventListener('keydown',set.key,true);
   var f=$('[aria-checked="true"]',seg); if(f) f.focus({preventScroll:true});
 }
+U.closeSettings=closeSet;   /* 뒤로 가기(assets/shell/usn-back.js)가 부른다 */
 
 /* ═ 8. 화질 ═ */
 var FXK={ultra:'full',std:'std',eco:'std'};

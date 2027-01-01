@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script src="assets/shell/usn-head.js?v=1.8"></script><link rel="stylesheet" href="assets/shell/usn-shell.css?v=3.3">
+<script src="assets/shell/usn-back.js?v=1.0"></script><script src="assets/shell/usn-head.js?v=1.8"></script><link rel="stylesheet" href="assets/shell/usn-shell.css?v=3.3">
 <link rel="stylesheet" href="assets/map-fix/era-panel.css?v=1"><script src="assets/usannote-audio-guard.js?v=1.1"></script><script src="assets/usannote-deeplink.js?v=1.0"></script>
 <script id="us-boot-js">/* 첫 그림 전에 실행: 준비되기 전의 옛 화면을 가린다 */(function(){try{var s=location.search;if(/[?&]preview=60(?:&|$)/.test(s))return;document.documentElement.classList.add('us-boot');}catch(e){}})();</script>
 <style id="us-boot-css">
@@ -31,7 +31,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 @media (prefers-reduced-motion:reduce){html.us-boot body *{transition:none!important}}
 </style>
 <script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="assets/usannote-loader.js?v=3.0.3"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="assets/usannote-loader.js?v=3.0.4"></script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a1420">
 <meta name="description" content="1453년 콘스탄티노폴리스 함락에서 1522년 세계 일주까지 — 대항해시대 8장면 인터랙티브 지도와 음성 도슨트">
@@ -55,10 +55,10 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-bv6.png">
 <link rel="manifest" href="/manifest.json">
 <title>대항해시대 지도 — 우산노트</title>
-<link rel="preload" as="fetch" crossorigin href="episodes/exploration/episode.json?v=852442a5">
-<script defer src="assets/usannote-hud.js?v=1.8"></script>
+<link rel="preload" as="fetch" crossorigin href="episodes/exploration/episode.json?v=1bb05bc7">
+<script defer src="assets/usannote-hud.js?v=1.9"></script>
 <script defer src="assets/usannote-analytics.js?v=1.0"></script>
-<script defer src="assets/core-v3.js?v=3.1.0-4b0a483c-wb13" data-episode="episodes/exploration/episode.json?v=852442a5"></script>
+<script defer src="assets/core-v3.js?v=3.1.3-wb16" data-episode="episodes/exploration/episode.json?v=1bb05bc7"></script>
 <link rel="stylesheet" href="assets/atlas-std.css?v=5a7ba6f1">
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
 </head>
@@ -79,10 +79,11 @@ if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
 })();</script>
 <noscript><style>html.us-boot body>:not(#usBoot){opacity:1!important}#usBoot{display:none!important}</style><main><h1>대항해시대 지도</h1><p>1453년 콘스탄티노폴리스 함락에서 1522년 세계 일주까지 — 대항해시대 8장면 인터랙티브 지도와 음성 도슨트</p><h2>1453 콘스탄티노폴리스 함락 — 오스만의 등장과 교역로의 재편 (1453)</h2><p>오스만의 메흐메트 2세가 53일 포위 끝에 콘스탄티노폴리스를 함락하며 천 년 제국 동로마가 무너졌다. 그러나 오스만은 교역로를 막지 않고 세금을 매겨 계속 열어 두었고, 포르투갈의 대서양 진출은 1453년 이전부터 시작되어 있었다.</p><h2>포르투갈의 대서양 진출 — 엔히크(엔리케)와 디아스 (1415~1488)</h2><p>대항해시대는 대서양 끝의 작은 나라 포르투갈에서 열렸다. 엔히크 왕자가 항해사와 조선공을 후원하며 아프리카 서해안을 한 단계씩 내려갔고, 1488년 디아스가 아프리카 남단 희망봉에 닿았다. 이 항해는 처음부터 노예무역과 함께 갔다.</p><h2>1492년, 콜럼버스의 첫 대서양 횡단 (1492)</h2><p>콜럼버스는 지구가 작고 아시아가 가깝다고 믿어 서쪽으로 향했다. 카나리아 라 고메라를 떠난 지 36일 뒤인 1492년 10월 12일 새벽 핀타호가 육지를 외쳤다. 그는 죽을 때까지 이곳을 인도라고 믿었고, 이듬해 두 번째 항해부터 식민지 경영이 시작됐다.</p><h2>1494 토르데시야스 조약 — 스페인·포르투갈의 세계 분할 (1494)</h2><p>콜럼버스의 귀환 뒤 포르투갈이 반발하자, 교황 알렉산데르 6세는 1493년 아조레스·카보베르데 서쪽 100리그에 선을 그어 스페인 쪽으로 기울였다. 포르투갈은 이를 받아들이지 않고 스페인과 직접 협상해 1494년 카보베르데 서쪽 370리그를 남북으로 그었다. 동쪽은 포르투갈, 서쪽은 스페인이다.</p><h2>바스쿠 다 가마의 인도 항로 — 아프리카 남단을 돌아 캘리컷으로 (1497~1499)</h2><p>바스쿠 다 가마는 대서양 한가운데로 크게 돌아 아프리카 남단을 넘고, 말린디에서 얻은 항해사의 안내로 아라비아해를 건너 1498년 5월 20일 인도 서해안 캘리컷에 닿았다. 인도양은 이미 오래된 교역의 바다였고, 포르투갈은 함포로 향신료 무역을 장악해 나갔다.</p><h2>1519~1522 마젤란-엘카노 함대 — 처음으로 지구를 한 바퀴 (1519~1522)</h2><p>마젤란이 스페인 왕실의 후원으로 5척·약 270명을 이끌고 서쪽으로 떠났다. 마젤란 해협을 지나 태평양을 건너다 1521년 필리핀 막탄에서 숨졌고, 부하 엘카노가 빅토리아호 한 척으로 인도양과 희망봉을 돌아 1522년 9월 6일 스페인에 돌아왔다.</p><h2>신대륙 은(銀)의 흐름 — 포토시에서 세비야·마닐라·중국까지 (1545~17C)</h2><p>1545년 오늘날 볼리비아의 포토시에서 큰 은광 세로 리코가 열렸다. 1570년대 수은 아말감법과 강제노동 미타가 들어오자 생산이 폭발해, 16세기 후반~17세기 초 세계 은의 절반 가까이가 포토시에서 나왔다고 추정된다. 은은 대서양으로 세비야에, 태평양으로 아카풀코→마닐라→중국으로 흘렀다.</p><h2>콜럼버스 교환 — 감자·옥수수·말, 그리고 천연두 (1492~17C)</h2><p>대항해시대는 상품만 바꾸지 않았다. 아메리카에서 감자·옥수수·고추·토마토·카카오가 건너오고, 유럽에서 말·소·밀과 천연두가 건너갔다. 면역이 없던 아메리카 원주민 인구는 100여 년 만에 약 90% 줄었고, 줄어든 노동력을 메우려고 아프리카 노예무역이 열렸다.</p></main></noscript>
 <script src="assets/map-fix/era-panel.js?v=1" defer></script>
-<script src="assets/shell/usn-shell.js?v=3.3.1" defer></script>
+<script src="assets/shell/usn-shell.js?v=3.4.1" defer></script>
 <script src="assets/monuments/monuments.js?v=1.5.2" defer></script>
 <script src="assets/shell/usn-note.js?v=1.0" defer></script>
-<script src="assets/ocean/ocean-map.js?v=1.2" defer></script>
-<script src="assets/films/usn-films.js?v=1.1" data-set="discovery" data-work="exploration-map" defer></script>
+<script src="assets/usan-world/core.js?v=1.0.0" defer></script>
+<script src="assets/usan-world/stages/map.js?v=1.0.0" data-work="exploration-map" defer></script>
+<script src="assets/films/usn-films.js?v=1.3.1" data-set="discovery" data-work="exploration-map" defer></script>
 </body>
 </html>
