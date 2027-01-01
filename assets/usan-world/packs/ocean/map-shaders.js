@@ -1,10 +1,10 @@
 /* 우산노트 바다 엔진(Ocean Engine) v1.1 · 셰이더 한 벌 (2027-01-01)
    specials/storm-sea/shaders.js 에서 갈라져 나왔다. 더한 것: 날씨(u.mo.x: 1 폭풍 ~ 0 노을), 해와 노을 하늘, 배 네 척까지, 길게 남는 흰 항적
-   v1.1: 하늘 색을 u.pal 로 빼서 시간대 4종(engine.js 의 SKIES), 별·은하수·달, 긴 윤슬, 등불·창문 반사, 뱃머리 물보라 세 가지, 갈매기, 항구
+   v1.1: 하늘 색을 u.pal 로 빼서 시간대 4종(map.js 의 SKIES), 별·은하수·달, 긴 윤슬, 등불·창문 반사, 뱃머리 물보라 세 가지, 갈매기, 항구
    아래 글은 GLSL ES 3.0 의 좁은 부분만 쓴다. WebGL2 는 그대로, WebGPU 는 toWGSL() 이 WGSL 로 옮겨 같은 장면을 그린다.
    지켜야 할 것: 변수는 한 줄에 하나씩 선언, if·for 는 반드시 { }, 삼항 연산자와 스위즐 대입(a.xy=…) 금지, 매개변수에 다시 대입 금지,
                 smoothstep 은 작은 값부터, 음수의 pow 금지(NaN → 검은 화면) */
-(function (w) {
+USAN_WORLD.part('ocean/map-shaders', function () {
 'use strict';
 var NG = 8;                                   /* 정점을 움직이는 거스트너 파도 수. engine.js 의 WAVES 와 같다 */
 
@@ -742,5 +742,5 @@ function toGLSL(S, D) {
     fs: h + tex + vy('in') + 'out vec4 outc;' + strip(COMMON) + fs
   };
 }
-w.OCEAN_SHADERS = { NG: NG, UBO: UBO, SKY: SKY, BACK: BACK, SEA: SEA, SHIP: SHIP, CAST: CAST, BOLT: BOLT, RAIN: RAIN, MIST: MIST, GULL: GULL, COAST: COAST, toWGSL: toWGSL, toGLSL: toGLSL };
-})(window);
+return { NG: NG, UBO: UBO, SKY: SKY, BACK: BACK, SEA: SEA, SHIP: SHIP, CAST: CAST, BOLT: BOLT, RAIN: RAIN, MIST: MIST, GULL: GULL, COAST: COAST, toWGSL: toWGSL, toGLSL: toGLSL };
+});
