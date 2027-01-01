@@ -1,5 +1,5 @@
 {
-  "about": "연표·지도·자막 자료 검사(T03~T07)의 규칙 자료. 읽는 곳은 scripts/usan_qa.py 의 '연표·지도 자료' 한 곳이다. 교차검증에서 오류가 새로 확정되면 checks 에 한 줄만 더하고 python3 scripts/usan_qa.py --timeline 을 돌린다. 사실을 적는 줄은 사람이 확인한 값만 넣는다.",
+  "about": "연표·지도·자막 자료 검사(T03~T09)의 규칙 자료. checks 는 T03~T07, same_event·fall_vs_end 는 T09, particles 는 T08 이 쓴다. 읽는 곳은 scripts/usan_qa.py 의 '연표·지도 자료' 한 곳이다. 교차검증에서 오류가 새로 확정되면 checks 에 한 줄만 더하고 python3 scripts/usan_qa.py --timeline 을 돌린다. 사실을 적는 줄은 사람이 확인한 값만 넣는다.",
   "types": {
     "fact_year": "T06 사건 이름(re)이 나오는 문장·핀·장면의 연도가 year 여야 한다. 기원전은 음수",
     "place": "T07 이름(re)이 붙은 핀·도시가 ll([경도, 위도])에서 km 안에 있어야 한다",
@@ -31,6 +31,52 @@
     {"id": "G012", "type": "text", "lang": "zh-TW", "re": "宇文述", "near": "薩水", "only": "history", "use": "于仲文", "bad": "薩水大捷：宇文述敗退", "ok": "薩水大捷：于仲文敗退", "src": "STATUS.md 2027-01-01 살수대첩 장수 이름 통일"},
     {"id": "G013", "type": "text", "lang": "zh-CN", "re": "宇文述", "near": "萨水", "only": "history", "use": "于仲文", "bad": "萨水大捷：宇文述败退", "ok": "萨水大捷：于仲文败退", "src": "STATUS.md 2027-01-01 살수대첩 장수 이름 통일"},
     {"id": "G014", "type": "number", "re": "명량", "unit": "척", "value": 13, "bad": "명량에서 전선 12척으로 막았다", "ok": "명량에서 전선 13척으로 133척을 막았다", "src": "STATUS.md 2027-01-01 명량 해전(전선 13척)"},
-    {"id": "G015", "type": "place", "re": "^아카풀코", "ll": [-99.9, 16.85], "km": 30, "bad": [-100.8, 15.8], "ok": [-99.92, 16.84], "src": "2027-01-01 사람이 승인한 핀 교정(대항해시대 지도)"}
-  ]
+    {"id": "G015", "type": "future", "re": "카이로(?!네이아)", "before": 969, "bad": "카이로로 진군했다", "ok": "카이로네이아에서 이겼다", "sev": "yellow", "src": "기본 줄 · 969년에 세운 도시"},
+    {"id": "G016", "type": "future", "re": "바그다드", "before": 762, "bad": "바그다드에 도읍했다", "ok": "크테시폰에 도읍했다", "sev": "yellow", "src": "기본 줄 · 762년에 세운 도시"},
+    {"id": "G017", "type": "future", "re": "콘스탄티노폴리스", "before": 324, "bad": "콘스탄티노폴리스에 닿았다", "ok": "비잔티온에 닿았다", "sev": "yellow", "src": "기본 줄 · 324년 착공, 330년 봉헌"},
+    {"id": "G018", "type": "future", "re": "소련", "before": 1917, "bad": "소련이 참전했다", "ok": "러시아가 참전했다", "sev": "yellow", "src": "기본 줄 · 1922년 수립. 혁명 뒤의 소비에트 러시아는 봐줌"},
+    {"id": "G019", "type": "text", "lang": "zh-TW", "re": "高國原王", "use": "故國原王", "bad": "高國原王戰死", "ok": "故國原王戰死", "src": "STATUS.md 2027-01-01 승인된 표기 교정 5건"},
+    {"id": "G020", "type": "place", "re": "^아카풀코", "ll": [-99.9, 16.85], "km": 30, "bad": [-100.8, 15.8], "ok": [-99.92, 16.84], "src": "2027-01-01 사람이 승인한 핀 교정(대항해시대 지도)"}
+  ],
+  "same_event": {
+    "about": "T09 같은 지명은 place_km 안에 있어야 한다. 넓은 곳(wide)과 이름만 같은 다른 곳(homonyms)은 빼고 본다. pairs 는 지명이 달라도 같은 사건인 것: 그 해에 words 가 모두 들어 있는 사건끼리 km 안에 있어야 한다. place 를 적으면 지명도 맞는 것만 본다.",
+    "place_km": 25,
+    "wide": "전경|대서양|태평양|인도양|지중해|사훌|미드웨이",
+    "homonyms": ["테베", "트리폴리"],
+    "ok": [{"place": "갈리폴리", "why": "1354년은 도시, 1915년은 반도 남쪽 끝의 상륙지"}, {"place": "아르덴", "why": "1940년과 1944년의 전투 자리가 다름"}],
+    "pairs": [
+      {"id": "giza", "year": -2560, "words": ["대피라미드"], "km": 5, "sev": "red"},
+      {"id": "hammurabi-code", "year": -1754, "words": ["함무라비", "법전"], "km": 5, "sev": "red"},
+      {"id": "kadesh", "year": -1274, "words": ["카데시"], "km": 10, "sev": "red"},
+      {"id": "nineveh-fall", "year": -612, "words": ["니네베"], "km": 10, "sev": "red"},
+      {"id": "babylon-cyrus", "year": -539, "words": ["키루스", "바빌론"], "km": 10, "sev": "red"},
+      {"id": "salamis", "year": -480, "place": "살라미스", "words": ["함대|해전"], "km": 15, "sev": "red"},
+      {"id": "actium", "year": -31, "words": ["악티움"], "km": 15, "sev": "red"},
+      {"id": "red-cliffs", "year": 208, "words": ["적벽", "화공"], "km": 50, "sev": "red"},
+      {"id": "baghdad-1258", "year": 1258, "words": ["바그다드", "함락"], "km": 10, "sev": "red"},
+      {"id": "ain-jalut", "year": 1260, "words": ["맘루크", "몽골"], "km": 10, "sev": "red"},
+      {"id": "issyk-kul-1338", "year": 1338, "words": ["묘비|무덤", "역병"], "km": 25, "sev": "yellow"},
+      {"id": "constantinople-1453", "year": 1453, "words": ["콘스탄티노폴리스", "함락"], "km": 10, "sev": "red"},
+      {"id": "lepanto", "year": 1571, "words": ["레판토|갤리선", "알리 파샤"], "km": 20, "sev": "red"},
+      {"id": "trafalgar", "year": 1805, "words": ["트라팔가르", "넬슨"], "km": 25, "sev": "red"}
+    ]
+  },
+  "fall_vs_end": {
+    "about": "T09 수도의 함락과 나라의 멸망은 다른 해일 수 있다. state 가 나오는 문장에서 그 나라가 끝났다고 적었는데 사건의 해가 end 가 아니면 걸린다.",
+    "end_words": "멸망|막을 내렸|(?:제국|왕조|왕국|나라)[을를이가]?\\s*(?:무너|끝났|망했)|[가-힣]+[은는이가]\\s*망했",
+    "states": [
+      {"state": "아시리아", "fall": -612, "end": -609, "note": "BC 612년은 수도 니네베의 함락. 마지막 왕은 하란에서 BC 609년까지 버팀", "sev": "yellow"},
+      {"state": "고조선", "fall": -108, "end": -108, "sev": "red"},
+      {"state": "백제", "fall": 660, "end": 660, "sev": "red"},
+      {"state": "고구려", "fall": 668, "end": 668, "sev": "red"},
+      {"state": "발해", "fall": 926, "end": 926, "sev": "red"},
+      {"state": "북송", "fall": 1127, "end": 1127, "sev": "red"},
+      {"state": "서하", "fall": 1227, "end": 1227, "sev": "red"},
+      {"state": "금나라", "fall": 1233, "end": 1234, "note": "개봉은 1233년, 멸망은 1234년 채주", "sev": "red"},
+      {"state": "남송", "fall": 1276, "end": 1279, "note": "임안은 1276년, 멸망은 1279년 애산", "sev": "red"},
+      {"state": "비잔티움 제국|동로마 제국", "fall": 1453, "end": 1453, "sev": "red"},
+      {"state": "서로마", "fall": 410, "end": 476, "note": "410년은 로마 약탈", "sev": "red"}
+    ]
+  },
+  "particles": {"about": "T08 한국어 조사. 수와 단위 뒤(800명로 → 800명으로)는 red, 그 밖의 낱말은 yellow. skip 은 조사처럼 보이는 낱말이다.", "units": "명|척|년|월|일|개|곳|대|번|살|건|권|원|톤|마리|만|천|억", "skip": "(?:초|늦)?가을|마을|노을|저을|[내외]과|킬와|[가-힣]*(?:항|육|교역|무역|통|원정|생|진군|회항|경|보급|행군|진격|퇴각|수|도|철|해|가)로"}
 }
