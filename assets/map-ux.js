@@ -867,7 +867,7 @@ setTimeout(function(){ updateDockh(); updateChip(); syncLabels(); }, 900);
     '  html.gv2:not(.ux-fs) .gold-footer .dock-grip{ top:0 !important; bottom:auto !important; height:16px; width:96px; align-items:center; }',
     '  html.gv2:not(.ux-fs) .gold-footer .dock-grip::before{ left:50%; right:auto; top:6px; bottom:auto; width:46px; height:5px; margin-left:-23px; border-radius:999px; background:rgba(148,188,228,.62); }',
     '  html.gv2:not(.ux-fs) .gold-footer .dock-grip i{ display:none; }',
-    '  html.gv2:not(.ux-fs) .gold-footer .dock-grip.dragging::before, html.gv2:not(.ux-fs) .gold-footer .dock-grip:active::before{ background:rgba(253,224,71,.95); }',
+    '  html.gv2:not(.ux-fs) .gold-footer .dock-grip.dragging::before{ background:rgba(253,224,71,.95); }',
     '  /* 상단 도킹(#45156): #gvFooter 전체를 화면 위로 — 본문은 푸터 높이만큼 내려 시작, 그립은 푸터 안쪽 아래 모서리로 */',
     '  html.gv2:not(.ux-fs) body.dock-top .gold-footer{ top:0; bottom:auto; padding-top:calc(5px + env(safe-area-inset-top, 0px)); padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px)); border-top:0; border-bottom:1px solid rgba(148,188,228,.22); box-shadow:0 8px 24px rgba(0,0,0,.42); }',
     '  html.gv2:not(.ux-fs) body.dock-top .gold-footer .dock-grip{ top:auto !important; bottom:0 !important; }',

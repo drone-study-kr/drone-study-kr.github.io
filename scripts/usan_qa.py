@@ -77,7 +77,7 @@ SPEC = {
     'H05': ('홈 헤더 언어 칸의 ▾ 0건', r'^H05'),
     'H06': ('홈 목록 카드의 공유 버튼 0건', r'^H06'),
     'H07': ('멍 때리기 시계 단추 4개 360×780 잘림 0px', r'^H07'),
-    'H08': ('로딩 화면은 승인한 확정본(assets/usannote-loader.js v3.3) 그대로', r'^H08'),
+    'H08': ('로딩 화면은 승인한 확정본(assets/usannote-loader.js v3.4) 그대로', r'^H08'),
     'H09': ('홈 통합 연표: 공개 작품 전부(scripts/build_home_timeline.py), 막대·범위 목록 색 = theme-map.json 6색, 범위는 줄 오른쪽 끝의 단추 하나와 아래로 열리는 세로 목록, 이름 잘림 0, 눈금은 BC/AD, 5개국어', r'^H09'),
     'H10': ('홈 모서리: 카드 12px, 버튼·입력 8px, 칩·배지 999px, 원형 아이콘 50%. 7~18px 예외 0', r'^H10'),
     'C01': ('작품 색 = 인트로·아웃트로 색: theme-map.json, 홈 카드, 404, 작품 화면, usannote_ 영상 파일 이름', r'^C01'),
@@ -116,6 +116,7 @@ SPEC = {
     'S29': ('AI로 더 묻기: 공개한 모든 작품과 홈이 assets/usannote-ask.js 를 부르고 AI 4종 주소가 맞음(scripts/test_ask.js)', r'^S29'),
     'S30': ('지도 카메라 고정: ⚙ 패널의 스위치, 켠 동안만 반투명 미니 조이스틱과 − + · ↺ 기본 구도, 장면이 바뀌어도 구도 변화 0px, ⚙·🔍·서명·자막·안내 글과 겹침 0(세 화면 × 5개국어)', r'^S30'),
     'S31': ('지도 사진 저장·녹화: ⚙ 패널의 단추, 저장본에 조작 단추 0개, 공용 서명(UsanWatermark, 작품 색 60% 우산 + 연회색 50%)이 언제나 들어감', r'^S31'),
+    'S32': ('누를 때 번쩍임 0: 모든 쪽에서 브라우저의 누름 강조색이 꺼져 있고(-webkit-tap-highlight-color: transparent), 누르는 동안 바탕·테두리 빛을 칠하는 :active 규칙 0건', r'^S32'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -936,7 +937,7 @@ def axis_bad(root, d, l):
 RADIUS_KEEP = re.compile(r'brand-mark|bm-svg|hs-stage|ft-logo|hdr-|hdrCapsule|hdrBook')   # 로고와 머리글 ⚙ 묶음은 제 모양이 따로 있다(H04 · S26)
 RADIUS_JS = r"""
 () => {
-  const want = { '12px': '.card.acc, .c34-thumb, .mtl-card, .ad-slot, .trk-menu, .theme-pop, .filter-pop, .axis-tip', '8px': '.hero-btn, .mw3-all, .ft-act, .ft-sns-a, #toTopBtn, .cf-open, .trk-opt, .theme-pop .thm, .theme-pop .lng, .fopt, .mp-btn-open, .mp-btn-close', '999px': '.hero-badge, .plainbar .cnt, .ft-check, .cf-chip, .trk-now, .pb-actions', '50%': '.bm-btn, .trk-dot' }, bad = new Set();
+  const want = { '12px': '.card.acc, .c34-thumb, .mtl-card, .ad-slot, .trk-menu, .theme-pop, .filter-pop, #pv3Menu, .axis-tip', '8px': '.hero-btn, .mw3-all, .ft-ico, #toTopBtn, .cf-open, .trk-opt, .theme-pop .thm, .theme-pop .lng, .pv3-opt, .fopt, .mp-btn-open, .mp-btn-close', '999px': '.hero-badge, .plainbar .cnt, .cf-chip, .trk-now, .pb-actions', '50%': '.bm-btn, .trk-dot' }, bad = new Set();
   for (const r in want) for (const e of document.querySelectorAll(want[r])) { const c = getComputedStyle(e); for (const k of ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius']) if (c[k] !== r) { bad.add('.' + [...e.classList].slice(0, 2).join('.') + (e.id && !/^card-/.test(e.id) ? '#' + e.id : '') + ' ' + c[k] + ' ≠ ' + r); break; } }
   return [...bad];
 }
@@ -1385,6 +1386,37 @@ def ask_static(R, root):
     R.add('규격', RED if bad else GRN, '사이트 전체', 'S29 AI로 더 묻기 위반 %d건' % len(bad) if bad else 'S29 AI로 더 묻기: %d쪽에 있고 AI 4종 주소 정상' % len(pages), '', bad)
 
 
+def touch_static(R, root):
+    """S32. 쪽 안의 <style> 이나 그 쪽이 부르는 css·js 에 html,*{…transparent!important} 한 줄이 있는지 보고, 누르는 동안 바탕을 칠하는 규칙을 찾는다"""
+    off = re.compile(r'(?:^|[\s}/>\'"])html,\*\{-webkit-tap-highlight-color:transparent!important\}')
+    skip, seen, bad, n = ('_backup', 'scripts', '.git', 'docs', 'assets'), {}, [], 0
+
+    def has(f):
+        if f not in seen:
+            seen[f] = os.path.isfile(f) and bool(off.search(open(f, encoding='utf-8', errors='replace').read()))
+        return seen[f]
+    fs = sorted(os.path.relpath(f, root).replace(os.sep, '/') for x in ('*.html', '*.js', '*.css') for f in glob.glob(os.path.join(root, '**', x), recursive=True))
+    for rel in fs:
+        if not rel.endswith('.html') or rel.startswith(skip):
+            continue
+        n += 1
+        f = os.path.join(root, rel)
+        if not has(f):
+            s = open(f, encoding='utf-8', errors='replace').read()
+            refs = re.findall(r'<(?:link|script)\b[^>]*?(?:href|src)="([^"?#:]+\.(?:css|js))[?"#]', s)
+            if not any(has(os.path.normpath(os.path.join(root, u.lstrip('/')) if u.startswith('/') else os.path.join(os.path.dirname(f), u))) for u in refs):
+                bad.append('%s: 누름 강조색을 끄지 않음' % rel)
+    for rel in fs:
+        if rel.startswith(('_backup', 'scripts', '.git')):
+            continue
+        s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
+        for m in re.finditer(r'(?<!forced-colors):active\b[^{};]{0,200}\{([^{}]{0,300})\}', s):
+            v = re.search(r'(?<![\w-])(?:background(?:-color)?|box-shadow|outline|filter)\s*:(?!\s*(?:none|transparent|0\b|inherit))[^;}]+', m.group(1))
+            if v:
+                bad.append('%s:%d 누르는 동안 칠함 %s' % (rel, s.count('\n', 0, m.start()) + 1, v.group(0)[:60]))
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S32 누를 때 번쩍임 위반 %d건' % len(bad) if bad else 'S32 누를 때 번쩍임 0: %d쪽' % n, '누른 표시는 눌린 단추 자신의 opacity .78 만 씁니다.' if bad else '', bad)
+
+
 def pwa_static(R, root):
     """P01 · P02 · P03. 브라우저 없이 파일만 읽는다(몇 초)"""
     bad = []
@@ -1534,8 +1566,8 @@ def color_spec(root, R):
           'assets/theme-map.json 과 scripts/usan_qa.py 의 CLIP 을 함께 고치세요. 푸시하지 않습니다.' if bad else '', bad)
 
 
-# 승인한 로딩 화면의 지문. 사람이 새 모양을 승인했을 때만 바꾼다(_backup/loader-v33-approved/ 도 함께)
-LOADER_LOCK = '5ff8d9a48b544cc8'
+# 승인한 로딩 화면의 지문. 사람이 새 모양을 승인했을 때만 바꾼다(_backup/loader-v34-approved/ 도 함께)
+LOADER_LOCK = '71aa7c558d40639d'
 
 
 def loader_spec(root, R):
@@ -4505,6 +4537,7 @@ def run(args):
         sign_static(R, root)
         back_static(R, root)
         ask_static(R, root)
+        touch_static(R, root)
         film_clock_static(R, root)
         film_voice_static(R, root)
         films_static(R, root)
@@ -4545,6 +4578,7 @@ def run(args):
         sign_static(R, root)
         back_static(R, root)
         ask_static(R, root)
+        touch_static(R, root)
         film_clock_static(R, root)
         film_voice_static(R, root)
         films_static(R, root)
@@ -4602,6 +4636,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     # C01: 지도는 세계사에 적고 표에는 전쟁(burgundy), 스페셜은 색 값이 틀림, 점토 작품은 어디에도 없음, 작품은 다른 색 영상을 부름
     CLIP['burgundy'][2].append('bad-map'); CLIP['teal'][2].append('bad-3d')
     w('assets/theme-map.json', json.dumps(dict(categories=dict(world=dict(clip='navy', color='#56779B', band='#132336', topic='world', works=['bad-map']), sci=dict(clip='teal', color='#5C8468', band='#102428', topic='science', works=['bad-3d'])))))
+    w('assets/S32.css', '.modal:active{background:#ff0}')
     w('assets/usannote-ask.js', 'module.exports = {AIS: [], LANGS: []};')   # S29: 주소도 링크 속성도 없는 가짜. 나쁜 쪽들은 부르지도 않는다
     w('sw.js', "var MEDIA = /\\.(mp4)$/i; self.addEventListener('install', function () {});")      # P01: mp3 를 빼먹은 서비스 워커. manifest.json 과 사이트맵은 일부러 두지 않는다
     w('favicon.ico', b'', 'wb')                                 # 일반 크롬은 스스로 찾는다. 없으면 정상 페이지에 404 가 찍힌다
@@ -4682,7 +4717,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'timeline': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
-    want = {'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
+    want = {'S32': r'\[S32\].*bad-map\.html: 누름 강조색을 끄지 않음.*S32\.css:1 누르는 동안 칠함 background:#ff0', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
             '404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '홈 한 줄 없음': r'메인.*가로 한 줄 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S18 홈': r'메인.*\[S18\].*⚙ 가 없음', 'S12 셸': r'\[S12\].*usn-shell\.js: 서명', 'S18 작품': r'나쁜 스페셜.*\[S18\].*위 40 · 오른쪽 60', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 언어 칸에 ▾',
@@ -4756,7 +4791,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H10, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S30 과 사진·녹화 S31, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, AI로 더 묻기 S29, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H10, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S30 과 사진·녹화 S31, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, AI로 더 묻기 S29, 누를 때 번쩍임 S32, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     a.add_argument('--events', default='', help='저장소 밖의 사건 연표 JSON 하나만 T08·T09 로 검사(브라우저 없이)')
     a.add_argument('--timeline', action='store_true', help='연표·지도 원본 자료 T03~T07 만 브라우저 없이 빠르게. 심각한 위반이 있으면 종료 코드 1')
     args = a.parse_args()

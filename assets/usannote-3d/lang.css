@@ -34,7 +34,7 @@
 .u3d-langitem .u3d-dot{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:transparent;transition:background .15s,box-shadow .15s}
 .u3d-langitem[aria-checked="true"]{color:var(--u3d-gold);font-weight:800}
 .u3d-langitem[aria-checked="true"] .u3d-dot{background:var(--u3d-gold);box-shadow:0 0 6px rgba(244,201,93,.7)}
-.u3d-langitem:hover,.u3d-langitem:active{background:rgba(244,201,93,.10);color:#ffe9a8}
+.u3d-langitem:active{opacity:.78}@media(hover:hover){.u3d-langitem:hover{background:rgba(244,201,93,.10);color:#ffe9a8}}
 @media (max-width:640px){
   /* 한 줄 헤더 유지: 390px에서도 제목·🌐·자막|클린이 한 줄에 — EN·JA 제목까지 잘림 0으로 맞추는 압축 */
   #u3d-ui .u3d-top{gap:5px}
