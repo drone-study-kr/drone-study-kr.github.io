@@ -4185,11 +4185,11 @@ window.MV2_FIG=function(id,lang,part){
 
 /* ───────── 첫 방문 안내 (박물관 화면용 문구·대상) ───────── */
 var TUT=[
- ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 항해를 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설과 초상을 함께 봅니다.','오른쪽 위 ⚙︎를 누르면 세로·가로 전체화면, 범례, 자막, 그래픽, 카메라 고정이 모두 나옵니다. 두 번 누르면 접힙니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
- ['Drag to turn the globe and pinch to zoom.','Watch follows the voyage for you, Explore lets you pick places, and Study adds text and portraits.','Tap ⚙︎ at the top right for full screen, legend, captions, graphics and camera lock. Double-tap it to close.','Sound starts off. Tap the speaker to turn it on.'],
- ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は航海を自動で追い、探検は地点を選び、学習は解説と肖像を一緒に見ます。','右上の⚙︎を押すと、縦・横の全画面、凡例、字幕、画質、カメラ固定がすべて出てきます。2回押すと閉じます。','音声は最初オフです。スピーカーを押すとオンになります。'],
- ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨航程，探索可自選地點，學習則搭配解說與肖像。','點右上角的⚙︎，可使用直向與橫向全螢幕、圖例、字幕、畫質和固定鏡頭。連按兩下即可收合。','聲音預設關閉，點一下喇叭即可開啟。'],
- ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随航程，探索可自选地点，学习则搭配解说与肖像。','点右上角的⚙︎，可使用竖屏与横屏全屏、图例、字幕、画质和固定镜头。双击即可收起。','声音默认关闭，点一下喇叭即可开启。']];
+ ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 항해를 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설과 초상을 함께 봅니다.','오른쪽 위 ⚙︎의 3D 지구본 회전 스위치로 지구본을 돌리거나 화면을 고정하고, 범례, 자막, 그래픽도 바꿉니다. 전체화면과 화면 회전은 오른쪽 아래 서명 옆 단추로 해요.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
+ ['Drag to turn the globe and pinch to zoom.','Watch follows the voyage for you, Explore lets you pick places, and Study adds text and portraits.','At the top right ⚙︎, the 3D Globe switch turns the globe or fixes the view, along with legend, captions and graphics. Full screen and Rotate are next to the signature at the bottom right.','Sound starts off. Tap the speaker to turn it on.'],
+ ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は航海を自動で追い、探検は地点を選び、学習は解説と肖像を一緒に見ます。','右上の⚙︎の「3D地球儀」スイッチで地球儀を回すか画面を固定し、凡例、字幕、画質も切り替えます。全画面と画面回転は右下の署名の隣のボタンです。','音声は最初オフです。スピーカーを押すとオンになります。'],
+ ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨航程，探索可自選地點，學習則搭配解說與肖像。','右上角⚙︎的「3D 地球儀」開關可轉動地球儀或固定畫面，也能切換圖例、字幕和畫質。全螢幕與旋轉畫面在右下角署名旁的按鈕。','聲音預設關閉，點一下喇叭即可開啟。'],
+ ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随航程，探索可自选地点，学习则搭配解说与肖像。','右上角⚙︎的“3D 地球仪”开关可转动地球仪或固定画面，也能切换图例、字幕和画质。全屏与旋转画面在右下角署名旁的按钮。','声音默认关闭，点一下喇叭即可开启。']];
 function years(){ $$('#steps .step').forEach(function(b){ var i=+b.getAttribute('data-era'), t=String(ROME.scene(i,undefined,true).stepYear||''); var f=t.split(/\s*[~～–—-]\s*/)[0], n=/\d+/.exec(f), c=/세기|世紀|世纪|century/.exec(f); b.setAttribute('data-y',n?(/BC|前/.test(f)?'BC ':'AD ')+n[0]+(c?(c[0]==='century'?'c':c[0]):''):t); }); }
 window.MV2={
   on:function(){ return root.classList.contains('mv2'); },
@@ -16764,11 +16764,11 @@ MOD.push({ id:'generic-text', when:function(EP,has){ return !(EP.ui&&EP.ui.voyag
   var doc=document, root=doc.documentElement, LI=['ko','en','ja','zh-TW','zh-CN'];
   function li(){ return Math.max(0,LI.indexOf(root.getAttribute('lang')||'ko')); }
   var STEP=[
-    ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 장면을 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설 카드를 함께 봅니다.','오른쪽 위 ⚙︎를 누르면 세로·가로 전체화면, 범례, 자막, 그래픽, 카메라 고정이 모두 나옵니다. 두 번 누르면 접힙니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
-    ['Drag to turn the globe and pinch to zoom.','Watch follows the scene for you, Explore lets you pick places, and Study adds the reading cards.','Tap ⚙︎ at the top right for full screen, legend, captions, graphics and camera lock. Double-tap it to close.','Sound starts off. Tap the speaker to turn it on.'],
-    ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は場面を自動で追い、探検は地点を選び、学習は解説カードを一緒に見ます。','右上の⚙︎を押すと、縦・横の全画面、凡例、字幕、画質、カメラ固定がすべて出てきます。2回押すと閉じます。','音声は最初オフです。スピーカーを押すとオンになります。'],
-    ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨場景，探索可自選地點，學習則搭配解說卡片。','點右上角的⚙︎，可使用直向與橫向全螢幕、圖例、字幕、畫質和固定鏡頭。連按兩下即可收合。','聲音預設關閉，點一下喇叭即可開啟。'],
-    ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随场景，探索可自选地点，学习则搭配解说卡片。','点右上角的⚙︎，可使用竖屏与横屏全屏、图例、字幕、画质和固定镜头。双击即可收起。','声音默认关闭，点一下喇叭即可开启。']];
+    ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 장면을 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설 카드를 함께 봅니다.','오른쪽 위 ⚙︎의 3D 지구본 회전 스위치로 지구본을 돌리거나 화면을 고정하고, 범례, 자막, 그래픽도 바꿉니다. 전체화면과 화면 회전은 오른쪽 아래 서명 옆 단추로 해요.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
+    ['Drag to turn the globe and pinch to zoom.','Watch follows the scene for you, Explore lets you pick places, and Study adds the reading cards.','At the top right ⚙︎, the 3D Globe switch turns the globe or fixes the view, along with legend, captions and graphics. Full screen and Rotate are next to the signature at the bottom right.','Sound starts off. Tap the speaker to turn it on.'],
+    ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は場面を自動で追い、探検は地点を選び、学習は解説カードを一緒に見ます。','右上の⚙︎の「3D地球儀」スイッチで地球儀を回すか画面を固定し、凡例、字幕、画質も切り替えます。全画面と画面回転は右下の署名の隣のボタンです。','音声は最初オフです。スピーカーを押すとオンになります。'],
+    ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨場景，探索可自選地點，學習則搭配解說卡片。','右上角⚙︎的「3D 地球儀」開關可轉動地球儀或固定畫面，也能切換圖例、字幕和畫質。全螢幕與旋轉畫面在右下角署名旁的按鈕。','聲音預設關閉，點一下喇叭即可開啟。'],
+    ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随场景，探索可自选地点，学习则搭配解说卡片。','右上角⚙︎的“3D 地球仪”开关可转动地球仪或固定画面，也能切换图例、字幕和画质。全屏与旋转画面在右下角署名旁的按钮。','声音默认关闭，点一下喇叭即可开启。']];
   if (window.MV2 && MV2.tut) MV2.tut.steps=function(){ return STEP[li()]; };
   var AR=['장면의 지점','Places in this scene','この場面の地点','本場景地點','本场景地点'], RE=/^(.*?\S)\s+((?:BC|AD|紀元[前後]|西元前?|公元前?)\s?\d[\d.~\-–—\/·]*年?|\d[\d.~\-–—\/·]*年)$/;
   function fix(){ var ol=doc.querySelector('#mvStops ol'); if(!ol) return; if(ol.getAttribute('aria-label')!==AR[li()]) ol.setAttribute('aria-label',AR[li()]);
