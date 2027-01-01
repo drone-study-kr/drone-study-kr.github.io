@@ -353,7 +353,9 @@ var PATHU='uniform highp sampler2D uPath;\n'+
 'vec3 at(float r,float s,out vec3 T){s=clamp(s,0.,1.);vec3 P=at0(r,s),d=at0(r,min(s+.008,1.))-at0(r,max(s-.008,0.));vec3 e=normalize(cross(vec3(0,1,0),P));T=normalize(d+e*1e-6);return P;}\n';
 
 /* mountain shading: a shaded-relief picture when geo.relief is given, the procedural ridges otherwise */
-var REL='uniform sampler2D uRel;uniform vec4 uRB;uniform float uRK;\n'+
+/* 2027-01-01 · 땅결: 영토 색이 한 가지 물감처럼 보이지 않도록 바위 · 흙의 결(soil.webp)로 빛과 그늘을 넣는다. 확대 배율에 맞춰 두 단계를 섞으므로 어느 거리에서도 결의 크기가 같다 */
+var REL='uniform sampler2D uRel;uniform vec4 uRB;uniform float uRK;uniform sampler2D uSoil;\n'+
+'vec3 soil(vec3 k,vec2 L,float st){float alt=max(length(uE)-1.,.01),lv=log2(alt*26.),b=fract(lv),s0=exp2(-floor(lv));vec2 q=vec2(L.x*.66,-L.y);vec3 a=mix(texture(uSoil,q*s0*.50+.37).rgb,texture(uSoil,q*s0*.25+.11).rgb,b),c=texture(uSoil,q*s0*.085+.63).rgb;vec2 n=(a.xy*2.-1.)*.85+(c.xy*2.-1.)*.38;float ao=a.z*.6+c.z*.4,d=dot(n,vec2(-.72,.70));float l=dot(k,vec3(.30,.55,.15));k=mix(vec3(l),k,mix(.78,.96,ao));return k*clamp(1.+d*1.25*st,.40,1.9)*mix(1.,mix(.58,1.22,smoothstep(.25,.75,ao)),st);}\n'+
 'vec2 relief(vec2 L,float gain){gain*=mix(.70,1.,smoothstep(.18,.60,length(uE)-1.))*mix(.22,1.,smoothstep(.04,.17,length(uE)-1.));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
 'if(uRK>.5){float g=(texture(uRel,vec2(q.x,1.-q.y)).r-.502)*m;return vec2(clamp(1.+g*2.6*gain,.30,2.3),clamp(.16+max(g,0.)*2.2,0.,1.));}'+
 'vec4 r=mix(vec4(.5,.5,.18,0),texture(uRel,q),m);vec2 g=(r.xy-.5)*2.;return vec2(clamp(1.+dot(g,vec2(-.72,.70))*1.5*gain,.32,2.1),r.z);}\n';
@@ -444,7 +446,7 @@ HEAD+CAMU+REL+'in vec2 vL;uniform sampler2D uCoast;uniform float uLit;out vec4 o
 'float dry=smoothstep(35.,27.,vL.y)*smoothstep(8.,16.,vL.y);'+
 'vec3 k=mix(vec3(.030,.031,.032),vec3(.050,.040,.029),dry);k=mix(k,vec3(.115,.108,.100),smoothstep(.35,.95,rl.y)*.75);'+
 'k*=mix(1.35,.92,smoothstep(.55,.95,c));float nv=max(dot(N,normalize(uE-N)),0.);'+
-'o=vec4(gy(k*rl.x*day(N)*mix(.45,1.1,smoothstep(0.,.8,nv))*uLit,0.),1);}'],
+'k=soil(k,vL,.6);o=vec4(gy(k*rl.x*day(N)*mix(.45,1.1,smoothstep(0.,.8,nv))*uLit,0.),1);}'],
 /* who holds what: three signed-distance fields (axis, allies, soviet) per date; two dates are blended, so a front slides instead of jumping */
 ctl:[HEAD+CAMU+'layout(location=0)in vec2 a;out vec2 vL;void main(){vL=a;gl_Position=proj(sph(a));}',
 HEAD+CAMU+NOISE+REL+'in vec2 vL;uniform sampler2D uA0,uB0,uA1,uB1,uA2,uB2;uniform vec4 uD0,uD1,uD2;uniform vec3 uK;uniform vec4 uW0,uW1,uW2;/* war with allies, with soviets (before, after) */\n'+
@@ -458,7 +460,7 @@ HEAD+CAMU+NOISE+REL+'in vec2 vL;uniform sampler2D uA0,uB0,uA1,uB1,uA2,uB2;unifor
 'float m=max(d.x,max(d.y,d.z));float gs=max(dp,1e-4);float wa=gs*(1.3+5.*act);float own=min(max(A.x,max(A.y,A.z)),max(B.x,max(B.y,B.z)));float al=max(smoothstep(-wa,wa,m),smoothstep(-wa,wa,own));'+
 'vec3 e=exp((d-m)/(gs*(1.2+7.*act)));e/=e.x+e.y+e.z;float tx=fbm(P*34.);float g=clamp(.5+(tx-.48)*.7,0.,1.);'+
 'vec3 c=e.x*mix(uP0,uP1,g)+e.y*mix(uQ0,uQ1,g)+e.z*mix(uR0,uR1,g);vec2 rl=relief(vL,.80);float nv=max(dot(P,normalize(uE-P)),0.);'+
-'c*=clamp(rl.x,.42,1.8)*mix(.42,1.,day(P))*mix(.55,1.08,smoothstep(0.,.75,nv));'+
+'c=soil(c,vL,.72);c*=clamp(rl.x,.42,1.8)*mix(.42,1.,day(P))*mix(.55,1.08,smoothstep(0.,.75,nv));'+
 /* the line where two sides touch */
 'float fw=clamp(uDist*.13,.02,.17);vec2 f2=vec2(d.x-d.y,d.x-d.z),fg=fwidth(vec2(d0.x-d0.y,d0.x-d0.z))/uPxS,q=f2/clamp(fg,vec2(.7*dp),vec2(2.6*dp)),s=vec2(d.x+d.y,d.x+d.z);vec2 tch=(1.-smoothstep(fw*2.2,fw*5.,abs(s)))*war;'+
 'float lw=2.+1.6*act;float ln=max(exp(-q.x*q.x/lw/lw)*tch.x,exp(-q.y*q.y/lw/lw)*tch.y),halo=max(exp(-abs(q.x)/(13.+11.*act))*tch.x,exp(-abs(q.y)/(13.+11.*act))*tch.y);'+
@@ -472,7 +474,7 @@ HEAD+CAMU+NOISE+WAVE+REL+'in vec2 vL;uniform vec4 uA0,uA1,uA2,uB0,uB1,uB2;/* rgb
 'void main(){vec3 P=sph(vL);if(dot(P,uE)<1.)discard;float n=fbm(P*34.);vec2 w=wave(P,vn(P*70.));float dR=distance(P,uCapP);'+
 'float aA=uA0.a,aB=uB0.a,al=mix(aA,aB,w.x)*edgeFade(vL);float heat=w.y*max(aA,aB)*edgeFade(vL);al=max(al,min(heat,.88));if(al<.003)discard;'+
 'vec3 kA=mat(uA0,uA1,uA2,n,dR),kB=mat(uB0,uB1,uB2,n,dR);if(aB<.001)kB=kA;if(aA<.001)kA=kB;aA=max(aA,.001);aB=max(aB,.001);vec3 k=mix(kA*aA,kB*aB,w.x)/mix(aA,aB,w.x);vec2 rl=relief(vL,.80);'+
-'float nv=max(dot(P,normalize(uE-P)),0.);k*=clamp(rl.x,.42,1.8)*mix(.35,1.,day(P))*mix(.55,1.08,smoothstep(0.,.75,nv));'+
+'float nv=max(dot(P,normalize(uE-P)),0.);k=soil(k,vL,.72);k*=clamp(rl.x,.42,1.8)*mix(.35,1.,day(P))*mix(.55,1.08,smoothstep(0.,.75,nv));'+
 'float sp=mix(1.,smoothstep(.40,.70,fbm(P*120.+3.))*1.6,uB2.y);k+=uHot*w.y*.30*sp;o=vec4(gy(k*uLit,uKeep)*al,al);}'],
 line:[HEAD+CAMU+'layout(location=0)in vec4 ab;uniform float uPx;out vec2 vL;out float vX;\n'+
 'void main(){vec2 c=vec2(gl_VertexID&1,gl_VertexID>>1);vec4 A=proj(sph(ab.xy)),B=proj(sph(ab.zw));vec2 s=vec2(960,540);'+
@@ -533,7 +535,7 @@ relief:[VQ,HEAD+NOISE+'in vec2 vN;out vec4 o;uniform vec4 uM[14];uniform vec2 uM
 /* ============================================================
    4 · GPU SETUP
    ============================================================ */
-function boot(geo,tl,img,units){
+function boot(geo,tl,img,units,soilI){
 compileTimeline(tl);
 var gl=cv.getContext('webgl2',{stencil:true,antialias:true,preserveDrawingBuffer:true,alpha:false,powerPreference:'high-performance'});
 if(!gl)throw new Error('WebGL2 is not available');
@@ -939,6 +941,8 @@ if(img){var MX=gl.getParameter(gl.MAX_TEXTURE_SIZE);if(PH<=720)MX=Math.min(MX,/M
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);var bb=geo.relief.bbox;RELB=[bb[0],bb[1],bb[2]-bb[0],bb[3]-bb[1]];RELK=1;}
 var FADE=geo.fade||[24,28,47,50];
+/* 땅결 그림을 못 받으면 고른 회색 한 점(결 없음)으로 둔다 */
+var soilT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,soilT);if(soilI){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,soilI);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);}else{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);}
 
 /* ============================================================
    5 · TYPE  (drawn once to textures, so it is part of every canvas grab)
@@ -1069,12 +1073,12 @@ function render(t){var WK=WAR?WAR.tick(t):0,OLD=FILM&&!(WAR&&WAR.owns(t));if(OLD
   gl.bindFramebuffer(gl.FRAMEBUFFER,sceneMS);gl.stencilMask(255);gl.clearStencil(0);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.STENCIL_BUFFER_BIT);
   use('sky');camU(v);tex('uCoast',coastTex,0);set('uLit',1);set('uG',G);set('uGa',1);set('uSeaK',SEAK);quad();
   gl.enable(gl.STENCIL_TEST);gl.stencilFunc(gl.ALWAYS,1,255);gl.stencilOp(gl.KEEP,gl.KEEP,gl.REPLACE);
-  use('land');camU(v);tex('uRel',rel.t,0);tex('uCoast',coastTex,1);set('uRB',RELB);set('uRK',RELK);set('uLit',1);gl.bindVertexArray(landVAO);gl.drawArrays(gl.TRIANGLES,0,landN);
+  use('land');camU(v);tex('uSoil',soilT,8);tex('uRel',rel.t,0);tex('uCoast',coastTex,1);set('uRB',RELB);set('uRK',RELK);set('uLit',1);gl.bindVertexArray(landVAO);gl.drawArrays(gl.TRIANGLES,0,landN);
   gl.stencilMask(0);gl.stencilOp(gl.KEEP,gl.KEEP,gl.KEEP);gl.stencilFunc(gl.EQUAL,1,255);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   if(TRK.eu){var FR=['eu','pa','wo'].map(function(n){var T=TRK[n],s=frontAt(T,f);return{T:T,k:s.k,A:field(T,s.a),B:field(T,s.b),w:warOf(s.a).concat(warOf(s.b))};});FR=FR.map(function(e,i){return e;});
-    use('ctl');camU(v);tex('uRel',rel.t,0);set('uRB',RELB);set('uRK',RELK);set('uDist',v.d);set('uPxS',PH/1080);set('uK',FR.map(function(e){return e.k;}));FR.forEach(function(e,i){tex('uA'+i,e.A,1+i*2);tex('uB'+i,e.B,2+i*2);set('uD'+i,[e.T.b[0],e.T.b[1],e.T.b[2]-e.T.b[0],e.T.b[3]-e.T.b[1]]);set('uW'+i,e.w);});
+    use('ctl');camU(v);tex('uSoil',soilT,8);tex('uRel',rel.t,0);set('uRB',RELB);set('uRK',RELK);set('uDist',v.d);set('uPxS',PH/1080);set('uK',FR.map(function(e){return e.k;}));FR.forEach(function(e,i){tex('uA'+i,e.A,1+i*2);tex('uB'+i,e.B,2+i*2);set('uD'+i,[e.T.b[0],e.T.b[1],e.T.b[2]-e.T.b[0],e.T.b[3]-e.T.b[1]]);set('uW'+i,e.w);});
     set('uP0',PWR.ax.c0);set('uP1',PWR.ax.c1);set('uQ0',PWR.al.c0);set('uQ1',PWR.al.c1);set('uR0',PWR.su.c0);set('uR1',PWR.su.c1);set('uHot',[2.6,1.05,.26]);gl.bindVertexArray(landVAO);gl.drawArrays(gl.TRIANGLES,0,landN);}
-  use('terr');camU(v);tex('uRel',rel.t,0);set('uRB',RELB);set('uRK',RELK);set('uLit',1);set('uGold',gold);set('uCapP',RP);gl.bindVertexArray(terVAO);
+  use('terr');camU(v);tex('uSoil',soilT,8);tex('uRel',rel.t,0);set('uRB',RELB);set('uRK',RELK);set('uLit',1);set('uGold',gold);set('uCapP',RP);gl.bindVertexArray(terVAO);
   var L=[];TER.forEach(function(T){var k=live(T,f);if(!k)return;L.push([T,k]);var a=STATE[k[0].st],b=STATE[k[1].st];stU('uA',a);stU('uB',b);var h=k[1].st==='neutral'?a.hot:b.hot,hk=k[1].heat==null?1:k[1].heat;set('uKeep',keep.indexOf(k[1].st)>=0?1:0);set('uHot',[h[0]*hk,h[1]*hk,h[2]*hk]);set('uO',k[1].O);set('uW',[k[1].t,k[1].dir,k[1].far,k[1].dur]);gl.drawArrays(gl.TRIANGLES,T.v0,T.vn);});
   /* influence: strong on land, a breath of it on the water */
   if(INF.length){use('infl');camU(v);tex('uRel',rel.t,0);set('uRB',RELB);set('uRK',RELK);gl.bindVertexArray(DISC.v);[[1,.80,0],[0,.20,1]].forEach(function(m){gl.stencilFunc(gl.EQUAL,m[0],255);INF.forEach(function(i){if(i.P.sea&&!m[2])return;if(f<i.t0||f>i.out+2.2||t<HK.dur)return;if(dot(i.O,v.E)<1.-i.r*1.6)return;var g=ss(i.t0-.4,i.t0+i.d,f),k=1-ss(i.out,i.out+2.2,f),h=i.P.hot||[1.6,.7,.25];
@@ -1199,8 +1203,9 @@ function run(tl){
   var fonts=(tl.fonts||window.__FONTS||[]).map(function(f){var F=new FontFace(f.family,'url('+f.src+')',{weight:String(f.weight||500),style:f.style||'normal'});return F.load().then(function(x){document.fonts.add(x);});});
   var pic=g.relief&&g.relief.src?new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){no(new Error('relief picture could not be read'));};i.src=g.relief.src;}):Promise.resolve(null);
   var um=new Promise(function(ok,no){(function get(k){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){if(k<2)setTimeout(function(){get(k+1);},400);else no(new Error('모형 그림을 읽지 못했습니다'));};i.src='assets/war-engine/units.webp?v=1.0'+(k?'&r='+k:'');})(0);});
-  Promise.all([pic,um].concat(fonts)).then(function(r){
-    renderFn=boot(g,tl,r[0],r[1]);
+  var so=new Promise(function(ok){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src='assets/war-engine/soil.webp?v=1.0';});
+  Promise.all([pic,um,so].concat(fonts)).then(function(r){
+    renderFn=boot(g,tl,r[0],r[1],r[2]);
     var q=new URLSearchParams(location.search),qt=q.get('t'),sc=+q.get('scene');
     if(pendingSeek==null&&qt!==null&&qt!==''&&isFinite(+qt))pendingSeek=+qt;
     if(pendingSeek==null&&sc>0&&window.__INFO.scenes[sc-1])pendingSeek=window.__INFO.scenes[sc-1].start;

@@ -43,13 +43,15 @@ FLOOR = dict(mosaic=1.5,              # 격자 계단: 대항해시대 1.01, 이
              flat_mat=.60,            # 조명 받는 면 가운데 Lambert·Basic 비율
              bright=.25)              # 어두운 면이 이보다 적으면서 재질 점수도 절반 아래
 
-EXTRA = ['korea-3d-hub.html']         # usan_qa.discover() 목록에 없는 3D 쪽
+EXTRA = ['korea-3d-hub.html', 'ww2-3d.html']         # usan_qa.discover() 목록에 없는 3D 쪽
 # 주소로 장면을 고르는 방식이 다른 편. 나머지는 ?t=초 (엔진이 알려 주는 전체 길이의 비율)
 SCENES = {
     'museum/silkroad-trade-3d.html': ['', '&scene=1', '&scene=4', '&scene=7', '&ground=desert', '&ground=changan', '&ground=samarkand'],   # 뒤의 셋은 지상 무대
     'museum/naval-battles-12-3d.html': ['', '&t=30', '&battle=trafalgar&t=20', '&battle=midway&t=20'],
     'museum/world-architecture-3d.html': ['', '&t=8', '&t=20', '&t=32', '&t=44'],
     'specials/stardust-3d.html': [''],
+    # 2차 세계대전 3D: 울트라 명장면 4곳(장면마다 한두 컷)과 부대 마커가 보이는 지구본 2곳
+    'ww2-3d.html': [''] + ['&gfx=ultra&war=full&t=%s' % t for t in (84, 295.5, 299.5, 335.3, 431.5, 436.5)] + ['&gfx=std&t=222', '&gfx=std&t=394'],
     'korea-3d-hub.html': ['', '&era=4', '&era=9', '&era=15'],
 }
 FRACTIONS = (.1, .24, .4, .56, .72, .88)
@@ -198,6 +200,7 @@ async def shoot(b, base, path, q, hook, wait):
         p = await c.new_page()
         await p.goto('%s/%s?clean=1%s' % (base, path, q), wait_until='load', timeout=120000)
         await p.wait_for_function("!document.getElementById('usLoader') && !document.documentElement.classList.contains('us-boot')", timeout=wait * 1000)
+        await p.wait_for_function("!document.querySelector('script[src*=\"war-film.js\"]') || window.__READY && !(window.__WAR && window.__WAR.pending)", timeout=wait * 1000)   # 명장면을 세우는 동안에는 기다린다
         t0, im, fm = time.time(), None, None
         while True:                                           # 어두운 첫 화면·자체 로딩이 걷힐 때까지
             await p.wait_for_timeout(2600)

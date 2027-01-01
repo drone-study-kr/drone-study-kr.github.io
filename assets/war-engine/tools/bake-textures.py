@@ -64,3 +64,6 @@ col = np.stack([.52 + .07 * a + .06 * b2 + .03 * f2, .49 + .07 * a + .06 * b2 + 
 save(6, col, 1.3 * a + 1.3 * b2 + .5 * f2 + 1.6 * st, 1.3, .84 - .06 * a)
 # 7 무늬 없음
 a, b2 = fbm(6, 6, .55, 71), fbm(90, 3, .7, 72); save(7, g3(.5 + .035 * a + .03 * b2), .4 * a + .35 * b2, .7, .5 + .06 * a + .05 * b2)
+# 지구본 땅결(soil.webp 512×512): 법선 x·y, 틈새 그늘. 영토 색 밑에 깔려 가까이 가도 결이 남는다
+r1, r2 = 1 - np.abs(fbm(4, 6, .55, 81)), fbm(9, 6, .6, 82); h = 1.5 * r1 + .8 * r2; nx, ny = normal(h, 3.2); cav = np.clip(.5 + .22 * (h - ndi.gaussian_filter(h, 18, mode='wrap')) + .09 * r2, 0, 1)
+Image.fromarray((np.clip(np.stack([nx * .5 + .5, ny * .5 + .5, cav], 2), 0, 1) * 255).astype('uint8')).resize((512, 512), Image.LANCZOS).save(f'{out}/../soil.webp', quality=88, method=6)

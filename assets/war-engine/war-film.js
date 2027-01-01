@@ -48,6 +48,8 @@ W.USN_WARFILM = function (gl, list, H, isPlaying, redraw) {
   gl.canvas.addEventListener('webglcontextlost', function () { if (!E && state !== 'busy') return; bad(gpuDied && performance.now() - gpuDied < 15000 ? 1 : E && E.name === 'WebGPU' || state === 'busy' && !skipGPU ? 1 : 2); var v = new URL(location.href); v.searchParams.set('t', cur.toFixed(2)); v.searchParams.delete('scene'); try { history.replaceState(null, '', v.href); if (isPlaying()) sessionStorage.setItem('u3d_resume', '1'); } catch (e) {} setTimeout(function () { location.reload(); }, 1200); });
   API = {
     list: list, alpha: alpha, get ultra() { return ultra; }, get state() { return state; }, get renderer() { return E ? E.name : ''; }, get engine() { return E; }, get ready_kind() { return ready; },
+    /* 지금 보는 자리의 명장면을 아직 세우는 중인가(검사와 녹화가 기다릴 때 본다) */
+    get pending() { var i = find(cur); return !!(ultra && i >= 0 && cur > list[i].a && state !== 'dead' && !dead[list[i].kind] && ready !== list[i].kind); },
     /* 이 시각의 옛 무대(war-cine)를 대신 맡는가. 맡는 동안 옛 무대는 쉬고, 고장이면 옛 무대가 나온다 */
     owns: function (t) { if (!ultra || state === 'dead' || STILL) return false; var i = find(t); return i >= 0 && !dead[list[i].kind] && t > list[i].a - 60; },
     set: function (on, keep) { ultra = !!on; if (keep) try { localStorage.setItem(KEY, on ? 'ultra' : 'std'); } catch (e) {} if (on) { if (state === 'dead') { state = 'idle'; tries = 0; dead = {}; } API.tick(cur); } else { kill(); if (state === 'on') state = 'idle'; } if (!isPlaying()) redraw(); },
