@@ -1357,7 +1357,7 @@ def pwa_static(R, root):
 
 # C01 매핑표. 인트로·아웃트로 파일 이름 usannote_… 에 드는 색 이름 → (색, 딥 틴트, 작품). 색을 정하는 곳은 assets/theme-map.json 이고, 이 표는 그것이 몰래 바뀌지 않았는지 보는 짝이다
 CLIP = {
-    'navy': ('#56779B', '#132336', ['exploration-map', 'world-civ-map', 'history-map']),
+    'navy': ('#56779B', '#132336', ['exploration-map', 'world-civ-map', 'history-map', 'mongol-empire-map']),
     'burgundy': ('#A3625A', '#2A1716', ['alexander-map', 'crusades-map', 'ww1-map', 'ww2-map', 'roman-empire-map', 'naval-battles-12-3d', 'chibi-battle-3d']),
     'purple': ('#84709A', '#1F1829', ['bible-map', 'stardust-3d', 'cosmic-zoom']),
     'teal': ('#46858C', '#102428', ['100-inventions-3d', 'first-ocean-crossings-3d', '20000-leagues-3d']),
@@ -2523,7 +2523,10 @@ async def back_spec(pw, args, R, base, pg):
             if kind == 'work' and await p.evaluate("() => !document.querySelector('#uwb [data-u=book]')"):
                 cases = [x for x in cases if x[0] != '단어장']   # 단어장이 없는 편(폭풍 바다 쇼케이스)
                 good.append('단어장 없는 편')
-            if kind == 'map' and await p.evaluate("() => { const F = window.USN_FILMS; return !F || !F.set.some(k => F.films[k].yt); }"):
+            if kind == 'map' and await p.evaluate("() => !document.querySelector('.usn-films-b') && !document.querySelector('script[src*=\"usn-films.js\"]')"):
+                cases = [x for x in cases if not x[0].startswith('추천 영화')]   # 추천 영화를 싣지 않는 편은 영화 항목만 건너뛴다(사람이 승인). 영화 파일을 부르는데 단추가 없으면 그대로 검사해 실패한다
+                good.append('추천 영화 없는 편')
+            elif kind == 'map' and await p.evaluate("() => { const F = window.USN_FILMS; return !F || !F.set.some(k => F.films[k].yt); }"):
                 cases = [('추천 영화', [_c('.usn-films-b')], 1, [('Esc', 'esc')]) if x[0].startswith('추천 영화') else x for x in cases]   # 공식 예고편이 없는 편은 목록만 뜬다
             for name, steps, n, ways in cases:
                 await show(steps)
