@@ -34,9 +34,9 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="/manifest.json">
-<script async src="assets/usannote-logo-live.js?v=2.9.2"></script>
+<script async src="assets/usannote-logo-live.js?v=3.1.1"></script>
 <link rel="preload" href="assets/theme-map.json?v=9" as="fetch" crossorigin>
-<script async src="assets/usannote-loader.js?v=3.0.5" data-home></script>
+<script async src="assets/usannote-loader.js?v=3.2.1" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
@@ -400,7 +400,7 @@ html[data-theme="dark"] .theme-pop{box-shadow:0 14px 34px rgba(0,0,0,.55)}
 .about-ov{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(8,18,32,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:aboutFade .18s ease}
 .about-ov[hidden]{display:none}
 .about-card{position:relative;min-width:0;width:100%;max-width:404px;max-height:calc(100dvh - 36px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:26px 22px 20px;box-shadow:0 24px 60px rgba(0,0,0,.4);animation:aboutIn .22s cubic-bezier(.2,.8,.25,1)}
-.about-badge{width:46px;height:46px;border-radius:14px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;line-height:1;margin-bottom:12px}
+
 .about-title{margin:0 0 10px;padding-right:38px;font-size:20px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
 .about-body{margin:0;font-size:15px;line-height:1.85;color:var(--ink);font-weight:600;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
 .about-audio{margin-top:16px;width:100%;min-height:48px;border-color:var(--line);font-size:14.5px}
@@ -881,9 +881,8 @@ html[data-theme="dark"] .site-toast{background:#e9f1fb;color:#0b1420}
 .foot-filter{margin:6px 0 0;text-align:center;font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.5;letter-spacing:-.015em}
 
 /* ── 우산노트 소개 모달: B v4 + 골드 림 배지 · 문단 줄바꿈 유지 ── */
-.about-badge{width:48px;height:48px;padding:0;border-radius:14px;border:2.5px solid #D9A726;background:#0E1E36;overflow:hidden;
-  box-shadow:0 6px 16px rgba(14,30,54,.22), inset 0 0 0 1.5px rgba(244,201,93,.25)}
-.about-badge svg.bm-svg{display:block;width:100%;height:100%;border-radius:11px}
+
+
 .about-body{white-space:pre-line}
 
 /* ── ✂️ 2026-12-27: 짧은 카드 제목 · 연도 배지↔[자세히 ▾]/[접기 ▲] 겹침 0px · 헤더/탭 슬림 + 간격 타이트 ── */
@@ -934,13 +933,13 @@ html[data-theme="dark"] .site-toast{background:#e9f1fb;color:#0b1420}
 /* ── 2026-12-27: 푸터 다중 교차검증 · 홈 화면 추가/북마크 버튼 · 미니 우산 마크 · 헤더 2줄 풀폭 · 대>중>소 탭 위계 · 연도 배지 고정폭 ── */
 
 /* ① 미니 우산 마크 (B v4 + 골드 림) — 푸터 첫 줄 · 설정 '우산노트 소개' */
-.u-mark{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;border:1.5px solid #D9A726;background:#0E1E36;box-sizing:border-box;border-radius:7px}
-.u-mark svg{display:block;width:100%;height:100%}
-.u-mark .bm-rain > g{animation:none}
-.foot-mark{width:22px;height:22px;box-shadow:0 2px 6px rgba(14,30,54,.18)}
+
+
+
+
 .brandfoot-row{display:flex;align-items:center;justify-content:center;gap:6px;margin:0}
 .brandfoot-row .brandfoot{margin:0;min-width:0}
-.tp-about-mark{width:20px;height:20px;border-radius:6px}
+
 .theme-pop .tp-about{gap:6px}
 .tp-about-lbl{min-width:0}
 
@@ -1087,7 +1086,7 @@ html[data-lang="ko"] .foot-ai{text-wrap:initial}
 /* ── 푸터 인장 (#40384 · #40389): 미니 우산 마크를 brandfoot 줄에서 빼고 맨 아래 중앙 낙관으로 ── */
 .brandfoot{text-align:center;margin:0;padding:0 2px}
 .foot-seal{display:flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;padding:0}
-.foot-seal .u-mark.foot-mark{width:22px;height:22px;border-radius:7px;border-width:1.5px;box-shadow:0 2px 6px rgba(14,30,54,.18);opacity:.96}
+
 /* ── (구) 푸터 낙관 스타일 ── */
 .foot-invite{gap:2px 6px}
 .foot-invite .fi-ico{flex:0 0 auto;display:block;overflow:visible}
@@ -1354,7 +1353,7 @@ html:not([data-lang="ko"]) .tp-color-reset,html:not([data-lang="ko"]) .tp-custom
 .theme-pop .tp-about{margin-top:5px;padding-top:4px;min-height:32px;font-size:12.5px;border-radius:9px}
 .theme-pop .tp-about.tp-notice{min-height:32px}
 .theme-pop .tp-notice-ico{width:18px;height:18px}
-.theme-pop .tp-about-mark{width:18px;height:18px}
+
 
 /* 🎨 내 테마 색 적용: html[data-ua-accent="1"]에 JS가 --ua-ac* 값을 계산해 넣음 (명암 4.5:1 자동 확보) */
 html[data-ua-accent="1"]{
@@ -1428,8 +1427,7 @@ html:not([data-lang="ko"]) .to-top{letter-spacing:0}
 
 /* ③ 낙관(우산 마크 B v4 + 골드 림) — 네이비 위에서도 또렷하게 */
 footer .foot-seal{margin-top:14px}
-footer .foot-seal .u-mark.foot-mark{background:var(--ftr-seal-bg);border-color:#D9A726;opacity:1;
-  box-shadow:0 0 0 1px rgba(244,201,93,.22),0 3px 10px rgba(0,0,0,.45)}
+
 footer .foot-seal .brandfoot{color:var(--ftr-sub)}
 
 /* ③-b 상표출원 표시 (2026-12-28) — 낙관 줄 아래 얇고 정갈한 1줄 · 등록 전이므로 등록상표 기호 없이 출원번호만 */
@@ -1486,7 +1484,7 @@ footer .foot-invite{margin-top:3px}
 .theme-pop .tp-about-row .tp-about.tp-notice{min-height:34px}
 .theme-pop .tp-about-row .tp-about:hover{background:var(--soft);border-color:var(--navy2)}
 .theme-pop .tp-about-row .tp-about:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.theme-pop .tp-about-row .tp-notice-ico,.theme-pop .tp-about-row .tp-about-mark{flex:0 0 auto;width:17px;height:17px}
+.theme-pop .tp-about-row .tp-notice-ico{flex:0 0 auto;width:17px;height:17px}
 html:not([data-lang="ko"]) .theme-pop .tp-about-row .tp-about{font-size:11px;gap:4px;padding:0 4px}
 html[data-lang="ja"] .theme-pop .tp-about-row .tp-about{font-size:10.5px;gap:3px;letter-spacing:0}
 /* ⚙ 설정 팝오버: 홈 화면에 추가 / 북마크에 추가 — 공지사항|소개 아래 한 줄 풀폭(5단 미니멀 유지 · 라벨은 pwaLabelSet이 5개국어로 갱신) */
@@ -1532,7 +1530,7 @@ html[data-ua-accent="1"] .site-toast{background:var(--ua-ac-deep)}
 :root,html[data-theme="light"],html[data-theme="dark"],html[data-theme="pink"],html[data-theme="orange"]{--gld-line-hdr:rgba(217,178,95,.68);--gld-line-strong:rgba(217,178,95,.72);--gld-line-soft:rgba(217,178,95,.58)}
 html[data-ua-accent="1"]{--gld-line-hdr:var(--ua-ac-gldline);--gld-line-strong:var(--ua-ac-gldline);--gld-line-soft:var(--ua-ac-gldline)}
 .brandrow .brand-mark{box-shadow:0 0 14px rgba(217,178,95,.28),0 0 0 1px rgba(244,201,93,.34),0 0 0 4px var(--hdr-mark-glow),0 8px 18px var(--hdr-mark-sh),inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1.5px rgba(244,201,93,.26)}
-footer .foot-seal .u-mark.foot-mark{box-shadow:0 0 14px rgba(217,178,95,.28),0 0 0 1px rgba(244,201,93,.22),0 3px 10px rgba(0,0,0,.45)}
+
 .brandtop .hdr-tools .lang-pill,.brandtop .hdr-tools .gear-btn{border-color:var(--gld-line-hdr)}
 .catbar .cat[aria-selected="true"],.catbar .cat[aria-selected="true"]:hover,.catbar .cats.cats-many .cat[aria-selected="true"],.catbar .cats.cats-many .cat[aria-selected="true"]:hover{border:1px solid var(--gld-line-hdr);box-shadow:inset 0 0 0 1px rgba(244,201,93,.10)}
 footer .cross{border-color:var(--gld-line-strong)}
@@ -1715,6 +1713,9 @@ html.usan-splash-lock,html.usan-splash-lock body{overflow:hidden!important}
 @media (prefers-reduced-motion:reduce){#usanSplash{transition:none}}
 </style>
 <style id="hs-style">
+/* 설정 줄과 소개 창의 우산: 투명 라이브 우산(테두리·배경 없음). 흰 창에서는 흰 선이 보이지 않아 글자색으로 긋는다 */
+.um-row{ --usan-line:var(--ink); width:34px; margin:-6px 0; flex:0 0 auto; }
+.um-about{ --usan-line:var(--ink); display:block; width:96px; margin:0 0 8px -14px; }
 /* ☔ 2026-12-27 헤더 로고 0·1 골드 스파크(Canvas) + 헤더·푸터 배너 0·1 보석 한 방울(배경 레이어) */
 .brandrow .brand-mark.hs-mark{--ms:70px; --u:calc(var(--ms) / 70); position:relative; display:block; flex:0 0 auto; box-sizing:border-box; padding:0; text-decoration:none}
 .brandrow .brand-mark.hs-mark:focus-visible{outline:2px solid #F4C95D;outline-offset:3px}
@@ -4240,7 +4241,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=19">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=26">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.3">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [단어장 | ⚙ 설정 / 멍 때리기 배경화면 | 언어]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
@@ -4309,17 +4310,6 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 @media (max-width:370px){ html[data-theme] body header.top #hdrCapsule{ --cs:52px; margin:0 0 0 6px!important; } html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:7.5px!important; } }
 @media (max-width:340px){ html[data-theme] body header.top #hdrCapsule{ --cs:48px; } html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:6.5px!important; } }
 @media (min-width:640px){ html[data-theme] body header.top #hdrCapsule{ --cs:60px; margin-left:10px!important; } html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn) > svg{ width:17px!important; height:17px!important; } }
-/* 2027-01-01: 헤더 공유 아이콘. 순서는 [공유][🔍][⚙]. 모양은 공용 셸의 공유(usn-shell.js I.share)와 같은 한 줄 선, 동작은 푸터 [공유]와 같은 sharePage()
-   · 칸 30px 은 ⚙ · 🔍 와 같다. 오른쪽 끝은 ⚙ 오른쪽 끝에서 85px(⚙ 30 + 틈 9 + 🔍 30 + 🔍 의 누르는 자리 16, S24). ⚙ 메뉴를 펼치면(S26) 🔍 처럼 물러났다가 접으면 돌아온다
-   · 900px 미만은 ⚙ 와 같은 모서리 기준(위 12px), 900px 이상은 본문 단 안. 줄에서 차지하는 폭은 0 이라 머리글 글자 칸이 줄지 않는다 */
-html[data-theme] body header.top #hdrShare{ position:absolute; z-index:2; top:12px; right:calc(max(12px,env(safe-area-inset-right,0px)) + 85px); box-sizing:border-box; display:flex; align-items:center; justify-content:flex-end; flex:0 0 30px; width:30px; height:30px; min-width:0; min-height:0; margin:0; padding:0; border:0; border-radius:9px; background:none; color:#EAF0F8; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:opacity .16s ease,visibility .16s,color .15s ease; }
-html[data-theme] body header.top #hdrShare > svg{ display:block; flex:none; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-html[data-theme] body header.top #hdrShare::before{ content:""; position:absolute; inset:-9px 0 -9px -14px; }   /* 누르는 자리 44px */
-html[data-theme] body header.top #hdrShare:focus-visible{ outline:2px solid rgba(220,232,248,.72); outline-offset:2px; }
-@media (hover:hover){ html[data-theme] body header.top #hdrShare:hover{ color:#F4C95D; } }
-html[data-theme] body header.top #hdrShare:has(+ #hdrCapsule.is-open){ opacity:0; visibility:hidden; }
-html[data-theme] body header.top #hdrShare:has(+ #hdrCapsule:not(.usn-morph)){ opacity:0; animation:capBack 0s 4s forwards; }   /* ⚙ 와 함께 나타난다 */
-@media (min-width:900px){ html[data-theme] body header.top #hdrShare{ position:relative; top:-15px; right:auto; margin:0 15px 0 -45px; } }
 </style>
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
 </head>
@@ -4424,7 +4414,6 @@ html[data-theme] body header.top #hdrShare:has(+ #hdrCapsule:not(.usn-morph)){ o
           <div class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</div>
         </div>
       </div>
-      <button type="button" id="hdrShare" aria-label="이 페이지 공유" title="공유하기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="17" cy="5.800" r="2.400"/><circle cx="6.500" cy="12" r="2.400"/><circle cx="17" cy="18.200" r="2.400"/><path d="M8.600 10.800l6.300-3.750M8.600 13.200l6.300 3.750"/></svg></button>
       <div class="hdr-capsule" id="hdrCapsule" role="group" aria-label="단어장 · 설정 · 멍 때리기 배경화면 · 언어">
         <!-- 2026-12-31: 2×2 [단어장 | ⚙ 설정 / 멍 때리기 배경화면 | 언어] — 평소에는 ⚙ 한 칸이고, 펼치면 ⚙ 가 오른쪽 위 칸에 서고 오른쪽 끝에 두 줄 높이 × 가 붙는다(CLAUDE.md S26, usn-shell.js 의 dress). 단어장은 assets/usannote-wordbook.js(공용), 멍 때리기는 assets/ambient/ambient-studio.js. 다크 모드는 ⚙ 설정의 테마 선택에만 둔다(달 아이콘을 헤더에 두지 않는다) -->
         <div class="hdr-cap-top">
@@ -4465,38 +4454,7 @@ html[data-theme] body header.top #hdrShare:has(+ #hdrCapsule:not(.usn-morph)){ o
             <button type="button" class="tp-about tp-guide" id="guideOpen" aria-label="간단 사용법 열기" title="간단 사용법 열기"><span class="tp-notice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10.2 5 7.7 4.5 4.5 4.8v12.9c3.2-.3 5.7.2 7.5 1.7 1.8-1.5 4.3-2 7.5-1.7V4.8c-3.2-.3-5.7.2-7.5 1.7z"/><path d="M12 6.5v12.9"/></svg></span><span class="tp-about-lbl" id="guideLbl">사용법</span></button>
             <button type="button" class="tp-about tp-amb" id="ambientBtn" aria-label="멍 때리기 배경화면" title="멍 때리기 배경화면"><span class="tp-notice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 14.6a7.5 7.5 0 0 1 15 0c-1.7-1.3-3.4-1.3-5 0-1.6-1.3-3.4-1.3-5 0-1.6-1.3-3.3-1.3-5 0z"/><path d="M12 14.6v4.8a1.9 1.9 0 0 1-3.8 0"/><path d="M5 4.3v2.3M12 2.3v2.3M19 4.3v2.3"/></svg></span><span class="tp-about-lbl" id="ambientBtnTxt">멍때리기</span></button>
             <button type="button" class="tp-about tp-report" id="tpReportBtn" aria-label="오류 제보" title="오류 제보"><span class="tp-notice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.6a2.1 2.1 0 0 1-2.1 2.1H7.4L3.5 20.6V5.2a2.1 2.1 0 0 1 2.1-2.1h12.8a2.1 2.1 0 0 1 2.1 2.1z"/><path d="M12 7v4.6"/><circle cx="12" cy="15.05" r="1.05" fill="currentColor" stroke="none"/></svg></span><span class="tp-about-lbl" id="tpReportLbl">오류 제보</span></button>
-            <a class="tp-about tp-about-wide" id="aboutOpen" href="#about"><span class="u-mark tp-about-mark" aria-hidden="true"><svg class="bm-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <defs>
-            <mask id="bmsMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-              <rect x="0" y="0" width="64" height="64" fill="#fff"/>
-              <path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/>
-            </mask>
-            <linearGradient id="bmsFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64">
-              <stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/>
-              <stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/>
-              <stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/>
-              <stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <g class="bm-rain" mask="url(#bmsMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#bmsFade)" text-anchor="middle">
-      <g style="--d:-0.4s;--dur:5.6s"><text x="6" y="-64">0</text><text x="6" y="-56">0</text><text x="6" y="-48">1</text><text x="6" y="-40">0</text><text x="6" y="-32">0</text><text x="6" y="-24">1</text><text x="6" y="-16">1</text><text x="6" y="-8">1</text><text x="6" y="0">0</text><text x="6" y="8">0</text><text x="6" y="16">1</text><text x="6" y="24">0</text><text x="6" y="32">0</text><text x="6" y="40">1</text><text x="6" y="48">1</text><text x="6" y="56">1</text><text x="6" y="64">0</text></g>
-      <g style="--d:-2.9s;--dur:6.4s"><text x="12" y="-64">0</text><text x="12" y="-56">0</text><text x="12" y="-48">1</text><text x="12" y="-40">1</text><text x="12" y="-32">0</text><text x="12" y="-24">1</text><text x="12" y="-16">0</text><text x="12" y="-8">1</text><text x="12" y="0">0</text><text x="12" y="8">0</text><text x="12" y="16">1</text><text x="12" y="24">1</text><text x="12" y="32">0</text><text x="12" y="40">1</text><text x="12" y="48">0</text><text x="12" y="56">1</text><text x="12" y="64">0</text></g>
-      <g style="--d:-1.3s;--dur:5.9s"><text x="18" y="-64">0</text><text x="18" y="-56">1</text><text x="18" y="-48">1</text><text x="18" y="-40">1</text><text x="18" y="-32">1</text><text x="18" y="-24">0</text><text x="18" y="-16">0</text><text x="18" y="-8">1</text><text x="18" y="0">0</text><text x="18" y="8">1</text><text x="18" y="16">1</text><text x="18" y="24">1</text><text x="18" y="32">1</text><text x="18" y="40">0</text><text x="18" y="48">0</text><text x="18" y="56">1</text><text x="18" y="64">0</text></g>
-      <g style="--d:-3.8s;--dur:6.9s"><text x="24" y="-64">0</text><text x="24" y="-56">1</text><text x="24" y="-48">1</text><text x="24" y="-40">0</text><text x="24" y="-32">0</text><text x="24" y="-24">1</text><text x="24" y="-16">1</text><text x="24" y="-8">0</text><text x="24" y="0">0</text><text x="24" y="8">1</text><text x="24" y="16">1</text><text x="24" y="24">0</text><text x="24" y="32">0</text><text x="24" y="40">1</text><text x="24" y="48">1</text><text x="24" y="56">0</text><text x="24" y="64">0</text></g>
-      <g style="--d:-0.9s;--dur:5.4s"><text x="32" y="-64">0</text><text x="32" y="-56">1</text><text x="32" y="-48">1</text><text x="32" y="-40">0</text><text x="32" y="-32">1</text><text x="32" y="-24">1</text><text x="32" y="-16">0</text><text x="32" y="-8">0</text><text x="32" y="0">0</text><text x="32" y="8">1</text><text x="32" y="16">1</text><text x="32" y="24">0</text><text x="32" y="32">1</text><text x="32" y="40">1</text><text x="32" y="48">0</text><text x="32" y="56">0</text><text x="32" y="64">0</text></g>
-      <g style="--d:-2.2s;--dur:6.6s"><text x="40" y="-64">0</text><text x="40" y="-56">1</text><text x="40" y="-48">0</text><text x="40" y="-40">0</text><text x="40" y="-32">1</text><text x="40" y="-24">1</text><text x="40" y="-16">1</text><text x="40" y="-8">1</text><text x="40" y="0">0</text><text x="40" y="8">1</text><text x="40" y="16">0</text><text x="40" y="24">0</text><text x="40" y="32">1</text><text x="40" y="40">1</text><text x="40" y="48">1</text><text x="40" y="56">1</text><text x="40" y="64">0</text></g>
-      <g style="--d:-4.4s;--dur:5.7s"><text x="46" y="-64">0</text><text x="46" y="-56">1</text><text x="46" y="-48">1</text><text x="46" y="-40">1</text><text x="46" y="-32">1</text><text x="46" y="-24">0</text><text x="46" y="-16">1</text><text x="46" y="-8">1</text><text x="46" y="0">0</text><text x="46" y="8">1</text><text x="46" y="16">1</text><text x="46" y="24">1</text><text x="46" y="32">1</text><text x="46" y="40">0</text><text x="46" y="48">1</text><text x="46" y="56">1</text><text x="46" y="64">0</text></g>
-      <g style="--d:-1.7s;--dur:6.2s"><text x="52" y="-64">0</text><text x="52" y="-56">0</text><text x="52" y="-48">1</text><text x="52" y="-40">0</text><text x="52" y="-32">0</text><text x="52" y="-24">0</text><text x="52" y="-16">1</text><text x="52" y="-8">0</text><text x="52" y="0">0</text><text x="52" y="8">0</text><text x="52" y="16">1</text><text x="52" y="24">0</text><text x="52" y="32">0</text><text x="52" y="40">0</text><text x="52" y="48">1</text><text x="52" y="56">0</text><text x="52" y="64">0</text></g>
-      <g style="--d:-3.1s;--dur:5.9s"><text x="58" y="-64">0</text><text x="58" y="-56">0</text><text x="58" y="-48">1</text><text x="58" y="-40">1</text><text x="58" y="-32">0</text><text x="58" y="-24">1</text><text x="58" y="-16">1</text><text x="58" y="-8">1</text><text x="58" y="0">0</text><text x="58" y="8">0</text><text x="58" y="16">1</text><text x="58" y="24">1</text><text x="58" y="32">0</text><text x="58" y="40">1</text><text x="58" y="48">1</text><text x="58" y="56">1</text><text x="58" y="64">0</text></g>
-          </g>
-          <!-- Clean umbrella (B v4 exact shape) -->
-          <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-          <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Golden clock hands -->
-          <circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>
-          <path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
-          <path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
-        </svg></span><span class="tp-about-lbl">우산노트 소개</span></a>
+            <a class="tp-about tp-about-wide" id="aboutOpen" href="#about"><span class="um-row" aria-hidden="true" data-usan-logo-live='{"bare":true}'></span><span class="tp-about-lbl">우산노트 소개</span></a>
             <button type="button" class="tp-about tp-pwa" id="tpPwaBtn" aria-label="홈 화면에 추가"><span class="tp-pwa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v10.6"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M5 19.5h14"/></svg></span><span class="tp-about-lbl" id="tpPwaTxt">홈 화면에 추가</span></button>
             </div>
           </div>
@@ -4616,9 +4574,11 @@ html[data-theme] body header.top #hdrShare:has(+ #hdrCapsule:not(.usn-morph)){ o
           </div>
           <div class="card-detail" id="detail-exploration-all" hidden>
             <div class="res">
-              <div class="res-row is-soon">
+              <div class="res-row is-ready">
                 <span class="res-k">PDF</span>
-                <span class="res-t" data-rui="soon">준비 중</span>
+                <span class="res-t" data-rui="pdfA3">지도 연표 (A3)</span>
+                <a class="res-go" href="./pdf/a3/usannote-a3-age-of-exploration-ko.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="ko">한국어</a>
+                <a class="res-go" href="./pdf/a3/usannote-a3-age-of-exploration-en.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="en">English</a>
               </div>
             </div>
             <div class="d-tags"><span class="tag live">인터랙티브</span></div>
@@ -4648,9 +4608,11 @@ html[data-theme] body header.top #hdrShare:has(+ #hdrCapsule:not(.usn-morph)){ o
           </div>
           <div class="card-detail" id="detail-roman-empire-all" hidden>
             <div class="res">
-              <div class="res-row is-soon">
+              <div class="res-row is-ready">
                 <span class="res-k">PDF</span>
-                <span class="res-t" data-rui="soon">준비 중</span>
+                <span class="res-t" data-rui="pdfA3">지도 연표 (A3)</span>
+                <a class="res-go" href="./pdf/a3/usannote-a3-roman-empire-ko.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="ko">한국어</a>
+                <a class="res-go" href="./pdf/a3/usannote-a3-roman-empire-en.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="en">English</a>
               </div>
             </div>
             <div class="d-tags"><span class="tag live">인터랙티브</span></div>
@@ -4749,6 +4711,12 @@ html[data-theme] body header.top #hdrShare:has(+ #hdrCapsule:not(.usn-morph)){ o
                 <span class="res-t" data-rui="pdfTimeline">한국사 한 장 연표 (A3) · 인쇄용</span>
                 <a class="res-go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener noreferrer" data-rui="view">보기 →</a>
               </div>
+              <div class="res-row is-ready">
+                <span class="res-k">PDF</span>
+                <span class="res-t" data-rui="pdfA3">지도 연표 (A3)</span>
+                <a class="res-go" href="./pdf/a3/usannote-a3-korean-history-ko.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="ko">한국어</a>
+                <a class="res-go" href="./pdf/a3/usannote-a3-korean-history-en.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="en">English</a>
+              </div>
             </div>
             <div class="d-tags"><span class="tag live">인터랙티브</span><span class="tag live">인쇄용 PDF</span></div>
             <div class="d-sum">
@@ -4761,7 +4729,7 @@ html[data-theme] body header.top #hdrShare:has(+ #hdrCapsule:not(.usn-morph)){ o
             </div>
             <div class="d-sub"><span class="d-k">한국사 한 장 연표 (A3)</span></div>
             <div class="thumb-wide">
-              <img src="./img/kr-history-timeline-a3.webp" alt="한국사 한 장 통합 연표 A3 가로 미리보기 — 6시대 4행 동시 비교" loading="lazy" width="1280" height="906">
+              <img src="./img/kr-history-timeline-a3.webp?v=20270101m" alt="한국사 한 장 통합 연표 A3 가로 미리보기 — 6시대 4행 동시 비교" loading="lazy" width="1280" height="906">
             </div>
             <div class="d-dl">
               <a class="btn ghost" href="./pdf/kr-history-timeline-a3.pdf" download="우산노트_한국사_한장_통합연표_A3가로.pdf">⬇ PDF 다운로드</a>
@@ -5023,9 +4991,11 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
           </div>
           <div class="card-detail" id="detail-exploration" hidden>
             <div class="res">
-              <div class="res-row is-soon">
+              <div class="res-row is-ready">
                 <span class="res-k">PDF</span>
-                <span class="res-t" data-rui="soon">준비 중</span>
+                <span class="res-t" data-rui="pdfA3">지도 연표 (A3)</span>
+                <a class="res-go" href="./pdf/a3/usannote-a3-age-of-exploration-ko.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="ko">한국어</a>
+                <a class="res-go" href="./pdf/a3/usannote-a3-age-of-exploration-en.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="en">English</a>
               </div>
             </div>
             <div class="d-tags"><span class="tag live">인터랙티브</span></div>
@@ -5055,9 +5025,11 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
           </div>
           <div class="card-detail" id="detail-roman-empire" hidden>
             <div class="res">
-              <div class="res-row is-soon">
+              <div class="res-row is-ready">
                 <span class="res-k">PDF</span>
-                <span class="res-t" data-rui="soon">준비 중</span>
+                <span class="res-t" data-rui="pdfA3">지도 연표 (A3)</span>
+                <a class="res-go" href="./pdf/a3/usannote-a3-roman-empire-ko.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="ko">한국어</a>
+                <a class="res-go" href="./pdf/a3/usannote-a3-roman-empire-en.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="en">English</a>
               </div>
             </div>
             <div class="d-tags"><span class="tag live">인터랙티브</span></div>
@@ -5156,6 +5128,12 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
                   <span class="res-t" data-rui="pdfTimeline">한국사 한 장 연표 (A3) · 인쇄용</span>
                   <a class="res-go" href="./pdf/kr-history-timeline-a3.pdf" target="_blank" rel="noopener noreferrer" data-rui="view">보기 →</a>
                 </div>
+                <div class="res-row is-ready">
+                  <span class="res-k">PDF</span>
+                  <span class="res-t" data-rui="pdfA3">지도 연표 (A3)</span>
+                  <a class="res-go" href="./pdf/a3/usannote-a3-korean-history-ko.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="ko">한국어</a>
+                  <a class="res-go" href="./pdf/a3/usannote-a3-korean-history-en.pdf?v=20270101" target="_blank" rel="noopener noreferrer" lang="en">English</a>
+                </div>
               </div>
               <div class="d-tags"><span class="tag live">인터랙티브</span><span class="tag live">인쇄용 PDF</span></div>
               <div class="d-sum">
@@ -5168,7 +5146,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
               </div>
               <div class="d-sub"><span class="d-k">한국사 한 장 연표 (A3)</span></div>
               <div class="thumb-wide">
-                <img src="./img/kr-history-timeline-a3.webp" alt="한국사 한 장 통합 연표 A3 가로 미리보기 — 6시대 4행 동시 비교" loading="lazy" width="1280" height="906">
+                <img src="./img/kr-history-timeline-a3.webp?v=20270101m" alt="한국사 한 장 통합 연표 A3 가로 미리보기 — 6시대 4행 동시 비교" loading="lazy" width="1280" height="906">
               </div>
               <div class="d-dl">
                 <a class="btn ghost" href="./pdf/kr-history-timeline-a3.pdf" download="우산노트_한국사_한장_통합연표_A3가로.pdf">⬇ PDF 다운로드</a>
@@ -5641,6 +5619,7 @@ html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
       <a class="ft-link" href="/terms.html" data-astra="ftTerms">이용약관</a>
       <a class="ft-link" href="/contact.html" data-astra="ftContact">문의</a>
       <a class="ft-link" href="/blog/" data-astra="ftBlog">블로그</a>
+      <a class="ft-link" href="/a3-timelines.html" data-astra="ftA3">A3 연표 PDF</a>
     </nav>
     <p class="ft-note" data-astra="ftNote">해석이 갈리는 지점은 숨기지 않습니다. 공개 사료와 사료 비판을 바탕으로 복원합니다.</p>
     </div>
@@ -5729,40 +5708,7 @@ html:not([data-theme="dark"]) nav.gnav.subtabs > .subtab[data-sub="museum"]:not(
 <div class="about-ov" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
   <div class="about-card">
     <button type="button" class="about-x" id="aboutClose" aria-label="닫기">✕</button>
-    <div class="about-badge" aria-hidden="true">
-      <svg class="bm-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-          <defs>
-            <mask id="abMask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
-              <rect x="0" y="0" width="64" height="64" fill="#fff"/>
-              <path d="M13 38 C13 26.5 21 19 32 19 C43 19 51 26.5 51 38 L51 64 L13 64 Z" fill="#000"/>
-            </mask>
-            <linearGradient id="abFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="64">
-              <stop offset="0" stop-color="#8FD7FF" stop-opacity=".18"/>
-              <stop offset=".3" stop-color="#8FD7FF" stop-opacity=".92"/>
-              <stop offset=".78" stop-color="#8FD7FF" stop-opacity=".6"/>
-              <stop offset="1" stop-color="#8FD7FF" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <g class="bm-rain" mask="url(#abMask)" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="6.4" font-weight="800" fill="url(#abFade)" text-anchor="middle">
-      <g style="--d:-0.4s;--dur:5.6s"><text x="6" y="-64">0</text><text x="6" y="-56">0</text><text x="6" y="-48">1</text><text x="6" y="-40">0</text><text x="6" y="-32">0</text><text x="6" y="-24">1</text><text x="6" y="-16">1</text><text x="6" y="-8">1</text><text x="6" y="0">0</text><text x="6" y="8">0</text><text x="6" y="16">1</text><text x="6" y="24">0</text><text x="6" y="32">0</text><text x="6" y="40">1</text><text x="6" y="48">1</text><text x="6" y="56">1</text><text x="6" y="64">0</text></g>
-      <g style="--d:-2.9s;--dur:6.4s"><text x="12" y="-64">0</text><text x="12" y="-56">0</text><text x="12" y="-48">1</text><text x="12" y="-40">1</text><text x="12" y="-32">0</text><text x="12" y="-24">1</text><text x="12" y="-16">0</text><text x="12" y="-8">1</text><text x="12" y="0">0</text><text x="12" y="8">0</text><text x="12" y="16">1</text><text x="12" y="24">1</text><text x="12" y="32">0</text><text x="12" y="40">1</text><text x="12" y="48">0</text><text x="12" y="56">1</text><text x="12" y="64">0</text></g>
-      <g style="--d:-1.3s;--dur:5.9s"><text x="18" y="-64">0</text><text x="18" y="-56">1</text><text x="18" y="-48">1</text><text x="18" y="-40">1</text><text x="18" y="-32">1</text><text x="18" y="-24">0</text><text x="18" y="-16">0</text><text x="18" y="-8">1</text><text x="18" y="0">0</text><text x="18" y="8">1</text><text x="18" y="16">1</text><text x="18" y="24">1</text><text x="18" y="32">1</text><text x="18" y="40">0</text><text x="18" y="48">0</text><text x="18" y="56">1</text><text x="18" y="64">0</text></g>
-      <g style="--d:-3.8s;--dur:6.9s"><text x="24" y="-64">0</text><text x="24" y="-56">1</text><text x="24" y="-48">1</text><text x="24" y="-40">0</text><text x="24" y="-32">0</text><text x="24" y="-24">1</text><text x="24" y="-16">1</text><text x="24" y="-8">0</text><text x="24" y="0">0</text><text x="24" y="8">1</text><text x="24" y="16">1</text><text x="24" y="24">0</text><text x="24" y="32">0</text><text x="24" y="40">1</text><text x="24" y="48">1</text><text x="24" y="56">0</text><text x="24" y="64">0</text></g>
-      <g style="--d:-0.9s;--dur:5.4s"><text x="32" y="-64">0</text><text x="32" y="-56">1</text><text x="32" y="-48">1</text><text x="32" y="-40">0</text><text x="32" y="-32">1</text><text x="32" y="-24">1</text><text x="32" y="-16">0</text><text x="32" y="-8">0</text><text x="32" y="0">0</text><text x="32" y="8">1</text><text x="32" y="16">1</text><text x="32" y="24">0</text><text x="32" y="32">1</text><text x="32" y="40">1</text><text x="32" y="48">0</text><text x="32" y="56">0</text><text x="32" y="64">0</text></g>
-      <g style="--d:-2.2s;--dur:6.6s"><text x="40" y="-64">0</text><text x="40" y="-56">1</text><text x="40" y="-48">0</text><text x="40" y="-40">0</text><text x="40" y="-32">1</text><text x="40" y="-24">1</text><text x="40" y="-16">1</text><text x="40" y="-8">1</text><text x="40" y="0">0</text><text x="40" y="8">1</text><text x="40" y="16">0</text><text x="40" y="24">0</text><text x="40" y="32">1</text><text x="40" y="40">1</text><text x="40" y="48">1</text><text x="40" y="56">1</text><text x="40" y="64">0</text></g>
-      <g style="--d:-4.4s;--dur:5.7s"><text x="46" y="-64">0</text><text x="46" y="-56">1</text><text x="46" y="-48">1</text><text x="46" y="-40">1</text><text x="46" y="-32">1</text><text x="46" y="-24">0</text><text x="46" y="-16">1</text><text x="46" y="-8">1</text><text x="46" y="0">0</text><text x="46" y="8">1</text><text x="46" y="16">1</text><text x="46" y="24">1</text><text x="46" y="32">1</text><text x="46" y="40">0</text><text x="46" y="48">1</text><text x="46" y="56">1</text><text x="46" y="64">0</text></g>
-      <g style="--d:-1.7s;--dur:6.2s"><text x="52" y="-64">0</text><text x="52" y="-56">0</text><text x="52" y="-48">1</text><text x="52" y="-40">0</text><text x="52" y="-32">0</text><text x="52" y="-24">0</text><text x="52" y="-16">1</text><text x="52" y="-8">0</text><text x="52" y="0">0</text><text x="52" y="8">0</text><text x="52" y="16">1</text><text x="52" y="24">0</text><text x="52" y="32">0</text><text x="52" y="40">0</text><text x="52" y="48">1</text><text x="52" y="56">0</text><text x="52" y="64">0</text></g>
-      <g style="--d:-3.1s;--dur:5.9s"><text x="58" y="-64">0</text><text x="58" y="-56">0</text><text x="58" y="-48">1</text><text x="58" y="-40">1</text><text x="58" y="-32">0</text><text x="58" y="-24">1</text><text x="58" y="-16">1</text><text x="58" y="-8">1</text><text x="58" y="0">0</text><text x="58" y="8">0</text><text x="58" y="16">1</text><text x="58" y="24">1</text><text x="58" y="32">0</text><text x="58" y="40">1</text><text x="58" y="48">1</text><text x="58" y="56">1</text><text x="58" y="64">0</text></g>
-          </g>
-          <!-- Clean umbrella (B v4 exact shape) -->
-          <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-          <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Golden clock hands -->
-          <circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>
-          <path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
-          <path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
-        </svg>
-    </div>
+    <span class="um-about" aria-hidden="true" data-usan-logo-live='{"bare":true}'></span>
     <h2 class="about-title" id="aboutTitle">우산노트 소개</h2>
     <p class="about-usan" id="aboutUsan">'우산노트'의 '우산'은 쏟아지는 정보와 노이즈로부터 내 시간을 지켜 주는 우산이라는 뜻입니다.</p>
     <p class="about-body" id="aboutBody">광고 투성이에 길기만 한 설명 대신, 군더더기는 빼고 지도로 큰 그림부터 5분 만에 뚫을 수 있게 우산노트를 만들었습니다. 필요한 부분은 한 장 연표 PDF로 깔끔하게 소장할 수 있습니다.</p>
@@ -6308,7 +6254,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
   /* ── 🌐 4개국어 (ko · en · ja · zh-TW) — localStorage['usan_lang'] + navigator.language 자동 감지 ── */
   var UI = {"ko": {"more": "자세히 ▾", "close": "접기 ▴", "listen": "▶ 바로 듣기", "listenClose": "▲ 접기", "title": "우산노트 — 역사·경제 인터랙티브 지도", "desc": "쏟아지는 정보, 꼭 필요한 것만 걸러내는 우산. 한국사·세계사·종교·경제의 흐름을 인터랙티브 지도와 음성 해설로 한눈에.", "brand": "우산노트", "brandHome": "우산노트 홈", "gearAria": "언어·테마 설정", "closeX": "닫기", "listenAbout": "🔊 음성으로 듣기", "stopAbout": "⏸ 정지", "themeAria": "테마 설정", "langAria": "언어 선택", "orderTitle": "소탭 메뉴 순서", "orderHint": "↑ ↓ 순서 · ☑ 표시/숨김 · 자동 저장", "orderReset": "↺ 기본순 복원", "orderResetAria": "기본순 복원", "orderUp": "위로 이동", "orderDown": "아래로 이동", "orderSaved": "메뉴 순서를 저장했어요", "orderResetDone": "기본순으로 되돌렸어요", "reportBtn": "오류 제보", "reportAria": "지도·페이지 오류 제보", "reportSoon": "전용 제보 창구 준비 중입니다", "orderShow": "소탭 바에 표시", "orderShown": "소탭을 다시 표시했어요", "orderHidden": "소탭을 숨겼어요", "orderFixed": "항상 표시 (고정)"}, "en": {"more": "Details ▾", "close": "Close ▴", "listen": "▶ Listen", "listenClose": "▲ Close", "title": "Usan Note — Interactive maps of history & economy", "desc": "Usan Note filters the noise and keeps only what matters. Korean history, world history, religion and the story of money, seen at a glance through interactive maps and audio guides.", "brand": "Usan Note", "brandHome": "Usan Note home", "gearAria": "Language & theme", "closeX": "Close", "listenAbout": "🔊 Listen", "stopAbout": "⏸ Stop", "themeAria": "Theme settings", "langAria": "Language", "orderTitle": "Sub-tab order", "orderHint": "↑ ↓ order · ☑ show/hide · auto-saved", "orderReset": "↺ Restore default order", "orderResetAria": "Restore default order", "orderUp": "Move up", "orderDown": "Move down", "orderSaved": "Menu order saved", "orderResetDone": "Restored the default order", "reportBtn": "Report an error", "reportAria": "Report an error on this page", "reportSoon": "The dedicated report channel is coming soon", "orderShow": "Show on the sub-tab bar", "orderShown": "Sub-tab shown again", "orderHidden": "Sub-tab hidden", "orderFixed": "Always shown (fixed)"}, "ja": {"more": "詳細 ▾", "close": "閉じる ▴", "listen": "▶ 今すぐ聴く", "listenClose": "▲ 閉じる", "title": "Usan Note — 歴史・経済のインタラクティブマップ", "desc": "必要なものだけ、すっきり。韓国史・世界史・宗教・お金の歴史を、インタラクティブマップと音声ガイドで一目で。", "brand": "Usan Note", "brandHome": "Usan Note ホーム", "gearAria": "言語・テーマ設定", "closeX": "閉じる", "listenAbout": "🔊 音声で聴く", "stopAbout": "⏸ 停止", "themeAria": "テーマ設定", "langAria": "言語選択", "orderTitle": "サブタブの並び順", "orderHint": "↑ ↓ 順序 · ☑ 表示/非表示 · 自動保存", "orderReset": "↺ デフォルト順に戻す", "orderResetAria": "デフォルト順に戻す", "orderUp": "上へ移動", "orderDown": "下へ移動", "orderSaved": "並び順を保存しました", "orderResetDone": "デフォルト順に戻しました", "reportBtn": "エラー報告", "reportAria": "このページのエラーを報告", "reportSoon": "専用の報告窓口は準備中です", "orderShow": "サブタブに表示", "orderShown": "サブタブを再表示しました", "orderHidden": "サブタブを非表示にしました", "orderFixed": "常に表示（固定）"}, "zh-TW": {"more": "詳情 ▾", "close": "收起 ▴", "listen": "▶ 立即聆聽", "listenClose": "▲ 收起", "title": "Usan Note — 歷史・經濟互動地圖", "desc": "只留下真正需要的重點。韓國史、世界史、宗教與金錢的歷史，透過互動地圖與 語音導覽一眼看懂。", "brand": "Usan Note", "brandHome": "Usan Note 首頁", "gearAria": "語言與主題設定", "closeX": "關閉", "listenAbout": "🔊 語音聆聽", "stopAbout": "⏸ 停止", "themeAria": "主題設定", "langAria": "語言選擇", "orderTitle": "子分頁順序", "orderHint": "↑ ↓ 順序 · ☑ 顯示/隱藏 · 自動儲存", "orderReset": "↺ 還原預設順序", "orderResetAria": "還原預設順序", "orderUp": "上移", "orderDown": "下移", "orderSaved": "已儲存分頁順序", "orderResetDone": "已還原預設順序", "reportBtn": "回報錯誤", "reportAria": "回報此頁面的錯誤", "reportSoon": "專用回報管道準備中", "orderShow": "在子分頁列顯示", "orderShown": "已重新顯示子分頁", "orderHidden": "已隱藏子分頁", "orderFixed": "固定顯示"}, "zh-CN": {"more": "详情 ▾", "close": "收起 ▴", "listen": "▶ 立即聆听", "listenClose": "▲ 收起", "title": "Usan Note — 历史・经济交互地图", "desc": "只留下真正需要的重点。韩国史、世界史、宗教与金钱的历史，通过交互地图与 语音导览一眼看懂。", "brand": "Usan Note", "brandHome": "Usan Note 首页", "gearAria": "语言与主题设置", "closeX": "关闭", "listenAbout": "🔊 语音聆听", "stopAbout": "⏸ 停止", "themeAria": "主题设置", "langAria": "语言选择", "orderTitle": "子标签顺序", "orderHint": "↑ ↓ 顺序 · ☑ 显示/隐藏 · 自动保存", "orderReset": "↺ 还原默认顺序", "orderResetAria": "还原默认顺序", "orderUp": "上移", "orderDown": "下移", "orderSaved": "已保存标签顺序", "orderResetDone": "已还原默认顺序", "reportBtn": "回报错误", "reportAria": "回报此页面的错误", "reportSoon": "专用回报渠道准备中", "orderShow": "在子标签列显示", "orderShown": "已重新显示子标签", "orderHidden": "已隐藏子标签", "orderFixed": "固定显示"}};
-  var RES_UI = {"ko":{"videoLbl":"영상","soon":"준비 중","view":"보기 →","play":"재생 →","pdfTimeline":"한국사 한 장 연표 (A3) · 인쇄용","videoNote":"삼국시대 5분 컷 · 4분 55초","adLbl":"광고"},"en":{"videoLbl":"Video","soon":"Coming soon","view":"View →","play":"Play →","pdfTimeline":"Korean History One-Page Timeline (A3) · print","videoNote":"Three Kingdoms in 5 Minutes · 4:55","adLbl":"AD"},"ja":{"videoLbl":"映像","soon":"準備中","view":"見る →","play":"再生 →","pdfTimeline":"韓国史 1枚年表（A3）・印刷用","videoNote":"三国時代 5分カット・4分55秒","adLbl":"広告"},"zh-TW":{"videoLbl":"影片","soon":"準備中","view":"查看 →","play":"播放 →","pdfTimeline":"韓國史一張年表（A3）・列印用","videoNote":"三國時代 5分鐘・4分55秒","adLbl":"廣告"},"zh-CN":{"videoLbl":"视频","soon":"准备中","view":"查看 →","play":"播放 →","pdfTimeline":"韩国史一张年表（A3）・打印用","videoNote":"三国时代 5分钟・4分55秒","adLbl":"广告"}};
+  var RES_UI = {"ko":{"pdfA3":"지도 연표 (A3)","videoLbl":"영상","soon":"준비 중","view":"보기 →","play":"재생 →","pdfTimeline":"한국사 한 장 연표 (A3) · 인쇄용","videoNote":"삼국시대 5분 컷 · 4분 55초","adLbl":"광고"},"en":{"pdfA3":"Map timeline (A3)","videoLbl":"Video","soon":"Coming soon","view":"View →","play":"Play →","pdfTimeline":"Korean History One-Page Timeline (A3) · print","videoNote":"Three Kingdoms in 5 Minutes · 4:55","adLbl":"AD"},"ja":{"pdfA3":"地図年表（A3）","videoLbl":"映像","soon":"準備中","view":"見る →","play":"再生 →","pdfTimeline":"韓国史 1枚年表（A3）・印刷用","videoNote":"三国時代 5分カット・4分55秒","adLbl":"広告"},"zh-TW":{"pdfA3":"地圖年表（A3）","videoLbl":"影片","soon":"準備中","view":"查看 →","play":"播放 →","pdfTimeline":"韓國史一張年表（A3）・列印用","videoNote":"三國時代 5分鐘・4分55秒","adLbl":"廣告"},"zh-CN":{"pdfA3":"地图年表（A3）","videoLbl":"视频","soon":"准备中","view":"查看 →","play":"播放 →","pdfTimeline":"韩国史一张年表（A3）・打印用","videoNote":"三国时代 5分钟・4分55秒","adLbl":"广告"}};
   var I18N = {"en": {"알렉산드로스 대왕 원정": "Alexander’s Campaigns","기원전 336년 즉위에서 기원전 323년 바빌론까지. 이소스와 티레, 가우가멜라를 지나 인더스강에 이른 길.": "From accession in 336 BC to Babylon in 323 BC: Issus, Tyre, Gaugamela and the road to the Indus.","BC 336 ~ BC 323": "336–323 BC", "우산노트": "Usan Note", "쏟아지는 정보, 꼭 필요한 것만 걸러내는 우산": "What you need, filtered from the noise", "✈️ 항공·드론": "✈️ Aviation·Drone", "🚗 자동차정비": "🚗 Auto Repair", "📚 역사·교양": "📚 History", "🇰🇷 한국사": "🇰🇷 Korea", "🌍 세계사": "🌍 World", "✝️ 종교·문명": "✝️ Religion", "드론 지도조종자 시험 자료": "Drone Instructor Exam Materials", "자동차정비 눈으로 보기": "Auto Repair You Can See", "한국사 영토·전투 지도": "Korean History Territory & Battle Map", "종교·문명 지도": "Religion & Civilization Map", "핵심 요약 12p · CBT 200제 · PDF 32p · MP3 8편": "Summary 12p · 200 CBT questions · PDF 32p · 8 MP3", "공통 시뮬레이터 12개 · 점화순서 원판 · 일반기계공학 7p": "12 simulators · firing-order dial · General Mechanical Engineering 7p", "고조선~현대 · 25장면 · 한 장 통합 연표": "Gojoseon to today · 25 scenes · one-page timeline", "성경 지도 8장면 · 아브라함~사도 바울 · 음성 해설 8개": "Bible Map 8 scenes · Abraham to Paul · 8 audio guides", "학습 자료": "Study Materials", "🎬 5분 컷 애니메이션 강의": "🎬 5-Minute Animated Lesson", "자동차정비 학습 자료": "Auto Repair Study Materials", "한국사 학습 자료": "Korean History Materials", "🌍 세계사 학습 자료": "🌍 World History Materials", "✝️ 종교·문명 학습 자료": "✝️ Religion & Civilization Materials", "드론 지도조종자 · 카드를 눌러 바로 시작": "Drone Instructor · tap a card to start", "5분이면 끝내는 빈출 핵심": "The must-know basics in 5 minutes", "공통 시뮬레이터 · 점화순서 원판 · 일반기계공학 · 기능사·산업기사": "Simulators · firing-order dial · General Mechanical Engineering · Craftsman & Engineer", "삼국시대를 지도로 5분에": "The Three Kingdoms era on a map in 5 minutes", "장면을 넘겨 보며 영토 변화를 눈으로": "Flip through scenes and see territory change at a glance", "핵심 요약본": "Core Summary", "실전 모의고사 CBT": "Practice Mock Exam CBT", "인쇄용 모의고사 문제지+해설집": "Printable Mock Exam + Answer Guide", "오디오·영상 강의": "Audio & Video Lectures", "엔진·에어컨 빈출 5분 컷": "Engine & A/C Must-Knows in 5 Minutes", "점화순서 원판 시뮬레이터": "Firing-Order Dial Simulator", "일반기계공학 공통 핵심 7p": "General Mechanical Engineering Core 7p", "자동차정비기능사": "Auto Repair Craftsman", "자동차정비산업기사": "Auto Repair Industrial Engineer", "삼국시대 5분 컷": "Three Kingdoms in 5 Minutes", "한국사": "Korean History", "한국사 한 장 연표 (A3)": "Korean History One-Page Timeline (A3)", "세계 4대 문명": "Four Great Civilizations", "돈의 권력 이동사": "How Money Moved Power", "1차 세계대전": "World War I", "성경의 역사": "History of the Bible", "12p · 형광펜판": "12p · Highlighter Edition", "200제 · 5회분": "200 questions · 5 sets", "PDF 32p · 5회분": "PDF 32p · 5 sets", "1~8장 · MP3 8편 · 41분": "Ch.1–8 · 8 MP3 · 41 min", "5분 03초 · 산업기사 1과목": "5m 03s · Industrial Engineer Subject 1", "시뮬레이터 11 · 음성 해설 12": "11 simulators · 12 audio guides", "4·6기통 · 크랭크 720°": "4·6 cylinder · crank 720°", "7쪽 · 치트시트+OX": "7 pages · cheat sheet + OX", "기초 정비 · 준비 중": "Basic maintenance · in progress", "1과목 엔진정비 · 10쪽": "Subject 1 Engine Repair · 10 pages", "BC 57~AD 676": "BC 57~AD 676", "BC 2333~2026": "BC 2333~2026", "BC 2333~1953": "BC 2333~1953", "BC 3500~1200": "BC 3500~1200", "BC 600~2026": "BC 600~2026", "1914~1919": "1914~1919", "BC 2000~AD 60": "BC 2000~AD 60", "3중 교차검증": "Triple-checked", "로그인 없음 · 설치 없음": "No login · no install", "OMR 제거 깔끔판": "Clean print, no OMR sheet", "MP3 8편 바로 듣기": "Listen to 8 MP3s now", "바로 재생": "Play now", "직접 조작": "Hands-on", "인터랙티브": "Interactive", "SVG 도해": "SVG diagrams", "요약집 준비 중": "Summary coming soon", "파형 도해": "Waveform diagrams", "인쇄용 PDF": "Print-ready PDF", "범위": "Scope", "요약": "Summary", "드론 지도조종자 필기 8장 전체 · 12p ·<br class=\"br-m\"> 2026 공식 교재 × 요약본 × 현행 법령 3중 대조": "All 8 written-exam chapters · 12p ·<br class=\"br-m\"> triple-checked against the 2026 official textbook, this summary and current law", "40문항 × 5회분 · 실전 50분 타이머 · 1문항 2.5점": "40 questions × 5 sets · 50-min timer · 2.5 pts each", "A4 32p · 40문항 × 5회분 200제 + 문항별 해설집": "A4 32p · 40 questions × 5 sets = 200 + answer guide for every question", "1~8장 핵심 강의 MP3 8편 · 총 41분": "Core lectures for Ch.1–8, 8 MP3 files · 41 min total", "5분 03초 · 자동차정비산업기사 1과목(엔진정비) 빈출": "5m 03s · Auto Repair Industrial Engineer, Subject 1 (Engine Repair) must-knows", "공통 시뮬레이터 4탭 · 11개 · 음성 해설 12개": "Shared simulators, 4 tabs · 11 units · 12 audio guides", "4기통 1–3–4–2 · 6기통 1–5–3–6–2–4 · 크랭크 720° 회전": "4-cylinder 1–3–4–2 · 6-cylinder 1–5–3–6–2–4 · 720° crank rotation", "A4 7쪽 · 기계 계열 자격증 공통 모듈 ·<br class=\"br-m\"> 외부 이미지 0(SVG 도해)": "A4 7 pages · shared module for mechanical certificates ·<br class=\"br-m\"> zero external images (SVG diagrams)", "기능사 기초 정비 · 요약집은 준비 중": "Craftsman basic maintenance · summary in preparation", "필기 1과목 엔진정비 · 20문항 ·<br class=\"br-m\"> 10쪽(v2, 2025~2027 출제기준)": "Written Subject 1 Engine Repair · 20 questions ·<br class=\"br-m\"> 10 pages (v2, 2025–2027 exam blueprint)", "4세기 근초고왕 ~ 676 삼국통일 · 4분 55초": "4th-century King Geunchogo to the 676 unification · 4m 55s", "고조선(전승 BC 2333) ~ 1953 정전 · 5챕터 25장면 · 핀 77곳": "Gojoseon (trad. 2333 BC) to the 1953 armistice · 5 chapters, 25 scenes · 77 pins", "전승 BC 2333 ~ 1953 · 6시대 × 4행 · 25장면 ·<br class=\"br-m\"> A3 가로(420×297mm)": "Trad. 2333 BC – 1953 · 6 eras × 4 rows · 25 scenes ·<br class=\"br-m\"> A3 landscape (420×297 mm)", "BC 3500 ~ 철기 전파 · 8장면 · 핀 17개 · 음성 해설 8개": "3500 BC – spread of iron · 8 scenes · 17 pins · 8 audio guides", "고대 화폐(BC 600) ~ 1997 IMF · 2008 리먼 · 2026 · 8장면": "Ancient money (600 BC) to the 1997 IMF crisis, 2008 Lehman shock & 2026 · 8 scenes", "1914~1918 · 8장면 · 핀 33개 · 음성 해설 8개": "1914–1918 · 8 scenes · 33 pins · 8 audio guides", "BC 2000 ~ AD 60 · 8장면 · 핀 30개 · 음성 해설 8개": "2000 BC – AD 60 · 8 scenes · 30 pins · 8 audio guides", "인적 요인 → 비행 공역 → 안전관리 → 기체운용 →<br class=\"br-m\"> 항공안전법 → 항공사업법 → 비행교수법 → 산업·기술동향": "Human factors → Airspace → Safety management → Aircraft operation →<br class=\"br-m\"> Aviation Safety Act → Aviation Business Act → Teaching method → Industry & tech trends", "1~2회차 핵심 1회전 → 3~4회차 함정 변형 →<br class=\"br-m\"> 5회차 실전 파이널": "Sets 1–2 core pass → Sets 3–4 trick variants →<br class=\"br-m\"> Set 5 final rehearsal", "문제지 5회분 → 정답 한눈표 → 형광펜 해설집": "5 sets of question sheets → answer table at a glance → highlighter answer guide", "1장 인적 요인 → 2장 비행 공역 →<br class=\"br-m\"> 3장 안전관리 → 4장 기체운용 →<br class=\"br-m\"> 5장 항공안전법 → 6장 항공사업법 →<br class=\"br-m\"> 7장 비행교수법 → 8장 산업·기술동향": "Ch.1 Human factors → Ch.2 Airspace →<br class=\"br-m\"> Ch.3 Safety → Ch.4 Operation →<br class=\"br-m\"> Ch.5 Aviation Safety Act → Ch.6 Aviation Business Act →<br class=\"br-m\"> Ch.7 Teaching method → Ch.8 Industry & tech trends", "4행정·밸브 타이밍 → 점화 순간·오버랩 →<br class=\"br-m\"> 센서 파형 3대장(CKP·O2·TPS) → 점화 파형 4단계 →<br class=\"br-m\"> 디퍼런셜 공식 → 에어컨 5단계 루프·팽창밸브": "4-stroke & valve timing → ignition moment & overlap →<br class=\"br-m\"> top 3 sensor waveforms (CKP·O2·TPS) → 4-stage ignition waveform →<br class=\"br-m\"> differential formula → A/C 5-stage loop & expansion valve", "엔진·과급 → 시동·변속 → 전기 → 에어컨 냉동사이클": "Engine & boosting → Starting & shifting → Electrical → A/C refrigeration cycle", "12시에 1번을 놓은 원판 → 시계 반대방향 →<br class=\"br-m\"> 폭발 → 배기 → 흡입 → 압축": "Dial with #1 at 12 o’clock → counter-clockwise →<br class=\"br-m\"> power → exhaust → intake → compression", "재료역학(σ=P/A) → 보·비틀림 → 기계재료 →<br class=\"br-m\"> 기계요소 → 용접·측정 → 열역학·유체 →<br class=\"br-m\"> 치트시트+OX": "Mechanics of materials (σ=P/A) → beams & torsion → machine materials →<br class=\"br-m\"> machine elements → welding & measurement → thermodynamics & fluids →<br class=\"br-m\"> cheat sheet + OX", "기초 정비는 공통 시뮬레이터로 눈으로 먼저": "Start with the shared simulators to see basic maintenance first", "과급 → 가솔린 전자제어 → 디젤 전자제어 →<br class=\"br-m\"> 엔진 본체 → 배출가스": "Boosting → gasoline electronic control → diesel electronic control →<br class=\"br-m\"> engine block → emissions", "한강의 주인: 백제(4세기) → 고구려(5세기) → 신라(6세기)<br class=\"br-m\"> → 676 삼국통일": "Master of the Han River: Baekje (4C) → Goguryeo (5C) → Silla (6C)<br class=\"br-m\"> → 676 unification", "고조선·초기국가(3) → 삼국시대(8) →<br class=\"br-m\"> 남북국·고려(6) → 조선(4) → 근현대(4)": "Gojoseon & early states (3) → Three Kingdoms (8) →<br class=\"br-m\"> North–South States & Goryeo (6) → Joseon (4) → Modern (4)", "고조선·초기국가 → 삼국시대 → 남북국시대 →<br class=\"br-m\"> 고려 → 조선 → 근현대": "Gojoseon & early states → Three Kingdoms → North–South States →<br class=\"br-m\"> Goryeo → Joseon → Modern era", "4대 문명 시작 → 수메르 → 바빌로니아 → 이집트 →<br class=\"br-m\"> 인더스 → 황하 → 철기 전파 → 정리": "4 civilizations begin → Sumer → Babylonia → Egypt →<br class=\"br-m\"> Indus → Yellow River → iron spreads → wrap-up", "주화·교자(BC 600) → 이자 금지 → 메디치 →<br class=\"br-m\"> VOC·튤립 → 영란은행 → 1929 대공황 →<br class=\"br-m\"> 닉슨 쇼크 → IMF·리먼": "Coins & jiaozi (600 BC) → usury ban → Medici →<br class=\"br-m\"> VOC & tulips → Bank of England → 1929 crash →<br class=\"br-m\"> Nixon shock → IMF & Lehman", "사라예보(1914.6) → 슐리펜·마른강 → 갈리폴리 →<br class=\"br-m\"> 베르됭·솜 → 유틀란트 → 러시아 혁명 →<br class=\"br-m\"> 미국 참전 → 콩피에뉴(1918.11)": "Sarajevo (Jun 1914) → Schlieffen & Marne → Gallipoli →<br class=\"br-m\"> Verdun & Somme → Jutland → Russian Revolution →<br class=\"br-m\"> US entry → Compiègne (Nov 1918)", "아브라함(우르) → 출애굽·광야 40년 →<br class=\"br-m\"> 다윗 왕국·남북 분열 → 바빌론 유수 →<br class=\"br-m\"> 예수님 생애 → 바울 1~3차·로마 압송": "Abraham (Ur) → Exodus & 40 years in the wilderness →<br class=\"br-m\"> David’s kingdom & the divided monarchy → Babylonian exile →<br class=\"br-m\"> life of Jesus → Paul’s 1st–3rd journeys & voyage to Rome", "시험 직전 3분 퀵카드 —<br class=\"br-m\"> 조종자 의무 2kg·25kg·150kg 비교표<br class=\"br-m\"> + 벌칙(제161조)·과태료(제166조) 한눈표": "3-minute quick card before the exam —<br class=\"br-m\"> pilot duty comparison at 2kg·25kg·150kg<br class=\"br-m\"> + penalty (Art. 161) & fine (Art. 166) at a glance", "자주 헷갈리는 구분 18쌍 —<br class=\"br-m\"> CTR vs ATZ, 관제권 vs 관제구, HOLD vs 페일세이프": "18 easily confused pairs —<br class=\"br-m\"> CTR vs ATZ, control zone vs control area, HOLD vs fail-safe", "숫자만 암기표 —<br class=\"br-m\"> 250g·2kg·7kg·25kg·150kg부터 3년/30,000,000원까지": "Numbers-only memorization sheet —<br class=\"br-m\"> from 250g·2kg·7kg·25kg·150kg to 3 years / 30,000,000 won", "시험일·목표 점수 설정 → D-day·권장 진도 자동 계산": "Set exam date & target score → D-day and recommended pace calculated automatically", "문제별 맞힘/틀림/정답률 + 틀린 문제만 모은 오답노트": "Per-question correct/wrong/accuracy + a review notebook of only the ones you missed", "오답만 출력(HTML/인쇄) · 1~8장 핵심 요약도 앱 안에": "Print only the missed questions (HTML/print) · Ch.1–8 core summaries inside the app too", "합격선 70점(28문항) · 1문항 2.5점 · 40문항 50분": "Pass mark 70 (28 questions) · 2.5 pts per question · 40 questions in 50 min", "모든 문항에 정답·오답 이유·근거 조문 수록": "Every question includes the answer, why each option is wrong, and the legal basis", "OMR 답안지 제거 — 종이 인쇄·필기 풀이에 최적": "No OMR answer sheet — ideal for printing and solving by hand", "1~4장 인적 요인·공역·안전관리·기체운용 —<br class=\"br-m\"> 기본 개념과 수치": "Ch.1–4 Human factors, airspace, safety, operation —<br class=\"br-m\"> core concepts and figures", "5~6장 항공안전법·항공사업법 —<br class=\"br-m\"> 모의고사 200제 중 75문항(37.5%)으로 최중요": "Ch.5–6 Aviation Safety Act & Aviation Business Act —<br class=\"br-m\"> 75 of the 200 mock questions (37.5%), the top priority", "7~8장 비행교수법·산업 동향 — 구술 5문제·기술 통계": "Ch.7–8 Teaching method & industry trends — 5 oral-exam topics and industry statistics", "4행정 1사이클 = 크랭크 720° · 캠 360° /<br class=\"br-m\"> 점화간격 4기통 180° · 6기통 120°": "One 4-stroke cycle = crank 720° · cam 360° /<br class=\"br-m\"> firing interval: 4-cyl 180° · 6-cyl 120°", "점화 2차(고압) 파형 —<br class=\"br-m\"> 드웰 → 요구 전압 → 연소 라인 → 감쇠 진동": "Secondary (high-voltage) ignition waveform —<br class=\"br-m\"> dwell → required voltage → burn line → decaying oscillation", "에어컨 냉동사이클 5단계 —<br class=\"br-m\"> 압축 → 응축 → 건조 → 팽창 → 증발": "A/C refrigeration cycle in 5 stages —<br class=\"br-m\"> compress → condense → dry → expand → evaporate", "엔진·과급 — 피스톤 7부품 분해·조립,<br class=\"br-m\"> 4행정·2행정 사이클, 터보차저 + 인터쿨러": "Engine & boosting — explode/assemble the 7 piston parts,<br class=\"br-m\"> 4-stroke & 2-stroke cycles, turbocharger + intercooler", "시동·변속 — 시동 &amp; 클러치, 기어비,<br class=\"br-m\"> 디퍼런셜(한쪽 헛돎에서 LSD가 필요한 이유)": "Starting & shifting — starting &amp; clutch, gear ratio,<br class=\"br-m\"> differential (why LSD matters when one wheel spins)", "전기·에어컨 — V=IR, 다이오드, NPN·PNP,<br class=\"br-m\"> 발전기 파형 + 냉동사이클 5단계": "Electrical & A/C — V=IR, diodes, NPN·PNP,<br class=\"br-m\"> alternator waveform + 5-stage refrigeration cycle", "4기통 180° · 6기통 120° 간격 자동 계산": "4-cylinder 180° · 6-cylinder 120° intervals calculated automatically", "폭발 시작 순간 점프 · 회전 재생 ·<br class=\"br-m\"> 짝 실린더(정반대 = 360°) 표시": "Jump to the start of power · play rotation ·<br class=\"br-m\"> show the paired cylinder (opposite = 360°)", "3초에 그리는 법 · 시험 함정 정리": "How to draw it in 3 seconds · exam traps explained", "P1~P2 재료역학 — σ=P/A · ε=ΔL/L<br class=\"br-m\"> · 훅의 법칙 σ=Eε,<br class=\"br-m\"> 응력-변형률 선도 5점(P·E·Y·U·F)": "P1–P2 Mechanics of materials — σ=P/A · ε=ΔL/L<br class=\"br-m\"> · Hooke’s law σ=Eε,<br class=\"br-m\"> 5 points on the stress–strain curve (P·E·Y·U·F)", "P3~P5 기계재료·기계요소·용접 — 탄소강·주철 비교,<br class=\"br-m\"> KS B ISO 2553 용접기호, 버니어·마이크로미터": "P3–P5 Machine materials, machine elements & welding — carbon steel vs cast iron,<br class=\"br-m\"> KS B ISO 2553 weld symbols, vernier calipers & micrometer", "P6~P7 열역학·유체 + 시험 직전 3분 공식 치트시트 ·<br class=\"br-m\"> 빈출 OX 8": "P6–P7 Thermodynamics & fluids + a 3-minute formula cheat sheet before the exam ·<br class=\"br-m\"> 8 frequently tested OX questions", "피스톤·4행정·변속기·전기·에어컨까지<br class=\"br-m\"> 11개 시뮬레이터를 직접 돌려 보며 정비 원리 잡기": "Run all 11 simulators yourself — pistons, 4-stroke, transmission, electrical, A/C —<br class=\"br-m\"> and get a feel for how maintenance works", "요약집은 준비 중 — 완성되면 이 카드에 바로 연결": "The summary is in preparation — it will be linked to this card once finished", "엔진정비 요약이 먼저 필요하면<br class=\"br-m\"> 산업기사 1과목 10쪽 PDF로 시작": "Need the Engine Repair summary first?<br class=\"br-m\"> Start with the 10-page Industrial Engineer Subject 1 PDF", "v2 추가 — P9 센서 6종 파형<br class=\"br-m\"> (CKP·CMP·O2·TPS·AFS/MAP·노크)<br class=\"br-m\"> + P10 점화 1·2차·인젝터/TR 듀티 파형": "New in v2 — P9 waveforms for 6 sensors<br class=\"br-m\"> (CKP·CMP·O2·TPS·AFS/MAP·knock)<br class=\"br-m\"> + P10 primary/secondary ignition & injector/TR duty waveforms", "숫자만 암기표 — 공연비 14.7:1<br class=\"br-m\"> · 4행정 크랭크 720°/캠 360° ·<br class=\"br-m\"> 점화간격 4기통 180°·6기통 120°": "Numbers-only sheet — air–fuel ratio 14.7:1<br class=\"br-m\"> · 4-stroke crank 720°/cam 360° ·<br class=\"br-m\"> firing interval 4-cyl 180°·6-cyl 120°", "P8 시험 직전 3분 감수 체크리스트 + 실전 OX 8": "P8 3-minute pre-exam review checklist + 8 real-style OX questions", "살수대첩(612, 을지문덕) · 안시성(645, 88일 항전) ·<br class=\"br-m\"> 황산벌(660, 계백)": "Battle of Salsu (612, Eulji Mundeok) · Ansi Fortress (645, 88-day siege) ·<br class=\"br-m\"> Hwangsanbeol (660, Gyebaek)", "고구려 멸망(668) → 675 매소성·676 기벌포<br class=\"br-m\"> → 삼국통일, 당 안동도호부 철수": "Fall of Goguryeo (668) → 675 Maeso Fortress & 676 Gibeolpo<br class=\"br-m\"> → Silla unifies the Three Kingdoms; Tang withdraws its protectorate", "한강 유역 쟁탈전이 삼국 관계의 핵심<br class=\"br-m\"> — 551~562 신라의 한강 장악": "The fight for the Han River basin is the key to Three Kingdoms relations<br class=\"br-m\"> — Silla takes the Han River, 551–562", "장면을 바꾸면 국경이 모프(Morph)로 밀고 당겨지고,<br class=\"br-m\"> 핀을 누르면 전투 승패·한능검 포인트 카드": "Change the scene and borders morph back and forth;<br class=\"br-m\"> tap a pin for battle results and key-point cards", "살수대첩(612) → 귀주대첩(1019)<br class=\"br-m\"> → 임진왜란(1592~98) → 봉오동·청산리(1920)<br class=\"br-m\"> → 정전(1953)": "Salsu (612) → Gwiju (1019)<br class=\"br-m\"> → Imjin War (1592–98) → Bongo-dong & Cheongsan-ri (1920)<br class=\"br-m\"> → Armistice (1953)", "자동 재생 + 음성 해설로 25장면 순서대로 이어 듣기": "Autoplay + audio guide to go through all 25 scenes in order", "4행 동시 비교 — ① 정치·왕조 ② 전쟁·외교<br class=\"br-m\"> ③ 문화·유산·인물 ④ 같은 시기 세계사": "4-row comparison — ① Politics & dynasties ② Wars & diplomacy<br class=\"br-m\"> ③ Culture, heritage & figures ④ World history of the same era", "25개 장면을 한 장에 나란히 —<br class=\"br-m\"> 전승 BC 2333 고조선부터 1953 정전협정까지": "25 scenes side by side on one page —<br class=\"br-m\"> from Gojoseon in trad. 2333 BC to the 1953 armistice", "A3 가로 1장 인쇄용 PDF —<br class=\"br-m\"> 벽에 붙여 두고 흐름 통째로 잡기": "A3 landscape, one-page print PDF —<br class=\"br-m\"> stick it on the wall and grasp the whole flow", "메소포타미아 — 쐐기문자·함무라비 법전 /<br class=\"br-m\"> 이집트 — 나일강·파피루스·태양력·10진법": "Mesopotamia — cuneiform & the Code of Hammurabi /<br class=\"br-m\"> Egypt — the Nile, papyrus, solar calendar & decimal system", "인더스 — 격자 도로·하수도 계획도시 /<br class=\"br-m\"> 황하 — 은(상)의 갑골문·청동기": "Indus — gridded streets & planned drainage cities /<br class=\"br-m\"> Yellow River — oracle bones & bronzes of the Shang", "쐐기문자·함무라비 법전·파피루스<br class=\"br-m\"> · 인더스 인장·갑골문·페니키아 알파벳<br class=\"br-m\"> · 유물 도해는 눌러서 크게": "Cuneiform, the Code of Hammurabi, papyrus,<br class=\"br-m\"> Indus seals, oracle bones, the Phoenician alphabet —<br class=\"br-m\"> tap artefact diagrams to enlarge", "지도 스트립 + 실측 차트 8장면 —<br class=\"br-m\"> 주화·교자 · 메디치 · VOC·튤립 · 영란은행 ·<br class=\"br-m\"> 1929 대공황 · 닉슨 쇼크 · IMF·리먼": "Map strip + 8 measured charts —<br class=\"br-m\"> coins & jiaozi · Medici · VOC & tulips · Bank of England ·<br class=\"br-m\"> 1929 crash · Nixon shock · IMF & Lehman", "2+1 음성 해설 + 위인 8인 초상화 —<br class=\"br-m\"> 헤로도토스부터 워런 버핏까지, 인물의 말로 읽는 권력의 이동": "2+1 audio guide + 8 portraits —<br class=\"br-m\"> from Herodotus to Warren Buffett: the shift of power in their own words", "S&amp;P 500 ×10 · 금 ×9.9 —<br class=\"br-m\"> 닉슨 쇼크(1971)부터 2026년까지 실측 지수 비교": "S&amp;P 500 ×10 · Gold ×9.9 —<br class=\"br-m\"> measured index comparison from the Nixon shock (1971) to 2026", "협상국(영·프·러 + 이탈리아·미국)<br class=\"br-m\"> vs 동맹국<br class=\"br-m\"> (독일·오스트리아-헝가리·오스만·불가리아)": "Allies (Britain·France·Russia + Italy·USA)<br class=\"br-m\"> vs Central Powers<br class=\"br-m\"> (Germany·Austria-Hungary·Ottoman·Bulgaria)", "베르됭·솜(1916) 소모전<br class=\"br-m\"> → 1917 무제한 잠수함전·러시아 혁명·미국 참전<br class=\"br-m\"> → 1918 100일 공세": "Verdun & Somme (1916) war of attrition<br class=\"br-m\"> → 1917 unrestricted submarine warfare, Russian Revolution, US entry<br class=\"br-m\"> → 1918 Hundred Days Offensive", "1919 베르사유 조약 —<br class=\"br-m\"> 독일 영토 축소·군비 제한·배상, 전후 질서 재편": "1919 Treaty of Versailles —<br class=\"br-m\"> Germany’s territory cut, arms limited, reparations; the post-war order remade", "아브라함: 우르 → 하란 → 가나안(BC 2000년경) ·<br class=\"br-m\"> 출애굽·광야 40년 → 가나안 정착 → 다윗 통일 왕국": "Abraham: Ur → Haran → Canaan (c. 2000 BC) ·<br class=\"br-m\"> Exodus & 40 years in the wilderness → settling Canaan → David’s united kingdom", "BC 930 남북 분열 → BC 586 바빌론 유수 →<br class=\"br-m\"> 예루살렘 귀환 · 예수님 생애(BC 4~AD 30)": "930 BC kingdom divides → 586 BC Babylonian exile →<br class=\"br-m\"> return to Jerusalem · life of Jesus (4 BC–AD 30)", "바울 1·2차(AD 47~52) → 3차·로마 압송(AD 53~60)<br class=\"br-m\"> — 복음이 로마에 닿다": "Paul’s 1st & 2nd journeys (AD 47–52) → 3rd journey & voyage to Rome (AD 53–60)<br class=\"br-m\"> — the gospel reaches Rome", "⬇ PDF 다운로드": "⬇ Download PDF", "영상 강의(1~8장 + 41분 합본)는 유튜브 채널 오픈 후 바로 연결됩니다.": "Video lectures (Ch.1–8 + a 41-minute compilation) will be linked as soon as the YouTube channel opens.", "자동차정비기능사 요약집은 준비 중이에요. 완성되면 이 카드에 바로 연결됩니다.": "The Auto Repair Craftsman summary is in preparation. It will be linked to this card as soon as it is ready.", "1장": "Ch.1", "2장": "Ch.2", "3장": "Ch.3", "4장": "Ch.4", "5장": "Ch.5", "6장": "Ch.6", "7장": "Ch.7", "8장": "Ch.8", "인적 요인": "Human Factors", "비행 공역": "Flight Airspace", "안전관리 및 사고사례": "Safety Management & Accident Cases", "무인비행장치 시스템 및 기체운용": "Unmanned Aircraft Systems & Operation", "항공안전법 및 운영세칙": "Aviation Safety Act & Operating Rules", "항공사업법": "Aviation Business Act", "비행교수법": "Flight Teaching Method", "드론 산업 및 기술동향": "Drone Industry & Technology Trends", "⬇ MP3": "⬇ MP3", "바로 보기": "View now", "바로 풀기 →": "Start now →", "지도 열기 →": "Open map →", "바로 듣기 ▶": "Listen now ▶", "재생 ▶": "Play ▶", "언어": "Language", "테마 선택": "Theme", "화이트": "White", "다크": "Dark", "핑크": "Pink", "오렌지": "Orange", "우산노트 소개": "About Usan Note", "자격증 공부하려고 요약을 하다 보니, 광고 투성이에 시청 시간 늘리려고 쓸데없이 뻥튀기한 영상들이 너무 답답했습니다. 그래서 군더더기는 빼고 바로 요약으로 큰 틀부터 잡은 뒤, 필요한 부분은 교재로 자세히 볼 수 있게 우산노트를 만들었습니다.": "While summarizing material to study for certification exams, I kept getting frustrated with videos stuffed with ads and pointlessly padded out to stretch viewing time. So I made Usan Note: strip out the filler, get the big picture from a summary first, and then look closely at the parts you need in the textbook.", "닫기": "Close", "세계 4대 문명 2.0 · 1차 세계대전 · 음성 해설 16개": "4 Great Civilizations 2.0 · WWI · 16 audio guides", "문명의 시작부터 1차 세계대전까지, 지도를 넘기며": "From the first civilizations to World War I, scene by scene", "💰 경제·돈의 권력": "💰 Money & Power", "고대 화폐(BC 600) ~ 2026 · 8장면 · 2+1 음성 해설": "600 BC coins to 2026 · 8 scenes · 2+1 audio guide", "💰 경제·돈의 권력 학습 자료": "💰 Money & Power Materials", "주화·교자부터 IMF·리먼까지, 돈이 권력을 옮긴 8장면": "From coins and jiaozi to the IMF and Lehman — 8 scenes of money moving power", "🍜 협찬·광고 뺀 맛·서비스·위생 3축 검증 「<b>찐맛집</b>」 지도 보기 →": "🍜 No sponsors, no ads — see 「<b>Jjinmatjip</b>」, verified on taste, service & hygiene →", "본 사이트의 지도·요약은 공개 자료와 사료를 바탕으로 재구성한 참고자료입니다. 자격증 자료의 최신 법령은 law.go.kr에서 확인하세요.": "Maps and summaries on this site are reference material reconstructed from public sources and historical records. For certification material, check the latest statutes at law.go.kr.", "쏟아지는 정보, 꼭 필요한 것만 걸러내는 인터랙티브 지도": "Interactive maps that filter the noise and keep what matters", "세계 4대 문명 2.0 · 십자군 전쟁 · 대항해시대 · 1차 세계대전 · 2차 세계대전 · 음성 해설 42개": "4 Great Civilizations 2.0 · Crusades · Age of Exploration · WWI · WWII · 42 audio guides", "문명의 시작부터 2차 세계대전까지, 지도를 넘기며": "From the first civilizations to World War II, scene by scene", "십자군 전쟁": "The Crusades", "대항해시대": "Age of Exploration", "2차 세계대전": "World War II", "BC 57 ~ AD 676": "BC 57 ~ AD 676", "전승 BC 2333 ~ 1953": "Trad. 2333 BC ~ 1953", "BC 2333 ~ 1953": "BC 2333 ~ 1953", "BC 3500 ~ BC 1200": "BC 3500–1200", "1095 ~ 1291": "1095 ~ 1291", "1453 ~ 17C": "1453 ~ 17C", "1914 ~ 1919": "1914 ~ 1919", "1939 ~ 1945": "1939 ~ 1945", "BC 2000 ~ AD 60": "BC 2000–60", "BC 600 ~ 2026": "BC 600 ~ 2026", "한강의 주인은 누구였나 — 지도로 보는 5분": "Who ruled the Han River — 5 minutes on the map", "6시대 4행 비교 — 벽에 붙이는 A3 인쇄용": "6 eras × 4 rows — A3 print for your wall", "1095~1291 · 8장면 · 핀 45개 · 음성 해설 8개": "1095–1291 · 8 scenes · 45 pins · 8 audio guides", "클레르몽(1095) → 예루살렘(1099) → 하틴(1187) →<br class=\"br-m\"> 3차·휴전(1192) → 콘스탄티노폴리스(1204) →<br class=\"br-m\"> 5~8차 → 아크레 함락(1291) → 14세기 유산": "Clermont (1095) → Jerusalem (1099) → Hattin (1187) →<br class=\"br-m\"> Third Crusade & truce (1192) → Constantinople (1204) →<br class=\"br-m\"> 5th–8th → Fall of Acre (1291) → 14th-century legacy", "제1차 십자군 예루살렘 입성(1099) →<br class=\"br-m\"> 하틴 전투(1187)에서 살라딘 승리": "First Crusade takes Jerusalem (1099) →<br class=\"br-m\"> Saladin wins at Hattin (1187)", "제3차 — 살라딘과 리처드 1세, 1192 3년 휴전 →<br class=\"br-m\"> 1204 콘스탄티노폴리스 약탈": "Third Crusade — Saladin and Richard I, a three-year truce in 1192 →<br class=\"br-m\"> sack of Constantinople in 1204", "1291 아크레 함락 — 성지 십자군 국가 소멸,<br class=\"br-m\"> 지중해 교역·도시·르네상스로": "Acre falls in 1291 — the Crusader states vanish;<br class=\"br-m\"> toward Mediterranean trade, cities and the Renaissance", "1453(콘스탄티노폴리스 함락)~17세기 · 8장면 · 핀 40개 · 음성 해설 8개": "1453 (fall of Constantinople)–17th century · 8 scenes · 40 pins · 8 audio guides", "콘스탄티노폴리스(1453) → 포르투갈 대서양 →<br class=\"br-m\"> 콜럼버스(1492) → 토르데시야스(1494) → 다 가마(1498) →<br class=\"br-m\"> 세계 일주(1522) → 은의 흐름 → 콜럼버스 교환": "Constantinople (1453) → Portugal into the Atlantic →<br class=\"br-m\"> Columbus (1492) → Tordesillas (1494) → Da Gama (1498) →<br class=\"br-m\"> circumnavigation (1522) → the silver flow → Columbian Exchange", "1453 콘스탄티노폴리스 함락 — 교역로는 계속 열려 있었고,<br class=\"br-m\"> 포르투갈은 1415년부터 대서양으로": "Constantinople falls in 1453 — trade routes stayed open,<br class=\"br-m\"> and Portugal had been pushing into the Atlantic since 1415", "1492 콜럼버스 서쪽 항해 → 1494 토르데시야스 조약 →<br class=\"br-m\"> 1498 바스쿠 다 가마 인도 항로 → 1522 세계 일주": "Columbus sails west (1492) → Treaty of Tordesillas (1494) →<br class=\"br-m\"> Vasco da Gama reaches India (1498) → first circumnavigation (1522)", "1545~17세기 포토시의 은 — 세비야·마닐라·중국으로,<br class=\"br-m\"> 감자·옥수수와 천연두의 양방향 교환": "Potosi silver, 1545–17th century — to Seville, Manila and China,<br class=\"br-m\"> and a two-way exchange of potatoes, maize and smallpox", "1939~1945 · 10장면 · 핀 49개 · 음성 해설 10개": "1939–1945 · 10 scenes · 49 pins · 10 audio guides", "폴란드 침공(1939.9) → 됭케르크(1940.5) →<br class=\"br-m\"> 영국 본토 항공전(1940.7) → 바르바로사(1941.6) →<br class=\"br-m\"> 진주만(1941.12) → 미드웨이(1942.6) → 스탈린그라드(1942.7) →<br class=\"br-m\"> 노르망디(1944.6) → 얄타(1945.2)·독일 항복(1945.5) → 원폭·광복·종전(1945.8)": "Invasion of Poland (Sep 1939) → Dunkirk (May 1940) →<br class=\"br-m\"> Battle of Britain (Jul 1940) → Barbarossa (Jun 1941) →<br class=\"br-m\"> Pearl Harbor (Dec 1941) → Midway (Jun 1942) → Stalingrad (Jul 1942) →<br class=\"br-m\"> Normandy (Jun 1944) → Yalta (Feb 1945) & German surrender (May 1945) → atomic bombs, liberation, end of war (Aug 1945)", "1939.9.1 폴란드 침공 → 1940.5 됭케르크 철수<br class=\"br-m\"> → 1940.7 영국 본토 항공전": "Sep 1, 1939 invasion of Poland → May 1940 Dunkirk evacuation<br class=\"br-m\"> → July 1940 Battle of Britain", "1941.6 바르바로사 작전 → 1941.12 진주만 →<br class=\"br-m\"> 1942.6 미드웨이 · 1942.7 스탈린그라드": "June 1941 Operation Barbarossa → Dec 1941 Pearl Harbor →<br class=\"br-m\"> June 1942 Midway · July 1942 Stalingrad", "1944.6 노르망디 → 1945.2 얄타 → 1945.5 독일 항복 →<br class=\"br-m\"> 1945.8 광복·원폭, 9.2 도쿄만 조인": "June 1944 Normandy → Feb 1945 Yalta → May 1945 German surrender →<br class=\"br-m\"> Aug 1945 liberation & atomic bombs; Sep 2 signing in Tokyo Bay", "🍽 협찬·광고 없는 「<b>찐맛집</b>」 지도 보기 →": "🍽 No sponsors, no ads · 「<b>Jjinmatjip</b>」 map →", "아이보리": "Ivory", "🗂️ 전체": "🗂️ All", "⚔️ 전쟁사": "⚔️ Wars", "역사·교양 전체 지도": "All History Maps", "🕰️ 연도순 전체 보기": "🕰️ All, in chronological order", "BC 3500 세계 4대 문명부터 1945 2차 세계대전까지": "From the 4 Great Civilizations (3500 BC) to World War II (1945)", "세계 4대 문명 2.0 · 로마 제국 흥망성쇠 · 대항해시대 · 음성 해설 26개": "4 Great Civilizations 2.0 · Rise & Fall of Rome · Age of Exploration · 26 audio guides", "문명의 시작부터 대항해시대까지, 지도를 넘기며": "From the first civilizations to the Age of Exploration, scene by scene", "전쟁사 영토·전투 지도": "War History Territory & Battle Map", "십자군 전쟁 · 1차 세계대전 · 2차 세계대전 · 음성 해설 26개": "Crusades · World War I · World War II · 26 audio guides", "⚔️ 전쟁사 학습 자료": "⚔️ War History Materials", "성지 쟁탈 200년부터 세계대전까지, 전쟁이 움직인 지도": "From two centuries for the Holy Land to the World Wars — maps shaped by war", "로마 제국": "Roman Empire", "BC 509 ~ AD 476": "BC 509–476", "BC 509 ~ AD 476 (서로마 기준) · 10장면 · 핀 50개 · 음성 해설 10개": "509 BC – AD 476 (Western Rome only) · 10 scenes · 50 pins · 10 audio guides", "공화정 출발(BC 509) → 포에니 전쟁 → 카이사르 → 아우구스투스 →<br class=\"br-m\"> 트라야누스 최대 판도 → 3세기 위기 → 콘스탄티누스 → 동서 분열 →<br class=\"br-m\"> 게르만족 대이동 → 서로마 멸망(AD 476)": "Republic begins (509 BC) → Punic Wars → Caesar → Augustus →<br class=\"br-m\"> Trajan’s peak → 3rd-century crisis → Constantine → East–West split →<br class=\"br-m\"> Germanic migrations → Fall of the West (AD 476)", "BC 509 공화정 출발 → 216 칸나이 → 146 카르타고 파괴 →<br class=\"br-m\"> 44 카이사르 암살 → BC 27 아우구스투스 원수정": "509 BC Republic begins → 216 Cannae → 146 Carthage destroyed →<br class=\"br-m\"> 44 Caesar assassinated → 27 BC Augustus establishes the Principate", "AD 116 트라야누스 최대 판도(약 5,000,000 km²) →<br class=\"br-m\"> 212 안토니누스 칙령 → 293 사두정치 → 330 콘스탄티노폴리스": "AD 116 Trajan’s greatest extent (c. 5,000,000 km²) →<br class=\"br-m\"> 212 Antonine Constitution → 293 Tetrarchy → 330 Constantinople", "AD 395 동서 분열 → 410·455 로마 약탈 → 476 서로마 멸망": "AD 395 East–West division → 410 & 455 sacks of Rome → 476 fall of the West", "연도순 8편 · BC 3500 ~ 1945 · 음성 해설 93개": "Chronological, 8 maps · BC 3500 – 1945 · 93 audio guides", "쏟아지는 정보로부터 내 시간을 지켜 주는 우산": "The umbrella that guards my time from information floods", "4편 · 음성: 한국어 (KO)": "4 maps · Audio: Korean (KO)", "3편 · 음성: 한국어 (KO)": "3 maps · Audio: Korean (KO)", "2편 · 음성: 한국어 (KO)": "2 maps · Audio: Korean (KO)", "고대 화폐(BC 600) ~ 2026 · 8장면 · 2+1 음성 해설 · 음성: 한국어 (KO)": "600 BC coins to 2026 · 8 scenes · 2+1 audio guide · Audio: Korean (KO)", "우산노트 — 역사·경제 인터랙티브 지도 | 공개 사료 기반 학습 자료": "Usan Note — Interactive maps of history & economy | Study material from public sources", "문명의 시작과 전파 경로": "Rise and spread of early civilizations", "고조선부터 1953 정전까지": "Gojoseon to the 1953 armistice", "아브라함에서 로마 전파까지": "Abraham to Rome", "서로마 기준 · 공화정 출발~476": "Western Rome only (to 476)", "클레르몽 선포부터 아크레까지": "Clermont to the fall of Acre", "콘스탄티노폴리스 함락~신대륙": "Constantinople's fall ~ Americas", "사라예보부터 베르사유까지": "Sarajevo to Versailles", "폴란드 침공부터 종전까지": "Invasion of Poland to 1945", "대표 로마 제국 + 연도순 7편 · 음성: 한국어 (KO)": "Featured Roman Empire + 7 chronological maps · Audio: Korean (KO)", "역사·교양": "History", "경제·돈의 권력": "Money & Power", "항공·드론": "Aviation·Drone", "자동차정비": "Auto Repair", "전체": "All", "세계사": "World", "전쟁사": "Wars", "종교·문명": "Religion", "오류 제보": "Report an error", "딥 네이비": "Deep Navy", "AD 1095 ~ AD 1291": "1095–1291", "AD 1914 ~ AD 1919": "1914–1919", "AD 1939 ~ AD 1945": "1939–1945", "AD 1453 ~ AD 17C": "1453–17C", "전승 BC 2333 ~ AD 1953": "2333 BC–1953", "BC 600 ~ AD 2026": "BC 600–2026", "우산노트 · usannote.com": "Usan Note · usannote.com", "5분 컷 애니메이션 강의": "5-Minute Animated Lesson", "협찬·광고 없는 「<b>찐맛집</b>」 지도 보기 →": "No sponsors, no ads · 「<b>Jjinmatjip</b>」 map →", "쏟아지는 정보로부터 내 시간을 지켜 주는 우산": "The umbrella that shields your time from the information downpour", "세계사 영토 · 문명 지도": "World History Territory & Civilization Map", "열기": "Open", "경제사": "Economy", "과학·우주": "Science & Space", "3D 명작관": "3D Museum", "한국사 지도": "Korean History Map", "경제사 지도": "Economic History Map", "광고 투성이에 길기만 한 설명 대신, 군더더기는 빼고 지도로 큰 그림부터 5분 만에 뚫을 수 있게 우산노트를 만들었습니다. 필요한 부분은 한 장 연표 PDF로 깔끔하게 소장할 수 있습니다.": "Instead of ad-stuffed, endlessly long explanations, I made Usan Note so you can strip away the clutter and grasp the big picture from a map in just five minutes. What you want to keep can be saved neatly as a one-page timeline PDF.",
     "1453년 콘스탄티노폴리스 함락 뒤 오스만이 육로를 쥐자, 포르투갈·스페인은 1415~1522년 바다로 세계를 이었습니다.": "After Constantinople fell in 1453, Portugal and Spain took to the sea — from Ceuta in 1415 to the first circumnavigation in 1522.",
     "몽골 제국": "Mongol Empire",
@@ -6463,7 +6409,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     var am = document.getElementById('atMuseBtn'); if (am) am.setAttribute('aria-label', s.aria);
     set('shareBtnTxt', sh.btn);
     var sb = document.getElementById('shareBtn'); if (sb) sb.setAttribute('aria-label', sh.aria);
-    var hs = document.getElementById('hdrShare'); if (hs){ hs.setAttribute('aria-label', sh.aria); hs.title = sh.btn; }
     set('noticeLbl', nt.lbl); set('noticeTitle', nt.title);
     set('nt1', nt.n1); set('nt2', nt.n2); set('nt3', nt.n3);
     set('nxTitle', nt.xvT); set('nxLead', nt.xvLead); set('nx1', nt.xv1); set('nx2', nt.xv2); set('nx3', nt.xv3); set('nx4', nt.xv4); set('nx5', nt.xv5);
@@ -6521,7 +6466,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   document.addEventListener('click', function(e){
     var t = e.target;
     if (!t || !t.closest) return;
-    if (t.closest('#shareBtn,#hdrShare')){ e.preventDefault(); sharePage(); }
+    if (t.closest('#shareBtn')){ e.preventDefault(); sharePage(); }
   });
   var TEXT_SEL = '.brand-name,.brand-sub,.cat-lbl,.subtab,.plainbar h1,.plainbar .plainmeta,.sech-t,.sech small,.card h3,.card .sig,.card .meta,.tag,.d-k,.d-scope,.d-flow,.d-points li,.d-dl .btn,.wip-tx,.lec .lch,.lec .lt,.llink.dl,.acc-acts .btn.go,.c34-open,footer .cross,footer .notice,footer .brandfoot,.tp-title,.tp-about-lbl,.thm .tp-lbl,.about-title,.about-body,.about-ok';
   var i18nOrig = new WeakMap();
@@ -10006,7 +9951,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       meta:'· 5개국어 실시간 3D · 음성 해설',
       cta1:'지도 탐험 시작', cta2:'60초 미리보기',
       ftTag:'역사·교양 인터랙티브 지도', ftCheck:'최종 검수 2026-12-29',
-      ftRefs:'참고 문헌', ftDebate:'역사적 이견 안내', ftRestore:'지도 복원 기준', ftReport:'오류 제보', ftPrivacy:'개인정보처리방침', ftTerms:'이용약관', ftContact:'문의', ftBlog:'블로그',
+      ftRefs:'참고 문헌', ftDebate:'역사적 이견 안내', ftRestore:'지도 복원 기준', ftReport:'오류 제보', ftPrivacy:'개인정보처리방침', ftTerms:'이용약관', ftContact:'문의', ftBlog:'블로그', ftA3:'A3 연표 PDF',
       ftNote:'해석이 갈리는 지점은 숨기지 않습니다. 공개 사료와 사료 비판을 바탕으로 복원합니다.',
       ftTm:'상표출원 제40-2026-0288067호',
       srcTitle:'자료와 검수 안내', srcClose:'닫기',
@@ -10025,7 +9970,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       meta:'· Real-time 3D in 5 languages · Audio guide',
       cta1:'Explore the Map', cta2:'60s Preview',
       ftTag:'Interactive maps of history & culture', ftCheck:'Last verified 2026-12-29',
-      ftRefs:'References', ftDebate:'Interpretation Notes', ftRestore:'Reconstruction Standards', ftReport:'Report an Error', ftPrivacy:'Privacy Policy', ftTerms:'Terms of Use', ftContact:'Contact', ftBlog:'Blog',
+      ftRefs:'References', ftDebate:'Interpretation Notes', ftRestore:'Reconstruction Standards', ftReport:'Report an Error', ftPrivacy:'Privacy Policy', ftTerms:'Terms of Use', ftContact:'Contact', ftBlog:'Blog', ftA3:'A3 Timeline PDFs',
       ftNote:'We never hide where interpretations diverge. Maps are reconstructed from public sources and source criticism.',
       ftTm:'Trademark application No. 40-2026-0288067',
       srcTitle:'Sources & Verification', srcClose:'Close',
@@ -10044,7 +9989,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       meta:'· 5言語リアルタイム3D · 音声解説',
       cta1:'地図を探索する', cta2:'60秒プレビュー',
       ftTag:'歴史・教養インタラクティブ地図', ftCheck:'最終検証 2026-12-29',
-      ftRefs:'参考文献', ftDebate:'歴史的見解の相違について', ftRestore:'地図復元の基準', ftReport:'エラー報告', ftPrivacy:'プライバシーポリシー', ftTerms:'利用規約', ftContact:'お問い合わせ', ftBlog:'ブログ',
+      ftRefs:'参考文献', ftDebate:'歴史的見解の相違について', ftRestore:'地図復元の基準', ftReport:'エラー報告', ftPrivacy:'プライバシーポリシー', ftTerms:'利用規約', ftContact:'お問い合わせ', ftBlog:'ブログ', ftA3:'A3年表PDF',
       ftNote:'解釈が分かれる点は隠しません。公開史料と史料批判をもとに復元しています。',
       ftTm:'商標出願 第40-2026-0288067号',
       srcTitle:'資料と検証について', srcClose:'閉じる',
@@ -10063,7 +10008,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       meta:'· 5種語言即時3D · 語音導覽',
       cta1:'開始探索地圖', cta2:'60秒預覽',
       ftTag:'歷史·人文互動地圖', ftCheck:'最終檢核 2026-12-29',
-      ftRefs:'參考文獻', ftDebate:'歷史見解差異說明', ftRestore:'地圖復原標準', ftReport:'回報錯誤', ftPrivacy:'隱私權政策', ftTerms:'使用條款', ftContact:'聯絡我們', ftBlog:'部落格',
+      ftRefs:'參考文獻', ftDebate:'歷史見解差異說明', ftRestore:'地圖復原標準', ftReport:'回報錯誤', ftPrivacy:'隱私權政策', ftTerms:'使用條款', ftContact:'聯絡我們', ftBlog:'部落格', ftA3:'A3 年表 PDF',
       ftNote:'我們不隱藏解讀分歧之處。以公開史料與史料批判為基礎復原。',
       ftTm:'商標申請 第40-2026-0288067號',
       srcTitle:'資料與檢核說明', srcClose:'關閉',
@@ -10082,7 +10027,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       meta:'· 5种语言实时3D · 语音解说',
       cta1:'开始探索地图', cta2:'60秒预览',
       ftTag:'历史·人文互动地图', ftCheck:'最终核验 2026-12-29',
-      ftRefs:'参考文献', ftDebate:'历史观点差异说明', ftRestore:'地图复原标准', ftReport:'回报错误', ftPrivacy:'隐私政策', ftTerms:'使用条款', ftContact:'联系我们', ftBlog:'博客',
+      ftRefs:'参考文献', ftDebate:'历史观点差异说明', ftRestore:'地图复原标准', ftReport:'回报错误', ftPrivacy:'隐私政策', ftTerms:'使用条款', ftContact:'联系我们', ftBlog:'博客', ftA3:'A3 年表 PDF',
       ftNote:'我们不隐藏解读分歧之处。以公开史料与史料批判为基础复原。',
       ftTm:'商标申请 第40-2026-0288067号',
       srcTitle:'资料与核验说明', srcClose:'关闭',
@@ -11033,8 +10978,8 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
-<script src="assets/usannote-wordbook.js?v=21" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=3.10.1" defer></script>
+<script src="assets/usannote-wordbook.js?v=28" data-work="home" defer></script>
+<script src="assets/shell/usn-shell.js?v=4.1.1" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.0"><script src="assets/my-timeline/my-timeline.js?v=2.1" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.6.1" defer></script>

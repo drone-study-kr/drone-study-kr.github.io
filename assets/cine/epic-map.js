@@ -14,7 +14,7 @@ var PLANS={
  'world-civ-map':{ 0:[[7.5,25,'rivers',12]], 1:[[23,55,'ziggurat',15]], 2:[[53,86,'hammurabi',14]], 3:[[13,63,'pyramid',18]], 4:[[15,61,'indus',16]], 5:[[17,61.5,'shang',18]], 6:[[37,58,'phoenicia',12,[33.4,34.3]],[61,87,'caravan',12]], 7:[[8,99,'compare',32]] },
  'mongol-empire-map':{ 0:[[70,97,'kurultai',15]], 2:[[33.5,48.5,'samarkand',13]], 3:[[56,74.5,'karakorum',14]], 5:[[39,53,'baghdad',14]], 6:[[37,49.5,'dadu',14]], 7:[[25.5,43,'yam',15],[63.5,77,'quanzhou',13,[119.6,24.3]]] }
 };
-var V={three:'../vendor/three-r170.iife.min.js',forge:'geo-forge.js?v=1.0',war:'war-cine.js?v=1.3',kit:'epic-kit.js?v=1.0',arch:'epic-arch.js?v=1.0',bible:'epic-bible.js?v=1.0',civ:'epic-civ.js?v=1.0',mongol:'epic-mongol.js?v=1.0',fig:'?v=1.0'};
+var V={three:'../vendor/three-r170.iife.min.js',forge:'geo-forge.js?v=1.0',war:'war-cine.js?v=1.3',mo:'../usan-world/motion.js?v=1.1',kit:'epic-kit.js?v=1.1',arch:'epic-arch.js?v=1.0',bible:'epic-bible.js?v=1.0',civ:'epic-civ.js?v=1.0',mongol:'epic-mongol.js?v=1.0',fig:'?v=1.0'};
 var slug=(location.pathname.match(/([\w-]+-map)(?:\.html)?$/)||[])[1], PLAN=PLANS[slug]; if(!PLAN) return;
 var S={i:-1,w:-1,on:false,busy:false,tok:0,dead:{},cov:false,sig:'',slow:0,n:0,dpr:Math.min(window.devicePixelRatio||1,1.5),tier:'',figs:{},have:'',t0:0,sea:null}, lay=null, st=null, cv=null, note=null;
 var COARSE=false; try{ COARSE=matchMedia('(pointer:coarse)').matches; }catch(e){} var SMALL=Math.min(screen.width||999,screen.height||999)<620;
@@ -22,7 +22,7 @@ var COARSE=false; try{ COARSE=matchMedia('(pointer:coarse)').matches; }catch(e){
 function tier(){ var U=window.USHELL||{}, g=U.gfx||'auto'; if(g==='ultra') return 'full'; if(g==='eco') return 'off'; if(g==='std') return 'lite'; return U.eco||COARSE||SMALL||(navigator.hardwareConcurrency||8)<=4?'lite':'full'; }
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 function load(u){ return load[u]||(load[u]=new Promise(function(ok,no){ var s=doc.createElement('script'); s.src=BASE+u; s.onload=ok; s.onerror=function(){ load[u]=null; no(new Error(u)); }; doc.head.appendChild(s); })); }
-function lib(){ return Promise.all([window.THREE?0:load(V.three),window.USN_FORGE?0:load(V.forge)]).then(function(){ return window.USN_WARCINE&&USN_WARCINE.kit?0:load(V.war); }).then(function(){ return load(V.kit); }).then(function(){ return load(V.arch); }).then(function(){ return load(slug==='bible-map'?V.bible:slug==='mongol-empire-map'?V.mongol:V.civ); }); }
+function lib(){ return Promise.all([window.THREE?0:load(V.three),window.USN_FORGE?0:load(V.forge)]).then(function(){ return window.USN_WARCINE&&USN_WARCINE.kit?0:load(V.war); }).then(function(){ return window.USAN_MOTION?0:load(V.mo); }).then(function(){ return load(V.kit); }).then(function(){ return load(V.arch); }).then(function(){ return load(slug==='bible-map'?V.bible:slug==='mongol-empire-map'?V.mongol:V.civ); }); }
 function figs(k){ return S.figs[k]||(S.figs[k]=fetch(BASE+'art/figures-'+k+'.bin'+V.fig).then(function(r){ if(!r.ok) throw new Error('figures '+r.status); return r.arrayBuffer(); }).catch(function(e){ S.figs[k]=null; throw e; })); }
 function frame(){ return new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,0); }); }); }
 /* 지도 위 유적이 지어지는 동안(1.4초)에는 무거운 무대 만들기를 미룬다. 유적은 화면에 들어온 뒤 2초 안에 다 서야 한다(규격 M04) */

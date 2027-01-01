@@ -1,4 +1,4 @@
-/* 우산노트 추천 영화 + 공식 예고편 팝업 v1.4 (2027-01-01) — 역사 지도 10편 · 역사 3D 9편 · 세계 12대 해전 · 적벽대전이 함께 쓴다
+/* 우산노트 추천 영화 + 공식 예고편 팝업 v1.5 (2027-01-01) — 역사 지도 10편 · 역사 3D 9편 · 세계 12대 해전 · 적벽대전이 함께 쓴다
 
    규칙
    1. 영화 스틸컷·포스터·YouTube 썸네일을 쓰지 않는다. 카드에는 제목 · 개봉연도 · 감독 · 역사 연결 1줄 · 단추만 둔다
@@ -6,12 +6,13 @@
       확인법: https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=<ID>
         정상 = 공개 + 외부 재생 허용, author_name 이 공식 채널인지 본다. 401 = 외부 재생 막힘, 403 = 비공개, 404 = 없음
       공식 채널에 없는 영화만 예고편 전문 채널 Rotten Tomatoes Classic Trailers 의 ID 를 쓰고 by: 'rt' 를 적는다(2027-01-01 사람이 정함). 화면에는 '공식'을 붙이지 않고 채널 이름을 보여 준다
-      거기에도 없으면 yt 를 비워 둔다. 그러면 단추가 'YouTube 에서 찾아보기'(검색 결과 링크)로 바뀐다. 개인이 올린 영상의 ID 는 넣지 않는다
+      두 곳 모두에 없는 영화는 아예 싣지 않는다(규격 S27). YouTube 검색 결과로 내보내지 않고, 개인이 올린 영상의 ID 도 넣지 않는다. 비슷한 주제의 다른 영화로 바꾼다
+      찾을 때는 원제와 제작국 제목으로도 찾고, 제작사·배급사 채널을 모두 본다
    3. YouTube 에는 [공식 예고편 보기]를 눌렀을 때만 접속한다(privacy.html 의 영상 안내와 같다). 재생기 위에는 아무것도 겹치지 않는다
    4. 예고편을 열면 작품의 재생과 소리를 멈춘다. 닫아도 스스로 다시 재생하지 않는다
    5. 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(규격 S23): 예고편 → 영화 목록 → 작품 차례로 하나씩 닫힌다. #usnFilms 의 hidden 과 data-film 으로 떠 있는지 알린다
 
-   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.4.1" data-set="ww2" data-work="ww2-map" defer></script>
+   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.5.1" data-set="ww2" data-work="ww2-map" defer></script>
      data-set  = 아래 SETS 의 이름
      data-work = 색을 가져올 작품 이름(assets/theme-map.json 의 works)
    단추 자리: 공용 셸을 쓰는 편은 ⚙ 패널의 옵션 줄 끝(.usn-ends 바로 위 한 줄)이다. 화면 위에는 따로 띄우지 않는다(규격 S08).
@@ -139,8 +140,6 @@ var UI = {
   play: { ko: '공식 예고편 보기', en: 'Watch official trailer', ja: '公式予告編を見る', 'zh-TW': '觀看官方預告片', 'zh-CN': '观看官方预告片' },
   play2: { ko: '예고편 보기', en: 'Watch trailer', ja: '予告編を見る', 'zh-TW': '觀看預告片', 'zh-CN': '观看预告片' },
   trailer2: { ko: '예고편', en: 'Trailer', ja: '予告編', 'zh-TW': '預告片', 'zh-CN': '预告片' },
-  find: { ko: 'YouTube에서 찾아보기', en: 'Search on YouTube', ja: 'YouTubeで探す', 'zh-TW': '在 YouTube 搜尋', 'zh-CN': '在 YouTube 搜索' },
-  none: { ko: '배급사 공식 채널에서 예고편을 찾지 못해 검색 결과로 연결합니다.', en: 'No trailer found on the distributor’s official channel, so this opens search results.', ja: '配給会社の公式チャンネルに予告編が見つからないため、検索結果を開きます。', 'zh-TW': '在發行商官方頻道找不到預告片，因此連到搜尋結果。', 'zh-CN': '在发行商官方频道找不到预告片，因此链接到搜索结果。' },
   open: { ko: 'YouTube에서 바로 보기', en: 'Watch on YouTube', ja: 'YouTubeで見る', 'zh-TW': '在 YouTube 觀看', 'zh-CN': '在 YouTube 观看' },
   help: { ko: '재생되지 않으면 YouTube에서 보세요.', en: 'If it does not play, watch it on YouTube.', ja: '再生できないときはYouTubeでご覧ください。', 'zh-TW': '若無法播放，請到 YouTube 觀看。', 'zh-CN': '若无法播放，请到 YouTube 观看。' },
   trailer: { ko: '공식 예고편', en: 'Official trailer', ja: '公式予告編', 'zh-TW': '官方預告片', 'zh-CN': '官方预告片' },
@@ -148,8 +147,8 @@ var UI = {
 };
 
 var me = D.currentScript || D.querySelector('script[src*="usn-films.js"]'), root = D.documentElement;
-var set = SETS[me && me.getAttribute('data-set')], work = me && me.getAttribute('data-work') || '';
-if (!set || /[?&](clean|shorts|still|notext)\b/.test(location.search)) return;   /* 촬영 화면에는 나오지 않는다 */
+var set = (SETS[me && me.getAttribute('data-set')] || []).filter(function (k) { return FILMS[k] && FILMS[k].yt; }), work = me && me.getAttribute('data-work') || '';
+if (!set.length || /[?&](clean|shorts|still|notext)\b/.test(location.search)) return;   /* 촬영 화면에는 나오지 않는다 */
 
 var ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10.2h16v8.300a1.500 1.500 0 0 1-1.500 1.500h-13a1.500 1.500 0 0 1-1.500-1.500z"/><path d="M4 10.200 3.300 7.100a1.300 1.300 0 0 1 1-1.560l13.300-2.800a1.300 1.300 0 0 1 1.540 1l.5 2.400z"/><path d="m8.200 4.900 2.300 3.800M13 3.900l2.300 3.800"/></svg>';
 var X = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>';
@@ -177,7 +176,7 @@ fetch(new URL('../theme-map.json?v=9', URL0).href).then(function (r) { return r.
 var css = el('style'); css.id = 'usn-films-css';
 css.textContent = '.usn-films-b.usn-films-b{position:relative;box-sizing:border-box;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0;border:1px solid var(--fc,rgba(220,232,248,.4));background:var(--f60,#24364C);color:#fff;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}' +
   '.usn-films-b svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}.usn-films-b:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(hover:hover){.usn-films-b:hover{filter:brightness(1.14)}}' +
-  '.usn-opts:not(#_#_) .usn-films-p.usn-films-b{display:flex;grid-column:1/-1;width:100%;min-height:44px;margin:8px 0 0;padding:4px 10px;border:1px solid var(--fc,rgba(220,232,248,.4));border-radius:9px;background:var(--f60,#24364C);font-size:13px}' +
+  '.usn-opts:not(#_#_) .usn-films-p.usn-films-b{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;grid-column:1/-1;width:100%;height:auto;min-height:44px;margin:8px 0 0;padding:4px 10px;border:1px solid var(--fc,rgba(220,232,248,.4));border-radius:9px;background:var(--f60,#24364C);font-size:13px}' +
   '#u3d-ui .usn-films-b{min-height:44px;padding:0 14px 0 12px;border-radius:12px;font-family:inherit;font-size:13px}#u3d-ui .u3d-bottom>.usn-films-b{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(100% - 14px)}#u3d-ui.u3d-need-sound .u3d-bottom>.usn-films-b{bottom:calc(100% + 42px)}';
 D.head.appendChild(css);
 var btn = el('button', 'usn-films-b', ICON + '<span></span>'); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog');
@@ -204,9 +203,9 @@ sh.innerHTML = '<style>' +
   '.top{flex:none;display:flex;align-items:center;gap:12px;padding:12px 8px 10px 18px}.top div{flex:1;min-width:0}h2{font-size:17px;font-weight:700;line-height:1.35}.top p{margin-top:2px;font-size:13px;line-height:1.45;color:#C6CAD2}' +
   'button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
   '.x{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;background:none}svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}svg.f{fill:currentColor;stroke:none}' +
-  'ul{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;padding:0 18px 6px}li{padding:14px 0 16px;border-top:1px solid rgba(255,255,255,.14)}h3{font-size:17px;font-weight:700;line-height:1.35}.m{margin-top:3px;font-size:13.5px;line-height:1.45;color:#C6CAD2}.s{margin-top:7px;font-size:15px;line-height:1.55}.n{margin-top:8px;font-size:12.5px;line-height:1.5;color:#C6CAD2}' +
+  'ul{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;padding:0 18px 6px}li{padding:14px 0 16px;border-top:1px solid rgba(255,255,255,.14)}h3{font-size:17px;font-weight:700;line-height:1.35}.m{margin-top:3px;font-size:13.5px;line-height:1.45;color:#C6CAD2}.s{margin-top:7px;font-size:15px;line-height:1.55}' +
   '.b{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;margin-top:11px;padding:0 16px 0 13px;border:1px solid var(--fc,#56779B);border-radius:11px;background:var(--f60,#3C5671);font-size:14.5px;font-weight:700;line-height:1.2;text-decoration:none;color:#fff}.b.o{background:none;border-color:rgba(255,255,255,.36)}.b svg{width:18px;height:18px}@media(hover:hover){.b:hover,.x:hover{filter:brightness(1.16)}.x:hover{background:rgba(255,255,255,.1)}}' +
-  ':host(:lang(ko)) *{word-break:keep-all}h2,h3,.s,.m,.n,.top p{overflow-wrap:break-word}' +
+  ':host(:lang(ko)) *{word-break:keep-all}h2,h3,.s,.m,.top p{overflow-wrap:break-word}' +
   '.film .box{max-width:min(960px,calc((100vh - 168px)*16/9))}:host(.land) .film .box{max-width:min(960px,calc((100vw - 168px)*16/9))}.v{flex:none;width:100%;aspect-ratio:16/9;background:#000}.v iframe{display:block;width:100%;height:100%;border:0}.foot{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:11px 18px 13px}.foot p{font-size:13px;line-height:1.45;color:#C6CAD2}.foot .b{margin:0}' +
   '@media(max-height:480px){.film .top{padding:3px 4px 3px 14px}.film .top p{display:none}.film .foot{padding:7px 14px}.film .foot p{display:none}.film .foot .b{min-height:40px}.film .box{max-width:min(960px,calc((100vh - 134px)*16/9))}}' +
   '@media(prefers-reduced-motion:reduce){.veil{animation:none}}</style>';
@@ -225,8 +224,7 @@ function drawList() {
   var v = veil('list', T(UI.head), T(UI.sub), closeAll), u = el('ul');
   set.forEach(function (k) {
     var f = FILMS[k], li = el('li'), b; put(li, 'h3', '', T(f.t)); put(li, 'p', 'm', f.y + ' · ' + T(UI.dir) + ' ' + T(f.d)); put(li, 'p', 's', T(f.s));
-    if (f.yt) { b = el('button', 'b', PLAY + '<span></span>'); b.type = 'button'; b.lastChild.textContent = T(f.by ? UI.play2 : UI.play); b.setAttribute('data-film', k); b.setAttribute('aria-label', T(f.t) + ' · ' + T(f.by ? UI.play2 : UI.play)); b.addEventListener('click', function () { openFilm(k, b); }); li.appendChild(b); }
-    else { b = link(' o', 'https://www.youtube.com/results?search_query=' + encodeURIComponent(f.t.en + ' ' + f.y + ' official trailer'), OUT, T(UI.find)); li.appendChild(b); put(li, 'p', 'n', T(UI.none)); }
+    b = el('button', 'b', PLAY + '<span></span>'); b.type = 'button'; b.lastChild.textContent = T(f.by ? UI.play2 : UI.play); b.setAttribute('data-film', k); b.setAttribute('aria-label', T(f.t) + ' · ' + T(f.by ? UI.play2 : UI.play)); b.addEventListener('click', function () { openFilm(k, b); }); li.appendChild(b);
     u.appendChild(li);
   });
   v.firstChild.appendChild(u); if (list) list.replaceWith(v); else sh.appendChild(v); list = v;
@@ -258,5 +256,5 @@ function keys(e) { /* 창이 떠 있는 동안 작품의 단축키(Space · 화�
 
 new MutationObserver(function () { label(); host.classList.toggle('land', root.classList.contains('ux-land')); if (list && host.lang !== lang()) { host.lang = lang(); if (!film) drawList(); } }).observe(root, { attributes: true, attributeFilter: ['lang', 'data-lang', 'class'] });
 label(); seat();
-W.USN_FILMS = { version: '1.4', checked: CHECKED, films: FILMS, sets: SETS, set: set, open: openList, close: closeAll, closeFilm: closeFilm };
+W.USN_FILMS = { version: '1.5', checked: CHECKED, films: FILMS, sets: SETS, set: set, open: openList, close: closeAll, closeFilm: closeFilm };
 })(window, document);

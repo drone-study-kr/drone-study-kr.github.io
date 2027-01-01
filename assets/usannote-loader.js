@@ -1,16 +1,18 @@
-/* 우산노트 공용 로딩 화면 v3.0.2 (2026-12-31 확정본 모양 그대로, 2027-01-01 홈 첫 화면만 6색 랜덤)
+/* 우산노트 공용 로딩 화면 v3.1 (2027-01-01, 확정본)
    지도 9편 · museum/ 12편 · specials/ 5편이 함께 쓰는 단일 스크립트. 모양은 이 파일에서만 바꾼다.
 
-   · 이 모양은 사람이 승인한 확정본이다(CLAUDE.md 8장 H08). '확정 모양' 표시 구간은 승인 없이 고치지 않는다. 원본: _backup/loader-v3-approved/
+   · 이 모양은 사람이 승인한 확정본이다(CLAUDE.md 8장 H08). '확정 모양' 표시 구간은 승인 없이 고치지 않는다. 원본: _backup/loader-v31-approved/
+     v3.1: 사람의 지시(2027-01-01)로 우산의 움직임을 전편 단일 기준에 맞췄다. 펴진 뒤 우산과 바늘은 고정, 지붕에 맞은 숫자는 튕겨 나가지 않고 금빛으로 굴러 끝단에서 떨어진다
+   · 가장 먼저 떠야 해서 assets/usannote-logo-live.js 를 기다리지 않는다. 우산 도형과 SLIDE · TICK 은 그 파일의 수치(×2.983)와 같아야 하고 usan_qa.py 의 H04 가 비교한다
    · 우산: 굵은 흰 선, 안쪽 면은 카테고리 시그니처 색(색을 못 찾으면 네이비), 그 안에 금색 시계(#F2C95E). 어느 언어에서도 이름 글자를 쓰지 않는다
    · 시간별 동작(화면이 뜬 때부터). 애니메이션을 보여 주려고 기다리게 하지 않는다. 준비되면 어느 때든 바로 끝낸다
        0.3초 전      어두운 바탕만. 이때 준비되면 우산·비·막대 없이 그대로 작품으로
        0.3초부터     접힌 우산이 올라와 활짝 펴지며 둘레의 0·1 을 털어 내고, 시계가 나타난다
-       1.3초부터     긴 침이 0.5초마다 한 칸씩 딱딱 움직인다(짧은 침은 그대로)
+       1.4초부터     긴 침이 9시에서 세 칸 딱딱딱 움직여 12시에 멎는다. 그 뒤로 우산과 바늘은 움직이지 않고 0·1 만 흐른다
        3초부터       막대 아래 작은 안내(5개국어), 5초부터 지연 안내
-       준비 완료      막대가 끝까지 차고 긴 침이 12시에 맞고 금색 시계가 한 번 빛나며, 0.25초 페이드로 작품이 나타난다
+       준비 완료      막대가 끝까지 차고 금색 시계가 한 번 빛나며, 0.25초 페이드로 작품이 나타난다
    · 큰 퍼센트 숫자·LOADING 문구·로고·소리는 넣지 않는다. 우산·시계·막대는 CSS(transform·opacity), 비는 scene() 이 워커에서 그린다
-   · 비: 카테고리 색 0·1 이 꼬리를 끌며 떨어진다. 바닥에 닿으면 물결이 되고, 우산에 닿으면 튕긴다. 우산 아래는 비어 있다
+   · 비: 카테고리 색 0·1 이 꼬리를 끌며 떨어진다. 바닥에 닿으면 물결이 되고, 우산에 닿으면 살짝 튄 뒤 금빛으로 곡면을 굴러 끝단에서 아래로 떨어진다. 우산 아래는 비어 있다
    · 배경: 홈 카드 띠와 같은 카테고리 6색의 어두운 그라데이션
      색은 자동으로 정해진다. ① <meta name="usan-theme" content="war"> ② assets/theme-map.json 의 파일 이름
      ③ 홈(index.html) 카드의 data-topic ④ 모두 없으면 딥 네이비. 새 작품은 홈 카드만 올리면 되고 따로 적을 것이 없다
@@ -30,8 +32,8 @@
   var doc = document, root = doc.documentElement;
   var tag = doc.currentScript, BASE = (tag && tag.src) || new URL('/assets/', location.href).href;
 
-  /* ▼ 확정 모양 v3.0 — 여기부터 ▲ 까지는 승인본이다. 사람이 승인하지 않으면 바꾸지 않는다.
-     scripts/usan_qa.py 의 H08 이 이 구간의 지문을 확인한다. 원본은 _backup/loader-v3-approved/ */
+  /* ▼ 확정 모양 v3.1 — 여기부터 ▲ 까지는 승인본이다. 사람이 승인하지 않으면 바꾸지 않는다.
+     scripts/usan_qa.py 의 H08 이 이 구간의 지문을 확인한다. 원본은 _backup/loader-v31-approved/ */
   /* 좌표는 390×844 화면 기준, 시간표의 숫자는 기준 영상의 프레임 번호(30fps, 1 = 시작)다 */
   var K = {
     dy: [[1, 30], [2, 26], [4, 15], [5, 8], [6, 4], [7, 1], [8, 0], [10, 0], [11, 2], [12, 5], [13, 9], [14.5, 3], [16, -5], [17, -10], [18, -12], [19, -12], [20.5, -11], [22, -8], [23, -4], [24, 0]],
@@ -52,6 +54,8 @@
   var GLYPH = ['M-.061 .001Q-.061 -.025 -.043 -.042Q-.026 -.06 0 -.06Q.026 -.06 .043 -.042Q.061 -.025 .061 .001Q.061 .027 .043 .044Q.026 .062 0 .062Q-.026 .062 -.043 .044Q-.061 .027 -.061 .001ZM0 -.255Q-.05 -.255 -.073 -.194Q-.096 -.133 -.096 .001Q-.096 .135 -.073 .196Q-.05 .257 0 .257Q.05 .257 .073 .196Q.096 .135 .096 .001Q.096 -.133 .073 -.194Q.05 -.255 0 -.255ZM-.241 .001Q-.241 -.188 -.181 -.283Q-.121 -.377 0 -.377Q.121 -.377 .181 -.283Q.241 -.189 .241 .001Q.241 .191 .181 .285Q.121 .379 0 .379Q-.121 .379 -.181 .285Q-.241 .19 -.241 .001Z',
     'M-.209 .238H-.048V-.235L-.198 -.198V-.328L-.047 -.364H.092V.238H.253V.365H-.209Z'];
   var GOLD = '#F2C95E', LIT = '#FFF6DC', SHAPES = [1, 10.5, 11.5, 12.5, 13, 13.5, 14, 14.5, 15, 15.5, 16, 16.5, 17, 18, 19, 20.5, 22, 23];
+  /* 분침이 딱 움직이는 때: 우산이 펴지기 시작한 뒤의 초(usannote-logo-live.js 의 TICK 과 같다) */
+  var TICK = [.56, .84, 1.12];
   function rnd(a, b) { return a + (b - a) * Math.random(); }
   function f2(v) { return Math.round(v * 100) / 100; }
   function glyph(ch, fs) { return '<svg viewBox="-.5 -.5 1 1" focusable="false" style="width:calc(var(--u)*' + f2(fs) + ')"><path d="' + GLYPH[ch] + '"/></svg>'; }
@@ -94,10 +98,10 @@
       '@keyframes usl-s{' + SHAPES.map(function (p, i) { return f2((p - 1) / 34 * 100) + '%{transform:translateX(-' + (i / n * 100).toFixed(4) + '%)}'; }).join('') + '100%{transform:translateX(-' + ((n - 1) / n * 100).toFixed(4) + '%)}}' +
       id + ' .usl-u .usl-s svg{transform:translateX(-' + ((n - 1) / n * 100).toFixed(4) + '%)}' +
       id + ' .usl-u .usl-k{animation:usl-k .2333s linear ' + sec(.5333) + ' backwards}@keyframes usl-k{' + stops([17, 18, 19, 20.5, 22, 24], 17, 24, function (p) { return 'opacity:' + key(K.hand, p); }) + '}' +
-      /* 긴 침: 0.5초마다 한 칸씩 딱, 살짝 넘었다 멈춘다. 열두 칸이 한 바퀴다 */
-      id + ' .usl-km{transform-origin:50% 40.28%;animation:usl-km 6s linear ' + sec(1) + ' infinite}@keyframes usl-km{';
-    for (i = 0; i < 12; i++) s += f2(i / 12 * 100) + '%{transform:rotate(' + 30 * i + 'deg)}' + f2(i / 12 * 100 + .75) + '%{transform:rotate(' + (30 * i + 32) + 'deg)}' + f2(i / 12 * 100 + 1.5) + '%{transform:rotate(' + 30 * (i + 1) + 'deg)}';
-    s += '100%{transform:rotate(360deg)}}' +
+      /* 긴 침: 9시에서 세 칸 딱딱딱, 살짝 넘었다 멈춘다. 12시에 멎은 뒤에는 움직이지 않는다 */
+      id + ' .usl-km{transform-origin:50% 40.28%;animation:usl-km ' + f2(TICK[2] + .16 - TICK[0]) + 's linear ' + sec(.5267 + TICK[0]) + ' backwards}@keyframes usl-km{0%{transform:rotate(-90deg)}';
+    for (i = 0; i < 3; i++) { var q0 = (TICK[i] - TICK[0]) / (TICK[2] + .16 - TICK[0]) * 100, q1 = 16 / (TICK[2] + .16 - TICK[0]); s += (i ? f2(q0) + '%{transform:rotate(' + (30 * i - 90) + 'deg)}' : '') + f2(q0 + q1 * .6) + '%{transform:rotate(' + (30 * i - 57) + 'deg)}' + (i < 2 ? f2(q0 + q1) + '%{transform:rotate(' + (30 * i - 60) + 'deg)}' : ''); }
+    s += '100%{transform:none}}' +
       id + ' .usl-u .usl-kl{opacity:0}' + id + '.usl-lit .usl-u .usl-kl{animation:usl-lit .28s ease-in-out}@keyframes usl-lit{45%,60%{opacity:1}}' +
       id + ' .usl-kl b{position:absolute;left:20%;top:11.3%;width:60%;height:57.9%;border-radius:50%;background:radial-gradient(circle closest-side,#FFE9B4d0 7%,#F2C95E70 45%,#F2C95E00)}' +
       id + ' .usl-o{position:absolute;left:calc(50% - var(--u)*110);top:calc(46.33% - var(--u)*111);width:calc(var(--u)*220);height:calc(var(--u)*112);overflow:visible;opacity:0;transform-origin:50% 98.2%;animation:usl-o .2533s linear ' + sec(.5133) + '}' + id + ' .usl-o path{fill:none;stroke:var(--usl-ink,#F4C95D);stroke-width:1.9}' +
@@ -133,10 +137,11 @@
   function unit(w, h) { return Math.max(.62, Math.min(w / 390, h / 800)); }
 
   /* ───── 비 ───── 워커 안에서 이 함수가 그대로 돌아간다(바깥 변수를 쓰지 않는다)
-     꼬리를 끌며 떨어지는 0·1. 바닥에 닿으면 물결이 되고, 우산에 닿으면 튕기고, 우산 아래에는 오지 않는다. 우산은 mark() 가 CSS 로 그린다 */
+     꼬리를 끌며 떨어지는 0·1. 바닥에 닿으면 물결이 되고, 우산에 닿으면 금빛으로 곡면을 굴러 끝단에서 떨어지고, 우산 아래에는 오지 않는다. 우산은 mark() 가 CSS 로 그린다 */
   function scene(say) {
-    var c, g, dead = false, W = 0, H = 0, q = 1, s = 1, ox = 0, oy = 0, x0 = 0, x1 = 390, y0 = 0, y1 = 844, still = false, ink = '#F4C95D', at = 0, k = null, G = 200, OPEN = .5267, gl = null;
-    var t = 0, last = 0, born = -1, drops = null, rings = [], bits = [], hops = [], opened = false, load = 1, seen = 0, sum = 0;
+    var c, g, dead = false, W = 0, H = 0, q = 1, s = 1, ox = 0, oy = 0, x0 = 0, x1 = 390, y0 = 0, y1 = 844, still = false, ink = '#F4C95D', at = 0, k = null, G = 200, OPEN = .5267, gl = null, GOLD = '#F4C95D';
+    var SLIDE = { g: 88, drag: .9, hop: .17, fall: 95, k: 2.983 };      /* usannote-logo-live.js 의 구르기와 같은 수치. k = 우산 좌표(64) → 이 화면의 좌표 */
+    var t = 0, last = 0, born = -1, drops = null, rings = [], bits = [], hops = [], rolls = [], opened = false, load = 1, seen = 0, sum = 0;
     function R(a, b) { return a + (b - a) * Math.random(); }
     function key(k, x) { if (x <= k[0][0]) return k[0][1]; for (var i = 1; i < k.length; i++) if (x < k[i][0]) { var a = k[i - 1], b = k[i]; return a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); } return k[k.length - 1][1]; }
     function drop(first) {
@@ -162,10 +167,12 @@
       }
       for (i = 0; i < drops.length; i++) {
         d = drops[i]; was = d.y; d.y += d.v * dt; top = t > OPEN - .1 ? roof(d.x) : null;
-        if (top !== null && was + d.f * .36 <= top + 6 && d.y + d.f * .36 >= top) {      /* 우산에 맞고 튕긴다 */
-          side = d.x < 195 ? -1 : 1; off = Math.abs(d.x - 195) / 58;
-          hops.push({ g: d.g, f: d.f, x: d.x, y: top - d.f * .36, vx: side * (16 + R(18, 34) * off + R(0, 14)), vy: -R(38, 72), r: 0, w: side * R(1.6, 4.5), a: d.a, t: 0, life: R(.5, .75) });
-          spray(d.x, top - 1, d.a, 3); drops[i] = drop();
+        if (top !== null && was + d.f * .36 <= top + 6 && d.y + d.f * .36 >= top) {      /* 우산에 맞는다 */
+          side = d.x < 195 ? -1 : 1; off = Math.min(1, Math.abs(d.x - 195) / 58.5);
+          if (t < OPEN + .35) hops.push({ g: d.g, f: d.f, x: d.x, y: top - d.f * .36, vx: side * (16 + R(18, 34) * off + R(0, 14)), vy: -R(38, 72), r: 0, w: side * R(1.6, 4.5), a: d.a, t: 0, life: R(.5, .75) });      /* 펴지는 동안에는 털려 나간다 */
+          else if (rolls.some(function (p) { return p.vy === undefined && Math.abs(p.x - d.x) < d.f * .95; })) spray(d.x, top - 1, d.a, 2);      /* 앞 숫자가 아직 그 자리에 있으면 겹쳐 그리지 않는다 */
+          else rolls.push({ g: d.g, f: d.f, side: side, x0: d.x, y0: top - d.f * .36, x: d.x, y: top - d.f * .36, th: Math.max(Math.asin(off), .2), om: R(.3, .5), r: 0, a: d.a, t: 0, c: 0 });
+          if (t < OPEN + .35) spray(d.x, top - 1, d.a, 3); drops[i] = drop();
         } else if (d.y >= d.land) {      /* 바닥에 닿아 물결이 된다 */
           rings.push({ x: d.x, y: d.land + d.f * .3, m: 9 + 9 * d.z, a: .5 + .45 * d.z, t: 0, life: .6 + .2 * d.z });
           spray(d.x, d.land, d.a * .9, 2); drops[i] = drop();
@@ -173,7 +180,18 @@
       }
       function age(o) { o.t += dt; return o.t < o.life; }
       function fly(o) { o.vy += G * dt; o.x += o.vx * dt; o.y += o.vy * dt; if (o.w) o.r += o.w * dt; return age(o); }
-      rings = rings.filter(age); bits = bits.filter(fly); hops = hops.filter(fly);
+      rolls = rolls.filter(function (o) { return roll(o, dt); }); rings = rings.filter(age); bits = bits.filter(fly); hops = hops.filter(fly);
+    }
+    /* 지붕을 구르는 숫자: 살짝 튀며 앉은 뒤 비탈이 가파를수록 빨라지고, 끝단(90도)에서 아래로 뚝 떨어져 물결이 된다 */
+    function roll(o, dt) {
+      var K = SLIDE.k, r = 58.5 + o.f * .36 + .4, z, q, e, lead = 1e9, x, y; o.t += dt; o.c = Math.min(1, o.c + dt / .14);
+      if (o.vy !== undefined) { o.vy = Math.min(o.vy + SLIDE.fall * K * dt, 173); o.x += o.vx * dt; o.y += o.vy * dt; o.r -= o.side * 2.2 * dt; if (o.y < o.land) return true; rings.push({ x: o.x, y: o.land + o.f * .3, m: 12, a: .75 * o.a, t: 0, life: .6, gold: 1 }); return false; }
+      z = Math.min(1, o.t / SLIDE.hop); rolls.forEach(function (p) { if (p !== o && p.vy === undefined && p.side === o.side && p.th > o.th) lead = Math.min(lead, (p.th - o.th) * r); });
+      o.om += (SLIDE.g * K / r * Math.sin(o.th) - SLIDE.drag * o.om) * dt * z; if (lead < o.f) o.om = Math.min(o.om, .15); o.th += o.om * dt * (.25 + .75 * z);
+      e = 4.5 * Math.sin(Math.PI * z); q = z * z * (3 - 2 * z); x = 195 + o.side * Math.sin(o.th) * (r + e); y = 398.5 - Math.cos(o.th) * (r + e) * .991;
+      o.x = o.x0 + (x - o.x0) * q; o.y = o.y0 + (y - o.y0) * q - e * (1 - q); o.r = o.side * (o.th * q + .16 * Math.sin(o.th * r * .25) * z);
+      if (o.th >= Math.PI / 2) { o.vy = Math.min(48, o.om * r * .5); o.vx = o.side * R(1.8, 4.8); o.land = o.y + R(45, 84); }
+      return true;
     }
     function digit(n, x, y, f, r, a) { g.save(); g.globalAlpha = a; g.translate(x, y); if (r) g.rotate(r); g.scale(f, f); g.fill(gl[n]); g.restore(); }
     function rgba(a) { var m = /(\d+),\s*(\d+),\s*(\d+)/.exec(ink); return m ? 'rgba(' + m[1] + ',' + m[2] + ',' + m[3] + ',' + a + ')' : ink; }
@@ -181,7 +199,7 @@
       var i, o, u, rx, w, b, l;
       g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.setTransform(q * s, 0, 0, q * s, q * ox, q * oy); g.fillStyle = g.strokeStyle = ink;
       for (i = 0; i < rings.length; i++) {
-        o = rings[i]; u = o.t / o.life; rx = 2.5 + (o.m - 2.5) * (1 - Math.pow(1 - u, 1.7)); g.globalAlpha = o.a * (1 - u) * ease; g.lineWidth = 1.3; g.beginPath(); g.ellipse(o.x, o.y, rx, rx * .33, 0, 0, 7); g.stroke();
+        o = rings[i]; u = o.t / o.life; rx = 2.5 + (o.m - 2.5) * (1 - Math.pow(1 - u, 1.7)); g.strokeStyle = o.gold ? GOLD : ink; g.globalAlpha = o.a * (1 - u) * ease; g.lineWidth = 1.3; g.beginPath(); g.ellipse(o.x, o.y, rx, rx * .33, 0, 0, 7); g.stroke();
         if (u < .5) { g.globalAlpha *= .6; g.beginPath(); g.ellipse(o.x, o.y, rx * .55, rx * .18, 0, 0, 7); g.stroke(); }
       }
       for (i = 0; i < drops.length; i++) {      /* 꼬리를 끌며 떨어지는 숫자 */
@@ -191,6 +209,7 @@
       }
       for (i = 0; i < bits.length; i++) { o = bits[i]; g.globalAlpha = o.a * (1 - o.t / o.life); g.beginPath(); g.arc(o.x, o.y, o.r, 0, 7); g.fill(); }
       for (i = 0; i < hops.length; i++) { o = hops[i]; digit(o.g, o.x, o.y, o.f, o.r, o.a * Math.min(1, 1.25 * (1 - o.t / o.life))); }
+      for (i = 0; i < rolls.length; i++) { o = rolls[i]; if (o.c < 1) { g.fillStyle = ink; digit(o.g, o.x, o.y, o.f, o.r, o.a * (1 - o.c)); } g.fillStyle = GOLD; digit(o.g, o.x, o.y, o.f, o.r, Math.max(.8, o.a) * o.c); }
     }
     function frame(now) {
       if (dead) return; if (Date.now() < at) return requestAnimationFrame(frame);
@@ -211,7 +230,7 @@
       else if (m.cv) requestAnimationFrame(frame);
     };
   }
-  /* ▲ 확정 모양 v3.0 */
+  /* ▲ 확정 모양 v3.1 */
 
   /* ───── 카테고리 색 ───── assets/theme-map.json 한 곳에서 읽는다 */
   var THEMES = {}, TOPIC = {}, WORKS = {}, TONE = {}; /* 이름 → 색 · 홈 카드의 data-topic → 이름 · 파일 이름 → 이름 */
@@ -472,7 +491,7 @@
     }, FADE + 40);
   }
 
-  window.UsannoteLoader = { version: '3.0.2', shown: true, theme: '', themeFrom: '' };
+  window.UsannoteLoader = { version: '3.1', shown: true, theme: '', themeFrom: '' };
   findTheme();
   show();
   if (!isMap) addEventListener('error', function (e) { if (!errAt && !done && e.error) errAt = Date.now(); });

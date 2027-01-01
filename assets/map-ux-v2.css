@@ -278,7 +278,7 @@ html[data-uv-fold="2"][data-uv-hand="left"] .uv-row{ flex-direction:row-reverse;
 .uv-foot{ padding:36px 16px calc(var(--uv-dock) + 28px); text-align:center; font:400 13px/1.5 var(--uv-sans); color:var(--uv-ink2); }
 .uv-foot-line{ display:flex; align-items:center; justify-content:center; gap:14px; min-height:44px; white-space:nowrap; }
 .uv-foot a, .uv-foot button{ display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0; border:0; background:none; color:inherit; font:inherit; text-decoration:none; cursor:pointer; }
-.uv-foot .uv-mark{ width:22px; height:22px; }
+.uv-foot .uv-mark{ --usan-line:currentColor; width:30px; height:26px; }
 .uv-foot button .uv-i{ width:18px; height:18px; }
 /* 광고 자리: 높이를 먼저 잡아 두어 광고가 늦게 떠도 화면이 밀리지 않는다 */
 .uv-ad{ width:min(100%,320px); height:100px; margin:12px auto 0; contain:strict; }
