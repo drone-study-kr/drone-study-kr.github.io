@@ -100,7 +100,7 @@
    ],
    "fronts": [],
    "regions": {"gojoseon_0": "gojoseon"},
-   "quote": {"sheet": "q0", "who": "고조선의 법", "role": "8조법 · 『한서』 지리지", "date": "", "tag": "", "lines": ["사람을 죽인 자는 사형에 처한다. 남의 물건을 훔친 자는 노비로 삼는다."], "cap": "", "orig": "", "t0": 14.75, "t1": 27.5, "dur": 0, "fig": "gojoseon-law"},
+   "quote": {"sheet": "q0", "who": "고조선의 법", "role": "8조법 · 『한서』 지리지", "date": "", "tag": "", "lines": ["사람을 죽인 자는 사형에 처한다. 남의 물건을 훔친 자는 노비로 삼는다."], "cap": "", "orig": "", "t0": 18.35, "t1": 27.5, "dur": 0, "fig": "gojoseon-law"},
    "labs": [["gojoseon", 125.0, 41.805]],
    "endYear": 0, "figures": ["dangun"]
   },
@@ -288,7 +288,7 @@
    ],
    "fronts": [],
    "regions": {"goguryeo_5": "goguryeo", "baekje_6": "baekje", "silla_6": "silla"},
-   "quote": {"sheet": "q6", "who": "을지문덕", "role": "살수대첩 · 여수장우중문시", "date": "", "tag": "", "lines": ["신묘한 계책은 천문을 다 헤아렸고, 기묘한 계획은 지리도 다 알았도다."], "cap": "", "orig": "", "t0": 15.42, "t1": 30.15, "dur": 0, "fig": "eulji"},
+   "quote": {"sheet": "q6", "who": "을지문덕", "role": "살수대첩 · 여수장우중문시", "date": "", "tag": "", "lines": ["신묘한 계책은 천문을 다 헤아렸고, 기묘한 계획은 지리도 다 알았도다."], "cap": "", "orig": "", "t0": 17.86, "t1": 30.15, "dur": 0, "fig": "eulji"},
    "labs": [["goguryeo", 126.598, 42.605], ["baekje", 126.849, 35.72], ["silla", 128.698, 36.551]],
    "cities": ["국내성", "한성", "웅진", "사비", "경주", "안시성", "당항성", "김해"],
    "legendOff": ["gaya"], "figures": ["eulji", "suyangdi"]
@@ -319,7 +319,7 @@
    ],
    "fronts": [],
    "regions": {"goguryeo_7": "goguryeo", "baekje_6": "baekje", "silla_7": "silla"},
-   "quote": {"sheet": "q7", "who": "당 태종", "role": "안시성 철군 · 『자치통감』", "date": "", "tag": "", "lines": ["위징이 살아 있었다면, 나에게 이번 걸음을 하지 못하게 했을 것이다."], "cap": "", "orig": "", "t0": 13.65, "t1": 25.99, "dur": 0, "fig": "taizong"},
+   "quote": {"sheet": "q7", "who": "당 태종", "role": "안시성 철군 · 『자치통감』", "date": "", "tag": "", "lines": ["위징이 살아 있었다면, 나에게 이번 걸음을 하지 못하게 했을 것이다."], "cap": "", "orig": "", "t0": 21.33, "t1": 25.99, "dur": 0, "fig": "taizong"},
    "labs": [["goguryeo", 126.598, 42.605], ["baekje", 126.849, 35.72], ["silla", 128.698, 36.551]],
    "cities": ["평양", "국내성", "한성", "웅진", "사비", "경주", "당항성", "김해"],
    "legendOff": ["gaya"], "figures": ["taizong"]
@@ -351,7 +351,7 @@
    ],
    "fronts": [],
    "regions": {"goguryeo_7": "goguryeo", "baekje_6": "baekje", "silla_7": "silla"},
-   "quote": {"sheet": "q8", "who": "계백", "role": "황산벌 결전 · 『삼국사기』", "date": "", "tag": "", "lines": ["옛날 월왕 구천은 오천 명으로 오나라 칠십만 대군을 격파하였다."], "cap": "", "orig": "", "t0": 19.25, "t1": 33.04, "dur": 0, "fig": "gyebaek"},
+   "quote": {"sheet": "q8", "who": "계백", "role": "황산벌 결전 · 『삼국사기』", "date": "", "tag": "", "lines": ["옛날 월왕 구천은 오천 명으로 오나라 칠십만 대군을 격파하였다."], "cap": "", "orig": "", "t0": 22.38, "t1": 33.04, "dur": 0, "fig": "gyebaek"},
    "labs": [["goguryeo", 126.598, 42.605], ["silla", 128.698, 36.551]],
    "cities": ["평양", "국내성", "한성", "웅진", "경주", "안시성", "당항성", "김해"],
    "legendOff": ["gaya"], "figures": ["gyebaek", "kimyusin", "uija"]
@@ -415,7 +415,7 @@
    ],
    "fronts": [],
    "regions": {"silla_10": "silla"},
-   "quote": {"sheet": "q10", "who": "문무왕", "role": "삼국통일 · 『삼국유사』", "date": "", "tag": "", "lines": ["짐은 죽은 뒤에 호국의 큰 용이 되어, 불법을 받들고 나라를 지키겠다."], "cap": "", "orig": "", "t0": 17.69, "t1": 29.02, "dur": 0, "fig": "munmu"},
+   "quote": {"sheet": "q10", "who": "문무왕", "role": "삼국통일 · 『삼국유사』", "date": "", "tag": "", "lines": ["짐은 죽은 뒤에 호국의 큰 용이 되어, 불법을 받들고 나라를 지키겠다."], "cap": "", "orig": "", "t0": 21.67, "t1": 29.02, "dur": 0, "fig": "munmu"},
    "labs": [["silla", 128.347, 36.901]],
    "labTxt": {"silla": "통일 신라"},
    "cities": ["평양", "국내성", "한성", "웅진", "경주", "안시성", "당항성", "김해"],
@@ -478,7 +478,7 @@
    ],
    "fronts": [],
    "regions": {"silla_12": "silla", "goryeo_12": "goryeo", "hubaekje_12": "hubaekje"},
-   "quote": {"sheet": "q12", "who": "태조 왕건", "role": "후삼국 통일 · 『고려사』 훈요십조", "date": "", "tag": "", "lines": ["짐은 평범한 집안에서 일어나 … 십구 년 만에 삼한을 통일하였다."], "cap": "", "orig": "", "t0": 16.33, "t1": 26.47, "dur": 0, "fig": "wanggeon"},
+   "quote": {"sheet": "q12", "who": "태조 왕건", "role": "후삼국 통일 · 『고려사』 훈요십조", "date": "", "tag": "", "lines": ["짐은 평범한 집안에서 일어나 … 십구 년 만에 삼한을 통일하였다."], "cap": "", "orig": "", "t0": 19.27, "t1": 26.47, "dur": 0, "fig": "wanggeon"},
    "labs": [["silla", 129.147, 36.351], ["goryeo", 126.849, 38.552], ["hubaekje", 126.249, 35.05]],
    "cities": ["경주", "철원"],
    "hideWater": ["금강", "낙동강"], "figures": ["wanggeon", "gyeonhwon"]
@@ -510,7 +510,7 @@
    ],
    "fronts": [],
    "regions": {"goryeo_13": "goryeo", "khitan_13": "khitan", "gangdong_13": "gangdong"},
-   "quote": {"sheet": "q13", "who": "서희", "role": "거란 담판 · 『고려사』 서희 열전", "date": "", "tag": "", "lines": ["우리나라는 바로 고구려의 옛 땅을 차지하고 있다 … 압록강 안팎도 우리의 경내다."], "cap": "", "orig": "", "t0": 13, "t1": 29.36, "dur": 0, "fig": "seohui"},
+   "quote": {"sheet": "q13", "who": "서희", "role": "거란 담판 · 『고려사』 서희 열전", "date": "", "tag": "", "lines": ["우리나라는 바로 고구려의 옛 땅을 차지하고 있다 … 압록강 안팎도 우리의 경내다."], "cap": "", "orig": "", "t0": 16.67, "t1": 29.36, "dur": 0, "fig": "seohui"},
    "labs": [["goryeo", 127.198, 38.002], ["khitan", 122.701, 43.306]],
    "cities": ["개경"], "figures": ["seohui"]
   },
@@ -629,7 +629,7 @@
    "arrows": [],
    "fronts": [],
    "regions": {"joseon_17": "joseon", "sagun_17": "sagun", "yukjin_17": "yukjin"},
-   "quote": {"sheet": "q17", "who": "세종", "role": "4군 6진 · 『세종실록』 19년", "date": "", "tag": "", "lines": ["조종께서 지키시던 땅은, 비록 척지 촌토라도 버릴 수 없다."], "cap": "", "orig": "", "t0": 16.66, "t1": 24.86, "dur": 0, "fig": "sejong"},
+   "quote": {"sheet": "q17", "who": "세종", "role": "4군 6진 · 『세종실록』 19년", "date": "", "tag": "", "lines": ["조종께서 지키시던 땅은, 비록 척지 촌토라도 버릴 수 없다."], "cap": "", "orig": "", "t0": 19.25, "t1": 24.86, "dur": 0, "fig": "sejong"},
    "labs": [["joseon", 127.597, 38.552]], "figures": ["yiseonggye", "sejong", "choeyundeok", "kimjongseo"]
   },
   {
@@ -660,7 +660,7 @@
    ],
    "fronts": [],
    "regions": {"joseon_17": "joseon"},
-   "quote": {"sheet": "q18", "who": "이순신", "role": "임진왜란 · 이충무공전서", "date": "", "tag": "", "lines": ["신에게는 아직 열두 척의 배가 있사옵니다.", "나의 죽음을 적에게 알리지 마라."], "cap": "", "orig": "", "t0": 13.22, "t1": 29.03, "dur": 0, "fig": "yisunsin"},
+   "quote": {"sheet": "q18", "who": "이순신", "role": "임진왜란 · 이충무공전서", "date": "", "tag": "", "lines": ["신에게는 아직 열두 척의 배가 있사옵니다.", "나의 죽음을 적에게 알리지 마라."], "cap": "", "orig": "", "t0": 17.4, "t1": 29.03, "dur": 0, "fig": "yisunsin"},
    "labs": [["joseon", 127.697, 38.752]],
    "cities": ["평양", "한양"],
    "hideWater": ["남 해"], "figures": ["yisunsin", "gwonyul"]
@@ -722,7 +722,7 @@
    ],
    "fronts": [],
    "regions": {"joseon_17": "joseon"},
-   "quote": {"sheet": "q20", "who": "흥선대원군", "role": "척화비 · 1871년", "date": "", "tag": "", "lines": ["서양 오랑캐가 침범하는데 … 화친을 주장하는 것은 나라를 파는 것이다."], "cap": "", "orig": "", "t0": 14.24, "t1": 25.84, "dur": 0, "fig": "daewongun"},
+   "quote": {"sheet": "q20", "who": "흥선대원군", "role": "척화비 · 1871년", "date": "", "tag": "", "lines": ["서양 오랑캐가 침범하는데 … 화친을 주장하는 것은 나라를 파는 것이다."], "cap": "", "orig": "", "t0": 18.15, "t1": 25.84, "dur": 0, "fig": "daewongun"},
    "labs": [["joseon", 127.697, 38.752]],
    "cities": ["한양"], "figures": ["eojaeyeon", "daewongun"]
   },
@@ -755,7 +755,7 @@
    ],
    "fronts": [],
    "regions": {"joseon_17": "joseon"},
-   "quote": {"sheet": "q21", "who": "김좌진", "role": "청산리 · 시 「단장지통」", "date": "", "tag": "", "lines": ["적막한 달밤에 칼머리의 바람은 세찬데, 칼끝에 찬 서리가 고국 생각을 돋구누나."], "cap": "", "orig": "", "t0": 18.37, "t1": 30.27, "dur": 0, "fig": "kimjwajin"},
+   "quote": {"sheet": "q21", "who": "김좌진", "role": "청산리 · 시 「단장지통」", "date": "", "tag": "", "lines": ["적막한 달밤에 칼머리의 바람은 세찬데, 칼끝에 찬 서리가 고국 생각을 돋구누나."], "cap": "", "orig": "", "t0": 21.98, "t1": 30.27, "dur": 0, "fig": "kimjwajin"},
    "labs": [["joseon", 127.398, 38.653]],
    "labTxt": {"joseon": "대한제국"},
    "hideWater": ["두만강"], "figures": ["hongbeomdo", "kimjwajin"]
@@ -784,7 +784,7 @@
    "arrows": [],
    "fronts": [{"ll": [[124.9, 38], [126, 38], [127.2, 38], [128.6, 38]], "kind": "line"}],
    "regions": {"rok_22": "rok", "dprk_22": "dprk"},
-   "quote": {"sheet": "q22", "who": "김구", "role": "광복 · 『백범일지』 나의 소원", "date": "", "tag": "", "lines": ["나는 우리나라가 세계에서 가장 아름다운 나라가 되기를 원한다."], "cap": "", "orig": "", "t0": 14.42, "t1": 29.73, "dur": 0, "fig": "kimgu"},
+   "quote": {"sheet": "q22", "who": "김구", "role": "광복 · 『백범일지』 나의 소원", "date": "", "tag": "", "lines": ["나는 우리나라가 세계에서 가장 아름다운 나라가 되기를 원한다."], "cap": "", "orig": "", "t0": 17.32, "t1": 29.73, "dur": 0, "fig": "kimgu"},
    "labs": [["rok", 127.748, 36.751], ["dprk", 127.898, 40.404]],
    "cities": ["서울"], "figures": ["kimgu", "rhee"]
   },
@@ -819,7 +819,7 @@
    ],
    "fronts": [],
    "regions": {"rok_22": "rok", "dprk_22": "dprk"},
-   "quote": {"sheet": "q23", "who": "맥아더", "role": "인천상륙작전 · 1950년", "date": "", "tag": "", "lines": ["인천 상륙은 오천 대 일의 도박이라는 것을 나는 알고 있다."], "cap": "회고록 Reminiscences(1964)", "orig": "", "t0": 16.74, "t1": 28.34, "dur": 0, "fig": "macarthur"},
+   "quote": {"sheet": "q23", "who": "맥아더", "role": "인천상륙작전 · 1950년", "date": "", "tag": "", "lines": ["인천 상륙은 오천 대 일의 도박이라는 것을 나는 알고 있다."], "cap": "회고록 Reminiscences(1964)", "orig": "", "t0": 18.59, "t1": 28.34, "dur": 0, "fig": "macarthur"},
    "labs": [["rok", 126.899, 36.751], ["dprk", 127.898, 40.404]],
    "hideWater": ["낙동강", "대동강"], "figures": ["macarthur"]
   },
@@ -846,7 +846,7 @@
    "arrows": [],
    "fronts": [{"ll": [[126.68, 37.95], [127, 38.18], [127.5, 38.32], [128.05, 38.36], [128.36, 38.6]], "kind": "line"}],
    "regions": {"rok_24": "rok", "dprk_24": "dprk"},
-   "quote": {"sheet": "q24", "who": "이승만", "role": "정전협정 · 1953년 담화", "date": "", "tag": "", "lines": ["정전은 결코 싸움을 적게 하는 것이 아니라 더 많게 합니다. 정전 조인을 반대하여 왔습니다."], "cap": "", "orig": "", "t0": 13.38, "t1": 25.57, "dur": 0, "fig": "rhee"},
+   "quote": {"sheet": "q24", "who": "이승만", "role": "정전협정 · 1953년 담화", "date": "", "tag": "", "lines": ["정전은 결코 싸움을 적게 하는 것이 아니라 더 많게 합니다. 정전 조인을 반대하여 왔습니다."], "cap": "", "orig": "", "t0": 16.17, "t1": 25.57, "dur": 0, "fig": "rhee"},
    "labs": [["rok", 127.597, 36.601], ["dprk", 127.898, 40.404]],
    "cities": ["평양", "서울"], "figures": ["rhee"]
   }
