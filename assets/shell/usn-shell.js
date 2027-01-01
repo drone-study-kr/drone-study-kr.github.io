@@ -585,12 +585,18 @@ function place(){
     if(fs) R.style.setProperty('--usn-r','0px');
     var rr=W-(fs?0:Math.max(0,W-box(mb).r))-12;
     if(fs){ v('--usn-wr',0); v('--usn-srb',base); v('--usn-wb',base+hs); v('--usn-xb',base+hs+wh+6); LEG=base+hs+wh+6+hh+8; if(!hid) v('--usn-lb',wide?base:LEG); }   /* 숨는 중에는 범례를 제자리에서 사라지게 한다. 함께 내리면 내려오는 자막과 겹친다 */
-    else { var low=H<=520&&quad, sx=low?quad.offsetWidth+8:0, st=low&&has('mv-sc'), wx=st&&!has('usn-quiet')?sx:0, lgd=st&&$('#legend'), up=H-Math.max(box(mb).t,lgd&&shown(lgd)?box(lgd).b-2:0)-6, a0=src?hitY(rr-wx-sw,rr-wx,hs-5,base,O):0, a=hitY(rr-wx-ww,rr-wx,wh,src?a0+hs:base,O), xb=hitY(rr-sx-cw,rr-sx,hh,a+wh+6,O); v('--usn-wr',wx); v('--usn-srb',a0); v('--usn-wb',a); v('--usn-xb',low?Math.min(xb,up-hh):xb); }   /* 낮은 화면에서는 지도 위쪽 밖으로 밀려나지 않는다 */
+    else { var low=H<=520&&quad, sx=low?quad.offsetWidth+8:0, st=low&&has('mv-sc'), wx=st&&!has('usn-quiet')?sx:0, lgd=st&&$('#legend'), up=H-Math.max(box(mb).t,lgd&&shown(lgd)?box(lgd).b-2:0)-6, sign=function(x){ var a0=src?hitY(rr-x-sw,rr-x,hs-5,base,O):0, a=hitY(rr-x-ww,rr-x,wh,src?a0+hs:base,O), xb=hitY(rr-sx-cw,rr-sx,hh,a+wh+6,O); v('--usn-wr',x); v('--usn-srb',a0); v('--usn-wb',a); v('--usn-xb',low?Math.min(xb,up-hh):xb); return a+wh; }, wt=sign(wx); }   /* 낮은 화면에서는 지도 위쪽 밖으로 밀려나지 않는다 */
     /* 2×2 는 거리 칩 위에 선다. 낮은 화면(가로로 누운 폰)은 위아래가 모자라므로 칩을 2×2 왼쪽으로 비켜 나란히 둔다 */
     if(quad){ var qw=quad.offsetWidth, qh=quad.offsetHeight, side=H<=520, qx=parseFloat(css['--usn-xb'])||0; v('--usn-xr',side?qw+8:0); var qn=side?qx:hitY(rr-qw,rr,qh,qx+hh+8,O.concat(fs?rects('#legend'):[])), qk=[W,H,fs,has('mv-watch'),has('mv-explore')].join(), qo=parseFloat(css['--usn-qb'])||0;
       /* 자막이 1~3줄로 바뀔 때마다 오르내리면 누르는 순간 옆 칸이 눌린다. 더 높이 서야 할 때만 올라가고, 조금(110px 안) 내려올 수 있는 정도로는 움직이지 않는다. 처음부터 자막 상자가 3줄로 꽉 찼을 때의 자리에 앉는다 */
-      if(qk===quad._k&&qn<=qo&&qo-qn<110) qn=qo; else if(!fs&&H>520){ var ct=txt('#gvCap'); if(ct.length) qn+=Math.max(0,Math.round(Math.min.apply(0,ct.map(function(r){ return r.t; }))-box(gc).t)); } quad._k=qk; if(!fs&&H<=520) qn=Math.min(qn,up-qh); v('--usn-qb',qn); }
-    capPos(W,H,fs); seatQuote(W,H,fs); return;
+      if(qk===quad._k&&qn<=qo&&qo-qn<110) qn=qo; else if(!fs&&H>520){ var ct=txt('#gvCap'); if(ct.length) qn+=Math.max(0,Math.round(Math.min.apply(0,ct.map(function(r){ return r.t; }))-box(gc).t)); } if(quad._k!==qk) quad._w=false; quad._k=qk;
+      /* 낮은 화면의 2×2 는 머리글과 ⚙ 캡슐(펼친 크기) 아래에만 선다. 거기 걸린 범례도 비키고, 그러느라 서명 자리까지 내려오면 서명이 2×2 왼쪽으로 옮긴다(장면이 바뀌어도 같은 쪽에 머문다) */
+      if(low){ capPos(W,H,fs); qn=Math.min(qn,up-qh); var q0=0, tb=$('.top'); if(!top0f()&&shown(tb)) q0=box(tb).b; if(!cap.classList.contains('gone')&&!cap.classList.contains('in-top')&&shown(cap)) q0=Math.max(q0,box(cap).b); var qt=q0+6;
+        if(H-qn-qh<qt){ var fl=Math.min.apply(0,[H-base+4].concat(txt('#gvCap').filter(function(o){ return o.l<rr+4&&o.r>rr-qw-4; }).map(function(o){ return o.t; }))); qt=clamp(fl-qh-2,q0+1,qt);   /* 자막에 닿으면 사이를 1px 까지 좁힌다 */
+          rects('#legend').forEach(function(o){ if(o.l<rr+4&&o.r>rr-qw-4&&o.t<qt+qh&&o.b>qt&&o.b+5+qh<=fl) qt=o.b+5; }); qn=H-qt-qh; }
+        if(!wx&&(quad._w||qn<wt+4)){ quad._w=true; if(!has('usn-quiet')) sign(sx); } }
+      v('--usn-qb',qn); }
+    if(!low) capPos(W,H,fs); seatQuote(W,H,fs); return;
   }
   /* museum · specials */
   var F=$(P.foot), ln=$(P.line), fr=F&&F.getClientRects().length?box(F):null, lr=ln&&ln.getClientRects().length?box(ln):null, ftop=H;
