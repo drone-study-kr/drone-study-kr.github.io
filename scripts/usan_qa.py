@@ -1291,7 +1291,8 @@ async def bar_spec(pw, args, R, base, pg):
 # 지도 명언 배너(S20) · 장면 전환(S21) · 명언이 뜨는 시각(A04). 390×844, 소리 켬, 1.25배속. 명언마다 말이 시작하기 직전으로 가서 재고, 그 장면 끝에서 다음 장면으로 넘긴다
 QUOTE_JS = '''t=>new Promise(ok=>{const a=document.getElementById('docentAudio'),s=document.getElementById('speechBar'),t0=performance.now();a.currentTime=Math.max(0,t-1.2);
  (function f(){const on=s.classList.contains('on')&&a.currentTime>=t-.1;if(!on&&performance.now()-t0<12000)return requestAnimationFrame(f);const at=a.currentTime;setTimeout(()=>{const r=s.getBoundingClientRect(),m=document.getElementById('mapbox').getBoundingClientRect(),f=document.getElementById('gvFooter'),b=Math.min(m.bottom,f&&getComputedStyle(f).position==='fixed'?f.getBoundingClientRect().top:innerHeight),T=Math.max(m.top,(document.querySelector('.top')||s).getBoundingClientRect().bottom),h=b-T,x=T+h*.2,y=T+h*.8;
- ok({on,late:+(at-t).toFixed(2),box:[r.left,r.top,r.right,r.bottom].map(Math.round),cover:+(Math.max(0,Math.min(r.bottom,y)-Math.max(r.top,x))/(y-x)*100).toFixed(1),out:r.left<0||r.right>innerWidth+1,btn:[...s.querySelectorAll('button')].map(b=>b.className)})},400)})()})'''
+ const C=(window.__qaCues||[])[ROME.cur()],n=a.currentTime,g=document.getElementById('gvCapMain').textContent,row=z=>{let k=0;while(k+1<C.length&&z>=C[k+1][0])k++;return C[k][2]},cap=!C||[n,n-.15].some(z=>row(z)===g);
+ ok({on,cap,late:+(at-t).toFixed(2),box:[r.left,r.top,r.right,r.bottom].map(Math.round),cover:+(Math.max(0,Math.min(r.bottom,y)-Math.max(r.top,x))/(y-x)*100).toFixed(1),out:r.left<0||r.right>innerWidth+1,btn:[...s.querySelectorAll('button')].map(b=>b.className)})},400)})()})'''
 CUT_JS = '''()=>new Promise(ok=>{const a=document.getElementById('docentAudio'),v=EXPLORATION_GLOBE.v2,c=ROME.cur(),S=['#globeCanvas','#legend','.top','#gvCap','#gvFooter'],N=S.map(q=>document.querySelector(q)),t0=performance.now();
  const done=r=>ok(r);document.addEventListener('exp:scene',function g(){if(ROME.cur()===c)return;document.removeEventListener('exp:scene',g);const t1=performance.now(),st=[];let fade=0,last=null,jump=0;
  (function f(){const t=performance.now()-t1,p=v.probe(),x=document.querySelector('.usn-xf'),o=x?+getComputedStyle(x).opacity:0;if(o<.97&&st[st.length-1]!==p.stage)st.push(p.stage);if(x)fade=Math.round(t);if(last&&t<1500&&o<.97)jump=Math.max(jump,Math.hypot(p.cam[0]-last[0],p.cam[1]-last[1])/Math.max(.3,p.cam[2]-1));last=p.cam;if(t<1700)requestAnimationFrame(f);else done({to:ROME.cur()+1,st,fade,jump:+jump.toFixed(2),remount:S.filter((q,i)=>document.querySelector(q)!==N[i])})})()});
@@ -1309,6 +1310,8 @@ def voice_judge(quotes, cuts):
             s20.append('%s: 지도 가운데를 %.1f%% 가림 %s' % (at, q['cover'], q['box']))
         if q['btn'] != ['ux-q-star', 'ux-q-off']:
             s20.append('%s: 버튼이 별표·OFF 둘이 아님 %s' % (at, q['btn']))
+        if not q.get('cap', True):
+            a04.append(at + ': 화면 자막이 시각표의 문장이 아님')
         if not -.1 <= q['late'] <= .2:
             a04.append('%s: 말이 시작하고 %.2f초 뒤에 뜸' % (at, q['late']))
     for c in cuts:
@@ -1340,6 +1343,7 @@ async def voice_spec(pw, args, R, base, pg):
         ready = "!document.getElementById('docentAudio').paused && document.getElementById('docentAudio').duration > 1 && isFinite(document.getElementById('docentAudio').duration)"
         await p.evaluate("USAN_AUDIO_ON() || document.querySelector('#uxAudioBtn').click()")
         quotes, cuts, N = [], [], await p.evaluate('ROME.N')
+        await p.evaluate("fetch(document.querySelector('link[href*=\"episode.json\"]').href).then(r=>r.json()).then(e=>{window.__qaCues=e.audio&&e.audio.cues&&e.audio.cues.ko})")
         for i, t in (L or [[0, None]]):
             if await p.evaluate('ROME.cur()') != i:
                 await p.evaluate("i=>{const b=document.getElementById('docentAllBtn');if(b.getAttribute('data-on')==='true')b.click();document.querySelector('#steps .step[data-era=\"'+i+'\"]').click()}", i)
@@ -3177,7 +3181,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     if not all(t01):
         miss.append('T01 규모별 숫자 규칙 %s' % t01)
     ok_q, ok_c = dict(sc=1, on=True, late=.1, box=[8, 58, 342, 106], cover=0, out=False, btn=['ux-q-star', 'ux-q-off']), dict(to=2, st=[0, 1], fade=600, jump=0, remount=[])
-    if any(voice_judge([ok_q], [ok_c])) or not all(voice_judge([dict(ok_q, late=.6, box=[7, 337, 383, 442], cover=26.3)], [dict(ok_c, st=[0, 4, 0], fade=0)])):
+    if any(voice_judge([ok_q], [ok_c])) or not voice_judge([dict(ok_q, cap=False)], [ok_c])[2] or not all(voice_judge([dict(ok_q, late=.6, box=[7, 337, 383, 442], cover=26.3)], [dict(ok_c, st=[0, 4, 0], fade=0)])):
         miss.append('S20·S21·A04 판정')
     if not all(tl):
         miss.append('T03~T07 읽기 규칙 %s' % tl)
