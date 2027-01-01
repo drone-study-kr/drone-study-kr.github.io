@@ -10,7 +10,7 @@
    어느 언어로 쳐도 이름을 찾고, 설명은 보는 언어에서 찾는다. 'BC 332' · '기원전 332년' · '紀元前332' · '-332' · '1492' 는 해로 읽어 그해를 품은 장면을 짧은 기간부터 보여 준다 */
 (function (w, factory) { var x = factory(w); if (typeof module === 'object' && module.exports) module.exports = x; else w.USAN_SEARCH = x; })(typeof window === 'object' ? window : this, function (w) {
 'use strict';
-var REV = 'd4169643c5';
+var REV = '487344925d';
 var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], KINDS = ['work', 'scene', 'quote', 'word'], KOF = { w: 'work', s: 'scene', e: 'scene', q: 'quote', d: 'word' };
 /* 종류 이름만 치면 그 종류를 모두, 다른 말과 함께 치면 그 종류에서만 찾는다 */
 var WORDS = {

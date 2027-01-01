@@ -69,17 +69,17 @@ window.MV2_FIG=function(id,lang,part){
 
 /* ───────── 첫 방문 안내 (박물관 화면용 문구·대상) ───────── */
 var TUT=[
- ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 항해를 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설과 초상을 함께 봅니다.','휴대폰 모양 두 개는 세로·가로 전체화면, 삼각형은 범례를 켜고 끕니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
- ['Drag to turn the globe and pinch to zoom.','Watch follows the voyage for you, Explore lets you pick places, and Study adds text and portraits.','The two phone icons open portrait and landscape full screen. The triangle shows or hides the legend.','Sound starts off. Tap the speaker to turn it on.'],
- ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は航海を自動で追い、探検は地点を選び、学習は解説と肖像を一緒に見ます。','2つのスマホの形は縦・横の全画面、三角形は凡例の表示切替です。','音声は最初オフです。スピーカーを押すとオンになります。'],
- ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨航程，探索可自選地點，學習則搭配解說與肖像。','兩個手機圖示是直向與橫向全螢幕，三角形可開關圖例。','聲音預設關閉，點一下喇叭即可開啟。'],
- ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随航程，探索可自选地点，学习则搭配解说与肖像。','两个手机图标是竖屏与横屏全屏，三角形可开关图例。','声音默认关闭，点一下喇叭即可开启。']];
+ ['지도를 끌면 지구본이 돌아가고, 두 손가락으로 벌리면 커집니다.','감상은 자동으로 항해를 따라가고, 탐험은 지점을 직접 고르고, 학습은 해설과 초상을 함께 봅니다.','오른쪽 위 ⚙︎를 누르면 세로·가로 전체화면, 범례, 자막, 그래픽, 카메라 고정이 모두 나옵니다. 두 번 누르면 접힙니다.','소리는 처음에 꺼져 있습니다. 스피커를 누르면 부드럽게 켜집니다.'],
+ ['Drag to turn the globe and pinch to zoom.','Watch follows the voyage for you, Explore lets you pick places, and Study adds text and portraits.','Tap ⚙︎ at the top right for full screen, legend, captions, graphics and camera lock. Double-tap it to close.','Sound starts off. Tap the speaker to turn it on.'],
+ ['ドラッグで地球儀が回り、2本指で拡大できます。','鑑賞は航海を自動で追い、探検は地点を選び、学習は解説と肖像を一緒に見ます。','右上の⚙︎を押すと、縦・横の全画面、凡例、字幕、画質、カメラ固定がすべて出てきます。2回押すと閉じます。','音声は最初オフです。スピーカーを押すとオンになります。'],
+ ['拖曳可轉動地球儀，雙指可縮放。','觀賞會自動跟隨航程，探索可自選地點，學習則搭配解說與肖像。','點右上角的⚙︎，可使用直向與橫向全螢幕、圖例、字幕、畫質和固定鏡頭。連按兩下即可收合。','聲音預設關閉，點一下喇叭即可開啟。'],
+ ['拖动可转动地球仪，双指可缩放。','观赏会自动跟随航程，探索可自选地点，学习则搭配解说与肖像。','点右上角的⚙︎，可使用竖屏与横屏全屏、图例、字幕、画质和固定镜头。双击即可收起。','声音默认关闭，点一下喇叭即可开启。']];
 window.MV2={
   on:function(){ return root.classList.contains('mv2'); },
   /* [2026-12-30] 헤더 모드 스위처가 부르는 공개 전환 함수 (학습=클래식 재적재) */
   mode:function(k){ if(MODES.indexOf(k)<0||k===mode) return mode; if(SC){ put(K.mode,k); (window.USAN_RELOAD||function(){ location.reload(); })(k); return k; } if(k==='study'){ put(K.mode,'study'); (window.USAN_RELOAD||function(){ location.reload(); })('study'); return 'study'; } setMode(k); return mode; },
   current:function(){ return mode; },
-  tut:{targets:[['#mapbox'],['#mvTabs'],['.usn-quad','#mapCtrl'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
+  tut:{targets:[['#mapbox'],['#mvTabs'],['.usn-cap','#mapCtrl'],['#uxAudioBtn']], steps:function(){ return TUT[li()]; }}
 };
 if(!ON||PV60){ if(!PV60) whenReady(addClassicSwitch); return; }
 if(SC){ whenReady(initStudyClassic); return; }
