@@ -318,7 +318,7 @@ var back = $('backLink');
 head.innerHTML = '<canvas aria-hidden="true"></canvas><a class="uv-b" data-l="home" href="' + esc(back ? back.getAttribute('href') : './index.html') + '">' + ic('back') + '</a><h1></h1>' + btn('lang', 'lang', 'language') + btn('set', 'gear', 'settings');
 var app = doc.querySelector('.app') || doc.body; app.insertBefore(head, app.firstChild);
 
-var MARK = '<svg class="uv-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.600-2.700-7.200-2.700-9 0-2.700-2.700-6.300-2.700-9 0-2.700-2.700-6.300-2.700-9 0-1.800-2.700-5.400-2.700-9 0z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M32 16v4M32 38v11a4.500 4.500 0 0 1-9 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M32 30v-6.200M32 30l5 2.700" stroke="#F4C95D" stroke-width="2.700" stroke-linecap="round"/></svg>';
+var MARK = '<span class="uv-mark" aria-hidden="true" data-usan-logo-live=\'{"bare":true}\'></span>';
 var foot = el('footer', 'uv uv-foot', '<div class="uv-foot-line"><a href="https://usannote.com">' + MARK + '<span data-t="brand"></span></a><button type="button" data-a="report">' + ic('report') + '<span data-t="report"></span></button></div><aside class="uv-ad" data-l="ad"></aside>');
 /* 페이지 맨 끝에 둔다. 설명 열이 따로 스크롤되는 넓은 화면에서는 설명 열의 끝에 붙는다 */
 var side = doc.querySelector('.side'); (side || app).appendChild(foot);

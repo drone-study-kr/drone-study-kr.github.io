@@ -20,7 +20,7 @@
 var D=document,R=D.documentElement,W=window,Q=null;
 try{Q=new URLSearchParams(location.search)}catch(e){}
 if(Q&&(Q.get('clean')==='1'||Q.has('card')||Q.get('preview')==='60'))return;
-var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=6',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=3',ME.src).href;
+var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=7',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=4',ME.src).href;
 var K={book:'usannote_wordbook_v1',maps:'usannote_vocab_v1',view:'usannote_wordbook_view_v1',theme:'usannote_wordbook_theme_v1',desc:'usannote_desc_v1',win:'usannote_wordbook_win_v1'};
 var LN=['한국어','English','日本語','繁體中文','简体中文'],LC=['ko','en','ja','zh-tw','zh-cn'],LT=['ko','en','ja','zh-Hant','zh-Hans'];
 var T={
@@ -363,7 +363,7 @@ var P=get(K.desc,{});if(!P||typeof P!=='object'||Array.isArray(P))P={};
 if(['open','fold','pocket'].indexOf(P.m)<0)P.m='open';if(P.side!=='l')P.side='r';if(!P.at||typeof P.at!=='object')P.at={};
 function kind(){return innerWidth>=1000&&innerHeight>520?'d':innerWidth>innerHeight?'l':'s'}
 function spotOf(){var a=P.at[kind()];return Array.isArray(a)&&a[0]>=0&&a[0]<=1&&a[1]>=0&&a[1]<=1?a:null}
-function floorY(){return R.classList.contains('mhud-cc')?D.body.getBoundingClientRect().bottom:innerHeight}
+function floorY(){return R.classList.contains('mhud-cc')||R.classList.contains('usn-foot')&&!R.classList.contains('ux-land')?D.body.getBoundingClientRect().bottom:innerHeight}
 function setMode(m,side){P.m=m;if(side)P.side=side;put(K.desc,P);mode();place();if(m==='pocket')tabB.focus({preventScroll:true})}
 function mode(){
  var x=!!cur,k=P.m==='pocket';chip.hidden=!x||k;tabB.hidden=!x||!k;
@@ -660,14 +660,16 @@ function pack(){
  return{head:T.book[L]+' · '+(five?T.all5[L]:LN[L]),langs:five?I:[L],main:L,html:LT,names:LN,tx:{wk:T.wk,ti:T.ti,yr:T.yr,co:T.co,tx:T.tx,ln:T.ln,go:T.jump},groups:g}}
 function take(x,b){
  if(making)return;making=true;outB.forEach(function(c){c.disabled=true});b.setAttribute('aria-busy','true');if(x[0]==='pdf')say(t('busy'));
- ready().then(loadOut).then(function(ok){if(!ok){say(t('fail'));throw 0}return W.USAN_WB_EXPORT(x[0],pack())}).then(function(f){save('usannote-wordbook-'+(five?'5-languages':LC[tab])+(x[0]==='anki'?'-anki':'')+'.'+x[2],f)}).catch(function(e){if(e)say(t('fail'))}).then(function(){making=false;b.removeAttribute('aria-busy');draw()})}
+ ready().then(function(){return x[0]==='pdf'?seal():0}).then(loadOut).then(function(ok){if(!ok){say(t('fail'));throw 0}return W.USAN_WB_EXPORT(x[0],pack())}).then(function(f){save('usannote-wordbook-'+(five?'5-languages':LC[tab])+(x[0]==='anki'?'-anki':'')+'.'+x[2],f)}).catch(function(e){if(e)say(t('fail'))}).then(function(){making=false;b.removeAttribute('aria-busy');draw()})}
+/* 오른쪽 아래 서명 코드(PDF · 인쇄에서 처음 한 번만 받는다). 못 받으면 서명 없이 이어 간다 */
+function seal(){return new Promise(function(ok){function go(){W.UsanWatermark?W.UsanWatermark.ready().then(ok,ok):ok()}if(W.UsanWatermark)return go();var s=D.createElement('script');s.src=ROOT+'assets/usannote-watermark.js?v=1.2';s.onload=go;s.onerror=ok;D.head.appendChild(s);setTimeout(ok,4000)})}
 var pr=null;function unprint(){R.classList.remove('uwb-printing');if(pr){pr.remove();pr=null}}
 addEventListener('afterprint',unprint);
-bP.addEventListener('click',function(){ready().then(function(){unprint();var X=pack(),L=tab;pr=el('div');pr.id='uwbPrint';pr.lang=LT[L];pr.appendChild(el('h1',null,X.head));var c=el('div','uwb-cols'),gs=groups();
+bP.addEventListener('click',function(){ready().then(seal).then(function(){unprint();var X=pack(),L=tab;pr=el('div');pr.id='uwbPrint';pr.lang=LT[L];pr.appendChild(el('h1',null,X.head));var c=el('div','uwb-cols'),gs=groups();
  X.groups.forEach(function(g,n){c.appendChild(el('h2',null,g.t[L]));g.items.forEach(function(it,m){X.langs.forEach(function(k){if(!it.t[k])return;var a=el('article'),u;a.lang=LT[k];a.appendChild(el('h3',null,it.t[k]));if(it.y[k])a.appendChild(el('p','uwb-yr',it.y[k]));
   if(gs[n])blocks(a,full(gs[n][m]).l[k]);else it.d[k].forEach(function(s){a.appendChild(el('p',null,s))});
   if(it.u){u=el('p','uwb-u');var h=el('a',null,it.u[k].replace('https://',''));h.href=it.u[k];u.appendChild(h);a.appendChild(u)}c.appendChild(a)})})});
- pr.appendChild(el('style',null,'@page{size:A4;margin:14mm}'));pr.appendChild(c);pr.appendChild(el('p','uwb-site','usannote.com'));D.body.appendChild(pr);R.classList.add('uwb-printing');setTimeout(function(){W.print()},60)}).catch(function(){})});
+ pr.appendChild(el('style',null,'@page{size:A4;margin:14mm}'));pr.appendChild(c);if(W.UsanWatermark&&W.UsanLogoLive){var sg=el('p','uwb-site');sg.innerHTML=W.UsanWatermark.html(W.UsanWatermark.color());pr.appendChild(sg)}D.body.appendChild(pr);R.classList.add('uwb-printing');setTimeout(function(){W.print()},60)}).catch(function(){})});
 
 /* ── 글자 바꾸기 ── */
 function relang(){
