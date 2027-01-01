@@ -1,0 +1,62 @@
+{
+  "$about": "USAN_WORLD 공용 프리셋. 읽는 곳은 assets/usan-world/camera.js 의 preset(). 작품 이름과 장면 번호는 적지 않는다. cameras 의 limits 는 camera.js 의 한도를 좁힐 수만 있다. 색은 assets/theme-map.json 에서만 정한다.",
+  "id": "literature",
+  "version": "1.0",
+  "name": {
+    "ko": "문학",
+    "en": "Literature",
+    "ja": "文学",
+    "zh-TW": "文學",
+    "zh-CN": "文学"
+  },
+  "packs": {
+    "use": ["ocean"],
+    "planned": ["ruins", "human"]
+  },
+  "camera": "documentary",
+  "cameras": {
+    "documentary": {
+      "limits": {}
+    },
+    "fpv": {
+      "limits": {
+        "turn": 12,
+        "roll": 2,
+        "lens": [1, 1.35],
+        "dive": 0.45
+      },
+      "blend": 2.6,
+      "use": "책과 지도에서 시작해 이야기 속으로 들어간다. 느리고 몽환적으로"
+    },
+    "explore": {
+      "limits": {}
+    },
+    "literary-atlas": {
+      "limits": {},
+      "use": "작품 속 장소를 지도에서 차례로 짚는다"
+    },
+    "night-library": {
+      "limits": {},
+      "light": 0.34,
+      "speed": 0.3,
+      "timers": [15, 30, 45, 60],
+      "fade": {
+        "in": 6,
+        "out": 60
+      }
+    },
+    "webxr": {
+      "limits": {},
+      "use": "서재 안에 서서 둘러본다"
+    }
+  },
+  "light": {
+    "sky": "night",
+    "fog": 0.3
+  },
+  "pace": {
+    "shot": [10, 24],
+    "loop": 15
+  },
+  "rules": ["S22"]
+}
