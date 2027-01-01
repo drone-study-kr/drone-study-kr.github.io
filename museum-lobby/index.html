@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko" class="usn"><head><meta charset="utf-8">
+<script src="../assets/shell/usn-back.js?v=1.1"></script><script src="../assets/shell/usn-head.js?v=1.9"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=4.7">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="usan-theme" content="museum"><script src="../assets/usannote-loader.js?v=3.5"></script>
+<title>디지털 박물관 로비 — 우산노트</title>
+<!-- 시제품: 홈 목록과 사이트맵에 넣지 않는다. 첫 공개를 승인받으면 아래 noindex 를 지우고 CLAUDE.md 5장의 순서로 편입한다 -->
+<meta name="robots" content="noindex">
+<meta name="description" content="딥 네이비 박물관 홀을 직접 걸으며 우산노트 작품을 둘러보는 3D 로비. 여섯 전시 구역의 포스터와 미니 모형을 누르면 작품이 열립니다.">
+<meta name="theme-color" content="#04070f">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon-bv6.svg">
+<link rel="stylesheet" href="lobby.css?v=1">
+</head><body>
+<canvas id="gl" tabindex="0"></canvas>
+<header id="top">
+  <a id="home" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div id="ttl"><h1 id="h1"></h1><p id="sub"></p></div>
+</header>
+<nav id="zones" role="group"></nav>
+<p id="hint" role="status" hidden></p>
+<div id="stick" hidden aria-hidden="true"><i></i></div>
+<section id="card" role="dialog" aria-modal="false" aria-labelledby="cT" hidden>
+  <button id="cX" type="button" data-usn-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <img id="cI" alt="" decoding="async">
+  <div id="cB"><p id="cZ"><i></i><span></span><em hidden></em></p><h2 id="cT"></h2><p id="cY"></p><p id="cD"></p>
+    <div id="cA"><button id="cP" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><a id="cO"></a><button id="cN" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+</section>
+<section id="list" role="dialog" aria-modal="true" aria-labelledby="lT" hidden><div id="lH"><h2 id="lT"></h2><button id="lX" type="button" data-usn-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="lB"></div></section>
+<div id="fail" hidden><p></p></div>
+<div class="usn-wm" aria-hidden="true"><span class="usn-umb"></span><b>usannote.com</b></div>
+<script src="../assets/shell/usn-shell.js?v=4.7" defer></script>
+<script src="../assets/usannote-logo-live.js?v=3.1" defer></script>
+<script src="../assets/vendor/three-r170.iife.min.js" defer></script>
+<script src="globe-data.js?v=1" defer></script>
+<script src="objects.js?v=1" defer></script>
+<script src="hall.js?v=1" defer></script>
+<script src="lobby.js?v=1" defer></script>
+</body></html>
