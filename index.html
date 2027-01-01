@@ -34,8 +34,9 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="/manifest.json">
-<script async src="assets/usannote-logo-live.js?v=2.9.1"></script>
-<script async src="assets/usannote-loader.js?v=3.0.1" data-home></script>
+<script async src="assets/usannote-logo-live.js?v=2.9"></script>
+<link rel="preload" href="assets/theme-map.json?v=6" as="fetch" crossorigin>
+<script async src="assets/usannote-loader.js?v=3.0.2" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
@@ -3651,6 +3652,13 @@ html body #growthModal .gi-date{ font-size:10.5px; font-weight:800; color:var(--
 html body #growthModal .gi-ver{ display:inline-flex; align-items:center; height:19px; padding:0 7px; border-radius:999px; background:#0E1E36; color:#F4D488; font-size:10px; font-weight:900; letter-spacing:.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
 html body #growthModal .gi-title{ margin:4px 0 2px; font-size:14.5px; font-weight:900; letter-spacing:-.02em; line-height:1.35; color:var(--ink); }
 html body #growthModal .gi-desc{ margin:0; font-size:12px; font-weight:600; line-height:1.6; color:var(--ink2,var(--ink)); letter-spacing:-.015em; word-break:keep-all; overflow-wrap:anywhere; }
+/* 2027-01-01 글 마일스톤 — 그림 없이 항목만 (제목 줄 + 설명), 색과 글자 크기는 .gi-desc 와 같다 */
+html body #growthModal .ms-list{ margin-top:18px; }
+html body #growthModal .gi-pts{ list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
+html body #growthModal .gi-pts li{ position:relative; margin:0; padding:0 0 0 11px; font-size:12px; font-weight:600; line-height:1.6; color:var(--ink2,var(--ink)); letter-spacing:-.015em; word-break:keep-all; overflow-wrap:anywhere; }
+html body #growthModal .gi-pts li::before{ content:""; position:absolute; left:0; top:7.5px; width:4px; height:4px; border-radius:50%; background:#D9A726; }
+html body #growthModal .gi-pts b{ display:block; font-weight:900; color:var(--ink); }
+html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthModal .gi-pts li{ letter-spacing:0; word-break:normal; line-break:strict; }
 html body #growthModal .gi-fig{ margin:8px 0 0; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--soft); }
 html body #growthModal .gi-fig img{ display:block; width:100%; height:auto; }
 html body #growthModal .gi-fig figcaption{ display:block; padding:6px 9px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:-.01em; line-height:1.4; border-top:1px solid var(--line); background:var(--card); }
@@ -4229,7 +4237,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=13">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=14">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.2">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [멍 때리기 배경화면 | 단어장 / 언어 | 설정]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
@@ -4307,7 +4315,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </head>
 <body>
 
-<!-- 🎬 2026-12-31 v7 첫 화면 (세션 첫 진입 1회): 전편 로딩 화면과 같은 우산·시계·꼬리 달린 0·1 비. 이름 글자 없음.
+<!-- 🎬 2027-01-01 v7.1 첫 화면 (세션 첫 진입과 새로고침): 전편 로딩 화면과 같은 우산·시계·꼬리 달린 0·1 비. 색은 theme-map.json 6색 중 랜덤. 이름 글자 없음.
      움직이는 우산과 비는 assets/usannote-loader.js 의 mark()·scene() 이 넣는다. 아래 SVG 는 그 파일이 늦을 때만 보이는 같은 도형 -->
 <div id="usanSplash" aria-label="usannote.com">
   <div class="usn-rain" id="usanSplashRain" aria-hidden="true"><canvas class="usl-cv"></canvas></div>
@@ -4323,7 +4331,8 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </div>
 <noscript><style>#usanSplash{display:none!important}</style></noscript>
 <script>
-/* 🎬 v7 첫 화면: sessionStorage usannote_splash_seen_v1 (세션 첫 진입 1회) · 터치/클릭/ESC 즉시 스킵
+/* 🎬 v7.1 첫 화면: 세션 첫 진입(sessionStorage usannote_splash_seen_v1)과 새로고침 때. 작품에서 홈으로 돌아올 때는 띄우지 않는다 · 터치/클릭/ESC 즉시 스킵
+   · 색은 assets/usannote-loader.js 의 tone() 이 6색 중 하나를 고른다(직전 색 제외, sessionStorage usannote_splash_color_v1)
    · prefers-reduced-motion 즉시 숨김 · 움직임은 모두 CSS 와 워커가 맡아 본문을 읽는 동안에도 끊기지 않는다 */
 (function(){
   var KEY='usannote_splash_seen_v1';
@@ -4331,8 +4340,10 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
   if(!root) return;
   var seen=false; try{ seen=sessionStorage.getItem(KEY)==='1'; }catch(e){}
   var rm=false; try{ rm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
-  if(seen||rm){ if(root.parentNode) root.parentNode.removeChild(root); return; }
+  var again=false; try{ again=performance.getEntriesByType('navigation')[0].type==='reload'; }catch(e){}
+  if((seen&&!again)||rm){ if(root.parentNode) root.parentNode.removeChild(root); return; }
   try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+  root.usnOn=true;   /* 실제로 띄울 때만 로더가 색을 고른다 */
 
   var docEl=document.documentElement;
   docEl.classList.add('usan-splash-lock');
@@ -4890,7 +4901,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
           <li data-topic="masterworks" data-bm="world-architecture-3d"><a href="./museum/world-architecture-3d.html"><img src="./museum/img/world-architecture-3d-thumb.webp?v=20261231t" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">세계 10대 건축물</span><span data-l="en">Ten Great Buildings, Cut Open</span><span data-l="ja">世界の名建築10</span><span data-l="zh-TW">世界十大建築</span><span data-l="zh-CN">世界十大建筑</span></h3><p><span data-l="ko">자르고 벌려 속을 보는 3D 단면 박물관</span><span data-l="en">Slice them, pull them apart and look inside</span><span data-l="ja">切って開いて中を見る3D断面博物館</span><span data-l="zh-TW">切開、拉開，看見內部的 3D 剖面博物館</span><span data-l="zh-CN">切开、拉开，看见内部的 3D 剖面博物馆</span></p></a></li>
           <li data-topic="war" data-bm="naval-battles-12-3d"><a href="./museum/naval-battles-12-3d.html"><img src="./museum/img/naval-battles-12-3d-thumb.webp?v=20261231-1242" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">세계 12대 해전</span><span data-l="en">Twelve Great Sea Battles</span><span data-l="ja">世界12大海戦</span><span data-l="zh-TW">世界十二大海戰</span><span data-l="zh-CN">世界十二大海战</span></h3><p><span data-l="ko">살라미스에서 레이테만까지, 승부를 가른 진형</span><span data-l="en">From Salamis to Leyte Gulf, the formations that decided them</span><span data-l="ja">サラミスからレイテ沖まで、勝敗を分けた陣形</span><span data-l="zh-TW">從薩拉米斯到雷伊泰灣，決定勝負的陣形</span><span data-l="zh-CN">从萨拉米斯到莱特湾，决定胜负的阵形</span></p></a></li>
           <li data-topic="masterworks" data-bm="silkroad-trade-3d"><a href="./museum/silkroad-trade-3d.html"><img src="./museum/img/silkroad-trade-3d-thumb.webp?v=20261231v4" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">실크로드 3D 교역</span><span data-l="en">Silk Road Trade in 3D</span><span data-l="ja">シルクロード3D交易</span><span data-l="zh-TW">絲路 3D 貿易</span><span data-l="zh-CN">丝路 3D 贸易</span></h3><p><span data-l="ko">비단과 향신료, 계절풍이 정한 바닷길</span><span data-l="en">Silk, spices and sea lanes timed by the monsoon</span><span data-l="ja">絹と香辛料、季節風が決めた海の道</span><span data-l="zh-TW">絲綢與香料，由季風決定的海路</span><span data-l="zh-CN">丝绸与香料，由季风决定的海路</span></p></a></li>
-          <li data-topic="nature" data-bm="earth-time-machine-3d"><a href="./museum/earth-time-machine-3d.html"><img src="./museum/img/earth-time-machine-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">지구 타임머신</span><span data-l="en">Earth Time Machine</span><span data-l="ja">地球タイムマシン</span><span data-l="zh-TW">地球時光機</span><span data-l="zh-CN">地球时光机</span></h3><p><span data-l="ko">4,600,000,000년 전부터 2026년까지 한 번에</span><span data-l="en">4,600,000,000 years up to 2026, in one journey</span><span data-l="ja">4,600,000,000年前から2026年までをひと続きに</span><span data-l="zh-TW">從 4,600,000,000 年前一口氣走到 2026 年</span><span data-l="zh-CN">从 4,600,000,000 年前一口气走到 2026 年</span></p></a></li>
+          <li data-topic="nature" data-bm="earth-time-machine-3d"><a href="./museum/earth-time-machine-3d.html"><img src="./museum/img/earth-time-machine-3d-thumb.webp?v=20270101-0918" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">지구 타임머신</span><span data-l="en">Earth Time Machine</span><span data-l="ja">地球タイムマシン</span><span data-l="zh-TW">地球時光機</span><span data-l="zh-CN">地球时光机</span></h3><p><span data-l="ko">4,600,000,000년 전부터 2026년까지 한 번에</span><span data-l="en">4,600,000,000 years up to 2026, in one journey</span><span data-l="ja">4,600,000,000年前から2026年までをひと続きに</span><span data-l="zh-TW">從 4,600,000,000 年前一口氣走到 2026 年</span><span data-l="zh-CN">从 4,600,000,000 年前一口气走到 2026 年</span></p></a></li>
           <li data-topic="masterworks" data-bm="human-migration-3d"><a href="./museum/human-migration-3d.html"><img src="./museum/img/human-migration-3d-thumb.webp?v=20261231-2148" width="1280" height="720" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">인류 대이동 70,000년</span><span data-l="en">70,000 Years of Human Migration</span><span data-l="ja">人類の大移動 70,000年</span><span data-l="zh-TW">人類大遷徙 70,000年</span><span data-l="zh-CN">人类大迁徙 70,000年</span></h3><p><span data-l="ko">빙하기 바다를 건너 여섯 대륙으로 퍼진 길</span><span data-l="en">The paths across ice-age seas to six continents</span><span data-l="ja">氷期の海を越え、六つの大陸へ広がった道</span><span data-l="zh-TW">越過冰期海洋，走向六大洲的路</span><span data-l="zh-CN">越过冰期海洋，走向六大洲的路</span></p></a></li>
           <li data-topic="science" data-bm="first-ocean-crossings-3d"><a href="./museum/first-ocean-crossings-3d.html"><img src="./museum/img/first-ocean-crossings-3d-thumb.webp?v=20261231-1609" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">인류 최초의 대양 횡단</span><span data-l="en">The First Ocean Crossings</span><span data-l="ja">人類初の大洋横断</span><span data-l="zh-TW">人類最初的跨洋航行</span><span data-l="zh-CN">人类最初的跨洋航行</span></h3><p><span data-l="ko">뗏목에서 범선까지, 바다를 건넌 열 번의 첫 항해</span><span data-l="en">Ten first voyages, from raft to sailing ship</span><span data-l="ja">いかだから帆船まで、海を越えた十の初航海</span><span data-l="zh-TW">從木筏到帆船，越過大海的十次首航</span><span data-l="zh-CN">从木筏到帆船，越过大海的十次首航</span></p></a></li>
           <li data-topic="nature" data-bm="earth-at-night-3d"><a href="./museum/earth-at-night-3d.html"><img src="./museum/img/earth-at-night-3d-thumb.webp?v=20261231-1609" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">전기가 세상을 바꾼 밤</span><span data-l="en">The Night Electricity Changed</span><span data-l="ja">電気が世界を変えた夜</span><span data-l="zh-TW">電力改變世界的夜晚</span><span data-l="zh-CN">电力改变世界的夜晚</span></h3><p><span data-l="ko">전구 하나에서 빛나는 대륙까지, 지구 야경의 진화</span><span data-l="en">From one bulb to glowing continents: Earth’s night lights</span><span data-l="ja">電球ひとつから輝く大陸まで、地球の夜景の進化</span><span data-l="zh-TW">從一顆燈泡到發光的大陸，地球夜景的演變</span><span data-l="zh-CN">从一颗灯泡到发光的大陆，地球夜景的演变</span></p></a></li>
@@ -5696,13 +5707,13 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   <div class="about-card growth-card">
     <button type="button" class="about-x" id="growthClose" aria-label="닫기">✕</button>
     <div class="growth-head">
-      <div class="growth-kick" id="growthKick">GRAPHIC ARCHIVE · 2026.12</div>
+      <div class="growth-kick" id="growthKick">GRAPHIC ARCHIVE · 2026.12 – 2027.01</div>
       <h2 class="growth-title" id="growthTitle">우산노트의 성장 과정</h2>
       <p class="growth-sub" id="growthSub">2D → 3D V2.1 · 그래픽 엔진 · 메인 화면 · 지도 화면</p>
     </div>
     <div class="g-tabs" role="group" aria-label="성장 과정 축 선택" id="growthTabs">
-      <button type="button" class="g-tab" data-gtab="all" aria-pressed="true"><span id="tb0">전체</span><span class="gt-n">10</span></button>
-      <button type="button" class="g-tab" data-gtab="engine" aria-pressed="false"><span id="tb1">그래픽 엔진</span><span class="gt-n">5</span></button>
+      <button type="button" class="g-tab" data-gtab="all" aria-pressed="true"><span id="tb0">전체</span><span class="gt-n">11</span></button>
+      <button type="button" class="g-tab" data-gtab="engine" aria-pressed="false"><span id="tb1">그래픽 엔진</span><span class="gt-n">6</span></button>
       <button type="button" class="g-tab" data-gtab="main" aria-pressed="false"><span id="tb2">메인 화면</span><span class="gt-n">3</span></button>
       <button type="button" class="g-tab" data-gtab="map" aria-pressed="false"><span id="tb3">지도 화면</span><span class="gt-n">2</span></button>
     </div>
@@ -5757,6 +5768,23 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
               <span class="eng-pill"><span class="ep-n" aria-hidden="true">05</span><span data-ge="i4t">3D 공성 시뮬레이션 · 1453</span></span>
             </figure>
             <p class="eng-note" data-ge="i4c">성벽·대포·공성 순차 연출</p>
+          </div>
+        </li>
+      </ol>
+      <ol class="growth-list ms-list">
+        <li class="growth-item">
+          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
+          <div class="gi-body">
+            <div class="gi-meta"><time class="gi-date" datetime="2027-01-01">2027.01.01</time><span class="gi-ver">OCEAN ENGINE v1.0</span></div>
+            <h3 class="gi-title" data-ms="t">Ocean Engine v1.0 &amp; 6색 장르 브랜드 시스템 완성</h3>
+            <ul class="gi-pts">
+              <li><b data-ms="0h">자체 3D 바다·날씨 엔진</b><span data-ms="0d">브라우저에서 실시간으로 돌아가는 3D 바다·폭풍·노을 엔진 Ocean Engine v1.0을 직접 만들었습니다. WebGPU → WebGL2로 자동 전환하며, 첫 장면은 1488 희망봉의 번개 폭풍과 1498 칼리컷의 황금 노을입니다.</span></li>
+              <li><b data-ms="1h">모든 바다 장면의 공용 엔진</b><span data-ms="1d">대항해시대를 시작으로 세계 12대 해전 · 적벽대전 · 명량 해전 · 해저 2만 리 등 앞으로의 바다·해전 작품에 함께 씁니다.</span></li>
+              <li><b data-ms="2h">테마별 6색 로고 시스템</b><span data-ms="2d">메인·세계사 navy, 전쟁사·제국 burgundy, 종교·문명·우주 purple, 과학·기술·해양 teal, 자연·생명·지구 green, 경제사·3D 명작관 gold. 우산 안쪽은 장르 색 60%, 홈 첫 로딩은 6색 랜덤(연속 중복 없음)이고, 색이 어긋나면 C01 자동 검사가 잡아냅니다. (9023833 · 395c8d2)</span></li>
+              <li><b data-ms="3h">공식 브랜드 팩</b><span data-ms="3d">은하수와 신전 판화 배너, 초미니멀 딥 네이비 프로필로 확정했습니다.</span></li>
+              <li><b data-ms="4h">개국 1호 · 번외 01 별의 먼지</b><span data-ms="4d">롱폼(한국어·영어)과 영어 단독 쇼츠 v1을 완성했습니다.</span></li>
+              <li><b data-ms="5h">다음 v1.1 로드맵</b><span data-ms="5d">FPV 드론 시네마틱 카메라(다이브 + 360° 플립) · 뱃머리 물보라 · 갈매기 · 일출/일몰 · 밤 별/랜턴</span></li>
+            </ul>
           </div>
         </li>
       </ol>
@@ -10668,7 +10696,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var TL = { ko:'연표', en:'Timeline', ja:'年表', 'zh-TW':'年表', 'zh-CN':'年表' };
   var UI = {
     ko: { gLbl:'우산노트의 성장 과정', gVer:'2D → V2.1', aL1:'우산노트의 성장 과정', aL2:'V1 → V2.1 그래픽 발전사 →',
-      kick:'GRAPHIC ARCHIVE · 2026.12', title:'우산노트의 성장 과정',
+      kick:'GRAPHIC ARCHIVE · 2026.12 – 2027.01', title:'우산노트의 성장 과정',
       sub:'2D → 3D V2.1 · 그래픽 엔진 · 메인 화면 · 지도 화면',
       tabs:['전체','그래픽 엔진','메인 화면','지도 화면'], tabAria:'성장 과정 축 선택',
       ch:['그래픽 엔진','메인 화면','지도 화면'],
@@ -10685,7 +10713,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
         ['Museum v2 — 감상·탐험·학습 3모드','학습은 클래식 3단 그대로, 감상은 자동 카메라의 몰입형 박물관 뷰, 탐험은 지도를 직접 누비는 3모드. 가로·세로 화면에 맞췄습니다.','실제 캡처 — 학습 모드 (좌) · 감상 모드 (우)','지도 보기 화면 Museum v2 — 학습 모드 클래식 3단과 감상 모드 비교']
       ] },
     en: { gLbl:'Usan Note Growth', gVer:'2D → V2.1', aL1:'Usan Note Growth', aL2:'2D → 3D V2.1 graphics →',
-      kick:'GRAPHIC ARCHIVE · DEC 2026', title:'How Usan Note Grew',
+      kick:'GRAPHIC ARCHIVE · DEC 2026 – JAN 2027', title:'How Usan Note Grew',
       sub:'2D → 3D V2.1 · Graphic engine · Main screen · Map view',
       tabs:['All','Graphic engine','Main screen','Map view'], tabAria:'Choose a growth pillar',
       ch:['Graphic engine','Main screen','Map view'],
@@ -10702,7 +10730,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
         ['Museum v2 — Watch, Explore, Study','Study keeps the classic 3-tier layout, Watch is an immersive museum view with auto camera, Explore lets you roam the map yourself — tuned for landscape and portrait.','Real capture — Study mode (left) · Watch mode (right)','Museum v2 map view — Study mode classic 3-tier and Watch mode compared']
       ] },
     ja: { gLbl:'成長の歩み', gVer:'2D → V2.1', aL1:'成長の歩み', aL2:'2D → 3D V2.1 グラフィック →',
-      kick:'GRAPHIC ARCHIVE · 2026.12', title:'Usan Noteの成長の歩み',
+      kick:'GRAPHIC ARCHIVE · 2026.12 – 2027.01', title:'Usan Noteの成長の歩み',
       sub:'2D → 3D V2.1 · グラフィックエンジン・メイン画面・地図画面',
       tabs:['全体','グラフィックエンジン','メイン画面','地図画面'], tabAria:'成長の軸を選ぶ',
       ch:['グラフィックエンジン','メイン画面','地図画面'],
@@ -10719,7 +10747,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
         ['Museum v2 — 鑑賞・探索・学習の3モード','学習はクラシック3段のまま、鑑賞は自動カメラの没入型ミュージアムビュー、探索は地図を自分で歩き回る3モード。横・縦画面に合わせました。','実キャプチャ — 学習モード（左）・鑑賞モード（右）','Museum v2 地図画面 — 学習モードのクラシック3段と鑑賞モードの比較']
       ] },
     'zh-TW': { gLbl:'成長歷程', gVer:'2D → V2.1', aL1:'成長歷程', aL2:'2D → 3D V2.1 圖形進化 →',
-      kick:'GRAPHIC ARCHIVE · 2026.12', title:'Usan Note 的成長歷程',
+      kick:'GRAPHIC ARCHIVE · 2026.12 – 2027.01', title:'Usan Note 的成長歷程',
       sub:'2D → 3D V2.1 · 圖形引擎・主畫面・地圖畫面',
       tabs:['全部','圖形引擎','主畫面','地圖畫面'], tabAria:'選擇成長軸線',
       ch:['圖形引擎','主畫面','地圖畫面'],
@@ -10736,7 +10764,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
         ['Museum v2 — 鑑賞・探索・學習三模式','學習保留經典三段版面，鑑賞是自動鏡頭的沉浸式博物館檢視，探索可自己漫遊地圖的三種模式。針對橫向與直向畫面調整。','實際截圖 — 學習模式（左）・鑑賞模式（右）','Museum v2 地圖畫面 — 學習模式經典三段與鑑賞模式比較']
       ] },
     'zh-CN': { gLbl:'成长历程', gVer:'2D → V2.1', aL1:'成长历程', aL2:'2D → 3D V2.1 图形进化 →',
-      kick:'GRAPHIC ARCHIVE · 2026.12', title:'Usan Note 的成长历程',
+      kick:'GRAPHIC ARCHIVE · 2026.12 – 2027.01', title:'Usan Note 的成长历程',
       sub:'2D → 3D V2.1 · 图形引擎・首页・地图画面',
       tabs:['全部','图形引擎','首页','地图画面'], tabAria:'选择成长轴线',
       ch:['图形引擎','首页','地图画面'],
@@ -10826,6 +10854,57 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     });
   }
 
+  /* ── 2027-01-01 마일스톤(Ocean Engine v1.0 · 6색 브랜드) — 5개국어 ── */
+  var MS = {
+    ko: { t:'Ocean Engine v1.0 & 6색 장르 브랜드 시스템 완성', i:[
+      ['자체 3D 바다·날씨 엔진','브라우저에서 실시간으로 돌아가는 3D 바다·폭풍·노을 엔진 Ocean Engine v1.0을 직접 만들었습니다. WebGPU → WebGL2로 자동 전환하며, 첫 장면은 1488 희망봉의 번개 폭풍과 1498 칼리컷의 황금 노을입니다.'],
+      ['모든 바다 장면의 공용 엔진','대항해시대를 시작으로 세계 12대 해전 · 적벽대전 · 명량 해전 · 해저 2만 리 등 앞으로의 바다·해전 작품에 함께 씁니다.'],
+      ['테마별 6색 로고 시스템','메인·세계사 navy, 전쟁사·제국 burgundy, 종교·문명·우주 purple, 과학·기술·해양 teal, 자연·생명·지구 green, 경제사·3D 명작관 gold. 우산 안쪽은 장르 색 60%, 홈 첫 로딩은 6색 랜덤(연속 중복 없음)이고, 색이 어긋나면 C01 자동 검사가 잡아냅니다. (9023833 · 395c8d2)'],
+      ['공식 브랜드 팩','은하수와 신전 판화 배너, 초미니멀 딥 네이비 프로필로 확정했습니다.'],
+      ['개국 1호 · 번외 01 별의 먼지','롱폼(한국어·영어)과 영어 단독 쇼츠 v1을 완성했습니다.'],
+      ['다음 v1.1 로드맵','FPV 드론 시네마틱 카메라(다이브 + 360° 플립) · 뱃머리 물보라 · 갈매기 · 일출/일몰 · 밤 별/랜턴']
+    ] },
+    en: { t:'Ocean Engine v1.0 & six-colour genre brand system completed', i:[
+      ['Our own 3D sea and weather engine','We built Ocean Engine v1.0, which renders 3D seas, storms and sunsets live in the browser and switches automatically from WebGPU to WebGL2. Its first scenes are the 1488 lightning storm off the Cape of Good Hope and the golden sunset at Calicut in 1498.'],
+      ['One engine for every sea scene','Starting with Age of Exploration, it will be shared by upcoming sea and naval scenes, including Twelve Great Sea Battles, Red Cliffs, the Battle of Myeongnyang and Twenty Thousand Leagues Under the Sea.'],
+      ['Six logo colours by theme','Main and world history navy, war and empires burgundy, religion, civilisations and space purple, science, technology and the sea teal, nature, life and Earth green, economic history and 3D Museum gold. The inside of the umbrella uses 60% of the genre colour, the home loading screen picks one of the six at random without repeating the last one, and automated check C01 catches any mismatch. (9023833 · 395c8d2)'],
+      ['Official brand pack','Finalised with a Milky Way and temple engraving banner and an ultra-minimal deep-navy profile.'],
+      ['First channel release · Extra 01 Stardust','The long-form video (Korean and English) and an English-only Short, v1, are complete.'],
+      ['Next: v1.1 roadmap','FPV drone cinematic camera (dive + 360° flip) · bow spray · seagulls · sunrise/sunset · night stars/lanterns']
+    ] },
+    ja: { t:'Ocean Engine v1.0 & 6色ジャンル・ブランドシステム完成', i:[
+      ['自社製の3D海洋・天候エンジン','ブラウザ上でリアルタイムに動く3Dの海・嵐・夕焼けエンジン、Ocean Engine v1.0を自作しました。WebGPU → WebGL2へ自動で切り替わります。最初のシーンは1488年 喜望峰の雷の嵐と、1498年 カリカットの黄金の夕焼けです。'],
+      ['すべての海のシーンの共通エンジン','大航海時代を皮切りに、世界12大海戦・赤壁の戦い・鳴梁海戦・海底二万里など、今後の海と海戦の作品で共用します。'],
+      ['テーマ別6色ロゴシステム','メイン・世界史 navy、戦争史・帝国 burgundy、宗教・文明・宇宙 purple、科学・技術・海洋 teal、自然・生命・地球 green、経済史・3Dミュージアム gold。傘の内側はジャンル色60%、ホームの最初のローディングは6色ランダム（連続重複なし）で、色のずれは自動検査C01が見つけます。(9023833 · 395c8d2)'],
+      ['公式ブランドパック','天の川と神殿の版画バナー、超ミニマルなディープネイビーのプロフィールに確定しました。'],
+      ['チャンネル開設第1号 · 番外01 星の塵','長編動画（韓国語・英語）と英語のみのショート v1が完成しました。'],
+      ['次のv1.1ロードマップ','FPVドローン風シネマティックカメラ（ダイブ + 360°フリップ）・船首の水しぶき・カモメ・日の出/日の入り・夜の星/ランタン']
+    ] },
+    'zh-TW': { t:'Ocean Engine v1.0 & 六色類型品牌系統完成', i:[
+      ['自製 3D 海洋與天氣引擎','自行打造在瀏覽器中即時運行的 3D 海洋・暴風雨・夕陽引擎 Ocean Engine v1.0，可由 WebGPU → WebGL2 自動切換。首批場景是 1488 年好望角的雷電風暴，以及 1498 年卡利卡特的金色夕陽。'],
+      ['所有海洋場景的共用引擎','從大航海時代開始，世界十二大海戰・赤壁之戰・鳴梁海戰・海底兩萬里等日後的海洋與海戰作品都將共用。'],
+      ['依主題區分的六色標誌系統','主頁・世界史 navy，戰爭史・帝國 burgundy，宗教・文明・宇宙 purple，科學・技術・海洋 teal，自然・生命・地球 green，經濟史・3D 博物館 gold。雨傘內側使用 60% 的類型色，首頁首次載入從六色中隨機選一（不連續重複），顏色不符時由自動檢查 C01 找出。(9023833 · 395c8d2)'],
+      ['官方品牌素材包','確定採用銀河與神殿版畫橫幅，以及極簡深海軍藍頭像。'],
+      ['開台第一部 · 番外 01 星塵','長片（韓語、英語）與僅英語的 Shorts 短片 v1 已完成。'],
+      ['下一步 v1.1 規劃','FPV 無人機電影感鏡頭（俯衝 + 360° 翻轉）・船首浪花・海鷗・日出/日落・夜空星星/燈籠']
+    ] },
+    'zh-CN': { t:'Ocean Engine v1.0 & 六色类型品牌系统完成', i:[
+      ['自研 3D 海洋与天气引擎','自行打造在浏览器中实时运行的 3D 海洋・暴风雨・夕阳引擎 Ocean Engine v1.0，可由 WebGPU → WebGL2 自动切换。首批场景是 1488 年好望角的雷电风暴，以及 1498 年卡利卡特的金色夕阳。'],
+      ['所有海洋场景的共用引擎','从大航海时代开始，世界十二大海战・赤壁之战・鸣梁海战・海底两万里等今后的海洋与海战作品都将共用。'],
+      ['按主题区分的六色标志系统','主页・世界史 navy，战争史・帝国 burgundy，宗教・文明・宇宙 purple，科学・技术・海洋 teal，自然・生命・地球 green，经济史・3D 博物馆 gold。雨伞内侧使用 60% 的类型色，首页首次加载从六色中随机选一（不连续重复），颜色不符时由自动检查 C01 找出。(9023833 · 395c8d2)'],
+      ['官方品牌素材包','确定采用银河与神殿版画横幅，以及极简深海军蓝头像。'],
+      ['开播第一部 · 番外 01 星尘','长视频（韩语、英语）与仅英语的 Shorts 短视频 v1 已完成。'],
+      ['下一步 v1.1 规划','FPV 无人机电影感镜头（俯冲 + 360° 翻转）・船首浪花・海鸥・日出/日落・夜空星星/灯笼']
+    ] }
+  };
+  function syncMilestone(lang){
+    var m = MS[lang] || MS.ko;
+    Array.prototype.forEach.call(D.querySelectorAll('#growthModal [data-ms]'), function(e){
+      var k = e.getAttribute('data-ms');
+      e.textContent = k === 't' ? m.t : m.i[+k.charAt(0)][k.charAt(1) === 'h' ? 0 : 1];
+    });
+  }
+
   /* ── ② 5개국어 라벨 (3대 축 탭·챕터·9항목) ── */
   function setTx(id, txt){ var e = D.getElementById(id); if (e) e.textContent = txt; }
   function syncLabels(lang){
@@ -10842,6 +10921,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     for (var c=0;c<3;c++){ setTx('gc'+['Engine','Main','Map'][c], t.ch[c]); }
     setTx('growthNote', t.note);
     syncProcess(lang);
+    syncMilestone(lang);
     for (var i=0;i<9;i++){
       var x = t.items[i]; if (!x) continue;
       var a = D.querySelector('[data-g="i'+i+'t"]'); if (a) a.textContent = x[0];
@@ -10993,7 +11073,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
-<script src="assets/usannote-wordbook.js?v=12" data-work="home" defer></script>
+<script src="assets/usannote-wordbook.js?v=13" data-work="home" defer></script>
 <script src="assets/shell/usn-shell.js?v=3.1" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.2.1" defer></script>
