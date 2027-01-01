@@ -162,7 +162,7 @@
 |---|---|---|---|
 | H | 홈과 로딩 화면 | 01~10 | `python3 scripts/usan_qa.py --local --spec` |
 | C | 작품 색과 인트로·아웃트로 색 | 01 | `python3 scripts/usan_qa.py --local --spec` |
-| M | 지도 위의 배, 병사, 유적, 이동 경로 | 01~05 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. M05는 `python3 scripts/route_qa.py --only <파일 이름>`, `--timeline`(좌표)과 `--spec`에도 들어 있다 |
+| M | 지도 위의 배, 병사, 유적, 이동 경로, 해안선 | 01~06 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. M05는 `python3 scripts/route_qa.py --only <파일 이름>`, `--timeline`(좌표)과 `--spec`에도 들어 있다. M06은 `--timeline`과 `--spec`에 들어 있다 |
 | S | 화면 조작과 배치 | 01~37 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09~S11·S14~S22·S30·S31과 서명 고정(H04), 대표 작품의 S11·S14·S16·S18·S19·H04, 홈의 S11·S14·S18, 대항해시대 3D의 S13, 3D 영상 9편의 S12·S25, 홈·한국사 지도·대표 작품의 S23, 홈·지도·대표 작품의 S24, 홈의 S26, 사이트 전체의 S28·S32, 전편의 S29는 `--spec`에도 들어 있다. 지도 전편과 대표 작품의 S33~S36도 같다. S29의 주소만 볼 때는 `node scripts/test_ask.js`. S37은 `python3 scripts/play_qa.py --only <파일 이름>`, `--spec`에는 편마다 네 장면씩 들어 있다 |
 | T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~09 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T09는 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
 | A | 해설, 낭독, 자막 | 01~06 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
@@ -189,6 +189,7 @@
 | M04 | 유적은 화면에 들어온 뒤 2초 안에 완공 |
 | S01 | 위쪽 조작: 접힌 네모 `⚙`와 그 바로 왼쪽의 `🔍`(S24) 둘로 시작하고, `⚙`를 누르면 홈은 가로 한 줄, 지도(칸 6개: 연표·단어집·범례·`⚙` / 공유·언어)와 명작관·스페셜(4×2 칸)은 옵션 줄이 있는 패널로 펼쳐진다. 지도의 위쪽 캡슐에 화면 전환 단추는 0개, `[전체화면]`·`[화면 회전]`은 오른쪽 아래 서명 왼쪽(`.usn-wz .usn-wctl`, 높이 40px)에 있다 |
 | M05 | 🔴 이동 경로와 화살표. ① 같은 군대가 이어서 가는 길은 한 점에서 만난다: 앞 길의 끝점과 다음 길의 시작점을 같은 좌표(핀이 있으면 핀 좌표)로 적는다. 핀 앞에서 끊어 그리지 않는다. 핀까지 이은 몸통 위에서 촉만 핀 둘레 바로 앞에 선다. ② 길은 땅에서 띄워(`LFT.arc`) 깊이 비교 없이 그려 지형에 묻히지 않고, 그린 선은 10px 넘게 끊기지 않는다(점선의 빈칸은 제외). ③ 화살촉은 그 자리에서 길이 나아가는 쪽과 25° 안으로 같다. 좌표만 빠르게 보려면 `python3 scripts/route_qa.py --data` |
+| M06 | 🔴 지도의 해안선은 한 줄이다(이중선 0). 영토 도형(`geo.regions`)의 바다 쪽은 같은 편의 해안선(`geo.land`, Natural Earth 1:50m 계열)과 꼭짓점까지 같고, 바다로 나간 영토 테두리는 한 편에 20km 이하다. 해안선과 국경을 지표면에서 띄우는 높이(`core-v3.js`의 `LFT`)는 서로 같고 1.0003배 이하다. 영토를 새로 그리거나 바꾸면 `python3 scripts/align_coast.py <편>`을 돌린다. `globe.coastOnce`를 켠 편(1차 세계대전)은 바다 쪽에 영토색 테두리를 긋지 않고 내륙 국경에만 긋는다. 해안 바로 안쪽(1.5~5km)을 나란히 달리는 테두리는 실제 국경일 수 있어 300km를 넘을 때만 🟡로 알린다 |
 | S01 | 위쪽 조작: 접힌 네모 `⚙`와 그 바로 왼쪽의 `🔍`(S24) 둘로 시작하고, `⚙`를 누르면 홈은 가로 한 줄, 지도와 명작관·스페셜은 4×2 칸과 옵션 줄이 있는 패널로 펼쳐진다. 가로·세로를 하나로 합친 전환 단추는 0개 |
 | S02 | 작품마다 `usannote.com` 서명이 보인다 |
 | S03 | 네이티브 `<select>` 0개 |
