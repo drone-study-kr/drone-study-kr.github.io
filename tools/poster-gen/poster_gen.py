@@ -23,7 +23,7 @@ QA = {'QA-01': '규격(크기 · DPI)', 'QA-02': '제목 잘림 0', 'QA-03': '�
 
 
 # v5.3 확정 수치. 검사는 spec.json 이 아니라 이 값과 견준다 — 설정을 느슨하게 고쳐도 검사가 함께 느슨해지지 않는다
-V53 = {'size': {'thumb': (1280, 720, None), 'cover': (1080, 1920, None), 'a3': (4961, 3508, 300)}, 'rain': 26, 'tail': (34, 62), 'clear': 90, 'mark': .85, 'contrast': 4.5}
+V53 = {'size': {'thumb': (1280, 720, None), 'cover': (1080, 1920, None), 'a3': (4961, 3508, 300)}, 'rain': 26, 'tail': (34, 62), 'clear': 140, 'mark': .85, 'contrast': 4.5}
 
 
 def read(p): return json.load(open(p, encoding='utf-8'))
@@ -241,7 +241,7 @@ def selftest(spec, cfg, chrome):
 def main():
     p = argparse.ArgumentParser(); p.add_argument('config', nargs='?', default=os.path.join(HERE, 'configs', 'samples.json')); p.add_argument('--out', default=os.path.join(HERE, 'out')); p.add_argument('--selftest', action='store_true')
     for a in ('only', 'format', 'lang'): p.add_argument('--' + a, type=lambda s: s.split(','))
-    p.add_argument('--badge-clear', type=int, help='배지 회피 여백(px)을 바꿔 본다. 기본은 spec.json 의 90'); p.add_argument('--chrome', help='크롬 실행 파일(playwright install 을 하지 않은 기기)'); a = p.parse_args(); spec, cfg = read(os.path.join(HERE, 'spec.json')), read(a.config)
+    p.add_argument('--badge-clear', type=int, help='배지 회피 여백(px)을 바꿔 본다. 기본은 spec.json 의 140'); p.add_argument('--chrome', help='크롬 실행 파일(playwright install 을 하지 않은 기기)'); a = p.parse_args(); spec, cfg = read(os.path.join(HERE, 'spec.json')), read(a.config)
     if a.badge_clear: spec['badge']['clear'] = spec['formats']['thumb']['wm']['bottom'] = a.badge_clear
     if a.selftest: sys.exit(0 if selftest(spec, cfg, a.chrome) else 1)
     os.makedirs(a.out, exist_ok=True); rep = run(spec, cfg, a.out, a.only, a.format, a.lang, a.chrome); sheets(rep, a.out, spec); bad, n = report(rep, a.out, spec); print(f'{len(rep)}장 · 검사 {n}건 · 불합격 {len(bad)}건 → {a.out}/REPORT.md'); sys.exit(1 if bad else 0)

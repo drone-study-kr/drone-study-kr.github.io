@@ -87,7 +87,7 @@
       var ox = (F.object[0] + F.object[2] / 2 + p.dx) * k - bw * z / 2, oy = (F.object[1] + F.object[3] / 2 + p.dy) * k - bh * z / 2, obj = cv(W, H), g = ctx(obj); g.imageSmoothingQuality = 'high'; g.drawImage(raw, ox - b[0] * z, oy - b[1] * z, raw.width * z, raw.height * z);
       var w = S.spec.watermark, mk = mark(theme.color, w.base * w.scale * k), full = mark(theme.color, w.base * k), wx = W - Math.round(F.wm.right * k) - mk.width, wy = H - Math.round(F.wm.bottom * k) - mk.height, wb = [wx, wy, wx + mk.width, wy + mk.height];
       var L = {}; langs.forEach(function (l) { L[l] = layout(F, k, ep, l); });
-      var avoid = langs.map(function (l) { return textBox(L[l], k); }).concat([wb]), box = [ox, oy, ox + bw * z, oy + bh * z]; if (F.badge) avoid.push([W - 200 * k, H - 90 * k, W, H]);
+      var avoid = langs.map(function (l) { return textBox(L[l], k); }).concat([wb]), box = [ox, oy, ox + bw * z, oy + bh * z]; if (F.badge) avoid.push([W - 200 * k, H - S.spec.badge.clear * k, W, H]);
       var rn = rain(W, H, k, hex(theme.color), avoid, obj), c = back(W, H, F.axis, hex(theme.band), hex(theme.color), box); g = ctx(c); g.drawImage(rn.c, 0, 0); g.drawImage(obj, 0, 0);
       /* 서명 뒤의 옅은 어둠: 밝은 돌이나 물결 위에서도 읽히게 한다. 색과 투명도는 규격 그대로 둔다 */
       g.save(); g.translate((wb[0] + wb[2]) / 2, (wb[1] + wb[3]) / 2); g.scale(mk.width * .80, mk.height * 1.7); var q = g.createRadialGradient(0, 0, 0, 0, 0, 1), bd = hex(theme.band).map(function (v) { return Math.round(v * .35); }); q.addColorStop(0, 'rgba(' + bd + ',.52)'); q.addColorStop(.5, 'rgba(' + bd + ',.30)'); q.addColorStop(1, 'rgba(' + bd + ',0)'); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore();
