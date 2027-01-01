@@ -1491,7 +1491,11 @@ async def back_spec(pw, args, R, base, pg):
                 for q in steps:
                     if await p.evaluate(q) is not True:          # GEAR 는 이미 펼쳐져 있으면 true 를 준다
                         await p.wait_for_timeout(650)
-            for name, steps, n, ways in BACK[kind]:
+            cases = BACK[kind]
+            if kind == 'work' and await p.evaluate("() => !document.querySelector('#uwb [data-u=book]')"):
+                cases = [x for x in cases if x[0] != '단어장']   # 단어장이 없는 편(폭풍 바다 쇼케이스)
+                good.append('단어장 없는 편')
+            for name, steps, n, ways in cases:
                 await show(steps)
                 if not await depth(n):
                     bad.append('%s: 열어도 칸이 쌓이지 않음(%s)' % (name, await p.evaluate(BACK_SEE)))
@@ -1526,7 +1530,10 @@ async def back_spec(pw, args, R, base, pg):
                         bad.append('%s: %s 로 닫자 주소가 바뀜 → %s' % (name, how, p.url))
                         url = p.url
                 good.append(name)
-            await p.evaluate('() => history.back()')
+            try:
+                await p.evaluate('() => history.back()')
+            except Exception:                                    # 떠나는 중이라 대답을 못 받은 것. 아래에서 주소로 판단한다
+                pass
             for _ in range(40):
                 await p.wait_for_timeout(200)
                 if p.url == before:
