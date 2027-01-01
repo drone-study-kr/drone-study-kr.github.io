@@ -42,6 +42,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <link rel="stylesheet" href="assets/usannote-3d/lang.css?v=1.0">
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
 <script src="assets/usannote-3d/lang.js?v=1.1" data-film="ww2"></script>
+<script src="assets/shell/usn-note.js?v=1.1"></script>
 <script src="assets/cine/war-cine-film.js?v=1.3"></script>
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
 </head>
@@ -1034,7 +1035,6 @@ function alphaOf(x,t){if(x.kind==='snap')return 1;if(x.kind==='camp')return win(
 
 /* ---- 3D 무대 장면: 비트 안 상대 시각(초) → 전체 시각 ---- */
 var FILM=(window.USN_FILM&&!HK.only)?window.USN_FILM(gl,[{q:[6,4],a:8.7,b:12.9,kind:'sea',preset:'midway',p:[.27,.40],clock:[12.4,14.9],cam:[[0,18.5,6.1,36,1,6.6,-12,35],[0,14.4,5.5,32.4,3.2,6.9,-12,35]]},{q:[9,1],a:6.3,b:11.2,kind:'sea',preset:'normandy',p:[.30,.58],clock:[13,17.6]}].map(function(o){var q=SC[o.q[0]-1].beats[o.q[1]-1];return Object.assign({},o,{a:q.t0+o.a,b:Math.min(q.t0+o.b,q.t1-.05)});}),PH,function(){return playing;},function(){render(clockT);}):null;window.__STAGE=FILM;
-var FNOTE={ko:'모식 재현',en:'Schematic reconstruction',ja:'模式再現','zh-TW':'示意重現','zh-CN':'示意重现'};
 function render(t){if(FILM)FILM.tick(t);
   var f=fz(t),v=view(t),grey=greyAt(t),keep=keepAt(t),end=EN.dur?ss(E0+.1,E0+.9,t):0,gold=goldAt(t);NOW=f;GY=[grey,satAt(t),0,0];
   var G=RP;
@@ -1093,7 +1093,7 @@ function render(t){if(FILM)FILM.tick(t);
 
   if(FILM)FILM.draw(t);
   /* D · reading layer: always the last thing drawn, so nothing can walk over it */
-  var fa=FILM?FILM.alpha(t):0;if(fa>0&&!CLEAN)put(tx(FNOTE[(document.documentElement.lang||'ko')]||FNOTE.ko,ST.film),96,96,0,fa*.8);
+  var fa=FILM?FILM.alpha(t):0;if(!CLEAN&&window.USN_NOTE&&!USN_NOTE.film(fa)&&fa>0)put(tx(USN_NOTE.text('film'),ST.film),96,96,0,fa*.8); /* 장면 안내 글: assets/shell/usn-note.js */
   on.forEach(function(x){var a=alphaOf(x,t),s,T;if(fa>0&&/^(pin|city|reg|hub|camp|amb)$/.test(x.kind))a*=1-fa;
     if((x.kind==='pin'||x.kind==='city')&&x.P){s=project(v,x.P);var A2=a*s[2],lx=s[0]+x.dx,ly=s[1]+x.dy,sg=x.dx<0?-1:1;
       leader(s[0],s[1],lx-sg*2,ly-16,A2);sprite(s[0],s[1],13,[1,.88,.58],A2,1);put(tx(x.text,x.st),lx+sg*6,ly,x.dx<0?1:0,A2);if(x.sub)put(tx(x.sub,ST.pinSub),lx+sg*6,ly+49,x.dx<0?1:0,A2*.95);}
@@ -1205,6 +1205,6 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 <script src="assets/usannote-3d/narration.js?v=1.2"></script>
 <script src="assets/usannote-3d/player.js?v=1.3"></script>
 <script src="assets/page-i18n.js?v=1.2"></script>
-<script src="assets/films/usn-films.js?v=1.0" data-set="ww2" data-work="ww2-map" defer></script>
+<script src="assets/films/usn-films.js?v=1.1" data-set="ww2" data-work="ww2-map" defer></script>
 </body>
 </html>

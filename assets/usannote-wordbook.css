@@ -280,7 +280,7 @@ html.uwb-on:is([data-uwb="20000-leagues-3d"],[data-uwb="divine-comedy-3d"],[data
 html[data-uwb="chibi-battle-3d"] #comp{top:76px}
 @media(max-width:480px){html[data-uwb="chibi-battle-3d"]:not([data-usn]) header #brand{font-size:13.5px;word-break:normal;overflow:visible;text-wrap:balance}}
 
-/* ── 상단 압축(명작관 · 스페셜) ── 평소에는 제목 옆에 🔍(바로열기, S22)와 네모 ⚙ 만 보이고, 누르면 그 자리에서 4×2 박스로 커져 아래 줄을 밀지 않고 덮는다(규격 S11)
+/* ── 상단 압축(명작관 · 스페셜) ── 평소에는 제목 옆에 🔍(바로열기, S23)와 네모 ⚙ 만 보이고, 누르면 그 자리에서 4×2 박스로 커져 아래 줄을 밀지 않고 덮는다(규격 S11)
    움직임·3.5초 접힘은 공용 USN_GEAR.dress(assets/shell/usn-shell.js), 자리와 크기는 여기 한 곳
      --ub-g  ⚙ 의 보이는 크기(28~32px). 누르는 자리는 사방 8px 넓어 44px 이상     --ub-k  펼친 박스의 칸(폰 36px)
      --ub-y  제목 줄 바로 아래 = 필터 줄이 시작하는 자리                            --ub-w · --ub-r  제목이 비워 둘 폭(🔍 와 ⚙ 몫)
