@@ -6,7 +6,7 @@
 
 ```js
 import * as THREE from '/assets/usan-world/vendor/three-r188/three.js';
-import { CharacterKit } from '/assets/characters-aaa/characters.js?v=1';
+import { CharacterKit } from '/assets/characters-aaa/characters.js?v=2';
 
 const kit = new CharacterKit(THREE, renderer);   // tier: 'mobile' | 'desktop' | 'studio'. 비우면 기기에 맞춘다
 scene.add(kit.group);

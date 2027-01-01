@@ -1,0 +1,32 @@
+/* 몽골 초원 기병 돌격. 서명·⚙·안내 글은 공용 셸의 것을 그대로 쓴다. 모서리는 창 12px · 단추 8px · 칩 999px */
+@font-face{font-family:Pretendard;font-weight:500;font-display:swap;src:url(../assets/3d-lite/fonts/pretendard-500-full.c90c17c7.woff2) format("woff2")}
+@font-face{font-family:Pretendard;font-weight:600 700;font-display:swap;src:url(../assets/3d-lite/fonts/pretendard-600-full.a6646062.woff2) format("woff2")}
+:root{--ink:#f8f0e2;--mut:rgba(248,240,226,.72);--gold:#f0c667;--t:env(safe-area-inset-top,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);--sans:Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+html:lang(ja){--sans:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif}html:lang(zh-TW){--sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}html:lang(zh-CN){--sans:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#120a08;color:var(--ink);font:500 15px/1.5 var(--sans);word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+html:lang(ja) body,html:lang(zh-TW) body,html:lang(zh-CN) body{word-break:normal;line-break:strict}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}button:active{opacity:.78}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}#gl.drag{cursor:grabbing}#gl:focus{outline:none}#gl:focus-visible{outline:2px solid rgba(240,198,103,.5);outline-offset:-3px}
+body::after{content:"";position:fixed;z-index:1;inset:auto 0 0;height:calc(150px + var(--b));pointer-events:none;background:linear-gradient(rgba(18,9,6,0),rgba(18,9,6,.62))}
+.clean body::after{display:none}
+/* 아래쪽: 서명 높이만큼 비우고 재생 줄, 그 위에 자막 */
+#bar{position:fixed;z-index:4;left:50%;translate:-50% 0;bottom:calc(46px + var(--b));display:flex;align-items:center;gap:2px;transition:opacity .25s}
+#bar>button{width:44px;height:44px;display:grid;place-items:center;border-radius:8px}#bar svg{width:22px;height:22px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.7))}#play svg{fill:currentColor;stroke:none;width:28px;height:28px}
+#dots{display:flex;padding-left:6px}#dots button{width:24px;height:44px;display:grid;place-items:center}#dots i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(248,240,226,.42);box-shadow:0 0 4px rgba(0,0,0,.6);transition:background-color .2s,scale .2s}#dots [aria-selected=true] i{background:var(--gold);scale:1.25}
+#cap{position:fixed;z-index:3;left:max(16px,var(--l));right:max(16px,var(--r));bottom:calc(96px + var(--b));text-align:center;font-size:17px;line-height:1.45;font-weight:600;text-wrap:balance;text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.55);pointer-events:none;transition:opacity .25s,translate .25s}
+#cap span{display:inline-block;max-width:34em}
+.idle #bar{opacity:0;pointer-events:none}.idle #cap{translate:0 40px}.nocap #cap{opacity:0}.clean #bar,.clean #cap,.clean #perf{display:none}
+@media(max-width:600px){#cap{font-size:16px}}
+@media(max-height:480px){#bar{bottom:calc(8px + var(--b))}#cap{bottom:calc(54px + var(--b));font-size:15px}.idle #cap{translate:0 30px}}
+/* 속도 표시(?perf=1 · #perf) */
+#perf{position:fixed;z-index:5;left:calc(12px + var(--l));top:calc(38px + var(--t));width:min(308px,calc(100vw - 24px));max-height:calc(100dvh - 210px);overflow:auto;padding:10px 12px;border-radius:12px;background:rgba(18,9,6,.72);font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+#perf table{width:100%;border-collapse:collapse}#perf td,#perf th{padding:1px 0;text-align:right;font-weight:500}#perf th:first-child,#perf td:first-child{text-align:left;color:var(--mut)}#perf .row{display:flex;gap:8px;margin-top:8px}#perf button{min-height:36px;padding:0 12px;border:1px solid rgba(248,240,226,.3);border-radius:8px;font-size:13px}
+@media(max-height:480px){#perf{top:calc(34px + var(--t));max-height:calc(100dvh - 120px);font-size:12px;line-height:1.35}}
+#fail{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+.st-pan{width:min(296px,calc(100vw - 26px));max-height:calc(100dvh - 30px);overflow:auto;padding:36px 14px 12px;color:#f6eee0;font:500 14px/1.4 var(--sans)}
+.st-row{padding:9px 0;border-top:1px solid rgba(255,255,255,.1)}.st-row:first-child{border-top:0}.st-row b{font-weight:600}
+.usn-gear .st-pan .st-seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.usn-gear .st-pan .st-seg button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.2);font-size:13px}.usn-gear .st-pan .st-seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:rgba(240,198,103,.13)}
+@media(prefers-reduced-motion:reduce){#bar,#cap,#dots i{transition:none}}

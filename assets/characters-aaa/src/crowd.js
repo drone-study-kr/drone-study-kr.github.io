@@ -14,7 +14,7 @@ export const TIERS = {
   mobile:  { page: 2048, tile: 512, tiles: 128, near: 2, mid: 14, dNear: 3.6, dMid: 13, top: 'near', shadow: false },
   desktop: { page: 4096, tile: 512, tiles: 256, near: 8, mid: 30, dNear: 6.5, dMid: 24, top: 'near', shadow: true },
   studio:  { page: 4096, tile: 1024, tiles: 256, near: 12, mid: 30, dNear: 12, dMid: 30, top: 'ultra', shadow: true } };
-const key = d => d.seed + '#' + [d.role, d.rank, d.prop, d.sex, d.face, d.eye, d.brow, d.nose, d.beard, d.hair, d.expr, d.tone, d.height, d.shoulder, d.age, d.era, d.handL, d.handR, d.bare].join();
+const key = d => d.seed + '#' + [d.role, d.rank, d.prop, d.sex, d.face, d.eye, d.brow, d.nose, d.beard, d.hair, d.expr, d.tone, d.height, d.shoulder, d.age, d.era, d.handL, d.handR, d.bare, d.mount].join();
 export class CharacterKit {
   constructor(THREE, renderer, o) {
     o = o || {}; this.T = THREE; this.r = renderer; this.tier = Object.assign({}, TIERS[o.tier || (MOBILE ? 'mobile' : 'desktop')], o.set); const mx = renderer.capabilities.maxTextureSize; if (this.tier.page > mx) { this.tier.tile *= mx / this.tier.page; this.tier.page = mx; }

@@ -40,7 +40,7 @@ export function makeDNA(seed, opt) {
   r = R('mark'); d.marks = { freckle: r() < .22 ? r() : 0, mole: r() < .35 ? [r.s(5), r.f(-8, 5)] : null, scar: !f && r() < (/soldier|cavalry|sailor/.test(role) ? .28 : .07) ? [r.i(3), r.s(1)] : null, dirt: /worker|soldier|cavalry/.test(role) ? r() : 0 };
   r = R('hand'); d.hand = { size: clamp(1 + r.g(.03) - (f ? .07 : 0), .88, 1.08), fat: clamp(r.g(.4) + d.build * .3 - (f ? .5 : 0), -1, 1), variant: r.i(3) };
   r = R('cloth'); d.cloth = { hue: r(), val: r.s(1), wear: r(), a: r(), b: r(), c: r(), d: r() };
-  r = R('prop'); d.prop = opt.prop || r.pick(P.props); d.bare = !!opt.bare; d.handL = opt.handL || null; d.handR = opt.handR || null; d.lean = r.s(1); d.turn = r.s(1); d.stance = r(); d.old = old;
+  r = R('prop'); d.prop = opt.prop || r.pick(P.props); d.bare = !!opt.bare; d.mount = !!opt.mount; d.handL = opt.handL || null; d.handR = opt.handR || null; d.lean = r.s(1); d.turn = r.s(1); d.stance = r(); d.old = old;
   /* 계급: 병졸이 대부분이고 지휘자는 드물다 */
   r = R('rank'); const RK = { 'rome-soldier': { legionary: 10, optio: 1.2, centurion: .9 }, 'mongol-cavalry': { trooper: 9, mingghan: 1.3, tumen: .5 }, 'joseon-soldier': { private: 8, armored: 2.4, officer: .9 }, 'modern-soldier': { private: 9, sergeant: 1.8, officer: .9, medic: 1.1 } }[role]; d.rank = opt.rank || (RK ? r.w(RK) : null); d.leader = /centurion|tumen|officer/.test(d.rank || ''); d.sub = /optio|mingghan|sergeant|armored/.test(d.rank || '');
   if (!opt.prop) { if (d.rank === 'centurion') d.prop = r.pick(['vitis', 'sword']); if (d.rank === 'tumen') d.prop = 'sabre'; if (role === 'joseon-soldier' && d.leader) d.prop = 'hwando'; if (role === 'modern-soldier' && (d.leader || d.rank === 'medic')) d.prop = d.leader ? 'scroll' : 'none'; }
