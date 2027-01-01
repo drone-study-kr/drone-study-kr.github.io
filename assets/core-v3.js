@@ -171,7 +171,7 @@ if(NODE){
 var doc=document, root=doc.documentElement, me=doc.currentScript, BASE=(me&&me.src||location.href).replace(/[?#].*$/,'').replace(/[^\/]*$/,''), QS=new URLSearchParams(location.search), MOD=[], CLEAN=QS.get('clean')==='1', PV60=QS.get('preview')==='60';   /* 홈의 60초 미리보기: ui.preview60 이 있는 편만 */
 if(!PV60) root.classList.add('us-boot');
 /* 공용 단어장(assets/usannote-wordbook.js): 지도 9편은 HTML 이 아니라 여기서 부른다. 단어장을 고치면 아래 WB 값을 함께 올린다 */
-if(!CLEAN&&!PV60) (function(){ var WB='21', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
+if(!CLEAN&&!PV60) (function(){ var WB='26', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
   j=doc.createElement('script'); j.async=false; j.setAttribute('data-work',m[1]); j.src=BASE+'usannote-wordbook.js?v='+WB; doc.head.appendChild(j); })();
 /* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
 var CSS_BOOT=String.raw`/* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
@@ -20586,8 +20586,15 @@ function render(o) {
   /* 아래 문구 */
   f = fit(c, t('card', { t: o.total, n: o.score }), '700 $px ' + sans, tall ? 44 : 34, 22, TW, 1); c.fillStyle = '#eef4fb'; y = tall ? 1194 : 486; c.fillText(f.lines[0], X, y);
   f = fit(c, t('invite'), '400 $px ' + sans, tall ? 36 : 27, 20, TW, 1); c.fillStyle = '#c3cfe2'; c.fillText(f.lines[0], X, y + (tall ? 54 : 42));
-  c.font = '700 ' + (tall ? 36 : 28) + 'px ' + SANS.en; c.fillStyle = '#ffe3a0'; c.textAlign = tall ? 'right' : 'left'; if (tall) c.fillText('usannote.com', W - X, 1290); else c.fillText('usannote.com', X, 584);
+  /* 서명은 늘 오른쪽 아래의 공식 우산 하나(assets/usannote-watermark.js, 규격 S28) */
+  var U = window.UsanWatermark; if (U && U.stamp && window.UsanLogoLive) U.stamp(c, U.color(), W - (tall ? X : 48), tall ? 1306 : H - 22, tall ? 36 : 28, SANS.en);
   return cv;
+}
+function signReady() {   /* 서명 코드는 그림을 만들 때 처음 한 번만 받는다. 못 받으면 서명 없이 만든다 */
+  return new Promise(function (ok) {
+    function go() { window.UsanWatermark ? UsanWatermark.ready().then(ok, ok) : ok(); } if (window.UsanWatermark) return go();
+    var s = d.createElement('script'); s.src = '/assets/usannote-watermark.js?v=1.1'; s.onload = go; s.onerror = ok; d.head.appendChild(s); setTimeout(ok, 4000);
+  });
 }
 function fontsReady() {
   var a = [], s = pick(mapOf(S.slug).title) + t('card', { t: 3, n: 3 }) + t('invite') + '0123/';
@@ -20596,7 +20603,7 @@ function fontsReady() {
 }
 function makeImage(img) {
   var job = ++S.job; S.blob = null;
-  fontsReady().then(function () {
+  Promise.all([fontsReady(), signReady()]).then(function () {
     if (job !== S.job) return;
     var cv = render({ slug: S.slug, score: hits(), total: S.set.length, hits: S.hits.slice(), shape: S.shape });
     cv.toBlob(function (b) {
