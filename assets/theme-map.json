@@ -3,7 +3,7 @@
   "fallback": "#0E1B2B",
   "categories": {
     "world_history": { "name": "메인·세계사", "clip": "navy", "color": "#56779B", "band": "#132336", "topic": "world", "works": ["exploration-map", "world-civ-map", "history-map", "mongol-empire-map"] },
-    "war": { "name": "전쟁사·제국", "clip": "burgundy", "color": "#A3625A", "band": "#2A1716", "topic": "war", "works": ["crusades-map", "ww1-map", "ww2-map", "roman-empire-map", "naval-battles-12-3d", "chibi-battle-3d"] },
+    "war": { "name": "전쟁사·제국", "clip": "burgundy", "color": "#A3625A", "band": "#2A1716", "topic": "war", "works": ["alexander-map", "crusades-map", "ww1-map", "ww2-map", "roman-empire-map", "naval-battles-12-3d", "chibi-battle-3d"] },
     "religion_civ": { "name": "종교·문명·우주·천문", "clip": "purple", "color": "#84709A", "band": "#1F1829", "topic": "religion", "works": ["bible-map", "stardust-3d", "cosmic-zoom"] },
     "science_space": { "name": "과학·기술·해양", "clip": "teal", "color": "#46858C", "band": "#102428", "topic": "science", "works": ["100-inventions-3d", "first-ocean-crossings-3d", "20000-leagues-3d"] },
     "nature_earth": { "name": "자연·생명·지구", "clip": "green", "color": "#5C8468", "band": "#13241B", "topic": "nature", "works": ["earth-time-machine-3d", "mass-extinctions-3d", "impact-to-humans-3d", "earth-at-night-3d"] },

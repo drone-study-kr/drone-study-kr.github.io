@@ -1,4 +1,20 @@
 {
+ "alexander-map.html": {
+  "verdict": "PASS",
+  "score": 92,
+  "hash": "e8f83d9deb06a0e8",
+  "date": "2027-01-01",
+  "scenes": [
+   92,
+   98,
+   98,
+   94,
+   93,
+   92,
+   88
+  ],
+  "why": []
+ },
  "bible-map.html": {
   "verdict": "PASS",
   "score": 87,
@@ -34,7 +50,7 @@
  "exploration-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "69a7e457c864b45e",
+  "hash": "fdc50a3fc6f5b3d3",
   "date": "2027-01-01",
   "scenes": [
    96,
@@ -94,17 +110,17 @@
  },
  "mongol-empire-map.html": {
   "verdict": "PASS",
-  "score": 90,
+  "score": 88,
   "hash": "3a3fa88909f76d7a",
   "date": "2027-01-01",
   "scenes": [
-   90,
-   86,
    89,
-   93,
-   93,
-   92,
-   93
+   85,
+   87,
+   91,
+   89,
+   91,
+   91
   ],
   "why": []
  },
@@ -162,7 +178,7 @@
   "verdict": "PASS",
   "score": 92,
   "hash": "788c1529b4e9f5b3",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "scenes": [
    97,
    89,
