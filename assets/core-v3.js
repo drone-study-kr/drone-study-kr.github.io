@@ -13505,7 +13505,7 @@ if(TL){
 }
 }
 /* 머리글·하단 버튼을 뺀 '안전 영역' 한가운데에 지구본 중심이 오도록 가상 높이를 잡는다 */
-/* 카메라 고정(규격 S24): 사용자가 잡은 구도를 붙들어 둔다. 장면·단계·자막 줄 수가 바뀌어도 시점과 안전 여백이 그대로다. 화면 크기가 바뀐 때만 여백을 다시 잰다 */
+/* 카메라 고정(규격 S25): 사용자가 잡은 구도를 붙들어 둔다. 장면·단계·자막 줄 수가 바뀌어도 시점과 안전 여백이 그대로다. 화면 크기가 바뀐 때만 여백을 다시 잰다 */
 function pinPad(p){ if(!state.pin) return p; var z=state.W+'x'+state.H; if(state.pin.z!==z) state.pin={t:p.t,b:p.b,z:z}; return state.pin; }
 function pinOn(v){
   if(v===undefined) return !!state.pin;

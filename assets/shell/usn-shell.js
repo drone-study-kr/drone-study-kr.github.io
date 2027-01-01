@@ -27,8 +27,8 @@
    13. 지도·3D 화면의 아래 모서리는 위 모서리와 같은 라운드다(S16)
    14. 지도와 명작관의 ⚙ 는(폰) 화면 위와 오른쪽에서 12px 씩 떨어진다(S18)
    15. 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다(규격 S23). 방문 기록은 assets/shell/usn-back.js 한 곳만 다룬다. 새 창은 role="dialog" 와 닫기 단추의 data-usn-close 만 붙이면 연결된다
-   16. 지도의 '카메라 고정'(S24): 켜면 2×2 왼쪽에 반투명 미니 조이스틱과 [↺ 기본 구도]가 나온다. 조이스틱 · 끌기 · 두 손가락 · 거리 칩(− +)으로 잡은 구도를 장면이 바뀌어도, 다시 열어도 지킨다. 끄면 자동 카메라로 돌아가고 조이스틱은 사라진다
-   17. 지도의 사진 저장과 녹화(S25)는 설정 안에 둔다. 그리는 일은 assets/shell/usn-capture.js 가 맡고, 서명은 저장본의 모든 장에 들어가며 끄는 길을 만들지 않는다
+   16. 지도의 '카메라 고정'(S25): 켜면 2×2 왼쪽에 반투명 미니 조이스틱과 [↺ 기본 구도]가 나온다. 조이스틱 · 끌기 · 두 손가락 · 거리 칩(− +)으로 잡은 구도를 장면이 바뀌어도, 다시 열어도 지킨다. 끄면 자동 카메라로 돌아가고 조이스틱은 사라진다
+   17. 지도의 사진 저장과 녹화(S26)는 설정 안에 둔다. 그리는 일은 assets/shell/usn-capture.js 가 맡고, 서명은 저장본의 모든 장에 들어가며 끄는 길을 만들지 않는다
 
    새 편 붙이는 법
      <head> 맨 앞  <script src="../assets/shell/usn-back.js"></script><script src="../assets/shell/usn-head.js"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css">
@@ -479,7 +479,7 @@ function autoOn(){ var gg=glb(); if(pinned()) return false; if(MAP) return !(gg&
 function setAuto(on){ if(MAP){ var gg=glb(); if(!gg||!gg.v2) return; if(w.USAN_KEEP) USAN_KEEP.drop(); if(on){ var lk=pinned(); if(lk){ gg.v2.pin(false); keepPose(null); } if(!lk||!has('mv-explore')) gg.v2.follow(); } else if(gg.v2.pin) gg.v2.pin(true); else gg.v2.stop(); } else { U.auto=on; redraw(); } U.put('autocam_v1:'+U.slug,on?null:'0'); sync(); }
 
 
-/* ═ 카메라 고정 ═  (규격 S24)  엔진의 pin 이 켜져 있는 동안에는 장면 · 단계 · 자막이 바뀌어도 카메라가 스스로 움직이지 않는다
+/* ═ 카메라 고정 ═  (규격 S25)  엔진의 pin 이 켜져 있는 동안에는 장면 · 단계 · 자막이 바뀌어도 카메라가 스스로 움직이지 않는다
    구도 = 경도 · 위도 · 거리(엔진의 pose) + 거리 칩의 배율. 편별로 이 브라우저에만 기억한다 */
 function pinable(){ var gg=glb(); return !!(gg&&gg.v2&&gg.v2.pin)&&has('globe-on'); }
 function pinned(){ var gg=glb(); return !!(MAP&&gg&&gg.v2&&gg.v2.pin&&gg.v2.pin()); }
@@ -517,7 +517,7 @@ function joySeat(W,H,fs){ if(!joy||!has('usn-pin')||J.on) return; var low=H<=520
   for(dx=0;!at&&dx<W*.6;dx+=10) for(dy=0;!at&&dy<H;dy+=3){ if(free(x0-dx,y0-dy)) at=[x0-dx,y0-dy]; else if(free(x0-dx,y0+dy)) at=[x0-dx,y0+dy]; }
   if(!at) at=[x0,y0]; seat={k:key,x:at[0],y:at[1]}; v('--usn-jr',W-at[0]-jw); v('--usn-jb',H-at[1]-jh); }
 
-/* ═ 사진 저장 · 녹화 ═  (규격 S25)  그리는 일은 usn-capture.js. 누를 때 한 번만 내려받는다 */
+/* ═ 사진 저장 · 녹화 ═  (규격 S26)  그리는 일은 usn-capture.js. 누를 때 한 번만 내려받는다 */
 var recBar=null;
 function capture(){ return w.USN_CAPTURE?Promise.resolve(USN_CAPTURE):new Promise(function(ok,no){ var s=el('script'); s.src=U0('usn-capture.js?v=1.0'); s.onload=function(){ w.USN_CAPTURE?ok(USN_CAPTURE):no(new Error('capture')); }; s.onerror=function(){ no(new Error('capture')); }; d.head.appendChild(s); }); }
 function capOpt(){ var c=w.ROME&&ROME.cur?ROME.cur()+1:0; return {map:$('#mapbox'),wm:wm,src:src,box:box,land:land,ccw:function(){ return has('land-ccw'); },size:size,shot:function(k,fn){ var v2=glb()&&glb().v2; return v2&&v2.shot?v2.shot(k,fn):fn(); },name:U.slug+(c?'-'+c:''),eco:U.eco,onstate:recState}; }

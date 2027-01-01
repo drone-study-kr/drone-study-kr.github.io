@@ -107,8 +107,8 @@ SPEC = {
     'S21': ('지도 장면 전환은 0.3~0.5초 크로스페이드 한 번: 단계 되돌아감·보이는 카메라 튐·재마운트 0', r'^S21'),
     'S22': ('장면 안내 글("모식 재현")은 3D 화면 왼쪽 위: 네 화면 × 5개국어에서 화면 세로 25% 안, ⚙·머리글·지점 단추와 겹침 0, 문구와 모양은 assets/shell/usn-note.js 한 곳', r'^S22'),
     'S23': ('뒤로 가기 = 맨 위 창 하나만 닫기(assets/shell/usn-back.js): 같은 주소 유지, ×·바깥·Esc 로 닫으면 쌓은 칸 정리, 창이 없으면 한 번에 앞 페이지', r'^S23'),
-    'S24': ('지도 카메라 고정: ⚙ 안의 스위치, 켠 동안만 반투명 미니 조이스틱과 ↺ 기본 구도, 장면이 바뀌어도 구도 변화 0px, 서명·자막·안내 글과 겹침 0(세 화면 × 5개국어)', r'^S24'),
-    'S25': ('지도 사진 저장·녹화: ⚙ 안의 단추, 저장본에 조작 단추 0개, usannote.com 서명(작품 색 60% 우산)이 언제나 들어감', r'^S25'),
+    'S25': ('지도 카메라 고정: ⚙ 안의 스위치, 켠 동안만 반투명 미니 조이스틱과 ↺ 기본 구도, 장면이 바뀌어도 구도 변화 0px, 서명·자막·안내 글과 겹침 0(세 화면 × 5개국어)', r'^S25'),
+    'S26': ('지도 사진 저장·녹화: ⚙ 안의 단추, 저장본에 조작 단추 0개, usannote.com 서명(작품 색 60% 우산)이 언제나 들어감', r'^S26'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1960,7 +1960,7 @@ def back_static(R, root):
     R.add('규격', RED if bad else GRN, '사이트 전체', 'S23 뒤로 가기 코드 위반 %d건' % len(bad) if bad else 'S23 방문 기록은 usn-back.js 한 곳, 창이 있는 쪽은 모두 연결', '', bad)
 
 
-# 카메라 고정(S24)과 사진 저장·녹화(S25). 단추를 실제로 눌러 구도를 잡고, 저장된 파일의 화소에서 서명을 찾는다
+# 카메라 고정(S25)과 사진 저장·녹화(S26). 단추를 실제로 눌러 구도를 잡고, 저장된 파일의 화소에서 서명을 찾는다
 CAM_TX = dict(zip(LANGS, ('카메라 고정', 'Camera lock', 'カメラ固定', '鏡頭固定', '镜头固定')))
 CAM_SET = "() => { if (!document.querySelector('.usn-set')) document.querySelector('.usn-cap [data-k=\"set\"]').click(); const s = document.querySelector('.usn-set'), wide = e => { const r = document.createRange(); r.selectNodeContents(e); const a = r.getBoundingClientRect(), q = e.closest('button,.usn-row').getBoundingClientRect(); return a.left < q.left - .5 || a.right > q.right + .5; }, b = [...s.querySelectorAll('b,small,span')].filter(e => e.textContent.trim() && wide(e)); const r = s.getBoundingClientRect(); return { sw: [...s.querySelectorAll('.usn-sw')].map(e => e.getAttribute('aria-label')), shoot: s.querySelectorAll('.usn-shoot button').length, cut: b.map(e => e.textContent.trim().slice(0, 20)), out: r.left < -.5 || r.right > innerWidth + .5 || r.bottom > innerHeight + .5 }; }"
 CAM_JOY = """() => { const R = document.documentElement, W = innerWidth, H = innerHeight, j = document.querySelector('.usn-joy'); if (!j) return null;
@@ -1987,7 +1987,7 @@ def mark_in(im, mark, k, want):
 
 
 async def cam_spec(pw, args, R, base, pg):
-    """S24 · S25. 한국어는 세 모드를 모두 열고, 다른 언어는 글이 달라지는 영상 모드만 본다"""
+    """S25 · S26. 한국어는 세 모드를 모두 열고, 다른 언어는 글이 달라지는 영상 모드만 본다"""
     from PIL import Image
     tag, bad, cap, n = '%s (%s)' % (pg['name'], pg['path']), [], [], 0
     C = json.load(open(os.path.join(args.root, 'assets/theme-map.json'), encoding='utf-8'))['categories']
@@ -2000,8 +2000,8 @@ async def cam_spec(pw, args, R, base, pg):
             p = await c.new_page()
             await p.goto(base.rstrip('/') + '/' + pg['path'], wait_until='load', timeout=180000)
             if await p.evaluate('!!window.__qaStub') and not await p.evaluate("!!document.querySelector('.usn-joy')"):
-                R.add('규격', RED, tag, 'S24 카메라 고정이 없음', '공용 셸(assets/shell/usn-shell.js)의 카메라 고정을 쓰세요.')
-                R.add('규격', RED, tag, 'S25 사진 저장·녹화가 없음', '공용 셸의 사진 저장과 녹화를 쓰세요.')
+                R.add('규격', RED, tag, 'S25 카메라 고정이 없음', '공용 셸(assets/shell/usn-shell.js)의 카메라 고정을 쓰세요.')
+                R.add('규격', RED, tag, 'S26 사진 저장·녹화가 없음', '공용 셸의 사진 저장과 녹화를 쓰세요.')
                 return
             await p.wait_for_function("window.EXPLORATION_GLOBE && EXPLORATION_GLOBE.v2 && document.querySelector('.usn-joy') && /(^| )mv-(sc-)?ready( |$)/.test(document.documentElement.className) && !document.documentElement.classList.contains('us-boot')", timeout=180000)
             await p.wait_for_timeout(1500)
@@ -2109,8 +2109,8 @@ async def cam_spec(pw, args, R, base, pg):
             await c.close()
     finally:
         await b.close()
-    R.add('규격', RED if bad else GRN, tag, 'S24 카메라 고정이 규격과 다름 %d곳' % len(bad) if bad else 'S24 카메라 고정 정상', '조이스틱 자리 %d번, 장면 전환 3모드 확인' % n, bad)
-    R.add('규격', RED if cap else GRN, tag, 'S25 사진 저장·녹화가 규격과 다름 %d곳' % len(cap) if cap else 'S25 사진 저장·녹화에 서명 있음', '390×844 에서 사진 1장과 짧은 영상 1개를 실제로 저장해 화소를 확인', cap)
+    R.add('규격', RED if bad else GRN, tag, 'S25 카메라 고정이 규격과 다름 %d곳' % len(bad) if bad else 'S25 카메라 고정 정상', '조이스틱 자리 %d번, 장면 전환 3모드 확인' % n, bad)
+    R.add('규격', RED if cap else GRN, tag, 'S26 사진 저장·녹화가 규격과 다름 %d곳' % len(cap) if cap else 'S26 사진 저장·녹화에 서명 있음', '390×844 에서 사진 1장과 짧은 영상 1개를 실제로 저장해 화소를 확인', cap)
 
 
 async def run_browser(R, args, base, pages):
@@ -2209,7 +2209,7 @@ async def run_browser(R, args, base, pages):
                         break
                     except Exception as e:                       # 확인하지 못한 것도 막는다
                         T = Report()
-                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S24 카메라 고정을 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다.', ['%s: %s' % (type(e).__name__, str(e)[:300])])
+                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S25 카메라 고정을 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다.', ['%s: %s' % (type(e).__name__, str(e)[:300])])
                 R.rows += T.rows
                 print('  카메라 고정 · 저장 %s' % pg['path'], flush=True)
 
@@ -3805,7 +3805,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'십자군 전쟁 3D.*\[S12\].*그림 안 서명 채움 없음', 'S13': r'\[S13\].*빠짐 5건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
-            'S24': r'규격\|red\|나쁜 지도.*\[S24\] 카메라 고정이 없음', 'S25': r'규격\|red\|나쁜 지도.*\[S25\] 사진 저장·녹화가 없음', 'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
+            'S25': r'규격\|red\|나쁜 지도.*\[S25\] 카메라 고정이 없음', 'S26': r'규격\|red\|나쁜 지도.*\[S26\] 사진 저장·녹화가 없음', 'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
@@ -3865,7 +3865,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S24 와 사진·녹화 S25, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S25 와 사진·녹화 S26, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     a.add_argument('--events', default='', help='저장소 밖의 사건 연표 JSON 하나만 T08·T09 로 검사(브라우저 없이)')
     a.add_argument('--timeline', action='store_true', help='연표·지도 원본 자료 T03~T07 만 브라우저 없이 빠르게. 심각한 위반이 있으면 종료 코드 1')
     args = a.parse_args()
