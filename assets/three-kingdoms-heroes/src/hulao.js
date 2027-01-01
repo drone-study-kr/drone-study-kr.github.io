@@ -1,5 +1,5 @@
 // 호로관 60초: 시간축 하나, 시점 여덟 가지
-import { hoofTracks } from './hooves.js';
+import { hoofTracks, hoofPrints } from './hooves.js';
 import { dress } from './sunset.js';
 import { HeroPack, OrbitControls, setKeyLight } from './index.js';
 import { T, query, CLEAN, CALM, MOBILE, makeRenderer, Quality, idleHide, langBar, sign, onLang, tr } from './kit.js';
@@ -16,7 +16,7 @@ export async function start({ base = './', files = null, data = null, version = 
   const light = { direction: { value: V() }, color: { value: sun.color.clone().multiplyScalar(sun.intensity) } };
   scene.add(sun, sun.target); renderer.toneMappingExposure = .96;
   const t0 = performance.now(); prog(.08); const B = new Battle(); let n = 0; const jobs = []; const R = {}; for (const id of RIDERS) jobs.push(Promise.all([pack.load(id + '_ride'), pack.load(HORSE[id])]).then(([h, hs]) => { prog(.1 + .6 * ++n / 4); dress(h, light); dress(hs, light); hs.mount(h); rig(h); h.lookMax = 58; h.placeArms = (o, dt) => place(h, o, dt); hs.contact.visible = false; scene.add(hs.group); const hb = h.bones.head, wp = h.bones.weapon, L = { lvbu: 1.55, guanyu: 1.35, zhangfei: 1.45, liubei: .8 }[id], a = new T.Vector3(...h.info.grips.R.axis); R[id] = { h, hs, head: () => hb.getWorldPosition(V()).add(V(0, .11, 0)), tip: () => wp.localToWorld(a.clone().multiplyScalar(L)) }; }));
-  const fieldP = pack.detail().then(d => makeField({ pack, detail: d, low })); await Promise.all(jobs); const field = await fieldP; scene.add(field.group); prog(.9); const tracks = hoofTracks(B, R, RIDERS), dust = makeDust(tracks.hits, low), sparks = makeSparks(B); scene.add(tracks.shade, dust, sparks);
+  const fieldP = pack.detail().then(d => makeField({ pack, detail: d, low })); await Promise.all(jobs); const field = await fieldP; scene.add(field.group); prog(.9); const tracks = hoofTracks(B, R, RIDERS), prints = hoofPrints(tracks.hits, SUN, low), dust = makeDust(tracks.hits, low), sparks = makeSparks(B); scene.add(prints.mesh, tracks.shade, dust, sparks);
   const cam = new T.PerspectiveCamera(40, 1, .12, 900), cams = makeCameras(B, R), ctl = new OrbitControls(cam, canvas); ctl.enabled = false; ctl.enableDamping = true; ctl.maxPolarAngle = 1.53; ctl.minDistance = 2.2; ctl.maxDistance = 60; ctl.enablePan = false;
   const S = { t: cl(+(query.get('t') || 0), 0, END), play: !CALM && !query.has('shot'), sp: 1, v: VIEWS.includes(query.get('v')) ? query.get('v') : 'cinematic', blend: null, marks: [], last: {} }; try { S.marks = JSON.parse(localStorage.getItem(KEY) || '[]').filter(m => m && VIEWS.includes(m.v)).slice(0, 12); } catch (e) { }
   const o1 = {};
@@ -37,7 +37,7 @@ export async function start({ base = './', files = null, data = null, version = 
     for (const id of RIDERS) { const r = R[id], d = cam.position.distanceTo(r.hs.group.position.clone().setY(r.hs.group.position.y + 2)) * Math.tan(cam.fov * Math.PI / 360) / .364; let L = d < (low ? 2.6 : 5.2) ? 0 : d < (low ? 11 : 24) ? 1 : 2; L = cl(L + Q.bias, 0, 2); r.h.setLod(L); r.hs.setLod(cl(d < (low ? 3 : 6) ? 0 + Math.min(Q.bias, 1) : d < (low ? 13 : 26) ? 1 : 2, 0, 2)); r.h.lods[L][1].visible = r.h.lods[L][2].visible = S.v !== id; }
   }
   const draw = dt => { sim(dt); view(dt);
-    tracks.tick();
+    tracks.tick(); prints.tick(S.t);
     dust.userData.tick(S.t, innerHeight * renderer.getPixelRatio() / (2 * Math.tan(cam.fov * Math.PI / 360)));
     renderer.render(scene, cam); };
   // ───── 조작

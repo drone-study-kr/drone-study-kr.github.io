@@ -88,7 +88,7 @@ export function hoofTracks(battle, riders, ids) {
       gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.); }`,
     fragmentShader: `varying vec2 p; varying float alpha;
     void main(){ float a = max(0., 1. - dot(p,p));
-      gl_FragColor = vec4(.065,.032,.021, a * a * alpha); }`
+      gl_FragColor = vec4(.040,.019,.012, a * mix(a, 1., .35 * a) * alpha); }`
   });
   const shade = new T.InstancedMesh(geo, mat, count);
   shade.frustumCulled = false;
@@ -110,15 +110,59 @@ export function hoofTracks(battle, riders, ids) {
         const { x, z, y } = point, floor = gh(x, z), lift = Math.max(0, y - floor);
         const dx = (gh(x + .1, z) - gh(x - .1, z)) * 5;
         const dz = (gh(x, z + .1) - gh(x, z - .1)) * 5;
-        right.set(c, dx*c - dz*q, -q).multiplyScalar(body ? .64 : .14 + lift * .35);
-        front.set(-q, -dx*q - dz*c, -c).multiplyScalar(body ? 1.35 : .20 + lift * .48);
+        right.set(c, dx*c - dz*q, -q).multiplyScalar(body ? .70 : .185 + lift * .42);
+        front.set(-q, -dx*q - dz*c, -c).multiplyScalar(body ? 1.42 : .255 + lift * .55);
         up.crossVectors(right, front).normalize();
         matrix.makeBasis(right, front, up).setPosition(x, floor + .006, z);
         shade.setMatrixAt(k, matrix);
-        opacity.setX(k++, body ? .24 : .76 * (1 - ss(0, .23, lift)) * Math.exp(-lift * 9));
+        opacity.setX(k++, body ? .38 : .80 * (1 - ss(0, .26, lift)) * Math.exp(-lift * 7));
       }
     }
     opacity.needsUpdate = shade.instanceMatrix.needsUpdate = true;
   }
   return { hits, shade, tick };
+}
+
+// 지나간 자리에 남는 말굽 자국. 노르망디의 발자국처럼 찍힌 시각만 적어 두므로 되감으면 자국도 사라진다.
+export function hoofPrints(hits, sun, low) {
+  const list = low ? hits.filter((_, i) => i % 2 === 0) : hits, n = list.length, life = 26;
+  const geo = new T.PlaneGeometry(2, 2), born = new Float32Array(n * 2), axis = new Float32Array(n * 2);
+  const mat = new T.ShaderMaterial({
+    transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
+    uniforms: { time: { value: 0 } },
+    vertexShader: `attribute vec2 born, axis; uniform float time; varying vec2 p, sunward; varying float alpha, seed;
+    void main(){ p = position.xy; sunward = axis; seed = born.y;
+      float age = time - born.x; alpha = step(0., age) * (1. - smoothstep(${(life * .45).toFixed(1)}, ${life.toFixed(1)}, age));
+      // 아직 찍히지 않았거나 지워진 자국은 그리지 않는다.
+      gl_Position = alpha > 0. ? projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.) : vec4(2., 2., 2., 1.);
+      alpha *= 1. - smoothstep(16., 34., -(modelViewMatrix * instanceMatrix * vec4(0., 0., 0., 1.)).z); }`,
+    fragmentShader: `varying vec2 p, sunward; varying float alpha, seed;
+    float h(vec2 q){ return fract(sin(dot(q, vec2(41.3, 289.1))) * 43758.5453); }
+    float n(vec2 q){ vec2 i = floor(q), f = fract(q); f = f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); }
+    // 높이: 말굽 모양으로 파이고 뒤로 흙이 밀려 올라온다.
+    float ht(vec2 q){ float k = n(q * 4. + seed * 37.) - .5; float r = length((q - vec2(0., .12)) / vec2(.50, .56)) + k * .34;
+      float pit = 1. - smoothstep(.62, 1.02, r), frog = (1. - smoothstep(.16, .42, length((q - vec2(0., -.10)) / vec2(.62, 1.))));
+      float lip = smoothstep(.86, 1.10, r) * (1. - smoothstep(1.10, 1.72, r)) * mix(.35, 1., smoothstep(.3, -.6, q.y));
+      return lip * (.55 + k) - pit * (1. - .55 * frog); }
+    void main(){ float e = .05, c = ht(p); vec2 g = vec2(ht(p + vec2(e, 0.)) - c, ht(p + vec2(0., e)) - c) / e;
+      float s = clamp(-dot(g, sunward) * .22, -1., 1.), hollow = smoothstep(-.1, -.9, c), fade = 1. - smoothstep(.72, 1., length(p));
+      float dark = clamp(max(-s, 0.) * .66 + hollow * .30, 0., .66), bright = max(s, 0.) * .42;
+      float a = max(dark, bright) * alpha * fade; if (a < .01) discard;
+      gl_FragColor = vec4(mix(vec3(.060,.032,.020), vec3(.86,.50,.235), bright / max(dark + bright, 1e-3)), a);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`
+  });
+  const mesh = new T.InstancedMesh(geo, mat, n), right = vec(), front = vec(), up = vec(), m = new T.Matrix4();
+  list.forEach((step, i) => {
+    const { x, z, h } = step, c = Math.cos(h), q = Math.sin(h), y = gh(x, z), size = .118 * (1 + .25 * ss(3, 9, step.v));
+    const dx = (gh(x + .1, z) - gh(x - .1, z)) * 5, dz = (gh(x, z + .1) - gh(x, z - .1)) * 5;
+    right.set(c, dx * c - dz * q, -q); front.set(q, dx * q + dz * c, c); up.crossVectors(front, right).normalize();
+    axis.set([right.dot(sun), front.dot(sun)], i * 2); born.set([step.start, (i * .618) % 1], i * 2);
+    right.multiplyScalar(-size); front.multiplyScalar(size * 1.35); axis[i * 2] *= -1;
+    m.makeBasis(right, front, up).setPosition(x, y + .004, z); mesh.setMatrixAt(i, m);
+  });
+  geo.setAttribute('born', new T.InstancedBufferAttribute(born, 2)); geo.setAttribute('axis', new T.InstancedBufferAttribute(axis, 2));
+  mesh.frustumCulled = false; mesh.renderOrder = 1;
+  return { mesh, tick(t) { mat.uniforms.time.value = t; } };
 }

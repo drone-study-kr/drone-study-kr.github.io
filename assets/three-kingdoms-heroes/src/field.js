@@ -56,12 +56,14 @@ export async function makeField({ pack, detail, low }) {
 }
 // 발 디딤과 차고 나갈 때를 구분한다. 입자는 시각으로 직접 복원하며 한 버퍼를 재사용한다.
 export function makeDust(hits, low) {
-  const cap = low ? 200 : 420, burst = low ? 5 : 10, life = 1.75;
+  const cap = low ? 260 : 760, burst = low ? 7 : 18, life = 2.5;
   const g = new T.BufferGeometry();
   const pos = new T.BufferAttribute(new Float32Array(cap * 3), 3);
   const data = new T.BufferAttribute(new Float32Array(cap * 4), 4);
+  const lift = new T.BufferAttribute(new Float32Array(cap), 1);
   g.setAttribute('position', pos);
   g.setAttribute('d', data);
+  g.setAttribute('lift', lift);
   const R = rnd(31);
   for (const step of hits) {
     step.seeds = Array.from({length: burst}, () => [R(), R(), R(), R()]);
@@ -70,15 +72,16 @@ export function makeDust(hits, low) {
   const m = new T.ShaderMaterial({
     transparent: true, depthWrite: false,
     uniforms: { sun: { value: SUN }, px: { value: 1 } },
-    vertexShader: `attribute vec4 d; uniform vec3 sun; uniform float px; varying vec4 a;
+    vertexShader: `attribute vec4 d; attribute float lift; uniform vec3 sun; uniform float px; varying vec4 a; varying vec2 base;
       void main(){
         vec4 p = modelViewMatrix * vec4(position,1.);
         gl_Position = projectionMatrix * p;
         gl_PointSize = clamp(d.x * px / max(-p.z,.1), 1., px * .5);
         float phase = max(0., dot(normalize(position - cameraPosition), sun));
-        a = vec4(d.y * smoothstep(.32,1.7,-p.z), d.z, d.w, pow(phase,4.));
+        a = vec4(d.y * smoothstep(.45,2.4,-p.z), d.z, d.w, pow(phase,3.));
+        base = vec2(lift, gl_PointSize * max(-p.z,.1) / px);
       }`,
-    fragmentShader: `varying vec4 a;
+    fragmentShader: `varying vec4 a; varying vec2 base;
       float h(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1))) * 43758.5453); }
       float n(vec2 p){
         vec2 i = floor(p), f = fract(p);
@@ -87,12 +90,24 @@ export function makeDust(hits, low) {
       }
       void main(){
         vec2 q = gl_PointCoord - .5;
-        float k = n(q * 5. + a.y * 40.) * .62 + n(q * 11. + a.y * 17.) * .38;
-        float r = length(q) * 2.;
-        float v = (1. - smoothstep(.05,1.,r + (k-.5)*.54)) * a.x * (1.-smoothstep(.82,1.,r));
-        if (v < .004) discard;
-        vec3 dust = mix(vec3(.56,.32,.144),vec3(1.38,.73,.255),a.w);
-        gl_FragColor = vec4(mix(dust * (1.13 - q.y * .48),vec3(.11,.057,.024),a.z), v);
+        // 땅과 만나는 선이 칼로 자른 듯 보이지 않게 땅 가까이에서 옅어진다.
+        float above = base.x - q.y * base.y;
+        if (a.z > .5) {
+          // 튀어 오른 흙덩이: 모난 조각, 해를 등진 쪽은 어둡다.
+          float w = a.y * 6.283 + 1., c = cos(w), s = sin(w); vec2 e = mat2(c,-s,s,c) * q;
+          if (abs(e.x) * 1.25 + abs(e.y) * .9 > .42 || above < 0.) discard;
+          gl_FragColor = vec4(mix(vec3(.105,.056,.027), vec3(.62,.34,.145), smoothstep(.05,-.35,q.y) * (.35 + .65 * a.w)), a.x);
+        } else {
+          float k = n(q * 4.2 + a.y * 40.) * .55 + n(q * 9.5 + a.y * 17.) * .30 + n(q * 21. + a.y * 71.) * .15;
+          float r = length(q * vec2(1., 1.16)) * 2.;
+          float v = (1. - smoothstep(.02,.98,r + (k-.5)*.95)) * (1. - smoothstep(.72,1.,r)) * smoothstep(-.03,.16,above) * a.x;
+          if (v < .004) discard;
+          // 덩어리의 해 쪽 가장자리는 얇아서 빛이 비쳐 들고, 속은 제 그늘에 잠긴다.
+          float thin = smoothstep(.25,1.,r + (k-.5)*.6), top = smoothstep(.40,-.45,q.y);
+          vec3 shade = mix(vec3(.30,.175,.092), vec3(.56,.345,.18), top);
+          vec3 glow = mix(vec3(.92,.53,.215), vec3(1.70,.98,.40), thin);
+          gl_FragColor = vec4(mix(shade, glow, a.w * (.34 + .66 * top) * (.55 + .45 * thin)), v);
+        }
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`
@@ -107,28 +122,30 @@ export function makeDust(hits, low) {
       const hit = hits[j];
       if (hit.start > t) continue;
       if (t - hit.start > life + .7) break;
-      const power = ss(1.25, 8, hit.v) * .56 + .44;
+      const power = ss(1.0, 7.5, hit.v) * .66 + .34;
       const c = Math.cos(hit.h), s = Math.sin(hit.h);
       for (let i = 0; i < burst && count < cap; ++i) {
-        const [a,b,d,e] = hit.seeds[i], grit = i >= burst * .6;
-        const age = t - (i % 2 ? hit.end : hit.start);
-        const u = age / (life * (.52 + .48 * a));
+        const [a,b,d,e] = hit.seeds[i], grit = i >= burst * .55;
+        // 디딜 때는 낮게 사방으로, 차고 나갈 때는 뒤로 길게.
+        const kick = i % 3 > 0, age = t - (kick ? hit.end : hit.start);
+        const u = age / ((grit ? .9 : life) * (.50 + .50 * a));
         if (age < 0 || u >= 1) continue;
-        const side = (b - .5) * (.11 + age * 1.7);
-        const back = power * (.1 + d) * (grit ? 2.6 * age : .75 * (1 - Math.exp(-age * 3.8)));
-        const x = hit.x + c * side - s * back - age * .46;
-        const z = hit.z - s * side - c * back + age * .24;
-        const height = grit ? .025 + (.8 + 2.1 * e) * age * power - 4.9 * age * age
-          : .046 + (1 - Math.exp(-age * 2.1)) * (.2 + e * .79) * power;
+        const spread = (b - .5) * (.16 + (1 - Math.exp(-age * 5)) * (kick ? .55 : .95) + age * .42);
+        const back = power * ((kick ? .10 : -.12) + d * (kick ? 1 : .35)) * (grit ? 3.1 * age : 1.25 * (1 - Math.exp(-age * 3.2)));
+        const x = hit.x + c * spread - s * back - (grit ? 0 : age * .46);
+        const z = hit.z - s * spread - c * back + (grit ? 0 : age * .24);
+        const height = grit ? .02 + (.9 + 2.5 * e) * age * power - 4.9 * age * age
+          : .05 + (1 - Math.exp(-age * 1.7)) * (.10 + e * e * 1.05) * power;
         if (height < 0) continue;
-        const size = grit ? .013 + d * .033 : (.21 + u * 2.15) * (.78 + .56 * e);
-        const alpha = grit ? .93 : .68 * power * ss(0,.035,age) * (1 - u) ** 1.7;
+        const size = grit ? .016 + d * d * .046 : (.34 + (1 - (1 - u) ** 2) * 1.95) * (.66 + .62 * e) * (.62 + .46 * power);
+        const alpha = grit ? .96 : .80 * power * ss(0,.05,age) * (1 - u) ** 1.55;
         pos.setXYZ(count, x, hit.y + height, z);
+        lift.setX(count, height);
         data.setXYZW(count++, size, alpha, d, grit ? 1 : 0);
       }
     }
     g.setDrawRange(0, count);
-    pos.needsUpdate = data.needsUpdate = true;
+    pos.needsUpdate = data.needsUpdate = lift.needsUpdate = true;
   };
   return o;
 }
