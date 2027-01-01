@@ -31,20 +31,21 @@ var AT={
  'human-migration-3d':NEW,'earth-at-night-3d':NEW,'first-ocean-crossings-3d':NEW,'mass-extinctions-3d':NEW,'lost-cities-10-3d':NEW,
  'cosmic-zoom':function(){ var s=st(g('COSMIC')); return g('COSMIC')&&{t:s.T,d:COSMIC.duration,on:s.play}; },
  'earth-time-machine-3d':function(){ return val('#seek'); }, 'impact-to-humans-3d':function(){ return val('#seek'); },
- '100-inventions-3d':function(){ var i=g('INVENT100')&&INVENT100.info&&INVENT100.info(); return i&&{t:i.mode==='tour'?i.sel:0,d:99,on:i.playing}; },
+ '100-inventions-3d':function(){ var i=g('INVENT100')&&INVENT100.info&&INVENT100.info(); return i&&{t:i.sel,d:1,on:i.playing,last:99}; },   /* 1번부터 100번까지 차례로 켠 뒤 멈추거나 처음으로 돌아간다 */
  'naval-battles-12-3d':function(){ var L=d.querySelectorAll('#rail button:not(#four)'), n=L.length, last=n&&L[n-1].hasAttribute('aria-current'); return last?val('#seek'):{t:0,d:1}; },
  'silkroad-trade-3d':function(){ var s=g('SR')&&SR.st; return s&&{t:s.sc,d:1,on:s.play,ring:true}; },   /* 마지막 장면 다음에 첫 장면으로 돌아간다 */
  '20000-leagues-3d':function(){ var E=g('NAUTILUS'); return E&&{t:E.time,d:E.duration,on:E.playing}; }, 'divine-comedy-3d':function(){ var E=g('COMEDY'); return E&&{t:E.time,d:E.duration,on:E.playing}; },
  'journey-to-the-west-3d':function(){ var E=g('XIYOUJI'); return E&&{t:E.time,d:E.duration,on:E.playing}; }, 'chibi-battle-3d':function(){ var E=g('CHIBI'); return E&&{t:E.time,d:E.duration,on:E.playing}; },
- 'stardust-3d':function(){ return val('#seek'); }
+ 'stardust-3d':function(){ return val('#seek'); }, 'mountaineering-3d':function(){ var E=g('MOUNTAIN'); return E&&{t:E.time,d:E.duration}; }
 };
 /* 새 편은 window.USN_NEXT_AT=function(){ return {t,d,on}; } 로 알려 준다. 없으면 #seek 를 본다 */
-var at=AT[SLUG]||g('USN_NEXT_AT')||(d.querySelector('#seek')?function(){ return val('#seek'); }:null), step=SLUG==='100-inventions-3d';
+var at=AT[SLUG]||g('USN_NEXT_AT')||(d.querySelector('#seek')?function(){ return val('#seek'); }:null);
 var P=null, ran=0, hand=0, done=false, wait=0;
 ['pointerdown','keydown','wheel'].forEach(function(n){ w.addEventListener(n,function(){ hand=Date.now(); },{capture:true,passive:true}); });
-function look(){ var n=Date.now(), o; try{ o=at&&at(); }catch(e){} if(!o||!(o.d>0)) return; var dt=P?o.t-P.t:0, on=o.on===undefined?dt>0&&dt<4:!!o.on, near=step?o.t>=o.d:o.d-o.t<.45||o.t/o.d>.9985;
+function look(){ var n=Date.now(), o; try{ o=at&&at(); }catch(e){} if(!o||!(o.d>0)) return; var dt=P?o.t-P.t:0, on=o.on===undefined?dt>0&&dt<4:!!o.on, near=o.d-o.t<.45||o.t/o.d>.9985;
+  if(o.last){ if(P&&P.t===o.last&&P.on&&(!o.on||o.t!==o.last)&&n-hand>900&&!done) end(); P={t:o.t,on:o.on}; return; }
   if(o.ring){ if(P&&on&&P.t>2&&o.t===0&&n-hand>900&&!done) end(); P={t:o.t}; return; }
-  if(on&&(step||dt>0&&dt<4)) ran=n;
+  if(on&&dt>0&&dt<4) ran=n;
   /* 끝에 닿아 멈췄거나, 끝까지 간 뒤 처음으로 되돌아갔을 때. 방금 사람이 만졌으면 세지 않는다 */
   if(P&&n-hand>900&&n-ran<1600&&!done&&(near&&!on||P.near&&o.t<o.d*.05)) end(); P={t:o.t,near:near}; }
 /* 지도: 끝 퀴즈와 같은 잣대(마지막 장면이 스스로 끝까지, 또는 마지막 해설이 끝남) */
