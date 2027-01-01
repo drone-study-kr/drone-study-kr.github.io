@@ -23,7 +23,9 @@ var UBO = [
   ['pst', 'vec4'],      /* 가장자리 어둠, 구름 스침, 어둠으로 넘어가기, 스침 흐름 */
   ['lmp', 'vec4'],      /* 등불 자리, 세기 */
   ['lv', 'vec4', 4],    /* 지형 단계: 가운데 xz, 칸 m */
-  ['fig', 'vec4', 24],  /* 등반가 12: 자리·방위 / 크기·걸음·기울기·빛남 */
+  ['fig', 'vec4', 24],  /* 등반가·장비 12: 자리·방위 / 크기·뼈 묶음의 첫 번호(없으면 -1)·기울기·빛남 */
+  ['bon', 'vec4', 168], /* 걷는 사람 4 × 뼈 14 × 가로줄 3. assets/usan-world/motion.js 가 준 자세 */
+  ['puf', 'vec4', 16],  /* 발이 닿은 자리의 눈가루: 자리, 나이 0~1(없으면 -1) */
   ['rop', 'vec4', 16],  /* 밧줄 8: 끝·처짐 / 끝·굵기 */
   ['plm', 'vec4', 16]   /* 눈 깃발이 이는 자리·세기 */
 ];
@@ -388,19 +390,28 @@ void fs(){
 
 /* ── 4. 등반가와 장비 ── */
 var FIGV = `
+vec3 bon3(int b,vec4 p){
+  return vec3(dot(u.bon[b],p),dot(u.bon[b+1],p),dot(u.bon[b+2],p));
+}
 vec3 figp(vec4 q,int k){
   vec4 f0=u.fig[k*2];
   vec4 f1=u.fig[k*2+1];
   vec3 v=q.xyz*4.0;
-  float sw=q.w*sin(f1.y)*0.34;
-  float y=v.y-0.92;
-  float z=v.z;
-  vec3 a=v;
-  if(abs(q.w)>0.01){ a=vec3(v.x,0.92+y*cos(sw)-z*sin(sw),y*sin(sw)+z*cos(sw)); }
-  a=a+vec3(0.0,0.022*abs(sin(f1.y)),0.0);
+  if(f1.y>-0.5){
+    float e=floor(q.w*32767.0+0.5);
+    float ba=floor(e/2048.0);
+    float r=e-ba*2048.0;
+    float bb=floor(r/128.0);
+    float w=(r-bb*128.0)/127.0;
+    int s0=int(f1.y+0.5);
+    vec4 p=vec4(v,1.0);
+    vec3 m=bon3(s0+int(ba+0.5)*3,p)*(1.0-w);
+    if(w>0.004){ m=m+bon3(s0+int(bb+0.5)*3,p)*w; }
+    return m;
+  }
   float cp=cos(f1.z);
   float sp=sin(f1.z);
-  vec3 b=vec3(a.x,a.y*cp-a.z*sp,a.y*sp+a.z*cp)*f1.x;
+  vec3 b=vec3(v.x,v.y*cp-v.z*sp,v.y*sp+v.z*cp)*f1.x;
   float c=cos(f0.w);
   float s=sin(f0.w);
   return vec3(b.x*c-b.z*s,b.y,b.x*s+b.z*c);
@@ -667,5 +678,27 @@ function toGLSL(S, D) {
     fs: h + tex + 'vec4 N4(vec2 p){return texture(tN,p);}\n' + vy('in') + 'out vec4 outc;' + (S.bare ? '' : strip(COMMON)) + fs
   };
 }
-w.USAN_ALPINE_SHADERS = { UBO: UBO, LAND: LAND, SKY: SKY, CLOUD: CLOUD, FIG: FIG, CAST: CAST, ROPE: ROPE, PLUME: PLUME, FLAKE: FLAKE, GLOW: GLOW, VEIL: VEIL, toWGSL: toWGSL, toGLSL: toGLSL };
+/* ── 발밑의 눈가루: 디딘 순간 낮게 퍼졌다가 가라앉는다 ── */
+var PUFF = { vary: PLUME.vary, vs: `
+void vs(){
+  int k=iid/14;
+  float id=float(iid);
+  float h1=hash1(vec2(id,2.3));
+  float h2=hash1(vec2(id,8.1));
+  float h3=hash1(vec2(id,15.7));
+  vec4 e0=u.puf[k];
+  float ag=max(e0.w,0.0);
+  float di=h1*6.283;
+  float sp=(0.10+0.26*h2)*(1.0-exp(-ag*3.0));
+  vec3 p=e0.xyz+vec3(cos(di)*sp+u.wnd.x*ag*ag*0.45,0.02+(0.10+0.30*h3)*ag*(1.5-ag*1.2),sin(di)*sp+u.wnd.y*ag*ag*0.45);
+  float R=(0.045+0.105*h2)*(0.6+1.7*ag);` + QUAD + `
+  vec2 z=vec2(s*2.0-1.0,e*2.0-1.0);
+  vec3 wl=p+(u.cx.xyz*z.x+u.cy.xyz*z.y)*R;
+  o.uv=z;
+  o.w=wl;
+  o.k=vec3(min(ag*14.0,1.0)*(1.0-ag)*(1.0-ag)*(0.55+0.40*h3),h1,h2);
+  o.pos=u.vp*vec4(wl,1.0);
+  if(e0.w<0.0){ o.pos=vec4(2.0,2.0,2.0,1.0); }
+}`, fs: PLUME.fs };
+w.USAN_ALPINE_SHADERS = { UBO: UBO, LAND: LAND, SKY: SKY, CLOUD: CLOUD, FIG: FIG, CAST: CAST, ROPE: ROPE, PLUME: PLUME, PUFF: PUFF, FLAKE: FLAKE, GLOW: GLOW, VEIL: VEIL, toWGSL: toWGSL, toGLSL: toGLSL };
 })(window);
