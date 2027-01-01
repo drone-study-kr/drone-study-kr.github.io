@@ -949,7 +949,7 @@ CLIP = {
 }
 # 홈 탭(data-sub) → 색 이름. 전체 탭은 기본 딥 네이비(data-mark-theme="all")
 TAB_CLIP = {'world': 'navy', 'wars': 'burgundy', 'religion': 'purple', 'economy': 'gold', 'science': 'purple', 'museum': 'gold'}
-MAP_CALLERS = ['assets/usannote-loader.js', 'assets/usannote-logo-live.js', 'assets/ambient/ambient-studio.js', 'assets/shell/usn-shell.js', 'museum/silkroad/ui.js']
+MAP_CALLERS = ['assets/usannote-loader.js', 'assets/usannote-logo-live.js', 'assets/ambient/ambient-studio.js', 'assets/shell/usn-shell.js', 'museum/silkroad/ui.js', 'assets/films/usn-films.js']
 
 
 def color_spec(root, R):
