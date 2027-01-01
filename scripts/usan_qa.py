@@ -1417,8 +1417,9 @@ V02_INIT = r"""try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.
 
 def luma_judge(F):
     """[(진행률, 밝기)] → 위반 목록. 검은 프레임, 어두워졌다가 곧 돌아옴, 번쩍였다가 곧 돌아옴, 한 장 만에 절반 넘게 바뀜"""
-    L, out = [x[1] for x in F], []
+    L, out, was = [x[1] for x in F], [], -9
     for i, v in enumerate(L):
+        n = len(out)
         near = L[max(0, i - 3):i] + L[i + 1:i + 4]
         a, z = L[max(0, i - 2):i], L[i + 1:i + 4]
         at = '%.2f%%: ' % F[i][0]
@@ -1428,8 +1429,10 @@ def luma_judge(F):
             out.append(at + '어두워졌다가 돌아옴 %.0f → %.0f → %.0f' % (max(a), v, max(z)))
         elif a and z and v > 20 and v * DROP > max(min(a), min(z)):
             out.append(at + '번쩍임 %.0f → %.0f → %.0f' % (min(a), v, min(z)))
-        elif i and abs(v - L[i - 1]) > .5 * max(v, L[i - 1], 24):
+        elif i and was != i - 1 and abs(v - L[i - 1]) > .5 * max(v, L[i - 1], 24):   # 바로 앞 장에서 이미 잡은 것은 두 번 세지 않는다
             out.append(at + '한 장 만에 밝기가 %.0f → %.0f' % (L[i - 1], v))
+        if len(out) > n:
+            was = i
     return out
 
 
