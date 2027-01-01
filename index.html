@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="assets/shell/usn-back.js?v=1.0"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>우산노트 — 역사·경제 인터랙티브 지도</title>
 <meta name="description" content="쏟아지는 정보, 꼭 필요한 것만 걸러내는 우산. 한국사·세계사·종교·경제의 흐름을 인터랙티브 지도와 음성 해설로 한눈에.">
@@ -34,9 +34,9 @@
 <link rel="icon" type="image/png" sizes="512x512" href="https://usannote.com/icons/icon-512-bv6.png?v=43">
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="/manifest.json">
-<script async src="assets/usannote-logo-live.js?v=2.8"></script>
-<link rel="preload" href="assets/theme-map.json?v=7" as="fetch" crossorigin>
-<script async src="assets/usannote-loader.js?v=3.0.3" data-home></script>
+<script async src="assets/usannote-logo-live.js?v=2.8.1"></script>
+<link rel="preload" href="assets/theme-map.json?v=8" as="fetch" crossorigin>
+<script async src="assets/usannote-loader.js?v=3.0.4" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
@@ -4234,7 +4234,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=15">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=18">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.3">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [단어장 | ⚙ 설정 / 멍 때리기 배경화면 | 언어]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
@@ -4920,6 +4920,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
         <ul>
           <li data-topic="science" data-bm="100-inventions-3d"><a href="./museum/100-inventions-3d.html"><img src="./museum/img/100-inventions-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">인류 100대 발명품</span><span data-l="en">100 Inventions of Humankind</span><span data-l="ja">人類の100大発明</span><span data-l="zh-TW">人類百大發明</span><span data-l="zh-CN">人类百大发明</span></h3><p><span data-l="ko">불에서 인공 지능까지, 발명이 발명을 낳은 길</span><span data-l="en">From fire to artificial intelligence, how each invention led to the next</span><span data-l="ja">火から人工知能まで、発明が発明を生んだ道</span><span data-l="zh-TW">從火到人工智慧，一項發明催生下一項發明</span><span data-l="zh-CN">从火到人工智能，一项发明催生下一项发明</span></p></a></li>
           <li data-topic="religion" data-bm="cosmic-zoom"><a href="./museum/cosmic-zoom.html"><img src="./museum/img/cosmic-zoom-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">원자에서 우주까지</span><span data-l="en">From an Atom to the Universe</span><span data-l="ja">原子から宇宙まで</span><span data-l="zh-TW">從原子到宇宙</span><span data-l="zh-CN">从原子到宇宙</span></h3><p><span data-l="ko">탄소 원자에서 우주 끝까지, 52단계 줌아웃</span><span data-l="en">52 steps from a carbon atom to the edge of the universe</span><span data-l="ja">炭素原子から宇宙の果てまで、52段階のズームアウト</span><span data-l="zh-TW">從碳原子到宇宙邊緣，52 個階段一路拉遠</span><span data-l="zh-CN">从碳原子到宇宙边缘，52 个阶段一路拉远</span></p></a></li>
+          <li data-topic="nature" data-bm="mountaineering-3d"><a href="./specials/mountaineering-3d.html"><img src="./specials/img/mountaineering-thumb.webp?v=1" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">등반의 역사 3D</span><span data-l="en">A History of Climbing in 3D</span><span data-l="ja">登攀の歴史 3D</span><span data-l="zh-TW">登山史 3D</span><span data-l="zh-CN">登山史 3D</span></h3><p><span data-l="ko">몽블랑에서 K2까지, 그리고 눈보라 속 FPV 비행</span><span data-l="en">From Mont Blanc to K2, and an FPV flight through a blizzard</span><span data-l="ja">モンブランからK2まで、そして吹雪の中のFPV飛行</span><span data-l="zh-TW">從白朗峰到 K2，還有暴風雪中的 FPV 飛行</span><span data-l="zh-CN">从勃朗峰到 K2，还有暴风雪中的 FPV 飞行</span></p></a></li>
           <li data-topic="nature" data-bm="impact-to-humans-3d"><a href="./museum/impact-to-humans-3d.html"><img src="./museum/img/impact-to-humans-3d-thumb.webp" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">충돌에서 인류까지</span><span data-l="en">From Impact to Humankind</span><span data-l="ja">衝突から人類へ</span><span data-l="zh-TW">從撞擊到人類</span><span data-l="zh-CN">从撞击到人类</span></h3><p><span data-l="ko">소행성이 비운 자리, 빙하가 연 길</span><span data-l="en">A world emptied by an asteroid, a path opened by ice</span><span data-l="ja">小惑星が空けた場所、氷がひらいた道</span><span data-l="zh-TW">小行星清空的世界，冰河開啟的路</span><span data-l="zh-CN">小行星清空的世界，冰川打开的路</span></p></a></li>
           <li data-topic="masterworks" data-bm="world-architecture-3d"><a href="./museum/world-architecture-3d.html"><img src="./museum/img/world-architecture-3d-thumb.webp?v=20261231t" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">세계 10대 건축물</span><span data-l="en">Ten Great Buildings, Cut Open</span><span data-l="ja">世界の名建築10</span><span data-l="zh-TW">世界十大建築</span><span data-l="zh-CN">世界十大建筑</span></h3><p><span data-l="ko">자르고 벌려 속을 보는 3D 단면 박물관</span><span data-l="en">Slice them, pull them apart and look inside</span><span data-l="ja">切って開いて中を見る3D断面博物館</span><span data-l="zh-TW">切開、拉開，看見內部的 3D 剖面博物館</span><span data-l="zh-CN">切开、拉开，看见内部的 3D 剖面博物馆</span></p></a></li>
           <li data-topic="war" data-bm="naval-battles-12-3d"><a href="./museum/naval-battles-12-3d.html"><img src="./museum/img/naval-battles-12-3d-thumb.webp?v=20261231-1242" width="720" height="405" alt="" loading="lazy" decoding="async"><h3><span data-l="ko">세계 12대 해전</span><span data-l="en">Twelve Great Sea Battles</span><span data-l="ja">世界12大海戦</span><span data-l="zh-TW">世界十二大海戰</span><span data-l="zh-CN">世界十二大海战</span></h3><p><span data-l="ko">살라미스에서 레이테만까지, 승부를 가른 진형</span><span data-l="en">From Salamis to Leyte Gulf, the formations that decided them</span><span data-l="ja">サラミスからレイテ沖まで、勝敗を分けた陣形</span><span data-l="zh-TW">從薩拉米斯到雷伊泰灣，決定勝負的陣形</span><span data-l="zh-CN">从萨拉米斯到莱特湾，决定胜负的阵形</span></p></a></li>
@@ -6561,9 +6562,13 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (themePop && !themePop.hidden && !gearBtn.contains(e.target) && !themePop.contains(e.target)) setPop(gearBtn, themePop, false);
   });
   /* 2026-12-29: 팝오버 바깥 탭 → 팝오버만 닫고, 아래 카드·버튼은 누르지 않은 것으로(캡처 단계에서 차단) */
+  /* 손을 떼는 순간 ⚙ 상자가 접히며 설정 창도 먼저 닫힌다. 그래서 손을 댄 때 창이 떠 있었는지로 본다 */
+  var popsAtDown = false;
+  window.addEventListener('pointerdown', function(){ popsAtDown = !!((langPop && !langPop.hidden) || (themePop && !themePop.hidden)); }, true);
   document.addEventListener('click', function(e){
-    var lpOn = !!(langPop && !langPop.hidden), tpOn = !!(themePop && !themePop.hidden);
-    if (!lpOn && !tpOn) return;
+    var lpOn = !!(langPop && !langPop.hidden), tpOn = !!(themePop && !themePop.hidden), was = popsAtDown && e.detail;
+    if (e.detail) popsAtDown = false;   /* 접히며 스크립트가 대신 누른 클릭(detail 0)은 손가락이 아니다 */
+    if (!lpOn && !tpOn && !was) return;
     var tg = e.target;
     function inEl(el){ return !!(el && tg && (el === tg || (el.contains && el.contains(tg)))); }
     if (inEl(langPill) || inEl(langPop) || inEl(gearBtn) || inEl(themePop) || inEl(document.getElementById('hdrAmb')) || inEl(document.getElementById('hdrBook'))) return;
@@ -7425,9 +7430,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     renderMapPreview(card);
     closePops();
     mpPrevFocus = document.activeElement;
-    var mpWasHidden = mpModal.hidden;
     mpModal.hidden = false;
-    if (mpWasHidden) usanHistPush('navy');
     document.body.style.overflow = 'hidden';
     requestAnimationFrame(function(){ try { mqScan(mpModal); } catch(e){} });
     var sl = mpSlug(card);
@@ -7440,7 +7443,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     }
     try { (mpCloseXEl || mpCloseBtnEl).focus(); } catch(e){}
   }
-  function closeMapPreview(fromHistory){
+  function closeMapPreview(){
     if (!mpModal || mpModal.hidden) return;
     try { pv3Cleanup(); } catch(e){}
     try { mpTimelineStop(); } catch(e){}
@@ -7448,19 +7451,17 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     mpModal.hidden = true;
     mpCurCard = null;
     document.body.style.overflow = '';
-    /* × · 닫기 · 바깥 탭 · ESC 로 닫을 때: push한 히스토리 1칸을 되감음 (popstate로 닫힌 경우는 이미 되감김) */
-    if (!fromHistory) usanHistUnwind(1);
     try {
       if (mpPrevFocus && mpPrevFocus.focus && mpPrevFocus.offsetParent !== null) mpPrevFocus.focus();
     } catch(e){}
   }
   if (mpModal){
-    if (mpCloseXEl) mpCloseXEl.addEventListener('click', function(){ closeMapPreview(false); });
-    if (mpCloseBtnEl) mpCloseBtnEl.addEventListener('click', function(){ closeMapPreview(false); });
-    mpModal.addEventListener('click', function(e){ if (e.target === mpModal) closeMapPreview(false); });
+    if (mpCloseXEl) mpCloseXEl.addEventListener('click', function(){ closeMapPreview(); });
+    if (mpCloseBtnEl) mpCloseBtnEl.addEventListener('click', function(){ closeMapPreview(); });
+    mpModal.addEventListener('click', function(e){ if (e.target === mpModal) closeMapPreview(); });
     document.addEventListener('keydown', function(e){
       if (mpModal.hidden) return;
-      if (e.key === 'Escape' || e.key === 'Esc'){ closeMapPreview(false); return; }
+      if (e.key === 'Escape' || e.key === 'Esc'){ closeMapPreview(); return; }
       if (e.key === 'Tab' && mpCardEl){
         var f = mpCardEl.querySelectorAll('button,a[href]');
         if (!f.length) return;
@@ -7915,7 +7916,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     }
   }
   function vmStartMp4(slug){
-    vmEmbedEl.hidden = true; vmEmbedEl.removeAttribute('src'); VM_ST.embedOn = false;
+    vmEmbedEl.hidden = true; usanFrameGo(vmEmbedEl); VM_ST.embedOn = false;
     vmLiteEl.hidden = true;
     vmVidEl.hidden = false;
     vmChipEl.hidden = false;
@@ -7943,7 +7944,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     vmVidEl.hidden = true;
     if (vmPlayBtnEl) vmPlayBtnEl.hidden = true;
     vmChipEl.hidden = true;
-    vmEmbedEl.hidden = true; vmEmbedEl.removeAttribute('src'); VM_ST.embedOn = false;
+    vmEmbedEl.hidden = true; usanFrameGo(vmEmbedEl); VM_ST.embedOn = false;
     vmLiteEl.hidden = false;
     var label = VM_ST.mode === 'bili' ? u.biliBadge : u.ytBadge;
     vmLiteSrcEl.textContent = label;
@@ -7969,9 +7970,9 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
         try { vmEmbedEl.contentWindow.postMessage(JSON.stringify({event:'command', func:'playVideo', args:[]}), '*'); } catch(e){}
         return;
       }
-      vmEmbedEl.src = 'https://www.youtube-nocookie.com/embed/' + VM_ST.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1' + (t > 0 ? '&start=' + t : '');
+      usanFrameGo(vmEmbedEl, 'https://www.youtube-nocookie.com/embed/' + VM_ST.yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1' + (t > 0 ? '&start=' + t : ''));
     } else if (VM_ST.mode === 'bili' && VM_ST.bili){
-      vmEmbedEl.src = 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(VM_ST.bili) + '&autoplay=1&high_quality=1';
+      usanFrameGo(vmEmbedEl, 'https://player.bilibili.com/player.html?bvid=' + encodeURIComponent(VM_ST.bili) + '&autoplay=1&high_quality=1');
     } else return;
     VM_ST.embedOn = true;
     try { vmSubSync(0); } catch(e){}
@@ -8109,7 +8110,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   function vmFsEnter(mode){
     if (!vmModal) return;
     mode = (mode === 'portrait') ? 'portrait' : 'landscape';
-    var wasOn = vmFsIsOn();
     vmModal.classList.remove('vm-idle');
     if (vmIdleT){ clearTimeout(vmIdleT); vmIdleT = 0; }
     vmModal.classList.add('vm-fs');
@@ -8120,8 +8120,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       vmModal.classList.remove('vm-port');
       if (window.innerHeight > window.innerWidth) vmModal.classList.add('vm-rot'); else vmModal.classList.remove('vm-rot');
     }
-    /* 뒤로가기 1번 = 전체화면만 종료(영상 모달 유지) — 전체화면에 새로 들어갈 때만 히스토리 1칸 push, 세로↔가로 전환은 push 없음 */
-    if (!wasOn) usanHistPush('videoFs');
     try {
       if (!document.fullscreenElement && !document.webkitFullscreenElement){
         var req = vmModal.requestFullscreen || vmModal.webkitRequestFullscreen;
@@ -8132,9 +8130,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     vmFsLabel(); vmIdlePoke();
     requestAnimationFrame(function(){ try { mqScan(vmModal); } catch(e){} });
   }
-  function vmFsExit(fromHistory){
+  function vmFsExit(){
     if (!vmModal) return;
-    var wasOn = vmFsIsOn();
     vmModal.classList.remove('vm-fs', 'vm-rot', 'vm-port', 'vm-idle');
     if (vmIdleT){ clearTimeout(vmIdleT); vmIdleT = 0; }
     try {
@@ -8142,7 +8139,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
     } catch(e){}
     try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch(e){}
-    if (wasOn && !fromHistory) usanHistUnwind(1);
     vmFsLabel();
     requestAnimationFrame(function(){ try { mqScan(vmModal); } catch(e){} });
   }
@@ -8153,9 +8149,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     vmPrevFocus = document.activeElement;
     vmCurCard = card;
     vmRender(card);
-    var vmWasHidden = vmModal.hidden;
     vmModal.hidden = false;
-    if (vmWasHidden) usanHistPush('video');
     document.body.style.overflow = 'hidden';
     var vmSlug = VM_ST.slug;
     var liveOnV = false;
@@ -8167,16 +8161,15 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     requestAnimationFrame(function(){ try { mqScan(vmModal); } catch(e){} });
     try { (VM_BAR ? vmLitePlayEl : (vmCloseXEl || vmCloseBtnEl)).focus(); } catch(e){}
   }
-  function vmClose(fromHistory){
+  function vmClose(){
     if (!vmModal || vmModal.hidden) return;
-    var vmWasFs = vmFsIsOn();
     vmBarOff();   /* 소리(영상 · 외부 음성)를 가장 먼저 끈다 */
     try { pv3Cleanup(); } catch(e){}
     if (VM_ST.raf){ cancelAnimationFrame(VM_ST.raf); VM_ST.raf = 0; }
     try { vmVidEl.pause(); } catch(e){}
     try { vmVidEl.currentTime = 0; } catch(e){}
     try { vmVidEl.removeAttribute('src'); vmVidEl.removeAttribute('data-slug'); vmVidEl.load(); } catch(e){}
-    try { vmEmbedEl.removeAttribute('src'); } catch(e){}
+    try { usanFrameGo(vmEmbedEl); } catch(e){}
     vmEmbedEl.hidden = true; vmLiteEl.hidden = true;
     vmVidEl.hidden = false; vmChipEl.hidden = false;
     if (vmPlayBtnEl) vmPlayBtnEl.hidden = true;
@@ -8189,18 +8182,16 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     try { vmSubSync(0); } catch(e){}
     vmCurCard = null;
     document.body.style.overflow = '';
-    /* × · 닫기 · 바깥 탭 · ESC 로 닫을 때: 누른 히스토리 칸(전체화면 중이면 2칸)을 되감아 ghost 항목을 남기지 않음. popstate로 닫힌 경우는 이미 되감김 */
-    if (!fromHistory) usanHistUnwind(vmWasFs ? 2 : 1);
     try { if (vmPrevFocus && vmPrevFocus.focus && vmPrevFocus.offsetParent !== null) vmPrevFocus.focus(); } catch(e){}
   }
   if (vmModal){
-    if (vmCloseXEl) vmCloseXEl.addEventListener('click', function(){ vmClose(false); });
-    if (vmCloseBtnEl) vmCloseBtnEl.addEventListener('click', function(){ vmClose(false); });
-    vmModal.addEventListener('click', function(e){ if (e.target === vmModal) vmClose(false); });
+    if (vmCloseXEl) vmCloseXEl.addEventListener('click', function(){ vmClose(); });
+    if (vmCloseBtnEl) vmCloseBtnEl.addEventListener('click', function(){ vmClose(); });
+    vmModal.addEventListener('click', function(e){ if (e.target === vmModal) vmClose(); });
     document.addEventListener('keydown', function(e){
       if (!vmModal || vmModal.hidden) return;
       if (e.key === 'Escape' || e.key === 'Esc'){
-        if (vmFsIsOn()) vmFsExit(false); else vmClose(false);
+        if (vmFsIsOn()) vmFsExit(); else vmClose();
         return;
       }
       if (e.key === 'Tab' && vmCardEl){
@@ -8215,7 +8206,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     vmModal.addEventListener('pointerdown', vmIdlePoke);
     vmModal.addEventListener('touchstart', vmIdlePoke, {passive:true});
     var vmOnFsChange = function(){
-      if (!document.fullscreenElement && !document.webkitFullscreenElement && vmModal && !vmModal.hidden && vmModal.classList.contains('vm-fs')) vmFsExit(false);
+      if (!document.fullscreenElement && !document.webkitFullscreenElement && vmModal && !vmModal.hidden && vmModal.classList.contains('vm-fs')) vmFsExit();
     };
     document.addEventListener('fullscreenchange', vmOnFsChange);
     document.addEventListener('webkitfullscreenchange', vmOnFsChange);
@@ -8232,8 +8223,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (vmPlayBtnEl) vmPlayBtnEl.addEventListener('click', function(e){ e.preventDefault(); e.stopPropagation(); vmPlayToggle(); });
     vmVidEl.addEventListener('error', function(){ if (VM_ST.mode !== 'mp4') return; vmModal.classList.remove('vm-loading'); vmLiveTxtEl.textContent = vmUI().noSrc; mqSetup(vmLiveTxtEl); });
     if (vmLiteEl) vmLiteEl.addEventListener('click', function(e){ e.preventDefault(); vmEmbedStart(0); });
-    if (vmFsPBtnEl) vmFsPBtnEl.addEventListener('click', function(){ if (vmFsMode() === 'portrait') vmFsExit(false); else vmFsEnter('portrait'); });
-    if (vmFsLBtnEl) vmFsLBtnEl.addEventListener('click', function(){ if (vmFsMode() === 'landscape') vmFsExit(false); else vmFsEnter('landscape'); });
+    if (vmFsPBtnEl) vmFsPBtnEl.addEventListener('click', function(){ if (vmFsMode() === 'portrait') vmFsExit(); else vmFsEnter('portrait'); });
+    if (vmFsLBtnEl) vmFsLBtnEl.addEventListener('click', function(){ if (vmFsMode() === 'landscape') vmFsExit(); else vmFsEnter('landscape'); });
     if (vmGaugeEl){
       vmGaugeEl.addEventListener('click', function(e){
         var row = e.target && e.target.closest ? e.target.closest('.mp-g-row') : null;
@@ -8419,7 +8410,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     var lang = curLang(); PV3.lang = lang;
     PV3.segs = (typeof MP_SYNC !== 'undefined' && MP_SYNC['exploration-map']) ? MP_SYNC['exploration-map'] : [[0,30],[30,48],[48,55.5],[55.5,60]];
     frame.hidden = false; frame.classList.remove('on');
-    try { frame.src = PV3_SRC + encodeURIComponent(lang); } catch(e){}
+    try { usanFrameGo(frame, PV3_SRC + encodeURIComponent(lang)); } catch(e){}
     M.classList.add(which === 'mp' ? 'mp-live3d' : 'vm-live3d');
     if (which === 'mp'){
       MP_SYNC_STATE.slug = 'exploration-map'; MP_SYNC_STATE.segs = PV3.segs; MP_SYNC_STATE.on = true; MP_SYNC_STATE.curSeg = -1; MP_SYNC_STATE.lastSec = -1;
@@ -8442,7 +8433,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     var which = PV3.which;
     var f = PV3.iframe || (which ? pv3FrameEl(which) : null);
     if (f){
-      try { f.classList.remove('on'); f.hidden = true; f.src = 'about:blank'; } catch(e){}
+      try { f.classList.remove('on'); f.hidden = true; usanFrameGo(f); } catch(e){}
     }
     if (which === 'mp' && mpModal){
       mpModal.classList.remove('mp-live3d', 'mp-vid-ready');
@@ -8514,53 +8505,15 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     try { if (PV3.which) pv3SendLang(lang); } catch(e){}
   };
 
-  /* ── 📱 2026-12-29: 모달 히스토리 스택 — Android/브라우저 뒤로가기 = 사이트 이탈이 아니라 화면만 닫기 ──
-     스택: [기본 index.html] → {usanOverlay:'navy'} | {usanOverlay:'video'} → {usanOverlay:'videoFs'}
-     · 뒤로가기(popstate): 전체화면이면 전체화면만 종료(영상 모달 유지) → 아니면 열린 모달만 닫기 (URL 그대로 index.html)
-     · ×·닫기·바깥 탭·ESC: usanHistUnwind()가 push한 칸을 history.back()으로 되감음(ignorePop으로 popstate 무시 → 중복/이탈 0)
-     · 지도 열기 →: 트랩 항목을 추가하지 않고 현재 항목의 오버레이 상태만 비운 뒤 정상 이동 */
-  var usanHist = { ignorePop: 0, unwindTarget: 0 };
-  function usanHistPush(name){
-    try { if (history.pushState){ history.pushState({ usanOverlay: name }, ''); } } catch(e){}
-  }
-  function usanHistUnwind(n){
-    usanHist.unwindTarget += (n || 1);
-    usanHistStep();
-  }
-  function usanHistStep(){
-    if (usanHist.unwindTarget <= 0) return;
-    if (history.state && history.state.usanOverlay){
-      usanHist.unwindTarget--;
-      usanHist.ignorePop++;
-      try { history.back(); } catch(e){ usanHist.ignorePop = Math.max(0, usanHist.ignorePop - 1); usanHist.unwindTarget = 0; }
-    } else {
-      usanHist.unwindTarget = 0;
-    }
-  }
-  window.addEventListener('popstate', function(e){
-    if (usanHist.ignorePop > 0){
-      usanHist.ignorePop--;
-      if (usanHist.unwindTarget > 0) usanHistStep();
-      return;
-    }
-    /* 사용자가 뒤로가기를 누름: 전체화면 → 전체화면만 종료 / 영상 모달 → 모달만 닫기 / 네이비 미리보기 → 모달만 닫기 */
-    if (vmFsIsOn()){ vmFsExit(true); return; }
-    if (vmModal && !vmModal.hidden){ vmClose(true); return; }
-    if (mpModal && !mpModal.hidden){ closeMapPreview(true); return; }
-  });
-  /* 페이지 로드/bfcache 복원 시: 닫힌 모달의 stale 오버레이 state 정리 + bfcache로 되살아난 모달은 조용히 닫기 */
-  try { if (history.state && history.state.usanOverlay && history.replaceState) history.replaceState(null, '', location.href); } catch(e){}
+  /* ── 📱 뒤로 가기 = 맨 위 창 하나만 닫기 ── 홈의 모든 창을 assets/shell/usn-back.js 한 곳이 맡는다(규격 S23). 여기서 history 를 따로 쌓거나 되감지 않는다.
+     다른 쪽에 갔다가 bfcache 로 돌아오면 그대로 떠 있던 영상 · 미리보기는 조용히 닫는다 */
+  /* 안쪽 틀(iframe)의 주소를 src 로 바꾸면 방문 기록이 한 칸 늘어 뒤로 가기를 한 번 먹는다. 자리만 바꿔 끼운다 */
+  function usanFrameGo(f, u){ if (!f) return; try { f.contentWindow.location.replace(u || 'about:blank'); } catch(e){ f.src = u || 'about:blank'; } }
   window.addEventListener('pageshow', function(e){
     if (!e.persisted) return;
-    try { if (vmFsIsOn()) vmFsExit(true); } catch(err){}
-    try { if (vmModal && !vmModal.hidden) vmClose(true); } catch(err){}
-    try { if (mpModal && !mpModal.hidden) closeMapPreview(true); } catch(err){}
-  });
-  /* 지도 열기 → 정상 페이지 이동: 현재 항목의 오버레이 state만 비워 두어, 돌아왔을 때 modal이 되살아나지 않게 함 (push 없음) */
-  Array.prototype.forEach.call(document.querySelectorAll('#mpOpenBtn, #vmOpenBtn'), function(a){
-    a.addEventListener('click', function(){
-      try { if (history.replaceState && history.state && history.state.usanOverlay) history.replaceState(null, '', location.href); } catch(e){}
-    });
+    try { if (vmFsIsOn()) vmFsExit(); } catch(err){}
+    try { if (vmModal && !vmModal.hidden) vmClose(); } catch(err){}
+    try { if (mpModal && !mpModal.hidden) closeMapPreview(); } catch(err){}
   });
 
   /* ── 📖 2단계 사용법 팝업 (1단계: 핵심 3줄 + [세부사항 더 보기] → 2단계: 딥 가이드 확장 · × · 바깥 터치 · ESC) ── */
@@ -10861,7 +10814,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     syncLabels(curLang());
     setGTab('all');
     growthReturn = !!fromAbout;
-    if (aboutModal) aboutModal.hidden = true;
+    if (aboutModal){ aboutModal.hidden = true; aboutModal.toggleAttribute('data-under', growthReturn); }   /* data-under: 소개에서 연 제작 여정 아래에 깔려 있다(뒤로 가기가 하나씩 닫는다) */
     growthModal.hidden = false;
     D.body.style.overflow = 'hidden';
     try { growthModal.querySelector('.about-card').scrollTop = 0; } catch(e){}
@@ -10870,6 +10823,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   function closeGrowth(){
     if (!growthModal || growthModal.hidden) return;
     growthModal.hidden = true;
+    if (aboutModal) aboutModal.removeAttribute('data-under');
     if (growthReturn && aboutModal){ aboutModal.hidden = false; try { D.getElementById('aboutGrowthBtn').focus(); } catch(e){} }
     else { D.body.style.overflow = ''; try { var gb = D.getElementById('themeGear'); if (gb) gb.focus(); } catch(e){} }
     growthReturn = false;
@@ -10965,10 +10919,10 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
-<script src="assets/usannote-wordbook.js?v=13" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=3.3.1" defer></script>
+<script src="assets/usannote-wordbook.js?v=18" data-work="home" defer></script>
+<script src="assets/shell/usn-shell.js?v=3.6" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
-<link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=1.0"><script src="assets/my-timeline/my-timeline.js?v=1.0" defer></script>
-<script src="assets/ambient/ambient-studio.js?v=3.3.1" defer></script>
+<link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.0"><script src="assets/my-timeline/my-timeline.js?v=2.0" defer></script>
+<script src="assets/ambient/ambient-studio.js?v=3.4.1" defer></script>
 </body>
 </html>

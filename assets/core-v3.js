@@ -41,7 +41,7 @@
    28. header-tools      머리줄 도구
    29. fs-orientation-lock전체 화면 방향 고정
    30. word-hold-lookup  낱말 길게 눌러 찾기
-   31. map-fs-history    전체 화면에서 뒤로 가기
+   31. (없음)            전체 화면의 뒤로 가기는 assets/shell/usn-back.js 로 옮겼다
    32. map-gesture-hint  손짓 안내
    33. wake-lock         화면 꺼짐 방지
    34. globe-keep        3D 유지: 그래픽 메모리 회수 뒤 되살리기
@@ -171,7 +171,7 @@ if(NODE){
 var doc=document, root=doc.documentElement, me=doc.currentScript, BASE=(me&&me.src||location.href).replace(/[?#].*$/,'').replace(/[^\/]*$/,''), QS=new URLSearchParams(location.search), MOD=[], CLEAN=QS.get('clean')==='1', PV60=QS.get('preview')==='60';   /* 홈의 60초 미리보기: ui.preview60 이 있는 편만 */
 if(!PV60) root.classList.add('us-boot');
 /* 공용 단어장(assets/usannote-wordbook.js): 지도 9편은 HTML 이 아니라 여기서 부른다. 단어장을 고치면 아래 WB 값을 함께 올린다 */
-if(!CLEAN&&!PV60) (function(){ var WB='14', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
+if(!CLEAN&&!PV60) (function(){ var WB='18', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
   j=doc.createElement('script'); j.async=false; j.setAttribute('data-work',m[1]); j.src=BASE+'usannote-wordbook.js?v='+WB; doc.head.appendChild(j); })();
 /* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
 var CSS_BOOT=String.raw`/* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
@@ -10949,7 +10949,7 @@ ready(function(){
      · 세로폰(#mapFsPort) = 세로 전체화면(ux-fs · 가로 회전 잠금 없음) / 이미 세로 전체화면이면 종료
      · 가로폰(#mapFsLand) = 가로 전체화면(requestFullscreen + orientation.lock('landscape') 시도, iOS Safari 등은 CSS 회전 폴백)
      · ▲(#mapLgBtn) = 범례 토글 (기존)
-     · 세 버튼은 자동 숨김(ux-idle) 타이머를 함께 따르고, 뒤로가기(popstate)는 페이지 이탈 대신 전체화면만 종료(map-fs-history-js) */
+     · 세 버튼은 자동 숨김(ux-idle) 타이머를 함께 따르고, 뒤로가기(popstate)는 페이지 이탈 대신 전체화면만 종료(assets/shell/usn-back.js) */
   var ICON_FS_PORT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8.2V3h5M21 8.2V3h-5M3 15.8v5.2h5M21 15.8v5.2h-5"/><rect x="8.8" y="5.2" width="6.4" height="13.6" rx="1.8"/><path d="M10.8 16.2h2.4"/></svg>';
   var ICON_FS_LAND = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8.2V3h5M21 8.2V3h-5M3 15.8v5.2h5M21 15.8v5.2h-5"/><rect x="5.2" y="8.8" width="13.6" height="6.4" rx="1.8"/><path d="M16.2 10.8v2.4"/></svg>';
   function physL(){ try { return window.innerWidth > window.innerHeight; } catch (e) { return false; } }
@@ -16368,37 +16368,7 @@ MOD.push({ id:'word-hold-lookup', when:null, run:function(EP,A,USN,K1,K2){
 })();
 } });
 
-/* ═══════════ [모듈] map-fs-history — 전체 화면에서 뒤로 가기 ═══════════ */
-MOD.push({ id:'map-fs-history', when:null, run:function(EP,A,USN,K1,K2){
-/* ═══ 2026-12-29 #59507 전체화면 히스토리 스택 — 전체화면 진입 시 pushState 1칸, 뒤로가기(popstate)면 페이지를 떠나지 않고 전체화면만 종료 ═══
-   · 버튼·ESC로 나갈 때(클래스 제거)는 push 칸을 history.back() 으로 조용히 되감아 유령 히스토리 0 */
-(function(){
-  var root = document.documentElement, doc = document;
-  var pushed = false, unwindUntil = 0;
-  function isFs(){ return root.classList.contains('ux-fs'); }
-  function onClass(){
-    var fs = isFs();
-    if (fs && !pushed){
-      pushed = true;
-      try { var st = Object.assign({}, history.state || {}, { usanMapFs: 1 }); history.pushState(st, '', location.href); } catch (e) { pushed = false; }
-    } else if (!fs && pushed){
-      pushed = false;
-      unwindUntil = Date.now() + 700;
-      try { history.back(); } catch (e) {}
-    }
-  }
-  try { new MutationObserver(onClass).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
-  window.addEventListener('popstate', function(){
-    if (Date.now() < unwindUntil && !isFs()){ unwindUntil = 0; return; }   /* 우리가 되감은 back — 무시 */
-    if (isFs()){
-      pushed = false;
-      unwindUntil = 0;
-      var c = doc.getElementById('uxClose'); if (c) c.click();
-      try { if (window.__romeFsUnlock) window.__romeFsUnlock(); } catch (e) {}
-    }
-  });
-})();
-} });
+/* 전체화면과 창의 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(규격 S23). 여기서 방문 기록을 따로 쌓지 않는다 */
 
 /* ═══════════ [모듈] map-gesture-hint — 손짓 안내 ═══════════ */
 MOD.push({ id:'map-gesture-hint', when:null, run:function(EP,A,USN,K1,K2){

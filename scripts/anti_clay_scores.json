@@ -50,7 +50,7 @@
  "exploration-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "fdc50a3fc6f5b3d3",
+  "hash": "b3c009183401338f",
   "date": "2027-01-01",
   "scenes": [
    96,
@@ -372,6 +372,21 @@
    92,
    98,
    93
+  ],
+  "why": []
+ },
+ "specials/mountaineering-3d.html": {
+  "verdict": "PASS",
+  "score": 91,
+  "hash": "7b987fc73854b84c",
+  "date": "2027-01-01",
+  "scenes": [
+   91,
+   90,
+   100,
+   90,
+   99,
+   87
   ],
   "why": []
  },
