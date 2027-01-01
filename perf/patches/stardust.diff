@@ -1,0 +1,33 @@
+--- a/specials/stardust/engine.js	2027-01-02 04:27:55.131878959 +0900
++++ b/specials/stardust/engine.js	2027-01-02 04:27:55.156514647 +0900
+@@ -429,8 +429,8 @@
+   cap([-.115,.555,-.01],[.115,.555,-.01],.066,.066,.95);cap([0,.33,0],[0,.52,0],.128,.142,.66);cap([-.055,.42,.01],[.055,.42,.01],.105,.105,.85);cap([0,.12,0],[0,.32,0],.128,.122,.70);cap([-.055,.045,-.005],[.055,.045,-.005],.108,.108,.86);
+   [-1,1].forEach(function(s){cap([s*.185,.545,-.01],[s*.275,.27,-.015],.056,.043);cap([s*.275,.27,-.015],[s*.335,.02,.025],.042,.030);cap([s*.340,.0,.03],[s*.360,-.085,.045],.030,.022,.7);cap([s*.330,-.01,.045],[s*.318,-.05,.065],.013,.011);
+     cap([s*.085,-.01,0],[s*.105,-.42,.01],.092,.058);cap([s*.105,-.42,.01],[s*.115,-.83,-.015],.056,.034);cap([s*.108,-.62,-.02],[s*.106,-.55,-.02],.050,.052);cap([s*.118,-.885,-.02],[s*.132,-.900,.115],.036,.024);});
+-  function sd(p,q){var a=q[0],b=q[1],ab_=add(b,a,-1),pa=add(p,a,-1),h=clamp(dot(pa,ab_)/dot(ab_,ab_),0,1),d=add(pa,ab_,-h);return[Math.hypot(d[0],d[1],d[2]/q[4])-mix(q[2],q[3],h),h];}
+-  function D(p){var m=1;for(var i=0;i<P.length;i++){var e=sd(p,P[i])[0];m=m<e?(e-m<.03?m-Math.pow(.03-(e-m),2)*8:m):(m-e<.03?e-Math.pow(.03-(m-e),2)*8:e);}return m;}
++  function sd(p,q){var a=q[0],b=q[1],x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2],u=p[0]-a[0],v=p[1]-a[1],w=p[2]-a[2],h=clamp((u*x+v*y+w*z)/(x*x+y*y+z*z),0,1),i=u-x*h,j=v-y*h,k=(w-z*h)/q[4];return Math.sqrt(i*i+j*j+k*k)-mix(q[2],q[3],h);}
++  function D(p){var m=1;for(var i=0;i<P.length;i++){var e=sd(p,P[i]);m=m<e?(e-m<.03?m-Math.pow(.03-(e-m),2)*8:m):(m-e<.03?e-Math.pow(.03-(m-e),2)*8:e);}return m;}
+   var cnt=[[4,.65],[2,.185],[0,.095],[3,.032],[6,.015],[7,.010]],plan=[];cnt.forEach(function(e){for(var i=0;i<Math.round(e[1]*bodyN);i++)plan.push(e[0]);});while(plan.length<bodyN-5)plan.push(4);
+   var bones=[[1,8],[12,0]],i=0;
+   for(;i<bodyN-5;i++){var e=plan[i],p,d,ok=0;if(e===6||e===7){var q=P[Math.floor(r()*P.length)],h=r();p=add(q[0],add(q[1],q[0],-1),h);p=[p[0]+(r()-.5)*.022,p[1]+(r()-.5)*.022,p[2]+(r()-.5)*.022];}
+--- a/specials/stardust/player.js	2027-01-02 04:27:55.134982418 +0900
++++ b/specials/stardust/player.js	2027-01-02 04:27:55.156986463 +0900
+@@ -54,7 +54,7 @@
+   draw(real);if(playing)requestAnimationFrame(loop);
+ }
+ function draw(dt){if(gl)window.__frame(t,dt||0);paint();}
+-function auPlay(){if(!hasAu())return;au.muted=muted;try{au.currentTime=Math.max(0,t+off());}catch(e){}var p=au.play(),mine=au;
++function auPlay(){if(!hasAu())return;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive){need=true;voice();return;}au.muted=muted;try{au.currentTime=Math.max(0,t+off());}catch(e){}var p=au.play(),mine=au;
+   if(p&&p.then)p.then(function(){if(mine===au){need=false;voice();}},function(e){if(mine===au&&e&&e.name==='NotAllowedError'){need=true;voice();}});}
+ function play(){if(playing)return;if(t>=DUR-.05)t=0;playing=true;last=performance.now();auPlay();requestAnimationFrame(loop);state();}
+ function pause(){playing=false;if(au)au.pause();state();if(t>=DUR)R.classList.remove('unh-idle');}
+@@ -71,7 +71,7 @@
+   var l=lang,my=++seqL,again=function(){if(my!==seqL)return;n=n||0;if(n<2)setTimeout(function(){if(my===seqL)findVoice(n+1);},n?4000:1500);else{bad=true;voice();if(playing)tip(TX[lang].bad);}},u=BASE+'audio/'+VOICE[l]+'/narration.mp3';
+   if(au){au.pause();au.removeAttribute('src');au=null;auLang='';}need=false;bad=false;stall=0;voice();
+   fetch(u,{method:'HEAD',cache:'no-cache'}).then(function(r){var n=r.headers.get('content-length');return r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')&&n!==null&&+n>=200;}).catch(function(){return null;}).then(function(ok){
+-    if(my!==seqL)return;if(ok===null)return again();if(!ok)return;var a=new Audio();a.preload='auto';a.src=u;au=a;auLang=l;
++    if(my!==seqL)return;if(ok===null)return again();if(!ok)return;var a=new Audio();a.preload='none';a.src=u;au=a;auLang=l;
+     a.addEventListener('error',function(){if(a!==au)return;au=null;auLang='';need=false;voice();again();});
+     voice();if(playing)auPlay();});
+ }
