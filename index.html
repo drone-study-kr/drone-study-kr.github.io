@@ -4238,14 +4238,14 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=13">
-<link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.2">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=14">
+<link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.3">
 <style id="usan-hdr-2x2-1231">
-/* 2026-12-31: 헤더 우측 2×2 [멍 때리기 배경화면 | 단어장 / 언어 | 설정]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
+/* 2026-12-31: 헤더 우측 2×2 [단어장 | ⚙ 설정 / 멍 때리기 배경화면 | 언어]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
 html[data-theme] body header.top #hdrCapsule{ --cs:56px; display:flex!important; flex-direction:column!important; width:var(--cs)!important; min-width:var(--cs)!important; max-width:var(--cs)!important; height:var(--cs)!important; min-height:var(--cs)!important; flex:0 0 var(--cs)!important; margin:-2px 0 -2px 8px!important; border-radius:12px!important; }
 html[data-theme] body header.top #hdrCapsule :is(.hdr-cap-top,.hdr-cap-bot){ display:flex; align-items:stretch; flex:1 1 0!important; height:auto!important; min-height:0!important; }
 html[data-theme] body header.top #hdrCapsule .hdr-cap-div{ flex:0 0 1px; width:1px; height:auto; align-self:stretch; background:rgba(220,232,248,.26); }
-html[data-theme] body header.top #hdrCapsule .hdr-cap-bot :is(.lang-wrap,.theme-gear){ flex:1 1 0; min-width:0; }
+html[data-theme] body header.top #hdrCapsule :is(.lang-wrap,.theme-gear){ position:static; display:flex; align-items:stretch; flex:1 1 0; min-width:0; margin:0; }
 html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn){ position:relative; display:inline-flex; align-items:center; justify-content:center; flex:1 1 0; min-width:0; min-height:0; height:auto; margin:0; padding:0; border:0; background:transparent; color:#EAF0F8; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:background .15s,color .15s; }
 html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn) > svg{ display:block; flex:0 0 auto; width:16px!important; height:16px!important; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; opacity:1; }
 /* ⚙ 를 입히는 스크립트(usn-shell.js 의 USN_GEAR.dress)가 오기 전에 2×2 가 잠깐 보였다 접히지 않게 비워 둔다. 스크립트가 끝내 오지 않으면 4초 뒤 2×2 를 그대로 보여 준다 */
@@ -4256,18 +4256,18 @@ html[data-theme] body header.top #hdrCapsule #langPill{ gap:0; -webkit-appearanc
 html body header.top #hdrCapsule #langPill::-ms-expand{ display:none; }
 /* 눌리는 자리는 보이는 칸보다 바깥쪽으로 7px 넓다 */
 html body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn)::before{ content:""; position:absolute; inset:0; }
-html body header.top #hdrAmb::before{ inset:-7px 0 0 -7px!important; }
-html body header.top #hdrBook::before{ inset:-7px -7px 0 0!important; }
-html body header.top #langPill::before{ inset:0 0 -7px -7px!important; }
-html body header.top #themeGear::before{ inset:0 -7px -7px 0!important; }
-html[data-theme] body header.top #hdrCapsule #hdrAmb{ border-radius:11px 0 0 0; }
-html[data-theme] body header.top #hdrCapsule #hdrBook{ border-radius:0 11px 0 0; }
-html[data-theme] body header.top #hdrCapsule #langPill{ border-radius:0 0 0 11px!important; }
-html[data-theme] body header.top #hdrCapsule #themeGear{ border-radius:0 0 11px 0!important; }
+html body header.top #hdrBook::before{ inset:-7px 0 0 -7px!important; }
+html body header.top #themeGear::before{ inset:-7px -7px 0 0!important; }
+html body header.top #hdrAmb::before{ inset:0 0 -7px -7px!important; }
+html body header.top #langPill::before{ inset:0 -7px -7px 0!important; }
+html[data-theme] body header.top #hdrCapsule #hdrBook{ border-radius:11px 0 0 0; }
+html[data-theme] body header.top #hdrCapsule #themeGear{ border-radius:0 11px 0 0!important; }
+html[data-theme] body header.top #hdrCapsule #hdrAmb{ border-radius:0 0 0 11px; }
+html[data-theme] body header.top #hdrCapsule #langPill{ border-radius:0 0 11px 0!important; }
 @media (hover:hover){ html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn):hover{ background:rgba(220,232,248,.12); color:#fff; } }
 html[data-theme] body header.top #hdrCapsule :is(.lang-pill,.gear-btn)[aria-expanded="true"]{ background:rgba(220,232,248,.15); color:#fff; }
 html[data-theme] body header.top #hdrCapsule .cap-b:focus-visible{ outline:2px solid rgba(220,232,248,.72); outline-offset:-3px; }
-html body header.top #hdrBook > .uwb-n{ position:absolute; z-index:1; right:-9px; top:-5px; min-width:14px; box-sizing:border-box; padding:0 3px; border-radius:7px; background:#F4C95D; color:#0C1B31; font:700 10px/14px system-ui,sans-serif; text-align:center; pointer-events:none; }
+html body header.top #hdrBook > .uwb-n{ position:absolute; z-index:1; left:-9px; top:-5px; min-width:14px; box-sizing:border-box; padding:0 3px; border-radius:7px; background:#F4C95D; color:#0C1B31; font:700 10px/14px system-ui,sans-serif; text-align:center; pointer-events:none; }
 html body header.top #hdrBook > .uwb-n[hidden]{ display:none; }
 /* 다크 모드에서 분류 탭 띠만 밝게 남던 것 */
 html[data-theme="dark"] nav.gnav.subtabs{ background:#0F1C2C; border-color:#263C55; }
@@ -4409,30 +4409,11 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
           <div class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</div>
         </div>
       </div>
-      <div class="hdr-capsule" id="hdrCapsule" role="group" aria-label="멍 때리기 배경화면 · 단어장 · 언어 · 설정">
-        <!-- 2026-12-31: 2×2 [멍 때리기 배경화면 | 단어장 / 언어 | 설정] — 단어장은 assets/usannote-wordbook.js(공용), 멍 때리기는 assets/ambient/ambient-studio.js. 다크 모드는 ⚙ 설정의 테마 선택에만 둔다(달 아이콘을 헤더에 두지 않는다) -->
+      <div class="hdr-capsule" id="hdrCapsule" role="group" aria-label="단어장 · 설정 · 멍 때리기 배경화면 · 언어">
+        <!-- 2026-12-31: 2×2 [단어장 | ⚙ 설정 / 멍 때리기 배경화면 | 언어] — ⚙ 는 접혀도 펼쳐도 오른쪽 위에 고정한다(CLAUDE.md S11). 단어장은 assets/usannote-wordbook.js(공용), 멍 때리기는 assets/ambient/ambient-studio.js. 다크 모드는 ⚙ 설정의 테마 선택에만 둔다(달 아이콘을 헤더에 두지 않는다) -->
         <div class="hdr-cap-top">
-          <button type="button" class="cap-b" id="hdrAmb" aria-haspopup="dialog" aria-label="멍 때리기 배경화면" title="멍 때리기 배경화면"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 14.6a7.5 7.5 0 0 1 15 0c-1.7-1.3-3.4-1.3-5 0-1.6-1.3-3.4-1.3-5 0-1.6-1.3-3.3-1.3-5 0z"/><path d="M12 14.6v4.8a1.9 1.9 0 0 1-3.8 0"/><path d="M5 4.3v2.3M12 2.3v2.3M19 4.3v2.3"/></svg></button>
-          <span class="hdr-cap-div" aria-hidden="true"></span>
           <button type="button" class="cap-b" id="hdrBook" aria-haspopup="dialog" aria-label="단어장" title="단어장"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.8C10.2 5.3 7.7 4.7 4 4.8v13c3.7-.1 6.2.5 8 2 1.8-1.5 4.3-2.1 8-2v-13c-3.7-.1-6.2.5-8 2zM12 6.8v13"/></svg></button>
-        </div>
-        <div class="hdr-cap-bot">
-          <div class="lang-wrap">
-                <button type="button" class="lang-pill" id="langPill" aria-label="언어 선택" title="언어 선택" aria-haspopup="true" aria-expanded="false" aria-controls="langPop">
-                  <svg class="lb-globe" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
-                </button>
-          <div class="theme-pop lang-pop" id="langPop" role="dialog" aria-label="언어 선택" hidden>
-            <div class="tp-title tp-title-lang">언어</div>
-            <div class="lang-grid" role="group" aria-label="언어 선택">
-              <button type="button" class="lng" data-lang="ko" aria-pressed="true"><span class="lng-lbl">한국어</span><span class="tp-check" aria-hidden="true">✓</span></button>
-              <button type="button" class="lng" data-lang="en" aria-pressed="false"><span class="lng-lbl">English</span><span class="tp-check" aria-hidden="true">✓</span></button>
-              <button type="button" class="lng" data-lang="ja" aria-pressed="false"><span class="lng-lbl">日本語</span><span class="tp-check" aria-hidden="true">✓</span></button>
-              <button type="button" class="lng" data-lang="zh-TW" aria-pressed="false"><span class="lng-lbl">繁體中文</span><span class="tp-check" aria-hidden="true">✓</span></button>
-              <button type="button" class="lng" data-lang="zh-CN" aria-pressed="false"><span class="lng-lbl">简体中文</span><span class="tp-check" aria-hidden="true">✓</span></button>
-            </div>
-          </div>
-              </div>
-              <span class="hdr-cap-div" aria-hidden="true"></span>
+          <span class="hdr-cap-div" aria-hidden="true"></span>
               <div class="theme-gear">
                 <button type="button" class="gear-btn" id="themeGear" aria-label="테마 설정" title="테마 설정" aria-haspopup="true" aria-expanded="false" aria-controls="themePop">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -4470,6 +4451,25 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
             <button type="button" class="tp-about tp-report" id="tpReportBtn" aria-label="오류 제보" title="오류 제보"><span class="tp-notice-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.6a2.1 2.1 0 0 1-2.1 2.1H7.4L3.5 20.6V5.2a2.1 2.1 0 0 1 2.1-2.1h12.8a2.1 2.1 0 0 1 2.1 2.1z"/><path d="M12 7v4.6"/><circle cx="12" cy="15.05" r="1.05" fill="currentColor" stroke="none"/></svg></span><span class="tp-about-lbl" id="tpReportLbl">오류 제보</span></button>
             <a class="tp-about tp-about-wide" id="aboutOpen" href="#about"><span class="um-row" aria-hidden="true" data-usan-logo-live='{"bare":true}'></span><span class="tp-about-lbl">우산노트 소개</span></a>
             <button type="button" class="tp-about tp-pwa" id="tpPwaBtn" aria-label="홈 화면에 추가"><span class="tp-pwa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v10.6"/><path d="M7.6 10.4 12 14.8l4.4-4.4"/><path d="M5 19.5h14"/></svg></span><span class="tp-about-lbl" id="tpPwaTxt">홈 화면에 추가</span></button>
+            </div>
+          </div>
+              </div>
+        </div>
+        <div class="hdr-cap-bot">
+          <button type="button" class="cap-b" id="hdrAmb" aria-haspopup="dialog" aria-label="멍 때리기 배경화면" title="멍 때리기 배경화면"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 14.6a7.5 7.5 0 0 1 15 0c-1.7-1.3-3.4-1.3-5 0-1.6-1.3-3.4-1.3-5 0-1.6-1.3-3.3-1.3-5 0z"/><path d="M12 14.6v4.8a1.9 1.9 0 0 1-3.8 0"/><path d="M5 4.3v2.3M12 2.3v2.3M19 4.3v2.3"/></svg></button>
+          <span class="hdr-cap-div" aria-hidden="true"></span>
+          <div class="lang-wrap">
+                <button type="button" class="lang-pill" id="langPill" aria-label="언어 선택" title="언어 선택" aria-haspopup="true" aria-expanded="false" aria-controls="langPop">
+                  <svg class="lb-globe" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+                </button>
+          <div class="theme-pop lang-pop" id="langPop" role="dialog" aria-label="언어 선택" hidden>
+            <div class="tp-title tp-title-lang">언어</div>
+            <div class="lang-grid" role="group" aria-label="언어 선택">
+              <button type="button" class="lng" data-lang="ko" aria-pressed="true"><span class="lng-lbl">한국어</span><span class="tp-check" aria-hidden="true">✓</span></button>
+              <button type="button" class="lng" data-lang="en" aria-pressed="false"><span class="lng-lbl">English</span><span class="tp-check" aria-hidden="true">✓</span></button>
+              <button type="button" class="lng" data-lang="ja" aria-pressed="false"><span class="lng-lbl">日本語</span><span class="tp-check" aria-hidden="true">✓</span></button>
+              <button type="button" class="lng" data-lang="zh-TW" aria-pressed="false"><span class="lng-lbl">繁體中文</span><span class="tp-check" aria-hidden="true">✓</span></button>
+              <button type="button" class="lng" data-lang="zh-CN" aria-pressed="false"><span class="lng-lbl">简体中文</span><span class="tp-check" aria-hidden="true">✓</span></button>
             </div>
           </div>
               </div>
@@ -6570,23 +6570,23 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var TOUR_UI = {
     ko: { step:'{n} / 3', end:'종료', prev:'이전', next:'다음', done:'완료',
       s1k:'소탭 · 둥근 별 · 필터', s1:'소탭으로 주제를 고르고, 둥근 별로 즐겨찾기한 지도만 모아 보고, 필터 ▾로 분류를 좁힐 수 있어요.',
-      s2k:'⚙ 메뉴', s2:'오른쪽 위 ⚙ 를 누르면 언어(5개국어)·단어장·설정이 펼쳐져요. 설정에서 테마·메뉴 순서·공지사항·우산노트 소개를 열 수 있어요.',
+      s2k:'⚙ 메뉴', s2:'오른쪽 위 ⚙ 를 누르면 언어(5개국어)·단어장이 펼쳐져요. 한 번 더 누르면 설정이 열리고, 빠르게 두 번 누르면 접혀요. 설정에서 테마·메뉴 순서·공지사항·우산노트 소개를 열 수 있어요.',
       s3k:'대항해시대 카드', s3:'자세히 ▾로 핵심 내용을 펼쳐 보고, 열기 →로 인터랙티브 지도에 들어가요.' },
     en: { step:'{n} / 3', end:'Close', prev:'Back', next:'Next', done:'Done',
       s1k:'Sub-tabs · Favorites · Filter', s1:'Pick a topic with the sub-tabs, tap the round star to show only your favourite maps, and narrow by category with Filter ▾.',
-      s2k:'⚙ Menu', s2:'Tap ⚙ at top right to open language (5 languages), wordbook and settings. Settings has theme, tab order, notices and About Usan Note.',
+      s2k:'⚙ Menu', s2:'Tap ⚙ at top right to open language (5 languages) and the wordbook. Tap it again for settings, or double-tap to fold it. Settings has theme, tab order, notices and About Usan Note.',
       s3k:'Age of Exploration card', s3:'Tap Details ▾ to expand the key points, or Open → to enter the interactive map.' },
     ja: { step:'{n} / 3', end:'終了', prev:'前へ', next:'次へ', done:'完了',
       s1k:'サブタブ・丸い星・フィルター', s1:'サブタブでテーマを選び、丸い星でお気に入りの地図だけを表示、フィルター ▾ で分類を絞れます。',
-      s2k:'⚙ メニュー', s2:'右上の ⚙ をタップすると、言語（5言語）・単語帳・設定が開きます。設定からテーマ・メニュー順・お知らせ・Usan Note 紹介を開けます。',
+      s2k:'⚙ メニュー', s2:'右上の ⚙ をタップすると、言語（5言語）・単語帳が開きます。もう一度タップで設定、すばやく2回タップで閉じます。設定からテーマ・メニュー順・お知らせ・Usan Note 紹介を開けます。',
       s3k:'大航海時代カード', s3:'「詳細 ▾」で要点を開き、「開く →」でインタラクティブ地図へ進みます。' },
     'zh-TW': { step:'{n} / 3', end:'結束', prev:'上一步', next:'下一步', done:'完成',
       s1k:'子分頁 · 圓形星標 · 篩選', s1:'用子分頁選擇主題，按圓形星標只看收藏的地圖，用「篩選 ▾」縮小分類。',
-      s2k:'⚙ 選單', s2:'點右上角 ⚙，即可展開語言（五種語言）、單字本與設定。在設定中可開啟主題、選單順序、公告與 Usan Note 介紹。',
+      s2k:'⚙ 選單', s2:'點右上角 ⚙，即可展開語言（五種語言）與單字本。再點一下開啟設定，快速點兩下則收合。在設定中可開啟主題、選單順序、公告與 Usan Note 介紹。',
       s3k:'大航海時代卡片', s3:'按「詳情 ▾」展開重點，按「開啟 →」進入互動地圖。' },
     'zh-CN': { step:'{n} / 3', end:'结束', prev:'上一步', next:'下一步', done:'完成',
       s1k:'子标签 · 圆形星标 · 筛选', s1:'用子标签选择主题，按圆形星标只看收藏的地图，用「筛选 ▾」缩小分类。',
-      s2k:'⚙ 菜单', s2:'点右上角 ⚙，即可展开语言（五种语言）、单词本与设置。在设置中可打开主题、菜单顺序、公告与 Usan Note 介绍。',
+      s2k:'⚙ 菜单', s2:'点右上角 ⚙，即可展开语言（五种语言）与单词本。再点一下打开设置，快速点两下则收起。在设置中可打开主题、菜单顺序、公告与 Usan Note 介绍。',
       s3k:'大航海时代卡片', s3:'按「详情 ▾」展开要点，按「打开 →」进入互动地图。' }
   };
   var tourOv = document.getElementById('tourOv');
@@ -11005,8 +11005,8 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=13" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=3.1" defer></script>
+<script src="assets/shell/usn-shell.js?v=3.2" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
-<script src="assets/ambient/ambient-studio.js?v=3.2.1" defer></script>
+<script src="assets/ambient/ambient-studio.js?v=3.3" defer></script>
 </body>
 </html>

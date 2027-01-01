@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="usan-theme" content="world">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>대항해시대 3D — 우산노트</title>
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
@@ -69,8 +70,8 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 #u3d-ui .u3d-top{padding-right:calc(58px + env(safe-area-inset-right,0px))}
 #u3d-ui .usn-gear{--gear-bg:rgba(19,35,54,.90);--gear-line:rgba(120,152,188,.62);z-index:6}
 #u3d-ui .usn-cube>button[aria-pressed="true"],#u3d-ui .usn-cube>button[aria-expanded="true"]{color:var(--u3d-gold)}
-#u3d-ui .oe-sheet{position:absolute;z-index:7;top:calc(var(--gear-b,70px) + 8px);right:calc(12px + env(safe-area-inset-right,0px));box-sizing:border-box;min-width:178px;max-width:calc(100vw - 24px);padding:6px;border:1px solid rgba(120,152,188,.62);border-radius:14px;background:rgba(19,35,54,.96);box-shadow:0 14px 34px rgba(0,0,0,.52);pointer-events:auto}
-#u3d-ui .oe-sheet button{position:relative;display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:42px;margin:0;padding:6px 14px 6px 12px;border:0;border-radius:9px;background:none;color:#E9E2D0;font:600 14px/1.3 inherit;font-family:inherit;text-align:left;white-space:nowrap;cursor:pointer}
+#u3d-ui .oe-sheet{position:absolute;z-index:7;top:calc(var(--gear-b,70px) + 8px);right:calc(12px + env(safe-area-inset-right,0px));box-sizing:border-box;max-width:calc(100vw - 24px);padding:6px;border:1px solid var(--usn-edge,rgba(120,152,188,.62));border-radius:14px;background:var(--usn-panel-s,rgba(19,35,54,.96));box-shadow:0 14px 34px rgba(0,0,0,.52);pointer-events:auto}
+#u3d-ui .oe-sheet button{position:relative;display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:6px 12px;border:0;border-radius:9px;background:none;color:#E9E2D0;font:600 14px/1.3 inherit;font-family:inherit;text-align:left;white-space:nowrap;cursor:pointer}
 #u3d-ui .oe-sheet button::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:transparent}
 #u3d-ui .oe-sheet button[aria-checked="true"]{color:var(--u3d-gold)}#u3d-ui .oe-sheet button[aria-checked="true"]::before{background:var(--u3d-gold)}
 #u3d-ui .oe-sheet button:hover{background:rgba(86,119,155,.28)}
@@ -1139,15 +1140,22 @@ return render;
    7 · TRANSPORT
    ============================================================ */
 var RATE=1;/* 2026-12-29 웹 배포: 배속(1x/2x) — 전송 계층만 추가 */
+/* 2027-01-01 · 해설 음성과 울트라 바다를 함께 켤 때: 3D 를 세우거나 그리느라 화면이 밀려도 음성은 계속 흐른다. 그래서 해설이 나오는 동안에는 음성이 기준이다.
+   밀린 시간만큼 영상이 바로 따라가고, 0.8초 안의 차이는 영상이 조금 빠르거나 느리게 흘러 메운다(뒤로는 가지 않는다). 플레이어(player.js)가 음성을 자꾸 당겨 말이 끊기거나 되풀이되지 않는다.
+   더 큰 차이(막대 이동, 늦은 내려받기)는 전처럼 플레이어가 음성을 옮긴다. 해설을 끄면 예전처럼 한 장에 0.1초까지만 나아간다 */
+function voice(){var v=window.__U3D_AUDIO;return v&&!v.paused&&!v.ended&&!v.seeking&&v.readyState>2?v:null;}
+function lag(now){return Math.min(voice()?8:.1,Math.max(0,(now-lastNow)/1000))*RATE;}
+function flow(now){var s=lag(now),v=voice(),d=v?v.currentTime-clockT-s:0;return s+(Math.abs(d)<.8?Math.max(-.5*s,d*(1-Math.exp(-3*s))):0);}
+function heard(){var t=clockT+lag(performance.now()),v=voice();return Math.min(window.__DURATION||t,v&&Math.abs(v.currentTime-t)<.8?v.currentTime:t);}
 function tick(now){
   if(!playing||!renderFn)return;
-  clockT+=Math.min(.1,Math.max(0,(now-lastNow)/1000))*RATE;lastNow=now;
+  clockT+=flow(now);lastNow=now;
   if(clockT>=DUR){clockT=DUR;playing=false;}
   renderFn(clockT);if(playing)requestAnimationFrame(tick);
 }
 function toggle(){if(!renderFn)return;if(playing){playing=false;return;}if(clockT>=DUR)clockT=0;playing=true;lastNow=performance.now();requestAnimationFrame(tick);}
 function jump(t){if(!renderFn)return;clockT=clamp(t,0,DUR);if(!playing)renderFn(clockT);}
-window.__U3D={get time(){return clockT;},get duration(){return window.__DURATION||0;},get playing(){return playing;},get rate(){return RATE;},set rate(v){RATE=((+v===2)?2:1);},toggle:toggle};/* 2026-12-29 웹 배포 훅 — 읽기/배속/토글만 */
+window.__U3D={get time(){return playing&&voice()?heard():clockT;},get duration(){return window.__DURATION||0;},get playing(){return playing;},get rate(){return RATE;},set rate(v){RATE=((+v===2)?2:1);},toggle:toggle};/* 2026-12-29 웹 배포 훅 — 읽기/배속/토글만 */
 addEventListener('keydown',function(e){if(!renderFn)return;var k=e.key,I=window.__INFO;
   if(e.code==='Space'||k===' '){e.preventDefault();if(!e.repeat)toggle();}
   else if(k==='ArrowRight')jump(clockT+(e.shiftKey?1/30:5));else if(k==='ArrowLeft')jump(clockT-(e.shiftKey?1/30:5));
@@ -1235,7 +1243,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/narration.js?v=1.2"></script>
 <script src="assets/usannote-3d/player.js?v=1.3"></script>
-<script src="assets/shell/usn-shell.js?v=3.1"></script>
+<script src="assets/shell/usn-shell.js?v=3.2"></script>
 <script>
 /* 초소형 모핑 ⚙ 와 서명. 언어 · 자막 단추는 원래 것을 대신 눌러 준다(동작과 주소는 그대로) */
 (function(){
@@ -1250,7 +1258,8 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
   var I={lang:'<circle cx="12" cy="12" r="8.2"/><path d="M3.800 12h16.400M12 3.800c2.600 2.400 3.600 5 3.600 8.200s-1 5.800-3.600 8.200c-2.600-2.400-3.600-5-3.600-8.200s1-5.800 3.600-8.200z"/>',cap:'<rect x="3.500" y="5" width="17" height="14" rx="2.200"/><path d="M7 14.800h5M15 14.800h2M7 11.300h2M12 11.300h5"/>',gfx:'<path d="M3 9.200c2.200-2.600 4.300-2.600 6 0s3.800 2.600 6 0 4.300-2.600 6 0M3 15.200c2.200-2.600 4.300-2.600 6 0s3.800 2.600 6 0 4.300-2.600 6 0"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'};
   var cube=D.createElement('div');cube.className='usn-cube';
   function btn(k,t){var b=D.createElement('button');b.type='button';b.innerHTML=ic(I[k]);b.title=t;b.setAttribute('aria-label',t);cube.appendChild(b);return b;}
-  var bL=btn('lang',T('lang')),bC=btn('cap',T(clean?'cap1':'cap')),bG=btn('gfx',T('gfx')),bF=D.fullscreenEnabled?btn('full',T('full')):null;
+  var bL=btn('lang',T('lang')),bG=btn('gfx',T('gfx')),bC=btn('cap',T(clean?'cap1':'cap')),bF=D.fullscreenEnabled?btn('full',T('full')):null;
+  bG.setAttribute('data-k','set');   /* 오른쪽 위 칸. 펼친 ⚙ 가 이 칸을 대신하고, 한 번 누르면 그래픽 고르기가 열린다(S11) */
   bC.setAttribute('aria-pressed',String(!clean));
   function sheet(l){var s=D.createElement('div');s.className='usn-sheet oe-sheet';s.hidden=true;s.setAttribute('role','radiogroup');s.setAttribute('aria-label',l);ui.appendChild(s);return s;}
   function opt(s,t,on,f,lang){var b=D.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',String(!!on));b.textContent=t;if(lang)b.lang=lang;b.addEventListener('click',f);s.appendChild(b);return b;}
@@ -1279,7 +1288,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
   paint();
   bC.addEventListener('click',function(){var b=D.getElementById(clean?'u3dSubsBtn':'u3dCleanBtn');if(b)b.click();});
   if(bF)bF.addEventListener('click',function(){if(D.fullscreenElement)D.exitFullscreen();else D.documentElement.requestFullscreen().catch(function(){});});
-  var g=window.USN_GEAR({host:ui,panel:cube,label:T('menu'),outside:true,sheets:[sL,sG],hold:function(){return !sL.hidden||!sG.hidden;},onstate:function(n){ui.classList.toggle('gear-open',n==='open');if(n!=='open')close();}});g.show();
+  var g=window.USN_GEAR({host:ui,panel:cube,set:'[data-k="set"]',label:T('menu'),outside:true,sheets:[sL,sG],hold:function(){return !sL.hidden||!sG.hidden;},onstate:function(n){ui.classList.toggle('gear-open',n==='open');if(n!=='open')close();}});g.show();
   ui.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!sL.hidden||!sG.hidden)close();else if(g.state()==='open')g.fold();});
   D.addEventListener('pointerdown',function(e){if(sL.hidden&&sG.hidden||!e.target.closest||e.target.closest('.usn-gear,.oe-sheet'))return;close();},true);
 })();
