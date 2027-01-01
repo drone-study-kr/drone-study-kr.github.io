@@ -1,4 +1,4 @@
-/* 우산노트 추천 영화 + 공식 예고편 팝업 v1.2 (2027-01-01) — 역사 지도 10편 · 역사 3D 9편 · 세계 12대 해전 · 적벽대전이 함께 쓴다
+/* 우산노트 추천 영화 + 공식 예고편 팝업 v1.3 (2027-01-01) — 역사 지도 10편 · 역사 3D 9편 · 세계 12대 해전 · 적벽대전이 함께 쓴다
 
    규칙
    1. 영화 스틸컷·포스터·YouTube 썸네일을 쓰지 않는다. 카드에는 제목 · 개봉연도 · 감독 · 역사 연결 1줄 · 단추만 둔다
@@ -11,7 +11,7 @@
    4. 예고편을 열면 작품의 재생과 소리를 멈춘다. 닫아도 스스로 다시 재생하지 않는다
    5. 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(규격 S23): 예고편 → 영화 목록 → 작품 차례로 하나씩 닫힌다. #usnFilms 의 hidden 과 data-film 으로 떠 있는지 알린다
 
-   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.1" data-set="ww2" data-work="ww2-map" defer></script>
+   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.3" data-set="ww2" data-work="ww2-map" defer></script>
      data-set  = 아래 SETS 의 이름
      data-work = 색을 가져올 작품 이름(assets/theme-map.json 의 works)
    단추 자리: 공용 셸을 쓰는 편은 거리 칩 줄(.usn-chips) 맨 앞이라 서명·자막·지명이 알아서 비킨다.
@@ -54,7 +54,7 @@ var FILMS = {
     t: { ko: '벤허', en: 'Ben-Hur', ja: 'ベン・ハー', 'zh-TW': '賓漢', 'zh-CN': '宾虚' },
     d: { ko: '윌리엄 와일러', en: 'William Wyler', ja: 'ウィリアム・ワイラー', 'zh-TW': '威廉·惠勒', 'zh-CN': '威廉·惠勒' },
     s: { ko: '1세기 로마 지배 아래의 유대를 그린 소설이 원작이며, 전차 경주 장면으로 유명합니다.', en: 'From a novel set in first-century Judea under Roman rule, famous for its chariot race.', ja: '1世紀、ローマ支配下のユダヤを描いた小説が原作。戦車競走の場面で知られます。', 'zh-TW': '改編自小說，背景是1世紀羅馬統治下的猶太，以戰車競賽場面聞名。', 'zh-CN': '改编自小说，背景是1世纪罗马统治下的犹太，以战车竞赛场面闻名。' } },
-  c1492: { y: 1992,
+  c1492: { y: 1992, yt: 'b061n9YMVRI', ch: 'Gaumont',
     t: { ko: '1492 콜럼버스', en: '1492: Conquest of Paradise', ja: '1492 コロンブス', 'zh-TW': '哥倫布傳', 'zh-CN': '1492：征服天堂' },
     d: { ko: '리들리 스콧', en: 'Ridley Scott', ja: 'リドリー・スコット', 'zh-TW': '雷利·史考特', 'zh-CN': '雷德利·斯科特' },
     s: { ko: '콜럼버스의 1492년 첫 항해와 그 뒤의 식민지 통치를 다룹니다.', en: 'Columbus’s first voyage of 1492 and the colonial rule that followed.', ja: 'コロンブスの1492年の最初の航海と、その後の植民地統治を描きます。', 'zh-TW': '講述哥倫布1492年的首次航行，以及之後的殖民統治。', 'zh-CN': '讲述哥伦布1492年的首次航行，以及之后的殖民统治。' } },
@@ -261,5 +261,5 @@ function keys(e) { /* 창이 떠 있는 동안 작품의 단축키(Space · 화�
 
 new MutationObserver(function () { label(); fit(); host.classList.toggle('land', root.classList.contains('ux-land')); if (list && host.lang !== lang()) { host.lang = lang(); if (!film) drawList(); } }).observe(root, { attributes: true, attributeFilter: ['lang', 'data-lang', 'class'] });
 label(); seat();
-W.USN_FILMS = { version: '1.2', checked: CHECKED, films: FILMS, sets: SETS, set: set, open: openList, close: closeAll, closeFilm: closeFilm };
+W.USN_FILMS = { version: '1.3', checked: CHECKED, films: FILMS, sets: SETS, set: set, open: openList, close: closeAll, closeFilm: closeFilm };
 })(window, document);

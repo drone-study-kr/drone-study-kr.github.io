@@ -904,7 +904,7 @@ def sign_static(R, root):
     if os.path.isfile(f):
         s = open(f, encoding='utf-8', errors='replace').read()
         bad = [n for n, rx in (('⚙ 없음(USN_GEAR)', r'window\.USN_GEAR\(\{'), ('공용 셸을 부르지 않음', r'<script src="assets/shell/usn-shell\.js'), ('그래픽 버전 단추 없음(#oeGfx)', r'<button[^>]*id="oeGfx"[^>]*role="switch"'),
-                               ('한 번 누름으로 바뀌지 않음', r"gx\.addEventListener\('click',function\(\)\{pick\(!ultra\(\)\);\}\)"), ('바다 장면 연결 없음', r'window\.USN_OCEANFILM\(gl,')) if not re.search(rx, s)]
+                               ('한 번 누름으로 바뀌지 않음', r"gx\.addEventListener\('click',function\(\)\{pick\(!ultra\(\)\);\}\)"), ('바다 장면 연결 없음', r'WORLD\.film\(gl,')) if not re.search(rx, s)]
         R.add('규격', RED if bad else GRN, '사이트 전체', 'S13 대항해시대 3D 오른쪽 위 단추가 빠짐 %d건' % len(bad) if bad else 'S13 대항해시대 3D: ⚙ 와 그래픽 버전 단추 있음', '', bad)
 
 
@@ -1769,7 +1769,7 @@ def note_pages(root, path):
     out = []
     for rel in (path, FILM.get(slug, slug) + '-3d.html'):
         f = os.path.join(root, rel)
-        if os.path.exists(f) and re.search(r'usn-note\.js|(?:cine|ocean)/[\w-]+-map\.js|' + NOTE_TEXT, open(f, encoding='utf-8', errors='ignore').read()):
+        if os.path.exists(f) and re.search(r'usn-note\.js|cine/[\w-]+-map\.js|usan-world/stages/map\.js|' + NOTE_TEXT, open(f, encoding='utf-8', errors='ignore').read()):
             out.append(rel)
     return out
 
@@ -1793,7 +1793,7 @@ async def note_spec(pw, args, R, base, pg, rels):
                     elif not stub:
                         await p.wait_for_function("window.USAN_DGATE && window.USAN_DFX && document.documentElement.classList.contains('mv-ready') && !document.documentElement.classList.contains('us-boot')", timeout=180000)
                         await p.wait_for_timeout(1500)
-                        await p.evaluate("() => { window.__qaFx = window.USAN_OCEAN || USAN_DFX; window.__qaAt = Object.keys(__qaFx.plan)[0]; document.querySelector('#steps .step[data-era=\"' + __qaAt + '\"]').click(); }")
+                        await p.evaluate("() => { window.__qaFx = window.USAN_WORLD && USAN_WORLD.mapStage || USAN_DFX; window.__qaAt = Object.keys(__qaFx.plan)[0]; document.querySelector('#steps .step[data-era=\"' + __qaAt + '\"]').click(); }")
                         await p.wait_for_timeout(900)
                         await p.evaluate("() => { const w = __qaFx.plan[__qaAt][0], a = 'a' in w ? [w.a, w.b] : w; USAN_DGATE.seek((a[0] + a[1]) / 2); USAN_DGATE.pause(); }")
                         await p.wait_for_function('__qaFx.state().on', timeout=120000)
