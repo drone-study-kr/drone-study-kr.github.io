@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v3.4 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v3.5 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 우측 하단 서명은 슬림한 한 줄 우산 + usannote.com 하나만 쓴다. 우산 안쪽은 작품 색 60%(S12)이고 테두리와 바탕은 두지 않는다. 우산은 처음 한 번만 펴지고, 그 둘레로 작은 0·1 비가 계속 내린다(assets/usannote-logo-live.js, 동작 줄이기와 촬영 화면에서는 멈춘 그림)
@@ -87,6 +87,9 @@ imp(COG_B+'>svg{transform-origin:center;rotate:0deg;transition:rotate var(--gear
 /* 상자마다 다른 것은 색과 모서리뿐이다 */
 '#hdrCapsule.usn-morph{--gear-bg:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.032));--gear-line:rgba(220,232,248,.26);--gear-ink:#EAF0F8;--gear-r:12px}',
 '.uwb-box.usn-morph{--gear-bg:var(--ub-glass);--gear-line:rgba(244,201,93,.55);--gear-r:21px}html.uwb-light .uwb-box.usn-morph{--gear-line:rgba(128,84,0,.45)}html.uwb-4x2 .uwb-box.usn-morph{--gear-bg:rgba(8,20,44,.96);--gear-line:rgba(244,201,93,.34);--gear-ink:#f6ead0;--gear-r:14px}',
+/* 2×2 상자(홈 · 멍 때리기 · 대항해시대 3D)의 펼친 ⚙. 지도의 넓은 패널(.usn-cap)은 접힌 모양 그대로다: 상자 오른쪽 위 칸을 꽉 채운다. 제 테두리를 없애고 상자 안쪽만 칠하며(1px 안), 모서리는 상자의 오른쪽 위(9px)와 같다. 크기와 자리는 그대로라 ⚙ 는 움직이지 않는다 */
+imp('.hdr-capsule.usn-morph.is-open>button.usn-gear-b.usn-gear-b{clip-path:inset(0 0 calc(30.5px - var(--cs,56px)/2) calc(30.5px - var(--cs,56px)/2));padding:1px!important;border:0!important;border-radius:0 9px 0 0!important;background:var(--gear-bg) content-box!important;transition:opacity .22s ease,border-radius var(--gear-ms) var(--gear-ease)!important}'),
+'.usn-gear:not(.usn-cap).is-open .usn-gear-b{padding:1px;border:0;border-radius:0 9px 0 0;background:linear-gradient(var(--gear-line),var(--gear-line)) 0 100%/calc(100% - 1px) 1px no-repeat border-box,var(--gear-bg) content-box;transition:border-radius var(--gear-ms) var(--gear-ease)}',   /* 아래 선은 가려진 설정 칸의 구분선을 대신한다 */
 /* 장르 색: 값은 genre() 가 theme-map.json 에서 셈해 <html> 에 넣는다. :is 안의 #usn-gear-css 두 번은 편마다 적힌 옛 색보다 앞서게 하는 무게일 뿐이다 */
 'html[data-usn-genre] :is(#usn-gear-css#usn-gear-css,.usn-gear,.usn-morph){--gear-bg:var(--usn-panel-a);--gear-line:var(--usn-edge);--gear-edge:var(--usn-cat);--gear-ink:#F7F3EA}html[data-usn-genre] :is(#usn-gear-css#usn-gear-css,.usn-gear-plate,.usn-gear-p){-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}',
 '@media(hover:hover){html[data-usn-genre] :is(#usn-gear-css#usn-gear-css,.usn-gear-b):hover{color:var(--usn-accent)!important;border-color:var(--usn-accent)!important}}',
