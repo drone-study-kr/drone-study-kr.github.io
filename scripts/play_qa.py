@@ -151,7 +151,9 @@ async def page_scan(pw, base, path, chrome='', quick=False, log=None, scene=0, f
                         if not await p.evaluate(SEEN):            # 5초 뒤 숨은 조작 막대는 지도를 한 번 눌러 불러온다
                             await p.evaluate("() => { const m = document.getElementById('mapbox'), r = m.getBoundingClientRect(); ['pointerdown', 'pointerup', 'click'].forEach(k => m.dispatchEvent(new (k === 'click' ? MouseEvent : PointerEvent)(k, { bubbles: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }))); }")
                             await p.wait_for_timeout(450)
+                        await p.evaluate("() => { if (window.USN_ZEN) { USN_ZEN.wake(); window.__qaWake = setInterval(USN_ZEN.wake, 400); } }")   # 새 지도 화면(S39)은 3초 뒤 숨는다. 느린 검사 서버에서 누르는 동안만 붙들어 둔다
                         await p.tap('#gvPlay', timeout=40000)       # 느린 검사 서버
+                        await p.evaluate('() => clearInterval(window.__qaWake)')
                     except Exception as e:
                         miss = '%s 단추를 누르지 못함: %s' % (what, ' '.join(str(e).split('\n')[-4:])[:300])
                         break
