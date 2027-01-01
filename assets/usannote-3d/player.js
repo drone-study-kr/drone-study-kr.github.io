@@ -129,6 +129,27 @@
     if (e && e.type === 'click' && e.target && e.target.tagName === 'CANVAS') e.stopImmediatePropagation();
   }
 
+  /* ── 시계는 하나 (규격 A04) ──  소리가 나오는 동안에는 audio.currentTime 이 영상의 시각이다.
+     엔진의 tick 이 매 프레임 물어보고 그 값으로 자막과 장면을 그린다. 그래서 배속을 바꾸거나 화면이 버벅여도 자막이 목소리보다 늦지 않다.
+     소리가 꺼졌거나 막혔거나 끝났으면 null 을 돌려주고, 영상은 제 시계로 간다
+     · 건너뛰기(화살표·숫자 키)로 영상 시각이 바뀌면 소리를 그 자리로 옮긴다
+     · 소리를 받는 동안은 1.5초까지 화면도 기다린다. 더 늦으면 영상이 먼저 가고, 받은 뒤 지금 자리부터 붙는다 */
+  var clkGiven = -1, clkSeek = -1e9, clkWait = 0;
+  W.__U3D_CLOCK = function (t) {
+    if (!audio || audioDead || !soundOn || audioBlocked || audio.paused || audio.ended || audioOver(t)) { clkGiven = -1; clkWait = 0; return null; }
+    var now = performance.now(), moved = t !== clkGiven;
+    if (moved && Math.abs(audio.currentTime - t) > 0.25 && (clkGiven >= 0 || now - clkSeek > 1500)) { clkSeek = now; try { audio.currentTime = t; } catch (e) {} }
+    if (audio.seeking || audio.readyState < 3) {
+      if (!clkWait) clkWait = now;
+      if (now - clkWait < 1500) return (clkGiven = t);
+      clkGiven = -1; return null;
+    }
+    clkWait = 0;
+    var a = audio.currentTime;
+    if (moved && Math.abs(a - t) > 0.25) { clkGiven = -1; return null; }
+    return (clkGiven = a < t && t - a < 0.25 ? t : a);          /* 아주 조금 되돌아가는 떨림은 멈춘 것으로 본다 */
+  };
+
   function hook() { return W.__U3D || null; }
   function total() {
     var h = hook();
@@ -308,7 +329,7 @@
       paintTime(t);
     }
     paintPlay(!!h.playing);
-    /* 클린 오디오를 엔진 시계에 동기 */
+    /* 소리의 켜짐·멈춤을 영상에 맞춘다 */
     if (audio && !audioDead) {
       var r = (+h.rate === 2) ? 2 : 1;
       if (audio.playbackRate !== r) { try { audio.playbackRate = r; } catch (e) {} }
@@ -320,9 +341,7 @@
         if (audio.paused) {
           var nw = (W.performance && performance.now) ? performance.now() : Date.now();
           if (nw - lastPlayTry > 500) { lastPlayTry = nw; syncAudioTo(t, true); }
-        } else if (Math.abs((+audio.currentTime || 0) - t) > 0.25) {
-          try { audio.currentTime = t; } catch (e) {}
-        }
+        }                                                        /* 재생 중에는 영상이 소리를 따라간다(__U3D_CLOCK). 여기서 소리를 되감지 않는다 */
       } else {
         if (!audio.paused) { try { audio.pause(); } catch (e) {} }
         if (!dragging && Math.abs((+audio.currentTime || 0) - t) > 0.25) { try { audio.currentTime = t; } catch (e) {} }

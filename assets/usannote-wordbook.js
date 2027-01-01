@@ -20,7 +20,7 @@
 var D=document,R=D.documentElement,W=window,Q=null;
 try{Q=new URLSearchParams(location.search)}catch(e){}
 if(Q&&(Q.get('clean')==='1'||Q.has('card')||Q.get('preview')==='60'))return;
-var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=4',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=3',ME.src).href;
+var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=5',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=3',ME.src).href;
 var K={book:'usannote_wordbook_v1',maps:'usannote_vocab_v1',view:'usannote_wordbook_view_v1',theme:'usannote_wordbook_theme_v1',desc:'usannote_desc_v1',win:'usannote_wordbook_win_v1'};
 var LN=['한국어','English','日本語','繁體中文','简体中文'],LC=['ko','en','ja','zh-tw','zh-cn'],LT=['ko','en','ja','zh-Hant','zh-Hans'];
 var T={
@@ -300,7 +300,7 @@ var face='w',modes=el('div','uwb-modes'),qbox=el('section','uwb-quotes');qbox.hi
 modes.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();setTab(face==='q'?'w':'q');modes.children[face==='q'?1:0].focus()});
 var dlg=el('dialog','uwb-dlg'),head=el('div','uwb-top'),hT=el('h2'),hX=ibtn('x','close','uwb-x'),tabs=el('div','uwb-tabs'),main=el('div','uwb-main'),now=el('article','uwb-now'),mine=el('section','uwb-mine'),foot=el('div','uwb-ft');
 var lay=el('div','uwb-lay'),bTuck=ibtn('dock','tuck','uwb-x'),grip=ibtn('grip','size','uwb-grip'),pk=el('button','uwb-pk'),picked=false;pk.innerHTML=svg('book')+'<span></span>';pk.hidden=true;
-hT.id='uwbH';dlg.setAttribute('aria-labelledby','uwbH');head.appendChild(hT);head.appendChild(modes);head.appendChild(bTuck);head.appendChild(hX);hX.setAttribute('autofocus','');head.tabIndex=0;head.setAttribute('role','group');tabs.setAttribute('role','tablist');main.id='uwbMain';main.setAttribute('role','tabpanel');main.tabIndex=-1;
+hT.id='uwbH';dlg.setAttribute('aria-labelledby','uwbH');head.appendChild(hT);head.appendChild(modes);head.appendChild(bTuck);head.appendChild(hX);hX.setAttribute('autofocus','');hX.setAttribute('data-usn-close','');head.tabIndex=0;head.setAttribute('role','group');tabs.setAttribute('role','tablist');main.id='uwbMain';main.setAttribute('role','tabpanel');main.tabIndex=-1;
 LN.forEach(function(n,i){var b=el('button',null,n);b.setAttribute('role','tab');b.setAttribute('aria-controls','uwbMain');b.lang=LT[i];b.addEventListener('click',function(){tab=i;picked=true;draw()});tabs.appendChild(b)});
 tabs.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?4:0;if(!d)return;e.preventDefault();tab=(tab+d)%5;picked=true;draw();tabs.children[tab].focus()});
 /* 아래 줄: 크기 손잡이 · [화면 조절] · [내려받기와 출력]. 펼친 칸은 줄 위로 열린다 */
@@ -515,6 +515,8 @@ function jumpBtn(o,name){
 function hop(o){
  if(MAP){var i=+o.scene-1,s=W.ROME;if(!s||!(i>=0))return false;if(s.cur()===i)return true;var b=D.querySelectorAll('#steps .step')[i];if(b)b.click();return s.cur()===i}
  if(!A.go)return false;var id=o.item||DB[SLUG]&&DB[SLUG].items[o.scene-1]&&DB[SLUG].items[o.scene-1].id;if(!id||!item(SLUG,id))return false;try{A.go(id)}catch(e){return false}sig='';setTimeout(function(){tick(true)},60);return true}
+/* 통합 검색(assets/search/usn-search.js)도 같은 길로 옮긴다: USAN_HOP({scene:번호, item:항목 이름}) → 옮겼으면 true */
+W.USAN_HOP=function(o){try{return hop(o)}catch(e){return false}};
 /* 주소의 장면으로 열기. 엔진이 준비되면 옮기고, 그 항목이 실제로 나온 것을 두 번 확인할 때까지 다시 맞춘다. 방문자가 먼저 만지면 멈춘다 */
 function arrive(){
  if(!Q||!A.go)return;var f=DB[SLUG],id=Q.get('item')||Q.get('at'),n=Q.get('scene'),y=Q.get('year'),up=false,ok=0,n0=0,stop=false;
@@ -632,7 +634,7 @@ setInterval(function(){if(dlg.open&&face==='q'&&QD&&!qs&&!D.hidden&&main.scrollT
 /* 지금 장르 색: 홈은 고른 탭(usannote-logo-live.js 가 알려 준다), 작품은 로딩 화면이 정한 카테고리, 없으면 theme-map.json 의 작품 목록 */
 var TM=null,tmW=null;
 function genre(){
- if(!TM){tmW=tmW||fetch(ROOT+'assets/theme-map.json?v=7').then(function(r){return r.json()}).then(function(j){TM=j;genre()}).catch(function(){tmW=null});return}
+ if(!TM){tmW=tmW||fetch(ROOT+'assets/theme-map.json?v=8').then(function(r){return r.json()}).then(function(j){TM=j;genre()}).catch(function(){tmW=null});return}
  var C=TM.categories,k=A.home?R.getAttribute('data-usn-cat'):W.UsannoteLoader&&W.UsannoteLoader.theme||Object.keys(C).filter(function(n){return C[n].works.indexOf(SLUG)>=0||SLUG==='specials'&&C[n].topic==='masterworks'})[0],c=C[k]&&C[k].color,s=ui.style;
  if(!c){['--ub-cat','--ub-cat-in','--ub-cat-ink'].forEach(function(x){s.removeProperty(x)});return}
  s.setProperty('--ub-cat',c);s.setProperty('--ub-cat-ink','#fff');

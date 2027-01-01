@@ -8,13 +8,13 @@ html.ux-land.land-ccw #usnRoot{ left:0; top:100vh; transform:rotate(-90deg); }
 
 /* 1. 서명 (H04) ── 화면 오른쪽 아래에 고정. 자막 · 조작 막대 · 모드가 바뀌어도 0px 움직인다. 테두리 · 배경 · 그림자 상자를 주지 않는다
    자리를 바꾸는 규칙을 다른 곳에 덧붙이지 않는다. 겹치는 쪽이 --usn-ws(높이) · --usn-ww(폭)만큼 비킨다 */
-html.usn .usn-wm.usn-wm{ position:fixed; z-index:6; inset:auto max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) auto; display:inline-flex; align-items:center; gap:3px; width:auto; height:auto; min-width:0; min-height:0; margin:0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; color:#F3E3B8; opacity:.94; line-height:1; letter-spacing:-.01em; white-space:nowrap; user-select:none; -webkit-user-select:none; pointer-events:none; transform:none; translate:none; transition:none; }
+html.usn .usn-wm.usn-wm{ position:fixed; z-index:6; inset:auto max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) auto; display:inline-flex; align-items:center; gap:3px; width:auto; height:auto; min-width:0; min-height:0; margin:0; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; color:#D3D7DE; opacity:1; line-height:1; letter-spacing:-.01em; white-space:nowrap; user-select:none; -webkit-user-select:none; pointer-events:none; transform:none; translate:none; transition:none; }
 /* 90도 돌린 화면: 노치와 홈 막대의 방향도 돌아간다 */
 html.usn.ux-land .usn-wm.usn-wm{ right:max(12px,env(safe-area-inset-bottom,0px)); bottom:max(10px,env(safe-area-inset-left,0px)); } html.usn.ux-land.land-ccw .usn-wm.usn-wm{ right:max(12px,env(safe-area-inset-top,0px)); bottom:max(10px,env(safe-area-inset-right,0px)); }
 html.usn button.usn-wm{ pointer-events:auto; } html.usn button.usn-wm::before{ content:""; position:absolute; inset:-9px -10px -8px; }
 html.usn button.usn-wm:focus-visible{ outline:2px solid var(--usn-gold); outline-offset:4px; }
-.usn-wm b{ font-weight:800; text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.35); }
-.usn-umb{ --usan-fill:none; --usan-shade:drop-shadow(0 1px 1.500px rgba(0,0,0,.75)); flex:0 0 auto; display:block; width:2.667em; height:2.334em; }   /* 안쪽은 비워 둔다(완전 투명, H04·S19) */
+.usn-wm b{ font-weight:700; opacity:.5; text-shadow:0 1px 2px rgba(0,0,0,.45); }   /* 글씨 50%. 부모의 opacity 는 1 로 둔다 */
+.usn-umb{ --usan-fill:var(--usn-cat,transparent); --usan-line:rgba(211,215,222,.55); --usan-w:2.6; --usan-hands:none; --usan-shade:drop-shadow(0 1px 1.500px rgba(0,0,0,.75)); flex:0 0 auto; display:block; width:2.667em; height:2.334em; }   /* 안쪽은 작품 색 60%, 선은 연회색 55%, 바늘 없음(2027-01-01 확정, S12·S19) */
 .usn-src{ position:absolute; right:calc(12px + var(--usn-r) + var(--usn-wr,0px) + env(safe-area-inset-right,0px)); bottom:var(--usn-wb,60px); max-width:220px; text-align:right; font-size:10px; font-weight:500; line-height:1.200; color:#D9D3C4; opacity:.7; text-shadow:0 1px 2px rgba(0,0,0,.8); white-space:nowrap; pointer-events:none; transition:bottom .25s ease; }
 /* 명작관 · 스페셜: 조작 막대와 자막이 서명 위에서 시작한다. body 를 서명 높이만큼 줄이고 기준 틀로 만들면 position:fixed 요소가 모두 그 위로 올라간다(자막 띠 .mhud-cc 와 같은 방식). 3D 캔버스는 화면 전체를 그대로 쓴다 */
 html.usn-foot:not([data-usn="stardust-3d"],.ux-land){ overflow:hidden; }

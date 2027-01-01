@@ -277,7 +277,7 @@
 
   /* ───── 카테고리 색 ───── 값은 assets/theme-map.json 한 곳에서만 온다 */
   var MAP_URL = null, FADE = .4, map = null, asked = false, want = null, theme = null;   /* theme = { key, bg, dome, on } */
-  try { MAP_URL = new URL('theme-map.json?v=7', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=7'; }
+  try { MAP_URL = new URL('theme-map.json?v=8', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=8'; }
   /* CSS 의 ease = cubic-bezier(.25,.1,.25,1). 배경(CSS)과 비(캔버스)가 같은 순간에 같은 만큼 바뀐다 */
   function ease(x) {
     if (x <= 0) return 0; if (x >= 1) return 1;
@@ -337,7 +337,7 @@
       var st = D.createElement('style'), q = '.usan-bare[data-usan-logo-live]'; st.id = 'usanBareCss';
       st.textContent = ':where(.usan-bare){position:relative;display:inline-block;flex:none;width:2.667em;height:auto;aspect-ratio:64/56;vertical-align:middle}' + q + '{box-sizing:border-box;padding:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;overflow:visible;line-height:0}' +
         q + '>svg{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;overflow:visible;fill:none;stroke:var(--usan-line,#fff);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:var(--usan-shade,none)}' +
-        q + '>svg path{fill:none;stroke:var(--usan-line,#fff);stroke-width:3.2}' + q + '>svg path:first-child{fill:var(--usan-fill,none);fill-opacity:.6}' + q + '>svg path.uh{stroke:var(--usan-hand,#F4C95D);stroke-width:2.7}' + q + '>svg circle{fill:var(--usan-hand,#F4C95D);stroke:none}';
+        q + '>svg path{fill:none;stroke:var(--usan-line,#fff);stroke-width:var(--usan-w,3.2)}' + q + '>svg path:first-child{fill:var(--usan-fill,none);fill-opacity:.6}' + q + '>svg path.uh{stroke:var(--usan-hand,#F4C95D);stroke-width:2.7}' + q + '>svg circle{fill:var(--usan-hand,#F4C95D);stroke:none}' + q + '>svg :is(.uh,circle){display:var(--usan-hands,inline)}';
       D.head.insertBefore(st, D.head.firstChild);
     }
     host.classList.add('usan-bare'); if (!host.querySelector('svg')) host.insertAdjacentHTML('afterbegin', LINE);
