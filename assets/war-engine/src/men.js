@@ -11,7 +11,7 @@ const BONE = { pelvis: 0, torso: 1, head: 2, thighL: 3, shinL: 4, footL: 5, thig
 function bone(M, b, m) { const o = b * 12, a = (r, c) => M[o + r * 4 + c]; return m.set(a(2, 2), a(2, 1), -a(2, 0), a(2, 3), a(1, 2), a(1, 1), -a(1, 0), a(1, 3), -a(0, 2), -a(0, 1), a(0, 0), -a(0, 3), 0, 0, 0, 1); }
 /* L: [{x, z, yaw, sp 빠르기, pose 'A'|'B'|'C', run}] */
 export async function squad(C, L) {
-  const MO = window.USAN_MOTION; if (!MO || C.lite) return null; const G = (await C.model('gi')).parts, n = L.length, mat = C.mat('gi', { vary: 1, wet: 1, soak: 1, rim: 1.15, bump: .8, cap: 2.2 }), K = {};
+  const MO = window.USAN_MOTION; if (!MO) return null; const G = (await C.model('gi')).parts, n = L.length, mat = C.mat('gi', { vary: 1, wet: 1, soak: 1, rim: 1.15, bump: .8, cap: 2.2 }), K = {};
   const wade = MO.make('humanWalk', { stride: .92, lift: .17, lean: .17, arms: 'hold', bob: .020, sway: .034, twist: .07, sink: .05 }), run = MO.make('humanMarch', { stride: 1.42, lift: .17, lean: .30, bob: .030, sway: .022, sink: .07, push: .75, curl: .55 });
   const part = (g, w) => { const m = new InstancedMesh(G[g], mat, w); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; C.scene.add(m); return { m, n: 0 }; };
   Object.keys(BONE).forEach(b => { if (b !== 'torso' && b !== 'head') K[b] = part(b, n); }); ['A', 'B', 'C'].forEach(p => { const c = L.filter(q => q.pose === p).length; if (c) K['torso' + p] = part('torso' + p, c); }); ['A', 'B'].forEach((p, k) => { const c = L.filter((q, i) => i % 3 === 2 === !!k).length; if (c) K['head' + p] = part('head' + p, c); });
