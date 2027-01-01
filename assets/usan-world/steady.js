@@ -121,6 +121,14 @@ function softEnds(P, h) { /* 양 끝도 이웃과 섞는다 */ var X = softFree(
 /* 값 하나를 목표로 천천히: 빠르기 상한 v(1초), 느려지며 닿는다 */
 function glide(a, to, v, dt) { dt = Math.min(dt, .05); var d = (to - a) * (1 - Math.exp(-dt * 3)); return a + cl(d, -v * dt, v * dt); }
 
-root.USAN_STEADY = { version: '1.0', KIND: KIND, near: near, unwrap: unwrap, mix: mix, turn: turn, ease: ease, sway: sway, soft: soft, softFree: softFree, even: even, sample: sample, lane: lane, glide: glide, film: { lanes: lanes, space: space, code: code, patch: patch } };
+/* ═ 땅에 세우기(3D 무대) ═ h(x, z) 땅 높이 · L 앞뒤로 닿는 길이 · W 좌우 너비 · yaw 는 -z 를 앞으로 본 각도.
+   바퀴·궤도·발이 닿는 아홉 자리의 높이에 평면을 맞춘다. 시간을 쓰지 않으므로 되감아도 같고, 길이만큼 고르게 만들어져 잔 요철에 떨리지 않는다.
+   돌려주는 값: y 바닥 높이(모형의 바닥을 여기에 맞춘다) · pitch 코가 들린 각도 · roll 오른쪽이 들린 각도. max 를 넘는 기울기는 자른다 */
+function ground(h, x, z, yaw, L, W, max) { var fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = -fz, rz = fx, i, j, s = 0, p = 0, r = 0, v; for (i = -1; i < 2; i++) for (j = -1; j < 2; j++) { v = h(x + fx * i * L / 2 + rx * j * W / 2, z + fz * i * L / 2 + rz * j * W / 2); s += v; p += v * i; r += v * j; } var m = max == null ? .5 : max; return { y: s / 9, pitch: cl(Math.atan(p / 3 / L), -m, m), roll: cl(Math.atan(r / 3 / W), -m, m) }; }
+/* 모형의 가장 낮은 점(Box3)을 바닥에 0 으로: 한 번만 재어 둔다. T 는 three */
+function foot(T, o) { if (o.userData.foot == null) { var q = o.quaternion.clone(), b; o.quaternion.identity(); o.updateMatrixWorld(true); b = new T.Box3().setFromObject(o); o.userData.foot = o.position.y - b.min.y; o.quaternion.copy(q); } return o.userData.foot; }
+function stand(T, o, h, x, z, yaw, L, W) { var g = ground(h, x, z, yaw, L, W), u = foot(T, o), e = new T.Euler(g.pitch, yaw, g.roll, 'YXZ'), n; o.quaternion.setFromEuler(e); n = new T.Vector3(0, u, 0).applyQuaternion(o.quaternion); o.position.set(x + n.x, g.y + n.y, z + n.z); return g; }
+
+root.USAN_STEADY = { version: '1.1', ground: ground, stand: stand, KIND: KIND, near: near, unwrap: unwrap, mix: mix, turn: turn, ease: ease, sway: sway, soft: soft, softFree: softFree, even: even, sample: sample, lane: lane, glide: glide, film: { lanes: lanes, space: space, code: code, patch: patch } };
 if (typeof module !== 'undefined' && module.exports) module.exports = root.USAN_STEADY;
 })(typeof window !== 'undefined' ? window : this);
