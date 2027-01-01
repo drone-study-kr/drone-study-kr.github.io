@@ -56,7 +56,7 @@ html.uwb-4x2 #uwb .uwb-box.is-open:not(#_){ z-index:9550; } html.uwb-4x2 .usn-op
 /* 낮은 화면(가로로 누운 폰): 줄을 두 칸으로 */
 .usn-cap.flat .usn-opts:not(#_#_){ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 18px; } .usn-cap.flat .usn-opts:not(#_#_) :is([data-o="gfx"],.usn-ends){ grid-column:1/-1; } .usn-cap.flat .usn-opts:not(#_#_) [data-o="gfx"] + .usn-row + .usn-row{ border-top:1px solid rgba(255,255,255,.08); }
 @media (max-height:520px){ html.uwb-4x2:not(.ux-land) .usn-opts:not(#_#_){ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 18px; } html.uwb-4x2:not(.ux-land) .usn-opts:not(#_#_) :is([data-o="gfx"],.usn-ends){ grid-column:1/-1; } }
-/* 자막은 어느 화면에서도 양끝이 잘리지 않는다(S33): 늘 줄을 바꾸고, 글자 테두리까지 상자 안쪽 8px 여백에 둔다. 줄이 많으면 위로 늘어난다 */
+/* 자막은 어느 화면에서도 양끝이 잘리지 않는다(S37): 늘 줄을 바꾸고, 글자 테두리까지 상자 안쪽 8px 여백에 둔다. 줄이 많으면 위로 늘어난다 */
 html.usn-map body #mapbox #gvCap#gvCap .gv-cap-line{ box-sizing:border-box; max-width:100%; padding-inline:8px; white-space:normal !important; overflow-wrap:anywhere; text-overflow:clip !important; -webkit-line-clamp:4; line-clamp:4; flex:none; } html.usn-map body #mapbox #gvCap#gvCap{ max-width:calc(100% - 16px); overflow:visible; justify-content:flex-end; }
 /* 자막 크기(U.cs) */
 html.usn-cs body #mapbox #gvCap#gvCap{ zoom:var(--usn-cs,1); } html.usn-cs1.usn-dp.mv2 body #mapbox #gvCap#gvCap{ height:70px !important; } html.usn-cs1.usn-dp.mv2 body #mapbox #gvCap#gvCap .gv-cap-line{ -webkit-line-clamp:3 !important; } html.usn-cs #uwb .uwb-chip .uwb-body{ zoom:var(--usn-cs,1); }

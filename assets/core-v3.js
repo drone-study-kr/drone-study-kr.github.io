@@ -216,7 +216,7 @@ var USN=window.USN={ version:VERSION, clean:CLEAN, mode0:mode0, rs:'loading', er
   /* 낭독 MP3 슬롯. {nn}=두 자리 장면 번호, {n}=번호, {lang}=언어. 언어 칸이 없으면 "*" 칸을 쓴다 */
   /* 녹음이 실제로 말한 문장과 그 시각(EP.audio.cues.ko[장면] = [[시작,끝,한,영,일,번,간,(핀 번호)], …]). 자막과 지점 넘김이 이 표를 따른다. 표가 없는 편은 문장 수로 고르게 나눈다(규격 A03) */
   cues:function(i){ var c=EP.audio&&EP.audio.cues&&EP.audio.cues.ko, a=document.getElementById('docentAudio'); c=c&&c[i]; return c&&c.length&&a&&(a.getAttribute('src')||a.src)===USN.slot(i,'ko')?c:null; },
-  /* 해설을 중간에 멈춘 동안 참이다(규격 S33). 자막은 멈춘 문장에 그대로 머물고, 다시 누르면 그 자리부터 잇는다.
+  /* 해설을 중간에 멈춘 동안 참이다(규격 S37). 자막은 멈춘 문장에 그대로 머물고, 다시 누르면 그 자리부터 잇는다.
      끝까지 들었거나, 다른 장면으로 옮겼거나, 소리 없는 단계 재생을 시작하거나 끌어 옮기면 풀린다 */
   get hold(){ if(holdOff) return false; var a=doc.getElementById('docentAudio'), u; if(!a||!a.paused||a.ended||a.error||!(a.currentTime>.05)) return false; try{ u=USN.slot(ROME.cur(),'ko'); if(window.USAN_LANG_AUDIO) u=USAN_LANG_AUDIO.url(ROME.cur(),u); }catch(e){} return !!u&&(a.getAttribute('src')||a.src)===u; },
   set hold(v){ holdOff=!v; },
@@ -4326,7 +4326,7 @@ function audio(){ return $('#docentAudio'); }
 function speaking(){ var a=audio(), b=$('#docentBtn'); return !!(a&&!a.paused&&!a.ended&&b&&b.getAttribute('data-state')==='playing'); }
 function setStage(k){ var g=G(); if(!g) return; g.stage(k); info(); if(mode==='watch'&&views.watch!=='all'&&!speaking()) capStage(k); }
 function capStage(k){
-  if(!is3d()) return; var L=($('#gvCap')||{getAttribute:function(){}}).getAttribute('lang')||root.getAttribute('lang')||'ko', D=window.USAN_DGATE; if(USN.hold||D&&(D.says?D.says(L):D.on&&D.on(ROME.cur()))) return;   /* 단계 재생 중인 자막은 그 단계의 글이 맡는다. 핀 이름을 잠깐 써 넣으면 자막이 깜빡인다(규격 S33) */
+  if(!is3d()) return; var L=($('#gvCap')||{getAttribute:function(){}}).getAttribute('lang')||root.getAttribute('lang')||'ko', D=window.USAN_DGATE; if(USN.hold||D&&(D.says?D.says(L):D.on&&D.on(ROME.cur()))) return;   /* 단계 재생 중인 자막은 그 단계의 글이 맡는다. 핀 이름을 잠깐 써 넣으면 자막이 깜빡인다(규격 S37) */
   var S=ROME.scene(ROME.cur(),L), p=S&&S.pins[k], c=$('#gvCapMain'), c2=$('#gvCapSub');
   if(p&&c){ c.textContent=p.name; if(c2) c2.hidden=true; later(); }
 }
@@ -10558,7 +10558,7 @@ ready(function(){
       }
       /* 순차 공개 중에는 지금 단계의 설명을 두 줄씩 */
       if (!VC && window.USAN_DGATE && USAN_DGATE.cap){ var gc = USAN_DGATE.cap(langMain); if (gc != null && !(selId && !playing)){ main = gc; if (S2) sub = USAN_DGATE.cap(lang2) || ''; } else { var gf = playing ? clamp(gvA.currentTime / gvA.duration, 0, .9999) * parts.length % 1 : null; main = USAN_DGATE.fit(main, gf, langMain); if (sub) sub = USAN_DGATE.fit(sub, gf == null ? 0 : gf, lang2); } }
-      /* 단계 재생 중에는 그 단계의 글만 둔다. 다음 글을 이어 붙였다가 곧바로 지우면 자막이 번갈아 바뀐다(규격 S33) */
+      /* 단계 재생 중에는 그 단계의 글만 둔다. 다음 글을 이어 붙였다가 곧바로 지우면 자막이 번갈아 바뀐다(규격 S37) */
       var gl = function(s){ return String(s && s.lede || '').replace(/<[^>]+>/g, ''); }; if (!playing && !selId && window.USAN_DGATE){ if (USAN_DGATE.says){ var sy = USAN_DGATE.says(langMain); if (sy){ main = sy; if (S2) sub = USAN_DGATE.says(lang2) || ''; } } else if (!USAN_DGATE.cap && !USAN_DGATE.caption && USAN_DGATE.on && USAN_DGATE.on(i) && USAN_DGATE.state().on && gl(S)){ main = gl(S); if (S2) sub = gl(S2); } }
       var sig = main + '\u0001' + sub;
       if (sig !== gvCapLast){
