@@ -1042,6 +1042,8 @@ def umbrella_static(R, root):
 
 
 # 서명 고정(H04). 자막을 짧게 · 1 · 2 · 3배로 바꾸고 숨기며 자리를 잰다. 서명을 가리는 글자와 단추도 찾는다
+# 지도의 서명은 [전체화면] [화면 회전]과 한 묶음(.usn-wz) 안에 선다(S01). 그때는 묶음이 화면에 고정(fixed)돼 있어야 하고, 서명은 그 안에서 제자리(static)여야 한다. 그 밖의 쪽은 서명 자신이 fixed 여야 한다
+WM_POS = "(w => { const z = w.parentElement, p = getComputedStyle(w).position; return z && z.matches('.usn-wz') ? (p === 'static' && getComputedStyle(z).position === 'fixed' ? 'fixed' : p + '(묶음 ' + getComputedStyle(z).position + ')') : p; })"
 WM_JS = r"""() => { const s = document.querySelector('.usn-wm'); if (!s) return null; const a = s.getBoundingClientRect(), W = innerWidth, H = innerHeight, c = getComputedStyle(s), u = s.querySelector('[data-usan-live]');
   const op = e => { let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const k = getComputedStyle(n); if (k.visibility === 'hidden' || k.display === 'none') return 0; o *= +k.opacity; } return o; };
   const hit = []; for (const e of document.querySelectorAll('button,input,#gvCap *,#cap,#card *,.uwb-chip *,#hint,#dock *,footer *')) { if (s.contains(e) || e.closest('#usLoader') || !e.getClientRects().length) continue;
@@ -1050,7 +1052,7 @@ WM_JS = r"""() => { const s = document.querySelector('.usn-wm'); if (!s) return 
       const x0 = Math.max(l, a.left), x1 = Math.min(r, a.right), y0 = Math.max(t, a.top), y1 = Math.min(b, a.bottom); if (x1 - x0 < 1 || y1 - y0 < 1 || op(e) < .1) continue;
       const p = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2); if (p && !s.contains(p) && !p.contains(e) && !e.contains(p) && getComputedStyle(e).pointerEvents !== 'none') continue;      /* 막대 뒤로 지나가는 본문 */
       hit.push((e.id ? '#' + e.id : e.tagName.toLowerCase()) + ' ' + (e.textContent || '').trim().slice(0, 14)); break; } }
-  const rings = [a.left, a.top, a.right, a.bottom].map(v => Math.round(v * 10) / 10); return { at: rings, r: W - a.right, b: H - a.bottom, pos: c.position, seen: op(s), rain: u ? u.getAttribute('data-usan-live') : '', hit: [...new Set(hit)].slice(0, 4) }; }"""
+  const rings = [a.left, a.top, a.right, a.bottom].map(v => Math.round(v * 10) / 10); return { at: rings, r: W - a.right, b: H - a.bottom, pos: WM_POS(s), seen: op(s), rain: u ? u.getAttribute('data-usan-live') : '', hit: [...new Set(hit)].slice(0, 4) }; }""".replace('WM_POS', WM_POS)
 # 재생 중인 작품은 자막을 곧 다시 쓴다. 지도는 원래 자막 글(#gvCapMain)을 잠깐 감추고 같은 자리에 같은 글꼴의 시험 글을 세운다.
 # 그 밖의 편은 글이 바뀌면 시험 글로 되돌리되, 서로 끝없이 되쓰지 않게 50ms 에 40번까지만 한다. 돌려주는 값은 자막의 높이(줄 수가 정말 바뀌었는지 본다)
 WM_CAP = """async n => { if (window.__sgT) { __sgT.disconnect(); clearInterval(window.__sgI); } const m = document.querySelector('#gvCapMain'), old = document.querySelector('#sgCap'); if (old) old.remove(); if (m) m.style.removeProperty('display'); if (n === null) return 0;
@@ -1880,13 +1882,14 @@ BAR_JS = """() => { const out = {}, W = innerWidth, H = innerHeight;
     v = v && o > .5; const t = v && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
     return { v, h: r.height, hit: !!t && (e === t || e.contains(t)), inside: r.left >= -1 && r.top >= -1 && r.right <= W + 1 && r.bottom <= H + 1, box: [r.x, r.y, r.width, r.height].map(Math.round) }; };
   const q = s => see(document.querySelector(s));
-  out.sign = q('.usn-wm'); out.play = q('#gvPlay'); out.fold = q('.usn-dfold'); out.top = q('.usn-tfold'); out.head = q('.top'); out.cap = q('.usn-cap');
+  out.sign = q('.usn-wz') || q('.usn-wm'); out.play = q('#gvPlay'); out.fold = q('.usn-dfold'); out.top = q('.usn-tfold'); out.head = q('.top'); out.cap = q('.usn-cap');
   out.tf = document.documentElement.classList.contains('usn-tf'); out.headRow = !!document.querySelector('.usn-cap .usn-opts [data-o=head]');   /* 2027-01-01 지도 메뉴 개편: 상단 접기 단추와 ⚙ 패널의 '상단 바' 줄은 없다 */
   out.shape = ['#gvFooter', '.usn-now', '#steps', '#uxPlayGauge', '#uxAudioBtn', '#gvPrev', '#gvPlay', '#gvNext', '#docentRateBtn', '.usn-dfold'].map(k => { const x = q(k); return k + ' ' + (x && x.v ? x.box.join(',') : '없음'); }); return out; }"""
 
 
 def corner(d, w, h):
-    """접기 단추는 오른쪽 아래 모서리에 선다. 모서리의 맨 끝은 고정된 서명 자리라, 세로 화면은 서명 바로 위, 그 밖은 서명 바로 왼쪽이다"""
+    """접기 단추는 오른쪽 아래 모서리에 선다. 모서리의 맨 끝은 고정된 서명 자리라, 세로 화면은 서명 바로 위, 그 밖은 서명 바로 왼쪽이다.
+    지도에서는 서명과 [전체화면] [화면 회전]이 한 묶음(.usn-wz)이므로 묶음의 위와 왼쪽으로 잰다"""
     x, y, bw, bh = d['fold']['box']
     s = d['sign']['box'] if d.get('sign') and d['sign']['v'] else [w, h, 0, 0]
     if w < h:
@@ -2138,9 +2141,9 @@ SIZE_JS = """() => { const h = document.querySelector('#descHead'), out = []; if
 GEAR_JS = """() => { const g = document.querySelector('.usn-cap .usn-gear-b, #uwb .uwb-box .usn-gear-b'); if (!g) return null; const r = g.getBoundingClientRect(), m = document.querySelector('#mapbox'), q = m && m.getBoundingClientRect(), h = document.querySelector('.top');
   const top = q ? Math.max(q.top, h && h.getClientRects().length ? h.getBoundingClientRect().bottom : 0) : 0; return { t: r.top - top, r: (q ? q.right : innerWidth) - r.right, head: !!g.closest('.in-top') }; }"""
 SIGN_JS = """() => { const w = document.querySelector('.usn-wm'), out = []; if (!w) return ['서명(.usn-wm)이 없음']; const c = getComputedStyle(w), u = w.querySelector('.usn-umb'), pa = u && u.querySelector('path'), pc = pa && getComputedStyle(pa), s = document.querySelector('.usn-src'), a = w.getBoundingClientRect(), b = s && s.getBoundingClientRect();
-  if (c.position !== 'fixed') out.push('position 이 ' + c.position); if (parseFloat(c.borderTopWidth) || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none') out.push('테두리나 바탕이 있음');
+  const at = WM_POS(w); if (at !== 'fixed') out.push('position 이 ' + at); if (parseFloat(c.borderTopWidth) || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.backgroundImage !== 'none') out.push('테두리나 바탕이 있음');
   if (!u || !u.querySelector('canvas') || !/^(on|paused|still)$/.test(u.getAttribute('data-usan-live'))) out.push('우산에 0·1 비가 없음'); const rgb = v => { const m = (v || '').match(/[\\d.]+/g) || []; return [m.slice(0, 3).map(x => (+x).toString(16).padStart(2, '0')).join(''), m.length > 3 ? +m[3] : 1]; }, cat = getComputedStyle(document.documentElement).getPropertyValue('--usn-cat').trim().toLowerCase(), t = w.querySelector('b'), tc = t && getComputedStyle(t); if (!pc || !cat || '#' + rgb(pc.fill)[0] !== cat || Math.abs(pc.fillOpacity - .6) > .01) out.push('우산 안쪽 ' + (pc ? pc.fill + ' ' + pc.fillOpacity : '없음') + ' ≠ 작품 색 ' + (cat || '없음') + ' 60%'); if (!pc || rgb(pc.stroke)[0] !== 'd3d7de' || Math.abs(rgb(pc.stroke)[1] * pc.strokeOpacity - .55) > .01) out.push('우산 선 ' + (pc ? pc.stroke : '없음') + ' ≠ #D3D7DE 55%'); if (u && [...u.querySelectorAll('.uh,circle')].some(e => e.getClientRects().length)) out.push('시곗바늘이 보임'); if (!tc || rgb(tc.color)[0] !== 'd3d7de' || tc.opacity < .45 || tc.opacity > .55 || tc.fontWeight !== '700' || +c.opacity !== 1) out.push('글씨가 연회색 45~55%가 아님(' + (tc ? tc.color + ' ' + tc.opacity + ' 굵기 ' + tc.fontWeight : '없음') + ')'); if (w.querySelector('small')) out.push('경계 자료 출처가 서명 안에 있음');
-  if (b && b.width && a.left < b.right && b.left < a.right && a.top < b.bottom - .5 && b.top < a.bottom - .5) out.push('경계 자료 출처와 겹침'); return out; }"""
+  if (b && b.width && a.left < b.right && b.left < a.right && a.top < b.bottom - .5 && b.top < a.bottom - .5) out.push('경계 자료 출처와 겹침'); return out; }""".replace('WM_POS', WM_POS)
 
 
 def gear_bad(g, want=12):
@@ -5322,6 +5325,10 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     lit = lambda *v: luma_judge([(i, x) for i, x in enumerate(v)])
     if [len(lit(120, 121, 3, 122, 121)), len(lit(60, 61, 30, 60, 61)), len(lit(60, 61, 130, 60, 61)), len(lit(90, 90, 30, 30, 30)), len(lit(60, 66, 73, 80, 74, 66, 60))] != [1, 1, 1, 1, 0]:
         miss.append('V02 검은 프레임·휘도 급변 판정')
+    fold = lambda box, sign: dict(fold=dict(box=box), sign=dict(box=sign, v=True))
+    if [corner(fold([342, 740, 44, 44], [63, 794, 315, 40]), 390, 844), corner(fold([465, 345, 44, 44], [517, 340, 315, 40]), 844, 390),      # 묶음 바로 위 · 바로 왼쪽
+            corner(fold([342, 700, 44, 44], [63, 794, 315, 40]), 390, 844), corner(fold([672, 345, 44, 44], [517, 340, 315, 40]), 844, 390)] != [True, True, False, False]:   # 떨어져 있음 · 묶음의 단추를 덮음
+        miss.append('S09 접기 단추 자리 판정')
     if not all(tl):
         miss.append('T03~T07 읽기 규칙 %s' % tl)
     if re.search(r'나쁜 지도.*\[T0[3-7]\].*(?:정상 도시|영상 s 1610)', txt):
