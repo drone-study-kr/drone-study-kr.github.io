@@ -250,8 +250,8 @@
    }
   },
   "kholby": {
-   "lon": 81.05,
-   "lat": 24.95,
+   "lon": 81.2,
+   "lat": 25.04,
    "tier": "imagined",
    "name": {
     "ko": "콜비",
@@ -394,11 +394,11 @@
     "zh-CN": "旧金山"
    },
    "basis": {
-    "ko": "대륙횡단철도가 시작되는 실제 도시입니다. 기차는 맞은편 오클랜드에서 떠납니다.",
-    "en": "A real city at the end of the transcontinental railroad. The train leaves from Oakland across the bay.",
-    "ja": "大陸横断鉄道の起点となる実在の都市です。列車は対岸のオークランドから出ます。",
-    "zh-TW": "橫貫大陸鐵路起點的真實城市。火車從對岸的奧克蘭出發。",
-    "zh-CN": "横贯大陆铁路起点的真实城市。火车从对岸的奥克兰出发。"
+    "ko": "태평양을 건넌 배가 닿는 실제 항구입니다. 대륙을 건너는 기차는 만 건너편 오클랜드에서 떠납니다.",
+    "en": "A real port where ships arrive from across the Pacific. The train across the continent leaves from Oakland, on the other side of the bay.",
+    "ja": "太平洋を渡った船が着く実在の港です。大陸を横断する列車は、湾の対岸のオークランドから出ます。",
+    "zh-TW": "橫渡太平洋的船隻抵達的真實港口。橫貫大陸的火車從海灣對岸的奧克蘭出發。",
+    "zh-CN": "横渡太平洋的船只抵达的真实港口。横贯大陆的火车从海湾对岸的奥克兰出发。"
    }
   },
   "medicine": {
@@ -694,7 +694,7 @@
     {
      "mode": "imagined",
      "tier": "imagined",
-     "pts": [[80.8, 24.55], [81.05, 24.95], [81.5, 25.2]]
+     "pts": [[80.8, 24.55], [81.2, 25.04], [81.5, 25.2]]
     }
    ]
   },

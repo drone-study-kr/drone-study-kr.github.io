@@ -260,8 +260,8 @@
    }
   },
   "bridge": {
-   "lon": 111.93,
-   "lat": 30.74,
+   "lon": 111.8,
+   "lat": 30.86,
    "tier": "inferred",
    "name": {
     "ko": "장판교",
@@ -271,11 +271,11 @@
     "zh-CN": "长坂桥"
    },
    "basis": {
-    "ko": "장비가 물을 끼고 다리를 끊었다는 기록은 정사에 있습니다. 다리의 자리는 알 수 없습니다.",
-    "en": "The histories do record Zhang Fei holding the river and breaking the bridge. Where it stood is unknown.",
-    "ja": "張飛が川を盾に橋を断ったことは正史にあります。橋の位置は分かりません。",
-    "zh-TW": "張飛據水斷橋見於正史，橋的位置已不可知。",
-    "zh-CN": "张飞据水断桥见于正史，桥的位置已不可知。"
+    "ko": "장비가 물을 끼고 다리를 끊었다는 기록은 정사에 있습니다. 당양 북쪽 강가라는 전승이 있지만 다리의 자리는 확인되지 않았습니다.",
+    "en": "The histories record Zhang Fei holding the river and breaking the bridge. Tradition puts it on a riverbank north of Dangyang, but the site is unconfirmed.",
+    "ja": "張飛が川を盾に橋を断ったことは正史にあります。当陽の北の川辺と伝わりますが、橋の位置は確かめられていません。",
+    "zh-TW": "張飛據水斷橋見於正史。相傳橋在當陽城北的河邊，但位置尚未得到證實。",
+    "zh-CN": "张飞据水断桥见于正史。相传桥在当阳城北的河边，但位置尚未得到证实。"
    }
   },
   "hanjin": {
@@ -347,11 +347,11 @@
     "zh-CN": "大雾中的江面"
    },
    "basis": {
-    "ko": "짚을 실은 배로 화살을 얻은 이야기는 소설이 지어낸 것입니다. 정사에는 없습니다.",
-    "en": "The boats of straw that gather arrows are the novel’s invention. The histories have no such event.",
-    "ja": "わら束の船で矢を得る話は小説の創作です。正史にはありません。",
-    "zh-TW": "草船借箭是小說的虛構，正史沒有記載。",
-    "zh-CN": "草船借箭是小说的虚构，正史没有记载。"
+    "ko": "짚을 실은 배로 화살을 얻은 이야기는 소설의 창작입니다. 손권의 배가 화살을 맞은 비슷한 일화가 유수 싸움에 전합니다.",
+    "en": "The boats of straw that gather arrows are the novel’s invention. A similar story, of Sun Quan’s boat struck by arrows, is told of the fighting at Ruxu.",
+    "ja": "わら束の船で矢を得る話は小説の創作です。孫権の船が矢を受けた似た逸話が、濡須の戦いに伝わります。",
+    "zh-TW": "草船借箭是小說的虛構。濡須之戰中流傳著孫權的船中箭的類似故事。",
+    "zh-CN": "草船借箭是小说的虚构。濡须之战中流传着孙权的船中箭的类似故事。"
    }
   },
   "altar": {
@@ -423,11 +423,11 @@
     "zh-CN": "华容道"
    },
    "basis": {
-    "ko": "조조가 이 길로 물러난 것은 기록에 있습니다. 관우가 길을 막았다가 놓아준 일은 소설의 이야기입니다.",
-    "en": "Cao Cao’s retreat by this road is recorded. Guan Yu blocking the way and letting him pass is from the novel.",
-    "ja": "曹操がこの道で退いたことは記録にあります。関羽が道をふさぎ、見逃す話は小説のものです。",
-    "zh-TW": "曹操由此路撤退見於記載。關羽攔路又放行，是小說情節。",
-    "zh-CN": "曹操由此路撤退见于记载。关羽拦路又放行，是小说情节。"
+    "ko": "조조가 이 길로 물러난 것은 기록에 있습니다. 길의 자리는 여러 곳이 주장합니다. 관우가 막았다가 놓아준 일은 소설의 이야기입니다.",
+    "en": "Cao Cao’s retreat by this road is recorded, but several places claim to be the site. Guan Yu blocking the way and letting him pass is from the novel.",
+    "ja": "曹操がこの道で退いたことは記録にあります。道の場所は複数の地が名乗りを上げています。関羽が道をふさぎ、見逃す話は小説のものです。",
+    "zh-TW": "曹操由此路撤退見於記載。道路的位置有多個地方各執一說。關羽攔路又放行，是小說情節。",
+    "zh-CN": "曹操由此路撤退见于记载。道路的位置有多个地方各执一说。关羽拦路又放行，是小说情节。"
    }
   },
   "jiangling": {
@@ -627,7 +627,7 @@
     {
      "mode": "land",
      "tier": "inferred",
-     "pts": [[111.82, 30.84], [111.93, 30.74]]
+     "pts": [[111.82, 30.84], [111.8, 30.86]]
     }
    ]
   },
@@ -675,7 +675,7 @@
     {
      "mode": "land",
      "tier": "inferred",
-     "pts": [[111.93, 30.74], [112.2, 30.76], [112.5, 30.85]]
+     "pts": [[111.8, 30.86], [112.2, 30.76], [112.5, 30.85]]
     },
     {
      "mode": "sea",

@@ -6,6 +6,7 @@ B 스포일러 새로 연 상태에서 아직 열지 않은 장소·인물·장�
 C 밤      밝기 25·30·40 %, 0.033초 사이 밝기 변화, 카메라 빠르기, 소리 크기 변화
 E 여러 화면 태블릿·폴드·노트북·와이드 PC 여섯 크기에서 A 와 같은 검사(한국어·영어)
 D 조작    뒤로 가기, ▶ 한 번에 소리, 촬영 화면, 동작 줄이기
+F 근거 글 장소 48곳을 눌러 연 글이 넘치지 않는지, 닫기 × 의 자리와 동작 (세 화면 × 5개국어, 나머지 여섯 크기 × 한국어·영어)
 """
 import json,os,sys,threading,functools,http.server,io
 import numpy as np
@@ -145,8 +146,29 @@ def partD(pw):
     b,p=start(pw,390,844,'?lang=ko',reduced_motion='reduce');p.evaluate('LITERARY.open(1)');p.wait_for_timeout(700);a=p.evaluate('LITERARY.engine.state().cam');p.wait_for_timeout(900);c=p.evaluate('LITERARY.engine.state().cam')
     if a!=c:ng('동작 줄이기에서 카메라가 움직임')
     b.close()
+def partF(pw):
+    """장소를 눌러 근거 글을 연 상태. 글이 넘치지 않고, 이름 줄이 한 줄이고, 닫기 × 의 누르는 자리가 44px 이다"""
+    n=0;JS="""x=>{const c=()=>document.querySelector('#chips [data-place="'+x+'"]');if(!c())return null;c().click();const t=document.querySelector('#txt'),l=t.querySelector('.lab'),k=t.querySelector('.back'),r=k.getBoundingClientRect();
+const at=(a,b)=>document.elementFromPoint(a,b)===k,o=[t.scrollHeight-t.clientHeight,t.scrollWidth-t.clientWidth,l.getBoundingClientRect().height/parseFloat(getComputedStyle(t).lineHeight),t.innerText,r.width>=44&&r.height>=44&&at(r.left+2,r.top+2)&&at(r.right-2,r.bottom-2)];k.click();o.push(!document.querySelector('#txt .back'));return o}"""
+    for w,h in SIZES+WIDE:
+        b,p=start(pw,w,h);p.evaluate('LITERARY.engine.stop()')
+        for bk,d in BOOKS.items():
+            p.evaluate('b=>LITERARY.read(b,{instant:true})',bk)
+            for l in LANGS if (w,h) in SIZES else ['ko','en']:
+                p.evaluate('l=>LITERARY.lang(l)',l);seen=set()
+                for i,s in enumerate(d['scenes']):
+                    for x in [s['place'],*s['also']]:
+                        if x in seen:continue
+                        seen.add(x);n+=1;p.evaluate('i=>LITERARY.open(i,{instant:true})',i);r=p.evaluate(JS,x);at=f'{w}×{h} {l} {bk} {x}'
+                        if not r or d['places'][x]['basis'][l] not in r[3]:ng(at,'근거 글이 뜨지 않음');continue
+                        if r[0]>1 or r[1]>1:ng(at,'근거 글 넘침',r[0],r[1],'px')
+                        if r[2]>1.6:ng(at,'이름 줄이 두 줄')
+                        if not r[4]:ng(at,'닫기 × 의 누르는 자리가 44px 이 아님')
+                        if not r[5]:ng(at,'× 를 눌러도 근거 글이 닫히지 않음')
+        b.close()
+    note.append(f'F 근거 글: {n}개')
 if __name__=='__main__':
-    only=[x for x in sys.argv[1:] if x in 'ABCDE'] or list('ABCDE')
+    only=[x for x in sys.argv[1:] if x in 'ABCDEF'] or list('ABCDEF')
     with sync_playwright() as pw:
         for k in only:globals()['part'+k](pw);print(k,'끝 · 위반',len(bad),flush=True)
     for x in note:print('·',x)

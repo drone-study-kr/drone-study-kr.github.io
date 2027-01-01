@@ -2,7 +2,7 @@
    스포일러: 아직 열지 않은 장면의 제목·장소·인물은 화면(숨은 요소와 읽어 주기 글 포함)에 넣지 않는다. 눈금은 점으로만 둔다 */
 (function(w,d){
 'use strict';
-var $=function(s){ return d.querySelector(s); }, root=d.documentElement, Q=new URLSearchParams(location.search), CLEAN=Q.get('clean')==='1', V='?v=1';
+var $=function(s){ return d.querySelector(s); }, root=d.documentElement, Q=new URLSearchParams(location.search), CLEAN=Q.get('clean')==='1', V='?v=2';
 var LANGS=[['ko','한국어'],['en','English'],['ja','日本語'],['zh-TW','繁體'],['zh-CN','简体']], KEY='literary_atlas_v1';
 var UI={},IDS=[],BOOKS={},bk=null,E=null,at=0,max=0,view=null,ask=0,playing=false,playT=0,night=false,sleepAt=0,asleep=false,idleT=0,gear=null,note=null;
 var S={book:'odyssey',read:{},bright:30,timer:30,onward:false,auto:true,size:100,mute:false}; try{ Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
@@ -41,7 +41,7 @@ function card(){
   $('#chips').innerHTML=ids.map(function(p){ return '<button type="button" data-place="'+p+'" aria-pressed="'+(view==='place:'+p)+'">'+glyph(bk.places[p].tier)+esc(L(bk.places[p].name))+'</button>'; }).join('')+s.cast.map(function(c){ return '<span class="tok'+(seen[c]?'':' new')+'">'+face(c)+esc(L(bk.cast[c].name))+'</span>'; }).join('');
   $('#ttl').textContent=L(s.title); var x=$('#txt'),h;
   if(ask) h='<p>'+esc(T('jump',{n:ask}))+'</p><div class="ask"><button type="button" data-do="all">'+esc(T('jumpY',{n:ask}))+'</button><button type="button" data-do="one">'+esc(T('jumpN'))+'</button></div>';
-  else if(view){ var v=view.split(':'),t=v[0]==='tier'?v[1]:bk.places[v[1]].tier; h='<p class="lab">'+glyph(t)+esc(v[0]==='tier'?T(t):L(bk.places[v[1]].name)+' · '+T(t))+'</p><p>'+esc(v[0]==='tier'?T(t+'_d'):L(bk.places[v[1]].basis))+'</p><button type="button" class="back" data-do="back">'+esc(T('story'))+'</button>'; }
+  else if(view){ var v=view.split(':'),t=v[0]==='tier'?v[1]:bk.places[v[1]].tier; h='<p class="lab">'+glyph(t)+esc(v[0]==='tier'?T(t):L(bk.places[v[1]].name)+' · '+T(t))+'<button type="button" class="back" data-do="back" aria-label="'+esc(T('story'))+'" title="'+esc(T('story'))+'">×</button></p><p>'+esc(v[0]==='tier'?T(t+'_d'):L(bk.places[v[1]].basis))+'</p>'; }
   else h='<p>'+esc(L(s.text))+'</p>';
   x.innerHTML=h; x.scrollTop=0;
 }

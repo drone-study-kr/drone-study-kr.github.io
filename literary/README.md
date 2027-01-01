@@ -15,7 +15,7 @@
 | `data/geo/<책>.webp` | R 높이 · G 물가까지의 거리 · B 음영. `tools/bake_geo.py`가 굽는다 |
 | `audio/*.mp3` | 배경 소리 3종. `tools/make_ambience.py`가 합성한다. 낭독이 아니다 |
 | `tools/check_data.py` | 빈칸, 언어 섞임, 배의 길은 물 위·걷는 길은 땅 위, 글의 스포일러 |
-| `tools/qa.py` | 화면 겹침·넘침, 화면의 스포일러, 밤 밝기·섬광·카메라 빠르기, 소리, 뒤로 가기 |
+| `tools/qa.py` | 화면 겹침·넘침, 화면의 스포일러, 밤 밝기·섬광·카메라 빠르기, 소리, 뒤로 가기, 장소 근거 글의 넘침과 닫기 |
 
 공용 파일은 고치지 않고 불러 쓰기만 한다: `assets/vendor/three-r170`, `assets/shell/usn-back·head·shell·note`, `assets/usannote-logo-live.js`, `assets/3d-lite/fonts`.
 

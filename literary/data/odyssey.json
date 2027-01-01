@@ -395,11 +395,11 @@
     "zh-CN": "马勒亚角"
    },
    "basis": {
-    "ko": "펠로폰네소스 남동쪽 끝의 실제 곶입니다. 여기까지가 지도에서 확인되는 마지막 바다입니다.",
-    "en": "A real cape at the southeastern tip of the Peloponnese, and the last point that can be checked on a map.",
-    "ja": "ペロポネソス半島南東端の実在する岬です。地図で確かめられる海はここまでです。",
-    "zh-TW": "伯羅奔尼撒半島東南端的真實海角。能在地圖上核實的海域到此為止。",
-    "zh-CN": "伯罗奔尼撒半岛东南端的真实海角。能在地图上核实的海域到此为止。"
+    "ko": "펠로폰네소스 남동쪽 끝의 실제 곶입니다. 이곳에서 바람에 밀린 뒤로는 길을 지도에서 확인할 수 없습니다.",
+    "en": "A real cape at the southeastern tip of the Peloponnese. Once the wind drives the ships off course here, the route can no longer be checked on a map.",
+    "ja": "ペロポネソス半島南東端の実在する岬です。ここで風に流されてからの道のりは、地図で確かめられません。",
+    "zh-TW": "伯羅奔尼撒半島東南端的真實海角。船隊在這裡被風吹離航線，此後的路線無法在地圖上核實。",
+    "zh-CN": "伯罗奔尼撒半岛东南端的真实海角。船队在这里被风吹离航线，此后的路线无法在地图上核实。"
    }
   },
   "lotus": {
@@ -433,11 +433,11 @@
     "zh-CN": "独眼巨人的洞穴"
    },
    "basis": {
-    "ko": "시칠리아 동쪽 해안이라는 후대 전승을 따랐습니다. 시에는 섬 이름이 나오지 않습니다.",
-    "en": "Follows a later tradition placing it on the east coast of Sicily. The poem never names the land.",
-    "ja": "シチリア東岸とする後世の伝承に従いました。詩には地名が出てきません。",
-    "zh-TW": "依照後世所傳的西西里東海岸。詩中並未寫出地名。",
-    "zh-CN": "依照后世所传的西西里东海岸。诗中并未写出地名。"
+    "ko": "기원전 5세기 작가들부터 시칠리아로 보아 왔습니다. 시에는 섬 이름이 나오지 않습니다.",
+    "en": "Writers have placed it in Sicily since the fifth century BC. The poem never names the land.",
+    "ja": "紀元前5世紀の作家たちから、シチリアとされてきました。詩には地名が出てきません。",
+    "zh-TW": "從西元前5世紀的作家起，就有人認為在西西里。詩中並未寫出地名。",
+    "zh-CN": "从公元前5世纪的作家起，就有人认为在西西里。诗中并未写出地名。"
    }
   },
   "aeolia": {
@@ -471,11 +471,11 @@
     "zh-CN": "莱斯特律戈涅斯人的港湾"
    },
    "basis": {
-    "ko": "낮과 밤의 길이 맞닿는 곳이라고만 적혀 있습니다. 지도에 맞는 자리가 없습니다.",
-    "en": "Described only as a place where the paths of night and day meet. Nothing on the map fits.",
-    "ja": "昼と夜の道が触れ合う場所とだけ書かれています。地図に当てはまる場所はありません。",
-    "zh-TW": "只寫著那裡晝與夜的道路相接。地圖上沒有相符的地方。",
-    "zh-CN": "只写着那里昼与夜的道路相接。地图上没有相符的地方。"
+    "ko": "고대에는 시칠리아, 근대에는 사르데냐와 코르시카가 후보로 나왔습니다. 시의 설명만으로는 자리를 정할 수 없습니다.",
+    "en": "Ancient writers proposed Sicily, modern ones Sardinia and Corsica. The poem’s description alone cannot settle the place.",
+    "ja": "古代にはシチリア、近代にはサルデーニャとコルシカが候補に挙がりました。詩の描写だけでは場所を決められません。",
+    "zh-TW": "古代有人認為在西西里，近代又有人提出薩丁尼亞島和科西嘉島。僅憑詩中的描寫無法確定位置。",
+    "zh-CN": "古代有人认为在西西里，近代又有人提出撒丁岛和科西嘉岛。仅凭诗中的描写无法确定位置。"
    }
   },
   "aeaea": {
