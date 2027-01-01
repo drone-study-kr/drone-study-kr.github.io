@@ -40,11 +40,14 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <meta name="twitter:image" content="https://usannote.com/assets/og/moneypower-3d.jpg?v=20270101m">
 <link rel="icon" type="image/svg+xml" href="icons/favicon-bv6.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-bv6.png">
-<link rel="stylesheet" href="assets/usannote-3d/player.css">
-<link rel="stylesheet" href="assets/usannote-3d/lang.css?v=1.0">
+<link rel="stylesheet" href="assets/usannote-3d/player.css?v=1.1">
+<link rel="stylesheet" href="assets/usannote-3d/lang.css?v=1.1">
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
+<script src="assets/usan-world/motion.js?v=1.2"></script>
+<script src="assets/usannote-3d/film-walk.js?v=1.0"></script>
 <script src="assets/usannote-3d/lang.js?v=1.4" data-film="moneypower"></script>
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
+<script>/* GA4 G-DPLG5FZYPV */if(!window.__usnGA){window.__usnGA=1;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','G-DPLG5FZYPV');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-DPLG5FZYPV';document.head.appendChild(g);}</script>
 </head>
 <body>
 <div id="u3d-stage"><canvas id="c" width="1920" height="1080" role="img" aria-label="돈의 권력 이동사 3D 지구본"></canvas></div>
@@ -505,6 +508,7 @@ var hdr=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color
 var IF=hdr?gl.RGBA16F:gl.RGBA8,TY=hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE;
 
 var PR={};
+USN_WALK.patch(SH);   /* 걷고 달리는 부대: assets/usannote-3d/film-walk.js */
 function compile(type,src,name){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(name+': '+gl.getShaderInfoLog(s));return s;}
 Object.keys(SH).forEach(function(k){
@@ -686,6 +690,7 @@ function off(lon,lat,x,y){return[lon+x/Math.cos(lat*RAD),lat+y];}
    ============================================================ */
 var ICON={coin:0,ingot:1,galleon:2,ship:2,steamer:3,camel:4,bank:5,note:6,digital:7,galley:8,dot:9},
     COL=Object.assign({gold:GOLD,ivory:IVORY,crimson:CRIM,teal:[.55,.82,.90],steel:[.66,.72,.82],sand:[.86,.70,.48],spice:[1,.74,.26],silver:[.80,.90,1],char:[.34,.20,.13]},TL.colors||{});
+var WALK=USN_WALK.make(gl,ICON,{camel:'bactrian'});
 var RINGS=[],ROADS=[],ARROWS=[],SPOTS=[],EMB=[],UNO=[],SETS=[];
 function col(c){return Array.isArray(c)?c:COL[c]||IVORY;}
 function sfx(t,name,o){CUES.push(Object.assign({t:t,kind:'sfx',name:name},o||{}));}
@@ -805,7 +810,7 @@ var pathTex=(function(){var d=new Float32Array(PN*ROWS.length*4);ROWS.forEach(fu
   var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,PN,ROWS.length,0,gl.RGBA,gl.FLOAT,d);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);return t;})();
 function inst(data,n){var v=vao(function(){vbo(new Float32Array(data));for(var i=0;i<n;i++)attr(i,4,n*16,i*16,1);});v.n=data.length/(n*4);return v;}
-function draw3(v,name,V,verts){use(name);camU(v);set('uCut',cutAt(NOW));tex('uPath',pathTex,1);if(name==='unit')tex('uX',atlas,0);gl.bindVertexArray(V);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,verts,V.n);}
+function draw3(v,name,V,verts){use(name);camU(v);set('uCut',cutAt(NOW));tex('uPath',pathTex,1);if(name==='unit'){tex('uX',atlas,0);WALK.bind(cur.p);}gl.bindVertexArray(V);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,verts,V.n);}
 /* ---- targets ---- */
 var sceneMS=msaa(PW,PH,true),scene=target(PW,PH,IF,TY);
 var b1=[target(PW/4,PH/4,IF,TY),target(PW/4,PH/4,IF,TY)],b2=[target(PW/8,PH/8,IF,TY),target(PW/8,PH/8,IF,TY)];

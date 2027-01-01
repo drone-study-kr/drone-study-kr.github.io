@@ -54,7 +54,7 @@ html[data-uv-motion="soft"]{ --uv-t:.2s; }
 .uv-b{ display:inline-flex; align-items:center; justify-content:center; min-width:44px; height:44px; padding:0; border:0; border-radius:12px; background:none; color:var(--uv-ink);
   font:500 13px/1 var(--uv-sans); letter-spacing:0; cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:color var(--uv-t), background var(--uv-t), opacity var(--uv-t); }
 @media (hover:hover){ .uv-b:hover{ background:rgba(242,239,230,.08); } }
-.uv-b:active{ background:rgba(242,239,230,.14); }
+.uv-b:active{ opacity:.78; }
 .uv-b[disabled]{ opacity:.32; cursor:default; }
 .uv :focus-visible, .uv-b:focus-visible{ outline:2px solid var(--uv-focus); outline-offset:2px; }
 .uv-num{ font-variant-numeric:tabular-nums; }

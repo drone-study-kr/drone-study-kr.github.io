@@ -1,3 +1,5 @@
+/* 누를 때 번쩍이지 않게(규격 S32) */
+html,*{-webkit-tap-highlight-color:transparent!important}
 /* 우산노트 3D 지도 공용 플레이어 UI (2026-12-29)
    엔진(캔버스) 위에 얹는 얇은 오버레이 — 엔진의 렌더 결과·색·자막은 건드리지 않음. */
 
