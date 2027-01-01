@@ -9,7 +9,7 @@
 
    두 가지 쓰임
      ① 투명(서명 · 페이지 안의 우산): <span data-usan-logo-live='{"bare":true}'></span>   ← 비워 두면 SVG 를 스스로 넣는다
-        테두리 · 배경 상자 · 채움이 없다. 크기는 글자 크기(폭 2.667em)를 따르거나 폭을 직접 준다. 비율은 64:56
+        테두리와 배경 상자가 없고 채우지 않는다(오른쪽 아래 서명만 --usan-fill 로 안쪽에 작품 색 60%를 준다, S12). 크기는 글자 크기(폭 2.667em)를 따르거나 폭을 직접 준다. 비율은 64:56
         선 색은 흰색이고, 흰 바탕의 창에서만 --usan-line 으로 짙은 남색을 준다(흰 바탕에 흰 선은 보이지 않는다)
         작게 보이므로 숫자를 1.8배로 크게, 초당 30장으로 그린다. "once":"이름" 을 주면 같은 탭에서 다시 읽어도 '팡!' 을 되풀이하지 않는다
      ② 상자(홈 헤더 · 푸터 로고만): <span class="hs-stage" data-usan-logo-live>…정적 SVG 우산(64×64)…</span>
@@ -247,7 +247,8 @@
     });
   }
   function anatomy(host) {
-    var p = host.querySelectorAll('svg > path'), c = host.querySelector('svg > circle'); if (p.length !== 4 || !c) return null;
+    var p = host.querySelectorAll('svg > path'), c = host.querySelector('svg > circle');
+    if (p.length !== 4 || !c) return null;
     return { dome: p[0], stem: p[1], hands: [c, p[2], p[3]], minute: p[2], d: [p[0].getAttribute('d'), p[1].getAttribute('d')] };
   }
   function paint(it, t) {
@@ -336,7 +337,7 @@
       var st = D.createElement('style'), q = '.usan-bare[data-usan-logo-live]'; st.id = 'usanBareCss';
       st.textContent = ':where(.usan-bare){position:relative;display:inline-block;flex:none;width:2.667em;height:auto;aspect-ratio:64/56;vertical-align:middle}' + q + '{box-sizing:border-box;padding:0;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;overflow:visible;line-height:0}' +
         q + '>svg{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0;overflow:visible;fill:none;stroke:var(--usan-line,#fff);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:var(--usan-shade,none)}' +
-        q + '>svg path{fill:none;stroke:var(--usan-line,#fff);stroke-width:3.2}' + q + '>svg path.uh{stroke:var(--usan-hand,#F4C95D);stroke-width:2.7}' + q + '>svg circle{fill:var(--usan-hand,#F4C95D);stroke:none}';
+        q + '>svg path{fill:none;stroke:var(--usan-line,#fff);stroke-width:3.2}' + q + '>svg path:first-child{fill:var(--usan-fill,none);fill-opacity:.6}' + q + '>svg path.uh{stroke:var(--usan-hand,#F4C95D);stroke-width:2.7}' + q + '>svg circle{fill:var(--usan-hand,#F4C95D);stroke:none}';
       D.head.insertBefore(st, D.head.firstChild);
     }
     host.classList.add('usan-bare'); if (!host.querySelector('svg')) host.insertAdjacentHTML('afterbegin', LINE);
