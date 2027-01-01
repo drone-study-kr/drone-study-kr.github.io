@@ -1,7 +1,7 @@
-/* 우산노트 🔍 바로열기 화면 v1.0 (2027-01-01) — 전편이 함께 쓰는 통합 검색 창(규격 S23)
+/* 우산노트 🔍 바로열기 화면 v1.0 (2027-01-01) — 전편이 함께 쓰는 통합 검색 창(규격 S24)
    · 여는 단추와 '/' 단축키는 assets/shell/usn-shell.js 의 '🔍 바로열기'가 맡고, 이 파일은 그때 처음 온다. 찾기는 USAN_SEARCH.searchQuery() 하나만 부른다(search-engine.js)
    · 결과는 작품 · 사건/장면 · 명언 · 단어로 묶는다. 누르면 그 장면으로 간다: 지금 보는 편이면 그 자리에서 옮기고(USAN_HOP), 다른 편이면 ?scene= · ?item= · ?lang= 주소를 연다(usannote-deeplink.js · usannote-wordbook.js 가 읽는다)
-   · 열 때 방문 기록을 한 칸 쌓는다. 뒤로 가기는 창만 닫는다. 다른 편으로 갈 때는 그 칸을 바꿔 쓰므로, 거기서 뒤로 가면 보던 화면으로 바로 돌아온다
+   · 뒤로 가기는 창만 닫는다. 쌓고 되감는 일은 <dialog> 를 알아보는 assets/shell/usn-back.js(S23)가 한다. 다른 편으로 갈 때는 쌓인 칸을 바꿔 쓰므로, 거기서 뒤로 가면 보던 화면으로 바로 돌아온다
    · 색은 usn-shell.js 의 '장르 색'(--usn-cat · --usn-panel …)을 그대로 쓰고 머리줄은 장르 색 60%이다. 찾은 말은 저장하지도 보내지도 않는다 */
 (function (w, d) {
 'use strict';
@@ -51,23 +51,22 @@ var CSS = '#usnFind{--c:var(--usn-cat,#56779B);--bg:var(--usn-panel,#101E30);--b
 var IC = { lens: '<circle cx="10.6" cy="10.6" r="6.4"/><path d="M15.400 15.400 20.300 20.300"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>', del: '<circle cx="12" cy="12" r="8.4"/><path d="M9.300 9.300l5.400 5.400M14.700 9.300l-5.400 5.400"/>' };
 function svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + IC[n] + '</svg>'; }
 function el(t, c, s) { var e = d.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; if (t === 'button') e.type = 'button'; return e; }
-var li = 0, lang = 'ko', dlg = null, inp, list, live, bDel, bX, foot, opener = null, pushed = false, eat = 0, after = null, seq = 0, tm = 0, sel = -1, items = [], open4 = {}, last = null;
+var li = 0, lang = 'ko', dlg = null, inp, list, live, bDel, bX, foot, opener = null, seq = 0, tm = 0, sel = -1, items = [], open4 = {}, last = null;
 function t(k, n) { return T[k][li].replace('{n}', n); }
 
 function build() {
   var s = el('style'); s.id = 'usn-find-css'; s.textContent = CSS; d.head.appendChild(s);
-  dlg = el('dialog'); dlg.id = 'usnFind'; var box = el('div', 'f-box'), hd = el('div', 'f-hd'), wrap = el('div', 'f-in');
+  dlg = el('dialog'); dlg.id = 'usnFind'; dlg.setAttribute('data-usn-modal', 'find'); var box = el('div', 'f-box'), hd = el('div', 'f-hd'), wrap = el('div', 'f-in');
   wrap.innerHTML = svg('lens'); inp = el('input'); inp.type = 'search'; inp.enterKeyHint = 'go'; ['autocomplete', 'autocorrect', 'autocapitalize'].forEach(function (k) { inp.setAttribute(k, 'off'); }); inp.spellcheck = false; inp.maxLength = 60;
   inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-controls', 'usnFindList'); inp.setAttribute('aria-expanded', 'true'); inp.setAttribute('aria-autocomplete', 'list');
   bDel = el('button', 'f-ic'); bDel.innerHTML = svg('del'); bDel.hidden = true; wrap.appendChild(inp); wrap.appendChild(bDel);
-  bX = el('button', 'f-ic'); bX.innerHTML = svg('x'); hd.appendChild(wrap); hd.appendChild(bX);
+  bX = el('button', 'f-ic'); bX.innerHTML = svg('x'); bX.setAttribute('data-usn-close', ''); hd.appendChild(wrap); hd.appendChild(bX);
   list = el('div', 'f-ls'); list.id = 'usnFindList'; list.setAttribute('role', 'listbox'); foot = el('div', 'f-ft'); live = el('div', 'f-sr'); live.setAttribute('role', 'status');
   [hd, list, foot, live].forEach(function (x) { box.appendChild(x); }); dlg.appendChild(box); R.appendChild(dlg);
 
   inp.addEventListener('input', function () { bDel.hidden = !inp.value; open4 = {}; clearTimeout(tm); tm = setTimeout(run, WAIT); });
   bDel.addEventListener('click', function () { set(''); }); bX.addEventListener('click', function () { shut(); });
   dlg.addEventListener('cancel', function (e) { if (e.target !== dlg) return; e.preventDefault(); shut(); });
-  dlg.addEventListener('close', function () { if (pushed) shut(); });   /* 브라우저가 스스로 닫은 경우에도 쌓은 기록을 되감는다 */
   dlg.addEventListener('click', function (e) { if (e.target === dlg) shut(); });
   dlg.addEventListener('keydown', keys);
   /* 뒤의 지도와 3D 화면이 누르기 · 끌기 · 단축키를 함께 받지 않게 한다 */
@@ -75,18 +74,12 @@ function build() {
   list.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' && d.activeElement === inp) list._kb = e.clientY; }, { passive: true });
   list.addEventListener('scroll', function () { if (list._kb != null) { list._kb = null; inp.blur(); } }, { passive: true });   /* 결과를 밀어 볼 때는 자판을 내린다 */
   if (w.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
-  w.addEventListener('pageshow', function (e) { if (e.persisted && dlg.open) { pushed = false; dlg.close(); } });
+  w.addEventListener('pageshow', function (e) { if (e.persisted && dlg.open) shut(); });
 }
 function fit() { if (dlg && dlg.open) dlg.style.setProperty('--vh', Math.round(w.visualViewport ? visualViewport.height : innerHeight) + 'px'); }
 function set(v) { inp.value = v; bDel.hidden = !v; open4 = {}; inp.focus({ preventScroll: true }); run(); }
 
-/* ── 방문 기록 ── */
-w.addEventListener('popstate', function (e) {
-  if (eat) { eat--; e.stopImmediatePropagation(); var f = after; after = null; if (f) f(); return; }
-  if (pushed) { pushed = false; e.stopImmediatePropagation(); hide(); }
-}, true);
-function hide() { clearTimeout(tm); seq++; if (dlg.open) dlg.close(); if (opener && opener.isConnected) opener.focus({ preventScroll: true }); }
-function shut(then) { if (pushed) { pushed = false; eat++; after = then || null; hide(); history.back(); } else { hide(); if (then) then(); } }
+function shut() { clearTimeout(tm); seq++; if (dlg.open) dlg.close(); if (opener && opener.isConnected) opener.focus({ preventScroll: true }); }
 
 /* ── 찾기 ── */
 function run() {
@@ -137,14 +130,10 @@ function here(x) { return decodeURI(location.pathname).replace(/\/$/, '/index.ht
 function go(x) {
   var url = ROOT + x.url;
   if (here(x)) {
-    shut(function () {
-      if (x.kind === 'work') return;
-      if (w.USAN_HOP && w.USAN_HOP({ scene: x.scene || '', item: x.item || '' })) { try { history.replaceState(history.state, '', url); } catch (e) {} }
-      else location.assign(url);
-    });
-    return;
+    if (x.kind === 'work') { shut(); return; }
+    if (w.USAN_HOP && w.USAN_HOP({ scene: x.scene || '', item: x.item || '' })) { try { history.replaceState(history.state, '', url); } catch (e) {} shut(); return; }   /* 바뀐 주소는 usn-back.js 가 되감은 칸으로 옮긴다 */
   }
-  if (pushed) { pushed = false; hide(); location.replace(url); } else { hide(); location.assign(url); }
+  var st = history.state; shut(); if (st && st.usnModal === 'find') location.replace(url); else location.assign(url);
 }
 
 var api = w.USN_FIND = { version: '1.0', ms: 0,
@@ -152,7 +141,6 @@ var api = w.USN_FIND = { version: '1.0', ms: 0,
     if (!dlg) build(); if (dlg.open) { inp.focus(); return; }
     lang = w.USAN_SEARCH.langOf(R.getAttribute('data-lang') || R.lang); li = w.USAN_SEARCH.langs.indexOf(lang); opener = from || null;
     dlg.lang = HL[li]; dlg.setAttribute('aria-label', t('name')); inp.placeholder = t('ph'); inp.setAttribute('aria-label', t('ph')); list.setAttribute('aria-label', t('name')); bDel.title = t('clear'); bDel.setAttribute('aria-label', t('clear')); bX.title = t('close'); bX.setAttribute('aria-label', t('close')); foot.textContent = t('keys');
-    try { history.pushState(Object.assign({}, history.state || {}, { usnFind: 1 }), ''); pushed = true; } catch (e) { pushed = false; }
     dlg.showModal(); fit(); w.USAN_SEARCH.load(lang).catch(function () {});
     if (q != null) inp.value = q; bDel.hidden = !inp.value; open4 = {}; inp.focus({ preventScroll: true }); inp.select(); run();
   },

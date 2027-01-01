@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v3.4 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v3.5 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 우측 하단 서명은 슬림한 한 줄 우산 + usannote.com 하나만 쓴다. 우산 안쪽은 작품 색 60%(S12)이고 테두리와 바탕은 두지 않는다. 우산은 처음 한 번만 펴지고, 그 둘레로 작은 0·1 비가 계속 내린다(assets/usannote-logo-live.js, 동작 줄이기와 촬영 화면에서는 멈춘 그림)
@@ -26,11 +26,12 @@
    12. 장면·자막·범례가 바뀌어도 지도 상자, 범례 띠, 연표 창, 설명 창, 재생 바의 자리와 크기는 그대로다(S15). 넘치는 범례는 띠 안에서 민다. 값은 usn-shell.css 의 '학습 화면 틀' 한 곳
    13. 지도·3D 화면의 아래 모서리는 위 모서리와 같은 라운드다(S16)
    14. 지도와 명작관의 ⚙ 는(폰) 화면 위와 오른쪽에서 12px 씩 떨어진다(S18)
+   15. 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다(규격 S23). 방문 기록은 assets/shell/usn-back.js 한 곳만 다룬다. 새 창은 role="dialog" 와 닫기 단추의 data-usn-close 만 붙이면 연결된다
 
-   15. ⚙ 바로 왼쪽에는 🔍 바로열기(S23)가 늘 있다. 누르거나 '/' 를 치면 전편 통합 검색이 열린다. 작품이나 장면을 더하면 python3 scripts/build_search.py 를 돌려 검색 자료를 함께 커밋한다
+   16. ⚙ 바로 왼쪽에는 🔍 바로열기(S24)가 늘 있다. 누르거나 '/' 를 치면 전편 통합 검색이 열린다. 작품이나 장면을 더하면 python3 scripts/build_search.py 를 돌려 검색 자료를 함께 커밋한다
 
    새 편 붙이는 법
-     <head> 맨 앞  <script src="../assets/shell/usn-head.js"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css">
+     <head> 맨 앞  <script src="../assets/shell/usn-back.js"></script><script src="../assets/shell/usn-head.js"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css">
      </body> 앞    <script src="../assets/shell/usn-shell.js" defer></script>
      window.USHELL_PAGE={…} 로 아래 PAGES 와 같은 모양의 설정을 준다 */
 
@@ -85,7 +86,7 @@ imp('.usn-gear-plate{position:absolute!important;z-index:-1;inset:-1px;box-sizin
 
 '.usn-gear-set.usn-gear-set.usn-gear-set{opacity:0!important;pointer-events:none!important}'+
 '.usn-morph>:not(.usn-gear-b,.usn-gear-plate,.usn-find-b),.usn-morph>.uwb-tools>*{transition:opacity .16s ease,background-color .15s ease,color .15s ease!important}.usn-morph.is-open>:not(.usn-gear-b,.usn-gear-plate,.usn-find-b),.usn-morph.is-open>.uwb-tools>*{transition:opacity .3s ease .12s,background-color .15s ease,color .15s ease!important}.usn-morph:not(.is-open)>:not(.usn-gear-b,.usn-gear-plate,.usn-find-b),.usn-morph:not(.is-open)>.uwb-tools>*{opacity:0!important}'),
-/* 🔍 바로열기(S23): 접힌 ⚙ 바로 왼쪽, 같은 크기. 펼치면 상자가 그 자리를 덮으므로 물러난다. 누르는 자리는 왼쪽으로 넓혀 ⚙ 의 44px 를 건드리지 않는다 */
+/* 🔍 바로열기(S24): 접힌 ⚙ 바로 왼쪽, 같은 크기. 펼치면 상자가 그 자리를 덮으므로 물러난다. 누르는 자리는 왼쪽으로 넓혀 ⚙ 의 44px 를 건드리지 않는다 */
 imp('.usn-find-b.usn-find-b.usn-find-b{position:absolute;inset:calc(var(--gear-y,0px) - 1px) calc(var(--gear-x,0px) + var(--gear-k) + 10px) auto auto;display:grid;place-items:center;box-sizing:border-box;flex:none;width:calc(var(--gear-k) + 2px);height:calc(var(--gear-k) + 2px);min-width:0;min-height:0;margin:0;padding:0;border:1px solid var(--gear-edge,var(--gear-line));border-radius:9px;background:var(--gear-bg);color:var(--gear-ink);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-appearance:none;appearance:none;opacity:1;pointer-events:auto;z-index:1}.usn-gear>.usn-find-b.usn-find-b.usn-find-b{top:0;right:calc(100% + 9px)}'+
 '.usn-find-b.usn-find-b.usn-find-b::before{content:"";position:absolute;inset:-9px 0 -9px -16px;background:none;border-radius:0}.usn-find-b.usn-find-b.usn-find-b>svg{display:block;width:var(--gear-i);height:var(--gear-i);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'+
 '.is-open>.usn-find-b.usn-find-b.usn-find-b,.is-hidden>.usn-find-b.usn-find-b.usn-find-b{opacity:0;pointer-events:none}html:is(.usn-hide,.usn-lock) .usn-morph>.usn-find-b.usn-find-b.usn-find-b{pointer-events:none}.usn-find-b.usn-find-b.usn-find-b:focus-visible{outline:2px solid var(--gear-ink);outline-offset:2px}')+
@@ -194,7 +195,7 @@ function brain(o,v){
 }
 function px(e,k){ return parseFloat(getComputedStyle(e)[k])||0; }   /* 줄여 둔 상태에서도 원래 크기(소수점까지)를 준다 */
 function gearBtn(){ var b=mk('button','usn-gear-b'); b.type='button'; b.innerHTML=COG; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-haspopup','true'); return b; }
-/* ═ 🔍 바로열기 ═  전편 통합 검색(S23). 단추와 '/' 단축키만 여기 있고, 화면은 assets/search/usn-search.js, 찾기는 assets/search/search-engine.js 가 처음 누를 때 온다
+/* ═ 🔍 바로열기 ═  전편 통합 검색(S24). 단추와 '/' 단축키만 여기 있고, 화면은 assets/search/usn-search.js, 찾기는 assets/search/search-engine.js 가 처음 누를 때 온다
    촬영(?clean=1)과 60초 미리보기에는 없다 */
 var FV='1.0', NOFIND=/[?&](clean=1|preview=60)(&|$)/.test(location.search), fw=null, finds=[];
 var LENS='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.600" cy="10.600" r="6.400"/><path d="M15.400 15.400 20.300 20.300"/></svg>';
@@ -459,6 +460,7 @@ function openSet(b){
   d.addEventListener('pointerdown',set.out,true); w.addEventListener('keydown',set.key,true);
   var f=$('[aria-checked="true"]',seg); if(f) f.focus({preventScroll:true});
 }
+U.closeSettings=closeSet;   /* 뒤로 가기(assets/shell/usn-back.js)가 부른다 */
 
 /* ═ 8. 화질 ═ */
 var FXK={ultra:'full',std:'std',eco:'std'};
