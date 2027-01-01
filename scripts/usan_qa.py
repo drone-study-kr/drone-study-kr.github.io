@@ -877,17 +877,18 @@ SIGN_JS = r"""() => { const s = document.querySelector('.usn-wm'); if (!s) retur
       const p = document.elementFromPoint((x0 + x1) / 2, (y0 + y1) / 2); if (p && !s.contains(p) && !p.contains(e) && !e.contains(p) && getComputedStyle(e).pointerEvents !== 'none') continue;      /* 막대 뒤로 지나가는 본문 */
       hit.push((e.id ? '#' + e.id : e.tagName.toLowerCase()) + ' ' + (e.textContent || '').trim().slice(0, 14)); break; } }
   const rings = [a.left, a.top, a.right, a.bottom].map(v => Math.round(v * 10) / 10); return { at: rings, r: W - a.right, b: H - a.bottom, pos: c.position, seen: op(s), rain: u ? u.getAttribute('data-usan-live') : '', hit: [...new Set(hit)].slice(0, 4) }; }"""
-SIGN_CAP = """n => { const t = n ? '자막이 길어져도 서명은 움직이지 않습니다. '.repeat(n * 2) : '짧은 자막'; let k = 0;
-  document.querySelectorAll('#gvCapMain,#gvCap,#cap,#card p,#card .desc,.cardx .desc,#hint,.uwb-chip p').forEach(e => { if (e.id === 'gvCap' && e.children.length) return; if (e.getClientRects().length) { e.textContent = t; k++; } }); return k; }"""
+# 재생 중인 작품은 자막을 곧 다시 쓰므로, 재는 동안 글이 바뀌면 화면에 그려지기 전에 시험 글로 되돌린다(MutationObserver). 돌려주는 값은 자막 상자의 높이(줄 수가 정말 바뀌었는지 본다)
+SIGN_CAP = """async n => { if (window.__sgT) __sgT.disconnect(); if (n === null) return 0; const t = n ? '자막이 길어져도 서명은 움직이지 않습니다. '.repeat(n * 2) : '짧은 자막', Q = '#gvCapMain,#cap,#card p,#card .desc,.cardx .desc,#hint,.uwb-chip p';
+  const put = () => document.querySelectorAll(Q).forEach(e => { if (e.getClientRects().length && e.textContent !== t) e.textContent = t; }); put(); window.__sgT = new MutationObserver(put); document.querySelectorAll('#gvCap,#cap,#card,.cardx,#hint,.uwb-chip').forEach(e => __sgT.observe(e, { childList: true, characterData: true, subtree: true })); await new Promise(r => setTimeout(r, 60));
+  const c = document.querySelector('#gvCapMain,#cap'); if (!c || !c.getClientRects().length) return 0; const g = document.createRange(); g.selectNodeContents(c); return Math.round(g.getBoundingClientRect().height); }"""
 
 
 async def sign_check(p, at, out):
     """한 화면에서 자막을 네 가지 길이로 바꾸며 서명의 자리를 잰다. 어긋난 것을 out 에 적는다"""
-    seat = None
+    seat, tall = None, set()
     for n in (None, 0, 1, 2, 3):
         if n is not None:
-            await p.evaluate(SIGN_CAP, n)
-            await p.wait_for_timeout(60)
+            tall.add(await p.evaluate(SIGN_CAP, n))
         for wait in ((0, 400) if n is not None else (400,)):      # 바뀌는 순간과 자리 잡은 뒤
             await p.wait_for_timeout(wait)
             d = await p.evaluate(SIGN_JS)
@@ -905,7 +906,11 @@ async def sign_check(p, at, out):
                 return
             if wait and d['hit']:
                 out.append('%s: 서명과 겹침 %s' % (at, ', '.join(d['hit'])))
+                await p.evaluate(SIGN_CAP, None)
                 return
+    await p.evaluate(SIGN_CAP, None)
+    if tall != {0} and len(tall) < 3:                           # 자막이 있는 화면인데 줄 수가 바뀌지 않았으면 확인한 것이 아니다
+        out.append('%s: 자막 줄 수를 바꾸지 못해 확인하지 못함(높이 %s)' % (at, sorted(tall)))
 
 
 def old_mark_static(R, root):
