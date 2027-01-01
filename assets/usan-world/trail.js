@@ -33,6 +33,7 @@ var LAYER = {
 var PRESET = {
   tank: ['dustWide', 'exhaust'], vehicle: ['dust', 'exhaust'], foot: ['step'], horse: ['dustWide'], camel: ['sand'], gun: ['flash', 'gunSmoke'],
   ship: ['foam', 'funnel'], boat: ['foam', 'bow'], steamship: ['foam', 'funnel'], sail: ['bow', 'gust'], plane: ['contrail'],
+  cart: ['dust'], elephant: ['dustWide'], tankSide: ['dustWide', 'exhaust'], gunSide: [], sub: ['foam'],   /* 바퀴 · 코끼리 · 옆에서 본 전차 그림 · 잠수함 */
   loco: ['steam', 'wheel'], factory: ['chimney'], fire: ['flame', 'campSmoke'], torch: ['ember', 'flame'], camp: ['ember', 'campSmoke']
 };
 var NAMES = Object.keys(LAYER), SOIL = { earth: [.62, .55, .45], grass: [.58, .55, .46], sand: [.82, .68, .46], snow: [.93, .95, .98], mud: [.42, .36, .30] };
@@ -92,7 +93,7 @@ function data(list, E) {
   return { part: new Float32Array(D), contact: new Float32Array(G), track: new Float32Array(K) };
 }
 /* 접지 그림자 [반폭, 반높이, 짙기, 위로 옮김](몸집의 몫) · 궤도 자국 [길이, 좌우 간격, 줄 폭, 짙기] */
-var CONTACT = { tank: [.58, .17, .74, .11], vehicle: [.54, .15, .66, .09], gun: [.54, .15, .60, .08], foot: [.24, .075, .60, .01], horse: [.50, .11, .55, .02], camel: [.50, .10, .5, .02] };
+var CONTACT = { tank: [.58, .17, .74, .11], vehicle: [.54, .15, .66, .09], gun: [.54, .15, .60, .08], foot: [.24, .075, .60, .01], horse: [.50, .11, .55, .02], camel: [.50, .10, .5, .02], cart: [.44, .10, .5, .02], elephant: [.50, .12, .58, .02], tankSide: [.50, .12, .62, .03], gunSide: [.46, .11, .52, .02], loco: [.52, .09, .5, .02] };
 var TRACK = { tank: [2.6, .17, .040, .42], vehicle: [2.0, .13, .028, .34] };
 
 /* ═ 2D 지도(위에서 본 그림판) ═ c 는 2D 컨텍스트 */
