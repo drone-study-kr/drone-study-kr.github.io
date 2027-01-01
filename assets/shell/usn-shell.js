@@ -315,7 +315,10 @@ var TX={
  photo:['사진 저장','Save photo','写真を保存','儲存照片','保存照片'], rec:['녹화','Record','録画','錄影','录像'], recStop:['정지','Stop','停止','停止','停止'], recSave:['저장 중','Saving','保存中','儲存中','保存中'],
  shotN:['소리 없이 5분까지 녹화합니다. 저장본에는 usannote.com 서명이 들어갑니다.','Records up to 5 minutes without sound. Saved files carry the usannote.com mark.','録画は音声なしで5分まで。保存したファイルには usannote.com の署名が入ります。','錄影沒有聲音，最長 5 分鐘。儲存的檔案會加上 usannote.com 標記。','录像没有声音，最长 5 分钟。保存的文件会加上 usannote.com 标记。'],
  photoOk:['사진을 저장했어요','Photo saved','写真を保存しました','已儲存照片','已保存照片'], recOk:['영상을 저장했어요','Video saved','動画を保存しました','已儲存影片','已保存视频'], capNo:['이 브라우저에서는 저장하지 못했어요','This browser could not save it','このブラウザーでは保存できませんでした','此瀏覽器無法儲存','此浏览器无法保存'],
- cam:['카메라 고정','Lock camera','カメラ固定','固定鏡頭','固定镜头'], csz:['자막 크기','Caption size','字幕サイズ','字幕大小','字幕大小'], csD:['자막 작게','Smaller captions','字幕を小さく','縮小字幕','缩小字幕'], csU:['자막 크게','Larger captions','字幕を大きく','放大字幕','放大字幕'],
+ cam:['카메라 고정','Lock camera','カメラ固定','固定鏡頭','固定镜头'], csz:['자막 크기','Caption size','字幕サイズ','字幕大小','字幕大小'],
+ /* 2027-01-01 시범: ⚙ 안 2D/3D 화면 모드, 서명 구역의 전체화면·화면 회전 */
+ mode:['화면 모드','View mode','画面モード','顯示模式','显示模式'], m2d:['2D 모드','2D mode','2Dモード','2D模式','2D模式'], m2dS:['화면 고정','Fixed view','画面固定','畫面固定','画面固定'], m3d:['3D 모드','3D mode','3Dモード','3D模式','3D模式'], m3dS:['지구본 돌리기','Spin the globe','地球儀を回す','轉動地球儀','转动地球仪'],
+ wmfs:['전체화면','Full screen','全画面','全螢幕','全屏'], wmrot:['화면 회전','Rotate','画面回転','旋轉畫面','旋转画面'], rotToP:['세로로 회전','Rotate to portrait','縦に回転','轉為直向','转为竖屏'], rotToL:['가로로 회전','Rotate to landscape','横に回転','轉為橫向','转为横屏'], csD:['자막 작게','Smaller captions','字幕を小さく','縮小字幕','缩小字幕'], csU:['자막 크게','Larger captions','字幕を大きく','放大字幕','放大字幕'],
  zoom:['화면 배율','Zoom','表示倍率','畫面倍率','画面倍率'], desc:['설명 창','Description','説明','說明','说明'], line:['하단 바 한 줄로','One-line bottom bar','下部バーを1行に','底部列收成一行','底部栏收成一行'], head:['상단 바','Top bar','上部バー','頂部列','顶部栏'], on:['켜짐','On','オン','開','开'], off:['꺼짐','Off','オフ','關','关'],
  view:['화면 색 조절 · 자료 출처','Picture and sources','画面の調整・出典','畫面調整・資料來源','画面调整·资料来源'],
  all:['전체 설정','All settings','すべての設定','全部設定','全部设置'],
@@ -374,6 +377,7 @@ var IC={
  port:'<path d="M3.500 8V3.500H8M20.500 8V3.500H16M3.500 16v4.500H8M20.500 16v4.500H16"/><rect x="8.800" y="6" width="6.400" height="12" rx="1.600"/>',
  wide:'<path d="M3.500 8V3.500H8M20.500 8V3.500H16M3.500 16v4.500H8M20.500 16v4.500H16"/><rect x="6" y="8.800" width="12" height="6.400" rx="1.600"/>',
  up:'<path class="usn-f" d="M5.200 16.200h13.600L12 7z"/>',
+ fs:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', rot:'<path d="M20 12a8 8 0 1 1-2.350-5.650"/><path d="M20 4v4h-4"/>',
  lock:'<rect x="5" y="10.500" width="14" height="10" rx="2.200"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2.200"/>'};
 function svg(n){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>'; }
 
@@ -388,13 +392,18 @@ function box(e){ var r=e.getBoundingClientRect(); if(!land()) return {l:r.left,t
 var uw=$('#uw'), old=MAP?$('.wm'):uw||$('#usnWm'), fz=old?parseFloat(getComputedStyle(old).fontSize):0; fz=fz>8?fz:12;
 /* 명작관의 서명은 자료 출처 창을 여는 버튼이다. 원래 것(#uw)은 감춰 두고 대신 눌러 준다 */
 var wm=el(uw?'button':'span','usn-wm','<span class="usn-umb"></span><b>usannote.com</b>'); if(uw){ wm.title=T('src'); wm.addEventListener('click',function(e){ e.stopPropagation(); uw.click(); }); } else wm.setAttribute('aria-hidden','true');
-wm.style.fontSize=fz+'px'; R.appendChild(wm);
+wm.style.fontSize=fz+'px';
+/* [2027-01-01 시범] 지도는 서명 오른쪽 아래 자리에 [전체화면] · [화면 회전] 을 나란히 둔다. 서명의 크기 · 자리 · 투명도는 그대로다(S12·S25) */
+var wz=null, wctl=null, WB={};
+if(MAP){ wz=el('div','usn-wz'); wctl=el('div','usn-wctl'); wctl.setAttribute('role','group');
+  ['full','rot'].forEach(function(k){ var b=el('button','usn-wbtn',svg(k==='full'?'fs':'rot')+'<span></span>'); b.setAttribute('data-k',k); b.addEventListener('click',function(e){ e.stopPropagation(); if(k==='full') fsToggle(); else rotScreen(); wake(); setTimeout(sync,0); setTimeout(sync,260); }); wctl.appendChild(b); WB[k]=b; });
+  wz.appendChild(wctl); wz.appendChild(wm); R.appendChild(wz); } else R.appendChild(wm);
 /* 경계 자료 출처(대항해시대의 Cliopatria · CC BY 4.0)는 서명과 따로 둔다 */
 var cr=MAP&&$('.wm-src'), src=null; if(cr){ src=el('small','usn-src'); src.textContent=cr.textContent; R.appendChild(src); }
 (function live(){ var o={bare:true,once:U.slug}, e=$('.usn-umb',wm); function go(){ if(w.UsanLogoLive) w.UsanLogoLive.mount(e,o); } if(w.UsanLogoLive){ go(); return; }
   var me=$('script[src*="usn-shell.js"]'), s=el('script'); s.async=true; s.src=new URL('../usannote-logo-live.js?v=3.1.1',me?me.src:location.origin+'/assets/shell/usn-shell.js').href; s.onload=go; d.head.appendChild(s); })();
 /* 서명이 쓰는 자리: --usn-ws 높이(화면 아래 끝에서), --usn-ww 폭(화면 오른쪽 끝에서). 화면 크기와 노치에만 따라간다 */
-var WS=0; function seat(){ var c=getComputedStyle(wm); WS=Math.ceil(wm.offsetHeight+parseFloat(c.bottom)+4); v('--usn-ws',WS); v('--usn-ww',wm.offsetWidth+parseFloat(c.right)+8); }
+var WS=0; function seat(){ var e=wz||wm, c=getComputedStyle(e); WS=Math.ceil(e.offsetHeight+parseFloat(c.bottom)+4); v('--usn-ws',WS); v('--usn-ww',e.offsetWidth+parseFloat(c.right)+8); }   /* 서명 구역(지도는 단추 포함)이 쓰는 자리 */
 if(!MAP) root.classList.add('usn-foot');
 
 /* 캡슐·칩·서명이 대신하는 원래 조작. 원본은 눌러 주는 데 쓰므로 지우지 않고 감춘다 */
@@ -424,7 +433,8 @@ if(MAP){
 ['tl','voc','lg'].forEach(function(k){ if(!$(TG[k])) return; btn(k,0,function(){ toggle(k); }).setAttribute('aria-pressed','true'); });
 var hole=el('i','usn-hole'); hole.setAttribute('aria-hidden','true'); cells.appendChild(hole);   /* ⚙ 자리 */
 btn('share',0,share); btn('lang',0,langMenu);
-if($('#mapFsPort')) [['port','#mapFsPort'],['wide','#mapFsLand']].forEach(function(x){ btn(x[0],0,function(){ tap($(x[1])); }); });
+/* 2027-01-01 시범: 세로·가로 화면 칸은 서명 옆 [전체화면] · [화면 회전] 으로 옮겼다. 지도 칸은 6칸(아래 줄은 반씩 채움) */
+cells.classList.add('usn-c2');
 B.lang.setAttribute('aria-haspopup','listbox'); gear.settings=allSet;
 } else { B.set=$('#uwb [data-u="set"]');
   /* 4×2 박스의 ⚙ 와 설정 칸은 같은 곳(화면 색 조절 · 자료 출처 창)을 연다 */
@@ -483,7 +493,15 @@ function rowsInit(){
   seg.addEventListener('keydown',function(e){ if(!/^Arrow/.test(e.key)) return; var q=$$('button',seg), i=q.indexOf(d.activeElement); if(i<0) return; e.preventDefault(); e.stopPropagation(); i=(i+(/Right|Down/.test(e.key)?1:3))%4; q[i].focus(); q[i].click(); });
   r.appendChild(seg); r.appendChild(note);
   paints.push(function(){ seg.setAttribute('aria-label',T('gfx')); $$('button',seg).forEach(function(o){ var k=o.getAttribute('data-v'), on=k===U.gfx; $('span',o).textContent=T(k); if(k==='ultra') $('.usn-sub',o).textContent=T(P.fx3d?'full':'best'); o.setAttribute('aria-checked',on?'true':'false'); o.tabIndex=on?0:-1; }); note.textContent=U.gfx==='auto'?T(U.eco?'nowEco':'nowOk'):''; note.hidden=!note.textContent; });
-  if(P.auto) sw('cam','cam',function(){ return MAP?pinned():!autoOn(); },function(on){ setAuto(!on); });
+  if(P.auto){
+    if(MAP){   /* [2027-01-01 시범] 카메라 고정 스위치 → 2D 모드(화면 고정) · 3D 모드(지구본 돌리기) 두 칸 */
+      var mr=row('mode','mode'), mg=el('div','usn-seg usn-seg2'); mg.setAttribute('role','radiogroup');
+      [['2d','m2d','m2dS'],['3d','m3d','m3dS']].forEach(function(q){ var o=el('button','','<b></b><span class="usn-sub"></span>'); o.setAttribute('role','radio'); o.setAttribute('data-v',q[0]); o.addEventListener('click',function(e){ e.stopPropagation(); setMode2(q[0]==='2d'); all(); wake(); }); mg.appendChild(o); });
+      mg.addEventListener('keydown',function(e){ if(!/^Arrow/.test(e.key)) return; var q=$$('button',mg), i=q.indexOf(d.activeElement); if(i<0) return; e.preventDefault(); e.stopPropagation(); var j=1-i; q[j].click(); q[j].focus(); });
+      mr.appendChild(mg);
+      paints.push(function(){ mg.setAttribute('aria-label',T('mode')); $$('button',mg).forEach(function(o){ var k=o.getAttribute('data-v'), on=(k==='2d')===pinned(); $('b',o).textContent=T(k==='2d'?'m2d':'m3d'); $('.usn-sub',o).textContent=T(k==='2d'?'m2dS':'m3dS'); o.setAttribute('aria-checked',on?'true':'false'); o.tabIndex=on?0:-1; }); });
+    } else sw('cam','cam',function(){ return !autoOn(); },function(on){ setAuto(!on); });
+  }
   var cc=MAP?function(){ return $(TG.cap)?{on:state('cap'),act:function(){ toggle('cap'); }}:null; }:function(){ return tool('cc'); };
   sw('cap','cap',function(){ var c=cc(); return !!c&&!!c.on; },function(){ var c=cc(); if(c) c.act(); },function(){ return !!cc(); });
   r=row('csz','csz'); r.classList.add('usn-r2'); var c=step(r,'A','','A','usn-csz'), m;
@@ -491,8 +509,8 @@ function rowsInit(){
   paints.push(function(){ c[0].parentNode.parentNode.hidden=!cc(); c[0].setAttribute('aria-label',T('csD')); c[2].setAttribute('aria-label',T('csU')); var cn=capNow(); c[1].textContent=Math.round(cn*100)+'%'; c[1].setAttribute('aria-label',T('csz')+' '+c[1].textContent); c[0].disabled=cn<=.7; c[2].disabled=cn>=2; });
   var zr0=row('zoom','zoom'); r=zr0; r.classList.add('usn-r2'); m=step(r,'−','','+','usn-zoom'); Z.out=m[0]; Z.val=m[1]; Z.in=m[2]; paints.push(function(){ if(zr0.isConnected) zr0.hidden=!zr0.hidden&&getComputedStyle(m[0].parentNode).display==='none'||zr0.hidden; });   /* 배율이 없는 편(번외 01)은 .usn-zoom 을 감춰 둔다. 그러면 줄도 만들지 않는다 */
   [1,0,-1].forEach(function(k,i){ m[i].addEventListener('click',function(e){ e.stopPropagation(); zoomTo(k?U.zt*(k>0?1.18:1/1.18):1); }); });
-  if(MAP) sw('head','head',function(){ return !top; },function(on){ setTop(!on); },function(){ return !has('ux-fs'); });
-  else {
+  /* 2027-01-01 시범: 상단 바 접기 단추를 없앴으므로 ⚙ 패널의 '상단 바' 줄도 두지 않는다 */
+  if(!MAP) {
     sw('tl','tl',function(){ return state('tl'); },function(){ toggle('tl'); },function(){ return !!$(P.line)&&P.line!==P.foot; });
     if(P.lg) sw('lg','lg',function(){ return state('lg'); },function(){ toggle('lg'); });
     sw('desc','desc',function(){ var X=w.UsannoteHUD, q=X&&X.tools&&X.tools().panel; return !!q&&q.on; },function(){ var q=w.UsannoteHUD.tools().panel; if(q) q.act(); },function(){ var X=w.UsannoteHUD; return !!(X&&X.tools&&X.tools().panel); });
@@ -575,7 +593,7 @@ var joyAt=null;
 function joySeat(W,H,fs){ if(!joy||!has('usn-pin')||J.on) return; var mb=box($('#mapbox')); joy.classList.toggle('low',H<=520); var jw=joy.offsetWidth, jh=joy.offsetHeight; if(!jw) return;
   function goal(e,k){ var r=box(e), b=H-(parseFloat(css[k])||0); return {l:r.l,t:b-(r.b-r.t),r:r.r,b:b}; }   /* 0.25초 동안 옮겨 가는 중에도 다 옮겨 간 뒤의 자리로 잰다 */
   var top=Math.max(mb.t,0)+4, bot=Math.min(mb.b,H)-4, right=Math.min(mb.r,W)-12; if(!fs){ rects('.top,#mvTabs').forEach(function(o){ if(o.t<H*.3) top=Math.max(top,o.b+4); }); rects('#gvFooter').forEach(function(o){ if(o.t>H*.4) bot=Math.min(bot,o.t-4); }); }
-  var O=txt('#gvCap').concat(rects('#legend,#stagePick,#timelinePanel,#sgStage.on-map,#card.hyb-float,#speechBar.on,.usn-scene-note,.usn-cap .usn-gear-b,.usn-find-b,.usn-tfold,.usn-films-b'+(fs?',#dock,#goldChip':'')),[box(wm)],src?[goal(src,'--usn-wb')]:[]), P=[].map.call(joy.children,function(e){ return [e.offsetLeft,e.offsetTop,e.offsetLeft+e.offsetWidth,e.offsetTop+e.offsetHeight]; });
+  var O=txt('#gvCap').concat(rects('#legend,#stagePick,#timelinePanel,#sgStage.on-map,#card.hyb-float,#speechBar.on,.usn-scene-note,.usn-cap .usn-gear-b,.usn-find-b,.usn-tfold,.usn-films-b'+(fs?',#dock,#goldChip':'')),[box(wz||wm)],src?[goal(src,'--usn-wb')]:[]), P=[].map.call(joy.children,function(e){ return [e.offsetLeft,e.offsetTop,e.offsetLeft+e.offsetWidth,e.offsetTop+e.offsetHeight]; });
   function free(x,y){ return y>=top&&y+jh<=bot&&x>=mb.l+4&&x+jw<=right+.5&&!P.some(function(c){ return O.some(function(o){ return x+c[0]<o.r+3&&x+c[2]>o.l-3&&y+c[1]<o.b+3&&y+c[3]>o.t-3; }); }); }
   var x0=right-jw, y0=clamp(H-(parseFloat(css['--usn-xb'])||0)-4-jh,top,Math.max(top,bot-jh)), key=[W,H,fs,jw,has('mv-watch'),has('mv-explore'),Math.round(mb.t)].join(), at=null, dx, dy;
   if(joyAt&&joyAt.k===key&&free(joyAt.x,joyAt.y)) at=[joyAt.x,joyAt.y];
@@ -597,8 +615,21 @@ function recState(n,sec){
 U.autocam=function(on){ if(on!=null&&on!==autoOn()) setAuto(!!on); return autoOn(); };
 
 /* ═ 전체화면 · 잠금 ═  예전의 오른쪽 아래 2×2 는 ⚙ 패널로 들어갔다. 전체화면은 지도의 기존 단추(#mapCtrl)를 대신 눌러 준다 */
-function fsSync(){ if(!MAP||!B.port) return; var fs=has('ux-fs'), lan=has('ux-land')||innerWidth>innerHeight, on={port:fs&&!lan,wide:fs&&lan};
+/* [2027-01-01 시범] 서명 옆 단추: 전체화면 = 지금 방향 그대로 켜고 끄기, 화면 회전 = 가로/세로 전체화면 전환 */
+function fsToggle(){ var fs=has('ux-fs'); if(!fs) tap($('#mapFsPort')||$('#uxFs')); else tap($('#uxClose')||$('#mapFsPort')); }
+function rotScreen(){ var fs=has('ux-fs'), lan=has('ux-land'), pl=innerWidth>innerHeight, coarse=matchMedia('(pointer:coarse)').matches;
+  if(lan){ tap($('#mapFsPort')||$('#uxRot')); return; }            /* CSS 90° 회전 → 제 방향 */
+  if(!fs){ tap($('#mapFsLand')||$('#uxRot')); return; }             /* 일반 → 가로 전체화면(폰은 회전) */
+  if(pl){ tap((coarse?$('#mapFsPort'):$('#uxClose'))||$('#uxRot')); return; }   /* OS 가로(폰) → 세로 / PC 넓은 화면 → 전체화면 끝내기 */
+  tap($('#mapFsLand')||$('#uxRot'));                                /* 세로 전체화면 → 가로 */
+}
+function wmSync(){ if(!wctl) return; var fs=has('ux-fs'), lan=has('ux-land'), pl=innerWidth>innerHeight, coarse=matchMedia('(pointer:coarse)').matches, fl=WB.full, rt=WB.rot;
+  $('span',fl).textContent=T('wmfs'); fl.setAttribute('aria-pressed',fs?'true':'false'); var ft=fs?T('quit'):T('wmfs'); fl.title=ft; fl.setAttribute('aria-label',ft);
+  $('span',rt).textContent=T('wmrot'); var rl=(fs&&(lan||pl))?(coarse?T('rotToP'):(lan?T('rotToP'):T('quit'))):T('rotToL'); rt.title=rl; rt.setAttribute('aria-label',T('wmrot')+' · '+rl); }
+function fsSync(){ if(MAP) wmSync(); if(!MAP||!B.port) return; var fs=has('ux-fs'), lan=has('ux-land')||innerWidth>innerHeight, on={port:fs&&!lan,wide:fs&&lan};
   ['port','wide'].forEach(function(k){ var t=T(on[k]?'quit':k); B[k].setAttribute('aria-pressed',on[k]?'true':'false'); if(B[k].title!==t){ B[k].title=t; B[k].setAttribute('aria-label',t); } }); }
+/* 2D 모드 = 화면 고정(카메라 고정 · 조이스틱), 3D 모드 = 지구본 돌리기(자동 카메라) */
+function setMode2(on){ if(pinned()!==on) setAuto(!on); }
 /* 잠금은 전편이 공용 HUD 의 것 하나를 쓴다(assets/usannote-hud.js 의 UsannoteHUD.lock): 구석의 [해제] 칩을 한 번 누르거나 0.6초 누르면 풀린다 */
 function lockOn(){ var H=w.UsannoteHUD; if(!H||!H.lock) return; closeAll(); H.lock.set(true); }
 
@@ -622,19 +653,19 @@ function paintSlim(){ if(MAP){ paintFold(); return; } root.classList.toggle('usn
 /* 지도: 하단 3단계(풀 0 → 간단 1 → 최소 2 → 풀)와 상단 접기. 값은 이 탭에서만 기억한다. 영상·탐험·학습을 오가도(학습은 새로 읽는다) 같은 단계이고, 새로 방문하면 모두 펼쳐진 채로 시작한다 */
 var SK='usannote_mapbar_v1', fold=0, top=0, nowEl=null, df=null, tf=null, stSig='', nowSig='';
 function setFold(n,quiet){ fold=((n|0)%3+3)%3; keepFold(); paintFold(); if(quiet) return; root.classList.add('usn-fmove'); setTimeout(function(){ root.classList.remove('usn-fmove'); },300); wake(); nudge(); }
-function setTop(on){ top=on?1:0; keepFold(); paintFold(); wake(); nudge(); setTimeout(nudge,300); }
-function keepFold(){ try{ sessionStorage.setItem(SK,fold+','+top); }catch(e){} }
-function paintFold(){ [0,1,2].forEach(function(k){ root.classList.toggle('usn-f'+k,k===fold); }); root.classList.toggle('usn-tf',!!top);
-  [[df,'dk'+fold,fold<2],[tf,'tf'+top,!top]].forEach(function(x){ if(!x[0]) return; var t=T(x[1]); x[0].setAttribute('aria-expanded',x[2]?'true':'false'); if(x[0].title!==t){ x[0].title=t; x[0].setAttribute('aria-label',t); } }); }
+function setTop(){ top=0; }   /* 2027-01-01 시범: 상단 바는 늘 펼친 1열로 고정한다(접기 단추 없음) */
+function keepFold(){ try{ sessionStorage.setItem(SK,fold+',0'); }catch(e){} }
+function paintFold(){ [0,1,2].forEach(function(k){ root.classList.toggle('usn-f'+k,k===fold); }); root.classList.remove('usn-tf');
+  [[df,'dk'+fold,fold<2]].forEach(function(x){ if(!x[0]) return; var t=T(x[1]); x[0].setAttribute('aria-expanded',x[2]?'true':'false'); if(x[0].title!==t){ x[0].title=t; x[0].setAttribute('aria-label',t); } }); }
 function dockSize(){ var S=size(), k=S[1]<=520?'usn-dl':S[0]>=960?'usn-dw':'usn-dp'; ['usn-dl','usn-dw','usn-dp'].forEach(function(c){ if(has(c)!==(c===k)) root.classList.toggle(c,c===k); }); }
 function dockInit(){
-  try{ var q=(sessionStorage.getItem(SK)||'').split(','); fold=clamp(+q[0]||0,0,2)|0; top=q[1]==='1'?1:0; }catch(e){}
+  try{ var q=(sessionStorage.getItem(SK)||'').split(','); fold=clamp(+q[0]||0,0,2)|0; top=0; }catch(e){}
   var dock=$('#dock'); if(!dock) return; dockSize();
   nowEl=el('div','usn-now','<p><span class="usn-k"></span></p><b><span></span></b>'); dock.insertBefore(nowEl,dock.firstChild);
   nowEl.addEventListener('click',function(e){ if(!w.ROME_PICK) return; e.stopPropagation(); ROME_PICK(nowEl); }); nowEl.addEventListener('keydown',function(e){ if(w.ROME_PICK&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.stopPropagation(); ROME_PICK(nowEl); } });
   df=el('button','usn-dfold',svg('dn')); df.addEventListener('click',function(e){ e.stopPropagation(); setFold(fold+1); }); dock.appendChild(df);
-  tf=el('button','usn-tfold',svg('dn')); tf.addEventListener('click',function(e){ e.stopPropagation(); setTop(!top); }); R.appendChild(tf);
-  paintFold(); dockNow(); U.fold=function(n){ if(n!=null) setFold(n); return fold; }; U.topFold=function(on){ if(on!=null) setTop(on); return !!top; };
+  /* 2027-01-01 시범: 머리글의 상단 접기 단추(.usn-tfold)를 만들지 않는다 — 상단은 항상 1열 고정 */
+  tf=null; paintFold(); dockNow(); U.fold=function(n){ if(n!=null) setFold(n); return fold; }; U.topFold=function(){ return false; };
 }
 /* 긴 제목은 자르지 않는다: 글자를 한 단계씩 줄이고, 그래도 길면 두 줄로 놓는다 */
 var fitSig=''; function fitNow(){ var b=$('b',nowEl), t=$('b span',nowEl), W=b.clientWidth, g=W+'|'+t.textContent; if(!W||g===fitSig) return; fitSig=g; b.classList.remove('two'); for(var f=17;f>=13;f--){ b.style.fontSize=f+'px'; if(t.scrollWidth<=t.clientWidth) return; } b.classList.add('two'); b.style.fontSize=''; for(f=12.5;f>=10.5;f-=.5){ b.style.fontSize=f+'px'; if(t.scrollHeight<=t.clientHeight+1) return; } }
@@ -755,7 +786,7 @@ function capPos(W,H,fs){
   var top=$('.top'), mb=box($('#mapbox')), y=fs?0:Math.max(0,mb.t), gh=30;
   /* 세로 화면에서는 머리글이 지도 위를 덮는다. 눈에 보이는 3D 화면의 위 끝은 머리글 아래다 */
   if(!fs) ['.top','#mvTabs'].forEach(function(s){ var e=$(s); if(has('usn-tf')||!shown(e)) return; var q=box(e); if(q.b>0&&q.t<H*.3) y=Math.max(y,q.b); }); y+=GAP; cap.classList.toggle('gone',!fs&&mb.b<y+60);
-  v('--usn-gy',y); v('--usn-pw',Math.min(H<=520?460:304,W-2*GAP)); v('--usn-ph',H-y-GAP); cap.classList.toggle('flat',H<=520);
+  v('--usn-gy',y); v('--usn-pw',Math.min(H<=520?460:304,W-2*GAP)); v('--usn-ph',H-y-GAP-(WS||0)); cap.classList.toggle('flat',H<=520);   /* 서명 구역 높이(WS)만큼 덜 내려와 단추와 겹지 않는다 */
   /* 전체화면의 연표 창이 캡슐 밑에 깔리면 그만큼 내린다 */
   var tp=$('#timelinePanel'), sh=0; if(fs&&tp&&shown(tp)){ var q0=box(tp), was=parseFloat(css['--usn-tl'])||0; [gear.btn].forEach(function(e){ if(!e) return; var kb=box(e); if(q0.r>kb.l&&q0.l<kb.r&&q0.t-was<kb.b+8&&q0.t-was<H*.4) sh=Math.max(sh,kb.b+8-(q0.t-was)); }); } v('--usn-tl',sh);
   /* 상단 접기 단추는 머리글 줄에만 있다. 접은 뒤와 전체화면에서는 사라지고, ⚙ 패널의 '상단 바'로 다시 편다 */
