@@ -49,7 +49,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <script src="assets/usannote-3d/lang.js?v=1.4" data-film="ww2"></script>
 <script src="assets/shell/usn-note.js?v=1.3"></script>
 <script src="assets/cine/war-cine-film.js?v=1.5"></script>
-<script src="assets/war-engine/war-film.js?v=1.1"></script>
+<script src="assets/war-engine/war-film.js?v=1.2"></script>
 <style>
 /* 2027-01-01 · ⚙(공용 USN_GEAR) 한 칸에 언어 · 그래픽(표준/울트라) · 자막 · 전체화면을 모은다. 색은 theme-map.json 의 전쟁사 색을 따른다 */
 #u3d-ui .u3d-langwrap,#u3d-ui .u3d-mode{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
@@ -1188,12 +1188,15 @@ return render;
    7 · TRANSPORT
    ============================================================ */
 var RATE=1;/* 2026-12-29 웹 배포: 배속(1x/2x) — 전송 계층만 추가 */
+var showT=0;
 function tick(now){
   if(!playing||!renderFn)return;
   var a=window.__U3D_CLOCK?window.__U3D_CLOCK(clockT):null;   /* 나레이션이 나오는 동안은 audio.currentTime 이 영상의 시계다(player.js, 규격 A04) */
-  clockT=a!=null?a:clockT+Math.min(.1,Math.max(0,(now-lastNow)/1000))*RATE;lastNow=now;
+  var dt=Math.max(0,(now-lastNow)/1000);lastNow=now;clockT=a!=null?a:clockT+Math.min(.05,dt)*RATE;
+  /* 휴대폰의 audio.currentTime 은 몇 장씩 멎었다 한꺼번에 나아간다. 그림의 시각은 고르게 흐르며 소리를 따라가고, 0.25초 넘게 벌어지면 바로 맞춘다. 뒤로는 가지 않는다 */
+  var nx=showT+Math.min(.25,dt)*RATE,er=clockT-nx;showT=a==null||Math.abs(er)>.25?clockT:Math.max(showT,nx+er*Math.min(1,dt*4));
   if(clockT>=DUR){clockT=DUR;playing=false;}
-  renderFn(clockT);if(playing)requestAnimationFrame(tick);
+  renderFn(showT=Math.min(showT,DUR));if(playing)requestAnimationFrame(tick);
 }
 function toggle(){if(!renderFn)return;if(playing){playing=false;return;}if(clockT>=DUR)clockT=0;playing=true;lastNow=performance.now();requestAnimationFrame(tick);}
 function jump(t){if(!renderFn)return;clockT=clamp(t,0,DUR);if(!playing)renderFn(clockT);}

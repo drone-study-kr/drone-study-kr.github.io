@@ -1,13 +1,13 @@
 /* 덩케르크 1940: 회색 해협, 기름 연기, 구축함과 작은 민간선, 스핏파이어와 슈투카 */
 import { vec3, smoothstep } from 'three/tsl';
 import { mx, float_, glow, flash, shots } from './kit.js';
-import { plane, along } from '../rigs.js';
+import { plane, flight } from '../rigs.js';
 import { field, terrain } from '../ground.js';
 import { plume, blaze, burst, column, tracer, flak } from '../fx.js';
 import { ss, lerp, clamp, rng, fbm, track, hash, add, sub, norm } from '../util.js';
 const SH = -330;
 export default {
-  look: { sky: 'tex/sky-channel.webp', env: 1.25, shadow: 58, nb: .06, wind: 2.5, bloom: .28, fireL: 500,
+  look: { sky: 'tex/sky-channel.webp', env: 1.25, near: 1.2, shadow: 58, nb: .06, wind: 2.5, bloom: .28, fireL: 500,
     waves: [[62, .62, 100, .62], [38, .46, 128, .68], [24, .32, 82, .7], [15, .20, 118, .75], [9.6, .125, 92, .75], [6.2, .075, 140, .75], [4, .045, 70, .7], [2.6, .026, 112, .7]],
     u: { skyK: 1.0, drift: .31, fogD: .00115, hazeH: .02, hazeT: [.97, .99, 1], foam: .62, chop: .95, sss: [.016, .030, .027], deep: [.030, .040, .040], shal: [.060, .070, .060], glit: .05, exp: 1.22, sat: .92, ground: [.03, .035, .036], groundK: .3, wet: .8, cloudV: .5, beach: [0, 1, SH, 1], beachL: 150, fireK: 5, warm: [1.0, 1.0, .985], vig: .7 } },
   async build(C) {
@@ -27,11 +27,11 @@ export default {
     const st = await plane(C, 'stuka'), sp = await plane(C, 'spitfire'), st2 = await plane(C, 'stuka', { shadow: false }), st3 = await plane(C, 'stuka', { shadow: false }), sp2 = await plane(C, 'spitfire', { shadow: false });
     const K = [[-1, 118, 92, -178], [0, 84, 74, -138], [1.2, 50, 52, -99], [2.3, 19, 34, -68], [3.3, -12, 24.5, -47], [4.3, -48, 25, -34], [5.4, -92, 33, -26], [7, -165, 52, -22]], pS = t => track(K, t), pF = t => { const q = pS(t - .72), w = Math.sin(t * 1.5); return [q[0] + 1 + w * 1.5, q[1] + 4.5 + Math.cos(t * 1.2), q[2] - 2.5]; };
     const p2 = t => [-150 + t * 30, 96 - t * 3.5, -250 + t * 6], p3 = t => [-182 + t * 30, 104 - t * 3.5, -262 + t * 6], pG = t => [150 - t * 44, 84 + Math.sin(t) * 6, -210 + t * 7];
-    const cam = shots([[0, 7.2, [[-17, 4.1, 31], [-2, 9.5, -40], 46, .01], [[-9, 4.7, 24], [1, 9.0, -40], 43, -.008]]], t => .7 * Math.exp(-Math.abs(t - 3.9) * 2.2)); const W = [2.6, .6];
-    return { camera: t => { const c = cam(t); c.p[1] += C.sea.height(c.p[0], c.p[2], t + 40) * .45; return c; },
+    const cam = shots([[0, 7.2, [[-17, 4.1, 31], [-2, 9.5, -40], 46, .01], [[-9, 4.7, 24], [1, 9.0, -40], 43, -.008]]], [[3.85, .7]]); const W = [2.6, .6], END = 8, FS = flight(pS, -.5, END), FF = flight(pF, -.2, END, { bank: 1.1 }), FL = [[st2, p2], [st3, p3], [sp2, pG]].map(([g, f]) => [g, flight(f, 0, END)]);
+    return { camera: t => { const c = cam(t); c.p[1] += C.sea.low(c.p[0], c.p[2], t + 40) * .22; return c; },
       update(t, u, eye) { const { P, K: S } = C;
-        float_(C, dd, 0, 10 + t * 3.2, -62, .16, t, { speed: 1.1, decay: .4, rl: 1.1, y: -.3 }); float_(C, ya, 1, -19 + t * 1.5, 1.5 - t * .5, .42, t, { L: 6.6, B: 1.7, speed: 1, decay: .3, y: -.22, pt: .9 }); float_(C, dr, 2, 19.5 - t * 1.1, -13.5, 2.86, t, { L: 12, B: 2.9, speed: .9, decay: .3, y: -.35 }); float_(C, wh, 3, -2.2 + t * .28, 9.5, .18, t, { L: 4.1, B: 1, speed: .4, y: -.02, h: 1 }); float_(C, ya2, 4, -62 + t * 1.3, -74, -.2, t, { L: 6.6, B: 1.7, speed: .8, y: -.2 }); float_(C, dr2, -1, 74, -128, .5, t, { L: 12, B: 2.9 }); float_(C, dd2, -1, -118 + t * 2, -196, -.1, t, { h: .6 });
-        const shot = t > 2.35, sk = t > 2.35 ? t - 2.35 : 0; const A = along(pS, t), B = along(pF, t, 1.1); st.set(A[0], A[1], A[2], A[3] + sk * sk * .05); sp.set(B[0], B[1], B[2], B[3]); [[st2, p2], [st3, p3], [sp2, pG]].forEach(([g, f]) => { const q = along(f, t); g.set(q[0], q[1], q[2], q[3]); g.spin(t); }); st.spin(t); sp.spin(t);
+        float_(C, dd, 0, 10 + t * 3.2, -62, .16, t, { speed: 1.1, decay: .4, rl: 1.1, y: -.3 }); float_(C, ya, 1, -20.5 + t * .9, 1.5 - t * .35, .42, t, { L: 6.6, B: 1.7, speed: 1, decay: .3, y: -.22, pt: .9 }); float_(C, dr, 2, 19.5 - t * .7, -13.5, 2.86, t, { L: 12, B: 2.9, speed: .9, decay: .3, y: -.35 }); float_(C, wh, 3, -1 + t * .28, 9.5, .18, t, { L: 4.1, B: 1, speed: .4, y: -.02, h: 1 }); float_(C, ya2, 4, -62 + t * 1.3, -74, -.2, t, { L: 6.6, B: 1.7, speed: .8, y: -.2 }); float_(C, dr2, -1, 74, -128, .5, t, { L: 12, B: 2.9 }); float_(C, dd2, -1, -126 + t * 2, -204, -.1, t);
+        const shot = t > 2.35, sk = t > 2.35 ? t - 2.35 : 0; const A = FS(t), B = FF(t); st.set(A[0], A[1], A[2], A[3] + sk * sk * .05); sp.set(B[0], B[1], B[2], B[3]); FL.forEach(([g, f]) => { const q = f(t); g.set(q[0], q[1], q[2], q[3]); g.spin(t); }); st.spin(t); sp.spin(t);
         /* 기름 창고의 검은 연기 */
         plume(P, t + 60, { at: [-205, 6, -640], n: C.lite ? 40 : 74, life: 42, rise: 5.6, s0: 20, s1: 92, wind: [6.4, .5], seed: 3, a: .95, w: 46, c: [.016, .015, .015], pale: 1.6, fire: 1.0, fh: .07 }); plume(P, t + 75, { at: [-96, 5, -600], n: C.lite ? 30 : 52, life: 38, rise: 4.7, s0: 14, s1: 62, wind: [6.0, .4], seed: 8, a: .92, w: 26, c: [.018, .017, .017], pale: 1.8, fire: .9, fh: .06 }); plume(P, t + 30, { at: [172, 5, -610], n: C.lite ? 20 : 34, life: 34, rise: 4.2, s0: 10, s1: 46, wind: [5.6, .4], seed: 12, a: .85, w: 18, c: [.022, .021, .021], pale: 2, fire: .8, fh: .07 }); blaze(P, t, { at: [-205, 8, -640], n: 16, w: 60, h: 26, s: 16, d: 12, seed: 5 }); blaze(P, t, { at: [-96, 7, -600], n: 12, w: 34, h: 16, s: 10, d: 8, seed: 7 }); glow(C, [-200, 24, -560], 1.3);
         /* 굴뚝 연기 */
