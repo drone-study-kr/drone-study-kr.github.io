@@ -35,7 +35,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://usannote.com/icons/apple-touch-icon-bv6.png?v=43">
 <link rel="manifest" href="/manifest.json">
 <script async src="assets/usannote-logo-live.js?v=2.8"></script>
-<script async src="assets/usannote-loader.js?v=3.0.1" data-home></script>
+<link rel="preload" href="assets/theme-map.json?v=6" as="fetch" crossorigin>
+<script async src="assets/usannote-loader.js?v=3.0.2" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
@@ -4229,7 +4230,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
 <link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
-<link rel="stylesheet" href="assets/usannote-wordbook.css?v=13">
+<link rel="stylesheet" href="assets/usannote-wordbook.css?v=14">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.2">
 <style id="usan-hdr-2x2-1231">
 /* 2026-12-31: 헤더 우측 2×2 [멍 때리기 배경화면 | 단어장 / 언어 | 설정]. 헤더 높이는 그대로, 캡슐만 56(넓은 화면 60) */
@@ -4301,7 +4302,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </head>
 <body>
 
-<!-- 🎬 2026-12-31 v7 첫 화면 (세션 첫 진입 1회): 전편 로딩 화면과 같은 우산·시계·꼬리 달린 0·1 비. 이름 글자 없음.
+<!-- 🎬 2027-01-01 v7.1 첫 화면 (세션 첫 진입과 새로고침): 전편 로딩 화면과 같은 우산·시계·꼬리 달린 0·1 비. 색은 theme-map.json 6색 중 랜덤. 이름 글자 없음.
      움직이는 우산과 비는 assets/usannote-loader.js 의 mark()·scene() 이 넣는다. 아래 SVG 는 그 파일이 늦을 때만 보이는 같은 도형 -->
 <div id="usanSplash" aria-label="usannote.com">
   <div class="usn-rain" id="usanSplashRain" aria-hidden="true"><canvas class="usl-cv"></canvas></div>
@@ -4317,7 +4318,8 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 </div>
 <noscript><style>#usanSplash{display:none!important}</style></noscript>
 <script>
-/* 🎬 v7 첫 화면: sessionStorage usannote_splash_seen_v1 (세션 첫 진입 1회) · 터치/클릭/ESC 즉시 스킵
+/* 🎬 v7.1 첫 화면: 세션 첫 진입(sessionStorage usannote_splash_seen_v1)과 새로고침 때. 작품에서 홈으로 돌아올 때는 띄우지 않는다 · 터치/클릭/ESC 즉시 스킵
+   · 색은 assets/usannote-loader.js 의 tone() 이 6색 중 하나를 고른다(직전 색 제외, sessionStorage usannote_splash_color_v1)
    · prefers-reduced-motion 즉시 숨김 · 움직임은 모두 CSS 와 워커가 맡아 본문을 읽는 동안에도 끊기지 않는다 */
 (function(){
   var KEY='usannote_splash_seen_v1';
@@ -4325,8 +4327,10 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
   if(!root) return;
   var seen=false; try{ seen=sessionStorage.getItem(KEY)==='1'; }catch(e){}
   var rm=false; try{ rm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
-  if(seen||rm){ if(root.parentNode) root.parentNode.removeChild(root); return; }
+  var again=false; try{ again=performance.getEntriesByType('navigation')[0].type==='reload'; }catch(e){}
+  if((seen&&!again)||rm){ if(root.parentNode) root.parentNode.removeChild(root); return; }
   try{ sessionStorage.setItem(KEY,'1'); }catch(e){}
+  root.usnOn=true;   /* 실제로 띄울 때만 로더가 색을 고른다 */
 
   var docEl=document.documentElement;
   docEl.classList.add('usan-splash-lock');
@@ -10987,7 +10991,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
-<script src="assets/usannote-wordbook.js?v=11" data-work="home" defer></script>
+<script src="assets/usannote-wordbook.js?v=12" data-work="home" defer></script>
 <script src="assets/shell/usn-shell.js?v=3.1" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.2.1" defer></script>
