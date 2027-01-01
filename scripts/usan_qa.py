@@ -115,10 +115,11 @@ SPEC = {
     'S29': ('AI로 더 묻기: 공개한 모든 작품과 홈이 assets/usannote-ask.js 를 부르고 AI 4종 주소가 맞음(scripts/test_ask.js)', r'^S29'),
     'S30': ('지도 카메라 고정: ⚙ 패널의 스위치, 켠 동안만 반투명 미니 조이스틱과 − + · ↺ 기본 구도, 장면이 바뀌어도 구도 변화 0px, ⚙·🔍·서명·자막·안내 글과 겹침 0(세 화면 × 5개국어)', r'^S30'),
     'S31': ('지도 사진 저장·녹화: ⚙ 패널의 단추, 저장본에 조작 단추 0개, 공용 서명(UsanWatermark, 작품 색 60% 우산 + 연회색 50%)이 언제나 들어감', r'^S31'),
-    'S32': ('다음 추천작 카드(assets/shell/usn-next.js): 장르 색, 같은 크기의 닫기, 저절로 넘어가지 않음, 7일 숨김과 설정에서 다시 켜기', r'^S32'),
+    'S32': ('누를 때 번쩍임 0: 모든 쪽에서 브라우저의 누름 강조색이 꺼져 있고(-webkit-tap-highlight-color: transparent), 누르는 동안 바탕·테두리 빛을 칠하는 :active 규칙 0건', r'^S32'),
     'S33': ('🔒 자막·명언·설명 창 커스텀(assets/shell/usn-caption.js): 0.4초 꾹 눌러 옮기기, − ↺ + 크기, ↺ 한 번 원복, 저장, 단추는 조작 막대와 함께, 기본 자리는 안전 영역', r'^S33'),
     'S34': ('🔒 유물 팝업(assets/heritage/usn-heritage.js): 이름을 누르면 설명과 자체 도해, 팝업 안 글씨 크기 − ↺ +, 뒤로 가기는 팝업만 닫음, 자료 = 원본', r'^S34'),
     'S35': ('자막 이동·크기·팝업을 조작하는 동안 pause() 0회, 재생 시각이 계속 흐름', r'^S35'),
+    'S36': ('다음 추천작 카드(assets/shell/usn-next.js): 장르 색, 같은 크기의 닫기, 저절로 넘어가지 않음, 7일 숨김과 설정에서 다시 켜기', r'^S36'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1364,6 +1365,37 @@ def ask_static(R, root):
     else:
         bad.append('assets/usannote-ask.js: 파일 없음')
     R.add('규격', RED if bad else GRN, '사이트 전체', 'S29 AI로 더 묻기 위반 %d건' % len(bad) if bad else 'S29 AI로 더 묻기: %d쪽에 있고 AI 4종 주소 정상' % len(pages), '', bad)
+
+
+def touch_static(R, root):
+    """S32. 쪽 안의 <style> 이나 그 쪽이 부르는 css·js 에 html,*{…transparent!important} 한 줄이 있는지 보고, 누르는 동안 바탕을 칠하는 규칙을 찾는다"""
+    off = re.compile(r'(?:^|[\s}/>\'"])html,\*\{-webkit-tap-highlight-color:transparent!important\}')
+    skip, seen, bad, n = ('_backup', 'scripts', '.git', 'docs', 'assets'), {}, [], 0
+
+    def has(f):
+        if f not in seen:
+            seen[f] = os.path.isfile(f) and bool(off.search(open(f, encoding='utf-8', errors='replace').read()))
+        return seen[f]
+    fs = sorted(os.path.relpath(f, root).replace(os.sep, '/') for x in ('*.html', '*.js', '*.css') for f in glob.glob(os.path.join(root, '**', x), recursive=True))
+    for rel in fs:
+        if not rel.endswith('.html') or rel.startswith(skip):
+            continue
+        n += 1
+        f = os.path.join(root, rel)
+        if not has(f):
+            s = open(f, encoding='utf-8', errors='replace').read()
+            refs = re.findall(r'<(?:link|script)\b[^>]*?(?:href|src)="([^"?#:]+\.(?:css|js))[?"#]', s)
+            if not any(has(os.path.normpath(os.path.join(root, u.lstrip('/')) if u.startswith('/') else os.path.join(os.path.dirname(f), u))) for u in refs):
+                bad.append('%s: 누름 강조색을 끄지 않음' % rel)
+    for rel in fs:
+        if rel.startswith(('_backup', 'scripts', '.git')):
+            continue
+        s = open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
+        for m in re.finditer(r'(?<!forced-colors):active\b[^{};]{0,200}\{([^{}]{0,300})\}', s):
+            v = re.search(r'(?<![\w-])(?:background(?:-color)?|box-shadow|outline|filter)\s*:(?!\s*(?:none|transparent|0\b|inherit))[^;}]+', m.group(1))
+            if v:
+                bad.append('%s:%d 누르는 동안 칠함 %s' % (rel, s.count('\n', 0, m.start()) + 1, v.group(0)[:60]))
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S32 누를 때 번쩍임 위반 %d건' % len(bad) if bad else 'S32 누를 때 번쩍임 0: %d쪽' % n, '누른 표시는 눌린 단추 자신의 opacity .78 만 씁니다.' if bad else '', bad)
 
 
 def pwa_static(R, root):
@@ -2732,7 +2764,7 @@ def back_static(R, root):
     R.add('규격', RED if bad else GRN, '사이트 전체', 'S23 뒤로 가기 코드 위반 %d건' % len(bad) if bad else 'S23 방문 기록은 usn-back.js 한 곳, 창이 있는 쪽은 모두 연결', '', bad)
 
 
-# ────────────────────────────── 사용자 커스텀 S32~S35 ──────────────────────────────
+# ────────────────────────────── 사용자 커스텀 S33~S36 ──────────────────────────────
 # 🔒 자막 이동·크기와 팝업 글씨 크기는 사용자 커스텀 필수 기능이다. 이 검사를 빼거나 느슨하게 고치려면 사람의 승인이 필요하다(CLAUDE.md 3장)
 CAP_LOCK = {'assets/shell/usn-caption.js': ("HOLD=400", "'usannote_capbox_v1'", "'less','home','more','grip'", 'KMIN=.7', 'KMAX=2', '꾹 눌러 옮기기'),
             'assets/heritage/usn-heritage.js': ("'less','home','more'", "'role','dialog'", 'data-usn-close', "'usannote_capbox_v1'"),
@@ -2742,7 +2774,7 @@ CAP_LOCK = {'assets/shell/usn-caption.js': ("HOLD=400", "'usannote_capbox_v1'", 
 
 
 def custom_static(R, root):
-    """S33·S34·S32. 기능이 통째로 빠지거나 쪽에서 셸이 떨어져 나간 것, 자료가 원본과 어긋난 것을 브라우저 없이 본다"""
+    """S33·S34·S36. 기능이 통째로 빠지거나 쪽에서 셸이 떨어져 나간 것, 자료가 원본과 어긋난 것을 브라우저 없이 본다"""
     lost = []
     for rel, need in CAP_LOCK.items():
         f = os.path.join(root, rel)
@@ -2757,7 +2789,7 @@ def custom_static(R, root):
             if m:
                 lost.append('%s: 재생을 건드리는 코드 %s' % (os.path.relpath(f, root), m[0]))
     R.add('규격', RED if lost else GRN, '사이트 전체', 'S33 🔒 사용자 커스텀 기능이 빠지거나 바뀜 %d건' % len(lost) if lost else 'S33 🔒 자막 이동·크기, 팝업 글씨 크기, 추천작 카드가 전편에 연결됨', '', lost)
-    for no, tool, what in (('S34', 'build_heritage.py', '유물 자료'), ('S32', 'build_next.py', '추천작 목록')):
+    for no, tool, what in (('S34', 'build_heritage.py', '유물 자료'), ('S36', 'build_next.py', '추천작 목록')):
         f = os.path.join(root, 'scripts', tool)
         r = subprocess.run([sys.executable, f, '--check'], capture_output=True, text=True) if os.path.isfile(f) else None
         ok = bool(r) and r.returncode == 0
@@ -2779,7 +2811,7 @@ TOOL_HIT = """id => { const b = document.querySelector('.usn-capt[data-box="' + 
 
 
 async def custom_spec(pw, args, R, base, pg):
-    """S32~S35. 진짜 터치(CDP)로 꾹 눌러 옮기고, 크기를 바꾸고, 새로 열어 남아 있는지 보고, 유물 팝업을 열고 닫는다. 그동안 재생이 이어지는지 함께 잰다"""
+    """S33~S36. 진짜 터치(CDP)로 꾹 눌러 옮기고, 크기를 바꾸고, 새로 열어 남아 있는지 보고, 유물 팝업을 열고 닫는다. 그동안 재생이 이어지는지 함께 잰다"""
     tag, is_map = '%s (%s)' % (pg['name'], pg['path']), pg['kind'] == 'map'
     s24, s25, s26, s29, note = [], [], [], [], []
     b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'], executable_path=args.chrome or None)
@@ -2799,7 +2831,7 @@ async def custom_spec(pw, args, R, base, pg):
                     pass
         await load()
         if not await p.evaluate('!!(window.USN_CAP && window.USN_HERITAGE && window.USN_NEXT)'):
-            for no, t in (('S33', '자막 커스텀(USN_CAP)'), ('S34', '유물 팝업(USN_HERITAGE)'), ('S35', '조작 중 재생을 확인할 기능'), ('S32', '추천작 카드(USN_NEXT)')):
+            for no, t in (('S33', '자막 커스텀(USN_CAP)'), ('S34', '유물 팝업(USN_HERITAGE)'), ('S35', '조작 중 재생을 확인할 기능'), ('S36', '추천작 카드(USN_NEXT)')):
                 R.add('규격', RED, tag, '%s %s 없음' % (no, t), '', ['공용 셸이 기능을 부르지 못함'])
             return
 
@@ -2993,7 +3025,7 @@ async def custom_spec(pw, args, R, base, pg):
                                     (6.99 < d['seven'] < 7.01, '숨기는 기간이 7일이 아님(%.2f일)' % d['seven']), (d['shut'], '7일 숨기기를 눌러도 닫히지 않음'), (d['on'], '다시 켜지지 않음')) if not ok]
     finally:
         await b.close()
-    for no, v, no_t, ok in (('S33', s24, '🔒 자막·설명 창 커스텀 위반', '🔒 자막·설명 창 이동·크기·저장·원복'), ('S34', s25, '🔒 유물 팝업 위반', '🔒 유물 팝업과 글씨 크기, 뒤로 가기'), ('S35', s26, '조작 중 재생이 끊김', '조작하는 동안 재생이 이어짐'), ('S32', s29, '추천작 카드 위반', '추천작 카드')):
+    for no, v, no_t, ok in (('S33', s24, '🔒 자막·설명 창 커스텀 위반', '🔒 자막·설명 창 이동·크기·저장·원복'), ('S34', s25, '🔒 유물 팝업 위반', '🔒 유물 팝업과 글씨 크기, 뒤로 가기'), ('S35', s26, '조작 중 재생이 끊김', '조작하는 동안 재생이 이어짐'), ('S36', s29, '추천작 카드 위반', '추천작 카드')):
         R.add('규격', RED if v else GRN, tag, '%s %s' % (no, '%s %d건' % (no_t, len(v)) if v else ok), ' · '.join(note), v)
 # 카메라 고정(S30)과 사진 저장·녹화(S31). 단추를 실제로 눌러 구도를 잡고, 저장된 파일의 화소에서 서명을 찾는다
 CAM_TX = dict(zip(LANGS, ('카메라 고정', 'Lock camera', 'カメラ固定', '固定鏡頭', '固定镜头')))
@@ -4761,6 +4793,7 @@ def run(args):
         sign_static(R, root)
         back_static(R, root)
         ask_static(R, root)
+        touch_static(R, root)
         film_clock_static(R, root)
         film_voice_static(R, root)
         custom_static(R, root)
@@ -4802,6 +4835,7 @@ def run(args):
         sign_static(R, root)
         back_static(R, root)
         ask_static(R, root)
+        touch_static(R, root)
         film_clock_static(R, root)
         film_voice_static(R, root)
         custom_static(R, root)
@@ -4860,6 +4894,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     # C01: 지도는 세계사에 적고 표에는 전쟁(burgundy), 스페셜은 색 값이 틀림, 점토 작품은 어디에도 없음, 작품은 다른 색 영상을 부름
     CLIP['burgundy'][2].append('bad-map'); CLIP['teal'][2].append('bad-3d')
     w('assets/theme-map.json', json.dumps(dict(categories=dict(world=dict(clip='navy', color='#56779B', band='#132336', topic='world', works=['bad-map']), sci=dict(clip='teal', color='#5C8468', band='#102428', topic='science', works=['bad-3d'])))))
+    w('assets/S32.css', '.modal:active{background:#ff0}')
     w('assets/usannote-ask.js', 'module.exports = {AIS: [], LANGS: []};')   # S29: 주소도 링크 속성도 없는 가짜. 나쁜 쪽들은 부르지도 않는다
     w('sw.js', "var MEDIA = /\\.(mp4)$/i; self.addEventListener('install', function () {});")      # P01: mp3 를 빼먹은 서비스 워커. manifest.json 과 사이트맵은 일부러 두지 않는다
     w('favicon.ico', b'', 'wb')                                 # 일반 크롬은 스스로 찾는다. 없으면 정상 페이지에 404 가 찍힌다
@@ -4940,13 +4975,13 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'timeline': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
-    want = {'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
+    want = {'S32': r'\[S32\].*bad-map\.html: 누름 강조색을 끄지 않음.*S32\.css:1 누르는 동안 칠함 background:#ff0', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
             '404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '홈 한 줄 없음': r'메인.*가로 한 줄 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S18 홈': r'메인.*\[S18\].*⚙ 가 없음', 'S12 셸': r'\[S12\].*usn-shell\.js: 서명', 'S18 작품': r'나쁜 스페셜.*\[S18\].*위 40 · 오른쪽 60', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 언어 칸에 ▾',
             'H09 화면': r'메인.*\[H09\].*한국어: 막대 bad-map: 색 #123456 ≠ #56779B.*한국어: 이름 잘림 "아주 긴 작품 이름" \d+px.*한국어: 눈금 500', 'H09 범위': r'메인.*\[H09\].*한국어: 범위 단추 높이 30px < 40px.*한국어: 범위 단추에 색 점이나 ▾ 가 없음.*한국어: 범위 항목 "통합" 높이 20px.*한국어: 범위 목록: 바깥 누르기 뒤에도 닫히지 않음', 'H09 자료': r'사이트 전체\|\[H09\].*bad-map: 기간을 찾지 못함',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S32': r'나쁜 지도.*\[S32\] 추천작 카드\(USN_NEXT\) 없음',
+            'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
             'S27': r'\[S27\] 바로 재생되지 않는 추천 영화 3건.*lost: 재생할 영상 ID 가 없음.*검색 결과로 나가는 링크.*없는 이름 gone', 'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'\[S25\] 화면의 서명 글씨가.*relics/index\.html 390×844: 글씨 색 rgb\(243, 227, 184\)', 'S28 화면': r'\[S28\].*화면\).*relics/index\.html 1440×900: 글자 "usannote\.com" #wm', 'S28 코드': r'\[S28\].*파일\).*relics/index\.html:\d+ 왼쪽 아래 자리 #wm', 'S28 따로 그림': r'\[S28\].*crusades-3d\.html:\d+ 서명을 따로 그림', 'S28 PDF': r'\[S28\].*old\.pdf: 왼쪽 아래 글자 표시 · 1쪽|\[S28\] 확인하지 못한 출력물.*old\.pdf', 'S28 공유 그림': r'\[S28\].*assets/og/old\.jpg: 왼쪽 아래에 옛 글자 표시', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S30': r'규격\|red\|나쁜 지도.*\[S30\] 카메라 고정이 없음', 'S31': r'규격\|red\|나쁜 지도.*\[S31\] 사진 저장·녹화가 없음', 'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S26': r'메인.*\[S26\].*× 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
@@ -5014,7 +5049,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H09, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S30 과 사진·녹화 S31, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, AI로 더 묻기 S29, 지도와 대표 작품의 사용자 커스텀 S32~S35, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H09, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S30 과 사진·녹화 S31, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, AI로 더 묻기 S29, 지도와 대표 작품의 사용자 커스텀 S33~S36, 누를 때 번쩍임 S32, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     a.add_argument('--events', default='', help='저장소 밖의 사건 연표 JSON 하나만 T08·T09 로 검사(브라우저 없이)')
     a.add_argument('--timeline', action='store_true', help='연표·지도 원본 자료 T03~T07 만 브라우저 없이 빠르게. 심각한 위반이 있으면 종료 코드 1')
     args = a.parse_args()

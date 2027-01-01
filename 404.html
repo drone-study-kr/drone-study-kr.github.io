@@ -17,6 +17,7 @@
 <link rel="manifest" href="/manifest.json">
 <!-- 어느 깊이의 주소에서도 열리므로 모든 주소를 / 로 시작한다. 띠 색은 assets/theme-map.json 의 색과 같다(scripts/usan_qa.py C01 이 확인) -->
 <style>
+/* 누를 때 번쩍이지 않게(규격 S32) */html,*{-webkit-tap-highlight-color:transparent!important}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:#0E1B2B}
 body{margin:0;padding:max(28px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(28px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));color:#FBF7EE;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans SC","Segoe UI",Roboto,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}

@@ -56,7 +56,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 .u3d-langitem .u3d-dot{flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:transparent;transition:background .15s,box-shadow .15s}
 .u3d-langitem[aria-checked="true"]{color:var(--u3d-gold);font-weight:800}
 .u3d-langitem[aria-checked="true"] .u3d-dot{background:var(--u3d-gold);box-shadow:0 0 6px rgba(244,201,93,.7)}
-.u3d-langitem:hover,.u3d-langitem:active{background:rgba(244,201,93,.10);color:#ffe9a8}
+.u3d-langitem:active{opacity:.78}@media(hover:hover){.u3d-langitem:hover{background:rgba(244,201,93,.10);color:#ffe9a8}}
 @media (max-width:640px){
   /* 한 줄 헤더 유지: 390px에서도 제목·🌐·자막|클린이 한 줄에 — EN·JA 제목까지 잘림 0으로 맞추는 압축 */
   #u3d-ui .u3d-top{gap:5px}
@@ -120,7 +120,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <meta name="twitter:image" content="https://usannote.com/assets/og/discovery-3d.jpg?v=20270101m">
 <link rel="icon" type="image/svg+xml" href="icons/favicon-bv6.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-bv6.png">
-<link rel="stylesheet" href="assets/usannote-3d/player.css">
+<link rel="stylesheet" href="assets/usannote-3d/player.css?v=1.1">
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
 </head>
 <body>

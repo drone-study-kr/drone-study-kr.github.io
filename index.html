@@ -56,6 +56,10 @@
 }catch(e){}})();
 </script>
 <script>/* 부드러운 스크롤: 동작 줄이기를 켠 기기에서는 바로 옮긴다 */window.usanSmooth=function(){try{return matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';}catch(e){return 'auto';}};</script>
+<style id="usan-touch-css">
+/* 👆 누를 때 번쩍이지 않게(규격 S32). 푸터 · 창 · 링크 · 단추를 가리지 않고 모든 요소에서 누름 강조색을 끈다(all:initial 로 되돌린 상자까지). 누른 표시는 눌린 단추 자신의 opacity .78 뿐이다 */
+html,*{-webkit-tap-highlight-color:transparent!important}
+</style>
 <style>
 /* ── 🎨 4색 테마 (화이트·다크·핑크·민트) — WCAG AA 대비 ── */
 :root, html[data-theme="light"]{
@@ -660,8 +664,7 @@ html[data-theme="orange"]{ --c34-bg:#FFFFFF; --c34-bd:#DBC9B8; }
   background:var(--c34-bg); box-shadow:0 1px 2px rgba(80,66,38,.035);
   cursor:pointer; transition:border-color .15s, box-shadow .15s, background .15s;
 }
-.card.acc.c34:hover{border-color:var(--pill-bd); box-shadow:0 3px 10px rgba(80,66,38,.07)}
-.card.acc.c34:active{background:var(--soft)}
+@media (hover:hover){ .card.acc.c34:hover{border-color:var(--pill-bd); box-shadow:0 3px 10px rgba(80,66,38,.07)} }
 .card.acc.c34 .c34-head{display:flex; align-items:center; gap:5px; min-width:0}
 .card.acc.c34 .c34-head .ico{flex:0 0 auto; font-size:17px; width:21px; text-align:center; line-height:1}
 .card.acc.c34 .c34-head h3{
@@ -998,7 +1001,7 @@ html:not([data-lang="ko"]) .subtab{min-height:30px;padding:0 8px;font-size:11.5p
 .rome-hl{display:inline;padding:1px 3px;background:linear-gradient(transparent 55%, rgba(255,230,102,.72) 55%);border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 html:not([data-lang="ko"]) .rome-notice{font-size:11.5px;letter-spacing:0}
 .card.acc.c34.is-rome{background:#FFFBEA;border-color:#E5C54D;box-shadow:0 2px 8px rgba(229,197,77,.18)}
-.card.acc.c34.is-rome:hover{border-color:#D9A726;box-shadow:0 4px 12px rgba(229,197,77,.26)}
+@media (hover:hover){ .card.acc.c34.is-rome:hover{border-color:#D9A726;box-shadow:0 4px 12px rgba(229,197,77,.26)} }
 .card.acc.c34.is-rome .c34-head h3{background:linear-gradient(transparent 55%, rgba(255,230,102,.72) 55%);padding:0 2px;border-radius:2px}
 html[data-theme="dark"] .card.acc.c34.is-rome{background:#262418;border-color:#9c8430}
 .lang-grid .lng:nth-child(5){grid-column:1 / -1}
@@ -1411,20 +1414,6 @@ footer .foot-invite .fi-code b{color:var(--ftr-ink);opacity:.94}
 footer .foot-invite a.fi-muse-go{color:var(--ftr-dim)}
 footer .foot-invite a.fi-muse-go:hover,footer .foot-invite a.fi-muse-go:focus-visible{color:#FFFFFF}
 
-/* ② ↑ 맨 위로 — 낙관 줄 바로 위 중앙 · 골드/아이보리 아웃라인 알약(터치 40px) */
-.foot-top{display:flex;justify-content:center;margin:16px 0 0}
-.to-top{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 20px 0 17px;border-radius:999px;
-  border:1px solid var(--ftr-chip-bd);background:var(--ftr-chip-bg);color:var(--ftr-ink);
-  font:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 4px 12px rgba(0,0,0,.24);
-  transition:background .15s,border-color .15s,color .15s,transform .08s}
-html:not([data-lang="ko"]) .to-top{letter-spacing:0}
-.to-top .tt-ico{display:block;flex:0 0 auto;width:14px;height:14px;color:var(--ftr-gold-hi)}
-.to-top:hover,.to-top:focus-visible{background:var(--ftr-chip-hbg);border-color:var(--ftr-gold-hi);color:#FFE9A8}
-.to-top:focus-visible{outline:2px solid var(--ftr-gold-hi);outline-offset:2px}
-.to-top:active{transform:translateY(1px)}
-
 /* ③ 낙관(우산 마크 B v4 + 골드 림) — 네이비 위에서도 또렷하게 */
 footer .foot-seal{margin-top:14px}
 
@@ -1535,7 +1524,6 @@ html[data-ua-accent="1"]{--gld-line-hdr:var(--ua-ac-gldline);--gld-line-strong:v
 .catbar .cat[aria-selected="true"],.catbar .cat[aria-selected="true"]:hover,.catbar .cats.cats-many .cat[aria-selected="true"],.catbar .cats.cats-many .cat[aria-selected="true"]:hover{border:1px solid var(--gld-line-hdr);box-shadow:inset 0 0 0 1px rgba(244,201,93,.10)}
 footer .cross{border-color:var(--gld-line-strong)}
 footer .foot-acts .report-link{border-color:var(--gld-line-soft)}
-.to-top{border-color:var(--gld-line-strong)}
 /* ⑥ #41652 · #41663: 카드 ☆를 제목 맨 왼쪽으로(한 줄 절감 · 모든 카드 동일 X 정렬) · 자세히 ▾/열기 → 미니 알약 버튼 */
 .card.acc.c34 .c34-head{gap:6px}
 .card.acc.c34 .c34-head .bm-btn{flex:0 0 auto;align-self:center;width:26px;height:26px;margin:0 -1px 0 -5px;border-radius:8px}
@@ -1823,7 +1811,7 @@ header.top{padding:9px 0 9px}
 .hdr-capsule .amb-pill svg{display:block;flex:0 0 auto;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hdr-capsule .amb-pill span{display:block;flex:0 0 auto;white-space:nowrap}
 .hdr-capsule .amb-pill:hover{background:rgba(244,201,93,.20);color:#FFE9A8}
-.hdr-capsule .amb-pill:active{background:rgba(244,201,93,.30)}
+.hdr-capsule .amb-pill:active{opacity:.78}
 .hdr-capsule .amb-pill:focus-visible{outline:2px solid #F4C95D;outline-offset:-2px}
 html:not([data-lang="ko"]) .hdr-capsule .amb-pill{letter-spacing:0;font-size:10px;padding:0 8px 0 6px}
 .hdr-cap-bot{display:flex;align-items:stretch;height:25px;border-top:1px solid rgba(217,178,95,.42)}
@@ -1841,7 +1829,7 @@ html:not([data-lang="ko"]) .hdr-capsule .amb-pill{letter-spacing:0;font-size:10p
 .hdr-cap-bot .gear-btn svg{display:block;width:15px;height:15px}
 .hdr-cap-bot .lang-pill:hover,.hdr-cap-bot .gear-btn:hover{background:rgba(255,255,255,.12);color:#fff}
 .hdr-cap-bot .gear-btn:hover{color:#FFE9A8}
-.hdr-cap-bot .lang-pill:active,.hdr-cap-bot .gear-btn:active{background:rgba(255,255,255,.19)}
+.hdr-cap-bot .lang-pill:active,.hdr-cap-bot .gear-btn:active{opacity:.78}
 .hdr-cap-bot .lang-pill[aria-expanded="true"],.hdr-cap-bot .gear-btn[aria-expanded="true"]{background:rgba(244,201,93,.20);color:#FFE9A8}
 .hdr-cap-bot .lang-pill:focus-visible,.hdr-cap-bot .gear-btn:focus-visible{outline:2px solid #F4C95D;outline-offset:-2px}
 .hdr-capsule .theme-pop{top:calc(100% + 8px);right:0}
@@ -2052,11 +2040,11 @@ html:not([data-lang="ko"]) .axis a .ax-name{letter-spacing:0;font-size:10px}
 @media (prefers-reduced-motion:reduce){.axis a i,.axis-tip,.track-chev{transition:none}}
 /* [연표] 아이콘(머리줄 · 카드)의 막대 4개 = 장르 색. --g-* 는 opus-axis 스크립트가 theme-map.json 에서 넣고, 여기 값은 첫 그림용 */
 :is(.trk-mini,.tl-mini) rect{fill:var(--g-navy,#56779B)}:is(.trk-mini,.tl-mini) rect:nth-child(2){fill:var(--g-burgundy,#A3625A)}:is(.trk-mini,.tl-mini) rect:nth-child(3){fill:var(--g-gold,#A67C1A)}:is(.trk-mini,.tl-mini) rect:nth-child(4){fill:var(--g-green,#5C8468)}
-/* 선택한 연표 → 지도 카드 하이라이트 플래시 */
-@keyframes axisCardFlash{0%{box-shadow:inset 0 0 0 2px rgba(var(--flash),.95),0 0 0 4px rgba(var(--flash),.16)}100%{box-shadow:inset 0 0 0 2px rgba(var(--flash),0),0 0 0 4px rgba(var(--flash),0)}}
-.card.acc.is-axis-flash{animation:axisCardFlash 1.7s ease-out;background-color:rgba(var(--flash),.10)!important}
+/* 선택한 연표 → 지도 카드 자리 표시(가는 테두리만. 바탕은 칠하지 않는다, S32) */
+@keyframes axisCardFlash{0%{box-shadow:inset 0 0 0 1.5px rgba(var(--flash),.7)}100%{box-shadow:inset 0 0 0 1.5px rgba(var(--flash),0)}}
+.card.acc.is-axis-flash{animation:axisCardFlash 1.7s ease-out}
 :is(#mw3,#sci3,#mus3) li.is-axis-flash{border-radius:12px;animation:axisCardFlash 1.7s ease-out}
-@media (prefers-reduced-motion:reduce){:is(#mw3,#sci3,#mus3) li.is-axis-flash{animation:none;box-shadow:inset 0 0 0 2px rgba(var(--flash),.95)}.card.acc.is-axis-flash{animation:none;box-shadow:inset 0 0 0 2px rgba(var(--flash),.95);background-color:rgba(var(--flash),.10)!important}}
+@media (prefers-reduced-motion:reduce){:is(#mw3,#sci3,#mus3) li.is-axis-flash{animation:none;box-shadow:inset 0 0 0 1.5px rgba(var(--flash),.7)}.card.acc.is-axis-flash{animation:none;box-shadow:inset 0 0 0 1.5px rgba(var(--flash),.7)}}
 
 /* ── 3) 4대 카테고리 탭 — 이모지 0 · 모노라인 SVG + 밑줄 활성 ─────── */
 .catbar{position:sticky;top:0;z-index:30;margin-top:0;padding:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:0;border-bottom:1px solid var(--line)}
@@ -2095,8 +2083,7 @@ html[data-theme="navy"] .rome-notice{color:var(--ink2);font-weight:600}
 /* ── 6) 지도 카드 (c34) — 깔끔한 행 리스트 (navy) ────────────────── */
 html[data-theme="navy"] #panel-history .cards.acc,html[data-theme="navy"] #panel-economy .cards.acc{gap:0}
 html[data-theme="navy"] .card.acc.c34{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:15px 0 13px;box-shadow:none;transition:background .18s}
-html[data-theme="navy"] .card.acc.c34:hover{background:rgba(22,33,47,.035);border-color:var(--line);box-shadow:none}
-html[data-theme="navy"] .card.acc.c34:active{background:rgba(22,33,47,.06)}
+@media (hover:hover){ html[data-theme="navy"] .card.acc.c34:hover{background:rgba(22,33,47,.035);border-color:var(--line);box-shadow:none} }
 html[data-theme="navy"] .card.acc.c34 .c34-head{gap:7px;height:30px;min-height:30px}
 html[data-theme="navy"] .card.acc.c34 .c34-head .ico.ico-svg{width:24px;height:24px;background:transparent;color:var(--ink2)}
 html[data-theme="navy"] .card.acc.c34 .c34-head .ico.ico-svg > svg{width:19px;height:19px;stroke-width:1.6}
@@ -2137,9 +2124,6 @@ html[data-theme="navy"] footer .foot-acts .report-link{border:0;background:trans
 html[data-theme="navy"] footer .foot-acts .report-link:hover,html[data-theme="navy"] footer .foot-acts .report-link:focus-visible{border:0;background:transparent;color:var(--now)}
 html[data-theme="navy"] footer .foot-sns a.fi-sns{border-color:var(--line);background:transparent;color:var(--ink2);width:36px;height:36px}
 html[data-theme="navy"] footer .foot-sns a.fi-sns:hover,html[data-theme="navy"] footer .foot-sns a.fi-sns:focus-visible{color:var(--now);border-color:rgba(179,130,31,.5);background:rgba(179,130,31,.08);box-shadow:none}
-html[data-theme="navy"] footer .to-top{border:0;background:transparent;color:var(--ink2);box-shadow:none;min-height:42px;padding:0 10px;font-weight:600}
-html[data-theme="navy"] footer .to-top:hover,html[data-theme="navy"] footer .to-top:focus-visible{border:0;background:transparent;color:var(--now)}
-html[data-theme="navy"] footer .to-top .tt-ico{color:var(--now);width:15px;height:15px;stroke-width:2}
 html[data-theme="navy"] footer .foot-seal .brandfoot{color:var(--ink2);font-weight:500;font-size:12.5px;letter-spacing:.01em}
 html[data-theme="navy"] footer .foot-ask{color:var(--ftr-dim)}
 html[data-theme="navy"] footer .foot-invite{color:var(--ftr-dim)}
@@ -2275,7 +2259,7 @@ html[data-lang="zh-TW"] header.top .brandcol .brand-sub{font-size:11px;letter-sp
 header.top .hdr-cap-bot{flex:0 0 27px;height:27px;min-height:0;box-sizing:border-box}
 .hdr-capsule .amb-pill svg{display:block;flex:0 0 auto;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .hdr-capsule .amb-pill:hover{background:rgba(220,232,248,.10);color:#ffffff}
-.hdr-capsule .amb-pill:active{background:rgba(220,232,248,.16)}
+
 .hdr-capsule .amb-pill:focus-visible{outline:2px solid rgba(220,232,248,.72);outline-offset:-3px}
 html:not([data-lang="ko"]) .hdr-capsule .amb-pill{font-size:11px;letter-spacing:0;padding:0 4px;gap:4px}
 .hdr-cap-bot,html[data-theme="navy"] .hdr-cap-bot,header.top .hdr-cap-bot{height:27px;flex:0 0 27px;min-height:0;box-sizing:border-box;border-top:1px solid rgba(220,232,248,.22)}
@@ -2340,7 +2324,7 @@ html[data-lang="ja"] .plainbar .pb-actions .filter-btn{font-size:10.5px;letter-s
 .plainbar .pb-actions .trk-btn .trk-ico{width:13px;height:13px;stroke-width:1.6}
 .plainbar .pb-actions .trk-btn .trk-mini{display:block;flex:0 0 auto;flex-shrink:0;width:20px;height:14.3px;aspect-ratio:28/20;overflow:visible}
 .plainbar .pb-actions .fav-btn:hover,.plainbar .pb-actions .filter-btn:hover,.plainbar .pb-actions .trk-btn:hover{background:var(--soft);border-color:transparent;color:var(--ink)}
-.plainbar .pb-actions .fav-btn:active{transform:none;background:var(--soft)}
+.plainbar .pb-actions .fav-btn:active{transform:none;opacity:.78}
 .plainbar .pb-actions .filter-btn[aria-expanded="true"],.plainbar .pb-actions .trk-btn[aria-expanded="true"]{background:var(--soft);border-color:transparent;color:var(--ink)}
 .plainbar .pb-actions .trk-btn[aria-expanded="true"] .trk-ico{color:var(--now)}
 .plainbar .pb-actions .filter-btn.is-on{background:var(--gold-soft);border-color:transparent;color:var(--ink);box-shadow:none}
@@ -2728,7 +2712,8 @@ html .astra-hero .hero-btn-primary{
   border:1px solid rgba(255,255,255,.30);
   box-shadow:0 8px 20px rgba(244,201,93,.22), inset 0 1px 0 rgba(255,255,255,.5);
 }
-html .astra-hero .hero-btn-primary:hover, html .astra-hero .hero-btn-primary:active{ color:#132340; text-decoration:none; filter:brightness(1.04); }
+html .astra-hero .hero-btn-primary:active{ color:#132340; opacity:.78; }
+@media (hover:hover){ html .astra-hero .hero-btn-primary:hover{ color:#132340; text-decoration:none; filter:brightness(1.04); } }
 html .astra-hero .hero-btn-primary svg{ display:block; flex:0 0 auto; width:11px; height:13px; }
 html .astra-hero .hero-btn-ghost{
   flex:1; border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.045);
@@ -2788,73 +2773,58 @@ html footer#astraFooter canvas.ft-rain-cv{
   -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0, #000 22px, #000 100%);
   mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0, #000 22px, #000 100%);
 }
-html footer#astraFooter .ft-in{ position:relative; z-index:1; max-width:980px; margin:0 auto; padding:20px 18px calc(24px + env(safe-area-inset-bottom,0px)); }
-html footer#astraFooter .ft-brand{ display:flex; align-items:center; gap:11px; }
-html footer#astraFooter .ft-logo{ display:block; flex:0 0 auto; width:44px; height:44px; border-radius:12px; border:2px solid #D9A726; background:#0E1E36; overflow:hidden; box-sizing:border-box; }
-html footer#astraFooter .ft-logo svg{ display:block; width:100%; height:100%; border-radius:10px; }
-html footer#astraFooter .ft-id{ min-width:0; }
-html footer#astraFooter .ft-name{ font-family:var(--serif); font-weight:600; font-size:19px; line-height:1.1; letter-spacing:-.01em; color:#FBF7EE; }
-html footer#astraFooter .ft-tag{ margin-top:3px; font-size:9.5px; font-weight:600; letter-spacing:-.01em; color:rgba(228,236,247,.56); white-space:nowrap; }
-html footer#astraFooter .ft-check{
-  margin-left:auto; display:inline-flex; align-items:center; gap:5px; white-space:nowrap;
-  padding:5px 9px; border-radius:8px; border:1px solid rgba(244,201,93,.38); background:rgba(244,201,93,.09);
-  color:#F1D78E; font-size:9.5px; font-weight:700; letter-spacing:-.005em; line-height:1.2;
-}
-html footer#astraFooter .ft-check i{ flex:0 0 auto; width:5px; height:5px; border-radius:50%; background:#7BD8A0; box-shadow:0 0 0 2.5px rgba(123,216,160,.16); }
-html footer#astraFooter .ft-kicker{ margin-top:18px; font-size:8.5px; font-weight:800; letter-spacing:.18em; color:rgba(244,201,93,.78); line-height:1.2; }
-html footer#astraFooter .ft-links{ display:flex; flex-wrap:wrap; align-items:center; row-gap:4px; margin:6px 0 0; padding:0; }
+/* 2027-01-01 미니멀: 한 줄 우산(H04 투명) · 이름 · 검수일 / 링크 2줄 / 같은 크기 아이콘 5개 1줄 / 저작권. 푸터의 모양은 이 블록 한 곳에서만 정한다
+   아래 여백은 홈 막대 높이(safe-area) 만큼만 둔다. 마지막 줄의 오른쪽 40px 는 ↑ 단추 자리로 비운다 */
+html footer#astraFooter .ft-in{ position:relative; z-index:1; max-width:980px; margin:0 auto; padding:16px 18px max(12px,env(safe-area-inset-bottom,0px)); }
+html footer#astraFooter .ft-brand{ display:flex; align-items:center; gap:10px; }
+html footer#astraFooter .ft-umb{ flex:none; width:46px; margin:0 -2px 0 -6px; }
+html footer#astraFooter .ft-id{ flex:1 1 0; min-width:0; }
+html footer#astraFooter .ft-name{ font-family:var(--serif); font-weight:600; font-size:18px; line-height:1.1; letter-spacing:-.01em; color:#FBF7EE; }
+html footer#astraFooter .ft-tag{ margin-top:3px; font-size:10.5px; font-weight:500; line-height:1.35; letter-spacing:-.01em; color:rgba(228,236,247,.66); text-wrap:balance; }
+html footer#astraFooter .ft-check{ flex:none; display:inline-flex; align-items:center; gap:6px; white-space:nowrap; color:rgba(236,242,250,.72); font-size:10.5px; font-weight:500; line-height:1.2; font-variant-numeric:tabular-nums; }
+html footer#astraFooter .ft-check i{ flex:none; width:5px; height:5px; border-radius:50%; background:#7BD8A0; }
+html footer#astraFooter .ft-trust{ margin-top:12px; }
+html footer#astraFooter .ft-links{ display:flex; flex-wrap:wrap; align-items:center; margin:0 0 0 -15px; padding:0; clip-path:inset(-20px -8px -20px 8px); }   /* 줄이 접히면 그 줄 맨 앞의 가운뎃점은 잘려 보이지 않는다 */
 html footer#astraFooter .ft-link{
-  appearance:none; -webkit-appearance:none; border:0; background:none; margin:0; padding:4px 0; border-radius:4px;
-  font-family:var(--sans); font-size:11.5px; font-weight:600; letter-spacing:-.015em; line-height:1.4;
-  color:rgba(236,242,250,.86); cursor:pointer; white-space:nowrap; text-decoration:none;
+  appearance:none; -webkit-appearance:none; position:relative; border:0; background:none; margin:0; padding:3px 0; border-radius:4px;
+  font-family:var(--sans); font-size:11.5px; font-weight:500; letter-spacing:-.015em; line-height:20px;
+  color:rgba(236,242,250,.72); cursor:pointer; white-space:nowrap; text-decoration:none;
 }
-html footer#astraFooter .ft-link:hover{ color:#FFFFFF; text-decoration:underline; text-underline-offset:2px; }
-html footer#astraFooter .ft-link:focus-visible{ outline:2px solid #F4C95D; outline-offset:2px; }
-html footer#astraFooter .ft-link.report{ color:#F4D488; font-weight:700; }
-html footer#astraFooter .ft-link + .ft-link::before{ content:"·"; display:inline-block; margin:0 7px; color:rgba(236,242,250,.34); font-weight:700; text-decoration:none; }
-html footer#astraFooter .ft-note{ margin:8px 0 0; padding:0; font-size:10.5px; font-weight:500; line-height:1.65; letter-spacing:-.01em; color:rgba(226,234,246,.62); word-break:keep-all; }
-html footer#astraFooter .ft-band{ margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,.10); }
-html footer#astraFooter .ft-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0; padding:0; }
-html footer#astraFooter .ft-act{
-  display:inline-flex; align-items:center; justify-content:center; gap:6px; height:38px; padding:0 12px; margin:0;
-  border-radius:12px; border:1px solid rgba(236,242,250,.20); background:rgba(255,255,255,.045);
-  color:#E9EEF6; font-family:var(--sans); font-size:11.5px; font-weight:700; letter-spacing:-.01em; line-height:1;
-  cursor:pointer; white-space:nowrap; text-decoration:none; -webkit-tap-highlight-color:transparent; box-sizing:border-box;
+html footer#astraFooter .ft-link{ margin-left:15px; }
+html footer#astraFooter .ft-link + .ft-link::before{ content:"·"; position:absolute; left:-10px; width:5px; text-align:center; color:rgba(236,242,250,.34); }
+html footer#astraFooter .ft-note{ margin:6px 0 0; padding:0; font-size:10.5px; font-weight:400; line-height:1.55; letter-spacing:-.01em; color:rgba(226,234,246,.62); word-break:keep-all; text-wrap:pretty; }
+html footer#astraFooter .ft-row{ display:flex; align-items:center; gap:8px; margin:12px 0 0 -1px; }
+html footer#astraFooter .ft-ico{
+  appearance:none; -webkit-appearance:none; position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; box-sizing:border-box;
+  width:40px; height:40px; margin:0; padding:0; border:1px solid rgba(236,242,250,.16); border-radius:12px; background:none; color:#DCE5F2; line-height:0; cursor:pointer; text-decoration:none;
 }
-html footer#astraFooter .ft-act:hover{ border-color:rgba(244,201,93,.62); background:rgba(244,201,93,.10); color:#FFE9A8; }
-html footer#astraFooter .ft-act:focus-visible{ outline:2px solid #F4C95D; outline-offset:2px; }
-html footer#astraFooter .ft-act:disabled{ opacity:.55; }
-html footer#astraFooter .ft-act svg{ flex:0 0 auto; width:15px; height:15px; display:block; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-html footer#astraFooter .ft-act svg .rl-dot{ fill:currentColor; stroke:none; }
-html footer#astraFooter .ft-sns{ display:flex; align-items:center; gap:8px; margin:10px 0 0; padding:0; }
-html footer#astraFooter .ft-sns a.ft-sns-a{
-  display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; width:38px; height:38px; margin:0; padding:0; box-sizing:border-box;
-  border-radius:12px; border:1px solid rgba(236,242,250,.20); background:rgba(255,255,255,.035); color:#DCE5F2;
-  text-decoration:none; line-height:0; -webkit-tap-highlight-color:transparent;
+html footer#astraFooter .ft-ico svg{ display:block; width:18px; height:18px; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+html footer#astraFooter .ft-ico .sns-play{ fill:currentColor; }
+html footer#astraFooter .ft-ico:is(.sns-th,.sns-x) svg{ width:16px; height:16px; fill:currentColor; stroke:none; }
+html footer#astraFooter .ft-copy{ margin:10px 0 0; padding:0 40px 0 0; font-size:9.5px; font-weight:400; line-height:1.5; letter-spacing:0; color:rgba(226,234,246,.62); text-wrap:balance; }
+html footer#astraFooter .ft-report-anchor{ display:none; }
+html footer#astraFooter :is(.ft-link,.ft-ico):focus-visible{ outline:2px solid #F4C95D; outline-offset:2px; }
+html footer#astraFooter :is(.ft-link,.ft-ico):active{ opacity:.78; }
+/* 가리킨 색은 마우스가 있는 화면에서만. 손가락으로 누른 뒤에 밑줄이나 색이 남지 않는다 */
+@media (hover:hover){ html footer#astraFooter :is(.ft-link,.ft-ico):hover{ color:#FFFFFF; } html footer#astraFooter .ft-ico:hover{ border-color:rgba(236,242,250,.42); } }
+@media (max-width:374px){ html footer#astraFooter .ft-link{ font-size:11px; } html footer#astraFooter .ft-links{ margin-left:-13px; clip-path:inset(-20px -8px -20px 7px); } html footer#astraFooter .ft-link{ margin-left:13px; } html footer#astraFooter .ft-link + .ft-link::before{ left:-9px; } }
+/* 900px 이상: 왼쪽 = 이름 · 아이콘 · 저작권, 오른쪽 = 검수일 · 링크 · 안내 */
+@media (min-width:900px){
+  html footer#astraFooter .ft-in{ display:grid; grid-template-columns:auto auto; grid-template-areas:"brand brand" "row trust" "copy trust"; justify-content:space-between; align-items:start; column-gap:32px; padding-top:20px; padding-bottom:max(16px,env(safe-area-inset-bottom,0px)); }
+  html footer#astraFooter .ft-brand{ grid-area:brand; }
+  html footer#astraFooter .ft-trust{ grid-area:trust; min-width:0; text-align:right; }
+  html footer#astraFooter .ft-trust .ft-links{ justify-content:flex-end; flex-wrap:nowrap; }
+  html footer#astraFooter .ft-row{ grid-area:row; }
+  html footer#astraFooter .ft-copy{ grid-area:copy; padding-right:0; }
 }
-html footer#astraFooter .ft-sns a.ft-sns-a:hover, html footer#astraFooter .ft-sns a.ft-sns-a:focus-visible{ color:#FFE9A8; border-color:rgba(244,201,93,.62); background:rgba(244,201,93,.08); }
-html footer#astraFooter .ft-sns a.ft-sns-a:focus-visible{ outline:2px solid #F4C95D; outline-offset:2px; }
-html footer#astraFooter .ft-sns a.ft-sns-a svg{ display:block; width:18px; height:18px; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-html footer#astraFooter .ft-sns a.ft-sns-a .sns-play{ fill:currentColor; }
-html footer#astraFooter .ft-sns a.ft-sns-a.sns-th svg, html footer#astraFooter .ft-sns a.ft-sns-a.sns-x svg{ width:16px; height:16px; fill:currentColor; stroke:none; }
-html footer#astraFooter .ft-copy{ margin:12px 0 0; padding:0; font-size:9.5px; font-weight:500; letter-spacing:.01em; line-height:1.5; color:rgba(226,234,246,.42); }
-@media (min-width:640px){
-  html footer#astraFooter .ft-in{ padding-top:26px; padding-bottom:28px; }
-  html footer#astraFooter .ft-band{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-  html footer#astraFooter .ft-sns{ margin-top:0; }
-}
-@media (max-width:374px){
-  html footer#astraFooter .ft-check{ padding:4px 7px; font-size:9px; }
-  html footer#astraFooter .ft-act{ padding:0 10px; font-size:11px; }
-  html footer#astraFooter .ft-note{ font-size:10px; }
-}
+/* 내용의 오른쪽 끝이 ↑ 단추(오른쪽 12 · 36px)와 만나는 폭 */
+@media (min-width:900px) and (max-width:1079px){ html footer#astraFooter .ft-in{ padding-right:60px; } }
 
 /* ⑤ 자료·검수 안내 모달 (참고 문헌 · 역사적 이견 안내 · 지도 복원 기준) */
 html #astraSrcModal .src-card{ padding-bottom:18px; }
-html #astraSrcModal .src-sec{ margin:10px 0 0; padding:11px 12px; border:1px solid var(--line); border-radius:12px; background:var(--soft); transition:border-color .18s, box-shadow .18s; }
+html #astraSrcModal .src-sec{ margin:10px 0 0; padding:11px 12px; border:1px solid var(--line); border-radius:12px; background:var(--soft); }
 html #astraSrcModal .src-sec h3{ margin:0 0 5px; font-family:var(--sans); font-size:13px; font-weight:900; letter-spacing:-.02em; color:var(--ink); }
 html #astraSrcModal .src-sec p{ margin:0; font-size:12.5px; font-weight:600; line-height:1.68; letter-spacing:-.015em; color:var(--ink2); word-break:keep-all; overflow-wrap:anywhere; }
-html #astraSrcModal .src-sec.is-focus{ border-color:#D9A726; box-shadow:0 0 0 2px rgba(244,201,93,.30); }
 html #astraSrcModal .about-ok{ margin-top:14px; }
 
 /* ⑥ 플로팅 ↑ 맨 위로 — 우하단 42×42 · 12px 라운드 스퀘어 · 딥네이비 글래스 + 골드 헤어라인 */
@@ -2900,8 +2870,7 @@ html .card.acc.c34 .c34-sub > .c34-open{ line-height: 1; white-space: nowrap; }
 <style id="usan-main-5pack-1229">
 /* ══════════════════════════════════════════════════════════════════════
    2026-12-29 5-pack (index.html only)
-   ① 푸터 1줄 [추가][공유] | [YT][IG][@][X] · 오류 제보는 위 신뢰 줄만
-   ② 헤더·푸터 정품 단선 황금 마크 (#E5B94C · 이중 테두리/후광 0)
+   ② 헤더 정품 단선 황금 마크 (#E5B94C · 이중 테두리/후광 0)
    ③ 헤더 높이 −20% (390px: 85px → 68px)
    ④ 카드 미니 썸네일 (실제 지도 56×42 · 9px 라운드 · 골드 헤어라인)
    ⑤ 한국어 연도 표기 (script)
@@ -2916,10 +2885,6 @@ html[data-theme="navy"] body header.top .brandrow .brand-mark.hs-mark{
 }
 html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ border-radius:14px!important; overflow:hidden!important; }
 html body header.top .brandrow .brand-mark.hs-mark .hs-stage > svg.hs-umb{ display:block!important; position:absolute; inset:0; width:100%; height:100%; }
-/* ── ② 정품 단선 마크: 푸터 ── */
-html body footer#astraFooter .ft-logo{ border:0!important; background:transparent!important; box-shadow:none!important; border-radius:12px!important; overflow:hidden; width:44px; height:44px; }
-html body footer#astraFooter .ft-logo > svg{ display:block; width:100%; height:100%; border-radius:12px!important; }
-
 /* ── ③ 헤더 −20% (모바일 85 → 68px) ── */
 html body header.top{ padding:7.5px 0!important; }
 html body header.top .brandrow{ align-items:center!important; }
@@ -2970,60 +2935,6 @@ html body header.top .hdr-capsule .hdr-cap-bot .gear-btn{ border-radius:0 0 10px
   html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:9.5px!important; }
 }
 
-/* ── ① 푸터 1줄 [공유] | [YT][IG][@][X], 그 아래 조용한 한 줄 링크(홈 화면에 추가) ── */
-html body footer#astraFooter .ft-band{ display:block!important; margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,.10); }
-html body footer#astraFooter .ft-row{ display:flex; align-items:center; gap:8px; width:100%; min-width:0; }
-html body footer#astraFooter .ft-acts{ display:flex; align-items:center; gap:5px; flex:1 1 auto; min-width:0; flex-wrap:nowrap; margin:0; padding:0; }
-html body footer#astraFooter .ft-act{ flex:1 1 0; min-width:0; height:40px!important; min-height:40px!important; padding:0 8px!important; gap:4px!important; border-radius:12px!important; font-size:11px!important; line-height:1!important; letter-spacing:-.01em; }
-html body footer#astraFooter .ft-act > svg{ width:14px!important; height:14px!important; }
-html body footer#astraFooter .ft-act-lbl{ display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-html body footer#astraFooter .ft-div{ flex:0 0 1px; align-self:center; width:1px; height:24px; background:rgba(236,242,250,.22); margin:0 1px; }
-html body footer#astraFooter .ft-sns{ display:flex; align-items:center; gap:5px; flex:0 0 auto; margin:0!important; padding:0; flex-wrap:nowrap; }
-html body footer#astraFooter .ft-sns a.ft-sns-a{ width:40px!important; height:40px!important; border-radius:12px!important; }
-html body footer#astraFooter .ft-sns a.ft-sns-a svg{ width:17px!important; height:17px!important; }
-html body footer#astraFooter .ft-sns a.ft-sns-a.sns-th svg,
-html body footer#astraFooter .ft-sns a.ft-sns-a.sns-x svg{ width:15px!important; height:15px!important; }
-html body footer#astraFooter .ft-report-anchor{ display:none!important; }
-html body footer#astraFooter .ft-add{ margin:10px 0 0; padding:0; line-height:1.4; }
-html body footer#astraFooter .ft-add .ft-link{ font-size:11px; font-weight:500; color:rgba(226,234,246,.66); }
-html body footer#astraFooter .ft-add .ft-link:disabled{ opacity:.6; cursor:default; text-decoration:none; }
-/* 2026-12-29 후속: ↑ 버튼 과도한 숨김 제거 — scrollY > 220 이면 항상 노출 (usn-top-scrolling·usn-top-near·usn-footer-near 숨김 규칙 삭제) */
-@media (min-width:640px){
-  html body footer#astraFooter .ft-row{ gap:10px; }
-  html body footer#astraFooter .ft-acts{ flex:0 0 auto; gap:6px; }
-  html body footer#astraFooter .ft-act{ flex:0 0 auto; padding:0 13px!important; font-size:12px!important; gap:6px!important; }
-  html body footer#astraFooter .ft-sns{ margin-left:0!important; }
-}
-@media (max-width:374px){
-  html body footer#astraFooter .ft-row{ gap:6px; }
-  html body footer#astraFooter .ft-acts{ gap:4px; }
-  html body footer#astraFooter .ft-act{ font-size:10.5px!important; padding:0 6px!important; }
-  html body footer#astraFooter .ft-sns{ gap:4px; }
-  html body footer#astraFooter .ft-sns a.ft-sns-a{ width:36px!important; height:36px!important; }
-  html body footer#astraFooter .ft-sns a.ft-sns-a svg{ width:15px!important; height:15px!important; }
-  html body footer#astraFooter .ft-div{ height:22px; }
-}
-/* 2026-12-31: PC(900px 이상) 푸터 좌우 2단 — 왼쪽: 로고·추가/공유/소셜·저작권 / 오른쪽(우측 정렬): 최종 검수·SOURCES & TRUST·정책·신뢰 안내.
-   900px 미만은 .ft-trust 가 일반 블록이라 기존 1열 그대로 */
-@media (min-width:900px){
-  html body footer#astraFooter .ft-in{
-    display:grid; grid-template-columns:auto auto; grid-template-rows:auto auto 1fr;
-    grid-template-areas:"brand brand" "band trust" "copy trust";
-    justify-content:space-between; align-items:flex-start; column-gap:32px;
-  }
-  html body footer#astraFooter .ft-brand{ grid-area:brand; }
-  html body footer#astraFooter .ft-trust{ grid-area:trust; min-width:0; text-align:right; }
-  html body footer#astraFooter .ft-trust .ft-links{ justify-content:flex-end; }
-  html body footer#astraFooter .ft-band{ grid-area:band; margin-top:18px; padding-top:0; border-top:0; }
-  html body footer#astraFooter .ft-copy{ grid-area:copy; align-self:end; }
-  html body footer#astraFooter .ft-note{ text-wrap:balance; }
-  html[data-lang="en"] body footer#astraFooter .ft-note{ font-size:10px; }  /* 영어 문구가 가장 길어 980px 이상에서 1줄 유지 */
-}
-/* 우측 열 끝이 ↑ 버튼(우 12 · 하 16 · 36×36) 자리와 만나는 폭에서는 아래 여백으로 비켜 준다 */
-@media (min-width:900px) and (max-width:1059px){
-  html body footer#astraFooter .ft-in{ padding-bottom:calc(60px + env(safe-area-inset-bottom,0px)); }
-}
-
 /* ── ④ 카드 미니 썸네일 ── */
 html body .card.acc.c34{ display:grid; grid-template-columns:52px minmax(0,1fr); column-gap:8px; align-items:center; }
 html body .card.acc.c34 > .c34-thumb{
@@ -3055,7 +2966,7 @@ html[data-lang="ko"] body .card.acc.c34 .c34-head .meta{
 }
 </style>
 <style id="usan-logo-rain-1229">
-/* ☔ 2026-12-29 메인 헤더·푸터 로고: 0·1 비 흐름 + 황금빛 우산 튕김 복구 (단일 금테 유지 · index.html only) */
+/* ☔ 2026-12-29 메인 헤더 로고: 0·1 비 흐름 + 황금빛 우산 튕김 복구 (단일 금테 유지 · index.html only) */
 /* 헤더 배지 배경 (비는 assets/usannote-logo-live.js). 여기 색은 첫 그림용 기본값이고, 탭에 따라 바뀌는 색은 UsanLogoLive.setTheme 이 assets/theme-map.json 에서 읽어 넣는다 */
 html body header.top .brandrow .brand-mark.hs-mark .hs-stage{ background:#0E1B2B; }
 /* 접힌 우산이 펴지기 전(공용 파일이 붙기 전)에 펴진 우산이 잠깐 보이지 않게 한다. 2.5초 안에 붙지 않으면 스스로 풀린다 */
@@ -3074,21 +2985,12 @@ html[data-theme] body header.top{ background-color:var(--usn-band,var(--hdr-bg))
 html[data-theme]:not([data-theme="navy"]){ background-color:var(--usn-band,var(--hdr-bg)); transition:background-color .4s ease; }
 html footer#astraFooter{ --ft-a:var(--usn-band,#0C1C33); --ft-b:var(--usn-band,#0A1628); transition:--ft-a .4s ease,--ft-b .4s ease; }
 #hdrDropCv,#ftrDropCv{ --r0:var(--usn-rain,#F4C95D); --r1:var(--usn-rain-2,#8FD7FF); --r2:var(--usn-rain,#E8B4B8); --r3:var(--usn-rain-2,#8ED5C2); --r4:var(--usn-rain,#B9B2F2); transition:--r0 .4s ease,--r1 .4s ease,--r2 .4s ease,--r3 .4s ease,--r4 .4s ease; }
-/* 틴트 배경에서 작은 글자 대비 4.5:1 이상 */
-html[data-usn-cat] footer#astraFooter .ft-tag{ color:rgba(228,236,247,.66); }
-html[data-usn-cat] footer#astraFooter .ft-copy{ color:rgba(226,234,246,.62); }
 @media (prefers-reduced-motion:reduce){ html[data-theme]:not([data-theme="navy"]),html[data-theme] body header.top,html footer#astraFooter,#hdrDropCv,#ftrDropCv{ transition:none; } }
-/* 푸터 배지 — .ft-logo 안 .hs-stage */
-html body footer#astraFooter .ft-logo{ display:block!important; padding:0!important; }
-html body footer#astraFooter .ft-logo > .hs-stage{ position:relative; display:block; width:100%; height:100%; border-radius:12px; overflow:hidden; isolation:isolate; background:#0E1B2B; }
-html body footer#astraFooter .ft-logo > .hs-stage > svg.hs-umb{ position:absolute; inset:0; display:block; width:100%; height:100%; pointer-events:none; }
 /* 금테: 상자 자신의 안쪽 그림자로 그린다. 바깥 곡선에서 굵기만큼 뺀 것이 안쪽 곡선이라 직선과 모서리의 굵기가 언제나 같고, 화면 위치가 소수점이어도 한쪽으로 밀리지 않는다
    굵기는 --rim 한 곳. 카테고리 탭에서는 바로 안쪽에 가는 어두운 선(--um-line, usannote-logo-live.js 가 넣는다)이 같은 곡선으로 붙는다. SVG 로 금테를 따로 그리지 않는다 */
-html[data-theme] body header.top .brandrow .brand-mark.hs-mark,
-html[data-theme] body footer#astraFooter .ft-logo{ border-radius:26.875%!important; overflow:visible!important; }
-html[data-theme] body :is(header.top .brandrow .brand-mark.hs-mark,footer#astraFooter .ft-logo) > .hs-stage{ border-radius:26.875%!important; box-sizing:border-box; padding:1px; background-clip:content-box!important; }
+html[data-theme] body header.top .brandrow .brand-mark.hs-mark{ border-radius:26.875%!important; overflow:visible!important; }
+html[data-theme] body header.top .brandrow .brand-mark.hs-mark > .hs-stage{ border-radius:26.875%!important; box-sizing:border-box; padding:1px; background-clip:content-box!important; }
 html[data-theme] body header.top .brandrow .brand-mark.hs-mark > .hs-stage{ --rim:2.75px; }
-html[data-theme] body footer#astraFooter .ft-logo > .hs-stage{ --rim:2.33px; }
 @media (min-width:640px){ html[data-theme] body header.top .brandrow .brand-mark.hs-mark > .hs-stage{ --rim:2.96px; } }
 .hs-stage[data-usan-logo-live]::after{ content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; box-shadow:inset 0 0 0 var(--rim) #E5B94C,inset 0 0 0 calc(var(--rim) + 1px) var(--um-line,transparent); transition:box-shadow .4s ease; }
 @media (prefers-reduced-motion:reduce){ .hs-stage[data-usan-logo-live]::after{ transition:none; } }
@@ -3194,13 +3096,13 @@ html #toTopBtn.astra-top:hover, html #toTopBtn.astra-top:focus-visible{ backgrou
 
 /* ⑤ 카드 표면 대비 (2026-12-29 태블릿 다크 피드백) — 배경보다 살짝 밝은 표면 + 1px 미세 테두리 + 은은한 그림자 */
 html[data-theme="dark"] body .card.acc.c34{ background:var(--c34-bg); border:1px solid var(--c34-bd); box-shadow:0 1px 0 rgba(255,255,255,.04), 0 3px 12px rgba(0,0,0,.30); }
-html[data-theme="dark"] body .card.acc.c34:hover{ border-color:var(--pill-bd); box-shadow:0 5px 16px rgba(0,0,0,.42); }
+@media (hover:hover){ html[data-theme="dark"] body .card.acc.c34:hover{ border-color:var(--pill-bd); box-shadow:0 5px 16px rgba(0,0,0,.42); } }
 html[data-theme="light"] body .card.acc.c34,
 html[data-theme="pink"] body .card.acc.c34,
 html[data-theme="orange"] body .card.acc.c34{ background:var(--c34-bg); border:1px solid var(--c34-bd); box-shadow:0 1px 3px rgba(80,66,38,.09); }
-html[data-theme="light"] body .card.acc.c34:hover,
+@media (hover:hover){ html[data-theme="light"] body .card.acc.c34:hover,
 html[data-theme="pink"] body .card.acc.c34:hover,
-html[data-theme="orange"] body .card.acc.c34:hover{ border-color:var(--pill-bd); box-shadow:0 3px 10px rgba(80,66,38,.12); }
+html[data-theme="orange"] body .card.acc.c34:hover{ border-color:var(--pill-bd); box-shadow:0 3px 10px rgba(80,66,38,.12); } }
 /* 성경의 역사 썸네일 — 다크 톤에 자연스럽게 어울리도록 살짝 깊게 */
 html[data-theme="dark"] body .card.acc.c34[data-bm="bible-map"] .c34-thumb > img{ filter:brightness(.90) contrast(1.06) saturate(1.04); }
 
@@ -4137,7 +4039,8 @@ html .cat-feat .cf-open{
   box-shadow:0 6px 16px rgba(244,201,93,.20), inset 0 1px 0 rgba(255,255,255,.5); -webkit-tap-highlight-color:transparent;
 }
 html .cat-feat .cf-open::before{ content:""; position:absolute; inset:-5px; }  /* 손가락 누름 영역 46px */
-html .cat-feat .cf-open:hover, html .cat-feat .cf-open:active{ color:#132340; text-decoration:none; filter:brightness(1.05); }
+html .cat-feat .cf-open:active{ color:#132340; opacity:.78; }
+@media (hover:hover){ html .cat-feat .cf-open:hover{ color:#132340; text-decoration:none; filter:brightness(1.05); } }
 html .cat-feat .cf-open:focus-visible{ outline:2px solid #F4C95D; outline-offset:2px; }
 html[data-lang="ja"] .cat-feat .cf-h, html[data-lang="en"] .cat-feat .cf-h, html[data-lang^="zh"] .cat-feat .cf-h{ letter-spacing:-.01em; }
 html[data-lang="en"] .cat-feat .cf-k{ font-size:12.5px; }
@@ -4957,7 +4860,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
 #mw3 .mw3-eb{display:block;margin:0 0 3px;color:var(--cat-museum);font-family:var(--sans);font-size:9.5px;font-weight:800;letter-spacing:.18em;line-height:1.2}html[data-theme="dark"] #mw3 .mw3-eb{color:#E2BE6A}
 #mw3 h2{white-space:nowrap}#mw3 h2 sup{display:inline-block;margin-left:4px;color:var(--cat-museum);font-size:.58em;font-weight:800;line-height:1;letter-spacing:0;vertical-align:.72em;font-variant-numeric:tabular-nums}html[data-theme="dark"] #mw3 h2 sup{color:#E2BE6A}
 #mw3 .mw3-all{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:24px auto 0;padding:0 18px;box-sizing:border-box;border:1px solid var(--cat-museum);border-radius:12px;color:var(--ink);font-family:var(--sans);font-size:14.5px;font-weight:800;line-height:1.2;white-space:nowrap}#mw3 .mw3-all::before{content:none}#mw3 .mw3-all i{color:var(--cat-museum);font-style:normal}html[data-theme="dark"] #mw3 .mw3-all i{color:#E2BE6A}
-#mw3 .mw3-all:active{background:color-mix(in srgb,var(--cat-museum) 14%,transparent)}@media(hover:hover){#mw3 .mw3-all:hover{background:color-mix(in srgb,var(--cat-museum) 10%,transparent)}}
+#mw3 .mw3-all:active{opacity:.78}@media(hover:hover){#mw3 .mw3-all:hover{background:color-mix(in srgb,var(--cat-museum) 10%,transparent)}}
 @media(max-width:380px){#mw3 .mw3-lead{font-size:13.5px;letter-spacing:-.01em}}@media(min-width:900px){#mw3 .mw3-all{width:auto;max-width:340px;margin-top:30px}}</style>
         <span class="mw3-eb" aria-hidden="true">MUSEUM</span>
         <h2 id="mw3T"><span data-l="ko">3D 명작관</span><span data-l="en">3D Museum</span><span data-l="ja">3Dミュージアム</span><span data-l="zh-TW">3D 博物館</span><span data-l="zh-CN">3D 博物馆</span><sup id="mw3N"></sup></h2>
@@ -5528,7 +5431,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
   </section>
 
 </main>
-<!-- 설치한 앱·노치 화면의 여백. 홈 화면에 추가는 푸터 맨 아래 한 줄 링크와 ⚙ 설정에만 있고, 저절로 뜨는 안내는 두지 않는다 -->
+<!-- 설치한 앱·노치 화면의 여백. 홈 화면에 추가는 ⚙ 설정에만 있고, 저절로 뜨는 안내는 두지 않는다 -->
 <style id="usan-install-css">
 /* 상태 표시줄 아래까지 그리는 기기: 헤더 색은 끝까지 채우고 내용만 내린다 */
 html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
@@ -5610,34 +5513,25 @@ html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
 })();
 </script>
 
-<!-- ══════════ 2026-12-29 Astra 리뉴얼 · 뮤지엄 딥네이비 푸터 (12px 라운드 스퀘어 통일 · 찐맛집/초대 문구 없음) ══════════ -->
+<!-- ══════════ 2026-12-29 Astra 리뉴얼 · 뮤지엄 딥네이비 푸터 (2027-01-01 미니멀 정리: 모양은 위 style 의 "2027-01-01 미니멀" 한 곳) ══════════ -->
 <footer class="trust" id="astraFooter" aria-label="자료 출처와 검수 정보">
   <!-- 2026-12-29: 뻣뻣한 정적 0·1 격자 → 헤더처럼 산발적으로 은은하게 떨어지는 0·1 자연 비 (hs-script ftrDropCv · opacity 0.14~0.20 · reduced-motion 정지) -->
   <canvas class="ft-rain-cv" id="ftrDropCv" aria-hidden="true"></canvas>
   <div class="ft-in">
     <div class="ft-brand">
-      <span class="ft-logo" aria-hidden="true"><span class="hs-stage" data-usan-logo-live>
-  <svg class="hs-umb" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-  <path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8" fill="#0E1B2B" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M32 38v11a4.5 4.5 0 0 1-9 0" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="29.5" r="1.9" fill="#F4C95D"/>
-  <path d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
-  <path d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7" stroke-linecap="round"/>
-</svg>
-</span></span>
+      <span class="ft-umb" aria-hidden="true" data-usan-logo-live='{"bare":true}'></span>
       <div class="ft-id">
         <div class="ft-name">Usan Note</div>
         <div class="ft-tag" data-astra="ftTag">역사·교양 인터랙티브 지도</div>
       </div>
-      <span class="ft-check"><i aria-hidden="true"></i><span data-astra="ftCheck">최종 검수 2026-12-29</span></span>
+      <span class="ft-check"><i aria-hidden="true"></i><span data-astra="ftCheck">최종 검수 2027-01-01</span></span>
     </div>
     <div class="ft-trust">
-    <div class="ft-kicker">SOURCES &amp; TRUST</div>
     <nav class="ft-links" aria-label="자료 출처와 검수 안내">
       <button type="button" class="ft-link" data-ft="refs" data-astra="ftRefs">참고 문헌</button>
       <button type="button" class="ft-link" data-ft="debate" data-astra="ftDebate">역사적 이견 안내</button>
       <button type="button" class="ft-link" data-ft="restore" data-astra="ftRestore">지도 복원 기준</button>
-      <button type="button" class="ft-link report" data-report-trigger data-astra="ftReport">오류 제보</button>
+      <button type="button" class="ft-link" data-report-trigger data-astra="ftReport">오류 제보</button>
     </nav>
     <nav class="ft-links ft-legal" aria-label="약관과 문의">
       <a class="ft-link" href="/privacy.html" data-astra="ftPrivacy">개인정보처리방침</a>
@@ -5648,23 +5542,15 @@ html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
     </nav>
     <p class="ft-note" data-astra="ftNote">해석이 갈리는 지점은 숨기지 않습니다. 공개 사료와 사료 비판을 바탕으로 복원합니다.</p>
     </div>
-    <div class="ft-band">
-      <div class="ft-row">
-        <div class="ft-acts" role="group" aria-label="이 페이지 도구">
-          <button type="button" class="ft-act" id="shareBtn" aria-label="이 페이지 공유"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.6 13.15 15.4 17.35M15.4 6.65 8.6 10.85"/></svg><span class="ft-act-lbl" id="ftShareLbl">공유</span></button>
-        </div>
-        <span class="ft-div" aria-hidden="true"></span>
-        <div class="ft-sns" role="group" aria-label="우산노트 공식 소셜 미디어">
-          <a class="ft-sns-a sns-yt" id="snsYt" href="https://www.youtube.com/@usannote" target="_blank" rel="noopener noreferrer" aria-label="우산노트 유튜브 공식 채널 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="4.2"/><path class="sns-play" d="M10.2 9.1 15.6 12l-5.4 2.9z"/></svg></a>
-          <a class="ft-sns-a sns-ig" id="snsIg" href="https://www.instagram.com/usannote/" target="_blank" rel="noopener noreferrer" aria-label="우산노트 인스타그램 공식 계정 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.05" fill="currentColor" stroke="none"/></svg></a>
-          <a class="ft-sns-a sns-th" id="snsTh" href="https://www.threads.net/@usannote" target="_blank" rel="noopener noreferrer" aria-label="우산노트 스레드 공식 계정 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
-          <a class="ft-sns-a sns-x" id="snsX" href="https://x.com/usannote" target="_blank" rel="noopener noreferrer" aria-label="우산노트 X 공식 계정 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
-        </div>
-      </div>
-      <p class="ft-add"><button type="button" class="ft-link" id="pwaBtn" aria-label="홈 화면에 추가"><span id="pwaBtnTxt">홈 화면에 추가</span></button></p>
-      <button type="button" id="reportBtn" class="ft-report-anchor" hidden aria-hidden="true" tabindex="-1"><span id="reportBtnTxt"></span></button>
+    <div class="ft-row" id="ftRow" role="group" aria-label="공유와 공식 소셜 미디어">
+      <button type="button" class="ft-ico" id="shareBtn" aria-label="이 페이지 공유"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="17.5" cy="5.5" r="2.6"/><circle cx="6.5" cy="12" r="2.6"/><circle cx="17.5" cy="18.5" r="2.6"/><path d="M8.6 13.15 15.4 17.35M15.4 6.65 8.6 10.85"/></svg></button>
+      <a class="ft-ico sns-yt" id="snsYt" href="https://www.youtube.com/@usannote" target="_blank" rel="noopener noreferrer" aria-label="우산노트 유튜브 공식 채널 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="4.2"/><path class="sns-play" d="M10.2 9.1 15.6 12l-5.4 2.9z"/></svg></a>
+      <a class="ft-ico sns-ig" id="snsIg" href="https://www.instagram.com/usannote/" target="_blank" rel="noopener noreferrer" aria-label="우산노트 인스타그램 공식 계정 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.2" cy="6.8" r="1.05" fill="currentColor" stroke="none"/></svg></a>
+      <a class="ft-ico sns-th" id="snsTh" href="https://www.threads.net/@usannote" target="_blank" rel="noopener noreferrer" aria-label="우산노트 스레드 공식 계정 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.263 11.097c-.03-3.486-1.92-5.586-5.111-5.586-2.13 0-3.922.963-4.863 2.499l2.062 1.438c.535-.843 1.272-1.543 2.628-1.543 1.528 0 2.318.85 2.544 2.431a15 15 0 0 0-2.236-.173c-4.125 0-6.068 1.867-6.068 4.336s1.943 3.99 4.804 3.99c3.139 0 5.013-2.115 5.781-4.735.798.361 1.348 1.204 1.348 2.47 0 3.387-3.907 5.232-7.22 5.232-4.885 0-8.077-3.207-8.077-8.424 0-6.392 4.223-10.487 9.9-10.487 3.808 0 5.69 1.671 6.97 3.914l2.108-1.475C21.44 2.078 18.331 0 13.663 0 6.227 0 1.168 5.277 1.168 12.934c0 7 4.953 11.066 10.856 11.066 4.878 0 9.809-2.846 9.809-7.716 0-2.545-1.46-4.231-3.569-5.187m-6.33 4.855c-1.077 0-2.026-.512-2.026-1.453 0-1.483 1.822-1.934 3.606-1.934.678 0 1.34.045 1.927.173-.422 1.927-1.671 3.215-3.508 3.214Z"/></svg></a>
+      <a class="ft-ico sns-x" id="snsX" href="https://x.com/usannote" target="_blank" rel="noopener noreferrer" aria-label="우산노트 X 공식 계정 (새 창)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
     </div>
-    <p class="ft-copy">© 2026 Usan Note · usannote.com · <span data-astra="ftTm">상표출원 제40-2026-0288067호</span></p>
+    <button type="button" id="reportBtn" class="ft-report-anchor" hidden aria-hidden="true" tabindex="-1"><span id="reportBtnTxt"></span></button>
+    <p class="ft-copy">© 2027 Usan Note · usannote.com · <span data-astra="ftTm">상표출원 제40-2026-0288067호</span></p>
   </div>
 </footer>
 
@@ -5675,17 +5561,16 @@ html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
 
 <!-- 👆 누름 영역 넓히기: 보이는 크기는 그대로 두고 ::before·::after 로 44px 에 맞춘다. 이웃한 단추끼리는 사이의 절반까지만 넓혀 서로 겹치지 않는다 -->
 <style id="usan-hit-css">
-.c34 :is(.acc-more,.c34-3d,.c34-open),.fav-btn,.trk-btn,.flt-wrap>button,button[id^="filterBtn"],.ft-link,.ft-act,.ft-sns-a{position:relative}
-.c34 :is(.acc-more,.c34-3d,.c34-open)::before,.trk-btn::before,.fav-btn::before,button[id^="filterBtn"]::before,.ft-link::after,.ft-act::after,.ft-sns-a::after,.gnav>.subtab::before{content:"";position:absolute;inset:-11px 0}
+.c34 :is(.acc-more,.c34-3d,.c34-open),.fav-btn,.trk-btn,.flt-wrap>button,button[id^="filterBtn"]{position:relative}
+.c34 :is(.acc-more,.c34-3d,.c34-open)::before,.trk-btn::before,.fav-btn::before,button[id^="filterBtn"]::before,.ft-link::after,.ft-ico::after,.gnav>.subtab::before{content:"";position:absolute;inset:-11px 0}
 .c34 :is(.acc-more,.c34-3d,.c34-open)::before{inset:-11px 0 -9px}
 .c34 .acc-more::before{left:-10px}.c34 .c34-open::before{right:-10px}
-html footer#astraFooter .ft-links:not(.ft-legal) .ft-link::after{inset:-15px 0 -5px}
-html footer#astraFooter .ft-links.ft-legal .ft-link::after{inset:-3px 0 -17px}
-.ft-act::after{inset:-3px 0}.ft-sns-a::after{inset:-5px -3px}
-/* 맨 아래까지 내렸을 때 ↑ 단추(36px)가 저작권 줄과 소셜 단추를 덮지 않게 그만큼 비운다. 900px 이상은 위쪽 규칙이 맡는다 */
-@media (max-width:899.98px){html body footer#astraFooter .ft-in{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}}
-/* 좁은 화면: 긴 소개 글(영어)이 검수 날짜 칩 밑으로 들어가지 않고 두 줄로 접힌다 */
-@media (max-width:480px){html footer#astraFooter .ft-id{flex:1 1 0;min-width:0}html footer#astraFooter .ft-tag{white-space:normal;text-wrap:balance}html footer#astraFooter .ft-check{flex:none}}
+html footer#astraFooter .ft-links:not(.ft-legal) .ft-link::after{inset:-18px -7px 0}
+html footer#astraFooter .ft-links.ft-legal .ft-link::after{inset:0 -7px -18px}
+/* 글이 길어 링크가 네 줄로 접히는 영어·일본어 휴대폰: 이웃 줄의 자리를 뺏지 않게 줄 높이(28px)만큼만 */
+@media (max-width:559.98px){html:is([data-lang="en"],[data-lang="ja"]) footer#astraFooter .ft-link{padding-block:4px}html:is([data-lang="en"],[data-lang="ja"]) footer#astraFooter .ft-links:is(.ft-legal,:not(.ft-legal)) .ft-link::after{inset:0 -7px}}
+@media (max-width:339.98px){html footer#astraFooter .ft-links:is(.ft-legal,:not(.ft-legal)) .ft-link::after{inset:0 -7px}}
+.ft-ico::after{inset:-3px -4px}
 .gnav>.subtab{position:relative}.gnav>.subtab::before{inset:0 -4px}
 </style>
 <!-- 🔍 밝은 테마의 작은 골드 글자: 분류 색은 그대로 두고 글자만 어둡게 섞어 대비 4.5:1 을 넘긴다(단추 바탕·띠·테두리는 바꾸지 않는다) -->
@@ -6026,7 +5911,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
         <li><b class="ng-k" id="gd5k">글씨 크기</b><span class="ng-tx" id="gd5">단어집·설명 글씨를 90~150% 사이에서 조절할 수 있습니다.</span></li>
         <li><b class="ng-k" id="gd6k">화면 자동 숨김</b><span class="ng-tx" id="gd6">전체화면 재생 중 3~5초 손을 떼면 하단 컨트롤이 함께 사라지고, 화면을 한 번 탭하면 즉시 돌아옵니다.</span></li>
         <li><b class="ng-k" id="gd7k">오디오 매너 모드</b><span class="ng-tx" id="gd7">음성 해설은 기본 음소거로 시작합니다. ▶를 누르면 페이드인으로 재생되고, 멈추면 조용히 잦아듭니다.</span></li>
-        <li><b class="ng-k" id="gd8k">앱처럼 쓰기</b><span class="ng-tx" id="gd8">하단 홈 화면에 추가(PC는 북마크)로 언제든 바로 엽니다. 로그인·설치 없이 5개국어로 봅니다.</span></li>
+        <li><b class="ng-k" id="gd8k">앱처럼 쓰기</b><span class="ng-tx" id="gd8">⚙ 설정의 홈 화면에 추가(PC는 북마크)로 언제든 바로 엽니다. 로그인·설치 없이 5개국어로 봅니다.</span></li>
       </ol>
     </div>
     <button type="button" class="ng-tour gu-tour" id="guideTour">3단계 투어 보기</button>
@@ -6369,7 +6254,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       u1k:'지도 조작', u1:'핀치·+/− 버튼으로 확대, 손가락/마우스로 드래그 이동, 가로로 전환 지원',
       u2k:'연표 · 단어집 · 범례', u2:'똑딱이 스위치로 ON/OFF, 창은 드래그해 편한 자리에 고정 가능 (범례는 자동 숨김에도 유지)',
       u3k:'내 단어장', u3:'본문 단어를 꾹 누르거나 선택하면 간략 해설 + ☆ 별표로 즉시 저장',
-      u4k:'앱처럼 쓰기', u4:'하단 홈 화면에 추가(PC는 북마크) 버튼으로 언제든 바로 열기',
+      u4k:'앱처럼 쓰기', u4:'⚙ 설정의 홈 화면에 추가(PC는 북마크)로 언제든 바로 열기',
       xvT:'사료 대조 · 수정 이력', xvLead:'공개 사료와 공식 사료의 대조로 주요 연도·표기 오류를 점검·수정하고 있습니다.', xv1:'2차 세계대전 — 얄타(1945.02)·독일 항복(1945.05) → 원폭·광복·종전(1945.08) 정정', xv2:'십자군 — 하틴 전투(1187) 정정', xv3:'한국사 — 단군 연도 ‘전승 BC 2333’ 표기', xv4:'로마 제국 — ‘서로마 기준’ 명시', xv5:'대항해시대 — 1453(콘스탄티노폴리스 함락) 기준 주석', xvFoot:'지도·설명 오류를 발견하면 하단 ‘오류 제보’로 알려 주세요.',
       tourBtn:'3단계 투어 보기' },
     en: { lbl:'Notices', title:'Notices', aria:'Open notices',
@@ -6380,7 +6265,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       u1k:'Map controls', u1:'Pinch or use the +/− buttons to zoom, drag with a finger or mouse to pan, and switch to landscape',
       u2k:'Timeline · Glossary · Legend', u2:'Turn each on or off with its switch; drag panels to any convenient spot (the legend stays visible even with auto-hide)',
       u3k:'My Vocabulary', u3:'Press and hold or select a word in the text for a short explanation — tap ☆ to save it instantly',
-      u4k:'Use it like an app', u4:'Tap Add to Home Screen at the bottom (bookmark on PC) to open the site anytime',
+      u4k:'Use it like an app', u4:'Tap Add to Home Screen in ⚙ Settings (bookmark on PC) to open the site anytime',
       xvT:'Source check · Correction log', xvLead:'Major date and label errors are reviewed and corrected by comparing public sources with official records.', xv1:'World War II — Yalta (Feb 1945) · German surrender (May 1945) → atomic bombs, liberation, end of war (Aug 1945): corrected', xv2:'Crusades — Battle of Hattin (1187): corrected', xv3:'Korean History — Dangun year marked as “trad. 2333 BC”', xv4:'Roman Empire — marked “Western Rome only”', xv5:'Age of Exploration — note added: 1453 = fall of Constantinople', xvFoot:'If you find an error in a map or description, let us know via “Report an error” at the bottom.',
       tourBtn:'Take the 3-step tour' },
     ja: { lbl:'お知らせ', title:'お知らせ', aria:'お知らせを開く',
@@ -6391,7 +6276,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       u1k:'地図の操作', u1:'ピンチや +/− ボタンで拡大、指・マウスでドラッグ移動、横向き表示にも対応',
       u2k:'年表・用語集・凡例', u2:'スイッチでON/OFF、パネルはドラッグして好きな位置に固定できます（凡例は自動非表示でも維持）',
       u3k:'マイ単語帳', u3:'本文の単語を長押しまたは選択すると簡単な解説を表示 — ☆ ですぐ保存',
-      u4k:'アプリのように使う', u4:'下部の「ホーム画面に追加」（PCはブックマーク）からいつでもすぐ開けます',
+      u4k:'アプリのように使う', u4:'⚙ 設定の「ホーム画面に追加」（PCはブックマーク）からいつでもすぐ開けます',
       xvT:'史料照合・修正履歴', xvLead:'公開史料と公式史料の照合により、主な年号・表記の誤りを点検・修正しています。', xv1:'第二次世界大戦 — ヤルタ（1945.02）・ドイツ降伏（1945.05）→ 原爆・光復・終戦（1945.08）に訂正', xv2:'十字軍 — ハッティンの戦い（1187）を訂正', xv3:'韓国史 — 檀君の年代を「伝承 BC 2333」と表記', xv4:'ローマ帝国 — 「西ローマ基準」を明記', xv5:'大航海時代 — 1453 はコンスタンティノープル陥落である旨を注記', xvFoot:'地図・説明の誤りに気づいたら、下部の「エラー報告」からお知らせください。',
       tourBtn:'3ステップツアーを見る' },
     'zh-TW': { lbl:'公告', title:'公告', aria:'開啟公告',
@@ -6402,7 +6287,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       u1k:'地圖操作', u1:'雙指縮放或使用 +/− 按鈕，以手指／滑鼠拖曳移動，支援橫向顯示',
       u2k:'年表・詞彙集・圖例', u2:'以開關切換 ON/OFF，面板可拖曳固定在順手的位置（圖例在自動隱藏時仍保留）',
       u3k:'我的單詞本', u3:'長按或選取本文單字即可看到簡短解說，按 ☆ 立即收藏',
-      u4k:'像 App 一樣使用', u4:'點擊下方「加入主畫面」（PC 為書籤）按鈕，隨時都能快速開啟',
+      u4k:'像 App 一樣使用', u4:'點擊 ⚙ 設定中的「加入主畫面」（PC 為書籤），隨時都能快速開啟',
       xvT:'史料對照・修正紀錄', xvLead:'以公開史料與官方史料相互對照，持續檢視並修正主要年份與標示錯誤。', xv1:'第二次世界大戰 — 雅爾達（1945.02）・德國投降（1945.05）→ 原爆・光復・終戰（1945.08）更正', xv2:'十字軍 — 哈丁戰役（1187）更正', xv3:'韓國史 — 檀君年代標示為「傳說 BC 2333」', xv4:'羅馬帝國 — 註明「以西羅馬為準」', xv5:'大航海時代 — 加註 1453 為君士坦丁堡陷落', xvFoot:'若發現地圖或說明有誤，請透過底部「回報錯誤」告訴我們。',
       tourBtn:'觀看 3 步驟導覽' },
     'zh-CN': { lbl:'公告', title:'公告', aria:'打开公告',
@@ -6413,7 +6298,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       u1k:'地图操作', u1:'双指缩放或使用 +/− 按钮，用手指／鼠标拖拽移动，支持横向显示',
       u2k:'年表・词汇集・图例', u2:'用开关切换 ON/OFF，面板可拖拽固定在顺手的位置（图例在自动隐藏时仍保留）',
       u3k:'我的单词本', u3:'长按或选中正文单词即可看到简短解说，按 ☆ 立即收藏',
-      u4k:'像 App 一样使用', u4:'点击下方「添加到主屏幕」（PC 为书签）按钮，随时都能快速打开',
+      u4k:'像 App 一样使用', u4:'点击 ⚙ 设置中的「添加到主屏幕」（PC 为书签），随时都能快速打开',
       xvT:'史料对照・修改记录', xvLead:'以公开史料与官方史料相互对照，持续检查并修正主要年份与标注错误。', xv1:'第二次世界大战 — 雅尔达（1945.02）・德国投降（1945.05）→ 原爆・光复・终战（1945.08）更正', xv2:'十字军 — 哈丁战役（1187）更正', xv3:'韩国史 — 檀君年代标注为「传说 BC 2333」', xv4:'罗马帝国 — 注明「以西罗马为准」', xv5:'大航海时代 — 加注 1453 为君士坦丁堡陷落', xvFoot:'若发现地图或说明有误，请通过底部「回报错误」告诉我们。',
       tourBtn:'查看 3 步导览' }
   };
@@ -6424,7 +6309,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     var u = UI[lang] || UI.ko;
     var set = function(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt; };
     set('fiLead', s.lead); set('footAsk', s.ask); set('fiPickleTxt', s.pickle); set('fiMuseTxt', s.muse); set('footTm', s.tm);
-    set('toTopTxt', s.toTop); var ttb = document.getElementById('toTopBtn'); if (ttb) ttb.setAttribute('aria-label', s.toTop);
+    var ttb = document.getElementById('toTopBtn'); if (ttb) ttb.setAttribute('aria-label', s.toTop);
     var fsns = document.getElementById('footSns'); if (fsns) fsns.setAttribute('aria-label', s.snsGrp);
     ['snsYt','snsIg','snsTh','snsX'].forEach(function(id){ var el = document.getElementById(id); if (el && s[id]) el.setAttribute('aria-label', s[id]); });
     set('atTitle', s.tools); set('atPickleK', s.pickleK); set('atMuseK', s.museK); set('atCopyTxt', s.copyBtn); set('atMuseJoin', s.join); set('atMuseNote', s.museNote); set('aboutUsan', s.usanNote);
@@ -8609,7 +8494,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       d5k:'글씨 크기', d5:'단어집·설명 글씨를 90~150% 사이에서 조절할 수 있습니다.',
       d6k:'화면 자동 숨김', d6:'전체화면 재생 중 3~5초 손을 떼면 하단 컨트롤이 함께 사라지고, 화면을 한 번 탭하면 즉시 돌아옵니다.',
       d7k:'오디오 매너 모드', d7:'음성 해설은 기본 음소거로 시작합니다. ▶를 누르면 페이드인으로 재생되고, 멈추면 조용히 잦아듭니다.',
-      d8k:'앱처럼 쓰기', d8:'하단 홈 화면에 추가(PC는 북마크)로 언제든 바로 엽니다. 로그인·설치 없이 5개국어로 봅니다.',
+      d8k:'앱처럼 쓰기', d8:'⚙ 설정의 홈 화면에 추가(PC는 북마크)로 언제든 바로 엽니다. 로그인·설치 없이 5개국어로 봅니다.',
       tour:'3단계 투어 보기' },
     en: { lbl:'Guide', aria:'Open quick guide', title:'Quick Guide', close:'Close', closeX:'Close', lead:'30 seconds is all it takes',
       s1k:'Map controls', s1:'Pinch or +/− to zoom, drag with a finger or mouse to pan, ↻ rotate to landscape',
@@ -8623,7 +8508,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       d5k:'Text size', d5:'Adjust the Glossary and description text between 90% and 150%.',
       d6k:'Auto-hide controls', d6:'During fullscreen playback the bottom controls fade away together after 3–5 seconds without touch — tap the screen once to bring them back.',
       d7k:'Audio manners mode', d7:'Narration starts muted. Press ▶ to fade the audio in; pausing it lets the sound taper off quietly.',
-      d8k:'Use it like an app', d8:'Tap Add to Home Screen at the bottom (bookmark on PC) to open it anytime. No login, no install, five languages.',
+      d8k:'Use it like an app', d8:'Tap Add to Home Screen in ⚙ Settings (bookmark on PC) to open it anytime. No login, no install, five languages.',
       tour:'Take the 3-step tour' },
     ja: { lbl:'使い方', aria:'簡単な使い方を開く', title:'簡単な使い方', close:'閉じる', closeX:'閉じる', lead:'30秒でわかります',
       s1k:'地図の操作', s1:'ピンチや +/− で拡大、指・マウスでドラッグ移動、↻ 横向きに回転',
@@ -8637,7 +8522,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       d5k:'文字サイズ', d5:'用語集・説明の文字を 90〜150% の間で調整できます。',
       d6k:'画面の自動非表示', d6:'全画面再生中に 3〜5 秒触れないと下部コントロールが一緒に消え、画面を 1 タップするとすぐ戻ります。',
       d7k:'オーディオマナーモード', d7:'音声ガイドは既定でミュートで始まります。▶ を押すとフェードインで再生され、止めると静かに収まります。',
-      d8k:'アプリのように使う', d8:'下部の「ホーム画面に追加」（PC はブックマーク）からいつでもすぐ開けます。ログイン・インストール不要、5 言語対応。',
+      d8k:'アプリのように使う', d8:'⚙ 設定の「ホーム画面に追加」（PC はブックマーク）からいつでもすぐ開けます。ログイン・インストール不要、5 言語対応。',
       tour:'3ステップツアーを見る' },
     'zh-TW': { lbl:'使用說明', aria:'開啟簡單使用說明', title:'簡單使用說明', close:'關閉', closeX:'關閉', lead:'30 秒就能上手',
       s1k:'地圖操作', s1:'雙指縮放或 +/− 放大，手指／滑鼠拖曳移動，↻ 橫向旋轉',
@@ -8651,7 +8536,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       d5k:'字體大小', d5:'詞彙集與說明文字可在 90~150% 之間調整。',
       d6k:'畫面自動隱藏', d6:'全螢幕播放時 3~5 秒不觸碰，底部控制列會一起淡出；輕觸畫面一次就會立即回來。',
       d7k:'音訊禮貌模式', d7:'語音導覽預設靜音開始。按 ▶ 會淡入播放，暫停時聲音會輕輕收掉。',
-      d8k:'像 App 一樣使用', d8:'點底部「加入主畫面」（PC 為書籤）就能隨時快速開啟。免登入、免安裝，支援五種語言。',
+      d8k:'像 App 一樣使用', d8:'點 ⚙ 設定中的「加入主畫面」（PC 為書籤）就能隨時快速開啟。免登入、免安裝，支援五種語言。',
       tour:'觀看 3 步驟導覽' },
     'zh-CN': { lbl:'使用说明', aria:'打开简单使用说明', title:'简单使用说明', close:'关闭', closeX:'关闭', lead:'30 秒就能上手',
       s1k:'地图操作', s1:'双指缩放或 +/− 放大，手指／鼠标拖拽移动，↻ 横向旋转',
@@ -8665,7 +8550,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       d5k:'字体大小', d5:'词汇集与说明文字可在 90~150% 之间调整。',
       d6k:'画面自动隐藏', d6:'全屏播放时 3~5 秒不触碰，底部控制栏会一起淡出；轻触画面一次就会立即回来。',
       d7k:'音频礼貌模式', d7:'语音导览默认静音开始。按 ▶ 会淡入播放，暂停时声音会轻轻收掉。',
-      d8k:'像 App 一样使用', d8:'点底部「添加到主屏幕」（PC 为书签）就能随时快速打开。免登录、免安装，支持五种语言。',
+      d8k:'像 App 一样使用', d8:'点 ⚙ 设置中的「添加到主屏幕」（PC 为书签）就能随时快速打开。免登录、免安装，支持五种语言。',
       tour:'查看 3 步导览' }
   };
   var guideModal = document.getElementById('guideModal');
@@ -9186,7 +9071,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     clearTimeout(siteToastT); siteToastT = setTimeout(function(){ t.classList.remove('on'); }, ms || 2400);
   }
   /* ── 📲 홈 화면에 추가 / 북마크에 추가 (기기 자동 감지 · beforeinstallprompt · 4개국어) ── */
-  var pwaBtnEl = document.getElementById('pwaBtn');
   var pwaGuideEl = document.getElementById('pwaGuide');
   var pwaGuideCloseEl = document.getElementById('pwaGuideClose');
   var pwaGuideOkEl = document.getElementById('pwaGuideOk');
@@ -9211,13 +9095,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (pwaInstalled){ label = u.pwaAdded; aria = u.pwaAddedAria; }
     else if (pwaDevice === 'mobile'){ label = u.pwaHome; aria = u.pwaHomeAria; }
     else { label = u.pwaBm; aria = u.pwaBmAria; }
-    var btn = document.getElementById('pwaBtn');
-    if (btn){
-      var txt = document.getElementById('pwaBtnTxt');
-      if (txt) txt.textContent = label; else btn.textContent = label;
-      btn.disabled = !!pwaInstalled;
-      btn.setAttribute('aria-label', aria);
-    }
     var tb = document.getElementById('tpPwaBtn');
     if (tb){
       var tt = document.getElementById('tpPwaTxt');
@@ -9242,7 +9119,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (!pwaGuideEl || pwaGuideEl.hidden) return;
     pwaGuideEl.hidden = true;
     document.body.style.overflow = '';
-    try { if (pwaPrevFocus && pwaPrevFocus.offsetParent !== null) pwaPrevFocus.focus(); else if (pwaBtnEl) pwaBtnEl.focus(); } catch(e){}
+    try { if (pwaPrevFocus && pwaPrevFocus.offsetParent !== null) pwaPrevFocus.focus(); } catch(e){}
   }
   if (pwaGuideEl){
     if (pwaGuideCloseEl) pwaGuideCloseEl.addEventListener('click', pwaGuideClose);
@@ -9283,7 +9160,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       showSiteToast(isMacOS() ? u.pwaBmToastMac : u.pwaBmToast, 3600);
     }
   }
-  if (pwaBtnEl) pwaBtnEl.addEventListener('click', pwaTrigger);
   var tpPwaBtnEl = document.getElementById('tpPwaBtn');
   if (tpPwaBtnEl) tpPwaBtnEl.addEventListener('click', pwaTrigger);
   /* ── 서비스 워커(sw.js): 설치 가능 조건 + 오프라인 저장(HTML 은 새 화면 먼저, 정적 파일은 저장본 먼저) ── */
@@ -9355,8 +9231,9 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var BAND_CFG = {
     hdr: { id:'hdr', pool:7, speed:[27, 41], gap:[0.18, 1.05], fs:[9.5, 13.0], alpha:[0.18, 0.38], tail:[13, 24], seed:11.3 },
     /* 2026-12-29: 푸터 우측 정적 0·1 격자 → 자연 0·1 비 — 가독성 보호용 opacity 0.14~0.20 */
-    /* 2026-12-29 밤: 푸터 캔버스를 전폭(100%×100%)으로 확장 — 면적당 방울 간격은 지금 느낌 그대로(≈12,500px²/1방울 · 속도·alpha 0.14~0.20·꼬리 그대로) 두고 넓어진 만큼만 슬롯(pool)을 자동 확장 */
-    ftr: { id:'ftr', pool:4, areaPerDrop:12500, maxPool:36, speed:[19, 31], gap:[0.60, 1.70], fs:[8.8, 12.2], alpha:[0.14, 0.20], tail:[10, 20], seed:57.9 }
+    /* 2026-12-29 밤: 푸터 캔버스를 전폭(100%×100%)으로 확장 — 면적당 방울 간격은 지금 느낌 그대로(≈12,500px²/1방울 · 속도·alpha 0.14~0.20·꼬리 그대로) 두고 넓어진 만큼만 슬롯(pool)을 자동 확장
+       2027-01-01: 푸터가 낮아져도 방울 수가 줄지 않게 12,500 → 7,800px² (390px 에서 전과 같은 12방울) */
+    ftr: { id:'ftr', pool:4, areaPerDrop:7800, maxPool:36, speed:[19, 31], gap:[0.60, 1.70], fs:[8.8, 12.2], alpha:[0.14, 0.20], tail:[10, 20], seed:57.9 }
   };
 
   function buildSlots(item){
@@ -10024,13 +9901,14 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var D = document;
   var L = ['ko','en','ja','zh-TW','zh-CN'];
   function curLang(){ var l = D.documentElement.getAttribute('data-lang'); return L.indexOf(l) >= 0 ? l : 'ko'; }
+  var REVIEWED = '2027-01-01';   /* 최종 검수일. 여기 한 곳과 푸터 마크업의 첫 글자만 바꾼다 */
   var T = {
     ko: {
       badge:'에디터 추천 · 최신 인터랙티브',
       headline:'바다는 어떻게 세계를 하나로 묶었는가',
       meta:'· 5개국어 실시간 3D · 음성 해설',
       cta1:'지도 탐험 시작', cta2:'60초 미리보기',
-      ftTag:'역사·교양 인터랙티브 지도', ftCheck:'최종 검수 2026-12-29',
+      ftTag:'역사·교양 인터랙티브 지도', ftCheck:'최종 검수 ' + REVIEWED,
       ftRefs:'참고 문헌', ftDebate:'역사적 이견 안내', ftRestore:'지도 복원 기준', ftReport:'오류 제보', ftPrivacy:'개인정보처리방침', ftTerms:'이용약관', ftContact:'문의', ftBlog:'블로그', ftA3:'A3 연표 PDF',
       ftNote:'해석이 갈리는 지점은 숨기지 않습니다. 공개 사료와 사료 비판을 바탕으로 복원합니다.',
       ftTm:'상표출원 제40-2026-0288067호',
@@ -10049,7 +9927,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       headline:'How the Seas Connected the World',
       meta:'· Real-time 3D in 5 languages · Audio guide',
       cta1:'Explore the Map', cta2:'60s Preview',
-      ftTag:'Interactive maps of history & culture', ftCheck:'Last verified 2026-12-29',
+      ftTag:'Interactive maps of history & culture', ftCheck:'Last verified ' + REVIEWED,
       ftRefs:'References', ftDebate:'Interpretation Notes', ftRestore:'Reconstruction Standards', ftReport:'Report an Error', ftPrivacy:'Privacy Policy', ftTerms:'Terms of Use', ftContact:'Contact', ftBlog:'Blog', ftA3:'A3 Timeline PDFs',
       ftNote:'We never hide where interpretations diverge. Maps are reconstructed from public sources and source criticism.',
       ftTm:'Trademark application No. 40-2026-0288067',
@@ -10068,7 +9946,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       headline:'海はどのように世界を一つに結んだのか',
       meta:'· 5言語リアルタイム3D · 音声解説',
       cta1:'地図を探索する', cta2:'60秒プレビュー',
-      ftTag:'歴史・教養インタラクティブ地図', ftCheck:'最終検証 2026-12-29',
+      ftTag:'歴史・教養インタラクティブ地図', ftCheck:'最終検証 ' + REVIEWED,
       ftRefs:'参考文献', ftDebate:'歴史的見解の相違について', ftRestore:'地図復元の基準', ftReport:'エラー報告', ftPrivacy:'プライバシーポリシー', ftTerms:'利用規約', ftContact:'お問い合わせ', ftBlog:'ブログ', ftA3:'A3年表PDF',
       ftNote:'解釈が分かれる点は隠しません。公開史料と史料批判をもとに復元しています。',
       ftTm:'商標出願 第40-2026-0288067号',
@@ -10087,7 +9965,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       headline:'海洋如何將世界連成一片？',
       meta:'· 5種語言即時3D · 語音導覽',
       cta1:'開始探索地圖', cta2:'60秒預覽',
-      ftTag:'歷史·人文互動地圖', ftCheck:'最終檢核 2026-12-29',
+      ftTag:'歷史·人文互動地圖', ftCheck:'最終檢核 ' + REVIEWED,
       ftRefs:'參考文獻', ftDebate:'歷史見解差異說明', ftRestore:'地圖復原標準', ftReport:'回報錯誤', ftPrivacy:'隱私權政策', ftTerms:'使用條款', ftContact:'聯絡我們', ftBlog:'部落格', ftA3:'A3 年表 PDF',
       ftNote:'我們不隱藏解讀分歧之處。以公開史料與史料批判為基礎復原。',
       ftTm:'商標申請 第40-2026-0288067號',
@@ -10106,7 +9984,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       headline:'海洋如何将世界连成一体？',
       meta:'· 5种语言实时3D · 语音解说',
       cta1:'开始探索地图', cta2:'60秒预览',
-      ftTag:'历史·人文互动地图', ftCheck:'最终核验 2026-12-29',
+      ftTag:'历史·人文互动地图', ftCheck:'最终核验 ' + REVIEWED,
       ftRefs:'参考文献', ftDebate:'历史观点差异说明', ftRestore:'地图复原标准', ftReport:'回报错误', ftPrivacy:'隐私政策', ftTerms:'使用条款', ftContact:'联系我们', ftBlog:'博客', ftA3:'A3 年表 PDF',
       ftNote:'我们不隐藏解读分歧之处。以公开史料与史料批判为基础复原。',
       ftTm:'商标申请 第40-2026-0288067号',
@@ -10162,8 +10040,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var sm = D.getElementById('astraSrcModal');
   function openSrc(which){
     if (!sm) return;
-    var secs = sm.querySelectorAll('.src-sec');
-    for (var i = 0; i < secs.length; i++) secs[i].classList.toggle('is-focus', secs[i].getAttribute('data-src') === which);
     sm.hidden = false;
     D.body.style.overflow = 'hidden';
     var tgt = sm.querySelector('.src-sec[data-src="' + which + '"]');
@@ -10288,19 +10164,9 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       cns[i].textContent = f(n);
     }
   }
-  /* ── ① 푸터 1줄 라벨 (공유) 5개국어 ── */
-  var FT = {
-    ko:{ share:'공유', acts:'이 페이지 도구' },
-    en:{ share:'Share', acts:'Page tools' },
-    ja:{ share:'共有', acts:'ページツール' },
-    'zh-TW':{ share:'分享', acts:'本頁工具' },
-    'zh-CN':{ share:'分享', acts:'页面工具' }
-  };
-  function syncFooterLabels(lang){
-    var f = FT[lang] || FT.ko;
-    var b = D.getElementById('ftShareLbl'); if (b) b.textContent = f.share;
-    var g = D.querySelector('footer#astraFooter .ft-acts'); if (g) g.setAttribute('aria-label', f.acts);
-  }
+  /* ── ① 푸터 아이콘 줄의 이름 (화면 읽기 프로그램용) 5개국어 ── */
+  var FT = { ko:'공유와 공식 소셜 미디어', en:'Share and official social media', ja:'共有と公式ソーシャルメディア', 'zh-TW':'分享與官方社群媒體', 'zh-CN':'分享与官方社交媒体' };
+  function syncFooterLabels(lang){ var g = D.getElementById('ftRow'); if (g) g.setAttribute('aria-label', FT[lang] || FT.ko); }
 
   /* 2026-12-29 후속: ↑ 버튼 상시 노출 — usn-footer-near / usn-top-scrolling / usn-top-near 숨김 로직 삭제 */
 
