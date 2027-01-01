@@ -9,7 +9,7 @@
    · 단추 자리: 화면 위에 따로 띄우지 않는다. ⚙ 패널의 맨 윗줄(usn-shell.js 의 .usn-askrow), 명작관·스페셜 설명 카드의 머리줄, 지도 학습 모드의 장면 설명, 명언 카드. 패널이 없는 3D 영상은 위쪽 막대 아래, 문화재 3편은 핀 설명 안
    · 색은 작품 색 60%(서명 우산의 안쪽과 같다)
 
-   붙이는 법   </body> 앞   <script src="../assets/usannote-ask.js?v=1.0" defer></script>
+   붙이는 법   </body> 앞   <script src="../assets/usannote-ask.js?v=1.0.1" defer></script>
    다른 화면에서   USANNOTE_ASK.pill(function(){ return {work,no,total,title,year,lines:[…],url,quote} })  → 단추 요소
    검사   node scripts/test_ask.js */
 (function (root, make) {
@@ -303,7 +303,10 @@ host.setAttribute('open', '');
   function floatAt(q) {
     var e = pill(); e.id = 'usnAskF'; q.appendChild(e);
     css('#usnAskF{position:absolute;z-index:4;right:calc(12px + env(safe-area-inset-right,0px));top:var(--ask-y,62px);pointer-events:auto;transition:opacity .3s ease}.gear-open #usnAskF,html.usn-lock #usnAskF,html.unh-idle #usnAskF{opacity:0;visibility:hidden;pointer-events:none}');
-    function at() { var b = 0, p = q.getBoundingClientRect(), t = R.classList.contains('ux-land'); [].forEach.call(d.querySelectorAll('#u3d-ui .u3d-top,#oeGfx'), function (x) { if (x.offsetWidth) b = Math.max(b, t ? x.offsetTop + x.offsetHeight : x.getBoundingClientRect().bottom - p.top); }); e.style.setProperty('--ask-y', Math.round((b || 54) + 8) + 'px'); }
+    function at() { var b = 0, p = q.getBoundingClientRect(), t = R.classList.contains('ux-land'); [].forEach.call(d.querySelectorAll('#u3d-ui .u3d-top,#oeGfx'), function (x) { if (x.offsetWidth) b = Math.max(b, t ? x.offsetTop + x.offsetHeight : x.getBoundingClientRect().bottom - p.top); }); 
+      /* 그림 안 오른쪽 위의 연도(1920×1080 기준 세로 58~150, 오른쪽 끝 1824)와 겹치면 그 아래로 내린다 */
+      var W = q.clientWidth, H = q.clientHeight, k = Math.min(W / 1920, H / 1080), x = (W - 1920 * k) / 2, y = (H - 1080 * k) / 2; b = b || 54; if (W - 12 - e.offsetWidth < x + 1824 * k + 8 && b + 8 < y + 150 * k && b + 16 + e.offsetHeight > y + 58 * k) b = y + 150 * k;
+      e.style.setProperty('--ask-y', Math.round(b + 8) + 'px'); }
     at(); w.addEventListener('resize', at); [300, 1200, 3000, 7000].forEach(function (ms) { setTimeout(at, ms); });
   }
   put(0);

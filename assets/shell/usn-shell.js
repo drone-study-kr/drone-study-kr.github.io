@@ -845,3 +845,6 @@ w.dataLayer=w.dataLayer||[]; w.gtag=w.gtag||function(){ w.dataLayer.push(argumen
 w.gtag('js', new Date()); w.gtag('config','G-DPLG5FZYPV');
 var g=d.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id=G-DPLG5FZYPV'; d.head.appendChild(g);
 })(window,document);
+
+/* Microsoft Clarity 화면 이용 분석 (1029o2juqiw) — 이 파일을 읽는 홈·지도·명작관·스페셜 전체를 한 곳에서 덮는다. 다른 로더가 먼저 실렸으면 건너뛴다 */
+if(!window.clarity){ (function(c,l,a,r,i,t,y){ c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)}; t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i; y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y); })(window,document,"clarity","script","1029o2juqiw"); }
