@@ -1,5 +1,5 @@
 /* 나만의 커스텀 연표 v1.0 (2027-01-01)
-   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=1.0"> 와 <script src="/assets/my-timeline/my-timeline.js?v=1.1" defer></script>
+   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=1.0"> 와 <script src="/assets/my-timeline/my-timeline.js?v=1.2" defer></script>
    · 홈: 통합 연표(#trackPanel) 맨 위에 [☆ 전체 연표에서 고르기] [내 연표 (N)]
    · 한능검 3D 연표 허브: 사건 줄마다 ☆, 사건 목록 위에 [내 연표 (N)]
    자료  events.json · text-<언어>.json 은 scripts/build_my_timeline.py 가 만든다. 파일을 고치면 아래 V 와 부르는 쪽의 ?v= 를 함께 올린다
@@ -11,7 +11,7 @@
   'use strict';
   var D = document, W = window, R = D.documentElement;
   if (W.UsanMyTimeline || !W.HTMLDialogElement || !HTMLDialogElement.prototype.showModal || /[?&]clean=1\b/.test(location.search)) return;   /* 촬영 화면에는 붙지 않는다 */
-  var V = '1.1', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 200, TMAX = 40;
+  var V = '1.2', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 200, TMAX = 40;
   var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
   var T = {
     ko: { all: '전체 연표', mine: '내 연표', got: '받은 연표', pick: '전체 연표에서 고르기', close: '닫기', find: '사건 이름, 연도, 설명으로 찾기', any: '전체', work: '작품', genre: '장르', count: function (a, b) { return a === b ? '사건 ' + b + '개' : '사건 ' + b + '개 중 ' + a + '개'; },
