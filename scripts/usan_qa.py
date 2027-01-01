@@ -848,10 +848,11 @@ async () => {
   const hex = e => { const m = e && getComputedStyle(e).backgroundColor.match(/[\d.]+/g); return m ? '#' + m.slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('').toUpperCase() : ''; };
   const A = ax.getBoundingClientRect(), cut = e => Math.max(0, e.scrollWidth - e.clientWidth), box = e => { const b = e.getBoundingClientRect(); return [b.left, b.right]; };
   const rows = [...ax.querySelectorAll('a[data-bm]')].map(a => { const n = a.querySelector('.ax-name'), b = a.querySelector('i'); return { bm: a.dataset.bm, t: n.textContent, cut: cut(n), name: box(n), bar: box(b), color: hex(b) }; });
-  const years = [...ax.querySelectorAll('span')].map(e => ({ t: e.textContent, x: box(e) }));
+  const years = [...ax.querySelectorAll('span')].map(e => ({ t: e.textContent, x: box(e), y: e.getBoundingClientRect().top, h: e.getBoundingClientRect().height }));
   const chips = [...document.querySelectorAll('#trackChips .trk-chip')].map(e => ({ k: e.dataset.trk, t: e.textContent, cut: cut(e), x: box(e), color: hex(e.querySelector('.trk-dot')) }));
   if (closed) bt.click();
-  return { left: A.left, right: A.right, rows, years, chips, w: innerWidth };
+  const low = Math.max(0, ...[...ax.querySelectorAll('a[data-bm]')].map(a => a.getBoundingClientRect().bottom));
+  return { low, left: A.left, right: A.right, rows, years, chips, w: innerWidth };
 }
 """
 AXIS_YEARS = ['BC 3500', 'BC 500', 'AD 500', 'AD 1500', 'AD 2026']
@@ -876,6 +877,7 @@ def axis_bad(root, d, l):
     yr = [x['t'] for x in d['years']]
     bad += [] if yr == AXIS_YEARS else ['눈금 %s' % ' · '.join(yr)]
     bad += ['눈금 겹침 %s ↔ %s' % (a['t'], b['t']) for a, b in zip(d['years'], d['years'][1:]) if a['x'][1] > b['x'][0]]
+    bad += ['눈금 글이 쪼개지거나 막대 줄을 침범 %s(높이 %dpx)' % (x['t'], x['h']) for x in d['years'] if x['h'] > 26 or x['y'] < d['low'] - 1]
     chips = [x for x in d['chips'] if x['k'] != 'all']
     used = {want.get(w) for w in have}
     if {x['color'] for x in chips} != used or len(chips) != len(used):
