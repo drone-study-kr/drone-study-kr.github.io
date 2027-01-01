@@ -51,6 +51,8 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <div id="msg"></div>
 <div id="bar"><button id="b-clean" type="button">클린 화면으로 (C)</button><button id="b-srt" type="button">SRT 저장 (S)</button></div>
 <script src="usannote-fonts.js"></script>
+<script src="assets/usannote-logo-live.js?v=2.9.1"></script>
+<script src="assets/usannote-watermark.js?v=1.0"></script>
 <script src="ww2-geo.js"></script>
 <script>
 (function(){
@@ -953,7 +955,8 @@ var ST={film:{size:26,sans:1,weight:500,color:PALE,sp:1,blur:10},cap:{size:60,we
   city:{size:44,sans:1,weight:600,color:'#e9f0fa',sp:3.5,blur:18},city2:{size:34,sans:1,weight:600,color:'#b9cbe2',sp:3,blur:14},era:{size:30,sans:1,weight:600,color:GO,sp:1.5,blur:12},amb:{size:33,sans:1,weight:600,color:'#e6eefa',sp:.6,blur:12},amb2:{size:29,sans:1,weight:600,color:'#dbe6f5',sp:.4,blur:11},camp:{ax:{size:62,sans:1,weight:600,color:'#ffb3a6',blur:24},al:{size:62,sans:1,weight:600,color:'#c3dcff',blur:24},su:{size:62,sans:1,weight:600,color:'#ffdc94',blur:24}},snapY:{size:150,weight:600,color:'#fff1cc',sp:3,blur:34},snapT:{size:66,weight:600,color:'#fff8e8',blur:26,max:1640},
   kick:{size:32,sans:1,weight:600,color:GO,sp:4},title:{size:78,weight:600,color:IV,blur:22,max:1200},range:{size:46,sans:1,weight:500,color:PALE,sp:1.5},
   big:{size:74,weight:600,color:'#fff4d8',blur:30,max:1640},bigSub:{size:32,sans:1,weight:500,color:'#e2d4b2',sp:1,blur:14},end:{size:124,weight:600,color:'#f8e6bd',blur:34,max:1600},endSub:{size:29,sans:1,weight:500,color:'#dccfae',sp:2,blur:14}};
-var BRAND=text(L10((TL.meta||{}).brand)||'USANNOTE',{size:20,sans:1,weight:600,color:PALE,sp:6});
+/* 서명(규격 S12 · S25): 안쪽은 작품 색 60%. 모양과 움직임은 assets/usannote-watermark.js */
+var BRAND=window.UsanWatermark&&UsanWatermark.film(gl,'#A3625A',{size:28,font:SANS});
 var DIG=[];for(var q=0;q<10;q++)DIG.push(text(String(q),{size:92,weight:600,color:'#fff1cc',blur:20}));
 var DW=Math.max.apply(0,DIG.map(function(d){return d.tw;}))+1;
 
@@ -981,7 +984,7 @@ ITEMS.forEach(function(x){if(x.kind!=='pin'&&x.kind!=='city')return;x.st=x.kind=
 var CT=(TL.theme&&TL.theme.cities)||[],CO=Object.assign({alpha:.55,min:4,max:6,far:.8,near:.34},(TL.theme&&TL.theme.ambient)||{}),AMB=[];
 function hitQ(a,b,m){return a[0]-m<b[2]&&a[2]+m>b[0]&&a[1]-m<b[3]&&a[3]+m>b[1];}
 /* where the reading layer is at time t, in layout pixels */
-function readBoxes(t,v){var o=[],y=yearAt(t);if(y!=null)o.push([W-96-DW*String(Math.abs(y)).length-12,44,W-76,154]);o.push([W-96-BRAND.tw-6,H-74,W-84,H-36]);
+function readBoxes(t,v){var o=[],y=yearAt(t);if(y!=null)o.push([W-96-DW*String(Math.abs(y)).length-12,44,W-76,154]);if(BRAND)o.push([W-96-BRAND.tw-6,H-98,W-84,H-36]);
   ITEMS.forEach(function(x){if(t<x.a||t>x.b)return;var s,w;
     if(x.kind==='cap'){w=Math.min(1700,x.cw||(x.cw=wide(x.text,ST.cap)))/2+16;o.push([W/2-w,H-(x.lat?204:172),W/2+w,H-(x.lat?66:78)]);}
     else if(x.kind==='big'){w=Math.min(1640,wide(x.text,ST.big))/2+16;o.push([W/2-w,H-214,W/2+w,H-92]);}
@@ -1106,7 +1109,7 @@ function render(t){if(FILM)FILM.tick(t);
     else if(x.kind==='title'){put(tx(x.kick,ST.kick),96,106,0,a);put(tx(x.text,ST.title),94,196,0,a);if(x.sub)put(tx(x.sub,ST.range),96,264,0,a);}
     else if(x.kind==='big'){put(tx(x.text,ST.big),W/2,H-(x.sub?168:130),.5,a);if(x.sub)put(tx(x.sub,ST.bigSub),W/2,H-108,.5,a);}
     else if(x.kind==='end'){if(x.text)put(tx(x.text,ST.end),W/2,H/2+18,.5,a);if(x.sub)put(tx(x.sub,ST.endSub),W/2,H/2+92,.5,a);}});
-  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;put(BRAND,W-96,H-48,1,hud*.6);
+  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(BRAND&&hud>.004)put(BRAND.at(t-(HK.shots?HK.dur-CUT:0)),W-96,H-48,1,hud);
   var yr=yearAt(t);if(hud>.004&&yr!=null){var sY=String(Math.abs(yr)),X=W-96;if(yr<0||(TL.meta||{}).era){var eT=tx(yr<0?'BC':'AD',ST.era);put(eT,X,132,1,hud);X-=eT.tw+14;}for(var i=sY.length-1;i>=0;i--){put(DIG[+sY[i]],X-DW/2,132,.5,hud);X-=DW;}}
   if(EN.dur){var blk=ss(DUR-.9,DUR-.05,t);if(blk>0)sprite(W/2,H/2,W,[0,0,0],blk>.9999?1:blk,2);}
   gl.disable(gl.BLEND);
