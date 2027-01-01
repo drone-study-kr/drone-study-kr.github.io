@@ -3497,9 +3497,15 @@ def event_rules(ev, TL):
             out['T09'].append((p['sev'], '같은 사건 %s(%s): %s ↔ %s %.0f km (허용 %d km)' % (p['id'], ysay(p['year']), at(a), at(b), d, p['km'])))
     for e in ev:
         for r in TL['checks']:                                   # 지명 칸은 오늘날 위치를 적기도 해서 제목과 설명만 본다
+            if r.get('only', 'events') != 'events':
+                continue
+            if r['type'] == 'place' and re.search(r['re'], e['m']['ko'] or '') and tl_hit(r, ll=(e['lon'], e['lat'])):
+                out['T09'].append((sev_of(r), '%s: %s %s' % (at(e), e['m']['ko'], tl_hit(r, ll=(e['lon'], e['lat'])))))
+            if r['type'] == 'fact_year' and tl_hit(r, text=e['t']['ko']):
+                out['T09'].append((sev_of(r), '%s: %s %s' % (e['id'], r['re'], tl_hit(r, text=e['t']['ko']))))
             if r['type'] == 'future' and tl_hit(r, text=e['t']['ko'], year=e['y']):
                 out['T09'].append((sev_of(r), '%s %s: %s' % (e['id'], ysay(e['y']), tl_hit(r, text=e['t']['ko'], year=e['y']))))
-            if r['type'] == 'text' and not r.get('only') and tl_hit(r, text=e['t'].get(r['lang']) or ''):
+            if r['type'] == 'text' and tl_hit(r, text=e['t'].get(r['lang']) or ''):
                 out['T09'].append((sev_of(r), '%s %s: %s' % (e['id'], LANG_KO[r['lang']], tl_hit(r, text=e['t'][r['lang']]))))
         for x in F['states']:
             if x['end'] == e['y'] or abs(e['y'] - x['end']) > 80 or not re.search(x['state'], e['ko']):
@@ -3898,10 +3904,10 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     TL0 = tl_load()[0]
     tb = {k: ' '.join(m for _, m in v) for k, v in event_rules([
         V('a', 1258, 44.4, 33.3, '바그다드', '몽골군이 바그다드를 함락했다.'), V('b', 1258, 46.4, 33.3, '이라크 바그다드', '도시가 함락됐다.'), V('c', 166, 107.7, 16.7, '일남', '사절이 왔다.'), V('d', 166, 107.1, 16.7, '일남', '금이 닿았다.'),
-        V('e', 900, 29, 41, '보스포루스', '이스탄불에 상인이 모였다.'), V('f', 1276, 120.2, 30.3, '임안', '임안이 함락되고 남송이 멸망했다.'), V('h', 215, 117.3, 31.9, '합비', '결사대 800명로 흔들었다.')], TL0).items()}
+        V('e', 900, 29, 41, '보스포루스', '이스탄불에 상인이 모였다.'), V('f', 1276, 120.2, 30.3, '임안', '임안이 함락되고 남송이 멸망했다.'), V('h', 215, 117.3, 31.9, '합비', '결사대 800명로 흔들었다.'), V('i', 1346, 35.4, 45, '카파', '흑사병이 번졌다.'), V('j', -332, 34.945, 33.25, '티레', '성벽이 뚫렸다.')], TL0).items()}
     fine = event_rules([V('a', 1258, 44.4, 33.3, '바그다드', '몽골군이 바그다드를 함락했다.'), V('b', 1258, 44.5, 33.3, '바그다드', '도시가 함락됐다.'), V('c', -335, 23.3, 38.3, '테베', '가을에 헐렸다.'), V('d', -1274, 32.6, 25.7, '테베', '항로와 마을이 있는 도시.'),
-                        V('e', 900, 29, 41, '콘스탄티노폴리스', '지금의 이스탄불이다.'), V('f', 1279, 113, 22, '애산', '남송이 멸망했다.'), V('g', 1276, 120.2, 30.3, '임안', '남송의 수도 임안이 함락됐다.'), V('h', -338, 22.8, 38.5, '카이로네이아', '카이로네이아에서 기병 2,000명으로 이겼다.')], TL0)
-    t89 = {'T09 자리·이름·멸망': all(x in tb['T09'] for x in ('baghdad-1258', '일남', '이스탄불', '남송 멸망은')), 'T08 조사': '800명로' in tb['T08'] and '한국어 조사' in text_rules([('k', {'ko': '군사 800명로'})], zh), 'T08·T09 오탐': not any(fine.values())}
+                        V('e', 900, 29, 41, '콘스탄티노폴리스', '지금의 이스탄불이다.'), V('f', 1279, 113, 22, '애산', '남송이 멸망했다.'), V('g', 1276, 120.2, 30.3, '임안', '남송의 수도 임안이 함락됐다.'), V('h', -338, 22.8, 38.5, '카이로네이아', '카이로네이아에서 기병 2,000명으로 이겼다.'), V('i', 1346, 35.4, 45, '카파', '역병이 번졌다.'), V('j', -332, 35.196, 33.269, '티레', '성벽이 뚫렸다.')], TL0)
+    t89 = {'T09 자리·이름·멸망': all(x in tb['T09'] for x in ('baghdad-1258', '일남', '이스탄불', '남송 멸망은', '흑사병', '티레 확정 좌표')), 'T08 조사': '800명로' in tb['T08'] and '한국어 조사' in text_rules([('k', {'ko': '군사 800명로'})], zh), 'T08·T09 오탐': not any(fine.values())}
     name = text_rules([('k', {'ko': '이적', 'zh-CN': '唐朝李勣'})], zh), text_rules([('k', {'ko': '이적', 'zh-CN': '唐朝李勣'})], zh, skip=['李勣'])
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'timeline': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
