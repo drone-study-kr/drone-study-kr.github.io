@@ -204,11 +204,7 @@ export function terrain(C, o) {
       F = pow(nv.oneMinus(), 5).mul(0.95).add(0.03),
       lv = mix(4.6, 2.5, w).add(scatter.mul(1.5)).toVar(),
       tap = (o) => S.mirror.sample(clamp(q.add(vec2(0, o)), 0.001, 0.999)).level(lv),
-      mr = tap(0)
-        .mul(0.5)
-        .add(tap(0.013).mul(0.27))
-        .add(tap(-0.016).mul(0.23))
-        .toVar(),
+      mr = tap(0.006).add(tap(-0.011)).mul(0.5).toVar(),
       mk = clamp(mr.a, 0, 1)
         .mul(U.mirror)
         .mul(w.mul(0.64).add(old.mul(0.1)).mul(scatter.mul(0.62).oneMinus()))

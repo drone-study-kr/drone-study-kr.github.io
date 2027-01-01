@@ -19,7 +19,7 @@ import {
   max,
 } from 'three/tsl';
 import { makeDNA } from '../../characters-aaa/src/dna.js';
-import { build } from '../../characters-aaa/src/build.js';
+import { build, QUALITY } from '../../characters-aaa/src/build.js';
 import { BONES, B } from '../../characters-aaa/src/rig.js';
 import { Agent } from '../../characters-aaa/src/behavior.js';
 import { M, V } from '../../characters-aaa/src/math.js';
@@ -29,6 +29,8 @@ import { makeTileTexture, toGeometry, makePoseSkeleton, paintDecals } from '../.
 import { ss, hash, lerp, clamp } from '../src/util.js';
 import { shock as blastShock } from './effects.js';
 
+/* 군화와 두 손을 코앞에서 보는 한 사람만 손을 더 곱게 */
+const HERO = { ...QUALITY.near, hand: 0.0043 };
 function atlas(size) {
   const c = document.createElement('canvas');
   c.width = c.height = size;
@@ -157,7 +159,7 @@ export function makeCast(C, L) {
     });
     d.weather.wet = 0.18 + 0.8 * hash(i + 1, 14);
     d.weather.mud = 0.15 + 0.85 * hash(i + 3, 23);
-    const { a, H, actor } = build(d, C.lite ? 'mid' : i < 1 ? 'ultra' : i < 5 ? 'near' : 'mid');
+    const { a, H, actor } = build(d, C.lite ? 'mid' : i < 1 ? HERO : i < 4 ? 'near' : 'mid');
     paintFace(faces.ctx, (i % 4) * size, (i >> 2) * size, size, d, H);
     for (let k = 0; k < a.uv.length / 2; k++)
       if (a.aMat[4 * k + 3] === 0) {

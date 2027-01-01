@@ -46,18 +46,19 @@ import { makeAAA } from './aaa.js';
 import { clamp, lerp, ss } from '../src/util.js';
 import normandy from './beach.js';
 /* three 의 기본 그림자는 화소마다 표본을 돌려 물막처럼 매끈한 면의 그림자 끝에 점무늬를 남긴다.
-   자리를 고정한 아홉 표본(가중 3×3, 표본마다 하드웨어 2×2)으로 바꿔 끝이 고르게 풀린다 */
+   자리를 고정한 다섯 표본(가운데와 네 귀, 표본마다 하드웨어 2×2)으로 바꿔 끝이 고르게 풀린다 */
 const softShadow = Fn(({ depthTexture, shadowCoord, shadow }) => {
-  const px = 1.35 / shadow.mapSize.x,
-    sum = float(0).toVar();
-  for (let j = -1; j <= 1; j++)
-    for (let i = -1; i <= 1; i++)
-      sum.addAssign(
-        texture(depthTexture, shadowCoord.xy.add(vec2(i * px, j * px)))
-          .compare(shadowCoord.z)
-          .mul(((2 - Math.abs(i)) * (2 - Math.abs(j))) / 16),
-      );
-  return sum;
+  const px = 1.05 / shadow.mapSize.x,
+    tap = (x, y) => texture(depthTexture, shadowCoord.xy.add(vec2(x * px, y * px))).compare(shadowCoord.z);
+  return tap(0, 0)
+    .mul(0.28)
+    .add(
+      tap(-1, -0.6)
+        .add(tap(0.6, -1))
+        .add(tap(1, 0.6))
+        .add(tap(-0.6, 1))
+        .mul(0.18),
+    );
 });
 const SCENES = { normandy };
 const SHIP = 1,
@@ -201,7 +202,11 @@ export async function create(canvas, opt = {}) {
     scene.fogNode = sky.fogNode;
     scene.add(sky.mesh);
     mir.layers.set(SHIP);
-    if (U.a0) sky.mesh.renderOrder = 0.8; /* 가려지는 하늘은 그리지 않는다 */
+    if (U.a0) {
+      /* 가려지는 하늘은 그리지 않는다: 반투명 줄에 넣어 바다보다 늦게 그린다 */
+      sky.mesh.renderOrder = 0.8;
+      sky.mesh.material.transparent = true;
+    }
     const sun = new DirectionalLight(0xffffff, 1);
     sun.castShadow = true;
     sun.shadow.mapSize.setScalar(lite ? 1024 : 2048);
