@@ -1,12 +1,13 @@
 # 디지털 박물관 로비 (시제품)
 
-우산노트 작품 30편을 직접 걸어 다니며 보는 3D 홀. 이 폴더 안에서만 돌아가며 기존 쪽은 바꾸지 않는다.
+우산노트 작품 29편을 직접 걸어 다니며 보는 3D 홀. 이 폴더 안에서만 돌아가며 기존 쪽은 바꾸지 않는다.
 첫 공개 전이라 `noindex` 이고 홈, 사이트맵, 검색에 넣지 않았다.
 
 - 열기: 저장소 맨 위에서 `python3 -m http.server` → `/museum-lobby/`
 - 조작: `W A S D`·방향키(Shift 달리기), 끌기, 휠 / 조이스틱, 화면 밀기, 바닥 누르기. `L` 밤의 서재, `1`~`6` 구역, `Enter` 앞 작품, `Esc` 닫기
 - 주소: `?lang=` · `?work=ww2-map` · `?night=1` · `?gfx=ultra|std|eco` · `?clean=1`
 - 색은 `assets/theme-map.json`, 제목과 소개는 `assets/search/`, 연도는 `assets/home-timeline.json` 에서 읽는다. 여기에 따로 적지 않는다
+- 공개된 작품만 건다. `theme-map.json`에 있어도 `assets/shell/next-works.json`에 없는 작품은 나오지 않는다
 
 | 파일 | 하는 일 |
 |---|---|

@@ -35,7 +35,7 @@ with sync_playwright() as p:
         pg.evaluate(f'LOBBY.jump({want})'); pg.wait_for_timeout(500)
 
     print('\n■ 1440×900 (PC)'); pg = page(1440, 900, 'gfx=ultra')
-    ok('작품 30편, 구역 6개, 포스터 30장', pg.evaluate('[LOBBY.works.length,LOBBY.zones.length,LOBBY.scene&&LOBBY.works.filter(w=>LOBBY.by[w.id]).length].join()') == '30,6,30')
+    ok('공개작 29편, 구역 6개, 시험 공개작 0편', pg.evaluate('[LOBBY.works.length,LOBBY.zones.length,LOBBY.works.filter(w=>/storm-sea/.test(w.id)).length].join()') == '29,6,0')
     ok('구역 색 = theme-map.json 6색', pg.evaluate("fetch('../assets/theme-map.json').then(r=>r.json()).then(m=>{const s=new Set(Object.values(m.categories).map(c=>c.color));return LOBBY.zones.every(z=>s.has(z.color))&&new Set(LOBBY.zones.map(z=>z.color)).size===6&&LOBBY.works.every(w=>Object.values(m.categories).some(c=>c.color===w.color&&c.works.includes(w.id)))})"))
     r0 = pg.evaluate('LOBBY.hall.spin.rotation.y'); pg.wait_for_timeout(900); ok('지구본이 돈다', pg.evaluate('LOBBY.hall.spin.rotation.y') > r0)
     shot(pg, 'pc-1440x900-hall'); a = st(pg)
@@ -57,7 +57,7 @@ with sync_playwright() as p:
     for w in pg.evaluate('LOBBY.works.map(w=>w.id)'):
         pg.evaluate('i=>LOBBY.open(LOBBY.by[i])', w); pg.wait_for_function("document.getElementById('cI').complete", timeout=20000); r = pg.evaluate("async()=>{const o=document.getElementById('cO'),i=document.getElementById('cI'),r=await fetch(o.href,{method:'HEAD'});return [r.status,i.naturalWidth,document.getElementById('cT').textContent,document.getElementById('cD').textContent.length]}")
         if r[0] != 200 or not r[1] or not r[2] or not r[3]: bads.append((w, r))
-    ok('30편 모두 카드·그림·주소 200', not bads, bads or ''); ok('구경한 작품 수를 센다', '30편 중 30편' in pg.inner_text('#sub')); rest(pg)
+    ok('29편 모두 카드·그림·주소 200', not bads, bads or ''); ok('구경한 작품 수를 센다', '29편 중 29편' in pg.inner_text('#sub')); rest(pg)
     pg.evaluate("LOBBY.open(LOBBY.by['stardust-3d'])"); rest(pg)
     with pg.expect_navigation(wait_until='commit'): pg.click('#cO')
     ok('바로 열기 → 작품 화면', 'specials/stardust-3d.html?lang=ko' in pg.url, pg.url.split('/', 3)[3]); ok('JS 오류 0 · 실패 요청 0', not [e for e in pg.errs if 'stardust' not in e], pg.errs[:4] or ''); pg.context.close()
@@ -82,7 +82,10 @@ with sync_playwright() as p:
             o = pg.evaluate(OVER); ok(f'{w}×{h} {l}: 겹침·잘림·가로 넘침 0', not o['o'] and not o['cut'] and o['x'] <= 0 and pg.evaluate('document.documentElement.lang') == l, o if o['o'] or o['cut'] or o['x'] > 0 else '')
         if w == 844: shot(pg, 'mobile-844x390-card')
         ok(f'{w}×{h} JS 오류 0', not pg.errs, pg.errs[:3] or ''); pg.context.close()
+    for w, h in ((768, 1024), (1024, 768), (690, 840), (1280, 720), (1920, 1080), (2560, 1440)):  # S38 여러 화면
+        pg = page(w, h, 'gfx=eco'); o = pg.evaluate(OVER); pg.evaluate("LOBBY.open(LOBBY.by['money-power-map'])"); pg.wait_for_timeout(900); q = pg.evaluate(OVER); f = pg.evaluate("(()=>{const r=document.getElementById('gl').getBoundingClientRect();return r.width===innerWidth&&r.height===innerHeight})()")
+        ok(f'{w}×{h}: 겹침·잘림·가로 넘침 0, 3D 가 화면을 채운다', f and not (o['o'] or o['cut'] or q['o'] or q['cut']) and o['x'] <= 0 and q['x'] <= 0 and not pg.errs, '' if f and not (o['o'] or q['o'] or o['cut'] or q['cut'] or pg.errs) else (o, q, f, pg.errs[:2])); pg.context.close()
     pg = page(1440, 900, 'clean=1&gfx=eco'); ok('?clean=1 에 조작 요소 0, 서명만', pg.evaluate("!['#top','#zones','#stick','.usn-gear','#hint','#card'].some(s=>{const e=document.querySelector(s);return e&&getComputedStyle(e).display!=='none'})&&getComputedStyle(document.querySelector('.usn-wm')).display!=='none'")); pg.context.close()
     pg = page(390, 844, 'gfx=eco', touch=True, reduced_motion='reduce'); r0 = pg.evaluate('LOBBY.hall.spin.rotation.y'); pg.wait_for_timeout(800); ok('동작 줄이기: 지구본 정지', pg.evaluate('LOBBY.hall.spin.rotation.y') == r0); ok('동작 줄이기 JS 오류 0', not pg.errs, pg.errs[:3] or ''); pg.context.close()
-    c = b.new_context(viewport={'width': 390, 'height': 844}); pg = c.new_page(); er = []; c.route(lambda u: '127.0.0.1' not in u, lambda r: r.fulfill(status=200, body='')); pg.on('pageerror', lambda e: er.append(str(e))); pg.add_init_script("const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/.test(t)?null:g.call(this,t,...a)}"); pg.goto(URL + '?lang=ko'); pg.wait_for_selector('#lB a', timeout=60000); ok('WebGL 이 없으면 작품 30편 목록', pg.evaluate("document.querySelectorAll('#lB a').length") == 30 and not er, er[:2] or ''); c.close(); b.close()
+    c = b.new_context(viewport={'width': 390, 'height': 844}); pg = c.new_page(); er = []; c.route(lambda u: '127.0.0.1' not in u, lambda r: r.fulfill(status=200, body='')); pg.on('pageerror', lambda e: er.append(str(e))); pg.add_init_script("const g=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...a){return /webgl/.test(t)?null:g.call(this,t,...a)}"); pg.goto(URL + '?lang=ko'); pg.wait_for_selector('#lB a', timeout=60000); ok('WebGL 이 없으면 작품 29편 목록', pg.evaluate("document.querySelectorAll('#lB a').length") == 29 and not er, er[:2] or ''); c.close(); b.close()
 print(f'\n{n - len(bad)}/{n} 통과' + (' · 실패: ' + ', '.join(bad) if bad else '')); sys.exit(1 if bad else 0)

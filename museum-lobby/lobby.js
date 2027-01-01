@@ -14,7 +14,7 @@
   var TX = {
     title: ['디지털 박물관 로비', 'Digital Museum Lobby', 'デジタル博物館ロビー', '數位博物館大廳', '数字博物馆大厅'],
     seen: ['작품 {n}편 중 {k}편을 봤습니다', '{k} of {n} works viewed', '全{n}作品中 {k}作品を鑑賞', '共 {n} 部作品，已看 {k} 部', '共 {n} 部作品，已看 {k} 部'], count: ['{n}편', '{n} works', '{n}作品', '{n} 部', '{n} 部'], all: ['{n}편을 모두 둘러봤습니다', 'You have visited all {n} works', '全{n}作品を鑑賞しました', '已看完全部 {n} 部作品', '已看完全部 {n} 部作品'],
-    home: ['우산노트 홈으로', 'Back to Usan Note', 'Usan Note のホームへ', '回到 Usan Note 首頁', '返回 Usan Note 首页'], open: ['바로 열기', 'Open now', 'すぐ開く', '立即開啟', '立即打开'], close: ['닫기', 'Close', '閉じる', '關閉', '关闭'], prev: ['이전 작품', 'Previous work', '前の作品', '上一部作品', '上一部作品'], next: ['다음 작품', 'Next work', '次の作品', '下一部作品', '下一部作品'], trial: ['시험 공개', 'Trial', '試験公開', '試行公開', '试行公开'],
+    home: ['우산노트 홈으로', 'Back to Usan Note', 'Usan Note のホームへ', '回到 Usan Note 首頁', '返回 Usan Note 首页'], open: ['바로 열기', 'Open now', 'すぐ開く', '立即開啟', '立即打开'], close: ['닫기', 'Close', '閉じる', '關閉', '关闭'], prev: ['이전 작품', 'Previous work', '前の作品', '上一部作品', '上一部作品'], next: ['다음 작품', 'Next work', '次の作品', '下一部作品', '下一部作品'],
     zones: ['전시 구역', 'Galleries', '展示エリア', '展區', '展区'], menu: ['메뉴 열기', 'Open the menu', 'メニューを開く', '開啟選單', '打开菜单'],
     night: ['밤의 서재', 'Night library', '夜の書斎', '夜晚書房', '夜晚书房'], nightS: ['책장 등과 별빛으로 봅니다', 'Lit by shelf lamps and starlight', '書棚の灯りと星明かりで', '以書櫃燈與星光觀賞', '以书柜灯与星光观赏'],
     gfx: ['그래픽', 'Graphics', '画質', '畫質', '画质'], auto: ['자동', 'Auto', '自動', '自動', '自动'], ultra: ['울트라', 'Ultra', 'ウルトラ', '極致', '极致'], std: ['표준', 'Standard', '標準', '標準', '标准'], eco: ['절약', 'Saver', '省電力', '省電', '省电'], lang: ['언어', 'Language', '言語', '語言', '语言'],
@@ -36,8 +36,7 @@
     { k: ['nature_earth'], n: ['자연·생명·지구', 'Nature & Earth', '自然・生命・地球', '自然・生命・地球', '自然·生命·地球'], hero: 'earth-time-machine-3d', obj: ['mass-extinctions-3d', 'mountaineering-3d'] },
     { k: ['religion_civ'], n: ['종교·문명·우주', 'Faith & Cosmos', '宗教・文明・宇宙', '宗教・文明・宇宙', '宗教·文明·宇宙'], hero: 'stardust-3d', obj: ['bible-map', 'stardust-3d'] }
   ];
-  /* 검색 자료에 없는 시험 공개 작품. 글은 그 작품 쪽(specials/storm-sea-showcase-3d.html)의 것과 같다 */
-  var TRIAL = { 'storm-sea-showcase-3d': { p: 'specials/storm-sea-showcase-3d.html', i: 'specials/storm-sea/still.jpg', t: ['폭풍 바다', 'Storm Sea', '嵐の海', '暴風雨之海', '暴风雨之海'], d: ['번개가 치는 폭풍 바다를 지나는 범선. 끌어서 돌려 볼 수 있습니다.', 'A sailing ship crossing a stormy sea under lightning. Drag to look around.', '稲妻の走る嵐の海を進む帆船。ドラッグで見回せます。', '帆船航行在閃電交加的暴風雨海面上。拖曳可環顧四周。', '帆船航行在电闪雷鸣的暴风雨海面上。拖动可环顾四周。'] } };
+  /* theme-map.json 에 있어도 다음 추천작 목록(next-works.json)에 없는 작품은 공개 전이라 걸지 않는다 */
 
   var BASE = IN ? IN.base : '../', works = [], by = {};
   function get(p) { return IN ? Promise.resolve(IN.json[p]) : fetch('../assets/' + p).then(function (r) { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }); }
@@ -50,8 +49,8 @@
     ZONES.forEach(function (z, zi) {
       z.color = map.categories[z.k[0]].color; z.works = [];
       z.k.forEach(function (k) { map.categories[k].works.forEach(function (id) {
-        var n = nx[id], q = TRIAL[id], r = n && row[n.p]; if (!n && !q) return;
-        var W = { id: id, zone: zi, color: map.categories[k].color, p: (n || q).p, i: (n || q).i, t: r !== undefined ? ix.rows[r][4] : (n || q).t, d: r !== undefined ? a.slice(4).map(function (s) { return s.rows[r][1]; }) : q ? q.d : ['', '', '', '', ''], y: yr[id] || null, trial: !!q }; W.hero = id === z.hero; z.works.push(W); by[id] = W;
+        var n = nx[id], r = n && row[n.p]; if (!n) return;
+        var W = { id: id, zone: zi, color: map.categories[k].color, p: n.p, i: n.i, t: r !== undefined ? ix.rows[r][4] : n.t, d: r !== undefined ? a.slice(4).map(function (s) { return s.rows[r][1]; }) : ['', '', '', '', ''], y: yr[id] || null }; W.hero = id === z.hero; z.works.push(W); by[id] = W;
       }); });
       z.works.sort(function (p, q) { return q.hero - p.hero; }); works = works.concat(z.works);
     });
@@ -150,7 +149,7 @@
       cur = W; seen[W.id] = 1; var z = ZONES[W.zone], c = $('card'); root.style.setProperty('--zc', W.color); root.style.setProperty('--za', light(W.color)); fillCard(); $('cI').src = pic(W); var was = c.hidden; c.hidden = false; root.classList.add('carded'); hideSay(); sub(); if (was && !jump) $('cO').focus({ preventScroll: true });
       var f = free(true); off.tx = f.x; off.ty = f.y; var s = seats[obj ? 'o:' + W.id : W.id], q = seat(s, true); eyeT = q.ey; travel(q.p, q.yaw, q.pitch, false); if (jump) { px.x = q.p.x; px.z = q.p.z; yaw = q.yaw; pitch = q.pitch; go = null; eye = eyeT; off.x = off.tx; off.y = off.ty; } glow(s.obj ? null : W); if (Object.keys(seen).length === works.length && !open.done) { open.done = 1; boost = 1; say(t('all', { n: works.length }), 6000); } void z;
     }
-    function fillCard() { if (!cur) return; var W = cur, o = $('cO'); $('cT').textContent = W.t[li]; $('cD').textContent = W.d[li]; $('cY').textContent = W.y ? W.y[li] : ''; $('cZ').children[1].textContent = ZONES[W.zone].n[li]; $('cZ').children[2].hidden = !W.trial; $('cZ').children[2].textContent = t('trial'); o.textContent = t('open'); o.href = href(W); if (IN) { o.target = '_blank'; o.rel = 'noopener noreferrer'; } }
+    function fillCard() { if (!cur) return; var W = cur, o = $('cO'); $('cT').textContent = W.t[li]; $('cD').textContent = W.d[li]; $('cY').textContent = W.y ? W.y[li] : ''; $('cZ').children[1].textContent = ZONES[W.zone].n[li]; o.textContent = t('open'); o.href = href(W); if (IN) { o.target = '_blank'; o.rel = 'noopener noreferrer'; } }
     function close() { var c = $('card'); if (c.hidden) return; var had = c.contains(d.activeElement); c.hidden = true; cur = null; eyeT = EYE; root.classList.remove('carded'); off.tx = off.ty = 0; glow(null); if (had) canvas.focus({ preventScroll: true }); }
     function step(n) { var i = works.indexOf(cur); open(works[(i + n + works.length) % works.length]); }
     function glow(W) { hover = W; if (!W) { hi.userData.on = false; return; } var s = seats[W.id], m = s.mesh; if (hi.parent !== m.parent) m.parent.add(hi); hi.position.set(m.position.x, m.position.y, .02); var gw = s.w + .9, gh = m.geometry.parameters.height + .9; hi.scale.set(gw, gh, 1); hi.material.uniforms.s.value.set(gw, gh); hi.material.uniforms.c.value.set(light(W.color)); hi.visible = true; hi.userData.on = true; }
@@ -160,7 +159,7 @@
     }
     /* ───── 작품 목록 ───── 3D 를 쓰기 어려운 분도 모든 작품을 연다 */
     function openList(direct) {
-      var b = $('lB'); b.textContent = ''; $('lT').textContent = t('list') + ' ' + works.length; ZONES.forEach(function (z) { var s = d.createElement('section'), h = d.createElement('h3'), u = d.createElement('ul'); s.className = 'lz'; s.style.setProperty('--c', z.color); s.style.setProperty('--a', light(z.color)); h.appendChild(d.createElement('i')); h.appendChild(d.createTextNode(z.n[li])); s.appendChild(h); z.works.forEach(function (W) { var l = d.createElement('li'), a = d.createElement(direct ? 'a' : 'button'), im = new Image(), x = d.createElement('div'), tb = d.createElement('b'), y = d.createElement('span'); if (direct) { a.href = href(W); if (IN) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } } else { a.type = 'button'; a.onclick = function () { closeList(); open(W); }; } im.alt = ''; im.loading = 'lazy'; im.src = pic(W); tb.textContent = W.t[li]; y.textContent = W.y ? W.y[li] : W.trial ? t('trial') : ''; x.appendChild(tb); x.appendChild(y); a.appendChild(im); a.appendChild(x); l.appendChild(a); u.appendChild(l); }); s.appendChild(u); b.appendChild(s); });
+      var b = $('lB'); b.textContent = ''; $('lT').textContent = t('list') + ' ' + works.length; ZONES.forEach(function (z) { var s = d.createElement('section'), h = d.createElement('h3'), u = d.createElement('ul'); s.className = 'lz'; s.style.setProperty('--c', z.color); s.style.setProperty('--a', light(z.color)); h.appendChild(d.createElement('i')); h.appendChild(d.createTextNode(z.n[li])); s.appendChild(h); z.works.forEach(function (W) { var l = d.createElement('li'), a = d.createElement(direct ? 'a' : 'button'), im = new Image(), x = d.createElement('div'), tb = d.createElement('b'), y = d.createElement('span'); if (direct) { a.href = href(W); if (IN) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } } else { a.type = 'button'; a.onclick = function () { closeList(); open(W); }; } im.alt = ''; im.loading = 'lazy'; im.src = pic(W); tb.textContent = W.t[li]; y.textContent = W.y ? W.y[li] : ''; x.appendChild(tb); x.appendChild(y); a.appendChild(im); a.appendChild(x); l.appendChild(a); u.appendChild(l); }); s.appendChild(u); b.appendChild(s); });
       close(); $('list').hidden = false; if (!direct) $('lX').focus({ preventScroll: true });
     }
     function closeList() { if (root.classList.contains('nogl')) return; var l = $('list'); if (l.hidden) return; l.hidden = true; canvas.focus({ preventScroll: true }); }
