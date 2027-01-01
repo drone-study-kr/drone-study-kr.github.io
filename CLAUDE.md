@@ -141,7 +141,7 @@
 | C | 작품 색과 인트로·아웃트로 색 | 01 | `python3 scripts/usan_qa.py --local --spec` |
 | M | 지도 위의 배, 병사, 유적 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>` |
 | S | 화면 조작과 배치 | 01~23 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09·S10·S15~S19·S22와 대표 작품의 S11·S16·S18·S19, 대항해시대 3D의 S12·S13, 십자군 3D의 S12, 홈·한국사 지도·대표 작품의 S23은 `--spec`에도 들어 있다 |
-| T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~07 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T07은 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
+| T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~09 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T09는 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
 | A | 해설, 낭독, 자막 | 01~04 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
 | V | 연속 프레임(검은 프레임, 휘도 급변) | 02 | `python3 scripts/usan_qa.py --local --only exploration-map`. `--spec`에도 들어 있다 |
 | W | 탈점토 화질 | 03 | `python3 scripts/anti_clay_qa.py --only <파일 이름>` |
@@ -189,6 +189,8 @@
 | T05 | 받아쓰기가 있는 편: 자막과 녹음의 길이(어긋남 0.5초부터 🟡, 1초부터 🔴)·문장 수·날짜와 인원이 같다. 받아쓰기는 `scripts/qa_rules/transcripts/<편>.json`에 둔다 |
 | T06 | 연도: 기원전·서기 표기가 빠지거나 뒤바뀌지 않고, 시작이 종료보다 늦지 않으며, 같은 사건은 모든 편에서 같은 해다 |
 | T07 | 좌표: `[경도, 위도]` 차례, 경도 ±180(날짜변경선을 넘겨 이어 그릴 때만 ±270), 위도 ±90. 바다 사건이 아닌 핀이 해안에서 25km 넘게 바다로 나가면 확인한다 |
+| T08 | 한국어 조사는 받침에 맞춘다: `800명로` → `800명으로`. 수와 단위 뒤는 🔴, 그 밖의 낱말은 🟡. 조사처럼 보이는 낱말(`항로`, `가을`)은 `timeline_checks.json`의 `particles`에 더한다 |
+| T09 | 여러 편의 사건을 모은 연표(지구 타임머신에 압축해 넣은 자료)도 본다: 같은 사건과 같은 지명은 작품이 달라도 좌표가 같고, 수도의 함락과 나라의 멸망을 구분한다(임안 함락 1276년, 남송 멸망 1279년). 목록은 같은 파일의 `same_event`와 `fall_vs_end` |
 | A01 | 해설 MP3 -14 LUFS ±1, 최대 피크 -1.5 dBTP 이하, 무음과 0바이트 없음 |
 | A02 | 낭독 `specials/<작품>/audio/<언어>/narration.mp3`는 `scripts/build_narration.py`로 만든다. 48 kHz 모노 128 kbps, -14 LUFS ±0.5, 자막과 오차 0.1초 이내, 0~3초 훅과 엔딩 잘림 0, `media.json`의 `audioOffset` 일치 |
 | A03 | 지도 해설 자막은 녹음이 실제로 말한 문장을 말하는 시각에 띄운다. 어긋남 0.5초 미만(0.5초부터 🟡, 1초부터 🔴). 시각표는 `episodes/<편>/episode.json`의 `audio.cues`에 5개국어로 두고, 녹음을 바꾸면 시각표와 `md5`를 함께 고친다 |
