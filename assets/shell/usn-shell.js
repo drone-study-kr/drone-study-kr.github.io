@@ -23,8 +23,10 @@
       ▶ 는 최소 단계에서도 보인다. 접기 단추는 늘 오른쪽 아래 모서리, 상단 접기 단추(S10)는 오른쪽 위 모서리에 둔다
    11. ⚙ 와 펼친 상자, 거기서 여는 설정·언어 창의 색은 assets/theme-map.json 의 그 편 장르 색을 따른다(바탕 = band, 테두리·선택 = color). 홈은 고른 탭의 색이고 '전체'는 딥 네이비 그대로다. 색은 그 파일에서만 바꾼다(아래 '장르 색')
 
+   12. 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다(규격 S15). 방문 기록은 assets/shell/usn-back.js 한 곳만 다룬다. 새 창은 role="dialog" 와 닫기 단추의 data-usn-close 만 붙이면 연결된다
+
    새 편 붙이는 법
-     <head> 맨 앞  <script src="../assets/shell/usn-head.js"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css">
+     <head> 맨 앞  <script src="../assets/shell/usn-back.js"></script><script src="../assets/shell/usn-head.js"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css">
      </body> 앞    <script src="../assets/shell/usn-shell.js" defer></script>
      window.USHELL_PAGE={…} 로 아래 PAGES 와 같은 모양의 설정을 준다 */
 
@@ -414,6 +416,7 @@ function openSet(b){
   d.addEventListener('pointerdown',set.out,true); w.addEventListener('keydown',set.key,true);
   var f=$('[aria-checked="true"]',seg); if(f) f.focus({preventScroll:true});
 }
+U.closeSettings=closeSet;   /* 뒤로 가기(assets/shell/usn-back.js)가 부른다 */
 
 /* ═ 8. 화질 ═ */
 var FXK={ultra:'full',std:'std',eco:'std'};
