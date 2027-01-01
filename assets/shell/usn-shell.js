@@ -28,8 +28,8 @@
    15. 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다(규격 S23). 방문 기록은 assets/shell/usn-back.js 한 곳만 다룬다. 새 창은 role="dialog" 와 닫기 단추의 data-usn-close 만 붙이면 연결된다
 
    16. ⚙ 바로 왼쪽에는 🔍 바로열기(S24)가 늘 있다. 누르거나 '/' 를 치면 전편 통합 검색이 열린다. 작품이나 장면을 더하면 python3 scripts/build_search.py 를 돌려 검색 자료를 함께 커밋한다
-   17. 지도의 '카메라 고정'(S27): 켠 동안에만 오른쪽 아래 서명 위에 반투명 미니 조이스틱, − +, [↺ 기본 구도]가 나온다. 화면 위에 따로 띄우는 조작은 이것 하나뿐이다. 잡은 구도는 장면이 바뀌어도, 다시 열어도 지킨다
-   18. 지도의 사진 저장과 녹화(S28)는 ⚙ 패널 안에 둔다. 그리는 일은 assets/shell/usn-capture.js 가 맡고, 서명은 저장본의 모든 장에 들어가며 끄는 길을 만들지 않는다
+   17. 지도의 '카메라 고정'(S29): 켠 동안에만 오른쪽 아래 서명 위에 반투명 미니 조이스틱, − +, [↺ 기본 구도]가 나온다. 화면 위에 따로 띄우는 조작은 이것 하나뿐이다. 잡은 구도는 장면이 바뀌어도, 다시 열어도 지킨다
+   18. 지도의 사진 저장과 녹화(S30)는 ⚙ 패널 안에 둔다. 그리는 일은 assets/shell/usn-capture.js 가 맡고, 서명은 저장본의 모든 장에 들어가며 끄는 길을 만들지 않는다
 
    새 편 붙이는 법
      <head> 맨 앞  <script src="../assets/shell/usn-back.js"></script><script src="../assets/shell/usn-head.js"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css">
@@ -491,7 +491,7 @@ function rowsInit(){
   }
   sw('quiz','quiz',function(){ return U.get('quiz_off_v1:'+U.slug,'0')!=='1'; },function(on){ U.put('quiz_off_v1:'+U.slug,on?null:'1'); },function(){ return !!w.USANQuiz; });
   if(MAP) sw('quote','quote',function(){ return !!w.USAN_QUOTES&&!USAN_QUOTES.off(); },function(on){ USAN_QUOTES.off(!on); },function(){ return !!w.USAN_QUOTES; });   /* 명언 배너(S20)의 OFF 는 여기서만 다시 켠다 */
-  /* 사진 저장 · 녹화(S28) */
+  /* 사진 저장 · 녹화(S30) */
   if(MAP&&!U.film){ var cr=row(function(){ return T('photo')+' · '+T('rec'); },'shot'), cn=el('small'), cg=el('div','usn-shoot'); [['rec',recStart],['photo',photo]].forEach(function(q){ var o=el('button','usn-all',svg(q[0])+'<span></span>'); o.setAttribute('data-c',q[0]); o.addEventListener('click',function(e){ e.stopPropagation(); closeAll(); q[1](); }); cg.appendChild(o); paints.push(function(){ $('span',o).textContent=T(q[0]); }); }); cr.appendChild(cg); cr.appendChild(cn); paints.push(function(){ cn.textContent=T('shotN'); cr.hidden=!has('globe-on'); }); }
   var end=el('div','usn-ends'); opt.appendChild(end);
   function b2(k,fn,ok){ var q=el('button','usn-all'); q.addEventListener('click',function(e){ e.stopPropagation(); fn(); }); end.appendChild(q); paints.push(function(){ q.textContent=T(k); q.hidden=!!ok&&!ok(); }); }
@@ -533,7 +533,7 @@ function label(){ if(!Z.val) return; var t=(1/U.zt).toFixed(1)+'×'; if(Z.val.te
 function autoOn(){ var gg=glb(); if(pinned()) return false; if(MAP) return !(gg&&gg.v2&&gg.v2.free()&&!(w.USAN_KEEP&&USAN_KEEP.held())); return U.auto; } /* 손으로 만지는 동안 잠깐 비켜 있는 것(USAN_KEEP)은 OFF 가 아니다 */
 function setAuto(on){ if(MAP){ var gg=glb(); if(!gg||!gg.v2) return; if(w.USAN_KEEP) USAN_KEEP.drop(); if(on){ var lk=pinned(); if(lk){ gg.v2.pin(false); keepPose(null); } if(!lk||!has('mv-explore')) gg.v2.follow(); } else if(gg.v2.pin) gg.v2.pin(true); else gg.v2.stop(); } else { U.auto=on; redraw(); } U.put('autocam_v1:'+U.slug,on?null:'0'); sync(); }
 
-/* ═ 카메라 고정 ═  (규격 S27)  엔진의 pin 이 켜져 있는 동안에는 장면 · 단계 · 자막이 바뀌어도 카메라가 스스로 움직이지 않는다
+/* ═ 카메라 고정 ═  (규격 S29)  엔진의 pin 이 켜져 있는 동안에는 장면 · 단계 · 자막이 바뀌어도 카메라가 스스로 움직이지 않는다
    구도 = 경도 · 위도 · 거리(엔진의 pose) + 배율. 편별로 이 브라우저에만 기억한다 */
 function pinned(){ var gg=glb(); return !!(MAP&&gg&&gg.v2&&gg.v2.pin&&gg.v2.pin()); }
 var poseWas='';
@@ -571,7 +571,7 @@ function joySeat(W,H,fs){ if(!joy||!has('usn-pin')||J.on) return; var mb=box($('
   for(dx=0;!at&&dx<W*.6;dx+=10) for(dy=0;!at&&dy<H;dy+=3){ if(free(x0-dx,y0-dy)) at=[x0-dx,y0-dy]; else if(free(x0-dx,y0+dy)) at=[x0-dx,y0+dy]; }
   if(!at) at=[x0,y0]; seat={k:key,x:at[0],y:at[1]}; v('--usn-jr',W-at[0]-jw); v('--usn-jb',H-at[1]-jh); }
 
-/* ═ 사진 저장 · 녹화 ═  (규격 S28)  그리는 일은 usn-capture.js. 누를 때 한 번만 내려받는다 */
+/* ═ 사진 저장 · 녹화 ═  (규격 S30)  그리는 일은 usn-capture.js. 누를 때 한 번만 내려받는다 */
 var recBar=null;
 function capture(){ return w.USN_CAPTURE?Promise.resolve(USN_CAPTURE):new Promise(function(ok,no){ var s=el('script'); s.src=new URL('usn-capture.js?v=1.0',SRC).href; s.onload=function(){ w.USN_CAPTURE?ok(USN_CAPTURE):no(new Error('capture')); }; s.onerror=function(){ no(new Error('capture')); }; d.head.appendChild(s); }); }
 function capOpt(){ var c=w.ROME&&ROME.cur?ROME.cur()+1:0; return {map:$('#mapbox'),wm:wm,src:src,box:box,land:land,ccw:function(){ return has('land-ccw'); },size:size,shot:function(k,fn){ var v2=glb()&&glb().v2; return v2&&v2.shot?v2.shot(k,fn):fn(); },name:U.slug+(c?'-'+c:''),eco:U.eco,onstate:recState}; }
