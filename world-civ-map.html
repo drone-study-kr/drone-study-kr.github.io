@@ -56,7 +56,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <link rel="preload" as="fetch" crossorigin href="episodes/world-civ/episode.json?v=77629b14">
 <script defer src="assets/usannote-hud.js?v=2.0"></script>
 <script defer src="assets/usannote-analytics.js?v=1.0"></script>
-<script defer src="assets/core-v3.js?v=3.1.5-wb22" data-episode="episodes/world-civ/episode.json?v=77629b14"></script>
+<script defer src="assets/core-v3.js?v=3.1.5-wb23-tab1" data-episode="episodes/world-civ/episode.json?v=77629b14"></script>
 <script defer src="assets/shell/usn-note.js?v=1.2"></script>
 <script defer src="assets/cine/epic-map.js?v=1.4"></script>
 <link rel="stylesheet" href="assets/atlas-std.css?v=5a7ba6f1">
@@ -71,7 +71,7 @@ html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z
 <script id="us-boot-text">/* 첫 화면의 언어·모드, 그리고 모드를 바꿀 때 넘겨받은 직전 지도 그림 */(function(){
 var b=document.getElementById('usBoot'), T={"en": "Four Great Civilizations Map", "ja": "世界四大文明 地図", "zh-TW": "世界四大文明 地圖", "zh-CN": "世界四大文明 地图"}, W={en:['Preparing the map','Switching view'],ja:['地図を準備しています','表示を切り替えています'],'zh-TW':['正在準備地圖','正在切換檢視'],'zh-CN':['正在准备地图','正在切换视图']}, L='ko', m='', v=null;
 try{ L=localStorage.getItem('usan_lang')||'ko'; m=localStorage.getItem('usannote_mv2_mode_v1')||''; v=JSON.parse(sessionStorage.getItem('usannote_veil')||'null'); sessionStorage.removeItem('usannote_veil'); }catch(e){}
-if(!/^(watch|explore|study)$/.test(m)) m=innerWidth>=960&&innerHeight>520?'explore':'watch';
+if(!/^(watch|explore|study)$/.test(m)) m=innerWidth>=960&&innerHeight>520&&!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&!matchMedia('(pointer:coarse)').matches?'explore':'watch';
 b.setAttribute('data-mode',m); var on=v&&Date.now()-v.t<15000;
 if(T[L]) b.querySelector('b').textContent=T[L];
 b.querySelector('p').textContent=(W[L]||['지도를 준비하고 있습니다','화면을 바꾸고 있습니다'])[on?1:0];
@@ -79,7 +79,7 @@ if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
 })();</script>
 <noscript><style>html.us-boot body>:not(#usBoot){opacity:1!important}#usBoot{display:none!important}</style><main><h1>세계 4대 문명 지도</h1><p>세계 4대 문명을 8장면 인터랙티브 지도와 음성 도슨트로 — 메소포타미아·이집트·인더스·황하</p><h2>네 개의 큰 강에서 문명이 태어나다 (BC 3500~)</h2><p>기원전 3500년 무렵부터 큰 강 유역에 관개 농업이 퍼지며, 먹을 것이 남고 도시와 문자를 가진 최초의 문명이 네 곳에서 태어났다.</p><h2>수메르, 도시국가와 쐐기문자를 만들다 (BC 3500~)</h2><p>티그리스강과 유프라테스강 사이의 비옥한 땅에서 우르·우루크 같은 도시국가가 성장하고, 인류 최초의 문자인 쐐기문자를 남겼다.</p><h2>바빌로니아, 함무라비 법전으로 하나가 되다 (BC 1894~)</h2><p>함무라비 왕이 메소포타미아를 통일하고, “눈에는 눈, 이에는 이”로 알려진 함무라비 법전을 세웠다.</p><h2>이집트, 나일강의 범람 위에 세운 왕국 (BC 3100~)</h2><p>나일강이 해마다 남기는 검은 진흙이 농사를 가능하게 하자, 상·하 이집트를 통일한 파라오의 왕국이 피라미드를 세웠다.</p><h2>인더스, 격자 도로와 하수도가 있는 계획도시 (BC 2500~)</h2><p>인더스강 유역의 하라파와 모헨조다로는 바둑판처럼 곧은 도로와 하수도를 갖춘 계획도시였다.</p><h2>황하 문명, 은(상)의 갑골문과 청동기 (BC 1600~)</h2><p>황하강 중류에 자리 잡은 은(상)나라가 청동기와 갑골문자를 남기고, 뒤를 이은 주나라가 봉건제로 천하를 다스렸다.</p><h2>청동기에서 철기로, 기술이 대륙을 건너다 (BC 1200~)</h2><p>기원전 1200년 무렵 히타이트가 일찍부터 사용하던 철기가 널리 퍼지고, 기원전 1050년 무렵에는 페니키아의 표음문자가 지중해 교역로를 타고 퍼져 나갔다.</p><h2>네 문명, 무엇이 같고 무엇이 다를까 (비교)</h2><p>모두 큰 강과 관개 농업에서 시작했지만, 문자와 법, 달력과 유산은 저마다 다른 얼굴을 남겼다.</p></main></noscript>
 <script src="assets/map-fix/era-panel.js?v=1" defer></script>
-<script src="assets/shell/usn-shell.js?v=3.10" defer></script><script src="assets/monuments/monuments.js?v=1.5.2" defer></script>
-<script src="assets/films/usn-films.js?v=1.4" data-set="civ" data-work="world-civ-map" defer></script>
+<script src="assets/shell/usn-shell.js?v=3.10.1" defer></script><script src="assets/monuments/monuments.js?v=1.5.2" defer></script>
+<script src="assets/films/usn-films.js?v=1.5" data-set="civ" data-work="world-civ-map" defer></script>
 </body>
 </html>

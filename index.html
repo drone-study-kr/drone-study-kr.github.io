@@ -4309,17 +4309,6 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 @media (max-width:370px){ html[data-theme] body header.top #hdrCapsule{ --cs:52px; margin:0 0 0 6px!important; } html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:7.5px!important; } }
 @media (max-width:340px){ html[data-theme] body header.top #hdrCapsule{ --cs:48px; } html[data-lang="en"] body header.top .brandcol .brand-sub{ font-size:6.5px!important; } }
 @media (min-width:640px){ html[data-theme] body header.top #hdrCapsule{ --cs:60px; margin-left:10px!important; } html[data-theme] body header.top #hdrCapsule :is(.cap-b,.lang-pill,.gear-btn) > svg{ width:17px!important; height:17px!important; } }
-/* 2027-01-01: 헤더 공유 아이콘. 순서는 [공유][🔍][⚙]. 모양은 공용 셸의 공유(usn-shell.js I.share)와 같은 한 줄 선, 동작은 푸터 [공유]와 같은 sharePage()
-   · 칸 30px 은 ⚙ · 🔍 와 같다. 오른쪽 끝은 ⚙ 오른쪽 끝에서 85px(⚙ 30 + 틈 9 + 🔍 30 + 🔍 의 누르는 자리 16, S24). ⚙ 메뉴를 펼치면(S26) 🔍 처럼 물러났다가 접으면 돌아온다
-   · 900px 미만은 ⚙ 와 같은 모서리 기준(위 12px), 900px 이상은 본문 단 안. 줄에서 차지하는 폭은 0 이라 머리글 글자 칸이 줄지 않는다 */
-html[data-theme] body header.top #hdrShare{ position:absolute; z-index:2; top:12px; right:calc(max(12px,env(safe-area-inset-right,0px)) + 85px); box-sizing:border-box; display:flex; align-items:center; justify-content:flex-end; flex:0 0 30px; width:30px; height:30px; min-width:0; min-height:0; margin:0; padding:0; border:0; border-radius:9px; background:none; color:#EAF0F8; cursor:pointer; -webkit-appearance:none; appearance:none; -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:opacity .16s ease,visibility .16s,color .15s ease; }
-html[data-theme] body header.top #hdrShare > svg{ display:block; flex:none; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-html[data-theme] body header.top #hdrShare::before{ content:""; position:absolute; inset:-9px 0 -9px -14px; }   /* 누르는 자리 44px */
-html[data-theme] body header.top #hdrShare:focus-visible{ outline:2px solid rgba(220,232,248,.72); outline-offset:2px; }
-@media (hover:hover){ html[data-theme] body header.top #hdrShare:hover{ color:#F4C95D; } }
-html[data-theme] body header.top #hdrShare:has(+ #hdrCapsule.is-open){ opacity:0; visibility:hidden; }
-html[data-theme] body header.top #hdrShare:has(+ #hdrCapsule:not(.usn-morph)){ opacity:0; animation:capBack 0s 4s forwards; }   /* ⚙ 와 함께 나타난다 */
-@media (min-width:900px){ html[data-theme] body header.top #hdrShare{ position:relative; top:-15px; right:auto; margin:0 15px 0 -45px; } }
 </style>
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
 </head>
@@ -4424,7 +4413,6 @@ html[data-theme] body header.top #hdrShare:has(+ #hdrCapsule:not(.usn-morph)){ o
           <div class="brand-sub">쏟아지는 정보로부터 내 시간을 지켜 주는 우산</div>
         </div>
       </div>
-      <button type="button" id="hdrShare" aria-label="이 페이지 공유" title="공유하기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="17" cy="5.800" r="2.400"/><circle cx="6.500" cy="12" r="2.400"/><circle cx="17" cy="18.200" r="2.400"/><path d="M8.600 10.800l6.300-3.750M8.600 13.200l6.300 3.750"/></svg></button>
       <div class="hdr-capsule" id="hdrCapsule" role="group" aria-label="단어장 · 설정 · 멍 때리기 배경화면 · 언어">
         <!-- 2026-12-31: 2×2 [단어장 | ⚙ 설정 / 멍 때리기 배경화면 | 언어] — 평소에는 ⚙ 한 칸이고, 펼치면 ⚙ 가 오른쪽 위 칸에 서고 오른쪽 끝에 두 줄 높이 × 가 붙는다(CLAUDE.md S26, usn-shell.js 의 dress). 단어장은 assets/usannote-wordbook.js(공용), 멍 때리기는 assets/ambient/ambient-studio.js. 다크 모드는 ⚙ 설정의 테마 선택에만 둔다(달 아이콘을 헤더에 두지 않는다) -->
         <div class="hdr-cap-top">
@@ -6396,7 +6384,6 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     var am = document.getElementById('atMuseBtn'); if (am) am.setAttribute('aria-label', s.aria);
     set('shareBtnTxt', sh.btn);
     var sb = document.getElementById('shareBtn'); if (sb) sb.setAttribute('aria-label', sh.aria);
-    var hs = document.getElementById('hdrShare'); if (hs){ hs.setAttribute('aria-label', sh.aria); hs.title = sh.btn; }
     set('noticeLbl', nt.lbl); set('noticeTitle', nt.title);
     set('nt1', nt.n1); set('nt2', nt.n2); set('nt3', nt.n3);
     set('nxTitle', nt.xvT); set('nxLead', nt.xvLead); set('nx1', nt.xv1); set('nx2', nt.xv2); set('nx3', nt.xv3); set('nx4', nt.xv4); set('nx5', nt.xv5);
@@ -6454,7 +6441,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   document.addEventListener('click', function(e){
     var t = e.target;
     if (!t || !t.closest) return;
-    if (t.closest('#shareBtn,#hdrShare')){ e.preventDefault(); sharePage(); }
+    if (t.closest('#shareBtn')){ e.preventDefault(); sharePage(); }
   });
   var TEXT_SEL = '.brand-name,.brand-sub,.cat-lbl,.subtab,.plainbar h1,.plainbar .plainmeta,.sech-t,.sech small,.card h3,.card .sig,.card .meta,.tag,.d-k,.d-scope,.d-flow,.d-points li,.d-dl .btn,.wip-tx,.lec .lch,.lec .lt,.llink.dl,.acc-acts .btn.go,.c34-open,footer .cross,footer .notice,footer .brandfoot,.tp-title,.tp-about-lbl,.thm .tp-lbl,.about-title,.about-body,.about-ok';
   var i18nOrig = new WeakMap();
@@ -10962,8 +10949,8 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
-<script src="assets/usannote-wordbook.js?v=20" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=3.10" defer></script>
+<script src="assets/usannote-wordbook.js?v=21" data-work="home" defer></script>
+<script src="assets/shell/usn-shell.js?v=3.10.1" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.0"><script src="assets/my-timeline/my-timeline.js?v=2.1" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.6" defer></script>
