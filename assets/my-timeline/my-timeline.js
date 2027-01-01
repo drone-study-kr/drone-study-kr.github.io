@@ -14,7 +14,7 @@
   'use strict';
   var D = document, W = window, R = D.documentElement;
   if (W.UsanMyTimeline || !W.HTMLDialogElement || !HTMLDialogElement.prototype.showModal || /[?&]clean=1\b/.test(location.search)) return;   /* 촬영 화면에는 붙지 않는다 */
-  var V = '2.3', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 999, TMAX = 40;
+  var V = '2.4', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 999, TMAX = 40;
   var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
   var T = {
     ko: { globe: '지구본 재생', globeN: function (n, m) { return '지구본에서 재생 가능 ' + n + ' / 전체 ' + m + '건'; }, globe0: '사건을 1개 이상 담으면 지구본에서 재생할 수 있습니다.',
