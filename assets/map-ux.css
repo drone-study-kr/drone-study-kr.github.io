@@ -198,11 +198,8 @@ body.dock-hidden .ux-pop, body.collapsed .ux-pop{ right:auto; left:0; }
 }
 @keyframes uxPinPulse{ 0%{ transform:scale(.68); opacity:.8 } 72%{ transform:scale(1.56); opacity:0 } 100%{ transform:scale(1.56); opacity:0 } }
 
-/* ── ② 하단 푸터: ☂️·⚠️ OS 이모지 → bv6 미니 우산(골드 림) + 단색 라인 경고 아이콘 ── */
-footer.foot .ux-foot-mark{ display:inline-flex; align-items:center; justify-content:center; width:17px; height:17px; margin:0 2px 0 1px;
-  border-radius:4.5px; overflow:hidden; border:1px solid #D9A726; background:#0E1E36; box-shadow:0 0 8px rgba(244,201,93,.18);
-  flex:0 0 auto; vertical-align:-3.5px; }
-footer.foot .ux-foot-mark img{ display:block; width:100%; height:100%; }
+/* ── ② 하단 푸터: 투명 라이브 우산(assets/usannote-logo-live.js, 테두리·배경 없음) + 단색 라인 경고 아이콘 ── */
+footer.foot .ux-foot-mark{ --usan-line:currentColor; display:inline-block; width:30px; height:26px; margin:0 1px; flex:0 0 auto; vertical-align:middle; }
 .ux-footline .ux-report-inline{ gap:5px; }
 .ux-footline .ux-report-inline svg, .ux-report svg{ display:block; flex:0 0 auto; width:14px; height:14px; fill:none; stroke:currentColor;
   stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }

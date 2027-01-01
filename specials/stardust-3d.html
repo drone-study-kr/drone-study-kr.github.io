@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><script src="../assets/shell/usn-back.js?v=1.1"></script><script src="../assets/shell/usn-head.js?v=1.8"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=4.1"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.0.4"></script>
-<title>별의 먼지 — 우산노트 번외 01</title><script defer src="../assets/usannote-hud.js?v=2.1"></script>
+<html lang="ko"><head><meta charset="utf-8"><script src="../assets/shell/usn-back.js?v=1.1"></script><script src="../assets/shell/usn-head.js?v=1.8"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=4.2"><script src="../assets/usannote-audio-guard.js?v=1.1"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.2"></script>
+<title>별의 먼지 — 우산노트 번외 01</title><script defer src="../assets/usannote-hud.js?v=2.3"></script>
 <meta name="description" content="빅뱅에서 당신의 손끝까지, 13,800,000,000년을 7분 25초에 담은 3D 타임라인. 장면 10개를 눌러 바로 이동하고 5개국어 자막으로 봅니다.">
 <link rel="canonical" href="https://usannote.com/specials/stardust-3d.html">
 <meta name="theme-color" content="#05070f">
@@ -27,9 +27,11 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
 /* 배치 기준: html.wide = 가로(90도 돌린 화면 html.ux-land 포함), html.low = 높이 520px 이하 가로. player.js 가 붙인다. 폭 단위는 돌린 화면에서도 맞는 cqw 를 쓴다 */
 #app{container-type:size}
+/* 아래에 붙는 것은 고정된 서명(--usn-ws) 위에서 시작한다 */
+html.usn-foot body{--b:var(--usn-ws,42px)}
 .ux-land{--t:env(safe-area-inset-right,0px);--l:env(safe-area-inset-top,0px);--r:env(safe-area-inset-bottom,0px);--b:env(safe-area-inset-left,0px)}
 .ux-land #app{inset:auto;left:100vw;top:0;width:100vh;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:0 0}
-.ux-land :is(.usn-wm,.usn-chips){margin-right:env(safe-area-inset-bottom,0px)}
+.ux-land .usn-chips{margin-right:env(safe-area-inset-bottom,0px)}
 /* 머리줄: 오른쪽은 공용 네모 ⚙ 한 칸 자리 */
 header{display:flex;align-items:center;gap:8px;height:calc(var(--ub-y,60px) + 2px);padding:calc(var(--ub-t,8px) - 7px) calc(var(--ub-r,12px) + 2px) 1px calc(6px + var(--l));z-index:5}
 #home{width:44px;height:44px;display:grid;place-items:center;flex:none}#home svg{width:22px;height:22px}
@@ -73,10 +75,10 @@ html.usn-slim :is(#tr,#ctl,#vs2),html.usn-no-tl #chips{display:none}
 html[data-usn] .usn-zoom,html[data-uwb] #uwb :is(.uwb-chip,.uwb-pocket){display:none!important}
 #tip{position:absolute;left:50%;bottom:calc(150px + var(--b));transform:translateX(-50%);z-index:20;max-width:calc(100% - 40px);width:max-content;padding:10px 16px;border-radius:10px;background:rgba(9,17,32,.96);border:1px solid var(--ln);font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}#tip.on{opacity:1}
 /* 여는 화면: 공식 우산 0·1 비 */
-#load{position:fixed;inset:0;z-index:30;background:#0E1E36;display:grid;place-items:center;transition:opacity .6s}#load.off{opacity:0;pointer-events:none}#rain{position:absolute;inset:0;width:100%;height:100%}#umb{position:relative;width:112px;height:112px;border-radius:26px;background:#0E1E36}
+#load{position:fixed;inset:0;z-index:30;background:#0E1E36;display:grid;place-items:center;transition:opacity .6s}#load.off{opacity:0;pointer-events:none}#rain{position:absolute;inset:0;width:100%;height:100%}#umb{position:relative;width:128px;height:112px;background:none}
 @media(max-height:800px){html:not(.wide) #info{margin-top:8px}html:not(.wide) #bt{min-height:1.5em;font-size:13px}html:not(.wide) #since{display:none}html:not(.wide) #cap{font-size:16.5px;line-height:1.42}
- /* 낮은 세로 화면: 자막 자리를 비우려고 서명은 그림 오른쪽 아래에 두고, 접기 단추와 음성 안내 줄은 뺀다 */
- html[data-usn]:not(.wide) .usn-wm{top:calc(var(--ub-y) + 56.25vw - 32px);bottom:auto!important}html[data-usn]:not(.wide) .usn-chips,html:not(.wide) #vs2{display:none}}
+ /* 낮은 세로 화면: 자막 자리를 비우려고 접기 단추와 음성 안내 줄은 뺀다 */
+ html[data-usn]:not(.wide) .usn-chips,html:not(.wide) #vs2{display:none}}
 @media(min-width:700px){html:not(.wide) #cap{font-size:27px}html:not(.wide) #yr{font-size:36px}html:not(.wide) #sc{font-size:22px}html:not(.wide) #bt{font-size:17px}html:not(.wide) #info{margin:24px 28px 0}html:not(.wide) h1{font-size:20px}}
 /* 가로 화면·PC: 화면을 가득 채우고 글자를 위에 얹는다 */
 .wide #stage{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
@@ -86,7 +88,7 @@ html[data-usn] .usn-zoom,html[data-uwb] #uwb :is(.uwb-chip,.uwb-pocket){display:
 .wide #cap{position:absolute;left:0;right:0;bottom:calc(158px + var(--b));padding:0 170px;font-size:clamp(20px,1.9cqw,30px);line-height:1.45;pointer-events:none;z-index:3;text-shadow:0 0 16px #03060e,0 0 6px #03060e,0 1px 3px #03060e}
 .wide footer{position:absolute;left:0;right:0;bottom:0;padding:34px 12px calc(10px + var(--b));background:linear-gradient(transparent,rgba(5,7,15,.86) 42%)}
 .wide #vs2{display:none}html.wide.unh-idle #info{opacity:0;transition:opacity var(--unh-fade,1.05s) var(--unh-ease,ease)}html.wide.unh-idle #c{cursor:none}
-.wide #load #umb{width:128px;height:128px}
+.wide #load #umb{width:146px;height:128px}
 .low header{padding-top:max(1px,var(--t))}.low h1{font-size:16px}.low #ser{font-size:11.5px}
 .low #info{top:calc(var(--ub-y,46px) + 4px);left:calc(16px + var(--l));width:min(236px,28cqw)}.low #yr{font-size:16px}.low #since{font-size:11.5px}.low #sc{font-size:13.5px;margin-top:2px}.low #bt{font-size:12px;min-height:0}
 .low #cap{bottom:calc(110px + var(--b));padding:0 136px;font-size:17px;line-height:1.35}
@@ -94,7 +96,7 @@ html[data-usn] .usn-zoom,html[data-uwb] #uwb :is(.uwb-chip,.uwb-pocket){display:
 .low :is(#ctl button,#vid){height:40px}.low #ctl #play{width:40px;height:40px}
 .clean header,.clean #info,.clean #cap,.clean footer,.clean #load{display:none!important}.clean #stage{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style><link rel="stylesheet" href="../assets/usannote-wordbook.css?v=19"></head>
+</style><link rel="stylesheet" href="../assets/usannote-wordbook.css?v=26"></head>
 <body>
 <div id="app">
  <header><a id="home" href="../#history/science"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
@@ -112,13 +114,13 @@ html[data-usn] .usn-zoom,html[data-uwb] #uwb :is(.uwb-chip,.uwb-pocket){display:
 <div id="tip" role="status"></div>
 </div>
 <div id="load"><canvas id="rain" aria-hidden="true"></canvas>
- <svg id="umb" viewBox="0 0 64 64" role="img" aria-label="Usan Note"><rect x="2.1" y="2.1" width="59.8" height="59.8" rx="14.2" fill="none" stroke="#E5B94C" stroke-width="3.4"/><path d="M14 38c0-10 8-18 18-18s18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0z" fill="#0E1E36" stroke="#FFFFFF" stroke-width="3.2"/><path d="M32 16v4" stroke="#FFFFFF" stroke-width="3.2"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0" stroke="#FFFFFF" stroke-width="3.2"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D" stroke="none"/><path d="M32 29.5v-6M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7"/></svg></div>
+ <svg id="umb" viewBox="0 2 64 56" aria-hidden="true" focusable="false" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0"/><circle cx="32" cy="29.5" r="1.9" fill="#F4C95D" stroke="none"/><path class="uh" d="M32 29.5v-6" stroke="#F4C95D" stroke-width="2.7"/><path class="uh" d="M32 29.5l4.8 2.6" stroke="#F4C95D" stroke-width="2.7"/></svg></div>
 <script>
 /* 전편 공용 상단 4×2 박스(단어장)와 공용 셸에 이 편의 자리를 알려 준다. 재생 상태와 지금 장면은 player.js 가 채운다 */
 window.USANNOTE_WORK={canvas:'#c',film:1,foot:function(){return innerHeight-document.getElementById('ft').offsetHeight;},cur:function(){return null;}};
 window.USHELL_PAGE={foot:'#ft',line:'#chips',obst:'#cap',nopinch:1,ch:function(){return USANNOTE_WORK.scene?USANNOTE_WORK.scene():0;}};
 </script>
 <script src="stardust/player.js?v=4" defer></script>
-<script src="../assets/usannote-wordbook.js?v=21" data-work="stardust-3d"></script>
-<script src="../assets/shell/usn-shell.js?v=4.1" defer></script>
+<script src="../assets/usannote-wordbook.js?v=27" data-work="stardust-3d"></script>
+<script src="../assets/shell/usn-shell.js?v=4.2" defer></script>
 </body></html>

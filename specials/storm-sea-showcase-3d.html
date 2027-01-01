@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<script src="../assets/shell/usn-back.js?v=1.1"></script><script src="../assets/shell/usn-head.js?v=1.8"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=4.1"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="usan-theme" content="museum"><script src="../assets/usannote-loader.js?v=3.0.4"></script>
+<script src="../assets/shell/usn-back.js?v=1.1"></script><script src="../assets/shell/usn-head.js?v=1.8"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=4.2"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="usan-theme" content="museum"><script src="../assets/usannote-loader.js?v=3.2"></script>
 <title>폭풍 바다 — 우산노트</title>
 <!-- 시험 공개: 홈·스페셜 목록·사이트맵에 넣지 않는다. 정식 편입할 때 아래 noindex 를 지운다 -->
 <meta name="robots" content="noindex">
@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0b141b">
 <link rel="icon" type="image/svg+xml" href="../icons/favicon-bv6.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-bv6.png">
-<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=19">
+<link rel="stylesheet" href="../assets/usannote-wordbook.css?v=26">
 <script>
 /* 언어: 주소의 lang > 홈에서 고른 usan_lang > 브라우저 언어 (museum 편과 같은 순서) */
 (function(){var D=document.documentElement,q=new URLSearchParams(location.search),A=['ko','en','ja','zh-TW','zh-CN'],s=q.get('lang'),k;
@@ -111,5 +111,5 @@ function wake(){R.classList.remove('unh-idle');arm()}
 fetch('../assets/hud-config.json').then(function(r){return r.json()}).then(function(c){if(c.fadeOutMs>=0)ms=c.fadeOutMs;R.style.setProperty('--unh-wake',(c.wakeTransitionMs||180)+'ms');R.style.setProperty('--unh-fade',(c.fadeTransitionMs||1050)+'ms');if(/^[\w\-(),. ]+$/.test(c.fadeEasing||''))R.style.setProperty('--unh-ease',c.fadeEasing);arm()}).catch(arm);
 })();
 </script>
-<script src="../assets/shell/usn-shell.js?v=4.1" defer></script>
+<script src="../assets/shell/usn-shell.js?v=4.2" defer></script>
 </body></html>

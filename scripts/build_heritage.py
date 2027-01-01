@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""유물 팝업(assets/heritage/usn-heritage.js, 규격 S28)의 자료와 도해를 만든다
+"""유물 팝업(assets/heritage/usn-heritage.js, 규격 S30)의 자료와 도해를 만든다
 
   python3 scripts/build_heritage.py            assets/heritage/heritage.json 을 다시 만든다
   python3 scripts/build_heritage.py --check    원본과 어긋났는지만 본다(어긋나면 1로 끝난다)

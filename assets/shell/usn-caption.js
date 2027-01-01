@@ -1,6 +1,6 @@
-/* 우산노트 · usn-caption.js v1.0 (2027-01-01) — 자막 · 명언 · 설명 창을 사용자가 마음대로 옮기고 크기를 바꾸는 단 하나의 파일 (규격 S27)
+/* 우산노트 · usn-caption.js v1.0 (2027-01-01) — 자막 · 명언 · 설명 창을 사용자가 마음대로 옮기고 크기를 바꾸는 단 하나의 파일 (규격 S29)
 
-   🔒 사용자 커스텀 필수 기능이다. 어떤 개편에서도 지우거나 숨기거나 줄이지 않는다(CLAUDE.md 3장 '사용자 커스텀 보호'). scripts/usan_qa.py 의 S27 가 지킨다
+   🔒 사용자 커스텀 필수 기능이다. 어떤 개편에서도 지우거나 숨기거나 줄이지 않는다(CLAUDE.md 3장 '사용자 커스텀 보호'). scripts/usan_qa.py 의 S29 가 지킨다
 
    옮기기   상자를 꾹 누르면(0.4초) 들리고, 그대로 끌어 화면(지도는 지도 안) 어디든 놓는다. 짧게 누르거나 바로 밀면 지도·3D 가 그대로 받는다
    크기     [− ↺ + ⤡]  −·+ 는 10%씩(70~200%), ⤡ 는 끌어서 늘리고 줄이기. 키보드는 ⤡ 에서 방향키 = 옮기기, +·- = 크기, Home = 처음으로
@@ -8,7 +8,7 @@
    단추는 재생 표시(조작 막대)가 떠 있을 때만 보인다. 잠금·촬영 화면에는 나오지 않는다
    저장     localStorage usannote_capbox_v1 = { 상자: { k 크기, s 세로 · l 가로 · d 넓은 화면의 [가로 비율, 세로 비율] } }. 전편이 함께 쓴다
             설명 창의 자리는 원래 쓰던 usannote_desc_v1 에 그대로 남는다
-   재생     이 파일은 재생·음성을 멈추거나 다시 시작하지 않는다(규격 S29). 엔진에 resize 도 보내지 않는다
+   재생     이 파일은 재생·음성을 멈추거나 다시 시작하지 않는다(규격 S31). 엔진에 resize 도 보내지 않는다
 
    상자(대상)
      지도          #gvCap 자막 = cap, #speechBar 명언 = quote
@@ -64,7 +64,9 @@ var BOX=MAP?[
   :{id:'cap',el:function(){ var s=strip(); return s&&s.el; },on:function(){ var s=strip(); return !!s&&s.on()&&!!s.el.textContent.trim(); },rect:box,strip:true}
 ];
 /* 놓을 수 있는 자리: 지도는 지도 안(전체화면이면 화면 전체), 명작관·스페셜은 화면 전체 */
-function area(){ var S=size(), a={l:GAP,t:GAP,r:S[0]-GAP,b:S[1]-GAP}; if(MAP&&!has('ux-fs')){ var m=box($('#mapbox')), h=$('.top'), f=$('#gvFooter'), q; a={l:Math.max(a.l,m.l+GAP),t:Math.max(a.t,m.t+GAP),r:Math.min(a.r,m.r-GAP),b:Math.min(a.b,m.b-GAP)};
+/* 오른쪽 아래 서명(H04)은 움직이지 않으므로 상자가 그 위에서 멈춘다(--usn-ws) */
+function foot(){ return Math.max(GAP,parseFloat(root.style.getPropertyValue('--usn-ws'))||0); }
+function area(){ var S=size(), a={l:GAP,t:GAP,r:S[0]-GAP,b:S[1]-foot()}; if(MAP&&!has('ux-fs')){ var m=box($('#mapbox')), h=$('.top'), f=$('#gvFooter'), q; a={l:Math.max(a.l,m.l+GAP),t:Math.max(a.t,m.t+GAP),r:Math.min(a.r,m.r-GAP),b:Math.min(a.b,m.b-GAP)};
   if(h&&!has('usn-tf')&&shown(h)){ q=box(h); if(q.t<a.t&&q.b>a.t) a.t=q.b+GAP; } if(f&&getComputedStyle(f).position==='fixed'&&shown(f)){ q=box(f); if(q.t<a.b) a.b=q.t-GAP; } } return a; }
 
 /* ═ 자리 잡기 ═  원래 자리에서 얼마나 옮길지만 translate 로 준다. 원래 자리를 정하는 코드는 건드리지 않는다 */
