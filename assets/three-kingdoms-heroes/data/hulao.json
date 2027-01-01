@@ -1,0 +1,395 @@
+{
+ "version": "1.0.0",
+ "id": "hulao-pass",
+ "narrativeType": "novel",
+ "duration": 60,
+ "title": {
+  "ko": "호로관, 셋이 여포와 싸우다",
+  "en": "Hulao Pass: Three Brothers Fight Lü Bu",
+  "ja": "虎牢関、三英戦呂布",
+  "zh-TW": "虎牢關三英戰呂布",
+  "zh-CN": "虎牢关三英战吕布"
+ },
+ "tags": {
+  "historical": {
+   "ko": "정사",
+   "en": "History",
+   "ja": "正史",
+   "zh-TW": "正史",
+   "zh-CN": "正史"
+  },
+  "novel": {
+   "ko": "연의",
+   "en": "Novel",
+   "ja": "演義",
+   "zh-TW": "演義",
+   "zh-CN": "演义"
+  },
+  "reconstruction": {
+   "ko": "재현",
+   "en": "Reconstruction",
+   "ja": "再現",
+   "zh-TW": "重現",
+   "zh-CN": "重现"
+  }
+ },
+ "source": {
+  "ko": "《삼국지연의》 제5회",
+  "en": "Romance of the Three Kingdoms, chapter 5",
+  "ja": "『三国志演義』第五回",
+  "zh-TW": "《三國演義》第五回",
+  "zh-CN": "《三国演义》第五回"
+ },
+ "note": {
+  "ko": "소설 속 장면입니다. 역사책 《삼국지》에는 세 사람이 호로관에서 여포와 겨룬 기록이 없습니다.",
+  "en": "This scene comes from the novel. The Records of the Three Kingdoms say nothing of the three men fighting Lü Bu at Hulao Pass.",
+  "ja": "小説の場面です。歴史書『三国志』に、三人が虎牢関で呂布と戦った記録はありません。",
+  "zh-TW": "這是小說中的場面。史書《三國志》沒有三人在虎牢關與呂布交戰的記載。",
+  "zh-CN": "这是小说中的场面。史书《三国志》没有三人在虎牢关与吕布交战的记载。"
+ },
+ "timeNote": {
+  "ko": "원전의 순서를 지키되 60초로 줄였습니다.",
+  "en": "The order follows the novel, shortened to sixty seconds.",
+  "ja": "原典の順序のまま、六十秒に縮めています。",
+  "zh-TW": "順序依照原著，時間濃縮為六十秒。",
+  "zh-CN": "顺序依照原著，时间浓缩为六十秒。"
+ },
+ "scenes": [
+  {
+   "id": "hulao-red-hare",
+   "start": 0,
+   "end": 4,
+   "type": "novel",
+   "source": "삼국지연의 제5회",
+   "title": {
+    "ko": "적토마",
+    "en": "Red Hare",
+    "ja": "赤兎馬",
+    "zh-TW": "赤兔馬",
+    "zh-CN": "赤兔马"
+   },
+   "text": {
+    "ko": "붉은 말이 호로관 앞 들판으로 달려 나옵니다.",
+    "en": "A red horse gallops out onto the plain before Hulao Pass.",
+    "ja": "赤い馬が虎牢関の前の野へ駆け出します。",
+    "zh-TW": "一匹紅馬奔出虎牢關，來到關前的平野。",
+    "zh-CN": "一匹红马奔出虎牢关，来到关前的平野。"
+   },
+   "approved": false
+  },
+  {
+   "id": "hulao-lu-bu",
+   "start": 4,
+   "end": 8,
+   "type": "novel",
+   "source": "삼국지연의 제5회",
+   "title": {
+    "ko": "여포",
+    "en": "Lü Bu",
+    "ja": "呂布",
+    "zh-TW": "呂布",
+    "zh-CN": "吕布"
+   },
+   "text": {
+    "ko": "세 갈래 금관에 붉은 비단 전포, 손에는 화극을 들었습니다.",
+    "en": "He wears a three-pronged golden crown and a red brocade robe, and carries a halberd.",
+    "ja": "三つ又の金冠に赤い錦の戦袍、手には画戟を持っています。",
+    "zh-TW": "頭戴三叉金冠，身穿紅錦袍，手持畫戟。",
+    "zh-CN": "头戴三叉金冠，身穿红锦袍，手持画戟。"
+   },
+   "approved": false
+  },
+  {
+   "id": "hulao-two-armies",
+   "start": 8,
+   "end": 13,
+   "type": "novel",
+   "source": "삼국지연의 제5회",
+   "title": {
+    "ko": "마주 선 두 군대",
+    "en": "Two armies face to face",
+    "ja": "向かい合う両軍",
+    "zh-TW": "兩軍對陣",
+    "zh-CN": "两军对阵"
+   },
+   "text": {
+    "ko": "관 앞에는 동탁의 군대, 맞은편에는 제후들의 연합군이 늘어섰습니다.",
+    "en": "Dong Zhuo’s men stand before the pass. Across from them wait the allied lords.",
+    "ja": "関の前には董卓の軍、向かいには諸侯の連合軍が並びます。",
+    "zh-TW": "關前是董卓的軍隊，對面排開諸侯聯軍。",
+    "zh-CN": "关前是董卓的军队，对面排开诸侯联军。"
+   },
+   "approved": false
+  },
+  {
+   "id": "hulao-zhang-fei",
+   "start": 13,
+   "end": 18,
+   "type": "novel",
+   "source": "삼국지연의 제5회",
+   "title": {
+    "ko": "장비",
+    "en": "Zhang Fei",
+    "ja": "張飛",
+    "zh-TW": "張飛",
+    "zh-CN": "张飞"
+   },
+   "text": {
+    "ko": "공손찬이 밀리자, 장비가 장팔사모를 쥐고 말을 몰아 나옵니다.",
+    "en": "Gongsun Zan is driven back, and Zhang Fei spurs forward with his serpent spear.",
+    "ja": "公孫瓚が押されると、張飛が丈八蛇矛を手に馬を飛ばします。",
+    "zh-TW": "公孫瓚敗退時，張飛挺起丈八蛇矛縱馬殺出。",
+    "zh-CN": "公孙瓒败退时，张飞挺起丈八蛇矛纵马杀出。"
+   },
+   "approved": false
+  },
+  {
+   "id": "hulao-fifty-bouts",
+   "start": 18,
+   "end": 26,
+   "type": "novel",
+   "source": "삼국지연의 제5회",
+   "title": {
+    "ko": "오십여 합",
+    "en": "More than fifty bouts",
+    "ja": "五十余合",
+    "zh-TW": "五十餘合",
+    "zh-CN": "五十余合"
+   },
+   "text": {
+    "ko": "둘이 오십여 합을 겨루지만 승부가 나지 않습니다.",
+    "en": "They clash more than fifty times, and neither wins.",
+    "ja": "二人は五十余合を戦いますが、勝負がつきません。",
+    "zh-TW": "兩人激戰五十餘合，不分勝負。",
+    "zh-CN": "两人激战五十余合，不分胜负。"
+   },
+   "approved": false
+  },
+  {
+   "id": "hulao-guan-yu",
+   "start": 26,
+   "end": 33,
+   "type": "novel",
+   "source": "삼국지연의 제5회",
+   "title": {
+    "ko": "관우",
+    "en": "Guan Yu",
+    "ja": "関羽",
+    "zh-TW": "關羽",
+    "zh-CN": "关羽"
+   },
+   "text": {
+    "ko": "지켜보던 관우가 청룡언월도를 들고 말을 몹니다.",
+    "en": "Guan Yu has been watching. He raises the Green Dragon glaive and rides in.",
+    "ja": "見守っていた関羽が、青龍偃月刀を手に馬を進めます。",
+    "zh-TW": "一旁觀戰的關羽舞起青龍偃月刀，策馬上前。",
+    "zh-CN": "一旁观战的关羽舞起青龙偃月刀，策马上前。"
+   },
+   "approved": false
+  },
+  {
+   "id": "hulao-three-horses",
+   "start": 33,
+   "end": 42,
+   "type": "novel",
+   "source": "삼국지연의 제5회",
+   "title": {
+    "ko": "세 마리 말",
+    "en": "Three horses",
+    "ja": "三頭の馬",
+    "zh-TW": "三匹馬",
+    "zh-CN": "三匹马"
+   },
+   "text": {
+    "ko": "둘이 함께 삼십 합을 더 싸우고도 여포를 꺾지 못합니다.",
+    "en": "Together the two fight thirty bouts more, and still cannot beat him.",
+    "ja": "二人がかりで三十合を戦っても、呂布を倒せません。",
+    "zh-TW": "兩人合力再戰三十合，仍勝不了呂布。",
+    "zh-CN": "两人合力再战三十合，仍胜不了吕布。"
+   },
+   "approved": false
+  },
+  {
+   "id": "hulao-liu-bei",
+   "start": 42,
+   "end": 48,
+   "type": "novel",
+   "source": "삼국지연의 제5회",
+   "title": {
+    "ko": "유비",
+    "en": "Liu Bei",
+    "ja": "劉備",
+    "zh-TW": "劉備",
+    "zh-CN": "刘备"
+   },
+   "text": {
+    "ko": "유비가 쌍고검을 빼 들고, 갈기 누런 말을 달려 옆에서 끼어듭니다.",
+    "en": "Liu Bei draws his paired swords and comes in from the side on a yellow-maned horse.",
+    "ja": "劉備が双股剣を抜き、たてがみの黄色い馬で横から加わります。",
+    "zh-TW": "劉備抽出雙股劍，騎著黃鬃馬從側面殺入。",
+    "zh-CN": "刘备抽出双股剑，骑着黄鬃马从侧面杀入。"
+   },
+   "approved": false
+  },
+  {
+   "id": "hulao-surround",
+   "start": 48,
+   "end": 55,
+   "type": "novel",
+   "source": "삼국지연의 제5회",
+   "title": {
+    "ko": "셋이 하나를 에워싸다",
+    "en": "Three against one",
+    "ja": "三人で一人を囲む",
+    "zh-TW": "三人圍住一人",
+    "zh-CN": "三人围住一人"
+   },
+   "text": {
+    "ko": "세 형제가 여포를 가운데 두고 돌아가며 칩니다.",
+    "en": "The three brothers wheel around Lü Bu and strike in turn.",
+    "ja": "三兄弟が呂布を囲み、回りながら代わる代わる打ちかかります。",
+    "zh-TW": "三兄弟圍著呂布打轉，輪番進攻。",
+    "zh-CN": "三兄弟围着吕布打转，轮番进攻。"
+   },
+   "approved": false
+  },
+  {
+   "id": "hulao-feint",
+   "start": 55,
+   "end": 60,
+   "type": "novel",
+   "source": "삼국지연의 제5회",
+   "title": {
+    "ko": "헛찌르기",
+    "en": "The feint",
+    "ja": "空突き",
+    "zh-TW": "虛刺一戟",
+    "zh-CN": "虚刺一戟"
+   },
+   "text": {
+    "ko": "여포는 유비의 얼굴 쪽으로 화극을 헛찌르고, 유비가 피하는 틈에 관으로 달립니다.",
+    "en": "Lü Bu feints at Liu Bei’s face. As Liu Bei dodges, he breaks away and rides for the pass.",
+    "ja": "呂布は劉備の顔へ画戟を空突きし、劉備がかわす隙に関へ駆け去ります。",
+    "zh-TW": "呂布朝劉備面門虛刺一戟，趁他閃避，飛馬奔回關內。",
+    "zh-CN": "吕布朝刘备面门虚刺一戟，趁他闪避，飞马奔回关内。"
+   },
+   "approved": false
+  }
+ ],
+ "views": {
+  "cinematic": {
+   "ko": "영상",
+   "en": "Film",
+   "ja": "映像",
+   "zh-TW": "影片",
+   "zh-CN": "影片"
+  },
+  "lvbu": {
+   "ko": "여포 시점",
+   "en": "Lü Bu",
+   "ja": "呂布の視点",
+   "zh-TW": "呂布視角",
+   "zh-CN": "吕布视角"
+  },
+  "guanyu": {
+   "ko": "관우 시점",
+   "en": "Guan Yu",
+   "ja": "関羽の視点",
+   "zh-TW": "關羽視角",
+   "zh-CN": "关羽视角"
+  },
+  "zhangfei": {
+   "ko": "장비 시점",
+   "en": "Zhang Fei",
+   "ja": "張飛の視点",
+   "zh-TW": "張飛視角",
+   "zh-CN": "张飞视角"
+  },
+  "liubei": {
+   "ko": "유비 시점",
+   "en": "Liu Bei",
+   "ja": "劉備の視点",
+   "zh-TW": "劉備視角",
+   "zh-CN": "刘备视角"
+  },
+  "soldier": {
+   "ko": "병사 시점",
+   "en": "Soldier",
+   "ja": "兵士の視点",
+   "zh-TW": "士兵視角",
+   "zh-CN": "士兵视角"
+  },
+  "tactical": {
+   "ko": "위에서 보기",
+   "en": "From above",
+   "ja": "上から見る",
+   "zh-TW": "俯瞰",
+   "zh-CN": "俯瞰"
+  },
+  "free": {
+   "ko": "자유 시점",
+   "en": "Free",
+   "ja": "自由視点",
+   "zh-TW": "自由視角",
+   "zh-CN": "自由视角"
+  }
+ },
+ "ui": {
+  "play": {
+   "ko": "재생",
+   "en": "Play",
+   "ja": "再生",
+   "zh-TW": "播放",
+   "zh-CN": "播放"
+  },
+  "pause": {
+   "ko": "일시정지",
+   "en": "Pause",
+   "ja": "一時停止",
+   "zh-TW": "暫停",
+   "zh-CN": "暂停"
+  },
+  "save": {
+   "ko": "이 시점 저장",
+   "en": "Save this view",
+   "ja": "この視点を保存",
+   "zh-TW": "儲存此視角",
+   "zh-CN": "保存此视角"
+  },
+  "remove": {
+   "ko": "지우기",
+   "en": "Remove",
+   "ja": "削除",
+   "zh-TW": "刪除",
+   "zh-CN": "删除"
+  },
+  "speed": {
+   "ko": "빠르기",
+   "en": "Speed",
+   "ja": "速さ",
+   "zh-TW": "速度",
+   "zh-CN": "速度"
+  },
+  "seek": {
+   "ko": "시간",
+   "en": "Time",
+   "ja": "時間",
+   "zh-TW": "時間",
+   "zh-CN": "时间"
+  },
+  "heroes": {
+   "ko": "장수 돌려 보기",
+   "en": "See the heroes",
+   "ja": "武将を見る",
+   "zh-TW": "觀看武將",
+   "zh-CN": "观看武将"
+  },
+  "fail": {
+   "ko": "이 기기에서는 3D 화면을 열 수 없습니다.",
+   "en": "This device cannot open the 3D view.",
+   "ja": "この端末では3D画面を開けません。",
+   "zh-TW": "此裝置無法開啟 3D 畫面。",
+   "zh-CN": "此设备无法打开 3D 画面。"
+  }
+ }
+}

@@ -1,0 +1,1098 @@
+{
+ "version": "1.0.0",
+ "languages": [
+  "ko",
+  "en",
+  "ja",
+  "zh-TW",
+  "zh-CN"
+ ],
+ "designNote": {
+  "ko": "무기와 복식은 소설 《삼국지연의》와 후대 그림을 바탕으로 새로 그린 것이며, 출토 유물의 복원이 아닙니다.",
+  "en": "Weapons and dress are new designs drawn from the novel and later pictures. They are not reconstructions of excavated objects.",
+  "ja": "武器と衣装は小説『三国志演義』と後世の絵をもとに新しく描いたもので、出土品の復元ではありません。",
+  "zh-TW": "兵器與服飾取材自小說《三國演義》和後世圖畫，是全新設計，並非出土文物的復原。",
+  "zh-CN": "兵器与服饰取材自小说《三国演义》和后世图画，是全新设计，并非出土文物的复原。"
+ },
+ "heroes": [
+  {
+   "characterId": "guanyu",
+   "localizedName": {
+    "ko": "관우",
+    "en": "Guan Yu",
+    "ja": "関羽",
+    "zh-TW": "關羽",
+    "zh-CN": "关羽"
+   },
+   "courtesyName": {
+    "ko": "운장",
+    "en": "Yunchang",
+    "ja": "雲長",
+    "zh-TW": "雲長",
+    "zh-CN": "云长"
+   },
+   "accent": "#2f8f5f",
+   "quote": {
+    "text": {
+     "ko": "유 장군의 두터운 은혜를 입어 함께 죽기로 맹세했으니, 저버릴 수 없다.",
+     "en": "I have received great kindness from General Liu and swore to die with him. I cannot turn my back on that.",
+     "ja": "劉将軍の厚い恩を受け、共に死ぬと誓った。背くことはできない。",
+     "zh-TW": "吾受劉將軍厚恩，誓以共死，不可背之。",
+     "zh-CN": "吾受刘将军厚恩，誓以共死，不可背之。"
+    },
+    "original": "吾極知曹公待我厚，然吾受劉將軍厚恩，誓以共死，不可背之。",
+    "source": {
+     "ko": "《삼국지》 권36 관우전",
+     "en": "Records of the Three Kingdoms, vol. 36, Biography of Guan Yu",
+     "ja": "『三国志』巻36 関羽伝",
+     "zh-TW": "《三國志》卷36 關羽傳",
+     "zh-CN": "《三国志》卷36 关羽传"
+    },
+    "type": "historical",
+    "approved": false
+   },
+   "weaponSet": {
+    "ko": "청룡언월도",
+    "en": "Green Dragon glaive",
+    "ja": "青龍偃月刀",
+    "zh-TW": "青龍偃月刀",
+    "zh-CN": "青龙偃月刀"
+   },
+   "bodyProportions": {
+    "heightM": 1.98,
+    "bulk": 1.1,
+    "hand": 1.05
+   },
+   "faceMorphs": {
+    "face_len": 0.7,
+    "face_w": 6.2,
+    "jaw_w": 5.3,
+    "chin_y": -11.3,
+    "chin_z": 7.3,
+    "cheek": 1.15,
+    "eye_w": 1.78,
+    "eye_up": 0.34,
+    "eye_lo": 0.25,
+    "eye_tilt": 0.25,
+    "brow_r": 0.8,
+    "brow_tilt": 0.35,
+    "brow_z": 0.15,
+    "nose_z": 0.35,
+    "nose_r": 0.95,
+    "nose_y": -4.25,
+    "bridge": 0.8,
+    "mouth_w": 2.45,
+    "mouth_y": -7.75,
+    "mouth_curve": -0.12,
+    "naso": 0.16,
+    "furrow": 0.1,
+    "cran_h": 8.2,
+    "neck": 5.9
+   },
+   "skeleton": {
+    "bones": 68,
+    "springChains": 15
+   },
+   "armorSet": "tools/heroes.py#guanyu",
+   "horseProfile": "horse_guan",
+   "movementProfile": {
+    "breathHz": 0.17,
+    "weight": "heavy",
+    "attack": "pause-then-heavy-sweep"
+   },
+   "idleAnimation": "src/moves.js#guanyu",
+   "attackAnimation": "src/moves.js#guanyu.signature",
+   "reactionAnimation": "src/battle.js#parry",
+   "expressionProfile": {
+    "blink": true,
+    "gaze": true,
+    "mouthOpen": false
+   },
+   "clothProfile": "src/springs.js",
+   "historicalSources": [
+    "《삼국지》 권36 관우전"
+   ],
+   "narrativeType": {
+    "quote": "historical",
+    "design": "novel"
+   },
+   "lodLevels": [
+    {
+     "level": 0,
+     "triangles": 126170
+    },
+    {
+     "level": 1,
+     "triangles": 40844
+    },
+    {
+     "level": 2,
+     "triangles": 16820
+    }
+   ],
+   "assetLicense": "project-original"
+  },
+  {
+   "characterId": "zhangfei",
+   "localizedName": {
+    "ko": "장비",
+    "en": "Zhang Fei",
+    "ja": "張飛",
+    "zh-TW": "張飛",
+    "zh-CN": "张飞"
+   },
+   "courtesyName": {
+    "ko": "익덕",
+    "en": "Yide",
+    "ja": "益徳",
+    "zh-TW": "益德",
+    "zh-CN": "益德"
+   },
+   "accent": "#a8702e",
+   "quote": {
+    "text": {
+     "ko": "내가 장익덕이다. 와서 죽기로 겨뤄 보자!",
+     "en": "I am Zhang Yide. Come and fight me to the death!",
+     "ja": "われこそ張益徳なり。来たりて死を決せよ！",
+     "zh-TW": "身是張益德也，可來共決死！",
+     "zh-CN": "身是张益德也，可来共决死！"
+    },
+    "original": "身是張益德也，可來共決死！",
+    "source": {
+     "ko": "《삼국지》 권36 장비전",
+     "en": "Records of the Three Kingdoms, vol. 36, Biography of Zhang Fei",
+     "ja": "『三国志』巻36 張飛伝",
+     "zh-TW": "《三國志》卷36 張飛傳",
+     "zh-CN": "《三国志》卷36 张飞传"
+    },
+    "type": "historical",
+    "approved": false
+   },
+   "weaponSet": {
+    "ko": "장팔사모",
+    "en": "Eighteen-foot serpent spear",
+    "ja": "丈八蛇矛",
+    "zh-TW": "丈八蛇矛",
+    "zh-CN": "丈八蛇矛"
+   },
+   "bodyProportions": {
+    "heightM": 1.9,
+    "bulk": 1.26,
+    "hand": 1.16
+   },
+   "faceMorphs": {
+    "face_w": 7.2,
+    "jaw_w": 6.9,
+    "jaw_y": -7.8,
+    "chin_w": 2.9,
+    "chin_y": -11.5,
+    "chin_r": 1.6,
+    "cheek": 1.5,
+    "cheek_x": 5.3,
+    "eye_x": 3.35,
+    "eye_w": 1.55,
+    "eye_up": 0.98,
+    "eye_lo": 0.8,
+    "eye_tilt": 0.06,
+    "eye_r": 1.38,
+    "brow_r": 1.05,
+    "brow_z": 0.45,
+    "brow_tilt": 0.55,
+    "nose_w": 1.35,
+    "nose_r": 1.22,
+    "nose_z": 0.1,
+    "bridge": 0.95,
+    "ala": 0.98,
+    "mouth_w": 2.9,
+    "lip_up": 0.36,
+    "lip_lo": 0.46,
+    "mouth_y": -7.3,
+    "open": 1.25,
+    "naso": 0.3,
+    "furrow": 0.3,
+    "fore_wr": 0.1,
+    "cran_w": 7.9,
+    "neck": 7.0
+   },
+   "skeleton": {
+    "bones": 45,
+    "springChains": 10
+   },
+   "armorSet": "tools/heroes.py#zhangfei",
+   "horseProfile": "horse_zhang",
+   "movementProfile": {
+    "breathHz": 0.33,
+    "weight": "forward",
+    "attack": "short-fast-thrusts"
+   },
+   "idleAnimation": "src/moves.js#zhangfei",
+   "attackAnimation": "src/moves.js#zhangfei.signature",
+   "reactionAnimation": "src/battle.js#parry",
+   "expressionProfile": {
+    "blink": true,
+    "gaze": true,
+    "mouthOpen": true
+   },
+   "clothProfile": "src/springs.js",
+   "historicalSources": [
+    "《삼국지》 권36 장비전"
+   ],
+   "narrativeType": {
+    "quote": "historical",
+    "design": "novel"
+   },
+   "lodLevels": [
+    {
+     "level": 0,
+     "triangles": 112579
+    },
+    {
+     "level": 1,
+     "triangles": 37470
+    },
+    {
+     "level": 2,
+     "triangles": 15593
+    }
+   ],
+   "assetLicense": "project-original"
+  },
+  {
+   "characterId": "zhaoyun",
+   "localizedName": {
+    "ko": "조운",
+    "en": "Zhao Yun",
+    "ja": "趙雲",
+    "zh-TW": "趙雲",
+    "zh-CN": "赵云"
+   },
+   "courtesyName": {
+    "ko": "자룡",
+    "en": "Zilong",
+    "ja": "子龍",
+    "zh-TW": "子龍",
+    "zh-CN": "子龙"
+   },
+   "accent": "#4a7db4",
+   "quote": {
+    "text": {
+     "ko": "곽거병은 흉노를 물리치기 전에는 집이 소용없다 했습니다. 지금의 적은 흉노에 그치지 않으니, 아직 편안함을 구할 수 없습니다.",
+     "en": "Huo Qubing said he had no use for a house while the Xiongnu remained. Our enemy is worse than the Xiongnu, and we cannot seek comfort yet.",
+     "ja": "霍去病は匈奴が滅びぬうちは家など要らぬと言いました。今の敵は匈奴どころではなく、まだ安らぎは求められません。",
+     "zh-TW": "霍去病以匈奴未滅，無用家為，今國賊非但匈奴，未可求安也。",
+     "zh-CN": "霍去病以匈奴未灭，无用家为，今国贼非但匈奴，未可求安也。"
+    },
+    "original": "霍去病以匈奴未滅，無用家為，今國賊非但匈奴，未可求安也。",
+    "source": {
+     "ko": "《삼국지》 권36 조운전 주석 《조운별전》",
+     "en": "Records of the Three Kingdoms, vol. 36, note quoting the Separate Biography of Zhao Yun",
+     "ja": "『三国志』巻36 趙雲伝注『趙雲別伝』",
+     "zh-TW": "《三國志》卷36 趙雲傳注引《趙雲別傳》",
+     "zh-CN": "《三国志》卷36 赵云传注引《赵云别传》"
+    },
+    "type": "historical",
+    "approved": false
+   },
+   "weaponSet": {
+    "ko": "은빛 창",
+    "en": "Silver spear",
+    "ja": "銀の槍",
+    "zh-TW": "銀槍",
+    "zh-CN": "银枪"
+   },
+   "bodyProportions": {
+    "heightM": 1.88,
+    "bulk": 1.0,
+    "hand": 0.98
+   },
+   "faceMorphs": {
+    "face_w": 6.1,
+    "jaw_w": 5.05,
+    "chin_w": 1.7,
+    "chin_y": -10.7,
+    "chin_z": 7.3,
+    "cheek": 0.85,
+    "eye_w": 1.6,
+    "eye_up": 0.56,
+    "eye_lo": 0.36,
+    "eye_tilt": 0.13,
+    "brow_r": 0.62,
+    "brow_tilt": 0.12,
+    "nose_z": 0.15,
+    "nose_r": 0.84,
+    "nose_w": 0.9,
+    "bridge": 0.62,
+    "ala": 0.62,
+    "lip_up": 0.33,
+    "lip_lo": 0.44,
+    "mouth_w": 2.35,
+    "naso": 0.03,
+    "neck": 5.2
+   },
+   "skeleton": {
+    "bones": 49,
+    "springChains": 11
+   },
+   "armorSet": "tools/heroes.py#zhaoyun",
+   "horseProfile": null,
+   "movementProfile": {
+    "breathHz": 0.25,
+    "weight": "low",
+    "attack": "double-thrust"
+   },
+   "idleAnimation": "src/moves.js#zhaoyun",
+   "attackAnimation": "src/moves.js#zhaoyun.signature",
+   "reactionAnimation": null,
+   "expressionProfile": {
+    "blink": true,
+    "gaze": true,
+    "mouthOpen": false
+   },
+   "clothProfile": "src/springs.js",
+   "historicalSources": [
+    "《삼국지》 권36 조운전 주석 《조운별전》"
+   ],
+   "narrativeType": {
+    "quote": "historical",
+    "design": "novel"
+   },
+   "lodLevels": [
+    {
+     "level": 0,
+     "triangles": 102217
+    },
+    {
+     "level": 1,
+     "triangles": 35671
+    },
+    {
+     "level": 2,
+     "triangles": 15263
+    }
+   ],
+   "assetLicense": "project-original"
+  },
+  {
+   "characterId": "zhugeliang",
+   "localizedName": {
+    "ko": "제갈량",
+    "en": "Zhuge Liang",
+    "ja": "諸葛亮",
+    "zh-TW": "諸葛亮",
+    "zh-CN": "诸葛亮"
+   },
+   "courtesyName": {
+    "ko": "공명",
+    "en": "Kongming",
+    "ja": "孔明",
+    "zh-TW": "孔明",
+    "zh-CN": "孔明"
+   },
+   "accent": "#6f93b0",
+   "quote": {
+    "text": {
+     "ko": "싸움에 진 때에 임무를 받고, 위태로운 때에 명을 받들었습니다.",
+     "en": "I took up my charge when our army was beaten, and my orders in a time of danger.",
+     "ja": "敗軍の際に任を受け、危難の間に命を奉じました。",
+     "zh-TW": "受任於敗軍之際，奉命於危難之間。",
+     "zh-CN": "受任于败军之际，奉命于危难之间。"
+    },
+    "original": "受任於敗軍之際，奉命於危難之間。",
+    "source": {
+     "ko": "〈출사표〉, 《삼국지》 권35 제갈량전",
+     "en": "Memorial on the Campaign, in Records of the Three Kingdoms, vol. 35",
+     "ja": "「出師表」『三国志』巻35 諸葛亮伝",
+     "zh-TW": "〈出師表〉，《三國志》卷35 諸葛亮傳",
+     "zh-CN": "〈出师表〉，《三国志》卷35 诸葛亮传"
+    },
+    "type": "historical",
+    "approved": false
+   },
+   "weaponSet": {
+    "ko": "백우선",
+    "en": "White feather fan",
+    "ja": "白羽扇",
+    "zh-TW": "白羽扇",
+    "zh-CN": "白羽扇"
+   },
+   "bodyProportions": {
+    "heightM": 1.88,
+    "bulk": 0.95,
+    "hand": 0.94
+   },
+   "faceMorphs": {
+    "face_w": 5.95,
+    "face_len": 0.3,
+    "jaw_w": 4.75,
+    "chin_w": 1.55,
+    "chin_y": -10.9,
+    "cheek": 0.8,
+    "cheek_x": 4.7,
+    "hollow": 0.18,
+    "cran_h": 8.6,
+    "fore_z": 0.2,
+    "eye_w": 1.58,
+    "eye_up": 0.47,
+    "eye_lo": 0.33,
+    "eye_tilt": 0.07,
+    "brow_r": 0.58,
+    "nose_z": 0.15,
+    "nose_r": 0.84,
+    "nose_w": 0.9,
+    "bridge": 0.62,
+    "ala": 0.6,
+    "mouth_w": 2.3,
+    "lip_up": 0.27,
+    "lip_lo": 0.36,
+    "mouth_curve": 0.14,
+    "naso": 0.09,
+    "neck": 4.9
+   },
+   "skeleton": {
+    "bones": 46,
+    "springChains": 10
+   },
+   "armorSet": "tools/heroes.py#zhugeliang",
+   "horseProfile": null,
+   "movementProfile": {
+    "breathHz": 0.16,
+    "weight": "upright",
+    "attack": null
+   },
+   "idleAnimation": "src/moves.js#zhugeliang",
+   "attackAnimation": "src/moves.js#zhugeliang.signature",
+   "reactionAnimation": null,
+   "expressionProfile": {
+    "blink": true,
+    "gaze": true,
+    "mouthOpen": false
+   },
+   "clothProfile": "src/springs.js",
+   "historicalSources": [
+    "〈출사표〉, 《삼국지》 권35 제갈량전"
+   ],
+   "narrativeType": {
+    "quote": "historical",
+    "design": "novel"
+   },
+   "lodLevels": [
+    {
+     "level": 0,
+     "triangles": 74117
+    },
+    {
+     "level": 1,
+     "triangles": 25959
+    },
+    {
+     "level": 2,
+     "triangles": 11400
+    }
+   ],
+   "assetLicense": "project-original"
+  },
+  {
+   "characterId": "caocao",
+   "localizedName": {
+    "ko": "조조",
+    "en": "Cao Cao",
+    "ja": "曹操",
+    "zh-TW": "曹操",
+    "zh-CN": "曹操"
+   },
+   "courtesyName": {
+    "ko": "맹덕",
+    "en": "Mengde",
+    "ja": "孟徳",
+    "zh-TW": "孟德",
+    "zh-CN": "孟德"
+   },
+   "accent": "#b03a4a",
+   "quote": {
+    "text": {
+     "ko": "늙은 준마는 마구간에 엎드려 있어도 뜻은 천 리 밖에 있다.",
+     "en": "The old steed lies in the stable, yet its heart still runs a thousand li.",
+     "ja": "老いた名馬は馬小屋に伏していても、志は千里の彼方にある。",
+     "zh-TW": "老驥伏櫪，志在千里。",
+     "zh-CN": "老骥伏枥，志在千里。"
+    },
+    "original": "老驥伏櫪，志在千里；烈士暮年，壯心不已。",
+    "source": {
+     "ko": "조조의 시 〈귀수수〉",
+     "en": "Cao Cao, \"Though the Tortoise Lives Long\"",
+     "ja": "曹操の詩「亀雖寿」",
+     "zh-TW": "曹操〈龜雖壽〉",
+     "zh-CN": "曹操〈龟虽寿〉"
+    },
+    "type": "historical",
+    "approved": false
+   },
+   "weaponSet": {
+    "ko": "의천검",
+    "en": "Yitian sword",
+    "ja": "倚天の剣",
+    "zh-TW": "倚天劍",
+    "zh-CN": "倚天剑"
+   },
+   "bodyProportions": {
+    "heightM": 1.78,
+    "bulk": 1.06,
+    "hand": 1.0
+   },
+   "faceMorphs": {
+    "face_w": 6.55,
+    "jaw_w": 5.9,
+    "chin_w": 2.2,
+    "chin_y": -10.3,
+    "cheek": 1.25,
+    "eye_x": 3.1,
+    "eye_w": 1.55,
+    "eye_up": 0.37,
+    "eye_lo": 0.3,
+    "eye_tilt": 0.05,
+    "lid": 0.2,
+    "bag": 0.16,
+    "brow_r": 0.84,
+    "brow_z": 0.25,
+    "brow_tilt": 0.3,
+    "nose_z": 0.25,
+    "nose_r": 1.02,
+    "nose_w": 1.1,
+    "hook": 0.25,
+    "bridge": 0.8,
+    "ala": 0.8,
+    "mouth_w": 2.5,
+    "lip_up": 0.26,
+    "lip_lo": 0.36,
+    "mouth_curve": 0.06,
+    "naso": 0.26,
+    "furrow": 0.18,
+    "fore_wr": 0.14,
+    "crow": 0.1,
+    "asym": 0.22,
+    "smirk": 0.26,
+    "neck": 5.9
+   },
+   "skeleton": {
+    "bones": 49,
+    "springChains": 11
+   },
+   "armorSet": "tools/heroes.py#caocao",
+   "horseProfile": null,
+   "movementProfile": {
+    "breathHz": 0.2,
+    "weight": "centred",
+    "attack": "command-cut"
+   },
+   "idleAnimation": "src/moves.js#caocao",
+   "attackAnimation": "src/moves.js#caocao.signature",
+   "reactionAnimation": null,
+   "expressionProfile": {
+    "blink": true,
+    "gaze": true,
+    "mouthOpen": false
+   },
+   "clothProfile": "src/springs.js",
+   "historicalSources": [
+    "조조의 시 〈귀수수〉"
+   ],
+   "narrativeType": {
+    "quote": "historical",
+    "design": "novel"
+   },
+   "lodLevels": [
+    {
+     "level": 0,
+     "triangles": 105605
+    },
+    {
+     "level": 1,
+     "triangles": 36207
+    },
+    {
+     "level": 2,
+     "triangles": 15843
+    }
+   ],
+   "assetLicense": "project-original"
+  },
+  {
+   "characterId": "lvbu",
+   "localizedName": {
+    "ko": "여포",
+    "en": "Lü Bu",
+    "ja": "呂布",
+    "zh-TW": "呂布",
+    "zh-CN": "吕布"
+   },
+   "courtesyName": {
+    "ko": "봉선",
+    "en": "Fengxian",
+    "ja": "奉先",
+    "zh-TW": "奉先",
+    "zh-CN": "奉先"
+   },
+   "accent": "#c8322a",
+   "quote": {
+    "text": {
+     "ko": "나는 싸움 붙이기를 좋아하지 않는다. 싸움 말리기를 좋아할 뿐이다.",
+     "en": "I take no pleasure in starting fights. I only enjoy settling them.",
+     "ja": "わたしは争わせるのを好まぬ。争いを解くのが好きなだけだ。",
+     "zh-TW": "布性不喜合鬥，但喜解鬥耳。",
+     "zh-CN": "布性不喜合斗，但喜解斗耳。"
+    },
+    "original": "布性不喜合鬥，但喜解鬥耳。",
+    "source": {
+     "ko": "《삼국지》 권7 여포전",
+     "en": "Records of the Three Kingdoms, vol. 7, Biography of Lü Bu",
+     "ja": "『三国志』巻7 呂布伝",
+     "zh-TW": "《三國志》卷7 呂布傳",
+     "zh-CN": "《三国志》卷7 吕布传"
+    },
+    "type": "historical",
+    "approved": false
+   },
+   "weaponSet": {
+    "ko": "방천화극",
+    "en": "Sky-piercer halberd",
+    "ja": "方天画戟",
+    "zh-TW": "方天畫戟",
+    "zh-CN": "方天画戟"
+   },
+   "bodyProportions": {
+    "heightM": 2.02,
+    "bulk": 1.16,
+    "hand": 1.1
+   },
+   "faceMorphs": {
+    "face_w": 6.6,
+    "jaw_w": 6.2,
+    "jaw_y": -7.9,
+    "chin_w": 2.5,
+    "chin_y": -11.2,
+    "chin_z": 7.5,
+    "chin_r": 1.55,
+    "cheek": 1.35,
+    "hollow": 0.35,
+    "eye_w": 1.62,
+    "eye_up": 0.4,
+    "eye_lo": 0.36,
+    "eye_tilt": 0.2,
+    "brow_r": 0.98,
+    "brow_z": 0.45,
+    "brow_tilt": 0.55,
+    "nose_z": 0.3,
+    "nose_r": 0.92,
+    "bridge": 0.84,
+    "ala": 0.74,
+    "mouth_w": 2.6,
+    "lip_up": 0.28,
+    "lip_lo": 0.4,
+    "mouth_y": -7.5,
+    "mouth_curve": -0.22,
+    "naso": 0.13,
+    "furrow": 0.22,
+    "neck": 6.9
+   },
+   "skeleton": {
+    "bones": 63,
+    "springChains": 13
+   },
+   "armorSet": "tools/heroes.py#lvbu",
+   "horseProfile": "redhare",
+   "movementProfile": {
+    "breathHz": 0.19,
+    "weight": "upright",
+    "attack": "wide-arc"
+   },
+   "idleAnimation": "src/moves.js#lvbu",
+   "attackAnimation": "src/moves.js#lvbu.signature",
+   "reactionAnimation": "src/battle.js#parry",
+   "expressionProfile": {
+    "blink": true,
+    "gaze": true,
+    "mouthOpen": false
+   },
+   "clothProfile": "src/springs.js",
+   "historicalSources": [
+    "《삼국지》 권7 여포전"
+   ],
+   "narrativeType": {
+    "quote": "historical",
+    "design": "novel"
+   },
+   "lodLevels": [
+    {
+     "level": 0,
+     "triangles": 116341
+    },
+    {
+     "level": 1,
+     "triangles": 41379
+    },
+    {
+     "level": 2,
+     "triangles": 17666
+    }
+   ],
+   "assetLicense": "project-original"
+  },
+  {
+   "characterId": "sunquan",
+   "localizedName": {
+    "ko": "손권",
+    "en": "Sun Quan",
+    "ja": "孫権",
+    "zh-TW": "孫權",
+    "zh-CN": "孙权"
+   },
+   "courtesyName": {
+    "ko": "중모",
+    "en": "Zhongmou",
+    "ja": "仲謀",
+    "zh-TW": "仲謀",
+    "zh-CN": "仲谋"
+   },
+   "accent": "#1f9a90",
+   "quote": {
+    "text": {
+     "ko": "나와 늙은 역적은 한 하늘 아래 함께 설 수 없다.",
+     "en": "That old traitor and I cannot both stand.",
+     "ja": "わたしと老賊とは、並び立つことはない。",
+     "zh-TW": "孤與老賊，勢不兩立。",
+     "zh-CN": "孤与老贼，势不两立。"
+    },
+    "original": "孤與老賊，勢不兩立。",
+    "source": {
+     "ko": "《삼국지》 권54 주유전",
+     "en": "Records of the Three Kingdoms, vol. 54, Biography of Zhou Yu",
+     "ja": "『三国志』巻54 周瑜伝",
+     "zh-TW": "《三國志》卷54 周瑜傳",
+     "zh-CN": "《三国志》卷54 周瑜传"
+    },
+    "type": "historical",
+    "approved": false
+   },
+   "weaponSet": {
+    "ko": "장검",
+    "en": "Long sword",
+    "ja": "長剣",
+    "zh-TW": "長劍",
+    "zh-CN": "长剑"
+   },
+   "bodyProportions": {
+    "heightM": 1.84,
+    "bulk": 1.1,
+    "hand": 1.04
+   },
+   "faceMorphs": {
+    "face_w": 6.75,
+    "jaw_w": 6.35,
+    "jaw_y": -7.9,
+    "chin_w": 2.7,
+    "chin_y": -10.9,
+    "chin_r": 1.55,
+    "cheek": 1.1,
+    "eye_x": 3.25,
+    "eye_w": 1.68,
+    "eye_up": 0.62,
+    "eye_lo": 0.46,
+    "eye_tilt": 0.1,
+    "eye_r": 1.3,
+    "brow_r": 0.86,
+    "brow_z": 0.25,
+    "brow_tilt": 0.25,
+    "nose_z": 0.1,
+    "nose_r": 1.0,
+    "nose_w": 1.1,
+    "bridge": 0.82,
+    "ala": 0.8,
+    "mouth_w": 2.95,
+    "lip_up": 0.34,
+    "lip_lo": 0.48,
+    "mouth_curve": -0.08,
+    "naso": 0.12,
+    "furrow": 0.1,
+    "neck": 6.2
+   },
+   "skeleton": {
+    "bones": 45,
+    "springChains": 10
+   },
+   "armorSet": "tools/heroes.py#sunquan",
+   "horseProfile": null,
+   "movementProfile": {
+    "breathHz": 0.18,
+    "weight": "planted",
+    "attack": "planting-stab"
+   },
+   "idleAnimation": "src/moves.js#sunquan",
+   "attackAnimation": "src/moves.js#sunquan.signature",
+   "reactionAnimation": null,
+   "expressionProfile": {
+    "blink": true,
+    "gaze": true,
+    "mouthOpen": false
+   },
+   "clothProfile": "src/springs.js",
+   "historicalSources": [
+    "《삼국지》 권54 주유전"
+   ],
+   "narrativeType": {
+    "quote": "historical",
+    "design": "novel"
+   },
+   "lodLevels": [
+    {
+     "level": 0,
+     "triangles": 106510
+    },
+    {
+     "level": 1,
+     "triangles": 36216
+    },
+    {
+     "level": 2,
+     "triangles": 15377
+    }
+   ],
+   "assetLicense": "project-original"
+  },
+  {
+   "characterId": "zhouyu",
+   "localizedName": {
+    "ko": "주유",
+    "en": "Zhou Yu",
+    "ja": "周瑜",
+    "zh-TW": "周瑜",
+    "zh-CN": "周瑜"
+   },
+   "courtesyName": {
+    "ko": "공근",
+    "en": "Gongjin",
+    "ja": "公瑾",
+    "zh-TW": "公瑾",
+    "zh-CN": "公瑾"
+   },
+   "accent": "#6fb2dc",
+   "quote": {
+    "text": {
+     "ko": "정예병 3만 명을 주시면 하구에 나아가 머물며, 장군을 위해 적을 깨뜨리겠습니다.",
+     "en": "Give me thirty thousand picked men. I will hold Xiakou and break him for you, General.",
+     "ja": "精兵三万をお預けください。夏口に進み、将軍のために必ず破ります。",
+     "zh-TW": "瑜請得精兵三萬人，進住夏口，保為將軍破之。",
+     "zh-CN": "瑜请得精兵三万人，进住夏口，保为将军破之。"
+    },
+    "original": "瑜請得精兵三萬人，進住夏口，保為將軍破之。",
+    "source": {
+     "ko": "《삼국지》 권54 주유전",
+     "en": "Records of the Three Kingdoms, vol. 54, Biography of Zhou Yu",
+     "ja": "『三国志』巻54 周瑜伝",
+     "zh-TW": "《三國志》卷54 周瑜傳",
+     "zh-CN": "《三国志》卷54 周瑜传"
+    },
+    "type": "historical",
+    "approved": false
+   },
+   "weaponSet": {
+    "ko": "지휘검과 횃불",
+    "en": "Command sword and torch",
+    "ja": "指揮の剣と松明",
+    "zh-TW": "指揮劍與火把",
+    "zh-CN": "指挥剑与火把"
+   },
+   "bodyProportions": {
+    "heightM": 1.86,
+    "bulk": 0.98,
+    "hand": 0.95
+   },
+   "faceMorphs": {
+    "face_w": 5.85,
+    "jaw_w": 4.55,
+    "chin_w": 1.35,
+    "chin_y": -10.4,
+    "chin_z": 7.25,
+    "chin_r": 1.15,
+    "cheek": 0.6,
+    "cheek_x": 4.6,
+    "eye_x": 3.15,
+    "eye_w": 1.7,
+    "eye_up": 0.55,
+    "eye_lo": 0.33,
+    "eye_tilt": 0.19,
+    "brow_r": 0.5,
+    "brow_z": -0.1,
+    "nose_z": 0.2,
+    "nose_r": 0.74,
+    "nose_w": 0.8,
+    "nose_y": -3.85,
+    "bridge": 0.52,
+    "ala": 0.52,
+    "mouth_w": 2.1,
+    "lip_up": 0.36,
+    "lip_lo": 0.48,
+    "mouth_y": -7.0,
+    "mouth_curve": 0.16,
+    "naso": 0.0,
+    "neck": 4.7
+   },
+   "skeleton": {
+    "bones": 77,
+    "springChains": 18
+   },
+   "armorSet": "tools/heroes.py#zhouyu",
+   "horseProfile": null,
+   "movementProfile": {
+    "breathHz": 0.19,
+    "weight": "hip-shift",
+    "attack": "command-cut"
+   },
+   "idleAnimation": "src/moves.js#zhouyu",
+   "attackAnimation": "src/moves.js#zhouyu.signature",
+   "reactionAnimation": null,
+   "expressionProfile": {
+    "blink": true,
+    "gaze": true,
+    "mouthOpen": false
+   },
+   "clothProfile": "src/springs.js",
+   "historicalSources": [
+    "《삼국지》 권54 주유전"
+   ],
+   "narrativeType": {
+    "quote": "historical",
+    "design": "novel"
+   },
+   "lodLevels": [
+    {
+     "level": 0,
+     "triangles": 92888
+    },
+    {
+     "level": 1,
+     "triangles": 33365
+    },
+    {
+     "level": 2,
+     "triangles": 14915
+    }
+   ],
+   "assetLicense": "project-original"
+  },
+  {
+   "characterId": "liubei",
+   "localizedName": {
+    "ko": "유비",
+    "en": "Liu Bei",
+    "ja": "劉備",
+    "zh-TW": "劉備",
+    "zh-CN": "刘备"
+   },
+   "courtesyName": {
+    "ko": "현덕",
+    "en": "Xuande",
+    "ja": "玄徳",
+    "zh-TW": "玄德",
+    "zh-CN": "玄德"
+   },
+   "accent": "#c9a24a",
+   "quote": {
+    "text": {
+     "ko": "큰일을 이루려면 반드시 사람을 근본으로 삼아야 한다.",
+     "en": "Whoever would do great things must take the people as the foundation.",
+     "ja": "大事を成すには、必ず人を本とせねばならぬ。",
+     "zh-TW": "夫濟大事必以人為本。",
+     "zh-CN": "夫济大事必以人为本。"
+    },
+    "original": "夫濟大事必以人為本，今人歸吾，吾何忍棄去！",
+    "source": {
+     "ko": "《삼국지》 권32 선주전",
+     "en": "Records of the Three Kingdoms, vol. 32, Biography of the First Ruler",
+     "ja": "『三国志』巻32 先主伝",
+     "zh-TW": "《三國志》卷32 先主傳",
+     "zh-CN": "《三国志》卷32 先主传"
+    },
+    "type": "historical",
+    "approved": false
+   },
+   "weaponSet": {
+    "ko": "쌍고검",
+    "en": "Paired swords",
+    "ja": "双股剣",
+    "zh-TW": "雙股劍",
+    "zh-CN": "双股剑"
+   },
+   "bodyProportions": {
+    "heightM": 1.84,
+    "bulk": 1.0,
+    "hand": 1.0
+   },
+   "faceMorphs": {
+    "face_w": 6.35,
+    "jaw_w": 5.3,
+    "chin_w": 1.9,
+    "chin_y": -10.6,
+    "cheek": 0.8,
+    "cheek_x": 4.9,
+    "eye_w": 1.58,
+    "eye_up": 0.5,
+    "eye_lo": 0.34,
+    "eye_tilt": 0.02,
+    "brow_r": 0.64,
+    "nose_z": 0.05,
+    "nose_r": 0.94,
+    "bridge": 0.68,
+    "ala": 0.72,
+    "mouth_w": 2.45,
+    "lip_up": 0.32,
+    "lip_lo": 0.44,
+    "mouth_curve": 0.1,
+    "naso": 0.1,
+    "neck": 5.4,
+    "ear": 1.22
+   },
+   "skeleton": {
+    "bones": 56,
+    "springChains": 13
+   },
+   "armorSet": "tools/heroes.py#liubei",
+   "horseProfile": "horse_liu",
+   "movementProfile": {
+    "breathHz": 0.2,
+    "weight": "guarded",
+    "attack": "paired-cut"
+   },
+   "idleAnimation": "src/moves.js#liubei",
+   "attackAnimation": "src/moves.js#liubei.signature",
+   "reactionAnimation": "src/battle.js#parry",
+   "expressionProfile": {
+    "blink": true,
+    "gaze": true,
+    "mouthOpen": false
+   },
+   "clothProfile": "src/springs.js",
+   "historicalSources": [
+    "《삼국지》 권32 선주전"
+   ],
+   "narrativeType": {
+    "quote": "historical",
+    "design": "novel"
+   },
+   "lodLevels": [
+    {
+     "level": 0,
+     "triangles": 87094
+    },
+    {
+     "level": 1,
+     "triangles": 30551
+    },
+    {
+     "level": 2,
+     "triangles": 14649
+    }
+   ],
+   "assetLicense": "project-original"
+  }
+ ]
+}
