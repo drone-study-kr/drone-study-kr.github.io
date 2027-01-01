@@ -168,7 +168,7 @@
    },
    "rinan": {
     "name": "rinan",
-    "at": [107.5, 16.9]
+    "at": [107.595, 16.462]
    },
    "changan": {
     "name": "changan",
@@ -723,7 +723,7 @@
    [109.0, 10.6],
    [109.7, 13],
    [108.8, 16],
-   [107.5, 16.9]
+   [107.595, 16.462]
   ],
   "rome_constantinople": [
    [12.5, 41.9],
@@ -4852,7 +4852,7 @@
       "ko": "로마의 금이 닿은 동쪽 끝",
       "en": "Where Roman gold reached the East"
      },
-     "pin": [107.5, 16.9],
+     "pin": [107.595, 16.462],
      "cam": {
       "at": [68, 21],
       "dist": 1.55,
@@ -5716,8 +5716,8 @@
        "en": "In 1494, double-entry bookkeeping was printed in Venice"
       },
       {
-       "ko": "들어온 돈과 나간 돈이 한 장부에서 마주 섰다",
-       "en": "Money in and money out now faced each other on one page"
+       "ko": "한 거래를 차변과 대변에 같은 금액으로 적는 방식이다",
+       "en": "Each transaction is entered with equal debits and credits"
       }
      ],
      "bgm": 2,
@@ -7693,8 +7693,8 @@
      },
      "captions": [
       {
-       "ko": "1989년 12월 29일, 닛케이 지수가 38,915로 마감했다",
-       "en": "On 29 December 1989, the Nikkei closed at 38,915"
+       "ko": "1989년 12월 29일, 닛케이 지수가 38,915.87로 마감했다",
+       "en": "On 29 December 1989, the Nikkei closed at 38,915.87"
       },
       {
        "ko": "세계의 돈이 거품의 꼭대기로 몰려들었다",
@@ -8411,8 +8411,8 @@
        "en": "In October 2016, the yuan joined the IMF's reserve basket"
       },
       {
-       "ko": "달러, 유로, 엔, 파운드 옆에 다섯 번째로 섰다",
-       "en": "It stood fifth beside the dollar, euro, yen and pound"
+       "ko": "달러, 유로, 엔, 파운드에 이은 다섯 번째 구성 통화다",
+       "en": "It is the fifth currency in the basket, after the dollar, euro, yen and pound"
       }
      ],
      "bgm": 4,

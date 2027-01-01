@@ -1,7 +1,7 @@
-/* 우산노트 공용 셸 v3.9.2 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v3.9.4 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
-   1. 우측 하단 서명은 슬림한 한 줄 우산 + usannote.com 하나만 쓴다. 우산 안쪽은 작품 색 60%(S12)이고 테두리와 바탕은 두지 않는다. 우산은 처음 한 번만 펴지고, 그 둘레로 작은 0·1 비가 계속 내린다(assets/usannote-logo-live.js, 동작 줄이기와 촬영 화면에서는 멈춘 그림)
+   1. 우측 하단 서명은 슬림한 한 줄 우산 + usannote.com 하나만 쓴다. 우산 안쪽은 작품 색 60%(S12)이고 테두리와 바탕은 두지 않는다. 우산은 처음 한 번만 펴지고, 그 둘레로 작은 0·1 비가 계속 내린다(assets/usannote-logo-live.js, 동작 줄이기에서만 멈춘 그림). 글씨는 연회색 #D3D7DE 50%, 우산 선은 55%(S25). 3D 영상 그림 안의 서명은 assets/usannote-watermark.js, 지도 촬영 화면은 assets/core-v3.js 의 clean
       화면에 고정(position:fixed)하고, 경계 자료 출처(.usn-src)는 따로 떼어 겹치지 않게 놓는다. 글자 크기는 그 편의 원래 크기
    2. 네이티브 <select> 를 쓰지 않는다. <usn-select> 또는 USHELL.menu 를 쓴다
    3. 위쪽 조작은 네모 ⚙ 와 그 왼쪽의 🔍(16번) 둘이다. 자리는 3D 화면의 오른쪽 위에서 위 12px = 오른쪽 12px(세로 · 가로 · 전체화면 같음), 왼쪽 위 장면 안내 글도 12px · 12px. 펼쳐도 ⚙ 는 같은 자리 같은 모양이다
@@ -195,7 +195,7 @@ function px(e,k){ return parseFloat(getComputedStyle(e)[k])||0; }   /* 줄여 �
 function gearBtn(){ var b=mk('button','usn-gear-b'); b.type='button'; b.innerHTML=COG; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-haspopup','true'); return b; }
 /* ═ 🔍 바로열기 ═  전편 통합 검색(S24). 단추와 '/' 단축키만 여기 있고, 화면은 assets/search/usn-search.js, 찾기는 assets/search/search-engine.js 가 처음 누를 때 온다
    촬영(?clean=1)과 60초 미리보기에는 없다 */
-var FV='1.2', NOFIND=/[?&](clean=1|preview=60)(&|$)/.test(location.search), fw=null, finds=[];
+var FV='1.3', NOFIND=/[?&](clean=1|preview=60)(&|$)/.test(location.search), fw=null, finds=[];
 var LENS='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.600" cy="10.600" r="6.400"/><path d="M15.400 15.400 20.300 20.300"/></svg>';
 var FL=['바로열기 검색','Search and open','検索して開く','搜尋並開啟','搜索并打开'];
 function grab(f){ return new Promise(function(ok,no){ var s=d.createElement('script'); s.src=new URL('../search/'+f+'?v='+FV,URL0).href; s.onload=ok; s.onerror=function(){ s.remove(); no(new Error(f)); }; d.head.appendChild(s); }); }
@@ -362,10 +362,10 @@ var wm=el(uw?'button':'span','usn-wm',MARK+'<b>usannote.com</b>'); if(uw){ wm.ti
 wm.style.fontSize=fz+'px'; R.appendChild(wm);
 /* 경계 자료 출처(대항해시대의 Cliopatria · CC BY 4.0)는 서명과 따로 둔다 */
 var cr=MAP&&$('.wm-src'), src=null; if(cr){ src=el('small','usn-src'); src.textContent=cr.textContent; R.appendChild(src); }
-/* 우산: 처음 한 번 펴지고 0·1 비가 계속 내린다. 홈의 마크와 같은 코드(usannote-logo-live.js)를 쓴다. 촬영 화면(?clean=1 등)에는 붙이지 않는다 */
+/* 우산: 처음 한 번 펴지고 0·1 비가 계속 내린다. 홈의 마크와 같은 코드(usannote-logo-live.js)를 쓴다. 촬영 화면(?clean=1 등)에서는 이 셸이 붙지 않는다: 지도는 assets/core-v3.js 의 clean, 3D 영상은 assets/usannote-watermark.js 가 같은 서명을 그린다 */
 if(!/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) (function(){ var h=$('.usn-umb',wm), n=0;
   function go(){ if(w.UsanLogoLive) UsanLogoLive.mount(h); }
-  if(w.UsanLogoLive){ go(); return; } var s=el('script'); s.src=new URL('../usannote-logo-live.js?v=2.9',SRC).href; s.async=true; s.onload=go; d.head.appendChild(s); })();
+  if(w.UsanLogoLive){ go(); return; } var s=el('script'); s.src=new URL('../usannote-logo-live.js?v=2.9.1',SRC).href; s.async=true; s.onload=go; d.head.appendChild(s); })();
 
 /* 캡슐·칩·서명이 대신하는 원래 조작. 원본은 눌러 주는 데 쓰므로 지우지 않고 감춘다 */
 var OLD=['#tgPill','#mvCap','#mvVoc','#mvAuto','#gRot','#gLang','#gFs','#gOp','#fsWm','#zoomGauge','.wm','.wm-src','.ux-footline','.top #hLang','.top #hybSetBtn','#mapCtrl'].join(',');

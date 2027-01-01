@@ -5,7 +5,7 @@
    · 대본의 좌표·시각·카메라 값은 바꾸지 않는다. 번역 파일을 못 받으면 원본 대본으로 재생한다. */
 (function(){
 'use strict';
-var W=window, D=document, me=D.currentScript, FILM=me&&me.getAttribute('data-film')||'', V='1.2';
+var W=window, D=document, me=D.currentScript, FILM=me&&me.getAttribute('data-film')||'', V='1.3';
 var L=['ko','en','ja','zh-cn','zh-tw'], STORE={ko:'ko',en:'en',ja:'ja','zh-cn':'zh-CN','zh-tw':'zh-TW'}, HTML={ko:'ko',en:'en',ja:'ja','zh-cn':'zh-Hans','zh-tw':'zh-Hant'};
 var MENU={ko:'한국어',en:'English',ja:'日本語','zh-cn':'简体中文','zh-tw':'繁體中文'};
 /* [제목, 기간] */
