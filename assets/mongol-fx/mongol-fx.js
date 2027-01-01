@@ -118,7 +118,7 @@ var n=0; (function wait(){ var s=window.USAN_STAGE; if(!s||!s.draw||!window.USAN
   function soundOn(){ try{ return !!window.USAN_AUDIO_ON(); }catch(e){ return false; } }
   document.addEventListener('click',function(e){ if(ok||!e.isTrusted||!e.target.closest) return; var k=e.target.closest('#audList [data-aud="ko"]'); if(k){ e.preventDefault(); e.stopImmediatePropagation(); toast(); return; } if(e.target.closest('.ux-au,#uxFoldAudio,#audMute')){ hold(); setTimeout(function(){ if(soundOn()) toast(); },60); } },true);
   var n=0; (function wait(){ if(!(window.USN&&USN.slot&&USN.episode)){ if(n++<1200) setTimeout(wait,50); return; } var u=USN.slot(0,'ko'); hold(); setInterval(function(){ hold(); list(); },300);
-    if(u) fetch(u,{method:'HEAD',cache:'no-cache'}).then(function(r){ var c=r.headers.get('content-length'); ok=r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')&&(c===null||+c>=1000); }).catch(function(){}); })(); })();
+    if(u) fetch(u,{method:'HEAD',cache:'no-cache'}).then(function(r){ var c=r.headers.get('content-length'); ok=r.ok&&!/text\/html/.test(r.headers.get('content-type')||'')&&(c===null||+c>=1000); if(window.USN_MONGOL_VOICE) USN_MONGOL_VOICE.ok=ok; }).catch(function(){}); })(); })();
 
 /* ── 옛 우산 도형 치우기 ──  엔진에 숨은 채 남아 있는 옛 서명 그림을 지운다. 서명은 공용 셸의 새 우산 하나만 쓴다 */
 (function(){ var n=0; (function wait(){ Array.prototype.forEach.call(document.querySelectorAll('#mapbox .wm svg,#fsWm svg'),function(e){ if(!e.closest('.usn-wm')) e.remove(); }); if(n++<40) setTimeout(wait,250); })(); })();

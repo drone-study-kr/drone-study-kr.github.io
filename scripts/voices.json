@@ -40,5 +40,96 @@
         "zh-TW": { "voice": "cmn", "rate": "230" }, "zh-CN": { "voice": "cmn", "rate": "230" }
       }
     }
+  },
+  "elevenlabs_brand_bible": {
+    "_": "우산노트 공식 성우 바이블(2027-01-01 사용자 승인, Astra 제안). 모델 eleven_v4. 장기 낭독·검수의 기준이며 위 engines 의 기존 설정(edge-tts·gemini-2p1·elevenlabs·espeak)은 그대로 둔다. 한 언어에 네 자리(메인 남성 · 특별 남성 · 질문 여성 · 감성/명작관 여성)를 두고, voice_id 가 null 인 성우는 오디션 대기(audition_pending)라 값을 지어내지 않는다. 사람이 확인한 voice_id 만 채운다",
+    "approved_on": "2027-01-01",
+    "model": "eleven_v4",
+    "operating_ratio": { "main_male": 0.75, "fixed_female_questioner": 0.20, "special_quote_guest": 0.05 },
+    "voice_settings": {
+      "stability": 0.5, "similarity_boost": 0.78, "use_speaker_boost": true,
+      "style": { "min": 0.05, "max": 0.12, "default": 0.10 },
+      "male_speed_reference": { "min": 0.96, "max": 0.98 },
+      "pause_before_twist_sec": { "min": 0.6, "max": 0.9 }
+    },
+    "roster_note": "5개 언어 x 4명 = 20명 전속 체계. 확정 voice_id 3명(Felix·Sora·Hank) + 쇼츠 전용 1명(Alana, shorts_only) + 오디션 대기 17명이다. 안내문의 '신규 16명'과 실제로 받은 이름 수(17명)가 달라, 받은 이름을 빠뜨리지 않고 모두 적었다. 일본어·중국어 4명은 역할 구분을 받지 못해 role 은 null 로 두었다",
+    "languages": {
+      "ko": {
+        "label": "한국어", "locale": "ko-KR",
+        "voices": [
+          { "name": "Felix", "label": "Calm, Deep Korean Narrator", "role": "main_male", "voice_id": "C8g5GHAteN580D3rLdGy", "status": "confirmed" },
+          { "name": "Sora", "label": "Bright, Calm & Friendly", "role": "female_questioner", "voice_id": "5noSSKG5KQwana5XWuBY", "status": "confirmed" },
+          { "name": "Bin", "label": "남성 B · 특별", "role": "male_b_special", "voice_id": null, "status": "audition_pending" },
+          { "name": "Anna Kim", "label": "여성 B · 감성/명작관 메인", "role": "female_b_emotional_museum_main", "voice_id": null, "status": "audition_pending" }
+        ]
+      },
+      "en": {
+        "label": "English", "locale": "en-US",
+        "voices": [
+          { "name": "Hank", "label": "Deep Documentary Narrator", "role": "main_male", "voice_id": "WYIZ8mj3xgG3mEZAlsAi", "status": "confirmed" },
+          { "name": "Alana", "label": "밝고 빠른 영어 쇼츠 전용", "role": "shorts", "voice_id": "IC2dswjsAMlYyzCWTr7j", "status": "shorts_only", "note": "본편 나레이션 사용 중단(deprecated, Astra 82점). 쇼츠 전용" },
+          { "name": "Brian", "label": "남성 B · 특별", "role": "male_b_special", "voice_id": null, "status": "audition_pending" },
+          { "name": "Hope", "label": "여성 A · 질문", "role": "female_a_question", "voice_id": null, "status": "audition_pending", "note": "Alana 비교 샘플 확인 후 확정 예정" },
+          { "name": "LavenderLessons", "label": "여성 B · 감성/명작관 메인", "role": "female_b_emotional_museum_main", "voice_id": null, "status": "audition_pending" }
+        ]
+      },
+      "ja": {
+        "label": "日本語", "locale": "ja-JP",
+        "voices": [
+          { "name": "Otani", "role": null, "voice_id": null, "status": "audition_pending" },
+          { "name": "Koichi", "role": null, "voice_id": null, "status": "audition_pending" },
+          { "name": "Konoha", "role": null, "voice_id": null, "status": "audition_pending" },
+          { "name": "Hijiri", "role": null, "voice_id": null, "status": "audition_pending" }
+        ]
+      },
+      "zh-CN": {
+        "label": "简体中文", "locale": "zh-CN", "standard": "베이징 표준",
+        "voices": [
+          { "name": "Jason Chen", "role": null, "voice_id": null, "status": "audition_pending" },
+          { "name": "Evan Zhao", "role": null, "voice_id": null, "status": "audition_pending" },
+          { "name": "Yating Lin", "role": null, "voice_id": null, "status": "audition_pending" },
+          { "name": "Jackie", "role": null, "voice_id": null, "status": "audition_pending" }
+        ]
+      },
+      "zh-TW": {
+        "label": "繁體中文", "locale": "zh-TW", "standard": "대만 표준",
+        "voices": [
+          { "name": "Neil Chuang", "role": null, "voice_id": null, "status": "audition_pending" },
+          { "name": "Evan", "role": null, "voice_id": null, "status": "audition_pending" },
+          { "name": "Vivian", "role": null, "voice_id": null, "status": "audition_pending" },
+          { "name": "Anna Su", "role": null, "voice_id": null, "status": "audition_pending" }
+        ]
+      }
+    },
+    "genres": {
+      "world_history": { "label": "세계사", "male_female": "80:20", "speed": 1.00, "emotion": "신뢰감·호기심" },
+      "war": { "label": "전쟁사", "male_female": "90:10", "speed": 0.96, "emotion": "긴장감·비장함" },
+      "religion_civ": { "label": "종교·문명", "male_female": "75:25", "speed": 0.94, "emotion": "경건함·사색" },
+      "economy": { "label": "경제사", "male_female": "70:30", "speed": 1.03, "emotion": "명료함·흥미" },
+      "science_space": { "label": "과학·우주", "male_female": "75:25", "speed": 0.97, "emotion": "경이로움·호기심" },
+      "literature_adventure": { "label": "문학·모험", "male_female": "50:50", "speed": 1.00, "emotion": "감성·생동감" },
+      "museum": { "label": "3D 명작관(여성 메인)", "male_female": "20:80", "speed": 0.95, "emotion": "우아함·안정감" },
+      "shorts": { "label": "쇼츠", "male_female": "70:30", "speed": 1.08, "emotion": "속도감·궁금증" }
+    },
+    "language_genre_plan": {
+      "_": "언어 x 장르별 메인/보조 배정표. role_plan[장르] 가 역할을, by_language[언어][역할] 이 그 역할의 성우 이름을 준다. 남성 비율이 높은 장르는 main_male(메인) + female_questioner(보조), museum 과 literature_adventure(감성)는 female_b_emotional_museum_main 이 메인이고 main_male 이 보조다. 쇼츠는 그 언어에 shorts 전용 성우(영어 Alana)가 있으면 그 성우를 먼저 쓴다. 확정 전 성우(audition_pending, voice_id null)와 역할이 정해지지 않은 ja·zh-CN·zh-TW 는 null 이다",
+      "role_plan": {
+        "world_history": { "main": "main_male", "support": "female_questioner" },
+        "war": { "main": "main_male", "support": "female_questioner" },
+        "religion_civ": { "main": "main_male", "support": "female_questioner" },
+        "economy": { "main": "main_male", "support": "female_questioner" },
+        "science_space": { "main": "main_male", "support": "female_questioner" },
+        "literature_adventure": { "main": "female_b_emotional_museum_main", "support": "main_male" },
+        "museum": { "main": "female_b_emotional_museum_main", "support": "main_male" },
+        "shorts": { "main": "main_male", "support": "female_questioner", "short_form_role": "shorts" }
+      },
+      "by_language": {
+        "ko": { "main_male": "Felix", "female_questioner": "Sora", "male_b_special": "Bin", "female_b_emotional_museum_main": "Anna Kim", "shorts": null, "confirmed": ["Felix", "Sora"], "pending": ["Bin", "Anna Kim"] },
+        "en": { "main_male": "Hank", "female_questioner": "Hope", "male_b_special": "Brian", "female_b_emotional_museum_main": "LavenderLessons", "shorts": "Alana", "confirmed": ["Hank", "Alana(shorts_only)"], "pending": ["Brian", "Hope", "LavenderLessons"] },
+        "ja": { "main_male": null, "female_questioner": null, "male_b_special": null, "female_b_emotional_museum_main": null, "shorts": null, "confirmed": [], "pending": ["Otani", "Koichi", "Konoha", "Hijiri"] },
+        "zh-CN": { "main_male": null, "female_questioner": null, "male_b_special": null, "female_b_emotional_museum_main": null, "shorts": null, "confirmed": [], "pending": ["Jason Chen", "Evan Zhao", "Yating Lin", "Jackie"] },
+        "zh-TW": { "main_male": null, "female_questioner": null, "male_b_special": null, "female_b_emotional_museum_main": null, "shorts": null, "confirmed": [], "pending": ["Neil Chuang", "Evan", "Vivian", "Anna Su"] }
+      }
+    }
   }
 }

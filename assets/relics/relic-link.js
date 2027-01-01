@@ -1,11 +1,13 @@
-/* 한국사 유물 3D 연결 v1.1 (2026-12-31)
+/* 한국사 유물 3D 연결 v1.2 (2027-01-01: 첨성대·다보탑·석가탑 3D 도감 쪽 링크, 5개국어)
    쓰는 법: <script src="assets/relics/relic-link.js" defer></script> 한 줄.
    우산스펙 한능검(usanspec/cert/history)은 같은 주소 안이라 <script src="/assets/relics/relic-link.js" defer></script> 한 줄. 파일은 이 폴더 한 곳에만 둔다.
    · UsanRelics.show('geobukseon')            유물 띄우기 (자리·자동 닫힘은 relic-viewer.js 규칙을 따른다)
    · UsanRelics.show('jikji', { hold: true })  닫을 때까지 유지
    · UsanRelics.hide() / UsanRelics.ids
    유물 모형 파일(relic-viewer.js)은 처음 부를 때 한 번만 내려받는다. 부르지 않으면 화면도 전송량도 그대로다.
-   보이는 단추는 이미 있는 설명 카드의 맨 끝 한 줄뿐이고, 설명이 한국어라 한국어 화면에서만 나온다. ?clean=1 에서는 붙지 않는다. */
+   보이는 단추는 이미 있는 설명 카드의 맨 끝 한 줄뿐이고, 설명이 한국어라 한국어 화면에서만 나온다. ?clean=1 에서는 붙지 않는다.
+   3D 도감 쪽 링크(PAGE)는 5개국어 화면에 모두 나온다. 도감 쪽은 한국어뿐이라 다른 언어에서는 제목에 한국어 쪽이라고 적는다.
+   · UsanRelics.links(nav)  유물 모아 보기(index.html)의 링크 글자를 보는 사람의 언어로 바꾼다 */
 (function () {
   'use strict';
   if (window.UsanRelics) return;
@@ -32,6 +34,19 @@
     '100-inventions-3d': { at: '#card h2', has: [['금속 활자', ['jikji']]] }
   };
 
+  /* 3D 도감 쪽. 이름은 한국어 · 영어 · 일본어 · 번체 · 간체 순서이고 한국사 지도의 문화재 카드와 같은 표기를 쓴다 */
+  var LANG = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
+  var PAGE = {
+    cheomseongdae: ['첨성대', 'Cheomseongdae', '瞻星台', '瞻星臺', '瞻星台'],
+    dabotap: ['다보탑', 'Dabo-tap', '多宝塔', '多寶塔', '多宝塔'],
+    seokgatap: ['석가탑', 'Seokka-tap', '釈迦塔', '釋迦塔', '释迦塔']
+  };
+  var GUIDE = ['3D 도감에서 자세히 보기', '3D guides (Korean)', '3D図鑑で詳しく見る（韓国語）', '看3D圖鑑（韓文）', '看3D图鉴（韩文）'];
+  var PAGE_SCENES = { 5: ['cheomseongdae'], 7: ['cheomseongdae'], 11: ['dabotap', 'seokgatap'] };   // 한국사 지도 장면(0부터)
+  var PAGE_ERAS = { 6: ['cheomseongdae'], 7: ['dabotap', 'seokgatap'] };                              // korea-3d-hub.html 시대(0부터)
+  function idx(l) { l = (l || 'ko').toLowerCase(); return /^en/.test(l) ? 1 : /^ja/.test(l) ? 2 : /^zh-(tw|hk|hant)/.test(l) ? 3 : /^zh/.test(l) ? 4 : 0; }
+  function saved() { var q = new URLSearchParams(location.search).get('lang'); try { q = q || localStorage.getItem('usan_lang'); } catch (e) {} return idx(q); }
+
   var wait = null;
   function viewer() {
     if (window.RelicViewer) return Promise.resolve(window.RelicViewer);
@@ -46,25 +61,37 @@
   window.UsanRelics = {
     ids: Object.keys(NAME),
     show: function (id, opt) { return viewer().then(function (v) { return v.show(id, opt); }); },
-    hide: function () { if (window.RelicViewer) window.RelicViewer.hide(); }
+    hide: function () { if (window.RelicViewer) window.RelicViewer.hide(); },
+    links: function (nav) {
+      var i = saved(); nav.lang = LANG[i];
+      nav.querySelector('span').textContent = GUIDE[i]; nav.setAttribute('aria-label', GUIDE[i]);
+      [].forEach.call(nav.querySelectorAll('[data-page]'), function (a) { a.textContent = PAGE[a.dataset.page][i]; });
+    }
   };
 
   if (/[?&]clean=1/.test(location.search)) return;
   var page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
-  var isMap = page === 'history-map', isExam = /\/cert\/history\/(index\.html)?$/.test(location.pathname), M = MUSEUM[page];
-  if (!isMap && !isExam && !M) return;
-  var BOX = isMap ? '#card' : isExam ? '#p-line' : '#mu-more';
+  var isMap = page === 'history-map', isHub = page === 'korea-3d-hub', isExam = /\/cert\/history\/(index\.html)?$/.test(location.pathname), M = MUSEUM[page];
+  if (!isMap && !isHub && !isExam && !M) return;
+  var BOX = isMap ? '#card' : isExam || isHub ? '#p-line' : '#mu-more';
 
   function css() {
     var s = D.createElement('style');
     s.textContent = '.usan-relic{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:14px 0 4px!important;padding:12px 0 0!important;border-top:1px solid rgba(217,180,92,.28)!important;font:600 13px/1.4 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;color:#b7c3da}' +
       '.usan-relic>span{width:100%}.usan-relic :is(button,a){all:unset;box-sizing:border-box;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid rgba(217,180,92,.5);border-radius:8px;color:#f0d48f;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}' +
-      '.usan-relic a{border-color:transparent;color:#b7c3da;text-decoration:underline;text-underline-offset:3px;padding:0 6px}.usan-relic :is(button,a):focus-visible{outline:2px solid #f4c95d;outline-offset:2px}.usan-relic button[aria-busy=true]{opacity:.55}' +
+      '.usan-relic a{border-color:transparent;color:#b7c3da;text-decoration:underline;text-underline-offset:3px;padding:0 6px}.usan-relic a.pg{min-height:44px;padding:0 14px;border-color:rgba(217,180,92,.5);color:#f0d48f;text-decoration:none}.usan-relic a.pg::after{content:"";width:6px;height:6px;margin-left:8px;border:solid;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}.usan-relic :is(button,a):focus-visible{outline:2px solid #f4c95d;outline-offset:2px}.usan-relic button[aria-busy=true]{opacity:.55}' +
       '.evs+.usan-relic{border-top:0!important;padding-top:0!important}' +
-      '@media(hover:hover){.usan-relic button:hover{background:rgba(217,180,92,.14)}}@media print{.usan-relic{display:none!important}}';
+      '@media(hover:hover){.usan-relic :is(button,a.pg):hover{background:rgba(217,180,92,.14)}}@media print{.usan-relic{display:none!important}}';
     D.head.appendChild(s);
   }
+  function lang() { return isMap ? idx(R.getAttribute('data-lang') || R.lang) : saved(); }
+  function pages() {
+    if (isHub) return PAGE_ERAS[D.querySelector(BOX).dataset.e] || [];
+    if (isMap) { try { return PAGE_SCENES[window.HIST_STAGE.state().scene] || []; } catch (e) {} }
+    return [];
+  }
   function now() {
+    if (isHub) return [];
     if (!/^ko/.test((R.getAttribute('data-lang') || R.lang || 'ko').toLowerCase())) return [];
     if (isMap) {
       try { return SCENES[window.HIST_STAGE.state().scene] || []; } catch (e) { return []; }
@@ -74,9 +101,10 @@
     for (var i = 0; i < M.has.length; i++) if (t.indexOf(M.has[i][0]) >= 0) return M.has[i][1];
     return [];
   }
-  function row(ids) {
+  function row(ids, pg, i, k) {
     var d = D.createElement('div'), h = D.createElement('span'), a = D.createElement('a');
-    d.className = 'usan-relic'; d.dataset.k = ids.join(); h.textContent = '3D로 보는 유물'; d.appendChild(h);
+    d.className = 'usan-relic'; d.dataset.k = k; d.lang = LANG[i];
+    if (ids.length) { h.textContent = '3D로 보는 유물'; d.appendChild(h); }
     ids.forEach(function (id) {
       var b = D.createElement('button'); b.type = 'button'; b.textContent = NAME[id];
       b.onclick = function () {
@@ -87,19 +115,25 @@
       };
       d.appendChild(b);
     });
-    a.href = BASE + 'index.html'; a.textContent = '20종 모두 보기'; d.appendChild(a);
+    if (ids.length) { a.href = BASE + 'index.html'; a.textContent = '20종 모두 보기'; d.appendChild(a); }
+    if (pg.length) {
+      var g = D.createElement('span'); g.textContent = GUIDE[i]; d.appendChild(g);
+      pg.forEach(function (p) {
+        var x = D.createElement('a'); x.className = 'pg'; x.href = new URL('../../' + p + '-3d.html', BASE).href; x.hreflang = 'ko'; x.textContent = PAGE[p][i]; d.appendChild(x);
+      });
+    }
     ['pointerdown', 'pointerup', 'mousedown', 'touchstart', 'click', 'keydown'].forEach(function (k) { d.addEventListener(k, function (e) { if (e.key !== 'Escape') e.stopPropagation(); }, { passive: true }); });
     return d;
   }
   function paint() {
     var box = D.querySelector(BOX); if (!box) return;
-    var ids = box.childElementCount ? now() : [], old = box.querySelector('.usan-relic'), k = ids.join();
+    var full = box.childElementCount, ids = full ? now() : [], pg = full ? pages() : [], i = lang(), old = box.querySelector('.usan-relic'), k = [ids, pg, i].join('|');
     /* 한능검은 사건 목록 바로 아래(이전·다음 단추 위), 나머지는 카드 맨 끝 */
-    var evs = isExam ? box.querySelector('.evs') : null;
+    var evs = isExam || isHub ? box.querySelector('.evs') : null;
     if (old && old.dataset.k === k && (evs ? old.previousElementSibling === evs : old === box.lastElementChild)) return;
     if (old) old.remove();
-    if (!ids.length) return;
-    if (evs) evs.after(row(ids)); else box.appendChild(row(ids));
+    if (!ids.length && !pg.length) return;
+    if (evs) evs.after(row(ids, pg, i, k)); else box.appendChild(row(ids, pg, i, k));
   }
   var q = 0;
   function soon() { if (!q) q = requestAnimationFrame(function () { q = 0; paint(); }); }

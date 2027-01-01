@@ -2,6 +2,8 @@
    짙은 유약처럼 눌러 칠한 영토 위로 8192px 실측 음영(assets/3d-lite/relief/mongol.*.webp, Natural Earth, 퍼블릭 도메인)이 산맥을 드러낸다 */
 (function(){
 'use strict';
+/* 낭독 MP3 가 아직 빈 자리표시인 동안에는 재생기에 주소를 넘기지 않는다(빈 파일을 청하면 416 오류가 난다). 완성 파일이 올라오면 mongol-fx.js 의 확인을 거쳐 저절로 풀린다 */
+var VOICE=window.USN_MONGOL_VOICE={ok:false}, sd=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src'); if(sd&&sd.set) Object.defineProperty(HTMLMediaElement.prototype,'src',{configurable:true,enumerable:true,get:sd.get,set:function(v){ if(!VOICE.ok&&/\/audio\/mongol-empire\//.test(String(v))) return; sd.set.call(this,v); }});
 function tune(G){ var q0=G.quiet; if(!q0||!G.ATLAS||!G.ATLAS.quiet) return;
   Object.assign(G.ATLAS.quiet,{sat:.80,tone:.40,relief:2.15,rock:.55,line:.50,ivory:.55});
   /* 전 지구 고도 자료는 저해상도라 가까이에서 계단이 보인다. 이 편은 8192px 지역 음영이 있으므로 그 몫을 줄인다 */

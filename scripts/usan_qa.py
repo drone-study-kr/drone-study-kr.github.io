@@ -72,6 +72,7 @@ SPEC = {
     'H06': ('홈 목록 카드의 공유 버튼 0건', r'^H06'),
     'H07': ('멍 때리기 시계 단추 4개 360×780 잘림 0px', r'^H07'),
     'H08': ('로딩 화면은 승인한 확정본(assets/usannote-loader.js v3.0) 그대로', r'^H08'),
+    'C01': ('작품 색 = 인트로·아웃트로 색: theme-map.json, 홈 카드, 404, 작품 화면, usannote_ 영상 파일 이름', r'^C01'),
     'M01': ('지도와 3D 영상 지도: 육지 위의 배 0척', r'^M01'),
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
     'M03': ('유적은 실제 위치에 작게(건물 60px·배 84px 안)', r'^M03'),
@@ -894,6 +895,99 @@ def pwa_static(R, root):
     r = CA.scan(root)
     b = ['%s  ← %s' % (k, ', '.join(sorted(v)[:3])) for k, v in sorted(r['bad'].items())]
     R.add('규격', RED if b else GRN, '사이트 전체', 'P03 깨진 내부 링크·없는 파일 참조 %d건' % len(b) if b else 'P03 내부 주소 %d개 이상 0' % r['refs'], 'python3 scripts/check_assets.py 가 전부 보여 줍니다.' if b else '', b)
+
+
+# C01 매핑표. 인트로·아웃트로 파일 이름 usannote_… 에 드는 색 이름 → (색, 딥 틴트, 작품). 색을 정하는 곳은 assets/theme-map.json 이고, 이 표는 그것이 몰래 바뀌지 않았는지 보는 짝이다
+CLIP = {
+    'navy': ('#56779B', '#132336', ['exploration-map', 'world-civ-map', 'history-map', 'mongol-empire-map']),
+    'burgundy': ('#A3625A', '#2A1716', ['crusades-map', 'ww1-map', 'ww2-map', 'roman-empire-map', 'naval-battles-12-3d', 'chibi-battle-3d']),
+    'purple': ('#84709A', '#1F1829', ['bible-map', 'stardust-3d', 'cosmic-zoom']),
+    'teal': ('#46858C', '#102428', ['100-inventions-3d', 'first-ocean-crossings-3d', '20000-leagues-3d']),
+    'green': ('#5C8468', '#13241B', ['earth-time-machine-3d', 'mass-extinctions-3d', 'impact-to-humans-3d', 'earth-at-night-3d']),
+    'gold': ('#A67C1A', '#221C11', ['money-power-map', 'human-migration-3d', 'world-architecture-3d', 'silkroad-trade-3d', 'lost-cities-10-3d', 'divine-comedy-3d', 'journey-to-the-west-3d', 'storm-sea-showcase-3d']),
+}
+# 홈 탭(data-sub) → 색 이름. 전체 탭은 기본 딥 네이비(data-mark-theme="all")
+TAB_CLIP = {'world': 'navy', 'wars': 'burgundy', 'religion': 'purple', 'economy': 'gold', 'science': 'purple', 'museum': 'gold'}
+MAP_CALLERS = ['assets/usannote-loader.js', 'assets/usannote-logo-live.js', 'assets/ambient/ambient-studio.js', 'museum/silkroad/ui.js']
+
+
+def color_spec(root, R):
+    """C01 작품마다 theme-map 의 색과 인트로·아웃트로 색 이름이 매핑표와 같고, 홈·404·작품 화면·영상 파일 이름도 그 색인지"""
+    rd = lambda rel: open(os.path.join(root, rel), encoding='utf-8', errors='replace').read() if os.path.isfile(os.path.join(root, rel)) else ''
+    slug = lambda u: re.sub(r'\.html$', '', u.split('?')[0].split('#')[0].rstrip('/').split('/')[-1])
+    bad, want = [], {w: c for c, v in CLIP.items() for w in v[2]}
+    try:
+        cats = json.loads(rd('assets/theme-map.json'))['categories']
+    except (ValueError, KeyError):
+        cats = {}
+        bad.append('assets/theme-map.json 을 읽을 수 없음')
+    got, topic = defaultdict(list), {}
+    for k, c in cats.items():
+        clip = c.get('clip')
+        topic[c.get('topic')] = topic[k] = clip
+        if clip not in CLIP:
+            bad.append('theme-map %s: clip 이 6색 이름이 아님(%s)' % (k, clip)); continue
+        for f, v in (('color', CLIP[clip][0]), ('band', CLIP[clip][1])):
+            if str(c.get(f)).upper() != v:
+                bad.append('theme-map %s: %s %s ≠ %s 의 %s' % (k, f, c.get(f), clip, v))
+        for w in c.get('works', []):
+            got[w].append(clip)
+    pages = {slug(p['path']): p['path'] for p in discover(root, 'all', '') if p['kind'] != 'main'}
+    for w in sorted(set(pages) | set(got) | set(want)):
+        g = got.get(w, [])
+        if w not in pages:
+            bad.append('%s: 색은 있는데 작품 파일이 없음' % w)
+        elif w not in want:
+            bad.append('%s: 매핑표(usan_qa.py CLIP)에 없음' % w)
+        elif not g:
+            bad.append('%s: theme-map.json 에 없음(매핑표 %s)' % (w, want[w]))
+        elif len(g) > 1:
+            bad.append('%s: theme-map.json 에 %d번 적힘' % (w, len(g)))
+        elif g[0] != want[w]:
+            bad.append('%s: theme-map %s ≠ 인트로·아웃트로 usannote_ %s' % (w, g[0], want[w]))
+    # 홈 카드. 한 작품이 두 탭에 있어도 색은 하나다
+    for m in re.finditer(r'<(?:article|li)\b[^>]*\bdata-topic="([^"]*)"[^>]*>', rd('index.html')):
+        b = re.search(r'\bdata-bm="([^"]+)"', m.group(0))
+        if b and b.group(1) in want and topic.get(m.group(1)) != want[b.group(1)]:
+            bad.append('홈 카드 %s: data-topic %s 는 %s ≠ %s' % (b.group(1), m.group(1), topic.get(m.group(1)), want[b.group(1)]))
+    for m in re.finditer(r'<button\b[^>]*\bdata-sub="([\w-]+)"[^>]*\bdata-mark-theme="([^"]*)"', rd('index.html')):
+        c = 'all' if m.group(2) == 'all' else topic.get(m.group(2))
+        if c != ('all' if m.group(1) == 'all' else TAB_CLIP.get(m.group(1))):
+            bad.append('홈 탭 %s: %s ≠ %s' % (m.group(1), c, 'all' if m.group(1) == 'all' else TAB_CLIP.get(m.group(1))))
+    # 404 의 띠: 작품에 적은 색, 없으면 분류 색
+    group = ''
+    for ln in rd('404.html').split('\n'):
+        m = re.match(r"\s*\['(#\w{6})','/#history", ln)
+        if m:
+            group = m.group(1)
+            t = re.search(r"#history/([\w-]+)", ln)
+            if t and t.group(1) in TAB_CLIP and group.upper() != CLIP[TAB_CLIP[t.group(1)]][0]:
+                bad.append('404.html 분류 %s: %s ≠ %s' % (t.group(1), group, TAB_CLIP[t.group(1)]))
+        m = re.match(r"\s*\['([^']+\.html)',.*?(?:'(#\w{6})')?\]", ln)
+        if m and slug(m.group(1)) in want and (m.group(2) or group).upper() != CLIP[want[slug(m.group(1))]][0]:
+            bad.append('404.html %s: %s ≠ %s' % (slug(m.group(1)), m.group(2) or group, want[slug(m.group(1))]))
+    # 작품 화면에 직접 적힌 색, 로딩 화면 색을 따로 지정한 meta(theme-map 보다 먼저 읽힌다), 작품이 부르는 영상
+    for w, rel in pages.items():
+        t = rd(rel) if w in want else ''
+        for c, v in CLIP.items():
+            if t and c != want[w] and re.search(v[0], t, re.I):
+                bad.append('%s: 다른 색 %s(%s)가 직접 적혀 있음' % (w, c, v[0]))
+        m = re.search(r'<meta name="usan-theme" content="([^"]*)"', t)
+        if m and topic.get(m.group(1)) != want[w]:
+            bad.append('%s: meta usan-theme %s ≠ %s' % (w, m.group(1), want[w]))
+        for f, c in set(re.findall(r'(usannote_[\w.-]*?(%s)[\w.-]*)' % '|'.join(CLIP), t, re.I)):
+            if c.lower() != want[w]:
+                bad.append('%s: 영상 %s ≠ %s' % (w, f, want[w]))
+    # 주소의 버전이 갈리면 한쪽만 옛 색으로 남는다
+    ver = {f: sorted(set(re.findall(r'theme-map\.json(\?v=[\w.]+)?', re.sub(r'/\*.*?\*/', '', rd(f), flags=re.S)))) for f in MAP_CALLERS if rd(f)}
+    ver = {f: v for f, v in ver.items() if v}
+    if len({x for v in ver.values() for x in v}) > 1:
+        bad += ['theme-map.json 주소의 버전이 다름: %s %s' % (f, '·'.join(v) or '없음') for f, v in ver.items()]
+    lg = rd('assets/usannote-logo-live.js')
+    if lg and 'dome: mixHex(c, base, .6)' not in lg:
+        bad.append('assets/usannote-logo-live.js: 홈 우산 안쪽이 장르 색 60%가 아님')
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'C01 작품 색과 인트로·아웃트로 색이 어긋남 %d건 BLOCK' % len(bad) if bad else 'C01 작품 %d편의 색 = 인트로·아웃트로 6색' % len(pages),
+          'assets/theme-map.json 과 scripts/usan_qa.py 의 CLIP 을 함께 고치세요. 푸시하지 않습니다.' if bad else '', bad)
 
 
 # 승인한 로딩 화면의 지문. 사람이 새 모양을 승인했을 때만 바꾼다(_backup/loader-v3-approved/ 도 함께)
@@ -2003,6 +2097,7 @@ def run(args):
         asyncio.run(run_browser(R, args, base, [p for p in pages if p['kind'] in ('main', 'map') or p['path'] == SPEC_WORK]))
         old_mark_static(R, root)
         loader_spec(root, R)
+        color_spec(root, R)
         pwa_static(R, root)
         miss, extra = check_sync(root)
         if srv:
@@ -2032,6 +2127,7 @@ def run(args):
     if args.scope == 'all' and not args.only:
         old_mark_static(R, root)
         loader_spec(root, R)
+        color_spec(root, R)
         pwa_static(R, root)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
@@ -2063,7 +2159,7 @@ def selftest(args):
     w('index.html', head % '메인' + '''<div id="brandLocal">우산노트</div><button id="langPill"><style>#langPill::after{content:"";width:0;height:0;border:4px solid transparent;border-top:5px solid #000}</style>언어</button>
 <select id="oldsel"><option>가</option></select><div class="card acc" data-bm="k1"><button aria-label="공유하기">↗</button></div>
 <div id="sci3"><ul>''' + li('dup1') + li('b') + '</ul></div><span id="sci3N">7편</span><div id="mus3"><ul>' + li('dup1') + '</ul></div><span id="mus3N">1편</span><span id="mw3N">1</span>' + '''
-<button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
+<button data-sub="wars" data-mark-theme="world" style="display:none">w</button><button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
     scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
     w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
 <svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg><svg id="oldsign" width="30" height="30" viewBox="0 0 34 36"><path style="fill:#EDBE4F" d="M3 24C3 15.5 9 10.5 17 10.5S31 15.5 31 24z"/></svg>
@@ -2076,10 +2172,13 @@ window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.
     w('museum/clay-3d.html', head % '점토 작품' + '''<canvas id="g" width="1440" height="900" style="width:100vw;height:100vh"></canvas><script>
 var g=document.getElementById('g').getContext('webgl',{preserveDrawingBuffer:true}),p=g.createProgram();[[35633,'attribute vec2 a;varying vec3 vN;void main(){vN=vec3(a,.5);gl_Position=vec4(a,0.,1.);}'],[35632,'precision mediump float;varying vec3 vN;void main(){gl_FragColor=vec4(vec3(.95,.75,.6)*(.8+.1*dot(vN,vec3(.3,.4,.8))),1.);}']].forEach(function(x){var s=g.createShader(x[0]);g.shaderSource(s,x[1]);g.compileShader(s);g.attachShader(p,s)});
 g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-1,3);g.bindBuffer(34962,g.createBuffer());g.bufferData(34962,new Float32Array(v),35044);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,5126,false,0,0);g.drawArrays(4,0,120)</script></body></html>''')
+    # C01: 지도는 세계사에 적고 표에는 전쟁(burgundy), 스페셜은 색 값이 틀림, 점토 작품은 어디에도 없음, 작품은 다른 색 영상을 부름
+    CLIP['burgundy'][2].append('bad-map'); CLIP['teal'][2].append('bad-3d')
+    w('assets/theme-map.json', json.dumps(dict(categories=dict(world=dict(clip='navy', color='#56779B', band='#132336', topic='world', works=['bad-map']), sci=dict(clip='teal', color='#5C8468', band='#102428', topic='science', works=['bad-3d'])))))
     w('sw.js', "var MEDIA = /\\.(mp4)$/i; self.addEventListener('install', function () {});")      # P01: mp3 를 빼먹은 서비스 워커. manifest.json 과 사이트맵은 일부러 두지 않는다
     w('favicon.ico', b'', 'wb')                                 # 일반 크롬은 스스로 찾는다. 없으면 정상 페이지에 404 가 찍힌다
     w('favicon.ico', '')   # 크롬이 스스로 찾는 파일. 없으면 정상 페이지가 가끔 404 로 잡힌다
-    w('specials/bad-3d.html', head % '나쁜 스페셜' + '<button id="play" aria-label="재생">재생</button><div id="uwb"><div class="uwb-box usn-morph is-open" style="position:fixed;top:40px;right:60px;width:160px;height:90px"><button class="usn-gear-b" style="position:absolute;top:0;right:0;width:52px;height:52px">⚙</button><i class="usn-gear-plate" style="display:block;width:160px;height:90px"></i></div></div><div id="filters" style="position:fixed;top:180px">시대</div><small style="position:fixed;right:8px;bottom:8px">usannote.com</small></body></html>')
+    w('specials/bad-3d.html', head % '나쁜 스페셜' + '<meta name="usan-theme" content="world"><!-- usannote_intro_gold.mp4 --><button id="play" aria-label="재생">재생</button><div id="uwb"><div class="uwb-box usn-morph is-open" style="position:fixed;top:40px;right:60px;width:160px;height:90px"><button class="usn-gear-b" style="position:absolute;top:0;right:0;width:52px;height:52px">⚙</button><i class="usn-gear-plate" style="display:block;width:160px;height:90px"></i></div></div><div id="filters" style="position:fixed;top:180px">시대</div><small style="position:fixed;right:8px;bottom:8px">usannote.com</small></body></html>')
     for l in LANGS:
         w('specials/bad/%s.srt' % l, '1\n00:00:01,000 --> 00:00:04,000\n%s\n\n2\n00:00:03,000 --> 00:00:05,000\n%s\n' % (({'ko': '첫 줄', 'en': 'Line'}.get(l, '一行目です' if l == 'ja' else '第一行'),) * 2))
     ff = lambda f, *a: (os.makedirs(os.path.dirname(os.path.join(d, f)), exist_ok=True), subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *a, os.path.join(d, f)], check=True))
@@ -2109,7 +2208,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     want = {'404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
-            'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
+            'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 180px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
@@ -2155,7 +2254,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 지도 9편 재생 바 S09·S10, 대표 작품의 S11, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10, 대표 작품의 S11, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     args = a.parse_args()
     if args.selftest:
         return selftest(args)

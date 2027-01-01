@@ -1,4 +1,4 @@
-/* 우산노트 라이브 아이콘 v2.6 (2026-12-31)
+/* 우산노트 라이브 아이콘 v2.7 (2027-01-01)
    비 = 0·1 이 하나씩, 저마다 다른 때 · 자리 · 크기 · 빠르기로 운석처럼 꼬리를 끌며 떨어진다. 줄도 없고 되풀이되는 주기도 없다
    우산 위: 지붕에 맞은 숫자는 사라지거나 옆으로 튀지 않는다. 납작하게 살짝 튄 뒤 곡면에 붙어 또르르 굴러(비탈이 가파를수록 빨라진다) 물결 끝단까지 가서, 거기서 아래로 뚝 떨어진다
    우산 옆: 바닥에 똑 떨어져 작게 튀고 납작한 물결을 남긴다.   우산 밑: 비가 오지 않는다
@@ -16,10 +16,10 @@
    쓰는 법
      <span class="hs-stage" data-usan-logo-live> …정적 SVG 우산(64×64)… </span>   → 자동으로 비가 붙는다
      UsanLogoLive.mount(el, { intro:false })                                        → 직접 붙이기 / .destroy()
-     UsanLogoLive.setTheme('war')                                                   → 금테 배지·헤더 배경·푸터 배경·두 배너의 0·1 비를 그 카테고리 색으로 0.4초 동안 한꺼번에 바꾼다
+     UsanLogoLive.setTheme('war')                                                   → 금테 배지·헤더 배경·푸터 배경·두 배너의 0·1 비·고른 탭의 글자와 밑줄을 그 카테고리 색으로 0.4초 동안 한꺼번에 바꾼다
        값은 assets/theme-map.json 의 카테고리 이름(war) · topic(masterworks) · 작품 파일 이름(ww2-map) 중 아무거나. 'all' 이나 모르는 값은 fallback(딥 네이비)
        색 값은 이 파일에 없다. JSON 은 setTheme 을 처음 부를 때만 읽으므로 부르지 않는 페이지는 아무것도 달라지지 않는다
-       배경과 배너의 비는 <html> 의 CSS 변수 --usn-band · --usn-rain · --usn-rain-2 로 넘기고 'usannote:theme' 이벤트로 알린다. '전체'에서는 변수를 비워 홈의 기본 모습(화면 테마의 헤더 색 · 네이비 푸터 · 다섯 색 비)으로 돌아간다
+       배경과 배너의 비, 탭 색은 <html> 의 CSS 변수 --usn-band · --usn-rain · --usn-rain-2 · --usn-cat(color 그대로) 으로 넘기고 'usannote:theme' 이벤트로 알린다. '전체'에서는 변수를 비워 홈의 기본 모습(화면 테마의 헤더 색 · 네이비 푸터 · 다섯 색 비)으로 돌아간다
        이 파일보다 먼저 정해지면 window.USAN_LOGO_THEME = 'war' 로 적어 둔다(불러오면서 읽는다).
    우산은 항상 SVG 가, 금테는 CSS 가 그린다(이 파일이 없어도 아이콘은 보인다). 여기서는 0·1 과 꼬리, 바닥의 물결만 캔버스에 그린다.
 
@@ -288,7 +288,7 @@
 
   /* ───── 카테고리 색 ───── 값은 assets/theme-map.json 한 곳에서만 온다 */
   var MAP_URL = null, FADE = .4, map = null, asked = false, want = null, theme = null;   /* theme = { key, bg, dome, on } */
-  try { MAP_URL = new URL('theme-map.json?v=6', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=6'; }
+  try { MAP_URL = new URL('theme-map.json?v=7', D.currentScript.src).href; } catch (e) { MAP_URL = '/assets/theme-map.json?v=7'; }
   /* CSS 의 ease = cubic-bezier(.25,.1,.25,1). 배경(CSS)과 비(캔버스)가 같은 순간에 같은 만큼 바뀐다 */
   function ease(x) {
     if (x <= 0) return 0; if (x >= 1) return 1;
@@ -320,10 +320,10 @@
     s.setProperty('--um-bg', theme.bg); s.setProperty('--um-dome', theme.dome); s.setProperty('--um-line', theme.line);
     it.host.setAttribute('data-usan-mark', theme.key);
   }
-  /* 헤더·푸터 배경(band)과 두 배너에 내리는 비(카테고리 색을 흰색에 섞은 파스텔 두 톤). 마크와 같은 순간에 바뀐다 */
+  /* 헤더·푸터 배경(band), 두 배너에 내리는 비(카테고리 색을 흰색에 섞은 파스텔 두 톤), 고른 탭의 글자와 밑줄(color 그대로). 마크와 같은 순간에 바뀐다 */
   function banner(k) {
     var s = D.documentElement.style, c = k === 'all' ? null : map.categories[k], r = c ? [mixHex(c.color, '#FFFFFF', .68), mixHex(c.color, '#FFFFFF', .9)] : [];
-    [['--usn-band', c && c.band], ['--usn-rain', r[0]], ['--usn-rain-2', r[1]]].forEach(function (p) { if (p[1]) s.setProperty(p[0], p[1]); else s.removeProperty(p[0]); });
+    [['--usn-cat', c && c.color], ['--usn-band', c && c.band], ['--usn-rain', r[0]], ['--usn-rain-2', r[1]]].forEach(function (p) { if (p[1]) s.setProperty(p[0], p[1]); else s.removeProperty(p[0]); });
     if (c) D.documentElement.setAttribute('data-usn-cat', k); else D.documentElement.removeAttribute('data-usn-cat');
     try { D.dispatchEvent(new CustomEvent('usannote:theme', { detail: { key: k } })); } catch (e) {}
   }
@@ -371,7 +371,7 @@
   if (mq) { var onMq = function () { reduced = mq.matches; sync(); }; if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq); }
 
   W.UsanLogoLive = {
-    version: '2.6', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge, World: C.World, shape: C.shape,
+    version: '2.7', STILL: C.STILL, mount: mount, setTheme: setTheme, scan: scan, badge: badge, World: C.World, shape: C.shape,
     /* 검사용: freeze(초) = 펴기 시작한 지 그만큼 지난 그림(같은 값이면 늘 같다) · replay() = 처음부터 다시 */
     freeze: function (t) { frozen = t; sync(); }, resume: function () { frozen = null; sync(); },
     replay: function () { if (!reduced) list.forEach(function (it) { if (it.parts) { it.world = new C.World(Math.random() * 1e9 | 0); it.wait = true; } }); sync(); },
