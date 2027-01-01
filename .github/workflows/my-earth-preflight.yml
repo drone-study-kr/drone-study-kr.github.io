@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: e48b3f8f0b27a577b0f76be9873faafd24d00abd
+          ref: 9de4e03275465681ed35d462b3cc0f21b37aeecb
           persist-credentials: false
       - name: Install browser and fonts
         run: |
