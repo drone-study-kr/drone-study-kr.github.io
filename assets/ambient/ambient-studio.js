@@ -504,24 +504,16 @@
   function open() {
     if (isOpen()) return; if (!known) { wantOpen = true; return; } try { if (w.__usanClosePops) w.__usanClosePops(); } catch (e) { }
     prevFocus = d.activeElement; ov.hidden = false; d.body.style.overflow = 'hidden'; frozen = false; panel(null); sync(); setBg(); clockTick();
-    build(!reduced()); sizeClock(); placeClock(); meter = slow || reduced() ? null : { t: 0, n: 0 }; stat = { n: 0, max: 0, long: 0 }; openedAt = performance.now(); forget(); histPush(); gear.hide(); gear.show(); clearTimeout(tourTm); if (fresh()) tourTm = setTimeout(function () { if (isOpen() && !paneled() && !saving && !np) { gear.show(); panel('tour'); } }, reduced() ? 300 : 1700);
+    build(!reduced()); sizeClock(); placeClock(); meter = slow || reduced() ? null : { t: 0, n: 0 }; stat = { n: 0, max: 0, long: 0 }; openedAt = performance.now(); forget(); gear.hide(); gear.show(); clearTimeout(tourTm); if (fresh()) tourTm = setTimeout(function () { if (isOpen() && !paneled() && !saving && !np) { gear.show(); panel('tour'); } }, reduced() ? 300 : 1700);
     clearInterval(iv); iv = setInterval(clockTick, 1000); try { ov.focus({ preventScroll: true }); } catch (e) { } start();
   }
   function replay() { if (!live) return; panel(null); if (reduced()) return; stop(); build(true); start(); }
-  /* ── 방문 기록 ── 홈의 다른 창(index.html 의 usanHist)과 같은 usanOverlay 표시를 쓴다 → 새로 고침 뒤 남은 표시도 그쪽에서 함께 지운다 */
-  var stacked = false, skipPop = 0;
-  function inHist() { try { return !!history.state && history.state.usanOverlay === 'ambient'; } catch (e) { return false; } }
-  function histPush() { try { history.pushState({ usanOverlay: 'ambient' }, ''); stacked = true; } catch (e) { stacked = false; } }
-  function histDrop(byBack) { var s = stacked; stacked = false; if (s && !byBack && inHist()) { skipPop++; try { history.back(); } catch (e) { skipPop--; } } }
-  on(w, 'popstate', function () {
-    if (skipPop) { skipPop--; if (isOpen() && !inHist()) histPush(); return; }   /* ✕ 로 닫으며 스스로 되감은 칸. 그새 다시 열었으면 새로 쌓는다 */
-    if (isOpen() && !inHist()) close(true);
-  });
+  /* 뒤로 가기(창 하나만 닫기)는 assets/shell/usn-back.js 가 맡는다. 여기서 방문 기록을 쌓지 않는다 */
   /* 주소로 바로 들어온 경우: 지금 칸을 홈 주소로 바꾸고 그 위에 연다 */
   function direct() { if (location.hash !== '#ambient') return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } open(); }
   on(w, 'hashchange', direct);
 
-  function close(byBack) { if (!isOpen()) return; histDrop(byBack === true); forget(); stop(); panel(null); gear.hide(); clearTimeout(tourTm); clearInterval(iv); ov.hidden = true; toastEl.hidden = true; d.body.style.overflow = ''; save(); live = null; try { if (prevFocus && prevFocus.offsetParent) prevFocus.focus({ preventScroll: true }); } catch (e) { } }
+  function close() { if (!isOpen()) return; forget(); stop(); panel(null); gear.hide(); clearTimeout(tourTm); clearInterval(iv); ov.hidden = true; toastEl.hidden = true; d.body.style.overflow = ''; save(); live = null; try { if (prevFocus && prevFocus.offsetParent) prevFocus.focus({ preventScroll: true }); } catch (e) { } }
   function panel(which) {
     if (!tour.hidden && which !== 'tour') seen();
     ctl.hidden = which !== 'ctl'; menu.hidden = which !== 'menu'; tour.hidden = which !== 'tour';
@@ -649,7 +641,7 @@
   ['hdrAmb', 'ambientBtn'].forEach(function (id) { var b = d.getElementById(id); if (b) on(b, 'click', open); });
 
   direct();
-  w.UsanAmbient = { open: open, close: close, sync: sync };
+  w.UsanAmbient = { open: open, close: close, panel: panel, sync: sync };
   sync();
   fetch(new URL('../hud-config.json', BASE).href, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (c) { if (c.ambientHideMs >= 1000) gear.hideMs(c.ambientHideMs); }).catch(function () { });   /* 숨김 시간은 공용 설정 한 곳에서 */
   function ready(map) { if (known) return; learn(map); known = true; swatches(); if (wantOpen) { wantOpen = false; open(); } }
