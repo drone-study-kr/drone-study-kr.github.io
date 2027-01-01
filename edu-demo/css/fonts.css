@@ -1,0 +1,18 @@
+/* tools/build_fonts.py 가 만든다. 화면에 쓰는 글자만 담았다. Pretendard, Hahmlet, Noto Sans/Serif CJK (SIL OFL 1.1) */
+@font-face{font-family:"Edu Ko Latin";src:url("../fonts/sans-ko.woff2?v=1.0") format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+20-7E,U+B0,U+B1,U+D7,U+2212,U+100-17F}
+@font-face{font-family:"Edu Ko";src:url("../fonts/sans-ko.woff2?v=1.0") format("woff2");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Edu Title Ko";src:url("../fonts/title-ko.woff2?v=1.0") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Edu ja";src:url("../fonts/sans-ja-400.woff2?v=1.0") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Edu ja";src:url("../fonts/sans-ja-700.woff2?v=1.0") format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Edu Title ja";src:url("../fonts/title-ja.woff2?v=1.0") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Edu tw";src:url("../fonts/sans-tw-400.woff2?v=1.0") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Edu tw";src:url("../fonts/sans-tw-700.woff2?v=1.0") format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Edu Title tw";src:url("../fonts/title-tw.woff2?v=1.0") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Edu cn";src:url("../fonts/sans-cn-400.woff2?v=1.0") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Edu cn";src:url("../fonts/sans-cn-700.woff2?v=1.0") format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Edu Title cn";src:url("../fonts/title-cn.woff2?v=1.0") format("woff2");font-weight:600;font-display:swap}
+:root{--sans:"Edu Ko","Edu ja","Edu tw","Edu cn",sans-serif;--disp:"Edu Title Ko","Edu Ko",serif}
+:lang(ja){--sans:"Edu Ko Latin","Edu ja","Edu Ko",sans-serif;--disp:"Edu Title ja","Edu Title Ko","Edu ja",serif}
+:lang(zh-TW){--sans:"Edu Ko Latin","Edu tw","Edu Ko",sans-serif;--disp:"Edu Title tw","Edu Title Ko","Edu tw",serif}
+:lang(zh-CN){--sans:"Edu Ko Latin","Edu cn","Edu Ko",sans-serif;--disp:"Edu Title cn","Edu Title Ko","Edu cn",serif}
+body,button,input,.btn[lang]{font-family:var(--sans)}
