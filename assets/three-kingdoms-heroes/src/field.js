@@ -1,20 +1,40 @@
 // 호로관 전장: 땅, 산줄기, 관문, 두 군대, 깃발, 흙먼지, 늦은 오후의 하늘
 import { T } from './index.js';
 import { uber } from './materials.js';
-import { gh, RIDERS, ss, cl, mix, CLASH } from './battle.js';
+import { gh, ss, mix } from './battle.js';
 const rnd = s => () => (s = s * 16807 % 2147483647) / 2147483647, GATE_Z = -128;
-export const SUN = new T.Vector3(-.62, .44, .52).normalize();
+export const SUN = new T.Vector3(-.162, .286, -.965).normalize();
 const SKYF = `uniform vec3 sun; float h2(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); } float ns(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y); } float fb(vec2 p){ float a = 0., w = .5; for (int i = 0; i < 5; i++) { a += ns(p) * w; p = p * 2.03 + 7.1; w *= .5; } return a; }
-vec3 sky(vec3 d){ float y = max(d.y, 0.); vec3 c = mix(vec3(.80,.66,.50), vec3(.36,.47,.62), smoothstep(0., .42, y)); c = mix(c, vec3(.20,.31,.48), smoothstep(.35, 1., y)); float s = max(dot(d, sun), 0.); c += vec3(1.,.72,.42) * (pow(s, 7.) * .34 + pow(s, 90.) * .55); vec2 q = d.xz / (d.y + .16); float k = fb(q * .85 + vec2(3., 1.)) * smoothstep(.02, .18, d.y); float m = smoothstep(.46, .78, k); c = mix(c, mix(vec3(.62,.56,.52), vec3(1.,.92,.80), fb(q * 1.9 + 4.)), m * .72); return c; }`;
-export const FOG = new T.Color(.70, .585, .455);
+vec3 sky(vec3 d){ float y = max(d.y, 0.); vec3 c = mix(vec3(1.12,.55,.25), vec3(.165,.245,.36), smoothstep(0., .42, y)); c = mix(c, vec3(.105,.17,.32), smoothstep(.35, 1., y)); float s = max(dot(d, sun), 0.); c += vec3(1.,.34,.079) * (pow(s, 6.) * .54 + pow(s, 95.) * 3.6 + 11. * smoothstep(.99964,.99981,s)); vec2 q = d.xz / (y + .16); float k = fb(q * .85 + vec2(3., 1.)) * smoothstep(.02, .18, d.y); float m = smoothstep(.46, .78, k); c = mix(c, mix(vec3(.62,.56,.52), vec3(1.,.92,.80), fb(q * 1.9 + 4.)), m * .52); return c; }`;
+export const FOG = new T.Color(.58, .36, .205);
 export function makeSky() { return new T.Mesh(new T.SphereGeometry(420, 40, 20), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, uniforms: { sun: { value: SUN } }, vertexShader: 'varying vec3 v; void main(){ v = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: `varying vec3 v; ${SKYF} void main(){ gl_FragColor = vec4(sky(normalize(v)), 1.); \n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n }` })); }
-export function skyEnv(r) { const s = new T.Scene(), m = new T.Mesh(new T.SphereGeometry(20, 32, 16), new T.ShaderMaterial({ side: T.BackSide, uniforms: { sun: { value: SUN } }, vertexShader: 'varying vec3 v; void main(){ v = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `varying vec3 v; ${SKYF} void main(){ vec3 d = normalize(v); vec3 c = d.y > 0. ? sky(d) : mix(vec3(.42,.33,.24), vec3(.20,.15,.11), smoothstep(0., -.6, d.y)); gl_FragColor = vec4(c, 1.); }` })); s.add(m); const k = new T.Mesh(new T.SphereGeometry(1.6, 16, 8), new T.MeshBasicMaterial({ color: new T.Color(16, 11.5, 7) })); k.position.copy(SUN).multiplyScalar(14); s.add(k); const p = new T.PMREMGenerator(r), t = p.fromScene(s, .02).texture; p.dispose(); return t; }
+export function skyEnv(r) { const s = new T.Scene(), m = new T.Mesh(new T.SphereGeometry(20, 32, 16), new T.ShaderMaterial({ side: T.BackSide, uniforms: { sun: { value: SUN } }, vertexShader: 'varying vec3 v; void main(){ v = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: `varying vec3 v; ${SKYF} void main(){ vec3 d = normalize(v); vec3 c = d.y > 0. ? sky(d) : mix(vec3(.55,.375,.21), vec3(.14,.11,.10), smoothstep(0., .6, -d.y)); gl_FragColor = vec4(c, 1.); }` })); s.add(m); const k = new T.Mesh(new T.SphereGeometry(1.03, 16, 8), new T.MeshBasicMaterial({ color: new T.Color(23, 12, 4.8) })); k.position.copy(SUN).multiplyScalar(14); s.add(k);
+  // 해 반대쪽의 밝은 구름 띠가 금속에 길게 비친다.
+  const bank = new T.Mesh(new T.PlaneGeometry(18, 3.6),
+    new T.MeshBasicMaterial({ color: new T.Color(2.35, 2.46, 2.65) }));
+  bank.position.set(4, 4, 12); bank.lookAt(0, 0, 0); s.add(bank);
+  const p = new T.PMREMGenerator(r), t = p.fromScene(s, .02).texture; p.dispose(); return t; }
 function groundTex(seed, S = 512) { const c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), R = rnd(seed); g.fillStyle = '#8f7a5c'; g.fillRect(0, 0, S, S); const dot = (x, y, r, col) => { for (const dx of [0, S, -S]) for (const dy of [0, S, -S]) { if (x + dx < -r || x + dx > S + r || y + dy < -r || y + dy > S + r) continue; g.fillStyle = col; g.beginPath(); g.ellipse(x + dx, y + dy, r, r * .7, 0, 0, 7); g.fill(); } }; for (let i = 0; i < 260; i++) dot(R() * S, R() * S, 12 + R() * 46, `rgba(${R() > .5 ? '164,142,108' : '92,74,54'},.06)`); for (let i = 0; i < 5200; i++) { const v = R(); dot(R() * S, R() * S, .5 + R() * 1.7, v > .6 ? 'rgba(190,168,132,.38)' : 'rgba(62,48,34,.34)'); } for (let i = 0; i < 90; i++) dot(R() * S, R() * S, 2 + R() * 3.4, 'rgba(120,108,92,.55)'); for (let i = 0; i < 900; i++) { const x = R() * S, y = R() * S, a = R() * 6.28, l = 3 + R() * 8; g.strokeStyle = R() > .5 ? 'rgba(150,132,80,.34)' : 'rgba(74,62,38,.34)'; g.lineWidth = .9; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; }
 function terrain(low) {
   const n = low ? 110 : 170, L = 420, g = new T.PlaneGeometry(1, 1, n, n), p = g.attributes.position, uv = g.attributes.uv, col = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const w = q => Math.sign(q) * (Math.abs(q) ** 1.9) * L / 2, x = w(p.getX(i) * 2), z = w(p.getY(i) * 2) + 8; p.setXYZ(i, x, gh(x, z), z); uv.setXY(i, x / 5.2, z / 5.2); const m = ss(62, 120, Math.abs(x)), road = Math.exp(-(((x + 2 * Math.sin(z * .03)) / 7) ** 2)), v = .5 + .5 * Math.sin(x * .07 + Math.sin(z * .05) * 2) * Math.cos(z * .06 + 1); const k = mix(1.0 + .12 * road, .70 + .16 * Math.sin(x * .33 + z * .21) * Math.sin(z * .41), m), gr = .20 * v * (1 - road) + m * .25; col.set([k * (1 - gr * .55), k * (1 - gr * .10), k * (1 - gr * .55)], i * 3); } g.setAttribute('color', new T.BufferAttribute(col, 3)); { const ix = g.index.array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i]; ix[i] = ix[i + 1]; ix[i + 1] = t; } } g.computeVertexNormals();
-  const map = groundTex(5), m = new T.MeshStandardMaterial({ map, bumpMap: map, bumpScale: 2.2, vertexColors: true, roughness: .96, metalness: 0, envMapIntensity: .55 }); m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 g1 = texture2D(map, vMapUv), g2 = texture2D(map, vMapUv * .137 + .31); diffuseColor.rgb *= g1.rgb * mix(.72, 1.34, g2.r * 1.1);'); }; const o = new T.Mesh(g, m); o.receiveShadow = true; o.frustumCulled = false; return o;
+  const map = groundTex(5), m = new T.MeshStandardMaterial({ map, bumpMap: map, bumpScale: 3.1, vertexColors: true, roughness: .96, metalness: 0, envMapIntensity: .46 }); m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', 'vec4 g1 = texture2D(map, vMapUv), g2 = texture2D(map, vMapUv * .137 + .31); diffuseColor.rgb *= g1.rgb * mix(.72, 1.34, g2.r * 1.1);'); }; const o = new T.Mesh(g, m); o.receiveShadow = true; o.frustumCulled = false; return o;
 }
-function ridges() { const g = new T.Group(); for (const [z0, h, c, sd] of [[-215, 62, .30, 3], [-300, 96, .55, 8]]) { const n = 130, pos = [], ix = []; for (let i = 0; i <= n; i++) { const x = (i / n - .5) * 760, e = h * (.42 + .30 * Math.sin(x * .013 + sd) + .18 * Math.sin(x * .031 + sd * 2) + .10 * Math.sin(x * .083 + sd) + .05 * Math.sin(x * .21)); pos.push(x, -6, z0 + 30, x, Math.max(4, e), z0); if (i < n) { const a = i * 2; ix.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } } const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); q.setIndex(ix); q.computeVertexNormals(); g.add(new T.Mesh(q, new T.MeshBasicMaterial({ color: new T.Color(.27, .29, .34).lerp(FOG, c * .8), fog: false }))); } return g; }
+// 부피 안개의 태양 방향 산란을 먼 산 표면에 근사한다. 추가 화면 버퍼는 없다.
+function ridgeMaterial(color) {
+  const m = new T.MeshBasicMaterial({ color, fog: false });
+  m.onBeforeCompile = s => {
+    s.uniforms.sun = { value: SUN };
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 ridgeRay;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nridgeRay = (modelMatrix * vec4(position, 1.)).xyz - cameraPosition;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 ridgeRay; uniform vec3 sun;')
+      .replace('#include <opaque_fragment>', `
+        float s = max(dot(normalize(ridgeRay), sun),0.);
+        outgoingLight += vec3(1.,.425,.135) * (.22 * pow(s, 12.) + 1.62 * pow(s, 128.));
+        #include <opaque_fragment>`);
+  };
+  return m;
+}
+function ridges() { const g = new T.Group(); for (const [z0, h, c, sd] of [[-215, 62, .30, 3], [-300, 96, .55, 8]]) { const n = 130, pos = [], ix = []; for (let i = 0; i <= n; i++) { const x = (i / n - .5) * 760, e = h * (.42 + .30 * Math.sin(x * .013 + sd) + .18 * Math.sin(x * .031 + sd * 2) + .10 * Math.sin(x * .083 + sd) + .05 * Math.sin(x * .21)); pos.push(x, -6, z0 + 30, x, Math.max(4, e), z0); if (i < n) { const a = i * 2; ix.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } } const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); q.setIndex(ix); q.computeVertexNormals(); g.add(new T.Mesh(q, ridgeMaterial(new T.Color(.155, .18, .215).lerp(FOG, c * .8)))); } return g; }
 // 군중: 두 단계 모형을 인스턴스로. 숨쉬기와 창의 흔들림은 정점 셰이더가 맡는다
 function crowd(geo, mat, list, time) {
   const m = mat.clone(); m.onBeforeCompile = s => { mat.onBeforeCompile(s); s.uniforms.uT = time; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nuniform float uT; attribute vec2 iP;').replace('vMat = _mat;', 'vMat = _mat; { float w = smoothstep(.7, 1.5, transformed.y), a = uT * (1.1 + iP.y * .5) + iP.x; transformed.x += sin(a) * .022 * w; transformed.y += sin(a * 1.7) * .010 * w; float sp = smoothstep(1.55, 2.6, transformed.y); transformed.x += sin(a * 1.3 + 1.) * .10 * sp; transformed.z += cos(a * 1.1) * .07 * sp; }'); }; m.customProgramCacheKey = () => 'tkh-crowd';
@@ -34,13 +54,83 @@ export async function makeField({ pack, detail, low }) {
   const ng = low ? 700 : 2000, tg = new T.BufferGeometry(), tp = [], tn = []; for (let b = 0; b < 5; b++) { const a = b * 1.257, r = .05, x = Math.cos(a) * r, z = Math.sin(a) * r, w = .012; tp.push(x - z * .25 - w, 0, z, x + w, 0, z, x * 3.2, .20 + b % 2 * .09, z * 3.2); tn.push(0, 1, 0, 0, 1, 0, 0, 1, 0); } tg.setAttribute('position', new T.Float32BufferAttribute(tp, 3)); tg.setAttribute('normal', new T.Float32BufferAttribute(tn, 3)); const tuft = new T.InstancedMesh(tg, new T.MeshStandardMaterial({ color: 0xa08c56, roughness: 1, side: T.DoubleSide }), ng), M = new T.Matrix4(), q = new T.Quaternion(); for (let i = 0; i < ng; i++) { const a = R() * 6.28, d = 5 + 46 * Math.sqrt(R()), x = Math.cos(a) * d, z = Math.sin(a) * d * 1.15 + 6, s = .7 + R() * 1.3; M.compose(new T.Vector3(x, gh(x, z) - .01, z), q.setFromAxisAngle(new T.Vector3(0, 1, 0), R() * 6.28), new T.Vector3(s, s, s)); tuft.setMatrixAt(i, M); } tuft.frustumCulled = false; scene.add(tuft);
   return { group: scene, time, mat, soldiers: near.length + far.length };
 }
-// 흙먼지: 말발굽이 지나간 자리에서 피어올라 바람에 밀린다. 시각만으로 정해지므로 시간축을 옮겨도 같다
-export function makeDust(B, low) {
-  const per = low ? 34 : 64, cl_ = low ? 8 : 14, N = RIDERS.length * per + CLASH.length * 0 + cl_ * 2, pos = new Float32Array(N * 3), dat = new Float32Array(N * 3), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('d', new T.BufferAttribute(dat, 3)); const R = rnd(31), seed = Array.from({ length: N }, () => [R(), R(), R(), R()]);
-  const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { px: { value: 800 }, c: { value: new T.Color(.58, .46, .33) } }, vertexShader: 'attribute vec3 d; uniform float px; varying vec2 a; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.); gl_Position = projectionMatrix * p; gl_PointSize = min(d.x * px / max(-p.z, .1), px * .55); a = vec2(d.y * smoothstep(.5, 2.2, -p.z), d.z); }', fragmentShader: 'uniform vec3 c; varying vec2 a; float h(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y); } void main(){ vec2 q = gl_PointCoord - .5; float r = length(q) * 2., k = n(q * 5. + a.y * 40.) * .6 + n(q * 11. + a.y * 17.) * .4; float v = smoothstep(1., .15, r + (k - .5) * .7) * a.x; if (v < .004) discard; gl_FragColor = vec4(c * (1.05 - q.y * .35), v); \n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n }' });
-  const o = new T.Points(g, m); o.frustumCulled = false; o.renderOrder = 4; const S = {}, life = 2.6;
-  o.userData.tick = (t, px) => { m.uniforms.px.value = px; let n = 0; for (const id of RIDERS) for (let i = 0; i < per; i++, n++) { const s = seed[n], off = (i + s[0] * .6) / per * life, k = Math.floor((t - off) / life), tb = k * life + off, age = t - tb; B.at(id, Math.max(0, tb), S); const v = S.v, on = tb >= 0 ? cl((v - 1.2) / 7) : 0, a = age / life, side = s[1] - .5; pos[n * 3] = S.x - Math.sin(S.h) * (.9 * s[2] - .2) + Math.cos(S.h) * side * .9 + age * (.55 + side) ; pos[n * 3 + 1] = S.y + .08 + (1 - Math.exp(-age * 1.5)) * (.25 + s[3] * .75) * (.5 + on); pos[n * 3 + 2] = S.z - Math.cos(S.h) * (.9 * s[2] - .2) - Math.sin(S.h) * side * .9 - age * .25; dat[n * 3] = (.35 + a * 1.9) * (.6 + s[3] * .6) * (.6 + on * .6); dat[n * 3 + 1] = on * .34 * Math.min(1, age * 9) * (1 - a) ** 1.6; dat[n * 3 + 2] = s[0]; }
-    for (; n < N; n++) { const s = seed[n], w = 9 + s[0] * 8, a = ((t + s[1] * w) % w) / w; pos[n * 3] = -40 + 90 * a + s[2] * 20; pos[n * 3 + 2] = -30 + s[3] * 70; pos[n * 3 + 1] = .8 + s[0]; dat[n * 3] = 7 + s[0] * 7; dat[n * 3 + 1] = .055 * Math.sin(a * Math.PI); dat[n * 3 + 2] = s[2]; } g.attributes.position.needsUpdate = g.attributes.d.needsUpdate = true; }; return o;
+// 발 디딤과 차고 나갈 때를 구분한다. 입자는 시각으로 직접 복원하며 한 버퍼를 재사용한다.
+export function makeDust(hits, low) {
+  const cap = low ? 200 : 420, burst = low ? 5 : 10, life = 1.75;
+  const g = new T.BufferGeometry();
+  const pos = new T.BufferAttribute(new Float32Array(cap * 3), 3);
+  const data = new T.BufferAttribute(new Float32Array(cap * 4), 4);
+  g.setAttribute('position', pos);
+  g.setAttribute('d', data);
+  const R = rnd(31);
+  for (const step of hits) {
+    step.seeds = Array.from({length: burst}, () => [R(), R(), R(), R()]);
+    step.y = gh(step.x, step.z);
+  }
+  const m = new T.ShaderMaterial({
+    transparent: true, depthWrite: false,
+    uniforms: { sun: { value: SUN }, px: { value: 1 } },
+    vertexShader: `attribute vec4 d; uniform vec3 sun; uniform float px; varying vec4 a;
+      void main(){
+        vec4 p = modelViewMatrix * vec4(position,1.);
+        gl_Position = projectionMatrix * p;
+        gl_PointSize = clamp(d.x * px / max(-p.z,.1), 1., px * .5);
+        float phase = max(0., dot(normalize(position - cameraPosition), sun));
+        a = vec4(d.y * smoothstep(.32,1.7,-p.z), d.z, d.w, pow(phase,4.));
+      }`,
+    fragmentShader: `varying vec4 a;
+      float h(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1))) * 43758.5453); }
+      float n(vec2 p){
+        vec2 i = floor(p), f = fract(p);
+        f = f*f*(3.-2.*f);
+        return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);
+      }
+      void main(){
+        vec2 q = gl_PointCoord - .5;
+        float k = n(q * 5. + a.y * 40.) * .62 + n(q * 11. + a.y * 17.) * .38;
+        float r = length(q) * 2.;
+        float v = (1. - smoothstep(.05,1.,r + (k-.5)*.54)) * a.x * (1.-smoothstep(.82,1.,r));
+        if (v < .004) discard;
+        vec3 dust = mix(vec3(.56,.32,.144),vec3(1.38,.73,.255),a.w);
+        gl_FragColor = vec4(mix(dust * (1.13 - q.y * .48),vec3(.11,.057,.024),a.z), v);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  });
+  const o = new T.Points(g, m);
+  o.frustumCulled = false;
+  o.renderOrder = 4;
+  o.userData.tick = (t, px) => {
+    m.uniforms.px.value = px;
+    let count = 0;
+    for (let j = hits.length - 1; j >= 0 && count < cap; j--) {
+      const hit = hits[j];
+      if (hit.start > t) continue;
+      if (t - hit.start > life + .7) break;
+      const power = ss(1.25, 8, hit.v) * .56 + .44;
+      const c = Math.cos(hit.h), s = Math.sin(hit.h);
+      for (let i = 0; i < burst && count < cap; ++i) {
+        const [a,b,d,e] = hit.seeds[i], grit = i >= burst * .6;
+        const age = t - (i % 2 ? hit.end : hit.start);
+        const u = age / (life * (.52 + .48 * a));
+        if (age < 0 || u >= 1) continue;
+        const side = (b - .5) * (.11 + age * 1.7);
+        const back = power * (.1 + d) * (grit ? 2.6 * age : .75 * (1 - Math.exp(-age * 3.8)));
+        const x = hit.x + c * side - s * back - age * .46;
+        const z = hit.z - s * side - c * back + age * .24;
+        const height = grit ? .025 + (.8 + 2.1 * e) * age * power - 4.9 * age * age
+          : .046 + (1 - Math.exp(-age * 2.1)) * (.2 + e * .79) * power;
+        if (height < 0) continue;
+        const size = grit ? .013 + d * .033 : (.21 + u * 2.15) * (.78 + .56 * e);
+        const alpha = grit ? .93 : .68 * power * ss(0,.035,age) * (1 - u) ** 1.7;
+        pos.setXYZ(count, x, hit.y + height, z);
+        data.setXYZW(count++, size, alpha, d, grit ? 1 : 0);
+      }
+    }
+    g.setDrawRange(0, count);
+    pos.needsUpdate = data.needsUpdate = true;
+  };
+  return o;
 }
 // 쇠붙이가 부딪칠 때 튀는 작은 불똥(0.25초). 빛나는 검기는 쓰지 않는다
 export function makeSparks(B) { const K = 14, pos = new Float32Array(K * 6), g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); const m = new T.LineBasicMaterial({ color: new T.Color(3.2, 2.1, 1.0), transparent: true, opacity: 0, depthWrite: false }), o = new T.LineSegments(g, m); o.frustumCulled = false; const R = rnd(5), sd = Array.from({ length: K }, () => [R() - .5, R() * .9 - .1, R() - .5]); o.userData.tick = t => { const e = B.ev.find(e => e.k !== 'feint' && t >= e.t && t < e.t + .22); o.visible = !!e; if (!e) return; const u = t - e.t; m.opacity = (1 - u / .22) * .9; sd.forEach((s, i) => { for (const [j, v] of [[0, u], [3, u + .018]]) { pos[i * 6 + j] = e.p.x + s[0] * 4.6 * v; pos[i * 6 + j + 1] = e.p.y + s[1] * 3.8 * v - 4.9 * v * v; pos[i * 6 + j + 2] = e.p.z + s[2] * 4.6 * v; } }); g.attributes.position.needsUpdate = true; }; return o; }
