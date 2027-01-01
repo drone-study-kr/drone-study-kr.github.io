@@ -79,6 +79,7 @@ SPEC = {
     'H07': ('멍 때리기 시계 단추 4개 360×780 잘림 0px', r'^H07'),
     'H08': ('로딩 화면은 승인한 확정본(assets/usannote-loader.js v3.3) 그대로', r'^H08'),
     'H09': ('홈 통합 연표: 공개 작품 전부(scripts/build_home_timeline.py), 막대·범위 목록 색 = theme-map.json 6색, 범위는 줄 오른쪽 끝의 단추 하나와 아래로 열리는 세로 목록, 이름 잘림 0, 눈금은 BC/AD, 5개국어', r'^H09'),
+    'H10': ('홈 모서리: 카드 12px, 버튼·입력 8px, 칩·배지 999px, 원형 아이콘 50%. 7~18px 예외 0', r'^H10'),
     'C01': ('작품 색 = 인트로·아웃트로 색: theme-map.json, 홈 카드, 404, 작품 화면, usannote_ 영상 파일 이름', r'^C01'),
     'M01': ('지도와 3D 영상 지도: 육지 위의 배 0척', r'^M01'),
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
@@ -932,6 +933,28 @@ def axis_bad(root, d, l):
     return ['%s: %s' % (l, x) for x in bad]
 
 
+RADIUS_KEEP = re.compile(r'brand-mark|bm-svg|hs-stage|ft-logo|hdr-|hdrCapsule|hdrBook')   # 로고와 머리글 ⚙ 묶음은 제 모양이 따로 있다(H04 · S26)
+RADIUS_JS = r"""
+() => {
+  const want = { '12px': '.card.acc, .c34-thumb, .mtl-card, .ad-slot, .trk-menu, .theme-pop, .filter-pop, .axis-tip', '8px': '.hero-btn, .mw3-all, .ft-act, .ft-sns-a, #toTopBtn, .cf-open, .trk-opt, .theme-pop .thm, .theme-pop .lng, .fopt, .mp-btn-open, .mp-btn-close', '999px': '.hero-badge, .plainbar .cnt, .ft-check, .cf-chip, .trk-now, .pb-actions', '50%': '.bm-btn, .trk-dot' }, bad = new Set();
+  for (const r in want) for (const e of document.querySelectorAll(want[r])) { const c = getComputedStyle(e); for (const k of ['borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius']) if (c[k] !== r) { bad.add('.' + [...e.classList].slice(0, 2).join('.') + (e.id && !/^card-/.test(e.id) ? '#' + e.id : '') + ' ' + c[k] + ' ≠ ' + r); break; } }
+  return [...bad];
+}
+"""
+
+
+def radius_bad(root):
+    """H10 코드: index.html 에 적힌 7~18px 모서리는 카드 12px 과 버튼 8px 뿐이다"""
+    s, bad = open(os.path.join(root, 'index.html'), encoding='utf-8').read(), []
+    for m in re.finditer(r'(?<![-\w])border(?:-(?:top|bottom)-(?:left|right))?-radius\s*:\s*([^;}"\']+)', s):
+        odd = [x for x in re.findall(r'(?<![\d.])([\d.]+)px', m.group(1)) if 7 <= float(x) <= 18 and float(x) not in (8, 12)]
+        a = s.rfind('{', 0, m.start())
+        sel = re.split(r'[{}>]\s*|\*/', s[max(0, a - 400):a])[-1].strip()
+        if odd and not RADIUS_KEEP.search(sel):
+            bad.append('index.html:%d %s %s' % (s.count('\n', 0, m.start()) + 1, sel[-60:], m.group(1).strip()))
+    return bad
+
+
 def axis_static(R, root):
     """H09 자료: assets/home-timeline.json = 지금 공개된 작품"""
     import build_home_timeline as HT
@@ -1528,11 +1551,11 @@ def loader_spec(root, R):
 
 
 async def home_spec(pw, args, R, base):
-    """홈에만 있는 확정 규격 H01~H07 · H09. 360×780 휴대폰, 5개국어"""
+    """홈에만 있는 확정 규격 H01~H07 · H09 · H10. 360×780 휴대폰, 5개국어"""
     from PIL import Image
     tag = '메인 (index.html)'
     b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
-    word, clock, turn, genre, line, found, text, H = [], [], [], [], [], [], None, None
+    word, clock, turn, genre, line, corner, found, text, H = [], [], [], [], [], [], [], None, None
     try:
         for l in LANGS:
             c = await b.new_context(viewport=dict(width=360, height=780), locale='ko-KR', is_mobile=True, has_touch=True)
@@ -1561,6 +1584,8 @@ async def home_spec(pw, args, R, base):
             else:
                 H['arrow'] += [x for x in d['arrow'] if x not in H['arrow']]
             line += axis_bad(args.root, await p.evaluate(AXIS_JS), LANG_KO[l])
+            if l == 'ko':
+                corner = radius_bad(args.root) + await p.evaluate(RADIUS_JS)
             try:
                 await p.evaluate("() => document.getElementById('hdrAmb').click()")
                 await p.wait_for_timeout(500)
@@ -1614,6 +1639,7 @@ async def home_spec(pw, args, R, base):
     put('H06', H['share'] and '목록 카드에 공유 버튼 %d개' % len(H['share']), '목록 카드 공유 버튼 0', H['share'], '' if H['share'] else '카드 %d장' % H['cards'])
     put('H07', clock and '멍 때리기 시계 단추 잘림 %d건' % len(clock), '멍 때리기 시계 단추 4개 잘림 0px', clock, '360×780, 설정을 연 직후 스크롤 없이 보이는지 5개국어로 잽니다.', cs)
     put('H09', line and '통합 연표 위반 %d건' % len(line), '통합 연표: 작품 전부 · 장르 6색 · 범위 단추 하나와 세로 목록 · 잘림 0 · BC/AD', line, '360×780, 5개국어')
+    put('H10', corner and '홈 모서리 규격 위반 %d건' % len(corner), '홈 모서리: 카드 12 · 버튼 8 · 칩·배지 999 · 원형 50%', corner)
     put('S11', turn and '⚙ 자리·누르기·회전 위반 %d건' % len(turn), '⚙ 자리·누르기·회전 정상', turn, '한 번 = 펼침, 설정 · × 한 번 = 접기 · 열면 반시계, 접으면 시계 방향으로 제자리')
     put('S26', menu and '홈 ⚙ 메뉴 위반 %d건' % len(menu), '홈 ⚙ 메뉴: 가로 한 줄 잘림 0px · 겹침 0px · 칸 40px 이상, × 한 번 · 바깥 · 뒤로 가기로 닫힘', menu, '일곱 화면 × 5개국어')
     put_find(R, tag, found)
@@ -3041,7 +3067,7 @@ async def run_browser(R, args, base, pages):
                     await asyncio.wait_for(home_spec(pw, args, T, base), 480)
                     R.rows += T.rows; R.img.update(T.img)
                 except Exception as e:
-                    R.add('규격', YEL, '메인 (index.html)', '홈 규격 H01~H07 · H09 를 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+                    R.add('규격', YEL, '메인 (index.html)', '홈 규격 H01~H07 · H09 · H10 를 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
         await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[cspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
         if args.spec:
             return {}
@@ -4556,7 +4582,7 @@ def selftest(args):
     w('assets/shell/usn-shell.css', '\nhtml.usn .usn-wm.usn-wm{ position:absolute; bottom:var(--usn-wb); border:0; background:transparent; transition:none; translate:none; }')
     li = lambda n: '<li data-bm="%s"><a href="%s.html"><h3>%s</h3></a></li>' % (n, n, n)
     w('index.html', head % '메인' + '''<div id="brandLocal">우산노트</div><button id="langPill"><style>#langPill::after{content:"";width:0;height:0;border:4px solid transparent;border-top:5px solid #000}</style>언어</button>
-<select id="oldsel"><option>가</option></select><div class="card acc" data-bm="k1"><button aria-label="공유하기">↗</button></div>
+<style>.badround{border-radius:13px}</style><select id="oldsel"><option>가</option></select><div class="card acc" data-bm="k1"><button aria-label="공유하기">↗</button></div>
 <div id="sci3"><ul>''' + li('dup1') + li('b') + '</ul></div><span id="sci3N">7편</span><div id="mus3"><ul>' + li('dup1') + '</ul></div><span id="mus3N">1편</span><span id="mw3N">1</span>' + '''
 <nav id="axis" style="position:relative;width:300px;height:30px"><a data-bm="bad-map"><b class="ax-name" style="display:block;width:30px;overflow:hidden;white-space:nowrap">아주 긴 작품 이름</b><i style="position:absolute;left:100px;width:40px;height:5px;background:#123456"></i></a><span>500</span></nav><div id="trackPanel"><button id="trackNow" data-trk="all" style="height:30px;padding:0">통합</button><div id="trackMenu"><button class="trk-opt" data-trk="all" style="height:20px;padding:0"><span class="trk-dot"></span>통합</button></div></div>
 <button data-sub="wars" data-mark-theme="world" style="display:none">w</button><button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
@@ -4661,6 +4687,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '홈 한 줄 없음': r'메인.*가로 한 줄 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S18 홈': r'메인.*\[S18\].*⚙ 가 없음', 'S12 셸': r'\[S12\].*usn-shell\.js: 서명', 'S18 작품': r'나쁜 스페셜.*\[S18\].*위 40 · 오른쪽 60', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 언어 칸에 ▾',
             'H09 화면': r'메인.*\[H09\].*한국어: 막대 bad-map: 색 #123456 ≠ #56779B.*한국어: 이름 잘림 "아주 긴 작품 이름" \d+px.*한국어: 눈금 500', 'H09 범위': r'메인.*\[H09\].*한국어: 범위 단추 높이 30px < 40px.*한국어: 범위 단추에 색 점이나 ▾ 가 없음.*한국어: 범위 항목 "통합" 높이 20px.*한국어: 범위 목록: 바깥 누르기 뒤에도 닫히지 않음', 'H09 자료': r'사이트 전체\|\[H09\].*bad-map: 기간을 찾지 못함',
+            'H10': r'메인.*\[H10\].*badround 13px.*\.card\.acc 0px ≠ 12px',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             'S27': r'\[S27\] 바로 재생되지 않는 추천 영화 3건.*lost: 재생할 영상 ID 가 없음.*검색 결과로 나가는 링크.*없는 이름 gone', 'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'\[S25\] 화면의 서명 글씨가.*relics/index\.html 390×844: 글씨 색 rgb\(243, 227, 184\)', 'S28 화면': r'\[S28\].*화면\).*relics/index\.html 1440×900: 글자 "usannote\.com" #wm', 'S28 코드': r'\[S28\].*파일\).*relics/index\.html:\d+ 왼쪽 아래 자리 #wm', 'S28 따로 그림': r'\[S28\].*crusades-3d\.html:\d+ 서명을 따로 그림', 'S28 PDF': r'\[S28\].*old\.pdf: 왼쪽 아래 글자 표시 · 1쪽|\[S28\] 확인하지 못한 출력물.*old\.pdf', 'S28 공유 그림': r'\[S28\].*assets/og/old\.jpg: 왼쪽 아래에 옛 글자 표시', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S30': r'규격\|red\|나쁜 지도.*\[S30\] 카메라 고정이 없음', 'S31': r'규격\|red\|나쁜 지도.*\[S31\] 사진 저장·녹화가 없음', 'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S26': r'메인.*\[S26\].*× 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
@@ -4729,7 +4756,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H09, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S30 과 사진·녹화 S31, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, AI로 더 묻기 S29, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H10, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S30 과 사진·녹화 S31, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, AI로 더 묻기 S29, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     a.add_argument('--events', default='', help='저장소 밖의 사건 연표 JSON 하나만 T08·T09 로 검사(브라우저 없이)')
     a.add_argument('--timeline', action='store_true', help='연표·지도 원본 자료 T03~T07 만 브라우저 없이 빠르게. 심각한 위반이 있으면 종료 코드 1')
     args = a.parse_args()
