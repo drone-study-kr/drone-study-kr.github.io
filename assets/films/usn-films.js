@@ -1,16 +1,17 @@
-/* 우산노트 추천 영화 + 공식 예고편 팝업 v1.1 (2027-01-01) — 역사 지도 10편 · 역사 3D 9편 · 세계 12대 해전 · 적벽대전이 함께 쓴다
+/* 우산노트 추천 영화 + 공식 예고편 팝업 v1.2 (2027-01-01) — 역사 지도 10편 · 역사 3D 9편 · 세계 12대 해전 · 적벽대전이 함께 쓴다
 
    규칙
    1. 영화 스틸컷·포스터·YouTube 썸네일을 쓰지 않는다. 카드에는 제목 · 개봉연도 · 감독 · 역사 연결 1줄 · 단추만 둔다
    2. yt 에는 배급사·제작사 공식 채널의 예고편 ID 만 적는다. ch 는 확인한 채널 이름, 확인한 날은 아래 CHECKED.
       확인법: https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=<ID>
         정상 = 공개 + 외부 재생 허용, author_name 이 공식 채널인지 본다. 401 = 외부 재생 막힘, 403 = 비공개, 404 = 없음
-      공식 채널에서 찾지 못한 영화는 yt 를 비워 둔다. 그러면 단추가 'YouTube 에서 찾아보기'(검색 결과 링크)로 바뀐다. 다른 사람이 올린 영상의 ID 를 대신 넣지 않는다
+      공식 채널에 없는 영화만 예고편 전문 채널 Rotten Tomatoes Classic Trailers 의 ID 를 쓰고 by: 'rt' 를 적는다(2027-01-01 사람이 정함). 화면에는 '공식'을 붙이지 않고 채널 이름을 보여 준다
+      거기에도 없으면 yt 를 비워 둔다. 그러면 단추가 'YouTube 에서 찾아보기'(검색 결과 링크)로 바뀐다. 개인이 올린 영상의 ID 는 넣지 않는다
    3. YouTube 에는 [공식 예고편 보기]를 눌렀을 때만 접속한다(privacy.html 의 영상 안내와 같다). 재생기 위에는 아무것도 겹치지 않는다
    4. 예고편을 열면 작품의 재생과 소리를 멈춘다. 닫아도 스스로 다시 재생하지 않는다
-   5. 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(규격 S22): 예고편 → 영화 목록 → 작품 차례로 하나씩 닫힌다. #usnFilms 의 hidden 과 data-film 으로 떠 있는지 알린다
+   5. 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(규격 S23): 예고편 → 영화 목록 → 작품 차례로 하나씩 닫힌다. #usnFilms 의 hidden 과 data-film 으로 떠 있는지 알린다
 
-   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.0" data-set="ww2" data-work="ww2-map" defer></script>
+   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.1" data-set="ww2" data-work="ww2-map" defer></script>
      data-set  = 아래 SETS 의 이름
      data-work = 색을 가져올 작품 이름(assets/theme-map.json 의 works)
    단추 자리: 공용 셸을 쓰는 편은 거리 칩 줄(.usn-chips) 맨 앞이라 서명·자막·지명이 알아서 비킨다.
@@ -25,7 +26,7 @@ var FILMS = {
     t: { ko: '덩케르크', en: 'Dunkirk', ja: 'ダンケルク', 'zh-TW': '敦克爾克大行動', 'zh-CN': '敦刻尔克' },
     d: { ko: '크리스토퍼 놀런', en: 'Christopher Nolan', ja: 'クリストファー・ノーラン', 'zh-TW': '克里斯多福·諾蘭', 'zh-CN': '克里斯托弗·诺兰' },
     s: { ko: '1940년 프랑스 해안에 갇힌 연합군의 철수를 땅, 바다, 하늘에서 그립니다.', en: 'The 1940 evacuation of Allied troops trapped on the French coast, seen from land, sea and air.', ja: '1940年、フランスの海岸に追い詰められた連合軍の撤退を、陸・海・空から描きます。', 'zh-TW': '1940年，受困法國海岸的盟軍撤退，分別從陸、海、空三個視角呈現。', 'zh-CN': '1940年，被困法国海岸的盟军撤退，分别从陆、海、空三个视角呈现。' } },
-  ryan: { y: 1998,
+  ryan: { y: 1998, yt: '9CiW_DgxCnQ', by: 'rt', ch: 'Rotten Tomatoes Classic Trailers',
     t: { ko: '라이언 일병 구하기', en: 'Saving Private Ryan', ja: 'プライベート・ライアン', 'zh-TW': '搶救雷恩大兵', 'zh-CN': '拯救大兵瑞恩' },
     d: { ko: '스티븐 스필버그', en: 'Steven Spielberg', ja: 'スティーヴン・スピルバーグ', 'zh-TW': '史蒂芬·史匹柏', 'zh-CN': '史蒂文·斯皮尔伯格' },
     s: { ko: '1944년 6월 노르망디 상륙작전의 오마하 해변과 그 직후의 프랑스가 무대입니다.', en: 'Set on Omaha Beach during the Normandy landings of June 1944 and in France just after.', ja: '1944年6月、ノルマンディー上陸作戦のオマハ・ビーチと、その直後のフランスが舞台です。', 'zh-TW': '故事發生在1944年6月諾曼第登陸的奧馬哈海灘，以及登陸後的法國。', 'zh-CN': '故事发生在1944年6月诺曼底登陆的奥马哈海滩，以及登陆后的法国。' } },
@@ -57,7 +58,7 @@ var FILMS = {
     t: { ko: '1492 콜럼버스', en: '1492: Conquest of Paradise', ja: '1492 コロンブス', 'zh-TW': '哥倫布傳', 'zh-CN': '1492：征服天堂' },
     d: { ko: '리들리 스콧', en: 'Ridley Scott', ja: 'リドリー・スコット', 'zh-TW': '雷利·史考特', 'zh-CN': '雷德利·斯科特' },
     s: { ko: '콜럼버스의 1492년 첫 항해와 그 뒤의 식민지 통치를 다룹니다.', en: 'Columbus’s first voyage of 1492 and the colonial rule that followed.', ja: 'コロンブスの1492年の最初の航海と、その後の植民地統治を描きます。', 'zh-TW': '講述哥倫布1492年的首次航行，以及之後的殖民統治。', 'zh-CN': '讲述哥伦布1492年的首次航行，以及之后的殖民统治。' } },
-  master: { y: 2003,
+  master: { y: 2003, yt: 'tHTHCNYiiHk', by: 'rt', ch: 'Rotten Tomatoes Classic Trailers',
     t: { ko: '마스터 앤드 커맨더: 위대한 정복자', en: 'Master and Commander: The Far Side of the World', ja: 'マスター・アンド・コマンダー', 'zh-TW': '怒海爭鋒：極地征伐', 'zh-CN': '怒海争锋：极地远征' },
     d: { ko: '피터 위어', en: 'Peter Weir', ja: 'ピーター・ウィアー', 'zh-TW': '彼得·威爾', 'zh-CN': '彼得·威尔' },
     s: { ko: '대항해시대보다 늦은 1805년 나폴레옹 전쟁기가 배경이지만, 범선 생활과 해전을 가까이 볼 수 있습니다.', en: 'Set in 1805, well after the Age of Discovery, but a close look at life and battle under sail.', ja: '舞台は大航海時代より後の1805年、ナポレオン戦争期。帆船の暮らしと海戦を間近に見られます。', 'zh-TW': '背景是晚於大航海時代的1805年拿破崙戰爭，但能近距離看到帆船生活與海戰。', 'zh-CN': '背景是晚于大航海时代的1805年拿破仑战争，但能近距离看到帆船生活与海战。' } },
@@ -65,11 +66,11 @@ var FILMS = {
     t: { ko: '사일런스', en: 'Silence', ja: '沈黙 -サイレンス-', 'zh-TW': '沉默', 'zh-CN': '沉默' },
     d: { ko: '마틴 스코세이지', en: 'Martin Scorsese', ja: 'マーティン・スコセッシ', 'zh-TW': '馬丁·史柯西斯', 'zh-CN': '马丁·斯科塞斯' },
     s: { ko: '동아시아 항로를 따라 17세기 금교령 아래의 일본에 들어간 포르투갈 선교사들의 이야기입니다.', en: 'Portuguese missionaries follow the sea routes to 17th-century Japan, where their faith is banned.', ja: '東アジア航路をたどり、17世紀の禁教下の日本に入ったポルトガル人宣教師の物語です。', 'zh-TW': '葡萄牙傳教士沿著東亞航線，進入17世紀禁教下的日本。', 'zh-CN': '葡萄牙传教士沿着东亚航线，进入17世纪禁教下的日本。' } },
-  kingdom: { y: 2005,
+  kingdom: { y: 2005, yt: 'KartNo8EDWY', by: 'rt', ch: 'Rotten Tomatoes Classic Trailers',
     t: { ko: '킹덤 오브 헤븐', en: 'Kingdom of Heaven', ja: 'キングダム・オブ・ヘブン', 'zh-TW': '王者天下', 'zh-CN': '天国王朝' },
     d: { ko: '리들리 스콧', en: 'Ridley Scott', ja: 'リドリー・スコット', 'zh-TW': '雷利·史考特', 'zh-CN': '雷德利·斯科特' },
     s: { ko: '1187년 하틴 전투와 살라딘의 예루살렘 공성전을 다룹니다. 감독판을 추천합니다.', en: 'The Battle of Hattin and Saladin’s siege of Jerusalem in 1187. The director’s cut is recommended.', ja: '1187年のハッティンの戦いとサラディンのエルサレム攻囲を描きます。ディレクターズ・カット版がおすすめです。', 'zh-TW': '描寫1187年的哈丁戰役與薩拉丁圍攻耶路撒冷。推薦觀看導演版。', 'zh-CN': '描写1187年的哈丁战役与萨拉丁围攻耶路撒冷。推荐观看导演剪辑版。' } },
-  robin: { y: 2010,
+  robin: { y: 2010, yt: 'fQ6zXDSgwIY', by: 'rt', ch: 'Rotten Tomatoes Classic Trailers',
     t: { ko: '로빈 후드', en: 'Robin Hood', ja: 'ロビン・フッド', 'zh-TW': '羅賓漢', 'zh-CN': '罗宾汉' },
     d: { ko: '리들리 스콧', en: 'Ridley Scott', ja: 'リドリー・スコット', 'zh-TW': '雷利·史考特', 'zh-CN': '雷德利·斯科特' },
     s: { ko: '제3차 십자군에 나섰던 리처드 1세가 1199년에 숨진 뒤의 잉글랜드입니다. 주인공은 전설 속 인물입니다.', en: 'England after Richard I, veteran of the Third Crusade, dies in 1199. The hero is legendary.', ja: '第3回十字軍に出たリチャード1世が1199年に没した後のイングランド。主人公は伝説の人物です。', 'zh-TW': '曾參加第三次十字軍的理查一世於1199年去世後的英格蘭。主角是傳說人物。', 'zh-CN': '曾参加第三次十字军的理查一世于1199年去世后的英格兰。主角是传说人物。' } },
@@ -117,7 +118,7 @@ var FILMS = {
     t: { ko: '적벽대전', en: 'Red Cliff', ja: 'レッドクリフ', 'zh-TW': '赤壁', 'zh-CN': '赤壁' },
     d: { ko: '오우삼', en: 'John Woo', ja: 'ジョン・ウー', 'zh-TW': '吳宇森', 'zh-CN': '吴宇森' },
     s: { ko: '208년 조조의 대군에 손권과 유비가 함께 맞선 적벽대전입니다.', en: 'Sun Quan and Liu Bei join forces against Cao Cao at the Battle of Red Cliffs in 208.', ja: '208年、曹操の大軍に孫権と劉備が手を組んで挑んだ赤壁の戦いを描きます。', 'zh-TW': '描寫208年孫權與劉備聯手對抗曹操大軍的赤壁之戰。', 'zh-CN': '描写208年孙权与刘备联手对抗曹操大军的赤壁之战。' } },
-  alexander: { y: 2004,
+  alexander: { y: 2004, yt: 'Bh6LKIdxqCU', by: 'rt', ch: 'Rotten Tomatoes Classic Trailers',
     t: { ko: '알렉산더', en: 'Alexander', ja: 'アレキサンダー', 'zh-TW': '亞歷山大大帝', 'zh-CN': '亚历山大大帝' },
     d: { ko: '올리버 스톤', en: 'Oliver Stone', ja: 'オリバー・ストーン', 'zh-TW': '奧利佛·史東', 'zh-CN': '奥利弗·斯通' },
     s: { ko: '마케도니아에서 페르시아와 인도까지 이어진 알렉산드로스의 원정과 생애입니다.', en: 'The life and campaigns of Alexander, from Macedon to Persia and India.', ja: 'マケドニアからペルシア、インドへ続いたアレクサンドロスの遠征と生涯を描きます。', 'zh-TW': '描寫亞歷山大從馬其頓遠征波斯與印度的一生。', 'zh-CN': '描写亚历山大从马其顿远征波斯与印度的一生。' } }
@@ -136,6 +137,8 @@ var UI = {
   sub: { ko: '극영화에는 사실과 다른 각색이 들어 있습니다.', en: 'Feature films take liberties with the facts.', ja: '劇映画には史実と異なる脚色が含まれます。', 'zh-TW': '劇情片含有與史實不同的改編。', 'zh-CN': '剧情片含有与史实不同的改编。' },
   dir: { ko: '감독', en: 'Dir.', ja: '監督', 'zh-TW': '導演', 'zh-CN': '导演' },
   play: { ko: '공식 예고편 보기', en: 'Watch official trailer', ja: '公式予告編を見る', 'zh-TW': '觀看官方預告片', 'zh-CN': '观看官方预告片' },
+  play2: { ko: '예고편 보기', en: 'Watch trailer', ja: '予告編を見る', 'zh-TW': '觀看預告片', 'zh-CN': '观看预告片' },
+  trailer2: { ko: '예고편', en: 'Trailer', ja: '予告編', 'zh-TW': '預告片', 'zh-CN': '预告片' },
   find: { ko: 'YouTube에서 찾아보기', en: 'Search on YouTube', ja: 'YouTubeで探す', 'zh-TW': '在 YouTube 搜尋', 'zh-CN': '在 YouTube 搜索' },
   none: { ko: '배급사 공식 채널에서 예고편을 찾지 못해 검색 결과로 연결합니다.', en: 'No trailer found on the distributor’s official channel, so this opens search results.', ja: '配給会社の公式チャンネルに予告編が見つからないため、検索結果を開きます。', 'zh-TW': '在發行商官方頻道找不到預告片，因此連到搜尋結果。', 'zh-CN': '在发行商官方频道找不到预告片，因此链接到搜索结果。' },
   open: { ko: 'YouTube에서 바로 보기', en: 'Watch on YouTube', ja: 'YouTubeで見る', 'zh-TW': '在 YouTube 觀看', 'zh-CN': '在 YouTube 观看' },
@@ -225,7 +228,7 @@ function drawList() {
   var v = veil('list', T(UI.head), T(UI.sub), closeAll), u = el('ul');
   set.forEach(function (k) {
     var f = FILMS[k], li = el('li'), b; put(li, 'h3', '', T(f.t)); put(li, 'p', 'm', f.y + ' · ' + T(UI.dir) + ' ' + T(f.d)); put(li, 'p', 's', T(f.s));
-    if (f.yt) { b = el('button', 'b', PLAY + '<span></span>'); b.type = 'button'; b.lastChild.textContent = T(UI.play); b.setAttribute('data-film', k); b.setAttribute('aria-label', T(f.t) + ' · ' + T(UI.play)); b.addEventListener('click', function () { openFilm(k, b); }); li.appendChild(b); }
+    if (f.yt) { b = el('button', 'b', PLAY + '<span></span>'); b.type = 'button'; b.lastChild.textContent = T(f.by ? UI.play2 : UI.play); b.setAttribute('data-film', k); b.setAttribute('aria-label', T(f.t) + ' · ' + T(f.by ? UI.play2 : UI.play)); b.addEventListener('click', function () { openFilm(k, b); }); li.appendChild(b); }
     else { b = link(' o', 'https://www.youtube.com/results?search_query=' + encodeURIComponent(f.t.en + ' ' + f.y + ' official trailer'), OUT, T(UI.find)); li.appendChild(b); put(li, 'p', 'n', T(UI.none)); }
     u.appendChild(li);
   });
@@ -240,10 +243,10 @@ function openList() {
   host.lang = lang(); host.classList.toggle('land', root.classList.contains('ux-land')); host.hidden = false; drawList(); W.addEventListener('keydown', keys, true); list.querySelector('.x').focus({ preventScroll: true });
 }
 function openFilm(k, from) {
-  rest(); back = from; var f = FILMS[k], t = T(f.t), v = veil('film', t, T(UI.trailer) + ' · ' + f.ch, closeFilm), b = v.firstChild, s = el('div', 'v'), i = el('iframe'), ft = el('div', 'foot'), l = lang();
-  i.title = t + ' · ' + T(UI.trailer); i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin';
+  rest(); back = from; var f = FILMS[k], t = T(f.t), v = veil('film', t, T(f.by ? UI.trailer2 : UI.trailer) + ' · ' + f.ch, closeFilm), b = v.firstChild, s = el('div', 'v'), i = el('iframe'), ft = el('div', 'foot'), l = lang();
+  i.title = t + ' · ' + T(f.by ? UI.trailer2 : UI.trailer); i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin';
   i.src = 'https://www.youtube-nocookie.com/embed/' + f.yt + '?autoplay=1&rel=0&playsinline=1&hl=' + l;
-  s.appendChild(i); b.appendChild(s); put(ft, 'p', '', T(UI.help)); ft.appendChild(link('', 'https://www.youtube.com/watch?v=' + f.yt, OUT, T(UI.open))); b.appendChild(ft);
+  s.appendChild(i); b.appendChild(s); put(ft, 'p', '', T(UI.help)); ft.appendChild(link(' o', 'https://www.youtube.com/watch?v=' + f.yt, OUT, T(UI.open))); b.appendChild(ft);
   film = v; film._k = k; host.setAttribute('data-film', k); list.inert = true; sh.appendChild(v); v.querySelector('.x').focus({ preventScroll: true });
 }
 function closeFilm() { if (!film) return; film.remove(); film = null; host.removeAttribute('data-film'); if (list) list.inert = false; if (back && back.isConnected) back.focus({ preventScroll: true }); back = null; }
@@ -258,5 +261,5 @@ function keys(e) { /* 창이 떠 있는 동안 작품의 단축키(Space · 화�
 
 new MutationObserver(function () { label(); fit(); host.classList.toggle('land', root.classList.contains('ux-land')); if (list && host.lang !== lang()) { host.lang = lang(); if (!film) drawList(); } }).observe(root, { attributes: true, attributeFilter: ['lang', 'data-lang', 'class'] });
 label(); seat();
-W.USN_FILMS = { version: '1.1', checked: CHECKED, films: FILMS, sets: SETS, set: set, open: openList, close: closeAll, closeFilm: closeFilm };
+W.USN_FILMS = { version: '1.2', checked: CHECKED, films: FILMS, sets: SETS, set: set, open: openList, close: closeAll, closeFilm: closeFilm };
 })(window, document);

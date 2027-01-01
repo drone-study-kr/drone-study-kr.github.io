@@ -16368,7 +16368,7 @@ MOD.push({ id:'word-hold-lookup', when:null, run:function(EP,A,USN,K1,K2){
 })();
 } });
 
-/* 전체화면과 창의 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(규격 S22). 여기서 방문 기록을 따로 쌓지 않는다 */
+/* 전체화면과 창의 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(규격 S23). 여기서 방문 기록을 따로 쌓지 않는다 */
 
 /* ═══════════ [모듈] map-gesture-hint — 손짓 안내 ═══════════ */
 MOD.push({ id:'map-gesture-hint', when:null, run:function(EP,A,USN,K1,K2){

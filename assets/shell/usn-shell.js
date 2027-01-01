@@ -26,7 +26,7 @@
    12. 장면·자막·범례가 바뀌어도 지도 상자, 범례 띠, 연표 창, 설명 창, 재생 바의 자리와 크기는 그대로다(S15). 넘치는 범례는 띠 안에서 민다. 값은 usn-shell.css 의 '학습 화면 틀' 한 곳
    13. 지도·3D 화면의 아래 모서리는 위 모서리와 같은 라운드다(S16)
    14. 지도와 명작관의 ⚙ 는(폰) 화면 위와 오른쪽에서 12px 씩 떨어진다(S18)
-   15. 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다(규격 S22). 방문 기록은 assets/shell/usn-back.js 한 곳만 다룬다. 새 창은 role="dialog" 와 닫기 단추의 data-usn-close 만 붙이면 연결된다
+   15. 떠 있는 창이 있으면 뒤로 가기는 맨 위 창 하나만 닫는다(규격 S23). 방문 기록은 assets/shell/usn-back.js 한 곳만 다룬다. 새 창은 role="dialog" 와 닫기 단추의 data-usn-close 만 붙이면 연결된다
 
    새 편 붙이는 법
      <head> 맨 앞  <script src="../assets/shell/usn-back.js"></script><script src="../assets/shell/usn-head.js"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css">
@@ -90,6 +90,9 @@ imp(COG_B+'>svg{transform-origin:center;rotate:0deg;transition:rotate var(--gear
 '#hdrCapsule.usn-morph{--gear-bg:linear-gradient(180deg,rgba(255,255,255,.062),rgba(255,255,255,.032));--gear-line:rgba(220,232,248,.26);--gear-ink:#EAF0F8;--gear-r:12px 9px 12px 12px}',
 '.usn-cap.usn-morph{--gear-bg:var(--usn-navy);--gear-line:var(--usn-line);--gear-ink:var(--usn-ink);--gear-r:21px}.usn-cap.in-top.usn-morph{--gear-bg:rgba(11,21,38,.55)}.usn-cap.sm.usn-morph{--gear-r:14px;--gear-k:26px}',
 '.uwb-box.usn-morph{--gear-bg:var(--ub-glass);--gear-line:rgba(244,201,93,.55);--gear-r:21px}html.uwb-light .uwb-box.usn-morph{--gear-line:rgba(128,84,0,.45)}html.uwb-4x2 .uwb-box.usn-morph{--gear-bg:rgba(8,20,44,.74);--gear-line:rgba(244,201,93,.34);--gear-ink:#f6ead0;--gear-r:14px}',
+/* 2×2 상자의 펼친 ⚙: 상자 오른쪽 위 칸을 꽉 채운다. 제 테두리를 없애고 상자 안쪽만 칠하며(1px 안), 모서리는 상자의 오른쪽 위(9px)와 같다. 크기와 자리는 그대로라 ⚙ 는 움직이지 않는다 */
+imp('.hdr-capsule.usn-morph.is-open>button.usn-gear-b.usn-gear-b{padding:1px!important;border:0!important;border-radius:0 9px 0 0!important;background:var(--gear-bg) content-box!important;transition:opacity .22s ease,border-radius var(--gear-ms) var(--gear-ease)!important}'),
+'.usn-gear.is-open .usn-gear-b{padding:1px;border:0;border-radius:0 9px 0 0;background:linear-gradient(var(--gear-line),var(--gear-line)) 0 100%/calc(100% - 1px) 1px no-repeat border-box,var(--gear-bg) content-box;transition:border-radius var(--gear-ms) var(--gear-ease)}',   /* 아래 선은 가려진 설정 칸의 구분선을 대신한다 */
 /* 장르 색: 값은 genre() 가 theme-map.json 에서 셈해 <html> 에 넣는다. :is 안의 #usn-gear-css 두 번은 편마다 적힌 옛 색보다 앞서게 하는 무게일 뿐이다 */
 'html[data-usn-genre] :is(#usn-gear-css#usn-gear-css,.usn-gear,.usn-morph){--gear-bg:var(--usn-panel-a);--gear-line:var(--usn-edge);--gear-edge:var(--usn-cat);--gear-ink:#F7F3EA}html[data-usn-genre] :is(#usn-gear-css#usn-gear-css,.usn-gear-plate,.usn-gear-p){-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}',
 '@media(hover:hover){html[data-usn-genre] :is(#usn-gear-css#usn-gear-css,.usn-gear-b):hover{color:var(--usn-accent)!important;border-color:var(--usn-accent)!important}}',

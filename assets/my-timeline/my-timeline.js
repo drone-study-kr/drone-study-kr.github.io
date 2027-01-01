@@ -5,7 +5,7 @@
    자료  events.json · text-<언어>.json 은 scripts/build_my_timeline.py 가 만든다. 파일을 고치면 아래 V 와 부르는 쪽의 ?v= 를 함께 올린다
    저장  localStorage usannote_mytl_v1 = {t: 제목, ids: [사건 ID], c: 비교, h: 가로}. 서버로 보내지 않는다. 홈 설정의 내보내기·초기화에 저절로 포함된다
    공유  https://usannote.com/#mytl=ID.ID.ID&t=제목&c=1&h=1. # 뒤라서 서버로 가지 않는다. 받은 연표는 따로 보여 주고 받은 사람의 연표를 덮어쓰지 않는다
-   뒤로 가기: 창만 닫힌다. 방문 기록은 assets/shell/usn-back.js 가 맡는다(규격 S22). 여기서 쌓거나 되감지 않는다
+   뒤로 가기: 창만 닫힌다. 방문 기록은 assets/shell/usn-back.js 가 맡는다(규격 S23). 여기서 쌓거나 되감지 않는다
    API   UsanMyTimeline.open('all' | 'mine') · close() · ids() */
 (function () {
   'use strict';

@@ -8504,7 +8504,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     try { if (PV3.which) pv3SendLang(lang); } catch(e){}
   };
 
-  /* ── 📱 뒤로 가기 = 맨 위 창 하나만 닫기 ── 홈의 모든 창을 assets/shell/usn-back.js 한 곳이 맡는다(규격 S22). 여기서 history 를 따로 쌓거나 되감지 않는다.
+  /* ── 📱 뒤로 가기 = 맨 위 창 하나만 닫기 ── 홈의 모든 창을 assets/shell/usn-back.js 한 곳이 맡는다(규격 S23). 여기서 history 를 따로 쌓거나 되감지 않는다.
      다른 쪽에 갔다가 bfcache 로 돌아오면 그대로 떠 있던 영상 · 미리보기는 조용히 닫는다 */
   /* 안쪽 틀(iframe)의 주소를 src 로 바꾸면 방문 기록이 한 칸 늘어 뒤로 가기를 한 번 먹는다. 자리만 바꿔 끼운다 */
   function usanFrameGo(f, u){ if (!f) return; try { f.contentWindow.location.replace(u || 'about:blank'); } catch(e){ f.src = u || 'about:blank'; } }
