@@ -43,7 +43,7 @@ function config(i,w){ if(w[4]) return extra(i,w[4]); var L=path(i,w); if(!L) ret
     camera:[{atPct:0,center:at(.02),zoom:1.5*z,yaw:-16,pitch:34},{atPct:46,center:at(.38),zoom:2.4*z,yaw:8,pitch:24},{atPct:100,center:at(.86),zoom:1.7*z,yaw:16,pitch:32}]}, effects:w[3](L)}; }
 
 /* ═ 세우기·치우기 ═ */
-function core(){ return core.p||(core.p=new Promise(function(ok,no){ if(window.UsanFX) return ok(); var s=doc.createElement('script'); s.src=BASE+'fx-core.js?v=1.3'; s.onload=ok; s.onerror=function(){ core.p=null; no(new Error('fx-core.js')); }; doc.head.appendChild(s); })); }
+function core(){ return core.p||(core.p=new Promise(function(ok,no){ if(window.UsanFX) return ok(); var s=doc.createElement('script'); s.src=BASE+'fx-core.js?v=1.4'; s.onload=ok; s.onerror=function(){ core.p=null; no(new Error('fx-core.js')); }; doc.head.appendChild(s); })); }
 function cover(b){ var g=G3(); if(S.cov===b) return; S.cov=b; if(window.USAN_STAGE) USAN_STAGE.cover=b; if(g&&g.sg) g.sg.loop(!b); }
 function clear(){ S.tok++; S.busy=false; S.w=-1; if(S.cov) cover(false); if(fx){ try{ fx.destroy(); }catch(e){} fx=null; } if(lay){ lay.remove(); lay=null; } S.on=false; root.classList.remove('dfx-on'); }
 function prepare(i,k){ if(S.busy||(S.w===k&&fx)||S.dead[i+'/'+k]) return; clear(); var me=S.tok, box=doc.getElementById('mapbox'); if(!box) return; S.busy=true; S.w=k;
