@@ -248,7 +248,7 @@
     if (!box) { box = D.createElement('dialog'); box.id = 'mtx'; wire(); }
     if (!box.isConnected) D.body.appendChild(box);
     box.lang = C.htmlLang; box.classList.toggle('is-dark', C.dark); box.setAttribute('aria-label', x.title);
-    box.innerHTML = '<div class="mtx-top"><h2>' + ex(x.title) + '</h2><button type="button" class="mtl-i" data-do="close" aria-label="' + ex(C.closeName) + '" title="' + ex(C.closeName) + '">' + C.icon.x + '</button></div>'
+    box.innerHTML = '<div class="mtx-top"><h2>' + ex(x.title) + '</h2><button type="button" class="mtl-i" data-do="close" data-usn-close aria-label="' + ex(C.closeName) + '" title="' + ex(C.closeName) + '">' + C.icon.x + '</button></div>'
       + '<div class="mtx-main"><div class="mtx-see"><div class="mtx-page" role="button" tabindex="0" title="' + ex(x.zoom) + '"></div></div><div class="mtx-side"><div class="mtx-nav"></div><p class="mtx-msg" aria-live="polite"></p><div class="mtx-row mtx-form"></div><div class="mtx-row mtx-bg"></div><div class="mtx-go"></div></div></div>';
     form();
   }

@@ -7,7 +7,7 @@
    색    활성 탭은 usn-shell.js 가 <html> 에 넣는 장르 색(--usn-cat), 사건은 events.json 의 장르 색, 출력 배경은 assets/theme-map.json 에서 읽는다
    저장  localStorage usannote_mytl_v1 = {t: 제목, ids: [사건 ID], c: 비교, h: 가로, v: 홈에서 내 연표를 보던 중, x: {b: 출력 배경, p: 출력 모양, h: 출력 가로}}. 서버로 보내지 않는다. 홈 설정의 내보내기·초기화에 저절로 포함된다
    공유  https://usannote.com/#mytl=ID.ID.ID&t=제목&c=1&h=1. # 뒤라서 서버로 가지 않는다. 받은 연표는 따로 보여 주고 받은 사람의 연표를 덮어쓰지 않는다
-   뒤로 가기: 큰 창과 미리보기 팝업은 열 때마다 기록 한 칸을 쌓는다. 뒤로 가면 맨 위의 것 하나만 닫힌다
+   뒤로 가기: 큰 창과 미리보기 팝업 가운데 맨 위의 것 하나만 닫힌다. 방문 기록은 assets/shell/usn-back.js 가 맡는다(규격 S23). 여기서 쌓거나 되감지 않는다
    API   UsanMyTimeline.open('all' | 'mine') · close() · ids() */
 (function () {
   'use strict';
@@ -175,7 +175,7 @@
     box.classList.toggle('is-dark', !R.hasAttribute('data-theme'));
     box.innerHTML = '<div class="mtl-top"><div class="mtl-tabs" role="tablist">' + tabs.map(function (a) {
       return '<button type="button" role="tab" data-tab="' + a[0] + '" aria-selected="' + (a[0] === tab) + '"' + (a[0] === 'mine' ? ' data-mtl-n' : '') + '>' + esc(a[1]) + '</button>';
-    }).join('') + '</div>' + ico('close', 'x', x.close, ' mtl-x') + '</div><div class="mtl-body" role="tabpanel" tabindex="-1"></div><p class="mtl-sr" aria-live="polite"></p>';
+    }).join('') + '</div>' + ico('close', 'x', x.close, ' mtl-x', ' data-usn-close') + '</div><div class="mtl-body" role="tabpanel" tabindex="-1"></div><p class="mtl-sr" aria-live="polite"></p>';
   }
   function draw(S) {
     var x = t(), l = lang();
@@ -353,7 +353,7 @@
   }
   function ctx(S) {
     var o = cur(S), x = t(), ids = sorted(o.ids), tx = texts[lang()];
-    return { lang: lang(), li: li(), htmlLang: htmlLang(), dark: !R.hasAttribute('data-theme'), title: o.t.trim() || (o === my ? x.mine : x.got), sub: x.list(ids.length), set: my.x, hor: o.h, save: save, close: closePv,
+    return { lang: lang(), li: li(), htmlLang: htmlLang(), dark: !R.hasAttribute('data-theme'), title: o.t.trim() || (o === my ? x.mine : x.got), sub: x.list(ids.length), set: my.x, hor: o.h, save: save, close: hidePv,
       genres: GS.map(function (g) { return { k: g, name: x.g[g], color: data.genres[g] }; }), cen: cenName, icon: IC, closeName: x.close,
       cmp: o.c ? { head: x.era, sum: x.sum, m: count(ids) } : null,
       ev: ids.map(function (i) { return { id: i, y: data.ev[i][0], g: data.ev[i][1], c: cenOf(i), t: tx[i][0], w: when(tx[i][1]), n: tx[i][2] || '' }; }) };
@@ -364,18 +364,15 @@
     if (!cur(S).ids.length) return;
     Promise.all([loadX(), need()]).then(function () {
       if (pvOpen() || !live(S)) return;
-      pvS = S; if (state() !== 'pv') { try { history.pushState({ usnMytl: 'pv' }, ''); } catch (e) {} }
-      R.classList.add('mtl-open'); XP.open(ctx(S));
+      pvS = S; R.classList.add('mtl-open'); XP.open(ctx(S));
     }, function () { toast(t().fail); });
   }
   function hidePv() { if (!pvOpen()) return; XP.hide(); pvS = null; if (!isOpen()) R.classList.remove('mtl-open'); }
-  function closePv() { var b = state() === 'pv'; hidePv(); if (b) history.back(); }
   /* 큰 창이 열려 있으면 브라우저 메뉴로 인쇄해도 같은 종이가 나온다 */
   W.addEventListener('beforeprint', function () { if (XP && ready()) { if (pvOpen()) XP.sheet(); else if (isOpen() && cur(big).ids.length) XP.sheet(ctx(big)); } });
   W.addEventListener('afterprint', function () { if (XP) XP.unsheet(); });
 
-  /* ── 열기 · 닫기 · 뒤로 가기 ── */
-  function state() { return history.state && history.state.usnMytl; }
+  /* ── 열기 · 닫기 ── */
   function show(name) {
     big.tab = name;
     if (!isOpen()) {
@@ -386,7 +383,6 @@
     draw(big);
   }
   function open(name) {
-    if (!isOpen() && !state()) { try { history.pushState({ usnMytl: 1 }, ''); } catch (e) {} }
     show(name === 'mine' ? 'mine' : 'all');
   }
   function hide() {
@@ -396,19 +392,9 @@
     home();
     if (backTo && backTo.isConnected && backTo.focus) backTo.focus({ preventScroll: true });
   }
-  function close() { var b = state(); hide(); if (b) history.back(); }
-  function fromHash() {
-    var o = parse(); if (!o) return false;
-    /* 주소로 바로 들어온 경우에도 뒤로 가면 창만 닫히도록, 원래 화면을 한 칸 아래에 깔아 둔다 */
-    if (!state()) { var u = location.href; try { history.replaceState(history.state, '', location.pathname + location.search); history.pushState({ usnMytl: 1 }, '', u); } catch (e) {} }
-    got = o; show('got'); return true;
-  }
-  W.addEventListener('popstate', function () {
-    var s = state();
-    if (s === 'pv') { if (!pvOpen()) openPv(isOpen() ? big : inl && my.v ? inl : big); return; }
-    hidePv();
-    if (s) { if (!isOpen() && !fromHash()) show('mine'); } else hide();
-  });
+  /* 공유 주소로 들어왔으면 닫을 때 주소의 # 도 지운다. 새로 고쳐도 다시 뜨지 않는다 */
+  function close() { hide(); if (/^#mytl=/.test(location.hash)) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {} } }
+  function fromHash() { var o = parse(); if (!o) return false; got = o; show('got'); return true; }
   W.addEventListener('hashchange', function () { if (/^#mytl=/.test(location.hash) && !isOpen()) fromHash(); });
 
   box.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
@@ -524,6 +510,5 @@
   badges();
   if (W.MutationObserver) new MutationObserver(function () { home(); stars(); if (isOpen()) draw(big); if (pvOpen()) need().then(function () { if (pvOpen() && pvS) XP.open(ctx(pvS)); }, function () {}); }).observe(R, { attributes: true, attributeFilter: ['data-lang'] });
   W.UsanMyTimeline = { open: open, close: close, ids: function () { return my.ids.slice(); } };
-  if (state() === 'pv') { try { history.replaceState(null, ''); } catch (e) {} }   /* 미리보기에서 새로고침하면 팝업 없이 시작한다 */
-  if (!fromHash() && state()) show('mine');
+  fromHash();
 })();
