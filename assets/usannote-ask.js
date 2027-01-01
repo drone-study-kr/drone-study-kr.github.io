@@ -296,7 +296,7 @@ host.setAttribute('open', '');
   /* 지도의 장면 설명: 장면이 바뀔 때마다 글을 새로 쓰므로(core-v3.js 의 renderCard) 요약 바로 아래에 다시 넣는다 */
   function card() {
     var c = $('#card'), e; if (!c) return;
-    function add() { var l = c.querySelector('.lede'); if (!l || e && c.contains(e)) return; e = e || pill(); e.keep = 1; e.style.cssText = 'display:table;margin:10px 0 4px'; l.after(e); }
+    function add() { var l = c.querySelector('.lede'); if (!l || e && c.contains(e)) return; e = e || pill(); e.keep = 1; e.style.cssText = 'display:block;width:max-content;margin:10px 0 4px'; l.after(e); }
     add(); new MutationObserver(add).observe(c, { childList: true, subtree: true });
   }
   /* ⚙ 패널이 없는 3D 영상: 위쪽 조작(⚙ · 그래픽 단추 · 머리줄) 바로 아래 오른쪽 */
