@@ -2375,6 +2375,7 @@ html.globe-on .zoom-gauge{display:none !important;}
   text-shadow:-1px -1px 0 #0a1420,1px -1px 0 #0a1420,-1px 1px 0 #0a1420,1px 1px 0 #0a1420,0 0 4px #0a1420,0 0 7px #0a1420;}
 .galbl{font-weight:800; white-space:nowrap;
   text-shadow:-1px -1px 0 #0a1420,1px -1px 0 #0a1420,-1px 1px 0 #0a1420,1px 1px 0 #0a1420,0 0 4px #0a1420;}
+.galbl.ink{text-shadow:-1.5px 0 0 #0a1420,1.5px 0 0 #0a1420,0 -1.5px 0 #0a1420,0 1.5px 0 #0a1420,-1.1px -1.1px 0 #0a1420,1.1px -1.1px 0 #0a1420,-1.1px 1.1px 0 #0a1420,1.1px 1.1px 0 #0a1420,0 1px 5px rgba(5,9,16,.9);}
 .gflbl{font-weight:800; color:var(--demarc-t); white-space:nowrap;
   text-shadow:-1px -1px 0 #0a1420,1px -1px 0 #0a1420,-1px 1px 0 #0a1420,1px 1px 0 #0a1420,0 0 4px #0a1420;}
 .gsealab{font-weight:700; color:rgba(140,185,225,.46); letter-spacing:.16em; text-shadow:none;}
@@ -5429,7 +5430,7 @@ function buildArrows(){
         if (!q.road) at.pathLength = '1'; if (q.tip) at['marker-end'] = 'url(#ah-' + a.color + ')'; grp.appendChild(el('path', at)); });
       if (a.label && !a.dup){
         var lp = PROJ(null, a.lx, a.ly);
-        var t = el('text', {class:'albl', 'data-ko':a.label, x:lp[0].toFixed(1), y:lp[1].toFixed(1), 'text-anchor':a.la || 'middle', style:'--i:' + ai});
+        var t = el('text', {class:'albl', 'data-ko':a.label, x:lp[0].toFixed(1), y:lp[1].toFixed(1), 'text-anchor':a.la || 'middle', style:'--i:' + ai + (a.ink ? ';fill:' + a.ink : '')});
         t.textContent = a.label;
         grp.appendChild(t);
       }
@@ -6609,7 +6610,7 @@ function along(K,p){ if(!K.length||p<=K[0][0]) return 0; for(var i=1;i<K.length;
 /* ═ 지금까지 공개된 것 ═ */
 function shown(i,p){ var n=0; D[i].pins.forEach(function(q){ if(p>=q[1]) n++; }); return n; }
 function told(i,p){ var n=-1; D[i].pins.forEach(function(q,k){ if(p>=q[3]) n=k; }); return n; }
-function target(i,p){ if(WR){ var Q=D[i].pins, m=0; Q.forEach(function(q,k){ if(p>=q[1]-3) m=k; }); return m; }   /* 다음 사건이 열리기 3% 전에 카메라가 먼저 출발한다 */
+function target(i,p){ if(WR){ var Q=D[i].pins, m=0; Q.forEach(function(q,k){ if(p>=q[1]-(q[5]||3)) m=k; }); return m; }   /* 다음 사건이 열리기 3% 전에 카메라가 먼저 출발한다. 핀의 여섯째 값을 주면 그만큼 앞서 간다(핀보다 먼저 시작하는 진군을 화면에 담을 때) */
   var n=shown(i,p), N=D[i].pins.length; return n&&n<N&&p>=D[i].pins[n-1][2]+1.5?n:Math.max(0,n-1); }
 function region(i,nm,p){ var k=D[i].base[nm]||null, from=null, f=1, og=null; D[i].terr.forEach(function(t){ if(t[0]===nm&&p>=t[3]){ from=t[1]; k=t[2]; f=clamp((p-t[3])/((t[4]-t[3])||1),0,1); og=t[5]; } }); return k?{key:k,from:f<1?from:null,k:f,o:f<1&&og||null}:null; }
 function front(i,fi,p){ var l=D[i].lines[fi]; return l?clamp((p-l[0])/((l[1]-l[0])||1),0,1):1; }
@@ -6769,12 +6770,14 @@ MOD.push({ id:'war-fx', when:function(EP,has){ return !!EP.reveal.war; }, run:fu
     function path(P){ var r = []; P.forEach(function(q){ var z = at(q); if (z) r.push(z); }); return r; }
     function trace(r, dx){ c.beginPath(); r.forEach(function(q, n){ var x = q[0], y = q[1]; if (dx){ var a = r[Math.max(0, n-1)], b = r[Math.min(r.length-1, n+1)], l = Math.hypot(b[0]-a[0], b[1]-a[1]) || 1; x += -(b[1]-a[1]) / l * dx; y += (b[0]-a[0]) / l * dx; } n ? c.lineTo(x, y) : c.moveTo(x, y); }); }
     /* 진행률 g 하나로 몸통·끝점·방향을 함께 얻는다. 점선이어도 촉 바로 뒤는 실선으로 잇는다 */
-    function arrow(r, g, col, al, dash, z){ if (r.length < 3) return; var h = 6.6 * u * z, q = USAN_GFX.cut(r, g, h * 2.2, dash ? 9 * u : 0); if (!q) return; h *= Math.max(.05, Math.min(1, q.len / (h * 2.2))); c.globalAlpha = al; trace(q.pts); c.strokeStyle = 'rgba(5,9,16,.66)'; c.lineWidth = 5.8 * u * z; c.stroke(); c.strokeStyle = rgba(col, 1); c.lineWidth = 3 * u * z;
+    function arrow(r, g, col, al, dash, z, from){ if (r.length < 3) return; var h = 6.6 * u * z, q = USAN_GFX.cut(r, g, h * 2.2, dash ? 9 * u : 0); if (!q) return; h *= Math.max(.05, Math.min(1, q.len / (h * 2.2))); c.globalAlpha = al; trace(q.pts); c.strokeStyle = 'rgba(5,9,16,.66)'; c.lineWidth = 5.8 * u * z; c.stroke(); c.strokeStyle = rgba(col, 1); c.lineWidth = 3 * u * z;
       if (dash){ if (q.body){ trace(q.body); c.setLineDash([6 * u, 6 * u]); c.stroke(); c.setLineDash([]); } trace(q.neck); c.stroke(); } else { trace(q.pts); c.stroke(); }
-      c.save(); c.translate(q.p[0], q.p[1]); c.rotate(q.ang); c.beginPath(); c.moveTo(h * 1.5, 0); c.lineTo(-h * .7, h * .95); c.lineTo(-h * .2, 0); c.lineTo(-h * .7, -h * .95); c.closePath(); c.fillStyle = rgba(col, 1); c.strokeStyle = 'rgba(5,9,16,.8)'; c.lineWidth = 2.4; c.stroke(); c.fill(); c.restore(); c.globalAlpha = 1; }
+      c.save(); c.translate(q.p[0], q.p[1]); c.rotate(q.ang); c.beginPath(); c.moveTo(h * 1.5, 0); c.lineTo(-h * .7, h * .95); c.lineTo(-h * .2, 0); c.lineTo(-h * .7, -h * .95); c.closePath(); c.fillStyle = rgba(col, 1); c.strokeStyle = 'rgba(5,9,16,.8)'; c.lineWidth = 2.4; c.stroke(); c.fill(); c.restore();
+      if (from){ c.beginPath(); c.arc(r[0][0], r[0][1], 3.6 * u * z, 0, 6.284); c.fillStyle = rgba(col, 1); c.strokeStyle = 'rgba(5,9,16,.8)'; c.lineWidth = 2.4; c.stroke(); c.fill(); }   /* from: 출발점을 둥근 점으로 맺는다 */ c.globalAlpha = 1; }
     c.save(); c.lineCap = c.lineJoin = 'round';
     /* 원고의 화살표(DATA.arrows) — 일정에 맞춰 자라고, 지난 것은 옅어진다 */
-    (ROME.SCENES[i].arrows || []).forEach(function(a, n){ var w = PLAN[i].arw[n], g = still ? 1 : ss((p - w[0]) / (w[1] - w[0])); if (g <= .01) return; if (!a.bow) a.bow = bow(a.ll); arrow(path(a.bow), g, a.color, still ? .95 : 1 - .42 * ss((p - w[1] - 6) / 6), a.dash, 1.25); });
+    function lanes_(top){ (ROME.SCENES[i].arrows || []).forEach(function(a, n){ if (!!a.from !== top) return; var w = PLAN[i].arw[n], g = still ? 1 : ss((p - w[0]) / (w[1] - w[0])); if (g <= .01) return; if (!a.bow) a.bow = bow(a.ll); arrow(path(a.bow), g, a.color, still ? .95 : 1 - .42 * ss((p - w[1] - 6) / 6), a.dash, 1.25, a.from); }); }
+    lanes_(false);
     L.forEach(function(f, fi){
       if (still && !f.stay) return; if (p < f.s) return;
       var al = f.until ? 1 - ss((p - f.until) / 4) : (f.t === 'front' ? 1 : 1 - ss((p - f.e) / 3)); if (al <= .01) return;
@@ -6801,6 +6804,7 @@ MOD.push({ id:'war-fx', when:function(EP,has){ return !!EP.reveal.war; }, run:fu
             c.beginPath(); c.moveTo(sz * 1.25, 0); c.quadraticCurveTo(sz * .5, sz * .42, -sz, sz * .32); c.lineTo(-sz, -sz * .32); c.quadraticCurveTo(sz * .5, -sz * .42, sz * 1.25, 0); c.closePath(); c.fillStyle = rgba(f.col, 1); c.strokeStyle = 'rgba(5,9,16,.85)'; c.lineWidth = 1.6; c.stroke(); c.fill(); c.fillStyle = 'rgba(8,16,28,.8)'; c.fillRect(-sz * .3, -sz * .14, sz * .62, sz * .28); c.restore(); } }
         c.globalAlpha = 1; }
     });
+    lanes_(true);   /* 출발점과 목표가 전선 위에 있는 화살표는 전선보다 위에 그린다 */
     c.restore();
   }
   /* 지구본이 한 장을 그릴 때마다 같은 카메라로 부른다 */
@@ -12522,7 +12526,7 @@ function buildOverlay(i){
     var txt=WAR&&ROME.arrowLabel?ROME.arrowLabel(a.label):a.label;
     if(ag){ var grp=ag.querySelectorAll('.arwgrp')[ai]; if(grp){ var t=grp.querySelector('.albl'); if(t) txt=t.textContent; } }
     var el=document.createElement('div'); el.className='galbl'; el.textContent=txt;
-    el.style.color='var(--'+a.color+'-t)';
+    el.style.color=a.ink||'var(--'+a.color+'-t)'; if(a.ink) el.classList.add('ink');   /* ink: 영토와 화살표가 같은 색일 때 쓰는 밝은 글씨와 두꺼운 외곽선 */
     overlay.appendChild(el);
     state.labels.push({kind:'albl', el:el, ll:[a.lx,a.ly], anchor:a.la||'middle', text:txt, base:15, w:0, h:0});
   });
