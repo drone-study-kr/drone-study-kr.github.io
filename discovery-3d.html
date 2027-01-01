@@ -67,7 +67,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 /* 2027-01-01 · 세계사(navy) 테마 #56779B + 초소형 모핑 ⚙(공용 USN_GEAR). 언어 · 자막 · 연출 품질 · 전체화면을 ⚙ 한 칸에 모은다 */
 #u3d-ui{--u3d-navy:rgba(19,35,54,.86);--u3d-line:rgba(86,119,155,.62)}
 #u3d-ui .u3d-langwrap,#u3d-ui .u3d-mode{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
-#u3d-ui .u3d-top{padding-right:calc(58px + env(safe-area-inset-right,0px))}
+#u3d-ui .u3d-top{padding-right:calc(95px + env(safe-area-inset-right,0px))}
 #u3d-ui .usn-gear{--gear-bg:rgba(19,35,54,.90);--gear-line:rgba(120,152,188,.62);z-index:6}
 #u3d-ui .usn-cube>button[aria-pressed="true"],#u3d-ui .usn-cube>button[aria-expanded="true"]{color:var(--u3d-gold)}
 #u3d-ui .oe-sheet{position:absolute;z-index:7;top:calc(var(--gear-b,70px) + 8px);right:calc(12px + env(safe-area-inset-right,0px));box-sizing:border-box;max-width:calc(100vw - 24px);padding:6px;border:1px solid var(--usn-edge,rgba(120,152,188,.62));border-radius:14px;background:var(--usn-panel-s,rgba(19,35,54,.96));box-shadow:0 14px 34px rgba(0,0,0,.52);pointer-events:auto}
@@ -81,8 +81,8 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 #u3d-ui .usn-cube:has(>.oe-fpv:nth-child(5))>button:nth-child(4){border-radius:0;box-shadow:0 1px 0 var(--gear-line)}
 #u3d-ui .usn-cube:has(>.oe-fpv:nth-child(5))>button:nth-child(4)::before{bottom:0}
 #u3d-ui .usn-cube>button.oe-fpv[aria-busy="true"]{opacity:.55}
-/* 그래픽 버전 단추: ⚙ 옆(왼쪽 위 '← 우산노트'와 마주 보는 자리). 한 번 누르면 표준 ↔ 울트라 · 풀 연출. 자리는 아래 스크립트의 place() 가 연도 · 제목과 겹치지 않게 정한다 */
-#oeGfx{position:absolute;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));right:calc(50px + env(safe-area-inset-right,0px));display:flex;align-items:center;box-sizing:border-box;height:30px;padding:2px;margin:0;border:1px solid rgba(120,152,188,.62);border-radius:9px;background:rgba(19,35,54,.90);color:#C3CCD8;font-family:inherit;font-size:12px;font-weight:700;line-height:1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+/* 그래픽 버전 단추: ⚙ · 🔍 옆(왼쪽 위 '← 우산노트'와 마주 보는 자리). 한 번 누르면 표준 ↔ 울트라 · 풀 연출. 자리는 아래 스크립트의 place() 가 연도 · 제목과 겹치지 않게 정한다 */
+#oeGfx{position:absolute;z-index:5;top:calc(12px + env(safe-area-inset-top,0px));right:calc(87px + env(safe-area-inset-right,0px));display:flex;align-items:center;box-sizing:border-box;height:30px;padding:2px;margin:0;border:1px solid rgba(120,152,188,.62);border-radius:9px;background:rgba(19,35,54,.90);color:#C3CCD8;font-family:inherit;font-size:12px;font-weight:700;line-height:1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
 #oeGfx::before{content:"";position:absolute;inset:-8px -4px}
 #oeGfx span{position:relative;display:grid;place-items:center;height:100%;padding:0 9px;border-radius:6px;transition:background .2s,color .2s}#oeGfx i,#oeGfx em{font-style:normal}
 #oeGfx[aria-checked="false"] span:first-child{background:#56779B;color:#fff}#oeGfx[aria-checked="true"] span:last-child{background:#f4c95d;color:#221805}
@@ -1046,7 +1046,7 @@ function ringAt(v,at,r,c,a,px){var C=ll(at[0],at[1]),e=norm(cross([0,1,0],C)),n=
   gl.bindBuffer(gl.ARRAY_BUFFER,ringBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,D);strokeP(v,ringVAO,RN,1,c,a,px);}
 function stU(p,s){var c0=s.c0,c1=s.c1;set(p+'0',[c0[0],c0[1],c0[2],s.alpha==null?.88:s.alpha]);set(p+'1',[c1[0],c1[1],c1[2],s.mix==null?.5:s.mix]);set(p+'2',[s.mottle==null?.34:s.mottle,s.ash?1:0,s.hatch?1:0,s.cap?1:0]);}
 var HK=TL.hook||{dur:0},EN=TL.end||{dur:0},E0=DUR-(EN.dur||0);
-function alphaOf(x,t){if(x.runs){for(var i=0;i<x.runs.length;i++){var r=x.runs[i];if(t>r[0]&&t<r[1]){var fd=Math.min(.35,(r[1]-r[0])*.3);return win(t,r[0],r[0]+fd,r[1]-fd,r[1]);}}return 0;}if(x.kind==='snap')return 1;if(x.kind==='big')return win(t,x.a,x.a+.12,x.b-.2,x.b);return win(t,x.a,x.a+Math.min(.35,(x.b-x.a)*.3),x.b-Math.min(.35,(x.b-x.a)*.3),x.b);}
+function alphaOf(x,t){if(x.runs){for(var i=0;i<x.runs.length;i++){var r=x.runs[i];if(t>r[0]&&t<r[1]){var fd=Math.min(.35,(r[1]-r[0])*.3);return win(t,r[0],r[0]+fd,r[1]-fd,r[1]);}}return 0;}if(x.kind==='snap')return 1;if(x.kind==='big'||x.kind==='cap')return win(t,x.a,x.a+.12,x.b-.2,x.b);return win(t,x.a,x.a+Math.min(.35,(x.b-x.a)*.3),x.b-Math.min(.35,(x.b-x.a)*.3),x.b);}
 
 /* 2027-01-01 · 울트라에서만 정해진 사건 위에 3D 팩(USAN_WORLD)을 얹는다. 어느 사건에 무엇을 얹는지는 assets/usan-world/fx_bindings.json 의 'discovery-3d' 칸에 있다. 대본·자막·시각표는 읽기만 한다 */
 var WORLD=window.USAN_WORLD,OCEAN=WORLD&&WORLD.film?WORLD.film(gl,'discovery-3d',function(at){var q=SC[at.act-1].beats[at.beat-1];return[q.t0,q.t1];},PH,function(){return playing;},function(){render(clockT);}):null;window.__OCEAN=OCEAN;
@@ -1156,7 +1156,8 @@ function flow(now){var s=lag(now),v=voice(),d=v?v.currentTime-clockT-s:0;return 
 function heard(){var t=clockT+lag(performance.now()),v=voice();return Math.min(window.__DURATION||t,v&&Math.abs(v.currentTime-t)<.8?v.currentTime:t);}
 function tick(now){
   if(!playing||!renderFn)return;
-  clockT+=flow(now);lastNow=now;
+  var a=window.__U3D_CLOCK?window.__U3D_CLOCK(clockT):null;   /* 나레이션이 나오는 동안은 audio.currentTime 이 영상의 시계다(player.js, 규격 A04) */
+  clockT=a!=null?a:clockT+flow(now);lastNow=now;
   if(clockT>=DUR){clockT=DUR;playing=false;}
   renderFn(clockT);if(playing)requestAnimationFrame(tick);
 }
@@ -1249,8 +1250,8 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 </div>
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/narration.js?v=1.2"></script>
-<script src="assets/usannote-3d/player.js?v=1.3"></script>
-<script src="assets/shell/usn-shell.js?v=3.4.1"></script>
+<script src="assets/usannote-3d/player.js?v=1.4"></script>
+<script src="assets/shell/usn-shell.js?v=3.6.1"></script>
 <script>
 /* 초소형 모핑 ⚙ 와 서명. 언어 · 자막 단추는 원래 것을 대신 눌러 준다(동작과 주소는 그대로) */
 (function(){
@@ -1300,7 +1301,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
   paint();
   bC.addEventListener('click',function(){var b=D.getElementById(clean?'u3dSubsBtn':'u3dCleanBtn');if(b)b.click();});
   if(bF)bF.addEventListener('click',function(){if(D.fullscreenElement)D.exitFullscreen();else D.documentElement.requestFullscreen().catch(function(){});});
-  var g=window.USN_GEAR({host:ui,panel:cube,set:'[data-k="set"]',label:T('menu'),outside:true,sheets:[sL,sG],hold:function(){return !sL.hidden||!sG.hidden;},onstate:function(n){ui.classList.toggle('gear-open',n==='open');if(n!=='open')close();}});g.show();
+  var g=window.USN_GEAR({host:ui,panel:cube,set:'[data-k="set"]',label:T('menu'),outside:true,find:true,sheets:[sL,sG],hold:function(){return !sL.hidden||!sG.hidden;},onstate:function(n){ui.classList.toggle('gear-open',n==='open');if(n!=='open')close();}});g.show();
   ui.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!sL.hidden||!sG.hidden)close();else if(g.state()==='open')g.fold();});
   D.addEventListener('pointerdown',function(e){if(sL.hidden&&sG.hidden||!e.target.closest||e.target.closest('.usn-gear,.oe-sheet'))return;close();},true);
 })();
