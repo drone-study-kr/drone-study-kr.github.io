@@ -131,7 +131,18 @@ function still(G) { var H = MO.make(G.name, Object.assign({}, G, { stride: G.str
 
 /* ═ 셰이더에 끼우기 ═ */
 function sub(s, a, b) { if (s.indexOf(a) < 0) throw new Error('film-walk: ' + a.slice(0, 40)); return s.replace(a, function () { return b; }); }
+/* 항적은 배의 고물에서 시작한다. 배 그림은 옆모습이라 화면에서 0.22 라디안까지만 기우는데, 항적은 실제 항로를 따라가서 위아래로 가는 배에서는 선체와 어긋나 굴뚝 연기처럼 섰다.
+   배 가까이는 선체 쪽으로 돌려 잇고, 뒤로 갈수록 실제로 지나온 길에 맞춘다(막 방향을 튼 배의 물길처럼 휜다) */
+function wakeFix(SH) {
+  var k = SH.wake, a = 'vec2 sc=vec2(960,540),d=(B.xy/B.w-A.xy/A.w)*sc;';
+  if (!k || k[0].split(a).length !== 2) return;
+  k[0] = k[0].replace('void main(){', 'vec2 wr(vec2 v,float n){return vec2(v.x*cos(n)-v.y*sin(n),v.x*sin(n)+v.y*cos(n));}\nvoid main(){')
+    .replace(a, 'vec2 sc=vec2(960,540);vec3 T0,P0=at(k.x,s,T0);P0=normalize(P0+cross(P0,T0)*k.y);vec4 O=proj(P0*1.0002);vec2 o0=O.xy/O.w,hd=vec2(dot(T0,uR),dot(T0,uU));' +
+      'float fc=hd.x<0.?-1.:1.,ha=clamp(atan(hd.y,abs(hd.x)+1e-4),-.22,.22);vec2 hh=vec2(fc*cos(ha),sin(ha));float de=atan(hd.x*hh.y-hd.y*hh.x,dot(hd,hh));' +
+      'A.xy=(wr((A.xy/A.w-o0)*sc,de*(1.-smoothstep(.25,1.15,j)))/sc+o0)*A.w;B.xy=(wr((B.xy/B.w-o0)*sc,de*(1.-smoothstep(.25,1.15,j+.04)))/sc+o0)*B.w;vec2 d=(B.xy/B.w-A.xy/A.w)*sc;');
+}
 function patch(SH) {
+  wakeFix(SH);
   var v = SH.unit[0], f = SH.unit[1], tex = f.indexOf('vec4 m=texture(uX') >= 0;
   v = sub(v, 'out vec4 vC;', 'out vec4 vC;flat out float vY;out vec2 vG;uniform vec4 uGA[20],uGB[20];uniform float uGR;');
   v = sub(v, 'void main(){', 'void main(){vec4 gA=uGA[int(k.w+.5)],gB=uGB[int(k.w+.5)];float gk=step(0.,gA.x);');
