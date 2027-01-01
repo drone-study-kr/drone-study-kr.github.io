@@ -1,4 +1,4 @@
-/* 우산노트 · epic-map.js v1.1 — 성경 지도·세계 4대 문명의 8장면 컷신: 정한 구간에서 3D 무대(epic-bible.js · epic-civ.js)를 지도 위에 덮는다
+/* 우산노트 · epic-map.js v1.2 — 성경 지도·세계 4대 문명의 8장면 컷신: 정한 구간에서 3D 무대(epic-bible.js · epic-civ.js)를 지도 위에 덮는다
    · 재생(USAN_DGATE)의 진행률을 그대로 따라간다. 되감거나 건너뛰어도 같은 그림이고, 소리·자막·핀 일정은 건드리지 않는다
    · 모형과 three.js 는 그 장면이 가까워졌을 때 처음 한 번만 내려받는다. 컷신이 준비되지 않았으면 재생 시계가 잠깐 기다린다
    · 화질: 울트라 = 2048 재질 · 그림자 · 물 비침 · 전체 인원 · 화면 배율 1.5 / 자동(빠른 PC) = 울트라와 같음 / 표준·자동(휴대폰) = 가벼운 모형 / 절약 = 지도만
@@ -15,7 +15,6 @@ var PLANS={
 };
 var V={three:'../vendor/three-r170.iife.min.js',forge:'geo-forge.js?v=1.0',war:'war-cine.js?v=1.3',kit:'epic-kit.js?v=1.0',arch:'epic-arch.js?v=1.0',bible:'epic-bible.js?v=1.0',civ:'epic-civ.js?v=1.0',fig:'?v=1.0'};
 var slug=(location.pathname.match(/([\w-]+-map)(?:\.html)?$/)||[])[1], PLAN=PLANS[slug]; if(!PLAN) return;
-var NOTE={ko:'장면을 이해하기 위한 모식 재현',en:'Schematic reconstruction',ja:'場面を理解するための模式再現','zh-TW':'為理解場面所做的示意重現','zh-CN':'为理解场面所做的示意重现'};
 var S={i:-1,w:-1,on:false,busy:false,tok:0,dead:{},cov:false,sig:'',slow:0,n:0,dpr:Math.min(window.devicePixelRatio||1,1.5),tier:'',figs:{},have:'',t0:0,sea:null}, lay=null, st=null, cv=null, note=null;
 var COARSE=false; try{ COARSE=matchMedia('(pointer:coarse)').matches; }catch(e){} var SMALL=Math.min(screen.width||999,screen.height||999)<620;
 /* 지금 고른 화질 → full · lite · off */
@@ -30,15 +29,13 @@ function calm(me,far){ var t0=performance.now(), q=t0; return new Promise(functi
 function atSea(ll){ var A=window.USAN_SEA; if(!ll||!A) return true; var F=A.field([[ll[0]-1.5,ll[1]-1],[ll[0]+1.5,ll[1]+1]]); if(!F) return true; S.sea=+F.d(ll[0],ll[1]).toFixed(3); return S.sea>.12; }
 function cover(b){ if(S.cov===b) return; S.cov=b; var g=window.EXPLORATION_GLOBE; if(window.USAN_STAGE) USAN_STAGE.cover=b; if(g&&g.sg&&g.sg.loop) g.sg.loop(!b); }
 /* soft: 장면이 바뀔 때. 보이던 컷신은 바로 지우지 않고 크로스페이드와 같은 0.42초 동안 걷어 낸다 */
-function clear(soft){ S.tok++; S.busy=false; S.w=-1; S.sig=''; if(S.cov) cover(false); var old=soft&&S.on&&lay&&+lay.style.opacity>.05?lay:null; if(old){ old.style.transition='opacity .42s cubic-bezier(.4,0,.3,1)'; old.getBoundingClientRect(); old.style.opacity='0'; lay=null; } if(st){ var q=st, kill=function(){ try{ USN_EPIC.dispose(q); }catch(e){} }; st=null; /* 셰이더를 엮는 중이면 끝난 뒤에 치운다 */ if(old) setTimeout(function(){ old.remove(); kill(); },480); else if(q.comp) q.comp.then(kill,kill); else kill(); } if(lay){ lay.remove(); lay=null; } S.on=false; root.classList.remove('dfx-on'); }
-function fit(){ if(!st||!lay) return; var w=lay.clientWidth,h=lay.clientHeight; if(w<2||h<2) return; var k=w+'x'+h+'@'+S.dpr; if(S.fit!==k){ S.fit=k; st.size(w,h,S.dpr); S.sig=''; } label(); }
-/* 안내 글은 위쪽 조작 막대 바로 아래에 둔다 */
-function label(){ if(!note) return; var m=lay.getBoundingClientRect(), b=0; if(!root.classList.contains('ux-land')) ['.top','.usn-cap','#speechBar.on'].forEach(function(q){ var e=doc.querySelector(q), r=e&&e.getBoundingClientRect(); if(r&&r.height>4&&r.top<m.top+m.height*.35) b=Math.max(b,r.bottom-m.top); }); var t=Math.round(Math.max(0,b)+8)+'px'; if(note.style.top!==t) note.style.top=t; }
+function clear(soft){ S.tok++; S.busy=false; S.w=-1; S.sig=''; if(S.cov) cover(false); var old=soft&&S.on&&lay&&+lay.style.opacity>.05?lay:null; if(old){ old.style.transition='opacity .42s cubic-bezier(.4,0,.3,1)'; old.getBoundingClientRect(); old.style.opacity='0'; lay=null; } if(st){ var q=st, kill=function(){ try{ USN_EPIC.dispose(q); }catch(e){} }; st=null; /* 셰이더를 엮는 중이면 끝난 뒤에 치운다 */ if(old) setTimeout(function(){ old.remove(); kill(); },480); else if(q.comp) q.comp.then(kill,kill); else kill(); } if(note){ if(!old) note.remove(); else note.leave(); note=null; } if(lay){ lay.remove(); lay=null; } S.on=false; root.classList.remove('dfx-on'); }
+function fit(){ if(!st||!lay) return; var w=lay.clientWidth,h=lay.clientHeight; if(w<2||h<2) return; var k=w+'x'+h+'@'+S.dpr; if(S.fit!==k){ S.fit=k; st.size(w,h,S.dpr); S.sig=''; } if(note) note.place(true); }
 function fail(i,k,e){ if(window.console) console.info('[epic]',e&&e.message||e); S.dead[i+'/'+k]=1; clear(); }
 function prepare(i,k){ if(S.busy||(S.w===k&&st)||S.dead[i+'/'+k]) return; clear(); var me=S.tok, box=doc.getElementById('mapbox'), W=PLAN[i][k], q=tier(); if(!box||q==='off') return; if(!atSea(W[4])){ S.dead[i+'/'+k]=1; return; } S.busy=true; S.w=k; S.tier=q; S.t0=performance.now(); S.dpr=Math.min(window.devicePixelRatio||1,1.5);
   var f=q==='full'?'hi':'lo'; Promise.all([lib(),figs(f)]).then(function(r){ if(me!==S.tok) return; if(S.have!==f){ USN_EPIC.figures(r[1]); S.have=f; } return calm(me,window.USAN_DGATE&&USAN_DGATE.state().pct<W[0]-2).then(frame).then(function(){ if(me!==S.tok) return;
-    lay=doc.createElement('div'); lay.className='wcine-lay epic-lay'; lay.setAttribute('aria-hidden','true'); cv=doc.createElement('canvas'); lay.appendChild(cv); note=doc.createElement('span'); note.textContent=NOTE[root.getAttribute('lang')]||NOTE.ko; lay.appendChild(note); box.appendChild(lay);
-    USN_EPIC.crowd=COARSE||SMALL?.44:.68; st=USN_EPIC.scenes[W[2]](cv,{lite:q!=='full'}); var s0=st; S.fit=''; fit(); return frame().then(function(){ if(me!==S.tok||!s0.R.compileAsync) return; s0.comp=s0.R.compileAsync(s0.scene,s0.cam); return s0.comp.then(function(){ s0.comp=null; }); }).then(function(){ if(me!==S.tok) return; st.render(0,12); S.busy=false; S.ms=Math.round(performance.now()-S.t0); }); }); })
+    lay=doc.createElement('div'); lay.className='wcine-lay epic-lay'; lay.setAttribute('aria-hidden','true'); cv=doc.createElement('canvas'); lay.appendChild(cv); box.appendChild(lay); note=window.USN_NOTE?USN_NOTE(lay):null; /* 장면 안내 글: assets/shell/usn-note.js */
+    USN_EPIC.crowd=COARSE||SMALL?.44:.68; st=USN_EPIC.scenes[W[2]](cv,{lite:q!=='full'}); var s0=st; S.fit=''; fit(); if(note) note.place(false); return frame().then(function(){ if(me!==S.tok||!s0.R.compileAsync) return; s0.comp=s0.R.compileAsync(s0.scene,s0.cam); return s0.comp.then(function(){ s0.comp=null; }); }).then(function(){ if(me!==S.tok) return; st.render(0,12); S.busy=false; S.ms=Math.round(performance.now()-S.t0); }); }); })
   .catch(function(e){ if(me!==S.tok) return; fail(i,k,e); }); }
 /* 느린 기기: 해상도를 낮춰 보고, 그래도 느리면 이 구간은 지도만 쓴다. 울트라를 고른 사람에게는 끝까지 보여 준다 */
 function pace(ms){ S.n++; S.slow+=((ms>70?1:0)-S.slow)*.12; if(S.n>12&&S.slow>.75){ S.n=0; S.slow=0; if(S.dpr>.55){ S.dpr*=.68; S.fit=''; } else if(ms>240&&(window.USHELL||{}).gfx!=='ultra') fail(S.i,S.w,'slow'); } }
@@ -47,10 +44,9 @@ function follow(now){ var g=window.USAN_DGATE, d=g&&g.state(), W=d&&PLAN[d.scene
   var p=d.pct, k=-1; for(var j=0;j<W.length;j++) if(p<W[j][1]){ k=j; break; } if(k<0){ if(st) clear(); return; } if((S.w!==k||(!st&&!S.busy))&&p>W[k][0]-26&&(d.playing||p>W[k][0])) prepare(d.scene,k); if(!st||!lay||S.w!==k||S.busy) return;
   var a=W[k][0], b=W[k][1], on=p>=a&&p<b, e=Math.min((b-a)*.07,2.2), o=on?clamp(Math.min((p-a)/e,(b-p)/e),0,1):0; o=o*o*(3-2*o); if(!on&&!S.on) return;
   if(on){ fit(); var u=clamp((p-a)/(b-a),0,1), sg=u.toFixed(5)+S.fit; if(sg!==S.sig){ S.sig=sg; st.render(u,12+u*W[k][3]); if(d.playing&&last&&now-last<900) pace(now-last); last=now; } if(!lay) return; } else last=0;
-  lay.style.opacity=o.toFixed(3); lay.style.visibility=on?'visible':'hidden'; cover(o>=.999); if(on!==S.on){ S.on=on; root.classList.toggle('dfx-on',on); } }
+  lay.style.opacity=o.toFixed(3); lay.style.visibility=on?'visible':'hidden'; cover(o>=.999); if(on!==S.on){ S.on=on; if(note) note.place(on); root.classList.toggle('dfx-on',on); } }
 function loop(t){ requestAnimationFrame(loop); if(doc.hidden||!window.USAN_DGATE) return; try{ follow(t); }catch(e){ fail(S.i,S.w,e); } }
-var css=doc.createElement('style'); css.textContent='.epic-lay{position:absolute;inset:0;z-index:4;opacity:0;visibility:hidden;pointer-events:none;background:#050a16;overflow:hidden;border-radius:inherit}.epic-lay canvas{display:block;width:100%;height:100%}.epic-lay span{position:absolute;left:14px;top:12px;font-size:11px;letter-spacing:.02em;color:rgba(236,226,204,.66);text-shadow:0 1px 3px rgba(0,0,0,.9)}@media print{.epic-lay{display:none}}'; doc.head.appendChild(css);
-new MutationObserver(function(){ if(note) note.textContent=NOTE[root.getAttribute('lang')]||NOTE.ko; }).observe(root,{attributes:true,attributeFilter:['lang']});
+var css=doc.createElement('style'); css.textContent='.epic-lay{position:absolute;inset:0;z-index:4;opacity:0;visibility:hidden;pointer-events:none;background:#050a16;overflow:hidden;border-radius:inherit}.epic-lay canvas{display:block;width:100%;height:100%}@media print{.epic-lay{display:none}}'; doc.head.appendChild(css);
 /* 짧은 구간에서는 재생 시계를 늦춰 컷신이 보일 시간을 주고, 준비 중이면 구간 앞에서 기다린다(최대 12초) */
 function slow(i,p,dur){ var W=PLAN[i]||[]; for(var k=0;k<W.length;k++){ var w=W[k]; if(S.dead[i+'/'+k]||p<w[0]-.6||p>=w[1]) continue; if(S.busy&&S.w===k&&performance.now()-S.t0<12000) return .04; if(p>=w[0]&&st) return clamp((w[1]-w[0])/100*dur/w[3],.05,1); } return 1; }
 window.USAN_DFX={version:'epic-1.1',plan:PLAN,slow:slow,now:function(){ return null; },state:function(){ return {scene:S.i,win:S.w,on:S.on,busy:S.busy,tier:S.tier,dpr:S.dpr,ms:S.ms,sea:S.sea,name:S.w>=0&&PLAN[S.i]?PLAN[S.i][S.w][2]:null,dead:Object.keys(S.dead)}; }};
