@@ -1,4 +1,4 @@
-/* 우산노트 '멍 때리기 배경화면' v3.2 (2026-12-31) — assets/ambient/ambient-studio.js 와 한 벌 */
+/* 우산노트 '멍 때리기 배경화면' v3.3 (2027-01-01) — assets/ambient/ambient-studio.js 와 한 벌 */
 #ambientOverlay{position:fixed;inset:0;z-index:420;overflow:hidden;background:#0E1B2B;color:#FBF7EE;outline:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans SC",sans-serif;animation:ambIn .22s ease}
 #ambientOverlay[hidden],#ambientOverlay [hidden]:not(.usn-sheet){display:none!important}
 #ambientOverlay :is(.amb-bg,.amb-cv,.amb-surface){position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -39,12 +39,12 @@
 #ambientOverlay:is(.amb-idle,.amb-soft,.amb-saving) .amb-foot,#ambientOverlay.amb-saving .amb-clock{opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .6s ease,visibility 0s .6s}
 #ambientOverlay svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #ambientOverlay .usn-gear svg{width:var(--gear-i);height:var(--gear-i)}
-#ambientOverlay .amb-btn[aria-expanded="true"]{background:rgba(251,247,238,.22)}
+#ambientOverlay .amb-btn[aria-expanded="true"]{background:var(--usn-soft,rgba(251,247,238,.22));color:var(--usn-accent,inherit)}
 #ambientOverlay .amb-btn[aria-pressed="false"] svg{opacity:.5}
 #ambientOverlay :is(.amb-chip,.amb-dlopt):focus-visible{outline:2px solid #FBF7EE;outline-offset:2px}
 @media (hover:hover){#ambientOverlay :is(.amb-btn,.amb-dlopt):hover{background:rgba(251,247,238,.16)}}
 
-#ambientOverlay :is(.amb-ctl,.amb-dlmenu){position:absolute;box-sizing:border-box;border:1px solid rgba(251,247,238,.2);border-radius:16px;background:rgba(8,16,28,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#ambientOverlay :is(.amb-ctl,.amb-dlmenu){position:absolute;box-sizing:border-box;border:1px solid var(--usn-edge,rgba(251,247,238,.2));border-radius:16px;background:var(--usn-panel-a,rgba(8,16,28,.84));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 #ambientOverlay .usn-sheet[hidden]{display:none}
 #ambientOverlay .amb-dlmenu{top:calc(var(--gear-b,96px) + 8px);right:calc(12px + env(safe-area-inset-right,0px));width:min(268px,calc(100vw - 24px));padding:10px;display:grid;gap:8px}
 #ambientOverlay .amb-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -60,11 +60,11 @@
 #ambientOverlay .amb-wrap .amb-lbl{padding-top:8px}
 #ambientOverlay .amb-chips{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;gap:6px}
 #ambientOverlay .amb-chip{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:0 10px;border:1px solid rgba(251,247,238,.18);border-radius:9px;background:rgba(251,247,238,.05);color:rgba(251,247,238,.84);font-family:inherit;font-size:12px;font-weight:600;line-height:1.1;white-space:nowrap;cursor:pointer}
-#ambientOverlay .amb-chip[aria-pressed="true"]{border-color:#FBF7EE;background:rgba(251,247,238,.18);color:#fff}
+#ambientOverlay .amb-chip[aria-pressed="true"]{border-color:var(--usn-accent,#FBF7EE);background:var(--usn-soft,rgba(251,247,238,.18));color:#fff}
 #ambientOverlay .amb-chip i{flex:0 0 12px;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgba(251,247,238,.35)}
 /* 시계 모양 4개: 위아래 슬라이더 눈금과 왼쪽·오른쪽 끝이 같다(오른쪽 44px = 값 칸 36 + 사이 8) */
 /* 낮은 화면에서도 설정을 열자마자 스크롤 없이 보이도록 판 아래에 붙여 둔다. 끝까지 내리면 제자리(시계 크기 위)에 앉는다 */
-#ambientOverlay .amb-wrap{position:sticky;z-index:1;bottom:-10px;margin-inline:-12px;padding:5px 56px 7px 12px;background:#0B131F;box-shadow:0 -1px 0 rgba(251,247,238,.12)}
+#ambientOverlay .amb-wrap{position:sticky;z-index:1;bottom:-10px;margin-inline:-12px;padding:5px 56px 7px 12px;background:var(--usn-panel,#0B131F);box-shadow:0 -1px 0 var(--usn-hair,rgba(251,247,238,.12))}
 #ambientOverlay #ambSt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:6px}
 #ambientOverlay #ambSt .amb-chip{box-sizing:border-box;min-width:0;padding-inline:0;font-size:10.5px;font-size:clamp(10px,3.2cqi,12px);letter-spacing:-.045em}
 #ambientOverlay:is(:lang(ja),:lang(zh)) #ambSt .amb-chip{font-size:9.5px;font-size:clamp(9.5px,3cqi,11px)}
@@ -74,15 +74,15 @@
 #ambientOverlay .amb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 #ambientOverlay .amb-grid .amb-chip{box-sizing:border-box;min-width:0;height:36px;padding:0 4px}
 #ambientOverlay .amb-grid .amb-chip[data-k="cycle"]{grid-column:1/-1}
-#ambientOverlay .amb-sep{grid-column:1/-1;box-sizing:border-box;width:100%;height:1px;margin:4px 0;border:0;background:rgba(251,247,238,.16)}
+#ambientOverlay .amb-sep{grid-column:1/-1;box-sizing:border-box;width:100%;height:1px;margin:4px 0;border:0;background:var(--usn-hair,rgba(251,247,238,.16))}
 /* 영어·일본어는 이름이 길어 색 점을 글자 위에 둔다 */
 #ambientOverlay.amb-long .amb-grid .amb-chip:not([data-k="cycle"]){flex-direction:column;gap:5px;height:46px;padding:0 2px;font-size:11px}
 #ambientOverlay output{flex:0 0 36px;min-width:0;font-size:12px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;color:rgba(251,247,238,.8)}
 #ambientOverlay .amb-rng{flex:1 1 auto;min-width:0;height:32px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:pan-x}
 #ambientOverlay .amb-rng::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:rgba(251,247,238,.34)}
-#ambientOverlay .amb-rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;background:#FBF7EE}
+#ambientOverlay .amb-rng::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;background:var(--usn-accent,#FBF7EE)}
 #ambientOverlay .amb-rng::-moz-range-track{height:3px;border-radius:2px;background:rgba(251,247,238,.34)}
-#ambientOverlay .amb-rng::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#FBF7EE}
+#ambientOverlay .amb-rng::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--usn-accent,#FBF7EE)}
 #ambientOverlay .amb-rng:focus-visible{outline:2px solid #FBF7EE;outline-offset:1px;border-radius:6px}
 #ambientOverlay .amb-end{display:flex;justify-content:flex-end;padding-top:6px}
 #ambientOverlay .amb-toast{position:absolute;left:50%;bottom:calc(58px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100vw - 28px);padding:10px 14px;border:1px solid rgba(251,247,238,.24);border-radius:12px;background:rgba(8,16,28,.92);font-size:13px;font-weight:600;line-height:1.4;text-align:center;word-break:keep-all;pointer-events:none;opacity:0;transition:opacity .28s ease;font-variant-numeric:tabular-nums}

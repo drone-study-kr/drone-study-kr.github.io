@@ -19,8 +19,6 @@ var PLAN = {
   2: [{ a: 81.2, b: 89.6, sec: 12, mood: 'storm', ships: 1, seed: 23 }],
   4: [{ a: 16, b: 34.6, sec: 13, mood: 'sunset', ships: 4, seed: 5, old: 16 }]
 };
-/* 공용 전쟁 무대(assets/cine)와 같은 글 */
-var NOTE = { ko: '장면을 이해하기 위한 모식 재현', en: 'Schematic reconstruction', ja: '場面を理解するための模式再現', 'zh-TW': '為理解場面所做的示意重現', 'zh-CN': '为理解场面所做的示意重现' };
 var LSQ = 'usannote_siege_quality_v1', S = { i: -1, k: -1, u: -1, on: false, cov: false, up: 0, tok: 0, busy: false, bad: {}, fail: 0, held: null, o: 0 }, lay = null, cvb = null, note = null, st = null, job = null, box = null, last = 0;
 function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 function ultra() { var s = w.SIEGE1453; if (s && s.state) return s.state().q === 'full'; try { return localStorage.getItem(LSQ) === 'full'; } catch (e) { return false; } }
@@ -46,15 +44,15 @@ function sweep(i) { var D = dfx(), P = D && D.plan[i]; if (!P || S.swp) return; 
 
 /* ═ 세우기 · 치우기 ═ */
 function cover(b) { if (S.cov === b) return; S.cov = b; var g = w.EXPLORATION_GLOBE; if (w.USAN_STAGE) USAN_STAGE.cover = b; if (g && g.sg) g.sg.loop(!b); }
-function hide() { if (S.cov) cover(false); if (lay) { lay.style.opacity = '0'; lay.style.visibility = 'hidden'; } S.o = 0; S.up = 0; if (S.on) { S.on = false; root.classList.remove('dfx-on'); } }
-function clear() { S.tok++; S.busy = false; S.k = -1; S.u = -1; hide(); if (job) { job.cancel(); job = null; } if (st) { st.dispose(); st = null; } if (lay) { lay.remove(); lay = null; } }
+function hide() { if (S.cov) cover(false); if (lay) { lay.style.opacity = '0'; lay.style.visibility = 'hidden'; } S.o = 0; S.up = 0; if (S.on) { S.on = false; root.classList.remove('dfx-on'); if (note) note.place(false); } }
+function clear() { S.tok++; S.busy = false; S.k = -1; S.u = -1; hide(); if (job) { job.cancel(); job = null; } if (st) { st.dispose(); st = null; } if (note) { note.remove(); note = null; } if (lay) { lay.remove(); lay = null; } }
 function drop(i, k, why) { if (w.console) console.info('[ocean]', why); S.bad[i + '/' + k] = 1; S.fail++; clear(); release(); }
 function size() { if (!st || !lay) return; var W = lay.clientWidth, H = lay.clientHeight; if (W > 1 && H > 1) return st.size(W, H, Math.min(w.devicePixelRatio || 1, 1.5)); }
 function prepare(i, k) {
   if (S.busy || st && S.k === k || S.bad[i + '/' + k] || S.fail > 1) return; clear(); box = doc.getElementById('mapbox'); if (!box) return;
   var me = S.tok, q = PLAN[i][k]; S.busy = true; S.k = k;
   lib().then(function () {
-    if (me !== S.tok) return; lay = doc.createElement('div'); lay.className = 'dfx-lay oc-lay'; lay.setAttribute('aria-hidden', 'true'); cvb = doc.createElement('div'); note = doc.createElement('span'); lay.appendChild(cvb); lay.appendChild(note); words(); box.appendChild(lay);
+    if (me !== S.tok) return; lay = doc.createElement('div'); lay.className = 'dfx-lay oc-lay'; lay.setAttribute('aria-hidden', 'true'); cvb = doc.createElement('div'); lay.appendChild(cvb); box.appendChild(lay); note = w.USN_NOTE ? USN_NOTE(lay) : null; /* 장면 안내 글: assets/shell/usn-note.js */
     job = USN_OCEAN.open({ mood: q.mood, sky: q.sky, gulls: q.gulls || 0, fx: true, ships: q.ships, seed: q.seed, force: S.gl ? 'webgl' : OPT, w: lay.clientWidth, h: lay.clientHeight, dpr: Math.min(w.devicePixelRatio || 1, 1.5), fresh: function () { cvb.textContent = ''; var c = doc.createElement('canvas'); cvb.appendChild(c); return c; } });
     return job.then(function (x) {
       if (me !== S.tok) { x.dispose(); return; } job = null; st = x; S.busy = false; S.u = -1;
@@ -63,7 +61,6 @@ function prepare(i, k) {
     });
   }).catch(function (e) { if (me !== S.tok) return; drop(i, k, e && e.message || e); });
 }
-function words() { if (note) note.textContent = NOTE[root.getAttribute('lang')] || NOTE.ko; }
 
 /* ═ 진행률 따라가기 ═ */
 function follow(now) {
@@ -87,14 +84,14 @@ function follow(now) {
   if (u !== was || re || was < 0) { st.render(u, dt); S.u = u; if (dt && !st.pace(ms)) { drop(i, k, 'slow'); return; } }
   S.up = Math.min(1, S.up + ms / 700); var o = clamp(Math.min(u / e, (1 - u) / e, S.up), 0, 1); o = o * o * (3 - 2 * o); S.o = o;
   lay.style.opacity = o.toFixed(3); lay.style.visibility = 'visible'; if (!S.on || !root.classList.contains('dfx-on')) { S.on = true; root.classList.add('dfx-on'); }
+  if (note) note.place(true);
   if (o >= .999) { if (ds && ds.on) sweep(i); if (S.cov && w.USAN_STAGE && !USAN_STAGE.cover) S.cov = false; cover(true); } else cover(false);
 }
 function loop(t) { requestAnimationFrame(loop); if (doc.hidden || !w.USAN_DGATE) { last = 0; return; } try { follow(t); } catch (e) { drop(S.i, S.k, e && e.message || e); } }
 
 /* 짧은 구간에서는 공개 일정의 시계를 늦춘다. 바다가 준비되지 않았으면 원래 값 그대로 */
 function clock() { var D = dfx(); if (!D || !D.slow || D.slow.ocean) return; var was = D.slow; D.slow = function (i, p, dur) { var q = st && S.i === i && !S.bye && (PLAN[i] || [])[S.k]; return q && p >= q.a && p < q.b ? clamp((q.b - q.a) / 100 * dur / q.sec, .05, 1) : was(i, p, dur); }; D.slow.ocean = 1; }
-var css = doc.createElement('style'); css.textContent = '.oc-lay{background:none!important}.oc-lay>div{position:absolute;inset:0}.oc-lay canvas{display:block;width:100%;height:100%}.oc-lay::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,12,20,.34),rgba(6,12,20,0) 26%,rgba(6,12,20,0) 58%,rgba(6,12,20,.66))}.oc-lay>span{position:absolute;z-index:1;right:12px;top:78px;font-size:11px;letter-spacing:.02em;color:rgba(246,238,220,.92);text-shadow:0 0 2px rgba(6,12,20,.95),0 1px 5px rgba(6,12,20,.9)}@media (max-width:600px){.oc-lay>span{top:160px}}@media print{.oc-lay{display:none}}'; doc.head.appendChild(css);
-new MutationObserver(words).observe(root, { attributes: true, attributeFilter: ['lang'] });
+var css = doc.createElement('style'); css.textContent = '.oc-lay{background:none!important}.oc-lay>div{position:absolute;inset:0}.oc-lay canvas{display:block;width:100%;height:100%}.oc-lay::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(6,12,20,.34),rgba(6,12,20,0) 26%,rgba(6,12,20,0) 58%,rgba(6,12,20,.66))}@media print{.oc-lay{display:none}}'; doc.head.appendChild(css);
 w.USAN_OCEAN = { version: '1.1', plan: PLAN, state: function () { return { scene: S.i, win: S.k, on: S.on, busy: S.busy, o: S.o, ultra: ultra(), fail: S.fail, bad: Object.keys(S.bad), stage: st ? st.state() : null }; } };
 var n = 0; (function wait() { if (w.USAN_DGATE && dfx()) { clock(); requestAnimationFrame(loop); return; } if (n++ < 900) setTimeout(wait, 50); })();
 })();
