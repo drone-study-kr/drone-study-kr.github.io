@@ -110,6 +110,7 @@ SPEC = {
     'S24': ('전편 🔍 바로열기: ⚙ 바로 왼쪽 같은 크기·같은 높이, 누르는 자리 44px. 누르거나 / 를 치면 열리고, 뒤로 가기는 창만 닫으며, 찾기 0.1초 안, 결과는 ?scene= 주소, 머리줄은 장르 색 60%', r'^S24'),
     'S25': ('usannote.com 서명 색: 글씨 연회색 #D3D7DE 50%(45~55%), 우산 선 55%. 3D 영상 9편은 그림 안에서도 한 번 펴지는 우산과 0·1 비(assets/usannote-watermark.js)', r'^S25'),
     'S26': ('홈 ⚙ 메뉴: 평소에는 ⚙ 한 칸, 한 번 누르면 ⚙ 가 반시계 90도로 굴러 2×2 의 오른쪽 위 칸에 서고 오른쪽 끝에 두 줄 높이 × 하나. × 한 번 · 바깥 · 뒤로 가기로 닫히고 ⚙ 는 시계 방향으로 제자리에', r'^S26'),
+    'S27': ('추천 영화는 팝업에서 바로 재생되는 것만 싣는다: 영상 ID 와 채널 이름 없는 영화 0편, YouTube 검색 결과로 나가는 링크 0건(assets/films/usn-films.js)', r'^S27'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1015,6 +1016,31 @@ def sign_static(R, root):
         bad = [n for n, rx in (('⚙ 없음(USN_GEAR)', r'window\.USN_GEAR\(\{'), ('⚙ 왼쪽에 🔍 없음(find:true)', r'window\.USN_GEAR\(\{[^\n]*find:true'), ('공용 셸을 부르지 않음', r'<script src="assets/shell/usn-shell\.js'), ('그래픽 버전 단추 없음(#oeGfx)', r'<button[^>]*id="oeGfx"[^>]*role="switch"'),
                                ('한 번 누름으로 바뀌지 않음', r"gx\.addEventListener\('click',function\(\)\{pick\(!ultra\(\)\);\}\)"), ('바다 장면 연결 없음', r'WORLD\.film\(gl,')) if not re.search(rx, s)]
         R.add('규격', RED if bad else GRN, '사이트 전체', 'S13 대항해시대 3D 오른쪽 위 단추가 빠짐 %d건' % len(bad) if bad else 'S13 대항해시대 3D: ⚙ 와 그래픽 버전 단추 있음', '', bad)
+
+
+def films_static(R, root):
+    """S27. 추천 영화에는 팝업에서 바로 재생할 영상(yt)과 확인한 채널(ch)이 있는 것만 싣는다. 검색 결과로 내보내지 않는다"""
+    f = os.path.join(root, 'assets', 'films', 'usn-films.js')
+    if not os.path.isfile(f):
+        return
+    s, bad = open(f, encoding='utf-8', errors='replace').read(), []
+    rows = {m.group(1): m.group(2) for m in re.finditer(r'^  (\w+): \{ y: \d{4},([^\n]*)$', s, re.M)}
+    for k, v in rows.items():
+        if not re.search(r"\byt: '[\w-]{11}'", v):
+            bad.append('%s: 재생할 영상 ID 가 없음. 이 영화를 빼거나 공식 예고편을 넣으세요' % k)
+        elif not re.search(r"\bch: '[^']+'", v):
+            bad.append('%s: 확인한 채널 이름(ch)이 없음' % k)
+    if re.search(r'youtube\.com/results|search_query', s):
+        bad.append('YouTube 검색 결과로 나가는 링크가 있음')
+    block = re.search(r'var SETS = \{(.*?)\};', s, re.S)
+    sets = {m.group(1): re.findall(r"'(\w+)'", m.group(2)) for m in re.finditer(r'(\w+): \[([^\]]*)\]', block.group(1))} if block else {}
+    for k, v in sets.items():
+        bad += ['묶음 %s: 영화 목록에 없는 이름 %s' % (k, x) for x in v if x not in rows]
+        if not v:
+            bad.append('묶음 %s: 영화가 없음' % k)
+    if not rows or not sets:
+        bad.append('영화 목록을 읽지 못함')
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S27 바로 재생되지 않는 추천 영화 %d건' % len(bad) if bad else 'S27 추천 영화 %d편 모두 팝업에서 바로 재생' % len(rows), '', bad)
 
 
 def pwa_static(R, root):
@@ -3874,6 +3900,7 @@ def run(args):
         back_static(R, root)
         film_clock_static(R, root)
         film_voice_static(R, root)
+        films_static(R, root)
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -3910,6 +3937,7 @@ def run(args):
         back_static(R, root)
         film_clock_static(R, root)
         film_voice_static(R, root)
+        films_static(R, root)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
     check_timeline(R, root, pages, film_text=False)               # 영상 자막의 5개국어는 바로 위 check_subs 가 이미 봤다
@@ -4012,6 +4040,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
           key_numbers('천사백구십이 년 시월 십이일, 천이백오십만 명과 열세 척') == {('년', 1492), ('월', 10), ('일', 12), ('명', 12500000), ('척', 13)}, key_numbers('1492년 10월 12일, 1,250만 명과 13척') == {('년', 1492), ('월', 10), ('일', 12), ('명', 12500000), ('척', 13)},
           tl_hit(dict(type='fact_year', re='귀주대첩', year=1019), text='귀주대첩을 이끈 고려 문신 · 948~1031') == '',
           len(tl_load(os.path.join(d, 'tl'))[1]) == 4, tl_load()[1] == []]
+    w('assets/films/usn-films.js', "var FILMS = {\n  good: { y: 2000, yt: 'abcdefghijk', ch: '공식 채널',\n    t: {} },\n  lost: { y: 1992,\n    t: {} }\n};\nvar SETS = {\n  one: ['good', 'lost', 'gone']\n};\nvar u = 'https://www.youtube.com/results?search_query=';\n")   # S26
     w('discovery-3d.html', head % '나쁜 영상' + '<p>⚙ 도 서명도 없는 영상 쪽</p></body></html>')   # S12·S13
     w('crusades-3d.html', head % '나쁜 십자군 영상' + "<script>var BRAND=text('usannote.com',{size:28,mark:'M32 19.15'});</script></body></html>")   # S12
     zh = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'usan_qa_zh.json'), encoding='utf-8'))
@@ -4035,7 +4064,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H09 화면': r'메인.*\[H09\].*한국어: 막대 bad-map: 색 #123456 ≠ #56779B.*한국어: 이름 잘림 "아주 긴 작품 이름" \d+px.*한국어: 눈금 500', 'H09 자료': r'사이트 전체\|\[H09\].*bad-map: 기간을 찾지 못함',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
+            'S27': r'\[S27\] 바로 재생되지 않는 추천 영화 3건.*lost: 재생할 영상 ID 가 없음.*검색 결과로 나가는 링크.*없는 이름 gone', 'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S26': r'메인.*\[S26\].*× 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
