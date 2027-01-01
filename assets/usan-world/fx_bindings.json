@@ -78,6 +78,9 @@
         {"event": "exploration:2:cape-1488", "year": 1488, "ll": [18.47, -34.36], "pack": "ocean", "kind": "storm", "seed": 3, "dur": 13, "params": {"ships": 3}, "at": {"scene": 2, "pct": [62, 86]}, "replaces": 62, "voice": {"ko": {"t": [23.6, 29.2], "len": 38.69, "u": [0.24, 0.78]}}, "note": "디아스의 희망봉 길"},
         {"event": "exploration:3:return-1493", "year": 1493, "pack": "ocean", "kind": "storm", "seed": 23, "dur": 12, "params": {"ships": 1}, "at": {"scene": 3, "pct": [81.2, 89.6]}, "voice": {"ko": {"t": [16.9, 21.3], "len": 38.57, "u": [0.28, 0.74]}}, "note": "자막이 '겨울 폭풍을 뚫고'를 말하는 동안만. 그 앞은 산타 마리아호 좌초라 폭풍을 겹치면 틀린 이야기가 된다"},
         {"event": "exploration:5:atlantic-1497", "year": 1497, "pack": "ocean", "kind": "sunset", "seed": 5, "dur": 13, "params": {"ships": 4}, "at": {"scene": 5, "pct": [16, 34.6]}, "replaces": 16, "voice": {"ko": {"t": [4.8, 11.1], "len": 39.36, "u": [0.04, 0.62]}}, "note": "다 가마의 대서양. 먼바다라 갈매기는 켜지 않는다"}
+      ],
+      "planned": [
+        {"event": "exploration:1:constantinople-1453", "year": 1453, "ll": [28.95, 41.01], "pack": "battle", "kind": "barrage", "with": {"pack": "ruins", "kind": "wall"}, "at": {"scene": 1, "pct": [33.5, 84.3]}, "replaces": "assets/siege-1453/siege-full.js", "note": "2단계 검토 목록. 오스만 포격과 무너지는 성벽. 지금 있는 풀 연출의 3D 그림만 팩으로 바꾸고, 진행 단계(이동 → 포격 → 함락)와 결과를 미리 보이지 않는 규칙은 siege-core.js 것을 그대로 쓴다. 병사는 motion.js 로 걷는다. 배는 바다 위에만(M01)"}
       ]
     },
     "discovery-3d": {
