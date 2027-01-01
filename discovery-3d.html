@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script src="assets/shell/usn-back.js?v=1.0"></script>
+<meta charset="utf-8"><script src="assets/shell/usn-back.js?v=1.1"></script>
 <meta name="usan-theme" content="world">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>대항해시대 3D — 우산노트</title>
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
-<script src="assets/usannote-3d/lang.js?v=1.3" data-film="discovery"></script>
+<script src="assets/usannote-3d/lang.js?v=1.4" data-film="discovery"></script>
 <!-- 엔진에는 사건 데이터가 없습니다. 대본은 discovery-timeline-v2.json, 지도는 discovery-geo.js, 글꼴은 usannote-fonts.js -->
 <style>
 html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
@@ -147,7 +147,7 @@ var pendingSeek=null,renderFn=null,playing=false,clockT=0,lastNow=0;
 var CLEAN=window.__CLEAN===true||/^(1|true)$/.test(new URLSearchParams(location.search).get('clean')||'');
 /* 2026-12-29 · 5개국어: ?lang=ko|en|ja|zh-cn|zh-tw → discovery-timeline-v2[.<lang>].json (ko 는 기존 원본 파일) */
 var LANG5=(function(){var l=String(new URLSearchParams(location.search).get('lang')||'ko').toLowerCase();return /^(en|ja|zh-cn|zh-tw)$/.test(l)?l:'ko';})();
-var TLFILE=function(l){return 'discovery-timeline-v2'+(l&&l!=='ko'?'.'+l:'')+'.json';};window.__LANG5=LANG5;
+var TLFILE=function(l){return 'discovery-timeline-v2'+(l&&l!=='ko'?'.'+l:'')+'.json?v=3';};window.__LANG5=LANG5;
 var clamp=function(x,a,b){return x<a?a:x>b?b:x;};
 var ss=function(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*x*(x*(x*6-15)+10);};
 var win=function(t,a,b,c,d){return ss(a,b,t)*(1-ss(c,d,t));};
@@ -304,7 +304,8 @@ function compileTimeline(tl){
   /* year: belongs to the event. It appears with the event, stays, and is replaced in a single frame */
   BEATS.forEach(function(q){q.lock=[q.t0,q.t1];});
   /* freeze: the picture stops, then eases back into time */
-  BEATS.forEach(function(q){var f=q.b.freeze;if(!f)return;var a=q.t0+f.at*q.k;FRZ.push([a,a+f.dur,f.grey==null?.75:f.grey,f.ease||2.5,f.keep||[],f.text?L10(f.text):'',f.hold||0]);});
+  BEATS.forEach(function(q){var f=q.b.freeze;if(!f)return;var a=f.say!=null?q.s.t0+f.say-.06:q.t0+f.at*q.k,hold=f.hold||0,nx=f.say!=null&&(q.b.say||[]).filter(function(w){return w[0]>f.say;})[0];
+    if(nx)hold=Math.max(0,Math.min(hold,q.s.t0+nx[0]-.1-a-f.dur));FRZ.push([a,a+f.dur,f.grey==null?.75:f.grey,f.ease||2.5,f.keep||[],f.text?L10(f.text):'',hold]);});
   /* brightness of the ruling state's metal, scene by scene */
   if(hk.gold!=null)GOLDK.push([0,hk.gold],[Math.max(0,(hk.dur||0)-1),hk.gold]);
   SC.forEach(function(o){var g=o.S.gold==null?.3:o.S.gold;GOLDK.push([o.t0+(GOLDK.length?0:-1),g]);});
@@ -319,7 +320,9 @@ function schedule(hk,en){
     if(S.title)add('title',o.t0+.15,Math.max(o.t0+1.8,f.t0-.15),1,{kick:L10(S.act),text:L10(S.title),sub:L10(S.range)});
     o.beats.forEach(function(q){var b=q.b,end=q.lock[1]-.12,cp=b.captions||[],n=cp.length,a=q.t0+.15,e=q.t1-.35,w=(e-a)/n;
       if(b.label)add('pin',q.t0+.05+q.ar*.7,Math.min(end,q.t1-.25,b.label_out!=null?q.t0+b.label_out:1e9),0,{q:q,text:L10(b.label),sub:L10(b.name),latin:b.latin});
-      cp.forEach(function(c,j){if(Array.isArray(c))add('cap',q.t0+c[0]*q.k,Math.min(q.t0+c[1]*q.k,e),0,{text:L10(c[2]),lat:c[3]});else add('cap',a+w*j,a+w*(j+1)-.12,0,{text:L10(c.text?c.text:c),lat:c.lat});});
+      /* say = 녹음이 그 문장을 말하는 시각 [시작, 끝](장면 처음부터 잰 초). 자막은 말과 함께 나타나 다음 문장까지, 장면의 마지막 문장은 말이 끝나고 2.5초까지 남는다(규격 A05) */
+      cp.forEach(function(c,j){var V=b.say&&b.say[j];if(V){var nx=b.say[j+1],fz=b.freeze&&b.freeze.say>V[0]&&(!nx||b.freeze.say<nx[0])?b.freeze.say:nx?nx[0]:1e9;add('cap',o.t0+V[0]-.06,Math.min(o.t0+fz-.08,o.t0+V[1]+2.5,q.t1-.1),0,{text:L10(Array.isArray(c)?c[2]:c.text?c.text:c),lat:Array.isArray(c)?c[3]:c.lat});}
+        else if(Array.isArray(c))add('cap',q.t0+c[0]*q.k,Math.min(q.t0+c[1]*q.k,e),0,{text:L10(c[2]),lat:c[3]});else add('cap',a+w*j,a+w*(j+1)-.12,0,{text:L10(c.text?c.text:c),lat:c.lat});});
       (b.actors||[]).forEach(function(A){(A.camps||[]).forEach(function(m){add('camp',q.t0+q.ar+.3*q.k,q.t0+q.ar+(m.until==null?A.phase[3]:m.until)*q.k+.15,0,{text:L10(m.text),latin:m.latin,side:m.side,A:A,q:q});});});
       (b.regions_text||[]).forEach(function(r,j){add('reg',q.t0+(r.t==null?1.2:r.t),Math.min(end,q.t1-1.2)-.1,2+j,{text:L10(r.text),latin:r.latin,at:r.at,sz:r.size});});});});
   if(en.dur)add('end',DUR-en.dur+.6,DUR-.9,0,{text:L10(en.title),sub:L10(en.sub)});
@@ -1253,7 +1256,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/narration.js?v=1.2"></script>
 <script src="assets/usannote-3d/player.js?v=1.4"></script>
-<script src="assets/shell/usn-shell.js?v=4.0"></script>
+<script src="assets/shell/usn-shell.js?v=4.1"></script>
 <script>
 /* 초소형 모핑 ⚙ 와 서명. 언어 · 자막 단추는 원래 것을 대신 눌러 준다(동작과 주소는 그대로) */
 (function(){
