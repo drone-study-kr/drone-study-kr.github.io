@@ -9,7 +9,7 @@ import { prints, casings } from '../decals.js';
 import { ss, lerp, clamp, rng, hash, fbm, add, norm } from '../util.js';
 const SH = -96, CUT = 3.8, CUT2 = 6.9;
 export default {
-  look: { sky: 'tex/sky-dawn.webp', env: 1.9, shadow: 40, nb: .04, wind: 2.0, bloom: .34, fireL: 120, flashL: 300, aaa: { aoR: .55, aoK: 1.5, csLen: .5, aoFar: 60, smoke: .012, mist: .026, fogFar: 170, fogC: .60 },
+  look: { sky: 'tex/sky-dawn.webp', env: 1.9, shadow: 40, nb: .04, wind: 2.0, bloom: .34, fireL: 120, flashL: 300, aaa: { aoR: .55, aoK: 2.3, csLen: .5, aoFar: 60, smoke: .012, mist: .026, fogFar: 170, fogC: .60 },
     waves: [[46, .50, 96, .66], [29, .36, 124, .7], [18.5, .25, 78, .74], [12, .16, 112, .76], [7.8, .10, 88, .76], [5, .06, 136, .74], [3.2, .035, 66, .7], [2.1, .02, 108, .66]],
     u: { skyK: .86, drift: 0, fogD: .0016, hazeH: .03, hazeT: [.9, .97, 1.06], foam: .58, chop: .8, sss: [.014, .034, .036], deep: [.016, .026, .034], shal: [.056, .058, .052], glit: .12, sunC: [.25, .15, .08], exp: 1.06, sat: .98, ground: [.03, .035, .04], groundK: .3, wet: 1, cloudV: .5, beach: [0, 1, SH, 1], beachL: 62, shoal: .09, surf: .30, fireK: 5.5, smokeFog: .6, vig: .72, warm: [1.0, 1.0, 1.02] } },
   async build(C) {
