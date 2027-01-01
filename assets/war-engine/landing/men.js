@@ -215,7 +215,7 @@ export async function squad(C, L) {
   retreat.feet.reverse();
   const n = L.length,
     cast = makeCast(C, L),
-    fx = effects(C);
+    fx = effects(C, C.groundAt);
   const W = new Matrix4(),
     tmp = new Vector3(),
     api = { list: L, cast, muzzle: [], dispose: cast.dispose };
@@ -295,14 +295,16 @@ export async function squad(C, L) {
   api.steps.sort((a, b) => a.t - b.t);
   return Object.assign(api, {
     hide() {
-      cast.forEach((a) => (a.mesh.visible = false));
+      cast.forEach((a) => {
+        a.mesh.visible = false;
+        if (a.bare) a.bare.visible = false;
+      });
       fx.hide();
       dark.q.visible = foam.q.visible = false;
     },
     update(t, ground, water, P) {
       dark.q.visible = foam.q.visible = true;
       api.muzzle.length = 0;
-      fx.update(t, api.steps, ground, water, P);
       L.forEach((o, i) => {
         const r = animate(cast[i], o, i, t, ground);
         if (o.hit && r.aiming) api.muzzle.push({ i, p: r.tip, d: r.axis, hit: o.hit, yaw: r.yaw });
@@ -336,62 +338,8 @@ export async function squad(C, L) {
         dark.q.setMatrixAt(i * 3 + 2, W);
         dark.a.array[i * 3 + 2] = lerp(0.4, 0.86, lo) * (w > g + 0.02 ? 0.55 : 1);
       });
-      /* 발이 닿은 순간: 물이면 튀고, 젖은 모래면 알갱이가 차인다 */
-      if (P)
-        for (const e of api.steps) {
-          const a = t - e.t;
-          if (a < 0) break;
-          if (a > 0.7) continue;
-          const g = ground(e.x, e.z),
-            w = water(e.x, e.z),
-            dep = w - g,
-            bc = Math.cos(e.a),
-            bs = Math.sin(e.a),
-            pw = 0.55 + 0.9 * e.run;
-          if (dep > 0.02) {
-            for (let j = 0; j < 12; j++) {
-              const h = hash(j, e.t * 91),
-                h2 = hash(j + 20, e.t * 57),
-                an = h * TAU,
-                r = 0.05 + (0.5 + 1.2 * h2) * pw * a,
-                vy = (1.3 + 2.1 * hash(j + 7, e.t * 33)) * pw;
-              P.put(
-                e.x + Math.cos(an) * r + bc * 0.7 * a,
-                w + 0.04 + vy * a - 4.9 * a * a,
-                e.z + Math.sin(an) * r - bs * 0.7 * a,
-                0.045 + 0.16 * a,
-                0.6 * (1 - a / 0.7),
-                h * 9,
-                1,
-                0,
-                0.86,
-                0.89,
-                0.92,
-                1.25,
-              );
-            }
-          } else if (a < 0.5)
-            for (let j = 0; j < 7; j++) {
-              const h = hash(j, e.t * 71),
-                h2 = hash(j + 20, e.t * 43),
-                vy = (0.7 + 1.3 * h2) * pw,
-                b = a + 0.02;
-              P.put(
-                e.x - bc * (0.25 + 1.1 * h) * b * pw + (h2 - 0.5) * 0.25 * b * 4,
-                g + 0.02 + vy * b - 4.9 * b * b,
-                e.z + bs * (0.25 + 1.1 * h) * b * pw + (hash(j + 9, e.t) - 0.5) * b,
-                0.03 + 0.09 * b,
-                0.55 * (1 - a / 0.5),
-                h * 7,
-                3,
-                0,
-                0.15,
-                0.125,
-                0.09,
-                0.8,
-              );
-            }
-        }
+      /* 발이 닿은 순간의 물방울 · 파문 · 모래와 탄착 */
+      fx.update(t, api.steps, ground, water, P, cast);
       [dark, foam].forEach((k) => {
         k.q.instanceMatrix.needsUpdate = true;
         k.a.needsUpdate = true;

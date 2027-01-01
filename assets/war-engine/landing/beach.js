@@ -1,9 +1,18 @@
 /* 노르망디 1944년 6월 6일 아침: 해변으로 달리는 상륙정 → 문짝이 내려가고 물로 뛰어드는 병사들 → 모래톱을 질주해 장애물 뒤에 몸을 숨기고 절벽을 쏜다 */
-import { HemisphereLight } from 'three/webgpu';
-import { smoothstep, vec3 } from 'three/tsl';
+import {
+  HemisphereLight,
+  SphereGeometry,
+  CylinderGeometry,
+  InstancedMesh,
+  MeshStandardNodeMaterial,
+  MeshBasicNodeMaterial,
+  Matrix4,
+  BufferAttribute,
+} from 'three/webgpu';
+import { smoothstep, vec3, vec4, float, output } from 'three/tsl';
 import { mx, float_, glow, flash, shots } from '../src/scenes/kit.js';
 import { field, terrain } from './ground.js';
-import { plume, blaze, burst, column, tracer, muzzle, flak } from '../src/fx.js';
+import { plume, blaze, burst, column, tracer, muzzle, flak } from './fx.js';
 import { attitude } from '../src/rigs.js';
 import { blasts } from './effects.js';
 import { squad, plan } from './men.js';
@@ -66,6 +75,7 @@ export default {
   async build(C) {
     const fill = new HemisphereLight(0xf2f7ff, 0x967a5e, 0.56);
     fill.layers.enable(C.SHIP);
+    C.fill = fill;
     C.scene.add(fill);
     C.setSun([0.72, 0.24, 0.58], [1, 0.76, 0.58], 0.95, [0, 2, -6]);
     const r = rng(606),
@@ -256,6 +266,17 @@ export default {
       while (H(x, z) < 19 && z > SH - 130) z -= 1;
       return [x, H(x, z) - 2.2, z + 4.5, a, s];
     });
+    /* 원래 모형의 모래주머니 줄은 평지 기준이라 가파른 절벽에서는 허공에 매달린 사슬처럼 보인다. 이 장면에서만 뺀다 */
+    {
+      const g = (await C.model('bunker')).parts.body,
+        P = g.attributes.position,
+        I = g.index.array,
+        keep = [];
+      for (let k = 0; k < I.length; k += 3)
+        if (!(P.getZ(I[k]) > 7.8 || (P.getX(I[k]) > 4.3 && Math.abs(P.getZ(I[k])) > 4)))
+          keep.push(I[k], I[k + 1], I[k + 2]);
+      g.setIndex(new BufferAttribute(new Uint32Array(keep), 1));
+    }
     for (const b of bk)
       await C.inst('bunker', 'body', [mx(b[0], b[1], b[2], b[3], b[4])], {
         mat: C.mat('bunk', { wet: 0, tint: vec3(1.5, 1.46, 1.38) }),
@@ -361,6 +382,7 @@ export default {
           kit: o.kit,
         };
       };
+    C.groundAt = G;
     const SQ = await squad(C, [
       /* 문짝에서 */ go([1.5, 6.2], 1.5, [1.55, -8.15, 0.05], 'kneel', { via: [[1.4, 1.2]] }),
       go([2.6, 6.5], 1.8, [4.45, -10.1, 0.12], 'kneel', { via: [[3.0, 0.6]] }),
@@ -380,7 +402,6 @@ export default {
       go([14, 0.4], 0.3, [14.7, -4.9, 0.1], 'kneel', { n: 12 }),
     ]);
     C.men = SQ;
-    C.groundAt = G;
     /* 발자국: 이 장면에서 찍히는 것 + 먼저 지나간 이들의 것 */
     if (fine && !C.off.includes('decal')) {
       const gr = (x, z) => {
@@ -468,6 +489,74 @@ export default {
       D2 = await C.add('destroyer', { ship: 1, shadow: false });
     [D1, D2].forEach((g) => {
       g.userData.mirror = 1;
+    });
+
+    /* 함대: 앞의 두 척과 같은 모형을 줄지어 세운다. 이름 있는 배의 고증이 아니라 대형을 보여 주는 모식이다 */
+    const FLEET = [
+      [64, 92, 1.56],
+      [-58, 124, 1.54],
+      [118, 168, 1.6],
+      [6, 196, 1.55],
+      [-128, 214, 1.52],
+      [62, 276, 1.57],
+      [-44, 318, 1.55],
+      [172, 300, 1.6],
+      [-196, 356, 1.5],
+    ];
+    const fleet = [];
+    for (let i = 0; i < FLEET.length; i++) {
+      const g = await C.add('destroyer', { ship: 1, shadow: false });
+      g.userData.mirror = i < 4;
+      g.visible = false;
+      fleet.push(g);
+    }
+    /* 저공 폭격을 막던 방공 기구와 줄 */
+    const BAL = [
+        [22, 40, 30],
+        [-30, 47, 78],
+        [84, 55, 112],
+        [-96, 52, 150],
+        [30, 62, 190],
+        [-20, 66, 262],
+        [132, 64, 232],
+      ],
+      bg = new SphereGeometry(1, 20, 14),
+      bp = bg.attributes.position;
+    for (let k = 0; k < bp.count; k++) {
+      const x = bp.getX(k),
+        taper = 1 - 0.34 * ss(0.1, 1, x);
+      bp.setXYZ(k, x * 4.6, bp.getY(k) * 1.75 * taper, bp.getZ(k) * 1.75 * taper);
+    }
+    bg.computeVertexNormals();
+    const bm0 = new MeshStandardNodeMaterial();
+    bm0.colorNode = vec3(0.3, 0.32, 0.33);
+    bm0.roughnessNode = float(0.5);
+    bm0.metalnessNode = float(0.25);
+    bm0.outputNode = vec4(output.rgb, C.U.oa);
+    const fin = new SphereGeometry(1, 10, 8);
+    fin.scale(1.5, 1.35, 0.3);
+    const line = new CylinderGeometry(0.035, 0.035, 1, 4),
+      lm0 = new MeshBasicNodeMaterial();
+    lm0.colorNode = vec3(0.012, 0.014, 0.016);
+    const bodies = new InstancedMesh(bg, bm0, BAL.length),
+      fins = new InstancedMesh(fin, bm0, BAL.length * 3),
+      ropes = new InstancedMesh(line, lm0, BAL.length),
+      sky0 = [bodies, fins, ropes],
+      bq = new Matrix4();
+    BAL.forEach(([x, y, z], i) => {
+      const yaw = 1.5 + 0.2 * hash(i, 2);
+      bodies.setMatrixAt(i, mx(x, y, z, yaw, 1, 0, 0.08));
+      for (let k = 0; k < 3; k++) {
+        const roll = (k * Math.PI * 2) / 3 + Math.PI / 2,
+          m = mx(x, y, z, yaw, 1, 0, 0.08);
+        bq.makeRotationX(-roll).setPosition(-4.3, Math.sin(roll) * 1.35, Math.cos(roll) * 1.35);
+        fins.setMatrixAt(i * 3 + k, m.multiply(bq.multiply(new Matrix4().makeRotationX(Math.PI / 2))));
+      }
+      ropes.setMatrixAt(i, new Matrix4().makeScale(1, y - 4, 1).setPosition(x, (y + 2) / 2, z));
+    });
+    sky0.forEach((m) => {
+      m.frustumCulled = m.castShadow = m.visible = false;
+      C.scene.add(m);
     });
 
     const lights = [0, 1, 2].map(() =>
@@ -560,7 +649,8 @@ export default {
           const q = LX[i],
             z = A ? q[1] - t * V : SH + 26 + [22, 26, 46, 70, 58, 96, 88][i] - (t - CUT) * 4.6,
             x = A ? q[0] : [-26, 20, 37, -14, -48, 58, 6][i];
-          put(g, A ? (i < 4 ? i : -1) : i < 3 ? i + 1 : -1, x, z, yw + q[2]);
+          const hull = C.convoy ? (i < 2 ? i : -1) : A ? (i < 4 ? i : -1) : i < 3 ? i + 1 : -1;
+          put(g, hull, x, z, yw + q[2]);
         });
         if (A) {
           put(L5, -1, 2.0, SH + 14, yw, { speed: 0.5, trim: 0.05, y: 0.02, still: 0.25 });
@@ -575,9 +665,9 @@ export default {
         float_(
           C,
           D1,
-          -1,
-          C.convoy ? 52 : A ? 240 : -70,
-          C.convoy ? 53 - t * 4 : A ? 190 : SH + 330,
+          C.convoy ? 3 : -1,
+          C.convoy ? 24 : A ? 240 : -70,
+          C.convoy ? 44 - t * 4 : A ? 190 : SH + 330,
           C.convoy ? 1.55 : A ? 2.6 : 0.25,
           t,
           { h: 0.5 },
@@ -585,13 +675,23 @@ export default {
         float_(
           C,
           D2,
-          -1,
-          C.convoy ? -54 : A ? -260 : 120,
-          C.convoy ? 30 - t * 4 : A ? 130 : SH + 410,
+          C.convoy ? 4 : -1,
+          C.convoy ? -30 : A ? -260 : 120,
+          C.convoy ? 66 - t * 4 : A ? 130 : SH + 410,
           C.convoy ? 1.53 : A ? 0.4 : 3.0,
           t,
-          { h: 0.5 },
+          { h: 0.5, speed: C.convoy ? 1 : 0, decay: 0.3 },
         );
+        fleet.forEach((g, i) => {
+          g.visible = !!C.convoy;
+          if (C.convoy)
+            float_(C, g, i ? -1 : 2, FLEET[i][0], FLEET[i][1] - t * 4, FLEET[i][2], t, {
+              h: 0.5,
+              speed: 1,
+              decay: 0.3,
+            });
+        });
+        sky0.forEach((m) => (m.visible = !!C.convoy));
         /* 뱃머리 물보라 */
         const spray = (g, k, sc) => {
           for (let i = 0; i < (C.lite ? 20 : 44) * sc; i++) {
@@ -629,6 +729,31 @@ export default {
         B.forEach((g, i) => {
           if (A ? i < 5 : i < 4) spray(g, i * 3 + 1, i ? 0.55 : 1);
         });
+        if (C.convoy)
+          [D1, D2, fleet[0]].forEach((g, j) => {
+            const L = g.userData.model.meta.L;
+            for (let i = 0; i < 46; i++) {
+              const T = 1.5,
+                q = t / T + hash(i, j + 40),
+                a = (q - Math.floor(q)) * T,
+                sd = i % 2 ? 1 : -1,
+                h = hash(i, j + 3);
+              P.put(
+                g.position.x + sd * (0.8 + a * (2.2 + 2 * h)),
+                0.5 + (2.4 + 2.6 * h) * a - 2.6 * a * a,
+                g.position.z - L * 0.98 + a * (5 + 3 * h),
+                0.7 + 1.5 * a,
+                0.42 * (1 - a / T) * Math.min(1, a * 8),
+                h * 9,
+                1,
+                0,
+                0.8,
+                0.84,
+                0.87,
+                0.9,
+              );
+            }
+          });
         /* 서치라이트와 벙커 */
         lights.forEach((b, i) => {
           const m = mz[i],
@@ -645,6 +770,7 @@ export default {
                   [-0.8 + 0.1 * w, 0.0, 1],
                 ][i];
           b.userData.aim(m.t, a);
+          b.visible = !C.convoy;
           b.userData.I.value = (A ? 0.032 : 0.27) * (1 + 0.4 * breath(t, i));
           S.put(add(m.t, [0, 0, 0.3]), add(m.t, [0, 0.05, 1]), 0.75, 5, 5.4, 6.2, 0.9);
         });
@@ -668,6 +794,7 @@ export default {
           fl(muzzle(P, S, t, { t: q, at: mz[i].p, dir: mz[i].d, r: 3.4, wind: W }), add(mz[i].p, mz[i].d, 3)),
         );
         const mg = (i, to, q) =>
+          !C.convoy &&
           tracer(S, t, {
             from: add(mz[i].p, [0, 3.2, 0]),
             to,
@@ -691,7 +818,7 @@ export default {
           mg(0, [-22, 0.5, SH + 26], { rate: 7, seed: 4 });
         }
         /* 총탄이 튀긴 물 */
-        for (let i = 0; i < 26; i++) {
+        for (let i = 0; i < (C.convoy ? 0 : 26); i++) {
           const q = t * 1.5 + i * 0.37,
             cy = Math.floor(q),
             a = (q - cy) / 1.5,
@@ -717,6 +844,7 @@ export default {
         }
         /* 포탄: 물기둥과 모래 폭발 */
         const co = (q, x, z, h, s) => {
+          if (C.convoy) return;
           column(P, t, { t: q, at: [x, 0, z], h, n: 40, wind: W, seed: s });
         };
         if (A) {
@@ -777,7 +905,7 @@ export default {
           bm(4.3, 5, SH - 20, 5, 24);
           bm(2.9, -40, SH - 62, 7, 25);
         } else {
-          for (const [q, x, z, r, id] of blasts) bm(q, x, z, r, id, id === 34 ? { dirt: 34, sparks: 40 } : {});
+          for (const [q, x, z, r, id] of blasts) bm(q, x, z, r, id, id === 34 ? { dirt: 34, sparks: 40, heat: 0.66 } : {});
         }
         /* 해변의 불과 연기 */
         plume(P, t + 30, {

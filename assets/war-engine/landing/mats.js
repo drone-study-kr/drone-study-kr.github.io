@@ -35,6 +35,6 @@ export function uber(U, T, o = {}) {
   /* 역광 테두리 빛 */
   if (o.rim) { const V = cameraPosition.sub(positionWorld).normalize(), f = pow(float(1).sub(clamp(dot(normalWorld, V), 0, 1)), 3.2), bk = smoothstep(.35, -.75, dot(V, U.key)).mul(.8).add(.2); m.emissiveNode = m.emissiveNode.add(U.keyC.mul(f).mul(bk).mul(smoothstep(-.45, .5, dot(normalWorld, U.key))).mul(ao).mul(o.rim).mul(vec3(.55).add(col.mul(2)))); }
   /* 아주 가는 끈에서 무늬의 기울기가 무너지면 한 점만 눈부시게 튄다: 나가는 빛의 위를 막는다 */ if (o.cap) m.outputNode = vec4(clamp(output.rgb, 0, o.cap), output.a);
-  /* 불투명한 면은 알파를 0 으로(거울상을 그릴 때만 1 로) 적는다: 연기가 쌓인 만큼만 알파가 남아 접지 음영이 연기 위로 비치지 않는다 */ if (o.alpha0 || U.a0) m.outputNode = vec4(o.cap ? clamp(output.rgb, 0, o.cap) : output.rgb, U.oa);
+  /* 불투명한 면은 알파를 0 으로(거울상을 그릴 때만 1 로) 적는다: 연기가 쌓인 만큼만 알파가 남아 접지 음영이 연기 위로 비치지 않는다 */ if (o.alpha0 || U.a0) m.outputNode = vec4(clamp(output.rgb, 0, o.cap || 2.4), U.oa);
   if (o.position) m.positionNode = o.position; return m;
 }

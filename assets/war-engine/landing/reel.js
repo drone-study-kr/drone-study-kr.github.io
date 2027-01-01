@@ -14,7 +14,6 @@ const labels = {
   en: [
     'Normandy',
     'France',
-    'Reconstruction',
     'Play',
     'Pause',
     'Loading',
@@ -25,7 +24,6 @@ const labels = {
   ko: [
     '노르망디',
     '프랑스',
-    '모식 재현',
     '재생',
     '일시정지',
     '불러오는 중',
@@ -36,7 +34,6 @@ const labels = {
   ja: [
     'ノルマンディー',
     'フランス',
-    '再現イメージ',
     '再生',
     '一時停止',
     '読み込み中',
@@ -44,16 +41,21 @@ const labels = {
     '時間',
     '読み込みに失敗しました',
   ],
-  'zh-TW': ['諾曼第', '法國', '模擬重現', '播放', '暫停', '載入中', '拖曳旋轉', '時間', '無法載入場景'],
-  'zh-CN': ['诺曼底', '法国', '模拟重现', '播放', '暂停', '加载中', '拖动旋转', '时间', '无法加载场景'],
+  'zh-TW': ['諾曼第', '法國', '播放', '暫停', '載入中', '拖曳旋轉', '時間', '無法載入場景'],
+  'zh-CN': ['诺曼底', '法国', '播放', '暂停', '加载中', '拖动旋转', '时间', '无法加载场景'],
 };
-const lang = params.get('lang') || navigator.language;
-const L = labels[lang] || labels[lang.split('-')[0]] || labels.en;
+const want = params.get('lang') || navigator.language,
+  lang =
+    { 'zh-hant': 'zh-TW', 'zh-hk': 'zh-TW', zh: 'zh-CN' }[want.toLowerCase()] ||
+    [want, want.split('-')[0]].find((k) => labels[k]) ||
+    'en';
+const L = labels[lang];
 document.title = L[0] + ' · usannote.com';
 document.documentElement.lang = lang;
-$('status').textContent = L[5] + '…';
-$('title').textContent = L[0] + '   /   ' + L[2];
-$('time').ariaLabel = L[7];
+$('status').textContent = L[4] + '…';
+const note = window.USN_NOTE && USN_NOTE($('frame'));
+$('time').ariaLabel = L[6];
+const CUTS = [6, 9, 12];
 const orbit = { x: 0, y: 0, zoom: 1 };
 const reset = () => Object.assign(orbit, { x: 0, y: 0, zoom: 1 });
 let engine,
@@ -63,6 +65,7 @@ let engine,
   time = 0,
   playing = false,
   drag,
+  pinch,
   epoch,
   dirty = true,
   ready = false;
@@ -82,10 +85,17 @@ function view(C, t, s) {
   C.landing = s >= 18;
   C.orbit = !!(orbit.x || orbit.y || orbit.zoom !== 1);
   C.convoy = s >= 6 && s < 9;
+  /* 군화 컷: 역광에 묻히는 가죽과 각반에 하늘빛을 보탠다 */
+  C.fill.intensity = s >= 22 && s < 26 ? 1.25 : 0.56;
+  /* 검사용: landing.shot 에 카메라를 넣으면 그 자리에서 본다 */
+  const shot = window.landing?.shot;
+  C.pov = s >= 26 && !C.orbit && !shot;
+  if (shot) return shot;
   let v;
   if (C.convoy) {
     const u = (s - 6) / 3;
-    v = at([105 - 26 * u, 96 - 29 * u, 182 - 32 * u], [0, 4, 31 - 18 * u], 47, 0.6);
+    /* 뭍 쪽에서 다가오는 대형을 마주 본다: 앞은 상륙정, 가운데는 구축함, 수평선까지 함대 */
+    v = at([-15 + 11 * u, 17 - 4.5 * u, -58 + 7 * u], [7 + 2 * u, 5.5 + 1.5 * u, 46], 46 - 4 * u, 0.5);
   } else if (s < 15) {
     const u = ss(12, 15, s);
     v = at([-18 + 10 * u, 72 - 54 * u, 24 - 21 * u], [1, 0, -11 - 16 * u], 47);
@@ -102,23 +112,32 @@ function view(C, t, s) {
   } else {
     const hero = C.men.cast[0],
       o = C.men.list[0];
+    hero.C = C;
     const r = animate(hero, o, 0, t, C.groundAt);
     if (s < 26) {
       const u = ss(22, 26, s),
         z = r.z,
         x = r.x;
       v = at(
-        [x - 1.18, r.pel.y * 0.1 + C.groundAt(x, z) + 0.2, z - 0.58 + u * 1.06],
-        [x, C.groundAt(x, z) + 0.19, z + 0.06],
-        42,
-        0.045,
+        /* 앞쪽 낮은 자리에서 마주 본다. 해가 옆에서 들어 가죽 · 각반 · 끈의 결이 서고, 뒤로 바다와 상륙정이 걸린다 */
+        [x - 0.86 + 0.3 * u, C.groundAt(x - 0.8, z - 0.8) + 0.2 + 0.05 * u, z - 0.98 + u * 0.34],
+        [x + 0.06, C.groundAt(x, z) + 0.17, z + 0.05],
+        44,
+        0.04,
       );
     } else {
-      const [x, y, z] = hero.eye;
-      const p = [x, y + 0.025, z - 0.035];
-      const goal = [x + hero.axis[0] * 3.6, y + 0.15 + 0.2 * hero.axis[1], z - 6];
-      v = at(p, goal, 79, 0.042);
-      v.roll = 0.015 * Math.sin(t * 8) + 0.042 * hero.shock;
+      /* 눈은 머리를 따라가되 움찔하는 고갯짓은 반만 받는다. 시선은 두 손과 총, 그 너머의 절벽이 함께 들어오게 조금 낮춘다 */
+      const [x, y, z] = hero.eye,
+        k = hero.shock,
+        aim = ss(6.9, 7.7, t);
+      const p = [x, y + 0.05 + 0.05 * k, z + 0.03 + 0.05 * aim];
+      const goal = [
+        x + hero.axis[0] * (2.2 + 1.2 * aim) + 0.25 * Math.sin(t * 0.9),
+        y - 2.05 + 1.0 * aim + 0.5 * k,
+        z - 6,
+      ];
+      v = at(p, goal, 72, 0.03);
+      v.roll = 0.012 * Math.sin(t * 5.2) * (1 - aim) + 0.05 * k;
       if (C.orbit) v.at = [r.x, r.y + 0.84, r.z];
     }
   }
@@ -138,7 +157,7 @@ function view(C, t, s) {
 }
 function resize() {
   const bench = params.has('bench');
-  const ratio = Math.min(devicePixelRatio, 1920 / innerWidth, 1080 / innerHeight);
+  const ratio = Math.min(devicePixelRatio, 1.5, Math.max(1920 / innerWidth, 1080 / innerHeight));
   W = overlay.width = bench ? 1920 : Math.round(innerWidth * ratio);
   H = overlay.height = bench ? 1080 : Math.round(innerHeight * ratio);
   engine?.size(W, H);
@@ -179,9 +198,16 @@ function draw(s) {
       g.restore();
     }
   } else engine.render('normandy', stageTime(time), time);
+  /* 큰 자리 옮김(지구 → 함대 → 지도 → 바다)은 구름빛으로 0.3초 덮었다 걷는다. 멈춘 화면에서는 덮지 않는다 */
+  const veil = playing ? CUTS.reduce((m, c) => Math.max(m, 1 - Math.abs(time - c) / 0.3), 0) : 0;
+  if (veil > 0.003) {
+    g.fillStyle = `rgba(66,80,94,${(veil * veil * (3 - 2 * veil)).toFixed(3)})`;
+    g.fillRect(0, 0, W, H);
+  }
   stamp(g, time, W - 14, H - 13, clamp(H * 0.019, 11, 20));
   $('time').value = time;
   $('clock').textContent = '00:' + String(Math.floor(time)).padStart(2, '0') + ' / 00:30';
+  note?.place(true);
   dirty = false;
 }
 let idle;
@@ -200,8 +226,8 @@ function play(on) {
   playing = on;
   epoch = performance.now() - time * 1000;
   $('play').textContent = on ? 'Ⅱ' : '▶';
-  $('play').ariaLabel = on ? L[4] : L[3];
-  $('hint').textContent = on ? '' : L[6];
+  $('play').ariaLabel = on ? L[3] : L[2];
+  $('hint').textContent = on ? '' : L[5];
   document.body.classList.toggle('playing', on);
   wake();
   dirty = true;
@@ -230,18 +256,37 @@ addEventListener('keydown', (e) => {
     dirty = true;
   }
 });
+/* 멈춘 화면: 한 손가락·마우스로 돌리고, 두 손가락·휠로 당긴다 */
+const touch = new Map();
+const spread = () => {
+  const [a, b] = [...touch.values()];
+  return Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
+};
+const grab = () => {
+  const [p] = touch.values();
+  drag = p && touch.size === 1 ? [p[0], p[1], orbit.x, orbit.y] : null;
+  pinch = touch.size === 2 ? [spread(), orbit.zoom] : null;
+};
 canvas.onpointerdown = (e) => {
   if (!ready || playing) return;
-  drag = [e.clientX, e.clientY, orbit.x, orbit.y];
+  touch.set(e.pointerId, [e.clientX, e.clientY]);
   canvas.setPointerCapture(e.pointerId);
+  grab();
 };
 canvas.onpointermove = (e) => {
-  if (!drag || playing) return;
-  orbit.x = drag[2] - ((e.clientX - drag[0]) * 240) / innerWidth;
-  orbit.y = clamp(drag[3] + ((e.clientY - drag[1]) * 145) / innerHeight, -120, 120);
+  if (playing || !touch.has(e.pointerId)) return;
+  touch.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pinch) orbit.zoom = clamp((pinch[1] * pinch[0]) / spread(), 0.45, 2.5);
+  else if (drag) {
+    orbit.x = drag[2] - ((e.clientX - drag[0]) * 240) / innerWidth;
+    orbit.y = clamp(drag[3] + ((e.clientY - drag[1]) * 145) / innerHeight, -120, 120);
+  }
   dirty = true;
 };
-canvas.onlostpointercapture = () => (drag = null);
+canvas.onlostpointercapture = (e) => {
+  touch.delete(e.pointerId);
+  grab();
+};
 canvas.onwheel = (e) => {
   if (playing) return;
   e.preventDefault();
@@ -295,7 +340,7 @@ async function init() {
     onlost: () => {
       playing = false;
       $('status').hidden = false;
-      $('status').textContent = L[8];
+      $('status').textContent = L[7];
     },
   });
   [earth] = await Promise.all([globe(engine.renderer), engine.prepare('normandy')]);
@@ -330,5 +375,5 @@ async function init() {
 init().catch((e) => {
   console.error(e);
   $('status').hidden = false;
-  $('status').textContent = L[8];
+  $('status').textContent = L[7];
 });

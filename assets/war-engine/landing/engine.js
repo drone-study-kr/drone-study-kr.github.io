@@ -34,16 +34,31 @@ import {
   max,
   min,
   positionWorld,
+  texture,
 } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { model, layers, picture, BASE } from '../src/assets.js';
 import { uber } from './mats.js';
 import { makeSky } from '../src/sky.js';
 import { makeSea } from './sea.js';
-import { particles, streaks, flakes, beam } from '../src/fx.js';
+import { particles, streaks, flakes, beam } from './fx.js';
 import { makeAAA } from './aaa.js';
 import { clamp, lerp, ss } from '../src/util.js';
 import normandy from './beach.js';
+/* three 의 기본 그림자는 화소마다 표본을 돌려 물막처럼 매끈한 면의 그림자 끝에 점무늬를 남긴다.
+   자리를 고정한 아홉 표본(가중 3×3, 표본마다 하드웨어 2×2)으로 바꿔 끝이 고르게 풀린다 */
+const softShadow = Fn(({ depthTexture, shadowCoord, shadow }) => {
+  const px = 1.35 / shadow.mapSize.x,
+    sum = float(0).toVar();
+  for (let j = -1; j <= 1; j++)
+    for (let i = -1; i <= 1; i++)
+      sum.addAssign(
+        texture(depthTexture, shadowCoord.xy.add(vec2(i * px, j * px)))
+          .compare(shadowCoord.z)
+          .mul(((2 - Math.abs(i)) * (2 - Math.abs(j))) / 16),
+      );
+  return sum;
+});
 const SCENES = { normandy };
 const SHIP = 1,
   v3 = (x, y, z) => uniform(new Vector3(x, y, z)),
@@ -192,7 +207,7 @@ export async function create(canvas, opt = {}) {
     sun.shadow.mapSize.setScalar(lite ? 1024 : 2048);
     sun.shadow.bias = -5e-4;
     sun.shadow.normalBias = X.nb || 0.03;
-    sun.shadow.radius = 2.4;
+    sun.shadow.filterNode = softShadow;
     const sb = X.shadow || 30;
     Object.assign(sun.shadow.camera, { left: -sb, right: sb, top: sb, bottom: -sb, near: 1, far: sb * 8 });
     sun.layers.enable(SHIP);

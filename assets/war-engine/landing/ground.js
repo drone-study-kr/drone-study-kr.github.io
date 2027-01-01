@@ -25,6 +25,8 @@ import {
   transformNormalToView,
   normalize,
   sin,
+  cos,
+  max as tmax,
   dot,
   output,
 } from 'three/tsl';
@@ -104,7 +106,8 @@ export function terrain(C, o) {
   m.roughnessNode = clamp(r, 0.12, 1);
   m.metalnessNode = float(0);
   /* 젖은 모래톱(o.shore): 물러간 파도가 남긴 얇은 물막, 고인 물, 물결 자국, 밀려온 거품 줄, 그을린 자리. 물막에는 바다와 같은 거울상(병사 · 상륙정 · 장애물)이 비친다 */
-  let calm = float(0);
+  let calm = float(0),
+    slope = null;
   if (o.shore) {
     const S = o.shore,
       x = p.x,
@@ -142,7 +145,7 @@ export function terrain(C, o) {
       return mix(c, c.mul(vec3(0.2, 0.19, 0.19)), sc.mul(0.85));
     })();
     col = col.mul(mix(1, 0.8, old)).mul(mix(1, 0.62, w));
-    r = mix(mix(r, 0.3, old.mul(0.7)), mix(0.22, 0.13, pool), w);
+    r = mix(mix(r, 0.42, old.mul(0.7)), mix(0.3, 0.22, pool), w);
     /* 거품 줄: 파도 끝의 밝은 선과 뒤에 남은 레이스 */ const f1 = texture(
         T.foam,
         p.xz.mul(0.31).add(vec2(t.mul(0.012), t.mul(0.03))),
@@ -161,18 +164,54 @@ export function terrain(C, o) {
     calm = w.mul(fo.oneMinus());
     /* Small pools retain a soft silhouette. Break it with stationary sand slopes
        and two scales of moving capillary waves on the returning wash. */
-    const wave = texture(T.ripple, p.xz.mul(0.39).add(vec2(t.mul(0.041), t.mul(-0.064)))).rg.sub(0.5);
-    const slope = n.xz.mul(0.48).add(nn.xy.sub(0.5).mul(0.054)).add(vec2(a2, a1).mul(0.028));
-    const bend = wave.mul(film.mul(0.046).add(0.015)).add(slope).mul(vec2(0.67, 1.2)).toVar();
-    const scatter = clamp(length(bend).mul(19).add(fo.mul(0.4)), 0, 1).toVar();
+    const eye = cameraPosition.sub(p),
+      far3 = length(eye).toVar(),
+      look = normalize(eye).toVar();
+    /* ① 물러가는 물막의 잔물결 두 겹 */
+    const w1 = texture(T.ripple, p.xz.mul(0.39).add(vec2(t.mul(0.041), t.mul(-0.064)))).rg.sub(0.5),
+      w2 = texture(T.ripple, p.xz.mul(1.83).add(vec2(t.mul(-0.07), t.mul(0.11)))).rg.sub(0.5),
+      near2 = smoothstep(11, 2, far3).toVar();
+    /* ② 썰물이 새긴 모래 이랑(13cm 안팎). 곧은 줄이 되지 않게 굽히고, 군데군데 지운다. 이랑은 물막 밑에서도 반사를 끊는다 */
+    const rp = d
+        .mul(47)
+        .add(a2.mul(46))
+        .add(a1.mul(70))
+        .add(mid.mul(9))
+        .add(sin(x.mul(2.1).add(a2.mul(14))).mul(1.5))
+        .toVar(),
+      bed = smoothstep(7.5, 1.6, far3)
+        .mul(smoothstep(0.3, 0.62, texture(T.ripple, p.xz.mul(0.11).add(0.31)).b.add(far.sub(0.5).mul(0.3))))
+        .mul(fo.oneMinus())
+        .toVar(),
+      ridge = cos(rp).mul(bed).toVar();
+    col = col.mul(sin(rp).mul(bed).mul(0.13).add(1));
+    slope = w1
+      .mul(film.mul(0.3).add(pool.mul(0.14)).add(0.03))
+      .add(w2.mul(near2).mul(film.mul(0.15).add(pool.mul(0.07))))
+      .add(vec2(ridge.mul(0.05).add(a2.mul(0.05)), ridge.mul(mix(0.14, 0.09, w))))
+      .toVar();
+    /* ③ 기울기를 화면의 가로 · 세로로 옮겨 거울상을 민다. 낮은 눈높이에서는 세로로 길게 끊어진다 */
+    const vx = normalize(vec2(look.x, look.z).add(1e-4)).toVar(),
+      tilt = slope.add(n.xz.mul(0.5)).add(nn.xy.sub(0.5).mul(0.07)).toVar(),
+      bend = vec2(
+        tilt.x.mul(vx.y).sub(tilt.y.mul(vx.x)).mul(0.17),
+        tilt.x.mul(vx.x).add(tilt.y.mul(vx.y)).mul(0.36),
+      ).toVar();
+    const scatter = clamp(length(tilt).mul(4.6).add(fo.mul(0.4)), 0, 1).toVar();
     const c4 = U.mvp.mul(vec4(p, 1)),
       q = vec2(c4.x.div(c4.w).mul(0.5).add(0.5), c4.y.div(c4.w).mul(-0.5).add(0.5)).add(bend),
       nv = clamp(normalize(cameraPosition.sub(p)).y, 0.02, 1),
       F = pow(nv.oneMinus(), 5).mul(0.95).add(0.03),
-      mr = S.mirror.sample(clamp(q, 0.001, 0.999)).level(mix(4.4, 2.15, w).add(scatter.mul(1.6))),
+      lv = mix(4.6, 2.5, w).add(scatter.mul(1.5)).toVar(),
+      tap = (o) => S.mirror.sample(clamp(q.add(vec2(0, o)), 0.001, 0.999)).level(lv),
+      mr = tap(0)
+        .mul(0.5)
+        .add(tap(0.013).mul(0.27))
+        .add(tap(-0.016).mul(0.23))
+        .toVar(),
       mk = clamp(mr.a, 0, 1)
         .mul(U.mirror)
-        .mul(w.mul(0.64).add(old.mul(0.1)).mul(scatter.mul(0.55).oneMinus()))
+        .mul(w.mul(0.64).add(old.mul(0.1)).mul(scatter.mul(0.62).oneMinus()))
         .mul(fo.oneMinus())
         .toVar();
     m.emissiveNode = mix(
@@ -184,9 +223,13 @@ export function terrain(C, o) {
       .mul(mk);
     m.aoNode = mk.mul(0.9).oneMinus();
     m.colorNode = col;
-    m.roughnessNode = clamp(r, 0.04, 1);
+    m.roughnessNode = clamp(r.add(scatter.mul(0.1)), 0.16, 1);
   }
-  if (U.a0) m.outputNode = vec4(output.rgb, U.oa);
+  /* 낮은 해와 포화가 물막에서 한 덩어리로 하얗게 타지 않게 밝은 끝만 눌러 결을 남긴다 */
+  const lit = o.shore
+    ? output.rgb.div(tmax(tmax(output.r, output.g), output.b).sub(0.62).max(0).mul(0.85).add(1))
+    : output.rgb;
+  if (U.a0) m.outputNode = vec4(lit, U.oa);
   const d = nn.xy
     .sub(0.5)
     .mul(o.bump || 1.2)
@@ -198,7 +241,8 @@ export function terrain(C, o) {
       n
         .add(vec3(d.x, 0, d.y.negate()).mul(w.y))
         .add(vec3(0, d.y, d.x.negate()).mul(w.x))
-        .add(vec3(d.x, d.y, 0).mul(w.z)),
+        .add(vec3(d.x, d.y, 0).mul(w.z))
+        .add(slope ? vec3(slope.x, 0, slope.y) : vec3(0)),
     ),
   );
   return m;

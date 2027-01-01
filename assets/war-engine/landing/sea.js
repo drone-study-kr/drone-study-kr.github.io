@@ -7,7 +7,7 @@ export const HULLS = 5, CALM = .32;   /* CALM: 배 둘레에서 파도 높이를
 function grid(I, W) { const D = new Float32Array((I + 1) * (W + 1) * 3), X = new Uint32Array(I * W * 6); let z = 0; for (let y = 0; y <= W; y++) for (let x = 0; x <= I; x++) { D[z++] = x / I * 2 - 1; D[z++] = y / W; D[z++] = 0; } z = 0; for (let y = 0; y < W; y++) for (let x = 0; x < I; x++) { const a = x + y * (I + 1), b = a + I + 1; X[z++] = a; X[z++] = a + 1; X[z++] = b; X[z++] = a + 1; X[z++] = b + 1; X[z++] = b; } const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(D, 3)); g.setIndex(new BufferAttribute(X, 1)); return g; }
 export function makeSea(U, T, sky, o) {
   const A = uniformArray(Array.from({ length: 8 }, () => new Vector4()), 'vec4'), B = uniformArray(Array.from({ length: 8 }, () => new Vector4()), 'vec4'), H = uniformArray(Array.from({ length: HULLS }, () => new Vector4(0, 1e5, 1, 0)), 'vec4'), K = uniformArray(Array.from({ length: HULLS }, () => new Vector4(1, 1, 0, 0)), 'vec4');
-  const mat = new MeshBasicNodeMaterial({ side: DoubleSide, fog: true }), sat = x => clamp(x, 0, 1);
+  const mat = new MeshBasicNodeMaterial({ side: DoubleSide, fog: true, transparent: true, depthWrite: true }), sat = x => clamp(x, 0, 1);
   const p0 = Fn(() => { const r = exp(positionGeometry.y.mul(6.6)).sub(1).div(Math.exp(6.6) - 1).mul(15000).add(U.near), a = positionGeometry.x.mul(U.spread), f = U.fwd; return U.foot.add(f.mul(cos(a)).add(vec2(f.y.negate(), f.x).mul(sin(a))).mul(r)); })(), P = varying(p0, 'vSeaP');
   /* 해변: 물가까지의 거리(바다 쪽 +) → 깊이 0~1 */
   const shoal = p => U.beach.w.greaterThan(.5).select(sat(dot(p, U.beach.xy).sub(U.beach.z).div(U.beachL)), float(1));
@@ -44,6 +44,9 @@ export function makeSea(U, T, sky, o) {
     const sf = clamp(fw.mul(1.6), .05, .4), cov = smoothstep(float(.98).sub(fo.mul(.92)).sub(sf), float(1.5).sub(fo.mul(.56)).add(sf), net.add(.34)), a = sat(mix(cov, sat(fo.mul(.4)), smoothstep(.6, 4.5, fw)).mul(sat(fo.mul(2.2)))).toVar(), lit = sky.radiance(normalize(vec3(n.x, 1, n.z)), 6).mul(.74).mul(n.y.mul(.45).add(.55)).add(U.keyC.mul(.17).mul(sat(dot(n, U.key).mul(1.4).add(.18)).mul(.9).add(.1))).add(U.fdC.mul(U.fl).mul(.02));
     C.assign(mix(C, lit.mul(float(.62).add(f2.g.mul(.36)).add(a4.x.sub(.5).mul(.3))), a.mul(.94))); C.mulAssign(mix(dk, 1, a)); return max(C, 0);
   })();
+  /* 물가: 물이 얕아질수록 옅어져 모래의 물막으로 이어진다. 잘린 종이 같은 경계가 생기지 않는다 */
+  const bed = positionWorld.z.sub(U.beach.z), depth = positionWorld.y.add(.05).add(bed.greaterThan(0).select(bed.mul(.034), bed.mul(.028)));
+  mat.opacityNode = mix(1, smoothstep(.004, .15, depth), smoothstep(16, 9, abs(bed)));
   const mesh = new Mesh(grid(o.lite ? 260 : 440, o.lite ? 200 : 340), mat); mesh.frustumCulled = false;
   let W = [], amp = 0; const G = 9.81;
   return { mesh, mat, rt, H, K, mirror: rT,

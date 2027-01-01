@@ -5,9 +5,12 @@
   <meta name="robots" content="noindex,nofollow" />
   <title>Normandy · usannote.com</title>
   <style>
+    html,
+    * {
+      -webkit-tap-highlight-color: transparent !important;
+    }
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
     }
     body {
       margin: 0;
@@ -32,24 +35,21 @@
     .playing #scene {
       cursor: default;
     }
+    #frame {
+      position: fixed;
+      inset: 0;
+    }
+    #frame,
     #overlay,
-    #title,
     #hint {
       pointer-events: none;
     }
-    #title,
     #hint {
       position: fixed;
       text-shadow:
         0 1px 4px #000,
         0 0 13px #000;
       letter-spacing: 0.06em;
-    }
-    #title {
-      left: 12px;
-      top: max(12px, env(safe-area-inset-top));
-      white-space: pre;
-      font-weight: 600;
     }
     #hint {
       bottom: calc(114px + env(safe-area-inset-bottom));
@@ -108,7 +108,7 @@
   </style>
   <canvas id="scene"></canvas
   ><canvas id="overlay"></canvas>
-  <div id="title"></div>
+  <div id="frame"></div>
   <div id="hint"></div>
   <pre id="status">…</pre>
   <div id="controls" hidden>
@@ -116,6 +116,7 @@
       id="clock"
     ></output>
   </div>
+  <script src="../shell/usn-note.js?v=1.3"></script>
   <script src="../usannote-logo-live.js"></script>
   <script src="../usannote-watermark.js"></script>
   <script src="../discovery-3d-embed/usannote-earth-4k.js"></script>
