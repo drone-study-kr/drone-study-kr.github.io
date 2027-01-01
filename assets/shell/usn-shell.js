@@ -595,15 +595,15 @@ function seatQuote(W,H,fs){
   if(tf&&shown(tf)){ var tb=box(tf); if(tb.b>y&&tb.t<y+30&&tb.l<x1&&tb.r>x0&&!(top&&tf.parentNode===top)) { if(tb.l>(x0+x1)/2) x1=Math.min(x1,tb.l-8); else y=Math.max(y,tb.b+6); } }
   /* ⚙ 는 접힌 네모의 자리만 비킨다. 펼친 캡슐은 잠깐 위에 덮인다 */
   if(cap.parentNode===R&&!cap.classList.contains('gone')&&!has('usn-tf')){ var gb=$('.usn-gear-b',cap), q=box(gb||cap); if(q.b>y&&q.t<y+44) x1=Math.min(x1,q.l-10); }
-  var lim=seen+(bot-seen)*.2, low=lim-y<60, mx=low?760:560, w=Math.min(x1-x0,mx), x=clamp((m.l+m.r-w)/2,x0,x1-w), h=sb.offsetHeight||52, Q=root.classList, on=sb.classList.contains('on')||sb.classList.contains('ux-quote-hold'), t=$('.sbl',sb);   /* seen: 머리글에 가리지 않는 지도의 윗선 · low: 가로로 눕힌 폰 */
+  var lim=seen+(bot-seen)*.2, low=lim-y<60, mx=low?760:560, w=Math.min(x1-x0,mx), x=clamp((m.l+m.r-w)/2,x0,x1-w), h=sb.offsetHeight||52, Q=root.classList, on=sb.classList.contains('on'), t=$('.sbl',sb);   /* seen: 머리글에 가리지 않는 지도의 윗선 · low: 가로로 눕힌 폰 */
   /* 글·화면 하나에 한 번만 정한다(넓혔다 좁혔다 깜빡이지 않게) */
-  var key=[W,H,fs,root.lang,Math.round(x1-x0),Math.round(lim-y),sb.classList.contains('ux-quote-pinned'),on,t?t.textContent:''].join('|'), same=key===qKey; qKey=key;
+  var key=[W,H,fs,root.lang,Math.round(x1-x0),Math.round(lim-y),sb.classList.contains('usn-qopen'),on,t?t.textContent:''].join('|'), same=key===qKey; qKey=key;
   if(same&&on){ var z0=qSeat; v('--usn-qt',z0[0]); v('--usn-ql',z0[1]); v('--usn-qw',z0[2]); var sq=box(sb); [['#legend','usn-qlg'],['#stagePick','usn-qpk']].forEach(function(p){ if(!Q.contains(p[1])&&rects(p[0]).some(function(o){ return o.t<sq.b&&o.b>sq.t&&o.l<sq.r&&o.r>sq.l; })) Q.add(p[1]); }); return; }
   Q.remove('usn-qs','usn-qc','usn-qlg','usn-qpk');
   rects('#goldChip,#timelinePanel').forEach(function(o){ if(o.t<y+h&&o.b>y&&o.l<x+w&&o.r>x&&o.b+6+48<=lim) y=o.b+6; });
   function put(){ v('--usn-qt',y); v('--usn-ql',x); v('--usn-qw',w); return sb.offsetHeight; }
   /* 길면 차례로: 작은 글자 → 줄 수 제한(누르면 전부 펼쳐진다). 지도 가운데 60% 를 지키는 것이 먼저다 */
-  if(on&&t){ h=put(); if(y+h>lim){ Q.add('usn-qs'); h=sb.offsetHeight; } if(y+h>lim&&!sb.classList.contains('ux-quote-pinned')){ var lh=parseFloat(getComputedStyle(t).lineHeight)||16, n=Math.max(1,Math.floor((lim-y-(h-t.offsetHeight))/lh)); sb.style.setProperty('--usn-qn',n); Q.add('usn-qc'); h=sb.offsetHeight; }
+  if(on&&t){ h=put(); if(y+h>lim){ Q.add('usn-qs'); h=sb.offsetHeight; } if(y+h>lim&&!sb.classList.contains('usn-qopen')){ var lh=parseFloat(getComputedStyle(t).lineHeight)||16, n=Math.max(1,Math.floor((lim-y-(h-t.offsetHeight))/lh)); sb.style.setProperty('--usn-qn',n); Q.add('usn-qc'); h=sb.offsetHeight; }
     /* 그 자리에 있던 범례·단계 고르기는 배너가 떠 있는 동안만 비킨다. 범례 옆에 한 줄로 앉을 수 있으면 옆에 앉는다 */
     var hit=function(o){ return o.t<y+h&&o.b>y&&o.l<x+w&&o.r>x; }, lg=rects('#legend').filter(hit)[0];
     if(lg){ var a=lg.l-10-x0, z=x1-lg.r-10, w0=w, xx=x, hh=h; if(Math.max(a,z)>=280){ w=Math.min(Math.max(a,z),mx); x=a>=z?lg.l-10-w:lg.r+10; h=put(); } if(w===w0||h>hh||y+h>lim){ w=w0; x=xx; h=put(); Q.add('usn-qlg'); } }

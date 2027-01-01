@@ -1888,105 +1888,47 @@ function uxTapPlayInit(){
   }, true);
 }
 
-/* ⑨-4 위인 인용 자막 — 최소 5.5초 + 글자수 비례(초당 5.5자, 최대 12초) · 1탭 고정 · ✓ 읽음 닫기 */
+/* ⑨-4 명언 배너의 별표: 누르면 명언집에 담고, 다시 누르면 뺀다. 버튼은 이것 하나다. 배너는 읽을 시간이 지나면 저절로 사라진다
+   담은 명언은 localStorage 'usannote_quotes_v1' 에 [{ id, at }] 로 남는다. id 는 assets/quotes.json 의 id, at 은 담은 때(ms), 새로 담은 것이 뒤.
+   명언집 화면은 USAN_QUOTES.list() 로 읽고, 바뀌면 window 의 'usannote:quotes' 를 듣는다. 다른 탭에서 바뀐 것은 storage 이벤트로 온다 */
+window.USAN_QUOTES = window.USAN_QUOTES || (function(){
+  var K = 'usannote_quotes_v1';
+  function list(){ try { var a = JSON.parse(localStorage.getItem(K) || '[]'); return Array.isArray(a) ? a.filter(function(x){ return x && typeof x.id === 'string'; }) : []; } catch (e) { return []; } }
+  function has(id){ return list().some(function(x){ return x.id === id; }); }
+  function toggle(id){
+    var a = list(), n = a.filter(function(x){ return x.id !== id; }), on = n.length === a.length;
+    if (on) n.push({ id: id, at: Date.now() });
+    try { localStorage.setItem(K, JSON.stringify(n)); } catch (e) { return !on; }
+    window.dispatchEvent(new CustomEvent('usannote:quotes', { detail: { id: id, on: on } }));
+    return on;
+  }
+  return { key: K, list: list, has: has, toggle: toggle };
+})();
 function uxQuoteInit(){
   var sb = doc.getElementById('speechBar'); if (!sb) return;
-  var MIN_MS = 5500, MAX_MS = 12000, CPS = 5.5;
-  var shownAt = 0, minMs = MIN_MS, pinned = false, dismissed = false, hold = false, holdT = 0, skipHold = false;
-  var REST = { ko: ['고정', '읽음 ✓'], en: ['Pin', 'Done ✓'], ja: ['固定', '確認 ✓'], 'zh-TW': ['固定', '確認 ✓'], 'zh-CN': ['固定', '确认 ✓'] };
-  function T2(){ return REST[root.getAttribute('lang') || 'ko'] || REST.ko; }
-  function sig(){ var l = sb.querySelector('.sbl'); return l ? (l.textContent || '') : ''; }
-  function calcMinMs(){
-    var chars = sig().replace(/\s+/g, ' ').trim().length;
-    return Math.max(MIN_MS, Math.min(MAX_MS, Math.ceil(chars * 1000 / CPS)));
+  var T2 = { ko: ['명언집에 추가', '명언집에서 빼기'], en: ['Save quote', 'Remove saved quote'], ja: ['名言を保存', '保存した名言を削除'], 'zh-TW': ['收藏名言', '取消收藏'], 'zh-CN': ['收藏名言', '取消收藏'] };
+  function id(){ var p = sb.querySelector('.pt'); return p ? p.getAttribute('data-qid') || '' : ''; }
+  function paint(){
+    var b = sb.querySelector('.ux-q-star'); if (!b) return;
+    var on = window.USAN_QUOTES.has(id()), t = (T2[root.getAttribute('lang')] || T2.ko)[on ? 1 : 0];
+    b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', t); b.title = t;
   }
-  function syncLabels(){
-    var p = sb.querySelector('#uxQuotePin'), ok = sb.querySelector('#uxQuoteOk'); var tt = T2();
-    if (p){ p.innerHTML = (pinned ? '<svg class="ua-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></svg> ' : '') + tt[0]; p.setAttribute('aria-pressed', pinned ? 'true' : 'false'); p.setAttribute('aria-label', pinned ? '인용 자막 고정 해제' : '인용 자막 고정 — 끝까지 읽기'); }
-    if (ok){ ok.textContent = tt[1]; ok.setAttribute('aria-label', '읽음 확인 — 인용 자막 닫기'); }
+  function add(){
+    if (!id() || sb.querySelector('.ux-q-star')) return;
+    var b = doc.createElement('button'); b.type = 'button'; b.className = 'ux-q-star';
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg>';
+    sb.appendChild(b); paint();
   }
-  function setHold(on){
-    if (on){ if (!hold){ hold = true; sb.classList.add('ux-quote-hold'); } }
-    else { if (hold){ hold = false; sb.classList.remove('ux-quote-hold'); } clearTimeout(holdT); holdT = 0; }
-  }
-  function injectCtl(){
-    if (sb.querySelector('.ux-q-ctl')) return;
-    var ctl = doc.createElement('div'); ctl.className = 'ux-q-ctl';
-    ctl.innerHTML = '<button type="button" id="uxQuotePin" aria-pressed="false"></button><button type="button" id="uxQuoteOk"></button>';
-    sb.appendChild(ctl);
-    ctl.querySelector('#uxQuotePin').addEventListener('click', function(ev){ ev.stopPropagation(); setPinned(!pinned); });
-    ctl.querySelector('#uxQuoteOk').addEventListener('click', function(ev){ ev.stopPropagation(); dismiss(); });
-    syncLabels();
-  }
-  function scheduleHold(){
-    clearTimeout(holdT); holdT = 0;
-    var left = minMs - (Date.now() - shownAt);
-    if (left <= 0){ if (!pinned && !sb.classList.contains('on')) setHold(false); return; }
-    holdT = setTimeout(function(){ holdT = 0; if (!pinned && !sb.classList.contains('on')) setHold(false); }, left + 40);
-  }
-  function setPinned(v){
-    pinned = !!v;
-    sb.classList.toggle('ux-quote-pinned', pinned);
-    if (pinned){ setHold(true); clearTimeout(holdT); holdT = 0; }
-    else if (!sb.classList.contains('on')){ if (Date.now() - shownAt >= minMs) setHold(false); else scheduleHold(); }
-    syncLabels();
-  }
-  function dismiss(){
-    dismissed = true; pinned = false; sb.classList.remove('ux-quote-pinned');
-    setHold(false); sb.classList.add('ux-quote-dismissed');
-    sb.classList.remove('on'); sb.setAttribute('aria-hidden', 'true');
-    try { var qb = doc.getElementById('quoteBtn'); if (qb) qb.setAttribute('aria-pressed', 'false'); } catch (e) {}
-    syncLabels();
-  }
-  var prevSig = '', prevOn = sb.classList.contains('on');
-  function onNewQuote(){
-    shownAt = Date.now(); minMs = calcMinMs(); pinned = false; dismissed = false;
-    sb.classList.remove('ux-quote-pinned'); sb.classList.remove('ux-quote-dismissed');
-    clearTimeout(holdT); holdT = 0;
-    injectCtl();
-  }
-  function onMutations(){
-    var hasOn = sb.classList.contains('on');
-    var s = sig();
-    if (s && s !== prevSig){ prevSig = s; onNewQuote(); }
-    if (hasOn && !prevOn){
-      if (dismissed){ prevOn = false; sb.classList.remove('on'); sb.setAttribute('aria-hidden', 'true'); return; }
-      shownAt = Date.now(); minMs = calcMinMs(); setHold(false);
-    } else if (!hasOn && prevOn){
-      if (skipHold){ skipHold = false; }
-      else if (!dismissed){
-        if (pinned) setHold(true);
-        else if (Date.now() - shownAt < minMs){ setHold(true); scheduleHold(); }
-      }
-    }
-    prevOn = sb.classList.contains('on');
-  }
-  try { new MutationObserver(onMutations).observe(sb, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true, characterData: true }); } catch (e) {}
-  /* 자막 바 1탭 = 고정 토글 */
+  new MutationObserver(add).observe(sb, { childList: true });
   sb.addEventListener('click', function(ev){
-    if (ev.target && ev.target.closest && ev.target.closest('.ux-q-ctl button')) return;
-    if (!(sb.classList.contains('on') || hold)) return;
+    if (!sb.classList.contains('on')) return;
     ev.preventDefault(); ev.stopPropagation();
-    setPinned(!pinned);
+    if (ev.target.closest('.ux-q-star')){ window.USAN_QUOTES.toggle(id()); paint(); }
+    else sb.classList.toggle('usn-qopen');   /* 글을 누르면 날짜와 설명까지 펼친다 */
   }, true);
-  doc.addEventListener('click', function(ev){
-    var qb = ev.target && ev.target.closest && ev.target.closest('#quoteBtn');
-    if (qb){ skipHold = true; setTimeout(function(){ skipHold = false; }, 450); }
-  }, true);
-  doc.addEventListener('rome:scene', function(){
-    pinned = false; dismissed = false; setHold(false);
-    sb.classList.remove('ux-quote-pinned', 'ux-quote-dismissed');
-    prevSig = sig(); prevOn = sb.classList.contains('on');
-  });
-  /* ✓ 로 닫아 둔 인용도 음성을 다시 재생/탐색하면 다시 보여 준다 */
-  (function(){
-    var au = doc.getElementById('docentAudio');
-    if (!au) return;
-    ['play', 'seeked'].forEach(function(t){
-      au.addEventListener(t, function(){ if (dismissed){ dismissed = false; sb.classList.remove('ux-quote-dismissed'); } });
-    });
-  })();
-  syncLabels();
+  window.addEventListener('usannote:quotes', paint); window.addEventListener('storage', function(e){ if (!e.key || e.key === window.USAN_QUOTES.key) paint(); });
+  new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  add();
 }
 
 /* ⑨-5 핀 배지 숫자 정중앙 — CSS transform-box 대신 JS 가 SVG transform 속성(자기 중심 기준 0.82배)으로 적용 */

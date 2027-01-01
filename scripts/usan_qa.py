@@ -91,7 +91,7 @@ SPEC = {
     'S12': ('usannote.com 서명: 우산 안쪽 = 작품 색(theme-map.json) 60%. 적용한 편은 SIGN_FILL', r'^S12'),
     'S13': ('대항해시대 3D(discovery-3d.html) 오른쪽 위: 네모 ⚙ + 한 번에 켜고 끄는 그래픽 버전 단추(표준 / 울트라 · 풀 연출)', r'^S13'),
     'S14': ('전편 ⚙ 와 펼친 상자 · 설정 창의 색 = theme-map.json 의 장르 색(바탕 band, 테두리·선택 color), 홈은 탭을 바꾸는 즉시, 전체 탭은 딥 네이비, 글자 명암비 4.5:1 이상', r'^S14'),
-    'S15': ('지도 명언은 머리글 바로 아래 얇은 배너: 지도 가운데 60% 를 0% 가림', r'^S15'),
+    'S15': ('지도 명언은 머리글 바로 아래 얇은 배너: 지도 가운데 60% 를 0% 가림, 버튼은 별표 하나', r'^S15'),
     'S16': ('지도 장면 전환은 0.3~0.5초 크로스페이드 한 번: 단계 되돌아감·보이는 카메라 튐·재마운트 0', r'^S16'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1273,7 +1273,7 @@ async def bar_spec(pw, args, R, base, pg):
 # 지도 명언 배너(S15) · 장면 전환(S16) · 명언이 뜨는 시각(A04). 390×844, 소리 켬, 1.25배속. 명언마다 말이 시작하기 직전으로 가서 재고, 그 장면 끝에서 다음 장면으로 넘긴다
 QUOTE_JS = '''t=>new Promise(ok=>{const a=document.getElementById('docentAudio'),s=document.getElementById('speechBar'),t0=performance.now();a.currentTime=Math.max(0,t-1.2);
  (function f(){const on=s.classList.contains('on')&&a.currentTime>=t-.1;if(!on&&performance.now()-t0<12000)return requestAnimationFrame(f);const at=a.currentTime;setTimeout(()=>{const r=s.getBoundingClientRect(),m=document.getElementById('mapbox').getBoundingClientRect(),f=document.getElementById('gvFooter'),b=Math.min(m.bottom,f&&getComputedStyle(f).position==='fixed'?f.getBoundingClientRect().top:innerHeight),T=Math.max(m.top,(document.querySelector('.top')||s).getBoundingClientRect().bottom),h=b-T,x=T+h*.2,y=T+h*.8;
- ok({on,late:+(at-t).toFixed(2),box:[r.left,r.top,r.right,r.bottom].map(Math.round),cover:+(Math.max(0,Math.min(r.bottom,y)-Math.max(r.top,x))/(y-x)*100).toFixed(1),out:r.left<0||r.right>innerWidth+1})},400)})()})'''
+ ok({on,late:+(at-t).toFixed(2),box:[r.left,r.top,r.right,r.bottom].map(Math.round),cover:+(Math.max(0,Math.min(r.bottom,y)-Math.max(r.top,x))/(y-x)*100).toFixed(1),out:r.left<0||r.right>innerWidth+1,btn:[...s.querySelectorAll('button')].map(b=>b.className)})},400)})()})'''
 CUT_JS = '''()=>new Promise(ok=>{const a=document.getElementById('docentAudio'),v=EXPLORATION_GLOBE.v2,c=ROME.cur(),S=['#globeCanvas','#legend','.top','#gvCap','#gvFooter'],N=S.map(q=>document.querySelector(q)),t0=performance.now();
  const done=r=>ok(r);document.addEventListener('exp:scene',function g(){if(ROME.cur()===c)return;document.removeEventListener('exp:scene',g);const t1=performance.now(),st=[];let fade=0,last=null,jump=0;
  (function f(){const t=performance.now()-t1,p=v.probe(),x=document.querySelector('.usn-xf'),o=x?+getComputedStyle(x).opacity:0;if(o<.97&&st[st.length-1]!==p.stage)st.push(p.stage);if(x)fade=Math.round(t);if(last&&t<1500&&o<.97)jump=Math.max(jump,Math.hypot(p.cam[0]-last[0],p.cam[1]-last[1])/Math.max(.3,p.cam[2]-1));last=p.cam;if(t<1700)requestAnimationFrame(f);else done({to:ROME.cur()+1,st,fade,jump:+jump.toFixed(2),remount:S.filter((q,i)=>document.querySelector(q)!==N[i])})})()});
@@ -1289,6 +1289,8 @@ def voice_judge(quotes, cuts):
             a04.append(at + ': 명언이 뜨지 않음'); continue
         if q['cover'] > 0 or q['out'] or q['box'][3] - q['box'][1] > 120:
             s15.append('%s: 지도 가운데를 %.1f%% 가림 %s' % (at, q['cover'], q['box']))
+        if q['btn'] != ['ux-q-star']:
+            s15.append('%s: 버튼이 별표 하나가 아님 %s' % (at, q['btn']))
         if not -.1 <= q['late'] <= .2:
             a04.append('%s: 말이 시작하고 %.2f초 뒤에 뜸' % (at, q['late']))
     for c in cuts:
@@ -2463,7 +2465,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     miss = [k for k, rx in want.items() if not re.search(rx, txt)]
     if not all(t01):
         miss.append('T01 규모별 숫자 규칙 %s' % t01)
-    ok_q, ok_c = dict(sc=1, on=True, late=.1, box=[8, 58, 342, 106], cover=0, out=False), dict(to=2, st=[0, 1], fade=600, jump=0, remount=[])
+    ok_q, ok_c = dict(sc=1, on=True, late=.1, box=[8, 58, 342, 106], cover=0, out=False, btn=['ux-q-star']), dict(to=2, st=[0, 1], fade=600, jump=0, remount=[])
     if any(voice_judge([ok_q], [ok_c])) or not all(voice_judge([dict(ok_q, late=.6, box=[7, 337, 383, 442], cover=26.3)], [dict(ok_c, st=[0, 4, 0], fade=0)])):
         miss.append('S15·S16·A04 판정')
     if not name[0] or name[1]:

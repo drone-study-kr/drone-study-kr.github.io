@@ -53,18 +53,17 @@ html:is(.usn-hide,.usn-quiet) .usn-chips{ opacity:0; visibility:hidden; transiti
 .usn-quad button[aria-pressed="true"]{ color:var(--usn-gold2); background:rgba(201,164,84,.2); } .usn-quad [data-k="up"][aria-pressed="true"] svg{ transform:rotate(180deg); }
 .usn-quad svg{ width:21px; height:21px; display:block; fill:none; stroke:currentColor; stroke-width:1.700; stroke-linecap:round; stroke-linejoin:round; } .usn-quad .usn-f{ fill:currentColor; stroke-width:1; }
 .usn-quad button:focus-visible{ outline:2px solid var(--usn-gold); outline-offset:-3px; } @media (hover:hover){ .usn-quad button:hover{ color:var(--usn-gold2); } }
-/* 명언 배너(규격 S15): 머리글 바로 아래의 얇은 한 줄. 자리는 usn-shell.js 의 seatQuote 가 잰다. 누르면 날짜와 설명까지 펼쳐 고정한다 */
+/* 명언 배너(규격 S15): 머리글 바로 아래의 얇은 한 줄. 자리는 usn-shell.js 의 seatQuote 가 잰다. 저절로 사라지고, 버튼은 명언집 별표 하나다. 글을 누르면 날짜와 설명까지 펼쳐진다 */
 html.usn-map:not(#_) body #speechBar.speechbar{ top:var(--usn-qt,60px) !important; bottom:auto !important; left:var(--usn-ql,8px) !important; right:auto !important; width:var(--usn-qw,320px) !important; min-width:0; max-width:none; min-height:48px; box-sizing:border-box; align-items:center; gap:8px; padding:5px 5px 5px 6px; border:1px solid rgba(210,172,92,.5) !important; border-radius:12px; background:rgba(11,21,38,.9) !important; box-shadow:0 4px 14px rgba(0,0,0,.34) !important; transform:none !important; translate:none !important; transition:opacity .12s linear; }
-html.usn-map:not(#_) body #speechBar.ux-quote-pinned{ border-color:#E6CC92 !important; }
+html.usn-map:not(#_) body #speechBar.usn-qopen{ border-color:#E6CC92 !important; }
 html.usn-map body #speechBar .pt{ width:36px; min-width:36px; height:36px; flex:0 0 36px; box-shadow:none; }
 html.usn-map body #speechBar .sbt{ display:flex; flex-direction:column; gap:1px; }
 html.usn-map body #speechBar .sbl{ order:-1; margin:0; font-size:calc(14px * var(--text-scale,1)); line-height:1.3; text-wrap:balance; }
 html.usn-map body #speechBar .sbname{ display:block; font-size:11px; line-height:1.3; } html.usn-map body #speechBar .sbname b{ margin-right:5px; } html.usn-map body #speechBar .sbname span{ font-weight:600; }
-html.usn-map body #speechBar .sbname i{ font-style:normal; } html.usn-map body #speechBar:not(.ux-quote-pinned) :is(.sbname i,.sbc){ display:none; }
-html.usn-map body #speechBar .ux-q-ctl{ flex-direction:row; margin:0; } html.usn-map body #speechBar .ux-q-ctl button{ position:relative; min-width:30px; height:30px; padding:0 7px; font-size:11px; } html.usn-map body #speechBar .ux-q-ctl button::before{ content:""; position:absolute; inset:-7px -6px; }
-html.usn-map body #speechBar:not(.ux-quote-pinned) #uxQuotePin:not(:focus-visible){ position:absolute; width:1px; min-width:0; height:1px; padding:0; border:0; overflow:hidden; clip-path:inset(50%); }
-html.usn-qlg:has(#speechBar:is(.on,.ux-quote-hold)) body #legend, html.usn-qpk:has(#speechBar:is(.on,.ux-quote-hold)) body #stagePick{ opacity:0 !important; visibility:hidden !important; }
+html.usn-map body #speechBar .sbname i{ font-style:normal; } html.usn-map body #speechBar:not(.usn-qopen) :is(.sbname i,.sbc){ display:none; }
+html.usn-qlg:has(#speechBar.on) body #legend, html.usn-qpk:has(#speechBar.on) body #stagePick{ opacity:0 !important; visibility:hidden !important; }
 html.usn-qc body #speechBar .sbl{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:var(--usn-qn,2); overflow:hidden; text-wrap:wrap; } html.usn-qc body #speechBar .sbname{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html.usn-qs body #speechBar .ux-q-star{ height:30px; } html.usn-qs body #speechBar .ux-q-star::before{ inset:-7px -4px; }
 html.usn-qs body #speechBar .pt{ width:28px; min-width:28px; height:28px; flex-basis:28px; } html.usn-qs:not(#_) body #speechBar.speechbar{ min-height:0; padding-block:3px; } html.usn-qs body #speechBar .sbl{ font-size:12.5px; line-height:1.25; } html.usn-qs body #speechBar .sbname{ font-size:10px; line-height:1.2; }
 html.ux-land .usn-quad{ --k:36px; } @media (max-height:520px),(max-width:360px){ .usn-quad{ --k:36px; } }
 html:is(.usn-hide,.usn-quiet) .usn-quad{ opacity:0; visibility:hidden; transition:bottom .25s ease,opacity var(--unh-fade,1.05s) var(--unh-ease,cubic-bezier(.22,1,.36,1)),visibility 0s var(--unh-fade,1.05s); } html:is(.usn-hide,.usn-quiet) .usn-quad *{ pointer-events:none; }
