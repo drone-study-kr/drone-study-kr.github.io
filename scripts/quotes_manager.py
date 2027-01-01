@@ -2,6 +2,7 @@
 """우산노트 전편의 명언과 위인 초상화를 한 곳에서 관리한다. 명언 원본은 assets/quotes.json 하나다.
 지도 9편은 assets/core-v3.js 의 명언 카드 한 규격이 그리고, 이 도구가 원본을 episodes/<편>/episode.json 에 옮긴다.
 명작관·스페셜은 assets/wordbook/<작품>.json 항목의 q 로 옮긴다. 원본에는 scene 대신 item(항목 id)을 적는다.
+단어장 창의 [명언] 탭(assets/usannote-wordbook.js)은 원본을 그대로 읽으므로 옮길 것이 없다. 연도에 한글이 든 항목은 year_5lang 에 5개국어로 적는다.
 
   python3 scripts/quotes_manager.py check                    출처 공란·404·5개국어 누락·중복·화면과 다름 점검. BLOCK 이 있으면 1
   python3 scripts/quotes_manager.py stats                    편별 명언·초상화 현황
@@ -30,6 +31,7 @@ ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN']
 FIELDS = ['who', 'role', 'date', 'cap']
 SIZE = 512
+HANGUL = re.compile('[가-힣]')
 SHORT = re.compile(r'\d(?:\.\d+)?\s*(?:억|만(?!\S*리)|천만|[MB]\b|million|billion|億|万|萬|亿)')
 
 
@@ -64,6 +66,9 @@ def entry_problems(q):
     for k, name in (('person', '인물'), ('quote_5lang', '문구')):
         miss = [l for l in LANGS if not ''.join((q.get(k) or {}).get(l) or '')]
         if miss: B.append(f'{name} 5개국어 누락 ({", ".join(miss)})')
+    if HANGUL.search(str(q.get('year') or '')):
+        miss = [l for l in LANGS if not (q.get('year_5lang') or {}).get(l)]
+        if miss: B.append(f'연도 5개국어(year_5lang) 누락 ({", ".join(miss)})')
     src = [l for l in LANGS if not (q.get('source') or {}).get(l)]
     if src: B.append('출처 공란' + ('' if len(src) == 5 else f' ({", ".join(src)})') + ('' if q.get('verified') else ' · 미검증'))
     if q.get('verified') and not q.get('url'): B.append('verified 인데 확인한 주소(url)가 없음')
@@ -129,6 +134,8 @@ def screen_problems(qs):
         if not s: out.append((q['id'], '화면(episode.json)에 연결되지 않음')); continue
         bad = [l for l in LANGS if s[l].get('lines') != q['quote_5lang'].get(l) or s[l].get('who') != q['person'].get(l)]
         if bad: out.append((q['id'], '화면 문구가 원본과 다름 (' + ', '.join(bad) + ') — sync 필요'))
+        bad = [l for l in LANGS if q.get('year_5lang') and s[l].get('date') and s[l]['date'] != q['year_5lang'].get(l)]
+        if bad: out.append((q['id'], '화면 연도가 원본(year_5lang)과 다름 (' + ', '.join(bad) + ') — sync 필요'))
         f = (d.get('figures') or {}).get(s['ko'].get('fig'))
         if not q.get('portrait_path') and not f: continue
         if not f: out.append((q['id'], 'figures 에 초상화 이름이 없음'))
@@ -319,11 +326,11 @@ def apply_work(t, c, replace):
 
 
 def to_entry(c):
-    T = c['text']
+    T = c['text']; y5 = {'year_5lang': {l: T[l].get('date') or '' for l in LANGS}} if HANGUL.search(str(c['year'])) else {}
     if is_work(c):
-        return {'id': f'{c["ep"]}-{c["item"]}', 'work': c['ep'], 'item': c['item'], 'year': c['year'], 'person': {l: T[l]['who'] for l in LANGS}, 'quote_5lang': {l: [T[l]['text']] for l in LANGS}, 'source': {l: T[l]['cap'] for l in LANGS},
+        return {'id': f'{c["ep"]}-{c["item"]}', 'work': c['ep'], 'item': c['item'], 'year': c['year'], **y5, 'person': {l: T[l]['who'] for l in LANGS}, 'quote_5lang': {l: [T[l]['text']] for l in LANGS}, 'source': {l: T[l]['cap'] for l in LANGS},
                 'orig': c['orig'], 'url': c['url'], 'verified': True, 'portrait_path': ''}
-    return {'id': f'{c["ep"]}-{c["scene"]:02d}-{c.get("fig") or c["sheet"]}', 'work': c['ep'], 'scene': c['scene'], 'year': c['year'], 'person': {l: T[l]['who'] for l in LANGS}, 'quote_5lang': {l: T[l]['lines'] for l in LANGS},
+    return {'id': f'{c["ep"]}-{c["scene"]:02d}-{c.get("fig") or c["sheet"]}', 'work': c['ep'], 'scene': c['scene'], 'year': c['year'], **y5, 'person': {l: T[l]['who'] for l in LANGS}, 'quote_5lang': {l: T[l]['lines'] for l in LANGS},
             'source': {l: T[l]['cap'] for l in LANGS}, 'orig': c['orig'], 'url': c['url'], 'verified': True, 'portrait_path': f'assets/portraits/512/{c.get("fig") or c["sheet"]}.webp'}
 
 
@@ -367,6 +374,7 @@ def cmd_sync(_):
         for l in LANGS:
             v = dict(s[l]); v['who'], v['lines'] = q['person'][l], q['quote_5lang'][l]
             if v.get('cap') and q['source'][l]: v['cap'] = q['source'][l]
+            if v.get('date') and (q.get('year_5lang') or {}).get(l): v['date'] = q['year_5lang'][l]
             if v != s[l]: n = put(n, scene_at(n, ['scenes'] if l == 'ko' else ['i18n', l, 'scenes'], i), v)
         if n != t:
             json.loads(n)
@@ -433,6 +441,7 @@ def cmd_selftest(_):
     ok.append(('미검증 후보를 잡음', bool(problems({**c, 'verified': False}))))
     e = {**to_entry(c), 'portrait_path': 'assets/quotes.json'}
     ok.append(('온전한 명언은 BLOCK 없음', not entry_problems(e)[0]))
+    ok.append(('한글 연도에 5개국어가 없으면 BLOCK', bool(entry_problems({**e, 'year': '기원전 1년'})[0]) and not entry_problems({**e, 'year': '기원전 1년', 'year_5lang': {l: '1' for l in LANGS}})[0]))
     ok.append(('출처 공란 BLOCK', bool(entry_problems({**e, 'source': {}})[0])))
     ok.append(('404 초상화 BLOCK', bool(entry_problems({**e, 'portrait_path': 'assets/portraits/512/none.webp'})[0])))
     ok.append(('5개국어 누락 BLOCK', bool(entry_problems({**e, 'quote_5lang': {**e['quote_5lang'], 'zh-CN': []}})[0])))
