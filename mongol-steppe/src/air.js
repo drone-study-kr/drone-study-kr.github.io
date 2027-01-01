@@ -17,7 +17,7 @@ export function patchFog(T) {
 }
 const NOISE = `float h1(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float n2(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + vec2(1, 1)), f.x), f.y); }
-float fbm(vec2 p) { float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * n2(p); p = p * 2.03 + vec2(17.1, 9.2); a *= .5; } return s; }`;
+float fbm(vec2 p) { float s = 0., a = .5; for (int i = 0; i < 4; i++) { s += a * n2(p); p = p * 2.03 + vec2(17.1, 9.2); a *= .5; } return s; }`;
 const SKY = `${AIR}\n${NOISE}
 uniform float uT; uniform float uDisc; varying vec3 vD;
 float ridge(float a, float f, float s) { float w = fbm(vec2(a * f * .6 + s, s * 1.7)), q = a * f + s + w * 1.9; return fbm(vec2(q, s * 3.1)) * .80 + .16 * n2(vec2(a * f * .45 + s, 3.)) + .07 * fbm(vec2(a * f * 9. + s, 7.)); }
@@ -26,9 +26,9 @@ void main() { vec3 d = normalize(vD); float y = max(d.y, 0.); vec3 hz = airBase(
   /* 새털구름: 해 쪽은 금빛, 반대쪽은 옅은 보랏빛 */
   if (d.y > .015) { vec2 p = d.xz / (d.y + .16); vec2 q = p * vec2(.55, 1.5) + vec2(uT * .004, uT * .0015); float w = fbm(q * .8 + 3.), cl = fbm(q * 1.6 + vec2(w * 1.8, w * .7)), m = stp(.50, .80, cl + .12 * w) * stp(.015, .11, d.y) * (1. - stp(.55, .95, d.y)); float s = pow(max(dot(d, kSun), 0.), 3.); vec3 lit = mix(vec3(.34, .235, .285), vec3(1.25, .60, .255), s * .8 + .2 * stp(-.2, .9, dot(normalize(d.xz), normalize(kSun.xz)))); c = mix(c, lit, m * .62); }
   /* 겹겹의 먼 산줄기 */
-  float a = atan(d.x, -d.z); for (int i = 0; i < 3; i++) { float fi = float(i), H = (.098 - .024 * fi) * (.35 + ridge(a, 3.2 + 2.3 * fi, 7. + fi * 13.)) * (1. - .25 * fi); float e = .0016; float k = stp(H + e, H - e, d.y); vec3 far = mix(vec3(.10, .085, .125), airColor(vec3(d.x, 0., d.z)), .80 - .17 * fi); c = mix(c, far, k); }
+  float a = atan(d.x, -d.z); if (d.y < .125) for (int i = 0; i < 3; i++) { float fi = float(i), H = (.098 - .024 * fi) * (.35 + ridge(a, 3.2 + 2.3 * fi, 7. + fi * 13.)) * (1. - .25 * fi); float e = .0016; float k = stp(H + e, H - e, d.y); vec3 far = mix(vec3(.10, .085, .125), airColor(vec3(d.x, 0., d.z)), .80 - .17 * fi); c = mix(c, far, k); }
   c += kSunCol * uDisc * stp(.99994, .99998, dot(d, kSun)) * 34.;
   gl_FragColor = vec4(c, 1.); }`;
-export function makeSky(T) { const u = { uT: { value: 0 }, uDisc: { value: 1 } }, m = new T.Mesh(new T.SphereGeometry(900, 48, 32), new T.ShaderMaterial({ uniforms: u, side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 vD; void main() { vD = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: SKY })); m.frustumCulled = false; m.renderOrder = -10; m.u = u; return m; }
+export function makeSky(T) { const u = { uT: { value: 0 }, uDisc: { value: 1 } }, m = new T.Mesh(new T.SphereGeometry(900, 48, 32), new T.ShaderMaterial({ uniforms: u, side: T.BackSide, depthWrite: false, fog: false, vertexShader: 'varying vec3 vD; void main() { vD = position; vec4 p = projectionMatrix * mat4(mat3(viewMatrix)) * vec4(position, 1.); gl_Position = p.xyww; }', fragmentShader: SKY })); m.frustumCulled = false; /* 맨 나중에: 사람과 땅이 가린 곳은 셈하지 않는다 */ m.renderOrder = 1; m.u = u; return m; }
 /* 하늘 빛을 재질의 환경광으로: 아래 반쪽은 마른 풀이 되비추는 빛 */
 export function skyEnv(T, renderer) { const s = new T.Scene(), sky = makeSky(T); sky.u.uDisc.value = 0; sky.material.depthTest = false; sky.geometry = new T.SphereGeometry(5, 48, 32); s.add(sky); const g = new T.Mesh(new T.CircleGeometry(4, 40).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: new T.Color(.30, .205, .105), fog: false })); g.position.y = -.35; s.add(g); const p = new T.PMREMGenerator(renderer), t = p.fromScene(s, .02, .1, 20).texture; p.dispose(); return t; }
