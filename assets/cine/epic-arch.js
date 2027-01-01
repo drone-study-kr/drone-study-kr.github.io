@@ -1,4 +1,4 @@
-/* 우산노트 · epic-arch.js v1.0 — 컷신에 서는 건축과 배. 벽돌 단·기둥·들보까지 부재로 쌓는다
+/* 우산노트 · epic-arch.js v1.1 — 컷신에 서는 건축과 배. 벽돌 단·기둥·들보까지 부재로 쌓는다
    수치와 구성은 발굴 보고와 문헌(열왕기상 6~7장 등)을 따르고, 남아 있지 않은 부분은 모식으로 채웠다.
    f 본체 · w 나무 · g 불빛 · b 청동/금. 부재마다 o(순서 0~.9)를 적어 두어 기초부터 차례로 쌓인다 */
 (function(){
@@ -50,7 +50,9 @@ A.ishtar=function(f,gd,g,o){ var W=5.2,H=o.h||13,i,k,s; function cren(x,z,w,d,y)
 A.pyramid=function(f,cs,b,o){ var B=o.b,H=o.h,N=o.n||34,i,s,k; for(i=0;i<N;i++){ var y=H*i/N,h=H/N,w=B*(1-i/N)-.0; for(s=0;s<4;s++){ var n=Math.max(1,Math.round(w/(o.seg||2.6))); f.at(0,y,0,s*PI/2); for(k=0;k<n;k++){ f.o(.02+.60*i/N+.012*((k*7+s*3)%n)/n); f.color(.86+.26*((k*13+i*7+s*5)%9)/9); var x=-w/2+w*(k+.5)/n,j=.10*(((k*5+i*3)%5)/5-.5); f.box(x,h/2,w/2-.62+j,w/n+.005,h+.004,1.25); } f.end(); } f.o(.02+.60*i/N); f.color(.85); f.box(0,y+h/2,0,w-1.4,h,w-1.4); }
   /* 겉돌 */ var M=16,ex=B/N*2+.5; for(i=0;i<M;i++){ var a=i/M,c=(i+1)/M,wa=B*(1-a)+ex*(1-a*.4),wb=B*(1-c)+ex*(1-c*.4)*(c<1?1:0); for(s=0;s<4;s++){ cs.at(0,0,0,s*PI/2); n=Math.max(1,Math.round(wa/5)); for(k=0;k<n;k++){ cs.o(.68+.22*(1-c)+.012*((k*5+s)%n)/n); cs.color(.95+.10*((k*7+i*3)%5)/5); var xa=-1+2*k/n,xb=-1+2*(k+1)/n; cs.quad([xa*wa/2,H*a*1.015,wa/2],[xb*wa/2,H*a*1.015,wa/2],[xb*wb/2,H*c*1.015,wb/2],[xa*wb/2,H*c*1.015,wb/2]); } cs.end(); } } b.o(.66); b.color(1); var pw=B*.055+ex*.64,ph=pw*H/B*1.02; b.box(0,H*1.015*.945+ph/2,0,pw,ph,pw,.0); };
 /* 석재 썰매와 끄는 사람들은 무대에서 붙인다 */
-A.ramp=function(f,L,W,H,o){ var n=24; for(var i=0;i<n;i++){ f.o((o&&o.o||0)+.10*i/n); f.color(.9+.1*(i%3)/3); var h=H*(i+.5)/n; f.box(0,h/2,L*(1-(i+.5)/n),W*(1+.25*(1-i/n)),h,L/n+.02,.86,1); } };
+A.ramp=function(f,L,W,H,o){ var n=24,c=o&&o.o||0; function w(i){ return W*(1+.25*(1-i/n))/2; }
+  /* 칸마다 윗면이 비탈을 따라 기울어 썰매와 사람이 그대로 딛는다. 높이 H·i/n, 윗면 너비는 바닥의 .86 */
+  for(var i=0;i<n;i++){ f.o(c+.10*i/n); f.color(.9+.1*(i%3)/3); var a=L*(1-i/n)+.01,b=L*(1-(i+1)/n)-.01,p=H*i/n,q=H*(i+1)/n,u=w(i),v=w(i+1),B=[[-v,0,b],[v,0,b],[u,0,a],[-u,0,a],[-v*.86,q,b],[v*.86,q,b],[u*.86,p,a],[-u*.86,p,a]]; f.quad(B[3],B[2],B[6],B[7]); f.quad(B[1],B[0],B[4],B[5]); f.quad(B[2],B[1],B[5],B[6]); f.quad(B[0],B[3],B[7],B[4]); f.quad(B[7],B[6],B[5],B[4]); } };
 
 /* ═ 상선 ═ 둥근 배 · 네모 돛. o.kind roman(고니 목 선미·앞돛) | phoen(말머리 뱃머리) */
 A.ship=function(S,o){ o=o||{}; var ro=o.kind!=='phoen',L=ro?19:14,B=ro?5.4:4.6,f=new X.BF(),d=new X.BF(),rg=new X.BF(),cr=new X.BF(),n=40,m=14,P=[],i,j; function hb(u){ return B/2*Math.pow(Math.max(0,1-Math.pow(Math.abs(u),2.5)),.62); } function gun(u){ return 2.0+(u>0?1.5:2.1)*Math.pow(Math.abs(u),2.6); }
