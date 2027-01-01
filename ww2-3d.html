@@ -42,11 +42,9 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <link rel="stylesheet" href="assets/usannote-3d/player.css">
 <link rel="stylesheet" href="assets/usannote-3d/lang.css?v=1.0">
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
-<script src="assets/usannote-3d/lang.js?v=1.2" data-film="ww2"></script>
-<script src="assets/shell/usn-note.js?v=1.1"></script>
+<script src="assets/usannote-3d/lang.js?v=1.4" data-film="ww2"></script>
+<script src="assets/shell/usn-note.js?v=1.2"></script>
 <script src="assets/cine/war-cine-film.js?v=1.3"></script>
-<script src="assets/usannote-logo-live.js?v=2.8"></script>
-<script src="assets/usannote-3d/film-mark.js?v=1.0"></script>
 <script src="assets/war-engine/war-film.js?v=1.0"></script>
 <style>
 /* 2027-01-01 · ⚙(공용 USN_GEAR) 한 칸에 언어 · 그래픽(표준/울트라) · 자막 · 전체화면을 모은다. 색은 theme-map.json 의 전쟁사 색을 따른다 */
@@ -70,6 +68,8 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <div id="msg"></div>
 <div id="bar"><button id="b-clean" type="button">클린 화면으로 (C)</button><button id="b-srt" type="button">SRT 저장 (S)</button></div>
 <script src="usannote-fonts.js"></script>
+<script src="assets/usannote-logo-live.js?v=2.9.1"></script>
+<script src="assets/usannote-watermark.js?v=1.0"></script>
 <script src="ww2-geo.js"></script>
 <script>
 (function(){
@@ -978,15 +978,8 @@ var ST={film:{size:26,sans:1,weight:500,color:PALE,sp:1,blur:10},cap:{size:60,we
   city:{size:44,sans:1,weight:600,color:'#e9f0fa',sp:3.5,blur:18},city2:{size:34,sans:1,weight:600,color:'#b9cbe2',sp:3,blur:14},era:{size:30,sans:1,weight:600,color:GO,sp:1.5,blur:12},amb:{size:33,sans:1,weight:600,color:'#e6eefa',sp:.6,blur:12},amb2:{size:29,sans:1,weight:600,color:'#dbe6f5',sp:.4,blur:11},camp:{ax:{size:62,sans:1,weight:600,color:'#ffb3a6',blur:24},al:{size:62,sans:1,weight:600,color:'#c3dcff',blur:24},su:{size:62,sans:1,weight:600,color:'#ffdc94',blur:24}},snapY:{size:150,weight:600,color:'#fff1cc',sp:3,blur:34},snapT:{size:66,weight:600,color:'#fff8e8',blur:26,max:1640},
   kick:{size:32,sans:1,weight:600,color:GO,sp:4},title:{size:78,weight:600,color:IV,blur:22,max:1200},range:{size:46,sans:1,weight:500,color:PALE,sp:1.5},
   big:{size:74,weight:600,color:'#fff4d8',blur:30,max:1640},bigSub:{size:32,sans:1,weight:500,color:'#e2d4b2',sp:1,blur:14},end:{size:124,weight:600,color:'#f8e6bd',blur:34,max:1600},endSub:{size:29,sans:1,weight:500,color:'#dccfae',sp:2,blur:14}};
-/* 서명: 우산 안쪽 = 작품 색(theme-map.json 의 전쟁사) 60%, 규격 S12. 그림 안에 그려서 화면 · 클린 · 녹화가 같은 모습이다. 모양은 assets/usannote-3d/film-mark.js */
-var SIGN=(function(){if(!window.UsanWatermark||!window.UsanLogoLive)return null;
-  var fs=20,k=PH/H,c=document.createElement('canvas'),g=c.getContext('2d'),mark=window.UsanWatermark('#A3625A',7,matchMedia('(prefers-reduced-motion:reduce)').matches,!CLEAN),T={t:gl.createTexture(),w:200,h:50,pad:0,tw:200,base:0},last=-1;
-  c.width=Math.ceil(T.w*k);c.height=Math.ceil(T.h*k);
-  return function(t,a){if(a<.004)return;var n=Math.round(t*60);
-    if(n!==last){last=n;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);mark(g,t,c.width,c.height,fs*k);
-      gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,T.t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
-      [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(q){gl.texParameteri(gl.TEXTURE_2D,q[0],q[1]);});}
-    put(T,W-96,H-88,1,a);};})();
+/* 서명(규격 S12 · S25): 안쪽은 작품 색 60%. 모양과 움직임은 assets/usannote-watermark.js */
+var BRAND=window.UsanWatermark&&UsanWatermark.film(gl,'#A3625A',{size:28,font:SANS});
 var DIG=[];for(var q=0;q<10;q++)DIG.push(text(String(q),{size:92,weight:600,color:'#fff1cc',blur:20}));
 var DW=Math.max.apply(0,DIG.map(function(d){return d.tw;}))+1;
 
@@ -1014,7 +1007,7 @@ ITEMS.forEach(function(x){if(x.kind!=='pin'&&x.kind!=='city')return;x.st=x.kind=
 var CT=(TL.theme&&TL.theme.cities)||[],CO=Object.assign({alpha:.55,min:4,max:6,far:.8,near:.34},(TL.theme&&TL.theme.ambient)||{}),AMB=[];
 function hitQ(a,b,m){return a[0]-m<b[2]&&a[2]+m>b[0]&&a[1]-m<b[3]&&a[3]+m>b[1];}
 /* where the reading layer is at time t, in layout pixels */
-function readBoxes(t,v){var o=[],y=yearAt(t);if(y!=null)o.push([W-96-DW*String(Math.abs(y)).length-12,44,W-76,154]);o.push([W-96-206,H-90,W-84,H-36]);
+function readBoxes(t,v){var o=[],y=yearAt(t);if(y!=null)o.push([W-96-DW*String(Math.abs(y)).length-12,44,W-76,154]);if(BRAND)o.push([W-96-BRAND.tw-6,H-98,W-84,H-36]);
   ITEMS.forEach(function(x){if(t<x.a||t>x.b)return;var s,w;
     if(x.kind==='cap'){w=Math.min(1700,x.cw||(x.cw=wide(x.text,ST.cap)))/2+16;o.push([W/2-w,H-(x.lat?204:172),W/2+w,H-(x.lat?66:78)]);}
     else if(x.kind==='big'){w=Math.min(1640,wide(x.text,ST.big))/2+16;o.push([W/2-w,H-214,W/2+w,H-92]);}
@@ -1150,7 +1143,7 @@ function render(t){var WK=WAR?WAR.tick(t):0,OLD=FILM&&!(WAR&&WAR.owns(t));if(OLD
     else if(x.kind==='title'){put(tx(x.kick,ST.kick),96,106,0,a);put(tx(x.text,ST.title),94,196,0,a);if(x.sub)put(tx(x.sub,ST.range),96,264,0,a);}
     else if(x.kind==='big'){put(tx(x.text,ST.big),W/2,H-(x.sub?168:130),.5,a);if(x.sub)put(tx(x.sub,ST.bigSub),W/2,H-108,.5,a);}
     else if(x.kind==='end'){if(x.text)put(tx(x.text,ST.end),W/2,H/2+18,.5,a);if(x.sub)put(tx(x.sub,ST.endSub),W/2,H/2+92,.5,a);}});
-  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(SIGN)SIGN(HK.shots?Math.max(0,t-HK.dur+CUT):t,hud);
+  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(BRAND&&hud>.004)put(BRAND.at(t-(HK.shots?HK.dur-CUT:0)),W-96,H-48,1,hud);
   var yr=yearAt(t);if(hud>.004&&yr!=null){var sY=String(Math.abs(yr)),X=W-96;if(yr<0||(TL.meta||{}).era){var eT=tx(yr<0?'BC':'AD',ST.era);put(eT,X,132,1,hud);X-=eT.tw+14;}for(var i=sY.length-1;i>=0;i--){put(DIG[+sY[i]],X-DW/2,132,.5,hud);X-=DW;}}
   if(EN.dur){var blk=ss(DUR-.9,DUR-.05,t);if(blk>0)sprite(W/2,H/2,W,[0,0,0],blk>.9999?1:blk,2);}
   gl.disable(gl.BLEND);
@@ -1204,7 +1197,7 @@ function askFile(){msg.style.display='flex';msg.innerHTML='<div>엔진이 준비
 function start(){
   if(!window.__GEO||typeof window.earcut!=='function'){fail(new Error('ww2-geo.js가 같은 폴더에 있어야 합니다.'));return;}
   if(window.__SCENE_TIMELINE){run(window.__SCENE_TIMELINE);return;}
-  fetch(new URLSearchParams(location.search).get('timeline')||'ww2-timeline.json?v=20261231-1730').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(tl){return window.U3DLang?U3DLang.load(tl):tl;}).then(run,askFile);
+  fetch(new URLSearchParams(location.search).get('timeline')||'ww2-timeline.json?v=da109ef5').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(tl){return window.U3DLang?U3DLang.load(tl):tl;}).then(run,askFile);
 }
 function run(tl){
   var g=window.__GEO;msg.style.display='none';if(typeof tl==='string')tl=JSON.parse(tl);
@@ -1251,7 +1244,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/narration.js?v=1.2"></script>
 <script src="assets/usannote-3d/player.js?v=1.4"></script>
-<script src="assets/shell/usn-shell.js?v=3.6.1"></script>
+<script src="assets/shell/usn-shell.js?v=3.9.5"></script>
 <script>
 /* ⚙ : 언어 · 그래픽(표준 / 울트라) · 자막 · 전체화면. 언어와 자막 단추는 원래 것을 대신 눌러 준다(동작과 주소는 그대로) */
 (function(){
@@ -1289,6 +1282,6 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 })();
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
-<script src="assets/films/usn-films.js?v=1.3.1" data-set="ww2" data-work="ww2-map" defer></script>
+<script src="assets/films/usn-films.js?v=1.4" data-set="ww2" data-work="ww2-map" defer></script>
 </body>
 </html>
