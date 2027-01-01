@@ -153,7 +153,7 @@ function genre(){
   }
   if(home) d.addEventListener('usannote:theme',function(e){ want=e.detail&&e.detail.key||''; wear(); });
   else { var m=d.querySelector('meta[name="usan-theme"]'); want=m&&m.content||(location.pathname.split('/').pop()||'').replace(/\.html$/,''); }
-  try{ fetch(new URL('../theme-map.json?v=8',URL0).href).then(function(r){ return r.json(); }).then(function(j){ map=j; wear(); }).catch(function(){}); }catch(e){}
+  try{ fetch(new URL('../theme-map.json?v=9',URL0).href).then(function(r){ return r.json(); }).then(function(j){ map=j; wear(); }).catch(function(){}); }catch(e){}
 }
 /* 접힘·펼침·숨김과 시간. 새로 만든 상자와 이미 있는 상자가 함께 쓴다. v={el:상태 이름을 붙일 요소, b:⚙ 단추, box:펼친 상자, set:⚙ 가 대신하는 설정 칸, lock(접혔는지):안쪽 단추를 못 누르게, measure} */
 function brain(o,v){
@@ -209,7 +209,7 @@ function px(e,k){ return parseFloat(getComputedStyle(e)[k])||0; }   /* 줄여 �
 function gearBtn(){ var b=mk('button','usn-gear-b'); b.type='button'; b.innerHTML=COG; b.setAttribute('aria-expanded','false'); b.setAttribute('aria-haspopup','true'); return b; }
 /* ═ 🔍 바로열기 ═  전편 통합 검색(S24). 단추와 '/' 단축키만 여기 있고, 화면은 assets/search/usn-search.js, 찾기는 assets/search/search-engine.js 가 처음 누를 때 온다
    촬영(?clean=1)과 60초 미리보기에는 없다 */
-var FV='1.4.1', NOFIND=/[?&](clean=1|preview=60)(&|$)/.test(location.search), fw=null, finds=[];
+var FV='1.4.2', NOFIND=/[?&](clean=1|preview=60)(&|$)/.test(location.search), fw=null, finds=[];
 var LENS='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.600" cy="10.600" r="6.400"/><path d="M15.400 15.400 20.300 20.300"/></svg>';
 var FL=['바로열기 검색','Search and open','検索して開く','搜尋並開啟','搜索并打开'];
 function grab(f){ return new Promise(function(ok,no){ var s=d.createElement('script'); s.src=new URL('../search/'+f+'?v='+FV,URL0).href; s.onload=ok; s.onerror=function(){ s.remove(); no(new Error(f)); }; d.head.appendChild(s); }); }
@@ -345,7 +345,7 @@ var PAGES={
  'divine-comedy-3d':{foot:'footer',line:'.rail',side:'#gauge,#gauge *',ch:engCh,eng:'COMEDY'},
  'journey-to-the-west-3d':{foot:'footer',line:'.rail',ch:engCh,eng:'XIYOUJI'},
  'exploration-map':{map:1,auto:1,fx3d:1},   /* 울트라에서 8장면의 컷신이 2D → 3D(siege-full.js · fx-three.js)로 바뀌는 지도 */
- 'bible-map':{map:1,auto:1,fx3d:1}, 'world-civ-map':{map:1,auto:1,fx3d:1}   /* 울트라에서 8장면의 3D 컷신(cine/epic-map.js)이 전체 품질로 나오는 지도 */
+ 'bible-map':{map:1,auto:1,fx3d:1}, 'world-civ-map':{map:1,auto:1,fx3d:1}, 'mongol-empire-map':{map:1,auto:1,fx3d:1}   /* 울트라에서 8장면의 3D 컷신(cine/epic-map.js)이 전체 품질로 나오는 지도 */
 };
 var MAP=!!$('#mapbox')&&/-map$/.test(U.slug), P=w.USHELL_PAGE||PAGES[U.slug]||(MAP?{map:1,auto:1}:$('#bar > #rail')&&w.USANNOTE_WORK?NEW:null); if(!P) return;
 root.classList.add('usn',MAP?'usn-map':'usn-pg');
@@ -379,7 +379,7 @@ wm.style.fontSize=fz+'px'; R.appendChild(wm);
 /* 경계 자료 출처(대항해시대의 Cliopatria · CC BY 4.0)는 서명과 따로 둔다 */
 var cr=MAP&&$('.wm-src'), src=null; if(cr){ src=el('small','usn-src'); src.textContent=cr.textContent; R.appendChild(src); }
 (function live(){ var o={bare:true,once:U.slug}, e=$('.usn-umb',wm); function go(){ if(w.UsanLogoLive) w.UsanLogoLive.mount(e,o); } if(w.UsanLogoLive){ go(); return; }
-  var me=$('script[src*="usn-shell.js"]'), s=el('script'); s.async=true; s.src=new URL('../usannote-logo-live.js?v=3.1',me?me.src:location.origin+'/assets/shell/usn-shell.js').href; s.onload=go; d.head.appendChild(s); })();
+  var me=$('script[src*="usn-shell.js"]'), s=el('script'); s.async=true; s.src=new URL('../usannote-logo-live.js?v=3.1.1',me?me.src:location.origin+'/assets/shell/usn-shell.js').href; s.onload=go; d.head.appendChild(s); })();
 /* 서명이 쓰는 자리: --usn-ws 높이(화면 아래 끝에서), --usn-ww 폭(화면 오른쪽 끝에서). 화면 크기와 노치에만 따라간다 */
 var WS=0; function seat(){ var c=getComputedStyle(wm); WS=Math.ceil(wm.offsetHeight+parseFloat(c.bottom)+4); v('--usn-ws',WS); v('--usn-ww',wm.offsetWidth+parseFloat(c.right)+8); }
 if(!MAP) root.classList.add('usn-foot');

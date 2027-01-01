@@ -281,7 +281,7 @@ host.setAttribute('open', '');
   /* 셸이 없는 3D 영상: 작품 색만 넣는다. 영상은 같은 이야기의 지도와 색이 같다 */
   function tone() {
     var mate = { discovery: 'exploration', korea: 'history', worldciv: 'world-civ', moneypower: 'money-power' }, m = $('meta[name="usan-theme"]'), k = slug.replace(/-3d$/, ''), want = [m && m.content, slug, (mate[k] || k) + '-map'];
-    fetch(new URL('theme-map.json?v=8', HERE).href).then(function (r) { return r.json(); }).then(function (j) {
+    fetch(new URL('theme-map.json?v=9', HERE).href).then(function (r) { return r.json(); }).then(function (j) {
       var g = j.categories, c = null; want.some(function (x) { for (var n in g) if (x && (n === x || g[n].topic === x || g[n].works.indexOf(x) >= 0)) { c = g[n]; return true; } return false; });
       R.style.setProperty('--usn-ask-cat', (c || g.world_history).color);
     }).catch(function () {});
