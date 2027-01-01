@@ -1,0 +1,7 @@
+/* 개선판 두 쪽에만 쓰는 모양 */
+.cmp #la,.cmp #lb{position:absolute;top:calc(58px + var(--st));font-size:15px;color:#efe8d8;text-shadow:0 1px 4px rgba(0,0,0,.8)}.cmp #la{left:calc(16px + var(--sl))}.cmp #lb{left:calc(50% + 14px)}
+.cmp #ui::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.22)}
+.cmp #bar{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:0;padding:44px 12px calc(44px + var(--sb));background:linear-gradient(transparent,rgba(12,13,17,.86) 46%)}
+.cmp #who,.cmp #vw{display:flex;pointer-events:auto}.cmp #bar button{min-height:44px;padding:0 13px;font-size:15px;font-weight:600;color:#bdb8ad;white-space:nowrap}.cmp #bar button[aria-pressed=true]{color:#fff;box-shadow:inset 0 -2px 0 var(--gold)}
+@media(max-width:400px){.cmp #bar button{padding:0 10px;font-size:14px}}
+@media(max-height:480px){.cmp #bar{flex-direction:row;justify-content:flex-start;gap:14px;padding:26px 160px calc(4px + var(--sb)) 12px}.cmp #la,.cmp #lb{top:calc(50px + var(--st))}}
