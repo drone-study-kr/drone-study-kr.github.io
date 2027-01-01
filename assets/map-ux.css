@@ -346,8 +346,7 @@ html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #gvFooter
 html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #dock *,
 html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #zoomGauge *{ pointer-events: none !important; }
 /* 자막 바(#gvCap)는 자막 ON 이면 유지 / 위인 인용 자막(#speechBar)은 자동으로 사라질 때까지 유지 */
-html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.on,
-html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.ux-quote-hold{ opacity: 1 !important; pointer-events: auto !important; }
+html.ux-fs.gv2:is(.ux-idle,.ux-idle3,.ux-idle-hold):not(.ux-keep) body #speechBar.on{ opacity: 1 !important; pointer-events: auto !important; }
 /* 인라인 ux-idle 규칙(범례 유지 등)보다 우선해 완전 숨김 유지 */
 html.ux-fs.gv2.ux-idle:not(.ux-keep) body #legend,
 html.ux-fs.gv2.ux-idle:not(.ux-keep) body #dock{ opacity: 0 !important; pointer-events: none !important; }
@@ -423,16 +422,17 @@ html.ux-fold-2 .ux-pg.dragging .ux-pg-knob{ transform:translateY(-50%) scale(1.4
 /* ── ④ 드래그 중 텍스트 선택 차단 ── */
 html.ux-dragmove, html.ux-dragmove *{ -webkit-user-select:none !important; user-select:none !important; }
 
-/* ── ⑤ 위인 인용 자막 고정 · ✓ 읽음 닫기 ── */
+/* ── ⑤ 명언 배너의 별표 ── */
 #speechBar{ touch-action:manipulation; }
-.ux-q-ctl{ flex:0 0 auto; display:flex; flex-direction:column; gap:4px; align-items:stretch; margin-left:2px; }
-.ux-q-ctl button{ display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:30px; padding:0 8px; border-radius:9px; border:1px solid rgba(148,188,228,.4); background:rgba(255,255,255,.07); color:#e9f2fc; font:inherit; font-size:11px; font-weight:900; line-height:1; cursor:pointer; white-space:nowrap; }
-.ux-q-ctl button:hover,.ux-q-ctl button:focus-visible{ border-color:#fde047; color:#fde047; outline:none; }
-.ux-q-ctl #uxQuotePin[aria-pressed="true"]{ background:#f2c94c; border-color:#f2c94c; color:#231700; }
-.ux-q-ctl #uxQuoteOk{ border-color:rgba(91,174,127,.75); color:#a9e6c9; }
-#speechBar.ux-quote-pinned{ border-color:#fde047 !important; box-shadow:0 0 0 2px rgba(253,224,71,.55), 0 12px 34px rgba(0,0,0,.5) !important; }
-#speechBar.ux-quote-hold{ transform:translateX(-50%) translateY(0) !important; opacity:1 !important; pointer-events:auto !important; }
-#speechBar.ux-quote-dismissed{ opacity:0 !important; pointer-events:none !important; transform:translateX(-50%) translateY(18px) !important; }
+.ux-q-star{ position:relative; flex:0 0 36px; display:grid; place-items:center; width:36px; height:36px; margin:0; padding:0; border:0; background:none; color:#E6CC92; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ux-q-star::before{ content:""; position:absolute; inset:-4px; }
+.ux-q-star svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; transition:fill .15s ease; }
+.ux-q-star[aria-pressed="true"] svg{ fill:currentColor; }
+.ux-q-off{ position:relative; flex:0 0 40px; display:grid; place-items:center; width:40px; height:36px; margin:0 0 0 -4px; padding:0; border:0; background:none; color:#A6ADB9; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ux-q-off::before{ content:""; position:absolute; inset:-4px -2px; }
+.ux-q-off span{ padding:4px 5px; border:1px solid rgba(166,173,185,.45); border-radius:7px; font:700 10px/1 var(--sans,system-ui,sans-serif); letter-spacing:.02em; }
+.ux-q-star:focus-visible,.ux-q-off:focus-visible{ outline:2px solid #E6CC92; outline-offset:-2px; border-radius:10px; }
+html.usn-noquote #quoteBtn{ display:none !important; }
 
 /* ── ⑥ 3D 전환 스위치 → 비활성 모드 버튼 1개만 (단일 컴팩트) + 전체화면 좌상단(엣지 탭·단어집과 겹침 0) ── */
 html.gv2 #viewSwitch{ padding:2px; }
