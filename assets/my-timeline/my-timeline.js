@@ -1,20 +1,20 @@
-/* 나만의 커스텀 연표 v2.2 (2027-01-01)
-   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=2.3"> 와 <script src="/assets/my-timeline/my-timeline.js?v=2.3" defer></script>
+/* 나만의 커스텀 연표 v3.0 (2027-01-01)
+   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=3.0"> 와 <script src="/assets/my-timeline/my-timeline.js?v=3.0" defer></script>
    · 홈: 통합 연표(#trackPanel) 네모칸 위에 [통합 | 내 연표 (N)]. 내 연표는 그 칸 안에서 바로 바뀌고, 확장 아이콘을 누르면 큰 창으로 열린다
    · 한능검 3D 연표 허브: 사건 줄마다 ☆, 사건 목록 위에 [내 연표 (N)]
    자료  events.json · text-<언어>.json 은 scripts/build_my_timeline.py 가 만든다. 파일을 고치면 아래 V 와 부르는 쪽의 ?v= 를 함께 올린다
-   출력  미리보기 팝업 · PNG · 인쇄/PDF 는 my-timeline-export.js 가 맡는다. 내 연표를 처음 열 때 불러온다
+   내 연표는 view.html 에서 열고 export.js 로 출력한다. 기존 공유 링크의 출력은 my-timeline-export.js 가 맡는다.
    색    활성 탭은 usn-shell.js 가 <html> 에 넣는 장르 색(--usn-cat), 사건은 events.json 의 장르 색, 출력 배경은 assets/theme-map.json 에서 읽는다
-   저장  localStorage usannote_mytl_v1 = {t: 제목, ids: [사건 ID], c: 비교, h: 가로, v: 홈에서 내 연표를 보던 중, x: {b: 출력 배경, p: 출력 모양, h: 출력 가로}}. 서버로 보내지 않는다. 홈 설정의 내보내기·초기화에 저절로 포함된다
+   저장  localStorage usannote_mytl_v1 = {active: 현재 번호, books: [{title, items: [{eventId,star?,memo?}]}], t: 제목, ids: [사건 ID], c: 비교, h: 가로, v: 홈에서 내 연표를 보던 중, x: {b: 출력 배경, p: 출력 모양, h: 출력 가로}}. 서버로 보내지 않는다. 홈 설정의 내보내기·초기화에 저절로 포함된다
    공유  https://usannote.com/#mytl=ID.ID.ID&t=제목&c=1&h=1. # 뒤라서 서버로 가지 않는다. 받은 연표는 따로 보여 주고 받은 사람의 연표를 덮어쓰지 않는다
-   지구본 재생: 지구 타임머신(/museum/earth-time-machine-3d.html) 주소 뒤에 공유 링크와 같은 # 를 붙여 연다. 비행과 핀은 globe-tour.js 가 맡는다. 좌표(events.json 의 5·6번째 칸)가 없는 사건은 세지 않고 'N / 전체 M건'으로 적는다
+   예전 공유 링크의 지구본 재생: 지구 타임머신(/museum/earth-time-machine-3d.html) 주소 뒤에 공유 링크와 같은 # 를 붙여 연다. 비행과 핀은 globe-tour.js 가 맡는다. 좌표(events.json 의 5·6번째 칸)가 없는 사건은 세지 않고 'N / 전체 M건'으로 적는다
    뒤로 가기: 큰 창과 미리보기 팝업 가운데 맨 위의 것 하나만 닫힌다. 방문 기록은 assets/shell/usn-back.js 가 맡는다(규격 S23). 여기서 쌓거나 되감지 않는다
    API   UsanMyTimeline.open('all' | 'mine') · close() · ids() */
 (function () {
   'use strict';
   var D = document, W = window, R = D.documentElement;
   if (W.UsanMyTimeline || !W.HTMLDialogElement || !HTMLDialogElement.prototype.showModal || /[?&]clean=1\b/.test(location.search)) return;   /* 촬영 화면에는 붙지 않는다 */
-  var V = '2.3', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 999, TMAX = 40;
+  var V = '3.0', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 3000, TMAX = 40;
   var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
   var T = {
     ko: { globe: '지구본 재생', globeN: function (n, m) { return '지구본에서 재생 가능 ' + n + ' / 전체 ' + m + '건'; }, globe0: '사건을 1개 이상 담으면 지구본에서 재생할 수 있습니다.',
@@ -84,18 +84,28 @@
 
   /* ── 저장 ── */
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
-  function okId(i) { return typeof i === 'string' && /^[a-z]{1,2}\d{1,3}[a-z]?$/.test(i); }
-  function uniq(a) { var s = {}; return a.filter(function (i) { return okId(i) && !has(s, i) && (s[i] = 1); }).slice(0, MAX); }
+  function validRef(i) { return typeof i === 'string' && /^[a-z][a-z0-9_-]{0,63}$/i.test(i); }
+  function uniq(a) { var s = {}; return a.filter(function (i) { return validRef(i) && !has(s, i) && (s[i] = 1); }).slice(0, MAX); }
   function cut(s) { return Array.from(String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g, ' ')).slice(0, TMAX).join(''); }
   function read() {
     var o = null; try { o = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     if (!o || typeof o !== 'object') o = {};
     var x = o.x && typeof o.x === 'object' ? o.x : {};
-    return { t: cut(o.t), ids: uniq(Array.isArray(o.ids) ? o.ids : []), c: !!o.c, h: !!o.h, v: !!o.v,
+    var track = o.books && o.books[o.active];
+    var ids = track && Array.isArray(track.items) ? track.items.map(function(r){ return r.eventId; }) : o.ids;
+    return { books:o.books, active:o.active, t: track ? track.title : cut(o.t), ids: Array.isArray(ids) ? Array.from(new Set(ids.filter(validRef))) : [], c: !!o.c, h: !!o.h, v: !!o.v,
       x: { b: /^(ivory|[a-z_]{2,20}-[ld])$/.test(x.b) ? x.b : 'ivory', p: x.p === 'a' ? 'a' : 'l', h: typeof x.h === 'boolean' ? x.h : null } };
   }
   var my = read(), got = null, saveFail = false;
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(my)); saveFail = false; } catch (e) { saveFail = true; } badges(); }
+  function save() {
+    // v2 picker and Korean history hub operate on the active book only.
+    var track = my.books && my.books[my.active];
+    if (track) {
+      var refs = new Map(track.items.map(function(r){return [r.eventId,r];}));
+      track.items = my.ids.map(function(id){return refs.get(id) || {eventId:id};});
+      track.title = my.t;
+    }
+    try { localStorage.setItem(KEY, JSON.stringify(my)); saveFail = false; } catch (e) { saveFail = true; } badges(); }
 
   /* ── 자료 ── */
   var data = null, texts = {}, wait = {};
@@ -129,7 +139,7 @@
   function each(f) { [big, inl].forEach(function (S) { if (live(S)) f(S); }); }
   function scroller(S) { return S === big ? q1(S, '.mtl-body') : q1(S, '.mtl-pane'); }
 
-  W.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) { my = read(); home(); stars(); if (isOpen() && big.tab === 'mine') draw(big); } });
+  W.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) { my = read(); badges(); stars(); if (inl && inl.uni.hidden !== my.v) home(); } });
 
   /* ── 담기 · 빼기 ── */
   function toggle(i) {
@@ -189,6 +199,14 @@
     clearTimeout(S.sureT); S.sets = null;
     if (S === big) shell(); else homeHead();
     var b = q1(S, '.mtl-body');
+    b.classList.toggle('mtl-v3', S.tab === 'mine');
+    if (S.tab === 'mine') {
+      var frame = D.createElement('iframe');
+      frame.title = x.mine; frame.className = 'mtl-view'; frame.allowFullscreen = true;
+      b.replaceChildren(frame);
+      frame.contentWindow.location.replace(BASE + 'view.html?v=3.0&lang=' + l);
+      return;
+    }
     if (!ready()) {
       b.innerHTML = '<div class="mtl-msg"><p>' + esc(x.load) + '</p></div>';
       need().then(function () { if (live(S) && lang() === l) draw(S); }, function () {
@@ -389,6 +407,7 @@
 
   /* ── 열기 · 닫기 ── */
   function show(name) {
+    if (inl) q1(inl,'.mtl-body').replaceChildren();
     big.tab = name;
     if (!isOpen()) {
       backTo = D.activeElement; unToast();
@@ -403,7 +422,7 @@
   function hide() {
     if (!isOpen()) return;
     unToast(); got = null;
-    box.close(); R.classList.remove('mtl-open');
+    box.close(); box.replaceChildren(); R.classList.remove('mtl-open');
     home();
     if (backTo && backTo.isConnected && backTo.focus) backTo.focus({ preventScroll: true });
   }
@@ -488,12 +507,12 @@
     var x = t(), on = my.v, h = inl.el.firstChild;
     inl.el.lang = htmlLang();
     h.innerHTML = '<div class="mtl-seg" role="tablist" aria-label="' + esc(x.mine) + '"><button type="button" role="tab" data-seg="uni" aria-selected="' + !on + '">' + esc(x.uni) + '</button><button type="button" role="tab" data-seg="mine" data-mtl-n aria-selected="' + on + '">' + esc(x.mine + ' (' + my.ids.length + ')') + '</button></div>'
-      + (on ? icons(inl) : '<div class="mtl-ic">' + ico('big', 'big', x.big, '', ' aria-haspopup="dialog"') + '</div>');
+      + '<div class="mtl-ic">' + ico('big', 'big', x.big, '', ' aria-haspopup="dialog"') + '</div>';
   }
   function home() {
     badges(); if (!inl) return;
     inl.uni.hidden = my.v; q1(inl, '.mtl-body').hidden = !my.v;
-    if (my.v) draw(inl); else { homeHead(); inl.el.classList.remove('is-more'); }
+    if (my.v) draw(inl); else { q1(inl,'.mtl-body').replaceChildren(); homeHead(); inl.el.classList.remove('is-more'); }
   }
   (function () {
     var host = D.querySelector('#trackPanel .track-in'); if (!host) return;
@@ -524,7 +543,41 @@
   if (hub && W.MutationObserver) needEvents().then(function () { new MutationObserver(hubStars).observe(hub, { childList: true }); hubStars(); }, function () {});
 
   badges();
-  if (W.MutationObserver) new MutationObserver(function () { home(); stars(); if (isOpen()) draw(big); if (pvOpen()) need().then(function () { if (pvOpen() && pvS) XP.open(ctx(pvS)); }, function () {}); }).observe(R, { attributes: true, attributeFilter: ['data-lang'] });
+  // Change the language in place so an active tour keeps its playback position.
+  function translateFrame(S) {
+    var frame = S && q1(S, 'iframe.mtl-view');
+    if (!frame) return false;
+    frame.title = t().mine;
+    function translate() {
+      var picker = frame.contentDocument && frame.contentDocument.getElementById('language');
+      if (!picker) return false;
+      picker.value = lang().toLowerCase();
+      picker.dispatchEvent(new frame.contentWindow.Event('change'));
+      return true;
+    }
+    if (!translate()) frame.addEventListener('load', translate, { once: true });
+    return true;
+  }
+  if (W.MutationObserver) new MutationObserver(function () {
+    if (inl) homeHead();
+    if (isOpen()) {
+      if (translateFrame(big)) {
+        box.lang = htmlLang(); box.setAttribute('aria-label', t().mine);
+        q1(big, '[data-tab="all"]').textContent = t().all;
+        var closeButton = q1(big, '[data-usn-close]');
+        closeButton.title = t().close; closeButton.setAttribute('aria-label', t().close);
+        if (got) q1(big, '[data-tab="got"]').textContent = t().got;
+      } else draw(big);
+    } else if (!translateFrame(inl)) home();
+    badges(); stars();
+    if (pvOpen()) need().then(function () { if (pvOpen() && pvS) XP.open(ctx(pvS)); }, function () {});
+  }).observe(R, { attributes: true, attributeFilter: ['data-lang'] });
+  if (W.USN_BACK) {
+    W.USN_BACK.add({id:'my-timeline',sel:'#mtl[open]',close:close});
+    W.USN_BACK.add({id:'timeline-panel',sel:'iframe.mtl-view',on:function(f){
+      return !!f.contentDocument?.querySelector('dialog[open]');
+    },close:function(f){ f.contentDocument.querySelector('[data-usn-close]').click(); }});
+  }
   W.UsanMyTimeline = { open: open, close: close, ids: function () { return my.ids.slice(); } };
   fromHash();
 })();
