@@ -938,7 +938,7 @@ def pwa_static(R, root):
 # C01 매핑표. 인트로·아웃트로 파일 이름 usannote_… 에 드는 색 이름 → (색, 딥 틴트, 작품). 색을 정하는 곳은 assets/theme-map.json 이고, 이 표는 그것이 몰래 바뀌지 않았는지 보는 짝이다
 CLIP = {
     'navy': ('#56779B', '#132336', ['exploration-map', 'world-civ-map', 'history-map']),
-    'burgundy': ('#A3625A', '#2A1716', ['crusades-map', 'ww1-map', 'ww2-map', 'roman-empire-map', 'naval-battles-12-3d', 'chibi-battle-3d']),
+    'burgundy': ('#A3625A', '#2A1716', ['alexander-map', 'crusades-map', 'ww1-map', 'ww2-map', 'roman-empire-map', 'naval-battles-12-3d', 'chibi-battle-3d']),
     'purple': ('#84709A', '#1F1829', ['bible-map', 'stardust-3d', 'cosmic-zoom']),
     'teal': ('#46858C', '#102428', ['100-inventions-3d', 'first-ocean-crossings-3d', '20000-leagues-3d']),
     'green': ('#5C8468', '#13241B', ['earth-time-machine-3d', 'mass-extinctions-3d', 'impact-to-humans-3d', 'earth-at-night-3d']),

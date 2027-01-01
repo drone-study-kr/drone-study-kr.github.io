@@ -97,6 +97,22 @@
         "zh-CN": "萨拉热窝的枪声为何引爆世界大战？"
       }
     },
+    "alexander-map": {
+      "titles": {
+        "ko": "알렉산드로스 대왕 원정",
+        "en": "Alexander’s Campaigns",
+        "ja": "アレクサンドロス大王の遠征",
+        "zh-TW": "亞歷山大大帝遠征",
+        "zh-CN": "亚历山大大帝远征"
+      },
+      "hooks": {
+        "ko": "스무 살의 왕은 어떻게 인더스강까지 갔는가",
+        "en": "How a Twenty-Year-Old King Reached the Indus",
+        "ja": "二十歳の王はいかにしてインダス川まで進んだのか",
+        "zh-TW": "二十歲的國王如何一路打到印度河？",
+        "zh-CN": "二十岁的国王如何一路打到印度河？"
+      }
+    },
     "crusades-map": {
       "titles": {
         "ko": "십자군 전쟁",
