@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script src="assets/shell/usn-back.js?v=1.0"></script>
+<meta charset="utf-8"><script src="assets/shell/usn-back.js?v=1.1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>한국사 5,000년 3D — 우산노트</title>
 <!-- 엔진에는 사건 데이터가 없습니다. 대본은 korea-timeline.json, 지도는 korea-geo.js, 글꼴은 usannote-fonts.js.
@@ -43,7 +43,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <link rel="stylesheet" href="assets/usannote-3d/player.css">
 <link rel="stylesheet" href="assets/usannote-3d/lang.css?v=1.0">
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
-<script src="assets/usannote-3d/lang.js?v=1.2" data-film="korea"></script>
+<script src="assets/usannote-3d/lang.js?v=1.4" data-film="korea"></script>
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
 </head>
 <body>
@@ -51,6 +51,8 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <div id="msg"></div>
 <div id="bar"><button id="bClean" type="button"></button><button id="bSrt" type="button"></button></div>
 <script src="usannote-fonts.js"></script>
+<script src="assets/usannote-logo-live.js?v=2.9.1"></script>
+<script src="assets/usannote-watermark.js?v=1.0"></script>
 <script src="korea-geo.js"></script>
 <script>
 (function(){
@@ -935,7 +937,8 @@ var ST={realm:{size:42,weight:600,color:'#fff0cf',sp:12,blur:16},amb:{size:34,sa
   camp:{size:62,sans:1,weight:600,color:'#ffe9b4',blur:20},campB:{size:62,sans:1,weight:600,color:'#ffc6b8',blur:16},snapY:{size:150,weight:600,color:'#fff1cc',sp:3,blur:34},snapT:{size:66,weight:600,color:'#fff8e8',blur:26,max:1640},
   kick:{size:32,sans:1,weight:600,color:GO,sp:4},title:{size:78,weight:600,color:IV,blur:22,max:1200},range:{size:46,sans:1,weight:500,color:PALE,sp:1.5},
   big:{size:74,weight:600,color:'#fff4d8',blur:30,max:1640},bigSub:{size:32,sans:1,weight:500,color:'#e2d4b2',sp:1,blur:14},end:{size:124,weight:600,color:'#f8e6bd',blur:34,max:1600},endSub:{size:29,sans:1,weight:500,color:'#dccfae',sp:2,blur:14}};
-var BRAND=text(L10((TL.meta||{}).brand)||'USANNOTE',{size:20,sans:1,weight:600,color:PALE,sp:6});
+/* 서명(규격 S12 · S25): 안쪽은 작품 색 60%. 모양과 움직임은 assets/usannote-watermark.js */
+var BRAND=window.UsanWatermark&&UsanWatermark.film(gl,'#56779B',{size:28,font:SANS});
 var DIG=[];for(var q=0;q<10;q++)DIG.push(text(String(q),{size:92,weight:600,color:'#fff1cc',blur:20}));var DOT=text('.',{size:92,weight:600,color:'#e9bd6c',blur:20});
 var DW=Math.max.apply(0,DIG.map(function(d){return d.tw;}))+1;
 
@@ -1099,7 +1102,7 @@ function render(t){
     else if(x.kind==='title'){put(tx(x.kick,ST.kick),96,106,0,a);put(tx(x.text,ST.title),94,196,0,a);if(x.sub)put(tx(x.sub,ST.range),96,264,0,a);}
     else if(x.kind==='big'){put(tx(x.text,ST.big),W/2,H-(x.sub?168:130),.5,a);if(x.sub)put(tx(x.sub,ST.bigSub),W/2,H-108,.5,a);}
     else if(x.kind==='end'){put(tx(x.text,ST.end),W/2,H/2+18,.5,a);if(x.sub)put(tx(x.sub,ST.endSub),W/2,H/2+92,.5,a);}});
-  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(!NOBRAND)put(BRAND,W-96,H-48,1,hud*.6);
+  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(!NOBRAND&&BRAND&&hud>.004)put(BRAND.at(t-(HK.shots?HK.dur-CUT:0)),W-96,H-48,1,hud);
   var yr=dateAt(t);if(hud>.004&&yr){var sY=yr.s,X=W-96;for(var i=sY.length-1;i>=0;i--){var dt=sY[i]==='.',wd=dt?DW*.52:DW;put(dt?DOT:DIG[+sY[i]],X-wd/2,132,.5,hud);X-=wd;}if(yr.era)put(tx(yr.era,ST.era),X-14,130,1,hud);}
   if(EN.dur){var blk=ss(DUR-.9,DUR-.05,t);if(blk>0)sprite(W/2,H/2,W,[0,0,0],blk>.9999?1:blk,2);}
   gl.disable(gl.BLEND);

@@ -1,5 +1,13 @@
 {
-  "videos": [],
+  "videos": [
+    {
+      "map": "stardust-3d",
+      "id": "uTnslhmz0BY",
+      "published": "2027-01-01T17:00:00+09:00",
+      "titles": { "ko": "별의 먼지", "en": "Stardust", "ja": "星の塵", "zh-TW": "星塵", "zh-CN": "星尘" },
+      "hooks": { "ko": "빅뱅에서 당신의 손끝까지, 13,800,000,000년", "en": "From the Big Bang to your fingertip, 13,800,000,000 years", "ja": "ビッグバンからあなたの指先まで、13,800,000,000年", "zh-TW": "從大霹靂到你的指尖，13,800,000,000 年", "zh-CN": "从大爆炸到你的指尖，13,800,000,000 年" }
+    }
+  ],
   "slides": {
     "exploration-map": {
       "titles": {
