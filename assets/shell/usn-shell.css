@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v3.1 (2027-01-01) — 딥 네이비 + 머스터드 골드 */
+/* 우산노트 공용 셸 v3.2 (2027-01-01) — 딥 네이비 + 머스터드 골드 */
 :root{ --usn-navy:rgba(11,21,38,.86); --usn-line:rgba(201,164,84,.30); --usn-gold:#D2AC5C; --usn-gold2:#E6CC92; --usn-ink:#D9D3C4; --usn-dim:#98A0AE; --usn-r:0px; }
 #usnRoot{ position:fixed; left:0; top:0; width:100vw; height:100vh; height:100dvh; z-index:9500; pointer-events:none; font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; }
 html.ux-land #usnRoot{ width:100vh; height:100vw; left:100vw; transform-origin:0 0; transform:rotate(90deg); }
@@ -14,31 +14,32 @@ html.usn button.usn-wm:focus-visible{ outline:2px solid var(--usn-gold); outline
 /* 경계 자료 출처: 서명과 따로, 그 아래 줄 */
 .usn-src{ position:fixed; right:calc(12px + var(--usn-r) + var(--usn-wr,0px) + env(safe-area-inset-right,0px)); bottom:var(--usn-srb,10px); max-width:220px; text-align:right; font-size:10px; font-weight:500; line-height:1.200; color:#D9D3C4; opacity:.7; text-shadow:0 1px 2px rgba(0,0,0,.8); white-space:nowrap; pointer-events:none; transition:bottom .25s ease; }
 /* 우산 그림은 64×64 칸이고 둘레에 0·1 비가 내린다. 바깥 여백만큼 당겨 글자와의 간격과 줄 높이는 우산 크기(1.7em)로 잡는다 */
-.usn-umb{ position:relative; width:2.654em; height:2.654em; margin:-.601em -.477em -.352em; flex:0 0 auto; display:block; pointer-events:none; } .usn-umb svg{ display:block; width:100%; height:100%; overflow:visible; fill:none; stroke:currentColor; stroke-width:2.600; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1.500px rgba(0,0,0,.75)); } .usn-umb svg path:first-child{ fill:var(--usn-gl,transparent); fill-opacity:.6; }
+.usn-umb{ position:relative; width:2.654em; height:2.654em; margin:-.601em -.477em -.352em; flex:0 0 auto; display:block; pointer-events:none; } .usn-umb svg{ display:block; width:100%; height:100%; overflow:visible; fill:none; stroke:currentColor; stroke-width:2.600; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1.500px rgba(0,0,0,.75)); } .usn-umb svg path:first-child{ fill:var(--usn-cat,transparent); fill-opacity:.6; }
 
 /* 3. 캡슐 */
-.usn-cap{ position:absolute; z-index:3; right:calc(12px + var(--usn-r) + env(safe-area-inset-right,0px)); top:12px; display:flex; align-items:center; gap:1px; box-sizing:border-box; height:42px; padding:3px 4px; border:1px solid var(--usn-line); border-radius:21px; background:var(--usn-navy); box-shadow:0 4px 16px rgba(0,0,0,.28); pointer-events:auto; opacity:1; transition:opacity .25s ease; }
+.usn-cap{ position:absolute; z-index:3; right:calc(12px - var(--gear-x,6px) + var(--usn-r) + env(safe-area-inset-right,0px)); top:12px; display:flex; align-items:center; gap:1px; box-sizing:border-box; height:42px; padding:3px 4px; border:1px solid var(--usn-line); border-radius:21px; background:var(--usn-navy); box-shadow:0 4px 16px rgba(0,0,0,.28); pointer-events:auto; opacity:1; transition:opacity .25s ease; }
 .usn-cap.in-top{ position:relative; top:0; right:auto; flex:0 0 auto; align-self:center; margin:0 8px 0 auto; box-shadow:none; background:rgba(11,21,38,.55); z-index:2; }
 .usn-cap.in-top ~ :is(#mvHdrModes,#hLang){ margin-left:0 !important; }
 .usn-cap.gone{ visibility:hidden; }
 .usn-cap button{ display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-width:38px; height:34px; min-height:0; padding:0 9px; border:0; border-radius:17px; background:none; color:var(--usn-ink); font-size:13px; font-weight:600; line-height:1; white-space:nowrap; transition:background .15s ease,color .15s ease; }
+.usn-cap button[data-k="set"]{ min-width:30px; padding:0; }   /* 네모 ⚙ 가 서는 칸. 접힌 ⚙ 가 위 접기 단추와 세로로 나란하도록 캡슐을 오른쪽으로 6px 붙이고 칸을 좁혔다 */
 .usn-cap button span + svg{ display:none; } .usn-cap.ic button span{ display:none; } .usn-cap.ic button span + svg{ display:block; }
-.usn-cap button[aria-pressed]{ color:var(--usn-dim); } .usn-cap button[aria-pressed="true"]{ color:var(--usn-gold2); background:rgba(201,164,84,.17); }
-.usn-cap button[aria-expanded="true"]{ background:rgba(201,164,84,.17); color:var(--usn-gold2); }
-@media (hover:hover){ .usn-cap button:hover{ background:rgba(201,164,84,.12); } .usn-chips button:not(:disabled):hover{ color:var(--usn-gold2); } }
+.usn-cap button[aria-pressed]{ color:var(--usn-dim); } .usn-cap button[aria-pressed="true"]{ color:var(--usn-gold2); background:var(--usn-soft,rgba(201,164,84,.17)); }
+.usn-cap button[aria-expanded="true"]{ background:var(--usn-soft,rgba(201,164,84,.17)); color:var(--usn-gold2); }
+@media (hover:hover){ .usn-cap button:hover{ background:var(--usn-soft,rgba(201,164,84,.12)); } .usn-chips button:not(:disabled):hover{ color:var(--usn-gold2); } }
 .usn-cap button:focus-visible,.usn-chips button:focus-visible,.usn-set button:focus-visible{ outline:2px solid var(--usn-gold); outline-offset:1px; }
 
 /* 4. 설정 */
 .usn-set{ position:fixed; z-index:2147482000; box-sizing:border-box; width:316px; max-width:calc(100vw - 16px); max-height:calc(100vh - 16px); overflow:auto; padding:14px; border:1px solid var(--usn-line); border-radius:14px; background:rgba(10,20,37,.97); box-shadow:0 18px 44px rgba(0,0,0,.55); color:var(--usn-ink); font:500 14px/1.450 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; letter-spacing:0; text-align:left; word-break:keep-all; }
-.usn-row{ display:grid; grid-template-columns:minmax(0,1fr); gap:8px; } .usn-row + .usn-row{ margin-top:12px; padding-top:12px; border-top:1px solid rgba(201,164,84,.16); }
+.usn-row{ display:grid; grid-template-columns:minmax(0,1fr); gap:8px; } .usn-row + .usn-row{ margin-top:12px; padding-top:12px; border-top:1px solid var(--usn-hair,rgba(201,164,84,.16)); }
 .usn-row b{ font-size:14px; font-weight:700; color:#EFE8D6; } .usn-row small{ font-size:12.500px; line-height:1.450; color:#A6ADB9; } .usn-row small[hidden]{ display:none; }
 .usn-r2{ grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:4px 12px; } .usn-r2 small{ grid-column:1/-1; }
 .usn-seg{ display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-.usn-seg button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:44px; padding:5px 8px; border:1px solid rgba(201,164,84,.2); border-radius:10px; background:rgba(255,255,255,.03); color:var(--usn-ink); font-size:13.500px; font-weight:600; line-height:1.150; }
-.usn-seg .usn-sub{ font-size:11.500px; font-style:normal; font-weight:500; color:#A6ADB9; } .usn-seg button[aria-checked="true"]{ border-color:rgba(210,172,92,.75); background:rgba(201,164,84,.17); color:var(--usn-gold2); }
-.usn-sw{ position:relative; width:46px; height:28px; min-height:0; padding:0; border:0; border-radius:14px; background:#3A4658; transition:background .2s ease; } .usn-sw::before{ content:""; position:absolute; inset:-8px; } .usn-sw i{ position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; background:#E9E4D8; transition:transform .2s ease; } .usn-sw[aria-checked="true"]{ background:#B08D42; } .usn-sw[aria-checked="true"] i{ transform:translateX(18px); }
+.usn-seg button{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-height:44px; padding:5px 8px; border:1px solid var(--usn-hair,rgba(201,164,84,.2)); border-radius:10px; background:rgba(255,255,255,.03); color:var(--usn-ink); font-size:13.500px; font-weight:600; line-height:1.150; }
+.usn-seg .usn-sub{ font-size:11.500px; font-style:normal; font-weight:500; color:#A6ADB9; } .usn-seg button[aria-checked="true"]{ border-color:var(--usn-accent,rgba(210,172,92,.75)); background:var(--usn-soft,rgba(201,164,84,.17)); color:var(--usn-gold2); }
+.usn-sw{ position:relative; width:46px; height:28px; min-height:0; padding:0; border:0; border-radius:14px; background:#3A4658; transition:background .2s ease; } .usn-sw::before{ content:""; position:absolute; inset:-8px; } .usn-sw i{ position:absolute; left:3px; top:3px; width:22px; height:22px; border-radius:50%; background:#E9E4D8; transition:transform .2s ease; } .usn-sw[aria-checked="true"]{ background:var(--usn-cat,#B08D42); } .usn-sw[aria-checked="true"] i{ transform:translateX(18px); }
 .usn-set .usn-all{ margin-top:14px; }
-.usn-all{ display:block; width:100%; min-height:44px; margin-top:16px; border:1px solid rgba(201,164,84,.24); border-radius:10px; background:none; color:var(--usn-ink); font-size:13.500px; font-weight:600; }
+.usn-all{ display:block; width:100%; min-height:44px; margin-top:16px; border:1px solid var(--usn-hair,rgba(201,164,84,.24)); border-radius:10px; background:none; color:var(--usn-ink); font-size:13.500px; font-weight:600; }
 
 /* 7. 거리 칩 · 6. 접기 */
 .usn-chips{ position:absolute; right:calc(10px + var(--usn-r) + var(--usn-xr,0px) + env(safe-area-inset-right,0px)); bottom:var(--usn-xb,40px); display:flex; align-items:center; gap:6px; pointer-events:none; transition:bottom .25s ease,opacity .25s ease; }
