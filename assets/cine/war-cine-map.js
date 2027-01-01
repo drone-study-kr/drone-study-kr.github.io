@@ -13,13 +13,13 @@ var PLANS={
  'alexander-map':{3:[[58,74,'isle','tyre',14]],5:[[40,57,'field','gaugamela',15]],6:[[14.5,29,'palace','persepolis',13]]}
 };
 /* 무대를 따로 가진 편: 공용 도우미(war-cine.js) 다음에 이 파일을 이어서 부른다 */
-var MORE={'alexander-map':'../alexander-fx/alexander-cine.js?v=2.0'};
+var MORE={'alexander-map':['../usan-world/motion.js?v=1.0','../alexander-fx/alexander-cine.js?v=2.1']};
 var slug=(location.pathname.match(/([\w-]+-map)(?:\.html)?$/)||[])[1], PLAN=PLANS[slug]; if(!PLAN) return;
 var S={i:-1,w:-1,on:false,busy:false,tok:0,dead:{},cov:false,sig:'',slow:0,n:0,dpr:Math.min(window.devicePixelRatio||1,1.5)}, lay=null, st=null, cv=null, note=null;
 var LITE=Math.min(screen.width||999,screen.height||999)<620||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 function load(u){ return load[u]||(load[u]=new Promise(function(ok,no){ var s=doc.createElement('script'); s.src=u; s.onload=ok; s.onerror=function(){ load[u]=null; no(new Error(u)); }; doc.head.appendChild(s); })); }
-function lib(kind){ return Promise.all([window.THREE?0:load(BASE+'../vendor/three-r170.iife.min.js'),window.USN_FORGE?0:load(BASE+'geo-forge.js?v=1.0')]).then(function(){ return window.USN_WARCINE?0:load(BASE+'war-cine.js?v=1.3'); }).then(function(){ return kind!=='siege'||USN_WARCINE.siege?0:load(BASE+'war-siege.js?v=1.0'); }).then(function(){ return MORE[slug]&&!USN_WARCINE.alx?load(BASE+MORE[slug]):0; }).then(function(){ return USN_WARCINE.load?USN_WARCINE.load(kind):0; }); }
+function lib(kind){ return Promise.all([window.THREE?0:load(BASE+'../vendor/three-r170.iife.min.js'),window.USN_FORGE?0:load(BASE+'geo-forge.js?v=1.0')]).then(function(){ return window.USN_WARCINE?0:load(BASE+'war-cine.js?v=1.3'); }).then(function(){ return kind!=='siege'||USN_WARCINE.siege?0:load(BASE+'war-siege.js?v=1.0'); }).then(function(){ return MORE[slug]&&!USN_WARCINE.alx?MORE[slug].reduce(function(q,u){ return q.then(function(){ return load(BASE+u); }); },Promise.resolve()):0; }).then(function(){ return USN_WARCINE.load?USN_WARCINE.load(kind):0; }); }
 function cover(b){ if(S.cov===b) return; S.cov=b; var g=window.EXPLORATION_GLOBE; if(window.USAN_STAGE) USAN_STAGE.cover=b; if(g&&g.sg&&g.sg.loop) g.sg.loop(!b); }
 /* soft: 장면이 바뀔 때. 보이던 연출은 바로 지우지 않고 크로스페이드와 같은 0.42초 동안 걷어 낸다 */
 function clear(soft){ S.tok++; S.busy=false; S.w=-1; S.sig=''; if(S.cov) cover(false); var old=soft&&S.on&&lay&&+lay.style.opacity>.05?lay:null; if(old){ old.style.transition='opacity .42s cubic-bezier(.4,0,.3,1)'; old.getBoundingClientRect(); old.style.opacity='0'; lay=null; } if(st){ var q=st, kill=function(){ try{ q.dispose(); }catch(e){} }; st=null; if(old) setTimeout(function(){ old.remove(); kill(); },480); else kill(); } if(note){ if(!old) note.remove(); else note.leave(); note=null; } if(lay){ lay.remove(); lay=null; } S.on=false; root.classList.remove('dfx-on'); }
