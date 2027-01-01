@@ -1,3 +1,5 @@
+/* 누를 때 번쩍이지 않게(규격 S32) */
+html,*{-webkit-tap-highlight-color:transparent!important}
 :root{--ink:#14233d;--mute:#51617c;--line:#d6deea;--navy:#0b1830;--gold:#f4d488;--link:#1c4f9c;--soft:#f1f5fb}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
