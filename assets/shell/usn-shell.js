@@ -128,7 +128,7 @@ function genre(){
   }
   if(home) d.addEventListener('usannote:theme',function(e){ want=e.detail&&e.detail.key||''; wear(); });
   else { var m=d.querySelector('meta[name="usan-theme"]'); want=m&&m.content||(location.pathname.split('/').pop()||'').replace(/\.html$/,''); }
-  try{ fetch(new URL('../theme-map.json?v=6',URL0).href).then(function(r){ return r.json(); }).then(function(j){ map=j; wear(); }).catch(function(){}); }catch(e){}
+  try{ fetch(new URL('../theme-map.json?v=7',URL0).href).then(function(r){ return r.json(); }).then(function(j){ map=j; wear(); }).catch(function(){}); }catch(e){}
 }
 /* 접힘·펼침·숨김과 시간. 새로 만든 상자와 이미 있는 상자가 함께 쓴다. v={el:상태 이름을 붙일 요소, b:⚙ 단추, box:펼친 상자, set:⚙ 가 대신하는 설정 칸, lock(접혔는지):안쪽 단추를 못 누르게, measure} */
 function brain(o,v){

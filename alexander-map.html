@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="assets/shell/usn-head.js?v=1.7"></script><link rel="stylesheet" href="assets/shell/usn-shell.css?v=2.8">
+<link rel="stylesheet" href="assets/map-fix/era-panel.css?v=1"><script src="assets/usannote-audio-guard.js?v=1.1"></script><script src="assets/usannote-deeplink.js?v=1.0"></script>
+<script id="us-boot-js">/* 첫 그림 전에 실행: 준비되기 전의 옛 화면을 가린다 */(function(){try{var s=location.search;if(/[?&]preview=60(?:&|$)/.test(s))return;document.documentElement.classList.add('us-boot');}catch(e){}})();</script>
+<style id="us-boot-css">
+/* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
+#usBoot{display:none}
+html.us-boot{background:#070e18}
+html.us-boot body>:not(#usBoot){opacity:0;pointer-events:none;animation:us-show .01s 20s forwards}
+html.us-boot #usBoot{display:flex;flex-direction:column;position:fixed;inset:0;z-index:2147483600;background:#080e17;color:#efe9dc;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans SC","Malgun Gothic",sans-serif;animation:us-hide .01s 20s forwards}
+@keyframes us-show{to{opacity:1}}
+@keyframes us-hide{to{visibility:hidden}}
+#usBoot .ub-top{flex:0 0 52px;display:flex;align-items:center;gap:15px;padding:0 16px 0 22px;border-bottom:1px solid rgba(210,190,150,.12)}
+#usBoot .ub-top svg{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#usBoot .ub-top b{font-size:18px;font-weight:600;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#usBoot .ub-map{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding:0 16px 28px;background:#0a1727 center/cover no-repeat}
+#usBoot .ub-map::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,14,23,.25),rgba(8,14,23,.62))}
+#usBoot .ub-map p{position:relative;margin:0;font-size:15px;line-height:1.4;color:#d8d3c7;text-align:center;word-break:keep-all}
+#usBoot .ub-bar{flex:0 0 auto;box-sizing:border-box;height:178px;padding:0 16px 6px;border-top:1px solid rgba(210,190,150,.17);display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
+#usBoot .ub-line{height:8px;border-radius:2px;background:linear-gradient(90deg,#3b2430 25%,#3a3323 25% 50%,#1c3150 50% 75%,#1b3b39 75%)}
+#usBoot .ub-play{display:flex;align-items:center;justify-content:center;gap:32px;height:58px}
+#usBoot .ub-play svg{width:20px;height:20px;fill:currentColor}
+#usBoot .ub-play i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#d2ab63;color:#141a26}
+#usBoot .ub-play i svg{width:24px;height:24px}
+@media (max-width:959px){#usBoot .ub-top{padding-left:17px;gap:14px}}
+@media (min-width:960px) and (min-height:521px){#usBoot .ub-bar{height:149px;gap:12px}}
+@media (max-height:520px){#usBoot .ub-bar{height:107px;gap:6px}#usBoot .ub-play i{width:46px;height:46px}#usBoot .ub-play{height:48px}}
+@media (prefers-reduced-motion:reduce){html.us-boot body *{transition:none!important}}
+</style>
+<script>try{if((localStorage.getItem('usan_lang')||'ko')!=='ko')document.documentElement.classList.add('i18n-pending');}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="assets/usannote-loader.js?v=3.0.3"></script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1420">
+<meta name="description" content="기원전 336년 즉위에서 기원전 323년 바빌론까지, 그리고 갈라진 제국 — 알렉산드로스 대왕 원정 8장면 인터랙티브 지도">
+<link rel="canonical" href="https://usannote.com/alexander-map.html">
+<!-- USN-SCHEMA:START --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://usannote.com/#organization","name":"우산노트","alternateName":"Usan Note","url":"https://usannote.com/","logo":{"@type":"ImageObject","url":"https://usannote.com/icons/icon-512.png","width":512,"height":512},"sameAs":["https://www.youtube.com/@usannote","https://www.instagram.com/usannote/","https://www.threads.net/@usannote","https://x.com/usannote"]},{"@type":"WebSite","@id":"https://usannote.com/#website","url":"https://usannote.com/","name":"우산노트","alternateName":"Usan Note","inLanguage":["ko","en","ja","zh-Hant","zh-Hans"],"publisher":{"@id":"https://usannote.com/#organization"}},{"@type":"WebPage","@id":"https://usannote.com/alexander-map.html#webpage","url":"https://usannote.com/alexander-map.html","name":"알렉산드로스 대왕 원정 — 우산노트","description":"기원전 336년 즉위에서 기원전 323년 바빌론까지, 그리고 갈라진 제국 — 알렉산드로스 대왕 원정 8장면 인터랙티브 지도","inLanguage":"ko","isPartOf":{"@id":"https://usannote.com/#website"},"publisher":{"@id":"https://usannote.com/#organization"},"datePublished":"2026-12-31T21:00:00+09:00","dateModified":"2026-12-31T21:00:00+09:00","primaryImageOfPage":{"@type":"ImageObject","url":"https://usannote.com/assets/og/alexander-map.jpg?v=20270101a","width":1200,"height":630},"breadcrumb":{"@id":"https://usannote.com/alexander-map.html#breadcrumb"},"mainEntity":{"@id":"https://usannote.com/alexander-map.html#learning"}},{"@type":"LearningResource","@id":"https://usannote.com/alexander-map.html#learning","url":"https://usannote.com/alexander-map.html","name":"알렉산드로스 대왕 원정","description":"기원전 336년 즉위에서 기원전 323년 바빌론까지, 그리고 갈라진 제국 — 알렉산드로스 대왕 원정 8장면 인터랙티브 지도","image":"https://usannote.com/assets/og/alexander-map.jpg?v=20270101a","learningResourceType":"인터랙티브 지도","inLanguage":["ko","en","ja","zh-Hant","zh-Hans"],"isAccessibleForFree":true,"provider":{"@id":"https://usannote.com/#organization"},"mainEntityOfPage":{"@id":"https://usannote.com/alexander-map.html#webpage"},"teaches":["마케도니아의 새 왕 — 즉위와 그리스 평정","그라니코스 전투 — 아시아로 건너가다","이소스 전투 — 다리우스 3세와 마주하다","티레 공성전 — 바다를 메워 만든 길","이집트와 알렉산드리아 건설","가우가멜라 결전 — 페르시아 제국이 기울다","페르세폴리스에서 중앙아시아까지","히다스페스에서 바빌론까지 — 그리고 후계자들"]},{"@type":"BreadcrumbList","@id":"https://usannote.com/alexander-map.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"우산노트","item":"https://usannote.com/"},{"@type":"ListItem","position":2,"name":"알렉산드로스 대왕 원정","item":"https://usannote.com/alexander-map.html"}]}]}</script><!-- USN-SCHEMA:END -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="우산노트">
+<meta property="og:title" content="알렉산드로스 대왕 원정 — 우산노트">
+<meta property="og:description" content="기원전 336년 즉위에서 기원전 323년 바빌론까지, 그리고 갈라진 제국 — 알렉산드로스 대왕 원정 8장면 인터랙티브 지도">
+<meta property="og:url" content="https://usannote.com/alexander-map.html">
+<meta property="og:image" content="https://usannote.com/assets/og/alexander-map.jpg?v=20270101a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="알렉산드로스 대왕 원정 — 우산노트">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="알렉산드로스 대왕 원정 — 우산노트">
+<meta name="twitter:description" content="기원전 336년 즉위에서 기원전 323년 바빌론까지, 그리고 갈라진 제국 — 알렉산드로스 대왕 원정 8장면 인터랙티브 지도">
+<meta name="twitter:image" content="https://usannote.com/assets/og/alexander-map.jpg?v=20270101a">
+<link rel="icon" type="image/svg+xml" href="icons/favicon-bv6.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32-bv6.png">
+<link rel="manifest" href="/manifest.json">
+<title>알렉산드로스 대왕 원정 — 우산노트</title>
+<link rel="preload" as="fetch" crossorigin href="episodes/alexander/episode.json?v=91a426b1">
+<script defer src="assets/usannote-hud.js?v=1.8"></script>
+<script defer src="assets/usannote-analytics.js?v=1.0"></script>
+<script defer src="assets/alexander-fx/alexander-atlas.js?v=6633121d"></script>
+<script defer src="assets/core-v3.js?v=3.1.0-4b0a483c-wb11" data-episode="episodes/alexander/episode.json?v=91a426b1"></script>
+<script defer src="assets/cine/war-cine-map.js?v=1.4"></script>
+<script defer src="assets/alexander-fx/alexander-fx.js?v=3eeb7ba2"></script>
+<link rel="stylesheet" href="assets/atlas-std.css?v=5a7ba6f1">
+<script src="assets/usannote-lang.js?v=1.1" defer></script>
+</head>
+<body>
+<div id="usBoot" role="status">
+  <div class="ub-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg><b>알렉산드로스 대왕 원정</b></div>
+  <div class="ub-map"><p>지도를 준비하고 있습니다</p></div>
+  <div class="ub-bar" aria-hidden="true"><div class="ub-line"></div><div class="ub-play"><svg viewBox="0 0 24 24"><path d="M19 5v14L8.5 12zM5 5h2v14H5z"/></svg><i><svg viewBox="0 0 24 24"><path d="M7.5 4.5v15L20 12z"/></svg></i><svg viewBox="0 0 24 24"><path d="M5 5v14l10.5-7zM17 5h2v14h-2z"/></svg></div></div>
+</div>
+<script id="us-boot-text">/* 첫 화면의 언어·모드, 그리고 모드를 바꿀 때 넘겨받은 직전 지도 그림 */(function(){
+var b=document.getElementById('usBoot'), T={"en": "Alexander’s Campaigns", "ja": "アレクサンドロス遠征", "zh-TW": "亞歷山大大帝遠征", "zh-CN": "亚历山大大帝远征"}, W={en:['Preparing the map','Switching view'],ja:['地図を準備しています','表示を切り替えています'],'zh-TW':['正在準備地圖','正在切換檢視'],'zh-CN':['正在准备地图','正在切换视图']}, L='ko', m='', v=null;
+try{ L=localStorage.getItem('usan_lang')||'ko'; m=localStorage.getItem('usannote_mv2_mode_v1')||''; v=JSON.parse(sessionStorage.getItem('usannote_veil')||'null'); sessionStorage.removeItem('usannote_veil'); }catch(e){}
+if(!/^(watch|explore|study)$/.test(m)) m=innerWidth>=960&&innerHeight>520?'explore':'watch';
+b.setAttribute('data-mode',m); var on=v&&Date.now()-v.t<15000;
+if(T[L]) b.querySelector('b').textContent=T[L];
+b.querySelector('p').textContent=(W[L]||['지도를 준비하고 있습니다','화면을 바꾸고 있습니다'])[on?1:0];
+if(on&&v.img) b.querySelector('.ub-map').style.backgroundImage='url('+v.img+')';
+})();</script>
+<noscript><style>html.us-boot body>:not(#usBoot){opacity:1!important}#usBoot{display:none!important}</style><main><h1>알렉산드로스 대왕 원정</h1><p>기원전 336년 즉위에서 기원전 323년 바빌론까지, 그리고 갈라진 제국 — 알렉산드로스 대왕 원정 8장면 인터랙티브 지도</p><h2>마케도니아의 새 왕 — 즉위와 그리스 평정 (기원전 336~334년)</h2><p>기원전 336년 필리포스 2세가 암살되자 스무 살의 알렉산드로스가 왕위에 올랐다. 그는 그리스 도시들의 동맹에서 페르시아 원정의 사령관으로 인정받고, 이듬해 도나우강 유역과 테베의 반란을 차례로 진압했다.</p><h2>그라니코스 전투 — 아시아로 건너가다 (기원전 334년)</h2><p>기원전 334년 봄, 보병 약 32,000명과 기병 약 5,000명이 헬레스폰트를 건넜다. 알렉산드로스는 5월 그라니코스강에서 페르시아 총독들의 군대를 이기고, 가을까지 에게해 동쪽 해안의 도시들을 차례로 손에 넣었다.</p><h2>이소스 전투 — 다리우스 3세와 마주하다 (기원전 333년)</h2><p>기원전 333년 알렉산드로스는 고르디온을 거쳐 킬리키아로 내려왔다. 11월, 등 뒤로 돌아 나온 다리우스 3세의 대군과 이소스의 좁은 해안 평야에서 맞섰고, 왕이 달아나자 페르시아군이 무너졌다.</p><h2>티레 공성전 — 바다를 메워 만든 길 (기원전 332년)</h2><p>기원전 332년 초, 육지에서 약 800 m 떨어진 섬 도시 티레가 알렉산드로스를 들이지 않았다. 그는 바다를 메워 둑길을 쌓고, 시돈과 키프로스의 함대를 모아 일곱 달 만에 성벽을 넘었다. 이어 가자도 두 달의 포위 끝에 무너졌다.</p><h2>이집트와 알렉산드리아 건설 (기원전 332~331년)</h2><p>기원전 332년 말 이집트의 페르시아 총독이 싸우지 않고 나라를 넘겼다. 이듬해 초 알렉산드로스는 지중해와 마레오티스 호수 사이에 새 도시 알렉산드리아의 자리를 잡고, 서쪽 사막을 건너 시와 오아시스의 신탁소를 찾았다.</p><h2>가우가멜라 결전 — 페르시아 제국이 기울다 (기원전 331년)</h2><p>기원전 331년 10월 1일, 보병 약 40,000명과 기병 약 7,000명의 원정군이 티그리스강 동쪽 벌판에서 다리우스 3세의 대군과 맞섰다. 기병 쐐기가 벌어진 틈으로 파고들자 다리우스가 달아났고, 바빌론과 수사가 차례로 문을 열었다.</p><h2>페르세폴리스에서 중앙아시아까지 (기원전 330~327년)</h2><p>기원전 330년 1월 페르세폴리스에 들어간 알렉산드로스는 5월 무렵 궁전에 불을 질렀다. 다리우스 3세가 부하에게 살해된 뒤에는 왕을 자처한 베소스를 쫓아 힌두쿠시산맥을 넘었고, 박트리아와 소그디아나에서 세 해 가까이 싸웠다.</p><h2>히다스페스에서 바빌론까지 — 그리고 후계자들 (기원전 326~280년)</h2><p>기원전 326년 히다스페스강에서 포로스의 코끼리 부대를 이긴 군대는 히파시스강에서 더 가기를 거부했다. 게드로시아 사막을 지나 돌아온 알렉산드로스는 323년 6월 바빌론에서 서른두 살로 죽었고, 장군들은 제국을 나누어 가졌다.</p></main></noscript>
+<script src="assets/map-fix/era-panel.js?v=1" defer></script>
+<script src="assets/shell/usn-shell.js?v=3.2" defer></script>
+<script src="assets/fx-modules/landmarks-3d.js?v=1.1.0" defer></script>
+<script src="assets/alexander-fx/alexander-models.js?v=9744ddbc" defer></script>
+<script src="assets/monuments/monuments.js?v=1.5.1" defer></script>
+<script src="assets/ocean/ocean-map.js?v=1.1" defer></script>
+</body>
+</html>

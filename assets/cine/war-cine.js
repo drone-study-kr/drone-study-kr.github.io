@@ -1,11 +1,11 @@
-/* 우산노트 · war-cine.js v1.2 — 전쟁 지도용 시네마틱 3D 무대. 바다 무대와 공용 도우미
+/* 우산노트 · war-cine.js v1.3 — 전쟁 지도용 시네마틱 3D 무대. 바다 무대와 공용 도우미
    sea   : 밤바다의 전함·항모·구축함, 편대 비행, 예광탄·탐조등·레이더 훑기 (제2차 세계대전)
    siege : 석재 성채, 공성탑·투석기, 불화살, 횃불 진군 열 (십자군 전쟁). war-siege.js 에 있다
    three-r170 과 geo-forge.js 를 쓴다. 모든 움직임은 시각 t(초)와 진행률 p(0~1)로 정해져 되감아도 같은 그림이다.
    배치와 수효는 장면을 이해하기 위한 모식 표현이다. */
 (function(){
 'use strict';
-var G=window.USN_FORGE, T, PI=Math.PI, W={version:'1.2'};
+var G=window.USN_FORGE, T, PI=Math.PI, W={version:'1.3'};
 var NOISE=`
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
@@ -150,7 +150,7 @@ W.sea=function(cv,o){ T=window.THREE; var pr=Object.assign({},SEA[o.preset]||SEA
 /* 문명·성경 무대(epic-kit.js)가 하늘·바다·연기·후처리를 그대로 쓰게 내놓는 도구 */
 W.tools=function(){ T=window.THREE; W.uT=W.uT||{value:0}; return {Stage:Stage,ocean:ocean,smoke:smoke,fire:fire,embers:embers,streaks:streaks,bursts:bursts,beam:beam,quads:quads,bg:bg,add:add,path:path,NOISE:NOISE,SKY:SKY,BILL:BILL,uT:W.uT}; };
 /* 공성 무대는 war-siege.js 가 이 도우미로 세운다. mats 는 말 그림을 굽는 tools/ 가 쓴다 */
-W.kit={Stage:Stage,NOISE:NOISE,BILL:BILL,quads:quads,bg:bg,surf:surf,add:add,path:path,embers:embers,streaks:streaks,bursts:bursts};
+W.kit={Stage:Stage,NOISE:NOISE,BILL:BILL,quads:quads,bg:bg,surf:surf,add:add,path:path,embers:embers,streaks:streaks,bursts:bursts,smoke:smoke,fire:fire,ocean:ocean,wall:wall,tower:tower,merlon:merlon,STONE:STONE,WOOD:WOOD,SAND:SAND};
 W.mats=function(){ T=window.THREE; W.uT=W.uT||{value:0}; return {stone:surf('#a39273',.95,0,STONE,{env:.8}),wood:surf('#4d3a28',.95,0,WOOD,{env:.7})}; };
 window.USN_WARCINE=W;
 })();
