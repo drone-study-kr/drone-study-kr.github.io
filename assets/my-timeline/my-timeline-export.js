@@ -254,7 +254,7 @@
   }
   function form() {
     var x = X(), m = /^(.*)-([ld])$/.exec(set.b), key = m ? m[1] : 'ivory', tone = m ? m[2] : 'l';
-    $('.mtx-form').innerHTML = seg('p', x.shape, [['l', x.list], ['a', x.post]], set.p) + seg('h', x.dir, [['0', x.ver, paper(false)], ['1', x.hor, paper(true)]], hor() ? '1' : '0');
+    $('.mtx-form').innerHTML = seg('p', x.shape, [['l', x.list], ['a', x.post]], set.p) + (C.globe ? '<button type="button" class="mtl-b mtl-globe" data-do="globe" title="' + ex(C.globe.note) + '"' + (C.globe.n ? '' : ' aria-disabled="true"') + '>' + C.icon.globe + '<span>' + ex(C.globe.name) + '</span></button>' : '') + seg('h', x.dir, [['0', x.ver, paper(false)], ['1', x.hor, paper(true)]], hor() ? '1' : '0');
     $('.mtx-bg').innerHTML = '<div class="mtx-chips" role="group" aria-label="' + ex(x.bg) + '">' + ['ivory'].concat(ORDER).map(function (k, i) {
       var c = map && map.categories[k], v = i ? c ? tone === 'd' ? c.band : mix(c.color, '#FFFFFF', .34) : '' : IVORY; if (i && !c) return '';
       return '<button type="button" data-b="' + k + '" aria-pressed="' + (k === key) + '" aria-label="' + ex(x.n[i]) + '" title="' + ex(x.n[i]) + '" style="--b:' + v + ';--c:' + (i ? c.color : '#B9B09B') + '"><i></i></button>';
@@ -302,7 +302,7 @@
       var pg = e.target.closest('.mtx-page'), b = e.target.closest('button'), d;
       if (pg && !pg.querySelector('img')) { zoom(pg, e); return; }
       if (!b) return; d = b.getAttribute('data-do');
-      if (d === 'close') C.close(); else if (d === 'png') png(); else if (d === 'pdf') pdf(); else if (b.hasAttribute('data-go')) turn(+b.getAttribute('data-go'));
+      if (d === 'close') C.close(); else if (d === 'globe') C.globe.go(); else if (d === 'png') png(); else if (d === 'pdf') pdf(); else if (b.hasAttribute('data-go')) turn(+b.getAttribute('data-go'));
       else ['p', 'h', 'b', 'tone'].some(function (k) { if (!b.hasAttribute('data-' + k)) return false; pick(k, b.getAttribute('data-' + k)); return true; });
     });
   }
