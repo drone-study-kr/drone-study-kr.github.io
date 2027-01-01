@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v3.9 (2027-01-01) — 딥 네이비 + 머스터드 골드 */
+/* 우산노트 공용 셸 v4.6 (2027-01-01) — 딥 네이비 + 머스터드 골드 */
 :root{ --usn-navy:rgba(11,21,38,.86); --usn-line:rgba(201,164,84,.30); --usn-gold:#D2AC5C; --usn-gold2:#E6CC92; --usn-ink:#D9D3C4; --usn-dim:#98A0AE; --usn-r:0px; }
 #usnRoot{ position:fixed; left:0; top:0; width:100vw; height:100vh; height:100dvh; z-index:9500; pointer-events:none; font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; }
 html.ux-land #usnRoot{ width:100vh; height:100vw; left:100vw; transform-origin:0 0; transform:rotate(90deg); }
@@ -56,8 +56,6 @@ html.uwb-4x2 #uwb .uwb-box.is-open:not(#_){ z-index:9550; } html.uwb-4x2 .usn-op
 /* 낮은 화면(가로로 누운 폰): 줄을 두 칸으로 */
 .usn-cap.flat .usn-opts:not(#_#_){ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 18px; } .usn-cap.flat .usn-opts:not(#_#_) :is([data-o="gfx"],.usn-ends){ grid-column:1/-1; } .usn-cap.flat .usn-opts:not(#_#_) [data-o="gfx"] + .usn-row + .usn-row{ border-top:1px solid rgba(255,255,255,.08); }
 @media (max-height:520px){ html.uwb-4x2:not(.ux-land) .usn-opts:not(#_#_){ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 18px; } html.uwb-4x2:not(.ux-land) .usn-opts:not(#_#_) :is([data-o="gfx"],.usn-ends){ grid-column:1/-1; } }
-/* 자막 크기(U.cs) */
-html.usn-cs body #mapbox #gvCap#gvCap{ zoom:var(--usn-cs,1); } html.usn-cs1.usn-dp.mv2 body #mapbox #gvCap#gvCap{ height:70px !important; } html.usn-cs1.usn-dp.mv2 body #mapbox #gvCap#gvCap .gv-cap-line{ -webkit-line-clamp:3 !important; } html.usn-cs #uwb .uwb-chip .uwb-body{ zoom:var(--usn-cs,1); }
 /* 명언 카드가 낮은 화면에서 설 자리 */
 /* 명언 배너(규격 S20): 머리글 바로 아래의 얇은 한 줄. 자리는 usn-shell.js 의 seatQuote 가 잰다. 저절로 사라지고, 버튼은 명언집 별표 하나다. 글을 누르면 날짜와 설명까지 펼쳐진다 */
 html.usn-map:not(#_) body #speechBar.speechbar{ top:var(--usn-qt,60px) !important; bottom:auto !important; left:var(--usn-ql,8px) !important; right:auto !important; width:var(--usn-qw,320px) !important; min-width:0; max-width:none; min-height:48px; box-sizing:border-box; align-items:center; gap:8px; padding:5px 5px 5px 6px; border:1px solid rgba(210,172,92,.5) !important; border-radius:12px; background:rgba(11,21,38,.9) !important; box-shadow:0 4px 14px rgba(0,0,0,.34) !important; transform:none !important; translate:none !important; transition:opacity .12s linear; }
@@ -91,6 +89,7 @@ html:is(.usn-hide,.usn-quiet) .usn-joy{ opacity:0; visibility:hidden; transition
 .usn-recbar > i{ width:9px; height:9px; border-radius:50%; background:#E0574C; animation:usnrec 1.4s ease-in-out infinite; } .usn-recbar.sv > i{ animation:none; opacity:.4; } .usn-recbar time{ min-width:34px; font-variant-numeric:tabular-nums; } @keyframes usnrec{ 50%{ opacity:.35; } }
 .usn-recbar button{ position:relative; display:inline-flex; align-items:center; gap:7px; height:34px; min-height:0; padding:0 14px 0 12px; border:0; border-radius:17px; background:#F7F3EA; color:#141A26; font-size:13.500px; font-weight:700; } .usn-recbar button::before{ content:""; position:absolute; inset:-5px; } .usn-recbar button i{ width:10px; height:10px; border-radius:2px; background:#C9443A; } .usn-recbar button:disabled{ opacity:.45; } .usn-recbar button:focus-visible{ outline:2px solid var(--usn-gold); outline-offset:2px; }
 /* 녹화하는 동안에는 정지 단추만 남긴다. 자리를 그대로 지켜 지도와 서명이 움직이지 않게 하고 눈에만 보이지 않게 한다 */
+html.usn-rec :is(#usnCap,#usnNext){ visibility:hidden; }
 html.usn-rec :is(.top,#mvTabs,#dock,#stagePick,.usn-cap,.usn-joy,.usn-tfold,.usn-dfold,.usn-films-b,.usn-peek,#gestureHint,#mapRs,#gvTut,.gv-tut){ filter:opacity(0) !important; pointer-events:none !important; } html.usn-rec :is(.top,#mvTabs,#dock,#stagePick,.usn-cap,.usn-joy,.usn-tfold) *{ pointer-events:none !important; }
 @media (prefers-reduced-motion:reduce){ .usn-joy{ transition:none !important; } .usn-recbar > i{ animation:none; } }
 /* 연표 한 줄 */
@@ -113,6 +112,8 @@ html.usn-map .top{ overflow:visible; }
 html.usn-map:not(.ux-fs) #stagePick{ top:var(--usn-ct,60px) !important; } html.usn-map.ux-fs #stagePick{ top:var(--usn-ct,60px) !important; }
 html.usn-map.mv2:not(.ux-fs) body #legend#legend.legend{ top:calc(var(--usn-ct,8px) + var(--usn-pk,0px)) !important; bottom:auto !important; right:auto !important; max-width:calc(100% - 24px) !important; }
 html.usn-map.mv2.mv-wide:not(.ux-fs) body #legend#legend.legend{ top:auto !important; bottom:14px !important; }
+/* 자막 안전 영역(S33): 지도 바닥에 붙이지 않는다. 전체화면은 usn-shell.js 의 safe0 */
+html.usn-map.gv2:not(.ux-fs):not(#_) body #mapbox #gvCap.gv-cap{ bottom:clamp(16px,3.2vh,28px) !important; }
 /* 전체화면: 막대가 맨 아래, 그 위에 자막, 그 위에 서명과 칩 */
 html.usn-map.ux-fs.gv2 body :is(#dock,#legend,#speechBar){ translate:none !important; }
 html.usn-map.ux-fs.gv2 body #gvFooter{ bottom:0 !important; }
