@@ -2,6 +2,11 @@
 <!-- scripts/build_sitemap.py 가 만든 파일입니다. 손으로 고치지 않습니다 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://usannote.com/alexander-map.html</loc>
+    <lastmod>2027-01-01</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://usannote.com/bible-map.html</loc>
     <lastmod>2027-01-01</lastmod>
     <priority>0.9</priority>
@@ -48,7 +53,7 @@
   </url>
   <url>
     <loc>https://usannote.com/bible-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -58,7 +63,7 @@
   </url>
   <url>
     <loc>https://usannote.com/crusades-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -68,22 +73,22 @@
   </url>
   <url>
     <loc>https://usannote.com/discovery-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usannote.com/korea-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usannote.com/moneypower-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usannote.com/roman-empire-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -93,17 +98,17 @@
   </url>
   <url>
     <loc>https://usannote.com/worldciv-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usannote.com/ww1-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://usannote.com/ww2-3d.html</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>
