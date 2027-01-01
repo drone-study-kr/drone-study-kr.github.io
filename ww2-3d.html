@@ -44,12 +44,13 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
 <script src="assets/usan-world/motion.js?v=1.2"></script>
 <script src="assets/usannote-3d/film-walk.js?v=1.0"></script>
-<script src="assets/usan-world/steady.js?v=1.1"></script>
-<script src="assets/usan-world/trail.js?v=1.1"></script>
+<script src="assets/usan-world/steady.js?v=1.2"></script>
+<script src="assets/usan-world/trail.js?v=1.2"></script>
+<script src="assets/usannote-3d/film-ship.js?v=1.0"></script>
 <script src="assets/usannote-3d/lang.js?v=1.4" data-film="ww2"></script>
 <script src="assets/shell/usn-note.js?v=1.3"></script>
 <script src="assets/cine/war-cine-film.js?v=1.5"></script>
-<script src="assets/war-engine/war-film.js?v=1.1"></script>
+<script src="assets/war-engine/war-film.js?v=1.2"></script>
 <style>
 /* 2027-01-01 · ⚙(공용 USN_GEAR) 한 칸에 언어 · 그래픽(표준/울트라) · 자막 · 전체화면을 모은다. 색은 theme-map.json 의 전쟁사 색을 따른다 */
 #u3d-ui .u3d-langwrap,#u3d-ui .u3d-mode{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
@@ -546,7 +547,7 @@ relief:[VQ,HEAD+NOISE+'in vec2 vN;out vec4 o;uniform vec4 uM[14];uniform vec2 uM
 /* ============================================================
    4 · GPU SETUP
    ============================================================ */
-function boot(geo,tl,img,units,soilI,walk){
+function boot(geo,tl,img,units,soilI,walk,turn){
 compileTimeline(tl);
 var gl=cv.getContext('webgl2',{stencil:true,antialias:true,preserveDrawingBuffer:true,alpha:false,powerPreference:'high-performance'});
 if(!gl)throw new Error('WebGL2 is not available');
@@ -560,6 +561,7 @@ USN_WALK.patch(SH);   /* 걷고 달리는 부대: assets/usannote-3d/film-walk.j
 /* 먼지·매연·항적·접지 그림자: assets/usan-world/trail.js */
 var TF=USAN_TRAIL.film;SH.trail=TF.shader(HEAD,CAMU,PATHU);SH.contact=TF.ground(HEAD,CAMU,PATHU);SH.track=TF.track(HEAD,CAMU,PATHU);
 USAN_STEADY.film.patch(SH);   /* 병기 이동 안정화: assets/usan-world/steady.js */
+USN_SHIP.patch(SH);   /* 움직이는 배의 뱃머리와 항적: assets/usannote-3d/film-ship.js */
 function compile(type,src,name){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(name+': '+gl.getShaderInfoLog(s));return s;}
 Object.keys(SH).forEach(function(k){
@@ -749,7 +751,7 @@ var GOLD=[.95,.77,.42],IVORY=[.95,.92,.84],CRIM=[.86,.27,.22];
 function kin(o){if(o.icon!==0&&o.icon!==4)return 0;var p=onRow(o.row,clamp(o.s0,0,1)),lon=Math.atan2(p[0],p[2])/RAD,eu=lon>-25&&lon<65,is=function(k){var u=PWR[k]&&PWR[k].unit;return u&&o.col&&Math.abs(u[0]-o.col[0])+Math.abs(u[1]-o.col[1])+Math.abs(u[2]-o.col[2])<.01;};if(o.icon===4)return is('al')?eu?3:4:0;if(!eu)return 0;if(is('su'))return SC[3]&&o.t0>=SC[3].t0?2:0;if(is('ax')){var it=SC[2]&&SC[2].beats;return it&&o.t0>=it[0].t0-.5&&o.t0<it[2].t0-.1?0:1;}return 0;}
 function unit(o){UN.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,o.icon, o.w[0],o.w[1],o.w[2],o.w[3], o.col[0],o.col[1],o.col[2],(o.seed==null?R3():o.seed%1)+kin(o), o.edge||(o.hold?1:0),o.fade||9,o.ship===2?2:o.ship?1:0,o.face||0);
   if(o.cargo){var g_=col(o.cargo);GLW.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,0, o.w[0],o.w[1],o.w[2],o.w[3], g_[0],g_[1],g_[2],R3());}
-  if(o.ship)[-1,1].forEach(function(a){WK.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,a, o.w[0],o.w[1],o.w[2],o.w[3]);});}
+  if(o.ship)[-1,1].forEach(function(a){WK.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,SHIPS.turns(o)?a*2:a, o.w[0],o.w[1],o.w[2],o.w[3]);});}
 function shot(a,b,t0,dur,h,trail,w,c,al){SHT.push(a[0],a[1],a[2],t0,b[0],b[1],b[2],dur,h,trail,w,0,c[0],c[1],c[2],al);}
 function puff(p,t0,life,size,rise,c,al){PUF.push(p[0],p[1],p[2],t0,life,size,rise,R3(),c[0],c[1],c[2],al);}
 function off(lon,lat,x,y){return[lon+x/Math.cos(lat*RAD),lat+y];}
@@ -758,7 +760,7 @@ function off(lon,lat,x,y){return[lon+x/Math.cos(lat*RAD),lat+y];}
    ============================================================ */
 var ICON={tank:0,carrier:1,warship:2,lcvp:3,fighter:4,bomber:5,infantry:6,gun:7,transport:8,flag:9,para:10,dot:11},
     COL=Object.assign({gold:GOLD,ivory:IVORY,crimson:CRIM,teal:[.55,.82,.90],steel:[.66,.72,.82],sand:[.86,.70,.48],spice:[1,.74,.26],silver:[.80,.90,1],char:[.34,.20,.13]},TL.colors||{});
-var WALK=USN_WALK.make(gl,ICON,{infantry:[0,1,.5992,1.0403,1.08]},{image:walk,rows:2,size:1.26});
+var WALK=USN_WALK.make(gl,ICON,{infantry:[0,1,.5992,1.0403,1.08]},{image:walk,rows:2,size:1.26}),SHIPS=USN_SHIP.make(gl,turn);
 var RINGS=[],ROADS=[],ARROWS=[],SPOTS=[],EMB=[],UNO=[],SETS=[];
 function col(c){return Array.isArray(c)?c:COL[c]||IVORY;}
 function sfx(t,name,o){CUES.push(Object.assign({t:t,kind:'sfx',name:name},o||{}));}
@@ -798,14 +800,22 @@ function pale(c){return[c[0]*.45+.55,c[1]*.45+.50,c[2]*.45+.40];}
 function boom(P,t,sz,px){flame(P,t,.20,sz*1.5*px,2*px,[1,.93,.74],-1);flame(P,t+.03,.50,sz*1.05*px,12*px,[1,.50,.13],-1);flame(P,t+.10,1.5+R3()*.7,sz*.95*px,30*px,[.23,.22,.23],.46);}
 var ACT={
 /* ===== v5 · 1939-1945 =====  every actor takes p:"ax|al|su" and is on stage from the first frame of the beat (while both names are shown), but moves only from t[0] */
-thrust:function(a,c){var row=route(a.path),len=ROWS[row].len,u=c.px/len,sz=a.size||60,n=a.n==null?5:a.n,fl=a.files||(n>3?2:1),rk=Math.ceil(n/fl),gap=(a.gap||sz*.92)*u,end=a.end==null?.93:a.end,w=[c.show-.05,c.show+.3,c.out-.5,c.out];
-  for(var i=0;i<n;i++){var r=Math.floor(i/fl),f=i%fl,s0=(rk-1-r)*gap*.9+(a.s0||0),s1=Math.max(s0+.01,end-r*gap);put_({row:row,t0:c.a+r*.12,t1:c.b,s0:s0,s1:s1,lat:((f-(fl-1)/2)*(a.side||sz*.66)+(R3()-.5)*3)*c.px,size:sz*c.px,icon:ICON[a.icon||'tank'],w:w,col:side(a),hold:1,face:a.face||0});}
+thrust:function(a,c){var row=route(a.path),len=ROWS[row].len,u=c.px/len,sz=a.size||60,n=a.n==null?5:a.n,fl=a.files||(n>3?2:1),rk=Math.ceil(n/fl),gap=(a.gap||sz*.92)*u,i,r,end=a.end==null?.93:a.end,w=[c.show-.05,c.show+.3,c.out-.5,c.out];
+  /* form: 쐐기(wedge) · 사선(echelon) · 흩어진 횡대(loose). */
+  if(a.form){var Rr=ROWS[row],e0=Rr[Math.max(0,Math.round(end*(PN-1))-12)],e1=Rr[Math.min(PN-1,Math.round(end*(PN-1)))],ea=norm([e1[2],0,-e1[0]]),nn=cross(e1,ea),dv=add(e1,e0,-1),th=Math.atan2(dot(dv,nn),dot(dv,ea)),q1=rng(Math.round(Math.abs(a.path[0][0]*977+a.path[0][1]*613))+n*31),Fm=[],j,g=1,Ca=[];
+    /* 자리는 화면의 가로 1.34 · 세로 .90 간격 어긋난 줄눈에서 고른다. 그림이 겹칠 수 없고, 어느 방향으로 달려도 앞이 뾰족한 대형이 된다 */
+    for(i=-6;i<7;i++)for(j=-6;j<7;j++){var x_=(i+(j&1)*.5)*1.34,y_=j*.90,b_=-(x_*Math.cos(th)+y_*Math.sin(th)),l_=x_*Math.sin(th)-y_*Math.cos(th),m_=Math.abs(l_);if(b_<-.01)continue;Ca.push([b_,l_,a.form==='wedge'?b_+m_*.55+Math.max(0,m_-b_-.5)*2:a.form==='echelon'?b_*.9+Math.abs(l_-b_*.8)*1.1:b_*1.05+m_*.80]);}
+    Ca.sort(function(p,q){return p[2]-q[2];});for(i=0;i<n;i++){R3();Fm.push([Ca[i][0]+(q1()-.5)*.10,Ca[i][1]+(q1()-.5)*.10,q1()]);}
+    var back=Math.max.apply(0,Fm.map(function(q){return q[0];})),sh=(Math.min.apply(0,Fm.map(function(q){return q[0];})));
+    Fm.forEach(function(q){var bk=(q[0]-sh)*g*sz*u,s1=Math.max(.02,end-bk),s0=Math.max(.0,(back-q[0])*g*sz*u*.96+(a.s0||0)),d=q[2]*.25;if(s0>s1-.01)s0=Math.max(0,s1-.01);put_({row:row,t0:c.a+d,t1:c.b-.35+d*.6,s0:s0,s1:s1,lat:q[1]*g*sz*c.px,size:sz*c.px*(.97+.06*q[2]),icon:ICON[a.icon||'tank'],w:w,col:side(a),hold:1,form:row+1,face:a.face||0});});}
+  else for(var i=0;i<n;i++){var r=Math.floor(i/fl),f=i%fl,s0=(rk-1-r)*gap*.9+(a.s0||0),s1=Math.max(s0+.01,end-r*gap);put_({row:row,t0:c.a+r*.12,t1:c.b,s0:s0,s1:s1,lat:((f-(fl-1)/2)*(a.side||sz*.66)+(R3()-.5)*3)*c.px,size:sz*c.px,icon:ICON[a.icon||'tank'],w:w,col:side(a),hold:1,face:a.face||0});}
   if(a.arrow!==0)ARROWS.push({row:row,t0:c.a-.1,t1:c.b,out:c.out,c:pale(side(a)),w:(a.arrow||15)*c.px});
   if(a.dust!==0&&n){var m=Math.min(60,Math.round(len/c.px/10));for(i=0;i<m;i++){var s=i/m;puff(norm(add(onRow(row,s),[R3()-.5,R3()-.5,R3()-.5],18*c.px)),when(c.a,c.b,0,end,s)+.1+R3()*.5,1.4+R3()*1.2,(16+R3()*14)*c.px,6*c.px,[.62,.58,.52],.26);}}
   sfx(c.a,a.icon==='infantry'?'march_boots':'tank_engines',{until:c.b});},
 /* defenders strung along a line; `to` = the line they fall back to, `lose` = how many go down */
 line_up:function(a,c){function on(p,k){var x=k*(p.length-1),i=Math.min(Math.floor(x),p.length-2),h=x-i;return[p[i][0]+(p[i+1][0]-p[i][0])*h,p[i][1]+(p[i+1][1]-p[i][1])*h];}
   var n=a.n||6,sz=a.size||46;for(var i=0;i<n;i++){var k=n>1?i/(n-1):.5,A=on(a.path,k),B=a.to?on(a.to,k):off(A[0],A[1],.004,0),down=a.lose&&(i*7+3)%n<a.lose,td=c.a+(c.b-c.a)*(.25+.6*R3());
+    if(a.jit){var jx=Math.sin(i*12.9+4.1)*a.jit,jy=Math.sin(i*7.3+1.7)*a.jit;A=[A[0]+jx,A[1]+jy];B=[B[0]+jx,B[1]+jy];}
     put_({row:route([A,B],1),t0:c.a,t1:c.b,s0:0,s1:a.to?1:0,size:sz*c.px,icon:ICON[a.icon||'infantry'],w:[c.show-.05,c.show+.3,down?td:c.out-.5,down?td+.5:c.out],col:side(a),hold:1,face:a.face||1});
     if(down)boom(P3(on([A,B],ez(clamp((td-c.a)/(c.b-c.a),0,1)))),td,sz*.8,c.px);}},
 /* shell bursts over an area or along a line, in screen pixels at the beat's own distance */
@@ -932,7 +942,7 @@ var pathTex=(function(){var d=new Float32Array(PN*ROWS.length*4);ROWS.forEach(fu
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);return t;})();
 function inst(data,n){var v=vao(function(){vbo(new Float32Array(data));for(var i=0;i<n;i++)attr(i,4,n*16,i*16,1);});v.n=data.length/(n*4);return v;}
 var NTR=10;window.__TRAIL=function(n){if(n!=null)TRN=n;return TRN;};
-function draw3(v,name,V,verts){use(name);camU(v);tex('uPath',pathTex,1);if(name==='unit'){tex('uX',atlas,0);WALK.bind(cur.p);}if(name==='trail')set('uN',NTR);gl.bindVertexArray(V);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,verts,V.n);}
+function draw3(v,name,V,verts){use(name);camU(v);tex('uPath',pathTex,1);if(name==='unit'){tex('uX',atlas,0);WALK.bind(cur.p);SHIPS.bind(cur.p);}if(name==='trail')set('uN',NTR);gl.bindVertexArray(V);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,verts,V.n);}
 /* ---- targets ---- */
 var sceneMS=msaa(PW,PH,true),scene=target(PW,PH,IF,TY);
 var b1=[target(PW/4,PH/4,IF,TY),target(PW/4,PH/4,IF,TY)],b2=[target(PW/8,PH/8,IF,TY),target(PW/8,PH/8,IF,TY)];
@@ -1221,7 +1231,7 @@ function askFile(){msg.style.display='flex';msg.innerHTML='<div>엔진이 준비
 function start(){
   if(!window.__GEO||typeof window.earcut!=='function'){fail(new Error('ww2-geo.js가 같은 폴더에 있어야 합니다.'));return;}
   if(window.__SCENE_TIMELINE){run(window.__SCENE_TIMELINE);return;}
-  fetch(new URLSearchParams(location.search).get('timeline')||'ww2-timeline.json?v=da109ef5').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(tl){return window.U3DLang?U3DLang.load(tl):tl;}).then(run,askFile);
+  fetch(new URLSearchParams(location.search).get('timeline')||'ww2-timeline.json?v=b3899927').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(tl){return window.U3DLang?U3DLang.load(tl):tl;}).then(run,askFile);
 }
 function run(tl){
   var g=window.__GEO;msg.style.display='none';if(typeof tl==='string')tl=JSON.parse(tl);
@@ -1229,8 +1239,8 @@ function run(tl){
   var pic=g.relief&&g.relief.src?new Promise(function(ok,no){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){ok(i);};i.onerror=function(){no(new Error('relief picture could not be read'));};i.src=g.relief.src;}):Promise.resolve(null);
   var um=new Promise(function(ok,no){(function get(k){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){ok(i);};i.onerror=function(){if(k<2)setTimeout(function(){get(k+1);},400);else no(new Error('모형 그림을 읽지 못했습니다'));};i.src='assets/war-engine/units.webp?v=1.0'+(k?'&r='+k:'');})(0);});
   var so=new Promise(function(ok){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src='assets/war-engine/soil.webp?v=1.0';});
-  Promise.all([pic,um,so,USN_WALK.load('assets/cine/art/ww2-3d-walk.webp?v=1.0')].concat(fonts)).then(function(r){
-    renderFn=boot(g,tl,r[0],r[1],r[2],r[3]);
+  Promise.all([pic,um,so,USN_WALK.load('assets/cine/art/ww2-3d-walk.webp?v=1.0'),USN_SHIP.load()].concat(fonts)).then(function(r){
+    renderFn=boot(g,tl,r[0],r[1],r[2],r[3],r[4]);
     var q=new URLSearchParams(location.search),qt=q.get('t'),sc=+q.get('scene');
     if(pendingSeek==null&&qt!==null&&qt!==''&&isFinite(+qt))pendingSeek=+qt;
     if(pendingSeek==null&&sc>0&&window.__INFO.scenes[sc-1])pendingSeek=window.__INFO.scenes[sc-1].start;
