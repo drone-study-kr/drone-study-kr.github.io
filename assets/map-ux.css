@@ -428,7 +428,11 @@ html.ux-dragmove, html.ux-dragmove *{ -webkit-user-select:none !important; user-
 .ux-q-star::before{ content:""; position:absolute; inset:-4px; }
 .ux-q-star svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; transition:fill .15s ease; }
 .ux-q-star[aria-pressed="true"] svg{ fill:currentColor; }
-.ux-q-star:focus-visible{ outline:2px solid #E6CC92; outline-offset:-2px; border-radius:10px; }
+.ux-q-off{ position:relative; flex:0 0 40px; display:grid; place-items:center; width:40px; height:36px; margin:0 0 0 -4px; padding:0; border:0; background:none; color:#A6ADB9; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ux-q-off::before{ content:""; position:absolute; inset:-4px -2px; }
+.ux-q-off span{ padding:4px 5px; border:1px solid rgba(166,173,185,.45); border-radius:7px; font:700 10px/1 var(--sans,system-ui,sans-serif); letter-spacing:.02em; }
+.ux-q-star:focus-visible,.ux-q-off:focus-visible{ outline:2px solid #E6CC92; outline-offset:-2px; border-radius:10px; }
+html.usn-noquote #quoteBtn{ display:none !important; }
 
 /* ── ⑥ 3D 전환 스위치 → 비활성 모드 버튼 1개만 (단일 컴팩트) + 전체화면 좌상단(엣지 탭·단어집과 겹침 0) ── */
 html.gv2 #viewSwitch{ padding:2px; }

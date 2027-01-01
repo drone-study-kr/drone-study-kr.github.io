@@ -96,7 +96,7 @@ SPEC = {
     'S17': ('지도 9편 장면 설명의 크기 조절 − ↺ + 는 머리줄 맨 왼쪽, 누르는 자리 36×44px 이상', r'^S17'),
     'S18': ('⚙ 는 위와 오른쪽 여백이 같음(폰 12px)', r'^S18'),
     'S19': ('usannote.com 서명: 화면 고정, 테두리·바탕 없음, 우산은 안쪽 작품 색 60%, 한 번 펴지고 0·1 비, 경계 자료 출처와 겹침 0', r'^S19'),
-    'S20': ('지도 명언은 머리글 바로 아래 얇은 배너: 지도 가운데 60% 를 0% 가림, 버튼은 별표 하나', r'^S20'),
+    'S20': ('지도 명언은 머리글 바로 아래 얇은 배너: 지도 가운데 60% 를 0% 가림, 버튼은 별표와 OFF', r'^S20'),
     'S21': ('지도 장면 전환은 0.3~0.5초 크로스페이드 한 번: 단계 되돌아감·보이는 카메라 튐·재마운트 0', r'^S21'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1294,8 +1294,8 @@ def voice_judge(quotes, cuts):
             a04.append(at + ': 명언이 뜨지 않음'); continue
         if q['cover'] > 0 or q['out'] or q['box'][3] - q['box'][1] > 120:
             s20.append('%s: 지도 가운데를 %.1f%% 가림 %s' % (at, q['cover'], q['box']))
-        if q['btn'] != ['ux-q-star']:
-            s20.append('%s: 버튼이 별표 하나가 아님 %s' % (at, q['btn']))
+        if q['btn'] != ['ux-q-star', 'ux-q-off']:
+            s20.append('%s: 버튼이 별표·OFF 둘이 아님 %s' % (at, q['btn']))
         if not -.1 <= q['late'] <= .2:
             a04.append('%s: 말이 시작하고 %.2f초 뒤에 뜸' % (at, q['late']))
     for c in cuts:
@@ -2572,7 +2572,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     miss = [k for k, rx in want.items() if not re.search(rx, txt)]
     if not all(t01):
         miss.append('T01 규모별 숫자 규칙 %s' % t01)
-    ok_q, ok_c = dict(sc=1, on=True, late=.1, box=[8, 58, 342, 106], cover=0, out=False, btn=['ux-q-star']), dict(to=2, st=[0, 1], fade=600, jump=0, remount=[])
+    ok_q, ok_c = dict(sc=1, on=True, late=.1, box=[8, 58, 342, 106], cover=0, out=False, btn=['ux-q-star', 'ux-q-off']), dict(to=2, st=[0, 1], fade=600, jump=0, remount=[])
     if any(voice_judge([ok_q], [ok_c])) or not all(voice_judge([dict(ok_q, late=.6, box=[7, 337, 383, 442], cover=26.3)], [dict(ok_c, st=[0, 4, 0], fade=0)])):
         miss.append('S20·S21·A04 판정')
     if not name[0] or name[1]:

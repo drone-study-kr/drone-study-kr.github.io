@@ -1051,7 +1051,11 @@ html.ux-dragmove, html.ux-dragmove *{ -webkit-user-select:none !important; user-
 .ux-q-star::before{ content:""; position:absolute; inset:-4px; }
 .ux-q-star svg{ width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; transition:fill .15s ease; }
 .ux-q-star[aria-pressed="true"] svg{ fill:currentColor; }
-.ux-q-star:focus-visible{ outline:2px solid #E6CC92; outline-offset:-2px; border-radius:10px; }
+.ux-q-off{ position:relative; flex:0 0 40px; display:grid; place-items:center; width:40px; height:36px; margin:0 0 0 -4px; padding:0; border:0; background:none; color:#A6ADB9; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ux-q-off::before{ content:""; position:absolute; inset:-4px -2px; }
+.ux-q-off span{ padding:4px 5px; border:1px solid rgba(166,173,185,.45); border-radius:7px; font:700 10px/1 var(--sans,system-ui,sans-serif); letter-spacing:.02em; }
+.ux-q-star:focus-visible,.ux-q-off:focus-visible{ outline:2px solid #E6CC92; outline-offset:-2px; border-radius:10px; }
+html.usn-noquote #quoteBtn{ display:none !important; }
 
 /* ── ⑥ 3D 전환 스위치 → 비활성 모드 버튼 1개만 (단일 컴팩트) + 전체화면 좌상단(엣지 탭·단어집과 겹침 0) ── */
 html.gv2 #viewSwitch{ padding:2px; }
@@ -4384,7 +4388,7 @@ function pads(){
   if(isFs()) t=0;
   bots.forEach(function(s){ var r=rc(s); if(r&&r.t>m.height*.45&&r.t<m.height) b=Math.max(b,m.height-r.t); });
   /* 명언이 있는 장면은 배너가 앉을 줄을 미리 비워, 카메라가 지점을 그 밑에 두지 않게 한다 */
-  var sc=window.ROME&&ROME.SCENES[ROME.cur()], qb=sc&&sc.quote&&mode==='watch'&&window.USHELL&&USHELL.quoteBottom?USHELL.quoteBottom()-m.top:0; if(qb>0&&qb<m.height*.3) t=Math.max(t,qb);
+  var sc=window.ROME&&ROME.SCENES[ROME.cur()], qb=sc&&sc.quote&&!(window.USAN_QUOTES&&USAN_QUOTES.off())&&mode==='watch'&&window.USHELL&&USHELL.quoteBottom?USHELL.quoteBottom()-m.top:0; if(qb>0&&qb<m.height*.3) t=Math.max(t,qb);
   g.pad({t:Math.round(Math.max(0,t)),r:0,b:Math.round(b),l:0}); g.relayout();
 }
 
@@ -6116,6 +6120,9 @@ var PORTRAIT = EP.quoteArt || {};
 function quoteScene(i){ return mergedScene(i, I18N.cap || I18N.ui, true); }
 /* assets/quotes.json 의 id 와 같은 이름: 편 폴더-장면 두 자리-인물 */
 function quoteId(q){ return (/episodes\/([\w-]+)\//.exec(USN.url('x')) || ['', ''])[1] + '-' + ('0' + (cur + 1)).slice(-2) + '-' + (q.fig || q.sheet); }
+/* 배너의 OFF 나 ⚙ 설정에서 껐으면 어떤 경우에도 띄우지 않는다 */
+function quotesOff(){ return !!(window.USAN_QUOTES && USAN_QUOTES.off()); }
+window.addEventListener('usannote:quotes-off', function(e){ if (e.detail.off){ sQuiet = -1; hideSpeech(true); } });
 function quoteFig(q){ return FIGURES[q.fig] || FIGURES[q.sheet]; }
 function quoteTime(q){ if (q.t0 != null) return q; var d = dAudio && isFinite(dAudio.duration) ? dAudio.duration : 0; return { t0: d ? d * .8 : 1e9, t1: d ? Math.min(d - .2, d * .8 + 6.5) : 1e9 }; }   /* t0 · t1 은 녹음에서 잰 시각(초). 해설 녹음에 없는 명언은 장면이 끝나 갈 때 6.5초 보여 준다. 소리는 나지 않는다 */
 var sPreview = false, sHideT = 0;
@@ -6142,6 +6149,7 @@ function showSpeech(on){
   sb.setAttribute('aria-hidden', on ? 'false' : 'true');
 }
 function toggleQuotePreview(){
+  if (quotesOff()) return;
   var S = quoteScene(cur); if (!S.quote) return;
   if (sPreview){ hideSpeech(true); return; }
   renderSpeech(S);
@@ -6154,7 +6162,7 @@ function toggleQuotePreview(){
 function quoteEnd(q, qt){ var n = q.lines.join('').replace(/\s+/g, '').length; return Math.max(qt.t1 + .6, qt.t0 + Math.min(12, Math.max(5.5, n / 5.5)) * dRate); }
 function speechTick(){
   var S = SCENES[cur];
-  if (!S || !S.quote || sPreview) return;
+  if (!S || !S.quote || sPreview || quotesOff()) return;
   if (!(dPlayingEra === cur && dAudio && !dAudio.paused && !dAudio.ended)) return;
   var q = S.quote, sb = $('#speechBar'), t = dAudio.currentTime, qt = quoteTime(q), on = sb.classList.contains('on');
   if (t >= qt.t0 - .03 && t < quoteEnd(q, qt)){ if (!on){ renderSpeech(quoteScene(cur)); showSpeech(true); } }
@@ -6166,7 +6174,7 @@ USN.clock.on(speechTick);
 var sQuiet = -1, sQuietDone = -1, sQuietAt = (EP.clean && EP.clean.quoteAt) || [60, 90];
 function quietSpeech(){
   var G = window.USAN_DGATE, H = document.documentElement.classList, S = SCENES[cur], sb = $('#speechBar');
-  if (!G || !G.state || !sb || sPreview || H.contains('usn-clean')) return;
+  if (!G || !G.state || !sb || sPreview || H.contains('usn-clean') || quotesOff()) return;
   if (sQuiet >= 0 && sQuiet !== cur){ sQuiet = -1; hideSpeech(true); }
   if (sQuietDone !== cur) sQuietDone = -1;
   if (!S || !S.quote || (dAudio && !dAudio.paused && !dAudio.ended)) { sQuiet = -1; return; }
@@ -18861,7 +18869,8 @@ function uxTapPlayInit(){
   }, true);
 }
 
-/* ⑨-4 명언 배너의 별표: 누르면 명언집에 담고, 다시 누르면 뺀다. 버튼은 이것 하나다. 배너는 읽을 시간이 지나면 저절로 사라진다
+/* ⑨-4 명언 배너의 단추 둘: 별표(명언집에 담기·빼기)와 OFF. 배너는 읽을 시간이 지나면 저절로 사라진다
+   OFF 를 누르면 모든 지도에서 명언이 뜨지 않는다. 다시 켜는 곳은 ⚙ 설정의 '명언' 스위치뿐이다(localStorage 'usannote_quotes_off' = '1')
    담은 명언은 localStorage 'usannote_quotes_v1' 에 [{ id, at }] 로 남는다. id 는 assets/quotes.json 의 id, at 은 담은 때(ms), 새로 담은 것이 뒤.
    명언집 화면은 USAN_QUOTES.list() 로 읽고, 바뀌면 window 의 'usannote:quotes' 를 듣는다. 다른 탭에서 바뀐 것은 storage 이벤트로 온다 */
 window.USAN_QUOTES = window.USAN_QUOTES || (function(){
@@ -18875,28 +18884,42 @@ window.USAN_QUOTES = window.USAN_QUOTES || (function(){
     window.dispatchEvent(new CustomEvent('usannote:quotes', { detail: { id: id, on: on } }));
     return on;
   }
-  return { key: K, list: list, has: has, toggle: toggle };
+  /* off() 는 꺼져 있는지, off(true|false) 는 끄고 켠다 */
+  var O = 'usannote_quotes_off', gone = false; try { gone = localStorage.getItem(O) === '1'; } catch (e) {}
+  function mark(){ document.documentElement.classList.toggle('usn-noquote', gone); }
+  function off(v){
+    if (v === undefined) return gone;
+    if (gone !== !!v){ gone = !!v; try { if (gone) localStorage.setItem(O, '1'); else localStorage.removeItem(O); } catch (e) {} mark(); window.dispatchEvent(new CustomEvent('usannote:quotes-off', { detail: { off: gone } })); }
+    return gone;
+  }
+  window.addEventListener('storage', function(e){ if (e.key === O) off(e.newValue === '1'); });
+  mark();
+  return { key: K, list: list, has: has, toggle: toggle, off: off };
 })();
 function uxQuoteInit(){
   var sb = doc.getElementById('speechBar'); if (!sb) return;
   var T2 = { ko: ['명언집에 추가', '명언집에서 빼기'], en: ['Save quote', 'Remove saved quote'], ja: ['名言を保存', '保存した名言を削除'], 'zh-TW': ['收藏名言', '取消收藏'], 'zh-CN': ['收藏名言', '取消收藏'] };
+  var TO = { ko: '명언 끄기', en: 'Turn quotes off', ja: '名言をオフ', 'zh-TW': '關閉名言', 'zh-CN': '关闭名言' };
   function id(){ var p = sb.querySelector('.pt'); return p ? p.getAttribute('data-qid') || '' : ''; }
   function paint(){
     var b = sb.querySelector('.ux-q-star'); if (!b) return;
     var on = window.USAN_QUOTES.has(id()), t = (T2[root.getAttribute('lang')] || T2.ko)[on ? 1 : 0];
     b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', t); b.title = t;
+    var o = sb.querySelector('.ux-q-off'), u = TO[root.getAttribute('lang')] || TO.ko; if (o){ o.setAttribute('aria-label', u); o.title = u; }
   }
   function add(){
     if (!id() || sb.querySelector('.ux-q-star')) return;
     var b = doc.createElement('button'); b.type = 'button'; b.className = 'ux-q-star';
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg>';
-    sb.appendChild(b); paint();
+    var o = doc.createElement('button'); o.type = 'button'; o.className = 'ux-q-off'; o.innerHTML = '<span>OFF</span>';
+    sb.appendChild(b); sb.appendChild(o); paint();
   }
   new MutationObserver(add).observe(sb, { childList: true });
   sb.addEventListener('click', function(ev){
     if (!sb.classList.contains('on')) return;
     ev.preventDefault(); ev.stopPropagation();
     if (ev.target.closest('.ux-q-star')){ window.USAN_QUOTES.toggle(id()); paint(); }
+    else if (ev.target.closest('.ux-q-off')) window.USAN_QUOTES.off(true);
     else sb.classList.toggle('usn-qopen');   /* 글을 누르면 날짜와 설명까지 펼친다 */
   }, true);
   window.addEventListener('usannote:quotes', paint); window.addEventListener('storage', function(e){ if (!e.key || e.key === window.USAN_QUOTES.key) paint(); });

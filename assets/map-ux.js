@@ -1888,7 +1888,8 @@ function uxTapPlayInit(){
   }, true);
 }
 
-/* ⑨-4 명언 배너의 별표: 누르면 명언집에 담고, 다시 누르면 뺀다. 버튼은 이것 하나다. 배너는 읽을 시간이 지나면 저절로 사라진다
+/* ⑨-4 명언 배너의 단추 둘: 별표(명언집에 담기·빼기)와 OFF. 배너는 읽을 시간이 지나면 저절로 사라진다
+   OFF 를 누르면 모든 지도에서 명언이 뜨지 않는다. 다시 켜는 곳은 ⚙ 설정의 '명언' 스위치뿐이다(localStorage 'usannote_quotes_off' = '1')
    담은 명언은 localStorage 'usannote_quotes_v1' 에 [{ id, at }] 로 남는다. id 는 assets/quotes.json 의 id, at 은 담은 때(ms), 새로 담은 것이 뒤.
    명언집 화면은 USAN_QUOTES.list() 로 읽고, 바뀌면 window 의 'usannote:quotes' 를 듣는다. 다른 탭에서 바뀐 것은 storage 이벤트로 온다 */
 window.USAN_QUOTES = window.USAN_QUOTES || (function(){
@@ -1902,28 +1903,42 @@ window.USAN_QUOTES = window.USAN_QUOTES || (function(){
     window.dispatchEvent(new CustomEvent('usannote:quotes', { detail: { id: id, on: on } }));
     return on;
   }
-  return { key: K, list: list, has: has, toggle: toggle };
+  /* off() 는 꺼져 있는지, off(true|false) 는 끄고 켠다 */
+  var O = 'usannote_quotes_off', gone = false; try { gone = localStorage.getItem(O) === '1'; } catch (e) {}
+  function mark(){ document.documentElement.classList.toggle('usn-noquote', gone); }
+  function off(v){
+    if (v === undefined) return gone;
+    if (gone !== !!v){ gone = !!v; try { if (gone) localStorage.setItem(O, '1'); else localStorage.removeItem(O); } catch (e) {} mark(); window.dispatchEvent(new CustomEvent('usannote:quotes-off', { detail: { off: gone } })); }
+    return gone;
+  }
+  window.addEventListener('storage', function(e){ if (e.key === O) off(e.newValue === '1'); });
+  mark();
+  return { key: K, list: list, has: has, toggle: toggle, off: off };
 })();
 function uxQuoteInit(){
   var sb = doc.getElementById('speechBar'); if (!sb) return;
   var T2 = { ko: ['명언집에 추가', '명언집에서 빼기'], en: ['Save quote', 'Remove saved quote'], ja: ['名言を保存', '保存した名言を削除'], 'zh-TW': ['收藏名言', '取消收藏'], 'zh-CN': ['收藏名言', '取消收藏'] };
+  var TO = { ko: '명언 끄기', en: 'Turn quotes off', ja: '名言をオフ', 'zh-TW': '關閉名言', 'zh-CN': '关闭名言' };
   function id(){ var p = sb.querySelector('.pt'); return p ? p.getAttribute('data-qid') || '' : ''; }
   function paint(){
     var b = sb.querySelector('.ux-q-star'); if (!b) return;
     var on = window.USAN_QUOTES.has(id()), t = (T2[root.getAttribute('lang')] || T2.ko)[on ? 1 : 0];
     b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', t); b.title = t;
+    var o = sb.querySelector('.ux-q-off'), u = TO[root.getAttribute('lang')] || TO.ko; if (o){ o.setAttribute('aria-label', u); o.title = u; }
   }
   function add(){
     if (!id() || sb.querySelector('.ux-q-star')) return;
     var b = doc.createElement('button'); b.type = 'button'; b.className = 'ux-q-star';
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.85-4.2 4.1 1 5.8L12 16.9l-5.2 2.75 1-5.8-4.2-4.1 5.8-.85z"/></svg>';
-    sb.appendChild(b); paint();
+    var o = doc.createElement('button'); o.type = 'button'; o.className = 'ux-q-off'; o.innerHTML = '<span>OFF</span>';
+    sb.appendChild(b); sb.appendChild(o); paint();
   }
   new MutationObserver(add).observe(sb, { childList: true });
   sb.addEventListener('click', function(ev){
     if (!sb.classList.contains('on')) return;
     ev.preventDefault(); ev.stopPropagation();
     if (ev.target.closest('.ux-q-star')){ window.USAN_QUOTES.toggle(id()); paint(); }
+    else if (ev.target.closest('.ux-q-off')) window.USAN_QUOTES.off(true);
     else sb.classList.toggle('usn-qopen');   /* 글을 누르면 날짜와 설명까지 펼친다 */
   }, true);
   window.addEventListener('usannote:quotes', paint); window.addEventListener('storage', function(e){ if (!e.key || e.key === window.USAN_QUOTES.key) paint(); });
