@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v3.2 (2027-01-01) — 딥 네이비 + 머스터드 골드 */
+/* 우산노트 공용 셸 v3.3 (2027-01-01) — 딥 네이비 + 머스터드 골드 */
 :root{ --usn-navy:rgba(11,21,38,.86); --usn-line:rgba(201,164,84,.30); --usn-gold:#D2AC5C; --usn-gold2:#E6CC92; --usn-ink:#D9D3C4; --usn-dim:#98A0AE; --usn-r:0px; }
 #usnRoot{ position:fixed; left:0; top:0; width:100vw; height:100vh; height:100dvh; z-index:9500; pointer-events:none; font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; }
 html.ux-land #usnRoot{ width:100vh; height:100vw; left:100vw; transform-origin:0 0; transform:rotate(90deg); }
@@ -11,9 +11,10 @@ html.usn .usn-wm{ position:fixed; inset:auto calc(12px + var(--usn-r) + var(--us
 html.usn button.usn-wm{ pointer-events:auto; } html.usn button.usn-wm::before{ content:""; position:absolute; inset:-13px -10px -10px; }
 html.usn button.usn-wm:focus-visible{ outline:2px solid var(--usn-gold); outline-offset:4px; border-radius:4px; }
 .usn-wm b{ font-weight:800; text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.35); }
-html.usn .usn-wm:has(small){ flex-wrap:wrap; justify-content:flex-end; max-width:220px; row-gap:3px; } .usn-wm small{ flex:0 0 100%; text-align:right; font-size:10px; font-weight:500; line-height:1.200; color:#D9D3C4; opacity:.8; text-shadow:0 1px 2px rgba(0,0,0,.8); }
-/* 우산: 바탕과 테두리 없이 안쪽만 장르 색 60%. 비가 내릴 자리(42px)는 줄 높이를 늘리지 않게 바깥으로 넘긴다 */
-html .usn-wm .usn-umb.usn-umb{ position:relative; display:block; flex:0 0 auto; width:3.500em; height:3.500em; margin:-.850em -.550em -.700em -.500em; background:none !important; filter:drop-shadow(0 1px 1.500px rgba(0,0,0,.75)); } .usn-umb svg{ display:block; width:100%; height:100%; overflow:visible; fill:none; stroke:currentColor; stroke-width:3.200; stroke-linecap:round; stroke-linejoin:round; } .usn-umb svg path:first-of-type{ fill:rgba(14,27,43,.55); }
+/* 경계 자료 출처: 서명과 따로, 그 아래 줄 */
+.usn-src{ position:fixed; right:calc(12px + var(--usn-r) + var(--usn-wr,0px) + env(safe-area-inset-right,0px)); bottom:var(--usn-srb,10px); max-width:220px; text-align:right; font-size:10px; font-weight:500; line-height:1.200; color:#D9D3C4; opacity:.7; text-shadow:0 1px 2px rgba(0,0,0,.8); white-space:nowrap; pointer-events:none; transition:bottom .25s ease; }
+/* 우산 그림은 64×64 칸이고 둘레에 0·1 비가 내린다. 바깥 여백만큼 당겨 글자와의 간격과 줄 높이는 우산 크기(1.7em)로 잡는다 */
+.usn-umb{ position:relative; width:2.654em; height:2.654em; margin:-.601em -.477em -.352em; flex:0 0 auto; display:block; pointer-events:none; } .usn-umb svg{ display:block; width:100%; height:100%; overflow:visible; fill:none; stroke:currentColor; stroke-width:2.600; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 1.500px rgba(0,0,0,.75)); } .usn-umb svg path:first-child{ fill:var(--usn-cat,transparent); fill-opacity:.6; }
 
 /* 3. ⚙ 와 패널 ═ 접힌 ⚙ 의 자리(위 12px · 오른쪽 12px)와 움직임은 usn-shell.js 의 USN_GEAR · capPos 가 정한다. 여기서는 패널 안쪽만 그린다
    색: --usn-panel-s 바탕 · --usn-edge 테두리 · --usn-soft 켜진 칩 바탕 · --usn-accent 켜진 글자 · --usn-cat 스위치. theme-map.json 의 지금 장르에서 온다. 없으면 딥 네이비 */
@@ -61,8 +62,8 @@ html.usn-hide .usn-cap.usn-gear{ opacity:0; visibility:hidden; pointer-events:no
 .usn-peek li::before{ content:""; position:absolute; left:0; right:0; top:4px; height:1px; background:rgba(201,164,84,.35); } .usn-peek li::after{ content:""; position:absolute; left:50%; top:1px; width:7px; height:7px; margin-left:-3.500px; border-radius:50%; background:#4A5466; }
 .usn-peek li.past::after{ background:#94783F; } .usn-peek li.on{ color:var(--usn-gold2); } .usn-peek li.on::after{ top:-1px; width:11px; height:11px; margin-left:-5.500px; background:var(--usn-gold); }
 html.usn-peek-on .usn-peek{ opacity:1; transform:none; }
-html.usn-snap .usn-wm{ transition:none !important; }   /* 자막 줄 수가 바뀔 때는 미끄러지지 않고 바로 비킨다 */
-@media (prefers-reduced-motion:reduce){ .usn-peek,.usn-wm{ transition:none !important; } }
+html.usn-snap :is(.usn-wm,.usn-src){ transition:none !important; }   /* 자막 줄 수가 바뀔 때는 미끄러지지 않고 바로 비킨다 */
+@media (prefers-reduced-motion:reduce){ .usn-peek,.usn-wm,.usn-src{ transition:none !important; } }
 
 /* ════════ 지도 9편 ════════ */
 /* 캡슐이 대신하는 것들. 눌러 주는 원본이라 지우지 않고 감춘다 */
@@ -70,7 +71,7 @@ html.usn-map body :is(#tgPill,.tg-pill,#mvCap,#mvVoc,#mvAuto,#gRot,#gLang,#fsWm,
 html.usn-map body .mapbox .wm, html.usn-map body .top :is(#hLang,#hybSetBtn){ display:none !important; }
 html.usn-map body #mapCtrl#mapCtrl{ display:none !important; }
 html.usn-map .hyb-set-b #v2RowQ, html.usn-map :is(#mvQ1,#mvQ2,#mvSet .mv-note){ display:none !important; } html.usn-map #mvQuick > p:first-of-type, html.usn-map #mvSet > p:first-of-type{ display:none !important; }
-html.usn-away .usn-wm{ visibility:hidden; }
+html.usn-away :is(.usn-wm,.usn-src){ visibility:hidden; }
 html.usn-map .top{ overflow:visible; }
 html.usn-map:not(.ux-fs) #stagePick{ top:var(--usn-ct,60px) !important; } html.usn-map.ux-fs #stagePick{ top:var(--usn-ct,60px) !important; }
 html.usn-map.mv2:not(.ux-fs) body #legend#legend.legend{ top:calc(var(--usn-ct,8px) + var(--usn-pk,0px)) !important; bottom:auto !important; right:auto !important; max-width:calc(100% - 24px) !important; }
@@ -162,6 +163,18 @@ html.usn-map.usn-tf.mv-sc:is(.usn-dl,.usn-dw):not(.ux-fs) body #descHead#descHea
 html.usn-hide .usn-tfold, html.usn-locked .usn-tfold{ opacity:0; visibility:hidden; pointer-events:none; }
 @media (prefers-reduced-motion:reduce){ html.usn-map body .top.top.top.top,.usn-tfold,.usn-tfold svg,.usn-dfold svg{ transition:none !important; } }
 
+/* ── 학습 화면 틀 (S15 · S16) ──  장면·자막·범례가 바뀌어도 지도, 범례 띠, 연표 창, 설명 창, 재생 바는 자리와 크기를 지킨다. 편마다 따로 덧붙이지 않는다
+   세로: 지도 45dvh · 범례 두 줄(38px) · 요약 두 줄.   넓은 화면: 지도 = 남는 높이 · 범례 한 줄(30px).   가로로 누운 폰: 지도 폭 = 칸 전체, 범례는 지도 위에 떠 있다 */
+html.usn-map.mv-sc:not(.ux-fs) body #mapbox#mapbox{ overflow:hidden !important; isolation:isolate; }
+html.usn-map.mv-sc.usn-dp:not(.ux-fs) body #mapbox#mapbox:not(.hyb-sized){ height:45vh !important; height:45dvh !important; flex:0 0 auto; }
+html.usn-map.mv-sc.usn-dl:not(.ux-fs) body #mapbox#mapbox:not(.hyb-sized){ width:100% !important; max-width:none !important; height:calc(100% - 4px) !important; min-height:0 !important; max-height:none !important; aspect-ratio:auto !important; flex:0 0 auto !important; }
+html.usn-map.mv-sc:not(.ux-fs):not(.usn-dl):not(.legend-off) body #legend#legend#legend.legend{ --lh:38px; position:relative !important; flex:0 0 var(--lh); display:flex !important; flex-wrap:wrap; align-items:center; align-content:safe center; justify-content:safe center; gap:1px 11px; box-sizing:border-box; width:100% !important; max-width:560px !important; height:var(--lh) !important; min-height:var(--lh) !important; max-height:var(--lh) !important; margin:6px auto 0 !important; padding:2px 38px 2px 12px !important; border:1px solid var(--line) !important; border-radius:12px !important; background:rgba(8,17,29,.74) !important; box-shadow:none !important; overflow:hidden auto !important; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgba(201,164,84,.5) transparent; }
+html.usn-map.mv-sc.usn-dw:not(.ux-fs):not(.legend-off) body #legend#legend#legend.legend{ --lh:30px; max-width:none !important; }
+html.usn-map.mv-sc:not(.ux-fs):not(.usn-dl):not(.legend-off) body #legend#legend#legend.legend .li{ max-width:100%; line-height:15px; overflow:hidden; text-overflow:ellipsis; }
+html.usn-map.mv-sc:not(.ux-fs):not(.usn-dl):not(.legend-off) body #legend#legend#legend.legend .lg-x{ top:calc(50% + var(--usn-ls,0px)); right:6px; } html.usn-map.mv-sc:not(.ux-fs):not(.usn-dl) body #legend .lg-x::before{ content:""; position:absolute; inset:-6px -6px -6px -8px; } html.usn-map.mv-sc.usn-dw:not(.ux-fs) body #legend .lg-x::before{ inset:-2px -6px -2px -8px; }
+html.usn-map.mv-sc.usn-dl:not(.ux-fs):not(.legend-off) body #legend#legend#legend.legend{ height:20px !important; min-height:20px !important; box-sizing:border-box; padding-right:28px !important; }
+html.usn-map.mv-sc.usn-dp:not(.ux-fs) body #timelinePanel#timelinePanel .headline{ box-sizing:border-box; line-height:1.420 !important; height:2.840em !important; min-height:0 !important; padding-top:0 !important; padding-bottom:0 !important; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden !important; }
+
 /* ════════ museum · specials ════════ */
 html.usn-pg :is(usn-select#lang,.langsel,#langbox,.lang){ display:none !important; }
 html.usn-pg #hud .lang{ display:none !important; }
@@ -194,7 +207,7 @@ html[data-usn]:not([data-usn="cosmic-zoom"]) :is(canvas,#stage,#labels,#labs){ t
 html.usn-pg.usn-peek-on[data-usn] body :is(footer,#foot,#bar){ opacity:1 !important; visibility:visible !important; }
 /* 학습 모드(창을 옮기는 화면) */
 html.usn-map.ux-fs body #timelinePanel{ translate:0 var(--usn-tl,0px); }
-html.ux-land:has(#langPop:not([hidden])) .usn-wm{ visibility:hidden; }
+html.ux-land:has(#langPop:not([hidden])) :is(.usn-wm,.usn-src){ visibility:hidden; }
 /* 전체화면의 제목 칩은 컷신이 나오는 동안 '모식 재현' 글 아래로 비킨다 */
 html.usn-map.ux-fs.dfx-on body #goldChip#goldChip{ translate:0 20px; }
 /* 패널에 줄이 더 있으면 아래 끝을 옅게 해 알려 준다 */
