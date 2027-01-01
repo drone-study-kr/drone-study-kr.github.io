@@ -13448,6 +13448,7 @@ function drawShips(t){
     if(rvS.h<1) q=(rvS.h-sh.s0)/Math.max(1e-6,sh.s1-sh.s0)-sh.con*34*(state.wpp||.002)/Math.max(.01,rr.lenDeg*RAD);
     var s=q<0?0:(q>1?1:q);
     var aShip=reduce ? 1 : Math.min(1, s/0.045)*Math.min(1, (1-s)/0.045);
+    /* 길이 다 그려져 도착한 배가 순환 항해로 넘어가면 자리가 길 중간으로 바뀐다. 먼 자리에 번쩍 나타나지 않고 0.8초에 걸쳐 떠오른다 */ if(!reduce){ if(rvS.h<1) sh._on=0; else if(sh._on===0) sh._on=t; if(sh._on){ if(t<sh._on||t-sh._on>1) sh._on=null; else aShip*=clamp((t-sh._on)/.8,0,1); } }
     if(aShip<0.01){ info.push({ri:sh.ri,kind:sh.kind,s:+s.toFixed(4),x:0,y:0,v:0,a:0,face:0,ang:0}); continue; }
     s=sh.s0+(sh.s1-sh.s0)*s; shipTabAt(rr, s, tmp); proj(tmp,o);
     var sxp=o.x, syp=o.y, vShip=(o.w>(TL?.02:.05))?visOf(o.z):0;
