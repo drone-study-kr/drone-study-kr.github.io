@@ -5207,10 +5207,10 @@ var SCENES = DATA.scenes.map(function(S){
 /* 3D 를 못 쓰는 기기에서만: 평면 지도에 땅과 경계가 없으면 geo 에서 그린다 */
 window.USAN_FLAT = function(){
   document.documentElement.classList.add('no-webgl');   /* 평면 지도를 감춰 두는 편(1차·2차 세계대전)도 이때는 보여 준다 */
-  var G = window.__EP_GEO__, g = document.getElementById('regions'), b = document.getElementById('bases'); if (!G || !g || !b || g.firstChild || b.firstChild) return;
+  var G = window.__EP_GEO__, g = document.getElementById('regions'), b = document.getElementById('bases'); if (!G || !b || b.firstChild) return; if (!g) g = el('g', {}); else if (g.firstChild) return;   /* 경계는 그림에 있고 땅만 비운 편(로마 제국)은 땅만 그린다 */
   function d(str){ return USN.decode(str).map(function(p){ return p.map(function(r){ var o = ''; for (var i = 0; i < r.length; i += 2){ var q = PROJ('', r[i], r[i + 1]); o += (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); } return o + 'Z'; }).join(''); }).join(''); }
   b.appendChild(el('path', { class:'base', d:d(G.land) }));
-  Object.keys(G.regions).forEach(function(k){ g.appendChild(el('path', { class:'terr hidden', 'data-region':k, 'fill-rule':'evenodd', d:d(G.regions[k]) })); });
+  if (g.parentNode) Object.keys(G.regions).forEach(function(k){ g.appendChild(el('path', { class:'terr hidden', 'data-region':k, 'fill-rule':'evenodd', d:d(G.regions[k]) })); });
   var RG = EP.globe.region; if (RG){   /* 좁은 지역 무대: 강과 그 장면의 나라·도시·강 이름도 함께 그린다 */
     (G.rivers || []).forEach(function(r){ b.appendChild(el('path', { d:r.map(function(p, i){ var q = PROJ('', p[0], p[1]); return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(''), fill:'none', stroke:'#4a8cc2', 'stroke-width':2.4, 'stroke-linecap':'round', opacity:.6 })); });
     var n = el('g', { id:'flatNames' }); g.parentNode.insertBefore(n, document.getElementById('fronts'));
@@ -11751,6 +11751,13 @@ var GL_ARROW_FS='#version 300 es\nprecision highp float;precision highp int;\n'+
 'float a=fi+(1.-fi)*ed,al=a+(1.-a)*g;if(al<.004)discard;'+
 'vec3 k=(uC.rgb*fi+vec3(.024,.047,.086)*(1.-fi)*ed+vec3(1.,.886,.627)*(1.-a)*g)/al;o=vec4(k,al*uC.a*f);}':'float hw=3.6*(8.6-vUV.y)/10.2;float a=smoothstep(1.,.62,abs(vUV.x)/max(hw,.02))*smoothstep(8.6,7.3,vUV.y);'+
 'vec3 g=mix(uC.rgb,vec3(.898,.725,.298),.26);vec3 k=g*g*a*.62*uC.a*f;o=vec4(k,0.);}');
+/* globe.cuts {지역:[[경도,위도,경도,위도,폭°], … 4개까지]}: 자료가 끝나는 선(국경이 아닌 곳)으로 갈수록 영토색과 경계선을 옅게 해, 자른 직선이 보이지 않게 한다(끝은 잡음으로 흩는다). 적지 않은 편은 셰이더가 예전 그대로다 */
+var CUTS=EPG.cuts||null, CUT_GL='uniform vec4 uCutA,uCutB,uCutC,uCutD,uCutW;float cut1(vec2 L,vec4 s,float w,float q){if(w<=0.)return 1.;vec2 k=vec2(cos(radians(L.y)),1.),p=(L-s.xy)*k,d=(s.zw-s.xy)*k;return smoothstep(.06+q,1.,length(p-d*clamp(dot(p,d)/(dot(d,d)+1e-6),0.,1.))/w);}'+
+'float cutK(vec2 L,float q){return min(min(cut1(L,uCutA,uCutW.x,q),cut1(L,uCutB,uCutW.y,q)),min(cut1(L,uCutC,uCutW.z,q),cut1(L,uCutD,uCutW.w,q)));}\n';
+function cutTerr(f){ return CUTS?f.replace('void main(){',CUT_GL+'void main(){').replace('o=vec4((k*uLit+gw)*al,al);','if(uCutW.x>0.)al*=pow(cutK(vL,.62*smoothstep(.25,.72,vn(P*13.)*.65+vn(P*31.)*.35)),1.7);o=vec4((k*uLit+gw)*al,al);'):f; }
+function cutRibV(f){ return CUTS?f.replace('out float vX;','out vec3 vG;out float vX;').replace('void main(){','void main(){vG=aC;'):f; }
+function cutRibF(f){ return CUTS?f.replace('in float vX;','in vec3 vG;in float vX;').replace('void main(){',CUT_GL+'void main(){').replace('a*=uC.a;','a*=uC.a;if(uCutW.x>0.){vec3 g=normalize(vG);a*=pow(cutK(degrees(vec2(atan(g.x,g.z),asin(clamp(g.y,-1.,1.)))),.45),1.7);}'):f; }
+function cutSet(nm){ if(!CUTS) return; var c=nm&&CUTS[nm]||[], w=[0,0,0,0]; ['uCutA','uCutB','uCutC','uCutD'].forEach(function(u,i){ var q=c[i]; set(u,q?q.slice(0,4):[0,0,0,0]); if(q) w[i]=q[4]; }); set('uCutW',w); }
 /* 영토 채움 — discovery-3d terr 의 정적 버전(점화 파동·점령 전환 없음) */
 function CAMU2(){ return DSH.CAMU.replace('uniform vec2 uTan;uniform float uT;','uniform vec2 uTan,uHf;uniform float uT,uWt;'); }
 function D_TERR_VS(){ return DSH.HEAD+CAMU2()+'layout(location=0)in vec2 a;out vec2 vL;void main(){vL=a;gl_Position=proj(sph(a));}'; }
@@ -11895,9 +11902,9 @@ function programs2(){
   /* 가까운 무대에서는 상세 음영이 있으므로 음영을 죽이지 않는다. 광역 그림(약 20km 간격)의 얼룩은 줄인다 */
   function closeUp(s){ return !CL&&!QUIET?s:s.replace('gain*=mix(.70,1.,smoothstep(.18,.60,length(uE)-1.))*mix(.22,1.,smoothstep(.04,.17,length(uE)-1.));','gain*=mix(.70,1.05,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.04)/4.));').replace('float near=mix(.55,1.,smoothstep(.05,.40,length(uE)-1.));','float near=mix(.16,1.,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.10)/3.6));'); }
   ['sky','land','cloud','atm','ship','wake','glow','copy'].forEach(function(k){ n[k]=program(S[k][0],closeUp(S[k][1]),k); });
-  n.terr=program(D_TERR_VS(), qs(GX.terr(closeUp(makeTerrFS()))), 'terr');
+  n.terr=program(D_TERR_VS(), cutTerr(qs(GX.terr(closeUp(makeTerrFS())))), 'terr');
   if(RVG){ n.rglow=program(GL_RIV_VS, GL_RGLOW_FS, 'rglow'); n.rcore=program(GL_RIV_VS, GL_RCORE_FS, 'rcore'); } if(MON){ n.mon=program(GL_MON_VS, GL_MON_FS, 'mon'); n.mdisc=program(GL_MDISC_VS, GL_MDISC_FS, 'mdisc'); }
-  n.rline=program(GL_RIB_VS, GL_RLINE_FS, 'rline'); n.lane=program(GL_RIB_VS, GL_LANE_FS, 'lane'); n.arrow=program(GL_ARROW_VS, GL_ARROW_FS, 'arrow');
+  n.rline=program(cutRibV(GL_RIB_VS), cutRibF(GL_RLINE_FS), 'rline'); n.lane=program(GL_RIB_VS, GL_LANE_FS, 'lane'); n.arrow=program(GL_ARROW_VS, GL_ARROW_FS, 'arrow');
   n.unit=program(U_VS(),U_FS(),'unit');
   n.post=program(DSH.VQ, POST_FS(), 'post'); n.flat2=program(DSH.SH.flat2[0], DSH.SH.flat2[1], 'flat2'); n.blur=program(DSH.SH.blur[0], DSH.SH.blur[1], 'blur');
   PR=n; if(old) Object.keys(old).forEach(function(k){ try{ gl.deleteProgram(old[k].p); }catch(e){} });
@@ -12191,7 +12198,7 @@ if(TL){
     set('uC0',[st.c0[0],st.c0[1],st.c0[2],al_]);
     set('uC1',[st.c1[0],st.c1[1],st.c1[2],WAR?.42:st.mix]);
     set('uC2',[WAR?.32:st.mottle*(QUIET?.25:1), (sgR&&sgR.c0&&sgR.hatch!=null?sgR.hatch:st.hatch)?1:0, 0, 0]);
-    bindLand2(rb.fill2); gl.drawArrays(gl.TRIANGLES, 0, rb.fillN);
+    cutSet(rr.name); bindLand2(rb.fill2); gl.drawArrays(gl.TRIANGLES, 0, rb.fillN);
   }
   /* v2 order: clouds and haze lie UNDER borders, coast, treaty lines, hulls and every name */
   gl.bindVertexArray(emptyVAO); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
@@ -12238,9 +12245,10 @@ if(TL){
     var bn=useDash?rb.border2N:rb.borderN; if(!bn) continue;
     var ew=QUIET?GX.ATLAS.quiet.px:st.bw*GX.ATLAS.edge; set('uWidth', ew*wpp); set('uPx', ew); set('uDash', 0);
     set('uC', QUIET?GX.quietEdge(st.line):GX.edge(st.line));
-    bindRib(useDash?rb.border2:rb.border); gl.drawArrays(gl.TRIANGLES, 0, bn);
+    cutSet(rr.name); bindRib(useDash?rb.border2:rb.border); gl.drawArrays(gl.TRIANGLES, 0, bn);
     if(rb.inner.length){ var me=sideOf(i,rr.name); rb.inner.forEach(function(q){ if(q.n&&sideOf(i,q.to)!==me){ bindRib(q.b); gl.drawArrays(gl.TRIANGLES, 0, q.n); } }); }
   }
+  cutSet();
   /* 4) 해안선 — discovery-3d 의 따뜻한 흙빛 헤어라인 */
   if(!DBG.noCoast){ var cw_=QUIET?GX.ATLAS.quiet.px:1.15, cc_=GX.ATLAS.coast; set('uWidth', cw_*wpp); set('uPx', cw_); set('uDash', 0); set('uC', QUIET?[cc_[0],cc_[1],cc_[2],cc_[3]*GX.ATLAS.quiet.coast]:cc_);
   bindRib(B.coast); gl.drawArrays(gl.TRIANGLES, 0, B.coastN); }
