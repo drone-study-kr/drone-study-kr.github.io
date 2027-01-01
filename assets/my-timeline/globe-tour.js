@@ -94,14 +94,14 @@
   /* tau → 카메라 · 해 · 보이는 사건(card) · 도착한 사건(reach) */
   function at(x) {
     var i = idx(x), o = list[i], p = list[i - 1], k = soft((x - o.s) / (o.a - o.s)), h = high();
-    if (!p) return { la: o.la * (0.55 + 0.45 * k), lo: o.lo - 38 * (1 - k), D: h + 1.5 * (1 - k), T: o.T, veil: 1, card: 0, reach: x >= o.a - 0.3 ? 0 : -1 };
+    if (!p) return { la: o.la * (0.55 + 0.45 * k), lo: o.lo - 38 * (1 - k), D: h + 1.5 * (1 - k), T: o.T, veil: 1, s0: o.T, sk: 1, card: 0, reach: x >= o.a - 0.3 ? 0 : -1 };
     var y = years(p.T, o.T, k);
-    return { la: p.la + (o.la - p.la) * k, lo: p.lo + (o.lo - p.lo) * k, D: h + o.rise * 16 * k * k * (1 - k) * (1 - k), T: y[0], veil: y[1], card: k >= 0.5 ? i : i - 1, reach: x >= o.a - 0.3 ? i : i - 1 };
+    return { la: p.la + (o.la - p.la) * k, lo: p.lo + (o.lo - p.lo) * k, D: h + o.rise * 16 * k * k * (1 - k) * (1 - k), T: y[0], veil: y[1], s0: p.T, sk: soft((k - 0.45) / 0.5), card: k >= 0.5 ? i : i - 1, reach: x >= o.a - 0.3 ? i : i - 1 };
   }
   function now() {
     if (!hop) return at(tau);
     var o = list[hop.j], f = hop.from, k = soft(hop.t / hop.d), c = k * (1 - k), y = years(f.T, o.T, k);
-    return { la: f.la + (o.la - f.la) * k, lo: f.lo + (o.lo - f.lo) * k, D: f.D + (high() - f.D) * k + hop.rise * 16 * c * c, T: y[0], veil: k < 0.5 ? Math.min(f.veil, y[1]) : y[1], card: hop.j, reach: k > 0.94 ? hop.j : Math.min(hop.j - 1, hop.reach) };
+    return { la: f.la + (o.la - f.la) * k, lo: f.lo + (o.lo - f.lo) * k, D: f.D + (high() - f.D) * k + hop.rise * 16 * c * c, T: y[0], veil: k < 0.5 ? Math.min(f.veil, y[1]) : y[1], s0: f.T, sk: soft((k - 0.45) / 0.5), card: hop.j, reach: k > 0.94 ? hop.j : Math.min(hop.j - 1, hop.reach) };
   }
   /* ◀ ▶: 지금 자리에서 그 사건으로 날아간다. 재생 중이면 도착한 뒤 이어서 재생한다 */
   function go(d) {
@@ -146,7 +146,7 @@
   }
   function draw(dt) {
     dirty = false; level(dt); var n = now();
-    pose = [n.la + lift + 0.5 * Math.sin(drift * 0.27), n.lo + 1.3 * Math.sin(drift * 0.19), n.D + 0.02 * Math.sin(drift * 0.31)]; filmT = n.T; veil = n.veil; ui.names.style.opacity = veil;
+    pose = [n.la + lift + 0.5 * Math.sin(drift * 0.27), n.lo + 1.3 * Math.sin(drift * 0.19), n.D + 0.02 * Math.sin(drift * 0.31)]; filmT = n.T; veil = n.veil; W.USHELL.settle = [n.s0 + 1e-6, n.sk];   /* 본편의 영토는 바뀐 뒤 1.3초(필름 시각)에 걸쳐 옮겨 간다. 재생은 해가 멈춰 있어 중간에서 굳으므로(기원전 1000년에 앞 왕조의 땅이 갈색 얼룩으로 남던 것) 도착할 때까지 전환을 마친다 */ ui.names.style.opacity = veil;
     mine = true; try { raw.seek(filmT); } finally { mine = false; }
     words(n.card); marks(n.reach, n.card === n.reach);
     var k = total ? tau / total : 0; if (hop) k = list[hop.j].a / total;
@@ -189,17 +189,19 @@
   /* 큰 연도 자리에는 첫 날짜만 적는다. 연도 글이 문장처럼 긴 사건이 있다(전문은 설명 창과 핀 이름표에 있다) */
   function brief(s) { var m = s.length > (li() === 1 ? 26 : 17) && /^(?:(?:기원전|紀元前|西元前|公元前)\s*)?\d{1,4}\s*[년年](?:\s*\d{1,2}\s*[월月])?(?:\s*\d{1,2}\s*[일日])?|^(?:c\. )?(?:[A-Z][a-z]{2,8}\.?(?: \d{1,2},)? )?\d{3,4}(?: BC)?/.exec(s); return m ? m[0].trim() : s; }
   function when(s) { return s.replace(/\s*[(（][^()（）]*[)）]/g, '').trim() || s; }
-  /* 연도 글에서 해만 크게: 첫 숫자와 세 자리 이상의 숫자. 나머지(월 · 세기 · 기원전)는 작은 글자로 이어 쓴다 */
+  /* 연도 글에서 해만 크게. 글꼴은 한 가지, 띄어쓰기는 원문 그대로다.
+     세기로 적은 때(기원전 10세기~기원전 4세기경)는 한 숫자만 키우지 않고 줄 전체를 같은 크기로 적는다 */
+  function age(s) { return /세기|世紀|世纪|centur/i.test(s); }
   function big(s) {
-    var first = true, out = [], box = D.createDocumentFragment();
-    s.split(/(\d[\d,]*)/).forEach(function (x) { var n = /^\d/.test(x) && (first || x.length > 2), z = out[out.length - 1]; if (!x) return; if (n) first = false; if (!n && z && !z[0]) z[1] += x; else out.push([n, x]); });
-    out.forEach(function (x) { var e = el(x[0] ? 'b' : 'span'); e.textContent = x[1].trim(); box.appendChild(e); }); return box;
+    var first = true, box = D.createDocumentFragment(), all = age(s);
+    s.split(/(\d[\d,]*)/).forEach(function (x) { var n = !all && /^\d/.test(x) && (first || x.length > 2); if (!x) return; if (n) { first = false; var e = el('b'); e.textContent = x; box.appendChild(e); } else box.appendChild(D.createTextNode(x)); });
+    return box;
   }
   function words(i) {
     var l = li(), key = l + '|' + i; if (key === drawn || !texts[l]) { film(i); return; } drawn = key; shown = i;
     var r = row(i), e = data.ev[list[i].id], y = when(r[1]);
     ui.era.textContent = data.eras[e[2]][l]; ui.era.style.setProperty('--g', data.genres[e[1]]);
-    ui.y.textContent = ''; var z = brief(y); ui.y.appendChild(big(z)); ui.yr.setAttribute('data-n', z.length > (l === 1 ? 20 : 13) ? 'l' : 's');
+    ui.y.textContent = ''; var z = brief(y); ui.y.appendChild(big(z)); ui.yr.setAttribute('data-n', age(z) ? 'c' : z.length > (l === 1 ? 20 : 13) ? 'l' : 's');
     ui.n.textContent = (i + 1) + ' / ' + list.length;
     ui.bar.setAttribute('aria-valuenow', i + 1); ui.bar.setAttribute('aria-valuetext', (i + 1) + ' / ' + list.length + ' ' + y + ' ' + r[0]);
     ends(i); film(i);
@@ -222,10 +224,20 @@
     for (; k < pins.length; k++) pins[k].style.visibility = 'hidden';
     if (reach < 0) ui.lab.style.visibility = 'hidden';
   }
+  /* 이름표가 비켜야 하는 것들의 자리. 0.3초에 한 번만 잰다 */
+  var wall = [], wallT = 0;
+  function walls() {
+    var c = $('#uwb .uwb-chip'); if (c && !c._gt && W.ResizeObserver) { c._gt = new ResizeObserver(function () { wallT = 0; dirty = true; }); c._gt.observe(c); }   /* 설명 창이 늦게 커지면 이름표를 다시 앉힌다 */
+    var n = performance.now(); if (n - wallT < 300) return wall; wallT = n;
+    return wall = ['#brand', '#gtYr', '#ctl', '#bar', '#uwb .uwb-chip', '#uwb .uwb-pocket', '#view', '.usn-find-b', '.usn-gear-b', '.usn-wm'].map($).filter(function (e) { return e && e.getClientRects().length; }).map(function (e) { var r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }).filter(function (r) { return r[2] - r[0] > 1; });
+  }
   function label(i, v, a, w, h) {
     var L = ui.lab, key = li() + '|' + i;
     if (lab !== key && texts[li()]) { lab = key; var r = row(i); L.firstChild.textContent = when(r[1]); L.lastChild.textContent = r[0]; L._w = L.offsetWidth; L._h = L.offsetHeight; L.classList.remove('is-in'); void L.offsetWidth; L.classList.add('is-in'); }
-    var x = clamp(v[0] - L._w / 2, 8, Math.max(8, w - L._w - 8)), y = v[1] - L._h - 18; if (y < 64) y = v[1] + 18;
+    /* 이름표 자리: 핀 위 → 아래 → 오른쪽 → 왼쪽. 머리글 · 연도 · 설명 창 · 조작 줄과 겹치지 않는 첫 자리에 앉고, 모두 막히면 잠시 감춘다(연도와 제목은 설명 창에도 있다) */
+    var X = function (q) { return clamp(q, 8, Math.max(8, w - L._w - 8)); }, top = h <= 480 ? 50 : 64, q = [[X(v[0] - L._w / 2), v[1] - L._h - 18], [X(v[0] - L._w / 2), v[1] + 18], [v[0] + 20, v[1] - L._h / 2], [v[0] - L._w - 20, v[1] - L._h / 2]].filter(function (c) {
+      return c[0] >= 7 && c[0] + L._w <= w - 7 && c[1] >= top && c[1] + L._h <= h - 8 && !walls().some(function (r) { return c[0] < r[2] + 4 && c[0] + L._w > r[0] - 4 && c[1] < r[3] + 4 && c[1] + L._h > r[1] - 4; });
+    })[0], x = q ? q[0] : -999, y = q ? q[1] : -999; if (!q) a = 0;
     L.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; L.style.opacity = a.toFixed(2); if (v[0] < 0 || v[0] > w || v[1] < 0 || v[1] > h) a = 0; L.style.visibility = a > 0.02 ? 'visible' : 'hidden';
     /* 나라 이름이 핀 이름과 겹치면 나라 이름을 잠시 감춘다. 엔진이 다음 장에 자리를 새로 잡는다 */
     if (a > 0.02) [].forEach.call(D.querySelectorAll('#labels button'), function (b) {
@@ -296,7 +308,7 @@
   }
   function leave() {
     if (!on) return; on = false; playing = false; cancelAnimationFrame(raf); fl.forEach(function (f) { f.stop(); });
-    G.state = raw.state; G.play = raw.play; G.pause = raw.pause; E.render = raw.render; W.USHELL.pose = raw.pose; E.setScale(1);
+    W.USHELL.settle = null; G.state = raw.state; G.play = raw.play; G.pause = raw.pause; E.render = raw.render; W.USHELL.pose = raw.pose; E.setScale(1);
     lent.forEach(function (f) { f(); }); lent = []; if (keep.fixed) W.USHELL.auto = false; R.classList.remove('usn-pin'); veil = 1; ui.names.style.opacity = '';
     ['ev', 'route', 'cloud'].forEach(function (k) { G.layers[k] = keep[k]; var q = $('#menu input[name="' + k + '"]'); if (q) q.checked = !!keep[k]; });
     ui.play.onclick = keep.click[0]; ui.prev.onclick = keep.click[1]; ui.next.onclick = keep.click[2];
@@ -349,13 +361,14 @@
     '#gtLab{position:absolute;left:0;top:0;z-index:2;width:max-content;max-width:min(250px,calc(100vw - 32px));padding:6px 11px 7px;border-radius:10px;background:rgba(8,16,30,.86);color:#F7F3EA;text-align:center;visibility:hidden}',
     '#gtLab small{display:block;font-size:12px;line-height:1.35;color:var(--usn-accent,#F4C95D);font-weight:600;font-variant-numeric:tabular-nums}#gtLab b{display:block;font-size:15px;line-height:1.35;font-weight:700;text-wrap:balance}#gtLab.is-in>*{animation:gt-in .35s ease-out}@keyframes gt-in{from{opacity:0}}',
     '#gtYr{position:relative}#gtEra{display:flex;align-items:center;gap:7px;font-size:14.5px;line-height:20px;font-weight:600;color:#E6EAF0}#gtEra::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--g)}',
-    'html.gt-on #year{white-space:normal;max-width:min(560px,calc(100vw - 40px))}#gtY{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px;color:#F3F1EA;font-size:21px;line-height:1.15;font-weight:500}#gtY>*{min-width:0}#gtY b{font:400 76px/1.06 "NU",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}#gtYr[data-n=l] #gtY{font-size:18px}#gtYr[data-n=l] #gtY b{font-size:48px}',
-    '@media(max-width:759px) and (max-aspect-ratio:1/1){#gtY{font-size:17px}#gtY b{font-size:48px}#gtYr[data-n=l] #gtY{font-size:15px}#gtYr[data-n=l] #gtY b{font-size:34px}#gtEra{font-size:13.5px;line-height:18px}}',
+    'html.gt-on #year{white-space:normal;max-width:min(560px,calc(100vw - 40px))}#gtY{color:#F3F1EA;font-size:22px;line-height:1.12;font-weight:600;letter-spacing:-.01em;word-break:keep-all;text-wrap:balance;text-shadow:0 1px 6px rgba(1,4,12,.7)}#gtY b{font-size:2.5em;line-height:1;font-weight:650;letter-spacing:-.025em;font-variant-numeric:lining-nums}#gtYr[data-n=l] #gtY b{font-size:1.9em}#gtYr[data-n=c] #gtY{margin-top:3px;font-size:30px;line-height:1.25}',
+    '@media(max-width:759px) and (max-aspect-ratio:1/1){#gtY{font-size:18px}#gtYr[data-n=l] #gtY{font-size:16px}#gtYr[data-n=c] #gtY{font-size:22px}#gtEra{font-size:13.5px;line-height:18px}}',
     
     'html.gt-on #brand{max-width:calc(100vw - 152px)}html.gt-on #t1{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;font-weight:700;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}#gtInfo{margin-top:2px;font-size:12.5px;line-height:17px;color:#C3CCD8;text-shadow:0 1px 4px #000}',
     /* 낮은 가로 화면: 머리글과 설명 창 사이가 좁아 시대는 설명 창에만 적고 제목은 한 줄 */
-    '@media(max-height:480px) and (min-aspect-ratio:1/1){#gtEra{display:none}#gtY{font-size:14px}#gtY b{font-size:30px;line-height:1}#gtYr[data-n=l] #gtY{font-size:12px;line-height:1.05;column-gap:4px}#gtYr[data-n=l] #gtY b{font-size:20px}html.gt-on #year{max-width:46vw}html.gt-on #t1{-webkit-line-clamp:1}#gtInfo{margin-top:0;font-size:12px;line-height:15px}}',
-    'html.gt-on.usn-pin #view{display:none!important}@media(max-width:759px) and (max-aspect-ratio:1/1){html.gt-on #view{top:92px!important}}',
+    '@media(max-height:480px) and (min-aspect-ratio:1/1){#gtEra{display:none}#gtY{font-size:14px}#gtY b{font-size:2.1em}#gtYr[data-n=l] #gtY{font-size:12.5px;line-height:1.1}#gtYr[data-n=l] #gtY b{font-size:1.55em}#gtYr[data-n=c] #gtY{font-size:15px;line-height:1.2}html.gt-on #year{max-width:46vw}html.gt-on #t1{-webkit-line-clamp:1}#gtInfo{margin-top:0;font-size:12px;line-height:15px}}',
+    'html.gt-on.usn-pin #view{display:none!important}',
+    '@media(max-height:480px) and (min-aspect-ratio:1/1){#gtLab{max-width:min(360px,46vw)}}',
     /* 막대: 본편 막대(#bar)의 자리를 그대로 쓴다 */
     '#gtBar{position:absolute;inset:0;cursor:pointer;outline-offset:6px}#gtBar u{position:absolute;left:0;right:0;bottom:2px;height:3px;border-radius:2px;background:rgba(255,255,255,.22)}#gtBar .gt-go{right:auto;width:var(--k,0%);background:var(--usn-accent,#F4C95D)}#gtBar em i{position:absolute;bottom:2px;width:2px;height:10px;margin-left:-1px;border-radius:1px;background:rgba(255,255,255,.62)}#gtBar s{position:absolute;left:var(--k,0%);bottom:-3px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 3.5px var(--usn-accent,#F4C95D)}#gtBar>*{pointer-events:none}#gtBar>.utf-pad{pointer-events:auto}#gtBar>.utf-pad.off{pointer-events:none}',
     /* 단추 줄: [▶] [◀ 이전 | n / N | 다음 ▶] [1.0×] */

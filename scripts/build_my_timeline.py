@@ -44,6 +44,8 @@ ORDER = {'hj1a': -1000, 'hj1b': -400, 'hj1c': -399, 'hj2b': -190, 'hj2c': -180, 
 # 지구본 재생(assets/my-timeline/globe-tour.js)이 쓰는 좌표 [경도, 위도]. 핀의 ll 과 허브 사건의 좌표를 그대로 읽는다.
 # 좌표가 없는 핀은 그 편의 대표 좌표로 세우고 끝에 1 을 붙인다(화면에 '대표 위치'라고 적힌다). 여기에도 없으면 좌표 없이 두고, 지구본은 그 사건을 건너뛰며 몇 건인지 알린다
 REP = {'history': [127.8, 36.4], 'roman-empire': [12.49, 41.89], 'bible': [35.23, 31.78], 'crusades': [35.23, 31.78]}
+# 지도에서 이웃 핀과 겹치지 않게 비켜 세운 핀은 지구본에서 실제 자리에 세운다. 값은 지구 타임머신의 같은 사건(베이 함락)과 같다(T09)
+REAL = {'rs1b': [12.4, 42.02]}                            # 베이: 지도 핀 [10.7, 42.9]은 엘바섬 쪽 해안이라 실제 자리에서 170km 떨어져 있다
 SHORT = {'ts9d'}                                         # 날짜만 있고 해가 없는 글은 핀의 짧은 연도를 쓴다
 
 # 허브 사건: (번호, 연도 글, 제목, 장르, 줄 값, 같은 사건인 지도 핀 또는 '', en, ja, zh-TW, zh-CN)
@@ -313,7 +315,7 @@ def build():
                 if o is None:
                     raise SystemExit('ORDER 에 줄 세우는 값이 필요합니다: %s %s' % (i, p['name']))
                 era = (PIN_ERA.get(i) or HIST_ERA.get(sc['no'], 'k3')) if folder == 'history' else world_era(o)
-                ev[i] = [o, g.pop(p['id'], base), era, sc['no']] + place(p.get('ll'), folder)
+                ev[i] = [o, g.pop(p['id'], base), era, sc['no']] + place(REAL.get(i) or p.get('ll'), folder)
                 for l in LANGS:
                     if l == 'ko':
                         x = p
