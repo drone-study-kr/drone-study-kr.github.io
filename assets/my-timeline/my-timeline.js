@@ -364,5 +364,5 @@
   label();
   if (W.MutationObserver) new MutationObserver(function () { label(); stars(); if (isOpen()) draw(); }).observe(R, { attributes: true, attributeFilter: ['data-lang'] });
   W.UsanMyTimeline = { open: open, close: close, ids: function () { return my.ids.slice(); } };
-  if (!fromHash() && mine()) show('mine');
+  fromHash();
 })();
