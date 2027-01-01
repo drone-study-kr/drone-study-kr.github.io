@@ -3652,13 +3652,6 @@ html body #growthModal .gi-date{ font-size:10.5px; font-weight:800; color:var(--
 html body #growthModal .gi-ver{ display:inline-flex; align-items:center; height:19px; padding:0 7px; border-radius:999px; background:#0E1E36; color:#F4D488; font-size:10px; font-weight:900; letter-spacing:.02em; font-variant-numeric:tabular-nums; white-space:nowrap; }
 html body #growthModal .gi-title{ margin:4px 0 2px; font-size:14.5px; font-weight:900; letter-spacing:-.02em; line-height:1.35; color:var(--ink); }
 html body #growthModal .gi-desc{ margin:0; font-size:12px; font-weight:600; line-height:1.6; color:var(--ink2,var(--ink)); letter-spacing:-.015em; word-break:keep-all; overflow-wrap:anywhere; }
-/* 2027-01-01 글 마일스톤 — 그림 없이 항목만 (제목 줄 + 설명), 색과 글자 크기는 .gi-desc 와 같다 */
-html body #growthModal .ms-list{ margin-top:18px; }
-html body #growthModal .gi-pts{ list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
-html body #growthModal .gi-pts li{ position:relative; margin:0; padding:0 0 0 11px; font-size:12px; font-weight:600; line-height:1.6; color:var(--ink2,var(--ink)); letter-spacing:-.015em; word-break:keep-all; overflow-wrap:anywhere; }
-html body #growthModal .gi-pts li::before{ content:""; position:absolute; left:0; top:7.5px; width:4px; height:4px; border-radius:50%; background:#D9A726; }
-html body #growthModal .gi-pts b{ display:block; font-weight:900; color:var(--ink); }
-html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthModal .gi-pts li{ letter-spacing:0; word-break:normal; line-break:strict; }
 html body #growthModal .gi-fig{ margin:8px 0 0; border-radius:12px; overflow:hidden; border:1px solid var(--line); background:var(--soft); }
 html body #growthModal .gi-fig img{ display:block; width:100%; height:auto; }
 html body #growthModal .gi-fig figcaption{ display:block; padding:6px 9px; font-size:10px; font-weight:700; color:var(--muted); letter-spacing:-.01em; line-height:1.4; border-top:1px solid var(--line); background:var(--card); }
@@ -3681,6 +3674,7 @@ html body #growthModal .growth-chapter:first-of-type .gc-head{ margin-top:2px; }
 html body #growthModal .gc-no{ font-family:var(--serif,Georgia,"Times New Roman",serif); font-size:15px; font-weight:700; color:#9A6A12; font-variant-numeric:tabular-nums; line-height:1; }
 html body #growthModal .gc-name{ font-size:12.5px; font-weight:900; letter-spacing:-.02em; color:var(--ink); }
 html body #growthModal .gc-en{ margin-left:auto; font-size:8px; font-weight:800; letter-spacing:.13em; color:var(--muted); white-space:nowrap; }
+html body #growthModal[data-gtab="new"] .growth-chapter:not([data-pillar="new"]),
 html body #growthModal[data-gtab="engine"] .growth-chapter:not([data-pillar="engine"]),
 html body #growthModal[data-gtab="main"] .growth-chapter:not([data-pillar="main"]),
 html body #growthModal[data-gtab="map"] .growth-chapter:not([data-pillar="map"]){ display:none; }
@@ -4440,7 +4434,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
             <button type="button" class="tp-growth" id="growthOpen" aria-haspopup="dialog" aria-controls="growthModal">
               <span class="tp-growth-ico" aria-hidden="true"><svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect x="1" y="2" width="9" height="3.2" rx="1.2" fill="#E06D53"/><rect x="6" y="6.4" width="10" height="3.2" rx="1.2" fill="#D9A043"/><rect x="11" y="10.8" width="10" height="3.2" rx="1.2" fill="#4E90C8"/><rect x="16" y="15.2" width="11" height="3.2" rx="1.2" fill="#5BAE7F"/></svg></span>
               <span class="tp-growth-lbl" id="growthLbl">우산노트의 성장 과정</span>
-              <span class="tp-growth-ver" id="growthVer">2D → V2.1</span>
+              <span class="tp-growth-ver" id="growthVer">2D → 3D</span>
               <span class="tp-growth-arr" aria-hidden="true">→</span>
             </button>
             <div class="tp-about-row">
@@ -5633,67 +5627,51 @@ html:not([data-theme="dark"]) nav.gnav.subtabs > .subtab[data-sub="museum"]:not(
     <div class="about-acts">
       <button type="button" class="about-growth-btn" id="aboutGrowthBtn" aria-haspopup="dialog" aria-controls="growthModal">
         <span class="ag-b1" id="aboutGrowthLbl">우산노트의 성장 과정</span>
-        <span class="ag-b2"><svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect x="1" y="2" width="9" height="3.2" rx="1.2" fill="#E06D53"/><rect x="6" y="6.4" width="10" height="3.2" rx="1.2" fill="#D9A043"/><rect x="11" y="10.8" width="10" height="3.2" rx="1.2" fill="#4E90C8"/><rect x="16" y="15.2" width="11" height="3.2" rx="1.2" fill="#5BAE7F"/></svg><span id="aboutGrowthSub">2D → 3D V2.1 그래픽 발전사 →</span></span>
+        <span class="ag-b2"><svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect x="1" y="2" width="9" height="3.2" rx="1.2" fill="#E06D53"/><rect x="6" y="6.4" width="10" height="3.2" rx="1.2" fill="#D9A043"/><rect x="11" y="10.8" width="10" height="3.2" rx="1.2" fill="#4E90C8"/><rect x="16" y="15.2" width="11" height="3.2" rx="1.2" fill="#5BAE7F"/></svg><span id="aboutGrowthSub">사진으로 보는 이전과 이후 →</span></span>
       </button>
       <button type="button" class="btn primary about-ok" id="aboutOk" data-astra="aboutOk">닫기</button>
     </div>
   </div>
 </div>
 
-<style id="usan-growth-5stage-1230">
-/* ═══ 2026-12-30 성장 과정 · 01 그래픽 엔진 — 세로 1단 5단계 큰 사진 + 짧은 라벨(5개국어) ═══
-   · 사진 1장 = 한 세대, 전폭 3:2 큰 그림 (좌우 2장 나란히 → 세로 1단)
-   · 라벨은 이미지 위 알약(HTML) — 그림 안에 글자를 굽지 않는다(모든 언어에서 동일)
-   · 단계당 한 줄 설명만 유지(여러 문장 설명 제거) */
-html body #growthModal .eng-list{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:18px; }
-html body #growthModal .eng-list .growth-item{ display:block; }
-html body #growthModal .eng-list .gi-rail{ display:none; }
-html body #growthModal .eng-list .gi-body{ padding:0; }
-html body #growthModal .eng-stage{ position:relative; margin:0; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#071223; box-shadow:0 2px 10px rgba(16,30,52,.10); }
-html body #growthModal .eng-stage img{ display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
-html body #growthModal .eng-pill{ position:absolute; left:9px; top:9px; display:inline-flex; align-items:center; gap:6px; height:26px; padding:0 11px; border-radius:999px; background:rgba(8,18,32,.76); color:#F4D488; font-size:11.5px; font-weight:900; letter-spacing:-.01em; line-height:1; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.30); -webkit-backdrop-filter:saturate(140%) blur(6px); backdrop-filter:saturate(140%) blur(6px); }
-html body #growthModal .eng-pill .ep-n{ font-variant-numeric:tabular-nums; font-size:10px; font-weight:900; color:#E7DCC6; opacity:.88; }
-html body #growthModal .eng-note{ display:flex; align-items:center; gap:6px; margin:8px 2px 0; font-size:12px; font-weight:700; line-height:1.45; color:var(--muted); letter-spacing:-.015em; word-break:keep-all; overflow-wrap:anywhere; }
-html body #growthModal .eng-note::before{ content:""; flex:0 0 auto; width:14px; height:2px; border-radius:2px; background:linear-gradient(90deg,#D9A726,rgba(217,167,38,.15)); }
-@media (max-width:380px){ html body #growthModal .eng-list{ gap:15px; } html body #growthModal .eng-pill{ height:24px; padding:0 9px; font-size:11px; } html body #growthModal .eng-note{ font-size:11.5px; } }
-@media (min-width:640px){ html body #growthModal .eng-pill{ left:12px; top:12px; height:30px; padding:0 14px; font-size:13px; } html body #growthModal .eng-pill .ep-n{ font-size:11px; } html body #growthModal .eng-note{ font-size:13px; } }
-</style>
-<style id="usan-growth-process-1231">
-/* 2026-12-31 성장 과정 · 04 제작·검증 프로세스 변화 (BEFORE → AFTER) — 순수 HTML/CSS 카드, 5개국어
-   · 모바일: 세로 1열 스택  · 900px 이상: 가로 5단계 흐름
-   · 패널 자체가 딥 네이비라 밝은 테마·어두운 테마에서 같은 모습 */
-html body #growthModal .pr-panel{ margin:0 0 14px; padding:14px 12px 13px; border-radius:16px; border:1px solid #24405F; background:linear-gradient(168deg,#0E1E36 0%,#0A1729 62%,#0B2230 100%); color:#EEF3F8; }
-html body #growthModal .pr-head{ display:flex; align-items:center; flex-wrap:wrap; gap:4px 9px; margin:0 0 9px; }
-html body #growthModal .pr-tag{ display:inline-flex; align-items:center; height:21px; padding:0 9px; border-radius:999px; font-size:10px; font-weight:900; letter-spacing:.1em; line-height:1; white-space:nowrap; border:1px solid #4A617B; color:#B9C7D6; }
-html body #growthModal .pr-name{ font-size:13.5px; font-weight:800; line-height:1.35; letter-spacing:-.015em; color:#C6D2DE; }
-html body #growthModal .pr-after .pr-tag{ background:#D9A726; border-color:#D9A726; color:#0E1E36; }
-html body #growthModal .pr-after .pr-name{ color:#F4D488; }
-html body #growthModal .pr-flow{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
-html body #growthModal .pr-step{ position:relative; min-width:0; display:grid; grid-template-columns:24px minmax(0,1fr); align-items:center; column-gap:10px; min-height:44px; padding:8px 11px; box-sizing:border-box; border-radius:11px; border:1px dashed #3E546D; background:rgba(255,255,255,.03); }
-html body #growthModal .pr-after .pr-step{ border:1px solid #2C7F82; background:rgba(63,182,176,.10); }
-html body #growthModal .pr-no{ display:flex; align-items:center; justify-content:center; width:24px; height:24px; box-sizing:border-box; border-radius:50%; border:1.5px solid #5C738C; color:#B9C7D6; font-size:11.5px; font-weight:900; line-height:1; font-variant-numeric:tabular-nums; }
-html body #growthModal .pr-after .pr-no{ background:#0E1E36; border-color:#D9A726; color:#F4D488; }
-html body #growthModal .pr-tx{ min-width:0; font-size:13px; font-weight:700; line-height:1.4; letter-spacing:-.015em; color:#C6D2DE; word-break:keep-all; overflow-wrap:break-word; text-wrap:balance; }
-html body #growthModal .pr-after .pr-tx{ font-weight:800; color:#FFFFFF; }
-html body #growthModal .pr-spec{ display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
-html body #growthModal .pr-spec span{ display:inline-flex; align-items:center; min-height:19px; padding:0 7px; border-radius:6px; background:rgba(63,182,176,.20); color:#A5EAE4; font-size:11px; font-weight:800; line-height:1.2; letter-spacing:0; white-space:nowrap; font-variant-numeric:tabular-nums; }
-/* 단계 연결 화살표 — 글자 대신 CSS 도형 */
-html body #growthModal .pr-step + .pr-step::before{ content:""; position:absolute; left:50%; top:-10px; width:5px; height:5px; margin-left:-3px; border-right:1.5px solid #5C738C; border-bottom:1.5px solid #5C738C; transform:rotate(45deg); }
-html body #growthModal .pr-after .pr-step + .pr-step::before{ border-color:#3FB6B0; }
-html body #growthModal .pr-turn{ display:flex; align-items:center; gap:10px; margin:14px 0 13px; }
-html body #growthModal .pr-turn::before, html body #growthModal .pr-turn::after{ content:""; flex:1 1 0; height:1px; background:#2B4563; }
-html body #growthModal .pr-turn i{ display:block; width:9px; height:9px; margin-top:-5px; border-right:2px solid #D9A726; border-bottom:2px solid #D9A726; transform:rotate(45deg); }
-html body #growthModal .pr-foot{ margin:13px 0 0; padding:11px 0 0; border-top:1px solid #2B4563; font-size:12.5px; font-weight:700; line-height:1.5; letter-spacing:-.01em; text-align:center; color:#F4D488; word-break:keep-all; overflow-wrap:break-word; text-wrap:balance; }
-html[data-lang="en"] body #growthModal :is(.pr-name,.pr-tx,.pr-foot){ letter-spacing:0; }
-html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthModal :is(.pr-name,.pr-tx,.pr-foot){ letter-spacing:0; word-break:normal; line-break:strict; }
-/* PC — 가로 5단계가 읽히는 폭으로 카드를 넓힌다 */
-@media (min-width:900px){
+<style id="usan-growth-gallery">
+/* ═══ 2027-01-01 성장 과정 — 사진 갤러리 ═══
+   · 작품마다 이전 → 이후 사진 한 쌍 + 제목 + 쉬운 말 1~2줄. 개발 용어는 쓰지 않는다
+   · .ba = 겹친 두 장을 손잡이로 밀어 비교(--p 가 경계), .ba-2 = 나란히(휴대폰은 위아래), .ba-1 = 한 장
+   · 이전 · 이후 표시는 사진에 굽지 않고 글자로 얹는다(5개국어) */
+html body #growthModal .growth-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:22px; }
+html body #growthModal .growth-item{ display:block; min-width:0; }
+html body #growthModal .gi-title{ margin:10px 2px 3px; font-size:16px; line-height:1.35; word-break:keep-all; overflow-wrap:break-word; text-wrap:balance; }
+html body #growthModal .gi-desc{ margin:0 2px; font-size:13px; line-height:1.6; word-break:keep-all; overflow-wrap:break-word; }
+html body #growthModal .growth-hint{ margin:10px 0 16px; font-size:12px; font-weight:700; line-height:1.5; color:var(--muted); word-break:keep-all; }
+html body #growthModal .gi-see{ display:inline-flex; align-items:center; gap:5px; min-height:44px; margin:2px 2px 0; font-size:13px; font-weight:800; color:#9A6A12; text-decoration:underline; text-underline-offset:3px; }
+html[data-theme="dark"] body #growthModal .gi-see{ color:#F4D488; }
+html body #growthModal .growth-chapter + .growth-chapter .gc-head{ margin-top:30px; }
+html body #growthModal :is(.ba,.ba-1){ position:relative; margin:0; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#071223; box-shadow:0 4px 16px rgba(16,30,52,.16); }
+html body #growthModal .ba{ aspect-ratio:var(--r,4/3); touch-action:pan-y; cursor:ew-resize; -webkit-user-select:none; user-select:none; }
+html body #growthModal .ba img{ position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; pointer-events:none; }
+html body #growthModal .ba .ba-a{ clip-path:inset(0 0 0 var(--p,50%)); }
+html body #growthModal .ba-1 img{ display:block; width:100%; height:auto; }
+html body #growthModal .ba-2{ display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+html body #growthModal .ba-t{ position:absolute; top:8px; display:inline-flex; align-items:center; height:24px; padding:0 9px; border-radius:999px; font-size:11.5px; font-weight:900; line-height:1; white-space:nowrap; pointer-events:none; transition:opacity .2s; box-shadow:0 2px 8px rgba(0,0,0,.35); }
+html body #growthModal .ba-tb{ left:7px; background:rgba(8,18,32,.82); color:#E7EEF6; }
+html body #growthModal .ba-ta{ right:7px; background:#F4D488; color:#0E1E36; }
+html body #growthModal .ba.at-a .ba-tb, html body #growthModal .ba.at-b .ba-ta{ opacity:0; }
+html body #growthModal .ba-h{ position:absolute; top:0; bottom:0; left:var(--p,50%); width:2px; margin-left:-1px; background:#F4D488; box-shadow:0 0 8px rgba(0,0,0,.45); pointer-events:none; }
+html body #growthModal .ba-h svg{ position:absolute; left:50%; top:50%; width:36px; height:36px; margin:-18px 0 0 -18px; padding:8px; box-sizing:border-box; border-radius:50%; background:#F4D488; color:#0E1E36; box-shadow:0 2px 10px rgba(0,0,0,.45); }
+html body #growthModal .ba-r{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
+html body #growthModal .ba:has(.ba-r:focus-visible){ outline:3px solid #D9A726; outline-offset:2px; }
+html body #growthModal .gi-way{ padding:4px 14px 14px; border-radius:14px; background:var(--soft); border:1px solid var(--line); }
+html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthModal :is(.gi-title,.gi-desc,.growth-hint){ letter-spacing:0; word-break:normal; line-break:strict; }
+@media (min-width:640px){
   html body #growthModal .about-card.growth-card{ max-width:780px; padding:26px 26px 20px; }
-  html body #growthModal .pr-panel{ padding:18px 18px 16px; }
-  html body #growthModal .pr-flow{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; }
-  html body #growthModal .pr-step{ grid-template-columns:minmax(0,1fr); align-content:start; justify-items:center; row-gap:8px; padding:12px 8px 12px; text-align:center; }
-  html body #growthModal .pr-spec{ justify-content:center; }
-  html body #growthModal .pr-step + .pr-step::before{ left:-13px; top:50%; width:6px; height:6px; margin:-4px 0 0; transform:rotate(-45deg); }
+  html body #growthModal .ba-2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html body #growthModal .gi-title{ font-size:19px; }
+  html body #growthModal .gi-desc{ font-size:14px; }
+  html body #growthModal .ba-t{ top:12px; height:30px; padding:0 14px; font-size:13px; }
+  html body #growthModal .ba-tb{ left:12px; } html body #growthModal .ba-ta{ right:12px; }
+  html body #growthModal .growth-list:has(.ba[style*="520/600"]){ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 20px; }
+  html body #growthModal .growth-list:has(.ba[style*="520/600"]) .growth-item:nth-child(3){ grid-column:1 / -1; }
 }
 </style>
 <!-- 🏛 우산노트의 성장 과정 (그래픽 발전사) 연대기 모달 — 2026-12-30 3대 축 개편 (그래픽 엔진 · 메인 화면 · 지도 화면, 순수 그래픽·브랜드 시각 발전만) -->
@@ -5701,171 +5679,152 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   <div class="about-card growth-card">
     <button type="button" class="about-x" id="growthClose" aria-label="닫기">✕</button>
     <div class="growth-head">
-      <div class="growth-kick" id="growthKick">GRAPHIC ARCHIVE · 2026.12 – 2027.01</div>
+      <div class="growth-kick" id="growthKick">PHOTO ARCHIVE · 2026.12 – 2027.01</div>
       <h2 class="growth-title" id="growthTitle">우산노트의 성장 과정</h2>
-      <p class="growth-sub" id="growthSub">2D → 3D V2.1 · 그래픽 엔진 · 메인 화면 · 지도 화면</p>
+      <p class="growth-sub" id="growthSub">사진으로 보는 이전과 이후</p>
     </div>
-    <div class="g-tabs" role="group" aria-label="성장 과정 축 선택" id="growthTabs">
-      <button type="button" class="g-tab" data-gtab="all" aria-pressed="true"><span id="tb0">전체</span><span class="gt-n">11</span></button>
-      <button type="button" class="g-tab" data-gtab="engine" aria-pressed="false"><span id="tb1">그래픽 엔진</span><span class="gt-n">6</span></button>
-      <button type="button" class="g-tab" data-gtab="main" aria-pressed="false"><span id="tb2">메인 화면</span><span class="gt-n">3</span></button>
-      <button type="button" class="g-tab" data-gtab="map" aria-pressed="false"><span id="tb3">지도 화면</span><span class="gt-n">2</span></button>
+    <div class="g-tabs" role="group" aria-label="성장 과정 갈래 선택" id="growthTabs">
+      <button type="button" class="g-tab" data-gtab="all" aria-pressed="true"><span id="tb0">전체</span><span class="gt-n"></span></button>
+      <button type="button" class="g-tab" data-gtab="new" aria-pressed="false"><span data-gl="c0">새해의 변화</span><span class="gt-n"></span></button>
+      <button type="button" class="g-tab" data-gtab="engine" aria-pressed="false"><span data-gl="c1">3D 장면</span><span class="gt-n"></span></button>
+      <button type="button" class="g-tab" data-gtab="main" aria-pressed="false"><span data-gl="c2">메인 화면</span><span class="gt-n"></span></button>
+      <button type="button" class="g-tab" data-gtab="map" aria-pressed="false"><span data-gl="c3">지도 화면</span><span class="gt-n"></span></button>
     </div>
-    <section class="growth-chapter" data-pillar="engine" aria-labelledby="gcEngine">
-      <div class="gc-head"><span class="gc-no" aria-hidden="true">01</span><span class="gc-name" id="gcEngine">그래픽 엔진</span><span class="gc-en" aria-hidden="true">GRAPHIC ENGINE</span></div>
-      <ol class="growth-list eng-list">
-        <li class="growth-item">
-          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
-          <div class="gi-body">
-            <figure class="eng-stage">
-              <img src="./assets/growth/g_eng_2d.webp" width="1200" height="800" loading="lazy" decoding="async" data-ge="i0a" alt="2D 평면 지도 — 세계 지도 화면">
-              <span class="eng-pill"><span class="ep-n" aria-hidden="true">01</span><span data-ge="i0t">2D 평면 지도</span></span>
-            </figure>
-            <p class="eng-note" data-ge="i0c">1세대 — 평면 위의 세계</p>
-          </div>
-        </li>
-        <li class="growth-item">
-          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
-          <div class="gi-body">
-            <figure class="eng-stage">
-              <img src="./assets/growth/g_eng_v1.webp" width="1200" height="800" loading="lazy" decoding="async" data-ge="i1a" alt="3D 지구본 V1 — 로마 제국 화면">
-              <span class="eng-pill"><span class="ep-n" aria-hidden="true">02</span><span data-ge="i1t">3D 지구본 V1</span></span>
-            </figure>
-            <p class="eng-note" data-ge="i1c">2세대 — 직접 돌려 보는 지구</p>
-          </div>
-        </li>
-        <li class="growth-item">
-          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
-          <div class="gi-body">
-            <figure class="eng-stage">
-              <img src="./assets/growth/g_eng_v2.webp" width="1200" height="800" loading="lazy" decoding="async" data-ge="i2a" alt="3D 지구본 V2 — 대기와 해저 지형이 살아난 화면">
-              <span class="eng-pill"><span class="ep-n" aria-hidden="true">03</span><span data-ge="i2t">3D 지구본 V2</span></span>
-            </figure>
-            <p class="eng-note" data-ge="i2c">대기·구름·해저 수심·범선</p>
-          </div>
-        </li>
-        <li class="growth-item">
-          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
-          <div class="gi-body">
-            <figure class="eng-stage">
-              <img src="./assets/growth/g_eng_v21.webp" width="1200" height="800" loading="lazy" decoding="async" data-ge="i3a" alt="3D 지구본 V2.1 — 바다 항로와 범선">
-              <span class="eng-pill"><span class="ep-n" aria-hidden="true">04</span><span data-ge="i3t">3D 지구본 V2.1</span></span>
-            </figure>
-            <p class="eng-note" data-ge="i3c">항로가 바다 위로만 지나가게</p>
-          </div>
-        </li>
-        <li class="growth-item">
-          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
-          <div class="gi-body">
-            <figure class="eng-stage">
-              <img src="./assets/growth/g_eng_1453.webp" width="1200" height="800" loading="lazy" decoding="async" data-ge="i4a" alt="3D 공성 시뮬레이션 1453 — 성벽과 대포">
-              <span class="eng-pill"><span class="ep-n" aria-hidden="true">05</span><span data-ge="i4t">3D 공성 시뮬레이션 · 1453</span></span>
-            </figure>
-            <p class="eng-note" data-ge="i4c">성벽·대포·공성 순차 연출</p>
-          </div>
-        </li>
-      </ol>
-      <ol class="growth-list ms-list">
-        <li class="growth-item">
-          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
-          <div class="gi-body">
-            <div class="gi-meta"><time class="gi-date" datetime="2027-01-01">2027.01.01</time><span class="gi-ver">OCEAN ENGINE v1.0</span></div>
-            <h3 class="gi-title" data-ms="t">Ocean Engine v1.0 &amp; 6색 장르 브랜드 시스템 완성</h3>
-            <ul class="gi-pts">
-              <li><b data-ms="0h">자체 3D 바다·날씨 엔진</b><span data-ms="0d">브라우저에서 실시간으로 돌아가는 3D 바다·폭풍·노을 엔진 Ocean Engine v1.0을 직접 만들었습니다. WebGPU → WebGL2로 자동 전환하며, 첫 장면은 1488 희망봉의 번개 폭풍과 1498 칼리컷의 황금 노을입니다.</span></li>
-              <li><b data-ms="1h">모든 바다 장면의 공용 엔진</b><span data-ms="1d">대항해시대를 시작으로 세계 12대 해전 · 적벽대전 · 명량 해전 · 해저 2만 리 등 앞으로의 바다·해전 작품에 함께 씁니다.</span></li>
-              <li><b data-ms="2h">테마별 6색 로고 시스템</b><span data-ms="2d">메인·세계사 navy, 전쟁사·제국 burgundy, 종교·문명·우주 purple, 과학·기술·해양 teal, 자연·생명·지구 green, 경제사·3D 명작관 gold. 우산 안쪽은 장르 색 60%, 홈 첫 로딩은 6색 랜덤(연속 중복 없음)이고, 색이 어긋나면 C01 자동 검사가 잡아냅니다. (9023833 · 395c8d2)</span></li>
-              <li><b data-ms="3h">공식 브랜드 팩</b><span data-ms="3d">은하수와 신전 판화 배너, 초미니멀 딥 네이비 프로필로 확정했습니다.</span></li>
-              <li><b data-ms="4h">개국 1호 · 번외 01 별의 먼지</b><span data-ms="4d">롱폼(한국어·영어)과 영어 단독 쇼츠 v1을 완성했습니다.</span></li>
-              <li><b data-ms="5h">다음 v1.1 로드맵</b><span data-ms="5d">FPV 드론 시네마틱 카메라(다이브 + 360° 플립) · 뱃머리 물보라 · 갈매기 · 일출/일몰 · 밤 별/랜턴</span></li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </section>
-    <section class="growth-chapter" data-pillar="main" aria-labelledby="gcMain">
-      <div class="gc-head"><span class="gc-no" aria-hidden="true">02</span><span class="gc-name" id="gcMain">메인 화면</span><span class="gc-en" aria-hidden="true">MAIN SCREEN</span></div>
+    <p class="growth-hint" data-gl="hint">사진 가운데 손잡이를 좌우로 밀어 보세요.</p>
+    <section class="growth-chapter" data-pillar="new" aria-labelledby="gc-new">
+      <div class="gc-head"><span class="gc-no" aria-hidden="true">01</span><span class="gc-name" id="gc-new" data-gl="c0">새해의 변화</span><span class="gc-en" aria-hidden="true">2027.01.01</span></div>
       <ol class="growth-list">
-        <li class="growth-item">
-          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
-          <div class="gi-body">
-            <div class="gi-meta"><span class="gi-date">2026.12.26 – 12.28</span><span class="gi-ver">V1 → V2</span></div>
-            <h3 class="gi-title" data-g="i4t">아이보리 지도에서 박물관 톤으로</h3>
-            <p class="gi-desc" data-g="i4d">4탭 카드와 원형 아이콘의 첫 메인(V1)을 딥 네이비 헤더·4색 포인트·2단 내비의 박물관 톤(V2)으로 대개편했습니다.</p>
-            <figure class="gi-fig"><img src="./assets/growth/g_v1_v2.webp" width="1200" height="776" loading="lazy" decoding="async" data-g="i4a" alt="라이브 V1 아이보리 지도와 라이브 V2 박물관 톤 비교"><figcaption data-g="i4c">실제 캡처 — 라이브 V1 (좌) · 라이브 V2 (우)</figcaption></figure>
-          </div>
+        <li class="growth-item" data-gi="n0">
+          <figure class="ba" data-p="20" style="--p:20%;--r:1200/900">
+            <img class="ba-b" src="./assets/growth/ba_storm_before.webp" width="1200" height="900" loading="lazy" decoding="async" draggable="false" alt="1488년 희망봉, 번개 치는 바다로 — 이전">
+            <img class="ba-a" src="./assets/growth/ba_storm_after.webp" width="1200" height="900" loading="lazy" decoding="async" draggable="false" alt="1488년 희망봉, 번개 치는 바다로 — 이후">
+            <span class="ba-t ba-tb" data-gl="b">이전</span><span class="ba-t ba-ta" data-gl="a">이후</span><i class="ba-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+            <input class="ba-r" type="range" min="0" max="100" value="20" aria-label="이전과 이후 비교 — 좌우로 밀어 보기" data-gla="sl">
+          </figure>
+          <h3 class="gi-title">1488년 희망봉, 번개 치는 바다로</h3>
+          <p class="gi-desc">단순한 파란 평면이었던 바다가, 번개 치는 폭풍으로 바뀌었습니다.</p>
         </li>
-        <li class="growth-item">
-          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
-          <div class="gi-body">
-            <div class="gi-meta"><span class="gi-date">2026.12.29 – 12.30</span><span class="gi-ver">12.30</span></div>
-            <h3 class="gi-title" data-g="i5t">대항해 히어로 + 2단 숨통 모바일 최적화</h3>
-            <p class="gi-desc" data-g="i5d">1600 황금 뱃길 히어로에 2단 숨통 카드를 더했습니다. 설명은 읽기 편해지고, 첫 화면은 더 가볍게 열리며, 여는 동안 화면이 밀리는 일도 크게 줄었습니다.</p>
-            <figure class="gi-fig"><img src="./assets/growth/g_main_mobile.webp?v=20261231" width="1200" height="1011" loading="lazy" decoding="async" data-g="i5a" alt="메인 화면 모바일 최적화 전후 비교 — 히어로와 카드 목록"><figcaption data-g="i5c">실제 캡처 — 최적화 전 (좌) · 2단 숨통 적용 후 (우)</figcaption></figure>
-          </div>
+        <li class="growth-item" data-gi="n1">
+          <figure class="ba" data-p="26" style="--p:26%;--r:1200/900">
+            <img class="ba-b" src="./assets/growth/ba_dusk_before.webp" width="1200" height="900" loading="lazy" decoding="async" draggable="false" alt="1498년 칼리컷, 황금 노을의 항구로 — 이전">
+            <img class="ba-a" src="./assets/growth/ba_dusk_after.webp" width="1200" height="900" loading="lazy" decoding="async" draggable="false" alt="1498년 칼리컷, 황금 노을의 항구로 — 이후">
+            <span class="ba-t ba-tb" data-gl="b">이전</span><span class="ba-t ba-ta" data-gl="a">이후</span><i class="ba-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+            <input class="ba-r" type="range" min="0" max="100" value="26" aria-label="이전과 이후 비교 — 좌우로 밀어 보기" data-gla="sl">
+          </figure>
+          <h3 class="gi-title">1498년 칼리컷, 황금 노을의 항구로</h3>
+          <p class="gi-desc">지도 위 작은 배가 황금 노을 속 함대가 됐습니다. 자체 3D 바다 엔진으로, 앞으로 모든 바다 장면에 함께 씁니다.</p>
+          <a class="gi-see" href="./discovery-3d.html?gfx=ultra&amp;t=104" data-see><span data-gl="see">이 바다를 3D로 직접 보기</span><span aria-hidden="true"> →</span></a>
         </li>
-        <li class="growth-item">
-          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
-          <div class="gi-body">
-            <div class="gi-meta"><span class="gi-date">2026.12.29</span><span class="gi-ver">LOGO</span></div>
-            <h3 class="gi-title" data-g="i6t">살아있는 0·1 우산 로고</h3>
-            <p class="gi-desc" data-g="i6d">헤더와 푸터의 우산 마크 안에서 0·1 비가 내리고, 황금빛 우산이 비를 튕겨 냅니다.</p>
-            <figure class="gi-fig"><img src="./assets/growth/g_logo_rain.webp" width="1056" height="318" loading="lazy" decoding="async" data-g="i6a" alt="0·1 비가 내리는 우산 로고의 헤더 애니메이션 3프레임"><figcaption data-g="i6c">실제 헤더 프레임 3컷</figcaption></figure>
+        <li class="growth-item" data-gi="n2">
+          <div class="ba-2">
+            <figure class="ba-1"><img class="ba-b" src="./assets/growth/ba_logo_before.webp" width="1200" height="900" loading="lazy" decoding="async" draggable="false" alt="한 가지 색에서, 주제별 6색 우산으로 — 이전"><span class="ba-t ba-tb" data-gl="b">이전</span></figure>
+            <figure class="ba-1"><img class="ba-a" src="./assets/growth/ba_logo_after.webp" width="1200" height="900" loading="lazy" decoding="async" draggable="false" alt="한 가지 색에서, 주제별 6색 우산으로 — 이후"><span class="ba-t ba-ta" data-gl="a">이후</span></figure>
           </div>
+          <h3 class="gi-title">한 가지 색에서, 주제별 6색 우산으로</h3>
+          <p class="gi-desc">역사, 전쟁, 우주, 과학, 자연, 경제. 주제마다 우산 색이 다릅니다.</p>
         </li>
       </ol>
     </section>
-    <section class="growth-chapter" data-pillar="map" aria-labelledby="gcMap">
-      <div class="gc-head"><span class="gc-no" aria-hidden="true">03</span><span class="gc-name" id="gcMap">지도 화면</span><span class="gc-en" aria-hidden="true">MAP VIEW</span></div>
+    <section class="growth-chapter" data-pillar="engine" aria-labelledby="gc-engine">
+      <div class="gc-head"><span class="gc-no" aria-hidden="true">02</span><span class="gc-name" id="gc-engine" data-gl="c1">3D 장면</span><span class="gc-en" aria-hidden="true">3D SCENES</span></div>
       <ol class="growth-list">
-        <li class="growth-item">
-          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
-          <div class="gi-body">
-            <div class="gi-meta"><span class="gi-date">2026.12.28 – 12.29</span><span class="gi-ver">CLASSIC 3-TIER</span></div>
-            <h3 class="gi-title" data-g="i7t">초기 단일 뷰에서 클래식 3단 자유 레이아웃으로</h3>
-            <p class="gi-desc" data-g="i7d">지도 아래 설명 카드 하나뿐이던 초기 화면을, 미디어·연표·내용 3단을 자유롭게 옮기고 키우는 클래식 레이아웃으로.</p>
-            <figure class="gi-fig"><img src="./assets/growth/g_map_classic.webp" width="1200" height="1011" loading="lazy" decoding="async" data-g="i7a" alt="지도 보기 화면 — 초기 2D 단일 뷰와 클래식 3단 자유 레이아웃 비교"><figcaption data-g="i7c">실제 캡처 — 초기 2D 단일 뷰 (좌) · 클래식 3단 자유 레이아웃 (우)</figcaption></figure>
-          </div>
+        <li class="growth-item" data-gi="e0">
+          <figure class="ba" data-p="50" style="--p:50%;--r:1200/800">
+            <img class="ba-b" src="./assets/growth/g_eng_2d.webp" width="1200" height="800" loading="lazy" decoding="async" draggable="false" alt="납작한 지도에서 둥근 지구로 — 이전">
+            <img class="ba-a" src="./assets/growth/g_eng_v21.webp" width="1200" height="800" loading="lazy" decoding="async" draggable="false" alt="납작한 지도에서 둥근 지구로 — 이후">
+            <span class="ba-t ba-tb" data-gl="b">이전</span><span class="ba-t ba-ta" data-gl="a">이후</span><i class="ba-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+            <input class="ba-r" type="range" min="0" max="100" value="50" aria-label="이전과 이후 비교 — 좌우로 밀어 보기" data-gla="sl">
+          </figure>
+          <h3 class="gi-title">납작한 지도에서 둥근 지구로</h3>
+          <p class="gi-desc">평평하게 펼쳐 놓았던 세계를, 이제 손으로 돌려 봅니다.</p>
         </li>
-        <li class="growth-item">
-          <div class="gi-rail" aria-hidden="true"><span class="gi-dot"></span></div>
-          <div class="gi-body">
-            <div class="gi-meta"><span class="gi-date">2026.12.29 – 12.30</span><span class="gi-ver">MUSEUM v2</span></div>
-            <h3 class="gi-title" data-g="i8t">Museum v2 — 감상·탐험·학습 3모드</h3>
-            <p class="gi-desc" data-g="i8d">학습은 클래식 3단 그대로, 감상은 자동 카메라의 몰입형 박물관 뷰, 탐험은 지도를 직접 누비는 3모드. 가로·세로 화면에 맞췄습니다.</p>
-            <figure class="gi-fig"><img src="./assets/growth/g_map_museum.webp" width="1200" height="1011" loading="lazy" decoding="async" data-g="i8a" alt="지도 보기 화면 Museum v2 — 학습 모드 클래식 3단과 감상 모드 비교"><figcaption data-g="i8c">실제 캡처 — 학습 모드 (좌) · 감상 모드 (우)</figcaption></figure>
-          </div>
+        <li class="growth-item" data-gi="e1">
+          <figure class="ba" data-p="50" style="--p:50%;--r:1200/800">
+            <img class="ba-b" src="./assets/growth/g_eng_v1.webp" width="1200" height="800" loading="lazy" decoding="async" draggable="false" alt="색칠한 땅에서 살아 있는 땅으로 — 이전">
+            <img class="ba-a" src="./assets/growth/g_eng_v2.webp" width="1200" height="800" loading="lazy" decoding="async" draggable="false" alt="색칠한 땅에서 살아 있는 땅으로 — 이후">
+            <span class="ba-t ba-tb" data-gl="b">이전</span><span class="ba-t ba-ta" data-gl="a">이후</span><i class="ba-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+            <input class="ba-r" type="range" min="0" max="100" value="50" aria-label="이전과 이후 비교 — 좌우로 밀어 보기" data-gla="sl">
+          </figure>
+          <h3 class="gi-title">색칠한 땅에서 살아 있는 땅으로</h3>
+          <p class="gi-desc">색만 칠했던 땅과 바다에 산맥과 바닷속 깊이가 생겼습니다.</p>
+        </li>
+        <li class="growth-item" data-gi="e2">
+          <figure class="ba" data-p="24" style="--p:24%;--r:852/640">
+            <img class="ba-b" src="./assets/growth/ba_route_before.webp" width="852" height="640" loading="lazy" decoding="async" draggable="false" alt="배는 이제 바다로만 갑니다 — 이전">
+            <img class="ba-a" src="./assets/growth/ba_route_after.webp" width="852" height="640" loading="lazy" decoding="async" draggable="false" alt="배는 이제 바다로만 갑니다 — 이후">
+            <span class="ba-t ba-tb" data-gl="b">이전</span><span class="ba-t ba-ta" data-gl="a">이후</span><i class="ba-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+            <input class="ba-r" type="range" min="0" max="100" value="24" aria-label="이전과 이후 비교 — 좌우로 밀어 보기" data-gla="sl">
+          </figure>
+          <h3 class="gi-title">배는 이제 바다로만 갑니다</h3>
+          <p class="gi-desc">인도 땅을 가로지르던 뱃길이, 이제 남쪽 바다를 돌아 이어집니다.</p>
+        </li>
+        <li class="growth-item" data-gi="e3">
+          <figure class="ba-1"><img src="./assets/growth/g_eng_1453.webp" width="1200" height="800" loading="lazy" decoding="async" data-one alt="1453년, 성벽 앞의 밤"></figure>
+          <h3 class="gi-title">1453년, 성벽 앞의 밤</h3>
+          <p class="gi-desc">지도 위 점 하나였던 공성전을, 대포가 불을 뿜는 장면으로 만들었습니다.</p>
         </li>
       </ol>
     </section>
-    <section class="growth-chapter" data-pillar="process" aria-labelledby="gcProcess">
-      <div class="gc-head"><span class="gc-no" aria-hidden="true">04</span><span class="gc-name" id="gcProcess" data-pr="title">제작·검증 프로세스 변화</span><span class="gc-en" aria-hidden="true">BEFORE → AFTER</span></div>
-      <div class="pr-panel">
-        <div class="pr-before">
-          <div class="pr-head"><span class="pr-tag">BEFORE</span><span class="pr-name" data-pr="bn">수작업 분리 진행</span></div>
-          <ol class="pr-flow">
-            <li class="pr-step"><span class="pr-no" aria-hidden="true">1</span><div class="pr-tx"><span data-pr="b0">개별 엔진 관리</span></div></li>
-            <li class="pr-step"><span class="pr-no" aria-hidden="true">2</span><div class="pr-tx"><span data-pr="b1">영상·음성 분리</span></div></li>
-            <li class="pr-step"><span class="pr-no" aria-hidden="true">3</span><div class="pr-tx"><span data-pr="b2">개별 음성 제작</span></div></li>
-            <li class="pr-step"><span class="pr-no" aria-hidden="true">4</span><div class="pr-tx"><span data-pr="b3">수동 후반 믹싱</span></div></li>
-            <li class="pr-step"><span class="pr-no" aria-hidden="true">5</span><div class="pr-tx"><span data-pr="b4">사후 육안 검수</span></div></li>
-          </ol>
-        </div>
-        <div class="pr-turn" aria-hidden="true"><i></i></div>
-        <div class="pr-after">
-          <div class="pr-head"><span class="pr-tag">AFTER</span><span class="pr-name" data-pr="an">통합 품질 파이프라인</span></div>
-          <ol class="pr-flow">
-            <li class="pr-step"><span class="pr-no" aria-hidden="true">1</span><div class="pr-tx"><span data-pr="a0">단일 코어 엔진</span></div></li>
-            <li class="pr-step"><span class="pr-no" aria-hidden="true">2</span><div class="pr-tx"><span data-pr="a1">사전 자동 점검</span></div></li>
-            <li class="pr-step"><span class="pr-no" aria-hidden="true">3</span><div class="pr-tx"><span data-pr="a2">음성 톤 정렬</span></div></li>
-            <li class="pr-step"><span class="pr-no" aria-hidden="true">4</span><div class="pr-tx"><span data-pr="a3">정밀 사운드 믹스</span><span class="pr-spec"><span data-pr="duck">-10 dB 덕킹</span><span>-14 LUFS</span></span></div></li>
-            <li class="pr-step"><span class="pr-no" aria-hidden="true">5</span><div class="pr-tx"><span data-pr="a4">최종 발행 준비</span></div></li>
-          </ol>
-        </div>
-        <p class="pr-foot" data-pr="foot">모든 콘텐츠는 다단계 검증을 거쳐 공개됩니다</p>
-      </div>
+    <section class="growth-chapter" data-pillar="main" aria-labelledby="gc-main">
+      <div class="gc-head"><span class="gc-no" aria-hidden="true">03</span><span class="gc-name" id="gc-main" data-gl="c2">메인 화면</span><span class="gc-en" aria-hidden="true">MAIN SCREEN</span></div>
+      <ol class="growth-list">
+        <li class="growth-item" data-gi="m0">
+          <figure class="ba" data-p="50" style="--p:50%;--r:520/600">
+            <img class="ba-b" src="./assets/growth/ba_home_before.webp" width="520" height="600" loading="lazy" decoding="async" draggable="false" alt="북적이던 첫 화면을 박물관처럼 — 이전">
+            <img class="ba-a" src="./assets/growth/ba_home_after.webp" width="520" height="600" loading="lazy" decoding="async" draggable="false" alt="북적이던 첫 화면을 박물관처럼 — 이후">
+            <span class="ba-t ba-tb" data-gl="b">이전</span><span class="ba-t ba-ta" data-gl="a">이후</span><i class="ba-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+            <input class="ba-r" type="range" min="0" max="100" value="50" aria-label="이전과 이후 비교 — 좌우로 밀어 보기" data-gla="sl">
+          </figure>
+          <h3 class="gi-title">북적이던 첫 화면을 박물관처럼</h3>
+          <p class="gi-desc">색과 단추가 많던 화면을 차분하게 정돈했습니다.</p>
+        </li>
+        <li class="growth-item" data-gi="m1">
+          <figure class="ba" data-p="50" style="--p:50%;--r:520/600">
+            <img class="ba-b" src="./assets/growth/ba_cards_before.webp" width="520" height="600" loading="lazy" decoding="async" draggable="false" alt="잘리던 설명이 끝까지 보이게 — 이전">
+            <img class="ba-a" src="./assets/growth/ba_cards_after.webp" width="520" height="600" loading="lazy" decoding="async" draggable="false" alt="잘리던 설명이 끝까지 보이게 — 이후">
+            <span class="ba-t ba-tb" data-gl="b">이전</span><span class="ba-t ba-ta" data-gl="a">이후</span><i class="ba-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+            <input class="ba-r" type="range" min="0" max="100" value="50" aria-label="이전과 이후 비교 — 좌우로 밀어 보기" data-gla="sl">
+          </figure>
+          <h3 class="gi-title">잘리던 설명이 끝까지 보이게</h3>
+          <p class="gi-desc">카드를 두 줄로 나눠, 휴대폰에서도 편하게 읽힙니다.</p>
+        </li>
+        <li class="growth-item" data-gi="m2">
+          <figure class="ba-1"><img src="./assets/growth/g_logo_rain.webp" width="1056" height="318" loading="lazy" decoding="async" data-one alt="비가 내리는 우산"></figure>
+          <h3 class="gi-title">비가 내리는 우산</h3>
+          <p class="gi-desc">쏟아지는 0과 1의 비를 황금빛 우산이 튕겨 냅니다.</p>
+        </li>
+      </ol>
     </section>
-    <p class="growth-note" id="growthNote" data-g="note">다음 세대 그래픽·연출이 완성될 때마다 계속 추가됩니다.</p>
+    <section class="growth-chapter" data-pillar="map" aria-labelledby="gc-map">
+      <div class="gc-head"><span class="gc-no" aria-hidden="true">04</span><span class="gc-name" id="gc-map" data-gl="c3">지도 화면</span><span class="gc-en" aria-hidden="true">MAP VIEW</span></div>
+      <ol class="growth-list">
+        <li class="growth-item" data-gi="p0">
+          <figure class="ba" data-p="50" style="--p:50%;--r:520/600">
+            <img class="ba-b" src="./assets/growth/ba_map_before.webp" width="520" height="600" loading="lazy" decoding="async" draggable="false" alt="작은 칸에서 화면 가득한 지도로 — 이전">
+            <img class="ba-a" src="./assets/growth/ba_map_after.webp" width="520" height="600" loading="lazy" decoding="async" draggable="false" alt="작은 칸에서 화면 가득한 지도로 — 이후">
+            <span class="ba-t ba-tb" data-gl="b">이전</span><span class="ba-t ba-ta" data-gl="a">이후</span><i class="ba-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+            <input class="ba-r" type="range" min="0" max="100" value="50" aria-label="이전과 이후 비교 — 좌우로 밀어 보기" data-gla="sl">
+          </figure>
+          <h3 class="gi-title">작은 칸에서 화면 가득한 지도로</h3>
+          <p class="gi-desc">작은 칸에 갇혀 있던 지도를 크게 넓혔습니다.</p>
+        </li>
+        <li class="growth-item" data-gi="p1">
+          <figure class="ba" data-p="50" style="--p:50%;--r:520/600">
+            <img class="ba-b" src="./assets/growth/ba_watch_before.webp" width="520" height="600" loading="lazy" decoding="async" draggable="false" alt="읽는 지도에서 감상하는 지도로 — 이전">
+            <img class="ba-a" src="./assets/growth/ba_watch_after.webp" width="520" height="600" loading="lazy" decoding="async" draggable="false" alt="읽는 지도에서 감상하는 지도로 — 이후">
+            <span class="ba-t ba-tb" data-gl="b">이전</span><span class="ba-t ba-ta" data-gl="a">이후</span><i class="ba-h" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i>
+            <input class="ba-r" type="range" min="0" max="100" value="50" aria-label="이전과 이후 비교 — 좌우로 밀어 보기" data-gla="sl">
+          </figure>
+          <h3 class="gi-title">읽는 지도에서 감상하는 지도로</h3>
+          <p class="gi-desc">카메라가 스스로 움직여, 영화를 보듯 역사를 따라갑니다.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="growth-chapter" data-pillar="process" aria-labelledby="gc-process">
+      <div class="gc-head"><span class="gc-no" aria-hidden="true">05</span><span class="gc-name" id="gc-process" data-gl="c4">만드는 방식</span><span class="gc-en" aria-hidden="true">BEHIND THE SCENES</span></div>
+      <div class="growth-item gi-way" data-gi="w0"><h3 class="gi-title">따로따로에서 하나의 흐름으로</h3><p class="gi-desc">따로 만들어 손으로 맞추던 영상과 목소리를 이제 한 흐름으로 만들고, 공개 전에 여러 번 확인합니다.</p></div>
+    </section>
+    <p class="growth-note" id="growthNote" >새로운 장면이 완성될 때마다 계속 추가됩니다.</p>
     <button type="button" class="btn primary about-ok growth-ok" id="growthOk">닫기</button>
   </div>
 </div>
@@ -10689,217 +10648,105 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
   var TL = { ko:'연표', en:'Timeline', ja:'年表', 'zh-TW':'年表', 'zh-CN':'年表' };
   var UI = {
-    ko: { gLbl:'우산노트의 성장 과정', gVer:'2D → V2.1', aL1:'우산노트의 성장 과정', aL2:'V1 → V2.1 그래픽 발전사 →',
-      kick:'GRAPHIC ARCHIVE · 2026.12 – 2027.01', title:'우산노트의 성장 과정',
-      sub:'2D → 3D V2.1 · 그래픽 엔진 · 메인 화면 · 지도 화면',
-      tabs:['전체','그래픽 엔진','메인 화면','지도 화면'], tabAria:'성장 과정 축 선택',
-      ch:['그래픽 엔진','메인 화면','지도 화면'],
-      note:'다음 세대 그래픽·연출이 완성될 때마다 계속 추가됩니다.',
-      items:[
-        ['평면 2D 지도에서 입체 3D 지구본으로','초기 2D 평면 지도에 이어, 지구본을 직접 돌려 보는 3D 지구본(V1)이 등장했습니다. 같은 지도를 2D·3D 버튼으로 오가며 봤습니다.','실제 캡처 — 2D 지도 (좌) · 3D 지구본 V1 (우)','로마 제국 지도 — 2D 평면 지도와 3D 지구본 V1 비교'],
-        ['3D 지구본 V1 → V2 — 살아 있는 대기와 바다','대기 산란과 얇은 구름, 해저 수심과 지형 음영, 3D 범선까지 더해 훨씬 생생해졌고, 이때부터 정식 엔진이 됐습니다.','실제 비교 — V1 (좌) · V2 (우)','3D 지구본 V1과 V2 비교 — 대기·구름·해저 수심'],
-        ['3D 지구본 V2.1 — 바다 위로만','육지를 가로지르던 항로가 이제 바다 위로만 지나갑니다. 주인공 범선은 더 커졌고, 자막에 가리던 핀과 겹쳐 나오던 날짜도 정리했습니다.','실제 비교 — V2 (좌) · V2.1 (우)','3D 지도 V2와 V2.1 비교 — 인도양 항로와 지구본'],
-        ['인트로 그래픽 — 0·1 비와 지형 동선','0·1 비는 한결 차분하게, 지형 동선은 더 풍성하게 바꾸고, 황금 타이틀과 영문 카피까지 다듬었습니다.','실제 프레임 — v2.2 (좌) · v3.1 (우)','인트로 v2.2와 v3.1 타이틀 프레임 비교'],
-        ['아이보리 지도에서 박물관 톤으로','4탭 카드와 원형 아이콘의 첫 메인(V1)을 딥 네이비 헤더·4색 포인트·2단 내비의 박물관 톤(V2)으로 대개편했습니다.','실제 캡처 — 라이브 V1 (좌) · 라이브 V2 (우)','라이브 V1 아이보리 지도와 라이브 V2 박물관 톤 비교'],
-        ['대항해 히어로 + 2단 숨통 모바일 최적화','1600 황금 뱃길 히어로에 2단 숨통 카드를 더했습니다. 설명은 읽기 편해지고, 첫 화면은 더 가볍게 열리며, 여는 동안 화면이 밀리는 일도 크게 줄었습니다.','실제 캡처 — 최적화 전 (좌) · 2단 숨통 적용 후 (우)','메인 화면 모바일 최적화 전후 비교 — 히어로와 카드 목록'],
-        ['살아있는 0·1 우산 로고','헤더와 푸터의 우산 마크 안에서 0·1 비가 내리고, 황금빛 우산이 비를 튕겨 냅니다.','실제 헤더 프레임 3컷','0·1 비가 내리는 우산 로고의 헤더 애니메이션 3프레임'],
-        ['초기 단일 뷰에서 클래식 3단 자유 레이아웃으로','지도 아래 설명 카드 하나뿐이던 초기 화면을, 미디어·연표·내용 3단을 자유롭게 옮기고 키우는 클래식 레이아웃으로.','실제 캡처 — 초기 2D 단일 뷰 (좌) · 클래식 3단 자유 레이아웃 (우)','지도 보기 화면 — 초기 2D 단일 뷰와 클래식 3단 자유 레이아웃 비교'],
-        ['Museum v2 — 감상·탐험·학습 3모드','학습은 클래식 3단 그대로, 감상은 자동 카메라의 몰입형 박물관 뷰, 탐험은 지도를 직접 누비는 3모드. 가로·세로 화면에 맞췄습니다.','실제 캡처 — 학습 모드 (좌) · 감상 모드 (우)','지도 보기 화면 Museum v2 — 학습 모드 클래식 3단과 감상 모드 비교']
-      ] },
-    en: { gLbl:'Usan Note Growth', gVer:'2D → V2.1', aL1:'Usan Note Growth', aL2:'2D → 3D V2.1 graphics →',
-      kick:'GRAPHIC ARCHIVE · DEC 2026 – JAN 2027', title:'How Usan Note Grew',
-      sub:'2D → 3D V2.1 · Graphic engine · Main screen · Map view',
-      tabs:['All','Graphic engine','Main screen','Map view'], tabAria:'Choose a growth pillar',
-      ch:['Graphic engine','Main screen','Map view'],
-      note:'New generations of graphics and motion are added here as they are completed.',
-      items:[
-        ['From a flat 2D map to a solid 3D globe','After the early 2D flat map came the 3D globe (V1), which you could spin yourself. You switched between 2D and 3D views of the same map.','Real capture — 2D map (left) · 3D globe V1 (right)','Roman Empire map — 2D flat map and 3D globe V1 compared'],
-        ['3D globe V1 → V2 — a living sky and sea','Atmospheric scattering, thin clouds, ocean bathymetry, terrain shading and 3D ships made the globe far more vivid, and it became the official engine.','Real comparison — V1 (left) · V2 (right)','3D globe V1 and V2 compared — atmosphere, clouds, bathymetry'],
-        ['3D globe V2.1 — over water only','Sea routes that used to cut across land now stay on the water. The hero ship is larger, and pins hidden by subtitles and repeated dates are gone.','Real comparison — V2 (left) · V2.1 (right)','3D map V2 and V2.1 compared — Indian Ocean route and globe'],
-        ['Intro graphics — 0·1 rain and terrain lines','Calmed the organic 0·1 rain, added richer terrain contour lines and a golden title, and polished the English copy.','Real frames — v2.2 (left) · v3.1 (right)','Intro v2.2 and v3.1 title frames compared'],
-        ['From ivory maps to a museum tone','The first main screen (V1) — four tabs and round icons — was rebuilt into the museum-toned V2: deep-navy header, four-colour accents and a two-tier nav.','Real capture — live V1 (left) · live V2 (right)','Live V1 ivory map and live V2 museum tone compared'],
-        ['Age of Discovery hero + two-row mobile layout','Two-row breathing cards were added beneath the 1600 golden route hero. Descriptions are easier to read, the first screen opens lighter, and the page jumps around far less while it opens.','Real capture — before (left) · after (right)','Main screen mobile optimisation before and after — hero and card list'],
-        ['A living 0·1 umbrella logo','Inside the header and footer mark, 0·1 rain falls while the golden umbrella bounces it away.','3 real header frames','Three header frames of the 0·1 rain umbrella logo animation'],
-        ['From a single view to the classic 3-tier layout','A map with one card below became a classic layout with media, timeline and text panels you can move and resize freely.','Real capture — early 2D single view (left) · classic 3-tier layout (right)','Map view — early 2D single view and classic 3-tier layout compared'],
-        ['Museum v2 — Watch, Explore, Study','Study keeps the classic 3-tier layout, Watch is an immersive museum view with auto camera, Explore lets you roam the map yourself — tuned for landscape and portrait.','Real capture — Study mode (left) · Watch mode (right)','Museum v2 map view — Study mode classic 3-tier and Watch mode compared']
-      ] },
-    ja: { gLbl:'成長の歩み', gVer:'2D → V2.1', aL1:'成長の歩み', aL2:'2D → 3D V2.1 グラフィック →',
-      kick:'GRAPHIC ARCHIVE · 2026.12 – 2027.01', title:'Usan Noteの成長の歩み',
-      sub:'2D → 3D V2.1 · グラフィックエンジン・メイン画面・地図画面',
-      tabs:['全体','グラフィックエンジン','メイン画面','地図画面'], tabAria:'成長の軸を選ぶ',
-      ch:['グラフィックエンジン','メイン画面','地図画面'],
-      note:'次世代のグラフィック・演出が完成するたびに追加されます。',
-      items:[
-        ['平面2D地図から立体3D地球儀へ','初期の2D平面地図に続き、地球儀を自分で回せる3D地球儀(V1)が登場しました。同じ地図を2D・3Dボタンで行き来していました。','実キャプチャ — 2D地図（左）・3D地球儀 V1（右）','ローマ帝国の地図 — 2D平面地図と3D地球儀 V1の比較'],
-        ['3D地球儀 V1 → V2 — 息づく大気と海','大気散乱・薄い雲・海底の水深・地形の陰影・3D帆船まで加わってぐっと生き生きとし、正式エンジンになりました。','実比較 — V1（左）・V2（右）','3D地球儀 V1とV2の比較 — 大気・雲・海底水深'],
-        ['3D地球儀 V2.1 — 海の上だけに','陸を横切っていた航路が、海の上だけを通るようになりました。主役の帆船は大きくなり、字幕に隠れるピンや重複した日付もなくなりました。','実比較 — V2（左）・V2.1（右）','3D地図 V2とV2.1の比較 — インド洋航路と地球儀'],
-        ['イントログラフィック — 0・1の雨と地形ライン','有機的な0・1の雨を落ち着かせ、より豊かな地形の等高線・黄金のタイトル・英語コピーまで磨きました。','実フレーム — v2.2（左）・v3.1（右）','イントロ v2.2とv3.1のタイトルフレーム比較'],
-        ['アイボリーから博物館のトーンへ','4タブカードと丸いアイコンの最初のメイン(V1)を、ディープネイビーのヘッダー・4色アクセント・2段ナビの博物館トーン(V2)に大きく刷新しました。','実キャプチャ — ライブ V1（左）・ライブ V2（右）','ライブ V1 アイボリー地図とライブ V2 博物館トーンの比較'],
-        ['大航海ヒーロー + 2段モバイル最適化','1600 黄金の海路ヒーローの下に2段の余白あるカードを追加。説明が読みやすくなり、最初の画面はより軽く開き、開く途中で画面がずれることも大きく減りました。','実キャプチャ — 最適化前（左）・最適化後（右）','メイン画面モバイル最適化の前後比較 — ヒーローとカード一覧'],
-        ['生きている0・1傘ロゴ','ヘッダーとフッターの傘マークの中で0・1の雨が降り、黄金の傘が雨を弾き返します。','実ヘッダーフレーム3カット','0・1の雨が降る傘ロゴのヘッダーアニメーション3フレーム'],
-        ['単一ビューからクラシック3段自由レイアウトへ','地図の下に説明カードが1つだけだった初期画面を、メディア・年表・内容の3段を自由に動かしサイズを変えられるクラシックレイアウトに。','実キャプチャ — 初期2D単一ビュー（左）・クラシック3段自由レイアウト（右）','地図画面 — 初期2D単一ビューとクラシック3段自由レイアウトの比較'],
-        ['Museum v2 — 鑑賞・探索・学習の3モード','学習はクラシック3段のまま、鑑賞は自動カメラの没入型ミュージアムビュー、探索は地図を自分で歩き回る3モード。横・縦画面に合わせました。','実キャプチャ — 学習モード（左）・鑑賞モード（右）','Museum v2 地図画面 — 学習モードのクラシック3段と鑑賞モードの比較']
-      ] },
-    'zh-TW': { gLbl:'成長歷程', gVer:'2D → V2.1', aL1:'成長歷程', aL2:'2D → 3D V2.1 圖形進化 →',
-      kick:'GRAPHIC ARCHIVE · 2026.12 – 2027.01', title:'Usan Note 的成長歷程',
-      sub:'2D → 3D V2.1 · 圖形引擎・主畫面・地圖畫面',
-      tabs:['全部','圖形引擎','主畫面','地圖畫面'], tabAria:'選擇成長軸線',
-      ch:['圖形引擎','主畫面','地圖畫面'],
-      note:'下一代圖形與演出完成後會陸續追加。',
-      items:[
-        ['從平面 2D 地圖到立體 3D 地球儀','初期的 2D 平面地圖之後，出現了可自己轉動地球的 3D 地球儀(V1)。同一張地圖可用 2D・3D 按鈕來回切換。','實際截圖 — 2D 地圖（左）・3D 地球儀 V1（右）','羅馬帝國地圖 — 2D 平面地圖與 3D 地球儀 V1 比較'],
-        ['3D 地球儀 V1 → V2 — 活起來的大氣與海洋','大氣散射、薄雲、海底水深、地形陰影與 3D 帆船，讓地球生動許多，並成為正式引擎。','實際比較 — V1（左）・V2（右）','3D 地球儀 V1 與 V2 比較 — 大氣・雲・海底水深'],
-        ['3D 地圖 V2.1 — 只走海面','原本橫越陸地的航線，現在只走海面。主角帆船變得更大，被字幕遮住的標記與重複的日期也都清掉了。','實際比較 — V2（左）・V2.1（右）','3D 地圖 V2 與 V2.1 比較 — 印度洋航線與地球儀'],
-        ['片頭 — 0・1 雨絲與地形線','讓有機的 0・1 雨絲更沉穩，加入更豐富的地形等高線、黃金標題並潤飾英文文案。','實際影格 — v2.2（左）・v3.1（右）','片頭 v2.2 與 v3.1 標題影格比較'],
-        ['從象牙白地圖到博物館色調','把四標籤卡片與圓形圖示的第一版主畫面(V1)，全面改版為深航海藍標頭、四色重點與兩段式導覽的博物館色調(V2)。','實際截圖 — 線上 V1（左）・線上 V2（右）','線上 V1 象牙白地圖與線上 V2 博物館色調比較'],
-        ['大航海主視覺 + 兩段式手機最佳化','在 1600 黃金航路主視覺下加入兩段留白卡片。說明更好讀，首頁開啟更輕快，開啟時畫面跳動的情況也大幅減少。','實際截圖 — 最佳化前（左）・完成後（右）','主畫面手機最佳化前後比較 — 主視覺與卡片列表'],
-        ['活著的 0・1 雨傘標誌','在標頭與頁尾的雨傘標誌裡，0・1 雨絲落下，黃金雨傘把雨彈開。','實際標頭影格 3 格','0・1 雨絲雨傘標誌的標頭動畫 3 格'],
-        ['從單一檢視到經典三段自由版面','只有地圖下方一張說明卡的初期畫面，升級為媒體、年表、內容三段可自由移動與縮放的經典版面。','實際截圖 — 初期 2D 單一檢視（左）・經典三段自由版面（右）','地圖畫面 — 初期 2D 單一檢視與經典三段自由版面比較'],
-        ['Museum v2 — 鑑賞・探索・學習三模式','學習保留經典三段版面，鑑賞是自動鏡頭的沉浸式博物館檢視，探索可自己漫遊地圖的三種模式。針對橫向與直向畫面調整。','實際截圖 — 學習模式（左）・鑑賞模式（右）','Museum v2 地圖畫面 — 學習模式經典三段與鑑賞模式比較']
-      ] },
-    'zh-CN': { gLbl:'成长历程', gVer:'2D → V2.1', aL1:'成长历程', aL2:'2D → 3D V2.1 图形进化 →',
-      kick:'GRAPHIC ARCHIVE · 2026.12 – 2027.01', title:'Usan Note 的成长历程',
-      sub:'2D → 3D V2.1 · 图形引擎・首页・地图画面',
-      tabs:['全部','图形引擎','首页','地图画面'], tabAria:'选择成长轴线',
-      ch:['图形引擎','首页','地图画面'],
-      note:'下一代图形与演出完成后会陆续追加。',
-      items:[
-        ['从平面 2D 地图到立体 3D 地球仪','初期的 2D 平面地图之后，出现了可自己转动地球的 3D 地球仪(V1)。同一张地图可用 2D・3D 按钮来回切换。','实际截图 — 2D 地图（左）・3D 地球仪 V1（右）','罗马帝国地图 — 2D 平面地图与 3D 地球仪 V1 比较'],
-        ['3D 地球仪 V1 → V2 — 活起来的大气与海洋','大气散射、薄云、海底水深、地形阴影与 3D 帆船，让地球生动许多，并成为正式引擎。','实际比较 — V1（左）・V2（右）','3D 地球仪 V1 与 V2 比较 — 大气・云・海底水深'],
-        ['3D 地图 V2.1 — 只走海面','原本横越陆地的航线，现在只走海面。主角帆船变得更大，被字幕遮住的标记与重复的日期也都清掉了。','实际比较 — V2（左）・V2.1（右）','3D 地图 V2 与 V2.1 比较 — 印度洋航线与地球仪'],
-        ['片头 — 0・1 雨丝与地形线','让有机的 0・1 雨丝更沉稳，加入更丰富的地形等高线、黄金标题并润色英文文案。','实际帧图 — v2.2（左）・v3.1（右）','片头 v2.2 与 v3.1 标题帧图比较'],
-        ['从象牙白地图到博物馆色调','把四标签卡片与圆形图标的第一版首页(V1)，全面改版为深航海蓝标头、四色重点与两段式导航的博物馆色调(V2)。','实际截图 — 线上 V1（左）・线上 V2（右）','线上 V1 象牙白地图与线上 V2 博物馆色调比较'],
-        ['大航海主视觉 + 两段式手机优化','在 1600 黄金航路主视觉下加入两段留白卡片。说明更好读，首页打开更轻快，打开时画面跳动的情况也大幅减少。','实际截图 — 优化前（左）・完成后（右）','首页手机优化前后比较 — 主视觉与卡片列表'],
-        ['活着的 0・1 雨伞标志','在标头与页脚的雨伞标志里，0・1 雨丝落下，黄金雨伞把雨弹开。','实际标头帧图 3 格','0・1 雨丝雨伞标志的标头动画 3 格'],
-        ['从单一视图到经典三段自由布局','只有地图下方一张说明卡的初期画面，升级为可自由移动与缩放的媒体、年表、内容三段经典布局。','实际截图 — 初期 2D 单一视图（左）・经典三段自由布局（右）','地图画面 — 初期 2D 单一视图与经典三段自由布局比较'],
-        ['Museum v2 — 鉴赏・探索・学习三模式','学习保留经典三段布局，鉴赏是自动镜头的沉浸式博物馆视图，探索可自己漫游地图的三种模式。针对横屏与竖屏调整。','实际截图 — 学习模式（左）・鉴赏模式（右）','Museum v2 地图画面 — 学习模式经典三段与鉴赏模式比较']
-      ] }
+    ko: { gLbl:'우산노트의 성장 과정', gVer:'2D → 3D', aL1:'우산노트의 성장 과정', aL2:'사진으로 보는 이전과 이후 →',
+      kick:'PHOTO ARCHIVE · 2026.12 – 2027.01', title:'우산노트의 성장 과정', sub:'사진으로 보는 이전과 이후',
+      all:'전체', tabAria:'성장 과정 갈래 선택', note:'새로운 장면이 완성될 때마다 계속 추가됩니다.',
+      w:{ b:'이전', a:'이후', c0:'새해의 변화', c1:'3D 장면', c2:'메인 화면', c3:'지도 화면', c4:'만드는 방식', sl:'이전과 이후 비교 — 좌우로 밀어 보기', see:'이 바다를 3D로 직접 보기', hint:'사진 가운데 손잡이를 좌우로 밀어 보세요.' },
+      items:{
+        n0:['1488년 희망봉, 번개 치는 바다로','단순한 파란 평면이었던 바다가, 번개 치는 폭풍으로 바뀌었습니다.'],
+        n1:['1498년 칼리컷, 황금 노을의 항구로','지도 위 작은 배가 황금 노을 속 함대가 됐습니다. 자체 3D 바다 엔진으로, 앞으로 모든 바다 장면에 함께 씁니다.'],
+        n2:['한 가지 색에서, 주제별 6색 우산으로','역사, 전쟁, 우주, 과학, 자연, 경제. 주제마다 우산 색이 다릅니다.'],
+        e0:['납작한 지도에서 둥근 지구로','평평하게 펼쳐 놓았던 세계를, 이제 손으로 돌려 봅니다.'],
+        e1:['색칠한 땅에서 살아 있는 땅으로','색만 칠했던 땅과 바다에 산맥과 바닷속 깊이가 생겼습니다.'],
+        e2:['배는 이제 바다로만 갑니다','인도 땅을 가로지르던 뱃길이, 이제 남쪽 바다를 돌아 이어집니다.'],
+        e3:['1453년, 성벽 앞의 밤','지도 위 점 하나였던 공성전을, 대포가 불을 뿜는 장면으로 만들었습니다.'],
+        m0:['북적이던 첫 화면을 박물관처럼','색과 단추가 많던 화면을 차분하게 정돈했습니다.'],
+        m1:['잘리던 설명이 끝까지 보이게','카드를 두 줄로 나눠, 휴대폰에서도 편하게 읽힙니다.'],
+        m2:['비가 내리는 우산','쏟아지는 0과 1의 비를 황금빛 우산이 튕겨 냅니다.'],
+        p0:['작은 칸에서 화면 가득한 지도로','작은 칸에 갇혀 있던 지도를 크게 넓혔습니다.'],
+        p1:['읽는 지도에서 감상하는 지도로','카메라가 스스로 움직여, 영화를 보듯 역사를 따라갑니다.'],
+        w0:['따로따로에서 하나의 흐름으로','따로 만들어 손으로 맞추던 영상과 목소리를 이제 한 흐름으로 만들고, 공개 전에 여러 번 확인합니다.']
+      } },
+    en: { gLbl:'Usan Note Growth', gVer:'2D → 3D', aL1:'Usan Note Growth', aL2:'Before and after, in pictures →',
+      kick:'PHOTO ARCHIVE · DEC 2026 – JAN 2027', title:'How Usan Note Grew', sub:'Before and after, in pictures',
+      all:'All', tabAria:'Choose a section', note:'New scenes are added here as they are finished.',
+      w:{ b:'Before', a:'After', c0:'New this year', c1:'3D scenes', c2:'Main screen', c3:'Map view', c4:'How we make it', sl:'Compare before and after — drag left or right', see:'Watch this sea in 3D', hint:'Drag the handle on each photo left or right.' },
+      items:{
+        n0:['1488, Cape of Good Hope: into the lightning','A flat blue sea became a storm split by lightning.'],
+        n1:['1498, Calicut: a harbour in golden light','Tiny map ships became a fleet at sunset. Our own 3D sea engine is for every sea scene to come.'],
+        n2:['From one colour to six umbrellas, one per theme','History, war, space, science, nature, economy. Each theme has its own colour.'],
+        e0:['From a flat map to a round Earth','The world used to lie flat. Now you can spin it with your hand.'],
+        e1:['From painted land to living land','Plain colour gave way to mountain ranges and the depths of the sea.'],
+        e2:['Ships now keep to the sea','A route that cut across India now rounds its southern coast by sea.'],
+        e3:['1453, the night before the walls','A siege that was once a dot on the map is now a scene of roaring cannon.'],
+        m0:['A busy first screen, calm as a museum','We cleared away the crowd of colours and buttons.'],
+        m1:['Descriptions you can read to the end','Cards now use two rows, so they read easily on a phone.'],
+        m2:['An umbrella in the rain','A golden umbrella bounces away a rain of 0s and 1s.'],
+        p0:['From a small box to a map that fills the screen','The map broke out of its little frame.'],
+        p1:['From a map you read to a map you watch','The camera moves by itself, so you follow history like a film.'],
+        w0:['From separate pieces to one flow','Picture and voice are now made together, then checked several times before release.']
+      } },
+    ja: { gLbl:'成長の歩み', gVer:'2D → 3D', aL1:'成長の歩み', aL2:'写真で見る以前と現在 →',
+      kick:'PHOTO ARCHIVE · 2026.12 – 2027.01', title:'Usan Noteの成長の歩み', sub:'写真で見る以前と現在',
+      all:'全体', tabAria:'項目を選ぶ', note:'新しいシーンが完成するたびに追加します。',
+      w:{ b:'以前', a:'現在', c0:'新年の変化', c1:'3Dシーン', c2:'メイン画面', c3:'地図画面', c4:'つくり方', sl:'以前と現在の比較 — 左右に動かす', see:'この海を3Dで見る', hint:'写真の中央のつまみを左右に動かしてみてください。' },
+      items:{
+        n0:['1488年 喜望峰、稲妻の海へ','平らな青い面だった海が、稲妻の走る嵐に変わりました。'],
+        n1:['1498年 カリカット、黄金の夕焼けの港へ','地図の小さな船が、夕焼けの船団に。自作の3D海洋エンジンを、これからの海のシーンすべてで使います。'],
+        n2:['一色から、テーマ別6色の傘へ','歴史、戦争、宇宙、科学、自然、経済。テーマごとに傘の色が違います。'],
+        e0:['平らな地図から丸い地球へ','平らに広げていた世界を、今は手で回して眺められます。'],
+        e1:['塗り分けた大地から、生きた大地へ','色を塗っただけの陸と海に、山脈と海の深さが加わりました。'],
+        e2:['船はもう海の上だけを進みます','インドの陸地を横切っていた航路が、今は南の海を回ってつながります。'],
+        e3:['1453年、城壁の前の夜','地図上の一つの点だった攻城戦を、大砲が火を噴く場面にしました。'],
+        m0:['にぎやかな最初の画面を、博物館のように','色とボタンの多かった画面を、落ち着いた見た目に整えました。'],
+        m1:['途切れていた説明が最後まで読めるように','カードを2段に分け、スマホでも読みやすくしました。'],
+        m2:['雨の降る傘','降りそそぐ0と1の雨を、黄金の傘がはじき返します。'],
+        p0:['小さな枠から、画面いっぱいの地図へ','小さな枠に収まっていた地図を、大きく広げました。'],
+        p1:['読む地図から、眺める地図へ','カメラが自動で動き、映画のように歴史をたどれます。'],
+        w0:['ばらばらから、一つの流れへ','映像と声を一つの流れで作り、公開前に何度も確認します。']
+      } },
+    'zh-TW': { gLbl:'成長歷程', gVer:'2D → 3D', aL1:'成長歷程', aL2:'用照片看之前與之後 →',
+      kick:'PHOTO ARCHIVE · 2026.12 – 2027.01', title:'Usan Note 的成長歷程', sub:'用照片看之前與之後',
+      all:'全部', tabAria:'選擇項目', note:'每完成新的場景，就會繼續加入。',
+      w:{ b:'之前', a:'之後', c0:'新年的變化', c1:'3D 場景', c2:'主畫面', c3:'地圖畫面', c4:'製作方式', sl:'比較之前與之後 — 左右拖曳', see:'用 3D 觀看這片海', hint:'左右拖曳照片中間的把手看看。' },
+      items:{
+        n0:['1488 年好望角，駛入雷電之海','原本只是一片藍色平面的海，變成了雷電交加的暴風雨。'],
+        n1:['1498 年卡利卡特，金色夕陽下的港口','地圖上的小船，變成夕陽中的船隊。自製的 3D 海洋引擎，今後所有海洋場景都會使用。'],
+        n2:['從單一顏色，到依主題區分的六色雨傘','歷史、戰爭、宇宙、科學、自然、經濟，每個主題都有自己的雨傘顏色。'],
+        e0:['從平面地圖到圓圓的地球','原本攤平的世界，現在可以用手轉動來看。'],
+        e1:['從塗色的土地到有生命的大地','只塗上顏色的陸地與海洋，有了山脈與海底的深淺。'],
+        e2:['船隻現在只走海上','原本橫越印度陸地的航線，現在改從南方海面繞行。'],
+        e3:['1453 年，城牆前的夜晚','原本只是地圖上一個點的攻城戰，變成了大砲噴火的場景。'],
+        m0:['熱鬧的首頁，變得像博物館','把顏色與按鈕過多的畫面整理得沉穩清爽。'],
+        m1:['被截斷的說明，現在能完整看到','卡片改為兩行，手機上也容易閱讀。'],
+        m2:['下著雨的雨傘','金色雨傘把落下的 0 與 1 之雨彈開。'],
+        p0:['從小方格到滿版地圖','把困在小方格裡的地圖大幅放大。'],
+        p1:['從閱讀的地圖到欣賞的地圖','鏡頭會自己移動，像看電影一樣跟著歷史走。'],
+        w0:['從各做各的，到一氣呵成','影像與聲音現在一氣呵成，公開前還會反覆確認。']
+      } },
+    'zh-CN': { gLbl:'成长历程', gVer:'2D → 3D', aL1:'成长历程', aL2:'用照片看之前与之后 →',
+      kick:'PHOTO ARCHIVE · 2026.12 – 2027.01', title:'Usan Note 的成长历程', sub:'用照片看之前与之后',
+      all:'全部', tabAria:'选择项目', note:'每完成新的场景，就会继续加入。',
+      w:{ b:'之前', a:'之后', c0:'新年的变化', c1:'3D 场景', c2:'首页', c3:'地图画面', c4:'制作方式', sl:'比较之前与之后 — 左右拖动', see:'用 3D 观看这片海', hint:'左右拖动照片中间的把手看看。' },
+      items:{
+        n0:['1488 年好望角，驶入雷电之海','原本只是一片蓝色平面的海，变成了雷电交加的暴风雨。'],
+        n1:['1498 年卡利卡特，金色夕阳下的港口','地图上的小船，变成夕阳中的船队。自制的 3D 海洋引擎，今后所有海洋场景都会使用。'],
+        n2:['从单一颜色，到按主题区分的六色雨伞','历史、战争、宇宙、科学、自然、经济，每个主题都有自己的雨伞颜色。'],
+        e0:['从平面地图到圆圆的地球','原本摊平的世界，现在可以用手转动来看。'],
+        e1:['从涂色的土地到有生命的大地','只涂上颜色的陆地与海洋，有了山脉与海底的深浅。'],
+        e2:['船只现在只走海上','原本横越印度陆地的航线，现在改从南方海面绕行。'],
+        e3:['1453 年，城墙前的夜晚','原本只是地图上一个点的攻城战，变成了大炮喷火的场景。'],
+        m0:['热闹的首页，变得像博物馆','把颜色与按钮过多的画面整理得沉稳清爽。'],
+        m1:['被截断的说明，现在能完整看到','卡片改为两行，手机上也容易阅读。'],
+        m2:['下着雨的雨伞','金色雨伞把落下的 0 与 1 之雨弹开。'],
+        p0:['从小方格到满屏地图','把困在小方格里的地图大幅放大。'],
+        p1:['从阅读的地图到欣赏的地图','镜头会自己移动，像看电影一样跟着历史走。'],
+        w0:['从各做各的，到一气呵成','影像与声音现在一气呵成，公开前还会反复确认。']
+      } }
   };
 
-
-  /* ── 2026-12-30 ① 01 그래픽 엔진 — 세로 1단 5단계 (그림 안 글자 0 · 라벨은 HTML 5개국어) ── */
-  var GE = {
-    ko: [
-      ['2D 평면 지도','제1세대 — 평면 위의 세계'],
-      ['3D 지구본 V1','제2세대 — 직접 돌려 보는 지구'],
-      ['3D 지구본 V2','대기·구름·해저 수심·범선'],
-      ['3D 지구본 V2.1','항로가 바다 위로만 지나가게'],
-      ['3D 공성 시뮬레이션 · 1453','성벽·대포·공성 순차 연출']
-    ],
-    en: [
-      ['2D flat map','Generation 1 — the world on a flat sheet'],
-      ['3D globe V1','Generation 2 — a globe you can spin'],
-      ['3D globe V2','Sky, clouds, sea floor, ships'],
-      ['3D globe V2.1','Routes that stay on the water'],
-      ['3D siege simulation · 1453','Walls, cannons, staged assault']
-    ],
-    ja: [
-      ['2D 平面地図','第1世代 — 平面の世界'],
-      ['3D 地球儀 V1','第2世代 — 回して見る地球'],
-      ['3D 地球儀 V2','大気・雲・海底の起伏・帆船'],
-      ['3D 地球儀 V2.1','航路は海の上だけに'],
-      ['3D 攻城シミュレーション · 1453','城壁・大砲・攻城の順次演出']
-    ],
-    'zh-TW': [
-      ['2D 平面地圖','第一代 — 平面上的世界'],
-      ['3D 地球儀 V1','第二代 — 可自由轉動的地球'],
-      ['3D 地球儀 V2','大氣・雲・海底地形・帆船'],
-      ['3D 地球儀 V2.1','航線只走海面'],
-      ['3D 攻城模擬 · 1453','城牆・大砲・攻城逐步演出']
-    ],
-    'zh-CN': [
-      ['2D 平面地图','第一代 — 平面上的世界'],
-      ['3D 地球仪 V1','第二代 — 可自由转动的地球'],
-      ['3D 地球仪 V2','大气・云・海底地形・帆船'],
-      ['3D 地球仪 V2.1','航线只走海面'],
-      ['3D 攻城模拟 · 1453','城墙・大炮・攻城逐步演出']
-    ]
-  };
-
-  /* ── 04 제작·검증 프로세스 변화 (BEFORE → AFTER) — 5개국어 ── */
-  var PR = {
-    ko: { title:'제작·검증 프로세스 변화', bn:'수작업 분리 진행', an:'통합 품질 파이프라인',
-      b:['개별 엔진 관리','영상·음성 분리','개별 음성 제작','수동 후반 믹싱','사후 육안 검수'],
-      a:['단일 코어 엔진','사전 자동 점검','음성 톤 정렬','정밀 사운드 믹스','최종 발행 준비'],
-      duck:'-10 dB 덕킹', foot:'모든 콘텐츠는 다단계 검증을 거쳐 공개됩니다' },
-    en: { title:'Production and quality checks', bn:'Separate manual steps', an:'Unified quality pipeline',
-      b:['Engines managed separately','Video and audio kept apart','Voice tracks made one by one','Final mix done by hand','Visual check at the end'],
-      a:['Single core engine','Automated early checks','Voice tone alignment','Precision sound mix','Ready for final release'],
-      duck:'-10 dB ducking', foot:'Everything we publish goes through several stages of checks first' },
-    ja: { title:'制作・検証プロセスの変化', bn:'手作業による個別進行', an:'統合品質パイプライン',
-      b:['エンジン個別管理','映像と音声の分離','音声の個別制作','手動ミックス','完成後の目視確認'],
-      a:['単一コアエンジン','事前の自動点検','音声トーンの統一','精密音響ミックス','最終公開の準備'],
-      duck:'-10 dB ダッキング', foot:'コンテンツはすべて多段階の検証後に公開します' },
-    'zh-TW': { title:'製作與檢驗流程的變化', bn:'各環節手動分開進行', an:'整合式品質流程',
-      b:['引擎各自管理','影像與語音分離','語音逐一製作','手動後製混音','完成後目視檢查'],
-      a:['單一核心引擎','事前自動檢查','語音語調統一','精密混音','最終發布準備'],
-      duck:'-10 dB 閃避', foot:'所有內容皆經過多階段檢驗後才公開' },
-    'zh-CN': { title:'制作与检验流程的变化', bn:'各环节手动分开进行', an:'一体化质量流程',
-      b:['引擎各自管理','视频与语音分离','语音逐条制作','手动后期混音','完成后目视检查'],
-      a:['单一核心引擎','事前自动检查','语音语调统一','精细混音','最终发布准备'],
-      duck:'-10 dB 闪避', foot:'所有内容均经过多阶段检验后才公开' }
-  };
-  function syncProcess(lang){
-    var p = PR[lang] || PR.ko;
-    Array.prototype.forEach.call(D.querySelectorAll('#growthModal [data-pr]'), function(e){
-      var k = e.getAttribute('data-pr'), m = /^([ab])(\d)$/.exec(k);
-      var v = m ? p[m[1]][+m[2]] : p[k];
-      if (v) e.textContent = v;
-    });
-  }
-
-  /* ── 2027-01-01 마일스톤(Ocean Engine v1.0 · 6색 브랜드) — 5개국어 ── */
-  var MS = {
-    ko: { t:'Ocean Engine v1.0 & 6색 장르 브랜드 시스템 완성', i:[
-      ['자체 3D 바다·날씨 엔진','브라우저에서 실시간으로 돌아가는 3D 바다·폭풍·노을 엔진 Ocean Engine v1.0을 직접 만들었습니다. WebGPU → WebGL2로 자동 전환하며, 첫 장면은 1488 희망봉의 번개 폭풍과 1498 칼리컷의 황금 노을입니다.'],
-      ['모든 바다 장면의 공용 엔진','대항해시대를 시작으로 세계 12대 해전 · 적벽대전 · 명량 해전 · 해저 2만 리 등 앞으로의 바다·해전 작품에 함께 씁니다.'],
-      ['테마별 6색 로고 시스템','메인·세계사 navy, 전쟁사·제국 burgundy, 종교·문명·우주 purple, 과학·기술·해양 teal, 자연·생명·지구 green, 경제사·3D 명작관 gold. 우산 안쪽은 장르 색 60%, 홈 첫 로딩은 6색 랜덤(연속 중복 없음)이고, 색이 어긋나면 C01 자동 검사가 잡아냅니다. (9023833 · 395c8d2)'],
-      ['공식 브랜드 팩','은하수와 신전 판화 배너, 초미니멀 딥 네이비 프로필로 확정했습니다.'],
-      ['개국 1호 · 번외 01 별의 먼지','롱폼(한국어·영어)과 영어 단독 쇼츠 v1을 완성했습니다.'],
-      ['다음 v1.1 로드맵','FPV 드론 시네마틱 카메라(다이브 + 360° 플립) · 뱃머리 물보라 · 갈매기 · 일출/일몰 · 밤 별/랜턴']
-    ] },
-    en: { t:'Ocean Engine v1.0 & six-colour genre brand system completed', i:[
-      ['Our own 3D sea and weather engine','We built Ocean Engine v1.0, which renders 3D seas, storms and sunsets live in the browser and switches automatically from WebGPU to WebGL2. Its first scenes are the 1488 lightning storm off the Cape of Good Hope and the golden sunset at Calicut in 1498.'],
-      ['One engine for every sea scene','Starting with Age of Exploration, it will be shared by upcoming sea and naval scenes, including Twelve Great Sea Battles, Red Cliffs, the Battle of Myeongnyang and Twenty Thousand Leagues Under the Sea.'],
-      ['Six logo colours by theme','Main and world history navy, war and empires burgundy, religion, civilisations and space purple, science, technology and the sea teal, nature, life and Earth green, economic history and 3D Museum gold. The inside of the umbrella uses 60% of the genre colour, the home loading screen picks one of the six at random without repeating the last one, and automated check C01 catches any mismatch. (9023833 · 395c8d2)'],
-      ['Official brand pack','Finalised with a Milky Way and temple engraving banner and an ultra-minimal deep-navy profile.'],
-      ['First channel release · Extra 01 Stardust','The long-form video (Korean and English) and an English-only Short, v1, are complete.'],
-      ['Next: v1.1 roadmap','FPV drone cinematic camera (dive + 360° flip) · bow spray · seagulls · sunrise/sunset · night stars/lanterns']
-    ] },
-    ja: { t:'Ocean Engine v1.0 & 6色ジャンル・ブランドシステム完成', i:[
-      ['自社製の3D海洋・天候エンジン','ブラウザ上でリアルタイムに動く3Dの海・嵐・夕焼けエンジン、Ocean Engine v1.0を自作しました。WebGPU → WebGL2へ自動で切り替わります。最初のシーンは1488年 喜望峰の雷の嵐と、1498年 カリカットの黄金の夕焼けです。'],
-      ['すべての海のシーンの共通エンジン','大航海時代を皮切りに、世界12大海戦・赤壁の戦い・鳴梁海戦・海底二万里など、今後の海と海戦の作品で共用します。'],
-      ['テーマ別6色ロゴシステム','メイン・世界史 navy、戦争史・帝国 burgundy、宗教・文明・宇宙 purple、科学・技術・海洋 teal、自然・生命・地球 green、経済史・3Dミュージアム gold。傘の内側はジャンル色60%、ホームの最初のローディングは6色ランダム（連続重複なし）で、色のずれは自動検査C01が見つけます。(9023833 · 395c8d2)'],
-      ['公式ブランドパック','天の川と神殿の版画バナー、超ミニマルなディープネイビーのプロフィールに確定しました。'],
-      ['チャンネル開設第1号 · 番外01 星の塵','長編動画（韓国語・英語）と英語のみのショート v1が完成しました。'],
-      ['次のv1.1ロードマップ','FPVドローン風シネマティックカメラ（ダイブ + 360°フリップ）・船首の水しぶき・カモメ・日の出/日の入り・夜の星/ランタン']
-    ] },
-    'zh-TW': { t:'Ocean Engine v1.0 & 六色類型品牌系統完成', i:[
-      ['自製 3D 海洋與天氣引擎','自行打造在瀏覽器中即時運行的 3D 海洋・暴風雨・夕陽引擎 Ocean Engine v1.0，可由 WebGPU → WebGL2 自動切換。首批場景是 1488 年好望角的雷電風暴，以及 1498 年卡利卡特的金色夕陽。'],
-      ['所有海洋場景的共用引擎','從大航海時代開始，世界十二大海戰・赤壁之戰・鳴梁海戰・海底兩萬里等日後的海洋與海戰作品都將共用。'],
-      ['依主題區分的六色標誌系統','主頁・世界史 navy，戰爭史・帝國 burgundy，宗教・文明・宇宙 purple，科學・技術・海洋 teal，自然・生命・地球 green，經濟史・3D 博物館 gold。雨傘內側使用 60% 的類型色，首頁首次載入從六色中隨機選一（不連續重複），顏色不符時由自動檢查 C01 找出。(9023833 · 395c8d2)'],
-      ['官方品牌素材包','確定採用銀河與神殿版畫橫幅，以及極簡深海軍藍頭像。'],
-      ['開台第一部 · 番外 01 星塵','長片（韓語、英語）與僅英語的 Shorts 短片 v1 已完成。'],
-      ['下一步 v1.1 規劃','FPV 無人機電影感鏡頭（俯衝 + 360° 翻轉）・船首浪花・海鷗・日出/日落・夜空星星/燈籠']
-    ] },
-    'zh-CN': { t:'Ocean Engine v1.0 & 六色类型品牌系统完成', i:[
-      ['自研 3D 海洋与天气引擎','自行打造在浏览器中实时运行的 3D 海洋・暴风雨・夕阳引擎 Ocean Engine v1.0，可由 WebGPU → WebGL2 自动切换。首批场景是 1488 年好望角的雷电风暴，以及 1498 年卡利卡特的金色夕阳。'],
-      ['所有海洋场景的共用引擎','从大航海时代开始，世界十二大海战・赤壁之战・鸣梁海战・海底两万里等今后的海洋与海战作品都将共用。'],
-      ['按主题区分的六色标志系统','主页・世界史 navy，战争史・帝国 burgundy，宗教・文明・宇宙 purple，科学・技术・海洋 teal，自然・生命・地球 green，经济史・3D 博物馆 gold。雨伞内侧使用 60% 的类型色，首页首次加载从六色中随机选一（不连续重复），颜色不符时由自动检查 C01 找出。(9023833 · 395c8d2)'],
-      ['官方品牌素材包','确定采用银河与神殿版画横幅，以及极简深海军蓝头像。'],
-      ['开播第一部 · 番外 01 星尘','长视频（韩语、英语）与仅英语的 Shorts 短视频 v1 已完成。'],
-      ['下一步 v1.1 规划','FPV 无人机电影感镜头（俯冲 + 360° 翻转）・船首浪花・海鸥・日出/日落・夜空星星/灯笼']
-    ] }
-  };
-  function syncMilestone(lang){
-    var m = MS[lang] || MS.ko;
-    Array.prototype.forEach.call(D.querySelectorAll('#growthModal [data-ms]'), function(e){
-      var k = e.getAttribute('data-ms');
-      e.textContent = k === 't' ? m.t : m.i[+k.charAt(0)][k.charAt(1) === 'h' ? 0 : 1];
-    });
-  }
-
-  /* ── ② 5개국어 라벨 (3대 축 탭·챕터·9항목) ── */
+  /* ── ② 5개국어 라벨 (탭 · 갈래 · 사진 설명) ── */
+  function each(root, sel, fn){ Array.prototype.forEach.call(root.querySelectorAll(sel), fn); }
   function setTx(id, txt){ var e = D.getElementById(id); if (e) e.textContent = txt; }
   function syncLabels(lang){
     var t = UI[lang] || UI.ko;
@@ -10911,26 +10758,16 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     var agb = D.getElementById('aboutGrowthBtn'); if (agb) agb.setAttribute('aria-label', t.title);
     setTx('growthKick', t.kick); setTx('growthTitle', t.title); setTx('growthSub', t.sub);
     var gts = D.getElementById('growthTabs'); if (gts) gts.setAttribute('aria-label', t.tabAria);
-    for (var k=0;k<4;k++){ setTx('tb'+k, t.tabs[k]); }
-    for (var c=0;c<3;c++){ setTx('gc'+['Engine','Main','Map'][c], t.ch[c]); }
-    setTx('growthNote', t.note);
-    syncProcess(lang);
-    syncMilestone(lang);
-    for (var i=0;i<9;i++){
-      var x = t.items[i]; if (!x) continue;
-      var a = D.querySelector('[data-g="i'+i+'t"]'); if (a) a.textContent = x[0];
-      var b = D.querySelector('[data-g="i'+i+'d"]'); if (b) b.textContent = x[1];
-      var cc = D.querySelector('[data-g="i'+i+'c"]'); if (cc) cc.textContent = x[2];
-      var im = D.querySelector('#growthModal img[data-g="i'+i+'a"]'); if (im) im.setAttribute('alt', x[3]);
-    }
-    /* ① 01 그래픽 엔진 — 세로 1단 5단계 라벨·설명·대체텍스트 (5개국어) */
-    var ge = GE[lang] || GE.ko;
-    for (var g=0; g<5; g++){
-      var q = ge[g]; if (!q) continue;
-      var gt = D.querySelector('[data-ge="i'+g+'t"]'); if (gt) gt.textContent = q[0];
-      var gc = D.querySelector('[data-ge="i'+g+'c"]'); if (gc) gc.textContent = q[1];
-      var gi = D.querySelector('#growthModal img[data-ge="i'+g+'a"]'); if (gi) gi.setAttribute('alt', q[0] + ' — ' + q[1]);
-    }
+    setTx('tb0', t.all); setTx('growthNote', t.note);
+    if (!growthModal) return;
+    each(growthModal, '[data-gl]', function(e){ e.textContent = t.w[e.getAttribute('data-gl')]; });
+    each(growthModal, '[data-gla]', function(e){ e.setAttribute('aria-label', t.w[e.getAttribute('data-gla')]); });
+    each(growthModal, '[data-see]', function(e){ e.href = './discovery-3d.html?gfx=ultra&t=104' + (lang === 'ko' ? '' : '&lang=' + lang.toLowerCase()); });
+    each(growthModal, '[data-gi]', function(li){
+      var x = t.items[li.getAttribute('data-gi')]; if (!x) return;
+      li.querySelector('.gi-title').textContent = x[0]; li.querySelector('.gi-desc').textContent = x[1];
+      each(li, 'img', function(im){ im.alt = im.hasAttribute('data-one') ? x[0] : x[0] + ' — ' + t.w[im.className === 'ba-b' ? 'b' : 'a']; });
+    });
   }
 
   /* ── ③ 성장 과정 모달 열기/닫기 + 3대 축 필터 탭 ── */
@@ -10939,7 +10776,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var growthTabs = D.getElementById('growthTabs');
   var growthReturn = false;
   function setGTab(key){
-    if (key !== 'engine' && key !== 'main' && key !== 'map') key = 'all';
+    if (['new','engine','main','map'].indexOf(key) < 0) key = 'all';
     if (!growthModal) return;
     growthModal.setAttribute('data-gtab', key);
     if (growthTabs){
@@ -10949,6 +10786,27 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       }
     }
   }
+  /* 탭의 숫자는 실제 사진 항목 수를 세어 적는다 */
+  if (growthTabs) each(growthTabs, '.g-tab', function(b){ var k = b.getAttribute('data-gtab'); b.querySelector('.gt-n').textContent = growthModal.querySelectorAll((k === 'all' ? '' : '[data-pillar="' + k + '"] ') + '.growth-list > .growth-item').length; });
+  /* 이전 ↔ 이후 비교: 손가락 · 마우스로 밀거나 방향키로 옮긴다. 처음 보일 때 한 번 스스로 훑어 보인다(동작 줄이기에서는 멈춘 채) */
+  (function(){
+    if (!growthModal) return;
+    var calm = W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function put(f, v){ v = Math.max(0, Math.min(100, v)); f.style.setProperty('--p', v.toFixed(2) + '%'); var w = f.offsetWidth, x = v / 100 * w, l = f.querySelector('.ba-tb'), z = f.querySelector('.ba-ta'); f.classList.toggle('at-a', x < l.offsetLeft + l.offsetWidth); f.classList.toggle('at-b', x > z.offsetLeft); f.querySelector('.ba-r').value = Math.round(v); }
+    function sweep(f){ var end = +f.getAttribute('data-p'), t0 = 0; f._run = 1; put(f, 100);
+      (function step(now){ if (!f._run) return; if (!t0 && now) t0 = now; var x = t0 ? Math.min(1, (now - t0) / 1900) : 0, u = x < .12 ? 0 : (x - .12) / .88; u = 1 - Math.pow(1 - u, 3); put(f, 100 + (end - 100) * u); if (x < 1) W.requestAnimationFrame(step); else f._run = 0; })(0); }
+    var io = !calm && 'IntersectionObserver' in W ? new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting) return; io.unobserve(e.target); if (!e.target._used) sweep(e.target); }); }, { threshold:.55 }) : null;
+    each(growthModal, '.ba', function(f){
+      var on = false, r = f.querySelector('.ba-r');
+      function at(e){ var b = f.getBoundingClientRect(); put(f, (e.clientX - b.left) / b.width * 100); }
+      f.addEventListener('pointerdown', function(e){ if (e.button) return; on = true; f._run = 0; f._used = 1; try { f.setPointerCapture(e.pointerId); } catch(x){} if (e.pointerType === 'mouse') at(e); });
+      f.addEventListener('pointermove', function(e){ if (on) at(e); });
+      f.addEventListener('pointerup', function(e){ if (on) at(e); on = false; });
+      f.addEventListener('pointercancel', function(){ on = false; });
+      r.addEventListener('input', function(){ f._run = 0; f._used = 1; put(f, +r.value); });
+      if (io) io.observe(f);
+    });
+  })();
   if (growthTabs){
     growthTabs.addEventListener('click', function(e){
       var btn = e.target;
