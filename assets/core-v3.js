@@ -3211,7 +3211,7 @@ html.ux-idle #mapFsBtn, html.ux-idle3 #mapFsBtn, html.ux-idle-hold #mapFsBtn{ op
 .desc-head .lbl{ flex:0 0 auto !important; min-width:0 !important; }
 .desc-head .sp{ flex:1 1 0 !important; min-width:0 !important; }
 
-/* 장면 설명의 크기 조절 [ − | ↺ | + ] 는 머리줄 맨 왼쪽, 수납·접기 [ ‹ | ▴ ] 는 오른쪽 끝(규격 S16). 보이는 칸 36×34px, 누르는 자리 36×44px */
+/* 장면 설명의 크기 조절 [ − | ↺ | + ] 는 머리줄 맨 왼쪽, 수납·접기 [ ‹ | ▴ ] 는 오른쪽 끝(규격 S17). 보이는 칸 36×34px, 누르는 자리 36×44px */
 .desc-head .hseg.desc-size{ flex:0 0 110px; width:110px; min-width:110px; height:34px; overflow:visible; order:0; }
 .desc-head .hseg.desc-win{ flex:0 0 74px; width:74px; min-width:74px; height:34px; overflow:visible; }
 .desc-head .hseg > .hseg-b{ position:relative; font-size:17px; }
@@ -3288,7 +3288,7 @@ html:not(.ux-fs):not(.legend-off) .stage-col > .legend{
   pointer-events:auto; touch-action:auto; cursor:default; z-index:3; }
 html:not(.ux-fs):not(.legend-off) .stage-col > .legend .li{ font-size:10.5px; line-height:1.3; }
 html:not(.ux-fs):not(.legend-off) .stage-col > .legend .lg-x{ position:absolute; right:7px; top:50%; transform:translateY(-50%); margin:0; width:24px; height:24px; }
-/* 지도의 아래 모서리도 위와 같은 라운드다. 범례 띠는 지도에 붙지 않고 6px 아래에 따로 선다(규격 S14·S15, assets/shell/usn-shell.css '학습 화면 틀') */
+/* 지도의 아래 모서리도 위와 같은 라운드다. 범례 띠는 지도에 붙지 않고 6px 아래에 따로 선다(규격 S15·S16, assets/shell/usn-shell.css '학습 화면 틀') */
 .legend .lg-reset{ display:none !important; }
 html.ux-fs .legend{ padding-right:36px; }
 html.ux-fs .legend .lg-x{ position:absolute; right:6px; top:50%; transform:translateY(-50%); margin:0; }
