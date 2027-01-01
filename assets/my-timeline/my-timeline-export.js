@@ -26,7 +26,7 @@
   function ratio(a, b) { a = lum(a); b = lum(b); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); }
   function clear(c, bg, min) { var to = lum(bg) > .3 ? '#000000' : '#FFFFFF', k = 1, r = c; while (ratio(r, bg) < min && k > 0) { k -= .04; r = mix(c, to, k); } return r; }   /* 바탕에서 읽히도록 밝기만 옮긴다 */
   var map = null;
-  function needMap() { return map ? Promise.resolve() : fetch(new URL('../theme-map.json?v=7', URL0).href).then(function (r) { return r.json(); }).then(function (j) { map = j; }); }
+  function needMap() { return map ? Promise.resolve() : fetch(new URL('../theme-map.json?v=8', URL0).href).then(function (r) { return r.json(); }).then(function (j) { map = j; }); }
   function skin() {
     var m = /^(.*)-([ld])$/.exec(set.b), c = m && map && map.categories[m[1]], dk = !!c && m[2] === 'd', bg = !c ? IVORY : dk ? c.band : mix(c.color, '#FFFFFF', .16), top = '', best = 0;
     C.genres.forEach(function (g) { var n = C.ev.filter(function (e) { return e.g === g.k; }).length; if (n > best) { best = n; top = g.color; } });
