@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<script src="../assets/shell/usn-back.js?v=1.1"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>One Earth VR</title>
+<meta name="description" content="로마 콜로세움 상공, 노르망디 해변, 별의 먼지 성간 우주를 VR과 360도 화면으로 둘러보는 실험 페이지.">
+<!-- 첫 공개 승인 전의 실험 페이지. 공개할 때 noindex 를 지우고 canonical · 공유 그림 · 사이트맵을 함께 넣는다 -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0B1522">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon-bv6.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-bv6.png">
+<link rel="stylesheet" href="one-earth-vr.css?v=1.0">
+<!-- 이 폴더의 JS 를 고치면 아래 ?v= 를 함께 올린다(버전은 이 파일 한 곳) -->
+<script type="importmap">{"imports":{
+"three":"../assets/usan-world/vendor/three-r188/three.js",
+"./js/kit.js":"./js/kit.js?v=1.0",
+"./js/comfort.js":"./js/comfort.js?v=1.0",
+"./js/view2d.js":"./js/view2d.js?v=1.0",
+"./js/panel.js":"./js/panel.js?v=1.0",
+"./js/narration.js":"./js/narration.js?v=1.0",
+"./js/i18n.js":"./js/i18n.js?v=1.0",
+"./js/scenes/colosseum.js":"./js/scenes/colosseum.js?v=1.0",
+"./js/scenes/normandy.js":"./js/scenes/normandy.js?v=1.0",
+"./js/scenes/stardust.js":"./js/scenes/stardust.js?v=1.0"}}</script>
+</head>
+<body>
+<canvas id="gl" tabindex="0" role="img" aria-describedby="sub"></canvas>
+<header id="head"><h1 id="ttl"></h1><p id="sub"></p><p id="note"></p></header>
+<button id="gear" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.8v2.6M12 18.6v2.6M21.200 12h-2.600M5.400 12H2.800M18.500 5.500l-1.840 1.840M7.340 16.660 5.500 18.500M18.500 18.500l-1.840-1.840M7.340 7.340 5.500 5.500"/><circle cx="12" cy="12" r="6.600"/></svg></button>
+<p id="cap" aria-live="polite" hidden></p>
+<p id="tip" role="status" hidden></p>
+<footer id="dock">
+  <div id="scenes" role="group"></div>
+  <div id="acts">
+    <button id="say" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5.500v13l10.500-6.500z"/><path class="s" d="M7.500 6.500h9v11h-9z"/></svg><span></span></button>
+    <button id="gyro" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4.500" width="8" height="15" rx="2"/><path d="M4.500 8.500C3.200 10.700 3.200 13.300 4.500 15.500M19.500 8.500c1.300 2.200 1.300 4.800 0 7"/></svg><span></span></button>
+    <button id="vr" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 8.500a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3.200l-2-2.600a1.700 1.700 0 0 0-2.600 0l-2 2.600H5.500a2 2 0 0 1-2-2z"/></svg><span></span></button>
+  </div>
+</footer>
+<span id="wm" aria-hidden="true"><span class="umb" data-usan-logo-live='{"bare":true}'></span><b>usannote.com</b></span>
+<div id="load" role="status"><i></i><span></span></div>
+
+<div class="dlg" id="dlgSet" role="dialog" aria-modal="true" aria-labelledby="setT" hidden><section><header><h2 id="setT"></h2><button class="x" type="button" data-usn-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="opts"></div></section></div>
+<div class="dlg" id="dlgVR" role="dialog" aria-modal="true" aria-labelledby="vrT" hidden><section><header><h2 id="vrT"></h2><button class="x" type="button" data-usn-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="guide"><svg id="eyeFig" viewBox="0 0 120 150" aria-hidden="true"><path d="M8 140h104"/><circle cx="66" cy="30" r="12"/><path d="M66 42v46M66 52l-14 24M66 52l14 24M66 88l-11 52M66 88l11 52"/><rect class="hs" x="48" y="24" width="18" height="11" rx="3"/><path class="ln" d="M8 30h36M20 30v110"/><path class="ln" d="M15 35l5-5 5 5M15 135l5 5 5-5"/><text x="26" y="92">1.6 m</text></svg><ul id="rules"></ul></div><p id="noVR" hidden></p><div id="go"><button id="goVR" type="button"></button><button id="goBox" type="button"></button></div></section></div>
+<script src="../assets/usannote-logo-live.js?v=3.1.1" defer></script>
+<script type="module" src="./js/main.js?v=1.0"></script>
+</body></html>

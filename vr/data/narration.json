@@ -1,0 +1,49 @@
+{
+ "_": "장면별 음성 해설 연결표. audio.langs = 완성된 녹음이 있는 언어, src = vr/ 에서 본 MP3 주소({dir} 는 소문자 언어 코드), cut = 들려줄 구간 [시작 초, 끝 초] 목록. langs 에 없는 언어는 '음성 준비 중'으로 알리고 자막만 차례로 보여 준다. 자막은 srt(그 언어의 자막 파일에서 구간만 읽음. {lang} 는 언어 코드), cues([시작 초, 끝 초, ko, en, ja, zh-TW, zh-CN]), text(녹음이 없을 때 쓸 문장. ko, en, ja, zh-TW, zh-CN) 가운데 하나로 준다. md5 는 시각을 잰 녹음의 앞 8자리로, 녹음을 바꾸면 cut·cues 와 함께 고친다.",
+ "colosseum": {
+  "from": "assets/wordbook/world-architecture-3d.json",
+  "audio": {
+   "langs": [],
+   "src": "",
+   "cut": []
+  },
+  "text": [
+   ["언덕에 기대지 않고 평지에 세운 관람석입니다.", "Seating raised on flat ground instead of leaning on a hillside.", "丘に頼らず平地に建てた観客席です。", "不倚靠山坡，而是在平地上架起的看台。", "不倚靠山坡，而是在平地上架起的看台。"],
+   ["가운데를 향해 늘어선 방사 벽 80장과 둥근 회랑이 약 50,000명의 무게를 나눠 받습니다.", "Eighty walls pointing at the centre, crossed by ring corridors, share the weight of about 50,000 people.", "中心へ向かう80枚の放射壁と環状の回廊が、約50,000人の重さを分けて支えます。", "80 道朝向中心的放射牆與環形走廊，共同分擔約 50,000 人的重量。", "80 道朝向中心的放射墙与环形走廊，共同分担约 50,000 人的重量。"],
+   ["층마다 80개씩 이어지는 아치는 힘을 기둥으로 보내는 동시에 드나드는 문이 됩니다.", "The 80 arches on each level pass the load to the piers and double as ways in and out.", "各階に80ずつ並ぶアーチは、力を柱へ送ると同時に出入口にもなりました。", "每層 80 個拱把力量送往柱墩，同時也是出入口。", "每层 80 个拱把力量送往柱墩，同时也是出入口。"],
+   ["지금은 무너진 남쪽 바깥벽까지 되살린 모습입니다.", "Shown whole, including the outer south wall that has since fallen.", "現在は失われた南側の外壁も復元した姿です。", "此為復原樣貌，包含如今已倒塌的南側外牆。", "此为复原样貌，包含如今已倒塌的南侧外墙。"],
+   ["지하 통로는 개장 뒤 도미티아누스 황제 때 만들었습니다.", "The underground passages were added after the opening, under Domitian.", "地下通路は開場後、ドミティアヌス帝の時に造られました。", "地下通道是啟用後於圖密善皇帝時加建的。", "地下通道是启用后于图密善皇帝时加建的。"]
+  ]
+ },
+ "normandy": {
+  "from": "episodes/ww2/episode.json · 8번 장면",
+  "audio": {
+   "langs": ["ko"],
+   "src": "../audio/ww2/scene-08.mp3",
+   "md5": "9c3dadaf",
+   "cut": [
+    [0, 20.6]
+   ]
+  },
+  "cues": [
+   [0.0, 2.45, "1944년 6월 6일 새벽,", "At dawn on June 6, 1944,", "1944年6月6日未明、", "1944年6月6日拂曉，", "1944年6月6日拂晓，"],
+   [2.45, 5.61, "연합군이 노르망디 다섯 해변에 상륙합니다.", "the Allies land on five beaches in Normandy.", "連合軍がノルマンディーの5つの海岸に上陸します。", "同盟國軍隊在諾曼第五處海灘登陸。", "同盟国军队在诺曼底五个海滩登陆。"],
+   [5.73, 10.24, "유타, 오마하, 골드, 주노, 소드.", "Utah, Omaha, Gold, Juno, Sword.", "ユタ、オマハ、ゴールド、ジュノー、ソード。", "猶他、奧馬哈、黃金、朱諾、寶劍。", "犹他、奥马哈、黄金、朱诺、宝剑。"],
+   [10.65, 13.57, "밤사이 공수부대도 후방에 내렸죠.", "Overnight, airborne troops had also dropped behind the lines.", "夜の間に空挺部隊も後方へ降りていました。", "前一夜，空降部隊也已降落在敵後。", "前一夜，空降部队也已降落在敌后。"],
+   [13.83, 17.02, "하루 만에 15만 명이라니, 굉장했겠네요.", "150,000 in a single day. That must have been something.", "1日で15万人とは、すごかったでしょうね。", "一天之內就有15萬人，場面想必驚人。", "一天之内就有15万人，场面想必惊人。"],
+   [17.02, 20.56, "오마하 해변은 낭떠러지 사격에 피해가 가장 컸죠.", "Omaha Beach suffered the most, under fire from the cliffs.", "オマハ・ビーチは崖の上からの射撃で、被害が最も大きくなりました。", "奧馬哈海灘受到懸崖上的火力攻擊，傷亡最重。", "奥马哈海滩受到悬崖上的火力攻击，伤亡最重。"]
+  ]
+ },
+ "stardust": {
+  "from": "specials/stardust/*.srt",
+  "audio": {
+   "langs": ["ko", "en", "ja", "zh-TW", "zh-CN"],
+   "src": "../specials/stardust/audio/{dir}/narration.mp3",
+   "cut": [
+    [79.7, 87.3],
+    [182.8, 190.4]
+   ]
+  },
+  "srt": "../specials/stardust/{lang}.srt"
+ }
+}

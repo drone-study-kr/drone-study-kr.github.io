@@ -1,0 +1,67 @@
+/* One Earth VR · 2D 화면의 단추와 글. 색은 navy(#56779B, 바탕 #132336) 하나 */
+html,*{-webkit-tap-highlight-color:transparent!important}
+:root{--c:#56779B;--band:#132336;--pan:rgba(13,24,38,.86);--ln:rgba(140,166,195,.34);--ink:#EEF1F5;--mut:#B4C0CE;--gold:#FFD68C;--t:max(12px,env(safe-area-inset-top,0px));--r:max(12px,env(safe-area-inset-right,0px));--l:max(12px,env(safe-area-inset-left,0px));--b:max(10px,env(safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#070B12;color:var(--ink);font:400 15px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none}
+html:lang(ja) body{font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;word-break:normal;line-break:strict}
+html:lang(zh-TW) body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;word-break:normal;line-break:strict}
+html:lang(zh-CN) body{font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;word-break:normal;line-break:strict}
+button{font:inherit;color:inherit;border:0;padding:0;cursor:pointer;touch-action:manipulation;background:none}
+button:active{opacity:.78}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}#gl:focus-visible{outline-offset:-3px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#gl:active{cursor:grabbing}
+
+#head{position:fixed;left:var(--l);top:var(--t);width:calc(100% - 84px - var(--l));pointer-events:none;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 14px rgba(0,0,0,.45)}
+h1{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.015em}#sub{margin-top:2px;font-size:14px;line-height:1.4}#note{margin-top:4px;font-size:11px;line-height:1.35;color:#D6DEE8}
+#gear{position:fixed;right:var(--r);top:var(--t);width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--c);border-radius:8px;background:var(--pan)}#gear svg{width:22px;height:22px}
+
+/* 아래 단추는 서명 위에서 시작한다 */
+#dock{position:fixed;left:var(--l);right:var(--r);bottom:calc(var(--b) + 36px);display:flex;flex-direction:column;gap:8px;align-items:stretch;pointer-events:none}
+#dock>div{display:flex;gap:6px;pointer-events:auto}
+#dock button{flex:1 1 auto;min-width:0;height:46px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;border:1px solid var(--ln);border-radius:8px;background:var(--pan);font-size:14.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+#dock button span{min-width:0;overflow:hidden;text-overflow:ellipsis}#dock svg{width:20px;height:20px;flex:none}
+#dock button[aria-pressed=true]{background:var(--c);border-color:#8CA9C8;color:#fff}
+#say .s,#say[aria-pressed=true] .p{display:none}#say[aria-pressed=true] .s{display:inline}
+@media(hover:hover){#dock button:not([aria-pressed=true]):hover,#gear:hover{background:#1E3550}}
+
+#cap,#tip{position:fixed;left:50%;transform:translateX(-50%);width:max-content;max-width:min(640px,calc(100% - 28px));padding:8px 14px;border-radius:8px;background:rgba(7,13,22,.78);text-align:center;pointer-events:none;text-wrap:balance}
+#cap{bottom:calc(var(--b) + 36px + 100px + 14px);font-size:17px;line-height:1.45;font-weight:500}
+#tip{bottom:calc(var(--b) + 36px + 100px + 14px);font-size:14px;line-height:1.45;color:#DCE4EE}
+#cap:not([hidden])~#tip{bottom:auto;top:calc(var(--t) + 92px)}
+
+/* 서명: 모든 편과 같은 수치(assets/shell/usn-shell.css 의 '1. 서명') */
+#wm{position:fixed;z-index:6;right:max(12px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;gap:3px;color:#D3D7DE;font-size:12px;line-height:1;letter-spacing:-.01em;white-space:nowrap;pointer-events:none}
+#wm b{font-weight:700;opacity:.5;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#wm .umb{--usan-fill:rgba(86,119,155,.6);--usan-line:#D3D7DE;--usan-lo:.55;--usan-w:2.6;--usan-hands:none;--usan-shade:drop-shadow(0 1px 1px rgba(0,0,0,.35));flex:0 0 auto;display:block;width:2.667em;height:2.334em}
+
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:14px;color:var(--mut);pointer-events:none;opacity:0;transition:opacity .25s}
+#load.on{opacity:1}#load i{width:132px;height:2px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold)) 0 0/40% 100% no-repeat rgba(255,255,255,.16)}#load.on i{animation:run 1.3s ease-in-out infinite}
+@keyframes run{0%{background-position:-66% 0}100%{background-position:166% 0}}
+#load.bad{opacity:1}#load.bad i{display:none}#load.bad span{max-width:300px;text-align:center;color:var(--ink);font-size:15px}
+
+.dlg{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:14px;background:rgba(4,8,14,.62);overflow:auto}
+.dlg section{width:min(440px,100%);max-height:calc(100dvh - 28px);overflow:auto;padding:16px 18px 18px;border:1px solid var(--c);border-radius:12px;background:#122031;overscroll-behavior:contain}
+.dlg section>header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}h2{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+.x{width:44px;height:44px;margin:-8px -12px -8px 0;display:grid;place-items:center;flex:none}.x svg{width:22px;height:22px}
+.row{padding:11px 0;border-top:1px solid rgba(140,166,195,.2)}.row:first-child{border-top:0}.row>b{display:block;margin-bottom:7px;font-size:14px;font-weight:600}.row small{display:block;margin-top:6px;font-size:12.500px;color:var(--mut)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{flex:1 1 auto;min-height:44px;padding:5px 11px;border:1px solid var(--ln);border-radius:8px;background:#1A2D44;font-size:14px;font-weight:500;line-height:1.3}.seg button[aria-pressed=true]{background:var(--c);border-color:#8CA9C8;color:#fff;font-weight:600}
+#guide{display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center}#eyeFig{width:104px;height:130px;color:#C6D2E0;stroke-width:2}#eyeFig .ln{stroke:var(--gold);stroke-width:1.400}#eyeFig .hs{fill:var(--c);stroke:#EEF1F5}#eyeFig text{fill:var(--gold);stroke:none;font-size:14px;font-weight:700}
+#rules{list-style:none;padding:0;display:grid;gap:9px;font-size:14px;line-height:1.45}#rules li{padding-left:12px;position:relative}#rules li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+#noVR{margin-top:12px;padding-top:12px;border-top:1px solid rgba(140,166,195,.2);font-size:13.500px;color:var(--mut)}
+#go{display:flex;gap:8px;margin-top:16px}#go button{flex:1 1 0;min-height:48px;padding:6px 10px;border:1px solid var(--ln);border-radius:8px;background:#1A2D44;font-weight:600;line-height:1.3}#go button.main{background:var(--c);border-color:#8CA9C8;color:#fff}
+
+/* 좌우 스테레오와 촬영 화면에는 조작 요소가 없다 */
+html.box :is(#head,#gear,#dock,#cap,#wm){visibility:hidden}html.box #tip{top:auto;bottom:16px}
+html.clean :is(#gear,#dock,#tip){display:none!important}html.clean #cap{bottom:calc(var(--b) + 44px)}
+
+@media(min-width:760px) and (min-height:521px){
+ #dock{left:50%;right:auto;transform:translateX(-50%);flex-direction:row;gap:14px;bottom:calc(var(--b) + 14px);align-items:center}#dock button{flex:none;padding:0 18px;font-size:15px}
+ #cap,#tip{bottom:calc(var(--b) + 14px + 46px + 20px)}#cap{font-size:20px}h1{font-size:26px}#sub{font-size:16px}#note{font-size:12px}
+}
+/* 낮은 가로 화면: 한 줄. 오른쪽 끝은 서명 자리라 비운다 */
+@media(max-height:520px){#dock{flex-direction:row;gap:10px;bottom:var(--b);right:calc(var(--r) + 124px)}#dock>div{flex:1 1 auto}#dock button{height:44px;padding:0 8px;font-size:13px;gap:5px}#cap,#tip{bottom:calc(var(--b) + 44px + 10px)}#cap{font-size:16px}h1{font-size:18px}#sub{font-size:13px}#cap:not([hidden])~#tip{top:var(--t)}}
+@media(max-height:520px){#dlgVR section{width:min(720px,100%);padding:10px 16px 14px}#dlgVR #guide{grid-template-columns:74px 1fr}#dlgVR #eyeFig{width:74px;height:92px}#rules{grid-template-columns:1fr 1fr;gap:7px 16px;font-size:13px}#noVR{margin-top:8px;padding-top:8px;font-size:12.500px}#go{margin-top:10px}#go button{min-height:44px}}
+@media(max-height:520px) and (max-width:759px){#dock svg{display:none}#dock button{padding:0 7px}}
+@media(max-width:430px){#dock button{padding:0 7px;gap:5px}}
+@media(max-width:379px){#dock button{font-size:13.500px;padding:0 5px;gap:4px}#guide{grid-template-columns:78px 1fr}#eyeFig{width:78px;height:98px}}
+@media(prefers-reduced-motion:reduce){#load.on i{animation:none;background-position:50% 0}#load{transition:none}}
