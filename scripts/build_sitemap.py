@@ -19,7 +19,7 @@ from xml.sax.saxutils import escape
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SITE = 'https://usannote.com/'
 SKIP = ('_backup/', 'assets/cine/', '.github/')
-PDF = ['auto-engine-v2.pdf', 'drone-study-guide-12p.pdf', 'mock-exam-200.pdf', 'mech-core-7p.pdf', 'pdf/kr-history-timeline-a3.pdf']   # 공개한 PDF
+PDF = ['auto-engine-v2.pdf', 'drone-study-guide-12p.pdf', 'mock-exam-200.pdf', 'mech-core-7p.pdf', 'pdf/kr-history-timeline-a3.pdf'] + ['pdf/a3/usannote-a3-%s-%s.pdf' % (w, l) for w in ('silk-road', 'mongol-empire', 'korean-history', 'age-of-exploration', 'roman-empire') for l in ('ko', 'en')]   # 공개한 PDF
 CODE = {'zh-Hant': 'zh-TW', 'zh-Hans': 'zh-CN'}
 ORDER = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN', 'x-default']
 KST = timezone(timedelta(hours=9))
