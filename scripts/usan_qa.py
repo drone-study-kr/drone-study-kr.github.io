@@ -1893,7 +1893,7 @@ def corner(d, w, h):
 
 # S18. 자리(위 = 오른쪽 = 12px) → 1탭 펼침(같은 자리·모양, 톱니 반시계) → 두 번 탭 접기(시계). 손가락 터치로 누른다
 GEAR_POS_JS = r"""() => { const b = [...document.querySelectorAll('.usn-gear-b')].find(e => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden'); if (!b) return null;
-  const m = b.parentElement, r = b.getBoundingClientRect(), a = parseFloat(getComputedStyle(b.querySelector('svg')).rotate) || 0, mb = document.querySelector('#mapbox'); let top = 0;
+  const m = b.parentElement, r = b.getBoundingClientRect(), g = b.querySelector('svg'), a = g ? parseFloat(getComputedStyle(g).rotate) || 0 : 0, mb = document.querySelector('#mapbox'); let top = 0;
   if (mb) { top = Math.max(0, mb.getBoundingClientRect().top); const h = document.querySelector('.top'); if (h && getComputedStyle(h).visibility !== 'hidden') top = Math.max(top, h.getBoundingClientRect().bottom); }
   return { right: Math.round((innerWidth - r.right) * 10) / 10, top: Math.round((r.top - top) * 10) / 10, w: Math.round(r.width), x: r.left + r.width / 2, y: r.top + r.height / 2, deg: Math.round(a), open: m.classList.contains('is-open'), op: +getComputedStyle(b).opacity, menu: m.classList.contains('has-x') }; }"""
 
