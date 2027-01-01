@@ -73,7 +73,7 @@ function shader(HEAD, CAMU, PATHU) {
 function ground(HEAD, CAMU, PATHU) {
   return [HEAD + CAMU + PATHU + 'layout(location=0)in vec4 m;layout(location=1)in vec4 k;layout(location=2)in vec4 w;layout(location=3)in vec4 c;out vec2 vP;out float vA;\n' +
     'void main(){float q=clamp((uT-m.x)/(m.y-m.x),0.,1.),s=mix(m.z,m.w,ez(q));vec3 T,P=at(k.x,s,T);P=normalize(P+cross(P,T)*k.y);vP=vec2(gl_VertexID&1,gl_VertexID>>1)*2.-1.;' +
-    'vA=c.z*smoothstep(w.x,w.y,uT)*(1.-smoothstep(w.z,w.w,uT))*(s<0.||s>1.?0.:1.)*smoothstep(0.,vz(.08),dot(P,uE)-1.);gl_Position=vA>.004?proj(P*1.0002+(uR*vP.x*c.x+uU*(vP.y*c.y+c.w))*k.z):vec4(2,2,0,1);}',
+    'vA=c.z*smoothstep(w.x,w.y,uT)*(1.-smoothstep(w.z,w.w,uT))*(s<0.||s>1.?0.:1.)*smoothstep(0.,vz(.08),dot(P,uE)-1.);/* 비스듬히 내려다본 그림이라 앞쪽 궤도가 더 낮다: 그림자도 그만큼 기운다 */ float fc=dot(T,uR)<0.?-1.:1.,sl=c.x>.52?-.27*fc:0.;gl_Position=vA>.004?proj(P*1.0002+(uR*vP.x*c.x+uU*(vP.y*c.y+c.w+vP.x*c.x*sl))*k.z):vec4(2,2,0,1);}',
     HEAD + 'in vec2 vP;in float vA;out vec4 o;void main(){float r=dot(vP,vP);if(r>1.)discard;float a=vA*(.62*smoothstep(1.,.0,r)+.38*smoothstep(.42,.0,r));o=vec4(vec3(.012,.012,.016)*a,a);}'];
 }
 /* 궤도 자국(울트라): 지나온 길 위의 두 줄. wake 처럼 길을 거슬러 펴고 뒤로 갈수록 옅다 */
@@ -92,7 +92,7 @@ function data(list, E) {
   return { part: new Float32Array(D), contact: new Float32Array(G), track: new Float32Array(K) };
 }
 /* 접지 그림자 [반폭, 반높이, 짙기, 위로 옮김](몸집의 몫) · 궤도 자국 [길이, 좌우 간격, 줄 폭, 짙기] */
-var CONTACT = { tank: [.60, .17, .62, .05], vehicle: [.56, .15, .58, .04], gun: [.56, .15, .55, .05], foot: [.24, .075, .60, .01], horse: [.50, .11, .55, .02], camel: [.50, .10, .5, .02] };
+var CONTACT = { tank: [.58, .17, .74, .11], vehicle: [.54, .15, .66, .09], gun: [.54, .15, .60, .08], foot: [.24, .075, .60, .01], horse: [.50, .11, .55, .02], camel: [.50, .10, .5, .02] };
 var TRACK = { tank: [2.6, .17, .040, .42], vehicle: [2.0, .13, .028, .34] };
 
 /* ═ 2D 지도(위에서 본 그림판) ═ c 는 2D 컨텍스트 */
