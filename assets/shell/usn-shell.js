@@ -562,16 +562,16 @@ if(MAP) (function(){
 function joySync(){ if(!joy) return; var on=pinned()&&!U.film&&has('globe-on')&&!(w.USAN_STAGE&&USAN_STAGE.cover); if(has('usn-pin')!==on){ root.classList.toggle('usn-pin',on); setTimeout(place,0); } var s=$('.usn-stick',joy), h=$('.usn-home',joy), t=T('joy'), n=T('home'); if(s.getAttribute('aria-label')!==t){ s.setAttribute('aria-label',t); h.setAttribute('aria-label',n); h.title=n; $('span',h).textContent=n; } $$('.usn-pinz button',joy).forEach(function(b,i){ var x=T(i?'zout':'zin'); if(b.getAttribute('aria-label')!==x) b.setAttribute('aria-label',x); b.disabled=i?U.zt>=2.499:U.zt<=.451; }); }
 /* 오른쪽 아래, 서명 바로 위. 세로 화면은 [↺] 를 위에 얹고, 낮은 화면은 한 줄로 눕힌다
    그 자리가 자막 · 범례 · 안내 글 · ⚙ · 🔍 와 겹치면 지도 안에서 가장 가까운 빈자리로 옮긴다. 한번 앉은 자리는 겹칠 때만 바꾸고, 쥐고 있는 동안에는 움직이지 않는다 */
-var seat=null;
+var joyAt=null;
 function joySeat(W,H,fs){ if(!joy||!has('usn-pin')||J.on) return; var mb=box($('#mapbox')); joy.classList.toggle('low',H<=520); var jw=joy.offsetWidth, jh=joy.offsetHeight; if(!jw) return;
   function goal(e,k){ var r=box(e), b=H-(parseFloat(css[k])||0); return {l:r.l,t:b-(r.b-r.t),r:r.r,b:b}; }   /* 0.25초 동안 옮겨 가는 중에도 다 옮겨 간 뒤의 자리로 잰다 */
   var top=Math.max(mb.t,0)+4, bot=Math.min(mb.b,H)-4, right=Math.min(mb.r,W)-12; if(!fs){ rects('.top,#mvTabs').forEach(function(o){ if(o.t<H*.3) top=Math.max(top,o.b+4); }); rects('#gvFooter').forEach(function(o){ if(o.t>H*.4) bot=Math.min(bot,o.t-4); }); }
   var O=txt('#gvCap').concat(rects('#legend,#stagePick,#timelinePanel,#sgStage.on-map,#card.hyb-float,#speechBar.on,.usn-scene-note,.usn-cap .usn-gear-b,.usn-find-b,.usn-tfold,.usn-films-b'+(fs?',#dock,#goldChip':'')),[box(wm)],src?[goal(src,'--usn-wb')]:[]), P=[].map.call(joy.children,function(e){ return [e.offsetLeft,e.offsetTop,e.offsetLeft+e.offsetWidth,e.offsetTop+e.offsetHeight]; });
   function free(x,y){ return y>=top&&y+jh<=bot&&x>=mb.l+4&&x+jw<=right+.5&&!P.some(function(c){ return O.some(function(o){ return x+c[0]<o.r+3&&x+c[2]>o.l-3&&y+c[1]<o.b+3&&y+c[3]>o.t-3; }); }); }
   var x0=right-jw, y0=clamp(H-(parseFloat(css['--usn-xb'])||0)-4-jh,top,Math.max(top,bot-jh)), key=[W,H,fs,jw,has('mv-watch'),has('mv-explore'),Math.round(mb.t)].join(), at=null, dx, dy;
-  if(seat&&seat.k===key&&free(seat.x,seat.y)) at=[seat.x,seat.y];
+  if(joyAt&&joyAt.k===key&&free(joyAt.x,joyAt.y)) at=[joyAt.x,joyAt.y];
   for(dx=0;!at&&dx<W*.6;dx+=10) for(dy=0;!at&&dy<H;dy+=3){ if(free(x0-dx,y0-dy)) at=[x0-dx,y0-dy]; else if(free(x0-dx,y0+dy)) at=[x0-dx,y0+dy]; }
-  if(!at) at=[x0,y0]; seat={k:key,x:at[0],y:at[1]}; v('--usn-jr',W-at[0]-jw); v('--usn-jb',H-at[1]-jh); }
+  if(!at) at=[x0,y0]; joyAt={k:key,x:at[0],y:at[1]}; v('--usn-jr',W-at[0]-jw); v('--usn-jb',H-at[1]-jh); }
 
 /* ═ 사진 저장 · 녹화 ═  (규격 S30)  그리는 일은 usn-capture.js. 누를 때 한 번만 내려받는다 */
 var recBar=null;
