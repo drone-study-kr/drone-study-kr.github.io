@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script src="assets/shell/usn-back.js?v=1.0"></script>
+<meta charset="utf-8"><script src="assets/shell/usn-back.js?v=1.1"></script>
 <meta name="usan-theme" content="world">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>대항해시대 3D — 우산노트</title>
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
-<script src="assets/usannote-3d/lang.js?v=1.2" data-film="discovery"></script>
+<script src="assets/usannote-3d/lang.js?v=1.4" data-film="discovery"></script>
 <!-- 엔진에는 사건 데이터가 없습니다. 대본은 discovery-timeline-v2.json, 지도는 discovery-geo.js, 글꼴은 usannote-fonts.js -->
 <style>
 html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
@@ -91,8 +91,10 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 #oeTip{position:absolute;z-index:5;left:50%;top:calc(92px + env(safe-area-inset-top,0px));transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100vw - 32px);padding:10px 16px;border:1px solid rgba(120,152,188,.62);border-radius:12px;background:rgba(19,35,54,.94);color:#F6EAD0;font-size:13.5px;font-weight:600;line-height:1.5;text-align:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;pointer-events:none}
 #oeTip.on{opacity:1;visibility:visible;transition:opacity .3s}
 @media(prefers-reduced-motion:reduce){#oeGfx,#oeGfx span,#oeTip{transition:none}}
-#u3dWm{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(62px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;color:#F6EAD0;font-size:12.5px;font-weight:600;letter-spacing:.01em;line-height:1;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.75))}
-#u3dWm svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}#u3dWm svg path:first-child{fill:#56779B;fill-opacity:.6;stroke:none}
+#u3dWm{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(62px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:5px;color:#D3D7DE;font-size:12.5px;line-height:1;pointer-events:none}
+#u3dWm b{opacity:.5;font-weight:700;letter-spacing:-.01em;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+#u3dWm .usn-umb{position:relative;display:block;flex:0 0 auto;width:2.654em;height:2.654em;margin:-.601em -.477em -.352em}
+#u3dWm svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#u3dWm svg path:first-child{fill:#56779B;fill-opacity:.6}
 #u3dWm[hidden]{display:none}
 </style>
 <meta name="color-scheme" content="dark">
@@ -124,8 +126,10 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <div id="bar"><button id="bclean" type="button"></button><button id="bsrt" type="button">ko.srt 저장 (S)</button></div>
 <div id="msg"></div>
 <script src="usannote-fonts.js"></script>
+<script src="assets/usannote-logo-live.js?v=2.9.1"></script>
+<script src="assets/usannote-watermark.js?v=1.0"></script>
 <script src="discovery-geo.js"></script>
-<script src="assets/usan-world/core.js?v=1.0.0"></script>
+<script src="assets/usan-world/core.js?v=1.0.1"></script>
 <script src="assets/usan-world/stages/film.js?v=1.0.0"></script>
 <script>
 (function(){
@@ -143,8 +147,7 @@ var pendingSeek=null,renderFn=null,playing=false,clockT=0,lastNow=0;
 var CLEAN=window.__CLEAN===true||/^(1|true)$/.test(new URLSearchParams(location.search).get('clean')||'');
 /* 2026-12-29 · 5개국어: ?lang=ko|en|ja|zh-cn|zh-tw → discovery-timeline-v2[.<lang>].json (ko 는 기존 원본 파일) */
 var LANG5=(function(){var l=String(new URLSearchParams(location.search).get('lang')||'ko').toLowerCase();return /^(en|ja|zh-cn|zh-tw)$/.test(l)?l:'ko';})();
-var TLFILE=function(l){return 'discovery-timeline-v2'+(l&&l!=='ko'?'.'+l:'')+'.json';};window.__LANG5=LANG5;
-var USN_UMB=window.__UMB=['M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85z','M32 19.15v-2.8M32 38v11a4.5 4.5 0 0 1-9 0'];
+var TLFILE=function(l){return 'discovery-timeline-v2'+(l&&l!=='ko'?'.'+l:'')+'.json?v=3';};window.__LANG5=LANG5;
 var clamp=function(x,a,b){return x<a?a:x>b?b:x;};
 var ss=function(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*x*(x*(x*6-15)+10);};
 var win=function(t,a,b,c,d){return ss(a,b,t)*(1-ss(c,d,t));};
@@ -301,7 +304,8 @@ function compileTimeline(tl){
   /* year: belongs to the event. It appears with the event, stays, and is replaced in a single frame */
   BEATS.forEach(function(q){q.lock=[q.t0,q.t1];});
   /* freeze: the picture stops, then eases back into time */
-  BEATS.forEach(function(q){var f=q.b.freeze;if(!f)return;var a=q.t0+f.at*q.k;FRZ.push([a,a+f.dur,f.grey==null?.75:f.grey,f.ease||2.5,f.keep||[],f.text?L10(f.text):'',f.hold||0]);});
+  BEATS.forEach(function(q){var f=q.b.freeze;if(!f)return;var a=f.say!=null?q.s.t0+f.say-.06:q.t0+f.at*q.k,hold=f.hold||0,nx=f.say!=null&&(q.b.say||[]).filter(function(w){return w[0]>f.say;})[0];
+    if(nx)hold=Math.max(0,Math.min(hold,q.s.t0+nx[0]-.1-a-f.dur));FRZ.push([a,a+f.dur,f.grey==null?.75:f.grey,f.ease||2.5,f.keep||[],f.text?L10(f.text):'',hold]);});
   /* brightness of the ruling state's metal, scene by scene */
   if(hk.gold!=null)GOLDK.push([0,hk.gold],[Math.max(0,(hk.dur||0)-1),hk.gold]);
   SC.forEach(function(o){var g=o.S.gold==null?.3:o.S.gold;GOLDK.push([o.t0+(GOLDK.length?0:-1),g]);});
@@ -316,7 +320,9 @@ function schedule(hk,en){
     if(S.title)add('title',o.t0+.15,Math.max(o.t0+1.8,f.t0-.15),1,{kick:L10(S.act),text:L10(S.title),sub:L10(S.range)});
     o.beats.forEach(function(q){var b=q.b,end=q.lock[1]-.12,cp=b.captions||[],n=cp.length,a=q.t0+.15,e=q.t1-.35,w=(e-a)/n;
       if(b.label)add('pin',q.t0+.05+q.ar*.7,Math.min(end,q.t1-.25,b.label_out!=null?q.t0+b.label_out:1e9),0,{q:q,text:L10(b.label),sub:L10(b.name),latin:b.latin});
-      cp.forEach(function(c,j){if(Array.isArray(c))add('cap',q.t0+c[0]*q.k,Math.min(q.t0+c[1]*q.k,e),0,{text:L10(c[2]),lat:c[3]});else add('cap',a+w*j,a+w*(j+1)-.12,0,{text:L10(c.text?c.text:c),lat:c.lat});});
+      /* say = 녹음이 그 문장을 말하는 시각 [시작, 끝](장면 처음부터 잰 초). 자막은 말과 함께 나타나 다음 문장까지, 장면의 마지막 문장은 말이 끝나고 2.5초까지 남는다(규격 A05) */
+      cp.forEach(function(c,j){var V=b.say&&b.say[j];if(V){var nx=b.say[j+1],fz=b.freeze&&b.freeze.say>V[0]&&(!nx||b.freeze.say<nx[0])?b.freeze.say:nx?nx[0]:1e9;add('cap',o.t0+V[0]-.06,Math.min(o.t0+fz-.08,o.t0+V[1]+2.5,q.t1-.1),0,{text:L10(Array.isArray(c)?c[2]:c.text?c.text:c),lat:Array.isArray(c)?c[3]:c.lat});}
+        else if(Array.isArray(c))add('cap',q.t0+c[0]*q.k,Math.min(q.t0+c[1]*q.k,e),0,{text:L10(c[2]),lat:c[3]});else add('cap',a+w*j,a+w*(j+1)-.12,0,{text:L10(c.text?c.text:c),lat:c.lat});});
       (b.actors||[]).forEach(function(A){(A.camps||[]).forEach(function(m){add('camp',q.t0+q.ar+.3*q.k,q.t0+q.ar+(m.until==null?A.phase[3]:m.until)*q.k+.15,0,{text:L10(m.text),latin:m.latin,side:m.side,A:A,q:q});});});
       (b.regions_text||[]).forEach(function(r,j){add('reg',q.t0+(r.t==null?1.2:r.t),Math.min(end,q.t1-1.2)-.1,2+j,{text:L10(r.text),latin:r.latin,at:r.at,sz:r.size});});});});
   if(en.dur)add('end',DUR-en.dur+.6,DUR-.9,0,{text:L10(en.title),sub:L10(en.sub)});
@@ -960,9 +966,8 @@ var ST={cap:{size:72,weight:600,color:IV,blur:24,max:1720},capLat:{size:44,sans:
   camp:{size:54,sans:1,weight:600,color:'#fff6e0',blur:16},campB:{size:54,sans:1,weight:600,color:'#ffa594',blur:16},snapY:{size:150,weight:600,color:'#fff1cc',sp:3,blur:34},snapT:{size:92,weight:600,color:'#fff8e8',blur:26,max:1640},
   kick:{size:32,sans:1,weight:600,color:GO,sp:4},title:{size:78,weight:600,color:IV,blur:22,max:1200},amb:{size:33,sans:1,weight:500,color:'#ded9cc',blur:9},ambL:{size:20,sans:1,weight:500,color:'#c9c8c4',sp:2.5,blur:7},range:{size:48,sans:1,weight:500,color:PALE,sp:1.5},
   big:{size:74,weight:600,color:'#fff4d8',blur:30,max:1640},bigSub:{size:32,sans:1,weight:500,color:'#e2d4b2',sp:1,blur:14},end:{size:124,weight:600,color:'#f8e6bd',blur:34,max:1600},endSub:{size:29,sans:1,weight:500,color:'#dccfae',sp:2,blur:14}};
-/* 서명: 슬림 라인 우산(안쪽은 세계사 테마색 60%) + usannote.com. 보통 화면은 페이지의 #u3dWm 이, 클린·녹화 화면(?clean=1 · ?wm=1)은 그림 안의 이것이 맡는다 */
-var WMIN=CLEAN||/[?&]wm=1(&|$)/.test(location.search),BRAND=(function(){var F='600 25px '+SANS,s='usannote.com',p=14;cx.font=F;var w=cx.measureText(s).width;tc2.width=Math.ceil(w)+44+p*2;tc2.height=36+p*2;cx.shadowColor='rgba(4,8,16,.8)';cx.shadowBlur=7;cx.save();cx.translate(p,p-1);cx.scale(36/41,36/41);cx.translate(-11.5,-14.5);cx.globalAlpha=.6;cx.fillStyle='#56779B';cx.fill(new Path2D(USN_UMB[0]));cx.globalAlpha=1;cx.strokeStyle='#F6EAD0';cx.lineWidth=1.9;cx.lineCap=cx.lineJoin='round';cx.stroke(new Path2D(USN_UMB[0]+USN_UMB[1]));cx.restore();cx.shadowColor='rgba(4,8,16,.8)';cx.shadowBlur=7;cx.font=F;cx.textBaseline='alphabetic';cx.fillStyle='#F6EAD0';cx.fillText(s,p+43,p+26);cx.shadowColor='transparent';
-  var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc2);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(function(q){gl.texParameteri(gl.TEXTURE_2D,q[0],q[1]);});return{t:t,w:tc2.width,h:tc2.height,pad:p,tw:w+44,base:p+26};})();
+/* 서명(규격 S12 · S25): 보통 화면은 페이지의 #u3dWm 이, 클린·녹화 화면(?clean=1 · ?wm=1)은 그림 안의 이것이 맡는다. 모양과 움직임은 assets/usannote-watermark.js */
+var WMIN=CLEAN||/[?&]wm=1(&|$)/.test(location.search),BRAND=window.UsanWatermark&&UsanWatermark.film(gl,'#56779B',{size:25,font:SANS});
 var DIG=[];for(var q=0;q<10;q++)DIG.push(text(String(q),{size:92,weight:600,color:'#fff1cc',blur:20}));
 var DW=Math.max.apply(0,DIG.map(function(d){return d.tw;}))+1;
 
@@ -1122,7 +1127,7 @@ function render(t){
     else if(x.kind==='title'){put(tx(x.kick,ST.kick),96,106,0,a);put(tx(x.text,ST.title),94,196,0,a);if(x.sub)put(tx(x.sub,ST.range),96,264,0,a);}
     else if(x.kind==='big'){put(tx(x.text,ST.big),W/2,H-(x.sub?168:130),.5,a);if(x.sub)put(tx(x.sub,ST.bigSub),W/2,H-108,.5,a);}
     else if(x.kind==='end'){if(x.text)put(tx(x.text,ST.end),W/2,H/2+18,.5,a);if(x.sub)put(tx(x.sub,ST.endSub),W/2,H/2+92,.5,a);}});
-  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(WMIN)put(BRAND,W-34,H-26,1,hud*.92);
+  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(WMIN&&BRAND&&hud>.004)put(BRAND.at(t-(HK.shots?HK.dur-CUT:0)),W-34,H-26,1,hud);
   var yr=yearAt(t);if(hud>.004&&yr!=null){var sY=String(yr),X=W-96;if(yr<1){sY=String(Math.max(1,-yr));put(tx('BC',ST.kick),X,132,1,hud);X-=66;}for(var i=sY.length-1;i>=0;i--){put(DIG[+sY[i]],X-DW/2,132,.5,hud);X-=DW;}if(yr>0&&yr<1000)put(tx('AD',ST.kick),X-14,132,1,hud);}
   if(EN.dur){var blk=ss(DUR-.9,DUR-.05,t);if(blk>0)sprite(W/2,H/2,W,[0,0,0],blk>.9999?1:blk,2);}
   gl.disable(gl.BLEND);
@@ -1251,13 +1256,13 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/narration.js?v=1.2"></script>
 <script src="assets/usannote-3d/player.js?v=1.4"></script>
-<script src="assets/shell/usn-shell.js?v=3.9.2"></script>
+<script src="assets/shell/usn-shell.js?v=3.10-ask"></script>
 <script>
 /* 초소형 모핑 ⚙ 와 서명. 언어 · 자막 단추는 원래 것을 대신 눌러 준다(동작과 주소는 그대로) */
 (function(){
-  var D=document,ui=D.getElementById('u3d-ui'),wm=D.getElementById('u3dWm'),qs=new URLSearchParams(location.search),P=window.__UMB||['',''];
-  wm.innerHTML='<svg viewBox="11.5 14.5 41 41"><path d="'+P[0]+'"/><path d="'+P[0]+P[1]+'"/></svg><b>usannote.com</b>';
-  var clean=/^(1|true|yes)$/i.test(qs.get('clean')||'');wm.hidden=clean||qs.get('wm')==='1';
+  var D=document,ui=D.getElementById('u3d-ui'),wm=D.getElementById('u3dWm'),qs=new URLSearchParams(location.search);
+  wm.innerHTML='<span class="usn-umb"><svg viewBox="0 0 64 64"><path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0"/></svg></span><b>usannote.com</b>';
+  var clean=/^(1|true|yes)$/i.test(qs.get('clean')||'');wm.hidden=clean||qs.get('wm')==='1';if(!wm.hidden&&window.UsanLogoLive)UsanLogoLive.mount(wm.firstChild);
   if(!window.USN_GEAR)return;
   var L=['ko','en','ja','zh-cn','zh-tw'],li=Math.max(0,L.indexOf(String(qs.get('lang')||'ko').toLowerCase()));
   var X={menu:['메뉴 열기','Open the menu','メニューを開く','打开菜单','開啟選單'],lang:['언어','Language','言語','语言','語言'],cap:['자막 끄기','Hide captions','字幕を消す','关闭字幕','關閉字幕'],cap1:['자막 켜기','Show captions','字幕を表示','显示字幕','顯示字幕'],gfx:['그래픽','Graphics','画質','画质','畫質'],std:['표준','Standard','標準','标准','標準'],ultra:['울트라 · 풀 연출','Ultra · Full effects','ウルトラ · フル演出','极致 · 完整演出','極致 · 完整演出'],fpv:['FPV 카메라','FPV camera','FPVカメラ','FPV 镜头','FPV 鏡頭'],full:['전체화면','Full screen','全画面','全屏','全螢幕'],u1:['울트라','Ultra','ウルトラ','极致','極致'],u2:[' · 풀 연출',' · Full effects',' · フル演出',' · 完整演出',' · 完整演出'],tip:['3D 바다 장면이 켜졌습니다: ','3D sea scenes are on: ','3Dの海の場面をオンにしました：','已开启3D海洋场景：','已開啟3D海洋場景：'],no:['이 기기에서는 3D 바다 장면을 열 수 없어 지도 연출로 보여 줍니다.','This device cannot open the 3D sea scenes, so the map version plays.','この端末では3Dの海の場面を開けないため、地図の演出で表示します。','此设备无法打开3D海洋场景，将以地图演出显示。','此裝置無法開啟3D海洋場景，將以地圖演出顯示。']};

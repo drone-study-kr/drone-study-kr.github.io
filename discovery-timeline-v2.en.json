@@ -7,6 +7,7 @@
   "fps": 30,
   "brand": "USANNOTE"
  },
+ "voice": {"file": "audio/narration/discovery-3d-en.mp3", "md5": "68a40d2e"},
  "theme": {
   "capital": [
    -9.14,
@@ -1700,7 +1701,7 @@
    "beats": [
     {
      "year": 1415,
-     "label": "Ceuta",
+     "at": 4.01, "say": [[4.31, 9.31], [9.59, 13.39]], "label": "Ceuta",
      "name": "Portugal seizes the city",
      "pin": [
       -5.31,
@@ -1784,7 +1785,7 @@
     },
     {
      "year": 1434,
-     "label": "Cape Bojador",
+     "at": 13.55, "say": [[13.85, 17.83], [18.89, 21.19]], "label": "Cape Bojador",
      "name": "Rounding the cape no ship could pass",
      "pin": [
       -14.5,
@@ -1835,7 +1836,7 @@
     },
     {
      "year": 1444,
-     "label": "Lagos",
+     "at": 21.47, "say": [[21.77, 28.21], [28.67, 31.81]], "label": "Lagos",
      "name": "235 captives from West Africa",
      "pin": [
       -8.67,
@@ -1886,7 +1887,7 @@
     },
     {
      "year": 1453,
-     "label": "Constantinople",
+     "at": 32.03, "say": [[32.33, 34.63], [34.85, 36.79], [37.55, 39.67]], "label": "Constantinople",
      "name": "The Ottoman conquest",
      "pin": [
       28.95,
@@ -1992,7 +1993,7 @@
     },
     {
      "year": 1460,
-     "label": "Sagres",
+     "at": 39.83, "say": [[40.13, 45.43], [45.83, 48.93]], "label": "Sagres",
      "name": "The death of Prince Henry",
      "pin": [
       -8.94,
@@ -2088,7 +2089,7 @@
    "beats": [
     {
      "year": 1479,
-     "label": "Alcáçovas",
+     "at": 3.94, "say": [[4.24, 9.42], [10.06, 14.63]], "label": "Alcáçovas",
      "name": "A treaty with Castile",
      "pin": [
       -8.15,
@@ -2153,7 +2154,7 @@
     },
     {
      "year": 1482,
-     "label": "Elmina",
+     "at": 14.55, "say": [[14.85, 18.78], [19.06, 21.89]], "label": "Elmina",
      "name": "A fortress on the Gold Coast",
      "pin": [
       -1.35,
@@ -2225,7 +2226,7 @@
     },
     {
      "year": 1482,
-     "label": "Congo River",
+     "at": 21.8, "say": [[22.1, 26.78], [27.18, 31.61]], "label": "Congo River",
      "name": "Diogo Cão’s voyage",
      "pin": [
       12.35,
@@ -2292,7 +2293,7 @@
     },
     {
      "year": 1487,
-     "label": "Lisbon",
+     "at": 31.52, "say": [[31.82, 36.37], [36.53, 39.3]], "label": "Lisbon",
      "name": "Bartolomeu Dias sets sail",
      "pin": [
       -9.14,
@@ -2341,7 +2342,7 @@
     },
     {
      "year": 1488,
-     "label": "Cape of Good Hope",
+     "at": 39.26, "say": [[39.56, 44.56], [44.73, 47.86]], "label": "Cape of Good Hope",
      "name": "Rounding Africa’s southern tip",
      "pin": [
       18.47,
@@ -2444,7 +2445,7 @@
    "beats": [
     {
      "year": 1492,
-     "label": "Palos",
+     "at": 3.66, "say": [[3.96, 8.44], [8.84, 12.46]], "label": "Palos",
      "name": "Three ships set sail",
      "pin": [
       -6.89,
@@ -2494,7 +2495,7 @@
     },
     {
      "year": 1492,
-     "label": "San Salvador",
+     "at": 12.44, "say": [[12.74, 15.52], [15.98, 20.02], [20.18, 22.74]], "label": "San Salvador",
      "name": "The island’s own name was Guanahaní",
      "pin": [
       -74.5,
@@ -2557,7 +2558,7 @@
     },
     {
      "year": 1493,
-     "label": "Palos",
+     "at": 22.94, "say": [[23.24, 27.95], [28.23, 30.83]], "label": "Palos",
      "name": "The first voyage returns",
      "pin": [
       -6.89,
@@ -2613,7 +2614,7 @@
     },
     {
      "year": 1493,
-     "label": "Hispaniola",
+     "at": 30.75, "say": [[31.05, 35.81], [36.75, 39.17]], "label": "Hispaniola",
      "name": "Seventeen ships on a second voyage",
      "pin": [
       -71.0,
@@ -2673,7 +2674,7 @@
     },
     {
      "year": 1494,
-     "label": "Tordesillas",
+     "at": 39.34, "say": [[39.64, 42.41], [42.87, 46.19], [46.53, 50.31]], "label": "Tordesillas",
      "name": "A line drawn across the sea",
      "pin": [
       -5.0,
@@ -2741,7 +2742,7 @@
     },
     {
      "year": 1497,
-     "label": "Newfoundland",
+     "at": 50.41, "say": [[50.71, 52.91], [53.13, 55.85]], "label": "Newfoundland",
      "name": "John Cabot’s probable landing site",
      "pin": [
       -53.1,
@@ -2834,7 +2835,7 @@
    "beats": [
     {
      "year": 1497,
-     "label": "Lisbon",
+     "at": 3.57, "say": [[3.87, 8.61], [8.89, 11.91]], "label": "Lisbon",
      "name": "Vasco da Gama sets sail",
      "pin": [
       -9.14,
@@ -2884,7 +2885,7 @@
     },
     {
      "year": 1498,
-     "label": "Malindi",
+     "at": 11.95, "say": [[12.25, 17.43], [17.77, 20.79]], "label": "Malindi",
      "name": "A port on the East African coast",
      "pin": [
       40.12,
@@ -2948,7 +2949,7 @@
     },
     {
      "year": 1498,
-     "label": "Calicut",
+     "at": 20.77, "say": [[21.07, 26.05], [26.39, 29.52]], "label": "Calicut",
      "name": "The port of spices",
      "pin": [
       75.77,
@@ -3013,7 +3014,7 @@
     },
     {
      "year": 1499,
-     "label": "Lisbon",
+     "at": 29.63, "say": [[29.93, 34.54], [34.76, 40.07]], "label": "Lisbon",
      "name": "Homeward with a cargo of spices",
      "pin": [
       -9.14,
@@ -3061,7 +3062,7 @@
     },
     {
      "year": 1500,
-     "label": "Porto Seguro",
+     "at": 40.19, "say": [[40.49, 45.22], [45.38, 48.36]], "label": "Porto Seguro",
      "name": "Cabral reaches Brazil",
      "pin": [
       -39.06,
@@ -3171,7 +3172,7 @@
    "beats": [
     {
      "year": 1509,
-     "label": "Diu",
+     "at": 3.76, "say": [[4.06, 8.68], [9.49, 12.66]], "label": "Diu",
      "name": "A naval battle in the Indian Ocean",
      "pin": [
       70.98,
@@ -3252,7 +3253,7 @@
     },
     {
      "year": 1510,
-     "label": "Goa",
+     "at": 12.81, "say": [[13.11, 18.16], [18.68, 21.68]], "label": "Goa",
      "name": "Portugal’s foothold in India",
      "pin": [
       73.9,
@@ -3348,7 +3349,7 @@
     },
     {
      "year": 1511,
-     "label": "Malacca",
+     "at": 21.81, "say": [[22.11, 25.66], [25.76, 29.13]], "label": "Malacca",
      "name": "The gateway of the spice strait",
      "pin": [
       102.25,
@@ -3456,7 +3457,7 @@
     },
     {
      "year": 1512,
-     "label": "Banda Islands",
+     "at": 29.25, "say": [[29.55, 33.4], [33.62, 37.17]], "label": "Banda Islands",
      "name": "The island of nutmeg",
      "pin": [
       129.9,
@@ -3519,7 +3520,7 @@
     },
     {
      "year": 1515,
-     "label": "Hormuz",
+     "at": 37.32, "say": [[37.62, 41.21], [41.55, 45.3]], "label": "Hormuz",
      "name": "The gateway to the Persian Gulf",
      "pin": [
       56.46,
@@ -3624,7 +3625,7 @@
    "beats": [
     {
      "year": 1519,
-     "label": "Sanlúcar",
+     "at": 4.47, "say": [[4.77, 9.63], [9.97, 14.51]], "label": "Sanlúcar",
      "name": "Magellan’s fleet sets sail",
      "pin": [
       -6.35,
@@ -3681,7 +3682,7 @@
     },
     {
      "year": 1520,
-     "label": "Strait of Magellan",
+     "at": 14.4, "say": [[14.7, 20.1], [20.18, 23.94]], "label": "Strait of Magellan",
      "name": "A passage at the continent’s southern tip",
      "pin": [
       -70.9,
@@ -3726,7 +3727,7 @@
     },
     {
      "year": 1520,
-     "label": "Pacific Ocean",
+     "at": 23.92, "say": [[24.22, 27.98], [28.24, 32.01], [32.27, 34.84]], "label": "Pacific Ocean",
      "name": "Three months and twenty days at sea",
      "pin": [
       -112,
@@ -3782,7 +3783,7 @@
     },
     {
      "year": 1521,
-     "label": "Mactan",
+     "at": 34.88, "say": [[35.18, 40.6], [40.94, 45.1]], "label": "Mactan",
      "name": "The death of Magellan",
      "pin": [
       123.97,
@@ -3846,7 +3847,7 @@
     },
     {
      "year": 1522,
-     "label": "Sanlúcar",
+     "at": 45.02, "say": [[45.32, 50.5], [50.58, 54.82]], "label": "Sanlúcar",
      "name": "The first circumnavigation",
      "pin": [
       -6.35,
@@ -3939,7 +3940,7 @@
    "beats": [
     {
      "year": 1519,
-     "label": "Tenochtitlan",
+     "at": 3.88, "say": [[4.18, 6.2], [6.3, 9.92]], "label": "Tenochtitlan",
      "name": "A capital built on a lake",
      "pin": [
       -99.13,
@@ -4113,7 +4114,7 @@
     },
     {
      "year": 1520,
-     "label": "Tenochtitlan",
+     "at": 10.02, "say": [[10.32, 14.36], [14.58, 18.02]], "label": "Tenochtitlan",
      "name": "Smallpox sweeps the land",
      "pin": [
       -99.13,
@@ -4156,7 +4157,7 @@
     },
     {
      "year": 1521,
-     "label": "Tenochtitlan",
+     "at": 18.12, "say": [[18.42, 22.7], [23.16, 27.4]], "label": "Tenochtitlan",
      "name": "The fall of the Aztec capital",
      "pin": [
       -99.13,
@@ -4266,7 +4267,7 @@
     },
     {
      "year": 1532,
-     "label": "Cajamarca",
+     "at": 27.24, "say": [[27.54, 32.55], [32.71, 36.93]], "label": "Cajamarca",
      "name": "The Inca emperor is captured",
      "pin": [
       -78.51,
@@ -4359,7 +4360,7 @@
     },
     {
      "year": 1533,
-     "label": "Cusco",
+     "at": 36.85, "say": [[37.15, 41.73], [41.83, 44.49]], "label": "Cusco",
      "name": "The Inca capital",
      "pin": [
       -71.97,
@@ -4464,7 +4465,7 @@
     },
     {
      "year": 1545,
-     "label": "Potosí",
+     "at": 44.65, "say": [[44.95, 50.37], [51.43, 55.26]], "label": "Potosí",
      "name": "Cerro Rico, the mountain of silver",
      "pin": [
       -65.75,
@@ -4613,7 +4614,7 @@
    "beats": [
     {
      "year": 1543,
-     "label": "Tanegashima",
+     "at": 3.48, "say": [[3.78, 8.84], [9.54, 13.28]], "label": "Tanegashima",
      "name": "The island where the musket arrived",
      "pin": [
       130.97,
@@ -4663,7 +4664,7 @@
     },
     {
      "year": 1557,
-     "label": "Macau",
+     "at": 13.56, "say": [[13.86, 17.66], [17.88, 21.02]], "label": "Macau",
      "name": "A trading post off Ming China",
      "pin": [
       113.54,
@@ -4739,7 +4740,7 @@
     },
     {
      "year": 1565,
-     "label": "Acapulco",
+     "at": 21.24, "say": [[21.54, 26.42], [26.58, 30.02]], "label": "Acapulco",
      "name": "The route back across the Pacific",
      "pin": [
       -99.9,
@@ -4801,7 +4802,7 @@
     },
     {
      "year": 1571,
-     "label": "Manila",
+     "at": 30.42, "say": [[30.72, 33.08], [33.16, 36.26]], "label": "Manila",
      "name": "Spain’s base in Asia",
      "pin": [
       120.98,
@@ -4881,7 +4882,7 @@
     },
     {
      "year": 1573,
-     "label": "Acapulco",
+     "at": 36.18, "say": [[36.48, 40.46], [40.92, 43.76], [44.22, 48.24]], "label": "Acapulco",
      "name": "The Manila galleon",
      "pin": [
       -99.9,
@@ -4998,7 +4999,7 @@
    "beats": [
     {
      "year": 1571,
-     "label": "Lepanto",
+     "at": 4.91, "say": [[5.21, 10.3], [10.58, 15.63]], "label": "Lepanto",
      "name": "A great battle of oared warships",
      "pin": [
       21.2,
@@ -5079,7 +5080,7 @@
     },
     {
      "year": 1580,
-     "label": "Plymouth",
+     "at": 15.87, "say": [[16.17, 21.28], [21.74, 24.71]], "label": "Plymouth",
      "name": "Drake circles the globe",
      "pin": [
       -4.14,
@@ -5148,7 +5149,7 @@
     },
     {
      "year": 1587,
-     "label": "Cádiz",
+     "at": 24.87, "say": [[25.17, 29.06], [29.58, 33.02]], "label": "Cádiz",
      "name": "Drake’s raid",
      "pin": [
       -6.29,
@@ -5239,7 +5240,7 @@
     },
     {
      "year": 1588,
-     "label": "Lisbon",
+     "at": 33.27, "say": [[33.57, 38.98], [39.2, 41.5]], "label": "Lisbon",
      "name": "The Armada sets sail",
      "pin": [
       -9.14,
@@ -5293,7 +5294,7 @@
     },
     {
      "year": 1588,
-     "label": "Calais",
+     "at": 41.68, "say": [[41.98, 47.72], [49.68, 52.86]], "label": "Calais",
      "name": "The night of the fire ships",
      "pin": [
       1.85,
@@ -5328,7 +5329,7 @@
       ]
      ],
      "freeze": {
-      "at": 5.5,
+      "say": 48.0, "at": 5.5,
       "dur": 1.1,
       "grey": 0,
       "ease": 2.2,
@@ -5343,7 +5344,7 @@
      ],
      "bgm": 5,
      "w": 1.45,
-     "len": 11.4,
+     "len": 8.2,
      "actors": [
       {
        "type": "fireraid",
@@ -5396,11 +5397,11 @@
     },
     {
      "year": 1588,
-     "label": "Gravelines",
+     "at": 53.1, "say": [[53.4, 58.21], [58.49, 61.81]], "label": "Gravelines",
      "name": "The cannonade at dawn",
      "pin": [
       2.12,
-      51.0
+      51.1
      ],
      "cam": {
       "at": [
@@ -5479,7 +5480,7 @@
     },
     {
      "year": 1588,
-     "label": "Ireland",
+     "at": 62.01, "say": [[62.31, 66.48], [66.82, 70.29]], "label": "Ireland",
      "name": "The return through the storms",
      "pin": [
       -10.1,
@@ -5567,7 +5568,7 @@
    "beats": [
     {
      "year": 1592,
-     "label": "Busan",
+     "at": 3.5, "say": [[3.8, 9.52], [9.74, 13.84]], "label": "Busan",
      "name": "Matchlocks and the Imjin War",
      "pin": [
       129.05,
@@ -5608,7 +5609,7 @@
     },
     {
      "year": 1595,
-     "label": "Texel",
+     "at": 14.35, "say": [[14.65, 19.72], [20.06, 23.08]], "label": "Texel",
      "name": "The Dutch sail for the East Indies",
      "pin": [
       4.8,
@@ -5673,7 +5674,7 @@
     },
     {
      "year": 1600,
-     "label": "Bungo",
+     "at": 23.11, "say": [[23.41, 27.58], [27.92, 32.38]], "label": "Bungo",
      "name": "The arrival of the Liefde",
      "pin": [
       131.8,
@@ -5732,7 +5733,7 @@
     },
     {
      "year": 1600,
-     "label": "London",
+     "at": 32.66, "say": [[32.96, 37.33], [37.6, 40.6]], "label": "London",
      "name": "The English East India Company",
      "pin": [
       -0.12,
@@ -5790,7 +5791,7 @@
     },
     {
      "year": 1600,
-     "pin": [
+     "at": 41.3, "say": [[41.6, 45.85], [46.18, 50.5], [50.96, 54.48]], "pin": [
       -20,
       12
      ],
