@@ -43,7 +43,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <link rel="stylesheet" href="assets/usannote-3d/lang.css?v=1.0">
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
 <script src="assets/usannote-3d/lang.js?v=1.2" data-film="ww2"></script>
-<script src="assets/shell/usn-note.js?v=1.0"></script>
+<script src="assets/shell/usn-note.js?v=1.1"></script>
 <script src="assets/cine/war-cine-film.js?v=1.3"></script>
 <script src="assets/usannote-logo-live.js?v=2.8"></script>
 <script src="assets/usannote-3d/film-mark.js?v=1.0"></script>
@@ -51,7 +51,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <style>
 /* 2027-01-01 · ⚙(공용 USN_GEAR) 한 칸에 언어 · 그래픽(표준/울트라) · 자막 · 전체화면을 모은다. 색은 theme-map.json 의 전쟁사 색을 따른다 */
 #u3d-ui .u3d-langwrap,#u3d-ui .u3d-mode{position:absolute;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
-#u3d-ui .u3d-top{padding-right:calc(58px + env(safe-area-inset-right,0px))}
+#u3d-ui .u3d-top{padding-right:calc(95px + env(safe-area-inset-right,0px))}
 #u3d-ui .usn-gear{z-index:6}
 #u3d-ui .usn-cube>button[aria-pressed="true"],#u3d-ui .usn-cube>button[aria-expanded="true"]{color:var(--u3d-gold)}
 #u3d-ui .we-sheet{position:absolute;z-index:7;top:calc(var(--gear-b,70px) + 8px);right:calc(12px + env(safe-area-inset-right,0px));box-sizing:border-box;max-width:calc(100vw - 24px);padding:6px;border:1px solid var(--usn-edge,rgba(163,98,90,.62));border-radius:14px;background:var(--usn-panel-s,rgba(42,23,22,.96));box-shadow:0 14px 34px rgba(0,0,0,.52);pointer-events:auto}
@@ -1064,7 +1064,7 @@ function ringAt(v,at,r,c,a,px){var C=ll(at[0],at[1]),e=norm(cross([0,1,0],C)),n=
   gl.bindBuffer(gl.ARRAY_BUFFER,ringBuf);gl.bufferSubData(gl.ARRAY_BUFFER,0,D);strokeP(v,ringVAO,RN,1,c,a,px);}
 function stU(p,s){var c0=s.c0,c1=s.c1;set(p+'0',[c0[0],c0[1],c0[2],s.alpha==null?.88:s.alpha]);set(p+'1',[c1[0],c1[1],c1[2],s.mix==null?.5:s.mix]);set(p+'2',[s.mottle==null?.34:s.mottle,s.ash?1:0,s.hatch?1:0,s.cap?1:0]);}
 var HK=TL.hook||{dur:0},EN=TL.end||{dur:0},E0=DUR-(EN.dur||0);
-function alphaOf(x,t){if(x.kind==='snap')return 1;if(x.kind==='camp')return win(t,x.a-.001,x.a+.10,x.b-.16,x.b);if(x.kind==='big')return win(t,x.a,x.a+.12,x.b-.2,x.b);return win(t,x.a,x.a+Math.min(.35,(x.b-x.a)*.3),x.b-Math.min(.35,(x.b-x.a)*.3),x.b);}
+function alphaOf(x,t){if(x.kind==='snap')return 1;if(x.kind==='camp')return win(t,x.a-.001,x.a+.10,x.b-.16,x.b);if(x.kind==='big'||x.kind==='cap')return win(t,x.a,x.a+.12,x.b-.2,x.b);return win(t,x.a,x.a+Math.min(.35,(x.b-x.a)*.3),x.b-Math.min(.35,(x.b-x.a)*.3),x.b);}
 
 /* ---- 3D 무대 장면: 비트 안 상대 시각(초) → 전체 시각 ---- */
 var FILM=(window.USN_FILM&&!HK.only)?window.USN_FILM(gl,[{q:[6,4],a:8.7,b:12.9,kind:'sea',preset:'midway',p:[.27,.40],clock:[12.4,14.9],cam:[[0,18.5,6.1,36,1,6.6,-12,35],[0,14.4,5.5,32.4,3.2,6.9,-12,35]]},{q:[9,1],a:6.3,b:11.2,kind:'sea',preset:'normandy',p:[.30,.58],clock:[13,17.6]}].map(function(o){var q=SC[o.q[0]-1].beats[o.q[1]-1];return Object.assign({},o,{a:q.t0+o.a,b:Math.min(q.t0+o.b,q.t1-.05)});}),PH,function(){return playing;},function(){render(clockT);}):null;window.__STAGE=FILM;
@@ -1178,7 +1178,8 @@ function flow(now){var s=lag(now),v=voice(),d=v?v.currentTime-clockT-s:0;return 
 function heard(){var t=clockT+lag(performance.now()),v=voice();return Math.min(window.__DURATION||t,v&&Math.abs(v.currentTime-t)<.8?v.currentTime:t);}
 function tick(now){
   if(!playing||!renderFn)return;
-  clockT+=flow(now);lastNow=now;
+  var a=window.__U3D_CLOCK?window.__U3D_CLOCK(clockT):null;   /* 나레이션이 나오는 동안은 audio.currentTime 이 영상의 시계다(player.js, 규격 A04) */
+  clockT=a!=null?a:clockT+flow(now);lastNow=now;
   if(clockT>=DUR){clockT=DUR;playing=false;}
   renderFn(clockT);if(playing)requestAnimationFrame(tick);
 }
@@ -1254,8 +1255,8 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 </div>
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/narration.js?v=1.2"></script>
-<script src="assets/usannote-3d/player.js?v=1.3"></script>
-<script src="assets/shell/usn-shell.js?v=3.4.1.1"></script>
+<script src="assets/usannote-3d/player.js?v=1.4"></script>
+<script src="assets/shell/usn-shell.js?v=3.6.1"></script>
 <script>
 /* ⚙ : 언어 · 그래픽(표준 / 울트라) · 자막 · 전체화면. 언어와 자막 단추는 원래 것을 대신 눌러 준다(동작과 주소는 그대로) */
 (function(){
@@ -1287,7 +1288,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
   paint();
   bC.addEventListener('click',function(){var b=D.getElementById(clean?'u3dSubsBtn':'u3dCleanBtn');if(b)b.click();});
   if(bF)bF.addEventListener('click',function(){if(D.fullscreenElement)D.exitFullscreen();else D.documentElement.requestFullscreen().catch(function(){});});
-  var g=window.USN_GEAR({host:ui,panel:cube,set:'[data-k="set"]',label:T('menu'),outside:true,sheets:[sL,sG],hold:function(){return !sL.hidden||!sG.hidden;},onstate:function(n){if(n!=='open')close();}});g.show();
+  var g=window.USN_GEAR({host:ui,panel:cube,set:'[data-k="set"]',label:T('menu'),outside:true,find:true,sheets:[sL,sG],hold:function(){return !sL.hidden||!sG.hidden;},onstate:function(n){if(n!=='open')close();}});g.show();
   ui.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(!sL.hidden||!sG.hidden)close();else if(g.state()==='open')g.fold();});
   D.addEventListener('pointerdown',function(e){if(sL.hidden&&sG.hidden||!e.target.closest||e.target.closest('.usn-gear,.we-sheet'))return;close();},true);
 })();

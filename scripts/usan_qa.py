@@ -84,7 +84,7 @@ SPEC = {
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
     'M03': ('유적은 실제 위치에 작게(건물 12px·배 84px 안)', r'^M03'),
     'M04': ('유적은 화면에 들어온 뒤 2초 안에 완공', r'^M04'),
-    'S01': ('위쪽 조작: 접힌 ⚙ → 홈 2×2 · 지도 캡슐 한 줄(가로·세로 단추 0개) · 명작관과 스페셜 4×2', r'^우측 상단|^S01'),
+    'S01': ('위쪽 조작: 접힌 ⚙(바로 왼쪽에 🔍) → 홈 2×2 · 지도 캡슐 한 줄(가로·세로 단추 0개) · 명작관과 스페셜 4×2', r'^우측 상단|^S01'),
     'S02': ('usannote.com 서명 보임', r'usannote\.com 워터마크'),
     'S03': ('네이티브 select 0개', r'^S03'),
     'S04': ('브라우저 기계음(speechSynthesis) 0회', r'^S04'),
@@ -94,9 +94,9 @@ SPEC = {
     'S08': ('지도·명작관·스페셜 오른쪽 아래 2×2: 세로·가로 전체화면 / 범례 또는 패널 · 화면 잠금', r'^S08'),
     'S09': ('지도 9편 하단 재생 바: 세 화면 × 영상·탐험·학습 × 접기 3단계에서 ▶ 가 보이고(28px 이상, 화면 안) 모양이 같음', r'^S09'),
     'S10': ('지도 9편 상단 바 접기·펼치기: 세 화면 × 영상·탐험·학습', r'^S10'),
-    'S11': ('명작관·스페셜 상단 압축: 제목 + 네모 ⚙ 28~32px(누르는 자리 44px), 필터는 바로 아래, 누르면 4×2 로 커지고 3.5초 뒤 접힘. 전편 ⚙: 접혀도 펼쳐도 오른쪽 위 같은 자리(0px), 한 번 = 펼침 → 설정, 두 번 = 접기, 열면 반시계 90도 · 접으면 시계 방향, 동작 줄이기는 즉시', r'^S11'),
+    'S11': ('명작관·스페셜 상단 압축: 제목 + 🔍 + 네모 ⚙ 28~32px(누르는 자리 44px), 필터는 바로 아래, 누르면 4×2 로 커지고 3.5초 뒤 접힘. 전편 ⚙: 접혀도 펼쳐도 오른쪽 위 같은 자리(0px), 한 번 = 펼침 → 설정, 두 번 = 접기, 열면 반시계 90도 · 접으면 시계 방향, 동작 줄이기는 즉시', r'^S11'),
     'S12': ('usannote.com 서명: 우산 안쪽 = 작품 색(theme-map.json) 60%. 적용한 편은 SIGN_FILL', r'^S12'),
-    'S13': ('대항해시대 3D(discovery-3d.html) 오른쪽 위: 네모 ⚙ + 한 번에 켜고 끄는 그래픽 버전 단추(표준 / 울트라 · 풀 연출)', r'^S13'),
+    'S13': ('대항해시대 3D(discovery-3d.html) 오른쪽 위: 🔍 + 네모 ⚙ + 한 번에 켜고 끄는 그래픽 버전 단추(표준 / 울트라 · 풀 연출)', r'^S13'),
     'S14': ('전편 ⚙ 와 펼친 상자 · 설정 창의 색 = theme-map.json 의 장르 색(바탕 band, 테두리·선택 color), 홈은 탭을 바꾸는 즉시, 전체 탭은 딥 네이비, 글자 명암비 4.5:1 이상', r'^S14'),
     'S15': ('지도 9편: 장면·자막·범례가 바뀌어도 지도 상자·범례 띠·연표 창·설명 창·재생 바의 자리와 크기가 그대로(출렁임 0px)', r'^S15'),
     'S16': ('지도·3D 화면의 아래 모서리 라운드 = 위 모서리(overflow: hidden 포함)', r'^S16'),
@@ -107,10 +107,12 @@ SPEC = {
     'S21': ('지도 장면 전환은 0.3~0.5초 크로스페이드 한 번: 단계 되돌아감·보이는 카메라 튐·재마운트 0', r'^S21'),
     'S22': ('장면 안내 글("모식 재현")은 3D 화면 왼쪽 위: 네 화면 × 5개국어에서 화면 세로 25% 안, ⚙·머리글·지점 단추와 겹침 0, 문구와 모양은 assets/shell/usn-note.js 한 곳', r'^S22'),
     'S23': ('뒤로 가기 = 맨 위 창 하나만 닫기(assets/shell/usn-back.js): 같은 주소 유지, ×·바깥·Esc 로 닫으면 쌓은 칸 정리, 창이 없으면 한 번에 앞 페이지', r'^S23'),
+    'S24': ('전편 🔍 바로열기: ⚙ 바로 왼쪽 같은 크기·같은 높이, 누르는 자리 44px. 누르거나 / 를 치면 열리고, 뒤로 가기는 창만 닫으며, 찾기 0.1초 안, 결과는 ?scene= 주소, 머리줄은 장르 색 60%', r'^S24'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
     'P03': ('깨진 내부 링크·없는 파일 참조·JSON 문법 오류 0건(scripts/check_assets.py)', r'^P03'),
+    'P04': ('통합 검색 자료 = 원본(scripts/build_search.py)', r'^P04'),
     'T01': ('우주·천문·지질 규모는 풀 숫자, 그 밖은 자연스러운 표기(K·M·B 축약 금지)', r'^숫자 줄임|^천 단위'),
     'T02': ('5개국어 빈칸·언어 섞임(번체·간체 포함) 0', r'^빈칸|^언어 섞임'),
     'T03': ('연표 카드에 그 해보다 뒤의 연도·결과를 미리 적지 않음', r'^T03'),
@@ -123,7 +125,7 @@ SPEC = {
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
     'A02': ('낭독 MP3 48 kHz 모노 128 kbps · 타임코드 오차 0.1초 · 훅과 엔딩 잘림 0 · audioOffset 일치', r'^A02'),
     'A03': ('지도 해설 자막이 실제 말과 0.5초 넘게 어긋나지 않음', r'^A03'),
-    'A04': ('지도 자막·명언은 audio.currentTime 하나만 따르고, 명언은 말이 시작한 뒤 0.2초 안에 뜸(1.25배속)', r'^A04'),
+    'A04': ('지도 자막·명언과 3D 영상은 audio.currentTime 하나만 따르고, 명언은 말이 시작한 뒤 0.2초 안에 뜸(1.25배속)', r'^A04'),
     'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
 }
 
@@ -426,7 +428,7 @@ GL_HOOK = r"""
 GEAR_JS = r"""
 () => {
   const m = document.querySelector('.usn-morph'), b = m && m.querySelector(':scope > .usn-gear-b'); if (!b) return false;
-  const r = b.getBoundingClientRect(), rest = [...m.querySelectorAll('button')].filter(e => e !== b && e.getClientRects().length);
+  const r = b.getBoundingClientRect(), f = m.querySelector(':scope > .usn-find-b'), rest = [...m.querySelectorAll('button')].filter(e => e !== b && e !== f && e.getClientRects().length);   /* 접힌 동안 눌리는 것은 ⚙ 와 그 왼쪽의 🔍 둘뿐(S24) */
   const ok = !m.classList.contains('is-open') && r.width >= 22 && r.width <= 34 && Math.abs(r.width - r.height) < 1 && r.right <= innerWidth && r.top >= 0 && rest.length > 1 && rest.every(e => e.closest('[inert]'));
   b.click(); return ok;
 }
@@ -875,6 +877,25 @@ def old_mark_static(R, root):
 SIGN_FILL = {'discovery-3d.html': 'world_history', 'crusades-3d.html': 'war', 'ww2-3d.html': 'war'}   # S12 를 적용한 쪽 → theme-map.json 의 분류. 다른 편의 서명에 색을 채우면 여기에 더한다
 
 
+def film_clock_static(R, root):
+    """A04: 나레이션이 나오는 동안 3D 영상의 시각은 audio.currentTime 이다. tick 이 player.js 의 __U3D_CLOCK 을 묻는지 본다"""
+    bad, n = [], 0
+    for f in sorted(glob.glob(os.path.join(root, '*-3d.html'))):
+        t = open(f, encoding='utf-8').read()
+        if 'window.__U3D=' not in t:
+            continue
+        n += 1
+        m = re.search(r'function tick\(now\)\s*\{.*?\n?\}', t, re.S)
+        if not m or '__U3D_CLOCK(clockT)' not in m.group(0):
+            bad.append('%s: 영상의 시계가 나레이션(__U3D_CLOCK)을 따르지 않음' % os.path.basename(f))
+    p = os.path.join(root, 'assets/usannote-3d/player.js')
+    if os.path.exists(p):
+        m = re.search(r'W\.__U3D_CLOCK = function.*?\n  \};', open(p, encoding='utf-8').read(), re.S)
+        if not m or 'audio.currentTime' not in m.group(0):
+            bad.append('assets/usannote-3d/player.js: __U3D_CLOCK 이 audio.currentTime 을 돌려주지 않음')
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'A04 3D 영상이 나레이션의 시각을 따르지 않음 %d곳' % len(bad) if bad else 'A04 3D 영상 %d편의 시계가 audio.currentTime 하나' % n, '', bad)
+
+
 def sign_static(R, root):
     """S12 · S13. 홈 목록 밖의 3D 영상 쪽이라 브라우저 검사 목록에 없다. 파일의 코드로 본다"""
     cats = {}
@@ -911,7 +932,7 @@ def sign_static(R, root):
     f = os.path.join(root, 'discovery-3d.html')
     if os.path.isfile(f):
         s = open(f, encoding='utf-8', errors='replace').read()
-        bad = [n for n, rx in (('⚙ 없음(USN_GEAR)', r'window\.USN_GEAR\(\{'), ('공용 셸을 부르지 않음', r'<script src="assets/shell/usn-shell\.js'), ('그래픽 버전 단추 없음(#oeGfx)', r'<button[^>]*id="oeGfx"[^>]*role="switch"'),
+        bad = [n for n, rx in (('⚙ 없음(USN_GEAR)', r'window\.USN_GEAR\(\{'), ('⚙ 왼쪽에 🔍 없음(find:true)', r'window\.USN_GEAR\(\{[^\n]*find:true'), ('공용 셸을 부르지 않음', r'<script src="assets/shell/usn-shell\.js'), ('그래픽 버전 단추 없음(#oeGfx)', r'<button[^>]*id="oeGfx"[^>]*role="switch"'),
                                ('한 번 누름으로 바뀌지 않음', r"gx\.addEventListener\('click',function\(\)\{pick\(!ultra\(\)\);\}\)"), ('바다 장면 연결 없음', r'WORLD\.film\(gl,')) if not re.search(rx, s)]
         R.add('규격', RED if bad else GRN, '사이트 전체', 'S13 대항해시대 3D 오른쪽 위 단추가 빠짐 %d건' % len(bad) if bad else 'S13 대항해시대 3D: ⚙ 와 그래픽 버전 단추 있음', '', bad)
 
@@ -967,6 +988,9 @@ def pwa_static(R, root):
     r = CA.scan(root)
     b = ['%s  ← %s' % (k, ', '.join(sorted(v)[:3])) for k, v in sorted(r['bad'].items())]
     R.add('규격', RED if b else GRN, '사이트 전체', 'P03 깨진 내부 링크·없는 파일 참조 %d건' % len(b) if b else 'P03 내부 주소 %d개 이상 0' % r['refs'], 'python3 scripts/check_assets.py 가 전부 보여 줍니다.' if b else '', b)
+    import build_search as BS
+    b = BS.problems(root)
+    R.add('규격', RED if b else GRN, '사이트 전체', 'P04 통합 검색 자료가 원본과 다름 %d건' % len(b) if b else 'P04 통합 검색 자료 = 원본', 'python3 scripts/build_search.py 를 돌리고 함께 커밋하세요.' if b else '', b)
 
 
 # C01 매핑표. 인트로·아웃트로 파일 이름 usannote_… 에 드는 색 이름 → (색, 딥 틴트, 작품). 색을 정하는 곳은 assets/theme-map.json 이고, 이 표는 그것이 몰래 바뀌지 않았는지 보는 짝이다
@@ -1083,7 +1107,7 @@ async def home_spec(pw, args, R, base):
     from PIL import Image
     tag = '메인 (index.html)'
     b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
-    word, clock, turn, genre, text, H = [], [], [], [], None, None
+    word, clock, turn, genre, found, text, H = [], [], [], [], [], None, None
     try:
         for l in LANGS:
             c = await b.new_context(viewport=dict(width=360, height=780), locale='ko-KR', is_mobile=True, has_touch=True)
@@ -1101,6 +1125,7 @@ async def home_spec(pw, args, R, base):
             if l == 'ko':
                 H = d
                 shot = R.image(Image.open(io.BytesIO(await p.screenshot(type='jpeg', quality=80))), 360)
+                found = await find_bad(p)
                 turn, text = await gear_turn(p)
                 genre = genre_bad(args.root, await p.evaluate(GENRE_JS), '')
                 for sub, key in await p.evaluate("() => [...document.querySelectorAll('.subtab[data-mark-theme]')].map(e => [e.dataset.sub, e.dataset.markTheme === 'all' ? '' : e.dataset.markTheme]).reverse()"):   # 전체 탭이 마지막: 딥 네이비로 돌아오는지까지
@@ -1148,6 +1173,7 @@ async def home_spec(pw, args, R, base):
     put('H06', H['share'] and '목록 카드에 공유 버튼 %d개' % len(H['share']), '목록 카드 공유 버튼 0', H['share'], '' if H['share'] else '카드 %d장' % H['cards'])
     put('H07', clock and '멍 때리기 시계 단추 잘림 %d건' % len(clock), '멍 때리기 시계 단추 4개 잘림 0px', clock, '360×780, 설정을 연 직후 스크롤 없이 보이는지 5개국어로 잽니다.', cs)
     put('S11', turn and '⚙ 자리·누르기·회전 위반 %d건' % len(turn), '⚙ 자리·누르기·회전 정상', turn, '오른쪽 위 고정 0px · 한 번 = 펼침, 설정 · 두 번 = 접기 · 열면 반시계, 접으면 시계 방향')
+    put_find(R, tag, found)
     put_genre(R, tag, genre, text, '탭을 바꿀 때마다 새로고침 없이 바뀌고, 전체 탭에서는 딥 네이비로 돌아옵니다')
 
 
@@ -1232,7 +1258,7 @@ BAR_JS = """() => { const out = {}, W = innerWidth, H = innerHeight;
 async def bar_spec(pw, args, R, base, pg):
     """S09 · S10. 예전에 저장된 접기 값(재생 단추를 통째로 숨기던 값)을 일부러 심고 연다"""
     tag = '%s (%s)' % (pg['name'], pg['path'])
-    lost, diff, tops, shape, shots, turn, text, genre = [], [], [], {}, 0, None, None, []
+    lost, diff, tops, shape, shots, turn, text, genre, found = [], [], [], {}, 0, None, None, [], []
     b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
     try:
         for mode, ko in BAR_MODES:
@@ -1243,6 +1269,7 @@ async def bar_spec(pw, args, R, base, pg):
             await p.wait_for_function("window.__qaStub || /(^| )mv-(sc-)?ready( |$)/.test(document.documentElement.className) && !document.documentElement.classList.contains('us-boot')", timeout=180000)
             await p.wait_for_timeout(1200)
             if turn is None:
+                found = await find_bad(p)
                 turn, text = await gear_turn(p)
                 genre = genre_bad(args.root, await p.evaluate(GENRE_JS), genre_of(args.root, pg['path']))
             for w, h in BAR_VIEWS:
@@ -1303,6 +1330,7 @@ async def bar_spec(pw, args, R, base, pg):
         R.add('규격', RED, tag, 'S09 하단 바 모양이 모드마다 다름 %d곳' % len(diff), '세 모드가 assets/shell/usn-shell.css 의 규칙 하나를 함께 씁니다.', diff)
     R.add('규격', RED if tops else GRN, tag, 'S10 상단 바 접기가 동작하지 않음 %d곳' % len(tops) if tops else 'S10 상단 바 접기·펼치기 정상', '', tops)
     R.add('규격', RED if turn else GRN, tag, 'S11 ⚙ 자리·누르기·회전 위반 %d건' % len(turn) if turn else 'S11 ⚙ 자리·누르기·회전 정상', '오른쪽 위 고정 0px · 한 번 = 펼침, 설정 · 두 번 = 접기 · 열면 반시계, 접으면 시계 방향', turn or ())
+    put_find(R, tag, found)
     put_genre(R, tag, genre, text)
 
 
@@ -1643,6 +1671,76 @@ async def gear_turn(p):
     return bad, t['text']
 
 
+# 🔍 바로열기(S24). 단추는 usn-shell.js, 화면은 assets/search/usn-search.js, 찾기는 search-engine.js
+FIND_JS = """() => { const f = document.querySelector('.usn-find-b'), g = f && f.parentElement.querySelector('.usn-gear-b'); if (!f || !g) return null; const r = e => { const x = e.getBoundingClientRect(); return [x.left, x.top, x.width, x.height]; }, a = r(f), b = r(g), cx = a[0] + a[2] / 2, cy = a[1] + a[3] / 2;
+  const on = (x, y) => { if (y < 0) return true; const e = document.elementFromPoint(x, y); return !!e && (e === f || f.contains(e)); }, c = getComputedStyle(f), d = getComputedStyle(g);
+  return { find: a, gear: b, hit: on(cx, cy) && on(a[0] - 15, cy) && on(a[0] + a[2] - 2, cy) && on(cx, cy - 21) && on(cx, cy + 21), same: c.borderTopColor === d.borderTopColor && c.borderTopLeftRadius === d.borderTopLeftRadius, name: f.getAttribute('aria-label') || '' }; }"""
+FIND_OPEN = "() => !!(window.USN_FIND && USN_FIND.isOpen())"
+FIND_ROWS = """() => { const cv = document.createElement('canvas'); cv.width = cv.height = 1; const x = cv.getContext('2d', { willReadFrequently: true }), px = v => { x.clearRect(0, 0, 1, 1); x.fillStyle = v; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const d = document.getElementById('usnFind'), s = getComputedStyle(d), b = d.querySelector('.f-box').getBoundingClientRect(); return { kinds: [...d.querySelectorAll('section')].map(e => e.dataset.kind), links: [...d.querySelectorAll('.f-it')].map(e => e.getAttribute('href')), head: px(getComputedStyle(d.querySelector('.f-hd')).backgroundColor), cat: px(s.getPropertyValue('--c')), bg: px(s.getPropertyValue('--bg')),
+    out: b.left < -1 || b.top < -1 || b.right > innerWidth + 1 || b.bottom > innerHeight + 1, small: [...d.querySelectorAll('button')].filter(e => e.getClientRects().length && e.getBoundingClientRect().height < 42).length, focus: document.activeElement === d.querySelector('input') }; }"""
+FIND_TIME = """async L => { const out = []; for (const q of L) { let best = 1e9, n = 0; for (let i = 0; i < 3; i++) { const t = performance.now(), r = await USAN_SEARCH.searchQuery(q, { lang: 'ko', limit: 8 }); best = Math.min(best, performance.now() - t); n = r.total; } out.push([q, best, n]); } return out; }"""
+
+
+async def find_bad(p):
+    """S24 위반 목록. 접힌 모습에서 시작하고, 끝나면 창을 닫아 둔다"""
+    bad = []
+    for _ in range(20):                                          # 앞 검사에서 펼친 상자가 접힐 때까지
+        a = await p.evaluate(FIND_JS)
+        if not a or a['hit']:
+            break
+        await p.wait_for_timeout(300)
+    if not a:
+        return ['⚙ 왼쪽에 🔍 없음(assets/shell/usn-shell.js 의 findBtn)']
+    f, g = a['find'], a['gear']
+    gap = g[0] - f[0] - f[2]
+    if abs(f[1] - g[1]) > .6 or abs(f[2] - g[2]) > .6 or abs(f[3] - g[3]) > .6 or not 6 <= gap <= 12 or f[0] < 0:
+        bad.append('🔍 가 ⚙ 바로 왼쪽에 같은 크기로 있지 않음: 🔍 %s · ⚙ %s' % ([round(x) for x in f], [round(x) for x in g]))
+    if not a['hit']:
+        bad.append('🔍 누르는 자리가 44×44px 보다 작거나 가려짐')
+    if not a['same'] or not a['name']:
+        bad.append('🔍 모양이 ⚙ 와 다르거나 이름이 없음')
+    url = p.url
+    try:
+        await p.keyboard.press('/')
+        await p.wait_for_function(FIND_OPEN, timeout=15000)
+    except Exception:
+        return bad + ['/ 를 쳐도 검색이 열리지 않음']
+    await p.fill('#usnFind input', '희망봉')
+    try:
+        await p.wait_for_selector('#usnFind .f-it', timeout=15000)
+        d = await p.evaluate(FIND_ROWS)
+    except Exception:
+        return bad + ['희망봉 을 찾지 못함']
+    order = [k for k in ('work', 'scene', 'quote', 'word') if k in d['kinds']]
+    if d['kinds'] != order or 'scene' not in order:
+        bad.append('결과 묶음의 차례가 작품 · 사건/장면 · 명언 · 단어 가 아님: %s' % d['kinds'])
+    if not any(re.search(r'-map\.html\?scene=\d+&lang=ko$', x) for x in d['links']):
+        bad.append('장면 결과가 ?scene= 주소가 아님: %s' % d['links'][:2])
+    if any(abs(h - (c * .6 + b * .4)) > 3 for h, c, b in zip(d['head'], d['cat'], d['bg'])):
+        bad.append('머리줄이 장르 색 60%% 가 아님: %s (장르 %s)' % (d['head'], d['cat']))
+    if d['out'] or d['small'] or not d['focus']:
+        bad.append('검색 창이 %s' % ('화면 밖으로 나감' if d['out'] else '입력칸에 초점이 없음' if not d['focus'] else '누르는 자리가 작은 단추 %d개' % d['small']))
+    for q, ms, n in await p.evaluate(FIND_TIME, ['희망봉', '포토시', 'BC 332', '이순신', '위안화', '명언']):
+        if not n or ms > 100:
+            bad.append('%s: %s' % (q, '결과 없음' if not n else '%.0fms(0.1초 안이어야 함)' % ms))
+    try:                                                         # 쌓고 되감는 일은 usn-back.js 가 한다(S23)
+        await p.wait_for_function('() => history.state && history.state.usnDepth > 0', timeout=8000)
+        await p.evaluate('() => history.back()')
+        await p.wait_for_function('() => !USN_FIND.isOpen()', timeout=8000)
+        await p.wait_for_timeout(300)
+        if p.url != url:
+            bad.append('뒤로 가기가 창만 닫지 않고 주소를 바꿈')
+    except Exception:
+        bad.append('뒤로 가기로 창이 닫히지 않음')
+        await p.evaluate('() => USN_FIND.close()')
+    return bad
+
+
+def put_find(R, tag, bad):
+    R.add('규격', RED if bad else GRN, tag, 'S24 🔍 바로열기 위반 %d건' % len(bad) if bad else 'S24 🔍 바로열기 정상', '', bad)
+
+
 GENRE_JS = """() => { const R = document.documentElement, b = document.querySelector('.usn-morph > .usn-gear-b'), p = document.querySelector('.usn-morph > .usn-gear-plate'), rgb = v => (v.match(/[\\d.]+/g) || []).slice(0, 3).map(x => Math.round(+x)).join(',');
   return { k: R.getAttribute('data-usn-genre') || '', edge: b ? rgb(getComputedStyle(b).borderTopColor) : '', bg: p ? rgb(getComputedStyle(p).backgroundColor) : '' }; }"""
 
@@ -1679,7 +1777,7 @@ async def work_spec(pw, args, R, base, pg):
     """명작관·스페셜 확정 규격 S11. 390×844"""
     tag = '%s (%s)' % (pg['name'], pg['path'])
     b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
-    bad, note, genre, text, face = [], '', None, None, []
+    bad, note, genre, text, face, found = [], '', None, None, [], ['⚙ 가 없어 🔍 도 없음']
     try:
         c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR', is_mobile=True, has_touch=True)
         p = await c.new_page()
@@ -1728,6 +1826,7 @@ async def work_spec(pw, args, R, base, pg):
                     bad.append('무조작 %.1f초에 접힘(3.5초여야 함)' % sec)
             except Exception:
                 bad.append('손대지 않아도 접히지 않음')
+            found = await find_bad(p)
             turn, text = await gear_turn(p)
             bad += turn
             genre = genre_bad(args.root, await p.evaluate(GENRE_JS), genre_of(args.root, pg['path']))
@@ -1737,6 +1836,7 @@ async def work_spec(pw, args, R, base, pg):
     finally:
         await b.close()
     R.add('규격', RED if bad else GRN, tag, 'S11 상단 압축 위반 %d건' % len(bad) if bad else 'S11 상단 압축 정상', note or '제목 + 네모 ⚙ → 누르면 4×2', bad)
+    put_find(R, tag, found)
     if genre is not None:
         put_genre(R, tag, genre, text)
     for k, no, ok in (('S16', '3D 화면의 아래 모서리 라운드 누락', '아래 모서리 라운드 = 위'), ('S18', '⚙ 여백이 다름', '⚙ 여백 대칭'), ('S19', '서명 규격 위반', '서명 정상')):
@@ -1753,7 +1853,7 @@ NOTE_JS = """rx => { const re = new RegExp('^(?:' + rx + ')$'), W = innerWidth, 
   const box = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
   const note = [...document.querySelectorAll('body *')].filter(e => !/^(SCRIPT|STYLE)$/.test(e.tagName) && re.test([...e.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join('').trim()) && seen(e))[0];
   if (!note) return null;
-  const list = [['⚙', '.usn-gear-b'], ['머리글', '.top'], ['위쪽 단추', '.u3d-top a, .u3d-top button, .usn-tfold'], ['지점 단추', '#stagePick'], ['범례', '#legend']], out = [];
+  const list = [['⚙', '.usn-gear-b'], ['🔍', '.usn-find-b'], ['머리글', '.top'], ['위쪽 단추', '.u3d-top a, .u3d-top button, .usn-tfold'], ['지점 단추', '#stagePick'], ['범례', '#legend']], out = [];
   const b = box(note); for (const [k, s] of list) for (const e of document.querySelectorAll(s)) if (seen(e)) { const x = box(e); if (x.l < b.r - .5 && x.r > b.l + .5 && x.t < b.b - .5 && x.b > b.t + .5) out.push(k); }
   return { b, W, H, text: note.textContent.trim(), cut: note.scrollWidth > note.clientWidth + 1 && getComputedStyle(note).display !== 'inline', hit: [...new Set(out)] }; }"""
 
@@ -3491,6 +3591,7 @@ def run(args):
         pwa_static(R, root)
         sign_static(R, root)
         back_static(R, root)
+        film_clock_static(R, root)
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -3524,6 +3625,7 @@ def run(args):
         pwa_static(R, root)
         sign_static(R, root)
         back_static(R, root)
+        film_clock_static(R, root)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
     check_timeline(R, root, pages, film_text=False)               # 영상 자막의 5개국어는 바로 위 check_subs 가 이미 봤다
@@ -3594,6 +3696,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     w('episodes/badmap/episode.json', json.dumps(dict(audio=dict(narration={'*': '../../audio/badmap/scene-{nn}.mp3'}, cues=dict(ko=[row, [[r[0] + 1.2, r[1] + 1.2] + r[2:] for r in row][:5], row], md5=[hsh[0], hsh[1], '00000000'])),
                                                    scenes=[dict(lede='짧다. 이 문장은 앞 문장보다 훨씬 길어서 읽는 데 시간이 오래 걸린다.', points=['끝.'], exam='')] * 4), ensure_ascii=False))
     COSMIC.add('bad-3d')
+    w('badfilm-3d.html', head % '나쁜 시계' + '<script>window.__U3D={};function tick(now){ clockT+=1; }</script></body></html>')      # A04: 나레이션을 따르지 않는 영상
     # T03~T07: 일부러 어긴 연표 원본. 육지는 경도 0~40 · 위도 20~60 네모 하나
     A64 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
     def enc(v):
@@ -3644,12 +3747,12 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'십자군 전쟁 3D.*\[S12\].*그림 안 서명 채움 없음', 'S12 2차 대전': r'2차 세계대전 3D.*\[S12\].*그림 안 서명 #56779B', 'S13': r'\[S13\].*빠짐 5건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
-            'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
+            'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'십자군 전쟁 3D.*\[S12\].*그림 안 서명 채움 없음', 'S12 2차 대전': r'2차 세계대전 3D.*\[S12\].*그림 안 서명 #56779B', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
+            'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
-            'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'T03 미래 연도': r'나쁜 지도.*\[T03\].*미래 도시 · 1400년까지의 카드에 1453년', 'T03 미래의 말': r'\[T03\].*G010 · 1453년 이후의 말 "이스탄불"', 'T03 결과': r'\[T03\].*결과를 미리 말함 "결국 패배"',
+            'A04 영상': r'\[A04\].*badfilm-3d\.html: 영상의 시계가', 'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'T03 미래 연도': r'나쁜 지도.*\[T03\].*미래 도시 · 1400년까지의 카드에 1453년', 'T03 미래의 말': r'\[T03\].*G010 · 1453년 이후의 말 "이스탄불"', 'T03 결과': r'\[T03\].*결과를 미리 말함 "결국 패배"',
             'T04 빈칸': r'\[T04\].*빈칸: 1장면 lede · 영어 없음', 'T04 간체 섞임': r'\[T04\].*언어 섞임: 1장면 lede · 번체에 간체', 'T04 축약': r'\[T04\].*숫자 줄임: 1장면 exam · 영어 "20k"', 'T05 날짜': r'\[T05\].*자막에만 12일 ↔ 녹음에만 11일', 'T05 문장 수': r'\[T05\].*자막 2 ↔ 녹음 1', 'T05 길이': r'\[T05\].*14\.0초 ↔ 지금 녹음 11\.',
             'T06 시작>종료': r'연표\|red\|나쁜 지도.*\[T06\].*시작이 종료보다 늦음 "BC 300~BC 400"', 'T06 서기 누락': r'\[T06\].*서기 표기가 없어 거꾸로 읽힘 "기원전 211 — 330년"', 'T06 언어 사이': r'\[T06\].*영어 연도가 한국어와 다름\(기원전·서기\)', 'T06 기원전 누락': r'\[T06\].*기원전 도시 · 기원전 표기 없는 해 "290년"', 'T06 확정 연도': r'\[T06\].*하틴 전투 · G001 · 1187년 이어야 하는데 1178년', 'T06 차례': r'\[T06\].*재생 1650년 · 바로 앞 글\(1700년\)보다 이른 해',
             'T06 기간 밖': r'\[T06\].*영상 s 1700 가 · 장면 기간 "1600 — 1650년" 밖의 해', 'T06 자막과 숫자': r'\[T06\].*연도 숫자와 자막의 해가 다름', 'T06 같은 사건': r'\[T06\] 편마다.*같은 사건 "가나조약"의 해가 다름', 'T07 범위': r'연표\|red\|나쁜 지도.*\[T07\].*\[25, 130\] 범위 밖 · 경도와 위도가 뒤바뀐 듯', 'T07 바다': r'\[T07\].*내륙 도시 · \[-30, 40\] 해안에서 \d+ km 떨어진 바다', 'T07 육지': r'\[T07\].*먼 해전 · \[20, 40\] 해안에서 \d+ km 안쪽 육지', 'T07 같은 지명': r'\[T07\] 편마다.*같은 지명 "가"의 자리가',
