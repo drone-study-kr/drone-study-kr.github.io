@@ -78,7 +78,7 @@ SPEC = {
     'H06': ('홈 목록 카드의 공유 버튼 0건', r'^H06'),
     'H07': ('멍 때리기 시계 단추 4개 360×780 잘림 0px', r'^H07'),
     'H08': ('로딩 화면은 승인한 확정본(assets/usannote-loader.js v3.3) 그대로', r'^H08'),
-    'H09': ('홈 통합 연표: 공개 작품 전부(scripts/build_home_timeline.py), 막대·범위 목록 색 = theme-map.json 6색, 범위는 단추 하나와 아래로 열리는 세로 목록, 이름 잘림 0, 눈금은 BC/AD, 5개국어', r'^H09'),
+    'H09': ('홈 통합 연표: 공개 작품 전부(scripts/build_home_timeline.py), 막대·범위 목록 색 = theme-map.json 6색, 범위는 줄 오른쪽 끝의 단추 하나와 아래로 열리는 세로 목록, 이름 잘림 0, 눈금은 BC/AD, 5개국어', r'^H09'),
     'C01': ('작품 색 = 인트로·아웃트로 색: theme-map.json, 홈 카드, 404, 작품 화면, usannote_ 영상 파일 이름', r'^C01'),
     'M01': ('지도와 3D 영상 지도: 육지 위의 배 0척', r'^M01'),
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
@@ -861,8 +861,8 @@ async () => {
     const shut = async (n, f) => { if (!await open()) { fail.push('열리지 않음(' + n + ' 차례)'); return; } f(); await pause(900); if (on()) { fail.push(n + ' 뒤에도 닫히지 않음'); now.click(); await pause(900); } else if (D() || location.href !== url) fail.push(n + ' 뒤에 방문 기록이 남거나 주소가 바뀜'); };
     await open();
     const m = menu.getBoundingClientRect(), b = now.getBoundingClientRect();
-    const opts = [...menu.querySelectorAll('.trk-opt')].map(e => { const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { t: e.textContent, h: r.height, hit: !!t && e.contains(t) }; });
-    const o = { loose, h: a.height, dot: !!now.querySelector('.trk-dot'), caret: /▾/.test(now.textContent), row: !h || (h.left >= a.right - 1 && Math.max(h.bottom, a.bottom) - Math.min(h.top, a.top) <= 48), out: Math.max(0, -m.left, m.right - innerWidth, -m.top, m.bottom - innerHeight), down: m.top >= b.bottom - 1, wide: document.documentElement.scrollWidth - innerWidth, sel: menu.querySelectorAll('[aria-selected="true"]').length, opts, fail };
+    const opts = [...menu.querySelectorAll('.trk-opt')].map(e => { const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), z = document.elementFromPoint(r.right - 8, r.top + r.height / 2); return { t: e.textContent, h: r.height, hit: !!t && e.contains(t) && !!z && e.contains(z) }; });
+    const o = { loose, h: a.height, dot: !!now.querySelector('.trk-dot'), caret: /▾/.test(now.textContent), row: !h || (h.right <= a.left + 1 && Math.abs(a.right - now.closest('.trk-row').getBoundingClientRect().right) <= 1 && Math.max(h.bottom, a.bottom) - Math.min(h.top, a.top) <= 48), out: Math.max(0, -m.left, m.right - innerWidth, -m.top, m.bottom - innerHeight), down: m.top >= b.bottom - 1, wide: document.documentElement.scrollWidth - innerWidth, sel: menu.querySelectorAll('[aria-selected="true"]').length, opts, fail };
     const last = menu.querySelector('.trk-opt:last-child'), fire = (e, t) => e.dispatchEvent(new PointerEvent(t, { bubbles: true, clientX: 2, clientY: 2 }));
     if (last) await shut('고르기', () => last.click());
     if (last && now.dataset.trk !== last.dataset.trk) fail.push('골라도 바뀌지 않음');
@@ -923,7 +923,7 @@ def axis_bad(root, d, l):
     bad += ['범위 단추가 하나가 아님(밖에 나온 것 %d개)' % k['loose']] if k['loose'] != 1 else []
     bad += ['범위 단추 높이 %dpx < 40px' % k['h']] if k['h'] < 39.5 else []
     bad += ['범위 단추에 색 점이나 ▾ 가 없음'] if not (k['dot'] and k['caret']) else []
-    bad += ['범위 단추와 안내 글이 한 줄이 아님'] if not k['row'] else []
+    bad += ['범위 단추가 안내 글과 같은 줄의 오른쪽 끝이 아님'] if not k['row'] else []
     bad += ['범위 목록이 화면 밖으로 %dpx 잘림' % k['out']] if k['out'] > 1 else []
     bad += ['범위 목록이 단추 아래로 열리지 않음'] if not k['down'] else []
     bad += ['범위 목록을 열면 가로 넘침 %dpx' % k['wide']] if k['wide'] > 0 else []

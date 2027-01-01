@@ -1981,14 +1981,14 @@ html[data-theme="navy"] .hdr-cap-bot .gear-btn{color:#F4C95D}
 .track-panel.is-open{grid-template-rows:1fr;opacity:1}
 .track-panel>.track-in{overflow:hidden;min-height:0}
 @media (prefers-reduced-motion:reduce){.track-panel{transition:none}}
-/* 범위 고르기(규격 H09): 평소에는 [색 점 · 이름 · ▾] 단추 하나와 안내 글이 한 줄. 누르면 바로 아래로 세로 목록이 열린다. 점의 색은 assets/theme-map.json */
+/* 범위 고르기(규격 H09): 평소에는 [색 점 · 이름 · ▾] 단추 하나가 안내 글과 같은 줄의 오른쪽 끝에 붙는다. 누르면 바로 아래로 세로 목록이 열린다. 점의 색은 assets/theme-map.json */
 .trk-row{display:flex;align-items:center;gap:8px;min-height:40px;margin:2px 0 6px}
-.trk-pick{position:relative;flex:0 0 auto}
+.trk-pick{position:relative;flex:0 0 auto;margin-left:auto}
 .trk-now{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 11px 0 12px;border-radius:999px;border:1px solid var(--c,var(--now));background:color-mix(in srgb,var(--c,var(--now)) 14%,transparent);color:var(--ink);font:inherit;font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .trk-dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--c,var(--kgrad,var(--line)))}
 .trk-caret{flex:0 0 auto;font-size:11px;line-height:1;color:var(--ink2);transition:transform .15s}
 .trk-now[aria-expanded="true"] .trk-caret{transform:rotate(180deg)}
-.trk-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:8;box-sizing:border-box;width:max-content;min-width:max(100%,196px);max-width:calc(100vw - 48px);padding:5px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 14px 34px rgba(20,24,34,.26),0 2px 8px rgba(20,24,34,.12);animation:filterPop .14s ease}
+.trk-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:8;box-sizing:border-box;width:max-content;min-width:max(100%,196px);max-width:calc(100vw - 48px);padding:5px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 14px 34px rgba(20,24,34,.26),0 2px 8px rgba(20,24,34,.12);animation:filterPop .14s ease}
 .trk-menu[hidden]{display:none}
 .trk-opt{display:flex;align-items:center;gap:10px;width:100%;height:44px;padding:0 12px;border:0;border-radius:11px;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1;text-align:left;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .trk-opt .trk-lbl{flex:1 1 auto}
@@ -2003,6 +2003,7 @@ html:not([data-lang="ko"]) :is(.trk-now,.trk-opt){letter-spacing:0}
 /* 목록은 연표 칸보다 길 수 있다. 열린 동안에는 자르지 않고 아래 카드 위로 띄운다 */
 .track-panel.has-menu{position:relative;z-index:29}
 .track-panel.has-menu>.track-in{overflow:visible}
+html:has(.track-panel.has-menu) #toTopBtn{visibility:hidden!important}   /* 오른쪽 아래의 맨 위로 단추가 목록의 끝 항목을 가리지 않게 */
 @media (prefers-reduced-motion:reduce){.trk-menu{animation:none}.trk-caret{transition:none}}
 .track-panel .axis{margin:4px 0 10px}
 /* 통합 연표(규격 H09). --axl = 왼쪽 이름 칸: 지금 언어에서 가장 긴 이름에 맞춰 opus-axis 스크립트가 정한다 → 말줄임표로 자르지 않는다. 막대·칩·아이콘의 색은 assets/theme-map.json 에서만 온다 */
@@ -4477,8 +4478,8 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
       <div class="track-panel" id="trackPanel" aria-hidden="true" inert>
         <div class="track-in">
           <div class="trk-row">
-            <div class="trk-pick" id="trackPick"><button type="button" class="trk-now" id="trackNow" aria-haspopup="listbox" aria-expanded="false" aria-controls="trackMenu" hidden></button><div class="trk-menu" id="trackMenu" role="listbox" aria-label="연표 범위" hidden></div></div>
             <p class="track-hint" id="trackHint"></p>
+            <div class="trk-pick" id="trackPick"><button type="button" class="trk-now" id="trackNow" aria-haspopup="listbox" aria-expanded="false" aria-controls="trackMenu" hidden></button><div class="trk-menu" id="trackMenu" role="listbox" aria-label="연표 범위" hidden></div></div>
           </div>
           <nav class="axis" id="axis" aria-label="통합 연표"><em class="axis-tip" id="axisTip" aria-hidden="true"></em></nav>
         </div>
@@ -10923,10 +10924,10 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 </script>
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
-<script src="assets/usannote-wordbook.js?v=28-ask" data-work="home" defer></script>
+<script src="assets/usannote-wordbook.js?v=31" data-work="home" defer></script>
 <script src="assets/shell/usn-shell.js?v=4.4" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
-<link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.0"><script src="assets/my-timeline/my-timeline.js?v=2.1" defer></script>
+<link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.3"><script src="assets/my-timeline/my-timeline.js?v=2.3" defer></script>
 <script src="assets/ambient/mp4-save.js?v=1.0" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.6.2" defer></script>
 <script src="assets/usannote-ask.js?v=1.0" defer></script>
