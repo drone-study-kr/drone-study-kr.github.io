@@ -1,0 +1,31 @@
+name: My Earth preflight
+on:
+  push:
+    branches: [qa/my-earth-spec-e48b3f8]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: e48b3f8f0b27a577b0f76be9873faafd24d00abd
+          persist-credentials: false
+      - name: Install browser and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk poppler-utils >/dev/null
+          python3 -m venv "$RUNNER_TEMP/v"
+          "$RUNNER_TEMP/v/bin/pip" install -q playwright==1.63.0 pillow numpy pymupdf
+          "$RUNNER_TEMP/v/bin/playwright" install --with-deps chromium >/dev/null
+          echo "$RUNNER_TEMP/v/bin" >> "$GITHUB_PATH"
+      - name: My Timeline and My Earth
+        run: python3 -u scripts/test_my_earth.py
+      - name: Cards
+        if: ${{ !cancelled() }}
+        run: python3 -u scripts/card_check.py
+      - name: All site specifications
+        if: ${{ !cancelled() }}
+        run: python3 -u scripts/usan_qa.py --local --spec
