@@ -34,7 +34,7 @@
  "exploration-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "69a7e457c864b45e",
+  "hash": "fdc50a3fc6f5b3d3",
   "date": "2027-01-01",
   "scenes": [
    96,
@@ -146,7 +146,7 @@
   "verdict": "PASS",
   "score": 92,
   "hash": "788c1529b4e9f5b3",
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "scenes": [
    97,
    89,

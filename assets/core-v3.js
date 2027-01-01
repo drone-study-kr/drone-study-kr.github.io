@@ -171,7 +171,7 @@ if(NODE){
 var doc=document, root=doc.documentElement, me=doc.currentScript, BASE=(me&&me.src||location.href).replace(/[?#].*$/,'').replace(/[^\/]*$/,''), QS=new URLSearchParams(location.search), MOD=[], CLEAN=QS.get('clean')==='1', PV60=QS.get('preview')==='60';   /* 홈의 60초 미리보기: ui.preview60 이 있는 편만 */
 if(!PV60) root.classList.add('us-boot');
 /* 공용 단어장(assets/usannote-wordbook.js): 지도 9편은 HTML 이 아니라 여기서 부른다. 단어장을 고치면 아래 WB 값을 함께 올린다 */
-if(!CLEAN&&!PV60) (function(){ var WB='13', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
+if(!CLEAN&&!PV60) (function(){ var WB='14', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
   j=doc.createElement('script'); j.async=false; j.setAttribute('data-work',m[1]); j.src=BASE+'usannote-wordbook.js?v='+WB; doc.head.appendChild(j); })();
 /* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
 var CSS_BOOT=String.raw`/* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
@@ -228,7 +228,7 @@ var USN=window.USN={ version:VERSION, clean:CLEAN, rs:'loading', errors:[], numb
     list.forEach(function(l,k){ var e=old[k], c='li '+l[0]+(l[2]?' off':''), v='var(--'+l[0]+')'; if(!e){ e=doc.createElement('span'); e.innerHTML='<i class="sw"></i>'; e.appendChild(doc.createTextNode('')); lg.insertBefore(e,lg.querySelector('.lg-x')); }
       if(e.className!==c) e.className=c; if(e.style.getPropertyValue('--fc')!==v) e.style.setProperty('--fc',v); if(e.lastChild.nodeValue!==l[1]) e.lastChild.nodeValue=l[1]; });
     old.slice(list.length).forEach(function(e){ e.remove(); }); },
-  /* 장면 전환(규격 S13): 지금 보이는 지도 그림을 그대로 떠서 새 장면 위에 얹고 0.42초 동안 걷어 낸다. 지도 캔버스와 머리글·범례·자막은 다시 만들지 않고, 카메라는 그 밑에서 새 구도에 먼저 가 있다.
+  /* 장면 전환(규격 S16): 지금 보이는 지도 그림을 그대로 떠서 새 장면 위에 얹고 0.42초 동안 걷어 낸다. 지도 캔버스와 머리글·범례·자막은 다시 만들지 않고, 카메라는 그 밑에서 새 구도에 먼저 가 있다.
      동작 줄이기에서는 쓰지 않는다 */
   fade:(function(){ var MS=420, g=null, T=0;
     function drop(){ clearTimeout(T); if(g){ g.remove(); g=null; } }
