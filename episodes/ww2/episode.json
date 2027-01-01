@@ -447,7 +447,7 @@
    "arrows": [
     {"ll": [[141, 34.5], [163, 31.5], [188, 25.5], [199.5, 22.5]], "color": "axis", "label": "진주만 기습 12.7", "lx": 176, "ly": 33.2, "la": "middle", "ship": 0, "st": 0},
     {"ll": [[121.5, 21.8], [121.3, 16.8]], "color": "axis", "label": "필리핀 12.8", "lx": 128.5, "ly": 19.5, "la": "start", "ship": 0, "st": 2},
-    {"ll": [[114, 22], [111, 15], [104.8, 7], [102.6, 3.6]], "color": "axis", "label": "말레이 12.8", "lx": 107, "ly": 6.6, "la": "middle", "ship": 0, "st": 2},
+    {"ll": [[112.8, 22.3], [111, 15], [104.8, 7], [102.6, 3.6]], "color": "axis", "label": "말레이 12.8", "lx": 107, "ly": 6.6, "la": "middle", "ship": 0, "st": 2},
     {"ll": [[110, 21.5], [112.8, 22.3]], "color": "axis", "label": "", "lx": 0, "ly": 0, "la": "middle", "ship": 0, "st": 2}
    ],
    "units": [{"a": 0, "set": ["carrier", "carrier", "battleship"], "to": 0.86, "until": 26}, {"a": 0, "k": "fighter", "n": 5, "from": 0.72}, {"a": 1, "k": "bomber-2", "n": 5}, {"a": 2, "set": ["destroyer", "transport", "transport"], "until": 62}, {"a": 3, "k": "tank-a", "n": 2}],

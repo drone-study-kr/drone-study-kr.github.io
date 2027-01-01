@@ -356,7 +356,7 @@
     {"id": "m5e", "n": 5, "name": "시드니 — 세계 금융의 중심", "short": "시드니", "year": "19세기", "color": "coin", "yearTxt": "19세기", "place": "시드니", "people": "", "exam": "런던이 세계 금융의 중심이 됐다.", "link": "1931.9 · 영국은 파운드를 금으로 바꿔 주는 일을 멈췄다.", "ll": [151.2, -33.87], "ldx": 16, "ldy": -22, "la": "start"}
    ],
    "arrows": [
-    {"ll": [[-0.09, 51.51], [2.35, 48.86]], "color": "coin", "sea": false, "ship": 0, "label": "", "lx": 0, "ly": 0, "la": "middle", "st": 0},
+    {"ll": [[-0.09, 51.51], [-0.09, 51.51]], "color": "coin", "sea": false, "ship": 0, "label": "", "lx": 0, "ly": 0, "la": "middle", "st": 0},
     {"ll": [[-0.09, 51.51], [-74, 40.71]], "color": "coin", "sea": false, "ship": 0, "label": "", "lx": 0, "ly": 0, "la": "middle", "st": 1},
     {"ll": [[-0.09, 51.51], [72.88, 19.08]], "color": "coin", "sea": false, "ship": 0, "label": "", "lx": 0, "ly": 0, "la": "middle", "st": 2},
     {"ll": [[-0.09, 51.51], [121.47, 31.23]], "color": "coin", "sea": false, "ship": 0, "label": "", "lx": 0, "ly": 0, "la": "middle", "st": 3},
