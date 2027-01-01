@@ -1,6 +1,6 @@
 # USAN_WORLD 통합 3D 아키텍처 설계서 · 1장
 
-**설계 초안 v0.1** · 2027-01-01 · 기준 커밋 `9cf91e4`. 아래 `USAN_WORLD` API와 `assets/world/`는 아직 없다.
+**설계 v0.2** · 2027-01-01 · 처음 기준 커밋 `9cf91e4`. **1단계(코어 + 바다)는 `assets/usan-world/`에 만들어 두 작품에 연결했다**(6장). 2·3단계는 아직 없다.
 목표는 편마다 따로 있는 3D 엔진을 **코어 1개 + 갈아 끼우는 팩**으로 모으는 것이다. 새 코어가 같은 그림을 낼 때까지 공개된 화면은 그대로 두고, 한 편씩 바꾼다.
 
 | 지금 부딪치는 곳 | 통합 뒤 |
@@ -86,7 +86,7 @@ USAN_WORLD.register({ id: 'ocean', version: '1.0', load(ctx) {},
 
 ## 4. 확장 규칙과 One Earth 연결
 
-1. **폴더 하나, 등록 한 번:** `assets/world/packs/<id>/`와 `register()`로 끝낸다. 코어와 다른 팩은 고치지 않는다.
+1. **폴더 하나, 등록 한 번:** `assets/usan-world/packs/<id>.js`(큰 조각은 `packs/<id>/`)와 `register()`로 끝낸다. 코어와 다른 팩은 고치지 않는다.
 2. **같은 입력이면 같은 그림:** `spec`과 `frame`만으로 그린다. 자기 시계·캔버스·three 사본을 만들지 않는다.
 3. **검사를 통과해야 합류:** 표준·울트라·동작 줄이기, 실제 위치 기록, W03 70점 이상, Usan QA 심각 0.
 
@@ -121,3 +121,27 @@ flowchart LR
 | 보류 중인 새 지도 | **2단계 전에 최신 `main`과 합치기.** 이슬람·몽골 브랜치가 `war-cine` 파일을 옛 판으로 갖고 있어 늦을수록 충돌이 커진다 |
 
 확인하지 못한 것: 팩을 겹쳤을 때 실제 휴대폰의 속도·발열, r170·r180 작품을 r188로 옮길 때의 색 차이. 1단계 시제품에서 잰다.
+
+## 6. 1단계 결과 (2027-01-01)
+
+| 파일 | 하는 일 |
+|---|---|
+| `assets/usan-world/core.js` | 팩 등록·내려받기, WebGPU 감지 → WebGL2, 공용 무대(`surface: 'root'`), 음성 시계, `fx_bindings` 읽기, `qa()` |
+| `assets/usan-world/vendor/three-r188/` | three.js r188 한 벌. WebGL용과 WebGPU용이 `three-core.js`를 나눠 쓴다. 만드는 법은 아래 |
+| `assets/usan-world/packs/ocean.js`, `packs/ocean/` | 바다 팩. 예전 두 엔진이 들어 있고 전역 이름 `USN_OCEAN`은 없다 |
+| `assets/usan-world/packs/_template.js` | 새 팩의 본보기 |
+| `assets/usan-world/stages/map.js`, `film.js` | 지도와 영상에 팩을 얹는 연결부. 편 이름·장면 번호가 없다 |
+| `assets/usan-world/fx_bindings.json` | 사건 ↔ 연출 표 초안. 두 작품의 5건이 실제로 쓰이고, 나머지 팩 6종(`battle` `alpine` `ruins` `space` `human` `tech`)의 종류와 출발 자산이 적혀 있다 |
+| `scripts/three_census.py` | three.js 사본 세기. 지금 코어 1벌 + 파일 안 사본 21개(r170 11, r180 4, r188 6) |
+
+설계와 다르게 한 것과 남긴 것:
+
+- 폴더 이름은 요청에 따라 `assets/world/`가 아니라 `assets/usan-world/`이다.
+- **바다 팩은 부르는 법만 하나이고 그리는 방법은 두 가지다.** 지도용은 three 없이, 영상용은 three r188로 그린다. 하나로 줄이면 그림이 달라지므로 전후 차이 0을 먼저 지켰다. 팩이 자기 캔버스를 갖는 `surface: 'own'`도 이 때문에 둔 예외이며, 새 팩은 `root`로 만든다.
+- 지도용 물보라·항적은 아직 흐른 시간을 쌓아 셈한다(되감으면 모양이 조금 다르다). 고치면 그림이 달라지므로 남겼다.
+- FPV 경로는 배의 움직임으로 셈하므로 아직 바다 팩 안에 있다. 코어는 `cam: 'fpv'`를 전달만 한다.
+- 화질 저장 이름 2개(`usannote_gfx_v1`, `usannote_siege_quality_v1`)는 합치지 않았다. 합치면 지금 쓰는 사람의 설정이 바뀐다.
+- WebGPU는 팩이 `webgpu: true`일 때만 쓴다. 바다 팩은 전부터 두 쪽을 모두 써 왔으므로 켜 두었다.
+- `event_schema_v1`의 사건 `id`가 아직 정해지지 않아 `event` 칸에는 임시 번호를 적었다.
+
+three r188 다시 만들기: `npm i three@0.188.0 esbuild` 뒤 `export * from 'three'`(three.js)와 `export * from 'three/webgpu'` + `export { bloom } from 'three/addons/tsl/display/BloomNode.js'`(three-webgpu.js)를 `esbuild --bundle --splitting --format=esm --minify --target=es2022 --chunk-names=three-core`로 묶는다.
