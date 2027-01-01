@@ -12504,7 +12504,7 @@ function computeObstacles(){
   add(mapbox.querySelector('.wm'), 3);
   add(mapbox.querySelector('.eraTag'), 4);
   /* 최신 정본 통합: 지도 위에 떠 있는 공통 UX(#gvCap 자막 바·하단 토글 알약·연표 패널·단어집 패널)도 라벨이 피하도록 장애물에 넣는다 */
-  add(document.getElementById('gvCap'), 3);
+  add(document.getElementById('gvCap'), 3); add(document.getElementById('gvCapMain'), 3);
   add(document.getElementById('tgPill'), 3);
   add(document.getElementById('timelinePanel'), 3);
   add(document.getElementById('vocPanel'), 4);
@@ -13674,7 +13674,7 @@ function mvObstacles(){
   state.obstacles=arr;
 }
 /* 상단·하단을 접거나 단추가 숨었다 나오면 이름표가 피할 자리도 바뀐다. 자리가 달라진 때만 다시 놓는다. 감상·탐험은 아래 obsCheck 가 맡는다 */
-var obsSig=''; setInterval(function(){ if(document.hidden||state.mode!=='3d'||mv()&&EP.globe.camera!=='region') return; var g=['#gvCap','#legend','#sgStage','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-stick','#usnRoot .usn-home','#usnRoot .usn-pinz','#usnRoot .usn-src','#usnRoot .usn-wm','#usnRoot .usn-tfold'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden') return '0'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(n){ return Math.round(n/3); }).join(); }).join('|'); if(g===obsSig) return; obsSig=g; try{ if(mv()){ mvObstacles(); mvReplace=true; } else computeObstacles(); }catch(e){ return; } state.overlayDirty=true; state.dirty=true; },250);
+var obsSig=''; setInterval(function(){ if(document.hidden||state.mode!=='3d'||mv()&&EP.globe.camera!=='region') return; var g=['#gvCap','#gvCapMain','#legend','#sgStage','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-stick','#usnRoot .usn-home','#usnRoot .usn-pinz','#usnRoot .usn-src','#usnRoot .usn-wm','#usnRoot .usn-tfold'].map(function(d){ var e=document.querySelector(d); if(!e) return '-'; var o=getComputedStyle(e); if(o.display==='none'||o.visibility==='hidden') return '0'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(n){ return Math.round(n/3); }).join(); }).join('|'); if(g===obsSig) return; obsSig=g; try{ if(mv()){ mvObstacles(); mvReplace=true; } else computeObstacles(); }catch(e){ return; } state.overlayDirty=true; state.dirty=true; },250);
 /* 자막 줄 수, 숨는 단추, 서명처럼 지도 위 물건이 움직이면 이름표 자리를 다시 고른다. 좁은 지역 무대(camera "region")는 아래에 자기 것이 있다 */
 function obsCheck(){ if(document.hidden||state.mode!=='3d'||!mv()||EP.globe.camera==='region') return; var g=['#gvCap','#gvCapMain','#dock','#legend','#stagePick','#speechBar.on','#timelinePanel','#vocPanel','#usnRoot .usn-cap','#usnRoot .usn-chips','#usnRoot .usn-quad','#usnRoot .usn-stick','#usnRoot .usn-home','#usnRoot .usn-pinz','#usnRoot .usn-src','#usnRoot .usn-wm','#usnRoot .usn-tfold','#sgStage'].map(function(d){ var e=document.querySelector(d), o=e&&getComputedStyle(e); if(!e||o.display==='none'||o.visibility==='hidden'||+o.opacity<.05) return '-'; var q=e.getBoundingClientRect(); return [q.left,q.top,q.width,q.height].map(function(v){ return Math.round(v/3); }).join(); }).join('|');
   if(g===state.obS) return; state.obS=g; mvObstacles(); mvReplace=true; try{ mvUpdateOverlay(); }catch(e){} mvReplace=true; state.overlayDirty=true; state.dirty=true; }
@@ -14658,7 +14658,7 @@ mvObstacles=function(){
     arr.push({x:x-pad,y:y-pad,w:r.width+pad*2,h:r.height+pad*2});
   }
   if(land) arr.push({x:0,y:state.H-64,w:state.W,h:64},{x:0,y:0,w:210,h:70});
-  add('.top',2,true); add('#mapCtrl',5); add('#usnRoot .usn-quad',5); add('#mvAuto',5); add('#gvCap',9); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
+  add('.top',2,true); add('#mapCtrl',5); add('#usnRoot .usn-quad',5); add('#mvAuto',5); add('#gvCap',9); add('#gvCapMain',9); add('#legend',4); add('.stage-col .wm',2); add('#globeStatus.on',2);
   if(spkOn()) add('#speechBar',3);
   add('#usnRoot .usn-cap',3); add('#usnRoot .usn-chips',3); add('#usnRoot .usn-stick',3); add('#usnRoot .usn-home',3); add('#usnRoot .usn-pinz',3); add('#usnRoot .usn-src',4); add('#usnRoot .usn-wm',4); add('#usnRoot .usn-tfold',3);   /* 공용 셸의 상단 캡슐·카메라 단추·서명 */
   add('#timelinePanel',3); add('#vocPanel',3); add('#goldChip',3); add('#sgStage.on-map',3); add('#mapbox > .hyb-rs',2);
