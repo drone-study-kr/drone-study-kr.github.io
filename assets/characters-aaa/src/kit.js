@@ -2,7 +2,7 @@
 import { makeTiles, TILE } from './tiles.js';
 import { MODE } from './geo.js';
 const VERT_HEAD = `attribute vec4 aMat; attribute vec4 aWx; attribute vec2 aHs; varying vec3 vRest; varying vec3 vRn; varying vec2 vKuv; flat varying vec4 vMat; varying vec4 vWx; varying vec2 vHs;\n`;
-const FRAG_HEAD = `precision highp sampler2DArray; uniform sampler2DArray uTiles; uniform sampler2D uFace; uniform sampler2D uDecal; uniform float uWeather; varying vec3 vRest; varying vec3 vRn; varying vec2 vKuv; flat varying vec4 vMat; varying vec4 vWx; varying vec2 vHs; float kSkin; float kRough; float kMetal; vec2 kDh;
+const FRAG_HEAD = `precision highp sampler2DArray; uniform sampler2DArray uTiles; uniform sampler2D uFace; uniform sampler2D uDecal; uniform float uWeather; uniform float uUnit; varying vec3 vRest; varying vec3 vRn; varying vec2 vKuv; flat varying vec4 vMat; varying vec4 vWx; varying vec2 vHs; float kSkin; float kRough; float kMetal; vec2 kDh;
 vec4 kTri(vec3 p, vec3 w, float l) { return texture(uTiles, vec3(p.zy, l)) * w.x + texture(uTiles, vec3(p.xz, l)) * w.y + texture(uTiles, vec3(p.xy, l)) * w.z; }
 `;
 const FRAG_MAIN = `
@@ -20,7 +20,7 @@ const FRAG_MAIN = `
     float soot = smoothstep(.95 - vWx.y * W * .85, 1.35 - vWx.y * W * .7, g1.r * .8 + g2.r * .5); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.018, .016, .015), soot * .82); kRough = mix(kRough, .94, soot * .7); kMetal *= 1. - soot * .7;
     float m0 = vWx.x * W, mud = smoothstep(1.02 - m0 * 1.0, 1.16 - m0 * .95, g1.g * .55 + g2.g * .45 + m0 * .16 + g1.r * .12); vec3 mc = mix(vec3(.115, .078, .048), vec3(.23, .168, .108), g2.r); diffuseColor.rgb = mix(diffuseColor.rgb, mc, mud * .93); kRough = mix(kRough, .97, mud); kMetal *= 1. - mud; diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(.80, .70, .58), (1. - mud) * clamp(m0 * .8, 0., .8)); kDh += vec2(dFdx(mud), dFdy(mud)) * .0013;
     float wet = smoothstep(.80 - vWx.z * W * .95, 1.12 - vWx.z * W * .85, g1.r * .85 + g2.g * .18 + .05); diffuseColor.rgb *= mix(1., md == 0 || md == 3 ? .86 : .50, wet); kRough = mix(kRough, kSkin > .5 ? .42 : vMat.z > .5 ? .2 : .42, wet * wet * .85); kDh *= 1. - wet * .45;
-  } }
+  } kDh *= uUnit; }
 `;
 const SSS = `
 void RE_Direct_Kit(const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in PhysicalMaterial material, inout ReflectedLight reflectedLight) {
@@ -33,13 +33,13 @@ void RE_Direct_Kit(const in IncidentLight directLight, const in vec3 geometryPos
 export function makeMaterial(T, tiles, faceTex, uniforms) {
   const m = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, envMapIntensity: 1 });
   m.onBeforeCompile = s => {
-    s.uniforms.uTiles = { value: tiles }; s.uniforms.uFace = { value: faceTex }; s.uniforms.uDecal = { value: uniforms.decal }; s.uniforms.uWeather = uniforms.weather;
+    s.uniforms.uTiles = { value: tiles }; s.uniforms.uFace = { value: faceTex }; s.uniforms.uDecal = { value: uniforms.decal }; s.uniforms.uWeather = uniforms.weather; s.uniforms.uUnit = uniforms.unit || { value: 1 };
     s.vertexShader = VERT_HEAD + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRest = position; vRn = normal; vKuv = uv; vMat = aMat; vWx = aWx; vHs = aHs;');
     s.fragmentShader = FRAG_HEAD + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + FRAG_MAIN)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = kRough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = kMetal;')
-      .replace('#include <normal_fragment_maps>', `{ vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), R1 = cross(sy, normal), R2 = cross(normal, sx); float dt = dot(sx, R1); vec2 dh = kDh; float far = smoothstep(1.5, 9., length(vViewPosition)); dh *= 1. - far * .6; vec3 gr = sign(dt) * (dh.x * R1 + dh.y * R2); normal = normalize(abs(dt) * normal - gr * faceDirection); }`)
+      .replace('#include <normal_fragment_maps>', `{ vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), R1 = cross(sy, normal), R2 = cross(normal, sx); float dt = dot(sx, R1); vec2 dh = kDh; float far = smoothstep(1.5, 9., length(vViewPosition) / uUnit); dh *= 1. - far * .6; vec3 gr = sign(dt) * (dh.x * R1 + dh.y * R2); normal = normalize(abs(dt) * normal - gr * faceDirection); }`)
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += max(vColor.rgb - 1.05, 0.) * 1.3;')
-      .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + SSS);
+      .replace('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + (parseInt(T.REVISION) < 181 ? SSS.replace('diffuseContribution', 'diffuseColor') : SSS));
   }; m.customProgramCacheKey = () => 'usan-character-1'; return m;
 }
 export function makeTileTexture(T, N) { const t = makeTiles(N), x = new T.DataArrayTexture(t.data, N, N, t.layers); x.format = T.RGBAFormat; x.type = T.UnsignedByteType; x.wrapS = x.wrapT = T.RepeatWrapping; x.minFilter = T.LinearMipmapLinearFilter; x.magFilter = T.LinearFilter; x.generateMipmaps = true; x.anisotropy = 4; x.needsUpdate = true; return x; }

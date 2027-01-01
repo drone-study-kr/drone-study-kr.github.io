@@ -25,7 +25,7 @@ export function addHead(buf, S, q, lim, H) {
 /* 이 사람이 드는 것과 손 모양 */
 export function kitOf(d) {
   const r = rng(d.seed, 'kit'), c = { accent: d.accent, rank: d.rank, emblem: d.emblem, era: /modern|explorer/.test(d.role) ? 'modern' : /joseon/.test(d.role) ? 'joseon' : '' }, prop = d.prop && d.prop !== 'none' ? PROPS[d.prop](c) : null, h = { prop };
-  const shield = d.role === 'rome-soldier' && /spear|sword/.test(d.prop) && d.rank !== 'centurion' ? 'scutum' : d.role === 'mongol-cavalry' && d.prop === 'lance' && d.rank === 'trooper' && d.cloth.d < .5 ? 'round' : null; if (shield) h.shield = shieldParts(shield, c);
+  const shield = d.role === 'rome-soldier' && /spear|sword/.test(d.prop) && d.rank !== 'centurion' ? 'scutum' : d.role === 'carthage-soldier' && /spear|sword/.test(d.prop) ? 'aspis' : d.role === 'mongol-cavalry' && d.prop === 'lance' && d.rank === 'trooper' && d.cloth.d < .5 ? 'round' : null; if (shield) h.shield = shieldParts(shield, c);
   if (prop) h.gripMain = handPose(d.hand, { grip: prop.R, tilt: prop.tilt }); if (prop && prop.g2) h.grip2 = handPose(d.hand, { grip: prop.g2.R }); if (h.shield) h.gripShield = handPose(d.hand, { grip: h.shield.R });
   h.R = prop && !prop.left ? { grip: prop.R, tilt: prop.tilt } : 'relax'; h.L = prop && prop.left ? { grip: prop.R } : h.shield ? { grip: h.shield.R } : prop && prop.g2 ? { grip: prop.g2.R } : 'relax'; h.L2 = d.handL || (d.leader ? 'point' : 'open'); h.R2 = d.handR || 'flat'; h.load = /soldier|worker|merchant|sailor/.test(d.role) && !d.leader ? { sack: /worker|merchant/.test(d.role) ? r() < .7 : r() < .35 } : null; return h;
 }

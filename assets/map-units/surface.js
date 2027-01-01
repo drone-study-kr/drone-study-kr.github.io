@@ -23,7 +23,7 @@ function ridge(x,y){ var s=0,a=.55; for(var i=0;i<4;i++){ var v=1-Math.abs(vn(x,
 U.fbm=fbm;
 function b64(s,T){ var b=atob(s), n=b.length, a=new Uint8Array(n); for(var i=0;i<n;i++) a[i]=b.charCodeAt(i); return new T(a.buffer); }
 
-/* o: {hill: 기복 세기, flat:[[x,z,반지름,높이?]…] 도시 터, hills:[[x,z,r,h]…]} */
+/* o: {hill: 기복 세기, flat:[[x,z,반지름,높이?]…] 도시 터, hills:[[x,z,r,h]…], level:[[[x,z],[x,z],반폭,높이]…] 성벽이 설 고른 띠} */
 M.Surface=function(reg,o){
   o=o||{}; var GX=241, GZ=161, WX=120, WZ=80, C=.5, raw=b64(reg.sd,Int8Array), tp=b64(reg.topo,Uint8Array), N=GX*GZ;
   var S=new Float32Array(N), H=new Float32Array(N), i, j, k, self=this;
@@ -34,6 +34,7 @@ M.Surface=function(reg,o){
       h=Math.min(.30*d,.17+.25*ss(.5,2.6,d))+rise*(o.hill||1)*(t*3.2+(.25+t)*r*3.4+fbm(x*.16,z*.16)*.7);
       (o.hills||[]).forEach(function(q){ var e=Math.hypot(x-q[0],z-q[1])/q[2]; if(e<1){ e=1-e*e; h+=q[3]*e*e*ss(.3,2.5,d); } });
       (o.flat||[]).forEach(function(q){ var e=1-ss(q[2]*.5,q[2]*1.25,Math.hypot(x-q[0],z-q[1])); if(e>0){ var f=(q[3]==null?.5:q[3])+.12*fbm(x*.4,z*.4); h=h+(Math.min(f,.16+.3*d)-h)*e; } });
+      (o.level||[]).forEach(function(q){ var ax=q[0][0], az=q[0][1], bx=q[1][0]-ax, bz=q[1][1]-az, u=clamp(((x-ax)*bx+(z-az)*bz)/(bx*bx+bz*bz),0,1), e=1-ss(q[2],q[2]*1.9,Math.hypot(x-ax-bx*u,z-az-bz*u)); if(e>0) h+=(Math.min(q[3],.16+.5*d)-h)*e; });
     } else h=Math.max(.30*d,-.2)-1.5*ss(.3,5,-d)-.4*fbm(x*.2,z*.2)*ss(1,6,-d);
     H[k]=h; }
   /* 해안에서는 높이가 거리에 비례해 0을 지나므로, 수면(y=0)과 만나는 선이 실제 해안선과 같다 */

@@ -88,6 +88,7 @@ function horse(k,l,coat,o){ o=o||{}; var s=l?5:8, c=col(coat), d=c.map(function(
   if(o.cap){ k.on(0).tint(1).gl(0); for(i=-1;i<2;i+=2){ k.box(-.05,.80,i*.235,1.20,.62,.04,C.white,{rx:-i*.10}); } k.box(.60,.86,0,.05,.54,.40,C.white,{rz:-.1}); k.on(B.NECK,.50,1.08).cyl([.46,1.04,0],[.80,1.50,0],.205,.115,l?5:8,C.white,0); k.tint(0).gl(.9); if(!l) k.cyl([.80,1.54,0],[1.02,1.39,0],.115,.085,7,C.steel,0); }
   else if(o.bard){ k.on(0).tint(0).gl(.7); for(i=-1;i<2;i+=2) k.box(.1,.86,i*.235,.95,.42,.04,C.iron); }
   k.on(0).tint(1).gl(0).box(-.06,1.20,0,.52,.07,.46,C.white); k.tint(0).box(-.06,1.25,0,.36,.07,.30,C.lea); }
+M.horse=horse;
 function rider(k,l,o){ o.seat=1; o.y=.82; o.x=-.06; man(k,l,o); }
 /* 바퀴 */
 function wheel(k,x,y,z,r,w,c,sp,seg){ k.on(B.WHEEL,x,y,1/r,0).cyl([x,y,z-w/2],[x,y,z+w/2],r,r,seg||10,c); if(sp){ for(var i=0;i<2;i++) k.box(x,y,z+Math.sign(z)*(w/2+.006),r*1.7,r*.22,.012,sp,{rz:i*PI/2}); } k.on(0); }

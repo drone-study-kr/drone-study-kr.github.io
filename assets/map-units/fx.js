@@ -57,11 +57,12 @@ F.source=function(o){ this.emit.push(o); return o; };
 F.setQuality=function(Q){ this.maxP=Math.min(this.capP,Q.puffs); this.maxS=Math.min(this.capS,Q.segs); this.k=Q.dens; var L=this.L; L.corps.forEach(function(c){ c.shots=null; }); this.vol.forEach(function(v){ v.build(); }); };
 var p0=[0,0,0], p1=[0,0,0], COL={dust:[.95,.84,.66],smoke:[.62,.60,.58],dark:[.17,.16,.155],steam:[.92,.93,.95],white:[.90,.90,.88]};
 F.update=function(t){ var self=this, sf=this.sf, L=this.L, i, j, k, n, a, wx=this.wind[0], wz=this.wind[1]; this.np=this.ns=0; this.uT.value=t; var na=0, nr=0, nw=0, AM=this.am.instanceMatrix.array, RM=this.rm.instanceMatrix.array, hi=this.k>.8, dustC=this.dustColor||COL.dust;
+  if(this.extra) this.extra(t);
   /* ── 발사체 ── */
   for(i=0;i<this.vol.length;i++){ var v=this.vol[i], K=v.K, sh=v.shots, lin=v.kind==='arrow'||v.kind==='bolt'?1.4:2.8; if(t<v.t0-.1||t>v.t1+9) continue;
     for(j=0;j<sh.length;j++){ var s=sh[j]; if(s.t>t+2.4) break; if(t-s.t>8) continue; this.ready(s); if(!s.alive||s.t>t) continue; var u=(t-s.t)/s.dur, after=(t-s.t)-s.dur, age=t-s.t, sz=(K.size||.3)*(v.size||1);
       if(u<1){ pos(s,u,p0); pos(s,Math.min(1,u+.02),p1); var dx=p1[0]-p0[0], dy=p1[1]-p0[1], dz=p1[2]-p0[2], l=Math.hypot(dx,dy,dz)||1; dx/=l; dy/=l; dz/=l;
-        if(v.kind==='arrow'||v.kind==='bolt'){ if(na<900) na=mat(AM,na,p0,dx,dy,dz,v.big||1.2); pos(s,Math.max(0,u-.14),p1); this.seg(p1[0],p1[1],p1[2],.004,p0[0],p0[1],p0[2],.026,1,.96,.86,0,.62,0); }
+        if(v.kind==='arrow'||v.kind==='bolt'){ if(na<900){ var cq=L.camP||[0,99,0]; na=mat(AM,na,p0,dx,dy,dz,(v.big||1.2)*(v.big&&v.big<.5?ss(1.2,4.5,Math.hypot(p0[0]-cq[0],p0[1]-cq[1],p0[2]-cq[2])):1)); } pos(s,Math.max(0,u-.14),p1); this.seg(p1[0],p1[1],p1[2],.004,p0[0],p0[1],p0[2],v.big&&v.big<.5?.008:.026,1,.96,.86,0,v.big&&v.big<.5?.34:.62,0); }
         else if(v.kind==='stone'||v.kind==='ball'||v.kind==='bomb'){ if(nr<160){ var cp=L.camP||[0,99,0], R=K.r*(v.size||1)*ss(2,9,Math.hypot(p0[0]-cp[0],p0[1]-cp[1],p0[2]-cp[2])); nr=ball(RM,nr,p0,R,t*6+s.h*9); } pos(s,Math.max(0,u-.10),p1); this.seg(p1[0],p1[1],p1[2],.01,p0[0],p0[1],p0[2],K.r*.8,.75,.70,.62,0,.34,0); if(v.fire) { this.puff(p0[0],p0[1],p0[2],.34,1.5,.52,.12,.85,t*3,2,1); for(k=0;k<3;k++){ pos(s,Math.max(0,u-.03-k*.03),p1); this.puff(p1[0],p1[1]+.05,p1[2],.20+.06*k,.35,.32,.3,.34,s.h*9+k,k%2,0); } } }
         else { var tl=v.kind==='rifle'?.25:v.kind==='shell'?.26:.05; pos(s,Math.max(0,u-tl),p1); this.seg(p1[0],p1[1],p1[2],.005,p0[0],p0[1],p0[2],v.kind==='rifle'?.011:.034,1.5,.72,.26,0,.95,1); } }
       /* 쏘는 순간: 섬광 → 연기 */

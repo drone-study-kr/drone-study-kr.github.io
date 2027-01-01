@@ -18,6 +18,7 @@ export const PRESETS = {
   'egypt-priest':    { ko: '이집트 제사장', props: ['lantern', 'scroll', 'staff'], tones: { 3: 2, 4: 5, 5: 5, 6: 2 }, hair: { shaved: 1 }, beard: { none: 1 }, f: 0, age: [30, 66] },
   'modern-soldier':  { ko: '근대 군인', props: ['rifle', 'rifle', 'rifle', 'lantern'], tones: { 0: 3, 1: 4, 2: 3, 3: 1.5, 4: 1, 5: 1, 6: 1, 7: .6 }, hair: { crop: 5, parted: 4, slick: 3, curly: 1 }, beard: { none: 4, stubble: 4, mustache: 3 }, f: 0, age: [18, 42] },
   'modern-sailor':   { ko: '근대 선원', props: ['oar', 'lantern', 'none'], tones: { 0: 3, 1: 4, 2: 3, 3: 2, 4: 1, 5: 1, 6: 1, 7: .6 }, hair: { crop: 4, parted: 4, curly: 3, slick: 2 }, beard: { none: 2, stubble: 3, full: 4, mustache: 1, goatee: 1 }, f: 0, age: [18, 58] },
+  'carthage-soldier':{ ko: '카르타고 병사', props: ['spear', 'spear', 'sword'], tones: { 2: 2, 3: 4, 4: 4, 5: 3, 6: 1 }, hair: { curly: 5, crop: 4, shaved: .6 }, beard: { none: 1, stubble: 3, full: 4, goatee: 1.5, long: .8 }, f: 0, age: [18, 50] },
   'explorer':        { ko: '현대 탐험가', props: ['pole', 'scroll', 'lantern'], tones: { 0: 2, 1: 3, 2: 3, 3: 2, 4: 2, 5: 1.5, 6: 1.5, 7: 1 }, hair: { crop: 3, parted: 4, curly: 3, slick: 1, long: 1, shaved: .5 }, fhair: { long: 4, topknot: 4, crop: 1, curly: 1 }, beard: { none: 2, stubble: 4, full: 3, goatee: .5 }, f: .45, age: [21, 60] }
 };
 export const ROLES = Object.keys(PRESETS);
@@ -42,7 +43,7 @@ export function makeDNA(seed, opt) {
   r = R('cloth'); d.cloth = { hue: r(), val: r.s(1), wear: r(), a: r(), b: r(), c: r(), d: r() };
   r = R('prop'); d.prop = opt.prop || r.pick(P.props); d.bare = !!opt.bare; d.handL = opt.handL || null; d.handR = opt.handR || null; d.lean = r.s(1); d.turn = r.s(1); d.stance = r(); d.old = old;
   /* 계급: 병졸이 대부분이고 지휘자는 드물다 */
-  r = R('rank'); const RK = { 'rome-soldier': { legionary: 10, optio: 1.2, centurion: .9 }, 'mongol-cavalry': { trooper: 9, mingghan: 1.3, tumen: .5 }, 'joseon-soldier': { private: 8, armored: 2.4, officer: .9 }, 'modern-soldier': { private: 9, sergeant: 1.8, officer: .9, medic: 1.1 } }[role]; d.rank = opt.rank || (RK ? r.w(RK) : null); d.leader = /centurion|tumen|officer/.test(d.rank || ''); d.sub = /optio|mingghan|sergeant|armored/.test(d.rank || '');
+  r = R('rank'); const RK = { 'rome-soldier': { legionary: 10, optio: 1.2, centurion: .9 }, 'carthage-soldier': { private: 11, officer: .9 }, 'mongol-cavalry': { trooper: 9, mingghan: 1.3, tumen: .5 }, 'joseon-soldier': { private: 8, armored: 2.4, officer: .9 }, 'modern-soldier': { private: 9, sergeant: 1.8, officer: .9, medic: 1.1 } }[role]; d.rank = opt.rank || (RK ? r.w(RK) : null); d.leader = /centurion|tumen|officer/.test(d.rank || ''); d.sub = /optio|mingghan|sergeant|armored/.test(d.rank || '');
   if (!opt.prop) { if (d.rank === 'centurion') d.prop = r.pick(['vitis', 'sword']); if (d.rank === 'tumen') d.prop = 'sabre'; if (role === 'joseon-soldier' && d.leader) d.prop = 'hwando'; if (role === 'modern-soldier' && (d.leader || d.rank === 'medic')) d.prop = d.leader ? 'scroll' : 'none'; }
   d.era = opt.era || (role === 'modern-soldier' ? 'ww2' : ''); d.emblem = opt.emblem === undefined ? r.i(4) : opt.emblem; d.accent = R('accent').pick(['#c2562c', '#2f6d80', '#b98a2c', '#5a7a4a', '#8a3a4a']);
   /* 낡음: 사람마다 다른 바탕값. 화면의 세기 슬라이더가 여기에 곱해진다 */

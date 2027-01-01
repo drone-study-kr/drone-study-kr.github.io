@@ -122,6 +122,7 @@ L.update=function(t,cam){ var self=this, sf=this.sf, T=this.T, cnt={}, i, l; thi
       var SH=D.sh;
       if(D.dom==='air'){ /* 카메라 코앞을 지나는 항공기는 작게 줄여 화면을 덮지 않는다 */ s*=ss(1,9,Math.hypot(x-cam.p[0],y-cam.p[1],z-cam.p[2])); var gy=sf.sd(x,z)>0?sf.height(x,z):0, H=y-gy, sx=x-this.sun[0]/this.sun[1]*H*.55, sz=z-this.sun[2]/this.sun[1]*H*.55; if(sf.inside(sx,sz,.5)){ gy=Math.max(0,sf.height(sx,sz)); var gr=1+H*.02; N3[0]=0;N3[1]=1;N3[2]=0; if(gy>0) sf.normal(sx,sz,.8,N3); this.shadow(sx,gy+.03,sz,O.k*clamp(1.15-H*.035,.35,1),O.fx,O.fz,SH[0]*s*gr,-SH[1]*s*gr,N3); } }
       else { if(D.dom==='sea'){ N3[0]=0;N3[1]=1;N3[2]=0; this.shadow(x-this.sun[0]*.3*s,.01,z-this.sun[2]*.3*s,.85*O.k,O.fx,O.fz,SH[0]*s*1.06,SH[1]*s*1.5,N3); } else { if(kind==='foot') sf.normal(x,z,.35,N3); else { N3[0]=ux;N3[1]=uy;N3[2]=uz; } var of=kind==='foot'?.16:.10; this.shadow(x-this.sun[0]*of*s,y-(kind==='foot'?Math.abs(Math.sin(ph))*.035*am*s:0),z-this.sun[2]*of*s,O.k,O.fx,O.fz,SH[0]*s*1.15,SH[1]*s*1.25,N3); } }
+      if(d.onput) d.onput(i,x,y,z,O.fx,O.fz,ph/TAU,am);
       /* 화면 밖·거리 */
       var rad=D.h*s*(D.dom==='sea'?1.4:1.1)+.3, out=false; for(l=0;l<cam.planes.length;l++){ var pl=cam.planes[l]; if(pl[0]*x+pl[1]*(y+D.h*s*.5)+pl[2]*z+pl[3]<-rad){ out=true; break; } } if(out&&!cam.all) continue;
       var ddx=x-cam.p[0], ddy=y-cam.p[1], ddz=z-cam.p[2], px=D.h*s*cam.f/Math.sqrt(ddx*ddx+ddy*ddy+ddz*ddz)/this.Q.lod; l=px>(kind==='foot'||kind==='horse'?30:26)?0:px>(kind==='foot'||kind==='horse'?13:10)?1:2; if(cam.lod!=null) l=cam.lod;
@@ -131,6 +132,7 @@ L.update=function(t,cam){ var self=this, sf=this.sf, T=this.T, cnt={}, i, l; thi
       e2[v]=X1*s;e2[v+1]=Y1*s;e2[v+2]=Z1*s;e2[v+3]=0;e2[v+4]=UX*s;e2[v+5]=UY*s;e2[v+6]=UZ*s;e2[v+7]=0;e2[v+8]=rX*s;e2[v+9]=rY*s;e2[v+10]=rZ*s;e2[v+11]=0;e2[v+12]=x;e2[v+13]=y;e2[v+14]=z;e2[v+15]=1;
       var a=m.userData.a.array, b2=m.userData.b.array; v=j*4; a[v]=ph%(TAU*64); a[v+1]=ac; a[v+2]=am; a[v+3]=h1*9; var ti=.90+.20*hash(i,17); b2[v]=C.col[0]*ti; b2[v+1]=C.col[1]*ti; b2[v+2]=C.col[2]*ti; b2[v+3]=ax; this.drawn[l]++; this.tris+=m.userData.tris;
     } }
+  if(this.extra) this.extra(this,t);
   for(var ty in this.kits) for(l=0;l<3;l++){ var me=this.kits[ty][l], nn=cnt[ty]?cnt[ty][l]:0; me.count=nn; me.visible=nn>0; if(nn){ up1(me.instanceMatrix,nn*16); up1(me.userData.a,nn*4); up1(me.userData.b,nn*4); } }
   this.shMesh.geometry.instanceCount=this.shN; this.shMesh.visible=this.shN>0; up1(this.sA,this.shN*4); up1(this.sB,this.shN*4); up1(this.sC,this.shN*3);
 };
@@ -139,6 +141,6 @@ M._up=up1;
 /* 규칙 검사: 지금 그리고 있는 모든 유닛을 훑어 위반을 센다 */
 L.audit=function(t){ var r={units:0,shipOnLand:0,landOnSea:0,buried:0,floating:0,offMap:0,heading:0,worst:0}, sf=this.sf, a={}, b={}; Object.assign(a,O); Object.assign(b,O);
   for(var ty in this.kits){ var D=M.MODELS[ty]; this.kits[ty].forEach(function(m){ var e=m.instanceMatrix.array; for(var j=0;j<m.count;j++){ var v=j*16, x=e[v+12], y=e[v+13], z=e[v+14], s=Math.hypot(e[v+4],e[v+5],e[v+6]); r.units++; var sd=sf.sd(x,z); if(D.dom==='air'){ if(y<sf.height(x,z)+1) r.buried++; continue; } if(!sf.inside(x,z,.2)) r.offMap++; if(D.dom==='sea'){ if(sd>0) r.shipOnLand++; if(Math.abs(y)>.3) r.floating++; continue; } if(sd<=0) r.landOnSea++; var h=sf.height(x,z), df=y-h; r.worst=Math.max(r.worst,Math.abs(df)); if(df<-.02) r.buried++; if(df>.40*Math.max(.6,s)) r.floating++; } }); }
-  this.corps.forEach(function(c){ if(c.fighting(t)>0||c.fighting(t+.2)>0) return; if(c.d.show&&(t<c.d.show[0]||t>c.d.show[1]-.2)) return; if((c.d.hold||[]).some(function(q){ return t>=q[0]-.9&&t<q[1]+.9; })||c.d.deploy&&Math.abs(U.track(c.d.deploy,t)-U.track(c.d.deploy,t+.12))>.0005) return; for(var i=0;i<c.N;i+=3){ c.at(i,t,a); c.at(i,t+.1,b); if(a.k<1||b.k<1) continue; var dx=b.x-a.x, dz=b.z-a.z, q=Math.hypot(dx,dz); if(q<.06) continue; var ya=c.tab(c.yaw,t); if(ya>.02&&ya<3.1) continue; if((dx*a.fx+dz*a.fz)/q<.5) r.heading++; } });
+  this.corps.forEach(function(c){ if(c.d.free) return; /* 사람을 따라다니는 것(군기)은 그 사람의 검사가 본다 */ if(c.fighting(t)>0||c.fighting(t+.2)>0) return; if(c.d.show&&(t<c.d.show[0]||t>c.d.show[1]-.2)) return; if((c.d.hold||[]).some(function(q){ return t>=q[0]-.9&&t<q[1]+.9; })||c.d.deploy&&Math.abs(U.track(c.d.deploy,t)-U.track(c.d.deploy,t+.12))>.0005) return; for(var i=0;i<c.N;i+=3){ c.at(i,t,a); c.at(i,t+.1,b); if(a.k<1||b.k<1) continue; var dx=b.x-a.x, dz=b.z-a.z, q=Math.hypot(dx,dz); if(q<.06) continue; var ya=c.tab(c.yaw,t); if(ya>.02&&ya<3.1) continue; if((dx*a.fx+dz*a.fz)/q<.5) r.heading++; } });
   return r; };
 })(window);
