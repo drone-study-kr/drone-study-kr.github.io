@@ -1993,21 +1993,39 @@ html[data-theme="navy"] .hdr-cap-bot .gear-btn{color:#F4C95D}
 .track-panel.is-open{grid-template-rows:1fr;opacity:1}
 .track-panel>.track-in{overflow:hidden;min-height:0}
 @media (prefers-reduced-motion:reduce){.track-panel{transition:none}}
-.track-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
-.trk-chip{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink2);font:inherit;font-size:12px;font-weight:600;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background .15s,color .15s}
-.trk-chip .trk-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--c,#9aa4b2)}
-.trk-chip[data-trk="all"] .trk-dot{background:var(--kgrad,var(--line))}
-.trk-chip:hover{color:var(--ink);border-color:var(--c,var(--pill-bd))}
-.trk-chip[aria-pressed="true"]{color:var(--ink);border-color:var(--c,var(--now));background:color-mix(in srgb,var(--c,var(--now)) 20%,transparent)}
-.trk-chip:focus-visible{outline:2px solid var(--c,var(--now));outline-offset:2px}
+/* 범위 고르기(규격 H09): 평소에는 [색 점 · 이름 · ▾] 단추 하나와 안내 글이 한 줄. 누르면 바로 아래로 세로 목록이 열린다. 점의 색은 assets/theme-map.json */
+.trk-row{display:flex;align-items:center;gap:8px;min-height:40px;margin:2px 0 6px}
+.trk-pick{position:relative;flex:0 0 auto}
+.trk-now{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 11px 0 12px;border-radius:999px;border:1px solid var(--c,var(--now));background:color-mix(in srgb,var(--c,var(--now)) 14%,transparent);color:var(--ink);font:inherit;font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.trk-dot{flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--c,var(--kgrad,var(--line)))}
+.trk-caret{flex:0 0 auto;font-size:11px;line-height:1;color:var(--ink2);transition:transform .15s}
+.trk-now[aria-expanded="true"] .trk-caret{transform:rotate(180deg)}
+.trk-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:8;box-sizing:border-box;width:max-content;min-width:max(100%,196px);max-width:calc(100vw - 48px);padding:5px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 14px 34px rgba(20,24,34,.26),0 2px 8px rgba(20,24,34,.12);animation:filterPop .14s ease}
+.trk-menu[hidden]{display:none}
+.trk-opt{display:flex;align-items:center;gap:10px;width:100%;height:44px;padding:0 12px;border:0;border-radius:11px;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;letter-spacing:-.01em;line-height:1;text-align:left;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.trk-opt .trk-lbl{flex:1 1 auto}
+.trk-opt .trk-chk{flex:0 0 auto;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.trk-opt[aria-selected="true"]{font-weight:800;background:color-mix(in srgb,var(--c,var(--now)) 18%,transparent)}
+.trk-opt[aria-selected="true"] .trk-chk{visibility:visible}
+@media(hover:hover){.trk-opt:not([aria-selected="true"]):hover{background:var(--soft)}}
+.trk-now:focus-visible{outline:2px solid var(--c,var(--now));outline-offset:2px}
+.trk-opt:focus-visible{outline:2px solid var(--c,var(--now));outline-offset:-2px}
+html:not([data-lang="ko"]) :is(.trk-now,.trk-opt){letter-spacing:0}
+@media (max-height:420px){.trk-opt{height:40px}}
+/* 목록은 연표 칸보다 길 수 있다. 열린 동안에는 자르지 않고 아래 카드 위로 띄운다 */
+.track-panel.has-menu{position:relative;z-index:29}
+.track-panel.has-menu>.track-in{overflow:visible}
+@media (prefers-reduced-motion:reduce){.trk-menu{animation:none}.trk-caret{transition:none}}
 .track-panel .axis{margin:4px 0 10px}
 /* 통합 연표(규격 H09). --axl = 왼쪽 이름 칸: 지금 언어에서 가장 긴 이름에 맞춰 opus-axis 스크립트가 정한다 → 말줄임표로 자르지 않는다. 막대·칩·아이콘의 색은 assets/theme-map.json 에서만 온다 */
 .axis{position:relative;margin:4px 0 0;height:calc(var(--n,23)*22px + 34px);--axl:110px}
 /* 2026-12-29: 막대마다 지도/사건 제목 라벨(왼쪽 열) + 선택 안내 한 줄 — 막대만 덩그러니 보이지 않게 */
-.track-hint{flex-wrap:wrap;margin:0 2px 4px;font:600 10.5px/1.35 var(--sans);letter-spacing:-.01em;color:var(--muted);display:flex;align-items:center;gap:5px}
-.track-hint .th-pre{display:inline-flex;align-items:center;gap:4px;margin-left:6px}.track-hint .th-pre::before{content:"";border:4px solid transparent;border-right:6px solid currentColor;border-left:0}
+.track-hint{flex:1 1 0;min-width:0;flex-wrap:wrap;margin:0;font:600 10.5px/1.35 var(--sans);letter-spacing:-.01em;color:var(--muted);display:flex;align-items:center;gap:5px}
+.track-hint .th-pre{display:inline-flex;align-items:center;gap:4px}.track-hint .th-pre::before{content:"";border:4px solid transparent;border-right:6px solid currentColor;border-left:0}
 .track-hint::before{content:"";flex:0 0 auto;width:20px;height:8px;border-radius:2px;background:var(--kgrad,var(--line))}
 html:not([data-lang="ko"]) .track-hint{letter-spacing:0}
+@media (max-width:479.98px){.track-hint{gap:0 5px;line-height:1.3}.track-hint::before{display:none}}   /* 좁은 폰: 막대 그림을 빼고 글만 두어 단추와 한 줄에 선다 */
+@media (max-width:379.98px){.trk-row{gap:7px}.trk-now{padding:0 9px 0 10px;gap:5px;font-size:12.5px;letter-spacing:-.02em!important}.track-hint{font-size:10px}}
 .axis a .ax-name{position:absolute;left:0;top:0;width:max-content;height:22px;line-height:22px;font:700 10.5px/22px var(--sans);letter-spacing:-.02em;color:var(--ink2);white-space:nowrap;pointer-events:none;transition:color .2s}
 html:not([data-lang="ko"]) .axis a .ax-name{letter-spacing:0;font-size:10px}
 .axis a.on .ax-name{color:var(--ink);font-weight:800}
@@ -2026,7 +2044,7 @@ html:not([data-lang="ko"]) .axis a .ax-name{letter-spacing:0;font-size:10px}
 .axis-tip.on{opacity:1;visibility:visible}
 .axis-tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:#0B182C;border-right:1px solid rgba(244,201,93,.68);border-bottom:1px solid rgba(244,201,93,.68)}
 .axis span{position:absolute;bottom:0;font:500 12px/1 var(--sans);color:var(--ink2);transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
-@media (max-width:639.98px){.axis span{font-size:11px}.trk-chip{padding:0 10px 0 8px}}
+@media (max-width:639.98px){.axis span{font-size:11px}}
 .axis span:last-of-type{transform:translateX(-100%)}
 .axis.tight span{white-space:normal;word-break:keep-all;overflow-wrap:normal;width:min-content;text-align:center;font-size:10.5px;line-height:1.05}
 .axis u{position:absolute;top:0;bottom:22px;width:1px;background:var(--hair)}
@@ -4555,8 +4573,10 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 
       <div class="track-panel" id="trackPanel" aria-hidden="true" inert>
         <div class="track-in">
-          <div class="track-chips" id="trackChips" role="group" aria-label="연표 범위"></div>
-          <p class="track-hint" id="trackHint"></p>
+          <div class="trk-row">
+            <div class="trk-pick" id="trackPick"><button type="button" class="trk-now" id="trackNow" aria-haspopup="listbox" aria-expanded="false" aria-controls="trackMenu" hidden></button><div class="trk-menu" id="trackMenu" role="listbox" aria-label="연표 범위" hidden></div></div>
+            <p class="track-hint" id="trackHint"></p>
+          </div>
           <nav class="axis" id="axis" aria-label="통합 연표"><em class="axis-tip" id="axisTip" aria-hidden="true"></em></nav>
         </div>
       </div>
@@ -9607,7 +9627,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     d3: ['4·6기통','4·6 cylinder','4・6気筒','4·6汽缸','4·6汽缸']
   };
 
-  var trackPanel = $('trackPanel'), axis = $('axis'), tip = $('axisTip'), chipsBox = $('trackChips');
+  var trackPanel = $('trackPanel'), axis = $('axis'), tip = $('axisTip');
+  var pickBox = $('trackPick'), nowBtn = $('trackNow'), menu = $('trackMenu');
   var trkBtns = Array.prototype.slice.call(D.querySelectorAll('.trk-btn'));
   var rows = [];
   var isOpen = false, scope = 'all';
@@ -9657,32 +9678,85 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     axis.classList.toggle('tight', axis.clientWidth - m - 10 < 215);   /* 작은 폰: 눈금 글을 두 줄(AD / 1500)로 */
   }
 
-  /* 미니 필터(통합 + 장르 6색) · theme-map.json 의 카테고리에서 자동 생성 */
-  function buildChips(){
-    if (!chipsBox) return;
+  /* 범위 고르기(통합 + 장르 6색) · theme-map.json 의 카테고리에서 자동 생성. 단추 하나를 누르면 아래로 세로 목록이 열린다 */
+  function face(el, c){   /* 색 점 + 이름 */
+    el.textContent = '';
+    if (c.color) el.style.setProperty('--c', c.color); else el.style.removeProperty('--c');
+    var dot = D.createElement('span'), lb = D.createElement('span');
+    dot.className = 'trk-dot'; dot.setAttribute('aria-hidden', 'true'); lb.className = 'trk-lbl'; lb.textContent = pick(c.label);
+    el.appendChild(dot); el.appendChild(lb);
+  }
+  function scopes(){ return [{ key:'all', label:T.all, color:'' }].concat(TRACK_CATS); }
+  function paintNow(){
+    var c = scopes().filter(function(x){ return x.key === scope; })[0];
+    face(nowBtn, c); nowBtn.hidden = false;
+    nowBtn.insertAdjacentHTML('beforeend', '<span class="trk-caret" aria-hidden="true">▾</span>');
+    nowBtn.setAttribute('data-trk', c.key); nowBtn.setAttribute('aria-label', pick(T.chipsAria) + ': ' + pick(c.label));
+  }
+  function buildPick(){
+    if (!menu || !nowBtn) return;
     var hintEl = $('trackHint'); if (hintEl){ hintEl.textContent = ''; var hs = D.createElement('span'), hp = D.createElement('span'); hs.textContent = pick(T.hint); hp.className = 'th-pre'; hp.textContent = pick(T.before); hintEl.appendChild(hs); hintEl.appendChild(hp); }
     var n = TRACK_CATS.length || 1;
     var grad = 'linear-gradient(90deg,' + TRACK_CATS.map(function(c, i){ return c.color + ' ' + (i/n*100).toFixed(1) + '% ' + ((i+1)/n*100).toFixed(1) + '%'; }).join(',') + ')';
     if (trackPanel) trackPanel.style.setProperty('--kgrad', grad);
-    chipsBox.innerHTML = '';
-    var mk = function(key, label, color){
-      var bt = D.createElement('button');
-      bt.type = 'button'; bt.className = 'trk-chip'; bt.setAttribute('data-trk', key);
-      bt.setAttribute('aria-pressed', key === scope ? 'true' : 'false');
-      if (color) bt.style.setProperty('--c', color);
-      var dot = D.createElement('span'); dot.className = 'trk-dot'; dot.setAttribute('aria-hidden', 'true');
-      var lb = D.createElement('span'); lb.className = 'trk-lbl'; lb.textContent = label;
-      bt.appendChild(dot); bt.appendChild(lb);
-      bt.addEventListener('click', function(){
-        scope = key; lsSet(LS_SCOPE, scope);
-        var all = chipsBox.querySelectorAll('.trk-chip');
-        for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i].getAttribute('data-trk') === scope ? 'true' : 'false');
-        tipHide(); layoutRows(); apply();
+    menuHide(); menu.textContent = '';
+    scopes().forEach(function(c){
+      var o = D.createElement('button');
+      o.type = 'button'; o.className = 'trk-opt'; o.tabIndex = -1; o.setAttribute('role', 'option'); o.setAttribute('data-trk', c.key);
+      o.setAttribute('aria-selected', c.key === scope ? 'true' : 'false');
+      face(o, c);
+      o.insertAdjacentHTML('beforeend', '<svg class="trk-chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');
+      o.addEventListener('click', function(){
+        scope = c.key; lsSet(LS_SCOPE, scope);
+        opts().forEach(function(x){ x.setAttribute('aria-selected', x === o ? 'true' : 'false'); });
+        paintNow(); menuHide(true); tipHide(); layoutRows(); apply();
       });
-      chipsBox.appendChild(bt);
-    };
-    mk('all', pick(T.all), null);
-    for (var i = 0; i < TRACK_CATS.length; i++) mk(TRACK_CATS[i].key, pick(TRACK_CATS[i].label), TRACK_CATS[i].color);
+      menu.appendChild(o);
+    });
+    paintNow();
+  }
+  function opts(){ return Array.prototype.slice.call(menu.children); }
+  function menuOpen(){ return !!menu && !menu.hidden; }
+  function menuShow(){
+    if (menuOpen()) return;
+    var bar = D.querySelector('.catbar'), top = (bar ? bar.offsetHeight : 0) + 4, vh = window.innerHeight;
+    tipHide(); trackPanel.classList.add('has-menu');
+    menu.style.maxHeight = Math.max(168, vh - top - 8) + 'px';
+    menu.hidden = false; nowBtn.setAttribute('aria-expanded', 'true');
+    /* 아래가 모자라면 모자란 만큼만 화면을 올린다. 목록은 언제나 단추 아래로 열린다 */
+    var y = nowBtn.getBoundingClientRect().bottom + 6, more = Math.min(y + menu.offsetHeight + 8 - vh, y - top);
+    if (more > 0){
+      var rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      window.scrollBy({ top: Math.ceil(more), behavior: rm ? 'auto' : 'smooth' });
+    }
+    (menu.querySelector('[aria-selected="true"]') || menu.firstChild).focus({ preventScroll: true });
+  }
+  function menuHide(refocus){
+    if (!menuOpen()) return;
+    if (refocus) nowBtn.focus({ preventScroll: true });
+    menu.hidden = true; nowBtn.setAttribute('aria-expanded', 'false'); trackPanel.classList.remove('has-menu');
+  }
+  if (menu && nowBtn){
+    /* 뒤로 가기(규격 S23) */
+    if (window.USN_BACK) window.USN_BACK.add({ id:'track-scope', sel:'#trackMenu:not([hidden])', close:function(){ menuHide(true); } });
+    nowBtn.addEventListener('click', function(){ if (menuOpen()) menuHide(true); else menuShow(); });
+    nowBtn.addEventListener('keydown', function(e){ if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !menuOpen()){ e.preventDefault(); menuShow(); } });
+    menu.addEventListener('keydown', function(e){
+      var a = opts(), i = a.indexOf(D.activeElement), to = { ArrowDown: Math.min(a.length - 1, i + 1), ArrowUp: Math.max(0, i - 1), Home: 0, End: a.length - 1 }[e.key];
+      if (to != null){ e.preventDefault(); a[to].focus(); }
+      else if (e.key === 'Tab') menuHide(true);
+    });
+    D.addEventListener('keydown', function(e){ if (e.key === 'Escape' && menuOpen()){ e.preventDefault(); e.stopPropagation(); menuHide(true); } }, true);
+    pickBox.addEventListener('focusout', function(e){ if (e.relatedTarget && !pickBox.contains(e.relatedTarget)) menuHide(); });
+    /* 바깥을 한 번 누르면 닫기만 한다: 그 아래 막대나 카드는 눌리지 않는다. 밀어서 스크롤하는 동안에는 닫지 않는다 */
+    var away = null, outAt = -1e4;
+    window.addEventListener('pointerdown', function(e){ outAt = -1e4; away = menuOpen() && !pickBox.contains(e.target) ? { x:e.clientX, y:e.clientY } : null; }, true);
+    window.addEventListener('pointerup', function(e){
+      var a = away; away = null;
+      if (a && Math.abs(e.clientX - a.x) < 10 && Math.abs(e.clientY - a.y) < 10){ outAt = performance.now(); menuHide(); }
+    }, true);
+    window.addEventListener('pointercancel', function(){ away = null; }, true);
+    window.addEventListener('click', function(e){ if (e.detail && performance.now() - outAt < 600){ outAt = -1e4; e.preventDefault(); e.stopPropagation(); } }, true);
   }
 
   /* 범위 필터에 맞춰 보이는 막대만 촘촘히 재배치 */
@@ -9783,7 +9857,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
       var l = b.querySelector('.trk-lbl'); if (l) l.textContent = pick(T.trkLbl);
     }
     if (isOpen){ layoutRows(); }
-    else tipHide();
+    else { tipHide(); menuHide(); }
   }
   trkBtns.forEach(function(b){
     b.addEventListener('click', function(){
@@ -9813,6 +9887,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     var pb = hostPlainbar();
     if (pb && trackPanel.previousElementSibling !== pb) pb.parentNode.insertBefore(trackPanel, pb.nextSibling);
     applyOpen();
+    menuHide();
     if (!pb) tipHide();
   }
   D.addEventListener('click', function(e){
@@ -9911,12 +9986,12 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   function opusLang(){
     if (TRACK_BARS.length) buildAxis();   /* 이름과 칸 폭을 지금 언어로 */
     if (axis) axis.setAttribute('aria-label', pick(T.axisAria));
-    if (chipsBox) chipsBox.setAttribute('aria-label', pick(T.chipsAria));
+    if (menu) menu.setAttribute('aria-label', pick(T.chipsAria));
     for (var i = 0; i < rows.length; i++){
       rows[i].setAttribute('aria-label', barTip(i));
       rows[i].title = barTip(i);
     }
-    if (TRACK_CATS.length) buildChips();
+    if (TRACK_CATS.length) buildPick();
     applyOpen();
     if (tip && tip.classList.contains('on') && hoverI != null) tipShow(hoverI);
     if (tpRep){ var tl = $('tpReportLbl'); if (tl) tpRep.setAttribute('aria-label', tl.textContent); tpRep.title = tl ? tl.textContent : ''; }
@@ -10983,10 +11058,11 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=28-ask" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=4.2" defer></script>
+<script src="assets/shell/usn-shell.js?v=4.4" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.0"><script src="assets/my-timeline/my-timeline.js?v=2.1" defer></script>
-<script src="assets/ambient/ambient-studio.js?v=3.6.1" defer></script>
+<script src="assets/ambient/mp4-save.js?v=1.0" defer></script>
+<script src="assets/ambient/ambient-studio.js?v=3.6.2" defer></script>
 <script src="assets/usannote-ask.js?v=1.0" defer></script>
 </body>
 </html>

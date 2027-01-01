@@ -346,24 +346,8 @@
   S.draw = function (c) { this.rain(c); this.umbrella(c); };
   function paintBg(c, W, H, k) { var s = bgStops(k), g = c.createRadialGradient(W / 2, H * .44, 0, W / 2, H * .44, Math.hypot(W / 2, H * .56)); g.addColorStop(0, s[0]); g.addColorStop(.54, s[1]); g.addColorStop(1, s[2]); c.fillStyle = g; c.fillRect(0, 0, W, H); }
 
-  /* ───── MP4 묶기 ───── WebCodecs 가 만든 H.264 조각을 mp4 한 파일로(무음, 색인을 앞에) */
-  function mp4(W, H, fps, avcC, sm) {
-    function u32(v) { return [v >>> 24 & 255, v >>> 16 & 255, v >>> 8 & 255, v & 255]; } function u16(v) { return [v >> 8 & 255, v & 255]; } function str(s) { return s.split('').map(function (x) { return x.charCodeAt(0); }); }
-    function box(t) { var b = [], i, j, a; for (i = 1; i < arguments.length; i++) { a = arguments[i]; for (j = 0; j < a.length; j++) b.push(a[j]); } return u32(b.length + 8).concat(str(t), b); }
-    function rep(n, v) { var a = []; while (n--) a.push(v || 0); return a; }
-    var TS = 15360, D = TS / fps, n = sm.length, dur = n * D, i, sizes = [], keys = [], cts = [], shift = 0, total = 0, mat = u32(65536).concat(rep(12), u32(65536), rep(12), u32(0x40000000));
-    for (i = 0; i < n; i++) { sizes = sizes.concat(u32(sm[i].data.length)); total += sm[i].data.length; if (sm[i].key) keys.push(i + 1); shift = Math.max(shift, i - sm[i].f); }
-    for (i = 0; i < n; i++) cts = cts.concat(u32(1), u32((sm[i].f - i + shift) * D));
-    function moov(off) {
-      var stbl = box('stbl', box('stsd', u32(0), u32(1), box('avc1', rep(6), u16(1), rep(16), u16(W), u16(H), u32(0x480000), u32(0x480000), u32(0), u16(1), rep(32), u16(24), [255, 255], box('avcC', avcC), box('colr', str('nclx'), u16(1), u16(1), u16(1), [0]))),
-        box('stts', u32(0), u32(1), u32(n), u32(D)), box('stss', u32(0), u32(keys.length), [].concat.apply([], keys.map(u32))), shift ? box('ctts', u32(0), u32(n), cts) : [], box('stsc', u32(0), u32(1), u32(1), u32(n), u32(1)), box('stsz', u32(0), u32(0), u32(n), sizes), box('stco', u32(0), u32(1), u32(off)));
-      return box('moov', box('mvhd', u32(0), u32(0), u32(0), u32(TS), u32(dur), u32(65536), u16(256), rep(10), mat, rep(24), u32(2)),
-        box('trak', box('tkhd', u32(3), u32(0), u32(0), u32(1), u32(0), u32(dur), rep(8), u16(0), u16(0), u16(0), u16(0), mat, u32(W * 65536), u32(H * 65536)), box('edts', box('elst', u32(0), u32(1), u32(dur), u32(shift * D), u32(65536))),
-          box('mdia', box('mdhd', u32(0), u32(0), u32(0), u32(TS), u32(dur), u16(0x55c4), u16(0)), box('hdlr', u32(0), u32(0), str('vide'), rep(12), str('Video'), [0]), box('minf', box('vmhd', u32(1), rep(8)), box('dinf', box('dref', u32(0), u32(1), box('url ', u32(1)))), stbl))));
-    }
-    var ft = box('ftyp', str('isom'), u32(512), str('isomiso2avc1mp41')), head = ft.length + moov(0).length + 8;
-    return new Blob([new Uint8Array(ft.concat(moov(head), u32(total + 8), str('mdat')))].concat(sm.map(function (s) { return s.data; })), { type: 'video/mp4' });
-  }
+  /* MP4 묶기 · 코덱 고르기 · 파일로 내려받기는 지도의 녹화와 함께 쓴다(assets/ambient/mp4-save.js, 이 파일보다 먼저 부른다) */
+  var mp4 = w.USN_MP4.mux, give = w.USN_MP4.give;
 
   /* ───── 저장본 ───── */
   var wideOut = null, busy = false, lastSave = null;
@@ -373,7 +357,6 @@
     return { W: W, H: H, k: k, w: lw, h: lh, base: same ? live.base / Math.min(live.W, live.H) * Math.min(lw, lh) : baseSize(lw, lh) };
   }
   function snapCfg() { var c = copy(cfg); if (live) c.ph = Math.round(live.ph) % NC; return c; }
-  function give(blob, name) { var a = d.createElement('a'), u = URL.createObjectURL(blob); a.href = u; a.download = name; d.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000); }
   function canvas(W, H) { var c = d.createElement('canvas'); c.width = W; c.height = H; return c; }
   function savePng() {
     if (busy) return Promise.resolve(null); busy = true; hush(true);
@@ -384,12 +367,7 @@
     return new Promise(function (ok) { cv.toBlob(function (b) { busy = false; setTimeout(function () { hush(false); }, 350); if (b) { give(b, 'usannote-wallpaper.png'); toast(T('saved')); } else toast(T('fail')); ok(lastSave = { kind: 'png', w: o.W, h: o.H, blob: b, cfg: c }); }, 'image/png'); });
   }
   var FPS = 60, SEC = 6, PRE = 30;   /* 앞 1.3초 오프닝 → 비 → 끝 0.5초는 오프닝 직전의 비로 겹쳐 넘어가 이음매 없이 반복 */
-  function encoderFor(o) {
-    if (!w.VideoEncoder || !w.VideoFrame) return Promise.resolve(null);
-    var list = ['avc1.64002A', 'avc1.4D402A', 'avc1.42002A', 'avc1.640033'], i = 0;
-    function next() { if (i >= list.length) return null; var c = { codec: list[i++], width: o.W, height: o.H, bitrate: 12e6, framerate: FPS, avc: { format: 'avc' } }; return VideoEncoder.isConfigSupported(c).then(function (r) { return r.supported ? c : next(); }, next); }
-    return Promise.resolve(next());
-  }
+  function encoderFor(o) { return w.USN_MP4.codec(o.W, o.H, FPS, 12e6); }
   /* 영상 만들기를 지원하지 않는 브라우저: 지금 비 색의 3초 반복 영상(색별 1개, 이름은 RAIN 과 같다) */
   function basicVideo() { var a = d.createElement('a'), n = RAIN[live ? live.ca : 0]; a.href = './assets/ambient/usannote-rain-3s-' + n + '-1080x1920-60fps.mp4'; a.download = 'usannote-rain-3s-' + n + '.mp4'; d.body.appendChild(a); a.click(); a.remove(); toast(T('basic')); return lastSave = { kind: 'basic', color: n }; }
   function saveMp4() {

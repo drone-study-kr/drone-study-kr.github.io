@@ -97,6 +97,125 @@ def join(*M):
 
 
 SKIN = (150, 104, 80)
+METAL, LEATHER, ROPE = (168, 170, 172), (70, 46, 30), (176, 150, 104)
+
+
+class Skin:
+    """다 구운 몸의 겉면을 더듬어 그 위에 작은 부품을 얹는다(울트라에서 가까울 때만 그리는 '-d' 모형)"""
+    def __init__(s, M, bulk=1.):
+        s.p, s.w = M[0], np.round(M[4]); s.M = []; s.bulk = bulk
+
+    def front(s, x, y, back=False, tag=BODY):
+        m = (s.w == tag) & (np.abs(s.p[:, 0] - x) < .022) & (np.abs(s.p[:, 1] - y) < .022)
+        if not m.any():
+            return None
+        z = s.p[m, 2]; return V(x, y, z.max() if back else z.min())
+
+    def top(s, x, z):
+        m = (s.w == BODY) & (np.abs(s.p[:, 0] - x) < .020) & (np.abs(s.p[:, 2] - z) < .020) & (s.p[:, 1] < 1.60) & (s.p[:, 1] > 1.25)
+        return V(x, s.p[m, 1].max(), z) if m.any() else None
+
+    def around(s, y, a, tag=BODY, c=(0., 0.)):
+        q = s.p[(s.w == tag) & (np.abs(s.p[:, 1] - y) < .020)]; x, z = q[:, 0] - c[0], q[:, 2] - c[1]; d = np.abs((np.arctan2(x, -z) - a + np.pi) % (2 * np.pi) - np.pi); m = d < .16
+        if not m.any():
+            return None
+        r = np.hypot(x, z)[m].max()
+        if tag == BODY and np.cos(a) < .35:
+            r = min(r, 1 / np.hypot(np.sin(a) / (.216 * s.bulk), np.cos(a) / (.140 * s.bulk)) + .004)          # 등에서는 배낭·산소통 안쪽으로 지난다
+        return V(c[0] + np.sin(a) * r, y, c[1] - np.cos(a) * r)
+
+    def line(s, P, r, col, gl=.15, tag=BODY, n=6, lift=.6, c=(0., 0.)):
+        P = [q for q in P if q is not None]
+        if len(P) < 2:
+            return
+        o = []
+        for q in P:
+            e = V(q[0] - c[0], 0, q[2] - c[1]); e = V(0, 1, 0) if tag == BODY and q[1] > 1.45 and abs(q[2]) < .07 and abs(q[0]) > .08 else e / (np.linalg.norm(e) + 1e-9); o.append(q + e * r * lift)
+        for a, b in zip(o[:-1], o[1:]):
+            if np.linalg.norm(b - a) > 1e-4:
+                s.M.append(tube(a, b, r, r, col, gl, n, tag))
+
+    def loop(s, fy, r, col, gl=.15, tag=BODY, k=30, c=(0., 0.), **kw):
+        P = [s.around(fy(a), a, tag, c) for a in np.linspace(-np.pi, np.pi, k + 1)]; s.line(P, r, col, gl, tag, c=c, **kw)
+
+    def disc(s, q, r, h, col, gl=.5, tag=BODY):
+        if q is not None:
+            s.M.append(tube(q + V(0, 0, .004), q - V(0, 0, h), r, r * .86, col, gl, 9, tag))
+
+    def patch(s, q, r, col, gl=.6, tag=BODY):
+        if q is not None:
+            M = list(slab(q - V(0, 0, r[2] * .4), r, col, gl)); M[4] = np.full(len(M[0]), float(tag)); s.M.append(tuple(M))
+
+
+def straps(k, col):
+    for sx in (-1, 1):
+        T = [k.top(sx * x, z) for x, z in ((.112, .10), (.112, .06), (.112, .02), (.112, -.02), (.112, -.055))]; P = T + [k.front(sx * x, y) for x, y in ((.114, 1.43), (.118, 1.38), (.124, 1.32), (.130, 1.26), (.136, 1.20), (.142, 1.14), (.150, 1.09))]
+        for d in (-.011, 0., .011):
+            k.line([None if q is None else q + V(d, 0, 0) for q in P], .0085, col, .2)
+        k.patch(k.front(sx * .128, 1.28), (.024, .019, .007), METAL, .85); k.patch(k.front(sx * .137, 1.19), (.021, .012, .006), LEATHER, .3)
+
+
+def coil(k, col, turns=4):
+    for i in range(turns):
+        o = (i - (turns - 1) / 2) * .019; k.loop(lambda a: 1.235 + o + .165 * np.sin(a), .0088, col, .12, k=34)
+
+
+def waist(k, col, y=1.015):
+    for o in (-.011, .011):
+        k.loop(lambda a: y + o + .006 * np.sin(a * 3), .0092, col, .12)
+    q = k.front(.035, y)
+    if q is not None:
+        k.M += [tube(q + V(-.030, .016, -.010), q + V(.030, -.016, -.014), .014, .014, col, .12, 7, BODY), tube(q + V(-.024, -.018, -.012), q + V(.024, .018, -.016), .013, .013, col, .12, 7, BODY), tube(q + V(.020, -.01, -.012), q + V(.045, -.15, -.020), .008, .007, col, .12, 6, BODY)]
+
+
+def buttons(k, col, ys, x=0.):
+    for y in ys:
+        k.disc(k.front(x, y), .0115, .008, col, .8)
+
+
+def wraps(k, col, y0=.17, y1=.44):
+    """종아리에 감은 천 각반"""
+    for sx, tag in ((-1, LEGL), (1, LEGR)):
+        for i in range(int((y1 - y0) / .034)):
+            y = y0 + i * .034; k.loop(lambda a: y + .012 * np.sin(a), .0066, col, .08, tag, 16, (sx * .113, -.015), lift=.15)
+
+
+def crampons(k):
+    for sx, tag in ((-1, LEGL), (1, LEGR)):
+        for z in (-.185, -.13, -.07, .0, .05):
+            for d in (-.040, .040):
+                k.M.append(tube((sx * .115 + d, .012, z), (sx * .115 + d * 1.1, -.030, z - (.02 if z < -.15 else 0)), .008, .002, METAL, .9, 5, tag))
+        for d in (-.046, .046):
+            k.M.append(tube((sx * .115 + d, .010, -.19), (sx * .115 + d, .010, .06), .006, .006, METAL, .9, 5, tag))
+        for z in (-.13, -.045):
+            P = [V(sx * .115 + .067 * np.cos(a), .012 + .098 * max(np.sin(a), 0) * (1. if z > -.1 else .82), z) for a in np.linspace(0, np.pi, 9)]; k.line(P, .0062, LEATHER, .25, tag, 5, 0.)
+
+
+def fur(k, col):
+    """얼굴 둘레의 털"""
+    rs = np.random.RandomState(3); z0 = k.p[(np.round(k.w) == BODY) & (k.p[:, 1] > 1.60) & (np.abs(k.p[:, 0]) < .11) & (np.abs(k.p[:, 0]) > .07), 2].min()
+    P = [V(.081 * np.cos(a), 1.648 + .101 * np.sin(a), z0 + .012) for a in np.linspace(0, 2 * np.pi, 31)]; k.line(P, .0135, tuple(np.array(col) * .8), .05, BODY, 6, 0.)
+    for i in range(520):
+        a = rs.rand() * 2 * np.pi; e = V(np.cos(a), np.sin(a), 0); f = rs.rand() * 2 - 1; b = V(0, 1.648, z0 + .012 - .010 * (1 - abs(f))) + e * V(.081, .101, 0) * (1 + .10 * f); d = e * (.010 * f + .004) + V(rs.rand() * .012 - .006, rs.rand() * .012 - .006, -.011 - .008 * rs.rand()); k.M.append(tube(b, b + d, .0055, .0016, tuple(np.array(col) * (.70 + .5 * rs.rand())), .05, 4, BODY))
+
+
+def band(k, y, rx, rz, z, r, col, gl=.2):
+    P = [V(np.sin(a) * rx, y, z - np.cos(a) * rz) for a in np.linspace(-np.pi, np.pi, 25)]; k.line(P, r, col, gl, BODY, 5, 0., (0., z))
+
+
+def extras(name, M):
+    k = Skin(M, {'climber1924': 1.06, 'climber1953': 1.24, 'climber1953b': 1.24, 'climber1950s': 1.18, 'lantern': 1.2}.get(name, 1.)); hz = -.03 * .72 / .6 - .02
+    if name == 'guide1786':
+        straps(k, LEATHER); buttons(k, (150, 128, 84), (1.10, 1.19, 1.28, 1.37)); coil(k, ROPE, 3); band(k, 1.742, .112, .122, hz, .0085, (30, 22, 18)); wraps(k, (150, 138, 112))
+    elif name == 'doctor1786':
+        buttons(k, (196, 164, 92), (1.08, 1.16, 1.24, 1.32, 1.40), -.045); buttons(k, (196, 164, 92), (1.08, 1.16, 1.24, 1.32, 1.40), .045); straps(k, LEATHER); wraps(k, (186, 180, 164), .20, .42)
+    elif name == 'climber1924':
+        straps(k, (96, 78, 54)); buttons(k, (60, 46, 34), (1.08, 1.18, 1.28, 1.37)); waist(k, ROPE, 1.06); wraps(k, (134, 118, 86)); [k.patch(k.front(sx * .085, 1.33), (.046, .007, .006), (104, 92, 64), .1) for sx in (-1, 1)]
+    elif name in ('climber1953', 'climber1953b'):
+        straps(k, (74, 70, 62)); waist(k, ROPE); crampons(k); fur(k, (150, 128, 98)); k.line([k.front(0, y) for y in np.arange(1.06, 1.45, .035)], .0055, (150, 152, 154), .7); k.patch(k.front(0., 1.33), (.060, .010, .007), (74, 70, 62), .2)
+    elif name in ('climber1950s', 'lantern'):
+        straps(k, (82, 72, 52)); waist(k, ROPE); crampons(k); fur(k, (138, 112, 82)); buttons(k, (64, 50, 36), (1.10, 1.20, 1.30))
+    return join(*k.M)
 
 
 ARMS = {}          # 마지막으로 만든 사람의 어깨·팔꿈치·손
@@ -181,13 +300,18 @@ def parts():
     yield 'ladder', ladder(), None, ()
 
 
-def main():
-    p = argparse.ArgumentParser(); p.add_argument('--out', required=True); a = p.parse_args(); vb, ib, head, nv, ni = [], [], [], 0, 0
-    for n, (q, g, c, gl, w, ao, t), arms, hold in parts():
+def pack(out, L):
+    vb, ib, head, nv, ni = [], [], [], 0, 0
+    for n, (q, g, c, gl, w, ao, t), arms, hold in L:
         A, B, K = bones(q, w, [arms[ARML], arms[ARMR]], hold) if arms else (np.zeros(len(q)),) * 3
         o = np.zeros(len(q), dtype=[('p', '<i2', 3), ('w', '<i2'), ('n', 'i1', 3), ('g', 'i1'), ('c', 'u1', 3), ('a', 'u1')]); o['p'] = np.round(q / 4 * 32767); o['w'] = (A * 2048 + B * 128 + np.round(np.clip(K, 0, 1) * 127)).astype(int); o['n'] = np.round(g * 127); o['g'] = np.clip(np.round(gl * 100), 0, 127); o['c'] = c; o['a'] = np.round(ao * 255)
         vb.append(o.tobytes()); ib.append((t[:, [0, 1, 2]]).astype('<u4').tobytes()); head.append(dict(id=n, v0=nv, nv=len(q), i0=ni, ni=int(t.size))); nv += len(q); ni += int(t.size); print('%-13s 점 %6d  삼각형 %6d' % (n, len(q), len(t)))
-    j = json.dumps(dict(v=1, parts=head), separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); z = zlib.compress(b''.join(vb) + b''.join(ib), 9); open(a.out, 'wb').write(b'ALP1' + struct.pack('<I', len(j)) + j + z); print(len(z) // 1024, 'KB')
+    j = json.dumps(dict(v=1, parts=head), separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); z = zlib.compress(b''.join(vb) + b''.join(ib), 9); open(out, 'wb').write(b'ALP1' + struct.pack('<I', len(j)) + j + z); print(out, len(z) // 1024, 'KB')
+
+
+def main():
+    """climbers.bin 과, 울트라에서만 내려받는 climbers-d.bin(끈·버클·단추·로프·각반·아이젠·털)"""
+    p = argparse.ArgumentParser(); p.add_argument('--out', required=True); a = p.parse_args(); L = list(parts()); pack(a.out, L); pack(a.out.replace('.bin', '-d.bin'), [(n, extras(n, M), arms, hold) for n, M, arms, hold in L if arms])
 
 
 if __name__ == '__main__':
