@@ -873,10 +873,10 @@ def sign_static(R, root):
         if not m or m.group(2).lower() != col.lower() or float(m.group(1)) != .6:
             bad.append('%s: 클린·녹화 서명 %s ≠ %s 60%%' % (rel, m.groups() if m else '채움 없음', col))
         R.add('규격', RED if bad else GRN, '사이트 전체', 'S12 서명 우산 안쪽 색이 다름 %d건' % len(bad) if bad else 'S12 서명 우산 안쪽 = 작품 색 60%', '', bad)
-    # 공용 셸: 작품 이름으로 색을 정하고(setTheme), 안쪽은 그 색 60%(dome), 바탕과 테두리는 없다
+    # 공용 셸: 안쪽은 작품 색(--usn-cat, usn-shell.js 의 genre) 60%, 바탕과 테두리는 없다. 화면에 그려진 색은 S19 가 잰다
     sh, lg = (open(os.path.join(root, p), encoding='utf-8', errors='replace').read() if os.path.isfile(os.path.join(root, p)) else '' for p in ('assets/shell/usn-shell.js', 'assets/usannote-logo-live.js'))
     cs = open(os.path.join(root, 'assets/shell/usn-shell.css'), encoding='utf-8', errors='replace').read() if os.path.isfile(os.path.join(root, 'assets/shell/usn-shell.css')) else ''
-    bad = [n for n, ok in (('usn-shell.js: 서명에 작품 색을 넣지 않음', 'L.setTheme(U.slug); L.mount(' in sh), ('usannote-logo-live.js: 안쪽 색이 60%가 아님', 'dome: mixHex(c, base, .6)' in lg), ('usn-shell.css: 서명 바탕이 투명하지 않거나 position: fixed 가 아님', 'background:none !important' in cs and re.search(r'html\.usn \.usn-wm\{ position:fixed;', cs))) if not ok]
+    bad = [n for n, ok in (('usn-shell.js: 서명에 0·1 비를 붙이지 않음', 'UsanLogoLive.mount(h)' in sh and '<span class="usn-umb"' in sh), ('usn-shell.css: 서명 우산 안쪽이 작품 색 60%가 아님', bool(re.search(r'\.usn-umb svg path:first-child\{ *fill:var\(--usn-cat,transparent\); *fill-opacity:\.6;', cs))), ('usannote-logo-live.js: 안쪽 색이 60%가 아님', 'dome: mixHex(c, base, .6)' in lg), ('usn-shell.css: 서명 바탕이 투명하지 않거나 position: fixed 가 아님', 'background:none !important' in cs and re.search(r'html\.usn \.usn-wm\{ position:fixed;', cs))) if not ok]
     R.add('규격', RED if bad else GRN, '사이트 전체', 'S12 공용 셸의 서명 규격이 다름 %d건' % len(bad) if bad else 'S12 공용 셸 서명: 작품 색 60% · 바탕 없음', '', bad)
     f = os.path.join(root, 'discovery-3d.html')
     if os.path.isfile(f):
