@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v3.11 (2027-01-01) — 딥 네이비 + 머스터드 골드 */
+/* 우산노트 공용 셸 v3.12 (2027-01-01) — 딥 네이비 + 머스터드 골드 */
 :root{ --usn-navy:rgba(11,21,38,.86); --usn-line:rgba(201,164,84,.30); --usn-gold:#D2AC5C; --usn-gold2:#E6CC92; --usn-ink:#D9D3C4; --usn-dim:#98A0AE; --usn-r:0px; }
 #usnRoot{ position:fixed; left:0; top:0; width:100vw; height:100vh; height:100dvh; z-index:9500; pointer-events:none; font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif; }
 html.ux-land #usnRoot{ width:100vh; height:100vw; left:100vw; transform-origin:0 0; transform:rotate(90deg); }

@@ -386,6 +386,6 @@ html.uwb-light[data-uwb=specials]{--wall:#fbf7ee;--ink:#14243a;--soft:#4c5b70;--
  #uwbPrint h3{margin:0;font-size:11.5pt;line-height:1.35;font-weight:700;break-after:avoid}
  #uwbPrint p{margin:.8mm 0 0;font-size:9.5pt;line-height:1.55;orphans:2;widows:2}
  #uwbPrint .uwb-yr{font-weight:600;break-after:avoid}#uwbPrint .uwb-meta{color:#444}#uwbPrint .uwb-meta span+span::before{content:" · "}
- #uwbPrint .uwb-lb b{display:block;font-size:9pt}#uwbPrint .uwb-u{font-size:8pt;color:#1f4e9e;overflow-wrap:anywhere}#uwbPrint .uwb-site{margin-top:5mm;color:#444;font-size:9pt}
+ #uwbPrint .uwb-lb b{display:block;font-size:9pt}#uwbPrint .uwb-u{font-size:8pt;color:#1f4e9e;overflow-wrap:anywhere}#uwbPrint .uwb-site{margin-top:5mm;text-align:right;font-size:9pt}
 }
 @media(prefers-reduced-motion:reduce){#uwb :not(.usn-gear-b,.usn-gear-plate,.usn-morph>*,.uwb-tools>*){transition:none!important}html.uwb-4x2 #uwb .uwb-box.usn-morph>*,html.uwb-4x2 #uwb .uwb-box.usn-morph .uwb-tools>*{transition:none!important}}

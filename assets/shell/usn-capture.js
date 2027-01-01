@@ -3,7 +3,7 @@
 
    · 화면을 찍지 않고 지도를 한 장씩 다시 그린다: 지도 상자(#mapbox) 안의 캔버스 · 핀 · 지명 · 유적 · 자막, 지도 위의 범례, 명언 배너, 장면 안내 글. 단추와 조작 막대는 그리지 않으므로 저장본에 들어갈 수 없다
    · 서명(작품 색 60% 한 줄 우산 + usannote.com)은 모든 장에 함께 그린다. 끄는 설정은 없고, 우산 코드를 불러오지 못하면 저장하지 않는다
-       녹화: 처음 한 번 펴지고 0·1 비가 끝까지 내린다. 시각은 장면이 아니라 녹화 시작부터 센다      사진: 펴진 우산, 비 없음
+       녹화: 처음 한 번 펴지고 0·1 비가 끝까지 내린다. 시각은 장면이 아니라 녹화 시작부터 센다      사진: 펴진 우산의 정지 그림(UsanWatermark.stamp)
        자리는 화면의 서명과 같다(자막 · 지명 · 핀 이름표가 이미 비켜 있는 곳). 경계 자료 출처(Cliopatria · CC BY 4.0)가 있는 편은 그 줄도 늘 함께 그린다
    · 저장 형식: WebCodecs H.264 → mp4(assets/ambient/mp4-save.js) → 안 되면 MediaRecorder(mp4, 그다음 webm). 소리는 담지 않는다
    · 파일은 이 기기에서 만들어 바로 내려받는다. 어디에도 보내지 않는다
@@ -130,7 +130,11 @@ function paint(g, out, mark, t) {
 var last = {}, job = null, busy = false;
 function stamp() { var t = new Date(), p = function (n) { return ('0' + n).slice(-2); }; return t.getFullYear() + p(t.getMonth() + 1) + p(t.getDate()) + '-' + p(t.getHours()) + p(t.getMinutes()) + p(t.getSeconds()); }
 function ready(o) { O = o; return Promise.all([need('../usannote-logo-live.js?v=2.9.1', function () { return !!w.UsanLogoLive; }).then(function () { return need('../usannote-watermark.js?v=1.1', function () { return !!w.UsanWatermark; }); }), need('../ambient/mp4-save.js?v=1.0', function () { return !!w.USN_MP4; }), d.fonts && d.fonts.load ? d.fonts.load('700 24px ' + getComputedStyle(o.wm).fontFamily, 'usannote.com').catch(function () { }) : 0]).then(function () { if (!color()) throw new Error('color'); }); }
-function signer(still) { var c = color(), face = getComputedStyle(O.wm).fontFamily, draw = w.UsanWatermark(c, still ? { font: face, rain: false } : { font: face }); var m = function (g, t, right, bottom, fs) { draw(g, still ? 5 : t, right, bottom, fs); var y = bottom - fs * 2.302; return { l: right - draw.width(g, fs), t: y, r: right, b: y + fs * 2.654 }; }; m.color = c; return m; }
+function signer(still) {      /* 사진은 PNG 공용 도장(stamp, 펴진 우산의 정지 그림), 영상은 움직이는 서명 */
+  var c = color(), face = getComputedStyle(O.wm).fontFamily, draw = w.UsanWatermark(c, { font: face });
+  var m = function (g, t, right, bottom, fs) { if (still) w.UsanWatermark.stamp(g, c, right, bottom, fs, face); else draw(g, t, right, bottom, fs); var y = bottom - fs * 2.302; return { l: right - draw.width(g, fs), t: y, r: right, b: y + fs * 2.654 }; };
+  m.color = c; return m;
+}
 function photo(o) {
   if (busy || job) return Promise.resolve(null); busy = true;
   return ready(o).then(function () {
