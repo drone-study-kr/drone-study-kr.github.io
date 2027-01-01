@@ -42,7 +42,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <link rel="stylesheet" href="assets/usannote-3d/player.css">
 <link rel="stylesheet" href="assets/usannote-3d/lang.css?v=1.0">
 <script src="assets/usannote-3d/film-sea.js?v=1.0"></script>
-<script src="assets/usannote-3d/lang.js?v=1.2" data-film="crusades"></script>
+<script src="assets/usannote-3d/lang.js?v=1.4" data-film="crusades"></script>
 <script src="assets/shell/usn-note.js?v=1.2"></script>
 <script src="assets/cine/war-cine-film.js?v=1.3"></script>
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
@@ -52,6 +52,8 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <div id="msg"></div>
 <div id="bar"><button id="bClean" type="button"></button><button id="bSrt" type="button"></button></div>
 <script src="usannote-fonts.js"></script>
+<script src="assets/usannote-logo-live.js?v=2.9.1"></script>
+<script src="assets/usannote-watermark.js?v=1.0"></script>
 <script src="crusades-geo.js"></script>
 <script>
 (function(){
@@ -870,13 +872,13 @@ var FF=(TL.theme&&TL.theme.fonts)||{},SERIF=(FF.serif?'"'+FF.serif+'",':'')+'"Ha
 var tc2=document.createElement('canvas'),cx=tc2.getContext('2d');
 function text(str,o){
   var font=(o.style||'')+' '+(o.weight||500)+' '+o.size+'px '+(o.sans?SANS:SERIF),sp=o.sp||0,pad=Math.ceil(o.size*.5+14),chars=Array.from(str);
-  cx.font=font;var mk=o.mark?o.size*1.7+o.size*.36:0,w=mk+(sp?chars.reduce(function(s,c){return s+cx.measureText(c).width+sp;},-sp):cx.measureText(str).width);
+  cx.font=font;var w=(sp?chars.reduce(function(s,c){return s+cx.measureText(c).width+sp;},-sp):cx.measureText(str).width);
   if(o.max&&w>o.max){warn('text shrunk to fit: "'+str+'"');return text(str,Object.assign({},o,{size:Math.floor(o.size*o.max/w),max:0}));}
   if(CLEAN&&HANGUL.test(str)){window.__HANGUL=(window.__HANGUL||0)+1;}
   tc2.width=Math.ceil(w)+pad*2;tc2.height=Math.ceil(o.size*1.35)+pad*2;
   cx.font=font;cx.textBaseline='alphabetic';cx.fillStyle=o.color;var y=pad+o.size;
-  function put(){if(mk){var z=o.size*1.7/41;cx.save();cx.translate(pad,y-o.size*1.22);cx.scale(z,z);cx.translate(-11.5,-14.5);cx.strokeStyle=o.color;cx.lineWidth=2.6;cx.lineCap=cx.lineJoin='round';cx.stroke(new Path2D(o.mark));cx.restore();}if(!sp){cx.fillText(str,pad+mk,y);return;}var x=pad+mk;chars.forEach(function(c){cx.fillText(c,x,y);x+=cx.measureText(c).width+sp;});}
-  cx.shadowColor='rgba(4,8,16,.9)';cx.shadowBlur=o.blur||10;put();put();cx.shadowBlur=4;put();put();cx.shadowColor='transparent';if(mk&&o.fill){var fz=o.size*1.7/41;cx.save();cx.translate(pad,y-o.size*1.22);cx.scale(fz,fz);cx.translate(-11.5,-14.5);cx.globalAlpha=o.fill[1];cx.fillStyle=o.fill[0];cx.fill(new Path2D(o.mark.split('z')[0]+'z'));cx.restore();}put();
+  function put(){if(!sp){cx.fillText(str,pad,y);return;}var x=pad;chars.forEach(function(c){cx.fillText(c,x,y);x+=cx.measureText(c).width+sp;});}
+  cx.shadowColor='rgba(4,8,16,.9)';cx.shadowBlur=o.blur||10;put();put();cx.shadowBlur=4;put();put();cx.shadowColor='transparent';put();
   var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc2);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
@@ -894,8 +896,8 @@ var ST={film:{size:26,sans:1,weight:500,color:PALE,sp:1,blur:10},amb:{size:32,sa
   camp:{size:62,sans:1,weight:600,color:'#ffe9b4',blur:20},campB:{size:62,sans:1,weight:600,color:'#c4f5d6',blur:18},campP:{size:62,sans:1,weight:600,color:'#ecd0ff',blur:18},campS:{size:62,sans:1,weight:600,color:'#d3e4ff',blur:18},snapY:{size:150,weight:600,color:'#fff1cc',sp:3,blur:34},snapT:{size:66,weight:600,color:'#fff8e8',blur:26,max:1640},
   kick:{size:32,sans:1,weight:600,color:GO,sp:4},title:{size:78,weight:600,color:IV,blur:22,max:1200},range:{size:46,sans:1,weight:500,color:PALE,sp:1.5},
   big:{size:74,weight:600,color:'#fff4d8',blur:30,max:1640},bigSub:{size:32,sans:1,weight:500,color:'#e2d4b2',sp:1,blur:14},end:{size:124,weight:600,color:'#f8e6bd',blur:34,max:1600},endSub:{size:29,sans:1,weight:500,color:'#dccfae',sp:2,blur:14}};
-/* 서명: 공용 셸과 같은 슬림 한 줄 우산 + usannote.com (채움·테두리 없음) */
-var BRAND=text('usannote.com',{size:28,sans:1,weight:800,color:'#f3e3b8',fill:['#A3625A',.6]/* 우산 안쪽 = 작품 색(theme-map.json 의 전쟁사) 60%, 규격 S12 */,mark:'M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85zM32 19.15v-2.8M32 38v11a4.5 4.5 0 0 1-9 0'});
+/* 서명(규격 S12 · S25): 안쪽은 작품 색 60%. 모양과 움직임은 assets/usannote-watermark.js */
+var BRAND=window.UsanWatermark&&UsanWatermark.film(gl,'#A3625A',{size:28,font:SANS});
 var DIG=[];for(var q=0;q<10;q++)DIG.push(text(String(q),{size:92,weight:600,color:'#fff1cc',blur:20}));var DOT=text('.',{size:92,weight:600,color:'#e9bd6c',blur:20});
 var DW=Math.max.apply(0,DIG.map(function(d){return d.tw;}))+1;
 
@@ -1057,7 +1059,7 @@ function render(t){if(FILM)FILM.tick(t);
     else if(x.kind==='title'){put(tx(x.kick,ST.kick),96,106,0,a);put(tx(x.text,ST.title),94,196,0,a);if(x.sub)put(tx(x.sub,ST.range),96,264,0,a);}
     else if(x.kind==='big'){put(tx(x.text,ST.big),W/2,H-(x.sub?168:130),.5,a);if(x.sub)put(tx(x.sub,ST.bigSub),W/2,H-108,.5,a);}
     else if(x.kind==='end'){put(tx(x.text,ST.end),W/2,H/2+18,.5,a);if(x.sub)put(tx(x.sub,ST.endSub),W/2,H/2+92,.5,a);}});
-  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(!NOBRAND)put(BRAND,W-96,H-48,1,hud*.86);
+  var hud=1-end;if(HK.shots&&t<HK.dur-CUT)hud=0;if(!NOBRAND&&BRAND&&hud>.004)put(BRAND.at(t-(HK.shots?HK.dur-CUT:0)),W-96,H-48,1,hud);
   var yr=dateAt(t);if(hud>.004&&yr){var sY=yr.s,X=W-96;for(var i=sY.length-1;i>=0;i--){var dt=sY[i]==='.',wd=dt?DW*.52:DW;put(dt?DOT:DIG[+sY[i]],X-wd/2,132,.5,hud);X-=wd;}if(yr.era)put(tx(yr.era,ST.era),X-14,130,1,hud);}
   if(EN.dur){var blk=ss(DUR-.9,DUR-.05,t);if(blk>0)sprite(W/2,H/2,W,[0,0,0],blk>.9999?1:blk,2);}
   gl.disable(gl.BLEND);
@@ -1110,7 +1112,7 @@ function askFile(){msg.style.display='flex';msg.innerHTML='<div>엔진이 준비
 function start(){
   if(!window.__GEO||typeof window.earcut!=='function'){fail(new Error('crusades-geo.js가 같은 폴더에 있어야 합니다.'));return;}
   if(window.__SCENE_TIMELINE){run(window.__SCENE_TIMELINE);return;}
-  fetch(new URLSearchParams(location.search).get('timeline')||'crusades-timeline.json?v=20261231-1730').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(tl){return window.U3DLang?U3DLang.load(tl):tl;}).then(run,askFile);
+  fetch(new URLSearchParams(location.search).get('timeline')||'crusades-timeline.json?v=a9c3d06a').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(tl){return window.U3DLang?U3DLang.load(tl):tl;}).then(run,askFile);
 }
 function run(tl){
   var g=window.__GEO;g.relief={bbox:[-14,8,70,62],src:'assets/3d-lite/relief/crusades.e8b11a04.webp'};/* 십자군 무대 둘레만 고해상도 기복 그림을 쓴다 */msg.style.display='none';if(typeof tl==='string')tl=JSON.parse(tl);
