@@ -171,7 +171,7 @@ if(NODE){
 var doc=document, root=doc.documentElement, me=doc.currentScript, BASE=(me&&me.src||location.href).replace(/[?#].*$/,'').replace(/[^\/]*$/,''), QS=new URLSearchParams(location.search), MOD=[], CLEAN=QS.get('clean')==='1', PV60=QS.get('preview')==='60';   /* 홈의 60초 미리보기: ui.preview60 이 있는 편만 */
 if(!PV60) root.classList.add('us-boot');
 /* 공용 단어장(assets/usannote-wordbook.js): 지도 9편은 HTML 이 아니라 여기서 부른다. 단어장을 고치면 아래 WB 값을 함께 올린다 */
-if(!CLEAN&&!PV60) (function(){ var WB='21', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
+if(!CLEAN&&!PV60) (function(){ var WB='23', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
   j=doc.createElement('script'); j.async=false; j.setAttribute('data-work',m[1]); j.src=BASE+'usannote-wordbook.js?v='+WB; doc.head.appendChild(j); })();
 /* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
 var CSS_BOOT=String.raw`/* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
@@ -211,7 +211,7 @@ var USN=window.USN={ version:VERSION, clean:CLEAN, rs:'loading', errors:[], numb
   url:function(p){ return /^(?:[a-z]+:|\/)/i.test(p)?p:new URL(p,EPURL).href; },
   /* 낭독 MP3 슬롯. {nn}=두 자리 장면 번호, {n}=번호, {lang}=언어. 언어 칸이 없으면 "*" 칸을 쓴다 */
   /* 녹음이 실제로 말한 문장과 그 시각(EP.audio.cues.ko[장면] = [[시작,끝,한,영,일,번,간,(핀 번호)], …]). 자막과 지점 넘김이 이 표를 따른다. 표가 없는 편은 문장 수로 고르게 나눈다(규격 A03) */
-  cues:function(i){ var c=EP.audio&&EP.audio.cues&&EP.audio.cues.ko, a=document.getElementById('docentAudio'); c=c&&c[i]; return c&&c.length&&a&&a.getAttribute('src')===USN.slot(i,'ko')?c:null; },
+  cues:function(i){ var c=EP.audio&&EP.audio.cues&&EP.audio.cues.ko, a=document.getElementById('docentAudio'); c=c&&c[i]; return c&&c.length&&a&&(a.getAttribute('src')||a.src)===USN.slot(i,'ko')?c:null; },
   cueAt:function(c,t){ var k=0; while(k+1<c.length&&c[k+1][0]<=t+.06) k++; return k; },
   cueText:function(c,k,l){ return c[k][2+Math.max(0,['ko','en','ja','zh-TW','zh-CN'].indexOf(l))]||c[k][2]; },
   slot:function(i,l){ var n=(EP.audio&&EP.audio.narration)||{}, t=n[l]!==undefined?n[l]:n['*']; if(!t) return ''; if(Array.isArray(t)) return t[i]?USN.url(t[i]):''; return USN.url(t.replace(/\{nn\}/g,('0'+(i+1)).slice(-2)).replace(/\{n\}/g,i+1).replace(/\{lang\}/g,l)); },
@@ -20584,7 +20584,7 @@ function render(o) {
   /* 아래 문구 */
   f = fit(c, t('card', { t: o.total, n: o.score }), '700 $px ' + sans, tall ? 44 : 34, 22, TW, 1); c.fillStyle = '#eef4fb'; y = tall ? 1194 : 486; c.fillText(f.lines[0], X, y);
   f = fit(c, t('invite'), '400 $px ' + sans, tall ? 36 : 27, 20, TW, 1); c.fillStyle = '#c3cfe2'; c.fillText(f.lines[0], X, y + (tall ? 54 : 42));
-  /* 서명은 늘 오른쪽 아래의 공식 우산 하나(assets/usannote-watermark.js, 규격 S27) */
+  /* 서명은 늘 오른쪽 아래의 공식 우산 하나(assets/usannote-watermark.js, 규격 S28) */
   var U = window.UsanWatermark; if (U && U.stamp && window.UsanLogoLive) U.stamp(c, U.color(), W - (tall ? X : 48), tall ? 1306 : H - 22, tall ? 36 : 28, SANS.en);
   return cv;
 }

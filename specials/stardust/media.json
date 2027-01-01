@@ -1,6 +1,6 @@
 {
   "_": "영상·음성 자리. youtube 에 언어별 영상 ID(11자)를 넣으면 [영상] 단추가 나타난다. drive 는 파일을 '링크가 있는 모든 사용자'로 공개한 뒤 public 을 true 로 바꿔야 나타난다. 낭독은 audio/<ko|en|ja|zh-tw|zh-cn>/narration.mp3 (지금은 0바이트 자리표시)를 완성본으로 덮어쓰면 자동 재생된다. audioOffset = MP3 안에서 본편 0초가 시작되는 위치(초). 자막(.srt)처럼 앞에 2.4초 여유를 둔 MP3 는 2.4",
-  "youtube": { "ko": "", "en": "", "ja": "", "zh-TW": "", "zh-CN": "" },
+  "youtube": { "ko": "", "en": "uTnslhmz0BY", "ja": "", "zh-TW": "", "zh-CN": "" },
   "drive": { "en": { "id": "1SVbgG_8C4B0bExwOXmcqtXb621PCZsOX", "file": "stardust_v31_EN_quote_1080p60.mp4", "public": false } },
   "audioOffset": { "ko": 2.4, "en": 2.4, "ja": 2.4, "zh-TW": 2.4, "zh-CN": 2.4 }
 }
