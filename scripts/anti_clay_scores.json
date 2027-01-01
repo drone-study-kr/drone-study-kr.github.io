@@ -82,13 +82,13 @@
  "korea-3d-hub.html": {
   "verdict": "PASS",
   "score": 91,
-  "hash": "f4af1a7ad973f15d",
+  "hash": "cc5adfb6cd206cd0",
   "date": "2027-01-01",
   "scenes": [
    90,
    90,
    92,
-   90
+   91
   ],
   "why": []
  },
