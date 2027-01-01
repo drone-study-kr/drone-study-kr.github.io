@@ -21,7 +21,7 @@ setLang(guess());
 
 /* ── 그리는 틀 ── */
 const canvas = $('gl'); let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { $('load').className = 'bad'; $('load').querySelector('span').textContent = T('noGL'); throw e; }
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); } catch (e) { document.documentElement.classList.add('nogl'); $('load').className = 'bad'; $('load').querySelector('span').textContent = T('noGL'); await new Promise(() => {}); /* 3D 를 그릴 수 없으면 안내만 남기고 여기서 멈춘다 */ }
 let ratio = Math.min(window.devicePixelRatio || 1, 1.5);
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; renderer.xr.enabled = true; renderer.xr.setFoveation(1);
 const scene = new THREE.Scene(), rig = new Rig(scene), view = new View2D(scene, canvas), veil = new Veil(), aim = new Aim(scene), gaze = new Gaze();

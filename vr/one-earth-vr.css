@@ -52,7 +52,7 @@ h1{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.015em}#sub{m
 
 /* 좌우 스테레오와 촬영 화면에는 조작 요소가 없다 */
 html.box :is(#head,#gear,#dock,#cap,#wm){visibility:hidden}html.box #tip{top:auto;bottom:16px}
-html.clean :is(#gear,#dock,#tip){display:none!important}html.clean #cap{bottom:calc(var(--b) + 44px)}
+html.clean :is(#gear,#dock,#tip){display:none!important}html.nogl :is(#gear,#dock){display:none}html.clean #cap{bottom:calc(var(--b) + 44px)}
 
 @media(min-width:760px) and (min-height:521px){
  #dock{left:50%;right:auto;transform:translateX(-50%);flex-direction:row;gap:14px;bottom:calc(var(--b) + 14px);align-items:center}#dock button{flex:none;padding:0 18px;font-size:15px}
