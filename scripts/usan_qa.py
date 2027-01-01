@@ -88,11 +88,11 @@ SPEC = {
     'S09': ('지도 9편 하단 재생 바: 세 화면 × 영상·탐험·학습 × 접기 3단계에서 ▶ 가 보이고(28px 이상, 화면 안) 모양이 같음', r'^S09'),
     'S10': ('지도 9편 상단 바 접기·펼치기: 세 화면 × 영상·탐험·학습', r'^S10'),
     'S11': ('명작관·스페셜 상단 압축: 제목 + 네모 ⚙ 28~32px(누르는 자리 44px), 필터는 바로 아래, 누르면 4×2 로 커지고 3.5초 뒤 접힘', r'^S11'),
-    'S12': ('지도 9편: 장면·자막·범례가 바뀌어도 지도 상자·범례 띠·연표 창·설명 창·재생 바의 자리와 크기가 그대로(출렁임 0px)', r'^S12'),
-    'S13': ('지도·3D 화면의 아래 모서리 라운드 = 위 모서리(overflow: hidden 포함)', r'^S13'),
-    'S14': ('지도 9편 장면 설명의 크기 조절 − ↺ + 는 머리줄 맨 왼쪽, 누르는 자리 36×44px 이상', r'^S14'),
-    'S15': ('⚙ 는 위와 오른쪽 여백이 같고(폰 12px) 바탕·테두리가 theme-map.json 의 장르 색', r'^S15'),
-    'S16': ('usannote.com 서명: 화면 고정, 테두리·바탕 없음, 우산은 한 번 펴지고 0·1 비, 경계 자료 출처와 겹침 0', r'^S16'),
+    'S14': ('지도 9편: 장면·자막·범례가 바뀌어도 지도 상자·범례 띠·연표 창·설명 창·재생 바의 자리와 크기가 그대로(출렁임 0px)', r'^S14'),
+    'S15': ('지도·3D 화면의 아래 모서리 라운드 = 위 모서리(overflow: hidden 포함)', r'^S15'),
+    'S16': ('지도 9편 장면 설명의 크기 조절 − ↺ + 는 머리줄 맨 왼쪽, 누르는 자리 36×44px 이상', r'^S16'),
+    'S17': ('⚙ 는 위와 오른쪽 여백이 같고(폰 12px) 바탕·테두리가 theme-map.json 의 장르 색', r'^S17'),
+    'S18': ('usannote.com 서명: 화면 고정, 테두리·바탕 없음, 우산은 한 번 펴지고 0·1 비, 경계 자료 출처와 겹침 0', r'^S18'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
     'P03': ('깨진 내부 링크·없는 파일 참조·JSON 문법 오류 0건(scripts/check_assets.py)', r'^P03'),
@@ -1218,7 +1218,7 @@ async def bar_spec(pw, args, R, base, pg):
     R.add('규격', RED if tops else GRN, tag, 'S10 상단 바 접기가 동작하지 않음 %d곳' % len(tops) if tops else 'S10 상단 바 접기·펼치기 정상', '', tops)
 
 
-# 화면 틀 S12~S16. 상자 자리는 매 프레임 적어 두고, 장면을 넘기는 동안 한 가지였는지 본다
+# 화면 틀 S14~S18. 상자 자리는 매 프레임 적어 두고, 장면을 넘기는 동안 한 가지였는지 본다
 FRAME_REC = """() => { const S = { '지도': '#mapbox', '범례': '#legend', '연표 창': '#timelinePanel', '설명 창': '.side', '하단 바': '#gvFooter', '재생 바': '#bar' }, L = window.__qaFrame = {}; cancelAnimationFrame(window.__qaRaf);
   const f = () => { const port = innerWidth < 960 && innerHeight > 520, study = document.documentElement.classList.contains('mv-sc');
     for (const k in S) { const e = document.querySelector(S[k]); if (!e || !e.getClientRects().length) continue; if (k === '범례' && (!study || innerHeight <= 520)) continue; if ((k === '설명 창' || k === '연표 창') && !study) continue;
@@ -1265,7 +1265,7 @@ def gear_bad(g, root, slug, want=12):
 
 
 async def frame_spec(pw, args, R, base, pg):
-    """지도 확정 규격 S12~S16. 학습은 세 화면, 영상·탐험은 390×844 에서 재생하며 장면을 넘긴다. 짝이 되는 3D 영상 지도의 모서리도 본다"""
+    """지도 확정 규격 S14~S18. 학습은 세 화면, 영상·탐험은 390×844 에서 재생하며 장면을 넘긴다. 짝이 되는 3D 영상 지도의 모서리도 본다"""
     tag, slug, root = '%s (%s)' % (pg['name'], pg['path']), os.path.basename(pg['path'])[:-5], os.path.abspath(args.root)
     move, corner, size, gear, sign, n = [], [], [], [], [], 0
     b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
@@ -1308,8 +1308,8 @@ async def frame_spec(pw, args, R, base, pg):
             corner += ['%s: %s' % (rel, x) for x in await f.evaluate(CORNER_JS)]
     finally:
         await b.close()
-    for k, v, no, ok in (('S12', move, '장면을 넘길 때 화면이 출렁임', '장면 전환 %d번 출렁임 0px' % n), ('S13', corner, '지도·3D 화면의 아래 모서리 라운드 누락', '아래 모서리 라운드 = 위'), ('S14', size, '장면 설명 크기 조절 위반', '장면 설명 크기 조절 왼쪽'),
-                         ('S15', gear, '⚙ 여백·장르 색 위반', '⚙ 여백·장르 색'), ('S16', sign, '서명 규격 위반', '서명 정상')):
+    for k, v, no, ok in (('S14', move, '장면을 넘길 때 화면이 출렁임', '장면 전환 %d번 출렁임 0px' % n), ('S15', corner, '지도·3D 화면의 아래 모서리 라운드 누락', '아래 모서리 라운드 = 위'), ('S16', size, '장면 설명 크기 조절 위반', '장면 설명 크기 조절 왼쪽'),
+                         ('S17', gear, '⚙ 여백·장르 색 위반', '⚙ 여백·장르 색'), ('S18', sign, '서명 규격 위반', '서명 정상')):
         R.add('규격', RED if v else GRN, tag, '%s %s' % (k, '%s %d곳' % (no, len(v)) if v else ok), '', v)
 
 
@@ -1338,7 +1338,7 @@ async def work_spec(pw, args, R, base, pg):
             a = await p.evaluate(TOP_JS)
             if a and a['hit']:
                 break
-        face += ['S13 ' + x for x in await p.evaluate(CORNER_JS)] + ['S16 ' + x for x in await p.evaluate(SIGN_JS)]
+        face += ['S15 ' + x for x in await p.evaluate(CORNER_JS)] + ['S18 ' + x for x in await p.evaluate(SIGN_JS)]
         if not a:
             bad.append('네모 ⚙ 없음: 공용 셸(assets/shell/usn-shell.js)을 붙이지 않았거나 모양이 다름')
         else:
@@ -1352,7 +1352,7 @@ async def work_spec(pw, args, R, base, pg):
             if not 390 - 20 <= g['r'] <= 390 or g['t'] > 24:
                 bad.append('⚙ 가 오른쪽 위 끝이 아님(오른쪽 끝 %.0f, 위 %.0f)' % (g['r'], g['t']))
             bad += ['%s 이 제목 줄에서 %.0fpx 떨어짐(16px 이하여야 함)' % (k, t - g['b']) for k, t in a['row'] if t - g['b'] > 16]
-            face += ['S15 ' + x for x in gear_bad(await p.evaluate(GEAR_JS), os.path.abspath(args.root), os.path.basename(pg['path'])[:-5])]
+            face += ['S17 ' + x for x in gear_bad(await p.evaluate(GEAR_JS), os.path.abspath(args.root), os.path.basename(pg['path'])[:-5])]
             if a['ms'] != '0.42s' or 'cubic-bezier(0.22,1,0.36,1)' not in a['ease'] or a['at'].split()[-1] != '0px' or abs(float(a['at'].split()[0][:-2]) - a['w']) > 1:
                 bad.append('펼치는 움직임이 다름: %s · %s · 기준점 %s' % (a['ms'], a['ease'][:40], a['at']))
             await p.evaluate("() => { const g = document.querySelector('#uwb .uwb-box'), L = window.__qaGear = []; new MutationObserver(() => { const o = g.classList.contains('is-open'); if (!L.length || L[L.length - 1][0] !== o) L.push([o, performance.now()]); }).observe(g, { attributes: true, attributeFilter: ['class'] }); }")
@@ -1382,7 +1382,7 @@ async def work_spec(pw, args, R, base, pg):
     finally:
         await b.close()
     R.add('규격', RED if bad else GRN, tag, 'S11 상단 압축 위반 %d건' % len(bad) if bad else 'S11 상단 압축 정상', note or '제목 + 네모 ⚙ → 누르면 4×2', bad)
-    for k, no, ok in (('S13', '3D 화면의 아래 모서리 라운드 누락', '아래 모서리 라운드 = 위'), ('S15', '⚙ 여백·장르 색 위반', '⚙ 여백·장르 색'), ('S16', '서명 규격 위반', '서명 정상')):
+    for k, no, ok in (('S15', '3D 화면의 아래 모서리 라운드 누락', '아래 모서리 라운드 = 위'), ('S17', '⚙ 여백·장르 색 위반', '⚙ 여백·장르 색'), ('S18', '서명 규격 위반', '서명 정상')):
         v = [x[4:] for x in face if x[:3] == k]
         R.add('규격', RED if v else GRN, tag, '%s %s' % (k, '%s %d곳' % (no, len(v)) if v else ok), '', v)
 
@@ -1449,7 +1449,7 @@ async def run_browser(R, args, base, pages):
                         break
                     except Exception as e:                       # 확인하지 못한 것도 막는다
                         T = Report()
-                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S12 화면 틀을 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S14 화면 틀을 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
                 R.rows += T.rows
                 print('  화면 틀 %s' % pg['path'], flush=True)
 
@@ -2329,7 +2329,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '2×2 없음': r'메인.*2×2 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 가로·세로', 'S08 지도': r'나쁜 지도.*\[S08\] 오른쪽 아래 2×2 없음', 'S08 작품': r'나쁜 작품.*\[S08\] 오른쪽 아래 2×2 없음', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 2×2 언어 칸에 ▾',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S12': r'나쁜 지도.*\[S12\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S13': r'나쁜 지도.*\[S13\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S14': r'나쁜 지도.*\[S14\].*왼쪽 끝에 없음', 'S15': r'나쁜 지도.*\[S15\]', 'S16': r'나쁜 지도.*\[S16\].*position 이 absolute.*테두리',
+            'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 접기가 동작하지 않음', 'S14': r'나쁜 지도.*\[S14\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S15': r'나쁜 지도.*\[S15\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S16': r'나쁜 지도.*\[S16\].*왼쪽 끝에 없음', 'S17': r'나쁜 지도.*\[S17\]', 'S18': r'나쁜 지도.*\[S18\].*position 이 absolute.*테두리',
             'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
@@ -2375,7 +2375,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S12~S16, 대표 작품의 S11·S13·S15·S16, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H08, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S14~S18, 대표 작품의 S11·S15·S17·S18, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     args = a.parse_args()
     if args.selftest:
         return selftest(args)

@@ -20,8 +20,8 @@
    9. 위쪽 조작은 어디서나 접힌 네모 ⚙ 하나로 시작한다. 누르면 홈 2×2 · 지도 캡슐 한 줄 · 명작관과 스페셜 4×2 · 멍 때리기 2×3 으로 커진다. 움직임과 시간은 바로 아래 USN_GEAR 하나만 쓰고 편마다 따로 만들지 않는다
    10. 지도 9편의 하단 바는 영상·탐험·학습에서 똑같다(S09). [🔊 | ⏮ | ▶ | ⏭ | 1.0×] 가 기본이고 접기는 풀 → 간단 → 최소 3단계다. 값은 아래 '6. 접기' 한 곳에서 정하고 세 모드가 함께 쓴다.
       ▶ 는 최소 단계에서도 보인다. 접기 단추는 늘 오른쪽 아래 모서리, 상단 접기 단추(S10)는 오른쪽 위 모서리에 둔다
-   11. 장면·자막·범례가 바뀌어도 지도 상자, 범례 띠, 연표 창, 설명 창, 재생 바의 자리와 크기는 그대로다(S12). 넘치는 범례는 띠 안에서 민다. 값은 usn-shell.css 의 '학습 화면 틀' 한 곳
-   12. 지도·3D 화면의 아래 모서리는 위 모서리와 같은 라운드다(S13)
+   11. 장면·자막·범례가 바뀌어도 지도 상자, 범례 띠, 연표 창, 설명 창, 재생 바의 자리와 크기는 그대로다(S14). 넘치는 범례는 띠 안에서 민다. 값은 usn-shell.css 의 '학습 화면 틀' 한 곳
+   12. 지도·3D 화면의 아래 모서리는 위 모서리와 같은 라운드다(S15)
    13. ⚙ 의 바탕과 테두리는 그 작품의 장르 색(assets/theme-map.json 의 band · color)이고, 지도의 ⚙ 는 화면 위와 오른쪽에서 12px 씩 떨어진다
 
    새 편 붙이는 법
@@ -587,7 +587,7 @@ function now(){ if(d.hidden) return; root.classList.add('usn-snap'); place(); vo
 if(MAP) (function wc(){ var c=$('#gvCap'); if(!c){ setTimeout(wc,400); return; } new MutationObserver(function(){ now(); requestAnimationFrame(now); }).observe(c,{childList:true,characterData:true,subtree:true}); })();
 if(MAP) Object.keys(TG).forEach(function(k){ var t=$(TG[k]); if(t) new MutationObserver(function(){ sync(); place(); }).observe(t,{attributes:true,attributeFilter:['aria-checked']}); });
 
-/* 학습 화면 틀(S12). 띠 안에서 범례를 밀어도 닫기 단추는 제자리에 있고, 설명 글이 짧은 장면으로 넘어가도 문서가 줄지 않아 읽던 자리가 튀지 않는다 */
+/* 학습 화면 틀(S14). 띠 안에서 범례를 밀어도 닫기 단추는 제자리에 있고, 설명 글이 짧은 장면으로 넘어가도 문서가 줄지 않아 읽던 자리가 튀지 않는다 */
 if(MAP) (function(){ var lg=$('#legend'), bd=$('.board'), sg='', mx=0; if(lg) lg.addEventListener('scroll',function(){ lg.style.setProperty('--usn-ls',lg.scrollTop+'px'); },{passive:true});
   if(!bd||!w.ResizeObserver) return; var sd=$('.side',bd); if(!sd) return;
   new ResizeObserver(function(){ var on=has('mv-sc')&&!has('ux-fs')&&!has('usn-dl')&&!has('usn-dw')&&!has('desc-free')&&!has('desc-fold'), g=[on,innerWidth,innerHeight,root.lang,root.style.getPropertyValue('--text-scale'),sd.style.getPropertyValue('--text-scale'),has('legend-off')].join('|');

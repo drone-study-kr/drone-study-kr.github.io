@@ -175,7 +175,7 @@ html.usn-map.usn-tf.mv-sc:is(.usn-dl,.usn-dw):not(.ux-fs) body #descHead#descHea
 html.usn-hide .usn-tfold, html.usn-locked .usn-tfold{ opacity:0; visibility:hidden; pointer-events:none; }
 @media (prefers-reduced-motion:reduce){ html.usn-map body .top.top.top.top,#usnRoot > .usn-cap,.usn-tfold,.usn-tfold svg,.usn-dfold svg{ transition:none !important; } }
 
-/* ── 학습 화면 틀 (S12 · S13) ──  장면·자막·범례가 바뀌어도 지도, 범례 띠, 연표 창, 설명 창, 재생 바는 자리와 크기를 지킨다. 편마다 따로 덧붙이지 않는다
+/* ── 학습 화면 틀 (S14 · S15) ──  장면·자막·범례가 바뀌어도 지도, 범례 띠, 연표 창, 설명 창, 재생 바는 자리와 크기를 지킨다. 편마다 따로 덧붙이지 않는다
    세로: 지도 45dvh · 범례 두 줄(38px) · 요약 두 줄.   넓은 화면: 지도 = 남는 높이 · 범례 한 줄(30px).   가로로 누운 폰: 지도 폭 = 칸 전체, 범례는 지도 위에 떠 있다 */
 html.usn-map.mv-sc:not(.ux-fs) body #mapbox#mapbox{ overflow:hidden !important; isolation:isolate; }
 html.usn-map.mv-sc.usn-dp:not(.ux-fs) body #mapbox#mapbox:not(.hyb-sized){ height:45vh !important; height:45dvh !important; flex:0 0 auto; }
