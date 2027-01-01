@@ -202,6 +202,8 @@ async def shoot(b, base, path, q, hook, wait):
         await p.goto('%s/%s?clean=1%s' % (base, path, q), wait_until='load', timeout=120000)
         await p.wait_for_function("!document.getElementById('usLoader') && !document.documentElement.classList.contains('us-boot')", timeout=wait * 1000)
         await p.wait_for_function("!document.querySelector('script[src*=\"war-film.js\"]') || window.__READY && !(window.__WAR && window.__WAR.pending)", timeout=wait * 1000)   # 명장면을 세우는 동안에는 기다린다
+        if 'war=full' in q and not await p.evaluate("t => !!window.__WAR && __WAR.ready_kind !== '' && __WAR.alpha(t) > 0", float(re.search(r'[&?]t=([\d.]+)', q).group(1))):   # 명장면 대신 옛 지도를 재고 통과시키지 않는다
+            raise RuntimeError('명장면이 서지 않음: ' + q)
         t0, im, fm = time.time(), None, None
         while True:                                           # 어두운 첫 화면·자체 로딩이 걷힐 때까지
             await p.wait_for_timeout(2600)

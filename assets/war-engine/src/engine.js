@@ -14,7 +14,7 @@ export async function create(canvas, opt = {}) {
   const R = new WebGPURenderer({ canvas, antialias: true, forceWebGL: !!opt.webgl, powerPreference: 'high-performance', alpha: false }); await R.init();
   const gpu = !!R.backend.isWebGPUBackend, lite = !!opt.lite; R.shadowMap.enabled = true; R.shadowMap.type = PCFShadowMap; R.toneMapping = NeutralToneMapping; let lost = false; const die = () => { if (lost) return; lost = true; if (opt.onlost) opt.onlost(); };
   if (R.onDeviceLost !== undefined) { const f = R.onDeviceLost; R.onDeviceLost = i => { try { f.call(R, i); } catch (e) {} die(); }; } canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); die(); });
-  const OC = '../ocean-engine/', TX = {}; let base = null, W = opt.w || 1280, H = opt.h || 720, S = null, busy = null;
+  const OC = '../usan-world/packs/ocean/', TX = {}; let base = null, W = opt.w || 1280, H = opt.h || 720, S = null, busy = null;
   const common = () => base || (base = Promise.all([layers('c', lite ? 512 : 1024), layers('n', lite ? 512 : 1024), picture(OC + 'ripple.webp', true, lite ? 2 : 8), picture(OC + 'foam.webp', true, lite ? 2 : 8)]).then(([c, n, ripple, foam]) => { Object.assign(TX, { c, n, ripple, foam }); }).catch(e => { base = null; throw e; }));
   const size = (w, h) => { W = w; H = h; R.setPixelRatio(1); R.setSize(w, h, false); if (S) S.size(); };
   async function stage(kind) {
