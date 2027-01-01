@@ -77,7 +77,7 @@ SPEC = {
     'H05': ('홈 헤더 2×2 언어 칸의 ▾ 0건', r'^H05'),
     'H06': ('홈 목록 카드의 공유 버튼 0건', r'^H06'),
     'H07': ('멍 때리기 시계 단추 4개 360×780 잘림 0px', r'^H07'),
-    'H08': ('로딩 화면은 승인한 확정본(assets/usannote-loader.js v3.1) 그대로', r'^H08'),
+    'H08': ('로딩 화면은 승인한 확정본(assets/usannote-loader.js v3.2) 그대로', r'^H08'),
     'H09': ('홈 통합 연표: 공개 작품 전부(scripts/build_home_timeline.py), 막대·칩 색 = theme-map.json 6색, 이름 잘림 0, 눈금은 BC/AD, 5개국어', r'^H09'),
     'C01': ('작품 색 = 인트로·아웃트로 색: theme-map.json, 홈 카드, 404, 작품 화면, usannote_ 영상 파일 이름', r'^C01'),
     'M01': ('지도와 3D 영상 지도: 육지 위의 배 0척', r'^M01'),
@@ -1478,8 +1478,8 @@ def color_spec(root, R):
           'assets/theme-map.json 과 scripts/usan_qa.py 의 CLIP 을 함께 고치세요. 푸시하지 않습니다.' if bad else '', bad)
 
 
-# 승인한 로딩 화면의 지문. 사람이 새 모양을 승인했을 때만 바꾼다(_backup/loader-v31-approved/ 도 함께)
-LOADER_LOCK = '289d7cffc311fbb8'
+# 승인한 로딩 화면의 지문. 사람이 새 모양을 승인했을 때만 바꾼다(_backup/loader-v32-approved/ 도 함께)
+LOADER_LOCK = '5c25ff553ec37adb'
 
 
 def loader_spec(root, R):
