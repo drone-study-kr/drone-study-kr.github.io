@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 'AI로 더 묻기' 단위 검사 (규격 S27) — node scripts/test_ask.js
+/* 'AI로 더 묻기' 단위 검사 (규격 S28) — node scripts/test_ask.js
    assets/usannote-ask.js 의 질문 만들기와 AI 4종 주소를 화면 없이 본다. 하나라도 어긋나면 실패(끝낸 값 1) */
 'use strict';
 const path = require('path'), A = require(path.resolve(process.argv[2] || path.join(__dirname, '../assets/usannote-ask.js')));
