@@ -5,7 +5,7 @@
    아니면 무음 + "음성 준비 중". 영상 자리는 stardust/media.json */
 (function(){
 'use strict';
-var D=document,R=D.documentElement,$=function(i){return D.getElementById(i);},BASE='stardust/',V='?v=3';
+var D=document,R=D.documentElement,$=function(i){return D.getElementById(i);},BASE='stardust/',V='?v=4';
 var LANGS=['ko','en','ja','zh-TW','zh-CN'],VOICE={ko:'ko',en:'en',ja:'ja','zh-TW':'zh-tw','zh-CN':'zh-cn'};
 var TX={
  ko:{ser:'번외 01',page:'별의 먼지 — 우산노트 번외 01',home:'과학·우주 목록으로',play:'재생',pause:'일시정지',prev:'이전 장면',next:'다음 장면',seek:'재생 위치',scenes:'장면',vid:'영상 보기',soon:'음성 준비 중',tap:'화면을 누르면 소리가 나와요',on:'음성 켬',off:'음성 끔',bad:'음성을 불러오지 못했습니다. 자막으로 이어집니다',again:'음성을 다시 불러옵니다',ago:'년 전',ahead:'년 뒤',s:'초',m:'분',y:'년',bb:function(x){return'빅뱅 후 '+x;},fail:'이 기기에서는 3D 화면을 열 수 없어 그림과 자막으로 보여 드립니다.'},
