@@ -125,7 +125,7 @@ SPEC = {
     'A01': ('해설 MP3 -14 LUFS · -1.5 dBTP, 무음·0바이트 없음', r'^MP3 \d+개 정상|^음성 확인 필요|^0바이트'),
     'A02': ('낭독 MP3 48 kHz 모노 128 kbps · 타임코드 오차 0.1초 · 훅과 엔딩 잘림 0 · audioOffset 일치', r'^A02'),
     'A03': ('지도 해설 자막이 실제 말과 0.5초 넘게 어긋나지 않음', r'^A03'),
-    'A04': ('지도 자막·명언은 audio.currentTime 하나만 따르고, 명언은 말이 시작한 뒤 0.2초 안에 뜸(1.25배속)', r'^A04'),
+    'A04': ('지도 자막·명언과 3D 영상은 audio.currentTime 하나만 따르고, 명언은 말이 시작한 뒤 0.2초 안에 뜸(1.25배속)', r'^A04'),
     'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
 }
 
@@ -875,6 +875,25 @@ def old_mark_static(R, root):
 
 
 SIGN_FILL = {'discovery-3d.html': 'world_history', 'crusades-3d.html': 'war'}   # S12 를 적용한 쪽 → theme-map.json 의 분류. 다른 편의 서명에 색을 채우면 여기에 더한다
+
+
+def film_clock_static(R, root):
+    """A04: 나레이션이 나오는 동안 3D 영상의 시각은 audio.currentTime 이다. tick 이 player.js 의 __U3D_CLOCK 을 묻는지 본다"""
+    bad, n = [], 0
+    for f in sorted(glob.glob(os.path.join(root, '*-3d.html'))):
+        t = open(f, encoding='utf-8').read()
+        if 'window.__U3D=' not in t:
+            continue
+        n += 1
+        m = re.search(r'function tick\(now\)\s*\{.*?\n?\}', t, re.S)
+        if not m or '__U3D_CLOCK(clockT)' not in m.group(0):
+            bad.append('%s: 영상의 시계가 나레이션(__U3D_CLOCK)을 따르지 않음' % os.path.basename(f))
+    p = os.path.join(root, 'assets/usannote-3d/player.js')
+    if os.path.exists(p):
+        m = re.search(r'W\.__U3D_CLOCK = function.*?\n  \};', open(p, encoding='utf-8').read(), re.S)
+        if not m or 'audio.currentTime' not in m.group(0):
+            bad.append('assets/usannote-3d/player.js: __U3D_CLOCK 이 audio.currentTime 을 돌려주지 않음')
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'A04 3D 영상이 나레이션의 시각을 따르지 않음 %d곳' % len(bad) if bad else 'A04 3D 영상 %d편의 시계가 audio.currentTime 하나' % n, '', bad)
 
 
 def sign_static(R, root):
@@ -3564,6 +3583,7 @@ def run(args):
         pwa_static(R, root)
         sign_static(R, root)
         back_static(R, root)
+        film_clock_static(R, root)
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -3597,6 +3617,7 @@ def run(args):
         pwa_static(R, root)
         sign_static(R, root)
         back_static(R, root)
+        film_clock_static(R, root)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
     check_timeline(R, root, pages, film_text=False)               # 영상 자막의 5개국어는 바로 위 check_subs 가 이미 봤다
@@ -3667,6 +3688,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     w('episodes/badmap/episode.json', json.dumps(dict(audio=dict(narration={'*': '../../audio/badmap/scene-{nn}.mp3'}, cues=dict(ko=[row, [[r[0] + 1.2, r[1] + 1.2] + r[2:] for r in row][:5], row], md5=[hsh[0], hsh[1], '00000000'])),
                                                    scenes=[dict(lede='짧다. 이 문장은 앞 문장보다 훨씬 길어서 읽는 데 시간이 오래 걸린다.', points=['끝.'], exam='')] * 4), ensure_ascii=False))
     COSMIC.add('bad-3d')
+    w('badfilm-3d.html', head % '나쁜 시계' + '<script>window.__U3D={};function tick(now){ clockT+=1; }</script></body></html>')      # A04: 나레이션을 따르지 않는 영상
     # T03~T07: 일부러 어긴 연표 원본. 육지는 경도 0~40 · 위도 20~60 네모 하나
     A64 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'
     def enc(v):
@@ -3721,7 +3743,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
             '0바이트': r'0바이트 MP3 1개', '전체 무음': r'mute\.mp3: 전체가 무음', '중간 무음': r's-01\.mp3: 중간 무음', '라우드니스': r's-01\.mp3: -?[\d.]+ LUFS', '장면 길이': r'인용 자막이 99',
             'A02 형식': r'\[A02\].*형식이 다름', 'A02 시각': r'\[A02\].*목소리가 없음 1곳', 'A02 audioOffset': r'\[A02\].*audioOffset 2\.4 ≠ 0',
-            'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'T03 미래 연도': r'나쁜 지도.*\[T03\].*미래 도시 · 1400년까지의 카드에 1453년', 'T03 미래의 말': r'\[T03\].*G010 · 1453년 이후의 말 "이스탄불"', 'T03 결과': r'\[T03\].*결과를 미리 말함 "결국 패배"',
+            'A04 영상': r'\[A04\].*badfilm-3d\.html: 영상의 시계가', 'A03 밀림': r'나쁜 지도.*\[A03\] 자막과 목소리가 어긋남 2건.*2장면: 자막이 목소리보다 1\.2초 늦음', 'A03 녹음 교체': r'\[A03\].*3장면: 녹음\(scene-03\.mp3\)이 바뀌었는데', 'T03 미래 연도': r'나쁜 지도.*\[T03\].*미래 도시 · 1400년까지의 카드에 1453년', 'T03 미래의 말': r'\[T03\].*G010 · 1453년 이후의 말 "이스탄불"', 'T03 결과': r'\[T03\].*결과를 미리 말함 "결국 패배"',
             'T04 빈칸': r'\[T04\].*빈칸: 1장면 lede · 영어 없음', 'T04 간체 섞임': r'\[T04\].*언어 섞임: 1장면 lede · 번체에 간체', 'T04 축약': r'\[T04\].*숫자 줄임: 1장면 exam · 영어 "20k"', 'T05 날짜': r'\[T05\].*자막에만 12일 ↔ 녹음에만 11일', 'T05 문장 수': r'\[T05\].*자막 2 ↔ 녹음 1', 'T05 길이': r'\[T05\].*14\.0초 ↔ 지금 녹음 11\.',
             'T06 시작>종료': r'연표\|red\|나쁜 지도.*\[T06\].*시작이 종료보다 늦음 "BC 300~BC 400"', 'T06 서기 누락': r'\[T06\].*서기 표기가 없어 거꾸로 읽힘 "기원전 211 — 330년"', 'T06 언어 사이': r'\[T06\].*영어 연도가 한국어와 다름\(기원전·서기\)', 'T06 기원전 누락': r'\[T06\].*기원전 도시 · 기원전 표기 없는 해 "290년"', 'T06 확정 연도': r'\[T06\].*하틴 전투 · G001 · 1187년 이어야 하는데 1178년', 'T06 차례': r'\[T06\].*재생 1650년 · 바로 앞 글\(1700년\)보다 이른 해',
             'T06 기간 밖': r'\[T06\].*영상 s 1700 가 · 장면 기간 "1600 — 1650년" 밖의 해', 'T06 자막과 숫자': r'\[T06\].*연도 숫자와 자막의 해가 다름', 'T06 같은 사건': r'\[T06\] 편마다.*같은 사건 "가나조약"의 해가 다름', 'T07 범위': r'연표\|red\|나쁜 지도.*\[T07\].*\[25, 130\] 범위 밖 · 경도와 위도가 뒤바뀐 듯', 'T07 바다': r'\[T07\].*내륙 도시 · \[-30, 40\] 해안에서 \d+ km 떨어진 바다', 'T07 육지': r'\[T07\].*먼 해전 · \[20, 40\] 해안에서 \d+ km 안쪽 육지', 'T07 같은 지명': r'\[T07\] 편마다.*같은 지명 "가"의 자리가',
