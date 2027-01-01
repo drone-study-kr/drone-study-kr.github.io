@@ -41,7 +41,7 @@
    28. header-tools      머리줄 도구
    29. fs-orientation-lock전체 화면 방향 고정
    30. word-hold-lookup  낱말 길게 눌러 찾기
-   31. map-fs-history    전체 화면에서 뒤로 가기
+   31. (없음)            전체 화면의 뒤로 가기는 assets/shell/usn-back.js 로 옮겼다
    32. map-gesture-hint  손짓 안내
    33. wake-lock         화면 꺼짐 방지
    34. globe-keep        3D 유지: 그래픽 메모리 회수 뒤 되살리기
@@ -171,7 +171,7 @@ if(NODE){
 var doc=document, root=doc.documentElement, me=doc.currentScript, BASE=(me&&me.src||location.href).replace(/[?#].*$/,'').replace(/[^\/]*$/,''), QS=new URLSearchParams(location.search), MOD=[], CLEAN=QS.get('clean')==='1', PV60=QS.get('preview')==='60';   /* 홈의 60초 미리보기: ui.preview60 이 있는 편만 */
 if(!PV60) root.classList.add('us-boot');
 /* 공용 단어장(assets/usannote-wordbook.js): 지도 9편은 HTML 이 아니라 여기서 부른다. 단어장을 고치면 아래 WB 값을 함께 올린다 */
-if(!CLEAN&&!PV60) (function(){ var WB='16', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
+if(!CLEAN&&!PV60) (function(){ var WB='17', m=/([\w-]+-map)(?:\.html)?$/.exec(location.pathname), c, j; if(!m) return; c=doc.createElement('link'); c.rel='stylesheet'; c.href=BASE+'usannote-wordbook.css?v='+WB; doc.head.appendChild(c);
   j=doc.createElement('script'); j.async=false; j.setAttribute('data-work',m[1]); j.src=BASE+'usannote-wordbook.js?v='+WB; doc.head.appendChild(j); })();
 /* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
 var CSS_BOOT=String.raw`/* 준비되기 전의 첫 화면: 제목과 재생 바를 먼저 보여 준다 */
@@ -7292,7 +7292,7 @@ return {
   pins:[{ref:3,startPct:0,coord:[124.03,10.325],side:'top'}]}}],
 /* 7장면 · 포토시 은광 도시 */
 6:[{a:15.3,b:19.7,sec:[8,10],kind:'civilization',amb:'naval',quiet:true,cfg:{
-  stage:{bounds:[-68.4,-21.4,-63.4,-17.6],land:'all',ground:'desert',relief:.8,snow:false,sky:[{atPct:0,preset:'dawn'},{atPct:40,preset:'day'},{atPct:74,preset:'dusk'},{atPct:100,preset:'night'}],
+  stage:{bounds:[-68.4,-21.4,-63.4,-17.6],land:'all',ground:'desert',relief:.8,snow:false,bloom:.5,sky:[{atPct:0,preset:'dawn'},{atPct:40,preset:'day'},{atPct:74,preset:'dusk'},{atPct:100,preset:'night'}],
     peaks:[{coord:[-65.55,-19.95],height:9,radius:11}],
     camera:[{atPct:0,center:[-65.8,-19.6],zoom:2.4,yaw:-30,pitch:24},{atPct:60,center:[-65.85,-19.5],zoom:2.9,yaw:4,pitch:22},{atPct:100,center:[-66,-19.4],zoom:2.0,yaw:16,pitch:32}]},
   effects:[{module:'civilization',type:'settlement',startPct:0,endPct:78,coords:[[-65.95,-19.3]],count:120,radius:13,color:'#c97a4e'},{module:'civilization',type:'citylights',startPct:58,endPct:92,coords:[[-65.95,-19.3]],count:420,radius:12},
@@ -7356,7 +7356,7 @@ function config(i,w){ if(w[4]) return extra(i,w[4]); var L=path(i,w); if(!L) ret
     camera:[{atPct:0,center:at(.02),zoom:1.5*z,yaw:-16,pitch:34},{atPct:46,center:at(.38),zoom:2.4*z,yaw:8,pitch:24},{atPct:100,center:at(.86),zoom:1.7*z,yaw:16,pitch:32}]}, effects:w[3](L)}; }
 
 /* ═ 세우기·치우기 ═ */
-function core(){ return core.p||(core.p=new Promise(function(ok,no){ if(window.UsanFX) return ok(); var s=doc.createElement('script'); s.src=BASE+'fx-core.js?v=1.3'; s.onload=ok; s.onerror=function(){ core.p=null; no(new Error('fx-core.js')); }; doc.head.appendChild(s); })); }
+function core(){ return core.p||(core.p=new Promise(function(ok,no){ if(window.UsanFX) return ok(); var s=doc.createElement('script'); s.src=BASE+'fx-core.js?v=1.4'; s.onload=ok; s.onerror=function(){ core.p=null; no(new Error('fx-core.js')); }; doc.head.appendChild(s); })); }
 function cover(b){ var g=G3(); if(S.cov===b) return; S.cov=b; if(window.USAN_STAGE) USAN_STAGE.cover=b; if(g&&g.sg) g.sg.loop(!b); }
 /* soft: 장면이 바뀔 때. 보이던 연출은 바로 지우지 않고 크로스페이드와 같은 0.42초 동안 걷어 낸다 */
 function clear(soft){ S.tok++; S.busy=false; S.w=-1; if(S.cov) cover(false); var old=soft&&S.on&&lay&&+lay.style.opacity>.05?lay:null; if(old){ old.style.transition='opacity .42s cubic-bezier(.4,0,.3,1)'; old.getBoundingClientRect(); old.style.opacity='0'; lay=null; } if(fx){ var q=fx, kill=function(){ try{ q.destroy(); }catch(e){} }; fx=null; if(old) setTimeout(function(){ kill(); old.remove(); },480); else kill(); } if(lay){ lay.remove(); lay=null; } S.on=false; root.classList.remove('dfx-on'); }
@@ -10949,7 +10949,7 @@ ready(function(){
      · 세로폰(#mapFsPort) = 세로 전체화면(ux-fs · 가로 회전 잠금 없음) / 이미 세로 전체화면이면 종료
      · 가로폰(#mapFsLand) = 가로 전체화면(requestFullscreen + orientation.lock('landscape') 시도, iOS Safari 등은 CSS 회전 폴백)
      · ▲(#mapLgBtn) = 범례 토글 (기존)
-     · 세 버튼은 자동 숨김(ux-idle) 타이머를 함께 따르고, 뒤로가기(popstate)는 페이지 이탈 대신 전체화면만 종료(map-fs-history-js) */
+     · 세 버튼은 자동 숨김(ux-idle) 타이머를 함께 따르고, 뒤로가기(popstate)는 페이지 이탈 대신 전체화면만 종료(assets/shell/usn-back.js) */
   var ICON_FS_PORT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8.2V3h5M21 8.2V3h-5M3 15.8v5.2h5M21 15.8v5.2h-5"/><rect x="8.8" y="5.2" width="6.4" height="13.6" rx="1.8"/><path d="M10.8 16.2h2.4"/></svg>';
   var ICON_FS_LAND = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8.2V3h5M21 8.2V3h-5M3 15.8v5.2h5M21 15.8v5.2h-5"/><rect x="5.2" y="8.8" width="13.6" height="6.4" rx="1.8"/><path d="M16.2 10.8v2.4"/></svg>';
   function physL(){ try { return window.innerWidth > window.innerHeight; } catch (e) { return false; } }
@@ -16368,37 +16368,7 @@ MOD.push({ id:'word-hold-lookup', when:null, run:function(EP,A,USN,K1,K2){
 })();
 } });
 
-/* ═══════════ [모듈] map-fs-history — 전체 화면에서 뒤로 가기 ═══════════ */
-MOD.push({ id:'map-fs-history', when:null, run:function(EP,A,USN,K1,K2){
-/* ═══ 2026-12-29 #59507 전체화면 히스토리 스택 — 전체화면 진입 시 pushState 1칸, 뒤로가기(popstate)면 페이지를 떠나지 않고 전체화면만 종료 ═══
-   · 버튼·ESC로 나갈 때(클래스 제거)는 push 칸을 history.back() 으로 조용히 되감아 유령 히스토리 0 */
-(function(){
-  var root = document.documentElement, doc = document;
-  var pushed = false, unwindUntil = 0;
-  function isFs(){ return root.classList.contains('ux-fs'); }
-  function onClass(){
-    var fs = isFs();
-    if (fs && !pushed){
-      pushed = true;
-      try { var st = Object.assign({}, history.state || {}, { usanMapFs: 1 }); history.pushState(st, '', location.href); } catch (e) { pushed = false; }
-    } else if (!fs && pushed){
-      pushed = false;
-      unwindUntil = Date.now() + 700;
-      try { history.back(); } catch (e) {}
-    }
-  }
-  try { new MutationObserver(onClass).observe(root, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
-  window.addEventListener('popstate', function(){
-    if (Date.now() < unwindUntil && !isFs()){ unwindUntil = 0; return; }   /* 우리가 되감은 back — 무시 */
-    if (isFs()){
-      pushed = false;
-      unwindUntil = 0;
-      var c = doc.getElementById('uxClose'); if (c) c.click();
-      try { if (window.__romeFsUnlock) window.__romeFsUnlock(); } catch (e) {}
-    }
-  });
-})();
-} });
+/* 전체화면과 창의 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(규격 S23). 여기서 방문 기록을 따로 쌓지 않는다 */
 
 /* ═══════════ [모듈] map-gesture-hint — 손짓 안내 ═══════════ */
 MOD.push({ id:'map-gesture-hint', when:null, run:function(EP,A,USN,K1,K2){
@@ -16683,7 +16653,7 @@ var D=window.USAN_REGION_DIR={
 var lay=null, fx=null, now=-1, tok=0, sig='', bad={};
 function drop(){ tok++; now=-1; sig=''; if(window.HIST_BOX) HIST_BOX.units=[]; if(fx){ try{ fx.destroy(); }catch(e){} fx=null; } if(lay){ lay.remove(); lay=null; } }
 /* 연출 블록(fx-core)과 이 편의 추가 묶음(reveal.libs)을 적은 순서대로 불러온다 */
-var LIB=0; (function(){ var L=['fx-modules/fx-core.js?v=1.3'].concat(EP.reveal.libs||[]), left=L.length; L.forEach(function(u){ var t=document.createElement('script'); t.async=false; t.src=A(u); t.onload=t.onerror=function(){ if(--left) return; LIB=window.UsanFX?1:0; var g=G(); if(g&&g.sg) g.sg.rebuild(); }; document.head.appendChild(t); }); })();
+var LIB=0; (function(){ var L=['fx-modules/fx-core.js?v=1.4'].concat(EP.reveal.libs||[]), left=L.length; L.forEach(function(u){ var t=document.createElement('script'); t.async=false; t.src=A(u); t.onload=t.onerror=function(){ if(--left) return; LIB=window.UsanFX?1:0; var g=G(); if(g&&g.sg) g.sg.rebuild(); }; document.head.appendChild(t); }); })();
 function raise(i){
   drop(); now=i; var s=sp(i), F=window.UsanFX, me=tok, host=document.getElementById('globeLayer'); if(!s||!s.fx||!s.fx.length||!F||!host||bad[i]) return;
   lay=document.createElement('div'); lay.className='region-fx'; lay.setAttribute('aria-hidden','true'); host.insertBefore(lay,document.getElementById('globeLinks'));

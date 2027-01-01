@@ -20,7 +20,7 @@
 var D=document,R=D.documentElement,W=window,Q=null;
 try{Q=new URLSearchParams(location.search)}catch(e){}
 if(Q&&(Q.get('clean')==='1'||Q.has('card')||Q.get('preview')==='60'))return;
-var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=4',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=3',ME.src).href;
+var ME=D.currentScript,SLUG=ME.getAttribute('data-work')||'',BASE=new URL('wordbook/',ME.src).href,ROOT=new URL('../',ME.src).href,VER='?v=5',SITE='https://usannote.com/',XSRC=new URL('usannote-wordbook-export.js?v=3',ME.src).href;
 var K={book:'usannote_wordbook_v1',maps:'usannote_vocab_v1',view:'usannote_wordbook_view_v1',theme:'usannote_wordbook_theme_v1',desc:'usannote_desc_v1',win:'usannote_wordbook_win_v1'};
 var LN=['한국어','English','日本語','繁體中文','简体中文'],LC=['ko','en','ja','zh-tw','zh-cn'],LT=['ko','en','ja','zh-Hant','zh-Hans'];
 var T={
@@ -301,7 +301,7 @@ var face='w',modes=el('div','uwb-modes'),qbox=el('section','uwb-quotes');qbox.hi
 modes.addEventListener('keydown',function(e){if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();setTab(face==='q'?'w':'q');modes.children[face==='q'?1:0].focus()});
 var dlg=el('dialog','uwb-dlg'),head=el('div','uwb-top'),hT=el('h2'),hX=ibtn('x','close','uwb-x'),tabs=el('div','uwb-tabs'),main=el('div','uwb-main'),now=el('article','uwb-now'),mine=el('section','uwb-mine'),foot=el('div','uwb-ft');
 var lay=el('div','uwb-lay'),bTuck=ibtn('dock','tuck','uwb-x'),grip=ibtn('grip','size','uwb-grip'),pk=el('button','uwb-pk'),picked=false;pk.innerHTML=svg('book')+'<span></span>';pk.hidden=true;
-hT.id='uwbH';dlg.setAttribute('aria-labelledby','uwbH');head.appendChild(hT);head.appendChild(modes);head.appendChild(bTuck);head.appendChild(hX);hX.setAttribute('autofocus','');head.tabIndex=0;head.setAttribute('role','group');tabs.setAttribute('role','tablist');main.id='uwbMain';main.setAttribute('role','tabpanel');main.tabIndex=-1;
+hT.id='uwbH';dlg.setAttribute('aria-labelledby','uwbH');head.appendChild(hT);head.appendChild(modes);head.appendChild(bTuck);head.appendChild(hX);hX.setAttribute('autofocus','');hX.setAttribute('data-usn-close','');head.tabIndex=0;head.setAttribute('role','group');tabs.setAttribute('role','tablist');main.id='uwbMain';main.setAttribute('role','tabpanel');main.tabIndex=-1;
 LN.forEach(function(n,i){var b=el('button',null,n);b.setAttribute('role','tab');b.setAttribute('aria-controls','uwbMain');b.lang=LT[i];b.addEventListener('click',function(){tab=i;picked=true;draw()});tabs.appendChild(b)});
 tabs.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?4:0;if(!d)return;e.preventDefault();tab=(tab+d)%5;picked=true;draw();tabs.children[tab].focus()});
 /* 아래 줄: 크기 손잡이 · [화면 조절] · [내려받기와 출력]. 펼친 칸은 줄 위로 열린다 */

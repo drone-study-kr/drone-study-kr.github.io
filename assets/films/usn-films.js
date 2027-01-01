@@ -1,4 +1,4 @@
-/* 우산노트 추천 영화 + 공식 예고편 팝업 v1.2 (2027-01-01) — 역사 지도 10편 · 역사 3D 9편 · 세계 12대 해전 · 적벽대전이 함께 쓴다
+/* 우산노트 추천 영화 + 공식 예고편 팝업 v1.3 (2027-01-01) — 역사 지도 10편 · 역사 3D 9편 · 세계 12대 해전 · 적벽대전이 함께 쓴다
 
    규칙
    1. 영화 스틸컷·포스터·YouTube 썸네일을 쓰지 않는다. 카드에는 제목 · 개봉연도 · 감독 · 역사 연결 1줄 · 단추만 둔다
@@ -9,8 +9,9 @@
       거기에도 없으면 yt 를 비워 둔다. 그러면 단추가 'YouTube 에서 찾아보기'(검색 결과 링크)로 바뀐다. 개인이 올린 영상의 ID 는 넣지 않는다
    3. YouTube 에는 [공식 예고편 보기]를 눌렀을 때만 접속한다(privacy.html 의 영상 안내와 같다). 재생기 위에는 아무것도 겹치지 않는다
    4. 예고편을 열면 작품의 재생과 소리를 멈춘다. 닫아도 스스로 다시 재생하지 않는다
+   5. 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(규격 S23): 예고편 → 영화 목록 → 작품 차례로 하나씩 닫힌다. #usnFilms 의 hidden 과 data-film 으로 떠 있는지 알린다
 
-   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.2" data-set="ww2" data-work="ww2-map" defer></script>
+   붙이는 법: </body> 앞(공용 셸·player.js 뒤)에  <script src="assets/films/usn-films.js?v=1.3" data-set="ww2" data-work="ww2-map" defer></script>
      data-set  = 아래 SETS 의 이름
      data-work = 색을 가져올 작품 이름(assets/theme-map.json 의 works)
    단추 자리: 공용 셸을 쓰는 편은 ⚙ 패널의 옵션 줄 끝(.usn-ends 바로 위 한 줄)이다. 화면 위에는 따로 띄우지 않는다(규격 S08).
@@ -243,9 +244,9 @@ function openFilm(k, from) {
   i.title = t + ' · ' + T(f.by ? UI.trailer2 : UI.trailer); i.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin';
   i.src = 'https://www.youtube-nocookie.com/embed/' + f.yt + '?autoplay=1&rel=0&playsinline=1&hl=' + l;
   s.appendChild(i); b.appendChild(s); put(ft, 'p', '', T(UI.help)); ft.appendChild(link(' o', 'https://www.youtube.com/watch?v=' + f.yt, OUT, T(UI.open))); b.appendChild(ft);
-  film = v; film._k = k; list.inert = true; sh.appendChild(v); v.querySelector('.x').focus({ preventScroll: true });
+  film = v; film._k = k; host.setAttribute('data-film', k); list.inert = true; sh.appendChild(v); v.querySelector('.x').focus({ preventScroll: true });
 }
-function closeFilm() { if (!film) return; film.remove(); film = null; if (list) list.inert = false; if (back && back.isConnected) back.focus({ preventScroll: true }); back = null; }
+function closeFilm() { if (!film) return; film.remove(); film = null; host.removeAttribute('data-film'); if (list) list.inert = false; if (back && back.isConnected) back.focus({ preventScroll: true }); back = null; }
 function closeAll() { closeFilm(); if (list) list.remove(); list = null; host.hidden = true; W.removeEventListener('keydown', keys, true); if (btn.isConnected) btn.focus({ preventScroll: true }); }
 function keys(e) { /* 창이 떠 있는 동안 작품의 단축키(Space · 화살표 · C)는 쉬고, Tab 은 창 안에서만 돈다 */
   e.stopImmediatePropagation();
@@ -257,5 +258,5 @@ function keys(e) { /* 창이 떠 있는 동안 작품의 단축키(Space · 화�
 
 new MutationObserver(function () { label(); host.classList.toggle('land', root.classList.contains('ux-land')); if (list && host.lang !== lang()) { host.lang = lang(); if (!film) drawList(); } }).observe(root, { attributes: true, attributeFilter: ['lang', 'data-lang', 'class'] });
 label(); seat();
-W.USN_FILMS = { version: '1.2', checked: CHECKED, films: FILMS, sets: SETS, set: set, open: openList, close: closeAll };
+W.USN_FILMS = { version: '1.3', checked: CHECKED, films: FILMS, sets: SETS, set: set, open: openList, close: closeAll, closeFilm: closeFilm };
 })(window, document);
