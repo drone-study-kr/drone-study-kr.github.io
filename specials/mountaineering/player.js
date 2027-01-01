@@ -160,10 +160,7 @@ function build(){
     else if(/^[1-9]$/.test(k)&&!on&&+k<=CH.length)jump(+k-1);
     else if((k==='f'||k==='F')&&!on)setFly(!fly);});
   var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){fit();C0.chip=null;if(!playing)draw(0);else paint();},120);});
-  sign();
 }
-/* 서명의 우산 안쪽 면. 선은 공용 셸이 그린 그대로 두고 그 앞에 면 하나만 깐다 */
-function sign(){var n=0,T=setInterval(function(){var s=D.querySelector('.usn-wm .usn-umb');if(s&&!s.querySelector('.fl')){var p=D.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','fl');p.setAttribute('d','M32 19.15c10.47 0 18.85 8.38 18.85 18.85c-3.77-2.83-7.54-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-2.83-2.83-6.6-2.83-9.425 0-1.885-2.83-5.655-2.83-9.425 0c0-10.47 8.38-18.85 18.85-18.85z');s.insertBefore(p,s.firstChild);}if(s||++n>100)clearInterval(T);},100);}
 function fit(){if(!stage)return;var b=$('stage');stage.size(b.clientWidth||16,b.clientHeight||9,devicePixelRatio||1);}
 
 /* 화면을 벗어나면 전편 공용 assets/usannote-audio-guard.js 가 이 고리로 멈춘다 (돌아와도 멈춘 채, 누르면 그 자리부터) */

@@ -862,7 +862,7 @@ def old_mark_static(R, root):
     R.add('규격', RED if n else GRN, '사이트 전체', 'H04 구형 노란 채움 우산을 직접 칠한 코드 %d곳' % sum(n.values()) if n else 'H04 구형 노란 채움 우산 코드 0', '', ['%s%s' % (k, ' ×%d' % c if c > 1 else '') for k, c in n.items()])
 
 
-SIGN_FILL = {'discovery-3d.html': 'world_history', 'specials/mountaineering-3d.html': 'nature_earth'}   # S12 를 적용한 쪽 → theme-map.json 의 분류. 다른 편의 서명에 색을 채우면 여기에 더한다
+SIGN_FILL = {'discovery-3d.html': 'world_history'}   # S12 를 적용한 쪽 → theme-map.json 의 분류. 다른 편의 서명에 색을 채우면 여기에 더한다
 
 
 def sign_static(R, root):
@@ -877,12 +877,6 @@ def sign_static(R, root):
         if not os.path.isfile(f):
             continue
         s, col, bad = open(f, encoding='utf-8', errors='replace').read(), cats.get(cat, {}).get('color', ''), []
-        if 'usn-shell.js' in s and 'u3dWm' not in s:             # 공용 셸의 서명을 쓰는 편: 페이지가 선 앞에 면(.fl) 한 겹을 깐다
-            m = re.search(r'\.usn-wm \.usn-umb \.fl\{fill:(#[0-9a-fA-F]{6});fill-opacity:([\d.]+)', s)
-            if not m or m.group(1).lower() != col.lower() or float(m.group(2)) != .6:
-                bad.append('%s: 화면 서명 %s ≠ %s 60%%' % (rel, m.groups() if m else '채움 없음', col))
-            R.add('규격', RED if bad else GRN, '사이트 전체', 'S12 서명 우산 안쪽 색이 다름 %d건' % len(bad) if bad else 'S12 서명 우산 안쪽 = 작품 색 60%', '', bad)
-            continue
         m = re.search(r'#u3dWm svg path:first-child\{fill:(#[0-9a-fA-F]{6});fill-opacity:([\d.]+)', s)
         if not m or m.group(1).lower() != col.lower() or float(m.group(2)) != .6:
             bad.append('%s: 화면 서명 %s ≠ %s 60%%' % (rel, m.groups() if m else '채움 없음', col))
