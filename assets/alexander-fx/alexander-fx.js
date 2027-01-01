@@ -58,19 +58,20 @@ function draw(c,E,pass){
   function misc(k,x,y,z,a,f){ if(a<.02) return; c.globalAlpha=a; c.drawImage(im,MISC[k]*C,7*C,C,C,x-z/2,y-z*(f||.62),z,z); c.globalAlpha=1; }
   function dust(x,y,r,a,s){ for(var i=0;i<(full?6:3);i++){ var u=still?.5:(t*.22+hash(i,s))%1; glow(x+(hash(i,s+3)-.5)*r*1.6+u*r*.5,y-u*r*.35+(hash(i,s+5)-.4)*r*.5,r*(.32+u*.5),'176,146,104',a*.26*(1-u)); } }
   /* ── 진군로 ── 그림자 띠 → 옅은 빛 → 몸통 → 밝은 심 → 흐르는 빛. 촉은 heads 에 모아 두었다가 부대 다음에 그린다 */
+  /* 탐험 화면에는 부대가 없으므로 엔진의 길(규격 M05)을 그대로 쓴다 */ if(!staged(st)){ take(false); return; }
   if(pass===1){ var heads=HEADS=[], SC_=USN.episode.scenes[st.scene], FA=USN.episode.factions||{};
-  (SC_.arrows||[]).forEach(function(ar,ai){ var ln=lane0(ai,st), W_=ln&&ln.h>.004?way(st.scene,ai,E):null; if(!W_||ln.a<.02) return; var h=Math.min(1,ln.h), NP=Math.max(24,Math.ceil(140*h)), P=[], run=[], i, z, tot=0; for(i=0;i<=NP;i++){ z=pt(onWay(W_,h*i/NP)); if(z.v<.02){ if(P.length){ run.push(P); P=[]; } continue; } P.push([z.x,z.y]); } if(P.length) run.push(P); if(!run.length) return;
+  (SC_.arrows||[]).forEach(function(ar,ai){ var ln=lane0(ai), W_=ln&&ln.h>.004?way(st.scene,ai,E):null; if(!W_||ln.a<.02) return; var h=Math.min(1,ln.h), NP=Math.max(24,Math.ceil(140*h)), P=[], run=[], i, z, tot=0; for(i=0;i<=NP;i++){ z=pt(onWay(W_,h*i/NP)); if(z.v<.02){ if(P.length){ run.push(P); P=[]; } continue; } P.push([z.x,z.y]); } if(P.length) run.push(P); if(!run.length) return;
     var col=(FA[ar.color]||{}).color||'#fde047', K=rgb(col), wd=(ar.color==='gold'?4.2:3.7)*clamp(Z,.95,1.3), last=run[run.length-1], tip=null, live=h<1, al=ln.a*(live?1:.90);
     /* 촉: 길의 끝에서 거꾸로 재어 밑동을 찾는다. 핀에 닿은 뒤에는 핀 테두리 바로 앞에서 멈춘다 */ var HL=17*clamp(Z,.95,1.35), cut=0, need=(h>=1&&W_.pin?11*Z:0), path=last.slice(); tot=0; for(i=1;i<path.length;i++) tot+=Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]);
     function trim(Pn,d){ while(Pn.length>1&&d>0){ var A=Pn[Pn.length-1], B=Pn[Pn.length-2], q=Math.hypot(A[0]-B[0],A[1]-B[1]); if(q<=d){ Pn.pop(); d-=q; } else { Pn[Pn.length-1]=[A[0]+(B[0]-A[0])*d/q,A[1]+(B[1]-A[1])*d/q]; d=0; } } return Pn; }
-    if(z&&pt(onWay(W_,h)).v>.3&&tot>need+6){ HL=Math.min(HL,(tot-need)*.72); trim(path,need); tip=path[path.length-1].slice(); trim(path,HL*.72); var bs=path[path.length-1]; heads.push([tip,Math.atan2(tip[1]-bs[1],tip[0]-bs[0]),HL,K,al,live]); run[run.length-1]=path; }
+    if(z&&pt(onWay(W_,h)).v>.3&&tot>need+6){ HL=Math.min(HL,(tot-need)*.72); trim(path,need); tip=path[path.length-1].slice(); if(need) run[run.length-1]=last; trim(path,HL*.72); var bs=path[path.length-1]; heads.push([tip,Math.atan2(tip[1]-bs[1],tip[0]-bs[0]),HL,K,al,live]); if(!need) run[run.length-1]=path; /* 핀에 닿은 길의 몸통은 핀까지 잇고 촉만 핀 둘레 앞에 선다(규격 M05) */ }
     function trace(){ c.beginPath(); run.forEach(function(Pn){ Pn.forEach(function(q,i){ i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]); }); }); }
     /* 이어질 핀이 없는 시작은 끊긴 것처럼 보이지 않게 서서히 나타난다 */ var s0=run[0][0], fd=null, q1=run[0], ds=0; if(!W_.head&&q1.length>2){ for(i=1;i<q1.length&&ds<64*Z;i++) ds+=Math.hypot(q1[i][0]-q1[i-1][0],q1[i][1]-q1[i-1][1]); fd=q1[Math.min(i,q1.length-1)]; if(Math.hypot(fd[0]-s0[0],fd[1]-s0[1])<8) fd=null; }
     function ink(k,o){ if(!fd) return 'rgba('+k+','+o+')'; var g=c.createLinearGradient(s0[0],s0[1],fd[0],fd[1]); g.addColorStop(0,'rgba('+k+',0)'); g.addColorStop(1,'rgba('+k+','+o+')'); return g; }
     c.save(); c.lineCap=fd?'butt':'round'; c.lineJoin='round'; c.globalAlpha=al; trace(); c.strokeStyle=ink('4,8,16',.74); c.lineWidth=wd+4.2; c.stroke(); if(full){ c.strokeStyle=ink(K.join(','),.16); c.lineWidth=wd*3.6; c.stroke(); } c.strokeStyle=ink(K.join(','),1); c.lineWidth=wd; c.stroke(); c.strokeStyle=ink('255,252,232',.62); c.lineWidth=wd*.30; c.stroke();
-    if(!still&&(live||full)){ c.setLineDash([7*Z,31*Z]); c.lineDashOffset=-((t*24*Z)%(38*Z)); c.strokeStyle=ink('255,255,246',live?.95:.45); c.lineWidth=wd*.52; c.stroke(); } c.restore(); }); return; }
-  if(ok&&staged(st)) (d.units||[]).forEach(function(f,fi){ var k=f[0], a=f[1], b=f[2]; if(p<a||p>b) return; var e=env(a,b), r=clamp((p-a)/(b-a),0,1), i, z, n;
-    if(k==='march'){ var W_=way(st.scene,f[3],E), ln=lane0(f[3],st); if(!W_||!ln||ln.h<=.01) return; var h=ln.h, end=h>=1?1-ss(b-(b-a)*.25,b,p):1, dry=0, seaN=0, m, FL=f._l; n=full?f[5]:Math.max(2,Math.ceil(f[5]*.7)); if(FL===undefined&&window.USAN_SEA) FL=f._l=USAN_SEA.field(W_.Q.filter(function(_,i){ return i%8===0; }).map(LL))||null;
+    if(!still&&(live||full)){ c.setLineDash([7*Z,31*Z]); c.lineDashOffset=-((t*24*Z)%(38*Z)); c.strokeStyle=ink('255,255,246',live?.95:.45); c.lineWidth=wd*.52; c.stroke(); } c.restore(); }); take(true); return; }
+  if(ok) (d.units||[]).forEach(function(f,fi){ var k=f[0], a=f[1], b=f[2]; if(p<a||p>b) return; var e=env(a,b), r=clamp((p-a)/(b-a),0,1), i, z, n;
+    if(k==='march'){ var W_=way(st.scene,f[3],E), ln=lane0(f[3]); if(!W_||!ln||ln.h<=.01) return; var h=ln.h, end=h>=1?1-ss(b-(b-a)*.25,b,p):1, dry=0, seaN=0, m, FL=f._l; n=full?f[5]:Math.max(2,Math.ceil(f[5]*.7)); if(FL===undefined&&window.USAN_SEA) FL=f._l=USAN_SEA.field(W_.Q.filter(function(_,i){ return i%8===0; }).map(LL))||null;
       /* 길 위에서 촉 뒤로 한 칸씩. 화면에서 잰 길이로 간격을 둔다 */ var back=S*.78, gap=S*.60, trail=[], acc=0, q0=null, M=150; for(var j=0;j<=M;j++){ var s0=h*(1-j/M), u0=onWay(W_,s0); z=pt(u0); if(q0) acc+=Math.hypot(z.x-q0.x,z.y-q0.y); trail.push([acc,z,u0]); q0=z; }
       for(m=0;m<n;m++){ var want=back+m*gap, i0=1; if(want>acc) break; while(i0<trail.length-1&&trail[i0][0]<want) i0++; z=trail[i0][1]; var w=trail[Math.max(0,i0-5)][1], w2=trail[Math.min(trail.length-1,i0+5)][1], dx=w.x-w2.x, dy=w.y-w2.y, l=Math.hypot(dx,dy)||1, g0=LL(trail[i0][2]), zn=pt([g0[0],g0[1]+.25]), ze=pt([g0[0]+.25,g0[1]]), ax=(ze.x-z.x)*4, ay=(ze.y-z.y)*4, bx=(zn.x-z.x)*4, by=(zn.y-z.y)*4, det=ax*by-ay*bx, ppd=Math.max(4,Math.hypot(bx,by)), safe=-Math.min(.10,S*.12/ppd);
         /* 길 옆 자리: 길에서 물러나 나란히 걷는다. 한쪽이 바다면 반대쪽, 둘 다 바다면 길 위, 거기도 바다면 그리지 않는다 */ var off=S*.36, pick=null, nx=-dy/l, ny=dx/l, pref=(f._s||1); [pref,-pref,0].some(function(sd){ var X=nx*off*sd, Y=ny*off*sd*.80, lo=g0[0]+(Math.abs(det)>1e-6?(X*by-Y*bx)/det:0), la=g0[1]+(Math.abs(det)>1e-6?(Y*ax-X*ay)/det:0), g1=FL?FL.d(lo,la):-1; if(g1>safe) return false; pick=[z.x+X,z.y+Y,g1]; if(sd&&!m) f._s=sd; return true; }); if(!pick) continue; dry++; if(pick[2]>0) seaN++;
@@ -93,11 +94,10 @@ function draw(c,E,pass){
 var LANE=null, bad=0, own=false;
 function explore(){ return document.documentElement.classList.contains('mv-explore'); }
 function staged(st){ return USAN_STAGE.on(st.scene)&&!explore(); }
-/* 탐험처럼 스스로 돌아보는 화면에서는 길이 모두 이어져 있다 */
-function lane0(i,st){ return staged(st)?LANE.call(window.USAN_STAGE,i):{a:1,h:1}; }
+function lane0(i){ return LANE.call(window.USAN_STAGE,i); }
 function take(v){ var g=window.EXPLORATION_GLOBE; if(own===v||!g||!g.dbg) return; own=v; g.dbg({noArcs:v}); }
 /* 엔진이 다 뜬 뒤에 무대 그리기 뒤에 잇는다 */
-(function hook(){ var s=window.USAN_STAGE; if(!s||!s.draw||!window.USAN_DGATE){ setTimeout(hook,80); return; } if(s.draw.alx) return; var d=s.draw; LANE=s.lane; s.draw=function(c,E){ function run(k){ if(bad>2) return; c.save(); try{ draw(c,E,k); if(k===1) take(true); }catch(e){ if(bad>1) take(false); if(!bad++&&window.console) console.warn('[alexander-fx]',e); } c.restore(); c.globalAlpha=1; } run(1); d.call(s,c,E); run(2); }; s.draw.alx=1; dirty(); })();
+(function hook(){ var s=window.USAN_STAGE; if(!s||!s.draw||!window.USAN_DGATE){ setTimeout(hook,80); return; } if(s.draw.alx) return; var d=s.draw; LANE=s.lane; s.draw=function(c,E){ function run(k){ if(bad>2) return; c.save(); try{ draw(c,E,k);  }catch(e){ if(bad>1) take(false); if(!bad++&&window.console) console.warn('[alexander-fx]',e); } c.restore(); c.globalAlpha=1; } run(1); d.call(s,c,E); run(2); }; s.draw.alx=1; dirty(); })();
 })();
 
 /* ── 녹음 파일이 아직 없을 때: 언어 창의 한국어 음성도 다른 언어와 같이 '준비 중'으로 보인다.
