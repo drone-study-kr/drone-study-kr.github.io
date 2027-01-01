@@ -356,10 +356,10 @@ var PATHU='uniform highp sampler2D uPath;\n'+
 'vec3 at(float r,float s,out vec3 T){s=clamp(s,0.,1.);vec3 P=at0(r,s),d=at0(r,min(s+.008,1.))-at0(r,max(s-.008,0.));vec3 e=normalize(cross(vec3(0,1,0),P));T=normalize(d+e*1e-6);return P;}\n';
 
 /* mountain shading: a shaded-relief picture when geo.relief is given, the procedural ridges otherwise */
-/* 2027-01-01 · 땅결: 영토 색이 한 가지 물감처럼 보이지 않도록 바위 · 흙의 결(soil.webp)로 빛과 그늘을 넣는다. 확대 배율에 맞춰 두 단계를 섞으므로 어느 거리에서도 결의 크기가 같다 */
+/* 2027-01-01 · 땅결: 영토 색이 한 가지 물감처럼 보이지 않도록 바위 · 흙의 결(soil.webp)로 빛과 그늘을 넣는다. 네 겹의 배율은 지표에 고정이고 카메라 높이를 보지 않는다. 멀어지면 밉맵이 잔결부터 저절로 지우므로 다가가거나 물러날 때 산맥이 일렁이지 않는다 */
 var REL='uniform sampler2D uRel;uniform vec4 uRB;uniform float uRK;uniform sampler2D uSoil;\n'+
-'vec3 soil(vec3 k,vec2 L,float st){float alt=max(length(uE)-1.,.01),lv=log2(alt*26.),b=fract(lv),s0=exp2(-floor(lv));vec2 q=vec2(L.x*.66,-L.y);vec3 a=mix(texture(uSoil,q*s0*.50+.37).rgb,texture(uSoil,q*s0*.25+.11).rgb,b),c=texture(uSoil,q*s0*.085+.63).rgb;vec2 n=(a.xy*2.-1.)*.85+(c.xy*2.-1.)*.38;float ao=a.z*.6+c.z*.4,d=dot(n,vec2(-.72,.70));float l=dot(k,vec3(.30,.55,.15));k=mix(vec3(l),k,mix(.78,.96,ao));return k*clamp(1.+d*1.25*st,.40,1.9)*mix(1.,mix(.58,1.22,smoothstep(.25,.75,ao)),st);}\n'+
-'vec2 relief(vec2 L,float gain){gain*=mix(.70,1.,smoothstep(.18,.60,length(uE)-1.))*mix(.22,1.,smoothstep(.04,.17,length(uE)-1.));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
+'vec3 soil(vec3 k,vec2 L,float st){vec2 q=vec2(L.x*.66,-L.y);vec3 a=texture(uSoil,q*.5+.37).rgb,b=texture(uSoil,q*.125+.11).rgb,c=texture(uSoil,q*.03125+.63).rgb,e=texture(uSoil,q*.0078125+.29).rgb;vec2 n=(a.xy*2.-1.)*.50+(b.xy*2.-1.)*.52+(c.xy*2.-1.)*.48+(e.xy*2.-1.)*.40;float ao=(a.z+b.z+c.z+e.z)*.25,d=dot(n,vec2(-.72,.70));float l=dot(k,vec3(.30,.55,.15));k=mix(vec3(l),k,mix(.78,.96,ao));return k*clamp(1.+d*1.25*st,.40,1.9)*mix(1.,mix(.58,1.22,smoothstep(.25,.75,ao)),st);}\n'+
+'vec2 relief(vec2 L,float gain){gain*=.66;/* 산의 명암은 거리와 상관없이 하나 */vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
 'if(uRK>.5){float g=(texture(uRel,vec2(q.x,1.-q.y)).r-.502)*m;return vec2(clamp(1.+g*2.6*gain,.30,2.3),clamp(.16+max(g,0.)*2.2,0.,1.));}'+
 'vec4 r=mix(vec4(.5,.5,.18,0),texture(uRel,q),m);vec2 g=(r.xy-.5)*2.;return vec2(clamp(1.+dot(g,vec2(-.72,.70))*1.5*gain,.32,2.1),r.z);}\n';
 var SH={
@@ -390,9 +390,9 @@ unit:[HEAD+CAMU+PATHU+'layout(location=0)in vec4 m;layout(location=1)in vec4 k;l
 'float sf=min(f.z,1.),sk=f.z>1.5?smoothstep(w.z,w.w,uT):0.;float a=(f.z>1.5?smoothstep(w.x,w.y,uT)*(1.-smoothstep(.88,1.,sk)):winA(w))*(f.x>1.5?smoothstep(0.,.012,s):f.x>.5?1.:smoothstep(0.,.012,s)*(1.-smoothstep(.975,1.,s)))*(1.-smoothstep(f.y-.045,f.y,s))*smoothstep(0.,vz(.08),dot(P,uE)-1.);'+
 'vec2 u=vec2(gl_VertexID&1,gl_VertexID>>1),p=u*2.-1.;float pw=dot(P-uE,uF),ppu=540./uTan.y/pw;'+
 /* world-sized: a dolly-out shrinks every icon in proportion; the floor only stops sub-pixel shimmer */
-'bool fly=k.w>3.5&&k.w<5.5;float z=max(k.z*.5*(k.w>10.5?1.:fly?1.16:(k.w>.5&&k.w<3.5)||abs(k.w-8.)<.5?1.42:1.26),(k.w>10.5?1.3:4.)/ppu);vec2 d=vec2(dot(T,uR),dot(T,uU));float face=f.w==0.?(d.x<0.?-1.:1.):f.w;'+
+'bool fly=k.w>3.5&&k.w<5.5;float z=max(k.z*.5*(k.w>10.5?1.:fly?1.16:(k.w>.5&&k.w<3.5)||abs(k.w-8.)<.5?1.42:1.26),(k.w>10.5?1.3:4.)/ppu);/* 방향: 짧은 길의 잔굴곡에 흔들리지 않게 앞뒤 6%씩을 보고, 좌우는 길 전체가 향하는 쪽 하나로 정한다(±180° 근처에서 뒤집히지 않는다) */vec3 T2=at0(k.x,min(s+.06,1.))-at0(k.x,max(s-.06,0.)),T3=at0(k.x,max(m.z,m.w))-at0(k.x,min(m.z,m.w));T=normalize(T2+T*1e-4);if(m.w<m.z)T3=-T3;vec2 d=vec2(dot(T,uR),dot(T,uU));float fx=dot(T3,uR);float face=f.w==0.?((abs(fx)>1e-6?fx:d.x)<0.?-1.:1.):f.w;'+
 'float go=step(.001,q)*step(q,.999);float an=clamp(atan(d.y,abs(d.x)+1e-4),-.22,.22)*face*sf-face*sk*.55;if(fly){an=atan(d.y,d.x);face=1.;}'+
-'p.y+=k.w>10.5||fly?0.:.80;p.y+=fly?0.:go*(1.-sf)*(abs(k.w-6.)<.5?.07:.014)*abs(sin(uT*8.+c.w*6.283))+sf*.03*sin(uT*2.3+c.w*6.283);'+
+'p.y+=k.w>10.5||fly?0.:.80;p.y+=fly?0.:go*(1.-sf)*(abs(k.w-6.)<.5?.028:0.)*(.5-.5*cos(uT*5.+c.w*6.283))+sf*.018*sin(uT*1.35+c.w*6.283);/* 병사만 살짝 걷고, 전차는 들썩이지 않는다. 배는 0.21Hz */'+
 'p=vec2(p.x*cos(an)-p.y*sin(an),p.x*sin(an)+p.y*cos(an)-sk*1.25);vW=f.z>1.5?p.y:9.;p*=z;gl_Position=proj(P*(fly?1.0008+z*1.3:1.0004)+uR*p.x+uU*p.y);if(a<.003)gl_Position=vec4(2,2,0,1);'+
 'float ux=face<0.?1.-u.x:u.x,va=floor(c.w);vU=vec2(((va>.5?11.+va:k.w)+ux)/16.,(1.-u.y)*.5);vC=vec4(k.w<8.5?mix(vec3(dot(c.rgb,vec3(.30,.52,.18))),c.rgb,.80)*1.05:c.rgb,a);vS=sk;}',   /* 병기는 강철 · 고무 · 나무 · 천의 제 색을 그대로 두고, 진영색은 식별판에만 칠한다(깃발·점은 그대로) */
 HEAD+'in vec2 vU;in vec4 vC;in float vW,vS;uniform sampler2D uX;out vec4 o;void main(){if(vW<-.02)discard;vec4 m=texture(uX,vU,-.7);vec2 g=texture(uX,vU+vec2(0,.5),-.7).rg;'+
@@ -936,16 +936,16 @@ gl.uniform4fv(cur.u.uM[0],new Float32Array([].concat.apply([],MT.map(function(m)
 gl.uniform2fv(cur.u.uMh[0],new Float32Array([].concat.apply([],MT.map(function(m){return m.slice(4);}))));
 quad();
 gl.bindTexture(gl.TEXTURE_2D,rel.t);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-var af=gl.getExtension('EXT_texture_filter_anisotropic');if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);
+var af=gl.getExtension('EXT_texture_filter_anisotropic'),AF=af?Math.min(8,gl.getParameter(af.MAX_TEXTURE_MAX_ANISOTROPY_EXT)):1;if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,AF);
 
 /* the picture of real relief replaces the procedural bake when the package brings one */
 var RELB=[-20,18,80,44],RELK=0;
 if(img){var MX=gl.getParameter(gl.MAX_TEXTURE_SIZE);if(PH<=720)MX=Math.min(MX,/Mobi|Android/i.test(navigator.userAgent)?4096:MX);if(img.width>MX){var sc_=document.createElement('canvas');sc_.width=MX;sc_.height=Math.round(img.height*MX/img.width);sc_.getContext('2d').drawImage(img,0,0,sc_.width,sc_.height);img=sc_;}rel={t:gl.createTexture()};gl.bindTexture(gl.TEXTURE_2D,rel.t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);var bb=geo.relief.bbox;RELB=[bb[0],bb[1],bb[2]-bb[0],bb[3]-bb[1]];RELK=1;}
+  if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,AF);var bb=geo.relief.bbox;RELB=[bb[0],bb[1],bb[2]-bb[0],bb[3]-bb[1]];RELK=1;}
 var FADE=geo.fade||[24,28,47,50];
 /* 땅결 그림을 못 받으면 고른 회색 한 점(결 없음)으로 둔다 */
-var soilT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,soilT);if(soilI){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,soilI);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,4);}else{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);}
+var soilT=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,soilT);if(soilI){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,soilI);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(af)gl.texParameterf(gl.TEXTURE_2D,af.TEXTURE_MAX_ANISOTROPY_EXT,AF);}else{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([128,128,128,255]));gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);}
 
 /* ============================================================
    5 · TYPE  (drawn once to textures, so it is part of every canvas grab)
@@ -1164,12 +1164,15 @@ return render;
    7 · TRANSPORT
    ============================================================ */
 var RATE=1;/* 2026-12-29 웹 배포: 배속(1x/2x) — 전송 계층만 추가 */
+var showT=0;
 function tick(now){
   if(!playing||!renderFn)return;
   var a=window.__U3D_CLOCK?window.__U3D_CLOCK(clockT):null;   /* 나레이션이 나오는 동안은 audio.currentTime 이 영상의 시계다(player.js, 규격 A04) */
-  clockT=a!=null?a:clockT+Math.min(.1,Math.max(0,(now-lastNow)/1000))*RATE;lastNow=now;
+  var dt=Math.max(0,(now-lastNow)/1000);lastNow=now;clockT=a!=null?a:clockT+Math.min(.05,dt)*RATE;
+  /* 휴대폰의 audio.currentTime 은 몇 장씩 멎었다 한꺼번에 나아간다. 그림의 시각은 고르게 흐르며 소리를 따라가고, 0.25초 넘게 벌어지면 바로 맞춘다. 뒤로는 가지 않는다 */
+  var nx=showT+Math.min(.25,dt)*RATE,er=clockT-nx;showT=a==null||Math.abs(er)>.25?clockT:Math.max(showT,nx+er*Math.min(1,dt*4));
   if(clockT>=DUR){clockT=DUR;playing=false;}
-  renderFn(clockT);if(playing)requestAnimationFrame(tick);
+  renderFn(showT=Math.min(showT,DUR));if(playing)requestAnimationFrame(tick);
 }
 function toggle(){if(!renderFn)return;if(playing){playing=false;return;}if(clockT>=DUR)clockT=0;playing=true;lastNow=performance.now();requestAnimationFrame(tick);}
 function jump(t){if(!renderFn)return;clockT=clamp(t,0,DUR);if(!playing)renderFn(clockT);}
