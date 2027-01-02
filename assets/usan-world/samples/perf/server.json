@@ -1,0 +1,438 @@
+{
+ "about": "그래픽카드 없는 검사 서버의 소프트웨어 렌더러. 전과 후를 견주는 데만 쓴다",
+ "frames": 4,
+ "result": {
+  "mobile_low/rome/before": {
+   "ready": 4204,
+   "memMB": 48,
+   "gpu": null,
+   "tier": "low",
+   "size": "390x844",
+   "ms": [
+    175,
+    165,
+    150
+   ],
+   "avg": 163,
+   "calls": [
+    32,
+    27,
+    24
+   ],
+   "tris": [
+    222846,
+    239101,
+    84280
+   ],
+   "errors": []
+  },
+  "mobile_low/rome/after": {
+   "ready": 8995,
+   "memMB": 43,
+   "gpu": null,
+   "tier": "low",
+   "size": "390x844",
+   "ms": [
+    271,
+    262,
+    248
+   ],
+   "avg": 260,
+   "calls": [
+    56,
+    53,
+    47
+   ],
+   "tris": [
+    439559,
+    472621,
+    162979
+   ],
+   "errors": []
+  },
+  "mobile_low/sail/before": {
+   "ready": 2446,
+   "memMB": 47,
+   "gpu": null,
+   "tier": "low",
+   "size": "390x844",
+   "ms": [
+    212,
+    218,
+    234
+   ],
+   "avg": 221,
+   "calls": [
+    22,
+    22,
+    22
+   ],
+   "tris": [
+    169686,
+    168282,
+    169698
+   ],
+   "errors": []
+  },
+  "mobile_low/sail/after": {
+   "ready": 3640,
+   "memMB": 42,
+   "gpu": null,
+   "tier": "low",
+   "size": "390x844",
+   "ms": [
+    234,
+    242,
+    260
+   ],
+   "avg": 245,
+   "calls": [
+    36,
+    35,
+    36
+   ],
+   "tris": [
+    259361,
+    257817,
+    259373
+   ],
+   "errors": []
+  },
+  "mobile_low/hansan/before": {
+   "ready": 1830,
+   "memMB": 46,
+   "gpu": null,
+   "tier": "low",
+   "size": "390x844",
+   "ms": [
+    248,
+    201,
+    212
+   ],
+   "avg": 220,
+   "calls": [
+    48,
+    48,
+    47
+   ],
+   "tris": [
+    229489,
+    229589,
+    226239
+   ],
+   "errors": []
+  },
+  "mobile_low/hansan/after": {
+   "ready": 2073,
+   "memMB": 39,
+   "gpu": null,
+   "tier": "low",
+   "size": "390x844",
+   "ms": [
+    310,
+    241,
+    259
+   ],
+   "avg": 270,
+   "calls": [
+    81,
+    81,
+    80
+   ],
+   "tris": [
+    375307,
+    375407,
+    372057
+   ],
+   "errors": []
+  },
+  "mobile/rome/before": {
+   "ready": 4794,
+   "memMB": 51,
+   "gpu": null,
+   "tier": "medium",
+   "size": "488x1055",
+   "ms": [
+    436,
+    499,
+    418
+   ],
+   "avg": 451,
+   "calls": [
+    37,
+    35,
+    30
+   ],
+   "tris": [
+    594996,
+    1005653,
+    280264
+   ],
+   "errors": []
+  },
+  "mobile/rome/after": {
+   "ready": 5905,
+   "memMB": 51,
+   "gpu": null,
+   "tier": "medium",
+   "size": "488x1055",
+   "ms": [
+    594,
+    686,
+    508
+   ],
+   "avg": 596,
+   "calls": [
+    79,
+    83,
+    72
+   ],
+   "tris": [
+    1182978,
+    2004872,
+    554066
+   ],
+   "errors": []
+  },
+  "mobile/sail/before": {
+   "ready": 2284,
+   "memMB": 51,
+   "gpu": null,
+   "tier": "medium",
+   "size": "488x1055",
+   "ms": [
+    613,
+    627,
+    701
+   ],
+   "avg": 647,
+   "calls": [
+    22,
+    22,
+    22
+   ],
+   "tris": [
+    327212,
+    325064,
+    327232
+   ],
+   "errors": []
+  },
+  "mobile/sail/after": {
+   "ready": 2802,
+   "memMB": 51,
+   "gpu": null,
+   "tier": "medium",
+   "size": "488x1055",
+   "ms": [
+    736,
+    729,
+    812
+   ],
+   "avg": 759,
+   "calls": [
+    74,
+    72,
+    74
+   ],
+   "tris": [
+    618962,
+    616534,
+    618982
+   ],
+   "errors": []
+  },
+  "mobile/hansan/before": {
+   "ready": 2274,
+   "memMB": 50,
+   "gpu": null,
+   "tier": "medium",
+   "size": "488x1055",
+   "ms": [
+    690,
+    510,
+    605
+   ],
+   "avg": 602,
+   "calls": [
+    60,
+    60,
+    59
+   ],
+   "tris": [
+    420613,
+    420709,
+    414519
+   ],
+   "errors": []
+  },
+  "mobile/hansan/after": {
+   "ready": 2852,
+   "memMB": 48,
+   "gpu": null,
+   "tier": "medium",
+   "size": "488x1055",
+   "ms": [
+    908,
+    692,
+    817
+   ],
+   "avg": 806,
+   "calls": [
+    213,
+    213,
+    211
+   ],
+   "tris": [
+    980066,
+    980162,
+    967774
+   ],
+   "errors": []
+  },
+  "pc/rome/before": {
+   "ready": 11210,
+   "memMB": 128,
+   "gpu": null,
+   "tier": "high",
+   "size": "1440x900",
+   "ms": [
+    4516,
+    5845,
+    4223
+   ],
+   "avg": 4861,
+   "calls": [
+    40,
+    43,
+    37
+   ],
+   "tris": [
+    1431082,
+    2331113,
+    1123382
+   ],
+   "errors": []
+  },
+  "pc/rome/after": {
+   "ready": 11246,
+   "memMB": 116,
+   "gpu": null,
+   "tier": "high",
+   "size": "1440x900",
+   "ms": [
+    5184,
+    7050,
+    4492
+   ],
+   "avg": 5575,
+   "calls": [
+    86,
+    95,
+    83
+   ],
+   "tris": [
+    2854617,
+    4654895,
+    2239433
+   ],
+   "errors": []
+  },
+  "pc/sail/before": {
+   "ready": 9516,
+   "memMB": 128,
+   "gpu": null,
+   "tier": "high",
+   "size": "1440x900",
+   "ms": [
+    6217,
+    7031,
+    6729
+   ],
+   "avg": 6659,
+   "calls": [
+    22,
+    22,
+    22
+   ],
+   "tris": [
+    764016,
+    760884,
+    764048
+   ],
+   "errors": []
+  },
+  "pc/sail/after": {
+   "ready": 12250,
+   "memMB": 120,
+   "gpu": null,
+   "tier": "high",
+   "size": "1440x900",
+   "ms": [
+    6518,
+    7072,
+    7089
+   ],
+   "avg": 6893,
+   "calls": [
+    75,
+    75,
+    77
+   ],
+   "tris": [
+    1100935,
+    1097803,
+    1101247
+   ],
+   "errors": []
+  },
+  "pc/hansan/before": {
+   "ready": 8843,
+   "memMB": 128,
+   "gpu": null,
+   "tier": "high",
+   "size": "1440x900",
+   "ms": [
+    6803,
+    5388,
+    5866
+   ],
+   "avg": 6019,
+   "calls": [
+    78,
+    78,
+    78
+   ],
+   "tris": [
+    906201,
+    906297,
+    906305
+   ],
+   "errors": []
+  },
+  "pc/hansan/after": {
+   "ready": 11868,
+   "memMB": 109,
+   "gpu": null,
+   "tier": "high",
+   "size": "1440x900",
+   "ms": [
+    8806,
+    6682,
+    7665
+   ],
+   "avg": 7717,
+   "calls": [
+    286,
+    286,
+    286
+   ],
+   "tris": [
+    1651415,
+    1651511,
+    1651519
+   ],
+   "errors": []
+  }
+ }
+}
