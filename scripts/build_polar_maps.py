@@ -26,7 +26,7 @@ WHAT = {'sloop': 'sea', 'bark': 'sea', 'bark2': 'sea', 'held': 'sea', 'held2': '
 # One Earth 의 나라 칸. 해안에서 45km 안은 가까운 나라, 그 밖의 바다는 XZ(one-earth/SCHEMA.md). 남극 대륙과 빙붕은 AQ
 XZ = set('frozen dec93 feb94 leave farthest framnorth bartlett jesup lastseen beset-e south-e august abandon wreck-e patience launch freed hansson'.split())
 CC = {'vardo': 'NO', 'skjervoy': 'NO', 'godhavn': 'GL', 'dalrymple': 'GL', 'whalefish': 'GL', 'etah': 'GL', 'eagle': 'US', 'nome': 'US', 'chelyuskin': 'RU', 'hut': 'RU', 'flora': 'RU', 'grytviken': 'GS', 'haakon': 'GS', 'stromness-e': 'GS'}
-NOOE = set('death-f back bartlett2 ring colreturn start-am return-am sejong2 jangbogo2 southpole rescue'.split())
+NOOE = set('death-f back bartlett2 ring colreturn start-am return-am sejong2 jangbogo2 southpole rescue sink-e'.split())
 MON = 'January February March April May June July August September October November December'.split()
 
 
@@ -135,8 +135,8 @@ def build(key, refs):
             routes.append({'i': i, 'c': r['c'], 'll': L, 'k': [[r['t'][0], 0], [r['t'][1], 1]], 'u': [None, r['u']] if at == 'sea' else [r['u'], None], 'sea': round(1 - sum(on) / len(on), 2)})
         P = sorted([[j, p['at']] for j, p in enumerate(s['pins'])], key=lambda p: p[1]); note = lambda p, n: p['note'][n].replace('@DIST@', dist)
         pin = lambda p, n: {'name': tag(p['name'], p['c'], n), 'short': tag(p['name'], p['c'], n), 'yearTxt': when(p['d'], n), 'place': p['place'][n], 'exam': note(p, n)}
-        y = lambda n: one(str(s['year']), n)
-        eps.append({'no': si + 1, 'year': str(s['year']), 'tagYear': y(0), 'title': s['title'][0], 'labels': s['lab'], 'pins': [{'id': p['id'], 'n': j + 1, 'color': 'disp' if p['c'] == 'disputed' else 'est' if p['c'] == 'inferred' else 'main', 'certainty': p['c'], 'll': p['ll'], 'year': p['d'][:4], 'ref': p['ref'], **pin(p, 0)} for j, p in enumerate(s['pins'])], 'arrows': arrows})
+        y = lambda n: when(str(s['year']), n)
+        eps.append({'no': si + 1, 'year': str(s['year'])[-4:], 'tagYear': y(0), 'title': s['title'][0], 'labels': s['lab'], 'pins': [{'id': p['id'], 'n': j + 1, 'color': 'disp' if p['c'] == 'disputed' else 'est' if p['c'] == 'inferred' else 'main', 'certainty': p['c'], 'll': p['ll'], 'year': p['d'][:4], 'ref': p['ref'], **pin(p, 0)} for j, p in enumerate(s['pins'])], 'arrows': arrows})
         for n, l in enumerate(LANG): tr[l]['scenes'].append({'title': s['title'][n], 'tagYear': y(n), 'pins': [pin(p, n) for p in s['pins']]})
         st = [[p['at'], [when(p['d'], n) for n in range(5)], [note(p, n) for n in range(5)]] for p in s['pins']] + [[t, None, x] for t, _, x in s.get('steps', [])]; st.sort(key=lambda x: x[0])
         if st[0][0] > 3 and R: st[0][0] = 3 if st[0][0] < 9 else st[0][0]

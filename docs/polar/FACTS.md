@@ -17,7 +17,7 @@
 | 2 | 1904년의 자북극 | 1904년 | 70.520°N | 96.570°W | **[추정]** | [whoi-mag], [aina-mag] |
 | 3 | 콜본곶 | 1905년 8월 17일 | 68.900°N | 105.300°W | 대표 | [fram-gjoa] |
 | 3 | 포경선 찰스 핸슨호 | 1905년 8월 26일 | 70.750°N | 123.500°W | **[추정]** | [fram-gjoa] |
-| 3 | 킹포인트 | 1905년 9월 2일 | 69.110°N | 137.970°W | 대표 | [fram-gjoa], [ce-gjoa] |
+| 3 | 킹포인트 | 1905년 9월~1906년 3월 | 69.110°N | 137.970°W | 대표 | [fram-gjoa], [ce-gjoa] |
 | 4 | 이글시티의 전보 | 1905년 12월 | 64.790°N | 141.200°W | 확인 | [fram-gjoa], [princeton-nwp] |
 | 4 | 놈 | 1906년 8월 31일 | 64.500°N | 165.410°W | 확인 | [fram-gjoa] |
 
@@ -64,14 +64,14 @@
 
 | 장면 | 핀 | 때 | 위도 | 경도 | 구분 | 출처 |
 |---|---|---|---|---|---|---|
-| 1 | 에타 | 1908년 8월 | 78.320°N | 72.600°W | 대표 | [peary-book] |
-| 1 | 셰리던곶 | 1908년 9월 | 82.470°N | 61.500°W | 대표 | [snac-peary], [peary-book] |
+| 1 | 에타 | 1908년 8월 | 78.314°N | 72.610°W | 확인 | [wiki-etah], [peary-book] |
+| 1 | 셰리던곶 | 1908년 9월 | 82.475°N | 61.533°W | 확인 | [ca-sea], [snac-peary] |
 | 1 | 컬럼비아곶 | 1909년 2~3월 | 83.110°N | 69.960°W | 확인 | [snac-peary], [peary-book] |
 | 2 | 바틀릿이 돌아선 곳 | 1909년 4월 1일 | 87.783°N | 70.000°W | 대표 | [peary-book], [snac-peary] |
 | 2 | 캠프 제섭 | 1909년 4월 6일 | 89.950°N | 70.000°W | **[논쟁]** | [peary-book], [capitol], [wiki-peary], [dartmouth] |
-| 3 | 허버트의 재검토 | 1989년 | 89.127°N | 118.000°W | **[논쟁]** | [wiki-peary], [dartmouth] |
-| 3 | 너무 빠른 속도 | 1909년 4월 | 87.783°N | 70.000°W | **[논쟁]** | [aaj-peary] |
 | 3 | 컬럼비아곶 귀환 | 1909년 4월 23일 | 83.110°N | 69.960°W | 확인 | [snac-peary], [capitol], [peary-book] |
+| 3 | 너무 빠른 속도 | 1909년 4월 | 87.783°N | 70.000°W | **[논쟁]** | [aaj-peary] |
+| 3 | 허버트의 재검토 | 1989년 | 89.127°N | 118.000°W | **[논쟁]** | [wiki-peary], [dartmouth] |
 
 추정하거나 논쟁 중인 길: 2장면 피어리가 밝힌 길, 3장면 북극점에서 97km.
 
@@ -104,7 +104,7 @@
 | 1 | 표류의 가장 남쪽 | 1915년 2월 22일 | 77.000°S | 35.000°W | 대표 | [south], [rgs-sh] |
 | 2 | 겨울의 얼음 압력 | 1915년 8월 1일 | 72.433°S | 48.167°W | 확인 | [south] |
 | 2 | 배를 버리다 | 1915년 10월 27일 | 69.083°S | 51.500°W | 확인 | [south], [rgs-sh] |
-| 2 | 인듀어런스호가 잠든 곳 | 1915년 11월 21일 | 68.739°S | 52.330°W | 대표 | [devos], [jon-end] |
+| 2 | 배가 가라앉은 곳 | 1915년 11월 21일 | 68.658°S | 52.442°W | 대표 | [e22], [jon-end] |
 | 3 | 인내의 야영지 | 1915년 12월 29일 | 67.800°S | 52.300°W | **[추정]** | [south], [rgs-sh] |
 | 3 | 보트를 띄우다 | 1916년 4월 9일 | 61.950°S | 53.900°W | 대표 | [south], [devos] |
 | 3 | 엘리펀트섬 | 1916년 4월 15일 | 61.100°S | 54.650°W | 대표 | [devos], [rgs-sh] |
@@ -112,6 +112,7 @@
 | 4 | 킹호콘만 | 1916년 5월 10일 | 54.170°S | 37.400°W | 대표 | [cool-sh], [devos] |
 | 4 | 스트롬니스 포경 기지 | 1916년 5월 20일 | 54.160°S | 36.710°W | 확인 | [cool-sh] |
 | 4 | 22명 구조 | 1916년 8월 30일 | 61.020°S | 54.900°W | 대표 | [devos] |
+| 5 | 인듀어런스호가 잠든 곳 | 2022년 3월 5일 | 68.739°S | 52.330°W | 대표 | [devos], [e22] |
 
 추정하거나 논쟁 중인 길: 1장면 얼음 사이를 헤치며, 2장면 이름 없는 길, 3장면 얼음판의 표류, 3장면 보트 세 척, 4장면 제임스 케어드호의 항해, 4장면 옐초호.
 
@@ -124,7 +125,7 @@
 | 2 | 남극장보고과학기지 | 2014년 2월 12일 | 74.627°S | 164.238°E | 확인 | [comnap], [archives-kr], [busan] |
 | 3 | 세종기지 | 1988년 | 62.228°S | 58.789°W | 확인 | [comnap], [busan], [archives-kr] |
 | 3 | 장보고기지 | 2014년 | 74.627°S | 164.238°E | 확인 | [comnap], [busan], [archives-kr] |
-| 3 | 남극점 | 1911년 12월 14일 | 90.000°S | 165.000°E | 확인 | [lantz], [headland] |
+| 3 | 남극점 | 1911년~1912년 | 90.000°S | 165.000°E | 확인 | [lantz], [headland] |
 
 추정하거나 논쟁 중인 길: 1장면 건설선이 온 길, 2장면 쇄빙선 아라온호.
 
@@ -162,8 +163,12 @@
 - `farthest-note` [Nansen’s winter-hut record, Farthest North, Vol. II, p. 487](https://www.geology.19thcenturyscience.org/books/1897-Nansen-FarthestNorth/Vol-2/PDFpages/487.pdf)
 [farthest-svr]: https://www.geology.19thcenturyscience.org/books/1897-Nansen-FarthestNorth/Vol-2/PDFpages/663.pdf
 - `farthest-svr` [Sverdrup’s drift table, Farthest North, Vol. II, p. 663](https://www.geology.19thcenturyscience.org/books/1897-Nansen-FarthestNorth/Vol-2/PDFpages/663.pdf)
+[wiki-etah]: https://en.wikipedia.org/wiki/Etah,_Greenland
+- `wiki-etah` [Wikipedia, Etah, Greenland](https://en.wikipedia.org/wiki/Etah,_Greenland)
 [peary-book]: https://gutenberg.org/files/18975/18975-h/18975-h.htm
 - `peary-book` [Peary, The North Pole (1910)](https://gutenberg.org/files/18975/18975-h/18975-h.htm)
+[ca-sea]: https://laws-lois.justice.gc.ca/eng/regulations/SOR-85-872/page-3.html
+- `ca-sea` [Canada, Territorial Sea Geographical Coordinates (Area 7) Order, SOR/85-872](https://laws-lois.justice.gc.ca/eng/regulations/SOR-85-872/page-3.html)
 [snac-peary]: https://snaccooperative.org/view/50287818
 - `snac-peary` [SNAC, Peary Polar Expedition (1908–1909)](https://snaccooperative.org/view/50287818)
 [capitol]: https://www.visitthecapitol.gov/node/926
@@ -200,6 +205,8 @@
 - `cool-sh` [Cool Antarctica, Endurance voyage map and timeline](https://www.coolantarctica.com/Antarctica%20fact%20file/History/Ernest_Shackleton_map_time_line.php)
 [south]: https://gutenberg.org/files/5199/5199-h/5199-h.htm
 - `south` [Shackleton, South (1919)](https://gutenberg.org/files/5199/5199-h/5199-h.htm)
+[e22]: https://endurance22.org/?p=3787
+- `e22` [Endurance22, expedition presentation note (Worsley’s position 68°39′30″S 52°26′30″W)](https://endurance22.org/?p=3787)
 [jon-end]: https://www.cambridge.org/core/journals/journal-of-navigation/article/on-the-location-of-shackletons-vessel-endurance/5F1AD80B3445C2653F1C24EAD4B7460D/share/af04c02d4ebde51ac7addc3ea1fc34026f1a589c
 - `jon-end` [On the Location of Shackleton’s Vessel Endurance, Journal of Navigation](https://www.cambridge.org/core/journals/journal-of-navigation/article/on-the-location-of-shackletons-vessel-endurance/5F1AD80B3445C2653F1C24EAD4B7460D/share/af04c02d4ebde51ac7addc3ea1fc34026f1a589c)
 [comnap]: https://www.comnap.aq/s/Korea_Antarctic_Station_Catalogue_Aug2017.pdf

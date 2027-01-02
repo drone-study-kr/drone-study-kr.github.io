@@ -153,11 +153,11 @@
     "威廉王岛西北海域"
    ],
    "d": [
-    "북위 70도 5분, 서경 98도 23분. 두 배는 이듬해 여름에도 풀려나지 못했다.",
-    "70°5′N, 98°23′W. The ice did not release the two ships even the next summer.",
-    "北緯70度5分、西経98度23分。2隻は翌年の夏になっても抜け出せなかった。",
-    "北緯70度5分，西經98度23分。兩艘船到次年夏天仍未脫困。",
-    "北纬70度5分，西经98度23分。两艘船到次年夏天仍未脱困。"
+    "이날 얼음에 갇혔다고 쪽지에 적혀 있다. 북위 70도 5분, 서경 98도 23분이다.",
+    "The note says the ice closed around them on this day, at 70°5′N, 98°23′W.",
+    "この日に氷に閉ざされたと書き置きにある。北緯70度5分、西経98度23分。",
+    "字條記載當天被冰封住，位置為北緯70度5分、西經98度23分。",
+    "字条记载当天被冰封住，位置为北纬70度5分、西经98度23分。"
    ],
    "h": "assets/usan-world/polar/index.html?map=franklin&scene=2",
    "new": 1
@@ -233,11 +233,11 @@
     "威廉王岛西北岸"
    ],
    "d": [
-    "돌무더기에 쪽지를 남겼다. 탐험대의 마지막 글은 내일 백강으로 떠난다는 말로 끝난다. 1859년에 발견됐다.",
-    "They left a note in a cairn. It ends with the plan to start next day for Back’s Fish River. It was found in 1859.",
-    "石積みに書き置きを残した。最後は、明日バック川へ発つという言葉で終わる。1859年に見つかった。",
-    "他們在石堆中留下字條，結尾寫著明日前往巴克河。字條於1859年被發現。",
-    "他们在石堆中留下字条，结尾写着明日前往巴克河。字条于1859年被发现。"
+    "돌무더기에 쪽지를 남겼다. 탐험대의 마지막 글은 내일 백강으로 떠난다는 말로 끝난다.",
+    "They left a note in a cairn. It ends with the plan to start next day for Back’s Fish River.",
+    "石積みに書き置きを残した。最後は、明日バック川へ発つという言葉で終わる。",
+    "他們在石堆中留下字條，結尾寫著明日前往巴克河。",
+    "他们在石堆中留下字条，结尾写着明日前往巴克河。"
    ],
    "h": "assets/usan-world/polar/index.html?map=franklin&scene=3",
    "new": 1
@@ -1099,11 +1099,11 @@
     "金角"
    ],
    "y": [
-    "1905년 9월 2일",
-    "2 September 1905",
-    "1905年9月2日",
-    "1905年9月2日",
-    "1905年9月2日"
+    "1905년 9월~1906년 3월",
+    "September 1905–March 1906",
+    "1905年9月～1906年3月",
+    "1905年9月至1906年3月",
+    "1905年9月至1906年3月"
    ],
    "p": [
     "캐나다 유콘 북쪽 해안",
@@ -1164,13 +1164,13 @@
   },
   {
    "id": "polar-etah",
-   "lat": 78.32,
-   "lon": -72.6,
+   "lat": 78.314,
+   "lon": -72.61,
    "country": "GL",
    "category": "exploration",
    "year": 1908,
-   "source": "https://gutenberg.org/files/18975/18975-h/18975-h.htm",
-   "certainty": "approx",
+   "source": "https://en.wikipedia.org/wiki/Etah,_Greenland",
+   "certainty": "exact",
    "t": [
     "에타",
     "Etah",
@@ -1204,13 +1204,13 @@
   },
   {
    "id": "polar-sheridan",
-   "lat": 82.47,
-   "lon": -61.5,
+   "lat": 82.475,
+   "lon": -61.533,
    "country": "CA",
    "category": "exploration",
    "year": 1908,
-   "source": "https://snaccooperative.org/view/50287818",
-   "certainty": "approx",
+   "source": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-85-872/page-3.html",
+   "certainty": "exact",
    "t": [
     "셰리던곶",
     "Cape Sheridan",
@@ -2163,46 +2163,6 @@
    "new": 1
   },
   {
-   "id": "polar-wreck-e",
-   "lat": -68.739,
-   "lon": -52.33,
-   "country": "XZ",
-   "category": "exploration",
-   "year": 1915,
-   "source": "https://hgss.copernicus.org/articles/14/1/2023/",
-   "certainty": "approx",
-   "t": [
-    "인듀어런스호가 잠든 곳",
-    "Where the Endurance lies",
-    "エンデュアランス号の眠る場所",
-    "堅忍號沉沒處",
-    "坚忍号沉没处"
-   ],
-   "y": [
-    "1915년 11월 21일",
-    "21 November 1915",
-    "1915年11月21日",
-    "1915年11月21日",
-    "1915年11月21日"
-   ],
-   "p": [
-    "웨들해 바닥, 깊이 약 3,000m",
-    "Floor of the Weddell Sea, about 3,000 m deep",
-    "ウェッデル海の底、深さ約3,000m",
-    "威德爾海底，約3,000公尺深",
-    "威德尔海底，约3,000米深"
-   ],
-   "d": [
-    "2022년 3월 5일에 발견됐다. 선장 워슬리가 계산한 자리에서 9.4km 떨어져 있었다.",
-    "Found on 5 March 2022, 9.4 km from the position worked out by Captain Worsley.",
-    "2022年3月5日に発見された。船長ワースリーの計算した位置から9.4kmの所だった。",
-    "2022年3月5日被發現，距船長沃斯利推算的位置9.4公里。",
-    "2022年3月5日被发现，距船长沃斯利推算的位置9.4公里。"
-   ],
-   "h": "assets/usan-world/polar/index.html?map=endurance&scene=2",
-   "new": 1
-  },
-  {
    "id": "polar-caird",
    "lat": -61.09,
    "lon": -54.86,
@@ -2480,6 +2440,46 @@
     "2012年12月动工后启用，适合研究冰川、陨石与高层大气。"
    ],
    "h": "assets/usan-world/polar/index.html?map=korea&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-wreck-e",
+   "lat": -68.739,
+   "lon": -52.33,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 2022,
+   "source": "https://hgss.copernicus.org/articles/14/1/2023/",
+   "certainty": "approx",
+   "t": [
+    "인듀어런스호가 잠든 곳",
+    "Where the Endurance lies",
+    "エンデュアランス号の眠る場所",
+    "堅忍號沉沒處",
+    "坚忍号沉没处"
+   ],
+   "y": [
+    "2022년 3월 5일",
+    "5 March 2022",
+    "2022年3月5日",
+    "2022年3月5日",
+    "2022年3月5日"
+   ],
+   "p": [
+    "웨들해 바닥, 깊이 약 3,000m",
+    "Floor of the Weddell Sea, about 3,000 m deep",
+    "ウェッデル海の底、深さ約3,000m",
+    "威德爾海底，約3,000公尺深",
+    "威德尔海底，约3,000米深"
+   ],
+   "d": [
+    "2022년 3월 5일에 발견됐다. 선장 워슬리가 계산한 자리에서 9.4km 떨어져 있었다.",
+    "Found on 5 March 2022, 9.4 km from the position worked out by Captain Worsley.",
+    "2022年3月5日に発見された。船長ワースリーの計算した位置から9.4kmの所だった。",
+    "2022年3月5日被發現，距船長沃斯利推算的位置9.4公里。",
+    "2022年3月5日被发现，距船长沃斯利推算的位置9.4公里。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=5",
    "new": 1
   }
  ]
