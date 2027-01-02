@@ -1,0 +1,16 @@
+/* 우산노트 · USAN FPV ENGINE v1.0 — 듀얼 조이스틱과 [FPV ON/OFF] 안내의 모양. 색은 --ufpv-c(작품 색) 하나만 바꾼다
+   자리: 오른쪽 아래 서명(--usn-ws)과 조작 막대(--ufpv-bar) 위. 서명은 움직이지 않는다 */
+.ufpv-stick{position:absolute;z-index:4;width:124px;height:124px;border-radius:50%;bottom:calc(max(10px,env(safe-area-inset-bottom,0px)) + var(--ufpv-bar,40px));background:radial-gradient(circle,rgba(13,25,40,.20) 0 46%,rgba(13,25,40,.36) 100%);border:1.5px solid rgba(211,215,222,.36);touch-action:none;user-select:none;-webkit-user-select:none;transition:opacity .25s ease,visibility .25s}
+.ufpv-stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(211,215,222,.34);border:1.5px solid rgba(238,242,246,.62)}
+.ufpv-stick.on i{background:color-mix(in srgb,var(--ufpv-c,#46858C) 62%,transparent)}
+.ufpv-stick span{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-5px);white-space:nowrap;font-size:11.5px;font-weight:600;color:#EEF2F6;text-shadow:0 1px 3px rgba(5,14,24,.85)}
+.ufpv-l{left:calc(14px + env(safe-area-inset-left,0px))}.ufpv-r{right:calc(14px + env(safe-area-inset-right,0px))}
+.ufpv-stick.off{opacity:0;visibility:hidden;pointer-events:none}
+.ufpv-hint{position:absolute;z-index:6;left:50%;transform:translateX(-50%);min-height:46px;min-width:124px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(238,242,246,.55);background:rgba(13,25,40,.80);color:#F3F6F9;font:700 16px/1 inherit;font-family:inherit;letter-spacing:.02em;cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .9s ease,visibility .9s}
+.ufpv-hint.see{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .12s ease,visibility 0s}
+.ufpv-hint[aria-pressed=true]{background:color-mix(in srgb,var(--ufpv-c,#46858C) 72%,#0d1928)}
+.ufpv-vig,.ufpv-veil{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0}
+.ufpv-vig{background:radial-gradient(ellipse at center,rgba(5,10,16,0) 42%,rgba(5,10,16,.92) 92%)}
+.ufpv-veil{background:#060B12}
+@media (max-height:480px){.ufpv-stick{width:108px;height:108px}.ufpv-stick i{width:44px;height:44px;margin:-22px 0 0 -22px}}
+@media (prefers-reduced-motion:reduce){.ufpv-stick,.ufpv-hint,.ufpv-hint.see{transition:none}}
