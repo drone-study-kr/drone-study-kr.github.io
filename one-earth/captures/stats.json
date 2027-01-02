@@ -23,35 +23,35 @@
   },
   "angkor": {
    "draws": 2,
-   "tris": 252842
+   "tris": 59040
   },
   "machu": {
    "draws": 2,
-   "tris": 108152
+   "tris": 20074
   },
   "taihe": {
    "draws": 1,
-   "tris": 246686
+   "tris": 71004
   },
   "notredame": {
    "draws": 2,
-   "tris": 187008
+   "tris": 85354
   },
   "nautilus": {
    "draws": 2,
-   "tris": 177594
+   "tris": 46849
   },
   "petra": {
    "draws": 1,
-   "tris": 187000
+   "tris": 34514
   },
   "parthenon": {
    "draws": 2,
-   "tris": 179880
+   "tris": 52074
   },
   "greatwall": {
    "draws": 2,
-   "tris": 90234
+   "tris": 21706
   }
  }
 }
