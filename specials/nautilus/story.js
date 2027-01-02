@@ -62,7 +62,6 @@ S.work({
   preset: 'literature', path: new URL('story-path.json', me.src).href + '?v=1.0', scene: scene, after: after,
   fit: function (h) { return C.cl(1.35 / h, 1, 1.75); },
   engine: function () { var N = w.NAUTILUS; if (!N) return null; return { get ready() { return !!N.kit && document.body.classList.contains('ready'); }, get time() { return N.time; }, get playing() { return N.playing; }, get aspect() { return N.aspect; }, play: N.play, pause: N.pause,
-    redraw: function (now) { if (now) N.seek(N.time); else w.USHELL.dirty(); }, camera: N.cameraAt, subject: N.subAt, flow: N.flowAt, leg: function (t) { var L = N.legs; for (var i = 0; i < L.length; i++) if (t < L[i].end) return L[i]; return L[L.length - 1]; },
-    sounding: function () { return N.ambience.on; }, sound: function () { document.getElementById('sound').click(); } }; }
+    redraw: function (now) { if (now) N.seek(N.time); else w.USHELL.dirty(); }, camera: N.cameraAt, subject: N.subAt, flow: N.flowAt, leg: function (t) { var L = N.legs; for (var i = 0; i < L.length; i++) if (t < L[i].end) return L[i]; return L[L.length - 1]; } }; }
 });
 })(window);
