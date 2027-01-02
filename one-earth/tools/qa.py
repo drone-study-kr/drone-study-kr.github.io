@@ -2,7 +2,8 @@
 """One Earth 박물관 검사. 저장소 맨 위에서: python3 one-earth/tools/qa.py [--shots]   하나라도 어긋나면 1 로 끝난다
 세 화면(390×844 · 844×390 · 1440×900) × 5개국어에서 처음 화면, 카테고리 7개, 나라 창, 모형 카드, ⚙ 패널의 겹침 · 잘림 · 가로 넘침 · JS 오류 · 4xx 를 재고,
 실제 마우스와 터치로 두 방향 탐색, 확대, 모형 돌리기, 뒤로 가기를 해 본다. 524점의 카드와 79곳의 목록은 언어마다 모두 열어 본다. --shots 는 captures/ 의 그림도 다시 찍는다"""
-import functools, http.server, json, os, sys, threading
+import functools, http.server, io, json, os, sys, threading
+from PIL import Image
 from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); CAP = os.path.join(ROOT, 'one-earth/captures'); SHOT = '--shots' in sys.argv
 class Hd(http.server.SimpleHTTPRequestHandler):
@@ -24,6 +25,25 @@ def clean(r): return not r['o'] and not r['cut'] and not r['out'] and r['x'] <= 
 def why(r): return {k: r[k][:4] if isinstance(r[k], list) else r[k] for k in ('o', 'cut', 'out', 'x') if r[k] and r[k] != 0} or ''
 # 모든 카드와 나라 목록을 그리지 않고 차례로 열어 글이 넘치거나 겹치는 것을 센다
 EVERY = """async f=>{const g=eval('('+f+')'),B=[];document.getElementById('labels').style.display='none';let n=0;for(const x of OE.items){OE.open(x.id);const r=g();n++;const c=document.getElementById('cO'),t=i=>document.getElementById(i).textContent;const p=r.o;if(p.length||r.cut.length||r.out.length||r.x>0||!t('cT')||!t('cD')||!t('cG')||document.querySelector('#cB').scrollWidth>document.querySelector('#cB').clientWidth+1)B.push(x.id+': '+JSON.stringify([p,r.cut,r.out,r.x]))}OE.close();let m=0;for(const b of [...document.querySelectorAll('.land')].map(b=>b.dataset.c)){OE.land(b,'');const r=g();m++;const want=OE.items.filter(x=>x.country===b||(x.also||[]).includes(b)).length,have=document.querySelectorAll('#sL .it').length;if(r.cut.length||r.out.length||r.x>0||want!==have||r.o.length)B.push(b+': '+want+'/'+have+JSON.stringify([r.o,r.cut,r.out]))}OE.close();document.getElementById('labels').style.display='';return [n,m,B]}"""
+
+# 가독성: 이름표는 글자를 지운 화면의 바탕과 글자색의 명암비, 핀은 그린 화면과 지운 화면의 차이로 땅과의 명암비를 화소에서 잰다
+def lum(c): return sum(k * (v / 3294.6 if v <= 10.03 else ((v / 255 + .055) / 1.055) ** 2.4) for k, v in zip((.2126, .7152, .0722), c))
+def cr(a, b): return (max(a, b) + .05) / (min(a, b) + .05)
+VIEWS = (('아시아', 95, 28, 0), ('아프리카', 22, 24, 0), ('북극', -30, 70, 0), ('남북미', -80, 10, 0), ('이집트 가까이', 31, 27, .35), ('알프스 가까이', 9, 46, .3))
+LB = """()=>[...document.querySelectorAll('.lb')].filter(e=>!e.hidden&&getComputedStyle(e).display!=='none').map(e=>{const r=e.getBoundingClientRect();return {t:e.textContent,r:[r.left,r.top,r.right,r.bottom],c:[e,...e.children].map(x=>getComputedStyle(x).color.match(/[\\d.]+/g).slice(0,3).map(Number))}})"""
+PN = """()=>{const u=[...document.querySelectorAll('#top,#cats,#lands,.usn-gear,.usn-wm,#hint,.usn-find-b')].map(e=>e.getBoundingClientRect());return OE.items.filter(x=>!x.m).map(x=>{const v=OE.G.xyz(x.lon,x.lat),p=OE.G.project(v);return OE.G.horizon(v)>.3&&p[0]>8&&p[1]>8&&p[0]<innerWidth-8&&p[1]<innerHeight-8&&!u.some(r=>p[0]>r.left-8&&p[0]<r.right+8&&p[1]>r.top-8&&p[1]<r.bottom+8)?[x.id,...p]:0}).filter(Boolean)}"""
+def legible(pg):
+    W, H = pg.viewport_size['width'], pg.viewport_size['height']; im = lambda: Image.open(io.BytesIO(pg.screenshot())).convert('RGB'); lb, pn = [], []
+    for nm, lon, lat, d in VIEWS:
+        pg.evaluate('([a,b,c])=>{OE.G.fly({lon:a,lat:b,d:c||OE.G.home()},0)}', [lon, lat, d]); pg.wait_for_timeout(1500); L = pg.evaluate(LB); pg.evaluate("()=>{const s=document.createElement('style');s.id='tr';s.textContent='.lb,.lb *{color:transparent!important}';document.head.appendChild(s)}"); a = im()
+        for q in L:
+            x0, y0, x1, y1 = [round(v) for v in q['r']]
+            if x0 < 0 or y0 < 0 or x1 > W or y1 > H: continue
+            c = a.crop((x0 + 3, y0 + 3, x1 - 3, y1 - 3)); P = c.load(); v = sorted(lum(P[i, j]) for i in range(c.width) for j in range(c.height)); hi = v[int(len(v) * .97)]; lb.append((round(min(cr(lum(k), hi) for k in q['c']), 2), nm + ' ' + q['t']))
+        pg.evaluate("()=>{document.getElementById('tr').remove();document.getElementById('labels').style.visibility='hidden';OE.G.models.visible=false;OE.G.touch()}"); pg.wait_for_timeout(500); on = im().load(); PL = pg.evaluate(PN); pg.evaluate('()=>OE.G.showPins(()=>false)'); pg.wait_for_timeout(500); of = im().load(); pg.evaluate("()=>{OE.G.showPins(()=>true);document.getElementById('labels').style.visibility='';OE.G.models.visible=true;OE.G.touch()}")
+        for i, x, y in PL:
+            x, y = round(x), round(y); k = [(x + i2, y + j2) for i2 in range(-6, 7) for j2 in range(-6, 7)]; g = sum(lum(of[q]) for q in k) / len(k); pn.append((round(sorted((cr(lum(on[q]), g) for q in k if (q[0] - x) ** 2 + (q[1] - y) ** 2 <= 36), reverse=True)[5], 2), nm + ' ' + i))   # 점 하나가 아니라 띠로 보이는지 여섯째 화소로 본다
+    return sorted(lb), sorted(pn)
 
 with sync_playwright() as p:
     b = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
@@ -57,6 +77,15 @@ with sync_playwright() as p:
         pg = page(w, h, 'lang=ko&gfx=eco', touch, reduced_motion='reduce')
         for l in LANGS: pg.evaluate('l=>OE.lang(l)', l); pg.wait_for_timeout(400); r = pg.evaluate(EVERY, MEASURE); ok(f'{l} 카드 {r[0]}장 · 나라 목록 {r[1]}곳 모두: 빈칸 · 잘림 · 겹침 0', not r[2] and r[0] == pg.evaluate('OE.items.length'), r[2][:2])
         ok('언어를 바꾸며 모두 열어도 오류 0', not pg.errs, pg.errs[:3]); pg.context.close()
+
+    print('\n■ 컬러 지구본 스위치와 가독성'); KEY = 'usannote_oe_color_v1'; U = 'OE.G.tone()'
+    for w, h, touch in ((1440, 900, False), (390, 844, True), (844, 390, True)):
+        pg = page(w, h, 'lang=ko', touch); tag = f'{w}x{h}'; ok(f'{tag} 저장값이 없으면 다크 톤', pg.evaluate(f"{U}===0&&localStorage.getItem('{KEY}')===null&&!document.documentElement.classList.contains('oe-col')"))
+        pg.click('.usn-gear-b'); pg.wait_for_timeout(700); s = pg.locator('.oe-pan [role=switch]'); z = s.bounding_box(); ok('⚙ 안에 스위치는 하나, 꺼짐, 누르는 자리 44px 이상', s.count() == 1 and s.get_attribute('aria-checked') == 'false' and z['height'] >= 44, round(z['height'])); s.click(); pg.wait_for_timeout(1800); ok('누르면 켜짐: 컬러로 바뀌고 저장되며 패널은 그대로', pg.evaluate(f"{U}===1&&localStorage.getItem('{KEY}')==='1'") and s.get_attribute('aria-checked') == 'true' and pg.is_visible('.oe-pan'))
+        pg.reload(); pg.wait_for_function('window.OE&&OE.M.ready===12&&!document.getElementById("usLoader")', timeout=200000); rest(pg); ok('새로 열어도 컬러', pg.evaluate(f'{U}===1')); pg.wait_for_function('document.getElementById("hint").hidden', timeout=60000); pg.wait_for_timeout(400); shot(pg, tag + '-6-color.jpg')
+        pg.click('.usn-gear-b'); pg.wait_for_timeout(700); pg.locator('.oe-pan [role=switch]').click(); pg.wait_for_timeout(1800); ok('다시 누르면 다크 톤', pg.evaluate(f"{U}===0&&localStorage.getItem('{KEY}')==='0'")); ok('오류 0', not pg.errs, pg.errs[:3]); pg.context.close()
+        for v, nm in (('0', '다크'), ('1', '컬러')):
+            pg = page(w, h, 'lang=ko', touch, init=f"localStorage.setItem('{KEY}','{v}')", reduced_motion='reduce'); pg.wait_for_function('document.getElementById("hint").hidden', timeout=60000); a, q = legible(pg); ok(f'{tag} {nm}: 이름표 명암비 4.5 이상', a[0][0] >= 4.5, f'{len(a)}개, 가장 낮은 값 {a[0][0]} {a[0][1]}'); ok(f'{tag} {nm}: 핀과 땅의 명암비 3 이상', q[0][0] >= 3, f'{len(q)}개, 가장 낮은 값 {q[0][0]} {q[0][1]}'); pg.context.close()
 
     print('\n■ 그리는 횟수와 자리'); pg = page(1440, 900, 'lang=ko&perf=1'); s = pg.evaluate('OE.M.stats()'); ok('모형 12점이 모두 섰다', s['ready'] == 12 and not s['error'], s['error']); D = []
     for lon in range(-180, 180, 30): pg.evaluate("l=>{OE.G.fly({lon:l,lat:15,d:OE.G.home()},0)}", lon); pg.wait_for_timeout(700); D.append(pg.evaluate('[OE.G.stats.model,OE.G.stats.calls,OE.M.items.filter(e=>e.vis).length]'))

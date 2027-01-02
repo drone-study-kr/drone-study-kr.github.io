@@ -7,6 +7,9 @@
 (function () {
   'use strict';
   var w = window, d = document, root = d.documentElement, $ = function (i) { return d.getElementById(i); }, QS = new URLSearchParams(location.search), CLEAN = QS.get('clean') === '1', PERF = QS.get('perf') === '1', calm = matchMedia('(prefers-reduced-motion:reduce)').matches, LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
+  /* 지구본의 색: 저장한 값이 없으면 다크 톤, '1' 이면 위성 컬러 */
+  function color() { return store('usannote_oe_color_v1') === '1'; }
+  root.classList.toggle('oe-col', color());
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { } return null; }
   function norm(x) { x = String(x || '').replace(/_/g, '-').toLowerCase(); if (/^zh/.test(x)) return /tw|hk|mo|hant/.test(x) ? 'zh-TW' : 'zh-CN'; x = x.slice(0, 2); return LANGS.indexOf(x) >= 0 ? x : ''; }
   var lang = norm(QS.get('lang')) || norm(store('usan_lang')) || norm(navigator.language) || 'en', li = LANGS.indexOf(lang); root.lang = lang; if (CLEAN) root.classList.add('clean');
@@ -23,6 +26,7 @@
     exact: ['확인된 자리', 'confirmed site', '確認された場所', '已確認的位置', '已确认的位置'], approx: ['도시나 해역의 대표 자리', 'representative point for the area', '都市や海域の代表地点', '城市或海域的代表位置', '城市或海域的代表位置'], inferred: ['전승이나 연구로 추정한 자리', 'estimated from tradition or research', '伝承や研究による推定地', '依傳說或研究推定的位置', '依传说或研究推定的位置'],
     hintM: ['끌어서 돌리고, 두 손가락으로 확대합니다. 나라나 모형을 눌러 보세요', 'Drag to turn, pinch to zoom. Tap a country or a model', 'ドラッグで回し、ピンチで拡大。国や模型をタップしてください', '拖曳旋轉，雙指縮放。點選國家或模型', '拖动旋转，双指缩放。点选国家或模型'], hintPC: ['끌어서 돌리고, 휠로 확대합니다. 나라나 모형을 눌러 보세요', 'Drag to turn, scroll to zoom. Click a country or a model', 'ドラッグで回し、ホイールで拡大。国や模型をクリックしてください', '拖曳旋轉，滾輪縮放。點選國家或模型', '拖动旋转，滚轮缩放。点选国家或模型'],
     scene: ['3D 지구본. 방향키로 돌리고 + 와 - 로 확대합니다. 모든 항목은 나라 목록에서도 열 수 있습니다', '3D globe. Use the arrow keys to turn and + or - to zoom. Every entry can also be opened from the country list', '3D地球儀。矢印キーで回し、+ と - で拡大します。すべての項目は国の一覧からも開けます', '3D 地球儀。用方向鍵旋轉，按 + 或 - 縮放。所有項目也可從國家清單開啟', '3D 地球仪。用方向键旋转，按 + 或 - 缩放。所有项目也可从国家列表打开'],
+    color: ['컬러 지구본', 'Color globe', 'カラー地球儀', '彩色地球儀', '彩色地球仪'],
     gfx: ['그래픽', 'Graphics', '画質', '畫質', '画质'], auto: ['자동', 'Auto', '自動', '自動', '自动'], ultra: ['울트라', 'Ultra', 'ウルトラ', '極致', '极致'], std: ['표준', 'Standard', '標準', '標準', '标准'], eco: ['절약', 'Saver', '省電力', '省電', '省电'], lang: ['언어', 'Language', '言語', '語言', '语言'], pins: ['핀의 뜻', 'What the pins mean', 'ピンの意味', '圖釘的意義', '图钉的含义'], solid: ['확인된 자리, 대표 자리', 'Confirmed or representative point', '確認された場所・代表地点', '已確認或代表位置', '已确认或代表位置'], hollow: ['추정한 자리', 'Estimated point', '推定地', '推定位置', '推定位置'], whole: ['지구 전체 보기', 'See the whole globe', '地球全体を見る', '檢視整個地球', '查看整个地球'], full: ['전체화면', 'Full screen', '全画面', '全螢幕', '全屏'],
     border: ['국경은 지금의 나라 기준이며 Natural Earth 자료입니다.', 'Borders show present-day countries (Natural Earth).', '国境は現在の国を示します(Natural Earth)。', '國界以現今國家為準（Natural Earth）。', '国界以现今国家为准（Natural Earth）。'],
     nogl: ['이 기기에서는 3D 지구본을 그릴 수 없어 나라 목록을 보여 드립니다.', 'This device cannot draw the 3D globe, so here is the list of countries.', 'この端末では3D地球儀を表示できないため、国の一覧を表示します。', '此裝置無法顯示 3D 地球儀，以下為國家清單。', '此设备无法显示 3D 地球仪，以下为国家列表。'], fail: ['자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.', 'The data could not be loaded. Please refresh in a moment.', 'データを読み込めませんでした。少し待って再読み込みしてください。', '無法載入資料，請稍後重新整理。', '无法加载资料，请稍后刷新。']
@@ -45,7 +49,7 @@
   function start(world) {
     var coarse = matchMedia('(pointer:coarse)').matches, mobile = coarse || Math.min(innerWidth, innerHeight) < 500, GF = { ultra: 3, std: 2, eco: 1 }, gfx = GF[QS.get('gfx')] ? QS.get('gfx') : 'auto', tier = GF[gfx] || (mobile ? 2 : 3), canvas = $('gl'), G = null, M = null, hud = null, pan = null;
     var S = { cat: CAT[QS.get('cat')] ? QS.get('cat') : '', land: null, sub: '', near: null, item: null, list: [] };   /* land: 연 나라, sub: 창 안의 칩, near: 한곳에 모인 항목, item: 연 카드, list: 이전 · 다음이 도는 차례 */
-    try { G = w.OE_GLOBE({ canvas: canvas, world: world, mobile: mobile, calm: calm, free: free }); } catch (e) { console.warn('one-earth webgl: ' + e.message); }
+    try { G = w.OE_GLOBE({ canvas: canvas, world: world, mobile: mobile, calm: calm, free: free, color: color() }); } catch (e) { console.warn('one-earth webgl: ' + e.message); }
     chips(); wire(); words();
     if (!G) { root.classList.add('nogl'); $('fail').hidden = false; $('fail').firstElementChild.textContent = t('nogl'); gear(); sign(); root.classList.add('ready'); deep(); return; }
 
@@ -175,7 +179,9 @@
     function gear() { if (CLEAN || !w.USN_GEAR || pan) return; pan = el('div', 'oe-pan'); panel(); hud = w.USN_GEAR({ host: d.body, panel: pan, outside: true, find: true }); hud.show(); }
     function panel() {
       if (!pan) return; pan.textContent = ''; function go(k, f) { var b = el('button', 'oe-go', t(k)); b.type = 'button'; b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'); b.onclick = function () { if (hud) hud.fold(); f(); }; pan.appendChild(b); } function row(k) { var r = el('div', 'oe-row'); r.appendChild(el('b', '', t(k))); pan.appendChild(r); return r; } function seg(r, L) { var s = el('div', 'oe-seg'); L.forEach(function (q) { var b = el('button', '', q[0]); b.type = 'button'; b.setAttribute('aria-pressed', String(q[1])); if (q[3]) b.lang = q[3]; b.onclick = q[2]; s.appendChild(b); }); r.appendChild(s); }
-      if (G) { go('whole', function () { closeAll(); G.fly({ d: G.home(), pitch: 0, head: 0 }); }); if (d.fullscreenEnabled) go('full', function () { if (d.fullscreenElement) d.exitFullscreen(); else root.requestFullscreen().catch(function () { }); }); var r = row('pins'); [['', 'solid'], ['h', 'hollow']].forEach(function (q) { var p = el('p'); p.appendChild(el('i', q[0])); p.appendChild(d.createTextNode(t(q[1]))); r.appendChild(p); }); r.appendChild(el('p', '', t('border'))); seg(row('gfx'), ['auto', 'ultra', 'std', 'eco'].map(function (g) { return [t(g), gfx === g, function () { gfx = g; tier = GF[g] || (mobile ? 2 : 3); resize(true); panel(); }]; })); }
+      if (G) { go('whole', function () { closeAll(); G.fly({ d: G.home(), pitch: 0, head: 0 }); }); if (d.fullscreenEnabled) go('full', function () { if (d.fullscreenElement) d.exitFullscreen(); else root.requestFullscreen().catch(function () { }); });
+      if (G) { var on = color(), sw = el('button', 'oe-sw'), tx = el('small'); sw.type = 'button'; sw.setAttribute('role', 'switch'); sw.appendChild(el('span', '', t('color'))); sw.appendChild(tx); sw.appendChild(el('i')); var put = function () { sw.setAttribute('aria-checked', String(on)); tx.textContent = on ? 'ON' : 'OFF'; }; put(); tx.setAttribute('aria-hidden', 'true'); sw.onclick = function () { on = !on; store('usannote_oe_color_v1', on ? '1' : '0'); G.color(on); root.classList.toggle('oe-col', on); put(); }; pan.appendChild(sw); }
+      var r = row('pins'); [['', 'solid'], ['h', 'hollow']].forEach(function (q) { var p = el('p'); p.appendChild(el('i', q[0])); p.appendChild(d.createTextNode(t(q[1]))); r.appendChild(p); }); r.appendChild(el('p', '', t('border'))); seg(row('gfx'), ['auto', 'ultra', 'std', 'eco'].map(function (g) { return [t(g), gfx === g, function () { gfx = g; tier = GF[g] || (mobile ? 2 : 3); resize(true); panel(); }]; })); }
       seg(row('lang'), ['한국어', 'English', '日本語', '繁體中文', '简体中文'].map(function (n, i) { return [n, li === i, function () { setLang(LANGS[i]); }, LANGS[i]]; }));
     }
     function sign() { var u = d.querySelector('.usn-wm .usn-umb'); if (w.UsanLogoLive) w.UsanLogoLive.mount(u, { bare: true }); }
