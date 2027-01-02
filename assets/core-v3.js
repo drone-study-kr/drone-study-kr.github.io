@@ -13899,7 +13899,7 @@ function mvSolve(P){
    지금 보여 주는 점(P)이 머리글에 닿으면 더 올리지 않고 조금 물러난다(거리 1.35배까지). 그래도 비킬 수 없으면 처음 구도를 그대로 쓴다 */
 function mvClear(cam,P){
   var p=state.pad, H=state.H, W=state.W, lim=H-p.b-34, pins=((SCENES[state.cur]||{}).pins||[]).filter(function(q){ return q.ll; }).map(function(q){ return uvec(q.ll[0],q.ll[1]); }), c={lon:cam.lon,lat:cam.lat,dist:cam.dist}, n;
-  if(!mv()||p.b<24||H<320||!pins.length) return cam;
+  if(!mv()||p.b<24||H<320||innerHeight<480||!pins.length) return cam;   /* 낮은 가로 화면은 처음 구도 그대로. 새 지도 화면(S40)은 여기서도 지도가 커서 화면 높이로 가린다 */
   function low(v){ var y=0; pins.forEach(function(u){ var o=mvPt(u,v); if(o.z>1/v.dist+.02&&o.x>W*.06&&o.x<W*.94&&o.y>lim&&o.y<H+6) y=Math.max(y,o.y-lim); }); return y; }
   for(n=0;n<18;n++){ var d=low(c); if(d<=0) return c; var top=1e9; P.forEach(function(u){ var o=mvPt(u,c); if(o.z>1/c.dist+.02) top=Math.min(top,o.y); });
     d=Math.min(d+2,top-p.t-18); if(d<1){ c.dist=1+(c.dist-1)*1.05; if(c.dist-1>(cam.dist-1)*1.35) return cam; continue; } c.lat=clamp(c.lat-d/(FT*state.VH/2/(c.dist-1)*RAD),-75,75); if(Math.abs(c.lat-cam.lat)>(cam.dist>2.4?24:12)) return cam; }
@@ -13959,7 +13959,7 @@ var MV2API={
   /* 재생 단계: k 지금 말하는 핀(-1 이면 전체) · box 볼 곳(null 이면 음성이 이끄는 곳) · riv 밝힐 강 */
   focus:function(k,box,riv){ state.fk=k; state.look=box||null; state.voice=!box; state.friv=riv||null; if(k>=0) state.stage=clamp(k,0,Math.max(0,mvN()-1)); else if(box&&state.view!=='all'&&!(window.USAN_STAGE&&USAN_STAGE.on(state.cur))) state.stage=Math.max(0,mvN()-1);
     if(state.mode==='3d'&&mv()){ mvClasses(); mvMeasure(); mvReplace=true; mvUpdateOverlay(); mvReplace=true; if(state.view==='auto'&&!state.camFree) mvAim(false); } else if(state.mode==='3d'&&!state.userCam) focusScene(state.cur,false,true); state.dirty=true; state.animUntil=nowMs()+6000; },
-  pad:function(p){ if(STEP&&state.H>8&&state.H<320&&!root.classList.contains('ux-land')) p={t:p.t,r:p.r,b:Math.min(p.b,30),l:p.l}; /* 낮은 화면은 자막 뒤까지 쓴다 */ var o=state.pad; if(o.t!==p.t||o.r!==p.r||o.b!==p.b||o.l!==p.l){ state.pad=p; if(state.mode==='3d'){ mvLayoutOverlay(); var A_=state.aimTo; if(mv()&&!state.pin&&A_&&state.aimAt===state.cur&&p.b>(state.aimB||0)+30&&Math.abs(state.tlon-A_[0])<.05&&Math.abs(state.tlat-A_[1])<.05&&Math.abs(state.tdist-A_[2])<.005) mvAim(false); } } },   /* 첫 구도는 자막 높이를 재기 전에 잡힌다. 잰 뒤, 사람이 아직 지도를 움직이지 않았을 때만 한 번 다시 맞춘다 */
+  pad:function(p){ if(STEP&&state.H>8&&state.H<320&&!root.classList.contains('ux-land')) p={t:p.t,r:p.r,b:Math.min(p.b,30),l:p.l}; /* 낮은 화면은 자막 뒤까지 쓴다 */ var o=state.pad; if(o.t!==p.t||o.r!==p.r||o.b!==p.b||o.l!==p.l){ state.pad=p; if(state.mode==='3d'){ mvLayoutOverlay(); var A_=state.aimTo; if(mv()&&innerHeight>=480&&!state.pin&&A_&&state.aimAt===state.cur&&p.b>(state.aimB||0)+30&&Math.abs(state.tlon-A_[0])<.05&&Math.abs(state.tlat-A_[1])<.05&&Math.abs(state.tdist-A_[2])<.005) mvAim(false); } } },   /* 첫 구도는 자막 높이를 재기 전에 잡힌다. 잰 뒤, 사람이 아직 지도를 움직이지 않았을 때만 한 번 다시 맞춘다 */
   keep:function(fn){ state.keep=fn||null; },
   /* 장면 크로스페이드용: 지금 목표 구도로 바로 옮겨 한 장 그린다. 사용자가 자동 카메라를 껐으면 시점은 그대로 둔다 */
   cut:function(){ if(state.mode!=='3d') return; if(!state.camFree||exploring()){ if(mv()||stFollow(state.cur)) mvAim(true); else focusScene(state.cur,true,true); } mvReplace=true; state.dirty=true; state.overlayDirty=true; paintNow(); },
