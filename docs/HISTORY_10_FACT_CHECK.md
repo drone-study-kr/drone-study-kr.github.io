@@ -6,6 +6,7 @@
 - **[추정]**: 연대·병력·위치·경로가 확정되지 않아 JSON에 `certainty: "estimated"`와 출처를 함께 적은 것.
 - 출처 끝의 `웹 확인`은 이번 작업에서 검색 결과로 내용을 본 것, `문헌`은 원문을 이번에 다시 펴 보지 않고 서지만 적은 것입니다. **`문헌`은 공개 전에 사람의 대조가 필요합니다.**
 - 길은 지도에 보이기 위해 단순하게 그린 것입니다. 해안선 검사는 현재 해안선(Natural Earth 1:10m)이 기준이며, 고대의 해안선은 다를 수 있습니다.
+- 강(`river`), 배를 육지로 옮긴 길(`portage`), 호수(`lake`, 지금은 사라진 텍스코코호 포함), 배다리(`bridge`), 운하(`canal`), 자료에서 막혀 보이는 좁은 해협(`strait`)은 해안선 검사에서 빼고 편마다 건수를 셉니다.
 
 | 편 | 장면 | 경로 | 동시 경로(최대) | [추정] | 수정 |
 |---|---:|---:|---:|---:|---:|
@@ -18,6 +19,7 @@
 | 7. 임진왜란 7년 — 부산에서 노량까지 | 8 | 26 | 2 | 20 | 4 |
 | 8. 미국 남북전쟁 — 섬터 요새에서 애퍼매틱스까지 | 8 | 25 | 2 | 9 | 4 |
 | 9. 마르코 폴로와 정화 — 같은 바다, 다른 배 | 9 | 28 | 2 | 70 | 4 |
+| 10. 아스테카와 잉카 — 두 제국이 겪은 침략 | 8 | 25 | 2 | 28 | 4 |
 
 ## 1. 한니발 전쟁 — 알프스에서 자마까지 · Hannibal’s War — From the Alps to Zama · ハンニバル戦争 — アルプスからザマまで · 漢尼拔戰爭 — 從阿爾卑斯山到扎馬 · 汉尼拔战争 — 从阿尔卑斯山到扎马
 
@@ -828,3 +830,92 @@
 6. 갈레 삼언어 비문(1409년, 콜롬보 국립박물관) — 문헌
 7. 馬歡, 『瀛涯勝覽』; J. V. G. Mills 옮김 (1970) — 문헌
 8. R. Finlay, How Not to (Re)Write World History: Gavin Menzies and the Chinese Discovery of America, Journal of World History 15(2) (2004) — 문헌
+
+## 10. 아스테카와 잉카 — 두 제국이 겪은 침략 · Aztecs and Incas — The Invasion of Two Empires · アステカとインカ — 二つの帝国への侵略 · 阿茲特克與印加 — 兩個帝國遭受的入侵 · 阿兹特克与印加 — 两个帝国遭受的入侵
+
+### 수정 · Corrections
+
+**10-1** [4] [5]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 아스테카 사람들은 코르테스를 돌아온 신 케찰코아틀로 믿었다. | 코르테스 자신의 편지에는 그런 말이 없다. 정복 뒤 수십 년이 지나 글로 나온 이야기여서 지도에 넣지 않는다. |
+| English | The Aztecs believed Cortés was the returning god Quetzalcoatl. | Cortés’ own letters say nothing of the kind. The story was written down decades after the conquest, so the map omits it. |
+| 日本語 | アステカの人々はコルテスを帰還した神ケツァルコアトルと信じた。 | コルテス自身の書簡にそのような話はない。征服から数十年後に書かれた話なので、地図には載せない。 |
+| 繁體中文 | 阿茲特克人相信科爾特斯是歸來的神明羽蛇神。 | 科爾特斯本人的信件並無此說。這是征服數十年後才見諸文字的故事，故不收入本圖。 |
+| 简体中文 | 阿兹特克人相信科尔特斯是归来的神明羽蛇神。 | 科尔特斯本人的信件并无此说。这是征服数十年后才见诸文字的故事，故不收入本图。 |
+
+**10-2** [6] [7]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 코르테스는 돌아갈 수 없도록 배를 불태웠다. | 불태운 것이 아니라 뭍에 올리거나 가라앉혀 못 쓰게 했다. 돛과 쇠붙이는 떼어 두었고, 불탄 배는 그리지 않는다. |
+| English | Cortés burned his ships so no one could turn back. | They were run aground or scuttled, not burned, and their fittings were kept. The map shows no burning ships. |
+| 日本語 | コルテスは引き返せないよう船を焼き払った。 | 焼いたのではなく、浅瀬に乗り上げさせるか沈めて使えなくした。帆や金具は取り外して残した。燃える船は描かない。 |
+| 繁體中文 | 科爾特斯燒毀船隻以斷退路。 | 船隻並非焚毀，而是擱淺或鑿沉，帆具與鐵件則拆下保留。本圖不繪燃燒的船。 |
+| 简体中文 | 科尔特斯烧毁船只以断退路。 | 船只并非焚毁，而是搁浅或凿沉，帆具与铁件则拆下保留。本图不绘燃烧的船。 |
+
+**10-3** [9] [8]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 아타우알파는 1533년 8월 29일에 처형됐다. | 오래 쓰인 8월 29일은 잘못이고, 당시 문서를 따른 날짜는 7월 26일이다. |
+| English | Atahualpa was executed on 29 August 1533. | The long-repeated August date is wrong. Documents of the time point to 26 July. |
+| 日本語 | アタワルパは1533年八月二十九日に処刑された。 | 長く使われてきた八月二十九日は誤りで、当時の文書による日付は七月二十六日である。 |
+| 繁體中文 | 阿塔瓦爾帕於1533年8月29日被處決。 | 流傳已久的8月29日有誤，依當時文件應為7月26日。 |
+| 简体中文 | 阿塔瓦尔帕于1533年8月29日被处决。 | 流传已久的8月29日有误，依当时文件应为7月26日。 |
+
+**10-4** [추정] [3] [6]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 몇백 명의 에스파냐 병사만으로 두 제국이 무너졌다. | 테노치티틀란을 친 사람의 99% 이상이 틀락스칼라 등 원주민 동맹군이었다. 잉카에서는 내전과 역병이 앞서 있었다. 장면마다 동맹군을 함께 적는다. |
+| English | A few hundred Spaniards alone brought down both empires. | More than 99% of the attackers of Tenochtitlan were Indigenous allies such as the Tlaxcalans. In Peru, civil war and epidemic came first. Each scene names the allies. |
+| 日本語 | 数百人のスペイン兵だけで二つの帝国が倒れた。 | テノチティトランを攻めた者の99%以上はトラスカラなど先住民の同盟軍だった。インカでは内戦と疫病が先にあった。場面ごとに同盟軍を記す。 |
+| 繁體中文 | 僅憑數百名西班牙士兵便推翻了兩個帝國。 | 進攻特諾奇提特蘭的人中逾99%是特拉斯卡拉等原住民盟軍，印加則先有內戰與疫病。各場景均註明盟軍。 |
+| 简体中文 | 仅凭数百名西班牙士兵便推翻了两个帝国。 | 进攻特诺奇提特兰的人中逾99%是特拉斯卡拉等原住民盟军，印加则先有内战与疫病。各场景均注明盟军。 |
+
+### [추정] · Estimated
+
+| 종류 | 항목 (ko / en / ja / zh-TW / zh-CN) | 값 | 출처 |
+|---|---|---|---|
+| 위치 | 가요섬 / Isla del Gallo / ガジョ島 / 加約島 / 加约岛 | -78.65, 1.97 | [10] |
+| 위치 | 코아케 / Coaque / コアケ / 科阿克 / 科阿克 | -80.08, 0.01 | [10] |
+| 위치 | 산미겔 / San Miguel / サン・ミゲル / 聖米格爾 / 圣米格尔 | -80.69, -4.9 | [10] |
+| 수치 | 병사(베르날 디아스) / Soldiers (Bernal Díaz) / 兵士(ベルナル・ディアス) / 士兵（貝爾納爾·迪亞斯） / 士兵（贝尔纳尔·迪亚斯） | 508명 | [1] |
+| 경로 | 코르테스의 원정대 / Cortés’ expedition / コルテスの遠征隊 / 科爾特斯遠征隊 / 科尔特斯远征队 | 아바나 → 코수멜섬 | [1] |
+| 연대 | 오툼바 / Otumba / オトゥンバ / 奧通巴 / 奥通巴 | AD 1520.7 | [1] |
+| 경로 | 나르바에스의 부대 / Narváez’s force / ナルバエスの部隊 / 納瓦埃斯的部隊 / 纳瓦埃斯的部队 | 산티아고데쿠바 → 산후안데울루아 | [1] |
+| 수치 | 공격군 가운데 에스파냐 사람(이보다 적음) / Spaniards among the attackers (less than this) / 攻撃側に占めるスペイン人(これ未満) / 攻城方中的西班牙人（低於此數） / 攻城方中的西班牙人（低于此数） | 1% | [3] |
+| 연대 | 가요섬 / Isla del Gallo / ガジョ島 / 加約島 / 加约岛 | AD 1527 | [10] |
+| 연대 | 툼베스 / Tumbes / トゥンベス / 通貝斯 / 通贝斯 | AD 1528 | [10] |
+| 연대 | 코아케 / Coaque / コアケ / 科阿克 / 科阿克 | AD 1531 | [10] |
+| 연대 | 푸나섬 / Puná Island / プナ島 / 普納島 / 普纳岛 | AD 1531 | [10] |
+| 경로 | 피사로의 원정대 / Pizarro’s expedition / ピサロの遠征隊 / 皮薩羅遠征隊 / 皮萨罗远征队 | 파나마 → 툼베스 | [10] |
+| 경로 | 피사로의 원정대 / Pizarro’s expedition / ピサロの遠征隊 / 皮薩羅遠征隊 / 皮萨罗远征队 | 파나마 → 코아케 | [10] |
+| 경로 | 피사로의 원정대 / Pizarro’s expedition / ピサロの遠征隊 / 皮薩羅遠征隊 / 皮萨罗远征队 | 코아케 → 툼베스 | [10] |
+| 연대 | 툼베스 / Tumbes / トゥンベス / 通貝斯 / 通贝斯 | AD 1532.5 | [10] |
+| 연대 | 산미겔 / San Miguel / サン・ミゲル / 聖米格爾 / 圣米格尔 | AD 1532.7 | [10] |
+| 연대 | 우아마추코 / Huamachuco / ワマチューコ / 瓦馬丘科 / 瓦马丘科 | AD 1532 | [10] |
+| 경로 | 아타우알파의 군대 / Atahualpa’s army / アタワルパの軍 / 阿塔瓦爾帕的軍隊 / 阿塔瓦尔帕的军队 | 키토 → 우아마추코 | [10] |
+| 경로 | 피사로의 원정대 / Pizarro’s expedition / ピサロの遠征隊 / 皮薩羅遠征隊 / 皮萨罗远征队 | 툼베스 → 산미겔 | [10] |
+| 경로 | 피사로의 원정대 / Pizarro’s expedition / ピサロの遠征隊 / 皮薩羅遠征隊 / 皮萨罗远征队 | 산미겔 → 카하마르카 | [10] |
+| 경로 | 피사로의 원정대 / Pizarro’s expedition / ピサロの遠征隊 / 皮薩羅遠征隊 / 皮萨罗远征队 | 카하마르카 → 하우하 | [10] |
+| 경로 | 피사로의 원정대 / Pizarro’s expedition / ピサロの遠征隊 / 皮薩羅遠征隊 / 皮萨罗远征队 | 하우하 → 쿠스코 | [10] |
+| 연대 | 오얀타이탐보 / Ollantaytambo / オリャンタイタンボ / 奧揚泰坦博 / 奥扬泰坦博 | AD 1537.1 | [10] |
+| 경로 | 피사로의 원정대 / Pizarro’s expedition / ピサロの遠征隊 / 皮薩羅遠征隊 / 皮萨罗远征队 | 쿠스코 → 리마 | [10] |
+| 경로 | 망코 잉카의 군대 / Manco Inca’s army / マンコ・インカの軍 / 曼科·印加的軍隊 / 曼科·印加的军队 | 오얀타이탐보 → 빌카밤바 | [10] |
+| 경로 | 톨레도 부왕의 군대 / Viceroy Toledo’s army / トレド副王の軍 / 托萊多總督的軍隊 / 托莱多总督的军队 | 쿠스코 → 빌카밤바 | [10] |
+
+### 출처 · Sources
+
+1. Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España; H. Cortés, Cartas de relación — 문헌
+2. 1519년 코르테스의 배 11척을 적은 논문 <https://core.ac.uk/download/10128247.pdf> — 웹 확인
+3. OUPblog, The three greatest myths of the Fall of Tenochtitlán <https://blog.oup.com/2021/08/the-three-greatest-myths-of-the-fall-of-tenochtitlan/> — 웹 확인
+4. JSTOR Daily, The Mexica Didn’t Believe the Conquistadors Were Gods(C. Townsend의 연구 소개) <https://daily.jstor.org/the-mexica-didnt-believe-the-conquistadors-were-gods> — 웹 확인
+5. History.com, 모테쿠소마와 코르테스의 만남에 관한 네 가지 오해(M. Restall 인터뷰) <https://www.history.com/articles/montezuma-cortez-encounter-myths> — 웹 확인
+6. M. Restall, Seven Myths of the Spanish Conquest (2003) <https://academic.oup.com/book/47849> — 웹 확인
+7. PBS Conquistadors, Cortés — 배를 가라앉힌 일 <https://www.pbs.org/conquistadors/cortes/cortes_d00.html> — 웹 확인
+8. World History Encyclopedia, Atahualpa <https://www.worldhistory.org/Atahualpa/> — 웹 확인
+9. History Today, The Murder of an Emperor <https://www.historytoday.com/node/56066> — 웹 확인
+10. J. Hemming, The Conquest of the Incas (1970) — 문헌
