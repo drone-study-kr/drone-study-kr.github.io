@@ -1,0 +1,15 @@
+{
+ "_": "초크포인트 넷. hormuz · suez · malacca 의 이름, 좌표, 통행량, 글은 oil.json(유가 편)에서 읽고 여기에는 다시 적지 않는다. since = 이 해부터 지도에 나타난다(운하가 열린 해). panama 는 유가 편에 없어 이 편에서 더한 것이며 단위와 뜻은 같다(하루 100만 배럴, EIA 추정값, 회계연도 10월 ~ 다음 해 9월)",
+ "points": [
+  {"id": "suez", "from": "oil", "since": "1869-11"},
+  {"id": "hormuz", "from": "oil", "since": ""},
+  {"id": "malacca", "from": "oil", "since": ""},
+  {"id": "panama", "since": "1914-08", "lat": 9.1, "lon": -79.7, "certainty": "approx", "d": 0.5,
+   "name": ["파나마 운하", "Panama Canal", "パナマ運河", "巴拿馬運河", "巴拿马运河"], "short": ["파나마", "Panama", "パナマ", "巴拿馬", "巴拿马"],
+   "periods": ["FY2020", "FY2021", "FY2022", "FY2023", "FY2024", "FY2025"], "flow": [1.7, 1.8, 2.2, 2.2, 2.0, 2.3],
+   "text": [
+    {"k": "est", "s": ["choke"], "t": ["대서양과 태평양을 잇는다. 2025 회계연도에 석유 {v:panama:FY2025}이 지났다.", "It joins the Atlantic and the Pacific. Oil moving through it came to {v:panama:FY2025} in fiscal year 2025.", "大西洋と太平洋を結ぶ。2025会計年度に石油{v:panama:FY2025}が通った。", "連接大西洋與太平洋。2025 會計年度有石油{v:panama:FY2025}通過。", "连接大西洋与太平洋。2025 财政年度有石油{v:panama:FY2025}通过。"]},
+    {"k": "fact", "s": ["eia62408"], "t": ["배를 들어 올리는 갑문은 가툰호의 물을 쓴다. 2023년 11월에는 가뭄으로 하루 24척까지 줄였다.", "The locks that lift ships draw on Gatún Lake. In November 2023 drought cut traffic to 24 ships a day.", "船を持ち上げる閘門はガトゥン湖の水を使う。2023年11月には干ばつで1日24隻まで減らした。", "抬升船舶的船閘使用加通湖的水。2023 年 11 月因乾旱減至每日 24 艘。", "抬升船舶的船闸使用加通湖的水。2023 年 11 月因干旱减至每天 24 艘。"]}
+   ]}
+ ]
+}

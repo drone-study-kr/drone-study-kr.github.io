@@ -1,0 +1,222 @@
+{
+ "_": "시대 일곱과 장면. 글은 ko, en, ja, zh-TW, zh-CN 차례. k: fact = 출처에 그대로 있는 날짜와 값, est = [추정]이 붙는 문장(원인 해석, 평가, 출처가 추정이라고 밝힌 값, 이 지도에서 잰 거리). s = sources.json(또는 oil.json)의 id, self = 이 지도에서 잰 값. d = 날짜(차례와 표시), dl = 날짜로 적을 수 없는 때의 표시. lanes = routes.json 의 id, oil:… = 유가 편의 항로, money:voc = 돈의 권력 지도의 항로. keep:0 = 앞 장면의 선을 지운다. at = 이름을 보이는 자리. money = 이어 볼 돈의 권력 지도 장면 번호. 토큰: {v:길목:기간} 석유 통행량, {km:선} 이 지도의 선을 잰 길이",
+ "title": ["세계 경제사 지도", "World Economic History", "世界経済史マップ", "世界經濟史地圖", "世界经济史地图"],
+ "intro": {"cam": {"lon": 62, "lat": 20, "d": 0}, "text": [
+  {"k": "fact", "s": [], "t": ["향신료와 은에서 석유와 컨테이너까지, 무역과 돈이 오간 길을 연도 차례로 그린다. ▶를 누르거나 시대를 고르면 그해까지의 흐름만 나타난다.", "From spices and silver to oil and containers, this map draws the routes of trade and money year by year. Press ▶ or choose a period, and only the flows up to that year appear.", "香辛料と銀から石油とコンテナまで、貿易とお金が行き交った道を年の順に描く。▶を押すか時代を選ぶと、その年までの流れだけが現れる。", "從香料與白銀到石油與貨櫃，依年份畫出貿易與金錢往來的路線。按 ▶ 或選擇時代，只會顯示到當年為止的流動。", "从香料与白银到石油与集装箱，按年份画出贸易与金钱往来的路线。按 ▶ 或选择时代，只会显示到当年为止的流动。"]},
+  {"k": "est", "s": [], "t": ["이 표시는 원인이나 의미에 대한 해석, 출처가 추정이라고 밝힌 값, 이 지도에서 잰 거리에 붙는다.", "This mark is on interpretations of cause or meaning, on values the source itself calls estimates, and on distances measured on this map.", "この印は、原因や意味の解釈、出典が推定と明記した値、この地図で測った距離に付く。", "此標記用於對成因或意義的解讀、出處註明為估計的數值，以及在本地圖上量得的距離。", "此标记用于对成因或意义的解读、出处注明为估计的数值，以及在本地图上量得的距离。"]},
+  {"k": "fact", "s": [], "t": ["선은 모식 재현이다. 바닷길과 철도는 지나간 자리를, 떠 있는 곡선은 나라 사이의 관계와 차례를 나타내며, 물량의 크기가 아니다.", "The lines are schematic. Sea and rail lines show where the route ran, and raised curves show links and sequence between countries. None shows volume.", "線は模式再現である。海路と鉄道は通った場所を、浮いた曲線は国どうしの関係と順序を表し、量の大きさではない。", "線條為示意重現。海路與鐵路表示行經之處，浮起的曲線表示國與國之間的關係與先後，並不代表數量多寡。", "线条为示意重现。海路与铁路表示经过之处，浮起的曲线表示国与国之间的关系与先后，并不代表数量多少。"]}
+ ]},
+ "places": {
+  "lisbon": {"ll": [-9.14, 38.71], "n": ["리스본", "Lisbon", "リスボン", "里斯本", "里斯本"]},
+  "calicut": {"ll": [75.77, 11.25], "n": ["캘리컷", "Calicut", "カリカット", "卡利卡特", "卡利卡特"]},
+  "malacca": {"ll": [102.25, 2.19], "n": ["말라카", "Malacca", "マラッカ", "麻六甲", "马六甲"]},
+  "amsterdam": {"from": "m4a", "n": ["암스테르담", "Amsterdam", "アムステルダム", "阿姆斯特丹", "阿姆斯特丹"]},
+  "java": {"ll": [106.83, -6.13], "n": ["자와(자바)", "Java", "ジャワ", "爪哇", "爪哇"]},
+  "potosi": {"ll": [-65.75, -19.58], "n": ["포토시", "Potosí", "ポトシ", "波托西", "波托西"]},
+  "iwami": {"ll": [132.44, 35.11], "n": ["이와미 은광", "Iwami Ginzan", "石見銀山", "石見銀山", "石见银山"]},
+  "macau": {"ll": [113.54, 22.19], "n": ["마카오", "Macau", "マカオ", "澳門", "澳门"]},
+  "manila": {"ll": [120.97, 14.59], "n": ["마닐라", "Manila", "マニラ", "馬尼拉", "马尼拉"]},
+  "acapulco": {"ll": [-99.9, 16.85], "n": ["아카풀코", "Acapulco", "アカプルコ", "阿卡普爾科", "阿卡普尔科"]},
+  "xiamen": {"ll": [118.08, 24.48], "n": ["중국 푸젠", "Fujian, China", "中国・福建", "中國福建", "中国福建"]},
+  "arica": {"ll": [-70.3, -18.48], "n": ["아리카", "Arica", "アリカ", "阿里卡", "阿里卡"]},
+  "panamacity": {"ll": [-79.5, 9.0], "n": ["파나마", "Panama City", "パナマ市", "巴拿馬城", "巴拿马城"]},
+  "portobelo": {"ll": [-79.65, 9.55], "n": ["포르토벨로", "Portobelo", "ポルトベロ", "波托韋洛", "波托韦洛"]},
+  "cadiz": {"ll": [-6.29, 36.53], "n": ["스페인 카디스", "Cádiz, Spain", "スペイン・カディス", "西班牙加的斯", "西班牙加的斯"]},
+  "shildon": {"ll": [-1.65, 54.63], "n": ["실던", "Shildon", "シルドン", "希爾登", "希尔登"]},
+  "stockton": {"ll": [-1.31, 54.57], "n": ["스톡턴", "Stockton", "ストックトン", "斯托克頓", "斯托克顿"]},
+  "liverpool": {"ll": [-2.98, 53.41], "n": ["리버풀", "Liverpool", "リバプール", "利物浦", "利物浦"]},
+  "manchester": {"ll": [-2.25, 53.48], "n": ["맨체스터", "Manchester", "マンチェスター", "曼徹斯特", "曼彻斯特"]},
+  "bombay": {"ll": [72.84, 18.94], "n": ["봄베이", "Bombay", "ボンベイ", "孟買", "孟买"]},
+  "thane": {"ll": [72.98, 19.19], "n": ["타네", "Thane", "ターネー", "塔那", "塔那"]},
+  "neworleans": {"ll": [-90.07, 29.95], "n": ["뉴올리언스", "New Orleans", "ニューオーリンズ", "紐奧良", "新奥尔良"]},
+  "omaha": {"ll": [-95.94, 41.26], "n": ["오마하", "Omaha", "オマハ", "奧馬哈", "奥马哈"]},
+  "promontory": {"ll": [-112.55, 41.62], "n": ["프로몬토리서밋", "Promontory Summit", "プロモントリー・サミット", "普羅蒙特里峰", "普罗蒙特里峰"]},
+  "sacramento": {"ll": [-121.49, 38.58], "n": ["새크라멘토", "Sacramento", "サクラメント", "沙加緬度", "萨克拉门托"]},
+  "shimbashi": {"ll": [139.76, 35.665], "n": ["도쿄 신바시", "Shimbashi, Tokyo", "東京・新橋", "東京新橋", "东京新桥"]},
+  "yokohama": {"ll": [139.63, 35.45], "n": ["요코하마", "Yokohama", "横浜", "橫濱", "横滨"]},
+  "london": {"from": "m5a", "n": ["런던", "London", "ロンドン", "倫敦", "伦敦"]},
+  "newyork": {"from": "m6a", "n": ["뉴욕", "New York", "ニューヨーク", "紐約", "纽约"]},
+  "washington": {"from": "m7b", "n": ["워싱턴", "Washington", "ワシントン", "華盛頓", "华盛顿"]},
+  "paris": {"from": "m7d", "n": ["파리", "Paris", "パリ", "巴黎", "巴黎"]},
+  "tokyo": {"from": "m7e", "n": ["도쿄", "Tokyo", "東京", "東京", "东京"]},
+  "bretton": {"from": "m7a", "n": ["브레턴우즈", "Bretton Woods", "ブレトンウッズ", "布列敦森林", "布雷顿森林"]},
+  "vienna": {"ll": [16.37, 48.21], "n": ["빈", "Vienna", "ウィーン", "維也納", "维也纳"]},
+  "berlin": {"ll": [13.4, 52.52], "n": ["베를린", "Berlin", "ベルリン", "柏林", "柏林"]},
+  "gulf": {"ll": [50.4, 26.95], "n": ["페르시아만", "Persian Gulf", "ペルシャ湾", "波斯灣", "波斯湾"]},
+  "iran": {"ll": [53.7, 32.4], "n": ["이란", "Iran", "イラン", "伊朗", "伊朗"]},
+  "newark": {"ll": [-74.15, 40.69], "n": ["뉴어크", "Newark", "ニューアーク", "紐華克", "纽瓦克"]},
+  "houston": {"ll": [-95.0, 29.7], "n": ["휴스턴", "Houston", "ヒューストン", "休士頓", "休斯敦"]},
+  "chiba": {"ll": [140.05, 35.58], "n": ["일본 지바", "Chiba, Japan", "千葉", "日本千葉", "日本千叶"]}
+ },
+ "eras": [
+  {"id": "spice", "name": ["향신료 뱃길", "Spice routes", "香辛料の海路", "香料航路", "香料航路"], "steps": [
+   {"id": "gama", "d": "1498-05-20", "cam": {"lon": 20, "lat": 4, "d": 2.5}, "lanes": ["gama"], "at": ["lisbon", "calicut"],
+    "title": ["바스쿠 다가마, 캘리컷에 닿다", "Vasco da Gama reaches Calicut", "ヴァスコ・ダ・ガマ、カリカットに着く", "達伽馬抵達卡利卡特", "达·伽马抵达卡利卡特"],
+    "text": [
+     {"k": "fact", "s": ["hist98", "oup98"], "t": ["리스본을 떠난 바스쿠 다가마가 아프리카 남쪽 끝을 돌아 인도 캘리컷에 닿았다.", "Having left Lisbon, Vasco da Gama rounded southern Africa and reached Calicut in India.", "リスボンを出たヴァスコ・ダ・ガマが、アフリカの南端を回ってインドのカリカットに着いた。", "達伽馬自里斯本出發，繞過非洲南端，抵達印度的卡利卡特。", "达·伽马自里斯本出发，绕过非洲南端，抵达印度的卡利卡特。"]},
+     {"k": "est", "s": ["oup98"], "t": ["육로의 향신료 무역을 쥔 이슬람 국가들을 거치지 않는 바닷길로 평가된다.", "It is seen as a sea route that avoided the Muslim states controlling the overland spice trade.", "陸路の香辛料貿易を握るイスラム諸国を通らない海路と評価される。", "一般認為，這條海路避開了掌控陸上香料貿易的伊斯蘭國家。", "一般认为，这条海路避开了掌控陆上香料贸易的伊斯兰国家。"]}]},
+   {"id": "malacca", "d": "1511", "cam": {"lon": 90, "lat": 7, "d": 1.0}, "lanes": ["malacca"], "at": ["calicut", "malacca"],
+    "title": ["포르투갈, 말라카를 점령하다", "Portugal takes Malacca", "ポルトガル、マラッカを占領", "葡萄牙攻占麻六甲", "葡萄牙攻占马六甲"],
+    "text": [
+     {"k": "fact", "s": ["whmal"], "t": ["아폰수 드 알부케르크가 이끈 포르투갈 함대가 말라카를 빼앗고 통치를 시작했다.", "A Portuguese fleet under Afonso de Albuquerque captured Malacca and began to rule it.", "アフォンソ・デ・アルブケルケ率いるポルトガル艦隊がマラッカを奪い、統治を始めた。", "阿爾布克爾克率領的葡萄牙艦隊奪取麻六甲，開始統治當地。", "阿尔布克尔克率领的葡萄牙舰队夺取马六甲，开始统治当地。"]},
+     {"k": "est", "s": ["whmal"], "t": ["말라카는 향신료 무역에서 가장 중요한 거점 가운데 하나로 꼽힌다.", "Malacca is counted among the most important centers of the spice trade.", "マラッカは香辛料貿易で最も重要な拠点の一つに数えられる。", "麻六甲被視為香料貿易最重要的據點之一。", "马六甲被视为香料贸易最重要的据点之一。"]}]},
+   {"id": "voc", "d": "1602-03-20", "cam": {"lon": 44, "lat": 14, "d": 2.7}, "lanes": ["money:voc"], "at": ["amsterdam", "java"], "money": 4,
+    "title": ["네덜란드 동인도회사", "The Dutch East India Company", "オランダ東インド会社", "荷蘭東印度公司", "荷兰东印度公司"],
+    "text": [
+     {"k": "fact", "s": ["whvoc"], "t": ["네덜란드 연방의회가 동인도회사에 21년 동안 아시아 무역을 독점할 권리를 주었다.", "The Dutch States General granted the company the sole right to trade in Asia for 21 years.", "オランダ連邦議会が東インド会社に、21年間アジア貿易を独占する権利を与えた。", "荷蘭聯省議會授予東印度公司為期 21 年的亞洲貿易獨占權。", "荷兰联省议会授予东印度公司为期 21 年的亚洲贸易独占权。"]},
+     {"k": "fact", "s": ["whvoc"], "t": ["그해 8월 1,143명이 이 회사의 주식을 샀다.", "That August, 1,143 investors bought shares in it.", "同年8月、1,143人がこの会社の株を買った。", "同年 8 月，有 1,143 人認購了該公司的股份。", "同年 8 月，有 1,143 人认购了该公司的股份。"]}]}
+  ]},
+  {"id": "silver", "name": ["은의 길", "Silver flows", "銀の道", "白銀之路", "白银之路"], "steps": [
+   {"id": "potosi", "d": "1545", "cam": {"lon": -66, "lat": -17, "d": 1.1}, "lanes": [], "at": ["potosi"],
+    "title": ["포토시에서 은이 발견되다", "Silver is found at Potosí", "ポトシで銀が見つかる", "波托西發現銀礦", "波托西发现银矿"],
+    "text": [
+     {"k": "fact", "s": ["encpot"], "t": ["지금의 볼리비아에 있는 세로리코산에서 은이 발견되고, 그 아래에 포토시가 생겨났다.", "Silver was found at Cerro Rico, in what is now Bolivia, and the city of Potosí grew below it.", "今のボリビアにあるセロ・リコで銀が見つかり、そのふもとにポトシの町が生まれた。", "在今日玻利維亞的里科山發現白銀，山下興起了波托西城。", "在今天玻利维亚的里科山发现白银，山下兴起了波托西城。"]}]},
+   {"id": "iwami", "d": "1557", "dl": ["1500년대 후반", "Late 1500s", "16世紀後半", "16 世紀後期", "16 世纪后期"], "cam": {"lon": 122, "lat": 28, "d": 0.75}, "lanes": ["iwami"], "at": ["iwami", "macau"],
+    "title": ["일본 은이 중국으로 가다", "Japanese silver goes to China", "日本の銀が中国へ", "日本白銀流入中國", "日本白银流入中国"],
+    "text": [
+     {"k": "fact", "s": ["mlit"], "t": ["마카오의 포르투갈 상인들이 중국 비단을 일본 은과 바꾸고, 그 은을 명나라에 팔았다.", "Portuguese traders in Macau exchanged Chinese silk for Japanese silver, then sold the silver to Ming China.", "マカオのポルトガル商人が中国の絹を日本の銀と交換し、その銀を明に売った。", "澳門的葡萄牙商人以中國絲綢換取日本白銀，再把白銀賣給明朝。", "澳门的葡萄牙商人以中国丝绸换取日本白银，再把白银卖给明朝。"]},
+     {"k": "est", "s": ["mlit"], "t": ["명나라가 은을 쓰는 경제로 옮겨 가면서 은이 많이 필요했던 것이 배경으로 꼽힌다.", "The background given is that Ming China had moved to a silver-based economy and needed large amounts of it.", "明が銀を使う経済に移り、多くの銀を必要としたことが背景に挙げられる。", "一般認為背景在於明朝轉向以白銀為主的經濟，需求龐大。", "一般认为背景在于明朝转向以白银为主的经济，需求庞大。"]}]},
+   {"id": "manila", "d": "1571", "cam": {"lon": -170, "lat": 20, "d": 2.9}, "lanes": ["manila", "moon", "silk"], "at": ["acapulco", "manila", "xiamen"],
+    "title": ["마닐라, 태평양을 잇다", "Manila links the Pacific", "マニラ、太平洋をつなぐ", "馬尼拉連接太平洋兩岸", "马尼拉连接太平洋两岸"],
+    "text": [
+     {"k": "fact", "s": ["mckay"], "t": ["스페인이 마닐라에 항구 도시를 세웠다. 아카풀코에서 온 은이 이곳에서 중국 상인의 손을 거쳐 중국으로 갔다.", "Spain founded a port city at Manila. Silver from Acapulco passed there to Chinese merchants, who carried it on to China.", "スペインがマニラに港町を築いた。アカプルコから来た銀は、ここで中国商人の手を経て中国へ渡った。", "西班牙在馬尼拉建立港口城市。來自阿卡普爾科的白銀在此經中國商人之手運往中國。", "西班牙在马尼拉建立港口城市。来自阿卡普尔科的白银在此经中国商人之手运往中国。"]},
+     {"k": "est", "s": ["flynn"], "t": ["경제사학자 플린과 히랄데스는 세계 무역이 이때 시작되었다고 본다.", "The economic historians Flynn and Giráldez date the start of global trade to this moment.", "経済史家のフリンとヒラルデスは、世界貿易がこの時に始まったと見る。", "經濟史學者弗林與吉拉爾德斯認為，全球貿易始於此時。", "经济史学者弗林与吉拉尔德斯认为，全球贸易始于此时。"]}]},
+   {"id": "atlantic", "d": "1600", "dl": ["1600년대", "The 1600s", "17世紀", "17 世紀", "17 世纪"], "cam": {"lon": -52, "lat": 12, "d": 2.1}, "lanes": ["andes", "peru", "isthmus", "treasure"], "at": ["potosi", "portobelo", "cadiz"],
+    "title": ["대서양과 태평양, 두 갈래의 은", "Silver by two oceans", "大西洋と太平洋、二筋の銀", "兩洋並行的白銀", "两洋并行的白银"],
+    "text": [
+     {"k": "est", "s": ["cao"], "t": ["아메리카의 은은 대부분 대서양을 건넌 것으로 본다.", "Most American silver is thought to have crossed the Atlantic.", "アメリカの銀の大半は大西洋を渡ったと見られる。", "一般認為，美洲白銀大部分經大西洋運出。", "一般认为，美洲白银大部分经大西洋运出。"]},
+     {"k": "est", "s": ["mckay"], "t": ["태평양으로는 해마다 50톤이 넘는 은이 아카풀코에서 마닐라로 갔다고 본다.", "More than 50 tons a year are thought to have crossed the Pacific from Acapulco to Manila.", "太平洋では毎年50トンを超える銀がアカプルコからマニラへ渡ったと見られる。", "據估計，每年有超過 50 噸白銀由阿卡普爾科橫越太平洋運抵馬尼拉。", "据估计，每年有超过 50 吨白银由阿卡普尔科横越太平洋运抵马尼拉。"]},
+     {"k": "est", "s": ["encpot"], "t": ["스페인령 아메리카에서 나온 은의 절반가량은 1650년까지 포토시와 그 둘레의 광산에서 나온 것으로 본다.", "Until 1650, roughly half of Spanish America's silver is thought to have come from Potosí and nearby mines.", "1650年まで、スペイン領アメリカの銀の約半分はポトシと周辺の鉱山から出たと見られる。", "據估計，到 1650 年為止，西屬美洲的白銀約有一半出自波托西及鄰近礦山。", "据估计，到 1650 年为止，西属美洲的白银约有一半出自波托西及邻近矿山。"]}]}
+  ]},
+  {"id": "rail", "name": ["산업혁명과 철도", "Industry and railways", "産業革命と鉄道", "工業革命與鐵路", "工业革命与铁路"], "steps": [
+   {"id": "sdr", "d": "1825-09-27", "cam": {"lon": -1.48, "lat": 54.57, "d": 0.06}, "lanes": ["sdr"], "at": ["shildon", "stockton"],
+    "title": ["스톡턴·달링턴 철도 개통", "The Stockton and Darlington Railway opens", "ストックトン・ダーリントン鉄道の開業", "斯托克頓與達靈頓鐵路通車", "斯托克顿与达灵顿铁路通车"],
+    "text": [
+     {"k": "fact", "s": ["heng"], "t": ["잉글랜드 북동부에서 길이 26마일(약 42km)의 공공 철도가 열렸다. 증기 기관차가 석탄 화차 30여 량과 객차 1량을 끌었다.", "A public railway 26 miles (about 42 km) long opened in north-east England. A steam locomotive hauled more than 30 coal wagons and one passenger coach.", "イングランド北東部で長さ26マイル(約42km)の公共鉄道が開業した。蒸気機関車が石炭貨車30両余りと客車1両を引いた。", "英格蘭東北部一條長 26 英里（約 42 公里）的公共鐵路通車。蒸汽機車牽引三十多節運煤車與一節客車。", "英格兰东北部一条长 26 英里（约 42 公里）的公共铁路通车。蒸汽机车牵引三十多节运煤车与一节客车。"]}]},
+   {"id": "lmr", "d": "1830-09-15", "cam": {"lon": -2.62, "lat": 53.45, "d": 0.075}, "lanes": ["lmr"], "at": ["liverpool", "manchester"], "money": 5,
+    "title": ["리버풀과 맨체스터를 잇다", "Liverpool and Manchester are joined", "リバプールとマンチェスターを結ぶ", "連接利物浦與曼徹斯特", "连接利物浦与曼彻斯特"],
+    "text": [
+     {"k": "fact", "s": ["gaz30"], "t": ["리버풀·맨체스터 철도가 열렸다. 개통 행렬에는 로켓호를 비롯한 열차 8편이 나섰다.", "The Liverpool and Manchester Railway opened. Eight trains, including the Rocket, took part in the procession.", "リバプール・マンチェスター鉄道が開業した。開業の行列にはロケット号など8本の列車が加わった。", "利物浦與曼徹斯特鐵路通車，包括火箭號在內的八列火車參加了通車行列。", "利物浦与曼彻斯特铁路通车，包括火箭号在内的八列火车参加了通车行列。"]},
+     {"k": "est", "s": ["gaz30"], "t": ["근대적인 도시 간 여객 철도의 시초로 꼽힌다.", "It is regarded as the first modern inter-city passenger railway.", "近代的な都市間旅客鉄道の始まりとされる。", "一般視之為現代城際客運鐵路之始。", "一般视之为现代城际客运铁路之始。"]}]},
+   {"id": "gipr", "d": "1853-04-16", "cam": {"lon": 72.95, "lat": 19.07, "d": 0.07}, "lanes": ["gipr"], "at": ["bombay", "thane"],
+    "title": ["인도의 첫 여객 열차", "India's first passenger train", "インド初の旅客列車", "印度首班客運列車", "印度首班客运列车"],
+    "text": [
+     {"k": "fact", "s": ["gacin"], "t": ["봄베이(지금의 뭄바이)에서 타네까지 34km를 첫 여객 열차가 달렸다. 기관차 3대가 객차 13량을 끌었다.", "The first passenger train ran 34 km from Bombay (now Mumbai) to Thane. Three locomotives pulled thirteen carriages.", "ボンベイ(今のムンバイ)からターネーまで34kmを最初の旅客列車が走った。機関車3両が客車13両を引いた。", "首班客運列車由孟買駛往塔那，全程 34 公里，由三台機車牽引十三節車廂。", "首班客运列车由孟买驶往塔那，全程 34 公里，由三台机车牵引十三节车厢。"]}]},
+   {"id": "cotton", "d": "1860", "cam": {"lon": -48, "lat": 38, "d": 1.6}, "lanes": ["cotton"], "at": ["neworleans", "liverpool"],
+    "title": ["대서양을 건너는 목화", "Cotton across the Atlantic", "大西洋を渡る綿花", "橫渡大西洋的棉花", "横渡大西洋的棉花"],
+    "text": [
+     {"k": "est", "s": ["ldhi"], "t": ["영국이 쓴 원면의 약 80%가 미국에서 왔고, 거의 모두 리버풀항으로 들어온 것으로 본다.", "About 80% of Britain's raw cotton is thought to have come from the United States, almost all through the port of Liverpool.", "英国が使った原綿の約80%は米国産で、ほぼすべてがリバプール港に入ったと見られる。", "據估計，英國所用原棉約 80% 來自美國，幾乎全由利物浦港進口。", "据估计，英国所用原棉约 80% 来自美国，几乎全由利物浦港进口。"]},
+     {"k": "est", "s": ["becker"], "t": ["역사학자 스벤 베커트는 미국 목화가 빠르게 는 까닭으로 넓은 땅과 자본, 그리고 노예로 붙들린 사람들의 노동을 든다.", "The historian Sven Beckert attributes the rapid rise of American cotton to land, credit and the labor of enslaved people.", "歴史家スヴェン・ベッカートは、米国綿花が急速に伸びた理由に土地、資本、そして奴隷とされた人々の労働を挙げる。", "歷史學者貝克特認為，美國棉花快速成長源於土地、資本，以及受奴役者的勞動。", "历史学者贝克特认为，美国棉花快速增长源于土地、资本，以及受奴役者的劳动。"]}]},
+   {"id": "promontory", "d": "1869-05-10", "cam": {"lon": -108, "lat": 40, "d": 0.62}, "lanes": ["up", "cp"], "at": ["omaha", "promontory", "sacramento"],
+    "title": ["미국 대륙 횡단 철도", "The American transcontinental railroad", "米国の大陸横断鉄道", "美國橫貫大陸鐵路", "美国横贯大陆铁路"],
+    "text": [
+     {"k": "fact", "s": ["nps", "usps"], "t": ["유타의 프로몬토리서밋에서 마지막 못을 박았다. 동쪽 오마하와 서쪽 새크라멘토에서 놓아 온 철로가 만났다.", "The last spike was driven at Promontory Summit, Utah, where the tracks from Omaha in the east met those from Sacramento in the west.", "ユタのプロモントリー・サミットで最後の犬釘が打たれた。東のオマハと西のサクラメントから敷いてきた線路が出会った。", "最後一根道釘在猶他州普羅蒙特里峰釘下，由東邊奧馬哈與西邊沙加緬度鋪來的鐵軌在此相接。", "最后一根道钉在犹他州普罗蒙特里峰钉下，由东边奥马哈与西边萨克拉门托铺来的铁轨在此相接。"]}]},
+   {"id": "tokyo", "d": "1872-10-14", "cam": {"lon": 139.72, "lat": 35.56, "d": 0.06}, "lanes": ["tokyo"], "at": ["shimbashi", "yokohama"],
+    "title": ["일본의 첫 철도", "Japan's first railway", "日本初の鉄道", "日本第一條鐵路", "日本第一条铁路"],
+    "text": [
+     {"k": "fact", "s": ["nippon"], "t": ["도쿄 신바시와 요코하마 사이에 일본의 첫 철도가 열렸고, 메이지 천황이 첫 열차에 탔다.", "Japan's first railway opened between Shimbashi in Tokyo and Yokohama, with Emperor Meiji among the first passengers.", "東京の新橋と横浜の間に日本初の鉄道が開業し、明治天皇が最初の列車に乗った。", "日本第一條鐵路在東京新橋與橫濱之間通車，明治天皇搭乘了首班列車。", "日本第一条铁路在东京新桥与横滨之间通车，明治天皇乘坐了首班列车。"]}]}
+  ]},
+  {"id": "canal", "name": ["두 운하", "Two canals", "二つの運河", "兩條運河", "两条运河"], "steps": [
+   {"id": "suez", "d": "1869-11-17", "cam": {"lon": 30, "lat": 13, "d": 2.6}, "lanes": ["capeold", "suez"], "at": ["london", "bombay"], "cp": "suez", "money": 5,
+    "title": ["수에즈 운하 개통", "The Suez Canal opens", "スエズ運河の開通", "蘇伊士運河通航", "苏伊士运河通航"],
+    "text": [
+     {"k": "fact", "s": ["smith"], "t": ["10년의 공사 끝에 수에즈 운하가 열렸다.", "After ten years of digging, the Suez Canal opened.", "10年の工事を経てスエズ運河が開通した。", "歷經十年開鑿，蘇伊士運河正式通航。", "历经十年开凿，苏伊士运河正式通航。"]},
+     {"k": "est", "s": ["self"], "t": ["이 지도에 그린 길로 재면 런던에서 봄베이까지 희망봉을 도는 길은 약 {km:capeold}, 운하를 지나는 길은 약 {km:suez}이다.", "Measured along the lines on this map, London to Bombay is about {km:capeold} around the Cape of Good Hope and about {km:suez} through the canal.", "この地図の線で測ると、ロンドンからボンベイまで喜望峰回りは約{km:capeold}、運河経由は約{km:suez}である。", "依本地圖所畫路線量測，由倫敦到孟買，繞行好望角約 {km:capeold}，經運河約 {km:suez}。", "按本地图所画路线量测，由伦敦到孟买，绕行好望角约 {km:capeold}，经运河约 {km:suez}。"]}]},
+   {"id": "panama", "d": "1914-08-15", "cam": {"lon": -112, "lat": 8, "d": 2.5}, "keep": 0, "lanes": ["hornold", "panama"], "at": ["newyork", "yokohama"], "cp": "panama",
+    "title": ["파나마 운하 개통", "The Panama Canal opens", "パナマ運河の開通", "巴拿馬運河通航", "巴拿马运河通航"],
+    "text": [
+     {"k": "fact", "s": ["pan1"], "t": ["앙콘호가 대서양에서 태평양으로 건너며 파나마 운하가 열렸다.", "The Panama Canal opened as the SS Ancon crossed from the Atlantic to the Pacific.", "アンコン号が大西洋から太平洋へ抜け、パナマ運河が開通した。", "安康號由大西洋駛入太平洋，巴拿馬運河正式通航。", "安康号由大西洋驶入太平洋，巴拿马运河正式通航。"]},
+     {"k": "est", "s": ["pan1"], "t": ["운하청은 미국 동해안에서 아시아까지 운하로 약 26일, 남아메리카 끝의 혼곶을 돌면 약 43일로 본다. 지금의 배를 기준으로 한 값이다.", "The canal authority puts the trip from the U.S. East Coast to Asia at about 26 days by the canal and about 43 around Cape Horn. Those figures are for ships today.", "運河庁は米国東岸からアジアまで、運河経由で約26日、南米南端のホーン岬回りで約43日と見る。今の船を基準にした値である。", "運河管理局估計，由美國東岸到亞洲，經運河約 26 天，繞行南美洲合恩角約 43 天。此為以現今船舶計算的數值。", "运河管理局估计，由美国东岸到亚洲，经运河约 26 天，绕行南美洲合恩角约 43 天。此为以现今船舶计算的数值。"]}]}
+  ]},
+  {"id": "crash", "name": ["대공황의 전파", "The Depression spreads", "大恐慌の広がり", "大蕭條的擴散", "大萧条的扩散"], "steps": [
+   {"id": "crash29", "d": "1929-10-28", "cam": {"lon": -60, "lat": 42, "d": 1.3}, "lanes": [], "at": ["newyork"], "money": 6,
+    "title": ["뉴욕 증시 폭락", "The New York stock market crash", "ニューヨーク株式市場の暴落", "紐約股市崩盤", "纽约股市崩盘"],
+    "text": [
+     {"k": "fact", "s": ["fed29"], "t": ["다우지수가 하루에 13% 가까이 떨어졌고, 이튿날 다시 12% 가까이 떨어졌다.", "The Dow fell nearly 13% in one day, and nearly 12% more the next.", "ダウ平均が1日で13%近く下がり、翌日さらに12%近く下がった。", "道瓊指數一天下跌近 13%，隔天再跌近 12%。", "道琼斯指数一天下跌近 13%，次日再跌近 12%。"]}]},
+   {"id": "tariff", "d": "1930", "cam": {"lon": -55, "lat": 42, "d": 1.5}, "lanes": [], "at": ["washington"], "money": 6,
+    "title": ["높아지는 관세의 벽", "Tariff walls rise", "高くなる関税の壁", "關稅壁壘升高", "关税壁垒升高"],
+    "text": [
+     {"k": "fact", "s": ["state66", "irwin"], "t": ["미국이 1930년 관세법, 흔히 말하는 스무트·홀리 관세법을 만들었다. 여러 나라도 무역 장벽을 높였다.", "The United States passed the Tariff Act of 1930, better known as Smoot-Hawley. Many other countries raised barriers too.", "米国が1930年関税法、いわゆるスムート・ホーリー関税法を制定した。多くの国も貿易の壁を高くした。", "美國通過 1930 年關稅法，即通稱的斯姆特－霍利關稅法。許多國家也提高了貿易壁壘。", "美国通过 1930 年关税法，即通称的斯姆特－霍利关税法。许多国家也提高了贸易壁垒。"]},
+     {"k": "est", "s": ["state66"], "t": ["이 법이 불황을 얼마나 깊게 했는지는 학자마다 견해가 다르다.", "Scholars disagree on how far it deepened the slump.", "この法律が不況をどれほど深めたかは、研究者の見解が分かれる。", "此法加深蕭條到何種程度，學者看法不一。", "此法加深萧条到何种程度，学者看法不一。"]}]},
+   {"id": "vienna", "d": "1931-05", "cam": {"lon": 9, "lat": 48, "d": 0.6}, "lanes": [], "at": ["vienna"],
+    "title": ["빈에서 은행이 무너지다", "A bank fails in Vienna", "ウィーンで銀行が倒れる", "維也納的銀行倒閉", "维也纳的银行倒闭"],
+    "text": [
+     {"k": "fact", "s": ["n12983"], "t": ["오스트리아에서 가장 큰 금융기관 크레디트안슈탈트가 무너지며 은행 위기가 시작되었다.", "The Creditanstalt, Austria's largest financial institution, collapsed and a banking crisis began.", "オーストリア最大の金融機関クレディット・アンシュタルトが破綻し、銀行危機が始まった。", "奧地利最大的金融機構奧地利信貸銀行倒閉，銀行危機由此開始。", "奥地利最大的金融机构奥地利信贷银行倒闭，银行危机由此开始。"]}]},
+   {"id": "berlin", "d": "1931-07", "cam": {"lon": 9, "lat": 49.5, "d": 0.6}, "lanes": ["vb"], "at": ["vienna", "berlin"],
+    "title": ["독일로 번지다", "The crisis reaches Germany", "ドイツへ広がる", "危機蔓延至德國", "危机蔓延至德国"],
+    "text": [
+     {"k": "fact", "s": ["n12983", "n17437"], "t": ["독일 곳곳의 은행에 예금을 찾으려는 사람이 몰렸고, 독일은 은행 문을 닫았다.", "Runs struck banks throughout Germany, and the country shut its banking system.", "ドイツ各地の銀行に預金を引き出す人が押し寄せ、ドイツは銀行を閉めた。", "德國各地銀行出現擠兌，德國隨後關閉了銀行體系。", "德国各地银行出现挤兑，德国随后关闭了银行体系。"]}]},
+   {"id": "pound", "d": "1931-09-21", "cam": {"lon": 6, "lat": 50, "d": 0.62}, "lanes": ["bl"], "at": ["vienna", "berlin", "london"], "money": 5,
+    "title": ["영국, 금본위제를 떠나다", "Britain leaves the gold standard", "英国、金本位制を離れる", "英國脫離金本位制", "英国脱离金本位制"],
+    "text": [
+     {"k": "fact", "s": ["fed31"], "t": ["영국이 지폐를 정해진 양의 금으로 바꿔 주던 약속을 거두었다.", "Britain withdrew its promise to exchange its notes for a fixed amount of gold.", "英国が、紙幣を決まった量の金と交換する約束を取りやめた。", "英國收回了以固定數量黃金兌換紙幣的承諾。", "英国收回了以固定数量黄金兑换纸币的承诺。"]}]},
+   {"id": "fed", "d": "1931-10", "cam": {"lon": -33, "lat": 46, "d": 1.75}, "lanes": ["ln"], "at": ["berlin", "london", "newyork"], "money": 6,
+    "title": ["다시 대서양을 건너 미국으로", "Back across the Atlantic", "再び大西洋を渡り米国へ", "再度越過大西洋回到美國", "再度越过大西洋回到美国"],
+    "text": [
+     {"k": "fact", "s": ["n12983"], "t": ["미국 밖으로 돈이 빠져나가자 연준은 10월 9일부터 16일 사이에 할인율을 1.5%에서 3.5%로 올렸다.", "As money drained abroad, the Federal Reserve raised its discount rate from 1.5% to 3.5% between 9 and 16 October.", "国外への資金流出を止めるため、連邦準備制度は10月9日から16日の間に割引率を1.5%から3.5%に上げた。", "為遏止資金外流，美國聯準會在 10 月 9 日至 16 日間將貼現率由 1.5% 調升至 3.5%。", "为遏止资金外流，美联储在 10 月 9 日至 16 日间将贴现率由 1.5% 上调至 3.5%。"]},
+     {"k": "est", "s": ["n17437"], "t": ["연구자들은 위기가 오스트리아에서 시작해 유럽을 거쳐 대서양을 건넜다고 본다. 화살표는 그 차례다.", "Researchers describe a crisis that began in Austria, moved through Europe and crossed the Atlantic. The arrows follow that order.", "研究者は、危機がオーストリアに始まり欧州を経て大西洋を渡ったと見る。矢印はその順序である。", "研究者認為，危機始於奧地利，經歐洲再越過大西洋。箭頭表示其先後順序。", "研究者认为，危机始于奥地利，经欧洲再越过大西洋。箭头表示其先后顺序。"]}]},
+   {"id": "trade", "d": "1934", "cam": {"lon": -20, "lat": 35, "d": 0}, "lanes": [], "at": ["newyork", "london", "berlin", "vienna"],
+    "title": ["쪼그라든 세계 무역", "World trade shrinks", "縮んだ世界貿易", "萎縮的世界貿易", "萎缩的世界贸易"],
+    "text": [
+     {"k": "est", "s": ["state66"], "t": ["미국 국무부 역사실은 세계 무역이 1929년에서 1934년 사이에 약 66% 줄었다고 적는다.", "The U.S. State Department's historians put the fall in world trade between 1929 and 1934 at some 66%.", "米国務省歴史課は、世界貿易が1929年から1934年の間に約66%減ったと記す。", "美國國務院歷史文獻辦公室記載，1929 年至 1934 年間世界貿易縮減約 66%。", "美国国务院历史文献办公室记载，1929 年至 1934 年间世界贸易缩减约 66%。"]}]}
+  ]},
+  {"id": "dollar", "name": ["브레턴우즈와 오일쇼크", "Bretton Woods and oil shocks", "ブレトンウッズと石油危機", "布列敦森林與石油危機", "布雷顿森林与石油危机"], "steps": [
+   {"id": "bretton", "d": "1944-07", "cam": {"lon": -60, "lat": 42, "d": 1.3}, "lanes": [], "at": ["bretton", "washington"], "money": 7,
+    "title": ["브레턴우즈 회의", "The Bretton Woods conference", "ブレトンウッズ会議", "布列敦森林會議", "布雷顿森林会议"],
+    "text": [
+     {"k": "fact", "s": ["fed44"], "t": ["44개 나라 대표가 국제통화기금과, 뒷날 세계은행이 되는 기구를 두기로 했다.", "Delegates from 44 nations agreed to set up the International Monetary Fund and what became the World Bank.", "44か国の代表が、国際通貨基金と、後に世界銀行となる機関の設立に合意した。", "44 國代表同意設立國際貨幣基金，以及後來的世界銀行。", "44 国代表同意设立国际货币基金组织，以及后来的世界银行。"]},
+     {"k": "fact", "s": ["fed44"], "t": ["각 나라의 통화는 달러에, 달러는 금 1온스당 35달러에 묶기로 했다.", "Currencies were to be tied to the dollar, and the dollar to gold at $35 an ounce.", "各国の通貨はドルに、ドルは金1オンス35ドルに結び付けることにした。", "各國貨幣釘住美元，美元則以每盎司 35 美元釘住黃金。", "各国货币钉住美元，美元则以每盎司 35 美元钉住黄金。"]}]},
+   {"id": "peg", "d": "1958", "cam": {"lon": -60, "lat": 50, "d": 2.3}, "lanes": ["lw", "pw", "tw"], "at": ["washington", "london", "paris", "tokyo"], "money": 7,
+    "title": ["달러로 결제하는 세계", "A world that settles in dollars", "ドルで決済する世界", "以美元結算的世界", "以美元结算的世界"],
+    "text": [
+     {"k": "fact", "s": ["fed71"], "t": ["브레턴우즈 체제가 실제로 돌아가기 시작했다. 나라 사이의 결제는 달러로 하고, 달러는 금으로 바꿀 수 있었다.", "The Bretton Woods system became operational. Countries settled balances in dollars, and dollars could be converted to gold.", "ブレトンウッズ体制が実際に動き始めた。国どうしの決済はドルで行い、ドルは金と交換できた。", "布列敦森林體系開始實際運作。各國以美元結算，美元可兌換黃金。", "布雷顿森林体系开始实际运作。各国以美元结算，美元可兑换黄金。"]}]},
+   {"id": "nixon", "d": "1971-08-15", "cam": {"lon": -60, "lat": 42, "d": 1.5}, "keep": 0, "lanes": [], "at": ["washington"], "money": 7,
+    "title": ["달러와 금이 갈라서다", "The dollar parts from gold", "ドルと金が切り離される", "美元與黃金脫鉤", "美元与黄金脱钩"],
+    "text": [
+     {"k": "fact", "s": ["fed71", "bordo"], "t": ["닉슨 대통령이 달러를 금으로 바꿔 주던 창구를 닫았다.", "President Nixon closed the window through which dollars were exchanged for gold.", "ニクソン大統領が、ドルを金と交換する窓口を閉じた。", "尼克森總統關閉了以美元兌換黃金的窗口。", "尼克松总统关闭了以美元兑换黄金的窗口。"]},
+     {"k": "est", "s": ["fed71"], "t": ["금을 찾으려는 요구가 한꺼번에 몰릴 위험과 미국의 물가 상승이 배경으로 꼽힌다.", "The background given is the risk of a run on gold and inflation at home.", "金の引き出しが殺到する危険と米国の物価上昇が背景に挙げられる。", "一般認為背景是黃金擠兌的風險與美國國內的通貨膨脹。", "一般认为背景是黄金挤兑的风险与美国国内的通货膨胀。"]}]},
+   {"id": "oil73", "d": "1973-10", "cam": {"lon": 24, "lat": 4, "d": 2.3}, "lanes": ["oil:gulf", "oil:cape"], "at": ["gulf"],
+    "title": ["제1차 오일쇼크", "The 1973 oil shock", "第一次石油危機", "第一次石油危機", "第一次石油危机"],
+    "text": [
+     {"k": "fact", "s": ["fed73"], "t": ["아랍 산유국들이 미국에 석유 수출을 막고 생산을 줄였다. 배럴당 2.90달러이던 값은 이듬해 1월 11.65달러가 되었다.", "Arab producers banned oil exports to the United States and cut output. A barrel went from $2.90 to $11.65 by the following January.", "アラブ産油国が米国への石油輸出を止め、生産を減らした。1バレル2.90ドルだった価格は翌年1月に11.65ドルになった。", "阿拉伯產油國禁止對美國出口石油並減產。每桶 2.90 美元的油價，到隔年 1 月成為 11.65 美元。", "阿拉伯产油国禁止对美国出口石油并减产。每桶 2.90 美元的油价，到次年 1 月成为 11.65 美元。"]},
+     {"k": "fact", "s": ["suez67"], "t": ["수에즈 운하는 1967년부터 닫혀 있었다. 그래서 이 지도는 유럽으로 가는 석유 길을 희망봉으로 그린다.", "The Suez Canal had been closed since 1967, so this map draws the oil route to Europe around the Cape of Good Hope.", "スエズ運河は1967年から閉じていた。そのため、この地図は欧州への石油の道を喜望峰回りで描く。", "蘇伊士運河自 1967 年起已關閉，因此本地圖將通往歐洲的石油路線畫為繞行好望角。", "苏伊士运河自 1967 年起已关闭，因此本地图将通往欧洲的石油路线画为绕行好望角。"]}]},
+   {"id": "oil79", "d": "1979-01", "cam": {"lon": 84, "lat": 20, "d": 1.9}, "keep": 0, "lanes": ["oil:gulf", "oil:east"], "at": ["iran"], "cp": "hormuz",
+    "title": ["이란 혁명과 제2차 오일쇼크", "The Iranian Revolution and the second oil shock", "イラン革命と第二次石油危機", "伊朗革命與第二次石油危機", "伊朗革命与第二次石油危机"],
+    "text": [
+     {"k": "fact", "s": ["fed79"], "t": ["혁명 속에서 이란의 생산이 하루 480만 배럴 줄었다. 그때 세계 생산의 약 7%다.", "During the revolution Iran's output fell by 4.8 million barrels a day, about 7% of world production then.", "革命のなか、イランの生産は日量480万バレル減った。当時の世界生産の約7%である。", "革命期間，伊朗產量每日減少 480 萬桶，約占當時全球產量的 7%。", "革命期间，伊朗产量每天减少 480 万桶，约占当时全球产量的 7%。"]},
+     {"k": "est", "s": ["fed79"], "t": ["줄어든 공급보다, 더 모자랄까 봐 미리 사 두려는 수요가 더 크게 작용했을 수 있다는 연구가 있다.", "Research suggests that buying ahead, for fear of further shortages, may have mattered more than the lost supply itself.", "失われた供給よりも、さらなる不足を恐れた買いだめの需要のほうが大きく働いた可能性があるという研究がある。", "有研究認為，擔心進一步短缺而提前購買的需求，影響可能大於減少的供應。", "有研究认为，担心进一步短缺而提前购买的需求，影响可能大于减少的供应。"]}]}
+  ]},
+  {"id": "supply", "name": ["공급망과 초크포인트", "Supply chains and chokepoints", "供給網とチョークポイント", "供應鏈與航運咽喉", "供应链与航运咽喉"], "steps": [
+   {"id": "idealx", "d": "1956-04-26", "cam": {"lon": -84, "lat": 31, "d": 0.75}, "lanes": ["idealx"], "at": ["newark", "houston"],
+    "title": ["컨테이너 58개", "Fifty-eight containers", "58個のコンテナ", "58 個貨櫃", "58 个集装箱"],
+    "text": [
+     {"k": "fact", "s": ["panynj"], "t": ["컨테이너 58개를 실은 아이디얼 X호가 뉴어크항을 떠나 휴스턴으로 향했다.", "The Ideal X left Port Newark for Houston carrying 58 containers.", "コンテナ58個を積んだアイデアルX号がニューアーク港を出て、ヒューストンへ向かった。", "載有 58 個貨櫃的理想 X 號駛離紐華克港，前往休士頓。", "载有 58 个集装箱的理想 X 号驶离纽瓦克港，前往休斯敦。"]},
+     {"k": "est", "s": ["ajot"], "t": ["이 방식이 빠르게 퍼지며 운송비가 크게 떨어지기 시작했다고 본다.", "The method is said to have spread quickly and brought shipping costs down sharply.", "この方式はすぐに広まり、輸送費が大きく下がり始めたとされる。", "一般認為，這種做法迅速普及，運輸成本開始大幅下降。", "一般认为，这种做法迅速普及，运输成本开始大幅下降。"]}]},
+   {"id": "ever", "d": "2021-03", "cam": {"lon": 34, "lat": 27, "d": 1.3}, "keep": 0, "lanes": ["oil:west"], "as": "goods", "at": [], "cp": "suez",
+    "title": ["수에즈 운하가 막히다", "The Suez Canal is blocked", "スエズ運河が塞がる", "蘇伊士運河堵塞", "苏伊士运河堵塞"],
+    "text": [
+     {"k": "fact", "s": ["ever21"], "t": ["컨테이너선 에버기븐호가 운하를 가로막아 엿새 동안 배가 다니지 못했다.", "The container ship Ever Given blocked the canal, and no ships passed for six days.", "コンテナ船エバーギブンが運河を塞ぎ、6日間船が通れなかった。", "貨櫃船長賜號擱淺堵住運河，六天無法通航。", "集装箱船长赐号搁浅堵住运河，六天无法通航。"]}]},
+   {"id": "drought", "d": "2023-11-07", "cam": {"lon": -112, "lat": 18, "d": 2.3}, "keep": 0, "lanes": ["lpg"], "at": ["houston", "chiba"], "cp": "panama",
+    "title": ["가뭄에 줄어든 파나마 운하", "Drought cuts Panama Canal traffic", "干ばつで減ったパナマ運河の通航", "乾旱限制巴拿馬運河通行", "干旱限制巴拿马运河通行"],
+    "text": [
+     {"k": "fact", "s": ["eia62408"], "t": ["가툰호의 물이 모자라자 운하청은 하루에 지나는 배를 24척으로 묶었다. 평소에는 34~36척이다.", "With Gatún Lake short of water, the canal authority capped crossings at 24 ships a day, down from the usual 34 to 36.", "ガトゥン湖の水が不足し、運河庁は1日の通航を24隻に抑えた。普段は34~36隻である。", "加通湖缺水，運河管理局將每日通行船舶限制為 24 艘，平時為 34 至 36 艘。", "加通湖缺水，运河管理局将每天通行船舶限制为 24 艘，平时为 34 至 36 艘。"]},
+     {"k": "est", "s": ["eia61443"], "t": ["미국 에너지정보청은 일부 배가 더 길고 비싼 길로 돌아가며 운임이 올랐다고 본다.", "The U.S. Energy Information Administration says some vessels took longer, costlier routes, which pushed up freight rates.", "米エネルギー情報局は、一部の船がより長く高くつく航路に回り、運賃が上がったと見る。", "美國能源資訊署認為，部分船舶改走更長、更昂貴的路線，推升了運價。", "美国能源信息署认为，部分船舶改走更长、更昂贵的路线，推升了运价。"]}]},
+   {"id": "redsea", "d": "2023-11-19", "dl": ["2023년 11월", "Nov 2023", "2023年11月", "2023 年 11 月", "2023 年 11 月"], "cam": {"lon": 22, "lat": 8, "d": 2.2}, "keep": 0, "lanes": ["oil:cape", "oil:west"], "at": [], "cp": "suez",
+    "title": ["홍해를 피해 희망봉으로", "Avoiding the Red Sea", "紅海を避けて喜望峰へ", "避開紅海，改走好望角", "避开红海，改走好望角"],
+    "text": [
+     {"k": "fact", "s": ["choke"], "t": ["예멘의 후티가 홍해를 지나는 상선을 공격하기 시작했고, 일부 배는 희망봉으로 돌아갔다.", "The Houthis of Yemen began attacking merchant ships in the Red Sea, and some ships went around the Cape of Good Hope.", "イエメンのフーシ派が紅海を通る商船への攻撃を始め、一部の船は喜望峰へ回った。", "葉門的胡塞武裝開始攻擊行經紅海的商船，部分船隻改繞好望角。", "也门的胡塞武装开始攻击途经红海的商船，部分船只改绕好望角。"]},
+     {"k": "est", "s": ["choke"], "t": ["그해 수에즈 길의 석유 통행량은 {v:suez:2023}로 집계되었다. 나란히 놓인 수메드 송유관을 더한 값이다.", "Oil moving by Suez that year is put at {v:suez:2023}, including the parallel SUMED pipeline.", "この年のスエズ経由の石油は{v:suez:2023}と集計された。並行するSUMEDパイプラインを含む。", "當年經蘇伊士的石油通行量統計為{v:suez:2023}，含並行的 SUMED 輸油管。", "当年经苏伊士的石油通行量统计为{v:suez:2023}，含并行的 SUMED 输油管。"]}]},
+   {"id": "four", "d": "2025-01", "dl": ["2025년 상반기", "1H 2025", "2025年上半期", "2025 年上半年", "2025 年上半年"], "cam": {"lon": 62, "lat": 18, "d": 0}, "keep": 0, "lanes": ["oil:gulf", "oil:east", "oil:west", "lpg"], "at": [], "bars": 1,
+    "title": ["네 길목의 무게", "The weight of four chokepoints", "四つの要所の重み", "四處咽喉的分量", "四处咽喉的分量"],
+    "text": [
+     {"k": "est", "s": ["choke"], "t": ["석유 통행량은 말라카 해협 {v:malacca:1H25}, 호르무즈 해협 {v:hormuz:1H25}, 수에즈 길 {v:suez:1H25}로 집계되었다.", "Oil flows are put at {v:malacca:1H25} through the Strait of Malacca, {v:hormuz:1H25} through the Strait of Hormuz and {v:suez:1H25} by Suez.", "石油の通過量は、マラッカ海峡が{v:malacca:1H25}、ホルムズ海峡が{v:hormuz:1H25}、スエズ経由が{v:suez:1H25}と集計された。", "石油通行量統計為：麻六甲海峽{v:malacca:1H25}、荷莫茲海峽{v:hormuz:1H25}、蘇伊士路線{v:suez:1H25}。", "石油通行量统计为：马六甲海峡{v:malacca:1H25}、霍尔木兹海峡{v:hormuz:1H25}、苏伊士路线{v:suez:1H25}。"]},
+     {"k": "est", "s": ["choke"], "t": ["파나마 운하는 2025 회계연도(2024년 10월~2025년 9월)에 {v:panama:FY2025}이었다.", "The Panama Canal carried {v:panama:FY2025} in fiscal year 2025 (October 2024 to September 2025).", "パナマ運河は2025会計年度(2024年10月~2025年9月)に{v:panama:FY2025}だった。", "巴拿馬運河在 2025 會計年度（2024 年 10 月至 2025 年 9 月）為{v:panama:FY2025}。", "巴拿马运河在 2025 财政年度（2024 年 10 月至 2025 年 9 月）为{v:panama:FY2025}。"]}]},
+   {"id": "hormuz", "d": "2026-03", "cam": {"lon": 57, "lat": 24, "d": 0.7}, "keep": 0, "lanes": ["oil:gulf", "oil:east", "oil:west"], "at": [], "cp": "hormuz",
+    "title": ["호르무즈 해협의 통행 차질", "Disruption in the Strait of Hormuz", "ホルムズ海峡の通航障害", "荷莫茲海峽通行受阻", "霍尔木兹海峡通行受阻"],
+    "text": [
+     {"k": "fact", "s": ["steo2603"], "t": ["2026년 2월 28일 이란을 둘러싼 군사 행동이 시작되었다. 3월 9일 EIA는 해협이 물리적으로 막히지는 않았지만, 공격 위협과 보험 취소로 대부분의 배에 사실상 닫혔다고 적었다.", "Military action involving Iran began on 28 February 2026. On 9 March EIA wrote that the strait was not physically blocked, but that threats of attack and cancelled insurance had effectively closed it to most shipping.", "2026年2月28日、イランをめぐる軍事行動が始まった。3月9日、EIAは海峡が物理的に塞がれてはいないものの、攻撃の脅威と保険の取り消しにより大半の船にとって事実上閉じていると記した。", "2026 年 2 月 28 日，涉及伊朗的軍事行動開始。3 月 9 日 EIA 指出，海峽並未遭實體封鎖，但因攻擊威脅與保險取消，對多數船舶而言實際上已關閉。", "2026 年 2 月 28 日，涉及伊朗的军事行动开始。3 月 9 日 EIA 指出，海峡并未遭实体封锁，但因攻击威胁与保险取消，对多数船舶而言实际上已关闭。"]},
+     {"k": "est", "s": ["steo2611"], "t": ["통행량은 2025년 4분기 {v:hormuz:4Q25}, 2026년 2분기 {v:hormuz:2Q26}, 3분기 {v:hormuz:3Q26}로 집계되었다. 2026년 값은 자주 고쳐진다.", "Flows are put at {v:hormuz:4Q25} in the fourth quarter of 2025, {v:hormuz:2Q26} in the second quarter of 2026 and {v:hormuz:3Q26} in the third. The 2026 values are often revised.", "通過量は2025年第4四半期が{v:hormuz:4Q25}、2026年第2四半期が{v:hormuz:2Q26}、第3四半期が{v:hormuz:3Q26}と集計された。2026年の値はたびたび改訂される。", "通行量統計為 2025 年第 4 季{v:hormuz:4Q25}、2026 年第 2 季{v:hormuz:2Q26}、第 3 季{v:hormuz:3Q26}。2026 年的數值經常修正。", "通行量统计为 2025 年第四季度{v:hormuz:4Q25}、2026 年第二季度{v:hormuz:2Q26}、第三季度{v:hormuz:3Q26}。2026 年的数值经常修正。"]},
+     {"k": "fact", "s": ["natl"], "t": ["2027년 1월 2일에도 상황은 이어지고 있다. 이 지도는 그 뒤의 일을 담지 않는다.", "The situation was still unfolding on 2 January 2027. Nothing after that date is shown on this map.", "2027年1月2日の時点でも状況は続いている。この地図はその後の出来事を含まない。", "截至 2027 年 1 月 2 日，情勢仍在持續。本地圖不含之後的事件。", "截至 2027 年 1 月 2 日，局势仍在持续。本地图不含之后的事件。"]}]}
+  ]}
+ ]
+}
