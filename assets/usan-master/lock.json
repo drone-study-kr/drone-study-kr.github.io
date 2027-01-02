@@ -1,0 +1,102 @@
+{
+ "_": "scripts/build_master.py 가 만든다. 어느 가지의 어느 커밋에서 온 어떤 파일인지 잠근 기록. 화면은 읽지 않는다",
+ "modules": {
+  "heritage": {
+   "title": "유물 팝업과 도해",
+   "version": "1.2",
+   "branch": "feat/heritage-assets-upgrade",
+   "commit": "8105e15e",
+   "how": "merge",
+   "files": 87,
+   "bytes": 7919767,
+   "tree": "917ce65e9f3060bd9f6d9f1a4ae375cc27308b3c4fe86ac095267238442e24a0"
+  },
+  "people": {
+   "title": "위인 초상화와 이름 팝업",
+   "version": "1.0",
+   "branch": "feat/wire-all-portraits-one-earth",
+   "commit": "94c6eea9",
+   "how": "folder",
+   "files": 153,
+   "bytes": 1128473,
+   "tree": "68b231497559487e896f3c04721655fcc63a25da0f6ead14bf7fa24566fb6409"
+  },
+  "commander-2d": {
+   "title": "2D 지도 장수·유물",
+   "version": "1.1.0",
+   "branch": "feat/commander-2d-sprites",
+   "commit": "937f1095",
+   "how": "merge",
+   "files": 16,
+   "bytes": 1076608,
+   "tree": "f493901a34ba28246abfe5c7e394e2fdb2934f9c2e5e258eadc1ac6b7de8547e"
+  },
+  "audio": {
+   "title": "효과음과 배경 음악",
+   "version": "1.2.0",
+   "branch": "feat/usan-audio-v1",
+   "commit": "cd5fc654",
+   "how": "folder",
+   "files": 23,
+   "bytes": 2085668,
+   "tree": "abd2ad423ac2964922a871b2df92a474f04341c696527c9f7fc97b24b461a94c"
+  },
+  "materials": {
+   "title": "공용 PBR 재질",
+   "version": "2.0.0",
+   "branch": "feat/usan-pbr-materials",
+   "commit": "472e9a9e",
+   "how": "merge",
+   "files": 146,
+   "bytes": 40102422,
+   "tree": "7df3121f3d3b3c562e61cefcc6599de42d737ec077b24f439c3c5a8bbb28c85d"
+  },
+  "living": {
+   "title": "살아 있는 세계(지형·공기·바람)",
+   "version": "1.0.0",
+   "branch": "feat/usan-world-living-90",
+   "commit": "a09006f4",
+   "how": "merge",
+   "files": 23,
+   "bytes": 1844628,
+   "tree": "a6d50ef134690ae4deb4b284dd525777b05adc2a288c4167ad22fa5f335623b5"
+  }
+ },
+ "links": {
+  "roman-empire-3d": {
+   "0.3": "ev-rs1d",
+   "0.5": "ev-rs2a",
+   "1.2": "ev-rs2c",
+   "1.3": "ev-rs2d",
+   "2.0": "ev-rs3a",
+   "2.1": "ev-rs3b",
+   "2.2": "ev-rs3c",
+   "2.3": "ev-rs3d",
+   "3.3": "ev-rs4d",
+   "4.3": "ev-rs5d",
+   "5.1": "ev-rs6b",
+   "5.2": "ev-rs6c",
+   "5.3": "ev-rs6d",
+   "7.1": "ev-rs8b",
+   "8.0": "ev-rs9a",
+   "8.1": "ev-rs9b",
+   "8.2": "ev-rs9c",
+   "8.3": "ev-rs9d"
+  },
+  "discovery-3d": {
+   "0.0": "ev-xs2a",
+   "0.1": "ev-xs2b",
+   "0.3": "ev-xs1a",
+   "2.0": "ev-xs3a",
+   "2.1": "ev-xs3c",
+   "2.2": "ev-xs3g",
+   "3.0": "ev-xs5a",
+   "3.1": "ev-xs5c",
+   "3.2": "ev-xs5d",
+   "5.0": "ev-xs6a",
+   "5.3": "ev-xs6d"
+  }
+ },
+ "reach": {},
+ "rev": "a8f80507d9"
+}

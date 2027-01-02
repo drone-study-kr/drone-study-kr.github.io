@@ -1,0 +1,5 @@
+{
+  "_": "One Earth 에서 고치는 단 하나의 자리. 여기에 적고 python3 scripts/build_master.py 를 돌리면 One Earth 와, 허브에 이은 지도 · 3D 영상 · 명작관 · 스페셜이 함께 바뀐다. 사실을 고치는 일이므로 사람이 승인한 것만 적는다. ok 는 승인한 날, why 는 근거, was 는 고치기 전 값, set 은 고친 값. 칸은 lat · lon · t 제목 · y 때 · d 설명이고 글은 [ko, en, ja, zh-TW, zh-CN] 다섯 개를 모두 적는다. 빈 틀은 python3 scripts/build_master.py --new ev-rs2c. 설명은 docs/USAN_MASTER_SYNC.md",
+  "schema": "usannote.edit/1",
+  "edits": {}
+}
