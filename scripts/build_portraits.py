@@ -31,7 +31,7 @@ LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN']
 # 정식 이름 말고 본문에 나오는 표기. 차례는 ko|en|ja|zh-TW|zh-CN, 여럿이면 쉼표
 ALIAS = {
     'nebuchadnezzar': '느부갓네살|Nebuchadnezzar|ネブカドネザル|尼布甲尼撒|尼布甲尼撒',
-    'cyrus': '고레스,키루스|Cyrus|キュロス|居魯士|居鲁士',
+    'cyrus': '고레스,키루스|Cyrus|キュロス|居魯士,古列|居鲁士,古列',
     'paul': '|Paul|||',
     'urban': '우르바누스|Urban II|ウルバヌス|烏爾班|乌尔班',
     'alexios1': '|Alexios I|||',
@@ -54,7 +54,7 @@ ALIAS = {
     'dias': '디아스|Dias|ディアス|迪亞士,迪亞斯|迪亚士,迪亚斯',
     'columbus': '콜럼버스|Columbus|コロンブス|哥倫布|哥伦布',
     'isabella': '이사벨|Isabella I,Isabella|イサベル|伊莎貝拉|伊莎贝拉',
-    'fernando': '페르난도|Ferdinand II|フェルナンド|費爾南多|费尔南多',
+    'fernando': '페르난도|Ferdinand II|フェルナンド||',
     'alexander6': '|Alexander VI|||',
     'cabral': '카브랄|Cabral|カブラル|卡布拉爾|卡布拉尔',
     'gama': '다 가마|da Gama,Da Gama|ガマ|達伽馬|达伽马,达·伽马,瓦斯科·达·伽马',
@@ -123,7 +123,7 @@ ALIAS = {
     'truman': '트루먼|Truman|トルーマン|杜魯門|杜鲁门',
 }
 # 이름이 들어 있지만 그 사람이 아닌 말. 이 자리는 누를 수 없고 세지도 않는다 (ko|en|ja|zh-TW|zh-CN)
-NOT = ['위만조선,레닌그라드,스미스소니언,바르바로사 작전|Leningrad,Operation Barbarossa,Smithsonian|レニングラード,スミソニアン,バルバロッサ作戦,シェアする|君士坦丁堡,安東尼努斯,巴巴羅薩行動,列寧格勒,腓力斯|君士坦丁堡,安东尼努斯,巴巴罗萨行动,列宁格勒,腓力斯']
+NOT = ['위만조선,레닌그라드,스미스소니언,바르바로사 작전|Leningrad,Operation Barbarossa,Smithsonian|レニングラード,スミソニアン,バルバロッサ作戦,シェアする,ロムルス・アウグストゥス|君士坦丁堡,安東尼努斯,巴巴羅薩行動,列寧格勒,腓力斯,羅慕路斯·奧古斯都|君士坦丁堡,安东尼努斯,巴巴罗萨行动,列宁格勒,腓力斯,罗慕路斯·奥古斯都']
 # 이름은 같지만 다른 사람이거나 호칭인 장면 (편, 장면 번호, 인물): 까닭. 이 장면에서는 누를 수도 없다
 OTHER = {
     ('crusades', 5, 'baldwin1'): '라틴 제국의 보두앵 1세(플랑드르 백작). 초상은 예루살렘 왕 보두앵 1세',
