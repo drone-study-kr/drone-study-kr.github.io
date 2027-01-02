@@ -2,15 +2,15 @@
  "alexander-map.html": {
   "verdict": "PASS",
   "score": 95,
-  "hash": "f88413cf5269de6d",
+  "hash": "0a8557ce08c875c7",
   "date": "2027-01-02",
   "scenes": [
-   95,
+   94,
    100,
    99,
    96,
    93,
-   94,
+   95,
    93
   ],
   "why": []
@@ -33,8 +33,8 @@
  },
  "crusades-map.html": {
   "verdict": "PASS",
-  "score": 92,
-  "hash": "b3351181b2a83f75",
+  "score": 91,
+  "hash": "cb83826860a5c793",
   "date": "2027-01-02",
   "scenes": [
    95,
@@ -43,14 +43,14 @@
    96,
    90,
    94,
-   89
+   86
   ],
   "why": []
  },
  "exploration-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "2d6561bc39e8bec0",
+  "hash": "61b36ad2aa59b7b6",
   "date": "2027-01-02",
   "scenes": [
    96,
@@ -66,7 +66,7 @@
  "history-map.html": {
   "verdict": "PASS",
   "score": 95,
-  "hash": "2984f0ecb72401b5",
+  "hash": "a2eaf5f84a8e2d3e",
   "date": "2027-01-02",
   "scenes": [
    96,
@@ -74,7 +74,7 @@
    96,
    96,
    96,
-   95,
+   96,
    95
   ],
   "why": []
@@ -111,10 +111,10 @@
  "mongol-empire-map.html": {
   "verdict": "PASS",
   "score": 91,
-  "hash": "43ef8f7ffd3813ab",
+  "hash": "6a730931204dee88",
   "date": "2027-01-02",
   "scenes": [
-   93,
+   89,
    86,
    93,
    94,
@@ -316,16 +316,16 @@
  "roman-empire-map.html": {
   "verdict": "PASS",
   "score": 93,
-  "hash": "2c759188be8dc5af",
+  "hash": "0463955528400bcb",
   "date": "2027-01-02",
   "scenes": [
-   92,
-   92,
+   93,
+   93,
    94,
    95,
    94,
    94,
-   93
+   94
   ],
   "why": []
  },
@@ -446,13 +446,13 @@
  "ww1-map.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "c1504bbdc2fee591",
+  "hash": "fc5e5676234ebaae",
   "date": "2027-01-02",
   "scenes": [
    96,
    96,
    92,
-   94,
+   93,
    92,
    80,
    95
@@ -478,15 +478,15 @@
  "ww2-map.html": {
   "verdict": "PASS",
   "score": 85,
-  "hash": "06e42fffeddbcf83",
+  "hash": "57f7eacf59a5d6e5",
   "date": "2027-01-02",
   "scenes": [
    90,
    95,
    91,
    90,
-   93,
-   76,
+   94,
+   75,
    87
   ],
   "why": []

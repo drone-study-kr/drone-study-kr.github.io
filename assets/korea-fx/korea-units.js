@@ -152,6 +152,7 @@ function rank(o, E) {
   var H = (W < 520 ? 25 : 31) * clamp(Math.sqrt(E.s / 7), .9, 1.18) * (cav ? 1.12 : 1) * small * KU(E);
   var rd = roadOf(o, E, H * 2), sh = rd ? root.USAN_TROOPS.at(rd.off, f.k) : [0, 0, 0]; R.sunk = 1 - ss(.8, 1.25, sh[2]); if (rd) P = via(E, m.x, m.z, sh);
   var n = cav ? clamp(Math.round(Math.sqrt(o.count) * .5), 4, 7) : clamp(Math.round(Math.sqrt(o.count) * .62), 5, 13);
+  if (KU(E) > 1) n = Math.max(cav ? 3 : 4, Math.round(n * root.USAN_SCALE.few(KU(E))));   /* 커진 만큼 수를 줄여 대열이 서로 파고들지 않게 한다(M07) */
   var tx = o.face ? o.face[0] : m.tx, tz = o.face ? o.face[1] : m.tz, Q = E.at(m.x + tx * 3, m.z + tz * 3), dx = Q[0] - P[0], dir = Math.abs(dx) < .25 * Math.hypot(dx, Q[1] - P[1]) ? (o._dir || (dx < 0 ? -1 : 1)) : (dx > 0 ? 1 : -1); o._dir = dir;
   var col = o.formation === 'column', run = o.breakPct != null && E.pct > o.breakPct && o.flee, kf = run ? ss(o.breakPct, o.breakPct + 24, E.pct) : 0, brk = o.breakPct == null ? o.clash + 40 : o.breakPct, fight = o.clash < 100 ? ss(o.clash, o.clash + 3, E.pct) * (1 - ss(brk - 3, brk, E.pct)) : 0;
   R.H = H; R.cav = cav; R.f = f; R.run = run; R.kf = kf; R.fight = fight; R.G = [P[0], P[1]]; R.dir = dir; if (run && kf >= 1) return R;
