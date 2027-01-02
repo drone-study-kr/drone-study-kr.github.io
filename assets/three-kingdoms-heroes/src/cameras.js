@@ -4,6 +4,7 @@ import { makeRig } from '../../usan-world/cavalry/camera.js';
 import { gh, ss, cl, mix, lookOf, END } from './battle.js';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 export const VIEWS = ['cinematic', 'lens24', 'lens35', 'lens50', 'lens85', 'lvbu', 'guanyu', 'zhangfei', 'liubei', 'soldier', 'tactical', 'free'];
+export const REVIEW = ['gate'];     // 검토용 시점. 주소(?v=gate)와 시험 코드로만 열리고 단추에는 나오지 않는다
 export const SCENES = [0, 4, 8, 13, 18, 26, 33, 42, 48, 55, 60];
 // 렌즈 프리셋의 장면표: 그 시각에 누구를 어디서 따라갈지만 적는다
 const TRACK = [{ t: 0, id: 'lvbu', mode: 'run', side: 1, ahead: 2.6 }, { t: 7.4, id: 'lvbu', mode: 'pan' }, { t: 13, id: 'zhangfei', mode: 'run', side: -1, ahead: 2.4 }, { t: 17.2, id: 'zhangfei', mode: 'pan' }, { t: 22, id: 'lvbu', mode: 'pan' }, { t: 28.2, id: 'guanyu', mode: 'run', side: 1, ahead: 2.4 }, { t: 32.6, id: 'lvbu', mode: 'pan' }, { t: 37.5, id: 'guanyu', mode: 'pan' }, { t: 41.8, id: 'liubei', mode: 'run', side: 1, ahead: 2.2 }, { t: 46.2, id: 'liubei', mode: 'pan' }, { t: 51, id: 'lvbu', mode: 'pan' }, { t: 56.5, id: 'lvbu', mode: 'run', side: -1, ahead: 1.8 }];
@@ -38,6 +39,8 @@ export function makeCameras(B, R, sun) {     // R[id] = {h: Hero, pos, F, L, hea
       if (v.startsWith('lens')) return { ...rig.get(v.slice(4), t, aspect), lens: true };
       if (v === 'cinematic') { const c = CUTS[this.cut(t)][1](t), g = gh(c.p.x, c.p.z) + .28; if (c.p.y < g) c.p.y = g; return { ...c, near: .12 }; }
       if (v === 'tactical') { const c = ctr(t), s = sm.t || (sm.t = c.clone()); s.lerp(c, dt ? Math.min(1, dt * 1.5) : 1); return { p: s.clone().add(V(0, 15.5, 12.5)), l: s.clone().add(V(0, 0, 1)), f: 42, near: .5 }; }
+      // 성문 근접: 문짝(6.2 × 7.7m) 앞 16m → 13m 로 8초 동안 다가간다. shade 는 그림자를 계산할 자리와 반폭(성벽과 문이 그늘을 드리운다)
+      if (v === 'gate') { const k = ss(0, 8, t), x = mix(4.4, 3.2, k), z = mix(-105.5, -108.6, k); return { p: V(x, gh(x, z) + 1.7, z), l: V(.35, mix(4.7, 4.3, k), -121.3), f: 44, near: .12, shade: { F: V(0, 1, -113), half: 17 } }; }
       if (v === 'soldier') { const c = ctr(t), s = sm.s || (sm.s = c.clone()); s.lerp(c, dt ? Math.min(1, dt * 2.5) : 1); return { p: V(8.5 + Math.sin(t * .7) * .03, gh(8.5, 20) + 1.63 + Math.sin(t * 1.6) * .012, 20), l: s.clone().add(V(0, 1.7, 0)), f: 52, near: .1 }; }
       if (R[v]) { const o = at(v, t), h = head(v), id = lookOf(v, t), tg = id && R[id] ? head(id) : off(o, 20, 0, 2.2), d = tg.sub(h).normalize(), ang = cl(d.dot(o.L) < 0 ? -Math.acos(cl(d.dot(o.F), -1, 1)) : Math.acos(cl(d.dot(o.F), -1, 1)), -1.15, 1.45), w = o.F.clone().multiplyScalar(Math.cos(ang)).addScaledVector(o.L, Math.sin(ang)).setY(cl(d.y, -.25, .25) - .06), s = sm[v] || (sm[v] = w.clone()); s.lerp(w, dt ? Math.min(1, dt * 4.5) : 1).normalize(); return { p: h.clone().addScaledVector(o.F, .10).addScaledVector(s, .17).add(V(0, .05, 0)), l: h.clone().add(V(0, .05, 0)).addScaledVector(s, 10), f: 72, near: .16, hide: v }; }
       return null;
