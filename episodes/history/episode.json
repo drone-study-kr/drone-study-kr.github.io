@@ -381,7 +381,7 @@
    "regions": {"gojoseon_1": "gojoseon"},
    "labs": [["gojoseon", 125.0, 41.955]],
    "labTxt": {"gojoseon": "위만조선"},
-   "hideWater": ["압록강"], "figures": ["wiman"]
+   "hideWater": ["압록강"], "figures": ["wiman", "hanwudi"]
   },
   {
    "no": 3,

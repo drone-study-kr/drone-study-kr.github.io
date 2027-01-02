@@ -1,4 +1,4 @@
-/* 우산노트 · usn-heritage.js v1.0 (2027-01-01) — 유물 · 유적 · 문화재 이름을 누르면 설명과 도해를 띄운다 (규격 S34)
+/* 우산노트 · usn-heritage.js v1.1 (2027-01-02) — 유물 · 유적 · 문화재 이름을 누르면 설명과 도해를, 인물 이름을 누르면 초상을 띄운다 (규격 S34)
 
    누르는 것   ① 자막, 명언, 장면 설명, 명작관의 설명 창에 나온 이름(점선 밑줄) ② 지도 위에 선 유적 모형과 그 이름표
    팝업       [도해 | 이름 · 때 · 설명], 머리줄에 글씨 크기 − ↺ + 와 ×. 뒤로 가기·Esc·바깥 누르기·× 는 팝업만 닫는다
@@ -7,30 +7,37 @@
    재생       열고 닫는 동안 영상도 음성도 멈추지 않는다(규격 S35). 뒤를 가리는 어두운 판을 두지 않는다
    글과 그림   heritage.json 과 img/ 는 scripts/build_heritage.py 가 확인된 원본(지도 유적 자료 · 단어장)에서 만든다. 여기에 새 사실을 적지 않는다
               그림은 자체 모형으로 만든 도해다. 바깥 사진을 부르지 않는다
+   인물       ../portraits/people.json (scripts/build_portraits.py 가 episode.json 의 figures 에서 만든다). 번호는 'p-' + 초상 이름. 초상 테두리는 그 편의 장르 색이다
+              이름만 같은 다른 사람이 나오는 장면(x)과 이름이 든 다른 말(block: 레닌그라드, 위만조선)은 누를 수 없다. 자료를 받지 못해도 유물 팝업은 그대로 쓴다
    원래 글은 고치지 않는다. 이름의 자리만 재어 밑줄은 CSS Highlight 로 긋고, 누른 점이 그 자리인지 본다(자막 엔진의 글 비교와 부딪히지 않는다)
    쓰는 법     USN_HERITAGE.open('hagia-sophia') · close() · isOpen() */
 (function(w,d){
 'use strict';
 if(w.USN_HERITAGE||/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
-var root=d.documentElement, BASE=new URL('.',(d.currentScript&&d.currentScript.src)||location.origin+'/assets/heritage/').href, V='1.0', KEY='usannote_capbox_v1';
-var SLUG=(location.pathname.split('/').pop()||'').replace(/\.html$/,''), LG=['ko','en','ja','zh-tw','zh-cn'], DATA=null, names=[];
+var root=d.documentElement, BASE=new URL('.',(d.currentScript&&d.currentScript.src)||location.origin+'/assets/heritage/').href, V='1.1', PV='1.0', KEY='usannote_capbox_v1';
+var SLUG=(location.pathname.split('/').pop()||'').replace(/\.html$/,''), LG=['ko','en','ja','zh-tw','zh-cn'], DATA=null, BLOCK=null, names=[];
 function has(c){ return root.classList.contains(c); }
 function li(){ var l=(root.lang||'ko').toLowerCase(), i=LG.indexOf(l); return i>=0?i:/^zh/.test(l)?(/tw|hk|hant/.test(l)?3:4):Math.max(0,['ko','en','ja'].indexOf(l.slice(0,2))); }
 var TX={ close:['닫기','Close','閉じる','關閉','关闭'], less:['글씨 작게','Smaller text','文字を小さく','縮小文字','缩小文字'], more:['글씨 크게','Larger text','文字を大きく','放大文字','放大文字'], home:['글씨 크기 처음으로','Reset text size','文字サイズを元に戻す','還原文字大小','还原文字大小'],
- size:['글씨 크기','Text size','文字サイズ','文字大小','文字大小'], note:['자체 제작 도해 · 실제 모습과 다를 수 있습니다','Our own illustration. The real object may differ.','自作の図解です。実物と異なる場合があります','自製圖解，可能與實物有所不同','自制图解，可能与实物有所不同'], about:['유물 설명','About','解説','文物說明','文物说明'] };
+ size:['글씨 크기','Text size','文字サイズ','文字大小','文字大小'], note:['자체 제작 도해 · 실제 모습과 다를 수 있습니다','Our own illustration. The real object may differ.','自作の図解です。実物と異なる場合があります','自製圖解，可能與實物有所不同','自制图解，可能与实物有所不同'], about:['유물 설명','About','解説','文物說明','文物说明'],
+ who:['인물','Person','人物','人物','人物'], im:['상상화 · 실제 얼굴 자료를 옮긴 것이 아닙니다','Imagined likeness, not based on a real image','想像画です。実際の顔の資料によるものではありません','想像畫，並非依據真實容貌資料','想象画，并非依据真实容貌资料'], old:['옛 초상을 다듬어 새로 새긴 그림','Re-engraved from an old portrait','古い肖像をもとに彫り直した図','依舊肖像重新雕製','依旧肖像重新雕制'] };
 function T(k){ return TX[k][li()]; }
 
 /* ═ 이름 찾기 ═ */
 /* 짧거나 다른 뜻으로도 쓰이는 이름은 그 편에서만 찾는다 */
 var ONLY={jiaozi:/money-power|earth-time-machine/,jikji:/100-inventions|earth-time-machine|history/,ziggurat:/world-civ|bible|alexander|earth-time-machine|lost-cities/,'oracle-bone':/world-civ|100-inventions|earth-time-machine/,cuneiform:/world-civ|100-inventions|earth-time-machine/,florin:/money-power/,'shang-ding':/world-civ/};
-function index(){ var i=li(), L=[]; if(!DATA) return; Object.keys(DATA).forEach(function(id){ if(ONLY[id]&&!ONLY[id].test(SLUG)) return; var e=DATA[id]; [e.n[i]].concat(e.a?e.a[i]:[]).forEach(function(s){ if(s&&s.length>1) L.push([s,id]); }); }); L.sort(function(a,b){ return b[0].length-a[0].length; }); names=L; names.li=i; }
+function index(){ var i=li(), L=[]; if(!DATA) return; Object.keys(DATA).forEach(function(id){ if(ONLY[id]&&!ONLY[id].test(SLUG)) return; var e=DATA[id]; if(e.who&&e.w.indexOf(SLUG)<0) return; [e.n[i]].concat(e.a?e.a[i]:[]).forEach(function(s){ if(s&&s.length>1) L.push([s,id]); }); }); if(BLOCK) BLOCK[i].forEach(function(s){ L.push([s,'']); }); L.sort(function(a,b){ return b[0].length-a[0].length; }); names=L; names.li=i; }
 /* 낱말 가운데에서 잘라 찾지 않는다: 한국어는 앞 글자가 한글이면, 영어는 앞뒤가 글자면 다른 낱말이다(순'교자', 'caravel'la) */
 function edge(s,a,b,i){ if(i===0) return !/[가-힣]/.test(s.charAt(a-1)); if(i===1) return !/[A-Za-zÀ-ɏ]/.test(s.charAt(a-1))&&!/[A-Za-zÀ-ɏ]/.test(s.charAt(b)); return true; }
-function spots(s){ var out=[], i=names.li; for(var k=0;k<names.length;k++){ var n=names[k][0], a=-1; while((a=s.indexOf(n,a+1))>=0){ var b=a+n.length; if(!edge(s,a,b,i)) continue; if(out.some(function(o){ return a<o[1]&&b>o[0]; })) continue; out.push([a,b,names[k][1]]); } } return out; }
+/* 뒤에 다른 대수가 붙으면 다른 사람이다(알렉시오스 → 알렉시오스 4세). 장면 번호는 1부터 */
+var NUM=/^ ?\d+세|^ [IVX]+\b|^\d+世|^[一二三四五六七八九十]+世/;
+function scene(){ return w.ROME&&ROME.cur?ROME.cur()+1:0; }
+function other(id,s,b){ var e=DATA[id]; return !!(e&&e.who)&&(NUM.test(s.slice(b,b+6))||!!(e.x&&e.x[SLUG])&&e.x[SLUG].indexOf(scene())>=0); }
+function spots(s){ var out=[], i=names.li; for(var k=0;k<names.length;k++){ var n=names[k][0], a=-1; while((a=s.indexOf(n,a+1))>=0){ var b=a+n.length; if(!edge(s,a,b,i)||other(names[k][1],s,b)) continue; if(out.some(function(o){ return a<o[1]&&b>o[0]; })) continue; out.push([a,b,names[k][1]]); } } return out.filter(function(o){ return o[2]; }); }
 var ZONE='#gvCap .gv-cap-line,#speechBar.on .sbl,#speechBar.on .sbc,.side :is(.ctitle,.lede,.pts li,.exam p,.link),#uwb .uwb-chip .uwb-t,#uwb .uwb-chip .uwb-body,html[data-usn="stardust-3d"] #cap';
 function zones(){ var L=[].slice.call(d.querySelectorAll(ZONE)), s=w.MuseumHud&&w.MuseumHud.strip; if(s&&s.on()) L.push(s.line); return L; }
 var found=[], sig='';
-function scan(){ if(!DATA||d.hidden) return; if(names.li!==li()) index(); var Z=zones(), t=names.li+'|'+Z.map(function(z){ return z.textContent; }).join('\n'); if(t===sig&&!found.some(function(f){ return f.r.collapsed||!f.r.startContainer.isConnected; })) return; sig=t; found=[];   /* 글이 같아도 마디를 새로 만들면 자리를 잃는다 */
+function scan(){ if(!DATA||d.hidden) return; if(names.li!==li()) index(); var Z=zones(), t=names.li+'|'+scene()+'|'+Z.map(function(z){ return z.textContent; }).join('\n'); if(t===sig&&!found.some(function(f){ return f.r.collapsed||!f.r.startContainer.isConnected; })) return; sig=t; found=[];   /* 글이 같아도 마디를 새로 만들면 자리를 잃는다 */
   Z.forEach(function(z){ var W=d.createTreeWalker(z,4), n; while((n=W.nextNode())){ if(n.data.length<2||n.parentElement&&n.parentElement.closest('button,a,script,style')) continue; spots(n.data).forEach(function(o){ var r=d.createRange(); r.setStart(n,o[0]); r.setEnd(n,o[1]); found.push({r:r,id:o[2],z:z}); }); } });
   if(w.CSS&&CSS.highlights&&w.Highlight){ if(found.length) CSS.highlights.set('usn-her',new (Function.prototype.bind.apply(Highlight,[null].concat(found.map(function(f){ return f.r; }))))()); else CSS.highlights.delete('usn-her'); }
   keys(); }
@@ -61,6 +68,9 @@ var css=d.createElement('style'); css.id='usn-heritage-css'; css.textContent=
 '#usnPop .usn-her button:disabled{opacity:.35;cursor:default}#usnPop .usn-her button:focus-visible{outline:2px solid #D2AC5C;outline-offset:-3px}@media(hover:hover){#usnPop .usn-her button:not(:disabled):hover{color:#E6CC92}}'+
 '#usnPop .usn-her-b{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}'+
 '#usnPop .usn-her-p{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain;padding:8px 0 0;background:radial-gradient(ellipse at 50% 62%,rgba(120,146,190,.26),rgba(120,146,190,0) 68%)}#usnPop .usn-her-p[hidden]{display:none}'+
+/* 인물: 둥근 초상과 장르 색 테두리 */
+'#usnPop .usn-her.is-who .usn-her-p{width:min(58%,212px);aspect-ratio:1;object-fit:cover;margin:16px auto 2px;padding:0;border:4px solid var(--usn-cat,var(--usn-face,#A67C1A));border-radius:50%;background:#0b1626}#usnPop .usn-her.is-who .usn-her-t{text-align:center}'+
+'@media(max-height:520px){#usnPop .usn-her.is-who .usn-her-p{width:min(78%,190px)}#usnPop .usn-her.is-who .usn-her-t{text-align:left}}html.ux-land #usnPop .usn-her.is-who .usn-her-p{width:min(78%,190px)}html.ux-land #usnPop .usn-her.is-who .usn-her-t{text-align:left}'+
 '#usnPop .usn-her-t{padding:12px 18px 16px;font-size:calc(16px*var(--her-k,1))}#usnPop .usn-her-n{margin:0;font-size:1.25em;font-weight:700;line-height:1.3;color:#FBF4E2}#usnPop .usn-her-y{margin-top:3px;font-size:.875em;font-weight:600;line-height:1.4;color:var(--usn-accent,#E6CC92)}#usnPop .usn-her-d{margin:9px 0 0;font-size:1em;font-weight:500;line-height:1.62}#usnPop .usn-her-s{margin-top:11px;font-size:max(12px,.75em);line-height:1.45;color:#A6ADB9}'+
 '@media(max-height:520px){#usnPop .usn-her.usn-her{top:auto;width:min(620px,calc(100% - 20px));max-height:calc(100% - 20px);bottom:10px}#usnPop .usn-her-b{display:grid;grid-template-columns:42% 1fr;align-items:start}#usnPop .usn-her button{height:38px}}'+
 'html.ux-land #usnPop .usn-her.usn-her{top:auto;width:min(620px,calc(100% - 20px));max-height:calc(100% - 20px);bottom:10px}html.ux-land #usnPop .usn-her-b{display:grid;grid-template-columns:42% 1fr;align-items:start}'+
@@ -70,7 +80,7 @@ var css=d.createElement('style'); css.id='usn-heritage-css'; css.textContent=
 d.head.appendChild(css);
 var R=d.createElement('div'); R.id='usnPop'; root.appendChild(R); var hk=d.createElement('div'); hk.className='usn-hk'; R.appendChild(hk);
 /* 키보드: 지금 보이는 이름들을 Tab 으로 고를 수 있다. 초점이 오기 전에는 보이지 않는다 */
-function keys(){ var ids=found.map(function(f){ return f.id; }).filter(function(x,i,a){ return a.indexOf(x)===i; }); if(hk.contains(d.activeElement)) return; hk.textContent=''; ids.forEach(function(id){ var b=d.createElement('button'); b.type='button'; b.textContent=T('about')+': '+DATA[id].n[li()]; b.addEventListener('click',function(e){ e.stopPropagation(); open(id,b); }); hk.appendChild(b); }); }
+function keys(){ var ids=found.map(function(f){ return f.id; }).filter(function(x,i,a){ return a.indexOf(x)===i; }); if(hk.contains(d.activeElement)) return; hk.textContent=''; ids.forEach(function(id){ var b=d.createElement('button'); b.type='button'; b.textContent=T(DATA[id].who?'who':'about')+': '+DATA[id].n[li()]; b.addEventListener('click',function(e){ e.stopPropagation(); open(id,b); }); hk.appendChild(b); }); }
 var box=null, cur='', back=null, els={};
 function kk(v){ var o={}; try{ o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){} if(v===undefined){ var k=o.her&&+o.her.k; return k>=.8&&k<=2?k:1; } if(Math.abs(v-1)<.005) delete o.her; else o.her={k:v}; try{ if(Object.keys(o).length) localStorage.setItem(KEY,JSON.stringify(o)); else localStorage.removeItem(KEY); }catch(e){} if(w.USN_CAP&&USN_CAP.keep) USN_CAP.keep('her',v); return v; }
 function size(v){ v=Math.round(Math.max(.8,Math.min(2,v))*10)/10; kk(v); paint(v); }
@@ -86,16 +96,17 @@ function build(){ box=d.createElement('div'); box.className='usn-her'; box.setAt
   box.addEventListener('keydown',function(e){ if(e.key==='Escape'){ e.preventDefault(); close(); } e.stopPropagation(); });
   R.appendChild(box); }
 function fill(){ if(!box||!DATA[cur]) return; var e=DATA[cur], i=li(), pg=e.p&&e.p[SLUG]; box.lang=['ko','en','ja','zh-TW','zh-CN'][i];
-  els.h.textContent=e.n[i]; els.y.textContent=e.y?e.y[i]:''; els.y.style.display=e.y?'':'none'; els.p.textContent=(pg||e.t)[i]; els.note.textContent=T('note'); els.note.style.display='';
+  els.h.textContent=e.n[i]; els.y.textContent=e.y?e.y[i]:''; els.y.style.display=e.y?'':'none'; els.p.textContent=(pg||e.t)[i]; els.note.textContent=T(e.who&&TX[e.k]?e.k:'note'); box.classList.toggle('is-who',!!e.who); els.note.style.display='';
   els.less.setAttribute('aria-label',T('less')); els.more.setAttribute('aria-label',T('more')); els.home.setAttribute('aria-label',T('home')); els.close.setAttribute('aria-label',T('close')); ['less','more','home','close'].forEach(function(k){ els[k].title=els[k].getAttribute('aria-label'); });
-  els.pic.alt=''; var src=BASE+'img/'+e.img+'.webp?v='+V; if(els.pic.getAttribute('src')!==src){ els.pic.hidden=false; els.pic.src=src; } paint(kk()); }
+  els.pic.alt=''; var src=e.who?new URL('../portraits/512/'+e.who+'.webp?v=20261231',BASE).href:BASE+'img/'+e.img+'.webp?v=1.0'; if(els.pic.getAttribute('src')!==src){ els.pic.hidden=false; els.pic.src=src; } paint(kk()); }
 function open(id,from,y){ if(!DATA||!DATA[id]) return false; if(!box){ back=from||null; build(); } cur=id; fill(); els.body.scrollTop=0; if(y!==undefined) box.classList.toggle('up',y>(root.classList.contains('ux-land')?innerWidth:innerHeight)*.42); try{ box.focus({preventScroll:true}); }catch(e){} if(w.USAN_MON&&USAN_MON.close) try{ USAN_MON.close(); }catch(e){} if(w.USN_BACK) USN_BACK.sync(); return true; }
 function close(){ if(!box) return; var b=box; box=null; cur=''; els={}; b.remove(); if(back&&back.isConnected) try{ back.focus({preventScroll:true}); }catch(e){} back=null; if(w.USN_BACK) USN_BACK.sync(); }
 w.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box&&!box.contains(d.activeElement)){ e.preventDefault(); e.stopImmediatePropagation(); close(); } },true);
 new MutationObserver(function(){ sig=''; if(DATA){ index(); scan(); } fill(); }).observe(root,{attributes:true,attributeFilter:['lang']});
 
 /* ═ 시작 ═  첫 화면이 다 뜬 뒤에 자료를 받는다 */
-function go(){ fetch(BASE+'heritage.json?v='+V).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ DATA=j.items; index(); scan(); setInterval(scan,350); }).catch(function(){}); }
+function get(u){ return fetch(u).then(function(r){ if(!r.ok) throw 0; return r.json(); }); }
+function go(){ Promise.all([get(BASE+'heritage.json?v=1.0'),get(new URL('../portraits/people.json?v='+PV,BASE).href).catch(function(){ return null; })]).then(function(z){ DATA=z[0].items; if(z[1]){ BLOCK=z[1].block; Object.keys(z[1].people).forEach(function(k){ var p=z[1].people[k]; DATA['p-'+k]={who:k,n:p.n,a:p.a,t:p.r,k:p.k,w:p.w,x:p.x}; }); } index(); scan(); setInterval(scan,350); }).catch(function(){}); }
 if(w.requestIdleCallback) requestIdleCallback(go,{timeout:2500}); else setTimeout(go,900);
 w.USN_HERITAGE={version:V,open:open,close:close,isOpen:function(){ return !!box; },
   /* 점검용 */

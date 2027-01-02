@@ -54,6 +54,9 @@
   /* ── 자료 ── */
   var data = null, texts = {}, wait = {};
   function get(f) { return wait[f] = wait[f] || fetch(BASE + f + VER).then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); }).catch(function (e) { delete wait[f]; throw e; }); }
+  /* 도착한 사건의 인물 초상(../portraits/people.json). 받지 못하면 글만 보인다 */
+  var faces = {}; fetch(new URL('../portraits/people.json?v=1.0', BASE).href).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { faces = j.events; lab = ''; dirty = true; } }).catch(function () {});
+  function face(L, i) { var k = (faces[list[i].id] || [])[0]; L.classList.toggle('has-fc', !!k); L.style.setProperty('--g', data.genres[data.ev[list[i].id][1]]); L.style.setProperty('--fc', k ? 'url("' + new URL('../portraits/96/' + k + '.webp?v=1.0', BASE).href + '")' : 'none'); }
   function text(l) { return texts[l] ? Promise.resolve() : get('text-' + LANGS[l] + '.json').then(function (d) { texts[l] = d; }); }
   function need() { var l = li(); return Promise.all([data || get('events.json').then(function (d) { data = d; }), text(l)]); }
 
@@ -224,7 +227,7 @@
   }
   function label(i, v, a, w, h) {
     var L = ui.lab, key = li() + '|' + i;
-    if (lab !== key && texts[li()]) { lab = key; var r = row(i); L.firstChild.textContent = when(r[1]); L.lastChild.textContent = r[0]; L._w = L.offsetWidth; L._h = L.offsetHeight; L.classList.remove('is-in'); void L.offsetWidth; L.classList.add('is-in'); }
+    if (lab !== key && texts[li()]) { lab = key; var r = row(i); L.firstChild.textContent = when(r[1]); L.lastChild.textContent = r[0]; face(L, i); L._w = L.offsetWidth; L._h = L.offsetHeight; L.classList.remove('is-in'); void L.offsetWidth; L.classList.add('is-in'); }
     var x = clamp(v[0] - L._w / 2, 8, Math.max(8, w - L._w - 8)), y = v[1] - L._h - 18; if (y < 64) y = v[1] + 18;
     L.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; L.style.opacity = a.toFixed(2); if (v[0] < 0 || v[0] > w || v[1] < 0 || v[1] > h) a = 0; L.style.visibility = a > 0.02 ? 'visible' : 'hidden';
     /* 나라 이름이 핀 이름과 겹치면 나라 이름을 잠시 감춘다. 엔진이 다음 장에 자리를 새로 잡는다 */
@@ -347,6 +350,7 @@
     '.gt-pin.is-now{left:-8px;top:-8px;width:16px;height:16px;border-width:2.5px;z-index:1}',
     '.gt-pin.is-now::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid #fff;opacity:0;animation:gt-ring 2.2s ease-out infinite}@keyframes gt-ring{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.35);opacity:0}}',
     '#gtLab{position:absolute;left:0;top:0;z-index:2;width:max-content;max-width:min(250px,calc(100vw - 32px));padding:6px 11px 7px;border-radius:10px;background:rgba(8,16,30,.86);color:#F7F3EA;text-align:center;visibility:hidden}',
+    '#gtLab.has-fc{padding-left:57px;min-height:52px;box-sizing:border-box;text-align:left}#gtLab.has-fc::before{content:"";position:absolute;left:8px;top:50%;width:36px;height:36px;margin-top:-20px;border:2px solid var(--g);border-radius:50%;background:#0b1626 var(--fc) center/cover}',
     '#gtLab small{display:block;font-size:12px;line-height:1.35;color:var(--usn-accent,#F4C95D);font-weight:600;font-variant-numeric:tabular-nums}#gtLab b{display:block;font-size:15px;line-height:1.35;font-weight:700;text-wrap:balance}#gtLab.is-in>*{animation:gt-in .35s ease-out}@keyframes gt-in{from{opacity:0}}',
     '#gtYr{position:relative}#gtEra{display:flex;align-items:center;gap:7px;font-size:14.5px;line-height:20px;font-weight:600;color:#E6EAF0}#gtEra::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--g)}',
     'html.gt-on #year{white-space:normal;max-width:min(560px,calc(100vw - 40px))}#gtY{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px;color:#F3F1EA;font-size:21px;line-height:1.15;font-weight:500}#gtY>*{min-width:0}#gtY b{font:400 76px/1.06 "NU",Georgia,serif;font-variant-numeric:lining-nums tabular-nums}#gtYr[data-n=l] #gtY{font-size:18px}#gtYr[data-n=l] #gtY b{font-size:48px}',

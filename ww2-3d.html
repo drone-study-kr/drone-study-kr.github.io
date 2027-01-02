@@ -1190,6 +1190,8 @@ function render(t){var WK=WAR?WAR.tick(t):0,OLD=FILM&&!(WAR&&WAR.owns(t));if(OLD
 }
 function leader(x0,y0,x1,y1,a){var d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.round(d/3)),i,k0=16/d;for(i=0;i<=n;i++){var k=k0+(1-k0)*i/n;sprite(x0+(x1-x0)*k,y0+(y1-y0)*k,2.6,[.04,.05,.08],a*.4,2);}for(i=0;i<=n;i++){k=k0+(1-k0)*i/n;sprite(x0+(x1-x0)*k,y0+(y1-y0)*k,1.5,[.96,.86,.62],a*.85,2);}}
 var er=gl.getError();if(er)throw new Error('GL error '+er+' during setup');
+/* 읽기 전용: 그림 안 글자리. 인물 이름표(assets/portraits/usn-people-film.js)가 비켜 선다. 그림에는 영향이 없다 */
+window.__BOXES=function(t){var v=view(t);return readBoxes(t,v).concat(AMB.filter(function(c){return ambAlpha(c,t)>0;}).map(function(c){return cityBox(c,project(v,c.P));})).map(function(b){return{k:'text',b:b};});};
 window.__DURATION=DUR;window.__CUES=CUES;window.__REPORT=REPORT;window.__YEAR=yearAt;window.__SRT=srt;window.__SUBS=SUBS;window.__CLEAN_ON=CLEAN;
 /* how many things can be read at time t, the year included */
 window.__READ=function(t){var n=yearAt(t)!=null&&t<DUR-(EN.dur||0)?1:0;ITEMS.forEach(function(x){if(t>x.a&&t<x.b)n+=x.kind==='title'?(x.sub?3:2):x.kind==='snap'||x.kind==='end'?(x.text?1:0)+(x.sub?1:0):1;});return n;};
@@ -1287,7 +1289,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/narration.js?v=1.3"></script>
 <script src="assets/usannote-3d/player.js?v=1.5"></script>
-<script src="assets/shell/usn-shell.js?v=4.9"></script>
+<script src="assets/shell/usn-shell.js?v=4.10"></script>
 <script>
 /* ⚙ : 언어 · 그래픽(표준 / 울트라) · 자막 · 전체화면. 언어와 자막 단추는 원래 것을 대신 눌러 준다(동작과 주소는 그대로) */
 (function(){
@@ -1327,5 +1329,6 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/films/usn-films.js?v=1.5.1" data-set="ww2" data-work="ww2-map" defer></script>
 <script src="assets/usannote-ask.js?v=1.0.1" defer></script>
+<script src="assets/portraits/usn-people-film.js?v=1.0" defer></script>
 </body>
 </html>

@@ -1,8 +1,9 @@
-/* 나만의 커스텀 연표 v2.2 (2027-01-01)
-   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=2.3"> 와 <script src="/assets/my-timeline/my-timeline.js?v=2.3" defer></script>
+/* 나만의 커스텀 연표 v2.4 (2027-01-02)
+   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=2.4"> 와 <script src="/assets/my-timeline/my-timeline.js?v=2.4" defer></script>
    · 홈: 통합 연표(#trackPanel) 네모칸 위에 [통합 | 내 연표 (N)]. 내 연표는 그 칸 안에서 바로 바뀌고, 확장 아이콘을 누르면 큰 창으로 열린다
    · 한능검 3D 연표 허브: 사건 줄마다 ☆, 사건 목록 위에 [내 연표 (N)]
    자료  events.json · text-<언어>.json 은 scripts/build_my_timeline.py 가 만든다. 파일을 고치면 아래 V 와 부르는 쪽의 ?v= 를 함께 올린다
+   초상  ../portraits/people.json 의 events(scripts/build_portraits.py). 줄에는 작은 초상, 펼치면 이름이 붙는다. 테두리는 사건의 장르 색. 받지 못하면 초상만 빠진다
    출력  미리보기 팝업 · PNG · 인쇄/PDF 는 my-timeline-export.js 가 맡는다. 내 연표를 처음 열 때 불러온다
    색    활성 탭은 usn-shell.js 가 <html> 에 넣는 장르 색(--usn-cat), 사건은 events.json 의 장르 색, 출력 배경은 assets/theme-map.json 에서 읽는다
    저장  localStorage usannote_mytl_v1 = {t: 제목, ids: [사건 ID], c: 비교, h: 가로, v: 홈에서 내 연표를 보던 중, x: {b: 출력 배경, p: 출력 모양, h: 출력 가로}}. 서버로 보내지 않는다. 홈 설정의 내보내기·초기화에 저절로 포함된다
@@ -14,7 +15,7 @@
   'use strict';
   var D = document, W = window, R = D.documentElement;
   if (W.UsanMyTimeline || !W.HTMLDialogElement || !HTMLDialogElement.prototype.showModal || /[?&]clean=1\b/.test(location.search)) return;   /* 촬영 화면에는 붙지 않는다 */
-  var V = '2.3', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 999, TMAX = 40;
+  var V = '2.4', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 999, TMAX = 40;
   var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
   var T = {
     ko: { globe: '지구본 재생', globeN: function (n, m) { return '지구본에서 재생 가능 ' + n + ' / 전체 ' + m + '건'; }, globe0: '사건을 1개 이상 담으면 지구본에서 재생할 수 있습니다.',
@@ -103,7 +104,14 @@
     if (!wait[f]) wait[f] = fetch(BASE + f + '?v=' + V).then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); }).catch(function (e) { delete wait[f]; throw e; });
     return wait[f];
   }
-  function needEvents() { return data ? Promise.resolve(data) : get('events.json').then(function (d) { return (data = d); }); }
+  function needEvents() { return data ? Promise.resolve(data) : Promise.all([get('events.json'), needFaces()]).then(function (z) { return (data = z[0]); }); }
+  var FACE = '/assets/portraits/', FV = '1.0', faces = null, IM = ['상상화', 'Imagined', '想像画', '想像畫', '想象画'];
+  function needFaces() { return faces ? Promise.resolve() : fetch(FACE + 'people.json?v=' + FV).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { faces = j; }).catch(function () { faces = { events: {}, people: {} }; }); }
+  function faceOf(i) { return faces && faces.events[i] || []; }
+  function faceImg(k) { return '<img src="' + FACE + '96/' + k + '.webp?v=' + FV + '" alt="" width="96" height="96" loading="lazy" decoding="async">'; }
+  /* 줄에 두 사람까지. 이름은 사건 제목이나 펼친 글에 있으므로 그림만 둔다 */
+  function faceRow(i) { var f = faceOf(i).slice(0, 2); return f.length ? '<span class="mtl-fc" aria-hidden="true">' + f.map(faceImg).join('') + '</span>' : ''; }
+  function faceList(i) { var f = faceOf(i); return f.length ? '<ul class="mtl-who">' + f.map(function (k) { var p = faces.people[k]; return '<li>' + faceImg(k) + '<span>' + esc(p.n[li()]) + (p.k === 'im' ? '<small>' + IM[li()] + '</small>' : '') + '</span></li>'; }).join('') + '</ul>' : ''; }
   function need() { var l = lang(); return Promise.all([needEvents(), texts[l] || get('text-' + l + '.json').then(function (d) { texts[l] = d; })]); }
   function ready() { return data && texts[lang()]; }
   function known(a) { return a.filter(function (i) { return has(data.ev, i); }); }
@@ -250,11 +258,11 @@
   }
   function row(S, i) {
     var r = texts[lang()][i], on = S.row === i, more = r[2] || mapUrl(i);
-    return '<div class="mtl-row" data-row="' + i + '" style="' + col(i) + '"><i class="mtl-dot" aria-hidden="true"></i><button type="button" class="mtl-ev"' + (more ? ' data-ev="' + i + '" aria-expanded="' + on + '"' : '') + '><small>' + esc(when(r[1])) + ' · ' + esc(work(workOf(i)).t[li()]) + '</small><b>' + esc(r[0]) + '</b></button>' + starBtn(i, r[0]) + (on ? moreOf(i) : '') + '</div>';
+    return '<div class="mtl-row" data-row="' + i + '" style="' + col(i) + '"><i class="mtl-dot" aria-hidden="true"></i><button type="button" class="mtl-ev' + (faceOf(i).length ? ' has-fc' + Math.min(2, faceOf(i).length) : '') + '"' + (more ? ' data-ev="' + i + '" aria-expanded="' + on + '"' : '') + '><small>' + esc(when(r[1])) + ' · ' + esc(work(workOf(i)).t[li()]) + '</small><b>' + esc(r[0]) + '</b>' + faceRow(i) + '</button>' + starBtn(i, r[0]) + (on ? moreOf(i) : '') + '</div>';
   }
   function moreOf(i) {
     var r = texts[lang()][i], u = mapUrl(i);
-    return '<div class="mtl-more">' + (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') + (u ? '<a href="' + u + '">' + esc(t().map) + '</a>' : '') + '</div>';
+    return '<div class="mtl-more">' + (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') + faceList(i) + (u ? '<a href="' + u + '">' + esc(t().map) + '</a>' : '') + '</div>';
   }
 
   /* 내 연표 · 받은 연표 */
@@ -310,7 +318,7 @@
   }
   function item(i, mine, c) {
     var r = texts[lang()][i];
-    return '<li class="mtl-item" style="' + col(i) + '"><i class="mtl-dot" aria-hidden="true"></i><div><small>' + esc(when(r[1])) + '</small><b>' + esc(r[0]) + '</b>' + (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') + (c ? tags(i) : '') + '</div>'
+    return '<li class="mtl-item" style="' + col(i) + '"><i class="mtl-dot" aria-hidden="true"></i><div><small>' + esc(when(r[1])) + '</small><b>' + esc(r[0]) + '</b>' + (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') + faceList(i) + (c ? tags(i) : '') + '</div>'
       + (mine ? '<button type="button" class="mtl-star" data-del="' + i + '" aria-pressed="true" aria-label="' + esc(t().del + ': ' + r[0]) + '" title="' + esc(t().del) + '">' + STAR + '</button>' : '') + '</li>';
   }
 

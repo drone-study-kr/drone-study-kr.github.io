@@ -3398,6 +3398,8 @@ html.desc-fold .side{ border-radius:14px !important; }
 /* 초상화는 512×512 원형 메달리온(assets/portraits/512). 금테가 그림 안에 있어 액자선을 따로 긋지 않는다 */
 #card .fig-frame{ position:relative; display:block; aspect-ratio:1; border-radius:50%; background:#0b1626; box-shadow:0 6px 16px rgba(0,0,0,.42); }
 #card .fig-frame img{ display:block; width:100%; height:100%; object-fit:cover; border-radius:50%; clip-path:circle(48.7%); }
+/* 초상의 바깥 테두리는 그 편의 장르 색(assets/theme-map.json → usn-shell.js 의 --usn-cat). 자리를 차지하지 않게 outline 으로 긋는다 */
+#card .fig-frame,.speechbar .pt:not(:empty){ outline:2.5px solid var(--usn-cat,#d9b86c); outline-offset:0; }
 #card .fig figcaption{ display:flex; flex-direction:column; gap:1px; min-width:0; }
 #card .fig figcaption b{ font-size:12px; font-weight:800; color:#f4ecd8; line-height:1.25; letter-spacing:-.01em; }
 #card .fig .fig-im{ display:inline-block; margin-left:2px; padding:0 6px; border:1px solid rgba(217,184,108,.55); border-radius:99px; color:#d9b86c; font-style:normal; font-size:10px; font-weight:600; line-height:1.5; letter-spacing:0; white-space:nowrap; vertical-align:1px; }
