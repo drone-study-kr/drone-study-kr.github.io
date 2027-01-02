@@ -2,7 +2,8 @@
 """One Earth 박물관 검사. 저장소 맨 위에서: python3 one-earth/tools/qa.py [--shots]   하나라도 어긋나면 1 로 끝난다
 세 화면(390×844 · 844×390 · 1440×900) × 5개국어에서 처음 화면, 카테고리 7개, 나라 창, 모형 카드, ⚙ 패널의 겹침 · 잘림 · 가로 넘침 · JS 오류 · 4xx 를 재고,
 카메라가 닿기 전에 카드가 먼저 뜨지 않는지, 배지 셋과 지구본 색 셋을 보고,
-실제 마우스와 터치로 두 방향 탐색, 확대, 모형 돌리기, 뒤로 가기를 해 본다. 524점의 카드와 79곳의 목록은 언어마다 모두 열어 본다. --shots 는 captures/ 의 그림도 다시 찍는다"""
+근현대 랜드마크 12점이 그 해에만 나타나는지(타임랩스), 겹치는 이웃이 벌어져 서는지, 키 큰 모형이 화면 안에 드는지 재고,
+실제 마우스와 터치로 두 방향 탐색, 확대, 모형 돌리기, 뒤로 가기를 해 본다. 모든 항목의 카드와 나라 목록은 언어마다 모두 열어 본다. --shots 는 captures/ 의 그림도 다시 찍는다"""
 import functools, http.server, io, json, os, sys, threading
 from PIL import Image
 from playwright.sync_api import sync_playwright
@@ -11,16 +12,17 @@ class Hd(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Hd, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f'http://127.0.0.1:{srv.server_port}/one-earth/'; LANGS = ('ko', 'en', 'ja', 'zh-TW', 'zh-CN'); CATS = ('', 'heritage', 'art', 'literature', 'battle', 'science', 'exploration'); bad, n = [], 0
+DATA = json.load(open(os.path.join(ROOT, 'one-earth/data/items.json'), encoding='utf-8'))['items']; ALL, MN = len(DATA), sum('m' in x for x in DATA); MODERN = [x['id'] for x in json.load(open(os.path.join(ROOT, 'one-earth/data/modern.json'), encoding='utf-8'))['items']]
 def ok(name, v, info=''):
     global n; n += 1; print(('  ✓ ' if v else '  ✗ ') + name + (f'  [{info}]' if info not in ('', [], None) else ''), flush=True)
     if not v: bad.append(name)
 # 겹침: 화면에 떠 있는 것끼리 1px 넘게 포개진 짝. 잘림: 글이 제 상자보다 긴 것(밀어서 보는 줄은 그 안의 낱칸만 잰다)
 MEASURE = """()=>{const seen=e=>{for(let x=e;x&&x!==document.documentElement;x=x.parentElement){const c=getComputedStyle(x);if(x.hidden||c.display==='none'||c.visibility==='hidden'||+c.opacity<.05)return false}const r=e.getBoundingClientRect();return r.width>0&&r.height>0},q=s=>[...document.querySelectorAll(s)].filter(seen);
-const P=[...q('#home'),...q('#h1'),...q('#sub'),...q('.usn-find-b'),...q('.usn-gear-b'),...q('#cats'),...q('#lands'),...q('#hint'),...q('.pane'),...q('.usn-wm'),...q('.lb'),...q('#aT'),...q('#aM')],o=[],R=e=>{const r=e.getBoundingClientRect();if(e.id==='cats'||e.id==='lands'){const k=[...e.querySelectorAll('button')].map(b=>b.getBoundingClientRect()).filter(b=>b.right>r.left&&b.left<r.right&&b.bottom>r.top&&b.top<r.bottom);return {left:Math.max(r.left,Math.min(...k.map(b=>b.left))),right:Math.min(r.right,Math.max(...k.map(b=>b.right))),top:Math.max(r.top,Math.min(...k.map(b=>b.top))),bottom:Math.min(r.bottom,Math.max(...k.map(b=>b.bottom)))}}return r},nm=e=>e.id||e.textContent.trim().slice(0,18)||e.className;
+const P=[...q('#home'),...q('#h1'),...q('#sub'),...q('.usn-find-b'),...q('.usn-gear-b'),...q('#cats'),...q('#lands'),...q('#hint'),...q('.pane'),...q('.usn-wm'),...q('.lb'),...q('#aT'),...q('#aM'),...q('#yN'),...q('#yT'),...q('#yH')],o=[],R=e=>{const r=e.getBoundingClientRect();if(e.id==='cats'||e.id==='lands'){const k=[...e.querySelectorAll('button')].map(b=>b.getBoundingClientRect()).filter(b=>b.right>r.left&&b.left<r.right&&b.bottom>r.top&&b.top<r.bottom);return {left:Math.max(r.left,Math.min(...k.map(b=>b.left))),right:Math.min(r.right,Math.max(...k.map(b=>b.right))),top:Math.max(r.top,Math.min(...k.map(b=>b.top))),bottom:Math.min(r.bottom,Math.max(...k.map(b=>b.bottom)))}}return r},nm=e=>e.id||e.textContent.trim().slice(0,18)||e.className;
 for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){if(P[i].contains(P[j])||P[j].contains(P[i]))continue;const a=R(P[i]),b=R(P[j]),w=Math.min(a.right,b.right)-Math.max(a.left,b.left),h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(w>1&&h>1)o.push(nm(P[i])+' × '+nm(P[j])+' '+Math.round(w)+'×'+Math.round(h))}
 const inner=[['#cB>*:not(img)','#cB'],['#cA>*','#cA'],['.ph>*','.ph']];for(const [s] of inner){const L=q(s);for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i].getBoundingClientRect(),b=L[j].getBoundingClientRect(),w=Math.min(a.right,b.right)-Math.max(a.left,b.left),h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(w>1&&h>1)o.push(nm(L[i])+' × '+nm(L[j]))}}
-const cut=q('#h1,#sub,#landB span,#cE,#cM,#cW span,.land em,.chip span,.chip small,.land span,.land small,.lb span,.lb small,#sT,#sS,#cT,#cY,#cD,#cG span,#cC,#cO,.it b,.it span,.it em,.oe-pan button,.oe-pan b').filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'||['H1','H2'].includes(e.tagName)&&e.scrollWidth>e.clientWidth+1).map(nm).concat(q('.lb').filter(e=>{const k=[...e.children].filter(seen).pop().getBoundingClientRect(),z=e.getBoundingClientRect();return k.right>z.right-4}).map(nm));
-const out=q('#aT,#aM,#landB,#h1,#sub,.pane,#hint,.lb,.usn-wm,.usn-gear-b').filter(e=>{const r=e.getBoundingClientRect();return r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1}).map(nm);
+const cut=q('#yT,#yH,#h1,#sub,#landB span,#cE,#cM,#cW span,.land em,.chip span,.chip small,.land span,.land small,.lb span,.lb small,#sT,#sS,#cT,#cY,#cD,#cG span,#cC,#cO,.it b,.it span,.it em,.oe-pan button,.oe-pan b').filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'||['H1','H2'].includes(e.tagName)&&e.scrollWidth>e.clientWidth+1).map(nm).concat(q('.lb').filter(e=>{const k=[...e.children].filter(seen).pop().getBoundingClientRect(),z=e.getBoundingClientRect();return k.right>z.right-4}).map(nm));
+const out=q('#year,#aT,#aM,#landB,#h1,#sub,.pane,#hint,.lb,.usn-wm,.usn-gear-b').filter(e=>{const r=e.getBoundingClientRect();return r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1}).map(nm);
 return {o,cut,out,x:document.documentElement.scrollWidth-innerWidth,lb:q('.lb').length}}"""
 def clean(r): return not r['o'] and not r['cut'] and not r['out'] and r['x'] <= 0
 def why(r): return {k: r[k][:4] if isinstance(r[k], list) else r[k] for k in ('o', 'cut', 'out', 'x') if r[k] and r[k] != 0} or ''
@@ -54,7 +56,7 @@ with sync_playwright() as p:
         c.route(lambda u: '127.0.0.1' not in u and not u.startswith('blob:'), lambda r: r.fulfill(status=200, content_type='text/javascript', body=''))   # 바깥 통계 서버는 검사 환경에서 막혀 있어 빈 답으로 대신한다
         pg.on('pageerror', lambda e: pg.errs.append('pageerror ' + str(e)[:300])); pg.on('console', lambda m: pg.errs.append('console ' + m.text[:300]) if m.type == 'error' or 'one-earth' in m.text else None); pg.on('response', lambda r: pg.errs.append(f'{r.status} {r.url}') if r.status >= 400 else None); pg.on('requestfailed', lambda r: pg.errs.append('failed ' + r.url) if r.failure and 'ABORTED' not in r.failure else None)
         pg.goto(URL + '?' + q); pg.wait_for_function('!document.getElementById("usLoader")&&document.documentElement.classList.contains("ready")', timeout=120000)
-        if wait: pg.wait_for_function('OE.M.ready===12', timeout=200000); rest(pg)
+        if wait: pg.wait_for_function('OE.M.ready===OE.M.items.length', timeout=200000); rest(pg)
         return pg
     def rest(pg): pg.wait_for_timeout(250); pg.wait_for_function('OE.idle()', timeout=120000); pg.wait_for_timeout(1100)
     shot = lambda pg, f: SHOT and pg.screenshot(path=os.path.join(CAP, f), type='jpeg', quality=86)
@@ -91,13 +93,13 @@ with sync_playwright() as p:
         if wide:
             ok('나라 목록이 저절로 접힌다', not pg.is_visible('#landL') and pg.get_attribute('#landB', 'aria-expanded') == 'false'); pg.click('#landB'); pg.wait_for_timeout(300); pg.click('#cN'); rest(pg); r = pg.evaluate(MEASURE); ok('직접 펴면 다음 항목에서도 펴져 있고 겹침 0', pg.is_visible('#landL') and clean(r), why(r)); pg.evaluate('OE.close()'); rest(pg); ok('카드를 닫으면 목록이 돌아온다', pg.is_visible('#landL'))
         pg.evaluate("OE.close();OE.open('geunjeong')"); pg.wait_for_timeout(150); pg.evaluate('OE.close()'); rest(pg); ok(f'{w}×{h} 날아가다 닫으면 카드가 남지 않고 핀이 돌아온다', not pg.is_visible('#card') and not pg.is_visible('#anchor') and pg.evaluate('OE.G.look().dim') > .99); ok('오류 0', not pg.errs, pg.errs[:3]); pg.context.close()
-    pg = page(1440, 900, 'lang=ko&gfx=eco', reduced_motion='reduce'); z = pg.evaluate("(()=>{const o={};for(const x of OE.items){OE.open(x.id);const k=document.getElementById('cE').textContent,w=x.fiction?'문학적 가상':x.certainty==='inferred'?'추정':'실재';if(k!==w)o.bad=(o.bad||0)+1;o[k]=(o[k]||0)+1}OE.close();return o})()"); ok('배지: 실재 465 · 추정 36 · 문학적 가상 23', z == {'실재': 465, '추정': 36, '문학적 가상': 23}, z)
-    pg.evaluate("OE.cat('battle')"); ok('거른 수와 전체 수를 나누어 적는다', pg.inner_text('#sub') == '전투 192점 · 전체 524점' and pg.evaluate("[...document.querySelectorAll('.land')].every(b=>+b.querySelector('small').textContent===OE.items.filter(x=>x.category==='battle'&&(x.country===b.dataset.c||(x.also||[]).includes(b.dataset.c))).length&&+b.querySelector('em').textContent.slice(2)===OE.items.filter(x=>x.country===b.dataset.c||(x.also||[]).includes(b.dataset.c)).length)"), pg.inner_text('#sub')); pg.evaluate("OE.land('TR','battle')"); ok('나라 창도 같다', '전체 28점' in pg.inner_text('#sS'), pg.inner_text('#sS')); pg.evaluate("OE.close();OE.cat('')"); pg.context.close()
+    pg = page(1440, 900, 'lang=ko&gfx=eco', reduced_motion='reduce'); z = pg.evaluate("(()=>{const o={};for(const x of OE.items){OE.open(x.id);const k=document.getElementById('cE').textContent,w=x.fiction?'문학적 가상':x.certainty==='inferred'?'추정':'실재';if(k!==w)o.bad=(o.bad||0)+1;o[k]=(o[k]||0)+1}OE.close();return o})()"); ok('배지: 실재 477 · 추정 36 · 문학적 가상 23', z == {'실재': 477, '추정': 36, '문학적 가상': 23}, z)
+    pg.evaluate("OE.cat('battle')"); ok('거른 수와 전체 수를 나누어 적는다', pg.inner_text('#sub') == f'전투 192점 · 전체 {ALL}점' and pg.evaluate("[...document.querySelectorAll('.land')].every(b=>+b.querySelector('small').textContent===OE.items.filter(x=>x.category==='battle'&&(x.country===b.dataset.c||(x.also||[]).includes(b.dataset.c))).length&&+b.querySelector('em').textContent.slice(2)===OE.items.filter(x=>x.country===b.dataset.c||(x.also||[]).includes(b.dataset.c)).length)"), pg.inner_text('#sub')); pg.evaluate("OE.land('TR','battle')"); ok('나라 창도 같다', '전체 28점' in pg.inner_text('#sS'), pg.inner_text('#sS')); pg.evaluate("OE.close();OE.cat('')"); pg.context.close()
     SAT = "(()=>{OE.G.touch();OE.G.frame(0,C=>OE.M.place(C),true);const g=document.getElementById('gl'),c=document.createElement('canvas');c.width=90;c.height=60;const x=c.getContext('2d');x.drawImage(g,g.width*.42,g.height*.3,g.width*.34,g.height*.4,0,0,90,60);const d=x.getImageData(0,0,90,60).data,S=[],V=[];for(let i=0;i<d.length;i+=4){const a=Math.max(d[i],d[i+1],d[i+2]),b=Math.min(d[i],d[i+1],d[i+2]);S.push(a?(a-b)/a:0);V.push(a)}S.sort((a,b)=>a-b);return [S[S.length>>1],V.reduce((a,b)=>a+b)/V.length,Array.from(d).filter((v,i)=>i%16<3)]})()"
     for w, h, touch in ((1440, 900, False), (390, 844, True), (844, 390, True)):
         pg = page(w, h, 'lang=ko', touch); R = {'dark': [pg.evaluate('OE.G.look()'), pg.evaluate(SAT)]}
         for k in ('atlas', 'color'):
-            pg.click('.usn-gear-b'); pg.wait_for_selector('.sk-' + k); pg.evaluate("k=>document.querySelector('.sk-'+k).click()", k); pg.wait_for_timeout(300); on = pg.get_attribute('.sk-' + k, 'aria-pressed') == 'true'; pg.reload(); pg.wait_for_function('window.OE&&!document.getElementById("usLoader")&&OE.M.ready===12', timeout=200000); rest(pg); R[k] = [pg.evaluate('OE.G.look()'), pg.evaluate(SAT), on]
+            pg.click('.usn-gear-b'); pg.wait_for_selector('.sk-' + k); pg.evaluate("k=>document.querySelector('.sk-'+k).click()", k); pg.wait_for_timeout(300); on = pg.get_attribute('.sk-' + k, 'aria-pressed') == 'true'; pg.reload(); pg.wait_for_function('window.OE&&!document.getElementById("usLoader")&&OE.M.ready===OE.M.items.length', timeout=200000); rest(pg); R[k] = [pg.evaluate('OE.G.look()'), pg.evaluate(SAT), on]
         ok(f'{w}×{h} 지구본 색 셋: 기본은 우주 다크(밤 면 0.30), 고른 색은 다시 열어도 그대로', R['dark'][0]['floor'] == .3 and not R['dark'][0]['atlas'] and R['atlas'][0]['atlas'] == 1 and R['color'][0]['color'] == 1 and not R['color'][0]['atlas'] and not R['dark'][0]['color'] and R['atlas'][2] and R['color'][2]); ok(f'{w}×{h} 세 색이 서로 다르고 컬러가 가장 밝다', R['color'][1][1] > max(R['dark'][1][1], R['atlas'][1][1]) + 8 and sum(abs(a - b2) for a, b2 in zip(R['atlas'][1][2], R['dark'][1][2])) / len(R['dark'][1][2]) > 4, {k: [round(x, 2) for x in v[1][:2]] for k, v in R.items()}); ok(f'{w}×{h} 세계사 색에서 맞닿은 나라끼리 같은 색 0', pg.evaluate('OE.G.clash') == [], pg.evaluate('OE.G.clash')); ok('오류 0', not pg.errs, pg.errs[:3]); pg.context.close()
     print('\n■ 색을 누른 순간(휴대폰은 손가락으로)')
     COVER = "()=>{let n=0,k=0;for(let y=4;y<innerHeight;y+=8)for(let x=4;x<innerWidth;x+=8)if(OE.G.ground(x,y)){n++;const e=document.elementFromPoint(x,y);if(e&&e.closest('.usn-gear'))k++}return Math.round(k/n*100)}"   # 펼친 패널이 지구본을 가리는 비율
@@ -117,15 +119,44 @@ with sync_playwright() as p:
     for v, k in (('1', 'color'), ('mono', 'atlas'), ('0', 'dark'), ('엉뚱한 값', 'dark')):
         pg = page(1440, 900, 'lang=ko&gfx=eco', wait=False, init=f"localStorage.setItem('{KEY}','{v}')"); pg.click('.usn-gear-b'); pg.wait_for_selector('.sk'); ok(f'앞선 저장값 {v} → {k}', pg.get_attribute('.sk-' + k, 'aria-pressed') == 'true' and pg.evaluate('OE.G.look().color') == (k == 'color')); pg.context.close()
 
-    print('\n■ 그리는 횟수와 자리'); pg = page(1440, 900, 'lang=ko&perf=1'); s = pg.evaluate('OE.M.stats()'); ok('모형 12점이 모두 섰다', s['ready'] == 12 and not s['error'], s['error']); D = []
+    print('\n■ 그리는 횟수와 자리'); pg = page(1440, 900, 'lang=ko&perf=1'); s = pg.evaluate('OE.M.stats()'); ok(f'모형 {MN}점이 모두 섰다', s['ready'] == MN == 24 and not s['error'], s['error']); D = []
     for lon in range(-180, 180, 30): pg.evaluate("l=>{OE.G.fly({lon:l,lat:15,d:OE.G.home()},0)}", lon); pg.wait_for_timeout(700); D.append(pg.evaluate('[OE.G.stats.model,OE.G.stats.calls,OE.M.items.filter(e=>e.vis).length]'))
     ok('지구를 한 바퀴 돌려도 모형 전체가 드로우콜 2회 이하', max(d[0] for d in D) <= 2, f'모형 {max(d[0] for d in D)}회, 화면 전체 {max(d[1] for d in D)}회, 삼각형 {round(s["tris"]):,}'); N = []
     for m in [x['id'] for x in s['items']]:
         pg.evaluate('m=>OE.open(m)', m); rest(pg); pg.wait_for_function('m=>OE.M.near&&OE.M.near.id===m', arg=m, timeout=90000); pg.wait_for_timeout(500)
         N.append(pg.evaluate("""m=>{const x=OE.items.find(q=>q.m===m),e=OE.M[m],o=e.obj.matrix.elements,B=e.bottom,p=[o[12]+o[4]*B,o[13]+o[5]*B,o[14]+o[6]*B],r=Math.PI/180,lat=Math.asin(p[1]/Math.hypot(...p))/r,lon=Math.atan2(-p[2],p[0])/r;return [m,OE.M.near.draws,Math.hypot(lat-x.lat,(lon-x.lon)*Math.cos(lat*r)),Math.hypot(...p),OE.M.near.ntris]}""", m))
     ok('고른 모형도 1~2회', all(1 <= q[1] <= 2 for q in N), ' '.join(f'{q[0]}:{q[1]}' for q in N)); ok('모형의 밑면 한가운데가 항목의 위도 · 경도에 있다(오차 0.01도 안, 땅 높이)', all(q[2] < .01 and abs(q[3] - 1) < 1e-4 for q in N), max(round(q[2], 5) for q in N)); ok('오류 0', not pg.errs, pg.errs[:3])
-    if SHOT: json.dump({'batch': {'draws': 2, 'tris': round(s['tris']), 'models': 12}, 'near': {q[0]: {'draws': q[1], 'tris': round(q[4])} for q in N}}, open(os.path.join(CAP, 'stats.json'), 'w'), indent=1)
+    if SHOT: json.dump({'batch': {'draws': 2, 'tris': round(s['tris']), 'models': MN}, 'near': {q[0]: {'draws': q[1], 'tris': round(q[4])} for q in N}}, open(os.path.join(CAP, 'stats.json'), 'w'), indent=1)
     pg.context.close()
+
+    print('\n■ 근현대 랜드마크와 연도 타임랩스')
+    # 한 장마다: 아직 오지 않은 해의 항목이 보이거나 모형이 서 있으면 적는다. 닿은 해마다 그 모형이 서 있는지와 글의 겹침을 잰다
+    SPY = "(()=>{window.EARLY=[];(function f(){const q=OE.lapse();if(q&&OE.S.year!==null){for(const x of OE.items)if(x.vis&&x.year>OE.S.year)EARLY.push([OE.S.year,x.id]);for(const e of OE.M.items)if(e.want&&e.k>.5&&OE.by[e.id].year>OE.S.year)EARLY.push([OE.S.year,'모형 '+e.id])}requestAnimationFrame(f)})()})()"
+    YR = {x['id']: x['year'] for x in DATA}; WANT = sorted((YR[m], m) for m in MODERN)
+    for w, h, touch in ((1440, 900, False), (390, 844, True), (844, 390, True)):
+        pg = page(w, h, 'lang=ko', touch); tag = f'{w}x{h}'
+        for m, nb in (('empire', 'her-statue-of-liberty'), ('lotte', 'geunjeong')):
+            z = []
+            for d in (0, .9, .45, .2):
+                pg.evaluate('([m,d])=>{const x=OE.by[m];OE.G.fly({lon:x.lon,lat:x.lat,d:d||OE.G.home()},0)}', [m, d]); pg.wait_for_timeout(1100); z.append(pg.evaluate("([m,nb])=>{const e=OE.M[m],n=OE.G.project(OE.by[nb].v),g=document.querySelector('#ties g:not([visibility=hidden]) line'),o=OE.M[nb];return [e.want,Math.hypot(e.sp[0]-n[0],e.sp[1]-n[1])/e.px,!!g,o?o.want:1,OE.G.stats.model]}", [m, nb]))
+            near = z[1:]; ok(f'{tag} {m} ↔ {nb}: 벌려 서서 둘 다 보이고 점선이 실제 위치를 잇는다', all(q[0] and q[1] >= .94 and q[2] and q[3] for q in near) and max(q[4] for q in z) <= 2, [round(q[1], 2) for q in z])
+        pg.evaluate("OE.open('empire')"); rest(pg); ok(f'{tag} 고르면 실제 좌표로 돌아온다', pg.evaluate("OE.M.empire.pos.distanceTo(OE.M.empire.at)<1e-4"))
+        T2 = []
+        for m in MODERN:
+            pg.evaluate('m=>OE.open(m)', m); rest(pg); v = pg.evaluate("(()=>{const e=OE.M[OE.S.item.m],x=OE.S.item,t=(e.top-e.bottom)*e.rad/e.R,p=OE.G.project(x.v.clone().multiplyScalar(1+t)),b=document.getElementById('cats').getBoundingClientRect().bottom;return [x.id,Math.round(p[1]-b)]})()"); r = pg.evaluate(MEASURE)
+            if v[1] < 0 or not clean(r): T2.append([v, why(r)])
+        ok(f'{tag} 12점 모두 꼭대기가 칩 아래에 들고 글 겹침 0', not T2, T2[:3]); pg.evaluate('OE.close()'); rest(pg)
+        pg.evaluate(SPY); pg.click('.usn-gear-b'); pg.wait_for_timeout(700); pg.click('.oe-go'); G2 = []; B2 = []
+        for i in range(len(WANT)):
+            pg.wait_for_function('i=>{const q=OE.lapse();return q&&q.i===i&&q.step!=="go"}', arg=i, timeout=90000, polling=30); pg.wait_for_timeout(500); G2.append(tuple(pg.evaluate("(()=>{const q=OE.lapse();return [OE.S.year,q.id,+document.getElementById('yN').textContent===OE.S.year,OE.M[q.id].want]})()"))); r = pg.evaluate(MEASURE); B2.append(why(r)) if not clean(r) else None
+            if i == 2: shot(pg, tag + '-7-timelapse-1931.jpg')
+        ok(f'{tag} 타임랩스: 12점이 저마다 그 해에 선다', [q[:2] for q in G2] == WANT and all(q[2] and q[3] for q in G2), G2 if [q[:2] for q in G2] != WANT else ''); ok(f'{tag} 타임랩스: 연도 글과 이름표 · 칩 겹침 0', not B2, B2[:2]); pg.wait_for_function('!OE.lapse()', timeout=90000); e = pg.evaluate('EARLY'); ok(f'{tag} 아직 오지 않은 해의 핀과 모형을 미리 보이지 않는다', not e, e[:4]); ok(f'{tag} 끝나면 모두 다시 보인다', pg.evaluate("OE.S.year===null&&document.getElementById('year').hidden&&OE.items.every(x=>x.vis)"))
+        pg.evaluate('OE.play()'); pg.wait_for_timeout(600); (pg.touchscreen.tap if touch else pg.mouse.click)(w * .45, h * .6); pg.wait_for_timeout(300); ok(f'{tag} 화면을 누르면 멈추고 아무 창도 열리지 않는다', pg.evaluate('!OE.lapse()&&OE.S.year===null') and not pg.is_visible('#card') and not pg.is_visible('#sheet')); R2 = []
+        for l in LANGS:
+            pg.evaluate('l=>OE.lang(l)', l); pg.wait_for_timeout(300); pg.evaluate('OE.play()'); pg.wait_for_timeout(500); v = pg.evaluate("ids=>{const t=document.getElementById('yT'),b=[];for(const m of ids){t.textContent=OE.name(m);const r=document.getElementById('year').getBoundingClientRect();if(r.left<8||r.right>innerWidth-8||t.getClientRects().length>1)b.push(m)}return b}", MODERN); R2 += [[l, v]] if v or not pg.inner_text('#yH') else []; pg.evaluate('OE.year(null)')
+        ok(f'{tag} 5개국어 이름이 한 줄에 든다', not R2, R2); ok('오류 0', not pg.errs, pg.errs[:3]); pg.context.close()
+    pg = page(1440, 900, 'lang=ko&year=1931'); ok('?year=1931: 1931년까지 세워진 모형만', pg.evaluate("OE.items.every(x=>x.vis===(x.year<=1931))&&OE.S.year===1931") and pg.inner_text('#yN') == '1931'); pg.context.close()
+    pg = page(1440, 900, 'lang=ko&year=play&clean=1', wait=False, reduced_motion='reduce'); pg.wait_for_function('OE.lapse()', timeout=30000); ok('?year=play&clean=1: 조작 안내 없이 바로 돈다(동작 줄이기 포함)', pg.evaluate("!!OE.lapse()&&!document.getElementById('yH').textContent")); pg.context.close()
 
     print('\n■ 마우스(PC)'); pg = page(1440, 900, 'lang=ko'); pg.click('#cats .chip:nth-child(5)'); rest(pg); ok('칩 → 전투만 남고 나라 목록의 수도 바뀐다', pg.evaluate("OE.S.cat==='battle'&&[...document.querySelectorAll('.land small')].reduce((a,e)=>a+ +e.textContent,0)>=OE.items.filter(x=>x.category==='battle').length")); pg.click('.land[data-c=TR]'); rest(pg); ok('카테고리 → 나라: 튀르키예의 전투만', pg.evaluate("OE.S.land==='TR'&&OE.S.list.length>3&&OE.S.list.every(x=>x.country==='TR'&&x.category==='battle')"))
     pg.click('#sF .chip:first-child'); pg.wait_for_timeout(400); ok('창 안의 전체 칩 → 그 나라의 전 항목', pg.evaluate("OE.S.list.length===OE.items.filter(x=>x.country==='TR').length")); pg.keyboard.press('Escape'); rest(pg); ok('Esc 로 닫힌다', not pg.is_visible('#sheet')); pg.click('#cats .chip:first-child'); rest(pg)
@@ -156,5 +187,5 @@ with sync_playwright() as p:
     print('\n■ 예비 길'); pg = page(390, 844, 'lang=ko&clean=1', True); ok('?clean=1 에 조작 요소가 없다', pg.evaluate("['#top','#cats','#lands','.usn-gear','#card','#sheet','#hint'].every(s=>[...document.querySelectorAll(s)].every(e=>getComputedStyle(e).display==='none'))")); pg.context.close()
     pg = page(390, 844, 'lang=en&item=petra&country=JO', True); ok('?item= 주소로 바로 열린다', pg.evaluate("OE.S.item&&OE.S.item.id==='petra'") and pg.inner_text('#cT').startswith('Al-Khazneh')); pg.context.close()
     pg = page(390, 844, 'lang=ko', True, False, "HTMLCanvasElement.prototype.getContext=(f=>function(t,...a){return /webgl/.test(t)?null:f.call(this,t,...a)})(HTMLCanvasElement.prototype.getContext)"); pg.wait_for_timeout(800); pg.tap('.land'); pg.wait_for_timeout(500); ok('3D 를 못 그리는 기기에서는 나라 목록으로 본다', pg.is_visible('#sheet')); pg.context.close()
-    pg = page(1440, 900, 'lang=ko', init='delete window.Worker'); ok('작업자를 못 쓰는 브라우저에서도 12점이 선다', pg.evaluate('OE.M.ready===12&&!OE.M.error') and not pg.errs, pg.errs[:2]); pg.context.close(); b.close()
+    pg = page(1440, 900, 'lang=ko', init='delete window.Worker'); ok('작업자를 못 쓰는 브라우저에서도 모두 선다', pg.evaluate('OE.M.ready===OE.M.items.length&&!OE.M.error') and not pg.errs, pg.errs[:2]); pg.context.close(); b.close()
 print(f'\n{n - len(bad)}/{n} 통과' + (' · 실패: ' + ', '.join(bad) if bad else '')); sys.exit(1 if bad else 0)

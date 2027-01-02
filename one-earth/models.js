@@ -1,13 +1,14 @@
-/* One Earth 박물관 · 지구본 위의 모형 12점 (세계 10대 유적 + 백경 · 노틸러스호)
-   모형은 새로 만들지 않는다. 유적은 assets/monuments/aaa, 명작은 assets/literary-assets 의 것을 museum-lobby/exhibit-worker.js 가 지어 보내 준 덩어리를 그대로 쓴다
-   · 먼 모습 12점을 한 덩어리로 합쳐 그리기 2번(몸체 1 + 나뭇잎 1)에 모두 그린다. 모형마다의 자리와 크기는 uM[12], 재질 값은 tPar(7 × 576칸), 무늬는 그림 배열 한 벌
+/* One Earth 박물관 · 지구본 위의 모형 (세계 10대 유적 + 백경 · 노틸러스호 + 근현대 랜드마크 12점)
+   모형은 새로 만들지 않는다. 유적은 assets/monuments/aaa, 명작은 assets/literary-assets 의 것을 museum-lobby/exhibit-build.js 가 지어 보내 준 덩어리를 그대로 쓴다(작업자는 model-worker.js)
+   · 먼 모습 몇 점이든 한 덩어리로 합쳐 그리기 2번(몸체 1 + 나뭇잎 1)에 모두 그린다. 모형마다의 자리와 크기는 uM[점 수], 재질 값은 tPar(7 × 48·점 수 칸), 무늬는 그림 배열 한 벌
    · 가까운 모습 고른 한 점만 따로 지어 1~2번에 그린다. 그동안 그 모형은 먼 덩어리에서 빠진다
    · 그늘과 스포트라이트의 그림자: 먼 모습은 꼭짓점에 미리 셈해 두고, 가까운 모습은 3D 격자(tVol)에서 읽는다
-   · 세우는 법 좌표 위에만 세운다. 멀리서는 정수리만 보이지 않게 보는 쪽으로 몸을 기울이고, 다가가면 땅에 똑바로 선다. 겹치면 차례가 뒤인 모형이 물러나고 그 자리에는 핀이 남는다 */
+   · 세우는 법 좌표 위에만 세운다. 멀리서는 정수리만 보이지 않게 보는 쪽으로 몸을 기울이고, 다가가면 땅에 똑바로 선다. 겹치면 차례가 뒤인 모형이 물러나고 그 자리에는 핀이 남는다
+   · 벌려 세우기 너무 가까워 아무리 다가가도 포개지는 짝(items 의 by)만, 뒤에 생긴 쪽을 이웃의 반대편으로 모형 하나 폭만큼 옮겨 세운다. 실제 위치와 모형 사이의 선은 app.js 의 ties 가 긋는다. 그 모형을 고르면 실제 위치로 돌아온다 */
 (function () {
   'use strict';
-  var w = window, T = w.THREE, d = document, PI = Math.PI, HERE = d.currentScript.src, WORK = '../museum-lobby/exhibit-worker.js?v=1', BUILD = '../museum-lobby/exhibit-build.js?v=1', FORCE = (/[?&]lod=([01])\b/.exec(location.search) || [])[1];
-  var V_HEAD = '#ifdef OE_BATCH\nuniform mat4 uM[12];attribute vec4 aX;flat varying float vRow;varying vec2 vBake;flat varying vec3 vSun;mat3 oeR;\n#else\nuniform vec3 uSunL;flat varying vec3 vSun;\n#endif\nattribute vec4 aTint;attribute float aMat;varying vec4 vTint;varying vec3 vL;varying vec3 vNL;flat varying float vMat;\n';
+  var w = window, T = w.THREE, d = document, PI = Math.PI, HERE = d.currentScript.src, WORK = 'model-worker.js?v=1', BUILD = './model-build.js?v=1', FORCE = (/[?&]lod=([01])\b/.exec(location.search) || [])[1];
+  var V_HEAD = '#ifdef OE_BATCH\nuniform mat4 uM[OE_N];attribute vec4 aX;flat varying float vRow;varying vec2 vBake;flat varying vec3 vSun;mat3 oeR;\n#else\nuniform vec3 uSunL;flat varying vec3 vSun;\n#endif\nattribute vec4 aTint;attribute float aMat;varying vec4 vTint;varying vec3 vL;varying vec3 vNL;flat varying float vMat;\n';
   var V_NORM = '#ifdef OE_BATCH\noeR=mat3(uM[int(aX.x+.5)]);float oeS=length(oeR[0]);objectNormal=oeR*objectNormal/max(oeS,1e-9);vRow=aX.x*48.;vBake=aX.yz/255.;vSun=normalize((viewMatrix*vec4(oeR*vec3(.46,.68,.57),0.)).xyz);\n#else\nvSun=normalize(normalMatrix*uSunL);vL=position;\n#endif\n';
   var V_POS = 'vL=position;vNL=normal;vTint=aTint;vMat=aMat;\n#ifdef OE_BATCH\ntransformed=(uM[int(aX.x+.5)]*vec4(position,1.)).xyz;vMat+=vRow;\n#endif\n';
   var F_HEAD = ['uniform sampler2DArray tA,tN;uniform sampler2D tMac,tPar;uniform float uShow,uTop;varying vec4 vTint;varying vec3 vL;varying vec3 vNL;flat varying float vMat;flat varying vec3 vSun;vec4 P0,P1,P2,P3,P4,P5,P6;float aaAO,aaTA,aaVis;vec4 aaNR;float aaMoss,aaD;',
@@ -32,7 +33,7 @@
 
   w.OE_MODELS = function (o) {
     /* o: { globe, items:[{ id, lat, lon }](차례 = 겹칠 때 먼저 서는 차례), mobile, calm, tier() } */
-    var G = o.globe, N = 12, size = o.mobile ? 128 : 256, LAY = 84, white = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), X = { ready: 0, error: '', items: [], near: null }; white.needsUpdate = true;
+    var G = o.globe, N = o.items.length, size = o.mobile ? 128 : 256, LAY = 84, white = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), X = { ready: 0, error: '', items: [], near: null }; white.needsUpdate = true;
     function arr(srgb) { var t = new T.DataArrayTexture(new Uint8Array(size * size * 4 * LAY), size, size, LAY); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = o.mobile ? 2 : 6; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; }
     var A = arr(true), B = arr(false), used = {}, top = 0, par = new Float32Array(28 * 48 * N), parT = new T.DataTexture(par, 7, 48 * N, T.RGBAFormat, T.FloatType), leafMap = null, uM = []; for (var i = 0; i < N; i++) uM.push(new T.Matrix4().makeScale(0, 0, 0));
     var C = { tA: { value: A }, tN: { value: B }, tMac: { value: white }, tPar: { value: parT }, uM: { value: uM } };
@@ -40,7 +41,7 @@
     (function () { var s = new T.Scene(), g = new T.SphereGeometry(5, 24, 16), c = [], p = g.attributes.position; for (var i = 0; i < p.count; i++) { var y = p.getY(i) / 5, k = Math.max(0, y), q = new T.Color().setRGB(.16, .18, .22).lerp(new T.Color().setRGB(.62, .78, 1.1), Math.pow(k, .6)); if (y > .55 && p.getX(i) > 0) q.add(new T.Color(1.6, 1.4, 1.1)); c.push(q.r, q.g, q.b); } g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); s.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }))); var m = new T.PMREMGenerator(G.renderer); G.models.environment = m.fromScene(s, .04).texture; G.models.environmentIntensity = .85; m.dispose(); })();
 
     function material(leaf, batch, U) {
-      var m = new T.MeshStandardMaterial({ map: leaf && leafMap || white, roughness: 1, metalness: 0, side: T.DoubleSide }); if (leaf) m.defines.AA_LEAF = 1; if (batch) m.defines.OE_BATCH = 1;
+      var m = new T.MeshStandardMaterial({ map: leaf && leafMap || white, roughness: 1, metalness: 0, side: T.DoubleSide }); if (leaf) m.defines.AA_LEAF = 1; if (batch) { m.defines.OE_BATCH = 1; m.defines.OE_N = N; }
       m.onBeforeCompile = function (h) { Object.assign(h.uniforms, C, U); h.vertexShader = V_HEAD + h.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + V_NORM).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + V_POS);
         h.fragmentShader = h.fragmentShader.replace('#include <common>', '#include <common>\n' + F_HEAD).replace('#include <map_fragment>', F_MAP).replace('#include <alphatest_fragment>', '').replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(mix(aaNR.b*P6.w,.95,max(aaMoss,aaD)),.05,1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=clamp(P0.a*aaNR.a*(1.-aaD),0.,1.);').replace('#include <normal_fragment_maps>', leaf ? '' : F_NRM).replace('#include <aomap_fragment>', F_LIT).replace('#include <emissivemap_fragment>', leaf ? '' : 'totalEmissiveRadiance+=aaT.rgb*aaT.rgb*P0.rgb*P4.w*P6.z;'); };
       m.customProgramCacheKey = function () { return 'oe-' + (leaf ? 'leaf' : 'body') + (batch ? '-batch' : ''); }; return m;
@@ -75,11 +76,13 @@
       for (var i in r.mats) { var m = r.mats[i], at = (e.n * 48 + +i) * 28; par.set(m.p, at); par[at + 23] = used[pre + m.t] || 0; } parT.needsUpdate = true;
     }
 
-    /* ───── 열두 점 ───── */
-    var left = o.items.length; o.items.forEach(function (q, n) { var e = { id: q.id, n: n, lat: q.lat, lon: q.lon, lit: q.id === 'moby-dick' || q.id === 'nautilus', at: G.xyz(q.lon, q.lat), k: 0, want: 0, m: new T.Matrix4(), obj: null, used: 0, tris: 0 }; X.items.push(e); X[q.id] = e; });
+    /* ───── 모형 목록 ───── */
+    /* 이웃의 반대편을 가리키는 땅 위의 방향 */
+    function away(q) { var a = G.xyz(q.lon, q.lat), v = a.clone().sub(G.xyz(q.by[0], q.by[1])); return v.addScaledVector(a, -v.dot(a)).normalize(); }
+    var left = o.items.length; o.items.forEach(function (q, n) { var e = { id: q.id, n: n, lat: q.lat, lon: q.lon, lit: q.id === 'moby-dick' || q.id === 'nautilus', at: G.xyz(q.lon, q.lat), pos: G.xyz(q.lon, q.lat), by: q.by ? away(q) : null, k: 0, want: 0, m: new T.Matrix4(), obj: null, used: 0, tris: 0 }; X.items.push(e); X[q.id] = e; });
     X.start = function () {
       var c = G.cam.position; Lane('lit'); for (var i = 0; i < (o.mobile ? 2 : 3); i++) Lane('mon');
-      X.items.slice().sort(function (a, b) { return b.at.dot(c) - a.at.dot(c); }).forEach(function (e) { ask(e, [2], { vol: true, macro: !e.lit, leaf: !e.lit }, function (r) { rows(e, r); e.R = r.R; e.bottom = r.bottom; e.top = r.top; e.ms = r.ms; for (var k in r.lods[2]) { var g = r.lods[2][k]; e.tris += g.i.length / 3; (k === 'leaf' ? leaf : body).add(g, e.n, bake(g, r.vol)); } e.on = true; e.born = performance.now(); }, function () { left--; X.ready = o.items.length - left; if (X.onready) X.onready(e); G.touch(); }); });
+      X.items.slice().sort(function (a, b) { return b.at.dot(c) - a.at.dot(c); }).forEach(function (e) { ask(e, [2], { vol: true, macro: !e.lit, leaf: !e.lit }, function (r) { rows(e, r); e.R = r.R; e.bottom = r.bottom; e.top = r.top; e.ms = r.ms; for (var k in r.lods[2]) { var g = r.lods[2][k]; e.tris += g.i.length / 3; (k === 'leaf' ? leaf : body).add(g, e.n, bake(g, r.vol)); } e.on = true; e.born = performance.now(); if (X.onmodel) X.onmodel(e); }, function () { left--; X.ready = o.items.length - left; if (X.onready) X.onready(e); G.touch(); }); });
     };
 
     /* ───── 가까운 모습 ───── 고른 것 하나만 */
@@ -94,25 +97,27 @@
     function drop(e) { if (!e || !e.obj) return; G.models.remove(e.obj); e.obj.children.forEach(function (m) { m.geometry.dispose(); m.material.dispose(); }); e.res.forEach(function (t) { t.dispose(); }); e.obj = null; e.lod = 9; if (X.near === e) X.near = null; }
 
     /* ───── 자리 잡기 ───── sel: 고른 모형 id, show(id): 지금 카테고리에서 보일지 */
-    var q = new T.Vector3(), up = new T.Vector3(), f = new T.Vector3(), r = new T.Vector3(), M = new T.Matrix4(), last = 0; X.sel = null; X.show = function () { return true; }; X.boxes = [];
+    var q = new T.Vector3(), up = new T.Vector3(), f = new T.Vector3(), r = new T.Vector3(), M = new T.Matrix4(), last = 0; X.sel = null; X.show = function () { return true; }; X.boxes = []; X.lead = null;   /* lead: 타임랩스가 지금 보여 주는 모형. 겹치면 먼저 선다 */
+    X.tall = function (e) { return e && e.on ? (e.top - e.bottom) / e.R : 0; };
     X.radius = function () { return .034; };   /* 다가섰을 때 모형의 반지름(지구 반지름 = 1). 화면에서 알아볼 수 있게 키운 미니어처다 */
     X.place = function (C) {
       var cam = G.cam, S = G.size(), H = S[1], tan = Math.tan(G.FOV * PI / 360), now = performance.now(), dt = Math.min(.1, (now - last) / 1000), moving = false; last = now; X.boxes = []; var px = o.mobile ? G.ease.mix(40, 58, G.ease.smooth(3, .9, C.d)) : G.ease.mix(58, 84, G.ease.smooth(3, .7, C.d)), E = cam.matrixWorld.elements;
-      X.items.forEach(function (e) {
+      (X.lead && X[X.lead] ? [X[X.lead]].concat(X.items.filter(function (e) { return e.id !== X.lead; })) : X.items).forEach(function (e) {
         e.sp = G.project(e.at); e.hz = G.horizon(e.at); var D = cam.position.distanceTo(e.at), sel = X.sel === e.id, rad = Math.min(px / 2 / H * 2 * tan * D, X.radius() * (sel ? 1 : G.ease.mix(1.1, 3.2, G.ease.smooth(.4, 2.4, C.d)))); e.big = o.calm ? +sel : Math.max(0, Math.min(1, (e.big || 0) + (sel ? dt : -dt) * 1.6)); if (e.big !== +sel) moving = true; rad = G.ease.mix(rad, Math.max(rad, X.radius()), e.big * e.big * (3 - 2 * e.big)); e.rad = rad; e.px = rad / (tan * D) * H; /* 화면에서의 지름 */
+        if (e.by) { var w0 = rad * 2.05 * (1 - e.big), a0 = e.sp, sh = 0; for (var z0 = 0; z0 < 2; z0++) { e.pos.copy(e.at).addScaledVector(e.by, w0).normalize(); e.sp = G.project(e.pos); sh = Math.hypot(e.sp[0] - a0[0], e.sp[1] - a0[1]); if (z0 || e.big > .5 || sh >= e.px) break; w0 *= Math.min(1.9, e.px * 1.02 / Math.max(1, sh)); } e.tie = e.big < .98 ? [a0[0], a0[1], sh] : null; } else e.tie = null;
         var ok = e.on && X.show(e.id) && e.hz > .1; if (ok && !sel) ok = e.hz > .16 && !X.boxes.some(function (b) { return Math.hypot(b.x - e.sp[0], b.y - e.sp[1]) < (b.s + e.px) * .47; }) && !(X.sel && X[X.sel].on && Math.hypot(X[X.sel].sp[0] - e.sp[0], X[X.sel].sp[1] - e.sp[1]) < (X[X.sel].px || 0) * .55 + e.px * .5);
-        e.want = ok ? 1 : 0; if (ok) X.boxes.push({ id: e.id, x: e.sp[0], y: e.sp[1], s: e.px, sel: sel });
+        e.want = ok ? 1 : 0; if (ok) X.boxes.push({ id: e.id, x: e.sp[0], y: e.sp[1], s: e.px, sel: sel, up: Math.max(.52, X.tall(e) * .42) });   /* up: 모형이 가운데에서 위로 솟은 높이(지름 = 1) */
         var k = o.calm ? e.want : e.k + Math.sign(e.want - e.k) * Math.min(Math.abs(e.want - e.k), dt * 3.2); if (k !== e.k) { e.k = k; moving = true; }
         var s = k * k * (3 - 2 * k) * rad; if (s < 1e-6) { uM[e.n].makeScale(0, 0, 0); e.vis = false; if (e.obj) e.obj.visible = false; return; } e.vis = true;
         /* 몸을 기울인다: 멀리서는 어느 모형이나 33도쯤 내려다본 모습으로 서고(정수리만 보이지 않게), 다가갈수록 땅에 똑바로 선다 */
-        q.copy(cam.position).sub(e.at).normalize(); var el = Math.asin(Math.max(-1, Math.min(1, q.dot(e.at)))), lean = G.ease.smooth(.28, .75, C.d); if (lean < .001) up.copy(e.at); else { r.set(E[4], E[5], E[6]).addScaledVector(q, -q.x * E[4] - q.y * E[5] - q.z * E[6]).normalize(); up.copy(q).multiplyScalar(.56).addScaledVector(r, .83); if (lean < 1) up.lerp(e.at, 1 - lean); up.normalize(); }
+        q.copy(cam.position).sub(e.pos).normalize(); var lean = G.ease.smooth(.28, .75, C.d); if (lean < .001) up.copy(e.pos); else { r.set(E[4], E[5], E[6]).addScaledVector(q, -q.x * E[4] - q.y * E[5] - q.z * E[6]).normalize(); up.copy(q).multiplyScalar(.56).addScaledVector(r, .83); if (lean < 1) up.lerp(e.pos, 1 - lean); up.normalize(); }
         /* 정면은 멀리서 보는 쪽, 다가서면 남쪽으로 고정한다. 그래야 돌려 볼 수 있다 */
-        f.copy(q).addScaledVector(up, -q.dot(up)).normalize(); if (lean < 1) { r.set(0, -1, 0).addScaledVector(up, up.y).normalize(); f.lerp(r, 1 - lean).addScaledVector(up, -f.dot(up)).normalize(); } f.applyAxisAngle(up, e.lit ? .3 : .5); r.crossVectors(up, f); var z = s / e.R, b = e.bottom * z; M.makeBasis(r, up, f); M.scale(new T.Vector3(z, z, z)); M.setPosition(e.at.x - up.x * b, e.at.y - up.y * b, e.at.z - up.z * b); uM[e.n].copy(M); if (e.obj) { e.obj.visible = true; e.obj.matrix.copy(M); e.obj.matrixWorldNeedsUpdate = true; uM[e.n].makeScale(0, 0, 0); }
+        f.copy(q).addScaledVector(up, -q.dot(up)).normalize(); if (lean < 1) { r.set(0, -1, 0).addScaledVector(up, up.y).normalize(); f.lerp(r, 1 - lean).addScaledVector(up, -f.dot(up)).normalize(); } f.applyAxisAngle(up, e.lit ? .3 : .5); r.crossVectors(up, f); var z = s / e.R, b = e.bottom * z; M.makeBasis(r, up, f); M.scale(new T.Vector3(z, z, z)); M.setPosition(e.pos.x - up.x * b, e.pos.y - up.y * b, e.pos.z - up.z * b); uM[e.n].copy(M); if (e.obj) { e.obj.visible = true; e.obj.matrix.copy(M); e.obj.matrixWorldNeedsUpdate = true; uM[e.n].makeScale(0, 0, 0); }
       });
       /* 화면에서 커지면 중간 단계, 성능이 넉넉하면 근경까지 */
       var s = X.sel && X[X.sel]; if (s && s.on && s.px > 120) near(s, FORCE ? +FORCE : o.tier() > 2 && s.px > 260 ? 0 : 1); if (X.near && X.near.id !== X.sel) drop(X.near); X.live = body.mesh ? X.items.some(function (e) { return e.vis && !e.obj; }) : false; if (body.mesh) body.mesh.visible = X.live; if (leaf.mesh) leaf.mesh.visible = X.live && !!leafMap; if (moving) G.touch(); return moving;
     };
-    X.hit = function (x, y) { var b = X.boxes.filter(function (b) { return Math.abs(x - b.x) < b.s * .55 && y > b.y - b.s * .75 && y < b.y + b.s * .45; }).sort(function (p, q) { return Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y); })[0]; return b ? b.id : null; };
+    X.hit = function (x, y) { var b = X.boxes.filter(function (b) { return Math.abs(x - b.x) < b.s * .55 && y > b.y - b.s * Math.max(.75, b.up) && y < b.y + b.s * .45; }).sort(function (p, q) { return Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y); })[0]; return b ? b.id : null; };
     X.stats = function () { return { ready: X.ready, error: X.error, layers: top, tris: body.ni / 3 + leaf.ni / 3, verts: body.nv + leaf.nv, near: X.near && { id: X.near.id, lod: X.near.lod, draws: X.near.draws, tris: X.near.ntris }, batch: (body.mesh && body.mesh.visible ? 1 : 0) + (leaf.mesh && leaf.mesh.visible ? 1 : 0), items: X.items.map(function (e) { return { id: e.id, tris: e.tris, ms: e.ms, vis: !!e.vis, px: Math.round(e.px || 0) }; }) }; };
     return X;
   };

@@ -3,6 +3,7 @@
 
 새 사실을 여기서 적지 않는다. 글과 연도는 이미 공개된 원본에서 읽고, 이 파일에는 '무엇을 어느 칸에 넣는가'와 좌표만 적는다.
   유적/건축  assets/monuments/data/*.json(글은 assets/heritage/heritage.json) · 세계 10대 건축물 · 사라진 고대 도시 · 내 연표의 유적
+  랜드마크   one-earth/data/modern.json(사람이 2027-01-02에 확인) · 모형이 함께 선다
   그림/미술  one-earth/data/art.json(사람이 2027-01-02에 확인) · 100대 발명의 동굴 벽화
   문학       one-earth/data/literary.json(tools/pull_literary.py 가 가지 feat/literary-atlas 에서 옮긴 장소)
   전투       내 연표에서 갈래가 전쟁인 사건 · 세계 12대 해전
@@ -114,6 +115,9 @@ film('first-ocean-crossings-3d', [('s0', 129.3, -12.6, -58000), ('s1', 178.0, -1
 MI = book('human-migration-3d'); film('human-migration-3d', [(s, *v) for s, v in {'s0': (36, 4, -68000), 's1': (43.3, 12.6, -61000), 's2': (132.9, -12.5, -58000), 's3': (25.4, 42.9, -43000), 's4': (138.5, 36.6, -36000), 's5': (135.4, 70.7, -30000), 's6': (-170, 65, -19000), 's7': (-106.3, 32.9, -20000), 's8': (-68.5, -54, -8500), 's9': (178.5, -18, -1000), 's10': (174, -41, 1300)}.items() if s in MI], 'exploration', 'migr-', {'': 'inferred'})
 MO = book('mountaineering-3d')
 for n, s, lon, lat, y in ((1, 'montblanc', 6.8652, 45.8326, 1786), (2, 'northeast', 86.925, 28.02, 1924), (3, 'everest', 86.925, 27.9881, 1953)): t, yy, d = MO[s]; add('climb-' + s, 'exploration', lon, lat, y, 'usn:mountaineering-3d#%s' % s, 'exact' if s != 'northeast' else 'approx', t, yy, NO, d, **{'montblanc': {'country': 'FR', 'also': ['IT']}, 'everest': {'country': 'NP', 'also': ['CN']}}.get(s, {}), h='specials/mountaineering-3d.html?scene=%d' % n)
+
+# ───── 근현대 랜드마크 ───── 모형 12점. id 와 모형 이름이 같다. year 는 타임랩스에서 나타나는 해다
+for a in rd('one-earth/data/modern.json')['items']: add(a['id'], 'heritage', a['lon'], a['lat'], a['year'], a['source'], a['certainty'], a['t'], a['y'], a['p'], a['d'], m=a['id'])
 
 # ───── 그림 · 문학 ─────
 for a in rd('one-earth/data/art.json')['items']: add('art-' + a['id'], 'art', a['lon'], a['lat'], a['year'], a['source'], a['certainty'], a['t'], a['y'], a['p'], a['d'], country=a['country'])
