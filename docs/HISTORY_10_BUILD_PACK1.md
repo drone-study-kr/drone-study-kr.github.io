@@ -1,6 +1,6 @@
 # 다음 지도 묶음 1 · WebGL 지도 5편 제작 기록
 
-**주소로만 연다(2027-01-02, 사람의 요청).** `usannote.com/assets/usan-world/webgl-maps/index.html?map=` 뒤에 `hannibal` `napoleon` `vikings` `ottoman` `persian-wars`. 출처의 원문 대조가 끝나지 않아 홈 목록·검색·사이트맵·추천작에는 넣지 않았고 `noindex`이다. 홈 공개는 사람이 따로 승인한다. 같은 화면의 기존 11편 시험판은 승인을 받지 않았으므로 라이브에서 열리지 않고 `localhost`에서만 열린다.
+**주소로만 연다(2027-01-02, 사람의 요청).** `usannote.com/assets/usan-world/webgl-maps/index.html?map=` 뒤에 `hannibal` `napoleon` `vikings` `ottoman` `persian-wars`. 출처의 원문 대조가 끝나지 않아 홈 목록·검색·사이트맵·추천작에는 넣지 않았고 `noindex`이다. 홈 공개는 사람이 따로 승인한다. 같은 화면의 기존 11편 시험판도 2027-01-02에 사람이 승인해 같은 조건(주소로만, `noindex`)으로 연다.
 
 세 가지를 합쳐 만들었다: `feat/history-10-specs`(사실·좌표·글), `feat/history-10-asset-kit`(시대 모형), `feat/webgl-maps-batch`(공용 코어). **공용 코어 `webgl-map-core.js`는 한 글자도 고치지 않았다.**
 
