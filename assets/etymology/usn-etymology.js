@@ -1,6 +1,6 @@
-/* 우산노트 · usn-etymology.js v1.2 (2027-01-02) — 어원·상식 팝업 글을 작품에 맞게 골라 준다. 화면에는 아무것도 그리지 않는다
+/* 우산노트 · usn-etymology.js v1.3 (2027-01-02) — 어원·상식 팝업 글을 작품에 맞게 골라 준다. 화면에는 아무것도 그리지 않는다
 
-   쓰는 법   <script src="/assets/etymology/usn-etymology.js?v=1.2"></script>
+   쓰는 법   <script src="/assets/etymology/usn-etymology.js?v=1.3"></script>
      const hints = await getEtymologyHints('roman-empire-map', 'ko');              // 90초에 하나꼴, 첫 글은 60초
      const hints = await getEtymologyHints('ww2-map', 'zh-tw', { duration:600 });  // 10분 안에 들어가는 만큼만
      매 프레임   const h = etymologyHintAt(hints, audio.currentTime);              // 지금 띄울 글 하나 또는 null. setTimeout 으로 예약하지 않는다(규격 A04)
@@ -14,7 +14,7 @@
 (function (w) {
   'use strict';
   if (w.UsanEtymology) return;
-  var D = w.document, V = '3', URL_ = new URL('../data/etymology-100.json?v=' + V, (D && D.currentScript && D.currentScript.src) || 'https://usannote.com/assets/etymology/').href, job = null;
+  var D = w.document, V = '4', URL_ = new URL('../data/etymology-100.json?v=' + V, (D && D.currentScript && D.currentScript.src) || 'https://usannote.com/assets/etymology/').href, job = null;
 
   function lang(l) {
     l = String(l || 'ko').toLowerCase().replace('_', '-');
@@ -50,7 +50,7 @@
   }
   function at(hints, t) { for (var i = 0; i < hints.length; i++) if (t >= hints[i].at && t < hints[i].until) return hints[i]; return null; }
 
-  w.UsanEtymology = { version: '1.2', load: load, pick: pick, lang: lang,
+  w.UsanEtymology = { version: '1.3', load: load, pick: pick, lang: lang,
     all: function (l) { return load().then(function (d) { return d.items.map(function (it) { return view(d, it, l); }); }); } };
   w.getEtymologyHints = function (workId, l, o) { return load().then(function (d) { return pick(d, workId, l, o); }); };
   w.etymologyHintAt = at;
