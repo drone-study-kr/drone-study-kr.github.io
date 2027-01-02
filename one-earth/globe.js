@@ -38,9 +38,10 @@ void main(){
     float re=textureGrad(tM,vec2(uA.x,ym/3.),gx*m3,gy*m3).r,wa=textureGrad(tM,vec2(uA.x,(ym+1.)/3.),gx*m3,gy*m3).r,la=textureGrad(tM,vec2(uA.x,(ym+2.)/3.),gx*m3,gy*m3).r;
     if(uPatch>.001){vec2 q=vec2(fract(uA.x-uRect.x),uA.y-uRect.y)/uRect.zw,e=min(q,1.-q);float k=uPatch*smoothstep(.0,.06,min(e.x,e.y));if(k>0.){vec2 dx=gx/uRect.zw,dy=gy/uRect.zw;al=mix(al,textureGrad(tP,q,dx,dy).rgb,k);vec4 z=textureGrad(tQ,q,dx,dy);re=mix(re,z.r,k);wa=mix(wa,z.g,k);}}
     al=pow(al,vec3(2.2));float gr=dot(al,vec3(.3,.59,.11));
-    vec3 land=mix(vec3(gr),al,.82)*1.32+.006,sea=mix(vec3(.007,.022,.056),al*vec3(.62,.84,.95)+vec3(.003,.012,.030),.58);
+    /* 위성 사진의 숲과 바다는 거의 검다(아마존 22·38·10, 먼바다 3·5·20). 어두운 곳일수록 더 밝혀 색이 보이게 하고, 사막과 눈은 그대로 둔다 */
+    vec3 land=max(mix(vec3(gr),al,1.10),0.)*pow(max(gr,.004),-.34)*.77+.004,sea=vec3(.008,.048,.136)+al*vec3(.85,1.45,1.25);
     float nz=0.;if(uNear>.001){nz=fb(p*420.)-.5;float n2=fb(p*1700.)-.5;land*=1.+uNear*(nz*.55+n2*.42*smoothstep(.35,1.,uNear));sea*=1.+uNear*(nz*.3+n2*.25);}
-    re=(re-.5)*2.;land*=1.+re*1.05;land=mix(land,vec3(.018,.060,.115),wa*.75);vec3 alb=mix(sea,land,la);
+    re=(re-.5)*2.;land*=1.+re*1.05;land=mix(land,vec3(.014,.085,.200),wa*.75);vec3 alb=mix(sea,land,la);
     /* 다크 톤(기본): assets/core-v3.js 의 DARK ATLAS 와 같은 먹빛 땅과 남색 바다. 위성 사진은 밝기로만 옅게 비친다 */
     float dk=1.-uColor;if(dk>.001){float g=sqrt(gr);vec3 dl=vec3(.0186,.0175,.0153)*(.86+1.15*g)*1.25;dl=mix(dl,vec3(.0400,.0375,.0318),smoothstep(.34,.80,g)*.6);dl*=(1.+uNear*nz*.6)*(1.+re*1.15);dl=mix(dl,vec3(.0085,.0230,.0400),wa*.85);
       vec3 ds=mix(vec3(.0046,.0112,.0215),vec3(.0100,.0270,.0450),smoothstep(.02,.26,g));alb=mix(alb,mix(ds,dl,la),dk);}
@@ -100,8 +101,8 @@ alb=mix(alb,alb*.78+L.rgb*mix(.062,.13,uColor),L.a*uTint*la);alb*=1.-.42*uSelK*(
     G.tint = function (m, hex) { tintK = m ? 1 : 0; if (m) { var c = new T.Color(hex); lut.fill(0); for (var k in m) if (NUM[k]) { lut[NUM[k] * 4] = c.r * 255; lut[NUM[k] * 4 + 1] = c.g * 255; lut[NUM[k] * 4 + 2] = c.b * 255; lut[NUM[k] * 4 + 3] = clamp(m[k], 0, 1) * 255; } lutT.needsUpdate = true; } dirty = true; };
     G.foot = function (lon, lat, r) { if (r) { var p = xyz(lon, lat); U.uFoot.value.set(p.x, p.y, p.z, r); } else U.uFoot.value.w = 0; };
 
-    /* 지구본 색 셋. [밤 면의 최소 밝기, 위성 컬러(0 = 먹빛 땅과 남색 바다), 세계사 지도]. 우주 다크는 어두운 쪽에서도 지형이 읽히게 최소 밝기를 .16 에서 .30 으로 올렸다 */
-    var SKIN = { dark: [.3, 0, 0], atlas: [.34, 0, 1], color: [.16, 1, 0] }, skin = SKIN.dark; G.skin = function (k, now) { skin = SKIN[k] || SKIN.dark; if (now) { U.uFloor.value = skin[0]; U.uColor.value = skin[1]; U.uAtlas.value = skin[2]; } dirty = true; };
+    /* 지구본 색 셋. [밤 면의 최소 밝기, 위성 컬러(0 = 먹빛 땅과 남색 바다), 세계사 지도]. 우주 다크는 어두운 쪽에서도 지형이 읽히게 최소 밝기를 .16 에서 .30 으로, 컬러는 .32 로 올렸다 */
+    var SKIN = { dark: [.3, 0, 0], atlas: [.34, 0, 1], color: [.32, 1, 0] }, skin = SKIN.dark; G.skin = function (k, now) { skin = SKIN[k] || SKIN.dark; if (now) { U.uFloor.value = skin[0]; U.uColor.value = skin[1]; U.uAtlas.value = skin[2]; } dirty = true; };
 
     G.look = function () { return { floor: U.uFloor.value, atlas: U.uAtlas.value, color: U.uColor.value, dim: PU.uDim.value }; };
 
