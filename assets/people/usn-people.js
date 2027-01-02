@@ -49,12 +49,12 @@ function scenes(k){ var L=[]; Object.keys(W).forEach(function(q){ W[q].s.forEach
 function card(k){ var e=P[k], i, go=scenes(k).filter(function(x){ return x[0].p!==SLUG; }).map(function(x){ return { get h(){ return url(x[0],x[1].s); }, t:LG.map(function(l,i){ return x[0].t[i]+' · '+x[1].y[i]+' · '+x[1].t[i]+' →'; }) }; });
   var here=scenes(k).filter(function(x){ return x[0].p===SLUG; }).map(function(x){ return x[1]; });
   return { who:1, find:!!work&&(e.w.indexOf(work.id)>=0||(work.x||[]).indexOf(k)>=0), n:e.n, a:e.a, b:e.b, y:e.r, t:LG.map(function(l,i){ return here.map(function(s){ return s.y[i]+' · '+s.t[i]; }).join('\n'); }), src:src(k,512), note:TX['n'+e.k], go:go }; }
-function open(k,from,y){ var id='p:'+k; if(!P||!P[k]) return false; if(!w.USN_HERITAGE||!USN_HERITAGE.open(id,from,y)){ setTimeout(function(){ if(w.USN_HERITAGE) USN_HERITAGE.open(id,from,y); },700); } return true; }
+function open(k,from,y){ var id='p:'+k; if(!P||!P[k]) return false; var n=0; (function go(){ if(w.USN_HERITAGE&&USN_HERITAGE.open(id,from,y)) return; if(++n<20) setTimeout(go,250); })(); return true; }   /* 막 연 쪽에서는 팝업 자료가 늦게 올 수 있어 5초까지 기다린다 */
 function hand(){ if(!w.USN_HERITAGE||!USN_HERITAGE.add){ setTimeout(hand,200); return; } var m={}; Object.keys(P).forEach(function(k){ m['p:'+k]=card(k); }); USN_HERITAGE.add(m); }
 /* 지도의 '이 장면의 위인' 카드도 누르면 크게 본다. 카드는 엔진(core-v3.js)이 그린 그대로 두고 누르는 것만 맡는다 */
 function key(f){ var i=f.querySelector('img'); return i?(i.getAttribute('src')||'').replace(/^.*\/|\.webp.*$/g,''):''; }
 function figs(){ [].forEach.call(d.querySelectorAll('#card .fig:not(.usn-pp-f)'),function(f){ if(!P[key(f)]) return; f.classList.add('usn-pp-f'); f.tabIndex=0; f.setAttribute('role','button'); }); }
-d.addEventListener('click',function(e){ var f=e.target.closest&&e.target.closest('#card .fig.usn-pp-f'); if(f) open(key(f),f,e.clientY); });
+d.addEventListener('click',function(e){ var f=e.target.closest&&e.target.closest('#card .fig'), y=e.clientY; if(f&&key(f)) w.USN_PEOPLE.ready(function(){ open(key(f),f,y); }); });
 d.addEventListener('keydown',function(e){ var f=e.target; if((e.key==='Enter'||e.key===' ')&&f.classList&&f.classList.contains('usn-pp-f')){ e.preventDefault(); e.stopPropagation(); open(key(f),f); } },true);
 
 /* ═ 초상 줄 ═ */
