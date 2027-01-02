@@ -1,6 +1,6 @@
 # USAN AUDIO ENGINE v1.0
 
-효과음과 배경 음악을 **완성된 소리 파일로만** 재생하는 독립 모듈이다. 브라우저에서 소리를 만들어 내는 코드는 없다. 아직 어느 작품에도 연결하지 않았다. 확인은 `demo.html`에서 한다.
+효과음과 배경 음악을 **완성된 소리 파일로만** 재생하는 독립 모듈이다. 브라우저에서 소리를 만들어 내는 코드는 없다. 연결한 작품은 12대 해전(`museum/naval-battles-12-3d.html`) 한 편이다. 소리만 확인하는 곳은 `demo.html`에서 한다.
 
 | 파일 | 하는 일 |
 |---|---|
@@ -8,6 +8,7 @@
 | `usan-audio.js` | 엔진. 이것 하나만 부르면 된다 |
 | `demo.html` | 미리보기(5개국어, `noindex`) |
 | `test/verify.py` | 스피커로 나가는 신호를 재는 검사. 약 45초 |
+| `test/naval.py` | 12대 해전에 연결한 소리를 휴대폰 조건에서 녹음해 재는 검사. 약 5분 |
 | `../sfx/` | 원본. 여기 한 곳에만 둔다 |
 | `/scripts/build_sfx.py` | 원본을 읽어 목록의 `file` 칸을 채우고 검사한다(규격 A07) |
 
@@ -32,7 +33,7 @@
 
 ```html
 <script src="/assets/usannote-audio-guard.js?v=1.2"></script>   <!-- 언제나 먼저 -->
-<script src="/assets/usan-audio/usan-audio.js?v=1.2.0"></script>
+<script src="/assets/usan-audio/usan-audio.js?v=1.3.0"></script>
 <script>
 USAN_AUDIO.narration(audio);                                     // 해설 <audio>
 button.onclick = function () { USAN_AUDIO.play('sea_shore_wave'); };   // 누른 그 이벤트 안에서
@@ -41,10 +42,11 @@ button.onclick = function () { USAN_AUDIO.play('sea_shore_wave'); };   // 누른
 
 | 부르기 | 하는 일 |
 |---|---|
-| `play(ID, { gainDb, pan, fade })` | 튼다. 루프는 하나만 돌고, 짧은 소리는 4개까지 겹친다. `.stop()`이 있는 값을 돌려준다 |
+| `play(ID, { gainDb, pan, fade, rate, presenceDb })` | 튼다. `rate`는 빠르기(0.5~2)로, 같은 소리가 되풀이될 때 조금씩 다르게 한다. `presenceDb`는 350 Hz 위를 올려, 저음뿐인 소리를 휴대폰 스피커에서도 들리게 한다. 루프는 하나만 돌고, 짧은 소리는 4개까지 겹친다. `.stop()`이 있는 값을 돌려준다 |
 | `stop(ID, 초)` `stopAll()` | 서서히 끈다 |
 | `bgm(ID)` / `bgm(null)` | 배경 음악을 바꾸거나 끈다(1.5초 겹침) |
 | `narration(audio)` | 이 해설이 나오는 동안 낮춘다. 해제하는 함수를 돌려준다 |
+| `duck(참·거짓)` | 해설이 없어도 낮춘다. 설명 창을 열 때 쓴다 |
 | `settings(상자, { lang })` | `⚙` 패널에 스위치, 슬라이더 둘, 기본값 단추를 넣는다 |
 | `enabled(참·거짓)` `volume('sfx'·'bgm', 0~100)` | 켜기·끄기, 음량. 기억한다(`usannote_sfx_v3`) |
 | `gain('sfx'·'bgm', 0.1)` | 음량을 배율로 정하거나 읽는다 |
@@ -80,5 +82,5 @@ button.onclick = function () { USAN_AUDIO.play('sea_shore_wave'); };   // 누른
 | 파일 | 쓰는 곳 |
 |---|---|
 | `assets/battle-ambience/battle-ambience.js`, `assets/core-v3.js` 안의 같은 부분 | 지도 |
-| `museum/naval-battles-12-3d.html`, `museum/earth-time-machine-3d.html` | 그 작품 |
+| `museum/earth-time-machine-3d.html` | 그 작품 |
 | `specials/20000-leagues-3d.html`, `divine-comedy-3d.html`, `journey-to-the-west-3d.html`, `chibi-battle-3d.html` | 그 작품 |

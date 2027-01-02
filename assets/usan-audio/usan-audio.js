@@ -1,5 +1,5 @@
 /*!
- * USAN AUDIO ENGINE v1.2.0 · 우산노트 공용 효과음·배경 음악
+ * USAN AUDIO ENGINE v1.3.0 · 우산노트 공용 효과음·배경 음악
  * 완성된 소리 파일만 재생한다. 브라우저에서 소리를 만들어 내는 코드는 없다.
  *
  *   USAN_AUDIO.play('war_horse_gallop');        // 반드시 누른 그 이벤트 안에서. 루프는 stop() 까지 이어진다
@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (window.USAN_AUDIO) return;
-  var W = window, D = document, VERSION = '1.2.0', KEY = 'usannote_sfx_v3';
+  var W = window, D = document, VERSION = '1.3.0', KEY = 'usannote_sfx_v3';
   var HERE = new URL('.', (D.currentScript && D.currentScript.src) || location.href).href;
   var MAX_VOICES = 4, BGM_FADE = 1.5;
 
@@ -134,7 +134,9 @@
     clearInterval(watch); if (v) watch = setInterval(follow, 150);
     tell('duck');
   }
-  function listen() { speaking(voices.some(function (a) { return !a.paused && !a.ended && !a.muted && a.volume > 0; })); }
+  var asked = false;
+  function listen() { speaking(asked || voices.some(function (a) { return !a.paused && !a.ended && !a.muted && a.volume > 0; })); }
+  function duck(v) { asked = !!v; listen(); }
   var EV = ['play', 'playing', 'pause', 'ended', 'volumechange', 'emptied', 'error'];
   function narration(el) {
     if (!el || voices.indexOf(el) >= 0) return function () {};
@@ -182,9 +184,10 @@
     load(id).then(function (a) {
       if (v.dead) return;
       var src = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime, top = lin((local[id] ? 0 : s.trimDb || 0) + (+opt.gainDb || 0)), rise = opt.fade == null ? (s.loop ? 0.6 : 0) : +opt.fade, tail;
-      src.buffer = a.b; src.loop = !!s.loop; if (s.loop) { src.loopStart = a.from; src.loopEnd = a.end; }
+      src.buffer = a.b; if (opt.rate) src.playbackRate.value = clamp(opt.rate, 0.5, 2); src.loop = !!s.loop; if (s.loop) { src.loopStart = a.from; src.loopEnd = a.end; }
       if (rise > 0) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(top, t + rise); } else g.gain.value = top;
       src.connect(g); tail = highpass(g, s.highpassHz);
+      if (opt.presenceDb) { var sh = ctx.createBiquadFilter(); sh.type = 'highshelf'; sh.frequency.value = 350; sh.gain.value = clamp(opt.presenceDb, -12, 12); tail.connect(sh); tail = sh; }   /* 저음뿐인 소리를 작은 스피커에서도 들리게 */
       if (opt.pan && ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = clamp(opt.pan, -1, 1); tail.connect(p); tail = p; }
       tail.connect(bus.sfx);
       src.onended = function () { tail.disconnect(); drop(v); };
@@ -299,7 +302,7 @@
   }
 
   W.USAN_AUDIO = {
-    version: VERSION, ready: ready, play: play, stop: stop, bgm: bgm, narration: narration, enabled: enabled, volume: volume,
+    version: VERSION, ready: ready, play: play, stop: stop, bgm: bgm, narration: narration, duck: duck, enabled: enabled, volume: volume,
     gain: function (kind, g) { if (g !== undefined) volume(kind, posAt(kind, g)); return gainAt(kind); }, settings: settings, playing: playing, hold: hold,
     stopAll: function (f) { want = {}; Object.keys(live).forEach(function (id) { stop(id, f); }); bgm(null); },
     preload: function (ids) { return ready.then(function () { return on && context() ? Promise.all([].concat(ids).filter(function (id) { return has(id) && item(id).kind === 'sfx'; }).map(function (id) { return load(id).then(function () {}, function () {}); })) : []; }); },
