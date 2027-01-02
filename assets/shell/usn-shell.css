@@ -73,8 +73,8 @@ html.uwb-4x2 #uwb .uwb-box.is-open:not(#_){ z-index:9550; } html.uwb-4x2 .usn-op
 .usn-opts:not(#_#_) .usn-gc > .usn-row:first-child{ border-top:0; padding-top:2px; } .hyb-set-b .usn-gc h3{ display:none !important; } .hyb-set-b .usn-g:first-child:not(#_#_){ border-top:0; }
 .usn-opts:not(#_#_) .usn-askrow{ grid-template-columns:minmax(0,1fr) auto; } .usn-opts:not(#_#_) .usn-lb{ flex:none; min-height:36px; padding:4px 12px; } .usn-opts:not(#_#_) .usn-ends{ flex-wrap:wrap; } .usn-opts:not(#_#_) .usn-ends .usn-all{ flex:1 1 30%; }
 @media (prefers-reduced-motion:reduce){ .usn-gb:not(#_#_),.usn-g.on .usn-gb:not(#_#_),.usn-gh:not(#_#_) svg{ transition:none; } }
-/* 서명의 우산을 길게 누르는 자리(usn-view.js). 모양 · 자리 · 크기는 그대로이고 눌리기만 한다 */
-html.usn .usn-wm .usn-umb[role="button"]{ pointer-events:auto; cursor:pointer; outline-offset:4px; } html.usn .usn-wm .usn-umb[role="button"]:focus-visible{ outline:2px solid var(--usn-accent,#F1D9A0); } html.usn .usn-wm .usn-umb{ -webkit-touch-callout:none; touch-action:none; }
+/* 서명의 우산은 길게 누르면 화면 조절 메뉴를 연다(usn-view.js). 눌린 좌표로만 알므로 지도의 서명은 예전처럼 누르기를 통과시킨다. 여기서는 키보드 초점만 그린다 */
+html.usn .usn-wm .usn-umb[role="button"]:focus-visible{ outline:2px solid var(--usn-accent,#F1D9A0); outline-offset:4px; }
 @media (hover:hover){ .usn-opts:not(#_#_) :is(.usn-all,.usn-step button:not(:disabled),.usn-seg button:not([aria-checked="true"])):hover{ background:rgba(255,255,255,.1); } }
 /* 낮은 화면(가로로 누운 폰): 줄을 두 칸으로 */
 .usn-cap.flat .usn-opts:not(#_#_) .usn-gc{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 18px; } .usn-cap.flat .usn-opts:not(#_#_) .usn-gc > .usn-row:nth-child(2):not([data-o="gfx"] + *){ border-top:0; } .usn-cap.flat .usn-opts:not(#_#_) :is([data-o="gfx"],.usn-ends){ grid-column:1/-1; } .usn-cap.flat .usn-opts:not(#_#_) [data-o="gfx"] + .usn-row + .usn-row{ border-top:1px solid rgba(255,255,255,.08); }

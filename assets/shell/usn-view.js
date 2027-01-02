@@ -118,7 +118,7 @@ w.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box&&!box.contain
 V.open=open; V.close=close; V.isOpen=function(){ return !!box; }; V.relang=function(){ name(); paint(); };
 
 /* ═ 길게 누르기 ═ */
-var at=null, timer=0, lag=0, held=0;
+var at=null, timer=0, lag=0, held=0, tap=0;
 function name(){ var t=T('name')+' · '+T('hint'); if(btn){ sign.title=(sign.title||'').split(' · ')[0]+' · '+T('hint'); sign.setAttribute('aria-keyshortcuts','Shift+Enter'); } else { umb.setAttribute('aria-label',t); umb.title=T('hint'); } }
 if(!btn){ sign.removeAttribute('aria-hidden'); sign.querySelector('b').setAttribute('aria-hidden','true'); umb.setAttribute('role','button'); umb.setAttribute('aria-haspopup','dialog'); umb.tabIndex=0; }
 name();
@@ -127,14 +127,14 @@ function drop(){ clearTimeout(timer); clearTimeout(lag); at=null; }
 function cancel(){ if(!at) return; drop(); relax(); }
 /* 조작 막대가 숨은 동안에는 첫 손가락이 막대를 깨우느라 서명에 닿지 않는다(unh-idle). 그래서 눌린 요소가 아니라 눌린 자리로 안다. 그 위에 다른 창이나 단추가 있으면 그쪽의 것이다 */
 function onUmb(e){ var t=e.target, r=umb.getBoundingClientRect(), m=8; if(!r.width||e.clientX<r.left-m||e.clientX>r.right+m||e.clientY<r.top-m||e.clientY>r.bottom+m) return false; return hot.contains(t)||!(t.closest&&t.closest('button,a[href],input,[role="dialog"],dialog,.usn-menu,.usn-opts,.usn-her')); }
-if(!btn) hot.addEventListener('pointerdown',function(e){ e.stopPropagation(); });
-w.addEventListener('pointerdown',function(e){ held=0; if(e.button||!e.isPrimary||box||!e.isTrusted&&!e.usnTest||!onUmb(e)||V.busy()) return; drop(); settle(); at={x:e.clientX,y:e.clientY,id:e.pointerId}; if(!calm()) lag=setTimeout(folding,LAG);
+w.addEventListener('pointerdown',function(e){ held=tap=0; if(e.button||!e.isPrimary||box||!e.isTrusted&&!e.usnTest||!onUmb(e)||V.busy()) return; if(!btn) e.stopImmediatePropagation(); drop(); settle();   /* 지도는 그 손가락으로 지도를 끌거나 핀을 누르지 않는다 */
+  at={x:e.clientX,y:e.clientY,id:e.pointerId}; if(!calm()) lag=setTimeout(folding,LAG);
   timer=setTimeout(function(){ drop(); held=Date.now(); cancelAnimationFrame(raf); if(!calm()){ pop(); shower(); } if(navigator.vibrate) try{ navigator.vibrate(12); }catch(x){} open(); },HOLD); },{capture:true,passive:true});
 w.addEventListener('pointermove',function(e){ if(at&&e.pointerId===at.id&&Math.hypot(e.clientX-at.x,e.clientY-at.y)>SLIP) cancel(); },{capture:true,passive:true});
-['pointerup','pointercancel'].forEach(function(n){ w.addEventListener(n,function(e){ if(at&&e.pointerId===at.id) cancel(); },{capture:true,passive:true}); });
+['pointerup','pointercancel'].forEach(function(n){ w.addEventListener(n,function(e){ if(at&&e.pointerId===at.id){ if(!btn&&n==='pointerup') tap=Date.now(); cancel(); } },{capture:true,passive:true}); });
 w.addEventListener('contextmenu',function(e){ if(at||Date.now()-held<1500){ e.preventDefault(); e.stopPropagation(); } },true);
 /* 길게 누른 뒤의 click 은 버린다. 짧게 누른 것은 명작관이면 자료 출처(셸이 맡는다), 지도면 여는 법 한 줄 */
-hot.addEventListener('click',function(e){ if(held){ held=0; e.stopImmediatePropagation(); e.preventDefault(); return; } if(!btn){ e.stopPropagation(); if(!V.busy()) V.toast(T('hint')); } },true);
+w.addEventListener('click',function(e){ if(!held&&!tap||box&&box.contains(e.target)&&!held) return; var h=held, t=tap; held=tap=0; if(Date.now()-(h||t)>4000) return; e.stopImmediatePropagation(); e.preventDefault(); if(!h&&!V.busy()) V.toast(T('hint')); },true);
 hot.addEventListener('keydown',function(e){ if(e.key!=='Enter'&&(btn||e.key!==' ')||btn&&!e.shiftKey||e.repeat) return; e.preventDefault(); e.stopPropagation(); if(V.busy()) return; if(!calm()){ pop(); shower(); } open(hot); });
 w.addEventListener('resize',function(){ if(box) paint(); });
 V.sync();
