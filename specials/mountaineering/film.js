@@ -41,7 +41,7 @@ var SETS = {
     var H = function (x, z) { return L.height(x, z); }, ga = [P, Q].map(function (W) { return hiker('guide1786', W, H, { stride: .96, offset: .13 }); }), gb = [P, Q].map(function (W) { return hiker('doctor1786', W, H, { stride: .90, offset: .58 }); });
     var c1 = cut(L, [[-420, 120, -4700], [-310, 44, -4230], [-205, 12, -3800], [-176, 2.6, -3690]], [[0, 4300, 0], [-60, 3500, -2600], [-159, 1.5, -3660]], { fov: .86, min: 2.4 });
     return function (t, f) {
-      f.look = A.look('clear', { snow: [2450, 1, .30], sun: [mix(27, 16, t / 28), 3.15], sunc: [1, mix(.94, .82, t / 28), mix(.84, .60, t / 28)], haze: .000030, cirrus: .4 }); f.wind = [1, .35, 5, .25];
+      f.look = A.look('clear', { snow: [2450, 1, .30], sun: [mix(27, 16, t / 28), 2.75], sunc: [1, mix(.90, .79, t / 28), mix(.74, .56, t / 28)], cirrus: .4 }); f.wind = [1, .35, 5, .25];
       var d = t < 11 ? 20 + t * .55 : 62 + (t - 11) * .6, W = 0, v = t < 11 ? .55 : .6, a, b; if (t >= 19) { W = 1; v = .75; d = Q.len - 22 + (t - 19) * v; }
       a = ga[W](d + 3.3, v); b = gb[W](d, v); f.figs = [a, b]; crewOf(f); f.focus = [a.x, a.y + 1, a.z]; f.focusR = 6;
       if (t < 11) f.cam = c1(t / 11); else if (t < 19) f.cam = ring(L, b, (t - 11) / 8, { az: [18, 52], dist: [6.4, 4.8], up: [.9, .5], h: [1.5, 1.7], off: [.16, .22], fov: .74 }); else { f.cam = ring(L, a, (t - 19) / 9, { az: [34, -20], dist: [9, 52], up: [.3, 17], h: [1.7, 1.4], off: [.14, .03], fov: [.72, .84] }); f.wind = [1, .35, 9, .45]; f.flakes = .12; }
@@ -51,7 +51,7 @@ var SETS = {
     var H = function (x, z) { return L.height(x, z); }, ga = hiker('climber1924', P, H, { stride: .74, offset: .2, speed: .42 }), gb = hiker('climber1924', P, H, { stride: .70, offset: .71, speed: .42 });
     var c1 = cut(L, [[2600, 8930, -2250], [2000, 8820, -1750], [1400, 8700, -1480]], [[300, 8420, -300], [200, 8560, -250]], { fov: .74 });
     return function (t, f) {
-      var g = ss(20, 27.3, t); f.look = A.look('high', { sun: [mix(21, 30, t / 28), 3.2], layer: [mix(6900, 8800, g), mix(70, 110, g), mix(.0016, .0075, g)], sea: [6850, 210, 9000, 1 - ss(.12, .4, g)], storm: .010 * g * g, fog: [.48, .56, .66] }); f.wind = [.62, .78, 17, .7];
+      var g = ss(20, 27.3, t); f.look = A.look('high', { sun: [mix(21, 30, t / 28), 2.8], layer: [mix(6900, 8800, g), mix(70, 110, g), mix(.0016, .0075, g)], sea: [6850, 210, 9000, 1 - ss(.12, .4, g)], storm: .010 * g * g, fog: [.48, .56, .66] }); f.wind = [.62, .78, 17, .7];
       f.flakes = mix(.28, 1, g); f.plume = crest.slice(2, 18).map(function (p, i) { return [p[0], L.height(p[0], p[1]) + .6, p[1], .55 + .45 * ((i * 7) % 5) / 4]; });
       var d = 34 + (t < 10 ? 0 : t - 10) * .42, a = ga(d + 7), b = gb(d); f.figs = [a, b]; crewOf(f); f.ropes = [rope(a, b, .7)]; f.focus = [a.x, a.y, a.z]; f.focusR = 9;
       f.cam = t < 10 ? c1(t / 10) : t < 19 ? ring(L, b, (t - 10) / 9, { az: [62, 28], dist: [7.5, 6], up: [1.5, .9], h: [2.0, 2.6], off: [.05, .22], fov: .84 }) : ring(L, a, (t - 19) / 9, { az: [22, -18], dist: [11, 92], up: [3, 34], h: [1.4, 6], off: [.1, 0], fov: [.72, .80] });
@@ -71,21 +71,21 @@ var SETS = {
     return function (t, f) {
       f.wind = [.9, .35, 7, .2]; var a, b, d;
       if (t < 18) {
-        f.look = A.look('clear', { sun: [34, 3.1], haze: .000022, cirrus: .35 }); f.flakes = .08; d = Math.max(0, t - 9.5) * .40; var az = zc - 2.3 + d;
+        f.look = A.look('clear', { sun: [34, 2.75], cirrus: .35 }); f.flakes = .08; d = Math.max(0, t - 9.5) * .40; var az = zc - 2.3 + d;
         a = ga(d, 0); b = gw(0, 0); f.figs = [a, b, lad]; f.focus = [lx, ly, zc]; f.focusR = 6.5;
         var rl = function (s) { return { a: [lx + s * .75, L.height(lx + s * .75, zc - 4.6) + .6, zc - 4.6], b: [lx + s * .6, L.height(lx + s * .6, zc + 4.6) + .6, zc + 4.6], sag: .22, w: .014 }; }; f.ropes = [rope(a, b, .16), rl(-1), rl(1)];
         if (t < 9.5) f.cam = c1(t / 9.5); else { var u = (t - 9.5) / 8.5, e = [lx - mix(8.2, 5.4, ss(0, 1, u)), ly + mix(1.5, .35, ss(0, 1, u)), zc - mix(.9, .1, u)]; f.cam = A.aim(e, [lx, ly + mix(.35, .9, u), zc + mix(.1, .3, u)]); f.cam.fov = mix(.92, .86, u); f.cam.near = .1; }
       } else {
-        f.look = A.look('high', { sun: [44, 3.15], sea: [6500, 200, 9000, 1], layer: [6520, 70, .0016] }); f.wind = [.95, .25, 15, .6]; f.flakes = .22; f.plume = SE.slice(1).concat([[10, -49], [21, -98], [5, -150]]).map(function (p, i) { return [p[0], L.height(p[0], p[1]) + .5, p[1], .5 + .4 * ((i * 3) % 4) / 3]; });
+        f.look = A.look('high', { sun: [40, 2.6], sea: [6500, 200, 9000, 1], layer: [6520, 70, .0016] }); f.wind = [.95, .25, 15, .6]; f.flakes = .22; f.plume = SE.slice(1).concat([[10, -49], [21, -98], [5, -150]]).map(function (p, i) { return [p[0], L.height(p[0], p[1]) + .5, p[1], .5 + .4 * ((i * 3) % 4) / 3]; });
         d = t < 25 ? P.len - 236 + (t - 18) * .7 : P.len - 17 + (t - 25) * .95; a = gu(d + 6, t < 25 ? .7 : .95); b = gv(d, t < 25 ? .7 : .95); f.figs = [a, b]; crewOf(f); f.ropes = [rope(a, b, .5)]; f.focus = [a.x, a.y, a.z]; f.focusR = 8;
         f.cam = t < 25 ? ring(L, b, (t - 18) / 7, { az: [128, 152], dist: [30, 10], up: [6, 1.6], h: [5.2, 2.6], off: [-.10, -.2], fov: .84 }) : ring(L, a, (t - 25) / 7, c4);
       } }; } },
   annapurna: { land: ['annapurna', 'dusk'], make: function (L) {
     var c1 = cut(L, [[-2300, 5900, -4700], [-1500, 6050, -4300], [-700, 6250, -3900]], [[150, 6900, -200], [200, 7150, 0]], { fov: .78 }), P = along(L, crest(L, 0, 0, 350, 90, 12)), H = function (x, z) { return L.height(x, z); }, ga = hiker('climber1950s', P, H, { stride: .78, offset: .22, speed: .45 }), gb = hiker('climber1950s', P, H, { stride: .74, offset: .66, speed: .45 });
-    return function (t, f) { f.look = A.look('dusk', { snow: [4800, 1, .55], sun: [mix(8, 5, t / 15), 2.75], cirrus: .55 }); f.wind = [.8, -.3, 9, .4]; f.flakes = .12; var d = P.len - 420 + t * .45, a = ga(d + 5), b = gb(d); f.figs = [a, b]; crewOf(f); f.ropes = [rope(a, b, .45)]; f.focus = [a.x, a.y, a.z]; f.focusR = 7; f.cam = t < 8 ? c1(t / 8) : ring(L, b, (t - 8) / 7, { az: [332, 302], dist: [9, 34], up: [1.4, 9], h: [2, 5], off: [.14, .03], fov: [.80, .88] }); }; } },
+    return function (t, f) { f.look = A.look('dusk', { snow: [4800, 1, .55], sun: [mix(8, 5, t / 15), 2.35], cirrus: .55 }); f.wind = [.8, -.3, 9, .4]; f.flakes = .12; var d = P.len - 420 + t * .45, a = ga(d + 5), b = gb(d); f.figs = [a, b]; crewOf(f); f.ropes = [rope(a, b, .45)]; f.focus = [a.x, a.y, a.z]; f.focusR = 7; f.cam = t < 8 ? c1(t / 8) : ring(L, b, (t - 8) / 7, { az: [332, 302], dist: [9, 34], up: [1.4, 9], h: [2, 5], off: [.14, .03], fov: [.80, .88] }); }; } },
   k2: { land: ['k2', 'dusk'], make: function (L) {
     var R = [[1346, 386], [1178, 227], [972, 236], [757, 259], [574, 174], [394, 66], [175, 97], [0, 0]], P = along(L, crest(L, 0, 0, 118, 90, 12)), H = function (x, z) { return L.height(x, z); }, ga = hiker('climber1950s', P, H, { stride: .84, offset: .31, speed: .55 }), gb = hiker('climber1950s', P, H, { stride: .80, offset: .77, speed: .55 }), c2 = cut(L, [[-900, 6000, 5200], [-1300, 6000, 5900], [-1700, 5950, 6700]], [[0, 7480, 0], [0, 7350, 0]], { fov: .66, fov2: .80 });
-    return function (t, f) { var k = clamp(t / 19, 0, 1); f.look = A.look('dusk', { sun: [mix(7.5, 1.2, k), 2.8], sunc: [1, mix(.52, .30, k), mix(.23, .13, k)], zen: [mix(.020, .010, k), mix(.038, .020, k), mix(.110, .080, k)], amb: [mix(.115, .075, k), mix(.135, .090, k), mix(.265, .200, k)], star: ss(.55, 1, k) * .8, belt: mix(.34, .5, k), cirrus: .55 }); f.wind = [1, .2, 13, .5]; f.flakes = .14;
+    return function (t, f) { var k = clamp(t / 19, 0, 1); f.look = A.look('dusk', { sun: [mix(7.5, 1.2, k), 2.5], sunc: [1, mix(.54, .34, k), mix(.27, .16, k)], zen: [mix(.034, .022, k), mix(.048, .032, k), mix(.110, .084, k)], amb: [mix(.145, .112, k), mix(.152, .122, k), mix(.262, .212, k)], star: ss(.55, 1, k) * .8, belt: mix(.34, .5, k), cirrus: .55 }); f.wind = [1, .2, 13, .5]; f.flakes = .14;
       f.plume = R.slice(2).concat([[-60, -90], [-140, -200], [-230, -320]]).map(function (p, i) { return [p[0], L.height(p[0], p[1]) + 1, p[1], .9]; });
       var d = P.len - 24 + t * .55, a = ga(d + 6), b = gb(d); f.figs = [a, b]; crewOf(f); f.ropes = [rope(a, b, .6)]; f.focus = [a.x, a.y, a.z]; f.focusR = 8; f.cam = t < 8 ? ring(L, b, t / 8, { az: [172, 226], dist: [8, 46], up: [1.2, 9], h: [1.8, 1.2], off: [-.16, -.04], fov: [.78, .86] }) : c2((t - 8) / 11); }; } },
   /* ═ FPV: 화이트아웃 눈보라 → 크레바스 → 등불 → 뒤집으며 구름 돌파 → 황금빛 정상 ═ */
@@ -119,7 +119,7 @@ var SETS = {
       var y = pose.eye[1], above = one ? 0 : ss(top + 26, top + 150, y), near = one ? 0 : ss(top - 60, top + 60, y);
       /* 시정: 돌풍마다 20 m 안팎에서 150 m 까지 오르내린다. 넘어가는 때에는 아무것도 보이지 않는다 */
       var inS = ss(9.3, 11, t) * (1 - ss(17, 18.6, t)), white = one ? Math.max(ss(19.2, 20.8, t), 1 - ss(0, 1.1, t) * 1) : 1 - ss(T1, 23.4, t), vis = mix(mix(.0060, .019, gust * gust), .0034, inS); if (!one) vis = mix(.026, .0155, ss(22.6, 24.5, t)); vis = mix(vis, .11, white);
-      var a = A.look('storm', { storm: vis, layer: [top, 42, .012] }), b = A.look('dusk', { sun: [6.2, 3.3], sunc: [1, .50, .20], storm: 0, layer: [top - 70, 42, .006], sea: [top - 90, 165, 9000, 1], hor: [.46, .31, .25], zen: [.014, .036, .125], amb: [.095, .120, .255], exp: .56, belt: .30, cirrus: .35, haze: .000020, snow: [5200, 1, .5], fog: [.62, .47, .40] });
+      var a = A.look('storm', { storm: vis, layer: [top, 42, .012] }), b = A.look('dusk', { sun: [6.2, 2.45], sunc: [1, .55, .28], storm: 0, layer: [top - 70, 42, .006], sea: [top - 90, 165, 9000, 1], hor: [.46, .31, .25], zen: [.028, .046, .120], amb: [.150, .155, .250], exp: .56, belt: .28, cirrus: .35, haze: .000024, snow: [5200, 1, .5], fog: [.62, .47, .40] });
       a.fog = [0, 1, 2].map(function (i) { return mix(a.fog[i] * (1 - .42 * inS), [.95, .80, .62][i], near * .8); }); a.amb = [0, 1, 2].map(function (i) { return mix(a.amb[i] * (1 - .34 * inS), [.66, .58, .52][i], near * .7); });
       f.look = A.blend(a, b, above); f.look.sea[3] = ss(.25, .8, above); f.look.exp = mix(a.exp, b.exp, above) + .55 * near * (1 - above) * (still ? 0 : 1);
       f.flakes = one ? mix(1, .55, inS) : 1 - above * .93; f.shutter = .020; f.flakeV = [mix(f.wind[0] * 17, f.wind[0] * 5, inS), -2 - 2 * gust, mix(f.wind[1] * 17, f.wind[1] * 5, inS)];

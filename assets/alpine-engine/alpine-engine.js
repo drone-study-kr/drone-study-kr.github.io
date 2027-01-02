@@ -1,4 +1,4 @@
-/* 우산노트 USAN_ALPINE v1.0 (2027-01-01) — 설산 · 빙하 · FPV 드론 카메라 엔진
+/* 우산노트 USAN_ALPINE v1.3 (2027-01-02) — 설산 · 빙하 · FPV 드론 카메라 엔진
    · 쓰는 곳: specials/mountaineering-3d.html(등반의 역사). 작품의 글·시간표·장면은 모른다. 다른 작품이나 게임은 이 폴더(assets/alpine-engine/)만 가져가면 된다
    · 렌더러: WebGPU 를 먼저 켜고, 없거나 느리거나 화면이 검으면 WebGL2. 둘 다 안 되면 약속이 깨지고(reject) 부르는 쪽이 정지 그림을 보여 준다
    · 스스로 돌지 않는다. 부르는 쪽이 시각 t 와 카메라를 주면 그 순간을 그린다. 같은 t 면 늘 같은 그림이라 앞뒤로 옮겨 다닐 수 있다
@@ -9,6 +9,7 @@
      무대.load('everest','morning') → Promise<지형>     terrain/<이름>.alp 와 <이름>.<빛>.sun. 지형.height(x,z) · 지형.slope(x,z) 는 발 디딜 높이(충돌 계산용)
      무대.size(폭, 높이, DPR) · 무대.render(장면) · 무대.quality(0~3) · 무대.dispose() · 무대.onlost
      장면 = { t, land:지형, look:{…}, cam:{ eye, fwd, up, fov, near, vel }, figs:[…], ropes:[…], plume:[…], lamp:[x,y,z,세기], wind:[x,z,빠르기,땅눈보라], drift:[x,y,z], flakes, wisp, wispT, fade, probe }   probe:true 면 밝기 평균, 'pixels' 면 그린 화소를 약속으로 돌려준다(검사·정지 그림용)
+     look.air = [중경, 원경] 은 160 m~1.5 km, 1.5~8 km 에서 더해지는 공기의 흐림(빛이 줄어드는 지수). 0 이면 없음
      look 은 USAN_ALPINE.looks 의 본보기를 섞어(USAN_ALPINE.blend) 쓴다
      figs = { id:'climber1953', x, y, z, yaw, s, lean, lit, bones, face }   id 는 climbers.bin 의 이름(USAN_ALPINE.parts). bones 는 USAN_MOTION 의 자세(사람은 꼭 있어야 한다, 4명까지), face 는 앞(+z)이 도는 각
      puffs = [[x, y, z, 나이 0~1], …]  발이 닿은 자리의 눈가루 16곳까지
@@ -66,30 +67,34 @@ function mipm(L0, N) {
   var L = [L0]; for (var n = N; n > 1; n >>= 1) { var s = L[L.length - 1], m = n >> 1, r = new Uint8Array(m * m * 4), x, y, c, a, b; for (y = 0; y < m; y++) for (x = 0; x < m; x++) { a = (y * 2 * n + x * 2) * 4; b = a + n * 4; for (c = 0; c < 4; c++) r[(y * m + x) * 4 + c] = (s[a + c] + s[a + 4 + c] + s[b + c] + s[b + 4 + c] + 2) >> 2; } L.push(r); }
   return L;
 }
+function mipf(a, N, k) { /* 높이를 반씩 줄인 것 k 벌. 먼 곳의 꼭짓점이 읽는다 */
+  var L = []; for (; k > 0; k--, N >>= 1) { var m = N >> 1, r = new Float32Array(m * m), x, y, i; for (y = 0; y < m; y++) for (x = 0; x < m; x++) { i = y * 2 * N + x * 2; r[y * m + x] = (a[i] + a[i + 1] + a[i + N] + a[i + N + 1]) * .25; } L.push(a = r); }
+  return L;
+}
 function unpack(buf) { /* 'ALP1' + 길이 + JSON + deflate */
   var v = new DataView(buf); if (v.getUint32(0) !== 0x414c5031) throw new Error('ALP1'); var n = v.getUint32(4, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 8, n)));
   return new Response(new Blob([new Uint8Array(buf, 8 + n)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer().then(function (b) { return { head: head, data: b }; });
 }
 function raise(alp, sun) { /* 높이를 되살리고 기울기·그늘 그림과 작은 그림들을 만든다 */
   return Promise.all([unpack(alp), unpack(sun)]).then(function (a) {
-    var H = a[0].head, N = H.n, M = H.m, D = new Uint8Array(a[0].data), Z = new Uint8Array(a[1].data), at = 0, out = { head: H, az: a[1].head.az, h: [], m: [], q: [] };
+    var H = a[0].head, N = H.n, M = H.m, D = new Uint8Array(a[0].data), Z = new Uint8Array(a[1].data), at = 0, out = { head: H, az: a[1].head.az, h: [], k: [], m: [], q: [] };
     H.levels.forEach(function (l, li) {
       var hi = at, lo = at + N * N, ao = lo + N * N, bl = ao + M * M, sn = bl + M * M, q = new Int32Array(N * N), h = new Float32Array(N * N), x, y, k; at = sn + M * M;
       for (y = 0; y < N; y++) for (x = 0; x < N; x++) { k = y * N + x; var p = y ? x ? q[k - N] + q[k - 1] - q[k - N - 1] : q[k - N] : x ? q[k - 1] : 0; q[k] = p + ((D[hi + k] << 8 | D[lo + k]) - 32768); h[k] = l.lo + (q[k] & 65535) * l.st; q[k] &= 65535; }
       var m = new Uint8Array(N * N * 4), g = .5 / l.c;
       for (y = 0; y < N; y++) for (x = 0; x < N; x++) { k = y * N + x; var x0 = x ? k - 1 : k, x1 = x < N - 1 ? k + 1 : k, y0 = y ? k - N : k, y1 = y < N - 1 ? k + N : k, gx = (h[x0] - h[x1]) * g, gz = (h[y0] - h[y1]) * g, r = 127.5 / Math.sqrt(1 + gx * gx + gz * gz); m[k * 4] = 127.5 + gx * r; m[k * 4 + 1] = 127.5 + gz * r; m[k * 4 + 2] = 128; m[k * 4 + 3] = 255; }
       var w = new Uint8Array(M * M * 4); for (k = 0; k < M * M; k++) { w[k * 4] = D[ao + k]; w[k * 4 + 1] = Z[li * M * M + k]; w[k * 4 + 2] = D[sn + k]; w[k * 4 + 3] = D[bl + k]; }
-      out.h.push(h); out.m.push(mipm(m, N)); out.q.push(mipm(w, M));
+      out.h.push(h); out.k.push(mipf(h, N, HK)); out.m.push(mipm(m, N)); out.q.push(mipm(w, M));
     });
     return out;
   });
 }
-var crew = null, jobs = {}, jobN = 0;
+var HK = 5, crew = null, jobs = {}, jobN = 0;
 function ask(kind, arg, move) {
   var here = function () { return kind === 'noise' ? Promise.resolve(noise(arg)) : raise(arg[0], arg[1]); };
   if (crew === null) {
     try {
-      var src = 'var clamp=' + clamp + ',mix=' + mix + ';' + noise + mipm + unpack + raise + 'onmessage=function(e){var i=e.data[0];Promise.resolve().then(function(){return e.data[1]==="noise"?noise(e.data[2]):raise(e.data[2][0],e.data[2][1])}).then(function(r){var T=[];(Array.isArray(r)?r:[].concat(r.h,[].concat.apply([],r.m),[].concat.apply([],r.q))).forEach(function(a){T.push(a.buffer)});postMessage([i,r],T)},function(x){postMessage([i,null,String(x)])})}';
+      var src = 'var clamp=' + clamp + ',mix=' + mix + ';' + 'var HK=' + HK + ';' + noise + mipm + mipf + unpack + raise + 'onmessage=function(e){var i=e.data[0];Promise.resolve().then(function(){return e.data[1]==="noise"?noise(e.data[2]):raise(e.data[2][0],e.data[2][1])}).then(function(r){var T=[];(Array.isArray(r)?r:[].concat(r.h,[].concat.apply([],r.k),[].concat.apply([],r.m),[].concat.apply([],r.q))).forEach(function(a){T.push(a.buffer)});postMessage([i,r],T)},function(x){postMessage([i,null,String(x)])})}';
       crew = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
       crew.onmessage = function (e) { var j = jobs[e.data[0]]; delete jobs[e.data[0]]; if (j) { if (e.data[1]) j[0](e.data[1]); else j[1](new Error(e.data[2])); } };
       crew.onerror = function () { var k = jobs; jobs = {}; crew = false; Object.keys(k).forEach(function (i) { k[i][2]().then(k[i][0], k[i][1]); }); };
@@ -101,7 +106,7 @@ function ask(kind, arg, move) {
 function bin(f) { return fetch(BASE + f + VER).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.arrayBuffer(); }); }
 
 /* ═ 2. 지형: 발 디딜 높이 ═ */
-function Land(name, sun, r) { this.name = name; this.sun = sun; this.az = r.az * Math.PI / 180; this.src = r.head.src; this.n = r.head.n; this.m = r.head.m; this.lv = r.head.levels; this.meta = r.head; this.h = r.h; this.mm = r.m; this.qq = r.q; }
+function Land(name, sun, r) { this.name = name; this.sun = sun; this.az = r.az * Math.PI / 180; this.src = r.head.src; this.n = r.head.n; this.m = r.head.m; this.lv = r.head.levels; this.meta = r.head; this.h = r.h; this.hk = r.k; this.mm = r.m; this.qq = r.q; }
 Land.prototype.one = function (x, z, i) {
   var l = this.lv[i], N = this.n, u = clamp((x - l.x) / l.c + N / 2 - .5, 0, N - 1.001), v = clamp((z - l.z) / l.c + N / 2 - .5, 0, N - 1.001), X = u | 0, Y = v | 0, a = u - X, b = v - Y, h = this.h[i], k = Y * N + X;
   return mix(mix(h[k], h[k + 1], a), mix(h[k + N], h[k + N + 1], a), b);
@@ -160,8 +165,8 @@ function openGPU(cv, data, D, force) {
     G.figs = function (q) { var a = B.fig, b = B.figI; B.fig = buf(q.v, 0x20); B.figI = buf(q.i, 0x10); a.destroy(); b.destroy(); };
     G.max = Math.min(8192, dv.limits.maxTextureDimension2D);
     G.land = function (L) {
-      var n = L.lv.length, T = { m: dv.createTexture({ size: [L.n, L.n, n], format: 'rgba8unorm', mipLevelCount: L.mm[0].length, usage: 4 | 2 }), q: dv.createTexture({ size: [L.m, L.m, n], format: 'rgba8unorm', mipLevelCount: L.qq[0].length, usage: 4 | 2 }), h: dv.createTexture({ size: [L.n, L.n, n], format: 'r32float', usage: 4 | 2 }) };
-      for (var i = 0; i < n; i++) { L.mm[i].forEach(function (x, j) { put2(T.m, [j, x], i, L.n >> j, 4); }); L.qq[i].forEach(function (x, j) { put2(T.q, [j, x], i, L.m >> j, 4); }); put2(T.h, [0, L.h[i]], i, L.n, 4); }
+      var n = L.lv.length, T = { m: dv.createTexture({ size: [L.n, L.n, n], format: 'rgba8unorm', mipLevelCount: L.mm[0].length, usage: 4 | 2 }), q: dv.createTexture({ size: [L.m, L.m, n], format: 'rgba8unorm', mipLevelCount: L.qq[0].length, usage: 4 | 2 }), h: dv.createTexture({ size: [L.n, L.n, n], format: 'r32float', mipLevelCount: HK + 1, usage: 4 | 2 }) };
+      for (var i = 0; i < n; i++) { L.mm[i].forEach(function (x, j) { put2(T.m, [j, x], i, L.n >> j, 4); }); L.qq[i].forEach(function (x, j) { put2(T.q, [j, x], i, L.m >> j, 4); }); put2(T.h, [0, L.h[i]], i, L.n, 4); L.hk[i].forEach(function (x, j) { put2(T.h, [j + 1, x], i, L.n >> j + 1, 4); }); }
       function grp(z) { return dv.createBindGroup({ layout: lay, entries: [{ binding: 0, resource: { buffer: ub } }, { binding: 1, resource: tn.createView() }, { binding: 2, resource: sn }, { binding: 3, resource: T.m.createView({ dimension: '2d-array' }) }, { binding: 4, resource: T.q.createView({ dimension: '2d-array' }) }, { binding: 5, resource: sm }, { binding: 6, resource: T.h.createView({ dimension: '2d-array' }) }, { binding: 7, resource: z }, { binding: 8, resource: sc }, { binding: 9, resource: td.createView() }] }); }
       T.g = [grp(Z1), grp(shV)]; T.free = function () { T.m.destroy(); T.q.destroy(); T.h.destroy(); }; return T;
     };
@@ -208,7 +213,7 @@ function openGL(cv, data, D) {
   G.land = function (L) {
     var n = L.lv.length, A = g.TEXTURE_2D_ARRAY;
     function arr(fmt, N, mips, f2, ty, get, mn, mg) { var t = g.createTexture(); g.activeTexture(g.TEXTURE1); g.bindTexture(A, t); g.texStorage3D(A, mips, fmt, N, N, n); for (var k = 0; k < n; k++) for (var j = 0; j < mips; j++) g.texSubImage3D(A, j, 0, 0, k, N >> j, N >> j, 1, f2, ty, get(k, j)); par2(A, mn, mg, g.CLAMP_TO_EDGE); return t; }
-    var T = { m: arr(g.RGBA8, L.n, L.mm[0].length, g.RGBA, g.UNSIGNED_BYTE, function (k, j) { return L.mm[k][j]; }, g.LINEAR_MIPMAP_LINEAR, g.LINEAR), q: arr(g.RGBA8, L.m, L.qq[0].length, g.RGBA, g.UNSIGNED_BYTE, function (k, j) { return L.qq[k][j]; }, g.LINEAR_MIPMAP_LINEAR, g.LINEAR), h: arr(g.R32F, L.n, 1, g.RED, g.FLOAT, function (k) { return L.h[k]; }, g.NEAREST, g.NEAREST) };
+    var T = { m: arr(g.RGBA8, L.n, L.mm[0].length, g.RGBA, g.UNSIGNED_BYTE, function (k, j) { return L.mm[k][j]; }, g.LINEAR_MIPMAP_LINEAR, g.LINEAR), q: arr(g.RGBA8, L.m, L.qq[0].length, g.RGBA, g.UNSIGNED_BYTE, function (k, j) { return L.qq[k][j]; }, g.LINEAR_MIPMAP_LINEAR, g.LINEAR), h: arr(g.R32F, L.n, HK + 1, g.RED, g.FLOAT, function (k, j) { return j ? L.hk[k][j - 1] : L.h[k]; }, g.NEAREST_MIPMAP_NEAREST, g.NEAREST) };
     T.free = function () { g.deleteTexture(T.m); g.deleteTexture(T.q); g.deleteTexture(T.h); }; return T;
   };
   G.size = function (a, b) { W = cv.width = a; H = cv.height = b; };
@@ -232,11 +237,11 @@ function openGL(cv, data, D) {
 function lum(a, bp, W, H) { var s = 0, n = 0; for (var y = 4; y < H; y += Math.max(1, H / 40 | 0)) for (var x = 4; x < W; x += Math.max(1, W / 40 | 0)) { var k = y * bp + x * 4; s += a[k] + a[k + 1] + a[k + 2]; n += 3; } return s / n; }
 
 /* ═ 4. 날씨와 빛의 본보기 ═ 색은 선형 값. sun=[높이(도), 세기] · 방위는 지형의 .sun 이 정한다 */
-var LOOKS = {
-  clear:  { sun: [36, 3.3], sunc: [1, .955, .88], zen: [.016, .052, .175], hor: [.25, .41, .62], cirrus: .45, star: 0, amb: [.175, .285, .50], belt: 0, fog: [.52, .61, .71], haze: .000026, layer: [0, 60, 0], storm: 0, sea: [0, 90, 9000, 0], snow: [5200, 1, .25], exp: .42, vig: .20 },
-  high:   { sun: [30, 3.5], sunc: [1, .93, .83], zen: [.0065, .024, .098], hor: [.17, .30, .51], cirrus: .40, star: 0, amb: [.135, .235, .44], belt: 0, fog: [.48, .58, .70], haze: .000018, layer: [6900, 70, .0016], storm: 0, sea: [6850, 210, 9000, 1], snow: [5300, 1, .12], exp: .40, vig: .22 },
-  dusk:   { sun: [6, 2.7], sunc: [1, .50, .215], zen: [.020, .038, .110], hor: [.43, .29, .27], cirrus: .8, star: 0, amb: [.115, .135, .265], belt: .30, fog: [.42, .34, .38], haze: .000024, layer: [0, 60, 0], storm: 0, sea: [0, 90, 2600, 0], snow: [5200, 1, .25], exp: .74, vig: .26 },
-  storm:  { sun: [9, .22], sunc: [.9, .85, .8], zen: [.11, .13, .16], hor: [.20, .235, .285], cirrus: 0, star: 0, amb: [.215, .262, .335], belt: 0, fog: [.235, .280, .350], haze: .00004, layer: [8600, 46, .010], storm: .010, sea: [8600, 60, 2400, 0], snow: [5200, 1, .8], exp: .95, vig: .20 }
+var LOOKS = { /* 눈이 편한 톤(2027-01-02): 해는 낮추고 데우며, 그늘의 하늘빛은 올리고 푸른 기를 덜었다 */
+  clear:  { sun: [33, 2.75], sunc: [1, .91, .775], zen: [.032, .084, .215], hor: [.30, .43, .60], cirrus: .45, star: 0, amb: [.225, .300, .440], belt: 0, fog: [.54, .60, .67], haze: .000030, air: [.30, .62], layer: [0, 60, 0], storm: 0, sea: [0, 90, 9000, 0], snow: [5200, 1, .25], exp: .42, vig: .14 },
+  high:   { sun: [28, 2.85], sunc: [1, .90, .765], zen: [.018, .050, .142], hor: [.22, .35, .54], cirrus: .40, star: 0, amb: [.190, .262, .395], belt: 0, fog: [.50, .57, .66], haze: .000022, air: [.26, .56], layer: [6900, 70, .0016], storm: 0, sea: [6850, 210, 9000, 1], snow: [5300, 1, .12], exp: .40, vig: .15 },
+  dusk:   { sun: [6, 2.35], sunc: [1, .54, .27], zen: [.034, .048, .110], hor: [.41, .29, .27], cirrus: .8, star: 0, amb: [.145, .152, .262], belt: .28, fog: [.42, .34, .38], haze: .000028, air: [.14, .24], layer: [0, 60, 0], storm: 0, sea: [0, 90, 2600, 0], snow: [5200, 1, .25], exp: .72, vig: .18 },
+  storm:  { sun: [9, .22], sunc: [.9, .85, .8], zen: [.11, .13, .16], hor: [.20, .235, .285], cirrus: 0, star: 0, amb: [.215, .262, .335], belt: 0, fog: [.235, .280, .350], haze: .00004, air: [0, 0], layer: [8600, 46, .010], storm: .010, sea: [8600, 60, 2400, 0], snow: [5200, 1, .8], exp: .95, vig: .18 }
 };
 function blend(a, b, t) { var o = {}; Object.keys(a).forEach(function (k) { var x = a[k], y = b[k]; o[k] = Array.isArray(x) ? x.map(function (v, i) { return mix(v, y[i], t); }) : mix(x, y, t); }); return o; }
 function look(name, over) { var o = blend(LOOKS[name], LOOKS[name], 0); if (over) Object.keys(over).forEach(function (k) { o[k] = over[k]; }); return o; }
@@ -279,7 +284,7 @@ var CACHE = {};
 /* 지형 그림은 두 벌만 그래픽 기억장치에 둔다 */
 Stage.prototype.bind = function (L) { var k = this.keep, i; for (i = 0; i < k.length; i++) if (k[i][0] === L) { k.push(k.splice(i, 1)[0]); return k[k.length - 1][1]; } if (k.length > 1) k.shift()[1].free(); var T = this.G.land(L); k.push([L, T]); return T; };
 Stage.prototype.size = function (w1, h1, dpr) { var q = TIERS[this.tier], r = Math.min(dpr || 1, q.dpr); if (q.dpr < 1) r = q.dpr; var k = Math.min(1, this.G.max / Math.max(w1 * r, h1 * r)), W = Math.max(2, Math.round(w1 * r * k)), H = Math.max(2, Math.round(h1 * r * k)); if (W === this.W && H === this.H) return; this.W = W; this.H = H; this.G.size(W, H); };
-Stage.prototype.quality = function (t) { t = clamp(t | 0, 0, 3); if (t === this.tier) return; this.tier = t; var g = TIERS[Math.max(t, MOBILE ? 2 : this.G.name === 'WebGPU' ? 0 : 1)].grid; if (g[0] !== this.gx) { this.gx = g[0]; this.G.grid(sheet(g[0], g[1])); } };
+Stage.prototype.quality = function (t) { t = clamp(t | 0, 0, 3); if (t === this.tier) return; this.tier = t; var g = TIERS[Math.max(t, MOBILE ? 2 : this.G.name === 'WebGPU' ? 0 : 1)].grid; if (g[0] !== this.gx) { this.gx = g[0]; this.gy = g[1]; this.G.grid(sheet(g[0], g[1])); } };
 Stage.prototype.dispose = function () { this.G.lost = null; this.G.kill(); };
 Stage.prototype.render = function (f) {
   var me = this, U = this.U, L = f.land, C = f.cam, K = f.look, T = this.bind(L), W = this.W, H = this.H, asp = W / H, i, gpu = this.G.name === 'WebGPU', q = TIERS[this.tier];
@@ -296,7 +301,7 @@ Stage.prototype.render = function (f) {
   var wd = f.wind || [1, 0, 6, 0], wl = Math.hypot(wd[0], wd[1]) || 1; put('wnd', wd[0] / wl, wd[1] / wl, wd[2], wd[3]);
   /* 지형 격자: 보이는 쪽으로만 편다. 아래나 위를 볼 때는 한 바퀴를 다 덮는다 */
   var hx = Math.hypot(fz[0], fz[2]), tilt = Math.asin(clamp(Math.abs(fz[1]), 0, 1)), dg = Math.atan(Math.hypot(th * asp, th)), all = tilt + dg > 1.42, ha = all ? Math.PI : Math.min(Math.PI, Math.asin(clamp(Math.sin(dg) / Math.cos(tilt), 0, 1)) + .10), bk = all ? 0 : Math.min(clear * .7 + 1, 400);
-  var fx = fz[0] / (hx || 1), fzz = fz[2] / (hx || 1); put('grd', e[0] - fx * bk, e[2] - fzz * bk, ha, Math.atan2(fx, -fzz)); put('gr2', clamp(clear * .10, .25, 30), 16200, L.lv.length, 0);
+  var fx = fz[0] / (hx || 1), fzz = fz[2] / (hx || 1); put('grd', e[0] - fx * bk, e[2] - fzz * bk, ha, Math.atan2(fx, -fzz)); var g0 = clamp(clear * .10, .25, 30); put('gr2', g0, 16200, L.lv.length, Math.log(16200 / g0) / this.gy); put('hz3', K.air[0], K.air[1], 2 * ha / this.gx, 0);
   var cv = C.vel || [0, 0, 0], sh = f.shutter === undefined ? .022 : f.shutter, ws = f.flakeV || [wd[0] / wl * wd[2], -1.4, wd[1] / wl * wd[2]]; put('vel', ws[0] - cv[0], ws[1] - cv[1], ws[2] - cv[2], sh); var dr = f.drift || [ws[0] * f.t, ws[1] * f.t, ws[2] * f.t]; put('flk', dr[0], dr[1], dr[2], f.flakes || 0);
   put('pst', K.vig, f.wisp || 0, f.fade || 0, f.wispT || 0); var lp = f.lamp || [0, 0, 0, 0]; put('lmp', lp[0], lp[1], lp[2], lp[3]);
   for (i = 0; i < 4; i++) { var l = L.lv[Math.min(i, L.lv.length - 1)]; put('lv', l.x, l.z, l.c, 0, i); }
@@ -327,10 +332,10 @@ function finer(st) { Promise.all([climbers(), figD || (figD = bin('climbers-d.bi
 function detail(gpu) { return fetch(BASE + 'detail.webp' + VER).then(function (r) { if (!r.ok) throw new Error('detail ' + r.status); return r.blob(); }).then(function (b) { var N = MOBILE ? 1024 : 2048, L = []; for (var n = N; n >= (gpu ? 1 : N); n >>= 1) L.push(createImageBitmap(b, { resizeWidth: n, resizeHeight: n, resizeQuality: 'high', colorSpaceConversion: 'none', premultiplyAlpha: 'none' })); return Promise.all(L); }); }
 function open(o) {
   var cv = o.canvas, want = o.renderer || '';
-  function one(kind) { var gpu = kind === 'webgpu', N = gpu && !MOBILE ? 512 : 256, g = TIERS[MOBILE ? 2 : gpu ? 0 : 1].grid; return Promise.all([ask('noise', N), climbers(), detail(gpu)]).then(function (a) { var data = { N: N, noise: a[0], fig: a[1], detail: a[2], grid: sheet(g[0], g[1]) }, D = { NC: gpu ? '20' : MOBILE ? '10' : '14' }; return (gpu ? openGPU(cv, data, D, want === 'webgpu') : Promise.resolve().then(function () { return openGL(cv, data, D); })).then(function (G) { var s = new Stage(cv, G, data); s.gx = g[0]; return s; }); }); }
+  function one(kind) { var gpu = kind === 'webgpu', N = gpu && !MOBILE ? 512 : 256, g = TIERS[MOBILE ? 2 : gpu ? 0 : 1].grid; return Promise.all([ask('noise', N), climbers(), detail(gpu)]).then(function (a) { var data = { N: N, noise: a[0], fig: a[1], detail: a[2], grid: sheet(g[0], g[1]) }, D = { NC: gpu ? '20' : MOBILE ? '10' : '14' }; return (gpu ? openGPU(cv, data, D, want === 'webgpu') : Promise.resolve().then(function () { return openGL(cv, data, D); })).then(function (G) { var s = new Stage(cv, G, data); s.gx = g[0]; s.gy = g[1]; return s; }); }); }
   if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('DecompressionStream'));
   if (want === 'webgl') return one('webgl');
   return one('webgpu').catch(function (e) { if (w.console && want) console.warn('USAN_ALPINE: ' + e.message); if (want === 'webgpu') throw e; var n = cv.cloneNode(false); if (cv.parentNode) cv.parentNode.replaceChild(n, cv); cv = n; if (o.oncanvas) o.oncanvas(n); return one('webgl'); });
 }
-var api = w.USAN_ALPINE = { version: '1.2', open: open, looks: LOOKS, look: look, blend: blend, path: path, fpv: fpv, aim: aim, parts: [], mobile: MOBILE, math: { clamp: clamp, mix: mix, ss: ss, smooth5: smooth5, sub: sub, add: add, dot: dot, cross: cross, len: len, norm: norm, turn: turn } };
+var api = w.USAN_ALPINE = { version: '1.3', open: open, looks: LOOKS, look: look, blend: blend, path: path, fpv: fpv, aim: aim, parts: [], mobile: MOBILE, math: { clamp: clamp, mix: mix, ss: ss, smooth5: smooth5, sub: sub, add: add, dot: dot, cross: cross, len: len, norm: norm, turn: turn } };
 })(window, document);

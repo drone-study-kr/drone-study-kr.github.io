@@ -394,16 +394,16 @@
  },
  "specials/mountaineering-3d.html": {
   "verdict": "PASS",
-  "score": 91,
+  "score": 82,
   "hash": "1d06215ad539b377",
   "date": "2027-01-02",
   "scenes": [
+   85,
+   81,
    91,
-   90,
-   100,
-   90,
-   99,
-   87
+   84,
+   80,
+   79
   ],
   "why": []
  },
