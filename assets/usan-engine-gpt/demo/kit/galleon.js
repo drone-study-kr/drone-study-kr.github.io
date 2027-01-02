@@ -1,0 +1,7 @@
+/* packs/ocean 의 갤리온(.bin)을 공통 재질로 읽는다. 한 점 16바이트(tools/bake-galleon.js). 뱃머리는 모형의 -z 이므로 +x 로 돌려 둔다 */
+export async function galleon(E, url, S) {
+  const b = await (await fetch(url)).arrayBuffer(), d = new DataView(b), n = d.getUint32(4, true), m = d.getUint32(8, true), T = E.T3, P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 4), F = new Float32Array(n), K = new Uint8Array(n), I = (b.byteLength - 16 - n * 16) / m === 4 ? new Uint32Array(b, 16 + n * 16, m) : new Uint16Array(b, 16 + n * 16, m);
+  for (let i = 0, o = 16; i < n; i++, o += 16) { const x = d.getInt16(o, true) / 32000 * S, y = d.getInt16(o + 2, true) / 32000 * S, z = d.getInt16(o + 4, true) / 32000 * S; P.set([-z, y, x], i * 3); F[i] = d.getInt16(o + 6, true) / 32000; const a = d.getInt8(o + 8) / 127, c = d.getInt8(o + 9) / 127, e = d.getInt8(o + 10) / 127; N.set([-e, c, a], i * 3); K[i] = Math.round(d.getInt8(o + 11) / 4); for (let k = 0; k < 4; k++) C[i * 4 + k] = d.getUint8(o + 12 + k) / 255; for (let k = 0; k < 3; k++) C[i * 4 + k] = Math.pow(C[i * 4 + k], 2.2); }
+  const part = f => { const g = new T.BufferGeometry(), id = []; for (let k = 0; k < m; k += 3) if (f(K[I[k]])) id.push(I[k], I[k + 1], I[k + 2]); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('normal', new T.BufferAttribute(N, 3)); g.setAttribute('aTint', new T.BufferAttribute(C, 4)); g.setAttribute('aF', new T.BufferAttribute(F, 1)); g.setIndex(id); return g; };
+  return { sail: part(k => k === 1 || k === 5), hull: part(k => k !== 1 && k !== 5) };
+}

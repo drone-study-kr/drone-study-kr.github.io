@@ -1,0 +1,1 @@
+export * from './index.js'; export { rig, place } from '../../../deps/three-kingdoms-heroes/v2/src/rider.js'; export { Battle, RIDERS, HORSE, T0, LEN, fight, gh, lookOf } from '../../../deps/three-kingdoms-heroes/v2/src/battle.js'; export { windAt } from '../../../deps/three-kingdoms-heroes/v2/src/wind.js';

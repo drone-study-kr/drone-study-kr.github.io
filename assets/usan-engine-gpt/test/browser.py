@@ -1,0 +1,28 @@
+"""화면으로 보는 검사(Playwright, WebGL2). python3 assets/usan-engine-gpt/test/browser.py [장면,…] [단계] [가로x세로]
+   장면마다: 콘솔 오류 · 발 접지 오차 · 카메라가 땅, 상자, 사람을 뚫는지(세 시점) · 훅이 제때 울리는지 · 같은 시각이면 같은 그림인지 · 프레임 시간과 드로우콜(겹을 끈 그림과 견줌) · 여닫기를 되풀이했을 때 그래픽 메모리"""
+import sys, json, http.server, threading, functools, pathlib
+from playwright.sync_api import sync_playwright
+ROOT = str(pathlib.Path(__file__).resolve().parents[3]); SC = (sys.argv[1] if len(sys.argv) > 1 else 'normandy,hulao,fleet,rome,pyramid,moon').split(','); TIER = sys.argv[2] if len(sys.argv) > 2 else 'low'; W, H = [int(x) for x in (sys.argv[3] if len(sys.argv) > 3 else '640x360').split('x')]
+class S(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(S, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start(); B = f'http://127.0.0.1:{srv.server_address[1]}/assets/'
+JS = r'''async ([base, sc, tier, W, H]) => {
+  const M = await import(base + 'usan-engine-gpt/usan-engine-gpt.js'), D = (await import(base + 'usan-engine-gpt/demo/scenes/' + sc + '.js')).default, mk = off => { const c = document.createElement('canvas'); c.width = W; c.height = H; document.body.append(c); return M.create(c, { base, tier, webgl: true, off, w: W, h: H, worker: base + 'usan-engine-gpt/deps/characters-aaa/src/worker.js' }); }, out = { scene: sc };
+  const E = await mk([]), hit = {}; E.on('*', e => { hit[e.name] = (hit[e.name] || 0) + 1; }); await E.open(D); const st = E.stage, C = st.C, rig = st.rig; out.ready = Math.round(E.ready); out.memMB = +(E.memory().total / 1048576).toFixed(0);
+  /* 카메라: 땅 · 상자 · 사람 */ out.cam = { frames: 0, ground: 0, box: 0, people: 0, low: 9 }; let foot = 0, slip = 0, fn = 0, fbad = 0; for (const m of C.people ? ['observer', 'third', 'first'] : ['observer']) { rig.mode = m; rig.hero = C.people ? C.people.people.find(p => p.kind.bare) || C.people.people[0] : null; for (let t = 0; t <= D.dur; t += m === 'observer' ? .5 : 1) { st.place(t, 0); st.place(t, 0); /* 움직이는 배의 상자와 눈 자리를 같은 시각으로 맞춘 뒤 본다 */ const p = st.cam.position, g = C.groundAt(p.x, p.z), R = out.cam; R.frames++; R.low = Math.min(R.low, p.y - g); if (p.y < g + .05) R.ground++; if (rig.boxes.some(b => { if (m === 'first' && Math.abs(b.x - rig.hero.x) < b.hx + .5 && Math.abs(b.z - rig.hero.z) < b.hz + .5) return false; /* 제가 타고 있는 배 */ const c = Math.cos(b.yaw || 0), s = Math.sin(b.yaw || 0), dx = p.x - b.x, dz = p.z - b.z; return Math.abs(dx * c - dz * s) < b.hx && Math.abs(dx * s + dz * c) < b.hz && p.y > b.y0 && p.y < b.y1; })) R.box++; if (C.people && C.people.people.some(q => !(m === 'first' && q === rig.hero) && q.x != null && Math.hypot(p.x - q.x, p.z - q.z) < .3 && p.y > q.y && p.y < q.y + 1.9)) R.people++;
+      if (C.people && m === 'observer') { const bones = C.people.bones; for (const q of C.people.people) { if (!q.feet || q.out || q.last !== t) continue; for (const e of M.footError(q, bones, C.groundAt) || []) { const v = Math.abs(e.gap); fn++; foot = Math.max(foot, v); slip = Math.max(slip, e.slip); if (v > .03) fbad++; } } } } }
+  rig.mode = 'observer'; out.cam.low = +out.cam.low.toFixed(2); if (fn) out.foot = { checked: fn, maxGapCm: +(foot * 100).toFixed(1), maxSlipCm: +(slip * 100).toFixed(1), over3cm: fbad };
+  /* 훅: 화면 없이 시간만 흘린다 */ for (const k in hit) if (k !== 'onSceneChange') delete hit[k]; for (let t = 0; t < D.dur; t += .1) { E.hooks.run(t, Math.min(D.dur, t + .1), st.cam); } out.hooks = Object.assign({}, hit); const cu = E.hooks.cues.filter(c => c.t > 0 && c.t <= D.dur); out.cues = cu.length;
+  /* 같은 시각 = 같은 그림 */ const pix = async t => { await E.still(t); const g = E.renderer.backend.gl, c = document.createElement('canvas'); c.width = 160; c.height = 90; const x = c.getContext('2d'); E.render(t, 0); x.drawImage(E.canvas, 0, 0, 160, 90); return x.getImageData(0, 0, 160, 90).data; }; const a = await pix(D.dur * .5); await pix(D.dur * .2); const b = await pix(D.dur * .5); let d = 0; for (let i = 0; i < a.length; i++) d += Math.abs(a[i] - b[i]); out.repeat = +(d / a.length).toFixed(2);
+  const run = async E => { const r = [], q = []; for (const f of [.15, .5, .85]) { const x = await E.bench(D.dur * f, 8, 3); r.push(x.median); const i = E.info(); q.push(i); } return { ms: r.map(v => +v.toFixed(0)), draws: q.map(i => i.calls), tris: q.map(i => +(i.tris / 1e6).toFixed(2)) }; }; out.after = await run(E); const m0 = E.memory().total; await E.open(D); await E.open(D); await E.open(D); E.render(1, .03); await E.done(); out.leak = { before: +(m0 / 1048576).toFixed(1), after: +(E.memory().total / 1048576).toFixed(1) }; E.dispose();
+  const E2 = await mk(['base']); await E2.open(D); out.before = await run(E2); E2.dispose(); return out; }'''
+bad = 0
+with sync_playwright() as p:
+    b = p.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    for s in SC:
+        g = b.new_page(viewport={'width': W, 'height': H}); logs = []; g.on('console', lambda m: logs.append(m.text[:300]) if m.type == 'error' else None); g.on('pageerror', lambda e: logs.append(str(e)[:400])); g.goto(B.replace('/assets/', '/robots.txt')); g.set_content('<body></body>')
+        try: r = g.evaluate(JS, [B, s, TIER, W, H])
+        except Exception as e: r = {'scene': s, 'error': str(e)[:600]}
+        r['errors'] = logs; c = r.get('cam', {}); f = bool(logs or r.get('error') or c.get('ground') or c.get('box') or c.get('people')); bad += f; print('불합격' if f else '통과', json.dumps(r, ensure_ascii=False), flush=True); g.close()
+    b.close()
+sys.exit(1 if bad else 0)

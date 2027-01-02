@@ -1,0 +1,4 @@
+/* 사람 점검대: 평지에 역할별로 세워 놓고 얼굴 · 머리쓰개 · 발 · 옷을 가까이서 본다. 공개 장면이 아니다 */
+const R = ['modern-soldier', 'rome-citizen', 'rome-soldier', 'egypt-worker', 'modern-soldier', 'rome-citizen'];
+export default { id: 'lineup', preset: 'urban', dur: 10, place: { lat: 41.9, lon: 12.5, heading: 0 }, when: { y: 2000, m: 6, d: 1, h: 10, solar: true }, shadow: 10, ground: () => 0, bed: { half: 20, size: 32, level: -5 }, title: {},
+  async build(E) { const m = E.terrain({ a: { layer: 6, c: [.4, .36, .3], tile: 3 } }); E.scene.add(E.field(-40, 40, -40, 40, 40, 40, () => 0, m)); await E.peopleAdd(R.map((role, i) => ({ role, seed: 'L' + i, variants: 1, keep: true, men: [{ x: -2.1 + i * .85, z: 0, yaw: (i % 3 - 1) * .5, rest: 'idle' }] }))); return { boxes: [], update() {}, camera: E.shots([[0, 4, [[-1.5, 1.75, 2.6], [-1.3, 1.5, 0], 36], null, {}], [4, 7, [[.9, 1.7, 2.6], [1.1, 1.5, 0], 36], null, {}], [7, 10, [[0, 1.5, 9], [0, 1, 0], 34], null, {}]]) }; } };
