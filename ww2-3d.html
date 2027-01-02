@@ -47,6 +47,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <script src="assets/usan-world/steady.js?v=1.3"></script>
 <script src="assets/usan-world/trail.js?v=1.3"></script>
 <script src="assets/usannote-3d/film-ship.js?v=1.0"></script>
+<script src="assets/naval-air/naval-air.js?v=1.0"></script>
 <script src="assets/usannote-3d/lang.js?v=1.4" data-film="ww2"></script>
 <script src="assets/shell/usn-note.js?v=1.3"></script>
 <script src="assets/cine/war-cine-film.js?v=1.5"></script>
@@ -553,7 +554,7 @@ relief:[VQ,HEAD+NOISE+'in vec2 vN;out vec4 o;uniform vec4 uM[14];uniform vec2 uM
 /* ============================================================
    4 · GPU SETUP
    ============================================================ */
-function boot(geo,tl,img,units,soilI,walk,turn){
+function boot(geo,tl,img,units,soilI,walk,turn,navi){
 compileTimeline(tl);
 var gl=cv.getContext('webgl2',{stencil:true,antialias:true,preserveDrawingBuffer:true,alpha:false,powerPreference:'high-performance'});
 if(!gl)throw new Error('WebGL2 is not available');
@@ -566,6 +567,7 @@ var PR={};
 USN_WALK.patch(SH);   /* 걷고 달리는 부대: assets/usannote-3d/film-walk.js */
 /* 먼지·매연·항적·접지 그림자: assets/usan-world/trail.js */
 var TF=USAN_TRAIL.film;SH.trail=TF.shader(HEAD,CAMU,PATHU);SH.contact=TF.ground(HEAD,CAMU,PATHU);SH.track=TF.track(HEAD,CAMU,PATHU);
+USN_NAVAIR.shaders(SH,HEAD,CAMU,PATHU);   /* 해·공군 유닛(PBR 32방향 · 항적 · 뱅킹 · 프로펠러): assets/naval-air/naval-air.js */
 USAN_STEADY.film.patch(SH);   /* 병기 이동 안정화: assets/usan-world/steady.js */
 USN_SHIP.patch(SH);   /* 움직이는 배의 뱃머리와 항적: assets/usannote-3d/film-ship.js */
 function compile(type,src,name){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
@@ -755,9 +757,9 @@ var GOLD=[.95,.77,.42],IVORY=[.95,.92,.84],CRIM=[.86,.27,.22];
 /* o: row,t0,t1,s0,s1,lat,size,icon,w,col,hold,fade,ship,face */
 /* 2027-01-01 · 나라별 병기: 유럽 전선의 전차는 독일 4호 · 소련 T-34, 연합군 전투기는 유럽 스핏파이어 · 태평양 던틀리스. 그림만 바뀌고 자리 · 시각 · 크기 · 종류(바다 · 땅 검사)는 그대로다. 이탈리아군이 홀로 움직인 장면(3장 1 · 2번째 사건)과 T-34 가 전선에 나오기 전(1941년 이전)은 공용 그림을 쓴다 */
 function kin(o){if(o.icon!==0&&o.icon!==4)return 0;var p=onRow(o.row,clamp(o.s0,0,1)),lon=Math.atan2(p[0],p[2])/RAD,eu=lon>-25&&lon<65,is=function(k){var u=PWR[k]&&PWR[k].unit;return u&&o.col&&Math.abs(u[0]-o.col[0])+Math.abs(u[1]-o.col[1])+Math.abs(u[2]-o.col[2])<.01;};if(o.icon===4)return is('al')?eu?3:4:0;if(!eu)return 0;if(is('su'))return SC[3]&&o.t0>=SC[3].t0?2:0;if(is('ax')){var it=SC[2]&&SC[2].beats;return it&&o.t0>=it[0].t0-.5&&o.t0<it[2].t0-.1?0:1;}return 0;}
-function unit(o){UN.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,o.icon, o.w[0],o.w[1],o.w[2],o.w[3], o.col[0],o.col[1],o.col[2],(o.seed==null?R3():o.seed%1)+kin(o), o.edge||(o.hold?1:0),o.fade||9,o.ship===2?2:o.ship?1:0,o.face||0);
+function unit(o){var NA=NAV.has(o);if(!NA)UN.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,o.icon, o.w[0],o.w[1],o.w[2],o.w[3], o.col[0],o.col[1],o.col[2],(o.seed==null?R3():o.seed%1)+kin(o), o.edge||(o.hold?1:0),o.fade||9,o.ship===2?2:o.ship?1:0,o.face||0);
   if(o.cargo){var g_=col(o.cargo);GLW.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,0, o.w[0],o.w[1],o.w[2],o.w[3], g_[0],g_[1],g_[2],R3());}
-  if(o.ship)[-1,1].forEach(function(a){WK.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,SHIPS.turns(o)?a*2:a, o.w[0],o.w[1],o.w[2],o.w[3]);});}
+  if(o.ship&&!NA)[-1,1].forEach(function(a){WK.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,SHIPS.turns(o)?a*2:a, o.w[0],o.w[1],o.w[2],o.w[3]);});}
 function shot(a,b,t0,dur,h,trail,w,c,al){SHT.push(a[0],a[1],a[2],t0,b[0],b[1],b[2],dur,h,trail,w,0,c[0],c[1],c[2],al);}
 function puff(p,t0,life,size,rise,c,al){PUF.push(p[0],p[1],p[2],t0,life,size,rise,R3(),c[0],c[1],c[2],al);}
 function off(lon,lat,x,y){return[lon+x/Math.cos(lat*RAD),lat+y];}
@@ -767,6 +769,8 @@ function off(lon,lat,x,y){return[lon+x/Math.cos(lat*RAD),lat+y];}
 var ICON={tank:0,carrier:1,warship:2,lcvp:3,fighter:4,bomber:5,infantry:6,gun:7,transport:8,flag:9,para:10,dot:11},
     COL=Object.assign({gold:GOLD,ivory:IVORY,crimson:CRIM,teal:[.55,.82,.90],steel:[.66,.72,.82],sand:[.86,.70,.48],spice:[1,.74,.26],silver:[.80,.90,1],char:[.34,.20,.13]},TL.colors||{});
 var WALK=USN_WALK.make(gl,ICON,{infantry:[0,1,.5992,1.0403,1.08]},{image:walk,rows:2,size:1.26}),SHIPS=USN_SHIP.make(gl,turn);
+/* 유닛의 종류: 대본의 kind(묶음은 k)가 먼저, 없으면 진영과 싸움터로 고른다 */
+var NAV=USN_NAVAIR.make(gl,navi,function(o){if(o.kd)return o.kd;if(o.icon===1)return o.p==='ax'?'carrier-jp':'carrier';if(o.icon===4){var g=onRow(o.row,clamp(o.s0,0,1)),l=Math.atan2(g[0],g[2])/RAD,eu=l>-25&&l<65;return o.p==='al'?eu?'spitfire':'sbd':eu?'bf109':'zero';}return{2:'battleship',3:'lcvp',8:'transport'}[o.icon]||null;});
 var RINGS=[],ROADS=[],ARROWS=[],SPOTS=[],EMB=[],UNO=[],SETS=[];
 function col(c){return Array.isArray(c)?c:COL[c]||IVORY;}
 function sfx(t,name,o){CUES.push(Object.assign({t:t,kind:'sfx',name:name},o||{}));}
@@ -835,7 +839,7 @@ air:function(a,c){[].concat(a.path?[a.path]:a.paths).forEach(function(p,m){var r
   sfx(c.a,'aircraft_drone',{until:c.b});},
 /* ships (or anything else) in formation around a point. burn: which ones catch fire and when; sink: they go down */
 group:function(a,c){var st=stage(a.at,a.face||0,c.px),D=a.drift||[0,0];a.units.forEach(function(q,i){var sz=q.s||a.size||70,A=st(q.x,q.y),B=st(q.x+D[0],q.y+D[1]),row=route([A,Math.abs(D[0])+Math.abs(D[1])?B:off(A[0],A[1],.003,0)],1),mv=Math.abs(D[0])+Math.abs(D[1])>0,b=q.burn!=null?c.at(q.burn):null,dn=q.sink!=null?c.at(q.sink):null,wt=!/tank|gun|infantry/.test(q.i||a.icon||'');
-    put_({row:row,t0:c.a,t1:c.b,s0:0,s1:mv?1:0,size:sz*c.px,icon:ICON[q.i||a.icon||'warship'],w:[c.show-.05,c.show+.3,dn||c.out-.5,dn?dn+3:c.out],col:side(a),hold:1,ship:wt?(dn?2:1):0,face:q.f||a.f||0});
+    put_({row:row,t0:c.a,t1:c.b,s0:0,s1:mv?1:0,size:sz*c.px,icon:ICON[q.i||a.icon||'warship'],w:[c.show-.05,c.show+.3,dn||c.out-.5,dn?dn+3:c.out],col:side(a),hold:1,ship:wt?(dn?2:1):0,face:q.f||a.f||0,kd:q.k});
     if(b!=null){var e=dn?dn+2.2:c.out-.3,N=Math.round((e-b)*(a.fire||34)),j;boom(P3(A),b,sz*.9,c.px);for(j=0;j<N;j++){var t=b+(e-b)*(j+R3())/N,k=mv?ez(clamp((t-c.a)/(c.b-c.a),0,1)):0,C=stage([A[0]+(B[0]-A[0])*k,A[1]+(B[1]-A[1])*k],0,c.px),H=P3(C((R3()-.5)*sz*.74,(R3()*.42+.12)*sz)),z=sz/64;
         flame(H,t,.55+R3()*.45,(15+R3()*17)*z*c.px,34*z*c.px,j%3?[1,.36,.06]:[1,.72,.28],-1);if(j%5===0)flame(H,t+.15,1.8+R3(),(24+R3()*16)*z*c.px,74*z*c.px,[.17,.17,.19],.5);}sfx(b,'explosion_low');sfx(b+.4,'fire_crackle',{until:e});}
   });if(D[0]||D[1])sfx(c.a,'ship_engines',{until:c.b});},
@@ -911,7 +915,7 @@ function seaOnly(a,n0){if(!window.USN_FILMSEA||a.overland)return;var L=UNO.slice
 /* 달: 자막에 적힌 날짜에서 읽는다(눈 내리는 철을 가르는 데만 쓴다) */
 function monthOf(b){if(!b)return 0;var s=[].concat(b.captions||[],b.caption||[]).join(' '),m=/(\d{1,2})\s*[월月]/.exec(s);if(m)return +m[1];m=/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/.exec(s);return m?['January','February','March','April','May','June','July','August','September','October','November','December'].indexOf(m[1])+1:0;}
 function cast(list,q,end){var MON=monthOf(q.b);(list||[]).forEach(function(a){var t=a.t||[.4,7],f=ACT[a.type];if(!f){warn('unknown actor "'+a.type+'"');return;}
-  var T0=q.t0+(q.ar||0),AT=q.at||function(x){return T0+x*q.k;},c={show:a.show!=null?AT(a.show):T0,a:AT(t[0]),b:AT(t[1]==null?t[0]+6:t[1]),out:a.out==='end'?end:a.out!=null?AT(a.out):q.t1-.55,px:q.px*((TL.theme&&TL.theme.figure)||1),end:end,at:AT};if(c.b>c.out)c.b=c.out;var n0=UNO.length;if(window.USN_FILMSEA&&!a.overland&&!a.sea2){a.sea2=1;USN_FILMSEA.pre(a,c,{polys:landPolys});}f(a,c);seaOnly(a,n0);UNO.slice(n0).forEach(function(o){o.mon=MON;});});}
+  var T0=q.t0+(q.ar||0),AT=q.at||function(x){return T0+x*q.k;},c={show:a.show!=null?AT(a.show):T0,a:AT(t[0]),b:AT(t[1]==null?t[0]+6:t[1]),out:a.out==='end'?end:a.out!=null?AT(a.out):q.t1-.55,px:q.px*((TL.theme&&TL.theme.figure)||1),end:end,at:AT};if(c.b>c.out)c.b=c.out;var n0=UNO.length;if(window.USN_FILMSEA&&!a.overland&&!a.sea2){a.sea2=1;USN_FILMSEA.pre(a,c,{polys:landPolys});}f(a,c);seaOnly(a,n0);UNO.slice(n0).forEach(function(o){o.mon=MON;o.p=a.p;o.kd=o.kd||a.kind;});});}
 /* 병기 이동 안정화: 길을 고르게 펴고 방향을 미리 정한다. 해안까지의 여유를 지킨다 */
 var TRK_={0:'tank',1:'ship',2:'ship',3:'boat',4:'plane',5:'plane',6:'foot',7:'gun',8:'steamship'},TRN=USAN_TRAIL.COUNT[USAN_TRAIL.tier()];
 /* 병기 하나의 자료를 입자 N 개가 나눠 쓴다 */
@@ -922,8 +926,8 @@ function steady(){if(!window.USAN_STEADY)return;var KE={rows:ROWS,pn:PN,kind:fun
 function flush(t0,t1,hard){steady();LANES.forEach(function(L){if(!L.sc){L.sc=1;if(hard)L.win=[t0,t1];}});
   UNO.forEach(function(o){o.key=(o.z?-90:0)-Math.asin(onRow(o.row,clamp(o.s1,0,1))[1])/RAD;});UNO.sort(function(a,b){return a.z||b.z?(a.z||0)-(b.z||0):a.key-b.key;});
   UN=[];WK=[];GLW=[];UNO.forEach(unit);
-  var TD=USAN_TRAIL.film.data(UNO,{preset:function(o){return TRK_[o.icon];},soil:function(o){var g=onRow(o.row,clamp((o.s0+o.s1)/2,0,1));return USAN_TRAIL.soil(Math.atan2(g[0],g[2])/RAD,Math.asin(g[1])/RAD,o.mon||0);}});
-  SETS.push({tr:TD.part.length?{d:TD.part,v:{}}:null,ct:TD.contact.length?instN(TD.contact,1):null,tk:TD.track.length?instN(TD.track,1):null,a:hard?t0:Math.min.apply(0,[t0-.5].concat(SPOTS.map(function(s){return s.a;}))),b:hard?t1:t1+1.5,gw:GLW.length?inst(GLW,4):null,un:UN.length?inst(UN,5):null,wk:WK.length?inst(WK,3):null,sh:SHT.length?inst(SHT,4):null,pf:PUF.length?inst(PUF,3):null,fl:FLM.length?inst(FLM,3):null,uno:UNO,rings:RINGS,roads:ROADS,arrows:ARROWS,spots:SPOTS,emb:EMB});
+  var TD=USAN_TRAIL.film.data(UNO,{preset:function(o){var n=NAV.smoke&&NAV.smoke(o);return n==null?TRK_[o.icon]:n;},soil:function(o){var g=onRow(o.row,clamp((o.s0+o.s1)/2,0,1));return USAN_TRAIL.soil(Math.atan2(g[0],g[2])/RAD,Math.asin(g[1])/RAD,o.mon||0);}});
+  SETS.push({tr:TD.part.length?{d:TD.part,v:{}}:null,ct:TD.contact.length?instN(TD.contact,1):null,tk:TD.track.length?instN(TD.track,1):null,a:hard?t0:Math.min.apply(0,[t0-.5].concat(SPOTS.map(function(s){return s.a;}))),b:hard?t1:t1+1.5,na:NAV.set(UNO,{vao:vao,vbo:vbo,attr:attr,rows:ROWS,polys:landPolys}),gw:GLW.length?inst(GLW,4):null,un:UN.length?inst(UN,5):null,wk:WK.length?inst(WK,3):null,sh:SHT.length?inst(SHT,4):null,pf:PUF.length?inst(PUF,3):null,fl:FLM.length?inst(FLM,3):null,uno:UNO,rings:RINGS,roads:ROADS,arrows:ARROWS,spots:SPOTS,emb:EMB});
   UN=[];WK=[];SHT=[];PUF=[];UNO=[];RINGS=[];ROADS=[];ARROWS=[];SPOTS=[];FLM=[];EMB=[];}
 SC.forEach(function(o){R3=rng(1000+o.i*77);o.beats.forEach(function(q){cast(q.b.actors,q,o.t1+.6);
     sfx(q.t0,'year_tick');CUES.push({t:q.t0,kind:'bgm',level:q.b.bgm==null?2:q.b.bgm});(q.b.sfx||[]).forEach(function(s){sfx(q.at(s[0]),s[1]);});if(q.hold)sfx(q.t0+q.ar,'camp_reveal');});
@@ -948,7 +952,7 @@ var pathTex=(function(){var d=new Float32Array(PN*ROWS.length*4);ROWS.forEach(fu
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);return t;})();
 function inst(data,n){var v=vao(function(){vbo(new Float32Array(data));for(var i=0;i<n;i++)attr(i,4,n*16,i*16,1);});v.n=data.length/(n*4);return v;}
 var NTR=10;window.__TRAIL=function(n){if(n!=null)TRN=n;return TRN;};
-function draw3(v,name,V,verts){use(name);camU(v);tex('uPath',pathTex,1);if(name==='unit'){tex('uX',atlas,0);WALK.bind(cur.p);SHIPS.bind(cur.p);}if(name==='trail')set('uN',NTR);gl.bindVertexArray(V);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,verts,V.n);}
+function draw3(v,name,V,verts){use(name);camU(v);tex('uPath',pathTex,1);if(name==='unit'){tex('uX',atlas,0);WALK.bind(cur.p);SHIPS.bind(cur.p);}NAV.bind(name,cur.p);if(name==='trail')set('uN',NTR);gl.bindVertexArray(V);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,verts,V.n);}
 /* ---- targets ---- */
 var sceneMS=msaa(PW,PH,true),scene=target(PW,PH,IF,TY);
 var b1=[target(PW/4,PH/4,IF,TY),target(PW/4,PH/4,IF,TY)],b2=[target(PW/8,PH/8,IF,TY),target(PW/8,PH/8,IF,TY)];
@@ -1107,7 +1111,7 @@ var WAR=(window.USN_WARFILM&&!HK.only)?window.USN_WARFILM(gl,[{q:[2,3],in:1.5,ou
 var WTIME={stalingrad:{ko:'1942년 겨울',en:'Winter 1942',ja:'1942年 冬','zh-TW':'1942年冬季','zh-CN':'1942年冬季'}},WLANG={ko:'ko',en:'en',ja:'ja','zh-hans':'zh-CN','zh-cn':'zh-CN','zh-hant':'zh-TW','zh-tw':'zh-TW'};
 /* 명장면 이름표의 첫 줄 높이(1920×1080 기준). 안내 글이 화면 위에 글로 떠 있으므로 그보다 아래에서 시작한다 */
 var LABY=168,LABT=-1;function labY(){var n=performance.now();if(n-LABT<120)return LABY;LABT=n;var e=document.querySelector('.usn-scene-note.film');LABY=168;if(e&&+e.style.opacity>0){var a=e.getBoundingClientRect(),c=gl.canvas.getBoundingClientRect(),k=H/(c.height||1);if(a.height)LABY=Math.max(168,Math.round((a.bottom+6-c.top)*k+44));}return LABY;}
-function render(t){var WK=WAR?WAR.tick(t):0,OLD=FILM&&!(WAR&&WAR.owns(t));if(OLD)FILM.tick(t);
+function render(t){if(NAV.pace)NAV.pace(performance.now(),playing);var WK=WAR?WAR.tick(t):0,OLD=FILM&&!(WAR&&WAR.owns(t));if(OLD)FILM.tick(t);
   var f=fz(t),v=view(t),grey=greyAt(t),keep=keepAt(t),end=EN.dur?ss(E0+.1,E0+.9,t):0,gold=goldAt(t);NOW=f;GY=[grey,satAt(t),0,0];
   var G=RP;
   gl.disable(gl.BLEND);gl.disable(gl.STENCIL_TEST);gl.viewport(0,0,PW,PH);
@@ -1159,12 +1163,12 @@ function render(t){var WK=WAR?WAR.tick(t):0,OLD=FILM&&!(WAR&&WAR.owns(t));if(OLD
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   if(t>=HK.dur&&end<1)drawAmbient(v,t,1-end);
   if(end<1)A.forEach(function(s){
-    if(s.pf)draw3(v,'puff',s.pf,4);if(s.wk)draw3(v,'wake',s.wk,30);
+    if(s.pf)draw3(v,'puff',s.pf,4);if(s.wk)draw3(v,'wake',s.wk,30);if(s.na)NAV.wake(v,s.na,draw3);
     s.roads.forEach(function(r){if(f>r.t0&&f<r.out)road(v,r,f);});
     s.rings.forEach(function(r){var k=(f-r.t0)/r.d;if(k<=0||k>=1)return;ringAt(v,r.at,r.r0+(r.r1-r.r0)*(1-Math.pow(1-k,3)),r.c,r.a*Math.pow(1-k,.9),r.px);});
     s.arrows.forEach(function(r){arrow(v,r,f);});
     s.spots.forEach(function(r){if(f<r.a||f>r.b)return;var q=project(v,r.P),k=1-ss(r.b-.8,r.b,f),z=1+.10*Math.sin(f*3);if(r.c){k*=ss(r.a,r.a+1.6,f)*(1-ss(r.a+r.fade*.5,r.a+r.fade,f)*.8);sprite(q[0],q[1],r.r*4.5,r.c,.32*k,3);sprite(q[0],q[1],r.r,[1,1,1],.95*k,3);return;}sprite(q[0],q[1],r.r*3.4*z,[1,.55,.18],.60*k,3);sprite(q[0],q[1],r.r*1.3*z,[1,.80,.42],.95*k,3);sprite(q[0],q[1],15,[1,.97,.86],k,3);});
-    if(s.gw){gl.blendFunc(gl.ONE,gl.ONE);draw3(v,'glow',s.gw,4);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}if(TRN&&s.tk&&TRN>12)draw3(v,'track',s.tk,42);if(TRN&&s.ct)draw3(v,'contact',s.ct,4);if(TRN&&s.tr){if(!s.tr.v[TRN])s.tr.v[TRN]=instN(s.tr.d,TRN);NTR=TRN;draw3(v,'trail',s.tr.v[TRN],4);}if(s.un)draw3(v,'unit',s.un,4);if(s.fl)draw3(v,'puff',s.fl,4);if(s.sh)draw3(v,'shot',s.sh,32);});
+    if(s.gw){gl.blendFunc(gl.ONE,gl.ONE);draw3(v,'glow',s.gw,4);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}if(TRN&&s.tk&&TRN>12)draw3(v,'track',s.tk,42);if(TRN&&s.ct)draw3(v,'contact',s.ct,4);if(s.na)NAV.ships(v,s.na,draw3);if(TRN&&s.tr){if(!s.tr.v[TRN])s.tr.v[TRN]=instN(s.tr.d,TRN);NTR=TRN;draw3(v,'trail',s.tr.v[TRN],4);}if(s.un)draw3(v,'unit',s.un,4);if(s.fl)draw3(v,'puff',s.fl,4);if(s.na)NAV.air(v,s.na,draw3);if(s.sh)draw3(v,'shot',s.sh,32);});
 
   }
   if(OLD)FILM.draw(t);
@@ -1242,7 +1246,7 @@ function tlSrc(d){var q=new URLSearchParams(location.search).get('timeline');if(
 function start(){
   if(!window.__GEO||typeof window.earcut!=='function'){fail(new Error('ww2-geo.js가 같은 폴더에 있어야 합니다.'));return;}
   if(window.__SCENE_TIMELINE){run(window.__SCENE_TIMELINE);return;}
-  fetch(tlSrc('ww2-timeline.json?v=b3899927')).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(tl){return window.U3DLang?U3DLang.load(tl):tl;}).then(run,askFile);
+  fetch(tlSrc('ww2-timeline.json?v=f230f21b')).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(tl){return window.U3DLang?U3DLang.load(tl):tl;}).then(run,askFile);
 }
 function run(tl){
   var g=window.__GEO;msg.style.display='none';if(typeof tl==='string')tl=JSON.parse(tl);
@@ -1250,8 +1254,8 @@ function run(tl){
   var pic=g.relief&&g.relief.src?new Promise(function(ok,no){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){ok(i);};i.onerror=function(){no(new Error('relief picture could not be read'));};i.src=g.relief.src;}):Promise.resolve(null);
   var um=new Promise(function(ok,no){(function get(k){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){ok(i);};i.onerror=function(){if(k<2)setTimeout(function(){get(k+1);},400);else no(new Error('모형 그림을 읽지 못했습니다'));};i.src='assets/war-engine/units.webp?v=1.0'+(k?'&r='+k:'');})(0);});
   var so=new Promise(function(ok){var i=new Image();i.crossOrigin='anonymous';i.onload=function(){ok(i);};i.onerror=function(){ok(null);};i.src='assets/war-engine/soil.webp?v=1.0';});
-  Promise.all([pic,um,so,USN_WALK.load('assets/cine/art/ww2-3d-walk.webp?v=1.0'),USN_SHIP.load()].concat(fonts)).then(function(r){
-    renderFn=boot(g,tl,r[0],r[1],r[2],r[3],r[4]);
+  Promise.all([pic,um,so,USN_WALK.load('assets/cine/art/ww2-3d-walk.webp?v=1.0'),USN_SHIP.load(),USN_NAVAIR.load(['carrier','carrier-jp','battleship','destroyer','transport','lcvp','zero','bf109','spitfire','sbd','p51'],PH)].concat(fonts)).then(function(r){
+    renderFn=boot(g,tl,r[0],r[1],r[2],r[3],r[4],r[5]);
     var q=new URLSearchParams(location.search),qt=q.get('t'),sc=+q.get('scene');
     if(pendingSeek==null&&qt!==null&&qt!==''&&isFinite(+qt))pendingSeek=+qt;
     if(pendingSeek==null&&sc>0&&window.__INFO.scenes[sc-1])pendingSeek=window.__INFO.scenes[sc-1].start;

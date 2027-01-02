@@ -1,0 +1,114 @@
+{
+"carrier": {
+"tri": 134473,
+"prop": null
+},
+"carrier-jp": {
+"tri": 114586,
+"prop": null
+},
+"battleship": {
+"tri": 75235,
+"prop": null
+},
+"destroyer": {
+"tri": 45369,
+"prop": null
+},
+"dreadnought": {
+"tri": 62705,
+"prop": null
+},
+"dreadnought-de": {
+"tri": 64663,
+"prop": null
+},
+"uboat": {
+"tri": 83764,
+"prop": null
+},
+"uboat-vii": {
+"tri": 108374,
+"prop": null
+},
+"liner": {
+"tri": 80011,
+"prop": null
+},
+"steamer": {
+"tri": 59151,
+"prop": null
+},
+"zero": {
+"tri": 27536,
+"prop": [
+0,
+0.6752,
+0.2306
+]
+},
+"bf109": {
+"tri": 23516,
+"prop": [
+-0.0115,
+0.7532,
+0.2924
+]
+},
+"spitfire": {
+"tri": 21674,
+"prop": [
+-0.0085,
+0.7017,
+0.2773
+]
+},
+"sbd": {
+"tri": 38146,
+"prop": [
+0.003,
+0.6909,
+0.2486
+]
+},
+"p51": {
+"tri": 28344,
+"prop": [
+0,
+0.7694,
+0.2915
+]
+},
+"e3": {
+"tri": 33614,
+"prop": [
+0.004,
+0.7193,
+0.2441
+]
+},
+"nieuport": {
+"tri": 24660,
+"prop": [
+0,
+0.7533,
+0.3074
+]
+},
+"camel": {
+"tri": 34406,
+"prop": [
+0,
+0.6653,
+0.2848
+]
+},
+"dr1": {
+"tri": 26318,
+"prop": [
+0,
+0.8029,
+0.3439
+]
+}
+}

@@ -48,6 +48,7 @@ html,body{margin:0;height:100%;background:#04070f;overflow:hidden}
 <script src="assets/usan-world/steady.js?v=1.3"></script>
 <script src="assets/usan-world/trail.js?v=1.3"></script>
 <script src="assets/usannote-3d/film-steady.js?v=1.0"></script>
+<script src="assets/naval-air/naval-air.js?v=1.0"></script>
 <script src="assets/usannote-3d/lang.js?v=1.4" data-film="ww1"></script>
 <script src="assets/usannote-lang.js?v=1.1" defer></script>
 <script>/* GA4 G-DPLG5FZYPV */if(!window.__usnGA){window.__usnGA=1;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};window.gtag('js',new Date());window.gtag('config','G-DPLG5FZYPV');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-DPLG5FZYPV';document.head.appendChild(g);}</script>
@@ -498,7 +499,7 @@ relief:[VQ,HEAD+NOISE+'in vec2 vN;out vec4 o;uniform vec4 uM[14];uniform vec2 uM
 /* ============================================================
    4 · GPU SETUP
    ============================================================ */
-function boot(geo,tl,img){
+function boot(geo,tl,img,navi){
 compileTimeline(tl);
 var gl=cv.getContext('webgl2',{stencil:true,antialias:true,preserveDrawingBuffer:true,alpha:false,powerPreference:'high-performance'});
 if(!gl)throw new Error('WebGL2 is not available');
@@ -508,7 +509,7 @@ var hdr=!!(gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color
 var IF=hdr?gl.RGBA16F:gl.RGBA8,TY=hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE;
 
 var PR={};
-USN_WALK.patch(SH);var FS=USN_FILMSTEADY({dreadnought:0,steamer:1,uboat:2,tank:3,gun:4,infantry:5,plane:6,train:7,flag:8,dot:9},{dreadnought:['ship','ship'],steamer:['ship','steamship'],uboat:['boat','sub'],tank:['tank','tankSide',.578],gun:['gun','gunSide',.648],infantry:['foot','foot',.84],plane:['plane',''],train:['vehicle','loco',.648]});FS.shaders(SH,HEAD,CAMU,PATHU);   /* 걷고 달리는 부대: assets/usannote-3d/film-walk.js */
+USN_WALK.patch(SH);var FS=USN_FILMSTEADY({dreadnought:0,steamer:1,uboat:2,tank:3,gun:4,infantry:5,plane:6,train:7,flag:8,dot:9,naShip:10},{naShip:['ship','naShip'],dreadnought:['ship','ship'],steamer:['ship','steamship'],uboat:['boat','sub'],tank:['tank','tankSide',.578],gun:['gun','gunSide',.648],infantry:['foot','foot',.84],plane:['plane',''],train:['vehicle','loco',.648]});USN_NAVAIR.shaders(SH,HEAD,CAMU,PATHU);/* 해·공군 유닛: assets/naval-air/naval-air.js */FS.shaders(SH,HEAD,CAMU,PATHU);   /* 걷고 달리는 부대: assets/usannote-3d/film-walk.js */
 function compile(type,src,name){var s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(name+': '+gl.getShaderInfoLog(s));return s;}
 Object.keys(SH).forEach(function(k){
@@ -677,9 +678,9 @@ function when(t0,t1,s0,s1,s){var a=0,b=1;for(var i=0;i<30;i++){var m=(a+b)/2;if(
 var UN=[],WK=[],GLW=[],SHT=[],PUF=[],R3=rng(218);
 var GOLD=[.95,.77,.42],IVORY=[.95,.92,.84],CRIM=[.86,.27,.22];
 /* o: row,t0,t1,s0,s1,lat,size,icon,w,col,hold,fade,ship,face */
-function unit(o){UN.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,o.icon, o.w[0],o.w[1],o.w[2],o.w[3], o.col[0],o.col[1],o.col[2],o.seed==null?R3():o.seed, o.edge||(o.hold?1:0),o.fade||9,o.ship===2?2:o.ship?1:0,o.face||0);
+function unit(o){var NA=NAV.has(o);if(!NA)UN.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,o.icon, o.w[0],o.w[1],o.w[2],o.w[3], o.col[0],o.col[1],o.col[2],o.seed==null?R3():o.seed, o.edge||(o.hold?1:0),o.fade||9,o.ship===2?2:o.ship?1:0,o.face||0);
   if(o.cargo){var g_=col(o.cargo);GLW.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,0, o.w[0],o.w[1],o.w[2],o.w[3], g_[0],g_[1],g_[2],R3());}
-  if(o.ship)[-1,1].forEach(function(a){WK.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,a, o.w[0],o.w[1],o.w[2],o.w[3]);});}
+  if(!NA&&o.ship)[-1,1].forEach(function(a){WK.push(o.t0,o.t1,o.s0,o.s1, o.row,o.lat||0,o.size,a, o.w[0],o.w[1],o.w[2],o.w[3]);});}
 function shot(a,b,t0,dur,h,trail,w,c,al){SHT.push(a[0],a[1],a[2],t0,b[0],b[1],b[2],dur,h,trail,w,0,c[0],c[1],c[2],al);}
 function puff(p,t0,life,size,rise,c,al){PUF.push(p[0],p[1],p[2],t0,life,size,rise,R3(),c[0],c[1],c[2],al);}
 function off(lon,lat,x,y){return[lon+x/Math.cos(lat*RAD),lat+y];}
@@ -707,6 +708,8 @@ function frontAt(F,t){var K=F.keys,i=K.length-1;while(i>=0&&K[i].t>t)i--;if(i<0)
 var ICON={dreadnought:0,steamer:1,uboat:2,tank:3,gun:4,infantry:5,plane:6,train:7,flag:8,dot:9},
     COL=Object.assign({gold:GOLD,ivory:IVORY,crimson:CRIM,teal:[.55,.82,.90],steel:[.66,.72,.82],sand:[.86,.70,.48],spice:[1,.74,.26],silver:[.80,.90,1],char:[.34,.20,.13]},TL.colors||{});
 var WALK=USN_WALK.make(gl,ICON,{infantry:'rifle'});
+/* 유닛의 종류: 대본의 kind 가 먼저, 없으면 진영 색으로 고른다(붉은 쪽이 독일) */
+var NAV=USN_NAVAIR.make(gl,navi,function(o){if(o.kd)return o.kd;return{0:o.col===col('crimson')?'dreadnought-de':'dreadnought',1:'steamer',2:'uboat'}[o.icon]||null;});
 var RINGS=[],ROADS=[],ARROWS=[],SPOTS=[],EMB=[],UNO=[],SETS=[];
 function col(c){return Array.isArray(c)?c:COL[c]||IVORY;}
 function sfx(t,name,o){CUES.push(Object.assign({t:t,kind:'sfx',name:name},o||{}));}
@@ -783,13 +786,13 @@ thrust:function(a,c){[].concat(a.paths||[a.path]).forEach(function(p,i){var t=(a
 chain:function(a,c){a.links.forEach(function(L,i){var t0=c.at(L.t),t1=t0+(L.d||.8),k=col(L.color||'crimson');ROADS.push({g:arcGeo(L.path||[L.from,L.to],L.lift==null?.22:L.lift),t0:t0,t1:t1,out:c.out,c:k,px:L.width||a.width||4,sig:a.signals==null?1:a.signals,sp:a.speed||.5});
     var e=L.path?L.path[L.path.length-1]:L.to;[0,.28].forEach(function(g,j){RINGS.push({at:e,t0:t1+g,d:1.3,r0:4*c.px,r1:(L.r||110)*(j?.7:1)*c.px,c:k,a:.9,px:2.6});});for(var j=0;j<5;j++)flame(P3(e),t1-.04+j*.05,.5+j*.16,(70-j*8)*c.px,2*c.px,k,-.8);sfx(t0,'chain_light');sfx(t1,'chain_hit');});},
 /* two gun lines. Each side: path + n ships in line ahead, or fixed positions; ships named in `sink` blow up at the times given */
-gunline:function(a,c){var fa=c.at((a.fire||[2,6])[0]),fb=c.at((a.fire||[2,6])[1]),S=['a','b'].map(function(k){var o=a[k];if(!o)return[];var sz=(o.size||a.size||60)*c.px,L=[],i;
-    if(o.fixed)return o.fixed.map(function(p,i){var dead=(o.sink||[]).filter(function(z){return z[0]===i;})[0];if(!o.hidden)still(p,o.icon||'gun',o.size||a.size||60,o.color,dead?Object.assign({},c,{out:c.at(dead[1])+.4}):c,o.face||1);return{at:function(){return P3(p);},dead:1e9};});
+gunline:function(a,c){var fa=c.at((a.fire||[2,6])[0]),fb=c.at((a.fire||[2,6])[1]),S=['a','b'].map(function(k){var o=a[k],T_=(a[k==='a'?'b':'a']||{}).path;if(!o)return[];var sz=(o.size||a.size||60)*c.px,L=[],i;
+    if(o.fixed)return o.fixed.map(function(p,i){var dead=(o.sink||[]).filter(function(z){return z[0]===i;})[0];if(!o.hidden)still(p,o.icon||'gun',o.size||a.size||60,o.color,dead?Object.assign({},c,{out:c.at(dead[1])+.4}):c,o.face||1,/* 잠수함은 뱃머리(어뢰)를 표적의 길로 향한다 */o.icon==='uboat'&&T_?T_[Math.floor(T_.length/2)]:null);return{at:function(){return P3(p);},dead:1e9};});
     var row=route(o.path),len=ROWS[row].len,gap=(o.gap||(o.size||a.size||60)*.95)*c.px/len,s0=(o.from==null?(o.n-1)*gap+.01:o.from),s1=o.to==null?1:o.to;
     for(i=0;i<o.n;i++){(function(i){var dead=(o.sink||[]).filter(function(z){return z[0]===i;})[0],td=dead?c.at(dead[1]):1e9,u0=s0-i*gap,u1=s1-i*gap,at=function(t){return onRow(row,u0+(u1-u0)*ez(clamp((t-c.a)/(c.b-c.a),0,1)));};
-      put_({row:row,t0:c.a,t1:c.b,s0:u0,s1:u1,size:sz,icon:ICON[o.icon||'dreadnought'],w:dead?[c.a-.2,c.a+.2,td,td+.001]:[c.a-.2,c.a+.2,c.out-.6,c.out],col:col(o.color),hold:1,ship:1,face:o.face||0});
+      put_({row:row,t0:c.a,t1:c.b,s0:u0,s1:u1,size:sz,icon:ICON[o.icon||'dreadnought'],w:dead?[c.a-.2,c.a+.2,td,td+.001]:[c.a-.2,c.a+.2,c.out-.6,c.out],col:col(o.color),hold:1,ship:1,face:o.face||0,kd:o.kind});
       if(dead){var p=at(td),q=at(td-.2),l=function(x){return[Math.atan2(x[0],x[2])/RAD,Math.asin(x[1])/RAD];},e=l(p),g=l(add(p,add(p,q,-1),2));
-        put_({row:route([e,g],1),t0:0,t1:1,s0:0,s1:0,size:sz,icon:ICON[o.icon||'dreadnought'],w:[td,td+.001,td+.2,td+2.8],col:col(o.color),hold:1,ship:2,face:o.face||0});
+        put_({row:route([e,g],1),t0:0,t1:1,s0:0,s1:0,size:sz,icon:ICON[o.icon||'dreadnought'],w:[td,td+.001,td+.2,td+2.8],col:col(o.color),hold:1,ship:2,face:o.face||0,kd:o.kind});
         for(var j=0;j<34;j++){var B=norm(add(p,[R3()-.5,R3()-.5,R3()-.5],(o.size||60)*.7*c.px));flame(B,td-.05+R3()*1.6,.3+R3()*.6,(26+R3()*44)*c.px,46*c.px,j%3?[1,.42,.10]:[1,.86,.56],-1);if(j%4===0)puff(B,td+.2+R3()*.8,2.6+R3()*1.4,(34+R3()*26)*c.px,100*c.px,[.17,.17,.18],.62);}
         RINGS.push({at:e,t0:td,d:1.1,r0:4*c.px,r1:130*c.px,c:[1,.80,.50],a:.8,px:2});sfx(td,'explosion_deep');sfx(td+.8,'hull_groan');}
       L.push({at:at,dead:td});})(i);}return L;});
@@ -800,6 +803,9 @@ gunline:function(a,c){var fa=c.at((a.fire||[2,6])[0]),fb=c.at((a.fire||[2,6])[1]
 /* a low cloud released along a line and carried by the wind */
 gas:function(a,c){var row=route(a.path,1),n=a.n||120,d=a.drift||[-.2,0];for(var i=0;i<n;i++){var u=i/n,t=c.a+(c.b-c.a)*u*.82,p=onRow(row,R3()),lon=Math.atan2(p[0],p[2])/RAD,lat=Math.asin(p[1])/RAD,q=P3([lon+d[0]*u*(.6+R3()*.5),lat+d[1]*u+(R3()-.5)*.02]);puff(q,t,3.2+R3()*2,(40+R3()*34)*c.px,8*c.px,[.62,.66,.26],.40);}sfx(c.a,'gas_hiss',{until:c.b});},
 
+/* aircraft in formation along a path (same formation as ww2-3d.html) */
+air:function(a,c){[].concat(a.path?[a.path]:a.paths).forEach(function(p,m){var row=route(p),len=ROWS[row].len,sz=a.size||46,u=c.px/len,n=a.n||3,Lg=0,X=[],i;for(i=0;i<n;i++){var r=Math.ceil(i/2),sd=i?(i%2*2-1):0;X.push([r*(a.gap||sz*.72)*u,sd*Math.ceil(i/2)*(a.gap||sz*.82)]);Lg=Math.max(Lg,X[i][0]);}
+    var dt=m*(a.stagger||.5),out=1+Lg+.02;X.forEach(function(x){put_({row:row,t0:c.a+dt,t1:c.b+dt,s0:.012-x[0],s1:out-x[0],lat:x[1]*c.px,size:sz*c.px,icon:ICON.plane,w:[c.a+dt-.1,c.a+dt+.2,c.out-.4,c.out],col:col(a.color||'ivory'),hold:0,fly:1});});});},
 fleet:function(a,c){a.paths.forEach(function(p,i){put_({row:route(p),t0:c.a-.6,t1:c.b+.6,s0:a.from||.04,s1:a.to||.9,size:(a.size||50)*c.px,icon:ICON[a.icon||'steamer'],w:wind(c.a+.12*i,c.out),col:col(Array.isArray(a.color)&&typeof a.color[0]==='string'?a.color[i%a.color.length]:a.color||'ivory'),hold:1,ship:1});});sfx(c.a,'ship_engine',{until:c.out});},
 front:function(a,c){var r=route(a.path,1),n=a.n;for(var i=0;i<n;i++){var s=(i+.5)/n,w=wind(c.a+i*(a.step||.09),c.out);
   put_({row:r,t0:0,t1:1,s0:s,s1:s,size:(a.size||30)*c.px,icon:ICON[a.icon||'infantry'],w:w,col:col(a.color||'ivory'),hold:1,face:1});
@@ -815,15 +821,15 @@ embers:function(a,c){var b=a.box||[-9,31,18,54],n=a.n||180,d=[],s=a.on||'',ps=s?
   for(var i=0;d.length<n*4&&i<n*90;i++){var x=b[0]+R3()*(b[2]-b[0]),y=b[1]+R3()*(b[3]-b[1]);if(ps.length?!ps.some(function(T){return T.polys.some(function(p){return x_in(p,x,y);});}):!onLand(x,y))continue;d.push(x,y,R3(),Math.pow(R3(),2.2));}
   if(d.length)EMB.push({v:vao(function(){vbo(new Float32Array(d));attr(0,4,0,0);}),n:d.length/4,a:c.a,b:c.out,lift:a.lift||1});sfx(c.a,'embers_soft',{until:c.out});}
 };
-function still(q,icon,size,color,c,face){var r=route([q,off(q[0],q[1],-.02,.02)],1);put_({row:r,t0:0,t1:1,s0:0,s1:0,size:size*c.px,icon:ICON[icon],w:wind(c.a,c.out),col:col(color),hold:1,face:face,z:icon==='flag'?1:0});}
+function still(q,icon,size,color,c,face,aim){var g=aim?Math.hypot((aim[0]-q[0])*Math.cos(q[1]*RAD),aim[1]-q[1])||1:1,r=route([q,aim?off(q[0],q[1],(aim[0]-q[0])*Math.cos(q[1]*RAD)/g*.03,(aim[1]-q[1])/g*.03):off(q[0],q[1],-.02,.02)],1);put_({row:r,t0:0,t1:1,s0:0,s1:0,size:size*c.px,icon:ICON[icon],w:wind(c.a,c.out),col:col(color),hold:1,face:face,z:icon==='flag'?1:0});}
 /* 배는 바다 위에만, 병사는 땅 위에만: assets/usannote-3d/film-sea.js */
 function seaOnly(a,n0){if(!window.USN_FILMSEA||a.overland)return;var L=UNO.slice(n0).filter(function(o){return [0,1,2].indexOf(o.icon)>=0;});var E={polys:landPolys,rows:ROWS,pn:PN},S=a.type==='march'||a.type==='voyage'?[]:UNO.slice(n0).filter(function(o){return [3,4,5,7].indexOf(o.icon)>=0;});if(S.length){var K={};S.forEach(function(o){K[o.row]=1;});USN_FILMSEA.land(UNO.slice(n0).filter(function(o){return K[o.row];}),E,a.type);}if(!L.length)return;L.forEach(function(o){o.act=a.type;});USN_FILMSEA.fix(L,{polys:landPolys,rows:ROWS,pn:PN,small:-1});}
 function cast(list,q,end){var MON=FS.month(q.b);(list||[]).forEach(function(a){var t=a.t||[.4,7],f=ACT[a.type];if(!f){warn('unknown actor "'+a.type+'"');return;}
-  var T0=q.t0+(a.early?0:q.ar||0),c={a:T0+t[0]*q.k,b:T0+(t[1]==null?t[0]+6:t[1])*q.k,out:a.out==='end'?end:a.out!=null?T0+a.out*q.k:q.t1-.75,px:q.px*((TL.theme&&TL.theme.figure)||1),end:end,at:function(x){return T0+x*q.k;}};if(c.b>c.out)c.b=c.out;var n0=UNO.length;if(window.USN_FILMSEA&&!a.overland&&!a.sea2){a.sea2=1;USN_FILMSEA.pre(a,c,{polys:landPolys});}f(a,c);seaOnly(a,n0);for(var mi=n0;mi<UNO.length;mi++)UNO[mi].mon=MON;});}
+  var T0=q.t0+(a.early?0:q.ar||0),c={a:T0+t[0]*q.k,b:T0+(t[1]==null?t[0]+6:t[1])*q.k,out:a.out==='end'?end:a.out!=null?T0+a.out*q.k:q.t1-.75,px:q.px*((TL.theme&&TL.theme.figure)||1),end:end,at:function(x){return T0+x*q.k;}};if(c.b>c.out)c.b=c.out;var n0=UNO.length;if(window.USN_FILMSEA&&!a.overland&&!a.sea2){a.sea2=1;USN_FILMSEA.pre(a,c,{polys:landPolys});}f(a,c);seaOnly(a,n0);for(var mi=n0;mi<UNO.length;mi++){UNO[mi].mon=MON;UNO[mi].kd=UNO[mi].kd||a.kind;}});}
 function flush(t0,t1,hard){FS.run(UNO,{rows:ROWS,pn:PN,polys:landPolys});LANES.forEach(function(L){if(!L.sc){L.sc=1;if(hard)L.win=[t0,t1];}});
   UNO.forEach(function(o){o.key=(o.z?-90:0)-Math.asin(onRow(o.row,clamp(o.s1,0,1))[1])/RAD;});UNO.sort(function(a,b){return a.z||b.z?(a.z||0)-(b.z||0):a.key-b.key;});
   UN=[];WK=[];GLW=[];UNO.forEach(unit);
-  SETS.push({fs:FS.set(UNO,{attr:attr,vao:vao,vbo:vbo,onRow:onRow}),a:hard?t0:Math.min.apply(0,[t0-.5].concat(SPOTS.map(function(s){return s.a;}))),b:hard?t1:t1+1.5,gw:GLW.length?inst(GLW,4):null,un:UN.length?inst(UN,5):null,wk:WK.length?inst(WK,3):null,sh:SHT.length?inst(SHT,4):null,pf:PUF.length?inst(PUF,3):null,fl:FLM.length?inst(FLM,3):null,uno:UNO,rings:RINGS,roads:ROADS,arrows:ARROWS,spots:SPOTS,emb:EMB});
+  SETS.push({na:NAV.set(UNO,{vao:vao,vbo:vbo,attr:attr,rows:ROWS,polys:landPolys}),fs:FS.set(UNO.filter(function(o){return !NAV.has(o)||NAV.smoke(o);}).map(function(o){return NAV.has(o)?Object.assign({},o,{icon:10}):o;}),{attr:attr,vao:vao,vbo:vbo,onRow:onRow}),a:hard?t0:Math.min.apply(0,[t0-.5].concat(SPOTS.map(function(s){return s.a;}))),b:hard?t1:t1+1.5,gw:GLW.length?inst(GLW,4):null,un:UN.length?inst(UN,5):null,wk:WK.length?inst(WK,3):null,sh:SHT.length?inst(SHT,4):null,pf:PUF.length?inst(PUF,3):null,fl:FLM.length?inst(FLM,3):null,uno:UNO,rings:RINGS,roads:ROADS,arrows:ARROWS,spots:SPOTS,emb:EMB});
   UN=[];WK=[];SHT=[];PUF=[];UNO=[];RINGS=[];ROADS=[];ARROWS=[];SPOTS=[];FLM=[];EMB=[];}
 SC.forEach(function(o){R3=rng(1000+o.i*77);o.beats.forEach(function(q){cast(q.b.actors,q,o.t1+.6);
     sfx(q.t0,'date_tick');CUES.push({t:q.t0,kind:'bgm',level:q.b.bgm==null?2:q.b.bgm});(q.b.sfx||[]).forEach(function(s){sfx(q.t0+s[0]*q.k,s[1]);});});
@@ -847,7 +853,7 @@ var pathTex=(function(){var d=new Float32Array(PN*ROWS.length*4);ROWS.forEach(fu
   var t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,PN,ROWS.length,0,gl.RGBA,gl.FLOAT,d);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);return t;})();
 function inst(data,n){var v=vao(function(){vbo(new Float32Array(data));for(var i=0;i<n;i++)attr(i,4,n*16,i*16,1);});v.n=data.length/(n*4);return v;}
-function draw3(v,name,V,verts){use(name);camU(v);set('uCut',cutAt(NOW));tex('uPath',pathTex,1);if(name==='unit'){tex('uX',atlas,0);WALK.bind(cur.p);}if(name==='trail')set('uN',FS.n);gl.bindVertexArray(V);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,verts,V.n);}
+function draw3(v,name,V,verts){use(name);camU(v);set('uCut',cutAt(NOW));tex('uPath',pathTex,1);if(name==='unit'){tex('uX',atlas,0);WALK.bind(cur.p);}NAV.bind(name,cur.p);if(name==='trail')set('uN',FS.n);gl.bindVertexArray(V);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,verts,V.n);}
 /* ---- targets ---- */
 var sceneMS=msaa(PW,PH,true),scene=target(PW,PH,IF,TY);
 var b1=[target(PW/4,PH/4,IF,TY),target(PW/4,PH/4,IF,TY)],b2=[target(PW/8,PH/8,IF,TY),target(PW/8,PH/8,IF,TY)];
@@ -1012,7 +1018,7 @@ function stU(p,s){var c0=s.c0,c1=s.c1;set(p+'0',[c0[0],c0[1],c0[2],s.alpha==null
 var HK=TL.hook||{dur:0},EN=TL.end||{dur:0},E0=DUR-(EN.dur||0);
 function alphaOf(x,t){if(x.kind==='snap')return 1;if(x.kind==='big'||x.kind==='cap')return win(t,x.a,x.a+.12,x.b-.2,x.b);return win(t,x.a,x.a+Math.min(.35,(x.b-x.a)*.3),x.b-Math.min(.35,(x.b-x.a)*.3),x.b);}
 
-function render(t){
+function render(t){if(NAV.pace)NAV.pace(performance.now(),playing);
   var f=fz(t),v=view(t),grey=greyAt(t),keep=keepAt(t),end=EN.dur?ss(E0+.1,E0+.9,t):0,gold=goldAt(t);NOW=f;GY=[grey,satAt(t),0,0];
   var G=RP;
   gl.disable(gl.BLEND);gl.disable(gl.STENCIL_TEST);gl.viewport(0,0,PW,PH);
@@ -1058,12 +1064,12 @@ function render(t){
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
   if(end<1&&t>=HK.dur-CUT)Object.keys(FT).forEach(function(id){frontLine(v,FT[id],f,1-end);});
   if(end<1)A.forEach(function(s){
-    if(s.pf)draw3(v,'puff',s.pf,4);if(s.wk)draw3(v,'wake',s.wk,30);
+    if(s.pf)draw3(v,'puff',s.pf,4);if(s.wk)draw3(v,'wake',s.wk,30);if(s.na)NAV.wake(v,s.na,draw3);
     s.roads.forEach(function(r){if(f>r.t0&&f<r.out)road(v,r,f);});
     s.rings.forEach(function(r){var k=(f-r.t0)/r.d;if(k<=0||k>=1)return;ringAt(v,r.at,r.r0+(r.r1-r.r0)*(1-Math.pow(1-k,3)),r.c,r.a*Math.pow(1-k,.9),r.px);});
     s.arrows.forEach(function(r){arrow(v,r,f);});
     s.spots.forEach(function(r){if(f<r.a||f>r.b)return;var q=project(v,r.P),k=1-ss(r.b-.8,r.b,f),z=1+.10*Math.sin(f*3);sprite(q[0],q[1],r.r*3.4*z,[1,.55,.18],.60*k,3);sprite(q[0],q[1],r.r*1.3*z,[1,.80,.42],.95*k,3);sprite(q[0],q[1],15,[1,.97,.86],k,3);});
-    if(s.gw){gl.blendFunc(gl.ONE,gl.ONE);draw3(v,'glow',s.gw,4);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}FS.draw(v,s.fs,draw3);if(s.un)draw3(v,'unit',s.un,4);if(s.fl)draw3(v,'puff',s.fl,4);if(s.sh)draw3(v,'shot',s.sh,32);});
+    if(s.gw){gl.blendFunc(gl.ONE,gl.ONE);draw3(v,'glow',s.gw,4);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);}if(s.na)NAV.ships(v,s.na,draw3);FS.draw(v,s.fs,draw3);if(s.un)draw3(v,'unit',s.un,4);if(s.fl)draw3(v,'puff',s.fl,4);if(s.na)NAV.air(v,s.na,draw3);if(s.sh)draw3(v,'shot',s.sh,32);});
 
   /* D · reading layer: always the last thing drawn, so nothing can walk over it */
   on.forEach(function(x){var a=alphaOf(x,t),s,T;
@@ -1135,8 +1141,8 @@ function run(tl){
   var g=window.__GEO;msg.style.display='none';if(typeof tl==='string')tl=JSON.parse(tl);
   var fonts=(tl.fonts||window.__FONTS||[]).map(function(f){var F=new FontFace(f.family,'url('+f.src+')',{weight:String(f.weight||500),style:f.style||'normal'});return F.load().then(function(x){document.fonts.add(x);});});
   var pic=g.relief&&g.relief.src?new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i);};i.onerror=function(){no(new Error('relief picture could not be read'));};i.src=g.relief.src;}):Promise.resolve(null);
-  Promise.all([pic].concat(fonts)).then(function(r){
-    renderFn=boot(g,tl,r[0]);labels();
+  Promise.all([pic,USN_NAVAIR.load(['dreadnought','dreadnought-de','uboat','liner','steamer','e3','nieuport','camel','dr1'],PH)].concat(fonts)).then(function(r){
+    renderFn=boot(g,tl,r[0],r[1]);labels();
     var q=new URLSearchParams(location.search),qt=q.get('t'),sc=+q.get('scene');
     if(pendingSeek==null&&qt!==null&&qt!==''&&isFinite(+qt))pendingSeek=+qt;
     if(pendingSeek==null&&sc>0&&window.__INFO.scenes[sc-1])pendingSeek=window.__INFO.scenes[sc-1].start;
