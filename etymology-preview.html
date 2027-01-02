@@ -121,7 +121,7 @@ html.clean body:has(#shorts:not([hidden])){background:color-mix(in srgb,var(--ba
 </main>
 <span class="usn-wm" aria-hidden="true"><span class="usn-umb" id="umb"></span><b>usannote.com</b></span>
 <script src="assets/usannote-logo-live.js?v=3.1.1"></script>
-<script src="assets/etymology/usn-etymology.js?v=1.1"></script>
+<script src="assets/etymology/usn-etymology.js?v=1.2"></script>
 <script>
 (function(){
 'use strict';
@@ -133,10 +133,10 @@ const TX={
  err:['자료를 불러오지 못했습니다. 새로고침해 주세요.','Could not load the entries. Please refresh.','データを読み込めませんでした。再読み込みしてください。','無法載入資料，請重新整理。','无法加载数据，请刷新页面。'],
  src:['출처 키워드','Source keywords','出典キーワード','出處關鍵字','出处关键词'], play:['▶ 3초 훅 재생','▶ Play 3-second hook','▶ 3秒フックを再生','▶ 播放3秒開場','▶ 播放3秒开场'], stop:['■ 멈춤','■ Stop','■ 停止','■ 停止','■ 停止'],
  copy:['대본 복사','Copy script','台本をコピー','複製腳本','复制脚本'], copied:['복사했습니다','Copied','コピーしました','已複製','已复制'], fail:['복사하지 못했습니다','Copy failed','コピーできません','無法複製','无法复制'], prev:['이전','Previous','前へ','上一則','上一条'], next:['다음','Next','次へ','下一則','下一条'],
- war:['전쟁사','War','戦争史','戰爭史','战争史'], civilization:['문명·인물','Civilization','文明・人物','文明與人物','文明与人物'], economy:['경제·사회','Economy & society','経済・社会','經濟與社會','经济与社会']
+ war:['전쟁사','War','戦争史','戰爭史','战争史'], civilization:['문명·인물','Civilization','文明・人物','文明與人物','文明与人物'], economy:['경제·사회','Economy & society','経済・社会','經濟與社會','经济与社会'], science:['과학·우주','Science & space','科学・宇宙','科學與宇宙','科学与宇宙'], classics:['세계 명작·지리','Classics & geography','世界の名作・地理','世界名著與地理','世界名著与地理']
 };
 const BOOKS={'moby-dick':['모비 딕','Moby-Dick','白鯨','白鯨記','白鲸'],'treasure-island':['보물섬','Treasure Island','宝島','金銀島','金银岛'],'odyssey':['오디세이아','The Odyssey','オデュッセイア','奧德賽','奥德赛'],'eighty-days':['80일간의 세계 일주','Around the World in Eighty Days','八十日間世界一周','環遊世界八十天','八十天环游地球'],'monte-cristo':['몬테크리스토 백작','The Count of Monte Cristo','モンテ・クリスト伯','基度山恩仇記','基督山伯爵']};
-const CAT={war:'war',civilization:'religion_civ',economy:'economy'};
+const CAT={war:'war',civilization:'religion_civ',economy:'economy',science:'science_space',classics:'museum'};
 let li=Math.max(0,LG.indexOf((Q.get('lang')||'ko').toLowerCase())), mode=Q.get('mode')==='shorts'?'shorts':'cards', work=Q.get('work')||'', no=+Q.get('id')||1, D=null, TM=null, WK=[], items=[], raf=0, cp=0;
 const t=k=>TX[k][li], mk=(n,c,s)=>{const e=document.createElement(n);if(c)e.className=c;if(s!=null)e.textContent=s;return e;};
 const clean=/[?&]clean\b/.test(location.search); if(clean) R.classList.add('clean');

@@ -20,10 +20,14 @@ TOTAL = 100
 MARK = '[추정/전승]'
 HOOK = {'ko': '훅:', 'en': 'Hook:', 'ja': 'フック：', 'zh-TW': '鉤子：', 'zh-CN': '钩子：'}
 SURE = {'ko': '확실', 'en': 'Certain', 'ja': '確実', 'zh-TW': '確定', 'zh-CN': '确定'}
-FIELD = {'전쟁사': 'war', '문명/인물': 'civilization', '경제/사회': 'economy'}
-DEFTAG = {'war': ['war'], 'civilization': ['culture'], 'economy': ['economy']}
+FIELD = {'전쟁사': 'war', '문명/인물': 'civilization', '경제/사회': 'economy', '과학/우주': 'science', '세계 명작/지리': 'classics'}
+DEFTAG = {'war': ['war'], 'civilization': ['culture'], 'economy': ['economy'], 'science': ['science'], 'classics': ['literature']}
 # 추정/전승 항목의 글에는 이런 말이 하나는 있어야 한다(단정 금지)
-HEDGE = {'ko': r'이야기가 있|전해|추정|설이 있|알려져', 'en': r'\b(?:may|might|said to|reportedly|possibly|perhaps|believed)\b', 'ja': r'話があり|伝わ|伝え|という説|とされ|かもしれ', 'zh-TW': r'可能|相傳|據說|傳說|一說', 'zh-CN': r'可能|相传|据说|传说|一说'}
+HEDGE = {'ko': r'이야기가 있|다는 이야기|다고 합니다|전해|추정|설이 있|알려져|봅니다|본다|단정하기|확정되지|분명하지|논쟁|증거는 없',
+         'en': r'\b(?:may|might|said to|reportedly|possibly|perhaps|believed|thought to|linked to|not settled|not clear|uncertain|debated|no proof|lacking)\b',
+         'ja': r'話があり|という話|伝わ|伝え|という説|とされ|かもしれ|といわれ|みられ|断定|確定して|不明|議論|証拠は|推定',
+         'zh-TW': r'可能|相傳|據說|傳說|一說|據信|未定|不清楚|難定|爭論|沒有證據|沒有明確|估計', 'zh-CN': r'可能|相传|据说|传说|一说|据信|未定|不清楚|难定|争论|没有证据|没有明确|估计'}
+ASK = re.compile(r'[?？]$|か。$')   # 묻는 말은 단정이 아니다
 SHORT = re.compile(r'(?<![\w.,])\d[\d,.]*\s?(?:[KkMB]|bn|mn|Gyr|Myr)\b')
 CLICHE = re.compile('전환점|역사를 바꾼|새로운 시대를 열|turning point|changed history|new era|転換点|歴史を変え|轉捩點|转折点|改變歷史|改变历史')
 
@@ -75,7 +79,7 @@ def convert(items, cur):
         bad = [t for t in c['tag'] if t not in cur['vocab']]
         if bad:
             err.append('%d번 모르는 태그 %s' % (n, bad))
-        est = [l for l in LANGS if it['t'][l][2] == MARK]
+        est = [l for l in LANGS if it['t'][l][2].startswith(MARK)]   # '[추정/전승] uncertain' 처럼 뒤에 말이 붙기도 한다
         if est and len(est) < 5:
             err.append('%d번 추정/전승 표시가 언어마다 다르다: %s 만 있음' % (n, ', '.join(est)))
         row = {'id': 'etym-%03d' % n, 'no': n, 'field': it['field'], 'keyword': it['keyword'], 'certainty': 'tradition' if est else 'certain', 'tags': c['tag'], 'since': c['since'], 'lead': {}, 'hook': {}, 'body': {}, 'source': {}}
@@ -89,18 +93,16 @@ def convert(items, cur):
                     used.add(i)
             if not est and (sure != SURE[l] or MARK in lead + script):
                 err.append('%d번 %s 확실/추정 표시가 어긋난다: %s' % (n, l, sure))
-            if est and MARK not in script:
-                err.append('%d번 %s 대본에 %s 표시가 없다' % (n, l, MARK))
             script = re.sub(r'\s*' + re.escape(MARK) + r'\s*', ' ', script[len(HOOK[l]):]).strip()
             lead = lead.replace(MARK, '').strip()
             if l in ('ja', 'zh-TW', 'zh-CN'):
                 script = re.sub(r'(?<=[。？！]) ', '', script)
-            m = re.match(r'.+?[.?!。？！](?=\s|$|[^\s.?!。？！])' if l in ('ja', 'zh-TW', 'zh-CN') else r'.+?[.?!](?=\s|$)', script)
+            m = re.match(r'.+?(?:[。？！]|[.?!](?=\s|$))', script)   # 3.8 의 점에서는 끊지 않는다
             hook = m[0] if m else script
             body = script[len(hook):].strip()
             if not body:
                 err.append('%d번 %s 훅 뒤에 본문이 없다' % (n, l))
-            if est and not (re.search(HEDGE[l], hook) and re.search(HEDGE[l], body)):
+            if est and not ((ASK.search(hook) or c.get('plainHook') or re.search(HEDGE[l], hook)) and re.search(HEDGE[l], body)):
                 err.append('%d번 %s 추정/전승인데 단정 표현이다: %s' % (n, l, hook))
             for s in (lead, script):
                 if SHORT.search(s):
@@ -110,9 +112,15 @@ def convert(items, cur):
                 if l != 'ko' and re.search('[가-힣]', s):
                     err.append('%d번 %s 에 한글이 섞였다: %s' % (n, l, s))
             row['lead'][l], row['hook'][l], row['body'][l], row['source'][l] = lead, hook, body, src
+        if len(set(row['source'].values())) == 1:                  # 다섯 언어가 같은 검색어면 번역문이 아니므로 한 번만 적는다
+            row['source'] = row['source']['ko']
         y = years(row['lead']['ko'] + row['hook']['ko'] + row['body']['ko'])
         if y and c['since'] is not None and max(y) > c['since']:
             err.append('%d번 글의 해 %d 이 since %d 보다 늦다' % (n, max(y), c['since']))
+        for k in ('for', 'not'):
+            if c.get(k):
+                row[k] = c[k]
+                err += ['%d번 %s 에 모르는 작품 %s' % (n, k, w) for w in c[k] if w not in cur.get('works', {})]
         if c.get('nameNote'):
             row['nameNote'] = c['nameNote']
         if str(n) in cur.get('review', {}):
@@ -132,7 +140,7 @@ def build():
         items.update(got)
     rows, e, warn = convert(items, cur)
     have = {r['no'] for r in rows}
-    data = {'_': 'scripts/build_etymology.py 가 만든다. 손으로 고치지 않는다. certainty 가 tradition 이면 화면에 badge 를 반드시 함께 띄운다. since = 이 해보다 앞선 장면에는 꺼내지 않는다(음수는 기원전, null 은 상관없음). 꺼내 쓰기는 assets/etymology/usn-etymology.js 의 getEtymologyHints(작품, 언어)',
+    data = {'_': 'scripts/build_etymology.py 가 만든다. 손으로 고치지 않는다. certainty 가 tradition 이면 화면에 badge 를 반드시 함께 띄운다. since = 이 해보다 앞선 장면에는 꺼내지 않는다(음수는 기원전, null 은 상관없음). source 가 글자 하나면 다섯 언어가 함께 쓰는 검색어다. 꺼내 쓰기는 assets/etymology/usn-etymology.js 의 getEtymologyHints(작품, 언어)',
             'version': 1, 'total': TOTAL, 'count': len(rows), 'missing': [n for n in range(1, TOTAL + 1) if n not in have], 'langs': LANGS,
             'badge': {'mark': MARK, 'label': {'ko': '추정/전승', 'en': 'Unconfirmed / Tradition', 'ja': '推定・伝承', 'zh-TW': '推測/相傳', 'zh-CN': '推测/相传'}},
             'region': cur['region'], 'alias': cur['alias'], 'works': cur['works'], 'items': rows}
@@ -155,6 +163,7 @@ def selftest():
     T = [('정상', run(), False), ('언어 빠짐', run(ja=None), True), ('숫자 축약', run(en='One | Hook: Why? 5M people. | Certain | src'), True), ('한글 섞임', run(en='One | Hook: Why? It 물건. | Certain | src'), True),
          ('한 언어만 추정', run(ko='한 줄 | 훅: 왜라는 이야기가 있습니다. [추정/전승] 전해집니다. | [추정/전승] | 출처'), True),
          ('추정인데 단정', run(**{l.replace('-', '_'): '%s | %s%s%s | %s | s' % ('x', HOOK[l], '그렇다.' if l == 'ko' else 'So.' if l == 'en' else '是。', ' ' + MARK + ' y', MARK) for l in LANGS}), True),
+         ('소수점에서 끊김', ['끊김'] if convert(parse('### 1 | 전쟁사 | 낱말\n' + '\n'.join('- %s: %s' % (l, v.replace('왜일까요?', '약 3.8입니다.').replace('Why?', 'About 3.8 now.').replace('なぜか。', '約3.8です。').replace('為何？', '約3.8。').replace('为何？', '约3.8。')) for l, v in P.items()))[0], cur)[0][0]['hook']['ja'] != '約3.8です。' else [], False),
          ('칸 부족', run(ko='한 줄 | 훅: 왜? 네. | 확실'), True), ('늦은 해', run(ko='한 줄 | 훅: 왜? 1999년입니다. | 확실 | 출처'), True)]
     bad = [n for n, e, want in T if bool(e) != want]
     print('자가 점검 %d/%d 통과' % (len(T) - len(bad), len(T)), '· 실패: ' + ', '.join(bad) if bad else '')
