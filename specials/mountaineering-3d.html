@@ -43,13 +43,13 @@ header{display:flex;align-items:center;gap:8px;height:calc(var(--ub-y,60px) + 2p
 #since{font-size:12.5px;line-height:1.45;color:var(--mut);min-height:1.45em;font-variant-numeric:tabular-nums}
 #sc{font-size:16.5px;line-height:1.4;font-weight:700;margin-top:5px;min-height:1.4em}
 #bt{font-size:14px;line-height:1.5;color:var(--mut);min-height:3em;margin-top:2px}#bt b{display:block;color:var(--ink);font-weight:600}
-#cap{flex:1 1 0;min-height:0;display:grid;place-items:start center;padding:12px 18px 4px;text-align:center;font-size:19px;line-height:1.5;font-weight:600;white-space:pre-line;text-wrap:balance;transition:translate .25s ease}
+#cap{flex:1 1 0;min-height:0;display:grid;place-items:start center;padding:12px 18px 4px;text-align:center;font-size:19px;line-height:1.5;font-weight:600;white-space:pre-line;text-wrap:balance;transition:translate .18s ease}
 html.unh-nocap[data-usn] body #cap{display:grid!important;visibility:hidden}
 /* 조작 막대가 숨으면 자막이 그 자리로 내려가고, 다시 나오면 함께 올라온다 */
 html.usn-hide #cap{translate:0 var(--usn-fh,0px)}@media(max-height:800px){html.usn-hide:not(.wide) #cap{translate:0 max(0px,calc(var(--usn-fh,0px) - 26px))}}
 /* 조작 */
 footer{padding:0 0 calc(8px + var(--b));z-index:5;--pk:84px}
-#chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:4px calc(14px + var(--r)) 4px calc(14px + var(--l));overscroll-behavior-x:contain;transition:translate .25s ease}#chips::-webkit-scrollbar{display:none}
+#chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:4px calc(14px + var(--r)) 4px calc(14px + var(--l));overscroll-behavior-x:contain;transition:translate .18s ease,opacity .12s ease .18s}#chips::-webkit-scrollbar{display:none}
 #chips button{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px 0 10px;border:1px solid var(--ln);border-radius:10px;background:rgba(12,20,38,.78);font-size:13.5px;white-space:nowrap;color:var(--mut)}
 #chips i{font-style:normal;font-weight:700;font-size:12px;color:#b9d3c2;font-variant-numeric:tabular-nums}#chips button[aria-current="true"]{background:var(--sci);border-color:var(--sci);color:#fff;font-weight:700}#chips button[aria-current="true"] i{color:#fff}
 #tr{position:relative;height:30px;margin:4px calc(16px + var(--r)) 0 calc(16px + var(--l))}
@@ -66,8 +66,11 @@ footer{padding:0 0 calc(8px + var(--b));z-index:5;--pk:84px}
 html:not(.wide) #vs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(hover:hover){#ctl button:not(#play):hover,#home:hover{background:rgba(246,241,230,.1)}#chips button:not([aria-current="true"]):hover{color:var(--ink);border-color:var(--sci)}}
 /* 장면이 저절로 넘어갈 때는 장면 줄만 맨 아래에 잠깐 비춘다 · 연표 한 줄만 보기 · 연표 끄기(⚙) */
-:is(#tr,#ctl,#vs2){transition:opacity .25s ease}
-html.usn-hide :is(#tr,#ctl,#vs2){opacity:0;pointer-events:none}html.usn-hide.usn-peek-on #chips{translate:0 var(--pk)}html.usn-hide #chips{pointer-events:none}
+/* 자막과 장면 줄이 서로 지나치지 않게 차례를 둔다: 숨을 때는 줄이 먼저 사라진(.12초) 뒤 자막이 내려가고, 나올 때는 자막이 먼저 비킨(.18초) 뒤 줄이 나온다 */
+:is(#tr,#ctl,#vs2){transition:opacity .12s ease .18s}
+html.usn-hide :is(#tr,#ctl,#vs2){opacity:0;pointer-events:none;transition-delay:0s}
+html.usn-hide #chips{translate:0 var(--pk);pointer-events:none}html.usn-hide:not(.usn-peek-on) #chips{opacity:0;transition:opacity .12s ease,translate 0s .12s}
+html.usn-hide:not(.usn-peek-on) #cap{transition-delay:.12s}
 html.usn-slim :is(#tr,#ctl,#vs2),html.usn-no-tl #chips{display:none}
 /* FPV 켜기는 ⚙ 설정 창에 공용 셸이 옮겨 보여 준다 */
 #menu{display:none}
@@ -96,6 +99,7 @@ html:not(.wide) #stage{max-height:max(30cqh,calc(100cqh - 490px))}@media(min-wid
 .low header{padding-top:max(1px,var(--t))}.low h1{font-size:16px}.low #ser{font-size:11.5px}
 .low #info{top:calc(var(--ub-y,46px) + 4px);left:calc(16px + var(--l));width:min(236px,28cqw)}.low #yr{font-size:16px}.low #since{font-size:11.5px}.low #sc{font-size:13.5px;margin-top:2px}.low #bt{font-size:12px;min-height:0}
 .low #cap{bottom:calc(110px + var(--b));padding:0 136px;font-size:17px;line-height:1.35}
+@container (max-height:375px){.low #since{display:none}}   /* 아주 낮은 가로 화면: 지형 출처 줄이 자막에 닿는다 */
 .low footer{--pk:62px;padding:16px 4px calc(2px + var(--b))}.low #chips{padding-top:0;padding-bottom:0}.low #chips button{min-height:36px;font-size:12.5px}.low #tr{height:20px;margin-top:2px}.low #seg{top:8px;height:5px}.low #seek{height:20px}.low #seek::-webkit-slider-runnable-track{height:20px}.low #seek::-webkit-slider-thumb{margin-top:2px}
 .low :is(#ctl button,#vid){height:40px}.low #ctl #play{width:40px;height:40px}
 .clean header,.clean #info,.clean #cap,.clean footer{display:none!important}.clean #stage{position:absolute;inset:0;height:100%;width:100%;aspect-ratio:auto}
@@ -128,7 +132,7 @@ window.USHELL_PAGE={foot:'#ft',line:'#chips',obst:'#cap',menu:'#menu',nopinch:1,
 <script src="../assets/alpine-engine/alpine-engine.js?v=1.2" defer></script>
 <script src="mountaineering/film.js?v=2" defer></script>
 <script src="mountaineering/player.js?v=1" defer></script>
-<script src="../assets/usannote-wordbook.js?v=32" data-work="mountaineering-3d"></script>
-<script src="../assets/shell/usn-shell.js?v=5.0" defer></script>
+<script src="../assets/usannote-wordbook.js?v=33" data-work="mountaineering-3d"></script>
+<script src="../assets/shell/usn-shell.js?v=5.1" defer></script>
 <script src="../assets/usannote-ask.js?v=1.0.1" defer></script>
 </body></html>

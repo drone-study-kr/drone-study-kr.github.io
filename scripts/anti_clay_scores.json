@@ -17,17 +17,17 @@
  },
  "bible-map.html": {
   "verdict": "PASS",
-  "score": 85,
-  "hash": "61c3ae8f14bcceeb",
+  "score": 86,
+  "hash": "7be1c3202f78857d",
   "date": "2027-01-02",
   "scenes": [
-   86,
+   89,
    86,
    88,
    81,
-   88,
-   82,
-   92
+   87,
+   83,
+   96
   ],
   "why": []
  },
@@ -95,11 +95,11 @@
  "money-power-map.html": {
   "verdict": "PASS",
   "score": 85,
-  "hash": "07fc95820a1ca2d6",
+  "hash": "81e364b95ca542d4",
   "date": "2027-01-02",
   "scenes": [
    92,
-   92,
+   91,
    96,
    88,
    95,
