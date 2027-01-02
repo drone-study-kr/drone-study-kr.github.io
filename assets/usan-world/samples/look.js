@@ -6,6 +6,7 @@
    전(before)은 같은 모형 · 같은 움직임 · 같은 카메라를 엔진의 비교용 기본 그림(off: ['base'])으로 그린 것이다 */
 import { createGPU } from '../../usan-materials/tsl.js';
 import { createLiving } from '../living/index.js';
+import { noiseTexture } from '../living/noise.js';
 
 export const before = url => /[?&]mode=before/.test(url);
 export const SPACE = { shore: [.0085, .0198, .0335], shelf: [.0070, .0163, .0292], deep: [.0051, .0108, .0202], trench: [.0042, .0081, .0153], land: [.0186, .0175, .0153], peak: [.0330, .0310, .0262] };
@@ -13,23 +14,24 @@ export const SPACE = { shore: [.0085, .0198, .0335], shelf: [.0070, .0163, .0292
 const UM = { low: 'LOW', medium: 'LOW', high: 'HIGH', cinematic: 'CINEMATIC' }, LIV = { low: 'lite', medium: 'mobile', high: 'high', cinematic: 'high' };
 export const pick = (E, v) => v[E.tierName] ?? v.high;
 
-/* 밤하늘 톤. o 로 장면마다 조금씩 바꾼다 */
-export const space = (o = {}) => ({
-  light: { power: o.power ?? .9, sky: 1, tint: o.tint || [1, .80, .58], rim: o.rim ?? .55, ground: SPACE.land, bounce: 1, fill: o.fill ?? .16, fillSky: [.42, .60, 1], env: o.env ?? 1.15, shafts: o.shafts ?? .010 },
-  air: { turbidity: o.turbidity ?? 1.6, fog: 0, smoke: 0, mist: 0 },
-  clouds: { cover: o.cover ?? 0, base: 1500, top: 3100, density: .38, shadow: 0, seed: o.seed ?? .3 },
-  exposure: { auto: false, fixed: o.exposure ?? 2.2 },
-  grade: { tone: 'agx', sat: o.sat ?? 1.04, contrast: o.contrast ?? 1.16, warm: [1, 1, 1], shadow: [.80, .94, 1.22], light: [1.05, 1, .95], vignette: .42, bloom: .30 },
-  u: { skyK: o.skyK ?? .30, skyT: o.skyT || [.62, .80, 1.10], sunG: .05, fdC: [.10, .055, .025] },
-});
-/* 낮은 해. az 는 카메라가 보는 -z 에서 오른쪽으로 돈 각(도), el 은 높이(도) */
-export const sunAt = (az, el) => { const a = az * Math.PI / 180, e = el * Math.PI / 180; return { dir: [Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e)] }; };
-
+/* 시간대와 날씨는 엔진의 공용 프리셋(assets/usan-engine-gpt/atmos.json)에서 고른다. 주소의 ?sky=이름 이 먼저이고, 없으면 장면이 정한 기본값이다
+   네이비 · 골드 밤하늘은 SIGNATURE_NAVY_GOLD 로 남겨 두었다 */
 export async function dress(E, { kinds, climate, air, wind }) {
   const T = E.T3, um = await createGPU(T, { tier: UM[E.tierName], climate: climate && climate[0] }).load(kinds); if (climate) um.climate(...climate);
   const k = E.U.key.value, L = await createLiving({ T, renderer: E.renderer, scene: E.scene, camera: E.cam, sun: [k.x, k.y, k.z], tier: LIV[E.tierName], wind, calm: E.calm });
-  L.air(air); E.trash.push({ dispose() { L.dispose(); um.dispose(); } });
-  let last = null; return { um, L, tick(t) { E.U.star.value = 1.6; um.update(t); L.tick(t, 0); last = t; } };
+  L.air(E.airOf(air)); E.trash.push({ dispose() { L.dispose(); um.dispose(); } });
+  /* 낮에는 땅과 숲이 제 색으로 보인다: 지형 색을 밝기에 맞춰 키운다 */ const day = E.atmos && E.atmos.ground || 1; return { um, L, day, tone: c => Object.fromEntries(Object.entries(c).map(([k, v]) => [k, v.map(x => Math.min(.6, x * day))])), tick(t) { um.update(t); L.tick(t, 0); } };
 }
 /* 꼭짓점 색 · 접지 그늘(aTint)을 재질에 곱하는 마디 */
 export const tintOf = (E, name = 'aTint', k = 1) => E.tsl.attribute(name, 'vec4').rgb.mul(k);
+
+/* 숲이 덮인 섬: 나무갓이 뭉친 얼룩과 굴곡을 텍스처 한 장으로 낸다. 물가와 가파른 곳은 바위가 드러난다. 삼각형을 늘리지 않는다
+   o: {wood [어두운 잎, 밝은 잎], rock, size 나무갓 한 뭉치 m, cover 숲이 덮인 몫 0~1, shore 바위 띠의 높이 m} */
+export function woods(E, o) {
+  const T = E.T3, t = E.tsl, N = noiseTexture(T, 256); E.trash.push(N); const P = t.positionWorld, n0 = t.normalWorldGeometry, q = P.xz.add(n0.xz.mul(P.y).mul(1.2)), s = 1 / ((o.size || 9) * 9), tx = k => t.texture(N, q.mul(s * k)), V = c => t.vec3(...c);
+  const big = tx(.23).r, a = tx(1).g, b = tx(2.7).b, e = s * 1.1, h = k => t.texture(N, q.add(k).mul(s)).g.add(t.texture(N, q.add(k).mul(s * 2.7)).b.mul(.55)), w = 1.6 / (s * 60), far = t.smoothstep(2600, 300, t.length(P.sub(t.cameraPosition)));
+  const keep = t.smoothstep(.0, .18, big.mul(.55).add(a.mul(.25)).sub(1 - (o.cover == null ? .8 : o.cover)).add(.12)).mul(t.smoothstep((o.shore || 6) * .55, o.shore || 6, P.y.add(a.sub(.5).mul(o.shore || 6)))).mul(t.smoothstep(.42, .70, n0.y)).toVar();
+  const gx = h(t.vec2(w, 0)).sub(h(t.vec2(-w, 0))), gz = h(t.vec2(0, w)).sub(h(t.vec2(0, -w))), m = new T.MeshStandardNodeMaterial({ roughness: .95, metalness: 0 });
+  m.normalNode = t.normalize(n0.sub(t.vec3(gx, 0, gz).mul(t.mix(.55, 1.5, keep)).mul(far))).transformDirection(t.cameraViewMatrix);
+  m.colorNode = t.mix(V(o.rock).mul(b.mul(.9).add(.55)), t.mix(V(o.wood[0]), V(o.wood[1]), t.smoothstep(.25, .75, a.mul(.6).add(big.mul(.5)))).mul(b.mul(1.1).add(.42)), keep); return m;
+}

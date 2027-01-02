@@ -51,7 +51,8 @@ export async function createLiving({ T, renderer, scene, camera, sun = [0, 1, 0]
     // 나중에 더한 것에 공기를 입힌다
     adopt(root) { if (airSet) undo.push(draw.air(root)); },
     // 배경으로 세운 먼 산(안개를 받지 않는 재질). crest 마루를 거칠게 자르는 세기
-    backdrop(mesh, { color = [.085, .078, .082], crest = 1 } = {}) { const old = mesh.material, m = draw.ridge(mesh, color, crest); mesh.material = on.air ? m : old; hills.push([mesh, m, old]); own.push(m); undo.push(() => { mesh.material = old; }); },
+    /* relief 골과 능선의 명암(0~1). 한낮의 먼 산은 공기에 묻혀 옅다 */
+    backdrop(mesh, { color = [.085, .078, .082], crest = 1, relief = 1 } = {}) { const old = mesh.material, m = draw.ridge(mesh, color, crest, relief); mesh.material = on.air ? m : old; hills.push([mesh, m, old]); own.push(m); undo.push(() => { mesh.material = old; }); },
     /* 바람에 흔들리는 것(풀·깃발). axis 세기를 재는 모형의 축, from~to 그 축에서 0~1, bend 가장 많이 밀리는 거리 m */
     sway(mesh, { axis = 'y', from = 0, to = 1, bend = .1 } = {}) { undo.push(draw.sway(mesh, { axis, from, to, bend: still ? bend * .35 : bend })); },
     /* 먼지·모래·불티. share 세 가지의 비, box 카메라 둘레 상자 한 변 m, fires 불티가 나는 곳(8곳까지), dust·lit 먼지의 그늘색과 해 받은 색 */

@@ -35,11 +35,11 @@ export function painter({ T, U, tier, patched }) {
     ground(mesh) { return patch(mesh.material, G); },
     air(root) { const back = []; root.traverse(o => { if (!o.isMesh || o.name === 'living_motes') return; for (const m of [].concat(o.material)) if (m && m.fog !== false && std(m) && !(patched.get(m) || { parts: {} }).parts[A.key]) back.push(patch(m, A)); }); return () => back.forEach(f => f()); },
     rock() { const a = U.livCa.value, b = U.livCb.value, m = new T.MeshStandardMaterial({ color: new T.Color((a.x + b.x) * .5, (a.y + b.y) * .5, (a.z + b.z) * .5), roughness: .95, flatShading: false, envMapIntensity: .6 }); patch(m, G); return m; },
-    ridge(mesh, color, crest) {
+    ridge(mesh, color, crest, relief = 1) {
       const g = mesh.geometry; if (!g.attributes.livEdge) { const P = g.attributes.position, a = new Float32Array(P.count); g.computeBoundingBox(); const lo = g.boundingBox.min.y; for (let i = 0; i < P.count; i++) a[i] = P.getY(i) > lo + .01 ? 1 : 0; g.setAttribute('livEdge', new T.BufferAttribute(a, 1)); }
-      return new T.ShaderMaterial({ uniforms: { ...U, livRock: { value: new T.Vector3(...color) }, livCut: { value: crest } }, side: T.DoubleSide, vertexShader: 'attribute float livEdge;varying float vE;varying vec3 livW;void main(){vE=livEdge;vec4 w=modelMatrix*vec4(position,1.);livW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-        fragmentShader: `${COMMON}varying float vE;varying vec3 livW;uniform vec3 livRock;uniform float livCut;${AIR_GLSL(tier.air, 0)}${RIDGE_FRAG}
-void main(){if(livCut>0.&&vE>mix(1.,livCrest(livW),livCut))discard;gl_FragColor=vec4(livAir(livRidge(livW,livRock),livW),1.);
+      return new T.ShaderMaterial({ uniforms: { ...U, livRock: { value: new T.Vector3(...color) }, livCut: { value: crest }, livRel: { value: relief } }, side: T.DoubleSide, vertexShader: 'attribute float livEdge;varying float vE;varying vec3 livW;void main(){vE=livEdge;vec4 w=modelMatrix*vec4(position,1.);livW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+        fragmentShader: `${COMMON}varying float vE;varying vec3 livW;uniform vec3 livRock;uniform float livCut,livRel;${AIR_GLSL(tier.air, 0)}${RIDGE_FRAG}
+void main(){if(livCut>0.&&vE>mix(1.,livCrest(livW),livCut))discard;gl_FragColor=vec4(livAir(mix(livRock,livRidge(livW,livRock),livRel),livW),1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }` });

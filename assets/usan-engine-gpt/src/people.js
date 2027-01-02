@@ -13,6 +13,7 @@ import { solve, P, spine, hold, frame, onChest } from '../deps/characters-aaa/sr
 import { paintFace } from '../deps/characters-aaa/src/face-paint.js';
 import { makeTileTexture, paintDecals } from '../deps/characters-aaa/src/kit.js';
 import { ss, lerp, clamp as cl, hash, rng } from './util.js';
+import { glow, lift } from './subject.js';
 import { plan } from './steps.js';
 export { plan };
 const TAU = Math.PI * 2;
@@ -36,7 +37,7 @@ function makeMaterial(C, R, far) {
   const c = cos(iA.w), s = sin(iA.w), spin = v => vec3(v.x.mul(c).add(v.z.mul(s)), v.y, v.z.mul(c).sub(v.x.mul(s))), p0 = positionGeometry, n0 = bN.xyz.mul(2).sub(1), q = skin(b => el(b, 0).xyz.mul(p0.x).add(el(b, 1).xyz.mul(p0.y)).add(el(b, 2).xyz.mul(p0.z)).add(el(b, 3).xyz)), nn = skin(b => el(b, 0).xyz.mul(n0.x).add(el(b, 1).xyz.mul(n0.y)).add(el(b, 2).xyz.mul(n0.z)));
   m.positionNode = spin(q).mul(iB.x).add(iA.xyz); const wn = varying(spin(nn)); m.normalNode = transformNormalToView(normalize(wn)).mul(faceDirection);
   const cloth = varying(bC.w), C0 = varying(bC.rgb.mul(1.6)).mul(mix(vec3(1), varying(iC.rgb), cloth)), rest = varying(p0), sp = varying(bM), ly = sp.x.mul(255).add(.5).floor(), md = sp.w.mul(255).add(.5).floor(), h = mix(rest.y, 1.05, varying(bN.w)), mudK = varying(iB.w), wetK = varying(iC.w), seed = varying(iB.z), q2 = rest.xy.add(rest.zx.mul(.53));
-  if (far) { m.colorNode = C0.mul(.9); m.roughnessNode = sp.y; m.metalnessNode = sp.z; m.emissiveNode = rim(U, C0).mul(.8); m.outputNode = vec4(output.rgb, U.oa); return m; }
+  if (far) { m.colorNode = C0.mul(.9); m.roughnessNode = sp.y; m.metalnessNode = sp.z; m.emissiveNode = rim(U, C0).mul(.8).add(glow(U, C0.mul(.9))); m.outputNode = vec4(output.rgb, U.oa); return lift(U, m); }
   const face = step(md, .5), patch = step(4.5, md), skinK = step(2.5, md).mul(step(md, 3.5)).add(face).min(1), steel = smoothstep(.35, .7, sp.z), fab = texture(R.tiles, q2.mul(6)).depth(int(ly)), grime = texture(R.tiles, q2.mul(1.35).add(seed.mul(1.7))).depth(int(16)).toVar(), fine = texture(R.tiles, rest.zy.add(rest.xz.mul(.61)).mul(4.3).add(seed)).depth(int(16)).toVar(), blotch = grime.r.sub(.5).mul(.8).add(grime.a.sub(.5).mul(.35)).toVar(), W = varying(bW);
   /* 젖은 금과 진흙의 높이는 선 자세로 정하므로 앉거나 엎드려도 옷에 붙어 있다. 사람마다 높이와 양이 다르다 */
   const line = mix(.46, 1.22, wetK), soak = smoothstep(line.add(.07), line.sub(.12), h.add(blotch.mul(.34))).mul(smoothstep(.02, .2, wetK)), drip = smoothstep(.52, .86, fine.a.mul(.6).add(grime.a.mul(.5)).add(wetK.mul(.22))).mul(.6).mul(smoothstep(.02, .3, wetK)), wet = clamp(max(max(soak, drip), U.rain.mul(.8)), 0, 1).mul(mix(1, .55, skinK)).toVar();
@@ -44,8 +45,8 @@ function makeMaterial(C, R, far) {
   const soot = smoothstep(.34, .95, grime.r.add(W.y.mul(.55))).mul(W.y).mul(mix(.85, .5, skinK)).mul(U.soot), worn = W.w.mul(smoothstep(.58, .94, grime.b)).mul(.34).mul(U.age), ins = texture(R.patches, uv());
   let col = C0.mul(mix(vec3(1), texture(R.faces, uv()).rgb, face)); col = mix(col.mul(fab.b.mul(1.27)), ins.rgb, patch); col = col.mul(mix(1, grime.r.mul(.34).add(.8), skinK.oneMinus())); col = mix(col, vec3(.27, .25, .21), worn); col = mix(col, vec3(.018, .014, .012), soot); col = mix(col, col.mul(vec3(.63, .62, .61)), wet.mul(steel.oneMinus())); col = mix(col, U.mud.rgb.mul(grime.r.mul(.5).add(.62)).mul(mix(1, .66, wet)), mud);
   m.colorNode = col; m.opacityNode = mix(1, ins.a, patch); m.alphaTest = .42; const dry = sp.y.add(fab.a.sub(.5)), gloss = mix(mix(float(.52), .36, skinK), mix(.34, .16, smoothstep(.55, .72, fine.a)), steel); m.roughnessNode = clamp(mix(mix(dry, gloss, wet), .6, mud.mul(.8)), .15, 1); m.metalnessNode = sp.z.mul(mud.oneMinus());
-  /* 살갗: 빛이 살 속으로 번지는 만큼 그늘 쪽이 붉다 */ m.emissiveNode = rim(U, col).add(col.mul(vec3(.42, .12, .05)).mul(U.keyC).mul(smoothstep(-.5, .25, dot(normalWorld, U.key)).mul(smoothstep(.55, .0, dot(normalWorld, U.key)))).mul(skinK).mul(.35));
-  const pk = max(max(output.r, output.g), output.b); m.outputNode = vec4(output.rgb.div(max(pk.div(2.6), 1)), U.oa); return m;
+  /* 살갗: 빛이 살 속으로 번지는 만큼 그늘 쪽이 붉다 */ m.emissiveNode = rim(U, col).add(glow(U, col)).add(col.mul(vec3(.42, .12, .05)).mul(U.keyC).mul(smoothstep(-.5, .25, dot(normalWorld, U.key)).mul(smoothstep(.55, .0, dot(normalWorld, U.key)))).mul(skinK).mul(.35));
+  const pk = max(max(output.r, output.g), output.b); m.outputNode = vec4(output.rgb.div(max(pk.div(2.6), 1)), U.oa); return lift(U, m);
 }
 const rim = (U, col) => { const V_ = cameraPosition.sub(positionWorld).normalize(), f = pow(float(1).sub(clamp(dot(normalWorld, V_), 0, 1)), 3.2), bk = smoothstep(.35, -.75, dot(V_, U.key)).mul(.8).add(.2); return U.keyC.mul(f).mul(bk).mul(smoothstep(-.45, .5, dot(normalWorld, U.key))).mul(U.rim).mul(vec3(.55).add(col.mul(2))); };
 

@@ -18,8 +18,8 @@ def browser(p):
     return p.chromium.launch(executable_path=exe, args=ARGS)
 
 
-OPEN = '''async([sc,mode,tier,W,H])=>{const B=location.origin+'/assets/';const M=await import(B+'usan-engine-gpt/usan-engine-gpt.js');const D=(await import(B+'usan-world/samples/scenes/'+sc+'.js?mode='+mode)).default;
-if(window.E){E.dispose();E.canvas.remove();}const c=document.createElement('canvas');c.width=W;c.height=H;document.body.append(c);const E_=window.E=await M.create(c,{base:B,tier,webgl:true,off:mode==='before'?['base']:[],w:W,h:H,worker:B+'usan-engine-gpt/deps/characters-aaa/src/worker.js'});await E_.open(D);const i=E_.info();return {ready:Math.round(E_.ready),memMB:Math.round(E_.memory().total/1048576),gpu:E_.renderer.backend.gl.getParameter(37446)}}'''
+OPEN = '''async([sc,mode,tier,W,H,o={}])=>{const B=location.origin+'/assets/';const M=await import(B+'usan-engine-gpt/usan-engine-gpt.js');const D=(await import(B+'usan-world/samples/scenes/'+sc+'.js?mode='+(mode==='before'?'before':'after'))).default;
+if(window.E){E.dispose();E.canvas.remove();}const c=document.createElement('canvas');c.width=W;c.height=H;document.body.append(c);const E_=window.E=await M.create(c,{base:B,tier,webgl:true,off:mode==='before'?['base']:mode==='plain'?['subject','ship']:[],...o,w:W,h:H,worker:B+'usan-engine-gpt/deps/characters-aaa/src/worker.js'});await E_.open(D);const i=E_.info();return {ready:Math.round(E_.ready),memMB:Math.round(E_.memory().total/1048576),gpu:E_.renderer.backend.gl.getParameter(37446)}}'''
 
 
 def page(b, url, w, h, err):

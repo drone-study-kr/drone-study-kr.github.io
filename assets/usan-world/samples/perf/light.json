@@ -1,0 +1,129 @@
+{
+ "about": "보조광을 끄고 켠 화면 휘도의 변화(%). 부분별 화소 평균, 세 컷을 넓이로 평균",
+ "result": {
+  "hansan/CLEAR_DAY": {
+   "all": {
+    "subject": 33.1,
+    "subjectShade": 73.8,
+    "land": 5.6,
+    "shade": 68.8,
+    "ambient": 27.1,
+    "sky": 0.0,
+    "water": 0.8
+   },
+   "cuts": {
+    "2.5": {
+     "subject": {
+      "gain": 38.6,
+      "off": 0.0795,
+      "share": 6.3
+     },
+     "subjectShade": {
+      "gain": 89.2,
+      "off": 0.0182,
+      "share": 1.9
+     },
+     "land": {
+      "gain": 6,
+      "off": 0.0985,
+      "share": 14.7
+     },
+     "shade": {
+      "gain": 123.7,
+      "off": 0.0175,
+      "share": 0.1
+     },
+     "ambient": {
+      "gain": 32.2,
+      "off": 0.0137,
+      "share": 14.7
+     },
+     "sky": {
+      "gain": -0.0,
+      "off": 0.2639,
+      "share": 8.5
+     },
+     "water": {
+      "gain": 0.6,
+      "off": 0.0558,
+      "share": 65
+     }
+    },
+    "7.5": {
+     "subject": {
+      "gain": 30.7,
+      "off": 0.0861,
+      "share": 9.3
+     },
+     "subjectShade": {
+      "gain": 42.9,
+      "off": 0.02,
+      "share": 1.1
+     },
+     "land": {
+      "gain": 5.7,
+      "off": 0.1096,
+      "share": 8.7
+     },
+     "shade": {
+      "gain": 13.9,
+      "off": 0.025,
+      "share": 0.1
+     },
+     "ambient": {
+      "gain": 26,
+      "off": 0.0179,
+      "share": 8.7
+     },
+     "sky": {
+      "gain": 0,
+      "off": 0.1695,
+      "share": 46.8
+     },
+     "water": {
+      "gain": 1.2,
+      "off": 0.0828,
+      "share": 32.9
+     }
+    },
+    "12.5": {
+     "subject": {
+      "gain": 31,
+      "off": 0.101,
+      "share": 5.8
+     },
+     "subjectShade": {
+      "gain": 80.8,
+      "off": 0.0233,
+      "share": 0.7
+     },
+     "land": {
+      "gain": 5,
+      "off": 0.1113,
+      "share": 11.8
+     },
+     "shade": {
+      "gain": 145.5,
+      "off": 0.0209,
+      "share": 0
+     },
+     "ambient": {
+      "gain": 21.6,
+      "off": 0.0211,
+      "share": 11.8
+     },
+     "sky": {
+      "gain": 0,
+      "off": 0.2193,
+      "share": 38
+     },
+     "water": {
+      "gain": 0.9,
+      "off": 0.0889,
+      "share": 42.1
+     }
+    }
+   }
+  }
+ }
+}

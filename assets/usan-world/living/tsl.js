@@ -59,11 +59,11 @@ export function painter({ T, U, tier, patched }) {
     // 안개를 받는 모든 재질에 한 번에 걸린다(fog: false 인 재질은 그대로). 장면의 fogNode 하나만 바꾼다
     air(root) { if (!root.isScene) return () => {}; const old = root.fogNode; root.fogNode = vec4(air(output.rgb), output.a); root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m) { m.needsUpdate = true; if (m.fog !== false) patched.set(m, 1); } }); return () => { root.fogNode = old; root.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) if (m) m.needsUpdate = true; }); }; },
     rock() { const a = U.livCa.value, b = U.livCb.value, m = new W.MeshStandardNodeMaterial({ color: new T.Color((a.x + b.x) * .5, (a.y + b.y) * .5, (a.z + b.z) * .5), roughness: .95, metalness: 0, envMapIntensity: .6 }); ground({ material: m }); return m; },
-    ridge(mesh, color, crest) {
+    ridge(mesh, color, crest, relief = 1) {
       const g = mesh.geometry; if (!g.attributes.livEdge) { const P = g.attributes.position, a = new Float32Array(P.count); g.computeBoundingBox(); const lo = g.boundingBox.min.y; for (let i = 0; i < P.count; i++) a[i] = P.getY(i) > lo + .01 ? 1 : 0; g.setAttribute('livEdge', new T.BufferAttribute(a, 1)); }
       const m = new W.MeshBasicNodeMaterial({ side: T.DoubleSide, fog: false }), edge = varying(attribute('livEdge', 'float'));
       m.colorNode = Fn(() => { const P = positionWorld, cq = vec2(P.x.mul(.031).add(P.z.mul(.01)), .37); if (crest) Discard(edge.greaterThan(mix(1, tx(cq).r.mul(.10).add(tx(cq.mul(vec2(3.3, 1))).g.mul(.045)).oneMinus(), crest)));
-        const q = vec2(P.x.add(P.z.mul(.4)), P.y), a = spur(q.sub(vec2(2.4, 0))).toVar(), b = spur(q.add(vec2(2.4, 0))).toVar(), c = spur(q.add(vec2(0, 3))).toVar(), k = a.add(b).mul(.5).toVar(); return air(vec3(...color).mul(clamp(b.sub(a).mul(6).add(k.sub(c).mul(3)).add(k.sub(.5).mul(1.2)).add(.92), .42, 1.8)), 0); })(); return m;
+        const q = vec2(P.x.add(P.z.mul(.4)), P.y), a = spur(q.sub(vec2(2.4, 0))).toVar(), b = spur(q.add(vec2(2.4, 0))).toVar(), c = spur(q.add(vec2(0, 3))).toVar(), k = a.add(b).mul(.5).toVar(); return air(vec3(...color).mul(clamp(b.sub(a).mul(6 * relief).add(k.sub(c).mul(3 * relief)).add(k.sub(.5).mul(1.2 * relief)).add(1 - .08 * relief), .42, 1.8)), 0); })(); return m;
     },
     sway(mesh, { axis, from, to, bend }) {
       const m = mesh.material, old = m.positionNode, iM = mesh.isInstancedMesh ? mesh : null, at = iM ? offsets(T, mesh) : null, o = at ? attribute('livAt', 'vec2') : modelWorldMatrix.mul(vec4(0, 0, 0, 1)).xz, k0 = clamp(positionGeometry[axis].sub(from).div(to - from), 0, 1), k = k0.mul(k0), g = gust(dot(o, wd), u.livT).div(8), f = u.livT.mul(g.mul(3).add(3)).add(o.x.mul(1.7)).add(o.y.mul(2.3));

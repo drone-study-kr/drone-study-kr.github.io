@@ -57,7 +57,7 @@ export function makeSky(U, T, tier) {
   }
   /* ── 별: 대기가 없거나 밤일 때만 ── */
   const stars = Fn(([d]) => { const s = float(0).toVar(); for (const [k, m] of [[210, .9965], [96, .9982]]) { const q = d.mul(k), c = floor(q), f = fract(q).sub(.5), h = fract(sin(dot(c, vec3(127.1, 311.7, 74.7))).mul(43758.5453)), b = smoothstep(m, 1, h); s.addAssign(b.mul(b).mul(smoothstep(.34, .04, length(f))).mul(2.6)); } return vec3(.9, .95, 1).mul(s); });
-  const disc = Fn(([d]) => { const c = dot(d, U.key); return U.keyC.mul(smoothstep(.999955, .999975, c).mul(60).add(pow(max(c, 0), 1400).mul(U.sunG))); });
+  const disc = Fn(([d]) => { const c = dot(d, U.key); return U.keyC.mul(smoothstep(.999955, .999975, c).mul(60).mul(U.disc).add(pow(max(c, 0), 1400).mul(U.sunG))); });
   const mat = new MeshBasicNodeMaterial({ side: BackSide, depthWrite: false, fog: false });
   mat.colorNode = Fn(() => { const d = normalize(positionWorld.sub(cameraPosition)).toVar(), c = radiance(d, 0).toVar(); c.addAssign(stars(d).mul(U.star).mul(smoothstep(-.02, .1, d.y).max(U.vac))); c.addAssign(disc(d).mul(smoothstep(-.004, .004, d.y).max(U.vac))); c.assign(mix(c, horizon(d).add(halo(d)), smoothstep(U.hazeH, -.002, d.y).mul(U.vac.oneMinus()))); return c; })();
   mat.transparent = true; const mesh = new Mesh(new SphereGeometry(2e4, 48, 32), mat); mesh.frustumCulled = false; mesh.renderOrder = .8;
