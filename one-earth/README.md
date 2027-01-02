@@ -35,4 +35,4 @@
 | `tools/thumb.py` | 루브르 카드 그림 `img/ex-louvre.webp` |
 | `tools/demo.py` | 시연 영상 `captures/demo.mp4` |
 
-같이 가져온 것: 모형 12점(`feat/museum-lobby-aaa-monuments`), 근접 타일 `assets/earth-tiles/`(`feat/one-earth-remaster`의 것과 같은 파일이라 나중에 합쳐도 충돌하지 않는다).
+같이 가져온 것: 모형 12점(`feat/museum-lobby-aaa-monuments`, 이 화면이 쓰는 파일만. 로비 화면의 새 전시와 쇼케이스 쪽은 그 가지에 남아 있다), 근접 타일 `assets/earth-tiles/`(`feat/one-earth-remaster`의 것과 같은 파일이라 나중에 합쳐도 충돌하지 않는다).
