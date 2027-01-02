@@ -5,7 +5,7 @@
   N01  형식: 필수 값, 5개국어 빈칸, 번체·간체 섞임, K/M 축약, 한국어 조사, 상투어
   N02  좌표: [경도, 위도] 차례, 소수 3자리 이상(파일에 적힌 글자로 센다), 길의 끝점 = 핀 또는 그 핀의 정박·상륙점
   N03  해안선: 육군의 길이 바다를, 함대의 길이 육지를 지나지 않는다(Natural Earth 1:10m, 허용 0건)
-       강을 다니는 배(river), 배를 육지로 옮긴 일(portage), 호수의 배(lake)는 따로 표시하고 건수를 센다
+       강을 다니는 배(river), 배를 육지로 옮긴 일(portage), 호수의 배(lake), 배다리(bridge), 운하(canal), 해안선 자료에서 막혀 보이는 좁은 해협(strait)은 따로 표시하고 건수를 센다
   N04  경로 과밀: 한 장면에서 동시에 켜지는 길 4개 이하, 나란히 겹치는 길 0(S41)
   N05  근거: certainty 가 estimated 인 값에는 출처가 있고, 출처 번호는 모두 sources 에 있다
   N06  연도: 시작 <= 종료, 핀의 해가 장면의 해 안에 있다
@@ -25,7 +25,7 @@ DOC = os.path.join(ROOT, 'docs', 'HISTORY_10_FACT_CHECK.md')
 LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN']
 MAX_ACTIVE = 4            # S41
 PORT_KM = 30              # 항구 핀과 배가 서는 물 위의 점 사이
-LAND_MODES, SEA_MODES, FREE_MODES = {'land'}, {'sea'}, {'river', 'portage', 'lake'}
+LAND_MODES, SEA_MODES, FREE_MODES = {'land'}, {'sea'}, {'river', 'portage', 'lake', 'bridge', 'canal', 'strait'}
 UNITS = {                 # 수 뒤에 붙는 말
     'people': ['명', '', '人', '人', '人'], 'ships': ['척', ' ships', '隻', '艘', '艘'], 'months': ['개월', ' months', 'か月', '個月', '个月'],
     'days': ['일', ' days', '日', '天', '天'], 'elephants': ['마리', ' elephants', '頭', '頭', '头'], 'horses': ['마리', ' horses', '頭', '匹', '匹'],
@@ -318,7 +318,7 @@ def main():
         if a.only and a.only not in d['id']:
             continue
         bad, s = check(raw), stats(d); red += len(bad)
-        print('%s %2d %-18s 장면 %d · 경로 %d(강·육로 운반·호수 %d) · 동시 최대 %d · 추정 %d · 수정 %d · 지점 %d · %.1f KB' % ('🔴' if bad else '🟢', d['no'], d['id'], s['scenes'], s['routes'], s['free'], s['active'], s['estimated'], s['fixes'], s['places'], len(raw.encode()) / 1024))
+        print('%s %2d %-18s 장면 %d · 경로 %d(강·운반·호수·배다리·운하·좁은 해협 %d) · 동시 최대 %d · 추정 %d · 수정 %d · 지점 %d · %.1f KB' % ('🔴' if bad else '🟢', d['no'], d['id'], s['scenes'], s['routes'], s['free'], s['active'], s['estimated'], s['fixes'], s['places'], len(raw.encode()) / 1024))
         for b in bad:
             print('   ', b)
     if a.report:
