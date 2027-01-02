@@ -4,6 +4,7 @@
 
   python3 scripts/build_sitemap.py           사이트맵 6개를 새로 쓴다(페이지를 더하거나 지웠을 때 한 줄이면 끝)
   python3 scripts/build_sitemap.py --check   쓰지 않고, 빠지거나 남는 주소가 있으면 종료 코드 1
+새로 쓸 때는 llms.txt 와 llms-full.txt(scripts/build_llms.py)도 함께 맞춘다
 
 넣는 페이지: 저장소의 HTML 가운데 자기 주소를 canonical 로 적어 둔 공개 페이지. noindex 와 canonical 이 없는 페이지는 넣지 않고 이름만 알려 준다.
 lastmod  : 그 파일을 마지막으로 고친 커밋의 날짜(한국 시각). 아직 커밋하지 않은 파일은 오늘
@@ -155,6 +156,9 @@ def main():
             idx = re.sub(r'(<loc>%s</loc>\s*<lastmod>)[^<]*' % re.escape(SITE + name), lambda m: m.group(1) + top, idx)
     open(p, 'w', encoding='utf-8').write(idx)
     print('사이트맵에 넣은 주소 %d개(언어별 주소가 있는 페이지 %d개)' % (len(rows), sum(1 for r in rows if r[2])))
+    import build_llms                                            # 작품을 더하거나 지웠으면 llms.txt · llms-full.txt 도 함께
+    build_llms.ROOT = ROOT
+    print('llms: ' + (', '.join(build_llms.sync()) or '그대로'))
     if left:
         print('넣지 않은 페이지:\n  ' + '\n  '.join(left))
 

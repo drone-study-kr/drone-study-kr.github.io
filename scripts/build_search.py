@@ -305,6 +305,9 @@ def main():
     for r in ix.rows:
         n[r[0]] = n.get(r[0], 0) + 1
     print('작품 %d · 장면 %d · 사건 %d · 명언 %d · 단어 %d = %d줄' % (n['w'], n['s'], n['e'], n['q'], n['d'], len(ix.rows)))
+    import build_llms                                            # 장면 제목이 바뀌면 AI 안내(llms.txt · llms-full.txt)도 함께
+    build_llms.ROOT = ROOT
+    print('llms: ' + (', '.join(build_llms.sync()) or '그대로'))
     return 0
 
 

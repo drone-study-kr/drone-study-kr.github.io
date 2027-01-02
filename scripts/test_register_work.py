@@ -38,7 +38,7 @@ def make_base(to):
         else:
             shutil.copy(os.path.join(REAL, rel), dst)
     for g in ('*.html', 'assets/*.js*', 'assets/*/*.js*', 'episodes/*/episode.json', 'scripts/*.py', 'scripts/*.json', 'scripts/qa_rules/*.json', 'specials/index.html',
-              'assets/thumbs/*', 'museum/img/*-thumb.webp', 'specials/img/*', 'museum/silkroad/*.js'):
+              'assets/thumbs/*', 'museum/img/*-thumb.webp', 'specials/img/*', 'museum/silkroad/*.js', 'scripts/llms/*', 'blog/*/index.html', 'museum-lobby/*', 'assets/relics/*.html'):
         for p in glob.glob(os.path.join(REAL, g)):
             if os.path.isfile(p):
                 put(os.path.relpath(p, REAL))
@@ -48,6 +48,7 @@ def make_base(to):
     if not os.path.exists(os.path.join(to, RW.EARTH)):
         with open(os.path.join(to, RW.EARTH), 'w', encoding='utf-8', newline='\n') as f:
             f.write(synthetic())
+    RW.Repo(to).tool('build_llms').sync()                                       # 머리만 옮긴 쪽에 맞춘 llms.txt 에서 시작한다
 
 
 def novel():
@@ -165,7 +166,7 @@ class Existing(Base):
         self.assertEqual(self.diff(before), [], '--dry-run 과 --check 는 아무것도 쓰지 않는다')
         self.assertEqual(self.run_('--slug', SLUG), 0, self.out)
         changed = self.diff(before)
-        for f in (RW.EARTH, RW.THEME, RW.HOMELINE, RW.HOME, 'assets/shell/next-works.json', 'assets/search/search-index.json'):
+        for f in (RW.EARTH, RW.THEME, RW.HOMELINE, RW.HOME, 'assets/shell/next-works.json', 'assets/search/search-index.json', 'llms-full.txt'):
             self.assertIn(f, changed)
         self.assertFalse([f for f in changed if f.endswith('.html') and f != RW.HOME or f.endswith('.js') and f != 'assets/search/search-engine.js'], changed)
         now = self.load(RW.EARTH)
@@ -179,7 +180,7 @@ class Existing(Base):
         before = self.tree()
         self.assertEqual(self.run_('--all'), 0, self.out)
         self.assertEqual(self.diff(before), [], '두 번 돌려도 같다')
-        for s in ('build_home_timeline', 'build_next', 'build_search'):          # 저장소에 원래 있던 검사도 통과
+        for s in ('build_home_timeline', 'build_next', 'build_search', 'build_llms'):          # 저장소에 원래 있던 검사도 통과
             self.assertEqual(os.system('"%s" -B "%s" --check > %s' % (sys.executable, self.p('scripts/%s.py' % s), os.devnull)), 0, s)
 
     def test_year_change_keeps_order(self):
@@ -262,6 +263,14 @@ class Literary(Base):
         self.assertNotIn(NOVEL, [w['id'] for w in self.load(RW.HOMELINE)['works']])
         self.assertIn(NOVEL, [w['w'] for w in self.load('assets/shell/next-works.json')['works']])
         self.assertIn("CLIP['gold']", self.out)
+        for f in ('llms.txt', 'llms-full.txt'):                                  # 새 작품이 AI 안내에도 저절로 실린다
+            with open(self.p(f), encoding='utf-8') as h:
+                s = h.read()
+            self.assertTrue('`%s`' % NOVEL in s and 'https://usannote.com/specials/%s.html' % NOVEL in s, f)
+        mine = s.split('- ID: `%s`' % NOVEL)[1].split('\n### ')[0]
+        self.assertIn('아무개, 시험용 소설, 1900', mine)
+        for w in ('침몰', 'Sinking', '이름 없는 섬'):
+            self.assertNotIn(w, mine, '안개 뒤의 글이 새면 안 된다')
         self.assertEqual(self.run_('--slug', NOVEL, '--check'), 0, self.out)
 
     def test_draft_is_never_written(self):

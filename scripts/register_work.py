@@ -14,6 +14,7 @@
   3 작품 색     assets/theme-map.json 의 works. 바뀌면 여기서 나오는 추천작 목록(build_next.py)과 검색 자료(build_search.py)도 함께 만든다
   4 ID · 5개국어  사건 번호 겹침, 출처·팩트 참조, 빠진 언어. 하나라도 어긋나면 아무것도 쓰지 않는다
 
+네 곳을 맞춘 뒤 AI 안내 llms.txt · llms-full.txt(scripts/build_llms.py)도 함께 다시 만든다.
 엔진(JS · HTML 본문)은 고치지 않는다. 사람이 이어서 할 일은 '남은 일'로 알려 준다.
 종료 코드: 0 정상 · 1 네 곳이 원본과 다름(--check) · 2 원본이 잘못됐거나 쓸 수 없음
 칸 설명과 보기는 docs/REGISTER_WORK.md
@@ -553,6 +554,10 @@ def put_derived(repo, log, slugs):
         for k, v in files.items():
             repo.put('%s/%s' % (B.OUT, k), v)
         repo.put(B.JS, B.stamp(rev)[1])
+    for p, v in repo.tool('build_llms').build().items():         # AI 안내 llms.txt · llms-full.txt. 검색 자료를 읽으므로 맨 뒤
+        if not repo.has(p) or v != repo.read(p):
+            log.append(('llms', p + ' 갱신'))
+        repo.put(p, v)
 
 
 def qa_rules(repo, metas, err, warn):
