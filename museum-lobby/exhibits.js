@@ -13,7 +13,7 @@
   var LIST = [
     { id: 'geunjeong', s: [ARCH, 8] }, { id: 'colosseum', s: [ARCH, 2] }, { id: 'petra', s: [LOST, 6], n: ['페트라 알카즈네', 'Al-Khazneh, Petra', 'ペトラ エル・カズネ', '佩特拉卡茲尼神殿', '佩特拉卡兹尼神殿'], pl: ['요르단 페트라', 'Petra, Jordan', 'ヨルダン・ペトラ', '約旦佩特拉', '约旦佩特拉'] }, { id: 'parthenon', s: [ARCH, 4] },
     { id: 'angkor', s: [ARCH, 6] }, { id: 'machu', s: [LOST, 11], n: ['마추픽추', 'Machu Picchu', 'マチュ・ピチュ', '馬丘比丘', '马丘比丘'], pl: ['페루 쿠스코', 'Cusco, Peru', 'ペルー・クスコ', '祕魯庫斯科', '秘鲁库斯科'] },
-    { id: 'moby-dick', lit: 'moby-dick' }, { id: 'nautilus', lit: 'nautilus', p: 'museum/20000-leagues-3d.html', w: '20000-leagues-3d' },
+    { id: 'moby-dick', lit: 'moby-dick' }, { id: 'nautilus', lit: 'nautilus', w: '20000-leagues-3d' },
     { id: 'greatwall', n: ['만리장성', 'Great Wall of China', '万里の長城', '萬里長城', '万里长城'], pl: ['중국 베이징', 'Beijing, China', '中国・北京', '中國北京', '中国北京'], d: ['특정 구간이 아니라 베이징 근교 산성 구간의 생김새를 합친 모형입니다.', 'Not one particular stretch: this model combines features of the mountain sections near Beijing.', '特定の区間ではなく、北京近郊の山あいの区間の姿を合わせた模型です。', '並非某一特定段落，而是綜合北京近郊山區長城樣貌的模型。', '并非某一特定段落，而是综合北京近郊山区长城样貌的模型。'] },
     { id: 'taihe', s: [ARCH, 7] }, { id: 'giza', s: [ARCH, 1], n: ['기자 대피라미드와 스핑크스', 'Great Pyramid and Sphinx of Giza', 'ギザの大ピラミッドとスフィンクス', '吉薩大金字塔與獅身人面像', '吉萨大金字塔与狮身人面像'] }, { id: 'notredame', s: [ARCH, 9] }
   ];
