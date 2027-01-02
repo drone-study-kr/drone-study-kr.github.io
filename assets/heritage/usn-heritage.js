@@ -1,4 +1,4 @@
-/* 우산노트 · usn-heritage.js v1.0 (2027-01-01) — 유물 · 유적 · 문화재 이름을 누르면 설명과 도해를 띄운다 (규격 S34)
+/* 우산노트 · usn-heritage.js v1.1 (2027-01-02) — 유물 · 유적 · 문화재 이름을 누르면 설명과 도해를 띄운다 (규격 S34)
 
    누르는 것   ① 자막, 명언, 장면 설명, 명작관의 설명 창에 나온 이름(점선 밑줄) ② 지도 위에 선 유적 모형과 그 이름표
    팝업       [도해 | 이름 · 때 · 설명], 머리줄에 글씨 크기 − ↺ + 와 ×. 뒤로 가기·Esc·바깥 누르기·× 는 팝업만 닫는다
@@ -12,7 +12,7 @@
 (function(w,d){
 'use strict';
 if(w.USN_HERITAGE||/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
-var root=d.documentElement, BASE=new URL('.',(d.currentScript&&d.currentScript.src)||location.origin+'/assets/heritage/').href, V='1.0', KEY='usannote_capbox_v1';
+var root=d.documentElement, BASE=new URL('.',(d.currentScript&&d.currentScript.src)||location.origin+'/assets/heritage/').href, V='1.1', KEY='usannote_capbox_v1';
 var SLUG=(location.pathname.split('/').pop()||'').replace(/\.html$/,''), LG=['ko','en','ja','zh-tw','zh-cn'], DATA=null, names=[];
 function has(c){ return root.classList.contains(c); }
 function li(){ var l=(root.lang||'ko').toLowerCase(), i=LG.indexOf(l); return i>=0?i:/^zh/.test(l)?(/tw|hk|hant/.test(l)?3:4):Math.max(0,['ko','en','ja'].indexOf(l.slice(0,2))); }
@@ -80,7 +80,7 @@ function btn(k){ var b=d.createElement('button'); b.type='button'; b.setAttribut
 function build(){ box=d.createElement('div'); box.className='usn-her'; box.setAttribute('role','dialog'); box.setAttribute('aria-labelledby','usnHerT'); box.setAttribute('data-usn-modal','heritage'); box.tabIndex=-1;
   var h=d.createElement('div'); h.className='usn-her-h'; ['less','home','more'].forEach(function(k){ h.appendChild(btn(k)); }); var gp=d.createElement('div'); gp.style.flex='1'; h.appendChild(gp); var x=btn('close'); x.setAttribute('data-usn-close',''); h.appendChild(x);
   els.less.addEventListener('click',function(){ size(kk()-.1); }); els.more.addEventListener('click',function(){ size(kk()+.1); }); els.home.addEventListener('click',function(){ size(1); }); x.addEventListener('click',function(){ close(); });
-  var b=els.body=d.createElement('div'); b.className='usn-her-b'; els.pic=new Image(); els.pic.className='usn-her-p'; els.pic.width=640; els.pic.height=480; els.pic.decoding='async'; els.pic.onerror=function(){ els.pic.hidden=true; els.note.style.display='none'; };
+  var b=els.body=d.createElement('div'); b.className='usn-her-b'; els.pic=new Image(); els.pic.className='usn-her-p'; els.pic.width=1280; els.pic.height=800; els.pic.decoding='async'; els.pic.onerror=function(){ els.pic.hidden=true; els.note.style.display='none'; };
   var t=d.createElement('div'); t.className='usn-her-t'; function line(c){ var e=d.createElement('div'); e.className=c; return e; }   /* h2 · p · section 은 편마다 전역 스타일이 있어 쓰지 않는다 */ els.h=line('usn-her-n'); els.h.id='usnHerT'; els.h.setAttribute('role','heading'); els.h.setAttribute('aria-level','2'); els.y=line('usn-her-y'); els.p=line('usn-her-d'); els.note=line('usn-her-s'); [els.h,els.y,els.p,els.note].forEach(function(e){ t.appendChild(e); }); b.appendChild(els.pic); b.appendChild(t); box.appendChild(h); box.appendChild(b);
   ['pointerdown','pointerup','pointermove','mousedown','mouseup','touchstart','touchmove','touchend','wheel','click','dblclick'].forEach(function(n){ box.addEventListener(n,function(e){ e.stopPropagation(); },{passive:true}); });
   box.addEventListener('keydown',function(e){ if(e.key==='Escape'){ e.preventDefault(); close(); } e.stopPropagation(); });

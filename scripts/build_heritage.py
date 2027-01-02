@@ -4,15 +4,15 @@
 
   python3 scripts/build_heritage.py            assets/heritage/heritage.json 을 다시 만든다
   python3 scripts/build_heritage.py --check    원본과 어긋났는지만 본다(어긋나면 1로 끝난다)
-  python3 scripts/build_heritage.py --render   도해 assets/heritage/img/<id>.webp 까지 다시 굽는다(playwright · pillow). --only <id> 로 하나만
+  python3 scripts/build_heritage.py --render   도해 assets/heritage/img/<id>.webp 까지 다시 굽는다(playwright · pillow, 한 장에 약 15초). --only <id>,<id> 로 몇 개만, --draft 는 빠른 초안
 
 글을 여기에 새로 적지 않는다. 이름과 설명은 모두 사람이 확인한 원본에서 읽는다.
   assets/monuments/data/*.json        지도 위의 유적·유물(5개국어 이름 · 한 줄 해설)
   assets/wordbook/maps.json           지도 단어집
   assets/wordbook/<작품>.json         명작관 본문
-도해는 저장소의 자체 모형(assets/monuments · assets/fx-modules · assets/relics)과 아래 선 그림만 쓴다. 바깥 사진은 쓰지 않는다.
+도해는 저장소의 자체 모형(assets/monuments · assets/fx-modules · assets/relics)과 아래 선 그림의 무늬만 쓴다. 굽는 규격은 assets/heritage/tools/recipe.js. 바깥 사진은 쓰지 않는다.
 """
-import argparse, asyncio, glob, io, json, os, re, sys
+import argparse, asyncio, glob, io, json, os, re, shutil, subprocess, sys, tarfile, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets/heritage/heritage.json')
@@ -153,60 +153,76 @@ def svg(kind):
     return ''.join(w) + '</svg>'
 
 
-async def render(only):
+# 재질 엔진과 근경용 유적 팩은 아직 main 에 없다. 저장소에 있으면 그것을, 없으면 아래 커밋에서 꺼내 쓴다(굽는 동안만, 임시 폴더)
+SRC = {'assets/usan-materials': '6b19f0568aaaaf8c2762b911b0eb9c5571da290e',      # feat/usan-pbr-materials · 공용 PBR 재질 v1.0.0
+       'assets/monuments/aaa': '3b5a8bc0d4254ce5ab36a938a28b03d29cb37a10'}        # feat/monuments-aaa · 유적 10종 v1.0.0
+LIBS = ('fx-modules/landmarks-3d.js', 'monuments/monuments-models.js', 'alexander-fx/alexander-models.js', 'relics/relic-viewer.js')
+
+
+def sources(tmp):
+    """SRC 의 폴더마다 쓸 주소(저장소 뿌리 기준)를 돌려준다"""
+    out = {}
+    for path, sha in SRC.items():
+        if os.path.isdir(os.path.join(ROOT, path)):
+            out[path] = path
+            continue
+        git = ['git', '-C', ROOT]
+        if subprocess.run(git + ['cat-file', '-e', sha + '^{commit}'], capture_output=True).returncode:
+            subprocess.run(git + ['fetch', '-q', 'origin', sha], check=True)
+        tar = subprocess.run(git + ['archive', sha, path], check=True, capture_output=True).stdout
+        tarfile.open(fileobj=io.BytesIO(tar)).extractall(tmp, filter='data')
+        out[path] = os.path.relpath(os.path.join(tmp, path), ROOT)
+    return out
+
+
+async def render(only, draft=False, out=IMG, masks=None):
+    """유물 도해 규격 v2.0. 조명·재질·전시대·액자의 값은 assets/heritage/tools/recipe.js 에만 있다"""
+    import base64
     from PIL import Image
     from playwright.async_api import async_playwright
     sys.path.insert(0, os.path.join(ROOT, 'scripts'))
     from usan_qa import serve
-    os.makedirs(IMG, exist_ok=True)
-    srv, base = serve(ROOT)
-
-    def save(raw, name, pad=18):
-        im = Image.open(io.BytesIO(raw)).convert('RGBA')
-        box = im.getchannel('A').point(lambda v: 255 if v > 8 else 0).getbbox()
-        im = im.crop(box)
-        k = min((640 - pad * 2) / im.width, (480 - pad * 2) / im.height)
-        im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
-        cv = Image.new('RGBA', (640, 480), (0, 0, 0, 0))
-        cv.paste(im, ((640 - im.width) // 2, 480 - pad - im.height if im.height > 260 else (480 - im.height) // 2), im)
-        cv.save(os.path.join(IMG, name + '.webp'), quality=82, method=6)
-
     items = build()['items']
     want = sorted({e['img'] for e in items.values()})
+    if only:
+        want = [k for k in want if k in only.split(',')]
     rel, line = {m['id']: m['relic'] for m in MORE if 'relic' in m}, {m['id']: m['svg'] for m in MORE if 'svg' in m}
-    async with async_playwright() as pw:
-        b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], executable_path=os.environ.get('CHROME') or None)
-        p = await (await b.new_context(viewport=dict(width=960, height=720))).new_page()
-        await p.goto(base + '/offline.html')
-        for f in ('fx-modules/landmarks-3d.js', 'monuments/monuments-models.js', 'alexander-fx/alexander-models.js', 'monuments/monuments-gl.js', 'relics/relic-viewer.js'):
-            await p.add_script_tag(url=base + '/assets/' + f)
-        import base64
-        for k in want:
-            if only and k != only:
-                continue
-            if k in line:
-                await p.set_content('<body style="margin:0;background:transparent">' + svg(line[k]) + '</body>')
-                save(await p.screenshot(omit_background=True), k)
-                await p.goto(base + '/offline.html')
-                for f in ('fx-modules/landmarks-3d.js', 'monuments/monuments-models.js', 'alexander-fx/alexander-models.js', 'monuments/monuments-gl.js', 'relics/relic-viewer.js'):
-                    await p.add_script_tag(url=base + '/assets/' + f)
-            elif k in rel:
-                await p.evaluate("""id => { document.body.innerHTML = '<div id="h" style="position:fixed;inset:0"></div>'; window.__v = RelicViewer.mount('#h', id, { mode: 'clean', pins: false, title: false, bg: 'navy', spin: 0 }); return window.__v.ready; }""", rel[k])
-                await p.wait_for_timeout(2500)
-                im = Image.open(io.BytesIO(await p.screenshot())).convert('RGB')
-                z = dict(dolmen=.96, jikji=.96).get(k, .7)          # 가늘거나 작게 서는 유물은 당겨서 자른다
-                w, h = im.width * z, im.height * z
-                top = (im.height - h) * (.62 if z < .9 else .5)
-                im = im.crop((round((im.width - w) / 2), round(top), round((im.width + w) / 2), round(top + h))).resize((640, 480), Image.LANCZOS)
-                im.save(os.path.join(IMG, k + '.webp'), quality=82, method=6)
-            else:
-                url = await p.evaluate("""id => { const G = window.__g || (window.__g = USANNOTE_MONUMENT_GL.create()), s = G.size(id, 0); if (!s) return ''; const c = document.createElement('canvas'), k = 1200 / Math.max(s.w, s.h); c.width = Math.round(s.w * k); c.height = Math.round(s.h * k); G.draw(id, 0, 1, .62, 1.1, 0, c.getContext('2d')); return c.toDataURL('image/png'); }""", k)
-                if not url:
-                    print('모형 없음', k)
-                    continue
-                save(base64.b64decode(url.split(',')[1]), k)
-        await b.close()
-    srv.shutdown()
+    tmp, log = tempfile.mkdtemp(prefix='.heritage-src-', dir=ROOT), {}
+    srv = None
+    try:
+        src = sources(tmp)
+        os.makedirs(out, exist_ok=True)
+        srv, base = serve(ROOT)
+        async with async_playwright() as pw:
+            b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'], executable_path=os.environ.get('CHROME') or None)
+            p = await b.new_page(viewport=dict(width=960, height=600))
+            p.set_default_timeout(0)
+            bad = []
+            p.on('pageerror', lambda e: bad.append(str(e)))
+            p.on('console', lambda m: bad.append(m.text) if m.type == 'error' else None)
+            await p.goto(base + '/assets/heritage/tools/render.html')
+            for f in LIBS:
+                await p.add_script_tag(url='%s/assets/%s' % (base, f))
+            for f in ('core', 'parts', 'sites-west', 'sites-east', 'sites-world'):
+                await p.add_script_tag(url='%s/%s/usn-aaa-%s.js' % (base, src['assets/monuments/aaa'], f))
+            await p.evaluate("""async o => { globalThis.HERITAGE_DRAFT = o.draft; window.H = await import(o.js); await H.start(o); }""", dict(js=base + '/assets/heritage/tools/render.js', materials='%s/%s/' % (base, src['assets/usan-materials']), draft=draft))
+            for k in want:
+                r = await p.evaluate('([k, o]) => H.shoot(k, o)', [k, dict(relic=rel.get(k), svg=svg(line[k]) if k in line else None)])
+                if bad or r['info']['err']:
+                    raise SystemExit('%s: %s' % (k, bad or r['info']))
+                pic = lambda u: Image.open(io.BytesIO(base64.b64decode(u.split(',')[1]))).convert('RGB').resize((1280, 800), Image.LANCZOS)
+                pic(r['url']).save(os.path.join(out, k + '.webp'), quality=86, method=6)
+                if masks:
+                    os.makedirs(masks, exist_ok=True)
+                    pic(r['mask']).convert('L').save(os.path.join(masks, k + '.png'))
+                log[k] = r['info']
+                print(k, r['info']['src'], r['info']['tris'], flush=True)
+            await b.close()
+    finally:
+        if srv:
+            srv.shutdown()
+        shutil.rmtree(tmp, ignore_errors=True)
+    return log
 
 
 if __name__ == '__main__':
@@ -214,6 +230,7 @@ if __name__ == '__main__':
     ap.add_argument('--check', action='store_true')
     ap.add_argument('--render', action='store_true')
     ap.add_argument('--only', default='')
+    ap.add_argument('--draft', action='store_true')
     a = ap.parse_args()
     s = json.dumps(build(), ensure_ascii=False, separators=(',', ':')) + '\n'
     gone = [e['img'] for e in json.loads(s)['items'].values() if not os.path.exists(os.path.join(IMG, e['img'] + '.webp'))]
@@ -224,4 +241,4 @@ if __name__ == '__main__':
     open(OUT, 'w', encoding='utf-8').write(s)
     print('유물 %d개 · %d바이트' % (len(json.loads(s)['items']), len(s.encode())))
     if a.render:
-        asyncio.run(render(a.only))
+        asyncio.run(render(a.only, a.draft))
