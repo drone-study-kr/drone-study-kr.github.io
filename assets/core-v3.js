@@ -18348,7 +18348,8 @@ function uxFooterBrand(){
 }
 
 /* ⑧-2 시대의 흐름 — 4색 시대 구분 + 오디오 currentTime/duration 실시간 게이지 */
-window.USAN_ERA_COLORS = ['#E06D53', '#D9A043', '#4E90C8', '#5BAE7F'];
+/* 구간 색은 assets/theme-map.json 의 6색에서 그 작품의 메인 색을 뺀 넷이다(assets/shell/usn-tone.js · 규격 S40). 여기에는 색을 적지 않는다 */
+function eraTone(i){ return window.USN_TONE ? USN_TONE.seg(i) : '--ec:#CFC6B4;--ec-on:#CFC6B4;--ec-off:rgba(207,198,180,.22)'; }
 window.USAN_ERA_DATA = {}; if (EP.eraBar) window.USAN_ERA_DATA[EP.slug] = EP.eraBar;
 function uxEraGauge(){
   if (!root.classList.contains('gv2')) return;
@@ -18364,14 +18365,12 @@ function uxEraGauge(){
   var bar = doc.createElement('div'); bar.className = 'ux-era'; bar.id = 'uxEra'; bar.setAttribute('aria-hidden', 'true');
   var h = '<div class="ux-era-bar" id="uxEraBar">';
   E.segs.forEach(function(s, i){
-    var col = window.USAN_ERA_COLORS[i % window.USAN_ERA_COLORS.length];
-    h += '<span class="ux-era-seg" data-i="' + i + '" style="flex:' + (s.w || 25) + ' 0 0;--ec:' + col + '"><b></b></span>';
+    h += '<span class="ux-era-seg" data-i="' + i + '" style="flex:' + (s.w || 25) + ' 0 0;' + eraTone(i) + '"><b></b></span>';
   });
   h += '</div><div class="ux-era-tip"><span id="uxEraStart"></span><span class="ux-era-mid" id="uxEraMid"></span><span id="uxEraEnd"></span></div>';
   h += '<div class="ux-era-legend" id="uxEraLegend">';
   E.segs.forEach(function(s, i){
-    var col = window.USAN_ERA_COLORS[i % window.USAN_ERA_COLORS.length];
-    h += '<div class="ux-era-li" style="--ec:' + col + '"><i class="ux-era-dot"></i><span class="ux-era-t"><b class="ux-era-r"></b><span class="ux-era-x"></span></span></div>';
+    h += '<div class="ux-era-li" style="' + eraTone(i) + '"><i class="ux-era-dot"></i><span class="ux-era-t"><b class="ux-era-r"></b><span class="ux-era-x"></span></span></div>';
   });
   h += '</div>';
   bar.innerHTML = h;
@@ -18379,6 +18378,8 @@ function uxEraGauge(){
   else panel.appendChild(bar);
   var segs = $$('.ux-era-seg', bar), fills = segs.map(function(s){ return s.querySelector('b'); });
   var stepsEl = doc.getElementById('steps'), audio = doc.getElementById('docentAudio');
+  /* 장면 칩도 그 장면이 서 있는 시대 막대의 색을 쓴다(규격 S40) */
+  (function(){ var c = $$('.f', flow || panel); c.forEach(function(e, i){ var x = (i + .5) / c.length, a = 0, k = 0; while (k < E.segs.length - 1 && x >= a + (E.segs[k].w || 25) / sum){ a += (E.segs[k].w || 25) / sum; k++; } eraTone(k).split(';').forEach(function(t){ var j = t.indexOf(':'); e.style.setProperty(t.slice(0, j), t.slice(j + 1)); }); }); })();
   function stepArr(){ return $$('.step', stepsEl || panel); }
   function curIdx(){ var a = stepArr(); for (var i = 0; i < a.length; i++){ if (a[i].getAttribute('aria-current') === 'true') return i; } return 0; }
   var eraScene = -1;
@@ -18744,7 +18745,6 @@ function uxPlayGaugeInit(){
   var slug = EP.slug;
   var E = (window.USAN_ERA_DATA || {})[slug];
   var segs = (E && E.segs && E.segs.length) ? E.segs : [{ w: 25 }, { w: 25 }, { w: 25 }, { w: 25 }];
-  var colors = window.USAN_ERA_COLORS || ['#E06D53', '#D9A043', '#4E90C8', '#5BAE7F'];
   var sumW = 0; segs.forEach(function(s){ sumW += (s.w || 25); }); sumW = sumW || (segs.length * 25);
   var TXT = {
     ko: { part: '구간', hint: '톡: 구간 점프 · 드래그: 위치 이동', aria: '재생 위치 — 드래그 탐색, 구간 터치 점프', tip: '장면' },
@@ -18756,7 +18756,7 @@ function uxPlayGaugeInit(){
   function T(){ return TXT[root.getAttribute('lang') || 'ko'] || TXT.ko; }
 
   var g = doc.createElement('div'); g.id = 'uxPlayGauge'; g.className = 'ux-pg';
-  var segH = segs.map(function(s, i){ return '<span class="ux-pg-seg" data-i="' + i + '" style="flex:' + (s.w || 25) + ' 0 0;--ec:' + colors[i % colors.length] + '"><b></b></span>'; }).join('');
+  var segH = segs.map(function(s, i){ return '<span class="ux-pg-seg" data-i="' + i + '" style="flex:' + (s.w || 25) + ' 0 0;' + eraTone(i) + '"><b></b></span>'; }).join('');
   var labH = segs.map(function(s, i){ return '<span style="flex:' + (s.w || 25) + ' 0 0">' + T().part + ' ' + (i + 1) + '</span>'; }).join('');
   g.innerHTML =
     '<div class="ux-pg-labels" aria-hidden="true">' + labH + '</div>' +

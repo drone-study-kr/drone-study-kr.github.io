@@ -25,7 +25,7 @@
   var cleanBtn = D.getElementById('u3dCleanBtn');
   if (!ui || !playBtn || !range || !timeEl || !rateBtn) return;
 
-  var DUR = 0, dragging = false, wasPlaying = false, lastTimeText = '';
+  var DUR = 0, toned = false, dragging = false, wasPlaying = false, lastTimeText = '';
 
   if (hasLang && lang === 'en') { try { D.documentElement.lang = 'en'; } catch (e) {} }
 
@@ -188,6 +188,8 @@
     if (txt !== lastTimeText) { lastTimeText = txt; timeEl.textContent = txt; }
     var pct = d > 0 ? Math.max(0, Math.min(100, (t / d) * 100)) : 0;
     range.style.setProperty('--u3d-fill', pct.toFixed(2) + '%');
+    range.style.setProperty('--tn-p', pct.toFixed(2) + '%');
+    if (!toned && d > 1 && W.USN_TONE) { var acts = (W.__U3D && W.__U3D.acts) || []; if (acts.length) { toned = true; W.USN_TONE.bar(range, acts.map(function (x) { return x / d; })); } }   /* 장마다 나눠 칠한다(규격 S40) */
     range.setAttribute('aria-valuetext', fmt(t) + ' / ' + fmt(d));
   }
   function paintPlay(p) {

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><script src="assets/shell/usn-back.js?v=1.1"></script>
+<meta charset="utf-8"><script src="assets/shell/usn-back.js?v=1.1"></script><script src="assets/shell/usn-tone.js?v=1.0"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>제2차 세계대전 3D — 우산노트</title>
 <!-- 엔진에는 사건 데이터가 없습니다. 대본은 ww2-timeline.json, 지도는 ww2-geo.js, 글꼴은 usannote-fonts.js -->
@@ -1206,7 +1206,7 @@ function tick(now){
 }
 function toggle(){if(!renderFn)return;if(playing){playing=false;return;}if(clockT>=DUR)clockT=0;playing=true;lastNow=performance.now();requestAnimationFrame(tick);}
 function jump(t){if(!renderFn)return;clockT=clamp(t,0,DUR);if(!playing)renderFn(clockT);}
-window.__U3D={get time(){return clockT;},get duration(){return window.__DURATION||0;},get playing(){return playing;},get rate(){return RATE;},set rate(v){RATE=((+v===2)?2:1);},toggle:toggle};/* 2026-12-29 웹 배포 훅 — 읽기/배속/토글만 */
+window.__U3D={get time(){return clockT;},get duration(){return window.__DURATION||0;},get acts(){return SC.map(function(o){return o.t0;});},get playing(){return playing;},get rate(){return RATE;},set rate(v){RATE=((+v===2)?2:1);},toggle:toggle};/* 2026-12-29 웹 배포 훅 — 읽기/배속/토글만 */
 /* a small bar over the player: it is page furniture, never part of the picture */
 function saveSrt(){var r=window.__SRT(),u=URL.createObjectURL(new Blob([r.text],{type:'application/x-subrip;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=r.lang+'.srt';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);}
 function flipClean(){var u=new URL(location.href);if(CLEAN)u.searchParams.delete('clean');else u.searchParams.set('clean','1');u.searchParams.set('t',clockT.toFixed(2));location.href=u.href;}
@@ -1276,7 +1276,7 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
 </div>
 <script>window.__U3D_PAGE={"liveClean":false,"langs":null};</script>
 <script src="assets/usannote-3d/narration.js?v=1.3"></script>
-<script src="assets/usannote-3d/player.js?v=1.5"></script>
+<script src="assets/usannote-3d/player.js?v=1.6"></script>
 <script src="assets/shell/usn-shell.js?v=4.8"></script>
 <script>
 /* ⚙ : 언어 · 그래픽(표준 / 울트라) · 자막 · 전체화면. 언어와 자막 단추는 원래 것을 대신 눌러 준다(동작과 주소는 그대로) */

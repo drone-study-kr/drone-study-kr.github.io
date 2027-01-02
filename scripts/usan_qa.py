@@ -129,6 +129,7 @@ SPEC = {
     'S37': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S37'),
     'S38': ('여러 화면(태블릿 768×1024·1024×768, 폴드 690×840, 노트북 1280×720, 와이드 1920×1080·2560×1440): 가로 넘침·자막과 단추 겹침·검은 여백·3D 시야 왜곡 0(scripts/view_qa.py)', r'^S38'),
     'S39': ('지도 FPV: ▶ 직후 [FPV ON/OFF] 단추(data-usn-fpv)가 1초 안에 나타나 3~5초 뒤 페이드아웃. 시간은 assets/hud-config.json 의 fpvHintMs', r'^S39'),
+    'S40': ('장르 색 통일: 재생 바(메인 색 제외 네 색 · 지나간 구간 75~85% · 남은 구간 22% · 손잡이 = ▶ 샴페인 골드)와 미리보기 창 · 이름표 팝업 · 위쪽 막대 = theme-map.json(assets/shell/usn-tone.js)', r'^S40'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1617,7 +1618,7 @@ CLIP = {
 }
 # 홈 탭(data-sub) → 색 이름. 전체 탭은 기본 딥 네이비(data-mark-theme="all")
 TAB_CLIP = {'world': 'navy', 'wars': 'burgundy', 'religion': 'purple', 'economy': 'gold', 'science': 'purple', 'museum': 'gold'}
-MAP_CALLERS = ['assets/usannote-loader.js', 'assets/usannote-logo-live.js', 'assets/ambient/ambient-studio.js', 'assets/shell/usn-shell.js', 'museum/silkroad/ui.js', 'assets/films/usn-films.js', 'assets/usannote-ask.js']
+MAP_CALLERS = ['assets/shell/usn-tone.js', 'assets/usannote-loader.js', 'assets/usannote-logo-live.js', 'assets/ambient/ambient-studio.js', 'assets/shell/usn-shell.js', 'museum/silkroad/ui.js', 'assets/films/usn-films.js', 'assets/usannote-ask.js']
 
 
 def color_spec(root, R):
@@ -1778,6 +1779,145 @@ async def leak_spec(args, R, base, root):
         await b.close()
     R.add('규격', RED if bad else YEL if lost else GRN, '사이트 전체', 'H11 로딩 화면 번짐 %d건' % len(bad) if bad else 'H11 로딩 화면을 확인하지 못한 쪽 %d' % len(lost) if lost else 'H11 로딩 화면 번짐 0: %d쪽' % len(ps),
           '로딩 화면은 잠겨 있습니다. 먼저 그 쪽의 svg{…}·path{…} 규칙을 그 쪽의 상자 안으로 좁히고, 그래도 안 되면 사람에게 알립니다.' if bad else '', bad or lost)
+
+
+# ────────────────────────────── 장르 색 통일 S40 ──────────────────────────────
+TONE_OLD = ('E06D53', 'D9A043', '4E90C8', '5BAE7F')               # 예전 재생 바의 네 원색. 다시 들어오면 불합격
+TONE_MATE = {'discovery': 'exploration', 'korea': 'history', 'worldciv': 'world-civ', 'moneypower': 'money-power'}   # 3D 영상은 짝이 되는 지도의 색
+TONE_JS = """() => { const q = s => document.querySelector(s), bg = e => e ? getComputedStyle(e).backgroundColor : '', R = getComputedStyle(document.documentElement), v = k => R.getPropertyValue('--tn-' + k).trim();
+  const map = !!q('#uxPlayGauge'), pair = s => [...document.querySelectorAll(s)].map(e => [bg(e.matches('button') ? null : e.matches('.sg') ? e.querySelector('i') : e), bg(e.querySelector('b,u,s'))]);
+  return { cat: v('cat'), base: v('base'), seg: [1, 2, 3, 4].map(v), champ: v('champ'), part: map ? pair('#uxPlayGauge .ux-pg-seg') : q('#tr>#seg') ? pair('#tr>#seg>u') : [1, 2, 3, 4].map(i => [v(i + '-off'), v(i + '-on')]),
+    bar: map || !!q('#tr>#seg') || (q('#u3dRange') ? /--tn-4-on/.test(q('#u3dRange').style.getPropertyValue('--tn-bar')) : true), knob: map ? bg(q('#uxPgKnob')) : v('champ'), play: bg(q('#gvPlay') || q('#u3dPlay') || q('#play')), top: map ? getComputedStyle(q('.top')).boxShadow : '' }; }"""
+TONE_POP = """() => { const q = s => document.querySelector(s), m = q('.mon[data-mon]'); if (!window.USN_HERITAGE || !USN_HERITAGE.open(m ? m.dataset.mon : 'hagia-sophia')) return null; const e = q('#usnPop .usn-her'), c = getComputedStyle(e).borderTopColor; USN_HERITAGE.close(); return c; }"""
+TONE_HOME = """s => { const k = [...document.querySelectorAll('.card.acc.c34[data-kind=map]')].find(e => (e.getAttribute('data-href') || '').includes(s)); if (!k) return null; k.querySelector('h3').click(); const m = document.querySelector('#mapPreviewModal'), c = getComputedStyle(m), v = n => c.getPropertyValue('--tn-' + n).trim(), g = e => e ? getComputedStyle(e) : {};
+  const o = { cat: v('cat'), base: v('base'), seg: [1, 2, 3, 4].map(v), champ: v('champ'), deep: v('deep'), bar: true, part: [...m.querySelectorAll('.mp-g-seg')].map(e => [g(e).backgroundColor, g(e.querySelector('.mp-g-fill')).backgroundColor]), dots: [...m.querySelectorAll('.mp-g-dot')].map(e => g(e).backgroundColor),
+    knob: g(m.querySelector('.mp-g-ph')).backgroundColor, play: v('champ'), edge: g(m.querySelector('.mp-card')).borderTopColor, chip: g(m.querySelector('.mp-era')).backgroundColor, open: g(m.querySelector('.mp-btn-open')).backgroundColor }; document.querySelector('#mpCloseBtn').click(); return o; }"""
+
+
+def tone_rgb(x):
+    """#RRGGBB · rgb() · color(srgb …) → 0~255 셋"""
+    x = (x or '').strip()
+    if re.match(r'#[0-9a-fA-F]{6}$', x):
+        return [int(x[i:i + 2], 16) for i in (1, 3, 5)]
+    n = [float(i) for i in re.findall(r'[\d.]+', x.replace('srgb', ''))[:3]]
+    return [i * 255 for i in n] if x.startswith('color(') else n if len(n) == 3 else [0, 0, 0]
+
+
+def tone_ratio(a, b):
+    f = lambda c: sum(k * (x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4) for k, x in zip((.2126, .7152, .0722), (i / 255 for i in c)))
+    a, b = sorted((f(a), f(b)))
+    return (b + .05) / (a + .05)
+
+
+def tone_judge(o, own):
+    """화면에서 읽은 색 → 위반. own = 그 작품의 메인 색"""
+    bad, six, near = [], {v[0].upper() for v in CLIP.values()}, lambda a, b, d=4: all(abs(x - y) <= d for x, y in zip(tone_rgb(a), b))
+    seg, base = [x.upper() for x in o['seg']], tone_rgb(o['base'])
+    if o['cat'].upper() != own.upper():
+        bad.append('메인 색 %s ≠ %s' % (o['cat'], own))
+    if own.upper() in seg:
+        bad.append('재생 바에 메인 색 %s 가 들어 있음' % own)
+    if len(set(seg)) != 4 or not set(seg) <= six:
+        bad.append('구간 색이 theme-map 의 서로 다른 네 색이 아님: %s' % ' '.join(seg))
+        return bad
+    if not o['bar'] or not o['part']:
+        bad.append('재생 바에 구간 색이 입혀지지 않음')
+    mix = lambda h, t: [x * t + y * (1 - t) for x, y in zip(tone_rgb(h), base)]
+    for off, on in o['part']:
+        if not any(near(on, mix(h, t / 100)) for h in seg for t in range(75, 86)):
+            bad.append('지나간 구간이 75~85%% 가 아님: %s' % on)
+        if not any(near(off, mix(h, .22)) for h in seg):
+            bad.append('남은 구간이 22%% 가 아님: %s' % off)
+        if tone_ratio(tone_rgb(on), base) < 3 or tone_ratio(tone_rgb(on), tone_rgb(off)) < 2:
+            bad.append('지나간 구간이 바탕·남은 구간과 또렷하게 갈리지 않음: %.1f:1 · %.1f:1' % (tone_ratio(tone_rgb(on), base), tone_ratio(tone_rgb(on), tone_rgb(off))))
+        if tone_ratio(tone_rgb(o['knob']), tone_rgb(on)) < 2 or tone_ratio(tone_rgb(o['knob']), base) < 4.5:
+            bad.append('손잡이가 막대·바탕과 또렷하게 갈리지 않음')
+    if not near(o['knob'], tone_rgb(o['champ'])) or not near(o['play'], tone_rgb(o['champ'])):
+        bad.append('손잡이 %s · ▶ %s 가 샴페인 골드 %s 가 아님' % (o['knob'], o['play'], o['champ']))
+    if 'edge' in o:
+        if not near(o['edge'], tone_rgb(own)):
+            bad.append('미리보기 창 테두리 %s ≠ 메인 색' % o['edge'])
+        if not near(o['chip'], tone_rgb(o['deep'])) or not near(o['open'], tone_rgb(o['deep'])) or tone_ratio(tone_rgb(o['deep']), [255] * 3) < 4.5:
+            bad.append('연도 칩·[지도 열기] 색이 장르 색이 아니거나 흰 글자가 4.5:1 에 못 미침')
+        if [tone_rgb(x) for x in o['dots']] != [tone_rgb(x) for x in seg]:
+            bad.append('점 4개의 색이 막대와 다름')
+    if o.get('pop') and not near(o['pop'], tone_rgb(own)):
+        bad.append('이름표 팝업 테두리 %s ≠ 메인 색' % o['pop'])
+    if o.get('top') and not any(near(x, tone_rgb(own)) for x in re.findall(r'(?:rgb|color)\([^)]*\)', o['top'])):
+        bad.append('위쪽 막대 구분선이 메인 색이 아님: %s' % o['top'][:60])
+    return list(dict.fromkeys(bad))
+
+
+def tone_pages(root):
+    """재생 바나 이름표가 있는 쪽: 지도 · 3D 영상 · 명작관 · 스페셜"""
+    rd = lambda f: open(f, encoding='utf-8', errors='replace').read()
+    ps = glob.glob(os.path.join(root, '*-map.html')) + [f for f in glob.glob(os.path.join(root, '*-3d.html')) if 'u3dRange' in rd(f)] + glob.glob(os.path.join(root, 'museum/*.html')) + [f for f in glob.glob(os.path.join(root, 'specials/*.html')) if not f.endswith('index.html')]
+    return sorted(os.path.relpath(f, root).replace(os.sep, '/') for f in ps)
+
+
+def tone_static(R, root):
+    """S40: 옛 원색이 되돌아오거나 새 작품이 usn-tone.js 를 빠뜨린 것을 브라우저 없이 본다"""
+    rd = lambda f: open(os.path.join(root, f), encoding='utf-8', errors='replace').read() if os.path.exists(os.path.join(root, f)) else ''
+    bad, ver = [], set()
+    if not rd('assets/shell/usn-tone.js'):
+        bad.append('assets/shell/usn-tone.js: 파일 없음')
+    for f in ('index.html', 'assets/core-v3.js', 'assets/map-ux.js', 'assets/usannote-3d/player.css', 'assets/usannote-3d/player.js', 'assets/shell/usn-tone.js'):
+        bad += ['%s: 옛 원색 #%s' % (f, h) for h in TONE_OLD if re.search(h, rd(f), re.I)]
+    for f in tone_pages(root) + ['index.html']:
+        m = re.search(r'assets/shell/usn-tone\.js\?v=([\w.]+)', rd(f))
+        ver |= {m.group(1)} if m else set()
+        bad += [] if m else ['%s: usn-tone.js 를 부르지 않음' % f]
+    if len(ver) > 1:
+        bad.append('usn-tone.js 의 ?v= 가 다름: %s' % ' · '.join(sorted(ver)))
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S40 장르 색 연결 위반 %d건' % len(bad) if bad else 'S40 장르 색 연결: 옛 원색 0, 전편이 usn-tone.js 를 부름', '색은 assets/theme-map.json, 셈은 assets/shell/usn-tone.js 한 곳에서만 합니다.' if bad else '', bad)
+
+
+async def tone_spec(args, R, base, root):
+    """S40: 지도 전편 · 3D 영상 전편 · 별의 먼지의 재생 바와 팝업, 홈 미리보기 창을 실제 화면의 색으로 잰다"""
+    from playwright.async_api import async_playwright
+    clip = {w: v[0] for v in CLIP.values() for w in v[2]}
+    own = lambda p: clip.get(os.path.basename(p)[:-5]) or clip.get((lambda k: TONE_MATE.get(k, k))(re.sub(r'-3d$', '', os.path.basename(p)[:-5])) + '-map')
+    ps = [p for p in tone_pages(root) if (not args.only or args.only in p) and ('/' not in p or p == 'specials/stardust-3d.html' or args.only) and own(p) and os.path.exists(os.path.join(root, 'assets/shell/usn-tone.js'))]
+    if not ps:
+        return
+    bad, n = [], 0
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+        c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR')
+        await c.add_init_script("try{localStorage.setItem('usannote_map_tut_v1','1')}catch(e){}")
+        for x in ps + ([] if args.only else ['index.html']):
+            p = await c.new_page()
+            try:
+                await p.goto(base + '/' + x, wait_until='domcontentloaded', timeout=LOAD_LIMIT * 1000)
+                await p.wait_for_function('window.USN_TONE && USN_TONE.of("exploration-map")', timeout=LOAD_LIMIT * 1000)
+                if x == 'index.html':
+                    await asyncio.sleep(3)
+                    for s in ('exploration-map', 'roman-empire-map', 'bible-map', 'money-power-map'):
+                        o = await p.evaluate(TONE_HOME, s)
+                        bad += ['홈 미리보기 %s: %s' % (s, i) for i in (tone_judge(o, clip[s]) if o else ['카드를 찾지 못함'])]
+                        n += 1
+                        await asyncio.sleep(.6)
+                else:
+                    if x.endswith('-map.html'):
+                        await p.wait_for_selector('html:not(.us-boot) #uxPlayGauge .ux-pg-seg b', state='attached', timeout=LOAD_LIMIT * 1000)
+                        await p.wait_for_function('window.USN_HERITAGE && USN_HERITAGE.state().ready', timeout=60000)
+                    elif '/' not in x:
+                        await p.wait_for_function("document.querySelector('#u3dRange').style.getPropertyValue('--tn-bar')", timeout=LOAD_LIMIT * 1000)
+                    elif 'stardust' in x:
+                        await p.wait_for_selector('#tr>#seg>u[data-tn-i]', state='attached', timeout=LOAD_LIMIT * 1000)
+                    await asyncio.sleep(1.5)
+                    o = await p.evaluate(TONE_JS)
+                    if x.endswith('-map.html'):
+                        o['pop'] = await p.evaluate(TONE_POP) or 'rgb(0,0,0)'
+                    if '/' in x and 'stardust' not in x:
+                        o['play'] = o['champ']
+                    bad += ['%s: %s' % (x, i) for i in tone_judge(o, own(x))]
+                    n += 1
+            except Exception as e:
+                bad.append('%s: 확인하지 못함 (%s)' % (x, str(e).split('\n')[0][:160]))
+            await p.close()
+        await b.close()
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S40 장르 색 위반 %d건' % len(bad) if bad else 'S40 장르 색: 재생 바 · 미리보기 창 · 이름표 팝업 · 위쪽 막대 %d곳 일치' % n, '색은 assets/theme-map.json, 셈은 assets/shell/usn-tone.js 에서만 바꿉니다.' if bad else '', bad)
 
 
 # ────────────────────────────── 지도 FPV 안내 S39 ──────────────────────────────
@@ -5202,6 +5342,7 @@ def run(args):
             asyncio.run(corner_spec(args, R, base, root))
             asyncio.run(sound_spec(args, R, base, root))
             asyncio.run(fpv_spec(args, R, base, root))
+            asyncio.run(tone_spec(args, R, base, root))
             asyncio.run(leak_spec(args, R, base, root))
         os.makedirs(args.out, exist_ok=True)
         json.dump(dict(rows=R.rows, sheet=R.sheet, store={k: dict(data=v.get('data'), clay=v.get('clay'), mobile=dict(shot=v.get('mobile', {}).get('shot'))) for k, v in store.items()},
@@ -5240,10 +5381,12 @@ def run(args):
         film_voice_static(R, root)
         custom_static(R, root)
         films_static(R, root)
+        tone_static(R, root)
         corner_static(R, root)
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
         asyncio.run(fpv_spec(args, R, base, root))
+        asyncio.run(tone_spec(args, R, base, root))
         asyncio.run(leak_spec(args, R, base, root))
         miss, extra = check_sync(root)
         if srv:
@@ -5285,11 +5428,13 @@ def run(args):
         film_voice_static(R, root)
         custom_static(R, root)
         films_static(R, root)
+        tone_static(R, root)
         corner_static(R, root)
     if not args.merge and (not args.only or args.scope == 'all'):
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
         asyncio.run(fpv_spec(args, R, base, root))
+        asyncio.run(tone_spec(args, R, base, root))
         asyncio.run(leak_spec(args, R, base, root))
     route_static(R, root, pages)
     print('③ 자막', flush=True)
@@ -5465,6 +5610,10 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     fp = lambda a, z, **k: dict(dict(before=0, text='FPV OFF', log=[[t, 1 if a <= t < z else 0] for t in range(0, 8000, 100)]), **k)
     if fpv_judge(fp(200, 4400)) or not all(len(fpv_judge(x)) == 1 for x in (fp(200, 9000), fp(200, 1500), fp(2000, 6000), fp(200, 7500), fp(200, 4400, before=1), fp(200, 4400, text='1인칭'))):
         miss.append('S39 판정')
+    tm = lambda h, t: 'rgb(%s)' % ','.join(str(round(x * t + y * (1 - t))) for x, y in zip(tone_rgb(h), (20, 12, 16)))
+    tn = lambda segs=('#46858C', '#56779B', '#5C8468', '#84709A'), on=.85, off=.22, **k: dict(dict(cat='#A3625A', base='rgb(20,12,16)', seg=list(segs), champ='#D2AB63', bar=True, part=[[tm(h, off), tm(h, on)] for h in segs], knob='rgb(210,171,99)', play='rgb(210,171,99)'), **k)
+    if tone_judge(tn(), '#A3625A') or not all(tone_judge(x, '#A3625A') for x in (tn(('#46858C', '#56779B', '#A3625A', '#84709A')), tn(('#E06D53', '#56779B', '#5C8468', '#84709A')), tn(on=1), tn(off=.5), tn(knob='rgb(255,212,59)'), tn(pop='rgb(18,36,64)'), tn(bar=False))):
+        miss.append('S40 판정')
     lit = lambda *v: luma_judge([(i, x) for i, x in enumerate(v)])
     if [len(lit(120, 121, 3, 122, 121)), len(lit(60, 61, 30, 60, 61)), len(lit(60, 61, 130, 60, 61)), len(lit(90, 90, 30, 30, 30)), len(lit(60, 66, 73, 80, 74, 66, 60))] != [1, 1, 1, 1, 0]:
         miss.append('V02 검은 프레임·휘도 급변 판정')
