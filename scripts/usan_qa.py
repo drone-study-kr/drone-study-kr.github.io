@@ -35,6 +35,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import play_qa as PLAY, route_qa as ROUTE, view_qa as VIEW         # S37 재생 단추 · M05 길과 화살표 · S38 여러 화면
+import usan_human_qa as HUMAN                                    # B01~B07 사람과 말의 움직임
 import usan_engine_qa as EQA                                     # F01~F10 · G01~G15 · GUARD · 출고 전 V02
 import anti_clay_qa as W03                                       # 탈점토·모자이크 게이트. 점토 계산은 그 파일에만 있다
 
@@ -156,6 +157,14 @@ SPEC = {
     'A05': ('대항해시대 3D의 자막과 사건이 녹음이 말하는 시각에 뜸(0.5초 미만), 시각표와 녹음의 md5 일치', r'^A05'),
     'A06': ('첫 로드 → ▶ 1탭에 바로 소리(자동재생 제한을 켠 브라우저), 스피커 그림 = 실제 소리, 장면을 넘겨도 무음 재생 없음', r'^A06'),
     'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
+    # 사람과 말의 움직임: 재는 코드는 assets/usan-human/src/qa.js · ride-qa.js, 기준값은 scripts/usan_human_qa.py 의 LIMITS 와 RIDE
+    'B01': ('사람 접지: 디딘 발의 쌓인 미끄러짐 1.5cm · 땅 파고듦 2.5cm · 뜸 3cm 이하(scripts/usan_human_qa.py)', r'^B01'),
+    'B02': ('사람 연속성: 급점프 6cm 이하 · 관절 떨림 0 · 같은 시각이면 같은 자세(scripts/usan_human_qa.py)', r'^B02'),
+    'B03': ('무기와 말: 손과 자루 2cm · 골반과 안장 4cm · 발굽 미끄러짐 3cm 이하(scripts/usan_human_qa.py)', r'^B03'),
+    'B04': ('T-pose 0장 · 숫자가 아닌 자세 0 · 같은 위상으로 걷는 짝 10% 이하(scripts/usan_human_qa.py)', r'^B04'),
+    'B05': ('라이선스와 근거가 적히지 않은 3D 파일 0개(scripts/qa_rules/glb_licenses.json 또는 파일 옆 manifest.json)', r'^B05'),
+    'B06': ('사람 GLB 의 뼈 이름·계층·축·단위·쉬는 자세가 규격과 같고, 맞지 않으면 절차 모형으로 되돌아감(assets/usan-human/src/skeleton.js)', r'^B06'),
+    'B07': ('군중 100·300·500명의 한 장 시간. 실제 그래픽카드에서만 합격과 불합격을 가림(scripts/usan_human_qa.py --perf --hw-gpu)', r'^B07'),
     # 엔진 QA: 검사 코드와 기준값은 scripts/usan_engine_qa.py 에 있다(--tier). G 는 작품이 내보낸 3D 훅 자료가 있을 때만 판정한다
     'F01': ('FPS: PC 60·모바일 30의 95% 이상(scripts/usan_engine_qa.py)', r'^F01'),
     'F02': ('100ms 이상 멈칫: 30초에 경고 2·차단 6(scripts/usan_engine_qa.py)', r'^F02'),
@@ -3162,6 +3171,19 @@ async def zen_spec(pw, args, R, base, pg):
     put_find(R, tag, find)
 
 
+def human_static(R, root):
+    """B05 · B06. 라이선스 장부와 뼈대 규격. 파일만 본다"""
+    for no, sev, page, title, items in HUMAN.files(root):
+        R.add('규격', dict(red=RED, yel=YEL).get(sev, GRN), page, title, 'scripts/usan_human_qa.py --files', items)
+
+
+def human_spec(args, R, root):
+    """B01~B04 · B06. 대표 세 장면을 열어 뼈 행렬에서 잰다. --spec 은 사람 12명씩 앞부분만"""
+    if args.local and os.path.isdir(os.path.join(root, 'assets/usan-human')):
+        for no, sev, page, title, items in HUMAN.browse(root, chrome=args.chrome, quick=True):
+            R.add('규격', dict(red=RED, yel=YEL).get(sev, GRN), page, title, 'scripts/usan_human_qa.py', items)
+
+
 def zen_static(R, root):
     """S40. 승인한 편에만 붙고, 두 파일을 같은 ?v= 로 함께 부르며, 숨는 시간은 hud-config.json 한 곳에 있다"""
     bad = []
@@ -5499,9 +5521,11 @@ def run(args):
         film_voice_static(R, root)
         custom_static(R, root)
         zen_static(R, root)
+        human_static(R, root)
         films_static(R, root)
         corner_static(R, root)
         engine_static(R, root)
+        human_spec(args, R, root)
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
         asyncio.run(fpv_spec(args, R, base, root))
@@ -5546,6 +5570,7 @@ def run(args):
         film_voice_static(R, root)
         custom_static(R, root)
         zen_static(R, root)
+        human_static(R, root)
         films_static(R, root)
         corner_static(R, root)
         engine_static(R, root)
@@ -5783,7 +5808,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     lf = 'var LFT=CL?{coast:1.00010,bord:1.00011,arc:1.0}:{coast:%s,bord:%s,arc:1.0032};'
     if not lift_bad(lf % ('1.0016', '1.0012')) or lift_bad(lf % ('1.0001', '1.0001')):
         miss.append('M06 선 높이')
-    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('S38 판정', VIEW.selftest())) if not ok]
+    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('S38 판정', VIEW.selftest()), ('B01~B05 판정', HUMAN.selftest())) if not ok]
     if clean:
         miss.append('정상 페이지 오탐 %d' % len(clean))
     shutil.rmtree(d, ignore_errors=True)

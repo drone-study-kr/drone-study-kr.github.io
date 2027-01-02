@@ -32,6 +32,13 @@
     "A04": "e422b62d468a0199",
     "A05": "8ea5a2b4e52f40d0",
     "A06": "b35fbbdedb94a090",
+    "B01": "e82c9eaece64bd77",
+    "B02": "88308c2272aac43a",
+    "B03": "db766ebce92d042a",
+    "B04": "1e05a4cb56ba8d97",
+    "B05": "93b1c6003c1b2c72",
+    "B06": "243b6d9f2c5a56b1",
+    "B07": "d3a3c6df21de82ae",
     "C01": "2ef0a5ed15948860",
     "E01": "b935707204941724",
     "E02": "ea0f33c26238fc75",
@@ -133,7 +140,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "24c0daa57fe00257fed3fe7dd17c3af072fd891760d90be6f9cf06309cacd04b"
+   "sha": "a3dd11550069c785b747ec7d21934405048f3cd092e1922d37aa396ae93e8762"
   },
   "engine.consts": {
    "kind": "consts",
@@ -370,6 +377,13 @@
     "A04": "5567ac98251d2da8",
     "A05": "4e8ee8f5291038c0",
     "A06": "da8c9ac1d3a1405d",
+    "B01": "46c8b593c75751cb",
+    "B02": "0bfd92c0f86ed361",
+    "B03": "c3c879dd639722b8",
+    "B04": "ad237bf375a7ec78",
+    "B05": "7068a3a395861fa8",
+    "B06": "519e666cdb7b9ea5",
+    "B07": "e2da0e8839c8496a",
     "C01": "eb0408306201e5e2",
     "F01": "1baa5b9ff3c3c077",
     "F02": "89044cbf4501f75a",
@@ -469,13 +483,13 @@
     "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "2c27522f888c13ef62c76a15083173f175ac35ba58125e47f76513bceaa35922"
+   "sha": "06e97c4ac62ef5bccbc2d36ac1bf63faa19b965ebda1923430d30ea1e12dc8b7"
   }
  },
- "blocks_sha": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+ "blocks_sha": "0a9db882211b8ba419c01dd65bbe67e8225062afebcadb521495f2a46a67e74e",
  "files": {
-  "CLAUDE.md": "1351a7c1cfd16c73ae81b83a260cc924c4ef05a5421fc871f719741d79c3dc85",
-  "scripts/usan_qa.py": "cbcac341d91aca9c6b3768c477ec463bd5dc18241c6b897b75406af4ea53e576"
+  "CLAUDE.md": "45f98e8ad80056b352f7f646f764b7c7196a773640483b1d0883709636f6fbf2",
+  "scripts/usan_qa.py": "8a474f43d103c2d75d2c0f7384664851aaa3cb4ee6ca431d6aa27001fa623937"
  },
  "history": [
   {
@@ -947,8 +961,101 @@
    "new": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
    "prev": "23979899a74e7d84344d31ae53648ac25207ba0c2f8486be414691692769a87c",
    "reason": "F01·F02·F05: 그래픽카드 없는 서버의 값은 참고(🟡)로만, 합격·불합격은 실제 GPU·실기기에서만 (2027-01-02 11:40 사람이 승인)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 12:58:52 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "B01",
+     "kind": "added",
+     "text": "규칙 B01 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B02",
+     "kind": "added",
+     "text": "규칙 B02 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B03",
+     "kind": "added",
+     "text": "규칙 B03 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B04",
+     "kind": "added",
+     "text": "규칙 B04 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B05",
+     "kind": "added",
+     "text": "규칙 B05 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B06",
+     "kind": "added",
+     "text": "규칙 B06 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B07",
+     "kind": "added",
+     "text": "규칙 B07 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B01",
+     "kind": "added",
+     "text": "규칙 B01 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B02",
+     "kind": "added",
+     "text": "규칙 B02 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B03",
+     "kind": "added",
+     "text": "규칙 B03 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B04",
+     "kind": "added",
+     "text": "규칙 B04 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B05",
+     "kind": "added",
+     "text": "규칙 B05 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B06",
+     "kind": "added",
+     "text": "규칙 B06 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B07",
+     "kind": "added",
+     "text": "규칙 B07 추가"
+    }
+   ],
+   "new": "0a9db882211b8ba419c01dd65bbe67e8225062afebcadb521495f2a46a67e74e",
+   "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+   "reason": "사람과 말의 움직임 규격 B01~B07 추가(가지 feat/usan-glb-character-system). 사용자가 2027-01-02 11:39 대화에서 CLAUDE.md 와 공통 QA 편입을 지시"
   }
  ],
- "updated_at": "2027-01-02 11:42:42 KST",
+ "updated_at": "2027-01-02 12:58:52 KST",
  "version": 1
 }
