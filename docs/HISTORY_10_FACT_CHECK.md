@@ -14,6 +14,7 @@
 | 3. 흑사병의 길 1338~1377 | 8 | 20 | 2 | 33 | 5 |
 | 4. 바이킹의 바닷길 — 린디스판에서 빈란드까지 | 8 | 28 | 2 | 40 | 4 |
 | 5. 오스만 제국의 길 — 쇠귀트에서 빈까지 | 9 | 29 | 2 | 25 | 4 |
+| 6. 페르시아 전쟁 — 사르디스에서 세스토스까지 | 8 | 29 | 4 | 29 | 4 |
 
 ## 1. 한니발 전쟁 — 알프스에서 자마까지 · Hannibal’s War — From the Alps to Zama · ハンニバル戦争 — アルプスからザマまで · 漢尼拔戰爭 — 從阿爾卑斯山到扎馬 · 汉尼拔战争 — 从阿尔卑斯山到扎马
 
@@ -460,3 +461,90 @@
 11. 우산노트 세계 12대 해전(레판토) <https://usannote.com/museum/naval-battles-12-3d.html> — 기존 편과 같은 값
 12. J. Stoye, The Siege of Vienna (1964) — 문헌
 13. J. Chevallier, August Zang and the French Croissant (2009) — 문헌
+
+## 6. 페르시아 전쟁 — 사르디스에서 세스토스까지 · The Persian Wars — From Sardis to Sestos · ペルシア戦争 — サルディスからセストスまで · 波希戰爭 — 從薩第斯到塞斯托斯 · 希波战争 — 从萨迪斯到塞斯托斯
+
+### 수정 · Corrections
+
+**6-1** [1] [3]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 전령이 마라톤에서 아테네까지 달려 승리를 알리고 숨졌다. | 헤로도토스에는 이 이야기가 없다. 그가 적은 것은 싸움 전에 페이디피데스가 도움을 청하러 아테네에서 스파르타까지 달린 일이다. |
+| English | A runner brought news of victory from Marathon to Athens and died. | Herodotus does not tell this story. He records Pheidippides running from Athens to Sparta to ask for help before the battle. |
+| 日本語 | 伝令がマラトンからアテナイまで走り、勝利を伝えて息絶えた。 | ヘロドトスにこの話はない。彼が記したのは、戦いの前にフェイディッピデスが援軍を求めてアテナイからスパルタへ走ったことである。 |
+| 繁體中文 | 信使從馬拉松跑到雅典報捷後力竭而死。 | 希羅多德並無此記載。他記錄的是戰前斐迪庇第斯自雅典奔赴斯巴達求援。 |
+| 简体中文 | 信使从马拉松跑到雅典报捷后力竭而死。 | 希罗多德并无此记载。他记录的是战前斐迪庇第斯自雅典奔赴斯巴达求援。 |
+
+**6-2** [추정] [4] [1]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 테르모필레를 지킨 것은 스파르타인 300명뿐이었다. | 처음에는 여러 도시에서 온 약 7,000명이 있었다. 마지막 날에도 테스피아이 사람 약 700명과 테베 사람이 남아 있었다. |
+| English | Only 300 Spartans defended Thermopylae. | About 7,000 men from many cities stood there at first. Some 700 Thespians and a body of Thebans were still present on the last day. |
+| 日本語 | テルモピュライを守ったのはスパルタ人300人だけだった。 | 初めは諸都市の約7,000人がいた。最後の日にもテスピアイ人約700人とテーバイ人が残っていた。 |
+| 繁體中文 | 守衛溫泉關的只有300名斯巴達人。 | 起初有來自各城邦的約7,000人。最後一日仍有約700名特斯皮亞人與底比斯人留守。 |
+| 简体中文 | 守卫温泉关的只有300名斯巴达人。 | 起初有来自各城邦的约7,000人。最后一日仍有约700名特斯皮亚人与底比斯人留守。 |
+
+**6-3** [추정] [5] [4] [6]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 크세르크세스의 군대는 백만 명이 넘었다. | 헤로도토스의 1,700,000명은 먹일 수도 움직일 수도 없는 수다. 현대 추정은 대체로 120,000~300,000명 사이다. |
+| English | Xerxes led more than a million men. | Herodotus’ 1,700,000 could not have been fed or moved. Modern estimates mostly fall between 120,000 and 300,000. |
+| 日本語 | クセルクセスの軍は百万人を超えた。 | ヘロドトスの1,700,000人は養うことも動かすこともできない数である。現代の推定はおおむね120,000〜300,000人である。 |
+| 繁體中文 | 薛西斯的軍隊超過百萬。 | 希羅多德所記1,700,000人在補給與調度上均無可能。現代估計多在120,000~300,000人之間。 |
+| 简体中文 | 薛西斯的军队超过百万。 | 希罗多德所记1,700,000人在补给与调度上均无可能。现代估计多在120,000~300,000人之间。 |
+
+**6-4** [1] [8]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 살라미스에서 지자 페르시아군은 그리스에서 모두 물러났다. | 왕은 돌아갔지만 마르도니오스의 군대는 테살리아에 남았고, 이듬해 아테네를 다시 차지했다. 땅에서의 싸움은 플라타이아이에서 끝났다. |
+| English | After Salamis the Persians withdrew from Greece entirely. | The king went home, but Mardonius’ army stayed in Thessaly and occupied Athens again the next year. The land war ended at Plataea. |
+| 日本語 | サラミスで敗れるとペルシア軍はギリシアから全て退いた。 | 王は帰ったが、マルドニオスの軍はテッサリアに残り、翌年アテナイを再び占領した。陸の戦いはプラタイアイで終わった。 |
+| 繁體中文 | 薩拉米斯戰敗後，波斯軍全數撤離希臘。 | 國王雖返回，馬鐸尼斯的軍隊仍留在色薩利，翌年再度占領雅典。陸戰至普拉提亞方告結束。 |
+| 简体中文 | 萨拉米斯战败后，波斯军全数撤离希腊。 | 国王虽返回，马铎尼斯的军队仍留在色萨利，翌年再度占领雅典。陆战至普拉提亚方告结束。 |
+
+### [추정] · Estimated
+
+| 종류 | 항목 (ko / en / ja / zh-TW / zh-CN) | 값 | 출처 |
+|---|---|---|---|
+| 위치 | 미칼레 / Mycale / ミュカレ / 米卡勒 / 米卡勒 | 27.13, 37.66 | [1] |
+| 경로 | 이오니아·아테네 군대 / Ionians and Athenians / イオニア・アテナイ軍 / 愛奧尼亞與雅典軍 / 爱奥尼亚与雅典军 | 에페소스 → 사르디스 | [1] |
+| 수치 | 이오니아 함대(헤로도토스) / Ionian fleet (Herodotus) / イオニア艦隊(ヘロドトス) / 愛奧尼亞艦隊（希羅多德） / 爱奥尼亚舰队（希罗多德） | 353척 | [1] |
+| 수치 | 페르시아 편 함대(헤로도토스) / Persian fleet (Herodotus) / ペルシア側の艦隊(ヘロドトス) / 波斯艦隊（希羅多德） / 波斯舰队（希罗多德） | 600척 | [1] |
+| 경로 | 페르시아 함대 / Persian fleet / ペルシア艦隊 / 波斯艦隊 / 波斯舰队 | 티레 → 라데섬 앞바다 | [1] |
+| 연대 | 마라톤 / Marathon / マラトン / 馬拉松 / 马拉松 | BC 490.9 | [2] |
+| 수치 | 아테네와 플라타이아이군 / Athenians and Plataeans / アテナイ・プラタイアイ軍 / 雅典與普拉提亞軍 / 雅典与普拉提亚军 | 10,000명 | [2] |
+| 수치 | 죽은 페르시아군(헤로도토스) / Persian dead (Herodotus) / ペルシア軍の戦死者(ヘロドトス) / 波斯陣亡者（希羅多德） / 波斯阵亡者（希罗多德） | 6,400명 | [1] |
+| 경로 | 전령 페이디피데스 / The runner Pheidippides / 伝令フェイディッピデス / 信使斐迪庇第斯 / 信使斐迪庇第斯 | 아테네 → 스파르타 | [1] |
+| 경로 | 아테네군 / Athenian army / アテナイ軍 / 雅典軍 / 雅典军 | 아테네 → 마라톤 | [1] |
+| 수치 | 보병(헤로도토스, 부풀린 수) / Infantry (Herodotus, inflated) / 歩兵(ヘロドトス、誇張) / 步兵（希羅多德，誇大） / 步兵（希罗多德，夸大） | 1,700,000명 | [1] |
+| 수치 | 보병(현대 추정) / Infantry (modern estimates) / 歩兵(現代の推定) / 步兵（現代估計） / 步兵（现代估计） | 120,000~300,000명 | [4] [6] |
+| 경로 | 크세르크세스의 육군 / Xerxes’ army / クセルクセスの陸軍 / 薛西斯的陸軍 / 薛西斯的陆军 | 세스토스 → 테르메 | [1] |
+| 연대 | 테르모필레 / Thermopylae / テルモピュライ / 溫泉關 / 温泉关 | BC 480.8 | [4] |
+| 연대 | 아르테미시온 / Artemisium / アルテミシオン / 阿爾忒米西翁 / 阿尔忒弥西翁 | BC 480.8 | [1] |
+| 수치 | 고개를 지킨 그리스군 / Greeks holding the pass / 峠を守ったギリシア軍 / 守關的希臘軍 / 守关的希腊军 | 7,000명 | [4] |
+| 경로 | 크세르크세스의 육군 / Xerxes’ army / クセルクセスの陸軍 / 薛西斯的陸軍 / 薛西斯的陆军 | 테르메 → 테르모필레 | [1] |
+| 경로 | 그리스 연합 육군 / Greek allied army / ギリシア連合陸軍 / 希臘聯合陸軍 / 希腊联合陆军 | 코린토스 지협 → 테르모필레 | [1] |
+| 경로 | 그리스 연합 함대 / Greek allied fleet / ギリシア連合艦隊 / 希臘聯合艦隊 / 希腊联合舰队 | 아이기나 → 아르테미시온 | [1] |
+| 연대 | 살라미스 해협 / Strait of Salamis / サラミス海峡 / 薩拉米斯海峽 / 萨拉米斯海峡 | BC 480.9 | [1] |
+| 수치 | 그리스 함대 / Greek fleet / ギリシア艦隊 / 希臘艦隊 / 希腊舰队 | 370척 | [7] |
+| 수치 | 페르시아 함대(현대 추정) / Persian fleet (modern estimates) / ペルシア艦隊(現代の推定) / 波斯艦隊（現代估計） / 波斯舰队（现代估计） | 600~800척 | [7] |
+| 경로 | 페르시아 함대 / Persian fleet / ペルシア艦隊 / 波斯艦隊 / 波斯舰队 | 아르테미시온 → 팔레론 | [1] |
+| 경로 | 그리스 연합 함대 / Greek allied fleet / ギリシア連合艦隊 / 希臘聯合艦隊 / 希腊联合舰队 | 아이기나 → 살라미스 해협 | [1] |
+| 연대 | 플라타이아이 / Plataea / プラタイアイ / 普拉提亞 / 普拉提亚 | BC 479.8 | [1] |
+| 연대 | 미칼레 / Mycale / ミュカレ / 米卡勒 / 米卡勒 | BC 479.8 | [1] |
+| 수치 | 그리스군(헤로도토스) / Greek army (Herodotus) / ギリシア軍(ヘロドトス) / 希臘軍（希羅多德） / 希腊军（希罗多德） | 110,000명 | [1] |
+
+### 출처 · Sources
+
+1. Herodotus, Histories 5.97–105, 6.6–20, 6.94–120, 7.22–60, 7.184–239, 8.1–96, 9.1–121 — 문헌
+2. P. Krentz, The Battle of Marathon (2010); 병력 10,000명은 후대 기록 — 문헌
+3. Plutarch, Moralia 347C; Lucian, Pro lapsu 3 — 문헌
+4. History Today, The Puzzles of Thermopylae <https://historytoday.com/node/54555> — 웹 확인
+5. Encyclopaedia Iranica, Herodotus vii. Xerxes according to Herodotus <https://iranicaonline.org/articles/herodotus-vii> — 웹 확인
+6. 페르시아군 현대 추정치를 모은 글 <https://www.worldatlas.com/ancient-world/the-real-history-behind-the-battle-of-thermopylae.html> — 웹 확인
+7. 우산노트 세계 12대 해전(살라미스) <https://usannote.com/museum/naval-battles-12-3d.html> — 기존 편과 같은 값
+8. 우산노트 지구 타임머신(기원전 480~479년) <https://usannote.com/museum/earth-time-machine-3d.html> — 기존 편과 같은 값
