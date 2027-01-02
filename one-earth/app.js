@@ -53,7 +53,7 @@
     BESIDE = { empire: 'her-statue-of-liberty', lotte: 'geunjeong' }; ORDER = ORDER.concat(MODERN);
   function thumb(m) { return MODERN.indexOf(m) < 0 ? '../museum-lobby/img/ex-' + m + '.webp' : 'img/ex-' + m + '.webp?v=1'; }
 
-  var items = [], by = {}, LAND = {}, text = {}, V = '?v=7';
+  var items = [], by = {}, LAND = {}, text = {}, V = '?v=8';
   function get(f) { return fetch('data/' + f + V).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }); }
   function need(i) { return text[i] ? Promise.resolve() : get('text-' + LANGS[i] + '.json').then(function (x) { text[i] = x; }); }
   function T4(x) { return text[li][x.id]; } function land(c) { return (SPECIAL[c] || LAND[c].n)[li]; }

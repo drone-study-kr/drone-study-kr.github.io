@@ -1,5 +1,5 @@
 {
- "_": "근현대 랜드마크 12점(모형 assets/monuments/aaa/usn-aaa-sites-modern.js). 이번에 처음 적은 글이라 공개 전에 사람이 확인한다. 글의 차례는 ko, en, ja, zh-TW, zh-CN. year 는 타임랩스에서 나타나는 해이고, 케네디 39A 는 준공이 아니라 아폴로 11호를 쏜 해다",
+ "_": "근현대 랜드마크 12점(모형 assets/monuments/aaa/usn-aaa-sites-modern.js). 글은 사람이 2027-01-02에 확인했다. 글의 차례는 ko, en, ja, zh-TW, zh-CN. year 는 타임랩스에서 나타나는 해이고, 케네디 39A 는 준공이 아니라 아폴로 11호를 쏜 해다",
  "items": [
   {"id": "suez", "lat": 30.8282, "lon": 32.3176, "year": 1869, "certainty": "approx", "source": "https://en.wikipedia.org/wiki/Suez_Canal",
    "t": ["수에즈 운하", "Suez Canal", "スエズ運河", "蘇伊士運河", "苏伊士运河"],
