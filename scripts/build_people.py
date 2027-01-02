@@ -139,6 +139,13 @@ ALIAS = {
     'truman': ['트루먼', 'Truman', 'トルーマン', '杜魯門', '杜鲁门'],
 }
 
+# 이름이 들어 있어도 그 사람이 아닌 말: 같은 이름의 다른 사람, 지명, 법전. 팝업과 네임택이 건너뛴다
+NOT = {
+    'baldwin1': ['플랑드르의 보두앵', 'Baldwin of Flanders', 'フランドルのボードゥアン', '佛蘭德的鮑德溫', '佛兰德的鲍德温'],
+    'magellan': ['마젤란 해협', 'Strait of Magellan|Magellan Strait|Magellan’s Strait', 'マゼラン海峡', '麥哲倫海峽', '麦哲伦海峡'],
+    'theodosius': ['테오도시우스 법전', 'Code of Theodosius', 'テオドシウス法典', '狄奧多西法典', '狄奥多西法典'],
+}
+
 
 def load(p):
     with open(os.path.join(ROOT, p), encoding='utf-8') as f: return json.load(f)
@@ -152,7 +159,7 @@ def strs(x):
         for v in x: yield from strs(v)
 
 
-def alias(k): return [[x for x in c.split('|') if x] for c in ALIAS[k]] if k in ALIAS else [[], [], [], [], []]
+def alias(k, D=None): return [[x for x in c.split('|') if x] for c in (D or ALIAS)[k]] if k in (D or ALIAS) else [[], [], [], [], []]
 
 
 def build():
@@ -174,7 +181,8 @@ def build():
     for k, e in P.items():
         a = alias(k)
         if any(a): e['a'] = a
-    return dict(_='scripts/build_people.py 가 만든다. 손으로 고치지 않는다. people: n 이름 · r 직함과 때 · a 다른 표기 · k 그림의 종류(im 상상화 · old 옛 초상을 다듬은 것 · own 도안) · w 나오는 편 · v 그림의 ?v=. works: p 지도 · v 3D 영상 · t 제목 · s 장면(s 번호 · y 때 · t 제목 · f 사람) · x 다른 편에서 온 이름. 글의 차례는 ko, en, ja, zh-TW, zh-CN', people=P, works=W)
+        if k in NOT: e['b'] = alias(k, NOT)
+    return dict(_='scripts/build_people.py 가 만든다. 손으로 고치지 않는다. people: n 이름 · r 직함과 때 · a 다른 표기 · b 그 사람이 아닌 말 · k 그림의 종류(im 상상화 · old 옛 초상을 다듬은 것 · own 도안) · w 나오는 편 · v 그림의 ?v=. works: p 지도 · v 3D 영상 · t 제목 · s 장면(s 번호 · y 때 · t 제목 · f 사람) · x 다른 편에서 온 이름. 글의 차례는 ko, en, ja, zh-TW, zh-CN', people=P, works=W)
 
 
 def texts(w):
@@ -206,6 +214,11 @@ def hits(t, n, i, own):
     return c
 
 
+def mask(t, L):
+    for x in L: t = t.replace(x, '＿')
+    return t
+
+
 def count(P, W):
     """(편, 사람, 지도|영상) → 언어마다 이름이 나온 수"""
     R = {}
@@ -213,7 +226,8 @@ def count(P, W):
         T = texts(w)
         for k in [k for k, e in P.items() if w in e['w']] + CROSS.get(w, []):
             e = P[k]
-            for m, t in T.items(): R[w, k, m] = [sum(hits(t[i], n, i, (NUM.search(e['n'][i]) or [0, ''])[1]) for n in [e['n'][i]] + (e['a'][i] if 'a' in e else [])) for i in range(5)]
+            if 'b' in e: T_ = {m: [mask(t[i], e['b'][i]) for i in range(5)] for m, t in T.items()}
+            for m, t in (T_ if 'b' in e else T).items(): R[w, k, m] = [sum(hits(t[i], n, i, (NUM.search(e['n'][i]) or [0, ''])[1]) for n in [e['n'][i]] + (e['a'][i] if 'a' in e else [])) for i in range(5)]
     return R
 
 

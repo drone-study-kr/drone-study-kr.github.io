@@ -48,7 +48,7 @@ function url(x,n){ var l=LG[li()]; return ROOT+x.p+'.html?scene='+n+(l==='ko'?''
 function scenes(k){ var L=[]; Object.keys(W).forEach(function(q){ W[q].s.forEach(function(s){ if(s.f.indexOf(k)>=0) L.push([W[q],s]); }); }); return L; }
 function card(k){ var e=P[k], i, go=scenes(k).filter(function(x){ return x[0].p!==SLUG; }).map(function(x){ return { get h(){ return url(x[0],x[1].s); }, t:LG.map(function(l,i){ return x[0].t[i]+' · '+x[1].y[i]+' · '+x[1].t[i]+' →'; }) }; });
   var here=scenes(k).filter(function(x){ return x[0].p===SLUG; }).map(function(x){ return x[1]; });
-  return { who:1, find:!!work&&(e.w.indexOf(work.id)>=0||(work.x||[]).indexOf(k)>=0), n:e.n, a:e.a, y:e.r, t:LG.map(function(l,i){ return here.map(function(s){ return s.y[i]+' · '+s.t[i]; }).join('\n'); }), src:src(k,512), note:TX['n'+e.k], go:go }; }
+  return { who:1, find:!!work&&(e.w.indexOf(work.id)>=0||(work.x||[]).indexOf(k)>=0), n:e.n, a:e.a, b:e.b, y:e.r, t:LG.map(function(l,i){ return here.map(function(s){ return s.y[i]+' · '+s.t[i]; }).join('\n'); }), src:src(k,512), note:TX['n'+e.k], go:go }; }
 function open(k,from,y){ var id='p:'+k; if(!P||!P[k]) return false; if(!w.USN_HERITAGE||!USN_HERITAGE.open(id,from,y)){ setTimeout(function(){ if(w.USN_HERITAGE) USN_HERITAGE.open(id,from,y); },700); } return true; }
 function hand(){ if(!w.USN_HERITAGE||!USN_HERITAGE.add){ setTimeout(hand,200); return; } var m={}; Object.keys(P).forEach(function(k){ m['p:'+k]=card(k); }); USN_HERITAGE.add(m); }
 /* 지도의 '이 장면의 위인' 카드도 누르면 크게 본다. 카드는 엔진(core-v3.js)이 그린 그대로 두고 누르는 것만 맡는다 */

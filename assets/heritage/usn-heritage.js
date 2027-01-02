@@ -24,13 +24,13 @@ function T(k){ return TX[k][li()]; }
 /* ═ 이름 찾기 ═ */
 /* 짧거나 다른 뜻으로도 쓰이는 이름은 그 편에서만 찾는다 */
 var ONLY={jiaozi:/money-power|earth-time-machine/,jikji:/100-inventions|earth-time-machine|history/,ziggurat:/world-civ|bible|alexander|earth-time-machine|lost-cities/,'oracle-bone':/world-civ|100-inventions|earth-time-machine/,cuneiform:/world-civ|100-inventions|earth-time-machine/,florin:/money-power/,'shang-ding':/world-civ/};
-function index(){ var i=li(), L=[]; if(!DATA) return; Object.keys(DATA).forEach(function(id){ if(ONLY[id]&&!ONLY[id].test(SLUG)) return; var e=DATA[id]; if(e.who&&!e.find) return; [e.n[i]].concat(e.a?e.a[i]:[]).forEach(function(s){ if(s&&s.length>1) L.push([s,id]); }); }); L.sort(function(a,b){ return b[0].length-a[0].length; }); names=L; names.li=i; }
+function index(){ var i=li(), L=[]; if(!DATA) return; Object.keys(DATA).forEach(function(id){ if(ONLY[id]&&!ONLY[id].test(SLUG)) return; var e=DATA[id]; if(e.who&&!e.find) return; [e.n[i]].concat(e.a?e.a[i]:[]).forEach(function(s){ if(s&&s.length>1) L.push([s,id]); }); if(e.b) e.b[i].forEach(function(s){ L.push([s,'']); }); }); L.sort(function(a,b){ return b[0].length-a[0].length; }); names=L; names.li=i; }
 /* 낱말 가운데에서 잘라 찾지 않는다: 한국어는 앞 글자가 한글이면, 영어는 앞뒤가 글자면 다른 낱말이다(순'교자', 'caravel'la) */
 function edge(s,a,b,i){ if(i===0) return !/[가-힣]/.test(s.charAt(a-1)); if(i===1) return !/[A-Za-zÀ-ɏ]/.test(s.charAt(a-1))&&!/[A-Za-zÀ-ɏ]/.test(s.charAt(b)); return true; }
 /* 사람 이름은 더 좁게 본다: 다른 낱말의 일부('위만'조선, '스미스'소니언)와 같은 이름의 다른 사람(알렉시오스 '4세')은 그 사람이 아니다. scripts/build_people.py 의 hits() 와 같은 규칙 */
 var NUM=/^\s?(\d+세|\d+世|[IVX]+(?![A-Za-z])|[一二三四五六七八九十]+世)/, NUMIN=/(\d+세|\d+世|[IVX]+(?![A-Za-z])|[一二三四五六七八九十]+世)/;
 function whose(s,b,i,e){ if(!e.who) return true; if(i===0&&/[가-힣]/.test(s.charAt(b))&&'은는이가을를의에와과도로만께여였라처부까'.indexOf(s.charAt(b))<0) return false; var m=NUM.exec(s.slice(b,b+8)); return !m||m[1]===(NUMIN.exec(e.n[i])||[])[1]; }
-function spots(s){ var out=[], i=names.li; for(var k=0;k<names.length;k++){ var n=names[k][0], a=-1; while((a=s.indexOf(n,a+1))>=0){ var b=a+n.length; if(!edge(s,a,b,i)||!whose(s,b,i,DATA[names[k][1]])) continue; if(out.some(function(o){ return a<o[1]&&b>o[0]; })) continue; out.push([a,b,names[k][1]]); } } return out; }
+function spots(s){ var out=[], i=names.li; for(var k=0;k<names.length;k++){ var n=names[k][0], a=-1; while((a=s.indexOf(n,a+1))>=0){ var b=a+n.length; if(names[k][1]&&(!edge(s,a,b,i)||!whose(s,b,i,DATA[names[k][1]]))) continue; if(out.some(function(o){ return a<o[1]&&b>o[0]; })) continue; out.push([a,b,names[k][1]]); } } return out.filter(function(o){ return o[2]; }); }   /* 번호가 빈 것은 그 사람이 아닌 말(마젤란 해협)이 차지한 자리 */
 var ZONE='#gvCap .gv-cap-line,#speechBar.on .sbl,#speechBar.on .sbc,.side :is(.ctitle,.lede,.pts li,.exam p,.link),#uwb .uwb-chip .uwb-t,#uwb .uwb-chip .uwb-body,html[data-usn="stardust-3d"] #cap';
 function zones(){ var L=[].slice.call(d.querySelectorAll(ZONE)), s=w.MuseumHud&&w.MuseumHud.strip; if(s&&s.on()) L.push(s.line); return L; }
 var found=[], sig='';
