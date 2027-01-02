@@ -141,6 +141,7 @@
 | 대표 그림 | 이전 그림을 `_backup/`에 보관 |
 | `assets/monuments/data/`, `assets/wordbook/`의 유적·유물 글, 모형 파일 | `python3 scripts/build_heritage.py`로 유물 팝업 자료를 다시 만든다(S34). 모형을 고쳤으면 `--render`도 |
 | `assets/theme-map.json`의 작품 목록, 홈 카드의 제목 | `python3 scripts/build_next.py`로 다음 추천작 목록을 다시 만든다(S36) |
+| `assets/sfx/`의 원본, `assets/usan-audio/manifest.json` | `python3 scripts/build_sfx.py`(A07) |
 | 저장하거나 수집하는 정보 | `privacy.html` 5개국어 문장을 먼저 |
 
 자동 숨김 시간은 `assets/hud-config.json`에서만 바꾸고 편마다 따로 덧붙이지 않는다. 로딩 화면(`assets/usannote-loader.js`)은 영구 잠금이라 바꾸지 않는다(3장).
@@ -199,7 +200,7 @@
 | M | 지도 위의 배, 병사, 유적, 이동 경로, 해안선, 병사 대열 | 01~07 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. M05는 `python3 scripts/route_qa.py --only <파일 이름>`, `--timeline`(좌표)과 `--spec`에도 들어 있다. M06은 `--timeline`과 `--spec`에 들어 있다. M07은 `python3 scripts/troop_qa.py --only <파일 이름>`, `--data`(코드만, 1초)와 `--spec`에도 들어 있다 |
 | S | 화면 조작과 배치 | 01~40 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09~S11·S14~S22·S30·S31과 서명 고정(H04), 대표 작품의 S11·S14·S16·S18·S19·H04, 홈의 S11·S14·S18, 대항해시대 3D의 S13, 3D 영상 9편의 S12·S25, 홈·한국사 지도·대표 작품의 S23, 홈·지도·대표 작품의 S24, 홈의 S26, 사이트 전체의 S28·S32, 전편의 S29, FPV가 있는 지도의 S39는 `--spec`에도 들어 있다. 지도 전편과 대표 작품의 S33~S36도 같다. S29의 주소만 볼 때는 `node scripts/test_ask.js`. S37은 `python3 scripts/play_qa.py --only <파일 이름>`, `--spec`에는 편마다 네 장면씩 들어 있다. S38은 `python3 scripts/view_qa.py --only <파일 이름>`, `--spec`에는 홈과 대표 3편이 들어 있다. S40은 `--only exploration-map`, `--only roman-empire-map`과 `--spec`에 들어 있다 |
 | T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~09 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T09는 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
-| A | 해설, 낭독, 자막 | 01~06 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
+| A | 해설, 낭독, 자막, 효과음 | 01~07 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only`. A07은 `python3 scripts/build_sfx.py --check`이고 `--spec`에도 들어 있다 |
 | V | 연속 프레임(검은 프레임, 휘도 급변) | 02 | `python3 scripts/usan_qa.py --local --only exploration-map`. `--spec`에도 들어 있다 |
 | B | 사람과 말의 움직임, 3D 파일 라이선스 | 01~07 | `python3 scripts/usan_human_qa.py`. 라이선스와 뼈대만 볼 때는 `--files`(1초). `--spec`에도 들어 있다. B07은 실제 그래픽카드에서 `--perf --hw-gpu` |
 | W | 탈점토 화질 | 03 | `python3 scripts/anti_clay_qa.py --only <파일 이름>` |
@@ -267,6 +268,7 @@
 | A04 | 지도의 자막, 명언, 사건 단계는 `audio.currentTime` 하나(`USN.clock`)만 따른다. 해설에 맞출 것을 `setTimeout`으로 예약하지 않는다. 명언은 그 말이 시작한 뒤 0.2초 안에 뜬다(1.25배속에서 확인). 녹음에 없는 명언은 그 인물이나 장소를 말하는 문장에 맞춘다. 3D 영상도 나레이션이 나오는 동안에는 `assets/usannote-3d/player.js`의 `__U3D_CLOCK`(= `audio.currentTime`)을 시계로 쓴다 |
 | A05 | 대항해시대 3D의 자막과 사건은 녹음이 그 문장을 말하는 시각에 뜬다. 시각은 `discovery-timeline-v2*.json`의 사건마다 `say`(문장의 시작과 끝, 장이 시작한 때부터 잰 초)와 `at`(사건이 시작하는 초)에 둔다. 비율(`w`)로 나누지 않는다. 일본어와 중국어는 한국어 녹음을 쓰므로 한국어와 시각이 같다. 녹음을 바꾸면 `say`, `at`, `voice.md5`를 다섯 파일 모두 함께 고치고, `discovery-3d.html`의 `TLFILE`에 적힌 `?v=`를 올린다 |
 | A06 | 🔴 첫 로드 → `▶` 1탭만으로 소리가 난다: 녹음이 있는 지도와 3D 영상에서 `paused === false`, `muted === false`, `volume > 0`, `currentTime` 증가. `play()`와 음소거 풀기는 누른 그 `click` 안에서 바로 부르고 `await`나 `setTimeout` 뒤로 미루지 않는다. 스피커 그림은 실제로 소리가 날 수 있을 때만 켜짐이다: 누르기 전, 브라우저가 막았을 때, 녹음이 없는 편은 음소거 그림이고, `탭하여 소리 켜기` 안내는 한 번만 띄운다. 소리를 켠 채 장면을 넘겨도 소리 없이 재생되지 않는다. 지도는 `assets/core-v3.js`의 `uxAudioManner`(`USAN_SOUND`), 3D 영상은 `assets/usannote-3d/player.js`, `AudioContext` 깨우기는 `assets/usannote-audio-guard.js` 한 곳에서만 바꾼다. 검사는 자동재생 제한을 켠 브라우저에서 한다 |
+| A07 | 효과음과 배경 음악은 녹음 파일만 쓴다(`assets/usan-audio/`, 2027-01-02 확정). 원본은 `assets/sfx/<ID>.flac`·`.wav` 한 곳이고 작품은 ID로만 부른다(사본 0, 파일 주소를 직접 적은 곳 0). 엔진에 소리를 만들어 내는 코드 0건. 원본의 크기는 `trimDb`로 모두 -20 LUFS에 맞추고, 효과음 기본 음량은 `defaultGain` 0.2(2027-01-02 사람이 듣고 확정), 배경 음악은 음원이 들어올 때까지 `defaultGainBgm` 0.013이다. 해설 중 덕킹 -10 dB(0.4초에 내려가고 3초에 복귀)와 2~4 kHz -3~-6 dB, 하이패스 20~45 Hz. 확정 17종, CC0 실녹음 대기 4종(합성 금지, 출처 필수), 배경 음악 6종의 ID가 `manifest.json`에 있고, 파일이 없는 칸은 요청 없이 건너뛴다. 원본을 넣거나 바꾸면 `python3 scripts/build_sfx.py`를 돌린다. 예전 합성 현장음은 작품마다 새 원본으로 바꿔 끼운 뒤 지운다 |
 | W03 | 지도·명작관·스페셜의 탈점토 점수(`clay_score`, 높을수록 좋음) 70점 이상. 하한선은 대항해시대 지도의 다크 아틀라스다. 작품을 고치면 `python3 scripts/anti_clay_qa.py --only <파일 이름>`을 돌리고 `scripts/anti_clay_scores.json`을 함께 커밋한다 |
 | S20 | 지도 9편의 명언은 머리글 바로 아래의 얇은 배너 한 줄로 띄운다. 머리글과 하단 바 사이에 보이는 지도에서 세로 가운데 60%는 언제나 비운다(가림 0%). 사용자가 직접 옮기거나 키운 명언은 예외다(S33). 배너는 읽을 시간(5.5~12초)이나 그 말이 끝나면 저절로 사라진다. 버튼은 명언집에 담는 별표(☆/★)와 `OFF` 둘만 둔다. `OFF`를 누르면 모든 지도에서 명언이 뜨지 않고, `⚙` 설정의 `명언` 스위치로만 다시 켠다. 날짜와 설명은 글을 누르면 펼쳐진다. 자리는 `assets/shell/usn-shell.js`의 `seatQuote` 한 곳에서만 바꾼다 |
 | S21 | 지도 9편의 장면 전환은 크로스페이드 한 번(0.42초)으로 한다. 지도 캔버스, 머리글, 범례, 자막 칸을 다시 만들지 않고, 새 장면은 첫 문장이 가리키는 지점에서 바로 시작한다. 전환 방식은 `assets/core-v3.js`의 `USN.fade` 한 곳에서만 바꾼다 |
