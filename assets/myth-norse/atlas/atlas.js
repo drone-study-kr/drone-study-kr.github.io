@@ -1,5 +1,5 @@
 /* 아홉 세계 대지도 · 화면 v1.1 — 공용 지도 엔진 + 꽂는 확장(fx.js) + 글(atlas.json, ../norse.json). 사실 문장은 JSON 두 곳에만 있다 */
-import { createMap } from '../../usan-world/webgl-map-core.js?v=1.1';
+import { createMap } from '../../usan-world/webgl-map-core-1.1.js?v=1.1';
 import { norse } from './fx.js?v=1.1';
 import { nap } from './sleep.js?v=1.0';
 const $ = i => document.getElementById(i), RT = document.documentElement, Q = new URLSearchParams(location.search), HERE = new URL('.', import.meta.url).href, VER = '?v=1.1', IC = '../myth-icons/myth-icons.svg?v=0.1#';

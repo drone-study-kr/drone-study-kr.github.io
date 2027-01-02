@@ -157,7 +157,7 @@
 
 ### 엔진
 
-- 공용 WebGL 지도 엔진 `assets/usan-world/webgl-map-core.js`(v1.1)와 `webgl-maps/`의 두 파일을 쓴다. 아직 `main`에 없어 가지 `feat/polar-exploration-series`에서 **한 글자도 바꾸지 않고** 가져왔다. 먼저 합쳐지는 쪽이 있으면 그 파일을 쓴다.
+- 공용 WebGL 지도 엔진의 **v1.1**을 쓴다. `main`에는 v1.0이 `webgl-map-core.js`로 들어와 공개 지도가 쓰고 있어 그 파일은 그대로 두고, v1.1(가지 `feat/polar-exploration-series`)을 **한 글자도 바꾸지 않고** `assets/usan-world/webgl-map-core-1.1.js`로 둔다. 대지도는 v1.1에만 있는 전용 자료 폴더, 높이 그림, 해안선을 쓴다. `webgl-maps/`와 `vendor/`는 `main`의 것을 함께 쓴다. `main`의 엔진이 v1.1이 되면 이 사본을 지우고 그 파일을 부른다.
 - 북유럽 신화에만 있는 것은 모두 `atlas/fx.js` 플러그인에 있다: 땅·바다·용암·얼음 셰이더, 요르문간드, 비프로스트, 안개, 건물과 숲, 움직이는 인물, 길, 카메라, 이름표 자리.
 
 ### 자료

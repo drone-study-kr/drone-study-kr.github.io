@@ -1,0 +1,522 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "black-death",
+ "no": 3,
+ "status": "draft",
+ "title": {
+  "ko": "흑사병의 길 1338~1377",
+  "en": "The Path of the Black Death, 1338–1377",
+  "ja": "黒死病の道 1338〜1377",
+  "zh-TW": "黑死病之路 1338~1377",
+  "zh-CN": "黑死病之路 1338~1377"
+ },
+ "years": [1338, 1377],
+ "theme": "green",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [-6, 20, 76, 62],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "plague": {
+   "name": {"ko": "역병의 확산", "en": "Spread of the plague", "ja": "疫病の広がり", "zh-TW": "疫病擴散", "zh-CN": "疫病扩散"},
+   "color": "#C7D36F"
+  },
+  "horde": {
+   "name": {"ko": "킵차크 칸국", "en": "Golden Horde", "ja": "キプチャク・ハン国", "zh-TW": "金帳汗國", "zh-CN": "金帐汗国"},
+   "color": "#E0A458"
+  },
+  "port": {
+   "name": {"ko": "항구 도시", "en": "Port city", "ja": "港町", "zh-TW": "港口城市", "zh-CN": "港口城市"},
+   "color": "#5B9BE6"
+  }
+ },
+ "units": {
+  "steppe": {
+   "name": {"ko": "초원길을 따라 번진 역병", "en": "Plague along the steppe roads", "ja": "草原の道を伝った疫病", "zh-TW": "沿草原之路擴散的疫病", "zh-CN": "沿草原之路扩散的疫病"},
+   "faction": "plague"
+  },
+  "galley": {
+   "name": {"ko": "이탈리아 상선을 탄 역병", "en": "Plague aboard Italian ships", "ja": "イタリア商船に乗った疫病", "zh-TW": "隨義大利商船擴散的疫病", "zh-CN": "随意大利商船扩散的疫病"},
+   "faction": "plague"
+  },
+  "levant": {
+   "name": {"ko": "동지중해로 간 역병", "en": "Plague in the eastern Mediterranean", "ja": "東地中海へ向かった疫病", "zh-TW": "傳向東地中海的疫病", "zh-CN": "传向东地中海的疫病"},
+   "faction": "plague"
+  },
+  "west": {
+   "name": {"ko": "서유럽으로 간 역병", "en": "Plague in western Europe", "ja": "西ヨーロッパへ向かった疫病", "zh-TW": "傳向西歐的疫病", "zh-CN": "传向西欧的疫病"},
+   "faction": "plague"
+  },
+  "north": {
+   "name": {"ko": "북유럽으로 간 역병", "en": "Plague in northern Europe", "ja": "北ヨーロッパへ向かった疫病", "zh-TW": "傳向北歐的疫病", "zh-CN": "传向北欧的疫病"},
+   "faction": "plague"
+  },
+  "ship": {
+   "name": {"ko": "격리를 기다리는 상선", "en": "Merchant ship awaiting isolation", "ja": "隔離を待つ商船", "zh-TW": "等待隔離的商船", "zh-CN": "等待隔离的商船"},
+   "faction": "port"
+  }
+ },
+ "places": {
+  "karadjigach": {
+   "name": {"ko": "카라지갓", "en": "Kara-Djigach", "ja": "カラ・ジガチ", "zh-TW": "卡拉吉加奇", "zh-CN": "卡拉吉加奇"},
+   "ll": [74.686,42.806],
+   "kind": "city"
+  },
+  "sarai": {
+   "name": {"ko": "사라이", "en": "Sarai", "ja": "サライ", "zh-TW": "薩萊", "zh-CN": "萨莱"},
+   "ll": [47.440,47.170],
+   "kind": "city",
+   "certainty": "estimated",
+   "source": ["benedictow"]
+  },
+  "caffa": {
+   "name": {"ko": "카파", "en": "Caffa", "ja": "カッファ", "zh-TW": "卡法", "zh-CN": "卡法"},
+   "ll": [35.383,45.030],
+   "kind": "port",
+   "anchor": [35.418,44.9511]
+  },
+  "constantinople": {
+   "name": {"ko": "콘스탄티노폴리스", "en": "Constantinople", "ja": "コンスタンティノープル", "zh-TW": "君士坦丁堡", "zh-CN": "君士坦丁堡"},
+   "ll": [28.970,41.010],
+   "kind": "port",
+   "anchor": [28.9655,40.952]
+  },
+  "messina": {
+   "name": {"ko": "메시나", "en": "Messina", "ja": "メッシーナ", "zh-TW": "墨西拿", "zh-CN": "墨西拿"},
+   "ll": [15.554,38.194],
+   "kind": "port",
+   "anchor": [15.5774,38.1187]
+  },
+  "genoa": {
+   "name": {"ko": "제노바", "en": "Genoa", "ja": "ジェノヴァ", "zh-TW": "熱那亞", "zh-CN": "热那亚"},
+   "ll": [8.934,44.407],
+   "kind": "port"
+  },
+  "pisa": {
+   "name": {"ko": "피사", "en": "Pisa", "ja": "ピサ", "zh-TW": "比薩", "zh-CN": "比萨"},
+   "ll": [10.401,43.716],
+   "kind": "port",
+   "anchor": [10.2288,43.6953]
+  },
+  "venice": {
+   "name": {"ko": "베네치아", "en": "Venice", "ja": "ヴェネツィア", "zh-TW": "威尼斯", "zh-CN": "威尼斯"},
+   "ll": [12.338,45.434],
+   "kind": "port",
+   "anchor": [12.3998,45.3717]
+  },
+  "florence": {
+   "name": {"ko": "피렌체", "en": "Florence", "ja": "フィレンツェ", "zh-TW": "佛羅倫斯", "zh-CN": "佛罗伦萨"},
+   "ll": [11.256,43.770],
+   "kind": "city"
+  },
+  "marseille": {
+   "name": {"ko": "마르세유", "en": "Marseille", "ja": "マルセイユ", "zh-TW": "馬賽", "zh-CN": "马赛"},
+   "ll": [5.370,43.296],
+   "kind": "port",
+   "anchor": [5.3095,43.2703]
+  },
+  "avignon": {
+   "name": {"ko": "아비뇽", "en": "Avignon", "ja": "アヴィニョン", "zh-TW": "亞維農", "zh-CN": "阿维尼翁"},
+   "ll": [4.806,43.949],
+   "kind": "city"
+  },
+  "barcelona": {
+   "name": {"ko": "바르셀로나", "en": "Barcelona", "ja": "バルセロナ", "zh-TW": "巴塞隆納", "zh-CN": "巴塞罗那"},
+   "ll": [2.177,41.383],
+   "kind": "port"
+  },
+  "bordeaux": {
+   "name": {"ko": "보르도", "en": "Bordeaux", "ja": "ボルドー", "zh-TW": "波爾多", "zh-CN": "波尔多"},
+   "ll": [-0.579,44.838],
+   "kind": "port"
+  },
+  "royan": {
+   "name": {"ko": "지롱드강 어귀", "en": "Gironde estuary", "ja": "ジロンド川河口", "zh-TW": "吉倫特河口", "zh-CN": "吉伦特河口"},
+   "ll": [-1.030,45.625],
+   "kind": "port",
+   "anchor": [-1.1067,45.6137]
+  },
+  "paris": {
+   "name": {"ko": "파리", "en": "Paris", "ja": "パリ", "zh-TW": "巴黎", "zh-CN": "巴黎"},
+   "ll": [2.352,48.857],
+   "kind": "city"
+  },
+  "alexandria": {
+   "name": {"ko": "알렉산드리아", "en": "Alexandria", "ja": "アレクサンドリア", "zh-TW": "亞歷山卓", "zh-CN": "亚历山大"},
+   "ll": [29.900,31.200],
+   "kind": "port",
+   "anchor": [29.8933,31.2633]
+  },
+  "cairo": {
+   "name": {"ko": "카이로", "en": "Cairo", "ja": "カイロ", "zh-TW": "開羅", "zh-CN": "开罗"},
+   "ll": [31.257,30.047],
+   "kind": "city"
+  },
+  "gaza": {
+   "name": {"ko": "가자", "en": "Gaza", "ja": "ガザ", "zh-TW": "加薩", "zh-CN": "加沙"},
+   "ll": [34.467,31.502],
+   "kind": "city"
+  },
+  "damascus": {
+   "name": {"ko": "다마스쿠스", "en": "Damascus", "ja": "ダマスカス", "zh-TW": "大馬士革", "zh-CN": "大马士革"},
+   "ll": [36.306,33.512],
+   "kind": "city"
+  },
+  "mecca": {
+   "name": {"ko": "메카", "en": "Mecca", "ja": "メッカ", "zh-TW": "麥加", "zh-CN": "麦加"},
+   "ll": [39.826,21.423],
+   "kind": "city"
+  },
+  "tunis": {
+   "name": {"ko": "튀니스", "en": "Tunis", "ja": "チュニス", "zh-TW": "突尼斯", "zh-CN": "突尼斯"},
+   "ll": [10.172,36.800],
+   "kind": "port"
+  },
+  "melcombe": {
+   "name": {"ko": "멜컴 리지스", "en": "Melcombe Regis", "ja": "メルクーム・リージス", "zh-TW": "梅爾科姆里吉斯", "zh-CN": "梅尔科姆里吉斯"},
+   "ll": [-2.455,50.612],
+   "kind": "port",
+   "anchor": [-2.455,50.612],
+   "shore": [-2.4913,50.6503]
+  },
+  "london": {
+   "name": {"ko": "런던", "en": "London", "ja": "ロンドン", "zh-TW": "倫敦", "zh-CN": "伦敦"},
+   "ll": [-0.118,51.509],
+   "kind": "city"
+  },
+  "strasbourg": {
+   "name": {"ko": "스트라스부르", "en": "Strasbourg", "ja": "ストラスブール", "zh-TW": "史特拉斯堡", "zh-CN": "斯特拉斯堡"},
+   "ll": [7.751,48.582],
+   "kind": "city"
+  },
+  "basel": {
+   "name": {"ko": "바젤", "en": "Basel", "ja": "バーゼル", "zh-TW": "巴塞爾", "zh-CN": "巴塞尔"},
+   "ll": [7.589,47.557],
+   "kind": "city"
+  },
+  "cologne": {
+   "name": {"ko": "쾰른", "en": "Cologne", "ja": "ケルン", "zh-TW": "科隆", "zh-CN": "科隆"},
+   "ll": [6.958,50.941],
+   "kind": "city"
+  },
+  "kingslynn": {
+   "name": {"ko": "린(킹스린)", "en": "Lynn (King’s Lynn)", "ja": "リン(キングズ・リン)", "zh-TW": "林恩（金斯林）", "zh-CN": "林恩（金斯林）"},
+   "ll": [0.394,52.754],
+   "kind": "port",
+   "anchor": [0.3609,52.8428]
+  },
+  "bergen": {
+   "name": {"ko": "베르겐", "en": "Bergen", "ja": "ベルゲン", "zh-TW": "卑爾根", "zh-CN": "卑尔根"},
+   "ll": [5.324,60.392],
+   "kind": "port",
+   "anchor": [5.2108,60.496]
+  },
+  "lubeck": {
+   "name": {"ko": "뤼베크", "en": "Lübeck", "ja": "リューベック", "zh-TW": "呂貝克", "zh-CN": "吕贝克"},
+   "ll": [10.687,53.866],
+   "kind": "port",
+   "anchor": [10.7982,54.0345]
+  },
+  "visby": {
+   "name": {"ko": "비스뷔", "en": "Visby", "ja": "ヴィスビュー", "zh-TW": "維斯比", "zh-CN": "维斯比"},
+   "ll": [18.296,57.639],
+   "kind": "port",
+   "anchor": [18.2643,57.6946]
+  },
+  "riga": {
+   "name": {"ko": "리가", "en": "Riga", "ja": "リガ", "zh-TW": "里加", "zh-CN": "里加"},
+   "ll": [24.106,56.948],
+   "kind": "port",
+   "anchor": [24.0639,57.1234]
+  },
+  "pskov": {
+   "name": {"ko": "프스코프", "en": "Pskov", "ja": "プスコフ", "zh-TW": "普斯科夫", "zh-CN": "普斯科夫"},
+   "ll": [28.332,57.819],
+   "kind": "city"
+  },
+  "novgorod": {
+   "name": {"ko": "노브고로드", "en": "Novgorod", "ja": "ノヴゴロド", "zh-TW": "諾夫哥羅德", "zh-CN": "诺夫哥罗德"},
+   "ll": [31.276,58.521],
+   "kind": "city"
+  },
+  "moscow": {
+   "name": {"ko": "모스크바", "en": "Moscow", "ja": "モスクワ", "zh-TW": "莫斯科", "zh-CN": "莫斯科"},
+   "ll": [37.618,55.752],
+   "kind": "city"
+  },
+  "ragusa": {
+   "name": {"ko": "라구사(두브로브니크)", "en": "Ragusa (Dubrovnik)", "ja": "ラグーザ(ドゥブロヴニク)", "zh-TW": "拉古薩（杜布羅夫尼克）", "zh-CN": "拉古萨（杜布罗夫尼克）"},
+   "ll": [18.111,42.641],
+   "kind": "port",
+   "anchor": [18.111,42.641]
+  },
+  "mrkan": {
+   "name": {"ko": "므르칸섬", "en": "Mrkan islet", "ja": "ムルカン島", "zh-TW": "姆爾坎島", "zh-CN": "姆尔坎岛"},
+   "ll": [18.183,42.577],
+   "kind": "port",
+   "anchor": [18.170,42.565]
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [1338, 1339],
+   "title": {"ko": "톈산 기슭의 묘비", "en": "Gravestones below the Tian Shan", "ja": "天山のふもとの墓碑", "zh-TW": "天山腳下的墓碑", "zh-CN": "天山脚下的墓碑"},
+   "text": {
+    "ko": "이식쿨호 가까운 카라지갓 묘지에서 1338~1339년에 무덤이 갑자기 늘었다. 묘비에는 ‘역병으로 죽었다’고 새겨졌다.",
+    "en": "At Kara-Djigach, near Lake Issyk-Kul, burials jumped in 1338–1339. Some stones say the dead fell to ‘pestilence’.",
+    "ja": "イシク・クル湖に近いカラ・ジガチの墓地で、1338〜1339年に墓が急に増えた。墓碑には「疫病で死んだ」と刻まれている。",
+    "zh-TW": "伊塞克湖附近的卡拉吉加奇墓地在1338~1339年墳墓驟增，墓碑上刻著「死於疫病」。",
+    "zh-CN": "伊塞克湖附近的卡拉吉加奇墓地在1338~1339年坟墓骤增，墓碑上刻着“死于疫病”。"
+   },
+   "camera": {
+    "center": [74.686,42.806],
+    "span": 1.88
+   },
+   "pins": [
+    {"place": "karadjigach", "date": {"y": 1338}}
+   ],
+   "routes": [],
+   "figures": [
+    {"label": {"ko": "1338~1339년 묘비", "en": "Gravestones dated 1338–1339", "ja": "1338〜1339年の墓碑", "zh-TW": "1338~1339年的墓碑", "zh-CN": "1338~1339年的墓碑"}, "n": 118, "unit": "graves", "certainty": "confirmed", "source": ["spyrou"]}
+   ]
+  },
+  {
+   "no": 2,
+   "years": [1345, 1346],
+   "title": {"ko": "카파의 포위", "en": "The Siege of Caffa", "ja": "カッファの包囲", "zh-TW": "卡法圍城", "zh-CN": "卡法围城"},
+   "text": {
+    "ko": "제노바의 항구 카파를 에워싼 킵차크 칸국 군대에 역병이 돌았다. 시신을 성안으로 던졌다는 이야기는 현장에 없던 공증인이 적은 것이다.",
+    "en": "Plague struck the Golden Horde army besieging the Genoese port of Caffa. The tale of corpses hurled over the walls comes from a notary who was not there.",
+    "ja": "ジェノヴァの港カッファを囲むキプチャク・ハン国の軍に疫病が広がった。遺体を城内へ投げ込んだという話は、現地にいなかった公証人が記したものである。",
+    "zh-TW": "圍攻熱那亞港口卡法的金帳汗國軍中爆發疫病。投屍入城之說，出自一位並不在場的公證人。",
+    "zh-CN": "围攻热那亚港口卡法的金帐汗国军中爆发疫病。投尸入城之说，出自一位并不在场的公证人。"
+   },
+   "camera": {
+    "center": [40.770,46.315],
+    "span": 16.67
+   },
+   "pins": [
+    {"place": "sarai", "date": {"y": 1345}, "certainty": "estimated", "source": ["benedictow"]},
+    {"place": "caffa", "date": {"y": 1346}}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "steppe", "mode": "land", "from": "sarai", "to": "caffa", "t": [10, 80], "certainty": "estimated", "source": ["benedictow"], "path": [[47.440,47.170],[45.655,47.2775],[43.870,47.385],[42.085,47.4925],[40.300,47.600],[39.1307,47.5284],[37.9614,47.4568],[36.800,46.900],[35.675,46.8523],[35.2659,46.6705],[35.1295,46.6477],[34.300,46.000],[34.100,45.200],[35.383,45.030]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 3,
+   "years": [1347, 1347],
+   "title": {"ko": "배가 닿은 항구마다", "en": "Every Port a Ship Reached", "ja": "船が着いた港ごとに", "zh-TW": "船隻所到的每個港口", "zh-CN": "船只所到的每个港口"},
+   "text": {
+    "ko": "역병은 흑해의 배를 타고 콘스탄티노폴리스로, 10월에는 메시나로, 늦가을에는 마르세유로 번졌다.",
+    "en": "The plague rode Black Sea ships to Constantinople, reached Messina in October and Marseille late in the autumn.",
+    "ja": "疫病は黒海の船に乗ってコンスタンティノープルへ、十月にはメッシーナへ、晩秋にはマルセイユへ広がった。",
+    "zh-TW": "疫病隨黑海船隻傳到君士坦丁堡，10月抵達墨西拿，深秋傳到馬賽。",
+    "zh-CN": "疫病随黑海船只传到君士坦丁堡，10月抵达墨西拿，深秋传到马赛。"
+   },
+   "camera": {
+    "center": [20.364,38.115],
+    "span": 37.64
+   },
+   "pins": [
+    {"place": "caffa", "date": {"y": 1347}},
+    {"place": "constantinople", "date": {"y": 1347}},
+    {"place": "messina", "date": {"y": 1347, "m": 10}},
+    {"place": "marseille", "date": {"y": 1347, "m": 11}, "certainty": "estimated", "source": ["benedictow"]},
+    {"place": "alexandria", "date": {"y": 1347}, "certainty": "estimated", "source": ["dols"]}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "galley", "mode": "sea", "from": "caffa", "to": "constantinople", "t": [0, 25], "path": [[35.418,44.9511],[35.2187,44.7346],[35.1618,44.6777],[33.6601,43.8308],[32.1584,42.9839],[30.6567,42.1369],[29.155,41.290],[29.1068,41.2096],[29.0716,41.1634],[29.0628,41.1524],[29.076,41.1326],[29.0782,41.1304],[29.0672,41.115],[29.060,41.110],[29.0607,41.1066],[29.0585,41.0956],[29.0453,41.0648],[29.0233,41.0406],[29.0101,41.034],[29.0079,41.034],[29.0013,41.0274],[28.9859,40.9768],[28.9655,40.952]]},
+    {"id": "r3-2", "unit": "galley", "mode": "sea", "from": "constantinople", "to": "messina", "t": [28, 58], "path": [[28.9655,40.952],[28.8597,40.9031],[28.8201,40.9031],[28.8068,40.8899],[27.4979,40.7577],[27.207,40.5593],[27.088,40.5461],[27.0219,40.4932],[26.850,40.480],[26.7048,40.3998],[26.4386,40.2018],[26.410,40.1996],[26.4056,40.1974],[26.3814,40.1578],[26.3814,40.1534],[26.3792,40.1512],[26.377,40.149],[26.212,40.0258],[26.130,39.990],[25.8902,39.7975],[25.7942,39.7016],[25.3146,38.4545],[25.7942,37.3992],[26.2739,36.9195],[26.082,36.6317],[25.9861,36.248],[25.6983,36.1521],[24.691,36.1041],[23.6837,36.0561],[23.2041,36.0561],[23.0122,35.9602],[21.3174,36.3759],[19.6226,36.7916],[17.9278,37.2073],[16.201,37.7829],[15.8172,37.7829],[15.7213,37.8789],[15.6254,37.9748],[15.5774,38.1187]]},
+    {"id": "r3-3", "unit": "levant", "mode": "sea", "from": "constantinople", "to": "alexandria", "t": [32, 65], "certainty": "estimated", "source": ["dols"], "path": [[28.9655,40.952],[28.8597,40.9031],[28.8201,40.9031],[28.8068,40.8899],[27.4979,40.7577],[27.207,40.5593],[27.088,40.5461],[27.0219,40.4932],[26.850,40.480],[26.7048,40.3998],[26.4386,40.2018],[26.410,40.1996],[26.4056,40.1974],[26.3814,40.1578],[26.3814,40.1534],[26.3792,40.1512],[26.377,40.149],[26.212,40.0258],[26.130,39.990],[26.0903,39.7917],[26.011,39.7123],[25.9317,39.633],[25.6937,39.3157],[25.535,38.8397],[25.3763,38.681],[25.3763,38.5223],[25.773,37.5703],[25.9317,37.3323],[26.487,36.777],[26.6457,36.6183],[26.6457,35.587],[26.725,35.2696],[27.7811,33.9342],[28.8372,32.5987],[29.8933,31.2633]]},
+    {"id": "r3-4", "unit": "galley", "mode": "sea", "from": "messina", "to": "marseille", "t": [62, 92], "path": [[15.5774,38.1187],[15.5132,37.0919],[15.1924,36.6427],[15.1282,36.5785],[14.679,36.5785],[13.2671,37.2844],[12.6896,37.477],[10.7323,38.1187],[8.7749,38.7604],[8.6466,38.7604],[8.3899,38.8888],[8.3257,38.953],[8.2615,39.0171],[8.1973,39.0813],[7.0743,40.4931],[5.9512,41.905],[5.3095,43.2703]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 4,
+   "years": [1348, 1349],
+   "title": {"ko": "이탈리아와 카이로의 봄", "en": "Spring in Italy and Cairo", "ja": "イタリアとカイロの春", "zh-TW": "義大利與開羅之春", "zh-CN": "意大利与开罗之春"},
+   "text": {
+    "ko": "베네치아와 제노바, 피렌체에서 사람들이 쓰러졌고, 나일강을 거슬러 간 병은 카이로와 다마스쿠스로 이어졌다.",
+    "en": "People died across Venice, Genoa and Florence, while the disease moved up the Nile to Cairo and on to Damascus.",
+    "ja": "ヴェネツィア、ジェノヴァ、フィレンツェで人々が倒れ、ナイル川をさかのぼった病はカイロからダマスカスへ続いた。",
+    "zh-TW": "威尼斯、熱那亞與佛羅倫斯死者枕藉，疫病溯尼羅河傳至開羅，再到大馬士革。",
+    "zh-CN": "威尼斯、热那亚与佛罗伦萨死者枕藉，疫病溯尼罗河传至开罗，再到大马士革。"
+   },
+   "camera": {
+    "center": [21.002,33.428],
+    "span": 47.06
+   },
+   "pins": [
+    {"place": "genoa", "date": {"y": 1348, "m": 1}},
+    {"place": "venice", "date": {"y": 1348, "m": 1}},
+    {"place": "pisa", "date": {"y": 1348, "m": 1}},
+    {"place": "florence", "date": {"y": 1348, "m": 3}},
+    {"place": "cairo", "date": {"y": 1348}, "certainty": "estimated", "source": ["dols"]},
+    {"place": "gaza", "date": {"y": 1348}, "certainty": "estimated", "source": ["dols"]},
+    {"place": "damascus", "date": {"y": 1348}, "certainty": "estimated", "source": ["dols"]},
+    {"place": "tunis", "date": {"y": 1348}, "certainty": "estimated", "source": ["dols"]},
+    {"place": "barcelona", "date": {"y": 1348, "m": 5}},
+    {"place": "mecca", "date": {"y": 1349}, "certainty": "estimated", "source": ["dols"]}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "galley", "mode": "sea", "from": "messina", "to": "venice", "t": [0, 28], "certainty": "estimated", "source": ["benedictow"], "path": [[15.5774,38.1187],[15.6966,37.855],[15.7626,37.789],[16.1582,37.789],[18.0044,39.5693],[18.4659,39.6352],[18.6638,40.0309],[18.6638,40.2287],[16.8175,42.1408],[15.3449,43.2178],[13.8724,44.2947],[12.3998,45.3717]], "jump": true},
+    {"id": "r4-2", "unit": "west", "mode": "sea", "from": "messina", "to": "pisa", "t": [5, 35], "certainty": "estimated", "source": ["benedictow"], "path": [[15.5774,38.1187],[15.4917,37.2474],[15.3523,36.864],[15.178,36.620],[15.1432,36.5851],[15.1083,36.5851],[15.0735,36.5851],[14.7249,36.620],[14.5158,36.6897],[13.4353,37.2125],[12.808,37.4913],[12.6337,37.4913],[12.4594,37.5959],[12.1806,37.9444],[11.3964,39.8788],[10.6122,41.8132],[10.1242,42.4057],[9.950,42.580],[10.2288,43.6953]]},
+    {"id": "r4-3", "unit": "west", "mode": "land", "from": "pisa", "to": "florence", "t": [38, 50], "path": [[10.401,43.716],[11.256,43.770]]},
+    {"id": "r4-4", "unit": "levant", "mode": "land", "from": "alexandria", "to": "damascus", "t": [40, 85], "certainty": "estimated", "source": ["dols"], "path": [[29.900,31.200],[30.700,30.700],[31.257,30.047],[32.300,30.950],[33.900,31.060],[34.467,31.502],[35.400,32.700],[36.306,33.512]]}
+   ],
+   "figures": [
+    {"label": {"ko": "피렌체의 사망자(보카치오의 말, 부풀린 수)", "en": "Florence’s dead (Boccaccio, inflated)", "ja": "フィレンツェの死者(ボッカッチョの記述、誇張)", "zh-TW": "佛羅倫斯的死者（薄伽丘所述，誇大）", "zh-CN": "佛罗伦萨的死者（薄伽丘所述，夸大）"}, "n": 100000, "unit": "people", "certainty": "estimated", "source": ["boccaccio"]}
+   ]
+  },
+  {
+   "no": 5,
+   "years": [1348, 1348],
+   "title": {"ko": "대서양을 돌아 잉글랜드로", "en": "Around the Atlantic to England", "ja": "大西洋を回ってイングランドへ", "zh-TW": "繞經大西洋到英格蘭", "zh-CN": "绕经大西洋到英格兰"},
+   "text": {
+    "ko": "병은 육로로 보르도까지, 다시 배를 타고 잉글랜드 남쪽 멜컴 리지스에 닿았다. 여름에는 파리, 가을에는 런던에 이르렀다.",
+    "en": "The plague crossed France to Bordeaux, then sailed to Melcombe Regis in southern England. It was in Paris by summer and London by autumn.",
+    "ja": "病は陸路でボルドーへ、さらに船でイングランド南部のメルクーム・リージスに着いた。夏にはパリ、秋にはロンドンに及んだ。",
+    "zh-TW": "疫病經陸路到波爾多，再乘船抵達英格蘭南部的梅爾科姆里吉斯，夏季傳到巴黎，秋季傳到倫敦。",
+    "zh-CN": "疫病经陆路到波尔多，再乘船抵达英格兰南部的梅尔科姆里吉斯，夏季传到巴黎，秋季传到伦敦。"
+   },
+   "camera": {
+    "center": [0.285,47.403],
+    "span": 14.37
+   },
+   "pins": [
+    {"place": "marseille", "date": {"y": 1348, "m": 1}},
+    {"place": "avignon", "date": {"y": 1348, "m": 1}},
+    {"place": "bordeaux", "date": {"y": 1348}, "certainty": "estimated", "source": ["benedictow"]},
+    {"place": "melcombe", "date": {"y": 1348, "m": 6}},
+    {"place": "paris", "date": {"y": 1348, "m": 8}, "certainty": "estimated", "source": ["benedictow"]},
+    {"place": "london", "date": {"y": 1348, "m": 10}, "certainty": "estimated", "source": ["benedictow"]}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "west", "mode": "land", "from": "marseille", "to": "bordeaux", "t": [0, 28], "certainty": "estimated", "source": ["benedictow"], "path": [[5.370,43.296],[5.2993,43.5104],[5.2993,43.5782],[5.2993,43.5918],[5.2993,43.6054],[5.1093,43.6868],[5.0415,43.7004],[4.6886,43.7275],[4.1321,43.714],[3.877,43.611],[2.6605,43.608],[1.444,43.605],[0.4325,44.2215],[-0.579,44.838]], "jump": true},
+    {"id": "r5-2", "unit": "west", "mode": "sea", "from": "royan", "to": "melcombe", "t": [32, 55], "certainty": "estimated", "source": ["benedictow"], "path": [[-1.1067,45.6137],[-1.2173,45.6851],[-1.253,45.697],[-2.6871,46.5836],[-4.1211,47.4702],[-4.5852,47.8867],[-4.7042,48.0057],[-4.7518,48.0414],[-4.7518,48.3033],[-4.7994,48.3628],[-4.7994,48.4342],[-4.7875,48.5056],[-4.7518,48.5651],[-3.1452,49.8861],[-2.6097,50.3502],[-2.4312,50.5287],[-2.4074,50.5644],[-2.455,50.612]], "jump": true},
+    {"id": "r5-3", "unit": "galley", "mode": "land", "from": "marseille", "to": "paris", "t": [20, 65], "certainty": "estimated", "source": ["benedictow"], "path": [[5.370,43.296],[5.2924,43.5093],[5.2805,43.539],[4.9599,43.8536],[4.806,43.949],[4.835,45.760],[3.5935,47.3085],[2.352,48.857]], "jump": true},
+    {"id": "r5-4", "unit": "west", "mode": "land", "from": "melcombe", "to": "london", "t": [60, 90], "certainty": "estimated", "source": ["benedictow"], "path": [[-2.4913,50.6503],[-1.3046,51.0797],[-0.118,51.509]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 6,
+   "years": [1348, 1349],
+   "title": {"ko": "소문이 사람을 죽이다", "en": "When Rumour Killed", "ja": "噂が人を殺す", "zh-TW": "謠言殺人", "zh-CN": "谣言杀人"},
+   "text": {
+    "ko": "우물에 독을 풀었다는 거짓 소문으로 유대인이 학살당했다. 1349년 2월 스트라스부르에서는 병이 닿기도 전에 일이 벌어졌다.",
+    "en": "A false rumour of poisoned wells led to massacres of Jews. In Strasbourg it happened in February 1349, before the plague had even arrived.",
+    "ja": "井戸に毒を入れたという偽りの噂でユダヤ人が虐殺された。1349年二月のストラスブールでは、病が届く前のことだった。",
+    "zh-TW": "「井中投毒」的謠言導致猶太人遭到屠殺。1349年2月在史特拉斯堡，慘案發生時疫病甚至尚未傳到。",
+    "zh-CN": "“井中投毒”的谣言导致犹太人遭到屠杀。1349年2月在斯特拉斯堡，惨案发生时疫病甚至尚未传到。"
+   },
+   "camera": {
+    "center": [6.538,47.445],
+    "span": 12.24
+   },
+   "pins": [
+    {"place": "basel", "date": {"y": 1349, "m": 1}},
+    {"place": "strasbourg", "date": {"y": 1349, "m": 2, "d": 14}},
+    {"place": "cologne", "date": {"y": 1349, "m": 8}}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "west", "mode": "land", "from": "avignon", "to": "cologne", "t": [10, 85], "certainty": "estimated", "source": ["benedictow"], "path": [[4.806,43.949],[4.835,45.760],[6.143,46.204],[7.589,47.557],[7.751,48.582],[8.270,50.000],[6.958,50.941]], "jump": true}
+   ],
+   "figures": []
+  },
+  {
+   "no": 7,
+   "years": [1349, 1353],
+   "title": {"ko": "북쪽 바다와 모스크바", "en": "The Northern Seas and Moscow", "ja": "北の海とモスクワ", "zh-TW": "北方之海與莫斯科", "zh-CN": "北方之海与莫斯科"},
+   "text": {
+    "ko": "잉글랜드의 배가 베르겐에 병을 옮겼고, 발트해의 도시를 거쳐 1352년 프스코프와 노브고로드, 이듬해 모스크바에 이르렀다.",
+    "en": "A ship from England brought the disease to Bergen. Through Baltic towns it reached Pskov and Novgorod in 1352 and Moscow the next year.",
+    "ja": "イングランドの船がベルゲンに病を運び、バルト海の町を経て1352年にプスコフとノヴゴロド、翌年モスクワに達した。",
+    "zh-TW": "英格蘭船隻把疫病帶到卑爾根，再經波羅的海城市，1352年傳到普斯科夫與諾夫哥羅德，次年抵達莫斯科。",
+    "zh-CN": "英格兰船只把疫病带到卑尔根，再经波罗的海城市，1352年传到普斯科夫与诺夫哥罗德，次年抵达莫斯科。"
+   },
+   "camera": {
+    "center": [18.989,56.684],
+    "span": 46.57
+   },
+   "pins": [
+    {"place": "kingslynn", "date": {"y": 1349}},
+    {"place": "bergen", "date": {"y": 1349}, "certainty": "estimated", "source": ["benedictow"]},
+    {"place": "lubeck", "date": {"y": 1350}},
+    {"place": "visby", "date": {"y": 1350}},
+    {"place": "riga", "date": {"y": 1351}, "certainty": "estimated", "source": ["benedictow"]},
+    {"place": "pskov", "date": {"y": 1352}},
+    {"place": "novgorod", "date": {"y": 1352, "m": 8}},
+    {"place": "moscow", "date": {"y": 1353}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "north", "mode": "sea", "from": "kingslynn", "to": "bergen", "t": [0, 22], "certainty": "estimated", "source": ["benedictow"], "path": [[0.3609,52.8428],[1.607,54.6285],[2.8531,56.4143],[4.0992,58.200],[4.8939,59.9956],[4.8939,60.4077],[4.9234,60.5549],[4.9234,60.5843],[4.9528,60.6137],[5.100,60.5549],[5.1294,60.5549],[5.2108,60.496]]},
+    {"id": "r7-2", "unit": "north", "mode": "sea", "from": "bergen", "to": "lubeck", "t": [25, 45], "certainty": "estimated", "source": ["benedictow"], "path": [[5.2108,60.496],[5.1382,60.5543],[4.9931,60.5785],[4.9447,60.6027],[4.9205,60.5543],[4.8963,60.3366],[4.8963,60.2641],[5.114,59.2481],[5.1624,59.1272],[5.5736,58.5708],[5.6462,58.4982],[6.4203,58.1838],[6.5412,58.0628],[6.6622,58.0145],[7.0734,57.9419],[8.561,57.9419],[10.0486,57.9419],[11.500,57.700],[12.3642,56.6078],[12.4203,56.3648],[12.4203,56.3025],[12.4203,56.290],[12.5512,56.1342],[12.601,56.0844],[12.620,56.080],[12.710,55.8282],[12.710,55.5922],[12.5919,55.1123],[12.5919,54.9943],[12.5841,54.9471],[12.230,54.6167],[11.2702,54.2941],[11.0578,54.1368],[10.9398,54.0896],[10.8926,54.066],[10.7982,54.0345]]},
+    {"id": "r7-3", "unit": "north", "mode": "sea", "from": "lubeck", "to": "riga", "t": [48, 68], "certainty": "estimated", "source": ["benedictow"], "path": [[10.7982,54.0345],[11.4299,54.1781],[12.9519,54.7811],[14.4738,55.3841],[16.168,55.6426],[17.5751,57.0497],[18.0633,57.5378],[18.1782,57.6527],[18.2643,57.6946],[18.373,57.8483],[18.5905,57.9571],[18.663,57.9933],[19.1342,58.0658],[20.2398,58.0658],[21.3453,58.0658],[21.8891,57.9208],[22.034,57.8121],[22.6502,57.8483],[24.0639,57.1234]]},
+    {"id": "r7-4", "unit": "north", "mode": "land", "from": "riga", "to": "moscow", "t": [72, 96], "certainty": "estimated", "source": ["benedictow"], "path": [[24.106,56.948],[25.5147,57.2383],[26.9233,57.5287],[28.332,57.819],[29.804,58.170],[31.276,58.521],[32.8173,57.9673],[34.3587,57.4137],[35.900,56.860],[37.618,55.752]]}
+   ],
+   "figures": [
+    {"label": {"ko": "유럽 인구 가운데 죽은 사람", "en": "Share of Europe’s people who died", "ja": "ヨーロッパの人口のうち死んだ割合", "zh-TW": "歐洲死亡人口比例", "zh-CN": "欧洲死亡人口比例"}, "n": 30, "max": 60, "unit": "percent", "certainty": "estimated", "source": ["benedictow", "green"]}
+   ]
+  },
+  {
+   "no": 8,
+   "years": [1377, 1377],
+   "title": {"ko": "기다리게 한 도시", "en": "The City That Made Ships Wait", "ja": "船を待たせた町", "zh-TW": "讓船隻等候的城市", "zh-CN": "让船只等候的城市"},
+   "text": {
+    "ko": "라구사는 역병이 도는 곳에서 온 사람과 배를 앞바다의 섬에서 30일 동안 머물게 했다. 기록으로 남은 이른 격리법이다.",
+    "en": "Ragusa ordered people and ships from plague areas to stay thirty days on islets offshore, one of the earliest recorded isolation laws.",
+    "ja": "ラグーザは疫病の地から来た人と船を、沖の小島に三十日間とどめた。記録に残る早い時期の隔離法である。",
+    "zh-TW": "拉古薩規定來自疫區的人員與船隻須在外海小島停留30天，是有文獻可考的早期隔離法。",
+    "zh-CN": "拉古萨规定来自疫区的人员与船只须在外海小岛停留30天，是有文献可考的早期隔离法。"
+   },
+   "camera": {
+    "center": [24.002,36.952],
+    "span": 19.91
+   },
+   "pins": [
+    {"place": "mrkan", "date": {"y": 1377, "m": 7}},
+    {"place": "ragusa", "date": {"y": 1377, "m": 7}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "ship", "mode": "sea", "from": "alexandria", "to": "mrkan", "t": [5, 70], "certainty": "estimated", "source": ["ragusa"], "path": [[29.8933,31.2633],[28.4545,31.956],[27.0158,32.6488],[25.577,33.3415],[24.5646,34.1941],[23.5521,35.0467],[21.9534,36.5388],[21.6337,36.5388],[20.4614,37.7111],[20.1416,38.244],[19.4489,39.736],[18.7562,41.2281],[18.170,42.565]]},
+    {"id": "r8-2", "unit": "ship", "mode": "sea", "from": "mrkan", "to": "ragusa", "t": [80, 98], "path": [[18.170,42.565],[18.111,42.641]]}
+   ],
+   "figures": [
+    {"label": {"ko": "섬에서 기다린 날수", "en": "Days held on the islets", "ja": "島で待った日数", "zh-TW": "在島上停留的天數", "zh-CN": "在岛上停留的天数"}, "n": 30, "unit": "days", "certainty": "confirmed", "source": ["ragusa"]}
+   ]
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "카파에서 시신을 던져 넣은 일이 목격자의 기록으로 확인된다.", "en": "An eyewitness recorded plague corpses being catapulted into Caffa.", "ja": "カッファに遺体を投げ込んだことは目撃者の記録で確かめられている。", "zh-TW": "卡法投屍一事有目擊者記錄為證。", "zh-CN": "卡法投尸一事有目击者记录为证。"}, "adopted": {"ko": "글을 쓴 데 무시스는 그곳에 없었다. 있었던 일이라는 견해와 믿기 어렵다는 견해가 맞서며, 유럽 전파는 배를 통한 것으로 설명된다.", "en": "De’ Mussis was not there. Scholars disagree on whether it happened, and ships alone are enough to explain the spread to Europe.", "ja": "記したデ・ムシスは現地にいなかった。実際にあったとする説と疑う説があり、ヨーロッパへの伝播は船で説明できる。", "zh-TW": "記錄者德穆西斯並不在場。學界對此事真偽看法不一，而疫病傳入歐洲以船運即可解釋。", "zh-CN": "记录者德穆西斯并不在场。学界对此事真伪看法不一，而疫病传入欧洲以船运即可解释。"}, "certainty": "estimated", "source": ["mussis", "wheelis"]},
+  {"claim": {"ko": "흑사병은 중국에서 시작된 것이 확인됐다.", "en": "The Black Death has been shown to have begun in China.", "ja": "黒死病は中国で始まったと確認されている。", "zh-TW": "已證實黑死病起源於中國。", "zh-CN": "已证实黑死病起源于中国。"}, "adopted": {"ko": "2022년 고대 DNA 연구는 1338~1339년 키르기스스탄 북부의 묘지에서 나온 균이 대유행 계통의 바로 앞에 놓인다고 밝혔다. 중국 기원은 확인되지 않았다.", "en": "Ancient DNA published in 2022 places strains from northern Kyrgyz graves of 1338–1339 just before the pandemic lineages. An origin in China is unproven.", "ja": "2022年の古代DNA研究は、キルギス北部の1338〜1339年の墓から出た菌が大流行の系統の直前に位置することを示した。中国起源は確認されていない。", "zh-TW": "2022年的古DNA研究顯示，吉爾吉斯北部1338~1339年墓葬中的菌株位於大流行譜系分化之前。中國起源說未獲證實。", "zh-CN": "2022年的古DNA研究显示，吉尔吉斯斯坦北部1338~1339年墓葬中的菌株位于大流行谱系分化之前。中国起源说未获证实。"}, "certainty": "confirmed", "source": ["spyrou", "green"]},
+  {"claim": {"ko": "당시 사람들이 이 병을 ‘흑사병’이라 불렀다.", "en": "People at the time called it the ‘Black Death’.", "ja": "当時の人々はこの病を「黒死病」と呼んだ。", "zh-TW": "當時的人稱之為「黑死病」。", "zh-CN": "当时的人称之为“黑死病”。"}, "adopted": {"ko": "그때는 ‘큰 죽음’, ‘역병’이라 했다. ‘흑사병’에 해당하는 이름은 여러 세기 뒤에 퍼졌다. 그래서 장면 글에서는 ‘역병’이라 적는다.", "en": "They spoke of the ‘great mortality’ or ‘pestilence’. ‘Black Death’ spread centuries later, so the scene text says ‘plague’.", "ja": "当時は「大量死」「疫病」と言った。「黒死病」にあたる名は数世紀後に広まった。そのため場面の文では「疫病」と書く。", "zh-TW": "當時多稱「大死亡」或「瘟疫」，「黑死病」之名在數百年後才流行，因此場景文字使用「疫病」。", "zh-CN": "当时多称“大死亡”或“瘟疫”，“黑死病”之名在数百年后才流行，因此场景文字使用“疫病”。"}, "certainty": "confirmed", "source": ["name"]},
+  {"claim": {"ko": "중세의 의사들은 새 부리 가면을 쓰고 흑사병 환자를 돌봤다.", "en": "Medieval doctors wore beaked masks during the Black Death.", "ja": "中世の医師は鳥のくちばしの仮面をつけて黒死病患者を診た。", "zh-TW": "中世紀醫生戴著鳥嘴面具診治黑死病患者。", "zh-CN": "中世纪医生戴着鸟嘴面具诊治黑死病患者。"}, "adopted": {"ko": "부리 가면의 기록은 17세기부터 나온다. 14세기 장면에는 그리지 않는다.", "en": "Beaked masks are documented only from the seventeenth century. The map does not draw them in fourteenth-century scenes.", "ja": "くちばし型の仮面の記録は十七世紀からである。十四世紀の場面には描かない。", "zh-TW": "鳥嘴面具的記錄始於17世紀，本圖不在14世紀場景中使用。", "zh-CN": "鸟嘴面具的记录始于17世纪，本图不在14世纪场景中使用。"}, "certainty": "confirmed", "source": ["mask"]},
+  {"claim": {"ko": "병은 쥐벼룩만으로 번졌다.", "en": "Rat fleas alone spread the disease.", "ja": "病はネズミのノミだけで広がった。", "zh-TW": "疫病只靠鼠蚤傳播。", "zh-CN": "疫病只靠鼠蚤传播。"}, "adopted": {"ko": "사람의 벼룩과 이가 옮겼을 때의 계산이 사망 기록과 더 잘 맞는다는 연구가 있다. 전파 방식은 아직 연구 중이다.", "en": "A 2018 model fits the death records better with human fleas and lice as carriers. How it spread is still being studied.", "ja": "人のノミやシラミが運んだとする計算のほうが死亡記録に合うという研究がある。伝わり方はなお研究中である。", "zh-TW": "有研究指出，以人蚤與體蝨為媒介的模型更符合死亡紀錄。傳播方式仍在研究中。", "zh-CN": "有研究指出，以人蚤与体虱为媒介的模型更符合死亡记录。传播方式仍在研究中。"}, "certainty": "estimated", "source": ["dean"]}
+ ],
+ "sources": [
+  {"id": "benedictow", "cite": "O. J. Benedictow, The Black Death 1346–1353: The Complete History (2004)", "checked": "reference"},
+  {"id": "spyrou", "cite": "M. A. Spyrou et al., The source of the Black Death in fourteenth-century central Eurasia, Nature 606 (2022)", "url": "https://doi.org/10.1038/s41586-022-04800-3", "checked": "reference"},
+  {"id": "mussis", "cite": "데 무시스의 카파 기록을 다시 살핀 논문(PMC10556421)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10556421", "checked": "web"},
+  {"id": "wheelis", "cite": "M. Wheelis, Biological Warfare at the 1346 Siege of Caffa, Emerging Infectious Diseases 8(9) (2002)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2732530/", "checked": "web"},
+  {"id": "dols", "cite": "M. W. Dols, The Black Death in the Middle East (1977)", "checked": "reference"},
+  {"id": "boccaccio", "cite": "G. Boccaccio, Decameron, 첫째 날 머리말", "checked": "reference"},
+  {"id": "green", "cite": "M. H. Green (ed.), Pandemic Disease in the Medieval World (2014)", "checked": "reference"},
+  {"id": "name", "cite": "J. L. Bolton, in Black Death studies; Oxford English Dictionary, ‘Black Death’", "checked": "reference"},
+  {"id": "mask", "cite": "C. de Lorme의 복장에 관한 17세기 기록; M. M. Ruisinger, NTM 28 (2020)", "checked": "reference"},
+  {"id": "dean", "cite": "K. R. Dean et al., Human ectoparasites and the spread of plague in Europe, PNAS 115(6) (2018)", "url": "https://doi.org/10.1073/pnas.1715640115", "checked": "reference"},
+  {"id": "ragusa", "cite": "Z. Blažina Tomić & V. Blažina, Expelling the Plague: The Health Office and the Implementation of Quarantine in Dubrovnik, 1377–1533 (2015)", "checked": "reference"}
+ ]
+}

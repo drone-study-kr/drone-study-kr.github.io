@@ -1,0 +1,484 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "aztec-inca",
+ "no": 10,
+ "status": "draft",
+ "title": {
+  "ko": "아스테카와 잉카 — 두 제국이 겪은 침략",
+  "en": "Aztecs and Incas — The Invasion of Two Empires",
+  "ja": "アステカとインカ — 二つの帝国への侵略",
+  "zh-TW": "阿茲特克與印加 — 兩個帝國遭受的入侵",
+  "zh-CN": "阿兹特克与印加 — 两个帝国遭受的入侵"
+ },
+ "years": [1519, 1572],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [-101, -15, -70, 25],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "spa": {
+   "name": {"ko": "에스파냐 원정대", "en": "Spanish expedition", "ja": "スペイン遠征隊", "zh-TW": "西班牙遠征隊", "zh-CN": "西班牙远征队"},
+   "color": "#D9655B"
+  },
+  "mex": {
+   "name": {"ko": "아스테카", "en": "Aztecs", "ja": "アステカ", "zh-TW": "阿茲特克", "zh-CN": "阿兹特克"},
+   "color": "#E0A458"
+  },
+  "inc": {
+   "name": {"ko": "잉카", "en": "Incas", "ja": "インカ", "zh-TW": "印加", "zh-CN": "印加"},
+   "color": "#5FB98A"
+  }
+ },
+ "units": {
+  "cortes": {
+   "name": {"ko": "코르테스의 원정대", "en": "Cortés’ expedition", "ja": "コルテスの遠征隊", "zh-TW": "科爾特斯遠征隊", "zh-CN": "科尔特斯远征队"},
+   "faction": "spa"
+  },
+  "allied": {
+   "name": {"ko": "코르테스와 틀락스칼라 동맹군", "en": "Cortés and his Tlaxcalan allies", "ja": "コルテスとトラスカラ同盟軍", "zh-TW": "科爾特斯與特拉斯卡拉盟軍", "zh-CN": "科尔特斯与特拉斯卡拉盟军"},
+   "faction": "spa"
+  },
+  "narvaez": {
+   "name": {"ko": "나르바에스의 부대", "en": "Narváez’s force", "ja": "ナルバエスの部隊", "zh-TW": "納瓦埃斯的部隊", "zh-CN": "纳瓦埃斯的部队"},
+   "faction": "spa"
+  },
+  "brig": {
+   "name": {"ko": "호수에 띄운 소형 범선", "en": "Brigantines on the lake", "ja": "湖に浮かべた小帆船", "zh-TW": "湖上的雙桅帆船", "zh-CN": "湖上的双桅帆船"},
+   "faction": "spa"
+  },
+  "pizarro": {
+   "name": {"ko": "피사로의 원정대", "en": "Pizarro’s expedition", "ja": "ピサロの遠征隊", "zh-TW": "皮薩羅遠征隊", "zh-CN": "皮萨罗远征队"},
+   "faction": "spa"
+  },
+  "atahualpa": {
+   "name": {"ko": "아타우알파의 군대", "en": "Atahualpa’s army", "ja": "アタワルパの軍", "zh-TW": "阿塔瓦爾帕的軍隊", "zh-CN": "阿塔瓦尔帕的军队"},
+   "faction": "inc"
+  },
+  "manco": {
+   "name": {"ko": "망코 잉카의 군대", "en": "Manco Inca’s army", "ja": "マンコ・インカの軍", "zh-TW": "曼科·印加的軍隊", "zh-CN": "曼科·印加的军队"},
+   "faction": "inc"
+  },
+  "toledo": {
+   "name": {"ko": "톨레도 부왕의 군대", "en": "Viceroy Toledo’s army", "ja": "トレド副王の軍", "zh-TW": "托萊多總督的軍隊", "zh-CN": "托莱多总督的军队"},
+   "faction": "spa"
+  }
+ },
+ "places": {
+  "santiagocuba": {
+   "name": {"ko": "산티아고데쿠바", "en": "Santiago de Cuba", "ja": "サンティアゴ・デ・クーバ", "zh-TW": "古巴聖地牙哥", "zh-CN": "古巴圣地亚哥"},
+   "ll": [-75.820,20.020],
+   "kind": "port",
+   "anchor": [-75.8304,19.9091]
+  },
+  "havana": {
+   "name": {"ko": "아바나", "en": "Havana", "ja": "ハバナ", "zh-TW": "哈瓦那", "zh-CN": "哈瓦那"},
+   "ll": [-82.350,23.140],
+   "kind": "port",
+   "anchor": [-82.3751,23.2032]
+  },
+  "cozumel": {
+   "name": {"ko": "코수멜섬", "en": "Cozumel", "ja": "コスメル島", "zh-TW": "科蘇梅爾島", "zh-CN": "科苏梅尔岛"},
+   "ll": [-86.950,20.510],
+   "kind": "port",
+   "anchor": [-86.9983,20.5486]
+  },
+  "centla": {
+   "name": {"ko": "센틀라", "en": "Centla", "ja": "セントラ", "zh-TW": "森特拉", "zh-CN": "森特拉"},
+   "ll": [-92.650,18.420],
+   "kind": "battle",
+   "anchor": [-92.7974,18.570]
+  },
+  "ulua": {
+   "name": {"ko": "산후안데울루아", "en": "San Juan de Ulúa", "ja": "サン・フアン・デ・ウルア", "zh-TW": "聖胡安·德烏盧阿", "zh-CN": "圣胡安·德乌卢阿"},
+   "ll": [-96.131,19.209],
+   "kind": "port",
+   "anchor": [-96.0716,19.218]
+  },
+  "cempoala": {
+   "name": {"ko": "셈포알라", "en": "Cempoala", "ja": "センポアラ", "zh-TW": "森波阿拉", "zh-CN": "森波阿拉"},
+   "ll": [-96.404,19.447],
+   "kind": "city"
+  },
+  "tlaxcala": {
+   "name": {"ko": "틀락스칼라", "en": "Tlaxcala", "ja": "トラスカラ", "zh-TW": "特拉斯卡拉", "zh-CN": "特拉斯卡拉"},
+   "ll": [-98.238,19.318],
+   "kind": "city"
+  },
+  "cholula": {
+   "name": {"ko": "촐룰라", "en": "Cholula", "ja": "チョルーラ", "zh-TW": "喬盧拉", "zh-CN": "乔卢拉"},
+   "ll": [-98.303,19.064],
+   "kind": "battle"
+  },
+  "tenochtitlan": {
+   "name": {"ko": "테노치티틀란", "en": "Tenochtitlan", "ja": "テノチティトラン", "zh-TW": "特諾奇提特蘭", "zh-CN": "特诺奇提特兰"},
+   "ll": [-99.131,19.434],
+   "kind": "capital"
+  },
+  "tacuba": {
+   "name": {"ko": "틀라코판", "en": "Tlacopan", "ja": "トラコパン", "zh-TW": "特拉科潘", "zh-CN": "特拉科潘"},
+   "ll": [-99.188,19.459],
+   "kind": "pass"
+  },
+  "otumba": {
+   "name": {"ko": "오툼바", "en": "Otumba", "ja": "オトゥンバ", "zh-TW": "奧通巴", "zh-CN": "奥通巴"},
+   "ll": [-98.755,19.698],
+   "kind": "battle"
+  },
+  "texcoco": {
+   "name": {"ko": "텍스코코", "en": "Texcoco", "ja": "テスココ", "zh-TW": "特斯科科", "zh-CN": "特斯科科"},
+   "ll": [-98.881,19.514],
+   "kind": "port"
+  },
+  "panama": {
+   "name": {"ko": "파나마", "en": "Panama", "ja": "パナマ", "zh-TW": "巴拿馬", "zh-CN": "巴拿马"},
+   "ll": [-79.490,9.006],
+   "kind": "port",
+   "anchor": [-79.4456,8.9562]
+  },
+  "gallo": {
+   "name": {"ko": "가요섬", "en": "Isla del Gallo", "ja": "ガジョ島", "zh-TW": "加約島", "zh-CN": "加约岛"},
+   "ll": [-78.650,1.970],
+   "kind": "port",
+   "certainty": "estimated",
+   "source": ["hemming"],
+   "anchor": [-78.650,1.970]
+  },
+  "tumbes": {
+   "name": {"ko": "툼베스", "en": "Tumbes", "ja": "トゥンベス", "zh-TW": "通貝斯", "zh-CN": "通贝斯"},
+   "ll": [-80.452,-3.567],
+   "kind": "port",
+   "anchor": [-80.449,-3.4408]
+  },
+  "coaque": {
+   "name": {"ko": "코아케", "en": "Coaque", "ja": "コアケ", "zh-TW": "科阿克", "zh-CN": "科阿克"},
+   "ll": [-80.080,0.010],
+   "kind": "port",
+   "certainty": "estimated",
+   "source": ["hemming"],
+   "anchor": [-80.1527,0.0315]
+  },
+  "puna": {
+   "name": {"ko": "푸나섬", "en": "Puná Island", "ja": "プナ島", "zh-TW": "普納島", "zh-CN": "普纳岛"},
+   "ll": [-80.100,-2.740],
+   "kind": "port",
+   "anchor": [-79.9542,-2.8281]
+  },
+  "piura": {
+   "name": {"ko": "산미겔", "en": "San Miguel", "ja": "サン・ミゲル", "zh-TW": "聖米格爾", "zh-CN": "圣米格尔"},
+   "ll": [-80.690,-4.900],
+   "kind": "city",
+   "certainty": "estimated",
+   "source": ["hemming"]
+  },
+  "quito": {
+   "name": {"ko": "키토", "en": "Quito", "ja": "キト", "zh-TW": "基多", "zh-CN": "基多"},
+   "ll": [-78.512,-0.220],
+   "kind": "city"
+  },
+  "huamachuco": {
+   "name": {"ko": "우아마추코", "en": "Huamachuco", "ja": "ワマチューコ", "zh-TW": "瓦馬丘科", "zh-CN": "瓦马丘科"},
+   "ll": [-78.050,-7.815],
+   "kind": "city"
+  },
+  "cajamarca": {
+   "name": {"ko": "카하마르카", "en": "Cajamarca", "ja": "カハマルカ", "zh-TW": "卡哈馬卡", "zh-CN": "卡哈马卡"},
+   "ll": [-78.517,-7.157],
+   "kind": "battle"
+  },
+  "jauja": {
+   "name": {"ko": "하우하", "en": "Jauja", "ja": "ハウハ", "zh-TW": "豪哈", "zh-CN": "豪哈"},
+   "ll": [-75.500,-11.775],
+   "kind": "city"
+  },
+  "vilcas": {
+   "name": {"ko": "빌카스와만", "en": "Vilcashuamán", "ja": "ビルカスワマン", "zh-TW": "比爾卡斯瓦曼", "zh-CN": "比尔卡斯瓦曼"},
+   "ll": [-73.960,-13.650],
+   "kind": "city"
+  },
+  "cusco": {
+   "name": {"ko": "쿠스코", "en": "Cusco", "ja": "クスコ", "zh-TW": "庫斯科", "zh-CN": "库斯科"},
+   "ll": [-71.970,-13.520],
+   "kind": "capital"
+  },
+  "lima": {
+   "name": {"ko": "리마", "en": "Lima", "ja": "リマ", "zh-TW": "利馬", "zh-CN": "利马"},
+   "ll": [-77.030,-12.046],
+   "kind": "capital"
+  },
+  "ollantay": {
+   "name": {"ko": "오얀타이탐보", "en": "Ollantaytambo", "ja": "オリャンタイタンボ", "zh-TW": "奧揚泰坦博", "zh-CN": "奥扬泰坦博"},
+   "ll": [-72.265,-13.258],
+   "kind": "battle"
+  },
+  "vilcabamba": {
+   "name": {"ko": "빌카밤바", "en": "Vilcabamba", "ja": "ビルカバンバ", "zh-TW": "比爾卡班巴", "zh-CN": "比尔卡班巴"},
+   "ll": [-73.210,-12.903],
+   "kind": "capital"
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [1519, 1519],
+   "title": {"ko": "바다에서 온 사람들", "en": "People from the Sea", "ja": "海から来た人々", "zh-TW": "來自海上的人", "zh-CN": "来自海上的人"},
+   "text": {
+    "ko": "코르테스의 배 11척이 쿠바를 떠나 코수멜과 센틀라를 거쳐 산후안데울루아에 닿았다. 센틀라에서 넘겨진 여인 말린친이 통역을 맡았다.",
+    "en": "Cortés’ eleven ships left Cuba and sailed by Cozumel and Centla to San Juan de Ulúa. Malintzin, a woman handed over at Centla, became his interpreter.",
+    "ja": "コルテスの船11隻がキューバを出て、コスメルとセントラを経てサン・フアン・デ・ウルアに着いた。セントラで引き渡された女性マリンツィンが通訳を務めた。",
+    "zh-TW": "科爾特斯的11艘船離開古巴，經科蘇梅爾與森特拉抵達聖胡安·德烏盧阿。在森特拉被移交的女子馬林欽擔任翻譯。",
+    "zh-CN": "科尔特斯的11艘船离开古巴，经科苏梅尔与森特拉抵达圣胡安·德乌卢阿。在森特拉被移交的女子马林钦担任翻译。"
+   },
+   "camera": {
+    "center": [-89.240,20.812],
+    "span": 17.23
+   },
+   "pins": [
+    {"place": "havana", "date": {"y": 1519, "m": 2}},
+    {"place": "cozumel", "date": {"y": 1519, "m": 2}},
+    {"place": "centla", "date": {"y": 1519, "m": 3, "d": 25}},
+    {"place": "ulua", "date": {"y": 1519, "m": 4, "d": 21}}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "cortes", "mode": "sea", "from": "havana", "to": "cozumel", "t": [0, 30], "certainty": "estimated", "source": ["diaz"], "path": [[-82.3751,23.2032],[-82.912,23.1789],[-83.1984,23.1551],[-84.0336,22.9403],[-84.2483,22.7255],[-84.296,22.7017],[-85.000,21.950],[-86.3534,20.8302],[-86.6622,20.7393],[-86.7349,20.7393],[-86.7531,20.7212],[-86.9983,20.5486]]},
+    {"id": "r1-2", "unit": "cortes", "mode": "sea", "from": "cozumel", "to": "centla", "t": [34, 62], "path": [[-86.9983,20.5486],[-86.826,20.7226],[-86.7892,20.7594],[-86.7769,20.7594],[-86.7154,20.8332],[-86.568,21.1526],[-86.5557,21.214],[-86.6172,21.3491],[-86.7154,21.5211],[-87.000,21.900],[-88.710,21.9045],[-89.755,21.6022],[-90.800,21.300],[-91.7987,19.935],[-92.7974,18.570]]},
+    {"id": "r1-3", "unit": "cortes", "mode": "sea", "from": "centla", "to": "ulua", "t": [66, 88], "path": [[-92.7974,18.570],[-94.4345,18.894],[-96.0716,19.218]]}
+   ],
+   "figures": [
+    {"label": {"ko": "쿠바를 떠난 배", "en": "Ships leaving Cuba", "ja": "キューバを出た船", "zh-TW": "離開古巴的船隻", "zh-CN": "离开古巴的船只"}, "n": 11, "unit": "ships", "certainty": "confirmed", "source": ["diaz", "coreaz"]},
+    {"label": {"ko": "병사(베르날 디아스)", "en": "Soldiers (Bernal Díaz)", "ja": "兵士(ベルナル・ディアス)", "zh-TW": "士兵（貝爾納爾·迪亞斯）", "zh-CN": "士兵（贝尔纳尔·迪亚斯）"}, "n": 508, "unit": "people", "certainty": "estimated", "source": ["diaz"]},
+    {"label": {"ko": "말", "en": "Horses", "ja": "馬", "zh-TW": "馬匹", "zh-CN": "马匹"}, "n": 16, "unit": "horses", "certainty": "confirmed", "source": ["diaz"]}
+   ]
+  },
+  {
+   "no": 2,
+   "years": [1519, 1519],
+   "title": {"ko": "호수 위의 도시로", "en": "To the City on the Lake", "ja": "湖の上の都へ", "zh-TW": "前往湖上之城", "zh-CN": "前往湖上之城"},
+   "text": {
+    "ko": "틀락스칼라 사람들은 싸운 뒤 코르테스와 손을 잡았다. 촐룰라에서 많은 주민이 학살됐고, 11월 8일 일행은 둑길을 건너 테노치티틀란에서 모테쿠소마를 만났다.",
+    "en": "After fighting him, the Tlaxcalans allied with Cortés. Many townspeople were massacred at Cholula. On 8 November the column crossed the causeway and met Moctezuma in Tenochtitlan.",
+    "ja": "トラスカラの人々は戦った後にコルテスと手を組んだ。チョルーラで多くの住民が虐殺され、十一月八日、一行は堤道を渡りテノチティトランでモテクソマに会った。",
+    "zh-TW": "特拉斯卡拉人在交戰後與科爾特斯結盟。喬盧拉有大批居民遭屠殺。11月8日，一行經堤道進入特諾奇提特蘭，會見蒙特蘇馬。",
+    "zh-CN": "特拉斯卡拉人在交战后与科尔特斯结盟。乔卢拉有大批居民遭屠杀。11月8日，一行经堤道进入特诺奇提特兰，会见蒙特苏马。"
+   },
+   "camera": {
+    "center": [-97.767,19.312],
+    "span": 3.41
+   },
+   "pins": [
+    {"place": "cempoala", "date": {"y": 1519, "m": 6}},
+    {"place": "tlaxcala", "date": {"y": 1519, "m": 9}},
+    {"place": "cholula", "date": {"y": 1519, "m": 10, "d": 18}},
+    {"place": "tenochtitlan", "date": {"y": 1519, "m": 11, "d": 8}}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "cortes", "mode": "land", "from": "cempoala", "to": "tlaxcala", "t": [0, 40], "path": [[-96.404,19.447],[-96.920,19.540],[-97.420,19.560],[-98.238,19.318]], "jump": true},
+    {"id": "r2-2", "unit": "cortes", "mode": "land", "from": "tlaxcala", "to": "cholula", "t": [45, 58], "path": [[-98.238,19.318],[-98.303,19.064]]},
+    {"id": "r2-3", "unit": "cortes", "mode": "land", "from": "cholula", "to": "tenochtitlan", "t": [64, 90], "path": [[-98.303,19.064],[-98.640,19.090],[-99.000,19.270],[-99.131,19.434]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 3,
+   "years": [1520, 1520],
+   "title": {"ko": "슬픔의 밤과 천연두", "en": "The Night of Sorrow and Smallpox", "ja": "悲しき夜と天然痘", "zh-TW": "悲痛之夜與天花", "zh-CN": "悲痛之夜与天花"},
+   "text": {
+    "ko": "나르바에스의 부대를 막고 돌아온 코르테스는 6월 30일 밤 도시에서 쫓겨났다. 그해 가을 천연두가 번져 황제 쿠이틀라우악을 비롯한 많은 사람이 죽었다.",
+    "en": "Cortés returned from beating Narváez and was driven out of the city on the night of 30 June. That autumn smallpox killed great numbers, among them the ruler Cuitláhuac.",
+    "ja": "ナルバエスの部隊を退けて戻ったコルテスは、六月三十日の夜に都から追い出された。その秋、天然痘が広がり、君主クィトラワクをはじめ多くの人が死んだ。",
+    "zh-TW": "科爾特斯擊退納瓦埃斯後返回，於6月30日夜被逐出城。當年秋天天花蔓延，君主奎特拉瓦克等大批民眾病逝。",
+    "zh-CN": "科尔特斯击退纳瓦埃斯后返回，于6月30日夜被逐出城。当年秋天天花蔓延，君主奎特拉瓦克等大批民众病逝。"
+   },
+   "camera": {
+    "center": [-87.509,20.507],
+    "span": 29.2
+   },
+   "pins": [
+    {"place": "cempoala", "date": {"y": 1520, "m": 5}},
+    {"place": "tenochtitlan", "date": {"y": 1520, "m": 6, "d": 30}},
+    {"place": "tacuba", "date": {"y": 1520, "m": 6, "d": 30}},
+    {"place": "otumba", "date": {"y": 1520, "m": 7, "d": 7}, "certainty": "estimated", "source": ["diaz"]},
+    {"place": "tlaxcala", "date": {"y": 1520, "m": 7}}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "narvaez", "mode": "sea", "from": "santiagocuba", "to": "ulua", "t": [0, 22], "certainty": "estimated", "source": ["diaz"], "path": [[-75.8304,19.9091],[-76.0596,19.8518],[-77.8363,19.7372],[-79.4792,19.890],[-81.122,20.0429],[-82.7649,20.1957],[-84.4269,21.2272],[-84.9427,21.743],[-85.000,21.8003],[-85.000,21.950],[-87.000,21.900],[-88.710,21.9045],[-89.755,21.6022],[-90.800,21.300],[-92.5572,20.606],[-94.3144,19.912],[-96.0716,19.218]]},
+    {"id": "r3-2", "unit": "cortes", "mode": "land", "from": "tenochtitlan", "to": "cempoala", "t": [20, 40], "path": [[-99.131,19.434],[-98.640,19.090],[-98.303,19.064],[-97.420,19.560],[-96.404,19.447]]},
+    {"id": "r3-3", "unit": "cortes", "mode": "land", "from": "cempoala", "to": "tenochtitlan", "t": [44, 60], "path": [[-96.404,19.447],[-97.420,19.560],[-98.238,19.318],[-98.881,19.514],[-99.131,19.434]]},
+    {"id": "r3-4", "unit": "cortes", "mode": "land", "from": "tenochtitlan", "to": "tlaxcala", "t": [66, 92], "path": [[-99.131,19.434],[-99.188,19.459],[-99.180,19.720],[-98.755,19.698],[-98.238,19.318]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 4,
+   "years": [1520, 1521],
+   "title": {"ko": "둑길과 배, 긴 포위", "en": "Causeways, Boats and a Long Siege", "ja": "堤道と船、長い包囲", "zh-TW": "堤道、船隻與漫長的圍城", "zh-CN": "堤道、船只与漫长的围城"},
+   "text": {
+    "ko": "텍스코코에서 짠 배 13척이 호수를 막고, 수만 명의 원주민 동맹군이 둑길을 조였다. 물과 먹을 것이 끊긴 도시는 8월 13일 함락됐다.",
+    "en": "Thirteen brigantines built at Texcoco closed the lake while tens of thousands of Indigenous allies pressed along the causeways. Cut off from water and food, the city fell on 13 August.",
+    "ja": "テスココで造られた船13隻が湖を塞ぎ、数万人の先住民同盟軍が堤道を締めつけた。水と食べ物を断たれた都は八月十三日に陥落した。",
+    "zh-TW": "在特斯科科建造的13艘船封鎖湖面，數萬原住民盟軍沿堤道進逼。斷水斷糧的城市於8月13日陷落。",
+    "zh-CN": "在特斯科科建造的13艘船封锁湖面，数万原住民盟军沿堤道进逼。断水断粮的城市于8月13日陷落。"
+   },
+   "camera": {
+    "center": [-98.713,19.504],
+    "span": 1.88
+   },
+   "pins": [
+    {"place": "tlaxcala", "date": {"y": 1520, "m": 12}},
+    {"place": "texcoco", "date": {"y": 1521, "m": 4, "d": 28}},
+    {"place": "tacuba", "date": {"y": 1521, "m": 5}},
+    {"place": "tenochtitlan", "date": {"y": 1521, "m": 8, "d": 13}}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "allied", "mode": "land", "from": "tlaxcala", "to": "texcoco", "t": [0, 25], "path": [[-98.238,19.318],[-98.560,19.430],[-98.881,19.514]]},
+    {"id": "r4-2", "unit": "brig", "mode": "lake", "from": "texcoco", "to": "tenochtitlan", "t": [34, 60], "path": [[-98.881,19.514],[-98.980,19.490],[-99.060,19.450],[-99.131,19.434]]},
+    {"id": "r4-3", "unit": "allied", "mode": "land", "from": "texcoco", "to": "tenochtitlan", "t": [32, 66], "path": [[-98.881,19.514],[-98.940,19.680],[-99.180,19.690],[-99.188,19.459],[-99.131,19.434]]}
+   ],
+   "figures": [
+    {"label": {"ko": "호수에 띄운 배", "en": "Brigantines launched", "ja": "湖に浮かべた船", "zh-TW": "下水的船隻", "zh-CN": "下水的船只"}, "n": 13, "unit": "ships", "certainty": "confirmed", "source": ["diaz"]},
+    {"label": {"ko": "공격군 가운데 에스파냐 사람(이보다 적음)", "en": "Spaniards among the attackers (less than this)", "ja": "攻撃側に占めるスペイン人(これ未満)", "zh-TW": "攻城方中的西班牙人（低於此數）", "zh-CN": "攻城方中的西班牙人（低于此数）"}, "n": 1, "unit": "percent", "certainty": "estimated", "source": ["oup"]}
+   ]
+  },
+  {
+   "no": 5,
+   "years": [1526, 1532],
+   "title": {"ko": "남쪽 바다의 소문", "en": "Rumours from the Southern Sea", "ja": "南の海の噂", "zh-TW": "南方海上的傳聞", "zh-CN": "南方海上的传闻"},
+   "text": {
+    "ko": "피사로는 파나마에서 남쪽으로 두 번 내려가 툼베스의 도시를 보았다. 세 번째 항해에서는 코아케와 푸나섬을 지나 1532년 툼베스에 다시 왔지만 도시는 무너져 있었다.",
+    "en": "Pizarro sailed south from Panama twice and saw the town of Tumbes. On a third voyage, by way of Coaque and Puná, he returned in 1532 to find it in ruins.",
+    "ja": "ピサロはパナマから二度南へ下り、トゥンベスの町を見た。三度目はコアケとプナ島を経て1532年に戻ったが、町は荒れ果てていた。",
+    "zh-TW": "皮薩羅兩度自巴拿馬南下，見到通貝斯城。第三次經科阿克與普納島，1532年重返時該城已成廢墟。",
+    "zh-CN": "皮萨罗两度自巴拿马南下，见到通贝斯城。第三次经科阿克与普纳岛，1532年重返时该城已成废墟。"
+   },
+   "camera": {
+    "center": [-79.925,2.720],
+    "span": 22.0
+   },
+   "pins": [
+    {"place": "panama", "date": {"y": 1526}},
+    {"place": "gallo", "date": {"y": 1527}, "certainty": "estimated", "source": ["hemming"]},
+    {"place": "tumbes", "date": {"y": 1528}, "certainty": "estimated", "source": ["hemming"]},
+    {"place": "coaque", "date": {"y": 1531}, "certainty": "estimated", "source": ["hemming"]},
+    {"place": "puna", "date": {"y": 1531}, "certainty": "estimated", "source": ["hemming"]}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "pizarro", "mode": "sea", "from": "panama", "to": "tumbes", "t": [0, 40], "certainty": "estimated", "source": ["hemming"], "path": [[-79.4456,8.9562],[-79.435,7.379],[-79.4244,5.8018],[-79.4138,4.2246],[-78.9693,2.6369],[-78.8422,2.3193],[-78.8422,2.2558],[-78.6517,1.9382],[-78.650,1.970],[-78.8499,1.9227],[-78.9445,1.8911],[-78.976,1.8911],[-80.0486,0.9763],[-80.1748,0.9448],[-80.2694,0.724],[-80.8688,-0.7587],[-81.058,-0.9795],[-81.200,-1.500],[-81.1559,-2.0734],[-81.1559,-2.1969],[-81.103,-2.3028],[-80.449,-3.4408]]},
+    {"id": "r5-2", "unit": "pizarro", "mode": "sea", "from": "panama", "to": "coaque", "t": [46, 62], "certainty": "estimated", "source": ["hemming"], "path": [[-79.4456,8.9562],[-79.5717,7.4451],[-79.6977,5.934],[-79.8238,4.4228],[-79.9499,2.9117],[-80.1121,1.8976],[-80.2744,0.8834],[-80.2744,0.2343],[-80.1527,0.0315]], "jump": true},
+    {"id": "r5-3", "unit": "pizarro", "mode": "sea", "from": "coaque", "to": "tumbes", "t": [66, 90], "certainty": "estimated", "source": ["hemming"], "path": [[-80.1527,0.0315],[-80.366,-0.109],[-80.4356,-0.109],[-80.7001,-0.3875],[-80.9646,-0.8887],[-81.0343,-0.9723],[-81.200,-1.500],[-81.0861,-2.100],[-81.0861,-2.183],[-81.0612,-2.2245],[-80.9865,-2.3407],[-80.7873,-2.5814],[-80.3557,-3.0131],[-80.3225,-3.0629],[-80.2893,-3.0878],[-80.2312,-3.1044],[-80.1565,-3.1044],[-80.0984,-3.0878],[-80.0486,-3.038],[-79.9542,-2.8281],[-80.0464,-3.0215],[-80.1021,-3.0828],[-80.2859,-3.2443],[-80.336,-3.261],[-80.3917,-3.3167],[-80.449,-3.4408]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 6,
+   "years": [1532, 1532],
+   "title": {"ko": "카하마르카의 광장", "en": "The Square at Cajamarca", "ja": "カハマルカの広場", "zh-TW": "卡哈馬卡廣場", "zh-CN": "卡哈马卡广场"},
+   "text": {
+    "ko": "내전에서 막 이긴 아타우알파가 카하마르카에 머물고 있었다. 11월 16일 피사로의 168명이 광장에서 무장하지 않은 수행원을 덮쳐 수천 명을 죽이고 그를 붙잡았다.",
+    "en": "Atahualpa, fresh from winning a civil war, was camped near Cajamarca. On 16 November Pizarro’s 168 men fell on his unarmed retinue in the square, killed thousands and seized him.",
+    "ja": "内戦に勝ったばかりのアタワルパがカハマルカに滞在していた。十一月十六日、ピサロの168人が広場で武装していない従者を襲い、数千人を殺して彼を捕らえた。",
+    "zh-TW": "剛在內戰中獲勝的阿塔瓦爾帕駐留卡哈馬卡。11月16日，皮薩羅的168人在廣場襲擊未武裝的隨從，殺害數千人並將他俘虜。",
+    "zh-CN": "刚在内战中获胜的阿塔瓦尔帕驻留卡哈马卡。11月16日，皮萨罗的168人在广场袭击未武装的随从，杀害数千人并将他俘虏。"
+   },
+   "camera": {
+    "center": [-79.375,-4.018],
+    "span": 13.29
+   },
+   "pins": [
+    {"place": "tumbes", "date": {"y": 1532, "m": 5}, "certainty": "estimated", "source": ["hemming"]},
+    {"place": "piura", "date": {"y": 1532, "m": 7}, "certainty": "estimated", "source": ["hemming"]},
+    {"place": "huamachuco", "date": {"y": 1532}, "certainty": "estimated", "source": ["hemming"]},
+    {"place": "cajamarca", "date": {"y": 1532, "m": 11, "d": 16}}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "atahualpa", "mode": "land", "from": "quito", "to": "huamachuco", "t": [0, 40], "certainty": "estimated", "source": ["hemming"], "path": [[-78.512,-0.220],[-78.756,-1.560],[-79.000,-2.900],[-79.280,-4.270],[-79.560,-5.640],[-78.517,-7.157],[-78.050,-7.815]]},
+    {"id": "r6-2", "unit": "pizarro", "mode": "land", "from": "tumbes", "to": "piura", "t": [10, 30], "certainty": "estimated", "source": ["hemming"], "path": [[-80.452,-3.567],[-80.700,-4.200],[-80.690,-4.900]]},
+    {"id": "r6-3", "unit": "pizarro", "mode": "land", "from": "piura", "to": "cajamarca", "t": [44, 72], "certainty": "estimated", "source": ["hemming"], "path": [[-80.690,-4.900],[-79.790,-5.980],[-79.420,-6.900],[-78.517,-7.157]]}
+   ],
+   "figures": [
+    {"label": {"ko": "피사로의 병력", "en": "Pizarro’s men", "ja": "ピサロの兵", "zh-TW": "皮薩羅的兵力", "zh-CN": "皮萨罗的兵力"}, "n": 168, "unit": "people", "certainty": "confirmed", "source": ["whe915", "hemming"]}
+   ]
+  },
+  {
+   "no": 7,
+   "years": [1533, 1533],
+   "title": {"ko": "쿠스코로 가는 길", "en": "The Road to Cusco", "ja": "クスコへの道", "zh-TW": "通往庫斯科之路", "zh-CN": "通往库斯科之路"},
+   "text": {
+    "ko": "방을 채운 금과 은을 받고도 피사로는 7월 26일 아타우알파를 처형했다. 잉카의 길을 따라 남쪽으로 간 일행은 11월 쿠스코에 들어갔다.",
+    "en": "Despite a roomful of gold and silver in ransom, Pizarro had Atahualpa executed on 26 July. Following the Inca road south, his men entered Cusco in November.",
+    "ja": "部屋を満たす金銀を受け取りながら、ピサロは七月二十六日にアタワルパを処刑した。インカの道を南へ進んだ一行は十一月にクスコへ入った。",
+    "zh-TW": "皮薩羅雖收下填滿房間的金銀贖金，仍於7月26日處決阿塔瓦爾帕。一行沿印加道路南下，11月進入庫斯科。",
+    "zh-CN": "皮萨罗虽收下填满房间的金银赎金，仍于7月26日处决阿塔瓦尔帕。一行沿印加道路南下，11月进入库斯科。"
+   },
+   "camera": {
+    "center": [-75.243,-10.404],
+    "span": 11.36
+   },
+   "pins": [
+    {"place": "cajamarca", "date": {"y": 1533, "m": 7, "d": 26}},
+    {"place": "jauja", "date": {"y": 1533, "m": 10}},
+    {"place": "vilcas", "date": {"y": 1533, "m": 10}},
+    {"place": "cusco", "date": {"y": 1533, "m": 11, "d": 15}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "pizarro", "mode": "land", "from": "cajamarca", "to": "jauja", "t": [0, 45], "certainty": "estimated", "source": ["hemming"], "path": [[-78.517,-7.157],[-78.050,-7.815],[-77.530,-9.530],[-76.250,-10.690],[-75.500,-11.775]]},
+    {"id": "r7-2", "unit": "pizarro", "mode": "land", "from": "jauja", "to": "cusco", "t": [52, 90], "certainty": "estimated", "source": ["hemming"], "path": [[-75.500,-11.775],[-74.230,-13.160],[-73.960,-13.650],[-72.880,-13.630],[-71.970,-13.520]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 8,
+   "years": [1535, 1572],
+   "title": {"ko": "산속의 마지막 수도", "en": "The Last Capital in the Mountains", "ja": "山中の最後の都", "zh-TW": "山中的最後都城", "zh-CN": "山中的最后都城"},
+   "text": {
+    "ko": "1536년 망코 잉카가 쿠스코를 열 달 가까이 에워쌌다. 물러난 그는 빌카밤바에 나라를 이어 갔고, 1572년 투팍 아마루가 붙잡혀 쿠스코에서 처형됐다.",
+    "en": "In 1536 Manco Inca besieged Cusco for some ten months. He withdrew and kept his state alive at Vilcabamba until 1572, when Túpac Amaru was captured and executed in Cusco.",
+    "ja": "1536年、マンコ・インカがクスコを十か月近く囲んだ。退いた彼はビルカバンバで国を保ち、1572年にトゥパク・アマルが捕らえられクスコで処刑された。",
+    "zh-TW": "1536年，曼科·印加圍攻庫斯科近十個月。撤退後他在比爾卡班巴延續政權，直至1572年圖帕克·阿馬魯被俘，於庫斯科遭處決。",
+    "zh-CN": "1536年，曼科·印加围攻库斯科近十个月。撤退后他在比尔卡班巴延续政权，直至1572年图帕克·阿马鲁被俘，于库斯科遭处决。"
+   },
+   "camera": {
+    "center": [-74.500,-12.713],
+    "span": 6.33
+   },
+   "pins": [
+    {"place": "lima", "date": {"y": 1535, "m": 1, "d": 18}},
+    {"place": "cusco", "date": {"y": 1536, "m": 5}},
+    {"place": "ollantay", "date": {"y": 1537, "m": 1}, "certainty": "estimated", "source": ["hemming"]},
+    {"place": "vilcabamba", "date": {"y": 1572, "m": 6, "d": 24}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "pizarro", "mode": "land", "from": "cusco", "to": "lima", "t": [0, 28], "certainty": "estimated", "source": ["hemming"], "path": [[-71.970,-13.520],[-72.880,-13.630],[-73.960,-13.650],[-74.230,-13.160],[-75.500,-11.775],[-77.030,-12.046]]},
+    {"id": "r8-2", "unit": "manco", "mode": "land", "from": "cusco", "to": "ollantay", "t": [34, 50], "path": [[-71.970,-13.520],[-72.265,-13.258]]},
+    {"id": "r8-3", "unit": "manco", "mode": "land", "from": "ollantay", "to": "vilcabamba", "t": [54, 70], "certainty": "estimated", "source": ["hemming"], "path": [[-72.265,-13.258],[-72.850,-13.080],[-73.210,-12.903]]},
+    {"id": "r8-4", "unit": "toledo", "mode": "land", "from": "cusco", "to": "vilcabamba", "t": [74, 94], "certainty": "estimated", "source": ["hemming"], "path": [[-71.970,-13.520],[-72.265,-13.258],[-72.850,-13.080],[-73.210,-12.903]]}
+   ],
+   "figures": []
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "아스테카 사람들은 코르테스를 돌아온 신 케찰코아틀로 믿었다.", "en": "The Aztecs believed Cortés was the returning god Quetzalcoatl.", "ja": "アステカの人々はコルテスを帰還した神ケツァルコアトルと信じた。", "zh-TW": "阿茲特克人相信科爾特斯是歸來的神明羽蛇神。", "zh-CN": "阿兹特克人相信科尔特斯是归来的神明羽蛇神。"}, "adopted": {"ko": "코르테스 자신의 편지에는 그런 말이 없다. 정복 뒤 수십 년이 지나 글로 나온 이야기여서 지도에 넣지 않는다.", "en": "Cortés’ own letters say nothing of the kind. The story was written down decades after the conquest, so the map omits it.", "ja": "コルテス自身の書簡にそのような話はない。征服から数十年後に書かれた話なので、地図には載せない。", "zh-TW": "科爾特斯本人的信件並無此說。這是征服數十年後才見諸文字的故事，故不收入本圖。", "zh-CN": "科尔特斯本人的信件并无此说。这是征服数十年后才见诸文字的故事，故不收入本图。"}, "certainty": "confirmed", "source": ["jstor", "history"]},
+  {"claim": {"ko": "코르테스는 돌아갈 수 없도록 배를 불태웠다.", "en": "Cortés burned his ships so no one could turn back.", "ja": "コルテスは引き返せないよう船を焼き払った。", "zh-TW": "科爾特斯燒毀船隻以斷退路。", "zh-CN": "科尔特斯烧毁船只以断退路。"}, "adopted": {"ko": "불태운 것이 아니라 뭍에 올리거나 가라앉혀 못 쓰게 했다. 돛과 쇠붙이는 떼어 두었고, 불탄 배는 그리지 않는다.", "en": "They were run aground or scuttled, not burned, and their fittings were kept. The map shows no burning ships.", "ja": "焼いたのではなく、浅瀬に乗り上げさせるか沈めて使えなくした。帆や金具は取り外して残した。燃える船は描かない。", "zh-TW": "船隻並非焚毀，而是擱淺或鑿沉，帆具與鐵件則拆下保留。本圖不繪燃燒的船。", "zh-CN": "船只并非焚毁，而是搁浅或凿沉，帆具与铁件则拆下保留。本图不绘燃烧的船。"}, "certainty": "confirmed", "source": ["restall", "pbs"]},
+  {"claim": {"ko": "아타우알파는 1533년 8월 29일에 처형됐다.", "en": "Atahualpa was executed on 29 August 1533.", "ja": "アタワルパは1533年八月二十九日に処刑された。", "zh-TW": "阿塔瓦爾帕於1533年8月29日被處決。", "zh-CN": "阿塔瓦尔帕于1533年8月29日被处决。"}, "adopted": {"ko": "오래 쓰인 8월 29일은 잘못이고, 당시 문서를 따른 날짜는 7월 26일이다.", "en": "The long-repeated August date is wrong. Documents of the time point to 26 July.", "ja": "長く使われてきた八月二十九日は誤りで、当時の文書による日付は七月二十六日である。", "zh-TW": "流傳已久的8月29日有誤，依當時文件應為7月26日。", "zh-CN": "流传已久的8月29日有误，依当时文件应为7月26日。"}, "certainty": "confirmed", "source": ["histoday", "whe915"]},
+  {"claim": {"ko": "몇백 명의 에스파냐 병사만으로 두 제국이 무너졌다.", "en": "A few hundred Spaniards alone brought down both empires.", "ja": "数百人のスペイン兵だけで二つの帝国が倒れた。", "zh-TW": "僅憑數百名西班牙士兵便推翻了兩個帝國。", "zh-CN": "仅凭数百名西班牙士兵便推翻了两个帝国。"}, "adopted": {"ko": "테노치티틀란을 친 사람의 99% 이상이 틀락스칼라 등 원주민 동맹군이었다. 잉카에서는 내전과 역병이 앞서 있었다. 장면마다 동맹군을 함께 적는다.", "en": "More than 99% of the attackers of Tenochtitlan were Indigenous allies such as the Tlaxcalans. In Peru, civil war and epidemic came first. Each scene names the allies.", "ja": "テノチティトランを攻めた者の99%以上はトラスカラなど先住民の同盟軍だった。インカでは内戦と疫病が先にあった。場面ごとに同盟軍を記す。", "zh-TW": "進攻特諾奇提特蘭的人中逾99%是特拉斯卡拉等原住民盟軍，印加則先有內戰與疫病。各場景均註明盟軍。", "zh-CN": "进攻特诺奇提特兰的人中逾99%是特拉斯卡拉等原住民盟军，印加则先有内战与疫病。各场景均注明盟军。"}, "certainty": "estimated", "source": ["oup", "restall"]}
+ ],
+ "sources": [
+  {"id": "diaz", "cite": "Bernal Díaz del Castillo, Historia verdadera de la conquista de la Nueva España; H. Cortés, Cartas de relación", "checked": "reference"},
+  {"id": "coreaz", "cite": "1519년 코르테스의 배 11척을 적은 논문", "url": "https://core.ac.uk/download/10128247.pdf", "checked": "web"},
+  {"id": "oup", "cite": "OUPblog, The three greatest myths of the Fall of Tenochtitlán", "url": "https://blog.oup.com/2021/08/the-three-greatest-myths-of-the-fall-of-tenochtitlan/", "checked": "web"},
+  {"id": "jstor", "cite": "JSTOR Daily, The Mexica Didn’t Believe the Conquistadors Were Gods(C. Townsend의 연구 소개)", "url": "https://daily.jstor.org/the-mexica-didnt-believe-the-conquistadors-were-gods", "checked": "web"},
+  {"id": "history", "cite": "History.com, 모테쿠소마와 코르테스의 만남에 관한 네 가지 오해(M. Restall 인터뷰)", "url": "https://www.history.com/articles/montezuma-cortez-encounter-myths", "checked": "web"},
+  {"id": "restall", "cite": "M. Restall, Seven Myths of the Spanish Conquest (2003)", "url": "https://academic.oup.com/book/47849", "checked": "web"},
+  {"id": "pbs", "cite": "PBS Conquistadors, Cortés — 배를 가라앉힌 일", "url": "https://www.pbs.org/conquistadors/cortes/cortes_d00.html", "checked": "web"},
+  {"id": "whe915", "cite": "World History Encyclopedia, Atahualpa", "url": "https://www.worldhistory.org/Atahualpa/", "checked": "web"},
+  {"id": "histoday", "cite": "History Today, The Murder of an Emperor", "url": "https://www.historytoday.com/node/56066", "checked": "web"},
+  {"id": "hemming", "cite": "J. Hemming, The Conquest of the Incas (1970)", "checked": "reference"}
+ ]
+}

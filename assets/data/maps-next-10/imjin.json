@@ -1,0 +1,524 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "imjin",
+ "no": 7,
+ "status": "draft",
+ "title": {
+  "ko": "임진왜란 7년 — 부산에서 노량까지",
+  "en": "The Imjin War — From Busan to Noryang",
+  "ja": "文禄・慶長の役 — 釜山から露梁まで",
+  "zh-TW": "壬辰倭亂七年 — 從釜山到露梁",
+  "zh-CN": "万历朝鲜战争七年 — 从釜山到露梁"
+ },
+ "years": [1592, 1598],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [122, 32, 131, 44],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "jos": {
+   "name": {"ko": "조선", "en": "Joseon", "ja": "朝鮮", "zh-TW": "朝鮮", "zh-CN": "朝鲜"},
+   "color": "#5B9BE6"
+  },
+  "jpn": {
+   "name": {"ko": "일본", "en": "Japan", "ja": "日本", "zh-TW": "日本", "zh-CN": "日本"},
+   "color": "#D9655B"
+  },
+  "min": {
+   "name": {"ko": "명", "en": "Ming", "ja": "明", "zh-TW": "明朝", "zh-CN": "明朝"},
+   "color": "#E0A458"
+  }
+ },
+ "units": {
+  "konishi": {
+   "name": {"ko": "고니시 유키나가의 군대", "en": "Konishi Yukinaga’s army", "ja": "小西行長の軍", "zh-TW": "小西行長軍", "zh-CN": "小西行长军"},
+   "faction": "jpn"
+  },
+  "kato": {
+   "name": {"ko": "가토 기요마사의 군대", "en": "Katō Kiyomasa’s army", "ja": "加藤清正の軍", "zh-TW": "加藤清正軍", "zh-CN": "加藤清正军"},
+   "faction": "jpn"
+  },
+  "jarmy": {
+   "name": {"ko": "일본군", "en": "Japanese army", "ja": "日本軍", "zh-TW": "日軍", "zh-CN": "日军"},
+   "faction": "jpn"
+  },
+  "jnavy": {
+   "name": {"ko": "일본 수군", "en": "Japanese fleet", "ja": "日本水軍", "zh-TW": "日本水軍", "zh-CN": "日本水军"},
+   "faction": "jpn"
+  },
+  "king": {
+   "name": {"ko": "선조의 피란길", "en": "King Seonjo’s flight", "ja": "宣祖の避難", "zh-TW": "宣祖的避難之路", "zh-CN": "宣祖的避难之路"},
+   "faction": "jos"
+  },
+  "yi": {
+   "name": {"ko": "이순신의 함대", "en": "Yi Sun-sin’s fleet", "ja": "李舜臣の艦隊", "zh-TW": "李舜臣艦隊", "zh-CN": "李舜臣舰队"},
+   "faction": "jos"
+  },
+  "won": {
+   "name": {"ko": "원균의 함대", "en": "Won Gyun’s fleet", "ja": "元均の艦隊", "zh-TW": "元均艦隊", "zh-CN": "元均舰队"},
+   "faction": "jos"
+  },
+  "ming": {
+   "name": {"ko": "명군", "en": "Ming army", "ja": "明軍", "zh-TW": "明軍", "zh-CN": "明军"},
+   "faction": "min"
+  },
+  "allied": {
+   "name": {"ko": "조선·명 연합 함대", "en": "Joseon–Ming fleet", "ja": "朝鮮・明連合艦隊", "zh-TW": "朝鮮與明朝聯合艦隊", "zh-CN": "朝鲜与明朝联合舰队"},
+   "faction": "jos"
+  }
+ },
+ "places": {
+  "nagoya": {
+   "name": {"ko": "나고야성(규슈)", "en": "Nagoya Castle (Kyushu)", "ja": "名護屋城", "zh-TW": "名護屋城（九州）", "zh-CN": "名护屋城（九州）"},
+   "ll": [129.870,33.530],
+   "kind": "port",
+   "anchor": [129.8839,33.5908]
+  },
+  "tsushima": {
+   "name": {"ko": "쓰시마", "en": "Tsushima", "ja": "対馬", "zh-TW": "對馬島", "zh-CN": "对马岛"},
+   "ll": [129.290,34.200],
+   "kind": "port",
+   "anchor": [129.349,34.1846]
+  },
+  "busan": {
+   "name": {"ko": "부산진", "en": "Busanjin", "ja": "釜山鎮", "zh-TW": "釜山鎮", "zh-CN": "釜山镇"},
+   "ll": [129.050,35.130],
+   "kind": "port",
+   "anchor": [129.0728,35.0524]
+  },
+  "dongnae": {
+   "name": {"ko": "동래", "en": "Dongnae", "ja": "東萊", "zh-TW": "東萊", "zh-CN": "东莱"},
+   "ll": [129.089,35.204],
+   "kind": "battle"
+  },
+  "gyeongju": {
+   "name": {"ko": "경주", "en": "Gyeongju", "ja": "慶州", "zh-TW": "慶州", "zh-CN": "庆州"},
+   "ll": [129.225,35.842],
+   "kind": "city"
+  },
+  "sangju": {
+   "name": {"ko": "상주", "en": "Sangju", "ja": "尚州", "zh-TW": "尚州", "zh-CN": "尚州"},
+   "ll": [128.159,36.411],
+   "kind": "battle"
+  },
+  "tangeumdae": {
+   "name": {"ko": "탄금대(충주)", "en": "Tangeumdae (Chungju)", "ja": "弾琴台(忠州)", "zh-TW": "彈琴臺（忠州）", "zh-CN": "弹琴台（忠州）"},
+   "ll": [127.905,36.987],
+   "kind": "battle"
+  },
+  "hanseong": {
+   "name": {"ko": "한양", "en": "Hanyang (Seoul)", "ja": "漢陽", "zh-TW": "漢陽", "zh-CN": "汉阳"},
+   "ll": [126.978,37.566],
+   "kind": "capital"
+  },
+  "pyongyang": {
+   "name": {"ko": "평양", "en": "Pyongyang", "ja": "平壌", "zh-TW": "平壤", "zh-CN": "平壤"},
+   "ll": [125.750,39.020],
+   "kind": "battle"
+  },
+  "uiju": {
+   "name": {"ko": "의주", "en": "Uiju", "ja": "義州", "zh-TW": "義州", "zh-CN": "义州"},
+   "ll": [124.532,40.199],
+   "kind": "city"
+  },
+  "hamheung": {
+   "name": {"ko": "함흥", "en": "Hamheung", "ja": "咸興", "zh-TW": "咸興", "zh-CN": "咸兴"},
+   "ll": [127.536,39.918],
+   "kind": "city"
+  },
+  "hoeryeong": {
+   "name": {"ko": "회령", "en": "Hoeryeong", "ja": "会寧", "zh-TW": "會寧", "zh-CN": "会宁"},
+   "ll": [129.750,42.443],
+   "kind": "city"
+  },
+  "yeosu": {
+   "name": {"ko": "전라좌수영(여수)", "en": "Left Jeolla Naval Base (Yeosu)", "ja": "全羅左水営(麗水)", "zh-TW": "全羅左水營（麗水）", "zh-CN": "全罗左水营（丽水）"},
+   "ll": [127.737,34.742],
+   "kind": "port",
+   "anchor": [127.8572,34.672]
+  },
+  "okpo": {
+   "name": {"ko": "옥포", "en": "Okpo", "ja": "玉浦", "zh-TW": "玉浦", "zh-CN": "玉浦"},
+   "ll": [128.690,34.893],
+   "kind": "naval",
+   "anchor": [128.7853,34.9178]
+  },
+  "gyeonnaeryang": {
+   "name": {"ko": "견내량", "en": "Gyeonnaeryang", "ja": "見乃梁", "zh-TW": "見乃梁", "zh-CN": "见乃梁"},
+   "ll": [128.470,34.880],
+   "kind": "naval",
+   "anchor": [128.470,34.850]
+  },
+  "hansan": {
+   "name": {"ko": "한산도", "en": "Hansan Island", "ja": "閑山島", "zh-TW": "閑山島", "zh-CN": "闲山岛"},
+   "ll": [128.470,34.790],
+   "kind": "naval",
+   "anchor": [128.470,34.790]
+  },
+  "jinju": {
+   "name": {"ko": "진주성", "en": "Jinju Fortress", "ja": "晋州城", "zh-TW": "晉州城", "zh-CN": "晋州城"},
+   "ll": [128.076,35.190],
+   "kind": "battle"
+  },
+  "byeokje": {
+   "name": {"ko": "벽제관", "en": "Byeokjegwan", "ja": "碧蹄館", "zh-TW": "碧蹄館", "zh-CN": "碧蹄馆"},
+   "ll": [126.877,37.700],
+   "kind": "battle"
+  },
+  "haengju": {
+   "name": {"ko": "행주산성", "en": "Haengju Fortress", "ja": "幸州山城", "zh-TW": "幸州山城", "zh-CN": "幸州山城"},
+   "ll": [126.830,37.600],
+   "kind": "battle"
+  },
+  "liaoyang": {
+   "name": {"ko": "랴오양", "en": "Liaoyang", "ja": "遼陽", "zh-TW": "遼陽", "zh-CN": "辽阳"},
+   "ll": [123.170,41.270],
+   "kind": "city"
+  },
+  "chilcheon": {
+   "name": {"ko": "칠천량", "en": "Chilcheollyang", "ja": "漆川梁", "zh-TW": "漆川梁", "zh-CN": "漆川梁"},
+   "ll": [128.630,34.990],
+   "kind": "naval",
+   "anchor": [128.630,34.990]
+  },
+  "namwon": {
+   "name": {"ko": "남원", "en": "Namwon", "ja": "南原", "zh-TW": "南原", "zh-CN": "南原"},
+   "ll": [127.390,35.416],
+   "kind": "battle"
+  },
+  "jeonju": {
+   "name": {"ko": "전주", "en": "Jeonju", "ja": "全州", "zh-TW": "全州", "zh-CN": "全州"},
+   "ll": [127.148,35.824],
+   "kind": "city"
+  },
+  "jiksan": {
+   "name": {"ko": "직산", "en": "Jiksan", "ja": "稷山", "zh-TW": "稷山", "zh-CN": "稷山"},
+   "ll": [127.152,36.888],
+   "kind": "battle"
+  },
+  "eoranpo": {
+   "name": {"ko": "어란포", "en": "Eoranpo", "ja": "於蘭浦", "zh-TW": "於蘭浦", "zh-CN": "於兰浦"},
+   "ll": [126.470,34.360],
+   "kind": "port",
+   "anchor": [126.460,34.340]
+  },
+  "byeokpajin": {
+   "name": {"ko": "벽파진", "en": "Byeokpajin", "ja": "碧波津", "zh-TW": "碧波津", "zh-CN": "碧波津"},
+   "ll": [126.345,34.540],
+   "kind": "port",
+   "anchor": [126.360,34.535]
+  },
+  "usuyeong": {
+   "name": {"ko": "전라우수영", "en": "Right Jeolla Naval Base", "ja": "全羅右水営", "zh-TW": "全羅右水營", "zh-CN": "全罗右水营"},
+   "ll": [126.306,34.588],
+   "kind": "port",
+   "anchor": [126.280,34.585]
+  },
+  "myeongnyang": {
+   "name": {"ko": "명량(울돌목)", "en": "Myeongnyang Strait", "ja": "鳴梁", "zh-TW": "鳴梁", "zh-CN": "鸣梁"},
+   "ll": [126.310,34.570],
+   "kind": "naval",
+   "anchor": [126.310,34.570]
+  },
+  "ulsan": {
+   "name": {"ko": "울산왜성", "en": "Ulsan Japanese Castle", "ja": "蔚山倭城", "zh-TW": "蔚山倭城", "zh-CN": "蔚山倭城"},
+   "ll": [129.337,35.553],
+   "kind": "battle"
+  },
+  "sacheon": {
+   "name": {"ko": "사천왜성", "en": "Sacheon Japanese Castle", "ja": "泗川倭城", "zh-TW": "泗川倭城", "zh-CN": "泗川倭城"},
+   "ll": [128.050,34.985],
+   "kind": "battle",
+   "anchor": [128.020,34.960]
+  },
+  "suncheon": {
+   "name": {"ko": "순천왜성", "en": "Suncheon Japanese Castle", "ja": "順天倭城", "zh-TW": "順天倭城", "zh-CN": "顺天倭城"},
+   "ll": [127.573,34.905],
+   "kind": "battle",
+   "anchor": [127.600,34.900]
+  },
+  "noryang": {
+   "name": {"ko": "노량", "en": "Noryang", "ja": "露梁", "zh-TW": "露梁", "zh-CN": "露梁"},
+   "ll": [127.880,34.940],
+   "kind": "naval",
+   "anchor": [127.860,34.935]
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [1592, 1592],
+   "title": {"ko": "부산 앞바다의 배", "en": "Ships off Busan", "ja": "釜山沖の船", "zh-TW": "釜山外海的船隊", "zh-CN": "釜山外海的船队"},
+   "text": {
+    "ko": "음력 4월 13일, 고니시 유키나가의 선봉이 쓰시마를 떠나 부산 앞바다에 닿았다. 이튿날 부산진이, 그다음 날 동래가 무너졌다.",
+    "en": "On the 13th day of the fourth lunar month Konishi Yukinaga’s vanguard sailed from Tsushima to Busan. Busanjin fell the next day and Dongnae the day after.",
+    "ja": "旧暦四月十三日、小西行長の先鋒が対馬を出て釜山沖に着いた。翌日に釜山鎮が、その次の日に東萊が落ちた。",
+    "zh-TW": "農曆四月十三日，小西行長的先鋒自對馬島抵達釜山外海。次日釜山鎮陷落，再隔一日東萊失守。",
+    "zh-CN": "农历四月十三日，小西行长的先锋自对马岛抵达釜山外海。次日釜山镇陷落，再隔一日东莱失守。"
+   },
+   "camera": {
+    "center": [129.467,34.367],
+    "span": 2.93
+   },
+   "pins": [
+    {"place": "nagoya", "date": {"y": 1592}},
+    {"place": "tsushima", "date": {"y": 1592}},
+    {"place": "busan", "date": {"y": 1592, "m": 4, "d": 14, "cal": "lunar"}},
+    {"place": "dongnae", "date": {"y": 1592, "m": 4, "d": 15, "cal": "lunar"}}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "konishi", "mode": "sea", "from": "nagoya", "to": "tsushima", "t": [0, 25], "path": [[129.8839,33.5908],[129.7369,33.6332],[129.6991,33.6386],[129.5857,33.7304],[129.349,34.1846]]},
+    {"id": "r1-2", "unit": "konishi", "mode": "sea", "from": "tsushima", "to": "busan", "t": [32, 60], "path": [[129.349,34.1846],[129.4747,34.3104],[129.4826,34.3183],[129.4905,34.3183],[129.5299,34.4997],[129.5536,34.5392],[129.5694,34.5944],[129.5773,34.6733],[129.5694,34.7206],[129.4195,34.8705],[129.0728,35.0524]]},
+    {"id": "r1-3", "unit": "konishi", "mode": "land", "from": "busan", "to": "dongnae", "t": [70, 88], "path": [[129.050,35.130],[129.089,35.204]]}
+   ],
+   "figures": [
+    {"label": {"ko": "고니시의 제1군", "en": "Konishi’s First Division", "ja": "小西の第一軍", "zh-TW": "小西的第一軍", "zh-CN": "小西的第一军"}, "n": 18700, "unit": "people", "certainty": "confirmed", "source": ["sillok", "sgsg"]},
+    {"label": {"ko": "바다를 건넌 9개 부대의 편성 인원", "en": "Nine divisions on the rolls", "ja": "渡海した九軍の編成人数", "zh-TW": "渡海九軍的編制人數", "zh-CN": "渡海九军的编制人数"}, "n": 158700, "unit": "people", "certainty": "estimated", "source": ["jinchu"]}
+   ]
+  },
+  {
+   "no": 2,
+   "years": [1592, 1592],
+   "title": {"ko": "스무 날의 길", "en": "Twenty Days to the Capital", "ja": "二十日の道", "zh-TW": "二十日之路", "zh-CN": "二十日之路"},
+   "text": {
+    "ko": "신립이 탄금대에서 무너진 뒤 왜군은 상륙 20일 만에 한양에 들어갔다. 선조는 의주까지 물러났고, 가토는 함경도로 올라갔다.",
+    "en": "After Sin Rip’s defeat at Tangeumdae the invaders entered the capital twenty days after landing. King Seonjo withdrew to Uiju, and Katō turned northeast.",
+    "ja": "申砬が弾琴台で敗れた後、日本軍は上陸から二十日で漢陽に入った。宣祖は義州まで退き、加藤は咸鏡道へ向かった。",
+    "zh-TW": "申砬在彈琴臺兵敗後，日軍登陸二十天便進入漢陽。宣祖退至義州，加藤清正則北上咸鏡道。",
+    "zh-CN": "申砬在弹琴台兵败后，日军登陆二十天便进入汉阳。宣祖退至义州，加藤清正则北上咸镜道。"
+   },
+   "camera": {
+    "center": [127.141,38.823],
+    "span": 12.67
+   },
+   "pins": [
+    {"place": "sangju", "date": {"y": 1592, "m": 4, "d": 25, "cal": "lunar"}},
+    {"place": "tangeumdae", "date": {"y": 1592, "m": 4, "d": 28, "cal": "lunar"}},
+    {"place": "hanseong", "date": {"y": 1592, "m": 5, "d": 3, "cal": "lunar"}},
+    {"place": "pyongyang", "date": {"y": 1592, "m": 6, "d": 15, "cal": "lunar"}},
+    {"place": "uiju", "date": {"y": 1592, "m": 6, "d": 22, "cal": "lunar"}},
+    {"place": "hamheung", "date": {"y": 1592, "m": 6, "cal": "lunar"}, "certainty": "estimated", "source": ["sillok"]},
+    {"place": "hoeryeong", "date": {"y": 1592, "m": 7, "d": 23, "cal": "lunar"}, "certainty": "estimated", "source": ["sillok"]}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "konishi", "mode": "land", "from": "dongnae", "to": "hanseong", "t": [0, 35], "path": [[129.089,35.204],[128.740,35.870],[128.159,36.411],[127.905,36.987],[127.490,37.490],[126.978,37.566]]},
+    {"id": "r2-2", "unit": "king", "mode": "land", "from": "hanseong", "to": "uiju", "t": [30, 58], "path": [[126.978,37.566],[126.555,37.971],[126.070,38.520],[125.750,39.020],[125.5307,39.5993],[125.4931,39.6369],[125.3802,39.7059],[125.240,39.710],[124.532,40.199]]},
+    {"id": "r2-3", "unit": "konishi", "mode": "land", "from": "hanseong", "to": "pyongyang", "t": [60, 78], "path": [[126.978,37.566],[126.720,37.930],[125.760,38.500],[125.750,39.020]]},
+    {"id": "r2-4", "unit": "kato", "mode": "land", "from": "hanseong", "to": "hoeryeong", "t": [62, 95], "path": [[126.978,37.566],[127.110,38.100],[127.480,39.050],[127.3061,39.176],[127.2824,39.2154],[127.2824,39.3575],[127.2903,39.4048],[127.4245,39.752],[127.536,39.918],[129.200,40.800],[129.750,42.443]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 3,
+   "years": [1592, 1592],
+   "title": {"ko": "학의 날개", "en": "The Crane’s Wings", "ja": "鶴の翼", "zh-TW": "鶴翼", "zh-CN": "鹤翼"},
+   "text": {
+    "ko": "이순신은 옥포에서 첫 승리를 거뒀다. 음력 7월 8일에는 견내량의 일본 함대를 한산도 앞 넓은 바다로 끌어내 학익진으로 에워쌌다.",
+    "en": "Yi Sun-sin won his first victory at Okpo. On the 8th day of the seventh lunar month he drew a Japanese fleet out of Gyeonnaeryang into open water off Hansan Island and closed his crane-wing line around it.",
+    "ja": "李舜臣は玉浦で最初の勝利を挙げた。旧暦七月八日、見乃梁の日本艦隊を閑山島沖の広い海へ誘い出し、鶴翼の陣で囲んだ。",
+    "zh-TW": "李舜臣在玉浦首戰告捷。農曆七月八日，他將見乃梁的日本艦隊誘至閑山島外的開闊海面，以鶴翼陣合圍。",
+    "zh-CN": "李舜臣在玉浦首战告捷。农历七月八日，他将见乃梁的日本舰队诱至闲山岛外的开阔海面，以鹤翼阵合围。"
+   },
+   "camera": {
+    "center": [128.405,34.806],
+    "span": 1.88
+   },
+   "pins": [
+    {"place": "yeosu", "date": {"y": 1592, "m": 5, "cal": "lunar"}},
+    {"place": "okpo", "date": {"y": 1592, "m": 5, "d": 7, "cal": "lunar"}},
+    {"place": "gyeonnaeryang", "date": {"y": 1592, "m": 7, "d": 7, "cal": "lunar"}},
+    {"place": "hansan", "date": {"y": 1592, "m": 7, "d": 8, "cal": "lunar"}}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "yi", "mode": "sea", "from": "yeosu", "to": "okpo", "t": [0, 30], "path": [[127.8572,34.672],[127.980,34.560],[128.1582,34.5673],[128.2273,34.5673],[128.2745,34.5745],[128.3073,34.5855],[128.380,34.660],[128.5665,34.6633],[128.5971,34.6633],[128.6887,34.690],[128.7116,34.6976],[128.7307,34.7129],[128.800,34.780],[128.7853,34.9178]]},
+    {"id": "r3-2", "unit": "jnavy", "mode": "sea", "from": "busan", "to": "gyeonnaeryang", "t": [32, 58], "certainty": "estimated", "source": ["janggye"], "path": [[129.0728,35.0524],[128.820,34.900],[128.820,34.700],[128.640,34.6855],[128.6127,34.680],[128.550,34.680],[128.470,34.850]]},
+    {"id": "r3-3", "unit": "yi", "mode": "sea", "from": "yeosu", "to": "hansan", "t": [45, 70], "path": [[127.8572,34.672],[127.980,34.560],[128.1996,34.6905],[128.2219,34.6995],[128.3333,34.7173],[128.3734,34.7173],[128.3823,34.7173],[128.3867,34.7217],[128.470,34.790]], "jump": true},
+    {"id": "r3-4", "unit": "jnavy", "mode": "sea", "from": "gyeonnaeryang", "to": "hansan", "t": [72, 84], "path": [[128.470,34.850],[128.470,34.790]]}
+   ],
+   "figures": [
+    {"label": {"ko": "일본 함선", "en": "Japanese ships", "ja": "日本の船", "zh-TW": "日本船隻", "zh-CN": "日本船只"}, "n": 73, "unit": "ships", "certainty": "confirmed", "source": ["hansanency", "naval12"]},
+    {"label": {"ko": "깨지거나 붙잡힌 배", "en": "Ships destroyed or captured", "ja": "破壊・捕獲された船", "zh-TW": "被毀或被俘的船隻", "zh-CN": "被毁或被俘的船只"}, "n": 59, "unit": "ships", "certainty": "confirmed", "source": ["khan", "naval12"]},
+    {"label": {"ko": "조선 함대", "en": "Joseon fleet", "ja": "朝鮮艦隊", "zh-TW": "朝鮮艦隊", "zh-CN": "朝鲜舰队"}, "n": 56, "unit": "ships", "certainty": "estimated", "source": ["naval12"]}
+   ]
+  },
+  {
+   "no": 4,
+   "years": [1592, 1593],
+   "title": {"ko": "돌아온 평양, 행주의 산성", "en": "Pyongyang Regained, Haengju Held", "ja": "平壌の奪還と幸州山城", "zh-TW": "收復平壤，固守幸州", "zh-CN": "收复平壤，固守幸州"},
+   "text": {
+    "ko": "진주성이 버텨 냈고, 이듬해 1월 조선과 명의 군대가 평양을 되찾았다. 벽제관에서 명군이 밀려난 뒤, 권율이 2월 행주산성을 지켰다.",
+    "en": "Jinju held out. In the first lunar month of 1593 Joseon and Ming troops retook Pyongyang. The Ming were checked at Byeokjegwan, and in the second month Gwon Yul held Haengju.",
+    "ja": "晋州城が持ちこたえ、翌年一月に朝鮮・明軍が平壌を取り戻した。碧蹄館で明軍が退いた後、権慄が二月に幸州山城を守った。",
+    "zh-TW": "晉州城堅守成功，翌年正月朝鮮與明軍收復平壤。明軍在碧蹄館受挫後，權慄於二月守住幸州山城。",
+    "zh-CN": "晋州城坚守成功，翌年正月朝鲜与明军收复平壤。明军在碧蹄馆受挫后，权栗于二月守住幸州山城。"
+   },
+   "camera": {
+    "center": [125.623,38.230],
+    "span": 10.64
+   },
+   "pins": [
+    {"place": "jinju", "date": {"y": 1592, "m": 10, "cal": "lunar"}},
+    {"place": "pyongyang", "date": {"y": 1593, "m": 1, "d": 9, "cal": "lunar"}},
+    {"place": "byeokje", "date": {"y": 1593, "m": 1, "d": 27, "cal": "lunar"}},
+    {"place": "haengju", "date": {"y": 1593, "m": 2, "d": 12, "cal": "lunar"}}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "ming", "mode": "land", "from": "liaoyang", "to": "uiju", "t": [0, 22], "path": [[123.170,41.270],[124.060,40.450],[124.532,40.199]]},
+    {"id": "r4-2", "unit": "ming", "mode": "land", "from": "uiju", "to": "pyongyang", "t": [26, 46], "path": [[124.532,40.199],[125.240,39.710],[125.4053,39.6557],[125.4492,39.6557],[125.4868,39.6432],[125.5119,39.6118],[125.750,39.020]]},
+    {"id": "r4-3", "unit": "ming", "mode": "land", "from": "pyongyang", "to": "byeokje", "t": [52, 72], "path": [[125.750,39.020],[126.070,38.520],[126.555,37.971],[126.877,37.700]]},
+    {"id": "r4-4", "unit": "jarmy", "mode": "land", "from": "hanseong", "to": "haengju", "t": [78, 92], "path": [[126.978,37.566],[126.830,37.600]]}
+   ],
+   "figures": [
+    {"label": {"ko": "평양으로 온 명군", "en": "Ming troops sent to Pyongyang", "ja": "平壌へ来た明軍", "zh-TW": "前往平壤的明軍", "zh-CN": "前往平壤的明军"}, "n": 43000, "unit": "people", "certainty": "estimated", "source": ["sillok"]},
+    {"label": {"ko": "진주성을 지킨 군사", "en": "Garrison of Jinju", "ja": "晋州城の守備兵", "zh-TW": "晉州城守軍", "zh-CN": "晋州城守军"}, "n": 3800, "unit": "people", "certainty": "estimated", "source": ["sillok"]}
+   ]
+  },
+  {
+   "no": 5,
+   "years": [1593, 1593],
+   "title": {"ko": "남쪽 바닷가의 성", "en": "Castles on the Southern Shore", "ja": "南の海辺の城", "zh-TW": "南方海岸的城", "zh-CN": "南方海岸的城"},
+   "text": {
+    "ko": "한양에서 물러난 왜군은 남해안에 성을 쌓았다. 음력 6월에는 진주성을 다시 쳐서 함락했고, 성안의 군사와 백성이 죽었다.",
+    "en": "Withdrawing from the capital, the Japanese built castles along the south coast. In the sixth lunar month they attacked Jinju again, took it, and killed soldiers and townspeople.",
+    "ja": "漢陽から退いた日本軍は南海岸に城を築いた。旧暦六月、晋州城を再び攻めて落とし、城内の兵と民が殺された。",
+    "zh-TW": "日軍撤出漢陽後，在南部海岸築城。農曆六月再攻晉州城並將其攻陷，城中軍民遇害。",
+    "zh-CN": "日军撤出汉阳后，在南部海岸筑城。农历六月再攻晋州城并将其攻陷，城中军民遇害。"
+   },
+   "camera": {
+    "center": [128.014,36.348],
+    "span": 4.26
+   },
+   "pins": [
+    {"place": "hanseong", "date": {"y": 1593, "m": 4, "d": 18, "cal": "lunar"}, "certainty": "estimated", "source": ["sillok"]},
+    {"place": "busan", "date": {"y": 1593, "m": 5, "cal": "lunar"}, "certainty": "estimated", "source": ["sillok"]},
+    {"place": "jinju", "date": {"y": 1593, "m": 6, "d": 29, "cal": "lunar"}}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "jarmy", "mode": "land", "from": "hanseong", "to": "busan", "t": [0, 45], "path": [[126.978,37.566],[127.905,36.987],[128.159,36.411],[128.740,35.870],[129.050,35.130]], "jump": true},
+    {"id": "r5-2", "unit": "jarmy", "mode": "land", "from": "busan", "to": "jinju", "t": [55, 88], "path": [[129.050,35.130],[128.700,35.240],[128.400,35.270],[128.076,35.190]]}
+   ],
+   "figures": [
+    {"label": {"ko": "진주를 친 일본군(편성 인원)", "en": "Japanese at Jinju (on the rolls)", "ja": "晋州を攻めた日本軍(編成人数)", "zh-TW": "進攻晉州的日軍（編制人數）", "zh-CN": "进攻晋州的日军（编制人数）"}, "n": 93000, "unit": "people", "certainty": "estimated", "source": ["jinchu"]}
+   ]
+  },
+  {
+   "no": 6,
+   "years": [1597, 1597],
+   "title": {"ko": "다시 온 배", "en": "The Ships Return", "ja": "再び来た船", "zh-TW": "捲土重來的船隊", "zh-CN": "卷土重来的船队"},
+   "text": {
+    "ko": "협상이 깨지자 왜군이 다시 건너왔다. 음력 7월 칠천량에서 원균의 수군이 무너졌고, 왜군은 남원과 전주를 지나 직산까지 올라갔다.",
+    "en": "When talks failed the Japanese crossed again. In the seventh lunar month Won Gyun’s fleet was destroyed at Chilcheollyang, and the army pushed through Namwon and Jeonju to Jiksan.",
+    "ja": "交渉が破れ、日本軍が再び海を渡った。旧暦七月、漆川梁で元均の水軍が壊滅し、日本軍は南原と全州を経て稷山まで北上した。",
+    "zh-TW": "談判破裂後日軍再度渡海。農曆七月，元均的水軍在漆川梁覆滅，日軍經南原、全州北上至稷山。",
+    "zh-CN": "谈判破裂后日军再度渡海。农历七月，元均的水军在漆川梁覆灭，日军经南原、全州北上至稷山。"
+   },
+   "camera": {
+    "center": [128.085,35.784],
+    "span": 3.86
+   },
+   "pins": [
+    {"place": "chilcheon", "date": {"y": 1597, "m": 7, "d": 16, "cal": "lunar"}},
+    {"place": "namwon", "date": {"y": 1597, "m": 8, "d": 16, "cal": "lunar"}},
+    {"place": "jeonju", "date": {"y": 1597, "m": 8, "cal": "lunar"}},
+    {"place": "jiksan", "date": {"y": 1597, "m": 9, "d": 7, "cal": "lunar"}}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "won", "mode": "sea", "from": "hansan", "to": "chilcheon", "t": [0, 25], "certainty": "estimated", "source": ["sillok"], "path": [[128.470,34.790],[128.550,34.680],[128.730,34.680],[128.820,34.700],[128.850,34.950],[128.7538,35.0122],[128.7296,35.0364],[128.7098,35.0452],[128.701,35.0474],[128.679,35.032],[128.630,34.990]]},
+    {"id": "r6-2", "unit": "jarmy", "mode": "land", "from": "busan", "to": "namwon", "t": [30, 58], "path": [[129.050,35.130],[128.700,35.240],[128.076,35.190],[127.620,35.130],[127.390,35.416]], "jump": true},
+    {"id": "r6-3", "unit": "jarmy", "mode": "land", "from": "namwon", "to": "jiksan", "t": [64, 92], "path": [[127.390,35.416],[127.148,35.824],[127.120,36.450],[127.152,36.888]]}
+   ],
+   "figures": [
+    {"label": {"ko": "다시 건너온 일본군(편성 인원)", "en": "Second invasion force (on the rolls)", "ja": "再び渡った日本軍(編成人数)", "zh-TW": "再次渡海的日軍（編制人數）", "zh-CN": "再次渡海的日军（编制人数）"}, "n": 141500, "unit": "people", "certainty": "estimated", "source": ["jinchu"]}
+   ]
+  },
+  {
+   "no": 7,
+   "years": [1597, 1597],
+   "title": {"ko": "울돌목의 열세 척", "en": "Thirteen Ships at Myeongnyang", "ja": "鳴梁の十三隻", "zh-TW": "鳴梁十三艦", "zh-CN": "鸣梁十三舰"},
+   "text": {
+    "ko": "음력 9월 16일, 이순신은 명량에서 전선 13척으로 일본 함선 133척을 맞았다. 앞선 31척이 부서지자 일본 함대가 물러났다.",
+    "en": "On the 16th day of the ninth lunar month Yi met 133 Japanese ships at Myeongnyang with 13. When 31 of the leading ships were wrecked, the fleet drew off.",
+    "ja": "旧暦九月十六日、李舜臣は鳴梁で戦船13隻をもって日本の船133隻を迎えた。先頭の31隻が壊されると日本艦隊は退いた。",
+    "zh-TW": "農曆九月十六日，李舜臣在鳴梁以13艘戰船迎擊133艘日本船。前列31艘被擊毀後，日本艦隊退去。",
+    "zh-CN": "农历九月十六日，李舜臣在鸣梁以13艘战船迎击133艘日本船。前列31艘被击毁后，日本舰队退去。"
+   },
+   "camera": {
+    "center": [126.375,34.464],
+    "span": 1.88
+   },
+   "pins": [
+    {"place": "eoranpo", "date": {"y": 1597, "m": 9, "cal": "lunar"}},
+    {"place": "byeokpajin", "date": {"y": 1597, "m": 8, "d": 29, "cal": "lunar"}},
+    {"place": "usuyeong", "date": {"y": 1597, "m": 9, "d": 15, "cal": "lunar"}},
+    {"place": "myeongnyang", "date": {"y": 1597, "m": 9, "d": 16, "cal": "lunar"}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "yi", "mode": "sea", "from": "byeokpajin", "to": "usuyeong", "t": [0, 25], "certainty": "estimated", "source": ["nanjung"], "path": [[126.360,34.535],[126.340,34.5568],[126.280,34.585]], "jump": true},
+    {"id": "r7-2", "unit": "jnavy", "mode": "sea", "from": "eoranpo", "to": "byeokpajin", "t": [30, 60], "certainty": "estimated", "source": ["nanjung"], "path": [[126.460,34.340],[126.4118,34.4764],[126.4118,34.490],[126.4091,34.4927],[126.360,34.535]], "jump": true},
+    {"id": "r7-3", "unit": "yi", "mode": "sea", "from": "usuyeong", "to": "myeongnyang", "t": [62, 78], "certainty": "estimated", "source": ["nanjung"], "path": [[126.280,34.585],[126.310,34.570]]}
+   ],
+   "figures": [
+    {"label": {"ko": "조선 전선", "en": "Joseon warships", "ja": "朝鮮の戦船", "zh-TW": "朝鮮戰船", "zh-CN": "朝鲜战船"}, "n": 13, "unit": "ships", "certainty": "confirmed", "source": ["mnency", "nanjung"]},
+    {"label": {"ko": "일본 함선", "en": "Japanese ships", "ja": "日本の船", "zh-TW": "日本船隻", "zh-CN": "日本船只"}, "n": 133, "unit": "ships", "certainty": "confirmed", "source": ["mnency", "nanjung"]},
+    {"label": {"ko": "깨진 일본 배", "en": "Japanese ships wrecked", "ja": "壊れた日本の船", "zh-TW": "被擊毀的日本船", "zh-CN": "被击毁的日本船"}, "n": 31, "unit": "ships", "certainty": "confirmed", "source": ["mnency", "nanjung"]}
+   ]
+  },
+  {
+   "no": 8,
+   "years": [1597, 1598],
+   "title": {"ko": "마지막 바다", "en": "The Last Sea", "ja": "最後の海", "zh-TW": "最後的海", "zh-CN": "最后的海"},
+   "text": {
+    "ko": "도요토미 히데요시가 죽자 왜군은 성을 비우고 떠나려 했다. 음력 11월 19일 새벽, 이순신과 명의 진린이 노량에서 퇴로를 막았고 이순신은 이 싸움에서 전사했다.",
+    "en": "After Toyotomi Hideyoshi died, the Japanese prepared to leave their castles. Before dawn on the 19th day of the eleventh lunar month, Yi and the Ming admiral Chen Lin blocked the way at Noryang, where Yi was killed.",
+    "ja": "豊臣秀吉が死ぬと日本軍は城を捨てて去ろうとした。旧暦十一月十九日の未明、李舜臣と明の陳璘が露梁で退路を断ち、李舜臣はこの戦いで戦死した。",
+    "zh-TW": "豐臣秀吉死後，日軍準備棄城撤離。農曆十一月十九日凌晨，李舜臣與明將陳璘在露梁截斷退路，李舜臣於此役陣亡。",
+    "zh-CN": "丰臣秀吉死后，日军准备弃城撤离。农历十一月十九日凌晨，李舜臣与明将陈璘在露梁截断退路，李舜臣于此役阵亡。"
+   },
+   "camera": {
+    "center": [128.157,36.221],
+    "span": 4.71
+   },
+   "pins": [
+    {"place": "ulsan", "date": {"y": 1597, "m": 12, "cal": "lunar"}},
+    {"place": "sacheon", "date": {"y": 1598, "m": 10, "d": 1, "cal": "lunar"}},
+    {"place": "suncheon", "date": {"y": 1598, "m": 11, "cal": "lunar"}},
+    {"place": "noryang", "date": {"y": 1598, "m": 11, "d": 19, "cal": "lunar"}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "ming", "mode": "land", "from": "hanseong", "to": "ulsan", "t": [0, 30], "certainty": "estimated", "source": ["sillok"], "path": [[126.978,37.566],[127.905,36.987],[128.740,36.570],[129.225,35.842],[129.337,35.553]], "jump": true},
+    {"id": "r8-2", "unit": "jnavy", "mode": "strait", "from": "sacheon", "to": "noryang", "t": [46, 70], "certainty": "estimated", "source": ["nanjung"], "path": [[128.050,34.985],[127.960,34.945],[127.900,34.945],[127.880,34.940]], "jump": true},
+    {"id": "r8-3", "unit": "allied", "mode": "sea", "from": "suncheon", "to": "noryang", "t": [50, 76], "certainty": "estimated", "source": ["nanjung"], "path": [[127.600,34.900],[127.6491,34.8891],[127.660,34.8782],[127.6627,34.8755],[127.860,34.935]]}
+   ],
+   "figures": []
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "이순신은 명량에 쇠사슬을 걸어 일본 배를 뒤엎었다.", "en": "Yi strung an iron chain across Myeongnyang and capsized the Japanese ships.", "ja": "李舜臣は鳴梁に鉄鎖を張って日本の船を転覆させた。", "zh-TW": "李舜臣在鳴梁拉起鐵鏈掀翻日本船。", "zh-CN": "李舜臣在鸣梁拉起铁链掀翻日本船。"}, "adopted": {"ko": "『난중일기』와 장계에는 쇠사슬이 나오지 않는다. 후대의 전승이며 연구자 사이에 논란이 있다. 지도에는 그리지 않는다.", "en": "Neither Yi’s war diary nor his reports mention a chain. It is a later tradition that scholars dispute, and the map does not draw it.", "ja": "『乱中日記』にも報告書にも鉄鎖は出てこない。後世の伝承で、研究者の間で議論がある。地図には描かない。", "zh-TW": "《亂中日記》與奏報中均未提及鐵鏈。此為後世傳說，學界尚有爭議，本圖不予繪出。", "zh-CN": "《乱中日记》与奏报中均未提及铁链。此为后世传说，学界尚有争议，本图不予绘出。"}, "certainty": "estimated", "source": ["mnchain", "naval12"]},
+  {"claim": {"ko": "명량 해전에서 이순신의 배는 12척이었다.", "en": "Yi had twelve ships at Myeongnyang.", "ja": "鳴梁海戦での李舜臣の船は12隻だった。", "zh-TW": "鳴梁海戰時李舜臣有12艘船。", "zh-CN": "鸣梁海战时李舜臣有12艘船。"}, "adopted": {"ko": "“아직 열두 척이 있다”는 장계 때의 수다. 뒤에 한 척이 더해져 싸움에는 13척이 나섰다. 기존 편과 같은 값이다.", "en": "Twelve is the number in his earlier report to the throne. One more was added, and thirteen fought. Our other works use the same number.", "ja": "「なお十二隻あり」は報告書の時点の数である。後に一隻が加わり、戦いには13隻が出た。既存の作品と同じ値である。", "zh-TW": "「尚有十二」是先前奏報時的數目，其後增加一艘，實際參戰為13艘，與既有作品一致。", "zh-CN": "“尚有十二”是先前奏报时的数目，其后增加一艘，实际参战为13艘，与既有作品一致。"}, "certainty": "confirmed", "source": ["mnency", "nanjung"]},
+  {"claim": {"ko": "거북선은 철판을 두른 세계 최초의 철갑선이었다.", "en": "The turtle ship was the world’s first ironclad, covered in iron plates.", "ja": "亀甲船は鉄板で覆われた世界初の装甲艦だった。", "zh-TW": "龜船是覆蓋鐵板的世界首艘鐵甲艦。", "zh-CN": "龟船是覆盖铁板的世界首艘铁甲舰。"}, "adopted": {"ko": "이순신의 장계에는 등에 쇠못을 꽂았다고만 적혀 있다. 철판을 덮었는지는 확인되지 않아 ‘철갑선’이라 적지 않는다.", "en": "Yi’s report says only that iron spikes were set in the roof. Iron plating is unproven, so we do not call it an ironclad.", "ja": "李舜臣の報告書には背に鉄の錐を植えたとだけある。鉄板で覆ったかは確かめられず、「装甲艦」とは書かない。", "zh-TW": "李舜臣的奏報只說船背插有鐵錐，是否覆以鐵板無法證實，故不稱「鐵甲艦」。", "zh-CN": "李舜臣的奏报只说船背插有铁锥，是否覆以铁板无法证实，故不称“铁甲舰”。"}, "certainty": "estimated", "source": ["turtle"]},
+  {"claim": {"ko": "행주치마라는 말은 행주 대첩에서 나왔다.", "en": "The Korean word for apron, haengju-chima, comes from the battle of Haengju.", "ja": "朝鮮語の前掛け「ヘンジュチマ」は幸州の戦いに由来する。", "zh-TW": "韓語「圍裙」一詞源自幸州之戰。", "zh-CN": "韩语“围裙”一词源自幸州之战。"}, "adopted": {"ko": "이 말은 전쟁보다 앞선 1527년의 『훈몽자회』에 이미 비슷한 꼴로 나온다. 지명에서 온 이야기는 뒤에 붙은 것이다.", "en": "A form of the word already appears in Hunmong jahoe of 1527, before the war. The link to the place name was added later.", "ja": "この語は戦争より前の1527年の『訓蒙字会』にすでに似た形で見える。地名と結びつけた話は後のものである。", "zh-TW": "此詞早在戰前1527年的《訓蒙字會》中已有相近形式，與地名相連的說法是後人附會。", "zh-CN": "此词早在战前1527年的《训蒙字会》中已有相近形式，与地名相连的说法是后人附会。"}, "certainty": "confirmed", "source": ["apron"]}
+ ],
+ "sources": [
+  {"id": "sillok", "cite": "『선조실록』『선조수정실록』 1592~1598년 기사", "url": "http://sillok.history.go.kr", "checked": "reference"},
+  {"id": "nanjung", "cite": "이순신, 『난중일기』 정유년 8~9월·무술년 기사", "checked": "reference"},
+  {"id": "janggye", "cite": "이순신, 『임진장초』 견내량파왜병장(1592년 7월 15일)", "checked": "reference"},
+  {"id": "hansanency", "cite": "한국민족문화대백과사전, 한산도대첩", "url": "https://encykorea.aks.ac.kr/Article/E0061676", "checked": "web"},
+  {"id": "khan", "cite": "주간경향, 한산대첩 ‘정확한 위치’ 찾았다 — 59척 격파와 위치 논의", "url": "https://weekly.khan.co.kr/article/201911081541061", "checked": "web"},
+  {"id": "mnency", "cite": "한국민족문화대백과사전, 명량대첩", "url": "https://encykorea.aks.ac.kr/Article/E0018250", "checked": "web"},
+  {"id": "mnchain", "cite": "명량해전 철쇄설을 비판한 논문 초록", "url": "https://scholar.kyobobook.co.kr/article/detail/4010026201194", "checked": "web"},
+  {"id": "sgsg", "cite": "생글생글, ‘국제대전’ 임진왜란(고니시의 병력 18,700명)", "url": "https://sgsg.hankyung.com/article/2022070198551", "checked": "web"},
+  {"id": "jinchu", "cite": "参謀本部 編, 『日本戦史 朝鮮役』(1924); 『毛利家文書』의 군역 편성", "checked": "reference"},
+  {"id": "turtle", "cite": "이순신, 『임진장초』 당포파왜병장; 김재근, 『거북선』(1992)", "checked": "reference"},
+  {"id": "apron", "cite": "최세진, 『훈몽자회』(1527)", "checked": "reference"},
+  {"id": "naval12", "cite": "우산노트 세계 12대 해전(한산도·명량)", "url": "https://usannote.com/museum/naval-battles-12-3d.html", "checked": "repo"}
+ ]
+}
