@@ -13,6 +13,7 @@
 | 2. 나폴레옹 전쟁 — 이탈리아에서 세인트헬레나까지 | 10 | 36 | 2 | 14 | 4 |
 | 3. 흑사병의 길 1338~1377 | 8 | 20 | 2 | 33 | 5 |
 | 4. 바이킹의 바닷길 — 린디스판에서 빈란드까지 | 8 | 28 | 2 | 40 | 4 |
+| 5. 오스만 제국의 길 — 쇠귀트에서 빈까지 | 9 | 29 | 2 | 25 | 4 |
 
 ## 1. 한니발 전쟁 — 알프스에서 자마까지 · Hannibal’s War — From the Alps to Zama · ハンニバル戦争 — アルプスからザマまで · 漢尼拔戰爭 — 從阿爾卑斯山到扎馬 · 汉尼拔战争 — 从阿尔卑斯山到扎马
 
@@ -373,3 +374,89 @@
 11. Snorri Sturluson, Heimskringla; K. DeVries, The Norwegian Invasion of England in 1066 (1999) — 문헌
 12. R. Frank, The Invention of the Viking Horned Helmet (2000) — 문헌
 13. M. Kuitems et al., Evidence for European presence in the Americas in AD 1021, Nature 601 (2021) <https://doi.org/10.1038/s41586-021-03972-8> — 문헌
+
+## 5. 오스만 제국의 길 — 쇠귀트에서 빈까지 · The Ottoman Road — From Söğüt to Vienna · オスマン帝国の道 — ソユトからウィーンまで · 鄂圖曼帝國之路 — 從瑟於特到維也納 · 奥斯曼帝国之路 — 从瑟于特到维也纳
+
+### 수정 · Corrections
+
+**5-1** [추정] [1] [2]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 오스만 제국은 1299년에 세워졌다. | 1299년은 뒤에 정해진 전통적인 해다. 당대 기록으로 확인되는 첫 사건은 1302년의 바페우스 전투다. 지도에는 ‘무렵’으로 적는다. |
+| English | The Ottoman Empire was founded in 1299. | The year 1299 is a later convention. The first event attested by a contemporary is the battle of Bapheus in 1302, so the map marks 1299 as approximate. |
+| 日本語 | オスマン帝国は1299年に建国された。 | 1299年は後に定まった伝統的な年である。同時代の記録で確かめられる最初の出来事は1302年のバフェウスの戦いで、地図では「頃」とする。 |
+| 繁體中文 | 鄂圖曼帝國建立於1299年。 | 1299年是後世的傳統說法。同時代文獻可證實的首件事是1302年的巴菲烏斯戰役，故圖上標為約略年代。 |
+| 简体中文 | 奥斯曼帝国建立于1299年。 | 1299年是后世的传统说法。同时代文献可证实的首件事是1302年的巴菲乌斯战役，故图上标为约略年代。 |
+
+**5-2** [추정] [8] [9]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 1517년 마지막 아바스 칼리파가 셀림 1세에게 칼리파 자리를 공식으로 넘겼다. | 당대의 연대기에는 그런 의식이 없다. 18세기 말 도송의 책에서 처음 보이는 이야기라 지도에 넣지 않는다. |
+| English | In 1517 the last Abbasid caliph formally handed the caliphate to Selim I. | No chronicle of the time mentions such a ceremony. The story first appears in d’Ohsson’s book in the late eighteenth century, so the map leaves it out. |
+| 日本語 | 1517年、最後のアッバース朝カリフがセリム一世に正式にカリフ位を譲った。 | 当時の年代記にそのような儀式の記述はない。十八世紀末のドーソンの書で初めて見える話なので、地図には載せない。 |
+| 繁體中文 | 1517年，末代阿拔斯哈里發正式將哈里發之位讓予塞利姆一世。 | 同時代編年史並無此儀式的記載，此說最早見於18世紀末多桑的著作，故不收入本圖。 |
+| 简体中文 | 1517年，末代阿拔斯哈里发正式将哈里发之位让予塞利姆一世。 | 同时代编年史并无此仪式的记载，此说最早见于18世纪末多桑的著作，故不收入本图。 |
+
+**5-3** [추정] [5] [6]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 1453년 오스만군은 200,000명이 넘었다. | 당대의 큰 수는 부풀려졌다. 현대 연구는 대체로 60,000~80,000명, 많게는 100,000명 안팎으로 본다. |
+| English | The Ottoman army of 1453 numbered over 200,000. | Large figures from the time are inflated. Modern work mostly gives 60,000–80,000, at most around 100,000. |
+| 日本語 | 1453年のオスマン軍は200,000人を超えた。 | 当時の大きな数は誇張である。現代の研究はおおむね60,000〜80,000人、多くても100,000人前後とする。 |
+| 繁體中文 | 1453年鄂圖曼軍超過200,000人。 | 當時的龐大數字屬誇大，現代研究多估為60,000~80,000人，至多約100,000人。 |
+| 简体中文 | 1453年奥斯曼军超过200,000人。 | 当时的庞大数字属夸大，现代研究多估为60,000~80,000人，至多约100,000人。 |
+
+**5-4** [추정] [13]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 크루아상은 1683년 빈의 승리를 기념해 빈의 제빵사가 만들었다. | 뒷받침하는 당대 기록이 없는 후대의 이야기다. 초승달 모양 빵은 그보다 앞서 있었다. 지도에 넣지 않는다. |
+| English | The croissant was invented by Viennese bakers to mark the victory of 1683. | No record of the time supports this later tale, and crescent-shaped breads are older. The map leaves it out. |
+| 日本語 | クロワッサンは1683年のウィーンの勝利を記念して作られた。 | 裏づける当時の記録はなく、後世の話である。三日月形のパンはそれ以前からあった。地図には載せない。 |
+| 繁體中文 | 可頌是維也納麵包師為紀念1683年勝利而創。 | 此為後世傳說，無當時文獻佐證，新月形麵包更早便已存在，故不收入本圖。 |
+| 简体中文 | 可颂是维也纳面包师为纪念1683年胜利而创。 | 此为后世传说，无当时文献佐证，新月形面包更早便已存在，故不收入本图。 |
+
+### [추정] · Estimated
+
+| 종류 | 항목 (ko / en / ja / zh-TW / zh-CN) | 값 | 출처 |
+|---|---|---|---|
+| 위치 | 바페우스 / Bapheus / バフェウス / 巴菲烏斯 / 巴菲乌斯 | 29.95, 40.62 | [1] [3] |
+| 위치 | 앙카라(추부크 평원) / Ankara (Çubuk plain) / アンカラ(チュブク平原) / 安卡拉（楚布克平原） / 安卡拉（楚布克平原） | 33.03, 40.12 | [4] |
+| 위치 | 리다니야 / Ridaniya / リダニヤ / 里達尼亞 / 里达尼亚 | 31.313, 30.131 | [7] |
+| 연대 | 쇠귀트 / Söğüt / ソユト / 瑟於特 / 瑟于特 | AD 1299 | [1] [3] |
+| 연대 | 바페우스 / Bapheus / バフェウス / 巴菲烏斯 / 巴菲乌斯 | AD 1302.7 | [1] |
+| 경로 | 오스만군 / Ottoman army / オスマン軍 / 鄂圖曼軍 / 奥斯曼军 | 쇠귀트 → 바페우스 | [1] |
+| 경로 | 오스만군 / Ottoman army / オスマン軍 / 鄂圖曼軍 / 奥斯曼军 | 바페우스 → 부르사 | [1] |
+| 연대 | 람프사코스 / Lampsakos / ランプサコス / 蘭普薩庫斯 / 兰普萨库斯 | AD 1352 | [1] |
+| 연대 | 에디르네 / Edirne / エディルネ / 埃迪爾內 / 埃迪尔内 | AD 1361 | [1] [3] |
+| 경로 | 오스만군 / Ottoman army / オスマン軍 / 鄂圖曼軍 / 奥斯曼军 | 부르사 → 람프사코스 | [1] |
+| 경로 | 오스만군 / Ottoman army / オスマン軍 / 鄂圖曼軍 / 奥斯曼军 | 갈리폴리 → 에디르네 | [1] |
+| 연대 | 앙카라(추부크 평원) / Ankara (Çubuk plain) / アンカラ(チュブク平原) / 安卡拉（楚布克平原） / 安卡拉（楚布克平原） | AD 1402.7 | [4] |
+| 경로 | 티무르의 군대 / Timur’s army / ティムール軍 / 帖木兒軍 / 帖木儿军 | 시바스 → 앙카라(추부크 평원) | [4] |
+| 수치 | 오스만군 / Ottoman army / オスマン軍 / 鄂圖曼軍 / 奥斯曼军 | 80,000명 | [5] [6] |
+| 수치 | 성을 지킨 사람 / Defenders / 守った兵 / 守城者 / 守城者 | 7,000명 | [5] |
+| 수치 | 언덕을 넘은 배 / Ships hauled overland / 丘を越えた船 / 越過山丘的船 / 越过山丘的船 | 70척 | [3] [6] |
+| 경로 | 오스만군 / Ottoman army / オスマン軍 / 鄂圖曼軍 / 奥斯曼军 | 위스퀴다르 → 코니아 | [7] |
+| 경로 | 오스만군 / Ottoman army / オスマン軍 / 鄂圖曼軍 / 奥斯曼军 | 코니아 → 마르즈 다비크 | [7] |
+| 수치 | 오스만 갤리선 / Ottoman galleys / オスマンのガレー船 / 鄂圖曼槳帆船 / 奥斯曼桨帆船 | 211~230척 | [11] |
+| 경로 | 오스만 함대 / Ottoman fleet / オスマン艦隊 / 鄂圖曼艦隊 / 奥斯曼舰队 | 파마구스타 → 레판토(파트라스만) | [10] |
+| 수치 | 내리달린 기병 / Cavalry in the charge / 駆け下りた騎兵 / 衝鋒的騎兵 / 冲锋的骑兵 | 18,000명 | [3] [12] |
+
+### 출처 · Sources
+
+1. H. İnalcık, The Ottoman Empire: The Classical Age (1973); Osman Ghazi’s Siege of Nicaea and the Battle of Bapheus (1993) — 문헌
+2. C. Kafadar, Between Two Worlds (1995) — 문헌
+3. 우산노트 지구 타임머신(쇠귀트·바페우스·아드리아노폴리스·1453년·1683년) <https://usannote.com/museum/earth-time-machine-3d.html> — 기존 편과 같은 값
+4. D. J. Kastritsis, The Sons of Bayezid (2007); 앙카라 전투의 날짜는 7월 20일과 28일로 갈린다 — 문헌
+5. Koç University Library, Constantinople, Siege and Fall of <https://libguides.ku.edu.tr/byzantineconstantinople/fallofconstantinople-1453> — 웹 확인
+6. World History Encyclopedia, 1453: The Fall of Constantinople <https://www.worldhistory.org/article/1180/1453-the-fall-of-constantinople/> — 웹 확인
+7. B. Lellouch & N. Michel (eds.), Conquête ottomane de l’Égypte (1517) (2013) — 문헌
+8. T. Saito, オスマン帝国のスルタン・カリフ制(Bulletin of the Society for Near Eastern Studies in Japan) <https://www.jstage.jst.go.jp/article/jorient1962/13/1-2/13_1-2_43/_article> — 웹 확인
+9. Ottoman Caliphate — 1517년 양위 의식의 근거 논의 <https://en.wikipedia.org/wiki/Ottoman_Caliphate> — 웹 확인
+10. J. F. Guilmartin, Gunpowder and Galleys (1974) — 문헌
+11. 우산노트 세계 12대 해전(레판토) <https://usannote.com/museum/naval-battles-12-3d.html> — 기존 편과 같은 값
+12. J. Stoye, The Siege of Vienna (1964) — 문헌
+13. J. Chevallier, August Zang and the French Croissant (2009) — 문헌

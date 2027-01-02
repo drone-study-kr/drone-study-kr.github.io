@@ -1,0 +1,537 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "ottoman",
+ "no": 5,
+ "status": "draft",
+ "title": {
+  "ko": "오스만 제국의 길 — 쇠귀트에서 빈까지",
+  "en": "The Ottoman Road — From Söğüt to Vienna",
+  "ja": "オスマン帝国の道 — ソユトからウィーンまで",
+  "zh-TW": "鄂圖曼帝國之路 — 從瑟於特到維也納",
+  "zh-CN": "奥斯曼帝国之路 — 从瑟于特到维也纳"
+ },
+ "years": [1299, 1683],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [14, 29, 49, 52],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "ott": {
+   "name": {"ko": "오스만", "en": "Ottomans", "ja": "オスマン", "zh-TW": "鄂圖曼", "zh-CN": "奥斯曼"},
+   "color": "#D9655B"
+  },
+  "eur": {
+   "name": {"ko": "유럽의 연합군", "en": "European allies", "ja": "ヨーロッパの連合軍", "zh-TW": "歐洲聯軍", "zh-CN": "欧洲联军"},
+   "color": "#5B9BE6"
+  },
+  "tim": {
+   "name": {"ko": "티무르", "en": "Timur", "ja": "ティムール", "zh-TW": "帖木兒", "zh-CN": "帖木儿"},
+   "color": "#E0A458"
+  }
+ },
+ "units": {
+  "army": {
+   "name": {"ko": "오스만군", "en": "Ottoman army", "ja": "オスマン軍", "zh-TW": "鄂圖曼軍", "zh-CN": "奥斯曼军"},
+   "faction": "ott"
+  },
+  "navy": {
+   "name": {"ko": "오스만 함대", "en": "Ottoman fleet", "ja": "オスマン艦隊", "zh-TW": "鄂圖曼艦隊", "zh-CN": "奥斯曼舰队"},
+   "faction": "ott"
+  },
+  "crus": {
+   "name": {"ko": "헝가리·프랑스 연합군", "en": "Hungarian and French army", "ja": "ハンガリー・フランス連合軍", "zh-TW": "匈牙利與法蘭西聯軍", "zh-CN": "匈牙利与法兰西联军"},
+   "faction": "eur"
+  },
+  "timur": {
+   "name": {"ko": "티무르의 군대", "en": "Timur’s army", "ja": "ティムール軍", "zh-TW": "帖木兒軍", "zh-CN": "帖木儿军"},
+   "faction": "tim"
+  },
+  "league": {
+   "name": {"ko": "신성 동맹 함대", "en": "Holy League fleet", "ja": "神聖同盟の艦隊", "zh-TW": "神聖同盟艦隊", "zh-CN": "神圣同盟舰队"},
+   "faction": "eur"
+  },
+  "relief": {
+   "name": {"ko": "얀 소비에스키의 구원군", "en": "Jan Sobieski’s relief army", "ja": "ヤン・ソビエスキの救援軍", "zh-TW": "揚·索別斯基的援軍", "zh-CN": "扬·索别斯基的援军"},
+   "faction": "eur"
+  }
+ },
+ "places": {
+  "sogut": {
+   "name": {"ko": "쇠귀트", "en": "Söğüt", "ja": "ソユト", "zh-TW": "瑟於特", "zh-CN": "瑟于特"},
+   "ll": [30.181,40.018],
+   "kind": "city"
+  },
+  "bapheus": {
+   "name": {"ko": "바페우스", "en": "Bapheus", "ja": "バフェウス", "zh-TW": "巴菲烏斯", "zh-CN": "巴菲乌斯"},
+   "ll": [29.950,40.620],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["inalcik", "etm"]
+  },
+  "bursa": {
+   "name": {"ko": "부르사", "en": "Bursa", "ja": "ブルサ", "zh-TW": "布爾薩", "zh-CN": "布尔萨"},
+   "ll": [29.061,40.183],
+   "kind": "capital"
+  },
+  "lampsakos": {
+   "name": {"ko": "람프사코스", "en": "Lampsakos", "ja": "ランプサコス", "zh-TW": "蘭普薩庫斯", "zh-CN": "兰普萨库斯"},
+   "ll": [26.686,40.347],
+   "kind": "port",
+   "anchor": [26.680,40.380]
+  },
+  "gallipoli": {
+   "name": {"ko": "갈리폴리", "en": "Gallipoli", "ja": "ガリポリ", "zh-TW": "加里波利", "zh-CN": "加里波利"},
+   "ll": [26.670,40.410],
+   "kind": "port",
+   "shore": [26.660,40.420],
+   "anchor": [26.670,40.410]
+  },
+  "edirne": {
+   "name": {"ko": "에디르네", "en": "Edirne", "ja": "エディルネ", "zh-TW": "埃迪爾內", "zh-CN": "埃迪尔内"},
+   "ll": [26.556,41.677],
+   "kind": "capital"
+  },
+  "kosovo": {
+   "name": {"ko": "코소보 평원", "en": "Kosovo Field", "ja": "コソヴォ平原", "zh-TW": "科索沃平原", "zh-CN": "科索沃平原"},
+   "ll": [21.121,42.690],
+   "kind": "battle"
+  },
+  "buda": {
+   "name": {"ko": "부다", "en": "Buda", "ja": "ブダ", "zh-TW": "布達", "zh-CN": "布达"},
+   "ll": [19.040,47.497],
+   "kind": "capital"
+  },
+  "nicopolis": {
+   "name": {"ko": "니코폴리스", "en": "Nicopolis", "ja": "ニコポリス", "zh-TW": "尼科波利斯", "zh-CN": "尼科波利斯"},
+   "ll": [24.896,43.700],
+   "kind": "battle"
+  },
+  "sivas": {
+   "name": {"ko": "시바스", "en": "Sivas", "ja": "スィヴァス", "zh-TW": "錫瓦斯", "zh-CN": "锡瓦斯"},
+   "ll": [37.015,39.748],
+   "kind": "city"
+  },
+  "ankara": {
+   "name": {"ko": "앙카라(추부크 평원)", "en": "Ankara (Çubuk plain)", "ja": "アンカラ(チュブク平原)", "zh-TW": "安卡拉（楚布克平原）", "zh-CN": "安卡拉（楚布克平原）"},
+   "ll": [33.030,40.120],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["fetret"]
+  },
+  "constantinople": {
+   "name": {"ko": "콘스탄티노폴리스", "en": "Constantinople", "ja": "コンスタンティノープル", "zh-TW": "君士坦丁堡", "zh-CN": "君士坦丁堡"},
+   "ll": [28.970,41.010],
+   "kind": "capital",
+   "anchor": [28.9655,40.952]
+  },
+  "diplokionion": {
+   "name": {"ko": "디플로키온", "en": "Diplokionion", "ja": "ディプロキオン", "zh-TW": "雙柱港", "zh-CN": "双柱港"},
+   "ll": [29.005,41.042],
+   "kind": "port",
+   "anchor": [29.010,41.040]
+  },
+  "hornvalley": {
+   "name": {"ko": "금각만 안쪽", "en": "Inside the Golden Horn", "ja": "金角湾の内側", "zh-TW": "金角灣內側", "zh-CN": "金角湾内侧"},
+   "ll": [28.966,41.033],
+   "kind": "port"
+  },
+  "scutari": {
+   "name": {"ko": "위스퀴다르", "en": "Üsküdar", "ja": "ユスキュダル", "zh-TW": "于斯屈達爾", "zh-CN": "于斯屈达尔"},
+   "ll": [29.015,41.023],
+   "kind": "port"
+  },
+  "gaza": {
+   "name": {"ko": "가자", "en": "Gaza", "ja": "ガザ", "zh-TW": "加薩", "zh-CN": "加沙"},
+   "ll": [34.467,31.502],
+   "kind": "city"
+  },
+  "konya": {
+   "name": {"ko": "코니아", "en": "Konya", "ja": "コンヤ", "zh-TW": "科尼亞", "zh-CN": "科尼亚"},
+   "ll": [32.484,37.871],
+   "kind": "city"
+  },
+  "mercidabik": {
+   "name": {"ko": "마르즈 다비크", "en": "Marj Dabiq", "ja": "マルジュ・ダービク", "zh-TW": "達比克草原", "zh-CN": "达比克草原"},
+   "ll": [37.273,36.543],
+   "kind": "battle"
+  },
+  "damascus": {
+   "name": {"ko": "다마스쿠스", "en": "Damascus", "ja": "ダマスカス", "zh-TW": "大馬士革", "zh-CN": "大马士革"},
+   "ll": [36.306,33.512],
+   "kind": "city"
+  },
+  "ridaniya": {
+   "name": {"ko": "리다니야", "en": "Ridaniya", "ja": "リダニヤ", "zh-TW": "里達尼亞", "zh-CN": "里达尼亚"},
+   "ll": [31.313,30.131],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["lellouch"]
+  },
+  "cairo": {
+   "name": {"ko": "카이로", "en": "Cairo", "ja": "カイロ", "zh-TW": "開羅", "zh-CN": "开罗"},
+   "ll": [31.257,30.047],
+   "kind": "capital"
+  },
+  "belgrade": {
+   "name": {"ko": "베오그라드", "en": "Belgrade", "ja": "ベオグラード", "zh-TW": "貝爾格勒", "zh-CN": "贝尔格莱德"},
+   "ll": [20.450,44.823],
+   "kind": "battle"
+  },
+  "mohacs": {
+   "name": {"ko": "모하치", "en": "Mohács", "ja": "モハーチ", "zh-TW": "莫哈奇", "zh-CN": "莫哈奇"},
+   "ll": [18.649,45.941],
+   "kind": "battle"
+  },
+  "vienna": {
+   "name": {"ko": "빈", "en": "Vienna", "ja": "ウィーン", "zh-TW": "維也納", "zh-CN": "维也纳"},
+   "ll": [16.372,48.208],
+   "kind": "capital"
+  },
+  "erzurum": {
+   "name": {"ko": "에르주룸", "en": "Erzurum", "ja": "エルズルム", "zh-TW": "埃爾祖魯姆", "zh-CN": "埃尔祖鲁姆"},
+   "ll": [41.277,39.905],
+   "kind": "city"
+  },
+  "tabriz": {
+   "name": {"ko": "타브리즈", "en": "Tabriz", "ja": "タブリーズ", "zh-TW": "大不里士", "zh-CN": "大不里士"},
+   "ll": [46.292,38.080],
+   "kind": "city"
+  },
+  "baghdad": {
+   "name": {"ko": "바그다드", "en": "Baghdad", "ja": "バグダード", "zh-TW": "巴格達", "zh-CN": "巴格达"},
+   "ll": [44.394,33.340],
+   "kind": "city"
+  },
+  "preveza": {
+   "name": {"ko": "프레베자", "en": "Preveza", "ja": "プレヴェザ", "zh-TW": "普雷韋扎", "zh-CN": "普雷韦扎"},
+   "ll": [20.750,38.950],
+   "kind": "naval",
+   "anchor": [20.680,38.930]
+  },
+  "famagusta": {
+   "name": {"ko": "파마구스타", "en": "Famagusta", "ja": "ファマグスタ", "zh-TW": "法馬古斯塔", "zh-CN": "法马古斯塔"},
+   "ll": [33.943,35.125],
+   "kind": "port",
+   "anchor": [33.979,35.1672]
+  },
+  "messina": {
+   "name": {"ko": "메시나", "en": "Messina", "ja": "メッシーナ", "zh-TW": "墨西拿", "zh-CN": "墨西拿"},
+   "ll": [15.554,38.194],
+   "kind": "port",
+   "anchor": [15.5774,38.1187]
+  },
+  "lepanto": {
+   "name": {"ko": "레판토(파트라스만)", "en": "Lepanto (Gulf of Patras)", "ja": "レパント(パトラ湾)", "zh-TW": "勒班陀（帕特雷灣）", "zh-CN": "勒班陀（帕特雷湾）"},
+   "ll": [21.210,38.200],
+   "kind": "naval",
+   "anchor": [21.210,38.200]
+  },
+  "krakow": {
+   "name": {"ko": "크라쿠프", "en": "Kraków", "ja": "クラクフ", "zh-TW": "克拉科夫", "zh-CN": "克拉科夫"},
+   "ll": [19.945,50.062],
+   "kind": "capital"
+  },
+  "tulln": {
+   "name": {"ko": "툴른", "en": "Tulln", "ja": "トゥルン", "zh-TW": "圖爾恩", "zh-CN": "图尔恩"},
+   "ll": [16.053,48.332],
+   "kind": "pass"
+  },
+  "kahlenberg": {
+   "name": {"ko": "칼렌베르크 언덕", "en": "Kahlenberg", "ja": "カーレンベルク", "zh-TW": "卡倫山", "zh-CN": "卡伦山"},
+   "ll": [16.333,48.276],
+   "kind": "battle"
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [1299, 1326],
+   "title": {"ko": "변경의 작은 나라", "en": "A Small State on the Frontier", "ja": "辺境の小さな国", "zh-TW": "邊境上的小國", "zh-CN": "边境上的小国"},
+   "text": {
+    "ko": "쇠귀트 둘레에서 시작한 오스만의 세력이 바페우스에서 동로마군을 이겼다. 아들 오르한은 1326년 부르사를 얻어 수도로 삼았다.",
+    "en": "Starting around Söğüt, Osman beat an East Roman force at Bapheus. His son Orhan took Bursa in 1326 and made it the capital.",
+    "ja": "ソユト周辺から起こったオスマンの勢力がバフェウスで東ローマ軍を破った。息子オルハンは1326年にブルサを得て都とした。",
+    "zh-TW": "鄂圖曼自瑟於特一帶興起，在巴菲烏斯擊敗東羅馬軍。其子奧爾汗於1326年取得布爾薩並定都於此。",
+    "zh-CN": "奥斯曼自瑟于特一带兴起，在巴菲乌斯击败东罗马军。其子奥尔汗于1326年取得布尔萨并定都于此。"
+   },
+   "camera": {
+    "center": [29.621,40.319],
+    "span": 1.88
+   },
+   "pins": [
+    {"place": "sogut", "date": {"y": 1299}, "certainty": "estimated", "source": ["inalcik", "etm"]},
+    {"place": "bapheus", "date": {"y": 1302, "m": 7}, "certainty": "estimated", "source": ["inalcik"]},
+    {"place": "bursa", "date": {"y": 1326, "m": 4}}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "army", "mode": "land", "from": "sogut", "to": "bapheus", "t": [5, 45], "certainty": "estimated", "source": ["inalcik"], "path": [[30.181,40.018],[29.980,40.400],[29.950,40.620]]},
+    {"id": "r1-2", "unit": "army", "mode": "land", "from": "bapheus", "to": "bursa", "t": [55, 92], "certainty": "estimated", "source": ["inalcik"], "path": [[29.950,40.620],[29.720,40.430],[29.061,40.183]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 2,
+   "years": [1352, 1361],
+   "title": {"ko": "해협을 건너다", "en": "Across the Strait", "ja": "海峡を渡る", "zh-TW": "渡過海峽", "zh-CN": "渡过海峡"},
+   "text": {
+    "ko": "1354년 지진으로 갈리폴리의 성벽이 무너지자 오스만군이 들어갔다. 유럽 쪽 발판에서 트라키아로 나아가 아드리아노폴리스를 얻었다.",
+    "en": "When an earthquake broke the walls of Gallipoli in 1354, the Ottomans moved in. From this foothold in Europe they advanced into Thrace and took Adrianople.",
+    "ja": "1354年の地震でガリポリの城壁が崩れると、オスマン軍が入った。ヨーロッパ側の足場からトラキアへ進み、アドリアノープルを得た。",
+    "zh-TW": "1354年地震震垮加里波利城牆，鄂圖曼軍隨即進駐，並以此歐洲據點向色雷斯推進，取得阿德里安堡。",
+    "zh-CN": "1354年地震震垮加里波利城墙，奥斯曼军随即进驻，并以此欧洲据点向色雷斯推进，取得阿德里安堡。"
+   },
+   "camera": {
+    "center": [27.809,40.930],
+    "span": 3.13
+   },
+   "pins": [
+    {"place": "lampsakos", "date": {"y": 1352}, "certainty": "estimated", "source": ["inalcik"]},
+    {"place": "gallipoli", "date": {"y": 1354, "m": 3, "d": 2}},
+    {"place": "edirne", "date": {"y": 1361}, "certainty": "estimated", "source": ["inalcik", "etm"]}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "army", "mode": "land", "from": "bursa", "to": "lampsakos", "t": [0, 32], "certainty": "estimated", "source": ["inalcik"], "path": [[29.061,40.183],[28.000,40.250],[27.300,40.280],[26.686,40.347]]},
+    {"id": "r2-2", "unit": "navy", "mode": "sea", "from": "lampsakos", "to": "gallipoli", "t": [36, 50], "path": [[26.680,40.380],[26.670,40.410]]},
+    {"id": "r2-3", "unit": "army", "mode": "land", "from": "gallipoli", "to": "edirne", "t": [55, 92], "certainty": "estimated", "source": ["inalcik"], "path": [[26.660,40.420],[26.6672,40.4492],[26.6694,40.4602],[26.7112,40.502],[26.7992,40.546],[26.819,40.5658],[26.8344,40.5856],[26.841,40.5988],[26.880,40.900],[26.556,41.677]], "jump": true}
+   ],
+   "figures": []
+  },
+  {
+   "no": 3,
+   "years": [1389, 1402],
+   "title": {"ko": "번개왕과 티무르", "en": "The Thunderbolt and Timur", "ja": "雷帝とティムール", "zh-TW": "「雷霆」與帖木兒", "zh-CN": "“雷霆”与帖木儿"},
+   "text": {
+    "ko": "코소보에서 무라트 1세가 죽고 바예지트가 뒤를 이었다. 그는 니코폴리스에서 십자군을 이겼으나 1402년 앙카라에서 티무르에게 사로잡혔다.",
+    "en": "Murad I died at Kosovo and Bayezid succeeded him. He beat a crusade at Nicopolis, then was captured by Timur at Ankara in 1402.",
+    "ja": "コソヴォでムラト一世が死に、バヤズィトが継いだ。彼はニコポリスで十字軍を破ったが、1402年アンカラでティムールに捕らえられた。",
+    "zh-TW": "穆拉德一世死於科索沃，巴耶濟德繼位。他在尼科波利斯擊敗十字軍，1402年在安卡拉被帖木兒俘虜。",
+    "zh-CN": "穆拉德一世死于科索沃，巴耶济德继位。他在尼科波利斯击败十字军，1402年在安卡拉被帖木儿俘虏。"
+   },
+   "camera": {
+    "center": [28.027,43.114],
+    "span": 22.47
+   },
+   "pins": [
+    {"place": "kosovo", "date": {"y": 1389, "m": 6, "d": 15}},
+    {"place": "nicopolis", "date": {"y": 1396, "m": 9, "d": 25}},
+    {"place": "ankara", "date": {"y": 1402, "m": 7}, "certainty": "estimated", "source": ["fetret"]}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "army", "mode": "land", "from": "edirne", "to": "kosovo", "t": [0, 20], "path": [[26.556,41.677],[24.750,42.140],[23.320,42.700],[22.2205,42.695],[21.121,42.690]]},
+    {"id": "r3-2", "unit": "crus", "mode": "land", "from": "buda", "to": "nicopolis", "t": [26, 48], "path": [[19.040,47.497],[19.745,46.160],[20.450,44.823],[21.550,44.4365],[22.650,44.050],[23.773,43.875],[24.896,43.700]]},
+    {"id": "r3-3", "unit": "army", "mode": "land", "from": "edirne", "to": "nicopolis", "t": [32, 50], "path": [[26.556,41.677],[25.620,42.430],[24.896,43.700]], "jump": true},
+    {"id": "r3-4", "unit": "timur", "mode": "land", "from": "sivas", "to": "ankara", "t": [58, 84], "certainty": "estimated", "source": ["fetret"], "path": [[37.015,39.748],[35.480,38.730],[34.160,39.150],[33.030,40.120]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 4,
+   "years": [1453, 1453],
+   "title": {"ko": "언덕을 넘은 배", "en": "Ships over the Hill", "ja": "丘を越えた船", "zh-TW": "越過山丘的船", "zh-CN": "越过山丘的船"},
+   "text": {
+    "ko": "금각만은 쇠사슬로 막혀 있었다. 메흐메트 2세는 4월 22일 배 70여 척을 언덕 너머로 끌어 안쪽 바다에 띄웠고, 5월 29일 새벽 성벽이 뚫렸다.",
+    "en": "A chain closed the Golden Horn. On 22 April Mehmed II had some seventy ships hauled over the hill into it, and at dawn on 29 May the walls were breached.",
+    "ja": "金角湾は鎖で閉ざされていた。メフメト二世は四月二十二日、約七十隻を丘越えで引いて内側に浮かべ、五月二十九日の夜明けに城壁が破られた。",
+    "zh-TW": "金角灣以鐵鏈封鎖。4月22日，穆罕默德二世命人將約70艘船拖過山丘駛入灣內，5月29日黎明城牆被攻破。",
+    "zh-CN": "金角湾以铁链封锁。4月22日，穆罕默德二世命人将约70艘船拖过山丘驶入湾内，5月29日黎明城墙被攻破。"
+   },
+   "camera": {
+    "center": [27.783,41.043],
+    "span": 3.07
+   },
+   "pins": [
+    {"place": "edirne", "date": {"y": 1453, "m": 3}},
+    {"place": "diplokionion", "date": {"y": 1453, "m": 4}},
+    {"place": "hornvalley", "date": {"y": 1453, "m": 4, "d": 22}},
+    {"place": "constantinople", "date": {"y": 1453, "m": 5, "d": 29}}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "army", "mode": "land", "from": "edirne", "to": "constantinople", "t": [0, 32], "path": [[26.556,41.677],[27.800,41.240],[28.300,41.140],[28.850,41.060],[28.970,41.010]], "jump": true},
+    {"id": "r4-2", "unit": "navy", "mode": "sea", "from": "gallipoli", "to": "diplokionion", "t": [10, 45], "path": [[26.670,40.410],[26.7203,40.4184],[26.7287,40.4268],[26.7371,40.4352],[27.1563,40.5022],[27.6594,40.5442],[28.850,40.940],[28.9182,40.9482],[29.005,41.002],[29.005,41.0293],[29.010,41.040]]},
+    {"id": "r4-3", "unit": "navy", "mode": "portage", "from": "diplokionion", "to": "hornvalley", "t": [52, 78], "path": [[29.010,41.040],[28.990,41.041],[28.976,41.038],[28.966,41.033]]}
+   ],
+   "figures": [
+    {"label": {"ko": "오스만군", "en": "Ottoman army", "ja": "オスマン軍", "zh-TW": "鄂圖曼軍", "zh-CN": "奥斯曼军"}, "n": 80000, "unit": "people", "certainty": "estimated", "source": ["ku1453", "whe1453"]},
+    {"label": {"ko": "성을 지킨 사람", "en": "Defenders", "ja": "守った兵", "zh-TW": "守城者", "zh-CN": "守城者"}, "n": 7000, "unit": "people", "certainty": "estimated", "source": ["ku1453"]},
+    {"label": {"ko": "언덕을 넘은 배", "en": "Ships hauled overland", "ja": "丘を越えた船", "zh-TW": "越過山丘的船", "zh-CN": "越过山丘的船"}, "n": 70, "unit": "ships", "certainty": "estimated", "source": ["etm", "whe1453"]}
+   ]
+  },
+  {
+   "no": 5,
+   "years": [1516, 1517],
+   "title": {"ko": "남쪽으로, 카이로까지", "en": "South to Cairo", "ja": "南へ、カイロまで", "zh-TW": "南下開羅", "zh-CN": "南下开罗"},
+   "text": {
+    "ko": "셀림 1세가 마르즈 다비크에서 맘루크 술탄을 이기고 다마스쿠스를 지나 1517년 1월 카이로에 들어갔다.",
+    "en": "Selim I beat the Mamluk sultan at Marj Dabiq, passed through Damascus and entered Cairo in January 1517.",
+    "ja": "セリム一世はマルジュ・ダービクでマムルークのスルタンを破り、ダマスカスを経て1517年一月にカイロへ入った。",
+    "zh-TW": "塞利姆一世在達比克草原擊敗馬木路克蘇丹，經大馬士革，於1517年1月進入開羅。",
+    "zh-CN": "塞利姆一世在达比克草原击败马穆鲁克苏丹，经大马士革，于1517年1月进入开罗。"
+   },
+   "camera": {
+    "center": [33.144,35.535],
+    "span": 19.21
+   },
+   "pins": [
+    {"place": "scutari", "date": {"y": 1516, "m": 6}},
+    {"place": "mercidabik", "date": {"y": 1516, "m": 8, "d": 24}},
+    {"place": "damascus", "date": {"y": 1516, "m": 10}},
+    {"place": "gaza", "date": {"y": 1516, "m": 12}},
+    {"place": "ridaniya", "date": {"y": 1517, "m": 1, "d": 22}},
+    {"place": "cairo", "date": {"y": 1517, "m": 1}}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "army", "mode": "land", "from": "scutari", "to": "konya", "t": [0, 25], "certainty": "estimated", "source": ["lellouch"], "path": [[29.015,41.023],[29.2906,41.0134],[29.8242,40.9039],[29.9474,40.8902],[30.0158,40.8629],[30.0705,40.8081],[30.520,39.780],[32.484,37.871]], "jump": true},
+    {"id": "r5-2", "unit": "army", "mode": "land", "from": "konya", "to": "mercidabik", "t": [28, 45], "certainty": "estimated", "source": ["lellouch"], "path": [[32.484,37.871],[33.582,37.9205],[34.680,37.970],[35.480,38.730],[37.100,37.400],[37.273,36.543]]},
+    {"id": "r5-3", "unit": "army", "mode": "land", "from": "mercidabik", "to": "damascus", "t": [50, 64], "path": [[37.273,36.543],[36.750,35.130],[36.306,33.512]]},
+    {"id": "r5-4", "unit": "army", "mode": "land", "from": "damascus", "to": "cairo", "t": [68, 95], "path": [[36.306,33.512],[35.400,32.700],[34.467,31.502],[34.3192,31.2356],[34.3192,31.2159],[34.142,31.1175],[34.0237,31.0584],[33.2554,30.881],[32.6054,30.881],[32.300,30.950],[31.313,30.131],[31.257,30.047]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 6,
+   "years": [1521, 1529],
+   "title": {"ko": "도나우강을 따라", "en": "Along the Danube", "ja": "ドナウ川に沿って", "zh-TW": "沿多瑙河而上", "zh-CN": "沿多瑙河而上"},
+   "text": {
+    "ko": "술레이만은 1521년 베오그라드를, 1526년 모하치에서 헝가리군을 꺾었다. 1529년 가을 빈을 에워쌌지만 비와 보급난에 3주를 못 채우고 물러났다.",
+    "en": "Suleiman took Belgrade in 1521 and beat the Hungarians at Mohács in 1526. In autumn 1529 he besieged Vienna, but rain and short supplies sent him home within three weeks.",
+    "ja": "スレイマンは1521年にベオグラードを取り、1526年にモハーチでハンガリー軍を破った。1529年秋にウィーンを囲んだが、雨と補給難で三週間足らずで退いた。",
+    "zh-TW": "蘇萊曼1521年攻取貝爾格勒，1526年在莫哈奇擊敗匈牙利軍。1529年秋圍攻維也納，因降雨與補給不足，不到三週便撤軍。",
+    "zh-CN": "苏莱曼1521年攻取贝尔格莱德，1526年在莫哈奇击败匈牙利军。1529年秋围攻维也纳，因降雨与补给不足，不到三周便撤军。"
+   },
+   "camera": {
+    "center": [21.464,44.942],
+    "span": 12.73
+   },
+   "pins": [
+    {"place": "belgrade", "date": {"y": 1521, "m": 8, "d": 29}},
+    {"place": "mohacs", "date": {"y": 1526, "m": 8, "d": 29}},
+    {"place": "buda", "date": {"y": 1526, "m": 9}},
+    {"place": "vienna", "date": {"y": 1529, "m": 9}}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "army", "mode": "land", "from": "edirne", "to": "belgrade", "t": [0, 30], "path": [[26.556,41.677],[24.750,42.140],[23.320,42.700],[21.900,43.320],[20.450,44.823]], "jump": true},
+    {"id": "r6-2", "unit": "army", "mode": "land", "from": "belgrade", "to": "mohacs", "t": [36, 52], "path": [[20.450,44.823],[19.600,45.200],[18.649,45.941]]},
+    {"id": "r6-3", "unit": "army", "mode": "land", "from": "mohacs", "to": "buda", "t": [56, 68], "path": [[18.649,45.941],[18.920,46.900],[19.040,47.497]]},
+    {"id": "r6-4", "unit": "army", "mode": "land", "from": "buda", "to": "vienna", "t": [74, 94], "path": [[19.040,47.497],[17.630,47.680],[17.100,47.950],[16.372,48.208]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 7,
+   "years": [1533, 1535],
+   "title": {"ko": "바그다드로 가는 길", "en": "The Road to Baghdad", "ja": "バグダードへの道", "zh-TW": "通往巴格達之路", "zh-CN": "通往巴格达之路"},
+   "text": {
+    "ko": "서쪽에서 돌아온 군대는 사파비 왕조의 타브리즈를 거쳐 1534년 겨울 바그다드에 들어갔다.",
+    "en": "Turning from the west, the army marched through Safavid Tabriz and entered Baghdad in the winter of 1534.",
+    "ja": "西から向きを変えた軍は、サファヴィー朝のタブリーズを経て1534年の冬にバグダードへ入った。",
+    "zh-TW": "軍隊由西轉東，經薩非王朝的大不里士，於1534年冬進入巴格達。",
+    "zh-CN": "军队由西转东，经萨非王朝的大不里士，于1534年冬进入巴格达。"
+   },
+   "camera": {
+    "center": [42.508,36.623],
+    "span": 13.73
+   },
+   "pins": [
+    {"place": "erzurum", "date": {"y": 1534}},
+    {"place": "tabriz", "date": {"y": 1534, "m": 9}},
+    {"place": "baghdad", "date": {"y": 1534, "m": 12}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "army", "mode": "land", "from": "sivas", "to": "erzurum", "t": [0, 25], "path": [[37.015,39.748],[38.4357,39.8003],[39.8563,39.8527],[41.277,39.905]], "jump": true},
+    {"id": "r7-2", "unit": "army", "mode": "land", "from": "erzurum", "to": "tabriz", "t": [30, 52], "path": [[41.277,39.905],[42.3285,39.4625],[43.380,39.020],[44.836,38.550],[46.292,38.080]]},
+    {"id": "r7-3", "unit": "army", "mode": "land", "from": "tabriz", "to": "baghdad", "t": [58, 92], "path": [[46.292,38.080],[48.000,36.500],[47.535,35.410],[47.070,34.320],[45.580,34.510],[44.394,33.340]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 8,
+   "years": [1538, 1571],
+   "title": {"ko": "지중해의 갤리선", "en": "Galleys of the Mediterranean", "ja": "地中海のガレー船", "zh-TW": "地中海的槳帆船", "zh-CN": "地中海的桨帆船"},
+   "text": {
+    "ko": "1538년 프레베자에서 바르바로사가 연합 함대를 물리쳤다. 1571년 파마구스타가 함락된 뒤, 10월 7일 레판토에서 신성 동맹이 오스만 함대를 무너뜨렸다.",
+    "en": "Barbarossa drove off an allied fleet at Preveza in 1538. In 1571 Famagusta fell, and on 7 October the Holy League broke the Ottoman fleet at Lepanto.",
+    "ja": "1538年、プレヴェザでバルバロッサが連合艦隊を退けた。1571年にファマグスタが落ちた後、十月七日レパントで神聖同盟がオスマン艦隊を破った。",
+    "zh-TW": "1538年，巴巴羅薩在普雷韋扎擊退聯合艦隊。1571年法馬古斯塔陷落後，10月7日神聖同盟在勒班陀擊潰鄂圖曼艦隊。",
+    "zh-CN": "1538年，巴巴罗萨在普雷韦扎击退联合舰队。1571年法马古斯塔陷落后，10月7日神圣同盟在勒班陀击溃奥斯曼舰队。"
+   },
+   "camera": {
+    "center": [24.873,37.722],
+    "span": 23.3
+   },
+   "pins": [
+    {"place": "preveza", "date": {"y": 1538, "m": 9, "d": 28}},
+    {"place": "famagusta", "date": {"y": 1571, "m": 8}},
+    {"place": "messina", "date": {"y": 1571, "m": 9}},
+    {"place": "lepanto", "date": {"y": 1571, "m": 10, "d": 7}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "navy", "mode": "sea", "from": "constantinople", "to": "preveza", "t": [0, 32], "path": [[28.9655,40.952],[28.778,40.8758],[28.7693,40.8758],[28.7605,40.8671],[28.000,40.800],[27.4862,40.7569],[27.2922,40.6203],[27.1988,40.5628],[27.0406,40.5125],[27.0119,40.4909],[26.850,40.480],[26.7048,40.3998],[26.4386,40.2018],[26.410,40.1996],[26.4056,40.1974],[26.3814,40.1578],[26.3814,40.1534],[26.3792,40.1512],[26.377,40.149],[26.212,40.0258],[26.130,39.990],[25.9122,39.835],[25.8778,39.835],[25.8433,39.8005],[25.361,38.7324],[25.361,37.8366],[26.050,37.113],[26.2223,36.9408],[26.2223,36.8374],[26.0156,36.4929],[25.9811,36.2861],[25.8778,36.1828],[24.000,36.200],[23.3813,36.1849],[23.1398,36.034],[23.0493,35.9736],[22.8984,36.0038],[21.8118,36.4565],[21.6005,36.6376],[20.5442,37.694],[20.4838,37.7544],[20.2122,38.1165],[20.182,38.2373],[20.2725,38.4485],[20.4235,38.690],[20.4235,38.7202],[20.4536,38.7504],[20.680,38.930]], "jump": true},
+    {"id": "r8-2", "unit": "navy", "mode": "sea", "from": "famagusta", "to": "lepanto", "t": [42, 72], "certainty": "estimated", "source": ["guilmartin"], "path": [[33.979,35.1672],[34.0855,35.0962],[34.121,35.0607],[34.192,34.9542],[34.121,34.8832],[33.3401,34.5638],[33.0207,34.4928],[31.9736,34.4928],[30.9265,34.4928],[29.6133,34.9964],[28.300,35.500],[27.4595,35.7932],[27.2641,35.9886],[25.632,35.9943],[24.000,36.000],[22.8666,36.000],[21.6459,36.6801],[21.1403,37.7089],[21.0356,37.8135],[21.0182,37.8832],[21.0705,37.9879],[21.210,38.200]], "jump": true},
+    {"id": "r8-3", "unit": "league", "mode": "sea", "from": "messina", "to": "lepanto", "t": [50, 80], "path": [[15.5774,38.1187],[15.6323,37.8079],[15.9979,37.7713],[16.3271,37.8444],[17.9636,38.4222],[19.600,39.000],[20.300,38.500],[20.568,38.531],[20.6555,38.5345],[20.687,38.524],[21.210,38.200]]}
+   ],
+   "figures": [
+    {"label": {"ko": "신성 동맹 갤리선", "en": "Holy League galleys", "ja": "神聖同盟のガレー船", "zh-TW": "神聖同盟槳帆船", "zh-CN": "神圣同盟桨帆船"}, "n": 206, "unit": "ships", "certainty": "confirmed", "source": ["naval12"]},
+    {"label": {"ko": "오스만 갤리선", "en": "Ottoman galleys", "ja": "オスマンのガレー船", "zh-TW": "鄂圖曼槳帆船", "zh-CN": "奥斯曼桨帆船"}, "n": 211, "max": 230, "unit": "ships", "certainty": "estimated", "source": ["naval12"]}
+   ]
+  },
+  {
+   "no": 9,
+   "years": [1683, 1683],
+   "title": {"ko": "언덕 위의 기병", "en": "Cavalry on the Hill", "ja": "丘の上の騎兵", "zh-TW": "山丘上的騎兵", "zh-CN": "山丘上的骑兵"},
+   "text": {
+    "ko": "카라 무스타파가 7월부터 두 달 동안 빈을 에워쌌다. 9월 12일 얀 소비에스키의 기병이 칼렌베르크 언덕에서 내리달려 포위를 풀었다.",
+    "en": "Kara Mustafa besieged Vienna for two months from July. On 12 September Jan Sobieski’s cavalry charged down from the Kahlenberg and broke the siege.",
+    "ja": "カラ・ムスタファは七月から二か月ウィーンを囲んだ。九月十二日、ヤン・ソビエスキの騎兵がカーレンベルクの丘から駆け下り、包囲を解いた。",
+    "zh-TW": "卡拉·穆斯塔法自7月起圍攻維也納兩個月。9月12日，揚·索別斯基的騎兵自卡倫山俯衝而下，解除圍城。",
+    "zh-CN": "卡拉·穆斯塔法自7月起围攻维也纳两个月。9月12日，扬·索别斯基的骑兵自卡伦山俯冲而下，解除围城。"
+   },
+   "camera": {
+    "center": [21.305,45.870],
+    "span": 14.67
+   },
+   "pins": [
+    {"place": "vienna", "date": {"y": 1683, "m": 7, "d": 14}},
+    {"place": "tulln", "date": {"y": 1683, "m": 9}},
+    {"place": "kahlenberg", "date": {"y": 1683, "m": 9, "d": 12}}
+   ],
+   "routes": [
+    {"id": "r9-1", "unit": "army", "mode": "land", "from": "edirne", "to": "vienna", "t": [0, 45], "path": [[26.556,41.677],[24.938,42.1885],[23.320,42.700],[21.885,43.7615],[20.450,44.823],[18.700,45.560],[18.165,46.620],[17.630,47.680],[16.372,48.208]], "jump": true},
+    {"id": "r9-2", "unit": "relief", "mode": "land", "from": "krakow", "to": "tulln", "t": [48, 72], "path": [[19.945,50.062],[18.300,49.800],[16.610,49.190],[16.053,48.332]]},
+    {"id": "r9-3", "unit": "relief", "mode": "land", "from": "tulln", "to": "vienna", "t": [76, 94], "path": [[16.053,48.332],[16.333,48.276],[16.372,48.208]]}
+   ],
+   "figures": [
+    {"label": {"ko": "내리달린 기병", "en": "Cavalry in the charge", "ja": "駆け下りた騎兵", "zh-TW": "衝鋒的騎兵", "zh-CN": "冲锋的骑兵"}, "n": 18000, "unit": "people", "certainty": "estimated", "source": ["etm", "stoye"]}
+   ]
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "오스만 제국은 1299년에 세워졌다.", "en": "The Ottoman Empire was founded in 1299.", "ja": "オスマン帝国は1299年に建国された。", "zh-TW": "鄂圖曼帝國建立於1299年。", "zh-CN": "奥斯曼帝国建立于1299年。"}, "adopted": {"ko": "1299년은 뒤에 정해진 전통적인 해다. 당대 기록으로 확인되는 첫 사건은 1302년의 바페우스 전투다. 지도에는 ‘무렵’으로 적는다.", "en": "The year 1299 is a later convention. The first event attested by a contemporary is the battle of Bapheus in 1302, so the map marks 1299 as approximate.", "ja": "1299年は後に定まった伝統的な年である。同時代の記録で確かめられる最初の出来事は1302年のバフェウスの戦いで、地図では「頃」とする。", "zh-TW": "1299年是後世的傳統說法。同時代文獻可證實的首件事是1302年的巴菲烏斯戰役，故圖上標為約略年代。", "zh-CN": "1299年是后世的传统说法。同时代文献可证实的首件事是1302年的巴菲乌斯战役，故图上标为约略年代。"}, "certainty": "estimated", "source": ["inalcik", "kafadar"]},
+  {"claim": {"ko": "1517년 마지막 아바스 칼리파가 셀림 1세에게 칼리파 자리를 공식으로 넘겼다.", "en": "In 1517 the last Abbasid caliph formally handed the caliphate to Selim I.", "ja": "1517年、最後のアッバース朝カリフがセリム一世に正式にカリフ位を譲った。", "zh-TW": "1517年，末代阿拔斯哈里發正式將哈里發之位讓予塞利姆一世。", "zh-CN": "1517年，末代阿拔斯哈里发正式将哈里发之位让予塞利姆一世。"}, "adopted": {"ko": "당대의 연대기에는 그런 의식이 없다. 18세기 말 도송의 책에서 처음 보이는 이야기라 지도에 넣지 않는다.", "en": "No chronicle of the time mentions such a ceremony. The story first appears in d’Ohsson’s book in the late eighteenth century, so the map leaves it out.", "ja": "当時の年代記にそのような儀式の記述はない。十八世紀末のドーソンの書で初めて見える話なので、地図には載せない。", "zh-TW": "同時代編年史並無此儀式的記載，此說最早見於18世紀末多桑的著作，故不收入本圖。", "zh-CN": "同时代编年史并无此仪式的记载，此说最早见于18世纪末多桑的著作，故不收入本图。"}, "certainty": "estimated", "source": ["saito", "calwiki"]},
+  {"claim": {"ko": "1453년 오스만군은 200,000명이 넘었다.", "en": "The Ottoman army of 1453 numbered over 200,000.", "ja": "1453年のオスマン軍は200,000人を超えた。", "zh-TW": "1453年鄂圖曼軍超過200,000人。", "zh-CN": "1453年奥斯曼军超过200,000人。"}, "adopted": {"ko": "당대의 큰 수는 부풀려졌다. 현대 연구는 대체로 60,000~80,000명, 많게는 100,000명 안팎으로 본다.", "en": "Large figures from the time are inflated. Modern work mostly gives 60,000–80,000, at most around 100,000.", "ja": "当時の大きな数は誇張である。現代の研究はおおむね60,000〜80,000人、多くても100,000人前後とする。", "zh-TW": "當時的龐大數字屬誇大，現代研究多估為60,000~80,000人，至多約100,000人。", "zh-CN": "当时的庞大数字属夸大，现代研究多估为60,000~80,000人，至多约100,000人。"}, "certainty": "estimated", "source": ["ku1453", "whe1453"]},
+  {"claim": {"ko": "크루아상은 1683년 빈의 승리를 기념해 빈의 제빵사가 만들었다.", "en": "The croissant was invented by Viennese bakers to mark the victory of 1683.", "ja": "クロワッサンは1683年のウィーンの勝利を記念して作られた。", "zh-TW": "可頌是維也納麵包師為紀念1683年勝利而創。", "zh-CN": "可颂是维也纳面包师为纪念1683年胜利而创。"}, "adopted": {"ko": "뒷받침하는 당대 기록이 없는 후대의 이야기다. 초승달 모양 빵은 그보다 앞서 있었다. 지도에 넣지 않는다.", "en": "No record of the time supports this later tale, and crescent-shaped breads are older. The map leaves it out.", "ja": "裏づける当時の記録はなく、後世の話である。三日月形のパンはそれ以前からあった。地図には載せない。", "zh-TW": "此為後世傳說，無當時文獻佐證，新月形麵包更早便已存在，故不收入本圖。", "zh-CN": "此为后世传说，无当时文献佐证，新月形面包更早便已存在，故不收入本图。"}, "certainty": "estimated", "source": ["croissant"]}
+ ],
+ "sources": [
+  {"id": "inalcik", "cite": "H. İnalcık, The Ottoman Empire: The Classical Age (1973); Osman Ghazi’s Siege of Nicaea and the Battle of Bapheus (1993)", "checked": "reference"},
+  {"id": "kafadar", "cite": "C. Kafadar, Between Two Worlds (1995)", "checked": "reference"},
+  {"id": "etm", "cite": "우산노트 지구 타임머신(쇠귀트·바페우스·아드리아노폴리스·1453년·1683년)", "url": "https://usannote.com/museum/earth-time-machine-3d.html", "checked": "repo"},
+  {"id": "fetret", "cite": "D. J. Kastritsis, The Sons of Bayezid (2007); 앙카라 전투의 날짜는 7월 20일과 28일로 갈린다", "checked": "reference"},
+  {"id": "ku1453", "cite": "Koç University Library, Constantinople, Siege and Fall of", "url": "https://libguides.ku.edu.tr/byzantineconstantinople/fallofconstantinople-1453", "checked": "web"},
+  {"id": "whe1453", "cite": "World History Encyclopedia, 1453: The Fall of Constantinople", "url": "https://www.worldhistory.org/article/1180/1453-the-fall-of-constantinople/", "checked": "web"},
+  {"id": "lellouch", "cite": "B. Lellouch & N. Michel (eds.), Conquête ottomane de l’Égypte (1517) (2013)", "checked": "reference"},
+  {"id": "saito", "cite": "T. Saito, オスマン帝国のスルタン・カリフ制(Bulletin of the Society for Near Eastern Studies in Japan)", "url": "https://www.jstage.jst.go.jp/article/jorient1962/13/1-2/13_1-2_43/_article", "checked": "web"},
+  {"id": "calwiki", "cite": "Ottoman Caliphate — 1517년 양위 의식의 근거 논의", "url": "https://en.wikipedia.org/wiki/Ottoman_Caliphate", "checked": "web"},
+  {"id": "guilmartin", "cite": "J. F. Guilmartin, Gunpowder and Galleys (1974)", "checked": "reference"},
+  {"id": "naval12", "cite": "우산노트 세계 12대 해전(레판토)", "url": "https://usannote.com/museum/naval-battles-12-3d.html", "checked": "repo"},
+  {"id": "stoye", "cite": "J. Stoye, The Siege of Vienna (1964)", "checked": "reference"},
+  {"id": "croissant", "cite": "J. Chevallier, August Zang and the French Croissant (2009)", "checked": "reference"}
+ ]
+}
