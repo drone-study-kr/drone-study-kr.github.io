@@ -106,9 +106,8 @@ def tiers(base, b):
         for name, view, mem in (('휴대폰 LOW', (390, 844), (4, 4)), ('휴대폰 MEDIUM', (390, 844), (8, 8)), ('PC MEDIUM', (1440, 900), (4, 4))):
             row = {}
             for off in (1, 0):
-                c, g, E, N = page(b, *view, mem=mem); S = {}
-                g.on('requestfinished', lambda r: S.__setitem__(r.url, (r.sizes()['responseBodySize'])) if r.url.startswith(base) else None)
-                g.goto(base + w['page'] + ('?master=0' if off else ''), wait_until='load', timeout=120000); g.wait_for_timeout(14000)
+                c, g, E, N = page(b, *view, mem=mem); g.goto(base + w['page'] + ('?master=0' if off else ''), wait_until='load', timeout=120000); g.wait_for_timeout(14000)
+                S = {u: os.path.getsize(f) for u in set(N) if u.startswith(base) for f in [os.path.join(ROOT, u[len(base):].split('?')[0])] if os.path.isfile(f)}      # 압축 전 파일 크기
                 row['off' if off else 'on'] = dict(kb=round(sum(S.values()) / 1024), n=len(S), heavy=sorted({u.split('?')[0].replace(base, '') for u in N if any(h in u for h in HEAVY)}), err=E, master=g.evaluate("()=>window.USAN_MASTER?USAN_MASTER.report():null"), load=g.evaluate('()=>Math.round(performance.getEntriesByType("navigation")[0].loadEventEnd)')); c.close()
             r = row['on']['master'] or {}; first = min([m['ms'] for m in r.get('modules', [])] or [0]); new = [h for h in row['on']['heavy'] if h not in row['off']['heavy']]
             o = dict(work=w['id'], view=name, tier=r.get('tier'), before_kb=row['off']['kb'], after_kb=row['on']['kb'], before_n=row['off']['n'], after_n=row['on']['n'], load=row['on']['load'], hub_start=first, heavy=new, err=row['on']['err']); out.append(o); print(json.dumps(o, ensure_ascii=False), flush=True)
