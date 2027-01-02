@@ -1,4 +1,5 @@
-/* 실크로드 3D · 지상 무대 엔진 (2026-12-31)
+/* 실크로드 3D · 지상 무대 엔진 (2026-12-31 · 2027-01-02 밤과 등불 · 모래바람의 들숨날숨)
+   · 무대를 열어 두면 해가 지고 등불이 켜진 밤을 지나 다시 낮이 된다(44초에 한 바퀴). '동작 줄이기'에서는 낮에 머문다. 밤의 정도는 night() 한 곳에서 정한다
    · 무대 다섯: 사막 대상 · 장안 · 둔황 · 사마르칸트 · 콘스탄티노폴리스. 땅·물·하늘·모래바람은 셰이더, 도시는 models.js, 낙타와 사람은 herd.bin
    · 렌더러: WebGPU 를 먼저 켜 보고, 없거나 느리거나 화면이 검으면 WebGL2, 그것도 안 되면 정지 그림(still-<무대>.webp). specials/storm-sea/engine.js 와 같은 순서
      울트라(풀 연출) = WebGPU → WebGL → 정지 그림 · 반사 그림 · 2048 그림자 · 모래바람 전량 / 표준 = WebGL → 정지 그림 · 1024 그림자 · 반사는 하늘만 · 입자 1/3
@@ -8,7 +9,7 @@
 'use strict';
 var S = w.SILK_SHADERS, M = w.SILK_MODELS, ME = d.currentScript, BASE = new URL('.', ME.src).href, VER = (ME.src.match(/\?.*$/) || [''])[0];
 var Q = new URLSearchParams(location.search), FORCE = Q.get('renderer'), CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-var MOBILE = matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent), TAU = Math.PI * 2, BUILD = 1.4, NH = S.NH, PMAX = 1400;
+var MOBILE = matchMedia('(pointer:coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent), TAU = Math.PI * 2, BUILD = 1.4, NH = S.NH, NL = 10, PMAX = 1400, PALL = PMAX + NL * 2;
 function clamp(x, a, b) { return x < a ? a : x > b ? b : x; } function mix(a, b, t) { return a + (b - a) * t; } function ss(a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
 function norm(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
 function sunAt(az, el) { az *= Math.PI / 180; el *= Math.PI / 180; return [Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)]; }
@@ -16,22 +17,27 @@ function sunAt(az, el) { az *= Math.PI / 180; el *= Math.PI / 180; return [Math.
 /* ═ 1. 무대 ═ 방위 0° = 화면 안쪽(-z), 시계 방향. cam: 바라보는 곳 · 방위(카메라가 서는 쪽) · 높낮이 · 거리 · 화각 */
 var ST = {
   desert: { sun: [-79, 15.5], si: 5.4, sc: [1.0, .66, .36], ray: .95, amb: [.27, .31, .44], hz: [.98, .62, .37], fog: 7.5e-5, zn: [.115, .225, .47], cl: .85, gnd: [.30, .185, .10], gh: .0010, dust: .75, wind: [-.86, .32],
-    water: { y: 0, k: 1, box: [-46, 14, 60, 58], c: [.012, .215, .165], w: .13 }, sh: [[-2, 6, 10], 46], mt: { a0: -85, a1: 95, h: 2700, r: 11500 },
+    water: { y: 0, k: 1, box: [-46, 14, 60, 58], c: [.010, .150, .132], w: .070 }, sh: [[-2, 6, 10], 46], mt: { a0: -85, a1: 95, h: 2700, r: 11500 },
+    nt: 0, lk: .060, ls: 1, lamp: [],
     herd: { n: 13, walk: 2, v: 1.05, gap: 4.5, len: 235, at: function (s) { var x = 108 - s; return [x, M.crestZ(x) + 1.1]; }, start: 134 }, trk: 1,
     cam: { t: [1, 5.6, -4], yaw: 9, pitch: -2.6, dist: 56, fov: 27, sway: 6 }, tall: { t: [-1, 5.4, -4], yaw: 6, pitch: -2.2, dist: 56, fov: 44, sway: 4 } },
   changan: { sun: [-118, 21], si: 5.0, sc: [1.0, .72, .43], ray: .2, amb: [.31, .36, .48], hz: [.90, .66, .46], fog: 3.0e-4, zn: [.13, .25, .48], cl: .8, gnd: [.24, .18, .125], gh: .0045, dust: .25, wind: [.8, -.5], sh: [[0, 14, 22], 92], mt: { a0: -120, a1: 120, h: 950, r: 12500 },
+    nt: 6, lk: .022, ls: 1.5, lamp: [[-14.6, 5.6, 20, 4.6], [14.6, 5.6, 20, 4.6], [-14.6, 5.6, 31, 4.6], [14.6, 5.6, 31, 4.6], [-14.6, 5.6, 42, 4.6], [14.6, 5.6, 42, 4.6], [-14.6, 5.6, 53, 4.6], [14.6, 5.6, 53, 4.6]],
     herd: { n: 9, walk: 4, v: 1.0, gap: 4.6, len: 170, at: function (s) { return [3.4 + .25 * Math.sin(s * .2), 150 - s]; }, start: 98 }, trk: 2,
     cam: { t: [3, 14.5, 8], yaw: 9, pitch: -4.6, dist: 86, fov: 37, sway: 6 }, tall: { t: [2, 15, 8], yaw: 6, pitch: -2.4, dist: 112, fov: 47, sway: 5 } },
   dunhuang: { sun: [128, 21], si: 5.0, sc: [1.0, .70, .40], ray: .3, amb: [.30, .35, .48], hz: [.94, .66, .43], fog: 1.7e-4, zn: [.11, .24, .50], cl: .7, gnd: [.30, .19, .105], gh: .003, dust: .35, wind: [-.8, .5],
-    water: { y: 0, k: 1, box: [-84, 40, 84, 96], c: [.010, .210, .165], w: .075 }, sh: [[0, 12, 26], 100], mt: { a0: -140, a1: 140, h: 1500, r: 16000, sn: .5 },
+    water: { y: 0, k: 1, box: [-84, 40, 84, 96], c: [.008, .128, .118], w: .046 }, sh: [[0, 12, 26], 100], mt: { a0: -140, a1: 140, h: 1500, r: 16000, sn: .5 },
+    nt: 5, lk: .020, ls: 1.4, lamp: [[-34, 5.4, 11, 4.4], [-12, 6.2, 10, 5.2], [12, 5.4, 11, 4.4], [34, 5.4, 11, 4.4], [-22, 14.5, 9, 3.4], [22, 14.5, 9, 3.4], [1, 15.5, 10, 4.2]],
     herd: { n: 9, walk: 3, v: 1.0, gap: 4.6, len: 190, at: function (s) { var x = 92 - s; return [x, 41.5 + 1.6 * Math.sin(x * .05)]; }, start: 118 }, trk: 3,
     cam: { t: [0, 13, 8], yaw: -15, pitch: -2.6, dist: 98, fov: 38, sway: 7 }, tall: { t: [-4, 13, 12], yaw: -10, pitch: -1.6, dist: 98, fov: 52, sway: 5 } },
   samarkand: { sun: [118, 24], si: 5.0, sc: [1.0, .74, .47], ray: .3, amb: [.32, .38, .52], hz: [.90, .68, .50], fog: 1.9e-4, zn: [.10, .24, .52], cl: .8, gnd: [.27, .21, .145], gh: .003, dust: .12, wind: [.7, .6],
-    water: { y: .22, k: 3, box: [-8.8, 20.7, 8.8, 83.3], c: [.010, .120, .130], w: .07, flat: 1.4 }, sh: [[0, 20, 8], 88], mt: { a0: -130, a1: 130, h: 2300, r: 17500 },
+    water: { y: .22, k: 3, box: [-8.8, 20.7, 8.8, 83.3], c: [.008, .090, .105], w: .035, flat: 1.4 }, sh: [[0, 20, 8], 88], mt: { a0: -130, a1: 130, h: 2300, r: 17500 },
+    nt: 4, lk: .022, ls: 1.3, lamp: [[-7.4, 4.6, 5, 6.5], [7.4, 4.6, 5, 6.5], [0, 11, 3.2, 9], [-27, 4.2, 4.6, 8], [27, 4.2, 4.6, 8], [-9.9, 1.9, 26, 5], [9.9, 1.9, 26, 5], [-9.9, 1.9, 46, 5], [9.9, 1.9, 46, 5]],
     herd: { n: 6, walk: 7, v: .9, gap: 4.7, len: 110, at: function (s) { var x = 52 - s; return [x, 15.6]; }, start: 66, y: .47 }, trk: 0,
     cam: { t: [0, 20, -4], yaw: 12, pitch: -2.4, dist: 108, fov: 37, sway: 7 }, tall: { t: [0, 21, -4], yaw: 6, pitch: -1.6, dist: 128, fov: 49, sway: 4 } },
   constantinople: { sun: [-58, 13], si: 5.0, sc: [1.0, .66, .38], ray: .6, amb: [.30, .34, .47], hz: [.98, .64, .43], fog: 2.1e-4, zn: [.12, .23, .47], cl: 1.0, gnd: [.20, .165, .13], gh: .0035, dust: 0, wind: [.7, .7],
     water: { y: 0, k: 2, box: [-1500, 60, 1500, 2600], c: [.008, .070, .115], w: .26, n: 1 }, sh: [[0, 34, 26], 118], mt: { a0: -150, a1: 150, h: 420, r: 9000, sn: -2 },
+    nt: 2, lk: .0050, ls: 4, lamp: [[-96, 15, 63, 2.6], [-48, 15, 63, 2.6], [0, 15, 63, 2.6], [48, 15, 63, 2.6], [96, 15, 63, 2.6], [-26, 40, 48, 2.0], [26, 40, 48, 2.0], [0, 52, 44, 1.6]],
     cam: { t: [2, 34, 14], yaw: -12, pitch: -3.6, dist: 262, fov: 31, sway: 6 }, tall: { t: [0, 36, 14], yaw: -8, pitch: -2.8, dist: 300, fov: 40, sway: 4 } }
 };
 var ORDER = Object.keys(ST);
@@ -135,7 +141,7 @@ function openGPU(cv, tier, sm) {
       if (p.s.fs) D.fragment = { module: m, entryPoint: 'fs', targets: p.s.nocol ? [] : [{ format: to === 'canvas' ? fmt : HD, blend: p.blend ? { color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' }, alpha: { srcFactor: 'zero', dstFactor: 'one' } } : undefined }] };
       if (to === 'shadow') D.depthStencil = { format: 'depth32float', depthWriteEnabled: true, depthCompare: 'less', depthBias: 2, depthBiasSlopeScale: 2.2 }; else if (to === 'main' || to === 'refl') { D.depthStencil = { format: 'depth24plus', depthWriteEnabled: p.z === 'write', depthCompare: p.z === 'le' ? 'less-equal' : 'less' }; if (to === 'main') D.multisample = { count: 4 }; }
       jobs.push(dv.createRenderPipelineAsync(D).then(function (x) { P[k + (to === 'refl' ? '_r' : '')] = x; })); }); });
-    var dust = dv.createBuffer({ size: PMAX * 32, usage: 0x20 | 8 }), W = 0, H = 0;
+    var dust = dv.createBuffer({ size: PALL * 32, usage: 0x20 | 8 }), W = 0, H = 0;
     G.mesh = function (m) { return { v: buf(new Uint8Array(m.v), 0x20), i: buf(m.i, 0x10), n: m.i.length }; }; G.free = function (h) { h.v.destroy(); h.i.destroy(); };
     G.max = Math.min(8192, dv.limits.maxTextureDimension2D);
     G.size = function (W1, H1) {
@@ -174,7 +180,7 @@ function openGL(cv, tier, sm) {
   var ub = [0, 1].map(function () { return buf(g.UNIFORM_BUFFER, UN * 4, g.DYNAMIC_DRAW); }), FT = { f2: [2, g.FLOAT, false], f4: [4, g.FLOAT, false], b4: [4, g.BYTE, true], u4: [4, g.UNSIGNED_BYTE, true] };
   function vao(L, vb, ib) { var v = g.createVertexArray(); g.bindVertexArray(v); g.bindBuffer(g.ARRAY_BUFFER, vb); L.at.forEach(function (a) { var f = FT[a[1]]; g.enableVertexAttribArray(a[0]); g.vertexAttribPointer(a[0], f[0], f[1], f[2], 32, a[2]); if (L.inst) g.vertexAttribDivisor(a[0], 1); }); if (ib) g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, ib); g.bindVertexArray(null); return v; }
   G.mesh = function (m, land) { g.bindVertexArray(null); var vb = buf(g.ARRAY_BUFFER, m.v), ib = buf(g.ELEMENT_ARRAY_BUFFER, m.i); return { a: vao(land ? LA : CA, vb, ib), v: vb, i: ib, n: m.i.length }; }; G.free = function (h) { g.deleteVertexArray(h.a); g.deleteBuffer(h.v); g.deleteBuffer(h.i); };
-  var db = buf(g.ARRAY_BUFFER, PMAX * 32, g.DYNAMIC_DRAW), dv = vao(DA, db), none = g.createVertexArray(), an = g.getExtension('EXT_texture_filter_anisotropic');
+  var db = buf(g.ARRAY_BUFFER, PALL * 32, g.DYNAMIC_DRAW), dv = vao(DA, db), none = g.createVertexArray(), an = g.getExtension('EXT_texture_filter_anisotropic');
   function tex(u, T, f) { var t = g.createTexture(); g.activeTexture(g.TEXTURE0 + u); g.bindTexture(T, t); f(); return t; } function pm(T, mn, wr) { g.texParameteri(T, g.TEXTURE_MIN_FILTER, mn); g.texParameteri(T, g.TEXTURE_MAG_FILTER, g.LINEAR); g.texParameteri(T, g.TEXTURE_WRAP_S, wr); g.texParameteri(T, g.TEXTURE_WRAP_T, wr); if (an && mn !== g.LINEAR) g.texParameteri(T, an.TEXTURE_MAX_ANISOTROPY_EXT, tier ? 4 : 8); }
   g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL, g.NONE); var nz = noise(); tex(0, g.TEXTURE_2D, function () { nz.L.forEach(function (m, i) { g.texImage2D(g.TEXTURE_2D, i, g.RGBA8, nz.N >> i, nz.N >> i, 0, g.RGBA, g.UNSIGNED_BYTE, m); }); pm(g.TEXTURE_2D, g.LINEAR_MIPMAP_LINEAR, g.REPEAT); });
   tex(3, g.TEXTURE_2D, function () { levels(A.sand, 0, 2048, tier ? 1024 : 2048).forEach(function (c, i) { g.texImage2D(g.TEXTURE_2D, i, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, c); }); pm(g.TEXTURE_2D, g.LINEAR_MIPMAP_LINEAR, g.REPEAT); });
@@ -212,8 +218,19 @@ function lum(a, bp, W, H) { var s = 0, n = 0, lo = 1e9, hi = 0; for (var y = 4; 
 
 /* ═ 4. 상태 ═ */
 var box = null, cv = null, G = null, tier = 0, cur = null, B = {}, U = new Float32Array(UN), UR = new Float32Array(UN), T = 0, t0 = 0, run = false, raf = 0, token = 0, seq = Promise.resolve();
-var cam = { yaw: 0, pitch: 0, z: 1, e: [0, 0, 0] }, dr = { n: 0, a: [], D: new Float32Array(PMAX * 8) }, hp = [];
+var cam = { yaw: 0, pitch: 0, z: 1, e: [0, 0, 0] }, dr = { n: 0, a: [], D: new Float32Array(PALL * 8) }, hp = [], lamp = [], SUN = [0, 1, 0];
 function put(k, a, b, c, e) { var o = UO[k]; U[o] = a; U[o + 1] = b; U[o + 2] = c; U[o + 3] = e; }
+/* ── 낮과 밤 ── 0 낮 · .5 해가 막 진 때 · 1 밤. 무대를 연 지 몇 초인지로만 정해진다 */
+function night() { if (api.night !== undefined) return api.night; if (CALM) return 0; var c = (T - t0 + (ST[cur].nt || 0)) % 44; return ss(9, 16, c) * (1 - ss(36, 43, c)); }
+/* 모래바람: 잔잔하다가 11초쯤마다 한 번 몰아친다 */
+function gust() { if (CALM) return .25; var a = Math.sin(T * .57) * .6 + Math.sin(T * .23 + 1.3) * .4; return ss(-.1, .85, a); }
+/* 등불 자리: 대상이 든 등과 도시의 등. [x, y, z, 세기] */
+function lamps(n) {
+  var s = ST[cur], h = s.herd, L = [], i; if (n > .25 && h) { var on = ss(.25, .6, n); for (i = 0; i < hp.length && L.length < (s.lamp.length ? 2 : 6); i++) { var p = hp[i]; if (p[5] || i % 2) continue; var c = p[3], q = -p[4], lx = .62, lz = -.72; L.push([p[0] + lx * c + lz * q, p[1] + 1.78, p[2] - lx * q + lz * c, 3.0 * on]); } }
+  if (n > .25) s.lamp.forEach(function (p, k) { if (L.length < NL) L.push([p[0], p[1], p[2], p[3] * ss(.25 + k * .03, .5 + k * .03, n)]); });
+  return L.map(function (p, k) { var f = .90 + .07 * Math.sin(T * 7.1 + k * 2.7) + .05 * Math.sin(T * 12.7 + k * 5.1); return [p[0], p[1], p[2], p[3] * (CALM ? 1 : f)]; });
+}
+function glow(s) { var O = dr.D, i; for (i = 0; i < lamp.length; i++) for (var j = 0; j < 2; j++) { var q = lamp[i], e = dr.n * 8, k = ss(0, 3, q[3]); O[e] = q[0]; O[e + 1] = q[1]; O[e + 2] = q[2]; O[e + 3] = (j ? .26 : 1.9) * (s.ls || 1); O[e + 4] = (j ? 7.5 : .55) * k; O[e + 5] = 0; O[e + 6] = -1; O[e + 7] = 0; dr.n++; } }
 function view() {
   var s = ST[cur], W = box.clientWidth || innerWidth, H = box.clientHeight || innerHeight, asp = W / H, k = clamp((1.25 - asp) / .7, 0, 1), a = s.cam, b = s.tall, m = function (n) { return mix(a[n], b[n], k); }, z = (w.USHELL ? w.USHELL.z : 1), el = T - t0, intro = CALM ? 0 : Math.exp(-el * .55) * .16;
   var dist = m('dist') * z * (1 + intro), yaw = (m('yaw') + (CALM ? 0 : m('sway') * Math.sin(el * .085 - .5))) * Math.PI / 180 + cam.yaw, pt = m('pitch') * Math.PI / 180 + cam.pitch + intro * .12, f = [0, 1, 2].map(function (i) { return mix(a.t[i], b.t[i], k); }), cp = Math.cos(pt);
@@ -224,13 +241,18 @@ function view() {
     for (i = 0; i < 3; i++) { var q = i === 1 ? sy : 1; Uo[o + i * 4] = X[i] * q * Px; Uo[o + i * 4 + 1] = Y[i] * q * Py; Uo[o + i * 4 + 2] = -F[i] * q * A0; Uo[o + i * 4 + 3] = F[i] * q; } var d3 = function (v) { return v[0] * E[0] + v[1] * sy * E[1] + v[2] * E[2]; }; Uo[o + 12] = -d3(X) * Px; Uo[o + 13] = -d3(Y) * Py; Uo[o + 14] = d3(F) * A0 + B0; Uo[o + 15] = -d3(F);
     var pp = function (n2, v, l) { var q2 = UO[n2]; Uo[q2] = v[0]; Uo[q2 + 1] = v[1] * sy; Uo[q2 + 2] = v[2]; Uo[q2 + 3] = l; }; pp('cx', X, th * asp); pp('cy', Y, th); pp('cz', F, 0); o = UO.cam; Uo[o] = E[0]; Uo[o + 1] = E[1]; Uo[o + 2] = E[2]; Uo[o + 3] = T;
   }
-  set(U, false); var sd = sunAt.apply(0, s.sun), z2 = sd[0] * F[0] + sd[1] * F[1] + sd[2] * F[2], sx = (sd[0] * X[0] + sd[1] * X[1] + sd[2] * X[2]) / Math.max(z2, .02) / (th * asp), sy2 = (sd[0] * Y[0] + sd[1] * Y[1] + sd[2] * Y[2]) / Math.max(z2, .02) / th, ab = clamp((el - .25 - BUILD) / 1.5, 0, 1);
-  put('sp', sx * .5 + .5, sy2 * .5 + .5, (z2 > .05 ? s.ray * clamp(1.5 - .75 * Math.max(Math.abs(sx), Math.abs(sy2)), 0, 1) : 0), CALM ? 0 : ab); put('res', cv.width, cv.height, 2 * th / cv.height, 1 / api.sm); return set;
+  set(U, false); var sd = SUN, z2 = sd[0] * F[0] + sd[1] * F[1] + sd[2] * F[2], sx = (sd[0] * X[0] + sd[1] * X[1] + sd[2] * X[2]) / Math.max(z2, .02) / (th * asp), sy2 = (sd[0] * Y[0] + sd[1] * Y[1] + sd[2] * Y[2]) / Math.max(z2, .02) / th, ab = clamp((el - .25 - BUILD) / 1.5, 0, 1);
+  put('sp', sx * .5 + .5, sy2 * .5 + .5, (z2 > .05 ? s.ray * (1 - .85 * api.dark) * clamp(1.5 - .75 * Math.max(Math.abs(sx), Math.abs(sy2)), 0, 1) : 0), CALM ? 0 : ab); put('res', cv.width, cv.height, 2 * th / cv.height, 1 / api.sm); return set;
 }
+/* 밤의 빛: 하늘 꼭대기 · 지평선 · 환경 · 땅 · 달빛 */
+var NT = { zn: [.0075, .0150, .0440], hz: [.030, .042, .082], amb: [.036, .050, .100], gnd: [.016, .018, .026], sc: [.36, .50, .84], si: 1.9, moon: [-38, 33] }, SS = { hz: [.95, .36, .17], sc: [1.0, .40, .15] };
+function m3(a, b, t) { return [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)]; }
 function lights() {
-  var s = ST[cur], L = sunAt.apply(0, s.sun), x = norm([L[2], 0, -L[0]]), y = [L[1] * x[2] - L[2] * x[1], L[2] * x[0] - L[0] * x[2], L[0] * x[1] - L[1] * x[0]], c = s.sh[0], r = s.sh[1], R = r * 3.2, o = UO.smat, gpu = G.name === 'WebGPU', zs = gpu ? .5 : 1, zo = gpu ? .5 : 0;
+  var s = ST[cur], n = night(), set = ss(0, .5, n), moon = ss(.5, 1, n), dusk = Math.sin(Math.PI * clamp(n * 1.5, 0, 1)) * .75, L = n < .5 ? sunAt(s.sun[0], s.sun[1] * (1 - .82 * set)) : sunAt(NT.moon[0], NT.moon[1]); api.dark = n; SUN = L;
+  var si = n < .5 ? s.si * (1 - set) * (1 - .3 * set) : NT.si * moon, sc = n < .5 ? m3(s.sc, SS.sc, set) : NT.sc, sg = n < .5 ? 1 - .72 * set * set : .22 * moon, hz = m3(m3(s.hz, SS.hz, dusk), NT.hz, ss(.35, .95, n)), zn = m3(s.zn, NT.zn, ss(.1, .9, n)), am = m3(s.amb, NT.amb, ss(.1, .9, n)), gd = m3(s.gnd, NT.gnd, ss(.1, .85, n));
+  var x = norm([L[2], 0, -L[0]]), y = [L[1] * x[2] - L[2] * x[1], L[2] * x[0] - L[0] * x[2], L[0] * x[1] - L[1] * x[0]], c = s.sh[0], r = s.sh[1], R = r * 3.2, o = UO.smat, gpu = G.name === 'WebGPU', zs = gpu ? .5 : 1, zo = gpu ? .5 : 0;
   for (var i = 0; i < 3; i++) { U[o + i * 4] = x[i] / r; U[o + i * 4 + 1] = y[i] / r; U[o + i * 4 + 2] = -L[i] / R * zs; U[o + i * 4 + 3] = 0; } function dt(v) { return v[0] * c[0] + v[1] * c[1] + v[2] * c[2]; } U[o + 12] = -dt(x) / r; U[o + 13] = -dt(y) / r; U[o + 14] = dt(L) / R * zs + zo; U[o + 15] = 1;
-  put('sun', L[0], L[1], L[2], s.si); put('scol', s.sc[0], s.sc[1], s.sc[2], s.ray); put('amb', s.amb[0], s.amb[1], s.amb[2], 0); put('hz', s.hz[0], s.hz[1], s.hz[2], s.fog); put('zn', s.zn[0], s.zn[1], s.zn[2], s.cl); put('gnd', s.gnd[0], s.gnd[1], s.gnd[2], s.gh);
+  /* 빛깔에 sg 를 곱한 만큼 세기를 되돌려, 하늘의 해 둘레만 어두워지고 땅에 닿는 빛은 그대로다 */ put('sun', L[0], L[1], L[2], si / sg); put('scol', sc[0] * sg, sc[1] * sg, sc[2] * sg, s.ray); put('amb', am[0], am[1], am[2], 0); put('hz', hz[0], hz[1], hz[2], s.fog); put('zn', zn[0], zn[1], zn[2], s.cl * (1 - .55 * n)); put('gnd', gd[0], gd[1], gd[2], s.gh);
   var q = s.water; if (q) { put('wat', q.y, q.k, 0, tier ? 0 : 1); put('wc', q.c[0], q.c[1], q.c[2], q.w); } else { put('wat', -99, 0, 0, 0); put('wc', 0, 0, 0, 0); }
 }
 /* 대상: 길을 따라 걷고, 언덕의 기울기에 몸을 맞춘다 */
@@ -239,7 +261,7 @@ function march() {
   n = tier ? Math.min(h.n, 9) : h.n; k = Math.min(NH - n, h.walk || 0); var lead = (h.start + (T - t0) * h.v) % (h.len + 30), x0 = h.at(lead);
   for (i = 0; i < n + k; i++) {
     var wk = i >= n, j = i - n, g = wk ? lead + (j === 0 ? 3.2 : -(j * 2 - .5) * h.gap + 1.1) : lead - i * h.gap + .35 * Math.sin(i * 2.3), L2 = h.len + 30; g = ((g % L2) + L2) % L2; var p = h.at(g), q = h.at(g + 1), e = h.at(g - 1), side = wk && j ? (j % 2 ? 1.5 : -1.5) : 0, yw = Math.atan2(-(q[1] - e[1]), q[0] - e[0]), x = p[0] + Math.sin(yw) * side, z = p[1] + Math.cos(yw) * side, y = h.y === undefined ? f(x, z) : h.y, pt = h.y === undefined ? Math.atan2(f(q[0], q[1]) - f(e[0], e[1]), Math.hypot(q[0] - e[0], q[1] - e[1])) : 0, sc = wk ? .97 + .06 * ((i * 7) % 3) : .94 + .10 * ((i * 5 % 7) / 7), str = wk ? 1.42 : 1.62;
-    var fd = ss(0, 10, g) * ss(L2, L2 - 10, g); o = UO.ha + i * 4; U[o] = x; U[o + 1] = y - .015 - (1 - fd) * .0; U[o + 2] = z; U[o + 3] = yw; o = UO.hb + i * 4; U[o] = (g / str / sc + i * .37) % 64; U[o + 1] = sc * Math.max(.001, fd); U[o + 2] = wk ? 2 : (i % 4 === 1 ? 1 : 0); U[o + 3] = wk ? 0 : pt; hp.push([x, y, z, Math.cos(yw), -Math.sin(yw), wk]);
+    var fd = ss(0, 10, g) * ss(L2, L2 - 10, g); o = UO.ha + i * 4; U[o] = x; U[o + 1] = y - .03; U[o + 2] = z; U[o + 3] = yw; o = UO.hb + i * 4; U[o] = (g / str / sc + i * .37) % 64; U[o + 1] = sc * Math.max(.001, fd); U[o + 2] = wk ? 2 : (i % 4 === 1 ? 1 : 0); U[o + 3] = wk ? 0 : pt; hp.push([x, y, z, Math.cos(yw), -Math.sin(yw), wk]);
   }
   put('trk', s.trk, cur === 'changan' ? x0[1] : x0[0], 0, n); return [n, k];
 }
@@ -247,15 +269,15 @@ function march() {
 var R0 = Math.random;
 function puff(x, y, z, vx, vy, vz, s0, s1, life, al, st) { if (dr.a.length < PMAX * (tier ? .34 : 1)) dr.a.push({ x: x, y: y, z: z, vx: vx, vy: vy, vz: vz, s0: s0, s1: s1, t: 0, l: life, al: al, r: R0(), st: st || 1 }); }
 function dusty(dt) {
-  var s = ST[cur], f = M.land[cur], W = s.wind, i, n, k = tier ? .35 : 1; if (!CALM) {
+  var s = ST[cur], f = M.land[cur], gu = gust(), W = [s.wind[0] * (.8 + .9 * gu), s.wind[1] * (.8 + .9 * gu)], i, n, k = tier ? .35 : 1; if (!CALM) {
     for (i = 0; i < hp.length; i++) { var h = hp[i]; if (R0() < dt * (h[5] ? 2 : 9) * k * (s.trk ? 1 : .25)) { var o = (R0() < .5 ? .55 : -.75) + (R0() - .5) * .3; puff(h[0] + h[3] * o, h[1] + .06, h[2] + h[4] * o + (R0() - .5) * .5, W[0] * .5 + (R0() - .5) * .3, .22 + R0() * .35, W[1] * .5, .10, .55 + R0() * .75, 1.6 + R0() * 1.8, .20 + R0() * .20, 1); } }
-    if (s.dust > .05) { n = s.dust * 70 * dt * k; n = Math.floor(n + R0()); for (i = 0; i < n; i++) { var x, z, y; if (cur === 'desert' && R0() < .62) { x = cam.e[0] * .3 + (R0() - .5) * 170; z = M.crestZ(x) + (R0() - .3) * 3; y = f(x, z) + .1 + R0() * .7; puff(x, y, z, W[0] * (4 + 3 * R0()), .15 + .5 * R0(), W[1] * (4 + 3 * R0()) - 1.2, .6 + R0() * .8, 2.4 + R0() * 3.2, 1.8 + R0() * 2.2, .10 + .16 * R0(), 2.6); } else { var a = R0() * TAU, D = 12 + 120 * Math.sqrt(R0()); x = mix(cam.e[0], s.cam.t[0], .55) + Math.sin(a) * D; z = mix(cam.e[2], s.cam.t[2], .55) + Math.cos(a) * D; y = f(x, z); if (s.water && y < s.water.y + .1) continue; puff(x, y + .2 + R0() * 1.2, z, W[0] * (3 + 4 * R0()), .1 + .3 * R0(), W[1] * (3 + 4 * R0()), 1.0 + R0(), 3.5 + R0() * 4.5, 2.6 + R0() * 2.6, .035 + .06 * R0(), 3.4); } } }
+    if (s.dust > .05) { n = s.dust * 70 * dt * k * (.55 + 1.9 * gu); n = Math.floor(n + R0()); for (i = 0; i < n; i++) { var x, z, y; if (cur === 'desert' && R0() < .62) { x = cam.e[0] * .3 + (R0() - .5) * 170; z = M.crestZ(x) + (R0() - .3) * 3; y = f(x, z) + .1 + R0() * .7; puff(x, y, z, W[0] * (4 + 3 * R0()), .15 + .5 * R0(), W[1] * (4 + 3 * R0()) - 1.2, .6 + R0() * .8, 2.4 + R0() * 3.2, 1.8 + R0() * 2.2, (.10 + .16 * R0()) * (1 + .7 * gu), 2.6 + 1.4 * gu); } else { var a = R0() * TAU, D = 12 + 120 * Math.sqrt(R0()); x = mix(cam.e[0], s.cam.t[0], .55) + Math.sin(a) * D; z = mix(cam.e[2], s.cam.t[2], .55) + Math.cos(a) * D; y = f(x, z); if (s.water && y < s.water.y + .1) continue; puff(x, y + .2 + R0() * 1.2, z, W[0] * (3 + 4 * R0()), .1 + .3 * R0(), W[1] * (3 + 4 * R0()), 1.0 + R0(), 3.5 + R0() * 4.5, 2.6 + R0() * 2.6, (.035 + .06 * R0()) * (1 + 1.5 * gu), 3.4 + 2.2 * gu); } } }
   }
   var A1 = dr.a, m = 0, O = dr.D; for (i = 0; i < A1.length; i++) { var q = A1[i]; q.t += dt; if (q.t >= q.l) continue; A1[m] = q; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; q.vy *= 1 - dt * .5; var u = q.t / q.l, e = m * 8; O[e] = q.x; O[e + 1] = q.y; O[e + 2] = q.z; O[e + 3] = mix(q.s0, q.s1, Math.sqrt(u)); O[e + 4] = q.al * Math.min(1, u * 7) * (1 - u) * (1 - u * .3); O[e + 5] = q.r; O[e + 6] = q.st; O[e + 7] = 0; m++; } A1.length = m;
   /* 멀리 있는 것부터 그린다 */ dr.n = m;
 }
 function frame(dt, probe, grab) {
-  T += dt; resize(); lights(); var s = ST[cur], N = march(), set = view(); dusty(dt); var bt = CALM ? 1 : clamp((T - t0 - .25) / BUILD, 0, 1); api.built = bt; put('par', bt, s.dust, s.wind[0], s.wind[1]); var F = B.F, rf = !tier && s.water; F.nc = N[0]; F.nw = N[1]; F.dust = dr.n; F.dustD = dr.D; F.probe = probe; F.grab = grab;
+  T += dt; resize(); lights(); var s = ST[cur], N = march(), set = view(); dusty(dt); lamp = lamps(api.dark); if (lamp.length) glow(s); var bt = CALM ? 1 : clamp((T - t0 - .25) / BUILD, 0, 1); api.built = bt; put('par', bt, s.dust * (.65 + 1.15 * gust()), s.wind[0], s.wind[1]); put('nt', api.dark, lamp.length, s.lk || .06, N[0] + N[1]); for (var li = 0; li < lamp.length; li++) { var lo = UO.lp + li * 4; U[lo] = lamp[li][0]; U[lo + 1] = lamp[li][1]; U[lo + 2] = lamp[li][2]; U[lo + 3] = lamp[li][3]; } var F = B.F, rf = !tier && s.water; F.nc = N[0]; F.nw = N[1]; F.dust = dr.n; F.dustD = dr.D; F.probe = probe; F.grab = grab;
   if (rf) { UR.set(U); set(UR, true); UR[UO.wat + 2] = 1; } return G.frame(U, rf ? UR : null, F);
 }
 
@@ -281,7 +303,7 @@ function still(id) { api.renderer = 'still'; if (cv) { cv.remove(); cv = null; }
 var pt = null; function hook(c) { c.addEventListener('pointerdown', function (e) { if (e.button) return; pt = { id: e.pointerId, x: e.clientX, y: e.clientY }; cam.v = 0; try { c.setPointerCapture(e.pointerId); } catch (x) {} if (api.ontouch) api.ontouch(); }); c.addEventListener('pointermove', function (e) { if (!pt || e.pointerId !== pt.id) return; var x = e.clientX - pt.x, y = e.clientY - pt.y; pt.x = e.clientX; pt.y = e.clientY; cam.yaw -= x * .0042; cam.v = -x * .0009; cam.pitch = clamp(cam.pitch + y * .0026, -.10, .95); }); ['pointerup', 'pointercancel'].forEach(function (k) { c.addEventListener(k, function () { pt = null; }); }); }
 
 var api = w.SILK_STAGE = {
-  ids: ORDER, stages: ST, renderer: '', fps: 0, dpr: 1, built: 0, log: [], error: '', hold: false,
+  ids: ORDER, stages: ST, renderer: '', fps: 0, dpr: 1, built: 0, dark: 0, log: [], error: '', hold: false,
   /* host 안에 무대를 연다. q = 'ultra' | 'std' */
   open: function (id, host, q) {
     var me = ++token, tr = q === 'ultra' ? 0 : 1; box = host; return (seq = seq.catch(function () {}).then(function () {
