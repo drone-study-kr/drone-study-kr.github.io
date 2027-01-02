@@ -10083,7 +10083,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 <script id="usan-hero-show-js">
 /* 2027-01-02: 메인 히어로 = One Earth 지구본 한 장(편을 6초마다 넘기던 쇼케이스와 게이지는 없앴다)
    ── 지구본: One Earth 박물관(da008c8c)의 '세계사' 색. 그림은 scripts/bake_hero_earth.py 가 굽고, 빛 · 대기 · 별은 아래 셰이더가 그린다
-   ── [One Earth 열기] 가 여는 곳은 OPEN 한 곳에서 바꾼다. One Earth 박물관(one-earth/)은 아직 공개 전이라 지금은 공개된 지구 타임머신을 연다. 공개를 승인받으면 './one-earth/' 로 바꾸고 마크업의 주소 2곳도 함께 고친다
+   ── [One Earth 열기] 가 여는 곳은 OPEN 과 마크업의 주소 2곳이다(./one-earth/)
    ── [60초 미리보기] 는 대항해시대 미리보기 창(PREVIEW)을 연다
    ── 새 영상 등록: assets/yt-links.json 의 videos 에 한 줄 추가하면 그 편 카드의 영상 보기가 켜진다
       { "map":"roman-empire-map", "id":"유튜브 ID 11자리", "published":"2027-01-03T18:00:00+09:00", "titles":{…5개국어}, "hooks":{…5개국어} }
@@ -10165,7 +10165,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     sub.textContent = UI.sub[l];
     start.lastElementChild.textContent = UI.open[l];
     video.lastElementChild.textContent = UI.pre[l];
-    var to = OPEN + '?lang=' + LANGS[l].toLowerCase();             /* 공유 주소(?lang=)로 들어온 사람도 보던 언어 그대로 */
+    var to = OPEN + '?lang=' + LANGS[l];             /* 공유 주소(?lang=)로 들어온 사람도 보던 언어 그대로 */
     start.setAttribute('href', to); hit.setAttribute('href', to);
     if (W.__catFeatured) W.__catFeatured();
   }
