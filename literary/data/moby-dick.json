@@ -1,0 +1,1050 @@
+{
+ "id": "moby-dick",
+ "version": 1,
+ "projection": "globe",
+ "box": [
+  -180,
+  -90,
+  180,
+  90
+ ],
+ "geo": "geo/eighty-days.webp",
+ "ambience": "sea",
+ "narration": null,
+ "title": {
+  "ko": "모비 딕",
+  "en": "Moby-Dick",
+  "ja": "白鯨",
+  "zh-TW": "白鯨記",
+  "zh-CN": "白鲸"
+ },
+ "author": {
+  "ko": "허먼 멜빌",
+  "en": "Herman Melville",
+  "ja": "ハーマン・メルヴィル",
+  "zh-TW": "赫爾曼·梅爾維爾",
+  "zh-CN": "赫尔曼·梅尔维尔"
+ },
+ "about": {
+  "ko": "고래를 쫓아 세 바다를 건너",
+  "en": "Three oceans in pursuit of a whale",
+  "ja": "鯨を追って三つの大洋へ",
+  "zh-TW": "追逐鯨魚，橫越三大洋",
+  "zh-CN": "追逐鲸鱼，横越三大洋"
+ },
+ "note": {
+  "ko": "항구는 실제 자리이고, 바다 위의 자리는 책에 나오는 바다 이름을 이어 어림한 것입니다.",
+  "en": "The ports are real. Positions at sea are estimates that link the waters named in the book.",
+  "ja": "港は実在の位置、海上の位置は作中の海の名をつないで推定したものです。",
+  "zh-TW": "港口是真實位置；海上的位置，則是串起書中提到的海域推估而來。",
+  "zh-CN": "港口是真实位置；海上的位置，则是串起书中提到的海域推估而来。"
+ },
+ "models": {
+  "work": "moby-dick",
+  "scenes": {
+   "3": "pequod",
+   "6": "boat",
+   "9": "whale"
+  }
+ },
+ "cast": {
+  "ish": {
+   "name": {
+    "ko": "이스마엘",
+    "en": "Ishmael",
+    "ja": "イシュメール",
+    "zh-TW": "以實瑪利",
+    "zh-CN": "以实玛利"
+   },
+   "mark": {
+    "ko": "이",
+    "en": "Is",
+    "ja": "イ",
+    "zh-TW": "以",
+    "zh-CN": "以"
+   }
+  },
+  "map": {
+   "name": {
+    "ko": "매플 신부",
+    "en": "Father Mapple",
+    "ja": "マップル神父",
+    "zh-TW": "梅普爾神父",
+    "zh-CN": "梅普尔神父"
+   },
+   "mark": {
+    "ko": "플",
+    "en": "Ma",
+    "ja": "マ",
+    "zh-TW": "梅",
+    "zh-CN": "梅"
+   }
+  },
+  "que": {
+   "name": {
+    "ko": "퀴퀘그",
+    "en": "Queequeg",
+    "ja": "クイークェグ",
+    "zh-TW": "魁魁格",
+    "zh-CN": "魁魁格"
+   },
+   "mark": {
+    "ko": "퀴",
+    "en": "Qu",
+    "ja": "ク",
+    "zh-TW": "魁",
+    "zh-CN": "魁"
+   }
+  },
+  "aha": {
+   "name": {
+    "ko": "에이해브 선장",
+    "en": "Captain Ahab",
+    "ja": "エイハブ船長",
+    "zh-TW": "亞哈船長",
+    "zh-CN": "亚哈船长"
+   },
+   "mark": {
+    "ko": "에",
+    "en": "Ah",
+    "ja": "エ",
+    "zh-TW": "亞",
+    "zh-CN": "亚"
+   }
+  },
+  "sta": {
+   "name": {
+    "ko": "스타벅",
+    "en": "Starbuck",
+    "ja": "スターバック",
+    "zh-TW": "斯達巴克",
+    "zh-CN": "斯达巴克"
+   },
+   "mark": {
+    "ko": "스",
+    "en": "St",
+    "ja": "ス",
+    "zh-TW": "斯",
+    "zh-CN": "斯"
+   }
+  },
+  "wha": {
+   "name": {
+    "ko": "흰 고래",
+    "en": "The White Whale",
+    "ja": "白いクジラ",
+    "zh-TW": "白色巨鯨",
+    "zh-CN": "白色巨鲸"
+   },
+   "mark": {
+    "ko": "흰",
+    "en": "Wh",
+    "ja": "白",
+    "zh-TW": "白",
+    "zh-CN": "白"
+   }
+  }
+ },
+ "places": {
+  "bedford": {
+   "lon": -70.92,
+   "lat": 41.63,
+   "tier": "real",
+   "on": "coast",
+   "name": {
+    "ko": "뉴베드퍼드",
+    "en": "New Bedford",
+    "ja": "ニューベッドフォード",
+    "zh-TW": "新貝德福",
+    "zh-CN": "新贝德福德"
+   },
+   "basis": {
+    "ko": "지금의 미국 매사추세츠주 항구입니다. 이스마엘은 1장에서 맨해튼을 떠나 2장에서 이곳에 닿습니다.",
+    "en": "A port in Massachusetts. Ishmael sets out from Manhattan in Chapter 1 and arrives here in Chapter 2.",
+    "ja": "現在の米国マサチューセッツ州の港です。イシュメールは1章でマンハッタンを発ち、2章でここに着きます。",
+    "zh-TW": "今日美國麻薩諸塞州的港口。以實瑪利在第1章離開曼哈頓，第2章抵達這裡。",
+    "zh-CN": "今日美国马萨诸塞州的港口。以实玛利在第1章离开曼哈顿，第2章抵达这里。"
+   }
+  },
+  "nantucket": {
+   "lon": -70.1,
+   "lat": 41.28,
+   "tier": "real",
+   "on": "coast",
+   "name": {
+    "ko": "낸터킷",
+    "en": "Nantucket",
+    "ja": "ナンタケット",
+    "zh-TW": "楠塔基特",
+    "zh-CN": "南塔基特"
+   },
+   "basis": {
+    "ko": "한때 고래잡이의 중심이던 매사추세츠주의 실제 섬입니다.",
+    "en": "A real island in Massachusetts, once the center of American whaling.",
+    "ja": "かつて捕鯨の中心だった、マサチューセッツ州の実在の島です。",
+    "zh-TW": "麻薩諸塞州的真實島嶼，曾是捕鯨業的中心。",
+    "zh-CN": "马萨诸塞州的真实岛屿，曾是捕鲸业的中心。"
+   }
+  },
+  "offing": {
+   "lon": -69.5,
+   "lat": 40.5,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "낸터킷 남쪽 바다",
+    "en": "Sea South of Nantucket",
+    "ja": "ナンタケットの南の海",
+    "zh-TW": "楠塔基特以南的海面",
+    "zh-CN": "南塔基特以南的海面"
+   },
+   "basis": {
+    "ko": "책은 추운 바다를 벗어나 남쪽으로 간다고만 적습니다. 섬을 막 떠난 바다에 놓았습니다.",
+    "en": "The book says only that the ship runs south out of the cold. Placed just beyond the island.",
+    "ja": "作中では寒い海を離れて南へ進むとだけあります。島を出たばかりの海に置きました。",
+    "zh-TW": "書中只說船離開寒冷海域向南航行，因此放在剛離島的海面上。",
+    "zh-CN": "书中只说船离开寒冷海域向南航行，因此放在刚离岛的海面上。"
+   }
+  },
+  "midatl": {
+   "lon": -45,
+   "lat": 35,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "대서양 한가운데",
+    "en": "Mid-Atlantic",
+    "ja": "大西洋のただ中",
+    "zh-TW": "大西洋中央",
+    "zh-CN": "大西洋中央"
+   },
+   "basis": {
+    "ko": "다음에 지나는 바다가 아조레스 앞바다라고 적혀 있어 그 길목에 놓았습니다.",
+    "en": "The next grounds named are off the Azores, so this is placed on the way there.",
+    "ja": "次に通る海がアゾレス沖と書かれているため、その途中に置きました。",
+    "zh-TW": "書中寫明接著經過亞速群島海域，因此放在途中。",
+    "zh-CN": "书中写明接着经过亚速尔群岛海域，因此放在途中。"
+   }
+  },
+  "verde": {
+   "lon": -30,
+   "lat": 20,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "카보베르데 북서쪽 바다",
+    "en": "Northwest of Cape Verde",
+    "ja": "カーボベルデ北西の海",
+    "zh-TW": "維德角西北方的海",
+    "zh-CN": "佛得角西北方的海"
+   },
+   "basis": {
+    "ko": "아조레스와 카보베르데 앞바다를 차례로 지난다는 대목에서 어림했습니다.",
+    "en": "Estimated from the passage in which the ship crosses the grounds off the Azores and then Cape Verde.",
+    "ja": "アゾレス沖、カーボベルデ沖を順に過ぎるという記述から推定しました。",
+    "zh-TW": "依書中先後經過亞速群島與維德角海域的段落推估。",
+    "zh-CN": "依书中先后经过亚速尔群岛与佛得角海域的段落推估。"
+   }
+  },
+  "sunda": {
+   "lon": 105.8,
+   "lat": -5.9,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "순다 해협",
+    "en": "Sunda Strait",
+    "ja": "スンダ海峡",
+    "zh-TW": "巽他海峽",
+    "zh-CN": "巽他海峡"
+   },
+   "basis": {
+    "ko": "자바와 수마트라 사이의 실제 해협입니다. 고래 떼를 만난 지점은 해협을 막 지난 곳으로만 적혀 있습니다.",
+    "en": "A real strait between Java and Sumatra. The book says only that the herd is met around the passage.",
+    "ja": "ジャワとスマトラの間の実在の海峡です。群れに出会う地点は、海峡のあたりとしか書かれていません。",
+    "zh-TW": "爪哇與蘇門答臘之間的真實海峽。遇見鯨群的地點，書中只說在海峽一帶。",
+    "zh-CN": "爪哇与苏门答腊之间的真实海峡。遇见鲸群的地点，书中只说在海峡一带。"
+   }
+  },
+  "japan": {
+   "lon": 140,
+   "lat": 30,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "일본 남쪽 바다",
+    "en": "Seas South of Japan",
+    "ja": "日本の南の海",
+    "zh-TW": "日本以南的海",
+    "zh-CN": "日本以南的海"
+   },
+   "basis": {
+    "ko": "책은 일본 바다의 태풍이라고만 적습니다. 그 남쪽 먼바다에 놓았습니다.",
+    "en": "The book speaks only of a typhoon in Japanese seas. Placed in the open water to the south.",
+    "ja": "作中では日本の海の台風とだけあります。その南の沖合に置きました。",
+    "zh-TW": "書中只說是日本海域的颱風，因此放在其南方外海。",
+    "zh-CN": "书中只说是日本海域的台风，因此放在其南方外海。"
+   }
+  },
+  "day1": {
+   "lon": 165,
+   "lat": 0.5,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "첫째 날의 바다",
+    "en": "Waters of the First Day",
+    "ja": "一日目の海",
+    "zh-TW": "第一天的海",
+    "zh-CN": "第一天的海"
+   },
+   "basis": {
+    "ko": "책은 적도 부근의 태평양이라고만 알려 줍니다.",
+    "en": "The book tells us only that this is the Pacific near the equator.",
+    "ja": "作中から分かるのは、赤道に近い太平洋ということだけです。",
+    "zh-TW": "書中只透露這裡是赤道附近的太平洋。",
+    "zh-CN": "书中只透露这里是赤道附近的太平洋。"
+   }
+  },
+  "day2": {
+   "lon": 166,
+   "lat": 0.2,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "둘째 날의 바다",
+    "en": "Waters of the Second Day",
+    "ja": "二日目の海",
+    "zh-TW": "第二天的海",
+    "zh-CN": "第二天的海"
+   },
+   "basis": {
+    "ko": "하룻밤 사이에 나아간 거리를 어림해 동쪽으로 조금 옮겼습니다.",
+    "en": "Moved a little east, a guess at the distance covered overnight.",
+    "ja": "一晩で進んだ距離を見積もり、少し東に置きました。",
+    "zh-TW": "估算一夜航行的距離，略向東移。",
+    "zh-CN": "估算一夜航行的距离，略向东移。"
+   }
+  },
+  "day3": {
+   "lon": 167,
+   "lat": 0,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "셋째 날의 바다",
+    "en": "Waters of the Third Day",
+    "ja": "三日目の海",
+    "zh-TW": "第三天的海",
+    "zh-CN": "第三天的海"
+   },
+   "basis": {
+    "ko": "적도 위의 한 점입니다. 책에는 정확한 위치가 없습니다.",
+    "en": "A point on the equator. The book gives no exact position.",
+    "ja": "赤道上の一点です。作中に正確な位置はありません。",
+    "zh-TW": "赤道上的一點。書中沒有確切位置。",
+    "zh-CN": "赤道上的一点。书中没有确切位置。"
+   }
+  },
+  "last": {
+   "lon": 167.5,
+   "lat": 0,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "이야기의 마지막 바다",
+    "en": "The Last Sea of the Story",
+    "ja": "物語の最後の海",
+    "zh-TW": "故事最後的海",
+    "zh-CN": "故事最后的海"
+   },
+   "basis": {
+    "ko": "앞 장면과 이어지는 같은 바다입니다.",
+    "en": "The same waters as the scene before.",
+    "ja": "前の場面から続く同じ海です。",
+    "zh-TW": "與前一個場景相連的同一片海。",
+    "zh-CN": "与前一个场景相连的同一片海。"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "ref": {
+    "ko": "제1–2장",
+    "en": "Chapters 1–2",
+    "ja": "第1–2章",
+    "zh-TW": "第1–2章",
+    "zh-CN": "第1–2章"
+   },
+   "clock": {
+    "ko": "12월의 토요일",
+    "en": "A Saturday in December",
+    "ja": "12月の土曜日",
+    "zh-TW": "12月的星期六",
+    "zh-CN": "12月的星期六"
+   },
+   "title": {
+    "ko": "바다로 기우는 마음",
+    "en": "A Heart Turned Seaward",
+    "ja": "海へ傾く心",
+    "zh-TW": "傾向大海的心",
+    "zh-CN": "倾向大海的心"
+   },
+   "text": {
+    "ko": "이스마엘이 육지의 답답함을 뒤로하고 바다로 나갈 결심을 굳힙니다.",
+    "en": "Leaving the closeness of life ashore behind him, Ishmael makes up his mind to go to sea.",
+    "ja": "イシュメールは陸の息苦しさを後にして、海へ出る決心を固めます。",
+    "zh-TW": "以實瑪利拋下陸地生活的鬱悶，決心出海。",
+    "zh-CN": "以实玛利抛下陆地生活的郁闷，决心出海。"
+   },
+   "narr": {
+    "ko": "육지의 삶이 무겁게 느껴질 때, 이스마엘은 바다를 향해 마음을 돌립니다. 그의 여정은 아직 이름 붙지 않은 그리움에서 조용히 시작됩니다.",
+    "en": "When life on land feels heavy, Ishmael turns his thoughts toward the sea. His journey begins quietly, from a longing that has not yet found its name.",
+    "ja": "陸の暮らしが重く感じられるとき、イシュメールは海へと心を向けます。彼の旅は、まだ名のない憧れから静かに始まります。",
+    "zh-TW": "當陸地上的生活令人感到沉重時，以實瑪利把心轉向大海。他的旅程從一份尚未命名的嚮往中，靜靜開始。",
+    "zh-CN": "当陆地上的生活令人感到沉重时，以实玛利把心转向大海。他的旅程从一份尚未命名的向往中，静静开始。"
+   },
+   "point": {
+    "ko": "첫 문장의 자기소개가 왜 그토록 오래 기억되는지, 목소리의 거리감을 천천히 느껴 보세요.",
+    "en": "Notice why the narrator’s opening words about himself stay with us so long, and feel the distance in his voice.",
+    "ja": "冒頭の名乗りがなぜこれほど長く記憶に残るのか、声の距離感をゆっくり感じてみてください。",
+    "zh-TW": "開頭那句自我介紹為何令人久久難忘？請慢慢感受那聲音裡的距離。",
+    "zh-CN": "开头那句自我介绍为何令人久久难忘？请慢慢感受那声音里的距离。"
+   },
+   "place": "bedford",
+   "also": [],
+   "cast": [
+    "ish"
+   ],
+   "path": []
+  },
+  {
+   "n": 2,
+   "ref": {
+    "ko": "제7–9장",
+    "en": "Chapters 7–9",
+    "ja": "第7–9章",
+    "zh-TW": "第7–9章",
+    "zh-CN": "第7–9章"
+   },
+   "clock": {
+    "ko": "12월 일요일, 진눈깨비",
+    "en": "A Sunday in December, sleet",
+    "ja": "12月の日曜日、みぞれ",
+    "zh-TW": "12月的星期日，雨雪",
+    "zh-CN": "12月的星期日，雨雪"
+   },
+   "title": {
+    "ko": "포경선원의 예배당",
+    "en": "The Whalemen’s Chapel",
+    "ja": "捕鯨船員の礼拝堂",
+    "zh-TW": "捕鯨人的禮拜堂",
+    "zh-CN": "捕鲸人的礼拜堂"
+   },
+   "text": {
+    "ko": "출항을 앞둔 이스마엘이 포경선원들의 예배당에서 바다의 엄숙함을 마주합니다.",
+    "en": "Before sailing, Ishmael comes face to face with the gravity of the sea in the whalemen’s chapel.",
+    "ja": "出航を控えたイシュメールは、捕鯨船員たちの礼拝堂で海の厳かさに向き合います。",
+    "zh-TW": "出航之前，以實瑪利在捕鯨人的禮拜堂裡，直面大海的莊嚴。",
+    "zh-CN": "出航之前，以实玛利在捕鲸人的礼拜堂里，直面大海的庄严。"
+   },
+   "narr": {
+    "ko": "예배당의 고요 속에서, 바다로 나가는 일의 무게가 천천히 드러납니다. 설교는 항해를 하나의 기도처럼 바라보게 합니다.",
+    "en": "In the quiet of the chapel, the weight of going to sea slowly reveals itself. The sermon invites us to see the voyage as a kind of prayer.",
+    "ja": "礼拝堂の静けさの中で、海へ出ることの重みがゆっくりと現れます。説教は航海をひとつの祈りのように見つめさせます。",
+    "zh-TW": "在禮拜堂的寂靜中，出海的分量慢慢顯現。講道讓人把這趟航行看作一種祈禱。",
+    "zh-CN": "在礼拜堂的寂静中，出海的分量慢慢显现。讲道让人把这趟航行看作一种祈祷。"
+   },
+   "point": {
+    "ko": "배의 뱃머리를 닮은 설교단 이미지가 바다와 신앙을 어떻게 겹쳐 놓는지 살펴보세요.",
+    "en": "See how a pulpit shaped like a ship’s bow lays the sea and faith one over the other.",
+    "ja": "船の舳先に似た説教壇が、海と信仰をどう重ね合わせているか見つめてみてください。",
+    "zh-TW": "看看那座形似船頭的講壇，如何讓大海與信仰彼此重疊。",
+    "zh-CN": "看看那座形似船头的讲坛，如何让大海与信仰彼此重叠。"
+   },
+   "place": "bedford",
+   "also": [],
+   "cast": [
+    "ish",
+    "map"
+   ],
+   "path": []
+  },
+  {
+   "n": 3,
+   "ref": {
+    "ko": "제16–18장",
+    "en": "Chapters 16–18",
+    "ja": "第16–18章",
+    "zh-TW": "第16–18章",
+    "zh-CN": "第16–18章"
+   },
+   "clock": {
+    "ko": "출항을 앞둔 며칠",
+    "en": "The days before sailing",
+    "ja": "出航前の数日",
+    "zh-TW": "出航前幾天",
+    "zh-CN": "出航前几天"
+   },
+   "title": {
+    "ko": "피쿼드호를 만나다",
+    "en": "Meeting the Pequod",
+    "ja": "ピークォド号との出会い",
+    "zh-TW": "初見裴廓德號",
+    "zh-CN": "初见裴廓德号"
+   },
+   "text": {
+    "ko": "이스마엘과 퀴퀘그가 낸터킷에서 포경선 피쿼드호를 만나 승선을 준비합니다.",
+    "en": "In Nantucket, Ishmael and Queequeg find the whaleship Pequod and prepare to sign on.",
+    "ja": "イシュメールとクイークェグはナンタケットで捕鯨船ピークォド号に出会い、乗り組む支度をします。",
+    "zh-TW": "以實瑪利與魁魁格在楠塔基特遇見捕鯨船裴廓德號，準備登船。",
+    "zh-CN": "以实玛利与魁魁格在南塔基特遇见捕鲸船裴廓德号，准备登船。"
+   },
+   "narr": {
+    "ko": "낸터킷의 부두에서 피쿼드호는 오래된 항해의 흔적을 온몸에 지니고 있습니다. 두 사람은 그 배에 자신들의 시간을 맡기려 합니다.",
+    "en": "At the wharf in Nantucket, the Pequod bears the marks of long voyages on every timber. The two men are about to entrust their time to that ship.",
+    "ja": "ナンタケットの桟橋で、ピークォド号は長い航海の痕跡を全身に刻んでいます。二人はその船に自分たちの時間を託そうとしています。",
+    "zh-TW": "在楠塔基特的碼頭邊，裴廓德號的每一處都帶著長途航行的痕跡。兩個人正準備把自己的時光託付給這艘船。",
+    "zh-CN": "在南塔基特的码头边，裴廓德号的每一处都带着长途航行的痕迹。两个人正准备把自己的时光托付给这艘船。"
+   },
+   "point": {
+    "ko": "배를 소개하는 묘사에서 낡음과 위엄이 어떻게 함께 느껴지는지 음미해 보세요.",
+    "en": "Savor how age and dignity are felt together in the description of the ship.",
+    "ja": "船を紹介する描写の中で、古さと威厳がどのように同居しているか味わってみてください。",
+    "zh-TW": "細細品味描寫這艘船的文字，老舊與威嚴如何並存。",
+    "zh-CN": "细细品味描写这艘船的文字，老旧与威严如何并存。"
+   },
+   "place": "nantucket",
+   "also": [],
+   "cast": [
+    "ish",
+    "que"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-70.92, 41.56], [-70.95, 41.42], [-70.75, 41.48], [-70.45, 41.45], [-70.15, 41.36]]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "ref": {
+    "ko": "제28장",
+    "en": "Chapter 28",
+    "ja": "第28章",
+    "zh-TW": "第28章",
+    "zh-CN": "第28章"
+   },
+   "clock": {
+    "ko": "출항 여러 날 뒤, 잿빛 아침",
+    "en": "Days out, a gray morning",
+    "ja": "出航から幾日後、灰色の朝",
+    "zh-TW": "出航多日後，灰濛的早晨",
+    "zh-CN": "出航多日后，灰蒙蒙的早晨"
+   },
+   "title": {
+    "ko": "갑판에 선 선장",
+    "en": "The Captain on Deck",
+    "ja": "甲板に立つ船長",
+    "zh-TW": "站上甲板的船長",
+    "zh-CN": "站上甲板的船长"
+   },
+   "text": {
+    "ko": "출항 뒤 모습을 드러낸 에이해브 선장이 선원들의 시선을 사로잡습니다.",
+    "en": "Captain Ahab, unseen since the ship sailed, appears at last and holds every eye.",
+    "ja": "出航後ようやく姿を現したエイハブ船長が、船員たちの視線を奪います。",
+    "zh-TW": "出航後終於現身的亞哈船長，吸引了所有船員的目光。",
+    "zh-CN": "出航后终于现身的亚哈船长，吸引了所有船员的目光。"
+   },
+   "narr": {
+    "ko": "며칠 동안 보이지 않던 선장이 갑판에 서자, 배의 공기가 달라집니다. 그의 침묵은 말보다 먼저 선원들에게 닿습니다.",
+    "en": "When the captain, unseen for days, stands on deck, the air aboard the ship changes. His silence reaches the crew before any words do.",
+    "ja": "数日姿を見せなかった船長が甲板に立つと、船の空気が変わります。彼の沈黙は言葉よりも先に船員たちへ届きます。",
+    "zh-TW": "幾天未曾露面的船長站上甲板時，船上的空氣隨之改變。他的沉默比任何言語都先抵達船員們心中。",
+    "zh-CN": "几天未曾露面的船长站上甲板时，船上的空气随之改变。他的沉默比任何言语都先抵达船员们心中。"
+   },
+   "point": {
+    "ko": "인물을 설명하기보다 등장 방식 자체로 무게를 만드는 서술을 천천히 따라가 보세요.",
+    "en": "Follow slowly how the prose builds weight through the way he appears rather than by explaining him.",
+    "ja": "人物を説明するのではなく、現れ方そのもので重みを生む語りをゆっくりたどってみてください。",
+    "zh-TW": "請慢慢跟隨這段敘述：不靠解釋人物，而以登場的方式營造分量。",
+    "zh-CN": "请慢慢跟随这段叙述：不靠解释人物，而以登场的方式营造分量。"
+   },
+   "place": "offing",
+   "also": [],
+   "cast": [
+    "ish",
+    "aha"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-70.05, 41.22], [-69.85, 40.9], [-69.5, 40.5]]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "ref": {
+    "ko": "제36장",
+    "en": "Chapter 36",
+    "ja": "第36章",
+    "zh-TW": "第36章",
+    "zh-CN": "第36章"
+   },
+   "clock": {
+    "ko": "해 질 무렵",
+    "en": "Toward dusk",
+    "ja": "日暮れどき",
+    "zh-TW": "日暮時分",
+    "zh-CN": "日暮时分"
+   },
+   "title": {
+    "ko": "항해의 진짜 목적",
+    "en": "The True Purpose",
+    "ja": "航海の本当の目的",
+    "zh-TW": "航行的真正目的",
+    "zh-CN": "航行的真正目的"
+   },
+   "text": {
+    "ko": "에이해브가 선원들을 모아 항해의 진짜 목적을 처음으로 분명히 밝힙니다.",
+    "en": "Ahab gathers the crew and for the first time states plainly what the voyage is for.",
+    "ja": "エイハブは船員を集め、航海の本当の目的を初めてはっきりと告げます。",
+    "zh-TW": "亞哈召集船員，第一次明白說出這趟航行的真正目的。",
+    "zh-CN": "亚哈召集船员，第一次明白说出这趟航行的真正目的。"
+   },
+   "narr": {
+    "ko": "해 질 무렵 갑판에 모인 선원들 앞에서, 선장은 마음속에 품어 온 목적을 꺼내 놓습니다. 그 순간 항해의 방향은 눈에 보이지 않게 달라집니다.",
+    "en": "Before the crew gathered on deck at dusk, the captain reveals the purpose he has carried within him. In that moment, the direction of the voyage changes in a way no compass can show.",
+    "ja": "夕暮れの甲板に集まった船員たちの前で、船長は心に抱いてきた目的を明かします。その瞬間、航海の向きは目に見えない形で変わります。",
+    "zh-TW": "在黃昏聚集於甲板的船員面前，船長說出了他心中懷抱已久的目的。那一刻，航行的方向以羅盤無法顯示的方式改變了。",
+    "zh-CN": "在黄昏聚集于甲板的船员面前，船长说出了他心中怀抱已久的目的。那一刻，航行的方向以罗盘无法显示的方式改变了。"
+   },
+   "point": {
+    "ko": "연극 무대처럼 구성된 갑판 장면에서 각 인물의 반응이 만드는 긴장을 느껴 보세요.",
+    "en": "The deck is set like a stage. Feel the tension made by each person’s response.",
+    "ja": "舞台のように組み立てられた甲板の場面で、それぞれの反応が生む緊張を感じてみてください。",
+    "zh-TW": "甲板宛如舞台，請感受每個人的反應所交織出的張力。",
+    "zh-CN": "甲板宛如舞台，请感受每个人的反应所交织出的张力。"
+   },
+   "place": "midatl",
+   "also": [],
+   "cast": [
+    "aha",
+    "sta"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-69.5, 40.5], [-62, 38.5], [-54, 36.5], [-45, 35]]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "ref": {
+    "ko": "제48장",
+    "en": "Chapter 48",
+    "ja": "第48章",
+    "zh-TW": "第48章",
+    "zh-CN": "第48章"
+   },
+   "clock": {
+    "ko": "흐린 오후",
+    "en": "A cloudy afternoon",
+    "ja": "曇りの午後",
+    "zh-TW": "陰沉的午後",
+    "zh-CN": "阴沉的午后"
+   },
+   "title": {
+    "ko": "처음 내린 보트",
+    "en": "The First Lowering",
+    "ja": "初めて下ろすボート",
+    "zh-TW": "第一次放下小艇",
+    "zh-CN": "第一次放下小艇"
+   },
+   "text": {
+    "ko": "선원들이 처음으로 작은 보트를 내려 고래를 향해 나아갑니다.",
+    "en": "For the first time the crew lower the small boats and pull toward the whales.",
+    "ja": "船員たちは初めて小さなボートを下ろし、鯨へ向かって漕ぎ出します。",
+    "zh-TW": "船員們第一次放下小艇，朝鯨魚划去。",
+    "zh-CN": "船员们第一次放下小艇，朝鲸鱼划去。"
+   },
+   "narr": {
+    "ko": "작은 보트들이 큰 배를 떠나자, 바다는 갑자기 훨씬 가까워집니다. 노를 젓는 소리 사이로 긴장과 설렘이 함께 번집니다.",
+    "en": "As the small boats leave the great ship, the sea suddenly feels much closer. Between the sounds of the oars, tension and excitement spread together.",
+    "ja": "小さなボートが大きな船を離れると、海は突然ずっと近く感じられます。櫂の音の合間に、緊張と高揚がともに広がります。",
+    "zh-TW": "當小艇離開大船，大海忽然變得近了許多。在槳聲之間，緊張與興奮一同蔓延。",
+    "zh-CN": "当小艇离开大船，大海忽然变得近了许多。在桨声之间，紧张与兴奋一同蔓延。"
+   },
+   "point": {
+    "ko": "배 위의 질서와 보트 위의 혼란이 대비되는 리듬을 소리 내어 읽듯 느껴 보세요.",
+    "en": "Feel the rhythm, as if reading aloud, as order on the ship gives way to confusion in the boats.",
+    "ja": "船の上の秩序とボートの上の混乱が対比されるリズムを、声に出して読むように感じてみてください。",
+    "zh-TW": "像朗讀一樣，感受大船上的秩序與小艇上的混亂所形成的節奏。",
+    "zh-CN": "像朗读一样，感受大船上的秩序与小艇上的混乱所形成的节奏。"
+   },
+   "place": "verde",
+   "also": [],
+   "cast": [
+    "ish",
+    "que",
+    "sta"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-45, 35], [-37, 35.5], [-30, 33], [-28, 27], [-30, 20]]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "ref": {
+    "ko": "제87장",
+    "en": "Chapter 87",
+    "ja": "第87章",
+    "zh-TW": "第87章",
+    "zh-CN": "第87章"
+   },
+   "clock": {
+    "ko": "순풍이 부는 낮",
+    "en": "Day, with a fair wind",
+    "ja": "順風の昼",
+    "zh-TW": "順風的白晝",
+    "zh-CN": "顺风的白昼"
+   },
+   "title": {
+    "ko": "고래들의 대함대",
+    "en": "The Grand Armada",
+    "ja": "鯨の大船団",
+    "zh-TW": "鯨魚大艦隊",
+    "zh-CN": "鲸鱼大舰队"
+   },
+   "text": {
+    "ko": "피쿼드호가 거대한 고래 무리와 마주하며 바다 생명의 장관을 바라봅니다.",
+    "en": "The Pequod meets a vast herd of whales, and the crew look on at the splendor of life in the sea.",
+    "ja": "ピークォド号は巨大な鯨の群れに出会い、海の生命の壮観を目にします。",
+    "zh-TW": "裴廓德號遇上龐大的鯨群，眾人凝望海洋生命的壯麗景象。",
+    "zh-CN": "裴廓德号遇上庞大的鲸群，众人凝望海洋生命的壮丽景象。"
+   },
+   "narr": {
+    "ko": "수많은 고래가 이루는 거대한 무리 속에서, 바다는 하나의 살아 있는 풍경이 됩니다. 그 중심의 고요함은 바깥의 소란과 깊이 대비됩니다.",
+    "en": "Within the vast herd formed by countless whales, the sea becomes a single living landscape. The calm at its center stands in deep contrast to the commotion outside.",
+    "ja": "数え切れない鯨がつくる巨大な群れの中で、海はひとつの生きる風景となります。その中心の静けさは、外側の騒ぎと深く対照をなします。",
+    "zh-TW": "在無數鯨魚組成的龐大群體中，大海成為一片活著的風景。中心處的寧靜，與外圍的喧鬧形成深刻對照。",
+    "zh-CN": "在无数鲸鱼组成的庞大群体中，大海成为一片活着的风景。中心处的宁静，与外围的喧闹形成深刻对照。"
+   },
+   "point": {
+    "ko": "사냥의 시선에서 벗어나 고래 무리 자체의 아름다움을 바라보는 대목을 오래 머물러 읽어 보세요.",
+    "en": "Linger where the hunter’s gaze falls away and the herd itself is seen as beautiful.",
+    "ja": "狩りの視線を離れ、群れそのものの美しさを見つめるくだりに、ゆっくりとどまって読んでみてください。",
+    "zh-TW": "請在放下獵人目光、單純凝望鯨群之美的段落多停留一會兒。",
+    "zh-CN": "请在放下猎人目光、单纯凝望鲸群之美的段落多停留一会儿。"
+   },
+   "place": "sunda",
+   "also": [],
+   "cast": [
+    "ish",
+    "que",
+    "sta"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-30, 20], [-30, 5], [-33, -10], [-45, -30], [-50, -37], [-30, -35], [-8, -24], [5, -34], [20, -39], [52, -44], [80, -35], [100, -15], [104.3, -7.0], [105.5, -6.1]]
+    }
+   ],
+   "near": 40
+  },
+  {
+   "n": 8,
+   "ref": {
+    "ko": "제119장",
+    "en": "Chapter 119",
+    "ja": "第119章",
+    "zh-TW": "第119章",
+    "zh-CN": "第119章"
+   },
+   "clock": {
+    "ko": "태풍의 밤",
+    "en": "Night of the typhoon",
+    "ja": "台風の夜",
+    "zh-TW": "颱風之夜",
+    "zh-CN": "台风之夜"
+   },
+   "title": {
+    "ko": "돛대 끝의 불빛",
+    "en": "Lights at the Mastheads",
+    "ja": "帆柱の先の光",
+    "zh-TW": "桅頂的光",
+    "zh-CN": "桅顶的光"
+   },
+   "text": {
+    "ko": "태풍 속 돛대 끝에 이상한 불빛이 나타나 선원들을 불안하게 합니다.",
+    "en": "In the typhoon, strange lights appear at the mastheads and trouble the crew.",
+    "ja": "台風のさなか、帆柱の先に不思議な光が現れ、船員たちを不安にさせます。",
+    "zh-TW": "颱風之中，桅杆頂端出現奇異的光，令船員們不安。",
+    "zh-CN": "台风之中，桅杆顶端出现奇异的光，令船员们不安。"
+   },
+   "narr": {
+    "ko": "폭풍의 밤, 돛대 끝에 맺힌 불빛은 배 전체를 숨죽이게 합니다. 그 빛을 바라보는 선장의 태도는 선원들의 불안을 더욱 깊게 합니다.",
+    "en": "On a stormy night, the light gathered at the mastheads makes the whole ship hold its breath. The captain’s bearing before that light deepens the crew’s unease.",
+    "ja": "嵐の夜、帆柱の先に宿った光は船全体を息を潜めさせます。その光を前にした船長の態度は、船員たちの不安をさらに深めます。",
+    "zh-TW": "暴風雨的夜裡，桅杆頂端凝聚的光讓整艘船屏住呼吸。船長面對那光的姿態，使船員們的不安更加深沉。",
+    "zh-CN": "暴风雨的夜里，桅杆顶端凝聚的光让整艘船屏住呼吸。船长面对那光的姿态，使船员们的不安更加深沉。"
+   },
+   "point": {
+    "ko": "자연현상이 길조와 흉조 사이에서 흔들리는 순간, 인물의 해석이 어떻게 분위기를 바꾸는지 살펴보세요.",
+    "en": "A natural light wavers between good omen and bad. Watch how one reading of it changes the mood.",
+    "ja": "自然現象が吉兆と凶兆の間で揺れるとき、人物の解釈が空気をどう変えるか見つめてみてください。",
+    "zh-TW": "當自然現象在吉兆與凶兆之間搖擺，看看人物的解讀如何改變氣氛。",
+    "zh-CN": "当自然现象在吉兆与凶兆之间摇摆，看看人物的解读如何改变气氛。"
+   },
+   "place": "japan",
+   "also": [],
+   "cast": [
+    "aha",
+    "sta"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[105.9, -5.7], [107.5, -4.6], [108.9, -3.0], [108.8, -1], [107.5, 4], [111, 11], [116, 17], [119.5, 20.3], [123.5, 20.8], [132, 25], [140, 30]]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "ref": {
+    "ko": "제133장",
+    "en": "Chapter 133",
+    "ja": "第133章",
+    "zh-TW": "第133章",
+    "zh-CN": "第133章"
+   },
+   "clock": {
+    "ko": "추격 첫째 날",
+    "en": "First day of the chase",
+    "ja": "追跡の一日目",
+    "zh-TW": "追逐第一天",
+    "zh-CN": "追逐第一天"
+   },
+   "title": {
+    "ko": "수평선의 물줄기",
+    "en": "A Spout on the Horizon",
+    "ja": "水平線の潮吹き",
+    "zh-TW": "水平線上的水柱",
+    "zh-CN": "水平线上的水柱"
+   },
+   "text": {
+    "ko": "오랫동안 찾아 헤매던 흰 고래의 흔적이 마침내 수평선에 나타납니다.",
+    "en": "The sign of the white whale, so long sought, shows at last on the horizon.",
+    "ja": "長く探し求めた白い鯨のしるしが、ついに水平線に現れます。",
+    "zh-TW": "尋覓已久的白鯨蹤跡，終於出現在水平線上。",
+    "zh-CN": "寻觅已久的白鲸踪迹，终于出现在水平线上。"
+   },
+   "narr": {
+    "ko": "수평선 위로 솟아오른 물줄기가 배 전체의 시선을 한곳으로 모읍니다. 오랜 기다림은 그 순간 조용한 긴장으로 바뀝니다.",
+    "en": "The spout rising above the horizon gathers every gaze aboard the ship to a single point. The long waiting turns, in that moment, into quiet tension.",
+    "ja": "水平線の上に立ち上る潮吹きが、船中の視線を一点に集めます。長い待ち時間はその瞬間、静かな緊張へと変わります。",
+    "zh-TW": "水平線上噴起的水柱，把船上所有人的目光聚集到同一點。漫長的等待在那一刻化為安靜的緊張。",
+    "zh-CN": "水平线上喷起的水柱，把船上所有人的目光聚集到同一点。漫长的等待在那一刻化为安静的紧张。"
+   },
+   "point": {
+    "ko": "발견의 순간을 서두르지 않고 바라보는 시선의 속도를 음미해 보세요.",
+    "en": "Savor the pace of a gaze that takes in the moment of discovery without hurry.",
+    "ja": "発見の瞬間を急がずに見つめる、まなざしの速さを味わってみてください。",
+    "zh-TW": "請品味那不急不徐、凝望發現瞬間的目光。",
+    "zh-CN": "请品味那不急不徐、凝望发现瞬间的目光。"
+   },
+   "place": "day1",
+   "also": [],
+   "cast": [
+    "aha",
+    "wha"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[140, 30], [147, 24], [156, 13], [165, 0.5]]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "ref": {
+    "ko": "제134장",
+    "en": "Chapter 134",
+    "ja": "第134章",
+    "zh-TW": "第134章",
+    "zh-CN": "第134章"
+   },
+   "clock": {
+    "ko": "추격 둘째 날",
+    "en": "Second day of the chase",
+    "ja": "追跡の二日目",
+    "zh-TW": "追逐第二天",
+    "zh-CN": "追逐第二天"
+   },
+   "title": {
+    "ko": "되풀이되는 추격",
+    "en": "The Chase Resumes",
+    "ja": "繰り返される追跡",
+    "zh-TW": "再度展開的追逐",
+    "zh-CN": "再度展开的追逐"
+   },
+   "text": {
+    "ko": "추격이 다시 이어지며 배와 선원들의 피로가 깊어집니다.",
+    "en": "The chase goes on, and the weariness of ship and crew deepens.",
+    "ja": "追跡は再び続き、船と船員たちの疲れが深まります。",
+    "zh-TW": "追逐再度展開，船與船員的疲憊愈來愈深。",
+    "zh-CN": "追逐再度展开，船与船员的疲惫越来越深。"
+   },
+   "narr": {
+    "ko": "새벽빛 속에서 추격은 다시 시작되고, 선원들의 피로는 바다만큼 깊어집니다. 그래도 누구도 쉽게 시선을 거두지 못합니다.",
+    "en": "In the light of dawn the chase begins again, and the crew’s weariness grows as deep as the sea. Yet no one can easily turn their gaze away.",
+    "ja": "夜明けの光の中で追跡は再び始まり、船員たちの疲れは海ほどに深まります。それでも誰も容易に視線をそらすことができません。",
+    "zh-TW": "在黎明的光中，追逐再次開始，船員們的疲憊如大海般深沉。然而，沒有人能輕易移開目光。",
+    "zh-CN": "在黎明的光中，追逐再次开始，船员们的疲惫如大海般深沉。然而，没有人能轻易移开目光。"
+   },
+   "point": {
+    "ko": "반복되는 추격이 단순한 사건이 아니라 집착의 리듬으로 읽히는 방식을 느껴 보세요.",
+    "en": "Feel how the repeated chase reads less as an event than as the rhythm of obsession.",
+    "ja": "繰り返される追跡が、単なる出来事ではなく執着のリズムとして読める様子を感じてみてください。",
+    "zh-TW": "感受一再重複的追逐，如何不只是事件，而成為執念的節奏。",
+    "zh-CN": "感受一再重复的追逐，如何不只是事件，而成为执念的节奏。"
+   },
+   "place": "day2",
+   "also": [],
+   "cast": [
+    "aha",
+    "sta",
+    "wha"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[165, 0.5], [165.5, 0.45], [166, 0.2]]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "ref": {
+    "ko": "제135장",
+    "en": "Chapter 135",
+    "ja": "第135章",
+    "zh-TW": "第135章",
+    "zh-CN": "第135章"
+   },
+   "clock": {
+    "ko": "추격 셋째 날, 맑음",
+    "en": "Third day, fair and fresh",
+    "ja": "追跡の三日目、晴れ",
+    "zh-TW": "追逐第三天，晴",
+    "zh-CN": "追逐第三天，晴"
+   },
+   "title": {
+    "ko": "가장 팽팽한 순간",
+    "en": "The Tautest Moment",
+    "ja": "最も張りつめた瞬間",
+    "zh-TW": "最緊繃的時刻",
+    "zh-CN": "最紧绷的时刻"
+   },
+   "text": {
+    "ko": "사흘째 이어진 추격이 바다 한가운데서 가장 팽팽한 순간에 이릅니다.",
+    "en": "In the middle of the sea, a chase now in its third day reaches its tautest moment.",
+    "ja": "三日目に入った追跡は、海のただ中で最も張りつめた瞬間を迎えます。",
+    "zh-TW": "持續到第三天的追逐，在大海中央來到最緊繃的時刻。",
+    "zh-CN": "持续到第三天的追逐，在大海中央来到最紧绷的时刻。"
+   },
+   "narr": {
+    "ko": "밝은 낮의 바다 위에서, 사흘째의 추격은 가장 팽팽한 순간에 이릅니다. 배와 고래 사이의 거리는 이제 숨결만큼 가까워 보입니다.",
+    "en": "On the bright sea of daytime, the chase of the third day reaches its most taut moment. The distance between ship and whale now seems as close as a breath.",
+    "ja": "明るい昼の海の上で、三日目の追跡は最も張りつめた瞬間に至ります。船と鯨の距離は今や息づかいほど近く見えます。",
+    "zh-TW": "在明亮的白日海面上，第三天的追逐抵達最緊繃的時刻。船與鯨之間的距離，如今近得彷彿只剩一次呼吸。",
+    "zh-CN": "在明亮的白日海面上，第三天的追逐抵达最紧绷的时刻。船与鲸之间的距离，如今近得仿佛只剩一次呼吸。"
+   },
+   "point": {
+    "ko": "결말을 재촉하지 말고, 밝은 날씨와 극한의 긴장이 만드는 대비에 머물러 보세요.",
+    "en": "Do not rush the ending. Stay with the contrast between bright weather and extreme tension.",
+    "ja": "結末を急がず、明るい天気と極限の緊張がつくる対比にとどまってみてください。",
+    "zh-TW": "別急著走向結局，請停留在晴朗天氣與極度緊張的對比之中。",
+    "zh-CN": "别急着走向结局，请停留在晴朗天气与极度紧张的对比之中。"
+   },
+   "place": "day3",
+   "also": [],
+   "cast": [
+    "aha",
+    "wha"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[166, 0.2], [166.5, 0.02], [167, 0]]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "ref": {
+    "ko": "에필로그",
+    "en": "Epilogue",
+    "ja": "エピローグ",
+    "zh-TW": "尾聲",
+    "zh-CN": "尾声"
+   },
+   "clock": {
+    "ko": "추격이 끝난 뒤",
+    "en": "After the chase",
+    "ja": "追跡の後",
+    "zh-TW": "追逐之後",
+    "zh-CN": "追逐之后"
+   },
+   "title": {
+    "ko": "남은 목소리",
+    "en": "The Voice That Remains",
+    "ja": "残された声",
+    "zh-TW": "留下的聲音",
+    "zh-CN": "留下的声音"
+   },
+   "text": {
+    "ko": "긴 항해의 이야기가 바다의 고요 속에서 마지막 목소리로 남습니다.",
+    "en": "In the quiet of the sea, the story of the long voyage remains as one last voice.",
+    "ja": "長い航海の物語は、海の静けさの中に最後の声となって残ります。",
+    "zh-TW": "漫長航行的故事，在大海的寂靜中化為最後的聲音。",
+    "zh-CN": "漫长航行的故事，在大海的寂静中化为最后的声音。"
+   },
+   "narr": {
+    "ko": "모든 소란이 지나간 뒤에도, 바다에는 이야기를 전하는 목소리가 남습니다. 그 목소리는 긴 항해를 조용히 되돌아보게 합니다.",
+    "en": "Even after all the commotion has passed, a voice remains upon the sea to tell the story. That voice invites a quiet looking back over the long voyage.",
+    "ja": "すべての騒ぎが過ぎ去った後も、海には物語を伝える声が残ります。その声は長い航海を静かに振り返らせます。",
+    "zh-TW": "即使所有喧鬧都已過去，海面上仍留著一個訴說故事的聲音。那聲音讓人安靜地回望這趟漫長的航行。",
+    "zh-CN": "即使所有喧闹都已过去，海面上仍留着一个诉说故事的声音。那声音让人安静地回望这趟漫长的航行。"
+   },
+   "point": {
+    "ko": "짧은 에필로그가 긴 소설 전체를 어떻게 한 번 더 울리게 하는지, 마지막 문장을 천천히 다시 읽어 보세요.",
+    "en": "A short epilogue makes the whole long novel sound once more. Read its last sentence again, slowly.",
+    "ja": "短いエピローグが長い小説全体をもう一度響かせます。最後の一文をゆっくり読み返してみてください。",
+    "zh-TW": "短短的尾聲讓整部長篇再次迴響。請慢慢重讀最後一句。",
+    "zh-CN": "短短的尾声让整部长篇再次回响。请慢慢重读最后一句。"
+   },
+   "place": "last",
+   "also": [],
+   "cast": [],
+   "path": []
+  }
+ ]
+}

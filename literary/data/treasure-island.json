@@ -1,0 +1,1077 @@
+{
+ "id": "treasure-island",
+ "version": 1,
+ "projection": "flat",
+ "box": [
+  -90,
+  14,
+  4,
+  58
+ ],
+ "geo": "geo/treasure-island.webp",
+ "ambience": "sea",
+ "narration": null,
+ "inset": {
+  "lon": -77,
+  "lat": 25,
+  "scale": 110
+ },
+ "title": {
+  "ko": "보물섬",
+  "en": "Treasure Island",
+  "ja": "宝島",
+  "zh-TW": "金銀島",
+  "zh-CN": "金银岛"
+ },
+ "author": {
+  "ko": "로버트 루이스 스티븐슨",
+  "en": "Robert Louis Stevenson",
+  "ja": "ロバート・ルイス・スティーヴンソン",
+  "zh-TW": "羅伯特·路易斯·史蒂文森",
+  "zh-CN": "罗伯特·路易斯·史蒂文森"
+ },
+ "about": {
+  "ko": "낡은 지도 한 장에서 시작된 항해",
+  "en": "A voyage that begins with one old map",
+  "ja": "一枚の古い地図から始まる航海",
+  "zh-TW": "從一張舊地圖開始的航行",
+  "zh-CN": "从一张旧地图开始的航行"
+ },
+ "note": {
+  "ko": "이야기하는 짐은 섬의 위치를 끝까지 밝히지 않습니다. 그래서 섬은 바다 위 상상의 자리에 크게 벌려 띄웠습니다.",
+  "en": "Jim, who tells the story, never reveals where the island is. So it floats at an imagined spot, drawn far larger than life.",
+  "ja": "語り手のジムは島の位置を最後まで明かしません。そこで島は海上の想像の場所に、大きく広げて浮かべました。",
+  "zh-TW": "講述故事的吉姆始終不透露島的位置，因此島嶼懸在海上的想像之處，並刻意放大。",
+  "zh-CN": "讲述故事的吉姆始终不透露岛的位置，因此岛屿悬在海上的想象之处，并刻意放大。"
+ },
+ "models": {
+  "work": "treasure-island",
+  "scenes": {
+   "5": "galleon",
+   "11": "skull"
+  }
+ },
+ "cast": {
+  "jim": {
+   "name": {
+    "ko": "짐 호킨스",
+    "en": "Jim Hawkins",
+    "ja": "ジム・ホーキンズ",
+    "zh-TW": "吉姆·霍金斯",
+    "zh-CN": "吉姆·霍金斯"
+   },
+   "mark": {
+    "ko": "짐",
+    "en": "Ji",
+    "ja": "ジ",
+    "zh-TW": "吉",
+    "zh-CN": "吉"
+   }
+  },
+  "bil": {
+   "name": {
+    "ko": "늙은 선원 빌리 본즈",
+    "en": "Billy Bones",
+    "ja": "老水夫ビリー・ボーンズ",
+    "zh-TW": "老水手比利·邦斯",
+    "zh-CN": "老水手比利·邦斯"
+   },
+   "mark": {
+    "ko": "빌",
+    "en": "Bi",
+    "ja": "ビ",
+    "zh-TW": "邦",
+    "zh-CN": "邦"
+   }
+  },
+  "dog": {
+   "name": {
+    "ko": "검은 개",
+    "en": "Black Dog",
+    "ja": "黒犬",
+    "zh-TW": "黑狗",
+    "zh-CN": "黑狗"
+   },
+   "mark": {
+    "ko": "검",
+    "en": "Bl",
+    "ja": "黒",
+    "zh-TW": "黑",
+    "zh-CN": "黑"
+   }
+  },
+  "liv": {
+   "name": {
+    "ko": "리브시 의사",
+    "en": "Dr. Livesey",
+    "ja": "リヴジー医師",
+    "zh-TW": "利夫西醫生",
+    "zh-CN": "利夫西医生"
+   },
+   "mark": {
+    "ko": "리",
+    "en": "Li",
+    "ja": "リ",
+    "zh-TW": "醫",
+    "zh-CN": "医"
+   }
+  },
+  "tre": {
+   "name": {
+    "ko": "트렐로니 지주",
+    "en": "Squire Trelawney",
+    "ja": "地主トレローニー",
+    "zh-TW": "鄉紳特里勞尼",
+    "zh-CN": "乡绅特里劳尼"
+   },
+   "mark": {
+    "ko": "트",
+    "en": "Tr",
+    "ja": "ト",
+    "zh-TW": "鄉",
+    "zh-CN": "乡"
+   }
+  },
+  "sil": {
+   "name": {
+    "ko": "존 실버",
+    "en": "Long John Silver",
+    "ja": "ジョン・シルヴァー",
+    "zh-TW": "約翰·西爾弗",
+    "zh-CN": "约翰·西尔弗"
+   },
+   "mark": {
+    "ko": "실",
+    "en": "Si",
+    "ja": "シ",
+    "zh-TW": "西",
+    "zh-CN": "西"
+   }
+  },
+  "smo": {
+   "name": {
+    "ko": "스몰렛 선장",
+    "en": "Captain Smollett",
+    "ja": "スモレット船長",
+    "zh-TW": "斯莫列特船長",
+    "zh-CN": "斯莫列特船长"
+   },
+   "mark": {
+    "ko": "스",
+    "en": "Sm",
+    "ja": "ス",
+    "zh-TW": "船",
+    "zh-CN": "船"
+   }
+  },
+  "ben": {
+   "name": {
+    "ko": "벤 건",
+    "en": "Ben Gunn",
+    "ja": "ベン・ガン",
+    "zh-TW": "班·甘恩",
+    "zh-CN": "本·冈恩"
+   },
+   "mark": {
+    "ko": "벤",
+    "en": "Be",
+    "ja": "ベ",
+    "zh-TW": "甘",
+    "zh-CN": "甘"
+   }
+  }
+ },
+ "places": {
+  "inn": {
+   "lon": -4.97,
+   "lat": 50.2,
+   "tier": "inferred",
+   "on": "land",
+   "name": {
+    "ko": "애드미럴 벤보 여관",
+    "en": "The Admiral Benbow Inn",
+    "ja": "アドミラル・ベンボウ亭",
+    "zh-TW": "本寶上將旅店",
+    "zh-CN": "本宝海军上将旅店"
+   },
+   "basis": {
+    "ko": "책은 외딴 만에 있다고만 적습니다. 잉글랜드 남서쪽 콘월 해안으로 어림했습니다.",
+    "en": "The book says only that it stands on a lonely cove. Placed on the Cornish coast, in southwest England, as a guess.",
+    "ja": "作中では人里離れた入り江とだけあります。イングランド南西部コーンウォールの海岸と推定しました。",
+    "zh-TW": "書中只說它在一處偏僻海灣。推估在英格蘭西南部的康瓦爾海岸。",
+    "zh-CN": "书中只说它在一处偏僻海湾。推估在英格兰西南部的康沃尔海岸。"
+   }
+  },
+  "hall": {
+   "lon": -5.05,
+   "lat": 50.34,
+   "tier": "inferred",
+   "on": "land",
+   "name": {
+    "ko": "지주의 저택",
+    "en": "The Squire’s Hall",
+    "ja": "地主の屋敷",
+    "zh-TW": "鄉紳的宅邸",
+    "zh-CN": "乡绅的宅邸"
+   },
+   "basis": {
+    "ko": "여관에서 말을 타고 가는 거리라고만 알 수 있습니다. 서류는 이 집의 서재에서 펼쳐집니다.",
+    "en": "Known only to be a ride from the inn. The papers are opened in its library.",
+    "ja": "宿から馬で行ける距離としか分かりません。書類はこの屋敷の書斎で開かれます。",
+    "zh-TW": "只知道從旅店騎馬可到。文件就在這座宅邸的書房裡打開。",
+    "zh-CN": "只知道从旅店骑马可到。文件就在这座宅邸的书房里打开。"
+   }
+  },
+  "bristol": {
+   "lon": -2.59,
+   "lat": 51.45,
+   "tier": "real",
+   "on": "land",
+   "name": {
+    "ko": "브리스틀",
+    "en": "Bristol",
+    "ja": "ブリストル",
+    "zh-TW": "布里斯托",
+    "zh-CN": "布里斯托尔"
+   },
+   "basis": {
+    "ko": "18세기 대서양 무역으로 붐비던 영국의 실제 항구 도시입니다.",
+    "en": "A real English port city, busy with Atlantic trade in the 18th century.",
+    "ja": "18世紀に大西洋貿易でにぎわった、英国の実在の港町です。",
+    "zh-TW": "18世紀因大西洋貿易而繁忙的英國真實港市。",
+    "zh-CN": "18世纪因大西洋贸易而繁忙的英国真实港口城市。"
+   }
+  },
+  "atlantic": {
+   "lon": -30,
+   "lat": 35,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "히스파니올라호의 항로",
+    "en": "Course of the Hispaniola",
+    "ja": "ヒスパニオラ号の航路",
+    "zh-TW": "伊斯帕尼奧拉號的航線",
+    "zh-CN": "伊斯帕尼奥拉号的航线"
+   },
+   "basis": {
+    "ko": "책은 항해의 자세한 사정을 적지 않겠다고 합니다. 대서양의 중간쯤에 놓았습니다.",
+    "en": "The narrator declines to describe the passage in detail. Placed about halfway across the Atlantic.",
+    "ja": "語り手は航海の詳細を語らないと述べます。大西洋の中ほどに置きました。",
+    "zh-TW": "敘述者表示不細說這段航程，因此放在大西洋中途。",
+    "zh-CN": "叙述者表示不细说这段航程，因此放在大西洋中途。"
+   }
+  },
+  "shore": {
+   "lon": -77,
+   "lat": 25,
+   "tier": "imagined",
+   "name": {
+    "ko": "섬이 보이는 바다",
+    "en": "Within Sight of the Island",
+    "ja": "島の見える海",
+    "zh-TW": "望見島嶼的海面",
+    "zh-CN": "望见岛屿的海面"
+   },
+   "basis": {
+    "ko": "섬의 위치는 책이 일부러 감춘 비밀입니다. 지도 위의 자리는 연출입니다.",
+    "en": "The book deliberately keeps the island’s position secret. Its place on this map is staging.",
+    "ja": "島の位置は作中で意図的に伏せられた秘密です。地図上の場所は演出です。",
+    "zh-TW": "島的位置是書中刻意隱瞞的祕密。地圖上的位置只是呈現所需。",
+    "zh-CN": "岛的位置是书中刻意隐瞒的秘密。地图上的位置只是呈现所需。"
+   }
+  },
+  "woods": {
+   "lon": -76.99,
+   "lat": 25.01,
+   "tier": "imagined",
+   "name": {
+    "ko": "사내를 만난 숲",
+    "en": "The Woods of the Meeting",
+    "ja": "男に出会った森",
+    "zh-TW": "遇見男子的樹林",
+    "zh-CN": "遇见男子的树林"
+   },
+   "basis": {
+    "ko": "섬 안쪽의 숲입니다. 섬이 상상 속에 있으므로 좌표가 없습니다.",
+    "en": "Woods in the heart of the island. Since the island is imagined, they have no coordinates.",
+    "ja": "島の奥の森です。島そのものが想像のものなので、座標はありません。",
+    "zh-TW": "島內的樹林。島嶼本身出於想像，因此沒有座標。",
+    "zh-CN": "岛内的树林。岛屿本身出于想象，因此没有坐标。"
+   }
+  },
+  "stockade": {
+   "lon": -77.005,
+   "lat": 25.005,
+   "tier": "imagined",
+   "name": {
+    "ko": "통나무집과 울타리",
+    "en": "The Stockade",
+    "ja": "丸太小屋と柵",
+    "zh-TW": "木屋與柵欄",
+    "zh-CN": "木屋与栅栏"
+   },
+   "basis": {
+    "ko": "섬의 샘가에 세운 통나무집입니다. 책에 실린 지도에만 있습니다.",
+    "en": "A log house built by a spring on the island. It exists only on the map printed in the book.",
+    "ja": "島の泉のそばに建つ丸太小屋です。本に載った地図の上にだけあります。",
+    "zh-TW": "島上泉水旁的木屋，只存在於書中所附的地圖上。",
+    "zh-CN": "岛上泉水旁的木屋，只存在于书中所附的地图上。"
+   }
+  },
+  "tide": {
+   "lon": -77.01,
+   "lat": 24.99,
+   "tier": "imagined",
+   "name": {
+    "ko": "가죽배가 흘러간 물길",
+    "en": "The Coracle’s Drift",
+    "ja": "革舟の流れた水路",
+    "zh-TW": "皮艇漂流的水道",
+    "zh-CN": "皮艇漂流的水道"
+   },
+   "basis": {
+    "ko": "섬의 남서쪽 끝까지 떠내려갔다고 적혀 있습니다. 상상 속 섬의 바닷가입니다.",
+    "en": "The book has the boat drift to the island’s southwest end. It is the shore of an imagined island.",
+    "ja": "島の南西の端まで流されたと書かれています。想像の島の岸辺です。",
+    "zh-TW": "書中說小艇漂到島的西南端。這是想像之島的岸邊。",
+    "zh-CN": "书中说小艇漂到岛的西南端。这是想象之岛的岸边。"
+   }
+  },
+  "inlet": {
+   "lon": -77.015,
+   "lat": 24.995,
+   "tier": "imagined",
+   "name": {
+    "ko": "북쪽 후미",
+    "en": "The North Inlet",
+    "ja": "北の入り江",
+    "zh-TW": "北邊的小灣",
+    "zh-CN": "北边的小湾"
+   },
+   "basis": {
+    "ko": "배를 대기 좋은 섬 북쪽의 후미입니다. 지도에는 없는 곳입니다.",
+    "en": "A sheltered inlet at the north of the island. It is on no chart.",
+    "ja": "船を寄せやすい、島の北の入り江です。実際の地図にはありません。",
+    "zh-TW": "島北適合停船的小灣，真實地圖上並不存在。",
+    "zh-CN": "岛北适合停船的小湾，真实地图上并不存在。"
+   }
+  },
+  "hill": {
+   "lon": -76.98,
+   "lat": 25.02,
+   "tier": "imagined",
+   "name": {
+    "ko": "망원경 언덕 기슭",
+    "en": "Below Spy-glass Hill",
+    "ja": "遠眼鏡山のふもと",
+    "zh-TW": "望遠鏡山腳下",
+    "zh-CN": "望远镜山脚下"
+   },
+   "basis": {
+    "ko": "섬에서 가장 높은 언덕의 기슭입니다. 책에 실린 지도를 따른 상상의 자리입니다.",
+    "en": "The foot of the island’s highest hill, an imagined place that follows the map in the book.",
+    "ja": "島で最も高い丘のふもとです。本に載った地図に従う想像の場所です。",
+    "zh-TW": "島上最高山丘的山腳，依書中地圖而來的想像之處。",
+    "zh-CN": "岛上最高山丘的山脚，依书中地图而来的想象之处。"
+   }
+  },
+  "home": {
+   "lon": -35,
+   "lat": 40,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "돌아오는 대서양",
+    "en": "The Atlantic, Homeward",
+    "ja": "帰りの大西洋",
+    "zh-TW": "歸途的大西洋",
+    "zh-CN": "归途的大西洋"
+   },
+   "basis": {
+    "ko": "에스파냐령 아메리카의 항구에 들렀다가 브리스틀로 돌아왔다는 대목에서 어림했습니다.",
+    "en": "Estimated from the passage home by way of a port in Spanish America.",
+    "ja": "スペイン領アメリカの港に寄ってブリストルへ戻ったという記述から推定しました。",
+    "zh-TW": "依書中先停靠西屬美洲港口、再回布里斯托的段落推估。",
+    "zh-CN": "依书中先停靠西属美洲港口、再回布里斯托尔的段落推估。"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "ref": {
+    "ko": "제1장",
+    "en": "Chapter 1",
+    "ja": "第1章",
+    "zh-TW": "第1章",
+    "zh-CN": "第1章"
+   },
+   "clock": {
+    "ko": "18세기 어느 해",
+    "en": "Sometime in the 1700s",
+    "ja": "18世紀のある年",
+    "zh-TW": "18世紀某年",
+    "zh-CN": "18世纪某年"
+   },
+   "title": {
+    "ko": "여관에 온 늙은 선원",
+    "en": "The Old Sailor at the Inn",
+    "ja": "宿に来た老水夫",
+    "zh-TW": "來到旅店的老水手",
+    "zh-CN": "来到旅店的老水手"
+   },
+   "text": {
+    "ko": "외딴 해안 여관에 과묵한 선원이 머물며 조용한 일상에 긴장이 스며듭니다.",
+    "en": "A silent sailor takes a room at a lonely coastal inn, and unease seeps into its quiet days.",
+    "ja": "人里離れた海辺の宿に寡黙な船乗りが泊まり、静かな日々に緊張が忍び込みます。",
+    "zh-TW": "沉默寡言的水手住進偏遠的海岸旅店，平靜的日子滲入了緊張。",
+    "zh-CN": "沉默寡言的水手住进偏远的海岸旅店，平静的日子渗入了紧张。"
+   },
+   "narr": {
+    "ko": "외딴 해안 여관에 낡은 코트를 입은 선원이 찾아와, 바다 냄새와 함께 설명하기 어려운 긴장을 남깁니다. 소년 짐은 그날부터 수평선을 예전과 다르게 바라보기 시작합니다.",
+    "en": "A weathered sailor arrives at a lonely coastal inn, bringing the smell of the sea and a tension no one can quite explain. From that day, young Jim begins to look at the horizon in a different way.",
+    "ja": "人里離れた海岸の宿に、古びたコートの船乗りが訪れ、海の匂いと説明しがたい緊張を残します。その日から少年ジムは、水平線を以前とは違う目で眺めるようになります。",
+    "zh-TW": "一名穿著舊外套的水手來到偏遠海岸邊的旅店，帶來海的氣味與難以言說的緊張。從那天起，少年吉姆開始以不同的眼光望向地平線。",
+    "zh-CN": "一名穿着旧外套的水手来到偏远海岸边的旅店，带来海的气味与难以言说的紧张。从那天起，少年吉姆开始以不同的眼光望向地平线。"
+   },
+   "point": {
+    "ko": "파도 소리를 배경으로 첫 장을 천천히 읽으며, 여관 문이 열릴 때 공기가 어떻게 바뀌는지 상상해 보세요.",
+    "en": "Read the first chapter slowly to the sound of waves, and imagine how the air changes when the inn door opens.",
+    "ja": "波の音を背に最初の章をゆっくり読み、宿の扉が開くとき空気がどう変わるか想像してみてください。",
+    "zh-TW": "以海浪聲為背景慢讀第一章，想像旅店的門打開時，空氣如何改變。",
+    "zh-CN": "以海浪声为背景慢读第一章，想象旅店的门打开时，空气如何改变。"
+   },
+   "place": "inn",
+   "also": [],
+   "cast": [
+    "jim",
+    "bil"
+   ],
+   "path": []
+  },
+  {
+   "n": 2,
+   "ref": {
+    "ko": "제2장",
+    "en": "Chapter 2",
+    "ja": "第2章",
+    "zh-TW": "第2章",
+    "zh-CN": "第2章"
+   },
+   "clock": {
+    "ko": "서리 내린 1월 아침",
+    "en": "A frosty January morning",
+    "ja": "霜の降りた1月の朝",
+    "zh-TW": "1月的霜晨",
+    "zh-CN": "1月的霜晨"
+   },
+   "title": {
+    "ko": "낯선 방문자",
+    "en": "A Strange Visitor",
+    "ja": "見知らぬ訪問者",
+    "zh-TW": "陌生的訪客",
+    "zh-CN": "陌生的访客"
+   },
+   "text": {
+    "ko": "낯선 방문자가 선원을 찾아오면서 과거의 그림자가 여관 안으로 들어옵니다.",
+    "en": "A stranger comes looking for the sailor, and the shadow of the past enters the inn.",
+    "ja": "見知らぬ男が船乗りを訪ねてきて、過去の影が宿の中へ入り込みます。",
+    "zh-TW": "陌生訪客前來尋找水手，往日的陰影也隨之走進旅店。",
+    "zh-CN": "陌生访客前来寻找水手，往日的阴影也随之走进旅店。"
+   },
+   "narr": {
+    "ko": "검은 개라는 별명을 가진 사내가 여관에 나타나자, 선원의 얼굴에서 평온함이 사라집니다. 짧은 만남이지만, 그 뒤에 숨은 바다는 훨씬 넓고 거칠어 보입니다.",
+    "en": "When a man known as Black Dog appears at the inn, the calm vanishes from the old sailor’s face. The meeting is brief, yet the sea hidden behind it suddenly seems wider and rougher.",
+    "ja": "黒犬と呼ばれる男が宿に現れると、老船乗りの顔から穏やかさが消えます。短い対面ですが、その背後に隠れた海は、にわかに広く荒々しく感じられます。",
+    "zh-TW": "一名被稱為黑狗的男子出現在旅店時，老水手臉上的平靜消失了。這次相遇雖短，背後隱藏的大海卻忽然顯得更遼闊、更洶湧。",
+    "zh-CN": "一名被称为黑狗的男子出现在旅店时，老水手脸上的平静消失了。这次相遇虽短，背后隐藏的大海却忽然显得更辽阔、更汹涌。"
+   },
+   "point": {
+    "ko": "인물의 외모보다 침묵과 시선의 변화에 주목하면, 모험이 시작되기 전의 불안이 더 선명해집니다.",
+    "en": "Watch the silences and glances more than the faces, and the unease before the adventure grows sharper.",
+    "ja": "人物の外見よりも沈黙と視線の変化に目を向けると、冒険の前の不安がいっそう鮮やかになります。",
+    "zh-TW": "比起外貌，多留意沉默與眼神的變化，冒險開始前的不安會更加鮮明。",
+    "zh-CN": "比起外貌，多留意沉默与眼神的变化，冒险开始前的不安会更加鲜明。"
+   },
+   "place": "inn",
+   "also": [],
+   "cast": [
+    "jim",
+    "bil",
+    "dog"
+   ],
+   "path": []
+  },
+  {
+   "n": 3,
+   "ref": {
+    "ko": "제4–6장",
+    "en": "Chapters 4–6",
+    "ja": "第4–6章",
+    "zh-TW": "第4–6章",
+    "zh-CN": "第4–6章"
+   },
+   "clock": {
+    "ko": "서리 내린 달밤",
+    "en": "A frosty, moonlit night",
+    "ja": "霜の降りた月夜",
+    "zh-TW": "降霜的月夜",
+    "zh-CN": "降霜的月夜"
+   },
+   "title": {
+    "ko": "선장의 서류",
+    "en": "The Captain’s Papers",
+    "ja": "船長の書類",
+    "zh-TW": "船長的文件",
+    "zh-CN": "船长的文件"
+   },
+   "text": {
+    "ko": "오래된 궤짝 속 서류가 소년의 운명을 먼 바다 쪽으로 끌어당깁니다.",
+    "en": "Papers from an old sea chest pull a boy’s fate toward distant waters.",
+    "ja": "古い船乗り箱の中の書類が、少年の運命を遠い海へと引き寄せます。",
+    "zh-TW": "舊水手箱裡的文件，把少年的命運拉向遠方的大海。",
+    "zh-CN": "旧水手箱里的文件，把少年的命运拉向远方的大海。"
+   },
+   "narr": {
+    "ko": "서리 내린 달밤, 낡은 궤짝에서 나온 서류는 지주의 서재를 거대한 지도처럼 바꿉니다. 짐은 아직 모르지만, 그의 이름은 이미 항해의 첫 줄에 적히기 시작했습니다.",
+    "en": "On a frosty, moonlit night, the papers from an old sea chest turn a squire’s library into a vast map. Jim does not know it yet, but his name has already begun to appear on the first line of a voyage.",
+    "ja": "霜の降りた月夜、古い船乗り箱から出た書類が、地主の書斎を巨大な地図に変えます。ジムはまだ知りませんが、彼の名はすでに航海の最初の行に記され始めています。",
+    "zh-TW": "在降霜的月夜裡，舊海員箱中取出的文件，把鄉紳的書房變成一幅巨大的地圖。吉姆尚不知情，但他的名字已開始寫進這趟航行的第一行。",
+    "zh-CN": "在降霜的月夜里，旧海员箱中取出的文件，把乡绅的书房变成一幅巨大的地图。吉姆尚不知情，但他的名字已开始写进这趟航行的第一行。"
+   },
+   "point": {
+    "ko": "촛불 아래 지도를 펼치는 장면을 떠올리며, 종이 한 장이 사람의 인생을 움직이는 순간을 음미해 보세요.",
+    "en": "Picture a map unfolded by candlelight, and savor the moment when one sheet of paper moves a life.",
+    "ja": "ろうそくの下で地図を広げる場面を思い浮かべ、一枚の紙が人の人生を動かす瞬間を味わってみてください。",
+    "zh-TW": "想像燭光下攤開地圖的情景，細品一張紙推動人生的瞬間。",
+    "zh-CN": "想象烛光下摊开地图的情景，细品一张纸推动人生的瞬间。"
+   },
+   "place": "hall",
+   "also": [],
+   "cast": [
+    "jim",
+    "liv",
+    "tre"
+   ],
+   "path": [
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[-4.97, 50.2], [-5.02, 50.27], [-5.05, 50.34]]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "ref": {
+    "ko": "제7장",
+    "en": "Chapter 7",
+    "ja": "第7章",
+    "zh-TW": "第7章",
+    "zh-CN": "第7章"
+   },
+   "clock": {
+    "ko": "몇 주 뒤의 아침",
+    "en": "A morning, weeks later",
+    "ja": "数週間後の朝",
+    "zh-TW": "數週後的早晨",
+    "zh-CN": "数周后的早晨"
+   },
+   "title": {
+    "ko": "브리스틀로 가다",
+    "en": "Going to Bristol",
+    "ja": "ブリストルへ",
+    "zh-TW": "前往布里斯托",
+    "zh-CN": "前往布里斯托尔"
+   },
+   "text": {
+    "ko": "짐은 항구 도시 브리스틀에서 배와 선원들의 세계를 처음 가까이서 봅니다.",
+    "en": "In the port of Bristol, Jim sees the world of ships and sailors up close for the first time.",
+    "ja": "ジムは港町ブリストルで、船と船乗りの世界を初めて間近に見ます。",
+    "zh-TW": "吉姆在港市布里斯托，第一次近距離看見船與水手的世界。",
+    "zh-CN": "吉姆在港市布里斯托尔，第一次近距离看见船与水手的世界。"
+   },
+   "narr": {
+    "ko": "브리스틀 항구의 돛대와 밧줄, 짐을 나르는 사람들 사이에서 짐의 가슴은 빠르게 뜁니다. 집을 떠난 소년에게 바다는 이제 이야기가 아니라 눈앞의 현실입니다.",
+    "en": "Among the masts, ropes, and porters of Bristol harbor, Jim’s heart beats faster. For a boy who has left home, the sea is no longer a story but a reality before his eyes.",
+    "ja": "ブリストルの港のマストやロープ、荷物を運ぶ人々の間で、ジムの胸は速く高鳴ります。家を離れた少年にとって、海はもはや物語ではなく、目の前の現実です。",
+    "zh-TW": "在布里斯托港的桅杆、繩索與搬運工人之間，吉姆的心跳加快了。對離家的少年而言，大海不再只是故事，而是眼前的現實。",
+    "zh-CN": "在布里斯托尔港的桅杆、绳索与搬运工人之间，吉姆的心跳加快了。对离家的少年而言，大海不再只是故事，而是眼前的现实。"
+   },
+   "point": {
+    "ko": "항구의 소리와 냄새를 하나씩 떠올리며 읽으면, 출발 전의 설렘이 조용히 살아납니다.",
+    "en": "Call up the sounds and smells of the harbor one by one, and the thrill before departure quietly wakes.",
+    "ja": "港の音と匂いをひとつずつ思い浮かべて読むと、出発前の胸の高鳴りが静かによみがえります。",
+    "zh-TW": "逐一想起港口的聲音與氣味，出發前的悸動便會靜靜甦醒。",
+    "zh-CN": "逐一想起港口的声音与气味，出发前的悸动便会静静苏醒。"
+   },
+   "place": "bristol",
+   "also": [],
+   "cast": [
+    "jim",
+    "tre"
+   ],
+   "path": [
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[-4.97, 50.22], [-4.6, 50.5], [-3.7, 50.72], [-2.98, 51.0], [-2.59, 51.45]]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "ref": {
+    "ko": "제10장",
+    "en": "Chapter 10",
+    "ja": "第10章",
+    "zh-TW": "第10章",
+    "zh-CN": "第10章"
+   },
+   "clock": {
+    "ko": "항해하는 낮",
+    "en": "A day under sail",
+    "ja": "航海中の昼",
+    "zh-TW": "航行中的白晝",
+    "zh-CN": "航行中的白昼"
+   },
+   "title": {
+    "ko": "히스파니올라호의 나날",
+    "en": "Days on the Hispaniola",
+    "ja": "ヒスパニオラ号の日々",
+    "zh-TW": "伊斯帕尼奧拉號上的日子",
+    "zh-CN": "伊斯帕尼奥拉号上的日子"
+   },
+   "text": {
+    "ko": "히스파니올라호가 먼 섬을 향해 나아가며 선상의 일상과 기대가 쌓입니다.",
+    "en": "As the Hispaniola sails for a distant island, shipboard days and hopes build up together.",
+    "ja": "ヒスパニオラ号は遠い島を目指して進み、船上の日常と期待が積み重なっていきます。",
+    "zh-TW": "伊斯帕尼奧拉號駛向遠方的島嶼，船上的日常與期待逐日累積。",
+    "zh-CN": "伊斯帕尼奥拉号驶向远方的岛屿，船上的日常与期待逐日累积。"
+   },
+   "narr": {
+    "ko": "돛이 바람을 가득 안고 배는 끝없는 푸른 물결 위를 미끄러지듯 나아갑니다. 짐에게 매일의 갑판 풍경은 낯설면서도, 조금씩 익숙한 모험의 얼굴이 됩니다.",
+    "en": "With its sails full of wind, the ship glides over endless blue waves. For Jim, the daily scenes on deck are unfamiliar at first, yet slowly become the familiar face of adventure.",
+    "ja": "帆いっぱいに風を受け、船は果てしない青い波の上を滑るように進みます。ジムにとって甲板の日常は最初は見慣れないものですが、少しずつ冒険のなじみ深い顔になっていきます。",
+    "zh-TW": "船帆滿載著風，船隻在無邊的藍色波浪上滑行。對吉姆而言，甲板上的日常起初陌生，卻慢慢成為冒險熟悉的模樣。",
+    "zh-CN": "船帆满载着风，船只在无边的蓝色波浪上滑行。对吉姆而言，甲板上的日常起初陌生，却慢慢成为冒险熟悉的模样。"
+   },
+   "point": {
+    "ko": "서두르지 말고 배의 흔들림에 맞춰 문장을 읽으면, 항해의 리듬이 몸에 스며듭니다.",
+    "en": "Do not hurry. Read in time with the ship’s sway, and the rhythm of the voyage will settle into you.",
+    "ja": "急がず、船の揺れに合わせて文章を読めば、航海のリズムが体に染み込んできます。",
+    "zh-TW": "別心急，隨著船身的搖晃閱讀，航行的節奏便會滲入身體。",
+    "zh-CN": "别心急，随着船身的摇晃阅读，航行的节奏便会渗入身体。"
+   },
+   "place": "atlantic",
+   "also": [],
+   "cast": [
+    "jim",
+    "sil",
+    "smo"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-3.0, 51.42], [-4.0, 51.3], [-5.6, 50.9], [-8, 49], [-15, 44], [-23, 39], [-30, 35]]
+    }
+   ],
+   "near": 15
+  },
+  {
+   "n": 6,
+   "ref": {
+    "ko": "제12장",
+    "en": "Chapter 12",
+    "ja": "第12章",
+    "zh-TW": "第12章",
+    "zh-CN": "第12章"
+   },
+   "clock": {
+    "ko": "달 밝은 밤",
+    "en": "A moonlit night",
+    "ja": "月の明るい夜",
+    "zh-TW": "月明之夜",
+    "zh-CN": "月明之夜"
+   },
+   "title": {
+    "ko": "선실의 회의",
+    "en": "Council in the Cabin",
+    "ja": "船室の会議",
+    "zh-TW": "船艙裡的會議",
+    "zh-CN": "船舱里的会议"
+   },
+   "text": {
+    "ko": "섬이 가까워진 밤, 어른들은 조심스럽게 다음 걸음을 의논합니다.",
+    "en": "On the night the island draws near, the grown men weigh their next step with care.",
+    "ja": "島が近づいた夜、大人たちは次の一歩を慎重に話し合います。",
+    "zh-TW": "島嶼漸近的夜裡，大人們謹慎商議下一步。",
+    "zh-CN": "岛屿渐近的夜里，大人们谨慎商议下一步。"
+   },
+   "narr": {
+    "ko": "섬의 어두운 윤곽이 바다 위에 떠오른 밤, 선실 안의 목소리는 낮고 신중해집니다. 지도를 향한 기대와 경계심이 같은 탁자 위에 나란히 놓입니다.",
+    "en": "On the night the island’s dark outline rises above the sea, the voices in the cabin grow low and careful. Hope for the map and caution toward the unknown sit side by side on the same table.",
+    "ja": "島の暗い輪郭が海上に浮かんだ夜、船室の声は低く慎重になります。地図への期待と未知への警戒が、同じテーブルの上に並んで置かれます。",
+    "zh-TW": "島嶼的黑暗輪廓浮現在海面上的夜裡，船艙中的聲音變得低沉而謹慎。對地圖的期待與對未知的警戒，並排放在同一張桌上。",
+    "zh-CN": "岛屿的黑暗轮廓浮现在海面上的夜里，船舱中的声音变得低沉而谨慎。对地图的期待与对未知的警戒，并排放在同一张桌上。"
+   },
+   "point": {
+    "ko": "등불빛 아래 낮아진 목소리를 상상하며, 모험에서 신중함이 왜 필요한지 생각해 보세요.",
+    "en": "Imagine voices lowered under the lamp, and consider why an adventure needs caution.",
+    "ja": "灯りの下で低くなる声を想像しながら、冒険になぜ慎重さが必要なのか考えてみてください。",
+    "zh-TW": "想像燈下壓低的聲音，想一想冒險為何需要謹慎。",
+    "zh-CN": "想象灯下压低的声音，想一想冒险为何需要谨慎。"
+   },
+   "place": "shore",
+   "also": [],
+   "cast": [
+    "jim",
+    "liv",
+    "tre",
+    "smo"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-30, 35], [-45, 30.5], [-62, 27.5]]
+    },
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[-62, 27.5], [-70, 26.3], [-77, 25]]
+    }
+   ],
+   "near": 12
+  },
+  {
+   "n": 7,
+   "ref": {
+    "ko": "제15장",
+    "en": "Chapter 15",
+    "ja": "第15章",
+    "zh-TW": "第15章",
+    "zh-CN": "第15章"
+   },
+   "clock": {
+    "ko": "상륙한 날 낮",
+    "en": "The day of the landing",
+    "ja": "上陸した日の昼",
+    "zh-TW": "登陸當天的白晝",
+    "zh-CN": "登陆当天的白昼"
+   },
+   "title": {
+    "ko": "섬의 사나이",
+    "en": "The Man of the Island",
+    "ja": "島の男",
+    "zh-TW": "島上的人",
+    "zh-CN": "岛上的人"
+   },
+   "text": {
+    "ko": "짐은 섬에서 오랫동안 혼자 살아온 낯선 사내와 마주칩니다.",
+    "en": "Jim comes upon a stranger who has lived alone on the island for years.",
+    "ja": "ジムは、島で長いあいだ独りで生きてきた見知らぬ男に出くわします。",
+    "zh-TW": "吉姆遇見一名長年獨自生活在島上的陌生男子。",
+    "zh-CN": "吉姆遇见一名长年独自生活在岛上的陌生男子。"
+   },
+   "narr": {
+    "ko": "뜨거운 숲속에서 만난 사내는 섬의 시간에 깊이 물들어, 말투마저 바람처럼 거칠고 자유롭습니다. 짐은 두려움 속에서도 그의 이야기에서 눈을 떼지 못합니다.",
+    "en": "The man Jim meets in the hot forest is steeped in the island’s long years, and even his speech feels rough and free as the wind. Though afraid, Jim cannot take his eyes from the man’s story.",
+    "ja": "暑い森で出会った男は島の長い歳月に深く染まり、その話し方まで風のように荒々しく自由です。ジムは恐れながらも、彼の物語から目を離せません。",
+    "zh-TW": "吉姆在炎熱森林中遇見的男子，深深浸染了島上的漫長歲月，連說話方式都如風一般粗獷自由。吉姆雖然害怕，卻無法把目光從他的故事上移開。",
+    "zh-CN": "吉姆在炎热森林中遇见的男子，深深浸染了岛上的漫长岁月，连说话方式都如风一般粗犷自由。吉姆虽然害怕，却无法把目光从他的故事上移开。"
+   },
+   "point": {
+    "ko": "고독이 사람을 어떻게 바꾸는지, 인물의 말과 몸짓을 천천히 따라가며 읽어 보세요.",
+    "en": "Follow his words and gestures slowly, and see how solitude changes a person.",
+    "ja": "孤独が人をどう変えるのか、人物の言葉と身ぶりをゆっくりたどりながら読んでみてください。",
+    "zh-TW": "慢慢跟隨人物的言語與動作，看孤獨如何改變一個人。",
+    "zh-CN": "慢慢跟随人物的言语与动作，看孤独如何改变一个人。"
+   },
+   "place": "woods",
+   "also": [],
+   "cast": [
+    "jim",
+    "ben"
+   ],
+   "path": []
+  },
+  {
+   "n": 8,
+   "ref": {
+    "ko": "제18장",
+    "en": "Chapter 18",
+    "ja": "第18章",
+    "zh-TW": "第18章",
+    "zh-CN": "第18章"
+   },
+   "clock": {
+    "ko": "같은 날 저녁",
+    "en": "That same evening",
+    "ja": "同じ日の夕方",
+    "zh-TW": "同一天傍晚",
+    "zh-CN": "同一天傍晚"
+   },
+   "title": {
+    "ko": "첫날이 저물다",
+    "en": "The First Day Ends",
+    "ja": "最初の日が暮れる",
+    "zh-TW": "第一天落幕",
+    "zh-CN": "第一天落幕"
+   },
+   "text": {
+    "ko": "긴 하루가 저물고, 목책 안 사람들은 지친 숨을 고르며 밤을 맞습니다.",
+    "en": "A long day closes, and the people inside the stockade catch their breath and meet the night.",
+    "ja": "長い一日が暮れ、柵の中の人々は疲れた息を整えながら夜を迎えます。",
+    "zh-TW": "漫長的一天結束，柵欄內的人們調勻疲憊的呼吸，迎來夜晚。",
+    "zh-CN": "漫长的一天结束，栅栏内的人们调匀疲惫的呼吸，迎来夜晚。"
+   },
+   "narr": {
+    "ko": "해가 기울고 숲의 소음이 잦아들자, 목책 안에는 지친 침묵이 내려앉습니다. 살아남은 하루의 무게가 각자의 어깨 위에 조용히 남습니다.",
+    "en": "As the sun sinks and the forest noise fades, a weary silence settles inside the stockade. The weight of a day survived rests quietly on every shoulder.",
+    "ja": "日が傾き森の騒ぎが収まると、柵の中には疲れた沈黙が降ります。生き延びた一日の重さが、それぞれの肩の上に静かに残ります。",
+    "zh-TW": "夕陽西下、森林的喧囂平息後，木柵內落下疲憊的寂靜。熬過這一天的重量，靜靜留在每個人的肩上。",
+    "zh-CN": "夕阳西下、森林的喧嚣平息后，木栅内落下疲惫的寂静。熬过这一天的重量，静静留在每个人的肩上。"
+   },
+   "point": {
+    "ko": "소란 뒤의 정적을 느끼며 읽으면, 용기 뒤에 남는 피로와 책임이 더 깊이 다가옵니다.",
+    "en": "In the stillness after the clamor, the fatigue and duty that follow courage come closer.",
+    "ja": "騒ぎの後の静けさを感じながら読むと、勇気の後に残る疲れと責任がより深く迫ってきます。",
+    "zh-TW": "在喧囂後的寂靜中閱讀，勇氣之後留下的疲憊與責任會更加貼近。",
+    "zh-CN": "在喧嚣后的寂静中阅读，勇气之后留下的疲惫与责任会更加贴近。"
+   },
+   "place": "stockade",
+   "also": [],
+   "cast": [
+    "jim",
+    "liv",
+    "smo"
+   ],
+   "path": []
+  },
+  {
+   "n": 9,
+   "ref": {
+    "ko": "제23–24장",
+    "en": "Chapters 23–24",
+    "ja": "第23–24章",
+    "zh-TW": "第23–24章",
+    "zh-CN": "第23–24章"
+   },
+   "clock": {
+    "ko": "어둠에서 날이 밝기까지",
+    "en": "From darkness to daybreak",
+    "ja": "闇から夜明けまで",
+    "zh-TW": "從黑夜到天明",
+    "zh-CN": "从黑夜到天明"
+   },
+   "title": {
+    "ko": "작은 가죽배",
+    "en": "The Little Coracle",
+    "ja": "小さな革舟",
+    "zh-TW": "小小的皮艇",
+    "zh-CN": "小小的皮艇"
+   },
+   "text": {
+    "ko": "짐은 작은 배에 몸을 맡기고 어두운 바다 위에서 조용히 움직입니다.",
+    "en": "Trusting himself to a tiny boat, Jim moves quietly over the dark water.",
+    "ja": "ジムは小さな舟に身を任せ、暗い海の上を静かに進みます。",
+    "zh-TW": "吉姆把自己交給一艘小船，在黑暗的海面上悄悄移動。",
+    "zh-CN": "吉姆把自己交给一艘小船，在黑暗的海面上悄悄移动。"
+   },
+   "narr": {
+    "ko": "짙은 어둠 속에서 작은 배는 파도에 몸을 맡긴 채, 섬의 그림자 곁을 조용히 흘러갑니다. 짐의 심장 소리는 노를 젓는 소리보다 더 크게 느껴집니다.",
+    "en": "In the deep darkness, the little boat drifts quietly beside the island’s shadow, surrendered to the waves. To Jim, his own heartbeat sounds louder than the oar.",
+    "ja": "深い闇の中、小さな舟は波に身を任せ、島の影のそばを静かに流れていきます。ジムには、自分の心臓の音が櫂の音よりも大きく聞こえます。",
+    "zh-TW": "在濃重的黑暗中，小船任憑波浪推動，靜靜漂過島嶼的影子旁。對吉姆而言，自己的心跳聲比划槳聲還要響亮。",
+    "zh-CN": "在浓重的黑暗中，小船任凭波浪推动，静静漂过岛屿的影子旁。对吉姆而言，自己的心跳声比划桨声还要响亮。"
+   },
+   "point": {
+    "ko": "물결 소리를 상상하며 한 문장씩 쉬어 읽으면, 작은 배 위의 고독과 용기가 함께 느껴집니다.",
+    "en": "Hear the ripples and pause after each sentence. Solitude and courage share this small boat.",
+    "ja": "水音を思い浮かべて一文ごとに休みながら読むと、小さな舟の上の孤独と勇気がともに感じられます。",
+    "zh-TW": "想像水波聲，一句一頓地閱讀，便能同時感到小船上的孤獨與勇氣。",
+    "zh-CN": "想象水波声，一句一顿地阅读，便能同时感到小船上的孤独与勇气。"
+   },
+   "place": "tide",
+   "also": [],
+   "cast": [
+    "jim"
+   ],
+   "path": []
+  },
+  {
+   "n": 10,
+   "ref": {
+    "ko": "제27장",
+    "en": "Chapter 27",
+    "ja": "第27章",
+    "zh-TW": "第27章",
+    "zh-CN": "第27章"
+   },
+   "clock": {
+    "ko": "달이 뜬 밤",
+    "en": "Night, with the moon up",
+    "ja": "月の昇った夜",
+    "zh-TW": "月亮升起的夜",
+    "zh-CN": "月亮升起的夜"
+   },
+   "title": {
+    "ko": "여덟 조각짜리 은화",
+    "en": "Pieces of Eight",
+    "ja": "八レアル銀貨",
+    "zh-TW": "八里亞爾銀幣",
+    "zh-CN": "八里亚尔银币"
+   },
+   "text": {
+    "ko": "밤의 통나무집에서 앵무새의 외침이 오래된 항해의 기억을 깨웁니다.",
+    "en": "In the log house at night, a parrot’s cry wakes the memory of old voyages.",
+    "ja": "夜の丸太小屋で、オウムの叫びが古い航海の記憶を呼び覚まします。",
+    "zh-TW": "夜裡的木屋中，鸚鵡的叫聲喚醒了久遠航行的記憶。",
+    "zh-CN": "夜里的木屋中，鹦鹉的叫声唤醒了久远航行的记忆。"
+   },
+   "narr": {
+    "ko": "달이 뜬 밤, 앵무새의 날카로운 외침이 통나무집의 정적을 깨뜨립니다. 그 소리는 지나간 항해들과 선원들의 거친 웃음을 한꺼번에 불러냅니다.",
+    "en": "On a night when the moon is up, a parrot’s sharp cry breaks the silence in the log house. The sound summons past voyages and the rough laughter of sailors all at once.",
+    "ja": "月の昇った夜、オウムの鋭い叫びが丸太小屋の静けさを破ります。その声は、過ぎ去った航海と船乗りたちの荒々しい笑いを一度に呼び起こします。",
+    "zh-TW": "月亮升起的夜裡，鸚鵡尖銳的叫聲打破木屋裡的寂靜。那聲音同時喚起往日的航行與水手們粗獷的笑聲。",
+    "zh-CN": "月亮升起的夜里，鹦鹉尖锐的叫声打破木屋里的寂静。那声音同时唤起往日的航行与水手们粗犷的笑声。"
+   },
+   "point": {
+    "ko": "짧은 외침 하나가 어떻게 긴 세월을 불러오는지, 소리의 기억에 귀 기울여 보세요.",
+    "en": "Listen for the memory in sound, and how one short cry can call back long years.",
+    "ja": "短い叫びひとつが長い歳月をどう呼び戻すのか、音の記憶に耳を澄ませてみてください。",
+    "zh-TW": "傾聽聲音裡的記憶：短短一聲叫喊，如何喚回漫長歲月。",
+    "zh-CN": "倾听声音里的记忆：短短一声叫喊，如何唤回漫长岁月。"
+   },
+   "place": "stockade",
+   "also": [
+    "inlet"
+   ],
+   "cast": [
+    "jim",
+    "sil"
+   ],
+   "path": []
+  },
+  {
+   "n": 11,
+   "ref": {
+    "ko": "제31장",
+    "en": "Chapter 31",
+    "ja": "第31章",
+    "zh-TW": "第31章",
+    "zh-CN": "第31章"
+   },
+   "clock": {
+    "ko": "이튿날 낮",
+    "en": "The next day",
+    "ja": "翌日の昼",
+    "zh-TW": "隔天白晝",
+    "zh-CN": "隔天白昼"
+   },
+   "title": {
+    "ko": "플린트의 표지",
+    "en": "Flint’s Pointer",
+    "ja": "フリントの道しるべ",
+    "zh-TW": "弗林特的路標",
+    "zh-CN": "弗林特的路标"
+   },
+   "text": {
+    "ko": "일행은 오래된 표지를 따라 섬의 언덕을 오르며 숨을 죽입니다.",
+    "en": "Following an old marker, the party climbs the island’s hill with held breath.",
+    "ja": "一行は古い道しるべに従い、息を潜めて島の丘を登ります。",
+    "zh-TW": "一行人循著古老的標記，屏息登上島上的山丘。",
+    "zh-CN": "一行人循着古老的标记，屏息登上岛上的山丘。"
+   },
+   "narr": {
+    "ko": "소나무 사이로 바람이 울고, 일행의 발걸음은 오래된 표지 앞에서 조심스러워집니다. 지도가 가리키는 곳이 가까워질수록, 기대보다 긴장이 먼저 앞섭니다.",
+    "en": "Wind sighs through the pines, and the party’s steps grow careful before an old marker. The nearer the place on the map becomes, the more tension moves ahead of hope.",
+    "ja": "松の間を風が鳴り、一行の足取りは古い標の前で慎重になります。地図の示す場所が近づくほど、期待よりも緊張が先に立ちます。",
+    "zh-TW": "風在松樹間低鳴，一行人在古老標記前放慢腳步。地圖所指之處越近，緊張便越走在期待之前。",
+    "zh-CN": "风在松树间低鸣，一行人在古老标记前放慢脚步。地图所指之处越近，紧张便越走在期待之前。"
+   },
+   "point": {
+    "ko": "목적지에 닿기 직전의 정적을 음미하며, 탐욕과 두려움이 어떻게 섞이는지 살펴보세요.",
+    "en": "Savor the hush just before arrival, and see how greed and fear blend.",
+    "ja": "目的地に着く直前の静けさを味わいながら、欲と恐れがどう混ざり合うか見つめてみてください。",
+    "zh-TW": "品味抵達目的地前的寂靜，看看貪婪與恐懼如何交融。",
+    "zh-CN": "品味抵达目的地前的寂静，看看贪婪与恐惧如何交融。"
+   },
+   "place": "hill",
+   "also": [],
+   "cast": [
+    "jim",
+    "sil"
+   ],
+   "path": []
+  },
+  {
+   "n": 12,
+   "ref": {
+    "ko": "제34장",
+    "en": "Chapter 34",
+    "ja": "第34章",
+    "zh-TW": "第34章",
+    "zh-CN": "第34章"
+   },
+   "clock": {
+    "ko": "돌아오는 길",
+    "en": "The voyage home",
+    "ja": "帰りの航海",
+    "zh-TW": "歸途",
+    "zh-CN": "归途"
+   },
+   "title": {
+    "ko": "그리고 마지막으로",
+    "en": "And Last",
+    "ja": "そして最後に",
+    "zh-TW": "最後的最後",
+    "zh-CN": "最后的最后"
+   },
+   "text": {
+    "ko": "긴 항해를 돌아보며 이야기는 바다의 여운 속에 조용히 닫힙니다.",
+    "en": "Looking back over the long voyage, the story closes quietly with the sea still sounding in it.",
+    "ja": "長い航海を振り返りながら、物語は海の余韻の中で静かに閉じます。",
+    "zh-TW": "回望漫長的航程，故事在大海的餘韻中靜靜闔上。",
+    "zh-CN": "回望漫长的航程，故事在大海的余韵中静静合上。"
+   },
+   "narr": {
+    "ko": "황혼의 바다 위에서 지나온 섬과 사람들, 그리고 소년의 성장이 하나의 긴 이야기로 이어집니다. 짐의 마음에는 두려움보다, 다시는 같지 않을 여름의 빛이 남습니다.",
+    "en": "Above the twilight sea, the island, the people, and the boy’s growth join into one long story. In Jim’s heart, more than fear, there remains the light of a summer that will never be the same again.",
+    "ja": "黄昏の海の上で、島と人々、そして少年の成長が一つの長い物語につながります。ジムの心には恐れよりも、二度と同じにはならない夏の光が残ります。",
+    "zh-TW": "在黃昏的海面上，島嶼、眾人與少年的成長，連成一個漫長的故事。吉姆心中留下的，與其說是恐懼，不如說是再也不會相同的夏日光芒。",
+    "zh-CN": "在黄昏的海面上，岛屿、众人与少年的成长，连成一个漫长的故事。吉姆心中留下的，与其说是恐惧，不如说是再也不会相同的夏日光芒。"
+   },
+   "point": {
+    "ko": "마지막 장을 덮기 전 잠시 멈추어, 모험이 끝난 뒤에도 마음에 남는 풍경을 떠올려 보세요.",
+    "en": "Before closing the book, pause and recall the landscapes that stay after an adventure ends.",
+    "ja": "最後の章を閉じる前に少し立ち止まり、冒険の後も心に残る風景を思い浮かべてみてください。",
+    "zh-TW": "闔上最後一章之前，先停一停，回想冒險結束後仍留在心中的風景。",
+    "zh-CN": "合上最后一章之前，先停一停，回想冒险结束后仍留在心中的风景。"
+   },
+   "place": "home",
+   "also": [],
+   "cast": [
+    "jim",
+    "liv",
+    "tre"
+   ],
+   "path": [
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[-77, 25], [-72, 22.5], [-66, 21]]
+    },
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-66, 21], [-60, 25], [-48, 34], [-35, 40]]
+    }
+   ],
+   "near": 14
+  }
+ ]
+}

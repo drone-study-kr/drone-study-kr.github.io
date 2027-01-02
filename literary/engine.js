@@ -15,7 +15,11 @@ var INK={real:[1,.80,.42],inferred:[.97,.91,.80],imagined:[.72,.74,1]};
 var LOOK={
   odyssey:{deep:'#34163A',shoal:'#874769',low:'#C9B48E',high:'#F0E4C8',ink:'#2B1626',mist:'#A58FA2',mist2:'#6D5670',sky:'#1A0F22',H:.62,min:3.2,max:48,far:30,rPlace:2.0,rPath:1.25,lift:1.5,night:2.1,grat:5,line:1.1},
   'eighty-days':{deep:'#0B2B2E',shoal:'#2E7470',low:'#B9A266',high:'#E9DCAE',ink:'#0C1D1E',mist:'#93A69E',mist2:'#4E655F',sky:'#050E11',H:1.9,min:17,max:120,far:140,rPlace:9,rPath:6.5,lift:5,night:8.5,grat:15,line:.9},
-  sanguo:{deep:'#1D333B',shoal:'#4F7B83',low:'#A9A596',high:'#E6E2D4',ink:'#15191B',mist:'#9CA3A2',mist2:'#596265',sky:'#0D1214',H:.20,min:.95,max:10,far:7,rPlace:.55,rPath:.36,lift:.34,night:.50,grat:1,line:1.3}
+  sanguo:{deep:'#1D333B',shoal:'#4F7B83',low:'#A9A596',high:'#E6E2D4',ink:'#15191B',mist:'#9CA3A2',mist2:'#596265',sky:'#0D1214',H:.20,min:.95,max:10,far:7,rPlace:.55,rPath:.36,lift:.34,night:.50,grat:1,line:1.3},
+  'moby-dick':{deep:'#16232F',shoal:'#4C6A78',low:'#AFA48C',high:'#E6DFD0',ink:'#10161C',mist:'#909CA2',mist2:'#55646D',sky:'#090F15',H:1.9,min:17,max:120,far:140,rPlace:9,rPath:6.5,lift:5,night:8.5,grat:15,line:.9},
+  'treasure-island':{deep:'#0B3A42',shoal:'#3E9A8C',low:'#C9AE76',high:'#F2E2B2',ink:'#2A1C10',mist:'#BFAE8A',mist2:'#756447',sky:'#17130B',H:.75,min:5,max:60,far:30,rPlace:2.4,rPath:1.8,lift:1.9,night:3.2,grat:5,line:1.1},
+  'twenty-thousand-leagues':{deep:'#071A44',shoal:'#1F5F92',low:'#9AA88C',high:'#DCE3C8',ink:'#081026',mist:'#7E98B8',mist2:'#3A5274',sky:'#050B1C',H:1.9,min:17,max:120,far:140,rPlace:9,rPath:6.5,lift:5,night:8.5,grat:15,line:.9},
+  'monte-cristo':{deep:'#1D2654',shoal:'#5868A2',low:'#CDA67E',high:'#F5E0C2',ink:'#221526',mist:'#B39BA0',mist2:'#6A566A',sky:'#140E1F',H:.22,min:1.1,max:20,far:12,rPlace:.62,rPath:.42,lift:.4,night:.85,grat:1,line:1.3}
 };
 var NIGHT={accel:1/26,cruise:.016,turn:.9*D2R,pitch:27*D2R,reveal:26};   /* 거리의 몇 배를 1초에 가는지 · 1초에 도는 각 · 기울기 · 안개가 걷히는 시간(초) */
 
@@ -110,7 +114,7 @@ function create(canvas,labels,opt){
   function opening(k){
     if(mask.sc[k]) return mask.sc[k]; var s=bk.scenes[k],full=new Uint8Array(mask.w*mask.h),del=new Uint8Array(mask.w*mask.h).fill(255),L=line(s);
     function stamp(lon,lat,r,q){
-      var cx=Math.cos(lat*D2R),c=uv(lon,lat),rx=r/Math.max(cx,.15)/(box.x1-box.x0)*mask.w,ry=r/(box.y1-box.y0)*mask.h,X=c[0]*mask.w,Y=c[1]*mask.h;
+      var cx=Math.cos(lat*D2R),c=uv(lon,lat),rx=r/Math.max(cx,Math.abs(lat)>86?.01:.15)/(box.x1-box.x0)*mask.w,ry=r/(box.y1-box.y0)*mask.h,X=c[0]*mask.w,Y=c[1]*mask.h;
       for(var y=Math.max(0,Math.floor(Y-ry));y<=Math.min(mask.h-1,Y+ry);y++) for(var x=Math.floor(X-rx);x<=X+rx;x++){
         var xx=x; if(globe) xx=(x%mask.w+mask.w)%mask.w; else if(x<0||x>=mask.w) continue;
         var e=Math.hypot((x+.5-X)/rx,(y+.5-Y)/ry); if(e>=1) continue; var f=255*(1-ease((e-.45)/.55)),i=y*mask.w+xx; if(f>full[i]) full[i]=f; var t=clamp(q+e*.06,0,1)*255; if(t<del[i]) del[i]=t; } }
@@ -166,10 +170,12 @@ function create(canvas,labels,opt){
   /* ── 책 열기 · 장면 열기 ── */
   function image(url){ return new Promise(function(ok,no){ var i=new Image(); i.onload=function(){ ok(i); }; i.onerror=function(){ no(new Error(url)); }; i.src=url; }); }
   function drop(o){ o.traverse(function(e){ if(e.geometry) e.geometry.dispose(); if(e.material) e.material.dispose(); }); if(o.parent) o.parent.remove(o); }
+  /* 상상의 섬은 안쪽 자리가 너무 촘촘해 한 점으로 보인다. 자료의 좌표는 그대로 두고 화면에서만 가운데(inset)에서 벌려 놓는다 */
+  function spread(b){ var q=b.inset; if(!q||q.done) return; q.done=true; for(var k in b.places){ var p=b.places[k]; if(p.tier==='imagined'){ p.lon=q.lon+(p.lon-q.lon)*q.scale; p.lat=q.lat+(p.lat-q.lat)*q.scale; } } }
   api.load=function(book,base){
     return image(base+book.geo+'?v='+book.version).then(function(im){
       if(world) drop(world); items.forEach(function(x){ if(x.el) x.el.remove(); }); items=[]; if(U.tGeo.value) U.tGeo.value.dispose(); if(mask) mask.t.dispose();
-      bk=book; lk=LOOK[book.id]; globe=book.projection==='globe'; var b=book.box; box={x0:b[0],y0:b[1],x1:b[2],y1:b[3],cx:(b[0]+b[2])/2,cy:(b[1]+b[3])/2}; kx=Math.cos(box.cy*D2R); world=new T.Group(); sc.add(world);
+      bk=book; spread(book); lk=LOOK[book.id]; globe=book.projection==='globe'; var b=book.box; box={x0:b[0],y0:b[1],x1:b[2],y1:b[3],cx:(b[0]+b[2])/2,cy:(b[1]+b[3])/2}; kx=Math.cos(box.cy*D2R); world=new T.Group(); sc.add(world);
       var t=new T.Texture(im); t.minFilter=T.LinearMipmapLinearFilter; t.magFilter=T.LinearFilter; t.anisotropy=Math.min(8,gl.capabilities.getMaxAnisotropy()); t.generateMipmaps=true; if(globe) t.wrapS=T.RepeatWrapping; t.needsUpdate=true; U.tGeo.value=t; U.uH.value=lk.H;
       var gw=1024,gh=Math.round(gw*im.height/im.width),cv=document.createElement('canvas'); cv.width=gw; cv.height=gh; var g=cv.getContext('2d',{willReadFrequently:true}); g.drawImage(im,0,0,gw,gh); geo={w:gw,h:gh,d:g.getImageData(0,0,gw,gh).data,tw:im.width,th:im.height};
       U.uRep.value.set(globe?4:2.3,globe?2:2.3*(b[3]-b[1])/(b[2]-b[0])); book.scenes.forEach(function(s){ s._l=null; }); initMask(); terrain(); now=-1; pan={lon:0,lat:0,head:0,pitch:0}; api.sky=[lk.sky,lk.mist2]; return book; });
@@ -193,7 +199,8 @@ function create(canvas,labels,opt){
 
   /* ── 카메라 ── */
   function frame(){
-    var s=bk.scenes[now],L=line(s),p=bk.places[s.place],P=L.pts.concat([[p.lon,p.lat]]),l0=p.lon,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; s.also.forEach(function(id){ P.push([bk.places[id].lon,bk.places[id].lat]); });
+    var s=bk.scenes[now],L=line(s),p=bk.places[s.place],P=L.pts.concat([[p.lon,p.lat]]),l0=p.lon,x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; if(s.near) P=P.filter(function(q){ return deg(q,[p.lon,p.lat])<=s.near; });   /* 아주 긴 길은 도착한 곳 둘레만 잡는다 */
+    s.also.forEach(function(id){ P.push([bk.places[id].lon,bk.places[id].lat]); });
     P.forEach(function(q){ var x=globe?l0+wrap(q[0]-l0):q[0]; x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,q[1]); y1=Math.max(y1,q[1]); });
     /* 지구본에서 아주 긴 길은 도착한 쪽으로 당겨 본다 */
     if(globe&&x1-x0>95){ if(l0>(x0+x1)/2) x0=x1-95; else x1=x0+95; }
@@ -247,12 +254,14 @@ function create(canvas,labels,opt){
       var on=x.k<now||prog>=x.t; x.a=clamp((x.a||0)+(on?dt/(still?.01:night?8:.7):-1),0,1); x.o.visible=x.a>0; if(!x.a){ x.el.classList.remove('on'); return; }
       up(x.p.lon,x.p.lat,v2); at(x.p.lon,x.p.lat,x.h*.98+(x.p.tier==='imagined'?lk.lift*.35:0),v1); x.o.position.copy(v1); x.o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v2);
       var far=cam.position.distanceTo(v1),hid=globe&&v2.dot(cam.position.clone().sub(v1).normalize())<.12, sz=Math.min(far,C.dist*1.9)*(x.here?.024:.017)*(W<700?1.25:1)*ease(x.a); x.o.scale.setScalar(Math.max(sz,1e-5)); if(hid) x.o.visible=false; if(x.o.hov) x.o.hov.position.y=1.5+(still?0:Math.sin(U.uTime.value*(night?.18:.7)+x.k)*.09);
-      v1.addScaledVector(v2,x.o.top*sz).project(cam); var px=(v1.x+1)/2*W,py=(1-v1.y)/2*H; x.x=px; x.y=py; x.ok=!hid&&v1.z<1&&far<U.uHaze.value*.8+ (globe?200:0); list.push(x); });
+      v1.addScaledVector(v2,x.o.top*sz).project(cam); var px=(v1.x+1)/2*W,py=(1-v1.y)/2*H; x.x=px; x.y=py; x.ok=!hid&&v1.z<1&&far<U.uHaze.value*.8+ (globe?200:0); x.r=sz*H/(2*Math.tan(cam.fov/2*D2R)*far); list.push(x); });
+    /* 지난 장면의 핀이 지금 핀과 거의 같은 자리면 물러난다(한 자리에 두 개를 포개지 않는다) */
+    list.forEach(function(x){ if(!x.here&&list.some(function(y){ return y.here&&y.a>.3&&Math.hypot(x.x-y.x,x.y-y.y)<y.r; })){ x.o.visible=false; x.ok=false; } });
     list.sort(function(a,b){ return (b.here?1e3:0)+b.k-(a.here?1e3:0)-a.k; }).forEach(function(x){
-      if(!x.w||x.lang!==api.stamp){ x.w=x.el.offsetWidth; x.hh=x.el.offsetHeight; x.lang=api.stamp; }
+      if(!x.w||x.lang!==api.stamp||x.big!==!!x.here){ x.big=!!x.here; x.el.classList.toggle('here',x.big); x.w=x.el.offsetWidth; x.hh=x.el.offsetHeight; x.lang=api.stamp; }
       var ok=x.ok&&x.x>free.x+2&&x.x<free.x+free.w-2&&x.y-x.hh>free.y&&x.y<free.y+free.h,l=0,t=0,hit=true;
       if(ok) for(var n=0;n<3&&hit;n++){ l=clamp(x.x-x.w/2,free.x+6,free.x+free.w-x.w-6); t=n===0?x.y-x.hh-2:n===1?x.y+14:x.y-x.hh/2; if(n===2) l=x.x+14+x.w<free.x+free.w?x.x+14:x.x-14-x.w; if(t<free.y||t+x.hh>free.y+free.h||l<free.x) continue; hit=taken.some(function(r){ return l<r[2]+4&&l+x.w>r[0]-4&&t<r[3]+3&&t+x.hh>r[1]-3; }); }
-      if(ok&&!hit){ taken.push([l,t,l+x.w,t+x.hh]); x.el.style.transform='translate3d('+l.toFixed(1)+'px,'+t.toFixed(1)+'px,0)'; x.el.classList.add('on'); } else x.el.classList.remove('on'); x.el.classList.toggle('here',!!x.here); });
+      if(ok&&!hit){ taken.push([l,t,l+x.w,t+x.hh]); x.el.style.transform='translate3d('+l.toFixed(1)+'px,'+t.toFixed(1)+'px,0)'; x.el.classList.add('on'); } else x.el.classList.remove('on'); });
     /* 등불 */
     var s=bk.scenes[now],lit=prog<1&&s.path.length; lamp.material.uniforms.k.value+=((lit||night?night?.45:1:0)-lamp.material.uniforms.k.value)*Math.min(1,dt*(night?.4:3)); lamp.visible=lamp.material.uniforms.k.value>.01&&!still;
     if(lamp.visible){ var q=night&&prog>=1?tourPt(N.k,N.s):tourPt(now,prog),z=0; if(!night||prog<1){ var L=line(s); s.path.forEach(function(g,i){ var c=L.cut[i],a=L.s[c[0]],b=L.s[c[1]-1]; if(g.tier==='imagined'&&prog>=a&&prog<=b) z=Math.sin(Math.PI*(prog-a)/Math.max(1e-6,b-a))*lk.lift*.7; }); } at(q[0],q[1],height(q[0],q[1])+lk.H*.06+z,v1).toArray(lamp.geometry.attributes.position.array); lamp.geometry.attributes.position.needsUpdate=true; lamp.material.uniforms.s.value=(night?34:30)*gl.getPixelRatio(); }

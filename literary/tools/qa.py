@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """문학 지도 화면 검사.  python3 literary/tools/qa.py [--shots 폴더]   (playwright 필요, 저장소를 스스로 띄운다)
 
-A 구조    3권 × 모든 장면 × 5개국어 × 390×844 · 844×390 · 1440×900: 글 넘침, 제목 잘림, 가로 넘침, 겹침, 판의 자리 변화, 오류
+A 구조    모든 책 × 모든 장면 × 5개국어 × 390×844 · 844×390 · 1440×900: 글 넘침, 제목 잘림, 가로 넘침, 겹침, 판의 자리 변화, 오류
 B 스포일러 새로 연 상태에서 아직 열지 않은 장소·인물·장면 제목이 화면과 읽어 주기 글에 없는지, 안개가 덮여 있는지, 건너뛰기 전에 묻는지
 C 밤      밝기 25·30·40 %, 0.033초 사이 밝기 변화, 카메라 빠르기, 소리 크기 변화
 E 여러 화면 태블릿·폴드·노트북·와이드 PC 여섯 크기에서 A 와 같은 검사(한국어·영어)
+G 밤의 글  모든 장면의 제목·내레이션·감상 포인트 × 5개국어 × 세 화면: 자리 넘침, 단추·머리글·서명과 겹침, 빠진 글
 D 조작    뒤로 가기, ▶ 한 번에 소리, 촬영 화면, 동작 줄이기
-F 근거 글 장소 48곳을 눌러 연 글이 넘치지 않는지, 닫기 × 의 자리와 동작 (세 화면 × 5개국어, 나머지 여섯 크기 × 한국어·영어)
+F 근거 글 모든 장소를 눌러 연 글이 넘치지 않는지, 닫기 × 의 자리와 동작 (세 화면 × 5개국어, 나머지 여섯 크기 × 한국어·영어)
 """
 import json,os,sys,threading,functools,http.server,io
 import numpy as np
@@ -17,7 +18,11 @@ class H(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a):pass
 srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=ROOT));threading.Thread(target=srv.serve_forever,daemon=True).start();URL=f'http://127.0.0.1:{srv.server_port}/literary/'
 LANGS=['ko','en','ja','zh-TW','zh-CN'];SIZES=[(390,844),(844,390),(1440,900)];WIDE=[(768,1024),(1024,768),(690,840),(1280,720),(1920,1080),(2560,1440)];BOOKS={b:json.load(open(f'{ROOT}/literary/data/{b}.json')) for b in json.load(open(ROOT+'/literary/data/index.json'))['books']}
-bad=[];note=[]
+for _b in BOOKS.values():   # engine.js 의 spread() 와 같은 셈: 상상의 섬 안쪽은 화면에서 벌려 놓는다
+    _q=_b.get('inset')
+    for _p in _b['places'].values() if _q else ():
+        if _p['tier']=='imagined':_p['lon']=_q['lon']+(_p['lon']-_q['lon'])*_q['scale'];_p['lat']=_q['lat']+(_p['lat']-_q['lat'])*_q['scale']
+bad=[];note=[];far=set()   # far: 길이 길어 도착한 곳이 화면 밖인 장면. 자료의 near 로 좁혀 잡는다
 def ng(*a):bad.append(' '.join(map(str,a)))
 def start(pw,w,h,q='',**k):
     b=pw.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);c=b.new_context(viewport={'width':w,'height':h},**k)
@@ -49,6 +54,10 @@ def partA(pw,sizes=SIZES,langs=LANGS,tag='A 구조'):
                         labs+=1
                         for k in K:
                             if hit(r,B[k]):ng(at,'이름표 겹침',k)
+                    for r in o['lab']:
+                        if r[0]<-.5 or r[2]>w+.5:ng(at,'이름표가 화면 밖으로 나감',round(r[2]-w))
+                    here=p.evaluate("()=>!!document.querySelector('.la-l.on.here')")
+                    if not here:far.add(f'{w}×{h} {bk} {i+1}장면')
                     for x in range(len(o['lab'])):
                         for y in range(x):
                             if hit(o['lab'][x],o['lab'][y]):ng(at,'이름표끼리 겹침')
@@ -96,13 +105,35 @@ def partB(pw):
     p.reload();p.wait_for_selector('html.ready');
     if p.evaluate('LITERARY.state.max')!=6:ng('읽은 곳을 기억하지 않음')
     b.close();note.append(f'B 스포일러: {n}회, 아직 열지 않은 장소가 짙은 안개 속에 있음 {seen}회')
+def partG(pw):
+    n=0;worst=0
+    for w,h in SIZES:
+        b,p=start(pw,w,h);p.evaluate('LITERARY.engine.stop()');p.add_style_tag(content='*{transition:none!important}')
+        for bk,d in BOOKS.items():
+            p.evaluate('b=>LITERARY.read(b,{instant:true})',bk);p.evaluate('i=>LITERARY.open(i,{instant:true})',len(d['scenes'])-1);p.evaluate('LITERARY.night(true)')
+            for l in LANGS:
+                p.evaluate('l=>LITERARY.lang(l)',l)
+                r=p.evaluate("""N=>{const c=document.querySelector('#cap'),o=[];for(let k=0;k<N;k++)for(const t of LITERARY.lines(k)){c.textContent=t;c.classList.add('on');const g=document.createRange();g.selectNodeContents(c);const q=g.getBoundingClientRect(),R=c.getBoundingClientRect(),hit=[];for(const s of['#bar button','#book','.usn-gear-b','.usn-find-b','.usn-wm'])for(const e of document.querySelectorAll(s)){const a=e.getBoundingClientRect();if(a.width&&getComputedStyle(e).display!=='none'&&Math.min(a.right,q.right)-Math.max(a.left,q.left)>.5&&Math.min(a.bottom,q.bottom)-Math.max(a.top,q.top)>.5)hit.push(s)}o.push([k,t,q.height-R.height,Math.max(R.left-q.left,q.right-R.right,-q.left,q.right-innerWidth),hit])}return o}""",len(d['scenes']))
+                for k,t,over,wide,hit_ in r:
+                    n+=1;at=f'{w}×{h} {bk} {l} {k+1}장면 밤';worst=max(worst,over)
+                    if over>1:ng(at,'글이 자리보다 큼',round(over),'px',t[:24])
+                    if wide>1:ng(at,'글이 옆으로 넘침',round(wide),'px',t[:24])
+                    if hit_:ng(at,'겹침',hit_,t[:24])
+                    if not t.strip():ng(at,'빈 글')
+                for k,s in enumerate(d['scenes']):
+                    z=''.join(t for q,t,*_ in r if q==k).replace(' ','')
+                    for f in('narr','point'):
+                        if f in s and s[f][l].replace(' ','') not in z:ng(f'{bk} {l} {k+1}장면',f,'글이 밤 화면에 다 나오지 않음')
+            p.evaluate('LITERARY.night(false)')
+        b.close()
+    note.append(f'G 밤의 글: {n}개, 자리에서 가장 많이 남거나 넘친 높이 {worst:.0f}px')
 def partC(pw):
     b,p=start(pw,390,844,'?lang=ko')
     for bk in BOOKS:
         p.evaluate('b=>LITERARY.read(b,{instant:true}).then(()=>LITERARY.open(5,{instant:true}))',bk);p.wait_for_timeout(600);p.evaluate("LITERARY.engine.stop()")
         p.add_style_tag(content='#dim{transition:none!important}');p.evaluate("LITERARY.night(true)")
         r=p.evaluate('''()=>{const E=LITERARY.engine,g=document.querySelector('#gl'),c=document.createElement('canvas');c.width=39;c.height=84;const x=c.getContext('2d',{willReadFrequently:true});let L=null,mm=0,bm=0,pan=0,turn=0,dist=0,pc=null,min=9,max=0;
-          LITERARY.S.onward=true;for(let i=0;i<30*240;i++){const draw=i%16<2;E.step(1/30,!draw);const s=E.state().cam;if(pc){const dx=((s.lon-pc.lon+540)%360-180)*Math.cos(s.lat*Math.PI/180);pan=Math.max(pan,Math.hypot(dx,s.lat-pc.lat)/s.dist*30);turn=Math.max(turn,Math.abs(s.head-pc.head)*30*57.3);dist=Math.max(dist,Math.abs(Math.log(s.dist/pc.dist))*30)}pc=s;
+          LITERARY.S.onward=true;LITERARY.wait(10);for(let i=0;i<30*240;i++){const draw=i%16<2;E.step(1/30,!draw);const s=E.state().cam;if(pc){const dx=((s.lon-pc.lon+540)%360-180)*Math.cos(s.lat*Math.PI/180);pan=Math.max(pan,Math.hypot(dx,s.lat-pc.lat)/s.dist*30);turn=Math.max(turn,Math.abs(s.head-pc.head)*30*57.3);dist=Math.max(dist,Math.abs(Math.log(s.dist/pc.dist))*30)}pc=s;
             if(draw){x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--sky2');x.fillRect(0,0,39,84);x.imageSmoothingQuality='high';x.drawImage(g,0,0,39,84);const d=x.getImageData(0,0,39,84).data,m=[];let t=0;for(let k=0;k<d.length;k+=4){const v=(.2126*d[k]+.7152*d[k+1]+.0722*d[k+2])/255;m.push(v);t+=v}t/=m.length;min=Math.min(min,t);max=Math.max(max,t);if(L&&L.i===i-1){mm=Math.max(mm,Math.abs(t-L.t));for(let k=0;k<m.length;k++)bm=Math.max(bm,Math.abs(m[k]-L.m[k]))}L={i,t,m}}}
           return{mm,bm,pan,turn,dist,min,max,scene:LITERARY.state.at}}''')
         k=.30
@@ -168,10 +199,11 @@ const at=(a,b)=>document.elementFromPoint(a,b)===k,o=[t.scrollHeight-t.clientHei
         b.close()
     note.append(f'F 근거 글: {n}개')
 if __name__=='__main__':
-    only=[x for x in sys.argv[1:] if x in 'ABCDEF'] or list('ABCDEF')
+    only=[x for x in sys.argv[1:] if x in 'ABCDEFG'] or list('ABCDEFG')
     with sync_playwright() as pw:
         for k in only:globals()['part'+k](pw);print(k,'끝 · 위반',len(bad),flush=True)
     for x in note:print('·',x)
+    for x in sorted(far):print('🟡',x,'지금 장면의 이름표가 화면에 없음')
     u=list(dict.fromkeys(bad))
     for x in u[:400]:print('🔴',x)
     print(f'위반 {len(u)}건');sys.exit(bool(u))

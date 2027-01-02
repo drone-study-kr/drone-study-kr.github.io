@@ -1,0 +1,1004 @@
+{
+ "id": "monte-cristo",
+ "version": 1,
+ "projection": "flat",
+ "box": [
+  -2,
+  40,
+  15.5,
+  50.5
+ ],
+ "geo": "geo/monte-cristo.webp",
+ "ambience": "night",
+ "narration": null,
+ "title": {
+  "ko": "몬테크리스토 백작",
+  "en": "The Count of Monte Cristo",
+  "ja": "モンテ・クリスト伯",
+  "zh-TW": "基督山恩仇記",
+  "zh-CN": "基督山伯爵"
+ },
+ "author": {
+  "ko": "알렉상드르 뒤마",
+  "en": "Alexandre Dumas",
+  "ja": "アレクサンドル・デュマ",
+  "zh-TW": "大仲馬",
+  "zh-CN": "大仲马"
+ },
+ "about": {
+  "ko": "지중해의 항구에서 파리의 살롱까지",
+  "en": "From Marseille to the salons of Paris",
+  "ja": "地中海の港からパリのサロンまで",
+  "zh-TW": "從地中海港口到巴黎沙龍",
+  "zh-CN": "从地中海港口到巴黎沙龙"
+ },
+ "note": {
+  "ko": "장면과 장면 사이에 여러 해가 지나기도 합니다. 도시와 섬은 실제 자리이고, 집과 동굴은 어림한 자리입니다.",
+  "en": "Years may pass between one scene and the next. Cities and islands are real, while houses and caves are estimates.",
+  "ja": "場面と場面の間に何年も過ぎることがあります。町と島は実在の位置、家と洞窟は推定の位置です。",
+  "zh-TW": "場景之間有時相隔多年。城市與島嶼是真實位置，宅邸與洞窟則為推估。",
+  "zh-CN": "场景之间有时相隔多年。城市与岛屿是真实位置，宅邸与洞窟则为推估。"
+ },
+ "models": {
+  "work": "monte-cristo",
+  "scenes": {
+   "3": "chateau",
+   "5": "tartane"
+  }
+ },
+ "cast": {
+  "dan": {
+   "name": {
+    "ko": "에드몽 당테스",
+    "en": "Edmond Dantès",
+    "ja": "エドモン・ダンテス",
+    "zh-TW": "愛德蒙·唐泰斯",
+    "zh-CN": "爱德蒙·唐泰斯"
+   },
+   "mark": {
+    "ko": "당",
+    "en": "Da",
+    "ja": "ダ",
+    "zh-TW": "唐",
+    "zh-CN": "唐"
+   }
+  },
+  "mer": {
+   "name": {
+    "ko": "메르세데스",
+    "en": "Mercédès",
+    "ja": "メルセデス",
+    "zh-TW": "梅塞苔絲",
+    "zh-CN": "梅塞苔丝"
+   },
+   "mark": {
+    "ko": "메",
+    "en": "Me",
+    "ja": "メ",
+    "zh-TW": "梅",
+    "zh-CN": "梅"
+   }
+  },
+  "far": {
+   "name": {
+    "ko": "파리아 신부",
+    "en": "Abbé Faria",
+    "ja": "ファリア神父",
+    "zh-TW": "法利亞神父",
+    "zh-CN": "法利亚神父"
+   },
+   "mark": {
+    "ko": "파",
+    "en": "Fa",
+    "ja": "フ",
+    "zh-TW": "法",
+    "zh-CN": "法"
+   }
+  },
+  "cou": {
+   "name": {
+    "ko": "수수께끼의 백작",
+    "en": "The Mysterious Count",
+    "ja": "謎めいた伯爵",
+    "zh-TW": "神祕的伯爵",
+    "zh-CN": "神秘的伯爵"
+   },
+   "mark": {
+    "ko": "백",
+    "en": "Co",
+    "ja": "伯",
+    "zh-TW": "伯",
+    "zh-CN": "伯"
+   }
+  },
+  "alb": {
+   "name": {
+    "ko": "알베르 자작",
+    "en": "Viscount Albert",
+    "ja": "アルベール子爵",
+    "zh-TW": "阿爾貝子爵",
+    "zh-CN": "阿尔贝子爵"
+   },
+   "mark": {
+    "ko": "알",
+    "en": "Al",
+    "ja": "ア",
+    "zh-TW": "貝",
+    "zh-CN": "贝"
+   }
+  },
+  "fra": {
+   "name": {
+    "ko": "프란츠 남작",
+    "en": "Baron Franz",
+    "ja": "フランツ男爵",
+    "zh-TW": "弗朗茨男爵",
+    "zh-CN": "弗朗茨男爵"
+   },
+   "mark": {
+    "ko": "프",
+    "en": "Fr",
+    "ja": "男",
+    "zh-TW": "弗",
+    "zh-CN": "弗"
+   }
+  },
+  "ber": {
+   "name": {
+    "ko": "집사 베르투치오",
+    "en": "Bertuccio",
+    "ja": "執事ベルトゥッチオ",
+    "zh-TW": "管家貝爾圖喬",
+    "zh-CN": "管家贝尔图乔"
+   },
+   "mark": {
+    "ko": "베",
+    "en": "Be",
+    "ja": "ベ",
+    "zh-TW": "喬",
+    "zh-CN": "乔"
+   }
+  }
+ },
+ "places": {
+  "port": {
+   "lon": 5.37,
+   "lat": 43.295,
+   "tier": "real",
+   "on": "coast",
+   "name": {
+    "ko": "마르세유 구항",
+    "en": "Old Port of Marseille",
+    "ja": "マルセイユ旧港",
+    "zh-TW": "馬賽舊港",
+    "zh-CN": "马赛旧港"
+   },
+   "basis": {
+    "ko": "지금도 배가 드나드는 마르세유의 옛 항구입니다.",
+    "en": "Marseille’s old harbor, still in use today.",
+    "ja": "今も船が出入りする、マルセイユの古い港です。",
+    "zh-TW": "至今仍有船隻進出的馬賽老港。",
+    "zh-CN": "至今仍有船只进出的马赛老港。"
+   }
+  },
+  "catalans": {
+   "lon": 5.359,
+   "lat": 43.29,
+   "tier": "real",
+   "on": "coast",
+   "name": {
+    "ko": "카탈랑 마을",
+    "en": "Les Catalans",
+    "ja": "カタラン村",
+    "zh-TW": "加泰隆村",
+    "zh-CN": "加泰隆村"
+   },
+   "basis": {
+    "ko": "마르세유 바닷가의 실제 동네입니다. 지금은 카탈랑 해변으로 이름이 남았습니다.",
+    "en": "A real quarter on the Marseille shore. The name survives in the Catalans beach.",
+    "ja": "マルセイユの海辺に実在する地区です。今もカタラン海岸に名が残ります。",
+    "zh-TW": "馬賽海邊的真實地區，如今名稱仍留在加泰隆海灘。",
+    "zh-CN": "马赛海边的真实地区，如今名称仍留在加泰隆海滩。"
+   }
+  },
+  "chateau": {
+   "lon": 5.3256,
+   "lat": 43.2797,
+   "tier": "real",
+   "on": "coast",
+   "name": {
+    "ko": "샤토 디프",
+    "en": "Château d’If",
+    "ja": "シャトー・ディフ",
+    "zh-TW": "伊夫堡",
+    "zh-CN": "伊夫堡"
+   },
+   "basis": {
+    "ko": "마르세유 앞바다의 작은 섬에 선 실제 요새입니다. 감옥으로 쓰였고 지금은 누구나 찾아갈 수 있습니다.",
+    "en": "A real fortress on an islet off Marseille. Once a prison, it is open to visitors today.",
+    "ja": "マルセイユ沖の小島に立つ実在の要塞です。かつては監獄で、今は見学できます。",
+    "zh-TW": "馬賽外海小島上的真實要塞。曾是監獄，如今開放參觀。",
+    "zh-CN": "马赛外海小岛上的真实要塞。曾是监狱，如今开放参观。"
+   }
+  },
+  "cave": {
+   "lon": 10.31,
+   "lat": 42.333,
+   "tier": "inferred",
+   "on": "any",
+   "name": {
+    "ko": "몬테크리스토섬의 동굴",
+    "en": "Cave on Monte Cristo",
+    "ja": "モンテクリスト島の洞窟",
+    "zh-TW": "基督山島的洞窟",
+    "zh-CN": "基督山岛的洞窟"
+   },
+   "basis": {
+    "ko": "섬은 엘바섬 남쪽에 실제로 있습니다. 동굴은 소설이 지어낸 곳이라 섬 안의 자리를 어림했습니다.",
+    "en": "The island is real and lies south of Elba. The cave is invented, so its spot on the island is a guess.",
+    "ja": "島はエルバ島の南に実在します。洞窟は小説の創作なので、島の中の位置は推定です。",
+    "zh-TW": "島嶼真實存在，位於厄爾巴島以南。洞窟出自小說虛構，島上的位置為推估。",
+    "zh-CN": "岛屿真实存在，位于厄尔巴岛以南。洞窟出自小说虚构，岛上的位置为推估。"
+   }
+  },
+  "popolo": {
+   "lon": 12.4763,
+   "lat": 41.9109,
+   "tier": "real",
+   "on": "land",
+   "name": {
+    "ko": "로마 포폴로 광장",
+    "en": "Piazza del Popolo, Rome",
+    "ja": "ローマのポポロ広場",
+    "zh-TW": "羅馬人民廣場",
+    "zh-CN": "罗马人民广场"
+   },
+   "basis": {
+    "ko": "로마 북쪽 문 안의 실제 광장입니다. 카니발 행렬이 지나는 코르소 거리가 여기서 시작됩니다.",
+    "en": "A real square inside Rome’s northern gate, where the Corso, the carnival street, begins.",
+    "ja": "ローマの北門の内側にある実在の広場です。カーニバルの行列が通るコルソ通りはここから始まります。",
+    "zh-TW": "羅馬北門內的真實廣場，狂歡節隊伍行經的科爾索大道由此開始。",
+    "zh-CN": "罗马北门内的真实广场，狂欢节队伍行经的科尔索大道由此开始。"
+   }
+  },
+  "catacomb": {
+   "lon": 12.5158,
+   "lat": 41.8558,
+   "tier": "real",
+   "on": "land",
+   "name": {
+    "ko": "성 세바스티아노 카타콤",
+    "en": "Catacombs of San Sebastiano",
+    "ja": "アッピア街道のカタコンベ",
+    "zh-TW": "聖塞巴斯蒂亞諾地下墓穴",
+    "zh-CN": "圣塞巴斯蒂亚诺地下墓穴"
+   },
+   "basis": {
+    "ko": "아피아 가도 옆의 실제 지하 묘지입니다.",
+    "en": "Real catacombs beside the Appian Way.",
+    "ja": "サン・セバスティアーノのカタコンベです。アッピア街道沿いに実在します。",
+    "zh-TW": "亞壁古道旁的真實地下墓地。",
+    "zh-CN": "亚壁古道旁的真实地下墓地。"
+   }
+  },
+  "helder": {
+   "lon": 2.3345,
+   "lat": 48.8718,
+   "tier": "inferred",
+   "on": "land",
+   "name": {
+    "ko": "엘데르 거리의 집",
+    "en": "House in the Rue du Helder",
+    "ja": "エルデール通りの家",
+    "zh-TW": "埃爾代路的宅邸",
+    "zh-CN": "埃尔代路的宅邸"
+   },
+   "basis": {
+    "ko": "거리는 파리에 실제로 있습니다. 27번지의 집은 소설이 지어낸 곳입니다.",
+    "en": "The street is real and still in Paris. The house at No. 27 belongs to the novel.",
+    "ja": "通りはパリに実在します。27番地の家は小説の創作です。",
+    "zh-TW": "這條街真實存在於巴黎，27號的宅邸則出自小說。",
+    "zh-CN": "这条街真实存在于巴黎，27号的宅邸则出自小说。"
+   }
+  },
+  "auteuil": {
+   "lon": 2.267,
+   "lat": 48.847,
+   "tier": "inferred",
+   "on": "land",
+   "name": {
+    "ko": "오퇴유의 집",
+    "en": "The House at Auteuil",
+    "ja": "オートゥイユの家",
+    "zh-TW": "奧特伊的房屋",
+    "zh-CN": "奥特伊的房屋"
+   },
+   "basis": {
+    "ko": "당시 파리 바깥의 마을이던 실제 지역입니다. 집의 자리는 어림했습니다.",
+    "en": "A real district, then a village outside Paris. The site of the house is a guess.",
+    "ja": "当時はパリの外の村だった実在の地区です。家の位置は推定です。",
+    "zh-TW": "當時是巴黎城外的村莊，地區真實存在，房屋位置則為推估。",
+    "zh-CN": "当时是巴黎城外的村庄，地区真实存在，房屋位置则为推估。"
+   }
+  },
+  "opera": {
+   "lon": 2.3397,
+   "lat": 48.8727,
+   "tier": "inferred",
+   "on": "land",
+   "name": {
+    "ko": "르 펠르티에 거리의 오페라 극장",
+    "en": "Opera, Rue Le Peletier",
+    "ja": "ル・ペルティエのオペラ座",
+    "zh-TW": "勒佩勒捷路的歌劇院",
+    "zh-CN": "勒佩勒捷路的歌剧院"
+   },
+   "basis": {
+    "ko": "이야기의 무렵 오페라 극장은 이 거리에 있었고 1873년에 불탔습니다. 지금의 오페라 가르니에는 그 뒤에 문을 열었습니다.",
+    "en": "In those years the Opera stood in this street; it burned in 1873. Today’s Palais Garnier opened later.",
+    "ja": "物語の頃のオペラ座はこの通りにあり、1873年に焼失しました。今のガルニエ宮はその後の建物です。",
+    "zh-TW": "故事的年代，歌劇院位於這條街上，1873年焚毀。今日的加尼葉歌劇院是後來才啟用的。",
+    "zh-CN": "故事的年代，歌剧院位于这条街上，1873年焚毁。今日的加尼叶歌剧院是后来才启用的。"
+   }
+  },
+  "tower": {
+   "lon": 2.272,
+   "lat": 48.64,
+   "tier": "inferred",
+   "on": "land",
+   "name": {
+    "ko": "몽레리 탑의 전신소",
+    "en": "Telegraph at Montlhéry",
+    "ja": "モンレリ塔の信号所",
+    "zh-TW": "蒙萊里塔的信號站",
+    "zh-CN": "蒙莱里塔的信号站"
+   },
+   "basis": {
+    "ko": "몽레리 탑은 파리 남쪽 언덕에 지금도 서 있습니다. 탑지기와 정원은 소설의 장면입니다.",
+    "en": "The tower of Montlhéry still stands on its hill south of Paris. Its keeper and garden belong to the novel.",
+    "ja": "モンレリの塔はパリ南方の丘に今も立っています。塔の番人と庭は小説の場面です。",
+    "zh-TW": "蒙萊里塔至今仍矗立在巴黎以南的山丘上。看守人與花園則是小說的場景。",
+    "zh-CN": "蒙莱里塔至今仍矗立在巴黎以南的山丘上。看守人与花园则是小说的场景。"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "ref": {
+    "ko": "제1장",
+    "en": "Chapter 1",
+    "ja": "第1章",
+    "zh-TW": "第1章",
+    "zh-CN": "第1章"
+   },
+   "clock": {
+    "ko": "1815년 2월 24일",
+    "en": "February 24, 1815",
+    "ja": "1815年2月24日",
+    "zh-TW": "1815年2月24日",
+    "zh-CN": "1815年2月24日"
+   },
+   "title": {
+    "ko": "돌아온 파라옹호",
+    "en": "The Pharaon Comes Home",
+    "ja": "ファラオン号の帰港",
+    "zh-TW": "法老號歸來",
+    "zh-CN": "法老号归来"
+   },
+   "text": {
+    "ko": "젊은 선원 에드몽 당테스가 긴 항해를 마치고 마르세유 항구로 돌아옵니다.",
+    "en": "His long voyage over, the young sailor Edmond Dantès comes home to the port of Marseille.",
+    "ja": "若い船乗りエドモン・ダンテスが、長い航海を終えてマルセイユの港に帰ってきます。",
+    "zh-TW": "年輕水手愛德蒙·唐泰斯結束漫長航行，回到馬賽港。",
+    "zh-CN": "年轻水手爱德蒙·唐泰斯结束漫长航行，回到马赛港。"
+   },
+   "narr": {
+    "ko": "파라옹호가 마르세유 항구에 닿자, 젊은 선원 에드몽 당테스의 얼굴에는 집으로 돌아온 안도감이 번집니다. 그의 앞에는 사랑하는 사람들과의 약속이 햇살처럼 놓여 있습니다.",
+    "en": "As the Pharaon reaches the harbor of Marseille, relief at coming home spreads across young sailor Edmond Dantès’s face. Before him, his promises to the people he loves lie bright as sunlight.",
+    "ja": "ファラオン号がマルセイユの港に着くと、若い船員エドモン・ダンテスの顔に帰郷の安堵が広がります。彼の前には、愛する人々との約束が陽光のように横たわっています。",
+    "zh-TW": "當法老號抵達馬賽港，年輕水手愛德蒙·唐泰斯的臉上浮現歸家的安心。在他面前，與所愛之人之間的約定如陽光般明亮。",
+    "zh-CN": "当法老号抵达马赛港，年轻水手爱德蒙·唐泰斯的脸上浮现归家的安心。在他面前，与所爱之人之间的约定如阳光般明亮。"
+   },
+   "point": {
+    "ko": "항구의 소란과 한 젊은이의 기대가 겹치는 첫 장면의 밝음을 천천히 느껴 보세요.",
+    "en": "Slowly feel the brightness of a first scene where the bustle of a port meets a young man’s hopes.",
+    "ja": "港のにぎわいと一人の若者の期待が重なる、最初の場面の明るさをゆっくり感じてみてください。",
+    "zh-TW": "慢慢感受第一幕的明亮：港口的喧鬧與一名青年的期待相互重疊。",
+    "zh-CN": "慢慢感受第一幕的明亮：港口的喧闹与一名青年的期待相互重叠。"
+   },
+   "place": "port",
+   "also": [],
+   "cast": [
+    "dan"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[6.6, 42.55], [5.9, 42.9], [5.25, 43.2], [5.355, 43.295]]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "ref": {
+    "ko": "제3장",
+    "en": "Chapter 3",
+    "ja": "第3章",
+    "zh-TW": "第3章",
+    "zh-CN": "第3章"
+   },
+   "clock": {
+    "ko": "1815년 2월, 따뜻한 낮",
+    "en": "A warm day, February 1815",
+    "ja": "1815年2月、暖かな昼",
+    "zh-TW": "1815年2月，和暖的白晝",
+    "zh-CN": "1815年2月，和暖的白昼"
+   },
+   "title": {
+    "ko": "카탈랑 마을의 재회",
+    "en": "Reunion at Les Catalans",
+    "ja": "カタラン村の再会",
+    "zh-TW": "加泰隆村的重逢",
+    "zh-CN": "加泰隆村的重逢"
+   },
+   "text": {
+    "ko": "당테스가 카탈랑 마을에서 메르세데스와 다시 만나 다가올 결혼을 이야기합니다.",
+    "en": "In the Catalan village, Dantès is with Mercédès again, and they speak of their coming wedding.",
+    "ja": "ダンテスはカタラン村でメルセデスと再会し、近づく結婚について語り合います。",
+    "zh-TW": "唐泰斯在加泰隆村與梅塞苔絲重逢，談起即將到來的婚禮。",
+    "zh-CN": "唐泰斯在加泰隆村与梅塞苔丝重逢，谈起即将到来的婚礼。"
+   },
+   "narr": {
+    "ko": "카탈랑 마을의 바닷바람 속에서 당테스와 메르세데스는 오랜 기다림 끝의 재회를 나눕니다. 두 사람의 대화에는 소박한 미래에 대한 믿음이 조용히 담겨 있습니다.",
+    "en": "In the sea breeze of the Catalan village, Dantès and Mercédès share a reunion after a long wait. Their conversation quietly holds faith in a simple future.",
+    "ja": "カタラン村の潮風の中で、ダンテスとメルセデスは長い待ち時間の末の再会を分かち合います。二人の会話には、ささやかな未来への信頼が静かに込められています。",
+    "zh-TW": "在加泰隆村的海風中，唐泰斯與梅塞苔絲分享久候後的重逢。兩人的談話中，靜靜蘊含著對平凡未來的信任。",
+    "zh-CN": "在加泰隆村的海风中，唐泰斯与梅塞苔丝分享久候后的重逢。两人的谈话中，静静蕴含着对平凡未来的信任。"
+   },
+   "point": {
+    "ko": "거창한 수사 없이 그려진 연인의 재회에서 마을 풍경이 만드는 정서를 음미해 보세요.",
+    "en": "Savor the feeling the village gives to a lovers’ reunion told without grand phrases.",
+    "ja": "大げさな言葉なしに描かれた恋人たちの再会で、村の風景がつくる情緒を味わってみてください。",
+    "zh-TW": "品味不以華麗辭藻描寫的戀人重逢，以及村莊景色醞釀的情感。",
+    "zh-CN": "品味不以华丽辞藻描写的恋人重逢，以及村庄景色酝酿的情感。"
+   },
+   "place": "catalans",
+   "also": [],
+   "cast": [
+    "dan",
+    "mer"
+   ],
+   "path": []
+  },
+  {
+   "n": 3,
+   "ref": {
+    "ko": "제8장",
+    "en": "Chapter 8",
+    "ja": "第8章",
+    "zh-TW": "第8章",
+    "zh-CN": "第8章"
+   },
+   "clock": {
+    "ko": "1815년 2월 말, 밤",
+    "en": "Night, late February 1815",
+    "ja": "1815年2月末、夜",
+    "zh-TW": "1815年2月底，夜",
+    "zh-CN": "1815年2月底，夜"
+   },
+   "title": {
+    "ko": "섬 요새의 밤",
+    "en": "Night in the Island Fortress",
+    "ja": "島の要塞の夜",
+    "zh-TW": "島嶼要塞之夜",
+    "zh-CN": "岛屿要塞之夜"
+   },
+   "text": {
+    "ko": "당테스가 마르세유 앞바다의 섬 요새 샤토 디프에 갇혀 이유를 묻습니다.",
+    "en": "Shut up in the Château d’If, an island fortress off Marseille, Dantès asks why.",
+    "ja": "ダンテスはマルセイユ沖の島の要塞シャトー・ディフに閉じ込められ、その理由を問います。",
+    "zh-TW": "唐泰斯被關進馬賽外海的島嶼要塞伊夫堡，追問緣由。",
+    "zh-CN": "唐泰斯被关进马赛外海的岛屿要塞伊夫堡，追问缘由。"
+   },
+   "narr": {
+    "ko": "밤바다를 건너 도착한 섬 요새에서, 당테스는 자신이 왜 이곳에 있는지 묻고 또 묻습니다. 돌벽과 파도 소리만이 그의 질문에 답하듯 둘러쌉니다.",
+    "en": "At the island fortress reached across the night sea, Dantès asks again and again why he is there. Only stone walls and the sound of waves surround his questions, as if in answer.",
+    "ja": "夜の海を渡って着いた島の要塞で、ダンテスは自分がなぜここにいるのかを問い続けます。石壁と波の音だけが、答えるように彼の問いを取り囲みます。",
+    "zh-TW": "在渡過夜海抵達的島嶼要塞中，唐泰斯一再追問自己為何在此。只有石牆與浪聲圍繞著他的疑問，彷彿作出回應。",
+    "zh-CN": "在渡过夜海抵达的岛屿要塞中，唐泰斯一再追问自己为何在此。只有石墙与浪声围绕着他的疑问，仿佛作出回应。"
+   },
+   "point": {
+    "ko": "밝던 항구와 대비되는 섬 요새의 어둠이 인물의 마음을 어떻게 좁혀 가는지 살펴보세요.",
+    "en": "See how the dark of the fortress, set against the bright harbor, closes in on his mind.",
+    "ja": "明るかった港と対照的な島の要塞の闇が、人物の心をどう狭めていくのか見つめてみてください。",
+    "zh-TW": "看看與明亮港口形成對比的要塞黑暗，如何一步步壓迫人物的內心。",
+    "zh-CN": "看看与明亮港口形成对比的要塞黑暗，如何一步步压迫人物的内心。"
+   },
+   "place": "chateau",
+   "also": [],
+   "cast": [
+    "dan"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[5.355, 43.295], [5.342, 43.291], [5.3256, 43.2797]]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "ref": {
+    "ko": "제15–17장",
+    "en": "Chapters 15–17",
+    "ja": "第15–17章",
+    "zh-TW": "第15–17章",
+    "zh-CN": "第15–17章"
+   },
+   "clock": {
+    "ko": "몇 해 뒤, 감방",
+    "en": "Years later, in a cell",
+    "ja": "数年後、独房",
+    "zh-TW": "數年後，牢房",
+    "zh-CN": "数年后，牢房"
+   },
+   "title": {
+    "ko": "벽 너머의 스승",
+    "en": "The Teacher Beyond the Wall",
+    "ja": "壁の向こうの師",
+    "zh-TW": "牆後的老師",
+    "zh-CN": "墙后的老师"
+   },
+   "text": {
+    "ko": "당테스가 이웃 감방의 파리아 신부와 만나 배움과 대화의 시간을 시작합니다.",
+    "en": "Dantès meets Abbé Faria from a neighboring cell, and a time of learning and talk begins.",
+    "ja": "ダンテスは隣の独房のファリア神父と出会い、学びと対話の時間が始まります。",
+    "zh-TW": "唐泰斯結識鄰近牢房的法利亞神父，開始了學習與對談的時光。",
+    "zh-CN": "唐泰斯结识邻近牢房的法利亚神父，开始了学习与对谈的时光。"
+   },
+   "narr": {
+    "ko": "좁은 감방에서 만난 파리아 신부는 당테스에게 책 너머의 넓은 세계를 열어 줍니다. 두 사람의 대화는 돌벽 사이에서도 시간을 다르게 흐르게 합니다.",
+    "en": "In the narrow cell, Abbé Faria opens to Dantès a wide world beyond books. Their conversations make time flow differently, even between stone walls.",
+    "ja": "狭い独房で出会ったファリア神父は、ダンテスに本の向こうの広い世界を開きます。二人の対話は、石壁の間でも時間の流れを変えていきます。",
+    "zh-TW": "在狹窄的牢房中，法利亞神父為唐泰斯開啟書本之外廣闊的世界。兩人的對話，即使在石牆之間，也讓時間以不同的方式流動。",
+    "zh-CN": "在狭窄的牢房中，法利亚神父为唐泰斯开启书本之外广阔的世界。两人的对话，即使在石墙之间，也让时间以不同的方式流动。"
+   },
+   "point": {
+    "ko": "지식이 감옥 안에서 어떤 빛이 되는지, 스승과 제자의 대화를 천천히 따라가 보세요.",
+    "en": "Follow the talk of teacher and pupil, and see what light knowledge becomes inside a prison.",
+    "ja": "知識が牢獄の中でどんな光になるのか、師と弟子の対話をゆっくりたどってみてください。",
+    "zh-TW": "慢慢跟隨師生的對話，看知識如何在牢獄中化為光。",
+    "zh-CN": "慢慢跟随师生的对话，看知识如何在牢狱中化为光。"
+   },
+   "place": "chateau",
+   "also": [],
+   "cast": [
+    "dan",
+    "far"
+   ],
+   "path": []
+  },
+  {
+   "n": 5,
+   "ref": {
+    "ko": "제23–24장",
+    "en": "Chapters 23–24",
+    "ja": "第23–24章",
+    "zh-TW": "第23–24章",
+    "zh-CN": "第23–24章"
+   },
+   "clock": {
+    "ko": "몇 해 뒤, 맑은 낮",
+    "en": "Years later, a clear day",
+    "ja": "数年後、晴れた昼",
+    "zh-TW": "數年後，晴朗的白晝",
+    "zh-CN": "数年后，晴朗的白昼"
+   },
+   "title": {
+    "ko": "외딴 바위섬",
+    "en": "A Lonely Island of Rock",
+    "ja": "孤島の岩",
+    "zh-TW": "孤絕的岩島",
+    "zh-CN": "孤绝的岩岛"
+   },
+   "text": {
+    "ko": "한 사내가 외딴 몬테크리스토섬에 올라 오래된 이야기의 단서를 따라갑니다.",
+    "en": "A man lands on the lonely isle of Monte Cristo and follows the clues of an old story.",
+    "ja": "ある男が孤島モンテクリストに上がり、古い物語の手がかりをたどります。",
+    "zh-TW": "一名男子登上孤絕的基督山島，追尋一個古老故事的線索。",
+    "zh-CN": "一名男子登上孤绝的基督山岛，追寻一个古老故事的线索。"
+   },
+   "narr": {
+    "ko": "사람 발길이 드문 바위섬에서, 한 사내는 오래전에 들은 이야기의 단서를 조심스럽게 따라갑니다. 파도와 햇살 사이에서 섬은 침묵으로 그를 맞이합니다.",
+    "en": "On a rocky island seldom visited, a man carefully follows the clues of a story heard long ago. Between waves and sunlight, the island greets him with silence.",
+    "ja": "人の訪れがまれな岩の島で、ある男は遠い昔に聞いた物語の手がかりを慎重にたどります。波と陽光の間で、島は沈黙をもって彼を迎えます。",
+    "zh-TW": "在人跡罕至的岩石島上，一名男子謹慎地追尋很久以前聽過的故事線索。在波浪與陽光之間，島嶼以沉默迎接他。",
+    "zh-CN": "在人迹罕至的岩石岛上，一名男子谨慎地追寻很久以前听过的故事线索。在波浪与阳光之间，岛屿以沉默迎接他。"
+   },
+   "point": {
+    "ko": "섬의 황량함과 인물의 집중이 맞물리는 대목에서 탐험의 긴장을 느껴 보세요.",
+    "en": "Feel the tension of the search where the bare island and his concentration interlock.",
+    "ja": "島の荒涼とした姿と人物の集中がかみ合うくだりで、探索の緊張を感じてみてください。",
+    "zh-TW": "在島嶼的荒涼與人物的專注相互咬合之處，感受探索的張力。",
+    "zh-CN": "在岛屿的荒凉与人物的专注相互咬合之处，感受探索的张力。"
+   },
+   "place": "cave",
+   "also": [],
+   "cast": [],
+   "path": []
+  },
+  {
+   "n": 6,
+   "ref": {
+    "ko": "제36장",
+    "en": "Chapter 36",
+    "ja": "第36章",
+    "zh-TW": "第36章",
+    "zh-CN": "第36章"
+   },
+   "clock": {
+    "ko": "1838년 로마 카니발",
+    "en": "Carnival in Rome, 1838",
+    "ja": "1838年、ローマのカーニバル",
+    "zh-TW": "1838年，羅馬狂歡節",
+    "zh-CN": "1838年，罗马狂欢节"
+   },
+   "title": {
+    "ko": "가면의 거리",
+    "en": "Streets Full of Masks",
+    "ja": "仮面の通り",
+    "zh-TW": "面具之街",
+    "zh-CN": "面具之街"
+   },
+   "text": {
+    "ko": "로마 카니발의 소란 속에서 젊은 여행자들이 신비로운 백작의 환대를 받습니다.",
+    "en": "Amid the uproar of the Roman carnival, young travelers enjoy a mysterious count’s hospitality.",
+    "ja": "ローマのカーニバルの喧騒の中、若い旅人たちが謎めいた伯爵のもてなしを受けます。",
+    "zh-TW": "在羅馬狂歡節的喧鬧中，年輕旅人受到神祕伯爵的款待。",
+    "zh-CN": "在罗马狂欢节的喧闹中，年轻旅人受到神秘伯爵的款待。"
+   },
+   "narr": {
+    "ko": "가면과 음악으로 가득한 로마의 거리에서, 젊은 여행자들은 낯선 백작의 넉넉한 환대를 받습니다. 축제의 웃음 뒤에는 설명하기 어려운 신비감이 조용히 머뭅니다.",
+    "en": "In Rome’s streets full of masks and music, the young travelers receive the generous hospitality of a mysterious count. Behind the festival laughter, an inexplicable mystery quietly lingers.",
+    "ja": "仮面と音楽に満ちたローマの通りで、若い旅人たちは謎めいた伯爵の寛大なもてなしを受けます。祭りの笑いの背後には、説明しがたい神秘が静かに漂います。",
+    "zh-TW": "在充滿面具與音樂的羅馬街道上，年輕的旅人受到一位神祕伯爵慷慨的款待。節慶笑聲背後，一種難以言說的神祕靜靜停留。",
+    "zh-CN": "在充满面具与音乐的罗马街道上，年轻的旅人受到一位神秘伯爵慷慨的款待。节庆笑声背后，一种难以言说的神秘静静停留。"
+   },
+   "point": {
+    "ko": "축제의 화려함과 인물의 절제된 태도가 만드는 대비를 살펴보세요.",
+    "en": "Look at the contrast between the splendor of the festival and the count’s restraint.",
+    "ja": "祭りの華やかさと人物の抑えた態度がつくる対比を見つめてみてください。",
+    "zh-TW": "看看節慶的華麗與人物的克制形成的對比。",
+    "zh-CN": "看看节庆的华丽与人物的克制形成的对比。"
+   },
+   "place": "popolo",
+   "also": [],
+   "cast": [
+    "cou",
+    "alb",
+    "fra"
+   ],
+   "path": []
+  },
+  {
+   "n": 7,
+   "ref": {
+    "ko": "제37장",
+    "en": "Chapter 37",
+    "ja": "第37章",
+    "zh-TW": "第37章",
+    "zh-CN": "第37章"
+   },
+   "clock": {
+    "ko": "카니발의 깊은 밤",
+    "en": "Late on a carnival night",
+    "ja": "カーニバルの深夜",
+    "zh-TW": "狂歡節的深夜",
+    "zh-CN": "狂欢节的深夜"
+   },
+   "title": {
+    "ko": "횃불 아래의 만남",
+    "en": "A Meeting by Torchlight",
+    "ja": "松明の下の会合",
+    "zh-TW": "火炬下的會面",
+    "zh-CN": "火炬下的会面"
+   },
+   "text": {
+    "ko": "로마 외곽의 카타콤에서 밤의 만남이 조용하고 엄숙하게 이어집니다.",
+    "en": "In catacombs at the edge of Rome, a night meeting goes on, hushed and solemn.",
+    "ja": "ローマ郊外のカタコンベで、夜の会合が静かに、厳かに続きます。",
+    "zh-TW": "在羅馬城外的地下墓穴裡，夜間的會面靜默而莊嚴地進行。",
+    "zh-CN": "在罗马城外的地下墓穴里，夜间的会面静默而庄严地进行。"
+   },
+   "narr": {
+    "ko": "횃불빛이 흔들리는 지하 통로에서, 밤의 만남은 낮은 목소리로 이어집니다. 오래된 돌과 어둠은 그 자리에 엄숙한 무게를 더합니다.",
+    "en": "In the underground passage where torchlight flickers, the night meeting continues in low voices. Ancient stone and darkness lend the place a solemn weight.",
+    "ja": "松明の光が揺れる地下通路で、夜の会合は低い声で続きます。古い石と闇が、その場に厳粛な重みを加えます。",
+    "zh-TW": "在火炬光搖曳的地下通道中，夜晚的會面以低聲持續。古老的石壁與黑暗，為此地增添莊嚴的分量。",
+    "zh-CN": "在火炬光摇曳的地下通道中，夜晚的会面以低声持续。古老的石壁与黑暗，为此地增添庄严的分量。"
+   },
+   "point": {
+    "ko": "지하 공간의 정적이 대사의 한마디 한마디를 어떻게 무겁게 만드는지 느껴 보세요.",
+    "en": "Feel how the stillness underground gives weight to every line spoken.",
+    "ja": "地下の静寂が、せりふの一言一言をどのように重くするのか感じてみてください。",
+    "zh-TW": "感受地底的寂靜，如何使每一句台詞變得沉重。",
+    "zh-CN": "感受地底的寂静，如何使每一句台词变得沉重。"
+   },
+   "place": "catacomb",
+   "also": [],
+   "cast": [
+    "cou",
+    "alb",
+    "fra"
+   ],
+   "path": [
+    {
+     "mode": "land",
+     "tier": "inferred",
+     "pts": [[12.4763, 41.9109], [12.49, 41.888], [12.502, 41.873], [12.5158, 41.8558]]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "ref": {
+    "ko": "제39–40장",
+    "en": "Chapters 39–40",
+    "ja": "第39–40章",
+    "zh-TW": "第39–40章",
+    "zh-CN": "第39–40章"
+   },
+   "clock": {
+    "ko": "1838년 5월 21일 아침",
+    "en": "Morning, May 21, 1838",
+    "ja": "1838年5月21日の朝",
+    "zh-TW": "1838年5月21日早晨",
+    "zh-CN": "1838年5月21日早晨"
+   },
+   "title": {
+    "ko": "약속한 시각의 손님",
+    "en": "A Guest on the Stroke",
+    "ja": "約束の時刻の客",
+    "zh-TW": "準時赴約的客人",
+    "zh-CN": "准时赴约的客人"
+   },
+   "text": {
+    "ko": "파리의 저택에서 열린 아침 식사에, 백작이 약속한 시각에 맞추어 손님으로 찾아옵니다.",
+    "en": "At a breakfast in a Paris house, the count arrives as a guest at the very hour he promised.",
+    "ja": "パリの邸宅で開かれた朝食の席に、伯爵が約束の時刻ちょうどに客として現れます。",
+    "zh-TW": "在巴黎宅邸的早餐會上，伯爵於約定的時刻準時來訪作客。",
+    "zh-CN": "在巴黎宅邸的早餐会上，伯爵于约定的时刻准时来访作客。"
+   },
+   "narr": {
+    "ko": "파리 저택의 아침 식탁에는 먼 나라의 풍미와 손님들의 호기심이 함께 오릅니다. 백작의 차분한 미소는 그 풍요 속에서도 쉽게 읽히지 않습니다.",
+    "en": "At the breakfast table in the Paris mansion, flavors from distant lands and the guests’ curiosity are served together. Amid that abundance, the count’s calm smile is not easily read.",
+    "ja": "パリの邸宅の朝食の食卓には、遠い国の風味と客たちの好奇心がともに並びます。その豊かさの中でも、伯爵の穏やかな微笑みは容易には読み取れません。",
+    "zh-TW": "在巴黎宅邸的早餐桌上，遠方國度的風味與客人們的好奇一同上桌。在那份豐盛之中，伯爵平靜的微笑並不容易讀懂。",
+    "zh-CN": "在巴黎宅邸的早餐桌上，远方国度的风味与客人们的好奇一同上桌。在那份丰盛之中，伯爵平静的微笑并不容易读懂。"
+   },
+   "point": {
+    "ko": "음식과 대화의 화려함 뒤에 숨은 관찰의 시선을 천천히 따라가 보세요.",
+    "en": "Behind the splendor of food and talk, slowly follow the eyes that are observing.",
+    "ja": "料理と会話の華やかさの裏に潜む、観察のまなざしをゆっくりたどってみてください。",
+    "zh-TW": "在佳餚與談話的華麗背後，慢慢跟隨那道隱藏的觀察目光。",
+    "zh-CN": "在佳肴与谈话的华丽背后，慢慢跟随那道隐藏的观察目光。"
+   },
+   "place": "helder",
+   "also": [],
+   "cast": [
+    "alb",
+    "cou"
+   ],
+   "path": []
+  },
+  {
+   "n": 9,
+   "ref": {
+    "ko": "제43장",
+    "en": "Chapter 43",
+    "ja": "第43章",
+    "zh-TW": "第43章",
+    "zh-CN": "第43章"
+   },
+   "clock": {
+    "ko": "같은 5월의 저녁",
+    "en": "An evening that same May",
+    "ja": "同じ5月の夕べ",
+    "zh-TW": "同年5月的傍晚",
+    "zh-CN": "同年5月的傍晚"
+   },
+   "title": {
+    "ko": "오퇴유의 정원",
+    "en": "The Garden at Auteuil",
+    "ja": "オートゥイユの庭",
+    "zh-TW": "奧特伊的花園",
+    "zh-CN": "奥特伊的花园"
+   },
+   "text": {
+    "ko": "백작이 오퇴유의 집과 정원을 둘러보며 동행자의 반응을 살핍니다.",
+    "en": "Looking over the house and garden at Auteuil, the count watches how his companion reacts.",
+    "ja": "伯爵はオートゥイユの家と庭を見て回りながら、同行者の反応をうかがいます。",
+    "zh-TW": "伯爵巡視奧特伊的房屋與花園，留意同行者的反應。",
+    "zh-CN": "伯爵巡视奥特伊的房屋与花园，留意同行者的反应。"
+   },
+   "narr": {
+    "ko": "오퇴유의 조용한 집과 정원을 걷는 동안, 동행자의 표정에는 오래된 기억의 그림자가 스칩니다. 백작은 서두르지 않고 그 침묵을 지켜봅니다.",
+    "en": "As they walk through the quiet house and garden at Auteuil, the shadow of an old memory crosses the companion’s face. The count watches that silence without haste.",
+    "ja": "オートゥイユの静かな家と庭を歩く間、同行者の表情には古い記憶の影がよぎります。伯爵は急がず、その沈黙を見守ります。",
+    "zh-TW": "走過奧特伊安靜的房屋與花園時，舊日記憶的影子掠過同行者的臉。伯爵不慌不忙，靜靜注視著那份沉默。",
+    "zh-CN": "走过奥特伊安静的房屋与花园时，旧日记忆的影子掠过同行者的脸。伯爵不慌不忙，静静注视着那份沉默。"
+   },
+   "point": {
+    "ko": "장소가 인물의 기억을 불러내는 방식에 주목하며 읽어 보세요.",
+    "en": "As you read, notice how a place calls up a person’s memory.",
+    "ja": "場所が人物の記憶を呼び起こす仕方に注目しながら読んでみてください。",
+    "zh-TW": "閱讀時，請留意地點如何喚起人物的記憶。",
+    "zh-CN": "阅读时，请留意地点如何唤起人物的记忆。"
+   },
+   "place": "auteuil",
+   "also": [],
+   "cast": [
+    "cou",
+    "ber"
+   ],
+   "path": []
+  },
+  {
+   "n": 10,
+   "ref": {
+    "ko": "제53장",
+    "en": "Chapter 53",
+    "ja": "第53章",
+    "zh-TW": "第53章",
+    "zh-CN": "第53章"
+   },
+   "clock": {
+    "ko": "1838년, 공연의 밤",
+    "en": "1838, a night at the opera",
+    "ja": "1838年、公演の夜",
+    "zh-TW": "1838年，演出之夜",
+    "zh-CN": "1838年，演出之夜"
+   },
+   "title": {
+    "ko": "객석의 시선",
+    "en": "Eyes in the Boxes",
+    "ja": "客席の視線",
+    "zh-TW": "包廂間的目光",
+    "zh-CN": "包厢间的目光"
+   },
+   "text": {
+    "ko": "파리 오페라 극장의 밤, 관객들의 시선이 무대와 객석 사이를 오갑니다.",
+    "en": "A night at the Paris Opera, where the gaze of the audience moves between stage and boxes.",
+    "ja": "パリのオペラ座の夜、観客の視線が舞台と客席の間を行き交います。",
+    "zh-TW": "巴黎歌劇院之夜，觀眾的目光在舞台與包廂之間往來。",
+    "zh-CN": "巴黎歌剧院之夜，观众的目光在舞台与包厢之间往来。"
+   },
+   "narr": {
+    "ko": "오페라 극장의 조명 아래에서 음악은 무대를 채우고, 관객들의 시선은 객석으로도 향합니다. 그날 밤의 등장인물들은 서로를 알아보려는 듯 조용히 살핍니다.",
+    "en": "Beneath the opera house lights, music fills the stage while the audience’s gaze also turns toward the boxes. That night, the figures present quietly study one another, as if trying to recognize each other.",
+    "ja": "オペラ劇場の明かりの下で音楽は舞台を満たし、観客の視線は客席へも向かいます。その夜の登場人物たちは、互いを見分けようとするように静かに見つめ合います。",
+    "zh-TW": "在歌劇院的燈光下，音樂充滿舞台，觀眾的目光也轉向包廂。那一夜，在場的人們靜靜打量彼此，彷彿想辨認對方。",
+    "zh-CN": "在歌剧院的灯光下，音乐充满舞台，观众的目光也转向包厢。那一夜，在场的人们静静打量彼此，仿佛想辨认对方。"
+   },
+   "point": {
+    "ko": "무대 위 공연과 객석의 또 다른 연극이 겹치는 장면을 음미해 보세요.",
+    "en": "Savor a scene where the play on stage overlaps with another among the seats.",
+    "ja": "舞台の上の公演と、客席のもうひとつの芝居が重なる場面を味わってみてください。",
+    "zh-TW": "品味舞台上的演出與觀眾席間另一齣戲彼此重疊的場景。",
+    "zh-CN": "品味舞台上的演出与观众席间另一出戏彼此重叠的场景。"
+   },
+   "place": "opera",
+   "also": [],
+   "cast": [
+    "cou",
+    "alb"
+   ],
+   "path": []
+  },
+  {
+   "n": 11,
+   "ref": {
+    "ko": "제60–61장",
+    "en": "Chapters 60–61",
+    "ja": "第60–61章",
+    "zh-TW": "第60–61章",
+    "zh-CN": "第60–61章"
+   },
+   "clock": {
+    "ko": "1838년, 맑은 낮",
+    "en": "1838, a clear day",
+    "ja": "1838年、晴れた昼",
+    "zh-TW": "1838年，晴朗的白晝",
+    "zh-CN": "1838年，晴朗的白昼"
+   },
+   "title": {
+    "ko": "언덕 위의 신호",
+    "en": "Signals on the Hill",
+    "ja": "丘の上の信号",
+    "zh-TW": "山丘上的信號",
+    "zh-CN": "山丘上的信号"
+   },
+   "text": {
+    "ko": "언덕 위 전신탑에서 신호를 주고받는 일상에 낯선 방문자가 찾아옵니다.",
+    "en": "A stranger calls at a hilltop telegraph tower, where passing signals is the daily round.",
+    "ja": "丘の上の信号塔で信号をやり取りする日常に、見知らぬ訪問者がやって来ます。",
+    "zh-TW": "山丘信號塔傳遞信號的日常裡，來了一位陌生的訪客。",
+    "zh-CN": "山丘信号塔传递信号的日常里，来了一位陌生的访客。"
+   },
+   "narr": {
+    "ko": "언덕 위 전신탑에서는 먼 곳을 향한 신호가 규칙적으로 오갑니다. 그 조용한 일상에 찾아온 방문자는 탑 안의 공기를 미묘하게 바꿉니다.",
+    "en": "At the telegraph tower on the hill, signals to distant places pass back and forth in regular rhythm. A visitor to that quiet routine subtly changes the air inside the tower.",
+    "ja": "丘の上の電信塔では、遠くへ向けた信号が規則正しく行き交います。その静かな日常への訪問者は、塔の中の空気を微妙に変えます。",
+    "zh-TW": "山丘上的電報塔中，傳往遠方的信號規律地來回。那份安靜日常的訪客，微妙地改變了塔內的空氣。",
+    "zh-CN": "山丘上的电报塔中，传往远方的信号规律地来回。那份安静日常的访客，微妙地改变了塔内的空气。"
+   },
+   "point": {
+    "ko": "기계적인 신호와 인간의 욕망이 만나는 지점의 아이러니를 살펴보세요.",
+    "en": "Look for the irony where mechanical signals meet human desire.",
+    "ja": "機械的な信号と人間の欲望が出会う地点の皮肉を見つめてみてください。",
+    "zh-TW": "看看機械的信號與人的慾望相遇時的諷刺。",
+    "zh-CN": "看看机械的信号与人的欲望相遇时的讽刺。"
+   },
+   "place": "tower",
+   "also": [],
+   "cast": [
+    "cou"
+   ],
+   "path": []
+  },
+  {
+   "n": 12,
+   "ref": {
+    "ko": "제117장",
+    "en": "Chapter 117",
+    "ja": "第117章",
+    "zh-TW": "第117章",
+    "zh-CN": "第117章"
+   },
+   "clock": {
+    "ko": "10월 5일 저녁부터 새벽",
+    "en": "October 5, dusk to dawn",
+    "ja": "10月5日の夕べから夜明け",
+    "zh-TW": "10月5日傍晚至黎明",
+    "zh-CN": "10月5日傍晚至黎明"
+   },
+   "title": {
+    "ko": "새벽빛의 바다",
+    "en": "The Sea at Daybreak",
+    "ja": "夜明けの光の海",
+    "zh-TW": "晨光中的海",
+    "zh-CN": "晨光中的海"
+   },
+   "text": {
+    "ko": "몬테크리스토섬의 새벽, 긴 이야기가 조용한 빛 속에서 마무리됩니다.",
+    "en": "Dawn on the isle of Monte Cristo, where the long story comes to rest in quiet light.",
+    "ja": "モンテクリスト島の夜明け、長い物語が静かな光の中で結ばれます。",
+    "zh-TW": "基督山島的黎明，漫長的故事在靜謐的光中落幕。",
+    "zh-CN": "基督山岛的黎明，漫长的故事在静谧的光中落幕。"
+   },
+   "narr": {
+    "ko": "섬 위로 새벽빛이 번질 때, 긴 이야기의 마지막 목소리는 바다처럼 잔잔해집니다. 남은 것은 지나온 시간에 대한 조용한 응시입니다.",
+    "en": "As dawn light spreads over the island, the final voice of the long story grows calm as the sea. What remains is a quiet gaze upon the time that has passed.",
+    "ja": "島の上に夜明けの光が広がるとき、長い物語の最後の声は海のように穏やかになります。残るのは、過ぎ去った時間への静かなまなざしです。",
+    "zh-TW": "當黎明之光漫過島嶼，漫長故事的最後聲音如大海般平靜。留下的，是對逝去時光的安靜凝視。",
+    "zh-CN": "当黎明之光漫过岛屿，漫长故事的最后声音如大海般平静。留下的，是对逝去时光的安静凝视。"
+   },
+   "point": {
+    "ko": "마지막 장의 여운을 서두르지 말고, 새벽 바다의 이미지와 함께 천천히 덮어 보세요.",
+    "en": "Do not hurry past the last chapter. Close it slowly, with the image of the sea at dawn.",
+    "ja": "最後の章の余韻を急がず、夜明けの海の情景とともにゆっくり閉じてみてください。",
+    "zh-TW": "別急著離開最後一章的餘韻，伴著黎明之海的畫面慢慢闔上書。",
+    "zh-CN": "别急着离开最后一章的余韵，伴着黎明之海的画面慢慢合上书。"
+   },
+   "place": "cave",
+   "also": [],
+   "cast": [
+    "cou"
+   ],
+   "path": []
+  }
+ ]
+}

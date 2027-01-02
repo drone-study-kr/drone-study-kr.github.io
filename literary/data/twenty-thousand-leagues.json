@@ -1,0 +1,1056 @@
+{
+ "id": "twenty-thousand-leagues",
+ "version": 1,
+ "projection": "globe",
+ "box": [
+  -180,
+  -90,
+  180,
+  90
+ ],
+ "geo": "geo/eighty-days.webp",
+ "ambience": "sea",
+ "narration": null,
+ "title": {
+  "ko": "해저 2만 리",
+  "en": "20,000 Leagues Under the Seas",
+  "ja": "海底二万里",
+  "zh-TW": "海底兩萬里",
+  "zh-CN": "海底两万里"
+ },
+ "author": {
+  "ko": "쥘 베른",
+  "en": "Jules Verne",
+  "ja": "ジュール・ヴェルヌ",
+  "zh-TW": "儒勒·凡爾納",
+  "zh-CN": "儒勒·凡尔纳"
+ },
+ "about": {
+  "ko": "잠수함을 타고 본 바다 밑의 세계",
+  "en": "Beneath the waves by submarine",
+  "ja": "潜水艦から見た海の底の世界",
+  "zh-TW": "從潛水艇望見的海底世界",
+  "zh-CN": "从潜水艇望见的海底世界"
+ },
+ "note": {
+  "ko": "날짜와 경위도는 소설에 적힌 것을 먼저 따랐습니다.",
+  "en": "Dates and positions follow the novel wherever it gives them.",
+  "ja": "日付と緯度経度は、小説に書かれているものを優先しました。",
+  "zh-TW": "日期與經緯度，凡小說寫明者皆優先依循。",
+  "zh-CN": "日期与经纬度，凡小说写明者皆优先依循。"
+ },
+ "models": {
+  "work": "nautilus",
+  "scenes": {
+   "3": "nautilus",
+   "9": "nautilus"
+  }
+ },
+ "cast": {
+  "aro": {
+   "name": {
+    "ko": "아로낙스 교수",
+    "en": "Professor Aronnax",
+    "ja": "アロナックス教授",
+    "zh-TW": "阿羅納克斯教授",
+    "zh-CN": "阿罗纳克斯教授"
+   },
+   "mark": {
+    "ko": "아",
+    "en": "Ar",
+    "ja": "ア",
+    "zh-TW": "阿",
+    "zh-CN": "阿"
+   }
+  },
+  "con": {
+   "name": {
+    "ko": "콩세유",
+    "en": "Conseil",
+    "ja": "コンセイユ",
+    "zh-TW": "康塞爾",
+    "zh-CN": "康塞尔"
+   },
+   "mark": {
+    "ko": "콩",
+    "en": "Co",
+    "ja": "コ",
+    "zh-TW": "康",
+    "zh-CN": "康"
+   }
+  },
+  "ned": {
+   "name": {
+    "ko": "네드 랜드",
+    "en": "Ned Land",
+    "ja": "ネッド・ランド",
+    "zh-TW": "尼德·蘭",
+    "zh-CN": "尼德·兰"
+   },
+   "mark": {
+    "ko": "랜",
+    "en": "Ne",
+    "ja": "ラ",
+    "zh-TW": "蘭",
+    "zh-CN": "兰"
+   }
+  },
+  "nem": {
+   "name": {
+    "ko": "네모 선장",
+    "en": "Captain Nemo",
+    "ja": "ネモ船長",
+    "zh-TW": "尼摩船長",
+    "zh-CN": "尼摩船长"
+   },
+   "mark": {
+    "ko": "네",
+    "en": "Cn",
+    "ja": "ネ",
+    "zh-TW": "摩",
+    "zh-CN": "摩"
+   }
+  }
+ },
+ "places": {
+  "ny": {
+   "lon": -74.0,
+   "lat": 40.7,
+   "tier": "real",
+   "on": "coast",
+   "name": {
+    "ko": "뉴욕",
+    "en": "New York",
+    "ja": "ニューヨーク",
+    "zh-TW": "紐約",
+    "zh-CN": "纽约"
+   },
+   "basis": {
+    "ko": "에이브러햄 링컨호는 이스트강 건너 브루클린의 부두에서 떠납니다.",
+    "en": "The Abraham Lincoln sails from a pier in Brooklyn, across the East River.",
+    "ja": "エイブラハム・リンカーン号は、イースト川対岸のブルックリンの埠頭から出航します。",
+    "zh-TW": "「亞伯拉罕·林肯號」從東河對岸布魯克林的碼頭出航。",
+    "zh-CN": "“亚伯拉罕·林肯号”从东河对岸布鲁克林的码头出航。"
+   }
+  },
+  "glow": {
+   "lon": 136.7,
+   "lat": 31.25,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "일본 남쪽의 먼바다",
+    "en": "Open Sea South of Japan",
+    "ja": "日本の南の沖合",
+    "zh-TW": "日本以南的外海",
+    "zh-CN": "日本以南的外海"
+   },
+   "basis": {
+    "ko": "소설에 적힌 북위 31도 15분, 동경 136도 42분입니다. 바다는 실제이고 만남은 지어낸 것입니다.",
+    "en": "The novel gives 31° 15′ N, 136° 42′ E. The sea is real, the encounter invented.",
+    "ja": "小説に書かれた北緯31度15分、東経136度42分です。海は実在し、出会いは創作です。",
+    "zh-TW": "小說寫明為北緯31度15分、東經136度42分。海域真實，相遇則是虛構。",
+    "zh-CN": "小说写明为北纬31度15分、东经136度42分。海域真实，相遇则是虚构。"
+   }
+  },
+  "crespo": {
+   "lon": -167.83,
+   "lat": 32.67,
+   "tier": "imagined",
+   "name": {
+    "ko": "크레스포섬의 바다 숲",
+    "en": "Forests of Crespo Island",
+    "ja": "クレスポ島の海の森",
+    "zh-TW": "克雷斯波島的海底森林",
+    "zh-CN": "克雷斯波岛的海底森林"
+   },
+   "basis": {
+    "ko": "소설은 북위 32도 40분, 서경 167도 50분이라고 적지만, 그 자리에 실제 섬은 없습니다.",
+    "en": "The novel gives 32° 40′ N, 167° 50′ W, but no island exists there.",
+    "ja": "小説は北緯32度40分、西経167度50分と記しますが、そこに島は実在しません。",
+    "zh-TW": "小說寫的是北緯32度40分、西經167度50分，但那裡並沒有真實的島嶼。",
+    "zh-CN": "小说写的是北纬32度40分、西经167度50分，但那里并没有真实的岛屿。"
+   }
+  },
+  "vanikoro": {
+   "lon": 166.9,
+   "lat": -11.65,
+   "tier": "real",
+   "on": "coast",
+   "name": {
+    "ko": "바니코로섬",
+    "en": "Vanikoro",
+    "ja": "バニコロ島",
+    "zh-TW": "瓦尼科羅島",
+    "zh-CN": "瓦尼科罗岛"
+   },
+   "basis": {
+    "ko": "솔로몬 제도의 실제 섬입니다. 1788년에 사라진 라페루즈 탐험대의 배가 이 산호초에서 발견되었습니다.",
+    "en": "A real island in the Solomons. The ships of La Pérouse, lost in 1788, were found on its reefs.",
+    "ja": "ソロモン諸島の実在の島です。1788年に消息を絶ったラペルーズ隊の船が、この珊瑚礁で見つかりました。",
+    "zh-TW": "所羅門群島的真實島嶼。1788年失蹤的拉彼魯茲探險隊船隻，就在這片珊瑚礁被發現。",
+    "zh-CN": "所罗门群岛的真实岛屿。1788年失踪的拉彼鲁兹探险队船只，就在这片珊瑚礁被发现。"
+   }
+  },
+  "torres": {
+   "lon": 142.2,
+   "lat": -10.5,
+   "tier": "real",
+   "on": "sea",
+   "name": {
+    "ko": "토러스 해협",
+    "en": "Torres Strait",
+    "ja": "トレス海峡",
+    "zh-TW": "托雷斯海峽",
+    "zh-CN": "托雷斯海峡"
+   },
+   "basis": {
+    "ko": "오스트레일리아와 뉴기니 사이의 실제 해협입니다. 얕은 암초가 많아 지금도 항해가 까다롭습니다.",
+    "en": "The real strait between Australia and New Guinea. Its shallow reefs still make for difficult sailing.",
+    "ja": "オーストラリアとニューギニアの間の実在の海峡です。浅い岩礁が多く、今も航海の難所です。",
+    "zh-TW": "澳洲與新幾內亞之間的真實海峽。淺礁密布，至今仍不易航行。",
+    "zh-CN": "澳大利亚与新几内亚之间的真实海峡。浅礁密布，至今仍不易航行。"
+   }
+  },
+  "coral": {
+   "lon": 105,
+   "lat": -15,
+   "tier": "inferred",
+   "on": "sea",
+   "name": {
+    "ko": "산호의 왕국",
+    "en": "The Coral Realm",
+    "ja": "珊瑚の王国",
+    "zh-TW": "珊瑚王國",
+    "zh-CN": "珊瑚王国"
+   },
+   "basis": {
+    "ko": "소설이 하루 전날의 위치로 적은 남위 15도, 동경 105도입니다. 산호 숲 자체는 지어낸 것입니다.",
+    "en": "The novel gives 15° S, 105° E for the day before. The coral forest itself is invented.",
+    "ja": "小説が前日の位置として記す南緯15度、東経105度です。珊瑚の森そのものは創作です。",
+    "zh-TW": "小說記載前一天的位置為南緯15度、東經105度。珊瑚森林本身則是虛構。",
+    "zh-CN": "小说记载前一天的位置为南纬15度、东经105度。珊瑚森林本身则是虚构。"
+   }
+  },
+  "mannar": {
+   "lon": 79.5,
+   "lat": 9.0,
+   "tier": "real",
+   "on": "sea",
+   "name": {
+    "ko": "마나르만",
+    "en": "Gulf of Mannar",
+    "ja": "マンナール湾",
+    "zh-TW": "馬納爾灣",
+    "zh-CN": "马纳尔湾"
+   },
+   "basis": {
+    "ko": "인도와 스리랑카 사이의 실제 만입니다. 오랫동안 진주잡이로 이름났습니다.",
+    "en": "A real gulf between India and Sri Lanka, long known for its pearl fisheries.",
+    "ja": "インドとスリランカの間の実在の湾です。長く真珠採りで知られました。",
+    "zh-TW": "印度與斯里蘭卡之間的真實海灣，長久以採珠聞名。",
+    "zh-CN": "印度与斯里兰卡之间的真实海湾，长久以采珠闻名。"
+   }
+  },
+  "tunnel": {
+   "lon": 32.5,
+   "lat": 30.0,
+   "tier": "imagined",
+   "name": {
+    "ko": "아라비아 터널",
+    "en": "The Arabian Tunnel",
+    "ja": "アラビアン・トンネル",
+    "zh-TW": "阿拉伯隧道",
+    "zh-CN": "阿拉伯隧道"
+   },
+   "basis": {
+    "ko": "홍해와 지중해를 땅속으로 잇는다는 지어낸 통로입니다. 수에즈 운하는 이듬해인 1869년에 열렸습니다.",
+    "en": "An invented passage under the land between the Red Sea and the Mediterranean. The Suez Canal opened a year later, in 1869.",
+    "ja": "紅海と地中海を地下で結ぶという架空の通路です。スエズ運河は翌1869年に開通しました。",
+    "zh-TW": "虛構的通道，從地底連接紅海與地中海。蘇伊士運河於隔年1869年開通。",
+    "zh-CN": "虚构的通道，从地底连接红海与地中海。苏伊士运河于隔年1869年开通。"
+   }
+  },
+  "vigo": {
+   "lon": -8.7,
+   "lat": 42.26,
+   "tier": "real",
+   "on": "coast",
+   "name": {
+    "ko": "비고만",
+    "en": "Vigo Bay",
+    "ja": "ビーゴ湾",
+    "zh-TW": "維哥灣",
+    "zh-CN": "维哥湾"
+   },
+   "basis": {
+    "ko": "에스파냐 북서쪽의 실제 만입니다. 1702년 이곳에서 벌어진 해전으로 보물 선단이 가라앉았습니다.",
+    "en": "A real bay in northwestern Spain. A treasure fleet went down here in a battle of 1702.",
+    "ja": "スペイン北西部の実在の湾です。1702年の海戦で財宝船団がここに沈みました。",
+    "zh-TW": "西班牙西北部的真實海灣。1702年的海戰中，運寶船隊沉沒於此。",
+    "zh-CN": "西班牙西北部的真实海湾。1702年的海战中，运宝船队沉没于此。"
+   }
+  },
+  "atlantis": {
+   "lon": -16.28,
+   "lat": 33.37,
+   "tier": "imagined",
+   "name": {
+    "ko": "사라진 대륙의 폐허",
+    "en": "Ruins of a Lost Continent",
+    "ja": "失われた大陸の廃墟",
+    "zh-TW": "消失大陸的廢墟",
+    "zh-CN": "消失大陆的废墟"
+   },
+   "basis": {
+    "ko": "소설은 북위 33도 22분, 서경 16도 17분 부근이라고 적습니다. 폐허는 전설에서 온 상상입니다.",
+    "en": "The novel sets it near 33° 22′ N, 16° 17′ W. The ruins are imagined, drawn from legend.",
+    "ja": "小説は北緯33度22分、西経16度17分の付近と記します。廃墟は伝説から生まれた想像です。",
+    "zh-TW": "小說寫在北緯33度22分、西經16度17分附近。廢墟是源自傳說的想像。",
+    "zh-CN": "小说写在北纬33度22分、西经16度17分附近。废墟是源自传说的想象。"
+   }
+  },
+  "pole": {
+   "lon": -50,
+   "lat": -90,
+   "tier": "real",
+   "name": {
+    "ko": "남극점",
+    "en": "The South Pole",
+    "ja": "南極点",
+    "zh-TW": "南極點",
+    "zh-CN": "南极点"
+   },
+   "basis": {
+    "ko": "실제로 있는 지점입니다. 다만 이곳은 두꺼운 얼음에 덮인 땅이라, 배로 다가가는 길은 소설의 상상입니다.",
+    "en": "A real point, but it lies on land under thick ice. Reaching it by ship is the novel’s invention.",
+    "ja": "実在の地点です。ただし厚い氷に覆われた陸地なので、船で近づく道は小説の想像です。",
+    "zh-TW": "真實存在的地點，但它位於厚冰覆蓋的陸地上，乘船抵達只是小說的想像。",
+    "zh-CN": "真实存在的地点，但它位于厚冰覆盖的陆地上，乘船抵达只是小说的想象。"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "ref": {
+    "ko": "1부 제3장",
+    "en": "Part 1, Ch. 3",
+    "ja": "第1部 第3章",
+    "zh-TW": "第一部 第3章",
+    "zh-CN": "第一部 第3章"
+   },
+   "clock": {
+    "ko": "1867년 여름",
+    "en": "Summer 1867",
+    "ja": "1867年 夏",
+    "zh-TW": "1867年夏",
+    "zh-CN": "1867年夏"
+   },
+   "title": {
+    "ko": "바다를 향한 질문",
+    "en": "A Question for the Sea",
+    "ja": "海への問い",
+    "zh-TW": "向大海提問",
+    "zh-CN": "向大海提问"
+   },
+   "text": {
+    "ko": "아로낙스 교수가 정체 모를 바다의 존재를 찾기 위한 탐험선에 오르기로 합니다.",
+    "en": "Professor Aronnax agrees to join a ship sent to find an unknown presence in the sea.",
+    "ja": "アロナックス教授は、正体不明の海の存在を探す探検船に乗ることを決めます。",
+    "zh-TW": "阿羅納克斯教授決定登上探險船，尋找海中身分不明的存在。",
+    "zh-CN": "阿罗纳克斯教授决定登上探险船，寻找海中身份不明的存在。"
+   },
+   "narr": {
+    "ko": "뉴욕 부두에서 아로낙스 교수는 책상 위의 가설을 바다 위의 질문으로 바꾸려 합니다. 콩세유의 차분한 준비 곁에서 탐험의 첫걸음이 시작됩니다.",
+    "en": "On a New York pier, Professor Aronnax prepares to turn a hypothesis on his desk into a question asked upon the sea. Beside Conseil’s calm preparations, the first step of the expedition begins.",
+    "ja": "ニューヨークの埠頭で、アロナックス教授は机の上の仮説を海の上の問いへ変えようとしています。コンセイユの落ち着いた支度の傍らで、探検の第一歩が始まります。",
+    "zh-TW": "在紐約的碼頭上，阿羅納克斯教授準備把書桌上的假設，變成向大海提出的問題。在康塞爾沉著的準備旁，探險的第一步就此開始。",
+    "zh-CN": "在纽约的码头上，阿罗纳克斯教授准备把书桌上的假设，变成向大海提出的问题。在康塞尔沉着的准备旁，探险的第一步就此开始。"
+   },
+   "point": {
+    "ko": "과학자의 호기심이 어떻게 모험의 출발점이 되는지 첫 결심을 음미해 보세요.",
+    "en": "Savor that first decision, and how a scientist’s curiosity becomes the start of an adventure.",
+    "ja": "科学者の好奇心がどのように冒険の出発点となるのか、最初の決意を味わってみてください。",
+    "zh-TW": "品味那最初的決定：科學家的好奇心如何成為冒險的起點。",
+    "zh-CN": "品味那最初的决定：科学家的好奇心如何成为冒险的起点。"
+   },
+   "place": "ny",
+   "also": [],
+   "cast": [
+    "aro",
+    "con"
+   ],
+   "path": []
+  },
+  {
+   "n": 2,
+   "ref": {
+    "ko": "1부 제5–6장",
+    "en": "Part 1, Ch. 5–6",
+    "ja": "第1部 第5–6章",
+    "zh-TW": "第一部 第5–6章",
+    "zh-CN": "第一部 第5–6章"
+   },
+   "clock": {
+    "ko": "1867년 11월 5일",
+    "en": "November 5, 1867",
+    "ja": "1867年11月5日",
+    "zh-TW": "1867年11月5日",
+    "zh-CN": "1867年11月5日"
+   },
+   "title": {
+    "ko": "바다에 번지는 빛",
+    "en": "Light Across the Water",
+    "ja": "海に広がる光",
+    "zh-TW": "海面蔓延的光",
+    "zh-CN": "海面蔓延的光"
+   },
+   "text": {
+    "ko": "탐험선이 어두운 바다에서 빛을 내는 거대한 존재와 마주합니다.",
+    "en": "On the dark sea, the expedition ship comes upon something huge that gives off light.",
+    "ja": "探検船は暗い海で、光を放つ巨大な存在と向き合います。",
+    "zh-TW": "探險船在黑暗的海上，遇見一個發光的龐然之物。",
+    "zh-CN": "探险船在黑暗的海上，遇见一个发光的庞然之物。"
+   },
+   "narr": {
+    "ko": "어두운 바다 위로 번지는 빛은 선원들의 숨을 한곳으로 모읍니다. 아로낙스는 두려움 속에서도 그 빛의 정체를 놓치지 않으려 눈을 떼지 못합니다.",
+    "en": "The light spreading over the dark sea gathers the sailors’ breath into a single hush. Even in his fear, Aronnax cannot look away, determined not to miss what that light may be.",
+    "ja": "暗い海の上に広がる光は、船員たちの息をひとつの静けさへ集めます。アロナックスは恐れの中でも、その光の正体を見逃すまいと目を離せません。",
+    "zh-TW": "在黑暗海面上蔓延的光，讓水手們的呼吸凝聚成一片寂靜。即使心懷恐懼，阿羅納克斯也不肯移開目光，不願錯過那道光的真相。",
+    "zh-CN": "在黑暗海面上蔓延的光，让水手们的呼吸凝聚成一片寂静。即使心怀恐惧，阿罗纳克斯也不肯移开目光，不愿错过那道光的真相。"
+   },
+   "point": {
+    "ko": "정체를 모르는 존재를 묘사하는 문장들이 어떻게 공포와 매혹을 함께 만드는지 살펴보세요.",
+    "en": "See how sentences about a thing unknown can make dread and fascination together.",
+    "ja": "正体の分からない存在を描く文章が、恐怖と魅惑をどう同時に生み出すのか見つめてみてください。",
+    "zh-TW": "看看描寫未知之物的文字，如何同時喚起恐懼與迷戀。",
+    "zh-CN": "看看描写未知之物的文字，如何同时唤起恐惧与迷恋。"
+   },
+   "place": "glow",
+   "also": [],
+   "cast": [
+    "aro",
+    "con",
+    "ned"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-73.9, 40.3], [-70, 35], [-55, 20], [-38, 5], [-32, -8], [-38, -25], [-55, -43], [-63, -54], [-67, -57.5], [-76, -54], [-90, -38], [-105, -23.4], [-110, 0], [-150, 14], [-180, 22], [-205, 29], [-223.3, 31.25]]
+    }
+   ],
+   "near": 45
+  },
+  {
+   "n": 3,
+   "ref": {
+    "ko": "1부 제10–11장",
+    "en": "Part 1, Ch. 10–11",
+    "ja": "第1部 第10–11章",
+    "zh-TW": "第一部 第10–11章",
+    "zh-CN": "第一部 第10–11章"
+   },
+   "clock": {
+    "ko": "1867년 11월 8일",
+    "en": "November 8, 1867",
+    "ja": "1867年11月8日",
+    "zh-TW": "1867年11月8日",
+    "zh-CN": "1867年11月8日"
+   },
+   "title": {
+    "ko": "노틸러스호의 서재",
+    "en": "The Library of the Nautilus",
+    "ja": "ノーチラス号の書斎",
+    "zh-TW": "鸚鵡螺號的書房",
+    "zh-CN": "鹦鹉螺号的书房"
+   },
+   "text": {
+    "ko": "아로낙스 일행이 네모 선장과 잠수함 노틸러스호의 세계를 처음으로 마주합니다.",
+    "en": "Aronnax and his companions meet Captain Nemo and the world of his submarine, the Nautilus.",
+    "ja": "アロナックス一行は、ネモ船長と潜水艦ノーチラス号の世界に初めて触れます。",
+    "zh-TW": "阿羅納克斯一行人初次見識尼摩船長與潛水艇鸚鵡螺號的世界。",
+    "zh-CN": "阿罗纳克斯一行人初次见识尼摩船长与潜水艇鹦鹉螺号的世界。"
+   },
+   "narr": {
+    "ko": "네모 선장의 서재와 수집품은 바다 밑에도 하나의 문명이 숨어 있음을 보여 줍니다. 아로낙스의 놀라움은 곧 이 배가 품은 비밀을 향한 호기심으로 번집니다.",
+    "en": "Captain Nemo’s library and collections reveal that a whole civilization lies hidden beneath the sea. Aronnax’s astonishment soon spreads into curiosity about the secrets this vessel holds.",
+    "ja": "ネモ船長の書斎と収集品は、海の下にもひとつの文明が隠れていることを示します。アロナックスの驚きは、やがてこの船が抱える秘密への好奇心へ広がっていきます。",
+    "zh-TW": "尼摩船長的書房與收藏品顯示，海面之下也隱藏著一個文明。阿羅納克斯的驚訝，很快蔓延成對這艘船所懷祕密的好奇。",
+    "zh-CN": "尼摩船长的书房与收藏品显示，海面之下也隐藏着一个文明。阿罗纳克斯的惊讶，很快蔓延成对这艘船所怀秘密的好奇。"
+   },
+   "point": {
+    "ko": "노틸러스호 내부 묘사에서 19세기의 상상력이 오늘의 기술과 어떻게 닿는지 떠올려 보세요.",
+    "en": "In the rooms of the Nautilus, recall where a 19th-century imagination touches the technology of today.",
+    "ja": "ノーチラス号の内部の描写で、19世紀の想像力が今日の技術とどう触れ合うのか思い浮かべてみてください。",
+    "zh-TW": "從鸚鵡螺號內部的描寫中，想想19世紀的想像如何觸及今日的技術。",
+    "zh-CN": "从鹦鹉螺号内部的描写中，想想19世纪的想象如何触及今日的技术。"
+   },
+   "place": "glow",
+   "also": [],
+   "cast": [
+    "aro",
+    "con",
+    "ned",
+    "nem"
+   ],
+   "path": []
+  },
+  {
+   "n": 4,
+   "ref": {
+    "ko": "1부 제16–17장",
+    "en": "Part 1, Ch. 16–17",
+    "ja": "第1部 第16–17章",
+    "zh-TW": "第一部 第16–17章",
+    "zh-CN": "第一部 第16–17章"
+   },
+   "clock": {
+    "ko": "1867년 11월 17일",
+    "en": "November 17, 1867",
+    "ja": "1867年11月17日",
+    "zh-TW": "1867年11月17日",
+    "zh-CN": "1867年11月17日"
+   },
+   "title": {
+    "ko": "바다 밑의 숲",
+    "en": "A Forest Under the Sea",
+    "ja": "海の底の森",
+    "zh-TW": "海底的森林",
+    "zh-CN": "海底的森林"
+   },
+   "text": {
+    "ko": "잠수복을 입은 일행이 해저 숲을 걸으며 육지와 다른 생명의 풍경을 봅니다.",
+    "en": "In diving suits, the party walks an underwater forest and sees life unlike any on land.",
+    "ja": "潜水服を着た一行は海底の森を歩き、陸とは違う生命の風景を目にします。",
+    "zh-TW": "一行人穿著潛水服走過海底森林，看見與陸地迥異的生命景象。",
+    "zh-CN": "一行人穿着潜水服走过海底森林，看见与陆地迥异的生命景象。"
+   },
+   "narr": {
+    "ko": "해저 숲의 나무와 바위 사이를 걷는 발걸음은 꿈속 산책처럼 느리고 조용합니다. 아로낙스에게 바다는 이제 바라보는 대상이 아니라 몸으로 들어가는 세계입니다.",
+    "en": "Their steps among the trees and rocks of the underwater forest are slow and quiet, like a walk in a dream. For Aronnax, the sea is no longer something to look at, but a world to enter with his own body.",
+    "ja": "海底の森の木々と岩の間を歩く足取りは、夢の中の散歩のようにゆっくりと静かです。アロナックスにとって海はもはや眺める対象ではなく、体ごと入っていく世界です。",
+    "zh-TW": "在海底森林的樹木與岩石之間，他們的腳步緩慢而安靜，如同夢中的散步。對阿羅納克斯而言，大海不再只是觀望的對象，而是能親身走入的世界。",
+    "zh-CN": "在海底森林的树木与岩石之间，他们的脚步缓慢而安静，如同梦中的散步。对阿罗纳克斯而言，大海不再只是观望的对象，而是能亲身走入的世界。"
+   },
+   "point": {
+    "ko": "육지의 숲을 닮은 묘사와 바다만의 낯섦이 어떻게 섞이는지 천천히 읽어 보세요.",
+    "en": "Read slowly, and see how likeness to a land forest mingles with a strangeness only the sea has.",
+    "ja": "陸の森に似た描写と海だけの見慣れなさがどう混ざり合うのか、ゆっくり読んでみてください。",
+    "zh-TW": "慢慢閱讀，看看近似陸上森林的描寫與大海獨有的陌生感如何交融。",
+    "zh-CN": "慢慢阅读，看看近似陆上森林的描写与大海独有的陌生感如何交融。"
+   },
+   "place": "crespo",
+   "also": [],
+   "cast": [
+    "aro",
+    "con",
+    "nem"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[136.7, 31.25], [150, 31], [170, 31.5], [186, 32.5]]
+    },
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[186, 32.5], [189, 32.6], [192.17, 32.67]]
+    }
+   ],
+   "near": 30
+  },
+  {
+   "n": 5,
+   "ref": {
+    "ko": "1부 제19장",
+    "en": "Part 1, Ch. 19",
+    "ja": "第1部 第19章",
+    "zh-TW": "第一部 第19章",
+    "zh-CN": "第一部 第19章"
+   },
+   "clock": {
+    "ko": "1867년 12월",
+    "en": "December 1867",
+    "ja": "1867年 12月",
+    "zh-TW": "1867年12月",
+    "zh-CN": "1867年12月"
+   },
+   "title": {
+    "ko": "산호초 아래의 기억",
+    "en": "Memory Beneath the Reef",
+    "ja": "珊瑚礁の下の記憶",
+    "zh-TW": "珊瑚礁下的記憶",
+    "zh-CN": "珊瑚礁下的记忆"
+   },
+   "text": {
+    "ko": "노틸러스호가 옛 탐험대의 흔적이 남은 바니코로섬 부근을 지납니다.",
+    "en": "The Nautilus passes Vanikoro, where traces of an earlier expedition remain.",
+    "ja": "ノーチラス号は、かつての探検隊の痕跡が残るバニコロ島の付近を通ります。",
+    "zh-TW": "鸚鵡螺號經過瓦尼科羅島附近，那裡留有昔日探險隊的痕跡。",
+    "zh-CN": "鹦鹉螺号经过瓦尼科罗岛附近，那里留有昔日探险队的痕迹。"
+   },
+   "narr": {
+    "ko": "바니코로의 산호초 아래에는 오래전 사라진 항해의 기억이 가라앉아 있습니다. 네모 선장의 설명은 바다 밑 풍경에 역사의 무게를 더합니다.",
+    "en": "Beneath the coral reefs of Vanikoro lie the sunken memories of a voyage lost long ago. Captain Nemo’s account adds the weight of history to the scenery beneath the sea.",
+    "ja": "バニコロの珊瑚礁の下には、遠い昔に失われた航海の記憶が沈んでいます。ネモ船長の説明は、海底の風景に歴史の重みを加えます。",
+    "zh-TW": "在瓦尼科羅的珊瑚礁下，沉著一段早已消逝的航行記憶。尼摩船長的講述，為海底的風景增添了歷史的分量。",
+    "zh-CN": "在瓦尼科罗的珊瑚礁下，沉着一段早已消逝的航行记忆。尼摩船长的讲述，为海底的风景增添了历史的分量。"
+   },
+   "point": {
+    "ko": "실제 탐험사의 비극이 소설 속 항해와 겹치는 순간을 지도와 함께 떠올려 보세요.",
+    "en": "With the map beside you, recall the moment when a real tragedy of exploration meets this fictional voyage.",
+    "ja": "実際の探検史の悲劇が小説の航海と重なる瞬間を、地図とともに思い浮かべてみてください。",
+    "zh-TW": "對照地圖，想像真實探險史的悲劇與小說航程重疊的瞬間。",
+    "zh-CN": "对照地图，想象真实探险史的悲剧与小说航程重叠的瞬间。"
+   },
+   "place": "vanikoro",
+   "also": [],
+   "cast": [
+    "aro",
+    "nem"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[192.17, 32.3], [198, 18], [196, 5], [215, -5], [222, -14], [213, -20], [195, -18.5], [187, -12], [172, -15.5], [168, -12.6], [167.1, -12.0]]
+    }
+   ],
+   "near": 30
+  },
+  {
+   "n": 6,
+   "ref": {
+    "ko": "1부 제20–21장",
+    "en": "Part 1, Ch. 20–21",
+    "ja": "第1部 第20–21章",
+    "zh-TW": "第一部 第20–21章",
+    "zh-CN": "第一部 第20–21章"
+   },
+   "clock": {
+    "ko": "1868년 1월 4일부터",
+    "en": "From January 4, 1868",
+    "ja": "1868年1月4日から",
+    "zh-TW": "1868年1月4日起",
+    "zh-CN": "1868年1月4日起"
+   },
+   "title": {
+    "ko": "오랜만의 육지",
+    "en": "Land at Last",
+    "ja": "久しぶりの陸地",
+    "zh-TW": "久違的陸地",
+    "zh-CN": "久违的陆地"
+   },
+   "text": {
+    "ko": "얕은 해협에서 노틸러스호가 멈추고, 일행은 오랜만에 육지의 공기를 맛봅니다.",
+    "en": "The Nautilus is stopped in a shallow strait, and the party tastes the air of land again.",
+    "ja": "浅い海峡でノーチラス号が止まり、一行は久しぶりに陸の空気を味わいます。",
+    "zh-TW": "鸚鵡螺號在淺水海峽中停下，一行人久違地嘗到陸地的空氣。",
+    "zh-CN": "鹦鹉螺号在浅水海峡中停下，一行人久违地尝到陆地的空气。"
+   },
+   "narr": {
+    "ko": "토러스 해협의 얕은 물에서 배가 멈추자, 육지는 손 닿을 듯 가까워집니다. 네드 랜드의 눈빛에는 바다 밑 생활과는 다른 자유에 대한 그리움이 번집니다.",
+    "en": "When the vessel stops in the shallow waters of the Torres Strait, land feels close enough to touch. In Ned Land’s eyes spreads a longing for a freedom unlike life beneath the sea.",
+    "ja": "トレス海峡の浅い水で船が止まると、陸地は手の届くほど近く感じられます。ネッド・ランドの目には、海底の暮らしとは違う自由への憧れが広がります。",
+    "zh-TW": "當船停在托雷斯海峽的淺水之中，陸地近得彷彿伸手可及。尼德·蘭的眼中，蔓延著對另一種自由的嚮往，不同於海底的生活。",
+    "zh-CN": "当船停在托雷斯海峡的浅水之中，陆地近得仿佛伸手可及。尼德·兰的眼中，蔓延着对另一种自由的向往，不同于海底的生活。"
+   },
+   "point": {
+    "ko": "육지가 가까울수록 인물들의 마음이 어떻게 갈라지는지 조용히 살펴보세요.",
+    "en": "Quietly watch how their hearts divide as land comes nearer.",
+    "ja": "陸地が近づくほど、人物たちの心がどう分かれていくのか静かに見つめてみてください。",
+    "zh-TW": "靜靜觀察：陸地愈近，人物的心如何愈加分歧。",
+    "zh-CN": "静静观察：陆地愈近，人物的心如何愈加分歧。"
+   },
+   "place": "torres",
+   "also": [],
+   "cast": [
+    "aro",
+    "con",
+    "ned",
+    "nem"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[167.1, -12.0], [165, -12.6], [160, -13], [152, -13.5], [146, -11.5], [143.9, -9.9], [142.9, -10.35], [142.2, -10.5]]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "ref": {
+    "ko": "1부 제24장",
+    "en": "Part 1, Ch. 24",
+    "ja": "第1部 第24章",
+    "zh-TW": "第一部 第24章",
+    "zh-CN": "第一部 第24章"
+   },
+   "clock": {
+    "ko": "1868년 1월 19일",
+    "en": "January 19, 1868",
+    "ja": "1868年1月19日",
+    "zh-TW": "1868年1月19日",
+    "zh-CN": "1868年1月19日"
+   },
+   "title": {
+    "ko": "산호 숲의 고요",
+    "en": "Silence in the Coral",
+    "ja": "珊瑚の森の静けさ",
+    "zh-TW": "珊瑚林的寂靜",
+    "zh-CN": "珊瑚林的寂静"
+   },
+   "text": {
+    "ko": "일행은 산호로 이루어진 해저를 걸으며 조용한 의식의 분위기에 잠깁니다.",
+    "en": "Walking a seabed made of coral, the party is drawn into the hush of a quiet ceremony.",
+    "ja": "一行は珊瑚でできた海底を歩き、静かな儀式の空気に包まれます。",
+    "zh-TW": "一行人走在珊瑚構成的海底，沉浸於靜默儀式的氣氛中。",
+    "zh-CN": "一行人走在珊瑚构成的海底，沉浸于静默仪式的气氛中。"
+   },
+   "narr": {
+    "ko": "산호의 가지 사이로 흐르는 고요는 바다 밑에도 기억을 간직하는 자리가 있음을 느끼게 합니다. 아로낙스는 말없이 그 풍경의 엄숙함을 받아들입니다.",
+    "en": "The quiet flowing among the branches of coral suggests that even beneath the sea there are places that keep memories. Aronnax silently takes in the solemnity of that scene.",
+    "ja": "珊瑚の枝の間を流れる静けさは、海の下にも記憶を宿す場所があることを感じさせます。アロナックスは黙ってその風景の厳かさを受け入れます。",
+    "zh-TW": "在珊瑚枝條之間流動的寂靜，讓人感到海面之下也有保存記憶的地方。阿羅納克斯默默地接受了那片風景的莊嚴。",
+    "zh-CN": "在珊瑚枝条之间流动的寂静，让人感到海面之下也有保存记忆的地方。阿罗纳克斯默默地接受了那片风景的庄严。"
+   },
+   "point": {
+    "ko": "화려한 해저 묘사 뒤에 남는 애도의 분위기를 서두르지 말고 느껴 보세요.",
+    "en": "Without hurrying, feel the air of mourning that lingers behind the brilliant seascape.",
+    "ja": "華やかな海底描写の後に残る哀悼の気配を、急がずに感じてみてください。",
+    "zh-TW": "別急，慢慢感受絢麗海底描寫之後留下的哀悼氣息。",
+    "zh-CN": "别急，慢慢感受绚丽海底描写之后留下的哀悼气息。"
+   },
+   "place": "coral",
+   "also": [],
+   "cast": [
+    "aro",
+    "con",
+    "ned",
+    "nem"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[142.2, -10.5], [140, -10.3], [133, -9.6], [127, -11.5], [118, -13.5], [105, -15]]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "ref": {
+    "ko": "2부 제3장",
+    "en": "Part 2, Ch. 3",
+    "ja": "第2部 第3章",
+    "zh-TW": "第二部 第3章",
+    "zh-CN": "第二部 第3章"
+   },
+   "clock": {
+    "ko": "1868년 1월 말",
+    "en": "Late January 1868",
+    "ja": "1868年 1月末",
+    "zh-TW": "1868年1月底",
+    "zh-CN": "1868年1月底"
+   },
+   "title": {
+    "ko": "진주와 잠수부",
+    "en": "The Pearl and the Diver",
+    "ja": "真珠と潜水夫",
+    "zh-TW": "珍珠與潛水人",
+    "zh-CN": "珍珠与潜水人"
+   },
+   "text": {
+    "ko": "실론 부근 진주잡이 바다에서 일행이 거대한 진주와 잠수부의 위험한 일을 마주합니다.",
+    "en": "In the pearl waters off Ceylon, the party faces an immense pearl and a diver’s dangerous work.",
+    "ja": "セイロン近くの真珠採りの海で、一行は巨大な真珠と潜水夫の危険な仕事に向き合います。",
+    "zh-TW": "在錫蘭附近的採珠海域，一行人見到巨大的珍珠，也見到潛水人的危險工作。",
+    "zh-CN": "在锡兰附近的采珠海域，一行人见到巨大的珍珠，也见到潜水人的危险工作。"
+   },
+   "narr": {
+    "ko": "진주조개가 모인 해저에서 한 잠수부의 목숨 건 노동이 조용히 이어집니다. 네모 선장의 행동은 바다의 보물을 대하는 그의 태도를 또렷이 보여 줍니다.",
+    "en": "On the seabed where pearl oysters gather, a diver’s perilous labor quietly goes on. Captain Nemo’s actions clearly reveal his attitude toward the treasures of the sea.",
+    "ja": "真珠貝の集まる海底で、ひとりの潜水夫の命がけの労働が静かに続いています。ネモ船長の行動は、海の宝に対する彼の態度をはっきりと示します。",
+    "zh-TW": "在珍珠貝聚集的海底，一名潛水員冒著生命危險的工作靜靜地進行著。尼摩船長的舉動，清楚地顯露了他對待海洋寶藏的態度。",
+    "zh-CN": "在珍珠贝聚集的海底，一名潜水员冒着生命危险的工作静静地进行着。尼摩船长的举动，清楚地显露了他对待海洋宝藏的态度。"
+   },
+   "point": {
+    "ko": "보물의 가치와 사람의 목숨을 나란히 놓는 장면의 무게를 생각해 보세요.",
+    "en": "Consider the weight of a scene that sets a treasure’s value beside a human life.",
+    "ja": "宝の価値と人の命を並べて置く場面の重さを考えてみてください。",
+    "zh-TW": "想想這個場景的分量：寶物的價值與人的性命並置在一起。",
+    "zh-CN": "想想这个场景的分量：宝物的价值与人的性命并置在一起。"
+   },
+   "place": "mannar",
+   "also": [],
+   "cast": [
+    "aro",
+    "con",
+    "ned",
+    "nem"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[105, -15], [97, -13], [90, -3], [86, 3], [82.3, 4.8], [78.8, 6.6], [79, 8.3], [79.5, 9.0]]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "ref": {
+    "ko": "2부 제4–5장",
+    "en": "Part 2, Ch. 4–5",
+    "ja": "第2部 第4–5章",
+    "zh-TW": "第二部 第4–5章",
+    "zh-CN": "第二部 第4–5章"
+   },
+   "clock": {
+    "ko": "1868년 2월 11일",
+    "en": "February 11, 1868",
+    "ja": "1868年2月11日",
+    "zh-TW": "1868年2月11日",
+    "zh-CN": "1868年2月11日"
+   },
+   "title": {
+    "ko": "지도에 없는 길",
+    "en": "A Passage on No Map",
+    "ja": "地図にない道",
+    "zh-TW": "地圖上沒有的路",
+    "zh-CN": "地图上没有的路"
+   },
+   "text": {
+    "ko": "노틸러스호가 지도를 벗어난 해저 통로를 지나 또 다른 바다를 향해 나아갑니다.",
+    "en": "The Nautilus takes an undersea passage found on no chart and heads for another sea.",
+    "ja": "ノーチラス号は地図を離れた海底の通路を抜け、もうひとつの海へ進みます。",
+    "zh-TW": "鸚鵡螺號穿過地圖之外的海底通道，駛向另一片海。",
+    "zh-CN": "鹦鹉螺号穿过地图之外的海底通道，驶向另一片海。"
+   },
+   "narr": {
+    "ko": "지도에 없는 해저 통로로 들어서자, 배는 대륙 아래의 어둠을 조용히 가로지릅니다. 아로낙스의 상식은 네모 선장이 아는 바다 앞에서 다시 흔들립니다.",
+    "en": "As the vessel enters an underwater passage found on no map, it quietly crosses the darkness beneath a continent. Aronnax’s common sense is shaken once more before the sea as Captain Nemo knows it.",
+    "ja": "地図にない海底の通路へ入ると、船は大陸の下の闇を静かに横切ります。アロナックスの常識は、ネモ船長の知る海の前で再び揺らぎます。",
+    "zh-TW": "當船駛入地圖上不存在的海底通道，它靜靜地穿越了大陸之下的黑暗。在尼摩船長所認識的大海面前，阿羅納克斯的常識再次動搖。",
+    "zh-CN": "当船驶入地图上不存在的海底通道，它静静地穿越了大陆之下的黑暗。在尼摩船长所认识的大海面前，阿罗纳克斯的常识再次动摇。"
+   },
+   "point": {
+    "ko": "실제 지리와 상상의 통로가 만나는 지점에서 베른의 발명 같은 상상력을 즐겨 보세요.",
+    "en": "Where real geography meets an imagined passage, enjoy a fancy that feels like one of Verne’s inventions.",
+    "ja": "実際の地理と想像の通路が出会うところで、発明のようなヴェルヌの想像力を楽しんでみてください。",
+    "zh-TW": "在真實地理與想像通道交會之處，欣賞凡爾納宛如發明般的想像力。",
+    "zh-CN": "在真实地理与想象通道交会之处，欣赏凡尔纳宛如发明般的想象力。"
+   },
+   "place": "tunnel",
+   "also": [],
+   "cast": [
+    "aro",
+    "nem"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[79, 8.3], [77, 7.2], [72, 10], [64, 18], [60.5, 23], [61, 20], [55, 15], [48, 12.6], [44, 11.9], [43.3, 12.6], [41.5, 15], [38.5, 20], [35.5, 25.5], [33.6, 28], [32.7, 29.5]]
+    },
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[32.6, 29.7], [32.45, 30.3], [32.5, 31.2]]
+    }
+   ],
+   "near": 22
+  },
+  {
+   "n": 10,
+   "ref": {
+    "ko": "2부 제8장",
+    "en": "Part 2, Ch. 8",
+    "ja": "第2部 第8章",
+    "zh-TW": "第二部 第8章",
+    "zh-CN": "第二部 第8章"
+   },
+   "clock": {
+    "ko": "1868년 2월 18일 밤",
+    "en": "Night, February 18, 1868",
+    "ja": "1868年2月18日の夜",
+    "zh-TW": "1868年2月18日夜",
+    "zh-CN": "1868年2月18日夜"
+   },
+   "title": {
+    "ko": "가라앉은 함대",
+    "en": "The Sunken Fleet",
+    "ja": "沈んだ艦隊",
+    "zh-TW": "沉沒的艦隊",
+    "zh-CN": "沉没的舰队"
+   },
+   "text": {
+    "ko": "비고만 해저에서 아로낙스가 오래전 가라앉은 함대의 흔적을 바라봅니다.",
+    "en": "On the floor of Vigo Bay, Aronnax looks out at what remains of a fleet sunk long ago.",
+    "ja": "ビーゴ湾の海底で、アロナックスは遠い昔に沈んだ艦隊の跡を見つめます。",
+    "zh-TW": "在維哥灣海底，阿羅納克斯望見許久以前沉沒的艦隊遺跡。",
+    "zh-CN": "在维哥湾海底，阿罗纳克斯望见许久以前沉没的舰队遗迹。"
+   },
+   "narr": {
+    "ko": "비고만의 해저에 누운 옛 배들은 제국의 야망이 물속에 가라앉은 모습을 보여 줍니다. 네모 선장의 목소리에는 바다를 대하는 또 다른 이유가 스며 있습니다.",
+    "en": "The old ships lying on the floor of Vigo Bay show imperial ambition sunk beneath the water. In Captain Nemo’s voice there is another reason for his life upon the sea.",
+    "ja": "ビーゴ湾の海底に横たわる古い船々は、帝国の野望が水の中に沈んだ姿を見せます。ネモ船長の声には、海に生きるもうひとつの理由がにじんでいます。",
+    "zh-TW": "躺在維哥灣海底的古船，展現了沉入水中的帝國野心。尼摩船長的聲音裡，透著他生活於大海的另一個理由。",
+    "zh-CN": "躺在维哥湾海底的古船，展现了沉入水中的帝国野心。尼摩船长的声音里，透着他生活于大海的另一个理由。"
+   },
+   "point": {
+    "ko": "보물보다 역사와 분노가 먼저 읽히는 대목에서 네모 선장의 얼굴을 떠올려 보세요.",
+    "en": "Picture Nemo’s face where history and anger are read before treasure.",
+    "ja": "財宝よりも歴史と怒りが先に読み取れるくだりで、ネモ船長の顔を思い浮かべてみてください。",
+    "zh-TW": "在先讀到歷史與憤怒、而非寶藏的段落，想像尼摩船長的神情。",
+    "zh-CN": "在先读到历史与愤怒、而非宝藏的段落，想象尼摩船长的神情。"
+   },
+   "place": "vigo",
+   "also": [],
+   "cast": [
+    "aro",
+    "nem"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[32.5, 31.9], [28, 33.5], [23, 35.5], [18, 36], [11.2, 37.6], [6, 38], [-2, 36.1], [-5.6, 35.95], [-9.5, 36.3], [-10, 39.5], [-9.3, 42.05]]
+    }
+   ],
+   "near": 24
+  },
+  {
+   "n": 11,
+   "ref": {
+    "ko": "2부 제9장",
+    "en": "Part 2, Ch. 9",
+    "ja": "第2部 第9章",
+    "zh-TW": "第二部 第9章",
+    "zh-CN": "第二部 第9章"
+   },
+   "clock": {
+    "ko": "1868년 2월 19일 밤",
+    "en": "Night, February 19, 1868",
+    "ja": "1868年2月19日の夜",
+    "zh-TW": "1868年2月19日夜",
+    "zh-CN": "1868年2月19日夜"
+   },
+   "title": {
+    "ko": "전설의 폐허",
+    "en": "Ruins of Legend",
+    "ja": "伝説の廃墟",
+    "zh-TW": "傳說的廢墟",
+    "zh-CN": "传说的废墟"
+   },
+   "text": {
+    "ko": "아로낙스는 네모 선장을 따라 전설 속 사라진 대륙으로 여겨지는 해저의 폐허를 걷습니다.",
+    "en": "Following Captain Nemo, Aronnax walks undersea ruins taken for a vanished continent of legend.",
+    "ja": "アロナックスはネモ船長に従い、伝説の消えた大陸とされる海底の廃墟を歩きます。",
+    "zh-TW": "阿羅納克斯跟隨尼摩船長，走過被視為傳說中消失大陸的海底廢墟。",
+    "zh-CN": "阿罗纳克斯跟随尼摩船长，走过被视为传说中消失大陆的海底废墟。"
+   },
+   "narr": {
+    "ko": "해저 화산의 빛 아래 드러난 폐허는 잃어버린 문명에 대한 오랜 상상을 깨웁니다. 아로낙스는 신화와 지질학 사이에서 숨을 죽인 채 그 풍경을 바라봅니다.",
+    "en": "Ruins revealed beneath the light of submarine volcanoes awaken an old imagining of a lost civilization. Between myth and geology, Aronnax holds his breath and gazes at the scene.",
+    "ja": "海底火山の光の下に現れた廃墟は、失われた文明への古い想像を呼び覚まします。神話と地質学の間で、アロナックスは息を潜めてその風景を見つめます。",
+    "zh-TW": "在海底火山光芒下顯露的廢墟，喚醒了人們對失落文明的古老想像。在神話與地質學之間，阿羅納克斯屏住呼吸凝望著那片風景。",
+    "zh-CN": "在海底火山光芒下显露的废墟，唤醒了人们对失落文明的古老想象。在神话与地质学之间，阿罗纳克斯屏住呼吸凝望着那片风景。"
+   },
+   "point": {
+    "ko": "전설을 눈앞의 풍경으로 바꾸는 베른의 서술이 어디까지 과학이고 어디부터 꿈인지 가늠해 보세요.",
+    "en": "Verne turns legend into a view before our eyes. Gauge where science ends and dream begins.",
+    "ja": "伝説を目の前の風景に変えるヴェルヌの語りの、どこまでが科学でどこからが夢なのか確かめてみてください。",
+    "zh-TW": "凡爾納把傳說化為眼前風景，試著衡量哪裡是科學、哪裡開始是夢。",
+    "zh-CN": "凡尔纳把传说化为眼前风景，试着衡量哪里是科学、哪里开始是梦。"
+   },
+   "place": "atlantis",
+   "also": [],
+   "cast": [
+    "aro",
+    "nem"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-9.3, 42.05], [-12, 40], [-15, 36], [-16.1, 34]]
+    },
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[-16.1, 34], [-16.2, 33.7], [-16.28, 33.37]]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "ref": {
+    "ko": "2부 제13–14장",
+    "en": "Part 2, Ch. 13–14",
+    "ja": "第2部 第13–14章",
+    "zh-TW": "第二部 第13–14章",
+    "zh-CN": "第二部 第13–14章"
+   },
+   "clock": {
+    "ko": "1868년 3월 21일",
+    "en": "March 21, 1868",
+    "ja": "1868年3月21日",
+    "zh-TW": "1868年3月21日",
+    "zh-CN": "1868年3月21日"
+   },
+   "title": {
+    "ko": "마지막 빈칸",
+    "en": "The Last Blank",
+    "ja": "最後の空白",
+    "zh-TW": "最後的空白",
+    "zh-CN": "最后的空白"
+   },
+   "text": {
+    "ko": "얼음 장벽을 지난 노틸러스호가 지도 끝의 극지를 향해 나아갑니다.",
+    "en": "Past the barrier of ice, the Nautilus makes for the pole at the edge of the map.",
+    "ja": "氷の壁を越えたノーチラス号は、地図の果ての極地へ進みます。",
+    "zh-TW": "越過冰障的鸚鵡螺號，駛向地圖盡頭的極地。",
+    "zh-CN": "越过冰障的鹦鹉螺号，驶向地图尽头的极地。"
+   },
+   "narr": {
+    "ko": "얼음 아래의 긴 어둠을 지나자, 세상의 끝이라 여겨지던 극지가 눈앞에 열립니다. 네모 선장의 항해는 이제 지도에 남은 마지막 빈칸을 향해 나아갑니다.",
+    "en": "After passing through the long darkness beneath the ice, the polar region once thought to be the end of the world opens before them. Captain Nemo’s voyage now moves toward the last blank left on the map.",
+    "ja": "氷の下の長い闇を過ぎると、世界の果てと思われていた極地が目の前に開けます。ネモ船長の航海は今や、地図に残された最後の空白へ向かいます。",
+    "zh-TW": "穿過冰層之下漫長的黑暗後，曾被視為世界盡頭的極地在眼前展開。尼摩船長的航行，如今朝著地圖上最後一處空白前進。",
+    "zh-CN": "穿过冰层之下漫长的黑暗后，曾被视为世界尽头的极地在眼前展开。尼摩船长的航行，如今朝着地图上最后一处空白前进。"
+   },
+   "point": {
+    "ko": "극지를 향한 집념이 탐험의 낭만인지 고독의 완성인지, 장면의 고요 속에서 생각해 보세요.",
+    "en": "In the stillness, ask whether this will toward the pole is the romance of exploration or solitude made complete.",
+    "ja": "極地への執念は探検のロマンなのか、孤独の完成なのか。場面の静けさの中で考えてみてください。",
+    "zh-TW": "在場景的寂靜中想一想：對極地的執念，是探險的浪漫，還是孤獨的完成？",
+    "zh-CN": "在场景的寂静中想一想：对极地的执念，是探险的浪漫，还是孤独的完成？"
+   },
+   "place": "pole",
+   "also": [],
+   "cast": [
+    "aro",
+    "con",
+    "nem"
+   ],
+   "path": [
+    {
+     "mode": "sea",
+     "tier": "inferred",
+     "pts": [[-16.3, 33.2], [-24, 27], [-36, 10], [-31, -5], [-36, -25], [-44, -42], [-50, -53], [-55, -60]]
+    },
+    {
+     "mode": "imagined",
+     "tier": "imagined",
+     "pts": [[-55, -60], [-54, -68], [-53, -76], [-52, -83], [-50, -89.5]]
+    }
+   ],
+   "near": 32
+  }
+ ]
+}

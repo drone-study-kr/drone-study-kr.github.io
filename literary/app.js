@@ -2,7 +2,7 @@
    스포일러: 아직 열지 않은 장면의 제목·장소·인물은 화면(숨은 요소와 읽어 주기 글 포함)에 넣지 않는다. 눈금은 점으로만 둔다 */
 (function(w,d){
 'use strict';
-var $=function(s){ return d.querySelector(s); }, root=d.documentElement, Q=new URLSearchParams(location.search), CLEAN=Q.get('clean')==='1', V='?v=2';
+var $=function(s){ return d.querySelector(s); }, root=d.documentElement, Q=new URLSearchParams(location.search), CLEAN=Q.get('clean')==='1', V='?v=3';
 var LANGS=[['ko','한국어'],['en','English'],['ja','日本語'],['zh-TW','繁體'],['zh-CN','简体']], KEY='literary_atlas_v1';
 var UI={},IDS=[],BOOKS={},bk=null,E=null,at=0,max=0,view=null,ask=0,playing=false,playT=0,night=false,sleepAt=0,asleep=false,idleT=0,gear=null,note=null;
 var S={book:'odyssey',read:{},bright:30,timer:30,onward:false,auto:true,size:100,mute:false}; try{ Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
@@ -60,10 +60,12 @@ function dwell(){ clearTimeout(playT); if(!playing||night) return; if(at>=bk.sce
 function play(){ playing=true; if(!S.mute&&!heard()) sound(true); dwell(); bar(); } function stop(){ playing=false; clearTimeout(playT); bar(); }
 
 /* ── 밤의 서재 ── */
-var capI=0,capT=0,capK=-1;
-function lines(k){ var s=sc(k); return [L(s.title)].concat(L(s.text).match(/[^.。!?]+[.。!?]+[”"」]?\s*/g)||[L(s.text)]); }
-function caption(now){ clearTimeout(capT); if(!night||asleep) return; var e=$('#cap'),k=E?E.nightAt().k:at; if(k!==capK){ capK=k; capI=0; } var a=lines(k); if(now) e.textContent=a[capI%a.length]; else{ e.classList.remove('on'); }
-  capT=setTimeout(function(){ if(!now){ var b=lines(E?E.nightAt().k:at); e.textContent=b[capI%b.length]; } e.classList.add('on'); capT=setTimeout(function(){ capI=(capI+1)%(a.length+1); if(capI===a.length){ e.classList.remove('on'); capT=setTimeout(function(){ capI=0; caption(); },14000); } else caption(); },15000); },now?60:4300); }
+var capI=0,capT=0,capK=-1,capEnd=false,capWait=90;   /* capWait: 글이 흐르지 않을 때(잠듦, 글 없음) 그래도 떠나는 시간(초) */
+/* 밤에 읽는 글: 제목 → 내레이션 → 감상 포인트. 내레이션이 없는 책은 줄거리를 읽는다 */
+function cut(o){ return L(o).match(/[^.。!?！？]+[.。!?！？]+[”"」]?\s*/g)||[L(o)]; }
+function lines(k){ var s=sc(k); return [L(s.title)].concat(cut(s.narr||s.text),s.point?cut(s.point).map(function(x,i){ return i?x:T('point')+' · '+x; }):[]); }
+function caption(now){ clearTimeout(capT); if(!night||asleep) return; var e=$('#cap'),k=E?E.nightAt().k:at; if(k!==capK){ capK=k; capI=0; capEnd=false; } var a=lines(k); if(now) e.textContent=a[capI%a.length]; else{ e.classList.remove('on'); }
+  capT=setTimeout(function(){ if(!now){ var b=lines(E?E.nightAt().k:at); e.textContent=b[capI%b.length]; } e.classList.add('on'); capT=setTimeout(function(){ capI=(capI+1)%(a.length+1); if(capI===a.length){ capEnd=true; e.classList.remove('on'); capT=setTimeout(function(){ capI=0; caption(); },14000); } else caption(); },15000); },now?60:4300); }
 function dark(){ $('#dim').style.opacity=night?(asleep?.97:1-S.bright/100):0; }
 function setNight(on){
   if(night===on) return; night=on; asleep=false; root.classList.toggle('night',on); root.classList.remove('asleep','idle'); $('#dim').style.transitionDuration=on?'6s':'2.5s'; stop(); ask=0; view=null;
@@ -133,11 +135,11 @@ Promise.all([json('ui.json'),json('index.json')]).then(function(a){ UI=a[0]; IDS
   if(E){ E.onslow=function(){ if(!slowed){ slowed=1; layout(); } };
     E.onopen=function(){ labels(); };
     /* 밤의 여행: 읽은 장면을 차례로 돌고, 끝나면 처음으로. '새 장면도 열기'를 켠 때만 더 나아간다 */
-    E.onnight=function(N){ if(N.hold<10) return; if(N.k<at) E.nightGo(N.k+1); else if(S.onward&&at<bk.scenes.length-1) open(at+1); else if(at>0) E.nightGo(0); else N.hold=0; capK=-1; caption(); }; }
+    E.onnight=function(N){ if(N.hold<(capEnd?6:capWait)) return;   /* 글을 다 읽은 뒤에 떠난다 */ if(N.k<at) E.nightGo(N.k+1); else if(S.onward&&at<bk.scenes.length-1) open(at+1); else if(at>0) E.nightGo(0); else N.hold=0; capK=-1; caption(); }; }
   if(!CLEAN){ gear=w.USN_GEAR({host:$('#stage'),panel:box,find:true,outside:true}); gear.show(); if(w.USN_NOTE){ note=w.USN_NOTE($('#stage')); note.el.style.transition='none'; } }
   if(w.UsanLogoLive) w.UsanLogoLive.mount($('.usn-umb'),{bare:true,once:'literary-atlas'}); $('.usn-wm').style.fontSize='12px';
   var id=Q.get('book'); id=BOOKS[id]?id:BOOKS[S.book]?S.book:IDS[0]; var n=parseInt(Q.get('scene'),10);
   return read(id,{scene:n>0?n-1:null,instant:CLEAN}).then(function(){ layout(); if(E) E.start(); if(d.fonts&&d.fonts.ready) d.fonts.ready.then(function(){ if(E) E.stamp++; layout(); if(note) setTimeout(function(){ note.el.style.transition=''; },400); }); root.classList.add('ready'); });
 }).catch(function(e){ if(UI.fail) msg('fail'); console.error(e); });
-w.LITERARY={get engine(){ return E; },get state(){ return {book:bk&&bk.id,at:at,max:max,ask:ask,night:night,playing:playing,heard:heard()}; },gain:function(){ return A.g?A.g.gain.value:0; },open:function(i,o){ open(i,o); },read:read,night:setNight,lang:function(l){ root.lang=l; all(); },S:S};
+w.LITERARY={get engine(){ return E; },get state(){ return {book:bk&&bk.id,at:at,max:max,ask:ask,night:night,playing:playing,heard:heard()}; },gain:function(){ return A.g?A.g.gain.value:0; },open:function(i,o){ open(i,o); },read:read,night:setNight,lang:function(l){ root.lang=l; all(); },lines:lines,wait:function(x){ capWait=x; },S:S};
 })(window,document);

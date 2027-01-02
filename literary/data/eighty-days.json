@@ -39,6 +39,13 @@
   "zh-TW": "日期均依小說所寫。",
   "zh-CN": "日期均依小说所写。"
  },
+ "models": {
+  "work": "eighty-days",
+  "scenes": {
+   "10": "steamer",
+   "11": "loco"
+  }
+ },
  "cast": {
   "fog": {
    "name": {
@@ -528,6 +535,20 @@
     "zh-TW": "福格在牌桌上押下兩萬英鎊，賭自己八十天能環繞世界。當天早上才受僱的路路通，傍晚已經坐在火車上。",
     "zh-CN": "福格在牌桌上押下两万英镑，赌自己八十天能环绕世界。当天早上才受雇的路路通，傍晚已经坐在火车上。"
    },
+   "narr": {
+    "ko": "시계처럼 정확하던 포그의 하루에, 세계를 한 바퀴 돌겠다는 약속이 조용히 들어섭니다. 작은 가방 하나와 흔들림 없는 표정으로 긴 여정이 시작됩니다.",
+    "en": "Into Phileas Fogg’s clockwork day comes a quiet promise to circle the world. With one small bag and an unshaken expression, the long journey begins.",
+    "ja": "時計のように正確だったフォッグの一日に、世界を一周するという約束が静かに入り込みます。小さな鞄ひとつと揺るがない表情で、長い旅が始まります。",
+    "zh-TW": "在福格如時鐘般精準的日常裡，悄悄走進了一個環遊世界的約定。帶著一只小包和毫不動搖的神情，漫長的旅程就此開始。",
+    "zh-CN": "在福格如时钟般精准的日常里，悄悄走进了一个环游世界的约定。带着一只小包和毫不动摇的神情，漫长的旅程就此开始。"
+   },
+   "point": {
+    "ko": "포그의 침착함이 용기인지 습관인지, 출발 장면의 짧은 대화에서 천천히 가늠해 보세요.",
+    "en": "Is Fogg’s calm courage or habit? Weigh it slowly in the short exchanges at the departure.",
+    "ja": "フォッグの落ち着きは勇気なのか習慣なのか、出発の場面の短い会話からゆっくり探ってみてください。",
+    "zh-TW": "福格的沉著是勇氣還是習慣？請從出發場景的簡短對話中慢慢衡量。",
+    "zh-CN": "福格的沉着是勇气还是习惯？请从出发场景的简短对话中慢慢衡量。"
+   },
    "place": "london",
    "also": [],
    "cast": [
@@ -565,6 +586,20 @@
     "ja": "モンゴリア号が定刻に入港します。銀行強盗を追うフィックス刑事は、旅券に印をもらいに来た紳士を犯人だと思い込みます。",
     "zh-TW": "「蒙古號」準時進港。追查銀行劫案的偵探菲克斯，認定前來在護照上蓋章的紳士就是罪犯。",
     "zh-CN": "“蒙古号”准时进港。追查银行劫案的侦探菲克斯，认定前来在护照上盖章的绅士就是罪犯。"
+   },
+   "narr": {
+    "ko": "수에즈의 부두에서 포그는 여권에 도장을 받는 일조차 일정표의 한 칸처럼 처리합니다. 그러나 그를 바라보는 또 하나의 시선은 이 여행을 전혀 다르게 읽고 있습니다.",
+    "en": "On the quay at Suez, Fogg treats even a passport stamp as one more box on his timetable. Yet another pair of eyes watching him reads this journey in an entirely different way.",
+    "ja": "スエズの埠頭で、フォッグは旅券への押印さえ時刻表の一コマのように処理します。しかし彼を見つめるもうひとつの視線は、この旅をまったく違ったふうに読んでいます。",
+    "zh-TW": "在蘇伊士的碼頭上，福格連護照蓋章都當作時刻表上的一個格子來處理。然而，另一道注視著他的目光，卻以截然不同的方式解讀這趟旅行。",
+    "zh-CN": "在苏伊士的码头上，福格连护照盖章都当作时刻表上的一个格子来处理。然而，另一道注视着他的目光，却以截然不同的方式解读这趟旅行。"
+   },
+   "point": {
+    "ko": "같은 부두를 여행자와 추적자가 다르게 바라보는 구도를 눈여겨보세요.",
+    "en": "Notice how traveler and pursuer look at the same quay with different eyes.",
+    "ja": "同じ埠頭を旅人と追跡者が違う目で見つめる構図に注目してみてください。",
+    "zh-TW": "留意旅人與追蹤者如何以不同的眼光看同一座碼頭。",
+    "zh-CN": "留意旅人与追踪者如何以不同的眼光看同一座码头。"
    },
    "place": "suez",
    "also": [
@@ -623,6 +658,20 @@
     "zh-TW": "輪船一路順風，比預定早到兩天。穿鞋走進寺廟的路路通丟了鞋，光著腳跑上火車。",
     "zh-CN": "轮船一路顺风，比预定早到两天。穿鞋走进寺庙的路路通丢了鞋，光着脚跑上火车。"
    },
+   "narr": {
+    "ko": "봄베이의 거리와 사원은 파스파르투의 호기심을 한꺼번에 끌어당깁니다. 주인이 시간표를 지키는 동안, 하인의 발걸음은 도시의 소란 속으로 조금씩 새어 나갑니다.",
+    "en": "The streets and temples of Bombay draw Passepartout’s curiosity all at once. While his master keeps to the timetable, the servant’s steps slip little by little into the city’s bustle.",
+    "ja": "ボンベイの街と寺院は、パスパルトゥーの好奇心を一度に引きつけます。主人が時刻表を守るあいだ、従者の足取りは少しずつ都市の喧騒へと漏れ出していきます。",
+    "zh-TW": "孟買的街道與寺廟一下子吸引了路路通的好奇心。當主人守著時刻表時，僕人的腳步卻一點點溜進了城市的喧鬧之中。",
+    "zh-CN": "孟买的街道与寺庙一下子吸引了路路通的好奇心。当主人守着时刻表时，仆人的脚步却一点点溜进了城市的喧闹之中。"
+   },
+   "point": {
+    "ko": "포그의 절제와 파스파르투의 호기심이 만드는 가벼운 대비를 즐겨 보세요.",
+    "en": "Enjoy the light contrast between Fogg’s restraint and Passepartout’s curiosity.",
+    "ja": "フォッグの節制とパスパルトゥーの好奇心がつくる軽やかな対比を楽しんでみてください。",
+    "zh-TW": "欣賞福格的節制與路路通的好奇形成的輕快對比。",
+    "zh-CN": "欣赏福格的节制与路路通的好奇形成的轻快对比。"
+   },
    "place": "bombay",
    "also": [
     "aden"
@@ -674,6 +723,20 @@
     "ja": "コルビーで線路が途切れると、フォッグは象を買います。一行は夜の寺院で、火葬の炎に投じられるところだったアウダを救い出します。",
     "zh-TW": "鐵軌在科爾比中斷，福格買下一頭大象。一行人在夜晚的神廟裡，救出了險些被投入葬火的艾娥達。",
     "zh-CN": "铁轨在科尔比中断，福格买下一头大象。一行人在夜晚的神庙里，救出了险些被投入葬火的艾娥达。"
+   },
+   "narr": {
+    "ko": "코끼리의 느린 걸음으로 숲을 건너던 일행 앞에, 외면하기 어려운 행렬이 나타납니다. 일정보다 사람의 목숨을 먼저 놓는 순간, 여행의 표정이 달라집니다.",
+    "en": "As the party crosses the forest at an elephant’s slow pace, a procession appears that they cannot simply pass by. In the moment they place a human life before the timetable, the journey’s expression changes.",
+    "ja": "象のゆっくりした歩みで森を渡る一行の前に、見過ごすことのできない行列が現れます。時刻表より人の命を先に置く瞬間、旅の表情が変わります。",
+    "zh-TW": "一行人騎著大象緩緩穿越森林時，前方出現了一支難以視而不見的隊伍。當他們把人的性命放在時刻表之前，旅程的神情也隨之改變。",
+    "zh-CN": "一行人骑着大象缓缓穿越森林时，前方出现了一支难以视而不见的队伍。当他们把人的性命放在时刻表之前，旅程的神情也随之改变。"
+   },
+   "point": {
+    "ko": "시간을 다투는 이야기 속에서 왜 이 멈춤이 필요한지, 포그의 선택을 천천히 생각해 보세요.",
+    "en": "In a story that races the clock, think slowly about why this pause is needed, and about Fogg’s choice.",
+    "ja": "時間を争う物語の中でなぜこの立ち止まりが必要なのか、フォッグの選択をゆっくり考えてみてください。",
+    "zh-TW": "在與時間賽跑的故事裡，慢慢想想為何需要這次停步，以及福格的選擇。",
+    "zh-CN": "在与时间赛跑的故事里，慢慢想想为何需要这次停步，以及福格的选择。"
    },
    "place": "pillaji",
    "also": [
@@ -728,6 +791,20 @@
     "zh-TW": "贏來的兩天都花在了森林裡。因孟買寺廟一事受審後，福格交了保釋金，登上中午的輪船。",
     "zh-CN": "赢来的两天都花在了森林里。因孟买寺庙一事受审后，福格交了保释金，登上中午的轮船。"
    },
+   "narr": {
+    "ko": "캘커타의 법정은 포그의 일정표에 없던 또 하나의 정거장이 됩니다. 그는 소란 속에서도 목소리를 높이지 않고, 다음 배를 향한 길부터 계산합니다.",
+    "en": "A Calcutta courtroom becomes one more station that was never on Fogg’s timetable. Even amid the commotion he does not raise his voice, but first calculates the way to the next ship.",
+    "ja": "カルカッタの法廷は、フォッグの時刻表になかったもうひとつの停車駅となります。彼は騒ぎの中でも声を荒らげず、まず次の船への道を計算します。",
+    "zh-TW": "加爾各答的法庭，成了福格時刻表上從未有過的另一站。即使身處喧鬧之中，他也不提高聲音，而是先計算通往下一艘船的路。",
+    "zh-CN": "加尔各答的法庭，成了福格时刻表上从未有过的另一站。即使身处喧闹之中，他也不提高声音，而是先计算通往下一艘船的路。"
+   },
+   "point": {
+    "ko": "돈으로 시간을 사는 장면이 유쾌하게 느껴지는지, 씁쓸하게 느껴지는지 스스로에게 물어 보세요.",
+    "en": "Ask yourself whether a scene of buying time with money feels cheerful or bitter.",
+    "ja": "お金で時間を買う場面が愉快に感じられるか、ほろ苦く感じられるか、自分に問いかけてみてください。",
+    "zh-TW": "問問自己：用金錢買時間的場景，令你感到愉快，還是苦澀？",
+    "zh-CN": "问问自己：用金钱买时间的场景，令你感到愉快，还是苦涩？"
+   },
    "place": "calcutta",
    "also": [],
    "cast": [
@@ -779,6 +856,20 @@
     "zh-TW": "「仰光號」只在加煤時停靠。福格和艾娥達乘馬車環遊小島，菲克斯遠遠跟在後面。",
     "zh-CN": "“仰光号”只在加煤时停靠。福格和艾娥达乘马车环游小岛，菲克斯远远跟在后面。"
    },
+   "narr": {
+    "ko": "배가 석탄을 싣는 몇 시간, 섬의 푸른 길은 일정표 바깥의 선물처럼 열립니다. 마차는 천천히 구르고, 뒤를 따르는 시선도 나무 그늘에 잠시 몸을 숨깁니다.",
+    "en": "For the few hours the ship takes on coal, the island’s green roads open like a gift from outside the timetable. The carriage rolls slowly, and the eyes that follow hide for a while in the shade of the trees.",
+    "ja": "船が石炭を積む数時間、島の緑の道は時刻表の外からの贈り物のように開けます。馬車はゆっくり進み、後を追う視線もしばし木陰に身を隠します。",
+    "zh-TW": "輪船裝煤的幾個小時裡，島上的綠徑宛如時刻表之外的禮物般展開。馬車緩緩前行，尾隨的目光也暫時藏進樹蔭。",
+    "zh-CN": "轮船装煤的几个小时里，岛上的绿径宛如时刻表之外的礼物般展开。马车缓缓前行，尾随的目光也暂时藏进树荫。"
+   },
+   "point": {
+    "ko": "서두르는 여행 속 짧은 산책이 두 사람 사이의 공기를 어떻게 바꾸는지 느껴 보세요.",
+    "en": "Feel how a short outing inside a hurried journey changes the air between two people.",
+    "ja": "急ぐ旅の中の短い散歩が、二人の間の空気をどう変えるのか感じてみてください。",
+    "zh-TW": "感受匆忙旅程中的短暫漫步，如何改變兩人之間的氣氛。",
+    "zh-CN": "感受匆忙旅程中的短暂漫步，如何改变两人之间的气氛。"
+   },
    "place": "singapore",
    "also": [],
    "cast": [
@@ -824,6 +915,20 @@
     "ja": "嵐で一日遅れましたが、乗り継ぐ船も修理で残っていました。ところがフィックスの企みでパスパルトゥーは知らせを伝えられず、船は夕方に先に出てしまいました。",
     "zh-TW": "風暴耽誤了一天，好在換乘的船也因維修而滯留。但菲克斯使了計，路路通沒能傳回消息，船在傍晚提前開走了。",
     "zh-CN": "风暴耽误了一天，好在换乘的船也因维修而滞留。但菲克斯使了计，路路通没能传回消息，船在傍晚提前开走了。"
+   },
+   "narr": {
+    "ko": "홍콩 항구에서 포그와 파스파르투, 그리고 픽스는 저마다 다른 목적을 품고 거리를 오갑니다. 같은 배를 기다리는 사람들 사이에도 보이지 않는 거리가 놓여 있습니다.",
+    "en": "In the harbor at Hong Kong, Fogg, Passepartout, and Fix move through the streets with different purposes in mind. Even among people waiting for the same ship, an invisible distance lies between them.",
+    "ja": "香港の港で、フォッグとパスパルトゥー、そしてフィックスは、それぞれ違う目的を胸に街を行き来します。同じ船を待つ人々の間にも、目に見えない距離が横たわっています。",
+    "zh-TW": "在香港的港口，福格、路路通和菲克斯懷著各自不同的目的穿行於街道。即使是等待同一艘船的人們之間，也橫著一段看不見的距離。",
+    "zh-CN": "在香港的港口，福格、路路通和菲克斯怀着各自不同的目的穿行于街道。即使是等待同一艘船的人们之间，也横着一段看不见的距离。"
+   },
+   "point": {
+    "ko": "한 도시 안에서 갈라지는 세 사람의 동선이 다음 장면의 긴장을 어떻게 준비하는지 살펴보세요.",
+    "en": "See how three paths parting in one city prepare the tension of the next scene.",
+    "ja": "ひとつの町で分かれる三人の動線が、次の場面の緊張をどう準備するのか見つめてみてください。",
+    "zh-TW": "看看三人在同一座城市裡分岔的路線，如何為下一個場景鋪陳張力。",
+    "zh-CN": "看看三人在同一座城市里分岔的路线，如何为下一个场景铺陈张力。"
    },
    "place": "hongkong",
    "also": [],
@@ -871,6 +976,20 @@
     "zh-TW": "福格租下引水船「唐卡德爾號」，冒著颱風北上。港口在望時，美國客輪已經駛出，他們降半旗、鳴炮，讓船停下。",
     "zh-CN": "福格租下引水船“唐卡德尔号”，冒着台风北上。港口在望时，美国客轮已经驶出，他们降半旗、鸣炮，让船停下。"
    },
+   "narr": {
+    "ko": "작은 배는 태풍의 물마루를 하나씩 넘으며 북쪽으로 나아갑니다. 포그의 얼굴은 잔잔한 날과 다르지 않고, 바다만이 그 대신 소리를 높입니다.",
+    "en": "Crest by crest, the small boat climbs the typhoon’s waves and holds to the north. Fogg’s face is no different from a calm day, and only the sea raises its voice in his place.",
+    "ja": "小さな船は台風の波頭をひとつずつ越え、北へ進みます。フォッグの顔は穏やかな日と変わらず、海だけが彼の代わりに声を荒らげます。",
+    "zh-TW": "小船一道道越過颱風的浪峰，向北前進。福格的神情與平靜之日無異，只有大海替他提高了聲音。",
+    "zh-CN": "小船一道道越过台风的浪峰，向北前进。福格的神情与平静之日无异，只有大海替他提高了声音。"
+   },
+   "point": {
+    "ko": "거센 파도와 흔들리지 않는 얼굴, 두 가지 속도를 나란히 떠올리며 읽어 보세요.",
+    "en": "Read with two tempos in mind, the violent waves and the face that does not waver.",
+    "ja": "荒れる波と揺るがない顔、ふたつの速さを並べて思い浮かべながら読んでみてください。",
+    "zh-TW": "閱讀時，請並列想像兩種節奏：洶湧的浪濤與毫不動搖的神情。",
+    "zh-CN": "阅读时，请并列想象两种节奏：汹涌的浪涛与毫不动摇的神情。"
+   },
    "place": "shanghai",
    "also": [],
    "cast": [
@@ -916,6 +1035,20 @@
     "ja": "一文なしで先に着いたパスパルトゥーは、曲芸団に入っていました。客席に主人を見つけて飛び出すと、人間ピラミッドが崩れます。",
     "zh-TW": "身無分文先到一步的路路通加入了雜技團。他在觀眾席中看見主人，衝了出去，疊起的人塔隨之倒塌。",
     "zh-CN": "身无分文先到一步的路路通加入了杂技团。他在观众席中看见主人，冲了出去，叠起的人塔随之倒塌。"
+   },
+   "narr": {
+    "ko": "낯선 항구 요코하마에서 파스파르투는 주머니 사정 때문에 다시 옛 재주를 꺼내 듭니다. 우스꽝스러운 무대 뒤에는 혼자 남겨진 사람의 조급함이 숨어 있습니다.",
+    "en": "In the unfamiliar port of Yokohama, Passepartout’s empty pockets make him take up his old trade again. Behind the comic stage act hides the anxiety of a man left on his own.",
+    "ja": "見知らぬ港横浜で、パスパルトゥーは懐事情から昔の芸を再び取り出します。滑稽な舞台の裏には、ひとり残された人の焦りが隠れています。",
+    "zh-TW": "在陌生的港口橫濱，路路通因囊中羞澀，再次拿起昔日的本事。滑稽的舞台背後，藏著一個被獨自留下的人的焦急。",
+    "zh-CN": "在陌生的港口横滨，路路通因囊中羞涩，再次拿起昔日的本事。滑稽的舞台背后，藏着一个被独自留下的人的焦急。"
+   },
+   "point": {
+    "ko": "웃음을 주는 장면일수록 인물의 외로움이 어떻게 비치는지 함께 읽어 보세요.",
+    "en": "The funnier the scene, the more it shows his loneliness. Read the two together.",
+    "ja": "笑いを誘う場面ほど人物の孤独がどう映るのか、あわせて読んでみてください。",
+    "zh-TW": "愈是引人發笑的場景，愈能映出人物的孤獨，請一併細讀。",
+    "zh-CN": "愈是引人发笑的场景，愈能映出人物的孤独，请一并细读。"
    },
    "place": "yokohama",
    "also": [],
@@ -963,6 +1096,20 @@
     "zh-TW": "「格蘭特將軍號」平安橫渡太平洋。船上重逢的菲克斯說，從現在起會幫他們趕路，路路通決定不相信他。",
     "zh-CN": "“格兰特将军号”平安横渡太平洋。船上重逢的菲克斯说，从现在起会帮他们赶路，路路通决定不相信他。"
    },
+   "narr": {
+    "ko": "태평양의 넓은 물결 위에서 배는 며칠 동안 같은 수평선을 향해 나아갑니다. 포그의 침착함과 파스파르투의 수다는 긴 항해의 서로 다른 시계처럼 흐릅니다. 언덕과 항구를 오가는 사람들 사이에서 샌프란시스코는 잠시 머물다 떠날 도시로 스쳐 지나갑니다. 그러나 그 짧은 풍경만으로도 대륙 횡단의 시작이 실감 납니다.",
+    "en": "Over the broad waves of the Pacific, the ship travels for days toward the same horizon. Fogg’s calm and Passepartout’s chatter flow like two different clocks measuring the long crossing. Among the crowds moving between hills and harbor, San Francisco passes by as a city to touch only briefly. Yet even that short glimpse makes the start of the continental crossing feel real.",
+    "ja": "太平洋の広い波の上で、船は何日も同じ水平線へ向かって進みます。フォッグの落ち着きとパスパルトゥーのおしゃべりは、長い航海を測る二つの違う時計のように流れます。丘と港を行き来する人々の間で、サンフランシスコは短く立ち寄って去る都市として過ぎていきます。それでも、その短い風景だけで大陸横断の始まりが実感できます。",
+    "zh-TW": "在太平洋廣闊的波浪上，船隻連日朝著同一條地平線前進。福格的沉著與路路通的閒談，像兩座不同的時鐘，量度著這段漫長的航程。在丘陵與港口之間往來的人群中，舊金山只是一座短暫停留便要離開的城市。然而，僅是那短短一瞥，也足以讓人真切感到橫越大陸的旅程已經開始。",
+    "zh-CN": "在太平洋广阔的波浪上，船只连日朝着同一条地平线前进。福格的沉着与路路通的闲谈，像两座不同的时钟，量度着这段漫长的航程。在丘陵与港口之间往来的人群中，旧金山只是一座短暂停留便要离开的城市。然而，仅是那短短一瞥，也足以让人真切感到横越大陆的旅程已经开始。"
+   },
+   "point": {
+    "ko": "사건이 적은 항해 구간에서 베른이 거리감을 어떻게 느끼게 하는지 음미해 보세요.",
+    "en": "Savor how Verne makes distance felt in a stretch of voyage where little happens.",
+    "ja": "出来事の少ない航海の区間で、ヴェルヌが距離感をどう感じさせるのか味わってみてください。",
+    "zh-TW": "細品在事件不多的航程中，凡爾納如何讓人感受到距離。",
+    "zh-CN": "细品在事件不多的航程中，凡尔纳如何让人感受到距离。"
+   },
    "place": "sf",
    "also": [],
    "cast": [
@@ -1009,6 +1156,20 @@
     "zh-TW": "面對開裂的橋，司機提議全速衝過去。火車剛到對岸，橋就墜入河中。",
     "zh-CN": "面对开裂的桥，司机提议全速冲过去。火车刚到对岸，桥就坠入河中。"
    },
+   "narr": {
+    "ko": "열차 창밖으로 끝없이 이어지는 평원은 대륙의 크기를 몸으로 느끼게 합니다. 다리와 강을 건널 때마다 일정표는 자연의 속도와 조용히 겨룹니다.",
+    "en": "The plains stretching endlessly beyond the train windows make the size of the continent something the body can feel. At every bridge and river, the timetable quietly contends with the pace of nature.",
+    "ja": "列車の窓の外に果てしなく続く平原は、大陸の大きさを体で感じさせます。橋や川を渡るたび、時刻表は自然の速度と静かに競い合います。",
+    "zh-TW": "火車窗外無邊無際的平原，讓人用身體感受到大陸的遼闊。每跨過一座橋、一條河，時刻表便與自然的速度悄悄較量。",
+    "zh-CN": "火车窗外无边无际的平原，让人用身体感受到大陆的辽阔。每跨过一座桥、一条河，时刻表便与自然的速度悄悄较量。"
+   },
+   "point": {
+    "ko": "철도라는 근대의 속도와 대륙의 넓이가 부딪치는 장면들을 지도 위에 그려 보세요.",
+    "en": "On the map, trace the scenes where the modern speed of rail meets the breadth of a continent.",
+    "ja": "鉄道という近代の速さと大陸の広さがぶつかる場面を、地図の上に描いてみてください。",
+    "zh-TW": "在地圖上描繪鐵路的近代速度與大陸的遼闊相互碰撞的場景。",
+    "zh-CN": "在地图上描绘铁路的近代速度与大陆的辽阔相互碰撞的场景。"
+   },
    "place": "medicine",
    "also": [],
    "cast": [
@@ -1054,6 +1215,20 @@
     "ja": "襲われた列車から連れ去られたパスパルトゥーを救うため、一日を失います。帆を張ったそりでオマハまで走りましたが、ニューヨークの客船は45分前に出ていました。",
     "zh-TW": "火車遇襲，為救被擄走的路路通，耽誤了一天。他們乘掛帆的雪橇趕到奧馬哈，但紐約的客輪已在45分鐘前開走。",
     "zh-CN": "火车遇袭，为救被掳走的路路通，耽误了一天。他们乘挂帆的雪橇赶到奥马哈，可纽约的客轮已在45分钟前开走。"
+   },
+   "narr": {
+    "ko": "돛을 단 썰매가 얼어붙은 평원 위를 배처럼 미끄러집니다. 눈과 바람뿐인 하얀 바다에서, 잃어버린 하루가 조금씩 뒤로 밀려납니다.",
+    "en": "Under sail, the sledge glides over the frozen plain like a ship. On a white sea of nothing but snow and wind, the lost day is pushed back little by little.",
+    "ja": "帆を張ったそりが、凍った平原の上を船のように滑ります。雪と風だけの白い海で、失った一日が少しずつ後ろへ押しやられていきます。",
+    "zh-TW": "揚起帆的雪橇，像船一樣滑過冰封的平原。在只有雪與風的白色大海上，失去的一天一點一點被拋向身後。",
+    "zh-CN": "扬起帆的雪橇，像船一样滑过冰封的平原。在只有雪与风的白色大海上，失去的一天一点一点被抛向身后。"
+   },
+   "point": {
+    "ko": "땅 위에서 다시 항해가 시작되는 장면의 차가운 공기를 마음속으로 들이마셔 보세요.",
+    "en": "A voyage begins again on dry land. Breathe in, in your mind, the cold air of the scene.",
+    "ja": "陸の上で再び航海が始まる場面の冷たい空気を、心の中で吸い込んでみてください。",
+    "zh-TW": "在陸地上再度展開航行，請在心中深吸一口這場景的冷冽空氣。",
+    "zh-CN": "在陆地上再度展开航行，请在心中深吸一口这场景的冷冽空气。"
    },
    "place": "ny",
    "also": [
@@ -1113,6 +1288,20 @@
     "zh-TW": "煤燒完了，福格買下「亨利埃塔號」，把甲板和桅杆都拿來燒。在距倫敦只有六小時路程的利物浦，菲克斯逮捕了他。",
     "zh-CN": "煤烧完了，福格买下“亨利埃塔号”，把甲板和桅杆都拿来烧。在距伦敦只有六小时路程的利物浦，菲克斯逮捕了他。"
    },
+   "narr": {
+    "ko": "뉴욕 항구에서 일정표의 한 칸이 비어 버리자, 포그는 당황 대신 다른 배를 찾아 나섭니다. 불운과의 싸움은 목소리가 아니라 발걸음으로 시작됩니다.",
+    "en": "When one box on the timetable goes empty in New York harbor, Fogg sets out to find another ship instead of giving way to panic. His struggle with bad fortune begins not with words, but with footsteps.",
+    "ja": "ニューヨークの港で時刻表の一コマが空いてしまうと、フォッグは慌てる代わりに別の船を探しに出ます。不運との戦いは言葉ではなく、足取りから始まります。",
+    "zh-TW": "當時刻表上的一格在紐約港落空時，福格沒有慌亂，而是出發尋找另一艘船。與厄運的較量，不是以言語開始，而是以腳步開始。",
+    "zh-CN": "当时刻表上的一格在纽约港落空时，福格没有慌乱，而是出发寻找另一艘船。与厄运的较量，不是以言语开始，而是以脚步开始。"
+   },
+   "point": {
+    "ko": "계획이 무너지는 순간에도 포그의 태도가 변하지 않는 이유를 생각해 보세요.",
+    "en": "Consider why Fogg’s manner does not change even as the plan falls apart.",
+    "ja": "計画が崩れる瞬間にも、フォッグの態度が変わらない理由を考えてみてください。",
+    "zh-TW": "想想為何在計畫瓦解的瞬間，福格的態度依然不變。",
+    "zh-CN": "想想为何在计划瓦解的瞬间，福格的态度依然不变。"
+   },
    "place": "liverpool",
    "also": [
     "queenstown"
@@ -1171,6 +1360,20 @@
     "ja": "5分遅れたと信じたフォッグは家にこもります。牧師を呼びに行ったパスパルトゥーが、今日は土曜日だと知ります。東回りで得た一日のおかげで、フォッグは8時45分にクラブの扉を開けます。",
     "zh-TW": "福格以為自己遲了五分鐘，待在家中。去請牧師的路路通發現今天才是星期六。向東繞行多出了一天，福格在八點四十五分推開了俱樂部的門。",
     "zh-CN": "福格以为自己迟了五分钟，待在家中。去请牧师的路路通发现今天才是星期六。向东绕行多出了一天，福格在八点四十五分推开了俱乐部的门。"
+   },
+   "narr": {
+    "ko": "세계를 돌아 다시 런던의 문 앞에 서자, 집 안의 고요가 유난히 깊게 느껴집니다. 포그는 긴 여행 뒤에도 평소와 다름없는 표정으로 저녁을 맞이합니다.",
+    "en": "Standing once more before his London door after circling the world, Fogg finds the quiet of the house unusually deep. Even after the long journey, he meets the evening with his usual expression.",
+    "ja": "世界を回って再びロンドンの扉の前に立つと、家の中の静けさがひときわ深く感じられます。フォッグは長い旅の後でも、いつもと変わらない表情で夕べを迎えます。",
+    "zh-TW": "繞行世界後再次站在倫敦的家門前，屋內的寂靜顯得格外深沉。即使經歷了漫長的旅程，福格仍以一如往常的神情迎接這個夜晚。",
+    "zh-CN": "绕行世界后再次站在伦敦的家门前，屋内的寂静显得格外深沉。即使经历了漫长的旅程，福格仍以一如往常的神情迎接这个夜晚。"
+   },
+   "point": {
+    "ko": "출발할 때와 같은 집이 왜 다르게 느껴지는지, 여행이 남긴 변화를 조용히 떠올려 보세요.",
+    "en": "Why does the house feel different from the day they left? Quietly recall what travel changes.",
+    "ja": "出発したときと同じ家がなぜ違って感じられるのか、旅が残した変化を静かに思い浮かべてみてください。",
+    "zh-TW": "同一個家為何感覺不同了？靜靜回想旅行留下的改變。",
+    "zh-CN": "同一个家为何感觉不同了？静静回想旅行留下的改变。"
    },
    "place": "london",
    "also": [],
