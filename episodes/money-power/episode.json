@@ -148,8 +148,7 @@
      [41.66,44.75,"돈의 권력은 리디아에서 피렌체,","From Lydia to Florence,","お金の権力は、リディアからフィレンツェ、","金錢的權力從呂底亞到佛羅倫斯，","金钱的权力从吕底亚到佛罗伦萨，"],
      [45.09,49.43,"암스테르담, 런던, 뉴욕을 지나 서울에 닿았습니다.","through Amsterdam, London and New York, the power of money reached Seoul.","アムステルダム、ロンドン、ニューヨークを経て、ソウルに届きました。","經過阿姆斯特丹、倫敦、紐約，抵達了首爾。","经过阿姆斯特丹、伦敦、纽约，抵达了首尔。"]]
    ]}, 
-  "narration": {"*": "../../audio/docent/money-{nn}.mp3"},
-  "duckDb": -10
+  "narration": {"*": "../../audio/docent/money-{nn}.mp3"}
  },
  "clean": {
   "hook": "Money kept moving its capital.",
