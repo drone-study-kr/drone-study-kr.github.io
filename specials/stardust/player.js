@@ -160,8 +160,10 @@ var WK=window.USANNOTE_WORK||(window.USANNOTE_WORK={});WK.playing=function(){ret
 WK.scene=function(){return CH?Math.max(0,sceneAt(t)):-1;};WK.go=function(id){for(var i=0;CH&&i<CH.chapters.length;i++)if(CH.chapters[i].id===id)jump(i);};WK.cur=function(){return CH?{id:CH.chapters[WK.scene()].id}:null;};
 
 /* ───── 시작 ───── */
-Promise.all([get('chapters.json',true),get('timeline.json',true),get('media.json',true).catch(function(){return MEDIA;})].concat(LANGS.map(function(l){return get('i18n-'+l+'.json',true);}))).then(function(a){
-  CH=a[0];DUR=CH.duration;MEDIA=a[2];LANGS.forEach(function(l,i){WORDS[l]=a[3+i];});
+/* 번역 파일은 지원표(assets/lang)에 있는 언어만 받는다. 하나가 없다고 전체가 멈추지 않고, 없는 언어로 들어오면 되는 언어로 연다 */
+function known(){return fetch('../assets/lang/availability.json').then(function(r){return r.json();}).then(function(j){var t=j.works['specials/stardust-3d'].text;return t.length?t:LANGS;}).catch(function(){return LANGS;});}
+known().then(function(H){return Promise.all([get('chapters.json',true),get('timeline.json',true),get('media.json',true).catch(function(){return MEDIA;})].concat(LANGS.map(function(l){return H.indexOf(l)<0?null:get('i18n-'+l+'.json',true).catch(function(e){if(l==='ko')throw e;return null;});})));}).then(function(a){
+  CH=a[0];DUR=CH.duration;MEDIA=a[2];var W0=a[3+LANGS.indexOf('en')]||a[3];if(!a[3+LANGS.indexOf(lang)])lang=a[3+LANGS.indexOf('en')]?'en':'ko';LANGS.forEach(function(l,i){WORDS[l]=a[3+i]||W0;});
   window.__SCENE_TIMELINE=a[1];window.__I18N=WORDS;
   build();var s=+QS.get('scene'),q=QS.get('t');t=q!==null&&isFinite(+q)?Math.max(0,Math.min(DUR,+q)):s>=1&&s<=10?CH.chapters[s-1].start+.01:0;
   return setLang(lang,false);

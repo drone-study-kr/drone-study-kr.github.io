@@ -1,4 +1,4 @@
-/* 우산노트 언어 단추 v1.1 (2026-12-31) — 메인·지도 9편·3D 영상 지도·문의/약관이 함께 쓴다
+/* 우산노트 언어 단추 v1.2 (2027-01-02) — 메인·지도 9편·3D 영상 지도·문의/약관이 함께 쓴다
    모양은 어디서나 같다: 지구본 선 그림 + 작은 ▾, 누르면 딥 네이비·골드 5개국어 목록. 명작관·스페셜은 같은 모양을 usannote-wordbook.css 가 그린다
    1) 이미 있는 언어 단추(#langPill · #hLang · .u3d-langbtn)와 목록은 동작을 그대로 두고 모양만 맞춘다
    · 메인 헤더 2×2 칸의 #langPill 은 ▾ 없이 지구본만 칸 한가운데에 둔다(v1.1)
@@ -9,6 +9,8 @@
   'use strict';
   if (window.UsannoteLang) return;
   var D = document, R = D.documentElement;
+  /* 언어 지원 판정(assets/lang): 자료가 없는 언어에 사선을 긋고 '준비 중'을 알린다. 공용 셸이 없는 3D 영상에서는 이 파일이 부른다 */
+  if (!window.USN_LANG && !D.querySelector('script[src*="usn-lang-gate.js"]')) { var lg = D.createElement('script'); lg.src = new URL('lang/usn-lang-gate.js?v=1.0', D.currentScript && D.currentScript.src || location.origin + '/assets/usannote-lang.js').href; lg.async = true; (D.head || R).appendChild(lg); }
   var GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5s1.2-6.1 3.8-8.5z"/></svg>';
   var NAME = { ko: '언어 선택', en: 'Language', ja: '言語', 'zh-tw': '語言', 'zh-cn': '语言' };
   function lang() { var l = (R.getAttribute('data-lang') || R.lang || 'ko').toLowerCase(); return /^zh/.test(l) ? (/tw|hk|hant/.test(l) ? 'zh-tw' : 'zh-cn') : NAME[l.slice(0, 2)] ? l.slice(0, 2) : 'en'; }
@@ -96,7 +98,7 @@
     [].forEach.call(D.querySelectorAll('select#lang,usn-select#lang,select#capLangSel,select#capLang2Sel'), enhance);
     return !!D.querySelector('.uln');
   }
-  window.UsannoteLang = { version: '1.1', enhance: enhance, scan: scan };
+  window.UsannoteLang = { version: '1.2', enhance: enhance, scan: scan };
   /* 지도는 화면 틀을 스크립트가 나중에 그린다 */
   var n = 0; (function wait() { if (!scan() && n++ < 200) setTimeout(wait, 100); })();
 })();

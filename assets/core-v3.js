@@ -20419,7 +20419,7 @@ MOD.push({ id:'preview60', when:function(EP){ return PV60&&!!(EP.ui&&EP.ui.previ
 /* ═══════════ [모듈] lang-audio — 언어 창의 오른쪽 '음성 언어' 열 ═══════════
    코어로 옮기지 않은 지도와 같은 파일을 쓴다. MP3 넣는 곳과 규칙은 assets/map-lang-audio.js 첫머리에 있다 */
 MOD.push({ id:'lang-audio', when:function(){ return !CLEAN&&!window.USAN_LANG_AUDIO; }, run:function(EP,A){
-  var s=doc.createElement('script'); s.src=A('map-lang-audio.js?v=1.0'); doc.head.appendChild(s);
+  var s=doc.createElement('script'); s.src=A('map-lang-audio.js?v=1.1'); doc.head.appendChild(s);
 } });
 
 /* ═══════════ [모듈] lint — ?lint=1 숫자 약어 검사표 ═══════════ */

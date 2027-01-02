@@ -59,6 +59,9 @@
    ⚙ 회전은 아래 '⚙ 회전' 한 줄이 전편을 맡는다. 단추의 aria-expanded 만 보고 돌므로 새 편은 따로 할 일이 없다. 각도는 TURN, 시간은 상자와 같은 MS.
      가속은 상자와 다르다. 상자의 가속으로 돌리면 처음 0.1초에 대부분을 돌아 버린다. 톱니가 8개라 화면이 느린 폰에서는 거꾸로 도는 것처럼 보인다 */
 
+/* 언어 지원 판정(assets/lang, docs/LANG_AVAILABILITY.md): 자료가 없는 언어에 사선을 긋고 '준비 중'을 알린다. 새 작품도 이 셸만 부르면 저절로 걸린다 */
+(function(w,d){ if(w.USN_LANG||d.querySelector('script[src*="usn-lang-gate.js"]')) return; var s=d.createElement('script'), me=d.currentScript; s.src=new URL('../lang/usn-lang-gate.js?v=1.0',me&&me.src||location.origin+'/assets/shell/usn-shell.js').href; s.async=true; (d.head||d.documentElement).appendChild(s); })(window,document);
+
 (function(w,d){
 'use strict';
 if(w.USN_GEAR) return;

@@ -1,4 +1,4 @@
-/* 우산노트 지도 9편 공용 · 언어 창 2열(왼쪽 화면 언어 | 오른쪽 음성 언어) v1.0 (2026-12-31)
+/* 우산노트 지도 9편 공용 · 언어 창 2열(왼쪽 화면 언어 | 오른쪽 음성 언어) v1.1 (2027-01-02)
 
    음성 파일을 넣는 곳
      한국어      지금 파일 그대로 (예: audio/ww2/scene-01.mp3, audio/docent/bible-01.mp3)
@@ -31,7 +31,7 @@
   };
   function $(s) { return doc.querySelector(s); }
   function ui() { var l = root.getAttribute('lang') || 'ko'; return CODES.indexOf(l) < 0 ? 'ko' : l; }
-  function tx() { return TX[ui()]; }
+  function tx() { return TX[ui()] || TX.en; }
   function nameOf(c) { return LANGS[CODES.indexOf(c)][1]; }
 
   /* ───── 어떤 음성을 쓸지 ───── */
@@ -47,6 +47,21 @@
     if (own && own !== U.slot(i, '*')) return own;
     return 'audio/' + SLUG + '/' + c.toLowerCase() + '/scene-' + pad(i + 1) + '.mp3';
   }
+  /* 언어 목록(assets/lang/languages.json)에 새로 더한 언어. assets/lang/usn-lang-gate.js 가 부른다 */
+  var added = {};
+  function add(L) {
+    if (CODES.indexOf(L[0]) >= 0) return;
+    added[L[0]] = true; LANGS.push(L); CODES.push(L[0]);
+    try { if (localStorage.getItem(KEY) === L[0]) pin = L[0]; } catch (e) {}
+    var list = $('#audList'); if (list) list.textContent = '';
+    render(); check(L[0]);
+  }
+  /* 지원표가 장면마다 파일이 있다고 확인한 언어: 다시 묻지 않고 바로 고를 수 있게 한다 */
+  function trust(list) {
+    var n = 0; list.forEach(function (c) { if (!ready[c] && CODES.indexOf(c) >= 0) { ready[c] = true; n++; } });
+    if (n) settle();
+  }
+
   /* i = 장면 번호(0부터), ko = 그 장면의 한국어 파일 주소 */
   function url(i, ko) { var c = lang(); if (c === 'ko') { koUrl[i] = ko; return ko; } koUrl[i] = ko; return file(c, i); }
   var koUrl = {};
@@ -60,6 +75,8 @@
   /* 1장면이 진짜 파일일 때만 나머지 장면을 확인한다. 준비되지 않은 언어는 30초 뒤부터 다시 물어본다 */
   function check(c) {
     if (ready[c]) return Promise.resolve(true);
+    /* 자리표시가 없는 새 언어는 지원표(assets/lang)에 있을 때만 물어본다. 없는 주소를 물어 콘솔에 404 가 찍히지 않게 */
+    if (added[c] && !(window.USN_LANG && window.USN_LANG.has('audio', c))) return Promise.resolve(false);
     var a = asked[c];
     if (a && Date.now() - a.t < 30000) return a.p;
     var p = real(file(c, 0)).then(function (ok) {
@@ -198,7 +215,7 @@
     }, true);
     check(want()); settle();
   }
-  window.USAN_LANG_AUDIO = { version: '1.0', url: url, lang: lang, check: check,
+  window.USAN_LANG_AUDIO = { version: '1.1', url: url, lang: lang, check: check, add: add, trust: trust,
     state: function () { return { slug: SLUG, screen: ui(), pinned: pin, playing: lang(), ready: CODES.filter(function (c) { return ready[c]; }), sound: soundOn() }; } };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
 })();

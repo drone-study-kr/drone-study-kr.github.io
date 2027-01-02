@@ -1,0 +1,43 @@
+{
+  "_": "작품마다 본문(text)·자막(subs)·음성(audio)을 어디에서 찾는지 적는 곳. scripts/build_lang.py 가 읽는다. 위에서부터 처음 맞는 규칙 하나를 쓴다. 마지막 규칙은 정해진 자리에 자료를 둔 새 작품이 저절로 걸리는 자리다. 칸 쓰는 법은 docs/LANG_AVAILABILITY.md",
+  "minBytes": 1000,
+  "coverage": 0.9,
+  "skip": ["_backup/*", "blog/*", "scripts/*", "tools/*", "docs/*", "perf/*", "pwa/*"],
+  "vars": {
+    "roman-empire-map": { "audio": "roman" },
+    "specials/20000-leagues-3d": { "slot": "nautilus" },
+    "specials/chibi-battle-3d": { "slot": "chibi" },
+    "specials/divine-comedy-3d": { "slot": "comedy" },
+    "specials/journey-to-the-west-3d": { "slot": "journey" }
+  },
+  "rules": [
+    { "name": "지도", "match": "*-map", "strip": "-map",
+      "text": [{ "keys": "episodes/{base}/episode.json", "at": "i18n", "source": "ko" }],
+      "subs": [{ "cues": "episodes/{base}/episode.json", "at": "audio.cues" }],
+      "audio": [
+        { "path": "episodes/{base}/episode.json", "at": "audio.narration", "source": "ko", "count": ["episodes/{base}/episode.json", "scenes"] },
+        { "files": "audio/{audio}/{dir}/scene-{nn}.mp3", "count": ["episodes/{base}/episode.json", "scenes"] }
+      ] },
+    { "name": "대항해시대 3D", "match": "discovery-3d",
+      "text": [{ "file": "discovery-timeline-v2.json", "for": "ko" }, { "except": "ko", "file": "discovery-timeline-v2.{dir}.json", "like": "discovery-timeline-v2.json" }],
+      "audio": [{ "files": "audio/narration/{slug}-{dir}.mp3" }] },
+    { "name": "3D 영상", "match": "*-3d", "film": true,
+      "text": [{ "file": "assets/i18n/3d/{film}.json", "for": "ko" }, { "keys": "assets/i18n/3d/{film}.json", "at": "langs" }],
+      "audio": [{ "files": "audio/narration/{slug}-{dir}.mp3" }, { "files": "audio/{film}-3d/{slug}.mp3", "for": "ko" }, { "files": "audio/{film}-3d/{slug}-{dir}.mp3" }] },
+    { "name": "명작관", "match": "museum/*",
+      "text": [{ "index": "assets/wordbook/{slug}.json", "at": "items.*.l" }],
+      "audio": [{ "files": "assets/audio/museum/{slug}/{lang}.mp3" }, { "files": "assets/audio/museum/{slug}/{dir}.mp3" }] },
+    { "name": "특집(글이 쪽 안에 있음)", "match": "specials/storm-sea-showcase-3d",
+      "text": [{ "inline": "{page}" }] },
+    { "name": "특집(번외·문학)", "match": "specials/*",
+      "text": [{ "index": "assets/wordbook/{slug}.json", "at": "items.*.l" }, { "file": "specials/{slot}/i18n-{lang}.json", "like": "specials/{slot}/i18n-ko.json" }],
+      "subs": [{ "files": "specials/{slot}/{lang}.srt", "min": 200 }],
+      "audio": [{ "files": "specials/{slot}/audio/{dir}/narration.mp3" }, { "files": "specials/{slot}/audio/{dir}/ch{nn}.mp3", "count": ["assets/wordbook/{slug}.json", "items"] }] },
+    { "name": "One Earth", "match": "one-earth",
+      "text": [{ "file": "one-earth/data/text-{lang}.json", "like": "one-earth/data/text-ko.json" }] },
+    { "name": "새 작품", "match": "*",
+      "text": [{ "file": "{dirname}/i18n-{lang}.json", "like": "{dirname}/i18n-ko.json" }, { "file": "{dirname}/data/text-{lang}.json", "like": "{dirname}/data/text-ko.json" }, { "index": "assets/wordbook/{slug}.json", "at": "items.*.l" }],
+      "subs": [{ "files": "{dirname}/{lang}.srt", "min": 200 }],
+      "audio": [{ "files": "{dirname}/audio/{dir}/narration.mp3" }, { "files": "{dirname}/audio/{dir}/scene-{nn}.mp3", "like": "{dirname}/audio/ko/scene-*.mp3" }] }
+  ]
+}

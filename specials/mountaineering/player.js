@@ -180,8 +180,10 @@ function start(kind){
 var tries=0;
 function fresh(){var o=$('c'),n=o.cloneNode(false);o.parentNode.replaceChild(n,o);hook(n);}
 function reopen(kind){if(stage){var s=stage;stage=null;film=null;s.dispose();}if(++tries>3)return broken();fresh();start(kind).then(function(){draw(0);},function(e){if(window.console)console.warn('3D: '+e.message);broken();});}
-Promise.all([get('chapters.json',true),get('media.json',true).catch(function(){return MEDIA;})].concat(LANGS.map(function(l){return get('i18n-'+l+'.json',true);}))).then(function(a){
-  BOOK=a[0];MEDIA=a[1];LANGS.forEach(function(l,i){WORDS[l]=a[2+i];});
+/* 번역 파일은 지원표(assets/lang)에 있는 언어만 받는다. 하나가 없다고 전체가 멈추지 않고, 없는 언어로 들어오면 되는 언어로 연다 */
+function known(){return fetch('../assets/lang/availability.json').then(function(r){return r.json();}).then(function(j){var t=j.works['specials/mountaineering-3d'].text;return t.length?t:LANGS;}).catch(function(){return LANGS;});}
+known().then(function(H){return Promise.all([get('chapters.json',true),get('media.json',true).catch(function(){return MEDIA;})].concat(LANGS.map(function(l){return H.indexOf(l)<0?null:get('i18n-'+l+'.json',true).catch(function(e){if(l==='ko')throw e;return null;});})));}).then(function(a){
+  BOOK=a[0];MEDIA=a[1];var W0=a[2+LANGS.indexOf('en')]||a[2];if(!a[2+LANGS.indexOf(lang)])lang=a[2+LANGS.indexOf('en')]?'en':'ko';LANGS.forEach(function(l,i){WORDS[l]=a[2+i]||W0;});
   build();var s=+QS.get('scene'),q=QS.get('t');t=q!==null&&isFinite(+q)?Math.max(0,Math.min(DUR,+q)):s>=1&&s<=CH.length?CH[s-1].start+1.2:0;
   return setLang(lang,false);
 }).then(function(){
