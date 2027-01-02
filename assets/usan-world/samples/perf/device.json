@@ -1,1 +1,240 @@
-{"name":"","rows":[]}
+{
+ "name": "NVIDIA GeForce GTX 1060 3GB",
+ "about": "Windows PC 의 내장 브라우저(Chromium 156, D3D11, WebGL2)에서 live.html 의 __measure 로 잼. 컷마다 120장의 가운뎃값(ms). 그리기 요청부터 그래픽카드가 끝낼 때까지의 시간이라 화면 주사율에 묶이지 않는다. mobile 은 휴대폰이 아니라 휴대폰 크기(390x844, 배율 1.25)를 이 PC 에서 잰 값이다",
+ "date": "2027-01-02",
+ "commit": "2cd17717",
+ "sizes": {
+  "mobile": "488x1055 medium",
+  "pc": "1920x1080 high"
+ },
+ "rows": [
+  {
+   "set": "mobile",
+   "scene": "rome",
+   "mode": "before",
+   "ms": [
+    4.1,
+    2.8,
+    2.3
+   ],
+   "p95": [
+    4.9,
+    4.6,
+    2.7
+   ],
+   "avg": 3.07,
+   "memMB": 62,
+   "calls": 32,
+   "tris": 367772
+  },
+  {
+   "set": "mobile",
+   "scene": "rome",
+   "mode": "after",
+   "ms": [
+    7,
+    5,
+    4.9
+   ],
+   "p95": [
+    7.7,
+    7.9,
+    5.4
+   ],
+   "avg": 5.63,
+   "memMB": 62,
+   "calls": 74,
+   "tris": 728894
+  },
+  {
+   "set": "mobile",
+   "scene": "sail",
+   "mode": "before",
+   "ms": [
+    2.4,
+    2.1,
+    2.2
+   ],
+   "p95": [
+    2.7,
+    2.4,
+    2.5
+   ],
+   "avg": 2.23,
+   "memMB": 51,
+   "calls": 21,
+   "tris": 324412
+  },
+  {
+   "set": "mobile",
+   "scene": "sail",
+   "mode": "after",
+   "ms": [
+    4.4,
+    4.4,
+    4.5
+   ],
+   "p95": [
+    4.8,
+    4.8,
+    4.9
+   ],
+   "avg": 4.43,
+   "memMB": 51,
+   "calls": 73,
+   "tris": 616162
+  },
+  {
+   "set": "mobile",
+   "scene": "hansan",
+   "mode": "before",
+   "ms": [
+    2.7,
+    2.6,
+    2.5
+   ],
+   "p95": [
+    2.9,
+    3,
+    2.9
+   ],
+   "avg": 2.6,
+   "memMB": 50,
+   "calls": 60,
+   "tris": 420509
+  },
+  {
+   "set": "mobile",
+   "scene": "hansan",
+   "mode": "after",
+   "ms": [
+    5.9,
+    5.8,
+    5.8
+   ],
+   "p95": [
+    6.4,
+    6.2,
+    6.2
+   ],
+   "avg": 5.83,
+   "memMB": 48,
+   "calls": 213,
+   "tris": 979962
+  },
+  {
+   "set": "pc",
+   "scene": "rome",
+   "mode": "before",
+   "ms": [
+    9.4,
+    8.6,
+    5.3
+   ],
+   "p95": [
+    17,
+    17.9,
+    6.1
+   ],
+   "avg": 7.77,
+   "memMB": 147,
+   "calls": 33,
+   "tris": 585420
+  },
+  {
+   "set": "pc",
+   "scene": "rome",
+   "mode": "after",
+   "ms": [
+    16.8,
+    15.5,
+    12.1
+   ],
+   "p95": [
+    24.8,
+    25.3,
+    14.2
+   ],
+   "avg": 14.8,
+   "memMB": 143,
+   "calls": 79,
+   "tris": 1163845
+  },
+  {
+   "set": "pc",
+   "scene": "sail",
+   "mode": "before",
+   "ms": [
+    6.5,
+    7.2,
+    7.2
+   ],
+   "p95": [
+    7.2,
+    8,
+    7.6
+   ],
+   "avg": 6.97,
+   "memMB": 137,
+   "calls": 21,
+   "tris": 759980
+  },
+  {
+   "set": "pc",
+   "scene": "sail",
+   "mode": "after",
+   "ms": [
+    10.8,
+    11.7,
+    12
+   ],
+   "p95": [
+    12.4,
+    12.4,
+    12.5
+   ],
+   "avg": 11.5,
+   "memMB": 139,
+   "calls": 76,
+   "tris": 1097179
+  },
+  {
+   "set": "pc",
+   "scene": "hansan",
+   "mode": "before",
+   "ms": [
+    7.5,
+    6.9,
+    7.1
+   ],
+   "p95": [
+    9.3,
+    7.5,
+    7.7
+   ],
+   "avg": 7.17,
+   "memMB": 137,
+   "calls": 78,
+   "tris": 906097
+  },
+  {
+   "set": "pc",
+   "scene": "hansan",
+   "mode": "after",
+   "ms": [
+    13.9,
+    14,
+    14.7
+   ],
+   "p95": [
+    18.8,
+    14.9,
+    16.7
+   ],
+   "avg": 14.2,
+   "memMB": 127,
+   "calls": 286,
+   "tris": 1651311
+  }
+ ]
+}

@@ -29,6 +29,7 @@ const scene = {
       E.add(new T.Mesh(trees(T, L, hash), OLD ? E.surface('leaf', { layer: 6, edge: 'aTint', tint: [2, 2.4, 1.6], tile: 2, rim: 0 }) : um.material('soil', { color: [1, 1, 1], tint: tintOf(E), bump: 2.4, tile: 1.6, weather: false })), { cull: false }); }
     /* 먼 산: 세 겹의 마루가 대기 원근을 나눈다 */
     [[900, 44, 3, [.0012, .0016, .0024]], [1700, 110, 5, [.0018, .0026, .0042]], [3200, 270, 8, [.0026, .0042, .0074]]].forEach(([R, h, seed, c]) => { const g = ridge(T, fbm, { R, h, seed, a0: -80, a1: 80 }), m = new T.Mesh(g, new T.MeshBasicNodeMaterial({ color: new T.Color(.30, .36, .44), side: T.DoubleSide, fog: true })); m.position.z = -60; m.frustumCulled = false; E.scene.add(m); if (K) K.L.backdrop(m, { color: c, crest: .5 }); });
+    /* 고사양에서도 10m 밖의 병사는 가벼운 몸으로 그린다: 한 장의 삼각형을 300만 개 안에 둔다(F07) */ if (E.tierName === 'high') { E.tier.lod = [10, 30, 70]; E.tier.farCell = .048; }
     /* 군단: 다섯 줄 종대. 간격은 몸집보다 넓고 모두 같은 걸음 빠르기다(규격 M07) */
     const ranks = pick(E, { low: 12, medium: 18, high: 24 }), files = 5, men = []; for (let r = 0; r < ranks; r++) for (let f = 0; f < files; f++) { const gap = Math.floor(r / 8) * 3.2, x = (f - 2) * 1.35 + (hash(r, f) - .5) * .10, z = 30 - r * 1.75 - gap + (hash(f, r + 9) - .5) * .12; men.push({ plan: E.plan({ path: [[x, z + 8 * V], [x, z - 24 * V]], v: [[-8, V], [24, V]], ph: (f % 2) * .03 + hash(r, f + 3) * .05 }), walk: 'patrol' }); }
     await E.peopleAdd([{ role: 'rome-soldier', men, variants: 6, seed: 'legio', mud: .15, keep: true, dna: () => ({ prop: 'spear', rank: 'legionary' }) }]);

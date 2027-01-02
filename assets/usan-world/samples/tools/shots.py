@@ -1,5 +1,5 @@
 """전후 사진. 같은 모형 · 카메라 · 시각을 얹기 전과 후로 그리고 오른쪽 아래에 서명을 찍는다(S25 · S28)
-python3 assets/usan-world/samples/tools/shots.py [장면,…]  → shots/<장면>-<컷>-<pc|mobile>-<before|after>.webp"""
+python3 assets/usan-world/samples/tools/shots.py [장면,…] [pc|mobile]  → shots/<장면>-<컷>-<pc|mobile>-<before|after>.webp"""
 import base64, sys
 from playwright.sync_api import sync_playwright
 from common import *
@@ -10,6 +10,7 @@ with sync_playwright() as p:
     url = serve()
     for s in WANT:
         for d, (tier, w, h) in DEVICE.items():
+            if len(sys.argv) > 2 and sys.argv[2] != d: continue
             for m in ('before', 'after'):
                 b = browser(p); err = []; g = page(b, url, w, h, err); g.evaluate(OPEN, [s, m, tier, w, h])
                 for i, t in enumerate(CUTS):
