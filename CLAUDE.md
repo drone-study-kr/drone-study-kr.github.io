@@ -99,6 +99,7 @@
 - 재생이 아직 다다르지 않은 해의 핀, 항로, 영토는 미리 보여 주지 않는다.
 - 배는 육지 위에 두지 않는다. 항로와 편대는 바다에 잡고, 좁은 해협의 전투는 가까운 트인 바다에서 보여 준다. 핀은 실제 위치에 둔다. 규모 때문에 어쩔 수 없을 때만 예외다.
 - 병사는 바다 위에 두지 않는다. 행군과 전투는 땅에 잡고, 배로 건너는 구간에서는 병사를 그리지 않는다.
+- 병사는 서로 끼거나 떨지 않는다(M07). 병사를 그리는 코드는 자리와 간격을 직접 셈하지 않고 `assets/usan-world/troops.js`의 `USAN_TROOPS`를 부른다. 쓰는 법은 `docs/USAN_STEADY.md` 8절에 있다.
 - 유적과 유물은 실제 위치에만 작게 세운다. 빈자리를 찾아 다른 곳에 세우지 않고, 그 자리가 화면 밖이면 그리지 않는다. 한 자리에 두 채를 포개지 않으며, 화면에 들어온 뒤 2초 안에 다 짓는다.
 - 컷신과 영상 지도의 장면 안내 글("모식 재현")은 왼쪽 위 한 자리에만 둔다. 새 편도 문구를 따로 적지 않고 `assets/shell/usn-note.js`의 `USN_NOTE`를 부른다(규격 S22).
 - 지도의 `녹화`·`사진 저장`(서명 합성, S31)은 `⚙` 패널 안에 둔다. 카메라 거리와 구도를 바꾸는 새 연출을 넣을 때는 `3D 지구본 회전`(S30)을 끈(화면 고정) 동안 움직이지 않게 한다.
@@ -130,6 +131,7 @@
 | 명작관·스페셜의 본문 | `assets/wordbook/`의 같은 편 JSON |
 | 홈 카드의 제목·소개, `episodes/<편>/episode.json`, `assets/wordbook/`, `assets/quotes.json`, `assets/theme-map.json` | `python3 scripts/build_search.py`로 `assets/search/`의 검색 자료를 다시 만든다(P04). `assets/search/`의 JS를 고치면 `usn-shell.js`의 `FV`와 `usn-shell.js`를 부르는 `?v=`를 올린다 |
 | `assets/map-fix/`, `assets/map-ux.js`, `assets/usannote-quiz-share.js`, `assets/discovery-3d-embed/usannote-gfx-v2.js` | `assets/core-v3.js` 안의 같은 부분 |
+| `assets/usan-world/troops.js` | 지도 11편이 부르는 `?v=`. 군대가 나오는 지도(로마, 한국사, 십자군, 알렉산드로스, 몽골, 대항해시대)를 `python3 scripts/troop_qa.py`로 다시 잰다 |
 | JS, CSS, JSON, 그림 파일 | 그 파일을 부르는 모든 주소의 `?v=` 값 |
 | `museum/silkroad/models.js` | `museum/silkroad/tools/bake_ao.js`로 `ao.bin`을 다시 굽는다. 무대 그림이 달라지면 `still-*.webp`도 |
 | 작품을 공개하거나 내림, 홈 카드의 제목·연도 | `python3 scripts/build_home_timeline.py`(홈 통합 연표, H09) |
@@ -192,7 +194,7 @@
 |---|---|---|---|
 | H | 홈과 로딩 화면 | 01~11 | `python3 scripts/usan_qa.py --local --spec` |
 | C | 작품 색과 인트로·아웃트로 색 | 01 | `python3 scripts/usan_qa.py --local --spec` |
-| M | 지도 위의 배, 병사, 유적, 이동 경로, 해안선 | 01~06 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. M05는 `python3 scripts/route_qa.py --only <파일 이름>`, `--timeline`(좌표)과 `--spec`에도 들어 있다. M06은 `--timeline`과 `--spec`에 들어 있다 |
+| M | 지도 위의 배, 병사, 유적, 이동 경로, 해안선, 병사 대열 | 01~07 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. M05는 `python3 scripts/route_qa.py --only <파일 이름>`, `--timeline`(좌표)과 `--spec`에도 들어 있다. M06은 `--timeline`과 `--spec`에 들어 있다. M07은 `python3 scripts/troop_qa.py --only <파일 이름>`, `--data`(코드만, 1초)와 `--spec`에도 들어 있다 |
 | S | 화면 조작과 배치 | 01~40 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09~S11·S14~S22·S30·S31과 서명 고정(H04), 대표 작품의 S11·S14·S16·S18·S19·H04, 홈의 S11·S14·S18, 대항해시대 3D의 S13, 3D 영상 9편의 S12·S25, 홈·한국사 지도·대표 작품의 S23, 홈·지도·대표 작품의 S24, 홈의 S26, 사이트 전체의 S28·S32, 전편의 S29, FPV가 있는 지도의 S39는 `--spec`에도 들어 있다. 지도 전편과 대표 작품의 S33~S36도 같다. S29의 주소만 볼 때는 `node scripts/test_ask.js`. S37은 `python3 scripts/play_qa.py --only <파일 이름>`, `--spec`에는 편마다 네 장면씩 들어 있다. S38은 `python3 scripts/view_qa.py --only <파일 이름>`, `--spec`에는 홈과 대표 3편이 들어 있다. S40은 `--only exploration-map`, `--only roman-empire-map`과 `--spec`에 들어 있다 |
 | T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~09 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T09는 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
 | A | 해설, 낭독, 자막 | 01~06 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
@@ -222,6 +224,7 @@
 | M04 | 유적은 화면에 들어온 뒤 2초 안에 완공 |
 | M05 | 🔴 이동 경로와 화살표. ① 같은 군대가 이어서 가는 길은 한 점에서 만난다: 앞 길의 끝점과 다음 길의 시작점을 같은 좌표(핀이 있으면 핀 좌표)로 적는다. 핀 앞에서 끊어 그리지 않는다. 핀까지 이은 몸통 위에서 촉만 핀 둘레 바로 앞에 선다. ② 길은 땅에서 띄워(`LFT.arc`) 깊이 비교 없이 그려 지형에 묻히지 않고, 그린 선은 10px 넘게 끊기지 않는다(점선의 빈칸은 제외). ③ 화살촉은 그 자리에서 길이 나아가는 쪽과 25° 안으로 같다. 좌표만 빠르게 보려면 `python3 scripts/route_qa.py --data` |
 | M06 | 🔴 지도의 해안선은 한 줄이다(이중선 0). 영토 도형(`geo.regions`)의 바다 쪽은 같은 편의 해안선(`geo.land`, Natural Earth 1:50m 계열)과 꼭짓점까지 같고, 바다로 나간 영토 테두리는 한 편에 20km 이하다. 해안선과 국경을 지표면에서 띄우는 높이(`core-v3.js`의 `LFT`)는 서로 같고 1.0003배 이하다. 영토를 새로 그리거나 바꾸면 `python3 scripts/align_coast.py <편>`을 돌린다. `globe.coastOnce`를 켠 편(1차 세계대전)은 바다 쪽에 영토색 테두리를 긋지 않고 내륙 국경에만 긋는다. 해안 바로 안쪽(1.5~5km)을 나란히 달리는 테두리는 실제 국경일 수 있어 300km를 넘을 때만 🟡로 알린다 |
+| M07 | 🔴 지도의 병사는 끼지 않고 떨지 않는다. ① 몸이 겹친 병사 0명: 적과도, 제 편과도. 두 군대는 한 전선에서 마주 서고(`front`) 대열끼리 파고들지 않는다. 셋 이상이면 옆과 뒤의 빈자리(`flank`)에 선다 ② 병사마다 다른 박자로 흔들지 않는다. 싸움의 움직임은 이웃이 함께 밀고 밀리는 0.25Hz 아래의 물결 하나(`push`)다 ③ 한 장에 튀는 거리 4px 이하: 자리는 진행률과 시각만으로 셈하고, 해안을 피할 자리는 싸움마다 한 번만 정한다(`road`, `settle`). 매 장 가까운 땅을 새로 찾지 않는다 ④ 자리와 간격은 `assets/usan-world/troops.js`(`USAN_TROOPS`) 한 곳에서만 정하고 모든 지도가 `core-v3.js`보다 먼저 부른다. 새 편이나 새 연출이 병사를 그리면 `USAN_TROOPS.log`로 자리를 적어 검사가 읽게 한다 |
 | S01 | 위쪽 조작: 접힌 네모 `⚙`와 그 바로 왼쪽의 `🔍`(S24) 둘로 시작하고, `⚙`를 누르면 홈은 가로 한 줄, 지도(칸 6개: 연표·단어집·범례·`⚙` / 공유·언어)와 명작관·스페셜(4×2 칸)은 옵션 줄이 있는 패널로 펼쳐진다. 지도의 위쪽 캡슐에 화면 전환 단추는 0개, `[전체화면]`·`[화면 회전]`은 오른쪽 아래 서명 왼쪽(`.usn-wz .usn-wctl`, 높이 40px)에 있다 |
 | S02 | 작품마다 `usannote.com` 서명이 보인다 |
 | S03 | 네이티브 `<select>` 0개 |

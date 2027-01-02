@@ -159,8 +159,7 @@
     ]
    ]
   },
-  "narration": {"*": "../../audio/docent/bible-{nn}.mp3"},
-  "duckDb": -10
+  "narration": {"*": "../../audio/docent/bible-{nn}.mp3"}
  },
  "clean": {
   "hook": "One family left Ur.",
