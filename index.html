@@ -10133,8 +10133,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
   /* ── ④ 실제 지도 미니 썸네일 (4:3 · assets/thumbs/*.webp) ── */
   var THUMB_BM = { 'exploration-map':1,'roman-empire-map':1,'world-civ-map':1,'history-map':1,'bible-map':1,'alexander-map':1,'crusades-map':1,'ww1-map':1,'ww2-map':1,'money-power-map':1,'mongol-empire-map':1 };
-  /* 2026-12-31: 9편 시네마틱 하이라이트 컷으로 전면 교체 → 캐시버스터 v=cine1231 (이전 그림: _backup/thumbs-2026-12-31/). 2027-01-01: 성경·4대 문명은 실제 3D 컷신 캡처(이전 그림: _backup/thumbs-2027-01-01-before-cutscene/) */
-  var THUMB_V = window.__thumbV = { 'alexander-map':'20270101a', 'exploration-map':'cine1231', 'roman-empire-map':'cine1231', 'ww2-map':'20261231-1612', 'ww1-map':'cine1231', 'world-civ-map':'20270101-cut', 'history-map':'cine1231', 'bible-map':'20270101-cut', 'crusades-map':'20261231-1612', 'money-power-map':'cine1231', 'mongol-empire-map':'20261231m' };
+  /* 2026-12-31: 9편 시네마틱 하이라이트 컷으로 전면 교체 → 캐시버스터 v=cine1231 (이전 그림: _backup/thumbs-2026-12-31/). 2027-01-01: 성경·4대 문명은 실제 3D 컷신 캡처(이전 그림: _backup/thumbs-2027-01-01-before-cutscene/). 2027-01-02: 2차 대전(노르망디 역광)·대항해(노을 수면)·로마(도시)·4대 문명(피라미드)을 새로 그린 장면으로(이전 그림: _backup/thumbs-2027-01-02-before-cine2/) */
+  var THUMB_V = window.__thumbV = { 'alexander-map':'20270101a', 'exploration-map':'20270102-cine2', 'roman-empire-map':'20270102-cine2', 'ww2-map':'20270102-cine2', 'ww1-map':'cine1231', 'world-civ-map':'20270102-cine2', 'history-map':'cine1231', 'bible-map':'20270101-cut', 'crusades-map':'20261231-1612', 'money-power-map':'cine1231', 'mongol-empire-map':'20261231m' };
   function addThumbs(){
     var cards = D.querySelectorAll('.card.acc.c34[data-bm]');
     for (var i=0;i<cards.length;i++){

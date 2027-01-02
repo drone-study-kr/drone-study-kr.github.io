@@ -309,7 +309,6 @@
      [30.17,33.54,"네. 남과 북은 오늘도 갈라져 있습니다.","Yes. South and North are still divided today.","はい。南と北は今日も分断されています。","是的。南與北至今仍然分離。","是的。南与北至今仍然分离。"]]
    ]}, 
   "narration": {"*": "../../audio/docent/hist-{nn}.mp3"},
-  "duckDb": -10,
   "clock": [36.48, 34.01, 33.74, 31.34, 29.18, 34.94, 38.47, 33.65, 39.62, 30.91, 38.9, 32.86, 38.45, 35.93, 31.37, 34.03, 33.5, 32.95, 36.91, 37.37, 37.06, 38.59, 37.37, 34.34, 33.6]
  },
  "clean": {
@@ -1192,7 +1191,7 @@
  },
  "reveal": {
   "type": "region",
-  "libs": ["korea-fx/korea-places.js?v=1.2", "korea-fx/korea-units.js?v=1.3", "korea-fx/korea-cine.js?v=1.4"],
+  "libs": ["korea-fx/korea-places.js?v=1.2", "korea-fx/korea-units.js?v=1.4", "korea-fx/korea-cine.js?v=1.4"],
   "scenes": [
    {"b": [120.6, 35.2, 130, 43.4], "cam": [[0, 123.4, 41, 1.5, 0, 0], [34, 125.6, 39.2, 1.9, 0, 0], [68, 127, 37.6, 1.6, 0, 0], [100, 125, 39.8, 1, 0, 0]], "ph": [[34, 0, 0], [68, 1, 1], [100, 2, 2]], "pin": [[3, 0, 0], [36, 0, 0], [70, 0, 0]], "arr": [[0, 6, 30, 60]], "fx": [{"module": "diffusion", "type": "ripple", "startPct": 4, "endPct": 34, "coords": [123.4, 41.55], "radius": 16, "color": "#d9a45a", "count": 3}, {"module": "civilization", "type": "settlement", "startPct": 36, "endPct": 66, "coords": [125.75, 39.02], "count": 34, "radius": 3.4, "size": 0.8}, {"module": "diffusion", "type": "ripple", "startPct": 38, "endPct": 66, "coords": [125.75, 39.02], "radius": 10, "color": "#e0b24c", "count": 3}, {"module": "diffusion", "type": "ripple", "startPct": 70, "endPct": 98, "coords": [127.6, 36.9], "radius": 16, "color": "#d9a45a", "count": 3}]},
    {"b": [121.5, 35.6, 130, 42.8], "cam": [[0, 124.4, 40.1, 1.5, -10, 38], [34, 124.2, 40.4, 1.35, 4, 40], [100, 126, 38.7, 1.05, 6, 46]], "ph": [[34, 0, 0], [67, 1, 1], [100, 2, 2]], "pin": [[6, 125.75, 39.02, "fort", "right"], [36, 123.2, 41.3, "dot", "right"], [70, 124.7, 38.3, "ship", "left"]], "arr": [[0, 3, 28, 60], [1, 24, 34, 60]], "fx": [{"module": "field", "type": "army", "startPct": 0, "endPct": 28, "coords": [[122.9, 41.3], [124.4, 40.5], [125.5, 39.3]], "id": "wm", "count": 160, "color": "--gojoseon", "size": 0.62, "depth": 10, "unit": "sword", "formation": "column", "untilPct": 44}, {"module": "field", "type": "banner", "startPct": 28, "endPct": 100, "coords": [125.75, 39.02], "color": "--gojoseon", "size": 0.9}, {"module": "diffusion", "type": "ripple", "startPct": 34, "endPct": 68, "coords": [123.2, 41.3], "radius": 16, "color": "#d9a45a", "count": 3}, {"module": "diffusion", "type": "ripple", "startPct": 42, "endPct": 68, "coords": [125.75, 39.02], "radius": 12, "color": "#d9a45a", "count": 3}, {"module": "diffusion", "type": "flow", "startPct": 67, "endPct": 96, "coords": [], "direction": "both", "count": 8, "pairs": [{"from": [121.9, 39.6], "to": [125.6, 39], "color": "--han", "startPct": 67}, {"from": [125.8, 39], "to": [128.3, 38.7], "color": "--dongye", "startPct": 73}, {"from": [125.7, 38.9], "to": [127.3, 36.3], "color": "--mahan", "startPct": 79}]}]},
