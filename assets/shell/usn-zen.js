@@ -26,7 +26,7 @@ var LI=['ko','en','ja','zh-tw','zh-cn'];
 function li(){ var l=(root.lang||'ko').toLowerCase(), i=LI.indexOf(l); return i>=0?i:/^zh/.test(l)?(/tw|hk|hant/.test(l)?3:4):Math.max(0,['ko','en','ja'].indexOf(l.slice(0,2))); }
 var TX={
  back:['뒤로','Back','戻る','返回','返回'], more:['더보기','More','その他','更多','更多'], tl:['연표','Timeline','年表','年表','年表'], study:['학습','Study','学習','學習','学习'],
- home:['나침반 · 처음 구도로 돌아가기','Compass · Return to the original view','コンパス・最初の構図に戻る','指南針・回到原本構圖','指南针·回到原本构图'], close:['닫기','Close','閉じる','關閉','关闭'],
+ home:['카메라 원래대로','Reset camera','カメラを元に戻す','還原鏡頭','还原镜头'], close:['닫기','Close','閉じる','關閉','关闭'],
  desc:['해설','Story','解説','解說','解说'], stops:['지점','Places','地点','地點','地点'], voc:['단어집','Glossary','用語集','詞彙表','词汇表'], lg:['범례','Legend','凡例','圖例','图例'],
  snd:['소리','Sound','音','聲音','声音'], rate:['배속','Speed','速度','速度','速度'], cap:['자막','Captions','字幕','字幕','字幕'], lang:['언어','Language','言語','語言','语言'], fs:['전체화면','Full screen','全画面','全螢幕','全屏'], rot:['화면 회전','Rotate','画面回転','旋轉畫面','旋转画面'], share:['공유','Share','共有','分享','分享'], find:['찾기','Search','検索','搜尋','搜索'],
  theme:['테마','Theme','テーマ','主題','主题'], capmv:['자막 옮기기 · 크기','Move and resize captions','字幕の移動・サイズ','移動字幕・大小','移动字幕·大小'], capgo:['시작','Start','開始','開始','开始'],
@@ -74,6 +74,7 @@ function listen(){
   w.addEventListener('pointermove',function(e){ if(down&&down.id===e.pointerId){ if(!down.mv&&!has('usn-caplift')&&Math.hypot(e.clientX-down.x,e.clientY-down.y)>8){ down.mv=true; explore(); } return; } if(e.pointerType==='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>2) wake(); },o);
   ['pointerup','pointercancel'].forEach(function(n){ w.addEventListener(n,function(e){ delete fingers[e.pointerId]; var q=down; if(q&&(q.id===e.pointerId||!Object.keys(fingers).length)){ down=null; if(!q.mv&&n==='pointerup'&&!has('usn-caplift')&&Math.hypot(e.clientX-q.x,e.clientY-q.y)>8){ q.mv=true; explore(); } if(q.mv&&ui.mode==='explore'&&!playing()) engine('explore'); } wake(); },o); });
   w.addEventListener('wheel',function(e){ if(onMap(e.target)){ explore(); wake(); } },o);
+  d.addEventListener('usn:zoom',function(){ touched=true; explore(); wake(); });   /* 휠 · 두 손가락은 공용 셸이 먼저 받고 여기로 알려 준다 */
   w.addEventListener('keydown',function(e){ touched=true; wake(); if(e.key==='Escape'&&open&&mine()) sheet(''); },true);
 }
 function mine(){ var L=w.USN_BACK&&USN_BACK.open?USN_BACK.open():[]; return !L.some(function(x){ return x!=='map-fs'&&!/^zen-/.test(x); }); }   /* 시트 위에 다른 창(설정 · 영화 · 단어장)이 떠 있으면 Esc 와 뒤로 가기는 그 창의 것이다(S23) */
@@ -84,7 +85,10 @@ var touched=false;
 w.addEventListener('click',function(e){ if(!Z||!e.target.closest||!e.target.closest('#gvPlay')) return; if(!narrating()&&!open){ mode('watch'); engine('watch'); } setTimeout(paint,60); },true);
 function narrating(){ var a=$('#docentAudio'); return !!(a&&!a.paused&&!a.ended); }
 function cold(){ var s=w.USAN_SOUND&&USAN_SOUND.state(); return !!(s&&s.held&&s.pref!=='0'&&!s.novoice&&!narrating()); }   /* 아직 한 번도 누르지 않았다: 그림만 소리 없이 도는 중이므로 ▶ 로 보인다 */
-function camera(){ tap('#zen .usn-zoom button:nth-child(2)'); engine('watch'); var g=v2(); try{ if(w.USAN_KEEP) USAN_KEEP.drop(); if(g) g.follow(); }catch(e){} mode('watch'); }
+/* [카메라 원래대로]: 돌아가는 일은 공용 셸(USHELL.camHome) 한 곳에서 한다 */
+function camera(){ engine('watch'); try{ USHELL.camHome(); }catch(e){} mode('watch'); moved(); }
+/* 배율이나 시점이 기본 구도와 다르면, 3초 뒤 감상으로 돌아간 뒤에도 단추를 다시 꺼낼 수 있게 표시해 둔다 */
+function moved(){ root.classList.toggle('zen-moved',!!(w.USHELL&&USHELL.camMoved&&USHELL.camMoved())); }
 
 /* ═ 화면 만들기 ═ */
 function build(R){
@@ -95,7 +99,7 @@ function build(R){
   var bar=el('nav','z-bar usn-quad'); ui.bar=bar; ui.prog=el('div','z-prog','<i></i>'); bar.appendChild(ui.prog);
   ui.tl=btn('','tl',function(){ sheet(open==='tl'?'':'tl'); },1); ui.prev=$('#gvPrev'); ui.play=$('#gvPlay'); ui.next=$('#gvNext'); [ui.prev,ui.play,ui.next].forEach(function(b){ b.addEventListener('click',wake); }); ui.study=btn('','study',function(){ sheet(open==='study'?'':'study'); },1);
   [ui.tl,ui.prev,ui.play,ui.next,ui.study].forEach(function(b){ bar.appendChild(b); }); [ui.tl,ui.study,ui.more].forEach(function(b){ b.setAttribute('aria-expanded','false'); });
-  ui.home=btn('z-compass usn-home','home',camera);
+  ui.home=btn('z-compass usn-home','home',camera,1);
   Z.appendChild(top); Z.appendChild(now); Z.appendChild(ui.home); Z.appendChild(ui.dock); Z.appendChild(bar);
   ui.s={tl:sTl(),study:sStudy(),more:sMore()}; Object.keys(ui.s).forEach(function(k){ Z.appendChild(ui.s[k]); });
   ['pointerdown','pointerup','wheel','touchstart'].forEach(function(n){ Z.addEventListener(n,function(e){ if(e.target!==Z) e.stopPropagation(); },{passive:true}); });
@@ -161,7 +165,7 @@ function paint(){
   if(!Z) return; var k=$('.usn-now .usn-k'), t=$('.usn-now b span'), y=k?k.textContent.split(' · ').slice(1).join(' · '):'', p=playing(), s=ui.s;
   text(ui.name,($('#pageTitle')||{}).textContent||''); text(ui.year,y?nowYear(y):''); text(ui.event,t?brief(bare(t.textContent,y)):'');
   ui.play.classList.toggle('z-cold',cold()); ui.now.classList.toggle('z-empty',!y);
-  say(ui.back,T('back')); say(ui.more,T('more')); say(ui.home,T('home')); text($('span',ui.tl),T('tl')); text($('span',ui.study),T('study')); say(ui.tl,T('tl')); say(ui.study,T('study'));
+  say(ui.back,T('back')); say(ui.more,T('more')); say(ui.home,T('home')); text($('span',ui.home),T('home')); moved(); text($('span',ui.tl),T('tl')); text($('span',ui.study),T('study')); say(ui.tl,T('tl')); say(ui.study,T('study'));
   var qo=$('#speechBar .ux-q-off span'); if(qo) text(qo,T('off'));
   if(!open) return;
   ['tl','study','more'].forEach(function(n){ s[n].setAttribute('aria-label',T(n)); say(s[n].x,T('close')); }); text(s.tl.h,T('tl')); text(s.more.h,T('more')); TABS.forEach(function(n){ text(s.study.t[n],T(n)); });

@@ -13597,7 +13597,10 @@ function pinPose(p){
 /* 화면 위의 거리(px)만큼 옮긴다: 오른쪽·위가 + */
 function pinPan(x,y){ var g=2*Math.max(.02,state.dist-1)/FT/Math.max(1,state.VH||state.H)/RAD; state.inertia=false; state.vlon=0; state.vlat=0; state.userCam=1; state.lon+=x*g/Math.max(.35,Math.cos(state.lat*RAD)); state.lat=clamp(state.lat+y*g,-85,85); state.tlon=state.lon; state.tlat=state.lat; state.dirty=true; state.animUntil=nowMs()+4000; }
 /* 지금 장면의 제작자 기본 구도로 한 번 옮긴다. 고정은 그대로 둔다 */
-function pinHome(now){ var on=state.pin; state.pin=null; if(mv()||EP.globe.camera==='region'||stFollow(state.cur)) mvAim(!!now); else focusScene(state.cur,!!now); if(on) state.pin={z:''}; }
+/* tau: 이번 비행의 빠르기(ms). [카메라 원래대로]가 쓴다 */
+function pinHome(now,tau){ var on=state.pin; state.pin=null; if(mv()||EP.globe.camera==='region'||stFollow(state.cur)) mvAim(!!now); else focusScene(state.cur,!!now); if(tau) state.camTau=tau; if(on) state.pin={z:''}; }
+/* globe.zoomOut {wide,tall}: 손으로 가장 멀리 물러난 거리(구 중심에서, 가로로 넓은 화면 · 세로 화면). 적지 않은 편은 기본 거리의 2.5배까지다 */
+if(EPG.zoomOut&&window.USHELL) USHELL.far=function(){ return state.W>8?{to:state.H>state.W*1.1?EPG.zoomOut.tall:EPG.zoomOut.wide,base:state.tdist}:null; };
 /* 사진 저장: 배율 d 로 한 장 그려 fn 에 넘기고, 같은 순간에 원래 배율로 되돌린다(화면에는 보이지 않는다) */
 function shotAt(d,fn){ if(state.mode!=='3d'||!gl||!state.buf) return fn(); var o=state.dpr; state.shot=d; state.dpr=d; paintNow(); try{ return fn(); } finally{ state.shot=0; state.dpr=o; state.shipKey=''; state.shipDirty=true; paintNow(); } }
 function mvFrame(goal){

@@ -39,12 +39,14 @@ U.slug=(location.pathname.split('/').pop()||'index').replace(/\.html$/,'')||'ind
 U.get=function(k,f){ try{ var v=localStorage.getItem('usannote_'+k); return v===null?f:v; }catch(e){ return f; } };
 U.put=function(k,v){ try{ if(v===null) localStorage.removeItem('usannote_'+k); else localStorage.setItem('usannote_'+k,String(v)); }catch(e){} };
 U.film=/[?&](clean=1|preview=60)(&|$)/.test(location.search);
-U.clampZ=function(v){ v=+v; return isFinite(v)&&v>0?Math.min(ZMAX,Math.max(ZMIN,v)):1; };
+U.clampZ=function(v){ v=+v; return isFinite(v)&&v>0?Math.min(U.zmax(),Math.max(ZMIN,v)):1; };
+/* 가장 멀리: 보통은 기본 거리의 2.5배. 편이 U.far(구 중심에서 잰 거리를 돌려주는 함수)를 주면 그 거리까지 물러난다(episode.json 의 globe.zoomOut) */
+U.zmax=function(){ var f=U.far&&U.far(); return f&&f.to>1&&f.base>1.01?Math.max(ZMAX,(f.to-1)/(f.base-1)):ZMAX; };
 
 /* ① 배율 */
 if(!U.film){ U.z=U.zt=U.clampZ(U.get('zoom_v1:'+U.slug,1)); U.auto=U.get('autocam_v1:'+U.slug,'1')!=='0'; }
 /* 구 표면에서 카메라까지의 거리 × 배율. dist 는 구 중심에서 잰 값, lo 는 표면을 뚫지 않는 하한 */
-U.alt=function(dist,lo){ return U.z===1?dist:Math.max(Math.min(dist,lo||1.05),1+(dist-1)*U.z); };
+U.alt=function(dist,lo){ if(U.z===1) return dist; var d=1+(dist-1)*U.z, f=U.z>ZMAX&&U.far&&U.far(); if(U.z>ZMAX) d=Math.min(d,Math.max(1+(dist-1)*ZMAX,f?f.to:0)); return Math.max(Math.min(dist,lo||1.05),d); };
 /* {D:거리} 모양의 구도 */
 U.zd=function(p){ if(U.z===1||!p) return p; var o={}; for(var k in p) o[k]=p[k]; o.D=p.D*U.z; return o; };
 /* 자동 카메라 OFF: 끈 순간의 구도에 머문다 */

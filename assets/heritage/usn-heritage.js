@@ -12,7 +12,7 @@
 (function(w,d){
 'use strict';
 if(w.USN_HERITAGE||/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
-var root=d.documentElement, BASE=new URL('.',(d.currentScript&&d.currentScript.src)||location.origin+'/assets/heritage/').href, V='1.0', KEY='usannote_capbox_v1';
+var root=d.documentElement, BASE=new URL('.',(d.currentScript&&d.currentScript.src)||location.origin+'/assets/heritage/').href, V='1.1', KEY='usannote_capbox_v1';
 var SLUG=(location.pathname.split('/').pop()||'').replace(/\.html$/,''), LG=['ko','en','ja','zh-tw','zh-cn'], DATA=null, names=[];
 function has(c){ return root.classList.contains(c); }
 function li(){ var l=(root.lang||'ko').toLowerCase(), i=LG.indexOf(l); return i>=0?i:/^zh/.test(l)?(/tw|hk|hant/.test(l)?3:4):Math.max(0,['ko','en','ja'].indexOf(l.slice(0,2))); }
