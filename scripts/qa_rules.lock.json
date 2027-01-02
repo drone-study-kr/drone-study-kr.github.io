@@ -89,23 +89,23 @@
     "S06": "3bcf04563d125e86",
     "S07": "1f9cc4062dc4be28",
     "S08": "91b2034369008a77",
-    "S09": "66b48a70e5b32f11",
-    "S10": "e2cb3d18705c4955",
+    "S09": "3168890d4d957376",
+    "S10": "d8385b45358ef02d",
     "S11": "33411b2e8350c9fe",
-    "S12": "e3243c48c55270c3",
+    "S12": "8c10dd54984d0e87",
     "S13": "8f8ea54bc814a758",
     "S14": "993b9384e9de2216",
-    "S15": "a74bc586b6ca0f82",
+    "S15": "99c78e13b94e6e7d",
     "S16": "6e616f93e885d124",
-    "S17": "2402da0c5f25e8aa",
+    "S17": "0dd941673fd869de",
     "S18": "29a478fe9077943b",
     "S19": "2cbace3a68d42a65",
-    "S20": "f795bb06c0c6b749",
-    "S21": "cb52db85aa5fb563",
+    "S20": "620c30a48c81a70e",
+    "S21": "282d27afe498e122",
     "S22": "7b4109dddcbf60f3",
     "S23": "7dbebf1905eb6987",
     "S24": "0a113e4de74f19e7",
-    "S25": "828e58a6b138179d",
+    "S25": "6b7e98dd86bc7091",
     "S26": "6e7693a58178d2ef",
     "S27": "e992e6d9ae8489bd",
     "S28": "8800b714941b3261",
@@ -133,7 +133,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "24c0daa57fe00257fed3fe7dd17c3af072fd891760d90be6f9cf06309cacd04b"
+   "sha": "9063bda41a9905a8f94d1b426e903c97a17d170c210c388a90ad0f1206b213d7"
   },
   "engine.consts": {
    "kind": "consts",
@@ -425,15 +425,15 @@
     "S06": "00604c2a5cd66764",
     "S07": "78c03b3757df6374",
     "S08": "a66a5ce56aeb9f87",
-    "S09": "320b022b3e398831",
-    "S10": "7b9d044697a9345c",
+    "S09": "796c6a54077928b3",
+    "S10": "10c0d770d68634f3",
     "S11": "b4462bd0defee1f9",
     "S12": "0c8ef2b7e2b1de44",
     "S13": "7bad7de6ebcf6fbf",
     "S14": "6e6e1cc045fd508a",
-    "S15": "9f6623fcb6ec1349",
+    "S15": "d526974f33fee836",
     "S16": "7cb66a7c4d4acda6",
-    "S17": "759c96ef332ee5e6",
+    "S17": "a8bc47c7d420250d",
     "S18": "d374f4262cdfff8f",
     "S19": "71b4dd13a503d6b0",
     "S20": "e180f5b55c622505",
@@ -469,13 +469,13 @@
     "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "2c27522f888c13ef62c76a15083173f175ac35ba58125e47f76513bceaa35922"
+   "sha": "bde68c6d4a39bbbee344f19ba310432b31c81e3f8335639069dbcb6152e4fbd6"
   }
  },
- "blocks_sha": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+ "blocks_sha": "9a0ee2152f2395ac0326580caca64a8f9e4e988d9d5c2abfccbadec902e4c4bd",
  "files": {
-  "CLAUDE.md": "1351a7c1cfd16c73ae81b83a260cc924c4ef05a5421fc871f719741d79c3dc85",
-  "scripts/usan_qa.py": "cbcac341d91aca9c6b3768c477ec463bd5dc18241c6b897b75406af4ea53e576"
+  "CLAUDE.md": "c62cf3cbc2e8e0e005f3cd7822a34ef506654c8a0053c565a96a7b47ecd4b8f9",
+  "scripts/usan_qa.py": "b15678baed0a5d48b3378874f86539c8d4baddd33cc67a1d0798e452be302822"
  },
  "history": [
   {
@@ -947,8 +947,89 @@
    "new": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
    "prev": "23979899a74e7d84344d31ae53648ac25207ba0c2f8486be414691692769a87c",
    "reason": "F01·F02·F05: 그래픽카드 없는 서버의 값은 참고(🟡)로만, 합격·불합격은 실제 GPU·실기기에서만 (2027-01-02 11:40 사람이 승인)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 12:59:56 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "S09",
+     "kind": "changed",
+     "text": "규칙 S09 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S10",
+     "kind": "changed",
+     "text": "규칙 S10 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S12",
+     "kind": "changed",
+     "text": "규칙 S12 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S15",
+     "kind": "changed",
+     "text": "규칙 S15 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S17",
+     "kind": "changed",
+     "text": "규칙 S17 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S20",
+     "kind": "changed",
+     "text": "규칙 S20 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S21",
+     "kind": "changed",
+     "text": "규칙 S21 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S25",
+     "kind": "changed",
+     "text": "규칙 S25 문구·정규식 변경"
+    },
+    {
+     "block": "qa.spec",
+     "id": "S09",
+     "kind": "changed",
+     "text": "규칙 S09 문구·정규식 변경"
+    },
+    {
+     "block": "qa.spec",
+     "id": "S10",
+     "kind": "changed",
+     "text": "규칙 S10 문구·정규식 변경"
+    },
+    {
+     "block": "qa.spec",
+     "id": "S15",
+     "kind": "changed",
+     "text": "규칙 S15 문구·정규식 변경"
+    },
+    {
+     "block": "qa.spec",
+     "id": "S17",
+     "kind": "changed",
+     "text": "규칙 S17 문구·정규식 변경"
+    }
+   ],
+   "new": "9a0ee2152f2395ac0326580caca64a8f9e4e988d9d5c2abfccbadec902e4c4bd",
+   "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+   "reason": "S09·S10·S12·S15·S17·S20·S21·S25의 '지도 9편'을 실제 편수 '지도 11편'으로 고침. 문구만 바뀌고 검사 대상과 기준값은 그대로 (2027-01-02 12:59 사람이 승인)"
   }
  ],
- "updated_at": "2027-01-02 11:42:42 KST",
+ "updated_at": "2027-01-02 12:59:56 KST",
  "version": 1
 }
