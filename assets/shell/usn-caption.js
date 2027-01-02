@@ -1,4 +1,4 @@
-/* 우산노트 · usn-caption.js v1.0 (2027-01-01) — 자막 · 명언 · 설명 창을 사용자가 마음대로 옮기고 크기를 바꾸는 단 하나의 파일 (규격 S33)
+/* 우산노트 · usn-caption.js v1.1 (2027-01-02) — 자막 · 명언 · 설명 창을 사용자가 마음대로 옮기고 크기를 바꾸는 단 하나의 파일 (규격 S33)
 
    🔒 사용자 커스텀 필수 기능이다. 어떤 개편에서도 지우거나 숨기거나 줄이지 않는다(CLAUDE.md 3장 '사용자 커스텀 보호'). scripts/usan_qa.py 의 S33 가 지킨다
 
@@ -17,7 +17,7 @@
 (function(w,d){
 'use strict';
 if(w.USN_CAP||/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
-var root=d.documentElement, KEY='usannote_capbox_v1', HOLD=400, SLIP=10, KMIN=.7, KMAX=2, STEP=.1, GAP=8;
+var root=d.documentElement, KEY='usannote_capbox_v1', HOLD=400, SLIP=10, KMIN=.7, KMAX=2, STEP=.1, GAP=8, CALM=460;
 function has(c){ return root.classList.contains(c); }
 function $(s){ return d.querySelector(s); }
 function clamp(v,a,b){ return v<a?a:v>b?b:v; }
@@ -129,6 +129,8 @@ var css=d.createElement('style'); css.id='usn-caption-css'; css.textContent=
 'html.ux-land #usnCap{width:100vh;height:100vw;left:100vw;transform-origin:0 0;transform:rotate(90deg)}html.ux-land.land-ccw #usnCap{left:0;top:100vh;transform:rotate(-90deg)}'+
 '.usn-capt{position:absolute;left:0;top:0;display:flex;box-sizing:border-box;height:32px;border:1px solid var(--usn-line,rgba(201,164,84,.3));border-radius:10px;background:var(--usn-navy,rgba(11,21,38,.86));color:var(--usn-ink,#D9D3C4);pointer-events:auto;opacity:1;transition:opacity .18s ease}'+
 '.usn-capt[hidden]{display:none}.usn-capt.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s .3s}'+
+/* 명작관·스페셜: 막대가 숨으면 설명 창이 그 자리로 내려온다. 단추가 천천히 흐려지면 그동안 글을 덮으므로 바로 물러난다 */
+(MAP?'':'.usn-capt.off{transition:none}')+
 '.usn-capt button{position:relative;display:grid;place-items:center;box-sizing:border-box;width:36px;height:30px;min-width:0;min-height:0;margin:0;padding:0;border:0;border-radius:9px;background:none;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}'+
 '.usn-capt button+button{border-left:1px solid var(--usn-hair,rgba(201,164,84,.16));border-radius:0 9px 9px 0}.usn-capt button+button:not(:last-child){border-radius:0}.usn-capt button:first-child{border-radius:9px 0 0 9px}'+
 '.usn-capt button::before{content:"";position:absolute;inset:-7px 0}.usn-capt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}'+
@@ -170,7 +172,10 @@ function walls(B){ var S=size(), o=[]; [].forEach.call(d.querySelectorAll(BLK),f
   var H=w.MuseumHud&&w.MuseumHud.box&&w.MuseumHud.box(); if(H) o.push(turn(H));
   BOX.forEach(function(X){ var e=X.el(); if(e&&X.on(e)) o.push(X.rect(e)); if(X!==B&&X.bar&&!X.bar.classList.contains('off')) o.push(box(X.bar)); }); return o; }
 function cost(x,y,W,H,o,g){ var s=0; o.forEach(function(r){ var a=Math.min(x+W+g,r.r)-Math.max(x-g,r.l), b=Math.min(y+H+g,r.b)-Math.max(y-g,r.t); if(a>0&&b>0) s+=a*b; }); return s; }
-function tool(B,now){ var e=B.el(), on=!!e&&awake()&&hand.B!==B&&B.on(e); if(!on){ if(B.bar) B.bar.classList.add('off'); return; } if(!B.bar) build(B);
+/* 막대가 다시 나오면 설명 창이 막대 위로 올라간다(0.2초마다 자리를 다시 잡는다). 창이 CALM 동안 멈춘 것을 본 뒤에 단추를 세워야 글을 덮지 않는다 */
+function calm(B,e){ if(MAP||!B.slept) return true; var r=B.rect(e), g=[r.l,r.t,r.r,r.b].map(Math.round).join(), t=Date.now(); if(g!==B.sig){ B.sig=g; B.since=t; } if(t-B.since>=CALM){ B.slept=false; return true; }
+  if(!B.wait) B.wait=setTimeout(function(){ B.wait=0; tool(B); },60); return false; }
+function tool(B,now){ var e=B.el(), up_=awake(), on=!!e&&up_&&hand.B!==B&&B.on(e); if(!up_||B.slept===undefined){ B.slept=true; B.sig=''; } if(!on){ if(B.bar) B.bar.classList.add('off'); return; } if(!calm(B,e)) return; if(!B.bar) build(B);
   var k=kOf(B.id); B.less.disabled=k<=KMIN; B.more.disabled=k>=KMAX; B.home.disabled=k===1&&!moved(B);
   var r=B.rect(e), S=size(), W=B.bar.offsetWidth||146, H=32, key=[r.l,r.t,r.r,r.b,S].map(String).join(), o, c, best=null, low=1/0, i, x, y, v;
   /* 누르고 있는 단추가 손가락 밑에서 달아나지 않게, 쓰는 동안은 글을 덮지 않는 한 제자리에 둔다 */
