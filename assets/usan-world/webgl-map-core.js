@@ -3,7 +3,7 @@
    · 글·사실·좌표의 원본은 episodes/<편>/episode.json 하나다. webgl-maps/<편>.json 은 거기서 만든 시각표일 뿐이다(scripts/build_webgl_maps.py)
    · 같은 시각이면 언제나 같은 그림이다. 이동체와 카메라는 앞 장을 기억하지 않는다(이름표의 자리만 기억한다)
 
-   쓰기  import { createMap } from '/assets/usan-world/webgl-map-core.js?v=2';
+   쓰기  import { createMap } from '/assets/usan-world/webgl-map-core.js?v=4';
          const map = await createMap(상자, { key: 'alexander', lang: 'ko' });
          map.show(0);  map.update(37.5, { dt, playing: true });     // 장면 번호, 장면의 몇 %
 

@@ -1,4 +1,4 @@
-/* 우산노트 · WebGL 지도의 이동체 v1.0 (2027-01-02) — 지도 위를 걷고 달리고 항해하는 작은 모형. 모두 코드로 빚으며 내려받는 모형은 없다
+/* 우산노트 · WebGL 지도의 이동체 v1.1 (2027-01-02) — 지도 위를 걷고 달리고 항해하는 작은 모형. 모두 코드로 빚으며 내려받는 모형은 없다
    · 앞은 +z, 위는 +y, 키(배는 길이)가 1 이다. 크기는 코어가 화면 픽셀로 정한다
    · 점마다 색(rgb)과 ext(진영 색을 입히는 몫, 흔들 팔다리의 부호, 축의 높이, 축의 z)를 가진다. 걸음과 노는 셰이더가 움직인다
    · KIND 의 값: px 화면 크기 · cols·rows 대열 · gap 앞뒤 간격 · lat 옆 간격(몸집의 몫) · at 'land'·'sea'·'air' · r 땅·바다를 살필 반지름 */
@@ -21,6 +21,8 @@ export const KIND = {
   plane:   { px: 38, cols: 3, rows: 2, gap: 1.05, lat: 1.05, at: 'air', r: 0, step: 1 }
 };
 
+/* 다른 묶음(h10/era-units.js)이 더하는 이동체: KIND[이름] 에 규격을, EXTRA[이름] 에 (T, 도구) => 도형을 적는다. 이미 있는 16종은 그대로다 */
+export const EXTRA = {};
 const C = { skin: [.62, .43, .31], iron: [.44, .46, .48], dark: [.10, .09, .08], wood: [.30, .18, .10], pale: [.50, .34, .20], hide: [.27, .16, .09], bay: [.33, .19, .11], sand: [.58, .43, .27], sailc: [.80, .74, .62], steel: [.35, .39, .43], olive: [.25, .27, .18], cloth: [.55, .50, .42], gold: [.72, .55, .25], red: [.40, .12, .09] };
 
 export function buildUnits(T) {
@@ -69,5 +71,5 @@ export function buildUnits(T) {
     sub(s) { s.hull([[-.52, .008, .05, .08], [-.30, .042, .01, .09], [.10, .046, 0, .095], [.38, .030, .01, .09], [.54, .004, .05, .08]], C.steel, { t: .22 }); s.box(.045, .075, .13, [0, .125, .02], C.steel, { t: .35 }).cyl(.004, .004, .10, [0, .20, .03], C.dark, { n: 4 }).box(.014, .020, .06, [0, .11, .18], C.dark); },
     plane(s) { const y = .2; s.cyl(.035, .060, .74, [0, y, 0], C.olive, { r: [-PI / 2, 0, 0], n: 8, t: .2 }).cyl(.045, .056, .08, [0, y, .38], C.dark, { r: [PI / 2, 0, 0], n: 8 }); s.box(1.02, .020, .18, [0, y - .01, .12], C.olive, { t: .35 }).box(.36, .016, .11, [0, y + .01, -.33], C.olive, { t: .35 }).box(.016, .15, .12, [0, y + .08, -.33], C.olive, { t: .6 }).ball(.05, [0, y + .055, .06], C.steel, { s: [.8, .8, 1.6] }); }
   };
-  return { get(kind) { if (!cache[kind]) { const s = shape(); MAKE[kind](s); cache[kind] = s.done(); } return cache[kind]; }, dispose() { Object.values(cache).forEach(g => g.dispose()); } };
+  return { get(kind) { if (!cache[kind]) { if (EXTRA[kind]) cache[kind] = EXTRA[kind](T, { shape, man, horse, C, PI, make: k => { const s = shape(); MAKE[k](s); return s.done(); } }); else { const s = shape(); MAKE[kind](s); cache[kind] = s.done(); } cache[kind].attributes.position.name = kind; /* 검사기가 무엇인지 알아보는 이름 */ } return cache[kind]; }, dispose() { Object.values(cache).forEach(g => g.dispose()); } };
 }
