@@ -22,9 +22,9 @@ var css = el('style', ''); css.textContent =
 '.usw-b,.usw-f button,.usw-s button{all:unset;box-sizing:border-box;display:inline-grid!important;place-items:center;flex:none;width:44px;height:44px;border-radius:8px;color:#D9D3C4;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.usw-b:active,.usw-f button:active,.usw-s button:active{opacity:.78}.usw-b:focus-visible,.usw-f button:focus-visible,.usw-s button:focus-visible{outline:2px solid #D2AC5C;outline-offset:-3px}' +
 '.usw-b svg,.usw-f svg,.usw-s svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}' +
 '.usw-g{display:inline-flex;flex:none}.usw-g.fl{position:absolute;z-index:3;border-radius:0 0 0 8px;background:rgba(10,18,32,.72)}' +
-'.usw-f{position:relative;flex:none;height:20px;margin:0;padding:0;clear:both}.usw-f.usw-f.usw-f button{position:absolute!important;left:0;bottom:0;height:36px!important;width:44px!important;place-items:end start;padding:0 0 5px 6px!important;touch-action:none;cursor:nesw-resize;opacity:.8}.usw-f.usw-f.usw-f svg{width:16px!important;height:16px!important}' +
+'.usw-f{position:relative;flex:none;height:20px;margin:0;padding:0;clear:both}.usw-f.usw-f.usw-f button{position:absolute!important;inset:auto auto 0 0!important;height:36px!important;width:44px!important;place-items:end start;padding:0 0 5px 6px!important;touch-action:none;cursor:nesw-resize;opacity:.8}.usw-f.usw-f.usw-f svg{width:16px!important;height:16px!important}' +
 '.usw-s{display:none}[data-usw-min]>.usw-s{display:flex!important;align-items:center;min-height:44px;padding-left:14px}.usw-s span{flex:1 1 auto;min-width:0;overflow:hidden;font-size:14px;font-weight:700;line-height:1.35;color:#FBF4E2;white-space:nowrap;text-overflow:ellipsis}' +
-'[data-usw-min]>:not(.usw-s){display:none!important}[data-usw-min][data-usw-min]{width:min(300px,calc(100vw - 24px))!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;overflow:hidden!important;translate:none!important}' +
+'[data-usw-min]>:not(.usw-s){display:none!important}[data-usw-min][data-usw-min]{width:min(300px,calc(100vw - 24px))!important;height:fit-content!important;min-height:0!important;max-height:none!important;padding:0!important;overflow:hidden!important;translate:none!important}' +
 '.usn-pp-l:has([data-usw-min]){background:none!important;pointer-events:none!important}.usn-pp-l [data-usw-min]{pointer-events:auto}';
 d.head.appendChild(css);
 
@@ -53,7 +53,8 @@ function dress(e, c) {
   W.bs = el('button', '', I.size); f.appendChild(W.bs); e.appendChild(f); if (c.foot === 'pad') { f.style.cssText = 'position:absolute;left:0;width:44px;bottom:' + getComputedStyle(e).paddingBottom; W.pad = f; }   /* 아래 막대가 덮는 시트는 그 위에 놓는다 */
   W.st = el('span', ''); W.sb = el('button', '', I.back); W.sx = el('button', '', I.x); s.appendChild(W.st); s.appendChild(W.sb); s.appendChild(W.sx); e.appendChild(s);
   W.bl.addEventListener('click', function (v) { v.stopPropagation(); var L = C.light, k = L[(L.indexOf(W.k) + 1) % L.length]; light(W, k); (store[c.id] = store[c.id] || {}).b = k; keep(); label(W); });
-  if (W.bm) W.bm.addEventListener('click', function (v) { v.stopPropagation(); var t = c.title && e.querySelector(c.title); W.st.textContent = t ? t.firstChild && t.firstChild.nodeType === 3 ? t.firstChild.nodeValue : t.textContent : ''; e.setAttribute('data-usw-min', ''); label(W); if (!v.detail) W.sb.focus({ preventScroll: true }); });
+  if (W.bm) W.bm.addEventListener('click', function (v) { v.stopPropagation(); var t = c.title && e.querySelector(c.title); W.st.textContent = t ? t.firstChild && t.firstChild.nodeType === 3 ? t.firstChild.nodeValue : t.textContent : ''; free(W); e.setAttribute('data-usw-min', ''); label(W);   /* 정해 둔 크기를 풀어야 한 줄로 접힌다. 펼칠 때 recall 이 되돌린다 */
+    if (!v.detail) W.sb.focus({ preventScroll: true }); });
   W.sb.addEventListener('click', function (v) { v.stopPropagation(); e.removeAttribute('data-usw-min'); recall(W); place(W); if (W.bm && !v.detail) W.bm.focus({ preventScroll: true }); });
   W.sx.addEventListener('click', function (v) { v.stopPropagation(); e.removeAttribute('data-usw-min'); shut(W); });
   grip(W); light(W, (store[c.id] || {}).b || 1); if (C.light.indexOf(W.k) < 0) light(W, 1); recall(W); place(W); label(W);
