@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko" class="usn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>어원·상식 팝업 미리보기 — usannote.com</title>
+<!-- 단독 미리보기. 어디에도 연결하지 않는다
+     ?mode=shorts 3초 훅 · ?lang=ko|en|ja|zh-tw|zh-cn · ?work=roman-empire-map · ?id=20 · ?clean=1 조작 단추 없는 촬영 화면 -->
+<script src="assets/shell/usn-back.js?v=1.1"></script>
+<script src="assets/shell/usn-head.js?v=1.9"></script>
+<script src="usannote-fonts.js"></script>
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/shell/usn-shell.css?v=4.8">
+<style>
+html,*{-webkit-tap-highlight-color:transparent!important}
+:root{--bg:#0B1526;--ink:#F1F0EB;--dim:#A9B1BE;--line:rgba(201,164,84,.3);--gold:#E6CC92;--c:#56779B;--band:#132336;--foot:calc(max(10px,env(safe-area-inset-bottom,0px)) + 35px);
+ --sans:"Pretendard",system-ui,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;--serif:"Hahmlet","Nanum Myeongjo","Noto Serif KR","Noto Serif CJK KR",serif}
+:root:lang(ja){--sans:"Pretendard","Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;--serif:"Hahmlet","Hiragino Mincho ProN","Noto Serif JP","Noto Serif CJK JP",serif}
+:root:lang(zh-TW){--sans:"Pretendard","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif;--serif:"Hahmlet","Songti TC","Noto Serif TC","Noto Serif CJK TC",serif}
+:root:lang(zh-CN){--sans:"Pretendard","PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;--serif:"Hahmlet","Songti SC","Noto Serif SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:grid;grid-template-rows:auto minmax(0,1fr) var(--foot);height:100vh;height:100dvh;overflow:hidden;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);word-break:keep-all;overflow-wrap:anywhere;padding:0 env(safe-area-inset-right,0) 0 env(safe-area-inset-left,0)}
+:root:is(:lang(ja),:lang(zh)) body{word-break:normal;line-break:strict}
+:root:lang(ja) :is(.hook,h2){word-break:auto-phrase}   /* 낱말 가운데서 줄이 끊기지 않게 */
+button{font:inherit;color:inherit;margin:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:active{opacity:.78}
+button:focus-visible,.list:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.usn-wm{font-size:13px}   /* 자리·색은 usn-shell.css 그대로. 아래 --foot 만큼 모든 것이 서명을 비켜 선다 */
+
+header{display:grid;gap:10px;padding:max(12px,env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid var(--line)}
+.ttl{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{margin:0;font:600 20px/1.3 var(--serif)}
+.cnt{font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;padding:2px;border:1px solid var(--line);border-radius:10px}
+.seg button{min-height:40px;padding:0 4px;border-radius:8px;font-size:14px;font-weight:600;color:var(--dim);white-space:nowrap}
+.seg [aria-pressed=true]{background:rgba(201,164,84,.2);color:var(--gold)}
+#work{min-width:0}
+#work usn-select{display:flex;justify-content:space-between;width:100%;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-weight:600}
+
+/* 카드: 지도 위에 뜨는 팝업과 같은 상자 */
+#cards{overflow:auto;overscroll-behavior:contain;padding:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));max-width:1280px;margin:0 auto;padding:0;list-style:none}
+.card{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid color-mix(in srgb,var(--c) 42%,transparent);border-radius:12px;background:color-mix(in srgb,var(--band) 90%,var(--c))}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:26px;font-size:13px;line-height:1.4;color:color-mix(in srgb,var(--c) 45%,#fff)}
+.meta .at{margin-left:auto;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
+.bdg{padding:2px 9px;border:1px dashed var(--gold);border-radius:999px;font-size:12px;font-weight:600;color:var(--gold)}
+.card h2{margin:0;font:600 19px/1.4 var(--serif);text-wrap:balance}
+.card p{margin:0;font-size:15px;line-height:1.65;color:#DDDCD6}
+.card .src{margin-top:auto;padding-top:4px;font-size:12px;color:var(--dim)}
+.none{max-width:36em;margin:24px auto;text-align:center;color:var(--dim)}
+
+/* 쇼츠 훅 */
+#shorts{display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
+.list{display:none}
+.stage{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;min-width:0;padding:16px 24px 8px;background:color-mix(in srgb,var(--band) 90%,var(--c))}
+.stage .meta{font-size:14px}
+.say{display:flex;flex-direction:column;justify-content:center;gap:22px;min-height:0;padding:12px 0}
+.hook{margin:0;font:600 clamp(28px,8.6vw,38px)/1.36 var(--serif);text-wrap:balance}
+.bar{height:3px;border-radius:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);transform-origin:0 50%}
+.body{margin:0;font-size:18px;line-height:1.65;color:#E4E3DD;transition:opacity .3s ease}
+.wait .body{opacity:0}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ctl button{min-height:48px;padding:4px 8px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);border-radius:10px;font-size:15px;font-weight:600;line-height:1.25}
+.ctl .go{background:var(--ink);color:#141A26;border-color:var(--ink)}
+@media (min-width:1000px) and (min-height:600px){
+ #shorts{grid-template-columns:minmax(300px,420px) minmax(0,1fr)}
+ .list{display:block;overflow:auto;margin:0;padding:8px;list-style:none;border-right:1px solid var(--line)}
+ .list button{display:grid;grid-template-columns:28px minmax(0,1fr);width:100%;min-height:44px;padding:10px 12px;border-radius:8px;text-align:left;font-size:15px;line-height:1.45;color:#DDDCD6}
+ .list button span{color:var(--dim);font-variant-numeric:tabular-nums}
+ .list [aria-current=true]{background:rgba(201,164,84,.16);color:var(--gold)}
+ .stage{justify-self:center;align-self:center;height:calc(100% - 24px);aspect-ratio:9/16;max-width:100%;border-radius:12px}
+ .hook{font-size:32px}.body{font-size:17px}
+}
+@media (min-width:760px){
+ header{grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+ .seg{grid-auto-columns:auto}.seg button{padding:0 12px}
+ #work{grid-column:1/-1;max-width:420px}
+}
+/* 낮은 화면(가로로 누운 폰): 훅과 대본을 나란히 */
+@media (max-height:520px){
+ header{gap:8px;padding-block:8px}.seg button{padding:0 9px}
+ .stage{padding:8px 20px 4px}
+ .say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);grid-template-rows:auto auto;align-content:center;gap:12px 28px;padding:4px 0}
+ .hook{grid-row:1;font-size:25px}.bar{grid-row:2;align-self:start}.body{grid-column:2;grid-row:1/3;align-self:center;font-size:16px;line-height:1.55}
+ .ctl{grid-template-columns:repeat(4,minmax(0,1fr))}.ctl button{min-height:44px}
+}
+@media (max-height:520px) and (min-width:700px){
+ header:has(#work:not([hidden])){grid-template-columns:minmax(150px,1fr) auto auto}
+ header:has(#work:not([hidden])) .ttl{display:none}
+ #work{grid-column:1;grid-row:1;max-width:none}
+}
+
+/* 촬영 화면: 조작 단추를 모두 뺀다. 서명은 남는다 */
+html.clean :is(header,.ctl,.list){display:none!important}
+html.clean body{grid-template-rows:minmax(0,1fr) var(--foot)}
+html.clean #shorts{grid-template-columns:minmax(0,1fr)}
+html.clean .stage{justify-self:stretch;align-self:stretch;height:auto;aspect-ratio:auto;border-radius:0;padding-bottom:12vh}
+html.clean body:has(#shorts:not([hidden])){background:color-mix(in srgb,var(--band) 90%,var(--c))}
+@media (prefers-reduced-motion:reduce){.body{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl"><h1 id="h1"></h1><span class="cnt" id="cnt"></span></div>
+  <div class="seg" id="mode" role="group"><button type="button" data-m="cards"></button><button type="button" data-m="shorts"></button></div>
+  <div class="seg" id="langs" role="group"><button type="button" data-l="ko" lang="ko">한국어</button><button type="button" data-l="en" lang="en">English</button><button type="button" data-l="ja" lang="ja">日本語</button><button type="button" data-l="zh-tw" lang="zh-TW">繁體</button><button type="button" data-l="zh-cn" lang="zh-CN">简体</button></div>
+  <div id="work"></div>
+</header>
+<main id="cards"><ul class="grid" id="grid"></ul><p class="none" id="none" hidden></p></main>
+<main id="shorts" hidden>
+  <ol class="list" id="list"></ol>
+  <section class="stage" id="stage">
+    <div class="meta" id="smeta"></div>
+    <div class="say"><p class="hook" id="hook"></p><div class="bar" aria-hidden="true"><i id="bar"></i></div><p class="body" id="body"></p></div>
+    <div class="ctl"><button type="button" class="go" id="play"></button><button type="button" id="copy"></button><button type="button" id="prev"></button><button type="button" id="next"></button></div>
+  </section>
+</main>
+<span class="usn-wm" aria-hidden="true"><span class="usn-umb" id="umb"></span><b>usannote.com</b></span>
+<script src="assets/usannote-logo-live.js?v=3.1.1"></script>
+<script src="assets/etymology/usn-etymology.js?v=1.0"></script>
+<script>
+(function(){
+'use strict';
+const $=i=>document.getElementById(i), R=document.documentElement, Q=new URLSearchParams(location.search), LG=['ko','en','ja','zh-tw','zh-cn'], TAG=['ko','en','ja','zh-TW','zh-CN'], HOOK=3;
+const TX={
+ h1:['어원·상식 팝업','Word Origins & Trivia','語源・豆知識','詞源與常識','词源与常识'], cards:['팝업 카드','Popup cards','ポップアップ','彈出卡片','弹出卡片'], shorts:['쇼츠 훅','Shorts hooks','ショートのフック','短影音開場','短视频开场'],
+ all:['모든 작품','All works','すべての作品','所有作品','所有作品'], workL:['작품 고르기','Choose a work','作品を選ぶ','選擇作品','选择作品'],
+ none:['이 작품에 맞는 글이 아직 없습니다.','No entries match this work yet.','この作品に合う項目はまだありません。','目前還沒有適合這部作品的條目。','目前还没有适合这部作品的条目。'],
+ err:['자료를 불러오지 못했습니다. 새로고침해 주세요.','Could not load the entries. Please refresh.','データを読み込めませんでした。再読み込みしてください。','無法載入資料，請重新整理。','无法加载数据，请刷新页面。'],
+ src:['출처 키워드','Source keywords','出典キーワード','出處關鍵字','出处关键词'], play:['▶ 3초 훅 재생','▶ Play 3-second hook','▶ 3秒フックを再生','▶ 播放3秒開場','▶ 播放3秒开场'], stop:['■ 멈춤','■ Stop','■ 停止','■ 停止','■ 停止'],
+ copy:['대본 복사','Copy script','台本をコピー','複製腳本','复制脚本'], copied:['복사했습니다','Copied','コピーしました','已複製','已复制'], fail:['복사하지 못했습니다','Copy failed','コピーできません','無法複製','无法复制'], prev:['이전','Previous','前へ','上一則','上一条'], next:['다음','Next','次へ','下一則','下一条'],
+ war:['전쟁사','War','戦争史','戰爭史','战争史'], civilization:['문명·인물','Civilization','文明・人物','文明與人物','文明与人物'], economy:['경제·사회','Economy & society','経済・社会','經濟與社會','经济与社会']
+};
+const BOOKS={'moby-dick':['모비 딕','Moby-Dick','白鯨','白鯨記','白鲸'],'treasure-island':['보물섬','Treasure Island','宝島','金銀島','金银岛'],'odyssey':['오디세이아','The Odyssey','オデュッセイア','奧德賽','奥德赛'],'eighty-days':['80일간의 세계 일주','Around the World in Eighty Days','八十日間世界一周','環遊世界八十天','八十天环游地球'],'monte-cristo':['몬테크리스토 백작','The Count of Monte Cristo','モンテ・クリスト伯','基度山恩仇記','基督山伯爵']};
+const CAT={war:'war',civilization:'religion_civ',economy:'economy'};
+let li=Math.max(0,LG.indexOf((Q.get('lang')||'ko').toLowerCase())), mode=Q.get('mode')==='shorts'?'shorts':'cards', work=Q.get('work')||'', no=+Q.get('id')||1, D=null, TM=null, WK=[], items=[], raf=0, cp=0;
+const t=k=>TX[k][li], mk=(n,c,s)=>{const e=document.createElement(n);if(c)e.className=c;if(s!=null)e.textContent=s;return e;};
+const clean=/[?&]clean\b/.test(location.search); if(clean) R.classList.add('clean');
+const paint=(e,f)=>{const c=TM.categories[CAT[f]];e.style.setProperty('--c',c.color);e.style.setProperty('--band',c.band);};
+const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+function meta(box,h){ box.replaceChildren(mk('span','',t(h.field)+' · '+h.no)); if(h.badge) box.append(mk('span','bdg',h.badge)); }
+const glue=(a,b)=>a+(li<2?' ':'')+b;
+
+function url(){ const p=new URLSearchParams(); if(mode==='shorts') p.set('mode','shorts'); p.set('lang',LG[li]); if(work&&mode==='cards') p.set('work',work); if(mode==='shorts') p.set('id',no); if(clean) p.set('clean','1'); history.replaceState(history.state,'','?'+p); }
+function words(){
+  R.lang=TAG[li]; $('h1').textContent=t('h1'); document.title=t('h1')+' — usannote.com';
+  $('cnt').textContent=D.count+' / '+D.total;
+  document.querySelectorAll('#mode button').forEach(b=>{b.textContent=t(b.dataset.m);b.setAttribute('aria-pressed',b.dataset.m===mode);});
+  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LG[li]));
+  ['prev','next','copy'].forEach(k=>$(k).textContent=t(k));
+  const s=document.createElement('usn-select'); s.setAttribute('aria-label',t('workL'));
+  [['',t('all')]].concat(WK.map(w=>[w.id,w.n[li]])).forEach(o=>{const e=new Option(o[1],o[0]);if(o[0]===work){e.selected=true;e.setAttribute('selected','');}s.append(e);});
+  s.addEventListener('change',()=>{work=s.value;cards();url();}); $('work').replaceChildren(s);
+}
+async function cards(){
+  const hs=work?await getEtymologyHints(work,LG[li]):items;
+  $('grid').replaceChildren(...hs.map(h=>{const c=mk('li','card');paint(c,h.field);const m=mk('div','meta');meta(m,h);if(h.at!=null)m.append(mk('span','at',mmss(h.at)));c.append(m,mk('h2','',h.lead),mk('p','',glue(h.hook,h.body)),mk('p','src',t('src')+': '+h.source));return c;}));
+  $('none').hidden=hs.length>0; $('none').textContent=t('none'); $('cards').scrollTop=0;
+}
+function stop(full){ cancelAnimationFrame(raf); raf=0; $('stage').classList.remove('wait'); $('bar').style.transform='scaleX('+(full===false?0:1)+')'; $('play').textContent=t('play'); }
+function short(){
+  const h=items.find(x=>x.no===no)||items[0]; no=h.no; stop(); paint($('stage'),h.field); paint(document.body,h.field); meta($('smeta'),h);
+  $('hook').textContent=h.hook; $('body').textContent=h.body; document.querySelector('.usn-wm').style.setProperty('--usn-cat',TM.categories[CAT[h.field]].color);
+  $('list').querySelectorAll('button').forEach(b=>{const on=+b.dataset.n===no;b.setAttribute('aria-current',on);if(on)b.scrollIntoView({block:'nearest'});});
+  clearTimeout(cp); $('copy').textContent=t('copy');
+}
+function play(){
+  if(raf) return stop(); const t0=performance.now(); $('stage').classList.add('wait'); $('play').textContent=t('stop');
+  (function f(now){const k=Math.min(1,Math.max(0,(now-t0)/1000/HOOK));$('bar').style.transform='scaleX('+k+')';if(k<1)raf=requestAnimationFrame(f);else stop();})(t0);
+}
+function step(d){ const i=items.findIndex(x=>x.no===no); no=items[(i+d+items.length)%items.length].no; short(); url(); }
+async function copy(){
+  const h=items.find(x=>x.no===no), s=(h.badge?'['+h.badge+'] ':'')+h.hook+'\n'+h.body+'\n'+t('src')+': '+h.source; let ok=true;
+  try{await navigator.clipboard.writeText(s);}catch(e){ok=false;}
+  $('copy').textContent=t(ok?'copied':'fail'); clearTimeout(cp); cp=setTimeout(()=>$('copy').textContent=t('copy'),1600);
+}
+async function draw(){
+  items=await UsanEtymology.all(LG[li]); words(); const S=mode==='shorts'; stop();
+  $('cards').hidden=S; $('shorts').hidden=!S; $('work').hidden=S;
+  if(S){ $('list').replaceChildren(...items.map(h=>{const l=mk('li'),b=mk('button');b.type='button';b.dataset.n=h.no;b.append(mk('span','',h.no),document.createTextNode((h.badge?'['+h.badge+'] ':'')+h.hook));b.onclick=()=>{no=h.no;short();url();};l.append(b);return l;})); short(); }
+  else { document.body.removeAttribute('style'); document.querySelector('.usn-wm').style.setProperty('--usn-cat',TM.categories.world_history.color); await cards(); }
+  url(); R.dataset.ready=mode+'-'+LG[li];
+}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw();});
+document.querySelectorAll('#langs button').forEach(b=>b.onclick=()=>{li=LG.indexOf(b.dataset.l);draw();});
+$('play').onclick=play; $('copy').onclick=copy; $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1);
+document.addEventListener('keydown',e=>{if(mode==='shorts'&&!e.target.closest('usn-select')){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);}});
+(window.__FONTS||[]).forEach(f=>new FontFace(f.family,'url('+f.src+')',{weight:f.weight,display:'swap'}).load().then(x=>document.fonts.add(x)).catch(()=>{}));
+UsanLogoLive.mount($('umb'),{bare:true});
+Promise.all([UsanEtymology.load(),fetch('assets/theme-map.json?v=9').then(r=>r.json()),fetch('assets/home-timeline.json').then(r=>r.json())]).then(a=>{
+  D=a[0]; TM=a[1]; WK=a[2].works.filter(w=>D.works[w.id]).map(w=>({id:w.id,n:w.n})).concat(Object.keys(BOOKS).map(k=>({id:k,n:BOOKS[k]}))); return draw();
+}).catch(e=>{console.error(e);$('none').hidden=false;$('none').textContent=t('err');});
+})();
+</script>
+</body>
+</html>
