@@ -1,33 +1,33 @@
 {
  "alexander-map.html": {
   "verdict": "PASS",
-  "score": 93,
-  "hash": "6b36a73b03779fb2",
+  "score": 94,
+  "hash": "7d5066ef5e15c6b4",
   "date": "2027-01-02",
   "scenes": [
-   94,
-   99,
-   98,
    95,
+   100,
+   99,
+   96,
    93,
-   93,
-   89
+   94,
+   90
   ],
   "why": []
  },
  "bible-map.html": {
   "verdict": "PASS",
-  "score": 86,
-  "hash": "a9aacc45c098565c",
+  "score": 85,
+  "hash": "61c3ae8f14bcceeb",
   "date": "2027-01-02",
   "scenes": [
-   89,
-   89,
+   86,
+   86,
+   88,
+   81,
    88,
    82,
-   89,
-   83,
-   96
+   92
   ],
   "why": []
  },
@@ -285,17 +285,17 @@
  },
  "museum/silkroad-trade-3d.html": {
   "verdict": "PASS",
-  "score": 86,
-  "hash": "8b290129d5cdd649",
+  "score": 84,
+  "hash": "6cb6809a10faaa4d",
   "date": "2027-01-02",
   "scenes": [
    91,
    91,
    89,
    93,
-   80,
+   82,
    87,
-   87
+   77
   ],
   "why": []
  },
@@ -428,16 +428,16 @@
  },
  "world-civ-map.html": {
   "verdict": "PASS",
-  "score": 89,
-  "hash": "f7a4deae87fc6d5e",
+  "score": 88,
+  "hash": "37338b86515ebc37",
   "date": "2027-01-02",
   "scenes": [
-   85,
-   95,
-   85,
-   91,
+   83,
+   93,
    86,
-   94,
+   90,
+   88,
+   92,
    95
   ],
   "why": []
@@ -461,16 +461,16 @@
  "ww2-3d.html": {
   "verdict": "PASS",
   "score": 92,
-  "hash": "b90ce3c67878cf49",
+  "hash": "d1313eb53e8f8961",
   "date": "2027-01-02",
   "scenes": [
    92,
    96,
    95,
    94,
-   95,
-   92,
-   87
+   94,
+   98,
+   86
   ],
   "why": []
  },

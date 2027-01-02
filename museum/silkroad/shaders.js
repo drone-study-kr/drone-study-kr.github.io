@@ -1,10 +1,11 @@
-/* 실크로드 3D · 지상 무대 셰이더 한 벌 (2026-12-31)
+/* 실크로드 3D · 지상 무대 셰이더 한 벌 (2026-12-31 · 2027-01-02 밤과 등불, 발밑 그늘, 디딘 발)
    specials/storm-sea/shaders.js 와 같은 방식: GLSL ES 3.0 의 좁은 부분으로 한 번만 쓰고, WebGL2 는 그대로, WebGPU 는 toWGSL() 이 옮겨 같은 장면을 그린다.
    지켜야 할 것: 변수는 한 줄에 하나씩 선언, if·for 는 반드시 { }, 삼항 연산자와 스위즐 대입(a.xy=…) 금지, 매개변수에 다시 대입 금지,
                 smoothstep 은 작은 값부터, 음수의 pow 금지 */
 (function (w) {
 'use strict';
 var NH = 24;                       /* 대상 행렬 자리 수(낙타 + 고삐꾼) */
+var NL = 10;                       /* 등불 자리 수 */
 var UBO = [
   ['vp', 'mat4'], ['smat', 'mat4'],
   ['cam', 'vec4'],                 /* 카메라 자리, 시간 */
@@ -18,6 +19,8 @@ var UBO = [
   ['wc', 'vec4'],                  /* 물 빛깔, 물결 세기 */
   ['trk', 'vec4'],                 /* 발자국: 길 종류, 맨 앞 자리, 줄 길이, 낙타 수 */
   ['sp', 'vec4'],                  /* 해의 화면 자리 xy, 보이는 정도, 화면 섞기 */
+  ['nt', 'vec4'],                  /* 밤의 정도, 등불 수, 등불 빛이 옅어지는 빠르기, 행렬 자리 수 */
+  ['lp', 'vec4', NL],              /* 등불 자리 xyz · 세기 */
   ['ha', 'vec4', NH], ['hb', 'vec4', NH]            /* 자리 xyz·방위 / 걸음 위상·크기·종류(0 짐 1 기수 2 사람)·앞뒤 기울기 */
 ];
 var COMMON = `
@@ -27,6 +30,25 @@ vec3 v3(float x){ return vec3(x,x,x); }
 float hash1(vec2 p){ vec3 q=fract(vec3(p.x,p.y,p.x)*0.1031); vec3 r=q+v3(dot(q,q.yzx+v3(33.33))); return fract((r.x+r.y)*r.z); }
 vec4 enc(vec3 c){ return vec4(sqrt(clamp(c,v3(0.0),v3(8.0))*0.125),1.0); }
 vec3 dec(vec3 c){ return c*c*8.0; }
+/* 디딘 발의 자리(1 앞 ~ -1 뒤). 걸음의 60%는 땅을 딛고 몸이 나아간 만큼 똑같이 뒤로 간다. 그래야 발이 모래 위에서 미끄러지지 않는다 */
+float stp(float f){
+  if(f<0.6){ return 1.0-f/0.3; }
+  float k=(f-0.6)*2.5;
+  return -1.0+2.0*k*k*(3.0-2.0*k);
+}
+/* 등불: 가까운 곳만 물들인다 */
+vec3 lamps(vec3 p,vec3 n){
+  float k=0.0;
+  for(int j=0;j<${NL};j++){
+    if(float(j)>=u.nt.y){ break; }
+    vec3 d=u.lp[j].xyz-p;
+    float r=dot(d,d)+0.02;
+    float w=0.30+0.70*max(dot(n,d)*inversesqrt(r),0.0);
+    float q=r*u.nt.z;
+    k=k+u.lp[j].w*w/(1.0+q+q*q*0.35);
+  }
+  return vec3(1.0,0.47,0.150)*k;
+}
 float dither(vec2 q){ return (hash1(q*vec2(1931.7,1117.3)+vec2(fract(u.cam.w)*17.0,3.0))-0.5); }
 vec3 skyBase(vec3 d){
   float y=max(d.y,0.0);
@@ -126,12 +148,30 @@ var FULL = `void vs(){ float x=float((vid/2)*4)-1.0; float y=float((vid-(vid/2)*
 
 /* ── 1. 하늘 ── */
 var BACK = { vary: [['uv', 'vec2']], vs: FULL, fs: `
+vec3 stars(vec3 d){
+  vec2 q=d.xz/(1.0+max(d.y,0.0))*96.0;
+  vec3 c=v3(0.0);
+  for(int j=0;j<2;j++){
+    float fj=float(j);
+    vec2 g=q*(1.0+fj*0.9)+vec2(fj*17.0,fj*5.0);
+    vec2 id=floor(g);
+    float h=hash1(id+vec2(3.0,7.0));
+    vec2 f=fract(g)-vec2(0.5,0.5)-(vec2(hash1(id+vec2(1.0,9.0)),hash1(id+vec2(5.0,2.0)))-vec2(0.5,0.5))*0.6;
+    float b=step(0.87,h)*exp(-dot(f,f)*190.0)*(0.16+3.2*pow(fract(h*37.0),3.0));
+    b=b*(0.72+0.28*sin(u.cam.w*(1.3+h*2.0)+h*40.0));
+    c=c+mix(vec3(0.75,0.85,1.15),vec3(1.15,0.95,0.75),fract(h*13.0))*b;
+  }
+  float mw=N4(d.xz*0.35+vec2(0.2,0.6)).b;
+  float band=exp(-pow(abs(dot(d,normalize(vec3(0.62,0.46,0.30)))),2.0)*16.0);
+  return (c*0.85+vec3(0.030,0.036,0.060)*band*smoothstep(0.35,0.75,mw))*smoothstep(0.01,0.20,d.y);
+}
 void fs(){
   vec2 q=i.uv*2.0-vec2(1.0,1.0);
   vec3 d=normalize(u.cz.xyz+u.cx.xyz*q.x*u.cx.w+u.cy.xyz*q.y*u.cy.w);
   vec3 c=skyFull(d);
   float s=dot(d,u.sun.xyz);
   c=c+u.scol.rgb*7.0*smoothstep(0.99985,0.99994,s)*smoothstep(-0.004,0.010,d.y);
+  if(u.nt.x>0.35){ c=c+stars(d)*smoothstep(0.35,0.95,u.nt.x); }
   vec4 e=enc(c);
   o.col=vec4(e.rgb+v3(dither(i.uv)/512.0),1.0);
 }` };
@@ -170,13 +210,41 @@ vec4 track(vec3 w){
   float wear=exp(-l*l*3.2)*0.5;
   return vec4(g*on,min(dp,1.0)*on,wear*on);
 }
+/* 낙타와 사람 발밑의 그늘: 배 아래 넓고 옅게, 디딘 발마다 좁고 짙게 */
+float contact(vec3 w){
+  float o=0.0;
+  for(int j=0;j<${NH};j++){
+    if(float(j)>=u.nt.w){ break; }
+    vec3 d=w-u.ha[j].xyz;
+    if(abs(d.x)+abs(d.z)<3.4){
+      float s=sin(u.ha[j].w);
+      float c=cos(u.ha[j].w);
+      float k=max(u.hb[j].y,0.01);
+      float lx=(d.x*c-d.z*s)/k;
+      float lz=(d.x*s+d.z*c)/k;
+      float ph=u.hb[j].x;
+      if(u.hb[j].z<1.5){
+        o=max(o,0.46*exp(-lx*lx*1.1-lz*lz*5.0));
+        for(int m=0;m<4;m++){
+          float fm=float(m);
+          float hind=step(1.5,fm);
+          float sd=fm-hind*2.0;
+          float f=fract(ph+sd*0.5+(1.0-hind)*0.07);
+          vec2 e=vec2(lx-mix(0.50,-0.65,hind)-0.486*stp(f),lz-0.18+sd*0.36);
+          o=max(o,(0.92-0.62*step(0.6,f))*exp(-dot(e,e)*30.0));
+        }
+      } else { o=max(o,0.72*exp(-lx*lx*6.0-lz*lz*9.0)); }
+    }
+  }
+  return o;
+}
 void fs(){
   if(u.wat.z>0.5&&i.w.y<u.wat.x-0.02){ discard; }
   vec3 V=i.w-u.cam.xyz;
   float D=length(V);
   V=V/D;
   vec3 N=normalize(i.n);
-  float vis=i.k.y;
+  float vis=mix(i.k.y,1.0,smoothstep(0.42,0.58,u.nt.x));
   float kd=i.k.x;
   vec2 p=i.w.xz;
   vec2 wd=u.par.zw;
@@ -238,8 +306,9 @@ void fs(){
     float gu=smoothstep(0.42,0.72,N4(vec2(pw.x*0.0031-t*0.019,pw.y*0.0045)).b);
     float st=smoothstep(0.52,0.86,s1*0.55+s2*0.55)*gu*u.par.y*sandy;
     am=1.0;
-    al=mix(al,vec3(0.86,0.66,0.43),st*0.30);
-    em=em+fogCol(V)*st*0.055*(0.3+0.7*vis);
+    if(D<170.0&&u.nt.w>0.5){ float ct=contact(i.w); am=1.0-ct*0.90; sh=sh*(1.0-ct*0.55); }
+    al=mix(al,vec3(0.86,0.66,0.43),min(st*0.38,0.6));
+    em=em+fogCol(V)*st*0.085*(0.3+0.7*vis);
   } else {
     /* 설산: 바위 결 + 고도와 물매로 쌓인 눈 */
     vec4 a1=CA4(p*0.00062,9);
@@ -259,6 +328,7 @@ void fs(){
   /* 모래알 사이로 비치는 빛 */
   float th=pow(sat(dot(V,u.sun.xyz)),4.0)*pow(1.0-sat(dot(N,-V)),2.0);
   c=c+al*u.scol.rgb*u.sun.w*th*0.16*vis+em;
+  if(u.nt.y>0.5){ c=c+al*lamps(i.w,N)*am; }
   o.col=enc(fogged(c,i.w));
 }` };
 
@@ -290,6 +360,8 @@ void fs(){
   vec3 N=normalize(vec3(-sl.x,1.0,-sl.y));
   float nv=max(dot(N,-V),0.02);
   float F=0.022+0.978*pow(1.0-nv,5.0);
+  /* 오아시스·연못은 바람 없는 잔잔한 물: 둘레 풍경이 더 또렷하게 비친다 */
+  if(u.wat.y<1.5||u.wat.y>2.5){ F=mix(F,1.0,0.16+0.10*u.nt.x); }
   vec2 uv=i.c.xy/i.c.w*0.5+vec2(0.5,0.5);
   vec3 R=reflect(V,N);
   R=normalize(vec3(R.x,abs(R.y)+0.012,R.z));
@@ -314,6 +386,16 @@ void fs(){
   vec3 H=normalize(u.sun.xyz-V);
   float rg=clamp(0.10+0.10*ws+0.09*smoothstep(0.1,3.0,fp),0.05,0.4);
   c=c+u.scol.rgb*u.sun.w*min(ggx(sat(dot(N,H)),rg),60.0)*(0.02+0.98*pow(1.0-sat(dot(-V,H)),5.0))*0.42*sh;
+  /* 등불이 물 위에 길게 늘어진다 */
+  for(int j=0;j<${NL};j++){
+    if(float(j)>=u.nt.y){ break; }
+    vec3 L=u.lp[j].xyz-i.w;
+    float r2=dot(L,L);
+    vec3 Ln=L*inversesqrt(r2+0.01);
+    vec3 Q=normalize(vec3(R.x,R.y*0.55+Ln.y*0.45,R.z));
+    float g=max(dot(Q,Ln),0.0);
+    c=c+vec3(1.0,0.50,0.17)*u.lp[j].w*(pow(g,900.0)*3.2+pow(g,90.0)*0.10)/(1.0+r2*u.nt.z*0.10);
+  }
   /* 물가: 얇은 물막과 거품 */
   float ed=1.0-smoothstep(0.0,0.20,dp);
   if(u.wat.y>1.5&&u.wat.y<2.5){ float wv=sin(dp*2.6-t*1.1+a1.b*7.0)*0.5+0.5; float fo=(1.0-smoothstep(0.2,3.2,dp))*smoothstep(0.52,0.80,a2.a*0.55+a3.a*0.35+wv*0.28); c=mix(c,(u.scol.rgb*u.sun.w*0.16+u.amb.rgb*0.5),sat(fo)*0.8); }
@@ -392,13 +474,14 @@ void fs(){
     al=mix(al,vec3(0.62,0.42,0.13),(1.0-smoothstep(0.05,0.07,min(i.t.y,1.0-i.t.y))));
     r=0.24;
   }
-  if(m>24.5&&m<25.5){ r=0.10; float gx=min(fract(i.t.x*2.9),1.0-fract(i.t.x*2.9)); float gy=min(fract(i.t.y*2.9),1.0-fract(i.t.y*2.9)); float gd=mix(1.0,smoothstep(0.06,0.13,min(gx,gy)),1.0-smoothstep(50.0,130.0,D)); em=vec3(1.0,0.52,0.18)*max(i.c.r-0.30,0.0)*1.25*gd; al=al*gd; }
-  if(m>28.5&&m<29.5){ r=0.95; }
+  if(m>24.5&&m<25.5){ r=0.10; float gx=min(fract(i.t.x*2.9),1.0-fract(i.t.x*2.9)); float gy=min(fract(i.t.y*2.9),1.0-fract(i.t.y*2.9)); float gd=mix(1.0,smoothstep(0.06,0.13,min(gx,gy)),1.0-smoothstep(50.0,130.0,D)); em=vec3(1.0,0.52,0.18)*max(i.c.r-0.30,0.0)*(1.25+2.0*u.nt.x)*gd; al=al*gd; }
+  if(m>28.5&&m<29.5){ r=0.95; float lit=hash1(floor(vec2(i.w.x*0.16,i.w.y*0.13))+vec2(4.0,2.0)); em=vec3(1.0,0.44,0.13)*u.nt.x*smoothstep(0.30,0.75,lit)*(0.24+0.07*sin(u.cam.w*2.3+lit*40.0)*sin(u.cam.w*5.1+lit*9.0)); }
   float s=shadow(i.w,G);
   vec3 c=pbr(al,N,V,r,mt,s,ao)+em;
   if((m>23.5&&m<24.5)||(m>26.5&&m<27.5)){ float bk=pow(sat(dot(V,u.sun.xyz)*0.6+0.4),2.0); c=c+al*vec3(1.25,1.1,0.55)*u.scol.rgb*u.sun.w*bk*mix(0.34,0.12,step(26.5,m))*s*ao; }
   /* 되비친 땅빛 */
   c=c+al*u.gnd.rgb*sat(0.35-G.y*0.35)*exp(-max(i.w.y,0.0)*0.045)*0.55*ao;
+  if(u.nt.y>0.5){ c=c+al*lamps(i.w,N)*ao; }
   /* 짓는 경계의 금빛, 완공 광택 */
   float ed=(1.0-smoothstep(0.0,0.045,t-b))*(1.0-smoothstep(0.98,1.08,t));
   c=c+vec3(1.9,1.10,0.36)*ed*1.6;
@@ -426,12 +509,15 @@ vec4 herdPos(vec4 p,vec2 b,int id,float gp){
       float right=step(0.5,fract(bn*0.5+0.25)*1.0);
       if(abs(bn-1.0)<0.1||abs(bn-3.0)<0.1){ right=0.0; } else { right=1.0; }
       float f=fract(ph+right*0.5+(1.0-hind)*0.07);
-      float th=0.335*cos(6.28318*f)+0.02;
-      float sw=max(sin(6.28318*(f-0.5)),0.0);
+      float sw=0.0;
+      if(f>0.6){ sw=sin(7.85398*(f-0.6)); }
       float kn=-0.92*sw*(1.0-hind*0.42);
       vec2 kp=mix(vec2(0.505,0.57),vec2(-0.805,0.63),hind);
       vec2 hp=mix(vec2(0.49,1.17),vec2(-0.66,1.25),hind);
+      float th=asin(clamp(0.486*stp(f)/hp.y,-0.9,0.9));
       q=rotz(q,kp,kn*p.w);
+      /* 비스듬히 선 다리는 그만큼 길게 뻗어 발바닥이 땅에 남는다 */
+      q=vec3(q.x,hp.y+(q.y-hp.y)*mix(1.0,1.0/cos(th),b.y*(1.0-sw)),q.z);
       q=rotz(q,hp,(th+sw*0.16)*b.y);
     }
     if(bn>4.5&&bn<5.5){ q=rotz(q,vec2(0.88,1.34),(0.050*sin(12.5664*ph+0.6)-0.02)*b.y); q.z=q.z+0.045*sin(6.28318*ph+A.x)*b.y; }
@@ -441,7 +527,7 @@ vec4 herdPos(vec4 p,vec2 b,int id,float gp){
     float up=smoothstep(0.55,1.15,q.y);
     q=vec3(q.x,q.y+(bob+q.z*ro)*up,q.z-(q.y-1.1)*ro*up);
   } else {
-    if(bn>6.5&&bn<8.5){ float sd=step(7.5,bn); q=rotz(q,vec2(0.0,0.90),0.42*sin(6.28318*(ph+sd*0.5))*b.y); }
+    if(bn>6.5&&bn<8.5){ float sd=step(7.5,bn); float wf=fract(ph+sd*0.5); float wt=asin(0.473*stp(wf)); float wl=step(wf,0.6); q=vec3(q.x,0.90+(q.y-0.90)*mix(1.0,mix(0.93,1.0/cos(wt),wl),b.y),q.z); q=rotz(q,vec2(0.0,0.90),wt*b.y); }
     q.x=q.x+p.w*0.05*sin(6.28318*ph*2.0+q.z*5.0);
     q.z=q.z+p.w*0.03*sin(6.28318*ph+q.x*6.0);
     q.y=q.y+0.018*sin(12.5664*ph);
@@ -532,6 +618,7 @@ void fs(){
   float bk=pow(sat(dot(V,u.sun.xyz)*0.55+0.45),2.2);
   c=c+(al*0.75+v3(0.10))*u.scol.rgb*u.sun.w*rim*bk*fz*0.85*mix(0.35,1.0,s);
   c=c+al*u.gnd.rgb*sat(0.45-G.y*0.55)*0.65*ao;
+  if(u.nt.y>0.5){ c=c+al*lamps(i.w,N)*ao*1.15; }
   o.col=enc(fogged(c,i.w));
 }` };
 var HCAST = { attr: CITY.attr, vary: [], vs: HERDV + `void vs(){ float gp=floor(a.t.x/16.0+0.001); vec4 g=herdPos(a.p,a.t,herdId(iid,gp),gp); o.pos=u.smat*vec4(g.xyz,1.0); if(g.w<0.5){ o.pos=vec4(0.0,0.0,-2.0,1.0); } }`, fs: null };
@@ -570,17 +657,24 @@ void vs(){
   float an=a.r.y*6.2831;
   float st=a.r.z;
   vec2 g=vec2(q.x*cos(an)-q.y*sin(an),q.x*sin(an)+q.y*cos(an));
-  if(st>1.05){ g=q; }
+  if(st>1.05||st<0.0){ g=q; }
+  float sx=abs(st);
   vec3 wx=normalize(vec3(u.par.z,0.06,u.par.w));
   vec3 rt=u.cx.xyz;
   if(st>1.05){ float sg=dot(wx,u.cx.xyz); rt=normalize(u.cx.xyz*(abs(sg)+0.05)+u.cy.xyz*dot(wx,u.cy.xyz)*sign(sg+0.0001)); }
-  vec3 p=a.q.xyz+(rt*g.x*st+u.cy.xyz*g.y)*a.q.w;
+  vec3 p=a.q.xyz+(rt*g.x*sx+u.cy.xyz*g.y)*a.q.w;
   o.uv=q; o.w=p; o.k=vec3(a.r.x*smoothstep(0.8,5.0,length(a.q.xyz-u.cam.xyz)),a.r.y,st); o.pos=u.vp*vec4(p,1.0);
 }`,
   fs: `
 void fs(){
   if(u.wat.z>0.5&&i.w.y<u.wat.x){ discard; }
   float r=dot(i.uv,i.uv);
+  if(i.k.z<0.0){
+    /* 등불: 빛만 더한다(알파 0) */
+    float gl=sat(1.0-r);
+    vec3 gc=mix(vec3(1.0,0.46,0.13),vec3(1.0,0.80,0.46),pow(gl,6.0))*gl*gl*gl*i.k.x;
+    o.col=vec4(enc(gc).rgb*gl,0.0);
+  } else {
   vec4 n=N4(vec2(i.uv.x*0.09*i.k.z,i.uv.y*0.10)+vec2(i.k.y*7.3-u.cam.w*0.012,i.k.y*3.1));
   vec4 n2=N4(vec2(i.uv.x*0.27*i.k.z,i.uv.y*0.30)+vec2(i.k.y*2.3-u.cam.w*0.03,i.k.y*5.7));
   float al=smoothstep(0.10,0.95,(1.0-r)*0.80+(n.b-0.5)*0.95+(n2.b-0.5)*0.55)*sat((1.0-r)*1.7)*i.k.x;
@@ -589,6 +683,7 @@ void fs(){
   vec3 c=vec3(0.80,0.60,0.40)*(u.amb.rgb*0.85+u.gnd.rgb*0.3)+u.scol.rgb*u.sun.w*vec3(0.92,0.74,0.50)*(0.055+0.40*f)*shadow(i.w,vec3(0.0,1.0,0.0));
   vec3 e=enc(fogged(c,i.w)).rgb;
   o.col=vec4(e*al,al);
+  }
 }` };
 
 /* ── 7. 후처리: 빛 번짐, 빛내림, 색 ── */

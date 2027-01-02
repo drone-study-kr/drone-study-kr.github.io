@@ -15,7 +15,7 @@ var LAYER = {
   step:     { life: .8,  r0: .03, r1: .13, up: .05, back: .06, high: .00, wide: .10, wind: .03, c: [.64, .58, .48], a: .22, kind: 0, soil: 1 },
   sand:     { life: 2.0, r0: .06, r1: .34, up: .07, back: .28, high: .02, wide: .24, wind: .10, c: [.82, .68, .46], a: .26, kind: 0, soil: 1 },
   exhaust:  { life: 1.7, r0: .035, r1: .17, up: .20, back: .40, high: .24, wide: .03, wind: .12, c: [.20, .19, .18], a: .34, kind: 0 },
-  foam:     { life: 1.9, r0: .09, r1: .17, up: .00, back: .34, high: -.02, wide: .07, wind: .00, c: [.80, .88, .93], a: .34, kind: 2 },
+  foam:     { life: 1.9, r0: .09, r1: .17, up: .00, back: .58, high: -.02, wide: .07, wind: .00, c: [.80, .88, .93], a: .34, kind: 2 },
   bow:      { life: .9,  r0: .04, r1: .13, up: .05, back: -.40, high: .02, wide: .12, wind: .00, c: [.90, .95, .97], a: .26, kind: 2 },
   funnel:   { life: 3.0, r0: .035, r1: .20, up: .10, back: .04, high: .26, wide: .02, wind: .16, c: [.30, .30, .31], a: .24, kind: 0, still: 1 },
   contrail: { life: 2.0, r0: .030, r1: .075, up: .00, back: .42, high: .00, wide: .00, wind: .00, c: [.92, .95, .98], a: .24, kind: 0, twin: .30 },
