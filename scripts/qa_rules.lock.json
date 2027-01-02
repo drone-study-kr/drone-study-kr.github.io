@@ -71,6 +71,11 @@
     "H09": "f7d1856f4c134560",
     "H10": "0e8a2462d98cece8",
     "H11": "03fe1dba713a6b3b",
+    "L01": "c9e448c5fd6dc682",
+    "L02": "6b1028e9d346821b",
+    "L03": "545a507672fd6522",
+    "L04": "cd61b8dffc63b4a7",
+    "L05": "65156bd5e0e94d20",
     "M01": "a91c7f88f9d0f70f",
     "M02": "53656ab7c48cd40c",
     "M03": "61d02a1a57192c6c",
@@ -134,7 +139,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "3f9e3cb9aa822fe120903cc05c89868eae5889b4dc60657b1197a83ceac18d9b"
+   "sha": "ea575e52fedb7fec88e8fcf06d704f05f5894be1db3db05c2c57a64274b9ee04"
   },
   "engine.consts": {
    "kind": "consts",
@@ -408,6 +413,11 @@
     "H09": "118c7c81080c5d43",
     "H10": "f622b62e84616c70",
     "H11": "85d69a6e7e6b2236",
+    "L01": "1f2566d8c5176138",
+    "L02": "cac9aa7b58e9eecc",
+    "L03": "546c739c81ef1077",
+    "L04": "67591ebd720ba667",
+    "L05": "4221cc9aa9f36a5b",
     "M01": "dcdc6f54f6640a6f",
     "M02": "8de59a48c225deac",
     "M03": "f689ff50bf6d1876",
@@ -471,13 +481,13 @@
     "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "76100b0b5d90944d4aa08bd1cab4935697a9122a7175c6ad0a32bb2e1a0e76ce"
+   "sha": "3eddef04444609f7f2d19ca6a56feaeaf5eecd69ab5639d25cb15999d8f01fef"
   }
  },
- "blocks_sha": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+ "blocks_sha": "eb788c98d52a75a7efc2933013f1470d06abdd795f641af7127de307057ecd02",
  "files": {
-  "CLAUDE.md": "b6410c0a83aae5f32875cb10829acb684f7c663f5bf5ebc5c922f55a320653a6",
-  "scripts/usan_qa.py": "f9baee138588801cd31751f75ab1076b16421a32faa4f267f34cd301b8c1878f"
+  "CLAUDE.md": "85fb68e406c747aafa9d2238030410bc85d4dffd05f574cfd8492e711d500103",
+  "scripts/usan_qa.py": "1582aef6bbe3b392e077b9455ea1c723b8a8d5dbb22ad1e398e3a8b5a97864c3"
  },
  "history": [
   {
@@ -970,8 +980,77 @@
    "new": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
    "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
    "reason": "M07 병사 대열 규격 추가(끼임·떨림·튐 0): 사람이 로마 지도 영상을 보고 고치고 QA에도 넣으라고 요청(2027-01-02)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 18:46:04 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "L01",
+     "kind": "added",
+     "text": "규칙 L01 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "L02",
+     "kind": "added",
+     "text": "규칙 L02 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "L03",
+     "kind": "added",
+     "text": "규칙 L03 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "L04",
+     "kind": "added",
+     "text": "규칙 L04 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "L05",
+     "kind": "added",
+     "text": "규칙 L05 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "L01",
+     "kind": "added",
+     "text": "규칙 L01 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "L02",
+     "kind": "added",
+     "text": "규칙 L02 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "L03",
+     "kind": "added",
+     "text": "규칙 L03 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "L04",
+     "kind": "added",
+     "text": "규칙 L04 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "L05",
+     "kind": "added",
+     "text": "규칙 L05 추가"
+    }
+   ],
+   "new": "eb788c98d52a75a7efc2933013f1470d06abdd795f641af7127de307057ecd02",
+   "prev": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+   "reason": "좌표 안정성 공통 규격 L01~L05 추가(이름표 급점프·좌우 반전·앵커 오차·떨림·배의 크기와 소실) — 2027-01-02 사람이 요청하고 기준값을 정함"
   }
  ],
- "updated_at": "2027-01-02 15:09:55 KST",
+ "updated_at": "2027-01-02 18:46:04 KST",
  "version": 1
 }

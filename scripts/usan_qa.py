@@ -35,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import play_qa as PLAY, route_qa as ROUTE, troop_qa as TROOP, view_qa as VIEW         # S37 재생 단추 · M05 길과 화살표 · M07 병사 대열 · S38 여러 화면
+import anchor_qa as ANCHOR, play_qa as PLAY, route_qa as ROUTE, troop_qa as TROOP, view_qa as VIEW    # L01~L05 좌표 안정성 · S37 재생 단추 · M05 길과 화살표 · M07 병사 대열 · S38 여러 화면
 import usan_engine_qa as EQA                                     # F01~F10 · G01~G15 · GUARD · 출고 전 V02
 import anti_clay_qa as W03                                       # 탈점토·모자이크 게이트. 점토 계산은 그 파일에만 있다
 
@@ -96,6 +96,11 @@ SPEC = {
     'M04': ('유적은 화면에 들어온 뒤 2초 안에 완공', r'^M04'),
     'M05': ('이어지는 이동 경로는 한 점에서 만나고, 그린 선이 끊기거나 묻히지 않으며, 화살촉은 나아가는 쪽을 향함(scripts/route_qa.py)', r'^M05'),
     'M06': ('지도의 해안선은 한 줄: 영토 도형이 해안선(geo.land)과 같고, 해안선·국경·영토 면의 높이가 같음(scripts/align_coast.py)', r'^M06'),
+    'L01': ('이름표가 카메라의 움직임을 뺀 뒤 한 프레임에 25px 넘게 튀지 않음(scripts/anchor_qa.py)', r'^L01'),
+    'L02': ('같은 장면에서 이름표의 좌우가 뒤집히지 않음(반전 0건)', r'^L02'),
+    'L03': ('모형·핀·이름표가 앵커에서 2px 안, 한 화면은 같은 프레임 번호와 같은 카메라로만 그림(assets/usan-world/anchor.js). 재지 못하면 통과가 아님', r'^L03'),
+    'L04': ('카메라가 멈춘 뒤 이름표와 모형의 떨림 0.5px 이하', r'^L04'),
+    'L05': ('배: 크기 변화 한 프레임에 15% 이하, 1프레임도 사라지지 않음, 장면이 넘어가는 순간을 포함해 뭍 위 0건', r'^L05'),
     'M07': ('지도의 병사 대열: 몸이 겹친 병사 0(적과도, 제 편과도), 떠는 병사 0, 한 장에 튀는 거리 4px 이하, 공용 모듈 USAN_TROOPS 사용(scripts/troop_qa.py)', r'^M07'),
     'S01': ('위쪽 조작: 접힌 ⚙(바로 왼쪽에 🔍) → 홈 가로 한 줄 · 지도(칸 6개, 위쪽 캡슐에 화면 전환 단추 없음 · 서명 옆 [전체화면][화면 회전])와 명작관·스페셜(4×2 칸)은 보조 옵션 줄이 있는 패널', r'^우측 상단|^S01'),
     'S02': ('usannote.com 서명 보임', r'usannote\.com 워터마크'),
@@ -2387,6 +2392,23 @@ async def route_spec(pw, args, R, base, pg):
         R.add('규격', RED if bad else YEL if yel else GRN, '%s (%s)' % (pg['name'], pg['path']), 'M05 그린 길이 끊기거나 촉이 돌아감 %d건' % len(bad) if bad else 'M05 그린 길을 찾지 못함 %d건' % len(yel) if yel else 'M05 그린 길 %d개 끊김 0%s' % (n, tail), '', bad or yel)
 
 
+ANCHOR_KO = dict(L01=('이름표 급점프', '이름표가 튀지 않음(%dpx 이하)' % ANCHOR.JUMP), L02=('이름표 좌우 반전', '이름표 좌우 반전 0'), L03=('앵커 · 프레임 어긋남', '모형 · 핀 · 이름표가 같은 프레임, 앵커 오차 %dpx 이하' % ANCHOR.ANCHOR),
+                 L04=('멈춘 뒤 떨림', '멈춘 뒤 떨림 %.1fpx 이하' % ANCHOR.STILL), L05=('배의 크기 · 사라짐 · 육지 침범', '배의 크기가 이어지고 사라짐 0 · 뭍 0'))
+
+
+async def anchor_spec(pw, args, R, base, pg):
+    """L01~L05. 지도를 끌고, 재생하고, 장면을 넘기며 프레임마다 잰다. 5개국어 모두. --spec 은 한국어만 모든 장면이고 나머지 언어는 세 장면씩"""
+    bad, tops, n = await ANCHOR.page_scan(pw, base, pg['path'], args.chrome, few=3 if args.spec else 0)
+    for i in ANCHOR.IDS:
+        R.add('규격', RED if bad[i] else GRN, '%s (%s)' % (pg['name'], pg['path']), '%s %s %d건' % (i, ANCHOR_KO[i][0], len(bad[i])) if bad[i] else '%s %s' % (i, ANCHOR_KO[i][1]), '5개국어 · %d프레임' % n, bad[i])
+
+
+def anchor_static(R, root):
+    """L03 파일. 공용 엔진의 사본이 원본과 같고, 자리를 정수로 반올림하거나 이름표의 자리에 transition 을 걸지 않았는지"""
+    bad = ['%s: %s' % (f, x) for f, L in ANCHOR.static_check(root).items() for x in L]
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'L03 좌표 안정성 엔진을 쓰지 않는 곳 %d건' % len(bad) if bad else 'L03 좌표 안정성 엔진 한 벌, 반올림 · 지연 이동 0', ANCHOR.ENGINE, bad)
+
+
 async def view_spec(pw, args, R, base, pg):
     """S38. 태블릿 · 폴드 · 노트북 · 와이드 PC 여섯 화면"""
     red, yel = await VIEW.page_scan(pw, base, pg['path'], args.chrome, beats=2 if args.spec else 3)
@@ -3956,7 +3978,7 @@ async def run_browser(R, args, base, pages):
                 R.rows += T.rows
                 print('  사용자 커스텀 %s' % pg['path'], flush=True)
 
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[twice(p, play_spec, 'S37', '재생 단추를', 1700) for p in pages if p['kind'] == 'map'], *[twice(p, route_spec, 'M05', '그린 길을', 900) for p in pages if p['kind'] == 'map'], *[twice(p, troop_spec, 'M07', '병사 대열을', 2400) for p in pages if p['kind'] == 'map'], *[twice(p, view_spec, 'S38', '여러 화면을', 1500) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE, 'exploration-map.html')], *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[cspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[cuspec(p) for p in pages if p['kind'] == 'map' or p['kind'] != 'main' and (not args.spec or p['path'] == SPEC_WORK)], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[twice(p, play_spec, 'S37', '재생 단추를', 1700) for p in pages if p['kind'] == 'map'], *[twice(p, route_spec, 'M05', '그린 길을', 900) for p in pages if p['kind'] == 'map'], *[twice(p, troop_spec, 'M07', '병사 대열을', 2400) for p in pages if p['kind'] == 'map'], *[twice(p, anchor_spec, 'L03', '좌표 안정성을', 7200) for p in pages if p['kind'] == 'map'], *[twice(p, view_spec, 'S38', '여러 화면을', 1500) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE, 'exploration-map.html')], *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[cspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[cuspec(p) for p in pages if p['kind'] == 'map' or p['kind'] != 'main' and (not args.spec or p['path'] == SPEC_WORK)], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
         if args.spec:
             return {}
     for pg in pages:
@@ -5504,6 +5526,7 @@ def run(args):
     if args.spec:
         asyncio.run(run_browser(R, args, base, [p for p in pages if p['kind'] in ('main', 'map') or p['path'] == SPEC_WORK]))
         old_mark_static(R, root)
+        anchor_static(R, root)
         note_static(R, root)
         loader_spec(root, R)
         color_spec(root, R)
@@ -5528,7 +5551,7 @@ def run(args):
         if srv:
             srv.shutdown()
         for x in sorted(R.rows, key=lambda x: x['title']):
-            print('%s %s%s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], ' · ' + x['page'] if re.match(r'[SV]\d\d |T0[3-7] ', x['title']) else '', ''.join('\n      ' + i for i in x['items'][:12])))
+            print('%s %s%s%s' % ({RED: '🔴', YEL: '🟡', GRN: '🟢'}[x['sev']], x['title'], ' · ' + x['page'] if re.match(r'[LSV]\d\d |T0[3-7] ', x['title']) else '', ''.join('\n      ' + i for i in x['items'][:12])))
         print('CLAUDE.md 8장과 번호 일치' if not miss and not extra else '🔴 CLAUDE.md 에 없는 번호 %s · 검사기에 없는 번호 %s' % (miss, extra))
         if any(x['sev'] == RED for x in R.rows) or miss or extra:
             sys.exit(1)
@@ -5551,6 +5574,7 @@ def run(args):
         store = asyncio.run(run_browser(R, args, base, pages))
     if args.scope == 'all' and not args.only:
         old_mark_static(R, root)
+        anchor_static(R, root)
         note_static(R, root)
         loader_spec(root, R)
         color_spec(root, R)
@@ -5618,7 +5642,7 @@ setInterval(function(){var m=document.getElementById('mapbox');m.style.height=m.
 try{speechSynthesis.speak(new SpeechSynthesisUtterance('x'))}catch(e){}
 var n=0;setInterval(function(){n++;document.getElementById('box').style.background=n%8===0?'#000':(n%2?'#aab':'#aac')},130);
 window.ROME={SCENES:[''' + scene + '''],scene:function(i,l){return l==='ko'?this.SCENES[0]:l==='en'?{title:'Scene',lede:'한국어 그대로'}:l==='ja'?{title:'',lede:'シーンです'}:{title:'场景',lede:'这个场景说明'}}};
-window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.mp3'}};window.__qaStub=1;window.__playBad=''' + json.dumps(PLAY.BAD) + ''';window.__viewBad=''' + json.dumps(VIEW.BAD) + ''';setInterval(function(){window.__SEALOG&&__SEALOG.push({k:'fleet1/0',d:-1},{k:'army2',n:5,sea:2})},200);window.USAN_MON={items:[],build:20,state:function(){return{list:[{id:'badtower',on:true,p:.4,far:20,w:63,h:60,ship:false}]}}};setTimeout(function(){throw new Error('심은 오류')},50);console.error('심은 콘솔 오류')</script></body></html>''')
+window.USANNOTE_HYBRID_CONFIG={audio:{base:'audio/bad/',prefix:'s-',pad:2,ext:'.mp3'}};window.__qaStub=1;window.__playBad=''' + json.dumps(PLAY.BAD) + ''';window.__anchorBad=''' + json.dumps(ANCHOR.BAD) + ''';window.__viewBad=''' + json.dumps(VIEW.BAD) + ''';setInterval(function(){window.__SEALOG&&__SEALOG.push({k:'fleet1/0',d:-1},{k:'army2',n:5,sea:2})},200);window.USAN_MON={items:[],build:20,state:function(){return{list:[{id:'badtower',on:true,p:.4,far:20,w:63,h:60,ship:false}]}}};setTimeout(function(){throw new Error('심은 오류')},50);console.error('심은 콘솔 오류')</script></body></html>''')
     w('museum/bad-3d.html', head % '나쁜 작품' + '<canvas id="c" width="300" height="300"></canvas><script>var a=[["배 800만 척","8 million ships","船8,000,000隻です","船8,000,000艘","船8,000,000艘"],["군사 83만 명","830,000 men","兵 820,000 人","軍隊830,000人","军队830,000人"]];</script></body></html>')
     w('museum/clay-3d.html', head % '점토 작품' + '''<canvas id="g" width="1440" height="900" style="width:100vw;height:100vh"></canvas><script>
 var g=document.getElementById('g').getContext('webgl',{preserveDrawingBuffer:true}),p=g.createProgram();[[35633,'attribute vec2 a;varying vec3 vN;void main(){vN=vec3(a,.5);gl_Position=vec4(a,0.,1.);}'],[35632,'precision mediump float;varying vec3 vN;void main(){gl_FragColor=vec4(vec3(.95,.75,.6)*(.8+.1*dot(vN,vec3(.3,.4,.8))),1.);}']].forEach(function(x){var s=g.createShader(x[0]);g.shaderSource(s,x[1]);g.compileShader(s);g.attachShader(p,s)});
@@ -5710,7 +5734,8 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'timeline': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
-    want = {'GUARD': r'엔진\|red\|사이트 전체\|GUARD 기준 삭제·완화 1건.*LOAD_LIMIT: 180 → 900 \(relaxed\)', 'S38': r'규격\|red\|나쁜 지도.*\[S38\].*가로 넘침: 쪽 너비 900px.*겹침.*시야 왜곡: 그림판 800×300', 'S37': r'규격\|red\|나쁜 지도.*\[S37\].*되감김 5\.0% → 0\.0%.*지난 자막이 다시.*아이콘이 실제와 다름', 'M05': r'규격\|red\|나쁜 지도.*\[M05\] 이어지는 길이 끊김 1곳.*길 1 → 2', 'S32': r'\[S32\].*bad-map\.html: 누름 강조색을 끄지 않음.*S32\.css:1 누르는 동안 칠함 background:#ff0', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
+    want = {'GUARD': r'엔진\|red\|사이트 전체\|GUARD 기준 삭제·완화 1건.*LOAD_LIMIT: 180 → 900 \(relaxed\)', 'L01': r'규격\|red\|나쁜 지도.*\[L01\].*한 프레임에 80px 튐', 'L02': r'규격\|red\|나쁜 지도.*\[L02\].*뒤집힘', 'L03': r'규격\|red\|나쁜 지도.*\[L03\].*7\.6px 어긋남.*프레임 번호가 섞임', 'L04': r'규격\|red\|나쁜 지도.*\[L04\].*1\.2px 떨림', 'L05': r'규격\|red\|나쁜 지도.*\[L05\].*뭍에 걸침',
+            'S38': r'규격\|red\|나쁜 지도.*\[S38\].*가로 넘침: 쪽 너비 900px.*겹침.*시야 왜곡: 그림판 800×300', 'S37': r'규격\|red\|나쁜 지도.*\[S37\].*되감김 5\.0% → 0\.0%.*지난 자막이 다시.*아이콘이 실제와 다름', 'M05': r'규격\|red\|나쁜 지도.*\[M05\] 이어지는 길이 끊김 1곳.*길 1 → 2', 'S32': r'\[S32\].*bad-map\.html: 누름 강조색을 끄지 않음.*S32\.css:1 누르는 동안 칠함 background:#ff0', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
             '404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '홈 한 줄 없음': r'메인.*가로 한 줄 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 화면 전환 단추가 남아 있음', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S18 홈': r'메인.*\[S18\].*⚙ 가 없음', 'S12 셸': r'\[S12\].*usn-shell\.js: 서명', 'S18 작품': r'나쁜 스페셜.*\[S18\].*위 40 · 오른쪽 60', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 언어 칸에 ▾',
@@ -5802,7 +5827,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     lf = 'var LFT=CL?{coast:1.00010,bord:1.00011,arc:1.0}:{coast:%s,bord:%s,arc:1.0032};'
     if not lift_bad(lf % ('1.0016', '1.0012')) or lift_bad(lf % ('1.0001', '1.0001')):
         miss.append('M06 선 높이')
-    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('M07 판정', TROOP.selftest()), ('S38 판정', VIEW.selftest())) if not ok]
+    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('M07 판정', TROOP.selftest()), ('S38 판정', VIEW.selftest()), ('L01~L05 판정', ANCHOR.selftest())) if not ok]
     if clean:
         miss.append('정상 페이지 오탐 %d' % len(clean))
     shutil.rmtree(d, ignore_errors=True)
