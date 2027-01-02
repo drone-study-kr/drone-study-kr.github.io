@@ -10,6 +10,7 @@
 | 편 | 장면 | 경로 | 동시 경로(최대) | [추정] | 수정 |
 |---|---:|---:|---:|---:|---:|
 | 1. 한니발 전쟁 — 알프스에서 자마까지 | 8 | 18 | 2 | 25 | 4 |
+| 2. 나폴레옹 전쟁 — 이탈리아에서 세인트헬레나까지 | 10 | 36 | 2 | 14 | 4 |
 
 ## 1. 한니발 전쟁 — 알프스에서 자마까지 · Hannibal’s War — From the Alps to Zama · ハンニバル戦争 — アルプスからザマまで · 漢尼拔戰爭 — 從阿爾卑斯山到扎馬 · 汉尼拔战争 — 从阿尔卑斯山到扎马
 
@@ -93,3 +94,72 @@
 6. 우산노트 로마 제국 지도 2장면(칸나이·자마) <https://usannote.com/roman-empire-map.html> — 기존 편과 같은 값
 7. Zama (Tunisia) — 리비우스의 나라가라 기록과 위치 논쟁 <https://wikiwand.com/en/articles/Zama_Regia> — 웹 확인
 8. Deseret News, This week in history: Zama — 날짜와 위치가 확실하지 않다는 설명 <https://www.deseret.com/2015/10/21/20574884/this-week-in-history-scipio-defeats-hannibal-at-zama/> — 웹 확인
+
+## 2. 나폴레옹 전쟁 — 이탈리아에서 세인트헬레나까지 · The Napoleonic Wars — From Italy to St Helena · ナポレオン戦争 — イタリアからセントヘレナまで · 拿破崙戰爭 — 從義大利到聖赫勒拿 · 拿破仑战争 — 从意大利到圣赫勒拿
+
+### 수정 · Corrections
+
+**2-1** [1]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 나폴레옹은 유난히 키가 작았다. | 죽은 뒤 잰 키 5피트 2인치는 프랑스 단위로 약 169cm이며 당시 프랑스 남성의 평균과 비슷하거나 조금 컸다. |
+| English | Napoleon was unusually short. | The recorded 5 feet 2 inches was in French units, about 169 cm, around or slightly above average for a Frenchman of his day. |
+| 日本語 | ナポレオンは特に背が低かった。 | 死後に測った五ピエ二プスはフランスの単位で約169cm、当時のフランス人男性の平均並みかやや高い。 |
+| 繁體中文 | 拿破崙身材特別矮小。 | 死後量得的5尺2寸是法國舊制，約169公分，與當時法國男性平均相當或略高。 |
+| 简体中文 | 拿破仑身材特别矮小。 | 死后量得的5尺2寸是法国旧制，约169厘米，与当时法国男性平均相当或略高。 |
+
+**2-2** [5]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 나폴레옹의 군대가 대포로 스핑크스의 코를 부쉈다. | 1737년 노르덴이 그린 그림에 이미 코가 없다. 15세기 이집트 역사가 마크리지도 그보다 앞선 훼손을 적었다. |
+| English | Napoleon’s troops shot off the Sphinx’s nose. | Norden’s drawing of 1737 already shows no nose, and the fifteenth-century historian al-Maqrizi records earlier damage. |
+| 日本語 | ナポレオン軍が大砲でスフィンクスの鼻を壊した。 | 一七三七年のノルデンの図にすでに鼻がない。十五世紀の歴史家マクリーズィーもそれ以前の破壊を記している。 |
+| 繁體中文 | 拿破崙的軍隊用大砲打掉了獅身人面像的鼻子。 | 1737年諾登的畫中已無鼻子，15世紀史家馬克里齊也記載了更早的毀損。 |
+| 简体中文 | 拿破仑的军队用大炮打掉了狮身人面像的鼻子。 | 1737年诺登的画中已无鼻子，15世纪史家马克里齐也记载了更早的毁损。 |
+
+**2-3** [추정] [4]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 아우스터리츠의 언 호수에서 20,000명이 빠져 죽었다. | 나폴레옹의 발표에서 나온 부풀린 수다. 며칠 뒤 물을 뺀 연못에서 나온 시신은 두세 구였다. |
+| English | 20,000 men drowned in the frozen lakes at Austerlitz. | The number comes from Napoleon’s own bulletin. When the ponds were drained days later, only two or three bodies were found. |
+| 日本語 | アウステルリッツの凍った湖で20,000人が溺れ死んだ。 | ナポレオンの公報による誇張である。数日後に水を抜いた池で見つかった遺体は二、三体だった。 |
+| 繁體中文 | 奧斯特里茨的冰湖中有20,000人溺斃。 | 此數出自拿破崙的公報，屬誇大。數日後排乾池水，只發現兩三具遺體。 |
+| 简体中文 | 奥斯特里茨的冰湖中有20,000人溺毙。 | 此数出自拿破仑的公报，属夸大。数日后排干池水，只发现两三具遗体。 |
+
+**2-4** [추정] [2] [3]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 러시아 원정군은 한꺼번에 600,000명이 국경을 넘었다. | 첫 도하와 뒤따른 부대를 나눠 적는다. 미나르의 도표는 첫 도하를 422,000명으로 보았고, 뒤의 증원까지 합친 수는 약 615,000명이다. |
+| English | All 600,000 men crossed into Russia at once. | The map separates the first crossing (422,000 on Minard’s chart) from the total of about 615,000 that includes later reinforcements. |
+| 日本語 | ロシア遠征軍は600,000人が一度に国境を越えた。 | 最初の渡河と後続を分けて記す。ミナールの図は最初の渡河を422,000人とし、後の増援を含む総数は約615,000人である。 |
+| 繁體中文 | 遠征俄國的600,000人一次全部越過邊界。 | 本圖區分首批渡河與後續部隊：米納德圖表的首批為422,000人，連同後續增援約615,000人。 |
+| 简体中文 | 远征俄国的600,000人一次全部越过边界。 | 本图区分首批渡河与后续部队：米纳德图表的首批为422,000人，连同后续增援约615,000人。 |
+
+### [추정] · Estimated
+
+| 종류 | 항목 (ko / en / ja / zh-TW / zh-CN) | 값 | 출처 |
+|---|---|---|---|
+| 수치 | 싸움터에서 피라미드까지 / From the battlefield to the pyramids / 戦場からピラミッドまで / 戰場至金字塔的距離 / 战场至金字塔的距离 | 15km | [1] |
+| 경로 | 넬슨의 함대 / Nelson’s fleet / ネルソン艦隊 / 納爾遜艦隊 / 纳尔逊舰队 | 몰타 → 아부키르만 | [1] |
+| 수치 | 아우스터리츠의 프랑스군 / French at Austerlitz / アウステルリッツのフランス軍 / 奧斯特里茨的法軍 / 奥斯特里茨的法军 | 73,000명 | [1] |
+| 수치 | 아우스터리츠의 연합군 / Allies at Austerlitz / アウステルリッツの連合軍 / 奧斯特里茨的聯軍 / 奥斯特里茨的联军 | 86,000명 | [1] |
+| 경로 | 러시아군 / Russian army / ロシア軍 / 俄軍 / 俄军 | 빌나 → 아일라우 | [1] |
+| 수치 | 네만강을 건넌 병력(미나르) / Crossing the Niemen (Minard) / ネマン川を渡った兵(ミナール) / 渡過涅曼河的兵力（米納德） / 渡过涅曼河的兵力（米纳德） | 422,000명 | [2] |
+| 수치 | 뒤따른 부대까지 합친 수 / Including later reinforcements / 後続部隊を含む総数 / 含後續部隊的總數 / 含后续部队的总数 | 615,000명 | [3] |
+| 경로 | 러시아군 / Russian army / ロシア軍 / 俄軍 / 俄军 | 빌나 → 스몰렌스크 | [1] |
+| 수치 | 네만강으로 돌아온 병력(미나르) / Returning to the Niemen (Minard) / ネマン川に戻った兵(ミナール) / 返回涅曼河的兵力（米納德） / 返回涅曼河的兵力（米纳德） | 10,000명 | [2] |
+| 수치 | 워털루의 프랑스군 / French at Waterloo / ワーテルローのフランス軍 / 滑鐵盧的法軍 / 滑铁卢的法军 | 73,000명 | [1] |
+| 수치 | 웰링턴의 연합군 / Wellington’s allied army / ウェリントンの連合軍 / 威靈頓的聯軍 / 威灵顿的联军 | 68,000명 | [1] |
+| 경로 | 나폴레옹을 태운 배 / Ship carrying Napoleon / ナポレオンを乗せた船 / 載著拿破崙的船 / 载着拿破仑的船 | 플리머스 → 세인트헬레나 | [1] |
+
+### 출처 · Sources
+
+1. A. Roberts, Napoleon the Great (2014); D. G. Chandler, The Campaigns of Napoleon (1966) — 문헌
+2. C. J. Minard, Carte figurative des pertes successives en hommes de l’armée française dans la campagne de Russie (1869) — 문헌
+3. World History Encyclopedia, Napoleon’s Invasion of Russia <https://www.worldhistory.org/Napoleon's_Invasion_of_Russia/> — 웹 확인
+4. The Ice Incident at Austerlitz — 연못을 뺀 뒤의 기록을 모은 논문 <https://zenodo.org/record/2107068/files/article.pdf> — 웹 확인
+5. F. L. Norden, Voyage d’Égypte et de Nubie (1755, 1737년 그림); U. Haarmann, Saeculum 29 (1978) — 문헌
