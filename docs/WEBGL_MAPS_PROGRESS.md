@@ -12,8 +12,8 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 알렉산드로스 | 완료 | 0c6ed41 | 8 · 35(35) | 440,232 / 914,274 | 26 / 82 MB | 19.9px · 0.36px | 3 | [모바일](webgl-maps/alexander-mobile.webp) · [PC](webgl-maps/alexander-pc.webp) |
 | 2 | 로마 제국 | 완료 | 017f2b0 | 10 · 17(17) | 450,240 / 909,876 | 29 / 83 MB | 20.0px · 0.35px | 4 | [모바일](webgl-maps/roman-empire-mobile.webp) · [PC](webgl-maps/roman-empire-pc.webp) |
-| 3 | 몽골 제국 | 완료 | 이 커밋 | 10 · 44(44) | 424,042 / 847,218 | 24 / 75 MB | 25.0px · 0.36px | 4 | [모바일](webgl-maps/mongol-empire-mobile.webp) · [PC](webgl-maps/mongol-empire-pc.webp) |
-| 4 | 십자군 | 대기 | | | | | | | |
+| 3 | 몽골 제국 | 완료 | 3528e66 | 10 · 44(44) | 424,042 / 847,218 | 24 / 75 MB | 25.0px · 0.36px | 4 | [모바일](webgl-maps/mongol-empire-mobile.webp) · [PC](webgl-maps/mongol-empire-pc.webp) |
+| 4 | 십자군 | 완료 | 이 커밋 | 8 · 30(29) | 486,230 / 944,866 | 30 / 91 MB | 20.0px · 0.44px | 4 | [모바일](webgl-maps/crusades-mobile.webp) · [PC](webgl-maps/crusades-pc.webp) |
 | 5 | 대항해시대 | 대기 | | | | | | | |
 | 6 | 한국사 | 대기 | | | | | | | |
 | 7 | 제1차 세계대전 | 대기 | | | | | | | |
