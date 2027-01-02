@@ -32,6 +32,14 @@
     "A04": "e422b62d468a0199",
     "A05": "8ea5a2b4e52f40d0",
     "A06": "b35fbbdedb94a090",
+    "A07": "48550000ed9265e0",
+    "B01": "e82c9eaece64bd77",
+    "B02": "88308c2272aac43a",
+    "B03": "db766ebce92d042a",
+    "B04": "1e05a4cb56ba8d97",
+    "B05": "93b1c6003c1b2c72",
+    "B06": "243b6d9f2c5a56b1",
+    "B07": "d3a3c6df21de82ae",
     "C01": "2ef0a5ed15948860",
     "E01": "b935707204941724",
     "E02": "ea0f33c26238fc75",
@@ -134,7 +142,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "3f9e3cb9aa822fe120903cc05c89868eae5889b4dc60657b1197a83ceac18d9b"
+   "sha": "6bbd596b3e8a54390f97288ca0ffad79694da1b21d2c0831f09945f8d1ffac8c"
   },
   "engine.consts": {
    "kind": "consts",
@@ -371,6 +379,14 @@
     "A04": "5567ac98251d2da8",
     "A05": "4e8ee8f5291038c0",
     "A06": "da8c9ac1d3a1405d",
+    "A07": "b693581206c96e35",
+    "B01": "46c8b593c75751cb",
+    "B02": "0bfd92c0f86ed361",
+    "B03": "c3c879dd639722b8",
+    "B04": "ad237bf375a7ec78",
+    "B05": "7068a3a395861fa8",
+    "B06": "519e666cdb7b9ea5",
+    "B07": "e2da0e8839c8496a",
     "C01": "eb0408306201e5e2",
     "F01": "1baa5b9ff3c3c077",
     "F02": "89044cbf4501f75a",
@@ -471,13 +487,13 @@
     "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "76100b0b5d90944d4aa08bd1cab4935697a9122a7175c6ad0a32bb2e1a0e76ce"
+   "sha": "cefe32cd45b267d87e439b6a37d77076379411ca609234aee33c600fa36e03f8"
   }
  },
- "blocks_sha": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+ "blocks_sha": "814056a48ffb9c81566aa9d1f059e952dd81fd77eb4de6bf9607bcef06302944",
  "files": {
-  "CLAUDE.md": "b6410c0a83aae5f32875cb10829acb684f7c663f5bf5ebc5c922f55a320653a6",
-  "scripts/usan_qa.py": "f9baee138588801cd31751f75ab1076b16421a32faa4f267f34cd301b8c1878f"
+  "CLAUDE.md": "feb30283daced977f93f38676bb55a437bd06c262e6bc637f2db35bda1f43ab0",
+  "scripts/usan_qa.py": "c0cb9b1458ffa8a9f7dea941a1055ee4ec8cf6055d3049d74331eb5485c28180"
  },
  "history": [
   {
@@ -970,8 +986,113 @@
    "new": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
    "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
    "reason": "M07 병사 대열 규격 추가(끼임·떨림·튐 0): 사람이 로마 지도 영상을 보고 고치고 QA에도 넣으라고 요청(2027-01-02)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 21:10:34 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "A07",
+     "kind": "added",
+     "text": "규칙 A07 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B01",
+     "kind": "added",
+     "text": "규칙 B01 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B02",
+     "kind": "added",
+     "text": "규칙 B02 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B03",
+     "kind": "added",
+     "text": "규칙 B03 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B04",
+     "kind": "added",
+     "text": "규칙 B04 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B05",
+     "kind": "added",
+     "text": "규칙 B05 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B06",
+     "kind": "added",
+     "text": "규칙 B06 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "B07",
+     "kind": "added",
+     "text": "규칙 B07 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "A07",
+     "kind": "added",
+     "text": "규칙 A07 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B01",
+     "kind": "added",
+     "text": "규칙 B01 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B02",
+     "kind": "added",
+     "text": "규칙 B02 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B03",
+     "kind": "added",
+     "text": "규칙 B03 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B04",
+     "kind": "added",
+     "text": "규칙 B04 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B05",
+     "kind": "added",
+     "text": "규칙 B05 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B06",
+     "kind": "added",
+     "text": "규칙 B06 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "B07",
+     "kind": "added",
+     "text": "규칙 B07 추가"
+    }
+   ],
+   "new": "814056a48ffb9c81566aa9d1f059e952dd81fd77eb4de6bf9607bcef06302944",
+   "prev": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+   "reason": "가지 통합: feat/usan-glb-character-system(B01~B07)과 feat/usan-audio-v1(A07)에서 이미 더한 규격을 한 잠금으로 합침. 새로 바꾼 기준은 없음. main 반영 전 사람 확인"
   }
  ],
- "updated_at": "2027-01-02 15:09:55 KST",
+ "updated_at": "2027-01-02 21:10:34 KST",
  "version": 1
 }

@@ -19,6 +19,7 @@
     sub: ['{n}점 · 나라와 바다 {k}곳', '{n} entries in {k} places', '{n}件・{k}の国と海', '{n} 件 · {k} 個國家與海域', '{n} 件 · {k} 个国家与海域'],
     lands: ['나라별로 보기', 'By country', '国から見る', '依國家瀏覽', '按国家浏览'], cats: ['카테고리', 'Categories', 'カテゴリー', '類別', '类别'],
     home: ['우산노트 홈으로', 'Back to Usan Note', 'Usan Note のホームへ', '回到 Usan Note 首頁', '返回 Usan Note 首页'], close: ['닫기', 'Close', '閉じる', '關閉', '关闭'], prev: ['이전 항목', 'Previous', '前の項目', '上一項', '上一项'], next: ['다음 항목', 'Next', '次の項目', '下一項', '下一项'], menu: ['메뉴 열기', 'Open the menu', 'メニューを開く', '開啟選單', '打开菜单'],
+    named: ['글에 나오는 사람', 'People in this entry', '本文に出てくる人物', '文中人物', '文中人物'], sceneP: ['지도 장면의 위인 · {y}', 'Key figures in the map scene · {y}', '地図の場面の人物・{y}', '地圖場景人物 · {y}', '地图场景人物 · {y}'],
     count: ['{n}점', '{n} entries', '{n}件', '{n} 件', '{n} 件'], one: ['1점', '1 entry', '1件', '1 件', '1 件'], none: ['아직 이 나라의 항목이 없습니다.', 'There are no entries for this country yet.', 'この国の項目はまだありません。', '目前還沒有這個國家的項目。', '目前还没有这个国家的项目。'], near: ['이 근처', 'Around here', 'この付近', '這附近', '这附近'],
     work: ['작품 열기', 'Open the work', '作品を開く', '開啟作品', '打开作品'], src: ['자료 보기', 'View source', '資料を見る', '查看資料', '查看资料'], all: ['{c} 전체', 'All of {c}', '{c}のすべて', '{c}全部', '{c}全部'],
     model: ['3D 모형', '3D model', '3Dモデル', '3D 模型', '3D 模型'],
@@ -46,13 +47,15 @@
 
   var items = [], by = {}, LAND = {}, text = {}, V = '?v=4';
   function get(f) { return fetch('data/' + f + V).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }); }
-  function need(i) { return text[i] ? Promise.resolve() : get('text-' + LANGS[i] + '.json').then(function (x) { text[i] = x; }); }
+  /* 위인 초상화: 어느 항목에 누구를 잇는지는 data/people.json(tools/build_people.py), 그림과 이름과 팝업은 assets/people/usn-people.js 가 맡는다. 못 받아도 지구본은 그대로 돈다 */
+  var PP = null, people = get('people.json').then(function (x) { PP = x; }).catch(function () { PP = { links: {}, items: [], text: {} }; });
+  function need(i) { return text[i] ? Promise.resolve() : Promise.all([get('text-' + LANGS[i] + '.json'), people]).then(function (a) { var x = a[0], m = PP.text[LANGS[i]] || {}; for (var k in m) x[k] = m[k]; text[i] = x; }); }
   function T4(x) { return text[li][x.id]; } function land(c) { return (SPECIAL[c] || LAND[c].n)[li]; }
   function short(x) { var s = T4(x)[0].split(' — '); return x.m === 'nautilus' ? { ko: '노틸러스호', en: 'Nautilus', ja: 'ノーチラス号', 'zh-TW': '鸚鵡螺號', 'zh-CN': '鹦鹉螺号' }[lang] : x.m ? s[0] : x.category === 'literature' ? s[1] || s[0] : s[0]; }
   function tier3(x) { return x.fiction ? 'Story' : x.certainty === 'inferred' ? 'Guess' : 'Real'; }   /* 실재 · 추정 · 문학적 가상 */
   function inLand(x, c) { return x.country === c || (x.also || []).indexOf(c) >= 0; }
 
-  Promise.all([get('items.json'), get('countries.json'), get('world.json'), need(li)]).then(function (a) { items = a[0].items; items.forEach(function (x, i) { x.i = i; by[x.id] = x; }); LAND = a[1]; start(a[2]); }).catch(function (e) { $('fail').hidden = false; $('fail').firstElementChild.textContent = t('fail'); root.classList.add('ready'); console.warn('one-earth: ' + (e.stack || e)); });
+  Promise.all([get('items.json'), get('countries.json'), get('world.json'), need(li)]).then(function (a) { items = a[0].items.concat(PP.items); items.forEach(function (x, i) { x.i = i; by[x.id] = x; }); LAND = a[1]; start(a[2]); }).catch(function (e) { $('fail').hidden = false; $('fail').firstElementChild.textContent = t('fail'); root.classList.add('ready'); console.warn('one-earth: ' + (e.stack || e)); });
 
   function start(world) {
     var coarse = matchMedia('(pointer:coarse)').matches, mobile = coarse || Math.min(innerWidth, innerHeight) < 500, GF = { ultra: 3, std: 2, eco: 1 }, gfx = GF[QS.get('gfx')] ? QS.get('gfx') : 'auto', tier = GF[gfx] || (mobile ? 2 : 3), canvas = $('gl'), G = null, M = null, hud = null, pan = null;
@@ -114,9 +117,17 @@
     /* 카드는 카메라가 그 자리에 닿은 뒤에 펼친다. 날아가는 동안에는 크기만 잡아 두고 가는 곳의 이름을 보인다(경복궁 위에 모비 딕의 설명이 먼저 뜨지 않게) */
     function arrive(x) { if (S.go !== x) return; S.go = null; $('card').classList.remove('go'); G.touch(); }
     function card() {
-      var x = S.item; if (!x) return; var z = T4(x), c = CAT[x.category], e = $('card'); e.style.setProperty('--c', c.color); e.style.setProperty('--a', c.color); $('cK').children[1].textContent = c.n[li] + (x.m && w.USN_NOTE ? ' · ' + w.USN_NOTE.text('film') : ''); var k3 = tier3(x), ce = $('cE'); ce.className = 't3 ' + k3; ce.textContent = t('t' + k3); ce.title = t('l' + k3); $('cM').hidden = !x.m; $('cM').textContent = t('bigD'); e.classList.toggle('go', S.go === x); $('cW').lastElementChild.textContent = S.go === x ? t('going') + ' · ' + short(x) : ''; $('cT').textContent = z[0]; $('cY').textContent = [z[1], z[2]].filter(Boolean).join(' · '); $('cD').textContent = z[3]; var im = $('cI'); im.hidden = !x.m; if (x.m) im.src = '../museum-lobby/img/ex-' + x.m + '.webp';
+      var x = S.item; if (!x) return; var z = T4(x), c = CAT[x.category], e = $('card'); e.style.setProperty('--c', c.color); e.style.setProperty('--a', c.color); $('cK').children[1].textContent = c.n[li] + (x.m && w.USN_NOTE ? ' · ' + w.USN_NOTE.text('film') : ''); var k3 = tier3(x), ce = $('cE'); ce.className = 't3 ' + k3; ce.textContent = t('t' + k3); ce.title = t('l' + k3); $('cM').hidden = !x.m; $('cM').textContent = t('bigD'); e.classList.toggle('go', S.go === x); $('cW').lastElementChild.textContent = S.go === x ? t('going') + ' · ' + short(x) : ''; $('cT').textContent = z[0]; $('cY').textContent = [z[1], z[2]].filter(Boolean).join(' · '); $('cD').textContent = z[3]; faces(x); var im = $('cI'); im.hidden = !x.m; if (x.m) im.src = '../museum-lobby/img/ex-' + x.m + '.webp';
       $('cG').lastElementChild.textContent = Math.abs(x.lat).toFixed(2) + '°' + (x.lat < 0 ? 'S' : 'N') + ' ' + Math.abs(x.lon).toFixed(2) + '°' + (x.lon < 0 ? 'W' : 'E') + ' · ' + t(x.fiction ? 'story' : x.certainty); $('cC').textContent = t('all', { c: land(x.country) }); var a = $('cO'), ext = /^https/.test(x.source); a.hidden = !x.h && !ext; if (x.h) { a.href = '../' + x.h + (x.h.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang; a.removeAttribute('target'); a.removeAttribute('rel'); a.textContent = t('work'); } else if (ext) { a.href = x.source; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t('src'); }
       e.hidden = false; $('cB').scrollTop = 0; $('cP').hidden = $('cN').hidden = S.list.length < 2;
+    }
+    /* 그 항목의 위인. 이름이 글에 나오는 사람과, 같은 지도 장면의 위인을 제목으로 나눈다 */
+    function faces(x) {
+      var f = $('cF'), L = PP.links[x.id], U = w.USN_PEOPLE; f.textContent = ''; f.hidden = true; if (!L) return; if (!U) { if (w.USAN_MASTER) w.USAN_MASTER.use('people').then(function (p) { if (p && S.item === x) faces(x); }); return; }
+      U.ready(function () {
+        if (S.item !== x) return; f.textContent = ''; var used = L.n || []; function part(t, ids) { if (!ids.length) return; f.appendChild(el('h3', '', t)); f.appendChild(U.row(ids)); f.hidden = false; }
+        part(t('named'), used); (L.s || []).forEach(function (q) { var s = U.scene(q[0], q[1]); if (s) part(t('sceneP', { y: s.y[li] }), s.f.filter(function (k) { return used.indexOf(k) < 0; })); });
+      });
     }
     function flyItem(x) { if (!G) return; M.sel = x.m || null; G.foot(x.lon, x.lat, x.m ? M.radius() : 0); if (x.m) { var F = free(), sz = G.size(), f = Math.min(F.h * 1.0, F.w * .92) / sz[1]; G.fly({ lon: x.lon, lat: x.lat, d: Math.min(.42, M.radius() * 1.16 / (Math.tan(G.FOV * Math.PI / 360) * f)), pitch: 58, head: 0 }, undefined, function () { arrive(x); }); } else G.fly({ lon: x.lon, lat: x.lat, d: Math.min(G.pose.d, .42) }, undefined, function () { arrive(x); }); }
     function step(n) { if (!S.item || S.list.length < 2) return; var i = S.list.indexOf(S.item); openItem(S.list[(i + n + S.list.length) % S.list.length].id, true); }

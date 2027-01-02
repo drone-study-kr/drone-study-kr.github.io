@@ -1,0 +1,66 @@
+{
+  "_": "전 작품이 함께 보는 설정. 고치는 곳은 여기 한 곳이다. v 는 scripts/build_master.py 가 파일 내용으로 채우므로 손으로 적지 않는다. 쓰는 법은 README.md",
+  "version": "1.0.0",
+  "tiers": {
+    "_": "기기 등급. 세 모듈(엔진·재질·지도)이 따로 셈하던 것을 여기서 한 번만 정한다. CINEMATIC 은 촬영 전용이라 웹에서는 고르지 않는다",
+    "order": ["LOW", "MEDIUM", "HIGH"],
+    "phone": { "low": { "memGB": 4, "cores": 6 }, "max": "MEDIUM" },
+    "pc": { "high": { "memGB": 8, "cores": 6 }, "max": "HIGH" },
+    "saved": { "eco": "LOW", "std": "MEDIUM", "ultra": "HIGH" },
+    "limits": {
+      "LOW":    { "dpr": 1,   "fps": 20, "engine": "low",    "materials": "LOW",    "stage": false, "small": true },
+      "MEDIUM": { "dpr": 1.5, "fps": 30, "engine": "medium", "materials": "MEDIUM", "stage": true,  "small": false },
+      "HIGH":   { "dpr": 1.5, "fps": 30, "engine": "high",   "materials": "HIGH",   "stage": true,  "small": false }
+    }
+  },
+  "window": {
+    "_": "창 공통 3종: 명도 · 왼쪽 아래 크기 손잡이 · 최소화. sel 창 · close 닫기 단추 · at line(닫기 앞에 나란히)/float(닫기 왼쪽에 얹기) · min 최소화할 수 있는가 · title 접었을 때 보일 제목 · clear 단추와 겹치지 않게 오른쪽을 비울 글. 자막·명언(S33)은 넣지 않는다",
+    "light": [1, 1.2, 1.4, 0.8],
+    "sizes": [1, 1.25, 0.75],
+    "minW": 240, "minH": 150,
+    "list": [
+      { "id": "card",     "sel": "#card.pane",    "close": "#cX", "at": "float", "min": true, "title": "#cT", "clear": "#cK" },
+      { "id": "sheet",    "sel": "#sheet.pane",   "close": "#sX", "at": "line", "min": true, "title": "#sT" },
+      { "id": "heritage", "sel": "#usnPop .usn-her,.usn-her", "close": "[data-k=close]", "at": "line", "min": true, "title": ".usn-her-n" },
+      { "id": "people",   "sel": ".usn-pp-w",     "close": ".usn-pp-x", "at": "line", "min": true, "title": ".usn-pp-h>div" },
+      { "id": "study",    "sel": "#zen .z-sheet", "close": ".z-x", "at": "line", "min": true, "title": ".z-head h2", "foot": "pad" },
+      { "id": "wordbook", "sel": "#uwb dialog[open]", "close": "[data-usn-close]", "at": "line", "min": false }
+    ]
+  },
+  "modules": {
+    "window":     { "name": "창 공통 3종", "kind": "script", "src": ["usan-window.js"], "global": "USAN_WINDOW", "min": "LOW", "v": "ae56795a" },
+    "heritage":   { "name": "문화재 팝업과 도해", "kind": "script", "src": ["../heritage/usn-heritage.js"], "global": "USN_HERITAGE", "min": "LOW", "v": "8e08397b" },
+    "people":     { "name": "위인 초상화", "kind": "script", "src": ["../people/usn-people.js"], "global": "USN_PEOPLE", "needs": ["heritage"], "data": ["../people/people.json"], "min": "LOW", "v": "2f291e32" },
+    "commanders": { "name": "2D 장수·유물", "kind": "script", "src": ["../commander-2d/parts.js", "../commander-2d/data.js", "../commander-2d/commander-2d.js"], "global": "C2D", "min": "LOW", "v": "15718d89" },
+    "audio":      { "name": "효과음과 배경 음악", "kind": "script", "src": ["../usan-audio/usan-audio.js"], "global": "USAN_AUDIO", "data": ["../usan-audio/manifest.json"], "min": "LOW", "v": "da8bbb74" },
+    "materials":  { "name": "PBR 재질(WebGL2)", "kind": "module", "src": ["../usan-materials/index.js"], "min": "LOW", "v": "2570ecb7" },
+    "materials-gpu": { "name": "PBR 재질(WebGPU·TSL)", "kind": "module", "src": ["../usan-materials/tsl.js"], "min": "LOW", "v": "2570ecb7" },
+    "engine":     { "name": "시네마틱 엔진", "kind": "module", "src": ["../usan-engine-gpt/usan-engine-gpt.js"], "data": ["../usan-engine-gpt/tiers.json"], "min": "MEDIUM", "v": "a90117cb" },
+    "humans":     { "name": "GLB 인물", "kind": "module", "src": ["../usan-human/usan-human.js"], "data": ["../usan-human/models/manifest.json"], "needs": ["engine"], "min": "MEDIUM", "v": "b0622564" },
+    "stage":      { "name": "3D 영상 명장면의 공용 무대", "kind": "module", "src": ["stages/film-stage.js"], "data": ["stages/war-shared.js"], "min": "MEDIUM", "v": "53bb9485" }
+  },
+  "adapters": {"one-earth": "3b035e76", "map": "6bfe8f09", "film": "df44ca40"},
+  "families": {
+    "one-earth": { "name": "One Earth",        "adapter": "adapters/one-earth.js", "use": ["window", "heritage", "people"] },
+    "map":       { "name": "지도",             "adapter": "adapters/map.js",       "use": ["window", "heritage", "people", "commanders"] },
+    "film":      { "name": "3D 영상",          "adapter": "adapters/film.js",      "use": ["window", "heritage", "people"] },
+    "museum":    { "name": "3D 명작관",        "use": ["window"] },
+    "special":   { "name": "스페셜",           "use": ["window"] },
+    "webgl-map": { "name": "새 지도(WebGL)",   "use": ["window"] },
+    "myth":      { "name": "신화",             "use": ["window"] },
+    "economy":   { "name": "경제 특집",        "use": ["window"] }
+  },
+  "sfx": {
+    "_": "효과음은 처음에 꺼져 있다(2027-01-02 공개 작품의 현장음을 걷어 낸 결정을 따른다). 사람이 켰을 때만 파일을 받는다. 값은 usan-audio/manifest.json 의 ID",
+    "default": false,
+    "one-earth": { "open": "ui_map_pin" },
+    "map": { "army": "war_army_march" },
+    "film": { "normandy": ["sea_shore_wave", "ww2_distant_artillery"] }
+  },
+  "works": {
+    "_": "편마다 다른 값만 적는다. stage: original(작품의 원래 무대) · materials(같은 무대에 공용 재질) · engine(시네마틱 엔진과 GLB 인물). 바꾸기 전에 사람이 전후를 보고 정한다",
+    "ww2-3d": { "stage": "original" },
+    "_skipPins": "장수를 세우지 않는 핀. 로마: 암살 자리 · 바다 · 본인이 그 자리에 있었다고 적혀 있지 않은 곳",
+    "roman-empire-map": { "skipPins": ["s3e", "s4a", "s5c", "s5e"] }
+  }
+}
