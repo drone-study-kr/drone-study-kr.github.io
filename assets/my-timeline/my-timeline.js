@@ -1,5 +1,5 @@
 /* 나만의 커스텀 연표 v2.2 (2027-01-01)
-   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=2.3"> 와 <script src="/assets/my-timeline/my-timeline.js?v=2.3" defer></script>
+   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=2.3"> 와 <script src="/assets/my-timeline/my-timeline.js?v=2.4" defer></script>
    · 홈: 통합 연표(#trackPanel) 네모칸 위에 [통합 | 내 연표 (N)]. 내 연표는 그 칸 안에서 바로 바뀌고, 확장 아이콘을 누르면 큰 창으로 열린다
    · 한능검 3D 연표 허브: 사건 줄마다 ☆, 사건 목록 위에 [내 연표 (N)]
    자료  events.json · text-<언어>.json 은 scripts/build_my_timeline.py 가 만든다. 파일을 고치면 아래 V 와 부르는 쪽의 ?v= 를 함께 올린다
@@ -14,7 +14,7 @@
   'use strict';
   var D = document, W = window, R = D.documentElement;
   if (W.UsanMyTimeline || !W.HTMLDialogElement || !HTMLDialogElement.prototype.showModal || /[?&]clean=1\b/.test(location.search)) return;   /* 촬영 화면에는 붙지 않는다 */
-  var V = '2.3', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 999, TMAX = 40;
+  var V = '2.4', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 999, TMAX = 40;
   var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
   var T = {
     ko: { globe: '지구본 재생', globeN: function (n, m) { return '지구본에서 재생 가능 ' + n + ' / 전체 ' + m + '건'; }, globe0: '사건을 1개 이상 담으면 지구본에서 재생할 수 있습니다.',

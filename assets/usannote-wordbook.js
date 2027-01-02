@@ -294,6 +294,8 @@ var chip=el('section','uwb-chip'),cH=el('div','uwb-h'),cT=el('b','uwb-t'),cY=el(
 chip.hidden=tabB.hidden=true;if(A.film)chip.classList.add('uwb-film');
 cH.tabIndex=0;cH.setAttribute('role','group');var cHH=el('div','uwb-hh');cHH.appendChild(cT);cHH.appendChild(cY);cH.appendChild(cHH);cH.appendChild(cX);cH.appendChild(cF);cH.appendChild(cD);chip.appendChild(cH);chip.appendChild(cB);cB.tabIndex=0;
 tabB.innerHTML=svg('text')+'<span></span>';
+/* 손잡이에는 짧은 이름만 세로로 적는다. 사건 제목을 적으면 긴 제목이 중간에서 잘린다(전체 제목은 읽어 주는 이름에 있다) */
+var PKT=['설명','Details','説明','說明','说明'];
 /* 실크로드의 지명은 .pan 이 붙은 상자를 피해 자리를 잡는다 */
 if(SLUG==='silkroad-trade-3d'){chip.classList.add('pan');box.classList.add('pan')}
 if(!A.film)cT.setAttribute('aria-live','polite');
@@ -376,7 +378,7 @@ function tick(force){
  var x=c&&item(SLUG,c.id),had=!!cur;cur=x?{p:SLUG,id:c.id}:null;if(had!==!!x)mode();
  if(x){var i=li(),l=x.l[i],y=c.y||l.y,rl=$('.usan-relic'),tail=A.more&&$(A.more),k=[i,c.id,c.only,rl?rl.textContent:'',tail?tail.textContent:''].join('|');
   if(cY.textContent!==y)cY.textContent=y;
-  if(k!==sig){var fresh=sig.split('|')[1]!==String(c.id);sig=k;kSig='';if(cT.textContent!==l.t)cT.textContent=l.t;tabB.lastChild.textContent=l.t;tabB.setAttribute('aria-label',t('undock')+': '+l.t);tabB.title=t('undock');
+  if(k!==sig){var fresh=sig.split('|')[1]!==String(c.id);sig=k;kSig='';if(cT.textContent!==l.t)cT.textContent=l.t;tabB.lastChild.textContent=PKT[i];tabB.setAttribute('aria-label',t('undock')+': '+l.t);tabB.title=t('undock');
    cB.textContent='';cB.lang=LT[i];blocks(cB,c.only==null?l:{q:l.q,d:l.d.filter(function(z,n){return n===c.only})});if(tail&&tail.textContent.trim())cB.appendChild(el('p',null,tail.textContent.trim()));extras(cB,x,c.id,i);
    /* 작품별 그림(assets/inventions/figure.js)이 받는 신호. 단어장 창과 같은 모양의 자리를 내준다 */
    if(A.tall){cB.classList.add('uwb-now');cB.insertBefore(el('div','uwb-hd'),cB.firstChild);W.dispatchEvent(new CustomEvent('uwb:draw',{detail:{p:SLUG,id:c.id,l:l,lang:i,ui:i,now:cB}}))}

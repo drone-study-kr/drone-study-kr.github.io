@@ -176,17 +176,17 @@
  },
  "museum/earth-time-machine-3d.html": {
   "verdict": "PASS",
-  "score": 90,
-  "hash": "086e1ad9ffc777a8",
+  "score": 93,
+  "hash": "693b010435e712ec",
   "date": "2027-01-02",
   "scenes": [
    97,
-   84,
+   87,
    97,
-   88,
-   92,
-   92,
-   94
+   97,
+   97,
+   97,
+   97
   ],
   "why": []
  },

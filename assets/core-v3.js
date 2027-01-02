@@ -13754,11 +13754,13 @@ function mvUpdateOverlay(){
   }
   function show(e,on,d){ d=on?d:'none'; if(e.style.display!==d) e.style.display=d; }
   function pr(ll){ var o=mvPt(uvec(ll[0],ll[1]),state); o.front=o.z>limb+(TL?.02:.03*nr(state.dist))&&o.w>(TL?.02:CL?.01:.05); return o; }
+  /* 영상 보기의 숫자 배지는 지름 23px 이다(assets/atlas-std.css). 점(18px)으로 잡으면 지명이 배지에 끼므로 실제 크기로 비켜 선다 */
+  var big=root.classList.contains('mv-watch')&&root.classList.contains('atlas-std'), rd=big?12:9, ex=big?5:0;
   /* 1) 핀 점 */
   state.pins.forEach(function(it){
     var p=pr(it.ll); if(it.px){ p.x+=it.px[0]*.8; p.y+=it.px[1]*.8; } var on=!it.hide && p.front && p.x>4&&p.x<W-4&&p.y>4&&p.y<H-4;
     it.vis=on; it.sx=p.x; it.sy=p.y; show(it.dot,on,'block');
-    if(on){ it.dot.style.transform='translate3d('+(p.x-6.5).toFixed(1)+'px,'+(p.y-6.5).toFixed(1)+'px,0)'; placed.push({x:p.x-9,y:p.y-9,w:18,h:18,o:it}); }
+    if(on){ it.dot.style.transform='translate3d('+(p.x-6.5).toFixed(1)+'px,'+(p.y-6.5).toFixed(1)+'px,0)'; placed.push({x:p.x-rd,y:p.y-rd,w:rd*2,h:rd*2,o:it}); }
     else { show(it.el,false); it.line.style.display='none'; }
   });
   UOUT.forEach(function(m){ var q=mvPt(m.u,state); if(q.z>limb) placed.push({x:q.x-m.w/2,y:q.y-m.h,w:m.w,h:m.h,o:null}); });
@@ -13768,7 +13770,7 @@ function mvUpdateOverlay(){
     for(k=0;k<r.M;k+=3){ var q=mvPt([r.tab[k*3],r.tab[k*3+1],r.tab[k*3+2]],state); if(q.z>limb&&q.x>0&&q.x<W&&q.y>0&&q.y<H) pts.push(q); }
   });
   function rectAt(it,c){
-    var ax=it.sx+c[0]*c[2], ay=it.sy+c[1]*c[2];
+    var ax=it.sx+c[0]*(c[2]+ex), ay=it.sy+c[1]*(c[2]+ex);
     var x=c[0]>.3?ax:(c[0]<-.3?ax-it.w:ax-it.w/2), y=c[1]>.8?ay:(c[1]<-.8?ay-it.h:ay-it.h/2+c[1]*it.h*.35);
     return {x:x,y:y,w:it.w,h:it.h,o:it};
   }
@@ -13799,7 +13801,7 @@ function mvUpdateOverlay(){
     it.el.style.transform='translate3d('+best.x.toFixed(1)+'px,'+best.y.toFixed(1)+'px,0)';
     var lx=clamp(it.sx,best.x,best.x+best.w), ly=clamp(it.sy,best.y,best.y+best.h), dd=Math.hypot(lx-it.sx,ly-it.sy);
     leads.push([it.sx,it.sy,lx,ly]);
-    if(dd>14){ it.line.style.display=''; it.line.setAttribute('x1',it.sx.toFixed(1)); it.line.setAttribute('y1',it.sy.toFixed(1)); it.line.setAttribute('x2',lx.toFixed(1)); it.line.setAttribute('y2',ly.toFixed(1)); it.line.style.opacity=it.prev?.3:.6; }
+    if(dd>14+ex){ it.line.style.display=''; it.line.setAttribute('x1',it.sx.toFixed(1)); it.line.setAttribute('y1',it.sy.toFixed(1)); it.line.setAttribute('x2',lx.toFixed(1)); it.line.setAttribute('y2',ly.toFixed(1)); it.line.style.opacity=it.prev?.3:.6; }
     else it.line.style.display='none';
   });
   /* 3) 나라·바다·분계선 이름 — 남는 자리에만 */
@@ -14747,11 +14749,13 @@ mvUpdateOverlay=function(){
   }
   function show(e,on,d){ d=on?d:'none'; if(e.style.display!==d) e.style.display=d; }
   function pr(ll){ var o=mvPt(uvec(ll[0],ll[1]),state); o.front=o.z>limb+.004&&o.w>.02; return o; }
+  /* 영상 보기의 숫자 배지는 지름 23px 이다(assets/atlas-std.css). 점(18px)으로 잡으면 지명이 배지에 끼므로 실제 크기로 비켜 선다 */
+  var big=root.classList.contains('mv-watch')&&root.classList.contains('atlas-std'), rd=big?12:9, ex=big?5:0;
   /* 1) 핀 점 */
   state.pins.forEach(function(it){
     var p=pr(it.ll), on=!it.hide && p.front && p.x>4&&p.x<W-4&&p.y>4&&p.y<H-4;
     it.vis=on; it.sx=p.x; it.sy=p.y; show(it.dot,on,'block');
-    if(on){ it.dot.style.transform='translate3d('+(p.x-6.5).toFixed(1)+'px,'+(p.y-6.5).toFixed(1)+'px,0)'; placed.push({x:p.x-9,y:p.y-9,w:18,h:18,o:it}); }
+    if(on){ it.dot.style.transform='translate3d('+(p.x-6.5).toFixed(1)+'px,'+(p.y-6.5).toFixed(1)+'px,0)'; placed.push({x:p.x-rd,y:p.y-rd,w:rd*2,h:rd*2,o:it}); }
     else { show(it.el,false); it.line.style.display='none'; }
   });
   /* 항로 표본점 — 지명이 선을 덜 가리는 자리를 고르기 위한 점수용 */
@@ -14760,7 +14764,7 @@ mvUpdateOverlay=function(){
     for(k=0;k<r.us.length;k+=3){ var q=mvPt(r.us[k],state); if(q.z>limb&&q.x>0&&q.x<W&&q.y>0&&q.y<H) pts.push(q); }
   });
   function rectAt(it,c){
-    var ax=it.sx+c[0]*c[2], ay=it.sy+c[1]*c[2];
+    var ax=it.sx+c[0]*(c[2]+ex), ay=it.sy+c[1]*(c[2]+ex);
     var x=c[0]>.3?ax:(c[0]<-.3?ax-it.w:ax-it.w/2), y=c[1]>.8?ay:(c[1]<-.8?ay-it.h:ay-it.h/2+c[1]*it.h*.35);
     return {x:x,y:y,w:it.w,h:it.h,o:it};
   }
@@ -14792,7 +14796,7 @@ mvUpdateOverlay=function(){
     it.el.style.transform='translate3d('+best.x.toFixed(1)+'px,'+best.y.toFixed(1)+'px,0)';
     var lx=clamp(it.sx,best.x,best.x+best.w), ly=clamp(it.sy,best.y,best.y+best.h), dd=Math.hypot(lx-it.sx,ly-it.sy);
     leads.push([it.sx,it.sy,lx,ly]);
-    if(dd>14){ it.line.style.display=''; it.line.setAttribute('x1',it.sx.toFixed(1)); it.line.setAttribute('y1',it.sy.toFixed(1)); it.line.setAttribute('x2',lx.toFixed(1)); it.line.setAttribute('y2',ly.toFixed(1)); it.line.style.opacity=it.prev?.3:.6; }
+    if(dd>14+ex){ it.line.style.display=''; it.line.setAttribute('x1',it.sx.toFixed(1)); it.line.setAttribute('y1',it.sy.toFixed(1)); it.line.setAttribute('x2',lx.toFixed(1)); it.line.setAttribute('y2',ly.toFixed(1)); it.line.style.opacity=it.prev?.3:.6; }
     else it.line.style.display='none';
   });
   /* 입체 유적의 이름은 모형 바로 아래, 막히면 옆이나 위 */
