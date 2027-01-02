@@ -121,6 +121,7 @@
     "S38": "36ae5d0eb6cab728",
     "S39": "5353bf13706a63a4",
     "S40": "7ca9da7577a4ab29",
+    "S41": "cf74ba0689e72c37",
     "T01": "23325487aebdea5b",
     "T02": "d476cb68278cde15",
     "T03": "4dbd271e5d363b1b",
@@ -133,7 +134,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "24c0daa57fe00257fed3fe7dd17c3af072fd891760d90be6f9cf06309cacd04b"
+   "sha": "449c56212e785d9523e73f93fe726e3f53a13505b6a8eb70f2d5bebb5f40a1a2"
   },
   "engine.consts": {
    "kind": "consts",
@@ -457,6 +458,7 @@
     "S38": "7c2eab314c7567af",
     "S39": "f15405ee9128e14f",
     "S40": "2e03d8001fe3515e",
+    "S41": "24e85e22e46fdc3d",
     "T01": "73746dfb9f4e642a",
     "T02": "ced31b8ccfd1092b",
     "T03": "b2329e827b2fc37a",
@@ -469,13 +471,13 @@
     "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "2c27522f888c13ef62c76a15083173f175ac35ba58125e47f76513bceaa35922"
+   "sha": "05b8d071225e66c077ceaa8e01e0da64883c52fa507befe8ff98750e7313af68"
   }
  },
- "blocks_sha": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+ "blocks_sha": "edae63ec9a0c453d3a1e17d1df840f011e163fbd3a05de97369d72d89ed8d1d7",
  "files": {
-  "CLAUDE.md": "1351a7c1cfd16c73ae81b83a260cc924c4ef05a5421fc871f719741d79c3dc85",
-  "scripts/usan_qa.py": "cbcac341d91aca9c6b3768c477ec463bd5dc18241c6b897b75406af4ea53e576"
+  "CLAUDE.md": "3da4f627024fba847977e7bf8b10373823a8100e66290149e728a9996aaeab0d",
+  "scripts/usan_qa.py": "503957fb2df9947c4b8dbd0e3f5cc2be0fd20cd2dd224c1304b345953bd0f51e"
  },
  "history": [
   {
@@ -947,8 +949,29 @@
    "new": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
    "prev": "23979899a74e7d84344d31ae53648ac25207ba0c2f8486be414691692769a87c",
    "reason": "F01·F02·F05: 그래픽카드 없는 서버의 값은 참고(🟡)로만, 합격·불합격은 실제 GPU·실기기에서만 (2027-01-02 11:40 사람이 승인)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 13:28:50 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "S41",
+     "kind": "added",
+     "text": "규칙 S41 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "S41",
+     "kind": "added",
+     "text": "규칙 S41 추가"
+    }
+   ],
+   "new": "edae63ec9a0c453d3a1e17d1df840f011e163fbd3a05de97369d72d89ed8d1d7",
+   "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+   "reason": "S41 지구 타임머신 경로선·다크 톤 규격 추가. 사람의 요청(2027-01-02, feat/one-earth-remaster). 기존 규격과 기준값은 그대로"
   }
  ],
- "updated_at": "2027-01-02 11:42:42 KST",
+ "updated_at": "2027-01-02 13:28:50 KST",
  "version": 1
 }
