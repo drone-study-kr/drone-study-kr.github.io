@@ -16,7 +16,7 @@
 | `sound.js` | 공용 환경음 믹서 연결, 솟구침 소리, 덕킹 |
 | `app.js` | 장면, 카메라, 슬라이더, 밤의 서재, ⚙ 패널, 성능 표시 |
 | `coast.js` | 해안선. `node moby-dick-playable/tools/build_coast.js` (Natural Earth, 공유 저작물) |
-| `tools/qa.py` | 터치·마우스 검사. `--part=text·night·lang·misc` 로 나누어 돌린다 |
+| `tools/qa.py` | 터치·마우스 검사. `--part=text·night·lang·wide·misc` 로 나누어 돌린다 |
 | `tools/shots.py` | `captures/` 화면 6장 |
 | `tools/build_single.py` | 미리보기용 한 파일 묶기 |
 

@@ -15,7 +15,7 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, dir
 ONE = next((a for a in sys.argv[1:] if a.endswith('.html')), None)   # 묶은 한 파일(미리보기)을 검사할 때
 URL = f'http://127.0.0.1:{srv.server_port}/moby-dick-playable/'
 bad, n = [], 0
-PART = next((a.split('=')[1] for a in sys.argv if a.startswith('--part=')), '')   # text,night,lang,misc 가운데 하나만
+PART = next((a.split('=')[1] for a in sys.argv if a.startswith('--part=')), '')   # text,night,lang,wide,misc 가운데 하나만
 want = lambda k: not PART or PART == k
 def ok(name, v, info=''):
     global n; n += 1; print(('  ✓ ' if v else '  ✗ ') + name + (f'  [{info}]' if info not in ('', None) else ''), flush=True)
@@ -125,6 +125,7 @@ with sync_playwright() as p:
                 pg.evaluate("l=>{MOBY.setLang(l);MOBY.wake()}", l); pg.wait_for_timeout(300); o = pg.evaluate(OVER)
                 if not clean(o): res.append((l, '밤의 서재', {k: v for k, v in o.items() if v}))
             ok(f'{w}×{h}: 근거 창·⚙ 패널·밤의 서재 5개국어 잘림 0', not res, res[:3] or ''); ok(f'{w}×{h} JS 오류 0 · 실패 요청 0', not pg.errs, pg.errs[:3]); pg.context.close()
+    if want('lang') or want('wide'):
         for w, h in ((768, 1024), (1024, 768), (690, 840), (1280, 720), (1920, 1080), (2560, 1440)):   # S38 여러 화면
             pg = page(w, h, '?lang=ko&gfx=eco&scene=4'); pg.evaluate('MOBY.setPlay(false)'); pg.wait_for_timeout(700); o = pg.evaluate(OVER); f = pg.evaluate("(()=>{const r=document.getElementById('gl').getBoundingClientRect();return r.width===innerWidth&&r.height===innerHeight&&Math.abs(MOBY.cam.aspect-innerWidth/innerHeight)<.02})()"); ok(f'{w}×{h}: 겹침·잘림·넘침 0, 3D 가 화면을 채운다', f and clean(o) and not pg.errs, '' if f and clean(o) and not pg.errs else [o, pg.errs[:2]]); pg.context.close()
 
