@@ -3843,9 +3843,7 @@ html .astra-hero .hero-btn{
 }
 html .astra-hero .hero-btn-primary{ background:#F4C95D; color:#132340; border:1px solid rgba(255,255,255,.30); box-shadow:inset 0 1px 0 rgba(255,255,255,.5); }
 html .astra-hero .hero-btn-ghost{ background:rgba(11,21,37,.55); color:#F6F1E4; border:1px solid rgba(255,255,255,.30); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
-html .astra-hero .hero-btn svg{ display:block; flex:0 0 auto; width:16px; height:16px; }
-/* 금색 단추 위에서는 샴페인 선이 묻히므로 네이비 원형 배지에 담는다(assets/usn-globe.js) */
-html .astra-hero .hero-btn-primary svg.ug-badge{ width:26px; height:26px; margin-left:-3px; padding:2px; box-sizing:border-box; border-radius:50%; background-color:#132340; }
+html .astra-hero .hero-btn svg{ display:block; flex:0 0 auto; width:10px; height:12px; }
 html .astra-hero .hero-btn:active{ opacity:.78; }
 html .astra-hero .hero-btn:focus-visible{ outline:2px solid #F4C95D; outline-offset:2px; }
 @media (hover:hover){
@@ -3860,7 +3858,7 @@ html .astra-hero .hero-btn:focus-visible{ outline:2px solid #F4C95D; outline-off
   html .astra-hero .hero-body{ padding:0 26px 26px; }
   html .astra-hero .sc-h{ font-size:clamp(34px,3.4vw,48px); }
   html .astra-hero .sc-k{ font-size:clamp(15px,1.35vw,19px); margin-top:7px; max-width:42%; }
-  html .astra-hero .hero-cta{ width:292px; margin-top:18px; }
+  html .astra-hero .hero-cta{ width:332px; margin-top:18px; }
 }
 @media (min-width:900px){ html section.astra-hero{ max-width:100%; } }
 /* 가로로 눕힌 휴대폰: 카드 전체가 한 화면에 들어온다 */
@@ -3870,7 +3868,7 @@ html .astra-hero .hero-btn:focus-visible{ outline:2px solid #F4C95D; outline-off
   html .astra-hero .hero-body{ padding:0 22px 18px; }
   html .astra-hero .sc-h{ font-size:30px; }
   html .astra-hero .sc-k{ font-size:14px; margin-top:4px; }
-  html .astra-hero .hero-cta{ width:264px; margin-top:14px; }
+  html .astra-hero .hero-cta{ width:316px; margin-top:14px; }
 }
 @media (prefers-reduced-motion:reduce){ html .astra-hero .hero-media canvas{ transition:none; } }
 </style>
@@ -4318,8 +4316,8 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
       <h1 class="sc-h">One Earth</h1>
       <p class="sc-k" id="heroSub">하나의 지구, 한 번으로 끝내는 역사·문화</p>
       <div class="hero-cta">
-        <a class="hero-btn hero-btn-primary" id="heroStart" href="./museum/earth-time-machine-3d.html"><svg class="ug-badge" data-usn-globe="s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>열기</span></a>
-        <button type="button" class="hero-btn hero-btn-ghost" id="heroPreview"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 4.9v14.2L18.4 12z" fill="currentColor"/></svg><span>미리보기</span></button>
+        <a class="hero-btn hero-btn-primary" id="heroStart" href="./museum/earth-time-machine-3d.html"><span>One Earth 열기</span></a>
+        <button type="button" class="hero-btn hero-btn-ghost" id="heroPreview"><svg viewBox="6.4 4.6 12.3 14.8" aria-hidden="true" focusable="false"><path d="M6.9 4.9v14.2L18.4 12z" fill="currentColor"/></svg><span>60초 미리보기</span></button>
       </div>
     </div>
   </section>
@@ -10085,8 +10083,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 <script id="usan-hero-show-js">
 /* 2027-01-02: 메인 히어로 = One Earth 지구본 한 장(편을 6초마다 넘기던 쇼케이스와 게이지는 없앴다)
    ── 지구본: One Earth 박물관(da008c8c)의 '세계사' 색. 그림은 scripts/bake_hero_earth.py 가 굽고, 빛 · 대기 · 별은 아래 셰이더가 그린다
-   ── [열기] 가 여는 곳은 OPEN 한 곳에서 바꾼다. One Earth 박물관(one-earth/)은 아직 공개 전이라 지금은 공개된 지구 타임머신을 연다. 공개를 승인받으면 './one-earth/' 로 바꾸고 마크업의 주소 2곳도 함께 고친다
-   ── [미리보기] 는 대항해시대 미리보기 창(PREVIEW)을 연다
+   ── [One Earth 열기] 가 여는 곳은 OPEN 한 곳에서 바꾼다. One Earth 박물관(one-earth/)은 아직 공개 전이라 지금은 공개된 지구 타임머신을 연다. 공개를 승인받으면 './one-earth/' 로 바꾸고 마크업의 주소 2곳도 함께 고친다
+   ── [60초 미리보기] 는 대항해시대 미리보기 창(PREVIEW)을 연다
    ── 새 영상 등록: assets/yt-links.json 의 videos 에 한 줄 추가하면 그 편 카드의 영상 보기가 켜진다
       { "map":"roman-empire-map", "id":"유튜브 ID 11자리", "published":"2027-01-03T18:00:00+09:00", "titles":{…5개국어}, "hooks":{…5개국어} }
       (선택) "status":"private" 또는 앞으로의 published → 공개 전까지 표시 안 함 · "bili" · "voice" · "audio" · "subs" 는 VM_YT 와 같은 뜻
@@ -10104,8 +10102,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var OPEN = './museum/earth-time-machine-3d.html', PREVIEW = 'exploration-map';
   var UI = {
     sub:  ['하나의 지구, 한 번으로 끝내는 역사·문화','One planet, all its history and culture in one go','ひとつの地球、これひとつで歴史と文化','一個地球，一次看懂歷史與文化','一个地球，一次看懂历史与文化'],
-    open: ['열기','Open','開く','開啟','打开'],
-    pre:  ['미리보기','Preview','プレビュー','預覽','预览']
+    open: ['One Earth 열기','Open One Earth','One Earthを開く','開啟 One Earth','打开 One Earth'],
+    pre:  ['60초 미리보기','60s Preview','60秒プレビュー','60秒預覽','60秒预览']
   };
   /* n: 제목 · y: 시대 · h: 훅 카피 */
   var M = {
@@ -10165,7 +10163,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   function render(){
     var l = li();
     sub.textContent = UI.sub[l];
-    start.lastElementChild.textContent = UI.open[l]; start.setAttribute('aria-label', UI.open[l] + ' — One Earth');
+    start.lastElementChild.textContent = UI.open[l];
     video.lastElementChild.textContent = UI.pre[l];
     var to = OPEN + '?lang=' + LANGS[l].toLowerCase();             /* 공유 주소(?lang=)로 들어온 사람도 보던 언어 그대로 */
     start.setAttribute('href', to); hit.setAttribute('href', to);
@@ -10628,7 +10626,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/usannote-wordbook.js?v=32" data-work="home" defer></script>
 <script src="assets/shell/usn-shell.js?v=4.9" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
-<script src="assets/usn-globe.js?v=1.0" defer></script><link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.3"><script src="assets/my-timeline/my-timeline.js?v=2.3" defer></script>
+<link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.3"><script src="assets/my-timeline/my-timeline.js?v=2.3" defer></script>
 <script src="assets/ambient/mp4-save.js?v=1.0" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.6.2" defer></script>
 <script src="assets/usannote-ask.js?v=1.0.1" defer></script>
