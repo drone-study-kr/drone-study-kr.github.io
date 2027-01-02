@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v4.9 (2027-01-02) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v4.9.1 (2027-01-02) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 서명(H04)은 화면 오른쪽 아래에 고정한다: position:fixed; right:max(12px,env(safe-area-inset-right)); bottom:max(10px,env(safe-area-inset-bottom))
@@ -15,7 +15,7 @@
       공유는 기기의 공유 창을 열고, 없으면 지금 해·장면·언어가 붙은 주소를 복사한다. 목록 카드에는 공유 버튼을 두지 않는다
       museum · specials = 1줄: 제목 + 🔍 와 ⚙(보이는 크기 28~32px, 누르는 자리 44px 이상). 필터·분류 줄은 제목 바로 아래(--ub-y)에 붙이고 남는 높이는 3D 화면에 준다(규격 S11)
       화면을 끌거나 돌리는 동안에는 접히고 ⚙ 도 물러났다가 손을 떼면 돌아온다. 자리와 크기는 assets/usannote-wordbook.css 의 '상단 압축'
-   4. 화질(자동 권장 · 울트라 · 표준 · 절약)과 퀴즈 켜기/끄기는 ⚙ 패널 안에 둔다. 퀴즈는 편별로 기억한다
+   4. 화질(자동 권장 · 울트라 · 표준 · 절약)과 '퀴즈 표시'는 ⚙ 패널 안에 둔다. 퀴즈는 처음에 꺼져 있고, 켠 사람에게만 모든 지도에서 나온다
    5. 조작 막대는 assets/hud-config.json 의 시간(5초) 뒤 사라지고, 자막은 막대를 따라 0.25초 동안 오르내린다. 겹침 0px
    6. 자동 재생이 다음 장면으로 넘어갈 때는 연표 한 줄만 잠깐 비춘다. 재생 버튼은 띄우지 않는다
    7. 카메라 거리 = 자동 카메라 기본 거리 × userZoomScale(0.45 ~ 2.5). 편별로 기억한다
@@ -309,8 +309,8 @@ var TX={
  nowEco:['이 기기에 맞춰 절약으로 보여 줍니다.','Running in Saver to suit this device.','この端末に合わせて省電力で表示しています。','依此裝置以省電模式顯示。','按此设备以省电模式显示。'],
  nowOk:['이 기기에 맞춰 화질을 정합니다.','Quality is matched to this device.','この端末に合わせて画質を決めます。','依此裝置決定畫質。','按此设备决定画质。'],
  quote:['명언','Quotes','名言','名言','名言'], quoteN:['그 인물의 말이 나올 때 위쪽에 잠깐 뜹니다. 모든 지도에 적용됩니다.','Shown briefly at the top as they are spoken. Applies to every map.','その言葉が出るときに上部に少しだけ表示します。すべての地図に適用されます。','說到那句話時，會在上方短暫顯示。適用於所有地圖。','说到那句话时，会在上方短暂显示。适用于所有地图。'], quoteOff:['명언을 껐어요. ⚙ 설정에서 다시 켤 수 있어요','Quotes are off. Turn them back on in ⚙ settings','名言をオフにしました。⚙ 設定でオンに戻せます','已關閉名言，可在 ⚙ 設定中重新開啟','已关闭名言，可在 ⚙ 设置中重新开启'],
- quiz:['끝 퀴즈','End quiz','最後のクイズ','結尾測驗','结尾测验'], quizN:['끄면 이 편에서는 다시 나오지 않습니다.','When off, it stays off for this episode.','オフにすると、この回では表示されません。','關閉後，本集不再出現。','关闭后，本集不再出现。'],
- next:['다음 추천작','Next pick','次のおすすめ','下一部推薦','下一部推荐'], nextN:['작품이 끝나면 카드로 한 편을 보여 줍니다. 끄면 7일 동안 나오지 않습니다.','Shows one work on a card when this one ends. When off, it stays off for 7 days.','作品が終わるとカードで1作品を表示します。オフにすると7日間表示しません。','作品結束時以卡片顯示一部作品。關閉後7天內不再出現。','作品结束时以卡片显示一部作品。关闭后7天内不再出现。'],
+ quiz:['퀴즈 표시','Show quiz','クイズを表示','顯示測驗','显示测验'],   /* 처음 값은 꺼짐. 켜면 지도가 끝난 뒤 3문제 퀴즈가 나온다 */
+ next:['다음 추천작','Next pick','次のおすすめ','下一部推薦','下一部推荐'],
  capHome:['자막·명언 자리와 크기 처음으로','Reset caption position and size','字幕・名言の位置とサイズを戻す','還原字幕與名言的位置和大小','还原字幕与名言的位置和大小'],
  joy:['지도 이동 조이스틱. 방향키로도 움직입니다','Joystick to move the map. Arrow keys also work','地図を動かすスティック。矢印キーでも動きます','移動地圖的搖桿，也可使用方向鍵','移动地图的摇杆，也可使用方向键'], home:['기본 구도','Default view','基本の構図','預設構圖','默认构图'],
  photo:['사진 저장','Save photo','写真を保存','儲存照片','保存照片'], rec:['녹화','Record','録画','錄影','录像'], recStop:['정지','Stop','停止','停止','停止'], recSave:['저장 중','Saving','保存中','儲存中','保存中'],
@@ -513,7 +513,7 @@ function rowsInit(){
     sw('desc','desc',function(){ var X=w.UsannoteHUD, q=X&&X.tools&&X.tools().panel; return !!q&&q.on; },function(){ var q=w.UsannoteHUD.tools().panel; if(q) q.act(); },function(){ var X=w.UsannoteHUD; return !!(X&&X.tools&&X.tools().panel); });
     if(!P.still&&P.eng!=='STORM') sw('line','line',function(){ return slim; },function(on){ setSlim(on); });
   }
-  sw('quiz','quiz',function(){ return U.get('quiz_off_v1:'+U.slug,'0')!=='1'; },function(on){ U.put('quiz_off_v1:'+U.slug,on?null:'1'); },function(){ return !!w.USANQuiz; });
+  sw('quiz','quiz',function(){ return !!w.USANQuiz&&USANQuiz.on(); },function(on){ USANQuiz.on(on); },function(){ return !!w.USANQuiz; });   /* 처음 값은 꺼짐, 모든 지도에 함께 적용(assets/core-v3.js 의 quiz) */
   if(MAP) sw('quote','quote',function(){ return !!w.USAN_QUOTES&&!USAN_QUOTES.off(); },function(on){ USAN_QUOTES.off(!on); },function(){ return !!w.USAN_QUOTES; });   /* 명언 배너(S20)의 OFF 는 여기서만 다시 켠다 */
   /* 사진 저장 · 녹화(S31) */
   if(MAP&&!U.film){ var cr=row(function(){ return T('photo')+' · '+T('rec'); },'shot'), cn=el('small'), cg=el('div','usn-shoot'); [['rec',recStart],['photo',photo]].forEach(function(q){ var o=el('button','usn-all',svg(q[0])+'<span></span>'); o.setAttribute('data-c',q[0]); o.addEventListener('click',function(e){ e.stopPropagation(); closeAll(); q[1](); }); cg.appendChild(o); paints.push(function(){ $('span',o).textContent=T(q[0]); }); }); cr.appendChild(cg); cr.appendChild(cn); paints.push(function(){ cn.textContent=T('shotN'); cr.hidden=!has('globe-on'); }); }
@@ -826,7 +826,7 @@ if(MAP) (function(){ var lg=$('#legend'), bd=$('.board'), sg='', mx=0; if(lg) lg
     if(g!==sg){ sg=g; mx=0; bd.style.removeProperty('min-height'); } if(!on) return; var h=Math.ceil(bd.getBoundingClientRect().height); if(h>mx+1){ mx=h; bd.style.setProperty('min-height',h+'px'); } }).observe(sd); })();
 
 /* 자막·명언 옮기기와 크기(S33) · 유물 팝업(S34) · 다음 추천작(S36). 전편이 이 한 줄로 함께 쓴다. 촬영 화면에서는 부르지 않는다 */
-if(!U.film&&!/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) ['usn-caption.js?v=1.0','../heritage/usn-heritage.js?v=1.0','usn-next.js?v=1.0'].forEach(function(f){ var s=el('script'); s.src=new URL(f,SRC).href; s.async=false; d.head.appendChild(s); });
+if(!U.film&&!/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) ['usn-caption.js?v=1.0','../heritage/usn-heritage.js?v=1.0','usn-next.js?v=1.1'].forEach(function(f){ var s=el('script'); s.src=new URL(f,SRC).href; s.async=false; d.head.appendChild(s); });
 /* 서비스 워커 등록과 오프라인 저장. 화면에는 아무것도 그리지 않는다. 홈은 index.html 이 직접 부른다(pwa/INTEGRATION.md) */
 if(!d.querySelector('script[src*="usan-pwa.js"]')){ var pw=el('script'); pw.src=new URL('../../pwa/usan-pwa.js?v=1.0',SRC).href; pw.async=true; d.head.appendChild(pw); }
 

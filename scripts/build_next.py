@@ -6,6 +6,7 @@
   python3 scripts/build_next.py --check    원본과 어긋났는지만 본다
 
 차례는 assets/theme-map.json 의 works 순서 그대로다. 같은 장르의 다음 편을 먼저, 그 장르가 끝나면 다음 장르의 첫 편을 권한다.
+지도는 그 편의 episode.json 에 사람이 정해 둔 관련 지도(quiz.next)에서 2~3편을 권하고, n 에 적는다.
 한 바퀴를 돌면 모든 작품이 한 번씩 나온다. 본 작품을 따로 기록하지 않는다. 새 작품은 theme-map.json 에 적고 이 파일을 다시 돌린다.
 """
 import json, os, re, sys
@@ -41,6 +42,12 @@ def build():
                     t = load('assets/wordbook/%s.json' % w)['title']
             assert len(t) == 5 and all(t) and os.path.exists(os.path.join(ROOT, path)) and os.path.exists(os.path.join(ROOT, thumb)), w
             out.append(dict(w=w, p=path, i=thumb, t=t, c=c['color'], b=c['band']))
+            if w.endswith('-map'):
+                out[-1]['n'] = load('episodes/%s/episode.json' % w[:-4])['quiz']['next'][:3]
+    names = {x['w'] for x in out}
+    for x in out:                                     # 없는 작품, 자기 자신, 같은 작품 두 번은 권하지 않는다
+        n = x.get('n')
+        assert n is None or 2 <= len(n) == len(set(n)) and x['w'] not in n and set(n) <= names, x['w']
     return json.dumps(dict(_='scripts/build_next.py 가 만든다. 손으로 고치지 않는다', works=out), ensure_ascii=False, separators=(',', ':')) + '\n'
 
 

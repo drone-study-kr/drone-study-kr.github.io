@@ -130,7 +130,7 @@ SPEC = {
     'S33': ('🔒 자막·명언·설명 창 커스텀(assets/shell/usn-caption.js): 0.4초 꾹 눌러 옮기기, − ↺ + 크기, ↺ 한 번 원복, 저장, 단추는 조작 막대와 함께, 기본 자리는 안전 영역', r'^S33'),
     'S34': ('🔒 유물 팝업(assets/heritage/usn-heritage.js): 이름을 누르면 설명과 자체 도해, 팝업 안 글씨 크기 − ↺ +, 뒤로 가기는 팝업만 닫음, 자료 = 원본', r'^S34'),
     'S35': ('자막 이동·크기·팝업을 조작하는 동안 pause() 0회, 재생 시각이 계속 흐름', r'^S35'),
-    'S36': ('다음 추천작 카드(assets/shell/usn-next.js): 장르 색, 같은 크기의 닫기, 저절로 넘어가지 않음, 7일 숨김과 설정에서 다시 켜기', r'^S36'),
+    'S36': ('다음 추천작 카드(assets/shell/usn-next.js): 지도 2~3편·그 밖 한 편, 장르 색, 퀴즈는 처음에 꺼짐, 같은 크기의 닫기, 저절로 넘어가지 않음, 7일 숨김과 설정에서 다시 켜기', r'^S36'),
     'S37': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S37'),
     'S38': ('여러 화면(태블릿 768×1024·1024×768, 폴드 690×840, 노트북 1280×720, 와이드 1920×1080·2560×1440): 가로 넘침·자막과 단추 겹침·검은 여백·3D 시야 왜곡 0(scripts/view_qa.py)', r'^S38'),
     'S39': ('지도 FPV: ▶ 직후 [FPV ON/OFF] 단추(data-usn-fpv)가 1초 안에 나타나 3~5초 뒤 페이드아웃. 시간은 assets/hud-config.json 의 fpvHintMs', r'^S39'),
@@ -3586,12 +3586,13 @@ async def custom_spec(pw, args, R, base, pg):
         # 추천작 카드
         await p.evaluate('USN_NEXT.show()')
         await p.wait_for_timeout(700)
-        d = await p.evaluate("""async () => { const b = document.querySelector('.usn-nx'), m = (await (await fetch(new URL('/assets/theme-map.json', location.href))).json()).categories, w = USN_NEXT.state().pick; if (!b) return null; const x = Object.values(m).find(c => c.works.includes(w)), a = b.querySelector('a').getBoundingClientRect(), n = b.querySelector('[data-usn-close]').getBoundingClientRect(), u = location.href, off = b.querySelector('.usn-nx-off');
-          const o = { col: b.style.getPropertyValue('--nx-c') === (x && x.color), same: Math.abs(a.width - n.width) < 2 && Math.abs(a.height - n.height) < 2, off: !!off, seven: 0, stay: 1 }; await new Promise(f => setTimeout(f, 2500)); o.stay = location.href === u && USN_NEXT.isOpen(); off && off.click(); o.seven = (+localStorage.getItem('usannote_next_off_v1') - Date.now()) / 864e5; o.shut = !USN_NEXT.isOpen() && USN_NEXT.off(); USN_NEXT.off(false); o.on = !USN_NEXT.off(); return o; }""")
+        d = await p.evaluate("""async () => { const b = document.querySelector('.usn-nx'), m = (await (await fetch(new URL('/assets/theme-map.json', location.href))).json()).categories, w = USN_NEXT.state().pick; if (!b) return null; const col = v => (Object.values(m).find(c => c.works.includes(v)) || {}).color, x = { color: col(w) }, C = [...b.querySelectorAll('.usn-nx-c')], a = b.querySelector('a').getBoundingClientRect(), n = b.querySelector('[data-usn-close]').getBoundingClientRect(), u = location.href, off = b.querySelector('.usn-nx-off');
+          const map = /-map[.]html/.test(u), L = s => { const q = s.match(/[0-9.]+/g).slice(0, 3).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * q[0] + .7152 * q[1] + .0722 * q[2]; };
+          const o = { num: map ? C.length >= 2 && C.length <= 3 : !C.length, read: C.every(e => { const s = getComputedStyle(e); return (L(s.color) + .05) / (L(s.backgroundColor) + .05) >= 4.5; }), quiz: !window.USANQuiz || USANQuiz.on() === false, col: map ? C.every(e => e.style.getPropertyValue('--nx-c') === col(e.dataset.w)) : b.style.getPropertyValue('--nx-c') === x.color, same: map ? n.height >= 44 : Math.abs(a.width - n.width) < 2 && Math.abs(a.height - n.height) < 2, off: !!off, seven: 0, stay: 1 }; await new Promise(f => setTimeout(f, 2500)); o.stay = location.href === u && USN_NEXT.isOpen(); off && off.click(); o.seven = (+localStorage.getItem('usannote_next_off_v1') - Date.now()) / 864e5; o.shut = !USN_NEXT.isOpen() && USN_NEXT.off(); USN_NEXT.off(false); o.on = !USN_NEXT.off(); return o; }""")
         if not d:
             s29.append('카드가 뜨지 않음')
         else:
-            s29 += [m for ok, m in ((d['col'], '카드 색이 권하는 작품의 장르 색과 다름'), (d['same'], '닫기와 보러 가기의 크기가 다름'), (d['off'], '[7일간 보지 않기] 없음'), (d['stay'], '누르지 않았는데 넘어가거나 사라짐'),
+            s29 += [m for ok, m in ((d['num'], '추천작 수가 다름(지도 2~3편, 그 밖 한 편)'), (d['read'], '카드 글씨 명암비 4.5:1 미만'), (d['quiz'], '퀴즈 표시의 처음 값이 꺼짐이 아님'), (d['col'], '카드 색이 권하는 작품의 장르 색과 다름'), (d['same'], '닫기가 보러 가기보다 작거나 높이 44px 미만'), (d['off'], '[7일간 보지 않기] 없음'), (d['stay'], '누르지 않았는데 넘어가거나 사라짐'),
                                     (6.99 < d['seven'] < 7.01, '숨기는 기간이 7일이 아님(%.2f일)' % d['seven']), (d['shut'], '7일 숨기기를 눌러도 닫히지 않음'), (d['on'], '다시 켜지지 않음')) if not ok]
     finally:
         await b.close()

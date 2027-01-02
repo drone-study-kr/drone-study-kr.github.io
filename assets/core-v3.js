@@ -20270,12 +20270,14 @@ function keysOn(on) { ['keydown', 'keyup', 'keypress'].forEach(function (n) { w[
    ended   마지막 장면이 스스로 끝까지 재생됨(끌거나 건너뛴 것은 제외)
    voice   마지막 장면의 음성 해설이 끝남
    visited 탐험 모드에서 모든 장면을 열어 본 뒤 마지막 장면에서 8초 동안 손을 대지 않음 */
-var W = { prev: null, seen: {}, used: false, wait: 0, down: false, idle: Date.now(), reason: '' };
+var W = { prev: null, seen: {}, used: false, kept: false, wait: 0, down: false, idle: Date.now(), reason: '' };
 function R() { return w.ROME && w.ROME.cur && w.ROME.seq ? w.ROME : null; }
 function lastScene() { var s = R().seq(); return s[s.length - 1]; }
 function gate() { try { var g = w.USAN_DGATE; return g && g.state ? g.state() : null; } catch (e) { return null; } }
-function off() { try { return localStorage.getItem('usannote_quiz_off_v1:' + S.slug) === '1'; } catch (e) { return false; } }
-function hit(reason) { if (W.used || W.wait || host || off()) return; W.reason = reason; W.wait = Date.now() + (+OPT.delay || 1600); }
+/* 퀴즈는 ⚙ 설정의 '퀴즈 표시'를 켠 사람에게만 나온다. 처음 값은 꺼짐이고 모든 지도에 함께 적용된다. 값을 읽고 쓰는 곳은 여기 하나다 */
+var ON = 'usannote_quiz_on_v1';
+function on(v) { try { if (v === undefined) return localStorage.getItem(ON) === '1'; if (v) localStorage.setItem(ON, '1'); else localStorage.removeItem(ON); } catch (e) { return false; } return !!v; }
+function hit(reason) { if (W.used || W.wait || host || W.kept && !on()) return; W.reason = reason; W.wait = Date.now() + (+OPT.delay || 1600); }
 function tick() {
   var r = R(); if (!r || W.used) return;
   var cur = r.cur(), g = gate(), p = W.prev, now = Date.now(), voice = d.getElementById('docentAudio');
@@ -20285,9 +20287,9 @@ function tick() {
   if (!W.wait) return;
   /* 기다리는 사이 다시 재생하거나 다른 장면으로 가면 띄우지 않는다 */
   if (g && g.playing || voice && !voice.paused && !voice.ended || cur !== lastScene()) { W.wait = 0; return; }
-  if (off()) { W.wait = 0; return; }
   if (now < W.wait || W.down || d.hidden) return;
-  W.used = true; W.wait = 0; keep(S.slug, function (m) { m.seen = 1; m.at = now; }); open({ reason: W.reason });
+  W.wait = 0; W.kept = true; keep(S.slug, function (m) { m.seen = 1; m.at = now; });   /* 본 지도 기록은 퀴즈를 꺼 두어도 남는다 */
+  if (on()) { W.used = true; open({ reason: W.reason }); }
 }
 function watch() {
   setInterval(tick, 120);
@@ -20313,8 +20315,8 @@ function fromBank(bank, slug, more) {
 
 /* ───────── 시작 ───────── */
 S.slug = pageSlug();
-w.USANQuiz = { version: '1.0.2', open: open, close: function () { close('api'); }, isOpen: function () { return !!host; }, register: register, fromBank: fromBank, picks: picks, drawGlobe: globe, render: function (o) { S.lang = o.lang ? norm(o.lang) : S.lang; return render(o); }, data: function () { return DATA; }, reset: function () { try { localStorage.removeItem(STORE); } catch (e) {} },
-  setMap: function (slug) { if (!mapOf(slug)) return false; S.slug = slug; W.used = false; W.wait = 0; W.prev = null; W.seen = {}; return true; },
+w.USANQuiz = { version: '1.1.0', on: on, open: open, close: function () { close('api'); }, isOpen: function () { return !!host; }, register: register, fromBank: fromBank, picks: picks, drawGlobe: globe, render: function (o) { S.lang = o.lang ? norm(o.lang) : S.lang; return render(o); }, data: function () { return DATA; }, reset: function () { try { localStorage.removeItem(STORE); } catch (e) {} },
+  setMap: function (slug) { if (!mapOf(slug)) return false; S.slug = slug; W.used = W.kept = false; W.wait = 0; W.prev = null; W.seen = {}; return true; },
   state: function () { return { map: S.slug, view: host ? S.view : '', i: S.i, hits: S.hits.slice(), reason: S.reason, used: W.used, image: S.blob ? S.blob.size : 0 }; } };
 new MutationObserver(function () { if (host) draw(); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
 new MutationObserver(place).observe(root, { attributes: true, attributeFilter: ['class'] });
