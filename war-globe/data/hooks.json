@@ -1,0 +1,132 @@
+{
+ "_": "tools/build_data.py 가 만든 파일. 재활용 훅 목록(뜻은 docs/USAN_WAR_GLOBE.md 4장)",
+ "atlas": {
+  "engine": "../one-earth/globe.js",
+  "skinKey": "usannote_oe_color_v1",
+  "default": "atlas"
+ },
+ "audio": {
+  "_": "feat/usan-audio-v1 이 main 에 합쳐지면 on 을 true 로. 그 전에는 요청을 보내지 않는다",
+  "on": false,
+  "guard": "../assets/usannote-audio-guard.js?v=1.2",
+  "script": "../assets/usan-audio/usan-audio.js?v=1.2.0"
+ },
+ "links": {
+  "ww2map8": {
+   "h": "../ww2-map.html?scene=8",
+   "img": "../assets/thumbs/ww2-map.webp",
+   "n": [
+    "2차 세계대전 지도 · 노르망디",
+    "World War II map · Normandy",
+    "第二次世界大戦マップ・ノルマンディー",
+    "第二次世界大戰地圖・諾曼第",
+    "第二次世界大战地图・诺曼底"
+   ]
+  },
+  "ww2film9": {
+   "h": "../ww2-3d.html?scene=9",
+   "img": "../assets/og/ww2-3d.jpg",
+   "n": [
+    "2차 세계대전 3D · 1944년",
+    "World War II 3D · 1944",
+    "第二次世界大戦3D・1944年",
+    "第二次世界大戰3D・1944年",
+    "第二次世界大战3D・1944年"
+   ]
+  },
+  "ww2map6": {
+   "h": "../ww2-map.html?scene=6",
+   "img": "../assets/thumbs/ww2-map.webp",
+   "n": [
+    "2차 세계대전 지도 · 미드웨이",
+    "World War II map · Midway",
+    "第二次世界大戦マップ・ミッドウェー",
+    "第二次世界大戰地圖・中途島",
+    "第二次世界大战地图・中途岛"
+   ]
+  },
+  "ww2map7": {
+   "h": "../ww2-map.html?scene=7",
+   "img": "../assets/thumbs/ww2-map.webp",
+   "n": [
+    "2차 세계대전 지도 · 스탈린그라드",
+    "World War II map · Stalingrad",
+    "第二次世界大戦マップ・スターリングラード",
+    "第二次世界大戰地圖・史達林格勒",
+    "第二次世界大战地图・斯大林格勒"
+   ]
+  },
+  "ww1map2": {
+   "h": "../ww1-map.html?scene=2",
+   "img": "../assets/thumbs/ww1-map.webp",
+   "n": [
+    "1차 세계대전 지도 · 마른강",
+    "World War I map · The Marne",
+    "第一次世界大戦マップ・マルヌ",
+    "第一次世界大戰地圖・馬恩河",
+    "第一次世界大战地图・马恩河"
+   ]
+  },
+  "ww1map4": {
+   "h": "../ww1-map.html?scene=4",
+   "img": "../assets/thumbs/ww1-map.webp",
+   "n": [
+    "1차 세계대전 지도 · 베르됭과 솜",
+    "World War I map · Verdun and the Somme",
+    "第一次世界大戦マップ・ヴェルダンとソンム",
+    "第一次世界大戰地圖・凡爾登與索姆河",
+    "第一次世界大战地图・凡尔登与索姆河"
+   ]
+  },
+  "midway": {
+   "h": "../museum/naval-battles-12-3d.html?item=midway",
+   "img": "../museum/img/naval-battles-12-3d-thumb.webp",
+   "n": [
+    "12대 해전 3D · 미드웨이",
+    "12 Naval Battles 3D · Midway",
+    "12大海戦3D・ミッドウェー",
+    "12大海戰3D・中途島",
+    "12大海战3D・中途岛"
+   ]
+  },
+  "leyte": {
+   "h": "../museum/naval-battles-12-3d.html?item=leyte",
+   "img": "../museum/img/naval-battles-12-3d-thumb.webp",
+   "n": [
+    "12대 해전 3D · 레이테만",
+    "12 Naval Battles 3D · Leyte Gulf",
+    "12大海戦3D・レイテ沖",
+    "12大海戰3D・雷伊泰灣",
+    "12大海战3D・莱特湾"
+   ]
+  },
+  "jutland": {
+   "h": "../museum/naval-battles-12-3d.html?item=jutland",
+   "img": "../museum/img/naval-battles-12-3d-thumb.webp",
+   "n": [
+    "12대 해전 3D · 유틀란트",
+    "12 Naval Battles 3D · Jutland",
+    "12大海戦3D・ユトランド",
+    "12大海戰3D・日德蘭",
+    "12大海战3D・日德兰"
+   ]
+  },
+  "narr8": {
+   "audio": {
+    "ko": "../audio/ww2/scene-08.mp3"
+   },
+   "n": [
+    "2차 세계대전 지도의 해설 듣기",
+    "Narration from the WWII map",
+    "第二次世界大戦マップの解説を聞く",
+    "收聽第二次世界大戰地圖的解說",
+    "收听第二次世界大战地图的解说"
+   ]
+  }
+ },
+ "layer": {
+  "sea": [
+   "jutland"
+  ]
+ }
+}

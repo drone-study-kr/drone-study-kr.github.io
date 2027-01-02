@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko" class="usn"><head><meta charset="utf-8">
+<script src="../assets/shell/usn-back.js?v=1.1"></script><script src="../assets/shell/usn-head.js?v=1.9"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=4.8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="usan-theme" content="war"><script src="../assets/usannote-loader.js?v=3.7"></script>
+<title>USAN WAR GLOBE — 우산노트</title>
+<!-- 시제품: 주소를 아는 사람만 들어온다. 홈 목록, 사이트맵, 검색에 넣지 않는다. 정식 공개를 승인받으면 아래 noindex 를 지우고 CLAUDE.md 5장의 순서로 편입한다 -->
+<meta name="robots" content="noindex">
+<meta name="description" content="1944년 6월 6일 노르망디에서 독일 국경까지, 하루하루의 전선을 3D 지구본 위에서 옮겨 봅니다. 육상, 해상, 공중 세 층과 사단 편제, 무기 제원을 출처와 함께 봅니다.">
+<meta name="theme-color" content="#04070f">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon-bv6.svg">
+<link rel="stylesheet" href="../one-earth/earth.css?v=5"><link rel="stylesheet" href="war.css?v=1">
+</head><body>
+<canvas id="gl" tabindex="0"></canvas>
+<svg id="lead" aria-hidden="true"></svg>
+<div id="labels"></div>
+<div id="stage" hidden></div>
+<header id="top" class="top">
+  <a id="home" href="../one-earth/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+  <div id="ttl"><h1 id="h1">USAN WAR GLOBE</h1><p id="sub"></p></div>
+</header>
+<nav id="cats" class="top" role="group"></nav>
+<section id="bar" role="group" hidden>
+  <div id="bD"><button id="bP" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p" d="M8 5.5v13l10.5-6.5z"/><path class="s" d="M8.5 6v12M15.5 6v12"/></svg></button>
+    <div id="bT"><p id="bY"><b></b><i></i><button id="bB" type="button"></button></p><button id="bE" type="button"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+  <div id="bS"><button id="bL" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="bR"><div id="bK" aria-hidden="true"></div><input id="rg" type="range" min="0" max="96" step="1" value="0"></div><button id="bN" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+<p id="hint" role="status" hidden></p>
+<section id="sheet" class="pane" role="dialog" aria-modal="false" aria-labelledby="sT" hidden>
+  <div class="ph"><div><h2 id="sT"></h2><p id="sS"></p></div><button id="sX" class="px" type="button" data-usn-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="sF" role="group"></div><div id="sL"></div>
+</section>
+<section id="card" class="pane" role="dialog" aria-modal="false" aria-labelledby="cT" hidden>
+  <button id="cX" class="px" type="button" data-usn-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div id="cB"><p id="cK"><i></i><span></span></p><h2 id="cT"></h2><p id="cY"></p><p id="cD"></p><div id="xB"></div></div>
+  <div id="cA"><button id="cP" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="cC" type="button"></button><button id="cN" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+<div id="fail" hidden><p></p></div>
+<div class="usn-wm" aria-hidden="true"><span class="usn-umb"></span><b>usannote.com</b></div>
+<script src="../assets/shell/usn-shell.js?v=4.9" defer></script>
+<script src="../assets/usannote-logo-live.js?v=3.1" defer></script>
+<script src="../assets/shell/usn-note.js?v=1.3" defer></script>
+<script src="../assets/vendor/three-r170.iife.min.js" defer></script>
+<script src="../one-earth/globe.js?v=5" defer></script>
+<script src="front.js?v=1" defer></script>
+<script src="theater.js?v=1" defer></script>
+<script src="hooks.js?v=1" defer></script>
+<script src="app.js?v=1" defer></script>
+</body></html>

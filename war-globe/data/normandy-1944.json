@@ -1,0 +1,3500 @@
+{
+ "_": "tools/build_data.py 가 만든 파일. 글과 숫자는 그 파일에서 고친다",
+ "id": "normandy-1944",
+ "start": "1944-06-06",
+ "last": 96,
+ "theater": "theater-west.json",
+ "fronts": "fronts-normandy.json",
+ "box": [
+  -11,
+  46.4,
+  13,
+  53.6
+ ],
+ "src": {
+  "XC": [
+   "G. A. Harrison, Cross-Channel Attack (U.S. Army CMH, 1951)",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-XChannel/index.html"
+  ],
+  "XC25": [
+   "Cross-Channel Attack, Map XXV: The Advance Inland, 6 June – 1 July 1944",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-XChannel/maps/USA-E-XChannel-XXV.jpg"
+  ],
+  "WP": [
+   "U.S. Military Academy, The War in Western Europe, Part 1 (1952)",
+   "https://www.ibiblio.org/hyperwar/USA/USMA/WEurope1/WEurope1-3.html"
+  ],
+  "WP5": [
+   "The War in Western Europe, Map 5: The Capture of Cherbourg, 13 – 30 June 1944",
+   "https://www.ibiblio.org/hyperwar/USA/USMA/WEurope1/maps/WEurope1-5.jpg"
+  ],
+  "WP6": [
+   "The War in Western Europe, Map 6: Expanding the Beachhead, 1 – 24 July 1944",
+   "https://www.ibiblio.org/hyperwar/USA/USMA/WEurope1/maps/WEurope1-6.jpg"
+  ],
+  "BP": [
+   "M. Blumenson, Breakout and Pursuit (U.S. Army CMH, 1961)",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-Breakout/index.html"
+  ],
+  "BPc": [
+   "Breakout and Pursuit, Chapter XI: COBRA Preparations",
+   "https://ibiblio.org/hyperwar/USA/USA-E-Breakout/USA-E-Breakout-11.html"
+  ],
+  "BP7": [
+   "Breakout and Pursuit, Map VII: Exploitation, 30 – 31 July 1944",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-Breakout/maps/USA-E-Breakout-VII.jpg"
+  ],
+  "BP8": [
+   "Breakout and Pursuit, Map VIII: Breakout into Brittany, 1 – 12 August 1944",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-Breakout/maps/USA-E-Breakout-VIII.jpg"
+  ],
+  "BP11": [
+   "Breakout and Pursuit, Map XI: Closing the Argentan-Falaise Pocket, 17 – 19 August 1944",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-Breakout/maps/USA-E-Breakout-XI.jpg"
+  ],
+  "BP12": [
+   "Breakout and Pursuit, Map XII: Drive to the Seine, 16 – 25 August 1944",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-Breakout/maps/USA-E-Breakout-XII.jpg"
+  ],
+  "BP15": [
+   "Breakout and Pursuit, Map XV: Pursuit to the German Border, 26 August – 10 September 1944",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-Breakout/maps/USA-E-Breakout-XV.jpg"
+  ],
+  "WL": [
+   "Wikipedia, List of Allied forces in the Normandy campaign",
+   "https://en.wikipedia.org/wiki/List_of_Allied_forces_in_the_Normandy_campaign"
+  ],
+  "WN": [
+   "Wikipedia, Normandy landings",
+   "https://en.wikipedia.org/wiki/Normandy_landings"
+  ],
+  "USN8": [
+   "usannote.com — WW2 map, scene 8",
+   "../ww2-map.html?scene=8"
+  ],
+  "M4": [
+   "Wikipedia, M4 Sherman",
+   "https://en.wikipedia.org/wiki/M4_Sherman"
+  ],
+  "PV": [
+   "Wikipedia, Panther tank",
+   "https://en.wikipedia.org/wiki/Panther_tank"
+  ],
+  "P4": [
+   "Wikipedia, Panzer IV",
+   "https://en.wikipedia.org/wiki/Panzer_IV"
+  ],
+  "LC": [
+   "Wikipedia, LCVP (United States)",
+   "https://en.wikipedia.org/wiki/LCVP_(United_States)"
+  ],
+  "TX": [
+   "Wikipedia, USS Texas (BB-35)",
+   "https://en.wikipedia.org/wiki/USS_Texas_(BB-35)"
+  ],
+  "BF": [
+   "Wikipedia, HMS Belfast",
+   "https://en.wikipedia.org/wiki/HMS_Belfast"
+  ],
+  "C47": [
+   "Wikipedia, Douglas C-47 Skytrain",
+   "https://en.wikipedia.org/wiki/Douglas_C-47_Skytrain"
+  ],
+  "P47": [
+   "Wikipedia, Republic P-47 Thunderbolt",
+   "https://en.wikipedia.org/wiki/Republic_P-47_Thunderbolt"
+  ],
+  "FW": [
+   "Wikipedia, Focke-Wulf Fw 190",
+   "https://en.wikipedia.org/wiki/Focke-Wulf_Fw_190"
+  ]
+ },
+ "events": [
+  {
+   "id": "dday",
+   "day": 0,
+   "cam": [
+    -0.72,
+    49.36,
+    0.036
+   ],
+   "src": [
+    "USN8",
+    "XC25"
+   ],
+   "sfx": "sea_shore_wave",
+   "hooks": [
+    "ww2map8",
+    "ww2film9",
+    "narr8"
+   ],
+   "t": [
+    "다섯 해변에 상륙",
+    "Landings on five beaches",
+    "5つの海岸に上陸",
+    "登陸五處海灘",
+    "登陆五个海滩"
+   ],
+   "d": [
+    "밤사이 미 82·101공수사단과 영 6공수사단 약 23,400명이 해변 뒤편에 내렸다. 06시 30분 유타와 오마하부터 상륙이 시작됐고, 이날 바다와 하늘로 약 156,000명이 들어왔다. 저녁의 교두보는 아직 서로 떨어져 있었다.",
+    "Overnight, about 23,400 troops of the US 82nd and 101st and the British 6th Airborne Divisions dropped behind the beaches. The landings began at 06:30 on Utah and Omaha, and about 156,000 troops arrived by sea and air that day. By evening the beachheads were still separate.",
+    "夜のうちに米第82・第101空挺師団と英第6空挺師団の約23,400人が海岸の背後に降下した。06時30分、ユタとオマハから上陸が始まり、この日は海と空から約156,000人が到着した。夕方の橋頭堡はまだ互いに離れていた。",
+    "夜間，美軍第82、101空降師與英軍第6空降師約23,400人降落在海灘後方。06時30分，登陸從猶他與奧馬哈開始，當天約156,000人由海上和空中抵達。到了傍晚，各處灘頭陣地仍彼此分離。",
+    "夜间，美军第82、101空降师与英军第6空降师约23,400人降落在海滩后方。06时30分，登陆从犹他和奥马哈开始，当天约156,000人从海上和空中抵达。到傍晚，各处滩头阵地仍彼此分离。"
+   ]
+  },
+  {
+   "id": "carentan",
+   "day": 6,
+   "cam": [
+    -1.0,
+    49.3,
+    0.034
+   ],
+   "src": [
+    "WP",
+    "WP5"
+   ],
+   "sfx": "ww2_distant_artillery",
+   "hooks": [
+    "ww2map8"
+   ],
+   "t": [
+    "카랑탕 확보, 이어진 교두보",
+    "Carentan taken, beachheads joined",
+    "カランタン確保、つながる橋頭堡",
+    "奪下卡朗唐，灘頭連成一線",
+    "夺下卡朗唐，滩头连成一线"
+   ],
+   "d": [
+    "미 101공수사단이 아침에 카랑탕에 들어가면서 유타와 오마하 사이의 틈이 메워졌다. 다섯 해변의 교두보가 하나의 전선으로 이어졌다.",
+    "The US 101st Airborne Division entered Carentan in the morning, closing the gap between Utah and Omaha. The beachheads now formed one continuous front.",
+    "米第101空挺師団が朝にカランタンへ入り、ユタとオマハの間のすき間が埋まった。5つの海岸の橋頭堡は1本の戦線につながった。",
+    "美軍第101空降師早上進入卡朗唐，填補了猶他與奧馬哈之間的缺口。五處灘頭陣地連成一條戰線。",
+    "美军第101空降师早上进入卡朗唐，填补了犹他与奥马哈之间的缺口。五处滩头阵地连成一条战线。"
+   ]
+  },
+  {
+   "id": "cotentin",
+   "day": 12,
+   "cam": [
+    -1.5,
+    49.42,
+    0.036
+   ],
+   "src": [
+    "WP",
+    "WP5"
+   ],
+   "sfx": "ww2_tracked_vehicle",
+   "hooks": [
+    "ww2map8"
+   ],
+   "t": [
+    "코탕탱 반도 차단",
+    "The Cotentin Peninsula is cut",
+    "コタンタン半島の分断",
+    "切斷科唐坦半島",
+    "切断科唐坦半岛"
+   ],
+   "d": [
+    "미 7군단이 서쪽 해안의 바른빌에 닿아 반도를 가로지르는 폭 약 8km의 통로를 만들었다. 셰르부르 쪽의 독일군은 남쪽의 본대와 끊겼다.",
+    "US VII Corps reached Barneville on the west coast, opening a corridor about 8 km wide across the peninsula. The German troops toward Cherbourg were cut off from the main force to the south.",
+    "米第7軍団が西海岸のバルヌヴィルに達し、半島を横切る幅約8kmの回廊をつくった。シェルブール側のドイツ軍は南の本隊から切り離された。",
+    "美軍第7軍抵達西海岸的巴訥維爾，打通一條橫貫半島、寬約8公里的走廊。瑟堡方面的德軍與南方主力的聯繫被切斷。",
+    "美军第7军抵达西海岸的巴讷维尔，打通一条横贯半岛、宽约8公里的走廊。瑟堡方面的德军与南方主力的联系被切断。"
+   ]
+  },
+  {
+   "id": "cherbourg",
+   "day": 20,
+   "cam": [
+    -1.55,
+    49.58,
+    0.03
+   ],
+   "src": [
+    "USN8",
+    "WP"
+   ],
+   "sfx": "ww2_distant_artillery",
+   "hooks": [
+    "ww2map8"
+   ],
+   "t": [
+    "셰르부르 점령",
+    "Cherbourg falls",
+    "シェルブール占領",
+    "攻占瑟堡",
+    "攻占瑟堡"
+   ],
+   "d": [
+    "셰르부르의 독일군 지휘부가 항복했다. 항구 시설이 이미 파괴되어 있어 보급은 해변과 인공항구(멀베리)에 기댔다.",
+    "The German command in Cherbourg surrendered. The harbor had already been wrecked, so supplies kept coming over the beaches and through the artificial harbor (Mulberry).",
+    "シェルブールのドイツ軍司令部が降伏した。港の施設はすでに破壊されており、補給は海岸と人工港（マルベリー）に頼った。",
+    "瑟堡的德軍指揮部投降。港口設施早已遭破壞，補給仍依靠海灘與人工港（桑樹港）。",
+    "瑟堡的德军指挥部投降。港口设施早已被破坏，补给仍依靠海滩和人工港（桑树港）。"
+   ]
+  },
+  {
+   "id": "caen",
+   "day": 33,
+   "cam": [
+    -0.42,
+    49.19,
+    0.026
+   ],
+   "src": [
+    "WP",
+    "WP6"
+   ],
+   "sfx": "ww2_distant_artillery",
+   "hooks": [
+    "ww2map8"
+   ],
+   "t": [
+    "캉 북쪽 시가 진입",
+    "Into northern Caen",
+    "カーン北側の市街へ",
+    "進入康城北部",
+    "进入卡昂北部"
+   ],
+   "d": [
+    "영국 1군단이 8일 북쪽에서 공격을 시작해 이날 오른강 서쪽의 캉 시가를 확보했다. 강 건너편은 독일군이 지켰다.",
+    "British I Corps attacked from the north on the 8th and by this day held the part of Caen west of the Orne. German troops still held the far bank.",
+    "英第1軍団は8日に北から攻撃を始め、この日までにオルヌ川西側のカーン市街を確保した。対岸はドイツ軍が守っていた。",
+    "英軍第1軍8日從北面發動攻擊，到這天已控制奧恩河以西的康城市區。對岸仍由德軍防守。",
+    "英军第1军8日从北面发起进攻，到这天已控制奥恩河以西的卡昂市区。对岸仍由德军防守。"
+   ]
+  },
+  {
+   "id": "stlo",
+   "day": 42,
+   "cam": [
+    -0.8,
+    49.13,
+    0.036
+   ],
+   "src": [
+    "WP",
+    "WP6"
+   ],
+   "sfx": "ww2_distant_artillery",
+   "hooks": [
+    "ww2map8"
+   ],
+   "t": [
+    "생로 점령, 캉 남쪽 공격",
+    "Saint-Lô taken, attack south of Caen",
+    "サン＝ロー占領、カーン南方の攻撃",
+    "攻占聖洛，康城以南的進攻",
+    "攻占圣洛，卡昂以南的进攻"
+   ],
+   "d": [
+    "미군이 도로가 모이는 생로에 들어갔다. 같은 날 영국 8군단은 캉 동쪽에서 남쪽으로 공격을 시작했다. 산울타리로 나뉜 들판이 기갑부대의 움직임을 묶고 있었다.",
+    "US troops entered Saint-Lô, where the main roads meet. The same day British VIII Corps began an attack southward from east of Caen. Fields divided by hedgerows were holding back the armor.",
+    "米軍が道路の集まるサン＝ローに入った。同じ日、英第8軍団はカーンの東から南へ攻撃を始めた。生け垣で区切られた畑が機甲部隊の動きを縛っていた。",
+    "美軍進入道路交會的聖洛。同一天，英軍第8軍從康城東側向南發動攻擊。樹籬分隔的田野限制了裝甲部隊的行動。",
+    "美军进入道路交汇的圣洛。同一天，英军第8军从卡昂东侧向南发起进攻。树篱分隔的田野限制了装甲部队的行动。"
+   ]
+  },
+  {
+   "id": "cobra",
+   "day": 49,
+   "cam": [
+    -1.2,
+    49.08,
+    0.032
+   ],
+   "src": [
+    "USN8",
+    "BPc"
+   ],
+   "sfx": "ww2_aircraft_pass",
+   "hooks": [
+    "ww2map8",
+    "ww2film9"
+   ],
+   "t": [
+    "코브라 작전",
+    "Operation Cobra",
+    "コブラ作戦",
+    "眼鏡蛇行動",
+    "眼镜蛇行动"
+   ],
+   "d": [
+    "페리에와 생로를 잇는 도로 남쪽에서 미 7군단이 공격했다. 계획에 잡힌 항공기는 약 2,500대, 폭격 시간은 2시간 25분이었다. 9·30·4보병사단이 먼저 들어가고 기갑사단이 뒤를 이었다.",
+    "US VII Corps attacked south of the road linking Périers and Saint-Lô. The plan called for about 2,500 aircraft over 2 hours and 25 minutes. The 9th, 30th and 4th Infantry Divisions went in first, with armored divisions behind them.",
+    "ペリエとサン＝ローを結ぶ道路の南で米第7軍団が攻撃した。計画された航空機は約2,500機、爆撃は2時間25分だった。第9・第30・第4歩兵師団が先に入り、機甲師団が続いた。",
+    "美軍第7軍在佩里耶與聖洛之間的公路以南發動攻擊。計畫投入約2,500架飛機，轟炸2小時25分鐘。第9、30、4步兵師先行突入，裝甲師隨後跟進。",
+    "美军第7军在佩里耶与圣洛之间的公路以南发起进攻。计划投入约2,500架飞机，轰炸2小时25分钟。第9、30、4步兵师先行突入，装甲师随后跟进。"
+   ]
+  },
+  {
+   "id": "avranches",
+   "day": 55,
+   "cam": [
+    -1.25,
+    48.85,
+    0.045
+   ],
+   "src": [
+    "BP7",
+    "BP"
+   ],
+   "sfx": "ww2_tracked_vehicle",
+   "hooks": [
+    "ww2map8"
+   ],
+   "t": [
+    "아브랑슈 돌파",
+    "Through Avranches",
+    "アヴランシュ突破",
+    "突破阿弗朗什",
+    "突破阿夫朗什"
+   ],
+   "d": [
+    "기갑부대가 아브랑슈를 지나 그 남쪽의 퐁토보에 닿았다. 브르타뉴와 남쪽 평야로 가는 길이 열렸다.",
+    "Armored columns passed Avranches and reached Pontaubault to its south. The roads to Brittany and the southern plains lay open.",
+    "機甲部隊がアヴランシュを抜け、その南のポントーボーに達した。ブルターニュと南の平野へ向かう道が開いた。",
+    "裝甲部隊穿過阿弗朗什，抵達其南方的蓬托博。通往布列塔尼與南方平原的道路就此打開。",
+    "装甲部队穿过阿夫朗什，抵达其南方的蓬托博。通往布列塔尼和南方平原的道路就此打开。"
+   ]
+  },
+  {
+   "id": "mortain",
+   "day": 62,
+   "cam": [
+    -1.0,
+    48.7,
+    0.05
+   ],
+   "src": [
+    "BP",
+    "BP8"
+   ],
+   "ask": 1,
+   "sfx": "ww2_tracked_vehicle",
+   "hooks": [
+    "ww2map8"
+   ],
+   "t": [
+    "모르탱 반격",
+    "Counterattack at Mortain",
+    "モルタンの反撃",
+    "莫爾坦反擊",
+    "莫尔坦反击"
+   ],
+   "d": [
+    "독일군이 기갑부대를 모아 모르탱에서 아브랑슈 쪽으로 반격했다. 미 30보병사단이 고지를 지키며 버텼다.",
+    "German armor massed and struck from Mortain toward Avranches. The US 30th Infantry Division held on to the high ground.",
+    "ドイツ軍は機甲部隊を集め、モルタンからアヴランシュへ向けて反撃した。米第30歩兵師団は高地を守って持ちこたえた。",
+    "德軍集結裝甲部隊，從莫爾坦朝阿弗朗什方向反擊。美軍第30步兵師堅守高地。",
+    "德军集结装甲部队，从莫尔坦向阿夫朗什方向反击。美军第30步兵师坚守高地。"
+   ]
+  },
+  {
+   "id": "chambois",
+   "day": 74,
+   "cam": [
+    0.0,
+    48.83,
+    0.034
+   ],
+   "src": [
+    "BP11"
+   ],
+   "sfx": "ww2_distant_artillery",
+   "hooks": [
+    "ww2map8"
+   ],
+   "t": [
+    "샹부아에서 만나다",
+    "The link-up at Chambois",
+    "シャンボワでの合流",
+    "會師尚布瓦",
+    "会师尚布瓦"
+   ],
+   "d": [
+    "저녁 7시 45분, 미 90보병사단과 폴란드 1기갑사단의 부대가 샹부아에서 만났다. 팔레즈와 아르장탕 사이의 독일군이 포위망 안에 놓였다.",
+    "At 19:45, elements of the US 90th Infantry Division and the Polish 1st Armoured Division met at Chambois. German troops between Falaise and Argentan were inside the pocket.",
+    "19時45分、米第90歩兵師団とポーランド第1機甲師団の部隊がシャンボワで合流した。ファレーズとアルジャンタンの間のドイツ軍は包囲の中に置かれた。",
+    "19時45分，美軍第90步兵師與波蘭第1裝甲師的部隊在尚布瓦會合。法萊斯與阿讓唐之間的德軍陷入包圍圈。",
+    "19时45分，美军第90步兵师与波兰第1装甲师的部队在尚布瓦会合。法莱斯与阿让唐之间的德军陷入包围圈。"
+   ]
+  },
+  {
+   "id": "paris",
+   "day": 80,
+   "cam": [
+    1.9,
+    48.85,
+    0.075
+   ],
+   "src": [
+    "USN8",
+    "BP12"
+   ],
+   "sfx": "ww2_tracked_vehicle",
+   "hooks": [
+    "ww2map8",
+    "ww2film9",
+    "ww1map2"
+   ],
+   "t": [
+    "파리 해방",
+    "Liberation of Paris",
+    "パリ解放",
+    "巴黎解放",
+    "巴黎解放"
+   ],
+   "d": [
+    "르클레르의 프랑스 2기갑사단과 미 4보병사단이 파리에 들어갔고 독일군 수비대가 항복했다. 전선은 센강에 닿았다.",
+    "Leclerc’s French 2nd Armored Division and the US 4th Infantry Division entered Paris, and the German garrison surrendered. The front had reached the Seine.",
+    "ルクレールのフランス第2機甲師団と米第4歩兵師団がパリに入り、ドイツ軍守備隊が降伏した。戦線はセーヌ川に達した。",
+    "勒克萊爾的法國第2裝甲師與美軍第4步兵師進入巴黎，德軍守備隊投降。戰線推進到塞納河。",
+    "勒克莱尔的法国第2装甲师与美军第4步兵师进入巴黎，德军守备队投降。战线推进到塞纳河。"
+   ]
+  },
+  {
+   "id": "antwerp",
+   "day": 90,
+   "cam": [
+    3.9,
+    50.5,
+    0.12
+   ],
+   "src": [
+    "BP",
+    "BP15"
+   ],
+   "ask": 1,
+   "sfx": "ww2_tracked_vehicle",
+   "hooks": [
+    "ww1map4"
+   ],
+   "t": [
+    "안트베르펜 도착",
+    "Antwerp is reached",
+    "アントウェルペン到達",
+    "抵達安特衛普",
+    "抵达安特卫普"
+   ],
+   "d": [
+    "영국 11기갑사단이 안트베르펜에 들어갔다. 부두는 대체로 온전했지만, 바다로 이어지는 스헬더강 하구는 아직 독일군이 지켰다.",
+    "The British 11th Armoured Division entered Antwerp. The docks were largely intact, but German troops still held the Scheldt estuary that led to the sea.",
+    "英第11機甲師団がアントウェルペンに入った。埠頭はおおむね無傷だったが、海へ通じるスヘルデ川の河口はまだドイツ軍が守っていた。",
+    "英軍第11裝甲師進入安特衛普。碼頭大致完好，但通往大海的斯海爾德河口仍由德軍防守。",
+    "英军第11装甲师进入安特卫普。码头大体完好，但通往大海的斯海尔德河口仍由德军防守。"
+   ]
+  },
+  {
+   "id": "border",
+   "day": 96,
+   "cam": [
+    4.9,
+    49.75,
+    0.115
+   ],
+   "src": [
+    "BP15",
+    "BP"
+   ],
+   "sfx": "ww2_distant_artillery",
+   "hooks": [
+    "ww2map8",
+    "ww1map4"
+   ],
+   "t": [
+    "독일 국경 앞",
+    "Before the German border",
+    "ドイツ国境を前に",
+    "逼近德國邊界",
+    "逼近德国边界"
+   ],
+   "d": [
+    "연합군 전선이 벨기에와 룩셈부르크를 지나 독일 국경 가까이에 이르렀다. 보급은 아직 수백 km 뒤의 노르망디에서 올라오고 있었다.",
+    "The Allied front had crossed Belgium and Luxembourg and stood close to the German border. Supplies were still coming up from Normandy, hundreds of kilometers behind.",
+    "連合軍の戦線はベルギーとルクセンブルクを抜け、ドイツ国境の近くに達した。補給はまだ数百km後方のノルマンディーから運ばれていた。",
+    "盟軍戰線越過比利時與盧森堡，逼近德國邊界。補給仍從數百公里後方的諾曼第運來。",
+    "盟军战线越过比利时和卢森堡，逼近德国边界。补给仍从数百公里后方的诺曼底运来。"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "us4",
+   "side": "al",
+   "nat": "us",
+   "kind": "inf",
+   "layer": "land",
+   "n": [
+    "미 4보병사단",
+    "US 4th Infantry Division",
+    "米第4歩兵師団",
+    "美軍第4步兵師",
+    "美军第4步兵师"
+   ],
+   "no": "4",
+   "cmd": [
+    [
+     0,
+     "Raymond O. Barton"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -1.22,
+     49.41
+    ],
+    [
+     12,
+     -1.35,
+     49.5
+    ],
+    [
+     20,
+     -1.5,
+     49.6
+    ],
+    [
+     34,
+     -1.28,
+     49.27
+    ],
+    [
+     48,
+     -1.24,
+     49.18
+    ],
+    [
+     55,
+     -1.2,
+     48.85
+    ],
+    [
+     62,
+     -1.05,
+     48.72
+    ],
+    [
+     71,
+     -0.5,
+     48.6
+    ],
+    [
+     80,
+     2.38,
+     48.84
+    ],
+    [
+     90,
+     4.55,
+     49.75
+    ],
+    [
+     96,
+     5.85,
+     50.15
+    ]
+   ],
+   "to": 96,
+   "arr": 0,
+   "beach": [
+    "유타",
+    "Utah",
+    "ユタ",
+    "猶他",
+    "犹他"
+   ],
+   "str": null,
+   "wpn": [
+    "m4",
+    "lcvp"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 0
+  },
+  {
+   "id": "us1",
+   "side": "al",
+   "nat": "us",
+   "kind": "inf",
+   "layer": "land",
+   "n": [
+    "미 1보병사단",
+    "US 1st Infantry Division",
+    "米第1歩兵師団",
+    "美軍第1步兵師",
+    "美军第1步兵师"
+   ],
+   "no": "1",
+   "cmd": [
+    [
+     0,
+     "Clarence R. Huebner"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -0.86,
+     49.35
+    ],
+    [
+     7,
+     -0.82,
+     49.13
+    ],
+    [
+     34,
+     -0.85,
+     49.12
+    ],
+    [
+     48,
+     -1.3,
+     49.19
+    ],
+    [
+     55,
+     -1.25,
+     48.75
+    ],
+    [
+     62,
+     -0.78,
+     48.35
+    ],
+    [
+     75,
+     -0.35,
+     48.58
+    ],
+    [
+     80,
+     2.35,
+     48.5
+    ],
+    [
+     90,
+     4.0,
+     50.3
+    ],
+    [
+     96,
+     5.7,
+     50.62
+    ]
+   ],
+   "to": 96,
+   "arr": 0,
+   "beach": [
+    "오마하",
+    "Omaha",
+    "オマハ",
+    "奧馬哈",
+    "奥马哈"
+   ],
+   "str": null,
+   "wpn": [
+    "m4",
+    "lcvp"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 0
+  },
+  {
+   "id": "us29",
+   "side": "al",
+   "nat": "us",
+   "kind": "inf",
+   "layer": "land",
+   "n": [
+    "미 29보병사단",
+    "US 29th Infantry Division",
+    "米第29歩兵師団",
+    "美軍第29步兵師",
+    "美军第29步兵师"
+   ],
+   "no": "29",
+   "cmd": [
+    [
+     0,
+     "Charles H. Gerhardt"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -0.94,
+     49.365
+    ],
+    [
+     7,
+     -1.03,
+     49.21
+    ],
+    [
+     42,
+     -1.08,
+     49.13
+    ],
+    [
+     55,
+     -1.02,
+     49.03
+    ],
+    [
+     62,
+     -0.98,
+     48.88
+    ],
+    [
+     71,
+     -0.85,
+     48.72
+    ],
+    [
+     80,
+     -4.35,
+     48.52
+    ],
+    [
+     96,
+     -4.45,
+     48.52
+    ]
+   ],
+   "to": 96,
+   "arr": 0,
+   "beach": [
+    "오마하",
+    "Omaha",
+    "オマハ",
+    "奧馬哈",
+    "奥马哈"
+   ],
+   "str": null,
+   "wpn": [
+    "m4",
+    "lcvp"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 0
+  },
+  {
+   "id": "us82",
+   "side": "al",
+   "nat": "us",
+   "kind": "air",
+   "layer": "land",
+   "n": [
+    "미 82공수사단",
+    "US 82nd Airborne Division",
+    "米第82空挺師団",
+    "美軍第82空降師",
+    "美军第82空降师"
+   ],
+   "no": "82",
+   "cmd": [
+    [
+     0,
+     "Matthew B. Ridgway"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -1.33,
+     49.41
+    ],
+    [
+     12,
+     -1.52,
+     49.38
+    ],
+    [
+     34,
+     -1.5,
+     49.3
+    ]
+   ],
+   "to": 36,
+   "arr": 0,
+   "beach": [
+    "유타",
+    "Utah",
+    "ユタ",
+    "猶他",
+    "犹他"
+   ],
+   "str": null,
+   "wpn": [
+    "c47"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 1,
+   "from": 0
+  },
+  {
+   "id": "us101",
+   "side": "al",
+   "nat": "us",
+   "kind": "air",
+   "layer": "land",
+   "n": [
+    "미 101공수사단",
+    "US 101st Airborne Division",
+    "米第101空挺師団",
+    "美軍第101空降師",
+    "美军第101空降师"
+   ],
+   "no": "101",
+   "cmd": [
+    [
+     0,
+     "Maxwell D. Taylor"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -1.24,
+     49.36
+    ],
+    [
+     7,
+     -1.24,
+     49.31
+    ],
+    [
+     21,
+     -1.3,
+     49.31
+    ]
+   ],
+   "to": 34,
+   "arr": 0,
+   "beach": [
+    "유타",
+    "Utah",
+    "ユタ",
+    "猶他",
+    "犹他"
+   ],
+   "str": null,
+   "wpn": [
+    "c47"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 1,
+   "from": 0
+  },
+  {
+   "id": "us2a",
+   "side": "al",
+   "nat": "us",
+   "kind": "arm",
+   "layer": "land",
+   "n": [
+    "미 2기갑사단",
+    "US 2nd Armored Division",
+    "米第2機甲師団",
+    "美軍第2裝甲師",
+    "美军第2装甲师"
+   ],
+   "no": "2",
+   "cmd": [
+    [
+     0,
+     "Edward H. Brooks"
+    ]
+   ],
+   "track": [
+    [
+     3,
+     -0.9,
+     49.29
+    ],
+    [
+     25,
+     -0.85,
+     49.2
+    ],
+    [
+     48,
+     -1.14,
+     49.17
+    ],
+    [
+     55,
+     -1.12,
+     48.96
+    ],
+    [
+     62,
+     -1.1,
+     48.76
+    ],
+    [
+     71,
+     0.9,
+     48.66
+    ],
+    [
+     80,
+     1.1,
+     49.2
+    ],
+    [
+     90,
+     3.3,
+     50.55
+    ],
+    [
+     96,
+     5.3,
+     50.85
+    ]
+   ],
+   "to": 96,
+   "arr": 3,
+   "beach": [
+    "오마하",
+    "Omaha",
+    "オマハ",
+    "奧馬哈",
+    "奥马哈"
+   ],
+   "str": null,
+   "wpn": [
+    "m4"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 3
+  },
+  {
+   "id": "us3a",
+   "side": "al",
+   "nat": "us",
+   "kind": "arm",
+   "layer": "land",
+   "n": [
+    "미 3기갑사단",
+    "US 3rd Armored Division",
+    "米第3機甲師団",
+    "美軍第3裝甲師",
+    "美军第3装甲师"
+   ],
+   "no": "3",
+   "cmd": [
+    [
+     17,
+     "Leroy H. Watson"
+    ],
+    [
+     62,
+     "Maurice Rose"
+    ]
+   ],
+   "track": [
+    [
+     17,
+     -1.0,
+     49.24
+    ],
+    [
+     48,
+     -1.19,
+     49.2
+    ],
+    [
+     55,
+     -1.22,
+     48.78
+    ],
+    [
+     62,
+     -1.0,
+     48.66
+    ],
+    [
+     71,
+     -0.25,
+     48.66
+    ],
+    [
+     80,
+     2.55,
+     48.5
+    ],
+    [
+     90,
+     4.45,
+     50.3
+    ],
+    [
+     96,
+     5.85,
+     50.55
+    ]
+   ],
+   "to": 96,
+   "arr": 17,
+   "beach": [
+    "오마하",
+    "Omaha",
+    "オマハ",
+    "奧馬哈",
+    "奥马哈"
+   ],
+   "str": null,
+   "wpn": [
+    "m4"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 17
+  },
+  {
+   "id": "us4a",
+   "side": "al",
+   "nat": "us",
+   "kind": "arm",
+   "layer": "land",
+   "n": [
+    "미 4기갑사단",
+    "US 4th Armored Division",
+    "米第4機甲師団",
+    "美軍第4裝甲師",
+    "美军第4装甲师"
+   ],
+   "no": "4",
+   "cmd": [
+    [
+     35,
+     "John S. Wood"
+    ]
+   ],
+   "track": [
+    [
+     35,
+     -1.35,
+     49.34
+    ],
+    [
+     48,
+     -1.48,
+     49.26
+    ],
+    [
+     55,
+     -1.4,
+     48.66
+    ],
+    [
+     62,
+     -2.6,
+     47.8
+    ],
+    [
+     71,
+     1.75,
+     47.95
+    ],
+    [
+     80,
+     3.75,
+     48.2
+    ],
+    [
+     90,
+     5.4,
+     48.7
+    ],
+    [
+     96,
+     5.85,
+     48.62
+    ]
+   ],
+   "to": 96,
+   "arr": 35,
+   "beach": [
+    "유타",
+    "Utah",
+    "ユタ",
+    "猶他",
+    "犹他"
+   ],
+   "str": null,
+   "wpn": [
+    "m4",
+    "p47"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 35
+  },
+  {
+   "id": "uk3",
+   "side": "al",
+   "nat": "uk",
+   "kind": "inf",
+   "layer": "land",
+   "n": [
+    "영 3보병사단",
+    "British 3rd Infantry Division",
+    "英第3歩兵師団",
+    "英軍第3步兵師",
+    "英军第3步兵师"
+   ],
+   "no": "3",
+   "cmd": [
+    [
+     0,
+     "Thomas G. Rennie"
+    ],
+    [
+     8,
+     "Lashmer G. Whistler"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -0.33,
+     49.27
+    ],
+    [
+     34,
+     -0.34,
+     49.24
+    ],
+    [
+     48,
+     -0.24,
+     49.2
+    ],
+    [
+     62,
+     -0.85,
+     48.93
+    ],
+    [
+     71,
+     -0.7,
+     48.84
+    ],
+    [
+     80,
+     0.8,
+     49.15
+    ],
+    [
+     96,
+     1.4,
+     49.25
+    ]
+   ],
+   "to": 96,
+   "arr": 0,
+   "beach": [
+    "소드",
+    "Sword",
+    "ソード",
+    "寶劍",
+    "剑"
+   ],
+   "str": null,
+   "wpn": [
+    "m4",
+    "belfast"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 0
+  },
+  {
+   "id": "uk50",
+   "side": "al",
+   "nat": "uk",
+   "kind": "inf",
+   "layer": "land",
+   "n": [
+    "영 50보병사단",
+    "British 50th Infantry Division",
+    "英第50歩兵師団",
+    "英軍第50步兵師",
+    "英军第50步兵师"
+   ],
+   "no": "50",
+   "cmd": [
+    [
+     0,
+     "D. A. H. Graham"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -0.6,
+     49.31
+    ],
+    [
+     12,
+     -0.62,
+     49.2
+    ],
+    [
+     48,
+     -0.66,
+     49.13
+    ],
+    [
+     62,
+     -0.66,
+     48.99
+    ],
+    [
+     71,
+     -0.5,
+     48.88
+    ],
+    [
+     80,
+     0.95,
+     49.1
+    ],
+    [
+     90,
+     4.0,
+     50.9
+    ],
+    [
+     96,
+     5.1,
+     51.05
+    ]
+   ],
+   "to": 96,
+   "arr": 0,
+   "beach": [
+    "골드",
+    "Gold",
+    "ゴールド",
+    "黃金",
+    "黄金"
+   ],
+   "str": null,
+   "wpn": [
+    "m4",
+    "belfast"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 0
+  },
+  {
+   "id": "uk6",
+   "side": "al",
+   "nat": "uk",
+   "kind": "air",
+   "layer": "land",
+   "n": [
+    "영 6공수사단",
+    "British 6th Airborne Division",
+    "英第6空挺師団",
+    "英軍第6空降師",
+    "英军第6空降师"
+   ],
+   "no": "6",
+   "cmd": [
+    [
+     0,
+     "Richard N. Gale"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -0.235,
+     49.235
+    ],
+    [
+     70,
+     -0.2,
+     49.26
+    ],
+    [
+     80,
+     0.22,
+     49.4
+    ]
+   ],
+   "to": 88,
+   "arr": 0,
+   "beach": [
+    "오른강 교두보",
+    "Orne bridgehead",
+    "オルヌ橋頭堡",
+    "奧恩河橋頭堡",
+    "奥恩河桥头堡"
+   ],
+   "str": null,
+   "wpn": [
+    "c47"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 1,
+   "from": 0
+  },
+  {
+   "id": "uk7a",
+   "side": "al",
+   "nat": "uk",
+   "kind": "arm",
+   "layer": "land",
+   "n": [
+    "영 7기갑사단",
+    "British 7th Armoured Division",
+    "英第7機甲師団",
+    "英軍第7裝甲師",
+    "英军第7装甲师"
+   ],
+   "no": "7",
+   "cmd": [
+    [
+     2,
+     "G. W. E. J. Erskine"
+    ]
+   ],
+   "track": [
+    [
+     2,
+     -0.7,
+     49.27
+    ],
+    [
+     6,
+     -0.76,
+     49.17
+    ],
+    [
+     42,
+     -0.38,
+     49.2
+    ],
+    [
+     62,
+     -0.6,
+     49.02
+    ],
+    [
+     80,
+     0.75,
+     49.2
+    ],
+    [
+     90,
+     3.6,
+     50.85
+    ],
+    [
+     96,
+     4.15,
+     51.15
+    ]
+   ],
+   "to": 96,
+   "arr": 6,
+   "beach": [
+    "골드",
+    "Gold",
+    "ゴールド",
+    "黃金",
+    "黄金"
+   ],
+   "str": null,
+   "wpn": [
+    "m4"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 2
+  },
+  {
+   "id": "uk11",
+   "side": "al",
+   "nat": "uk",
+   "kind": "arm",
+   "layer": "land",
+   "n": [
+    "영 11기갑사단",
+    "British 11th Armoured Division",
+    "英第11機甲師団",
+    "英軍第11裝甲師",
+    "英军第11装甲师"
+   ],
+   "no": "11",
+   "cmd": [
+    [
+     7,
+     "G. P. B. Roberts"
+    ]
+   ],
+   "track": [
+    [
+     7,
+     -0.55,
+     49.27
+    ],
+    [
+     25,
+     -0.52,
+     49.2
+    ],
+    [
+     42,
+     -0.28,
+     49.2
+    ],
+    [
+     55,
+     -0.82,
+     49.0
+    ],
+    [
+     62,
+     -0.84,
+     48.9
+    ],
+    [
+     71,
+     -0.62,
+     48.82
+    ],
+    [
+     80,
+     1.0,
+     49.05
+    ],
+    [
+     90,
+     4.35,
+     51.12
+    ],
+    [
+     96,
+     5.2,
+     51.1
+    ]
+   ],
+   "to": 96,
+   "arr": 7,
+   "beach": [
+    "주노",
+    "Juno",
+    "ジュノー",
+    "朱諾",
+    "朱诺"
+   ],
+   "str": null,
+   "wpn": [
+    "m4"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 7
+  },
+  {
+   "id": "ca3",
+   "side": "al",
+   "nat": "ca",
+   "kind": "inf",
+   "layer": "land",
+   "n": [
+    "캐나다 3보병사단",
+    "Canadian 3rd Infantry Division",
+    "カナダ第3歩兵師団",
+    "加拿大第3步兵師",
+    "加拿大第3步兵师"
+   ],
+   "no": "3",
+   "cmd": [
+    [
+     0,
+     "Rodney F. L. Keller"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -0.43,
+     49.29
+    ],
+    [
+     25,
+     -0.46,
+     49.24
+    ],
+    [
+     34,
+     -0.43,
+     49.21
+    ],
+    [
+     48,
+     -0.37,
+     49.15
+    ],
+    [
+     62,
+     -0.34,
+     49.14
+    ],
+    [
+     71,
+     -0.14,
+     49.0
+    ],
+    [
+     75,
+     0.05,
+     48.96
+    ],
+    [
+     80,
+     0.9,
+     49.25
+    ],
+    [
+     90,
+     1.65,
+     50.3
+    ],
+    [
+     96,
+     1.85,
+     50.75
+    ]
+   ],
+   "to": 96,
+   "arr": 0,
+   "beach": [
+    "주노",
+    "Juno",
+    "ジュノー",
+    "朱諾",
+    "朱诺"
+   ],
+   "str": null,
+   "wpn": [
+    "m4",
+    "belfast"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 0
+  },
+  {
+   "id": "pl1",
+   "side": "al",
+   "nat": "pl",
+   "kind": "arm",
+   "layer": "land",
+   "n": [
+    "폴란드 1기갑사단",
+    "Polish 1st Armoured Division",
+    "ポーランド第1機甲師団",
+    "波蘭第1裝甲師",
+    "波兰第1装甲师"
+   ],
+   "no": "1",
+   "cmd": [
+    [
+     62,
+     "Stanisław Maczek"
+    ]
+   ],
+   "track": [
+    [
+     62,
+     -0.36,
+     49.18
+    ],
+    [
+     71,
+     -0.05,
+     49.03
+    ],
+    [
+     74,
+     0.13,
+     48.84
+    ],
+    [
+     80,
+     0.45,
+     49.25
+    ],
+    [
+     90,
+     2.25,
+     50.5
+    ],
+    [
+     96,
+     3.5,
+     51.05
+    ]
+   ],
+   "to": 96,
+   "arr": 62,
+   "beach": null,
+   "str": null,
+   "wpn": [
+    "m4"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 62
+  },
+  {
+   "id": "fr2",
+   "side": "al",
+   "nat": "fr",
+   "kind": "arm",
+   "layer": "land",
+   "n": [
+    "프랑스 2기갑사단",
+    "French 2nd Armored Division",
+    "フランス第2機甲師団",
+    "法國第2裝甲師",
+    "法国第2装甲师"
+   ],
+   "no": "2",
+   "cmd": [
+    [
+     56,
+     "Philippe Leclerc"
+    ]
+   ],
+   "track": [
+    [
+     56,
+     -1.4,
+     48.8
+    ],
+    [
+     62,
+     -1.2,
+     48.62
+    ],
+    [
+     68,
+     0.05,
+     48.62
+    ],
+    [
+     75,
+     -0.05,
+     48.68
+    ],
+    [
+     80,
+     2.3,
+     48.85
+    ],
+    [
+     90,
+     4.2,
+     48.2
+    ],
+    [
+     96,
+     5.3,
+     48.3
+    ]
+   ],
+   "to": 96,
+   "arr": 56,
+   "beach": null,
+   "str": null,
+   "wpn": [
+    "m4"
+   ],
+   "src": [
+    "WL"
+   ],
+   "ask": 0,
+   "from": 56
+  },
+  {
+   "id": "de352",
+   "side": "ax",
+   "nat": "de",
+   "kind": "inf",
+   "layer": "land",
+   "n": [
+    "독일 352보병사단",
+    "German 352nd Infantry Division",
+    "ドイツ第352歩兵師団",
+    "德軍第352步兵師",
+    "德军第352步兵师"
+   ],
+   "no": "352",
+   "cmd": [
+    [
+     0,
+     "Dietrich Kraiss"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -0.95,
+     49.28
+    ],
+    [
+     7,
+     -1.05,
+     49.14
+    ],
+    [
+     42,
+     -1.08,
+     49.07
+    ],
+    [
+     49,
+     -1.06,
+     49.04
+    ]
+   ],
+   "to": 49,
+   "arr": null,
+   "beach": null,
+   "str": [
+    "병력 약 12,000명",
+    "about 12,000 troops",
+    "兵力約12,000人",
+    "兵力約12,000人",
+    "兵力约12,000人"
+   ],
+   "wpn": [],
+   "src": [
+    "WN"
+   ],
+   "ask": 1,
+   "from": 0
+  },
+  {
+   "id": "de716",
+   "side": "ax",
+   "nat": "de",
+   "kind": "inf",
+   "layer": "land",
+   "n": [
+    "독일 716보병사단",
+    "German 716th Infantry Division",
+    "ドイツ第716歩兵師団",
+    "德軍第716步兵師",
+    "德军第716步兵师"
+   ],
+   "no": "716",
+   "cmd": [
+    [
+     0,
+     "Wilhelm Richter"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -0.44,
+     49.21
+    ],
+    [
+     5,
+     -0.39,
+     49.16
+    ]
+   ],
+   "to": 12,
+   "arr": null,
+   "beach": null,
+   "str": [
+    "병력 약 7,000명",
+    "about 7,000 troops",
+    "兵力約7,000人",
+    "兵力約7,000人",
+    "兵力约7,000人"
+   ],
+   "wpn": [],
+   "src": [
+    "WN"
+   ],
+   "ask": 1,
+   "from": 0
+  },
+  {
+   "id": "de709",
+   "side": "ax",
+   "nat": "de",
+   "kind": "inf",
+   "layer": "land",
+   "n": [
+    "독일 709보병사단",
+    "German 709th Infantry Division",
+    "ドイツ第709歩兵師団",
+    "德軍第709步兵師",
+    "德军第709步兵师"
+   ],
+   "no": "709",
+   "cmd": [
+    [
+     0,
+     "Karl-Wilhelm von Schlieben"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -1.4,
+     49.5
+    ],
+    [
+     12,
+     -1.5,
+     49.58
+    ],
+    [
+     20,
+     -1.62,
+     49.64
+    ]
+   ],
+   "to": 20,
+   "arr": null,
+   "beach": null,
+   "str": [
+    "병력 약 12,320명",
+    "about 12,320 troops",
+    "兵力約12,320人",
+    "兵力約12,320人",
+    "兵力约12,320人"
+   ],
+   "wpn": [],
+   "src": [
+    "WN",
+    "WP5"
+   ],
+   "ask": 0,
+   "from": 0
+  },
+  {
+   "id": "de21",
+   "side": "ax",
+   "nat": "de",
+   "kind": "arm",
+   "layer": "land",
+   "n": [
+    "독일 21기갑사단",
+    "German 21st Panzer Division",
+    "ドイツ第21装甲師団",
+    "德軍第21裝甲師",
+    "德军第21装甲师"
+   ],
+   "no": "21",
+   "cmd": [
+    [
+     0,
+     "Edgar Feuchtinger"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -0.35,
+     49.11
+    ],
+    [
+     12,
+     -0.3,
+     49.15
+    ],
+    [
+     48,
+     -0.18,
+     49.1
+    ],
+    [
+     62,
+     -0.58,
+     48.87
+    ],
+    [
+     71,
+     -0.3,
+     48.82
+    ]
+   ],
+   "to": 75,
+   "arr": null,
+   "beach": null,
+   "str": [
+    "전차 146대, 돌격포 50문",
+    "146 tanks, 50 assault guns",
+    "戦車146両、突撃砲50門",
+    "戰車146輛、突擊砲50門",
+    "坦克146辆、突击炮50门"
+   ],
+   "wpn": [
+    "p4"
+   ],
+   "src": [
+    "WN",
+    "WP5"
+   ],
+   "ask": 1,
+   "from": 0
+  },
+  {
+   "id": "de12",
+   "side": "ax",
+   "nat": "de",
+   "kind": "sspz",
+   "layer": "land",
+   "n": [
+    "독일 SS 12기갑사단",
+    "German 12th SS Panzer Division",
+    "ドイツSS第12装甲師団",
+    "德軍黨衛軍第12裝甲師",
+    "德军党卫军第12装甲师"
+   ],
+   "no": "12",
+   "cmd": [],
+   "track": [
+    [
+     1,
+     -0.47,
+     49.15
+    ],
+    [
+     25,
+     -0.45,
+     49.16
+    ],
+    [
+     34,
+     -0.37,
+     49.13
+    ],
+    [
+     62,
+     -0.25,
+     49.02
+    ],
+    [
+     71,
+     -0.13,
+     48.86
+    ]
+   ],
+   "to": 75,
+   "arr": null,
+   "beach": null,
+   "str": null,
+   "wpn": [
+    "panther",
+    "p4"
+   ],
+   "src": [
+    "WP5"
+   ],
+   "ask": 1,
+   "from": 1
+  },
+  {
+   "id": "delehr",
+   "side": "ax",
+   "nat": "de",
+   "kind": "arm",
+   "layer": "land",
+   "n": [
+    "독일 기갑교도사단",
+    "German Panzer Lehr Division",
+    "ドイツ装甲教導師団",
+    "德軍裝甲教導師",
+    "德军装甲教导师"
+   ],
+   "no": "L",
+   "cmd": [],
+   "track": [
+    [
+     3,
+     -0.68,
+     49.15
+    ],
+    [
+     25,
+     -0.76,
+     49.05
+    ],
+    [
+     35,
+     -1.2,
+     49.2
+    ],
+    [
+     48,
+     -1.22,
+     49.12
+    ]
+   ],
+   "to": 50,
+   "arr": null,
+   "beach": null,
+   "str": null,
+   "wpn": [
+    "panther",
+    "p4"
+   ],
+   "src": [
+    "WP5"
+   ],
+   "ask": 1,
+   "from": 3
+  },
+  {
+   "id": "de17",
+   "side": "ax",
+   "nat": "de",
+   "kind": "sspg",
+   "layer": "land",
+   "n": [
+    "독일 SS 17기갑척탄병사단",
+    "German 17th SS Panzergrenadier Division",
+    "ドイツSS第17装甲擲弾兵師団",
+    "德軍黨衛軍第17裝甲擲彈兵師",
+    "德军党卫军第17装甲掷弹兵师"
+   ],
+   "no": "17",
+   "cmd": [],
+   "track": [
+    [
+     6,
+     -1.28,
+     49.24
+    ],
+    [
+     25,
+     -1.31,
+     49.22
+    ],
+    [
+     48,
+     -1.35,
+     49.14
+    ],
+    [
+     55,
+     -1.05,
+     48.86
+    ]
+   ],
+   "to": 58,
+   "arr": null,
+   "beach": null,
+   "str": null,
+   "wpn": [],
+   "src": [
+    "WP5"
+   ],
+   "ask": 1,
+   "from": 6
+  },
+  {
+   "id": "de2s",
+   "side": "ax",
+   "nat": "de",
+   "kind": "sspz",
+   "layer": "land",
+   "n": [
+    "독일 SS 2기갑사단",
+    "German 2nd SS Panzer Division",
+    "ドイツSS第2装甲師団",
+    "德軍黨衛軍第2裝甲師",
+    "德军党卫军第2装甲师"
+   ],
+   "no": "2",
+   "cmd": [],
+   "track": [
+    [
+     22,
+     -0.62,
+     49.05
+    ],
+    [
+     34,
+     -1.27,
+     49.2
+    ],
+    [
+     48,
+     -1.4,
+     49.15
+    ],
+    [
+     55,
+     -1.05,
+     48.85
+    ],
+    [
+     62,
+     -0.84,
+     48.66
+    ],
+    [
+     71,
+     -0.45,
+     48.76
+    ]
+   ],
+   "to": 75,
+   "arr": null,
+   "beach": null,
+   "str": null,
+   "wpn": [
+    "panther",
+    "p4"
+   ],
+   "src": [
+    "WP5"
+   ],
+   "ask": 1,
+   "from": 22
+  },
+  {
+   "id": "wntf",
+   "side": "al",
+   "nat": "us",
+   "kind": "fleet",
+   "layer": "sea",
+   "n": [
+    "서부 해군기동부대",
+    "Western Naval Task Force",
+    "西部海軍任務部隊",
+    "西部海軍特遣艦隊",
+    "西部海军特混舰队"
+   ],
+   "no": "W",
+   "d": [
+    "유타와 오마하의 미군 상륙을 맡았다. 전함 3척, 순양함 8척, 구축함 28척, 모니터함 1척.",
+    "Carried and covered the US landings on Utah and Omaha: 3 battleships, 8 cruisers, 28 destroyers and 1 monitor.",
+    "ユタとオマハの米軍上陸を担当。戦艦3隻、巡洋艦8隻、駆逐艦28隻、モニター艦1隻。",
+    "負責美軍在猶他與奧馬哈的登陸。戰艦3艘、巡洋艦8艘、驅逐艦28艘、淺水重砲艦1艘。",
+    "负责美军在犹他和奥马哈的登陆。战列舰3艘、巡洋舰8艘、驱逐舰28艘、浅水重炮舰1艘。"
+   ],
+   "cmd": [
+    [
+     0,
+     "Alan G. Kirk"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -1.02,
+     49.62
+    ]
+   ],
+   "to": 24,
+   "wpn": [
+    "texas",
+    "lcvp"
+   ],
+   "src": [
+    "WN"
+   ],
+   "ask": 0,
+   "str": null,
+   "from": 0
+  },
+  {
+   "id": "entf",
+   "side": "al",
+   "nat": "uk",
+   "kind": "fleet",
+   "layer": "sea",
+   "n": [
+    "동부 해군기동부대",
+    "Eastern Naval Task Force",
+    "東部海軍任務部隊",
+    "東部海軍特遣艦隊",
+    "东部海军特混舰队"
+   ],
+   "no": "E",
+   "d": [
+    "골드, 주노, 소드의 영국군과 캐나다군 상륙을 맡았다. 전함 2척, 순양함 12척, 구축함 37척, 모니터함 1척.",
+    "Carried and covered the British and Canadian landings on Gold, Juno and Sword: 2 battleships, 12 cruisers, 37 destroyers and 1 monitor.",
+    "ゴールド、ジュノー、ソードの英軍とカナダ軍の上陸を担当。戦艦2隻、巡洋艦12隻、駆逐艦37隻、モニター艦1隻。",
+    "負責英軍與加拿大軍在黃金、朱諾、寶劍的登陸。戰艦2艘、巡洋艦12艘、驅逐艦37艘、淺水重砲艦1艘。",
+    "负责英军和加拿大军在黄金、朱诺、剑滩的登陆。战列舰2艘、巡洋舰12艘、驱逐舰37艘、浅水重炮舰1艘。"
+   ],
+   "cmd": [
+    [
+     0,
+     "Philip Vian"
+    ]
+   ],
+   "track": [
+    [
+     0,
+     -0.3,
+     49.58
+    ]
+   ],
+   "to": 24,
+   "wpn": [
+    "belfast",
+    "lcvp"
+   ],
+   "src": [
+    "WN"
+   ],
+   "ask": 0,
+   "str": null,
+   "from": 0
+  },
+  {
+   "id": "texas",
+   "side": "al",
+   "nat": "us",
+   "kind": "bb",
+   "layer": "sea",
+   "n": [
+    "전함 텍사스",
+    "USS Texas",
+    "戦艦テキサス",
+    "德克薩斯號戰艦",
+    "得克萨斯号战列舰"
+   ],
+   "no": "BB-35",
+   "d": [
+    "오마하 서쪽에서 05시 50분부터 34분 동안 푸앵트 뒤 오크 포대에 14인치 포탄 255발을 쏘았다.",
+    "From off western Omaha she opened fire at 05:50 and sent 255 fourteen-inch shells at the Pointe du Hoc battery in 34 minutes.",
+    "オマハ西側の沖から05時50分に砲撃を始め、34分間でポアント・デュ・オック砲台に14インチ砲弾255発を撃った。",
+    "在奧馬哈西側外海，05時50分起34分鐘內向奧克角砲台發射255發14吋砲彈。",
+    "在奥马哈西侧外海，05时50分起34分钟内向奥克角炮台发射255发14英寸炮弹。"
+   ],
+   "cmd": [],
+   "track": [
+    [
+     0,
+     -0.98,
+     49.46
+    ],
+    [
+     12,
+     -0.95,
+     49.5
+    ],
+    [
+     16,
+     -1.0,
+     49.75
+    ],
+    [
+     19,
+     -1.58,
+     49.79
+    ]
+   ],
+   "to": 20,
+   "wpn": [
+    "texas"
+   ],
+   "src": [
+    "TX"
+   ],
+   "ask": 0,
+   "str": null,
+   "from": 0
+  },
+  {
+   "id": "belfast",
+   "side": "al",
+   "nat": "uk",
+   "kind": "ca",
+   "layer": "sea",
+   "n": [
+    "순양함 벨파스트",
+    "HMS Belfast",
+    "巡洋艦ベルファスト",
+    "貝爾法斯特號巡洋艦",
+    "贝尔法斯特号巡洋舰"
+   ],
+   "no": "C35",
+   "d": [
+    "05시 30분 포문을 열어 베르쉬르메르의 독일군 포대를 눌렀다. 골드와 주노 해변을 지원한 포격부대의 지휘함이었다.",
+    "She opened fire at 05:30 and suppressed the German battery at Ver-sur-Mer, as headquarters ship of the bombardment force off Gold and Juno.",
+    "05時30分に砲撃を始め、ヴェール＝シュル＝メールのドイツ軍砲台を制圧した。ゴールドとジュノーを支援した砲撃部隊の司令艦。",
+    "05時30分開火，壓制韋爾叙梅爾的德軍砲台。她是支援黃金與朱諾海灘的砲擊部隊旗艦。",
+    "05时30分开火，压制滨海韦尔的德军炮台。她是支援黄金和朱诺海滩的炮击部队旗舰。"
+   ],
+   "cmd": [],
+   "track": [
+    [
+     0,
+     -0.5,
+     49.43
+    ]
+   ],
+   "to": 34,
+   "wpn": [
+    "belfast"
+   ],
+   "src": [
+    "BF"
+   ],
+   "ask": 0,
+   "str": null,
+   "from": 0
+  },
+  {
+   "id": "mulb",
+   "side": "al",
+   "nat": "uk",
+   "kind": "port",
+   "layer": "sea",
+   "n": [
+    "인공항구 멀베리 B",
+    "Mulberry B",
+    "人工港マルベリーB",
+    "人工港「桑樹B」",
+    "人工港“桑树B”"
+   ],
+   "no": "B",
+   "d": [
+    "아로망슈 앞바다에 콘크리트 함과 부교를 이어 만든 항구.",
+    "A harbor off Arromanches built from concrete caissons and floating piers.",
+    "アロマンシュ沖にコンクリート製ケーソンと浮き桟橋をつないでつくった港。",
+    "在阿羅芒什外海以混凝土沉箱和浮動碼頭連接而成的港口。",
+    "在阿罗芒什外海用混凝土沉箱和浮动码头连接而成的港口。"
+   ],
+   "cmd": [],
+   "track": [
+    [
+     4,
+     -0.62,
+     49.365
+    ]
+   ],
+   "to": 96,
+   "wpn": [],
+   "src": [
+    "WP5"
+   ],
+   "ask": 1,
+   "str": null,
+   "from": 4
+  },
+  {
+   "id": "trp",
+   "side": "al",
+   "nat": "us",
+   "kind": "trans",
+   "layer": "air",
+   "n": [
+    "공수부대 수송기",
+    "Airborne transports",
+    "空挺輸送機",
+    "空降運輸機",
+    "空降运输机"
+   ],
+   "no": "C-47",
+   "d": [
+    "코탕탱 반도를 서쪽에서 가로질러 82·101공수사단의 낙하산병 13,000명 이상을 내려놓았다.",
+    "They crossed the Cotentin from the west and delivered more than 13,000 paratroopers of the 82nd and 101st.",
+    "コタンタン半島を西から横切り、第82・第101空挺師団の降下兵13,000人以上を降ろした。",
+    "從西側飛越科唐坦半島，空投第82、101空降師傘兵13,000多人。",
+    "从西侧飞越科唐坦半岛，空投第82、101空降师伞兵13,000多人。"
+   ],
+   "cmd": [],
+   "track": [
+    [
+     0,
+     -1.72,
+     49.45
+    ]
+   ],
+   "to": 1,
+   "wpn": [
+    "c47"
+   ],
+   "src": [
+    "WN"
+   ],
+   "ask": 0,
+   "str": null,
+   "from": 0
+  },
+  {
+   "id": "af9",
+   "side": "al",
+   "nat": "us",
+   "kind": "fighter",
+   "layer": "air",
+   "n": [
+    "미 9공군",
+    "US Ninth Air Force",
+    "米第9空軍",
+    "美國第9航空軍",
+    "美国第9航空队"
+   ],
+   "no": "9",
+   "d": [
+    "전투폭격기로 미군 지상부대를 지원했다.",
+    "Its fighter-bombers supported US ground forces.",
+    "戦闘爆撃機で米軍地上部隊を支援した。",
+    "以戰鬥轟炸機支援美軍地面部隊。",
+    "以战斗轰炸机支援美军地面部队。"
+   ],
+   "cmd": [],
+   "track": [
+    [
+     0,
+     -1.35,
+     49.75
+    ],
+    [
+     25,
+     -1.0,
+     49.4
+    ],
+    [
+     48,
+     -1.1,
+     49.25
+    ],
+    [
+     55,
+     -1.15,
+     49.0
+    ],
+    [
+     62,
+     -1.2,
+     48.85
+    ],
+    [
+     75,
+     0.4,
+     48.6
+    ],
+    [
+     80,
+     1.9,
+     48.6
+    ],
+    [
+     96,
+     4.9,
+     49.3
+    ]
+   ],
+   "to": 96,
+   "wpn": [
+    "p47",
+    "c47"
+   ],
+   "src": [
+    "BP"
+   ],
+   "ask": 1,
+   "str": null,
+   "from": 0
+  },
+  {
+   "id": "taf2",
+   "side": "al",
+   "nat": "uk",
+   "kind": "fighter",
+   "layer": "air",
+   "n": [
+    "영 2전술공군",
+    "RAF Second Tactical Air Force",
+    "英第2戦術空軍",
+    "英國第2戰術航空軍",
+    "英国第2战术航空队"
+   ],
+   "no": "2",
+   "d": [
+    "영국군과 캐나다군의 전선을 지원했다.",
+    "Supported the British and Canadian front.",
+    "英軍とカナダ軍の戦線を支援した。",
+    "支援英軍與加拿大軍的戰線。",
+    "支援英军和加拿大军的战线。"
+   ],
+   "cmd": [],
+   "track": [
+    [
+     0,
+     -0.25,
+     49.65
+    ],
+    [
+     25,
+     -0.5,
+     49.4
+    ],
+    [
+     55,
+     -0.5,
+     49.25
+    ],
+    [
+     75,
+     0.0,
+     49.1
+    ],
+    [
+     80,
+     0.7,
+     49.35
+    ],
+    [
+     90,
+     3.0,
+     50.3
+    ],
+    [
+     96,
+     4.2,
+     50.8
+    ]
+   ],
+   "to": 96,
+   "wpn": [],
+   "src": [],
+   "ask": 1,
+   "str": null,
+   "from": 0
+  },
+  {
+   "id": "lf3",
+   "side": "ax",
+   "nat": "de",
+   "kind": "fighter",
+   "layer": "air",
+   "n": [
+    "독일 3항공함대",
+    "Luftflotte 3",
+    "ドイツ第3航空艦隊",
+    "德國第3航空隊",
+    "德国第3航空队"
+   ],
+   "no": "3",
+   "d": [
+    "서부의 독일 공군을 지휘했다.",
+    "Commanded the German air force in the west.",
+    "西部のドイツ空軍を指揮した。",
+    "指揮西線德國空軍。",
+    "指挥西线德国空军。"
+   ],
+   "cmd": [],
+   "track": [
+    [
+     0,
+     1.4,
+     48.95
+    ],
+    [
+     62,
+     2.2,
+     49.0
+    ],
+    [
+     75,
+     2.9,
+     49.15
+    ],
+    [
+     80,
+     3.7,
+     49.4
+    ],
+    [
+     90,
+     6.2,
+     50.1
+    ],
+    [
+     96,
+     7.0,
+     50.3
+    ]
+   ],
+   "to": 96,
+   "wpn": [
+    "fw190"
+   ],
+   "src": [
+    "XC"
+   ],
+   "ask": 1,
+   "str": null,
+   "from": 0
+  }
+ ],
+ "routes": [
+  {
+   "id": "r-us",
+   "layer": "air",
+   "side": "al",
+   "lift": 1,
+   "to": 1.5,
+   "ll": [
+    [
+     -2.45,
+     50.45
+    ],
+    [
+     -2.75,
+     50.05
+    ],
+    [
+     -2.5,
+     49.72
+    ],
+    [
+     -1.9,
+     49.5
+    ],
+    [
+     -1.35,
+     49.41
+    ],
+    [
+     -0.9,
+     49.55
+    ],
+    [
+     -1.0,
+     50.3
+    ]
+   ],
+   "from": 0
+  },
+  {
+   "id": "r-uk",
+   "layer": "air",
+   "side": "al",
+   "lift": 1,
+   "to": 1.5,
+   "ll": [
+    [
+     -0.5,
+     50.7
+    ],
+    [
+     -0.12,
+     50.1
+    ],
+    [
+     -0.12,
+     49.6
+    ],
+    [
+     -0.23,
+     49.24
+    ]
+   ],
+   "from": 0
+  },
+  {
+   "id": "r-cob",
+   "layer": "air",
+   "side": "al",
+   "lift": 1,
+   "to": 50.5,
+   "ll": [
+    [
+     -1.5,
+     50.6
+    ],
+    [
+     -1.3,
+     49.9
+    ],
+    [
+     -1.2,
+     49.15
+    ]
+   ],
+   "from": 48.4
+  },
+  {
+   "id": "r-u",
+   "layer": "sea",
+   "side": "al",
+   "lift": 0,
+   "to": 24,
+   "ll": [
+    [
+     -0.85,
+     50.45
+    ],
+    [
+     -0.9,
+     50.1
+    ],
+    [
+     -1.05,
+     49.7
+    ],
+    [
+     -1.14,
+     49.46
+    ]
+   ],
+   "from": 0
+  },
+  {
+   "id": "r-o",
+   "layer": "sea",
+   "side": "al",
+   "lift": 0,
+   "to": 24,
+   "ll": [
+    [
+     -0.85,
+     50.45
+    ],
+    [
+     -0.84,
+     50.05
+    ],
+    [
+     -0.84,
+     49.7
+    ],
+    [
+     -0.86,
+     49.4
+    ]
+   ],
+   "from": 0
+  },
+  {
+   "id": "r-g",
+   "layer": "sea",
+   "side": "al",
+   "lift": 0,
+   "to": 96,
+   "ll": [
+    [
+     -0.85,
+     50.45
+    ],
+    [
+     -0.74,
+     50.05
+    ],
+    [
+     -0.64,
+     49.7
+    ],
+    [
+     -0.6,
+     49.38
+    ]
+   ],
+   "from": 0
+  },
+  {
+   "id": "r-j",
+   "layer": "sea",
+   "side": "al",
+   "lift": 0,
+   "to": 24,
+   "ll": [
+    [
+     -0.85,
+     50.45
+    ],
+    [
+     -0.66,
+     50.05
+    ],
+    [
+     -0.5,
+     49.7
+    ],
+    [
+     -0.45,
+     49.37
+    ]
+   ],
+   "from": 0
+  },
+  {
+   "id": "r-s",
+   "layer": "sea",
+   "side": "al",
+   "lift": 0,
+   "to": 24,
+   "ll": [
+    [
+     -0.85,
+     50.45
+    ],
+    [
+     -0.58,
+     50.05
+    ],
+    [
+     -0.36,
+     49.7
+    ],
+    [
+     -0.31,
+     49.33
+    ]
+   ],
+   "from": 0
+  },
+  {
+   "id": "r-ch",
+   "layer": "sea",
+   "side": "al",
+   "lift": 0,
+   "to": 96,
+   "ll": [
+    [
+     -1.15,
+     50.55
+    ],
+    [
+     -1.35,
+     50.2
+    ],
+    [
+     -1.6,
+     49.72
+    ]
+   ],
+   "from": 41
+  }
+ ],
+ "places": [
+  {
+   "ll": [
+    -0.36,
+    49.183
+   ],
+   "z": 0.2,
+   "n": [
+    "캉",
+    "Caen",
+    "カーン",
+    "康城",
+    "卡昂"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -1.62,
+    49.64
+   ],
+   "z": 0.3,
+   "n": [
+    "셰르부르",
+    "Cherbourg",
+    "シェルブール",
+    "瑟堡",
+    "瑟堡"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -1.09,
+    49.116
+   ],
+   "z": 0.1,
+   "n": [
+    "생로",
+    "Saint-Lô",
+    "サン＝ロー",
+    "聖洛",
+    "圣洛"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -0.703,
+    49.277
+   ],
+   "z": 0.05,
+   "n": [
+    "바이외",
+    "Bayeux",
+    "バイユー",
+    "巴約",
+    "巴约"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -1.243,
+    49.303
+   ],
+   "z": 0.05,
+   "n": [
+    "카랑탕",
+    "Carentan",
+    "カランタン",
+    "卡朗唐",
+    "卡朗唐"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -1.356,
+    48.685
+   ],
+   "z": 0.1,
+   "n": [
+    "아브랑슈",
+    "Avranches",
+    "アヴランシュ",
+    "阿弗朗什",
+    "阿夫朗什"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -0.94,
+    48.648
+   ],
+   "z": 0.06,
+   "n": [
+    "모르탱",
+    "Mortain",
+    "モルタン",
+    "莫爾坦",
+    "莫尔坦"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -0.2,
+    48.893
+   ],
+   "z": 0.09,
+   "n": [
+    "팔레즈",
+    "Falaise",
+    "ファレーズ",
+    "法萊斯",
+    "法莱斯"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -0.017,
+    48.744
+   ],
+   "z": 0.06,
+   "n": [
+    "아르장탕",
+    "Argentan",
+    "アルジャンタン",
+    "阿讓唐",
+    "阿让唐"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    0.107,
+    48.806
+   ],
+   "z": 0.04,
+   "n": [
+    "샹부아",
+    "Chambois",
+    "シャンボワ",
+    "尚布瓦",
+    "尚布瓦"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -0.889,
+    48.838
+   ],
+   "z": 0.045,
+   "n": [
+    "비르",
+    "Vire",
+    "ヴィール",
+    "維爾",
+    "维尔"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -1.445,
+    49.048
+   ],
+   "z": 0.05,
+   "n": [
+    "쿠탕스",
+    "Coutances",
+    "クータンス",
+    "庫唐斯",
+    "库唐斯"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    0.107,
+    49.494
+   ],
+   "z": 0.2,
+   "n": [
+    "르아브르",
+    "Le Havre",
+    "ル・アーヴル",
+    "勒阿弗爾",
+    "勒阿弗尔"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    1.1,
+    49.443
+   ],
+   "z": 0.2,
+   "n": [
+    "루앙",
+    "Rouen",
+    "ルーアン",
+    "盧昂",
+    "鲁昂"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    2.352,
+    48.857
+   ],
+   "z": 0.9,
+   "n": [
+    "파리",
+    "Paris",
+    "パリ",
+    "巴黎",
+    "巴黎"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    0.199,
+    48.008
+   ],
+   "z": 0.2,
+   "n": [
+    "르망",
+    "Le Mans",
+    "ル・マン",
+    "勒芒",
+    "勒芒"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    1.909,
+    47.903
+   ],
+   "z": 0.2,
+   "n": [
+    "오를레앙",
+    "Orléans",
+    "オルレアン",
+    "奧爾良",
+    "奥尔良"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -1.678,
+    48.117
+   ],
+   "z": 0.2,
+   "n": [
+    "렌",
+    "Rennes",
+    "レンヌ",
+    "雷恩",
+    "雷恩"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -4.486,
+    48.39
+   ],
+   "z": 0.3,
+   "n": [
+    "브레스트",
+    "Brest",
+    "ブレスト",
+    "布雷斯特",
+    "布雷斯特"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -1.553,
+    47.218
+   ],
+   "z": 0.3,
+   "n": [
+    "낭트",
+    "Nantes",
+    "ナント",
+    "南特",
+    "南特"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    4.402,
+    51.219
+   ],
+   "z": 0.3,
+   "n": [
+    "안트베르펜",
+    "Antwerp",
+    "アントウェルペン",
+    "安特衛普",
+    "安特卫普"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    4.352,
+    50.847
+   ],
+   "z": 0.5,
+   "n": [
+    "브뤼셀",
+    "Brussels",
+    "ブリュッセル",
+    "布魯塞爾",
+    "布鲁塞尔"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    5.571,
+    50.633
+   ],
+   "z": 0.2,
+   "n": [
+    "리에주",
+    "Liège",
+    "リエージュ",
+    "列日",
+    "列日"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    6.13,
+    49.611
+   ],
+   "z": 0.3,
+   "n": [
+    "룩셈부르크",
+    "Luxembourg",
+    "ルクセンブルク",
+    "盧森堡",
+    "卢森堡"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    4.034,
+    49.258
+   ],
+   "z": 0.25,
+   "n": [
+    "랭스",
+    "Reims",
+    "ランス",
+    "漢斯",
+    "兰斯"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    5.383,
+    49.16
+   ],
+   "z": 0.2,
+   "n": [
+    "베르됭",
+    "Verdun",
+    "ヴェルダン",
+    "凡爾登",
+    "凡尔登"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    6.176,
+    49.12
+   ],
+   "z": 0.2,
+   "n": [
+    "메스",
+    "Metz",
+    "メス",
+    "梅斯",
+    "梅斯"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    6.084,
+    50.776
+   ],
+   "z": 0.25,
+   "n": [
+    "아헨",
+    "Aachen",
+    "アーヘン",
+    "亞琛",
+    "亚琛"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    6.96,
+    50.938
+   ],
+   "z": 0.5,
+   "n": [
+    "쾰른",
+    "Cologne",
+    "ケルン",
+    "科隆",
+    "科隆"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    1.855,
+    50.951
+   ],
+   "z": 0.25,
+   "n": [
+    "칼레",
+    "Calais",
+    "カレー",
+    "加萊",
+    "加来"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -1.404,
+    50.909
+   ],
+   "z": 0.3,
+   "n": [
+    "사우샘프턴",
+    "Southampton",
+    "サウサンプトン",
+    "南安普敦",
+    "南安普敦"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -0.128,
+    51.507
+   ],
+   "z": 0.9,
+   "n": [
+    "런던",
+    "London",
+    "ロンドン",
+    "倫敦",
+    "伦敦"
+   ],
+   "k": 0
+  },
+  {
+   "ll": [
+    -1.11,
+    49.435
+   ],
+   "z": 0.045,
+   "n": [
+    "유타 해변",
+    "Utah Beach",
+    "ユタ・ビーチ",
+    "猶他海灘",
+    "犹他海滩"
+   ],
+   "k": 1
+  },
+  {
+   "ll": [
+    -0.87,
+    49.385
+   ],
+   "z": 0.045,
+   "n": [
+    "오마하 해변",
+    "Omaha Beach",
+    "オマハ・ビーチ",
+    "奧馬哈海灘",
+    "奥马哈海滩"
+   ],
+   "k": 1
+  },
+  {
+   "ll": [
+    -0.57,
+    49.352
+   ],
+   "z": 0.045,
+   "n": [
+    "골드 해변",
+    "Gold Beach",
+    "ゴールド・ビーチ",
+    "黃金海灘",
+    "黄金海滩"
+   ],
+   "k": 1
+  },
+  {
+   "ll": [
+    -0.44,
+    49.345
+   ],
+   "z": 0.045,
+   "n": [
+    "주노 해변",
+    "Juno Beach",
+    "ジュノー・ビーチ",
+    "朱諾海灘",
+    "朱诺海滩"
+   ],
+   "k": 1
+  },
+  {
+   "ll": [
+    -0.28,
+    49.315
+   ],
+   "z": 0.045,
+   "n": [
+    "소드 해변",
+    "Sword Beach",
+    "ソード・ビーチ",
+    "寶劍海灘",
+    "剑滩"
+   ],
+   "k": 1
+  },
+  {
+   "ll": [
+    -0.3,
+    50.15
+   ],
+   "z": 0.6,
+   "n": [
+    "영국 해협",
+    "English Channel",
+    "イギリス海峡",
+    "英吉利海峽",
+    "英吉利海峡"
+   ],
+   "k": 2
+  }
+ ]
+}
