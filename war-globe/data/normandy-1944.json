@@ -60,6 +60,42 @@
    "Breakout and Pursuit, Map XV: Pursuit to the German Border, 26 August – 10 September 1944",
    "https://www.ibiblio.org/hyperwar/USA/USA-E-Breakout/maps/USA-E-Breakout-XV.jpg"
   ],
+  "XC7": [
+   "Cross-Channel Attack, Chapter VII: The Enemy",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-XChannel/USA-E-XChannel-7.html"
+  ],
+  "XC9": [
+   "Cross-Channel Attack, Chapter IX",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-XChannel/USA-E-XChannel-9.html"
+  ],
+  "XC10": [
+   "Cross-Channel Attack, Chapter X",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-XChannel/USA-E-XChannel-10.html"
+  ],
+  "BP24": [
+   "Breakout and Pursuit, Chapter XXIV",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-Breakout/USA-E-Breakout-24.html"
+  ],
+  "BP27": [
+   "Breakout and Pursuit, Chapter XXVII",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-Breakout/USA-E-Breakout-27.html"
+  ],
+  "LO3": [
+   "H. M. Cole, The Lorraine Campaign, Chapter III (U.S. Army CMH, 1950)",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-Lorraine/USA-E-Lorraine-3.html"
+  ],
+  "SL9": [
+   "C. B. MacDonald, The Siegfried Line Campaign, Chapter IX (U.S. Army CMH, 1963)",
+   "https://www.ibiblio.org/hyperwar/USA/USA-E-Siegfried/USA-E-Siegfried-9.html"
+  ],
+  "VC13": [
+   "C. P. Stacey, The Victory Campaign, Chapter XIII (Canadian Army, 1960)",
+   "https://ibiblio.org/hyperwar/UN/Canada/CA/Victory/Victory-13.html"
+  ],
+  "MBB": [
+   "SHAEF G-4, MULBERRY \"B\", D+4 – D+147 (1944)",
+   "https://www.ibiblio.org/hyperwar/ETO/Overlord/MulberryB/index.html"
+  ],
   "WL": [
    "Wikipedia, List of Allied forces in the Normandy campaign",
    "https://en.wikipedia.org/wiki/List_of_Allied_forces_in_the_Normandy_campaign"
@@ -370,10 +406,9 @@
     0.05
    ],
    "src": [
-    "BP",
+    "BP24",
     "BP8"
    ],
-   "ask": 1,
    "sfx": "ww2_tracked_vehicle",
    "hooks": [
     "ww2map8"
@@ -465,10 +500,10 @@
     0.12
    ],
    "src": [
-    "BP",
+    "VC13",
+    "SL9",
     "BP15"
    ],
-   "ask": 1,
    "sfx": "ww2_tracked_vehicle",
    "hooks": [
     "ww1map4"
@@ -2120,7 +2155,7 @@
    "cmd": [],
    "track": [
     [
-     6,
+     5,
      -1.28,
      49.24
     ],
@@ -2138,18 +2173,40 @@
      55,
      -1.05,
      48.86
+    ],
+    [
+     62,
+     -0.9,
+     48.64
+    ],
+    [
+     83,
+     4.6,
+     48.95
+    ],
+    [
+     88,
+     5.9,
+     49.1
+    ],
+    [
+     96,
+     6.07,
+     49.0
     ]
    ],
-   "to": 58,
+   "to": 96,
    "arr": null,
    "beach": null,
    "str": null,
    "wpn": [],
    "src": [
-    "WP5"
+    "XC9",
+    "BP24",
+    "LO3"
    ],
-   "ask": 1,
-   "from": 6
+   "ask": 0,
+   "from": 5
   },
   {
    "id": "de2s",
@@ -2168,9 +2225,14 @@
    "cmd": [],
    "track": [
     [
-     22,
-     -0.62,
-     49.05
+     12,
+     -0.98,
+     49.03
+    ],
+    [
+     25,
+     -1.0,
+     49.02
     ],
     [
      34,
@@ -2193,12 +2255,22 @@
      48.66
     ],
     [
-     71,
-     -0.45,
-     48.76
+     70,
+     0.05,
+     48.8
+    ],
+    [
+     75,
+     0.2,
+     48.87
+    ],
+    [
+     76,
+     0.41,
+     49.02
     ]
    ],
-   "to": 75,
+   "to": 76,
    "arr": null,
    "beach": null,
    "str": null,
@@ -2207,10 +2279,12 @@
     "p4"
    ],
    "src": [
-    "WP5"
+    "XC10",
+    "BP24",
+    "BP27"
    ],
-   "ask": 1,
-   "from": 22
+   "ask": 0,
+   "from": 12
   },
   {
    "id": "wntf",
@@ -2431,9 +2505,10 @@
    "to": 96,
    "wpn": [],
    "src": [
-    "WP5"
+    "MBB",
+    "XC10"
    ],
-   "ask": 1,
+   "ask": 0,
    "str": null,
    "from": 4
   },
@@ -2568,11 +2643,11 @@
    ],
    "no": "2",
    "d": [
-    "영국군과 캐나다군의 전선을 지원했다.",
-    "Supported the British and Canadian front.",
-    "英軍とカナダ軍の戦線を支援した。",
-    "支援英軍與加拿大軍的戰線。",
-    "支援英军和加拿大军的战线。"
+    "타이푼 전투폭격기로 지상부대를 지원했고, 미군 전선에도 출격했다.",
+    "Its Typhoon fighter-bombers supported ground forces, including on the US front.",
+    "タイフーン戦闘爆撃機で地上部隊を支援し、米軍の戦線の支援にも飛んだ。",
+    "以颱風式戰鬥轟炸機支援地面部隊，也曾飛往美軍戰線支援。",
+    "以台风式战斗轰炸机支援地面部队，也曾飞往美军战线支援。"
    ],
    "cmd": [],
    "track": [
@@ -2614,8 +2689,10 @@
    ],
    "to": 96,
    "wpn": [],
-   "src": [],
-   "ask": 1,
+   "src": [
+    "BP24"
+   ],
+   "ask": 0,
    "str": null,
    "from": 0
   },
@@ -2678,9 +2755,9 @@
     "fw190"
    ],
    "src": [
-    "XC"
+    "XC7"
    ],
-   "ask": 1,
+   "ask": 0,
    "str": null,
    "from": 0
   }
