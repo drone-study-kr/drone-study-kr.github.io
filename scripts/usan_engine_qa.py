@@ -171,10 +171,10 @@ class Report:
     def __init__(self):
         self.rows = []
 
-    def add(self, check, verdict, title, work='', detail='', items=None):
+    def add(self, check, verdict, title, work='', detail='', items=None, ref=False):
         assert verdict in (BLOCK, WARN, REVIEW, PASS, SKIP), verdict
         row = dict(check=check, id=check, verdict=verdict, title='%s %s' % (check, title),
-                   work=work or '', detail=str(detail or ''), items=[str(x) for x in (items or [])][:40])
+                   work=work or '', detail=str(detail or ''), items=[str(x) for x in (items or [])][:40], ref=ref)
         self.rows.append(row)
         return row
 
@@ -183,7 +183,7 @@ class Report:
         return {k: c.get(k, 0) for k in (BLOCK, WARN, REVIEW, PASS, SKIP)}
 
     def scored(self):
-        return [r for r in self.rows if r['verdict'] != SKIP]
+        return [r for r in self.rows if r['verdict'] != SKIP and not r['ref']]
 
     def pass_rate(self):
         sc = self.scored()
@@ -203,6 +203,7 @@ class Report:
         c = self.counts()
         if c[BLOCK]:
             return 1
+        c = Counter(r['verdict'] for r in self.scored())          # 참고는 어느 기준으로도 실패가 아니다
         if fail_on == 'review' and c[REVIEW]:
             return 1
         if fail_on == 'warn' and (c[REVIEW] or c[WARN]):
@@ -820,6 +821,23 @@ def judge_f10(errors, rejections):
         ['%s: %s' % ('error' if i < len(errs) else 'rejection', x) for i, x in enumerate((errs + rejs)[:10])]
 
 
+SPEED = ('F01', 'F02', 'F05')          # 그래픽카드의 속도에 달린 검사
+SOFT_GPU = re.compile(r'swiftshader|llvmpipe|softpipe|software|basic render|lavapipe', re.I)
+GPU_JS = r"""() => { const g = document.createElement('canvas').getContext('webgl'); if (!g) return ''; const e = g.getExtension('WEBGL_debug_renderer_info');
+  const n = String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER) || ''); const x = g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); return n; }"""
+
+
+def is_software(name):
+    """장치 이름을 모르면 소프트웨어로 본다(재지 못한 것을 합격이나 불합격으로 적지 않게)."""
+    return not name or bool(SOFT_GPU.search(name))
+
+
+def speed_ref(res):
+    """그래픽카드 없는 서버에서 잰 속도는 참고(🟡)일 뿐 합격도 불합격도 아니다(2027-01-02 사람이 정함)."""
+    v, t, d, it = (list(res) + ['', []])[:4]
+    return res if v == SKIP else (REVIEW, '참고(그래픽카드 없는 서버) · ' + t, d, [])
+
+
 # ── 브라우저 탐침 JS (/*EQA:...*/ 표시는 자동 시험 FakePage 가 찾는 표식) ──
 READY_JS = r"""() => { try { const h = window.__USAN_QA_HOOK; if (h && typeof h.ready === 'function' && h.ready()) return true; } catch (e) {}
   return document.readyState === 'complete' && !document.documentElement.classList.contains('us-boot') && !document.getElementById('usLoader'); }"""
@@ -985,7 +1003,10 @@ def probe_page(page, url, work, view, plan, b_ids, page_errors=None, timeout_ms=
         v = list(res)
         while len(v) < 4:
             v.append([] if len(v) == 3 else '')
-        rows.append(dict(check=check, verdict=v[0], title=v[1], work=tag, detail=v[2], items=v[3] or []))
+        ref = software and check in SPEED and v[0] != SKIP
+        if ref:
+            v = list(speed_ref(v))
+        rows.append(dict(check=check, verdict=v[0], title=v[1], work=tag, detail=v[2], items=v[3] or [], ref=ref))
 
     t0 = time.time()
     try:
@@ -1179,8 +1200,14 @@ def run_browser_checks(R, args, plan, b_ids, root):
             pw_cm = sync_playwright()
             pw = pw_cm.__enter__()
             browser = pw.chromium.launch(headless=True, executable_path=args.chrome or None,
-                                         args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader',
-                                               '--ignore-gpu-blocklist', '--mute-audio', '--enable-precise-memory-info'])
+                                         args=['--ignore-gpu-blocklist', '--mute-audio', '--enable-precise-memory-info'] +
+                                         (['--enable-gpu'] if args.hw_gpu else ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']))
+            pg = browser.new_page()
+            gpu = pg.evaluate(GPU_JS)
+            pg.close()
+            software = is_software(gpu)
+            if args.hw_gpu and software:
+                print('⚠️ --hw-gpu 이지만 실제 그래픽카드가 잡히지 않음(%s). 속도는 참고로만 적는다' % (gpu or '장치 이름 없음'), file=sys.stderr)
         except Exception as e:
             first = str(e).strip().splitlines()[0] if str(e).strip() else type(e).__name__
             _skip_browser(R, b_ids, 'Chromium 실행 불가: %s' % first[:160], len(works))
@@ -1207,8 +1234,8 @@ def run_browser_checks(R, args, plan, b_ids, root):
                     try:
                         url = base + '/' + work['url']
                         for r in probe_page(page, url, work, view, plan, b_ids, perrs,
-                                            timeout_ms=int(args.timeout * 1000), software=not args.hw_gpu):
-                            R.add(r['check'], r['verdict'], r['title'], work=r['work'], detail=r['detail'], items=r['items'])
+                                            timeout_ms=int(args.timeout * 1000), software=software):
+                            R.add(r['check'], r['verdict'], r['title'], work=r['work'], detail=r['detail'], items=r['items'], ref=r.get('ref', False))
                     except Exception as e:
                         for c in b_ids:
                             R.add(c, REVIEW, '탐침 오류', work='%s %s' % (work['path'], view), detail='%s: %s' % (type(e).__name__, str(e)[:200]))
@@ -2671,6 +2698,14 @@ def self_test(verbose=False):
         rows = probe_page(fp, 'http://x/demo-map.html', work, 'desktop', plan, ['F01', 'F02', 'F05', 'F07', 'F10'], [], software=False)
         vv = {r['check']: r['verdict'] for r in rows}
         check('FakePage 정상: F01·F02·F05·F07·F10 모두 PASS', vv == {'F01': PASS, 'F02': PASS, 'F05': PASS, 'F07': PASS, 'F10': PASS}, vv)
+        for nm, sm in (('빠름', fp.sample), ('느림', dict(fp.sample, fps=2.0, stutter100=30, nav={'dcl_ms': 9e4, 'load_ms': 9e4}))):
+            rs = probe_page(FakePage(sample=sm), 'http://x/demo-map.html', work, 'desktop', plan, ['F01', 'F02', 'F05', 'F10'], [], software=True)
+            RS = Report()
+            for r in rs:
+                RS.add(r['check'], r['verdict'], r['title'], ref=r['ref'])
+            check('서버 속도(%s): F01·F02·F05 는 참고 🟡, 통과율·실패에서 제외, F10 은 그대로 판정' % nm, [r['verdict'] for r in rs] == [REVIEW] * 3 + [PASS]
+                  and RS.pass_rate() == 100.0 and RS.exit_code('warn') == 0 and RS.overall() == PASS, [(r['check'], r['verdict']) for r in rs])
+        check('그래픽 장치 이름으로 소프트웨어 렌더러를 알아봄', [is_software(x) for x in ('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)', 'llvmpipe (LLVM 15)', '', 'ANGLE (Apple, ANGLE Metal Renderer: Apple M2, Unspecified Version)', 'Adreno (TM) 740', 'ANGLE (NVIDIA GeForce RTX 3060)')] == [True] * 3 + [False] * 3)
         fp2 = FakePage(sample={'frames': 200, 'seconds': 10.0, 'fps': 18.0, 'p95': 180.0, 'max_ms': 260.0, 'stutter100': 9,
                                'heap_mb': 90.0, 'err': ['TypeError: x is undefined'], 'rej': ['promise'], 'hook': False,
                                'three': {'geometries': 9000, 'textures': 9000, 'programs': 12, 'calls': 9999, 'triangles': 9000000},
@@ -2760,7 +2795,7 @@ def main(argv=None):
     a.add_argument('--artifact', action='append', default=[], help='매니페스트에 넣을 산출물 파일')
     a.add_argument('--artifact-root', default='', help='매니페스트 기준 폴더')
     a.add_argument('--no-browser', action='store_true')
-    a.add_argument('--hw-gpu', action='store_true', help='실제 GPU 기준 FPS·로딩 기준을 쓴다(기본은 소프트웨어 렌더 기준)')
+    a.add_argument('--hw-gpu', action='store_true', help='그래픽카드가 있는 컴퓨터에서 실제 GPU 로 잰다. F01·F02·F05 는 이때만 합격·불합격을 가린다(장치가 잡히지 않으면 참고)')
     a.add_argument('--chrome', default=os.environ.get('USAN_QA_CHROME', ''))
     a.add_argument('--timeout', type=float, default=180.0, help='페이지 열기 제한(초)')
     a.add_argument('--json', default='', help='결과 JSON 저장 경로')
