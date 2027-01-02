@@ -1,8 +1,8 @@
 {
  "batch": {
   "draws": 2,
-  "tris": 178225,
-  "models": 12
+  "tris": 220321,
+  "models": 24
  },
  "near": {
   "colosseum": {
@@ -52,6 +52,54 @@
   "greatwall": {
    "draws": 2,
    "tris": 21706
+  },
+  "empire": {
+   "draws": 1,
+   "tris": 8928
+  },
+  "burj": {
+   "draws": 2,
+   "tris": 13571
+  },
+  "goldengate": {
+   "draws": 2,
+   "tris": 17866
+  },
+  "tokyotower": {
+   "draws": 2,
+   "tris": 11398
+  },
+  "redeemer": {
+   "draws": 2,
+   "tris": 33242
+  },
+  "marina": {
+   "draws": 2,
+   "tris": 14086
+  },
+  "lotte": {
+   "draws": 2,
+   "tris": 14094
+  },
+  "ksc39a": {
+   "draws": 2,
+   "tris": 14200
+  },
+  "taipei101": {
+   "draws": 2,
+   "tris": 15090
+  },
+  "panama": {
+   "draws": 2,
+   "tris": 16062
+  },
+  "suez": {
+   "draws": 2,
+   "tris": 12678
+  },
+  "cntower": {
+   "draws": 2,
+   "tris": 11862
   }
  }
 }

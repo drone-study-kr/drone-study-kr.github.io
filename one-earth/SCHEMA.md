@@ -11,7 +11,7 @@
 | `lon` | -180 ~ 180 | 경도(WGS 84, 도) |
 | `country` | ISO 3166-1 alpha-2 | **지금** 그 자리가 속한 나라. 바다는 `XZ`, 예루살렘은 `XJ` |
 | `category` | `heritage` `art` `literature` `battle` `science` `exploration` | 유적/건축, 그림/미술, 문학, 전투, 과학, 탐험 |
-| `year` | 정수, 0 없음 | 차례를 세우는 해. 기원전은 음수. 문학은 첫 발표 연도, 건축은 완공 연도. 화면에는 이 숫자가 아니라 원본의 때를 적은 글을 보인다 |
+| `year` | 정수, 0 없음 | 차례를 세우는 해. 기원전은 음수. 문학은 첫 발표 연도, 건축은 완공 연도(문을 연 날이 널리 쓰이면 그 해. 케네디 39A 발사대는 아폴로 11호를 쏜 1969년이며, 카드에 그렇게 적는다). 화면에는 이 숫자가 아니라 원본의 때를 적은 글을 보인다 |
 | `source` | `usn:<작품>#<장면>` 또는 `https://…` | 글과 연도를 확인할 수 있는 곳 |
 | `certainty` | `exact` `approx` `inferred` | 아래 표 |
 
@@ -30,7 +30,7 @@
 
 | 배지 | 조건 | 지금 |
 |---|---|---|
-| 실재 | `exact`, `approx` | 465점 |
+| 실재 | `exact`, `approx` | 477점 |
 | 추정 | `inferred` | 36점 |
 | 문학적 가상 | `inferred`이면서 `fiction` | 23점(`tools/build_items.py`의 `FICTION`. 설명 글에 그렇게 적혀 있는 것만 고른다) |
 
@@ -48,6 +48,6 @@
 
 ## 항목을 더하는 법
 
-1. 글과 연도는 원본(작품, 단어장, `assets/monuments/data/`, `one-earth/data/art.json`)에 적고, `tools/build_items.py`에는 좌표와 칸만 적는다.
+1. 글과 연도는 원본(작품, 단어장, `assets/monuments/data/`, `one-earth/data/art.json`, `one-earth/data/modern.json`)에 적고, `tools/build_items.py`에는 좌표와 칸만 적는다.
 2. `python3 one-earth/tools/build_items.py` → `data/items.json`, `data/text-<언어>.json`
 3. `python3 one-earth/tools/check_items.py`
