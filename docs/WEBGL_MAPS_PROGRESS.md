@@ -16,8 +16,8 @@
 | 4 | 십자군 | 완료 | 162c5f3 | 8 · 30(29) | 486,230 / 944,866 | 30 / 91 MB | 20.0px · 0.44px | 4 | [모바일](webgl-maps/crusades-mobile.webp) · [PC](webgl-maps/crusades-pc.webp) |
 | 5 | 대항해시대 | 완료 | ed6df67 | 8 · 25(23) | 473,446 / 920,970 | 30 / 93 MB | 20.0px · 0.35px | 3 | [모바일](webgl-maps/exploration-mobile.webp) · [PC](webgl-maps/exploration-pc.webp) |
 | 6 | 한국사 | 완료 | dea01f9 | 25 · 48(47) | 408,490 / 916,048 | 34 / 95 MB | 19.8px · 0.36px | 3 | [모바일](webgl-maps/history-mobile.webp) · [PC](webgl-maps/history-pc.webp) |
-| 7 | 제1차 세계대전 | 완료 | 이 커밋 | 8 · 25(21) | 422,552 / 877,300 | 29 / 84 MB | 23.5px · 0.00px | 4 | [모바일](webgl-maps/ww1-mobile.webp) · [PC](webgl-maps/ww1-pc.webp) |
-| 8 | 제2차 세계대전 | 대기 | | | | | | | |
+| 7 | 제1차 세계대전 | 완료 | 33838ce | 8 · 25(21) | 422,552 / 877,300 | 29 / 84 MB | 23.5px · 0.00px | 4 | [모바일](webgl-maps/ww1-mobile.webp) · [PC](webgl-maps/ww1-pc.webp) |
+| 8 | 제2차 세계대전 | 완료 | 이 커밋 | 10 · 28(27) | 509,372 / 964,704 | 30 / 84 MB | 20.0px · 0.35px | 3 | [모바일](webgl-maps/ww2-mobile.webp) · [PC](webgl-maps/ww2-pc.webp) |
 | 9 | 4대 문명 | 대기 | | | | | | | |
 | 10 | 성경 | 대기 | | | | | | | |
 | 11 | 돈의 권력 | 대기 | | | | | | | |
