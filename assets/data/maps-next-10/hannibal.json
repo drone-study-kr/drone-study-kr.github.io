@@ -1,0 +1,427 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "hannibal",
+ "no": 1,
+ "status": "draft",
+ "title": {
+  "ko": "한니발 전쟁 — 알프스에서 자마까지",
+  "en": "Hannibal’s War — From the Alps to Zama",
+  "ja": "ハンニバル戦争 — アルプスからザマまで",
+  "zh-TW": "漢尼拔戰爭 — 從阿爾卑斯山到扎馬",
+  "zh-CN": "汉尼拔战争 — 从阿尔卑斯山到扎马"
+ },
+ "years": [-219, -202],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [-5, 34, 19, 47],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "car": {
+   "name": {"ko": "카르타고", "en": "Carthage", "ja": "カルタゴ", "zh-TW": "迦太基", "zh-CN": "迦太基"},
+   "color": "#E0A458"
+  },
+  "rom": {
+   "name": {"ko": "로마", "en": "Rome", "ja": "ローマ", "zh-TW": "羅馬", "zh-CN": "罗马"},
+   "color": "#D9655B"
+  }
+ },
+ "units": {
+  "ham": {
+   "name": {"ko": "한니발의 군대", "en": "Hannibal’s army", "ja": "ハンニバル軍", "zh-TW": "漢尼拔軍", "zh-CN": "汉尼拔军"},
+   "faction": "car"
+  },
+  "has": {
+   "name": {"ko": "하스드루발의 군대", "en": "Hasdrubal’s army", "ja": "ハスドルバル軍", "zh-TW": "哈斯德魯巴軍", "zh-CN": "哈斯德鲁巴军"},
+   "faction": "car"
+  },
+  "con": {
+   "name": {"ko": "집정관의 군대", "en": "Consular army", "ja": "執政官の軍", "zh-TW": "執政官軍", "zh-CN": "执政官军"},
+   "faction": "rom"
+  },
+  "sci": {
+   "name": {"ko": "스키피오의 군대", "en": "Scipio’s army", "ja": "スキピオ軍", "zh-TW": "西庇阿軍", "zh-CN": "西庇阿军"},
+   "faction": "rom"
+  }
+ },
+ "places": {
+  "newcarthage": {
+   "name": {"ko": "신카르타고", "en": "New Carthage", "ja": "カルタゴ・ノウァ", "zh-TW": "新迦太基", "zh-CN": "新迦太基"},
+   "ll": [-0.984,37.600],
+   "kind": "city"
+  },
+  "saguntum": {
+   "name": {"ko": "사군툼", "en": "Saguntum", "ja": "サグントゥム", "zh-TW": "薩貢托", "zh-CN": "萨贡托"},
+   "ll": [-0.278,39.676],
+   "kind": "battle"
+  },
+  "emporiae": {
+   "name": {"ko": "엠포리아이", "en": "Emporiae", "ja": "エンポリアエ", "zh-TW": "恩波里翁", "zh-CN": "恩波里翁"},
+   "ll": [3.120,42.134],
+   "kind": "city"
+  },
+  "rhone": {
+   "name": {"ko": "론강 도하 지점", "en": "Rhône crossing", "ja": "ローヌ川の渡河地点", "zh-TW": "隆河渡河點", "zh-CN": "罗讷河渡河点"},
+   "ll": [4.778,44.052],
+   "kind": "pass",
+   "certainty": "estimated",
+   "source": ["polyb", "livius"]
+  },
+  "alps": {
+   "name": {"ko": "알프스 고개(후보지)", "en": "Alpine pass (candidate)", "ja": "アルプスの峠(候補地)", "zh-TW": "阿爾卑斯山口（候選地）", "zh-CN": "阿尔卑斯山口（候选地）"},
+   "ll": [7.066,44.710],
+   "kind": "pass",
+   "certainty": "estimated",
+   "source": ["livius", "debeer"]
+  },
+  "taurini": {
+   "name": {"ko": "타우리니족의 도시", "en": "Town of the Taurini", "ja": "タウリニ族の町", "zh-TW": "陶里尼人城鎮", "zh-CN": "陶里尼人城镇"},
+   "ll": [7.687,45.070],
+   "kind": "city"
+  },
+  "trebia": {
+   "name": {"ko": "트레비아강", "en": "Trebia River", "ja": "トレビア川", "zh-TW": "特雷比亞河", "zh-CN": "特雷比亚河"},
+   "ll": [9.586,45.020],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["polyb"]
+  },
+  "trasimene": {
+   "name": {"ko": "트라시메누스호", "en": "Lake Trasimene", "ja": "トラシメヌス湖", "zh-TW": "特拉西梅諾湖", "zh-CN": "特拉西梅诺湖"},
+   "ll": [12.085,43.205],
+   "kind": "battle"
+  },
+  "cannae": {
+   "name": {"ko": "칸나이", "en": "Cannae", "ja": "カンナエ", "zh-TW": "坎尼", "zh-CN": "坎尼"},
+   "ll": [16.132,41.306],
+   "kind": "battle"
+  },
+  "rome": {
+   "name": {"ko": "로마", "en": "Rome", "ja": "ローマ", "zh-TW": "羅馬", "zh-CN": "罗马"},
+   "ll": [12.484,41.892],
+   "kind": "capital"
+  },
+  "capua": {
+   "name": {"ko": "카푸아", "en": "Capua", "ja": "カプア", "zh-TW": "卡普阿", "zh-CN": "卡普阿"},
+   "ll": [14.256,41.079],
+   "kind": "city"
+  },
+  "tarentum": {
+   "name": {"ko": "타렌툼", "en": "Tarentum", "ja": "タレントゥム", "zh-TW": "塔倫圖姆", "zh-CN": "塔伦图姆"},
+   "ll": [17.240,40.470],
+   "kind": "port"
+  },
+  "tarraco": {
+   "name": {"ko": "타라코", "en": "Tarraco", "ja": "タッラコ", "zh-TW": "塔拉科", "zh-CN": "塔拉科"},
+   "ll": [1.249,41.119],
+   "kind": "port"
+  },
+  "baecula": {
+   "name": {"ko": "바이쿨라", "en": "Baecula", "ja": "バエクラ", "zh-TW": "拜庫拉", "zh-CN": "拜库拉"},
+   "ll": [-3.100,38.030],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["bellon"]
+  },
+  "venusia": {
+   "name": {"ko": "베누시아", "en": "Venusia", "ja": "ウェヌシア", "zh-TW": "維努西亞", "zh-CN": "维努西亚"},
+   "ll": [15.818,40.961],
+   "kind": "city"
+  },
+  "metaurus": {
+   "name": {"ko": "메타우루스강", "en": "Metaurus River", "ja": "メタウルス川", "zh-TW": "梅陶羅河", "zh-CN": "梅陶罗河"},
+   "ll": [12.905,43.742],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["livy"]
+  },
+  "croton": {
+   "name": {"ko": "크로톤", "en": "Croton", "ja": "クロトン", "zh-TW": "克羅頓", "zh-CN": "克罗顿"},
+   "ll": [17.127,39.080],
+   "kind": "port",
+   "anchor": [17.1736,39.1065]
+  },
+  "leptis": {
+   "name": {"ko": "소렙티스", "en": "Leptis Minor", "ja": "レプティス・ミノル", "zh-TW": "小萊普提斯", "zh-CN": "小莱普提斯"},
+   "ll": [10.882,35.676],
+   "kind": "port",
+   "anchor": [10.8993,35.7303]
+  },
+  "hadrumetum": {
+   "name": {"ko": "하드루메툼", "en": "Hadrumetum", "ja": "ハドルメトゥム", "zh-TW": "哈德魯梅圖姆", "zh-CN": "哈德鲁梅图姆"},
+   "ll": [10.638,35.826],
+   "kind": "port"
+  },
+  "lilybaeum": {
+   "name": {"ko": "릴리바이움", "en": "Lilybaeum", "ja": "リリュバエウム", "zh-TW": "利利俾", "zh-CN": "利利俾"},
+   "ll": [12.435,37.801],
+   "kind": "port",
+   "anchor": [12.3794,37.8179]
+  },
+  "utica": {
+   "name": {"ko": "우티카", "en": "Utica", "ja": "ウティカ", "zh-TW": "烏提卡", "zh-CN": "乌提卡"},
+   "ll": [10.062,37.057],
+   "kind": "port",
+   "anchor": [10.2313,37.0456]
+  },
+  "zama": {
+   "name": {"ko": "자마", "en": "Zama", "ja": "ザマ", "zh-TW": "扎馬", "zh-CN": "扎马"},
+   "ll": [8.700,35.700],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["roman", "zamaloc"]
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [-219, -219],
+   "title": {"ko": "사군툼이 무너지다", "en": "The Fall of Saguntum", "ja": "サグントゥム陥落", "zh-TW": "薩貢托陷落", "zh-CN": "萨贡托陷落"},
+   "text": {
+    "ko": "신카르타고를 떠난 한니발이 로마의 우방 사군툼을 여덟 달 동안 에워싸 함락했다.",
+    "en": "Hannibal marched from New Carthage and took Saguntum, a friend of Rome, after an eight-month siege.",
+    "ja": "カルタゴ・ノウァを出たハンニバルは、ローマの友好都市サグントゥムを八か月の包囲の末に落とした。",
+    "zh-TW": "漢尼拔自新迦太基出兵，圍攻羅馬的友邦薩貢托八個月後將其攻下。",
+    "zh-CN": "汉尼拔自新迦太基出兵，围攻罗马的友邦萨贡托八个月后将其攻下。"
+   },
+   "camera": {
+    "center": [-0.631,38.638],
+    "span": 3.63
+   },
+   "pins": [
+    {"place": "newcarthage", "date": {"y": -219}},
+    {"place": "saguntum", "date": {"y": -219}}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "ham", "mode": "land", "from": "newcarthage", "to": "saguntum", "t": [5, 60], "path": [[-0.984,37.600],[-0.631,38.638],[-0.278,39.676]]}
+   ],
+   "figures": [
+    {"label": {"ko": "포위 기간", "en": "Length of the siege", "ja": "包囲の期間", "zh-TW": "圍城時間", "zh-CN": "围城时间"}, "n": 8, "unit": "months", "certainty": "confirmed", "source": ["polyb"]}
+   ]
+  },
+  {
+   "no": 2,
+   "years": [-218, -218],
+   "title": {"ko": "피레네를 넘어 론강으로", "en": "Over the Pyrenees to the Rhône", "ja": "ピレネーを越えローヌ川へ", "zh-TW": "越過庇里牛斯山到隆河", "zh-CN": "越过比利牛斯山到罗讷河"},
+   "text": {
+    "ko": "봄에 신카르타고를 떠난 군대는 에브로강과 피레네산맥을 지나 론강을 건넜다. 코끼리는 뗏목에 태웠다.",
+    "en": "Leaving New Carthage in spring, the army passed the Ebro and the Pyrenees and crossed the Rhône, ferrying the elephants on rafts.",
+    "ja": "春にカルタゴ・ノウァを出た軍はエブロ川とピレネー山脈を越え、ローヌ川を渡った。象は筏に乗せた。",
+    "zh-TW": "春季自新迦太基出發的大軍越過厄波羅河與庇里牛斯山，渡過隆河，戰象以木筏運送。",
+    "zh-CN": "春季自新迦太基出发的大军越过埃布罗河与比利牛斯山，渡过罗讷河，战象用木筏运送。"
+   },
+   "camera": {
+    "center": [1.897,40.826],
+    "span": 11.29
+   },
+   "pins": [
+    {"place": "newcarthage", "date": {"y": -218}},
+    {"place": "emporiae", "date": {"y": -218}},
+    {"place": "rhone", "date": {"y": -218, "m": 9}, "certainty": "estimated", "source": ["polyb"]}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "ham", "mode": "land", "from": "newcarthage", "to": "rhone", "t": [5, 90], "path": [[-0.984,37.600],[-0.631,38.638],[-0.278,39.676],[0.521,40.812],[0.8475,41.0128],[0.927,41.0856],[0.9534,41.1055],[1.0924,41.1452],[1.249,41.119],[3.120,42.134],[2.863,42.463],[3.000,43.184],[4.360,43.837],[4.778,44.052]], "jump": true}
+   ],
+   "figures": [
+    {"label": {"ko": "출발한 보병(폴리비오스)", "en": "Infantry at departure (Polybius)", "ja": "出発時の歩兵(ポリュビオス)", "zh-TW": "出發時的步兵（波利比烏斯）", "zh-CN": "出发时的步兵（波利比乌斯）"}, "n": 90000, "unit": "people", "certainty": "estimated", "source": ["polyb"]},
+    {"label": {"ko": "론강을 건넌 코끼리", "en": "Elephants at the Rhône", "ja": "ローヌ川を渡った象", "zh-TW": "渡過隆河的戰象", "zh-CN": "渡过罗讷河的战象"}, "n": 37, "unit": "elephants", "certainty": "confirmed", "source": ["polyb"]}
+   ]
+  },
+  {
+   "no": 3,
+   "years": [-218, -218],
+   "title": {"ko": "눈 덮인 알프스", "en": "The Alps in the Snow", "ja": "雪のアルプス", "zh-TW": "雪中的阿爾卑斯山", "zh-CN": "雪中的阿尔卑斯山"},
+   "text": {
+    "ko": "산악 부족의 습격과 눈, 무너진 길을 뚫고 보름 만에 알프스를 넘었다. 어느 고개였는지는 지금도 의견이 갈린다.",
+    "en": "Under attack from mountain tribes, through snow and broken paths, the army crossed in fifteen days. Which pass it used is still debated.",
+    "ja": "山の部族の襲撃、雪、崩れた道を抜け、十五日でアルプスを越えた。どの峠かは今も意見が分かれる。",
+    "zh-TW": "大軍頂著山地部族的襲擊、積雪與崩塌的山路，十五天越過阿爾卑斯山。究竟走哪個山口，至今仍有爭論。",
+    "zh-CN": "大军顶着山地部族的袭击、积雪与崩塌的山路，十五天越过阿尔卑斯山。究竟走哪个山口，至今仍有争论。"
+   },
+   "camera": {
+    "center": [6.232,44.620],
+    "span": 3.64
+   },
+   "pins": [
+    {"place": "rhone", "date": {"y": -218, "m": 9}, "certainty": "estimated", "source": ["polyb"]},
+    {"place": "alps", "date": {"y": -218, "m": 10}, "certainty": "estimated", "source": ["polyb", "livius"]},
+    {"place": "taurini", "date": {"y": -218, "m": 11}, "certainty": "estimated", "source": ["polyb"]}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "ham", "mode": "land", "from": "rhone", "to": "taurini", "t": [5, 90], "certainty": "estimated", "source": ["livius", "debeer"], "path": [[4.778,44.052],[4.892,44.933],[5.724,45.188],[6.080,44.560],[7.066,44.710],[7.687,45.070]]}
+   ],
+   "figures": [
+    {"label": {"ko": "알프스를 넘은 날수", "en": "Days spent crossing the Alps", "ja": "アルプス越えの日数", "zh-TW": "翻越阿爾卑斯山的天數", "zh-CN": "翻越阿尔卑斯山的天数"}, "n": 15, "unit": "days", "certainty": "confirmed", "source": ["polyb"]},
+    {"label": {"ko": "이탈리아에 닿은 보병", "en": "Infantry reaching Italy", "ja": "イタリアに着いた歩兵", "zh-TW": "抵達義大利的步兵", "zh-CN": "抵达意大利的步兵"}, "n": 20000, "unit": "people", "certainty": "confirmed", "source": ["polyb"]},
+    {"label": {"ko": "이탈리아에 닿은 기병", "en": "Cavalry reaching Italy", "ja": "イタリアに着いた騎兵", "zh-TW": "抵達義大利的騎兵", "zh-CN": "抵达意大利的骑兵"}, "n": 6000, "unit": "people", "certainty": "confirmed", "source": ["polyb"]}
+   ]
+  },
+  {
+   "no": 4,
+   "years": [-218, -217],
+   "title": {"ko": "트레비아와 안개 낀 호수", "en": "The Trebia and the Lake in the Mist", "ja": "トレビアと霧の湖", "zh-TW": "特雷比亞河與霧中之湖", "zh-CN": "特雷比亚河与雾中之湖"},
+   "text": {
+    "ko": "겨울의 트레비아강에서 이긴 한니발은 이듬해 여름, 안개 낀 트라시메누스 호숫가에 군대를 숨겼다가 플라미니우스의 군대를 덮쳤다.",
+    "en": "After winning at the wintry Trebia, Hannibal hid his army along misty Lake Trasimene the next summer and fell upon Flaminius.",
+    "ja": "冬のトレビア川で勝ったハンニバルは、翌年の夏、霧のトラシメヌス湖畔に兵を伏せてフラミニウスの軍を襲った。",
+    "zh-TW": "漢尼拔在嚴冬的特雷比亞河獲勝，翌年夏天又在霧中的特拉西梅諾湖畔設伏，突襲弗拉米尼烏斯的軍隊。",
+    "zh-CN": "汉尼拔在严冬的特雷比亚河获胜，翌年夏天又在雾中的特拉西梅诺湖畔设伏，突袭弗拉米尼乌斯的军队。"
+   },
+   "camera": {
+    "center": [10.164,43.506],
+    "span": 6.19
+   },
+   "pins": [
+    {"place": "trebia", "date": {"y": -218, "m": 12}},
+    {"place": "trasimene", "date": {"y": -217, "m": 6}}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "ham", "mode": "land", "from": "taurini", "to": "trebia", "t": [5, 35], "path": [[7.687,45.070],[8.793,45.120],[9.586,45.020]]},
+    {"id": "r4-2", "unit": "ham", "mode": "land", "from": "trebia", "to": "trasimene", "t": [45, 90], "certainty": "estimated", "source": ["polyb"], "path": [[9.586,45.020],[10.330,44.800],[11.250,43.930],[11.500,43.500],[12.085,43.205]]},
+    {"id": "r4-3", "unit": "con", "mode": "land", "from": "rome", "to": "trasimene", "t": [45, 80], "path": [[12.484,41.892],[12.640,42.560],[11.882,43.463],[12.085,43.205]]}
+   ],
+   "figures": [
+    {"label": {"ko": "트라시메누스에서 죽은 로마군", "en": "Roman dead at Trasimene", "ja": "トラシメヌスのローマ軍戦死者", "zh-TW": "特拉西梅諾湖戰役的羅馬陣亡者", "zh-CN": "特拉西梅诺湖战役的罗马阵亡者"}, "n": 15000, "unit": "people", "certainty": "estimated", "source": ["polyb", "livy"]}
+   ]
+  },
+  {
+   "no": 5,
+   "years": [-217, -216],
+   "title": {"ko": "칸나이의 포위", "en": "The Encirclement at Cannae", "ja": "カンナエの包囲", "zh-TW": "坎尼的合圍", "zh-CN": "坎尼的合围"},
+   "text": {
+    "ko": "8월 2일, 가운데를 일부러 물린 한니발의 전열이 수가 더 많은 로마군을 양옆과 뒤에서 감쌌다.",
+    "en": "On 2 August, Hannibal’s line gave way in the centre on purpose, then closed around a larger Roman army from both flanks and the rear.",
+    "ja": "八月二日、中央をわざと退かせたハンニバルの戦列が、数で勝るローマ軍を両翼と背後から包んだ。",
+    "zh-TW": "8月2日，漢尼拔的戰線故意讓中央後退，再從兩翼與後方包圍人數更多的羅馬軍。",
+    "zh-CN": "8月2日，汉尼拔的战线故意让中央后退，再从两翼与后方包围人数更多的罗马军。"
+   },
+   "camera": {
+    "center": [14.109,42.142],
+    "span": 5.06
+   },
+   "pins": [
+    {"place": "trasimene", "date": {"y": -217, "m": 6}},
+    {"place": "cannae", "date": {"y": -216, "m": 8, "d": 2}}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "ham", "mode": "land", "from": "trasimene", "to": "cannae", "t": [5, 60], "path": [[12.085,43.205],[13.600,42.900],[14.100,42.300],[14.920,41.690],[16.132,41.306]]},
+    {"id": "r5-2", "unit": "con", "mode": "land", "from": "rome", "to": "cannae", "t": [30, 75], "path": [[12.484,41.892],[14.256,41.079],[15.060,41.130],[16.132,41.306]], "jump": true}
+   ],
+   "figures": [
+    {"label": {"ko": "로마군 병력", "en": "Roman strength", "ja": "ローマ軍の兵力", "zh-TW": "羅馬軍兵力", "zh-CN": "罗马军兵力"}, "n": 86000, "unit": "people", "certainty": "estimated", "source": ["polyb", "roman"]},
+    {"label": {"ko": "죽은 로마군(현대 추정)", "en": "Roman dead (modern estimates)", "ja": "ローマ軍の戦死者(現代の推定)", "zh-TW": "羅馬軍陣亡者（現代估計）", "zh-CN": "罗马军阵亡者（现代估计）"}, "n": 45000, "max": 55000, "unit": "people", "certainty": "estimated", "source": ["roman"]}
+   ]
+  },
+  {
+   "no": 6,
+   "years": [-212, -211],
+   "title": {"ko": "로마 성벽 앞에 서다", "en": "Before the Walls of Rome", "ja": "ローマの城壁の前に", "zh-TW": "兵臨羅馬城下", "zh-CN": "兵临罗马城下"},
+   "text": {
+    "ko": "타렌툼을 얻은 한니발은 포위된 카푸아를 구하려 로마 가까이 진을 쳤지만, 로마군은 카푸아를 놓지 않았다.",
+    "en": "Having won Tarentum, Hannibal camped close to Rome to draw the legions off besieged Capua. They did not let go.",
+    "ja": "タレントゥムを得たハンニバルは、包囲されたカプアを救うためローマの近くに陣を張った。だがローマ軍はカプアの囲みを解かなかった。",
+    "zh-TW": "取得塔倫圖姆的漢尼拔為解卡普阿之圍，紮營於羅馬近郊，但羅馬軍並未撤圍。",
+    "zh-CN": "取得塔伦图姆的汉尼拔为解卡普阿之围，扎营于罗马近郊，但罗马军并未撤围。"
+   },
+   "camera": {
+    "center": [14.907,41.178],
+    "span": 6.06
+   },
+   "pins": [
+    {"place": "tarentum", "date": {"y": -212}},
+    {"place": "capua", "date": {"y": -211}},
+    {"place": "rome", "date": {"y": -211}}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "ham", "mode": "land", "from": "cannae", "to": "tarentum", "t": [5, 25], "path": [[16.132,41.306],[16.5091,41.0183],[17.1235,40.6859],[17.3249,40.4945],[17.3149,40.4744],[17.2645,40.4643],[17.240,40.470]]},
+    {"id": "r6-2", "unit": "ham", "mode": "land", "from": "tarentum", "to": "capua", "t": [30, 55], "path": [[17.240,40.470],[17.3179,40.4697],[17.3309,40.4957],[17.0311,40.587],[16.9789,40.6261],[16.9659,40.6391],[15.806,40.640],[14.256,41.079]]},
+    {"id": "r6-3", "unit": "ham", "mode": "land", "from": "capua", "to": "rome", "t": [60, 90], "path": [[14.256,41.079],[13.820,41.490],[12.484,41.892]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 7,
+   "years": [-209, -207],
+   "title": {"ko": "두 형제, 만나지 못한 길", "en": "Two Brothers Kept Apart", "ja": "会えなかった兄弟", "zh-TW": "未能會師的兄弟", "zh-CN": "未能会师的兄弟"},
+   "text": {
+    "ko": "스키피오가 신카르타고를 빼앗은 뒤, 하스드루발은 알프스를 넘어 형에게 가려 했다. 집정관 네로가 먼저 달려와 메타우루스강에서 길을 막았다.",
+    "en": "After Scipio seized New Carthage, Hasdrubal crossed the Alps to join his brother. The consul Nero raced north and barred the way at the Metaurus.",
+    "ja": "スキピオがカルタゴ・ノウァを奪った後、ハスドルバルはアルプスを越えて兄のもとへ向かった。執政官ネロが駆けつけ、メタウルス川で道をふさいだ。",
+    "zh-TW": "西庇阿奪取新迦太基後，哈斯德魯巴越過阿爾卑斯山欲與兄長會合，執政官尼祿搶先北上，在梅陶羅河截住去路。",
+    "zh-CN": "西庇阿夺取新迦太基后，哈斯德鲁巴越过阿尔卑斯山欲与兄长会合，执政官尼禄抢先北上，在梅陶罗河截住去路。"
+   },
+   "camera": {
+    "center": [6.059,41.394],
+    "span": 24.4
+   },
+   "pins": [
+    {"place": "newcarthage", "date": {"y": -209}},
+    {"place": "baecula", "date": {"y": -208}},
+    {"place": "metaurus", "date": {"y": -207, "m": 6}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "sci", "mode": "land", "from": "tarraco", "to": "newcarthage", "t": [0, 25], "path": [[1.249,41.119],[1.1123,41.1452],[1.0792,41.1452],[0.9667,41.1121],[0.521,40.812],[-0.278,39.676],[-0.631,38.638],[-0.984,37.600]]},
+    {"id": "r7-2", "unit": "has", "mode": "land", "from": "baecula", "to": "metaurus", "t": [25, 85], "certainty": "estimated", "source": ["livy", "bellon"], "path": [[-3.100,38.030],[-3.400,39.215],[-3.700,40.400],[-2.850,41.800],[-2.000,43.200],[-1.470,43.400],[-0.015,43.500],[1.440,43.600],[3.120,43.850],[4.800,44.100],[5.724,45.188],[7.687,45.070],[8.6935,45.035],[9.700,45.000],[11.000,44.525],[12.300,44.050],[12.905,43.742]]},
+    {"id": "r7-3", "unit": "con", "mode": "land", "from": "venusia", "to": "metaurus", "t": [60, 85], "path": [[15.818,40.961],[14.900,41.690],[14.228,42.2821],[14.1126,42.3718],[13.9075,42.5897],[13.8563,42.6538],[13.7922,42.7948],[13.700,43.100],[12.905,43.742]], "jump": true}
+   ],
+   "figures": [
+    {"label": {"ko": "네로가 이끈 병력", "en": "Troops led north by Nero", "ja": "ネロが率いた兵", "zh-TW": "尼祿率領的兵力", "zh-CN": "尼禄率领的兵力"}, "n": 7000, "unit": "people", "certainty": "estimated", "source": ["livy"]}
+   ]
+  },
+  {
+   "no": 8,
+   "years": [-204, -202],
+   "title": {"ko": "자마에서 만난 두 장군", "en": "Two Generals at Zama", "ja": "ザマで会った二人の将軍", "zh-TW": "兩位將軍在扎馬相會", "zh-CN": "两位将军在扎马相会"},
+   "text": {
+    "ko": "스키피오가 아프리카에 상륙하자 한니발은 이탈리아를 떠나 돌아왔다. 두 사람은 자마에서 맞섰고, 로마와 누미디아 기병이 뒤를 쳤다.",
+    "en": "When Scipio landed in Africa, Hannibal was called home from Italy. They met at Zama, where Roman and Numidian cavalry struck from behind.",
+    "ja": "スキピオがアフリカに上陸すると、ハンニバルはイタリアから呼び戻された。二人はザマで戦い、ローマとヌミディアの騎兵が背後を突いた。",
+    "zh-TW": "西庇阿登陸非洲後，漢尼拔奉召自義大利返國。兩軍在扎馬交戰，羅馬與努米底亞騎兵自後方突擊。",
+    "zh-CN": "西庇阿登陆非洲后，汉尼拔奉召自意大利回国。两军在扎马交战，罗马与努米底亚骑兵自后方突击。"
+   },
+   "camera": {
+    "center": [12.976,37.391],
+    "span": 10.69
+   },
+   "pins": [
+    {"place": "utica", "date": {"y": -204}},
+    {"place": "croton", "date": {"y": -203}},
+    {"place": "hadrumetum", "date": {"y": -203}},
+    {"place": "zama", "date": {"y": -202, "m": 10}, "certainty": "estimated", "source": ["zamadate"]}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "sci", "mode": "sea", "from": "lilybaeum", "to": "utica", "t": [0, 25], "path": [[12.3794,37.8179],[11.3054,37.4318],[10.2313,37.0456]], "jump": true},
+    {"id": "r8-2", "unit": "ham", "mode": "sea", "from": "croton", "to": "leptis", "t": [25, 50], "certainty": "estimated", "source": ["livy"], "path": [[17.1736,39.1065],[17.2128,39.0243],[17.2128,38.9851],[17.252,38.9459],[17.0952,38.7498],[15.8403,37.4557],[15.409,37.0244],[15.409,36.9852],[15.1737,36.593],[13.7489,36.3054],[12.3241,36.0179],[10.8993,35.7303]], "jump": true},
+    {"id": "r8-3", "unit": "ham", "mode": "land", "from": "leptis", "to": "zama", "t": [55, 85], "certainty": "estimated", "source": ["zamaloc"], "path": [[10.882,35.676],[10.830,35.684],[10.818,35.684],[10.814,35.684],[10.678,35.764],[10.646,35.808],[10.638,35.826],[8.700,35.700]]},
+    {"id": "r8-4", "unit": "sci", "mode": "land", "from": "utica", "to": "zama", "t": [55, 85], "certainty": "estimated", "source": ["zamaloc"], "path": [[10.062,37.057],[9.180,36.730],[8.700,35.700]]}
+   ],
+   "figures": [
+    {"label": {"ko": "자마에 나온 코끼리", "en": "Elephants at Zama", "ja": "ザマの象", "zh-TW": "扎馬的戰象", "zh-CN": "扎马的战象"}, "n": 80, "unit": "elephants", "certainty": "estimated", "source": ["polyb"]}
+   ]
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "코끼리는 거의 모두 알프스에서 죽었다.", "en": "Almost all the elephants died in the Alps.", "ja": "象のほとんどはアルプスで死んだ。", "zh-TW": "戰象幾乎都死在阿爾卑斯山。", "zh-CN": "战象几乎都死在阿尔卑斯山。"}, "adopted": {"ko": "폴리비오스는 알프스에서 잃은 코끼리 수를 적지 않았다. 코끼리는 트레비아 전투에 나왔고, 한 마리만 남고 죽은 것은 그 뒤의 추위 때문이라고 적었다.", "en": "Polybius gives no count of elephants lost in the Alps. They fought at the Trebia, and he blames the cold that followed for the loss of all but one.", "ja": "ポリュビオスはアルプスで失った象の数を記していない。象はトレビアの戦いに出ており、一頭を残して死んだのはその後の寒さのためとする。", "zh-TW": "波利比烏斯並未記載在阿爾卑斯山損失的戰象數。戰象參加了特雷比亞河之戰，他把僅存一頭歸因於戰後的嚴寒。", "zh-CN": "波利比乌斯并未记载在阿尔卑斯山损失的战象数。战象参加了特雷比亚河之战，他把仅存一头归因于战后的严寒。"}, "certainty": "confirmed", "source": ["polyb", "livius"]},
+  {"claim": {"ko": "한니발이 넘은 고개는 밝혀졌다.", "en": "The pass Hannibal used has been identified.", "ja": "ハンニバルが越えた峠は特定されている。", "zh-TW": "漢尼拔翻越的山口已經確定。", "zh-CN": "汉尼拔翻越的山口已经确定。"}, "adopted": {"ko": "클라피에, 몽스니, 트라베르세트 등 후보가 여럿이고 확정되지 않았다. 지도의 길은 후보 가운데 하나(트라베르세트)다.", "en": "Clapier, Mont Cenis, Traversette and others remain candidates. The map draws one of them, the Traversette.", "ja": "クラピエ、モン・スニ、トラヴェルセットなど候補が複数あり、確定していない。地図の道はその一つ(トラヴェルセット)である。", "zh-TW": "克拉皮耶、塞尼山、特拉韋塞特等候選地尚無定論。地圖所繪為其中之一（特拉韋塞特）。", "zh-CN": "克拉皮耶、塞尼山、特拉韦塞特等候选地尚无定论。地图所绘为其中之一（特拉韦塞特）。"}, "certainty": "estimated", "source": ["livius", "debeer"]},
+  {"claim": {"ko": "기원전 211년 한니발이 로마를 포위했다.", "en": "Hannibal besieged Rome in 211 BC.", "ja": "紀元前211年、ハンニバルはローマを包囲した。", "zh-TW": "西元前211年漢尼拔圍攻羅馬城。", "zh-CN": "公元前211年汉尼拔围攻罗马城。"}, "adopted": {"ko": "카푸아의 포위를 풀려고 로마 가까이 진을 쳤을 뿐, 성을 포위하지 않고 물러났다.", "en": "He camped near the city to relieve Capua and withdrew without laying siege.", "ja": "カプアの包囲を解かせるため近くに陣を張っただけで、城を囲まずに退いた。", "zh-TW": "他只是為解卡普阿之圍而紮營近郊，未圍城便撤離。", "zh-CN": "他只是为解卡普阿之围而扎营近郊，未围城便撤离。"}, "certainty": "confirmed", "source": ["polyb", "livy"]},
+  {"claim": {"ko": "자마 전투의 날짜(10월 19일)와 장소는 확실하다.", "en": "The date (19 October) and site of Zama are certain.", "ja": "ザマの戦いの日付(十月十九日)と場所は確実である。", "zh-TW": "扎馬之戰的日期（10月19日）與地點確切無疑。", "zh-CN": "扎马之战的日期（10月19日）与地点确切无疑。"}, "adopted": {"ko": "둘 다 추정이다. 리비우스는 나라가라 근처라고 적었고, 고대 기록에 날짜가 없다. 지도는 로마 제국 지도와 같은 좌표를 쓴다.", "en": "Both are estimates. Livy places the battle near Naraggara and no ancient text gives a date. The map uses the same point as the Roman Empire map.", "ja": "どちらも推定である。リウィウスはナラッガラ付近とし、古代の記録に日付はない。地図はローマ帝国の地図と同じ座標を使う。", "zh-TW": "兩者皆為推定。李維記為納拉加拉附近，古代文獻未載日期。本圖採用與羅馬帝國地圖相同的座標。", "zh-CN": "两者皆为推定。李维记为纳拉加拉附近，古代文献未载日期。本图采用与罗马帝国地图相同的坐标。"}, "certainty": "estimated", "source": ["zamadate", "zamaloc", "roman"]}
+ ],
+ "sources": [
+  {"id": "polyb", "cite": "Polybius, Histories 3.17, 3.35, 3.42, 3.50–56, 3.60, 3.74, 3.79, 3.84, 3.113–117, 9.3–7, 15.9–16", "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/home.html", "checked": "reference"},
+  {"id": "livy", "cite": "Livy, Ab urbe condita 21–22, 26.7–11, 27.43–51, 30.19–35", "checked": "reference"},
+  {"id": "livius", "cite": "Livius.org, Hannibal in the Alps", "url": "https://www.livius.org/articles/person/hannibal-3-barca/hannibal-in-the-alps", "checked": "web"},
+  {"id": "debeer", "cite": "G. de Beer, Hannibal (1969); W. C. Mahaney et al., Archaeometry (2016) — Traversette 가설", "checked": "reference"},
+  {"id": "bellon", "cite": "J. P. Bellón et al., Baecula 발굴 보고(2015)", "checked": "reference"},
+  {"id": "roman", "cite": "우산노트 로마 제국 지도 2장면(칸나이·자마)", "url": "https://usannote.com/roman-empire-map.html", "checked": "repo"},
+  {"id": "zamaloc", "cite": "Zama (Tunisia) — 리비우스의 나라가라 기록과 위치 논쟁", "url": "https://wikiwand.com/en/articles/Zama_Regia", "checked": "web"},
+  {"id": "zamadate", "cite": "Deseret News, This week in history: Zama — 날짜와 위치가 확실하지 않다는 설명", "url": "https://www.deseret.com/2015/10/21/20574884/this-week-in-history-scipio-defeats-hannibal-at-zama/", "checked": "web"}
+ ]
+}
