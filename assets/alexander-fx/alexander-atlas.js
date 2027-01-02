@@ -9,8 +9,11 @@
 var GL=window.WebGL2RenderingContext; if(!GL) return; GL=GL.prototype;
 var ME=document.currentScript.src, B=ME.replace(/[^\/]*$/,''), V=(ME.match(/\?v=[^&]+/)||[''])[0], UNIT=15, im=null, ctx=new WeakMap(), patched=new WeakSet(), prog=new WeakMap();
 var A1='o=vec4((k*uLit+gw)*al,al);}', A2='o=vec4(gy(k*uLit,0.),1);}';
-var FN='uniform sampler2D uAlx;uniform float uAlxK;vec3 alxRock(vec3 k,vec2 L,vec3 P,float sl){if(uAlxK<.01)return k;float alt=length(uE)-1.,pp=alt*uTan.y/max(uHf.y,1.)*57.2958,lv=log2(pp*620.),b=fract(lv);float s0=exp2(-floor(lv));vec2 q=vec2(L.x*.84,-L.y);'+
- 'vec3 a=mix(texture(uAlx,q*s0+.37).rgb,texture(uAlx,q*s0*.5+.11).rgb,b),c=texture(uAlx,q*s0*.21+.63).rgb;vec2 n=(a.xy*2.-1.)*.72+(c.xy*2.-1.)*.42;float ao=a.z*.62+c.z*.38,st=.30+1.35*smoothstep(.02,.42,abs(sl-1.));'+
+var FN='uniform sampler2D uAlx;uniform float uAlxK;'+
+ /* 결의 단계마다 자리를 땅에 못 박고 네 단계를 부드러운 창으로 겹친다: 확대해도 같은 바위가 같은 자리에 남는다 */
+ 'vec3 alxAt(vec2 q,float lv){float b=fract(lv),i0=floor(lv);vec3 r=vec3(0);float w=0.;for(int k=0;k<4;k++){float i=i0+float(k),x=sin((float(k)+1.-b)*.785398);x*=x;r+=x*texture(uAlx,q*exp2(-i)*1.+fract(i*vec2(.618034,.754878))).rgb;w+=x;}return r/w;}'+
+ 'vec3 alxRock(vec3 k,vec2 L,vec3 P,float sl){if(uAlxK<.01)return k;float alt=length(uE)-1.,pp=alt*uTan.y/max(uHf.y,1.)*57.2958;'+
+ 'vec3 a=alxAt(vec2(L.x*.84,-L.y),log2(pp*620.));vec2 n=(a.xy*2.-1.)*1.20;float ao=clamp(.5+(a.z-.5)*1.35,0.,1.),st=.30+1.35*smoothstep(.02,.42,abs(sl-1.));'+
  'float d=dot(n,normalize(vec2(-.72,.70)));float f=clamp(1.+d*st*uAlxK,.34,2.1)*mix(1.,mix(.58,1.26,ao),clamp(.45+.5*st,0.,1.)*uAlxK);k*=f*mix(vec3(1.),mix(vec3(.90,.97,1.09),vec3(1.10,1.01,.88),clamp(ao*.75+d*.5,0.,1.)),.75*uAlxK);'+
  'vec3 V=normalize(uE-P);float nv=max(dot(P,V),0.),rg=1.-ao*.55;k+=vec3(.95,.70,.44)*pow(max(d,0.),3.)*(1.-rg)*st*.055*uAlxK;k+=vec3(1.,.74,.46)*pow(max(sl-1.12,0.),1.6)*.022*uAlxK*smoothstep(-.1,.6,dot(P,uS));'+
  'float far=max(distance(P,uE)/alt-1.,0.),hz=1.-exp(-far*far*1.1);return mix(k,vec3(.040,.056,.078)+vec3(.030,.018,.006)*pow(max(dot(-V,uS)*.5+.5,0.),4.),hz*.42*uAlxK);}\n';

@@ -1,0 +1,480 @@
+{
+  "generated_at": "2027-01-01T16:23:04+00:00",
+  "state": "BLOCKED",
+  "packages": [
+    {
+      "name": "sample_ready",
+      "state": "READY",
+      "rows": [
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "해상도",
+          "state": "READY",
+          "value": "1920x1080",
+          "rule": "1920x1080 또는 2560x1440 또는 3840x2160"
+        },
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "fps",
+          "state": "READY",
+          "value": "30",
+          "rule": "30 또는 60"
+        },
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "영상 코덱",
+          "state": "READY",
+          "value": "h264 yuv420p",
+          "rule": "h264 yuv420p"
+        },
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "오디오",
+          "state": "READY",
+          "value": "aac 48000 Hz 2ch",
+          "rule": "aac 48000 Hz 2ch"
+        },
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "LUFS",
+          "state": "READY",
+          "value": "-14.1",
+          "rule": "-14 ±0.5"
+        },
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "TP",
+          "state": "READY",
+          "value": "-13.7 dBTP",
+          "rule": "-1.5 dBTP 이하"
+        },
+        {
+          "group": "자막",
+          "item": "en",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "ko",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "ja",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "zh-TW",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "zh-CN",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "es",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "fr",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "de",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "pt",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "hi",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "id",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "vi",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "th",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "ar",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "ru",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "it",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "tr",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "nl",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "pl",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "언어 수",
+          "state": "READY",
+          "value": "19/19",
+          "rule": "19개 언어 모두 통과"
+        },
+        {
+          "group": "제목·설명 EN",
+          "item": "제목",
+          "state": "READY",
+          "value": "69자: Sample Title for the Upload Checker: Roman Empire Map in Eight Scenes",
+          "rule": "60~100자"
+        },
+        {
+          "group": "제목·설명 EN",
+          "item": "설명",
+          "state": "READY",
+          "value": "92자 92바이트",
+          "rule": "5,000자·바이트 이하"
+        },
+        {
+          "group": "제목·설명 EN",
+          "item": "링크",
+          "state": "READY",
+          "value": "https://usannote.com/roman-empire-map.html",
+          "rule": "https://usannote.com 주소 1개 이상"
+        },
+        {
+          "group": "제목·설명 KO",
+          "item": "제목",
+          "state": "READY",
+          "value": "63자: 업로드 검사기를 시험하기 위한 예시 제목입니다: 로마 제국 지도를 여덟 장면으로 따라가며 처음부터 끝까지 살펴보기",
+          "rule": "60~100자"
+        },
+        {
+          "group": "제목·설명 KO",
+          "item": "설명",
+          "state": "READY",
+          "value": "69자 105바이트",
+          "rule": "5,000자·바이트 이하"
+        },
+        {
+          "group": "제목·설명 KO",
+          "item": "링크",
+          "state": "READY",
+          "value": "https://usannote.com/roman-empire-map.html",
+          "rule": "https://usannote.com 주소 1개 이상"
+        },
+        {
+          "group": "썸네일",
+          "item": "thumb-sample-en-1280x720.jpg",
+          "state": "READY",
+          "value": "jpg 1280x720 0.05 MB",
+          "rule": "1280x720, 2 MB 이하"
+        }
+      ]
+    },
+    {
+      "name": "sample_blocked",
+      "state": "BLOCKED",
+      "rows": [
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "해상도",
+          "state": "BLOCKED",
+          "value": "1280x720",
+          "rule": "1920x1080 또는 2560x1440 또는 3840x2160"
+        },
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "fps",
+          "state": "READY",
+          "value": "30",
+          "rule": "30 또는 60"
+        },
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "영상 코덱",
+          "state": "READY",
+          "value": "h264 yuv420p",
+          "rule": "h264 yuv420p"
+        },
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "오디오",
+          "state": "READY",
+          "value": "aac 48000 Hz 2ch",
+          "rule": "aac 48000 Hz 2ch"
+        },
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "LUFS",
+          "state": "BLOCKED",
+          "value": "-5.1",
+          "rule": "-14 ±0.5"
+        },
+        {
+          "group": "영상 sample-en-1080p30.mp4",
+          "item": "TP",
+          "state": "READY",
+          "value": "-4.8 dBTP",
+          "rule": "-1.5 dBTP 이하"
+        },
+        {
+          "group": "자막",
+          "item": "en",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "ko",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "ja",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "zh-TW",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "zh-CN",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "es",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "fr",
+          "state": "BLOCKED",
+          "value": "en 파일과 글이 똑같음; 3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "de",
+          "state": "BLOCKED",
+          "value": "첫 시작이 다른 언어와 +1.50초 다름; 마지막 끝이 다른 언어와 +1.50초 다름; 3개, 00:00:01,900 → 00:00:10,700",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "pt",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "hi",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "id",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "vi",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "th",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "ar",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "ru",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "it",
+          "state": "BLOCKED",
+          "value": "앞 자막과 겹침 1건(2번); 3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "tr",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "nl",
+          "state": "READY",
+          "value": "3개, 00:00:00,400 → 00:00:09,200",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "pl",
+          "state": "BLOCKED",
+          "value": "파일 없음",
+          "rule": "형식·순서·겹침·길이·언어 오류 0"
+        },
+        {
+          "group": "자막",
+          "item": "언어 수",
+          "state": "BLOCKED",
+          "value": "15/19",
+          "rule": "19개 언어 모두 통과"
+        },
+        {
+          "group": "제목·설명 EN",
+          "item": "제목",
+          "state": "BLOCKED",
+          "value": "12자: Roman Empire",
+          "rule": "60~100자"
+        },
+        {
+          "group": "제목·설명 EN",
+          "item": "설명",
+          "state": "READY",
+          "value": "42자 42바이트",
+          "rule": "5,000자·바이트 이하"
+        },
+        {
+          "group": "제목·설명 EN",
+          "item": "링크",
+          "state": "BLOCKED",
+          "value": "사이트에 없는 쪽: https://usannote.com/no-such-map.html",
+          "rule": "저장소에 있는 쪽(최신 main 기준)"
+        },
+        {
+          "group": "제목·설명 KO",
+          "item": "제목",
+          "state": "READY",
+          "value": "63자: 업로드 검사기를 시험하기 위한 예시 제목입니다: 로마 제국 지도를 여덟 장면으로 따라가며 처음부터 끝까지 살펴보기",
+          "rule": "60~100자"
+        },
+        {
+          "group": "제목·설명 KO",
+          "item": "설명",
+          "state": "READY",
+          "value": "16자 20바이트",
+          "rule": "5,000자·바이트 이하"
+        },
+        {
+          "group": "제목·설명 KO",
+          "item": "링크",
+          "state": "BLOCKED",
+          "value": "https:// 가 빠져 있음",
+          "rule": "https://usannote.com 주소 1개 이상"
+        },
+        {
+          "group": "썸네일",
+          "item": "thumb-sample-en-1280x720.jpg",
+          "state": "BLOCKED",
+          "value": "크기 다름; jpg 1920x1080 0.09 MB",
+          "rule": "1280x720, 2 MB 이하"
+        }
+      ]
+    }
+  ]
+}
