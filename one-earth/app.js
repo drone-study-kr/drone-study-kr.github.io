@@ -1,0 +1,184 @@
+/* One Earth 박물관 · 자료, 카테고리 ↔ 나라 탐색, 카드, 이름표, 5개국어
+   항목의 글과 좌표는 data/ 에서만 읽는다(뜻은 SCHEMA.md, 만드는 것은 tools/build_items.py). 이 파일에는 화면 문구만 적는다
+   탐색은 두 길이다
+     카테고리 → 나라   위의 칩을 고르면 그 카테고리의 핀과 모형만 남고, 나라마다 몇 점인지 나라 목록에 나온다. 나라를 누르면 그 나라의 그 카테고리 항목을 본다
+     나라 → 카테고리   지구본에서 나라를 누르면 그 나라의 모든 항목이 카테고리별로 나온다. 창 안의 칩으로 좁혀 본다
+   주소: ?lang= · ?cat=battle · ?country=IT · ?item=colosseum · ?gfx=ultra|std|eco · ?clean=1(촬영 화면) · ?perf=1(그리는 횟수) · ?lod=0|1(모형 단계 고정) */
+(function () {
+  'use strict';
+  var w = window, d = document, root = d.documentElement, $ = function (i) { return d.getElementById(i); }, QS = new URLSearchParams(location.search), CLEAN = QS.get('clean') === '1', PERF = QS.get('perf') === '1', calm = matchMedia('(prefers-reduced-motion:reduce)').matches, LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { } return null; }
+  function norm(x) { x = String(x || '').replace(/_/g, '-').toLowerCase(); if (/^zh/.test(x)) return /tw|hk|mo|hant/.test(x) ? 'zh-TW' : 'zh-CN'; x = x.slice(0, 2); return LANGS.indexOf(x) >= 0 ? x : ''; }
+  var lang = norm(QS.get('lang')) || norm(store('usan_lang')) || norm(navigator.language) || 'en', li = LANGS.indexOf(lang); root.lang = lang; if (CLEAN) root.classList.add('clean');
+
+  /* ───── 화면 글 ───── */
+  var TX = {
+    title: ['One Earth 박물관', 'One Earth Museum', 'One Earth ミュージアム', 'One Earth 博物館', 'One Earth 博物馆'],
+    sub: ['{n}점 · 나라와 바다 {k}곳', '{n} entries in {k} places', '{n}件・{k}の国と海', '{n} 件 · {k} 個國家與海域', '{n} 件 · {k} 个国家与海域'],
+    lands: ['나라별로 보기', 'By country', '国から見る', '依國家瀏覽', '按国家浏览'], cats: ['카테고리', 'Categories', 'カテゴリー', '類別', '类别'],
+    home: ['우산노트 홈으로', 'Back to Usan Note', 'Usan Note のホームへ', '回到 Usan Note 首頁', '返回 Usan Note 首页'], close: ['닫기', 'Close', '閉じる', '關閉', '关闭'], prev: ['이전 항목', 'Previous', '前の項目', '上一項', '上一项'], next: ['다음 항목', 'Next', '次の項目', '下一項', '下一项'], menu: ['메뉴 열기', 'Open the menu', 'メニューを開く', '開啟選單', '打开菜单'],
+    count: ['{n}점', '{n} entries', '{n}件', '{n} 件', '{n} 件'], one: ['1점', '1 entry', '1件', '1 件', '1 件'], none: ['아직 이 나라의 항목이 없습니다.', 'There are no entries for this country yet.', 'この国の項目はまだありません。', '目前還沒有這個國家的項目。', '目前还没有这个国家的项目。'], near: ['이 근처', 'Around here', 'この付近', '這附近', '这附近'],
+    work: ['작품 열기', 'Open the work', '作品を開く', '開啟作品', '打开作品'], src: ['자료 보기', 'View source', '資料を見る', '查看資料', '查看资料'], all: ['{c} 전체', 'All of {c}', '{c}のすべて', '{c}全部', '{c}全部'],
+    model: ['3D 모형', '3D model', '3Dモデル', '3D 模型', '3D 模型'],
+    exact: ['확인된 자리', 'confirmed site', '確認された場所', '已確認的位置', '已确认的位置'], approx: ['도시나 해역의 대표 자리', 'representative point for the area', '都市や海域の代表地点', '城市或海域的代表位置', '城市或海域的代表位置'], inferred: ['전승이나 연구로 추정한 자리', 'estimated from tradition or research', '伝承や研究による推定地', '依傳說或研究推定的位置', '依传说或研究推定的位置'],
+    hintM: ['끌어서 돌리고, 두 손가락으로 확대합니다. 나라나 모형을 눌러 보세요', 'Drag to turn, pinch to zoom. Tap a country or a model', 'ドラッグで回し、ピンチで拡大。国や模型をタップしてください', '拖曳旋轉，雙指縮放。點選國家或模型', '拖动旋转，双指缩放。点选国家或模型'], hintPC: ['끌어서 돌리고, 휠로 확대합니다. 나라나 모형을 눌러 보세요', 'Drag to turn, scroll to zoom. Click a country or a model', 'ドラッグで回し、ホイールで拡大。国や模型をクリックしてください', '拖曳旋轉，滾輪縮放。點選國家或模型', '拖动旋转，滚轮缩放。点选国家或模型'],
+    scene: ['3D 지구본. 방향키로 돌리고 + 와 - 로 확대합니다. 모든 항목은 나라 목록에서도 열 수 있습니다', '3D globe. Use the arrow keys to turn and + or - to zoom. Every entry can also be opened from the country list', '3D地球儀。矢印キーで回し、+ と - で拡大します。すべての項目は国の一覧からも開けます', '3D 地球儀。用方向鍵旋轉，按 + 或 - 縮放。所有項目也可從國家清單開啟', '3D 地球仪。用方向键旋转，按 + 或 - 缩放。所有项目也可从国家列表打开'],
+    gfx: ['그래픽', 'Graphics', '画質', '畫質', '画质'], auto: ['자동', 'Auto', '自動', '自動', '自动'], ultra: ['울트라', 'Ultra', 'ウルトラ', '極致', '极致'], std: ['표준', 'Standard', '標準', '標準', '标准'], eco: ['절약', 'Saver', '省電力', '省電', '省电'], lang: ['언어', 'Language', '言語', '語言', '语言'], pins: ['핀의 뜻', 'What the pins mean', 'ピンの意味', '圖釘的意義', '图钉的含义'], solid: ['확인된 자리, 대표 자리', 'Confirmed or representative point', '確認された場所・代表地点', '已確認或代表位置', '已确认或代表位置'], hollow: ['추정한 자리', 'Estimated point', '推定地', '推定位置', '推定位置'], whole: ['지구 전체 보기', 'See the whole globe', '地球全体を見る', '檢視整個地球', '查看整个地球'], full: ['전체화면', 'Full screen', '全画面', '全螢幕', '全屏'],
+    border: ['국경은 지금의 나라 기준이며 Natural Earth 자료입니다.', 'Borders show present-day countries (Natural Earth).', '国境は現在の国を示します(Natural Earth)。', '國界以現今國家為準（Natural Earth）。', '国界以现今国家为准（Natural Earth）。'],
+    nogl: ['이 기기에서는 3D 지구본을 그릴 수 없어 나라 목록을 보여 드립니다.', 'This device cannot draw the 3D globe, so here is the list of countries.', 'この端末では3D地球儀を表示できないため、国の一覧を表示します。', '此裝置無法顯示 3D 地球儀，以下為國家清單。', '此设备无法显示 3D 地球仪，以下为国家列表。'], fail: ['자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.', 'The data could not be loaded. Please refresh in a moment.', 'データを読み込めませんでした。少し待って再読み込みしてください。', '無法載入資料，請稍後重新整理。', '无法加载资料，请稍后刷新。']
+  };
+  function t(k, o) { var s = TX[k][li]; if (o) for (var n in o) s = s.replace('{' + n + '}', o[n]); return s; }
+  function cnt(n) { return n === 1 ? t('one') : t('count', { n: n }); }
+  /* 카테고리 여섯. 색은 작품 분류(theme-map.json)의 여섯 색을 어두운 바탕에서 읽히게 밝힌 것 */
+  var CATS = [['heritage', '#E3B24A', ['유적/건축', 'Sites', '遺跡・建築', '遺跡・建築', '遗迹·建筑']], ['art', '#B79BDD', ['그림/미술', 'Art', '絵画・美術', '繪畫・美術', '绘画·美术']], ['literature', '#7FB0E6', ['문학', 'Literature', '文学', '文學', '文学']], ['battle', '#E4796C', ['전투', 'Battles', '戦い', '戰役', '战役']], ['science', '#55BFC4', ['과학', 'Science', '科学', '科學', '科学']], ['exploration', '#79C08B', ['탐험', 'Exploration', '探検', '探險', '探险']]].map(function (c) { return { id: c[0], color: c[1], n: c[2] }; }), ALL = { id: '', color: '#f0e6cf', n: ['전체', 'All', 'すべて', '全部', '全部'] }, CAT = {}; CATS.forEach(function (c) { CAT[c.id] = c; });
+  var SPECIAL = { XZ: ['바다', 'At sea', '海', '海域', '海域'], XJ: ['예루살렘', 'Jerusalem', 'エルサレム', '耶路撒冷', '耶路撒冷'] }, ORDER = ['colosseum', 'giza', 'geunjeong', 'moby-dick', 'angkor', 'machu', 'taihe', 'notredame', 'nautilus', 'petra', 'parthenon', 'greatwall'];
+
+  var items = [], by = {}, LAND = {}, text = {}, V = '?v=1';
+  function get(f) { return fetch('data/' + f + V).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }); }
+  function need(i) { return text[i] ? Promise.resolve() : get('text-' + LANGS[i] + '.json').then(function (x) { text[i] = x; }); }
+  function T4(x) { return text[li][x.id]; } function land(c) { return (SPECIAL[c] || LAND[c].n)[li]; }
+  function short(x) { var s = T4(x)[0].split(' — '); return x.m === 'nautilus' ? { ko: '노틸러스호', en: 'Nautilus', ja: 'ノーチラス号', 'zh-TW': '鸚鵡螺號', 'zh-CN': '鹦鹉螺号' }[lang] : x.m ? s[0] : x.category === 'literature' ? s[1] || s[0] : s[0]; }
+  function inLand(x, c) { return x.country === c || (x.also || []).indexOf(c) >= 0; }
+
+  Promise.all([get('items.json'), get('countries.json'), get('world.json'), need(li)]).then(function (a) { items = a[0].items; items.forEach(function (x, i) { x.i = i; by[x.id] = x; }); LAND = a[1]; start(a[2]); }).catch(function (e) { $('fail').hidden = false; $('fail').firstElementChild.textContent = t('fail'); root.classList.add('ready'); console.warn('one-earth: ' + (e.stack || e)); });
+
+  function start(world) {
+    var coarse = matchMedia('(pointer:coarse)').matches, mobile = coarse || Math.min(innerWidth, innerHeight) < 500, GF = { ultra: 3, std: 2, eco: 1 }, gfx = GF[QS.get('gfx')] ? QS.get('gfx') : 'auto', tier = GF[gfx] || (mobile ? 2 : 3), canvas = $('gl'), G = null, M = null, hud = null, pan = null;
+    var S = { cat: CAT[QS.get('cat')] ? QS.get('cat') : '', land: null, sub: '', near: null, item: null, list: [] };   /* land: 연 나라, sub: 창 안의 칩, near: 한곳에 모인 항목, item: 연 카드, list: 이전 · 다음이 도는 차례 */
+    try { G = w.OE_GLOBE({ canvas: canvas, world: world, mobile: mobile, calm: calm, free: free }); } catch (e) { console.warn('one-earth webgl: ' + e.message); }
+    chips(); wire(); words();
+    if (!G) { root.classList.add('nogl'); $('fail').hidden = false; $('fail').firstElementChild.textContent = t('nogl'); gear(); sign(); root.classList.add('ready'); deep(); return; }
+
+    M = w.OE_MODELS({ globe: G, mobile: mobile, calm: calm, tier: function () { return tier; }, items: ORDER.map(function (m) { var x = items.filter(function (q) { return q.m === m; })[0]; return { id: m, lat: x.lat, lon: x.lon }; }) }); M.show = function (m) { return shown(by[m]); };
+    G.setPins(items.map(function (x) { return { lat: x.lat, lon: x.lon, color: CAT[x.category].color, hollow: x.certainty === 'inferred' }; })); items.forEach(function (x) { x.v = G.xyz(x.lon, x.lat); });
+    resize(); G.pose.lon = li === 1 ? 24 : 104; G.pose.lat = li === 1 ? 30 : 24; G.pose.d = G.home(); G.place(); filter(); input(); gear(); sign(); addEventListener('resize', resize); new ResizeObserver(resize).observe(canvas); M.start();
+    w.OE = { items: items, by: by, G: G, M: M, S: S, open: openItem, land: openLand, cat: setCat, close: closeAll, lang: setLang, idle: function () { return !G.flying() && G.up && M.ready === 12; }, labels: function () { return pool.filter(function (e) { return !e.hidden; }); } };
+    var last = 0, avg = 16, n = 0, slow = 0; function loop(now) { requestAnimationFrame(loop); if (d.hidden) { last = now; return; } var raw = last ? now - last : 16; last = now; var drew = G.frame(Math.min(.1, raw / 1000), function (C) { M.place(C); }, spin()); if (drew) { labels(now); if (PERF) perf(now, raw); if (raw < 500) { avg += (raw - avg) * .06; if (++n > 90 && gfx === 'auto' && tier > 1) { if (avg > 36) { if (++slow > 45) { tier--; slow = 0; n = 0; avg = 16; resize(true); } } else slow = 0; } } } else avg += (16 - avg) * .02; }
+    requestAnimationFrame(loop); G.ready.then(function () { requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('ready'); deep(); if (!CLEAN && !S.item && !S.land) setTimeout(function () { say(t(coarse ? 'hintM' : 'hintPC'), 7000); }, 900); }); }); }).catch(function (e) { $('fail').hidden = false; $('fail').firstElementChild.textContent = t('fail'); root.classList.add('ready'); console.warn('one-earth: ' + e.message); });
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); }); canvas.addEventListener('webglcontextrestored', function () { location.reload(); });
+
+    /* ───── 지금 보일 항목 ───── 나라를 열면 그 나라의 것만, 아니면 고른 카테고리만 */
+    function match(x) { return S.land ? inLand(x, S.land) && (!S.sub || x.category === S.sub) : !S.cat || x.category === S.cat; }
+    function shown(x) { return x.vis; }
+    function filter() {
+      items.forEach(function (x) { x.vis = match(x) || x === S.item; }); if (!G) return; pinVis = ''; var c = {}, m = 0; items.forEach(function (x) { if (S.cat && x.category === S.cat) { c[x.country] = (c[x.country] || 0) + 1; m = Math.max(m, c[x.country]); } });
+      if (S.cat) { for (var k in c) c[k] = .35 + .65 * Math.sqrt(c[k] / m); G.tint(c, CAT[S.cat].color); } else G.tint(null); G.select(S.land || null); cells = null; G.touch();
+    }
+    var pinVis = ''; /* 모형이 서 있는 자리에는 핀을 겹쳐 세우지 않는다 */
+    function pinsNow() { var k = M.items.map(function (e) { return e.want; }).join('') + (S.item ? S.item.id : ''); if (k === pinVis) return; pinVis = k; var on = {}; M.items.forEach(function (e) { on[e.id] = e.want; }); G.showPins(function (i) { var x = items[i]; return x.vis && !(x.m && on[x.m]); }); G.pinSel(S.item && !(S.item.m && on[S.item.m]) ? S.item.i : -1); }
+
+    /* ───── 칩과 나라 목록 ───── */
+    function el(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
+    function chip(c, n, on, f) { var b = el('button', 'chip'); b.type = 'button'; b.style.setProperty('--c', c.color); b.setAttribute('aria-pressed', String(on)); b.appendChild(el('i')); b.appendChild(el('span', '', c.n[li])); b.appendChild(el('small', '', n)); b.onclick = f; return b; }
+    function chips() {
+      var n = $('cats'), at = n.scrollLeft; n.textContent = ''; [ALL].concat(CATS).forEach(function (c) { var k = c.id ? items.filter(function (x) { return x.category === c.id; }).length : items.length; n.appendChild(chip(c, k, S.cat === c.id, function () { setCat(c.id); })); }); n.scrollLeft = at; lands();
+    }
+    function tally(f) { var o = {}; items.forEach(function (x) { if (f && !f(x)) return; [x.country].concat(x.also || []).forEach(function (c) { o[c] = (o[c] || 0) + 1; }); }); return o; }
+    function lands() {
+      var L = $('landL'), o = tally(function (x) { return !S.cat || x.category === S.cat; }), col = new Intl.Collator(lang); L.textContent = ''; Object.keys(o).sort(function (a, b) { return o[b] - o[a] || col.compare(land(a), land(b)); }).forEach(function (c) { var b = el('button', 'land'); b.type = 'button'; b.dataset.c = c; b.setAttribute('aria-pressed', String(S.land === c)); b.appendChild(el('span', '', land(c))); b.appendChild(el('small', '', o[c])); b.onclick = function () { openLand(c, S.cat); }; L.appendChild(b); });
+    }
+    function setCat(c) { S.cat = c; if (S.item) shut('card'); if (S.land || S.near) { S.land = S.near = null; shut('sheet'); } chips(); var on = $('cats').querySelector('[aria-pressed=true]'); if (on) $('cats').scrollTo({ left: on.offsetLeft - ($('cats').clientWidth - on.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); filter(); seat(); if (G && (G.pose.d < .9 || G.pose.head)) G.fly({ d: G.home(), pitch: 0, head: 0 }); url(); }
+
+    /* ───── 나라 창 ───── */
+    function openLand(c, sub) { S.land = c; S.sub = sub || ''; S.near = null; if (S.item) shut('card'); sheet(); flyLand(c); url(); }
+    function openNear(L) { S.near = L; S.land = null; S.sub = ''; if (S.item) shut('card'); sheet(); }
+    function sheetItems() { return S.near || items.filter(function (x) { return inLand(x, S.land); }); }
+    function sheet() {
+      var all = sheetItems(), L = S.sub ? all.filter(function (x) { return x.category === S.sub; }) : all, f = $('sF'), b = $('sL'); $('sT').textContent = S.near ? t('near') : land(S.land); $('sS').textContent = all.length ? cnt(all.length) : '';
+      f.textContent = ''; var cs = CATS.filter(function (c) { return all.some(function (x) { return x.category === c.id; }); }); f.hidden = cs.length < 2; if (cs.length > 1) [ALL].concat(cs).forEach(function (c) { f.appendChild(chip(c, c.id ? all.filter(function (x) { return x.category === c.id; }).length : all.length, S.sub === c.id, function () { S.sub = c.id; sheet(); $('sF').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); })); });
+      b.textContent = ''; if (!L.length) b.appendChild(el('p', '', t('none'))); S.list = []; CATS.forEach(function (c) { var q = L.filter(function (x) { return x.category === c.id; }); if (!q.length) return; q.sort(function (x, y) { return !!y.m - !!x.m || x.year - y.year; }); var h = el('h3'); h.style.setProperty('--c', c.color); h.style.setProperty('--a', c.color); h.appendChild(el('i')); h.appendChild(d.createTextNode(c.n[li] + ' ' + q.length)); b.appendChild(h); var u = el('ul'); q.forEach(function (x) { S.list.push(x); var l = el('li'), a = el('button', 'it' + (x.m ? ' im' : '')), z = T4(x), m = el('div'); a.type = 'button'; if (x.m) { var im = new Image(); im.alt = ''; im.loading = 'lazy'; im.src = '../museum-lobby/img/ex-' + x.m + '.webp'; a.appendChild(im); } m.appendChild(el('b', '', z[0])); m.appendChild(el('span', '', [z[1], z[2]].filter(Boolean).join(' · '))); a.appendChild(m); if (x.m) a.appendChild(el('em', '', t('model'))); a.onclick = function () { openItem(x.id, true); }; l.appendChild(a); u.appendChild(l); }); b.appendChild(u); });
+      $('sheet').hidden = false; b.scrollTop = 0; if (!S.near) lands(); var on = $('landL').querySelector('[aria-pressed=true]'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); filter(); seat();
+    }
+    function flyLand(c) {
+      if (!G) return; var L = items.filter(function (x) { return inLand(x, c); }), e = SPECIAL[c] ? null : G.extent(c); if (c === 'XZ') { G.fly({ d: G.home() }); return; } if (!e && !L.length) return; if (!e) { G.fly({ lon: L[0].lon, lat: L[0].lat, d: .3 }); return; }
+      var F = free(), sz = G.size(), frac = Math.min(F.w / sz[1], F.h / sz[1]), ang = Math.max(e.w * (F.h / F.w > 1 ? 1 : .8), e.h) * Math.PI / 180, x = Math.min(1.5, Math.max(.16, ang / (2 * Math.tan(G.FOV * Math.PI / 360) * frac * .8))); G.fly({ lon: e.lon, lat: e.lat, d: x });
+    }
+
+    /* ───── 항목 카드 ───── */
+    function openItem(id, keep) { var x = by[id] || items.filter(function (q) { return q.m === id; })[0]; if (!x) return; if (!keep && !(S.land && inLand(x, S.land)) && !(S.near && S.near.indexOf(x) >= 0)) { S.land = S.near = null; S.list = []; } if (S.list.indexOf(x) < 0) S.list = x.m ? ORDER.map(function (m) { return items.filter(function (q) { return q.m === m; })[0]; }) : items.filter(function (q) { return match(q) && q.category === x.category; }); S.item = x; $('sheet').hidden = true; card(); filter(); seat(); flyItem(x); url(); }
+    function card() {
+      var x = S.item; if (!x) return; var z = T4(x), c = CAT[x.category], e = $('card'); e.style.setProperty('--c', c.color); e.style.setProperty('--a', c.color); $('cK').lastElementChild.textContent = c.n[li] + (x.m && w.USN_NOTE ? ' · ' + w.USN_NOTE.text('film') : ''); $('cT').textContent = z[0]; $('cY').textContent = [z[1], z[2]].filter(Boolean).join(' · '); $('cD').textContent = z[3]; var im = $('cI'); im.hidden = !x.m; if (x.m) im.src = '../museum-lobby/img/ex-' + x.m + '.webp';
+      $('cG').lastElementChild.textContent = Math.abs(x.lat).toFixed(2) + '°' + (x.lat < 0 ? 'S' : 'N') + ' ' + Math.abs(x.lon).toFixed(2) + '°' + (x.lon < 0 ? 'W' : 'E') + ' · ' + t(x.certainty); $('cC').textContent = t('all', { c: land(x.country) }); var a = $('cO'), ext = /^https/.test(x.source); a.hidden = !x.h && !ext; if (x.h) { a.href = '../' + x.h + (x.h.indexOf('?') < 0 ? '?' : '&') + 'lang=' + lang; a.removeAttribute('target'); a.removeAttribute('rel'); a.textContent = t('work'); } else if (ext) { a.href = x.source; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = t('src'); }
+      e.hidden = false; $('cB').scrollTop = 0; $('cP').hidden = $('cN').hidden = S.list.length < 2;
+    }
+    function flyItem(x) { if (!G) return; M.sel = x.m || null; G.foot(x.lon, x.lat, x.m ? M.radius() : 0); if (x.m) { var F = free(), sz = G.size(), f = Math.min(F.h * 1.0, F.w * .92) / sz[1]; G.fly({ lon: x.lon, lat: x.lat, d: Math.min(.42, M.radius() * 1.16 / (Math.tan(G.FOV * Math.PI / 360) * f)), pitch: 58, head: 0 }); } else G.fly({ lon: x.lon, lat: x.lat, d: Math.min(G.pose.d, .42) }); }
+    function step(n) { if (!S.item || S.list.length < 2) return; var i = S.list.indexOf(S.item); openItem(S.list[(i + n + S.list.length) % S.list.length].id, true); }
+    /* 닫기: 카드를 닫으면 나라 창으로, 나라 창을 닫으면 지구본으로 */
+    function shut(which) { if (which === 'card') { $('card').hidden = true; S.item = null; if (G) { M.sel = null; G.foot(0, 0, 0); } } else $('sheet').hidden = true; }
+    function closeCard() { if (!S.item) return; var was = S.item; shut('card'); if (S.land || S.near) sheet(); else { filter(); seat(); } if (G && was.m) G.fly({ d: Math.max(.6, G.pose.d * 3), head: 0 }); url(); canvas.focus({ preventScroll: true }); }
+    function closeSheet() { if ($('sheet').hidden) return; shut('sheet'); S.land = S.near = null; lands(); filter(); seat(); url(); canvas.focus({ preventScroll: true }); }
+    function closeAll() { if (S.item) { shut('card'); } if (S.land || S.near) { shut('sheet'); S.land = S.near = null; } lands(); filter(); seat(); url(); }
+    function wire() {
+      $('cX').onclick = closeCard; $('sX').onclick = closeSheet; $('cP').onclick = function () { step(-1); }; $('cN').onclick = function () { step(1); }; $('cC').onclick = function () { openLand(S.item.country, ''); };
+      addEventListener('keydown', function (e) { if (e.key !== 'Escape' || e.defaultPrevented) return; if (!$('card').hidden) { closeCard(); e.stopPropagation(); } else if (!$('sheet').hidden) { closeSheet(); e.stopPropagation(); } });
+    }
+
+    /* ───── 카드가 가리지 않는 자리 ───── 지구본을 그 한가운데로 민다 */
+    function free() {
+      var W = canvas.clientWidth || innerWidth, H = canvas.clientHeight || innerHeight, top = $('cats').getBoundingClientRect().bottom || 92, e = !$('card').hidden ? $('card') : !$('sheet').hidden ? $('sheet') : null, wide = W >= 900 && H > 520, l = wide ? 232 : 0, r = W, b = wide || H <= 520 ? H - 8 : H - 92; if (CLEAN) { top = 0; l = 0; b = H; }
+      if (e) { var q = e.getBoundingClientRect(); if (q.width > W * .7) b = Math.min(b, q.top); else r = q.left; } return { w: Math.max(120, r - l), h: Math.max(110, b - top), x: (l + r) / 2, y: (top + b) / 2, l: l, r: r, t: top, b: b };
+    }
+    function seat(now) { root.classList.toggle('paned', !$('card').hidden || !$('sheet').hidden); if (!G) return; var f = free(), s = G.size(); G.shift(s[0] / 2 - f.x, s[1] / 2 - f.y - (S.item && S.item.m ? Math.min(f.h * .1, 46) : 0), now); cells = null; }
+    function resize(f) { var W = canvas.clientWidth || innerWidth, H = canvas.clientHeight || innerHeight; if (G && (f === true || W !== resize.w || H !== resize.h)) { var far = !S.item && !S.land && resize.w; resize.w = W; resize.h = H; G.resize(W, H, Math.min(devicePixelRatio || 1, [0, 1, 1.25, 1.5][tier])); seat(true); if (far && G.pose.d > 1.4) G.pose.d = G.home(); if (S.item) flyItem(S.item); } var u = d.querySelector('.usn-wm'); if (u) u.style.fontSize = (W >= 900 ? 15 : 13) + 'px'; }
+
+    /* ───── 이름표 ───── 모형 이름 → 나라(멀 때) 또는 항목(가까울 때) 차례로, 서로와 단추를 비켜 세운다 */
+    var pool = [], cells = null, cx = d.createElement('canvas').getContext('2d'), wide = {}, tickL = 0, tags = [];
+    function width(s, z) { var k = z + lang + s; return wide[k] || (cx.font = '600 ' + z + 'px ' + getComputedStyle(d.body).fontFamily, wide[k] = Math.ceil(cx.measureText(s).width)); }
+    function walls() { var L = []; ['#top #home', '#ttl', '#cats', '#lands', '.usn-gear-b', '.usn-find-b', '.usn-gear.is-open', '.usn-wm', '#hint', '.pane:not([hidden])'].forEach(function (s) { d.querySelectorAll(s).forEach(function (e) { if (e.hidden || getComputedStyle(e).visibility === 'hidden') return; var r = e.getBoundingClientRect(); if (r.width) L.push([r.left - 4, r.top - 4, r.right + 4, r.bottom + 4]); }); }); return L; }
+    function free4(r, L) { for (var i = 0; i < L.length; i++) if (r[0] < L[i][2] && r[2] > L[i][0] && r[1] < L[i][3] && r[3] > L[i][1]) return false; return r[0] >= 4 && r[1] >= 4 && r[2] <= resize.w - 4 && r[3] <= resize.h - 4; }
+    function cluster(D) {   /* 화면에서 34화소 안에 모인 핀은 하나로 묶는다 */
+      var L = [], on = {}; M.items.forEach(function (e) { on[e.id] = e.want; }); items.forEach(function (x) { if (!x.vis || x === S.item || x.m && on[x.m] || G.horizon(x.v) < .14) return; var p = G.project(x.v); if (p[0] < -20 || p[1] < 0 || p[0] > resize.w + 20 || p[1] > resize.h) return; var c = null; for (var i = 0; i < L.length; i++) if (Math.hypot(L[i].x - p[0], L[i].y - p[1]) < 34) { c = L[i]; break; } if (c) c.l.push(x); else L.push({ x: p[0], y: p[1], l: [x] }); }); L.sort(function (a, b) { return b.l.length - a.l.length || a.l[0].i - b.l[0].i; }); return L;
+    }
+    function labels(now) {
+      pinsNow(); if (CLEAN && !S.item && !M.ready) return; var moving = G.flying() || dragging; if (moving && now - tickL < 90 && tags.length) { tags.forEach(put); return; } tickL = now; var B = walls(), D = G.pose.d, out = [], cap = mobile ? 14 : 26; M.boxes.forEach(function (b) { if (b.s > 20) B.push([b.x - b.s * .42, b.y - b.s * .52, b.x + b.s * .42, b.y + b.s * .26]); });
+      function seatOne(o, spots) { for (var i = 0; i < spots.length; i++) { var x = o.ax + spots[i][0], y = o.ay + spots[i][1], r = [x - 2, y - 2, x + o.w + 2, y + o.h + 2]; if (free4(r, B)) { o.dx = spots[i][0]; o.dy = spots[i][1]; B.push(r); out.push(o); return true; } } return false; }
+      M.boxes.forEach(function (b) { var x = by[b.id] || items.filter(function (q) { return q.m === b.id; })[0]; if (b.sel || b.s < 26) return; var s = short(x), W = width(s, 12.5) + 16; seatOne({ k: 'm' + b.id, cls: 'lb m', s: s, n: '', w: W, h: 24, v: x.v, ax: b.x, ay: b.y, f: function () { openItem(x.id); } }, [[-W / 2, b.s * .3], [-W / 2, -b.s * .62 - 24], [b.s * .46, -12], [-b.s * .46 - W, -12], [b.s * .2, b.s * .34], [-b.s * .2 - W, b.s * .34], [b.s * .2, -b.s * .6 - 24], [-b.s * .2 - W, -b.s * .6 - 24]]); });
+      if (D > 1.05 && !S.land) {
+        var o = tally(function (x) { return x.vis; }); Object.keys(o).filter(function (c) { return !SPECIAL[c] && LAND[c].ll; }).sort(function (a, b) { return o[b] - o[a]; }).forEach(function (c) { if (out.length >= cap) return; var q = LAND[c]; q.v = q.v || G.xyz(q.ll[0], q.ll[1]); if (G.horizon(q.v) < .3) return; var p = G.project(q.v), s = land(c), n = String(o[c]), W = width(s, 13) + width(n, 11.5) + 23; seatOne({ k: 'c' + c, cls: 'lb c', s: s, n: n, w: W, h: 26, v: q.v, ax: p[0], ay: p[1], f: function () { openLand(c, S.cat); } }, [[-W / 2, -13], [-W / 2, 12], [-W / 2, -38]].concat(o[c] > 29 ? [[14, -13], [-W - 14, -13], [16, 12], [-W - 16, 12]] : []) /* 옆으로 비켜 서면 이웃 나라의 이름처럼 보이므로 항목이 많은 나라만 */); });
+      } else {
+        cells = cluster(D); cells.forEach(function (c) { if (out.length >= (orbit() ? 7 : cap)) return; var x = c.l[0], s = short(x), n = c.l.length > 1 ? '+' + (c.l.length - 1) : ''; if (s.length > (li === 1 ? 30 : 17)) s = s.slice(0, li === 1 ? 28 : 16).trim() + '…'; var W = width(s, 12.5) + (n ? width(n, 11.5) + 5 : 0) + 16; seatOne({ k: 'i' + x.id, cls: 'lb', s: s, n: n, w: W, h: 24, v: x.v, ax: c.x, ay: c.y, f: function () { hitCluster(c); } }, [[9, -12], [-W - 9, -12], [-W / 2, 9], [-W / 2, -33]]); });
+      }
+      tags = out; out.forEach(function (o, i) { var e = pool[i]; if (!e) { e = el('div'); e.appendChild(el('span')); e.appendChild(el('small')); $('labels').appendChild(e); pool.push(e); } if (e.k !== o.k + lang + o.n) { e.k = o.k + lang + o.n; e.className = o.cls; e.firstChild.textContent = o.s; e.lastChild.textContent = o.n; e.lastChild.hidden = !o.n; } e.style.width = o.w + 'px'; e.hidden = false; put(o, i); }); for (var i = out.length; i < pool.length; i++) pool[i].hidden = true;
+      function put(o, i) { var p = G.project(o.v), e = pool[i]; if (o.k[0] === 'm' && !moving) p = [o.ax, o.ay]; e.style.transform = 'translate(' + Math.round(p[0] + o.dx) + 'px,' + Math.round(p[1] + o.dy) + 'px)'; }
+    }
+    function put(o, i) { var p = G.project(o.v); pool[i].style.transform = 'translate(' + Math.round(p[0] + o.dx) + 'px,' + Math.round(p[1] + o.dy) + 'px)'; if (G.horizon(o.v) < .1) pool[i].hidden = true; }
+    function hitCluster(c) { if (c.l.length === 1) { openItem(c.l[0].id); return; } var a = 0; c.l.forEach(function (x) { a = Math.max(a, x.v.distanceTo(c.l[0].v)); }); if (a > G.pose.d * .02 && G.pose.d > .2 && a > .006) { var v = c.l.reduce(function (s, x) { return s.add(x.v); }, c.l[0].v.clone().multiplyScalar(0)).normalize(); G.fly({ lat: Math.asin(v.y) * 180 / Math.PI, lon: Math.atan2(-v.z, v.x) * 180 / Math.PI, d: Math.max(.14, Math.min(G.pose.d * .42, a * 5)) }); return; } openNear(c.l); }
+
+    /* ───── 손과 마우스 ───── 모형 카드를 연 동안에는 모형을 가운데 두고 돌린다 */
+    var dragging = false, vel = { x: 0, y: 0 }, lastMove = 0; function orbit() { return !!(S.item && S.item.m); }
+    function turn(dx, dy) { var C = G.pose, H = resize.h; if (orbit()) { C.head -= dx * .32; C.pitch = Math.max(8, Math.min(80, C.pitch + dy * -.22)); } else { var k = 2 * Math.tan(G.FOV * Math.PI / 360) / H * Math.min(C.d, 2.2) * 57.3, h = C.head * Math.PI / 180, ex = -dx * Math.cos(h) + dy * Math.sin(h), ny = dy * Math.cos(h) + dx * Math.sin(h); C.lon += ex * k / Math.max(.25, Math.cos(C.lat * Math.PI / 180)); C.lat = Math.max(-82, Math.min(82, C.lat + ny * k / Math.max(.5, Math.cos(C.pitch * Math.PI / 180)))); } G.touch(); }
+    function zoom(f, x, y) { var C = G.pose, max = G.home(.72), min = orbit() ? M.radius() * 2.3 : .11, g = !orbit() && x !== undefined && f < 1 ? G.ground(x, y) : null, d0 = C.d; C.d = Math.max(min, Math.min(max, C.d * f)); if (g) { var k = 1 - C.d / d0; C.lon += G.ease.wrap(g.lon - C.lon) * k; C.lat += (g.lat - C.lat) * k; } if (!orbit()) { C.pitch = G.autoPitch(C.d); if (C.d > 1.3) C.head *= .8; } G.touch(); }
+    function spin() { if (dragging || Math.abs(vel.x) + Math.abs(vel.y) < .15) return false; turn(vel.x, vel.y); vel.x *= .93; vel.y *= .93; return true; }
+    function input() {
+      var P = {}, pinch = 0; function ids() { return Object.keys(P); } function two() { var a = ids().map(function (k) { return P[k]; }); return { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 }; }
+      canvas.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' && e.button > 0) return; G.stop(); vel.x = vel.y = 0; P[e.pointerId] = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now(), m: ids().length > 0 }; if (ids().length === 2) { pinch = two(); ids().forEach(function (k) { P[k].m = true; }); } try { canvas.setPointerCapture(e.pointerId); } catch (x) { } });
+      canvas.addEventListener('pointermove', function (e) { var p = P[e.pointerId]; if (!p) { if (e.pointerType === 'mouse') canvas.classList.toggle('hit', !!(tagAt(e.clientX, e.clientY) || M.hit(e.clientX, e.clientY) || pinAt(e.clientX, e.clientY, 11))); return; } var dx = e.clientX - p.x, dy = e.clientY - p.y; if (!p.m && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) > (e.pointerType === 'touch' ? 8 : 4)) { p.m = true; canvas.classList.add('drag'); hideSay(); } p.x = e.clientX; p.y = e.clientY; if (ids().length === 2) { var q = two(); zoom(pinch.d / Math.max(20, q.d), q.x, q.y); turn((q.x - pinch.x) , (q.y - pinch.y)); pinch = q; dragging = true; return; } if (p.m) { dragging = true; turn(dx, dy); var now = performance.now(), k = Math.min(1, 16 / Math.max(4, now - lastMove)); vel.x = vel.x * .5 + dx * k * .5; vel.y = vel.y * .5 + dy * k * .5; lastMove = now; } });
+      function up(e) { var p = P[e.pointerId]; if (!p) return; delete P[e.pointerId]; canvas.classList.remove('drag'); if (!ids().length) { dragging = false; if (calm || performance.now() - lastMove > 60) vel.x = vel.y = 0; G.touch(); } if (e.type === 'pointerup' && !p.m && performance.now() - p.t < 700) tap(e.clientX, e.clientY); }
+      canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('wheel', function (e) { e.preventDefault(); G.stop(); hideSay(); zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaMode ? e.deltaY * 30 : e.deltaY)) * .0032), e.clientX, e.clientY); }, { passive: false });
+      addEventListener('keydown', function (e) { if (e.ctrlKey || e.metaKey || e.altKey) return; var a = d.activeElement, c = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (a && a !== canvas && a !== d.body) return; if (c) { G.stop(); turn(c[0] * 34, c[1] * 34); e.preventDefault(); } else if (e.key === '+' || e.key === '=') zoom(.8); else if (e.key === '-') zoom(1.25); });
+    }
+    function pinAt(x, y, r) { var b = null, m = r; items.forEach(function (q) { if (!q.vis || G.horizon(q.v) < .1) return; var p = G.project(q.v), e = Math.hypot(p[0] - x, p[1] - y); if (e < m) { m = e; b = q; } }); return b; }
+    /* 누르기: 모형 → 핀 → 나라. 멀리서는 핀이 촘촘하므로 나라가 먼저다 */
+    function tagAt(x, y) { for (var i = 0; i < tags.length; i++) { var o = tags[i], p = G.project(o.v); if (o.k[0] === 'm') p = [o.ax, o.ay]; if (!pool[i].hidden && x > p[0] + o.dx - 3 && x < p[0] + o.dx + o.w + 3 && y > p[1] + o.dy - 6 && y < p[1] + o.dy + o.h + 6) return o; } return null; }
+    function tap(x, y) { hideSay(); var g0 = tagAt(x, y); if (g0) { g0.f(); return; } var m = M.hit(x, y); if (m) { if (M.sel !== m) openItem(items.filter(function (q) { return q.m === m; })[0].id); return; } var q = G.pose.d < 1.05 || S.land ? pinAt(x, y, coarse ? 22 : 13) : null; if (q) { var c = (cells || cluster()).filter(function (k) { return k.l.indexOf(q) >= 0; })[0]; hitCluster(c || { l: [q] }); return; } var g = G.country(x, y); if (g) { if (g !== S.land || S.item) openLand(g, ''); return; } if (S.item) closeCard(); else if (S.land || S.near) closeSheet(); }
+
+    /* ───── 글과 언어 ───── */
+    function words() {
+      d.title = t('title') + ' — ' + (li ? 'Usan Note' : '우산노트'); $('h1').textContent = t('title'); $('sub').textContent = t('sub', { n: items.length, k: Object.keys(tally()).length }); $('home').title = t('home'); $('home').setAttribute('aria-label', t('home')); $('cats').setAttribute('aria-label', t('cats')); $('landH').textContent = t('lands'); canvas.setAttribute('aria-label', t('scene')); [['cX', 'close'], ['sX', 'close'], ['cP', 'prev'], ['cN', 'next']].forEach(function (a) { $(a[0]).title = t(a[1]); $(a[0]).setAttribute('aria-label', t(a[1])); });
+    }
+    function setLang(l) { var i = LANGS.indexOf(l); return need(i).then(function () { lang = l; li = i; root.lang = l; store('usan_lang', l); wide = {}; words(); chips(); panel(); if (!$('sheet').hidden) sheet(); if (S.item) card(); seat(); url(); if (G) G.touch(); }); }
+    function url() { var q = new URLSearchParams(location.search), o = { lang: lang, cat: S.cat, country: S.land, item: S.item && S.item.id }; for (var k in o) if (o[k]) q.set(k, o[k]); else q.delete(k); try { history.replaceState(history.state, '', location.pathname + '?' + q + location.hash); } catch (e) { } }
+    function deep() { var i = QS.get('item'), c = (QS.get('country') || '').toUpperCase(); if (c && (LAND[c] || SPECIAL[c])) openLand(c, S.cat); if (i) openItem(i); }
+    var sayT = 0; function say(s, ms) { if (CLEAN || !$('card').hidden || !$('sheet').hidden) return; var h = $('hint'); h.textContent = s; h.hidden = false; h.classList.remove('out'); clearTimeout(sayT); sayT = setTimeout(hideSay, ms); G.touch(); } function hideSay() { var h = $('hint'); if (h.hidden || h.classList.contains('out')) return; h.classList.add('out'); clearTimeout(sayT); sayT = setTimeout(function () { h.hidden = true; G.touch(); }, 420); }
+
+    /* ───── ⚙ 패널(공용 USN_GEAR) ───── */
+    function gear() { if (CLEAN || !w.USN_GEAR || pan) return; pan = el('div', 'oe-pan'); panel(); hud = w.USN_GEAR({ host: d.body, panel: pan, outside: true, find: true }); hud.show(); }
+    function panel() {
+      if (!pan) return; pan.textContent = ''; function go(k, f) { var b = el('button', 'oe-go', t(k)); b.type = 'button'; b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'); b.onclick = function () { if (hud) hud.fold(); f(); }; pan.appendChild(b); } function row(k) { var r = el('div', 'oe-row'); r.appendChild(el('b', '', t(k))); pan.appendChild(r); return r; } function seg(r, L) { var s = el('div', 'oe-seg'); L.forEach(function (q) { var b = el('button', '', q[0]); b.type = 'button'; b.setAttribute('aria-pressed', String(q[1])); if (q[3]) b.lang = q[3]; b.onclick = q[2]; s.appendChild(b); }); r.appendChild(s); }
+      if (G) { go('whole', function () { closeAll(); G.fly({ d: G.home(), pitch: 0, head: 0 }); }); if (d.fullscreenEnabled) go('full', function () { if (d.fullscreenElement) d.exitFullscreen(); else root.requestFullscreen().catch(function () { }); }); var r = row('pins'); [['', 'solid'], ['h', 'hollow']].forEach(function (q) { var p = el('p'); p.appendChild(el('i', q[0])); p.appendChild(d.createTextNode(t(q[1]))); r.appendChild(p); }); r.appendChild(el('p', '', t('border'))); seg(row('gfx'), ['auto', 'ultra', 'std', 'eco'].map(function (g) { return [t(g), gfx === g, function () { gfx = g; tier = GF[g] || (mobile ? 2 : 3); resize(true); panel(); }]; })); }
+      seg(row('lang'), ['한국어', 'English', '日本語', '繁體中文', '简体中文'].map(function (n, i) { return [n, li === i, function () { setLang(LANGS[i]); }, LANGS[i]]; }));
+    }
+    function sign() { var u = d.querySelector('.usn-wm .usn-umb'); if (w.UsanLogoLive) w.UsanLogoLive.mount(u, { bare: true }); }
+    var pf = null; function perf() { if (!pf) { pf = el('p'); pf.id = 'perf'; d.body.appendChild(pf); } var s = G.stats, m = M.stats(); pf.textContent = 'draw calls ' + s.calls + '\nmodels ' + s.model + ' (12 = ' + m.batch + (m.near ? ' + ' + m.near.draws : '') + ')\ntriangles ' + s.tris.toLocaleString('en-US'); }
+  }
+})();
