@@ -1,6 +1,7 @@
 {
   "fadeOutMs": 5000,
   "ambientHideMs": 3500,
+  "zenHideMs": 3000,
   "gearFoldMs": 3500,
   "wakeTransitionMs": 180,
   "fadeTransitionMs": 1050,
