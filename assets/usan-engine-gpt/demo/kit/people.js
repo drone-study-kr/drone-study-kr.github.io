@@ -1,0 +1,5 @@
+/* 장면들이 함께 쓰는 손: 줄지어 걷는 사람, 서 있는 사람 */
+export const walkers = (E, n, f) => Array.from({ length: n }, (_, i) => { const o = f(i); return Object.assign({ plan: E.plan({ path: o.path, v: o.v, ph: E.util.hash(i, 5), wade: o.wade, end: o.end }) }, o); });
+export const along = (path, s) => { let d = 0; for (let i = 1; i < path.length; i++) { const a = path[i - 1], b = path[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d + l >= s || i === path.length - 1) { const u = Math.min(1, Math.max(0, (s - d) / l)); return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, Math.atan2(-(b[1] - a[1]), b[0] - a[0])]; } d += l; } };
+/* 긴 길의 일부만 걷게 잘라 준다: s0 에서 떠나 v 로 dur 초 */
+export const slice = (path, s0, len) => { const o = [along(path, s0).slice(0, 2)]; let d = 0; for (let i = 1; i < path.length; i++) { const l = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); d += l; if (d > s0 + .3 && d < s0 + len - .3) o.push(path[i]); } o.push(along(path, s0 + len).slice(0, 2)); return o; };

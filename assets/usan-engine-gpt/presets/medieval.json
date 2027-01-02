@@ -1,0 +1,177 @@
+{
+ "$about": "비 갠 뒤의 젖은 돌과 진흙, 낮은 구름 사이의 빛, 횃불",
+ "id": "medieval",
+ "name": {
+  "ko": "중세 역사",
+  "en": "Medieval",
+  "ja": "中世史",
+  "zh-TW": "中世史",
+  "zh-CN": "中世史"
+ },
+ "version": "1.0",
+ "engine": ">=1.0",
+ "light": {
+  "power": 0.8,
+  "sky": 1.0,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "rim": 0.34,
+  "ground": [
+   0.14,
+   0.15,
+   0.1
+  ],
+  "bounce": 0.9,
+  "fill": 0.18,
+  "fillSky": [
+   0.8,
+   0.9,
+   1
+  ],
+  "env": 1.0,
+  "shafts": 0.3,
+  "shadow": 32
+ },
+ "air": {
+  "turbidity": 2.8,
+  "fog": 0.0007,
+  "height": 300,
+  "smoke": 0.0,
+  "mist": 0.02,
+  "mistHeight": 2.2
+ },
+ "clouds": {
+  "cover": 0.66,
+  "base": 700,
+  "top": 2300,
+  "density": 1.2,
+  "shadow": 0.6,
+  "speed": 5,
+  "seed": 0.37
+ },
+ "wind": {
+  "dir": 1.2,
+  "speed": 5,
+  "gust": 0.6
+ },
+ "surface": {
+  "age": 1.0,
+  "dust": 0.02,
+  "dustColor": [
+   0.42,
+   0.34,
+   0.24
+  ],
+  "wet": 0.38,
+  "snow": 0,
+  "soot": 0.55
+ },
+ "exposure": {
+  "auto": true,
+  "key": 0.15,
+  "min": 0.5,
+  "max": 2.4,
+  "speed": 0.9,
+  "center": 1.1
+ },
+ "grade": {
+  "tone": "neutral",
+  "warm": [
+   1,
+   1,
+   1
+  ],
+  "sat": 0.88,
+  "contrast": 1.08,
+  "shadow": [
+   0.95,
+   1.0,
+   1.03
+  ],
+  "light": [
+   1.03,
+   1.0,
+   0.95
+  ],
+  "vignette": 0.55,
+  "bloom": 0.22
+ },
+ "camera": {
+  "preset": "civilization",
+  "near": 0.2,
+  "far": 26000,
+  "inertia": 0.5,
+  "shake": 0.25,
+  "shakeHz": 6,
+  "ground": 0.35,
+  "portrait": 0.5,
+  "aperture": 0.012,
+  "maxBlur": 0.01,
+  "motionBlur": 0.45
+ },
+ "fireLight": 120,
+ "weather": [],
+ "waves": [
+  [
+   46,
+   0.34,
+   96,
+   0.66
+  ],
+  [
+   29,
+   0.24,
+   124,
+   0.7
+  ],
+  [
+   18.5,
+   0.16,
+   78,
+   0.74
+  ],
+  [
+   12,
+   0.11,
+   112,
+   0.76
+  ],
+  [
+   7.8,
+   0.07,
+   88,
+   0.76
+  ],
+  [
+   5,
+   0.045,
+   136,
+   0.74
+  ],
+  [
+   3.2,
+   0.028,
+   66,
+   0.7
+  ],
+  [
+   2.1,
+   0.016,
+   108,
+   0.66
+  ]
+ ],
+ "u": {},
+ "truth": {
+  "focus": [
+   "성곽 구조",
+   "갑옷의 시기"
+  ],
+  "avoid": [
+   "시대가 다른 판금 갑옷"
+  ]
+ }
+}

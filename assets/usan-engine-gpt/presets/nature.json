@@ -1,0 +1,177 @@
+{
+ "$about": "계절과 날씨가 주인공. 젖은 흙, 깊은 초록, 먼 산의 푸른 공기",
+ "id": "nature",
+ "name": {
+  "ko": "자연 및 탐험",
+  "en": "Nature",
+  "ja": "自然・探検",
+  "zh-TW": "自然與探險",
+  "zh-CN": "自然与探险"
+ },
+ "version": "1.0",
+ "engine": ">=1.0",
+ "light": {
+  "power": 0.95,
+  "sky": 1.0,
+  "tint": [
+   1,
+   1,
+   1
+  ],
+  "rim": 0.24,
+  "ground": [
+   0.12,
+   0.15,
+   0.07
+  ],
+  "bounce": 0.9,
+  "fill": 0.12,
+  "fillSky": [
+   0.8,
+   0.9,
+   1
+  ],
+  "env": 1.0,
+  "shafts": 0.36,
+  "shadow": 32
+ },
+ "air": {
+  "turbidity": 1.8,
+  "fog": 0.00022,
+  "height": 800,
+  "smoke": 0.0,
+  "mist": 0.01,
+  "mistHeight": 6
+ },
+ "clouds": {
+  "cover": 0.52,
+  "base": 1100,
+  "top": 2700,
+  "density": 1.1,
+  "shadow": 0.8,
+  "speed": 5,
+  "seed": 0.43
+ },
+ "wind": {
+  "dir": 1.4,
+  "speed": 5,
+  "gust": 0.55
+ },
+ "surface": {
+  "age": 0.6,
+  "dust": 0.0,
+  "dustColor": [
+   0.42,
+   0.34,
+   0.24
+  ],
+  "wet": 0.2,
+  "snow": 0,
+  "soot": 0
+ },
+ "exposure": {
+  "auto": true,
+  "key": 0.17,
+  "min": 0.5,
+  "max": 2.4,
+  "speed": 0.9,
+  "center": 1.1
+ },
+ "grade": {
+  "tone": "neutral",
+  "warm": [
+   1,
+   1,
+   1
+  ],
+  "sat": 1.06,
+  "contrast": 1.04,
+  "shadow": [
+   0.96,
+   1.0,
+   1.03
+  ],
+  "light": [
+   1,
+   1,
+   1
+  ],
+  "vignette": 0.36,
+  "bloom": 0.22
+ },
+ "camera": {
+  "preset": "expedition",
+  "near": 0.2,
+  "far": 26000,
+  "inertia": 0.8,
+  "shake": 0.1,
+  "shakeHz": 6,
+  "ground": 0.35,
+  "portrait": 0.5,
+  "aperture": 0.012,
+  "maxBlur": 0.01,
+  "motionBlur": 0.45
+ },
+ "fireLight": 120,
+ "weather": [],
+ "waves": [
+  [
+   46,
+   0.34,
+   96,
+   0.66
+  ],
+  [
+   29,
+   0.24,
+   124,
+   0.7
+  ],
+  [
+   18.5,
+   0.16,
+   78,
+   0.74
+  ],
+  [
+   12,
+   0.11,
+   112,
+   0.76
+  ],
+  [
+   7.8,
+   0.07,
+   88,
+   0.76
+  ],
+  [
+   5,
+   0.045,
+   136,
+   0.74
+  ],
+  [
+   3.2,
+   0.028,
+   66,
+   0.7
+  ],
+  [
+   2.1,
+   0.016,
+   108,
+   0.66
+  ]
+ ],
+ "u": {},
+ "truth": {
+  "focus": [
+   "지형과 기후",
+   "생태"
+  ],
+  "avoid": [
+   "그 지역에 없는 동식물"
+  ]
+ }
+}
