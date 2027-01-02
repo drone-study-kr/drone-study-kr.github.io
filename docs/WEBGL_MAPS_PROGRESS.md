@@ -10,13 +10,13 @@
 
 | # | 편 | 상태 | 커밋 | 장면 · 길(이동체가 있는 길) | 삼각형 최대 모바일 / PC | 그래픽 메모리(셈) 모바일 / PC | 글 한 장 이동 · 떨림 | 또렷한 길 최대 | 캡처 |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | 알렉산드로스 | 완료 | 0c6ed41 | 8 · 35(35) | 440,232 / 914,274 | 26 / 82 MB | 19.9px · 0.36px | 3 | [모바일](webgl-maps/alexander-mobile.webp) · [PC](webgl-maps/alexander-pc.webp) |
+| 1 | 알렉산드로스 | 완료 | 0c6ed41 | 8 · 35(35) | 440,232 / 914,274 | 26 / 82 MB | 25.0px · 0.36px | 3 | [모바일](webgl-maps/alexander-mobile.webp) · [PC](webgl-maps/alexander-pc.webp) |
 | 2 | 로마 제국 | 완료 | 017f2b0 | 10 · 17(17) | 450,240 / 909,876 | 29 / 83 MB | 20.0px · 0.35px | 4 | [모바일](webgl-maps/roman-empire-mobile.webp) · [PC](webgl-maps/roman-empire-pc.webp) |
 | 3 | 몽골 제국 | 완료 | 3528e66 | 10 · 44(44) | 424,042 / 847,218 | 24 / 75 MB | 25.0px · 0.36px | 4 | [모바일](webgl-maps/mongol-empire-mobile.webp) · [PC](webgl-maps/mongol-empire-pc.webp) |
-| 4 | 십자군 | 완료 | 162c5f3 | 8 · 30(29) | 486,230 / 944,866 | 30 / 91 MB | 20.0px · 0.44px | 4 | [모바일](webgl-maps/crusades-mobile.webp) · [PC](webgl-maps/crusades-pc.webp) |
-| 5 | 대항해시대 | 완료 | ed6df67 | 8 · 25(23) | 473,446 / 920,970 | 30 / 93 MB | 20.0px · 0.35px | 3 | [모바일](webgl-maps/exploration-mobile.webp) · [PC](webgl-maps/exploration-pc.webp) |
+| 4 | 십자군 | 완료 | 162c5f3 | 8 · 30(29) | 486,230 / 944,866 | 30 / 91 MB | 23.0px · 0.44px | 4 | [모바일](webgl-maps/crusades-mobile.webp) · [PC](webgl-maps/crusades-pc.webp) |
+| 5 | 대항해시대 | 완료 | ed6df67 | 8 · 25(23) | 473,446 / 920,970 | 30 / 93 MB | 25.0px · 0.36px | 3 | [모바일](webgl-maps/exploration-mobile.webp) · [PC](webgl-maps/exploration-pc.webp) |
 | 6 | 한국사 | 완료 | dea01f9 | 25 · 48(47) | 408,490 / 916,048 | 34 / 95 MB | 19.8px · 0.36px | 3 | [모바일](webgl-maps/history-mobile.webp) · [PC](webgl-maps/history-pc.webp) |
-| 7 | 제1차 세계대전 | 완료 | 33838ce | 8 · 25(21) | 422,552 / 877,300 | 29 / 84 MB | 23.5px · 0.00px | 4 | [모바일](webgl-maps/ww1-mobile.webp) · [PC](webgl-maps/ww1-pc.webp) |
+| 7 | 제1차 세계대전 | 완료 | 33838ce | 8 · 25(21) | 422,552 / 877,300 | 29 / 84 MB | 25.0px · 0.00px | 4 | [모바일](webgl-maps/ww1-mobile.webp) · [PC](webgl-maps/ww1-pc.webp) |
 | 8 | 제2차 세계대전 | 완료 | 7b9c8da | 10 · 28(27) | 509,372 / 964,704 | 30 / 84 MB | 20.0px · 0.35px | 3 | [모바일](webgl-maps/ww2-mobile.webp) · [PC](webgl-maps/ww2-pc.webp) |
 | 9 | 4대 문명 | 완료 | 36d03b4 | 8 · 4(4) | 385,288 / 821,324 | 24 / 71 MB | 20.0px · 0.00px | 3 | [모바일](webgl-maps/world-civ-mobile.webp) · [PC](webgl-maps/world-civ-pc.webp) |
 | 10 | 성경 | 완료 | 7fe30ac | 8 · 13(13) | 397,234 / 883,340 | 27 / 86 MB | 20.0px · 0.00px | 2 | [모바일](webgl-maps/bible-mobile.webp) · [PC](webgl-maps/bible-pc.webp) |

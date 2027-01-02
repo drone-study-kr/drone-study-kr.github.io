@@ -73,7 +73,7 @@ async def run(o):
                 from PIL import Image
                 s, n = STILLS[key]; r = next(r for r in json.loads((ROOT / f'assets/usan-world/webgl-maps/{key}.json').read_text('utf-8'))['scenes'][s - 1]['routes'] if r['i'] == n); t = moment(r['k']); (ROOT / 'docs/webgl-maps').mkdir(parents=True, exist_ok=True)
                 for view in VIEW:
-                    c, g, err = await page(view, f'map={key}&scene={s}&t={t}&dpr={1.5 if view == "mobile" else 1}'); await g.wait_for_timeout(2600); im = Image.open(io.BytesIO(await g.screenshot())).convert('RGB'); im.save(ROOT / f'docs/webgl-maps/{key}-{view}.webp', 'WEBP', quality=80, method=6); print('캡처', key, view, im.size, err); bad += bool(err); await c.close()
+                    c, g, err = await page(view, f'map={key}&scene={s}&t={t}&dpr={1.5 if view == "mobile" else 1}'); await g.wait_for_timeout(1500); await g.wait_for_function("__map.labels.items.every(i => +getComputedStyle(i.el).opacity === (i.on ? 1 : 0)) && [...document.querySelectorAll('.wm-dot')].every(b => getComputedStyle(b).opacity === b.style.opacity)", timeout=60000); im = Image.open(io.BytesIO(await g.screenshot())).convert('RGB'); im.save(ROOT / f'docs/webgl-maps/{key}-{view}.webp', 'WEBP', quality=80, method=6); print('캡처', key, view, im.size, err); bad += bool(err); await c.close()
                 continue
             for view in VIEW:
                 c, g, err = await page(view, f'map={key}&dpr=1&t=0'); r = await g.evaluate(WALK); r['lang'] = await g.evaluate(LANGS) if view == 'pc' else []
