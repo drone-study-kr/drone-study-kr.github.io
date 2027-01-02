@@ -10,7 +10,7 @@
 
 내보내는 곳(모두 여기서 만든다. 직접 고치지 않는다)
   assets/monuments/data/<쪽>.json          지도와 실크로드 3D 에 서는 유적 모형      → scripts/build_heritage.py → assets/heritage/heritage.json(유물 팝업)
-  one-earth/data/museums.json · art.json   박물관 · 명화                              → one-earth/tools/build_items.py → items.json · text-*.json
+  one-earth/data/art.json                 명화(박물관 · 항구는 허브에서 바로 읽는다)     → one-earth/tools/build_items.py → items.json · text-*.json
   episodes/<편>/episode.json 의 figures    위인 카드(이름 · 직함)                     → scripts/build_search.py
   one-earth/data/hub-people.json           One Earth 카드의 초상화
   assets/hub/slice/<쪽>.json               연결한 지도의 레이어(그 시대 · 그 지역만)
@@ -47,13 +47,15 @@ def year5(y):
     return ['기원전 %d년' % -y, '%d BC' % -y, '紀元前%d年' % -y, '西元前%d年' % -y, '公元前%d年' % -y] if y < 0 else ['%d년' % y, ('AD %d' if y < 1000 else '%d') % y, '%d年' % y, '%d年' % y, '%d年' % y]
 
 
+def ref(p, branch):
+    """저장소의 파일. 아직 main 에 없으면 그 가지에서 읽는다"""
+    if os.path.exists(P(p)): return load(p)
+    q = subprocess.run(['git', '-C', ROOT, 'show', 'origin/%s:%s' % (branch, p)], capture_output=True); return json.loads(q.stdout) if q.returncode == 0 else {}
+
+
 def people_alias():
-    """본문에 나오는 다른 표기. feat/wire-all-portraits 의 people.json 에서 읽는다(합친 뒤에는 저장소의 파일)"""
-    p = 'assets/people/people.json'
-    if os.path.exists(P(p)): d = load(p)
-    else:
-        q = subprocess.run(['git', '-C', ROOT, 'show', 'origin/feat/wire-all-portraits:' + p], capture_output=True); d = json.loads(q.stdout) if q.returncode == 0 else {'people': {}}
-    return {k: v['a'] for k, v in d['people'].items() if any(v.get('a') or [])}
+    """본문에 나오는 다른 표기"""
+    return {k: v['a'] for k, v in ref('assets/people/people.json', 'feat/wire-all-portraits').get('people', {}).items() if any(v.get('a') or [])}
 
 
 def key(r): return r['id'].split(':', 1)[1]
@@ -93,16 +95,6 @@ def monuments(d):
     return out
 
 
-def museums(d):
-    o = []; head = J(load('one-earth/data/museums.json')['_']) if os.path.exists(P('one-earth/data/museums.json')) else J('scripts/hub.py 가 만든다')
-    legacy = {r['id']: r['out']['oe']['id'] for r in d['items'] if 'oe' in r['out']}
-    for r in d['items']:
-        if 'mus' not in r['out']: continue
-        m, v = r['out']['mus'], r; a = [('id', key(r)), ('lat', r['ll'][1]), ('lon', r['ll'][0]), ('country', r['country']), ('year', r['year'])] + [(k, m[k]) for k in ('m',) if k in m] + [('source', r['src'])] + [(k, m[k]) for k in ('alias', 'host') if k in m] + ([('keep', [legacy[k] for k in m['keep']])] if 'keep' in m else [])
-        o.append('  {' + ', '.join('%s: %s' % (J(k), J(x)) for k, x in a) + ',\n' + ''.join('   "%s": %s,\n' % (k, J(v[q])) for k, q in (('t', 'n'), ('p', 'place'), ('y', 'when'), ('d', 'd'))) + '   "hl": [' + ','.join('\n    [%s, %s]' % (J(h['n']), J(h['when'])) for h in r['objects']) + ']}')
-    return {'one-earth/data/museums.json': '{\n "_": %s,\n "items": [\n%s\n ]\n}\n' % (head, ',\n'.join(keep_order('one-earth/data/museums.json', o)))}
-
-
 def art(d):
     o = []; head = J(load('one-earth/data/art.json')['_'])
     for r in d['items']:
@@ -133,14 +125,15 @@ def figures(d):
 
 
 def one_earth(d=None):
-    """build_items.py 가 부른다: One Earth 항목 번호 → 허브의 값(n · when · place · d · ll · year), 그리고 항구처럼 허브에서만 나오는 항목"""
-    d = d or read(); V, NEW = {}, []
+    """build_items.py 가 부른다: One Earth 항목 번호 → 허브의 값(n · when · place · d · ll · year), 그리고 항구와 박물관처럼 허브에서만 나오는 항목"""
+    d = d or read(); V, NEW, MUS, by = {}, [], [], {r['id']: r for r in d['items']}
     for r in d['items']:
         o = r['out'].get('oe')
         if not o: continue
+        if r['kind'] == 'museum': MUS.append((o['id'], r, [by[k] for k in o.get('holds', [])])); continue
         V[o['id']] = {'when': [''] * 5, 'place': [''] * 5, **merged(r, o), 'src': r['src'], 'sure': r['sure']}
         if r['kind'] == 'port': NEW.append((o['id'], r, o))
-    return V, NEW
+    return V, NEW, MUS
 
 
 def heritage(d=None):
@@ -186,7 +179,7 @@ def slice_(d, w):
             out.append({**e, 'w': r['role'], 'img': os.path.basename(E['figures'][key(r)]['img']), 'look': r['look'], 'at': at, 'sc': sorted(int(n) for n in at)}); continue
         if 'll' not in r or not (x0 <= r['ll'][0] <= x1 and y0 <= r['ll'][1] <= y1): continue
         if k == 'museum':
-            H = [(h, [n for n, a, b in SC if a is not None and h['years'][0] <= b and h['years'][1] >= a]) for h in r['objects']]; H = [(h, s) for h, s in H if s]
+            H = [(h, [n for n, a, b in SC if a is not None and h['years'][0] <= b and h['years'][1] >= a]) for h in r.get('objects', [])]; H = [(h, s) for h, s in H if s]
             if not H: continue
             e.update(hl=[{'n': h['n'], 'w': h['when'], 'sc': s} for h, s in H]); sc = sorted({n for _, s in H for n in s})
         else: sc = [n for n, a, b in SC if a is not None and c['from'] <= r['year'] <= b and r.get('until', 9999) >= a]
@@ -222,7 +215,7 @@ def oe_people(d):
     return {'one-earth/data/hub-people.json': s}, left
 
 
-def first(d): return {**monuments(d), **museums(d), **art(d), **figures(d)}
+def first(d): return {**monuments(d), **art(d), **figures(d)}
 def last(d): return {**slices(d), **oe_people(d)[0]}
 CHAIN = [['scripts/build_heritage.py'], ['one-earth/tools/build_items.py']]   # 허브 다음에 도는 원래 도구. 순서가 뜻이 있다(items 는 heritage.json 을 읽는다)
 
@@ -338,7 +331,7 @@ def validate(d, files=True):
     use = collections.Counter(r['out']['oe']['id'] for r in d['items'] if 'oe' in r.get('out', {}))
     bad += ['One Earth 번호가 겹침: ' + k for k, n in use.items() if n > 1]
     for r in d['items']:
-        for k in r.get('out', {}).get('mus', {}).get('keep', []):
+        for k in r.get('out', {}).get('oe', {}).get('holds', []):
             if k not in seen: bad.append('%s: 없는 기록을 가리킴 %s' % (r['id'], k))
         for a in r.get('at', []):
             if a[0] not in d['works']: bad.append('%s: 모르는 작품 %s' % (r['id'], a[0]))

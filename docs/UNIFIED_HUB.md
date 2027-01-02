@@ -14,7 +14,7 @@ python3 scripts/hub.py show 콜로세움   # 이 기록이 어느 화면에 나�
 
 | 갈래 | 뜻 | 건수 |
 |---|---|---|
-| `museum:` | 세계 12대 박물관 | 12 |
+| `museum:` | 박물관. 세계 12대 박물관과 One Earth에 먼저 공개된 9곳을 합친 것(겹친 4곳은 하나로) | 17 |
 | `site:` | 유적: 건물과 터 | 86 |
 | `relic:` | 문화재: 유물, 배, 무기, 책처럼 움직일 수 있는 것 | 24 |
 | `port:` | 항구 | 16 |
@@ -36,7 +36,7 @@ python3 scripts/hub.py show 콜로세움   # 이 기록이 어느 화면에 나�
 | `country` · `sure` · `src` | 지금 나라 · 자리의 확실함 · 근거. 뜻은 `one-earth/SCHEMA.md`와 같다 |
 | `from` | 작품의 글에서 옮겨 온 기록의 원래 자리. `hub.py drift`가 달라졌는지 알린다 |
 | `review: "wait"` | 사람의 확인을 기다리는 글(박물관 12, 항구 16) |
-| `objects` | 박물관의 대표 소장품. `years`는 그 때를 숫자로 읽은 것이고 지도에서 시대를 가릴 때만 쓴다 |
+| `objects` | 박물관의 대표 소장품(아직 이 사이트에 항목이 없는 것). 이미 항목이 있는 소장품은 `out.oe.holds`에 번호로 적는다. `years`는 그 때를 숫자로 읽은 것이고 지도에서 시대를 가릴 때만 쓴다 |
 | `at` | 초상화: `[편, 장면, 핀]`. 자리는 그 핀의 좌표를 읽으므로 여기 적지 않는다 |
 | `out` | 내보내는 곳과 **그곳에서만 다른 값**. `null`은 허브의 값을 그대로 쓴다는 뜻이다 |
 
@@ -48,7 +48,7 @@ python3 scripts/hub.py show 콜로세움   # 이 기록이 어느 화면에 나�
 |---|---|---|
 | `mon` | `assets/monuments/data/<쪽>.json` → `assets/heritage/heritage.json` | 지도 11편과 실크로드 3D의 유적 모형, 전편의 유물 팝업 |
 | `her` | `assets/heritage/heritage.json` | 모형이 없는 유물 팝업 15건 |
-| `mus` · `art` | `one-earth/data/museums.json` · `art.json` → `items.json`, `text-*.json` | One Earth |
+| `art` | `one-earth/data/art.json` → `items.json`, `text-*.json` | One Earth |
 | `oe` | `one-earth/data/items.json`, `text-*.json` | One Earth |
 | `fig` | `episodes/<편>/episode.json`의 `figures`, `assets/search/` | 지도의 '이 장면의 위인' |
 | (초상화 전체) | `one-earth/data/hub-people.json` | One Earth 카드의 '지도 장면의 위인' |
@@ -79,4 +79,4 @@ python3 scripts/hub.py show 콜로세움   # 이 기록이 어느 화면에 나�
 
 ## 6. 원본 파일에 새것이 직접 들어왔을 때
 
-다른 가지가 `assets/monuments/data/`, `museums.json`, `episode.json`의 `figures`를 직접 고쳐 합쳐지면 `check`가 🔴로 알린다. 새로 생긴 것은 `python3 scripts/hub_import.py`가 허브에 더하고(있는 기록은 건드리지 않는다), 고친 값은 허브로 옮긴 뒤 `sync`한다.
+다른 가지가 `assets/monuments/data/`, `art.json`, `episode.json`의 `figures`를 직접 고쳐 합쳐지면 `check`가 🔴로 알린다. 새로 생긴 것은 `python3 scripts/hub_import.py`가 허브에 더하고(있는 기록은 건드리지 않는다), 고친 값은 허브로 옮긴 뒤 `sync`한다.

@@ -8,7 +8,7 @@
 처음 옮길 때와, 다른 가지에서 새 유적 · 박물관 · 초상화가 원본 파일에 직접 들어왔을 때 쓴다. 옮긴 뒤의 원본은 허브다: 고치는 것은 hub.json, 내보내는 것은 scripts/hub.py sync.
 새 사실을 적지 않는다. 글 · 연도 · 좌표는 모두 아래 파일에 이미 있는 것이고, 이 파일에는 '무엇이 무엇과 같은 것인가'와 분류만 적는다.
   유적 · 문화재   assets/monuments/data/*.json · assets/heritage/heritage.json · one-earth/data/items.json(유적/건축)
-  박물관          one-earth/data/museums.json
+  박물관          가지 feat/world-museums-pack 의 one-earth/data/museums.json · 그 밖에 items.json 에만 있는 박물관
   명화            one-earth/data/art.json
   초상화          episodes/<편>/episode.json 의 figures · assets/portraits/512/sources.json
   항구            글에 '항구'라고 적힌 지도 핀(episodes)과 지도 단어집(assets/wordbook/maps.json)
@@ -113,10 +113,13 @@ def build(old):
         if p: r['n'] = p
         link(r, i); add(r)
     # ───── 박물관 · 명화 ─────
-    for m in rd('one-earth/data/museums.json')['items']:
-        keep = ['relic:' + k[4:] if k[4:] in RELIC else 'site:' + k[4:] for k in m.get('keep', [])]
+    HOLD = {'louvre': ['art:monalisa', 'relic:hammurabi-stele'], 'vatican': ['art:sistine'], 'met': ['art:wave'], 'korea': ['art:inwang'], 'prado': ['art:meninas'], 'palace': ['art:qingming'], 'rijks': ['art:nightwatch'], 'mauritshuis': ['art:pearl'], 'sofia': ['art:guernica'], 'oslo': ['art:scream'], 'moma': ['art:starry']}   # 이 지구본에 실은 소장품
+    for m in H.ref('one-earth/data/museums.json', 'feat/world-museums-pack')['items']:
         add({'id': 'museum:' + m['id'], 'kind': 'museum', 'n': m['t'], 'when': m['y'], 'place': m['p'], 'd': m['d'], 'll': [m['lon'], m['lat']], 'year': m['year'], 'country': m['country'], 'sure': 'exact', 'src': m['source'], 'review': 'wait',
-             'objects': [{'n': a, 'when': b, 'years': span(b[0])} for a, b in m['hl']], 'out': {'mus': {**{k: m[k] for k in ('m', 'alias', 'host') if k in m}, **({'keep': keep} if keep else {})}, 'oe': {'id': 'museum-' + m['id']}}})
+             'objects': [{'n': a, 'when': b, 'years': span(b[0])} for a, b in m['hl']], 'out': {'oe': {'id': 'mus-' + m['id'], 'holds': HOLD.get(m['id'], [])}}})
+    for i, x in OI.items():
+        k = i[4:]
+        if x['category'] == 'museum' and not any(r['id'] == 'museum:' + k for r in out): v = oe(i); add({'id': 'museum:' + k, 'kind': 'museum', 'n': v['n'], 'place': v['place'], 'll': v['ll'], 'country': x['country'], 'sure': x['certainty'], 'src': x['source'], 'out': {'oe': {'id': i, 'holds': HOLD.get(k, [])}}})
     for a in rd('one-earth/data/art.json')['items']:
         add({'id': 'art:' + a['id'], 'kind': 'art', 'n': a['t'], 'when': a['y'], 'place': a['p'], 'd': a['d'], 'll': [a['lon'], a['lat']], 'year': a['year'], 'country': a['country'], 'sure': a['certainty'], 'src': a['source'], 'out': {'art': {}, 'oe': {'id': 'art-' + a['id']}}})
     # ───── 초상화 ─────
