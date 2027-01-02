@@ -6039,7 +6039,10 @@ function dHalt(){
 }
 function dStop(){ dAll = false; dAllAdv = false; dHalt(); dRenderBtn(); dRenderAll(); hideSpeech(true); updateProg(); }
 function dPlayScene(i, again){
-  var my = ++dSeq, src = docSrc(i), keep = !again && !!(dAudio && dAudio.getAttribute('src') === src && !dAudio.error && !dAudio.ended && dAudio.currentTime > .05);   /* 멈췄다 다시 누르면 그 자리부터 */
+  var src = docSrc(i);
+  /* 해설 녹음이 아직 없는 편: 빈 주소로 play() 를 부르면 'Empty src attribute' 오류가 난다. 부르지 않고 5개국어로 '음성 준비 중'만 알린다 */
+  if (!src){ dStop(); dErr = true; dRenderBtn(); if (window.USAN_SOUND) USAN_SOUND.soon(); return; }
+  var my = ++dSeq, keep = !again && !!(dAudio && dAudio.getAttribute('src') === src && !dAudio.error && !dAudio.ended && dAudio.currentTime > .05);   /* 멈췄다 다시 누르면 그 자리부터 */
   if (dAudio && !dAudio.paused){ try { dAudio.pause(); } catch (e) {} }
   dPlayingEra = i; dErr = false;
   dGlowOn();
@@ -18544,23 +18547,26 @@ function uxAudioManner(){
   window.USAN_SOUND = {
     /* ▶ 를 누른 click 안에서 바로 부른다. 소리가 이번에 처음 켜졌으면 true */
     arm: function(){
+      if (mute && !soon0){ soon0 = true; say('soon'); }      /* 녹음이 없는 편: 첫 ▶ 에 한 번만 '음성 준비 중' */
       if (mute || live()) return false;
       if (pref === '0' || !vol()){ if (!arm0){ arm0 = true; say('tip'); nudge(); } return false; }
       open(); return live();
     },
     /* 브라우저가 play() 를 막았다(NotAllowedError) → 그림을 음소거로 되돌리고 안내한다 */
     blocked: function(){ held = true; apply(); say('tap'); nudge(); },
+    /* 녹음이 없는 장면에서 듣기를 눌렀다 */
+    soon: function(){ say('soon'); },
     live: live, state: function(){ return { live: live(), want: on, held: held, pref: pref, novoice: mute }; }
   };
-  var arm0 = false;
+  var arm0 = false, soon0 = false;
   var tip = doc.createElement('button'); tip.type = 'button'; tip.tabIndex = -1; tip.id = 'uxAuTip'; tip.className = 'ux-au-tip'; tip.setAttribute('role', 'status'); tip.setAttribute('aria-live', 'polite');
   doc.body.appendChild(tip);
   var tipT = 0;
   function hideTip(){ clearTimeout(tipT); tip.classList.remove('on'); }
-  /* 자막과 경계 자료 출처를 가리지 않게 그 바로 위에 선다. 자막 줄 수가 바뀌면 따라 비킨다 */
+  /* 자막과 자막 크기 단추(S33), 경계 자료 출처를 가리지 않게 그 바로 위에 선다. 자막 줄 수가 바뀌면 따라 비킨다 */
   function seat(){
     var top = innerHeight;
-    if (!root.classList.contains('ux-land')) ['#gvCap', '.usn-src', '#gvFooter'].forEach(function(s){ var e = $(s), r = e && e.getClientRects().length ? e.getBoundingClientRect() : null; if (r && r.height > 2 && r.top > innerHeight * .4) top = Math.min(top, r.top); });
+    if (!root.classList.contains('ux-land')) ['#gvCap', '.usn-capt[data-box="cap"]:not(.off)', '.usn-src', '#gvFooter'].forEach(function(s){ var e = $(s), r = e && e.getClientRects().length ? e.getBoundingClientRect() : null; if (r && r.height > 2 && r.top > innerHeight * .4) top = Math.min(top, r.top); });
     tip.style.bottom = top < innerHeight ? Math.round(innerHeight - top + 10) + 'px' : '';
   }
   setInterval(function(){ if (tip.classList.contains('on')) seat(); }, 200);

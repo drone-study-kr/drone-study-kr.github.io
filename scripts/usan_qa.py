@@ -79,9 +79,10 @@ SPEC = {
     'H05': ('홈 헤더 언어 칸의 ▾ 0건', r'^H05'),
     'H06': ('홈 목록 카드의 공유 버튼 0건', r'^H06'),
     'H07': ('멍 때리기 시계 단추 4개 360×780 잘림 0px', r'^H07'),
-    'H08': ('로딩 화면은 승인한 확정본(assets/usannote-loader.js v3.4) 그대로', r'^H08'),
+    'H08': ('🔒 로딩 화면 영구 잠금: assets/usannote-loader.js v3.6 파일 전체와 홈 첫 화면(index.html 의 usanSplash)이 승인본 그대로, 우산 바깥 둥근 띠 0개', r'^H08'),
     'H09': ('홈 통합 연표: 공개 작품 전부(scripts/build_home_timeline.py), 막대·범위 목록 색 = theme-map.json 6색, 범위는 줄 오른쪽 끝의 단추 하나와 아래로 열리는 세로 목록, 이름 잘림 0, 눈금은 BC/AD, 5개국어', r'^H09'),
     'H10': ('홈 모서리: 카드 12px, 버튼·입력 8px, 칩·배지 999px, 원형 아이콘 50%. 7~18px 예외 0', r'^H10'),
+    'H11': ('로딩 화면 전편: 쪽의 스타일이 번지지 않음(0·1 에 테두리 0, 눈알·얼룩 0), 움직이는 것은 svg 가 아니라 그것을 담은 상자', r'^H11'),
     'C01': ('작품 색 = 인트로·아웃트로 색: theme-map.json, 홈 카드, 404, 작품 화면, usannote_ 영상 파일 이름', r'^C01'),
     'M01': ('지도와 3D 영상 지도: 육지 위의 배 0척', r'^M01'),
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
@@ -127,6 +128,7 @@ SPEC = {
     'S36': ('다음 추천작 카드(assets/shell/usn-next.js): 장르 색, 같은 크기의 닫기, 저절로 넘어가지 않음, 7일 숨김과 설정에서 다시 켜기', r'^S36'),
     'S37': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S37'),
     'S38': ('여러 화면(태블릿 768×1024·1024×768, 폴드 690×840, 노트북 1280×720, 와이드 1920×1080·2560×1440): 가로 넘침·자막과 단추 겹침·검은 여백·3D 시야 왜곡 0(scripts/view_qa.py)', r'^S38'),
+    'S39': ('지도 FPV: ▶ 직후 [FPV ON/OFF] 단추(data-usn-fpv)가 1초 안에 나타나 3~5초 뒤 페이드아웃. 시간은 assets/hud-config.json 의 fpvHintMs', r'^S39'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -1002,6 +1004,7 @@ CLOCK_JS = r"""
 def umbrella_static(R, root):
     """H04 의 나머지: 서명 자리는 한 곳에서만 정하고, 펼치기는 한 번뿐이며, 로딩 화면은 공용 우산과 같은 수치를 쓴다"""
     rd = lambda f: open(os.path.join(root, f), encoding='utf-8', errors='replace').read() if os.path.exists(os.path.join(root, f)) else ''
+    # 로딩 화면에서 지붕에 맞은 숫자는 구르지 않고 튕긴다(사람이 2027-01-02 에 정함). 그 수치는 H08 의 지문이 지키고, 여기서는 분침만 견준다
     live, load, css, bad = rd('assets/usannote-logo-live.js'), rd('assets/usannote-loader.js'), rd('assets/shell/usn-shell.css'), []
     code = re.sub(r'/\*.*?\*/', '', live, flags=re.S)
     if live:
@@ -1033,7 +1036,7 @@ def umbrella_static(R, root):
                     bad.append('%s: 서명의 자리나 모양을 따로 바꿈 %s' % (rel, a[0].strip()[-60:]))
     if live and load:
         num = lambda rx, t: (re.search(rx, t) or [None, ''])[1].replace(' ', '')
-        for k, a, b in (('중력', num(r'var G = (\d+)', live), num(r'SLIDE = \{ g: (\d+)', load)), ('앉는 시간', num(r'HOP = ([.\d]+)', live), num(r'hop: ([.\d]+)', load)), ('분침', num(r'var TICK = \[([^\]]+)\]', live), num(r'var TICK = \[([^\]]+)\]', load))):
+        for k, a, b in (('분침', num(r'var TICK = \[([^\]]+)\]', live), num(r'var TICK = \[([^\]]+)\]', load)),):
             if not a or a != b:
                 bad.append('로딩 화면의 우산이 공용 우산과 다름: %s %s ≠ %s' % (k, a or '없음', b or '없음'))
         if re.search(r"usl-km\{[^}]*infinite", load):
@@ -1696,20 +1699,149 @@ def color_spec(root, R):
           'assets/theme-map.json 과 scripts/usan_qa.py 의 CLIP 을 함께 고치세요. 푸시하지 않습니다.' if bad else '', bad)
 
 
-# 승인한 로딩 화면의 지문. 사람이 새 모양을 승인했을 때만 바꾼다(_backup/loader-v34-approved/ 도 함께)
-LOADER_LOCK = '71aa7c558d40639d'
+# 🔒 승인한 로딩 화면의 지문. 사람이 대화에서 잠금을 풀라고 직접 말했을 때만 바꾼다(_backup/loader-v36-approved/ 도 함께)
+LOADER_LOCK = {'assets/usannote-loader.js': '982148c9dcc2bbef', 'index.html 의 usanSplash': '7cb352553aa8dacd'}
+RING = re.compile(r'usl-o\b|ring[RA]\s*:|M-107 0a107')      # v3.3 까지 있던 우산 바깥의 둥근 띠(반원 고리)
+
+
+def loader_parts(root):
+    """잠근 글 두 덩어리. 색표를 부르는 ?v= 숫자는 색을 바꿀 때 올려야 하므로 뺀다"""
+    rd = lambda f: open(os.path.join(root, f), encoding='utf-8').read() if os.path.exists(os.path.join(root, f)) else ''
+    load, home = re.sub(r'(theme-map\.json\?v=)[\w.]+', r'\1', rd('assets/usannote-loader.js')), rd('index.html')
+    m = re.search(r'<div id="usanSplash".*?</script>', home, re.S)
+    css = [x.strip() for x in home.split('\n') if x.startswith(('#usanSplash', '@media (prefers-reduced-motion:reduce){#usanSplash'))]
+    return dict(zip(LOADER_LOCK, (load, '\n'.join(css) + (m.group(0) if m else ''))))
 
 
 def loader_spec(root, R):
-    """H08 로딩 화면의 '확정 모양' 구간이 승인본과 같은지"""
-    import hashlib
-    p = os.path.join(root, 'assets/usannote-loader.js')
-    if not os.path.exists(p):
+    """H08 로딩 화면이 승인본과 글자까지 같은지, 우산 바깥의 둥근 띠가 되살아나지 않았는지"""
+    if not os.path.exists(os.path.join(root, 'assets/usannote-loader.js')):
         return
-    m = re.search(r'/\* ▼ 확정 모양.*?/\* ▲ 확정 모양[^*]*\*/', open(p, encoding='utf-8').read(), re.S)
-    bad = not m or hashlib.sha256(m.group(0).encode()).hexdigest()[:16] != LOADER_LOCK
-    R.add('규격', RED if bad else GRN, '사이트 전체', 'H08 로딩 화면이 승인한 확정본과 다름' if bad else 'H08 로딩 화면 = 승인한 확정본',
-          '꼬리 달린 0·1 비, 펴지는 우산, 금색 시계는 사람이 승인한 모양입니다. 되돌리거나 승인을 먼저 받으세요.' if bad else '', ['assets/usannote-loader.js 의 확정 모양 구간'] if bad else [])
+    bad = []
+    for k, t in loader_parts(root).items():
+        if hashlib.sha256(t.encode()).hexdigest()[:16] != LOADER_LOCK[k]:
+            bad.append('%s: 잠근 내용이 바뀜' % k)
+        if RING.search(t):
+            bad.append('%s: 우산 바깥의 둥근 띠(호·고리)가 있음' % k)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'H08 로딩 화면이 승인한 확정본과 다름' if bad else 'H08 🔒 로딩 화면 = 승인한 확정본, 둥근 띠 0',
+          '로딩 화면은 영구 잠금입니다(CLAUDE.md). 되돌리세요. 사람이 잠금을 풀라고 직접 말하기 전에는 지문도 바꾸지 않습니다.' if bad else '', bad)
+
+
+# ────────────────────────────── 로딩 화면 번짐 H11 ──────────────────────────────
+# 쪽에 적힌 svg{stroke:…;stroke-width:1.8} 은 눈금이 1 인 숫자 그림에서 글자보다 굵은 테두리가 되어 0·1 이 눈알과 얼룩처럼 보인다(2027-01-02 별의 먼지)
+LEAK = """(() => { const o = window.__qaLeak = { seen: 0, paths: 0, bad: {}, svg: {} }; (function f() {
+  const e = document.querySelector('#usLoader,#usanSplash'); if (e && e.querySelector('.usl-z')) { o.seen++;
+    e.querySelectorAll('.usl-z path,.usl-r path').forEach(p => { const c = getComputedStyle(p), k = []; o.paths++; if (c.stroke !== 'none' && parseFloat(c.strokeWidth) > 0) k.push('테두리 ' + c.strokeWidth); if (c.fill !== getComputedStyle(p.closest('.usl-z,.usl-r')).color) k.push('색 ' + c.fill); if (c.filter !== 'none') k.push('필터'); if (k.length) o.bad[k.join(', ')] = 1; });
+    (e.getAnimations ? e.getAnimations({ subtree: true }) : []).forEach(a => { const t = a.effect && a.effect.target; if (t instanceof SVGElement && a.animationName) o.svg[a.animationName] = 1; }); }
+  if (o.seen < 40) requestAnimationFrame(f); })(); })()"""
+
+
+def leak_judge(o):
+    bad = ['0·1 에 쪽의 스타일이 번짐: %s' % k for k in o['bad']]
+    if o['svg']:
+        bad.append('svg 를 바로 움직임(휴대폰에서 멈출 수 있음): %s' % ', '.join(o['svg']))
+    return bad
+
+
+async def leak_spec(args, R, base, root):
+    """H11: 로딩 화면을 부르는 쪽을 모두 연다(새 작품도 저절로 들어온다)"""
+    from playwright.async_api import async_playwright
+    ps = []
+    for dp, dn, fn in os.walk(root):
+        dn[:] = [x for x in dn if not x.startswith(('_', '.')) and x not in ('node_modules', 'vendor')]
+        ps += [os.path.relpath(os.path.join(dp, f), root).replace(os.sep, '/') for f in fn if f.endswith('.html') and 'usannote-loader.js' in open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()]
+    ps = sorted(p for p in ps if not args.only or args.only in p)
+    if not ps:
+        return
+    bad, lost = [], []
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+        for x in ps:
+            o = None
+            for _ in range(3):                                  # 아주 빨리 열려 로딩 화면을 보지 못하면 다시 연다
+                c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR')
+                try:
+                    await c.add_init_script(LEAK)
+                    p = await c.new_page()
+                    await p.goto(base + '/' + x, wait_until='commit', timeout=LOAD_LIMIT * 1000)
+                    await asyncio.sleep(2)
+                    o = await p.evaluate('__qaLeak')
+                except Exception:
+                    o = None
+                await c.close()
+                if o and o['seen'] and o['paths']:
+                    break
+            if not o or not o['paths']:
+                lost.append(x)
+            else:
+                bad += ['%s: %s' % (x, k) for k in leak_judge(o)]
+        await b.close()
+    R.add('규격', RED if bad else YEL if lost else GRN, '사이트 전체', 'H11 로딩 화면 번짐 %d건' % len(bad) if bad else 'H11 로딩 화면을 확인하지 못한 쪽 %d' % len(lost) if lost else 'H11 로딩 화면 번짐 0: %d쪽' % len(ps),
+          '로딩 화면은 잠겨 있습니다. 먼저 그 쪽의 svg{…}·path{…} 규칙을 그 쪽의 상자 안으로 좁히고, 그래도 안 되면 사람에게 알립니다.' if bad else '', bad or lost)
+
+
+# ────────────────────────────── 지도 FPV 안내 S39 ──────────────────────────────
+FPV_LOG = """(() => { const o = { at: 0, log: [] }, see = e => { let a = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n); if (c.display === 'none' || c.visibility === 'hidden') return 0; a *= +c.opacity; } const r = e.getBoundingClientRect(); return r.width > 8 && r.height > 8 ? a : 0; };
+  const e = document.querySelector('[data-usn-fpv]'), p = document.querySelector('#gvPlay'); if (!e || !p) return false; window.__qaFpv = o; o.before = see(e); o.text = e.textContent.trim();
+  p.addEventListener('click', () => { if (o.at) return; o.at = performance.now(); const t = setInterval(() => { const n = document.querySelector('[data-usn-fpv]'), d = performance.now() - o.at; o.log.push([Math.round(d), n ? +see(n).toFixed(2) : 0]); if (d > 8000) clearInterval(t); }, 100); }, true); return true; })()"""
+
+
+def fpv_judge(o):
+    """▶ 를 누른 뒤의 [밀리초, 보이는 정도] → 위반. 나타나기 1초 안, 머무는 시간 3~5초, 사라지는 데 1.2초까지"""
+    bad, log = [], o['log']
+    if o['before'] > .05:
+        bad.append('▶ 를 누르기 전부터 보임')
+    if not re.match(r'FPV\s*(?:ON|OFF)$', o['text']):
+        bad.append('글자가 FPV ON/OFF 가 아님 "%s"' % o['text'][:20])
+    on = [t for t, v in log if v >= .6]
+    if not on or on[0] > 1000:
+        bad.append('▶ 뒤 1초 안에 나타나지 않음')
+    elif not any(t > on[0] and v <= .05 for t, v in log):
+        bad.append('저절로 사라지지 않음')
+    else:
+        gone = next(t for t, v in log if t > on[0] and v <= .05) - on[0]
+        if not 2900 <= gone <= 6400:
+            bad.append('%.1f초 만에 사라짐(3~5초 머문 뒤 페이드아웃)' % (gone / 1000))
+    return bad
+
+
+async def fpv_spec(args, R, base, root):
+    """S39: FPV 가 들어간 지도만. 아직 한 편도 없으면 브라우저를 띄우지 않는다"""
+    rd = lambda f: open(os.path.join(root, f), encoding='utf-8', errors='replace').read() if os.path.exists(os.path.join(root, f)) else ''
+    core = 'data-usn-fpv' in ''.join(rd(f) for f in ('assets/core-v3.js', 'assets/shell/usn-shell.js', 'assets/usannote-hud.js'))
+    has, bad = [], []
+    for f in sorted(glob.glob(os.path.join(root, '*-map.html'))):
+        p, t = os.path.basename(f), rd(os.path.basename(f))
+        ep = re.search(r'episodes/[\w-]+/episode\.json', t)
+        if (not args.only or args.only in p) and (core or 'data-usn-fpv' in t + (rd(ep.group(0)) if ep else '')):
+            has.append(p)
+    if has and os.path.exists(os.path.join(root, 'assets/hud-config.json')):
+        ms = json.loads(rd('assets/hud-config.json')).get('fpvHintMs')
+        if not isinstance(ms, (int, float)) or not 3000 <= ms <= 5000:
+            bad.append('assets/hud-config.json: fpvHintMs 가 3000~5000 이 아님(%s)' % ms)
+    if has:
+        from playwright.async_api import async_playwright
+        async with async_playwright() as pw:
+            b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+            for x in has:
+                c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR')
+                try:
+                    await c.add_init_script("try{localStorage.setItem('usannote_map_tut_v1','1')}catch(e){}")
+                    p = await c.new_page()
+                    await p.goto(base + '/' + x, wait_until='domcontentloaded', timeout=LOAD_LIMIT * 1000)
+                    await p.wait_for_selector('html:not(.us-boot) #gvPlay', state='attached', timeout=LOAD_LIMIT * 1000)
+                    await asyncio.sleep(3)
+                    if await p.evaluate(FPV_LOG):
+                        await p.evaluate("document.querySelector('#gvPlay').click()")
+                        await asyncio.sleep(8.5)
+                        bad += ['%s: %s' % (x, i) for i in fpv_judge(await p.evaluate('__qaFpv'))]
+                    elif not core:
+                        bad.append('%s: FPV 단추나 ▶ 를 찾지 못함' % x)
+                except Exception as e:
+                    bad.append('%s: 확인하지 못함 (%s)' % (x, str(e).split('\n')[0][:160]))
+                await c.close()
+            await b.close()
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S39 지도 FPV 안내 위반 %d건' % len(bad) if bad else 'S39 지도 FPV 안내: 대상 %d편' % len(has), '▶ 직후 나타나 3~5초 뒤 페이드아웃합니다. 시간은 assets/hud-config.json 의 fpvHintMs 에서만 바꿉니다.' if bad else '', bad)
 
 
 async def home_spec(pw, args, R, base):
@@ -5069,6 +5201,8 @@ def run(args):
         if i == 1 and args.scope == 'all':
             asyncio.run(corner_spec(args, R, base, root))
             asyncio.run(sound_spec(args, R, base, root))
+            asyncio.run(fpv_spec(args, R, base, root))
+            asyncio.run(leak_spec(args, R, base, root))
         os.makedirs(args.out, exist_ok=True)
         json.dump(dict(rows=R.rows, sheet=R.sheet, store={k: dict(data=v.get('data'), clay=v.get('clay'), mobile=dict(shot=v.get('mobile', {}).get('shot'))) for k, v in store.items()},
                        img={k: base64.b64encode(v).decode() for k, v in R.img.items()}),
@@ -5109,6 +5243,8 @@ def run(args):
         corner_static(R, root)
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
+        asyncio.run(fpv_spec(args, R, base, root))
+        asyncio.run(leak_spec(args, R, base, root))
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -5153,6 +5289,8 @@ def run(args):
     if not args.merge and (not args.only or args.scope == 'all'):
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
+        asyncio.run(fpv_spec(args, R, base, root))
+        asyncio.run(leak_spec(args, R, base, root))
     route_static(R, root, pages)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
@@ -5181,7 +5319,7 @@ def selftest(args):
     head = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%s — 우산노트</title><style>body{margin:0;background:#445;color:#fff}</style></head><body>'
     w('CLAUDE.md', '\n'.join('| %s | x |' % k for k in SPEC if k != 'H05') + '\n| H99 | x |\n')
     w('favicon.ico', b'', 'wb')                                   # 크롬이 스스로 찾는 파일. 없으면 정상 페이지에 404 가 찍힌다
-    w('assets/usannote-loader.js', '/* ▼ 확정 모양 v3.0 */ var tail = 0; /* ▲ 확정 모양 v3.0 */')
+    w('assets/usannote-loader.js', 'var tail = 0, K = { ringR: [[16.4, 64]] };')
     w('assets/usannote-logo-live.js', 'var G = 88; var WET = 1, HOP = .17; var TICK = [.56, .84, 1.12]; this.flap = function () {};')
     w('assets/shell/usn-shell.css', '\nhtml.usn .usn-wm.usn-wm{ position:absolute; bottom:var(--usn-wb); border:0; background:transparent; transition:none; translate:none; }')
     li = lambda n: '<li data-bm="%s"><a href="%s.html"><h3>%s</h3></a></li>' % (n, n, n)
@@ -5191,7 +5329,7 @@ def selftest(args):
 <nav id="axis" style="position:relative;width:300px;height:30px"><a data-bm="bad-map"><b class="ax-name" style="display:block;width:30px;overflow:hidden;white-space:nowrap">아주 긴 작품 이름</b><i style="position:absolute;left:100px;width:40px;height:5px;background:#123456"></i></a><span>500</span></nav><div id="trackPanel"><button id="trackNow" data-trk="all" style="height:30px;padding:0">통합</button><div id="trackMenu"><button class="trk-opt" data-trk="all" style="height:20px;padding:0"><span class="trk-dot"></span>통합</button></div></div>
 <button data-sub="wars" data-mark-theme="world" style="display:none">w</button><button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
     scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
-    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><span style="position:fixed;right:4px;top:400px">장면을 이해하기 위한 모식 재현</span><button class="usn-gear-b" style="position:fixed;right:0;top:396px;width:44px;height:30px">⚙</button><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><div class="usn-quad" style="position:fixed;right:10px;bottom:90px;width:80px;height:80px">2×2</div><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
+    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><span style="position:fixed;right:4px;top:400px">장면을 이해하기 위한 모식 재현</span><button class="usn-gear-b" style="position:fixed;right:0;top:396px;width:44px;height:30px">⚙</button><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><div class="usn-quad" style="position:fixed;right:10px;bottom:90px;width:80px;height:80px">2×2</div><i data-usn-fpv style="position:fixed;left:0;bottom:200px;width:60px;height:20px;pointer-events:none">FPV</i><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
 <svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg><svg id="oldsign" width="30" height="30" viewBox="0 0 34 36"><path style="fill:#EDBE4F" d="M3 24C3 15.5 9 10.5 17 10.5S31 15.5 31 24z"/></svg>
 <div id="box" style="position:fixed;inset:60px 0 0;background:#aab"></div><div id="mapbox" style="position:fixed;left:0;top:300px;width:200px;height:90px;border-radius:18px 18px 0 0;pointer-events:none"></div><div id="descHead" style="position:absolute;left:0;top:500px;width:300px"><b>설명</b><button id="descMinus" style="margin-left:150px">−</button><button id="descReset">↺</button><button id="descPlus">+</button></div><div style="position:fixed;right:20px;bottom:30px"><p id="cap" style="width:200px;margin:0">자막</p><span class="usn-wm" style="position:absolute;border:2px solid #E5B94C;background:#0E1E36"><i class="usn-umb usan-bare"><svg width="24" height="21" viewBox="0 2 64 56"><path fill="#56779B" d="M8 30h48z"/></svg></i><b>usannote.com</b></span></div><script>
 setInterval(function(){var m=document.getElementById('mapbox');m.style.height=m.style.height==='90px'?'130px':'90px'},300);
@@ -5206,6 +5344,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     # C01: 지도는 세계사에 적고 표에는 전쟁(burgundy), 스페셜은 색 값이 틀림, 점토 작품은 어디에도 없음, 작품은 다른 색 영상을 부름
     CLIP['burgundy'][2].append('bad-map'); CLIP['teal'][2].append('bad-3d')
     w('assets/theme-map.json', json.dumps(dict(categories=dict(world=dict(clip='navy', color='#56779B', band='#132336', topic='world', works=['bad-map']), sci=dict(clip='teal', color='#5C8468', band='#102428', topic='science', works=['bad-3d'])))))
+    w('museum/badloader.html', head % '번진 로딩' + '<!-- usannote-loader.js --><style>svg{fill:none;stroke:currentColor;stroke-width:1.8}@keyframes usl-s{to{opacity:.5}}#usLoader{color:#a8f}.usl-s svg{animation:usl-s 9s}</style><div id="usLoader"><div class="usl-s"><svg width="9" height="9"></svg></div><div class="usl-z"><svg viewBox="-.5 -.5 1 1" width="12" style="fill:currentColor"><path d="M-.2 0h.4v.3h-.4z"/></svg></div></div></body></html>')   # H11
     w('assets/S32.css', '.modal:active{background:#ff0}')
     w('assets/usannote-ask.js', 'module.exports = {AIS: [], LANGS: []};')   # S29: 주소도 링크 속성도 없는 가짜. 나쁜 쪽들은 부르지도 않는다
     w('sw.js', "var MEDIA = /\\.(mp4)$/i; self.addEventListener('install', function () {});")      # P01: mp3 를 빼먹은 서비스 워커. manifest.json 과 사이트맵은 일부러 두지 않는다
@@ -5292,8 +5431,9 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '홈 한 줄 없음': r'메인.*가로 한 줄 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 화면 전환 단추가 남아 있음', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S18 홈': r'메인.*\[S18\].*⚙ 가 없음', 'S12 셸': r'\[S12\].*usn-shell\.js: 서명', 'S18 작품': r'나쁜 스페셜.*\[S18\].*위 40 · 오른쪽 60', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 언어 칸에 ▾',
             'H09 화면': r'메인.*\[H09\].*한국어: 막대 bad-map: 색 #123456 ≠ #56779B.*한국어: 이름 잘림 "아주 긴 작품 이름" \d+px.*한국어: 눈금 500', 'H09 범위': r'메인.*\[H09\].*한국어: 범위 단추 높이 30px < 40px.*한국어: 범위 단추에 색 점이나 ▾ 가 없음.*한국어: 범위 항목 "통합" 높이 20px.*한국어: 범위 목록: 바깥 누르기 뒤에도 닫히지 않음', 'H09 자료': r'사이트 전체\|\[H09\].*bad-map: 기간을 찾지 못함',
+            'H11': r'\[H11\] 로딩 화면 번짐.*badloader\.html: 0·1 에 쪽의 스타일이 번짐: 테두리 1\.8px.*badloader\.html: svg 를 바로 움직임.*usl-s',
             'H10': r'메인.*\[H10\].*badround 13px.*\.card\.acc 0px ≠ 12px',
-            'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
+            'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름.*usannote-loader\.js: 잠근 내용이 바뀜.*usannote-loader\.js: 우산 바깥의 둥근 띠.*usanSplash: 잠근 내용이 바뀜', 'S39': r'\[S39\] 지도 FPV 안내 위반.*bad-map\.html: (?:▶ 를 누르기 전부터 보임|확인하지 못함)', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
             'S27': r'\[S27\] 바로 재생되지 않는 추천 영화 3건.*lost: 재생할 영상 ID 가 없음.*검색 결과로 나가는 링크.*없는 이름 gone', 'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 1열 고정 위반', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'\[S25\] 화면의 서명 글씨가.*relics/index\.html 390×844: 글씨 색 rgb\(243, 227, 184\)', 'S28 화면': r'\[S28\].*화면\).*relics/index\.html 1440×900: 글자 "usannote\.com" #wm', 'S28 코드': r'\[S28\].*파일\).*relics/index\.html:\d+ 왼쪽 아래 자리 #wm', 'S28 따로 그림': r'\[S28\].*crusades-3d\.html:\d+ 서명을 따로 그림', 'S28 PDF': r'\[S28\].*old\.pdf: 왼쪽 아래 글자 표시 · 1쪽|\[S28\] 확인하지 못한 출력물.*old\.pdf', 'S28 공유 그림': r'\[S28\].*assets/og/old\.jpg: 왼쪽 아래에 옛 글자 표시', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S30': r'규격\|red\|나쁜 지도.*\[S30\] 3D 지구본 회전 스위치가 없음', 'S31': r'규격\|red\|나쁜 지도.*\[S31\] 사진 저장·녹화가 없음', 'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S26': r'메인.*\[S26\].*× 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
@@ -5322,6 +5462,9 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     off = dict(snd(0), icon=False)
     if sound_judge(off, [('x', snd(1), snd(2))]) or not all(len(sound_judge(*z)) == 1 for z in ((snd(0), [('x', snd(1), snd(2))]), (off, [('x', snd(1), snd(1))]), (off, [('x', snd(1), snd(2, icon=False))]), (off, [('x', snd(1), snd(2, sync=False))]), (off, [('x', snd(1, voice=False), snd(2, voice=False))]))):
         miss.append('A06 판정')
+    fp = lambda a, z, **k: dict(dict(before=0, text='FPV OFF', log=[[t, 1 if a <= t < z else 0] for t in range(0, 8000, 100)]), **k)
+    if fpv_judge(fp(200, 4400)) or not all(len(fpv_judge(x)) == 1 for x in (fp(200, 9000), fp(200, 1500), fp(2000, 6000), fp(200, 7500), fp(200, 4400, before=1), fp(200, 4400, text='1인칭'))):
+        miss.append('S39 판정')
     lit = lambda *v: luma_judge([(i, x) for i, x in enumerate(v)])
     if [len(lit(120, 121, 3, 122, 121)), len(lit(60, 61, 30, 60, 61)), len(lit(60, 61, 130, 60, 61)), len(lit(90, 90, 30, 30, 30)), len(lit(60, 66, 73, 80, 74, 66, 60))] != [1, 1, 1, 1, 0]:
         miss.append('V02 검은 프레임·휘도 급변 판정')
