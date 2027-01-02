@@ -29,6 +29,7 @@ AudioNode.prototype.connect = function (to) { if (to instanceof AudioDestination
 const C = window.AudioContext, d = C.prototype.decodeAudioData; window.__decoded = 0; C.prototype.decodeAudioData = function () { window.__decoded++; return d.apply(this, arguments); };
 const S = AudioBufferSourceNode.prototype.start; window.__src = []; AudioBufferSourceNode.prototype.start = function () { window.__src.push(this); return S.apply(this, arguments); };
 window.__rms = () => { if (!window.__tap) return 0; const x = new Float32Array(4096); __tap.getFloatTimeDomainData(x); return Math.sqrt(x.reduce((s, v) => s + v * v, 0) / 4096); };
+window.__peak = () => { const x = new Float32Array(4096); __tap.getFloatTimeDomainData(x); return x.reduce((m, v) => Math.max(m, Math.abs(v)), 0); };
 window.__rec = []; window.__start = () => { __rec.length = 0; clearInterval(window.__it); const t0 = performance.now(); window.__it = setInterval(() => __rec.push([(performance.now() - t0) / 1000, __rms()]), 20); }; })()'''
 
 
@@ -61,7 +62,10 @@ def main():
     man = json.loads(json.dumps(man))
     for k in list(wav) + [LOST]:
         man['sounds'][k].pop('loopRangeSec', None)
+        man['sounds'][k]['trimDb'] = 0
         man['sounds'][k]['file'] = dict(name=k + '.wav', sha256=hashlib.sha256(wav.get(k, b'')).hexdigest())
+    sys.path.insert(0, os.path.join(ROOT, 'scripts')); sys.dont_write_bytecode = True
+    import build_sfx as SFX
     fails, n = [], 0
 
     def ok(name, cond, note=''):
@@ -119,6 +123,11 @@ def main():
             ok('빈 칸 %d개 누르기 %dx%d × 5개국어' % (len(empty), *v), not bad and not g.errs and not g.reqs and not over and g.evaluate('USAN_AUDIO.state().context') is None, '콘솔·4xx 0, 요청 0, 겹침 0' if not (bad or g.errs or g.reqs or over) else str((bad[:4], g.errs[:3], g.reqs[:3], over)))
             g.context.close()
 
+        # 1-0. 파일별 보정: 모두 같은 크기가 되는지
+        lv = {k: SFX.loudness(ROOT, e) + e['trimDb'] for k, e in real.items()}
+        far = ['%s %.1f' % x for x in lv.items() if abs(x[1] - man['trimTargetLufs']) > .3]
+        ok('보정 뒤 %d개 모두 %d LUFS ±0.3' % (len(lv), man['trimTargetLufs']), not far, ', '.join(far))
+
         # 1-1. 들어 있는 원본: 하나씩 눌러 모두 소리가 나는지, 루프의 이음매에서 꺼지지 않는지
         g = page()
         loud, dead = {}, []
@@ -146,10 +155,18 @@ def main():
             pk = g.evaluate('__rms()') * math.sqrt(2)
             ok('기본 음량 0.013 (문지기 %s)' % ('있음' if guard else '없음'), abs(dbr(pk, .013)) < .15, '최댓값 %.5f = %.2f dBFS' % (pk, dbr(pk, 1)))
             if guard:
+                off = []
+                for b in ('0.05', '0.10'):
+                    g.click('#pre button:text-is("%s")' % b); g.wait_for_timeout(400)
+                    v, want = g.evaluate('__rms()') * math.sqrt(2), float(b)
+                    lim = .1258 * math.tanh(want / .1258)              # 꽉 찬 사인파는 문지기의 상한에 조금 눌린다
+                    if abs(dbr(v, lim)) > .6 or abs(g.evaluate("USAN_AUDIO.gain('sfx')") / want - 1) > .01:
+                        off.append('%s → %.4f' % (b, v))
+                ok('비교 단추가 그 배율로 나감', not off, ', '.join(off) or g.inner_text('#lvO'))
                 g.evaluate("USAN_AUDIO.volume('sfx', 0)"); g.wait_for_timeout(400)
                 ok('슬라이더 0 = 무음', g.evaluate('__rms()') < 1e-6)
                 g.evaluate("USAN_AUDIO.volume('sfx', 100)"); g.wait_for_timeout(400)
-                v = g.evaluate('__rms()') * math.sqrt(2)
+                v = g.evaluate('__peak()')
                 ok('슬라이더 100, 상한 -18 dBFS 안', dbr(v, 1) < -18, '%.1f dBFS' % dbr(v, 1))
                 g.reload(); g.wait_for_selector('[data-id=bgm_literature]')
                 ok('새로 열어도 음량 기억', g.evaluate("USAN_AUDIO.volume('sfx')") == 100)
@@ -221,6 +238,8 @@ def main():
             g.set_input_files('#file', fs)
             msg = g.inner_text('#msg')
             g.click('[data-id=war_horse_gallop]'); g.click('[data-id=bgm_literature]'); g.wait_for_timeout(2200)
+        if a.shots:
+            g.evaluate("document.querySelector('main').scrollTop = 0"); g.click('#nar'); g.click('#pre button:text-is("0.20")'); g.wait_for_timeout(1500); g.screenshot(path=os.path.join(a.shots, 'compare.png')); g.click('#nar'); g.evaluate("USAN_AUDIO.gain('sfx', .013)"); g.wait_for_timeout(3300)
         ok('내 파일 연결', g.evaluate("USAN_AUDIO.playing('war_horse_gallop') && USAN_AUDIO.playing('bgm_literature')") and g.evaluate('__rms()') > .009 and not g.reqs and not g.errs and 'unknown' in msg, '%s %s' % (msg, g.errs[:2] or g.evaluate('[__rms(), JSON.stringify(USAN_AUDIO.state())]')))
         if a.shots:
             g.evaluate("document.querySelector('main').scrollTop = 420"); g.wait_for_timeout(200); g.screenshot(path=os.path.join(a.shots, 'playing.png'))

@@ -27,6 +27,8 @@ button:active,.pick:active{opacity:.78}button:focus-visible,input:focus-visible,
 .read{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:8px;font-size:14px}.read b{font-variant-numeric:tabular-nums}.read .a{color:var(--gold)}.read .e{color:var(--blue)}
 #cv{display:block;width:100%;height:132px}
 .say{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:12px}
+.pre{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.pre button{padding:8px 2px;font-variant-numeric:tabular-nums}.pre [aria-checked=true]{border-color:var(--gold);color:var(--gold);font-weight:700}
+#lv{display:block;width:100%;height:44px;margin:4px 0 0;accent-color:var(--gold)}#lvO{font-size:14px;font-variant-numeric:tabular-nums;min-height:2.9em}
 #nar{background:var(--gold);border-color:var(--gold);color:#10151E;font-weight:700;min-height:48px;min-width:138px}#nar[aria-pressed=true]{background:none;color:var(--gold)}
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .g button{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center;text-align:start;min-height:64px;background:var(--pane);border-inline-start:4px solid var(--c)}
@@ -42,7 +44,7 @@ button:active,.pick:active{opacity:.78}button:focus-visible,input:focus-visible,
 </style>
 <!-- 사이트와 같은 조건으로 듣기 위해 소리 문지기를 먼저 부른다 -->
 <script src="../usannote-audio-guard.js?v=1.2"></script>
-<script src="usan-audio.js?v=1.0.1"></script>
+<script src="usan-audio.js?v=1.1.0"></script>
 <script src="../usannote-logo-live.js?v=3.1.1" defer></script>
 </head>
 <body>
@@ -57,6 +59,11 @@ button:active,.pick:active{opacity:.78}button:focus-visible,input:focus-visible,
         <div class="read"><span class="a"><span data-t="level"></span> <b id="rd">0.0 dB</b></span><span class="e">2–4 kHz <b id="re">0.0 dB</b></span></div>
         <canvas id="cv" aria-hidden="true"></canvas>
         <div class="say"><button type="button" id="nar" aria-pressed="false"></button><p class="dim" data-t="how"></p></div>
+      </section>
+      <section>
+        <h2 data-t="cmp"></h2><p class="dim" data-t="cmpSub"></p>
+        <div class="pre" id="pre" role="radiogroup"></div>
+        <input type="range" id="lv" min="0" max="100" step="0.1"><p id="lvO"></p>
       </section>
       <section>
         <h2 data-t="own"></h2><p class="dim" data-t="ownSub"></p>
@@ -74,16 +81,17 @@ button:active,.pick:active{opacity:.78}button:focus-visible,input:focus-visible,
   'use strict';
   var A = USAN_AUDIO, $ = function (s) { return document.querySelector(s); }, voice = $('#voice');
   var TEXT = {
-    ko: { title: '효과음과 배경 음악', duck: '해설이 나오면 낮아집니다', level: '음량', play: '해설 듣기', pause: '해설 멈춤', how: '0.4초 만에 내려가고, 멈추면 3초에 걸쳐 돌아옵니다.', own: '파일을 올리기 전에 들어 보기', ownSub: '파일 이름에 ID가 들어 있으면 그 칸에 연결됩니다. 이 화면에서만 쓰이고 저장되지 않습니다.', pick: '소리 파일 고르기', empty: '파일 대기', broken: '읽지 못함', skip: '아직 파일이 없어 조용히 건너뜁니다.', offmsg: '소리가 꺼져 있습니다. ⚙에서 켤 수 있습니다.', put: '{n}개를 연결했습니다.', miss: ' 이름에 맞는 ID가 없는 파일: ', gear: '설정' },
-    en: { title: 'Sound effects and music', duck: 'They dip under the narration', level: 'Level', play: 'Play narration', pause: 'Pause narration', how: 'Down in 0.4 seconds, back over 3 seconds when it stops. Korean recording.', own: 'Listen before you upload', ownSub: 'A file goes to the slot whose ID is in its name. It stays on this screen and is not saved.', pick: 'Choose sound files', empty: 'No file yet', broken: 'Unreadable', skip: 'No file yet, so this is skipped quietly.', offmsg: 'Sound is off. Turn it on in ⚙.', put: '{n} connected.', miss: ' No matching ID: ', gear: 'Settings' },
-    ja: { title: '効果音とBGM', duck: '解説が始まると下がります', level: '音量', play: '解説を聞く', pause: '解説を止める', how: '0.4秒で下がり、止まると3秒かけて戻ります。韓国語の録音です。', own: 'アップロード前に試聴', ownSub: 'ファイル名にIDが入っていれば、その枠につながります。この画面だけで使い、保存しません。', pick: '音声ファイルを選ぶ', empty: 'ファイル待ち', broken: '読み込み不可', skip: 'まだファイルがないため、静かに飛ばします。', offmsg: '音がオフです。⚙でオンにできます。', put: '{n}件をつなぎました。', miss: ' 合うIDがないファイル: ', gear: '設定' },
-    'zh-TW': { title: '音效與背景音樂', duck: '解說時自動降低', level: '音量', play: '播放解說', pause: '暫停解說', how: '0.4 秒內降低，停止後用 3 秒回升。解說為韓語錄音。', own: '上傳前先試聽', ownSub: '檔名含有 ID 就會接到那一格。只在這個畫面使用，不會儲存。', pick: '選擇聲音檔', empty: '等待檔案', broken: '無法讀取', skip: '還沒有檔案，靜靜略過。', offmsg: '聲音已關閉，可在 ⚙ 開啟。', put: '已連接 {n} 個。', miss: ' 找不到對應 ID 的檔案：', gear: '設定' },
-    'zh-CN': { title: '音效与背景音乐', duck: '解说时自动降低', level: '音量', play: '播放解说', pause: '暂停解说', how: '0.4 秒内降低，停止后用 3 秒回升。解说为韩语录音。', own: '上传前先试听', ownSub: '文件名含有 ID 就会接到那一格。只在这个画面使用，不会保存。', pick: '选择声音文件', empty: '等待文件', broken: '无法读取', skip: '还没有文件，静静跳过。', offmsg: '声音已关闭，可在 ⚙ 打开。', put: '已连接 {n} 个。', miss: ' 找不到对应 ID 的文件：', gear: '设置' }
+    ko: { title: '효과음과 배경 음악', duck: '해설이 나오면 낮아집니다', level: '음량', play: '해설 듣기', pause: '해설 멈춤', how: '0.4초 만에 내려가고, 멈추면 3초에 걸쳐 돌아옵니다.', cmp: '효과음 크기 비교', cmpSub: '효과음과 해설을 함께 틀고 크기를 바꿔 보세요. 0.013이 지금 기본값입니다.', under: '{g} · 해설보다 약 {a} dB 작고, 해설 중에는 약 {b} dB 작습니다.', mute: '무음', own: '파일을 올리기 전에 들어 보기', ownSub: '파일 이름에 ID가 들어 있으면 그 칸에 연결됩니다. 이 화면에서만 쓰이고 저장되지 않습니다.', pick: '소리 파일 고르기', empty: '파일 대기', broken: '읽지 못함', skip: '아직 파일이 없어 조용히 건너뜁니다.', offmsg: '소리가 꺼져 있습니다. ⚙에서 켤 수 있습니다.', put: '{n}개를 연결했습니다.', miss: ' 이름에 맞는 ID가 없는 파일: ', gear: '설정' },
+    en: { title: 'Sound effects and music', duck: 'They dip under the narration', level: 'Level', play: 'Play narration', pause: 'Pause narration', how: 'Down in 0.4 seconds, back over 3 seconds when it stops. Korean recording.', cmp: 'Compare effect levels', cmpSub: 'Play an effect with the narration, then change the level. 0.013 is the current default.', under: '{g} · about {a} dB below the narration, about {b} dB below while it speaks.', mute: 'Muted', own: 'Listen before you upload', ownSub: 'A file goes to the slot whose ID is in its name. It stays on this screen and is not saved.', pick: 'Choose sound files', empty: 'No file yet', broken: 'Unreadable', skip: 'No file yet, so this is skipped quietly.', offmsg: 'Sound is off. Turn it on in ⚙.', put: '{n} connected.', miss: ' No matching ID: ', gear: 'Settings' },
+    ja: { title: '効果音とBGM', duck: '解説が始まると下がります', level: '音量', play: '解説を聞く', pause: '解説を止める', how: '0.4秒で下がり、止まると3秒かけて戻ります。韓国語の録音です。', cmp: '効果音の大きさを比べる', cmpSub: '効果音と解説を一緒に流し、大きさを変えてみてください。0.013が今の初期値です。', under: '{g} · 解説より約{a} dB小さく、解説中は約{b} dB小さくなります。', mute: '無音', own: 'アップロード前に試聴', ownSub: 'ファイル名にIDが入っていれば、その枠につながります。この画面だけで使い、保存しません。', pick: '音声ファイルを選ぶ', empty: 'ファイル待ち', broken: '読み込み不可', skip: 'まだファイルがないため、静かに飛ばします。', offmsg: '音がオフです。⚙でオンにできます。', put: '{n}件をつなぎました。', miss: ' 合うIDがないファイル: ', gear: '設定' },
+    'zh-TW': { title: '音效與背景音樂', duck: '解說時自動降低', level: '音量', play: '播放解說', pause: '暫停解說', how: '0.4 秒內降低，停止後用 3 秒回升。解說為韓語錄音。', cmp: '比較音效大小', cmpSub: '同時播放音效與解說，再調整大小。0.013 是目前的預設值。', under: '{g} · 比解說小約 {a} dB，解說時小約 {b} dB。', mute: '靜音', own: '上傳前先試聽', ownSub: '檔名含有 ID 就會接到那一格。只在這個畫面使用，不會儲存。', pick: '選擇聲音檔', empty: '等待檔案', broken: '無法讀取', skip: '還沒有檔案，靜靜略過。', offmsg: '聲音已關閉，可在 ⚙ 開啟。', put: '已連接 {n} 個。', miss: ' 找不到對應 ID 的檔案：', gear: '設定' },
+    'zh-CN': { title: '音效与背景音乐', duck: '解说时自动降低', level: '音量', play: '播放解说', pause: '暂停解说', how: '0.4 秒内降低，停止后用 3 秒回升。解说为韩语录音。', cmp: '比较音效大小', cmpSub: '同时播放音效与解说，再调整大小。0.013 是目前的默认值。', under: '{g} · 比解说小约 {a} dB，解说时小约 {b} dB。', mute: '静音', own: '上传前先试听', ownSub: '文件名含有 ID 就会接到那一格。只在这个画面使用，不会保存。', pick: '选择声音文件', empty: '等待文件', broken: '无法读取', skip: '还没有文件，静静跳过。', offmsg: '声音已关闭，可在 ⚙ 打开。', put: '已连接 {n} 个。', miss: ' 找不到对应 ID 的文件：', gear: '设置' }
   };
   var LABEL = { ko: '한국어', en: 'English', ja: '日本語', 'zh-TW': '繁體中文', 'zh-CN': '简体中文' };
   var COLOR = { war: '#A3625A', sea: '#46858C', ww2: '#A3625A', misc: '#56779B', cc0: '#5C8468', bgm: '#A67C1A' };
   var SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="', PLAY = SVG + 'M7 4.5v15l12-7.5z"/></svg>', STOP = SVG + 'M6 6h12v12H6z"/></svg>';
   var lang = (/[?&]lang=([\w-]+)/.exec(location.search) || [])[1]; if (!TEXT[lang]) lang = 'ko';
+  var PRE = [0.013, 0.05, 0.1, 0.2, 0.4], VOICE = -14;      /* 해설의 기준 음량(LUFS, 규격 A01) */
   var M = null, cells = {}, timer = 0;
   window.USANNOTE_WORK = { playing: function () { return A.playing() || !voice.paused; }, pause: function () { A.hold(); voice.pause(); } };
 
@@ -108,6 +116,13 @@ button:active,.pick:active{opacity:.78}button:focus-visible,input:focus-visible,
     else if (s.loop && A.playing(id)) A.stop(id);
     else A.play(id);
   }
+  function level() {
+    var g = A.gain('sfx'), under = M && g ? VOICE - M.trimTargetLufs - 20 * Math.log10(g) : 0, L = TEXT[lang];
+    document.querySelectorAll('#pre button').forEach(function (b) { b.setAttribute('aria-checked', Math.abs(b.dataset.g / g - 1) < 0.01); });
+    $('#lv').value = A.volume('sfx'); $('#lv').setAttribute('aria-label', L.cmp);
+    var t = g ? L.under.replace('{g}', g.toFixed(3)).replace('{a}', Math.round(under)).replace('{b}', Math.round(under + 10)) : L.mute;
+    $('#lvO').textContent = t; $('#lv').setAttribute('aria-valuetext', t);
+  }
   function paint() {
     var L = TEXT[lang];
     document.documentElement.lang = lang;
@@ -116,7 +131,8 @@ button:active,.pick:active{opacity:.78}button:focus-visible,input:focus-visible,
     $('#nar').textContent = voice.paused ? L.play : L.pause; $('#nar').setAttribute('aria-pressed', !voice.paused);
     document.querySelectorAll('#langs button').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.l === lang); });
     if (!M) return;
-    document.querySelectorAll('[data-g]').forEach(function (e) { e.textContent = M.groups[e.dataset.g][lang]; });
+    level();
+    document.querySelectorAll('h2[data-g]').forEach(function (e) { e.textContent = M.groups[e.dataset.g][lang]; });
     Object.keys(cells).forEach(function (id) {
       var c = cells[id], st = A.status(id), p = A.playing(id);
       c.n.textContent = M.sounds[id].name[lang]; c.b.dataset.st = st; c.b.setAttribute('aria-pressed', p);
@@ -134,6 +150,11 @@ button:active,.pick:active{opacity:.78}button:focus-visible,input:focus-visible,
   document.addEventListener('pointerdown', function (e) { if (!e.target.closest('#panel,#gear')) open(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
 
+  PRE.forEach(function (g) {
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.g = g; b.textContent = g === 0.013 ? '0.013' : g.toFixed(2); b.setAttribute('role', 'radio');
+    b.addEventListener('click', function () { A.gain('sfx', g); }); $('#pre').append(b);
+  });
+  $('#lv').addEventListener('input', function () { A.volume('sfx', +this.value); });
   A.narration(voice);
   $('#nar').addEventListener('click', function () { if (voice.paused) { var p = voice.play(); if (p) p.catch(function () {}); } else voice.pause(); });
   ['play', 'pause', 'ended'].forEach(function (e) { voice.addEventListener(e, paint); });
@@ -164,7 +185,7 @@ button:active,.pick:active{opacity:.78}button:focus-visible,input:focus-visible,
     [[2, '#8DB4DD'], [1, '#F2C95E']].forEach(function (k) { g.beginPath(); log.forEach(function (p, i) { g[i ? 'lineTo' : 'moveTo'](x(p[0]), y(p[k[0]])); }); g.strokeStyle = k[1]; g.lineWidth = 2.5; g.stroke(); });
   }
   requestAnimationFrame(draw);
-  A.on(function (k) { if (k !== 'volume') paint(); });
+  A.on(function (k) { if (k !== 'volume') paint(); else if (M) level(); });
   paint(); A.ready.then(function (m) { M = m; build(); paint(); });
 })();
 </script>

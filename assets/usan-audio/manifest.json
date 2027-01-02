@@ -1,13 +1,14 @@
 {
   "engine": "USAN AUDIO ENGINE",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "schema": 1,
   "_": "소리 목록은 이 파일 한 곳에만 있다. 작품은 ID 로만 부르고 파일 주소를 적지 않는다. file 은 손으로 적지 않는다: assets/sfx/ 에 <ID>.flac 또는 <ID>.wav 를 넣고 python3 scripts/build_sfx.py 를 돌리면 채워진다. file 이 null 인 칸은 요청을 보내지 않고 조용히 건너뛴다.",
   "masters": "../sfx/",
   "defaultGain": 0.013,
   "volume": {
-    "rangeDb": 28,
-    "_": "슬라이더 50 = defaultGain, 1~100 = 기본에서 ±14 dB, 0 = 무음"
+    "downDb": 14,
+    "maxGain": 0.5,
+    "_": "슬라이더 0 = 무음, 1~50 = 기본보다 14 dB 아래부터 기본(defaultGain)까지, 50~100 = 기본부터 maxGain 까지. dB 로 고르게 움직인다"
   },
   "duck": {
     "db": -10,
@@ -75,7 +76,7 @@
       "status": "confirmed",
       "loop": true,
       "loopCrossfadeSec": 0.02,
-      "trimDb": 0,
+      "trimDb": 37.9,
       "highpassHz": 45,
       "name": {
         "ko": "말발굽 질주",
@@ -106,7 +107,7 @@
       "kind": "sfx",
       "status": "confirmed",
       "loop": false,
-      "trimDb": 0,
+      "trimDb": 17.0,
       "highpassHz": 45,
       "name": {
         "ko": "갑옷 소리",
@@ -134,7 +135,7 @@
       "status": "confirmed",
       "loop": true,
       "loopCrossfadeSec": 0.02,
-      "trimDb": 0,
+      "trimDb": 9.0,
       "highpassHz": 45,
       "name": {
         "ko": "군대 행군",
@@ -166,7 +167,7 @@
       "status": "confirmed",
       "loop": true,
       "loopCrossfadeSec": 0.1,
-      "trimDb": 0,
+      "trimDb": 10.4,
       "highpassHz": 45,
       "name": {
         "ko": "먼 전투",
@@ -197,7 +198,7 @@
       "kind": "sfx",
       "status": "confirmed",
       "loop": false,
-      "trimDb": 0,
+      "trimDb": -0.6,
       "highpassHz": 45,
       "name": {
         "ko": "트레뷰셋 발사",
@@ -213,9 +214,11 @@
         "lossless": false
       },
       "source": {
-        "origin": null,
+        "origin": "ai_generated",
+        "tool": "ElevenLabs",
+        "label": "elevenlabs_v3",
         "original": "21_siege_trebuchet.mp3",
-        "note": "꾸러미 목록에 만든 방법이 적혀 있지 않음"
+        "note": "받은 목록에는 없어 사람이 확인해 줌(2027-01-02)"
       }
     },
     "wall_collapse_stone": {
@@ -223,7 +226,7 @@
       "kind": "sfx",
       "status": "confirmed",
       "loop": false,
-      "trimDb": 0,
+      "trimDb": 0.6,
       "highpassHz": 45,
       "name": {
         "ko": "성벽 붕괴",
@@ -239,9 +242,11 @@
         "lossless": false
       },
       "source": {
-        "origin": null,
+        "origin": "ai_generated",
+        "tool": "ElevenLabs",
+        "label": "elevenlabs_v3",
         "original": "22_wall_collapse_stone.mp3",
-        "note": "꾸러미 목록에 만든 방법이 적혀 있지 않음"
+        "note": "받은 목록에는 없어 사람이 확인해 줌(2027-01-02)"
       }
     },
     "city_construction": {
@@ -250,7 +255,7 @@
       "status": "confirmed",
       "loop": true,
       "loopCrossfadeSec": 0.5,
-      "trimDb": 0,
+      "trimDb": 5.2,
       "highpassHz": 45,
       "name": {
         "ko": "도시 건설",
@@ -266,9 +271,11 @@
         "lossless": false
       },
       "source": {
-        "origin": null,
+        "origin": "ai_generated",
+        "tool": "ElevenLabs",
+        "label": "elevenlabs_v3",
         "original": "23_city_construction.mp3",
-        "note": "꾸러미 목록에 만든 방법이 적혀 있지 않음"
+        "note": "받은 목록에는 없어 사람이 확인해 줌(2027-01-02)"
       },
       "loopRangeSec": [
         0.9,
@@ -281,7 +288,7 @@
       "status": "confirmed",
       "loop": true,
       "loopCrossfadeSec": 0.5,
-      "trimDb": 0,
+      "trimDb": 12.7,
       "highpassHz": 45,
       "name": {
         "ko": "목선 선체",
@@ -312,7 +319,7 @@
       "kind": "sfx",
       "status": "confirmed",
       "loop": false,
-      "trimDb": 0,
+      "trimDb": 14.8,
       "highpassHz": 45,
       "name": {
         "ko": "돛과 밧줄",
@@ -340,7 +347,7 @@
       "status": "confirmed",
       "loop": true,
       "loopCrossfadeSec": 1,
-      "trimDb": 0,
+      "trimDb": 2.0,
       "highpassHz": 45,
       "name": {
         "ko": "해안 파도",
@@ -371,7 +378,7 @@
       "kind": "sfx",
       "status": "confirmed",
       "loop": false,
-      "trimDb": 0,
+      "trimDb": 1.6,
       "highpassHz": 45,
       "name": {
         "ko": "먼 포격",
@@ -399,7 +406,7 @@
       "status": "confirmed",
       "loop": true,
       "loopCrossfadeSec": 0.5,
-      "trimDb": 0,
+      "trimDb": 8.8,
       "highpassHz": 45,
       "name": {
         "ko": "궤도 차량",
@@ -430,7 +437,7 @@
       "kind": "sfx",
       "status": "confirmed",
       "loop": false,
-      "trimDb": 0,
+      "trimDb": -3.6,
       "highpassHz": 45,
       "name": {
         "ko": "항공기 통과",
@@ -457,7 +464,7 @@
       "kind": "sfx",
       "status": "confirmed",
       "loop": false,
-      "trimDb": 0,
+      "trimDb": 18.0,
       "highpassHz": 45,
       "name": {
         "ko": "기계 작동",
@@ -484,7 +491,7 @@
       "kind": "sfx",
       "status": "confirmed",
       "loop": false,
-      "trimDb": 0,
+      "trimDb": 17.3,
       "highpassHz": 45,
       "name": {
         "ko": "책장 넘김",
@@ -511,7 +518,7 @@
       "kind": "sfx",
       "status": "confirmed",
       "loop": false,
-      "trimDb": 0,
+      "trimDb": 1.1,
       "highpassHz": 45,
       "name": {
         "ko": "장면 전환",
@@ -538,7 +545,7 @@
       "kind": "sfx",
       "status": "confirmed",
       "loop": false,
-      "trimDb": 0,
+      "trimDb": 4.2,
       "highpassHz": 45,
       "name": {
         "ko": "지도 핀",
@@ -739,5 +746,6 @@
       "file": null,
       "source": null
     }
-  }
+  },
+  "trimTargetLufs": -20
 }

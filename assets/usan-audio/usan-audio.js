@@ -1,5 +1,5 @@
 /*!
- * USAN AUDIO ENGINE v1.0.1 · 우산노트 공용 효과음·배경 음악
+ * USAN AUDIO ENGINE v1.1.0 · 우산노트 공용 효과음·배경 음악
  * 완성된 소리 파일만 재생한다. 브라우저에서 소리를 만들어 내는 코드는 없다.
  *
  *   USAN_AUDIO.play('war_horse_gallop');        // 반드시 누른 그 이벤트 안에서. 루프는 stop() 까지 이어진다
@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (window.USAN_AUDIO) return;
-  var W = window, D = document, VERSION = '1.0.1', KEY = 'usannote_sfx_v1';
+  var W = window, D = document, VERSION = '1.1.0', KEY = 'usannote_sfx_v2';
   var HERE = new URL('.', (D.currentScript && D.currentScript.src) || location.href).href;
   var MAX_VOICES = 4, BGM_FADE = 1.5;
 
@@ -46,10 +46,15 @@
   function has(id) { var s = item(id); return !!(s && !broken[id] && (local[id] || (s.file && s.file.name))); }
   function url(s) { return new URL((M.masters || '../sfx/') + s.file.name + '?v=' + String(s.file.sha256 || '').slice(0, 8), HERE).href; }
 
-  /* 슬라이더 50 이 기본 음량이다. 0 은 무음, 나머지는 dB 로 고르게 움직인다 */
+  /* 슬라이더 50 이 기본 음량이다. 0 은 무음, 아래로 downDb, 위로 maxGain 까지 dB 로 고르게 움직인다 */
+  function scale() { var v = (M && M.volume) || {}, g = (M && M.defaultGain) || 0.013; return { g: g, down: v.downDb || 14, up: db((v.maxGain || 0.5) / g) }; }
   function gainAt(p) {
     p = clamp(p, 0, 100); if (!p) return 0;
-    return ((M && M.defaultGain) || 0.013) * lin((p - 50) / 100 * ((M && M.volume && M.volume.rangeDb) || 28));
+    var s = scale(); return s.g * lin((p - 50) / 50 * (p < 50 ? s.down : s.up));
+  }
+  function posAt(g) {
+    if (!(g > 0)) return 0;
+    var s = scale(), d = db(g / s.g); return clamp(50 + d / (d < 0 ? s.down : s.up) * 50, 0.1, 100);
   }
 
   /* ───────── 소리 길: 목소리 → 하이패스 → 음량 → 다이내믹 EQ → 덕킹 → 출구 ───────── */
@@ -176,7 +181,7 @@
     mine.push(v); tell('change');
     load(id).then(function (a) {
       if (v.dead) return;
-      var src = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime, top = lin((s.trimDb || 0) + (+opt.gainDb || 0)), rise = opt.fade == null ? (s.loop ? 0.6 : 0) : +opt.fade, tail;
+      var src = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime, top = lin((local[id] ? 0 : s.trimDb || 0) + (+opt.gainDb || 0)), rise = opt.fade == null ? (s.loop ? 0.6 : 0) : +opt.fade, tail;
       src.buffer = a.b; src.loop = !!s.loop; if (s.loop) { src.loopStart = a.from; src.loopEnd = a.end; }
       if (rise > 0) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(top, t + rise); } else g.gain.value = top;
       src.connect(g); tail = highpass(g, s.highpassHz);
@@ -212,7 +217,7 @@
       el.loop = true; el.preload = 'auto';
       if (local[id]) me.blob = el.src = URL.createObjectURL(local[id]); else el.src = url(s);
       ctx.createMediaElementSource(el).connect(g); me.tail = highpass(g, s.highpassHz); me.tail.connect(bus.bgm);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lin(s.trimDb || 0), t + BGM_FADE);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(lin(local[id] ? 0 : s.trimDb || 0), t + BGM_FADE);
       el.addEventListener('error', function () { if (tune === me) { broken[id] = true; tune = null; tell('change'); } });
       tune = me; quiet(el.play());
     }
@@ -279,7 +284,7 @@
     sw.appendChild(D.createElement('span')); sw.appendChild(D.createElement('i')); box.appendChild(sw);
     ['sfx', 'bgm'].forEach(function (k) {
       var l = D.createElement('label'), s = D.createElement('span'), o = D.createElement('output'), i = D.createElement('input');
-      l.className = 'ua-sl'; i.type = 'range'; i.min = 0; i.max = 100; i.step = 1; i.id = 'ua-' + k; i.addEventListener('input', function () { volume(k, +i.value); });
+      l.className = 'ua-sl'; i.type = 'range'; i.min = 0; i.max = 100; i.step = 0.1; i.id = 'ua-' + k; i.addEventListener('input', function () { volume(k, +i.value); });
       l.appendChild(s); l.appendChild(o); l.appendChild(i); box.appendChild(l); rows[k] = { s: s, o: o, i: i };
     });
     box.appendChild(re);
@@ -294,7 +299,8 @@
   }
 
   W.USAN_AUDIO = {
-    version: VERSION, ready: ready, play: play, stop: stop, bgm: bgm, narration: narration, enabled: enabled, volume: volume, settings: settings, playing: playing, hold: hold,
+    version: VERSION, ready: ready, play: play, stop: stop, bgm: bgm, narration: narration, enabled: enabled, volume: volume,
+    gain: function (kind, g) { if (g !== undefined) volume(kind, posAt(g)); return gainAt(pos[kind]); }, settings: settings, playing: playing, hold: hold,
     stopAll: function (f) { want = {}; Object.keys(live).forEach(function (id) { stop(id, f); }); bgm(null); },
     preload: function (ids) { return ready.then(function () { return on && context() ? Promise.all([].concat(ids).filter(function (id) { return has(id) && item(id).kind === 'sfx'; }).map(function (id) { return load(id).then(function () {}, function () {}); })) : []; }); },
     unload: function (id) { stop(id); delete buffers[id]; },

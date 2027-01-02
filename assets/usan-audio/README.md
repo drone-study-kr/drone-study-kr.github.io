@@ -25,14 +25,14 @@
 확정 17종이 들어 있고, CC0 대기 4칸과 배경 음악 6칸은 비어 있다.
 
 - 받은 파일을 이름만 바꿔 그대로 넣었다. 128 kbps MP3라 무손실이 아니다(`lossless: false`). FLAC으로 바꿔 저장해도 잃은 음질은 돌아오지 않으므로 바꾸지 않았다. 무손실 원본이 생기면 같은 ID의 `.flac`이나 `.wav`로 갈아 끼운다.
-- 녹음이 아니라 AI로 만든 소리다(`source.origin`). `siege_trebuchet`, `wall_collapse_stone`, `city_construction`은 만든 방법이 받은 목록에 없어 비워 두었다.
-- 파일끼리 평균 음량이 −16~−58 LUFS로 다르다. `trimDb`는 아직 모두 0이다.
+- 녹음이 아니라 ElevenLabs로 만든 소리다(`source`).
+- 원본의 평균 음량은 −16~−58 LUFS로 제각각이라, `trimDb`로 모두 −20 LUFS(`trimTargetLufs`)에 맞춘다. 원본을 넣거나 바꾸면 `python3 scripts/build_sfx.py --trim`으로 다시 잰다.
 
 ## 쓰는 법
 
 ```html
 <script src="/assets/usannote-audio-guard.js?v=1.2"></script>   <!-- 언제나 먼저 -->
-<script src="/assets/usan-audio/usan-audio.js?v=1.0.1"></script>
+<script src="/assets/usan-audio/usan-audio.js?v=1.1.0"></script>
 <script>
 USAN_AUDIO.narration(audio);                                     // 해설 <audio>
 button.onclick = function () { USAN_AUDIO.play('sea_shore_wave'); };   // 누른 그 이벤트 안에서
@@ -46,7 +46,8 @@ button.onclick = function () { USAN_AUDIO.play('sea_shore_wave'); };   // 누른
 | `bgm(ID)` / `bgm(null)` | 배경 음악을 바꾸거나 끈다(1.5초 겹침) |
 | `narration(audio)` | 이 해설이 나오는 동안 낮춘다. 해제하는 함수를 돌려준다 |
 | `settings(상자, { lang })` | `⚙` 패널에 스위치, 슬라이더 둘, 기본값 단추를 넣는다 |
-| `enabled(참·거짓)` `volume('sfx'·'bgm', 0~100)` | 켜기·끄기, 음량. 기억한다(`usannote_sfx_v1`) |
+| `enabled(참·거짓)` `volume('sfx'·'bgm', 0~100)` | 켜기·끄기, 음량. 기억한다(`usannote_sfx_v2`) |
+| `gain('sfx'·'bgm', 0.1)` | 음량을 배율로 정하거나 읽는다 |
 | `status(ID)` | `ready` `empty`(파일 없음) `broken`(받거나 풀지 못함) `unknown` |
 | `preload([ID])` `unload(ID)` `playing(ID)` `state()` `on(함수)` | 미리 받기, 비우기, 지금 상태, 바뀔 때 알림 |
 
@@ -57,7 +58,7 @@ button.onclick = function () { USAN_AUDIO.play('sea_shore_wave'); };   // 누른
 | | 값 |
 |---|---|
 | 기본 음량 | `defaultGain` 0.013 (계산하면 −37.72 dB) |
-| 슬라이더 | 50이 기본, 1~100은 ±14 dB, 0은 무음 |
+| 슬라이더 | 50이 기본, 아래로 14 dB, 위로 배율 0.5까지(`volume.maxGain`), 0은 무음 |
 | 덕킹 | −10 dB, 0.4초에 내려가고 3초에 돌아온다 |
 | 다이내믹 EQ | 2~4 kHz를 −3~−6 dB. 효과음과 음악이 그 대역에 몰려 있을수록 깊게 판다 |
 | 하이패스 | 24 dB/oct, 20~45 Hz 안에서 칸마다. 효과음 45, 배경 음악 30, `science_deep_resonance` 20 |

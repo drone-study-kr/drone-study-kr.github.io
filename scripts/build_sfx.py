@@ -2,6 +2,7 @@
 """효과음·배경 음악 원본(assets/sfx/)을 읽어 assets/usan-audio/manifest.json 의 file 칸을 채운다. 규격 A07.
 
   python3 scripts/build_sfx.py            원본을 넣거나 바꾸거나 지운 뒤 한 번 돌리고 함께 커밋한다
+  python3 scripts/build_sfx.py --trim     위에 더해 파일마다 음량을 재어 trimDb 를 다시 정한다(ffmpeg 필요). 원본은 고치지 않는다
   python3 scripts/build_sfx.py --check    고치지 않고 보기만 한다. 어긋나면 종료 코드 1
 
 원본 이름은 <ID>.flac 또는 <ID>.wav. 파일이 없는 칸은 null 이고, 엔진은 그 칸에 요청을 보내지 않는다.
@@ -13,6 +14,7 @@ import json
 import os
 import re
 import struct
+import subprocess
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -155,17 +157,27 @@ def problems(root=ROOT):
     return bad, warn
 
 
-def build(root=ROOT):
+def loudness(root, e):
+    """들리는 상태 그대로 잰 평균 음량(LUFS): 엔진과 같은 하이패스를 지나고, 루프는 되풀이하는 구간만"""
+    hz, z = e['highpassHz'], e.get('loopRangeSec')
+    f = ('atrim=%s:%s,' % tuple(z) if z else '') + ','.join('highpass=f=%s:width_type=q:w=%s' % (hz, q) for q in (.5412, 1.3066)) + ',ebur128'
+    p = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', os.path.join(root, MASTERS, e['file']['name']), '-af', f, '-f', 'null', '-'], capture_output=True, text=True)
+    return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', p.stderr)[-1])
+
+
+def build(root=ROOT, trim=False):
     m, have = load(root), masters(root)
     for k, e in m['sounds'].items():
         e['file'] = facts(root, have[k][0]) if len(have.get(k, [])) == 1 else None
+        if trim and e['file'] and e['kind'] == 'sfx':
+            e['trimDb'] = round(m['trimTargetLufs'] - loudness(root, e), 1)
     with open(os.path.join(root, MANIFEST), 'w', encoding='utf-8') as f:
         f.write(json.dumps(m, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':
     if '--check' not in sys.argv:
-        build()
+        build(trim='--trim' in sys.argv)
     bad, warn = problems()
     S = load(ROOT)['sounds']
     print('원본 %d / %d칸' % (sum(bool(e['file']) for e in S.values()), len(S)))
