@@ -4,7 +4,7 @@
    · 글·사실·좌표의 원본은 episodes/<편>/episode.json 하나다. webgl-maps/<편>.json 은 거기서 만든 시각표일 뿐이다(scripts/build_webgl_maps.py)
    · 같은 시각이면 언제나 같은 그림이다. 이동체와 카메라는 앞 장을 기억하지 않는다(이름표의 자리만 기억한다)
 
-   쓰기  import { createMap } from '/assets/usan-world/webgl-map-core.js?v=4';
+   쓰기  import { createMap } from '/assets/usan-world/webgl-map-core.js?v=5';
          const map = await createMap(상자, { key: 'alexander', lang: 'ko' });
          map.show(0);  map.update(37.5, { dt, playing: true });     // 장면 번호, 장면의 몇 %
 
@@ -103,7 +103,7 @@ class Labels {
       /* [v2.0] 병사 · 배 · 유적이 선 자리는 글자를 얹지 않는 벽이다. 가까운 여덟 방향 → 조금 먼 여덟 방향 → 더 먼 여덟 방향에서 찾고, 그래도 없으면 지나갈 때까지 글자가 물러난다 */
       if (first || (!ok && (moved || it.bad > (near(r, 0) ? .3 : .7)))) {
         for (let m = 0, n = it.mid ? 1 : 8, far = it.mid ? [1] : [1, 2.1, 3.4, 5]; m < n * far.length; m++) { const d = m % n, g = far[m / n | 0], q = off(it, d, g), z = rect(it, l.x, l.y, q); if (!hit(z, 4, LIMIT.clear + 4)) { if (!first && (d !== it.dir || g !== it.far)) { this.log.turns++; if (it.on || it.was) it.cool = .36; } it.dir = d; it.far = g; o = q; r = z; ok = true; break; } }
-it.rx = l.x; it.ry = l.y; it.bad = 0; if (it.dir < 0) { it.dir = 0; o = off(it, 0); r = rect(it, l.x, l.y, o); ok = false; }
+        it.rx = l.x; it.ry = l.y; it.bad = 0; if (it.dir < 0) { it.dir = 0; o = off(it, 0); r = rect(it, l.x, l.y, o); ok = false; }
       }
       if (dot) used.push(dot); it.ok = ok; if (ok) { used.push(r); if (it.cool > 0) it.cool -= dt; else now.add(it); } it.tx = o[0]; it.ty = o[1]; it.ax = l.x; it.ay = l.y;
     }
