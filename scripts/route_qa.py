@@ -108,8 +108,28 @@ async def page_scan(pw, base, path, chrome='', log=None, only=0):
                 continue
             await p.evaluate("i => { const q = document.querySelector('#steps .step[data-era=\"' + i + '\"]') || document.querySelectorAll('#steps .step')[i]; if (ROME.cur() !== i) q.click(); }", i)
             await p.wait_for_timeout(1800)
-            await p.evaluate("() => { try { window.USAN_DGATE && USAN_DGATE.pause(); } catch (e) {} }")
-            r = await p.evaluate(DRAW)
+            # 감상으로 열리는 화면(S40)은 길을 재생에 맞춰 그려 가고, 지난 길은 일부러 옅게 둔다. 그리는 도중에 재면 아직 안 그린 곳이 끊김으로,
+            # 옅은 길은 '못 찾음'으로 잡힌다. 끝까지 재생한 뒤 모든 길이 제 진하기로 보이는 탐색으로 바꿔 잰다(다른 지도와 같은 조건). 기준(GAP·TURN)은 같다
+            if await p.evaluate("() => { const g = window.USAN_DGATE; if (!g) return false; try { if (g.state().on && g.seek && window.MV2 && MV2.mode) { g.seek(100); g.pause(); return true; } g.pause(); } catch (e) {} return false; }"):
+                await p.wait_for_timeout(600)
+                at = await p.evaluate("() => [ROME.cur(), USAN_DGATE.state().pct]")
+                await p.evaluate("() => MV2.mode('explore')")
+                last, same = None, 0
+                for _ in range(60):                                # 길이 다 자랄 때까지(느린 서버는 30초까지)
+                    await p.wait_for_timeout(500)
+                    rv = await p.evaluate("() => { const G = window.EXPLORATION_GLOBE, f = G && (G.probe || G.v2 && G.v2.probe); return f ? JSON.stringify(f().rv || []) : ''; }")
+                    same = same + 1 if rv == last else 0
+                    last = rv
+                    if same >= 3:
+                        break
+                if same < 3 or at[0] != i or at[1] < 99.9 or await p.evaluate("() => MV2.current() !== 'explore' || ROME.cur()") != i:
+                    yel.append('%d장면: 끝까지 재생한 자리를 만들지 못해 재지 못함(%d장면 %.0f%%)' % (i + 1, at[0] + 1, at[1]))
+                    await p.evaluate("() => MV2.mode('watch')")
+                    continue
+                r = await p.evaluate(DRAW)
+                await p.evaluate("() => MV2.mode('watch')")
+            else:
+                r = await p.evaluate(DRAW)
             if r.get('skip'):
                 other += await p.evaluate('i => ROME.SCENES[i].arrows.length', i)
                 continue
