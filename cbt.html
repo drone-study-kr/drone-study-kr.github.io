@@ -895,16 +895,33 @@ function setGrad(id, on){
   if (on) LS.set('grad_q_'+id, 1); else LS.remove('grad_q_'+id);
 }
 
+/* 저장된 기록은 [가져오기]로 바뀔 수 있다. 숫자가 아닌 값은 버리고, 화면에는 숫자만 넘긴다 */
+function numIn(v, lo, hi){
+  if (typeof v !== 'number' && (typeof v !== 'string' || !v.trim())) return null;
+  v = Number(v); return isFinite(v) ? Math.min(hi, Math.max(lo, v)) : null;
+}
+function cleanRecord(r){
+  if (!r || typeof r !== 'object') return null;
+  var score = numIn(r.score, 0, 100), correct = numIn(r.correct, 0, 40), answered = numIn(r.answered, 0, 40);
+  if (score == null || correct == null) return null;
+  return {at:numIn(r.at, 0, 8.64e15) || 0, correct:Math.round(correct), answered:answered == null ? 40 : Math.round(answered),
+          score:score, passed:r.passed === true, mode:r.mode === 'study' ? 'study' : 'exam'};
+}
+function cleanTimer(t){
+  var remain = t && typeof t === 'object' ? numIn(t.remain, 0, META.minutes * 60) : null;
+  return remain == null ? null : {remain:remain, running:t.running === true, ts:numIn(t.ts, 0, 8.64e15) || Date.now()};
+}
+
 var S = {};
 function loadSet(k){
   if (S[k]) return S[k];
   var base = {
     answers: new Array(40).fill(-1),
     counted: new Array(40).fill(0),
-    submitted: LS.get('s'+k+'_submitted', null),
-    best: LS.get('s'+k+'_best', null),
-    last: LS.get('s'+k+'_last', null),
-    timer: LS.get('s'+k+'_timer', null),
+    submitted: cleanRecord(LS.get('s'+k+'_submitted', null)),
+    best: numIn(LS.get('s'+k+'_best', null), 0, 100),
+    last: cleanRecord(LS.get('s'+k+'_last', null)),
+    timer: cleanTimer(LS.get('s'+k+'_timer', null)),
     mode: LS.get('s'+k+'_mode', LS.get('cfg_mode','exam'))
   };
   var a = LS.get('s'+k+'_answers', null);
@@ -912,7 +929,6 @@ function loadSet(k){
   var c = LS.get('s'+k+'_counted', null);
   if (Array.isArray(c) && c.length === 40) base.counted = c.map(function(x){ return x ? 1 : 0; });
   if (base.mode !== 'study') base.mode = 'exam';
-  if (base.submitted && typeof base.submitted !== 'object') base.submitted = null;
   S[k] = base; return base;
 }
 function saveAnswers(k){ var s=S[k]; LS.set('s'+k+'_answers', s.answers); LS.set('s'+k+'_counted', s.counted); }
@@ -942,7 +958,7 @@ function renderRich(text){
   return h;
 }
 function plainRich(text){ return String(text).replace(/==(.+?)==/g,'$1').replace(/!!(.+?)!!/g,'$1'); }
-function fmtScore(x){ return (typeof x === 'number' && !Number.isInteger(x)) ? x.toFixed(1) : String(x); }
+function fmtScore(x){ x = numIn(x, 0, 100); return x == null ? '—' : Number.isInteger(x) ? String(x) : x.toFixed(1); }   /* 언제나 숫자나 '—' 만 돌려준다 */
 function fmtRate(r){ return (r == null) ? '—' : Math.round(r) + '%'; }
 function fmtOverall(r){ return (r == null) ? '—' : r.toFixed(1) + '%'; }
 function pad2(n){ return (n<10?'0':'')+n; }
@@ -1564,7 +1580,7 @@ function renderExam(){
     out += '<section class="resultcard ' + (r.passed ? 'pass' : 'fail') + '" aria-label="채점 결과">' +
       '<div class="result-top"><div class="scorecircle"><b>' + fmtScore(r.score) + '</b><span>점</span></div>' +
       '<div class="result-info"><div class="verdict">' + (r.passed ? '✅ 합격' : '❌ 불합격') + '</div>' +
-      '<div class="verdict-sub">합격선 70점 · 40문항 중 ' + r.correct + '문항 정답 (오답 ' + wrongN + (unanswered ? ' · 미응답 ' + unanswered : '') + ')</div>' +
+      '<div class="verdict-sub">합격선 70점 · 40문항 중 ' + esc(r.correct) + '문항 정답 (오답 ' + wrongN + (unanswered ? ' · 미응답 ' + unanswered : '') + ')</div>' +
       '<div class="verdict-sub">목표 ' + cfg().target + '점 ' + (r.score >= cfg().target ? '달성! 🎉' : ('까지 ' + (cfg().target - r.score) + '점')) + ' · 실전 최고 ' + fmtScore(s.best) + '점</div></div></div>' +
       '<div class="result-actions">' +
       '<button class="btn primary" data-act="reviewAll">문제·해설 보기</button>' +
@@ -1574,7 +1590,7 @@ function renderExam(){
   } else {
     if (submitted){
       var rr = s.submitted;
-      out += '<div class="okbanner">' + fmtScore(rr.score) + '점 · ' + (rr.passed ? '합격' : '불합격') + ' · ' + rr.correct + '/40 정답 — 문제를 눌러 해설을 확인하거나 <button class="btn sm primary" data-act="showResult" style="margin-left:6px">결과 요약</button></div>';
+      out += '<div class="okbanner">' + fmtScore(rr.score) + '점 · ' + (rr.passed ? '합격' : '불합격') + ' · ' + esc(rr.correct) + '/40 정답 — 문제를 눌러 해설을 확인하거나 <button class="btn sm primary" data-act="showResult" style="margin-left:6px">결과 요약</button></div>';
     } else {
       out += '<div class="modebar"><div class="seg" role="group" aria-label="모드 선택">' +
         '<button class="segbtn' + (s.mode === 'exam' ? ' on' : '') + '" data-act="setMode" data-mode="exam">실전 모드</button>' +
@@ -1587,7 +1603,7 @@ function renderExam(){
       out += '<section class="resultcard ' + (ls.passed ? 'pass' : 'fail') + '" aria-label="학습 완료">' +
         '<div class="result-top"><div class="scorecircle"><b>' + fmtScore(ls.score) + '</b><span>점</span></div>' +
         '<div class="result-info"><div class="verdict">📘 학습 모드 완료</div>' +
-        '<div class="verdict-sub">40문항 중 ' + (ls.correct || 0) + '문항 정답 · ' + (ls.passed ? '합격선 70점 이상' : '합격선 70점 미만') + '</div>' +
+        '<div class="verdict-sub">40문항 중 ' + esc(ls.correct || 0) + '문항 정답 · ' + (ls.passed ? '합격선 70점 이상' : '합격선 70점 미만') + '</div>' +
         '<div class="verdict-sub">실전 감각은 실전 모드로 다시 확인해 보세요.</div></div></div>' +
         '<div class="result-actions"><button class="btn primary" data-act="askReset">실전 모드로 새로 풀기</button>' +
         '<button class="btn" data-act="gotoNotes">오답노트 보기</button></div></section>';
