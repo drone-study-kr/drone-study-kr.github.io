@@ -1,0 +1,50 @@
+{
+  "$about": "USAN_WORLD 공용 프리셋. 읽는 곳은 assets/usan-world/camera.js 의 preset(). 작품 이름과 장면 번호는 적지 않는다. cameras 의 limits 는 camera.js 의 한도를 좁힐 수만 있다. 색은 assets/theme-map.json 에서만 정한다.",
+  "id": "civilization",
+  "version": "1.0",
+  "name": {
+    "ko": "문명",
+    "en": "Civilization",
+    "ja": "文明",
+    "zh-TW": "文明",
+    "zh-CN": "文明"
+  },
+  "packs": {
+    "use": [],
+    "planned": ["ruins", "human"]
+  },
+  "camera": "documentary",
+  "cameras": {
+    "documentary": {
+      "limits": {}
+    },
+    "fpv": {
+      "limits": {
+        "turn": 12,
+        "roll": 2
+      },
+      "use": "길과 물길을 따라 도시로 들어간다"
+    },
+    "explore": {
+      "limits": {
+        "pitch": [8, 80]
+      }
+    },
+    "literary-atlas": {
+      "limits": {},
+      "use": "유적의 실제 자리를 차례로 짚는다"
+    },
+    "webxr": {
+      "limits": {},
+      "use": "유적 안에 서서 둘러본다"
+    }
+  },
+  "light": {
+    "sky": "dawn",
+    "fog": 0.25
+  },
+  "pace": {
+    "shot": [8, 18]
+  },
+  "rules": ["M03", "M04", "T07"]
+}
