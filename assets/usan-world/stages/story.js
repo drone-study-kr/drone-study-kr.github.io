@@ -5,7 +5,7 @@
                   추천 카드, 퀴즈, 안내를 띄우지 않는다. 화면을 벗어나면 끝난다(돌아와도 스스로 다시 재생하지 않는다)
    · 15초 루프   주소에 ?story=loop. 세로 9:16 한 칸에 처음과 끝이 이어지는 길을 되풀이한다. &clean=1 이면 서명 없는 편집용 원본. loopAt(초) 로 한 장씩 뽑는다
    작품이 할 일  ① 엔진이 한 장 그릴 때마다 USAN_STORY.view(초) 를 부르고 돌려받은 구도를 쓴다  ② USAN_STORY.work({…}) 한 번
-     work({ preset, path 길 자료 주소, engine() → { time, playing, pause(), play(), redraw(), camera(초), subject(초), flow(초), aspect, sounding(), sound() },
+     work({ preset, path 길 자료 주소, engine() → { time, playing, pause(), play(), redraw(), camera(초), subject(초), flow(초), aspect },
             fit(화면 비) → 거리 배수, after(초, 원래 구도, 엔진) → 길이 끝난 뒤의 구도, scene(구도) 작품이 더한 물건을 켜고 끔 }) */
 (function (w, d) {
 'use strict';
@@ -16,7 +16,7 @@ var LG = ['ko', 'en', 'ja', 'zh-tw', 'zh-cn'], TX = {
   fpv: ['스토리 FPV', 'Story FPV', 'ストーリーFPV', '故事 FPV', '故事 FPV'], fpvA: ['스토리 FPV 카메라', 'Story FPV camera', 'ストーリーFPVカメラ', '故事 FPV 鏡頭', '故事 FPV 镜头'],
   night: ['밤의 서재', 'Night Library', '夜の書斎', '夜間書房', '夜间书房'], nightN: ['어둡고 느린 화면. 시간이 되면 조용히 꺼집니다', 'Dim and slow. Fades out when the time is up', '暗くゆっくり。時間になると静かに消えます', '昏暗而緩慢，時間一到便靜靜淡出', '昏暗而缓慢，时间一到便静静淡出'],
   min: ['{n}분', '{n} min', '{n}分', '{n}分鐘', '{n}分钟'], left: ['{n}분 남음', '{n} min left', '残り{n}分', '剩餘{n}分鐘', '剩余{n}分钟'], light: ['밝기', 'Brightness', '明るさ', '亮度', '亮度'], dn: ['어둡게', 'Dimmer', '暗く', '調暗', '调暗'], up: ['밝게', 'Brighter', '明るく', '調亮', '调亮'],
-  snd: ['현장음', 'Ambience', '環境音', '環境音', '环境音'], end: ['끝내기', 'End', '終了', '結束', '结束'] };
+  end: ['끝내기', 'End', '終了', '結束', '结束'] };
 function li() { var l = (root.lang || 'ko').toLowerCase(), i = LG.indexOf(l); return i >= 0 ? i : /^zh/.test(l) ? (/tw|hk|hant/.test(l) ? 3 : 4) : Math.max(0, LG.indexOf(l.slice(0, 2))); }
 function T(k, n) { return TX[k][li()].replace('{n}', n); }
 function el(t, c, h) { var e = d.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; if (t === 'button') e.type = 'button'; return e; }
@@ -48,8 +48,6 @@ function view(t) {
   var a = E.camera(t), b = fpvAt(t), k = C.ss(0, 1, mixk), f = E.flow(t), g = flowAt(t), c = C.blend(a, b, k); c.on = k;
   return pack(c, { flow: f.map(function (v, j) { var s = g[j] - v; return v + (k >= 1 ? s : (s - Math.round(s)) * k); }) });
 }
-/* 현장음: null 이면 작품이 하던 대로. 밤에는 갑자기 나는 소리(거품, 불똥)를 빼고 천천히 커지고 작아진다 */
-function sound(t) { if (loop) return [t, false, 0, true]; return night ? [night.t, !night.over, night.gain, true] : null; }
 
 /* ═ 2. Story FPV 켜고 끄기 ═ */
 function tick() { raf = 0; var n = now(), dt = n - t0, more = false; t0 = n;
@@ -106,8 +104,8 @@ function screen() {
   V = el('div'); V.id = 'usnNight'; V.hidden = true; V.setAttribute('role', 'dialog'); V.setAttribute('data-usn-modal', 'night'); bar = el('div', 'nb'); V.appendChild(bar);
   function b(k, fn) { var x = el('button'); x.addEventListener('click', function (e) { e.stopPropagation(); fn(); peek(); paint(); }); parts[k] = x; return x; }
   var L = el('div', 'nl'), val = el('b'); L.appendChild(b('dn', function () { light(-.03); })); L.appendChild(val); L.appendChild(b('up', function () { light(.03); })); parts.dn.textContent = '−'; parts.up.textContent = '+';
-  var left = el('span'); bar.appendChild(left); bar.appendChild(L); bar.appendChild(b('snd', function () { if (!E.sounding()) night.gain = 0; E.sound(); })); var x = b('end', function () { stop(); }); x.setAttribute('data-usn-close', ''); bar.appendChild(x);
-  paints.push(function () { if (!night) return; var R = cam.night.limits.light; V.setAttribute('aria-label', T('night')); left.textContent = T('left', Math.max(0, Math.ceil((night.len - night.run) / 60))); val.textContent = Math.round(night.light * 100) + '%'; val.setAttribute('aria-label', T('light')); parts.dn.setAttribute('aria-label', T('dn')); parts.up.setAttribute('aria-label', T('up')); parts.dn.disabled = night.light <= R[0] + .001; parts.up.disabled = night.light >= R[1] - .001; parts.snd.textContent = T('snd'); parts.snd.setAttribute('aria-pressed', E.sounding() ? 'true' : 'false'); x.textContent = T('end'); });
+  var left = el('span'); bar.appendChild(left); bar.appendChild(L); var x = b('end', function () { stop(); }); x.setAttribute('data-usn-close', ''); bar.appendChild(x);
+  paints.push(function () { if (!night) return; var R = cam.night.limits.light; V.setAttribute('aria-label', T('night')); left.textContent = T('left', Math.max(0, Math.ceil((night.len - night.run) / 60))); val.textContent = Math.round(night.light * 100) + '%'; val.setAttribute('aria-label', T('light')); parts.dn.setAttribute('aria-label', T('dn')); parts.up.setAttribute('aria-label', T('up')); parts.dn.disabled = night.light <= R[0] + .001; parts.up.disabled = night.light >= R[1] - .001; x.textContent = T('end'); });
   V.addEventListener('click', function () { if (night && night.over) stop(); else peek(); }); d.body.appendChild(V);
   d.addEventListener('visibilitychange', function () { if (d.hidden && night) stop(); });
 }
@@ -115,15 +113,15 @@ function light(k) { var R = cam.night.limits.light; night.light = C.cl(Math.roun
 function peek() { if (!night || night.over) return; paint(); bar.classList.add('on'); clearTimeout(barT); barT = setTimeout(function () { bar.classList.remove('on'); }, SHOW); }
 function start(min) {
   if (!ready || loop) return; var N = pre.cameras['night-library'], M = cam.night.limits.minutes; if (!V) screen(); E.pause();
-  night = { t: K.night.t, run: 0, len: C.cl(+min || M[0], M[0], M[1]) * 60, light: N.light, now: night ? night.now : 0, gain: 0, over: false, fin: N.fade.in, fout: N.fade.out };
+  night = { t: K.night.t, run: 0, len: C.cl(+min || M[0], M[0], M[1]) * 60, light: N.light, now: night ? night.now : 0, over: false, fin: N.fade.in, fout: N.fade.out };
   chip.classList.remove('on'); root.classList.add('st-night'); V.style.opacity = 1; V.hidden = false; wake(true); peek(); go();
 }
 /* 밝기와 소리는 시각만으로 정한다. 그래서 어느 순간에도 튀지 않는다 */
 function step(dt) {
   if (night.over) return; night.run += Math.min(dt, 5); var left = night.len - night.run, k = C.ss(0, night.fin, night.run) * C.ss(0, night.fout, left);
   night.soft = (night.soft == null ? night.light : night.soft) + (night.light - (night.soft == null ? night.light : night.soft)) * (1 - Math.exp(-Math.min(dt, .2) / .6));
-  night.now = night.soft * k; night.gain = Math.min(k, night.gain + Math.min(dt, .2) / 12); V.style.backgroundColor = 'rgba(0,0,0,' + (1 - night.now).toFixed(4) + ')';
-  if (left <= 0) { night.over = true; night.now = 0; night.gain = 0; V.style.backgroundColor = '#000'; bar.classList.remove('on'); wake(false); } else if (Math.floor(night.run) !== night.sec) { night.sec = Math.floor(night.run); if (bar.classList.contains('on')) paint(); }
+  night.now = night.soft * k; V.style.backgroundColor = 'rgba(0,0,0,' + (1 - night.now).toFixed(4) + ')';
+  if (left <= 0) { night.over = true; night.now = 0; V.style.backgroundColor = '#000'; bar.classList.remove('on'); wake(false); } else if (Math.floor(night.run) !== night.sec) { night.sec = Math.floor(night.run); if (bar.classList.contains('on')) paint(); }
   E.redraw();
 }
 function stop() { if (!night) return; night = null; V.hidden = true; bar.classList.remove('on'); root.classList.remove('st-night'); wake(false); paint(); E.redraw(); }
@@ -141,9 +139,9 @@ function work(k) {
     if (CLEAN || /[?&]preview=60/.test(location.search)) return; d.head.appendChild(css); build(); paint(); new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['lang'] });
   }).catch(function (e) { ready = false; console.warn('USAN_STORY', e.message); });
 }
-w.USAN_STORY = { version: '1.0', work: work, view: view, sound: sound, fpv: fpv, night: { start: start, stop: stop }, flow: flow,
+w.USAN_STORY = { version: '1.0', work: work, view: view, fpv: fpv, night: { start: start, stop: stop }, flow: flow,
   box: LOOP ? function () { var r = d.getElementById('stage').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; } : null,
   loopAt: function (t) { if (!loop || !ready) return; loop.hold = true; loop.t = t; E.redraw(true); },
   /* 검사용 */
-  qa: function () { return { ready: ready, fpv: on, mix: mixk, chip: !!chip && chip.classList.contains('on'), loop: loop && { t: loop.t, len: cam.loop && cam.loop.t1 }, night: night && { run: night.run, len: night.len, light: night.light, now: night.now, gain: night.gain, over: night.over, speed: cam.night.speed(night.run) }, cams: cam, at: ready ? fpvAt : null }; } };
+  qa: function () { return { ready: ready, fpv: on, mix: mixk, chip: !!chip && chip.classList.contains('on'), loop: loop && { t: loop.t, len: cam.loop && cam.loop.t1 }, night: night && { run: night.run, len: night.len, light: night.light, now: night.now, over: night.over, speed: cam.night.speed(night.run) }, cams: cam, at: ready ? fpvAt : null }; } };
 })(window, document);

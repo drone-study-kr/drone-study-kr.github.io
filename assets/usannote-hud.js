@@ -34,15 +34,15 @@
   var CONFIG_URL = new URL('hud-config.json', (doc.currentScript && doc.currentScript.src) || new URL('/assets/usannote-hud.js', location.href)).href;
 
   /* 스페셜 4편과 번외 01. land: 1 = 화면 방향을 잠글 수 없는 기기(아이폰 등)에서도 지도 9편처럼 화면을 90도 돌려 가로로 보여 준다(html.ux-land). 그 편의 배치가 html.ux-land 를 따라야 켤 수 있다
-     fade: 숨길 조작 요소 · cap: 설명(자막) = 2×2 상자의 ▲ 가 접는 패널 · audio: 페이지가 이미 가진 현장음 버튼
+     fade: 숨길 조작 요소 · cap: 설명(자막) = 2×2 상자의 ▲ 가 접는 패널 · audio: 페이지가 이미 가진 소리 버튼(합성 배경음은 2027-01-02 에 모두 없앴다. 없으면 낭독만 쓴다)
      nobox: 1 = 오른쪽 아래 2×2 상자를 띄우지 않는다(화면을 통째로 돌리는 번외 01 은 배치를 아직 맞추지 않았다)
      slot: 낭독 MP3 폴더. specials/<slot>/audio/<ko|en|ja|zh-tw|zh-cn>/ch01.mp3 … 가 실제 파일이면 [낭독] 버튼이 저절로 나타난다.
      지금은 0바이트 자리표시 파일이라 숨어 있다(404 도 나지 않는다). 같은 이름의 완성 MP3 로 덮어쓰면 끝이고 코드는 고치지 않는다 */
   var PAGES = {
-    '20000-leagues-3d':      { fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'nautilus' },
-    'chibi-battle-3d':       { fade: 'header,footer,#reset', cap: '#card', audio: '#snd', slot: 'chibi' },
-    'divine-comedy-3d':      { fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'comedy' },
-    'journey-to-the-west-3d':{ fade: 'header,footer', cap: '#card', audio: '#sound', slot: 'journey' },
+    '20000-leagues-3d':      { fade: 'header,footer', cap: '#card', slot: 'nautilus' },
+    'chibi-battle-3d':       { fade: 'header,footer,#reset', cap: '#card', slot: 'chibi' },
+    'divine-comedy-3d':      { fade: 'header,footer', cap: '#card', slot: 'comedy' },
+    'journey-to-the-west-3d':{ fade: 'header,footer', cap: '#card', slot: 'journey' },
     'stardust-3d':           { fade: 'header,footer', cap: '#cap', audio: '#snd', land: 1, nobox: 1 },
     'mountaineering-3d':     { fade: 'header,footer', cap: '#cap', audio: '#snd' }
   };
@@ -149,11 +149,11 @@
     lock: SV + '><rect x="5" y="10.6" width="14" height="9.8" rx="2.2"/><path d="M8.2 10.600V7.800a3.800 3.800 0 0 1 7.600 0v2.800M12 14.400v2.200"/></svg>'
   };
   var TX = {
-    ko: { bar: '화면 조작', fullscreen: '전체화면', rotate: '화면 회전', audio: '소리', cc: '설명 자막', port: '세로 전체화면', portX: '세로 전체화면 끝내기', land: '가로 전체화면', landX: '가로 전체화면 끝내기', panel: '패널 펼치기', panelX: '패널 접기', lock: '화면 잠금', free: '해제', freeL: '화면 잠금 해제', locked: '화면을 잠갔습니다. [해제]를 누르면 풀립니다.', turn: '이 기기에서는 자동 회전이 되지 않습니다. 휴대폰을 직접 돌려 주세요.', nofs: '이 브라우저는 전체화면을 지원하지 않아 조작 단추만 숨깁니다. 화면을 누르면 돌아옵니다.' },
-    en: { bar: 'View controls', fullscreen: 'Full screen', rotate: 'Rotate screen', audio: 'Sound', cc: 'Captions', port: 'Portrait full screen', portX: 'Exit portrait full screen', land: 'Landscape full screen', landX: 'Exit landscape full screen', panel: 'Show panel', panelX: 'Hide panel', lock: 'Lock screen', free: 'Unlock', freeL: 'Unlock screen', locked: 'Screen locked. Tap [Unlock] to release it.', turn: 'This device cannot rotate the screen for you. Please turn your phone.', nofs: 'This browser has no full screen, so the controls are hidden instead. Tap to bring them back.' },
-    ja: { bar: '画面の操作', fullscreen: '全画面', rotate: '画面の回転', audio: '音', cc: '字幕', port: '縦の全画面', portX: '縦の全画面を終了', land: '横の全画面', landX: '横の全画面を終了', panel: 'パネルを開く', panelX: 'パネルを閉じる', lock: '画面ロック', free: '解除', freeL: '画面ロックを解除', locked: '画面をロックしました。[解除]を押すと戻ります。', turn: 'この端末では自動で回転できません。本体を回してください。', nofs: 'このブラウザーは全画面に対応していないため、操作ボタンだけを隠します。画面を押すと戻ります。' },
-    'zh-tw': { bar: '畫面操作', fullscreen: '全螢幕', rotate: '旋轉畫面', audio: '聲音', cc: '字幕', port: '直向全螢幕', portX: '結束直向全螢幕', land: '橫向全螢幕', landX: '結束橫向全螢幕', panel: '展開面板', panelX: '收合面板', lock: '鎖定畫面', free: '解鎖', freeL: '解除畫面鎖定', locked: '畫面已鎖定。點一下[解鎖]即可解除。', turn: '此裝置無法自動旋轉，請直接轉動手機。', nofs: '此瀏覽器不支援全螢幕，因此只隱藏操作按鈕。點一下畫面即可恢復。' },
-    'zh-cn': { bar: '画面操作', fullscreen: '全屏', rotate: '旋转画面', audio: '声音', cc: '字幕', port: '竖屏全屏', portX: '退出竖屏全屏', land: '横屏全屏', landX: '退出横屏全屏', panel: '展开面板', panelX: '收起面板', lock: '锁定画面', free: '解锁', freeL: '解除画面锁定', locked: '画面已锁定。点一下[解锁]即可解除。', turn: '此设备无法自动旋转，请直接转动手机。', nofs: '此浏览器不支持全屏，因此只隐藏操作按钮。点一下画面即可恢复。' }
+    ko: { none: '음성 준비 중', bar: '화면 조작', fullscreen: '전체화면', rotate: '화면 회전', audio: '소리', cc: '설명 자막', port: '세로 전체화면', portX: '세로 전체화면 끝내기', land: '가로 전체화면', landX: '가로 전체화면 끝내기', panel: '패널 펼치기', panelX: '패널 접기', lock: '화면 잠금', free: '해제', freeL: '화면 잠금 해제', locked: '화면을 잠갔습니다. [해제]를 누르면 풀립니다.', turn: '이 기기에서는 자동 회전이 되지 않습니다. 휴대폰을 직접 돌려 주세요.', nofs: '이 브라우저는 전체화면을 지원하지 않아 조작 단추만 숨깁니다. 화면을 누르면 돌아옵니다.' },
+    en: { none: 'Narration coming soon', bar: 'View controls', fullscreen: 'Full screen', rotate: 'Rotate screen', audio: 'Sound', cc: 'Captions', port: 'Portrait full screen', portX: 'Exit portrait full screen', land: 'Landscape full screen', landX: 'Exit landscape full screen', panel: 'Show panel', panelX: 'Hide panel', lock: 'Lock screen', free: 'Unlock', freeL: 'Unlock screen', locked: 'Screen locked. Tap [Unlock] to release it.', turn: 'This device cannot rotate the screen for you. Please turn your phone.', nofs: 'This browser has no full screen, so the controls are hidden instead. Tap to bring them back.' },
+    ja: { none: '音声は準備中です', bar: '画面の操作', fullscreen: '全画面', rotate: '画面の回転', audio: '音', cc: '字幕', port: '縦の全画面', portX: '縦の全画面を終了', land: '横の全画面', landX: '横の全画面を終了', panel: 'パネルを開く', panelX: 'パネルを閉じる', lock: '画面ロック', free: '解除', freeL: '画面ロックを解除', locked: '画面をロックしました。[解除]を押すと戻ります。', turn: 'この端末では自動で回転できません。本体を回してください。', nofs: 'このブラウザーは全画面に対応していないため、操作ボタンだけを隠します。画面を押すと戻ります。' },
+    'zh-tw': { none: '語音準備中', bar: '畫面操作', fullscreen: '全螢幕', rotate: '旋轉畫面', audio: '聲音', cc: '字幕', port: '直向全螢幕', portX: '結束直向全螢幕', land: '橫向全螢幕', landX: '結束橫向全螢幕', panel: '展開面板', panelX: '收合面板', lock: '鎖定畫面', free: '解鎖', freeL: '解除畫面鎖定', locked: '畫面已鎖定。點一下[解鎖]即可解除。', turn: '此裝置無法自動旋轉，請直接轉動手機。', nofs: '此瀏覽器不支援全螢幕，因此只隱藏操作按鈕。點一下畫面即可恢復。' },
+    'zh-cn': { none: '语音准备中', bar: '画面操作', fullscreen: '全屏', rotate: '旋转画面', audio: '声音', cc: '字幕', port: '竖屏全屏', portX: '退出竖屏全屏', land: '横屏全屏', landX: '退出横屏全屏', panel: '展开面板', panelX: '收起面板', lock: '锁定画面', free: '解锁', freeL: '解除画面锁定', locked: '画面已锁定。点一下[解锁]即可解除。', turn: '此设备无法自动旋转，请直接转动手机。', nofs: '此浏览器不支持全屏，因此只隐藏操作按钮。点一下画面即可恢复。' }
   };
   function tx() {
     var l = (root.lang || 'ko').toLowerCase();
@@ -403,7 +403,7 @@
         toast(tx().turn);
       });
     },
-    audio: function () { var b = sndBtn(); if (b) b.click(); },
+    audio: function () { var b = sndBtn(); if (b) b.click(); else toast(tx().none); },
     cc: function () { root.classList.toggle('unh-nocap'); }
   };
   /* 세로 → 가로: 전체화면 + 방향 잠금을 먼저 쓰고, 그래도 세로면 화면 전체를 90도 돌린다. 다시 누르면 처음 화면으로 돌아간다 */
@@ -447,12 +447,12 @@
   function merged() { return root.classList.contains('uwb'); }
   function tell() { try { window.dispatchEvent(new Event('usannote:hud-tools')); } catch (e) {} }
   function voiceOn() { var v = $('#voice'); return v && !v.hidden ? v : null; }
-  function sndBtn() { return voiceOn() || $(page.audio); }
+  function sndBtn() { return voiceOn() || (page.audio ? $(page.audio) : null); }
   function lit(b) { return !!b && (b.getAttribute('aria-pressed') === 'true' || b.getAttribute('data-on') === '1'); }
   function tools() {
     var t = tx();
     return {
-      list: cfg.buttons.filter(function (k) { return ACT[k] && k !== 'panel'; }).map(function (k) { return { k: k, label: t[k], on: pressed(k), amb: k === 'audio' && !voiceOn() }; }),
+      list: cfg.buttons.filter(function (k) { return ACT[k] && k !== 'panel'; }).map(function (k) { return { k: k, label: k === 'audio' && !sndBtn() ? t.none : t[k], on: pressed(k), amb: k === 'audio' && !voiceOn() && !!sndBtn() }; }),
       act: function (k) { if (ACT[k]) { ACT[k](); setTimeout(tell, 60); } }
     };
   }
@@ -557,7 +557,7 @@
         '#usnWm{position:fixed;z-index:29;right:max(18px,env(safe-area-inset-right));bottom:max(6px,env(safe-area-inset-bottom));font:600 11.5px/14px system-ui,-apple-system,sans-serif;letter-spacing:.01em;color:#f4c95d;opacity:.82;text-shadow:0 0 5px rgba(3,8,18,.9),0 1px 2px rgba(3,8,18,.9);pointer-events:none;-webkit-user-select:none;user-select:none}' +
         '@media(min-width:1000px) and (min-height:561px){#usnWm{right:max(28px,env(safe-area-inset-right));bottom:10px;font-size:13px;line-height:16px}}' +
         '@media print{#usnWm{display:none}}' +
-        '#usnHudTip{position:fixed;z-index:60;left:50%;bottom:max(96px,18vh);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);padding:10px 16px;border-radius:10px;background:rgba(9,17,32,.94);color:#f3f1ea;font:500 14px/1.5 system-ui,sans-serif;text-align:center;word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .2s}' +
+        '#usnHudTip{position:fixed;z-index:9600;left:50%;bottom:max(96px,18vh);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 40px);padding:10px 16px;border-radius:10px;background:rgba(9,17,32,.94);color:#f3f1ea;font:500 14px/1.5 system-ui,sans-serif;text-align:center;word-break:keep-all;opacity:0;pointer-events:none;transition:opacity .2s}' +
         '#usnHudTip.on{opacity:1}';
       if (name === 'chibi-battle-3d') s += '@media(max-height:560px) and (orientation:landscape){#usnWm{bottom:2px;font-size:10.5px;line-height:12px}}'; /* 재생 막대 아래 장면 이름과 겹치지 않게 */
       /* 설명 카드를 가로 화면에서도 아래에 붙인다. --h 는 페이지가 글 분량에 맞춰 정하는 카드 높이 */
