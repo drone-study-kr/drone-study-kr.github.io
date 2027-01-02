@@ -14,10 +14,11 @@
     }
   },
   "window": {
-    "_": "창 공통 3종: 명도 · 왼쪽 아래 크기 손잡이 · 최소화. sel 창 · close 닫기 단추 · at line(닫기 앞에 나란히)/float(닫기 왼쪽에 얹기) · min 최소화할 수 있는가 · title 접었을 때 보일 제목 · clear 단추와 겹치지 않게 오른쪽을 비울 글. 자막·명언(S33)은 넣지 않는다",
+    "_": "창 공통 3종: 명도 · 왼쪽 아래 크기 손잡이 · 최소화. sel 창 · close 닫기 단추 · at line(닫기 앞에 나란히)/float(닫기 왼쪽에 얹기) · min 최소화할 수 있는가 · title 접었을 때 보일 제목 · clear 단추와 겹치지 않게 오른쪽을 비울 글. 자막·명언(S33)은 넣지 않는다. under 접은 창이 덮지 않을 것(서명 · 재생 막대 · 자막)",
     "light": [1, 1.2, 1.4, 0.8],
     "sizes": [1, 1.25, 0.75],
     "minW": 240, "minH": 150,
+    "under": ["#zen .z-bar", ".usn-wz", ".usn-wm", ".u3d-bottom", "#gvCap .gv-cap-line", "#tlBar", ".gv-bar", ".mv-dock"],
     "list": [
       { "id": "card",     "sel": "#card.pane",    "close": "#cX", "at": "float", "min": true, "title": "#cT", "clear": "#cK" },
       { "id": "sheet",    "sel": "#sheet.pane",   "close": "#sX", "at": "line", "min": true, "title": "#sT" },
@@ -28,7 +29,7 @@
     ]
   },
   "modules": {
-    "window":     { "name": "창 공통 3종", "kind": "script", "src": ["usan-window.js"], "global": "USAN_WINDOW", "min": "LOW", "v": "51aad0bd" },
+    "window":     { "name": "창 공통 3종", "kind": "script", "src": ["usan-window.js"], "global": "USAN_WINDOW", "min": "LOW", "v": "ceaec690" },
     "heritage":   { "name": "문화재 팝업과 도해", "kind": "script", "src": ["../heritage/usn-heritage.js"], "global": "USN_HERITAGE", "min": "LOW", "v": "c21deb0e" },
     "people":     { "name": "위인 초상화", "kind": "script", "src": ["../people/usn-people.js"], "global": "USN_PEOPLE", "needs": ["heritage"], "data": ["../people/people.json"], "min": "LOW", "v": "2f291e32" },
     "commanders": { "name": "2D 장수·유물", "kind": "script", "src": ["../commander-2d/parts.js", "../commander-2d/data.js", "../commander-2d/commander-2d.js"], "global": "C2D", "min": "LOW", "v": "15718d89" },

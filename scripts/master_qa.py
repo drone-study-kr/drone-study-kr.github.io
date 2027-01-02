@@ -74,7 +74,7 @@ def check_windows(base, w, view, b):
         if not x: bad.append(tag + ' · ' + t)
     try:
         g.goto(base + w['page'] + q, wait_until='load', timeout=120000)
-        ok(until(g, "()=>window.USAN_WINDOW&&USAN_MASTER.report().modules.some(m=>m.id==='people'&&m.state==='on')", 60), '허브가 켜지지 않음')
+        ok(until(g, "()=>window.USAN_WINDOW&&USAN_MASTER.report().modules.some(m=>m.id==='people'&&(m.state==='on'||m.state==='page'))", 60), '허브가 켜지지 않음')
         g.wait_for_timeout(2500); ok(until(g, opener, 40), '창이 열리지 않음')
         one = "USAN_WINDOW.list().filter(x=>x.id==='%s'&&x.on)[0]" % kind; ok(until(g, '()=>!!' + one, 15), '창에 3종이 붙지 않음')
         g.wait_for_timeout(600); g.evaluate('()=>{window.__arm=1;window.__W=[...document.querySelectorAll(".usw-g")].map(x=>x.closest("#card,.usn-her")).filter(e=>e&&e.getClientRects().length)[0]}')
@@ -87,6 +87,7 @@ def check_windows(base, w, view, b):
         ok(z[0] >= 0 and z[1] >= 0 and z[2] <= view[0] + 1 and z[3] <= view[1] + 1, '창이 화면 밖으로 나감')
         ok(g.evaluate("()=>{const o=JSON.parse(localStorage.getItem('usannote_win_v1')||'{}')['%s'];return !!o&&o.b===1.2&&!!(o.p||o.l||o.w)}" % kind), '밝기와 크기를 기억하지 않음')
         x, y, _, _ = B('.usw-b+.usw-b'); g.mouse.click(x, y); g.wait_for_timeout(250); m = R(); ok(m[3] - m[1] <= 60, '최소화되지 않음'); ok(g.evaluate('()=>!!__W.querySelector(".usw-s span").textContent'), '접은 창에 제목이 없음')
+        over = g.evaluate("""()=>{const a=__W.getBoundingClientRect();return USAN_MASTER.conf.window.under.flatMap(q=>[...document.querySelectorAll(q)]).filter(e=>{const b=e.getBoundingClientRect(),c=getComputedStyle(e);return b.width&&b.height<innerHeight*.4&&+c.opacity>.05&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1}).map(e=>e.className||e.id)}"""); ok(not over, '접은 창이 서명이나 재생 막대를 덮음 %s' % over)
         # One Earth 는 땅을 누르면 그 나라를 여는 것이 원래 동작이므로 끌어서 본다
         g.mouse.move(view[0] * .30, view[1] * .5); g.mouse.down()
         if i == 'one-earth': g.mouse.move(view[0] * .30 + 60, view[1] * .5 + 10, steps=5)
