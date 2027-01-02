@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>Ancient Greek galley</title>
+<path d="M33 8v34" stroke="#8A6536" stroke-width="2.8"/><path d="M15 11h36" stroke="#8A6536" stroke-width="2.6"/>
+<path d="M17 12h32c3 8 3 15 0 22-10 3-22 3-32 0-3-7-3-14 0-22z" fill="#F0E6CE" stroke="#3A2716" stroke-width="1.6"/>
+<path d="M25 13c-1.5 7-1.5 14 0 21.500M41 13c1.5 7 1.5 14 0 21.5" stroke="#B8432F" stroke-width="3.4"/>
+<path d="M4 47l8-1c-3-5-3-10 1-14 1-1 3 0 2 2-2 4 0 7 4 8h28c5 0 8-3 9-8 .5-3 3-4 5-2-1 1-2 2-2 4-1 9-6 15-14 15H18c-6 0-10-2-14-4z" fill="#7A4A25" stroke="#2A180B" stroke-width="1.6"/>
+<path d="M15 45.500h38" stroke="#E8C382" stroke-width="1.8"/><circle cx="14.5" cy="44" r="2.2" fill="#FBF4DF" stroke="#2A180B" stroke-width="1.2"/><circle cx="14.3" cy="44" r=".9" fill="#2A180B"/>
+<path d="M22 47l-5 10M28 47l-5 10M34 47l-5 10M40 47l-5 10M46 47l-5 10" stroke="#E8C382" stroke-width="2"/><path d="M6 58c4-2 7-2 11 0s8 2 12 0 8-2 12 0 8 2 12 0 4-1.5 6-1" stroke="#6FB2D2" stroke-width="2.2"/></svg>

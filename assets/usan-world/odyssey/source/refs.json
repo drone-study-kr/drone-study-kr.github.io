@@ -1,0 +1,15 @@
+{
+"homer": ["Homer, Odyssey (tr. A. T. Murray, 1919) · Perseus", "https://cts.perseids.org/read/greekLit/tlg0012/tlg002/perseus-eng3/12.1-13.93"],
+"troy": ["UNESCO World Heritage Centre, Archaeological Site of Troy", "https://whc.unesco.org/en/list/849"],
+"thuc4": ["Thucydides 4.24.5 (tr. C. F. Smith) · Perseus", "https://fgh.perseids.org/read/greekLit/tlg0003/tlg001/1st1K-eng1/4.24.5-4.25.1"],
+"thuc6": ["Thucydides 6.2.1 (tr. H. Dale) · Perseus", "https://cts.perseids.org/read/greekLit/tlg0003/tlg001/1st1K-eng2/6.1.2-6.2.4"],
+"strabo1": ["Strabo, Geography 1.2.1–23 (Loeb, 1917) · LacusCurtius", "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/1B1*.html"],
+"strabo2": ["Strabo, Geography 1.2.24–40 (Loeb, 1917) · LacusCurtius", "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/1B2*.html"],
+"berard": ["Victor Bérard, Les Navigations d’Ulysse (1927–29), map summary · University at Buffalo", "https://www.acsu.buffalo.edu/~peradott/Journey%20of%20Odysseus/za_Berard.htm"],
+"wolf": ["H. H. & A. Wolf (1968), map summary · University at Buffalo", "https://www.acsu.buffalo.edu/~peradott/Journey%20of%20Odysseus/zd_Wolfs2.htm"],
+"wiki": ["Geography of the Odyssey · Wikipedia", "https://en.wikipedia.org/wiki/Geography_of_the_Odyssey"],
+"circeo": ["Aeaea · Wikipedia", "https://en.wikipedia.org/wiki/Aeaea"],
+"gozo": ["The Island of Calypso, Journal of the Faculty of Arts 6(2) · University of Malta", "https://www.um.edu.mt/library/oar/bitstream/123456789/41147/1/JFA%2c_6%282%29_-_A8.pdf"],
+"ithaca": ["Homer’s Ithaca · Wikipedia", "https://en.wikipedia.org/wiki/Homer%27s_Ithaca"],
+"paliki": ["Paliki as Homer’s Ithaca · University of Aberdeen", "https://www.abdn.ac.uk/news/25850/"]
+}

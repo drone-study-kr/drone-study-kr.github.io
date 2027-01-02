@@ -1,0 +1,167 @@
+[
+ {
+  "scene": 1,
+  "route": 1,
+  "points": 24,
+  "land_km": 0,
+  "nearest_km": 5.08,
+  "at": [
+   26.101,
+   40.0406
+  ]
+ },
+ {
+  "scene": 1,
+  "route": 2,
+  "points": 104,
+  "land_km": 0,
+  "nearest_km": 2.98,
+  "at": [
+   24.6586,
+   37.9663
+  ]
+ },
+ {
+  "scene": 2,
+  "route": 1,
+  "points": 212,
+  "land_km": 0,
+  "nearest_km": 13.66,
+  "at": [
+   23.28,
+   36.33
+  ]
+ },
+ {
+  "scene": 2,
+  "route": 2,
+  "points": 119,
+  "land_km": 0,
+  "nearest_km": 7.94,
+  "at": [
+   15.25,
+   37.55
+  ]
+ },
+ {
+  "scene": 3,
+  "route": 1,
+  "points": 164,
+  "land_km": 0,
+  "nearest_km": 7.94,
+  "at": [
+   15.25,
+   37.55
+  ]
+ },
+ {
+  "scene": 4,
+  "route": 1,
+  "points": 30,
+  "land_km": 0,
+  "nearest_km": 6.46,
+  "at": [
+   14.38,
+   40.52
+  ]
+ },
+ {
+  "scene": 5,
+  "route": 1,
+  "points": 56,
+  "land_km": 0,
+  "nearest_km": 0.89,
+  "at": [
+   15.6305,
+   38.2315
+  ]
+ },
+ {
+  "scene": 6,
+  "route": 1,
+  "points": 24,
+  "land_km": 0,
+  "nearest_km": 3.63,
+  "at": [
+   15.6,
+   38.04
+  ]
+ },
+ {
+  "scene": 6,
+  "route": 2,
+  "points": 24,
+  "land_km": 0,
+  "nearest_km": 7.97,
+  "at": [
+   15.42,
+   37.88
+  ]
+ },
+ {
+  "scene": 7,
+  "route": 1,
+  "points": 24,
+  "land_km": 0,
+  "nearest_km": 1.25,
+  "at": [
+   15.6252,
+   37.9988
+  ]
+ },
+ {
+  "scene": 7,
+  "route": 2,
+  "points": 56,
+  "land_km": 0,
+  "nearest_km": 1.89,
+  "at": [
+   15.6203,
+   37.9933
+  ]
+ },
+ {
+  "scene": 8,
+  "route": 1,
+  "points": 117,
+  "land_km": 0,
+  "nearest_km": 4.94,
+  "at": [
+   14.3,
+   36.11
+  ]
+ },
+ {
+  "scene": 8,
+  "route": 2,
+  "points": 29,
+  "land_km": 0,
+  "nearest_km": 1.97,
+  "at": [
+   20.5238,
+   38.5625
+  ]
+ },
+ {
+  "scene": 9,
+  "route": 1,
+  "points": 103,
+  "land_km": 0,
+  "nearest_km": 3.13,
+  "at": [
+   24.6484,
+   37.9358
+  ]
+ },
+ {
+  "scene": 9,
+  "route": 2,
+  "points": 681,
+  "land_km": 0,
+  "nearest_km": 0.67,
+  "at": [
+   15.6439,
+   38.2438
+  ]
+ }
+]

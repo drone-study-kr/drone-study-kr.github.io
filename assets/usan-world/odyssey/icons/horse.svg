@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>Trojan horse</title>
+<path d="M13 52h38" stroke="#8A6536" stroke-width="4"/><circle cx="18" cy="55.5" r="4.2" fill="#3A2716" stroke="#E8C382" stroke-width="2"/><circle cx="46" cy="55.5" r="4.2" fill="#3A2716" stroke="#E8C382" stroke-width="2"/>
+<path d="M18 50V35M25 50V37M39 50V37M46 50V35" stroke="#B98546" stroke-width="5"/>
+<path d="M13 27c5-3 14-3 20-2l7-13 4-6 2 5c5 2 9 7 11 12l-4 4-8-3-1 13c-1 4-3 5-7 5H18c-4 0-6-3-6-7z" fill="#C9924E" stroke="#3A2716" stroke-width="1.6"/>
+<path d="M40 11l-9 15" stroke="#6B4622" stroke-width="5"/><path d="M12 28c-4 1-6 6-5 12" stroke="#6B4622" stroke-width="4"/>
+<path d="M20 27v14M36 26v15" stroke="#7E5529" stroke-width="1.5"/><path d="M14 33h30" stroke="#7E5529" stroke-width="1.5"/>
+<path d="M24.5 30h7v8h-7z" fill="#24170C" stroke="#F1D49B" stroke-width="1.5"/><circle cx="28" cy="33.8" r="1.3" fill="#F8D66D"/><circle cx="47.5" cy="15" r="1.5" fill="#24170C"/></svg>
