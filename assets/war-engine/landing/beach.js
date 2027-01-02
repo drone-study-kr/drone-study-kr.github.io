@@ -413,7 +413,7 @@ export default {
           };
         },
         P = SQ.steps
-          .filter((e) => H(e.x, e.z) > -0.01 && Math.abs(e.x) < 25)
+          .filter((e) => H(e.x, e.z) > -0.01 && Math.abs(e.x) < 13)
           .map((e) => ({
             x: e.x,
             y: G(e.x, e.z),
@@ -425,8 +425,8 @@ export default {
             k: 1,
             ...gr(e.x, e.z),
           }));
-      for (let q = 0; q < 9; q++) {
-        let x = -11 + q * 2.9 + r() * 1.6,
+      for (let q = 0; q < 7; q++) {
+        let x = -9 + q * 2.9 + r() * 1.6,
           z = SH - 0.6 - r() * 2,
           a = Y + (r() - 0.5) * 0.5;
         for (let i = 0; i < 15; i++) {

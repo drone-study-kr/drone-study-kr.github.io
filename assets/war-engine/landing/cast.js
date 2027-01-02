@@ -186,7 +186,9 @@ export function makeCast(C, L) {
     sk.computeBoneTexture();
     mesh.bindMode = T.DetachedBindMode;
     mesh.bind(sk, new T.Matrix4());
-    mesh.castShadow = mesh.receiveShadow = mesh.userData.mirror = true;
+    mesh.castShadow = mesh.receiveShadow = true;
+    /* 물막에 비치는 것은 카메라 앞을 지나는 아홉 명까지 */
+    mesh.userData.mirror = i < 9;
     mesh.layers.enable(C.SHIP);
     // Local bound includes the rifle, carried load and outstretched limbs.
     mesh.boundingSphere = new T.Sphere(new T.Vector3(0, 0.87, 0), 1.97);
