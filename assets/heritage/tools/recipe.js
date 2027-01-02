@@ -7,6 +7,7 @@ export const OUT = { w: 1280, h: 800, ss: globalThis.HERITAGE_DRAFT ? 1 : 2 };  
 export const LIGHT = { sun: [-.70, .62, .62], sunC: [1, .80, .58], sunI: 4.6, env: .95, exp: .92, soft: .030, rays: globalThis.HERITAGE_DRAFT ? 8 : 20, sky: globalThis.HERITAGE_DRAFT ? 36 : 72 };
 export const VIEW = { fov: 21, pitch: .30, yaw: .62, foot: .90, tall: 1.16, dist: 4.95, look: .285 };     // 바닥 반지름 1 인 전시대 위에서: 모형의 바닥 반지름과 키의 한도
 
+/* 🔒 사람이 2027-01-02 에 확정한 색: 하기아 소피아·판테온 = 납빛 지붕(T.lead), 자유의 여신상 = 녹청(T.copper), 황룡사 9층 목탑 = 회색 기와(T.giwa). 다시 승인받기 전에는 바꾸지 않는다 */
 /* 모형 팔레트의 금색·청록은 '장식 색'이라 그대로 두면 지붕까지 금이 된다. 넓은 금색 면을 어떤 재료로 볼지 유적마다 적는다
    roof  지붕·윗면의 금색이 뜻하는 재료   dome 둥근 지붕의 금색   wall 벽 쌓기   wear 마모   unit 장면 한 칸(전시대 반지름)이 몇 m 로 보이나 */
 export const MAT = {

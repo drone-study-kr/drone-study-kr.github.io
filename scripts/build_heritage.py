@@ -132,11 +132,14 @@ def svg(kind):
         w += ['<defs><radialGradient id="b" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f3e6c6"/><stop offset=".7" stop-color="#dcc593"/><stop offset="1" stop-color="#b1925b"/></radialGradient></defs>',
               '<path d="M240 24c26 0 44 12 62 30 30 4 52 22 56 48-8 16-10 34-8 52 2 30 2 66-10 94-4 30-30 52-62 62-12 14-26 20-38 20s-26-6-38-20c-32-10-58-32-62-62-12-28-12-64-10-94 2-18 0-36-8-52 4-26 26-44 56-48 18-18 36-30 62-30z" fill="url(#b)" stroke="#7a5d2f" stroke-width="3"/>',
               '<g fill="none" stroke="#a58550" stroke-width="2"><path d="M240 26v302M150 104q90 22 180 0M132 160q108 20 216 0M136 226q104 18 208 0M158 278q82 14 164 0"/></g>',
-              '<g fill="none" stroke="#4b3415" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">']
-        # 여러 모양을 늘어놓은 무늬. 실제 글자를 옮겨 적은 것이 아니다
-        g = ['M0 0v16M-7 5h14', 'M-7 0l7 8 7-8M0 8v9', 'M-6 0h12v14h-12zM-6 7h12', 'M0 0l-7 16M0 0l7 16M-4 10h8', 'M-7 0v16M0 3v13M7 0v16', 'M0 0v17M-7 8l7-5 7 5']
-        pts = [(198, 124), (198, 148), (176, 180), (176, 204), (206, 184), (206, 208), (180, 244), (206, 246), (282, 124), (282, 148), (304, 180), (304, 204), (274, 184), (274, 208), (300, 244), (274, 246)]
-        w += ['<path transform="translate(%d %d)" d="%s"/>' % (x, y - 6, g[i % 6]) for i, (x, y) in enumerate(pts)] + ['</g><g fill="none" stroke="#7b2f16" stroke-width="2"><path d="M222 76l-4 18 10 6M258 74l6 20-9 7M228 292l-3-16 9-7"/></g>']
+              '<g fill="#4b3415" fill-rule="evenodd">']
+        # 글자는 모두 실제 상나라 갑골문이다(출처와 탁본 번호는 oracle-glyphs.json). 대표 글자를 늘어놓은 것이고, 한 편의 실제 복사(卜辭)를 옮긴 것은 아니다
+        # 자리는 등딱지의 이음선(render.js 의 oracle-bone) 사이 칸의 한가운데
+        at = {'日': (194, 124), '月': (286, 140), '山': (163, 184), '水': (211, 187), '雨': (269, 199), '火': (317, 202), '羊': (194, 244), '魚': (286, 260)}
+        for g in load('assets/heritage/tools/oracle-glyphs.json')['glyphs']:
+            x, y = at[g['c']]
+            w.append('<path transform="translate(%g %g) scale(.44)" d="%s"/>' % (x - 22, y - 22, g['d']))
+        w.append('</g><g fill="none" stroke="#7b2f16" stroke-width="2"><path d="M222 76l-4 18 10 6M258 74l6 20-9 7M228 292l-3-16 9-7"/></g>')
     else:
         w += ['<defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead7a2"/><stop offset="1" stop-color="#cfae6c"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a58143"/><stop offset=".4" stop-color="#e4cb8c"/><stop offset="1" stop-color="#8d6a33"/></linearGradient></defs>',
               '<path d="M92 84q148-14 296 0v196q-148 14-296 0z" fill="url(#p)" stroke="#8d6a33" stroke-width="2"/>',
