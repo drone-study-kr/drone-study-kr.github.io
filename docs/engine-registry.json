@@ -1,0 +1,4431 @@
+{
+ "schema": "usan-engine-registry/0.1",
+ "generatedAt": "2027-01-02 10:22 KST",
+ "namesAreDraft": true,
+ "namesNote": "기술 이름 60개는 저장소에서 목록을 찾지 못해 여섯 영역의 번호 범위에 맞춰 이번에 정한 초안이다",
+ "baseline": {
+  "ref": "main",
+  "commit": "c79ce06ad07dc7d722c65ed446080d6c6e885bab"
+ },
+ "statusDefinitions": {
+  "PLANNED": "어느 가지에도 동작하는 소스가 없다",
+  "PROTOTYPE": "가지에만 있거나, main 에 있어도 기술의 일부만 되거나 공개 작품이 쓰지 않는다",
+  "IMPLEMENTED": "main 에 있고 공개 작품이 쓴다. 이 기술만 따로 재는 검사는 없다",
+  "VERIFIED": "IMPLEMENTED + 이 기술을 직접 잰 검사나 수치가 있다",
+  "PRODUCTION": "VERIFIED + 공개 작품 여러 편이 함께 쓰고 scripts/usan_qa.py 에 확정 규격이 있다"
+ },
+ "presetLegend": {
+  "yes": "고르면 그 등급으로 동작",
+  "auto": "기기나 속도에 따라 자동으로만",
+  "off": "그 등급에서는 켜지 않음",
+  "no": "없음",
+  "n/a": "화질과 관계없음"
+ },
+ "presetMapping": {
+  "CINEMATIC": null,
+  "ULTRA": "ultra",
+  "HIGH": "high",
+  "BALANCED": "std (지구본은 normal)",
+  "MOBILE": "eco"
+ },
+ "summary": {
+  "PLANNED": 2,
+  "PROTOTYPE": 15,
+  "IMPLEMENTED": 35,
+  "VERIFIED": 3,
+  "PRODUCTION": 5
+ },
+ "technologies": [
+  {
+   "id": "01",
+   "area": "A",
+   "areaName": "조명/렌더링",
+   "name": "PBR 재질 파이프라인",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/mats.js",
+     "line": 2,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/epic-kit.js",
+     "line": 62,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alexander-fx/alexander-cine.js",
+     "line": 22,
+     "note": "재질 번호 셰이더"
+    },
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/kit.js",
+     "line": 34,
+     "note": "재질 하나 + 결 아틀라스"
+    },
+    {
+     "ref": "feat/monuments-aaa",
+     "commit": "3b5a8bc0",
+     "path": "assets/monuments/aaa/usn-aaa-core.js",
+     "line": 430,
+     "note": "캔버스 재질"
+    }
+   ],
+   "usedBy": "ww2-3d, 지도 컷신(성경 · 4대 문명 · 십자군 · 알렉산드로스)",
+   "onMain": true,
+   "branches": [
+    "feat/characters-aaa",
+    "feat/monuments-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 5,
+    "note": "war-engine(TSL) · epic-kit · alexander-cine · characters-aaa · monuments-aaa 가 재질 함수를 따로 가진다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "60"
+   ],
+   "limits": "젖음·낡음 값의 이름과 범위가 엔진마다 다르다.",
+   "nextStep": "재질 입력(결, 젖음, 낡음, 흙)을 한 표로 정하고 WebGL2 · WebGPU 두 벌로만 줄인다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": []
+  },
+  {
+   "id": "02",
+   "area": "A",
+   "areaName": "조명/렌더링",
+   "name": "HDR 톤매핑 · 컬러 그레이딩",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/war-cine.js",
+     "line": 117,
+     "note": "ACES 근사식"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/engine.js",
+     "line": 2,
+     "note": "Neutral"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alexander-fx/alexander-cine.js",
+     "line": 74,
+     "note": "필름 곡선 + 명암별 색"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "specials/stardust/engine.js",
+     "line": 342,
+     "note": ""
+    },
+    {
+     "ref": "feat/three-kingdoms-heroes",
+     "commit": "cee9fd81",
+     "path": "assets/three-kingdoms-heroes/v2/src/kit.js",
+     "line": 11,
+     "note": ""
+    }
+   ],
+   "usedBy": "공개 3D 작품 대부분",
+   "onMain": true,
+   "branches": [
+    "feat/three-kingdoms-heroes"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 5,
+    "note": "곡선이 ACES 근사 · Neutral · 필름 · three 내장으로 갈려 같은 장면도 밝기가 다르다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "01"
+   ],
+   "limits": "3D 화면에서 LUT 파일을 읽는 색 보정은 없다(feat/vlog-factory 의 LUT 는 영상 편집 도구용).",
+   "nextStep": "공용 후처리 묶음(02 · 04 · 05 · 06 · 09 · 53)의 첫 조각으로 곡선 하나를 고른다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": []
+  },
+  {
+   "id": "03",
+   "area": "A",
+   "areaName": "조명/렌더링",
+   "name": "실시간 그림자",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/war-cine.js",
+     "line": 109,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/engine.js",
+     "line": 25,
+     "note": "2048 · lite 1024"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alexander-fx/alexander-cine.js",
+     "line": 69,
+     "note": ""
+    },
+    {
+     "ref": "feat/mongol-steppe-aaa",
+     "commit": "cb7fcf64",
+     "path": "mongol-steppe/src/stage.js",
+     "line": 14,
+     "note": "3072 · 2048 · 1024"
+    }
+   ],
+   "usedBy": "ww2-3d, 지도 컷신, 명작관 · 스페셜 일부",
+   "onMain": true,
+   "branches": [
+    "feat/mongol-steppe-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 4,
+    "note": "해 하나에 그림자 지도 한 장인 구조는 같고 값만 다르다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "01"
+   ],
+   "limits": "단계 분할 그림자(CSM)를 부르는 코드는 없다. 넓은 장면은 그림자 상자를 옮겨 쓴다.",
+   "nextStep": "등급별 크기 표를 56과 묶고, 넓은 전장에 CSM 을 시험한다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "04",
+   "area": "A",
+   "areaName": "조명/렌더링",
+   "name": "SSAO · 접촉 그림자",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alexander-fx/alexander-cine.js",
+     "line": 68,
+     "note": "깊이에서 법선을 되살려 셈함"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "specials/20000-leagues-3d.html",
+     "line": 3951,
+     "note": "스페셜 4편이 같은 후처리를 파일마다 품음"
+    },
+    {
+     "ref": "feat/normandy-aaa",
+     "commit": "c66d8ddd",
+     "path": "assets/war-engine/src/aaa.js",
+     "line": 1,
+     "note": "SSAO + 해 쪽 접촉 그림자"
+    },
+    {
+     "ref": "feat/normandy-characters-merge-v2",
+     "commit": "b2f8b764",
+     "path": "assets/war-engine/landing/aaa.js",
+     "line": 1,
+     "note": "위의 사본"
+    },
+    {
+     "ref": "feat/big4-cinema-upgrade",
+     "commit": "0daecc6b",
+     "path": "assets/cine/light-air.js",
+     "line": 16,
+     "note": "성경 · 4대 문명 · 알렉산드로스 · 실크로드용"
+    }
+   ],
+   "usedBy": "alexander-map, 20000-leagues · chibi-battle · divine-comedy · journey-to-the-west",
+   "onMain": true,
+   "branches": [
+    "feat/big4-cinema-upgrade",
+    "feat/normandy-aaa",
+    "feat/normandy-characters-merge-v2"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 4,
+    "note": "main 2벌(스페셜 쪽은 4개 파일에 복사) + 가지 2벌"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "03"
+   ],
+   "limits": "main 의 2차 대전 · 성경 · 4대 문명 컷신에는 아직 없다.",
+   "nextStep": "light-air.js 와 aaa.js 가운데 하나로 모으기 전에는 두 가지를 잇달아 병합하지 않는다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": []
+  },
+  {
+   "id": "05",
+   "area": "A",
+   "areaName": "조명/렌더링",
+   "name": "블룸",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/war-cine.js",
+     "line": 119,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/engine.js",
+     "line": 4,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alexander-fx/alexander-cine.js",
+     "line": 81,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "specials/20000-leagues-3d.html",
+     "line": 3951,
+     "note": ""
+    },
+    {
+     "ref": "feat/mongol-steppe-aaa",
+     "commit": "cb7fcf64",
+     "path": "mongol-steppe/src/post.js",
+     "line": 18,
+     "note": ""
+    }
+   ],
+   "usedBy": "ww2-3d, 지도 컷신, 스페셜, 명작관 일부",
+   "onMain": true,
+   "branches": [
+    "feat/mongol-steppe-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 5,
+    "note": "5단 밉 방식이 네 번 다시 쓰였고 war-engine 만 three 내장을 쓴다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "02"
+   ],
+   "limits": "NaN 화소 방지는 V02 규격이 대항해시대 지도 7장면에서만 본다.",
+   "nextStep": "공용 후처리 묶음으로 옮기고 NaN 방지를 기본값으로 넣는다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": []
+  },
+  {
+   "id": "06",
+   "area": "A",
+   "areaName": "조명/렌더링",
+   "name": "볼류메트릭 안개 · 빛줄기",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "feat/normandy-aaa",
+     "commit": "c66d8ddd",
+     "path": "assets/war-engine/src/aaa.js",
+     "line": 1,
+     "note": "반 크기에서 SSAO 와 함께 셈함"
+    },
+    {
+     "ref": "feat/big4-cinema-upgrade",
+     "commit": "0daecc6b",
+     "path": "assets/cine/light-air.js",
+     "line": 16,
+     "note": "화면 공간 빛줄기 + 낮은 안개"
+    },
+    {
+     "ref": "feat/mongol-steppe-aaa",
+     "commit": "cb7fcf64",
+     "path": "mongol-steppe/src/post.js",
+     "line": 10,
+     "note": "화면 공간 빛줄기"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/fx.js",
+     "line": 43,
+     "note": "main 에는 원뿔 모형으로 흉내 낸 빛줄기만 있음"
+    }
+   ],
+   "usedBy": "공개 작품 없음(가지에만)",
+   "onMain": true,
+   "branches": [
+    "feat/big4-cinema-upgrade",
+    "feat/mongol-steppe-aaa",
+    "feat/normandy-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "가지 셋이 서로 다른 방식으로 만들었다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "off",
+    "MOBILE": "off"
+   },
+   "presetNote": "울트라에서만 내려받음. 작은 기기는 울트라 안에서 lite 로 자동 전환",
+   "dependsOn": [
+    "04",
+    "05"
+   ],
+   "limits": "main 에 있는 것은 부피 계산이 아니라 원뿔 모형과 높이 안개다.",
+   "nextStep": "aaa.js 방식(WebGPU)과 light-air.js 방식(WebGL2)을 등급으로 나눠 한 이름으로 부른다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": []
+  },
+  {
+   "id": "07",
+   "area": "A",
+   "areaName": "조명/렌더링",
+   "name": "환경광(IBL)",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/war-cine.js",
+     "line": 112,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/sky.js",
+     "line": 17,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/film.js",
+     "line": 7,
+     "note": ""
+    },
+    {
+     "ref": "feat/three-kingdoms-heroes",
+     "commit": "cee9fd81",
+     "path": "assets/three-kingdoms-heroes/v2/src/field.js",
+     "line": 15,
+     "note": ""
+    }
+   ],
+   "usedBy": "ww2-3d, discovery-3d, 지도 컷신",
+   "onMain": true,
+   "branches": [
+    "feat/three-kingdoms-heroes"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 4,
+    "note": "하늘 셰이더를 PMREM 으로 굽는 같은 순서를 각자 적었다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "12"
+   ],
+   "limits": "하늘이 바뀌어도 환경광을 다시 굽지 않는다(장면을 열 때 한 번).",
+   "nextStep": "12의 공용 하늘이 생기면 환경광도 거기서 받는다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "08",
+   "area": "A",
+   "areaName": "조명/렌더링",
+   "name": "평면 반사 · SSR",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/epic-kit.js",
+     "line": 110,
+     "note": "물거울 카메라"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/sea.js",
+     "line": 27,
+     "note": "바다 거울상"
+    },
+    {
+     "ref": "feat/normandy-aaa",
+     "commit": "c66d8ddd",
+     "path": "assets/war-engine/src/ground.js",
+     "line": 18,
+     "note": "젖은 모래에 비침"
+    }
+   ],
+   "usedBy": "성경 · 4대 문명 컷신, ww2-3d",
+   "onMain": true,
+   "branches": [
+    "feat/normandy-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 2,
+    "note": "거울 카메라 방식 두 벌"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "07",
+    "11"
+   ],
+   "limits": "평면 반사만 있다. 화면 공간 반사(SSR)는 어느 가지에도 없다.",
+   "nextStep": "거울 카메라를 공용으로 묶고, SSR 은 WebGPU 울트라에서만 시험한다",
+   "priority": "P3",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "09",
+   "area": "A",
+   "areaName": "조명/렌더링",
+   "name": "안티에일리어싱",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/discovery-3d-embed/usannote-gfx-v2.js",
+     "line": 11,
+     "note": "지구본 2 · 2 · 4 · 4"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/discovery-3d-embed/globe.js",
+     "line": 501,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/war-cine.js",
+     "line": 114,
+     "note": ""
+    }
+   ],
+   "usedBy": "지도 전편, 컷신",
+   "onMain": true,
+   "branches": [],
+   "duplication": {
+    "kind": "없음",
+    "count": 1,
+    "note": "모두 MSAA 이고 값만 다르다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "yes",
+    "BALANCED": "yes",
+    "MOBILE": "yes"
+   },
+   "presetNote": "ultra · high · normal(std) · eco 네 단계가 모두 있는 유일한 묶음",
+   "dependsOn": [
+    "56"
+   ],
+   "limits": "MSAA 뿐이다. TAA · FXAA · SMAA · 업스케일은 어느 가지에도 없다.",
+   "nextStep": "움직임 벡터를 뽑아 TAA 와 낮은 해상도 확대를 함께 시험한다",
+   "priority": "P2",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "10",
+   "area": "A",
+   "areaName": "조명/렌더링",
+   "name": "전역 조명(GI) · 라이트 베이크",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "museum/silkroad/stage.js",
+     "line": 49,
+     "note": "구운 그늘"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alpine-engine/alpine-engine.js",
+     "line": 275,
+     "note": "산 그림자를 미리 구운 자료"
+    },
+    {
+     "ref": "feat/monuments-aaa",
+     "commit": "3b5a8bc0",
+     "path": "assets/monuments/aaa/usn-aaa-core.js",
+     "line": 388,
+     "note": "3D 격자 AO + 횃불 빛"
+    }
+   ],
+   "usedBy": "silkroad-trade-3d · mountaineering-3d (구운 그늘만)",
+   "onMain": true,
+   "branches": [
+    "feat/monuments-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "굽는 도구와 파일 형식이 모두 다르다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "no",
+    "BALANCED": "no",
+    "MOBILE": "no"
+   },
+   "presetNote": "등급 구분 없음",
+   "dependsOn": [
+    "03",
+    "07"
+   ],
+   "limits": "구운 그늘과 해 그림자만 있고 되비친 빛(간접광)은 없다. 그래서 PROTOTYPE 이다.",
+   "nextStep": "monuments-aaa 의 3D 격자를 간접광 한 번 튕김까지 넓혀 실내 · 유적에 시험한다",
+   "priority": "P3",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "11",
+   "area": "B",
+   "areaName": "자연/기후",
+   "name": "바다 파도 · 수면",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/map.js",
+     "line": 355,
+     "note": "지도용. three 없이"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/film.js",
+     "line": 761,
+     "note": "영상용. three r188"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/sea.js",
+     "line": 8,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alexander-fx/alexander-cine.js",
+     "line": 94,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "specials/storm-sea/shaders.js",
+     "line": 7,
+     "note": "noindex 쇼케이스"
+    },
+    {
+     "ref": "feat/usan-physics-lite",
+     "commit": "211010d3",
+     "path": "assets/physics-lite/buoyancy.js",
+     "line": 2,
+     "note": ""
+    },
+    {
+     "ref": "feat/literary-assets",
+     "commit": "5eac2fef",
+     "path": "assets/literary-assets/lib/world.js",
+     "line": 53,
+     "note": ""
+    }
+   ],
+   "usedBy": "exploration-map · discovery-3d · ww2-3d · alexander-map",
+   "onMain": true,
+   "branches": [
+    "feat/literary-assets",
+    "feat/usan-physics-lite"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 7,
+    "note": "거스트너 파도가 main 에 다섯 벌, 가지에 두 벌 이상(scene-factory 와 fpv-series 는 기존 것을 옮겨 씀)"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "auto",
+    "BALANCED": "auto",
+    "MOBILE": "auto"
+   },
+   "presetNote": "지도에서는 울트라에서만 열림. 안쪽 TIERS 네 단계는 속도에 따라 자동",
+   "dependsOn": [
+    "08",
+    "12"
+   ],
+   "limits": "주파수 영역(FFT) 바다는 없다. 지도용 물보라는 되감으면 모양이 조금 다르다(설계서에 적힌 한계).",
+   "nextStep": "ocean 팩의 파도 식 하나를 공용 함수로 뽑아 war-engine · alexander-cine 이 읽게 한다",
+   "priority": "P1",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "12",
+   "area": "B",
+   "areaName": "자연/기후",
+   "name": "하늘 · 대기 산란",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/map.js",
+     "line": 319,
+     "note": "새벽 · 낮 · 노을 · 밤"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alpine-engine/alpine-shaders.js",
+     "line": 49,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/war-cine.js",
+     "line": 19,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/sky.js",
+     "line": 4,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/discovery-3d-embed/usannote-gfx-v2.js",
+     "line": 2,
+     "note": "지구 대기"
+    }
+   ],
+   "usedBy": "exploration-map · mountaineering-3d · ww2-3d · 지도 전편",
+   "onMain": true,
+   "branches": [],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 5,
+    "note": "하늘 식이 다섯 벌이고 해의 방향을 주는 방식도 다르다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [],
+   "limits": "물리 기반 산란표(LUT)는 없고 모두 근사식이나 그림이다.",
+   "nextStep": "해 · 달 · 구름 · 안개를 한 값으로 묶는 환경 자료형을 먼저 정한다(설계서 1장의 조명·하늘 모듈)",
+   "priority": "P1",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "13",
+   "area": "B",
+   "areaName": "자연/기후",
+   "name": "볼류메트릭 구름",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alpine-engine/alpine-shaders.js",
+     "line": 310,
+     "note": "광선 행진 10 · 14 · 20걸음"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "museum/earth-time-machine-3d.html",
+     "line": 4771,
+     "note": "지구 구름. 최대 48걸음"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "specials/stardust/engine.js",
+     "line": 215,
+     "note": "성간 가스"
+    }
+   ],
+   "usedBy": "mountaineering-3d · earth-time-machine-3d · stardust-3d",
+   "onMain": true,
+   "branches": [],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "구름 바다 · 지구 구름 · 가스가 각각 전용 셰이더다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "auto",
+    "BALANCED": "yes",
+    "MOBILE": "yes"
+   },
+   "presetNote": "ultra → 0, std → 1, eco → 3, 느리면 자동으로 2까지",
+   "dependsOn": [
+    "12"
+   ],
+   "limits": "지상에서 올려다보는 뭉게구름은 없다. 다른 작품의 구름은 그림이나 잡음 무늬다.",
+   "nextStep": "구름 바다 셰이더를 12의 환경 자료형에 맞춰 떼어 낸다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "14",
+   "area": "B",
+   "areaName": "자연/기후",
+   "name": "비 · 번개 · 폭풍",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/map.js",
+     "line": 376,
+     "note": "빛 과민 보호 간격 포함"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/map.js",
+     "line": 297,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "specials/storm-sea/shaders.js",
+     "line": 372,
+     "note": ""
+    },
+    {
+     "ref": "feat/scene-factory",
+     "commit": "8df00f7f",
+     "path": "tools/scene-factory/engine/src/engine.js",
+     "line": 39,
+     "note": ""
+    }
+   ],
+   "usedBy": "exploration-map · discovery-3d",
+   "onMain": true,
+   "branches": [
+    "feat/scene-factory"
+   ],
+   "duplication": {
+    "kind": "사본",
+    "count": 2,
+    "note": "storm-sea 에서 갈라져 나온 것이 ocean 팩이다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "auto",
+    "BALANCED": "auto",
+    "MOBILE": "auto"
+   },
+   "presetNote": "지도에서는 울트라에서만 열림. 안쪽 TIERS 네 단계는 속도에 따라 자동",
+   "dependsOn": [
+    "11",
+    "12"
+   ],
+   "limits": "육지 장면의 비는 가지(scene-factory)에만 있다.",
+   "nextStep": "ocean 팩의 번개를 팩 밖 공용 효과로 옮긴다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "15",
+   "area": "B",
+   "areaName": "자연/기후",
+   "name": "눈 · 눈보라 · 적설",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alpine-engine/alpine-shaders.js",
+     "line": 1,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alpine-engine/alpine-shaders.js",
+     "line": 217,
+     "note": "비탈에 따른 적설"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/fx.js",
+     "line": 40,
+     "note": "스탈린그라드"
+    }
+   ],
+   "usedBy": "mountaineering-3d · ww2-3d",
+   "onMain": true,
+   "branches": [],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 2,
+    "note": "눈가루 입자가 두 벌"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "auto",
+    "BALANCED": "yes",
+    "MOBILE": "yes"
+   },
+   "presetNote": "ultra → 0, std → 1, eco → 3, 느리면 자동으로 2까지",
+   "dependsOn": [
+    "12",
+    "16"
+   ],
+   "limits": "적설은 비탈과 설선으로 정한다. 눈이 쌓이거나 녹는 것을 셈하는 코드는 없다.",
+   "nextStep": "alpine 팩으로 옮길 때 눈 깊이를 시간 값으로 받게 한다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "16",
+   "area": "B",
+   "areaName": "자연/기후",
+   "name": "실측 지형 · 고도 음영",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alpine-engine/alpine-engine.js",
+     "line": 275,
+     "note": "에베레스트 · K2 · 안나푸르나 · 몽블랑"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alpine-engine/tools/bake_terrain.py",
+     "line": 3,
+     "note": "굽는 도구"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/discovery-3d-embed/usannote-gfx-v2.js",
+     "line": 2,
+     "note": "지구본 음영"
+    },
+    {
+     "ref": "feat/map-animated-units",
+     "commit": "6b0bfb12",
+     "path": "assets/map-units/surface.js",
+     "line": 2,
+     "note": "실측이 아닌 저해상 기복"
+    }
+   ],
+   "usedBy": "mountaineering-3d, 지도 전편(음영만)",
+   "onMain": true,
+   "branches": [
+    "feat/map-animated-units"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 2,
+    "note": "산은 높이맵, 지구본은 법선 음영이라 서로 쓰지 못한다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "auto",
+    "BALANCED": "yes",
+    "MOBILE": "yes"
+   },
+   "presetNote": "ultra → 0, std → 1, eco → 3, 느리면 자동으로 2까지",
+   "dependsOn": [],
+   "limits": "지구본 지도는 땅을 높이로 밀어 올리지 않는다(docs/USAN_STEADY.md 5장).",
+   "nextStep": "높이 조회 함수(height · slope)의 이름을 하나로 정해 접지(37)와 이동(48)이 같이 쓰게 한다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "17",
+   "area": "B",
+   "areaName": "자연/기후",
+   "name": "초목 · 풀",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/epic-kit.js",
+     "line": 164,
+     "note": "올리브 · 아카시아 · 백향목"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/epic-kit.js",
+     "line": 158,
+     "note": ""
+    },
+    {
+     "ref": "feat/mongol-steppe-aaa",
+     "commit": "cb7fcf64",
+     "path": "mongol-steppe/src/field.js",
+     "line": 1,
+     "note": "바람을 받는 풀"
+    },
+    {
+     "ref": "feat/monuments-aaa",
+     "commit": "3b5a8bc0",
+     "path": "assets/monuments/aaa/usn-aaa-core.js",
+     "line": 231,
+     "note": ""
+    }
+   ],
+   "usedBy": "성경 · 4대 문명 컷신",
+   "onMain": true,
+   "branches": [
+    "feat/mongol-steppe-aaa",
+    "feat/monuments-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "나무 두 벌, 풀 한 벌"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "01",
+    "28"
+   ],
+   "limits": "바람에 흔들리는 넓은 풀밭은 가지에만 있다.",
+   "nextStep": "풀밭(field.js)을 공용 바람 값과 함께 main 모듈로 뽑는다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "18",
+   "area": "B",
+   "areaName": "자연/기후",
+   "name": "불 · 연기 · 먼지 입자",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/trail.js",
+     "line": 32,
+     "note": "영상 9편과 2차 대전 지도"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/fx.js",
+     "line": 8,
+     "note": "연기 · 불 · 물기둥"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/war-cine.js",
+     "line": 77,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alexander-fx/alexander-cine.js",
+     "line": 89,
+     "note": ""
+    },
+    {
+     "ref": "feat/three-kingdoms-aaa-lighting",
+     "commit": "4bfbab14",
+     "path": "assets/three-kingdoms-heroes/src/field.js",
+     "line": 1,
+     "note": ""
+    }
+   ],
+   "usedBy": "3D 영상 9편 · ww2-map · 지도 컷신",
+   "onMain": true,
+   "branches": [
+    "feat/three-kingdoms-aaa-lighting"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 4,
+    "note": "화면 평면용 trail.js 와 3D 무대용 세 벌"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "알갱이 울트라 26 · 표준 10 · 절전 0. 접지 그림자는 모든 등급",
+   "dependsOn": [],
+   "limits": "trail.js 와 war-engine 의 입자는 시각으로 정해져 되감아도 같다. ocean 팩의 물보라는 흐른 시간을 쌓아 셈한다.",
+   "nextStep": "3D 무대용 입자를 war-engine 것으로 모은다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "19",
+   "area": "B",
+   "areaName": "자연/기후",
+   "name": "물가 · 젖은 땅 · 강",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/ground.js",
+     "line": 9,
+     "note": "젖은 땅"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alexander-fx/alexander-cine.js",
+     "line": 97,
+     "note": "성벽에 부딪는 흰 물결"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usannote-3d/film-sea.js",
+     "line": 12,
+     "note": "배가 육지를 비켜 감"
+    },
+    {
+     "ref": "feat/normandy-aaa",
+     "commit": "c66d8ddd",
+     "path": "assets/war-engine/src/ground.js",
+     "line": 11,
+     "note": "물러간 파도의 물막 · 고인 물"
+    }
+   ],
+   "usedBy": "ww2-3d · alexander-map · 3D 영상 9편",
+   "onMain": true,
+   "branches": [
+    "feat/normandy-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 2,
+    "note": "물가 거품 식이 두 벌"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "off",
+    "MOBILE": "off"
+   },
+   "presetNote": "울트라에서만 내려받음. 작은 기기는 울트라 안에서 lite 로 자동 전환",
+   "dependsOn": [
+    "08",
+    "11"
+   ],
+   "limits": "물막과 거울상이 있는 젖은 모래는 normandy-aaa 가지에만 있다.",
+   "nextStep": "normandy-aaa 병합으로 main 에 들어온다. 그 뒤 ocean 팩과 거품 식을 합친다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "20",
+   "area": "B",
+   "areaName": "자연/기후",
+   "name": "별 · 은하수 · 우주",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "specials/stardust/engine.js",
+     "line": 168,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/map.js",
+     "line": 7,
+     "note": "밤바다"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "museum/cosmic-zoom.html",
+     "line": 4449,
+     "note": ""
+    },
+    {
+     "ref": "feat/normandy-characters-merge-v2",
+     "commit": "b2f8b764",
+     "path": "assets/war-engine/landing/globe.js",
+     "line": 159,
+     "note": ""
+    }
+   ],
+   "usedBy": "stardust-3d · cosmic-zoom · exploration-map",
+   "onMain": true,
+   "branches": [
+    "feat/normandy-characters-merge-v2"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "작품마다 별 그리기가 다르다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "no",
+    "BALANCED": "no",
+    "MOBILE": "no"
+   },
+   "presetNote": "등급 구분 없음",
+   "dependsOn": [
+    "12"
+   ],
+   "limits": "설계서의 space 팩은 planned 로만 적혀 있다.",
+   "nextStep": "4단계(space 팩)까지 그대로 둔다",
+   "priority": "P3",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "21",
+   "area": "C",
+   "areaName": "생명체/인물",
+   "name": "절차적 인체 생성기",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/dna.js",
+     "line": 1,
+     "note": "씨앗 하나로 한 사람"
+    },
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/body.js",
+     "line": 7,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/tools/bake-figures.js",
+     "line": 3,
+     "note": "main 은 미리 구운 인물만 씀"
+    }
+   ],
+   "usedBy": "공개 작품 없음",
+   "onMain": true,
+   "branches": [
+    "feat/characters-aaa"
+   ],
+   "duplication": {
+    "kind": "사본",
+    "count": 4,
+    "note": "characters-aaa/src 18개 파일이 가지 4곳(characters-aaa · mongol-steppe-aaa · normandy-characters-merge · 같은 이름 -v2)에 들어 있고 그중 4개 파일은 내용이 갈라졌다"
+   },
+   "presets": {
+    "CINEMATIC": "auto",
+    "ULTRA": "no",
+    "HIGH": "yes",
+    "BALANCED": "no",
+    "MOBILE": "yes"
+   },
+   "presetNote": "이름이 다르다: studio · desktop · mobile",
+   "dependsOn": [
+    "01",
+    "28"
+   ],
+   "limits": "WebGLRenderer 전용(README). WebGPU 는 v2 가지가 cast.js 로 따로 이었다.",
+   "nextStep": "원본 가지를 먼저 병합하고 나머지 가지는 그 파일을 읽게 바꾼다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "node assets/characters-aaa/tools/verify.mjs → 18항목 모두 통과"
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "area": "C",
+   "areaName": "생명체/인물",
+   "name": "얼굴 · 표정",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/head.js",
+     "line": 18,
+     "note": "평온 · 집중 · 함성 · 피로"
+    },
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/face-paint.js",
+     "line": 8,
+     "note": ""
+    },
+    {
+     "ref": "feat/three-kingdoms-heroes",
+     "commit": "cee9fd81",
+     "path": "assets/three-kingdoms-heroes/v2/src/hero.js",
+     "line": 23,
+     "note": "깜빡임 모프 하나"
+    }
+   ],
+   "usedBy": "공개 작품 없음",
+   "onMain": false,
+   "branches": [
+    "feat/characters-aaa",
+    "feat/three-kingdoms-heroes"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 2,
+    "note": "코드로 빚는 얼굴과 GLB 모프"
+   },
+   "presets": {
+    "CINEMATIC": "auto",
+    "ULTRA": "no",
+    "HIGH": "yes",
+    "BALANCED": "no",
+    "MOBILE": "yes"
+   },
+   "presetNote": "이름이 다르다: studio · desktop · mobile",
+   "dependsOn": [
+    "21"
+   ],
+   "limits": "표정은 만들 때 정해져 실행 중에 바뀌지 않는다. 말하는 입 모양은 없다.",
+   "nextStep": "눈 깜빡임과 시선부터 실행 중 값으로 바꾼다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "23",
+   "area": "C",
+   "areaName": "생명체/인물",
+   "name": "손 · 파지",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/hand.js",
+     "line": 1,
+     "note": "자루 굵기에 맞춰 굽힘"
+    },
+    {
+     "ref": "feat/three-kingdoms-heroes",
+     "commit": "cee9fd81",
+     "path": "assets/three-kingdoms-heroes/tools/hand.py",
+     "line": 8,
+     "note": "굽는 도구"
+    }
+   ],
+   "usedBy": "공개 작품 없음",
+   "onMain": false,
+   "branches": [
+    "feat/characters-aaa",
+    "feat/three-kingdoms-heroes"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 2,
+    "note": "실행 중 계산과 미리 굽기"
+   },
+   "presets": {
+    "CINEMATIC": "auto",
+    "ULTRA": "no",
+    "HIGH": "yes",
+    "BALANCED": "no",
+    "MOBILE": "yes"
+   },
+   "presetNote": "이름이 다르다: studio · desktop · mobile",
+   "dependsOn": [
+    "21"
+   ],
+   "limits": "손가락 표면 전체가 물건을 뚫는 양은 재지 않았다(v2 README).",
+   "nextStep": "21과 함께 병합",
+   "priority": "P2",
+   "phase": 1,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "같은 검사에서 손 251개, 자루가 살에 눌리는 깊이 최대 0.45mm"
+    }
+   ]
+  },
+  {
+   "id": "24",
+   "area": "C",
+   "areaName": "생명체/인물",
+   "name": "복식 · 갑옷 · 낡음",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alexander-fx/alexander-cine.js",
+     "line": 165,
+     "note": "비늘 갑옷 · 투구 · 말덮개"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/mongol-fx/mongol-gl.js",
+     "line": 3,
+     "note": "기병 재질판"
+    },
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/outfit.js",
+     "line": 16,
+     "note": "복식 10종 · 계급"
+    },
+    {
+     "ref": "feat/three-kingdoms-aaa-lighting",
+     "commit": "4bfbab14",
+     "path": "assets/three-kingdoms-heroes/src/sunset.js",
+     "line": 1,
+     "note": "낡음과 먼지"
+    }
+   ],
+   "usedBy": "alexander-map · mongol-empire-map",
+   "onMain": true,
+   "branches": [
+    "feat/characters-aaa",
+    "feat/three-kingdoms-aaa-lighting"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 4,
+    "note": "작품 전용 두 벌, 생성기 한 벌, 삼국지 한 벌"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "01",
+    "21"
+   ],
+   "limits": "실행 중에 조절하는 낡음(weather 0~1)은 가지에만 있다.",
+   "nextStep": "새 복식은 characters-aaa 에만 더하고 작품 전용 코드는 늘리지 않는다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "25",
+   "area": "C",
+   "areaName": "생명체/인물",
+   "name": "보행 · 발 IK",
+   "status": "VERIFIED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/motion.js",
+     "line": 3,
+     "note": "공용. 프리셋 8종"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/motion.js",
+     "line": 75,
+     "note": ""
+    },
+    {
+     "ref": "feat/normandy-aaa",
+     "commit": "c66d8ddd",
+     "path": "assets/war-engine/src/men.js",
+     "line": 2,
+     "note": "발자국을 먼저 정하는 방식"
+    },
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/pose.js",
+     "line": 9,
+     "note": ""
+    }
+   ],
+   "usedBy": "3D 영상 9편 · mountaineering-3d · 지도 컷신",
+   "onMain": true,
+   "branches": [
+    "feat/characters-aaa",
+    "feat/normandy-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "motion.js 외에 men.js(normandy-aaa)와 characters-aaa 의 자세 풀이가 따로 있다"
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [
+    "16"
+   ],
+   "limits": "한국사 · 로마 지도와 서유기 · 인류 대이동은 아직 옛 방식이다(docs/USAN_MOTION.md 2장).",
+   "nextStep": "characters-aaa 가 motion.js 의 걸음을 쓰게 잇는다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "motion.js 를 직접 불러 잼: 걷기 · 행군 · 구보 · 등반에서 디딘 앞꿈치의 미끄러짐 0.00mm(표본 9,858개, 평지)"
+    }
+   ]
+  },
+  {
+   "id": "26",
+   "area": "C",
+   "areaName": "생명체/인물",
+   "name": "말 · 기병",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/motion.js",
+     "line": 117,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/mongol-fx/mongol-gl.js",
+     "line": 34,
+     "note": ""
+    },
+    {
+     "ref": "feat/mongol-steppe-aaa",
+     "commit": "cb7fcf64",
+     "path": "mongol-steppe/src/horse-rig.js",
+     "line": 5,
+     "note": "뼈대 22개"
+    },
+    {
+     "ref": "feat/three-kingdoms-heroes",
+     "commit": "cee9fd81",
+     "path": "assets/three-kingdoms-heroes/v2/src/horse.js",
+     "line": 27,
+     "note": "털결 · 갈기"
+    }
+   ],
+   "usedBy": "mongol-empire-map · alexander-map · 십자군",
+   "onMain": true,
+   "branches": [
+    "feat/mongol-steppe-aaa",
+    "feat/three-kingdoms-heroes"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 6,
+    "note": "말 모형이 main 네 벌(cavalry.bin · alexander-cine · epic-kit · korea-units), 가지 두 벌(mongol-steppe · three-kingdoms)"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "25"
+   ],
+   "limits": "가까이 보는 말의 품질은 가지 쪽이 앞서지만 공개 전이다.",
+   "nextStep": "말 모형 한 벌을 골라 cavalry 팩의 기준으로 삼는다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "node mongol-steppe/tools/verify.mjs → 모두 통과(500기, 발굽 높이 오차 최대 0.23mm). 가지의 코드에 대한 결과다"
+    }
+   ]
+  },
+  {
+   "id": "27",
+   "area": "C",
+   "areaName": "생명체/인물",
+   "name": "동물 · 새 · 바다 생물",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/map.js",
+     "line": 238,
+     "note": "0~15마리"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/motion.js",
+     "line": 123,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "museum/silkroad/stage.js",
+     "line": 20,
+     "note": "낙타 대상"
+    },
+    {
+     "ref": "feat/literary-assets",
+     "commit": "5eac2fef",
+     "path": "assets/literary-assets/models/moby-dick.js",
+     "line": 1,
+     "note": ""
+    },
+    {
+     "ref": "feat/moby-dick-playable",
+     "commit": "c160e71d",
+     "path": "moby-dick-playable/breach.js",
+     "line": 1,
+     "note": "백경이 솟구치는 동작"
+    }
+   ],
+   "usedBy": "exploration-map · silkroad-trade-3d · 성경 컷신",
+   "onMain": true,
+   "branches": [
+    "feat/literary-assets",
+    "feat/moby-dick-playable"
+   ],
+   "duplication": {
+    "kind": "없음",
+    "count": 1,
+    "note": "종류마다 하나씩이다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "auto",
+    "BALANCED": "auto",
+    "MOBILE": "auto"
+   },
+   "presetNote": "지도에서는 울트라에서만 열림. 안쪽 TIERS 네 단계는 속도에 따라 자동",
+   "dependsOn": [
+    "25"
+   ],
+   "limits": "무리의 회피나 떼 짓기 계산은 없고 정해진 길을 움직인다.",
+   "nextStep": "35(boids)와 이어 새 떼 · 물고기 떼를 만든다",
+   "priority": "P3",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "28",
+   "area": "C",
+   "areaName": "생명체/인물",
+   "name": "대규모 군중 · 인스턴싱",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/war-siege.js",
+     "line": 141,
+     "note": "병사 840명"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/epic-kit.js",
+     "line": 144,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/motion.js",
+     "line": 6,
+     "note": "걸음 64장을 텍스처로"
+    },
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/crowd.js",
+     "line": 42,
+     "note": "거리 단계 3"
+    },
+    {
+     "ref": "feat/mongol-steppe-aaa",
+     "commit": "cb7fcf64",
+     "path": "mongol-steppe/src/far.js",
+     "line": 1,
+     "note": "원경 기병 500기"
+    }
+   ],
+   "usedBy": "crusades-map · crusades-3d · 성경 · 4대 문명",
+   "onMain": true,
+   "branches": [
+    "feat/characters-aaa",
+    "feat/mongol-steppe-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 4,
+    "note": "걸음 굽기 방식이 motion.js · mongol-gl · far.js 로 갈라져 있다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "25",
+    "57"
+   ],
+   "limits": "GPU 계산으로 걸러 내는 단계는 없다.",
+   "nextStep": "motion.js 의 굽기 형식을 기준으로 far.js 와 crowd.js 를 맞춘다",
+   "priority": "P1",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "29",
+   "area": "C",
+   "areaName": "생명체/인물",
+   "name": "행동 상태 기계",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/behavior.js",
+     "line": 6,
+     "note": "상태 7종"
+    },
+    {
+     "ref": "feat/mongol-steppe-aaa",
+     "commit": "cb7fcf64",
+     "path": "mongol-steppe/src/ride.js",
+     "line": 2,
+     "note": "말 위의 7종"
+    }
+   ],
+   "usedBy": "공개 작품 없음",
+   "onMain": false,
+   "branches": [
+    "feat/characters-aaa",
+    "feat/mongol-steppe-aaa"
+   ],
+   "duplication": {
+    "kind": "없음",
+    "count": 1,
+    "note": "mongol 가지가 같은 상태 이름을 이어 쓴다"
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [
+    "21",
+    "25"
+   ],
+   "limits": "위험도와 전선 거리만 보고 정한다. 목표를 세우거나 길을 찾지는 않는다.",
+   "nextStep": "되감기와 맞도록 시각만으로 상태가 정해지게 바꿀지 먼저 정한다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "verify.mjs: 위험도 10% → 90% 에서 경계 보행 55 → 0%, 엄폐 · 포복 0 → 73%"
+    }
+   ]
+  },
+  {
+   "id": "30",
+   "area": "C",
+   "areaName": "생명체/인물",
+   "name": "머리카락 · 털",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/hair.js",
+     "line": 7,
+     "note": "머리 8종 · 수염 6종"
+    },
+    {
+     "ref": "feat/three-kingdoms-heroes",
+     "commit": "cee9fd81",
+     "path": "assets/three-kingdoms-heroes/v2/src/horse.js",
+     "line": 24,
+     "note": "겹친 껍질 방식의 털"
+    },
+    {
+     "ref": "feat/three-kingdoms-heroes",
+     "commit": "cee9fd81",
+     "path": "assets/three-kingdoms-heroes/v2/src/springs.js",
+     "line": 8,
+     "note": "흔들리는 사슬"
+    }
+   ],
+   "usedBy": "공개 작품 없음",
+   "onMain": false,
+   "branches": [
+    "feat/characters-aaa",
+    "feat/three-kingdoms-heroes"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 2,
+    "note": ""
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "yes",
+    "BALANCED": "no",
+    "MOBILE": "yes"
+   },
+   "presetNote": "high · low 두 단계와 자동 낮춤",
+   "dependsOn": [
+    "01",
+    "21"
+   ],
+   "limits": "main 에는 털 재질 무늬와 덩어리 갈기만 있고 가닥이나 겹친 껍질은 없다.",
+   "nextStep": "근경에서만 켜는 조건으로 21 다음에 붙인다",
+   "priority": "P3",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "31",
+   "area": "D",
+   "areaName": "물리/상호작용",
+   "name": "부력 · 배의 흔들림",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/map.js",
+     "line": 362,
+     "note": "물높이 15곳 + 스프링"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/film.js",
+     "line": 1147,
+     "note": "영상용"
+    },
+    {
+     "ref": "feat/usan-physics-lite",
+     "commit": "211010d3",
+     "path": "assets/physics-lite/buoyancy.js",
+     "line": 10,
+     "note": "네 점 부력"
+    },
+    {
+     "ref": "feat/naval-physics-combo",
+     "commit": "a28ee3f6",
+     "path": "assets/naval-combo/naval-physics.js",
+     "line": 4,
+     "note": "복원력 · 반동"
+    }
+   ],
+   "usedBy": "exploration-map · discovery-3d",
+   "onMain": true,
+   "branches": [
+    "feat/naval-physics-combo",
+    "feat/usan-physics-lite"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 4,
+    "note": "main 두 벌, 가지 두 벌"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "auto",
+    "BALANCED": "auto",
+    "MOBILE": "auto"
+   },
+   "presetNote": "지도에서는 울트라에서만 열림. 안쪽 TIERS 네 단계는 속도에 따라 자동",
+   "dependsOn": [
+    "11"
+   ],
+   "limits": "ocean 팩은 흐른 시간을 쌓아 셈해서 되감으면 조금 다르다.",
+   "nextStep": "어느 식을 기준으로 할지 정하고 11과 같은 파도 함수를 쓰게 한다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "node assets/physics-lite/test.js · node assets/naval-combo/test.mjs → 모두 통과. 가지의 코드에 대한 결과다"
+    }
+   ]
+  },
+  {
+   "id": "32",
+   "area": "D",
+   "areaName": "물리/상호작용",
+   "name": "천(깃발 · 돛 · 망토)",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "feat/usan-physics-lite",
+     "commit": "211010d3",
+     "path": "assets/physics-lite/cloth.js",
+     "line": 11,
+     "note": "격자 천 + 전역 바람"
+    },
+    {
+     "ref": "feat/mongol-steppe-aaa",
+     "commit": "cb7fcf64",
+     "path": "mongol-steppe/src/cloth.js",
+     "line": 1,
+     "note": "깃발 14 · 망토 10"
+    },
+    {
+     "ref": "feat/three-kingdoms-heroes",
+     "commit": "cee9fd81",
+     "path": "assets/three-kingdoms-heroes/v2/src/springs.js",
+     "line": 4,
+     "note": "스프링 사슬"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/tools/bake-galleon.js",
+     "line": 7,
+     "note": "main 은 꼭짓점을 흔드는 식만 있음"
+    }
+   ],
+   "usedBy": "공개 작품 없음",
+   "onMain": true,
+   "branches": [
+    "feat/mongol-steppe-aaa",
+    "feat/three-kingdoms-heroes",
+    "feat/usan-physics-lite"
+   ],
+   "duplication": {
+    "kind": "사본",
+    "count": 3,
+    "note": "cloth.js 가 가지 3곳에 같은 내용으로 들어 있다. 삼국지는 다른 방식"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "no",
+    "BALANCED": "no",
+    "MOBILE": "no"
+   },
+   "presetNote": "등급 없음. 데모 화면의 ?q=low 만 있음",
+   "dependsOn": [],
+   "limits": "몸통과 돛대는 캡슐로 밀어낸다(cloth.js). 삼국지의 스프링 사슬은 충돌을 계산하지 않는다(docs/REPORT.md).",
+   "nextStep": "physics-lite 를 원본 가지에서 먼저 병합한다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "test.js: 바람 0~24m/s 에서 고정점 오차 0m"
+    }
+   ]
+  },
+  {
+   "id": "33",
+   "area": "D",
+   "areaName": "물리/상호작용",
+   "name": "파괴 · 붕괴 · 파편",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "feat/usan-physics-lite",
+     "commit": "211010d3",
+     "path": "assets/physics-lite/debris.js",
+     "line": 1,
+     "note": "성벽 · 탑 · 통나무집"
+    },
+    {
+     "ref": "feat/naval-physics-combo",
+     "commit": "a28ee3f6",
+     "path": "assets/naval-combo/naval-physics.js",
+     "line": 5,
+     "note": "뱃전 난간널"
+    },
+    {
+     "ref": "feat/map-animated-units",
+     "commit": "6b0bfb12",
+     "path": "assets/map-units/builds.js",
+     "line": 1,
+     "note": "무너짐과 재건"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/siege-1453/siege-core.js",
+     "line": 26,
+     "note": "main 은 진행률로 바뀌는 그림"
+    }
+   ],
+   "usedBy": "공개 작품 없음(1453 공성은 그림 전환)",
+   "onMain": true,
+   "branches": [
+    "feat/map-animated-units",
+    "feat/naval-physics-combo",
+    "feat/usan-physics-lite"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "debris.js 사본이 가지 3곳에 있음"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "no",
+    "BALANCED": "no",
+    "MOBILE": "no"
+   },
+   "presetNote": "등급 없음. 데모 화면의 ?q=low 만 있음",
+   "dependsOn": [
+    "18"
+   ],
+   "limits": "조각은 0.5m 칸의 윗면 높이로 쌓는다(조각끼리의 충돌 풀이는 아님). 시간을 쌓아 셈하므로 되감으려면 처음부터 다시 돌려야 한다.",
+   "nextStep": "되감기가 되는지부터 확인한 뒤 1453 공성에 시험한다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "test.js: 645조각, 공중에 뜬 조각 0"
+    }
+   ]
+  },
+  {
+   "id": "34",
+   "area": "D",
+   "areaName": "물리/상호작용",
+   "name": "범용 강체 · 충돌 물리",
+   "status": "PLANNED",
+   "locations": [],
+   "usedBy": "없음",
+   "onMain": false,
+   "branches": [],
+   "duplication": {
+    "kind": "없음",
+    "count": 0,
+    "note": ""
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [
+    "56"
+   ],
+   "limits": "Rapier · cannon-es · ammo 등 물리 엔진을 부르는 소스가 어느 가지에도 없다. boids 의 밀어내기와 debris 의 낙하·쌓임은 그 용도만 푸는 전용 식이다.",
+   "nextStep": "외부 엔진이 꼭 필요한 장면이 있는지부터 정한다. 되감기와 같은 시각 같은 그림 원칙(설계서 4장)에 어긋나기 쉽다",
+   "priority": "P3",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "35",
+   "area": "D",
+   "areaName": "물리/상호작용",
+   "name": "군집 조향 · 회피",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "feat/usan-physics-lite",
+     "commit": "211010d3",
+     "path": "assets/physics-lite/boids.js",
+     "line": 16,
+     "note": "대열 · 장애물 회피"
+    },
+    {
+     "ref": "feat/mongol-steppe-aaa",
+     "commit": "cb7fcf64",
+     "path": "mongol-steppe/src/troop.js",
+     "line": 1,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/steady.js",
+     "line": 6,
+     "note": "main 은 미리 정한 차선"
+    },
+    {
+     "ref": "feat/map-animated-units",
+     "commit": "6b0bfb12",
+     "path": "assets/map-units/surface.js",
+     "line": 53,
+     "note": "길찾기"
+    }
+   ],
+   "usedBy": "공개 작품 없음(지도는 차선 방식)",
+   "onMain": true,
+   "branches": [
+    "feat/map-animated-units",
+    "feat/mongol-steppe-aaa",
+    "feat/usan-physics-lite"
+   ],
+   "duplication": {
+    "kind": "사본",
+    "count": 2,
+    "note": "boids.js 는 가지 2곳에 같은 내용"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "no",
+    "BALANCED": "no",
+    "MOBILE": "no"
+   },
+   "presetNote": "등급 없음. 데모 화면의 ?q=low 만 있음",
+   "dependsOn": [
+    "28"
+   ],
+   "limits": "3D 내비게이션 메시는 없다. 2D 격자 길찾기만 map-units 에 있다.",
+   "nextStep": "지도는 차선 방식을 유지하고 3D 무대에서만 boids 를 쓴다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "test.js: 500기 겹침 0, 장애물 통과 0"
+    }
+   ]
+  },
+  {
+   "id": "36",
+   "area": "D",
+   "areaName": "물리/상호작용",
+   "name": "발자국 · 궤도 자국 · 탄흔",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/trail.js",
+     "line": 80,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "museum/silkroad/shaders.js",
+     "line": 143,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/epic-mongol.js",
+     "line": 41,
+     "note": ""
+    },
+    {
+     "ref": "feat/normandy-aaa",
+     "commit": "c66d8ddd",
+     "path": "assets/war-engine/src/decals.js",
+     "line": 1,
+     "note": "발자국 · 구덩이 · 탄피"
+    },
+    {
+     "ref": "feat/three-kingdoms-aaa-lighting",
+     "commit": "4bfbab14",
+     "path": "assets/three-kingdoms-heroes/src/hooves.js",
+     "line": 126,
+     "note": "말굽 자국 825개"
+    }
+   ],
+   "usedBy": "3D 영상 · silkroad-trade-3d · mongol-empire-map",
+   "onMain": true,
+   "branches": [
+    "feat/normandy-aaa",
+    "feat/three-kingdoms-aaa-lighting"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 5,
+    "note": "자국을 그리는 방식이 작품마다 다르다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "알갱이 울트라 26 · 표준 10 · 절전 0. 접지 그림자는 모든 등급",
+   "dependsOn": [
+    "37"
+   ],
+   "limits": "대부분 바닥에 덧그리는 무늬다. 노르망디 가지의 구덩이는 땅 높이 자체를 바꾼다(docs/USAN_NORMANDY.md).",
+   "nextStep": "decals.js 를 기준으로 war-engine 안에서 먼저 모은다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "37",
+   "area": "D",
+   "areaName": "물리/상호작용",
+   "name": "접지 · 떨림 방지",
+   "status": "VERIFIED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/steady.js",
+     "line": 22,
+     "note": "회전 상한 · 차선 · 세우기"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usannote-3d/film-steady.js",
+     "line": 1,
+     "note": "영상 8편 연결"
+    },
+    {
+     "ref": "feat/three-kingdoms-aaa-lighting",
+     "commit": "4bfbab14",
+     "path": "assets/three-kingdoms-heroes/src/hooves.js",
+     "line": 98,
+     "note": "발굽 접지"
+    }
+   ],
+   "usedBy": "3D 영상 9편 · ww2-map",
+   "onMain": true,
+   "branches": [
+    "feat/three-kingdoms-aaa-lighting"
+   ],
+   "duplication": {
+    "kind": "없음",
+    "count": 1,
+    "note": "steady.js 하나를 함께 쓴다"
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [
+    "16",
+    "25"
+   ],
+   "limits": "지도 10편(core-v3.js 의 함대)은 아직 공용 모듈을 쓰지 않는다. 그 수정본은 usan-steady 가지에 있다.",
+   "nextStep": "usan-steady 가지를 병합해 지도까지 넓힌다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": [
+    {
+     "kind": "저장소 기록",
+     "detail": "docs/USAN_STEADY.md 2 · 6장: 한 장 사이 가장 크게 튄 거리(예: 십자군 746 → 18px)"
+    }
+   ]
+  },
+  {
+   "id": "38",
+   "area": "D",
+   "areaName": "물리/상호작용",
+   "name": "탄도 · 폭발 · 포격",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/fx.js",
+     "line": 32,
+     "note": "예광탄 · 불꽃"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/war-cine.js",
+     "line": 82,
+     "note": "예광탄과 불화살"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/fx-modules/fx-modern-war.js",
+     "line": 7,
+     "note": "지도용"
+    },
+    {
+     "ref": "feat/naval-physics-combo",
+     "commit": "a28ee3f6",
+     "path": "assets/naval-combo/naval-physics.js",
+     "line": 7,
+     "note": "포탄 비행"
+    },
+    {
+     "ref": "feat/map-animated-units",
+     "commit": "6b0bfb12",
+     "path": "assets/map-units/fx.js",
+     "line": 39,
+     "note": "화살 · 돌 · 포탄"
+    }
+   ],
+   "usedBy": "ww2-3d · 십자군 · 지도 전편",
+   "onMain": true,
+   "branches": [
+    "feat/map-animated-units",
+    "feat/naval-physics-combo"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 5,
+    "note": ""
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "off",
+    "MOBILE": "off"
+   },
+   "presetNote": "울트라에서만 내려받음. 작은 기기는 울트라 안에서 lite 로 자동 전환",
+   "dependsOn": [
+    "18"
+   ],
+   "limits": "main 은 맞는 자리와 때가 대본으로 정해진다. 포탄이 선체에 닿았는지를 셈하는 것은 가지의 naval-combo 뿐이다.",
+   "nextStep": "battle 팩을 만들 때 시각 하나로 정해지는 map-units 방식을 기준으로 삼는다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "39",
+   "area": "D",
+   "areaName": "물리/상호작용",
+   "name": "클릭 · 3D 피킹",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/heritage/usn-heritage.js",
+     "line": 92,
+     "note": "유물 이름을 누르면 설명(S34)"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "museum-lobby/lobby.js",
+     "line": 190,
+     "note": "로비. noindex"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/core-v3.js",
+     "line": 12479,
+     "note": "지도 핀"
+    },
+    {
+     "ref": "feat/one-earth-vr",
+     "commit": "ada3add9",
+     "path": "vr/js/main.js",
+     "line": 91,
+     "note": "조종기 가리키기"
+    }
+   ],
+   "usedBy": "지도 전편(핀 · 유물), 박물관 로비(비공개)",
+   "onMain": true,
+   "branches": [
+    "feat/one-earth-vr"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "지도는 화면 좌표, 로비는 광선"
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [],
+   "limits": "landmarks-3d.js 에 광선 판정 함수(pick)가 있지만 main 에서 부르는 곳을 찾지 못했다.",
+   "nextStep": "물건을 집고 옮기는 상호작용이 필요한 작품이 생길 때 공용화한다",
+   "priority": "P3",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "40",
+   "area": "D",
+   "areaName": "물리/상호작용",
+   "name": "항적 · 물보라 · 유체",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/map.js",
+     "line": 392,
+     "note": "물막 · 물방울 · 물안개"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/trail.js",
+     "line": 1,
+     "note": ""
+    },
+    {
+     "ref": "feat/normandy-aaa",
+     "commit": "c66d8ddd",
+     "path": "assets/usannote-3d/film-ship.js",
+     "line": 2,
+     "note": ""
+    },
+    {
+     "ref": "feat/moby-dick-playable",
+     "commit": "c160e71d",
+     "path": "moby-dick-playable/breach.js",
+     "line": 3,
+     "note": ""
+    }
+   ],
+   "usedBy": "exploration-map · 3D 영상 9편",
+   "onMain": true,
+   "branches": [
+    "feat/moby-dick-playable",
+    "feat/normandy-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 4,
+    "note": ""
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "auto",
+    "BALANCED": "auto",
+    "MOBILE": "auto"
+   },
+   "presetNote": "지도에서는 울트라에서만 열림. 안쪽 TIERS 네 단계는 속도에 따라 자동",
+   "dependsOn": [
+    "11",
+    "31"
+   ],
+   "limits": "모두 입자와 무늬다. 유체 방정식을 푸는 코드는 없다.",
+   "nextStep": "11의 파도 식 통일에 맞춰 포말 지도(naval-combo)를 시험한다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "41",
+   "area": "E",
+   "areaName": "살아 있는 세계",
+   "name": "단일 시계 · 음성 동기",
+   "status": "PRODUCTION",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/core-v3.js",
+     "line": 5191,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usannote-3d/player.js",
+     "line": 157,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/core.js",
+     "line": 55,
+     "note": ""
+    }
+   ],
+   "usedBy": "지도 11편 · 3D 영상 9편",
+   "onMain": true,
+   "branches": [],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "지도(USN.clock · USAN_CLOCK) · 영상(__U3D_CLOCK) · 코어(audioClock). 모두 audio.currentTime 을 따른다"
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [],
+   "limits": "이름이 셋이라 팩이 어느 시계를 받는지 연결부마다 다르다.",
+   "nextStep": "world.clock 하나로 합치되 지금 이름은 별칭으로 남긴다(검사기가 직접 찾는다)",
+   "priority": "P1",
+   "phase": 1,
+   "verification": [
+    {
+     "kind": "검사 규격",
+     "detail": "A03 · A04 · A05 · A06 · S37 (scripts/usan_qa.py · play_qa.py)"
+    }
+   ]
+  },
+  {
+   "id": "42",
+   "area": "E",
+   "areaName": "살아 있는 세계",
+   "name": "낮밤 · 시간 흐름",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "specials/mountaineering/film.js",
+     "line": 44,
+     "note": "한 컷 안에서 해가 낮아짐"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/discovery-3d-embed/usannote-gfx-v2.js",
+     "line": 72,
+     "note": "지구의 낮과 밤 경계"
+    },
+    {
+     "ref": "feat/big4-cinema-upgrade",
+     "commit": "0daecc6b",
+     "path": "museum/silkroad/shaders.js",
+     "line": 22,
+     "note": "밤과 등불"
+    },
+    {
+     "ref": "feat/scene-factory",
+     "commit": "8df00f7f",
+     "path": "tools/scene-factory/engine/src/looks.js",
+     "line": 1,
+     "note": "시각대 고르기"
+    }
+   ],
+   "usedBy": "mountaineering-3d(컷 안에서만)",
+   "onMain": true,
+   "branches": [
+    "feat/big4-cinema-upgrade",
+    "feat/scene-factory"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 4,
+    "note": "시각을 나타내는 값이 모두 다르다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "no",
+    "BALANCED": "no",
+    "MOBILE": "no"
+   },
+   "presetNote": "등급 구분 없음",
+   "dependsOn": [
+    "12"
+   ],
+   "limits": "하루 주기를 시각 값으로 받는 공용 코드가 없다(main 에서 timeOfDay · dayCycle 0건). 대부분 장면마다 고정된 시간대다.",
+   "nextStep": "0~24시 값 하나를 정하고 12의 하늘과 7의 환경광이 따르게 한다",
+   "priority": "P1",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "43",
+   "area": "E",
+   "areaName": "살아 있는 세계",
+   "name": "날씨 상태 · 전환",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/map.js",
+     "line": 9,
+     "note": "폭풍 · 낮 폭풍 · 노을 · 항구 등 묶음값"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alpine-engine/alpine-engine.js",
+     "line": 234,
+     "note": ""
+    },
+    {
+     "ref": "feat/scene-factory",
+     "commit": "8df00f7f",
+     "path": "tools/scene-factory/engine/src/looks.js",
+     "line": 1,
+     "note": "시간대 × 날씨 × 땅"
+    }
+   ],
+   "usedBy": "exploration-map(장면마다 고정)",
+   "onMain": true,
+   "branches": [
+    "feat/scene-factory"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": ""
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "no",
+    "BALANCED": "no",
+    "MOBILE": "no"
+   },
+   "presetNote": "등급 구분 없음",
+   "dependsOn": [
+    "12",
+    "14",
+    "15",
+    "42"
+   ],
+   "limits": "실행 중에 맑음에서 비로 바뀌거나 여러 팩이 같은 날씨를 나누는 코드는 없다.",
+   "nextStep": "looks.js 의 표를 공용 환경 자료형의 출발점으로 삼는다",
+   "priority": "P1",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "44",
+   "area": "E",
+   "areaName": "살아 있는 세계",
+   "name": "역사 영토 · 시대 변화",
+   "status": "PRODUCTION",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/core-v3.js",
+     "line": 135,
+     "note": "영토 도형"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "scripts/usan_qa.py",
+     "line": 92,
+     "note": "해안선 검사"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "scripts/align_coast.py",
+     "line": 38,
+     "note": "해안선 맞추기"
+    }
+   ],
+   "usedBy": "지도 11편 · 3D 영상 9편",
+   "onMain": true,
+   "branches": [],
+   "duplication": {
+    "kind": "사본",
+    "count": 2,
+    "note": "지도와 영상이 *-geo.js 자료를 함께 쓰고 그리는 코드는 따로다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "yes",
+    "BALANCED": "yes",
+    "MOBILE": "yes"
+   },
+   "presetNote": "ultra · high · normal(std) · eco 네 단계가 모두 있는 유일한 묶음",
+   "dependsOn": [
+    "09"
+   ],
+   "limits": "",
+   "nextStep": "영상 쪽 그리기를 지도와 맞추는 일은 3단계로 미룬다",
+   "priority": "P3",
+   "phase": 3,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "python3 scripts/usan_qa.py --local --timeline → 🔴 0 · 🟡 17 · 🟢 26 (M05 좌표 · M06 · T03~T09)"
+    }
+   ]
+  },
+  {
+   "id": "45",
+   "area": "E",
+   "areaName": "살아 있는 세계",
+   "name": "도시 건설 타임랩스",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/epic-civ.js",
+     "line": 40,
+     "note": "지구라트 · 피라미드 · 시가지"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/epic-arch.js",
+     "line": 3,
+     "note": ""
+    },
+    {
+     "ref": "feat/map-animated-units",
+     "commit": "6b0bfb12",
+     "path": "assets/map-units/builds.js",
+     "line": 1,
+     "note": "14종, 무너짐과 재건"
+    }
+   ],
+   "usedBy": "world-civ-map",
+   "onMain": true,
+   "branches": [
+    "feat/map-animated-units"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 2,
+    "note": ""
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "46"
+   ],
+   "limits": "사람이 짓는 동작과 공사 단계는 이어져 있지 않다.",
+   "nextStep": "ruins 팩의 완성도 값(0~1)으로 둘을 합친다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "46",
+   "area": "E",
+   "areaName": "살아 있는 세계",
+   "name": "유적 · 랜드마크 생성",
+   "status": "PRODUCTION",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/monuments/monuments.js",
+     "line": 266,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/monuments/monuments-gl.js",
+     "line": 5,
+     "note": ""
+    },
+    {
+     "ref": "feat/monuments-aaa",
+     "commit": "3b5a8bc0",
+     "path": "assets/monuments/aaa/usn-aaa-core.js",
+     "line": 7,
+     "note": "유적 10종 근경용"
+    },
+    {
+     "ref": "feat/museum-lobby-aaa-monuments",
+     "commit": "a3f99324",
+     "path": "museum-lobby/exhibits.js",
+     "line": 1,
+     "note": "로비 전시에 연결"
+    }
+   ],
+   "usedBy": "지도 11편 · silkroad-trade-3d",
+   "onMain": true,
+   "branches": [
+    "feat/monuments-aaa",
+    "feat/museum-lobby-aaa-monuments"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "monuments-models · landmarks-3d · monuments-aaa. epic-arch 까지 넣으면 넷"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "yes",
+    "BALANCED": "yes",
+    "MOBILE": "yes"
+   },
+   "presetNote": "LOD 0·1. 휴대폰과 절약 화질은 LOD 1",
+   "dependsOn": [
+    "01",
+    "57"
+   ],
+   "limits": "공개된 것은 지도용 작은 모형이다. 근경용(aaa)은 가지에만 있다.",
+   "nextStep": "monuments-aaa 를 병합하고 로비 가지가 그 파일을 읽게 한다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": [
+    {
+     "kind": "검사 규격",
+     "detail": "M03 · M04 (scripts/usan_qa.py)"
+    }
+   ]
+  },
+  {
+   "id": "47",
+   "area": "E",
+   "areaName": "살아 있는 세계",
+   "name": "전투 · 공성 · 해전 연출",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/war-siege.js",
+     "line": 136,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/src/scenes/normandy.js",
+     "line": 10,
+     "note": "2차 대전 4장면"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alexander-fx/alexander-cine.js",
+     "line": 311,
+     "note": "가우가멜라"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/siege-1453/siege-core.js",
+     "line": 25,
+     "note": "1453"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/korea-fx/korea-cine.js",
+     "line": 5,
+     "note": "한국사"
+    },
+    {
+     "ref": "feat/map-animated-units",
+     "commit": "6b0bfb12",
+     "path": "assets/map-units/scenes.js",
+     "line": 17,
+     "note": ""
+    }
+   ],
+   "usedBy": "십자군 · 2차 대전 · 알렉산드로스 · 대항해시대 · 한국사 지도",
+   "onMain": true,
+   "branches": [
+    "feat/map-animated-units"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 6,
+    "note": "설계서가 battle 팩으로 모으기로 한 묶음이다. 팩은 아직 없다(fx_bindings.json 에 planned)"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "no",
+    "BALANCED": "yes",
+    "MOBILE": "off"
+   },
+   "presetNote": "ultra → 전체, std → 가벼운 모드, eco → 3D 무대를 열지 않음",
+   "dependsOn": [
+    "18",
+    "28",
+    "38"
+   ],
+   "limits": "편마다 엔진이 다르다.",
+   "nextStep": "설계서 2단계(battle + ruins)를 시작한다",
+   "priority": "P1",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "48",
+   "area": "E",
+   "areaName": "살아 있는 세계",
+   "name": "지도 위 이동 경로 · 부대",
+   "status": "PRODUCTION",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/core-v3.js",
+     "line": 11721,
+     "note": "길 · 해안선 높이"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/war-units.js",
+     "line": 56,
+     "note": "2차 대전 지도 병기"
+    },
+    {
+     "ref": "feat/map-animated-units",
+     "commit": "6b0bfb12",
+     "path": "assets/map-units/units.js",
+     "line": 140,
+     "note": "29종 부대"
+    }
+   ],
+   "usedBy": "지도 11편",
+   "onMain": true,
+   "branches": [
+    "feat/map-animated-units"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "core-v3 함대 · war-units · map-units(가지)"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "yes",
+    "BALANCED": "yes",
+    "MOBILE": "yes"
+   },
+   "presetNote": "ultra · high · normal(std) · eco 네 단계가 모두 있는 유일한 묶음",
+   "dependsOn": [
+    "37",
+    "44"
+   ],
+   "limits": "map-units 는 지구본 좌표 연결이 아직 없다(README).",
+   "nextStep": "map-units 에 지구본용 땅 함수를 만들어 한 편에 시험한다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": [
+    {
+     "kind": "검사 규격",
+     "detail": "M01 · M02 · M05 (scripts/usan_qa.py · route_qa.py)"
+    },
+    {
+     "kind": "이번에 실행",
+     "detail": "M05 좌표 검사 이상 0 (--timeline 에 포함)"
+    }
+   ]
+  },
+  {
+   "id": "49",
+   "area": "E",
+   "areaName": "살아 있는 세계",
+   "name": "환경음 · 덕킹 믹서",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/battle-ambience/battle-ambience.js",
+     "line": 21,
+     "note": "전투 현장음"
+    },
+    {
+     "ref": "feat/audio-mixer",
+     "commit": "a6b60ae1",
+     "path": "assets/audio-engine/usn-audio-mixer.js",
+     "line": 21,
+     "note": "환경음 8종 · 수면 시간"
+    },
+    {
+     "ref": "feat/ww2-audio-vr-preview",
+     "commit": "2e5a0ea2",
+     "path": "vr/js/ambience.js",
+     "line": 12,
+     "note": "VR 연결"
+    }
+   ],
+   "usedBy": "지도 일부 · naval-battles-12-3d",
+   "onMain": true,
+   "branches": [
+    "feat/audio-mixer",
+    "feat/ww2-audio-vr-preview"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 2,
+    "note": "새 믹서는 가지 3곳에 있고 버전이 갈라졌다(audio-mixer v1.2 · ww2-audio-vr-preview v1.1 · moby-dick-playable v1.0)"
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [
+    "41"
+   ],
+   "limits": "좌우 팬만 있다. 거리와 방향을 따르는 공간 음향은 없다.",
+   "nextStep": "audio-mixer 를 병합하고 두 가지의 사본을 v1.2 로 맞춘다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": []
+  },
+  {
+   "id": "50",
+   "area": "E",
+   "areaName": "살아 있는 세계",
+   "name": "상주 NPC · 지속 월드",
+   "status": "PLANNED",
+   "locations": [],
+   "usedBy": "없음",
+   "onMain": false,
+   "branches": [],
+   "duplication": {
+    "kind": "없음",
+    "count": 0,
+    "note": ""
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [
+    "29",
+    "35",
+    "42",
+    "43"
+   ],
+   "limits": "하루 일과, 기억, 저장되는 세계 상태를 다루는 소스가 어느 가지에도 없다. 설계서에도 해당 팩이 없다.",
+   "nextStep": "42 · 43이 끝난 뒤 장터 한 곳(20명 안쪽)으로 시험 범위를 정한다",
+   "priority": "P3",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "51",
+   "area": "F",
+   "areaName": "시네마틱/최적화",
+   "name": "카메라 모드 · 한도",
+   "status": "VERIFIED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/camera.js",
+     "line": 8,
+     "note": "모드 6종"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/presets/warfare.json",
+     "line": 2,
+     "note": "분야별 기본값 6종"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/core-v3.js",
+     "line": 12818,
+     "note": "지도 카메라 고정"
+    }
+   ],
+   "usedBy": "20000-leagues-3d",
+   "onMain": true,
+   "branches": [],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 2,
+    "note": "지도(core-v3)와 영상은 저마다의 카메라를 쓴다"
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [],
+   "limits": "explore · literary-atlas · webxr 모드는 셈만 있고 어느 작품에도 연결되지 않았다(설계서 7장).",
+   "nextStep": "컷신 엔진의 카메라부터 documentary 모드로 옮긴다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "node scripts/test_camera.js → 모두 통과"
+    }
+   ]
+  },
+  {
+   "id": "52",
+   "area": "F",
+   "areaName": "시네마틱/최적화",
+   "name": "FPV · 비행 경로",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/stages/story.js",
+     "line": 1,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/stages/film.js",
+     "line": 9,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "specials/mountaineering/film.js",
+     "line": 3,
+     "note": "46초 비행"
+    },
+    {
+     "ref": "feat/fpv-series-pack",
+     "commit": "bf34a82c",
+     "path": "assets/usan-world/fpv-series/core.js",
+     "line": 40,
+     "note": "세로 15초 루프 5편"
+    }
+   ],
+   "usedBy": "discovery-3d · mountaineering-3d · 20000-leagues-3d",
+   "onMain": true,
+   "branches": [
+    "feat/fpv-series-pack"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 4,
+    "note": ""
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [
+    "51"
+   ],
+   "limits": "지도에는 아직 없다(S39 대상 0편). 자동 검사는 해저 2만 리의 길만 본다.",
+   "nextStep": "경로 자료 형식을 story-path.json 으로 통일한다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "53",
+   "area": "F",
+   "areaName": "시네마틱/최적화",
+   "name": "렌즈 효과(DoF · 모션 블러)",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "feat/fpv-series-pack",
+     "commit": "bf34a82c",
+     "path": "assets/usan-world/fpv-series/core.js",
+     "line": 5,
+     "note": "모션 블러 · 렌즈 물방울"
+    }
+   ],
+   "usedBy": "공개 작품 없음",
+   "onMain": false,
+   "branches": [
+    "feat/fpv-series-pack"
+   ],
+   "duplication": {
+    "kind": "없음",
+    "count": 1,
+    "note": ""
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "no",
+    "BALANCED": "no",
+    "MOBILE": "no"
+   },
+   "presetNote": "등급 구분 없음",
+   "dependsOn": [
+    "02",
+    "09"
+   ],
+   "limits": "피사계 심도는 어느 가지에도 없다. main 에는 모션 블러도 없다.",
+   "nextStep": "공용 후처리 묶음이 생긴 뒤 CINEMATIC 등급 전용으로 넣는다",
+   "priority": "P2",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "54",
+   "area": "F",
+   "areaName": "시네마틱/최적화",
+   "name": "WebXR",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "feat/one-earth-vr",
+     "commit": "ada3add9",
+     "path": "vr/js/main.js",
+     "line": 104,
+     "note": ""
+    },
+    {
+     "ref": "feat/one-earth-vr",
+     "commit": "ada3add9",
+     "path": "vr/js/comfort.js",
+     "line": 10,
+     "note": "멀미 방지"
+    },
+    {
+     "ref": "feat/ww2-audio-vr-preview",
+     "commit": "2e5a0ea2",
+     "path": "vr/js/main.js",
+     "line": 105,
+     "note": "환경음을 더한 사본"
+    }
+   ],
+   "usedBy": "공개 작품 없음",
+   "onMain": false,
+   "branches": [
+    "feat/one-earth-vr",
+    "feat/ww2-audio-vr-preview"
+   ],
+   "duplication": {
+    "kind": "사본",
+    "count": 2,
+    "note": "ww2-audio-vr-preview 가 one-earth-vr 전체를 품고 JS 2개(i18n · main)가 달라졌다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "no",
+    "BALANCED": "no",
+    "MOBILE": "no"
+   },
+   "presetNote": "등급 구분 없음",
+   "dependsOn": [
+    "51",
+    "57"
+   ],
+   "limits": "실제 헤드셋에서는 확인하지 않았다(README).",
+   "nextStep": "실기기 확인 뒤 ww2-audio-vr-preview 쪽 하나만 남긴다",
+   "priority": "P3",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "55",
+   "area": "F",
+   "areaName": "시네마틱/최적화",
+   "name": "컷신 대본 · 사건 연결",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/fx_bindings.json",
+     "line": 2,
+     "note": "사건 ↔ 팩 표"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/core.js",
+     "line": 6,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/fx-modules/timeline-gate.js",
+     "line": 8,
+     "note": "지도 진행률"
+    },
+    {
+     "ref": "feat/scene-factory",
+     "commit": "8df00f7f",
+     "path": "tools/scene-factory/scene.schema.json",
+     "line": 2,
+     "note": "장면 입력 규격"
+    }
+   ],
+   "usedBy": "exploration-map · discovery-3d",
+   "onMain": true,
+   "branches": [
+    "feat/scene-factory"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 3,
+    "note": "새 표는 두 작품 5건만 쓰고 나머지는 옛 방식"
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [
+    "41"
+   ],
+   "limits": "event_schema_v1 의 사건 번호가 정해지지 않아 임시 번호를 쓴다(설계서 6장).",
+   "nextStep": "사건 번호를 확정하고 war-engine 4장면을 표로 옮긴다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": []
+  },
+  {
+   "id": "56",
+   "area": "F",
+   "areaName": "시네마틱/최적화",
+   "name": "품질 프리셋 · 자동 조절",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/shell/usn-shell.js",
+     "line": 543,
+     "note": "⚙ 의 auto · ultra · std · eco"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/discovery-3d-embed/usannote-gfx-v2.js",
+     "line": 8,
+     "note": "네 단계"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/core-v3.js",
+     "line": 4137,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alpine-engine/alpine-engine.js",
+     "line": 270,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/war-film.js",
+     "line": 46,
+     "note": "속도에 따라 배율 조절"
+    }
+   ],
+   "usedBy": "지도 · 영상 · 명작관 · 스페셜 전편",
+   "onMain": true,
+   "branches": [],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 6,
+    "note": "저장 이름이 4개다: usannote_gfx_v1 · usannote_mv2_quality_v1 · usannote_3d_quality_v2 · usannote_siege_quality_v1"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "yes",
+    "HIGH": "yes",
+    "BALANCED": "yes",
+    "MOBILE": "yes"
+   },
+   "presetNote": "ultra · high · normal(std) · eco 네 단계가 모두 있는 유일한 묶음",
+   "dependsOn": [],
+   "limits": "요청한 다섯 이름(CINEMATIC · ULTRA · HIGH · BALANCED · MOBILE)으로 된 등급은 없다. CINEMATIC 은 공성 화면의 \"풀 연출\" 영어 이름(Cinematic)으로만 쓰인다.",
+   "nextStep": "다섯 등급의 값 표와 옛 이름 대응표를 만들고, 저장 이름은 지우지 않고 읽어 옮긴다",
+   "priority": "P0",
+   "phase": 1,
+   "verification": []
+  },
+  {
+   "id": "57",
+   "area": "F",
+   "areaName": "시네마틱/최적화",
+   "name": "LOD · 컬링",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/monuments/monuments.js",
+     "line": 156,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alpine-engine/alpine-engine.js",
+     "line": 270,
+     "note": "지형 격자"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/discovery-3d-embed/globe.js",
+     "line": 817,
+     "note": ""
+    },
+    {
+     "ref": "feat/characters-aaa",
+     "commit": "c8850bb3",
+     "path": "assets/characters-aaa/src/crowd.js",
+     "line": 42,
+     "note": "3단계"
+    },
+    {
+     "ref": "feat/monuments-aaa",
+     "commit": "3b5a8bc0",
+     "path": "assets/monuments/aaa/usn-aaa-core.js",
+     "line": 34,
+     "note": "3단계"
+    }
+   ],
+   "usedBy": "지도 전편 · mountaineering-3d",
+   "onMain": true,
+   "branches": [
+    "feat/characters-aaa",
+    "feat/monuments-aaa"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 5,
+    "note": ""
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "yes",
+    "BALANCED": "yes",
+    "MOBILE": "yes"
+   },
+   "presetNote": "LOD 0·1. 휴대폰과 절약 화질은 LOD 1",
+   "dependsOn": [
+    "56"
+   ],
+   "limits": "가려진 물체를 빼는 오클루전 컬링은 없다.",
+   "nextStep": "거리 기준을 화면 픽셀로 통일한다",
+   "priority": "P2",
+   "phase": 2,
+   "verification": []
+  },
+  {
+   "id": "58",
+   "area": "F",
+   "areaName": "시네마틱/최적화",
+   "name": "에셋 압축 · 스트리밍",
+   "status": "PROTOTYPE",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/cine/epic-kit.js",
+     "line": 119,
+     "note": "정수로 줄인 모형 파일"
+    },
+    {
+     "ref": "feat/three-kingdoms-heroes",
+     "commit": "cee9fd81",
+     "path": "assets/three-kingdoms-heroes/tools/pack.mjs",
+     "line": 1,
+     "note": "meshopt 압축"
+    },
+    {
+     "ref": "feat/one-earth-remaster",
+     "commit": "cb4a7970",
+     "path": "museum/earth-time-machine-3d.html",
+     "line": 4659,
+     "note": "지구 근접 화질"
+    },
+    {
+     "ref": "feat/perf-audit",
+     "commit": "481ce912",
+     "path": "perf/REPORT.md",
+     "line": 9,
+     "note": "전송량 감사"
+    }
+   ],
+   "usedBy": "지도 컷신(정수 모형)",
+   "onMain": true,
+   "branches": [
+    "feat/one-earth-remaster",
+    "feat/perf-audit",
+    "feat/three-kingdoms-heroes"
+   ],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 4,
+    "note": ".bin 머리말 형식이 엔진마다 다르다"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "no",
+    "BALANCED": "no",
+    "MOBILE": "no"
+   },
+   "presetNote": "등급 구분 없음",
+   "dependsOn": [
+    "57"
+   ],
+   "limits": "GPU 압축 텍스처(KTX2 · Basis)와 Draco 는 없다. 그림은 WebP 로 받아 풀어 올린다.",
+   "nextStep": "perf-audit 의 패치 제안부터 적용하고 KTX2 를 명작관 한 편에 시험한다",
+   "priority": "P1",
+   "phase": 3,
+   "verification": []
+  },
+  {
+   "id": "59",
+   "area": "F",
+   "areaName": "시네마틱/최적화",
+   "name": "촬영 · MP4 저장",
+   "status": "PRODUCTION",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/shell/usn-capture.js",
+     "line": 164,
+     "note": "H.264 → WebM 순서"
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/ambient/mp4-save.js",
+     "line": 33,
+     "note": ""
+    },
+    {
+     "ref": "feat/fpv-series-pack",
+     "commit": "bf34a82c",
+     "path": "assets/usan-world/fpv-series/tools/render.mjs",
+     "line": 4,
+     "note": "한 장씩 뽑는 도구"
+    }
+   ],
+   "usedBy": "지도 11편 · 홈의 멍 때리기",
+   "onMain": true,
+   "branches": [
+    "feat/fpv-series-pack"
+   ],
+   "duplication": {
+    "kind": "없음",
+    "count": 1,
+    "note": "웹 저장은 한 벌이고 도구용이 따로 하나"
+   },
+   "presets": {
+    "CINEMATIC": "n/a",
+    "ULTRA": "n/a",
+    "HIGH": "n/a",
+    "BALANCED": "n/a",
+    "MOBILE": "n/a"
+   },
+   "presetNote": "화질과 관계없는 기술",
+   "dependsOn": [
+    "41"
+   ],
+   "limits": "저장본에 소리는 담기지 않는다.",
+   "nextStep": "CINEMATIC 등급에서 한 장씩 그려 저장하는 방식을 잇는다",
+   "priority": "P3",
+   "phase": 3,
+   "verification": [
+    {
+     "kind": "검사 규격",
+     "detail": "S31 (scripts/usan_qa.py)"
+    }
+   ]
+  },
+  {
+   "id": "60",
+   "area": "F",
+   "areaName": "시네마틱/최적화",
+   "name": "WebGPU 백엔드 · 폴백",
+   "status": "IMPLEMENTED",
+   "locations": [
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/core.js",
+     "line": 40,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/alpine-engine/alpine-engine.js",
+     "line": 130,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/usan-world/packs/ocean/map.js",
+     "line": 92,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "assets/war-engine/war-film.js",
+     "line": 25,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "museum/silkroad/stage.js",
+     "line": 112,
+     "note": ""
+    },
+    {
+     "ref": "main",
+     "commit": "c79ce06a",
+     "path": "specials/storm-sea/engine.js",
+     "line": 72,
+     "note": ""
+    }
+   ],
+   "usedBy": "exploration-map · discovery-3d · mountaineering-3d · ww2-3d · silkroad-trade-3d",
+   "onMain": true,
+   "branches": [],
+   "duplication": {
+    "kind": "병렬 구현",
+    "count": 6,
+    "note": "감지와 WebGL2 전환을 여섯 곳이 따로 한다. three.js 사본도 코어 1벌 + 파일 안 22개(r170 11 · r180 4 · r188 7)"
+   },
+   "presets": {
+    "CINEMATIC": "no",
+    "ULTRA": "no",
+    "HIGH": "no",
+    "BALANCED": "no",
+    "MOBILE": "no"
+   },
+   "presetNote": "등급 구분 없음",
+   "dependsOn": [],
+   "limits": "그리기에만 쓴다. GPU 계산(compute)은 없다.",
+   "nextStep": "감지 · 소프트웨어 어댑터 거르기 · 장치 잃음 처리를 core.js 하나로 모은다",
+   "priority": "P1",
+   "phase": 1,
+   "verification": [
+    {
+     "kind": "이번에 실행",
+     "detail": "python3 scripts/three_census.py"
+    }
+   ]
+  }
+ ],
+ "missingTop10": [
+  {
+   "rank": 1,
+   "techId": "56",
+   "name": "다섯 등급 공통 프리셋(CINEMATIC · ULTRA · HIGH · BALANCED · MOBILE)",
+   "now": "같은 이름의 등급 표가 없고 저장 이름이 4개로 갈려 있다",
+   "why": "모든 기술의 등급을 비교하고 시험하는 기준이 된다"
+  },
+  {
+   "rank": 2,
+   "techId": "43",
+   "name": "실행 중 날씨 · 시간 전환(팩이 함께 쓰는 환경 상태)",
+   "now": "장면마다 고정값을 고르는 코드만 있다",
+   "why": "바다 · 눈 · 하늘 · 환경광이 한 값으로 움직인다"
+  },
+  {
+   "rank": 3,
+   "techId": "09",
+   "name": "TAA · 업스케일",
+   "now": "MSAA 뿐이다",
+   "why": "낮은 해상도로 그려 휴대폰 발열을 줄인다"
+  },
+  {
+   "rank": 4,
+   "techId": "53",
+   "name": "피사계 심도(DoF)",
+   "now": "소스 0건",
+   "why": "인물 근경과 CINEMATIC 등급"
+  },
+  {
+   "rank": 5,
+   "techId": "58",
+   "name": "GPU 압축 텍스처(KTX2 · Basis)",
+   "now": "소스 0건",
+   "why": "명작관의 그래픽 메모리(최대 288MB, feat/perf-audit 측정)"
+  },
+  {
+   "rank": 6,
+   "techId": "60",
+   "name": "GPU 계산(compute)",
+   "now": "그리기 파이프라인만 있다",
+   "why": "입자 · 군중 거르기"
+  },
+  {
+   "rank": 7,
+   "techId": "50",
+   "name": "상주 NPC · 지속 월드",
+   "now": "소스 0건, 설계서에도 없음",
+   "why": "\"살아 있는 세계\"의 핵심"
+  },
+  {
+   "rank": 8,
+   "techId": "10",
+   "name": "실시간 간접광(GI)",
+   "now": "구운 그늘만 있다",
+   "why": "실내와 유적의 되비친 빛"
+  },
+  {
+   "rank": 9,
+   "techId": "08",
+   "name": "화면 공간 반사(SSR)",
+   "now": "평면 거울 방식만 있다",
+   "why": "젖은 바닥 · 금속"
+  },
+  {
+   "rank": 10,
+   "techId": "34",
+   "name": "범용 강체 물리",
+   "now": "물리 엔진 사용 0건",
+   "why": "필요한 장면을 먼저 정해야 한다"
+  }
+ ],
+ "phases": [
+  {
+   "name": "PHASE 1 · 기준과 뼈대 하나로",
+   "steps": [
+    "56 다섯 등급 값 표와 옛 저장 이름 대응표",
+    "60 · 55 · 41 WebGPU 감지, 사건 표, 시계를 `assets/usan-world/core.js` 로",
+    "02 · 04 · 05 · 06 공용 후처리 한 묶음(WebGL2 · WebGPU 두 벌). `big4-cinema-upgrade` 와 `normandy-aaa` 는 여기서 하나로 맞춘 뒤 병합",
+    "21 · 23 · 25 · 32 · 46 · 49 원본 가지(`characters-aaa`, `usan-physics-lite`, `monuments-aaa`, `audio-mixer`)를 먼저 병합하고, 사본을 가진 가지는 그 파일을 읽게 바꿈",
+    "37 `usan-steady` 가지로 떨림 방지를 지도까지"
+   ],
+   "doneWhen": "다섯 등급이 한 표에서 읽힘 · 같은 모듈의 사본 0 · 기존 화면의 그림 차이 0 · W03 점수 유지"
+  },
+  {
+   "name": "PHASE 2 · 살아 있는 세계",
+   "steps": [
+    "12 · 42 · 43 해 · 달 · 구름 · 안개 · 비를 담는 환경 상태 하나",
+    "11 · 19 · 31 · 40 파도 식과 부력을 ocean 팩 하나로",
+    "47 · 45 · 28 · 26 설계서의 battle · ruins 팩",
+    "22 · 24 · 29 · 33 · 35 인물 행동과 파괴를 되감기 규칙에 맞춰 연결",
+    "48 `map-animated-units` 를 지도 한 편에 시험"
+   ],
+   "doneWhen": "팩 두 개가 같은 환경 값으로 움직임 · M01~M06 위반 0 · 되감아도 같은 그림"
+  },
+  {
+   "name": "PHASE 3 · 시네마틱과 새 기술",
+   "steps": [
+    "53 · 09 DoF 와 TAA · 업스케일(CINEMATIC · ULTRA 부터)",
+    "58 KTX2 를 명작관 한 편에 시험",
+    "10 · 08 간접광과 SSR",
+    "50 장터 한 곳의 상주 NPC(20명 안쪽)",
+    "54 WebXR 실기기 확인, 34 강체 물리는 필요한 장면이 정해질 때만"
+   ],
+   "doneWhen": "등급마다 한 장 시간 기록 · 실제 휴대폰에서 속도와 발열 확인"
+  }
+ ],
+ "branches": [
+  {
+   "name": "feat/audio-mixer",
+   "commit": "a6b60ae1",
+   "ahead": 7,
+   "behind": 2,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [
+    "49"
+   ],
+   "note": "환경음 믹서 원본 v1.2"
+  },
+  {
+   "name": "feat/b2g-edu-demo",
+   "commit": "5195d7a4",
+   "ahead": 4,
+   "behind": 57,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [],
+   "note": "기관용 데모 팩. three r170 사본과 첨성대 3D 포함"
+  },
+  {
+   "name": "feat/big4-cinema-upgrade",
+   "commit": "0daecc6b",
+   "ahead": 11,
+   "behind": 2,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [
+    "04",
+    "06",
+    "42"
+   ],
+   "note": ""
+  },
+  {
+   "name": "feat/ceo-report",
+   "commit": "288b8465",
+   "ahead": 1,
+   "behind": 58,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [],
+   "note": "주간 리포트 도구. 3D 없음"
+  },
+  {
+   "name": "feat/characters-aaa",
+   "commit": "c8850bb3",
+   "ahead": 1,
+   "behind": 71,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [
+    "01",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "28",
+    "29",
+    "30",
+    "57"
+   ],
+   "note": "인물 생성기 원본"
+  },
+  {
+   "name": "feat/fpv-series-pack",
+   "commit": "bf34a82c",
+   "ahead": 2,
+   "behind": 41,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [
+    "52",
+    "53",
+    "59"
+   ],
+   "note": ""
+  },
+  {
+   "name": "feat/literary-assets",
+   "commit": "5eac2fef",
+   "ahead": 1,
+   "behind": 59,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [
+    "11",
+    "27"
+   ],
+   "note": "명작 모형 원본"
+  },
+  {
+   "name": "feat/literary-atlas",
+   "commit": "adf37a30",
+   "ahead": 13,
+   "behind": 2,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [],
+   "note": "안개가 걷히는 문학 지도(three r170)"
+  },
+  {
+   "name": "feat/map-animated-units",
+   "commit": "6b0bfb12",
+   "ahead": 2,
+   "behind": 71,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [
+    "16",
+    "33",
+    "35",
+    "38",
+    "45",
+    "47",
+    "48"
+   ],
+   "note": ""
+  },
+  {
+   "name": "feat/moby-dick-playable",
+   "commit": "c160e71d",
+   "ahead": 8,
+   "behind": 2,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [
+    "27",
+    "40"
+   ],
+   "note": "literary-assets · 환경음 믹서 v1.0 사본 포함"
+  },
+  {
+   "name": "feat/mongol-steppe-aaa",
+   "commit": "cb7fcf64",
+   "ahead": 11,
+   "behind": 12,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [
+    "03",
+    "05",
+    "06",
+    "17",
+    "26",
+    "28",
+    "29",
+    "32",
+    "35"
+   ],
+   "note": "characters-aaa · physics-lite 사본 포함"
+  },
+  {
+   "name": "feat/monuments-aaa",
+   "commit": "3b5a8bc0",
+   "ahead": 1,
+   "behind": 75,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [
+    "01",
+    "10",
+    "17",
+    "46",
+    "57"
+   ],
+   "note": "유적 10종 원본"
+  },
+  {
+   "name": "feat/museum-lobby-3d",
+   "commit": "43c0504d",
+   "ahead": 0,
+   "behind": 22,
+   "mergeTest": "병합됨",
+   "conflicts": [],
+   "techs": [],
+   "note": "박물관 로비. main 에 이미 들어 있음"
+  },
+  {
+   "name": "feat/museum-lobby-aaa-monuments",
+   "commit": "a3f99324",
+   "ahead": 7,
+   "behind": 13,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [
+    "46"
+   ],
+   "note": "monuments-aaa · literary-assets 사본 포함"
+  },
+  {
+   "name": "feat/naval-physics-combo",
+   "commit": "a28ee3f6",
+   "ahead": 3,
+   "behind": 13,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [
+    "31",
+    "33",
+    "38"
+   ],
+   "note": "physics-lite · literary-assets 사본 포함"
+  },
+  {
+   "name": "feat/normandy-aaa",
+   "commit": "c66d8ddd",
+   "ahead": 12,
+   "behind": 13,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md",
+    "ww2-map.html"
+   ],
+   "techs": [
+    "04",
+    "06",
+    "08",
+    "19",
+    "25",
+    "36",
+    "40"
+   ],
+   "note": ""
+  },
+  {
+   "name": "feat/normandy-characters-merge",
+   "commit": "e286bbb9",
+   "ahead": 1,
+   "behind": 22,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [],
+   "note": "이전 판. -v2 가 이어받음"
+  },
+  {
+   "name": "feat/normandy-characters-merge-v2",
+   "commit": "b2f8b764",
+   "ahead": 11,
+   "behind": 2,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [
+    "04",
+    "20"
+   ],
+   "note": "노르망디 + characters-aaa 사본. 독립 시범 화면"
+  },
+  {
+   "name": "feat/normandy-poster-pack",
+   "commit": "f902f8c6",
+   "ahead": 3,
+   "behind": 76,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [],
+   "note": "포스터 생성기 + 노르망디 그림"
+  },
+  {
+   "name": "feat/one-earth-remaster",
+   "commit": "cb4a7970",
+   "ahead": 8,
+   "behind": 15,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md",
+    "alexander-map.html",
+    "bible-map.html",
+    "crusades-map.html",
+    "exploration-map.html",
+    "history-map.html",
+    "money-power-map.html",
+    "mongol-empire-map.html",
+    "roman-empire-map.html",
+    "world-civ-map.html",
+    "ww1-map.html",
+    "ww2-map.html"
+   ],
+   "techs": [
+    "58"
+   ],
+   "note": "지구 타임머신 근접 화질"
+  },
+  {
+   "name": "feat/one-earth-vr",
+   "commit": "ada3add9",
+   "ahead": 2,
+   "behind": 76,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [
+    "39",
+    "54"
+   ],
+   "note": ""
+  },
+  {
+   "name": "feat/ops-automation",
+   "commit": "7e84e632",
+   "ahead": 1,
+   "behind": 76,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [],
+   "note": "운영 도구. 3D 없음"
+  },
+  {
+   "name": "feat/perf-audit",
+   "commit": "481ce912",
+   "ahead": 1,
+   "behind": 57,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [
+    "58"
+   ],
+   "note": "성능 감사 보고서와 패치 제안"
+  },
+  {
+   "name": "feat/poster-generator",
+   "commit": "cb9d1029",
+   "ahead": 2,
+   "behind": 76,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [],
+   "note": "포스터 생성기"
+  },
+  {
+   "name": "feat/register-work",
+   "commit": "ccef4460",
+   "ahead": 1,
+   "behind": 76,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [],
+   "note": "작품 등록 도구. 3D 없음"
+  },
+  {
+   "name": "feat/scene-factory",
+   "commit": "8df00f7f",
+   "ahead": 1,
+   "behind": 76,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [
+    "14",
+    "42",
+    "43",
+    "55"
+   ],
+   "note": "scene.json 으로 장면을 만드는 도구. 엔진 사본 포함"
+  },
+  {
+   "name": "feat/three-kingdoms-aaa-lighting",
+   "commit": "4bfbab14",
+   "ahead": 5,
+   "behind": 58,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [
+    "18",
+    "24",
+    "36",
+    "37"
+   ],
+   "note": "three-kingdoms-heroes 에서 갈라짐"
+  },
+  {
+   "name": "feat/three-kingdoms-heroes",
+   "commit": "cee9fd81",
+   "ahead": 6,
+   "behind": 58,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [
+    "02",
+    "07",
+    "22",
+    "23",
+    "26",
+    "30",
+    "32",
+    "58"
+   ],
+   "note": ""
+  },
+  {
+   "name": "feat/ui-museum-zen",
+   "commit": "d937166a",
+   "ahead": 4,
+   "behind": 51,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [],
+   "note": "지도 화면 개편 시범. 3D 엔진 변경 없음"
+  },
+  {
+   "name": "feat/usan-physics-lite",
+   "commit": "211010d3",
+   "ahead": 1,
+   "behind": 71,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [
+    "11",
+    "31",
+    "32",
+    "33",
+    "35"
+   ],
+   "note": "물리 4종 원본"
+  },
+  {
+   "name": "feat/usannote-pwa",
+   "commit": "e44c5b97",
+   "ahead": 3,
+   "behind": 76,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [],
+   "note": "설치 · 오프라인. 3D 없음"
+  },
+  {
+   "name": "feat/vlog-factory",
+   "commit": "e4a40a54",
+   "ahead": 1,
+   "behind": 2,
+   "mergeTest": "충돌 없음",
+   "conflicts": [],
+   "techs": [],
+   "note": "영상 편집 도구. 실시간 3D 없음"
+  },
+  {
+   "name": "feat/ww2-audio-vr-preview",
+   "commit": "2e5a0ea2",
+   "ahead": 4,
+   "behind": 76,
+   "mergeTest": "충돌",
+   "conflicts": [
+    "STATUS.md"
+   ],
+   "techs": [
+    "49",
+    "54"
+   ],
+   "note": "one-earth-vr 전체 + 환경음 믹서 v1.1 사본"
+  }
+ ],
+ "testsRun": [
+  "node scripts/test_camera.js (main): 통과",
+  "motion.js 발 미끄러짐 측정(main, 저장소 밖 임시 코드): 평지 0.00mm",
+  "python3 scripts/usan_qa.py --local --timeline (main 16341c9): 🔴 0 · 🟡 17 · 🟢 26",
+  "python3 scripts/three_census.py (main)",
+  "node assets/characters-aaa/tools/verify.mjs (feat/characters-aaa): 통과",
+  "node assets/physics-lite/test.js (feat/usan-physics-lite): 통과",
+  "node assets/naval-combo/test.mjs (feat/naval-physics-combo): 통과",
+  "node mongol-steppe/tools/verify.mjs (feat/mongol-steppe-aaa): 통과"
+ ],
+ "notVerified": [
+  "화면을 직접 띄운 비교와 프레임 시간은 재지 않았다. 적힌 밀리초와 용량은 저장소 문서의 기록이다",
+  "실제 휴대폰과 VR 기기",
+  "scripts/usan_qa.py --spec (약 30분)과 --selftest 전체. PRODUCTION 은 검사 규격이 있다는 뜻이며 이번에 전부 다시 돌린 결과가 아니다",
+  "node assets/war-engine/tools/test-steps.mjs 는 puppeteer-core 가 없어 실행하지 못했다",
+  "한 줄로 묶인 명작관 · 스페셜 HTML 안의 코드는 낱말 찾기로만 보았다. three.js 자체 코드는 근거에서 뺐다",
+  "그림 · 모형 · 소리 파일은 내용을 열어 보지 않았다"
+ ]
+}
