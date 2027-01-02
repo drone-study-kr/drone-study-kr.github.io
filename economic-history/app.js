@@ -35,7 +35,7 @@
   function day(s, short) { var a = s.split('-').map(Number), y = a[0], m = a[1], q = a[2], z = li > 2 ? ' ' : ''; if (li === 1) return (q ? q + ' ' : '') + (m ? (short ? MON[m - 1].slice(0, 3) : MON[m - 1]) + ' ' : '') + y; var u = [['년 ', '월 ', '일'], 0, ['年', '月', '日']][li] || ['年', '月', '日']; if (li === 0) return y + '년' + (m ? ' ' + m + '월' : '') + (q ? ' ' + q + '일' : ''); return y + z + u[0] + (m ? z + m + z + u[1] : '') + (q ? z + q + z + u[2] : ''); }
   function per(p) { if (/^FY/.test(p)) return p; return /^\d{4}$/.test(p) ? '’' + p.slice(2) : p; }
   function el(tag, cls, txt) { var e = d.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; }
-  function get(f, v) { return fetch(f + '?v=' + (v || 1)).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }); }
+  function get(f, v) { return fetch(f + '?v=' + (v || 2)).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }); }
   function broke(e) { $('fail').hidden = false; $('fail').firstElementChild.textContent = t('fail'); root.classList.add('ready'); console.warn('eco: ' + (e.stack || e)); }
   Promise.all([get('data/story.json'), get('data/routes.json'), get('data/points.json'), get('data/sources.json'), get('data/money.json'), get('data/oil.json'), get('../one-earth/data/world.json', 3)]).then(function (a) { start.apply(null, a); }).catch(broke);
 

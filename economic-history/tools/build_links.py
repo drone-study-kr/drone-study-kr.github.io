@@ -21,7 +21,7 @@ def oil():
     p, s = rd('points.json'), rd('sources.json'); S = J(os.path.join(H, 'data/story.json')); P = J(os.path.join(H, 'data/points.json')); keep = [q['id'] for q in P['points'] if q.get('from') == 'oil']
     pts = [{k: q[k] for k in ('id', 'lat', 'lon', 'certainty', 'd', 'name', 'short', 'flow', 'shut', 'text')} for q in p['points'] if q['id'] in keep]
     used = {x for e in S['eras'] for st in e['steps'] for t in st['text'] for x in t['s']} | {x for q in pts for t in q['text'] for x in t['s']} | {x for q in pts for c in q['shut'] for x in c['s']} | {x for q in P['points'] for t in q.get('text', []) for x in t['s']} | {'choke', 'steo2611'}
-    # 유가 편의 동쪽 항로는 대권으로 이으면 아남바스 제도(105.65E 3.15N)를 스친다. 원본은 고치지 않고 여기서 서쪽으로 비키는 점 하나만 더한다
+    # 유가 편의 동쪽 항로는 나라 그림에서 아남바스 제도의 땅 칸(105.65E 3.15N)에 걸린다(해안선까지 9.2km). 원본은 고치지 않고 여기서 서쪽으로 비키는 점 하나만 더한다
     for l in p['lanes']:
         if l['id'] == 'east' and [105.1, 3.3] not in l['p']: l['p'].insert(l['p'].index([104.9, 1.8]) + 1, [105.1, 3.3])
     return {'_': '만든 자료. tools/build_links.py 가 유가 편(가지 feat/oil-price-chokepoints, 커밋 ' + OIL + ')에서 읽는다. 손으로 고치지 않는다', 'commit': OIL, 'read': s['read'], 'periods': p['periods'], 'points': pts, 'lanes': p['lanes'], 'sources': [x for x in s['list'] if x['id'] in used]}

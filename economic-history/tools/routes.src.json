@@ -27,7 +27,6 @@
   {"id":"ln","k":"crisis","mode":"arc","from":"london","to":"newyork","p":[]},
   {"id":"lw","k":"money","mode":"arc","from":"london","to":"washington","money":7,"p":[]},
   {"id":"pw","k":"money","mode":"arc","from":"paris","to":"washington","money":7,"p":[]},
-  {"id":"tw","k":"money","mode":"arc","from":"tokyo","to":"washington","money":7,"p":[]},
   {"id":"idealx","k":"goods","mode":"sea","from":"newark","to":"houston","p":[[-73.9,40.3],[-75,35],[-79.5,30],[-79.9,25.5],[-83,24.3],[-94.5,29.1]]},
   {"id":"lpg","k":"oil","mode":"sea","canal":["panama"],"via":["panama"],"from":"houston","to":"chiba","p":[[-94.5,29.1],[-85.6,22],[-82,15],[-79.9,9.5],[-79.7,9.1],[-79.4,8.5],[-81,6.5],[-97,12.5],[-115,24],[140.6,34.4],[139.75,35.2]]}
  ]

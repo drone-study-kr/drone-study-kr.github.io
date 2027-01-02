@@ -38,7 +38,6 @@
   "newyork": {"from": "m6a", "n": ["뉴욕", "New York", "ニューヨーク", "紐約", "纽约"]},
   "washington": {"from": "m7b", "n": ["워싱턴", "Washington", "ワシントン", "華盛頓", "华盛顿"]},
   "paris": {"from": "m7d", "n": ["파리", "Paris", "パリ", "巴黎", "巴黎"]},
-  "tokyo": {"from": "m7e", "n": ["도쿄", "Tokyo", "東京", "東京", "东京"]},
   "bretton": {"from": "m7a", "n": ["브레턴우즈", "Bretton Woods", "ブレトンウッズ", "布列敦森林", "布雷顿森林"]},
   "vienna": {"ll": [16.37, 48.21], "n": ["빈", "Vienna", "ウィーン", "維也納", "维也纳"]},
   "berlin": {"ll": [13.4, 52.52], "n": ["베를린", "Berlin", "ベルリン", "柏林", "柏林"]},
@@ -80,6 +79,7 @@
     "title": ["마닐라, 태평양을 잇다", "Manila links the Pacific", "マニラ、太平洋をつなぐ", "馬尼拉連接太平洋兩岸", "马尼拉连接太平洋两岸"],
     "text": [
      {"k": "fact", "s": ["mckay"], "t": ["스페인이 마닐라에 항구 도시를 세웠다. 아카풀코에서 온 은이 이곳에서 중국 상인의 손을 거쳐 중국으로 갔다.", "Spain founded a port city at Manila. Silver from Acapulco passed there to Chinese merchants, who carried it on to China.", "スペインがマニラに港町を築いた。アカプルコから来た銀は、ここで中国商人の手を経て中国へ渡った。", "西班牙在馬尼拉建立港口城市。來自阿卡普爾科的白銀在此經中國商人之手運往中國。", "西班牙在马尼拉建立港口城市。来自阿卡普尔科的白银在此经中国商人之手运往中国。"]},
+     {"k": "fact", "s": ["cao"], "t": ["마닐라에서 아카풀코로 돌아가는 배에는 중국 비단이 실렸다.", "Ships returning from Manila to Acapulco carried Chinese silk.", "マニラからアカプルコへ戻る船には中国の絹が積まれた。", "由馬尼拉返回阿卡普爾科的船隻載運中國絲綢。", "由马尼拉返回阿卡普尔科的船只载运中国丝绸。"]},
      {"k": "est", "s": ["flynn"], "t": ["경제사학자 플린과 히랄데스는 세계 무역이 이때 시작되었다고 본다.", "The economic historians Flynn and Giráldez date the start of global trade to this moment.", "経済史家のフリンとヒラルデスは、世界貿易がこの時に始まったと見る。", "經濟史學者弗林與吉拉爾德斯認為，全球貿易始於此時。", "经济史学者弗林与吉拉尔德斯认为，全球贸易始于此时。"]}]},
    {"id": "atlantic", "d": "1600", "dl": ["1600년대", "The 1600s", "17世紀", "17 世紀", "17 世纪"], "cam": {"lon": -52, "lat": 12, "d": 2.1}, "lanes": ["andes", "peru", "isthmus", "treasure"], "at": ["potosi", "portobelo", "cadiz"],
     "title": ["대서양과 태평양, 두 갈래의 은", "Silver by two oceans", "大西洋と太平洋、二筋の銀", "兩洋並行的白銀", "两洋并行的白银"],
@@ -114,7 +114,7 @@
    {"id": "tokyo", "d": "1872-10-14", "cam": {"lon": 139.72, "lat": 35.56, "d": 0.06}, "lanes": ["tokyo"], "at": ["shimbashi", "yokohama"],
     "title": ["일본의 첫 철도", "Japan's first railway", "日本初の鉄道", "日本第一條鐵路", "日本第一条铁路"],
     "text": [
-     {"k": "fact", "s": ["nippon"], "t": ["도쿄 신바시와 요코하마 사이에 일본의 첫 철도가 열렸고, 메이지 천황이 첫 열차에 탔다.", "Japan's first railway opened between Shimbashi in Tokyo and Yokohama, with Emperor Meiji among the first passengers.", "東京の新橋と横浜の間に日本初の鉄道が開業し、明治天皇が最初の列車に乗った。", "日本第一條鐵路在東京新橋與橫濱之間通車，明治天皇搭乘了首班列車。", "日本第一条铁路在东京新桥与横滨之间通车，明治天皇乘坐了首班列车。"]}]}
+     {"k": "fact", "s": ["nippon"], "t": ["도쿄 신바시와 요코하마 사이에 일본의 첫 철도가 열렸고, 메이지 천황이 개통식 열차에 탔다.", "Japan's first railway opened between Shimbashi in Tokyo and Yokohama, and Emperor Meiji rode the train at the opening ceremony.", "東京の新橋と横浜の間に日本初の鉄道が開業し、明治天皇が開業式の列車に乗った。", "日本第一條鐵路在東京新橋與橫濱之間通車，明治天皇搭乘了通車典禮的列車。", "日本第一条铁路在东京新桥与横滨之间通车，明治天皇乘坐了通车典礼的列车。"]}]}
   ]},
   {"id": "canal", "name": ["두 운하", "Two canals", "二つの運河", "兩條運河", "两条运河"], "steps": [
    {"id": "suez", "d": "1869-11-17", "cam": {"lon": 30, "lat": 13, "d": 2.6}, "lanes": ["capeold", "suez"], "at": ["london", "bombay"], "cp": "suez", "money": 5,
@@ -126,7 +126,7 @@
     "title": ["파나마 운하 개통", "The Panama Canal opens", "パナマ運河の開通", "巴拿馬運河通航", "巴拿马运河通航"],
     "text": [
      {"k": "fact", "s": ["pan1"], "t": ["앙콘호가 대서양에서 태평양으로 건너며 파나마 운하가 열렸다.", "The Panama Canal opened as the SS Ancon crossed from the Atlantic to the Pacific.", "アンコン号が大西洋から太平洋へ抜け、パナマ運河が開通した。", "安康號由大西洋駛入太平洋，巴拿馬運河正式通航。", "安康号由大西洋驶入太平洋，巴拿马运河正式通航。"]},
-     {"k": "est", "s": ["pan1"], "t": ["운하청은 미국 동해안에서 아시아까지 운하로 약 26일, 남아메리카 끝의 혼곶을 돌면 약 43일로 본다. 지금의 배를 기준으로 한 값이다.", "The canal authority puts the trip from the U.S. East Coast to Asia at about 26 days by the canal and about 43 around Cape Horn. Those figures are for ships today.", "運河庁は米国東岸からアジアまで、運河経由で約26日、南米南端のホーン岬回りで約43日と見る。今の船を基準にした値である。", "運河管理局估計，由美國東岸到亞洲，經運河約 26 天，繞行南美洲合恩角約 43 天。此為以現今船舶計算的數值。", "运河管理局估计，由美国东岸到亚洲，经运河约 26 天，绕行南美洲合恩角约 43 天。此为以现今船舶计算的数值。"]}]}
+     {"k": "est", "s": ["pan1"], "t": ["운하청은 미국 동해안에서 아시아까지 운하로 약 26일, 남아메리카 끝의 혼곶을 돌면 약 43일로 본다. 운하청이 오늘날의 항해로 적은 값이며, 어떤 배인지는 밝히지 않았다.", "The canal authority puts the trip from the U.S. East Coast to Asia at about 26 days by the canal and about 43 around Cape Horn. Those figures are the authority's for voyages today, and it does not say which kind of ship.", "運河庁は米国東岸からアジアまで、運河経由で約26日、南米南端のホーン岬回りで約43日と見る。運河庁が今日の航海として記した値で、どのような船かは示していない。", "運河管理局估計，由美國東岸到亞洲，經運河約 26 天，繞行南美洲合恩角約 43 天。這是管理局就今日航行所列的數值，並未說明是哪種船舶。", "运河管理局估计，由美国东岸到亚洲，经运河约 26 天，绕行南美洲合恩角约 43 天。这是管理局就今日航行所列的数值，并未说明是哪种船舶。"]}]}
   ]},
   {"id": "crash", "name": ["대공황의 전파", "The Depression spreads", "大恐慌の広がり", "大蕭條的擴散", "大萧条的扩散"], "steps": [
    {"id": "crash29", "d": "1929-10-28", "cam": {"lon": -60, "lat": 42, "d": 1.3}, "lanes": [], "at": ["newyork"], "money": 6,
@@ -153,8 +153,8 @@
    {"id": "fed", "d": "1931-10", "cam": {"lon": -33, "lat": 46, "d": 1.75}, "lanes": ["ln"], "at": ["berlin", "london", "newyork"], "money": 6,
     "title": ["다시 대서양을 건너 미국으로", "Back across the Atlantic", "再び大西洋を渡り米国へ", "再度越過大西洋回到美國", "再度越过大西洋回到美国"],
     "text": [
-     {"k": "fact", "s": ["n12983"], "t": ["미국 밖으로 돈이 빠져나가자 연준은 10월 9일부터 16일 사이에 할인율을 1.5%에서 3.5%로 올렸다.", "As money drained abroad, the Federal Reserve raised its discount rate from 1.5% to 3.5% between 9 and 16 October.", "国外への資金流出を止めるため、連邦準備制度は10月9日から16日の間に割引率を1.5%から3.5%に上げた。", "為遏止資金外流，美國聯準會在 10 月 9 日至 16 日間將貼現率由 1.5% 調升至 3.5%。", "为遏止资金外流，美联储在 10 月 9 日至 16 日间将贴现率由 1.5% 上调至 3.5%。"]},
-     {"k": "est", "s": ["n17437"], "t": ["연구자들은 위기가 오스트리아에서 시작해 유럽을 거쳐 대서양을 건넜다고 본다. 화살표는 그 차례다.", "Researchers describe a crisis that began in Austria, moved through Europe and crossed the Atlantic. The arrows follow that order.", "研究者は、危機がオーストリアに始まり欧州を経て大西洋を渡ったと見る。矢印はその順序である。", "研究者認為，危機始於奧地利，經歐洲再越過大西洋。箭頭表示其先後順序。", "研究者认为，危机始于奥地利，经欧洲再越过大西洋。箭头表示其先后顺序。"]}]},
+     {"k": "fact", "s": ["n12983"], "t": ["미국에서 금이 빠져나가자 연준은 10월 9일부터 16일 사이에 할인율을 1.5%에서 3.5%로 올렸다.", "As gold drained abroad, the Federal Reserve raised its discount rate from 1.5% to 3.5% between 9 and 16 October.", "米国から金が流出すると、連邦準備制度は10月9日から16日の間に割引率を1.5%から3.5%に上げた。", "為遏止黃金外流，美國聯準會在 10 月 9 日至 16 日間將貼現率由 1.5% 調升至 3.5%。", "为遏止黄金外流，美联储在 10 月 9 日至 16 日间将贴现率由 1.5% 上调至 3.5%。"]},
+     {"k": "est", "s": ["n17437"], "t": ["연구자들은 유럽의 위기가 뉴욕 은행을 바로 흔든 것이 아니라, 영국이 금본위제를 떠난 뒤 금을 지키려던 연준의 금리 인상을 거쳐 미국에 미쳤다고 본다. 화살표는 그 차례다.", "Researchers hold that Europe's crisis did not shake New York's banks directly. It reached the United States through the Federal Reserve's rate increase, made to protect its gold after Britain left the gold standard. The arrows follow that order.", "研究者は、欧州の危機がニューヨークの銀行を直接揺さぶったのではなく、英国が金本位制を離れた後、金を守ろうとした連邦準備制度の利上げを通じて米国に及んだと見る。矢印はその順序である。", "研究者認為，歐洲的危機並未直接撼動紐約的銀行，而是在英國脫離金本位制後，經由聯準會為保住黃金而升息，才波及美國。箭頭表示其先後順序。", "研究者认为，欧洲的危机并未直接撼动纽约的银行，而是在英国脱离金本位制后，经由美联储为保住黄金而加息，才波及美国。箭头表示其先后顺序。"]}]},
    {"id": "trade", "d": "1934", "cam": {"lon": -20, "lat": 35, "d": 0}, "lanes": [], "at": ["newyork", "london", "berlin", "vienna"],
     "title": ["쪼그라든 세계 무역", "World trade shrinks", "縮んだ世界貿易", "萎縮的世界貿易", "萎缩的世界贸易"],
     "text": [
@@ -166,10 +166,10 @@
     "text": [
      {"k": "fact", "s": ["fed44"], "t": ["44개 나라 대표가 국제통화기금과, 뒷날 세계은행이 되는 기구를 두기로 했다.", "Delegates from 44 nations agreed to set up the International Monetary Fund and what became the World Bank.", "44か国の代表が、国際通貨基金と、後に世界銀行となる機関の設立に合意した。", "44 國代表同意設立國際貨幣基金，以及後來的世界銀行。", "44 国代表同意设立国际货币基金组织，以及后来的世界银行。"]},
      {"k": "fact", "s": ["fed44"], "t": ["각 나라의 통화는 달러에, 달러는 금 1온스당 35달러에 묶기로 했다.", "Currencies were to be tied to the dollar, and the dollar to gold at $35 an ounce.", "各国の通貨はドルに、ドルは金1オンス35ドルに結び付けることにした。", "各國貨幣釘住美元，美元則以每盎司 35 美元釘住黃金。", "各国货币钉住美元，美元则以每盎司 35 美元钉住黄金。"]}]},
-   {"id": "peg", "d": "1958", "cam": {"lon": -60, "lat": 50, "d": 2.3}, "lanes": ["lw", "pw", "tw"], "at": ["washington", "london", "paris", "tokyo"], "money": 7,
+   {"id": "peg", "d": "1958", "cam": {"lon": -38, "lat": 46, "d": 1.75}, "lanes": ["lw", "pw"], "at": ["washington", "london", "paris"], "money": 7,
     "title": ["달러로 결제하는 세계", "A world that settles in dollars", "ドルで決済する世界", "以美元結算的世界", "以美元结算的世界"],
     "text": [
-     {"k": "fact", "s": ["fed71"], "t": ["브레턴우즈 체제가 실제로 돌아가기 시작했다. 나라 사이의 결제는 달러로 하고, 달러는 금으로 바꿀 수 있었다.", "The Bretton Woods system became operational. Countries settled balances in dollars, and dollars could be converted to gold.", "ブレトンウッズ体制が実際に動き始めた。国どうしの決済はドルで行い、ドルは金と交換できた。", "布列敦森林體系開始實際運作。各國以美元結算，美元可兌換黃金。", "布雷顿森林体系开始实际运作。各国以美元结算，美元可兑换黄金。"]}]},
+     {"k": "fact", "s": ["fed71"], "t": ["브레턴우즈 체제가 실제로 돌아가기 시작했다. 나라 사이의 결제는 달러로 하고, 외국 정부는 달러를 금으로 바꿀 수 있었다.", "The Bretton Woods system became operational. Countries settled balances in dollars, and foreign governments could convert dollars to gold.", "ブレトンウッズ体制が実際に動き始めた。国どうしの決済はドルで行い、外国政府はドルを金と交換できた。", "布列敦森林體系開始實際運作。各國以美元結算，外國政府可用美元兌換黃金。", "布雷顿森林体系开始实际运作。各国以美元结算，外国政府可用美元兑换黄金。"]}]},
    {"id": "nixon", "d": "1971-08-15", "cam": {"lon": -60, "lat": 42, "d": 1.5}, "keep": 0, "lanes": [], "at": ["washington"], "money": 7,
     "title": ["달러와 금이 갈라서다", "The dollar parts from gold", "ドルと金が切り離される", "美元與黃金脫鉤", "美元与黄金脱钩"],
     "text": [
@@ -191,7 +191,7 @@
     "title": ["컨테이너 58개", "Fifty-eight containers", "58個のコンテナ", "58 個貨櫃", "58 个集装箱"],
     "text": [
      {"k": "fact", "s": ["panynj"], "t": ["컨테이너 58개를 실은 아이디얼 X호가 뉴어크항을 떠나 휴스턴으로 향했다.", "The Ideal X left Port Newark for Houston carrying 58 containers.", "コンテナ58個を積んだアイデアルX号がニューアーク港を出て、ヒューストンへ向かった。", "載有 58 個貨櫃的理想 X 號駛離紐華克港，前往休士頓。", "载有 58 个集装箱的理想 X 号驶离纽瓦克港，前往休斯敦。"]},
-     {"k": "est", "s": ["ajot"], "t": ["이 방식이 빠르게 퍼지며 운송비가 크게 떨어지기 시작했다고 본다.", "The method is said to have spread quickly and brought shipping costs down sharply.", "この方式はすぐに広まり、輸送費が大きく下がり始めたとされる。", "一般認為，這種做法迅速普及，運輸成本開始大幅下降。", "一般认为，这种做法迅速普及，运输成本开始大幅下降。"]}]},
+     {"k": "est", "s": ["geots"], "t": ["맥린은 배에 싣는 비용이 1톤에 5.83달러에서 0.16달러 아래로 줄어든다고 계산했다.", "McLean calculated that the cost of loading a ship would fall from $5.83 a ton to under $0.16.", "マクリーンは、船に積む費用が1トン当たり5.83ドルから0.16ドル未満に下がると計算した。", "麥克林估算，裝船成本可由每噸 5.83 美元降至 0.16 美元以下。", "麦克林估算，装船成本可由每吨 5.83 美元降至 0.16 美元以下。"]}]},
    {"id": "ever", "d": "2021-03", "cam": {"lon": 34, "lat": 27, "d": 1.3}, "keep": 0, "lanes": ["oil:west"], "as": "goods", "at": [], "cp": "suez",
     "title": ["수에즈 운하가 막히다", "The Suez Canal is blocked", "スエズ運河が塞がる", "蘇伊士運河堵塞", "苏伊士运河堵塞"],
     "text": [
