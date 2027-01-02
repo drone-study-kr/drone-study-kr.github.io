@@ -1,0 +1,48 @@
+{
+  "$about": "USAN_WORLD 공용 프리셋. 읽는 곳은 assets/usan-world/camera.js 의 preset(). 작품 이름과 장면 번호는 적지 않는다. cameras 의 limits 는 camera.js 의 한도를 좁힐 수만 있다. 색은 assets/theme-map.json 에서만 정한다.",
+  "id": "warfare",
+  "version": "1.0",
+  "name": {
+    "ko": "전쟁",
+    "en": "Warfare",
+    "ja": "戦争",
+    "zh-TW": "戰爭",
+    "zh-CN": "战争"
+  },
+  "packs": {
+    "use": ["ocean"],
+    "planned": ["battle", "ruins"]
+  },
+  "camera": "documentary",
+  "cameras": {
+    "documentary": {
+      "limits": {}
+    },
+    "fpv": {
+      "limits": {
+        "turn": 14,
+        "roll": 2
+      },
+      "use": "행군로나 함대의 뒤를 따라간다. 병사의 눈높이에서 사람을 겨누는 구도는 쓰지 않는다"
+    },
+    "explore": {
+      "limits": {
+        "pitch": [12, 80]
+      }
+    },
+    "webxr": {
+      "limits": {
+        "step": [0.5, 1.5]
+      },
+      "use": "전투가 끝난 지형과 성벽만 둘러본다"
+    }
+  },
+  "light": {
+    "sky": "noon",
+    "fog": 0.35
+  },
+  "pace": {
+    "shot": [6, 14]
+  },
+  "rules": ["M01", "M02", "S22"]
+}

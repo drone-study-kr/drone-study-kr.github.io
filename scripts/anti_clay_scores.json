@@ -1,57 +1,57 @@
 {
  "alexander-map.html": {
   "verdict": "PASS",
-  "score": 91,
-  "hash": "b04844ce7bbfebcc",
-  "date": "2027-01-01",
+  "score": 94,
+  "hash": "7d5066ef5e15c6b4",
+  "date": "2027-01-02",
   "scenes": [
-   91,
-   98,
+   95,
+   100,
+   99,
    96,
    93,
-   92,
-   91,
-   88
+   94,
+   90
   ],
   "why": []
  },
  "bible-map.html": {
   "verdict": "PASS",
-  "score": 86,
-  "hash": "fd7daf4fa3bbb391",
-  "date": "2027-01-01",
+  "score": 85,
+  "hash": "61c3ae8f14bcceeb",
+  "date": "2027-01-02",
   "scenes": [
-   89,
-   87,
-   87,
+   86,
+   86,
+   88,
+   81,
+   88,
    82,
-   89,
-   83,
-   95
+   92
   ],
   "why": []
  },
  "crusades-map.html": {
   "verdict": "PASS",
-  "score": 89,
-  "hash": "885fd380a6482352",
-  "date": "2027-01-01",
+  "score": 91,
+  "hash": "dcfccbc4f711a9cd",
+  "date": "2027-01-02",
   "scenes": [
-   91,
-   96,
-   92,
+   95,
+   95,
+   95,
    96,
    89,
    94,
-   81
+   85
   ],
   "why": []
  },
  "exploration-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "4172ea84b77ed2cf",
-  "date": "2027-01-01",
+  "hash": "c5659bbf4ddabd4a",
+  "date": "2027-01-02",
   "scenes": [
    96,
    96,
@@ -66,15 +66,15 @@
  "history-map.html": {
   "verdict": "PASS",
   "score": 95,
-  "hash": "9d7053c073fbdbd6",
-  "date": "2027-01-01",
+  "hash": "b4bb8a3363292a45",
+  "date": "2027-01-02",
   "scenes": [
    96,
    96,
    96,
    96,
    96,
-   95,
+   96,
    95
   ],
   "why": []
@@ -82,44 +82,44 @@
  "korea-3d-hub.html": {
   "verdict": "PASS",
   "score": 91,
-  "hash": "0225dd1f73c97939",
-  "date": "2027-01-01",
+  "hash": "5c064ff2fa4d5813",
+  "date": "2027-01-02",
   "scenes": [
    90,
    90,
    93,
-   90
+   93
   ],
   "why": []
  },
  "money-power-map.html": {
   "verdict": "PASS",
-  "score": 86,
-  "hash": "607447ec3de2afb8",
-  "date": "2027-01-01",
+  "score": 85,
+  "hash": "07fc95820a1ca2d6",
+  "date": "2027-01-02",
   "scenes": [
-   93,
-   93,
-   94,
-   88,
+   92,
+   92,
    96,
-   74,
+   88,
+   95,
+   71,
    96
   ],
   "why": []
  },
  "mongol-empire-map.html": {
   "verdict": "PASS",
-  "score": 89,
-  "hash": "b09623a753876eec",
-  "date": "2027-01-01",
+  "score": 91,
+  "hash": "02034aceaaefe9f8",
+  "date": "2027-01-02",
   "scenes": [
-   92,
-   84,
    94,
-   91,
-   91,
-   91,
+   86,
+   93,
+   94,
+   93,
+   93,
    94
   ],
   "why": []
@@ -127,8 +127,8 @@
  "museum/100-inventions-3d.html": {
   "verdict": "PASS",
   "score": 88,
-  "hash": "fc2f795531f720cc",
-  "date": "2027-01-01",
+  "hash": "616c2d392f54b225",
+  "date": "2027-01-02",
   "scenes": [
    88,
    88,
@@ -143,12 +143,12 @@
  "museum/cosmic-zoom.html": {
   "verdict": "PASS",
   "score": 80,
-  "hash": "95ee874c90ad40fa",
-  "date": "2027-01-01",
+  "hash": "fbc270736be31c6a",
+  "date": "2027-01-02",
   "scenes": [
    84,
+   84,
    86,
-   85,
    74,
    71,
    94,
@@ -160,14 +160,14 @@
  },
  "museum/earth-at-night-3d.html": {
   "verdict": "PASS",
-  "score": 89,
-  "hash": "0b3bc651d7ee0814",
-  "date": "2027-01-01",
+  "score": 88,
+  "hash": "965deabef3bf31c7",
+  "date": "2027-01-02",
   "scenes": [
-   89,
+   88,
    89,
    93,
-   83,
+   82,
    93,
    93,
    92
@@ -176,14 +176,14 @@
  },
  "museum/earth-time-machine-3d.html": {
   "verdict": "PASS",
-  "score": 92,
-  "hash": "80d512e2c8c4aa0f",
-  "date": "2027-01-01",
+  "score": 90,
+  "hash": "086e1ad9ffc777a8",
+  "date": "2027-01-02",
   "scenes": [
    97,
-   89,
+   84,
    97,
-   93,
+   88,
    92,
    92,
    94
@@ -193,8 +193,8 @@
  "museum/first-ocean-crossings-3d.html": {
   "verdict": "PASS",
   "score": 86,
-  "hash": "a9f7ad45be7ca537",
-  "date": "2027-01-01",
+  "hash": "85ecd156ac830f2e",
+  "date": "2027-01-02",
   "scenes": [
    81,
    94,
@@ -209,10 +209,10 @@
  "museum/human-migration-3d.html": {
   "verdict": "PASS",
   "score": 90,
-  "hash": "899a81c1eeea5165",
-  "date": "2027-01-01",
+  "hash": "dac8f3918155c8a0",
+  "date": "2027-01-02",
   "scenes": [
-   84,
+   83,
    94,
    94,
    94,
@@ -225,8 +225,8 @@
  "museum/impact-to-humans-3d.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "74e2747dfe6e79e1",
-  "date": "2027-01-01",
+  "hash": "e9105c8025c33859",
+  "date": "2027-01-02",
   "scenes": [
    95,
    94,
@@ -241,8 +241,8 @@
  "museum/lost-cities-10-3d.html": {
   "verdict": "PASS",
   "score": 92,
-  "hash": "5f70573f0529fb74",
-  "date": "2027-01-01",
+  "hash": "fddd310ee8da92b8",
+  "date": "2027-01-02",
   "scenes": [
    100,
    89,
@@ -257,8 +257,8 @@
  "museum/mass-extinctions-3d.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "4dcddc9a7f31d49f",
-  "date": "2027-01-01",
+  "hash": "4c1afad2b9335f6f",
+  "date": "2027-01-02",
   "scenes": [
    96,
    96,
@@ -273,8 +273,8 @@
  "museum/naval-battles-12-3d.html": {
   "verdict": "PASS",
   "score": 94,
-  "hash": "8e1d0c2e8730dc5c",
-  "date": "2027-01-01",
+  "hash": "e6daa380f82a9ae5",
+  "date": "2027-01-02",
   "scenes": [
    99,
    98,
@@ -285,25 +285,25 @@
  },
  "museum/silkroad-trade-3d.html": {
   "verdict": "PASS",
-  "score": 86,
-  "hash": "3ca41f9ba1bb4e66",
-  "date": "2027-01-01",
+  "score": 84,
+  "hash": "6cb6809a10faaa4d",
+  "date": "2027-01-02",
   "scenes": [
    91,
    91,
    89,
    93,
-   81,
-   86,
-   87
+   82,
+   87,
+   77
   ],
   "why": []
  },
  "museum/world-architecture-3d.html": {
   "verdict": "PASS",
   "score": 78,
-  "hash": "a219b8cd1455ee77",
-  "date": "2027-01-01",
+  "hash": "4798fed317bc2d92",
+  "date": "2027-01-02",
   "scenes": [
    89,
    78,
@@ -316,11 +316,11 @@
  "roman-empire-map.html": {
   "verdict": "PASS",
   "score": 93,
-  "hash": "48c1cc21b5892ae5",
-  "date": "2027-01-01",
+  "hash": "766d42f25e5f584b",
+  "date": "2027-01-02",
   "scenes": [
    92,
-   92,
+   93,
    94,
    95,
    94,
@@ -394,8 +394,8 @@
  "specials/mountaineering-3d.html": {
   "verdict": "PASS",
   "score": 91,
-  "hash": "90a72e5b784b5c57",
-  "date": "2027-01-01",
+  "hash": "1d06215ad539b377",
+  "date": "2027-01-02",
   "scenes": [
    91,
    90,
@@ -429,14 +429,14 @@
  "world-civ-map.html": {
   "verdict": "PASS",
   "score": 88,
-  "hash": "ee0819f30f671245",
-  "date": "2027-01-01",
+  "hash": "37338b86515ebc37",
+  "date": "2027-01-02",
   "scenes": [
-   85,
-   95,
+   83,
+   93,
    86,
    90,
-   86,
+   88,
    92,
    95
   ],
@@ -444,9 +444,9 @@
  },
  "ww1-map.html": {
   "verdict": "PASS",
-  "score": 90,
-  "hash": "a50f265000460d4a",
-  "date": "2027-01-01",
+  "score": 89,
+  "hash": "b13cf44aa2634a71",
+  "date": "2027-01-02",
   "scenes": [
    96,
    96,
@@ -460,32 +460,32 @@
  },
  "ww2-3d.html": {
   "verdict": "PASS",
-  "score": 91,
-  "hash": "946144794a592850",
-  "date": "2027-01-01",
+  "score": 92,
+  "hash": "d1313eb53e8f8961",
+  "date": "2027-01-02",
   "scenes": [
    92,
-   95,
+   96,
    95,
    94,
    94,
-   92,
-   87
+   98,
+   86
   ],
   "why": []
  },
  "ww2-map.html": {
   "verdict": "PASS",
   "score": 85,
-  "hash": "e27d3879a92160d2",
-  "date": "2027-01-01",
+  "hash": "06e42fffeddbcf83",
+  "date": "2027-01-02",
   "scenes": [
    90,
    95,
    91,
    90,
-   94,
-   75,
+   93,
+   76,
    87
   ],
   "why": []

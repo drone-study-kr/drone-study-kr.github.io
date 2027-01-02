@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><script src="../assets/shell/usn-back.js?v=1.1"></script><script src="../assets/shell/usn-head.js?v=1.9"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=4.8"><script src="../assets/usannote-audio-guard.js?v=1.2"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.5"></script>
+<html lang="ko"><head><meta charset="utf-8"><script src="../assets/shell/usn-back.js?v=1.1"></script><script src="../assets/shell/usn-head.js?v=1.9"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css?v=4.8"><script src="../assets/usannote-audio-guard.js?v=1.2"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><script src="../assets/usannote-loader.js?v=3.7"></script>
 <title>등반의 역사 3D — 우산노트</title><script defer src="../assets/usannote-hud.js?v=2.5"></script>
 <meta name="description" content="1786년 몽블랑, 1924년과 1953년 에베레스트, 1950년 안나푸르나와 1954년 K2. 실제 표고를 바탕으로 만든 3D 설산에서 네 번의 오름과 눈보라 속 FPV 비행을 봅니다. 5개국어 자막.">
 <link rel="canonical" href="https://usannote.com/specials/mountaineering-3d.html">
@@ -79,6 +79,8 @@ html[data-usn] .usn-zoom,html[data-uwb] #uwb :is(.uwb-chip,.uwb-pocket){display:
  /* 낮은 세로 화면: 자막 자리를 비우려고 접기 단추와 음성 안내 줄은 뺀다. 서명은 공용 셸 자리(오른쪽 아래) 그대로 */
  html[data-usn]:not(.wide) .usn-chips,html:not(.wide) #vs2{display:none}}
 @media(max-height:700px){html:not(.wide) #stage{aspect-ratio:16/9.6}}   /* 서명 높이만큼 그림을 줄여 세 줄 자막이 조작 막대에 닿지 않게 */
+/* 폴드·태블릿처럼 폭이 넓고 짧은 세로 화면: 그림이 높이를 다 가져가면 세 줄 자막이 장면 칩을 덮는다. 머리줄·날짜·자막 세 줄·조작 막대의 높이를 먼저 빼고 남은 만큼만 그림에 준다 */
+html:not(.wide) #stage{max-height:max(30cqh,calc(100cqh - 490px))}@media(min-width:700px){html:not(.wide) #stage{max-height:max(30cqh,calc(100cqh - 590px))}}
 /* 세로 휴대폰: 오른쪽 2×2 단추 자리(폭 92px)를 비우고 왼쪽 글 줄에 맞춘다 */
 @media(min-height:801px) and (max-width:699px){html:not(.wide) #cap{place-items:start;text-align:left;padding:12px 100px 4px 18px;font-size:18px}}
 @media(min-width:700px){html:not(.wide) #cap{font-size:27px}html:not(.wide) #yr{font-size:36px}html:not(.wide) #sc{font-size:22px}html:not(.wide) #bt{font-size:17px}html:not(.wide) #info{margin:24px 28px 0}html:not(.wide) h1{font-size:20px}}
@@ -127,6 +129,6 @@ window.USHELL_PAGE={foot:'#ft',line:'#chips',obst:'#cap',menu:'#menu',nopinch:1,
 <script src="mountaineering/film.js?v=2" defer></script>
 <script src="mountaineering/player.js?v=1" defer></script>
 <script src="../assets/usannote-wordbook.js?v=32" data-work="mountaineering-3d"></script>
-<script src="../assets/shell/usn-shell.js?v=4.7" defer></script>
+<script src="../assets/shell/usn-shell.js?v=4.9" defer></script>
 <script src="../assets/usannote-ask.js?v=1.0.1" defer></script>
 </body></html>

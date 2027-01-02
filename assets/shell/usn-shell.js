@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v4.7 (2027-01-01) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v4.9 (2027-01-02) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 서명(H04)은 화면 오른쪽 아래에 고정한다: position:fixed; right:max(12px,env(safe-area-inset-right)); bottom:max(10px,env(safe-area-inset-bottom))
@@ -827,6 +827,8 @@ if(MAP) (function(){ var lg=$('#legend'), bd=$('.board'), sg='', mx=0; if(lg) lg
 
 /* 자막·명언 옮기기와 크기(S33) · 유물 팝업(S34) · 다음 추천작(S36). 전편이 이 한 줄로 함께 쓴다. 촬영 화면에서는 부르지 않는다 */
 if(!U.film&&!/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) ['usn-caption.js?v=1.0','../heritage/usn-heritage.js?v=1.0','usn-next.js?v=1.0'].forEach(function(f){ var s=el('script'); s.src=new URL(f,SRC).href; s.async=false; d.head.appendChild(s); });
+/* 서비스 워커 등록과 오프라인 저장. 화면에는 아무것도 그리지 않는다. 홈은 index.html 이 직접 부른다(pwa/INTEGRATION.md) */
+if(!d.querySelector('script[src*="usan-pwa.js"]')){ var pw=el('script'); pw.src=new URL('../../pwa/usan-pwa.js?v=1.0',SRC).href; pw.async=true; d.head.appendChild(pw); }
 
 /* 지도: 저장해 둔 자동 카메라 OFF 되살리기 */
 function boot(){ veil(); sync(); fitCap(); place(); var n=0; (function wt(){ var ok=MAP?!!(glb()&&glb().v2&&(has('mv-ready')||has('mv-sc-ready')||n>60)):(d.body.classList.contains('ready')||has('ready')||n>60); if(!ok&&n++<100){ setTimeout(wt,150); return; }

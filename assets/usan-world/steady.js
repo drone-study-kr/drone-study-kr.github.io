@@ -77,17 +77,21 @@ function lanes(list, E) {
    ① 같은 길의 대열은 앞뒤와 옆 간격을 몸집에 맞춘다 ② 다른 길의 병기와 도착 자리가 겹치면 뒤쪽이 제 차선에서 덜 나아간다 ③ 그래도 비좁으면 대열을 함께 줄인다(0.74배까지)
    E: {rows, pn, kind, wide(아이콘)→그림의 가로 폭, tall(아이콘)→세로 폭}(몸집의 몫) */
 function space(list, E) {
-  var M = E.pn - 1, G = {}, all = []; function pt(R, s, lat) { var x = cl(s, 0, 1) * M, i = Math.min(Math.floor(x), M - 1), h = x - i, a = R[i], b = R[i + 1], p = unit3([a[0] + (b[0] - a[0]) * h, a[1] + (b[1] - a[1]) * h, a[2] + (b[2] - a[2]) * h]), e = unit3([p[2], 0, -p[0]]), n = [p[1] * e[2] - p[2] * e[1], p[2] * e[0] - p[0] * e[2], p[0] * e[1] - p[1] * e[0]], q = R.B ? sample(R.B, x) : 0, c = Math.cos(q), g = Math.sin(q); return [p[0] + (e[0] * g - n[0] * c) * lat, p[1] + (e[1] * g - n[1] * c) * lat, p[2] + (e[2] * g - n[2] * c) * lat, e, n]; }
-  list.forEach(function (o) { if (E.kind(o.icon) !== 'tank' || o.spaced || Math.abs(o.s1 - o.s0) < .004) return; o.spaced = 1; (G[o.row + '/' + o.t1.toFixed(1)] = G[o.row + '/' + o.t1.toFixed(1)] || []).push(o); });
+  var M = E.pn - 1, G = {}, Z = {}, all = []; function pt(R, s, lat) { var x = cl(s, 0, 1) * M, i = Math.min(Math.floor(x), M - 1), h = x - i, a = R[i], b = R[i + 1], p = unit3([a[0] + (b[0] - a[0]) * h, a[1] + (b[1] - a[1]) * h, a[2] + (b[2] - a[2]) * h]), e = unit3([p[2], 0, -p[0]]), n = [p[1] * e[2] - p[2] * e[1], p[2] * e[0] - p[0] * e[2], p[0] * e[1] - p[1] * e[0]], q = R.B ? sample(R.B, x) : 0, c = Math.cos(q), g = Math.sin(q); return [p[0] + (e[0] * g - n[0] * c) * lat, p[1] + (e[1] * g - n[1] * c) * lat, p[2] + (e[2] * g - n[2] * c) * lat, e, n]; }
+  list.forEach(function (o) { if (E.kind(o.icon) !== 'tank' || o.spaced || Math.abs(o.s1 - o.s0) < .004) return; o.spaced = 1; /* 이미 대형을 짠 부대는 대형째로 다룬다 */ if (o.form) { (Z[o.form] = Z[o.form] || []).push(o); return; } (G[o.row + '/' + o.t1.toFixed(1)] = G[o.row + '/' + o.t1.toFixed(1)] || []).push(o); });
   Object.keys(G).forEach(function (k) { var L = G[k], R = E.rows[L[0].row], sz = L[0].size, W = E.wide(L[0].icon) * sz, S = L.map(function (o) { return o.s1; }).sort(function (a, b) { return b - a; }).filter(function (v, i, a) { return !i || a[i - 1] - v > 1e-4; }), n = S.length, gap = n > 1 ? (S[0] - S[n - 1]) / (n - 1) * R.len : W, lo = Math.min.apply(0, L.map(function (o) { return o.s0; })), room = (S[0] - Math.max(0, lo)) * R.len, need = W * 1.02, z = 1;
     if (n > 1 && need * (n - .4) > room) z = cl(room / (need * (n - .4)), .74, 1); need *= z; var f = n > 1 ? Math.max(1, need / gap) : 1, top = S[0], t0 = Math.max.apply(0, L.map(function (o) { return o.s0; }));
     L.forEach(function (o) { o.size *= z; o.s1 = Math.max(.01, top - (top - o.s1) * f); o.s0 = Math.min(o.s1 - .008, t0 - (t0 - o.s0) * f); o.lat *= Math.max(1, E.tall(o.icon) * 1.04 / .66) * z; all.push(o); }); });
-  all.sort(function (a, b) { return b.s1 - a.s1; }); var put = [];
+  var put = [];
+  /* 대형: 다른 대형과 겹치면 한 대씩 흩지 않고 통째로 제 길에서 덜 나아간다 */
+  function near(o, p, q) { var d = [p[0] - q.p[0], p[1] - q.p[1], p[2] - q.p[2]], x = d[0] * q.p[3][0] + d[1] * q.p[3][1] + d[2] * q.p[3][2], y = d[0] * q.p[4][0] + d[1] * q.p[4][1] + d[2] * q.p[4][2], z = (o.size + q.o.size) / 2; return !(o.w[0] > q.o.w[3] || q.o.w[0] > o.w[3]) && Math.abs(x) < E.wide(o.icon) * z && Math.abs(y) < E.tall(o.icon) * z * .95; }
+  Object.keys(Z).forEach(function (k) { var L = Z[k], n, P, low = Math.min.apply(0, L.map(function (o) { return o.s1 - o.s0; })); for (n = 0; n < 30; n++) { P = L.map(function (o) { return pt(E.rows[o.row], o.s1 - n * .02, o.lat); }); if (!P.some(function (p, i) { return put.some(function (q) { return near(L[i], p, q); }); }) || (n + 1) * .02 > low - .02) break; } L.forEach(function (o, i) { o.s1 -= n * .02; put.push({ o: o, p: P[i] }); }); });
+  all.sort(function (a, b) { return b.s1 - a.s1; });
   all.forEach(function (o) { var R = E.rows[o.row], n, p, hit; for (n = 0; n < 26; n++) { p = pt(R, o.s1, o.lat); hit = put.some(function (q) { if (q.o.row === o.row && Math.abs(q.o.s1 - o.s1) * R.len > o.size * .6 || o.w[0] > q.o.w[3] || q.o.w[0] > o.w[3]) return false; var d = [p[0] - q.p[0], p[1] - q.p[1], p[2] - q.p[2]], x = d[0] * q.p[3][0] + d[1] * q.p[3][1] + d[2] * q.p[3][2], y = d[0] * q.p[4][0] + d[1] * q.p[4][1] + d[2] * q.p[4][2], z = (o.size + q.o.size) / 2; return q.o.row !== o.row && Math.abs(x) < E.wide(o.icon) * z * .90 && Math.abs(y) < E.tall(o.icon) * z * .82; }); if (!hit || o.s1 - .03 <= Math.max(.02, o.s0 + .03)) break; o.s1 -= .03; } put.push({ o: o, p: p }); });
 }
 /* 그림 한 칸의 네 번째 값: 첫 칸은 길이(예전 그대로), 나머지는 좌우 0~100 × 64 + (방향 + 32). 다루지 않은 길은 -1 */
 function code(R, i) { return i === 0 ? R.len : !R.B ? -1 : Math.round((cl(R.F[i], -1, 1) + 1) * 50) * 64 + cl(R.B[i], -31, 31) + 32; }
-var HD = 'vec2 stHd(float r,float s){float x=clamp(s,0.,1.)*255.,i=clamp(floor(x),1.,254.),a=texelFetch(uPath,ivec2(int(i),int(r)),0).w,b=texelFetch(uPath,ivec2(int(i)+1,int(r)),0).w;if(a<0.)return vec2(-99.);vec2 f=floor(vec2(a,b)/64.),h=vec2(a,b)-f*64.-32.;return mix(vec2(h.x,f.x/50.-1.),vec2(h.y,f.y/50.-1.),clamp(x-i,0.,1.));}\n';
+var HD = 'vec2 stHd(float r,float s){float m=float(textureSize(uPath,0).x-1),x=clamp(s,0.,1.)*m,i=clamp(floor(x),1.,m-1.),a=texelFetch(uPath,ivec2(int(i),int(r)),0).w,b=texelFetch(uPath,ivec2(int(i)+1,int(r)),0).w;if(a<0.)return vec2(-99.);vec2 f=floor(vec2(a,b)/64.),h=vec2(a,b)-f*64.-32.;return mix(vec2(h.x,f.x/50.-1.),vec2(h.y,f.y/50.-1.),clamp(x-i,0.,1.));}\n';
 function glsl(x) { return x.toFixed(4); }
 var EZ = 'float ez(float x){x=clamp(x,0.,1.);float r=' + glsl(RAMP) + ',v=1./(1.-r);return x<r?v*x*x/(2.*r):x>1.-r?1.-v*(1.-x)*(1.-x)/(2.*r):v*(x-r*.5);}';
 /* 9편이 같은 꼴로 쓰는 셰이더에 끼운다. SH 는 {이름:[정점, 조각]}. USN_WALK.patch 다음에 부른다 */
@@ -129,6 +133,17 @@ function ground(h, x, z, yaw, L, W, max) { var fx = -Math.sin(yaw), fz = -Math.c
 function foot(T, o) { if (o.userData.foot == null) { var q = o.quaternion.clone(), b; o.quaternion.identity(); o.updateMatrixWorld(true); b = new T.Box3().setFromObject(o); o.userData.foot = o.position.y - b.min.y; o.quaternion.copy(q); } return o.userData.foot; }
 function stand(T, o, h, x, z, yaw, L, W) { var g = ground(h, x, z, yaw, L, W), u = foot(T, o), e = new T.Euler(g.pitch, yaw, g.roll, 'YXZ'), n; o.quaternion.setFromEuler(e); n = new T.Vector3(0, u, 0).applyQuaternion(o.quaternion); o.position.set(x + n.x, g.y + n.y, z + n.z); return g; }
 
-root.USAN_STEADY = { version: '1.1', ground: ground, stand: stand, KIND: KIND, near: near, unwrap: unwrap, mix: mix, turn: turn, ease: ease, sway: sway, soft: soft, softFree: softFree, even: even, sample: sample, lane: lane, glide: glide, film: { lanes: lanes, space: space, code: code, patch: patch } };
+/* ═ 비켜 앉기(지도) ═ 해안을 피하려고 길에서 비켜난 양 (x, y)를 부드럽게 따라간다. 자리를 매 장 새로 찾으면 순간 이동이 되기 때문이다.
+   B 저장소 · id 부대 · t 지금(초) · px 화면 1px 의 크기(x, y 와 같은 단위). 가까우면 1초에 v px 까지 미끄러지고, 36px 보다 멀면 옅어졌다가 새 자리에서 다시 나타난다.
+   오래(.4초) 안 불렸거나 되감으면 바로 그 자리에서 시작한다. 돌려주는 값 { x, y, a 짙기 } */
+function seat(B, id, t, x, y, px, v) {
+  var q = B[id], dt, d, k; if (!q || t < q.t || t - q.t > .4) return B[id] = { x: x, y: y, a: 1, t: t };
+  dt = Math.min(t - q.t, .05); q.t = t; d = Math.hypot(x - q.x, y - q.y) / (px || 1e-9); if (q.out || d > 36) { q.out = 1; q.a -= dt / .20; if (q.a <= 0) { q.vx = q.vy = 0; q.x = x; q.y = y; q.a = 0; q.out = 0; } return q; }
+  /* 바라는 빠르기로 천천히 붙는다(급출발 · 급정지 없음) */ var m = v || 70, w = d > 1e-4 ? Math.min(4 * d, m) / d : 0, e = Math.min(1, dt * 7); q.vx = (q.vx || 0) + ((x - q.x) * w - (q.vx || 0)) * e; q.vy = (q.vy || 0) + ((y - q.y) * w - (q.vy || 0)) * e; q.x += q.vx * dt; q.y += q.vy * dt; q.a = Math.min(1, q.a + dt / .25); return q;
+}
+/* 길의 방향을 미리 고르게: H[i] 는 표본 i 에서의 방향(라디안, 이어진 값) */
+function smoothHead(H, h) { return softFree(unwrap(H.slice()), h || 3, 2); }
+
+root.USAN_STEADY = { version: '1.3', seat: seat, smoothHead: smoothHead, ground: ground, stand: stand, KIND: KIND, near: near, unwrap: unwrap, mix: mix, turn: turn, ease: ease, sway: sway, soft: soft, softFree: softFree, even: even, sample: sample, lane: lane, glide: glide, film: { lanes: lanes, space: space, code: code, patch: patch } };
 if (typeof module !== 'undefined' && module.exports) module.exports = root.USAN_STEADY;
 })(typeof window !== 'undefined' ? window : this);

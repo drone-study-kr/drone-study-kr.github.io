@@ -36,7 +36,7 @@
 <link rel="manifest" href="/manifest.json">
 <script async src="assets/usannote-logo-live.js?v=3.1.1"></script>
 <link rel="preload" href="assets/theme-map.json?v=9" as="fetch" crossorigin>
-<script async src="assets/usannote-loader.js?v=3.5" data-home></script>
+<script async src="assets/usannote-loader.js?v=3.7" data-home></script>
 <script>
 (function(){try{var t=localStorage.getItem('usan_theme');if(['light','dark'].indexOf(t)<0)t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
 </script>
@@ -4834,6 +4834,38 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
           </div>
         </article>
 
+        <!-- ⑪ 돈의 권력 이동사 · BC 600 ~ AD 2026 -->
+        <article class="card acc c34" id="card-money-power-all" data-langs="ko,en,ja,zh-TW,zh-CN" data-kind="map" data-href="./money-power-map.html" data-tags="economy" data-bm="money-power-map" data-topic="economy">
+          <div class="c34-head">
+            <span class="ico ico-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span>
+            <button type="button" class="bm-btn" data-bm="money-power-map" aria-pressed="false" aria-label="즐겨찾기" title="즐겨찾기"><svg class="bm-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></button>
+            <h3>돈의 권력 이동사</h3>
+            <span class="meta">BC 600 ~ AD 2026</span>
+          </div>
+          <div class="c34-sub">
+            <p class="sig">주화와 교자(BC 600)에서 메디치·영란은행·1929 대공황·닉슨 쇼크·IMF·리먼까지 돈이 옮긴 권력.</p>
+            <button type="button" class="acc-more" aria-expanded="false" aria-controls="detail-money-power-all" aria-label="연표 열기" title="연표 열기"><svg class="tl-mini" viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect x="1" y="2" width="9" height="3.2" rx="1.2"/><rect x="6" y="6.4" width="10" height="3.2" rx="1.2"/><rect x="11" y="10.8" width="10" height="3.2" rx="1.2"/><rect x="16" y="15.2" width="11" height="3.2" rx="1.2"/></svg><span class="mo-tl-lbl" aria-hidden="true">연표</span></button>
+            <a class="c34-3d" href="./moneypower-3d.html" aria-label="영상 보기" title="영상 보기"><svg class="vid-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 5.6v12.8L17.7 12z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></a><a class="c34-open" href="./money-power-map.html">열기</a>
+          </div>
+          <div class="card-detail" id="detail-money-power-all" hidden>
+            <div class="res">
+              <div class="res-row is-soon">
+                <span class="res-k">PDF</span>
+                <span class="res-t" data-rui="soon">준비 중</span>
+              </div>
+            </div>
+          <div class="d-tags"><span class="tag live">인터랙티브</span></div>
+          <div class="d-sum">
+            <div class="mp-gauge card-gauge" data-gauge="money-power-map" hidden></div>
+            <ul class="d-points">
+              <li>지도 스트립 + 실측 차트 8장면 —<br class="br-m"> 주화·교자 · 메디치 · VOC·튤립 · 영란은행 ·<br class="br-m"> 1929 대공황 · 닉슨 쇼크 · IMF·리먼</li>
+              <li>2+1 음성 해설 + 위인 8인 초상화 —<br class="br-m"> 헤로도토스부터 워런 버핏까지, 인물의 말로 읽는 권력의 이동</li>
+              <li>S&amp;P 500 ×10 · 금 ×9.9 —<br class="br-m"> 닉슨 쇼크(1971)부터 2026년까지 실측 지수 비교</li>
+            </ul>
+          </div>
+        </div>
+        </article>
+
       </div>
       <div class="fempty" hidden></div>
   <!-- 3D 명작관 시작 : museum/ 12편 + specials/ 1곳 · 작품 추가는 여기 한 곳만. 3D 명작관 탭은 이 목록 전부를, 전체 탭은 대표작 4편만 보여 준다(대표작은 아래 usan-museum-tab-js 의 MUSEUM_FEATURED). 편수는 목록에서 자동으로 센다 -->
@@ -5433,7 +5465,7 @@ html body :is(#subpanel-science,#subpanel-museum) .plainbar .pb-actions{width:52
   </section>
 
 </main>
-<!-- 설치한 앱·노치 화면의 여백. 홈 화면에 추가는 ⚙ 설정에만 있고, 저절로 뜨는 안내는 두지 않는다 -->
+<!-- 설치한 앱·노치 화면의 여백. 홈 화면에 추가는 ⚙ 설정과 푸터 위 설치 카드(pwa/usan-pwa.js, 닫으면 30일 숨김)에 있다 -->
 <style id="usan-install-css">
 /* 상태 표시줄 아래까지 그리는 기기: 헤더 색은 끝까지 채우고 내용만 내린다 */
 html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
@@ -10927,11 +10959,12 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=32" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=4.8" defer></script>
+<script src="assets/shell/usn-shell.js?v=4.9" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.3"><script src="assets/my-timeline/my-timeline.js?v=2.3" defer></script>
 <script src="assets/ambient/mp4-save.js?v=1.0" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.6.2" defer></script>
 <script src="assets/usannote-ask.js?v=1.0.1" defer></script>
+<script src="pwa/usan-pwa.js?v=1.0" defer></script>
 </body>
 </html>

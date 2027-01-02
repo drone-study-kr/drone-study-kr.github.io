@@ -14,6 +14,20 @@ on:
           - 전체
           - 지도만
           - 명작관·스페셜만
+      engine:
+        description: 엔진 QA 단계 (고르면 위 검사 대신 이것만 돌린다)
+        type: choice
+        default: 안 함
+        options:
+          - 안 함
+          - quick
+          - standard
+          - full
+          - nightly
+      only:
+        description: 엔진 QA 대상 파일 이름 (예 ww1-map). 비우면 quick·standard 는 대표 1편, full·nightly 는 전체
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -28,8 +42,9 @@ env:
 jobs:
   selftest:
     name: 검사기 자가 점검
+    if: inputs.engine == '안 함'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps: &setup
       - uses: actions/checkout@v7
         with:
@@ -45,7 +60,15 @@ jobs:
       - name: 실행
         env:
           PART: ${{ matrix.part }}
+          TIER: ${{ inputs.engine }}
+          ONLY: ${{ inputs.only }}
         run: |
+          if [ "$TIER" != "안 함" ]; then
+            set -- --tier "$TIER" --local --only "$ONLY" --verbose --json engine.json
+            # F08(30분 재생)은 한 편을 골랐을 때만. 전체 작품이면 하루가 걸린다
+            if [ "$TIER" = nightly ] && [ -z "$ONLY" ]; then set -- "$@" --checks F03,F04,F06,F09,F10; fi
+            set -o pipefail; python -u scripts/usan_qa.py "$@" 2>/dev/null | tee -a "$GITHUB_STEP_SUMMARY"; exit
+          fi
           if [ -z "$PART" ]; then python -u scripts/usan_qa.py --selftest
           else python -u scripts/usan_qa.py --scope "$SCOPE" --shard "$PART/9" --out part; fi
       - name: 묶음 결과 보관
@@ -56,8 +79,16 @@ jobs:
           path: part/
           retention-days: 1
 
+  engine:
+    name: 엔진 QA (F·G·GUARD)
+    if: inputs.engine != '안 함'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps: *setup
+
   browser:
     name: 화면 검사
+    if: inputs.engine == '안 함'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -69,7 +100,7 @@ jobs:
   report:
     name: 링크 · 자막 · 음성 + 리포트
     needs: [selftest, browser]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && inputs.engine == '안 함' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
