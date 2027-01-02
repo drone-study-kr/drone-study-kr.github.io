@@ -623,7 +623,7 @@ function qScene(){var c=-1;if(MAP){try{c=W.ROME.cur()+1}catch(e){}return c}retur
 function qRank(q,c){return q.work!==(MAP?SLUG.slice(0,-4):SLUG)?2:(q.item||q.scene)===c?0:1}
 function qCard(q,L,k){
  var i=li(),K0=QL[L],c=el('figure','uwb-qc'),h=el('div','uwb-qh'),n=el('div','uwb-qn'),b=el('blockquote'),f=el('figcaption'),w=qWork(q),p=q.portrait_path,s=p&&QP[p.replace(/^.*\/|\.webp$/g,'')],im,e,o,y=qYear(q,L),wt=w?w[L]:'';
- if(p){im=el('img');im.loading='lazy';im.decoding='async';im.width=im.height=52;im.alt='';im.addEventListener('error',function(){im.remove()});im.src=ROOT+p;h.appendChild(im)}
+ if(p){im=el('img');im.loading='lazy';im.decoding='async';im.width=im.height=52;im.alt='';im.addEventListener('error',function(){im.remove()});im.src=ROOT+p+'?v=20270102';h.appendChild(im)}
  e=el('b',null,q.person[K0]);n.appendChild(e);if(s&&s.kind==='im'){e=el('i',null,t('im'));e.lang=LT[i];n.appendChild(e)}h.appendChild(n);
  qText(q.quote_5lang[K0],L).split('\n').forEach(function(x,z){if(z)b.appendChild(el('br'));b.appendChild(D.createTextNode(x))});
  f.appendChild(el('span','uwb-qs',q.source[K0]));e=el('div','uwb-qf');if(y)e.appendChild(el('span','uwb-yr',y));
