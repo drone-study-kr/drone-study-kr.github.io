@@ -7,7 +7,7 @@
                값과 동작은 모두 usn-shell.js 의 U.view 가 준다. 여기서 새로 정하지 않는다. 재생을 멈추지 않는다
    누르는 자리 우산 둘레 8px 까지. 서명의 CSS 는 건드리지 않고(H04) 눌린 좌표로만 안다
    닫기        × · 바깥 · Esc · 뒤로 가기(S23, usn-back.js 가 맡는다)
-   우산        도형은 usannote-logo-live.js 의 shape 를 쓴다. 저절로 접히는 일은 없고(H04), 사람이 길게 눌렀을 때만 움직인다(사람의 요청, 2027-01-02)
+   우산        도형은 usannote-logo-live.js 의 shape 를 쓴다. 저절로 접히는 일은 없고, 사람이 길게 눌렀을 때만 움직인다(H04 의 예외, 2027-01-02 사람이 정함). 다른 파일에서는 접지 않는다
                prefers-reduced-motion 이면 접지도 비를 뿌리지도 않고 메뉴만 연다 */
 (function(w,d){
 'use strict';

@@ -63,7 +63,7 @@
     "H01": "e7f5230fad458cd2",
     "H02": "673adb5f3a1b18a3",
     "H03": "66f71ccf98a1ae79",
-    "H04": "8901ef027c7571ee",
+    "H04": "3259c071664e76b2",
     "H05": "ab71e965c0ae4291",
     "H06": "49581b8e9fe767d8",
     "H07": "1212c11d1ab9b973",
@@ -115,7 +115,7 @@
     "S31": "b9df270e516b04b6",
     "S32": "8cb990050c5fb0a5",
     "S33": "a1190e5db15ccc29",
-    "S34": "53960de275325c3a",
+    "S34": "8114fa9288930230",
     "S35": "b30b4df3f749fffb",
     "S36": "9c8834492f43c519",
     "S37": "e49e721a0bc98453",
@@ -134,7 +134,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "3f9e3cb9aa822fe120903cc05c89868eae5889b4dc60657b1197a83ceac18d9b"
+   "sha": "efcd6a6aecea8acae3566d9ddffdc512e43b97b564b24e9bfef1cef1ebc0347a"
   },
   "engine.consts": {
    "kind": "consts",
@@ -400,7 +400,7 @@
     "H01": "fd52ad4983bc3398",
     "H02": "0b42a6aaaec0c499",
     "H03": "d710f1c35029cb05",
-    "H04": "3acc56756087df21",
+    "H04": "99845f91606fc056",
     "H05": "575c9baac1d573ab",
     "H06": "566d2d3fd7ddba0c",
     "H07": "d01368809a9d33f5",
@@ -452,7 +452,7 @@
     "S31": "3e7e5c13d49a5d49",
     "S32": "8fc5ae1d4c06b79f",
     "S33": "0cad6c7bb566cb64",
-    "S34": "02222b6a38e38749",
+    "S34": "597d7a2f26d98094",
     "S35": "f45eebdf62267ddc",
     "S36": "3a56763184a89b87",
     "S37": "a054ee59fdc95e82",
@@ -471,13 +471,13 @@
     "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "76100b0b5d90944d4aa08bd1cab4935697a9122a7175c6ad0a32bb2e1a0e76ce"
+   "sha": "31079a8936458e15afff4742d7de2cd406f34560cfc12a5ed767594b8a1827f6"
   }
  },
- "blocks_sha": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+ "blocks_sha": "30a5a8d5a01639773f9588d1670f4f105e9dd6547bdc6063fcfd8c133bc6b73f",
  "files": {
-  "CLAUDE.md": "b6410c0a83aae5f32875cb10829acb684f7c663f5bf5ebc5c922f55a320653a6",
-  "scripts/usan_qa.py": "f9baee138588801cd31751f75ab1076b16421a32faa4f267f34cd301b8c1878f"
+  "CLAUDE.md": "2860bce9aa4cb1a9409c0ed12bfcc0640d3bbdc4bc5ebdd0f5fed54d05737098",
+  "scripts/usan_qa.py": "7dbd9391f694860a0a75e20a5803a2d59aa48f4aef844d7f1ed97ab1ee92b236"
  },
  "history": [
   {
@@ -970,8 +970,41 @@
    "new": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
    "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
    "reason": "M07 병사 대열 규격 추가(끼임·떨림·튐 0): 사람이 로마 지도 영상을 보고 고치고 QA에도 넣으라고 요청(2027-01-02)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 18:52:48 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "H04",
+     "kind": "changed",
+     "text": "규칙 H04 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S34",
+     "kind": "changed",
+     "text": "규칙 S34 문구·정규식 변경"
+    },
+    {
+     "block": "qa.spec",
+     "id": "H04",
+     "kind": "changed",
+     "text": "규칙 H04 문구·정규식 변경"
+    },
+    {
+     "block": "qa.spec",
+     "id": "S34",
+     "kind": "changed",
+     "text": "규칙 S34 문구·정규식 변경"
+    }
+   ],
+   "new": "30a5a8d5a01639773f9588d1670f4f105e9dd6547bdc6063fcfd8c133bc6b73f",
+   "prev": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+   "reason": "H04 예외(사람이 서명의 우산을 길게 눌렀을 때만 접기·펴기, usn-view.js 한 곳)와 S34 예외(라이선스를 확인해 저장소에 담은 실물 사진 자리, 지금 0장): 2027-01-02 18:51 사람이 승인"
   }
  ],
- "updated_at": "2027-01-02 15:09:55 KST",
+ "updated_at": "2027-01-02 18:52:48 KST",
  "version": 1
 }

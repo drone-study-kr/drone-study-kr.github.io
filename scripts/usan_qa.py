@@ -81,7 +81,7 @@ SPEC = {
     'H01': ('홈·로딩 화면에 한글 우산노트 워드마크 0건', r'^H01'),
     'H02': ('과학·우주와 3D 명작관 목록의 작품 중복 0건', r'^H02'),
     'H03': ('목록에 적힌 편수 = 실제 카드 수', r'^H03'),
-    'H04': ('우산은 하나: 구형(노란 채움·테두리 상자) 0건, 서명은 오른쪽 아래 fixed 고정(자막이 바뀌어도 0px)·투명·0·1 비, 펼치기 1회', r'^H04'),
+    'H04': ('우산은 하나: 구형(노란 채움·테두리 상자) 0건, 서명은 오른쪽 아래 fixed 고정(자막이 바뀌어도 0px)·투명·0·1 비, 펼치기 1회(예외: 사람이 서명의 우산을 길게 눌렀을 때만 usn-view.js 가 접었다 편다)', r'^H04'),
     'H05': ('홈 헤더 언어 칸의 ▾ 0건', r'^H05'),
     'H06': ('홈 목록 카드의 공유 버튼 0건', r'^H06'),
     'H07': ('멍 때리기 시계 단추 4개 360×780 잘림 0px', r'^H07'),
@@ -130,7 +130,7 @@ SPEC = {
     'S31': ('지도 사진 저장·녹화: ⚙ 패널의 단추, 저장본에 조작 단추 0개, 공용 서명(UsanWatermark, 작품 색 60% 우산 + 연회색 50%)이 언제나 들어감', r'^S31'),
     'S32': ('누를 때 번쩍임 0: 모든 쪽에서 브라우저의 누름 강조색이 꺼져 있고(-webkit-tap-highlight-color: transparent), 누르는 동안 바탕·테두리 빛을 칠하는 :active 규칙 0건', r'^S32'),
     'S33': ('🔒 자막·명언·설명 창 커스텀(assets/shell/usn-caption.js): 0.4초 꾹 눌러 옮기기, − ↺ + 크기, ↺ 한 번 원복, 저장, 단추는 조작 막대와 함께, 기본 자리는 안전 영역', r'^S33'),
-    'S34': ('🔒 유물 팝업(assets/heritage/usn-heritage.js): 이름을 누르면 설명과 자체 도해, 팝업 안 글씨 크기 − ↺ +, 뒤로 가기는 팝업만 닫음, 자료 = 원본', r'^S34'),
+    'S34': ('🔒 유물 팝업(assets/heritage/usn-heritage.js): 이름을 누르면 설명과 자체 도해(예외: 라이선스를 확인해 저장소에 담은 실물 사진), 팝업 안 글씨 크기 − ↺ +, 뒤로 가기는 팝업만 닫음, 자료 = 원본', r'^S34'),
     'S35': ('자막 이동·크기·팝업을 조작하는 동안 pause() 0회, 재생 시각이 계속 흐름', r'^S35'),
     'S36': ('다음 추천작 카드(assets/shell/usn-next.js): 장르 색, 같은 크기의 닫기, 저절로 넘어가지 않음, 7일 숨김과 설정에서 다시 켜기', r'^S36'),
     'S37': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S37'),
@@ -1061,6 +1061,19 @@ def umbrella_static(R, root):
             bad.append('assets/usannote-logo-live.js: 우산을 다시 접는 코드가 있음(펼치기는 처음 한 번만)')
         if 'busy = !open' in code and len(re.findall(r'(?<![.\w])busy = ', code)) > 2:
             bad.append('assets/usannote-logo-live.js: 펼치는 동작이 다시 시작될 수 있음')
+    # 예외(2027-01-02 사람이 정함): 사람이 서명의 우산을 길게 눌렀을 때만 접었다 편다. 그 코드는 usn-view.js 한 곳에만 둔다
+    for f in sorted(glob.glob(os.path.join(root, 'assets', '**', '*.js'), recursive=True)):
+        rel = os.path.relpath(f, root).replace(os.sep, '/')
+        if '/vendor/' in rel or rel in ('assets/usannote-logo-live.js', 'assets/usannote-watermark.js'):
+            continue
+        s = re.sub(r'/\*.*?\*/', '', open(f, encoding='utf-8', errors='replace').read(), flags=re.S)
+        if not re.search(r'LogoLive\.(?:shape|replay)\b', s):
+            continue
+        if rel != 'assets/shell/usn-view.js':
+            bad.append('%s: 길게 누르기(usn-view.js) 밖에서 우산을 접음' % rel)
+            continue
+        hold = re.search(r'\bHOLD=(\d+)', s)
+        bad += ['assets/shell/usn-view.js: ' + t for ok, t in ((hold and int(hold.group(1)) >= 500, '길게 누르는 시간이 0.5초보다 짧음'), ('prefers-reduced-motion:reduce' in s, '동작 줄이기를 보지 않음'), (not re.search(r'setInterval\(|LogoLive\.replay', s), '우산이 저절로 접힐 수 있음')) if not ok]
     if css:
         m = re.search(r'\n(html\.usn \.usn-wm\.usn-wm\{[^}]*\})', css)
         z = re.sub(r'\s', '', m.group(1)) if m else ''
@@ -3376,6 +3389,15 @@ def custom_static(R, root):
             if m:
                 lost.append('%s: 재생을 건드리는 코드 %s' % (os.path.relpath(f, root), m[0]))
     R.add('규격', RED if lost else GRN, '사이트 전체', 'S33 🔒 사용자 커스텀 기능이 빠지거나 바뀜 %d건' % len(lost) if lost else 'S33 🔒 자막 이동·크기, 팝업 글씨 크기, 추천작 카드가 전편에 연결됨', '', lost)
+    # S34 예외(2027-01-02 사람이 정함): 실물 사진은 허락된 라이선스 · 출처 · 저장소 안의 파일이 모두 있어야 한다. 사진이 0장이면 통과
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import heritage_photos
+    hf, hj = (os.path.join(root, 'assets/heritage', n) for n in ('heritage.json', 'usn-heritage.js'))
+    ids = set(json.load(open(hf, encoding='utf-8'))['items']) if os.path.isfile(hf) else set()
+    wrong, n = heritage_photos.verify(root, ids)
+    if os.path.isfile(hj) and 'real?BASE+ph.src' not in open(hj, encoding='utf-8', errors='replace').read():
+        wrong.append('usn-heritage.js: 사진을 저장소 밖에서 부를 수 있음')
+    R.add('규격', RED if wrong else GRN, '사이트 전체', 'S34 유물 실물 사진의 라이선스·출처 위반 %d건' % len(wrong) if wrong else 'S34 유물 실물 사진 %d장: 라이선스·출처·파일 정상' % n, '', wrong)
     for no, tool, what in (('S34', 'build_heritage.py', '유물 자료'), ('S36', 'build_next.py', '추천작 목록')):
         f = os.path.join(root, 'scripts', tool)
         r = subprocess.run([sys.executable, f, '--check'], capture_output=True, text=True) if os.path.isfile(f) else None
@@ -5603,6 +5625,8 @@ def selftest(args):
     w('favicon.ico', b'', 'wb')                                   # 크롬이 스스로 찾는 파일. 없으면 정상 페이지에 404 가 찍힌다
     w('assets/usannote-loader.js', 'var tail = 0, K = { ringR: [[16.4, 64]] };')
     w('assets/usannote-logo-live.js', 'var G = 88; var WET = 1, HOP = .17; var TICK = [.56, .84, 1.12]; this.flap = function () {};')
+    w('assets/shell/bad-fold.js', 'setInterval(function(){ UsanLogoLive.shape(0, 0); }, 900);')   # H04: 길게 누르기 밖에서 접는 우산
+    w('assets/heritage/photos.json', json.dumps({'items': {'x': dict(src='https://example.com/x.jpg', w=9, h=9, title='x', author='x', license='CC BY-NC 4.0', licenseUrl='https://example.com', source='https://example.com', changes='-', verified='2027-01-02')}}))   # S34: 비영리 라이선스, 바깥 주소
     w('assets/shell/usn-shell.css', '\nhtml.usn .usn-wm.usn-wm{ position:absolute; bottom:var(--usn-wb); border:0; background:transparent; transition:none; translate:none; }')
     li = lambda n: '<li data-bm="%s"><a href="%s.html"><h3>%s</h3></a></li>' % (n, n, n)
     w('index.html', head % '메인' + '''<div id="brandLocal">우산노트</div><button id="langPill"><style>#langPill::after{content:"";width:0;height:0;border:4px solid transparent;border-top:5px solid #000}</style>언어</button>
@@ -5718,7 +5742,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H11': r'\[H11\] 로딩 화면 번짐.*badloader\.html: 0·1 에 쪽의 스타일이 번짐: 테두리 1\.8px.*badloader\.html: svg 를 바로 움직임.*usl-s',
             'H10': r'메인.*\[H10\].*badround 13px.*\.card\.acc 0px ≠ 12px',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름.*usannote-loader\.js: 잠근 내용이 바뀜.*usannote-loader\.js: 우산 바깥의 둥근 띠.*usanSplash: 잠근 내용이 바뀜', 'S39': r'\[S39\] 지도 FPV 안내 위반.*bad-map\.html: (?:▶ 를 누르기 전부터 보임|확인하지 못함)', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S40': r'사이트 전체\|\[S40\] 새 지도 화면의 연결 위반.*bad-map\.html: 승인하지 않은 편에.*exploration-map\.html: 파일 없음.*zenHideMs 가 3000 이 아님', 'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
+            'S40': r'사이트 전체\|\[S40\] 새 지도 화면의 연결 위반.*bad-map\.html: 승인하지 않은 편에.*exploration-map\.html: 파일 없음.*zenHideMs 가 3000 이 아님', 'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S34 사진': r'\[S34\] 유물 실물 사진의 라이선스·출처 위반.*쓸 수 없는 라이선스 CC BY-NC 4\.0.*저장소에 없음', 'H04 길게 누르기': r'\[H04\] 우산 단일 기준 위반.*bad-fold\.js: 길게 누르기', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
             'S27': r'\[S27\] 바로 재생되지 않는 추천 영화 3건.*lost: 재생할 영상 ID 가 없음.*검색 결과로 나가는 링크.*없는 이름 gone', 'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 1열 고정 위반', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'\[S25\] 화면의 서명 글씨가.*relics/index\.html 390×844: 글씨 색 rgb\(243, 227, 184\)', 'S28 화면': r'\[S28\].*화면\).*relics/index\.html 1440×900: 글자 "usannote\.com" #wm', 'S28 코드': r'\[S28\].*파일\).*relics/index\.html:\d+ 왼쪽 아래 자리 #wm', 'S28 따로 그림': r'\[S28\].*crusades-3d\.html:\d+ 서명을 따로 그림', 'S28 PDF': r'\[S28\].*old\.pdf: 왼쪽 아래 글자 표시 · 1쪽|\[S28\] 확인하지 못한 출력물.*old\.pdf', 'S28 공유 그림': r'\[S28\].*assets/og/old\.jpg: 왼쪽 아래에 옛 글자 표시', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S30': r'규격\|red\|나쁜 지도.*\[S30\] 3D 지구본 회전 스위치가 없음', 'S31': r'규격\|red\|나쁜 지도.*\[S31\] 사진 저장·녹화가 없음', 'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S26': r'메인.*\[S26\].*× 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
