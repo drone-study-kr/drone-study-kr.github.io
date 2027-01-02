@@ -1,0 +1,155 @@
+{
+  "generated_at": "2027-01-02T01:23+09:00",
+  "month": null,
+  "entries": 6,
+  "elevenlabs": {
+    "status": "확인",
+    "source": "파일 subscription.example.json",
+    "tier": "example",
+    "used": 58000,
+    "limit": 100000,
+    "remaining": 42000,
+    "resets_at": "2027-02-01T00:00+09:00"
+  },
+  "usage": {
+    "providers": {
+      "elevenlabs": {
+        "entries": 2,
+        "quantity": {
+          "credits": 8500.0
+        },
+        "cost": {
+          "USD": 1.7
+        },
+        "missing_cost": 0
+      },
+      "claude": {
+        "entries": 3,
+        "quantity": {
+          "tokens": 120000.0
+        },
+        "cost": {
+          "USD": 32.5
+        },
+        "missing_cost": 1
+      },
+      "gpt": {
+        "entries": 1,
+        "quantity": {
+          "messages": 40.0
+        },
+        "cost": {
+          "USD": 3.0
+        },
+        "missing_cost": 0
+      }
+    },
+    "episodes": {
+      "sample-a": {
+        "elevenlabs_credits": 5600.0,
+        "direct_cost": {
+          "USD": 16.62
+        },
+        "missing_cost": 0,
+        "unit_cost": {
+          "USD": 26.62
+        },
+        "unit_cost_krw": 37268
+      },
+      "sample-b": {
+        "elevenlabs_credits": 2900.0,
+        "direct_cost": {
+          "USD": 0.58
+        },
+        "missing_cost": 1,
+        "unit_cost": {
+          "USD": 10.58
+        },
+        "unit_cost_krw": 14812
+      }
+    },
+    "shared": {
+      "cost": {
+        "USD": 20.0
+      },
+      "per_episode": {
+        "USD": 10.0
+      },
+      "missing_cost": 0
+    },
+    "elevenlabs_cost_per_credit": 0.0002
+  },
+  "estimate": {
+    "model": "eleven_v4",
+    "credits_per_char": 1.0,
+    "basis": "실측(2건, 8,500자)",
+    "retake": 1.0,
+    "languages": [
+      "ko",
+      "en",
+      "ja",
+      "zh-TW",
+      "zh-CN"
+    ],
+    "works": [
+      {
+        "name": "mountaineering",
+        "languages": {
+          "en": {
+            "chars": 1373,
+            "credits": 1373
+          },
+          "ja": {
+            "chars": 642,
+            "credits": 642
+          },
+          "ko": {
+            "chars": 726,
+            "credits": 726
+          },
+          "zh-CN": {
+            "chars": 499,
+            "credits": 499
+          },
+          "zh-TW": {
+            "chars": 493,
+            "credits": 493
+          }
+        },
+        "missing": [],
+        "chars": 3733,
+        "credits": 3733,
+        "possible": 11
+      },
+      {
+        "name": "stardust",
+        "languages": {
+          "en": {
+            "chars": 5718,
+            "credits": 5718
+          },
+          "ja": {
+            "chars": 2427,
+            "credits": 2427
+          },
+          "ko": {
+            "chars": 2772,
+            "credits": 2772
+          },
+          "zh-CN": {
+            "chars": 1693,
+            "credits": 1693
+          },
+          "zh-TW": {
+            "chars": 1693,
+            "credits": 1693
+          }
+        },
+        "missing": [],
+        "chars": 14303,
+        "credits": 14303,
+        "possible": 2
+      }
+    ]
+  }
+}

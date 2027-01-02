@@ -1,4 +1,4 @@
-/* 우산노트 · usn-tone.js v1.0 (2027-01-02) — 장르 색 통일: 재생 바 · 미리보기 창 · 이름표 팝업 · 연표 · 위쪽 막대 (규격 S40)
+/* 우산노트 · usn-tone.js v1.0 (2027-01-02) — 장르 색 통일: 재생 바 · 미리보기 창 · 이름표 팝업 · 연표 · 위쪽 막대 (규격 S41)
 
    색이 나오는 곳   assets/theme-map.json 의 6색(color · band)뿐이다. 여기에는 손잡이의 샴페인 골드(CHAMP) 하나만 적는다
    재생 바 규칙     ① 그 작품의 메인 색은 재생 바에 쓰지 않는다(저절로 뺀다) ② 손잡이와 가장 비슷한 색(보통 골드)도 뺀다
@@ -74,6 +74,8 @@ P+' :is(.ux-pg-seg,.ux-era-seg) b{background:var(--ec-on)!important;box-shadow:n
 P+' :is(.ux-pg-knob,.hyb-era-knob){'+KNOB+'}',
 P+' #uxPlayGauge .tl-tick{background:var(--tn-base)!important}',
 P+' .ux-pg-tip{background:var(--tn-panel)!important;border-color:var(--tn-edge)!important;color:#FBF4E2!important}',
+/* ① 새 지도 화면(S40)의 진행 선: 손잡이가 없는 2px 선이라 구간 색 하나만 쓴다 */
+P+' #zen .z-prog{background:var(--tn-1-off)}'+P+' #zen .z-prog i{background:var(--tn-1-on)}',
 /* ① 재생 바 · 3D 영상 */
 P+' #u3d-ui .u3d-range::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:'+COVER+'}'+P+' #u3d-ui .u3d-range::-moz-range-track{height:6px;border-radius:3px;background:'+COVER+'}'+P+' #u3d-ui .u3d-range::-moz-range-progress{background:none}',
 P+' #u3d-ui .u3d-range::-webkit-slider-thumb{margin-top:-7px;'+KNOB+'}'+P+' #u3d-ui .u3d-range::-moz-range-thumb{'+KNOB+'}'+P+' #u3d-ui .u3d-range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(255,255,255,.85)!important}',
