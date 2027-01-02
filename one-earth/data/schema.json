@@ -17,6 +17,7 @@
   "also": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{2}$"}},
   "m": {"type": "string"},
   "h": {"type": "string"},
+  "fiction": {"const": 1},
   "noyear": {"const": 1},
   "new": {"const": 1}
  }
