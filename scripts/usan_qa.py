@@ -71,7 +71,7 @@ BLACK_FPS = 12
 # ────────────────────────────── 확정 규격 ──────────────────────────────
 # CLAUDE.md 8장의 표와 한 쌍이다. 새 규격은 두 곳에 같은 번호로 함께 넣는다. 한쪽만 있으면 --check-sync(자가 점검에 포함)가 실패한다.
 # 번호: (무엇을, 결과 제목을 알아보는 식). 리포트 제목 앞에 [번호]가 붙는다
-# 새 지도 화면(assets/shell/usn-zen.js, S39)을 쓰는 지도. 옛 막대 · ⚙ 자리를 재는 S01 · S08 · S09 · S10 · S11 · S14(⚙ 색) · S18 대신 S39 를 잰다. 한 편씩 사람의 승인을 받아 더한다
+# 새 지도 화면(assets/shell/usn-zen.js, S40)을 쓰는 지도. 옛 막대 · ⚙ 자리를 재는 S01 · S08 · S09 · S10 · S11 · S14(⚙ 색) · S18 대신 S40 를 잰다. 한 편씩 사람의 승인을 받아 더한다
 ZEN = ('exploration-map.html', 'roman-empire-map.html')
 SPEC = {
     'H01': ('홈·로딩 화면에 한글 우산노트 워드마크 0건', r'^H01'),
@@ -129,7 +129,7 @@ SPEC = {
     'S36': ('다음 추천작 카드(assets/shell/usn-next.js): 장르 색, 같은 크기의 닫기, 저절로 넘어가지 않음, 7일 숨김과 설정에서 다시 켜기', r'^S36'),
     'S37': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S37'),
     'S38': ('여러 화면(태블릿 768×1024·1024×768, 폴드 690×840, 노트북 1280×720, 와이드 1920×1080·2560×1440): 가로 넘침·자막과 단추 겹침·검은 여백·3D 시야 왜곡 0(scripts/view_qa.py)', r'^S38'),
-    'S39': ('새 지도 화면(assets/shell/usn-zen.js, 대항해시대 · 로마 제국 지도): 늘 보이는 단추 7개(탐색은 8개) · 48px, 지도는 화면 전체, 재생 중 3초 뒤 연도 · 사건명 · 자막만, UI 점유율 기본 15% · 감상 6% 이하, 학습 · 연표 · 더보기는 한 번에 하나인 바텀시트, 골드는 현재 연도와 고른 상태만', r'^S39'),
+    'S40': ('새 지도 화면(assets/shell/usn-zen.js, 대항해시대 · 로마 제국 지도): 늘 보이는 단추 7개(탐색은 8개) · 48px, 지도는 화면 전체, 재생 중 3초 뒤 연도 · 사건명 · 자막만, UI 점유율 기본 15% · 감상 6% 이하, 학습 · 연표 · 더보기는 한 번에 하나인 바텀시트, 골드는 현재 연도와 고른 상태만', r'^S40'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -794,7 +794,7 @@ def judge_page(R, pg, S):
         R.add('UX', YEL if miss else GRN, tag, 'usannote.com 워터마크 안 보임: ' + ', '.join(lab[v] for v, _ in miss) if miss else 'usannote.com 워터마크 보임', '',
               shot=(miss[0][1] if miss else views[0][1])['shot'])
     # 위쪽 조작(CLAUDE.md 3장): 접힌 ⚙ 하나 → 홈 가로 한 줄 · 지도 패널 · 명작관과 스페셜 4×2 패널
-    zen = pg.get('zen')                                         # 새 지도 화면: 위쪽 조작과 보조 옵션은 S39 가 잰다
+    zen = pg.get('zen')                                         # 새 지도 화면: 위쪽 조작과 보조 옵션은 S40 가 잰다
     nog = [] if zen else [(v, x) for v, x in views if not x['d'].get('gear')]
     if nog:
         R.add('UX', YEL, tag, '우측 상단 접힌 ⚙ 없음: ' + ', '.join(lab[v] for v, _ in nog), '처음에는 네모 ⚙ 하나만 보이고 나머지 단추는 접혀 있어야 합니다(assets/shell/usn-shell.js 의 USN_GEAR).', shot=nog[0][1]['shot'])
@@ -2560,7 +2560,7 @@ FIND_TIME = """async L => { const out = []; for (const q of L) { let best = 1e9,
 
 
 async def find_bad(p, seat=True):
-    """S24 위반 목록. 접힌 모습에서 시작하고, 끝나면 창을 닫아 둔다. seat=False: 새 지도 화면(S39). 단추가 ⋯ 안에 있어 자리는 재지 않는다"""
+    """S24 위반 목록. 접힌 모습에서 시작하고, 끝나면 창을 닫아 둔다. seat=False: 새 지도 화면(S40). 단추가 ⋯ 안에 있어 자리는 재지 않는다"""
     bad = []
     for _ in range(20 if seat else 0):                                          # 앞 검사에서 펼친 상자가 접힐 때까지
         a = await p.evaluate(FIND_JS)
@@ -2820,7 +2820,7 @@ async def note_spec(pw, args, R, base, pg, rels):
             R.add('규격', RED if bad else YEL if lost else GRN, tag, 'S22 장면 안내 글 자리가 어긋남 %d곳' % len(bad) if bad else 'S22 장면 안내 글을 확인하지 못함' if lost else 'S22 장면 안내 글이 왼쪽 위에 있음', '네 화면 × 5개국어 = %d번 확인' % n, bad + lost)
     finally:
         await b.close()
-# ────────────────────────────── 새 지도 화면 S39 ──────────────────────────────
+# ────────────────────────────── 새 지도 화면 S40 ──────────────────────────────
 # 값은 모두 사람이 정했다(2027-01-02). 점유율: 화면 위 UI 의 상자를 1px 격자에 합쳐(겹침은 한 번만) 화면 넓이로 나눈다.
 # 바탕색이 있으면 상자 전체, 글만 있으면 글줄, 단추는 누르는 자리 전체. 지도 그림 안의 지명과 핀은 작품 내용이라 세지 않는다
 ZEN_MAX = dict(basic=15, watch=6)
@@ -2893,7 +2893,7 @@ ZEN_BAD = dict(W=390, H=844, btn=[dict(n='뒤로', b=[0, 0, 30, 30], hit=True)],
 
 
 async def zen_spec(pw, args, R, base, pg):
-    """S39. 새 지도 화면. 세 화면은 한국어로 모든 상태를, 나머지 언어는 겹침과 잘림을 본다"""
+    """S40. 새 지도 화면. 세 화면은 한국어로 모든 상태를, 나머지 언어는 겹침과 잘림을 본다"""
     tag, bad, sign, find, area = '%s (%s)' % (pg['name'], pg['path']), [], [], [], []
     b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'], executable_path=args.chrome or None)
     try:
@@ -2987,13 +2987,13 @@ async def zen_spec(pw, args, R, base, pg):
             await p.close()
     finally:
         await b.close()
-    R.add('규격', RED if bad else GRN, tag, 'S39 새 지도 화면 위반 %d곳' % len(bad) if bad else 'S39 새 지도 화면 정상: 단추 7개, 세 모드, 시트 3개', ' · '.join(area), bad)
+    R.add('규격', RED if bad else GRN, tag, 'S40 새 지도 화면 위반 %d곳' % len(bad) if bad else 'S40 새 지도 화면 정상: 단추 7개, 세 모드, 시트 3개', ' · '.join(area), bad)
     R.add('규격', RED if sign else GRN, tag, 'H04 서명 고정 위반 %d건' % len(sign) if sign else 'H04 서명 고정: 자막이 1·2·3줄로 바뀌어도 이동 0px, 겹침 0', '세 화면 × 자막 길이 4가지', sign)
     put_find(R, tag, find)
 
 
 def zen_static(R, root):
-    """S39. 승인한 편에만 붙고, 두 파일을 같은 ?v= 로 함께 부르며, 숨는 시간은 hud-config.json 한 곳에 있다"""
+    """S40. 승인한 편에만 붙고, 두 파일을 같은 ?v= 로 함께 부르며, 숨는 시간은 hud-config.json 한 곳에 있다"""
     bad = []
     for f in sorted(glob.glob(os.path.join(root, '**', '*.html'), recursive=True)):
         rel = os.path.relpath(f, root).replace(os.sep, '/')
@@ -3011,7 +3011,7 @@ def zen_static(R, root):
     except Exception:
         t = None
     bad += ['assets/hud-config.json: zenHideMs 가 3000 이 아님(%s)' % t] if t != 3000 else []
-    R.add('규격', RED if bad else GRN, '사이트 전체', 'S39 새 지도 화면의 연결 위반 %d건' % len(bad) if bad else 'S39 새 지도 화면은 승인한 %d편에만 붙음' % len(ZEN), 'assets/shell/usn-zen.js · usn-zen.css', bad)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S40 새 지도 화면의 연결 위반 %d건' % len(bad) if bad else 'S40 새 지도 화면은 승인한 %d편에만 붙음' % len(ZEN), 'assets/shell/usn-zen.js · usn-zen.css', bad)
 
 
 # ────────────────────────────── 뒤로 가기 S23 ──────────────────────────────
@@ -3429,7 +3429,7 @@ async def custom_spec(pw, args, R, base, pg):
         R.add('규격', RED if v else GRN, tag, '%s %s' % (no, '%s %d건' % (no_t, len(v)) if v else ok), ' · '.join(note), v)
 # 3D 지구본 회전(S30)과 사진 저장·녹화(S31). 단추를 실제로 눌러 구도를 잡고, 저장된 파일의 화소에서 서명을 찾는다
 CAM_TX = dict(zip(LANGS, ('3D 지구본 회전', '3D Globe', '3D地球儀', '3D地球儀', '3D地球仪')))
-CAM_SET = """() => { const Z = window.USN_ZEN, m = document.querySelector(Z ? '#zen-more' : '.usn-cap'), s = m.querySelector('.usn-opts'); if (Z) Z.sheet('more'); else if (!m.classList.contains('is-open')) m.querySelector('.usn-gear-b').click();   /* S39: 같은 줄이 ⋯ 더보기 시트 안에 있다 */
+CAM_SET = """() => { const Z = window.USN_ZEN, m = document.querySelector(Z ? '#zen-more' : '.usn-cap'), s = m.querySelector('.usn-opts'); if (Z) Z.sheet('more'); else if (!m.classList.contains('is-open')) m.querySelector('.usn-gear-b').click();   /* S40: 같은 줄이 ⋯ 더보기 시트 안에 있다 */
   const wide = e => { const r = document.createRange(); r.selectNodeContents(e); const a = r.getBoundingClientRect(), q = e.closest('button,.usn-row').getBoundingClientRect(); return a.width > 0 && (a.left < q.left - .5 || a.right > q.right + .5); };
   const b = [...s.querySelectorAll('b,small,span')].filter(e => e.textContent.trim() && e.getClientRects().length && wide(e)), r = (Z ? m : m.querySelector('.usn-gear-p')).getBoundingClientRect();
   return { sw: [...s.querySelectorAll('.usn-row:not([hidden]) .usn-sw')].map(e => e.getAttribute('aria-label')), shoot: [...s.querySelectorAll('.usn-shoot button')].filter(e => e.getClientRects().length).length, cut: b.map(e => e.textContent.trim().slice(0, 20)), out: r.width > 0 && (r.left < -.5 || r.right > innerWidth + .5 || r.bottom > innerHeight + .5) }; }"""
@@ -3645,7 +3645,7 @@ async def run_browser(R, args, base, pages):
                         break
                     except Exception as e:                       # 확인하지 못한 것도 막는다: 푸시 전 차단 검사
                         T = Report()
-                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S39 새 지도 화면을 확인하지 못함(2회)' if pg.get('zen') else 'S09 하단 재생 바를 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S40 새 지도 화면을 확인하지 못함(2회)' if pg.get('zen') else 'S09 하단 재생 바를 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
                 R.rows += T.rows
                 print('  하단 바 %s' % pg['path'], flush=True)
 
@@ -5517,7 +5517,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H09 화면': r'메인.*\[H09\].*한국어: 막대 bad-map: 색 #123456 ≠ #56779B.*한국어: 이름 잘림 "아주 긴 작품 이름" \d+px.*한국어: 눈금 500', 'H09 범위': r'메인.*\[H09\].*한국어: 범위 단추 높이 30px < 40px.*한국어: 범위 단추에 색 점이나 ▾ 가 없음.*한국어: 범위 항목 "통합" 높이 20px.*한국어: 범위 목록: 바깥 누르기 뒤에도 닫히지 않음', 'H09 자료': r'사이트 전체\|\[H09\].*bad-map: 기간을 찾지 못함',
             'H10': r'메인.*\[H10\].*badround 13px.*\.card\.acc 0px ≠ 12px',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S39': r'사이트 전체\|\[S39\] 새 지도 화면의 연결 위반.*bad-map\.html: 승인하지 않은 편에.*exploration-map\.html: 파일 없음.*zenHideMs 가 3000 이 아님', 'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
+            'S40': r'사이트 전체\|\[S40\] 새 지도 화면의 연결 위반.*bad-map\.html: 승인하지 않은 편에.*exploration-map\.html: 파일 없음.*zenHideMs 가 3000 이 아님', 'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
             'S27': r'\[S27\] 바로 재생되지 않는 추천 영화 3건.*lost: 재생할 영상 ID 가 없음.*검색 결과로 나가는 링크.*없는 이름 gone', 'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 1열 고정 위반', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'\[S25\] 화면의 서명 글씨가.*relics/index\.html 390×844: 글씨 색 rgb\(243, 227, 184\)', 'S28 화면': r'\[S28\].*화면\).*relics/index\.html 1440×900: 글자 "usannote\.com" #wm', 'S28 코드': r'\[S28\].*파일\).*relics/index\.html:\d+ 왼쪽 아래 자리 #wm', 'S28 따로 그림': r'\[S28\].*crusades-3d\.html:\d+ 서명을 따로 그림', 'S28 PDF': r'\[S28\].*old\.pdf: 왼쪽 아래 글자 표시 · 1쪽|\[S28\] 확인하지 못한 출력물.*old\.pdf', 'S28 공유 그림': r'\[S28\].*assets/og/old\.jpg: 왼쪽 아래에 옛 글자 표시', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S30': r'규격\|red\|나쁜 지도.*\[S30\] 3D 지구본 회전 스위치가 없음', 'S31': r'규격\|red\|나쁜 지도.*\[S31\] 사진 저장·녹화가 없음', 'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S26': r'메인.*\[S26\].*× 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
@@ -5537,7 +5537,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     if any(voice_judge([ok_q], [ok_c])) or not voice_judge([dict(ok_q, cap=False)], [ok_c])[2] or not all(voice_judge([dict(ok_q, late=.6, box=[7, 337, 383, 442], cover=26.3)], [dict(ok_c, st=[0, 4, 0], fade=0)])):
         miss.append('S20·S21·A04 판정')
     if len(zen_judge(ZEN_BAD)) != 11:
-        miss.append('S39 판정 %s' % zen_judge(ZEN_BAD))
+        miss.append('S40 판정 %s' % zen_judge(ZEN_BAD))
     cell = lambda n, *r: dict(n=n, r=list(r), i=[(r[0] + r[2]) / 2 - 8, (r[1] + r[3]) / 2 - 8, (r[0] + r[2]) / 2 + 8, (r[1] + r[3]) / 2 + 8], hit=4, mid=True)
     r5 = lambda y=10, **k: dict(dict(W=390, head=[0, 0, 390, 68], plate=[12, y, 378, y + 48], brand=[], cells=[cell(n, 13 + 72.8 * i, y + 1, 85.8 + 72.8 * i, y + 47) for i, n in enumerate(('단어장', '멍 때리기', '언어', '⚙', '×'))]), **k)
     old22 = r5(plate=[286, 12, 378, 68], cells=[cell('단어장', 287, 13, 313.5, 39.5), cell('멍 때리기', 287, 40.5, 313.5, 67), cell('언어', 314.5, 40.5, 341, 67), cell('⚙', 312, 12, 342, 42), cell('×', 342, 13, 377, 67)])
