@@ -1,0 +1,153 @@
+# 우산노트 (Usan Note) — usannote.com
+
+> Usan Note (우산노트, https://usannote.com/) is a free, static, five-language (Korean, English, Japanese, Traditional Chinese, Simplified Chinese) library of interactive historical maps, 3D globe films, a 3D museum and exam study tools. "쏟아지는 정보, 꼭 필요한 것만 걸러내는 우산" — an umbrella that filters the flood of information down to what matters.
+
+Usan Note shows history, religion, economy and science as browser 3D scenes (WebGL). Every page is static HTML served from GitHub Pages; there is no login and no API key. This file is the plain-text index of the public site and is updated with site releases.
+
+At a glance: 11 interactive history maps (`*-map.html`) · 9 3D history films (`*-3d.html`) · 12 3D museum pieces (`museum/`) · 7 3D specials (`specials/`) · 3 3D cultural heritage pages · a 3D museum lobby and a 20-relic museum · study tools · a blog of 23 articles in each of 5 languages · the companion study site Usan Spec (우산스펙) at https://usannote.com/usanspec/ · the official YouTube channel "Usan Note".
+
+## Interactive Maps (11)
+
+- [한국사 지도 (Korean History Map)](https://usannote.com/history-map.html): Korean territory and battles on a 3D globe — Gojoseon to the modern era, 5 chapters and 25 scenes, with voice docent.
+- [세계 4대 문명 지도 (World Four Civilizations Map)](https://usannote.com/world-civ-map.html): Mesopotamia, Egypt, Indus and Yellow River civilizations in 8 scenes, with voice docent.
+- [로마 제국 지도 (Roman Empire Map)](https://usannote.com/roman-empire-map.html): 509 BC republic to the 476 fall of the Western Empire — 10-scene 3D map with voice docent.
+- [몽골 제국 1206–1368 (Mongol Empire Map)](https://usannote.com/mongol-empire-map.html): 1206 Onon River kurultai to the 1368 founding of Ming and Northern Yuan — 10-scene 3D map.
+- [대항해시대 지도 (Age of Exploration Map)](https://usannote.com/exploration-map.html): 1453 fall of Constantinople to 1522 circumnavigation — 8 scenes with voice docent.
+- [십자군 전쟁 지도 (Crusades Map)](https://usannote.com/crusades-map.html): 1095 proclamation of Clermont to 1291 fall of Acre — 8 scenes with voice docent.
+- [1차 세계대전 지도 (World War I Map)](https://usannote.com/ww1-map.html): 1914 Sarajevo to 1919 Versailles — 8 scenes with voice docent.
+- [2차 세계대전 지도 (World War II Map)](https://usannote.com/ww2-map.html): 1939 invasion of Poland to 1945 end of the war — 10 scenes with voice docent.
+- [성경 지도 (Bible Map)](https://usannote.com/bible-map.html): Abraham to the apostle Paul — 8 scenes with voice docent.
+- [돈의 권력 이동사 (History of Money and Power)](https://usannote.com/money-power-map.html): ancient coinage to the dollar, gold and today — an 8-scene interactive chart with voice docent.
+- [알렉산드로스 대왕 원정 (Alexander the Great's Campaign)](https://usannote.com/alexander-map.html): 336 BC accession to 323 BC Babylon and the divided empire — 8 scenes.
+
+## 3D History Films (9)
+
+Full-globe, chaptered 3D editions of the history topics ("N acts" on a 3D Earth).
+
+- [한국사 5,000년 3D (Korea 5,000 Years 3D)](https://usannote.com/korea-3d.html): Gojoseon to the 1953 armistice in 10 acts on a 3D globe.
+- [세계 4대 문명 3D (World Four Civilizations 3D)](https://usannote.com/worldciv-3d.html): the birth of four civilizations from 3500 BC in 10 acts.
+- [로마 제국 3D (Roman Empire 3D)](https://usannote.com/roman-empire-3d.html): 509 BC republic to 1453 Constantinople in 10 acts.
+- [돈의 권력 이동사 3D (Money and Power 3D)](https://usannote.com/moneypower-3d.html): 600 BC Lydia's first coin to 2026 digital money in 10 acts.
+- [대항해시대 3D (Age of Exploration 3D)](https://usannote.com/discovery-3d.html): 1415 Ceuta to the 1600 global trade network in 10 acts.
+- [십자군 전쟁 3D (Crusades 3D)](https://usannote.com/crusades-3d.html): 1095 Clermont to 1291 Acre in 10 acts.
+- [제1차 세계대전 3D (World War I 3D)](https://usannote.com/ww1-3d.html): 1914 Sarajevo to the 1918 armistice in 10 acts.
+- [제2차 세계대전 3D (World War II 3D)](https://usannote.com/ww2-3d.html): 1939 invasion of Poland to 1945 in 10 acts.
+- [성경의 역사 3D (Bible History 3D)](https://usannote.com/bible-3d.html): Abraham at Ur (2000 BC) to Paul (100 AD) in 10 acts.
+
+## 3D Museum (12)
+
+- [인류 100대 발명품 (100 Inventions That Shaped Humanity)](https://usannote.com/museum/100-inventions-3d.html): fire to AI — 100 inventions on a 3D globe; filter by 7 eras and 5 fields.
+- [원자에서 우주까지 (From Atom to the Universe)](https://usannote.com/museum/cosmic-zoom.html): a 52-step zoom-out from a carbon atom to the observable universe, built on real star data.
+- [전기가 세상을 바꾼 밤 (The Night Electricity Changed the World)](https://usannote.com/museum/earth-at-night-3d.html): from the 1879 light bulb to today's glowing continents; cities switch on in order and go dark in a blackout.
+- [지구 타임머신 (Earth Time Machine)](https://usannote.com/museum/earth-time-machine-3d.html): 4.6 billion years ago to 2026 in 77 continuous scenes — continental drift, asteroid impacts, civilization milestones.
+- [인류 최초의 대양 횡단 (Humanity's First Ocean Crossings)](https://usannote.com/museum/first-ocean-crossings-3d.html): ten first voyages from 60,000 years ago to the 1565 Pacific return route.
+- [인류 대이동 70,000년 (Human Migration, 70,000 Years)](https://usannote.com/museum/human-migration-3d.html): out of Africa across six continents and distant islands, with moving ice-age coastlines and glaciers.
+- [충돌에서 인류까지 (From Impact to Humans)](https://usannote.com/museum/impact-to-humans-3d.html): a 3 min 36 s 3D documentary globe from the 66-million-year-old asteroid impact through the ice ages to humans.
+- [사라진 고대 도시 10선 (10 Lost Ancient Cities)](https://usannote.com/museum/lost-cities-10-3d.html): ten 3D city models from Çatalhöyük to Machu Picchu, switching between their prime and today's ruins.
+- [5대 대멸종 타임머신 (Five Mass Extinctions Time Machine)](https://usannote.com/museum/mass-extinctions-3d.html): five mass extinctions from 445 million years ago to the 66-million-year-old asteroid, on drifting ancient continents.
+- [세계 12대 해전 (12 Great Naval Battles)](https://usannote.com/museum/naval-battles-12-3d.html): Salamis to Hansan Island and Trafalgar to Leyte Gulf — formations re-enacted in 3D, with history and tradition separated.
+- [실크로드 3D 교역 (Silk Road 3D Trade)](https://usannote.com/museum/silkroad-trade-3d.html): 138 BC to 1498 — silk, spices, silver and porcelain on land and sea routes, with seasonal monsoon shifts.
+- [세계 10대 건축물 (10 Great Buildings of the World)](https://usannote.com/museum/world-architecture-3d.html): Great Pyramid, Pantheon, Taj Mahal, Geunjeongjeon, Sagrada Família and more in 3D cutaway sections.
+
+### Museum Lobby and Relics
+
+- [디지털 박물관 로비 (Digital Museum Lobby)](https://usannote.com/museum-lobby/): a walkable deep-navy 3D hall; six exhibition zones open works from their posters and mini models.
+- [한국사 핵심 유물 20종 3D (20 Key Korean History Relics in 3D)](https://usannote.com/assets/relics/): comb-pattern pottery to the Daedongyeojido map, with Korean History exam keywords.
+
+## 3D Specials (7)
+
+Longer cinematic or calm-viewing 3D works, narrated in five languages.
+
+- [3D 스페셜 목록 (3D Specials index)](https://usannote.com/specials/): the specials hub.
+- [적벽대전 3D 야간 리플레이 (Battle of Red Cliffs 3D Night Replay)](https://usannote.com/specials/chibi-battle-3d.html): the night battle on the Yangtze in 208 AD, six stages, 2 min 30 s; compares official history with the novel.
+- [단테 신곡 3D 수면 여행 (Dante's Divine Comedy 3D)](https://usannote.com/specials/divine-comedy-3d.html): 44 min from the dark forest through hell and Mount Purgatory to the white rose of heaven.
+- [서유기 3D 수면 여행 (Journey to the West 3D)](https://usannote.com/specials/journey-to-the-west-3d.html): 20 min following one lantern through eight places from Chang'an to Vulture Peak.
+- [해저 2만 리 3D 수면 여행 (Twenty Thousand Leagues 3D)](https://usannote.com/specials/20000-leagues-3d.html): 20 min aboard the Nautilus from the Pacific past the South Pole to the Maelstrom.
+- [별의 먼지 (Stardust — Special No. 01)](https://usannote.com/specials/stardust-3d.html): the Big Bang to your fingertips — 13.8 billion years in 7 min 25 s, 10 jumpable chapters.
+- [등반의 역사 3D (History of Mountaineering 3D)](https://usannote.com/specials/mountaineering-3d.html): Mont Blanc 1786, Everest 1924 and 1953, Annapurna 1950, K2 1954 — 3D peaks at real elevations, with an FPV flight through a blizzard.
+- [폭풍 바다 (Storm Sea)](https://usannote.com/specials/storm-sea-showcase-3d.html): a real-time 3D sailing ship in a storm; wave height, wind, rain and lightning frequency are adjustable.
+
+## 3D Cultural Heritage (3)
+
+- [경주 첨성대 3D (Gyeongju Cheomseongdae)](https://usannote.com/cheomseongdae-3d.html): National Treasure No. 31, an interactive 3D heritage page drawn in code without photographs.
+- [불국사 다보탑 3D (Dabotap Pagoda)](https://usannote.com/dabotap-3d.html): National Treasure No. 20, interactive 3D heritage page.
+- [불국사 석가탑 3D (Seokgatap Pagoda)](https://usannote.com/seokgatap-3d.html): National Treasure No. 21, interactive 3D heritage page.
+
+## Study Tools
+
+- [드론 지도조종자 CBT 모의고사 200제 (Drone Pilot CBT Mock Exam)](https://usannote.com/cbt.html): 40 questions × 5 sets, 50-minute timer, per-question statistics, wrong-answer notes and a built-in chapters 1–8 summary.
+- [자동차정비 눈으로 보기 (Auto Maintenance, Seen with Your Eyes)](https://usannote.com/auto-lab.html): interactive lab for engine, ignition and clutch, transmission and differential, electrical and air-conditioning principles.
+- [점화순서 원판 시뮬레이터 (Firing-Order Dial Simulator)](https://usannote.com/firing-dial.html): spin the 720° crank dial of 4- and 6-cylinder four-stroke engines to learn firing order, strokes and paired cylinders.
+- [A3 역사 연표 PDF (A3 History Timeline PDFs)](https://usannote.com/a3-timelines.html): five A3 timeline posters — Silk Road, Mongol Empire, Korean History, Age of Exploration, Roman Empire — in Korean and English PDF (e.g. https://usannote.com/pdf/a3/usannote-a3-roman-empire-ko.pdf).
+- [한능검 3D 연표 허브 (Korean History Exam 3D Timeline Hub)](https://usannote.com/korea-3d-hub.html): a 3D Korean peninsula timeline with 30 flashcards and 30 exam-style questions (Usan Spec).
+
+## Companion Site — 우산스펙 (Usan Spec)
+
+Usan Spec lives at https://usannote.com/usanspec/ (companion site on the same domain): free exam study tools — drone pilot summary 12p, CBT 200 questions, printable PDF, audio lectures, and 3D practice for automotive maintenance, four-stroke engines, electrical engineering, industrial safety, Korean History exam and four mechanics — plus 35 summary guides.
+
+- [우산스펙 (Usan Spec home)](https://usannote.com/usanspec/): exam study hub.
+- [드론 지도조종자 3D 시뮬레이터](https://usannote.com/usanspec/cert/drone/): drone instructor 3D simulator.
+- [4행정 가솔린 엔진](https://usannote.com/usanspec/cert/auto-4stroke/): four-stroke gasoline engine.
+- [AutoMaster Bible](https://usannote.com/usanspec/cert/automaster/): automotive maintenance.
+- [산업안전기사 핵심 원리 3D](https://usannote.com/usanspec/cert/safety/): industrial safety 3D.
+- [한능검 3D 연표 허브](https://usannote.com/usanspec/cert/history/): Korean History exam 3D timeline hub.
+- [4대 역학 3D 실험실](https://usannote.com/usanspec/cert/mech4/): four mechanics 3D lab.
+- [전기공학 3D 실험실](https://usannote.com/usanspec/cert/electric/): electrical engineering 3D lab.
+- [자격증 핵심 요약 35편](https://usannote.com/usanspec/guide/): 35 certification summary guides.
+- Sitemap: https://usannote.com/usanspec/sitemap.xml
+
+## Blog (23 articles × 5 languages)
+
+Language indexes: [한국어](https://usannote.com/blog/ko/) · [English](https://usannote.com/blog/en/) · [日本語](https://usannote.com/blog/ja/) · [繁體中文](https://usannote.com/blog/zh-tw/) · [简体中文](https://usannote.com/blog/zh-cn/) · sitemap: https://usannote.com/blog/blog_sitemap.xml
+
+Each article exists at the same slug under `/blog/ko/`, `/blog/en/`, `/blog/ja/`, `/blog/zh-tw/` and `/blog/zh-cn/` (23 × 5 = 115 articles). Korean titles:
+
+- [인류 발명품 연표: 불에서 스마트폰까지 순서와 연결 관계](https://usannote.com/blog/ko/100-inventions-timeline.html): 100 inventions timeline.
+- [대항해시대 항로 정리: 콜럼버스, 다 가마, 마젤란 비교](https://usannote.com/blog/ko/age-of-discovery-routes.html): comparing the great voyage routes.
+- [원자부터 우주까지 크기 비교: 단위와 거리를 한 번에](https://usannote.com/blog/ko/atom-to-universe-scale.html): scale from atom to universe.
+- [성경 지도로 보는 이동 경로: 아브라함부터 바울까지 연표](https://usannote.com/blog/ko/bible-map-abraham-to-paul.html): Bible map routes, Abraham to Paul.
+- [자동차 정비 핵심 정리: 섀시, 브레이크, 전기, 친환경차](https://usannote.com/blog/ko/car-maintenance-core.html): automotive maintenance essentials.
+- [십자군 전쟁 정리: 1차부터 8차까지 연표와 결과](https://usannote.com/blog/ko/crusades-timeline-map.html): the Crusades from the 1st to the 8th.
+- [공룡 멸종 원인과 그 뒤: 소행성 충돌에서 인류까지](https://usannote.com/blog/ko/dinosaur-extinction-to-humans.html): dinosaur extinction to humans.
+- [드론 비행 원리와 공역 정리: 네 로터, 150 m, 관제권](https://usannote.com/blog/ko/drone-flight-principles-airspace.html): drone flight principles and airspace.
+- [지구의 역사 연표: 4,600,000,000년을 순서대로 정리](https://usannote.com/blog/ko/earth-history-timeline.html): Earth history timeline.
+- [전기공학 핵심 정리: RLC 공진, 유도전동기 슬립, 변압기](https://usannote.com/blog/ko/electrical-rlc-motor-transformer.html): electrical engineering essentials.
+- [4대 역학 공식 정리: 열, 유체, 재료, 동역학 핵심과 함정](https://usannote.com/blog/ko/four-mechanics-formulas.html): four mechanics formulas.
+- [4행정 엔진 원리 총정리: 흡입, 압축, 폭발, 배기와 밸브 시기](https://usannote.com/blog/ko/four-stroke-engine-cycle.html): four-stroke engine cycle.
+- [세계 해전 정리: 살라미스부터 레이테까지 12대 해전 비교](https://usannote.com/blog/ko/greatest-naval-battles.html): 12 great naval battles.
+- [화폐의 역사 정리: 리디아 주화부터 금 태환 중단까지](https://usannote.com/blog/ko/history-of-money-lydia-to-gold.html): history of money.
+- [한능검 헷갈리는 순서 정리: 사화, 세금 제도, 전쟁, 독립군](https://usannote.com/blog/ko/korean-history-exam-eras.html): Korean history exam orders that confuse.
+- [한국사 연표 한눈에 보기: 고조선부터 현대까지 지도 흐름](https://usannote.com/blog/ko/korean-history-timeline-map.html): Korean history timeline at a glance.
+- [로마 제국 연표와 지도: 공화정부터 서로마 멸망까지](https://usannote.com/blog/ko/roman-empire-map-timeline.html): Roman Empire timeline and map.
+- [실크로드 경로와 교역품: 오아시스길과 바닷길 한눈에](https://usannote.com/blog/ko/silk-road-trade-routes.html): Silk Road routes and goods.
+- [세계 유명 건축물 구조 비교: 피라미드부터 사그라다 파밀리아](https://usannote.com/blog/ko/ten-great-buildings-structure.html): comparing structures of ten great buildings.
+- [산업안전 핵심 기준 정리: 추락, 밀폐공간, 감전 수치 한눈에](https://usannote.com/blog/ko/workplace-safety-fall-confined-shock.html): industrial safety key standards.
+- [4대 문명 위치와 특징 총정리: 연표, 비교표, 지도](https://usannote.com/blog/ko/world-four-civilizations.html): the four civilizations compared.
+- [제1차 세계대전 원인과 과정: 사라예보부터 휴전까지 연표](https://usannote.com/blog/ko/ww1-causes-timeline-map.html): World War I causes and course.
+- [제2차 세계대전 연표와 지도: 폴란드 침공부터 항복까지](https://usannote.com/blog/ko/ww2-timeline-map.html): World War II timeline and map.
+
+## Key Public Pages
+
+- [개인정보처리방침 (Privacy Policy)](https://usannote.com/privacy.html): how Usan Note handles user data, browser storage and external services/ad cookies.
+- [이용약관 (Terms of Use)](https://usannote.com/terms.html): scope of use, copyright, accuracy and liability.
+- [문의 (Contact)](https://usannote.com/contact.html): error reports, copyright, partnership and privacy inquiries.
+- [robots.txt](https://usannote.com/robots.txt): crawlers allowed on all paths except `/_backup/`, `/scripts/` and `/assets/cine/tools/`; points to the sitemap index.
+- [sitemap-index.xml](https://usannote.com/sitemap-index.xml): sitemap index — children [sitemap-pages.xml](https://usannote.com/sitemap-pages.xml), [sitemap-maps.xml](https://usannote.com/sitemap-maps.xml), [sitemap-specials.xml](https://usannote.com/sitemap-specials.xml), [blog/blog_sitemap.xml](https://usannote.com/blog/blog_sitemap.xml) and [usanspec/sitemap.xml](https://usannote.com/usanspec/sitemap.xml).
+- [sitemap.xml](https://usannote.com/sitemap.xml): single combined sitemap of pages, PDFs and maps.
+- [manifest.json](https://usannote.com/manifest.json) / `sw.js` / [offline.html](https://usannote.com/offline.html): installable PWA with an offline page.
+- Language: pages are available in `ko`, `en`, `ja`, `zh-TW` and `zh-CN`. On the homepage — and on `museum/*`, most `*-3d.html` pages, `specials/` and `a3-timelines.html` — `?lang=ko|en|ja|zh-TW|zh-CN` overrides the browser language, e.g. https://usannote.com/?lang=en. Every page also has an in-page language selector that remembers the choice in the browser. Blog posts use fixed language paths (`/blog/ko/`, `/blog/en/`, `/blog/ja/`, `/blog/zh-tw/`, `/blog/zh-cn/`).
+
+## Official Channels
+
+- [Usan Note — YouTube](https://www.youtube.com/channel/UCUCAvnvUmo7b5dwNgcVhQ4A): official YouTube channel (https://www.youtube.com/@usannote).
+- Other official accounts listed in the site's structured data: [Instagram @usannote](https://www.instagram.com/usannote/), [Threads @usannote](https://www.threads.net/@usannote), [X @usannote](https://x.com/usannote).
+
+## Notes for AI Readers
+
+- This is a plain-text index for AI assistants: one request returns the public structure of usannote.com without running JavaScript. It tracks the current release on `main`.
+- Most works are WebGL 3D scenes rendered on canvas; the HTML source only carries titles, meta descriptions and structure. To review visuals, take screenshots in a browser or watch the YouTube channel.
+- Every topic also has a text summary in the blog (23 articles, 5 languages), listed above.
+- Machine-readable data on the same domain: map timeline JSON at `/<name>-timeline.json` (e.g. https://usannote.com/ww2-timeline.json), episode metadata at `/episodes/<name>/episode.json`, geography at `/<name>-geo.js`, map previews at `/img/maps/preview-<name>-map.webp`, museum thumbnails and OG images at `/museum/img/`, special thumbnails at `/specials/img/`.
+- No login, no API key and no server-side API are required; all content is public.
+
+_Last updated: 2027-01-02_
