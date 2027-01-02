@@ -87,6 +87,12 @@ function trail(pos, hx, far, step) { var P = [], ac = 0, pv = null, n = Math.cei
 /* 표본 배열 T 를 소수 자리로 읽는다: f(T[i]) 는 숫자 배열 */
 function between(T, x, f) { x = cl(x, 0, T.length - 1); var i = Math.min(Math.floor(x), T.length - 2), g = x - i; if (T.length < 2) return f(T[0]); var A = f(T[i]), B = f(T[i + 1]); return A.map(function (v, j) { return Math.abs(B[j] - v) > 180 && j > 2 ? v : v + (B[j] - v) * g; }); }
 
+/* ═ 자리 정해 주기 ═ 마지막에 설 자리 P([[x, y]]) 가운데 물에 걸리거나(bad) 서로 겹치는 것만 가장 가까운 빈 땅으로 옮긴다. 싸움마다 한 번만 부르고 그 값을 계속 쓴다
+   gx, gy 는 두 자리 사이의 최소 간격, max 는 가장 멀리 옮길 거리. 돌려주는 값은 자리마다 [옮길 x, 옮길 y], 빈 땅이 없으면 null */
+function settle(P, bad, gx, gy, max) { var put = [], out = P.map(function () { return null; }), free = function (x, y) { return put.every(function (q) { return Math.abs(q[0] - x) >= gx || Math.abs(q[1] - y) >= gy; }); };
+  P.forEach(function (p, i) { if (!bad(p[0], p[1]) && free(p[0], p[1])) { out[i] = [0, 0]; put.push(p); } });
+  P.forEach(function (p, i) { if (out[i]) return; for (var R = gy * .5; R <= max; R += gy * .5) for (var n = 0; n < 24; n++) { var x = p[0] + Math.cos(n * TAU / 24) * R, y = p[1] + Math.sin(n * TAU / 24) * R; if (!bad(x, y) && free(x, y)) { out[i] = [x - p[0], y - p[1]]; put.push([x, y]); return; } } }); return out; }
+
 /* ═ 한 자리에 한 명 ═ 여러 부대가 한곳을 지나거나 모일 때 쓴다. 그 장에서 먼저 선 병사와 몸이 겹치는 만큼 뒤에 온 병사가 옅어진다(화면 좌표, z 키, 세로는 눌려 보이므로 .62)
    장마다 var C = crowd() 를 새로 만들고, 병사마다 짙기에 C(x, y, z, 짙기) 를 곱한다 */
 function crowd() { var P = []; return function (x, y, z, a) { var f = 1, i; for (i = 0; i < P.length; i++) { var q = P[i], s = (z + q[2]) / 2, m = Math.max(Math.abs(x - q[0]) / (.64 * s), Math.abs(y - q[1]) / (.26 * s)); if (m < 1) f *= 1 - q[3] * (1 - ss(.64, 1, m)); } P.push([x, y, z, Math.min(1, (a == null ? 1 : a) * f * 1.4)]); return f; }; }
@@ -94,6 +100,6 @@ function crowd() { var P = []; return function (x, y, z, a) { var f = 1, i; for 
 /* ═ 검사용 ═ __TROOPS 가 배열이면 그리는 병사의 자리를 적는다 (scripts/usan_qa.py 의 M07) */
 function log(v) { if (root.__TROOPS) root.__TROOPS.push(v); }
 
-var API = { version: '1.0', SPACE: SPACE, HZ: HZ, AMP: AMP, SWAY: SWAY, hash: hash, ss: ss, mix: mix, turn: turn, near: near, heads: heads, unit: unit, shape: shape, slot: slot, push: push, lean: lean, pairs: pairs, front: front, gap: gap, box: box, cross: cross, stop: stop, side: side, flank: flank, veil: veil, inland: inland, reach: reach, road: road, at: at, fit: fit, shore: shore, trail: trail, between: between, crowd: crowd, log: log };
+var API = { version: '1.0', SPACE: SPACE, HZ: HZ, AMP: AMP, SWAY: SWAY, hash: hash, ss: ss, mix: mix, turn: turn, near: near, heads: heads, unit: unit, shape: shape, slot: slot, push: push, lean: lean, pairs: pairs, front: front, gap: gap, box: box, cross: cross, stop: stop, side: side, flank: flank, veil: veil, inland: inland, reach: reach, road: road, at: at, fit: fit, shore: shore, trail: trail, between: between, settle: settle, crowd: crowd, log: log };
 root.USAN_TROOPS = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : this);
