@@ -63,7 +63,7 @@ Usan Spec lives at https://usannote.com/usanspec/ (the real address: a path on t
 Each work has one permanent ID: its file name without `.html`. The same ID is used in the site's own data files, so cite a work by ID and URL.
 
 - **Screen**: languages the page itself is published in. `5` = ko, en, ja, zh-TW, zh-CN.
-- **?lang=**: `yes` = adding `?lang=ko|en|ja|zh-TW|zh-CN` to the URL opens the page in that language. `no` = the page ignores it.
+- **?lang=**: `yes` = adding `?lang=ko|en|ja|zh-tw|zh-cn` to the URL opens the page in that language. Write the code in lowercase; some works do not read `zh-TW` or `zh-CN`. `no` = the page stays in Korean.
 - **Voice**: languages with a finished narration recording. `–` = none found as a separate audio file; the work is silent, or its sound is built into the page.
 - **Status**: `public`, or `unlisted` = reachable by URL but marked noindex, so not part of the public catalogue.
 - **Credits**: number of source and licence credits the work publishes (data, papers, software, fonts). `0` = the work publishes no list. The credits themselves are in llms-full.txt.
@@ -87,7 +87,7 @@ Each article exists at the same slug under `/blog/ko/`, `/blog/en/`, `/blog/ja/`
 - [sitemap-index.xml](https://usannote.com/sitemap-index.xml): sitemap index — children [sitemap-pages.xml](https://usannote.com/sitemap-pages.xml), [sitemap-maps.xml](https://usannote.com/sitemap-maps.xml), [sitemap-specials.xml](https://usannote.com/sitemap-specials.xml), [blog/blog_sitemap.xml](https://usannote.com/blog/blog_sitemap.xml) and [usanspec/sitemap.xml](https://usannote.com/usanspec/sitemap.xml).
 - [sitemap.xml](https://usannote.com/sitemap.xml): single combined sitemap of pages, PDFs and maps.
 - [manifest.json](https://usannote.com/manifest.json) / `sw.js` / [offline.html](https://usannote.com/offline.html): installable PWA with an offline page.
-- Language: the homepage also accepts `?lang=ko|en|ja|zh-TW|zh-CN`, e.g. https://usannote.com/?lang=en. Blog posts use fixed language paths instead.
+- Language: the homepage also accepts `?lang=ko|en|ja|zh-tw|zh-cn`, e.g. https://usannote.com/?lang=en. Blog posts use fixed language paths instead.
 
 ## Official Channels
 

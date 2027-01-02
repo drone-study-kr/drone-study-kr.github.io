@@ -1,5 +1,5 @@
 {
-  "_": "llms.txt 와 llms-full.txt 에 쓰는 영어 이름(en)과 한 줄 소개(about). 나머지(주소·언어·공개 여부·출처·장면)는 scripts/build_llms.py 가 작품에서 읽는다. 새 작품은 적지 않아도 실리고(작품의 이름과 소개 글을 그대로 쓴다), 영어 소개를 다듬고 싶을 때만 works 에 한 줄 더한다. 우주·지질 규모의 수는 풀어 쓴다(T01)",
+  "_": "llms.txt 와 llms-full.txt 에 쓰는 영어 이름(en)과 한 줄 소개(about). 나머지(주소·언어·공개 여부·출처·장면)는 scripts/build_llms.py 가 작품에서 읽는다. 새 작품은 적지 않아도 실리고(작품의 이름과 소개 글을 그대로 쓴다), 영어 소개를 다듬고 싶을 때만 works 에 한 줄 더한다. lang 은 언어 처리가 남다른 쪽만 브라우저로 열어 보고 적는다(all = ?lang= 으로 5개국어, ko = 본문이 한국어뿐). 우주·지질 규모의 수는 풀어 쓴다(T01)",
   "works": {
     "history-map": {"en": "Korean History Map", "about": "Korean territory and battles on a 3D globe — Gojoseon to the modern era, 5 chapters and 25 scenes, with voice docent."},
     "world-civ-map": {"en": "World Four Civilizations Map", "about": "Mesopotamia, Egypt, Indus and Yellow River civilizations in 8 scenes, with voice docent."},
@@ -46,11 +46,11 @@
   },
   "pages": {
     "museum-lobby": {"page": "museum-lobby/index.html", "type": "space", "ko": "디지털 박물관 로비", "en": "Digital Museum Lobby", "about": "a walkable deep-navy 3D hall; six exhibition zones open works from their posters and mini models."},
-    "relics": {"page": "assets/relics/index.html", "type": "space", "ko": "한국사 핵심 유물 20종 3D", "en": "20 Key Korean History Relics in 3D", "about": "comb-pattern pottery to the Daedongyeojido map, with Korean History exam keywords."},
+    "relics": {"lang": "all", "page": "assets/relics/index.html", "type": "space", "ko": "한국사 핵심 유물 20종 3D", "en": "20 Key Korean History Relics in 3D", "about": "comb-pattern pottery to the Daedongyeojido map, with Korean History exam keywords."},
     "cbt": {"page": "cbt.html", "type": "tool", "ko": "드론 지도조종자 CBT 모의고사 200제", "en": "Drone Pilot CBT Mock Exam", "about": "40 questions × 5 sets, 50-minute timer, per-question statistics, wrong-answer notes and a built-in chapters 1–8 summary."},
     "auto-lab": {"page": "auto-lab.html", "type": "tool", "ko": "자동차정비 눈으로 보기", "en": "Auto Maintenance, Seen with Your Eyes", "about": "interactive lab for engine, ignition and clutch, transmission and differential, electrical and air-conditioning principles."},
     "firing-dial": {"page": "firing-dial.html", "type": "tool", "ko": "점화순서 원판 시뮬레이터", "en": "Firing-Order Dial Simulator", "about": "spin the 720° crank dial of 4- and 6-cylinder four-stroke engines to learn firing order, strokes and paired cylinders."},
     "a3-timelines": {"page": "a3-timelines.html", "type": "tool", "ko": "A3 역사 연표 PDF", "en": "A3 History Timeline PDFs", "about": "five A3 timeline posters — Silk Road, Mongol Empire, Korean History, Age of Exploration, Roman Empire — in Korean and English PDF (e.g. https://usannote.com/pdf/a3/usannote-a3-roman-empire-ko.pdf)."},
-    "korea-3d-hub": {"page": "korea-3d-hub.html", "type": "tool", "ko": "한능검 3D 연표 허브", "en": "Korean History Exam 3D Timeline Hub", "about": "a 3D Korean peninsula timeline with 30 flashcards and 30 exam-style questions."}
+    "korea-3d-hub": {"lang": "ko", "page": "korea-3d-hub.html", "type": "tool", "ko": "한능검 3D 연표 허브", "en": "Korean History Exam 3D Timeline Hub", "about": "a 3D Korean peninsula timeline with 30 flashcards and 30 exam-style questions."}
   }
 }

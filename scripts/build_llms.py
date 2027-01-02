@@ -8,7 +8,7 @@
 두 파일은 손으로 고치지 않는다. 고정된 글은 scripts/llms/llms.md 와 llms-full.md, 영어 소개는 scripts/llms/works.json 에서 고친다.
 작품   : *-map.html · *-3d.html 전부와, assets/theme-map.json 의 works 에 적힌 museum/ · specials/ 작품. 작품 번호(ID)는 파일 이름이다
 이름   : works/<작품>/meta.json(scripts/register_work.py) → assets/search/ 의 검색 자료 → 쪽의 <title>
-언어   : 쪽이나 그 쪽의 언어 스크립트가 주소의 ?lang= 을 읽는지로 가른다. 낭독은 0바이트가 아닌 녹음 파일이 있는 언어만
+언어   : 쪽이나 그 쪽의 언어 스크립트가 주소의 ?lang= 을 읽는지로 가른다(남다른 쪽은 works.json 의 lang). 낭독은 0바이트가 아닌 녹음 파일이 있는 언어만
 공개   : noindex 가 붙은 쪽은 unlisted
 출처   : meta.json 의 sources → 쪽의 '자료 출처' 창(#uwd) → episode.json 의 credit → 지형 자료 파일 첫머리. 없으면 없다고 적는다. 여기서 지어내지 않는다
 저절로 : register_work.py(작품 등록), build_sitemap.py, build_search.py 가 끝날 때 함께 새로 쓴다
@@ -154,7 +154,7 @@ def collect():
     for slug, kind, page in pages():
         src, note = read(page), own['works'].get(slug) or own['pages'].get(slug) or {}
         near = ''.join(read(p) for p in scripts(page, src) if re.search(LANG_JS, p))
-        link = bool(re.search(READS, src) or re.search(READS, near))
+        link = note['lang'] == 'all' if 'lang' in note else bool(re.search(READS, src) or re.search(READS, near))
         f, m = found.get(page, {'w': None, 's': []}), meta_of(slug)
         name = [m['title'][l] for l in LANGS] if m.get('status') == 'public' and m.get('title') else f['w']
         if not name:
@@ -163,7 +163,7 @@ def collect():
             name = [ko, note.get('en') or ko, '', '', '']
         src_list, where = sources(slug, kind, page, src)
         out.append(dict(id=slug, kind=kind, page=page, url=url(page), name=name, en=note.get('en') or name[1], about=note.get('about') or head_meta(src, 'description'),
-                        link=link, langs=LANGS if link or 'usan_lang' in src else [(re.search(r'<html[^>]*\blang="([^"]+)', src) or [0, 'ko'])[1]],
+                        link=link, langs=LANGS if link or 'lang' not in note and 'usan_lang' in src else [(re.search(r'<html[^>]*\blang="([^"]+)', src) or [0, 'ko'])[1]],
                         voice=voices(slug, kind, page, src), public='noindex' not in head_meta(src, 'robots'), period=period.get(slug, ''), src=src_list, where=where, scenes=f['s']))
     return out
 
@@ -220,7 +220,7 @@ def entry(w):
     if w['period']:
         o.append('- Period: ' + w['period'])
     o.append('- Screen languages: ' + ', '.join(NAMES.get(l, l) for l in w['langs']))
-    o.append('- Language link: ' + ('%s?lang=en (also ko, ja, zh-TW, zh-CN)' % w['url'] if w['link'] else 'not supported; ?lang= is ignored'))
+    o.append('- Language link: ' + ('%s?lang=en (also ko, ja, zh-tw, zh-cn)' % w['url'] if w['link'] else 'not supported'))
     o.append('- Voice: ' + (', '.join(NAMES[l] for l in w['voice']) or 'no separate narration file'))
     if w['src']:
         o.append('- Sources and credits (%s):' % w['where'])

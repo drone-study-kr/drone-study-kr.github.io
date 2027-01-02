@@ -6,7 +6,7 @@ How to read an entry:
 
 - **ID**: the file name without `.html`. Permanent, and the same in the site's own data files.
 - **Status**: `public`, or `unlisted` (reachable by URL but marked noindex, not part of the public catalogue).
-- **Screen languages**: languages the page is published in. **Language link**: whether `?lang=` opens it in a given language.
+- **Screen languages**: languages the page is published in. **Language link**: whether `?lang=ko|en|ja|zh-tw|zh-cn` opens it in that language. Write the code in lowercase; some works do not read `zh-TW` or `zh-CN`.
 - **Voice**: languages with a finished narration recording as a separate audio file. Languages whose recording is not ready are not listed.
 - **Sources and credits**: as the work publishes them (data, papers, software, fonts), or as recorded in its data files.
 - **Scenes**: number, date as shown on screen, English title / Korean title. On a map with a language link, `?scene=N` opens scene N.

@@ -6,7 +6,7 @@ How to read an entry:
 
 - **ID**: the file name without `.html`. Permanent, and the same in the site's own data files.
 - **Status**: `public`, or `unlisted` (reachable by URL but marked noindex, not part of the public catalogue).
-- **Screen languages**: languages the page is published in. **Language link**: whether `?lang=` opens it in a given language.
+- **Screen languages**: languages the page is published in. **Language link**: whether `?lang=ko|en|ja|zh-tw|zh-cn` opens it in that language. Write the code in lowercase; some works do not read `zh-TW` or `zh-CN`.
 - **Voice**: languages with a finished narration recording as a separate audio file. Languages whose recording is not ready are not listed.
 - **Sources and credits**: as the work publishes them (data, papers, software, fonts), or as recorded in its data files.
 - **Scenes**: number, date as shown on screen, English title / Korean title. On a map with a language link, `?scene=N` opens scene N.
@@ -31,7 +31,7 @@ How to read an entry:
 - About: 336 BC accession to 323 BC Babylon and the divided empire — 8 scenes.
 - Period: BC 336–323
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/alexander-map.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/alexander-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits: no list published
 - Scenes (8):
@@ -54,7 +54,7 @@ How to read an entry:
 - About: Abraham to the apostle Paul — 8 scenes with voice docent.
 - Period: BC 2000–AD 60
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/bible-map.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/bible-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean
 - Sources and credits: no list published
 - Scenes (8):
@@ -77,7 +77,7 @@ How to read an entry:
 - About: 1095 proclamation of Clermont to 1291 fall of Acre — 8 scenes with voice docent.
 - Period: AD 1095–1291
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/crusades-map.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/crusades-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean
 - Sources and credits: no list published
 - Scenes (8):
@@ -100,7 +100,7 @@ How to read an entry:
 - About: 1453 fall of Constantinople to 1522 circumnavigation — 8 scenes with voice docent.
 - Period: AD 1453–17C
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/exploration-map.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/exploration-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean
 - Sources and credits (on the page):
   - Historical border reference: Cliopatria (Seshat Global History Databank) (CC BY 4.0)
@@ -124,7 +124,7 @@ How to read an entry:
 - About: Korean territory and battles on a 3D globe — Gojoseon to the modern era, 5 chapters and 25 scenes, with voice docent.
 - Period: Trad. BC 2333–AD 1953
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/history-map.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/history-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean
 - Sources and credits: no list published
 - Scenes (25):
@@ -164,7 +164,7 @@ How to read an entry:
 - About: ancient coinage to the dollar, gold and today — an 8-scene interactive chart with voice docent.
 - Period: BC 600–AD 2026
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/money-power-map.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/money-power-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean
 - Sources and credits: no list published
 - Scenes (8):
@@ -187,7 +187,7 @@ How to read an entry:
 - About: 1206 Onon River kurultai to the 1368 founding of Ming and Northern Yuan — 10-scene 3D map.
 - Period: AD 1206–1368
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/mongol-empire-map.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/mongol-empire-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - Historical border reference: Cliopatria (Seshat Global History Databank), simplified (CC BY 4.0)
@@ -213,7 +213,7 @@ How to read an entry:
 - About: 509 BC republic to the 476 fall of the Western Empire — 10-scene 3D map with voice docent.
 - Period: BC 509–AD 476
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/roman-empire-map.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/roman-empire-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean
 - Sources and credits: no list published
 - Scenes (10):
@@ -238,7 +238,7 @@ How to read an entry:
 - About: Mesopotamia, Egypt, Indus and Yellow River civilizations in 8 scenes, with voice docent.
 - Period: BC 3500–1200
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/world-civ-map.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/world-civ-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean
 - Sources and credits: no list published
 - Scenes (8):
@@ -261,7 +261,7 @@ How to read an entry:
 - About: 1914 Sarajevo to 1919 Versailles — 8 scenes with voice docent.
 - Period: AD 1914–1919
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/ww1-map.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/ww1-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean
 - Sources and credits: no list published
 - Scenes (8):
@@ -284,7 +284,7 @@ How to read an entry:
 - About: 1939 invasion of Poland to 1945 end of the war — 10 scenes with voice docent.
 - Period: AD 1939–1945
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/ww2-map.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/ww2-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean
 - Sources and credits: no list published
 - Scenes (10):
@@ -310,7 +310,7 @@ How to read an entry:
 - Titles: ko 성경의 역사 3D · en History of the Bible 3D · ja 聖書の歴史 3D · zh-TW 聖經的歷史 3D · zh-CN 圣经的历史 3D
 - About: Abraham at Ur (2000 BC) to Paul (100 AD) in 10 acts.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/bible-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/bible-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean, English
 - Sources and credits (data file /bible-geo.js):
   - Natural Earth (public domain) — coastline and terrain only
@@ -324,7 +324,7 @@ How to read an entry:
 - Titles: ko 십자군 전쟁 3D · en The Crusades 3D · ja 十字軍遠征 3D · zh-TW 十字軍東征 3D · zh-CN 十字军东征 3D
 - About: 1095 Clermont to 1291 Acre in 10 acts.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/crusades-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/crusades-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean, English
 - Sources and credits (data file /crusades-geo.js):
   - Natural Earth (public domain) — coastline and terrain only
@@ -338,7 +338,7 @@ How to read an entry:
 - Titles: ko 대항해시대 3D · en Age of Exploration 3D · ja 大航海時代 3D · zh-TW 大航海時代 3D · zh-CN 大航海时代 3D
 - About: 1415 Ceuta to the 1600 global trade network in 10 acts.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/discovery-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/discovery-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean, English
 - Sources and credits (data file /discovery-geo.js):
   - Natural Earth (public domain) — coastline and terrain only
@@ -352,7 +352,7 @@ How to read an entry:
 - Titles: ko 한국사 3D · en Korean History 3D · ja 韓国史 3D · zh-TW 韓國史 3D · zh-CN 韩国史 3D
 - About: Gojoseon to the 1953 armistice in 10 acts on a 3D globe.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/korea-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/korea-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (data file /korea-geo.js):
   - Natural Earth (public domain) — coastline and terrain only
@@ -366,7 +366,7 @@ How to read an entry:
 - Titles: ko 돈의 권력 이동사 3D · en How Money Moved Power 3D · ja お金が見せた権力の移動史 3D · zh-TW 金錢與權力的遷移史 3D · zh-CN 金钱与权力的迁移史 3D
 - About: 600 BC Lydia's first coin to 2026 digital money in 10 acts.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/moneypower-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/moneypower-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean
 - Sources and credits (data file /moneypower-geo.js):
   - Natural Earth (public domain) — coastline and terrain only
@@ -380,7 +380,7 @@ How to read an entry:
 - Titles: ko 로마 제국 3D · en Roman Empire 3D · ja ローマ帝国 3D · zh-TW 羅馬帝國 3D · zh-CN 罗马帝国 3D
 - About: 509 BC republic to 1453 Constantinople in 10 acts.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/roman-empire-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/roman-empire-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean, English
 - Sources and credits: no list published
 
@@ -393,7 +393,7 @@ How to read an entry:
 - Titles: ko 세계 4대 문명 3D · en Four Great Civilizations 3D · ja 世界四大文明 3D · zh-TW 世界四大文明 3D · zh-CN 世界四大文明 3D
 - About: the birth of four civilizations from 3500 BC in 10 acts.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/worldciv-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/worldciv-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean, English
 - Sources and credits (data file /worldciv-geo.js):
   - Natural Earth (public domain) — coastline and terrain only
@@ -407,7 +407,7 @@ How to read an entry:
 - Titles: ko 1차 세계대전 3D · en World War I 3D · ja 第一次世界大戦 3D · zh-TW 第一次世界大戰 3D · zh-CN 第一次世界大战 3D
 - About: 1914 Sarajevo to the 1918 armistice in 10 acts.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/ww1-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/ww1-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean, English
 - Sources and credits (data file /ww1-geo.js):
   - Natural Earth (public domain) — coastline and terrain only
@@ -421,7 +421,7 @@ How to read an entry:
 - Titles: ko 2차 세계대전 3D · en World War II 3D · ja 第二次世界大戦 3D · zh-TW 第二次世界大戰 3D · zh-CN 第二次世界大战 3D
 - About: 1939 invasion of Poland to 1945 in 10 acts.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/ww2-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/ww2-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean, English
 - Sources and credits (data file /ww2-geo.js):
   - Natural Earth (public domain) — coastline and terrain only
@@ -438,7 +438,7 @@ How to read an entry:
 - About: fire to AI — 100 inventions on a 3D globe; filter by 7 eras and 5 fields.
 - Period: 1,000,000 years ago – AD 2022
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/100-inventions-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/100-inventions-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - Natural Earth (public domain)
@@ -557,7 +557,7 @@ How to read an entry:
 - Titles: ko 원자에서 우주까지 · en From an Atom to the Universe · ja 原子から宇宙まで · zh-TW 從原子到宇宙 · zh-CN 从原子到宇宙
 - About: a 52-step zoom-out from a carbon atom to the observable universe, built on real star data.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/cosmic-zoom.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/cosmic-zoom.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - HYG Database v4.1, David Nash (CC BY-SA 4.0, adapted)
@@ -629,7 +629,7 @@ How to read an entry:
 - About: from the 1879 light bulb to today's glowing continents; cities switch on in order and go dark in a blackout.
 - Period: AD 1879–2026
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/earth-at-night-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/earth-at-night-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - NASA Black Marble, three-globe (MIT)
@@ -662,7 +662,7 @@ How to read an entry:
 - About: 4,600,000,000 years ago to 2026 in 77 continuous scenes — continental drift, asteroid impacts, civilization milestones.
 - Period: 4,600,000,000 years ago – AD 2026
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/earth-time-machine-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/earth-time-machine-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - Plate model: Merdith et al. (2021), Extending full-plate tectonic models into deep time (CC BY 4.0, adapted)
@@ -759,7 +759,7 @@ How to read an entry:
 - About: ten first voyages from 60,000 years ago to the 1565 Pacific return route.
 - Period: 60,000 years ago – AD 1565
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/first-ocean-crossings-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/first-ocean-crossings-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - ETOPO1 (NOAA), NASA Blue Marble, Natural Earth
@@ -792,7 +792,7 @@ How to read an entry:
 - About: out of Africa across six continents and distant islands, with moving ice-age coastlines and glaciers.
 - Period: 70,000 years ago – AD 2026
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/human-migration-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/human-migration-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - ETOPO1 (NOAA)
@@ -826,7 +826,7 @@ How to read an entry:
 - About: a 3 min 36 s 3D documentary globe from the asteroid impact 66,000,000 years ago through the ice ages to humans.
 - Period: 66,000,000 years ago – AD 2026
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/impact-to-humans-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/impact-to-humans-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - Plate reconstructions: Zahirovic et al. (2022), Subduction kinematics and carbonate platform interactions (CC BY 4.0, adapted)
@@ -856,7 +856,7 @@ How to read an entry:
 - About: ten 3D city models from Çatalhöyük to Machu Picchu, switching between their prime and today's ruins.
 - Period: BC 7100–AD 1530
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/lost-cities-10-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/lost-cities-10-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - UNESCO World Heritage Centre site descriptions
@@ -888,7 +888,7 @@ How to read an entry:
 - About: five mass extinctions from 445,000,000 years ago to the asteroid of 66,000,000 years ago, on drifting ancient continents.
 - Period: 445,000,000–66,000,000 years ago
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/mass-extinctions-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/mass-extinctions-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - Plate model: Merdith et al. (2021), Extending full-plate tectonic models into deep time (CC BY 4.0, adapted)
@@ -916,7 +916,7 @@ How to read an entry:
 - About: Salamis to Hansan Island and Trafalgar to Leyte Gulf — formations re-enacted in 3D, with history and tradition separated.
 - Period: BC 480–AD 1944
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/naval-battles-12-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/naval-battles-12-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - GSHHG (LGPL)
@@ -947,7 +947,7 @@ How to read an entry:
 - About: 138 BC to 1498 — silk, spices, silver and porcelain on land and sea routes, with seasonal monsoon shifts.
 - Period: BC 138–AD 1498
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/silkroad-trade-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/silkroad-trade-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - NASA Blue Marble
@@ -1021,7 +1021,7 @@ How to read an entry:
 - About: Great Pyramid, Pantheon, Taj Mahal, Geunjeongjeon, Sagrada Família and more in 3D cutaway sections.
 - Period: BC 2560–AD 2026
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum/world-architecture-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum/world-architecture-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits (on the page):
   - three.js (MIT)
@@ -1049,7 +1049,7 @@ How to read an entry:
 - Titles: ko 해저 2만 리 · en Twenty Thousand Leagues Under the Sea · ja 海底二万里 · zh-TW 海底兩萬里 · zh-CN 海底两万里
 - About: 20 min aboard the Nautilus from the Pacific past the South Pole to the Maelstrom.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/specials/20000-leagues-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/specials/20000-leagues-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits: no list published
 - Scenes (8):
@@ -1072,7 +1072,7 @@ How to read an entry:
 - About: the night battle on the Yangtze in 208 AD, six stages, 2 min 30 s; compares official history with the novel.
 - Period: AD 208
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/specials/chibi-battle-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/specials/chibi-battle-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits: no list published
 - Scenes (6):
@@ -1092,7 +1092,7 @@ How to read an entry:
 - Titles: ko 단테 신곡 · en The Divine Comedy · ja 神曲 · zh-TW 神曲 · zh-CN 神曲
 - About: 44 min from the dark forest through hell and Mount Purgatory to the white rose of heaven.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/specials/divine-comedy-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/specials/divine-comedy-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits: no list published
 - Scenes (24):
@@ -1130,7 +1130,7 @@ How to read an entry:
 - Titles: ko 서유기 · en Journey to the West · ja 西遊記 · zh-TW 西遊記 · zh-CN 西游记
 - About: 20 min following one lantern through eight places from Chang'an to Vulture Peak.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/specials/journey-to-the-west-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/specials/journey-to-the-west-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits: no list published
 - Scenes (8):
@@ -1153,7 +1153,7 @@ How to read an entry:
 - About: Mont Blanc 1786, Everest 1924 and 1953, Annapurna 1950, K2 1954 — 3D peaks at real elevations, with an FPV flight through a blizzard.
 - Period: AD 1786–1954
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/specials/mountaineering-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/specials/mountaineering-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits: no list published
 - Scenes (5):
@@ -1173,7 +1173,7 @@ How to read an entry:
 - About: the Big Bang to your fingertips — 13,800,000,000 years in 7 min 25 s, 10 jumpable chapters.
 - Period: 13,800,000,000 years ago – AD 2026
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/specials/stardust-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/specials/stardust-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
 - Sources and credits: no list published
 - Scenes (10):
@@ -1197,7 +1197,7 @@ How to read an entry:
 - Titles: ko 폭풍 바다 · en Storm Sea
 - About: a real-time 3D sailing ship in a storm; wave height, wind, rain and lightning frequency are adjustable.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/specials/storm-sea-showcase-3d.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/specials/storm-sea-showcase-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits: no list published
 
@@ -1212,7 +1212,7 @@ How to read an entry:
 - Titles: ko 경주 첨성대 3D · en Cheomseongdae Observatory, Gyeongju 3D · ja 慶州 瞻星台 3D · zh-TW 慶州瞻星臺 3D · zh-CN 庆州瞻星台 3D
 - About: National Treasure No. 31, an interactive 3D heritage page drawn in code without photographs.
 - Screen languages: Korean
-- Language link: not supported; ?lang= is ignored
+- Language link: not supported
 - Voice: no separate narration file
 - Sources and credits: no list published
 
@@ -1225,7 +1225,7 @@ How to read an entry:
 - Titles: ko 불국사 다보탑 3D · en Dabotap Pagoda, Bulguksa 3D · ja 仏国寺 多宝塔 3D · zh-TW 佛國寺多寶塔 3D · zh-CN 佛国寺多宝塔 3D
 - About: National Treasure No. 20, interactive 3D heritage page.
 - Screen languages: Korean
-- Language link: not supported; ?lang= is ignored
+- Language link: not supported
 - Voice: no separate narration file
 - Sources and credits: no list published
 
@@ -1238,7 +1238,7 @@ How to read an entry:
 - Titles: ko 불국사 석가탑 3D · en Seokgatap Pagoda, Bulguksa 3D · ja 仏国寺 釈迦塔 3D · zh-TW 佛國寺釋迦塔 3D · zh-CN 佛国寺释迦塔 3D
 - About: National Treasure No. 21, interactive 3D heritage page.
 - Screen languages: Korean
-- Language link: not supported; ?lang= is ignored
+- Language link: not supported
 - Voice: no separate narration file
 - Sources and credits: no list published
 
@@ -1253,7 +1253,7 @@ How to read an entry:
 - Titles: ko 디지털 박물관 로비 · en Digital Museum Lobby
 - About: a walkable deep-navy 3D hall; six exhibition zones open works from their posters and mini models.
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/museum-lobby/?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/museum-lobby/?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits: no list published
 
@@ -1265,8 +1265,8 @@ How to read an entry:
 - Status: public
 - Titles: ko 한국사 핵심 유물 20종 3D · en 20 Key Korean History Relics in 3D
 - About: comb-pattern pottery to the Daedongyeojido map, with Korean History exam keywords.
-- Screen languages: Korean
-- Language link: not supported; ?lang= is ignored
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/assets/relics/?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits: no list published
 
@@ -1281,7 +1281,7 @@ How to read an entry:
 - Titles: ko 드론 지도조종자 CBT 모의고사 200제 · en Drone Pilot CBT Mock Exam
 - About: 40 questions × 5 sets, 50-minute timer, per-question statistics, wrong-answer notes and a built-in chapters 1–8 summary.
 - Screen languages: Korean
-- Language link: not supported; ?lang= is ignored
+- Language link: not supported
 - Voice: no separate narration file
 - Sources and credits: no list published
 
@@ -1294,7 +1294,7 @@ How to read an entry:
 - Titles: ko 자동차정비 눈으로 보기 · en Auto Maintenance, Seen with Your Eyes
 - About: interactive lab for engine, ignition and clutch, transmission and differential, electrical and air-conditioning principles.
 - Screen languages: Korean
-- Language link: not supported; ?lang= is ignored
+- Language link: not supported
 - Voice: no separate narration file
 - Sources and credits: no list published
 
@@ -1307,7 +1307,7 @@ How to read an entry:
 - Titles: ko 점화순서 원판 시뮬레이터 · en Firing-Order Dial Simulator
 - About: spin the 720° crank dial of 4- and 6-cylinder four-stroke engines to learn firing order, strokes and paired cylinders.
 - Screen languages: Korean
-- Language link: not supported; ?lang= is ignored
+- Language link: not supported
 - Voice: no separate narration file
 - Sources and credits: no list published
 
@@ -1320,7 +1320,7 @@ How to read an entry:
 - Titles: ko A3 역사 연표 PDF · en A3 History Timeline PDFs
 - About: five A3 timeline posters — Silk Road, Mongol Empire, Korean History, Age of Exploration, Roman Empire — in Korean and English PDF (e.g. https://usannote.com/pdf/a3/usannote-a3-roman-empire-ko.pdf).
 - Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/a3-timelines.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Language link: https://usannote.com/a3-timelines.html?lang=en (also ko, ja, zh-tw, zh-cn)
 - Voice: no separate narration file
 - Sources and credits: no list published
 
@@ -1332,8 +1332,8 @@ How to read an entry:
 - Status: unlisted (noindex)
 - Titles: ko 한능검 3D 연표 허브 · en Korean History Exam 3D Timeline Hub
 - About: a 3D Korean peninsula timeline with 30 flashcards and 30 exam-style questions.
-- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
-- Language link: https://usannote.com/korea-3d-hub.html?lang=en (also ko, ja, zh-TW, zh-CN)
+- Screen languages: Korean
+- Language link: not supported
 - Voice: no separate narration file
 - Sources and credits: no list published
 

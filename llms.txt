@@ -52,7 +52,7 @@ Full-globe, chaptered 3D editions of the history topics ("N acts" on a 3D Earth)
 ### Museum Spaces
 
 - [디지털 박물관 로비 (Digital Museum Lobby)](https://usannote.com/museum-lobby/): a walkable deep-navy 3D hall; six exhibition zones open works from their posters and mini models. (unlisted)
-- [한국사 핵심 유물 20종 3D (20 Key Korean History Relics in 3D)](https://usannote.com/assets/relics/): comb-pattern pottery to the Daedongyeojido map, with Korean History exam keywords. (Korean only)
+- [한국사 핵심 유물 20종 3D (20 Key Korean History Relics in 3D)](https://usannote.com/assets/relics/): comb-pattern pottery to the Daedongyeojido map, with Korean History exam keywords.
 
 ## 3D Specials (6 + 1 unlisted)
 
@@ -85,7 +85,7 @@ Longer cinematic or calm-viewing 3D works.
 - [자동차정비 눈으로 보기 (Auto Maintenance, Seen with Your Eyes)](https://usannote.com/auto-lab.html): interactive lab for engine, ignition and clutch, transmission and differential, electrical and air-conditioning principles. (Korean only)
 - [점화순서 원판 시뮬레이터 (Firing-Order Dial Simulator)](https://usannote.com/firing-dial.html): spin the 720° crank dial of 4- and 6-cylinder four-stroke engines to learn firing order, strokes and paired cylinders. (Korean only)
 - [A3 역사 연표 PDF (A3 History Timeline PDFs)](https://usannote.com/a3-timelines.html): five A3 timeline posters — Silk Road, Mongol Empire, Korean History, Age of Exploration, Roman Empire — in Korean and English PDF (e.g. https://usannote.com/pdf/a3/usannote-a3-roman-empire-ko.pdf).
-- [한능검 3D 연표 허브 (Korean History Exam 3D Timeline Hub)](https://usannote.com/korea-3d-hub.html): a 3D Korean peninsula timeline with 30 flashcards and 30 exam-style questions. (unlisted)
+- [한능검 3D 연표 허브 (Korean History Exam 3D Timeline Hub)](https://usannote.com/korea-3d-hub.html): a 3D Korean peninsula timeline with 30 flashcards and 30 exam-style questions. (unlisted, Korean only)
 
 ## Companion Site — 우산스펙 (Usan Spec)
 
@@ -107,7 +107,7 @@ Usan Spec lives at https://usannote.com/usanspec/ (the real address: a path on t
 Each work has one permanent ID: its file name without `.html`. The same ID is used in the site's own data files, so cite a work by ID and URL.
 
 - **Screen**: languages the page itself is published in. `5` = ko, en, ja, zh-TW, zh-CN.
-- **?lang=**: `yes` = adding `?lang=ko|en|ja|zh-TW|zh-CN` to the URL opens the page in that language. `no` = the page ignores it.
+- **?lang=**: `yes` = adding `?lang=ko|en|ja|zh-tw|zh-cn` to the URL opens the page in that language. Write the code in lowercase; some works do not read `zh-TW` or `zh-CN`. `no` = the page stays in Korean.
 - **Voice**: languages with a finished narration recording. `–` = none found as a separate audio file; the work is silent, or its sound is built into the page.
 - **Status**: `public`, or `unlisted` = reachable by URL but marked noindex, so not part of the public catalogue.
 - **Credits**: number of source and licence credits the work publishes (data, papers, software, fonts). `0` = the work publishes no list. The credits themselves are in llms-full.txt.
@@ -157,12 +157,12 @@ Each work has one permanent ID: its file name without `.html`. The same ID is us
 | `dabotap-3d` | 3D heritage page | public | ko | no | – | 0 |
 | `seokgatap-3d` | 3D heritage page | public | ko | no | – | 0 |
 | `museum-lobby` | museum space | unlisted | 5 | yes | – | 0 |
-| `relics` | museum space | public | ko | no | – | 0 |
+| `relics` | museum space | public | 5 | yes | – | 0 |
 | `cbt` | study tool | public | ko | no | – | 0 |
 | `auto-lab` | study tool | public | ko | no | – | 0 |
 | `firing-dial` | study tool | public | ko | no | – | 0 |
 | `a3-timelines` | study tool | public | 5 | yes | – | 0 |
-| `korea-3d-hub` | study tool | unlisted | 5 | yes | – | 0 |
+| `korea-3d-hub` | study tool | unlisted | ko | no | – | 0 |
 
 ## Blog (23 articles × 5 languages)
 
@@ -203,7 +203,7 @@ Each article exists at the same slug under `/blog/ko/`, `/blog/en/`, `/blog/ja/`
 - [sitemap-index.xml](https://usannote.com/sitemap-index.xml): sitemap index — children [sitemap-pages.xml](https://usannote.com/sitemap-pages.xml), [sitemap-maps.xml](https://usannote.com/sitemap-maps.xml), [sitemap-specials.xml](https://usannote.com/sitemap-specials.xml), [blog/blog_sitemap.xml](https://usannote.com/blog/blog_sitemap.xml) and [usanspec/sitemap.xml](https://usannote.com/usanspec/sitemap.xml).
 - [sitemap.xml](https://usannote.com/sitemap.xml): single combined sitemap of pages, PDFs and maps.
 - [manifest.json](https://usannote.com/manifest.json) / `sw.js` / [offline.html](https://usannote.com/offline.html): installable PWA with an offline page.
-- Language: the homepage also accepts `?lang=ko|en|ja|zh-TW|zh-CN`, e.g. https://usannote.com/?lang=en. Blog posts use fixed language paths instead.
+- Language: the homepage also accepts `?lang=ko|en|ja|zh-tw|zh-cn`, e.g. https://usannote.com/?lang=en. Blog posts use fixed language paths instead.
 
 ## Official Channels
 
