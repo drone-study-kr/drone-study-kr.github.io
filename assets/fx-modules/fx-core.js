@@ -115,5 +115,6 @@ F.mount=function(host,cfg,opt){
 /* 필요한 모듈만 자동으로 내려받아 세우기: UsanFX.auto('#stage', 설정 객체 또는 JSON 주소) */
 F.auto=function(host,cfg,opt){ opt=opt||{}; host=typeof host==='string'?doc.querySelector(host):host; var base=opt.base||BASE; function js(f){ return new Promise(function(ok,no){ var s=doc.createElement('script'); s.src=base+f+'?v=1.1.2'; s.onload=ok; s.onerror=function(){ no(new Error(f+' 을 불러오지 못했습니다')); }; doc.head.appendChild(s); }); }
   return (typeof cfg==='string'?fetch(cfg).then(function(r){ if(!r.ok) throw new Error(cfg+' '+r.status); return r.json(); }):Promise.resolve(cfg)).then(function(c){ var need={}; (c.effects||[]).forEach(function(e){ if(FILES[e.module]&&!F.modules[e.module]) need[FILES[e.module]]=1; }); var s=c.stage||{}; if(!F.landData&&s.kind!=='space'&&!Array.isArray(s.land)&&s.land!=='all'&&s.land!=='none') need['fx-land.js']=1; return Promise.all(Object.keys(need).map(js)).then(function(){ return F.mount(host,c,opt); }); }); };
+F.step=step;   /* 검사(M07)가 진행률마다 켜짐과 짙기를 같은 식으로 셈한다 */
 F.util={fbm:fbm,vn:vn,Path:Path,Stage:Stage,num:num};
 })(window);
