@@ -79,7 +79,7 @@ body>.usn-gear{z-index:7}.oe-pan{width:min(296px,calc(100vw - 26px));max-height:
 .oe-row{padding:10px 0;border-top:1px solid rgba(255,255,255,.09)}.oe-row b{font-weight:600}.usn-gear .oe-pan .oe-seg{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.usn-gear .oe-pan .oe-seg button{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.18);font-size:13px}.usn-gear .oe-pan .oe-seg button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:rgba(240,198,103,.13)}
 .usn-gear .oe-pan .oe-go{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;border-top:1px solid rgba(255,255,255,.09);font-size:14px;font-weight:600}.usn-gear .oe-pan .oe-go:first-child{border-top:0}.usn-gear .oe-pan .oe-go svg{width:16px;height:16px}
 /* 3D 를 그릴 수 없는 기기: 칩과 차트, 글로 모두 본다 */
-html.nogl :is(#gl,#labels,#lane){display:none!important}
+html.nogl :is(#gl,#labels,#lane){display:none!important}html.nogl #cps{top:calc(58px + var(--t));display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center;background:none}html.nogl #cps .chip{flex-direction:column;justify-content:center;gap:2px;height:auto;min-height:44px;max-height:92px;padding:6px 8px;border-radius:12px;white-space:normal;text-align:center;line-height:1.35}
 /* 촬영 화면: 조작 요소를 모두 뺀다 */
 html.clean :is(#top,#cps,#evs,#tH button,.usn-gear,.ref){display:none!important}html.clean #stage::before{content:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
