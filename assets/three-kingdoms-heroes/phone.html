@@ -22,7 +22,7 @@ table{width:100%;border-collapse:collapse;margin:0 0 16px;font-variant-numeric:t
    한 장 시간은 화면 배율 1 로 맞추고 그리기가 끝날 때까지 기다려 잰다. 초당 장 수는 작품이 스스로 화질을 조절하게 둔 채 첫 15초를 재생해 잰다
    시험용 주소: ?auto=1 바로 시작 · ?sec=재생 초 · ?n=한 장 시간을 재는 횟수 · ?lt=lite|mobile 단계 지정 */
 const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), SEC = +(Q.get('sec') || 15), N = +(Q.get('n') || 15), LT = Q.get('lt') || '', wait = ms => new Promise(r => setTimeout(r, ms)), med = a => [...a].sort((x, y) => x - y)[a.length >> 1], avg = a => a.reduce((x, y) => x + y, 0) / a.length;
-const VIEWS = [['얼굴 가까이', 'cinematic', 6.4], ['말 달리기', 'cinematic', 15], ['넓은 들판', 'cinematic', 11.5], ['위에서 보기', 'tactical', 52.4]], GOAL = 28.5;
+const VIEWS = [['얼굴 가까이', 'cinematic', 6.4], ['말 달리기', 'cinematic', 15], ['넓은 들판', 'cinematic', 10.4], ['성문 앞', 'cinematic', 12], ['위에서 보기', 'tactical', 52.4]], GOAL = 28.5;
 let gone = false, lock = null; document.addEventListener('visibilitychange', () => { if (document.hidden) gone = true; });
 const alive = () => { if (gone) throw new Error('재는 동안 화면이 꺼지거나 다른 앱으로 넘어갔습니다. 다시 재 주세요.'); };
 

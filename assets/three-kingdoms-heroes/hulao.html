@@ -12,16 +12,20 @@
 <script type="module">
 /* 시범 연결: 공통 모듈 usan-world/living(지형·공기·바람·자동 LOD)을 작품 밖에서 얹는다. 작품 코드와 모듈 코드는 그대로다.
    ?living=0 은 예전 그림(견주기용), ?lt=lite|mobile|high|ultra 단계와 ?grit=0~1.35 땅 결은 시험용. 얹지 못하면 예전 그림으로 나온다 */
-import { start } from './dist/hulao.js?v=1.4.1';
+import { start } from './dist/hulao.js?v=1.5.0';
 const q = new URLSearchParams(location.search), on = q.get('living') !== '0', D = document.documentElement;
 let run = false; if (on) D.classList.add('hold');      // 얹는 동안 예전 그림이 비쳤다가 바뀌지 않게 가려 둔다
 try {
-  await start({ version: '1.4.1' });
+  await start({ version: '1.5.0' });
   if (on && window.hulao) {
     const H = window.hulao, t = H.S.t; run = H.S.play; H.play(false);
     const [{ attach }, { LAND }] = await Promise.all([import('../usan-world/living/adapters/hulao.js'), import('../usan-world/living/adapters/hulao-data.js')]);
     LAND.grit = q.has('grit') ? +q.get('grit') : .6;      // 땅 결. 모듈의 값(1.35)에서는 말굽 자국이 묻혀 낮췄다
-    window.living = await attach(H, { tier: q.get('lt') || '' }); H.seek(t); H.redraw(); if (run) H.play(true);
+    window.living = await attach(H, { tier: q.get('lt') || '' });
+    { /* 성문 앞(z < -90)에서는 먼지 상자를 벽 앞까지로 줄이고 옅게 한다: 먼지 판이 벽을 뚫어 각진 자국이 나지 않게 */
+      const U = living.uniforms, B = U.livBox.value, box = B.x, thin = H.tier.gpu ? .12 : .3, sc = H.field.group.parent, was = sc.onBeforeRender; sc.onBeforeRender = function (...a) { const near = H.cam.position.z < -90; B.x = near ? 15 : box; U.livMoteOn.value = near ? thin : 1; was.apply(this, a); }; }
+    if (H.S.v === 'cinematic') { H.seek(12); H.redraw(); }      // 성문 컷을 가려 둔 동안 한 번 그려, 그 컷에 들어갈 때 멈칫하지 않게
+    H.seek(t); H.redraw(); if (run) H.play(true);
   }
 } catch (e) { console.warn('[hulao] living 을 얹지 못해 예전 그림으로 둡니다: ' + e.message); window.livingError = e.message; if (run) hulao.play(true); }
 D.classList.remove('hold'); D.classList.add(window.living ? 'living' : 'plain');
