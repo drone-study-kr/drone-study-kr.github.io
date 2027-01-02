@@ -22,7 +22,7 @@ body::after{content:"";position:fixed;z-index:1;inset:auto 0 0;height:calc(150px
 @media(max-width:600px){#cap{font-size:16px}}
 @media(max-height:480px){#bar{bottom:calc(8px + var(--b))}#cap{bottom:calc(54px + var(--b));font-size:15px}.idle #cap{translate:0 30px}}
 /* 속도 표시(?perf=1 · #perf) */
-#perf{position:fixed;z-index:5;left:calc(12px + var(--l));top:calc(38px + var(--t));width:min(308px,calc(100vw - 24px));max-height:calc(100dvh - 210px);overflow:auto;padding:10px 12px;border-radius:12px;background:rgba(18,9,6,.72);font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+#perf{position:fixed;z-index:5;left:calc(12px + var(--l));top:calc(54px + var(--t));width:min(308px,calc(100vw - 24px));max-height:calc(100dvh - 226px);overflow:auto;padding:10px 12px;border-radius:12px;background:rgba(18,9,6,.72);font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
 #perf table{width:100%;border-collapse:collapse}#perf td,#perf th{padding:1px 0;text-align:right;font-weight:500}#perf th:first-child,#perf td:first-child{text-align:left;color:var(--mut)}#perf .row{display:flex;gap:8px;margin-top:8px}#perf button{min-height:36px;padding:0 12px;border:1px solid rgba(248,240,226,.3);border-radius:8px;font-size:13px}
 @media(max-height:480px){#perf{top:calc(34px + var(--t));max-height:calc(100dvh - 120px);font-size:12px;line-height:1.35}}
 #fail{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
